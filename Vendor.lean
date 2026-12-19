@@ -3510,6 +3510,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.PseudoDelta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RankinPower
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessCount
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessRungs
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessWords

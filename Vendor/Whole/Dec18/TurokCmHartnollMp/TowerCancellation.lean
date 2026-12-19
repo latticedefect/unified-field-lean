@@ -1,6 +1,7 @@
 import Mathlib
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LefschetzTau
 import Vendor.Whole.Dec13.Rank16Holonomy.Rank16MassGap
+import Vendor.FLT.Definitions.Def_FLTPrelim_Modularity
 
 /-!
 # The cancellation: Ramanujan for `τ` is square-root cancellation along the tower `𝔽_{pⁿ}`
@@ -151,15 +152,18 @@ theorem sq_le_iff_powSum_bounded (t : ℤ) (P : ℕ) (hP : 0 < P) :
 
 /-! ## 2. The tower node and the door to `DeligneBound` -/
 
+/-- The short Weierstrass curve `y² = x³ + Ax + B`. -/
+def shortW {F : Type*} [CommRing F] (A B : F) : WeierstrassCurve F :=
+  { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := A, a₆ := B }
+
 /-- The Lefschetz sum over `𝔽_q`, `q = pⁿ`: `∑ h₁₀(a_E, q)` over the nonsingular `y² = x³ + Ax + B` over
-`GaloisField p n`, with `a_E = −∑ₓ χ(x³ + Ax + B)` for the quadratic character `χ`. -/
+`GaloisField p n`, with `a_E = q + 1 − #E(𝔽_q)` the record's `traceOfFrobenius`. -/
 noncomputable def towerSum (p n : ℕ) [Fact p.Prime] : ℤ :=
   letI : Fintype (GaloisField p n) := Fintype.ofFinite _
   letI : DecidableEq (GaloisField p n) := Classical.decEq _
   ∑ A : GaloisField p n, ∑ B : GaloisField p n,
     if 4 * A ^ 3 + 27 * B ^ 2 = 0 then 0 else
-      RH.LefschetzTau.symTrace 10
-        (-∑ x : GaloisField p n, quadraticChar (GaloisField p n) (x ^ 3 + A * x + B)) ((p : ℤ) ^ n)
+      RH.LefschetzTau.symTrace 10 (shortW A B).traceOfFrobenius ((p : ℤ) ^ n)
 
 /-- **The tower node at `p`**: over every `𝔽_{pⁿ}`, `n ≥ 1`, the Lefschetz sum is `(pⁿ − 1)(−1 − (αⁿ + βⁿ))`, with
 `α + β = τ(p)`, `αβ = p¹¹`. By Grothendieck–Lefschetz it is the statement that `H¹_c` of the `j`-line with `Sym¹⁰`

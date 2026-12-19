@@ -38,6 +38,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerVanishing
 import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LefschetzTau
 import Vendor.Whole.Dec18.TurokCmHartnollMp.TowerCancellation
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RankinPower
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -673,3 +674,19 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.TowerCancellation
 #print axioms RH.TowerCancellation.deligne_two_three
 #print axioms RH.TowerCancellation.deligneBound_iff_cancellation
 #print axioms RH.TowerCancellation.tower_two
+#print axioms RH.RankinPower.symSum_succ
+#print axioms RH.RankinPower.symTrace_eq_symSum
+#print axioms RH.RankinPower.abs_symTrace_le
+#print axioms RH.RankinPower.rankin_square
+#print axioms RH.RankinPower.tensor_power_trick
+#print axioms RH.RankinPower.exists_real_roots
+#print axioms RH.RankinPower.sq_le_of_even_bound
+#print axioms RH.RankinPower.sq_le_of_powSum_even_bounded
+#print axioms RH.RankinPower.ramanujan_of_uniformError
+#print axioms RH.RankinPower.uniformError_of_ramanujan
+#print axioms RH.RankinPower.ramanujan_iff_uniformError
+#print axioms RH.RankinPower.isElliptic_shortW
+#print axioms RH.RankinPower.abs_symTrace_ten_le
+#print axioms RH.RankinPower.abs_towerSum_le
+#print axioms RH.RankinPower.tau_window
+#print axioms RH.RankinPower.exact_balance

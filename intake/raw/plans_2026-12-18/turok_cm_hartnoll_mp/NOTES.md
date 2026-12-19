@@ -555,6 +555,26 @@ The trivial bound on the sums is `O(p^{6n})` (about `pⁿ` points, each `Sym¹�
 for `p^{11n/2}`. The missing factor is the half. Open: the tower for every `p, n` (Grothendieck–Lefschetz), and the
 cancellation itself, which Deligne gets from the positivity of the Rankin square and the tensor-power trick (Weil I).
 
+**Deligne's mechanism, built** (Tom: "Build it"). Lean at `Vendor/Whole/Dec18/TurokCmHartnollMp/RankinPower.lean`
+(`RH.RankinPower`, 16 theorems, standard axioms). `towerSum` now uses the record's `traceOfFrobenius`.
+- Pointwise purity: `abs_symTrace_le` (`a² ≤ 4q` ⇒ `|h_k| ≤ (k + 1) q^{k/2}`, from `symTrace_eq_symSum`,
+  `h_k(α + β, αβ) = ∑ αⁱβ^{k−i}`). With the tree's Hasse (`RH.FreyStitch.hasse_bound`, from P2M's
+  `hasse_elliptic_curve`), `abs_towerSum_le`: every tower sum is at most `11 q⁷`.
+- The trivial window, `tau_window`: given the tower node, `|τ(p)| ≤ 2p⁶`. The sums are `O(p^{6n})`, a half above
+  Ramanujan.
+- The Rankin square, `rankin_square`: `h₁₀² = ∑_{j ≤ 10} q^{10−j} h_{2j}`. Its `j = 0` term `q¹⁰` is the photon of
+  `Sym¹⁰ ⊗ Sym¹⁰`, the pole Deligne's positivity uses. Quick test (`scratch/exact_balance.py`, `p ≤ 23`):
+  `∑ h₁₀²/(p − 1) = p¹¹ + ∑_{j ≥ 1} p^{10−j}(−1 − c_{2j+2}(p))`, with `c` the cusp coefficients of weights 12–22.
+- Exact balance, `exact_balance` (kernel, `p ≤ 19`; tested to 23): the `Sym^k` sums are exactly `−(p − 1)` for
+  `k = 2, 4, 6, 8, 12` and `0` for odd `k`. The gas of elliptic curves cancels perfectly below `Δ`; `k = 10` is the
+  first residue.
+- The tensor-power trick: `tensor_power_trick` (`xᵏ ≤ c Rᵏ` for all `k` ⇒ `x ≤ R`), `ramanujan_iff_uniformError`
+  (for any fixed `E ≥ 1`, `τ(p)² ≤ 4p¹¹` iff the `Sym^k` towers of `τ`'s pair are `O((p^{11k/2} E)ⁿ)` for every `k`).
+  The proof reads only the even floors, where every term is a square.
+
+What is left is exactly the uniformity: an error that does not grow with `k`. Deligne gets it from Weil I on the Kuga–Sato
+powers (Lefschetz pencils, and Rankin positivity with big monodromy on the pencil's vanishing cycles).
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional
