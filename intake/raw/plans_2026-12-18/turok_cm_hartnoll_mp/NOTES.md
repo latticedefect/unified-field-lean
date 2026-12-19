@@ -495,6 +495,11 @@ rank-16 Galois node is Deligne's `ρ_Δ` (`RH.Rank16Holonomy.DeligneDelta`). Mod
 - the record's `UnitaryTransfer` is mis-normalized;
 - the transfer itself, base change onto the unitary group, is not in the tree.
 
+The bridge is started in `UnitaryBridge` (`RH.UnitaryBridge`, 7 theorems; see `TRANSFER.md`). It gives:
+- grh-compact's Frobenius elements as the record's;
+- the attached representation killed by its Hecke polynomials;
+- in rank two, exact traces given the determinant.
+
 Open for `ρ_Δ`: the route's two remaining inputs, both about the ℓ-adic lift of `ρ̄_Δ`:
 - a continuous `ℓ`-adic `ρ` woven to the genus's matter trace `t` (`hwov`);
 - the single-character relation `t(p) = χ(p)τ(p)` (`htwist`), with the genus shape (`hshape`, under `WardBalanced16`).

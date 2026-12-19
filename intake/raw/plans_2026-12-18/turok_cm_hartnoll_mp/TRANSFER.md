@@ -72,3 +72,27 @@ grh-compact's theorem. Its content is `sphericalCompat_std`, in grh-compact's te
    - one eigenform identified, at every split prime, with the base change of `Δ` or of the rank-16 matter.
 
    The identification at every prime is the hard part; finitely many primes do not give it.
+
+## The bridge, started (Tom: "Start the bridge")
+
+`Vendor/Whole/Dec18/TurokCmHartnollMp/UnitaryBridge.lean` (`RH.UnitaryBridge`, 7 theorems, standard axioms).
+- **Groups:** `toAbs : Gal(Ω/E) →* Field.absoluteGaloisGroup ℚ`, injective. `omegaEquiv` identifies grh-compact's `Ω`
+  with `AlgebraicClosure ℚ`.
+- **Frobenius elements:** `isFrobeniusAt_of_isFrob`. A grh-compact arithmetic Frobenius at a place `A` of `Ω` over `p` is
+  a record Frobenius element at `p`, the record's prime of `ℤ̄` being the centre of `A`. Algebraic integers lie in every
+  place (`mem_of_isIntegral`).
+- **Killing:** `exists_attached_killed`. One attached `r` from `sphericalCompat_std`, killed by the Hecke polynomial
+  at every good split place.
+- **Rank two:** `bridge_rank_two`, from `trace_eq_of_kill`. At a split place of prime norm `p` with Hecke polynomial
+  `X² − tX + d`, `s⁻¹` is a record Frobenius element at `p` and `tr r(s) = t`, given `det r(s) = d`.
+
+Found on the way:
+- grh-compact states local-global compatibility as polynomials killing Frobenius ("without local Langlands", its
+  docstring), not as equal characteristic polynomials. A kill fixes the eigenvalues but not their multiplicities.
+- In rank two the determinant settles the multiplicities. In higher rank something more is needed.
+
+Next steps of the bridge:
+1. The determinant from grh-compact's `Attached.exists_det_eq_avatar`
+   (`Lib/GaloisRep/Main/AttachedDeterminant.lean:241`).
+2. The image of `toAbs` as the record's `galE D` / `galE5040 D`, for grh-compact's fields `P.E s`.
+3. Ranks above two.

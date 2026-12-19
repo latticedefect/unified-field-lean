@@ -32,6 +32,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessCount
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HoleToLine
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock
 import Vendor.Whole.Dec18.TurokCmHartnollMp.EtaExpansion
+import Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -626,3 +627,10 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.EtaExpansion
 #print axioms RH.EtaExpansion.hram
 #print axioms RH.EtaExpansion.residual_delta_record
 #print axioms RH.EtaExpansion.deligneDelta_of_single_character'
+#print axioms RH.UnitaryBridge.toAbs_apply
+#print axioms RH.UnitaryBridge.toAbs_injective
+#print axioms RH.UnitaryBridge.mem_of_isIntegral
+#print axioms RH.UnitaryBridge.isFrobeniusAt_of_isFrob
+#print axioms RH.UnitaryBridge.trace_eq_of_kill
+#print axioms RH.UnitaryBridge.exists_attached_killed
+#print axioms RH.UnitaryBridge.bridge_rank_two
