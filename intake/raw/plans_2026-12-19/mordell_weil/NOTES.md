@@ -96,8 +96,92 @@ against 11,140). Names the closure uses that no file at our pin contains: `naive
 - `intake/raw/thesis_*` notes that mention BSD; the 285 elliptic-curve files in `intake/raw/prove2me_fetch`; the six tree
   files that mention Gross–Zagier; `dag/viewer/index.html`.
 
+## Second pass on Levent's Lean (Tom: "find it in levent and think and plan about this")
+
+GitHub code search does index the Sutherland repository (a known name returns its files). In it:
+
+- `AddGroup.FG` occurs in 2 files, both under `P/SzpiroConjecture/`; `fg_of_descent` and `AddSubgroup.FG` in none. There is
+  no finite generation of `A(K)` by descent.
+- `Module.rank ℤ` with `RationalPoint` occurs only in the Lang–Silverman statement and its internal counterpart
+  (`P/EffectiveAbelianVarieties/AbelianVarietyFoundations/Embedding.lean`, `ForAllData.lean`).
+- A bridge from Mathlib's `WeierstrassCurve` to his `AbelianVariety` exists:
+  `P/FaltingsHeightBounds/SmoothModels/WeierstrassCurveProjective.lean` (projects 01 and 03; found, not read).
+
+What his published Lang–Silverman statement, already in the tree, defines
+(`Vendor/Whole/Dec13/AlpogeStatements/LangSilvermanConjecture.lean`):
+
+- `AbelianVariety F` (`:107`): a proper, geometrically integral group object over `Spec F`; `RationalPoint A` (`:319`) with
+  its `AddCommGroup`.
+- `Embedding.canon` (`:332`): the canonical height, the limit of `h(nP)/n²`.
+- `Embedding.reg` (`:334`): the determinant of `(ĥ(Pᵢ + Pⱼ) − ĥ(Pᵢ) − ĥ(Pⱼ))/2`, the regulator.
+- `HeightGap` (`:359`): `ĥ(P) ≥ 1/B` off torsion, and at most `B(√(BT) + 1)^r` points of height at most `T` in any
+  subgroup `Γ` with `Module.rank ℤ Γ ≤ r`.
+- `SmoothModel`, `IsNeron` (`:223`, `:236`), `TopFormModel.archSqNorm` (`:32`): Néron models and the archimedean norm of a
+  top form, the Tamagawa and period terms.
+
+`HeightGap` does not give Mordell–Weil: it bounds points inside a subgroup of given rank and is consistent with infinite
+rank. Finite rank is the weak Mordell–Weil theorem, which his tree does not state. So on the arithmetic side of the BSD
+formula his statements supply the regulator, the torsion bound, the Néron model and the period, and Stoll supplies the
+finite rank and the 2-Selmer group. Neither supplies `L(E, s)`.
+
+## How BSD would work, from these pieces
+
+Write `r = rank E(ℚ)`, `s_p` for the corank of the `p^∞`-Selmer group, `a = ord_{s=1} L(E, s)`.
+
+1. `r ≤ s_p` always, by the Kummer map; equality is finiteness of `Ш[p^∞]`. Stoll's `card_range_μ` and
+   `pow_rank_le_card_of_range_μ_le` are this at `p = 2`.
+2. So the rank statement is two inequalities, `(A) s_p ≤ a` and `(B) a ≤ r`; together they give `r = s_p = a` and
+   `Ш[p^∞]` finite.
+3. `(A)`, Selmer bounded by the analytic order, is the Euler-system direction. It is a theorem for `a ≤ 1` (Kolyvagin,
+   Kato). The tree's nearest machinery is grh-compact's: `selmerModule ρ S L B`
+   (`Ports/GrhCompact/Lib/ClassField/Places/SelmerDefs.lean:76`) for any Galois representation, Bloch–Kato's local
+   condition (`Lib/PadicHodge/BlochKato/BlochKato.lean`), tied primes that shrink Selmer groups
+   (`New/Selmer/TwistTheorem.lean`), Ribet's method (`New/Selmer/RibetElement.lean`), group-ring elements interpolating
+   twisted Hecke values (`New/Selmer/ValueFamilies.lean`). There the blocks are Hecke characters of a CM field and the use
+   is "short Selmer groups give few congruences". For `E` the block is the 2-dimensional Tate module
+   (`Vendor/FLT/Definitions/Def_EllipticCurve_TateModule.lean` has `TateModule` and its `rep`); the order in those
+   group rings is an order in the twist variable, and nothing in the tree relates it to the order in `s`.
+4. `(B)`, points from vanishing, is a theorem only for `a ≤ 1` (Gross–Zagier, Heegner points). OpenAI's item 002 claims
+   all of BSD when `s_p ≤ 1` for some `p`. What is left is `s_p ≥ 2` for every `p`.
+5. The function-field model, which is where shtukas live: `L(E, s)` is the characteristic polynomial of Frobenius on
+   cohomology, `(A)` is Tate's inequality (cycle classes are Frobenius-fixed), and Yun–Zhang express the `r`-th derivative
+   as a self-intersection on shtukas with `r` legs. `(B)` there is the Tate conjecture, equivalently `Ш` finite, and it is
+   open there too. So a full shtuka theory over `ℚ` would give `(A)` and a derivative formula, not `(B)`.
+6. The tree's candidate, `AbsShtuka` (`Vendor/Whole/Dec14/AbsoluteShtuka/AbsoluteShtuka.lean`), has one leg; its
+   Čerednik–Drinfeld instance is a quaternion class set with the one-leg Hecke shift, which is where Gross's formula
+   (`a = 0`) and Gross–Zagier (`a = 1`) live. `Definitions/Def_RH_E8Hodge.lean` has the Hodge-index form on the
+   complement of the trivial lattice (the Mordell–Weil space of an elliptic surface). No object with two legs is in
+   the tree.
+
+The real content is `(B)` at `s_p ≥ 2`, then `(A)` at `a ≥ 2`. Everything else is known mathematics that exists in some
+Lean or can be stated on objects that do.
+
+## Plan
+
+Each step with what finishing it gives. Steps 1 to 4 put real objects under the statement; they prove nothing new. Step 5
+is the only place something new can show up.
+
+1. **Rank.** Bring Stoll's closure (the table above) to our pin at `Vendor/Whole/Dec19/MordellWeil/`. Gives
+   `rank E(ℚ)` as a number. Then his `SelmerGroup.lean` and `SelmerGroupNumberField.lean` (closure not yet walked) for
+   `r ≤ s_2`. Needs Tom's yes to fetch.
+2. **Regulator.** Walk the closure of Levent's `WeierstrassCurveProjective.lean` and `canonicalHeightLawsAndExistence`
+   in the Sutherland repository, and say its size before fetching anything. Gives `Reg(E)` and `ĥ` positive on
+   `E(ℚ)/tors` as his theorem applied to `E`.
+3. **Analytic rank.** From `IsModular E` and Mathlib's entire `L`-function of a cusp form
+   (`Mathlib/NumberTheory/ModularForms/LFunction.lean`, `differentiable_L`; which levels it covers is not yet checked),
+   define the order of vanishing at the centre. `IsModular E` stays a named hypothesis.
+4. **The statement and the sandwich.** `BSDRank E`, and a theorem that `(A)` and `(B)` for one `p` give it together with
+   `Ш[p^∞]` finite. This trades the conjecture for two named inputs; it is bookkeeping, and it fixes on real objects what
+   has to be proved.
+5. **Quick tests, on the tree's own one-leg moduli, no fetch.** For curves of rank 2 and 3 from LMFDB at several
+   conductors (389, 433, 571, 5077 and others), on the definite quaternion class set of that level: the Gross points and
+   the theta element in the group ring of a ring class group, and its order of vanishing in the augmentation ideal
+   against the rank (Mazur–Tate, Bertolini–Darmon). Sage is at `/usr/local/bin/sage`. This measures whether the one-leg
+   object sees rank 2 at all, and at what order.
+6. **Read for mechanism, no port.** Levent's project 14 (how the zeros are controlled, and whether a central value or a
+   multiplicity enters anywhere) and OpenAI's item 002 paper (what the converse uses), each read against `(A)` and `(B)`
+   at `s_p ≥ 2`, written into this folder.
+
 ## Resume here
 
-Waiting on Tom's yes to fetch the ten files above and the Mathlib files they need. Then: each file read end to end, placed
-at `Vendor/Whole/Dec19/MordellWeil/`, brought to our pin by mapping names (no lines dropped), built one target at a time,
-`#print axioms` on `fg_point_of_numberField`.
+Nothing fetched. Waiting on Tom for which of steps 1 and 5 goes first, and the yes that step 1's fetch needs.
