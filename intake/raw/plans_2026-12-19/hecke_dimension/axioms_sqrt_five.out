@@ -1,0 +1,8 @@
+'RH.Thesis.ThetaZerosLattice.jacobiTheta₂_eq_const_mul_thetaProd' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeDimension.thetaProd_ratio_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.sqrtFiveLog_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.sqrtFiveConst_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.hasWeightZeroForm_sqrtFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.not_finite_heckeSpace_zero_sqrtFive' depends on axioms: [propext, Classical.choice, Quot.sound]

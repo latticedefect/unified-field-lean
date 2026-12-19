@@ -266,6 +266,7 @@ AREA_OF_PREFIX = {
     'RH.GeneralSeat': 5,
     'RH.MordellWeil': 5, 'Alpoge.Corollaries': 5,
     'RH.HeckeDimension': 0, 'SelbergZeros': 0,
+    'RH.Thesis.ThetaZerosLattice': 0, 'RH.Thesis.ThetaLeeYang': 0,
     'RH.GeneralGLn': 5,
     'RH.RootlessCount': 5,
     'RH.HoleToLine': 5,

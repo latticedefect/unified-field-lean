@@ -2,13 +2,16 @@
 Copyright (c) 2026 the Brandt-FCC-Kerr framework authors.
 Released under Apache 2.0 license.
 -/
-import ThetaLeeYang
+import Vendor.Whole.Nov12.P2Theta.ThetaZeroLatticeBase  -- PORT: was `import ThetaLeeYang` (needs the SpherePacking corpus); the two lemmas used are moved here
 import Mathlib.NumberTheory.ModularForms.DedekindEta
 import Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn
 import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.Meromorphic.Order
 import Mathlib.Analysis.Complex.Liouville
 import Mathlib.Analysis.Complex.RemovableSingularity
+import Mathlib.Topology.Algebra.Module.Cardinality  -- PORT: `Set.Countable.dense_compl` lives here at our pin
+import Mathlib.MeasureTheory.Integral.DominatedConvergence  -- PORT: for `integral_jacobiTheta₂_eq_one`
+import Mathlib.Analysis.SpecialFunctions.Integrals.Basic  -- PORT: for `integral_jacobiTheta₂_eq_one`
 
 /-!
 # RH.Thesis.ThetaZerosLattice — the zero set of `jacobiTheta₂ (·) τ` is exactly the lattice
@@ -94,7 +97,7 @@ Fix `τ` with `Im τ > 0`, write `q = e^{πiτ}` (`|q| < 1`) and `w = e^{2πiz}`
 6. Therefore the zeros of `θ(·;τ)` are exactly the zeros of `P`: `ThetaZerosLattice` holds, and
    `ThetaLeeYang.theta_zeros_re_half` becomes unconditional.
 
-Order of work for the sorry-filler: `thetaFactor_ne_zero_iff` → `summable_norm_thetaFactor_sub_one`
+Order of work for the proofs: `thetaFactor_ne_zero_iff` → `summable_norm_thetaFactor_sub_one`
 → `thetaProd_ne_zero_of_forall_factor_ne_zero` → `thetaProd_eq_zero_iff` →
 `thetaProd_zero_iff_lattice` → `thetaProd_differentiable` → `thetaProd_add_one` →
 `thetaProd_add_tau` → `analyticOrderAt_thetaProd_eq_one` → `exists_entire_ratio` →
@@ -1091,6 +1094,45 @@ theorem ratio_const {τ : ℂ} (hτ : 0 < τ.im) {F : ℂ → ℂ} (hF : Differe
     rw [goal_eq, step1, step2]
   exact fun z w => hF.apply_eq_apply_of_bounded (hFK_bounded.subset hrange_sub) z w
 
+-- PORT: replaces the use of `ThetaLeeYang.theta_half_periods` (SpherePacking corpus) below.
+/-- `∫₀¹ θ(x;τ) dx = 1` for `0 < Im τ`: only the `n = 0` term of the theta series survives
+integration over a period, so `θ(·;τ)` is not identically zero. -/
+theorem integral_jacobiTheta₂_eq_one {τ : ℂ} (hτ : 0 < τ.im) :
+    ∫ x in (0 : ℝ)..1, jacobiTheta₂ (x : ℂ) τ = 1 := by
+  have hnorm : ∀ (n : ℤ) (x : ℝ), ‖jacobiTheta₂_term n (x : ℂ) τ‖ = ‖jacobiTheta₂_term n 0 τ‖ := by
+    intro n x; simp [norm_jacobiTheta₂_term]
+  have hsum : Summable fun n : ℤ => ‖jacobiTheta₂_term n 0 τ‖ :=
+    ((summable_jacobiTheta₂_term_iff 0 τ).mpr hτ).norm
+  have hcont : ∀ n : ℤ, Continuous fun x : ℝ => jacobiTheta₂_term n (x : ℂ) τ := by
+    intro n; unfold jacobiTheta₂_term; fun_prop
+  rw [intervalIntegral.integral_of_le zero_le_one]
+  have hint : ∀ n : ℤ, MeasureTheory.Integrable (fun x : ℝ => jacobiTheta₂_term n (x : ℂ) τ)
+      (MeasureTheory.volume.restrict (Set.Ioc (0 : ℝ) 1)) :=
+    fun n => (hcont n).integrableOn_Icc.mono_set Set.Ioc_subset_Icc_self
+  have hsum2 : Summable fun n : ℤ => ∫ x in Set.Ioc (0 : ℝ) 1, ‖jacobiTheta₂_term n (x : ℂ) τ‖ := by
+    simp_rw [hnorm]; simpa using hsum
+  have key := MeasureTheory.integral_tsum_of_summable_integral_norm hint hsum2
+  unfold jacobiTheta₂
+  rw [← key]
+  have hterm : ∀ n : ℤ, ∫ x in Set.Ioc (0 : ℝ) 1, jacobiTheta₂_term n (x : ℂ) τ =
+      if n = 0 then 1 else 0 := by
+    intro n
+    rw [← intervalIntegral.integral_of_le zero_le_one]
+    split_ifs with h
+    · subst h; simp [jacobiTheta₂_term]
+    · have : (fun x : ℝ => jacobiTheta₂_term n (x : ℂ) τ) =
+          fun x : ℝ => cexp (π * I * n ^ 2 * τ) * cexp ((2 * π * I * n) * x) := by
+        funext x; unfold jacobiTheta₂_term; rw [← Complex.exp_add]; ring_nf
+      rw [this, intervalIntegral.integral_const_mul, integral_exp_mul_complex]
+      · have h1 : cexp (2 * π * I * n) = 1 := by
+          rw [show 2 * π * I * n = n * (2 * π * I) by ring]
+          exact Complex.exp_int_mul_two_pi_mul_I n
+        simp [h1]
+      · have : (n : ℂ) ≠ 0 := by exact_mod_cast h
+        simp [this, Real.pi_ne_zero, I_ne_zero]
+  simp_rw [hterm]
+  simp
+
 /-- **`θ(·;τ) = c · P` with `c ≠ 0`.** -/
 theorem jacobiTheta₂_eq_const_mul_thetaProd {τ : ℂ} (hτ : 0 < τ.im) :
     ∃ c : ℂ, c ≠ 0 ∧ ∀ z : ℂ, jacobiTheta₂ z τ = c * thetaProd τ z := by
@@ -1098,26 +1140,12 @@ theorem jacobiTheta₂_eq_const_mul_thetaProd {τ : ℂ} (hτ : 0 < τ.im) :
   obtain ⟨hp1, hpτ⟩ := ratio_periodic hτ hF hθ
   have hconst := ratio_const hτ hF hp1 hpτ
   refine ⟨F 0, fun hc => ?_, fun z => by rw [hθ z, hconst z 0]⟩
-  have h0 := hθ 0
-  rw [hc, zero_mul] at h0
-  exact (RH.Thesis.ThetaLeeYang.theta_half_periods ⟨τ, hτ⟩).1 h0
-
-/-! ## Step 6: the target -/
-
-/-- **The triple-product converse.** Every zero of `jacobiTheta₂ (·) τ`, `Im τ > 0`, lies on
-`½ + τ/2 + ℤ + ℤτ`. Discharges `RH.Thesis.ThetaLeeYang.ThetaZerosLattice`. -/
-theorem thetaZerosLattice_holds : RH.Thesis.ThetaLeeYang.ThetaZerosLattice := by
-  intro τ hτ z hz
-  obtain ⟨c, hc, hθ⟩ := jacobiTheta₂_eq_const_mul_thetaProd hτ
-  have heq : (0 : ℂ) = c * thetaProd τ z := by rw [← hz]; exact hθ z
-  have hPz : thetaProd τ z = 0 := (mul_eq_zero.mp heq.symm).resolve_left hc
-  exact (thetaProd_zero_iff_lattice hτ z).mp hPz
-
-/-- **The theta chain is Lee–Yang on `Re z = ½ + ℤ`, unconditionally** (S16's
-`theta_zeros_re_half` with its hypothesis discharged by `thetaZerosLattice_holds`). -/
-theorem theta_zeros_re_half_unconditional {τ : ℂ} (hτ : 0 < τ.im) (hre : τ.re = 0)
-    {z : ℂ} (hz : jacobiTheta₂ z τ = 0) : ∃ m : ℤ, z.re = 1 / 2 + m :=
-  RH.Thesis.ThetaLeeYang.theta_zeros_re_half thetaZerosLattice_holds hτ hre hz
+  -- PORT: was `(RH.Thesis.ThetaLeeYang.theta_half_periods ⟨τ, hτ⟩).1 (hθ 0 …)`; now: `c = 0` makes
+  -- `θ(·;τ)` vanish identically, against `integral_jacobiTheta₂_eq_one`.
+  have hzero : ∀ z : ℂ, jacobiTheta₂ z τ = 0 := fun z => by rw [hθ z, hconst z 0, hc, zero_mul]
+  have h1 := integral_jacobiTheta₂_eq_one hτ
+  simp only [hzero, intervalIntegral.integral_zero] at h1
+  exact zero_ne_one h1
 
 end
 

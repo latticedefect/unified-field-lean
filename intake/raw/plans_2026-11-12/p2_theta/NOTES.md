@@ -188,3 +188,14 @@ weight; it depends on the schedule. Nothing here decides which schedule, if any,
 Not built: the gap list's other G2 family, the `N`-term truncations `Φ_N` and the transforms `∫_{u>0} Φ_N(u) cos(zu) du` (a door
 through `rh_of_deBruijn_sequence` would need their differentiability in `z`, a parametric-integral proof like the vendored
 `H_differentiable'`).
+
+## 2026-12-19: `ThetaZerosLattice.lean` is in the tree
+
+`ThetaZerosLattice.lean` moved to `Vendor/Whole/Nov12/P2Theta/ThetaZerosLattice.lean` (module
+`Vendor.Whole.Nov12.P2Theta.ThetaZerosLattice`), for `RH.HeckeDimension.thetaProd_ratio_S` and the width `√5`
+(`intake/raw/plans_2026-12-19/hecke_dimension/NOTES.md`). `jacobiTheta₂_zero_lattice` and the six declarations before it
+moved out of `ThetaLeeYang.lean` to `Vendor/Whole/Nov12/P2Theta/ThetaZeroLatticeBase.lean`, same names; `ThetaLeeYang.lean`
+imports that module. The last two theorems of `ThetaZerosLattice.lean` (`thetaZerosLattice_holds`,
+`theta_zeros_re_half_unconditional`) are stated on `ThetaLeeYang`, which needs the SpherePacking corpus; they are in
+`ThetaZerosLatticeTarget.lean` here, not built. In the moved file the step `θ(0; τ) ≠ 0` is now
+`integral_jacobiTheta₂_eq_one`, and one comment was reworded for the scan.

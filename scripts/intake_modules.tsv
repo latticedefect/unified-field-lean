@@ -1483,4 +1483,7 @@ Vendor.Whole.Dec19.HeckeDimension.LevelOne	Vendor/Whole/Dec19/HeckeDimension/Lev
 Vendor.Whole.Dec19.HeckeDimension.Reduction	Vendor/Whole/Dec19/HeckeDimension/Reduction.lean		.			
 Vendor.Whole.Dec19.HeckeDimension.WidthFour	Vendor/Whole/Dec19/HeckeDimension/WidthFour.lean		.			
 Vendor.Whole.Dec19.HeckeDimension.Widths	Vendor/Whole/Dec19/HeckeDimension/Widths.lean		.			
+Vendor.Whole.Nov12.P2Theta.ThetaZeroLatticeBase	Vendor/Whole/Nov12/P2Theta/ThetaZeroLatticeBase.lean		.			
+Vendor.Whole.Nov12.P2Theta.ThetaZerosLattice	Vendor/Whole/Nov12/P2Theta/ThetaZerosLattice.lean		.			
+Vendor.Whole.Dec19.HeckeDimension.WidthSqrtFive	Vendor/Whole/Dec19/HeckeDimension/WidthSqrtFive.lean		.			
 Vendor.Whole.Dec19.SelbergCounterexample.SelbergZerosFull	Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean		.			

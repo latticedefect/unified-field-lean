@@ -3,11 +3,11 @@
 Tom, 2026-12-19: "prove Hecke's dimension theorem in Lean" (after `selberg_counterexample/NOTES.md` cited it from memory
 of the literature for the record's ladder).
 
-Then: "Do level one"; "Do the reduction for InfiniteAboveCusp"; "Do the weight-zero form at width 4"; "Do the same construction at other widths".
+Then: "Do level one"; "Do the reduction for InfiniteAboveCusp"; "Do the weight-zero form at width 4"; "Do the same construction at other widths"; "I don't think you are using the avaliable constructions"; "prove it in lean".
 
 The Lean is in the tree, namespace `RH.HeckeDimension`: `Vendor/Whole/Dec19/HeckeDimension/HeckeSpace.lean` (13 theorems,
-9 definitions), `…/Widths.lean` (38 theorems, 5 definitions), `…/WidthFour.lean` (48 theorems, 12 definitions), `…/Reduction.lean` (12 theorems, 3 definitions) and `…/LevelOne.lean` (13 theorems, 4 definitions), standard axioms (`axioms.out`,
-`axioms_level_one.out`, `axioms_reduction.out`, `axioms_width_four.out`, `axioms_widths.out`). **The theorem is stated, not proved**: the spaces are defined, four propositions state its
+9 definitions), `…/WidthSqrtFive.lean` (66 theorems, 11 definitions), `…/Widths.lean` (38 theorems, 5 definitions), `…/WidthFour.lean` (48 theorems, 12 definitions), `…/Reduction.lean` (12 theorems, 3 definitions) and `…/LevelOne.lean` (13 theorems, 4 definitions), standard axioms (`axioms.out`,
+`axioms_level_one.out`, `axioms_reduction.out`, `axioms_width_four.out`, `axioms_widths.out`, `axioms_sqrt_five.out`). **The theorem is stated, not proved**: the spaces are defined, four propositions state its
 parts, and what is proved is listed below, the rung `q = 3` among it. No receipt.
 
 ## The goal
@@ -153,6 +153,36 @@ product; the tree has `Ports/GrhCompact/Lib/CM/Sigma/{SigmaFunction, CurveTheta}
 `…/CM/KroneckerLimit/LogTheta.lean` (found, not opened beyond the header of the last), and four `Vendor` files that
 mention the triple product (not opened).
 
+### Width `√5`, proved (`WidthSqrtFive.lean`; Tom: "prove it in lean")
+
+The input the units needed was already in the record: `intake/raw/plans_2026-11-12/p2_theta/ThetaZerosLattice.lean`,
+`jacobiTheta₂_eq_const_mul_thetaProd` (`θ(z; τ) = c(τ) · thetaProd τ z`, `c ≠ 0`: Jacobi's triple product up to a constant
+in `τ`). It is now in the tree, `Vendor/Whole/Nov12/P2Theta/ThetaZerosLattice.lean`, with
+`…/ThetaZeroLatticeBase.lean` (seven declarations cut out of `ThetaLeeYang.lean`, Mathlib only). Its step
+`θ(0; τ) ≠ 0` came from the SpherePacking corpus, which is not here; it is replaced by
+`integral_jacobiTheta₂_eq_one` (`∫₀¹ θ(x; τ) dx = 1`). Its last two theorems are stated on `ThetaLeeYang` and stay in
+that intake folder as `ThetaZerosLatticeTarget.lean`. `PORT_LOG_sqrt5.md` lists every change.
+
+With `w = τ/√5`, `Q = e^{2πiw}`, `ζ = e^{2πi/5}`, `A_g = Σ_{m≥1} (log(1 − ζ^g Q^m) + log(1 − ζ^{−g} Q^m))`,
+`B_g = Σ_{m≥0} (log(1 − Q^{5m+g}) + log(1 − Q^{5m+5−g}))`:
+
+`sqrtFiveLog τ = 20 log φ − 6 log 5 + 20 (B₁ − B₂ − A₁ + A₂)(w) + 24 (logSum w − logSum 5w)`, `sqrtFiveForm = sqrtFiveLog²`.
+
+- `thetaProd_ratio_S`: `thetaProd t z₁ / thetaProd t z₂ = exp(−πi(z₁² − z₂²)/t) · thetaProd (−1/t) (z₁/t) / thetaProd (−1/t) (z₂/t)`
+  (the record's theorem and Mathlib's `jacobiTheta₂_functional_equation`; the constants cancel in the ratio).
+- `sqrtFive_exchange`: `φ e^{2πiw/5} e^{B₁(w)} e^{A₂(s)} = e^{A₁(s)} e^{B₂(w)}` with `s = −1/(5w)`: the quotient of the two units
+  of level 5 with residues `±1`, `±2` goes to the quotient of the two root-of-unity units, with the golden ratio as the
+  constant (`1 + ζ⁻¹ = φ e^{−πi/5}`).
+- `sqrtFiveLog_vadd` (period `√5`), `sqrtFiveLog_S` (`U(−1/τ) = −U(τ)`), `sqrtFiveLog_I`.
+- `sqrtFiveConst_ne_zero`: `20 log φ − 6 log 5 ≠ 0`, i.e. `φ²⁰ ≠ 5⁶`, from `x² = x + 1`.
+- `sqrtFiveForm_mem`, `isWeightZeroForm_sqrtFive`, **`hasWeightZeroForm_sqrtFive`**,
+  `not_finite_heckeSpace_zero_sqrtFive`.
+
+`5` is prime, so this width is outside `Widths.lean`. Tested numerically first (`scratch/width_sqrt5_log.py`,
+`width_sqrt5.py`, `prime_widths.py`). Statements fixed here, proofs by an Opus agent, checked afterwards (statements as
+fixed, rebuilt, axioms printed, the 102 declarations of the three modules compared with the tree's indexes: none in
+common). The other primes and prime squares (`7, 9, 11, 13, …`) pass the same numerical test and are not proved.
+
 ## What each part needs, and what the pin has
 
 - **Level one** (`q = 3`, `λ = 1`): done for even natural `k` and sign `(−1)^{k/2}` (above). Left at this rung: odd and
@@ -171,7 +201,8 @@ mention the triple product (not opened).
 
 ## Resume here
 
-Tom's choice of which part goes next. Above the cusp, still open: widths `√N` with `N` prime or a prime square, and
+Tom's choice of which part goes next. Above the cusp, still open: widths `√N` with `N` prime or a prime square other
+than 5 (the same proof with the units of level `N`; `thetaProd_ratio_S` is general), and
 widths with `λ²` not a natural number (Hecke's mapping function); positive weights at the widths `√N` reached (a
 non-zero form there: `exp(s (L(aτ) + L(τ/a)))` has weight `24 s` and sign 1, and period `λ` when `s (m + n)` is an
 integer; it needs the bound `‖Δ‖ ≤ C (Im τ)^{-6}`-type growth, not done); the sign `−1`. Then `VanishOffLadder`; the
