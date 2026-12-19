@@ -27,6 +27,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.RungSeries
 import Vendor.Whole.Dec18.TurokCmHartnollMp.BerryPhase
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CayleyDickson
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessRungs
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessWords
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessCount
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -497,3 +499,75 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessRungs
 #print axioms RH.RootlessRungs.thetaBW_coeff_two
 #print axioms RH.RootlessRungs.photon_rootless
 #print axioms RH.RootlessRungs.rootless_rungs
+#print axioms RH.RootlessCount.rm_R
+#print axioms RH.RootlessCount.rm_w8_0
+#print axioms RH.RootlessCount.rm_w8_1
+#print axioms RH.RootlessCount.rm_w8_2
+#print axioms RH.RootlessCount.rm_w8_3
+#print axioms RH.RootlessCount.rm_w8_4
+#print axioms RH.RootlessCount.rm_w8_5
+#print axioms RH.RootlessCount.rm_w8_6
+#print axioms RH.RootlessCount.rm_w8_7
+#print axioms RH.RootlessCount.rm_w8_8
+#print axioms RH.RootlessCount.rm_w8_9
+#print axioms RH.RootlessCount.rm_w8_10
+#print axioms RH.RootlessCount.rm_w8_11
+#print axioms RH.RootlessCount.rm_w8_12
+#print axioms RH.RootlessCount.rm_w8_13
+#print axioms RH.RootlessCount.rm_w8_14
+#print axioms RH.RootlessCount.rm_w8_15
+#print axioms RH.RootlessCount.qr_R
+#print axioms RH.RootlessCount.qr_w8_0
+#print axioms RH.RootlessCount.qr_w8_1
+#print axioms RH.RootlessCount.qr_w8_2
+#print axioms RH.RootlessCount.qr_w8_3
+#print axioms RH.RootlessCount.qr_w8_4
+#print axioms RH.RootlessCount.qr_w8_5
+#print axioms RH.RootlessCount.qr_w8_6
+#print axioms RH.RootlessCount.qr_w8_7
+#print axioms RH.RootlessCount.qr_w8_8
+#print axioms RH.RootlessCount.qr_w8_9
+#print axioms RH.RootlessCount.qr_w8_10
+#print axioms RH.RootlessCount.qr_w8_11
+#print axioms RH.RootlessCount.qr_w8_12
+#print axioms RH.RootlessCount.qr_w8_13
+#print axioms RH.RootlessCount.qr_w8_14
+#print axioms RH.RootlessCount.qr_w8_15
+#print axioms RH.RootlessCount.countR_spec
+#print axioms RH.RootlessCount.countR_split
+#print axioms RH.RootlessCount.countR_sixteen
+#print axioms RH.RootlessCount.vecNat_natOf
+#print axioms RH.RootlessCount.natOf_bijective
+#print axioms RH.RootlessCount.sum_fun_eq_range
+#print axioms RH.RootlessCount.wt_vecNat
+#print axioms RH.RootlessCount.count_w8
+#print axioms RH.RootlessCount.rm_w8
+#print axioms RH.RootlessCount.qr_w8
+#print axioms RH.RootlessCount.z2cases
+#print axioms RH.RootlessCount.single_two_mem32
+#print axioms RH.RootlessCount.oneVec_mem
+#print axioms RH.RootlessCount.fourVec_mem
+#print axioms RH.RootlessCount.octVec_mem
+#print axioms RH.RootlessCount.shell_cases
+#print axioms RH.RootlessCount.oneVec_injective
+#print axioms RH.RootlessCount.fourVec_support
+#print axioms RH.RootlessCount.fourVec_injective
+#print axioms RH.RootlessCount.octVec_injective
+#print axioms RH.RootlessCount.card_signs
+#print axioms RH.RootlessCount.card_oneDom
+#print axioms RH.RootlessCount.card_fourDom
+#print axioms RH.RootlessCount.card_OctSign
+#print axioms RH.RootlessCount.oneVec_zero_odd
+#print axioms RH.RootlessCount.fourVec_zero_even
+#print axioms RH.RootlessCount.octVec_zero_even
+#print axioms RH.RootlessCount.octVec_ne_four
+#print axioms RH.RootlessCount.fourVec_at
+#print axioms RH.RootlessCount.shell_ncard
+#print axioms RH.RootlessCount.rm_codeData
+#print axioms RH.RootlessCount.qr_sel
+#print axioms RH.RootlessCount.rowCode_qr_eq
+#print axioms RH.RootlessCount.qr_codeData
+#print axioms RH.RootlessCount.rm_shell_ncard
+#print axioms RH.RootlessCount.qr_shell_ncard
+#print axioms RH.RootlessCount.rm_theta_two
+#print axioms RH.RootlessCount.qr_theta_two

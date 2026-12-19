@@ -410,9 +410,7 @@ summand to a congruence.
   none. Inputs: `RH.CodeDescent.rm_middle_even_unimodular` and `rm_minWeight` (minimum weight 8);
   `RH.PrimeLadder.qr_evenUnimodular`, `qr31_minWeight` and `qr31_roots`.
 - `thetaBW_coeff_two`: `Θ_BW = E₁₆ − (16320/3617)E₄Δ` has `r(2) = 146880`, from `bw_coeff_prime` at 2 and
-  `a₁₆(2) = 216`. Quick test, not Lean: both codes' 65536 words from the record's masks (`rmMasksF`, `qrBasisF`) have
-  weight distribution `1, 620, 13888, 36518, 13888, 620, 1`. So each glued lattice has
-  `4·C(32, 2) + 128·620 + 2¹⁶ = 146880` norm-4 vectors, the same number.
+  `a₁₆(2) = 216`.
 - `photon_rootless`: the doubling's Eisenstein block at the rootless rungs is `[12](1 + p¹¹)` at 24 and
   `[16](1 + p¹⁵)` at 32.
 - `rootless_rungs` (the seam):
@@ -426,7 +424,26 @@ summand to a congruence.
   the cusp form instead of sitting beside it.
 - Cited, not proved: that the theta series of a glued lattice is a level-one weight-16 form (the theta transformation).
   With it, `RH.LeechLock.bw_theta_unique` makes it `Θ_BW`.
-- Not in Lean: the 146880 count inside the glued lattice (it needs `A₈ = 620` as a kernel count).
+
+**The 146880, counted** (Tom: "Count 146880 first"). Lean at `Vendor/Whole/Dec18/TurokCmHartnollMp/RootlessWords.lean` and
+`RootlessCount.lean` (`RH.RootlessCount`, 72 theorems, standard axioms).
+- `rm_w8_c`, `qr_w8_c` (`RootlessWords`): the kernel counts the weight-8 words over all `2¹⁶` words of each mask basis
+  (`rmMasksF`, `qrBasisF`, word `k` = `wordOfF 16 g k`), in sixteen chunks of 4096 (`countR`, `decide +kernel`, axiom
+  `propext` only; one pass of all 65536 hits the kernel's deterministic timeout). The chunk counts are
+  `108, 64, 64, 0, 32, …` for `RM(2, 5)` and `53, 58, 60, 54, …` for `QR(31)`, 620 each.
+- `rm_R`, `qr_R`: explicit right inverses, so distinct messages give distinct words.
+- `count_w8`, `rm_w8`, `qr_w8`: the chunks are the number of messages `v` with `wt(v G) = 8`: 620.
+- `qr_sel`, `rowCode_qr_eq`: the mask basis of `QR(31)` is rows 0–14 and 31 of `qrGenF`, so it spans the same code.
+- `shell_cases`, `shell_ncard` (generic: a self-dual doubly-even code of length 32 with minimum weight 8 and 620
+  weight-8 words). The vectors with `z·z = 32` of the glued lattice are exactly:
+  - `oneVec`, `(±1³²)`, `−1` on a codeword: 65536;
+  - `fourVec`, `(±4², 0³⁰)`: 1984;
+  - `octVec`, `(±2⁸, 0²⁴)`, a weight-8 word with an even set of minus signs: `620·128 = 79360`.
+
+  This is the record's Leech count (`RH.LeechLattice.leechMin_ncard`, 98304 + 1104 + 97152) carried to rank 32.
+- `rm_shell_ncard`, `qr_shell_ncard`: 146880 in each glued lattice.
+- `rm_theta_two`, `qr_theta_two`: the counts of norm 2 and norm 4, `0` and `146880`, equal the `q¹` and `q²`
+  coefficients of `Θ_BW`.
 
 Details in `HARTNOLL_READING.md`.
 
