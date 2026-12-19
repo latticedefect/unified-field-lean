@@ -575,6 +575,20 @@ cancellation itself, which Deligne gets from the positivity of the Rankin square
 What is left is exactly the uniformity: an error that does not grow with `k`. Deligne gets it from Weil I on the Kuga–Sato
 powers (Lefschetz pencils, and Rankin positivity with big monodromy on the pencil's vanishing cycles).
 
+**Weil I, started** (Tom: "Start on it"). The plan is `WEIL_I.md`: Deligne's chain, step by step against the tree. Lean at
+`Vendor/Whole/Dec18/TurokCmHartnollMp/WeilOne.lean` (`RH.WeilOne`, 8 theorems, standard axioms), the analytic core of
+the Main Lemma (Weil I 3.2).
+- `mean_sq_tendsto`: for distinct units `uᵢ`, the Cesàro mean of `‖∑ cᵢuᵢⁿ‖²` tends to `∑ ‖cᵢ‖²`.
+- `norm_pow_le_of_bounded` (extraction): `‖∑ cᵢλᵢⁿ‖^r ≤ C Rⁿ` for every `n`, with distinct bases and nonzero
+  coefficients, gives `‖λᵢ‖^r ≤ R`.
+- `exists_pos_dominant` (Pringsheim positivity): if `∑ cᵢλᵢⁿ ≥ 0` is real for every `n`, the largest modulus `M` is a
+  base and its coefficient is a positive real.
+- `pointwise_purity` (Main Lemma, analytic core): the global point sums of `F^{⊗2k}` are nonnegative (Rankin), their
+  positive dominant bases are at most `q^{kβ+1}` (the weight of `H²_c`), and they dominate the `2k`-th powers of the
+  local traces (Euler). Then every local eigenvalue has `‖α‖² ≤ q^β`.
+Nodes still to build (`WEIL_I.md`): the trace formula with coefficients for a curve, `H²_c` of `F^{⊗2k}` as
+coinvariants, Lefschetz pencils with vanishing cycles and big monodromy, the induction on dimension, the Kuga–Sato model.
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional

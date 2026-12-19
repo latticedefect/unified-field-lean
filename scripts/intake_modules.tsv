@@ -1439,6 +1439,7 @@ Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors	Vendor/Whole/Dec18/TurokCmHa
 Vendor.Whole.Dec18.TurokCmHartnollMp.LefschetzTau	Vendor/Whole/Dec18/TurokCmHartnollMp/LefschetzTau.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.TowerCancellation	Vendor/Whole/Dec18/TurokCmHartnollMp/TowerCancellation.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.RankinPower	Vendor/Whole/Dec18/TurokCmHartnollMp/RankinPower.lean		.			
+Vendor.Whole.Dec18.TurokCmHartnollMp.WeilOne	Vendor/Whole/Dec18/TurokCmHartnollMp/WeilOne.lean		.			
 Vendor.Whole.Dec19.MordellWeil.MathlibFormula	Vendor/Whole/Dec19/MordellWeil/MathlibFormula.lean		.			
 Vendor.Whole.Dec19.MordellWeil.MathlibPoint	Vendor/Whole/Dec19/MordellWeil/MathlibPoint.lean		.			
 Vendor.Whole.Dec19.MordellWeil.MathlibAddSubMap	Vendor/Whole/Dec19/MordellWeil/MathlibAddSubMap.lean		.			

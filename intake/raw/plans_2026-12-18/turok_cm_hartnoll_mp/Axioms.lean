@@ -39,6 +39,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LefschetzTau
 import Vendor.Whole.Dec18.TurokCmHartnollMp.TowerCancellation
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RankinPower
+import Vendor.Whole.Dec18.TurokCmHartnollMp.WeilOne
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -690,3 +691,11 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.RankinPower
 #print axioms RH.RankinPower.abs_towerSum_le
 #print axioms RH.RankinPower.tau_window
 #print axioms RH.RankinPower.exact_balance
+#print axioms RH.WeilOne.mean_pow_tendsto_zero
+#print axioms RH.WeilOne.mean_one_tendsto
+#print axioms RH.WeilOne.mean_sq_tendsto
+#print axioms RH.WeilOne.tendsto_zero_of_pow_tendsto_zero
+#print axioms RH.WeilOne.norm_pow_le_of_bounded
+#print axioms RH.WeilOne.cesaro_complex
+#print axioms RH.WeilOne.exists_pos_dominant
+#print axioms RH.WeilOne.pointwise_purity
