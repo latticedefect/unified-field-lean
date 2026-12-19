@@ -1,0 +1,5 @@
+'RH.HeckeDimension.linearIndependent_pow_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.not_finite_of_weightZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.infiniteAboveCusp_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.not_finite_even_of_weightZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.not_hasWeightZeroForm_one' depends on axioms: [propext, Classical.choice, Quot.sound]

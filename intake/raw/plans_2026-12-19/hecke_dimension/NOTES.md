@@ -3,11 +3,11 @@
 Tom, 2026-12-19: "prove Hecke's dimension theorem in Lean" (after `selberg_counterexample/NOTES.md` cited it from memory
 of the literature for the record's ladder).
 
-Then: "Do level one".
+Then: "Do level one"; "Do the reduction for InfiniteAboveCusp".
 
 The Lean is in the tree, namespace `RH.HeckeDimension`: `Vendor/Whole/Dec19/HeckeDimension/HeckeSpace.lean` (13 theorems,
-9 definitions) and `…/LevelOne.lean` (13 theorems, 4 definitions), standard axioms (`axioms.out`,
-`axioms_level_one.out`). **The theorem is stated, not proved**: the spaces are defined, four propositions state its
+9 definitions), `…/Reduction.lean` (12 theorems, 3 definitions) and `…/LevelOne.lean` (13 theorems, 4 definitions), standard axioms (`axioms.out`,
+`axioms_level_one.out`, `axioms_reduction.out`). **The theorem is stated, not proved**: the spaces are defined, four propositions state its
 parts, and what is proved is listed below, the rung `q = 3` among it. No receipt.
 
 ## The goal
@@ -56,6 +56,26 @@ proposition `FiniteOnLadder` at `q = 3`: that one is for every real `k` and ever
 the space is zero or is a space with a multiplier system, are not treated). The six statements were fixed here and the
 proofs filled by an Opus agent; checked afterwards: the statements are as fixed, the module rebuilt, axioms printed.
 
+### The reduction above the cusp (`Reduction.lean`)
+
+- `IsWeightZeroForm λ h`: `h` is a Hecke form of width `λ`, weight 0, sign 1, and is not constant. `HasWeightZeroForm λ`.
+- `linearIndependent_pow_mul`: for such an `h` and a non-zero `f ∈ M(λ, k, γ)`, the forms `hⁿ f` are linearly independent.
+  A relation is `p(h) f ≡ 0`; `f ≢ 0` on the connected half-plane gives `p(h) ≡ 0`
+  (`eval_eq_zero_of_mul_eq_zero`, Mathlib's `AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero`); then `h` maps a connected
+  set into the finite root set of `p`, so it is constant (`const_of_eval_eq_zero`).
+- `not_finite_of_weightZero`: `HasWeightZeroForm λ` and `M(λ, k, γ) ≠ 0` give `M(λ, k, γ)` not finite-dimensional.
+- `infiniteAboveCusp_of`: `InfiniteAboveCusp` from two inputs, `∀ λ > 2, HasWeightZeroForm λ` and `NonzeroAboveCusp`
+  (every space of positive weight and sign `±1` above the cusp is non-zero).
+- `not_finite_even_of_weightZero`: at widths `2n` and weights `m/2` with sign 1 the second input is
+  `heckeSpace_even_ne_bot`, so only `HasWeightZeroForm (2n)` is needed.
+- `not_hasWeightZeroForm_one`: at width 1 there is none (Mathlib's `levelOne_weight_zero_const` through
+  `exists_modularForm_of_isHeckeForm` at weight 0).
+
+So `InfiniteAboveCusp` is now exactly two existence statements. Neither is proved: the invariant function is Hecke's
+mapping function, and the non-zero forms come from it too (powers of its derivative); at even widths and half-integral
+weights the second is done. The statements were fixed here and the proofs filled by an Opus agent; checked afterwards:
+statements as fixed, module rebuilt, axioms printed.
+
 ## What each part needs, and what the pin has
 
 - **Level one** (`q = 3`, `λ = 1`): done for even natural `k` and sign `(−1)^{k/2}` (above). Left at this rung: odd and
@@ -67,12 +87,12 @@ proofs filled by an Opus agent; checked afterwards: the statements are as fixed,
 - **`InfiniteAboveCusp`**: Mathlib's `Analysis/Complex/RiemannMapping.lean` at our pin holds partial private lemmas only
   (its header says so); Hecke's proof also needs boundary correspondence and Schwarz reflection. A reduction that is
   within reach: a non-constant `h ∈ M(λ, 0, 1)` and one non-zero `f ∈ M(λ, k, γ)` give infinitely many independent
-  `hⁿ f`; then only the existence of `h` is left.
+  `hⁿ f` (done, above); what is left is the existence of `h` at each width above 2, and `NonzeroAboveCusp`.
 - Not searched for outside beyond one web search (no Lean formalization of Hecke groups found). The exact dimension
   formulas (`1 + ⌊(k + γ − 1)/4⌋` at the cusp; `1 + ⌊(m + (γ − 1)/2)/q⌋` with `k = 4m/(q − 2) + 1 − γ` on the ladder) are
   from memory, checked only against level one, and are not in the Lean.
 
 ## Resume here
 
-Tom's choice of which part goes next: the reduction for `InfiniteAboveCusp`; `VanishOffLadder`; the valence formula
-last.
+Tom's choice of which part goes next: a non-constant weight-zero form above the cusp (at one width, such as 4, or in
+general); `VanishOffLadder`; the valence formula last.
