@@ -282,7 +282,23 @@ absolutely convergent product: `Γ_p` mixes `p^{−s}` with `p^{s−1}`, and no 
   `Re s > 1`, the Euler product over all primes converges. Conjugation sends the `+` chirality at `s` to the `−`
   chirality at `s̄` at every place and at ∞ at once.
 
-Not proved: the functional equation that carries `s` to `1 − s` across the half line (the analytic continuation).
+**The functional equation across the half line** (Tom: "prove the functional equation across the half line").
+`HalfLineFE` (`RH.HalfLineFE`, 15 theorems) builds on Mathlib's completed `L`-function of a modular form,
+`ModularForm.Λ`. It is the Mellin transform of `f(it)`, entire for cusp forms, and equal to `π^{−s}Γ(s)∑ a(n)(2n/h)^{−s}`
+for `Re s > k/2 + 1`.
+- `translate_S`, `symm_Λ_eq`, `functional_equation`: at level one `f∣S = f`, so Mathlib's abstract functional equation
+  closes to `Λ(k − s) = i^k Λ(s)` for every cusp form of weight `k > 0`.
+- `Λn`, `across_half_line`, `Λn_differentiable`: shifted by the spin axis, `Λ̃(s) = Λ(s + spinAxis k)` is entire and
+  satisfies `Λ̃(1 − s) = i^k Λ̃(s)`. The reflection is across `Re s = ½`, whose centre `k/2` is `spinAxis k + ½`.
+- `delta_across`: for `Δ` (`i¹² = 1`), `Λ̃(1 − s) = Λ̃(s)`.
+- `q_real`, `eta_real`, `delta_real_axis`, `delta_conj`: `η(it)` is a convergent product of reals, so `Δ = η²⁴` is real on
+  the imaginary axis and `conj Λ(s) = Λ(s̄)`.
+- `delta_real_on_line`: on `Re s = ½`, `1 − s = s̄`, so the functional equation is time reversal and `Λ̃` is real there.
+  This is the global sheet swap, matching every local phase of `RH.Glue` and `RH.GlueAll`.
+- `ζ`: Mathlib's `completedRiemannZeta_one_sub`, the same reflection for the photon.
+
+Not in Lean: Hartnoll–Yang's Maaß `L`-functions (Mathlib has no Maaß forms); for them the reflection (their eq. 18) is
+cited.
 
 Details in `HARTNOLL_READING.md`.
 
