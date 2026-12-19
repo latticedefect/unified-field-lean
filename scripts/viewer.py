@@ -263,6 +263,7 @@ AREA_OF_PREFIX = {
     'RH.HartnollTurok': 5,
     'RH.FriedmannBilliard': 5,
     'RH.RootlessCount': 5,
+    'RH.HoleToLine': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,

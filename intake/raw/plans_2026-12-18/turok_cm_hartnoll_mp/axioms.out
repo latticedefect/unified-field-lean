@@ -539,3 +539,7 @@
 'RH.RootlessCount.qr_shell_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootlessCount.rm_theta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.RootlessCount.qr_theta_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleToLine.bwLock_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleToLine.leechLock_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleToLine.hole_to_line_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleToLine.rootless_rungs_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]

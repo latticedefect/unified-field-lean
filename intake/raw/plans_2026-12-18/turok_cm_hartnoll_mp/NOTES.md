@@ -445,6 +445,20 @@ summand to a congruence.
 - `rm_theta_two`, `qr_theta_two`: the counts of norm 2 and norm 4, `0` and `146880`, equal the `q¹` and `q²`
   coefficients of `Θ_BW`.
 
+**From the hole to the line** (Tom: "are you actually going to try"). `HoleToLine` (`RH.HoleToLine`, 4 theorems,
+standard axioms, through the tree's proved RH, `RH.OpenAIERH.riemannHypothesis`). `hole_to_line_32` is one chain:
+1. `ℤ`, `ℤ[i]`, Hurwitz (24), `E₈` (240) from the hole's tensor powers (`units_tower`).
+2. The 5-fold tensor power of OpenAI's `hole`, whose signed rows are `RM(1, 5)` (`code_eq_tpow`, `code_rows`).
+3. `RM(2, 5)` as Plotkin's doubling `(u, u + v)` of `RM(2, 4)` and `RM(1, 4)`, the record's rank-32 code (`plotkin`,
+   `rowCode_monGen`, `constrA_monGen_two_five`).
+4. The glue: rootless even unimodular, 64 roots to none (`rootless32_rm`).
+5. 146880 norm-4 vectors, `Θ_BW`'s `q²` (`rm_theta_two`).
+6. RH puts the 3617 lock, `Z_BW + (16320/3617)L(E₄Δ)`, on `Re s = ½` in the strip (`bwLock_on_line`).
+
+`rootless_rungs_on_line` gives both rootless rungs:
+- Leech at 24: no roots, 196560 minimal vectors, the 691 lock on the line (`leechLock_on_line`);
+- the two glued lattices at 32: each has 146880 norm-4 vectors, and the 3617 lock is on the line.
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in

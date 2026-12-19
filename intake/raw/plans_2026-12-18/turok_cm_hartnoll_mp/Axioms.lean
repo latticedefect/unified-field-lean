@@ -29,6 +29,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CayleyDickson
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessRungs
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessWords
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessCount
+import Vendor.Whole.Dec18.TurokCmHartnollMp.HoleToLine
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -571,3 +572,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessCount
 #print axioms RH.RootlessCount.qr_shell_ncard
 #print axioms RH.RootlessCount.rm_theta_two
 #print axioms RH.RootlessCount.qr_theta_two
+#print axioms RH.HoleToLine.bwLock_on_line
+#print axioms RH.HoleToLine.leechLock_on_line
+#print axioms RH.HoleToLine.hole_to_line_32
+#print axioms RH.HoleToLine.rootless_rungs_on_line
