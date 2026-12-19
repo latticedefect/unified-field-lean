@@ -1,6 +1,5 @@
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HalfLineFE
 import Vendor.Whole.Dec18.TurokCmHartnollMp.OddDirichlet
-import Vendor.Whole.Dec14.GaussianShtuka.GaussianShtuka
 
 /-!
 # Hartnoll–Yang's conformal weight and Boyle–Turok's modulus: one pair of horizons, one swap, one boundary condition
@@ -35,11 +34,8 @@ the Kerr hole (`lap_horizons`, `turning_kerr`). Here they are joined to each oth
     `D = 2`, De Clerck–Hartnoll–Yang eq. 78 at `D = 3`). For level-one cusp forms that is weight `k ≡ 2 (mod 4)`
     (`odd_centre`, `odd_centre_18`, `odd_centre_22`).
   - On a finite set of cells, with the converse: `RH.OddDirichlet.dirichlet_iff_odd`.
-* **The Gaussian rung** (`complex_primon_gaussian`). De Clerck–Hartnoll–Yang's simplest complex primon gas (their
-  eq. 105–110) has the factor `(1 − X)(1 − χ₄(p)X)` over a rational prime, `X = p^{−s/2}`; its trace `1 + χ₄(p)` is the
-  record's `gaussCount`, the block `[1] ⊕ χ₄[1]` of `RH.RungSeries.gauss_blocks`.
-* **The fixed point of Boyle–Turok–Vaibhav** (*Fixed points of classical gravity coupled with a Standard-Model-like
-  theory*, eq. 12, 14; `btv_fixed_ray`, `btv_standard_model`). The
+* **The fixed point of Boyle–Turok–Vaibhav** (arXiv:2509.09346 eq. 12, 14, 17; `btv_fixed_ray`,
+  `btv_standard_model`). The
   beta functions `β_{Λ/G}`, `β₁`, `β₂` vanish exactly on the ray `n_{1/2} = 4n₁`, `n₀′ = 3n₁`, `n₀ = 0`.
 -/
 
@@ -332,29 +328,9 @@ theorem odd_centre_22 (f : CuspForm 𝒮ℒ 22) : RH.HalfLineFE.Λn (by norm_num
       show (22 : ℕ) = 2 * 11 by norm_num, pow_mul, I_sq]
     norm_num) f
 
-/-! ## 6. De Clerck–Hartnoll–Yang's simplest complex primon gas is the Gaussian rung -/
+/-! ## 6. The gravitational fixed point of Boyle–Turok–Vaibhav -/
 
-/-- **The factor of `ζ_{ℤ[i]}` over a rational prime** (their eq. 106–110) is `(1 − X)(1 − χ₄(p)X)`: `(1 − X)²` at a
-split prime, `1 − X²` at an inert prime, `1 − X` at the ramified prime; and its trace `1 + χ₄(p)` is `gaussCount p`. -/
-theorem complex_primon_gaussian (p : ℕ) (X : ℂ) :
-    ((RH.GaussianShtuka.gaussCount p : ℤ) = 1 + ZMod.χ₄ (p : ZMod 4)) ∧
-      (ZMod.χ₄ (p : ZMod 4) = 1 → (1 - X) * (1 - ((ZMod.χ₄ (p : ZMod 4) : ℤ) : ℂ) * X) = (1 - X) ^ 2) ∧
-      (ZMod.χ₄ (p : ZMod 4) = -1 → (1 - X) * (1 - ((ZMod.χ₄ (p : ZMod 4) : ℤ) : ℂ) * X) = 1 - X ^ 2) ∧
-      (ZMod.χ₄ (p : ZMod 4) = 0 → (1 - X) * (1 - ((ZMod.χ₄ (p : ZMod 4) : ℤ) : ℂ) * X) = 1 - X) := by
-  refine ⟨RH.GaussianShtuka.gaussCount_cast p, fun h => ?_, fun h => ?_, fun h => ?_⟩
-  · rw [h]
-    push_cast
-    ring
-  · rw [h]
-    push_cast
-    ring
-  · rw [h]
-    push_cast
-    ring
-
-/-! ## 7. The gravitational fixed point of Boyle–Turok–Vaibhav -/
-
-/-- **The fixed ray** (their eq. 12). With `n₁` gauge fields, `n½` Weyl spinors, `n₀` Klein–Gordon scalars and `n₀′`
+/-- **The fixed ray** (their eq. 12, 17). With `n₁` gauge fields, `n½` Weyl spinors, `n₀` Klein–Gordon scalars and `n₀′`
 Fradkin–Tseytlin scalars, the three beta functions `β_{Λ/G} ∝ n₀ − 2n½ + 2n₁ + 2n₀′`,
 `β₁ ∝ (3/2)n₀ + (9/2)n½ + 18n₁ − 12n₀′` and `β₂ ∝ −(1/2)n₀ − (11/4)n½ − 31n₁ + 14n₀′` all vanish iff `n½ = 4n₁`,
 `n₀′ = 3n₁` and `n₀ = 0`. -/
@@ -374,7 +350,7 @@ theorem btv_standard_model :
     ((48 : ℚ) = 4 * 12 ∧ (36 : ℚ) = 3 * 12) ∧ (48 : ℚ) - 4 * 12 + 36 = 36 ∧ (0 : ℚ) - 2 * 48 + 2 * 12 + 2 * 36 = 0 := by
   norm_num
 
-/-! ## 8. The seam -/
+/-! ## 7. The seam -/
 
 /-- **Hartnoll–Yang and Boyle–Turok on one object.**
 * The modulus of a wave is `cay s = s/(1 − s)`, a modular transformation; the sheet swap is Turok's swap, and

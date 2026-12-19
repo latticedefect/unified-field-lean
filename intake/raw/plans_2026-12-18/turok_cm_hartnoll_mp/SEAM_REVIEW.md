@@ -8,8 +8,14 @@ Tom, 2026-12-19:
 
 ## 1. What the review found
 
-**The two sides never met in Lean.** The 29 modules of `Vendor/Whole/Dec18/TurokCmHartnollMp/` were read by their
-imports and statements.
+**Correction (same day, `OVERLAP.md`).** This section first said the two sides had never met in Lean. That is false
+of the record. `RH.BerryKeating.Modular.dirichlet_on_axis` and `fricke_dictionary` (2026-11-02),
+`RH.Plans.DedekindGaussian` (2026-11-08, De Clerck–Hartnoll–Yang §5.3), `RH.JitterbugStates.hartnoll_wall` and `turokJ`
+(2026-11-18) and `RH.BrandtTower.odd_vanishes_at_fixed` (every prime level) were already there. `OVERLAP.md` marks every
+theorem of this pass against them. What follows is true of this folder's modules only.
+
+**Inside this folder the two sides did not meet.** The 29 modules of `Vendor/Whole/Dec18/TurokCmHartnollMp/` were read
+by their imports and statements.
 - The Hartnoll side is `SelbergHalf → Glue → GlueAll → HalfLineFE` (and `BerryPhase`, `SpinHalf`).
 - The Turok side is `SheetSwap → SupersingularJ`, with `Vesica`, `BrandtCells` and `CornerSeam` below it.
 - `SelbergHalf` imports `SheetSwap` through the chain, but no theorem of the Hartnoll modules names `turokX`, `turning`
@@ -35,15 +41,15 @@ imports and statements.
 4. `NOTES.md` lists "Turok's time modulus = Hartnoll–Yang's space modulus" as identification only. Section 3 below
    gives an exact dictionary between the two papers' variables that does not use that identification.
 
-## 2. The Lean added (four modules, 75 theorems, standard axioms)
+## 2. The Lean added (four modules, 74 theorems, standard axioms)
 
 In `Vendor/Whole/Dec18/TurokCmHartnollMp/`, each built as its own target; `AxiomsSeam.lean` here prints the axioms of
-all 75 into `axioms_seam.out`: every one is `[propext, Classical.choice, Quot.sound]`.
+all of them into `axioms_seam.out`: every one is `[propext, Classical.choice, Quot.sound]`.
 
 | Module | Level | What it proves |
 |---|---|---|
 | `OddDirichlet` (`RH.OddDirichlet`, 6) | none: any finite set, any field, any matrix | `odd_fixed`; `krylov_dot`, `span_dot`; `odd_of_dirichlet`, `dirichlet_iff_odd` under `EvenCyclic`; `not_evenCyclic_of_even` |
-| `HartnollTurok` (`RH.HartnollTurok`, 24) | none | `cay`, `turokX_lap`, `turokX_cay`, `cay_swap`, `cay_conj`, `cay_modular`, `cayγ_trace`, `cay_im`, `cay_norm_iff`; `walls_are_swap_loci`, `cay_σHalf`; `turok_eq6_wdw`, `einstein_static_bottom`; `cay_corners`, `wdw_isotropic`; `odd_automorphic_walls`, `odd_inversion`, `odd_axis`, `odd_centre`, `odd_centre_18`, `odd_centre_22`; `complex_primon_gaussian`; `btv_fixed_ray`, `btv_standard_model`; `hartnoll_turok` |
+| `HartnollTurok` (`RH.HartnollTurok`, 23) | none | `cay`, `turokX_lap`, `turokX_cay`, `cay_swap`, `cay_conj`, `cay_modular`, `cayγ_trace`, `cay_im`, `cay_norm_iff`; `walls_are_swap_loci`, `cay_σHalf`; `turok_eq6_wdw`, `einstein_static_bottom`; `cay_corners`, `wdw_isotropic`; `odd_automorphic_walls`, `odd_inversion`, `odd_axis`, `odd_centre`, `odd_centre_18`, `odd_centre_22`; `btv_fixed_ray`, `btv_standard_model`; `hartnoll_turok` |
 | `FriedmannBilliard` (`RH.FriedmannBilliard`, 18) | none | `pt`, `turning_pt`, `pt_normSq`; `beta_pt`, `walls_pt`, `isotropic_pt`, `billiard_pt`; `pt_duality`, `pt_flip`, `pt_reflect_half`, `disc_invariant`; `pt_polar`, `turokX_pt`, `wave_pt`; `corner_universes`; `friedmann_billiard` |
 | `DirichletCells` (`RH.DirichletCells`, 27) | 167, as the instance | 15 kernel certificates; `golden_of_dirichlet`, `zero_of_dirichlet_swapped`, `boundary_conditions_coincide`, `even_nowhere_zero`, `golden_eigenvalue`, `photon_even`; `evenCyclic_167`, `dirichlet_iff_odd_167` (the general theorem applied) |
 
@@ -231,7 +237,7 @@ Eq. (1)–(35) are in `clerck2025_READ.md`. New here:
 | (96), (97) | `c_𝔭 = 2cos θ_𝔭`; the two chiralities | `RH.Glue.satake` |
 | (98)–(104) | `H_𝔭, Q_𝔭, L_𝔭`; the trace; `z_𝔭`, `A^𝔭_x`, `t_𝔭` | — |
 | (105) | `ζ_𝒪(s) = n_u ∏ (1 − |𝔭|^{−s})⁻¹` | — |
-| (106)–(109) | `ζ_𝒪(s)/ζ(s/2) = n_u ∏_p (1 − χ_𝒪(p)p^{−s/2})⁻¹` by split, inert, ramified | **`complex_primon_gaussian`**; `RH.RungSeries.gauss_blocks` |
+| (106)–(109) | `ζ_𝒪(s)/ζ(s/2) = n_u ∏_p (1 − χ_𝒪(p)p^{−s/2})⁻¹` by split, inert, ramified | `RH.Plans.DedekindGaussian` (read and built 2026-11-08); `RH.RungSeries.gauss_blocks` |
 | (110), (111) | `χ_{ℤ[i]}`, `χ_{ℤ[ω]}` | `ZMod.χ₄`; `χ₃` not joined |
 | (112) | `L(s, χ)` as `Im Li_s` | — |
 | (113) | the Sato–Tate semicircle | — |
@@ -255,7 +261,7 @@ Eq. (1)–(35) are in `clerck2025_READ.md`. New here:
 
 Eq. (2) has no number tag in the HTML and was not seen.
 
-### Boyle–Turok–Vaibhav, *Fixed points of classical gravity coupled with a Standard-Model-like theory* (2025; the text copy `btv2025.clean.md` has its equations and no arXiv number of its own)
+### Boyle–Turok–Vaibhav, arXiv:2509.09346 (all 17 equations are in `TUROK_RECENT_READING.md`)
 
 | Eq. | Content | Lean |
 |---|---|---|
@@ -268,7 +274,7 @@ Its eq. (1)–(10) and (15) onward were not read.
 
 ## 7. Proved, cited, identified
 
-- **Proved:** the 75 theorems of §2.
+- **Proved:** the 74 theorems of §2. `OVERLAP.md` says which of them restate the record.
 - **Cited:** the papers' equations; Gross's formula (§4).
 - **Identified, not proved:**
   - that a universe's turning point `pt` is the point of Hartnoll–Yang's half plane (the dictionary of §3 is exact
@@ -285,5 +291,5 @@ Its eq. (1)–(10) and (15) onward were not read.
 - `DERIVATION_FROM_HARTNOLL_PRIMON`, `E8_CM_BPS_HARTNOLL_BRIDGE`, `AUDIT_TUROK_WRITEUP`, `notes/Turok Correspondance/`
   (local copies in `intake/raw/thesis_other/`): not reread in this pass.
 - Blacker–Hartnoll and Hartnoll–Zhiboedov: read by earlier sessions (`literature/papers/`), not reread.
-- Tzanavaris–Boyle–Turok: the text copy has no equations and its arXiv number is not in the copy; not read.
-- Boyle–Turok–Vaibhav outside eq. (11)–(14); Boyle–Mygdalas; Bateman–Turok (not in `Refs`).
+- Turok's six recent papers were read afterwards, every numbered equation: `TUROK_RECENT_READING.md`.
+- Boyle–Mygdalas; Boyle–Deng.

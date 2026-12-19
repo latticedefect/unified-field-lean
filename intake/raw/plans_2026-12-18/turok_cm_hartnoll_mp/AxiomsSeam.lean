@@ -1,8 +1,8 @@
-import Vendor.Whole.Dec18.TurokCmHartnollMp.FriedmannBilliard
+import Vendor.Whole.Dec18.TurokCmHartnollMp.TurokRecent
 import Vendor.Whole.Dec18.TurokCmHartnollMp.DirichletCells
 
-/-! Axioms of every theorem of RH.OddDirichlet, RH.DirichletCells, RH.HartnollTurok and RH.FriedmannBilliard.
-Run from the repository root:
+/-! Axioms of every theorem of RH.OddDirichlet, RH.DirichletCells, RH.HartnollTurok, RH.FriedmannBilliard and
+RH.TurokRecent. Run from the repository root:
 lake env lean intake/raw/plans_2026-12-18/turok_cm_hartnoll_mp/AxiomsSeam.lean > intake/raw/plans_2026-12-18/turok_cm_hartnoll_mp/axioms_seam.out -/
 
 #print axioms RH.OddDirichlet.odd_fixed
@@ -58,7 +58,6 @@ lake env lean intake/raw/plans_2026-12-18/turok_cm_hartnoll_mp/AxiomsSeam.lean >
 #print axioms RH.HartnollTurok.odd_centre
 #print axioms RH.HartnollTurok.odd_centre_18
 #print axioms RH.HartnollTurok.odd_centre_22
-#print axioms RH.HartnollTurok.complex_primon_gaussian
 #print axioms RH.HartnollTurok.btv_fixed_ray
 #print axioms RH.HartnollTurok.btv_standard_model
 #print axioms RH.HartnollTurok.hartnoll_turok
@@ -80,3 +79,17 @@ lake env lean intake/raw/plans_2026-12-18/turok_cm_hartnoll_mp/AxiomsSeam.lean >
 #print axioms RH.FriedmannBilliard.wave_pt
 #print axioms RH.FriedmannBilliard.corner_universes
 #print axioms RH.FriedmannBilliard.friedmann_billiard
+#print axioms RH.TurokRecent.cubic_vertex
+#print axioms RH.TurokRecent.perfect_square_line
+#print axioms RH.TurokRecent.ghost_swap
+#print axioms RH.TurokRecent.two_pole
+#print axioms RH.TurokRecent.ghost_pole
+#print axioms RH.TurokRecent.radiation_free
+#print axioms RH.TurokRecent.power_law_free
+#print axioms RH.TurokRecent.free_iff_w
+#print axioms RH.TurokRecent.kasner_not_free
+#print axioms RH.TurokRecent.beta_dewitt
+#print axioms RH.TurokRecent.dewitt_disc
+#print axioms RH.TurokRecent.mirror_coordinate
+#print axioms RH.TurokRecent.mirror_radial
+#print axioms RH.TurokRecent.mirror_period

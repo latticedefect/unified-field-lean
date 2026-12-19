@@ -1,0 +1,82 @@
+# What of today's five modules was already in the record (2026-12-19)
+
+Tom, 2026-12-19: "you said you checekd for overlap but I don't beleive you".
+
+He was right. Before building I had run a few greps inside this folder. The search below was run afterwards, over both
+graphs (`dag/graph.jsonl`, 9,569 statements; `dag/intake_graph.jsonl`, 8,357 theorems), by idea under eighteen groups
+of names, and each hit that looked close was read in Lean.
+
+## What I missed
+
+| Already in the record | Where | What it is |
+|---|---|---|
+| `RH.BrandtTower.odd_vanishes_at_fixed`, `ip_fixed_odd`, `photon_ip_odd` | `Theorems/Thm_RH_BrandtTower_*` | at every prime level `p`: a vector odd under `T_p` vanishes at a flip-fixed class; fixed ⟂ odd; the photon has no odd component |
+| `RH.Thesis.Ricci.born_fixed_odd` | `Theorems/` | fixed ⟂ odd for any self-adjoint involution |
+| `RH.BerryKeating.Modular.dirichlet_on_axis` | `Theorems/` (unit 30, 2026-11-02) | "this is the Hartnoll–Yang wall": a `σ`-odd function vanishes on the whole axis `Re τ = 0` |
+| `RH.BerryKeating.Modular.fricke_dictionary` | `Theorems/` | the Berry–Keating throat against Hartnoll–Yang's modular geodesic: the dilation is `diag(e^{x/2}, e^{−x/2})`, the Fricke reflection is `S`, the inversion `u ↦ 1/u` |
+| `RH.Thesis.Reflection.reflect_fixed_iff`, `RH.GhostParity.rh_iff_ghost_free` | `Theorems/`, `Vendor/Whole/Nov17/GhostHost.lean` | the fixed set of the reflection is the critical line; RH iff every zero is fixed by it (Bateman–Turok's ghost-free condition) |
+| `RH.GhostParity.ZeroHost.weakGhost_nonneg` | the same | Bateman–Turok's eq. 7–8 on the zeros' Krein space |
+| `RH.JitterbugStates.beta1`, `beta2`, `beta3`, `hartnoll_wall`, `turokJ`, `turokJ_values` | `Vendor/Whole/Nov18/JitterbugStates.lean` | Hartnoll–Yang's three exponents and their wall `Re τ = 0`; Turok's `j` |
+| `RH.Plans.DedekindGaussian` (17 theorems) | `intake/raw/plans_2026-11-08/dedekind_gaussian/` | De Clerck–Hartnoll–Yang §5.3 eq. 105–111 read on 2026-11-08: the simplest complex primon gas is `ζ_{ℤ[i]} = ζ·L(χ₋₄)`, weights `1 + χ₄(n)` |
+| `RH.OggShtuka.exists_flipOdd_iff`, `Tp_invariant_flipOdd_iff`, `exists_invariant_odd_iff` | `Vendor/Whole/Dec14/OggShtuka/` | at any level, on the FLT tree's supersingular places: a flip-odd eigenvector of `T_p` exists iff the flip is not trivial |
+| `RH.MonsterFlip.golden_flipOdd167` | intake | a flip-odd vector at 167 satisfies `B²v + Bv − v = 0` |
+| `RH.Thesis.FLT167.frob167_fixed_iff` | `Theorems/` | the flip-fixed rows at 167 are the `j ∈ 𝔽₁₆₇` |
+| `RH.KerrComplexTime.kappa_ratio` | `Vendor/Whole/Nov07/KerrComplexTime.lean` | `κ₋/κ₊ = r₊/r₋`: the ratio of the two horizons, as the ratio of the two surface gravities |
+
+So the sentence "the two sides never met in Lean" in `SEAM_REVIEW.md` was false of the record. It was true only of the
+29 modules of this folder. It is corrected there.
+
+## Every theorem of the five modules
+
+**Removed as duplicates:** `RH.HartnollTurok.complex_primon_gaussian` (it is `RH.Plans.DedekindGaussian`), and
+`RH.TurokRecent.born_nonneg` (it is `weakGhost_nonneg` in matrix form).
+
+| Theorem | Against the record |
+|---|---|
+| `OddDirichlet.odd_fixed` | a restatement for bare functions of `BrandtTower.odd_vanishes_at_fixed`, `born_fixed_odd`, `dirichlet_on_axis` |
+| `OddDirichlet.krylov_dot`, `span_dot`, `odd_of_dirichlet`, `dirichlet_iff_odd`, `not_evenCyclic_of_even` | not found. The record had "odd ⟹ zero at a fixed cell" at every level; the converse under a hypothesis is new |
+| `DirichletCells.golden_of_dirichlet`, `zero_of_dirichlet_swapped`, `even_nowhere_zero`, `evenCyclic_167`, `dirichlet_iff_odd_167`, the 15 certificates | not found |
+| `DirichletCells.golden_odd` | `RH.SheetSwap.gold_odd` over `ℝ` |
+| `DirichletCells.golden_eigenvalue` | `RH.MonsterFlip.golden_flipOdd167` for an eigenvector |
+| `DirichletCells.photon_even` | `RH.BrandtCells.ward`, `BrandtTower.photon_ip_odd` |
+| `DirichletCells.boundary_conditions_coincide` | "odd ⟹ zero at fixed" is `odd_vanishes_at_fixed`; "odd ⟺ golden" is `RH.SheetSwap.odd_iff_golden`; "zero at one cell ⟹ odd" is the new part |
+| `HartnollTurok.turokX_lap`, `turokX_cay` | corollaries of `RH.SheetSwap.turokX_ratio` |
+| `HartnollTurok.cay`, `cay_swap`, `cay_conj`, `cay_im` | not found as such; the ratio of the two horizons is `KerrComplexTime.kappa_ratio`; `RH.RungRoute` has a different Cayley map |
+| `HartnollTurok.cay_modular`, `cayγ_trace`, `cay_σHalf` | not found |
+| `HartnollTurok.cay_norm_iff`, `walls_are_swap_loci` | the content is `Reflection.reflect_fixed_iff`, `RH.SpinHalf.reflect_eq_conj_iff`, `turok_swap_conj`, put on `RH.Vesica`'s two reflections |
+| `HartnollTurok.turok_eq6_wdw`, `einstein_static_bottom` | a composition of `RH.SelbergHalf.selberg_iff`, `exceptional_iff` and `turokX_ratio`; not found as one statement |
+| `HartnollTurok.cay_corners`, `wdw_isotropic` | values; not found |
+| `HartnollTurok.odd_automorphic_walls` | the wall `x = 0` is `dirichlet_on_axis`; the walls `x = ½` and `abs z = 1` (from `T` and `S`) not found |
+| `HartnollTurok.odd_inversion` | the inversion as `S` is `fricke_dictionary`; the zero at `x = 1` not found as a statement |
+| `HartnollTurok.odd_axis`, `odd_centre`, `odd_centre_18`, `odd_centre_22` | consequences of `RH.HalfLineFE.across_half_line`; not found |
+| `HartnollTurok.btv_fixed_ray`, `btv_standard_model` | not found (no hit for the anomaly or the field counts anywhere) |
+| `HartnollTurok.hartnoll_turok` | a conjunction of the above |
+| `FriedmannBilliard.pt`, `turning_pt`, `pt_re`, `pt_im`, `pt_im_pos`, `pt_normSq` | `pt` is `RH.FabricEntropy.attractor (3κ/λ) (r/λ)`; these are `attractor_root` and the attractor's norm in other variables |
+| `FriedmannBilliard.beta_pt`, `walls_pt`, `isotropic_pt`, `billiard_pt` | not found. `RH.Vesica`'s `β`'s duplicate `JitterbugStates.beta1…3`, and its wall statements and `hartnoll_wall` are in `(x, y)` only |
+| `FriedmannBilliard.pt_duality`, `pt_flip`, `pt_reflect_half`, `disc_invariant`, `pt_polar` | not found; the reflections acting on the `β`'s are `RH.Vesica.reflect_half`, `reflect_unit` |
+| `FriedmannBilliard.turokX_pt`, `wave_pt` | corollaries of `turokX_ratio` and `HartnollTurok.cay` |
+| `FriedmannBilliard.corner_universes`, `friedmann_billiard` | values; a conjunction |
+| `TurokRecent.cubic_vertex`, `perfect_square_line`, `ghost_swap` | not found |
+| `TurokRecent.two_pole`, `ghost_pole` | partial fractions; not found, and trivial |
+| `TurokRecent.radiation_free`, `power_law_free`, `free_iff_w`, `kasner_not_free` | not found (no hit for Kasner or the free boundary) |
+| `TurokRecent.beta_dewitt`, `dewitt_disc` | not found |
+| `TurokRecent.mirror_coordinate`, `mirror_radial`, `mirror_period` | not found; `mirror_period` rests on `KerrComplexTime.rp_sq_add` |
+
+## What is actually new, in one list
+
+1. The converse of "odd ⟹ zero at a fixed cell": at 167 it holds at all eleven fixed cells (kernel certificates), in
+   general under even-cyclicity, and by quick test it fails at 8 of the 76 prime levels below 400.
+2. Turok's Friedmann data on Hartnoll–Yang's table: `β₁ : β₂ : β₃ = 3κ : 2λ − 3κ : 2r − 3κ`, the three walls, the
+   duality as the reflection in the unit circle.
+3. The map `s ↦ s/(1 − s)` as an element of `SL₂(ℤ)` carrying one wall to the other.
+4. From Turok's papers: the fixed ray of the gravitational beta functions, the cubic vertex as half a discriminant,
+   the free boundary against Kasner, the black mirror's perfect square and radial equation.
+
+Everything else in the five modules restates or composes what was there.
+
+## Limits of this search
+
+- By declaration name and by reading the close hits. Statements whose names share no word with mine can still overlap.
+- Not searched: the Lean trees under `intake/raw/thesis_rh/lean*` and `intake/raw/thesis_lean_framework`, and intake
+  files that are not on the map.
+- `RH.Span.free_representation_iff` and `RH.OggShtuka`'s orbit statements were not read beyond their statements.
