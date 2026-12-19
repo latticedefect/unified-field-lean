@@ -1,0 +1,63 @@
+info: Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean:7982:0: SelbergZeros.Review.expanded :
+  ∃ F z a b α,
+    1 / 2 < z.re ∧
+      z.re < 1 ∧
+        0 < z.im ∧
+          F z = 0 ∧
+            F ((starRingEnd ℂ) z) = 0 ∧
+              (∀ (t : ℝ), z ≠ 1 / 2 + ↑t * Complex.I) ∧
+                a 1 = 1 ∧
+                  (∀ (n : ℕ), (starRingEnd ℂ) (a n) = a n) ∧
+                    (∀ (ε : ℝ), 0 < ε → ∃ C, 0 < C ∧ ∀ (n : ℕ), 1 ≤ n → ‖a n‖ ≤ C * ↑n ^ ε) ∧
+                      (∀ (p : Nat.Primes) (j : Fin 25), ‖α p j‖ = 1) ∧
+                        (∀ (n : ℕ), b n ≠ 0 → ∃ p k, Nat.Prime p ∧ 1 ≤ k ∧ n = p ^ k) ∧
+                          (∀ (n : ℕ), ‖b n‖ ≤ 25) ∧
+                            (∀ (p : Nat.Primes) (k : ℕ), b (↑p ^ (k + 1)) = ∑ j, α p j ^ (k + 1) / ↑(k + 1)) ∧
+                              (∀ (s : ℂ),
+                                  1 < s.re →
+                                    (Summable fun n => ‖a (n + 1) / ↑(n + 1) ^ s‖) ∧
+                                      HasSum (fun n => a (n + 1) / ↑(n + 1) ^ s) (F s) ∧
+                                        HasProd (fun p => (∏ j, (1 - α p j * ↑↑p ^ (-s)))⁻¹) (F s) ∧
+                                          (Summable fun n => ‖b (n + 1) / ↑(n + 1) ^ s‖) ∧
+                                            F s = Complex.exp (∑' (n : ℕ), b (n + 1) / ↑(n + 1) ^ s)) ∧
+                                Meromorphic F ∧
+                                  (∀ (s : ℂ), s ≠ 1 → DifferentiableAt ℂ F s) ∧
+                                    (∃ m H A k,
+                                        0 < A ∧
+                                          Differentiable ℂ H ∧
+                                            (∀ (s : ℂ), s ≠ 1 → H s = (s - 1) ^ m * F s) ∧
+                                              ∀ (s : ℂ), ‖H s‖ ≤ Real.exp (A * (1 + ‖s‖) ^ k)) ∧
+                                      ∃ r Q lambda μ ω,
+                                        0 < Q ∧
+                                          (∀ (j : Fin r), 0 < lambda j) ∧
+                                            (∀ (j : Fin r), 0 ≤ (μ j).re) ∧
+                                              ‖ω‖ = 1 ∧
+                                                2 * ∑ j, lambda j = 25 ∧
+                                                  (∀ (s : ℂ),
+                                                      0 < s.re →
+                                                        ∀ (j : Fin r),
+                                                          0 < (↑(lambda j) * s + μ j).re ∧
+                                                            DifferentiableAt ℂ Complex.Gamma (↑(lambda j) * s + μ j) ∧
+                                                              Complex.Gamma (↑(lambda j) * s + μ j) ≠ 0) ∧
+                                                    have Λ := fun s =>
+                                                      (↑Q ^ s * ∏ j, Complex.Gamma (↑(lambda j) * s + μ j)) * F s;
+                                                    Meromorphic Λ ∧
+                                                      (Meromorphic fun s =>
+                                                          ω * (starRingEnd ℂ) (Λ (1 - (starRingEnd ℂ) s))) ∧
+                                                        ∀ (w : ℂ),
+                                                          ∀ᶠ (s : ℂ) in nhdsWithin w {w}ᶜ,
+                                                            Λ s = ω * (starRingEnd ℂ) (Λ (1 - (starRingEnd ℂ) s))
+info: Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean:7983:0: 'SelbergZeros.Review.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean:7986:0: SelbergZeros.Paper.degree25_counterexample :
+  ∃ F z,
+    SelbergZeros.Paper.Member F 25 ∧
+      SelbergZeros.Paper.Local25 F ∧ 1 / 2 < z.re ∧ z.re < 1 ∧ 0 < z.im ∧ F z = 0 ∧ F ((starRingEnd ℂ) z) = 0
+info: Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean:7987:0: SelbergZeros.Paper.counterexample :
+  ∃ F d z,
+    (d = 1 ∨ d = 25) ∧
+      SelbergZeros.Paper.Member F d ∧ 1 / 2 < z.re ∧ z.re < 1 ∧ 0 < z.im ∧ F z = 0 ∧ F ((starRingEnd ℂ) z) = 0
+info: Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean:7988:0: SelbergZeros.Paper.not_GRH : ¬SelbergZeros.Paper.GRH
+info: Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean:7989:0: 'SelbergZeros.not_selbergGRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean:7990:0: 'SelbergZeros.Paper.degree25_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean:7991:0: 'SelbergZeros.Paper.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean:7992:0: 'SelbergZeros.Paper.not_GRH' depends on axioms: [propext, Classical.choice, Quot.sound]

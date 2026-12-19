@@ -5,7 +5,8 @@ Tom, 2026-12-19: the link `https://hexagonmath.org/2612.03876v1`, nothing else.
 Adam Henriksson, "A counterexample to the generalized Riemann hypothesis for the full Selberg class", Hexagon
 2612.03876v1, 18 December 2026, 10 pages, read end to end (the PDF). The page labels it "Primarily AI-generated text",
 "Human understanding: no parts", tool GPT-6.3 Astra; the paper says "The results have not been independently reviewed."
-Nothing fetched into the repository; no Lean of theirs read. Not a receipt.
+Then (Tom: "download SelbergZerosFull.lean and build it on our pin"): their Lean is in the tree and builds on our pin
+(section "Their Lean on our pin"). Not a receipt.
 
 ## What it claims
 
@@ -37,6 +38,40 @@ Around it, found by one web search and two page reads: Gu and Iskander, Hexagon 
 `github.com/FireflySentinel/selberg-class-counterexamples` (a Lean file stating the results over Mathlib alone, by the
 search result); the Tau Ceti roadmap commit `c04d95e1` ("Add Selberg class roadmap and Lean signatures", 2 files, 930
 lines). No independent review found.
+
+## Their Lean on our pin
+
+`upstream/SelbergZerosFull.lean`: 338,965 bytes, 7,879 lines, md5 `b6bee4dd3daf28aa48114a159372a80b` (the value on the
+Zenodo record), CC BY 4.0. It has no `#eval`, axiom, `sorry` or metaprogramming, and its 48 Mathlib imports exist at our
+pin. Unchanged it fails on our pin in 31 places (`build_upstream.out`); it was written for Lean 4.28.0.
+
+In the tree: `Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean`, written by `prepare.py` from `edits.py`.
+`lake build Vendor.Whole.Dec19.SelbergCounterexample.SelbergZerosFull` succeeds on Lean v4.33.1 / Mathlib `0df444a`, and
+its own five `#print axioms` lines (`axioms.out`) give `propext`, `Classical.choice`, `Quot.sound` for
+`SelbergZeros.Review.expanded`, `SelbergZeros.not_selbergGRH`, `SelbergZeros.Paper.degree25_counterexample`,
+`SelbergZeros.Paper.counterexample`, `SelbergZeros.Paper.not_GRH`.
+
+- 31 upstream lines differ, all inside proofs or comments (`PORT_LOG.md` lists the 29 edits): `convert` is `convert!` at
+  our Lean (9 places); 9 `simpa` steps split into `simp only … at` and `exact`; 4 added `change` lines; two renamed
+  lemmas; two changed hypotheses; two steps that are now already closed; and the word "axiom" in two module comments,
+  which `scripts/forbidden-scan.sh` matches, now reads "condition".
+- One block is added: Mathlib v4.28's structure `StrongFEPair`, which our pin replaced by the predicate
+  `IsStrongFEPair`, is restated inside `namespace SelbergZeros` with its v4.28 statements, each proved from the pin's
+  lemmas, so the lines that use it are unchanged.
+- No statement changed: `scratch/port/check_statements.py` compares all 771 upstream declarations (theorems to their
+  first `:=`, definitions in full) and finds no difference. That covers `IsSelberg`, `GammaData.Equation`, `EulerLog`,
+  `SelbergGRH` and the five theorems.
+- The repair loop was run by an Opus agent under the port rules. Checked here afterwards: rebuilt, scan clean, each of
+  the 31 changed lines read against upstream, the added block read, and the module's 910 declarations (all under
+  `SelbergZeros`) compared with `dag/graph.jsonl` and `dag/intake_graph.jsonl` (none in common; `scratch/names.lean`).
+
+What the kernel has checked, then, is `SelbergZeros.Review.expanded` as written: a function `F`, a point `z` with
+`1/2 < Re z < 1`, `Im z > 0`, `F z = F z̄ = 0`; real coefficients `a` with `a 1 = 1` and `‖a n‖ ≤ C n^ε`; 25 local
+parameters of modulus one at every prime with the Euler product and its logarithm for `Re s > 1`; `(s − 1)^m F` entire
+with `‖H s‖ ≤ exp(A(1 + ‖s‖)^k)`; and gamma data `Q > 0`, `λ_j > 0`, `Re μ_j ≥ 0`, `‖ω‖ = 1`, `2 Σ λ_j = 25` with
+`Λ(s) = ω · conj Λ(1 − s̄)` near every point. Read here: that statement (upstream lines 7795–7825) and the definitions
+`IsSelberg`, `GammaData`, `EulerLog` (lines 66–116). I read it as the Selberg class as the paper's §1.1 states it. The
+proof body splits on whether `ζ` has a zero off the line; the 7,000 lines of proof were not read by me.
 
 ## What it does and does not touch
 
@@ -112,13 +147,14 @@ By hand, the exponents of Proposition 5.2 at `σ = 11/20`: `25 − 50σ = −5/2
 
 ## Not read, not checked
 
-- Their Lean (none of the four Zenodo files), so the claim "formalized" is theirs.
-- Lemma 2.1, Lemma 2.2, the fixed point of §3.2, Lemma 5.1, Lemma 6.1: read, not tested.
+- The proof part of their Lean, line by line (the kernel has; I have not), and the other three Zenodo files.
+- The paper's lemmas against the Lean's: which Lean declaration is Lemma 2.1, 2.2, 5.1, 6.1.
 - Gu and Iskander's 75 pages; the FireflySentinel repositories; the Tau Ceti roadmap files.
 - Whether the Selberg class as the paper states it (§1.1) is the class as the literature defines it, condition by
   condition.
 
 ## Resume here
 
-Fetch `SelbergZerosFull.lean` (339.0 kB) on Tom's yes; read `SelbergZeros.Review.expanded` and the main theorem against
-§1.1; build it on our pin (theirs is Lean 4.28.0, older than ours).
+Done: fetched, built, statement read. Open: a second reader for whether `IsSelberg` is the literature's class condition
+by condition; the join to `RH.HeckeDimension` (`plans_2026-12-19/hecke_dimension`), where the degree-2 threshold is
+stated.
