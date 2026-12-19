@@ -80,3 +80,37 @@ Everything else in the five modules restates or composes what was there.
 - Not searched: the Lean trees under `intake/raw/thesis_rh/lean*` and `intake/raw/thesis_lean_framework`, and intake
   files that are not on the map.
 - `RH.Span.free_representation_iff` and `RH.OggShtuka`'s orbit statements were not read beyond their statements.
+
+## The one statement I then set as the target, searched for by content
+
+Tom, 2026-12-19: "WHAT ARE YOU LOOKING FOR", "WHY what are you trying to prove".
+
+**Target.** On the record's Hecke module over the places, "ghost-free" in Bateman–Turok's sense is the same condition
+as "tempered at every place".
+
+**Search.** Every `.lean` file under `Vendor/` (FLT and P2M included), `Theorems/`, `Definitions/`, `Solutions/`,
+`Ports/` and `intake/raw/` (the thesis Lean trees included): 44,077 files. A declaration counted when its docstring
+and statement together name a Krein or ghost word (Krein, ghost, indefinite, inertia, Pontryagin, negative square,
+kappa) and a Hecke word (Ramanujan, tempered, genus, Hecke, Brandt, shtuka, Frobenius, Satake, over-extremal): 198
+declarations. The close ones were read in Lean.
+
+**It is already in the record**, on the Brandt tower at every prime level `p` and every prime `ℓ ∤ p`
+(`Theorems/Thm_RH_BrandtTower_*`, each filed with its solution):
+
+| Statement | What it says |
+|---|---|
+| `RH.BrandtTower.pen` (`Definitions/Def_RH_BrandtTower_Pencil.lean`) | the form `4ℓ⟨u, v⟩ − ⟨T_ℓ u, T_ℓ v⟩` |
+| `pen_cusp_nonneg` | it is non-negative on the cusp hyperplane (Deligne at `ℓ`) |
+| `pen_photon`, `pen_photon_neg` | on the photon it is `−(ℓ − 1)²·mass`, negative |
+| `pen_noNegPlane`, `gram_noNegPlane`, `card_negEigen_le_one` | no negative-definite plane: exactly one negative square |
+| `RH.TowerLimit.BrandtSystem.limit_card_negEigen_le_one` | the same in the tower limit |
+| `RH.GhostParity.rh_iff_ghost_free` | RH iff every zero is fixed by the reflection |
+| `riemannHypothesis_of_wardBornKrein` (`intake/raw/thesis_rh/lean_rh_final/RHClose/OctantHeckeBridge.lean`) | the thesis's own Ward + Born + Krein door |
+
+**What is not there.** No December module of this folder names `BrandtTower`: the hole dictionary and this form were
+never joined. On an eigenvector with eigenvalue `a` the form is `(4ℓ − a²)‖v‖²`, minus the discriminant of the hole
+of `RH.HeckeHoles`: positive is over-extremal, and the one negative square is the photon, the one hole with real
+horizons.
+
+**A guess of mine this refutes.** I had proposed that the ghost parity is the sheet swap. In this form the one
+negative direction is the photon, which the swap fixes; the swap-odd sector (the golden pair) is on the positive side.
