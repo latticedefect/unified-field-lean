@@ -490,6 +490,11 @@ rank-16 Galois node is Deligne's `ρ_Δ` (`RH.Rank16Holonomy.DeligneDelta`). Mod
   - `ρ̄_Δ` is woven to the record's `τ` modulo 691;
   - the record's route to `ρ_Δ` no longer cites the congruence.
 
+**The transfer node** (Tom: "Go after transfer"): read in `TRANSFER.md`. In short:
+- grh-compact proves existence for every eigenform on a definite unitary group (`sphericalCompat_std`, all ranks);
+- the record's `UnitaryTransfer` is mis-normalized;
+- the transfer itself, base change onto the unitary group, is not in the tree.
+
 Open for `ρ_Δ`: the route's two remaining inputs, both about the ℓ-adic lift of `ρ̄_Δ`:
 - a continuous `ℓ`-adic `ρ` woven to the genus's matter trace `t` (`hwov`);
 - the single-character relation `t(p) = χ(p)τ(p)` (`htwist`), with the genus shape (`hshape`, under `WardBalanced16`).
