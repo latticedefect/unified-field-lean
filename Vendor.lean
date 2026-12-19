@@ -3497,6 +3497,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.HartnollTurok
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HoleToLine
 import Vendor.Whole.Dec18.TurokCmHartnollMp.IcosianCorners
+import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors
+import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerVanishing
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda

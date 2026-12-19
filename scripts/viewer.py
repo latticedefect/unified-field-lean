@@ -272,6 +272,7 @@ AREA_OF_PREFIX = {
     'RH.EtaExpansion': 5,
     'RH.UnitaryBridge': 5,
     'RH.PseudoDelta': 5,
+    'RH.KroneckerVanishing': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,

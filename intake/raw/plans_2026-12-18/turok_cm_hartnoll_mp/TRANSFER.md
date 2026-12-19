@@ -150,10 +150,69 @@ Reading:
   eigenform over a CM field whose Hecke eigenvalues agree with `Δ`'s base change mod `691ⁿ`. That is the transfer again,
   in congruence form.
 - The symmetric powers are where `Δ` lives classically. Eichler–Shimura: `S₁₂ ⊕ S̄₁₂ ⊕ E₁₂ ≅ H¹(SL₂(ℤ), Sym¹⁰ ℂ²)`, and
-  Deligne's `ρ_Δ` is the `Δ`-part of the étale cohomology of the modular curve with coefficients `Sym¹⁰` of the elliptic
-  curve's `H¹` (Kuga–Sato). The tensor is there, in OpenAI's library and the record's codes. What carries the Galois
-  action is étale cohomology of the modular curve, which is not in the tree or in Mathlib.
+  Deligne's `ρ_Δ` is the `Δ`-part of the ℓ-adic cohomology of the Kuga–Sato variety over the modular curve (`Sym¹⁰` of the
+  elliptic curve's `H¹`). The cohomology machine is in the tree, in grh-compact (next section). The modular curve as a
+  proper scheme, and its Kuga–Sato variety, are not.
 
-So both routes to `ρ_Δ` end at the same missing geometry:
-- the étale cohomology of the modular curve with `Sym¹⁰` coefficients (Deligne), or
-- the transfer onto grh-compact's unitary groups (Labesse), exactly or mod `691ⁿ`.
+So both routes to `ρ_Δ` end at the same missing input: `Δ` in the cohomology of a variety the machine accepts.
+- Deligne: the Kuga–Sato variety over a modular curve, with its congruence relation.
+- Labesse: the transfer of `Δ` onto grh-compact's definite unitary groups, whose Kuga–Sato models are built. This works
+  exactly or mod `691ⁿ`.
+
+## The étale route (Tom: "the answer will be with étale cohomology, the Zariski set being where it vanishes")
+
+Correction. The search above said étale cohomology of the modular curve is not in the tree, and left the impression
+that the étale machine was missing. The machine is in the tree, in grh-compact, and it is how `sphericalCompat_std`
+makes its representations: Deligne's construction (*Formes modulaires et représentations ℓ-adiques*, 1969, Thm 4.9)
+for unitary Shimura varieties.
+
+| Step | grh-compact (`Ports/GrhCompact/Lib/`) | What it says |
+|---|---|---|
+| ℓ-adic cohomology with Galois action | `ellAdicCohom`, `ellAdicCohom.galoisAction` (`Cohomology/Etale/EllAdicCohomology.lean:42, 47`) | `Vⁿ(X) = ℚ_ℓ ⊗ Hⁿ(X_Ω, ℤ_ℓ)` for any `R`-scheme `X`, built as Ext groups on test rings (torsion étale cohomology by v-descent) |
+| The vanishing set | `CongruenceRelation` (`General/Geometry/LocalTerms.lean:92`) | at every point of the special fibre (where `𝔭` vanishes), `∑ mᵢ [Frob^{aᵢ} ∘ uᵢ] = 0`: there the Hecke correspondence is a sum of Frobenius graphs |
+| From the vanishing set to cohomology | `ellAdicCohom.congruence_relation` (`PadicComparison/CrystallineFrobenius/CrystallineCohomology.lean:169`), `galoisAction_eq_one_of_inertia`, `isCrystalline_and_linearFrob_rel` (`:218`) | for `W`, `Y` proper over `R` with `Y` smooth (charted), a relation on special-fibre points holds for Frobenius on `Vⁿ(Y)`; inertia acts trivially; `Vⁿ(Y)` is crystalline. Generic: any proper smooth scheme |
+| The variety | `Model` (`Shimura/Uniformisation/RiemannFormAdelic.lean:54`), `exists_model` (`Shimura/IntegralModel/ModelExistence.lean:26`) | integral Kuga–Sato models over the `GU(1, n−1)` Shimura varieties of a CM field (Harris–Taylor III.4, Kottwitz §5): the `ν`-fold power of the universal abelian scheme with multiplications `m α`, Hecke covers, the congruence relation at safe places |
+| Definite side = Shimura variety | `sum_countTerm_marked_eq_definite` (`Shimura/TraceFormula/MarkedEqDefinite.lean:42`), `trace_definiteForms` (`Shimura/TraceFormula/DefiniteTrace.lean:33`) | Dummigan's simple trace formula: marked counts on the Shimura variety equal orbit counts on the definite Hermitian genus (`n` odd, neat level, `E⁺ ≠ ℚ`) |
+| Occurrence | `ellAdicCohom.woods_hole` (`Cohomology/PointClass/GaloisRep.lean:175`), `OccursInWeight` (`General/Geometry/Lefschetz.lean:179`) | half of holomorphic Lefschetz: a Hecke eigensystem that occurs on the definite side is not killed on cohomology |
+| The representation | `Model.exists_galois_rep` (`Cohomology/PointClass/GaloisRep.lean:226`), used by `exists_rep_of_cuspidal_type` (`GaloisRep/Main/SeedRepresentation.lean:23`) | the eigen-quotient of cohomology cut out by `θ`: continuous, unramified and crystalline at safe places, Hecke polynomial kills Frobenius |
+
+So the record's `ρ` already runs this way. The Hermitian genus (definite unitary forms) feeds the étale cohomology of
+the Kuga–Sato model, which gives `ρ` over `E` (`RH.RhoDelta`, `plans_2026-12-13/rho_delta/`). The twist mod 5040 is
+pinned at the shell primes 2, 3, 5, 7 (`RH.ShellDoor`, `RH.ShellInertia`, `RH.FamilyNodes.twists_of_agree5040`), and
+`RH.UnitaryBridge` reads the result in rank two.
+
+### The vanishing set on the modular curve: Kronecker's congruence, proved
+
+On the `j`-line the Hecke correspondence `T_ℓ` is the plane curve `Φ_ℓ(X, Y) = 0`. Mod `ℓ` it is the union of two
+Zariski closed sets: the graph of Frobenius `X = Y^ℓ` and its transpose `Y = X^ℓ`. That is Kronecker's congruence,
+`Φ_ℓ ≡ (X − Y^ℓ)(X^ℓ − Y) mod ℓ`. It is the shape of `CongruenceRelation` above on the modular curve: `T_ℓ = Fr + Ver`.
+It was an open input of the record, the FLT statement `RHIntake.FLTInputs.ModularCurve_kroneckerCongruence` and the
+hypothesis `hKr` of the Brandt–Ramanujan, Ogg, Čerednik–Drinfeld and mixed Eichler–Shimura doors. It is now proved
+for every prime `ℓ`: `RH.KroneckerVanishing.kroneckerCongruence` (`Vendor/Whole/Dec18/TurokCmHartnollMp/KroneckerVanishing.lean`,
+standard axioms). The proof has four steps:
+1. FLT's `j(q^ℓ) ≡ j(q)^ℓ mod ℓ` puts the Frobenius graph on `Φ̄_ℓ = 0`.
+2. FLT's symmetry `Φ_ℓ(X, Y) = Φ_ℓ(Y, X)` puts the transpose there.
+3. FLT's transcendence of `j` over `𝔽_ℓ` turns both into polynomial identities.
+4. A base-`ℓ` count (`K[T]` is free over `K[T^ℓ]` on `1, …, T^{ℓ−1}`) pins the second factor.
+
+Doors (`KroneckerDoors.lean`):
+- `modularCurve_kroneckerCongruence` proves the FLT input.
+- `roots_kroneckerFibre_residue'` is the congruence relation on points, `T_ℓ ≡ Fr_* + Fr^*`, with no hypothesis.
+
+The supersingular points, the zero set of the Hasse invariant, are where the two branches meet (`j = j^{ℓ²}`). They are
+the record's Brandt cells (`Vendor/Nov01/Brandt167Isogeny.lean`: `B₂(167)` is the `Φ₂`-correspondence on the 15
+supersingular `j`'s mod 167). Mod `p`, this matches what grh-compact does with the trace formula: the definite side
+(the class set of the quaternion algebra ramified at `p` and ∞, Deuring) against the curve.
+
+### What the étale route still needs for `Δ`, read from the Lean
+- grh-compact's machine takes an eigensystem `θ` on the definite Hermitian genus of a `CMBase` field (`OccursInWeight`).
+  `Δ` is a `GL₂/ℚ` form. It sits on the record's orthogonal rank-16 genus (Chenevier–Lannes `Δ₁₁[4] ⊕ [7] ⊕ [1]`; the node
+  `CLSpectrum`, reduced to the genus's own data by `RH.GluedGenus.clSpectrum_of_count`), not on a Hermitian one. Moving it there is the base change, as before. grh-compact's fields contain `ℚ(ζ₅₀₄₀)`, so explicit
+  Hermitian genera over them are out of computational reach.
+- Deligne's own route uses the modular curve directly. `ellAdicCohom.congruence_relation` and
+  `isCrystalline_and_linearFrob_rel` are generic, so they would apply to a Kuga–Sato variety over a compactified `X(N)`,
+  `N ≥ 3`, once that variety exists as a proper smooth scheme with `T_ℓ`. Now in the tree: the congruence relation on
+  points of the `j`-line (above), FLT's function-field model of `X₀(N)`, Frobenius on its places, and the
+  mixed Eichler–Shimura chain to `J₀(N)` (`RH.MixedEichlerShimura`, open node `JZeroReduction`). Not in the tree: the
+  modular curve as a proper scheme over `ℤ[1/N]`, the Kuga–Sato variety, and `Δ` occurring in its cohomology (the
+  Eichler–Shimura isomorphism with a comparison).

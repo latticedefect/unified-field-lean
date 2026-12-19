@@ -506,6 +506,23 @@ Open for `ρ_Δ`: the route's two remaining inputs, both about the ℓ-adic lift
 
 Details in `HARTNOLL_READING.md`.
 
+**The vanishing set: Kronecker's congruence** (Tom: "the answer will be with étale cohomology, the Zariski set being
+where it vanishes"). Lean at `Vendor/Whole/Dec18/TurokCmHartnollMp/KroneckerVanishing.lean` and `KroneckerDoors.lean`
+(`RH.KroneckerVanishing`, 14 theorems, standard axioms).
+- `kroneckerCongruence`: for every prime `ℓ` and every `ModularPolynomialData ℓ`, `Φ_ℓ(X, Y) ≡ (X − Y^ℓ)(X^ℓ − Y) mod ℓ`.
+  Mod `ℓ` the Hecke correspondence `T_ℓ` is the zero set of the Frobenius graph and its transpose.
+- The steps: `frobenius_root`, from FLT's `j(q^ℓ) ≡ j(q)^ℓ`; `verschiebung_root`, from FLT's symmetry of `Φ_ℓ`;
+  `isRoot_pow` and `eval₂_expand_eq_zero`, from the transcendence of `j` over `𝔽_ℓ`; `eq_zero_of_expand`, the base-`ℓ`
+  count.
+- `modularCurve_kroneckerCongruence`: the FLT input `RHIntake.FLTInputs.ModularCurve_kroneckerCongruence`, the `hKr` of
+  the Brandt–Ramanujan, Ogg, Čerednik–Drinfeld and mixed Eichler–Shimura statements.
+- `roots_kroneckerFibre_residue'`: `T_ℓ ≡ Fr_* + Fr^*` on points, with no hypothesis.
+
+`TRANSFER.md`, "The étale route", corrects an earlier line: the étale machine is in grh-compact (`ellAdicCohom`, its
+congruence relation, Kuga–Sato models over `GU(1, n−1)`, `Model.exists_galois_rep`), and the record's `ρ` already runs
+through it. What `Δ` still needs is either the base change onto the Hermitian side, or the modular curve as a proper
+scheme with its Kuga–Sato variety.
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional

@@ -34,6 +34,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock
 import Vendor.Whole.Dec18.TurokCmHartnollMp.EtaExpansion
 import Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge
 import Vendor.Whole.Dec18.TurokCmHartnollMp.PseudoDelta
+import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerVanishing
+import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -642,3 +644,17 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.PseudoDelta
 #print axioms RH.PseudoDelta.deligneDelta_of_trace_limit
 #print axioms RH.PseudoDelta.trace_diagPow
 #print axioms RH.PseudoDelta.first_approximation
+#print axioms RH.KroneckerVanishing.jqMod_eq_jqModC
+#print axioms RH.KroneckerVanishing.jqNMod_self
+#print axioms RH.KroneckerVanishing.aeval_jqMod_injective
+#print axioms RH.KroneckerVanishing.eval₂_mod_eq_zero
+#print axioms RH.KroneckerVanishing.eval₂_reduceModBivar
+#print axioms RH.KroneckerVanishing.ringHom_ext_int
+#print axioms RH.KroneckerVanishing.frobenius_root
+#print axioms RH.KroneckerVanishing.verschiebung_root
+#print axioms RH.KroneckerVanishing.isRoot_pow
+#print axioms RH.KroneckerVanishing.eval₂_expand_eq_zero
+#print axioms RH.KroneckerVanishing.eq_zero_of_expand
+#print axioms RH.KroneckerVanishing.kroneckerCongruence
+#print axioms RH.KroneckerVanishing.modularCurve_kroneckerCongruence
+#print axioms RH.KroneckerVanishing.roots_kroneckerFibre_residue'
