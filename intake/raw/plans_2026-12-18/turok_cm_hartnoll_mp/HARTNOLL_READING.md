@@ -76,7 +76,9 @@ copied here.
       the unit circle.
     - For `Re s > 1`, the Euler product over all primes converges, and conjugation swaps the chiralities at every place
       at once.
-    - The functional equation across the half line (analytic continuation) is cited, not proved.
+    - The functional equation across the half line (`RH.HalfLineFE`) is proved for every level-one cusp form, with
+      `Λ_Δ` real on `Re s = ½`, and for `ζ` (Mathlib). For their own Maaß `L`-functions it is cited (eq. 18):
+      Mathlib has no Maaß forms.
 
 ## Proved, cited, identified
 
