@@ -20,6 +20,11 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
+import Vendor.Whole.Dec18.TurokCmHartnollMp.HalfLineFE
+import Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks
+import Vendor.Whole.Dec18.TurokCmHartnollMp.ArthurSeries
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RungSeries
+import Vendor.Whole.Dec18.TurokCmHartnollMp.BerryPhase
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -375,3 +380,66 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
 #print axioms RH.GlueAll.euler_chirality
 #print axioms RH.GlueAll.global_time_reversal
 #print axioms RH.GlueAll.glue_all
+#print axioms RH.HalfLineFE.S_mem
+#print axioms RH.HalfLineFE.translate_S
+#print axioms RH.HalfLineFE.symm_Λ_eq
+#print axioms RH.HalfLineFE.functional_equation
+#print axioms RH.HalfLineFE.across_half_line
+#print axioms RH.HalfLineFE.Λn_differentiable
+#print axioms RH.HalfLineFE.twelve_pos
+#print axioms RH.HalfLineFE.I_pow_twelve
+#print axioms RH.HalfLineFE.delta_across
+#print axioms RH.HalfLineFE.q_real
+#print axioms RH.HalfLineFE.eta_real
+#print axioms RH.HalfLineFE.delta_real_axis
+#print axioms RH.HalfLineFE.delta_conj
+#print axioms RH.HalfLineFE.delta_real_on_line
+#print axioms RH.HalfLineFE.half_line_fe
+#print axioms RH.GaloisBlocks.hasGaloisRep_of_repAt
+#print axioms RH.GaloisBlocks.repAt_congr
+#print axioms RH.GaloisBlocks.trace_reindex
+#print axioms RH.GaloisBlocks.repAt_reindex
+#print axioms RH.GaloisBlocks.repAt_kron
+#print axioms RH.GaloisBlocks.trace_fromBlocks_diag
+#print axioms RH.GaloisBlocks.repAt_sum
+#print axioms RH.GaloisBlocks.repAt_empty
+#print axioms RH.GaloisBlocks.repAt_diagCyc
+#print axioms RH.GaloisBlocks.sum_fin_pow
+#print axioms RH.GaloisBlocks.repAt_block
+#print axioms RH.GaloisBlocks.hasGaloisRep_block
+#print axioms RH.GaloisBlocks.repAt_blocks
+#print axioms RH.GaloisBlocks.hasGaloisRep_blocks
+#print axioms RH.GaloisBlocks.repAt_trivial
+#print axioms RH.GaloisBlocks.photon24_of_blocks
+#print axioms RH.GaloisBlocks.repAt_of_deligneDelta
+#print axioms RH.GaloisBlocks.params_dim
+#print axioms RH.GaloisBlocks.params_two
+#print axioms RH.GaloisBlocks.globalHolonomy_rank24
+#print axioms RH.ArthurSeries.globalHolonomy_of_arthurBlocks
+#print axioms RH.ArthurSeries.holonomyNode_of_arthurBlocks
+#print axioms RH.ArthurSeries.triv_rep
+#print axioms RH.ArthurSeries.arthurBlocks_rank8
+#print axioms RH.ArthurSeries.arthurBlocks_rank16
+#print axioms RH.ArthurSeries.arthurBlocks_rank24
+#print axioms RH.ArthurSeries.globalShtuka_of_arthur_spec
+#print axioms RH.ArthurSeries.infinite_series
+#print axioms RH.RungSeries.repAt_character
+#print axioms RH.RungSeries.repAt_chi4
+#print axioms RH.RungSeries.gaussBlocks_trace
+#print axioms RH.RungSeries.gauss_blocks
+#print axioms RH.RungSeries.d4_blocks
+#print axioms RH.RungSeries.photonBlocks_trace
+#print axioms RH.RungSeries.photonBlocks_dim
+#print axioms RH.RungSeries.photon_blocks
+#print axioms RH.RungSeries.photon32_blocks
+#print axioms RH.RungSeries.rungs
+#print axioms RH.BerryPhase.hasDerivAt_exp_mul_I
+#print axioms RH.BerryPhase.norm_exp_mul_I_sq
+#print axioms RH.BerryPhase.berryConn_plus
+#print axioms RH.BerryPhase.berryConn_minus
+#print axioms RH.BerryPhase.berry_plus
+#print axioms RH.BerryPhase.berry_minus
+#print axioms RH.BerryPhase.berry_opposite
+#print axioms RH.BerryPhase.satake_is_berry
+#print axioms RH.BerryPhase.heckeTower_sin
+#print axioms RH.BerryPhase.berry_phase

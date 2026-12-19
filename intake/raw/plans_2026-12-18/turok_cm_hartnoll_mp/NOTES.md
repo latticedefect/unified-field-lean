@@ -282,7 +282,92 @@ absolutely convergent product: `Γ_p` mixes `p^{−s}` with `p^{s−1}`, and no 
   `Re s > 1`, the Euler product over all primes converges. Conjugation sends the `+` chirality at `s` to the `−`
   chirality at `s̄` at every place and at ∞ at once.
 
-Not proved: the functional equation that carries `s` to `1 − s` across the half line (the analytic continuation).
+**The functional equation across the half line** (Tom: "prove the functional equation across the half line").
+`HalfLineFE` (`RH.HalfLineFE`, 15 theorems) builds on Mathlib's completed `L`-function of a modular form,
+`ModularForm.Λ`. It is the Mellin transform of `f(it)`, entire for cusp forms, and equal to `π^{−s}Γ(s)∑ a(n)(2n/h)^{−s}`
+for `Re s > k/2 + 1`.
+- `translate_S`, `symm_Λ_eq`, `functional_equation`: at level one `f∣S = f`, so Mathlib's abstract functional equation
+  closes to `Λ(k − s) = i^k Λ(s)` for every cusp form of weight `k > 0`.
+- `Λn`, `across_half_line`, `Λn_differentiable`: shifted by the spin axis, `Λ̃(s) = Λ(s + spinAxis k)` is entire and
+  satisfies `Λ̃(1 − s) = i^k Λ̃(s)`. The reflection is across `Re s = ½`, whose centre `k/2` is `spinAxis k + ½`.
+- `delta_across`: for `Δ` (`i¹² = 1`), `Λ̃(1 − s) = Λ̃(s)`.
+- `q_real`, `eta_real`, `delta_real_axis`, `delta_conj`: `η(it)` is a convergent product of reals, so `Δ = η²⁴` is real on
+  the imaginary axis and `conj Λ(s) = Λ(s̄)`.
+- `delta_real_on_line`: on `Re s = ½`, `1 − s = s̄`, so the functional equation is time reversal and `Λ̃` is real there.
+  This is the global sheet swap, matching every local phase of `RH.Glue` and `RH.GlueAll`.
+- `ζ`: Mathlib's `completedRiemannZeta_one_sub`, the same reflection for the photon.
+
+Not in Lean: Hartnoll–Yang's Maaß `L`-functions (Mathlib has no Maaß forms); for them the reflection (their eq. 18) is
+cited.
+
+**The block lemma** (Tom: "Build the block lemma"). The Frobenius equation of the global shtuka asks for a Galois
+representation for every eigen-system at every rung. `GaloisBlocks` (`RH.GaloisBlocks`, 20 theorems) builds it from
+blocks.
+- `RepAt`, `hasGaloisRep_of_repAt`: a continuous `ℓ`-adic representation at a fixed `ℓ`, on any finite index type. The
+  record's `HasGaloisRep` chooses `ℓ`, so sums need a fixed one.
+- `repAt_reindex`, `repAt_kron`, `repAt_sum`, `repAt_diagCyc`, `repAt_congr`: closed under reindexing, Kronecker products
+  (traces multiply), direct sums (traces add), the record's cyclotomic `diagCyc` (traces `∑ p^{kᵢ}`), and finitely many
+  changed traces.
+- `repAt_block`, `hasGaloisRep_block`: the block lemma. `π[d] = ρ_π ⊗ diagCyc(e, …, e + d − 1)` has traces `a(p)pᵉ[d]_p`,
+  the trace of `RH.Rank24Params.blk`.
+- `repAt_blocks`, `hasGaloisRep_blocks`, `photon24_of_blocks`: sums of blocks (an Arthur parameter's Galois side); the
+  rank-24 photon `[23] ⊕ [1]` from blocks.
+- `spec`, `params`, `params_dim`, `params_two`: the 24 Chenevier–Lannes parameters as lists of blocks of eleven
+  constituents, each of dimension 24. At `p = 2` they are Nebe–Venkov's 24 eigenvalues (kernel).
+- `repAt_of_deligneDelta`, `globalHolonomy_rank24`: `GlobalHolonomy` of the rank-24 genus follows from:
+  - a representation of each constituent at one `ℓ` (for `Δ₁₁` the record's `DeligneDelta ℓ`);
+  - Chenevier–Lannes' identification of each eigen-system with its parameter off a finite set.
+
+Open, and cited, inputs to the closure: Deligne for `Δ₁₅ … Δ₂₁` at the same `ℓ`, the `Sym²` representation, Weissauer's
+4-dimensional representations, and Chenevier–Lannes at every prime. The same pattern at every rung, with Arthur's
+classification as the one uniform input, is the next step for the infinite series.
+
+**The infinite series** (Tom: "what are proving", "why are you not solving for this"). The statement: at every rung
+(rank 8, 16, 24, 32, …), every eigen-system of the gluing is the Frobenius traces of a continuous `ℓ`-adic Galois
+representation of dimension the rank. That is the Frobenius equation of the global shtuka over Spec ℤ and ∞.
+`ArthurSeries` (`RH.ArthurSeries`, 8 theorems) proves it from one uniform node per rung.
+- `ArthurBlocks ℓ G`: every eigen-system, off a finite set, is the trace of blocks of forms with representations at
+  `ℓ`, of total dimension the rank. This is the Galois side of Arthur's parameters.
+- `globalHolonomy_of_arthurBlocks`, `holonomyNode_of_arthurBlocks`: the node gives `GlobalHolonomy` at every rank, and
+  the record's `HolonomyNode`.
+- `arthurBlocks_rank8`: at rank 8 the node holds with no hypothesis, `[7] ⊕ [1]`.
+- `arthurBlocks_rank16`: at rank 16 it holds from `CLSpectrum` and `DeligneDelta`: `[15] ⊕ [1]` and
+  `Δ₁₁[4] ⊕ [7] ⊕ [1]`.
+- `arthurBlocks_rank24`: at rank 24 it holds from the eleven constituents and Chenevier–Lannes. Every eigenvector is a
+  multiple of some `eₖ`, whose system is the parameter `ψₖ`.
+- `ArthurRung`, `ArthurNodes`, `globalShtuka_of_arthur`, `globalShtuka_of_arthur_spec`: with the node at every rung,
+  the global shtuka exists over the whole series. It avoids the family route's unchecked `UnitaryTransfer`.
+
+The node's inputs are published theorems: Arthur's classification (the blocks), and Deligne, Weissauer and Harris–Taylor,
+Shin and Chenevier–Harris (the forms' representations). The rest of a rung (Kneser's counts, reciprocity, Siegel's mass,
+the class map) stays in `RungNodes`' other fields.
+
+**Every rung the record has** (Tom: "why are you not extending we have 2, 4, 8, most of 16, 24, 32 you can use the code").
+`RungSeries` (`RH.RungSeries`, 10 theorems) carries the blocks to every rung.
+- `repAt_character`, `repAt_chi4`: a continuous Galois character with value `c(p)` at Frobenius is a one-dimensional
+  constituent. The record's `χ₄` (`RH.GaussianShtuka.chi4Gal`, `ℓ = 2`) is one.
+- `gaussBlocks`, `gauss_blocks`: rank 2, the Gaussian rung, is `[1] ⊕ χ₄[1]` with traces `1 + χ₄(p) = gaussCount`. Its
+  Frobenius equation comes from blocks with no hypothesis.
+- `d4Blocks`, `d4_blocks`: rank 4, the Hurwitz rung, is `[3] ⊕ [1]`.
+- `photonBlocks`, `photon_blocks`, `photon32_blocks`: the photon `[n − 1] ⊕ [1]` at every rank, rank 32 included.
+- `rungs`: with ranks 8, 16 and 24 through `ArthurSeries`.
+
+**The Berry phase** (Tom: "you haven't even lined up berry phase"). `BerryPhase` (`RH.BerryPhase`, 10 theorems) puts the
+geometric phase on the same object.
+- `berryConn_plus`, `berryConn_minus`, `berry_plus`, `berry_minus`, `berry_opposite`: a spin-½ state around a cone of
+  polar angle `β`. The aligned state has Berry phase `−π(1 − cos β) = −Ω/2`, the anti-aligned `−π(1 + cos β)`, and the
+  two holonomies are opposite. The half spin aligned with the field or against it takes `∓Ω/2`.
+- `satake_is_berry`: every Satake angle `θ ∈ (0, π)` is such a phase, with holonomies `e^{∓iθ}` and trace `2cos θ`. So a
+  tempered Hecke eigenvalue `2√q cos θ` is `√q` times a spin-½ Berry holonomy's trace, and the local factor is the
+  holonomy's characteristic polynomial (`RH.Glue.split_cos`).
+- `heckeTower`, `heckeTower_sin`: the Hecke tower `c_{n+2} = 2cos θ·c_{n+1} − c_n` (Hartnoll–Yang eq. 11–12) is
+  `sin((n + 1)θ)/sin θ` (eq. 13). This is the spin-`n/2` trace (Weyl), the Wilson loop in spin `n/2`.
+
+One object under four names:
+- the Satake/Frobenius phase (number theory);
+- the Berry holonomy (adiabatic quantum mechanics);
+- the Wilson loop (gauge theory, the concurrent `RH.WilsonLoops` session);
+- the angle of the Kerr horizon (gravity).
 
 Details in `HARTNOLL_READING.md`.
 
