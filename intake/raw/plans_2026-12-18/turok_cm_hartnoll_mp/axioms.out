@@ -600,3 +600,8 @@
 'RH.UnitaryBridge.bridge_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UnitaryBridge.det_at_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UnitaryBridge.bridge_rank_two'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PseudoDelta.eval_eq_zero_of_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PseudoDelta.exists_rep_of_trace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PseudoDelta.deligneDelta_of_trace_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PseudoDelta.trace_diagPow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PseudoDelta.first_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]

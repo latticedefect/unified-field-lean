@@ -1433,6 +1433,7 @@ Vendor.Whole.Dec18.TurokCmHartnollMp.HoleToLine	Vendor/Whole/Dec18/TurokCmHartno
 Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock	Vendor/Whole/Dec18/TurokCmHartnollMp/RamanujanBlock.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.EtaExpansion	Vendor/Whole/Dec18/TurokCmHartnollMp/EtaExpansion.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge	Vendor/Whole/Dec18/TurokCmHartnollMp/UnitaryBridge.lean		.			
+Vendor.Whole.Dec18.TurokCmHartnollMp.PseudoDelta	Vendor/Whole/Dec18/TurokCmHartnollMp/PseudoDelta.lean		.			
 Vendor.Whole.Dec19.MordellWeil.MathlibFormula	Vendor/Whole/Dec19/MordellWeil/MathlibFormula.lean		.			
 Vendor.Whole.Dec19.MordellWeil.MathlibPoint	Vendor/Whole/Dec19/MordellWeil/MathlibPoint.lean		.			
 Vendor.Whole.Dec19.MordellWeil.MathlibAddSubMap	Vendor/Whole/Dec19/MordellWeil/MathlibAddSubMap.lean		.			

@@ -106,3 +106,22 @@ Next steps of the bridge:
 1. The image of `toAbs` as the record's `galE D` / `galE5040 D`, for grh-compact's fields `P.E s`.
 2. Ranks above two. There a killing polynomial and the determinant fix the eigenvalues but not always their
    multiplicities.
+
+## A route with no transfer: pseudocharacters (Tom: "Start pseudocharacters")
+
+`Vendor/Whole/Dec18/TurokCmHartnollMp/PseudoDelta.lean` (`RH.PseudoDelta`, 5 theorems, standard axioms).
+- grh-compact proves the Procesi–Taylor theorem, `exists_rep_of_pseudo`
+  (`Lib/GaloisRep/Pseudocharacter/FibreSum.lean:140`): a function satisfying every polynomial identity among traces is
+  the trace of a semisimple representation. It also proves `IsTraceNondeg.continuous_of_trace`
+  (`SemisimpleReps.lean:159`): such a representation is continuous when its trace is.
+- `eval_eq_zero_of_limit`, `exists_rep_of_trace_limit`: the identities pass to pointwise limits of traces, so a
+  continuous limit of traces is a trace.
+- `deligneDelta_of_trace_limit`: a continuous limit `T` of traces of 2-dimensional representations of `Gal(ℚ̄/ℚ)` with
+  `T(Frob_p) = τ(p)` gives `DeligneDelta`.
+- `first_approximation`: at `ℓ = 691`, the Eisenstein block `diag(1, χ¹¹)` is the first term. Its Frobenius trace
+  `1 + p¹¹` is within `1/691` of `τ(p)`.
+
+What remains is the sequence: representations whose traces approximate `τ` to every 691-adic order. Mod 691 the block
+does it. Each further power of 691 needs a representation in the tree whose traces agree with `τ` to that order, on
+all of `Gal(ℚ̄/ℚ)`, not only at Frobenius elements. Characters alone cannot supply it: their traces factor through the
+abelianisation, and `Δ` is not CM.

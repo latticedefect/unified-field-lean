@@ -33,6 +33,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.HoleToLine
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock
 import Vendor.Whole.Dec18.TurokCmHartnollMp.EtaExpansion
 import Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge
+import Vendor.Whole.Dec18.TurokCmHartnollMp.PseudoDelta
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -636,3 +637,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge
 #print axioms RH.UnitaryBridge.bridge_rank_two
 #print axioms RH.UnitaryBridge.det_at_frob
 #print axioms RH.UnitaryBridge.bridge_rank_two'
+#print axioms RH.PseudoDelta.eval_eq_zero_of_limit
+#print axioms RH.PseudoDelta.exists_rep_of_trace_limit
+#print axioms RH.PseudoDelta.deligneDelta_of_trace_limit
+#print axioms RH.PseudoDelta.trace_diagPow
+#print axioms RH.PseudoDelta.first_approximation

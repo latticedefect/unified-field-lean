@@ -3503,6 +3503,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHole
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.OddDirichlet
+import Vendor.Whole.Dec18.TurokCmHartnollMp.PseudoDelta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
