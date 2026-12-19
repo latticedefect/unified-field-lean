@@ -199,7 +199,8 @@ Doors (`KroneckerDoors.lean`):
 - `modularCurve_kroneckerCongruence` proves the FLT input.
 - `roots_kroneckerFibre_residue'` is the congruence relation on points, `T_ℓ ≡ Fr_* + Fr^*`, with no hypothesis.
 
-The supersingular points, the zero set of the Hasse invariant, are where the two branches meet (`j = j^{ℓ²}`). They are
+In the plane the two branches meet at every `j` with `j^{ℓ²} = j`. On the curve `X₀(ℓ)` mod `ℓ` (Deligne–Rapoport;
+cited) its two components cross exactly at the supersingular points, the zero set of the Hasse invariant. These are
 the record's Brandt cells (`Vendor/Nov01/Brandt167Isogeny.lean`: `B₂(167)` is the `Φ₂`-correspondence on the 15
 supersingular `j`'s mod 167). Mod `p`, this matches what grh-compact does with the trace formula: the definite side
 (the class set of the quaternion algebra ramified at `p` and ∞, Deuring) against the curve.
