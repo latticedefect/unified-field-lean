@@ -3,7 +3,11 @@
 Tom, 2026-12-19: "in RH lean with all the vendored stuff we should easily have BSD solved"; "Start Mordell–Weil";
 "levent should have published it or stevenson links"; "did you check levents new stuff sutherland repo".
 
-No Lean has been written or fetched. This file is the lookup. Nothing here is a receipt.
+Then: "levent should have a path with heights we have lee yang okay why not read the bridge and then port and figure out
+how to make this work".
+
+The Lean is in the tree at `Vendor/Whole/Dec19/MordellWeil/` (section "Third pass" below); `prepare.py` writes it from
+`upstream/`, `Axioms.lean` and `axioms.out` are here. Nothing here is a receipt.
 
 ## What BSD needs and what the tree has (read off the Lean)
 
@@ -88,7 +92,9 @@ against 11,140). Names the closure uses that no file at our pin contains: `naive
 
 ## Not read
 
-- The other nine closure files, and the Mathlib files at `b9f57494`.
+- The other nine files of Stoll's closure, and the Mathlib files at `b9f57494`.
+- In Levent's project 10: the 32 other files of `CanonicalHeightBounds/`, and everything his Lang bound and torsion bound
+  rest on. `Corollaries4.lean` and `MaxCondition.lean` were read in part (fetched, in `upstream/`).
 - Sutherland's repository beyond its README and the four tables named above; its file tree is too large for one listing
   (cut off at 61,691 entries) and GitHub code search returned nothing for it.
 - `alpo.ge` itself for anything released after 2026-12-12.
@@ -104,8 +110,10 @@ GitHub code search does index the Sutherland repository (a known name returns it
   no finite generation of `A(K)` by descent.
 - `Module.rank ℤ` with `RationalPoint` occurs only in the Lang–Silverman statement and its internal counterpart
   (`P/EffectiveAbelianVarieties/AbelianVarietyFoundations/Embedding.lean`, `ForAllData.lean`).
-- A bridge from Mathlib's `WeierstrassCurve` to his `AbelianVariety` exists:
-  `P/FaltingsHeightBounds/SmoothModels/WeierstrassCurveProjective.lean` (projects 01 and 03; found, not read).
+- `P/FaltingsHeightBounds/SmoothModels/WeierstrassCurveProjective.lean` (projects 01 and 03), read end to end
+  (`upstream/sutherland/…`): it is not a bridge. It builds one curve, `⟨∛28, 0, 1, 0, 0⟩` over `ℚ(∛28)` with `Δ = 1`, as
+  an abelian variety with a proper smooth model in every dimension by products. The passage from a Weierstrass curve to
+  his `AbelianVariety` enters it as a hypothesis (`hIdeal_12`); where that is proved has not been found.
 
 What his published Lang–Silverman statement, already in the tree, defines
 (`Vendor/Whole/Dec13/AlpogeStatements/LangSilvermanConjecture.lean`):
@@ -123,6 +131,81 @@ What his published Lang–Silverman statement, already in the tree, defines
 rank. Finite rank is the weak Mordell–Weil theorem, which his tree does not state. So on the arithmetic side of the BSD
 formula his statements supply the regulator, the torsion bound, the Néron model and the period, and Stoll supplies the
 finite rank and the 2-Selmer group. Neither supplies `L(E, s)`.
+
+## Third pass: Levent's heights path, read and brought to our pin
+
+His path with heights for elliptic curves is not on his `AbelianVariety`. It is in project 10
+(`projects/10-szpiro-over-rationals/src/P/SzpiroConjecture/CanonicalHeightBounds/`, 39 files), on Mathlib's own
+`(shortWeierstrass A B).toAffine.Point`, `y² = x³ + Ax + B` over `ℚ`, with the canonical height
+`filterLimUnder P = lim h(2ᵐP)/4ᵐ` of Mathlib's naive height. Statements are chained as named conditions; read from
+`NegCubicDiscr.lean` (every line):
+
+| His name | What it says | Where proved |
+|---|---|---|
+| `CorollariesCondition_24` | the limit exists; `ĥ(nP) = n²ĥ(P)`; the parallelogram law; `ĥ(P) = 0 ⇔` torsion | `powIdentityAddIdentity`, closure 7 files, **in the tree** |
+| `NaiveHeightLogMaxCondition` | `\|ĥ − h\| ≤ C·log H(E)`, one `C` for all curves | not traced |
+| `PrimeConditionIsOfFinAddOrder` | Lang's lower bound `ĥ(P) ≥ c·log H(E)` off torsion, on scaling-minimal curves | from `PrimeConditionMaxCondition_2` (his Szpiro); closure not walked |
+| `IsOfFinAddOrderAddOrderOfCondition_2` | one bound for the order of every torsion point of every curve | same |
+| `LogMaxCondition_2` | integral points have `log\|x\| ≤ c·log H` (Hall–Lang) | from his abc; not walked |
+| `PrimeConditionAddSubgroupCondition_2` | at most `C^(1 + rank G)` integral points in a finitely generated subgroup `G` | `Corollaries4.corollariesInProof_330` from the five above |
+
+Every one of his statements that mentions a rank takes a finitely generated subgroup as given
+(`G.FG`, `Corollaries4.lean:98`). He does not prove Mordell–Weil; he does not need it.
+
+`powIdentityAddIdentity` is Tate's telescoping limit, written for any abelian group with a function satisfying the
+approximate parallelogram law and vanishing at `0`, then applied to Mathlib's `Affine.approx_parallelogram_law` and
+`Affine.finite_naiveHeight_le`. Those two are Michael Stoll's, in Mathlib at his pin (`d13f23b`) and not at ours.
+
+In the tree, 12 modules, all built on Lean v4.33.1 / Mathlib `0df444a`, standard axioms (`axioms.out`):
+
+- `MathlibFormula`, `MathlibPoint`, `MathlibAddSubMap`, `MathlibNaiveHeight`: the declarations of four Mathlib files at
+  `d13f23b` that our pin lacks, verbatim, cut by anchor lines (`upstream/mathlib_d13f23b/`). One line added
+  (`import all` of Mathlib's `AddSubMap`, whose `sym2x` is not exposed) and one left out (a deprecated alias whose name is
+  a theorem at our pin). They give `Point.naiveHeight`, `approx_parallelogram_law`, the Northcott instance,
+  `finite_torsion`. The other Mathlib differences between the pins in these files are renames.
+- `CoprimeRadicalCondition`, `NaturalAndRelativeAbc`, `SharpInequalityAt`, `Superelliptic`,
+  `WeierstrassCurveHeightOneSpectrum`, `NegCubicDiscr`, `PowIdentityAddIdentity`: his seven files, each read end to end,
+  under `namespace Alpoge`, imports renamed, no repair of the mathematics.
+- `HeightDoor` (`RH.MordellWeil`, written here): `fg_point_of_weak` (over any number field, `E(K)/2E(K)` finite gives
+  `E(K)` finitely generated); `canon_nonneg`, `canon_pos`, `canon_zsmul`, `canon_parallelogram`, `canon_eq_zero_iff`; the
+  polarisation of any function with the parallelogram law is symmetric and biadditive (`polar_add_left`, from the cube
+  identity `par_three`); the height pairing `pair` with `pair_self`, `pair_add_left`, `pair_add_right`;
+  `fg_and_canon_pos`.
+
+What this is and is not: the height half of Mordell–Weil and the quadratic form whose Gram determinant is the regulator.
+The weak theorem is still the hypothesis `hweak`; it is Stoll's 10 files, not fetched.
+
+### Lee–Yang and the heights: where they meet
+
+`RH.LeeYangHurwitz.stage a N s = ∏_{p < N} (1 − a_p p^{−s} + p^{1−2s})^{−1}` with `a_p² ≤ 4p`
+(`Definitions/Def_RH_LeeYangHurwitz_Stage.lean`, `Theorems/Thm_RH_LeeYangHurwitz_riemannHypothesis_of_leeYang_stages.lean`).
+For `a_p` the traces of `E`, the stage at the centre `s = 1` is the inverse of `∏_{p < N} N_p/p`, the product of Birch
+and Swinnerton-Dyer's first conjecture, `∏_{p ≤ x} N_p/p ∼ C (log x)^r`. In the fugacity `z_p = p^{1/2 − s}` of
+`RH.LeeYangPrimes.fugacity` (analytic normalisation) the centre is `z_p = 1` at every prime: zero field. Goldfeld (1982)
+proved that this asymptotic implies the Riemann hypothesis for `L(E, s)` and `r = ord_{s=1} L(E, s)`, with
+`C = √2 · e^{rγ} · r!/L^{(r)}(E, 1)` up to normalisation; Kuo–Murty and K. Conrad (2005) proved it equivalent to
+`Σ_{p^k ≤ x} (α_p^k + β_p^k) log p = o(x log x)`. That prime sum is of the kind grh-compact's endgame bounds for Dirichlet
+characters (`New/Endgame/PrimeError.lean`, `OneSidedCriterion.lean`). So on the analytic side the tree's two instruments,
+the stages and the prime-error bound, meet exactly at the order of vanishing. None of this is in Lean for `L(E, s)`, and
+none of it reaches the rank: the exponent `r` there is the analytic one.
+
+The same exponent on the arithmetic side: with `canon` positive definite on `E(ℚ)/tors` and the group finitely generated,
+the number of points with `canon P ≤ T` grows like `T^{rank/2}` (lattice points in a ball), with the regulator in the
+constant. So the conjecture is that two growth exponents agree: points of bounded height over `ℚ`, and points modulo `p`
+along the primes. That is the statement in the tree's own terms. Nothing found joins them.
+
+Quick test (`scratch/stage_centre.sage`, output `scratch/stage_centre.out`, not a receipt): slopes of
+`log ∏_{p ≤ x} N_p/p` against `log log x` between `x = 10³, 10⁴, 10⁵, 10⁶`:
+
+| Curve | Rank | Slopes |
+|---|---|---|
+| 11a1 | 0 | 0.29, −0.08, 0.13 |
+| 37a1 | 1 | 1.71, 0.95, 0.81 |
+| 389a1 | 2 | 2.31, 1.17, 1.80 |
+| 5077a1 | 3 | 1.83, 3.53, 2.93 |
+| 234446a1 | 4 | 5.00, 4.20, 3.38 |
+
+Ordered by rank, noisy, as the oscillation from the zeros makes it; five curves, one range.
 
 ## How BSD would work, from these pieces
 
@@ -182,6 +265,18 @@ is the only place something new can show up.
    multiplicity enters anywhere) and OpenAI's item 002 paper (what the converse uses), each read against `(A)` and `(B)`
    at `s_p ≥ 2`, written into this folder.
 
+Done since this plan was written: the height half of step 1 and the canonical height of step 2, on `y² = x³ + Ax + B`
+over `ℚ` (Third pass). Step 5 was run in a different form (the stage at the centre, above), not on the quaternion class
+sets.
+
 ## Resume here
 
-Nothing fetched. Waiting on Tom for which of steps 1 and 5 goes first, and the yes that step 1's fetch needs.
+1. The weak Mordell–Weil theorem: Stoll's 10 files and the 4 Mathlib modules they need. With it `fg_point_of_weak` has
+   no hypothesis and the rank is a number. Not fetched; needs Tom's yes.
+2. In `HeightDoor`: `pair` positive definite on a finitely generated group modulo torsion, the regulator as its Gram
+   determinant, and the count of points with `canon P ≤ T`.
+3. Trace where his `NaiveHeightLogMaxCondition` and Lang's bound are proved and walk those closures.
+4. The stage at the centre for a modular `E`: state Goldfeld's implication on `RH.LeeYangHurwitz.stage`.
+
+Another session's file, `Vendor/Whole/Dec18/TurokCmHartnollMp/UnitaryBridge.lean:172`, held a `sorry` while this was
+written (reported by the post-command hook); not touched here.

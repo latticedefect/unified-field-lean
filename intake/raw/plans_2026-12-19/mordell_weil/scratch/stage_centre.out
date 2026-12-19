@@ -1,0 +1,7 @@
+11a1 rank 0 log prod at [1000, 10000, 100000, 1000000] [1.746, 1.83, 1.812, 1.835] slope per log log x [0.29, -0.08, 0.13]
+37a1 rank 1 log prod at [1000, 10000, 100000, 1000000] [3.822, 4.314, 4.525, 4.673] slope per log log x [1.71, 0.95, 0.81]
+389a1 rank 2 log prod at [1000, 10000, 100000, 1000000] [5.795, 6.458, 6.719, 7.046] slope per log log x [2.31, 1.17, 1.8]
+5077a1 rank 3 log prod at [1000, 10000, 100000, 1000000] [7.512, 8.038, 8.825, 9.359] slope per log log x [1.83, 3.53, 2.93]
+234446a1 rank 4 log prod at [1000, 10000, 100000, 1000000] [7.548, 8.988, 9.924, 10.541] slope per log log x [5.0, 4.2, 3.38]
+timeout 900 sage  2>&1  5.93s user 0.23s system 96% cpu 6.384 total
+tail -8  0.00s user 0.00s system 0% cpu 6.384 total

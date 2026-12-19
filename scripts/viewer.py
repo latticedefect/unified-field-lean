@@ -264,6 +264,7 @@ AREA_OF_PREFIX = {
     'RH.FriedmannBilliard': 5,
     'RH.TurokRecent': 5,
     'RH.GeneralSeat': 5,
+    'RH.MordellWeil': 5, 'Alpoge.Corollaries': 5,
     'RH.GeneralGLn': 5,
     'RH.RootlessCount': 5,
     'RH.HoleToLine': 5,

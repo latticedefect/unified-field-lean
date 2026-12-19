@@ -1433,3 +1433,15 @@ Vendor.Whole.Dec18.TurokCmHartnollMp.HoleToLine	Vendor/Whole/Dec18/TurokCmHartno
 Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock	Vendor/Whole/Dec18/TurokCmHartnollMp/RamanujanBlock.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.EtaExpansion	Vendor/Whole/Dec18/TurokCmHartnollMp/EtaExpansion.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge	Vendor/Whole/Dec18/TurokCmHartnollMp/UnitaryBridge.lean		.			
+Vendor.Whole.Dec19.MordellWeil.MathlibFormula	Vendor/Whole/Dec19/MordellWeil/MathlibFormula.lean		.			
+Vendor.Whole.Dec19.MordellWeil.MathlibPoint	Vendor/Whole/Dec19/MordellWeil/MathlibPoint.lean		.			
+Vendor.Whole.Dec19.MordellWeil.MathlibAddSubMap	Vendor/Whole/Dec19/MordellWeil/MathlibAddSubMap.lean		.			
+Vendor.Whole.Dec19.MordellWeil.MathlibNaiveHeight	Vendor/Whole/Dec19/MordellWeil/MathlibNaiveHeight.lean		.			
+Vendor.Whole.Dec19.MordellWeil.CoprimeRadicalCondition	Vendor/Whole/Dec19/MordellWeil/CoprimeRadicalCondition.lean		.			
+Vendor.Whole.Dec19.MordellWeil.NaturalAndRelativeAbc	Vendor/Whole/Dec19/MordellWeil/NaturalAndRelativeAbc.lean		.			
+Vendor.Whole.Dec19.MordellWeil.SharpInequalityAt	Vendor/Whole/Dec19/MordellWeil/SharpInequalityAt.lean		.			
+Vendor.Whole.Dec19.MordellWeil.Superelliptic	Vendor/Whole/Dec19/MordellWeil/Superelliptic.lean		.			
+Vendor.Whole.Dec19.MordellWeil.WeierstrassCurveHeightOneSpectrum	Vendor/Whole/Dec19/MordellWeil/WeierstrassCurveHeightOneSpectrum.lean		.			
+Vendor.Whole.Dec19.MordellWeil.NegCubicDiscr	Vendor/Whole/Dec19/MordellWeil/NegCubicDiscr.lean		.			
+Vendor.Whole.Dec19.MordellWeil.PowIdentityAddIdentity	Vendor/Whole/Dec19/MordellWeil/PowIdentityAddIdentity.lean		.			
+Vendor.Whole.Dec19.MordellWeil.HeightDoor	Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean		.			
