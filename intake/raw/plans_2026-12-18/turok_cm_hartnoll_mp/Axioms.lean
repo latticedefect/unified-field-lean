@@ -21,6 +21,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HalfLineFE
+import Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -391,3 +392,23 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.HalfLineFE
 #print axioms RH.HalfLineFE.delta_conj
 #print axioms RH.HalfLineFE.delta_real_on_line
 #print axioms RH.HalfLineFE.half_line_fe
+#print axioms RH.GaloisBlocks.hasGaloisRep_of_repAt
+#print axioms RH.GaloisBlocks.repAt_congr
+#print axioms RH.GaloisBlocks.trace_reindex
+#print axioms RH.GaloisBlocks.repAt_reindex
+#print axioms RH.GaloisBlocks.repAt_kron
+#print axioms RH.GaloisBlocks.trace_fromBlocks_diag
+#print axioms RH.GaloisBlocks.repAt_sum
+#print axioms RH.GaloisBlocks.repAt_empty
+#print axioms RH.GaloisBlocks.repAt_diagCyc
+#print axioms RH.GaloisBlocks.sum_fin_pow
+#print axioms RH.GaloisBlocks.repAt_block
+#print axioms RH.GaloisBlocks.hasGaloisRep_block
+#print axioms RH.GaloisBlocks.repAt_blocks
+#print axioms RH.GaloisBlocks.hasGaloisRep_blocks
+#print axioms RH.GaloisBlocks.repAt_trivial
+#print axioms RH.GaloisBlocks.photon24_of_blocks
+#print axioms RH.GaloisBlocks.repAt_of_deligneDelta
+#print axioms RH.GaloisBlocks.params_dim
+#print axioms RH.GaloisBlocks.params_two
+#print axioms RH.GaloisBlocks.globalHolonomy_rank24

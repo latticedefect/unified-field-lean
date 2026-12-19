@@ -3480,6 +3480,7 @@ import Vendor.Whole.Dec18.SethWilsonNotes.WilsonTorus
 import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
+import Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
