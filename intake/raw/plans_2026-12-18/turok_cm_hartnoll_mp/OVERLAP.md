@@ -114,3 +114,30 @@ horizons.
 
 **A guess of mine this refutes.** I had proposed that the ghost parity is the sheet swap. In this form the one
 negative direction is the photon, which the swap fixes; the swap-odd sector (the golden pair) is on the positive side.
+
+## The general layer this folder never used
+
+Tom, 2026-12-19: "why are we not using the shit tone of generlizaed fucking work in grh and openAI stuff you are stuff
+fucking on brandt town".
+
+Checked by grep over the 34 Hartnoll and Turok modules of `Vendor/Whole/Dec18/TurokCmHartnollMp/` (the 29 earlier ones
+and today's five): none imports or names `RH.OpenAIERH`, `OAI.NumberTheory.ExtendedRiemannHypothesis` or grh-compact.
+`RH.SelbergHalf.zeros_time_reversal` still takes RH as a hypothesis, for `ζ` only. (The other session's `Rootless*`
+and `HoleToLine` modules in the same folder do use the OpenAI theorem.)
+
+What the tree already proves in general, with no hypothesis, and that those modules should have stood on:
+
+| In the tree | What it gives |
+|---|---|
+| `RH.OpenAIERH.dedekindZeta_criticalLine` (`Vendor/Whole/Dec12/OpenaiErh/ERHNodes.lean`; port in `Ports/OpenaiErh`) | every number field `K`: the strip zeros of `ζ_K` are on the line |
+| `heckeCriticalStrip_of_criticalLine`, `artinCriticalStrip_of_criticalLine` | every idèle-class Hecke character of finite order over every number field, and every Artin representation of every Galois extension: the `L`-function is regular off the line |
+| OpenAI's `HeckeCharacter K` (`Ports/OpenaiErh/…/LFunction/EulerFactors.lean`) | a continuous character of the idèles `(𝔸_K)ˣ` trivial on `Kˣ`, with its Euler factor at each unramified place: for `GL₁` this is the global adelic character Hartnoll–Yang say they cannot form (their eq. 117–120) |
+| grh-compact's `New.grh` (`Ports/GrhCompact`) | no Dirichlet `L`-function vanishes right of `½` |
+| `RH.ProofStitch.kerrPicture_openai`, `kerrPicture_alpoge` (`Vendor/Whole/Dec14/ProofStitch/`) | the record's Kerr picture of the zeros with no hypothesis: at every prime `q` every zero's Hecke pair `q^ρ + q^{1−ρ}` is within the Ramanujan circle |
+| `RH.ProofStitch.zerosTouch`, `innerHorizon`, `zeroLines`, `twists5040`, `shtuka_picture_proved` | the shtuka picture with both proofs in place of its hypotheses; for every rung `D ≥ 2` every strip zero of every Dedekind zeta has real part `r₋(D)` |
+| `RH.ShtukaRH.shtuka_rh` (`Vendor/Whole/Dec16/ShtukaRH/`, 51 theorems) | each hypothesis-free rung's Frobenius equation determines its `L`-function and RH holds for it; `ζ_{ℚ(i)} = ζ·L(χ₄)` from OpenAI's Euler product over the places of `K` |
+| `RH.ShtukaWire` (`Vendor/Whole/Dec13/PhaseIndependence/`) | the Hecke and Artin strips and the inner horizon `½` on the shtuka |
+| `RH.DedekindLine` (`Vendor/Whole/Dec16/DedekindLine/`) | Alpöge's ERH statement on the tree |
+
+Read here: the headers of `ProofStitch`, `ShtukaRH`, `ShtukaWire`, `DedekindLine`, and the statements quoted above.
+Not read: their proofs, `ERHBridge`, and `Ports/GrhCompact/New/` beyond its folder names.
