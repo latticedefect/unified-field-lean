@@ -6,8 +6,11 @@ Tom, 2026-12-19: "in RH lean with all the vendored stuff we should easily have B
 Then: "levent should have a path with heights we have lee yang okay why not read the bridge and then port and figure out
 how to make this work".
 
-The Lean is in the tree at `Vendor/Whole/Dec19/MordellWeil/` (section "Third pass" below); `prepare.py` writes it from
-`upstream/`, `Axioms.lean` and `axioms.out` are here. Nothing here is a receipt.
+Then: "Fetch and port" (Stoll's Mordell–Weil theorem; section "Fourth pass").
+
+The Lean is in the tree at `Vendor/Whole/Dec19/MordellWeil/` (sections "Third pass" and "Fourth pass" below); `prepare.py`
+and `prepare_stoll.py` write it from `upstream/`; `Axioms.lean`, `axioms.out`, `AxiomsStoll.lean`, `axioms_stoll.out` and
+`PORT_LOG.md` are here. Nothing here is a receipt.
 
 ## What BSD needs and what the tree has (read off the Lean)
 
@@ -175,6 +178,42 @@ In the tree, 12 modules, all built on Lean v4.33.1 / Mathlib `0df444a`, standard
 What this is and is not: the height half of Mordell–Weil and the quadratic form whose Gram determinant is the regulator.
 The weak theorem is still the hypothesis `hweak`; it is Stoll's 10 files, not fetched.
 
+## Fourth pass: Stoll's Mordell–Weil theorem on our pin
+
+`WeierstrassCurve.Affine.fg_point_of_numberField : AddGroup.FG W.Point`, for every elliptic curve over a number field, builds
+on Lean v4.33.1 / Mathlib `0df444a` with standard axioms (`axioms_stoll.out`). The weak theorem is
+`finiteIndex_range_nsmulAddMonoidHom_two` (`Stoll/WeakMordellWeil.lean`): `E(K)/2E(K)` embeds by the `x − T` map into the
+square classes of the étale algebra `K[X]/(f)`, with image in a 2-Selmer group that is finite by the class number theorem
+and Dirichlet's unit theorem.
+
+- `Stoll/{Mathlib/Basic, Mathlib/Polynomial, Mathlib/FractionalIdeal, Mathlib/SIntegers, Mathlib/SelmerGroup,
+  Mathlib/NumberField, VariableChange, DescentMap, WeakMordellWeil, MordellWeil}.lean`: his ten files, written by
+  `prepare_stoll.py` from `upstream/stoll/`. Against upstream, 57 of 4,817 lines differ outside the imports. Every change
+  is in `stoll_edits.py` and marked `-- PORT:` in the tree: names our pin spells otherwise (`count_coeIdeal` is our
+  `count_coe`, `AlgEquiv.ofCommutes` our `ofRingEquiv`, `dite_eq_left` our `dif_pos`), and tactics (our `lia` takes no term
+  list, `algebra` does not exist at our Lean, one `grind` and one `convert`). No declaration is dropped.
+- Statements changed only by three class names: their `IsMulFG`, `IsAddFG`, `HasUniqueDiv` are our `Group.FG`,
+  `AddGroup.FG`, `IsAddTorsionFree`. The last was checked against Mathlib's definition at `b9f57494`
+  (`Mathlib/Algebra/Group/Monoid.lean:571`, injectivity of `n • ·` for `n ≠ 0`).
+- Thirteen `Mathlib*` modules carry declarations of Mathlib `b9f57494` that our pin lacks (`MathlibUnits`,
+  `MathlibUnitsModPow`, `MathlibQuotientGroup`, `MathlibPolynomialDiv`, `MathlibToLin`, `MathlibClassGroup`,
+  `MathlibSelmerGroup`, `MathlibIndex`, `MathlibFiniteness`, `MathlibFiniteAbelian`, `MathlibDirichletUnits`,
+  `MathlibFiniteDimensional`, `MathlibSubgroupComap`). In four of them the statement is theirs with `IsMulFG`/`IsAddFG`
+  read as `Group.FG`/`AddGroup.FG` and the proof rewritten on our API, the original quoted beside it
+  (`Group.FG.of_ker_le`, the two subgroup instances, `Group.FG (𝓞 K)ˣ`). One additive twin
+  (`AddUnits.ModNSMul.mk_eq_zero_iff_even`) is written out by hand because our `to_additive` mistranslates the literal `2`.
+- The compile-and-map loop was run by an Opus agent under the port rules; `PORT_LOG.md` is its record (every edit with its
+  reason, every Mathlib declaration brought in, what was read end to end). Checked here afterwards: the final module
+  rebuilt, the scan clean, every changed line read against upstream, the class mapping checked at the source, and the 707
+  declarations of this folder compared with `dag/graph.jsonl` and `dag/intake_graph.jsonl` (no name in common;
+  `scratch/names.lean`).
+- `RankDoor.lean` (`RH.MordellWeil`, written here): `weak` (the hypothesis of `fg_point_of_weak`, over every number
+  field), `fg_shortWeierstrass`, `rank A B`, `mordellWeil_canon` (finitely generated, finite torsion, `canon` positive
+  off torsion).
+
+Not brought: Stoll's 2-Selmer group of `E`, his rank bound and `E(ℚ) ≅ ℤ` for `y² = x³ − x + 1` (`SelmerGroup.lean`,
+`SelmerGroupNumberField.lean`, `RankExample.lean`, the formal-group files).
+
 ### Lee–Yang and the heights: where they meet
 
 `RH.LeeYangHurwitz.stage a N s = ∏_{p < N} (1 − a_p p^{−s} + p^{1−2s})^{−1}` with `a_p² ≤ 4p`
@@ -271,8 +310,7 @@ sets.
 
 ## Resume here
 
-1. The weak Mordell–Weil theorem: Stoll's 10 files and the 4 Mathlib modules they need. With it `fg_point_of_weak` has
-   no hypothesis and the rank is a number. Not fetched; needs Tom's yes.
+1. Done (Fourth pass): the weak theorem and Mordell–Weil are in the tree; `rank A B` is a number.
 2. In `HeightDoor`: `pair` positive definite on a finitely generated group modulo torsion, the regulator as its Gram
    determinant, and the count of points with `canon P ≤ T`.
 3. Trace where his `NaiveHeightLogMaxCondition` and Lang's bound are proved and walk those closures.
