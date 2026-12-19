@@ -605,6 +605,27 @@ Left for the trace formula: which bases are `H¹_c` (coefficient `−1`) and whi
 input of `pointwise_purity`). Also the bridge from `symSumField` over `Extension` to the tower node's `towerSum` over
 `GaloisField` (`traceOfFrobenius = q − aff`, transport along a field isomorphism).
 
+**`τ` from `E8 ⊕ E8` alone: the rank-16 hole as a neighbour count** (Tom: "the blackhole z − e8 construction that moves
+via the jitterbug"). Quick test (`scratch/count_cl_p3.py`, `scratch/count_cl_p.py`, Sage). Kneser's `p`-neighbour step
+moves `E8 ⊕ E8` to `E8 ⊕ E8` or to `D16⁺`, the genus's two classes. `W(E8) × W(E8)` acts on the isotropic lines of
+`L/pL`, and `W(E8)` has 5, 15, 39 orbits on `E8/pE8` at `p = 3, 5, 7`, so one neighbour per orbit pair classifies all of
+them (root system connected or not). Measured:
+
+| `p` | neighbours | to `D16⁺` | hole eigenvalue `μ(p)` | `τ(p)` |
+|---|---|---|---|---|
+| 2 (receipt `2026-12-12_glued_genus_neighbours`) | 32895 | 18225 | 1800 | −24 |
+| 3 | 7176640 | 4147200 | 100800 | 252 |
+| 5 | 7629472656 | 4464046080 | 13038480 | 4830 |
+| 7 | 791261075200 | 463574016000 | 323680000 | −16744 |
+
+Here `μ = a − c` with `a` the `E8 ⊕ E8` count and `c = (#D16⁺)·|Aut D16⁺|/|Aut E8²|`, and
+`μ(p) = τ(p)(p³ + p² + p + 1) + (p⁴ + ⋯ + p¹⁰) + p⁷`, which is `Δ₁₁[4] ⊕ [7] ⊕ [1]`. At `p = 3` the step lands in `D16⁺`
+exactly on the pairs (the `q = 1` orbit of size 2160, the `q = 2` orbit of size 1920), both orders, and every other
+isotropic orbit pair stays in `E8 ⊕ E8`. In this language Ramanujan for `τ` says the moves split between the two classes
+with square-root error: the `D16⁺` count stays within about `p^{8.5}` of its mean, out of about `p^{14}` moves. The
+record's prediction for `CountCL` at 3 is confirmed; 5 and 7 are new measurements. Not yet a receipt or a Lean
+certificate.
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional
