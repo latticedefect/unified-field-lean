@@ -474,10 +474,25 @@ rank-16 Galois node is Deligne's `ρ_Δ` (`RH.Rank16Holonomy.DeligneDelta`). Mod
   (`RH.MassCongruence.deligneDelta_of_single_character`) cited Ramanujan's congruence (`hram`). It is now discharged,
   given `TauLink`: the record's `τ` (the coefficients of `q∏(1 − qᵏ)²⁴`) equals Mathlib's `Δ` coefficients at every `n`.
 
-Open: `TauLink`. By Mathlib's `ModularFormClass.qExpansion_coeff_unique` and `discriminant_eq_q_prod`, it is the
-power-series expansion of `q∏(1 − qⁿ)²⁴` with the record's coefficients, at every `τ`. After it, `ρ_Δ` needs the lift
-of `ρ̄_Δ` to `ℓ`-adic coefficients: the remaining existence and single-character inputs of
-`deligneDelta_of_single_character`.
+**`TauLink`, proved** (Tom: "Go after TauLink"). `EtaExpansion` (`RH.EtaExpansion`, 23 theorems, standard axioms).
+`TauLink` was first stated for every `n`. It is false at `n = 0`: the record's list gives 1 there, while `Δ` has
+`q⁰ = 0`. It now reads `n ≥ 1`, which is all the prime case uses.
+- `mulTrunc_trunc`, `oneSubXPow_eq`, `etaPow24_eq`, `tau_eq_coeff`: the record's list code is the truncated polynomial
+  product, so `τ(n)` is the coefficient of `Xⁿ` in `X ∏_{k<n} (1 − X^{k+1})²⁴`.
+- `coeff_stable`: that coefficient is the same for every partial product of length at least `n`, since
+  `X^{N+1} ∣ (1 − X^{N+1})²⁴ − 1`.
+- `tendsto_Pc`, `tendsto_iteratedDeriv`, `qExpansion_delta_coeff`: the partial products converge locally uniformly
+  on the unit disc to `Δ`'s cusp function (Mathlib's `multipliableLocallyUniformlyOn_one_sub_pow`, powers by `mul₀`).
+  Their Taylor coefficients converge by Weierstrass (`TendstoLocallyUniformlyOn.deriv`, iterated). The `m`-th
+  `q`-coefficient of `Δ` is the stable one.
+- `tauLink`, `hram`, `residual_delta_record`, `deligneDelta_of_single_character'`:
+  - Ramanujan's congruence holds for the record's `τ` at every prime;
+  - `ρ̄_Δ` is woven to the record's `τ` modulo 691;
+  - the record's route to `ρ_Δ` no longer cites the congruence.
+
+Open for `ρ_Δ`: the route's two remaining inputs, both about the ℓ-adic lift of `ρ̄_Δ`:
+- a continuous `ℓ`-adic `ρ` woven to the genus's matter trace `t` (`hwov`);
+- the single-character relation `t(p) = χ(p)τ(p)` (`htwist`), with the genus shape (`hshape`, under `WardBalanced16`).
 
 Details in `HARTNOLL_READING.md`.
 
