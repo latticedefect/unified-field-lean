@@ -3478,6 +3478,7 @@ import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonLoops
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonTorus
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ArthurSeries
+import Vendor.Whole.Dec18.TurokCmHartnollMp.BerryPhase
 import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
@@ -3496,6 +3497,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Holes
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Rank24Params
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RungHoles
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RungSeries
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
