@@ -1,0 +1,7 @@
+'RH.HeckeDimension.logDelta_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.pairLog_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.pairConst_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.hasWeightZeroForm_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.hasWeightZeroForm_sqrt_of_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.not_finite_heckeSpace_zero_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.not_finite_heckeSpace_even' depends on axioms: [propext, Classical.choice, Quot.sound]

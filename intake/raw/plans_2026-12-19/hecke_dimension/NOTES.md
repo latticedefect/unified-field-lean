@@ -3,11 +3,11 @@
 Tom, 2026-12-19: "prove Hecke's dimension theorem in Lean" (after `selberg_counterexample/NOTES.md` cited it from memory
 of the literature for the record's ladder).
 
-Then: "Do level one"; "Do the reduction for InfiniteAboveCusp"; "Do the weight-zero form at width 4".
+Then: "Do level one"; "Do the reduction for InfiniteAboveCusp"; "Do the weight-zero form at width 4"; "Do the same construction at other widths".
 
 The Lean is in the tree, namespace `RH.HeckeDimension`: `Vendor/Whole/Dec19/HeckeDimension/HeckeSpace.lean` (13 theorems,
-9 definitions), `…/WidthFour.lean` (48 theorems, 12 definitions), `…/Reduction.lean` (12 theorems, 3 definitions) and `…/LevelOne.lean` (13 theorems, 4 definitions), standard axioms (`axioms.out`,
-`axioms_level_one.out`, `axioms_reduction.out`, `axioms_width_four.out`). **The theorem is stated, not proved**: the spaces are defined, four propositions state its
+9 definitions), `…/Widths.lean` (38 theorems, 5 definitions), `…/WidthFour.lean` (48 theorems, 12 definitions), `…/Reduction.lean` (12 theorems, 3 definitions) and `…/LevelOne.lean` (13 theorems, 4 definitions), standard axioms (`axioms.out`,
+`axioms_level_one.out`, `axioms_reduction.out`, `axioms_width_four.out`, `axioms_widths.out`). **The theorem is stated, not proved**: the spaces are defined, four propositions state its
 parts, and what is proved is listed below, the rung `q = 3` among it. No receipt.
 
 ## The goal
@@ -99,6 +99,31 @@ cancelling at `i∞`; widths 2 and 3 allow one pair and no cancellation, width 4
 identities to `5·10⁻¹⁴`, `|U|` about `37/Im τ`); the statements were fixed here and the proofs filled by an Opus agent;
 checked afterwards: statements as fixed, module rebuilt, axioms printed.
 
+### The invariant function at every width `√N` with two factorizations (`Widths.lean`)
+
+The width-4 construction with real exponents. `logDelta z = 2πi z + 24 logSum z`, a logarithm of `Δ`:
+
+- `exp_logDelta`, and **`logDelta_S`: `L(−1/τ) = L(τ) + 12 log(−iτ)`** (from `Δ(−1/τ) = τ^12 Δ(τ)` and the constancy argument,
+  written once as `eq_zero_of_exp_eq_one`).
+- For scalings `a₁, a₂ > 0`: `pairConst a₁ a₂ = (a₂ − a₂⁻¹) log a₁ − (a₁ − a₁⁻¹) log a₂` and
+  `pairLog a₁ a₂ τ = 12 c + 24 ((a₂ − a₂⁻¹)(Σ(a₁τ) − Σ(τ/a₁)) − (a₁ − a₁⁻¹)(Σ(a₂τ) − Σ(τ/a₂)))`.
+  `pairLog_S` (`U(−1/τ) = −U(τ)`, any `a₁, a₂ > 0`), `pairLog_I`, `pairLog_vadd` (period `λ` when `λ aᵢ`, `λ/aᵢ` are
+  natural numbers), `isHeckeForm_pairLog_sq`.
+- `pairConst_ne_zero`: the constant is non-zero for distinct scalings above 1 (`sinh` strictly convex on `[0, ∞)`, so
+  `t sinh s < s sinh t` for `0 < s < t`).
+- **`hasWeightZeroForm_sqrt`**: for naturals `0 < n₁ < m₁`, `0 < n₂ < m₂`, `m₁ n₁ = m₂ n₂`, `m₁ ≠ m₂`, there is a non-constant
+  invariant function of width `√(m₁ n₁)`. **`hasWeightZeroForm_sqrt_of_dvd`**: width `√N` whenever `N` has a divisor
+  `1 < d` with `d² < N`.
+- `not_finite_heckeSpace_zero_sqrt`: at those widths `M(√N, 0, 1)` is not finite-dimensional.
+- `hasWeightZeroForm_even` and **`not_finite_heckeSpace_even`**: `M(2n, m/2, 1)` is not finite-dimensional for every
+  `n ≥ 2` and every natural `m`.
+
+The `N` reached are those with at least four divisors: 6, 8, 10, 12, 14, 15, 16, 18, 20, …; the smallest width is `√6`.
+Not reached: `N` prime or the square of a prime (one factorization), and widths whose square is not a natural number.
+Below and at the cusp the unreached `N` are exactly 1, 2, 3, 4. Tested numerically first (`scratch/widths.py`,
+`widths.out`: `N = 6, 8, 10, 12, 15, 16, 36`, the identities to `5·10⁻¹⁴`). Statements fixed here, proofs filled by an
+Opus agent, checked afterwards (statements as fixed, rebuilt, axioms printed).
+
 ## What each part needs, and what the pin has
 
 - **Level one** (`q = 3`, `λ = 1`): done for even natural `k` and sign `(−1)^{k/2}` (above). Left at this rung: odd and
@@ -117,6 +142,8 @@ checked afterwards: statements as fixed, module rebuilt, axioms printed.
 
 ## Resume here
 
-Tom's choice of which part goes next. Above the cusp: the same construction at other widths (an eta-quotient exists
-when the width `λ` has `λ a`, `λ/a` integral for two scalings; the general real `λ > 2` needs Hecke's mapping function),
-and the other weights and sign at width 4 (`NonzeroAboveCusp`). Then `VanishOffLadder`; the valence formula last.
+Tom's choice of which part goes next. Above the cusp, still open: widths `√N` with `N` prime or a prime square, and
+widths with `λ²` not a natural number (Hecke's mapping function); positive weights at the widths `√N` reached (a
+non-zero form there: `exp(s (L(aτ) + L(τ/a)))` has weight `24 s` and sign 1, and period `λ` when `s (m + n)` is an
+integer; it needs the bound `‖Δ‖ ≤ C (Im τ)^{-6}`-type growth, not done); the sign `−1`. Then `VanishOffLadder`; the
+valence formula last.
