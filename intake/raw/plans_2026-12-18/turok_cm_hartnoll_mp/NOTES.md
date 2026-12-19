@@ -445,6 +445,55 @@ summand to a congruence.
 - `rm_theta_two`, `qr_theta_two`: the counts of norm 2 and norm 4, `0` and `146880`, equal the `q¹` and `q²`
   coefficients of `Θ_BW`.
 
+**From the hole to the line** (Tom: "are you actually going to try"). `HoleToLine` (`RH.HoleToLine`, 4 theorems,
+standard axioms, through the tree's proved RH, `RH.OpenAIERH.riemannHypothesis`). `hole_to_line_32` is one chain:
+1. `ℤ`, `ℤ[i]`, Hurwitz (24), `E₈` (240) from the hole's tensor powers (`units_tower`).
+2. The 5-fold tensor power of OpenAI's `hole`, whose signed rows are `RM(1, 5)` (`code_eq_tpow`, `code_rows`).
+3. `RM(2, 5)` as Plotkin's doubling `(u, u + v)` of `RM(2, 4)` and `RM(1, 4)`, the record's rank-32 code (`plotkin`,
+   `rowCode_monGen`, `constrA_monGen_two_five`).
+4. The glue: rootless even unimodular, 64 roots to none (`rootless32_rm`).
+5. 146880 norm-4 vectors, `Θ_BW`'s `q²` (`rm_theta_two`).
+6. RH puts the 3617 lock, `Z_BW + (16320/3617)L(E₄Δ)`, on `Re s = ½` in the strip (`bwLock_on_line`).
+
+`rootless_rungs_on_line` gives both rootless rungs:
+- Leech at 24: no roots, 196560 minimal vectors, the 691 lock on the line (`leechLock_on_line`);
+- the two glued lattices at 32: each has 146880 norm-4 vectors, and the 3617 lock is on the line.
+
+**ρ_Δ modulo 691** (Tom: "Start on ρ_Δ"). `RamanujanBlock` (`RH.RamanujanBlock`, 25 theorems, standard axioms). The
+rank-16 Galois node is Deligne's `ρ_Δ` (`RH.Rank16Holonomy.DeligneDelta`). Modulo 691 it is the doubling block.
+- `e4cube_sub_e6sq`, `e12_sub_e6sq`: `E₄³ − E₆² = 1728Δ` and `E₁₂ − E₆² = (762048/691)Δ`, as functions and as
+  `q`-expansions. Each difference has `q⁰ = q¹ = 0`, so it is zero (`RH.LeechLock.eq_zero_of_coeff_zero_one`).
+- `tau_eq_tauZ`: `τ(n)` is an integer at every `n`. Over `ℤ`, `E₄³ − E₆² = 720S₃ + 1008S₅ + 1728(…)`, and
+  `12 ∣ 5d³ + 7d⁵` for every `d` (`twelve_dvd`).
+- `ramanujan_691`, `ramanujan_691_prime`: `691 ∣ σ₁₁(n) − τ(n)` at every `n ≥ 1`. The second identity gives
+  `65520σ₁₁(n) − 691(E₆²)ₙ = 762048τ(n)`, with `65520 ≡ 762048 ≡ 566 (mod 691)`.
+- `chiBar`, `rhoBar`, `rhoBar_frob`, `residual_delta`: the residual representation `ρ̄_Δ = diag(1, χ̄¹¹)` into
+  `GL₂(𝔽₆₉₁)`, with `χ̄` the record's `cycZl 691` reduced mod 691 (`continuous_toZMod`, proved). It is continuous, and
+  at every Frobenius over `p ≠ 691` it has trace `τ(p) mod 691` and determinant `p¹¹`.
+- `hram_of_link`, `deligneDelta_of_single_character_link`: the record's route to `DeligneDelta`
+  (`RH.MassCongruence.deligneDelta_of_single_character`) cited Ramanujan's congruence (`hram`). It is now discharged,
+  given `TauLink`: the record's `τ` (the coefficients of `q∏(1 − qᵏ)²⁴`) equals Mathlib's `Δ` coefficients at every `n`.
+
+**`TauLink`, proved** (Tom: "Go after TauLink"). `EtaExpansion` (`RH.EtaExpansion`, 23 theorems, standard axioms).
+`TauLink` was first stated for every `n`. It is false at `n = 0`: the record's list gives 1 there, while `Δ` has
+`q⁰ = 0`. It now reads `n ≥ 1`, which is all the prime case uses.
+- `mulTrunc_trunc`, `oneSubXPow_eq`, `etaPow24_eq`, `tau_eq_coeff`: the record's list code is the truncated polynomial
+  product, so `τ(n)` is the coefficient of `Xⁿ` in `X ∏_{k<n} (1 − X^{k+1})²⁴`.
+- `coeff_stable`: that coefficient is the same for every partial product of length at least `n`, since
+  `X^{N+1} ∣ (1 − X^{N+1})²⁴ − 1`.
+- `tendsto_Pc`, `tendsto_iteratedDeriv`, `qExpansion_delta_coeff`: the partial products converge locally uniformly
+  on the unit disc to `Δ`'s cusp function (Mathlib's `multipliableLocallyUniformlyOn_one_sub_pow`, powers by `mul₀`).
+  Their Taylor coefficients converge by Weierstrass (`TendstoLocallyUniformlyOn.deriv`, iterated). The `m`-th
+  `q`-coefficient of `Δ` is the stable one.
+- `tauLink`, `hram`, `residual_delta_record`, `deligneDelta_of_single_character'`:
+  - Ramanujan's congruence holds for the record's `τ` at every prime;
+  - `ρ̄_Δ` is woven to the record's `τ` modulo 691;
+  - the record's route to `ρ_Δ` no longer cites the congruence.
+
+Open for `ρ_Δ`: the route's two remaining inputs, both about the ℓ-adic lift of `ρ̄_Δ`:
+- a continuous `ℓ`-adic `ρ` woven to the genus's matter trace `t` (`hwov`);
+- the single-character relation `t(p) = χ(p)τ(p)` (`htwist`), with the genus shape (`hshape`, under `WardBalanced16`).
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
@@ -488,6 +537,59 @@ Not done:
 icosian coordinates: `galois_counts` proves 2 (only `±1`), and the Galois conjugation fixes 24 (the binary tetrahedral
 group). FKN's own embedding was not checked; the 20 may hold there. **Not provable here:** the Ollivier–Ricci surgery
 that sheds cells `{0, 11, 12}` is a numerical flow with a threshold; its outcome is not a theorem in this tree.
+
+**Hartnoll and Turok joined directly, with no level** (Tom: "review in depth the hartnold ans turok work … tie this
+toegther more tighherly", "move away from 167 and a more generalized theory", "did you read the papers"). The review,
+the equation lists of the papers and the dictionary are in `SEAM_REVIEW.md`. Five modules in
+`Vendor/Whole/Dec18/TurokCmHartnollMp/`, 88 theorems; `AxiomsSeam.lean` prints their axioms into `axioms_seam.out`, all
+standard.
+- **What the review found.** Inside this folder the Hartnoll modules (`SelbergHalf`, `Glue`, `GlueAll`, `HalfLineFE`)
+  and the Turok modules (`SheetSwap`, `Vesica`, the Brandt cells) met only at the Kerr hole.
+- **What the record already had** (`OVERLAP.md`, written after Tom's "you said you checekd for overlap but I don't
+  beleive you"): `RH.BrandtTower.odd_vanishes_at_fixed` at every prime level, `RH.BerryKeating.Modular.dirichlet_on_axis`
+  and `fricke_dictionary`, `RH.Plans.DedekindGaussian`, `RH.JitterbugStates.hartnoll_wall`. Every theorem of the five
+  modules is marked against them there; two duplicates were removed.
+- **`HartnollTurok`** (`RH.HartnollTurok`, 23). Hartnoll–Yang's two conformal weights `s`, `1 − s` and Turok's two
+  turning points are the roots of one quadratic.
+  - `cay s = s/(1 − s)` is Turok's modulus `m`; his `x` is the reciprocal Wheeler–DeWitt eigenvalue; the sheet swap is
+    `m ↦ 1/m`; `cay` is the parabolic element `[[1, 0], [−1, 1]]` of `SL₂(ℤ)`.
+  - The wall `x = ½` is where `1 − τ = τ̄` (the critical line), the wall `|τ| = 1` is where `1/τ = τ̄` (Turok's
+    close-to-flat circle), and `cay` carries the first to the second.
+  - `turok_eq6_wdw`: close to flat iff `s = ½ + iε` with `ε ≠ 0`; far from flat iff `s` is real; the Einstein static
+    universe is the bottom `¼`.
+  - Odd is Dirichlet: on the three walls, on the boundary state at `x = 1`, on the axis of `ℍ^D`, and at the centre for
+    level-one weights 18 and 22.
+  - Boyle–Turok–Vaibhav's fixed ray, from their eq. 12, 17 (arXiv:2509.09346; `btv_fixed_ray`).
+- **`FriedmannBilliard`** (`RH.FriedmannBilliard`, 18). A universe `(λ, κ, r)` is the point `pt` of Hartnoll–Yang's
+  half plane, the root of `λA² − 3κA + r`.
+  - `β₁ : β₂ : β₃ = 3κ : 2λ − 3κ : 2r − 3κ`.
+  - The walls are `κ = 0`, `3κ = λ`, `λ = r`; the table is `0 ≤ 3κ ≤ λ ≤ r`; isotropy is `3κ = λ = r`.
+  - Turok's duality `λ ↔ r` is the reflection in the unit circle and inverts the polar radius `ρ² = r/λ`; `κ ↦ −κ` is
+    the reflection in `x = 0`.
+  - Turok's `x = (3κ)²/(λr)` is `4cos²θ` of the polar angle.
+- **`OddDirichlet`** (`RH.OddDirichlet`, 6). For any matrix on any finite set of cells: at an even-cyclic cell, an
+  eigenvector vanishes iff it is odd under the swap. The hypothesis cannot be dropped.
+- **`DirichletCells`** (`RH.DirichletCells`, 27). Level 167 as the instance, at all eleven cells the swap fixes
+  (thesis Ch 4 (xv)(a) had four, numerically), by 15 kernel certificates from `scratch/dirichlet_cert.py`.
+- **`TurokRecent`** (`RH.TurokRecent`, 14). Turok's six recent papers, every numbered equation, in
+  `TUROK_RECENT_READING.md` (Tom: "why are you not rading the papers", "recent turok papers"). Kept in Lean: the
+  cubic vertex as half a discriminant, the ghost as the second pole, the free boundary against Kasner, Hartnoll–Yang's
+  hyperboloid as Turok's discriminant, the black mirror's perfect square and radial equation.
+- **`GeneralSeat`** (`RH.GeneralSeat`, 15; Tom: "why are we not using the ... generlizaed ... work in grh and openAI
+  stuff", "read them in full then re-seat it on the general layer"). None of this folder's Hartnoll and Turok modules
+  had used the two proofs in the tree. After reading `RH.ProofStitch`, `RH.ShtukaWire` and `RH.ShtukaRH` in full
+  (`OVERLAP.md`, last section), the statements are re-seated on them with no hypothesis:
+  - `Seat s` iff `Re s = ½`: `1 − s = s̄`, eigenvalue `¼ + (Im s)²`, Turok's modulus on the unit circle, the Hecke pair
+    within the Ramanujan circle at every base.
+  - Every strip zero is seated: every number field, every finite-order Hecke character, every Artin representation,
+    every Dirichlet character, `ζ`, the photon of every rank.
+  - Hartnoll–Yang's global character for `GL₁` is OpenAI's idèle-class character, a phase at every place.
+  - De Clerck–Hartnoll–Yang's gases over `ℤ[i]` and `ℤ[ω]`.
+  - On every half-step family the one negative square is the photon.
+- **Quick tests** (`scratch/`, numbers as measured, no receipt): the same law at the 76 prime levels below 400 holds at
+  68 and fails at 109, 139, 179, 199, 227, 307, 313, 389. Details in `SEAM_REVIEW.md` §4.
+- **Identification:** that the two half planes are one. The root reading here (isotropy at `x = 1`) and the record's
+  Legendre reading (`j = 0` at `x = 3`) are different maps.
 
 ## The structure in one paragraph
 
