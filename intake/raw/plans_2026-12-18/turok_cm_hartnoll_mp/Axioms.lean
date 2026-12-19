@@ -20,6 +20,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
+import Vendor.Whole.Dec18.TurokCmHartnollMp.HalfLineFE
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -375,3 +376,18 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
 #print axioms RH.GlueAll.euler_chirality
 #print axioms RH.GlueAll.global_time_reversal
 #print axioms RH.GlueAll.glue_all
+#print axioms RH.HalfLineFE.S_mem
+#print axioms RH.HalfLineFE.translate_S
+#print axioms RH.HalfLineFE.symm_Λ_eq
+#print axioms RH.HalfLineFE.functional_equation
+#print axioms RH.HalfLineFE.across_half_line
+#print axioms RH.HalfLineFE.Λn_differentiable
+#print axioms RH.HalfLineFE.twelve_pos
+#print axioms RH.HalfLineFE.I_pow_twelve
+#print axioms RH.HalfLineFE.delta_across
+#print axioms RH.HalfLineFE.q_real
+#print axioms RH.HalfLineFE.eta_real
+#print axioms RH.HalfLineFE.delta_real_axis
+#print axioms RH.HalfLineFE.delta_conj
+#print axioms RH.HalfLineFE.delta_real_on_line
+#print axioms RH.HalfLineFE.half_line_fe
