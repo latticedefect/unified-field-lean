@@ -3511,6 +3511,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
+import Vendor.Whole.Dec18.TurokCmHartnollMp.TurokRecent
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Vesica
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
 import Vendor.Whole.Nov01.ArgumentPrinciple

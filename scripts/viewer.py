@@ -262,6 +262,7 @@ AREA_OF_PREFIX = {
     'RH.DirichletCells': 5,
     'RH.HartnollTurok': 5,
     'RH.FriedmannBilliard': 5,
+    'RH.TurokRecent': 5,
     'RH.RootlessCount': 5,
     'RH.HoleToLine': 5,
     'RH.ZetaLadder': 5,

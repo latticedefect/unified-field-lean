@@ -505,13 +505,16 @@ that sheds cells `{0, 11, 12}` is a numerical flow with a threshold; its outcome
 
 **Hartnoll and Turok joined directly, with no level** (Tom: "review in depth the hartnold ans turok work … tie this
 toegther more tighherly", "move away from 167 and a more generalized theory", "did you read the papers"). The review,
-the equation lists of the papers and the dictionary are in `SEAM_REVIEW.md`. Four modules in
-`Vendor/Whole/Dec18/TurokCmHartnollMp/`, 75 theorems; `AxiomsSeam.lean` prints their axioms into `axioms_seam.out`, all
+the equation lists of the papers and the dictionary are in `SEAM_REVIEW.md`. Five modules in
+`Vendor/Whole/Dec18/TurokCmHartnollMp/`, 88 theorems; `AxiomsSeam.lean` prints their axioms into `axioms_seam.out`, all
 standard.
-- **What the review found.** The Hartnoll modules (`SelbergHalf`, `Glue`, `GlueAll`, `HalfLineFE`) and the Turok
-  modules (`SheetSwap`, `Vesica`, the Brandt cells) met only at the Kerr hole, and every statement naming both
-  programmes was about `brandt167`.
-- **`HartnollTurok`** (`RH.HartnollTurok`, 24). Hartnoll–Yang's two conformal weights `s`, `1 − s` and Turok's two
+- **What the review found.** Inside this folder the Hartnoll modules (`SelbergHalf`, `Glue`, `GlueAll`, `HalfLineFE`)
+  and the Turok modules (`SheetSwap`, `Vesica`, the Brandt cells) met only at the Kerr hole.
+- **What the record already had** (`OVERLAP.md`, written after Tom's "you said you checekd for overlap but I don't
+  beleive you"): `RH.BrandtTower.odd_vanishes_at_fixed` at every prime level, `RH.BerryKeating.Modular.dirichlet_on_axis`
+  and `fricke_dictionary`, `RH.Plans.DedekindGaussian`, `RH.JitterbugStates.hartnoll_wall`. Every theorem of the five
+  modules is marked against them there; two duplicates were removed.
+- **`HartnollTurok`** (`RH.HartnollTurok`, 23). Hartnoll–Yang's two conformal weights `s`, `1 − s` and Turok's two
   turning points are the roots of one quadratic.
   - `cay s = s/(1 − s)` is Turok's modulus `m`; his `x` is the reciprocal Wheeler–DeWitt eigenvalue; the sheet swap is
     `m ↦ 1/m`; `cay` is the parabolic element `[[1, 0], [−1, 1]]` of `SL₂(ℤ)`.
@@ -521,8 +524,7 @@ standard.
     universe is the bottom `¼`.
   - Odd is Dirichlet: on the three walls, on the boundary state at `x = 1`, on the axis of `ℍ^D`, and at the centre for
     level-one weights 18 and 22.
-  - De Clerck–Hartnoll–Yang's simplest complex primon gas is the Gaussian rung (`complex_primon_gaussian`).
-  - Boyle–Turok–Vaibhav's fixed ray, from their eq. 12 (`btv_fixed_ray`).
+  - Boyle–Turok–Vaibhav's fixed ray, from their eq. 12, 17 (arXiv:2509.09346; `btv_fixed_ray`).
 - **`FriedmannBilliard`** (`RH.FriedmannBilliard`, 18). A universe `(λ, κ, r)` is the point `pt` of Hartnoll–Yang's
   half plane, the root of `λA² − 3κA + r`.
   - `β₁ : β₂ : β₃ = 3κ : 2λ − 3κ : 2r − 3κ`.
@@ -534,6 +536,10 @@ standard.
   eigenvector vanishes iff it is odd under the swap. The hypothesis cannot be dropped.
 - **`DirichletCells`** (`RH.DirichletCells`, 27). Level 167 as the instance, at all eleven cells the swap fixes
   (thesis Ch 4 (xv)(a) had four, numerically), by 15 kernel certificates from `scratch/dirichlet_cert.py`.
+- **`TurokRecent`** (`RH.TurokRecent`, 14). Turok's six recent papers, every numbered equation, in
+  `TUROK_RECENT_READING.md` (Tom: "why are you not rading the papers", "recent turok papers"). Kept in Lean: the
+  cubic vertex as half a discriminant, the ghost as the second pole, the free boundary against Kasner, Hartnoll–Yang's
+  hyperboloid as Turok's discriminant, the black mirror's perfect square and radial equation.
 - **Quick tests** (`scratch/`, numbers as measured, no receipt): the same law at the 76 prime levels below 400 holds at
   68 and fails at 109, 139, 179, 199, 227, 307, 313, 389. Details in `SEAM_REVIEW.md` §4.
 - **Identification:** that the two half planes are one. The root reading here (isotropy at `x = 1`) and the record's
