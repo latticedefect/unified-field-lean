@@ -257,6 +257,7 @@ AREA_OF_PREFIX = {
     'RH.RungSeries': 5,
     'RH.BerryPhase': 5,
     'RH.CayleyDickson': 5,
+    'RH.RootlessRungs': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,

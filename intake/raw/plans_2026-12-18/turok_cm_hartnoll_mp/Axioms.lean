@@ -26,6 +26,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.ArthurSeries
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RungSeries
 import Vendor.Whole.Dec18.TurokCmHartnollMp.BerryPhase
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CayleyDickson
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessRungs
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -458,3 +459,41 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CayleyDickson
 #print axioms RH.CayleyDickson.photon_eight
 #print axioms RH.CayleyDickson.mu16_tensor
 #print axioms RH.CayleyDickson.cayley_dickson_ladder
+#print axioms RH.RootlessRungs.sed_zero_divisor
+#print axioms RH.RootlessRungs.sed_flexible
+#print axioms RH.RootlessRungs.sed_power_assoc
+#print axioms RH.RootlessRungs.mem_sumFour
+#print axioms RH.RootlessRungs.mem_glueL
+#print axioms RH.RootlessRungs.dot_dblV
+#print axioms RH.RootlessRungs.dot_glV
+#print axioms RH.RootlessRungs.dblV_dot
+#print axioms RH.RootlessRungs.glV_dot
+#print axioms RH.RootlessRungs.sum_glV
+#print axioms RH.RootlessRungs.sum_dblV
+#print axioms RH.RootlessRungs.onesV_dot
+#print axioms RH.RootlessRungs.two_dvd_sum_sub_dot
+#print axioms RH.RootlessRungs.onesV_mem_sumFour
+#print axioms RH.RootlessRungs.two_single_mem'
+#print axioms RH.RootlessRungs.four_single_mem
+#print axioms RH.RootlessRungs.glueL_int
+#print axioms RH.RootlessRungs.glueL_even
+#print axioms RH.RootlessRungs.glueL_min
+#print axioms RH.RootlessRungs.glueL_dual_int
+#print axioms RH.RootlessRungs.castDot
+#print axioms RH.RootlessRungs.glueL_dual
+#print axioms RH.RootlessRungs.glueL_neighbour
+#print axioms RH.RootlessRungs.castDotQ
+#print axioms RH.RootlessRungs.selfDualEven_of
+#print axioms RH.RootlessRungs.val_le_sq
+#print axioms RH.RootlessRungs.wt_le_dot
+#print axioms RH.RootlessRungs.frameRoots_of_minWeight
+#print axioms RH.RootlessRungs.rm_selfDualEven
+#print axioms RH.RootlessRungs.rm_frameRoots
+#print axioms RH.RootlessRungs.qr_selfDualEven
+#print axioms RH.RootlessRungs.qr_frameRoots
+#print axioms RH.RootlessRungs.evenUnimodularRootless_of
+#print axioms RH.RootlessRungs.rootless32_rm
+#print axioms RH.RootlessRungs.rootless32_qr
+#print axioms RH.RootlessRungs.thetaBW_coeff_two
+#print axioms RH.RootlessRungs.photon_rootless
+#print axioms RH.RootlessRungs.rootless_rungs
