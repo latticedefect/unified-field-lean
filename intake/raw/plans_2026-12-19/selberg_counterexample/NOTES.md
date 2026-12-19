@@ -64,6 +64,42 @@ lines). No independent review found.
 - Method: Fourier-invariant radial measures on `ℝ^25` with nodes `n^{1/25}/N²`. The tree's radial Fourier material is in
   `intake/` (`plans_2026-11-02`, `openai_bridge`, `thesis_rh`; found by grep, not opened here).
 
+## What the degree says, in the record's ladder (Tom: "167 … tells us something is degree 25 tell us something")
+
+The paper needs two things to be large: the degree (my reading of Lemma 2.1's integrals: the weight `w` must satisfy
+`(d+3)/2 < w < d`, so `d > 3`; Gu and Iskander's abstract says "every real `d > 3`") and the conductor
+(`Q = (N⁴/π)^{25/2}`, `N` sufficiently large). The coefficients below `Y = N^25`, which is `√Q` up to a constant, are
+chosen freely; the functional equation is repaired above `Y`. So the statement is about a threshold: past it, one
+functional equation does not determine the Dirichlet series.
+
+The record already has that threshold in degree 2, as its ladder.
+
+- `RH.EisensteinPoint.heckeWidth q = 2 cos(π/q)` (`Definitions/Def_RH_Rung_EisensteinPoint.lean:57`) is the cusp width of
+  Hecke's triangle group, and `RH.HornWick.Cusp.ladderS n = 4 cos²(π/n)` (`Def_RH_Triangle_HornWick.lean:212`) is its
+  square. `ladderS_three, four, five, six` are `1, 2, φ², 3`; `ladderS_lt_four`; `ladderS_tendsto` (limit 4).
+  `LadderStatement` (proved, `ladderStatement_holds`): a finite order occurs for `t² < 4d` exactly at
+  `t²/d = 4 cos²(kπ/n)`, and never for `t ≥ 2√d`.
+- Hecke (1936; literature, not in Lean): Dirichlet series with the functional equation of signature `(λ, k, γ)` form a
+  space that is zero for `λ < 2` unless `λ = 2 cos(π/q)`, finite-dimensional at those values and at `λ = 2`, and
+  infinite-dimensional for `λ > 2`. In the record's variable `s = λ²`: rigid on the rungs below 4, the cusp at 4, free
+  above 4.
+- The rungs with integer `s` are `n = 3, 4, 6`, `s = 1, 2, 3`: Hecke's groups there are the modular group and the Fricke
+  extensions of `Γ₀(2)`, `Γ₀(3)`, levels 1, 2, 3, and `s = 4` is the theta group. `n = 5`, `s = φ²`, is the first rung that
+  is not arithmetic (literature: Hecke's group is arithmetic only for `q = 3, 4, 6, ∞`), so it has no Hecke operators and
+  no Euler product. That is the record's 2, 3, 5: the three arithmetic rungs and the golden one.
+- Level 167 in this variable is `s = 167`, far above the cusp: the one functional equation of a weight-2 form of level
+  167 has infinitely many solutions. What cuts them down to a finite space is the arithmetic: the functional equations
+  of all the twists (Weil's converse theorem, literature), which in the record is the Hecke algebra on the 15
+  supersingular classes. So 167 says where the rigidity comes from when the shape no longer gives it, and degree 25 says
+  what happens when nothing supplies it: Euler product, unit-circle roots and the functional equation all hold and the
+  zeros sit where the chosen block puts them.
+- The inequality is the same one at both places: `t² ≤ 4d` is the Hasse bound `a_p² ≤ 4p` at a prime (elliptic, roots on
+  the circle; `RH.ErgoTemp.ergo_outside_iff_ramanujan`) and `λ² ≤ 4` for the functional equation (rigid). The paper keeps
+  the first at every prime and breaks the second.
+
+Nothing in Lean states Hecke's dimension theorem or the arithmeticity of the rungs; both are cited from memory of the
+literature and should be checked before being relied on.
+
 ## Quick test (not a receipt)
 
 `scratch/LocalFactor.lean`, run with `lake env lean` on our pin, output `scratch/LocalFactor.out`: for real `t` with

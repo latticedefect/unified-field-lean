@@ -3522,6 +3522,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.TurokRecent
 import Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Vesica
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Weight24
+import Vendor.Whole.Dec19.HeckeDimension.HeckeSpace
 import Vendor.Whole.Dec19.MordellWeil.CoprimeRadicalCondition
 import Vendor.Whole.Dec19.MordellWeil.HeightDoor
 import Vendor.Whole.Dec19.MordellWeil.MathlibAddSubMap

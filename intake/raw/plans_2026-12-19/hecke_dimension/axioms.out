@@ -1,0 +1,7 @@
+'RH.HeckeDimension.heckeSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.IsHeckeForm.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.IsHeckeForm.nsmul_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.thetaFn_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.thetaFn_twoI_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.heckeSpace_two_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.heckeSpace_even_ne_bot' depends on axioms: [propext, Classical.choice, Quot.sound]
