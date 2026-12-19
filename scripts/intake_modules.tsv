@@ -1420,5 +1420,9 @@ Vendor.Whole.Dec18.TurokCmHartnollMp.RungSeries	Vendor/Whole/Dec18/TurokCmHartno
 Vendor.Whole.Dec18.TurokCmHartnollMp.BerryPhase	Vendor/Whole/Dec18/TurokCmHartnollMp/BerryPhase.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.CayleyDickson	Vendor/Whole/Dec18/TurokCmHartnollMp/CayleyDickson.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessRungs	Vendor/Whole/Dec18/TurokCmHartnollMp/RootlessRungs.lean		.			
+Vendor.Whole.Dec18.TurokCmHartnollMp.OddDirichlet	Vendor/Whole/Dec18/TurokCmHartnollMp/OddDirichlet.lean		.			
+Vendor.Whole.Dec18.TurokCmHartnollMp.DirichletCells	Vendor/Whole/Dec18/TurokCmHartnollMp/DirichletCells.lean		.			
+Vendor.Whole.Dec18.TurokCmHartnollMp.HartnollTurok	Vendor/Whole/Dec18/TurokCmHartnollMp/HartnollTurok.lean		.			
+Vendor.Whole.Dec18.TurokCmHartnollMp.FriedmannBilliard	Vendor/Whole/Dec18/TurokCmHartnollMp/FriedmannBilliard.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessWords	Vendor/Whole/Dec18/TurokCmHartnollMp/RootlessWords.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessCount	Vendor/Whole/Dec18/TurokCmHartnollMp/RootlessCount.lean		.			
