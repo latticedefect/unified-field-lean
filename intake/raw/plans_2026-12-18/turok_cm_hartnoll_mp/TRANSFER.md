@@ -125,3 +125,35 @@ What remains is the sequence: representations whose traces approximate `τ` to e
 does it. Each further power of 691 needs a representation in the tree whose traces agree with `τ` to that order, on
 all of `Gal(ℚ̄/ℚ)`, not only at Frobenius elements. Characters alone cannot supply it: their traces factor through the
 abelianisation, and `Δ` is not CM.
+
+## Search: the non-abelian Galois representations the tree constructs (Tom: "Search the tree")
+
+Question: which representations, already constructed in the tree and not assumed, could supply the terms after the
+Eisenstein block in `RH.PseudoDelta`'s approximating sequence for `τ`? Searched: every theorem name in `Vendor/` and
+`Solutions/` (50,853), `Ports/GrhCompact`, `Ports/OpenaiErh`, the vendored FLT files, and Mathlib.
+
+| Source | What it is | Non-abelian? | Proved or assumed |
+|---|---|---|---|
+| Characters: the cyclotomic character (`cyclotomicAt_vendored`, `cycZl`), `χ₄`, Dirichlet characters (`galChar`), the mod-691 character (`RH.RamanujanBlock.chiBar`), avatars of Hecke characters (grh-compact) | one-dimensional | no | proved |
+| Sums and tensors of characters: the photon and doubling blocks (`RH.GaloisBlocks.repAt_*`, `RH.CayleyDickson.repAt_tower`, `hasGaloisRep_N16`, `hasGaloisRep_e8`, `hasGaloisRep_octGenus`, `RH.PseudoDelta.diagPow`) | diagonal | no | proved |
+| Torsion of an elliptic curve: `galoisRepModuleEnd`, `galoisTrace` (FLT, `Vendor/FLT/Definitions/Def_EllipticCurve_FrobeniusTrace.lean`); for the Frey curve and over finite fields, trace = `a_p` mod `n` (`RH.FreyStitch`, `FrobeniusTrace.lean:164`, `LAdicTrace.lean:187`) | `GL₂(ℤ/n)`, weight 2 | yes | the action is constructed; traces proved only for those cases |
+| grh-compact: `sphericalCompat_std` | `ℓ`-adic representations of `Gal(Ω/E)`, `E` CM, one for each eigenform on the definite unitary space | yes | proved |
+| Everything that names `ρ_Δ`: `hasGaloisRep_mu16`, `repAt_of_deligneDelta`, `RH.RhoDelta`, `RH.MassCongruence`, `RH.FamilyNodes` | — | — | `ρ_Δ` is a hypothesis |
+| OpenAI's port: `sym : AGL ι R →* GL (Mon ι d) R`, the symmetric powers in its tensor library | representations of the affine group on symmetric powers | — | proved, but not Galois representations |
+
+Reading:
+- The abelian sources cannot reach `τ`. Their traces factor through the abelianisation, and `Δ` is not CM.
+- Elliptic curves cannot either. They have weight 2. Even mod 691 the match fails: an elliptic curve `E` with
+  `a_p(E) ≡ τ(p) ≡ 1 + p¹¹ (mod 691)` would need a reducible `E[691]`, i.e. a rational 691-isogeny, which Mazur's theorem
+  rules out.
+- The one proved non-abelian `ℓ`-adic engine is grh-compact's. Using it for the sequence needs, for each `n`, a unitary
+  eigenform over a CM field whose Hecke eigenvalues agree with `Δ`'s base change mod `691ⁿ`. That is the transfer again,
+  in congruence form.
+- The symmetric powers are where `Δ` lives classically. Eichler–Shimura: `S₁₂ ⊕ S̄₁₂ ⊕ E₁₂ ≅ H¹(SL₂(ℤ), Sym¹⁰ ℂ²)`, and
+  Deligne's `ρ_Δ` is the `Δ`-part of the étale cohomology of the modular curve with coefficients `Sym¹⁰` of the elliptic
+  curve's `H¹` (Kuga–Sato). The tensor is there, in OpenAI's library and the record's codes. What carries the Galois
+  action is étale cohomology of the modular curve, which is not in the tree or in Mathlib.
+
+So both routes to `ρ_Δ` end at the same missing geometry:
+- the étale cohomology of the modular curve with `Sym¹⁰` coefficients (Deligne), or
+- the transfer onto grh-compact's unitary groups (Labesse), exactly or mod `691ⁿ`.
