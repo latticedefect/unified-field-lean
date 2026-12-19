@@ -342,6 +342,33 @@ The node's inputs are published theorems: Arthur's classification (the blocks), 
 Shin and Chenevier–Harris (the forms' representations). The rest of a rung (Kneser's counts, reciprocity, Siegel's mass,
 the class map) stays in `RungNodes`' other fields.
 
+**Every rung the record has** (Tom: "why are you not extending we have 2, 4, 8, most of 16, 24, 32 you can use the code").
+`RungSeries` (`RH.RungSeries`, 10 theorems) carries the blocks to every rung.
+- `repAt_character`, `repAt_chi4`: a continuous Galois character with value `c(p)` at Frobenius is a one-dimensional
+  constituent. The record's `χ₄` (`RH.GaussianShtuka.chi4Gal`, `ℓ = 2`) is one.
+- `gaussBlocks`, `gauss_blocks`: rank 2, the Gaussian rung, is `[1] ⊕ χ₄[1]` with traces `1 + χ₄(p) = gaussCount`. Its
+  Frobenius equation comes from blocks with no hypothesis.
+- `d4Blocks`, `d4_blocks`: rank 4, the Hurwitz rung, is `[3] ⊕ [1]`.
+- `photonBlocks`, `photon_blocks`, `photon32_blocks`: the photon `[n − 1] ⊕ [1]` at every rank, rank 32 included.
+- `rungs`: with ranks 8, 16 and 24 through `ArthurSeries`.
+
+**The Berry phase** (Tom: "you haven't even lined up berry phase"). `BerryPhase` (`RH.BerryPhase`, 10 theorems) puts the
+geometric phase on the same object.
+- `berryConn_plus`, `berryConn_minus`, `berry_plus`, `berry_minus`, `berry_opposite`: a spin-½ state around a cone of
+  polar angle `β`. The aligned state has Berry phase `−π(1 − cos β) = −Ω/2`, the anti-aligned `−π(1 + cos β)`, and the
+  two holonomies are opposite. The half spin aligned with the field or against it takes `∓Ω/2`.
+- `satake_is_berry`: every Satake angle `θ ∈ (0, π)` is such a phase, with holonomies `e^{∓iθ}` and trace `2cos θ`. So a
+  tempered Hecke eigenvalue `2√q cos θ` is `√q` times a spin-½ Berry holonomy's trace, and the local factor is the
+  holonomy's characteristic polynomial (`RH.Glue.split_cos`).
+- `heckeTower`, `heckeTower_sin`: the Hecke tower `c_{n+2} = 2cos θ·c_{n+1} − c_n` (Hartnoll–Yang eq. 11–12) is
+  `sin((n + 1)θ)/sin θ` (eq. 13). This is the spin-`n/2` trace (Weyl), the Wilson loop in spin `n/2`.
+
+One object under four names:
+- the Satake/Frobenius phase (number theory);
+- the Berry holonomy (adiabatic quantum mechanics);
+- the Wilson loop (gauge theory, the concurrent `RH.WilsonLoops` session);
+- the angle of the Kerr horizon (gravity).
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in

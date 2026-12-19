@@ -23,6 +23,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HalfLineFE
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ArthurSeries
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RungSeries
+import Vendor.Whole.Dec18.TurokCmHartnollMp.BerryPhase
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -421,3 +423,23 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.ArthurSeries
 #print axioms RH.ArthurSeries.arthurBlocks_rank24
 #print axioms RH.ArthurSeries.globalShtuka_of_arthur_spec
 #print axioms RH.ArthurSeries.infinite_series
+#print axioms RH.RungSeries.repAt_character
+#print axioms RH.RungSeries.repAt_chi4
+#print axioms RH.RungSeries.gaussBlocks_trace
+#print axioms RH.RungSeries.gauss_blocks
+#print axioms RH.RungSeries.d4_blocks
+#print axioms RH.RungSeries.photonBlocks_trace
+#print axioms RH.RungSeries.photonBlocks_dim
+#print axioms RH.RungSeries.photon_blocks
+#print axioms RH.RungSeries.photon32_blocks
+#print axioms RH.RungSeries.rungs
+#print axioms RH.BerryPhase.hasDerivAt_exp_mul_I
+#print axioms RH.BerryPhase.norm_exp_mul_I_sq
+#print axioms RH.BerryPhase.berryConn_plus
+#print axioms RH.BerryPhase.berryConn_minus
+#print axioms RH.BerryPhase.berry_plus
+#print axioms RH.BerryPhase.berry_minus
+#print axioms RH.BerryPhase.berry_opposite
+#print axioms RH.BerryPhase.satake_is_berry
+#print axioms RH.BerryPhase.heckeTower_sin
+#print axioms RH.BerryPhase.berry_phase

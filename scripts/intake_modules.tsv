@@ -1416,3 +1416,5 @@ Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll	Vendor/Whole/Dec18/TurokCmHartnollM
 Vendor.Whole.Dec18.TurokCmHartnollMp.HalfLineFE	Vendor/Whole/Dec18/TurokCmHartnollMp/HalfLineFE.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks	Vendor/Whole/Dec18/TurokCmHartnollMp/GaloisBlocks.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.ArthurSeries	Vendor/Whole/Dec18/TurokCmHartnollMp/ArthurSeries.lean		.			
+Vendor.Whole.Dec18.TurokCmHartnollMp.RungSeries	Vendor/Whole/Dec18/TurokCmHartnollMp/RungSeries.lean		.			
+Vendor.Whole.Dec18.TurokCmHartnollMp.BerryPhase	Vendor/Whole/Dec18/TurokCmHartnollMp/BerryPhase.lean		.			

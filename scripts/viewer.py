@@ -254,6 +254,8 @@ AREA_OF_PREFIX = {
     'RH.HalfLineFE': 5,
     'RH.GaloisBlocks': 5,
     'RH.ArthurSeries': 5,
+    'RH.RungSeries': 5,
+    'RH.BerryPhase': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,
