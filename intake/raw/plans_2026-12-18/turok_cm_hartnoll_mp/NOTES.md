@@ -459,6 +459,26 @@ standard axioms, through the tree's proved RH, `RH.OpenAIERH.riemannHypothesis`)
 - Leech at 24: no roots, 196560 minimal vectors, the 691 lock on the line (`leechLock_on_line`);
 - the two glued lattices at 32: each has 146880 norm-4 vectors, and the 3617 lock is on the line.
 
+**ρ_Δ modulo 691** (Tom: "Start on ρ_Δ"). `RamanujanBlock` (`RH.RamanujanBlock`, 25 theorems, standard axioms). The
+rank-16 Galois node is Deligne's `ρ_Δ` (`RH.Rank16Holonomy.DeligneDelta`). Modulo 691 it is the doubling block.
+- `e4cube_sub_e6sq`, `e12_sub_e6sq`: `E₄³ − E₆² = 1728Δ` and `E₁₂ − E₆² = (762048/691)Δ`, as functions and as
+  `q`-expansions. Each difference has `q⁰ = q¹ = 0`, so it is zero (`RH.LeechLock.eq_zero_of_coeff_zero_one`).
+- `tau_eq_tauZ`: `τ(n)` is an integer at every `n`. Over `ℤ`, `E₄³ − E₆² = 720S₃ + 1008S₅ + 1728(…)`, and
+  `12 ∣ 5d³ + 7d⁵` for every `d` (`twelve_dvd`).
+- `ramanujan_691`, `ramanujan_691_prime`: `691 ∣ σ₁₁(n) − τ(n)` at every `n ≥ 1`. The second identity gives
+  `65520σ₁₁(n) − 691(E₆²)ₙ = 762048τ(n)`, with `65520 ≡ 762048 ≡ 566 (mod 691)`.
+- `chiBar`, `rhoBar`, `rhoBar_frob`, `residual_delta`: the residual representation `ρ̄_Δ = diag(1, χ̄¹¹)` into
+  `GL₂(𝔽₆₉₁)`, with `χ̄` the record's `cycZl 691` reduced mod 691 (`continuous_toZMod`, proved). It is continuous, and
+  at every Frobenius over `p ≠ 691` it has trace `τ(p) mod 691` and determinant `p¹¹`.
+- `hram_of_link`, `deligneDelta_of_single_character_link`: the record's route to `DeligneDelta`
+  (`RH.MassCongruence.deligneDelta_of_single_character`) cited Ramanujan's congruence (`hram`). It is now discharged,
+  given `TauLink`: the record's `τ` (the coefficients of `q∏(1 − qᵏ)²⁴`) equals Mathlib's `Δ` coefficients at every `n`.
+
+Open: `TauLink`. By Mathlib's `ModularFormClass.qExpansion_coeff_unique` and `discriminant_eq_q_prod`, it is the
+power-series expansion of `q∏(1 − qⁿ)²⁴` with the record's coefficients, at every `τ`. After it, `ρ_Δ` needs the lift
+of `ρ̄_Δ` to `ℓ`-adic coefficients: the remaining existence and single-character inputs of
+`deligneDelta_of_single_character`.
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
