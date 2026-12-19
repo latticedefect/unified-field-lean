@@ -1,0 +1,82 @@
+import Vendor.Whole.Dec18.TurokCmHartnollMp.FriedmannBilliard
+import Vendor.Whole.Dec18.TurokCmHartnollMp.DirichletCells
+
+/-! Axioms of every theorem of RH.OddDirichlet, RH.DirichletCells, RH.HartnollTurok and RH.FriedmannBilliard.
+Run from the repository root:
+lake env lean intake/raw/plans_2026-12-18/turok_cm_hartnoll_mp/AxiomsSeam.lean > intake/raw/plans_2026-12-18/turok_cm_hartnoll_mp/axioms_seam.out -/
+
+#print axioms RH.OddDirichlet.odd_fixed
+#print axioms RH.OddDirichlet.krylov_dot
+#print axioms RH.OddDirichlet.span_dot
+#print axioms RH.OddDirichlet.odd_of_dirichlet
+#print axioms RH.OddDirichlet.dirichlet_iff_odd
+#print axioms RH.OddDirichlet.not_evenCyclic_of_even
+#print axioms RH.DirichletCells.cert0
+#print axioms RH.DirichletCells.cert1
+#print axioms RH.DirichletCells.cert2
+#print axioms RH.DirichletCells.cert3
+#print axioms RH.DirichletCells.cert4
+#print axioms RH.DirichletCells.cert5
+#print axioms RH.DirichletCells.cert6
+#print axioms RH.DirichletCells.cert7
+#print axioms RH.DirichletCells.cert8
+#print axioms RH.DirichletCells.cert9
+#print axioms RH.DirichletCells.cert10
+#print axioms RH.DirichletCells.cert11
+#print axioms RH.DirichletCells.cert12
+#print axioms RH.DirichletCells.cert13
+#print axioms RH.DirichletCells.cert14
+#print axioms RH.DirichletCells.golden_of_cert
+#print axioms RH.DirichletCells.zero_of_cert
+#print axioms RH.DirichletCells.golden_of_dirichlet
+#print axioms RH.DirichletCells.zero_of_dirichlet_swapped
+#print axioms RH.DirichletCells.golden_odd
+#print axioms RH.DirichletCells.golden_eigenvalue
+#print axioms RH.DirichletCells.boundary_conditions_coincide
+#print axioms RH.DirichletCells.even_nowhere_zero
+#print axioms RH.DirichletCells.photon_even
+#print axioms RH.DirichletCells.evenCyclic_of_cert
+#print axioms RH.DirichletCells.evenCyclic_167
+#print axioms RH.DirichletCells.dirichlet_iff_odd_167
+#print axioms RH.HartnollTurok.turokX_lap
+#print axioms RH.HartnollTurok.turokX_cay
+#print axioms RH.HartnollTurok.cay_swap
+#print axioms RH.HartnollTurok.cay_conj
+#print axioms RH.HartnollTurok.cayγ_trace
+#print axioms RH.HartnollTurok.cay_modular
+#print axioms RH.HartnollTurok.cay_im
+#print axioms RH.HartnollTurok.cay_norm_iff
+#print axioms RH.HartnollTurok.walls_are_swap_loci
+#print axioms RH.HartnollTurok.cay_σHalf
+#print axioms RH.HartnollTurok.turok_eq6_wdw
+#print axioms RH.HartnollTurok.einstein_static_bottom
+#print axioms RH.HartnollTurok.cay_corners
+#print axioms RH.HartnollTurok.wdw_isotropic
+#print axioms RH.HartnollTurok.odd_automorphic_walls
+#print axioms RH.HartnollTurok.odd_inversion
+#print axioms RH.HartnollTurok.odd_axis
+#print axioms RH.HartnollTurok.odd_centre
+#print axioms RH.HartnollTurok.odd_centre_18
+#print axioms RH.HartnollTurok.odd_centre_22
+#print axioms RH.HartnollTurok.complex_primon_gaussian
+#print axioms RH.HartnollTurok.btv_fixed_ray
+#print axioms RH.HartnollTurok.btv_standard_model
+#print axioms RH.HartnollTurok.hartnoll_turok
+#print axioms RH.FriedmannBilliard.pt_re
+#print axioms RH.FriedmannBilliard.pt_im
+#print axioms RH.FriedmannBilliard.pt_im_pos
+#print axioms RH.FriedmannBilliard.pt_normSq
+#print axioms RH.FriedmannBilliard.turning_pt
+#print axioms RH.FriedmannBilliard.beta_pt
+#print axioms RH.FriedmannBilliard.walls_pt
+#print axioms RH.FriedmannBilliard.isotropic_pt
+#print axioms RH.FriedmannBilliard.billiard_pt
+#print axioms RH.FriedmannBilliard.pt_duality
+#print axioms RH.FriedmannBilliard.pt_flip
+#print axioms RH.FriedmannBilliard.pt_reflect_half
+#print axioms RH.FriedmannBilliard.disc_invariant
+#print axioms RH.FriedmannBilliard.pt_polar
+#print axioms RH.FriedmannBilliard.turokX_pt
+#print axioms RH.FriedmannBilliard.wave_pt
+#print axioms RH.FriedmannBilliard.corner_universes
+#print axioms RH.FriedmannBilliard.friedmann_billiard
