@@ -37,6 +37,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.PseudoDelta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerVanishing
 import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LefschetzTau
+import Vendor.Whole.Dec18.TurokCmHartnollMp.TowerCancellation
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -662,3 +663,13 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.LefschetzTau
 #print axioms RH.LefschetzTau.lefschetz_tau
 #print axioms RH.LefschetzTau.deuring_count
 #print axioms RH.LefschetzTau.eichler_selberg_tau
+#print axioms RH.TowerCancellation.powSum_eq
+#print axioms RH.TowerCancellation.powSum_neg
+#print axioms RH.TowerCancellation.powSum_bound_of_sq_le
+#print axioms RH.TowerCancellation.not_bounded_of_lt_sq_pos
+#print axioms RH.TowerCancellation.sq_le_iff_powSum_bounded
+#print axioms RH.TowerCancellation.deligne_at_iff
+#print axioms RH.TowerCancellation.ramanujan_iff_cancellation
+#print axioms RH.TowerCancellation.deligne_two_three
+#print axioms RH.TowerCancellation.deligneBound_iff_cancellation
+#print axioms RH.TowerCancellation.tower_two

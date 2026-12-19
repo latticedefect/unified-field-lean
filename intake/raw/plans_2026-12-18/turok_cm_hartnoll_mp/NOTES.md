@@ -540,6 +540,21 @@ Eichler–Deuring mass formula at 41, 83, 167 (`MassFormula`), `H(D)` against th
 (`RH.Gross23.photon_classNumber`), no count by trace (`HurwitzOrder` says so), and none in Sutherland's tables. Open: the
 three identities for every `p`, and `ρ_Δ` itself; the counts give traces at Frobenius elements, not a representation.
 
+**The cancellation** (Tom: "The cancellation"). Lean at `Vendor/Whole/Dec18/TurokCmHartnollMp/TowerCancellation.lean`
+(`RH.TowerCancellation`, 10 theorems, standard axioms).
+- `TowerLefschetz p` (node): over every `𝔽_{pⁿ}` (`GaloisField p n`) the Lefschetz sum is `(pⁿ − 1)(−1 − (αⁿ + βⁿ))`,
+  `α + β = τ(p)`, `αβ = p¹¹`: the whole tower is the photon plus `τ`'s two roots. Checked by the kernel at `n = 1`,
+  `p ≤ 19` (`lefschetz_tau`), at `𝔽₂₅` and `𝔽₄₉` in a model `𝔽_p(√d)` (`tower_two`); tested at `𝔽₁₂₅`
+  (`scratch/lefschetz_tower.py`, exact).
+- `sq_le_iff_powSum_bounded`: for `P > 0`, `t² ≤ 4P` exactly when `αⁿ + βⁿ = O(√Pⁿ)`. If `t² ≤ 4P` the roots are complex
+  conjugates of modulus `√P`; otherwise one real root exceeds `√P` and outgrows every `C √Pⁿ`.
+- `ramanujan_iff_cancellation`, `deligneBound_iff_cancellation`: given the tower, `|τ(p)| ≤ 2p^{11/2}` is exactly
+  square-root cancellation of the normalised point sums, `O(p^{11n/2})`; `DeligneBound` is that at every `p ≥ 5`, with
+  `p = 2, 3` checked (`deligne_two_three`).
+The trivial bound on the sums is `O(p^{6n})` (about `pⁿ` points, each `Sym¹⁰` trace at most `11 p^{5n}`); Ramanujan asks
+for `p^{11n/2}`. The missing factor is the half. Open: the tower for every `p, n` (Grothendieck–Lefschetz), and the
+cancellation itself, which Deligne gets from the positivity of the Rankin square and the tensor-power trick (Weil I).
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional

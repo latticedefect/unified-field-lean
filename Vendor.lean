@@ -3519,6 +3519,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
+import Vendor.Whole.Dec18.TurokCmHartnollMp.TowerCancellation
 import Vendor.Whole.Dec18.TurokCmHartnollMp.TurokRecent
 import Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Vesica
