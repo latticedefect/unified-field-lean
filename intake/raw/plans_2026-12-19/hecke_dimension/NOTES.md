@@ -3,9 +3,12 @@
 Tom, 2026-12-19: "prove Hecke's dimension theorem in Lean" (after `selberg_counterexample/NOTES.md` cited it from memory
 of the literature for the record's ladder).
 
-The Lean is in the tree: `Vendor/Whole/Dec19/HeckeDimension/HeckeSpace.lean`, namespace `RH.HeckeDimension`, 13 theorems,
-9 definitions, standard axioms (`Axioms.lean`, `axioms.out`). **The theorem is stated, not proved**: the spaces are
-defined, four propositions state its parts, and the parts proved are the ones listed below. No receipt.
+Then: "Do level one".
+
+The Lean is in the tree, namespace `RH.HeckeDimension`: `Vendor/Whole/Dec19/HeckeDimension/HeckeSpace.lean` (13 theorems,
+9 definitions) and `…/LevelOne.lean` (13 theorems, 4 definitions), standard axioms (`axioms.out`,
+`axioms_level_one.out`). **The theorem is stated, not proved**: the spaces are defined, four propositions state its
+parts, and what is proved is listed below, the rung `q = 3` among it. No receipt.
 
 ## The goal
 
@@ -32,13 +35,31 @@ Finishing all four proves that one functional equation determines its Dirichlet 
   `norm_jacobiTheta_sub_one_le`, sharpened here to `‖θ − 1‖ ≤ 1/Im τ`). `thetaFn_twoI_ne_zero`.
 - `heckeSpace_two_ne_bot`: `M(2, m/2, 1) ≠ 0` for every natural `m`. `heckeSpace_even_ne_bot`: `M(2n, m/2, 1) ≠ 0`.
 
-These are lower bounds at the cusp and at even widths. None of the four propositions is proved.
+These are lower bounds at the cusp and at even widths.
+
+### The rung `q = 3` (`LevelOne.lean`)
+
+- `isHeckeForm_of_modularForm`: a modular form of level one and even weight `k` is a Hecke form of signature
+  `(1, k, (−1)^{k/2})` (`levelOneSign`; `τ^k = (−1)^{k/2}(−iτ)^k`, `pow_eq_levelOneSign_mul`). The growth bound is Mathlib's
+  `ModularFormClass.exists_bound`.
+- `exists_modularForm_of_isHeckeForm`: the converse. A Hecke form of width 1 is invariant under the slash action of `S`
+  and `T`, so of `SL₂(ℤ)` (`slash_action_generators_SL2Z`); every cusp is `γ • ∞` (`isCusp_SL2Z_iff'`), and the growth
+  bound gives boundedness at `i∞`.
+- `levelOneEquiv : ModularForm 𝒮ℒ k ≃ₗ[ℂ] heckeSpace 1 k (levelOneSign k)`.
+- `rank_heckeSpace_one`: the dimension is `k/12` if `k ≡ 2 (mod 12)` and `k/12 + 1` otherwise (Mathlib's
+  `dimension_level_one`). `finite_heckeSpace_one`.
+- `heckeWidth_three`: `2 cos(π/3) = 1`, and `rank_heckeSpace_rung_three`: the same finiteness and dimension at
+  `heckeWidth 3`, the first rung of the ladder.
+
+This is `FiniteOnLadder` at `q = 3`, for even natural weight and the sign `(−1)^{k/2}`, with the dimension. It is not the
+proposition `FiniteOnLadder` at `q = 3`: that one is for every real `k` and every `γ` (the other signs and weights, where
+the space is zero or is a space with a multiplier system, are not treated). The six statements were fixed here and the
+proofs filled by an Opus agent; checked afterwards: the statements are as fixed, the module rebuilt, axioms printed.
 
 ## What each part needs, and what the pin has
 
-- **Level one** (`q = 3`, `λ = 1`): Mathlib has `dimension_level_one` for `ModularForm 𝒮ℒ k`
-  (`Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.lean:248`). Identifying `heckeSpace 1 k (i^k)` with that
-  space gives `FiniteOnLadder` at `q = 3` with the dimension; not done. This is the one rung in reach now.
+- **Level one** (`q = 3`, `λ = 1`): done for even natural `k` and sign `(−1)^{k/2}` (above). Left at this rung: odd and
+  non-integral weights and the other sign.
 - **`VanishOffLadder`**: elementary but long: an elliptic element of irrational angle, powers accumulating at the
   identity, and the weight-`k` multiplier along them. Nothing in Mathlib on these groups.
 - **`FiniteAtCusp`, `FiniteOnLadder` in general**: a valence formula for the triangle groups; Mathlib has none beyond
@@ -53,5 +74,5 @@ These are lower bounds at the cusp and at even widths. None of the four proposit
 
 ## Resume here
 
-Tom's choice of which part goes next. Smallest first: level one from Mathlib's formula; then the reduction for
-`InfiniteAboveCusp`; `VanishOffLadder`; the valence formula last.
+Tom's choice of which part goes next: the reduction for `InfiniteAboveCusp`; `VanishOffLadder`; the valence formula
+last.

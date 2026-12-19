@@ -1,0 +1,6 @@
+'RH.HeckeDimension.isHeckeForm_of_modularForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.exists_modularForm_of_isHeckeForm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.levelOneEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.rank_heckeSpace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.finite_heckeSpace_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.rank_heckeSpace_rung_three' depends on axioms: [propext, Classical.choice, Quot.sound]

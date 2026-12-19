@@ -1474,4 +1474,5 @@ Vendor.Whole.Dec19.MordellWeil.Stoll.WeakMordellWeil	Vendor/Whole/Dec19/MordellW
 Vendor.Whole.Dec19.MordellWeil.Stoll.MordellWeil	Vendor/Whole/Dec19/MordellWeil/Stoll/MordellWeil.lean		.			
 Vendor.Whole.Dec19.MordellWeil.RankDoor	Vendor/Whole/Dec19/MordellWeil/RankDoor.lean		.			
 Vendor.Whole.Dec19.HeckeDimension.HeckeSpace	Vendor/Whole/Dec19/HeckeDimension/HeckeSpace.lean		.			
+Vendor.Whole.Dec19.HeckeDimension.LevelOne	Vendor/Whole/Dec19/HeckeDimension/LevelOne.lean		.			
 Vendor.Whole.Dec19.SelbergCounterexample.SelbergZerosFull	Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean		.			
