@@ -1,4 +1,6 @@
 import Lib.GaloisRep.Main.SphericalAllRanks
+import Lib.GaloisRep.Main.AvatarCompatibility
+import Lib.GaloisRep.Main.AttachedDeterminant
 import Vendor.Dec12.GluedGenus
 
 /-!
@@ -16,12 +18,20 @@ in the record's terms (`RH.GluedGenus.IsFrobeniusAt`, traces in `PadicAlgCl ℓ`
 * **The bridge** (`exists_attached_killed`, `bridge_rank_two`):
   - grh-compact's attached representation is killed by the Hecke polynomial at every good split place;
   - in rank two, at a place of prime norm `p` with Hecke polynomial `X² − tX + d`, its geometric Frobenius `s` has
-    `s⁻¹` a record Frobenius element at `p`, and `tr r(s) = t` once `det r(s) = d`.
+    `s⁻¹` a record Frobenius element at `p`, and `tr r(s) = t` once `det r(s) = d` (`bridge_rank_two`).
+
+* **The determinant** (`det_at_frob`):
+  - grh-compact's `Attached.exists_det_eq_avatar` gives `det r = avatar θ` for an algebraic Hecke character `θ` with
+    `θ(x) = (−1)ⁿ Q(0)` at every uniformiser `x` of a split place;
+  - its `avatarCompatAt_of_stablyUnram` gives the avatar at a geometric Frobenius as `ι θ(x)` for some uniformiser;
+  - together, `det r(s) = ι((−1)ⁿ Q(0))`.
+* **Rank two without hypothesis** (`bridge_rank_two'`): at every good split place of prime norm `p` with Hecke
+  polynomial `X² − tX + d`, `s⁻¹` is a record Frobenius element at `p` and `tr r(s) = t`.
 
 grh-compact states its local-global compatibility as polynomials killing Frobenius, not as equal characteristic
-polynomials, so exact traces need the determinant: given here as a hypothesis, from grh-compact's
-`Attached.exists_det_eq_avatar` next. Still to do: identify the image of `toAbs` with the record's subgroups
-(`galE D`), and give ranks above two (a killing polynomial fixes the eigenvalues, not their multiplicities).
+polynomials. In rank two the determinant closes the gap. Still to do: identify the image of `toAbs` with the record's
+subgroups (`galE D`), and give ranks above two (a killing polynomial and the determinant fix the eigenvalues, not
+always their multiplicities).
 -/
 
 set_option autoImplicit false
@@ -174,6 +184,55 @@ theorem bridge_rank_two {P κ f} (hf : f ∈ (stdSpace E (Fin 2)).forms κ) (he 
     have := (hA ((w.q : ℕ) : 𝓞 E)).2 hmem
     simpa using this
   · have hk := hkill w hw _ A hQ hA hℓ s hs
+    have hmap : (X ^ 2 - C t * X + C d : ℂ[X]).map ιℓ.toRingHom =
+        X ^ 2 - C (ιℓ t) * X + C (ιℓ d) := by
+      simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul]
+    rw [hmap] at hk
+    have hd' : ιℓ d ≠ 0 := by simpa using hd
+    have hk' : (r s).1 * (r s).1 - ιℓ t • (r s).1 + ιℓ d • (1 : Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ)) = 0 := by
+      simpa [pow_two, Algebra.smul_def, Matrix.algebraMap_eq_diagonal] using hk
+    exact trace_eq_of_kill (r s).1 hd' hdet hk'
+
+omit [Nonempty n] in
+/-- **The determinant at a Frobenius element** (grh-compact's `Attached.exists_det_eq_avatar` with
+`avatarCompatAt_of_stablyUnram`): at every split place `w` where `f` has Hecke polynomial `Q`, every place `A` over `w`
+not above `ℓ` and every geometric Frobenius `s` at `A`, `det r(s) = ι((−1)ⁿ Q(0))`. -/
+theorem det_at_frob {P κ f} (hf : f ∈ (stdSpace E n).forms κ) (he : IsEigenform f P) {r : GalRep ℓ E n}
+    (hr : Attached P r) : ∀ w hw Q (A : ClosurePlace), HasHeckePolyAt f w hw Q → IsPlaceOver A w →
+      A.valuation ℓ = 1 → ∀ s, IsFrob A w.q s⁻¹ →
+      (r s).1.det = ιℓ ((-1) ^ Fintype.card n * Q.coeff 0) := by
+  obtain ⟨θ, -, hloc, hdet⟩ := hr.exists_det_eq_avatar hf he
+  intro w hw Q A hQ hA hℓ s hs
+  rw [hdet s]
+  obtain ⟨-, -, hk⟩ := avatarCompatAt_of_stablyUnram (ℓ := ℓ) (w := w) θ hA
+  obtain ⟨x, hx, -, hkill⟩ := hk s 1 le_rfl (by simpa using hs)
+  have hval := (hloc w hw x).2 (by simpa using hx) hQ
+  have h1 := hkill.1 hℓ
+  have hentry := congrArg (fun M : Matrix (Fin 1) (Fin 1) (PadicAlgCl ℓ) => M 0 0) h1
+  simp only [map_sub, aeval_X, aeval_C] at hentry
+  rw [← hval]
+  simpa [sub_eq_zero, Matrix.algebraMap_matrix_apply] using hentry
+
+/-- **The bridge in rank two, with the determinant**: grh-compact's attached representation is continuous, and at
+every good split place `w` of prime norm `p` where `f` has Hecke polynomial `X² − tX + d` (`d ≠ 0`), every place `A`
+over `w` not above `ℓ` and every geometric Frobenius `s` at `A`: `s⁻¹` is a Frobenius element at `p` in the record's
+sense and `tr r(s) = t`. -/
+theorem bridge_rank_two' {P κ f} (hf : f ∈ (stdSpace E (Fin 2)).forms κ) (he : IsEigenform f P) (w₀ : FinPlace E) :
+    ∃ r : GalRep ℓ E (Fin 2), Continuous (fun γ => ((r γ).1 : Matrix (Fin 2) (Fin 2) (PadicAlgCl ℓ))) ∧
+      ∀ w hw (t d : ℂ) (A : ClosurePlace) s, HasHeckePolyAt f w hw (X ^ 2 - C t * X + C d) → d ≠ 0 →
+        w.q.Prime → IsPlaceOver A w → A.valuation ℓ = 1 → IsFrob A w.q s⁻¹ →
+        IsFrobeniusAt (toAbs s⁻¹) w.q ∧ (r s).1.trace = ιℓ t := by
+  obtain ⟨r, hr, hkill⟩ := exists_attached_killed (ℓ := ℓ) (n := Fin 2) hf he w₀
+  refine ⟨r, Units.continuous_val.comp hr.1, fun w hw t d A s hQ hd hq hA hℓ hs => ⟨?_, ?_⟩⟩
+  · refine isFrobeniusAt_of_isFrob hq ?_ hs
+    have hmem : ((w.q : ℕ) : 𝓞 E) ∈ w.asIdeal := Ideal.absNorm_mem w.asIdeal
+    have := (hA ((w.q : ℕ) : 𝓞 E)).2 hmem
+    simpa using this
+  · have hk := hkill w hw _ A hQ hA hℓ s hs
+    have hdet := det_at_frob hf he hr w hw _ A hQ hA hℓ s hs
+    have hc0 : (X ^ 2 - C t * X + C d : ℂ[X]).coeff 0 = d := by simp
+    rw [hc0] at hdet
+    simp only [Fintype.card_fin, even_two, Even.neg_pow, one_pow, one_mul] at hdet
     have hmap : (X ^ 2 - C t * X + C d : ℂ[X]).map ιℓ.toRingHom =
         X ^ 2 - C (ιℓ t) * X + C (ιℓ d) := by
       simp [Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul]

@@ -598,3 +598,5 @@
 'RH.UnitaryBridge.trace_eq_of_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UnitaryBridge.exists_attached_killed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.UnitaryBridge.bridge_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.UnitaryBridge.det_at_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.UnitaryBridge.bridge_rank_two'' depends on axioms: [propext, Classical.choice, Quot.sound]

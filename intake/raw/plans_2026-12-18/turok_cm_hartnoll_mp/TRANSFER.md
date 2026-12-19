@@ -91,8 +91,18 @@ Found on the way:
   docstring), not as equal characteristic polynomials. A kill fixes the eigenvalues but not their multiplicities.
 - In rank two the determinant settles the multiplicities. In higher rank something more is needed.
 
+**The determinant** (Tom: "Do the determinant"): `det_at_frob`.
+- grh-compact's `Attached.exists_det_eq_avatar` (`Lib/GaloisRep/Main/AttachedDeterminant.lean:241`) gives
+  `det r = avatar θ` for an algebraic Hecke character `θ`, with `θ(x) = (−1)ⁿ Q(0)` at every uniformiser `x` of a split
+  place where `f` has Hecke polynomial `Q`.
+- `avatarCompatAt_of_stablyUnram` (`Lib/GaloisRep/Main/AvatarCompatibility.lean:162`) gives, at a geometric Frobenius
+  `s`, a uniformiser `x` with `X − ι θ(x)` killing the avatar. In rank one a kill is an equality.
+- So `det r(s) = ι((−1)ⁿ Q(0))` at every good split place. No unramifiedness of `θ` is needed, because the clause holds
+  for every uniformiser.
+
+`bridge_rank_two'` is the rank-two bridge with no hypothesis left. Both are on the standard axioms.
+
 Next steps of the bridge:
-1. The determinant from grh-compact's `Attached.exists_det_eq_avatar`
-   (`Lib/GaloisRep/Main/AttachedDeterminant.lean:241`).
-2. The image of `toAbs` as the record's `galE D` / `galE5040 D`, for grh-compact's fields `P.E s`.
-3. Ranks above two.
+1. The image of `toAbs` as the record's `galE D` / `galE5040 D`, for grh-compact's fields `P.E s`.
+2. Ranks above two. There a killing polynomial and the determinant fix the eigenvalues but not always their
+   multiplicities.

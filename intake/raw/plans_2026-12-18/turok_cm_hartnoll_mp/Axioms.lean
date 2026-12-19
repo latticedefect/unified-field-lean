@@ -634,3 +634,5 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge
 #print axioms RH.UnitaryBridge.trace_eq_of_kill
 #print axioms RH.UnitaryBridge.exists_attached_killed
 #print axioms RH.UnitaryBridge.bridge_rank_two
+#print axioms RH.UnitaryBridge.det_at_frob
+#print axioms RH.UnitaryBridge.bridge_rank_two'
