@@ -25,6 +25,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ArthurSeries
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RungSeries
 import Vendor.Whole.Dec18.TurokCmHartnollMp.BerryPhase
+import Vendor.Whole.Dec18.TurokCmHartnollMp.CayleyDickson
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -443,3 +444,17 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.BerryPhase
 #print axioms RH.BerryPhase.satake_is_berry
 #print axioms RH.BerryPhase.heckeTower_sin
 #print axioms RH.BerryPhase.berry_phase
+#print axioms RH.CayleyDickson.quat_assoc
+#print axioms RH.CayleyDickson.quat_not_comm
+#print axioms RH.CayleyDickson.oct_alternative
+#print axioms RH.CayleyDickson.oct_not_assoc
+#print axioms RH.CayleyDickson.sed_not_alternative
+#print axioms RH.CayleyDickson.photon_double
+#print axioms RH.CayleyDickson.bracket_two_pow
+#print axioms RH.CayleyDickson.repAt_doubling
+#print axioms RH.CayleyDickson.repAt_tower
+#print axioms RH.CayleyDickson.repAt_photon_tower
+#print axioms RH.CayleyDickson.photon_four
+#print axioms RH.CayleyDickson.photon_eight
+#print axioms RH.CayleyDickson.mu16_tensor
+#print axioms RH.CayleyDickson.cayley_dickson_ladder

@@ -369,6 +369,24 @@ One object under four names:
 - the Wilson loop (gauge theory, the concurrent `RH.WilsonLoops` session);
 - the angle of the Kerr horizon (gravity).
 
+**The rungs as Cayley–Dickson doublings** (Tom: "hurwitz = quaternion rank 8 ie octavians 16 that glueing is what changes
+the non associated rules for these cases"). `CayleyDickson` (`RH.CayleyDickson`, 14 theorems) proves the rules on the
+record's own octavians (`YangMills.E8Block.Oct`), and the tensor structure each doubling adds on the Galois side.
+- `quat_assoc`, `quat_not_comm`: the Hurwitz rung (the quaternion subalgebra `1, e₁, e₂, e₃`) is associative and not
+  commutative: `e₁e₂ = e₃ = −e₂e₁`.
+- `oct_alternative`, `oct_not_assoc`: the octavian rung is alternative and not associative: `(e₁e₂)e₄ = e₇`,
+  `e₁(e₂e₄) = −e₇`.
+- `Sed`, `sedMul`, `sed_not_alternative`: the next doubling, `(a, b)(c, d) = (ac − d̄b, da + bc̄)` on pairs of
+  octavians (rank 16), is not alternative. The gluing at 16 breaks alternativity.
+- `photon_double`, `repAt_doubling`: the photon of rank `2(k + 1)` is `[k + 1]·(1 + pᵏ)`, the block `[k + 1]` tensored
+  with the two-dimensional Eisenstein block `1 ⊕ χᵏ` (the theta weight; `RH.Doubling`'s `ζ(w)ζ(w − k)`).
+- `bracket_two_pow`, `repAt_tower`, `repAt_photon_tower`: `[2ᵏ] = ∏_{j<k}(1 + p^{2ʲ})`, so the photon of rank `2^{k+1}`
+  is a tensor tower of two-dimensional blocks.
+- `photon_four`, `photon_eight`: rank 4 is `(1 ⊕ χ) ⊗ (1 ⊕ χ)` (the quaternions' left and right actions), and rank 8
+  is `(1 ⊕ χ) ⊗ (1 ⊕ χ²) ⊗ (1 ⊕ χ³)`.
+- `mu16_tensor`: at rank 16 the first cusp form enters tensored with the quaternion rung's block:
+  `Δ ⊗ (1 ⊕ χ) ⊗ (1 ⊕ χ²) ⊕ [7] ⊕ [1]`.
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
