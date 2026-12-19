@@ -3501,6 +3501,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors
 import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerVanishing
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LadderSeam
+import Vendor.Whole.Dec18.TurokCmHartnollMp.LefschetzTau
 import Vendor.Whole.Dec18.TurokCmHartnollMp.LegendreLambda
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHole
 import Vendor.Whole.Dec18.TurokCmHartnollMp.ModularHoleZ

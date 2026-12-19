@@ -619,3 +619,6 @@
 'RH.KroneckerVanishing.kroneckerCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KroneckerVanishing.modularCurve_kroneckerCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.KroneckerVanishing.roots_kroneckerFibre_residue'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LefschetzTau.lefschetz_tau' depends on axioms: [propext, Quot.sound]
+'RH.LefschetzTau.deuring_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LefschetzTau.eichler_selberg_tau' depends on axioms: [propext, Classical.choice, Quot.sound]

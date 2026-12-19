@@ -204,6 +204,19 @@ the record's Brandt cells (`Vendor/Nov01/Brandt167Isogeny.lean`: `B₂(167)` is 
 supersingular `j`'s mod 167). Mod `p`, this matches what grh-compact does with the trace formula: the definite side
 (the class set of the quaternion algebra ramified at `p` and ∞, Deuring) against the curve.
 
+### `τ(p)` as a point count at rank 16 (Tom: "dig into etale here on 16")
+
+The rank-16 node's trace `τ(p)` is the Frobenius trace on `H¹` of the `j`-line with `Sym¹⁰` coefficients, and
+Grothendieck–Lefschetz computes it from the points mod `p`. `RH.LefschetzTau` (`LefschetzTau.lean`) has the kernel check
+three faces at `p = 5, …, 19` against the record's `tau`:
+- Lefschetz (`lefschetz_tau`): `∑_{E/𝔽_p} h₁₀(a_E, p)/|Aut E| = −1 − τ(p)`.
+- Deuring's count by trace (`deuring_count`): `(p − 1)/2 · H(4p − t²)` models with trace `t`.
+- Eichler–Selberg (`eichler_selberg_tau`).
+
+Quick tests reach 37 (Lefschetz) and 43 (Deuring). For every `p` these are Grothendieck–Lefschetz, Deuring's CM theory
+and the trace formula, none in the tree. Point counts give the traces at Frobenius elements, not a continuous
+representation, so `DeligneDelta` still needs the cohomology group itself.
+
 ### What the étale route still needs for `Δ`, read from the Lean
 - grh-compact's machine takes an eigensystem `θ` on the definite Hermitian genus of a `CMBase` field (`OccursInWeight`).
   `Δ` is a `GL₂/ℚ` form. It sits on the record's orthogonal rank-16 genus (Chenevier–Lannes `Δ₁₁[4] ⊕ [7] ⊕ [1]`; the node

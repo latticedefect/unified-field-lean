@@ -523,6 +523,23 @@ congruence relation, Kuga–Sato models over `GU(1, n−1)`, `Model.exists_galoi
 through it. What `Δ` still needs is either the base change onto the Hermitian side, or the modular curve as a proper
 scheme with its Kuga–Sato variety.
 
+**`τ(p)` as a point count, three faces** (Tom: "dig into etale here on 16", "we should have deuring counts"). Lean at
+`Vendor/Whole/Dec18/TurokCmHartnollMp/LefschetzTau.lean` (`RH.LefschetzTau`, 3 theorems, standard axioms; the kernel
+evaluates the point counts, and the record's `τ(5)…τ(19)` come from `RH.PhaseIndependence.tau_five` … `tau_nineteen`).
+- `lefschetz_tau`: `∑_{(A, B)} h₁₀(a_E, p) = (p − 1)(−1 − τ(p))` over the nonsingular `y² = x³ + Ax + B` mod `p`. By
+  Grothendieck–Lefschetz this is the Frobenius trace on `H¹` of the `j`-line with `Sym¹⁰` coefficients: `τ(p)` plus `1`
+  from the Eisenstein line.
+- `deuring_count`: the models with trace `t` number `(p − 1)/2 · H(4p − t²)` (Hurwitz class number); `t = 0` is the
+  supersingular locus, the zero set of the Hasse invariant.
+- `eichler_selberg_tau`: `τ(p) = −1 − ½ ∑_{t² < 4p} H(4p − t²) h₁₀(t, p)`, the trace formula on `S₁₂`.
+- Quick tests (`scratch/lefschetz_tau.py`, `scratch/deuring_counts.py`): Lefschetz at every prime from 5 to 37, Deuring at
+  every prime from 5 to 43 and every `t`, all exact.
+
+The tree before this: Deuring's correspondence only as inputs (`RH.OggShtuka` `DeuringEvery`, `DeuringEnd`), the
+Eichler–Deuring mass formula at 41, 83, 167 (`MassFormula`), `H(D)` against the Gross lattices at 23 for `D ≤ 80`
+(`RH.Gross23.photon_classNumber`), no count by trace (`HurwitzOrder` says so), and none in Sutherland's tables. Open: the
+three identities for every `p`, and `ρ_Δ` itself; the counts give traces at Frobenius elements, not a representation.
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional

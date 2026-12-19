@@ -36,6 +36,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge
 import Vendor.Whole.Dec18.TurokCmHartnollMp.PseudoDelta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerVanishing
 import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors
+import Vendor.Whole.Dec18.TurokCmHartnollMp.LefschetzTau
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -658,3 +659,6 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors
 #print axioms RH.KroneckerVanishing.kroneckerCongruence
 #print axioms RH.KroneckerVanishing.modularCurve_kroneckerCongruence
 #print axioms RH.KroneckerVanishing.roots_kroneckerFibre_residue'
+#print axioms RH.LefschetzTau.lefschetz_tau
+#print axioms RH.LefschetzTau.deuring_count
+#print axioms RH.LefschetzTau.eichler_selberg_tau
