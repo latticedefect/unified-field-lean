@@ -3529,6 +3529,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.WeilOne
 import Vendor.Whole.Dec19.HeckeDimension.HeckeSpace
 import Vendor.Whole.Dec19.HeckeDimension.LevelOne
 import Vendor.Whole.Dec19.HeckeDimension.Reduction
+import Vendor.Whole.Dec19.HeckeDimension.WidthFour
 import Vendor.Whole.Dec19.MordellWeil.CoprimeRadicalCondition
 import Vendor.Whole.Dec19.MordellWeil.HeightDoor
 import Vendor.Whole.Dec19.MordellWeil.MathlibAddSubMap

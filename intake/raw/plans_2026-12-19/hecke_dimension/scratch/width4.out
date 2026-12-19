@@ -1,0 +1,12 @@
+U(i) = (1.9539925233402755e-14+0j)
+U(4i) = (8.228295892402281+0j)  12 log 2 = 8.317766166719343
+tau=-1.463+1.741i  |U(tau+4)-U(tau)|=4.44e-16  |U(-1/tau)+U(tau)|=2.72e-14  U=10.3489+2.5408i
+tau=1.055+0.734i  |U(tau+4)-U(tau)|=7.11e-15  |U(-1/tau)+U(tau)|=1.83e-14  U=5.3036-13.8405i
+tau=-0.018+1.064i  |U(tau+4)-U(tau)|=2.22e-16  |U(-1/tau)+U(tau)|=2.71e-15  U=0.6770+0.1859i
+tau=0.606+1.641i  |U(tau+4)-U(tau)|=4.44e-16  |U(-1/tau)+U(tau)|=2.92e-14  U=6.1376-2.7195i
+tau=-1.625+0.348i  |U(tau+4)-U(tau)|=3.55e-14  |U(-1/tau)+U(tau)|=4.77e-14  U=21.6477+48.5702i
+width 2 would need U(tau+2)=U(tau): 34.81419862071524
+y=1.00  max|U| on the strip = 21.153   y*max = 21.153
+y=0.30  max|U| on the strip = 100.964   y*max = 30.289
+y=0.10  max|U| on the strip = 352.038   y*max = 35.204
+y=0.03  max|U| on the strip = 1231.684   y*max = 36.951

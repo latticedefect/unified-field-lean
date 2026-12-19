@@ -3,11 +3,11 @@
 Tom, 2026-12-19: "prove Hecke's dimension theorem in Lean" (after `selberg_counterexample/NOTES.md` cited it from memory
 of the literature for the record's ladder).
 
-Then: "Do level one"; "Do the reduction for InfiniteAboveCusp".
+Then: "Do level one"; "Do the reduction for InfiniteAboveCusp"; "Do the weight-zero form at width 4".
 
 The Lean is in the tree, namespace `RH.HeckeDimension`: `Vendor/Whole/Dec19/HeckeDimension/HeckeSpace.lean` (13 theorems,
-9 definitions), `…/Reduction.lean` (12 theorems, 3 definitions) and `…/LevelOne.lean` (13 theorems, 4 definitions), standard axioms (`axioms.out`,
-`axioms_level_one.out`, `axioms_reduction.out`). **The theorem is stated, not proved**: the spaces are defined, four propositions state its
+9 definitions), `…/WidthFour.lean` (48 theorems, 12 definitions), `…/Reduction.lean` (12 theorems, 3 definitions) and `…/LevelOne.lean` (13 theorems, 4 definitions), standard axioms (`axioms.out`,
+`axioms_level_one.out`, `axioms_reduction.out`, `axioms_width_four.out`). **The theorem is stated, not proved**: the spaces are defined, four propositions state its
 parts, and what is proved is listed below, the rung `q = 3` among it. No receipt.
 
 ## The goal
@@ -76,6 +76,29 @@ mapping function, and the non-zero forms come from it too (powers of its derivat
 weights the second is done. The statements were fixed here and the proofs filled by an Opus agent; checked afterwards:
 statements as fixed, module rebuilt, axioms printed.
 
+### The invariant function at width 4 (`WidthFour.lean`)
+
+With `logSum z = Σ_{n ≥ 1} log(1 − e^{2πi n z})`:
+
+`widthFourLog τ = 12 log 2 + 24·(5·(logSum(2τ) − logSum(τ/2)) + 2·(logSum(τ/4) − logSum(4τ)))`, `widthFourForm = widthFourLog²`.
+
+- `exp_widthFourLog`: `exp U = 2^12 (Δ(2τ)/Δ(τ/2))^5 (Δ(τ/4)/Δ(4τ))^2` (Mathlib's `discriminant_eq_q_prod`,
+  `Complex.cexp_tsum_eq_tprod`; the factors `e^{2πiz}` cancel because `5(2 − 1/2) + 2(1/4 − 4) = 0`).
+- `widthFourLog_vadd`: period 4, term by term. `widthFourLog_S`: `U(−1/τ) = −U(τ)`, from `Δ(−1/z) = z^12 Δ(z)`
+  (`discriminant_S_invariant`), which gives `exp U(−1/τ) · exp U(τ) = 1`; the sum is then a continuous function with values
+  in `2πiℤ` on a connected set, and `widthFourLog_I : U(i) = 0` fixes the constant.
+- `norm_widthFourLog_le`: `‖U‖ ≤ 684 (1 + (Im τ)^{−2})`. `differentiableOn_widthFourLog`. `exists_widthFourLog_ne_zero`
+  (at `100i`).
+- `widthFourForm_mem : IsHeckeForm 4 0 1 widthFourForm`, `isWeightZeroForm_four`, **`hasWeightZeroForm_four`**.
+- **`not_finite_heckeSpace_four`**: `M(4, m/2, 1)` is not finite-dimensional, for every natural `m`.
+
+The last is `InfiniteAboveCusp` at `λ = 4`, sign 1 and the weights `m/2`: the first case of the part above the cusp that
+is proved. Why 4: the quotient needs scalings `a`, `1/a` with `4a`, `4/a` integers and the exponents of `e^{2πiz}`
+cancelling at `i∞`; widths 2 and 3 allow one pair and no cancellation, width 4 allows `a = 2` and `a = 4` with exponents
+5 and 2. The function was found here and tested numerically first (`scratch/width4.py`, `width4.out`: the three
+identities to `5·10⁻¹⁴`, `|U|` about `37/Im τ`); the statements were fixed here and the proofs filled by an Opus agent;
+checked afterwards: statements as fixed, module rebuilt, axioms printed.
+
 ## What each part needs, and what the pin has
 
 - **Level one** (`q = 3`, `λ = 1`): done for even natural `k` and sign `(−1)^{k/2}` (above). Left at this rung: odd and
@@ -94,5 +117,6 @@ statements as fixed, module rebuilt, axioms printed.
 
 ## Resume here
 
-Tom's choice of which part goes next: a non-constant weight-zero form above the cusp (at one width, such as 4, or in
-general); `VanishOffLadder`; the valence formula last.
+Tom's choice of which part goes next. Above the cusp: the same construction at other widths (an eta-quotient exists
+when the width `λ` has `λ a`, `λ/a` integral for two scalings; the general real `λ > 2` needs Hecke's mapping function),
+and the other weights and sign at width 4 (`NonzeroAboveCusp`). Then `VanishOffLadder`; the valence formula last.

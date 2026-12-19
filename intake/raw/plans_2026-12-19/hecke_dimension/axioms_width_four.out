@@ -1,0 +1,5 @@
+'RH.HeckeDimension.exp_widthFourLog' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.widthFourLog_S' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.widthFourForm_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.hasWeightZeroForm_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.not_finite_heckeSpace_four' depends on axioms: [propext, Classical.choice, Quot.sound]
