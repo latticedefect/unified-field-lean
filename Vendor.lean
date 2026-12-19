@@ -3532,6 +3532,7 @@ import Vendor.Whole.Dec19.HeckeDimension.HeckeSpace
 import Vendor.Whole.Dec19.HeckeDimension.LevelOne
 import Vendor.Whole.Dec19.HeckeDimension.Reduction
 import Vendor.Whole.Dec19.HeckeDimension.WidthFour
+import Vendor.Whole.Dec19.HeckeDimension.WidthSqrtFive
 import Vendor.Whole.Dec19.HeckeDimension.Widths
 import Vendor.Whole.Dec19.MordellWeil.CoprimeRadicalCondition
 import Vendor.Whole.Dec19.MordellWeil.HeightDoor
@@ -3895,6 +3896,8 @@ import Vendor.Whole.Nov12.OddPrimeTwo.OddK0
 import Vendor.Whole.Nov12.OddPrimeTwo.OddPrimeTwoLevel
 import Vendor.Whole.Nov12.OddSector
 import Vendor.Whole.Nov12.Oscillator
+import Vendor.Whole.Nov12.P2Theta.ThetaZeroLatticeBase
+import Vendor.Whole.Nov12.P2Theta.ThetaZerosLattice
 import Vendor.Whole.Nov12.Parity
 import Vendor.Whole.Nov12.PrimonGasLeeYang
 import Vendor.Whole.Nov12.QiGroundStateDoor
