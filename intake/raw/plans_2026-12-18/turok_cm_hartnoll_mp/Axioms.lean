@@ -40,6 +40,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.LefschetzTau
 import Vendor.Whole.Dec18.TurokCmHartnollMp.TowerCancellation
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RankinPower
 import Vendor.Whole.Dec18.TurokCmHartnollMp.WeilOne
+import Vendor.Whole.Dec18.TurokCmHartnollMp.TraceCoeff
+import Vendor.Whole.Dec18.TurokCmHartnollMp.DworkCoeff
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -699,3 +701,29 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.WeilOne
 #print axioms RH.WeilOne.cesaro_complex
 #print axioms RH.WeilOne.exists_pos_dominant
 #print axioms RH.WeilOne.pointwise_purity
+#print axioms RH.TraceCoeff.IsExpSum.const_mul_pow
+#print axioms RH.TraceCoeff.IsExpSum.zero
+#print axioms RH.TraceCoeff.IsExpSum.add
+#print axioms RH.TraceCoeff.IsExpSum.mul
+#print axioms RH.TraceCoeff.IsExpSum.finset_sum
+#print axioms RH.TraceCoeff.IsExpSum.poly_eval
+#print axioms RH.TraceCoeff.eval_symPoly
+#print axioms RH.TraceCoeff.symSumField_eq
+#print axioms RH.TraceCoeff.symSum_isExpSum
+#print axioms RH.TraceCoeff.mem_fibreSystem_iff
+#print axioms RH.TraceCoeff.card_fibreSystem
+#print axioms RH.TraceCoeff.IsExpSum.of_eq
+#print axioms RH.TraceCoeff.IsExpSum.neg
+#print axioms RH.DworkCoeff.constantCoeff_oneSubProd
+#print axioms RH.DworkCoeff.mk_pow_succ_mul_one_sub
+#print axioms RH.DworkCoeff.derivative_oneSubProd
+#print axioms RH.DworkCoeff.eq_powerSumSeries_sub
+#print axioms RH.DworkCoeff.counts_eq_of_mul_oneSubProd
+#print axioms RH.DworkCoeff.prod_X_sub_C_eq
+#print axioms RH.DworkCoeff.poly_eq_prod_one_sub
+#print axioms RH.DworkCoeff.coe_prod_one_sub
+#print axioms RH.DworkCoeff.isExpSum_multiset
+#print axioms RH.DworkCoeff.coe_eq_oneSubProd
+#print axioms RH.DworkCoeff.pointCount_isExpSum
+#print axioms RH.DworkCoeff.fibreCount_isExpSum
+#print axioms RH.DworkCoeff.symSum_tower_isExpSum

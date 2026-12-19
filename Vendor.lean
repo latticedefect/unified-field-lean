@@ -3484,6 +3484,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CayleyDickson
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.DirichletCells
+import Vendor.Whole.Dec18.TurokCmHartnollMp.DworkCoeff
 import Vendor.Whole.Dec18.TurokCmHartnollMp.EtaExpansion
 import Vendor.Whole.Dec18.TurokCmHartnollMp.FriedmannBilliard
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks
@@ -3521,6 +3522,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.SheetSwap
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SpinHalf
 import Vendor.Whole.Dec18.TurokCmHartnollMp.SupersingularJ
 import Vendor.Whole.Dec18.TurokCmHartnollMp.TowerCancellation
+import Vendor.Whole.Dec18.TurokCmHartnollMp.TraceCoeff
 import Vendor.Whole.Dec18.TurokCmHartnollMp.TurokRecent
 import Vendor.Whole.Dec18.TurokCmHartnollMp.UnitaryBridge
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Vesica

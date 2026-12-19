@@ -278,6 +278,8 @@ AREA_OF_PREFIX = {
     'RH.TowerCancellation': 5,
     'RH.RankinPower': 5,
     'RH.WeilOne': 5,
+    'RH.TraceCoeff': 5,
+    'RH.DworkCoeff': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,

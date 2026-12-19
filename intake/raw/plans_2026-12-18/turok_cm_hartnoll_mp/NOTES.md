@@ -589,6 +589,22 @@ the Main Lemma (Weil I 3.2).
 Nodes still to build (`WEIL_I.md`): the trace formula with coefficients for a curve, `H²_c` of `F^{⊗2k}` as
 coinvariants, Lefschetz pencils with vanishing cycles and big monodromy, the induction on dimension, the Kuga–Sato model.
 
+**The trace formula with coefficients, started: rationality for `Sym^m`** (Tom: "Start on it"). Lean at
+`TraceCoeff.lean`, `DworkCoeff.lean` (`RH.TraceCoeff`, `RH.DworkCoeff`, 26 theorems, standard axioms). The tree has
+Dwork's rationality theorem for every separated scheme of finite type over a finite field (P2M,
+`FiniteFields.dwork_rationality_explicit`; its 47 modules built today, one at a time). From it:
+- `pointCount_isExpSum`: point counts along `Extension k p n` are an exponential sum `∑ cᵢ λᵢⁿ`. The steps are
+  `counts_eq_of_mul_oneSubProd` (log-derivative) and `poly_eq_prod_one_sub` (a polynomial with constant term `1` is
+  `∏ (1 − r⁻¹X)`).
+- The fibre powers of the Weierstrass family: `fibreSystem` (`wΔ = 1`, `yᵢ² = xᵢ³ + Axᵢ + B`), with `card_fibreSystem`
+  (`∑_{Δ ≠ 0} aff(A, B)^j` solutions) and `fibreCount_isExpSum`.
+- `symPoly`, `symSumField_eq`: the `Sym^m` sum is a `ℤ[q]`-combination of fibre-power counts.
+- `symSum_tower_isExpSum`: the `Sym^m` point sums of the family along `Extension (ZMod p) p n` are exponential sums.
+  This is rationality with coefficients, with no étale cohomology.
+Left for the trace formula: which bases are `H¹_c` (coefficient `−1`) and which are `H²_c` (weight `q^{…+1}`, the
+input of `pointwise_purity`). Also the bridge from `symSumField` over `Extension` to the tower node's `towerSum` over
+`GaloisField` (`traceOfFrobenius = q − aff`, transport along a field isomorphism).
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional
