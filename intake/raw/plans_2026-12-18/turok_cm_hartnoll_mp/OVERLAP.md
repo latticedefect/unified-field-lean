@@ -185,3 +185,76 @@ on grh-compact's representations and is not done here.
 
 **Not read:** the proofs inside `ShtukaRungs`, `ERHBridge` and `DedekindLine`; `Ports/GrhCompact/New/` beyond `New.grh`,
 `New.zeros_on_line` and `New.zeta_zeros_on_line` as they are used.
+
+## `GL₂` and beyond, on grh-compact's representations
+
+Tom, 2026-12-19: "now do GL2 and beyond on grh-compact's representations".
+
+**The aim of this step.** For `GL₁` the object that glues Hartnoll–Yang's places is an idèle-class character
+(`RH.GeneralSeat.hecke_unit`). For `GL_n` it is a continuous `ℓ`-adic representation `ρ` of `Gal(ℚ̄/ℚ)` whose Frobenius
+traces are the gluing eigenvalues (`RH.GluedGenus.HasGaloisRep`). The question was what the tree proves about that
+object for every `ρ` in every rank, with no level and no hypothesis beyond `ρ` itself.
+
+**Read:** `Ports/GrhCompact/Statements.lean` and `New/Main.lean` in full; the header and statement of
+`sphericalCompat_std` (`Ports/GrhCompact/Lib/GaloisRep/Main/SphericalAllRanks.lean`); `IsTraceNondeg.exists_conj_of_trace_eq`
+(`Lib/GaloisRep/Pseudocharacter/SemisimpleReps.lean`); the record's bridges onto them, `Vendor/Dec12/FrobBridge.lean`,
+`Vendor/Dec12/Intertwiner.lean`, `Vendor/Whole/Dec15/FamilyNodes/QuadDescent.lean`, and the statements of
+`Vendor/Whole/Dec15/FamilyNodes/TwistStitch.lean`; `dag/STATE.md` rows for `plans_2026-12-13/rho_delta/` and the family
+nodes.
+
+**What the record already had.**
+
+| In the tree | What it gives | What it lacks for this step |
+|---|---|---|
+| `RH.GluedGenus.trace_eq_of_frob_vendored` (`Vendor/Dec12/FrobBridge.lean`) | grh-compact's Chebotarev: two continuous representations with the same Frobenius traces off finite sets have the same trace at every `σ` | stops at traces |
+| `isTraceNondeg_of_span_top_vendored`, `RH.FamilyNodes.span_eq_top_of_trace_eq` | an image that spans all matrices has a non-degenerate trace form, and the span passes across equal traces | used only inside the ζ₅₀₄₀ doors |
+| `twists_of_agree5040`, `conj_of_agree5040_shells` (`TwistStitch.lean`) | conjugacy up to a Dirichlet twist mod 5040 from traces equal on `Gal(ℚ̄/ℚ(ζ₅₀₄₀))`, and conjugacy given the shell inertia hypotheses | the plain statement over `ℚ` with no cyclotomic kernel and no `ShellInertia` was not stated |
+| `RH.ShtukaRH.charpolyRev_diagCyc_frob` | the reversed characteristic polynomial of a diagonal cyclotomic representation at a Frobenius | one family of reducible representations |
+| `RH.GlobalHoles.pairing_dual`, `RH.LadderHoles.pairing_ranks` | the root pairing `e ↦ w − e` on the `E₈` exponents and on the ladder's ranks | particular exponent lists, not a representation that preserves a form |
+| `RH.Fabric` (`Vendor/Whole/Dec13/RhoDelta/`), `RH.HeckeHoles.kerrDelta_hole` | a gluing eigenvalue on a ward is the Kerr hole, over `ℝ` | the eigenvalue and ward are given numbers, not the trace and determinant of a matrix |
+
+Searched by statement content (conjugate from equal Frobenius traces; characteristic roots under `Mᵀ J M = c J`;
+`charpolyRev` of a two by two matrix) across `Vendor/`, `Ports/`, `Theorems/` and `intake/raw`: the rows above are what
+was found. From Mathlib the module uses `Matrix.charpoly_units_conj`, `Matrix.coeff_charpolyRev_eq_neg_trace` and
+`Matrix.det_fin_two`. Mathlib was not searched for a root-swap lemma for similitudes; `swap_roots` is proved directly.
+
+**The module.** `Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralGLn.lean`, `RH.GeneralGLn`, 7 theorems, every one
+`[propext, Classical.choice, Quot.sound]` (`AxiomsGeneral.lean`, `axioms_general.out`, which now covers `GeneralSeat`
+and `GeneralGLn`, 22 theorems).
+
+| Theorem | What it says | Stands on |
+|---|---|---|
+| `glue_unique` | two continuous `n`-dimensional `ℓ`-adic representations of `Gal(ℚ̄/ℚ)` with the same Frobenius traces `a p` off finite sets, the first with image spanning all matrices, are conjugate: `ρ₂ = P ρ₁ P⁻¹` | `trace_eq_of_frob_vendored` (Chebotarev), `span_eq_top_of_trace_eq`, `isTraceNondeg_of_span_top_vendored`, `IsTraceNondeg.exists_conj_of_trace_eq` (Brauer–Nesbitt) |
+| `euler_factor_determined` | under the same hypotheses `det(1 − X ρ₂(σ)) = det(1 − X ρ₁(σ))` at every `σ` | `glue_unique`, `Matrix.charpoly_units_conj` |
+| `euler_coeff_one` | in every rank the gluing eigenvalue `a p` is minus the linear coefficient of `det(1 − X ρ(Frob_p))` | `Matrix.coeff_charpolyRev_eq_neg_trace` |
+| `gl2_hole` | for a two by two matrix over any commutative ring, `det(1 − X M) = 1 − tr M · X + det M · X²` and `M² = tr M · M − det M` | `Matrix.det_fin_two` |
+| `swap_roots` | over any field, in any rank: if `Mᵀ J M = c J` with `det J ≠ 0`, `det M ≠ 0`, every root `α` of the characteristic polynomial of `M` has `c/α` as a root | `Matrix.eval_charpoly` and the identity `Mᵀ J (α − M) = −α (c/α − M)ᵀ J` |
+| `swap_fixed` | for `α ≠ 0`, `c/α = α` iff `α² = c` | field arithmetic |
+| `swap_roots_rep` | for a representation of any group with `ρ(σ)ᵀ J ρ(σ) = ψ(σ) J`, the roots at every `σ` are closed under `α ↦ ψ(σ)/α` | `swap_roots` |
+
+**What this says for the Hartnoll and Turok reading.** Hartnoll–Yang have the local factors and no global object
+(their eq. 117–120). For `GL_n` the global object exists as soon as the eigen-system has a Galois representation, and
+`glue_unique` says an irreducible one is the only glue: the places determine it up to change of basis, and then every
+local factor with all `n` of its roots (`euler_factor_determined`). In rank two each place is a hole whose mass and
+spin are the trace and determinant of one matrix (`gl2_hole`, with `RH.HeckeHoles.kerrDelta_hole`). Turok's sheet swap
+is `α ↦ c/α` on the roots of any Frobenius that preserves a form up to `c` (`swap_roots`); in rank two with `c = det`
+it exchanges the two horizons, and it fixes a horizon iff `α² = c`, which is the extremal hole.
+
+**What this does not do.**
+
+- The content is grh-compact's Chebotarev and Brauer–Nesbitt theorems; `glue_unique` is their composition stated over
+  `ℚ` with no cyclotomic kernel. `gl2_hole`, `swap_roots`, `swap_fixed` are linear algebra.
+- Existence is not here. grh-compact's `sphericalCompat_std` attaches representations to eigenforms on definite unitary
+  groups, and every theorem of it that does so assumes `ζ₅₀₄₀ ∈ E` (the `rho_delta` row of `dag/STATE.md`), so over `ℚ`
+  it gives a representation only up to a Dirichlet twist mod 5040 (`twists_of_agree5040`). `glue_unique` takes the two
+  representations as given.
+- Temperedness and zeros on the line for a representation with infinite image are not here and not in the tree: for
+  finite image they are `RH.GeneralSeat.artin`; for `L(Δ, s)` or any other non-Artin `GL₂` object the tree has the
+  Ramanujan bound at prime level (`Vendor/Nov19/RamanujanFromWeil.lean`, from `plans_2026-11-19/flt_ramanujan/`) and no
+  theorem on the zeros.
+- The determinant of `ρ` is not derived from the traces (`det ρ = χ^w` is not stated), so `gl2_hole`'s ward at a
+  Frobenius is `det ρ(Frob_p)`, not yet `p^w`.
+- No representation that preserves a form is exhibited; `swap_roots_rep` takes the form as a hypothesis.
+
+**Not read:** the proof of `sphericalCompat_std` and the rest of `Ports/GrhCompact/Lib/GaloisRep/`;
+`RH.RamanujanBlock` and `RH.EtaExpansion` (another session's work on `ρ_Δ` modulo 691, filed the same day).

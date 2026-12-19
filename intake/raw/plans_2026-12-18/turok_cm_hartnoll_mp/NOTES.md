@@ -586,6 +586,20 @@ standard.
   - Hartnoll–Yang's global character for `GL₁` is OpenAI's idèle-class character, a phase at every place.
   - De Clerck–Hartnoll–Yang's gases over `ℤ[i]` and `ℤ[ω]`.
   - On every half-step family the one negative square is the photon.
+- **`GeneralGLn`** (`RH.GeneralGLn`, 7; Tom: "now do GL2 and beyond on grh-compact's representations"). For `GL_n` the
+  object that glues the places is a continuous `ℓ`-adic representation of `Gal(ℚ̄/ℚ)`, not a character. Stated for
+  every such representation in every rank, on grh-compact's Chebotarev and Brauer–Nesbitt theorems (`OVERLAP.md`, last
+  section):
+  - `glue_unique`: two with the same Frobenius traces off finite sets, one irreducible, are conjugate. The record had
+    this only on `Gal(ℚ̄/ℚ(ζ₅₀₄₀))` and up to a twist (`twists_of_agree5040`).
+  - `euler_factor_determined`: then `det(1 − X ρ(σ))` agrees at every `σ`, so each local factor with all its roots is
+    a function of the gluing eigenvalues.
+  - `euler_coeff_one`, `gl2_hole`: the eigenvalue is minus the linear coefficient; in rank two the factor is
+    `1 − tr·X + det·X²` and `M² = tr·M − det`, the hole of trace `tr` and ward `det`.
+  - `swap_roots`, `swap_fixed`, `swap_roots_rep`: if `Mᵀ J M = c J` the roots are closed under `α ↦ c/α`, in any rank
+    over any field; the swap fixes `α` iff `α² = c`.
+  - Not done: existence of the representation (grh-compact gives it only over fields containing `ζ₅₀₄₀`), temperedness
+    and zeros on the line for infinite image, `det ρ` from the traces.
 - **Quick tests** (`scratch/`, numbers as measured, no receipt): the same law at the 76 prime levels below 400 holds at
   68 and fails at 109, 139, 179, 199, 227, 307, 313, 389. Details in `SEAM_REVIEW.md` §4.
 - **Identification:** that the two half planes are one. The root reading here (isotropy at `x = 1`) and the record's
