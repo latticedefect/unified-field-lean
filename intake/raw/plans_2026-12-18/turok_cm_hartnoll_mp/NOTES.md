@@ -560,6 +560,17 @@ standard.
   `TUROK_RECENT_READING.md` (Tom: "why are you not rading the papers", "recent turok papers"). Kept in Lean: the
   cubic vertex as half a discriminant, the ghost as the second pole, the free boundary against Kasner, Hartnoll–Yang's
   hyperboloid as Turok's discriminant, the black mirror's perfect square and radial equation.
+- **`GeneralSeat`** (`RH.GeneralSeat`, 15; Tom: "why are we not using the ... generlizaed ... work in grh and openAI
+  stuff", "read them in full then re-seat it on the general layer"). None of this folder's Hartnoll and Turok modules
+  had used the two proofs in the tree. After reading `RH.ProofStitch`, `RH.ShtukaWire` and `RH.ShtukaRH` in full
+  (`OVERLAP.md`, last section), the statements are re-seated on them with no hypothesis:
+  - `Seat s` iff `Re s = ½`: `1 − s = s̄`, eigenvalue `¼ + (Im s)²`, Turok's modulus on the unit circle, the Hecke pair
+    within the Ramanujan circle at every base.
+  - Every strip zero is seated: every number field, every finite-order Hecke character, every Artin representation,
+    every Dirichlet character, `ζ`, the photon of every rank.
+  - Hartnoll–Yang's global character for `GL₁` is OpenAI's idèle-class character, a phase at every place.
+  - De Clerck–Hartnoll–Yang's gases over `ℤ[i]` and `ℤ[ω]`.
+  - On every half-step family the one negative square is the photon.
 - **Quick tests** (`scratch/`, numbers as measured, no receipt): the same law at the 76 prime levels below 400 holds at
   68 and fails at 109, 139, 179, 199, 227, 307, 313, 389. Details in `SEAM_REVIEW.md` §4.
 - **Identification:** that the two half planes are one. The root reading here (isotropy at `x = 1`) and the record's

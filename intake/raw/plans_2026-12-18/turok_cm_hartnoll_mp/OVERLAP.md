@@ -141,3 +141,47 @@ What the tree already proves in general, with no hypothesis, and that those modu
 
 Read here: the headers of `ProofStitch`, `ShtukaRH`, `ShtukaWire`, `DedekindLine`, and the statements quoted above.
 Not read: their proofs, `ERHBridge`, and `Ports/GrhCompact/New/` beyond its folder names.
+
+## The three general modules read in full, and the re-seating
+
+Tom, 2026-12-19: "read them in full then re-seat it on the general layer".
+
+**Read in full:** `Vendor/Whole/Dec14/ProofStitch/ProofStitch.lean` (180 lines), `Vendor/Whole/Dec13/PhaseIndependence/ShtukaWire.lean`
+(400 lines), `Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean` (794 lines). Also read for what they rest on: the statement of
+`RH.ShtukaRungs.half_on_both_sides`, `RH.ERHBridge.fc_of_openai`, `RH.LightCone.re_half_iff_confined`,
+`YangMills.HalfStepFamily` with its `Ramanujan`, and OpenAI's `HeckeCharacter`, `HasHeckeEulerFactors`, `IsLFunction`,
+`RegularOffCriticalLine` (`Ports/OpenaiErh/…/LFunction/EulerFactors.lean`).
+
+**What they already cover of the four points.**
+
+| Point | Already there | Not there |
+|---|---|---|
+| 1. The zeros of the general class on the line | every number field (`half_on_both_sides`, `ProofStitch.innerHorizon`), the Hecke and Artin strips (`strips_of_criticalLine`), every Dirichlet character (`dirichletCriticalLine_of_alpoge`), the photon's ladder of lines at every rank `8k` (`ShtukaRH.photon_rung_rh`), `ζ`'s Hecke pairs within the Ramanujan circle at every prime (`zerosTouch`, `kerrPicture_openai`), and for any `s`: on the line iff tempered at every base (`re_half_iff_confined`) | the Hartnoll and Turok forms of it: swap = time reversal, the eigenvalue `¼ + γ²`, the modulus on the unit circle |
+| 2. Hartnoll's global character | the Hecke strip, carried as a proposition | anything about the character itself or its places |
+| 3. De Clerck–Hartnoll–Yang's gases | `ℤ[i]` in full: `dedekindZeta_eq_gaussLFun` from OpenAI's Euler product over the places, `gaussLFun_zero_strip` two ways, `gaussLFun_ne_zero` | `ℤ[ω]`; their variable `s = 2w` and axis `Re s = 1` |
+| 4. The ghost as one negative square | on the Brandt tower only (`pen_noNegPlane`) | on the general object; but `HalfStepFamily.Ramanujan` is that form's non-negativity on the cusp hyperplane |
+
+**The re-seating.** `Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralSeat.lean`, `RH.GeneralSeat`, 15 theorems, every one
+`[propext, Classical.choice, Quot.sound]` with no hypothesis (`AxiomsGeneral.lean`, `axioms_general.out`).
+
+| Theorem | What it says | Stands on |
+|---|---|---|
+| `Seat`, `seat_of_line`, `seat_iff`, `Seat.quarter_le` | `Re s = ½` iff: `1 − s = s̄`; `s(1 − s)` is real and equals `¼ + (Im s)²`; `‖s/(1 − s)‖ = 1`; at every base `p > 1` the pair `p^s + p^{1−s}` is real with square `≤ 4p` | `reflect_eq_conj_iff`, `lap_re`, `lap_im`, `cay_norm_iff`, `re_half_iff_confined` |
+| `dedekind` | every strip zero of every number field's `ζ_K` is seated | `ProofStitch.criticalLine_openai` |
+| `hecke` | the same for every finite-order Hecke character of every number field | `strips_of_criticalLine` |
+| `artin` | the same for every Artin representation of every Galois extension | `strips_of_criticalLine` |
+| `dirichlet` | the same for every Dirichlet character | `dirichletCriticalLine_of_alpoge` (grh-compact) |
+| `zeta` | the same for `ζ`; it replaces `RH.SelbergHalf.zeros_time_reversal`, which took RH as a hypothesis | `riemannHypothesis_openai` |
+| `photon_ladder` | a zero of the photon's `L`-function at any rank in the strip `j` is on `spinAxis (2j + 2)`, where the swap about that axis is time reversal | `ShtukaRH.photon_rh` |
+| `hecke_unit`, `hecke_factor`, `hecke_place_phase` | OpenAI's idèle-class character has norm one at every idèle; at each unramified place its Euler factor is `1 − e^{iθ_v}N(v)^{−s}` with a real `θ_v`; the local `Γ_v` is a pure phase on the half line | `HeckeCharacter.finite_order`, `HasHeckeEulerFactors.formula`, `RH.SelbergHalf.gammaP_phase` |
+| `dchy_gaussian`, `dchy_eisenstein` | their gases over `ℤ[i]` and `ℤ[ω]`: zeros seated, on the axis `Re s = 1` of their variable | `ShtukaRH.gaussLFun_zero_strip`, `dedekind` |
+| `ghost_is_photon` | on every half-step family with `q > 1` the form `4q Σ mu² − Σ m(Tu)²` is `−(q − 1)² Σ m` on the photon and, under `Ramanujan`, non-negative on its orthogonal hyperplane | `HalfStepFamily.ward`, `Ramanujan` |
+
+**What this does and does not do.** Each statement is a short consequence of a theorem already in the tree; the content
+is in the two proofs, not here. What is new is that the Hartnoll and Turok statements now hold for the whole class with
+no hypothesis, and that Hartnoll–Yang's global character is named as an object of the tree. For `GL₂` and beyond, the
+global object is the automorphic form or Galois representation, not a character (`RH.Glue.gl1_glue`); that case stands
+on grh-compact's representations and is not done here.
+
+**Not read:** the proofs inside `ShtukaRungs`, `ERHBridge` and `DedekindLine`; `Ports/GrhCompact/New/` beyond `New.grh`,
+`New.zeros_on_line` and `New.zeta_zeros_on_line` as they are used.
