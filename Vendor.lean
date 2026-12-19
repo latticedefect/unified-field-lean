@@ -3477,6 +3477,7 @@ import Vendor.Whole.Dec18.SethWilsonNotes.TorusTwoD
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonLoops
 import Vendor.Whole.Dec18.SethWilsonNotes.WilsonTorus
+import Vendor.Whole.Dec18.TurokCmHartnollMp.ArthurSeries
 import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam

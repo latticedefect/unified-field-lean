@@ -22,6 +22,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HalfLineFE
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks
+import Vendor.Whole.Dec18.TurokCmHartnollMp.ArthurSeries
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -412,3 +413,11 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks
 #print axioms RH.GaloisBlocks.params_dim
 #print axioms RH.GaloisBlocks.params_two
 #print axioms RH.GaloisBlocks.globalHolonomy_rank24
+#print axioms RH.ArthurSeries.globalHolonomy_of_arthurBlocks
+#print axioms RH.ArthurSeries.holonomyNode_of_arthurBlocks
+#print axioms RH.ArthurSeries.triv_rep
+#print axioms RH.ArthurSeries.arthurBlocks_rank8
+#print axioms RH.ArthurSeries.arthurBlocks_rank16
+#print axioms RH.ArthurSeries.arthurBlocks_rank24
+#print axioms RH.ArthurSeries.globalShtuka_of_arthur_spec
+#print axioms RH.ArthurSeries.infinite_series

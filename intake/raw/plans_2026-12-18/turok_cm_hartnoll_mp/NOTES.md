@@ -322,6 +322,26 @@ Open, and cited, inputs to the closure: Deligne for `Δ₁₅ … Δ₂₁` at t
 4-dimensional representations, and Chenevier–Lannes at every prime. The same pattern at every rung, with Arthur's
 classification as the one uniform input, is the next step for the infinite series.
 
+**The infinite series** (Tom: "what are proving", "why are you not solving for this"). The statement: at every rung
+(rank 8, 16, 24, 32, …), every eigen-system of the gluing is the Frobenius traces of a continuous `ℓ`-adic Galois
+representation of dimension the rank. That is the Frobenius equation of the global shtuka over Spec ℤ and ∞.
+`ArthurSeries` (`RH.ArthurSeries`, 8 theorems) proves it from one uniform node per rung.
+- `ArthurBlocks ℓ G`: every eigen-system, off a finite set, is the trace of blocks of forms with representations at
+  `ℓ`, of total dimension the rank. This is the Galois side of Arthur's parameters.
+- `globalHolonomy_of_arthurBlocks`, `holonomyNode_of_arthurBlocks`: the node gives `GlobalHolonomy` at every rank, and
+  the record's `HolonomyNode`.
+- `arthurBlocks_rank8`: at rank 8 the node holds with no hypothesis, `[7] ⊕ [1]`.
+- `arthurBlocks_rank16`: at rank 16 it holds from `CLSpectrum` and `DeligneDelta`: `[15] ⊕ [1]` and
+  `Δ₁₁[4] ⊕ [7] ⊕ [1]`.
+- `arthurBlocks_rank24`: at rank 24 it holds from the eleven constituents and Chenevier–Lannes. Every eigenvector is a
+  multiple of some `eₖ`, whose system is the parameter `ψₖ`.
+- `ArthurRung`, `ArthurNodes`, `globalShtuka_of_arthur`, `globalShtuka_of_arthur_spec`: with the node at every rung,
+  the global shtuka exists over the whole series. It avoids the family route's unchecked `UnitaryTransfer`.
+
+The node's inputs are published theorems: Arthur's classification (the blocks), and Deligne, Weissauer and Harris–Taylor,
+Shin and Chenevier–Harris (the forms' representations). The rest of a rung (Kneser's counts, reciprocity, Siegel's mass,
+the class map) stays in `RungNodes`' other fields.
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
