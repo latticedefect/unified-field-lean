@@ -369,6 +369,82 @@ One object under four names:
 - the Wilson loop (gauge theory, the concurrent `RH.WilsonLoops` session);
 - the angle of the Kerr horizon (gravity).
 
+**The rungs as Cayley–Dickson doublings** (Tom: "hurwitz = quaternion rank 8 ie octavians 16 that glueing is what changes
+the non associated rules for these cases"). `CayleyDickson` (`RH.CayleyDickson`, 14 theorems) proves the rules on the
+record's own octavians (`YangMills.E8Block.Oct`), and the tensor structure each doubling adds on the Galois side.
+- `quat_assoc`, `quat_not_comm`: the Hurwitz rung (the quaternion subalgebra `1, e₁, e₂, e₃`) is associative and not
+  commutative: `e₁e₂ = e₃ = −e₂e₁`.
+- `oct_alternative`, `oct_not_assoc`: the octavian rung is alternative and not associative: `(e₁e₂)e₄ = e₇`,
+  `e₁(e₂e₄) = −e₇`.
+- `Sed`, `sedMul`, `sed_not_alternative`: the next doubling, `(a, b)(c, d) = (ac − d̄b, da + bc̄)` on pairs of
+  octavians (rank 16), is not alternative. The gluing at 16 breaks alternativity.
+- `photon_double`, `repAt_doubling`: the photon of rank `2(k + 1)` is `[k + 1]·(1 + pᵏ)`, the block `[k + 1]` tensored
+  with the two-dimensional Eisenstein block `1 ⊕ χᵏ` (the theta weight; `RH.Doubling`'s `ζ(w)ζ(w − k)`).
+- `bracket_two_pow`, `repAt_tower`, `repAt_photon_tower`: `[2ᵏ] = ∏_{j<k}(1 + p^{2ʲ})`, so the photon of rank `2^{k+1}`
+  is a tensor tower of two-dimensional blocks.
+- `photon_four`, `photon_eight`: rank 4 is `(1 ⊕ χ) ⊗ (1 ⊕ χ)` (the quaternions' left and right actions), and rank 8
+  is `(1 ⊕ χ) ⊗ (1 ⊕ χ²) ⊗ (1 ⊕ χ³)`.
+- `mu16_tensor`: at rank 16 the first cusp form enters tensored with the quaternion rung's block:
+  `Δ ⊗ (1 ⊕ χ) ⊗ (1 ⊕ χ²) ⊕ [7] ⊕ [1]`.
+
+**Past the doublings: the rootless rungs 24 and 32** (Tom: "and if we go to 24 and then 32 rootless"). `RootlessRungs`
+(`RH.RootlessRungs`, 38 theorems, standard axioms; Lean at `Vendor/Whole/Dec18/TurokCmHartnollMp/RootlessRungs.lean`).
+The algebra stops losing rules at 16; from there the glue changes the lattice, and the Galois block changes from a
+summand to a congruence.
+- `sed_zero_divisor`, `sed_flexible`, `sed_power_assoc`: the rank-16 double has zero divisors,
+  `(e₁ + e₁₀)(e₄ − e₁₅) = 0` (the same `x = (e₁, e₂)` that breaks alternativity), so its norm is not multiplicative and
+  8 is the last composition rung (`Oct.normSq_mul`). It stays flexible and power-associative, and later doublings keep
+  those.
+- `glueL`, `glueL_int`, `glueL_even`, `glueL_dual`, `glueL_min`, `glueL_neighbour`. Take `A ⊆ ℤⁿ` self-dual and doubly
+  even for `½ x·y`, with only the frame roots `±2eᵢ`, and put `Λ₀ = {y ∈ A : 4 ∣ Σy}`. Then
+  `L = 2Λ₀ ∪ (𝟙 + 2Λ₀)` with `⅛ x·y` is:
+  - integral, and even for `16 ∣ n`;
+  - its own dual;
+  - rootless of minimum norm 4 for `n ≥ 32`;
+  - a 2-neighbour of `2A`.
+
+  This is the rank-32 form of Leech-from-Golay (`RH.LeechLattice`'s `leech_a1_neighbours`), with glue `𝟙/(2√2)` of
+  norm `32/8 = 4` instead of `(−3, 1²³)/√8`.
+- `rootless32_rm`, `rootless32_qr`: the record's two rank-32 codes, `RM(2, 5)` (`rmGenF`) and `QR(31)` (`qrGenF`), glue
+  to rootless even unimodular rank-32 lattices. Construction A of each has the 64 roots `±2eᵢ`; the glued lattice has
+  none. Inputs: `RH.CodeDescent.rm_middle_even_unimodular` and `rm_minWeight` (minimum weight 8);
+  `RH.PrimeLadder.qr_evenUnimodular`, `qr31_minWeight` and `qr31_roots`.
+- `thetaBW_coeff_two`: `Θ_BW = E₁₆ − (16320/3617)E₄Δ` has `r(2) = 146880`, from `bw_coeff_prime` at 2 and
+  `a₁₆(2) = 216`.
+- `photon_rootless`: the doubling's Eisenstein block at the rootless rungs is `[12](1 + p¹¹)` at 24 and
+  `[16](1 + p¹⁵)` at 32.
+- `rootless_rungs` (the seam):
+  - rank 16: the zero divisor and flexibility;
+  - rank 24: Leech has no roots and 196560 minimal vectors, and integral coefficients give `691 ∣ 1 + p¹¹ − τ(p)`,
+    with `1 + 2¹¹ − τ(2) = 3·691`;
+  - rank 32: both glued lattices, `r_BW(1) = 0`, `r_BW(2) = 146880`, and integral coefficients give
+    `3617 ∣ 1 + p¹⁵ − a₁₆(p)`, with `1 + 2¹⁵ − a₁₆(2) = 9·3617`.
+
+  At the rootless rungs the cusp form's trace is the Eisenstein block mod the Bernoulli prime: the block is glued into
+  the cusp form instead of sitting beside it.
+- Cited, not proved: that the theta series of a glued lattice is a level-one weight-16 form (the theta transformation).
+  With it, `RH.LeechLock.bw_theta_unique` makes it `Θ_BW`.
+
+**The 146880, counted** (Tom: "Count 146880 first"). Lean at `Vendor/Whole/Dec18/TurokCmHartnollMp/RootlessWords.lean` and
+`RootlessCount.lean` (`RH.RootlessCount`, 72 theorems, standard axioms).
+- `rm_w8_c`, `qr_w8_c` (`RootlessWords`): the kernel counts the weight-8 words over all `2¹⁶` words of each mask basis
+  (`rmMasksF`, `qrBasisF`, word `k` = `wordOfF 16 g k`), in sixteen chunks of 4096 (`countR`, `decide +kernel`, axiom
+  `propext` only; one pass of all 65536 hits the kernel's deterministic timeout). The chunk counts are
+  `108, 64, 64, 0, 32, …` for `RM(2, 5)` and `53, 58, 60, 54, …` for `QR(31)`, 620 each.
+- `rm_R`, `qr_R`: explicit right inverses, so distinct messages give distinct words.
+- `count_w8`, `rm_w8`, `qr_w8`: the chunks are the number of messages `v` with `wt(v G) = 8`: 620.
+- `qr_sel`, `rowCode_qr_eq`: the mask basis of `QR(31)` is rows 0–14 and 31 of `qrGenF`, so it spans the same code.
+- `shell_cases`, `shell_ncard` (generic: a self-dual doubly-even code of length 32 with minimum weight 8 and 620
+  weight-8 words). The vectors with `z·z = 32` of the glued lattice are exactly:
+  - `oneVec`, `(±1³²)`, `−1` on a codeword: 65536;
+  - `fourVec`, `(±4², 0³⁰)`: 1984;
+  - `octVec`, `(±2⁸, 0²⁴)`, a weight-8 word with an even set of minus signs: `620·128 = 79360`.
+
+  This is the record's Leech count (`RH.LeechLattice.leechMin_ncard`, 98304 + 1104 + 97152) carried to rank 32.
+- `rm_shell_ncard`, `qr_shell_ncard`: 146880 in each glued lattice.
+- `rm_theta_two`, `qr_theta_two`: the counts of norm 2 and norm 4, `0` and `146880`, equal the `q¹` and `q²`
+  coefficients of `Θ_BW`.
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
