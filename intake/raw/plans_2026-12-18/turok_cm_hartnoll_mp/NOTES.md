@@ -387,6 +387,47 @@ record's own octavians (`YangMills.E8Block.Oct`), and the tensor structure each 
 - `mu16_tensor`: at rank 16 the first cusp form enters tensored with the quaternion rung's block:
   `Δ ⊗ (1 ⊕ χ) ⊗ (1 ⊕ χ²) ⊕ [7] ⊕ [1]`.
 
+**Past the doublings: the rootless rungs 24 and 32** (Tom: "and if we go to 24 and then 32 rootless"). `RootlessRungs`
+(`RH.RootlessRungs`, 38 theorems, standard axioms; Lean at `Vendor/Whole/Dec18/TurokCmHartnollMp/RootlessRungs.lean`).
+The algebra stops losing rules at 16; from there the glue changes the lattice, and the Galois block changes from a
+summand to a congruence.
+- `sed_zero_divisor`, `sed_flexible`, `sed_power_assoc`: the rank-16 double has zero divisors,
+  `(e₁ + e₁₀)(e₄ − e₁₅) = 0` (the same `x = (e₁, e₂)` that breaks alternativity), so its norm is not multiplicative and
+  8 is the last composition rung (`Oct.normSq_mul`). It stays flexible and power-associative, and later doublings keep
+  those.
+- `glueL`, `glueL_int`, `glueL_even`, `glueL_dual`, `glueL_min`, `glueL_neighbour`. Take `A ⊆ ℤⁿ` self-dual and doubly
+  even for `½ x·y`, with only the frame roots `±2eᵢ`, and put `Λ₀ = {y ∈ A : 4 ∣ Σy}`. Then
+  `L = 2Λ₀ ∪ (𝟙 + 2Λ₀)` with `⅛ x·y` is:
+  - integral, and even for `16 ∣ n`;
+  - its own dual;
+  - rootless of minimum norm 4 for `n ≥ 32`;
+  - a 2-neighbour of `2A`.
+
+  This is the rank-32 form of Leech-from-Golay (`RH.LeechLattice`'s `leech_a1_neighbours`), with glue `𝟙/(2√2)` of
+  norm `32/8 = 4` instead of `(−3, 1²³)/√8`.
+- `rootless32_rm`, `rootless32_qr`: the record's two rank-32 codes, `RM(2, 5)` (`rmGenF`) and `QR(31)` (`qrGenF`), glue
+  to rootless even unimodular rank-32 lattices. Construction A of each has the 64 roots `±2eᵢ`; the glued lattice has
+  none. Inputs: `RH.CodeDescent.rm_middle_even_unimodular` and `rm_minWeight` (minimum weight 8);
+  `RH.PrimeLadder.qr_evenUnimodular`, `qr31_minWeight` and `qr31_roots`.
+- `thetaBW_coeff_two`: `Θ_BW = E₁₆ − (16320/3617)E₄Δ` has `r(2) = 146880`, from `bw_coeff_prime` at 2 and
+  `a₁₆(2) = 216`. Quick test, not Lean: both codes' 65536 words from the record's masks (`rmMasksF`, `qrBasisF`) have
+  weight distribution `1, 620, 13888, 36518, 13888, 620, 1`. So each glued lattice has
+  `4·C(32, 2) + 128·620 + 2¹⁶ = 146880` norm-4 vectors, the same number.
+- `photon_rootless`: the doubling's Eisenstein block at the rootless rungs is `[12](1 + p¹¹)` at 24 and
+  `[16](1 + p¹⁵)` at 32.
+- `rootless_rungs` (the seam):
+  - rank 16: the zero divisor and flexibility;
+  - rank 24: Leech has no roots and 196560 minimal vectors, and integral coefficients give `691 ∣ 1 + p¹¹ − τ(p)`,
+    with `1 + 2¹¹ − τ(2) = 3·691`;
+  - rank 32: both glued lattices, `r_BW(1) = 0`, `r_BW(2) = 146880`, and integral coefficients give
+    `3617 ∣ 1 + p¹⁵ − a₁₆(p)`, with `1 + 2¹⁵ − a₁₆(2) = 9·3617`.
+
+  At the rootless rungs the cusp form's trace is the Eisenstein block mod the Bernoulli prime: the block is glued into
+  the cusp form instead of sitting beside it.
+- Cited, not proved: that the theta series of a glued lattice is a level-one weight-16 form (the theta transformation).
+  With it, `RH.LeechLock.bw_theta_unique` makes it `Θ_BW`.
+- Not in Lean: the 146880 count inside the glued lattice (it needs `A₈ = 620` as a kernel count).
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
