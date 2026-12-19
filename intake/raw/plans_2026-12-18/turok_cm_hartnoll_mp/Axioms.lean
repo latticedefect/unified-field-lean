@@ -30,6 +30,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessRungs
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessWords
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessCount
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HoleToLine
+import Vendor.Whole.Dec18.TurokCmHartnollMp.RamanujanBlock
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -576,3 +577,28 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.HoleToLine
 #print axioms RH.HoleToLine.leechLock_on_line
 #print axioms RH.HoleToLine.hole_to_line_32
 #print axioms RH.HoleToLine.rootless_rungs_on_line
+#print axioms RH.RamanujanBlock.e4Z_eq
+#print axioms RH.RamanujanBlock.e6Z_eq
+#print axioms RH.RamanujanBlock.qExp_E4
+#print axioms RH.RamanujanBlock.qExp_E6
+#print axioms RH.RamanujanBlock.qExp_E12_coeff
+#print axioms RH.RamanujanBlock.delta_coeff_one
+#print axioms RH.RamanujanBlock.e4cube_sub_e6sq
+#print axioms RH.RamanujanBlock.e12_sub_e6sq
+#print axioms RH.RamanujanBlock.twelve_dvd
+#print axioms RH.RamanujanBlock.twelve_dvd_sigma
+#print axioms RH.RamanujanBlock.coeff_ofNat_mul
+#print axioms RH.RamanujanBlock.e4Z_cube_sub
+#print axioms RH.RamanujanBlock.dvd_1728
+#print axioms RH.RamanujanBlock.tau_eq_tauZ
+#print axioms RH.RamanujanBlock.ramanujan_691
+#print axioms RH.RamanujanBlock.ramanujan_691_prime
+#print axioms RH.RamanujanBlock.continuous_toZMod
+#print axioms RH.RamanujanBlock.continuous_chiBar
+#print axioms RH.RamanujanBlock.chiBar_frob
+#print axioms RH.RamanujanBlock.rhoBar_coe
+#print axioms RH.RamanujanBlock.continuous_rhoBar
+#print axioms RH.RamanujanBlock.rhoBar_frob
+#print axioms RH.RamanujanBlock.residual_delta
+#print axioms RH.RamanujanBlock.hram_of_link
+#print axioms RH.RamanujanBlock.deligneDelta_of_single_character_link
