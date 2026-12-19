@@ -1,0 +1,1 @@
+'SelbergTest.root_on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]

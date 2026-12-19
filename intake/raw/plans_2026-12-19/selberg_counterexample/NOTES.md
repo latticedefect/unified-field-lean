@@ -1,0 +1,88 @@
+# selberg_counterexample: hexagon:2612.03876v1 read against the tree (2026-12-19)
+
+Tom, 2026-12-19: the link `https://hexagonmath.org/2612.03876v1`, nothing else.
+
+Adam Henriksson, "A counterexample to the generalized Riemann hypothesis for the full Selberg class", Hexagon
+2612.03876v1, 18 December 2026, 10 pages, read end to end (the PDF). The page labels it "Primarily AI-generated text",
+"Human understanding: no parts", tool GPT-6.3 Astra; the paper says "The results have not been independently reviewed."
+Nothing fetched into the repository; no Lean of theirs read. Not a receipt.
+
+## What it claims
+
+**Main Theorem.** A function `F` of degree 25 in the Selberg class, real Dirichlet coefficients, with a conjugate pair of
+zeros `ρ, ρ̄`, `1/2 < Re ρ < 1`, `Im ρ > 0`; at every prime the Euler factor is `1/P_p(p^{-s})` with `P_p` of degree 25 and
+all roots on the unit circle.
+
+The proof has two branches. If `ζ` has a zero with `Re > 1/2`, `F = ζ^25`. If not, Lemma 6.1 gives primes in intervals
+`(x, x + x^{4/5}]` from an integrated Perron formula, and Theorem 1.1 builds entire `F_N`:
+
+- local denominators `P_t(X) = 1 − tX + tX^24 − X^25`, `−1 ≤ t ≤ 1`: `P_0 = 1 − X^25` at every prime up to `Y = N^25`
+  except `N^9` chosen primes just above `N^16`, where `t = −1`; small `t = c_p` at primes above `Y`, found as a fixed
+  point so that the measure `Σ a(n) σ_{r_n}` on `ℝ^25`, `r_n = n^{1/25}/N²`, is Fourier invariant (Gu's radial Fourier
+  method);
+- that invariance is the functional equation `s ↔ 1 − s` with one factor `Γ(25s/2)`, `Q = (N⁴/π)^{25/2}`, root number 1;
+- `F_N(s) = ζ(25s)(1 − N^{9−16s}) + O(N^{−5/2})` on `11/20 ≤ Re s ≤ 23/40`, `|Im s| ≤ 3` (Proposition 5.2), and Rouché
+  puts one zero in each disc about `9/16 + 2πij/(16 log N)`.
+
+The Dirichlet series converges absolutely for `Re s ≥ 3/5`. The coefficients below `N^25` are `a(k^25) = 1` and
+`a(p k^25) = −1` at the chosen primes, zero otherwise.
+
+Formalization claimed (§7): Lean 4.28.0, Mathlib v4.28.0, `SelbergZeros.Paper.degree25_counterexample`, the Selberg
+conditions written out in `SelbergZeros.Review.expanded`, axioms `propext`, `Classical.choice`, `Quot.sound`. Files on
+Zenodo record 25378276 (v2, 18 Dec 2026, CC BY 4.0): `SelbergZerosFull.lean` 339.0 kB, `SelbergZeros-Project.zip`
+561.6 kB, `SelbergZeros-Guide.pdf` 714.2 kB, `SelbergZeros-Guide.zip` 672.7 kB. Not downloaded.
+
+Around it, found by one web search and two page reads: Gu and Iskander, Hexagon 2612.02573 (v4, 75 pages, same labels),
+"The Riemann hypothesis, the orthogonality conjectures and the degree conjecture fail in the Selberg class";
+`github.com/FireflySentinel/selberg-class-counterexamples` (a Lean file stating the results over Mathlib alone, by the
+search result); the Tau Ceti roadmap commit `c04d95e1` ("Add Selberg class roadmap and Lean signatures", 2 files, 930
+lines). No independent review found.
+
+## What it does and does not touch
+
+- It says nothing against the Riemann hypothesis for `ζ`, Dirichlet, Dedekind, Hecke or Artin `L`-functions, or for
+  `L(E, s)`. With `ζ`'s zeros on the line, the example is the second branch: `F_N`, which is not of arithmetic origin (its
+  prime coefficients vanish up to `N^25` off the chosen block).
+- What it says: an Euler product whose local roots all lie on the unit circle, a functional equation `s ↔ 1 − s`, the
+  Ramanujan bound and entire continuation do not put the zeros on the line. The line needs the arithmetic.
+
+## Against the tree (read off the Lean)
+
+- The tree has no Selberg class: no definition, no statement (the words occur once, in a docstring of
+  `Vendor/P2M/Definitions/Def_DeBruijnNewman_Dobner.lean`). Nothing in the tree asserts the line for a class given by
+  axioms, so nothing in the tree is contradicted.
+- The doors that take local data only: `RH.LeeYangHurwitz.riemannHypothesis_of_leeYang_stages` and the `ConnectLeeYang` /
+  `VitaliLeeYang` family take `a_p² ≤ 4p` (local roots on the circle) and then a convergence hypothesis (`hconv`: the
+  stages tend to `L` locally uniformly on `Re s > 1/2`) and `hLζ`. `stage_ne_zero` is the finite statement. The paper is an
+  instance where the local hypothesis holds at every prime and the conclusion fails, so for `F_N` the analogue of `hconv`
+  must fail; that agrees with `RH.ConnectLeeYang.stages_not_tendsto_xi`. The hypothesis carrying the content in those
+  doors is the convergence, not the Hasse bound.
+- `RH.GeneralSeat` (every strip zero seated for Dedekind, finite-order Hecke, Artin) is about named arithmetic
+  `L`-functions, proved from the two outside proofs; untouched.
+- For `plans_2026-12-19/mordell_weil`: the Goldfeld / Kuo–Murty / Conrad statement for `∏ N_p/p` needs `L(E, s)` itself
+  (modularity and a prime-sum bound for its traces). No argument from the shape of the Euler product can supply it.
+- Method: Fourier-invariant radial measures on `ℝ^25` with nodes `n^{1/25}/N²`. The tree's radial Fourier material is in
+  `intake/` (`plans_2026-11-02`, `openai_bridge`, `thesis_rh`; found by grep, not opened here).
+
+## Quick test (not a receipt)
+
+`scratch/LocalFactor.lean`, run with `lake env lean` on our pin, output `scratch/LocalFactor.out`: for real `t` with
+`|t| ≤ 1`, every root of `1 − tX + tX^24 − X^25` has modulus one (`SelbergTest.root_on_circle`), by the paper's own two
+steps (`normSq_identity`: `|1 − tX|² − |X − t|² = (1 − t²)(1 − |X|²)`; `reciprocal`: `X^25 P_t(1/X) = −P_t(X)`). Standard
+axioms. This is §3's first claim only.
+
+By hand, the exponents of Proposition 5.2 at `σ = 11/20`: `25 − 50σ = −5/2`, `10 − 25σ = −15/4`, `43 − 84σ = −16/5`; and
+`9 − 16s = ±1/5` at the two sides. They are as printed.
+
+## Not read, not checked
+
+- Their Lean (none of the four Zenodo files), so the claim "formalized" is theirs.
+- Lemma 2.1, Lemma 2.2, the fixed point of §3.2, Lemma 5.1, Lemma 6.1: read, not tested.
+- Gu and Iskander's 75 pages; the FireflySentinel repositories; the Tau Ceti roadmap files.
+- Whether the Selberg class as the paper states it (§1.1) is the class as the literature defines it, condition by
+  condition.
+
+## Resume here
+
+Fetch `SelbergZerosFull.lean` (339.0 kB) on Tom's yes; read `SelbergZeros.Review.expanded` and the main theorem against
+§1.1; build it on our pin (theirs is Lean 4.28.0, older than ours).
