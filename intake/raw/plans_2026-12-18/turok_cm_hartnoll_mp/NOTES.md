@@ -300,6 +300,28 @@ for `Re s > k/2 + 1`.
 Not in Lean: Hartnoll–Yang's Maaß `L`-functions (Mathlib has no Maaß forms); for them the reflection (their eq. 18) is
 cited.
 
+**The block lemma** (Tom: "Build the block lemma"). The Frobenius equation of the global shtuka asks for a Galois
+representation for every eigen-system at every rung. `GaloisBlocks` (`RH.GaloisBlocks`, 20 theorems) builds it from
+blocks.
+- `RepAt`, `hasGaloisRep_of_repAt`: a continuous `ℓ`-adic representation at a fixed `ℓ`, on any finite index type. The
+  record's `HasGaloisRep` chooses `ℓ`, so sums need a fixed one.
+- `repAt_reindex`, `repAt_kron`, `repAt_sum`, `repAt_diagCyc`, `repAt_congr`: closed under reindexing, Kronecker products
+  (traces multiply), direct sums (traces add), the record's cyclotomic `diagCyc` (traces `∑ p^{kᵢ}`), and finitely many
+  changed traces.
+- `repAt_block`, `hasGaloisRep_block`: the block lemma. `π[d] = ρ_π ⊗ diagCyc(e, …, e + d − 1)` has traces `a(p)pᵉ[d]_p`,
+  the trace of `RH.Rank24Params.blk`.
+- `repAt_blocks`, `hasGaloisRep_blocks`, `photon24_of_blocks`: sums of blocks (an Arthur parameter's Galois side); the
+  rank-24 photon `[23] ⊕ [1]` from blocks.
+- `spec`, `params`, `params_dim`, `params_two`: the 24 Chenevier–Lannes parameters as lists of blocks of eleven
+  constituents, each of dimension 24. At `p = 2` they are Nebe–Venkov's 24 eigenvalues (kernel).
+- `repAt_of_deligneDelta`, `globalHolonomy_rank24`: `GlobalHolonomy` of the rank-24 genus follows from:
+  - a representation of each constituent at one `ℓ` (for `Δ₁₁` the record's `DeligneDelta ℓ`);
+  - Chenevier–Lannes' identification of each eigen-system with its parameter off a finite set.
+
+Open, and cited, inputs to the closure: Deligne for `Δ₁₅ … Δ₂₁` at the same `ℓ`, the `Sym²` representation, Weissauer's
+4-dimensional representations, and Chenevier–Lannes at every prime. The same pattern at every rung, with Arthur's
+classification as the one uniform input, is the next step for the infinite series.
+
 Details in `HARTNOLL_READING.md`.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
