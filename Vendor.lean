@@ -3486,6 +3486,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.DirichletCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.FriedmannBilliard
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GaloisBlocks
+import Vendor.Whole.Dec18.TurokCmHartnollMp.GeneralSeat
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlobalHoles
 import Vendor.Whole.Dec18.TurokCmHartnollMp.Glue
 import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
