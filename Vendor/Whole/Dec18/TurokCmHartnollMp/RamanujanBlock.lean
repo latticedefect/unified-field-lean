@@ -357,14 +357,15 @@ theorem residual_delta : ResidualRep691 tauZ :=
 /-! ## 5. The record's `τ` and `DeligneDelta` -/
 
 /-- The record's `τ` (the coefficients of `q ∏ (1 − qᵏ)²⁴`, `RH.Rank16Holonomy.tau`) is Mathlib's `Δ` coefficient at
-every `n`. Both are the expansion of `η²⁴`; Mathlib's `Δ` is `η²⁴` (`ModularForm.discriminant`). -/
-def TauLink : Prop := ∀ n, (RH.Rank16Holonomy.tau n : ℂ) = tau n
+every `n ≥ 1`. Both are the expansion of `η²⁴`; Mathlib's `Δ` is `η²⁴` (`ModularForm.discriminant`). (At `n = 0` the
+record's list gives `1` and `Δ` gives `0`.) -/
+def TauLink : Prop := ∀ n, 0 < n → (RH.Rank16Holonomy.tau n : ℂ) = tau n
 
 /-- With the link, the record's `τ` obeys Ramanujan's congruence at every prime. -/
 theorem hram_of_link (hL : TauLink) {p : ℕ} (hp : p.Prime) :
     (691 : ℤ) ∣ 1 + (p : ℤ) ^ 11 - RH.Rank16Holonomy.tau p := by
   have h : RH.Rank16Holonomy.tau p = tauZ p := by
-    have := (hL p).trans (tau_eq_tauZ p)
+    have := (hL p hp.pos).trans (tau_eq_tauZ p)
     exact_mod_cast this
   rw [h]
   exact ramanujan_691_prime hp

@@ -267,6 +267,7 @@ AREA_OF_PREFIX = {
     'RH.RootlessCount': 5,
     'RH.HoleToLine': 5,
     'RH.RamanujanBlock': 5,
+    'RH.EtaExpansion': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,
