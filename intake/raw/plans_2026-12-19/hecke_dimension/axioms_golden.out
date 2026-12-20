@@ -1,0 +1,17 @@
+'RH.HeckeDimension.heckeWidth_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.ladderS_five_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.sqrt_five_eq_heckeWidth_add_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.sqrt_five_sq_eq_ladderS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.heckeWidth_lt_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.two_lt_sqrt_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.goldenRatio_eq_exp_regulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.sqrtFive_exchange_regulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.sqrtFiveConst_eq_regulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.sqrtFiveConst_eq_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.exp_twenty_regulator_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.sqrt_five_eq_two_sinh_regulator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeDimension.not_finite_heckeSpace_zero_golden' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.ThetaZerosLattice.thetaZerosLattice_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Thesis.ThetaZerosLattice.theta_zeros_re_half_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

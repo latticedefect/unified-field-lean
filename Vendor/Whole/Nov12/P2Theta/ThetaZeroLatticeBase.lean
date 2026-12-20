@@ -111,6 +111,29 @@ theorem jacobiTheta₂_zero_lattice (τ : ℂ) (m n : ℤ) :
     ring
   rwa [heq] at h2
 
+/-! ## Step 3: the triple-product converse -/
+
+/-- **The zeros of `θ(·;τ)` lie on the lattice.** Every zero of `jacobiTheta₂ (·) τ`, `Im τ > 0`, is
+`½ + τ/2 + m + nτ` for integers `m, n`. On the proof path: it is `G4` of the P2 theta chain, the input that puts the
+theta chain's zeros on `Re z = ½ + ℤ`; `RH.Thesis.ThetaZerosLattice.thetaZerosLattice_holds` proves it from the
+triple product. -/
+def ThetaZerosLattice : Prop :=
+  ∀ τ : ℂ, 0 < τ.im → ∀ z : ℂ, jacobiTheta₂ z τ = 0 →
+    ∃ m n : ℤ, z = 1 / 2 + τ / 2 + m + n * τ
+
+/-! ## Step 4: for purely imaginary `τ`, zeros have real part in `½ + ℤ` -/
+
+/-- **The Lee-Yang property in the fugacity variable, for purely imaginary `τ`** (conditional on
+the triple-product converse `ThetaZerosLattice`): every zero `z` of `θ(·;τ)` has
+`z.re ∈ ½ + ℤ`. From `ThetaZerosLattice`, `z = ½+τ/2+m+nτ`; with `τ.re = 0`, both `(τ/2).re` and
+`(nτ).re` vanish, leaving `z.re = ½+m`. -/
+theorem theta_zeros_re_half (h : ThetaZerosLattice) {τ : ℂ} (hτ : 0 < τ.im) (hre : τ.re = 0)
+    {z : ℂ} (hz : jacobiTheta₂ z τ = 0) : ∃ m : ℤ, z.re = 1 / 2 + m := by
+  obtain ⟨m, n, hzeq⟩ := h τ hτ z hz
+  refine ⟨m, ?_⟩
+  rw [hzeq]
+  simp [Complex.add_re, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, hre]
+
 end
 
 end RH.Thesis.ThetaLeeYang

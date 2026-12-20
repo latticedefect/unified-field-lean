@@ -5,7 +5,7 @@
 -- `RH.ConnectRuelle.rh_of_xiIsLeeYangLimit`, `RH.Ruelle.NSpinFull.ruelle_core`, `RH.Ruelle.Proof.zeros_on_unit_circle`,
 -- `RH.Ruelle.Brandt167.isingZ_diag_self_inversive`, `RH.Thesis.TheSwing.stability_iff_rh`, `RH.Connections.thesisRH_iff_rh`.
 import ThetaKernelTransform
-import ThetaZerosLattice
+import Vendor.Whole.Nov12.P2Theta.ThetaZerosLattice
 import Theorems.Thm_RH_ConnectLeeYang_rh_of_deBruijn_sequence
 import Theorems.Thm_RH_ConnectRuelle_rh_of_xiIsLeeYangLimit
 import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh

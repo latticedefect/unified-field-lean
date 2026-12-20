@@ -183,6 +183,32 @@ With `w = τ/√5`, `Q = e^{2πiw}`, `ζ = e^{2πi/5}`, `A_g = Σ_{m≥1} (log(1
 fixed, rebuilt, axioms printed, the 102 declarations of the three modules compared with the tree's indexes: none in
 common). The other primes and prime squares (`7, 9, 11, 13, …`) pass the same numerical test and are not proved.
 
+### Width `√5` on the golden objects of the record (`GoldenJoin.lean`; Tom: "it should lock into the oterh stuff")
+
+`Vendor/Whole/Dec19/HeckeDimension/GoldenJoin.lean`, 13 theorems, standard axioms (`axioms_golden.out`). The numbers of
+the width-`√5` form, read on objects already in the tree:
+
+- the ladder (`RH.EisensteinPoint.heckeWidth`, `RH.HornWick.Cusp.ladderS`): `heckeWidth_five` (`2cos(π/5) = φ`),
+  `ladderS_five_eq` (`φ²`), `sqrt_five_eq_heckeWidth_add_inv` (`√5 = φ + φ⁻¹`), `sqrt_five_sq_eq_ladderS`
+  (`5 = ladderS 5 + (ladderS 5)⁻¹ + 2`), `heckeWidth_lt_two` (every rung `q ≥ 1` below `2`; the definition gives `2`
+  at `q = 0`, the cusp), `two_lt_sqrt_five`;
+- the golden field `K = ℚ(√5)` (`RH.GoldenResidue.regulator_K`, `residue`): `goldenRatio_eq_exp_regulator`
+  (`φ = exp Reg K`), `sqrtFive_exchange_regulator` (the exchange is multiplication by `exp Reg K`),
+  `sqrtFiveConst_eq_regulator` (`20 Reg K − 6 log 5`), `sqrtFiveConst_eq_residue` (`10√5 · Res ζ_K − 6 log 5`),
+  `exp_twenty_regulator_ne` (`exp(20 Reg K) ≠ 5⁶`, why the form is not constant);
+- `RH.KnotsPrimes.golden_selberg_sq`: `sqrt_five_eq_two_sinh_regulator` (`√5 = 2 sinh(2 Reg K)`);
+- `not_finite_heckeSpace_zero_golden`: `M(heckeWidth 5 + (heckeWidth 5)⁻¹, 0, 1)` and `M(2 sinh(2 Reg K), 0, 1)` are
+  not finite-dimensional.
+
+The theta chain: the width-`√5` exchange and `G4` of the P2 theta chain (`ThetaZerosLattice`) come from the same
+theorem, `jacobiTheta₂_eq_const_mul_thetaProd`. `G4` was stated on an intake file; its Prop and
+`theta_zeros_re_half` moved into `Vendor/Whole/Nov12/P2Theta/ThetaZeroLatticeBase.lean`, so
+`thetaZerosLattice_holds` and `theta_zeros_re_half_unconditional` are theorems of the built tree
+(`p2_theta/NOTES.md`).
+
+Not joined: Hecke's space at the rung width `φ` itself (`FiniteOnLadder` at `q = 5`); a door that uses
+`not_finite_heckeSpace_zero_golden` to conclude something on the golden field's side.
+
 ## What each part needs, and what the pin has
 
 - **Level one** (`q = 3`, `λ = 1`): done for even natural `k` and sign `(−1)^{k/2}` (above). Left at this rung: odd and

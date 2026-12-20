@@ -195,7 +195,10 @@ through `rh_of_deBruijn_sequence` would need their differentiability in `z`, a p
 `Vendor.Whole.Nov12.P2Theta.ThetaZerosLattice`), for `RH.HeckeDimension.thetaProd_ratio_S` and the width `√5`
 (`intake/raw/plans_2026-12-19/hecke_dimension/NOTES.md`). `jacobiTheta₂_zero_lattice` and the six declarations before it
 moved out of `ThetaLeeYang.lean` to `Vendor/Whole/Nov12/P2Theta/ThetaZeroLatticeBase.lean`, same names; `ThetaLeeYang.lean`
-imports that module. The last two theorems of `ThetaZerosLattice.lean` (`thetaZerosLattice_holds`,
-`theta_zeros_re_half_unconditional`) are stated on `ThetaLeeYang`, which needs the SpherePacking corpus; they are in
-`ThetaZerosLatticeTarget.lean` here, not built. In the moved file the step `θ(0; τ) ≠ 0` is now
+imports that module. The Prop `ThetaZerosLattice` and `theta_zeros_re_half`
+(Mathlib only) moved out of `ThetaLeeYang.lean` to `ThetaZeroLatticeBase` too (2026-12-20, Tom: "it should lock into
+the oterh stuff"), so the last two theorems of `ThetaZerosLattice.lean`, `thetaZerosLattice_holds` (G4) and
+`theta_zeros_re_half_unconditional`, are back in the built tree module, on the standard axioms
+(`plans_2026-12-19/hecke_dimension/axioms_golden.out`). `P2Door.lean` imports the tree module. G4 is a theorem of the
+built tree; G1 and the doors are still in intake (`P2Door.lean` needs `ThetaKernelTransform`). In the moved file the step `θ(0; τ) ≠ 0` is now
 `integral_jacobiTheta₂_eq_one`, and one comment was reworded for the scan.

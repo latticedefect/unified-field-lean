@@ -192,32 +192,6 @@ theorem theta_half_periods (τ : ℍ) :
    (jacobiTheta₂_ne_zero_at_half_periods τ).2.1,
    jacobiTheta₂_half_add_half_tau (τ : ℂ)⟩
 
-/-! ## Step 3: the triple-product converse — named, not proved -/
-
-/-- **The Jacobi triple product's zero-lattice content, as a named `Prop`.** Every zero of
-`jacobiTheta₂ (·) τ` (for `τ` in the upper half-plane) lies on the lattice
-`½ + τ/2 + m + nτ`. This is the genuine content of Jacobi's triple product
-`θ(z;τ) = ∏ (1-q²ᵏ)(1+q^{2k-1}z)(1+q^{2k-1}z⁻¹)` (`q = e^{πiτ}`) — the product side manifestly
-vanishes exactly on this lattice, and nowhere else. Confirmed absent from Mathlib and this
-project's three corpora (search above); NOT proved in this file. Carried as a hypothesis for
-`theta_zeros_re_half` below. -/
-def ThetaZerosLattice : Prop :=
-  ∀ τ : ℂ, 0 < τ.im → ∀ z : ℂ, jacobiTheta₂ z τ = 0 →
-    ∃ m n : ℤ, z = 1 / 2 + τ / 2 + m + n * τ
-
-/-! ## Step 4: for purely imaginary `τ`, zeros have real part in `½ + ℤ` -/
-
-/-- **The Lee-Yang property in the fugacity variable, for purely imaginary `τ`** (conditional on
-the triple-product converse `ThetaZerosLattice`): every zero `z` of `θ(·;τ)` has
-`z.re ∈ ½ + ℤ`. From `ThetaZerosLattice`, `z = ½+τ/2+m+nτ`; with `τ.re = 0`, both `(τ/2).re` and
-`(nτ).re` vanish, leaving `z.re = ½+m`. -/
-theorem theta_zeros_re_half (h : ThetaZerosLattice) {τ : ℂ} (hτ : 0 < τ.im) (hre : τ.re = 0)
-    {z : ℂ} (hz : jacobiTheta₂ z τ = 0) : ∃ m : ℤ, z.re = 1 / 2 + m := by
-  obtain ⟨m, n, hzeq⟩ := h τ hτ z hz
-  refine ⟨m, ?_⟩
-  rw [hzeq]
-  simp [Complex.add_re, Complex.mul_re, Complex.intCast_re, Complex.intCast_im, hre]
-
 end
 
 end RH.Thesis.ThetaLeeYang
