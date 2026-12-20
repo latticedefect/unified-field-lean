@@ -3573,6 +3573,7 @@ import Vendor.Whole.Dec19.MordellWeil.Stoll.WeakMordellWeil
 import Vendor.Whole.Dec19.MordellWeil.Superelliptic
 import Vendor.Whole.Dec19.MordellWeil.WeierstrassCurveHeightOneSpectrum
 import Vendor.Whole.Dec19.SelbergCounterexample.SelbergZerosFull
+import Vendor.Whole.Dec20.BsdRank.RankEquality
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition

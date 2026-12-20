@@ -1489,3 +1489,4 @@ Vendor.Whole.Nov12.P2Theta.ThetaZeroLatticeBase	Vendor/Whole/Nov12/P2Theta/Theta
 Vendor.Whole.Nov12.P2Theta.ThetaZerosLattice	Vendor/Whole/Nov12/P2Theta/ThetaZerosLattice.lean		.			
 Vendor.Whole.Dec19.HeckeDimension.WidthSqrtFive	Vendor/Whole/Dec19/HeckeDimension/WidthSqrtFive.lean		.			
 Vendor.Whole.Dec19.SelbergCounterexample.SelbergZerosFull	Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean		.			
+Vendor.Whole.Dec20.BsdRank.RankEquality	Vendor/Whole/Dec20/BsdRank/RankEquality.lean		.			

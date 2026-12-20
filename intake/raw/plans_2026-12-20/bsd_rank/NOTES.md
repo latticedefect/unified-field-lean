@@ -1,0 +1,111 @@
+# The rank conjecture of Birch and Swinnerton-Dyer: OpenAI's release of 19 December 2026
+
+Tom pasted `https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture` and said "sovled".
+
+Where the Lean went: `Vendor/Whole/Dec20/BsdRank/RankEquality.lean`, module `Vendor.Whole.Dec20.BsdRank.RankEquality`,
+namespace `RH.BsdRank`. Axioms: `Axioms.lean`, output `axioms.out`.
+
+## What the source is
+
+- The alphaXiv page is a viewer over OpenAI's own files. Paper: `openai/math` at commit
+  `82134501e62799757b9ca899d24403885c3dd1bf`, folder
+  `preprints/The-rank-conjecture-of-Birch-and-Swinnerton-Dyer-for-elliptic-curves-over-Q-December-19-2026/`
+  (`paper.pdf`, 4,730,510 bytes; LaTeX `build/main.tex`, 3,615,930 bytes, 62,020 lines, sha256
+  `33437e01115c5b6f81786e65a67433ca1b64ab059ff4c67d4d86c719ce9594be`). The LaTeX was fetched, read in part (below) and
+  removed again; it is not in this repository. Author: "OpenAI", no person named.
+- Kept in `upstream/`, byte-identical: `BSD.lean` (the statement OpenAI's proof is checked against, Apache 2.0, from
+  Formal Conjectures, "modified"), `BSD.json` (the comparator configuration), `386.md` (OpenAI's guide to what the Lean
+  covers).
+
+## What is claimed
+
+Paper, Theorem 1.1: for every elliptic curve `E/ℚ`, `rank E(ℚ) = ord_{s=1} L(E,s)`. Proved as two separate
+inequalities:
+
+- Theorem 1.2 ("vanishing from points"): `m` independent points force `c_j = 0` for `j < m`, so `rank ≤ ord`.
+- Theorem 1.3 ("points from vanishing"): `c_j = 0` for `j < m` gives `m` independent points, so `ord ≤ rank`.
+
+Not claimed: the leading coefficient. The paper says "We do not determine `c_r` in general"; the formula is in their
+October paper for Selmer corank at most one only.
+
+The paper says neither inequality uses finiteness of Sha. Its inputs are four other OpenAI papers, none read here:
+[I] the Riemann hypothesis for `L(E,s)` and symmetric powers (19 Dec), [II] finiteness of Sha for abelian varieties
+over number fields (19 Dec), [ERH] the Dedekind zeta theorem (11 Dec; its Lean is in this tree,
+`Ports/OpenaiErh`), [ATG] arithmetic tensor geometry.
+
+Lean (`386.md`): the comparator statement is `WeierstrassCurve.Affine.Rat.weakBSD : NumberField.WeakBSD E` for
+`E : Affine ℚ` with `[E.IsElliptic]`, permitted axioms `propext`, `Classical.choice`, `Quot.sound`, solution module
+`OAI.NumberTheory.BSD.WeakBSD`, Lean `v4.34.1`. The guide also lists as proved in Lean: Sha finite for every abelian
+variety over a number field, `p`-Selmer corank = rank for every `p`, every zero of the completed `L(E,s)` on the
+line, and the full formula over global function fields. The solution file `WeakBSD.lean` (read, 110 lines) takes the
+rank equality from `OAI.NumberTheory.BSD.RADCOM.main` and modularity from `RankCircuits.LT.modularity`, so their
+library contains a Lean proof of modularity too.
+
+**Not checked here.** Nothing of OpenAI's proof was compiled. Size of what stands behind the one theorem, from the
+repository's file listing: `OAI/NumberTheory/BSD` 11,816 files (81.9 MB), `Transcendence` (holds the modularity
+files) 12,033 files (100.5 MB), `RankCircuits` 4,691, `EllipticRank` 2,124, `ShaFiniteness` 1,155; all of
+`OAI/NumberTheory` is 65,141 Lean files, 395 MB. The Beal port into this tree was 667 files. The import closure of
+`weakBSD` was not walked, so the exact count is unknown.
+
+## How the proof runs (from the introduction and sketch, lines 191–1090, and chapter 16)
+
+1. `L'/L(E, 1+z) = ord/z + O(1)`, and for `re z > 1/2` it is the prime-power sum with terms
+   `−A(p^j) log p / p^j · e^{−zj log p}`, `A(p^j) = p^j + 1 − #E(𝔽_{p^j})`. The explicit formula reads the residue off
+   weighted sums of these.
+2. Function-field picture: on `E × E` over `𝔽_p` the graphs `Γ_i` of Frobenius powers, with fibres removed, have
+   normalised intersection `−p^{−j/2} A(p^j)` depending only on the difference `j`. Over `ℤ` the analogue of an
+   intersection is a congruence between two restrictions of sections at "frequencies" `s` and `p^j s`.
+3. `rank ≤ ord`: an orthonormal basis for the canonical height pairing on `E(ℚ) ⊗ ℝ`; translating vanishing
+   conditions by these points and estimating the same change in height two ways (rows: `2·rank`; columns:
+   `rank + 𝒬`) gives `𝒬 ≥ rank − o(1)` for a normalised prime sum `𝒬`. The "velocities" at frequencies `p^i s`
+   satisfy `U_{i+2} − 2cos θ_p · U_{i+1} + U_i = 0` with `a_p = 2√p cos θ_p`, the mean product at distance `j` is
+   `2cos(jθ_p) = p^{−j/2} A(p^j)`, and the layout average of `𝒬` tends to `ord`.
+4. `ord ≤ rank`: each frequency carries a unit quaternion "phase"; a step `s → ps` rotates it by a unit quaternion
+   of real part `a_p / (2√p)`. The order of the zero is the coefficient of `|q|²` in a loss of dimension of joint
+   kernels; Gram matrices of rank `4·ord` with commuting quaternion actions (`ℍ ⊗ ℍᵒᵖ ≅ M₄(ℝ)`) give `ord`
+   orthonormal directions; a return at one prime and a comparison at a second (`u(Z) = u(Z)^ℓ`) pin a single point;
+   rationality by counting ideals of norm `ℓ`; independence by a joint degree estimate.
+5. Chapter 16: `−Σ_{p^j<e^T} A(p^j) log p / p^j · (T − j log p) = (rank/2) T² + (log(2π/√N) + γ) T + O(1)`;
+   ranks of sign components over Galois `K/ℚ` and of `E(K)` for multiquadratic `K`; with [II], Selmer corank = rank
+   for every `ℓ`; Tunnell's criterion for congruent numbers in both directions; a terminating algorithm for a basis
+   of `E(ℚ)` modulo torsion.
+
+Not read: chapters 2 to 15 (about 60,000 lines), the four input papers, any Lean beyond `WeakBSD.lean`,
+`BSD.lean`, `BSD.json`, `386.md`.
+
+## What was tested in Lean
+
+- OpenAI's statement file `upstream/BSD.lean` compiles unchanged on this pin (Lean `v4.33.1`, Mathlib `0df444a3`):
+  Mathlib here already has `WeierstrassCurve.LSeries` (`Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.lean`).
+  So the statement needs no port; only the proof does.
+- `RH.BsdRank` restates its two definitions (`HasMeromorphicContinuation`, `WeakBSD`) and joins them to the tree's
+  arithmetic side, `RH.MordellWeil.rank` and `canon` (`plans_2026-12-19/mordell_weil/`). `WeakBSD` is a hypothesis
+  in every theorem that needs it. Six theorems, all on `[propext, Classical.choice, Quot.sound]`:
+  - `order_unique`: two meromorphic continuations of one `L`-series have the same order at `1` (no hypothesis). The
+    statement asks for some `L`; this says the order of every `L` is then fixed.
+  - `order_eq_rank`: under `WeakBSD`, the order of any continuation is `rank A B`.
+  - `card_le_order_of_linearIndependent`: under `WeakBSD`, `m` independent points give order at least `m`. Uses
+    Stoll's Mordell–Weil theorem in the tree (`fg_shortWeierstrass`), since `Module.finrank` is `0` on a module that
+    is not finitely generated.
+  - `rank_eq_zero_iff_forall_canon_eq_zero` (no hypothesis): rank zero iff the canonical height is zero everywhere.
+  - `order_eq_zero_iff_forall_canon_eq_zero`, `order_pos_iff_exists_canon_pos`: under `WeakBSD`, `L(E,1) ≠ 0` iff
+    the height is identically zero; `L(E,1) = 0` iff some rational point has positive canonical height.
+
+## Where it meets the record
+
+- The earlier note (`plans_2026-12-19/mordell_weil/NOTES.md`) named the gap as two inequalities, `s_p ≤ ord` and
+  `ord ≤ rank`. The paper's split is different: `rank ≤ ord` and `ord ≤ rank` directly, with no Selmer group and no
+  Euler system in either; Selmer coranks come afterwards from [II].
+- The paper's recurrence `U_{i+2} − 2cos θ_p U_{i+1} + U_i = 0` and its unit quaternion of real part `a_p/(2√p)`
+  are the record's Hecke polynomial with `a_p² ≤ 4p` (`RH.LeeYangHurwitz.stage`, `heckePoly`), the Hecke angles of
+  `RH.PhaseIndependence` (`heckeAngles_linearIndependent`), and the spin circle. No Lean joins them yet.
+- Corollary 16.1 is the weighted form of the quick test in `mordell_weil/scratch/stage_centre.sage` (slopes of
+  `log ∏ N_p/p` against `log log x` by rank). Not rerun in the weighted form.
+- The canonical height pairing the proof starts from is `RH.MordellWeil.pair`; its positive definiteness modulo
+  torsion (used in step 3) is still on that folder's to-do list.
+
+## Open
+
+- `WeakBSD` itself, in this tree. OpenAI reports it proved in Lean; it is a hypothesis here until their proof
+  compiles here. That is a port of tens of thousands of files and was not started.
+- The same join for a general Weierstrass equation over `ℚ` (here only `y² = x³ + Ax + B`, where `canon` lives).

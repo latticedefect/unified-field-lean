@@ -1,0 +1,6 @@
+'RH.BsdRank.order_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BsdRank.order_eq_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BsdRank.card_le_order_of_linearIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BsdRank.rank_eq_zero_iff_forall_canon_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BsdRank.order_eq_zero_iff_forall_canon_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BsdRank.order_pos_iff_exists_canon_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
