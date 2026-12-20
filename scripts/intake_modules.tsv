@@ -1443,6 +1443,7 @@ Vendor.Whole.Dec18.TurokCmHartnollMp.WeilOne	Vendor/Whole/Dec18/TurokCmHartnollM
 Vendor.Whole.Dec18.TurokCmHartnollMp.TraceCoeff	Vendor/Whole/Dec18/TurokCmHartnollMp/TraceCoeff.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.DworkCoeff	Vendor/Whole/Dec18/TurokCmHartnollMp/DworkCoeff.lean		.			
 Vendor.Whole.Dec18.TurokCmHartnollMp.E8ThetaModular	Vendor/Whole/Dec18/TurokCmHartnollMp/E8ThetaModular.lean		.			
+Vendor.Whole.Dec18.TurokCmHartnollMp.E8HarmonicTheta	Vendor/Whole/Dec18/TurokCmHartnollMp/E8HarmonicTheta.lean		.			
 Vendor.Whole.Dec19.MordellWeil.MathlibFormula	Vendor/Whole/Dec19/MordellWeil/MathlibFormula.lean		.			
 Vendor.Whole.Dec19.MordellWeil.MathlibPoint	Vendor/Whole/Dec19/MordellWeil/MathlibPoint.lean		.			
 Vendor.Whole.Dec19.MordellWeil.MathlibAddSubMap	Vendor/Whole/Dec19/MordellWeil/MathlibAddSubMap.lean		.			

@@ -642,6 +642,29 @@ The product with a variable `z ∈ ℂ⁸` is the Jacobi form of `E8`. Along an 
 `S` law has no `e^{πi Σzᵢ²/τ}` factor, so every Taylor coefficient is modular: this is the route to `Δ` as a harmonic
 theta series of `E8` (Chenevier–Lannes §V.4).
 
+**`Δ` as a harmonic theta series of `E8`, on DLadder's lattice** (Tom: "build the harmonic theta on DLadder").
+`E8HarmonicTheta.lean` (`RH.E8Harmonic`, 42 theorems, standard axioms). Quick test first
+(`scratch/isotropic_theta_e8.py`): `∑_{|v|² = 2n} (v₀ + iv₁)⁸ = 120 τ(n)` for `n ≤ 5` (shells 240, 2160, 6720, 17520,
+30240), and `scratch/delta_harmonic_e8.py`: the `W(E8)`-invariant `P8 = Σ_roots (r·x)⁸ − 30|x|⁸` gives `34560 Δ`.
+- `jacobiE8`, `hasSum_e8TermZ`, `jacobiE8_S`: the Jacobi form `J(τ, z) = ∑_{v ∈ E8} e^{πiτ|v|² + 2πi v·z}`,
+  `z ∈ ℂ⁸`, is `½[∏θ(zᵢ) + ∏θ(zᵢ + ½) + e^{2πiτ + πiΣzᵢ}(∏θ(zᵢ + τ/2) + ∏θ(zᵢ + τ/2 + ½))]`, and
+  `J(−1/τ, z/τ) = τ⁴ e^{πiΣzᵢ²/τ} J(τ, z)` from Mathlib's functional equation, the four products permuted.
+- `hasSum_jacobiE8_iso`: along the isotropic `u = (1, i, 0, …, 0)` (`Σuᵢ² = 0`, so the factor is 1),
+  `J(τ, wu) = ∑ₖ (πi)ᵏ/k! · harmSum k τ · wᵏ`, `harmSum k τ = ∑_{x ∈ E8} (x·u)ᵏ e^{πiτ|x|²/4}` (doubled coordinates).
+- `coeff_eq_of_hasSum`, `harmSum_S`, `harmSum_add_one`: comparing coefficients, `harmSum k (−1/τ) = τ^{k+4} harmSum k τ`,
+  and period 1 since `E8` is even. No Fourier transform of polynomial times Gaussian was needed: the isotropic
+  direction removes the `e^{πiΣzᵢ²/τ}` factor that mixes the Taylor coefficients.
+- `thetaUMF`, `thetaU_eq_discriminant`, `harmCoeff_eq`: `Θ_u = ∑_{v ∈ E8} (v₀ + iv₁)⁸ q^{|v|²/2}` is a modular form
+  of weight 12 with constant term 0, so `cΔ` (Mathlib's `CuspForm.exists_smul_discriminant_of_weight_eq_twelve`),
+  and `c = ∑_{roots} (v₀ + iv₁)⁸ = 120` (`harmCoeff_one`; `sum_roots_gauss`, `30720 = 2⁸·120` in `ℤ[i]`, kernel).
+- On DLadder's lattice through `RH.E8Absorption.Φ` (Gram to doubled coordinates, `|Φv|² = 4vᵀE₈v`):
+  `ThetaE8c_eq_thE8` (DLadder's `ThetaE8c` is Jacobi's `½(θ₂⁸ + θ₃⁸ + θ₄⁸)` as functions on `ℍ`),
+  `thetaUDL_eq_discriminant`: `∑_{v ∈ ℤ⁸} (((Φv)₀ + i(Φv)₁)/2)⁸ e^{πiτ vᵀE₈v} = 120 Δ(τ)`, and
+  `harmCoeffDL_eq`: `∑_{vᵀE₈v = 2n} (((Φv)₀ + i(Φv)₁)/2)⁸ = 120 τ(n)`.
+This is the input of Chenevier–Lannes §V.4 (Théorème C, `k = 12`). Left for `CountCL` at every `p`: the Eichler
+commutation relations between the Hecke operator `T_p` on the genus and the harmonic theta series, triality from the
+octavians (`Vendor/Nov01/Octavians.lean`, `HawkingPage.triality`), and the genus-4 nonvanishing.
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional
