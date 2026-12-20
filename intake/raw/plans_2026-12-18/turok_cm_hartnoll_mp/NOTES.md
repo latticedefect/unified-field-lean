@@ -715,7 +715,25 @@ standard axioms.
 `Modularity/Euler.lean` (in `Ports`): `τ = euler (τ(p)) (p¹¹)`, so `τ` is multiplicative. With Mathlib's Euler product
 and Hecke's bound, `L(Δ, w) = ∏_p (1 − τ(p)p^{−w} + p^{11−2w})⁻¹` and `L(Δ, w) ≠ 0` for `Re w > 7`. That proves
 `RH.LeechLock.DeltaEulerNonvanishing`, the input the Leech lock carried since 2026-11-17. Inventory and details in
-`EULER_IN_TREE.md`. Memory: the module builds at 6.5 GB. A first
+`EULER_IN_TREE.md`.
+
+**Tom's direction, next session (2026-12-20): Ramanujan at the octavian rung.** Tom confirmed: "dimensions will change",
+and "compression is the dimensional reduction".
+- Up the number-system ladder the over-extremal bound changes. At `ℤ[i]` (rank 2) the count is exact. At the Hurwitz
+  quaternions (rank 4, weight 2) it is Hasse–Weil, in the tree (`FreyStitch.hasse_bound`, the Brandt route). At the
+  octavians (rank 8) the genus is one class.
+- On a genus with several classes, the Kneser operator is a finite quotient of the Bruhat–Tits tree, and a quotient
+  can carry eigenvalues outside `[−2√p, 2√p]`. At rank 8 the quotient is a single point, so there is nowhere for such
+  an eigenvalue to sit.
+- `Δ` reaches rank 8 only through the harmonic weight (`RH.E8Harmonic`, `k = n/2 + d`, `d = 8`). So the question moves
+  from graph combinatorics (rank 16, two classes) to the action of `T_p` on `W(E8)`-invariant degree-8 harmonics. Its
+  eigenvalue there is `RH.HeckeTau.jitter_eq_sym2`: `p⁵ + p⁴ + p² + p + τ(p)²/p⁸`.
+- Ramanujan at `p` is the bound on that single eigenvalue, `τ(p)²/p⁸ ≤ 4p³`.
+- Pieces to find or build first (search the tree before building):
+  - `W(E8)` acting on the shells (`Turyn.sRefl` gives the simple reflections, as isometries and involutions;
+    `E8Fold` has the roots closed under them);
+  - the 1-dimensionality of the degree-8 harmonic `W(E8)`-invariants. `W(D8)` alone leaves 3 dimensions.
+  These also close `E8Anisotropy`'s `D(n) = −(3/2) τ(n)` for every `n`. Memory: the module builds at 6.5 GB. A first
 version ran the machine out of memory (2026-12-19). Unifying `Finset.sum_add_distrib` directly against `oldRoots`, which
 is built on the concrete shell `shell 1` (a filter of `[−8, 8]⁸`), made Lean unfold it. Proving the split for arbitrary
 root sets and then applying it (`split_gen`) builds in 10 s.
