@@ -682,8 +682,23 @@ The counting behind it, for odd `p` and any homogeneous degree-8 weight `P` with
 So the moves of `E8` through the hole see `τ(p²)`. Ramanujan at `p` (`τ(p)² ≤ 4p¹¹`) is the statement that the hole part
 `τ(p)²/p⁸` of the jitterbug eigenvalue stays at most `4p³`: square-root size against about `p⁶` moves. Equivalently, the
 degree-8 harmonic sums over the `E8` shell `|z|² = 2p²` cancel to square-root order: optimal equidistribution of the
-`E8` torus's energy shells on `S⁷`. Not yet a receipt or Lean. Lean target: the identity at every odd `p` (the quadric
-count, the new-root bijection, and `harmCoeff_eq` for the isotropic weight `(v₀ + iv₁)⁸`, which needs no `W`-invariance).
+`E8` torus's energy shells on `S⁷`. In Lean for the isotropic weight `(w·u)⁸`, `u = (1, i, 0, …, 0)`, at every odd
+`p` (Tom: "Build it"): `E8Jitterbug.lean` (`RH.E8Jitterbug`, 55 theorems, standard axioms).
+- `mem_L'_root_iff`: the roots of any Kneser neighbour (`RH.AbsoluteShtuka.KneserData`) are the old roots and the new
+  roots `w ∉ L` with `pw ∈ pL + ℤv`.
+- `card_iso_orth`: over `𝔽_p`, `#{x : Σxᵢ² = 0, x·r = 0} = p⁶` for anisotropic `r`. The proof goes through
+  `RH.HurwitzShtuka.hypEquiv` on each block of four to `H² ⊕ H²`, reflections (Witt), and `RH.ShtukaFamily.W`
+  (`Σ_a W₃(c a²) = p⁶`).
+- `neighbour_roots`: for every Kneser step of `E8` at odd `p`, the roots of the neighbour are `oldRoots` and
+  `newRoots / p` of `v₀ mod p`.
+- `jitter_eq`: `jitter p = 30720 (p − 1)(1 + p + ⋯ + p⁵ + (τ(p²) − p⁸)/p⁸)`, with `30720 = 2⁸ · 120` and `τ` from
+  `harmCoeff_eq`.
+Not proved here: that every nonzero isotropic line carries a Kneser datum (a lift `v` with `B(v, v) ∈ 2p²ℤ` and some `y`
+with `B(y, v) = 1`); `jitter` sums over all lines with the roots that `neighbour_roots` gives for any such datum. Hecke's
+`τ(p²) = τ(p)² − p¹¹` (for the `τ(p)²` form) is not in the tree either. Memory: the module builds at 6.5 GB. A first
+version ran the machine out of memory (2026-12-19). Unifying `Finset.sum_add_distrib` directly against `oldRoots`, which
+is built on the concrete shell `shell 1` (a filter of `[−8, 8]⁸`), made Lean unfold it. Proving the split for arbitrary
+root sets and then applying it (`split_gen`) builds in 10 s.
 
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;

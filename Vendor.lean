@@ -3486,6 +3486,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
 import Vendor.Whole.Dec18.TurokCmHartnollMp.DirichletCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.DworkCoeff
 import Vendor.Whole.Dec18.TurokCmHartnollMp.E8HarmonicTheta
+import Vendor.Whole.Dec18.TurokCmHartnollMp.E8Jitterbug
 import Vendor.Whole.Dec18.TurokCmHartnollMp.E8ThetaModular
 import Vendor.Whole.Dec18.TurokCmHartnollMp.EtaExpansion
 import Vendor.Whole.Dec18.TurokCmHartnollMp.FriedmannBilliard
