@@ -2,8 +2,9 @@
 
 Tom pasted `https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture` and said "sovled".
 
-Where the Lean went: `Vendor/Whole/Dec20/BsdRank/RankEquality.lean`, module `Vendor.Whole.Dec20.BsdRank.RankEquality`,
-namespace `RH.BsdRank`. Axioms: `Axioms.lean`, output `axioms.out`.
+Where the Lean went: `Vendor/Whole/Dec20/BsdRank/{RankEquality, FrobeniusGraphs}.lean`, modules
+`Vendor.Whole.Dec20.BsdRank.{RankEquality, FrobeniusGraphs}`, namespace `RH.BsdRank`. Axioms: `Axioms.lean`,
+`AxiomsGraphs.lean`, outputs `axioms.out`, `axioms_graphs.out`.
 
 ## What the source is
 
@@ -103,6 +104,35 @@ Not read: chapters 2 to 15 (about 60,000 lines), the four input papers, any Lean
   `log ∏ N_p/p` against `log log x` by rank). Not rerun in the weighted form.
 - The canonical height pairing the proof starts from is `RH.MordellWeil.pair`; its positive definiteness modulo
   torsion (used in step 3) is still on that folder's to-do list.
+
+## The shtuka side of the proof (`FrobeniusGraphs.lean`; Tom: "are we going to learn something from it stuha")
+
+The paper's local model is the function-field shtuka picture: graphs of Frobenius powers on `C × C`, intersected
+after removing fibres, normalized by `√(pⁱ p^{i+j})`. Over `ℤ` it replaces each intersection by a common quotient of
+two restrictions mod `pᵏ`. Three pieces of it are now Lean on the record's objects
+(`Vendor/Whole/Dec20/BsdRank/FrobeniusGraphs.lean`, standard axioms, `axioms_graphs.out`):
+
+1. **The graph numbers are the exponent ladder on the light cone.** `graphNum t j` (`2, t, …`, with the paper's
+   velocity recurrence `T_{j+2} = t T_{j+1} − T_j`) equals `RH.ExponentLadder.pw a b j / rʲ` whenever `r² = ab`
+   (`graphNum_eq_pw`); at `αβ = p`, `r = √p` these are the paper's `p^{−j/2} A(pʲ)` (`graphNum_frobenius`); at
+   `t = 2cos θ` they are `2cos(jθ)` (`graphNum_two_cos`). The normalization the paper builds into its thicknesses
+   (`∝ 1/√s`, weight `√s √s'/s' = p^{−j/2}`) is the record's light cone `|a| = √p`.
+2. **Weil positivity on the graphs is the Ramanujan bound.** `GraphPositive t` (the form `Σ c_i c_k T_{|i−k|}` is
+   non-negative for any number of graphs) holds exactly when `t² ≤ 4` (`graphPositive_iff`; two graphs already
+   force it, and at `t = 2cos θ` the form is `2((Σ cᵢ cos iθ)² + (Σ cᵢ sin iθ)²)`). So `a² ≤ 4p ↔ GraphPositive (a/√p)`
+   (`ramanujan_iff_graphPositive`), and the hypothesis `ha` of the record's Lee–Yang door
+   `riemannHypothesis_of_leeYang_stages` is graph positivity at every prime (`leeYang_ha_iff`).
+3. **The common quotient is a leg modification at `p`.** The joint image of `(u, v) ↦ (u, u + pᵏ v)` in `ℤ²`
+   (`commonQuotient`, `mem_commonQuotient_iff`) has index `pᵏ` (`index_commonQuotient`); as an
+   `RH.AbsoluteShtuka.LegModification` with the one leg `p` it steps down by `pᵏ` and up by `1`, change of degree
+   `−k log p` (`commonQuotientMod_degChange`): the paper's logarithmic index `k log p`.
+
+What this says about the proof: its saving at a pair of frequencies `s, pʲ s` is a leg modification at `p` (3),
+weighted by the exponent ladder on the light cone (1); the rank inequality is a lower bound `𝒬 ≥ rank` on the sum
+of these over all legs, and the positivity that makes each local term behave is (2). The part of the record this does
+not yet reach: a sum over legs as one `AbsShtuka` modification (`RH.AbsoluteShtuka.AbsShtukaInf`, balanced with `∞` as
+a leg at `1/q`), and the paper's quaternion phase (`a_p/(2√p)` as the real part of a unit quaternion, the `SU(2)`
+Frobenius) against the record's Hecke angles.
 
 ## Open
 
