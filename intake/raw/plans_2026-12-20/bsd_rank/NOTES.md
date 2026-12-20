@@ -238,8 +238,8 @@ the paper's argument varies and this moduli does not see.
   instances (`Window/Heat/Pair.lean`, `Window/Lap/Law.lean`) now prove measurability; any statement of theirs about
   `μ.map f` for a non-measurable `f` would mean something else here.
 - **Diff.** `port_diff.txt` is the full diff of `Ports/OpenaiErh` against the upstream text for the 2,195 files that
-  differ. The fetched upstream copies (`upstream/oai/files/`, 105 MB) are not committed, as in the Beal port; `MANIFEST.sha256`
-  and `upstream/oai/closure.tsv` (with each blob sha) pin them, and `walk_closure.py` refetches them.
+  differ. The fetched upstream copies are committed as fetched in `upstream/oai/files/` (105 MB, Tom: "commit everything");
+  `MANIFEST.sha256` and `upstream/oai/closure.tsv` give each file's hash.
 - **Tom's rule this port went against** (memory, "outside proof = spec"): their statements are the specification and
   the proof is re-done on our objects; their tree is not imported. `Skeleton.lean` (this folder) is that start: their top
   layer (`MainStatement`, `Upper`, `Lower`, `Arithmetic` = `RankBound ∧ EllipticRH ∧ Radial`, `CompletionExistence`)
