@@ -1,4 +1,6 @@
 import Vendor.Whole.Dec20.LisiTriality.Triality
+import Vendor.Whole.Dec20.LisiTriality.ShellClasses
+import Vendor.Whole.Dec20.LisiTriality.DefectAll
 
 #print axioms RH.LisiTriality.two_mul_tri
 #print axioms RH.LisiTriality.two_mul_tri_explicit
@@ -23,3 +25,54 @@ import Vendor.Whole.Dec20.LisiTriality.Triality
 #print axioms RH.LisiTriality.adOct_cube
 #print axioms RH.LisiTriality.tQ_cube
 #print axioms RH.LisiTriality.adQ_mul
+#print axioms RH.LisiTriality.inE8Dbl_comp_perm
+#print axioms RH.LisiTriality.comp_perm_mem
+#print axioms RH.LisiTriality.sum_comp_perm
+#print axioms RH.LisiTriality.flip2_emod_two
+#print axioms RH.LisiTriality.flip2_sq
+#print axioms RH.LisiTriality.sum_flip2_coord
+#print axioms RH.LisiTriality.flip2_inE8
+#print axioms RH.LisiTriality.flip2_mem
+#print axioms RH.LisiTriality.flip2_flip2
+#print axioms RH.LisiTriality.sum_flip2
+#print axioms RH.LisiTriality.mono_comp_perm
+#print axioms RH.LisiTriality.msum_perm
+#print axioms RH.LisiTriality.mono_flip2
+#print axioms RH.LisiTriality.msum_mixed
+#print axioms RH.LisiTriality.cntP_perm
+#print axioms RH.LisiTriality.cls_perm
+#print axioms RH.LisiTriality.sorted_even
+#print axioms RH.LisiTriality.msum_rev
+#print axioms RH.LisiTriality.classVal_of_ne
+#print axioms RH.LisiTriality.cntP_eq_zero_iff
+#print axioms RH.LisiTriality.msum_eq_classVal
+#print axioms RH.LisiTriality.sum_peval
+#print axioms RH.LisiTriality.P1_deg
+#print axioms RH.LisiTriality.P2_deg
+#print axioms RH.LisiTriality.PN_deg
+#print axioms RH.LisiTriality.PRe_deg
+#print axioms RH.LisiTriality.PIm_deg
+#print axioms RH.LisiTriality.P1_coefs
+#print axioms RH.LisiTriality.P2_coefs
+#print axioms RH.LisiTriality.PN_coefs
+#print axioms RH.LisiTriality.PRe_coefs
+#print axioms RH.LisiTriality.PIm_coefs
+#print axioms RH.LisiTriality.P1_eval
+#print axioms RH.LisiTriality.P2_eval
+#print axioms RH.LisiTriality.PN_eval
+#print axioms RH.LisiTriality.PRe_eval
+#print axioms RH.LisiTriality.PIm_eval
+#print axioms RH.LisiTriality.classVal_zero
+#print axioms RH.LisiTriality.classVal_one
+#print axioms RH.LisiTriality.classVal_six
+#print axioms RH.LisiTriality.rel1
+#print axioms RH.LisiTriality.e8ShellDbl_moment_tri_two
+#print axioms RH.LisiTriality.rel2
+#print axioms RH.LisiTriality.relN
+#print axioms RH.LisiTriality.leechTau_eq
+#print axioms RH.LisiTriality.harm_shell
+#print axioms RH.LisiTriality.sq_re_im
+#print axioms RH.LisiTriality.dotU_pow_eight
+#print axioms RH.LisiTriality.relH
+#print axioms RH.LisiTriality.moment_eq
+#print axioms RH.LisiTriality.e8_defect_eq_tau_all

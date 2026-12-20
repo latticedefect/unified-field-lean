@@ -3582,6 +3582,8 @@ import Vendor.Whole.Dec20.BsdRank.FrobeniusGraphs
 import Vendor.Whole.Dec20.BsdRank.FrobeniusModuli
 import Vendor.Whole.Dec20.BsdRank.QuotientShtuka
 import Vendor.Whole.Dec20.BsdRank.RankEquality
+import Vendor.Whole.Dec20.LisiTriality.DefectAll
+import Vendor.Whole.Dec20.LisiTriality.ShellClasses
 import Vendor.Whole.Dec20.LisiTriality.Triality
 import Vendor.Whole.Dec20.SlotCycle.SlotCycle
 import Vendor.Whole.Nov01.ArgumentPrinciple

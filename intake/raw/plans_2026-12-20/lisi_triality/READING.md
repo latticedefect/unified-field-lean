@@ -15,7 +15,8 @@ Tests are quick tests (CLAUDE.md "Try it first"), not receipts:
 - `scratch/d8_basis_points.sage` gives the `W(D8)` basis and the points used by the Lean proof;
 - `scratch/adt_tree_octavians.sage` puts §11's `Ad_t` on the tree's octavians.
 
-Lean: `Vendor/Whole/Dec20/LisiTriality/Triality.lean` (`RH.LisiTriality`, 23 theorems, standard axioms, `axioms.out`).
+Lean: `Vendor/Whole/Dec20/LisiTriality/{Triality, ShellClasses, DefectAll}.lean` (`RH.LisiTriality`, 74 theorems,
+standard axioms, `axioms.out`).
 
 ## What the paper is
 
@@ -136,10 +137,10 @@ spinors, the explicit `e₈` triality matrix (5.1), and the Θ-decompositions (6
      the record's `P8 = Σ_roots (r·x)⁸ − 30|x|⁸` (from `scratch/delta_harmonic_e8.py`). `P8` is harmonic; `H₈` is not,
      since `P8 = (45/2) p₂⁴ − 210 H₈` and `p₂⁴` is not. So in span{`p₂⁴`, `H₈`} the harmonic line is `P8`. The
      Laplacian is not formalized here, and the equality of the Lean `P8` with the root sum is a Sage check.
-2. **A first shell identity at every `n`.** `∑_{S_n} (y₀ − y₁ + y₂ + y₃)⁸ = 256 ∑_{S_n} y₀⁸`
-   (`e8ShellDbl_moment_tri`) is the first of the relations that pin the degree-8 moments of every shell to the span of
-   `|y|⁸` and `H₈`. With `W(D8)` reduction it gives `E8Anisotropy`'s `D(n) = −(3/2) τ(n)` at every `n` (now proved
-   for `n ≤ 3`). See `NOTES.md` for what is left.
+2. **`E8`'s degree-8 defect at every `n`.** `∑_{S_n} (y₀ − y₁ + y₂ + y₃)⁸ = 256 ∑_{S_n} y₀⁸`
+   (`e8ShellDbl_moment_tri`) and one more triality relation, with `W(D8)` symmetry of shell sums, `|y|⁸ = (8n)⁴` and
+   the harmonic theta series, give `D(n) = −(3/2) τ(n)` for every `n` (`RH.LisiTriality.e8_defect_eq_tau_all`;
+   `E8Anisotropy` had `n ≤ 3`). See `NOTES.md`.
 3. **§11 on the record's octavians.** An order-3 `G₂`-automorphism of the octavian ring (`adOct_mem`). This is the
    octonion-side face of the same triality: the record's `RH.HawkingPage.triality` is the order-2 glue isometry
    between the `D₄` vector and spinor classes, and this is an order-3 automorphism of the ring itself.

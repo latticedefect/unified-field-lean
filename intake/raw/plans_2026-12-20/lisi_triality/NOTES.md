@@ -5,15 +5,45 @@ Tom pasted `https://arxiv.org/pdf/2609.12112` (2026-12-20). The reading, with ev
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec20/LisiTriality/Triality.lean`, module `Vendor.Whole.Dec20.LisiTriality.Triality`, namespace
-`RH.LisiTriality`. It has 23 theorems, all on the standard axioms (`Axioms.lean`, output `axioms.out`). It imports
-`Vendor.Whole.Dec14.E8Anisotropy.E8Anisotropy` and `Definitions.Def_RH_Lattice_Octavians`. It builds in about 45 s at
-a peak of about 11.8 GB under a 13 GB watchdog. Most of that is the imports (6.3 GB alone), plus the `ring` proofs of
-`H8_tri` and `adQ_mul` and the kernel `decide`s on the 240 octavians.
+Namespace `RH.LisiTriality`, 74 theorems in three modules, all on the standard axioms (`Axioms.lean`, output
+`axioms.out`):
+- `Vendor/Whole/Dec20/LisiTriality/Triality.lean` (23 theorems). It imports
+  `Vendor.Whole.Dec14.E8Anisotropy.E8Anisotropy` and `Definitions.Def_RH_Lattice_Octavians`. It builds in about 45 s at
+  a peak of about 11.8 GB under a 13 GB watchdog. Most of that is the imports (6.3 GB alone), plus the `ring` proofs
+  of `H8_tri` and `adQ_mul` and the kernel `decide`s on the 240 octavians.
+- `Vendor/Whole/Dec20/LisiTriality/ShellClasses.lean` (22 theorems): shell sums under `W(D8)`, monomial classes, the
+  list evaluator. About 8 s, 6.8 GB.
+- `Vendor/Whole/Dec20/LisiTriality/DefectAll.lean` (29 theorems): the defect at every `n`. It also imports
+  `RH.E8Harmonic`. About 18 s, 8.2 GB. The three `ring` checks on the 165- and 330-term lists need
+  `maxRecDepth 100000`. The lists come from `scratch/defect_lists.sage`.
+
+## The result: `E8`'s degree-8 defect at every `n` (Tom: "Build it", 2026-12-20)
+
+`RH.LisiTriality.e8_defect_eq_tau_all (n : ℕ) : (defect8 (2 * n) (e8Shell n) (Pi.single 0 1) : ℂ) =
+-(3 / 2) * RH.LeechLock.tau n` is the statement of `RH.E8Anisotropy.e8_defect_eq_tau`, there proved for `n ≤ 3` by
+counting, now at every `n`. In doubled coordinates it is `moment_eq`: `∑_{S_n} y₀⁸ = 32|S_n| n⁴ − 384 τ(n)`. The chain:
+1. Shell sums are invariant under coordinate permutations (`sum_comp_perm`) and paired sign flips (`sum_flip2`).
+   - So a degree-8 monomial's shell sum is 0 when its exponents mix parity (`msum_mixed`).
+   - Otherwise it is one of six class values `classVal n c` (`msum_eq_classVal`, via Mathlib's `Tuple.sort` and
+     `sorted_even`).
+   - A polynomial given as a list of monomials has shell sum `∑_c coefs P c · classVal n c` (`sum_peval`), with
+     `coefs` computed by the kernel.
+2. Two relations from the triality (`sum_e8ShellDbl_tri`): `rel1` (`(y₀ − y₁ + y₂ + y₃)⁸`) and `rel2`
+   (`(y₀ − y₁ + y₂ + y₃)⁶ (y₀ − y₁ − y₂ − y₃)²`).
+3. `|y|⁸ = (8n)⁴` on the shell (`relN`).
+4. The harmonic theta series: `∑_{S_n} (y₀ + iy₁)⁸ = 30720 τ(n)` (`harm_shell`, the tree's
+   `RH.E8Harmonic.harmCoeff_eq` read on `e8ShellDbl n`); its real part is `relH`, and the imaginary part sums to 0.
+5. One linear combination:
+   `μ₈ = (5 relN − 8 relH − (7/3) rel1 + 7 rel2)/640 + 32|S_n|n⁴ − 384τ(n)`, the combination found in
+   `scratch/defect_relations.sage`.
+
+It needed neither the `W(D8)` invariant theory nor harmonicity, only two triality relations inside one block of four
+coordinates.
 
 ## Doors added and what each still needs
 
-1. **`sum_e8ShellDbl_tri`, applied in `e8ShellDbl_moment_tri`, into `RH.E8Anisotropy`.**
+1. **`sum_e8ShellDbl_tri`, applied in `e8ShellDbl_moment_tri`, into `RH.E8Anisotropy`.** Closed by
+   `e8_defect_eq_tau_all` above. The planning notes for it follow, kept for the record.
    - Lisi's (5.1) `t` (`tri`) acts on the record's doubled `E8` shells `e8ShellDbl n` for every `n`: lattice
      (`tri_inE8`), norm (`tri_normSq`), order 3 (`tri_tri_tri`), shells (`tri_mem_e8ShellDbl`). Every shell sum is
      invariant (`sum_e8ShellDbl_tri`).

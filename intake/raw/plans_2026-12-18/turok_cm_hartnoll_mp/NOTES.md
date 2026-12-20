@@ -738,7 +738,8 @@ and "compression is the dimensional reduction".
     triality fixes exactly one of them, the line of `P8` (Sage), and in Lean cuts the `W(D8)` forms to
     `c₀ p₂⁴ + c₁ H₈` with `P8 = (45/2) p₂⁴ − 210 H₈` (`RH.LisiTriality.d8Form_tri_fixed_iff`). Left in Lean: that the
     six forms span the `W(D8)`-invariants, and harmonicity.
-  These also close `E8Anisotropy`'s `D(n) = −(3/2) τ(n)` for every `n`. Memory: the module builds at 6.5 GB. A first
+  `E8Anisotropy`'s `D(n) = −(3/2) τ(n)` is proved for every `n` (`RH.LisiTriality.e8_defect_eq_tau_all`): the
+  triality, `W(D8)` symmetry of shell sums and the harmonic theta series suffice, without the full `W(E8)` statement. Memory: the module builds at 6.5 GB. A first
 version ran the machine out of memory (2026-12-19). Unifying `Finset.sum_add_distrib` directly against `oldRoots`, which
 is built on the concrete shell `shell 1` (a filter of `[−8, 8]⁸`), made Lean unfold it. Proving the split for arbitrary
 root sets and then applying it (`split_gen`) builds in 10 s.

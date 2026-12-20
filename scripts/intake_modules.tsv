@@ -1499,3 +1499,5 @@ Vendor.Whole.Dec20.BsdRank.FrobeniusGraphs	Vendor/Whole/Dec20/BsdRank/FrobeniusG
 Vendor.Whole.Dec20.BsdRank.QuotientShtuka	Vendor/Whole/Dec20/BsdRank/QuotientShtuka.lean		.			
 Vendor.Whole.Dec20.BsdRank.FrobeniusModuli	Vendor/Whole/Dec20/BsdRank/FrobeniusModuli.lean		.			
 Vendor.Whole.Dec20.LisiTriality.Triality	Vendor/Whole/Dec20/LisiTriality/Triality.lean		.			
+Vendor.Whole.Dec20.LisiTriality.ShellClasses	Vendor/Whole/Dec20/LisiTriality/ShellClasses.lean		.			
+Vendor.Whole.Dec20.LisiTriality.DefectAll	Vendor/Whole/Dec20/LisiTriality/DefectAll.lean		.			
