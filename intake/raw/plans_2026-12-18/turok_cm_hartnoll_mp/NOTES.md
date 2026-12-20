@@ -626,6 +626,22 @@ with square-root error: the `D16⁺` count stays within about `p^{8.5}` of its m
 record's prediction for `CountCL` at 3 is confirmed; 5 and 7 are new measurements. Not yet a receipt or a Lean
 certificate.
 
+**`θ_{E8}` from Jacobi's thetas, a second route to `θ_{E8} = E₄`** (Tom: "do it we already have the fucking sphere
+packing and the theta sreies", "Commit it"). `E8ThetaModular.lean` (`RH.E8Modular`, 32 theorems, standard axioms).
+The tree already had `θ_{E8}` as a modular form: `RH.DLadder.thetaE8MF`, `thetaE8MF_eq_E4` and `rE8_eq_vendored`
+(`Vendor/Nov02/DLadder.lean`, `Definitions/Def_RH_DLadder.lean`), the lattice sum in Gram coordinates. This file is the
+second route, through Jacobi's product, in the doubled coordinates of `RH.Thesis.PackingE8`.
+- `thE8_slash`: `½(θ₂⁸ + θ₃⁸ + θ₄⁸)` is slash-invariant of weight 4 under all of `SL₂(ℤ)` (the `S` and `T` laws of
+  the three thetas from Mathlib's `jacobiTheta₂_functional_equation`).
+- `hasSum_e8Term`: it is `∑_{v ∈ E8} e^{πiτ|v|²}`. The `D8` half is `(θ₃⁸ + θ₄⁸)/2`, the glue half `θ₂⁸/2`; the
+  glue's odd-sum part cancels because `θ(τ/2 + ½, τ) = 0` (`jacobiTheta₂_half_period`).
+- `hasSum_thE8_qExpansion`, `thetaE8MF`, `thetaE8MF_coeff`: the `q`-expansion `∑ e8Count(n) qⁿ` and the modular form.
+- `thetaE8_eq_E4`, `e8Count_eq`: `θ_{E8} = E₄` and `#{v ∈ E8 : |v|² = 2n} = 240σ₃(n)`. This discharges the hypothesis
+  `H` of `PackingE8.e8_theta_eq_E4_of_modular`, which nothing had applied.
+The product with a variable `z ∈ ℂ⁸` is the Jacobi form of `E8`. Along an isotropic direction (`Σ zᵢ² = 0`) its
+`S` law has no `e^{πi Σzᵢ²/τ}` factor, so every Taylor coefficient is modular: this is the route to `Δ` as a harmonic
+theta series of `E8` (Chenevier–Lannes §V.4).
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional

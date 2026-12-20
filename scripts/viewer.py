@@ -281,6 +281,7 @@ AREA_OF_PREFIX = {
     'RH.WeilOne': 5,
     'RH.TraceCoeff': 5,
     'RH.DworkCoeff': 5,
+    'RH.E8Modular': 9,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,
