@@ -45,6 +45,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.DworkCoeff
 import Vendor.Whole.Dec18.TurokCmHartnollMp.E8ThetaModular
 import Vendor.Whole.Dec18.TurokCmHartnollMp.E8HarmonicTheta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.E8Jitterbug
+import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeTau
+import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeTauWire
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -859,3 +861,36 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.E8Jitterbug
 #print axioms RH.E8Jitterbug.quarterDot_cast
 #print axioms RH.E8Jitterbug.dot_self_eq
 #print axioms RH.E8Jitterbug.neighbour_roots
+#print axioms RH.HeckeTau.p_pos
+#print axioms RH.HeckeTau.p_ne_zero
+#print axioms RH.HeckeTau.coe_up
+#print axioms RH.HeckeTau.coe_down
+#print axioms RH.HeckeTau.heckeT_add_one
+#print axioms RH.HeckeTau.natCast_ne_zero_of_mem
+#print axioms RH.HeckeTau.cast_jbar
+#print axioms RH.HeckeTau.jbar_mem
+#print axioms RH.HeckeTau.jbar_jbar
+#print axioms RH.HeckeTau.dvd_jbar
+#print axioms RH.HeckeTau.gam_smul
+#print axioms RH.HeckeTau.gam_denom
+#print axioms RH.HeckeTau.up_S
+#print axioms RH.HeckeTau.down0_S
+#print axioms RH.HeckeTau.heckeT_S
+#print axioms RH.HeckeTau.hT_of
+#print axioms RH.HeckeTau.hS_of
+#print axioms RH.HeckeTau.heckeT_slash_T
+#print axioms RH.HeckeTau.heckeT_slash_S
+#print axioms RH.HeckeTau.heckeT_slash
+#print axioms RH.HeckeTau.sum_roots_pow
+#print axioms RH.HeckeTau.qParam_up
+#print axioms RH.HeckeTau.qParam_down
+#print axioms RH.HeckeTau.r_pow
+#print axioms RH.HeckeTau.hasSum_heckeT
+#print axioms RH.HeckeTau.heckeMF_coeff
+#print axioms RH.HeckeTau.hecke_eigen
+#print axioms RH.HeckeTau.tau_sq
+#print axioms RH.HeckeTau.leech_tau_eq
+#print axioms RH.HeckeTau.leech_tau_sq
+#print axioms RH.HeckeTau.gap24_sigma_unconditional
+#print axioms RH.HeckeTau.gap24_leech_unconditional
+#print axioms RH.HeckeTau.jitter_eq_sym2

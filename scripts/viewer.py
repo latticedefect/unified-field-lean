@@ -284,6 +284,7 @@ AREA_OF_PREFIX = {
     'RH.E8Modular': 9,
     'RH.E8Harmonic': 9,
     'RH.E8Jitterbug': 9,
+    'RH.HeckeTau': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
     'RH.VertexWalks': 4,

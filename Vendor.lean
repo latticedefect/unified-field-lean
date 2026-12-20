@@ -3499,6 +3499,8 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.GlueAll
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HalfLineFE
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HartnollTurok
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles
+import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeTau
+import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeTauWire
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HoleToLine
 import Vendor.Whole.Dec18.TurokCmHartnollMp.IcosianCorners
 import Vendor.Whole.Dec18.TurokCmHartnollMp.KroneckerDoors

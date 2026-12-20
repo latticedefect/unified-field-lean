@@ -694,8 +694,22 @@ degree-8 harmonic sums over the `E8` shell `|z|² = 2p²` cancel to square-root 
 - `jitter_eq`: `jitter p = 30720 (p − 1)(1 + p + ⋯ + p⁵ + (τ(p²) − p⁸)/p⁸)`, with `30720 = 2⁸ · 120` and `τ` from
   `harmCoeff_eq`.
 Not proved here: that every nonzero isotropic line carries a Kneser datum (a lift `v` with `B(v, v) ∈ 2p²ℤ` and some `y`
-with `B(y, v) = 1`); `jitter` sums over all lines with the roots that `neighbour_roots` gives for any such datum. Hecke's
-`τ(p²) = τ(p)² − p¹¹` (for the `τ(p)²` form) is not in the tree either. Memory: the module builds at 6.5 GB. A first
+with `B(y, v) = 1`); `jitter` sums over all lines with the roots that `neighbour_roots` gives for any such datum.
+
+**Hecke's relation `τ(p²) = τ(p)² − p¹¹`** (Tom: "prove the Hecke relation τ(p²) = τ(p)² − p¹¹ if not already done").
+Mathlib at the pin has no Hecke operators on modular forms, and the tree only assumed the relation
+(`RH.Rank24Ladder.gap24_sigma`, `gap24_leech`, checked at 2 and 3). `HeckeTau.lean` (`RH.HeckeTau`) builds it on Mathlib
+alone (peak 5.5 GB).
+- `heckeT`: `T_p f = p^{k−1} f(pτ) + p⁻¹ Σ_{j<p} f((τ + j)/p)`.
+- `heckeT_add_one`: period 1, the shifts permuted.
+- `heckeT_S`: `S` exchanges `f(pτ)` with the shift `j = 0` and sends the shift `j ≠ 0` to `−j⁻¹ mod p` through
+  `[[j, −m], [p, −j']] ∈ SL₂(ℤ)`.
+- `hasSum_heckeT`, `heckeMF`, `heckeMF_coeff`: the coefficients are `a(pm) + p^{k−1} a(m/p)`, from roots of unity.
+- `hecke_eigen`, `tau_sq`: `T_p Δ` is a cusp form of weight 12, so `cΔ`; the `q¹` coefficient gives `c = τ(p)` and the
+  `q^p` coefficient gives the relation.
+`HeckeTauWire.lean` applies it: `jitter_eq_sym2`, the jitterbug on `E8` per line is `p⁵ + p⁴ + p² + p + τ(p)²/p⁸`; and
+`gap24_sigma_unconditional`, `gap24_leech_unconditional`, the rank-24 gap at every prime. 33 theorems in the two modules,
+standard axioms. Memory: the module builds at 6.5 GB. A first
 version ran the machine out of memory (2026-12-19). Unifying `Finset.sum_add_distrib` directly against `oldRoots`, which
 is built on the concrete shell `shell 1` (a filter of `[−8, 8]⁸`), made Lean unfold it. Proving the split for arbitrary
 root sets and then applying it (`split_gen`) builds in 10 s.

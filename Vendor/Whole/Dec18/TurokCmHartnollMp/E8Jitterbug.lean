@@ -18,8 +18,9 @@ import Vendor.Whole.Dec15.HurwitzShtuka.HurwitzShtuka
   `τ(p²)` through `RH.E8Harmonic.harmCoeff_eq`.
 
 On the path: the Kneser moves (the jitterbug) of the rank-8 rung, weighted by a harmonic polynomial, are the Hecke
-operator `T(p²)` on `Δ`; with Hecke's `τ(p²) = τ(p)² − p¹¹` (not proved here) the per-line value is
-`p⁵ + p⁴ + p² + p + τ(p)²/p⁸`, and Ramanujan at `p` is the statement that the new-root part stays within `4p³`.
+operator `T(p²)` on `Δ`; with Hecke's `τ(p²) = τ(p)² − p¹¹` (`RH.HeckeTau.tau_sq`) the per-line value is
+`p⁵ + p⁴ + p² + p + τ(p)²/p⁸` (`RH.HeckeTau.jitter_eq_sym2`), and Ramanujan at `p` is the statement that the new-root
+part stays within `4p³`.
 -/
 
 namespace RH.E8Jitterbug
