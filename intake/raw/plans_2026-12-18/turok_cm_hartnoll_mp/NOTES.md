@@ -731,8 +731,13 @@ and "compression is the dimensional reduction".
 - Ramanujan at `p` is the bound on that single eigenvalue, `τ(p)²/p⁸ ≤ 4p³`.
 - Pieces to find or build first (search the tree before building):
   - `W(E8)` acting on the shells (`Turyn.sRefl` gives the simple reflections, as isometries and involutions;
-    `E8Fold` has the roots closed under them);
-  - the 1-dimensionality of the degree-8 harmonic `W(E8)`-invariants. `W(D8)` alone leaves 3 dimensions.
+    `E8Fold` has the roots closed under them). Lisi's order-3 triality (arXiv:2609.12112 eq. 5.1), an element of
+    `W(E8)` outside `W(D8)`, acts on every shell `e8ShellDbl n` and keeps every shell sum
+    (`RH.LisiTriality.sum_e8ShellDbl_tri`; `plans_2026-12-20/lisi_triality/`);
+  - the 1-dimensionality of the degree-8 harmonic `W(E8)`-invariants. `W(D8)` alone leaves 3 dimensions; that
+    triality fixes exactly one of them, the line of `P8` (Sage), and in Lean cuts the `W(D8)` forms to
+    `c₀ p₂⁴ + c₁ H₈` with `P8 = (45/2) p₂⁴ − 210 H₈` (`RH.LisiTriality.d8Form_tri_fixed_iff`). Left in Lean: that the
+    six forms span the `W(D8)`-invariants, and harmonicity.
   These also close `E8Anisotropy`'s `D(n) = −(3/2) τ(n)` for every `n`. Memory: the module builds at 6.5 GB. A first
 version ran the machine out of memory (2026-12-19). Unifying `Finset.sum_add_distrib` directly against `oldRoots`, which
 is built on the concrete shell `shell 1` (a filter of `[−8, 8]⁸`), made Lean unfold it. Proving the split for arbitrary

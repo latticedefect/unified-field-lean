@@ -3582,6 +3582,7 @@ import Vendor.Whole.Dec20.BsdRank.FrobeniusGraphs
 import Vendor.Whole.Dec20.BsdRank.FrobeniusModuli
 import Vendor.Whole.Dec20.BsdRank.QuotientShtuka
 import Vendor.Whole.Dec20.BsdRank.RankEquality
+import Vendor.Whole.Dec20.LisiTriality.Triality
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition
