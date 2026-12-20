@@ -2,10 +2,10 @@
 
 Tom pasted `https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture` and said "sovled".
 
-Where the Lean went: `Vendor/Whole/Dec20/BsdRank/{RankEquality, FrobeniusGraphs, QuotientShtuka}.lean`, modules
-`Vendor.Whole.Dec20.BsdRank.{RankEquality, FrobeniusGraphs, QuotientShtuka}`, namespace `RH.BsdRank`. Axioms:
-`Axioms.lean`, `AxiomsGraphs.lean`, `AxiomsQuotient.lean`, outputs `axioms.out`, `axioms_graphs.out`,
-`axioms_quotient.out`.
+Where the Lean went: `Vendor/Whole/Dec20/BsdRank/{RankEquality, FrobeniusGraphs, QuotientShtuka, FrobeniusModuli}.lean`,
+modules `Vendor.Whole.Dec20.BsdRank.*`, namespace `RH.BsdRank`. Axioms: `Axioms.lean`, `AxiomsGraphs.lean`,
+`AxiomsQuotient.lean`, `AxiomsModuli.lean`, outputs `axioms.out`, `axioms_graphs.out`, `axioms_quotient.out`,
+`axioms_moduli.out`.
 
 ## What the source is
 
@@ -152,13 +152,38 @@ the real part of a unit quaternion, the `SU(2)` Frobenius) is not yet compared w
   given a moduli (`LegModuli`) in which `L'` is a counted `p`-step of `L` and which satisfies the Frobenius equation
   (`quotShtuka_balanced`).
 
-Open: that moduli. The record's instances take it from a genus (`E8`, `ofGenus RH.GluedGenus.rank8`) or from the
-supersingular genus (`cd_ss_shtuka`). For the paper it would be the moduli of the restrictions of sections on `E`,
-with Frobenius from the graphs `(π_p^j Q, Q)`; nothing in the tree builds it. Pairing `quotInf` with the `E8` moduli
-would type-check and mean nothing, so it was not done. An `AbsShtukaInf` has one leg; for `N` with several primes
+The moduli is built in `FrobeniusModuli.lean` (next section). Pairing `quotInf` with the `E8` moduli would
+type-check and mean nothing, so it was not done. An `AbsShtukaInf` has one leg; for `N` with several primes
 `quotInf` is an `InfModification` with all of them as legs, not an `AbsShtukaInf`.
 
 
+
+## The moduli: points of the reduced curve, glued by the graph of Frobenius (`FrobeniusModuli.lean`; Tom: "Build the moduli")
+
+`Vendor/Whole/Dec20/BsdRank/FrobeniusModuli.lean`, standard axioms (`axioms_moduli.out`). The paper: "at a coincidence
+over a good prime of the comparison, the two reduced coordinates lie on the graph `(π_p^j Q, Q)` of Frobenius". For a
+Weierstrass curve `W` over `𝔽_p` (the reduction of `E` at `p`) and a finite field `L ⊇ 𝔽_p`:
+
+- `frobPt W L`: `(x, y) ↦ (x^p, y^p)` on `W(L)`, Mathlib's `Point.map` of `FiniteField.frobeniusAlgHom`; injective,
+  `W(L)` finite (`finite_point`), so a permutation (`frobPt_bijective`); `πʲ` raises both coordinates to the
+  `pʲ`-th power (`frobPt_iterate_some`).
+- `frobModuli W L`: the `LegModuli` with classes `W(L)`, rank `2`, one-leg step at `p` the graph of Frobenius,
+  `hecke p Q Q' = [π Q = Q']` (`frobModuli_hecke`).
+- `frobModuli_pointFrobeniusAt`: its Frobenius equation at `p` in the record's point form
+  (`LegModuli.PointFrobeniusAt`), `Φ = π`, the form the Čerednik–Drinfeld shtuka on the supersingular genus uses
+  (`RH.CdBalance.cdSSShtuka`).
+- `trace_heckeOp_pow`: the trace of the `j`-th power of the one-leg operator is the number of points fixed by `πʲ`,
+  i.e. the intersection `Γ₀ · Γ_j` of the paper's two-graph example (via `permMatrix_pow`, `(P_τ)ʲ = P_{τʲ}`).
+- `frobShtuka W L hk`: the common quotient mod `pᵏ` of `QuotientShtuka`, balanced with `∞` as a leg at `p^{−k}`, with
+  this moduli, is a `RH.CdBalance.AbsShtukaInfPt (Fin 2)` with leg `p` and `Φ = π`; `frobShtuka_spec`: leg `p`, down
+  `pᵏ`, up `1`, `degChangeInf = 0`. Both lattices go to the origin, which `π` fixes; the class map is constant.
+
+What this does not have: the count of `πʲ`-fixed points of `W(L)` as Mathlib's `Nat.card` of the points over the
+subfield of size `pʲ` (`frobPt_iterate_some` gives the coordinate form), and from there `p^j + 1 − A(pʲ)`; the link
+from `W` to the reduction of an `E/ℚ` (Mathlib's `reduction` in `LFunction.lean`); a class map that sends the two
+lattices to different points (the lattices of `ℤ²` carry no point of `E`); the global Frobenius equation
+(`FrobeniusEquation`, Galois representations), which the point form does not give; the restrictions of sections, which
+the paper's argument varies and this moduli does not see.
 
 ## Open
 
