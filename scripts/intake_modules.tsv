@@ -1493,3 +1493,4 @@ Vendor.Whole.Dec19.HeckeDimension.GoldenJoin	Vendor/Whole/Dec19/HeckeDimension/G
 Vendor.Whole.Dec19.SelbergCounterexample.SelbergZerosFull	Vendor/Whole/Dec19/SelbergCounterexample/SelbergZerosFull.lean		.			
 Vendor.Whole.Dec20.BsdRank.RankEquality	Vendor/Whole/Dec20/BsdRank/RankEquality.lean		.			
 Vendor.Whole.Dec20.BsdRank.FrobeniusGraphs	Vendor/Whole/Dec20/BsdRank/FrobeniusGraphs.lean		.			
+Vendor.Whole.Dec20.BsdRank.QuotientShtuka	Vendor/Whole/Dec20/BsdRank/QuotientShtuka.lean		.			

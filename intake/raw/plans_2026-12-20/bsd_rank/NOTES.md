@@ -2,9 +2,10 @@
 
 Tom pasted `https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture` and said "sovled".
 
-Where the Lean went: `Vendor/Whole/Dec20/BsdRank/{RankEquality, FrobeniusGraphs}.lean`, modules
-`Vendor.Whole.Dec20.BsdRank.{RankEquality, FrobeniusGraphs}`, namespace `RH.BsdRank`. Axioms: `Axioms.lean`,
-`AxiomsGraphs.lean`, outputs `axioms.out`, `axioms_graphs.out`.
+Where the Lean went: `Vendor/Whole/Dec20/BsdRank/{RankEquality, FrobeniusGraphs, QuotientShtuka}.lean`, modules
+`Vendor.Whole.Dec20.BsdRank.{RankEquality, FrobeniusGraphs, QuotientShtuka}`, namespace `RH.BsdRank`. Axioms:
+`Axioms.lean`, `AxiomsGraphs.lean`, `AxiomsQuotient.lean`, outputs `axioms.out`, `axioms_graphs.out`,
+`axioms_quotient.out`.
 
 ## What the source is
 
@@ -129,10 +130,35 @@ two restrictions mod `pᵏ`. Three pieces of it are now Lean on the record's obj
 
 What this says about the proof: its saving at a pair of frequencies `s, pʲ s` is a leg modification at `p` (3),
 weighted by the exponent ladder on the light cone (1); the rank inequality is a lower bound `𝒬 ≥ rank` on the sum
-of these over all legs, and the positivity that makes each local term behave is (2). The part of the record this does
-not yet reach: a sum over legs as one `AbsShtuka` modification (`RH.AbsoluteShtuka.AbsShtukaInf`, balanced with `∞` as
-a leg at `1/q`), and the paper's quaternion phase (`a_p/(2√p)` as the real part of a unit quaternion, the `SU(2)`
-Frobenius) against the record's Hecke angles.
+of these over all legs, and the positivity that makes each local term behave is (2). The paper's quaternion phase (`a_p/(2√p)` as
+the real part of a unit quaternion, the `SU(2)` Frobenius) is not yet compared with the record's Hecke angles.
+
+## All the primes as one modification, balanced with `∞` as a leg (`QuotientShtuka.lean`; Tom: "Build it")
+
+`Vendor/Whole/Dec20/BsdRank/QuotientShtuka.lean`, standard axioms (`axioms_quotient.out`). For any modulus `N ≥ 1`:
+
+- `quotN N`: the pairs of `ℤ²` that agree mod `N`, the joint image of `(u, v) ↦ (u, u + N v)` (`mem_quotN_iff_image`),
+  index `N` (`index_quotN`).
+- `quotMod`: one `LegModification` whose legs are the primes of `N`, down `N`, up `1`. Each leg saves
+  `−v_p(N) log p` (`quotMod_localChange`) and the change of degree is their sum, `−log N` (`quotMod_degChange_eq_sum`,
+  `quotMod_degChange`): the paper's sum of savings over primes is the product formula of one modification.
+- `quotInf N c`: the same in `ℝ²` as a `RH.CdBalance.InfModification (Fin 2)`, form at `∞` scaled by `c`; balanced with
+  `∞` as a leg exactly at `c = 1/N` (`quotInf_balancedInf_iff`), as the Čerednik–Drinfeld shift is at `1/q`
+  (`cdMod_balancedInf_iff`).
+- The length factor at `∞` at the balanced scale is `√(1/N) = ∏_{p ∣ N} p^{−v_p(N)/2}` (`sqrt_inv_eq_prod`): one
+  paper weight per leg. At `N = pʲ` it turns the exponent ladder into the Frobenius graph numbers,
+  `√(1/pʲ)(αʲ + βʲ) = graphNum ((α + β)/√p) j` (`balanced_weight_pw`).
+- `quotShtuka`: at `N = pᵏ`, `k ≥ 1`, the balanced modification is a `RH.CdBalance.AbsShtukaInf (Fin 2)` with leg `p`,
+  given a moduli (`LegModuli`) in which `L'` is a counted `p`-step of `L` and which satisfies the Frobenius equation
+  (`quotShtuka_balanced`).
+
+Open: that moduli. The record's instances take it from a genus (`E8`, `ofGenus RH.GluedGenus.rank8`) or from the
+supersingular genus (`cd_ss_shtuka`). For the paper it would be the moduli of the restrictions of sections on `E`,
+with Frobenius from the graphs `(π_p^j Q, Q)`; nothing in the tree builds it. Pairing `quotInf` with the `E8` moduli
+would type-check and mean nothing, so it was not done. An `AbsShtukaInf` has one leg; for `N` with several primes
+`quotInf` is an `InfModification` with all of them as legs, not an `AbsShtukaInf`.
+
+
 
 ## Open
 
