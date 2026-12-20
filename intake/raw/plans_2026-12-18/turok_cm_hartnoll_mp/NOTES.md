@@ -665,6 +665,26 @@ This is the input of Chenevier–Lannes §V.4 (Théorème C, `k = 12`). Left for
 commutation relations between the Hecke operator `T_p` on the genus and the harmonic theta series, triality from the
 octavians (`Vendor/Nov01/Octavians.lean`, `HawkingPage.triality`), and the genus-4 nonvanishing.
 
+**The jitterbug on `E8` with a harmonic weight is the Hecke operator `T(p²)`** (Tom: "we need a breakthrough for
+underly number theory and mathemtical physics all the ingredients are there"). Quick test
+(`scratch/e8_harmonic_neighbours.py`, Sage): over the `(p⁴ − 1)(p³ + 1)/(p − 1)` `p`-neighbours `M` of `E8` (all
+isometric to `E8`), sum the `W(E8)`-invariant harmonic `P8` over the 240 roots of `M`; `κ(p)` is that total over
+`∑_{roots of E8} P8 = 34560`. Measured: `κ(3) = 28000/81`, `κ(5) = 59995656/15625`. Both are exactly
+`κ(p) = (p⁶ − 1)/(p − 1) + (τ(p²) − p⁸)/p⁸ = p⁵ + p⁴ + p² + p + τ(p)²/p⁸`.
+The counting behind it, for odd `p` and any homogeneous degree-8 weight `P` with `a_P(n) = ∑_{|z|² = 2n} P(z)`:
+- The old roots of `M_ℓ` (roots of `E8` orthogonal to `ℓ` mod `p`): each root `r` is anisotropic mod `p`, `r^⊥` is a
+  nondegenerate 7-dimensional quadric with `(p⁶ − 1)/(p − 1)` isotropic lines, so they give `(p⁶ − 1)/(p − 1) · a_P(1)`.
+  This is the photon part.
+- The new roots of `M_ℓ` are `z/p` with `z ∈ E8`, `|z|² = 2p²`, `z ≢ 0 mod p`, `z mod p ∈ ℓ`. Each such `z` lies on
+  exactly one isotropic line, so they give `p⁻⁸(a_P(p²) − p⁸ a_P(1))`. This is the hole part.
+- With `a_{P8}(n) = 34560 τ(n)` and `τ(p²) = τ(p)² − p¹¹`, the measured value follows. The neighbour operator on
+  `E8` with weight `P8` has the `Sym²Δ ⊕ [5]` shape.
+So the moves of `E8` through the hole see `τ(p²)`. Ramanujan at `p` (`τ(p)² ≤ 4p¹¹`) is the statement that the hole part
+`τ(p)²/p⁸` of the jitterbug eigenvalue stays at most `4p³`: square-root size against about `p⁶` moves. Equivalently, the
+degree-8 harmonic sums over the `E8` shell `|z|² = 2p²` cancel to square-root order: optimal equidistribution of the
+`E8` torus's energy shells on `S⁷`. Not yet a receipt or Lean. Lean target: the identity at every odd `p` (the quadric
+count, the new-root bijection, and `harmCoeff_eq` for the isotropic weight `(v₀ + iv₁)⁸`, which needs no `W`-invariance).
+
 **The code is the glue** (Tom: "maybe no character but code. its twisted", "yeah its the gemoetry tensor", "Build it in
 Lean"). The Golay code glues the Leech lattice as the twisted sheet of `RH.TwoSheets` (the untwisted sheet gives `A₁²⁴`;
 the two are 2-neighbours, so the twist is the gluing at 2). Codes carry their own zeta (Duursma), with a functional
