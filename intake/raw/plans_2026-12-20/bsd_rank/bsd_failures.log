@@ -1,0 +1,19 @@
+== OAI.NumberTheory.RankCircuits.Window.Heat.Pair (lake exit 1)
+✖ [4876/4879] Building OAI.NumberTheory.RankCircuits.Window.Heat.Pair (1.6s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Window/Heat/Pair.lean:76:2: failed to synthesize instance of type class
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Window/Heat/Pair.lean:118:2: failed to synthesize instance of type class
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Window.Heat.Pair
+error: build failed
+== OAI.NumberTheory.RankCircuits.Window.Lap.Law (lake exit 1)
+✖ [3738/3740] Building OAI.NumberTheory.RankCircuits.Window.Lap.Law (1.7s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Window/Lap/Law.lean:87:4: failed to synthesize instance of type class
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Window.Lap.Law
+error: build failed
+== OAI.NumberTheory.RankCircuits.Spectral.Sale (lake exit 1)
+✖ [5012/5015] Building OAI.NumberTheory.RankCircuits.Spectral.Sale (1.6s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Spectral/Sale.lean:104:23: Application type mismatch: The argument
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Spectral.Sale
+error: build failed

@@ -1,0 +1,208 @@
+== OAI.NumberTheory.RankCircuits.Momentum.Homogeneous (lake exit 1)
+✖ [3239/3241] Building OAI.NumberTheory.RankCircuits.Momentum.Homogeneous (2.3s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Momentum/Homogeneous.lean:118:2: No goals to be solved
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Momentum.Homogeneous
+error: build failed
+== OAI.LinearAlgebra.TensorProduct.Induction (lake exit 1)
+✖ [3136/3139] Building OAI.LinearAlgebra.TensorProduct.Induction (1.2s)
+error: Ports/OpenaiErh/OAI/LinearAlgebra/TensorProduct/Induction.lean:24:10: Unknown constant `TensorProduct.inductionOn`
+error: Lean exited with code 1
+- OAI.LinearAlgebra.TensorProduct.Induction
+error: build failed
+== OAI.NumberTheory.RankCircuits.Bose.Device (lake exit 1)
+✖ [3701/3701] Building OAI.NumberTheory.RankCircuits.Bose.Device (1.9s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Bose/Device.lean:137:39: Unknown constant `LinearMap.ofClass`
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Bose.Device
+error: build failed
+== OAI.NumberTheory.EllipticRank.Apex.Burke.Flag (lake exit 1)
+✖ [3725/3726] Building OAI.NumberTheory.EllipticRank.Apex.Burke.Flag (1.8s)
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/Apex/Burke/Flag.lean:142:28: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: Lean exited with code 1
+- OAI.NumberTheory.EllipticRank.Apex.Burke.Flag
+error: build failed
+== OAI.NumberTheory.EllipticRank.Apex.Twist (lake exit 1)
+✖ [3707/3709] Building OAI.NumberTheory.EllipticRank.Apex.Twist (1.9s)
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/Apex/Twist.lean:163:30: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: Lean exited with code 1
+- OAI.NumberTheory.EllipticRank.Apex.Twist
+error: build failed
+== OAI.NumberTheory.RankCircuits.PriceGeometry.Assembly (lake exit 1)
+✖ [3831/3834] Building OAI.NumberTheory.RankCircuits.PriceGeometry.Assembly (2.2s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/PriceGeometry/Assembly.lean:157:31: Function expected at
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.PriceGeometry.Assembly
+error: build failed
+== OAI.NumberTheory.EllipticRank.Apex.Loss (lake exit 1)
+✖ [2789/2791] Building OAI.NumberTheory.EllipticRank.Apex.Loss (1.6s)
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/Apex/Loss.lean:69:23: Function expected at
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/Apex/Loss.lean:67:36: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.EllipticRank.Apex.Loss
+error: build failed
+== OAI.Geometry.Convex.FiniteSimplex (lake exit 1)
+✖ [3030/3033] Building OAI.Geometry.Convex.FiniteSimplex (1.1s)
+error: Ports/OpenaiErh/OAI/Geometry/Convex/FiniteSimplex.lean:37:2: Type mismatch
+error: Lean exited with code 1
+- OAI.Geometry.Convex.FiniteSimplex
+error: build failed
+== OAI.NumberTheory.RankCircuits.PF.Protocol (lake exit 1)
+✖ [2234/2234] Building OAI.NumberTheory.RankCircuits.PF.Protocol (1.9s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/PF/Protocol.lean:186:42: Type mismatch
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/PF/Protocol.lean:241:39: Type mismatch
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.PF.Protocol
+error: build failed
+== OAI.NumberTheory.Transcendence.TensorRate.Crossing (lake exit 1)
+✖ [3793/3793] Building OAI.NumberTheory.Transcendence.TensorRate.Crossing (3.9s)
+error: Ports/OpenaiErh/OAI/NumberTheory/Transcendence/TensorRate/Crossing.lean:216:4: `ring_nf` made no progress on the goal
+error: Ports/OpenaiErh/OAI/NumberTheory/Transcendence/TensorRate/Crossing.lean:217:11: Tactic `unfold` failed to unfold `cost` in
+error: Ports/OpenaiErh/OAI/NumberTheory/Transcendence/TensorRate/Crossing.lean:189:63: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.Transcendence.TensorRate.Crossing
+error: build failed
+== OAI.NumberTheory.HeckeWeil.Flats.Barrier.Adeled (lake exit 1)
+✖ [3808/3808] Building OAI.NumberTheory.HeckeWeil.Flats.Barrier.Adeled (2.2s)
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Barrier/Adeled.lean:67:11: Function expected at
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Barrier/Adeled.lean:67:53: `simp` made no progress
+error: Lean exited with code 1
+- OAI.NumberTheory.HeckeWeil.Flats.Barrier.Adeled
+error: build failed
+== OAI.NumberTheory.Transcendence.Tensor.Diagonal.Soup (lake exit 1)
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Barrier/Adeled.lean:67:11: Function expected at
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Barrier/Adeled.lean:67:53: `simp` made no progress
+error: Lean exited with code 1
+error: build failed
+== OAI.NumberTheory.Transcendence.Tensor.Diagonal.Near (lake exit 1)
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Barrier/Adeled.lean:67:11: Function expected at
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Barrier/Adeled.lean:67:53: `simp` made no progress
+error: Lean exited with code 1
+error: build failed
+== OAI.NumberTheory.HeckeWeil.Flats.Stamp.Settle (lake exit 1)
+✖ [3833/3833] Building OAI.NumberTheory.HeckeWeil.Flats.Stamp.Settle (2.7s)
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Stamp/Settle.lean:83:15: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.HeckeWeil.Flats.Stamp.Settle
+error: build failed
+== OAI.NumberTheory.HeckeWeil.Flats.Press.Maps (lake exit 1)
+✖ [3730/3733] Building OAI.NumberTheory.HeckeWeil.Flats.Press.Maps (2.5s)
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Press/Maps.lean:26:78: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.HeckeWeil.Flats.Press.Maps
+error: build failed
+== OAI.NumberTheory.HeckeWeil.Flats.Euc.Word (lake exit 1)
+✖ [3803/3804] Building OAI.NumberTheory.HeckeWeil.Flats.Euc.Word (2.1s)
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Euc/Word.lean:109:17: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.HeckeWeil.Flats.Euc.Word
+error: build failed
+== OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Strategy (lake exit 1)
+✖ [3818/3818] Building OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Strategy (2.5s)
+error: Ports/OpenaiErh/OAI/NumberTheory/HeckeWeil/Flats/Press/Geo/Strategy.lean:82:4: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.HeckeWeil.Flats.Press.Geo.Strategy
+error: build failed
+== OAI.NumberTheory.RankCircuits.Analytic.Alphabet (lake exit 1)
+✖ [3244/3246] Building OAI.NumberTheory.RankCircuits.Analytic.Alphabet (1.0s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Alphabet.lean:111:43: Type mismatch: After simplification, term
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Alphabet.lean:111:4: Type mismatch
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Alphabet.lean:158:6: Type mismatch: After simplification, term
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Alphabet.lean:157:4: Type mismatch
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Analytic.Alphabet
+error: build failed
+== OAI.NumberTheory.RankCircuits.Analytic.Zeta.Lattice (lake exit 1)
+✖ [3649/3649] Building OAI.NumberTheory.RankCircuits.Analytic.Zeta.Lattice (2.2s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Lattice.lean:67:0: cannot omit referenced section variable `inst✝`
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Lattice.lean:95:15: `simp` made no progress
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Lattice.lean:95:15: (kernel) unknown constant 'OAI.NumberTheory.RankCircuits.Zeta.lat_apply'
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Analytic.Zeta.Lattice
+error: build failed
+== OAI.NumberTheory.RankCircuits.Sharp.Protocols.IField (lake exit 1)
+✖ [3070/3072] Building OAI.NumberTheory.RankCircuits.Sharp.Protocols.IField (1.7s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Sharp/Protocols/IField.lean:29:2: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Sharp.Protocols.IField
+error: build failed
+== OAI.NumberTheory.RankCircuits.Sharp.LP.Seed (lake exit 1)
+✖ [3075/3078] Building OAI.NumberTheory.RankCircuits.Sharp.LP.Seed (1.7s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Sharp/LP/Seed.lean:91:35: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Sharp.LP.Seed
+error: build failed
+== OAI.NumberTheory.EllipticRank.Particle.Thin (lake exit 1)
+✖ [2408/2409] Building OAI.NumberTheory.EllipticRank.Particle.Thin (1.4s)
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/Particle/Thin.lean:39:18: Ambiguous term
+error: Lean exited with code 1
+- OAI.NumberTheory.EllipticRank.Particle.Thin
+error: build failed
+== OAI.NumberTheory.EllipticRank.Geo.Folio (lake exit 1)
+✖ [2618/2621] Building OAI.NumberTheory.EllipticRank.Geo.Folio (2.1s)
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/Geo/Folio.lean:107:53: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.EllipticRank.Geo.Folio
+error: build failed
+== OAI.NumberTheory.EllipticRank.SAM.Trace (lake exit 1)
+✖ [2706/2708] Building OAI.NumberTheory.EllipticRank.SAM.Trace (3.2s)
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/SAM/Trace.lean:101:28: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.EllipticRank.SAM.Trace
+error: build failed
+== OAI.NumberTheory.EllipticRank.XTR.Taylor (lake exit 1)
+✖ [3479/3480] Building OAI.NumberTheory.EllipticRank.XTR.Taylor (2.4s)
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/XTR/Taylor.lean:139:26: `simp` made no progress
+error: Lean exited with code 1
+- OAI.NumberTheory.EllipticRank.XTR.Taylor
+error: build failed
+== OAI.NumberTheory.EllipticRank.Dense.Dial (lake exit 1)
+✖ [3302/3304] Building OAI.NumberTheory.EllipticRank.Dense.Dial (2.8s)
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/Dense/Dial.lean:157:2: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.EllipticRank.Dense.Dial
+error: build failed
+== OAI.NumberTheory.RankCircuits.Mist.Absolute (lake exit 1)
+✖ [3412/3414] Building OAI.NumberTheory.RankCircuits.Mist.Absolute (2.2s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Mist/Absolute.lean:36:48: Function expected at
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Mist/Absolute.lean:36:48: Application type mismatch: The argument
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Mist/Absolute.lean:37:48: Function expected at
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Mist/Absolute.lean:37:48: Application type mismatch: The argument
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Mist/Absolute.lean:47:28: Application type mismatch: The argument
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Mist/Absolute.lean:47:8: Application type mismatch: The argument
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Mist.Absolute
+error: build failed
+== OAI.NumberTheory.RankCircuits.SQ.Sampling.Reduced (lake exit 1)
+✖ [3283/3286] Building OAI.NumberTheory.RankCircuits.SQ.Sampling.Reduced (1.3s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/SQ/Sampling/Reduced.lean:56:10: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/SQ/Sampling/Reduced.lean:54:4: Type mismatch
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.SQ.Sampling.Reduced
+error: build failed
+== OAI.NumberTheory.EllipticRank.Apex.Relay.Ping (lake exit 1)
+✖ [3567/3567] Building OAI.NumberTheory.EllipticRank.Apex.Relay.Ping (1.8s)
+error: Ports/OpenaiErh/OAI/NumberTheory/EllipticRank/Apex/Relay/Ping.lean:55:52: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.EllipticRank.Apex.Relay.Ping
+error: build failed
+== OAI.NumberTheory.RankCircuits.PF.Digits (lake exit 1)
+✖ [3974/3976] Building OAI.NumberTheory.RankCircuits.PF.Digits (2.2s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/PF/Digits.lean:49:15: Type mismatch
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/PF/Digits.lean:49:56: Tactic `unfold` failed to unfold `byte` in
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.PF.Digits
+error: build failed
+== OAI.NumberTheory.RankCircuits.Analytic.Zeta.Point (lake exit 1)
+✖ [3888/3889] Building OAI.NumberTheory.RankCircuits.Analytic.Zeta.Point (2.1s)
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Point.lean:31:0: cannot omit referenced section variable `inst✝`
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Point.lean:36:0: cannot omit referenced section variable `inst✝`
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Point.lean:49:11: `simp` made no progress
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Point.lean:61:0: cannot omit referenced section variable `inst✝`
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Point.lean:77:51: unsolved goals
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Point.lean:116:2: No goals to be solved
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Point.lean:142:2: No goals to be solved
+error: Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Point.lean:248:79: unsolved goals
+error: Lean exited with code 1
+- OAI.NumberTheory.RankCircuits.Analytic.Zeta.Point
+error: build failed

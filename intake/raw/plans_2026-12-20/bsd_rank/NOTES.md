@@ -2,6 +2,12 @@
 
 Tom pasted `https://www.alphaxiv.org/pdf/2612.birch-and-swinnerton-dyer-rank-conjecture` and said "sovled".
 
+**The goal (Tom, 2026-12-20: "port it").** Port OpenAI's proof of `weakBSD` (rank `E(ℚ)` = order of `L(E,s)` at `1`, every
+`E/ℚ`) into this tree so it is a theorem here on our pin, and use it to discharge `WeakBSD` in `RH.BsdRank`: the
+arithmetic side (Alpöge's canonical height, Stoll's Mordell–Weil, `RH.MordellWeil.rank`) and OpenAI's analytic side
+become one proved statement, and the Frobenius-graph and quotient-shtuka joins sit on a proved theorem. Run it to the
+end; do not re-ask why.
+
 Where the Lean went: `Vendor/Whole/Dec20/BsdRank/{RankEquality, FrobeniusGraphs, QuotientShtuka, FrobeniusModuli}.lean`,
 modules `Vendor.Whole.Dec20.BsdRank.*`, namespace `RH.BsdRank`. Axioms: `Axioms.lean`, `AxiomsGraphs.lean`,
 `AxiomsQuotient.lean`, `AxiomsModuli.lean`, outputs `axioms.out`, `axioms_graphs.out`, `axioms_quotient.out`,
@@ -184,6 +190,61 @@ from `W` to the reduction of an `E/ℚ` (Mathlib's `reduction` in `LFunction.lea
 lattices to different points (the lattices of `ℤ²` carry no point of `E`); the global Frobenius equation
 (`FrobeniusEquation`, Galois representations), which the point form does not give; the restrictions of sections, which
 the paper's argument varies and this moduli does not see.
+
+## The port of OpenAI's proof (Tom: "port it", "you don't need all of it", "just copy and past", "and figureing it out")
+
+- **The closure, walked.** `walk_closure.py` follows the imports of `OAI.NumberTheory.BSD.WeakBSD` at openai/math
+  `82134501` file by file (raw.githubusercontent.com; the first pass used the API and hit its limit of 5,000 requests an
+  hour, so 1,188 files showed as not found until the second pass). Result, `upstream/oai/closure.tsv`: **14,694 modules,
+  2.09 million lines, 80 MB**, importing only Mathlib, Lean core and Std (none of their ~60 other packages). By
+  `weakBSD`'s four direct imports: `BSD.RADCOM` 14,599 modules (13,231 only its own), `RankCircuits.LT.Coda` 1,367,
+  `Transcendence.Modularity.GalEC.EulerProof` 97, `RankCircuits.XL.Classic.Song` 5. Against `Ports/OpenaiErh`: 203
+  identical, 113 differing only by our `-- PORT:` repairs, 24 whose upstream text changed since our copy (all in
+  `Transcendence/Tensor/Diagonal` and `Tensor/WireGeometry/Crossing`), 14,354 new.
+- **Same Mathlib** as the Beal port (`d13f23b7`), Lean v4.34.1.
+- **Copied** into `Ports/OpenaiErh/OAI/` with paths kept: the 14,354 new files and the new upstream text of the 24
+  (`MANIFEST.sha256`, sha256 of each as copied, before repairs). The 113 were left with our repairs.
+- **Repairs.** `../../plans_2026-12-12/openai_erh/port/port_edits.py` (shim imports, `Mathlib.Basic.X`, tensor zero
+  cases, its file edits) changed 1,586 files; `bsd_port_edits.py` (this folder) maps five Mathlib modules absent here:
+  `Analysis.Matrix.MeasurableSpace` → `OAI.PortMatrixMeasurable` (their file stated verbatim in the port, one proof
+  line for `Measurable.of_eval`), `Topology.Algebra.Group.Order` and `.ContinuousDiv` → `Group.Basic` (every name
+  checked present), `Measure.Dirac.Basic` → `Measure.Dirac`, `ConvexSpace.CompactSpaceStdSimplex` →
+  `Analysis.Convex.StdSimplex`, with `isCompact_finiteSimplex` proved by Mathlib's `isCompact_stdSimplex` (their set
+  is `stdSimplex ℝ I`). Build failures are repaired as they come, each marked `-- PORT:`, no statement changed.
+- **Scan.** No `sorry`, `admit`, `axiom`, `native_decide`, `implemented_by`, `unsafe`, `ofReduceBool`, `#eval` or
+  `debug.skipKernelTC` in code. `extern` occurs only as a theorem name (`Batch/Extern.lean`). `partial def`: 207, in 94
+  files, every one inside a `meta section` (tactic code; `Ports/OpenaiErh` already held 36 from the ERH and abc ports).
+  88 files (610 KB) contain metaprogramming (tactics, `elab`, `macro`, attributes); they build proof terms that the
+  kernel checks. They were scanned, not read end to end, as in the earlier ports.
+- **Build.** First pass `../../plans_2026-12-12/openai_erh/port/lake_cone.py` (logs moved here as `bsd_status_pass1.txt`,
+  `bsd_failures_pass1.log`), then `bsd_cone.py` (this folder: the same driver, retrying a failed module once its file
+  is edited; `bsd_status.txt`, `bsd_failures.log`). `lake build` four modules at a time in import order.
+- **Where it stopped (2026-12-20, build stopped by Tom).** 6,049 of 14,688 modules built (the cone plus
+  `OAI.PortGCongr`); 37 modules failed on the way and 36 were repaired and built; the last, `RankCircuits.Spectral.Sale`,
+  failed and was not looked at; `OAI.NumberTheory.BSD.WeakBSD` is not built. `BSD/RADCOM` (13,231 modules of its own)
+  is mostly unbuilt.
+- **Repairs made during the build** (each `-- PORT:` with their text): `Measure.map_smul` without side goal;
+  `TensorProduct.induction_on`; `LinearMapClass.linearMap` for `LinearMap.ofClass`; `MvPolynomial.coeff_*` for
+  `AddMonoidAlgebra.coeff_*`; `IsNonarchimedean.apply_{nat,int}Cast_le_one`, `add_eq_*` and `apply_sum_eq_of_lt` without
+  their side arguments (applied to every use in the cone at once); `Finset.prod_le_prod`/`prod_le_one` with the
+  nonnegativity argument; extra `Real.instLE` goals from `convert` closed by `rfl`; `Subsingleton.elim` for an
+  `Algebra ℚ` goal; `Finset.sum_apply` for an ambiguous `sum_apply`; `if_false`/`↓reduceIte` where `ite_false` no longer
+  fires; `gcongr` side goals. `OAI.PortGCongr` restates `Nat.pow_le_pow_right` with `0 < n` and tags it
+  `@[gcongr high]`, as their Mathlib tags it; 548 unbuilt files that use `gcongr` import it.
+- **Two changes beyond proofs.** (1) `Zeta/Lattice.lean` (`lat_apply`) and `Zeta/Point.lean` (`meas_mk`,
+  `meas_of_mk`, `meas_shift`): their `omit [NumberField K] in` cannot be kept at our pin (the definitions use the
+  instance), so these lemmas take `[NumberField K]`. (2) `Measure.map`: at their pin it is a probability measure for
+  every `f` (their definition sends a non-measurable `f` to a Dirac mass); at ours only for measurable `f`. Two
+  instances (`Window/Heat/Pair.lean`, `Window/Lap/Law.lean`) now prove measurability; any statement of theirs about
+  `μ.map f` for a non-measurable `f` would mean something else here.
+- **Diff.** `port_diff.txt` is the full diff of `Ports/OpenaiErh` against the upstream text for the 2,195 files that
+  differ. The fetched upstream copies (`upstream/oai/files/`, 105 MB) are not committed, as in the Beal port; `MANIFEST.sha256`
+  and `upstream/oai/closure.tsv` (with each blob sha) pin them, and `walk_closure.py` refetches them.
+- **Tom's rule this port went against** (memory, "outside proof = spec"): their statements are the specification and
+  the proof is re-done on our objects; their tree is not imported. `Skeleton.lean` (this folder) is that start: their top
+  layer (`MainStatement`, `Upper`, `Lower`, `Arithmetic` = `RankBound ∧ EllipticRH ∧ Radial`, `CompletionExistence`)
+  word for word, `of_bounds` proved, the rest named `sorry` nodes (`tendsto_mul_logDeriv`, `rankBound_of_radial`,
+  `completionExistence`, `radial`, `ellipticRH`, `lower`, `upper_of_nodes`). It compiles.
 
 ## Open
 
