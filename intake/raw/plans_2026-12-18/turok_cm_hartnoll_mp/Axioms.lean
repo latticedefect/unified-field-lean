@@ -47,6 +47,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.E8HarmonicTheta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.E8Jitterbug
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeTau
 import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeTauWire
+import Vendor.Whole.Dec18.TurokCmHartnollMp.DeltaEuler
 
 #print axioms RH.HeckeHoles.quad_no_root_iff
 #print axioms RH.HeckeHoles.quad_two_roots_iff
@@ -894,3 +895,28 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeTauWire
 #print axioms RH.HeckeTau.gap24_sigma_unconditional
 #print axioms RH.HeckeTau.gap24_leech_unconditional
 #print axioms RH.HeckeTau.jitter_eq_sym2
+#print axioms RH.HeckeTau.tau_zero
+#print axioms RH.HeckeTau.tau_one
+#print axioms RH.HeckeTau.tauAF_apply
+#print axioms RH.HeckeTau.tauAF_eq_euler
+#print axioms RH.HeckeTau.tau_isMultiplicative
+#print axioms RH.HeckeTau.tau_mul_of_coprime
+#print axioms RH.HeckeTau.tau_prime_pow
+#print axioms RH.HeckeTau.hasSum_LDelta
+#print axioms RH.HeckeTau.tau_isBigO
+#print axioms RH.HeckeTau.summable_tau_div
+#print axioms RH.HeckeTau.termD_one
+#print axioms RH.HeckeTau.termD_zero
+#print axioms RH.HeckeTau.termD_mul
+#print axioms RH.HeckeTau.natCast_pow_cpow
+#print axioms RH.HeckeTau.termD_prime_pow
+#print axioms RH.HeckeTau.eulerCoeff_tsum_mul
+#print axioms RH.HeckeTau.hasProd_LDelta
+#print axioms RH.HeckeTau.hasSum_local
+#print axioms RH.HeckeTau.localFactor_eq
+#print axioms RH.HeckeTau.hasProd_LDelta_holes
+#print axioms RH.HeckeTau.LDelta_ne_zero
+#print axioms RH.HeckeTau.deltaEulerNonvanishing
+#print axioms RH.HeckeTau.lemmaA_leech_unconditional
+#print axioms RH.HeckeTau.riemannHypothesis_iff_leechLock_unconditional
+#print axioms RH.HeckeTau.zeta_eq_zero_iff_leechLock_unconditional

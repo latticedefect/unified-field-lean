@@ -3483,6 +3483,7 @@ import Vendor.Whole.Dec18.TurokCmHartnollMp.BrandtCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CayleyDickson
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta
 import Vendor.Whole.Dec18.TurokCmHartnollMp.CornerSeam
+import Vendor.Whole.Dec18.TurokCmHartnollMp.DeltaEuler
 import Vendor.Whole.Dec18.TurokCmHartnollMp.DirichletCells
 import Vendor.Whole.Dec18.TurokCmHartnollMp.DworkCoeff
 import Vendor.Whole.Dec18.TurokCmHartnollMp.E8HarmonicTheta

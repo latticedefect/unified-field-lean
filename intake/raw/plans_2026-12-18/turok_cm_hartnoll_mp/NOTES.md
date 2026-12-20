@@ -709,7 +709,13 @@ alone (peak 5.5 GB).
   `q^p` coefficient gives the relation.
 `HeckeTauWire.lean` applies it: `jitter_eq_sym2`, the jitterbug on `E8` per line is `p⁵ + p⁴ + p² + p + τ(p)²/p⁸`; and
 `gap24_sigma_unconditional`, `gap24_leech_unconditional`, the rank-24 gap at every prime. 33 theorems in the two modules,
-standard axioms. Memory: the module builds at 6.5 GB. A first
+standard axioms.
+
+**`L(Δ, s)` as one Hecke hole per prime** (Tom: "Wire it"). `DeltaEuler.lean` wires `hecke_eigen` into OpenAI's
+`Modularity/Euler.lean` (in `Ports`): `τ = euler (τ(p)) (p¹¹)`, so `τ` is multiplicative. With Mathlib's Euler product
+and Hecke's bound, `L(Δ, w) = ∏_p (1 − τ(p)p^{−w} + p^{11−2w})⁻¹` and `L(Δ, w) ≠ 0` for `Re w > 7`. That proves
+`RH.LeechLock.DeltaEulerNonvanishing`, the input the Leech lock carried since 2026-11-17. Inventory and details in
+`EULER_IN_TREE.md`. Memory: the module builds at 6.5 GB. A first
 version ran the machine out of memory (2026-12-19). Unifying `Finset.sum_add_distrib` directly against `oldRoots`, which
 is built on the concrete shell `shell 1` (a filter of `[−8, 8]⁸`), made Lean unfold it. Proving the split for arbitrary
 root sets and then applying it (`split_gen`) builds in 10 s.

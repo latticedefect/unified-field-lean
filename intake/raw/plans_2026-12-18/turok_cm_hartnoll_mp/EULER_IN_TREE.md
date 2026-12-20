@@ -52,3 +52,19 @@ These statements take it as a hypothesis:
   `HeckeTau.gap24_*_unconditional`.
 
 None of these is stated as one theorem on the neighbour operator across all dimensions.
+
+## Wired (2026-12-20, Tom: "Wire it")
+
+`Vendor/Whole/Dec18/TurokCmHartnollMp/DeltaEuler.lean` (`RH.HeckeTau`, 25 theorems, standard axioms; it compiles
+OpenAI's `Modularity/Euler.lean` from `Ports`, 2.1 GB, and builds at 5.8 GB):
+- `tauAF_eq_euler`: `τ = euler (τ(p)) (p¹¹)`, from `eq_euler_iff` and `hecke_eigen`.
+- `tau_mul_of_coprime`: Mordell's multiplicativity.
+- `tau_prime_pow`: the local coefficients are `eulerCoeff`, one hole per prime.
+- `hasSum_LDelta`, `summable_tau_div`: absolute convergence for `Re w > 7`.
+- `hasProd_LDelta_holes`: `L(Δ, w) = ∏_p (1 − τ(p)p^{−w} + p^{11−2w})⁻¹`.
+- `LDelta_ne_zero`: `L(Δ, w) ≠ 0` for `Re w > 7`.
+- `deltaEulerNonvanishing`: `RH.LeechLock.DeltaEulerNonvanishing` proved.
+- `lemmaA_leech_unconditional`, `riemannHypothesis_iff_leechLock_unconditional`,
+  `zeta_eq_zero_iff_leechLock_unconditional`: the lock route without its hypothesis.
+Still open on the lock side: `F16EulerNonvanishing` (`E₄Δ`, weight 16). The same route applies, through `heckeMF` in
+weight 16 and `S₁₆ = ℂ E₄Δ`. The two `TieOut` statements that take `DeltaEulerNonvanishing` can now be applied to it.
