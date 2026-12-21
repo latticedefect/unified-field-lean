@@ -1,6 +1,6 @@
 # billiard_bound: the energy bound on Hartnoll–Yang's table
 
-Tom, 2026-12-21: "what would you need to prove quantum gravity", then "Build the bound", then "Prove they exist", then (on the Hecke eigenfunction) "Build it".
+Tom, 2026-12-21: "what would you need to prove quantum gravity", then "Build the bound", then "Prove they exist", then (on the Hecke eigenfunction) "Build it", then "Prove it symmetric".
 
 Hartnoll–Yang (arXiv:2502.02661 eq. 4–6, read in `plans_2026-12-18/turok_cm_hartnoll_mp/HARTNOLL_READING.md`): near a
 spacelike singularity Einstein's equations at one point of space are a particle on the table `0 ≤ x ≤ ½`, `x² + y² ≥ 1`.
@@ -8,7 +8,7 @@ The Wheeler–DeWitt wave solves `−y²Δψ = λψ`, `λ = s(1 − s)`, with `�
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/BilliardBound/`, namespace `RH.BilliardBound`, 337 theorems and 63 definitions and instances,
+`Vendor/Whole/Dec21/BilliardBound/`, namespace `RH.BilliardBound`, 393 theorems and 77 definitions and instances,
 standard axioms (`Axioms.lean`, output `axioms.out`). Each module compiles in about 10 s at about 6.5 GB, most of it
 imports.
 
@@ -31,7 +31,10 @@ imports.
 | `HeckeCount` | 15 | the maps `(az + b)/d`; an image of the tile meets at most `n⁴` copies of it (`lintegral_comp_le`) |
 | `Hecke` | 23 | `T_p` on functions: keeps odd functions odd (`heckeOp_odd`); `T_p T_q = T_{pq}` (`heckeOp_heckeOp`) |
 | `HeckeOperator` | 20 | `T_p` on `L²(tile)`, commuting with the smoothing operator, the Laplacian and `T_q` |
-| `HeckeWave` | 4 | `exists_common_eigenvector`, `exists_hecke_wave` |
+| `HeckeWave` | 4 | `exists_common_eigenvector`, `exists_hecke_wave` (with `λ_p` real) |
+| `HeckeCoset` | 28 | the coset matrices `rmat p k`; every integer matrix of determinant `±p` is `B · rmat p k` (`hnf_exists`), uniquely (`hnf_unique`); integer matrices acting on `ℍ`, the adjugate as inverse (`nact_adj`) |
+| `HeckeReindex` | 14 | at a point, the pairs `(k, g)` with `α_k⁻¹ g u` in the tile are the cosets (`coset_sum`) |
+| `HeckeSymm` | 14 | `T_p` symmetric: `heckeOp_symm`, `Hop_symm`, `Hop_isSymmetric` |
 
 ## The result
 
@@ -93,11 +96,28 @@ The rank-one integral in step 3 is the idea of a private lemma in OpenAI's `Rank
    invariant subspace of least dimension is inside every eigenspace it meets. `Existence` was split into
    `eigen_of_vector` and `wave_of_eigen` so the same last steps serve both theorems.
 
+## `T_p` is symmetric (Tom: "Prove it symmetric")
+
+`heckeOp_symm`: `∫_tile (T_p F) Ḡ dμ = ∫_tile F (T_p G)‾ dμ` for odd `F`, `G` square-integrable on the tile; so `T_p` is a
+symmetric operator on `L²(tile)` (`Hop_isSymmetric`) and the `λ_p` of `exists_hecke_wave` are real.
+1. **One coset at a time** (`setIntegral_eq_psiK`). `∫_tile F(α_k z) Ḡ(z)` with `w = α_k z` is an integral over `ℍ` of
+   `F(w) Ḡ(α_k⁻¹ w)` on `α_k · tile`. Its absolute value is bounded by `lintegral_comp_le`, so it is integrable.
+2. **Unfold** over the copies `g · tile` (Mathlib's `IsFundamentalDomain.integral_eq_tsum'`) and swap sum and integral
+   (`integral_tsum`): the left side is `∫_tile F(u) ∑_k ∑_g χ(g) Ḡ(α_k⁻¹ g u)`, over the `g` with `α_k⁻¹ g u` in the tile.
+3. **Reindex** at almost every `u` (`coset_sum`). Write `adj(α_k) A_g = B · α_{k'}` in normal form; then
+   `α_k⁻¹ g u = B α_{k'} u`, `B` is the one element of `W` that moves `α_{k'} u` into the tile, and the signs `χ(g)`,
+   `det B` cancel. Uniqueness of the normal form makes `(k, g) ↦ k'` injective; the normal form of `adj(A_h α_{k'})` makes
+   it onto. So the double sum is `∑_{k'} Ḡ(α_{k'} u) = (T_p G)‾(u)`.
+4. The normal form for determinant `p` is Mathlib's reduction of matrices of fixed determinant
+   (`FixedDetMatrices.induction_on`); determinant `−p` goes through `z ↦ −z̄`.
+
+No subgroup of finite index and no fundamental domain other than the tile was needed: the sum over the cosets is taken
+pointwise, after unfolding.
+
 ## What it needs
 
 - **How many waves.** One is proved. That there are infinitely many, that they span `L²(tile)`, and Weyl's law are not.
-- **The `L`-function.** The `λ_p` are not shown to be real (that needs `T_p` symmetric on the table), nor tied to the
-  Fourier coefficients of `ψ` (that needs the expansion in `K_{ir}` Bessel functions). `T_{p²}` and the relation at
+- **The `L`-function.** The `λ_p` are real (`heckeOp_symm`). They are not tied to the Fourier coefficients of `ψ` (that needs the expansion in `K_{ir}` Bessel functions). `T_{p²}` and the relation at
   `p²` are not built. `|λ_p| ≤ 2√p` is the Ramanujan–Petersson conjecture, open for Maass forms (from memory, the best
   bound is Kim–Sarnak's exponent `7/64`).
 - `RH.SelbergHalf.hilbertPolya_half` asks for an operator from a space to itself; `wave_on_half_line` goes through

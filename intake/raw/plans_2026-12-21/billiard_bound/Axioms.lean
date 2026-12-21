@@ -60,3 +60,12 @@ import Vendor.Whole.Dec21.BilliardBound.HeckeWave
 #print axioms RH.BilliardBound.exists_common_eigenvector
 #print axioms RH.BilliardBound.exists_hecke_eigenfunction
 #print axioms RH.BilliardBound.exists_hecke_wave
+#print axioms RH.BilliardBound.hnf_exists
+#print axioms RH.BilliardBound.hnf_unique
+#print axioms RH.BilliardBound.nact_adj
+#print axioms RH.BilliardBound.rho_eq_rho
+#print axioms RH.BilliardBound.coset_sum
+#print axioms RH.BilliardBound.setIntegral_eq_psiK
+#print axioms RH.BilliardBound.heckeOp_symm
+#print axioms RH.BilliardBound.Hop_symm
+#print axioms RH.BilliardBound.Hop_isSymmetric

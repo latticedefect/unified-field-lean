@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec21.BilliardBound.HeckeOperator
+import Vendor.Whole.Dec21.BilliardBound.HeckeSymm
 
 /-!
 # A Hecke eigenform on Hartnoll–Yang's table
@@ -9,8 +9,8 @@ import Vendor.Whole.Dec21.BilliardBound.HeckeOperator
 * `exists_hecke_eigenfunction`: on a nonzero eigenspace of the squared smoothing operator, the Laplacian and every
   `T_p` act and commute (`Kop_Hop`, `Lop_Hop`, `Hop_comm`), so they have a common eigenvector.
 * `exists_hecke_wave`: the wave of `RH.BilliardBound.exists_wave` can be taken to satisfy, for every prime `p`,
-  `ψ(pz) + ∑_{j<p} ψ((z + j)/p) = λ_p ψ(z)`, and for distinct primes
-  `∑_{ad = pq, 0 ≤ b < d} ψ((az + b)/d) = λ_p λ_q ψ(z)`.
+  `ψ(pz) + ∑_{j<p} ψ((z + j)/p) = λ_p ψ(z)` with `λ_p` real (`T_p` is symmetric, `RH.BilliardBound.Hop_isSymmetric`),
+  and for distinct primes `∑_{ad = pq, 0 ≤ b < d} ψ((az + b)/d) = λ_p λ_q ψ(z)`.
 
 On the proof path: a wave with Hecke eigenvalues at every prime, the input an `L`-function of the wave is built from.
 -/
@@ -65,7 +65,8 @@ noncomputable def HopP (p : {p : ℕ // p.Prime}) : H →L[ℂ] H := @Hop p.1 �
 /-- **A smoothed function that is an eigenfunction of the Laplacian and of every Hecke operator.** -/
 theorem exists_hecke_eigenfunction : ∃ (g : H) (ν : ℂ) (lam : ℕ → ℂ), (∃ z ∈ tile, psi g z ≠ 0) ∧
     (∀ z : ℍ, Lh (psi g) z = ν * psi g z) ∧
-    ∀ (p : ℕ) [Fact p.Prime] (z : ℍ), heckeOp p (fun w : ℍ => psi g w) z = lam p * psi g z := by
+    (∀ (p : ℕ) [Fact p.Prime] (z : ℍ), heckeOp p (fun w : ℍ => psi g w) z = lam p * psi g z) ∧
+    ∀ (p : ℕ) [Fact p.Prime], (lam p).im = 0 := by
   obtain ⟨μ, hμ, hμ0⟩ : ∃ μ : ℂ, Module.End.HasEigenvalue (Pop : Module.End ℂ H) μ ∧ μ ≠ 0 := by
     by_contra hc
     push Not at hc
@@ -118,19 +119,25 @@ theorem exists_hecke_eigenfunction : ∃ (g : H) (ν : ℂ) (lam : ℕ → ℂ),
   obtain ⟨-, hrep, hne, hL⟩ := eigen_of_vector hμ0 hv0' hKv hLv
   set g : H := Kop (μ⁻¹ • (v : H)) with hg
   let lam : ℕ → ℂ := fun p => if hp : p.Prime then Classical.choose (hcv (some ⟨p, hp⟩)) else 0
-  refine ⟨g, ν, lam, hne, hL, fun p _ z => ?_⟩
-  have hp : p.Prime := Fact.out
-  have hc1 : Hop p (v : H) = lam p • (v : H) := by
+  have hc1 : ∀ (p : ℕ) [Fact p.Prime], Hop p (v : H) = lam p • (v : H) := by
+    intro p _
+    have hp : p.Prime := Fact.out
     have h := Classical.choose_spec (hcv (some ⟨p, hp⟩))
     have h2 := congrArg Subtype.val h
     simp only [B, LinearMap.restrict_coe_apply, Submodule.coe_smul] at h2
     simp only [lam, dif_pos hp]
     exact h2
+  have hreal : ∀ (p : ℕ) [Fact p.Prime], (lam p).im = 0 := by
+    intro p _
+    have hev : Module.End.HasEigenvalue (Hop p : Module.End ℂ H) (lam p) :=
+      Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.2 (hc1 p), hv0'⟩
+    exact Complex.conj_eq_iff_im.1 ((Hop_isSymmetric p).conj_eigenvalue_eq_self hev)
+  refine ⟨g, ν, lam, hne, hL, fun p _ z => ?_, hreal⟩
   have hEv : E (v : H) =ᵐ[volume] fun z : ℍ => psi g z := E_ae (psi_odd g) hrep
   have h1 : heckeOp p (fun w : ℍ => psi g w) =ᵐ[volume.restrict tile] fun z : ℍ => lam p * psi g z := by
     filter_upwards [ae_restrict_of_ae (heckeOp_ae p hEv), Hop_ae p (v : H), Lp.coeFn_smul (lam p) (v : H), hrep]
       with z a b d e
-    rw [← a, ← b, hc1, d, Pi.smul_apply, e, smul_eq_mul]
+    rw [← a, ← b, hc1 p, d, Pi.smul_apply, e, smul_eq_mul]
   have hodd : Odd fun z : ℍ => lam p * psi g z := fun a z => by
     have h := psi_odd g a z
     simp only at h
@@ -142,7 +149,7 @@ theorem exists_hecke_eigenfunction : ∃ (g : H) (ν : ℂ) (lam : ℕ → ℂ),
 /-- **A Hecke wave exists.** There is a nonzero smooth function `ψ` on the upper half plane, invariant under `SL₂(ℤ)`
 and odd under `z ↦ −z̄`, that vanishes on the three walls of Hartnoll–Yang's table and has finite energy on it, with
 `−y²Δψ = s(1 − s)ψ`, `Re s = ½` and `(Im s)² ≥ 4π² − ¼`, and numbers `λ_p` with
-`ψ(pz) + ∑_{j<p} ψ((z + j)/p) = λ_p ψ(z)` for every prime `p` and, for distinct primes,
+`ψ(pz) + ∑_{j<p} ψ((z + j)/p) = λ_p ψ(z)` for every prime `p`, `λ_p` real, and, for distinct primes,
 `∑_{ad = pq, 0 ≤ b < d} ψ((az + b)/d) = λ_p λ_q ψ(z)`. -/
 theorem exists_hecke_wave : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ),
     (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ Walls ψ ∧ IntegrableOn (energy ψ) table ∧
@@ -153,8 +160,9 @@ theorem exists_hecke_wave : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ)
     (∀ p : ℕ, p.Prime → ∀ z : ℍ, ψ (p * z) + ∑ j ∈ Finset.range p, ψ ((z + j) / p) = lam p * ψ z) ∧
     (∀ p q : ℕ, p.Prime → q.Prime → p ≠ q → ∀ z : ℍ,
       ψ (p * q * z) + ∑ b ∈ Finset.range p, ψ ((q * z + b) / p) + ∑ b ∈ Finset.range q, ψ ((p * z + b) / q) +
-        ∑ b ∈ Finset.range (p * q), ψ ((z + b) / (p * q)) = lam p * lam q * ψ z) := by
-  obtain ⟨g, ν, lam, hne, hL, hH⟩ := exists_hecke_eigenfunction
+        ∑ b ∈ Finset.range (p * q), ψ ((z + b) / (p * q)) = lam p * lam q * ψ z) ∧
+    (∀ p : ℕ, p.Prime → (lam p).im = 0) := by
+  obtain ⟨g, ν, lam, hne, hL, hH, hreal⟩ := exists_hecke_eigenfunction
   obtain ⟨s, h⟩ := wave_of_eigen g ν hne hL
   have hprime : ∀ p : ℕ, p.Prime → ∀ z : ℍ,
       psi g (p * z) + ∑ j ∈ Finset.range p, psi g ((z + j) / p) = lam p * psi g z := by
@@ -164,7 +172,8 @@ theorem exists_hecke_wave : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ)
     simp only [heckeOp, RH.HeckeTau.coe_up, RH.HeckeTau.coe_down, Int.cast_natCast] at h1
     exact h1
   refine ⟨psi g, s, lam, h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2.1,
-    h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2, hprime, fun p q hp hq hpq z => ?_⟩
+    h.2.2.2.2.2.2.2.1, h.2.2.2.2.2.2.2.2, hprime, fun p q hp hq hpq z => ?_,
+    fun p hp => by haveI : Fact p.Prime := ⟨hp⟩; exact hreal p⟩
   haveI : Fact p.Prime := ⟨hp⟩
   haveI : Fact q.Prime := ⟨hq⟩
   have hfun : heckeOp q (fun w : ℍ => psi g w) = fun w : ℍ => lam q * psi g w := funext (hH q)

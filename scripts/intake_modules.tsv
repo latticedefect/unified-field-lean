@@ -1523,3 +1523,6 @@ Vendor.Whole.Dec21.BilliardBound.HeckeCount	Vendor/Whole/Dec21/BilliardBound/Hec
 Vendor.Whole.Dec21.BilliardBound.Hecke	Vendor/Whole/Dec21/BilliardBound/Hecke.lean		.			
 Vendor.Whole.Dec21.BilliardBound.HeckeOperator	Vendor/Whole/Dec21/BilliardBound/HeckeOperator.lean		.			
 Vendor.Whole.Dec21.BilliardBound.HeckeWave	Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean		.			
+Vendor.Whole.Dec21.BilliardBound.HeckeCoset	Vendor/Whole/Dec21/BilliardBound/HeckeCoset.lean		.			
+Vendor.Whole.Dec21.BilliardBound.HeckeReindex	Vendor/Whole/Dec21/BilliardBound/HeckeReindex.lean		.			
+Vendor.Whole.Dec21.BilliardBound.HeckeSymm	Vendor/Whole/Dec21/BilliardBound/HeckeSymm.lean		.			
