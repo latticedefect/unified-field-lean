@@ -738,7 +738,7 @@ and "compression is the dimensional reduction".
   from graph combinatorics (rank 16, two classes) to the action of `T_p` on `W(E8)`-invariant degree-8 harmonics. Its
   eigenvalue there is `RH.HeckeTau.jitter_eq_sym2`: `p⁵ + p⁴ + p² + p + τ(p)²/p⁸`.
 - Ramanujan at `p` is the bound on that single eigenvalue, `τ(p)²/p⁸ ≤ 4p³`. The old roots give the main term exactly,
-  `p⁵ + p⁴ + p³ + p² + p + 1` per line (`RH.E8Jitterbug.old_part`). All of `τ` is in the new roots. Their sums over the
+  `p⁵ + p⁴ + p³ + p² + p + 1` summed over the lines in units of `E8`'s own sum (`RH.E8Jitterbug.old_part`). All of `τ` is in the new roots. Their sums over the
   `N_p ≈ p⁶` neighbours must cancel down to size `p³ = √N_p`: at `p = 5` the fluctuation `λ₅ − (p⁵ + ⋯ + p)` is `−65.3`,
   and the largest single neighbour's new-root sum is `0.70` of `E8`'s (receipt `2026-12-21_one_class_bound`).
 - Pieces to find or build first (search the tree before building):

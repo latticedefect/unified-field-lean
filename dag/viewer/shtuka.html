@@ -307,15 +307,15 @@ header.top nav a[aria-current="true"]{color:var(--ink);background:var(--soft)}
   <a class="home" href="index.html">rh-lean viewer</a>
   <span class="ttl">The shtuka, geometrically</span>
   <nav aria-label="Panels">
-    <a href="#shtuka">Shtuka</a><a href="#ladder">Ladder</a><a href="#ladders">Three ladders</a><a href="#turyn">Turyn</a><a href="#twist">Twist</a><a href="#jitterbug">Jitterbug</a><a href="#hole">Black hole</a><a href="#frey">Frey</a><a href="#abc">abc</a><a href="#ads">Horizon</a><a href="#tree">Tree</a><a href="#lucas">Lucas</a><a href="#codes">Codes</a><a href="#mass">Mass law</a>
+    <a href="#shtuka">Shtuka</a><a href="#ladder">Ladder</a><a href="#ladders">Three ladders</a><a href="#turyn">Turyn</a><a href="#twist">Twist</a><a href="#jitterbug">Jitterbug</a><a href="#hole">Black hole</a><a href="#hecke8">Hecke on E₈</a><a href="#frey">Frey</a><a href="#abc">abc</a><a href="#ads">Horizon</a><a href="#tree">Tree</a><a href="#lucas">Lucas</a><a href="#codes">Codes</a><a href="#mass">Mass law</a>
   </nav>
 </header>
 
 <main>
 <section id="shtuka" class="hero">
-  <p class="kicker"><i></i>The record's current reading, 14 December 2026: a picture to test, not a theorem</p>
+  <p class="kicker"><i></i>The record's current reading, 21 December 2026: a picture to test, not a theorem</p>
   <h1>The shtuka, geometrically</h1>
-  <p class="lede">What the shtuka likely is, put together from what the tree proved today: a lattice with legs at the places of ℚ, a Frobenius equation, Frobenius pairs that turn at good primes and stretch at bad ones, and rungs built from one tensor and one twist. Every claim carries its status. Hover a status to see its Lean name.</p>
+  <p class="lede">What the shtuka likely is, put together from what the tree proved today: a lattice with legs at the places of ℚ, ∞ included, a Frobenius equation, Frobenius pairs that turn at good primes and stretch at bad ones, rungs built from one tensor and one twist, and Hecke moving E₈ among its neighbours. Every claim carries its status. Hover a status to see its Lean name.</p>
   <div class="legend" id="legend"></div>
   <div class="hero2">
     <figure class="fig hero-fig">
@@ -494,7 +494,25 @@ header.top nav a[aria-current="true"]{color:var(--ink);background:var(--soft)}
       </figure>
     </div>
   </div>
-  <p class="cap src">Matter angles: cos θ = a(p)/(2p<sup>(w−1)/2</sup>) for the weight-w cusp form, a(p) computed here from q-expansions (Δ = q∏(1 − qⁿ)²⁴; E₄Δ, E₆Δ, E₄²Δ, E₄E₆Δ), drawn at q = p. Rank 16 matter is the Δ block (Chenevier–Lannes, cited in <code>RH.ShtukaMassLaw</code>); rank 24 shows the five Eisenstein modes of <code>RH.Rank24Ladder</code>; rank 8 has no matter (<code>RH.ShtukaFamily.rank8_only_photon</code>). Ergosurfaces r = M ± √(M² − a² cos²θ) from <code>RH.KerrComplexTime</code>.</p>
+  <p class="cap src">Matter angles: cos θ = a(p)/(2p<sup>(w−1)/2</sup>) for the weight-w cusp form, a(p) computed here from q-expansions (Δ = q∏(1 − qⁿ)²⁴; E₄Δ, E₆Δ, E₄²Δ, E₄E₆Δ), drawn at q = p. Rank 16 matter is the Δ block (Chenevier–Lannes, cited in <code>RH.ShtukaMassLaw</code>); rank 24 shows the five Eisenstein modes of <code>RH.Rank24Ladder</code>; rank 8 has no matter in plain weight (<code>RH.ShtukaFamily.rank8_only_photon</code>); with the degree-8 harmonic Δ enters, see <a href="#hecke8">Hecke on E₈</a>. Ergosurfaces r = M ± √(M² − a² cos²θ) from <code>RH.KerrComplexTime</code>.</p>
+</section>
+
+<section id="hecke8">
+  <h2>Hecke on E₈: the one class in motion</h2>
+  <p class="cap">At rank 8 the genus is one class, so Hecke at p moves E₈ to its N<sub>p</sub> Kneser neighbours, each a rotated copy of E₈. Weighted by the degree-8 harmonic (y₀ + iy₁)⁸, the sum over the neighbours' roots is the Hecke operator T(p²) on Δ. Summed over the neighbours, in units of E₈'s own sum 30720, it is λ<sub>p</sub> = p⁵ + p⁴ + p² + p + τ(p)²/p⁸. The roots the neighbours keep from E₈ give the main term p⁵ + ⋯ + p + 1 exactly. The new roots carry all of τ. The one class bounds each neighbour by E₈'s own sum, so |λ<sub>p</sub>| ≤ N<sub>p</sub>. That allows τ(p)²/p¹¹ up to 4cosh²(3η<sub>p</sub>), a boost of three vacuum rapidities η<sub>p</sub> = ½ log p. Ramanujan allows 4cos²θ, a pure rotation. Getting from the one to the other takes cancellation between neighbours.</p>
+  <div class="stline" id="st-hecke8"></div>
+  <div class="controls"><div class="ctl">Prime <span class="seg" id="h8Seg"></span></div></div>
+  <div class="g-2">
+    <figure class="fig">
+      <h4>Room for τ(p)²/p¹¹ at the odd primes to 37</h4>
+      <p class="fc">Log scale in 1 + x, x = τ(p)²/p¹¹. Grey: what the one class allows, 4cosh²(3η<sub>p</sub>) = (p³ + 1)²/p³. Amber: the Ramanujan window, x = 4cos²θ ≤ 4. Dot: τ(p) from Δ = q∏(1 − qⁿ)²⁴, computed here.</p>
+      <svg id="h8S" viewBox="0 0 640 400" role="img" aria-label="The one-class bound against the Ramanujan window, prime by prime"></svg>
+    </figure>
+    <div>
+      <dl class="read" id="h8Read"></dl>
+    </div>
+  </div>
+  <p class="cap src">Lean: <code>RH.E8Jitterbug.neighbour_roots</code>, <code>old_part</code>, <code>jitter_eq</code>; <code>RH.HeckeTau.hecke_eigen</code>, <code>tau_sq</code>, <code>jitter_eq_sym2</code>; <code>RH.ShtukaFamily.photonCount_isotropic</code> (N<sub>p</sub> = photonCount 8 p); <code>RH.BoostRotation.rapidity</code>; <code>RH.LisiTriality.e8_defect_eq_tau_all</code>. The bound |λ<sub>p</sub>| ≤ N<sub>p</sub> is derived on this page from those statements and is not a Lean theorem. Its sharpness is measured in the receipt <code>compute/receipts/2026-12-21_one_class_bound</code> (p = 3, 5; verdict negative for the one-class route). Ramanujan |τ(p)| ≤ 2p<sup>11/2</sup> is Deligne's theorem, cited; the tree takes it as a hypothesis (<code>RH.PhaseIndependence.tau_sq_le_of_deligne</code>).</p>
 </section>
 
 <section id="frey">
@@ -1155,7 +1173,7 @@ function renderHole(){
    <dt>λ = 2√q cos θ</dt><dd>${fx(R*sel.c,5)}</dd>
    <dt>lag cosh η − cos θ</dt><dd>${fx(ch-sel.c,5)}</dd>
    <dt>gap (q + 1) − λ = 2√q (cosh η − cos θ)</dt><dd>${fx(q+1-R*sel.c,5)}</dd>`;}
-  else rows+=`<dt>matter</dt><dd><small>${r===32?'not in the tree at rank 32':'none at rank 8'}</small></dd>`;
+  else rows+=`<dt>matter</dt><dd><small>${r===32?'not in the tree at rank 32':'none in plain weight at rank 8; Δ enters through the degree-8 harmonic (<a href="#hecke8">Hecke on E₈</a>)'}</small></dd>`;
   rows+=`<div class="sep"></div><dt>rank ${n} photon: outer pair 1, p${sup(n-2)}; velocity (p${sup(n-2)} − 1)/(p${sup(n-2)} + 1)</dt><dd>${lv<15?`${grp(Qn-1n)}/${grp(Qn+1n)}`:`1 − ${sciL(Math.log10(2)-lv)}`}</dd>`;
   $('#holeRead').innerHTML=rows;
   $('#kerrRead').innerHTML=`<dt>M = λ/4, a = √q/2</dt><dd>${fx((q+1)/4,4)}, ${fx(Math.sqrt(q)/2,4)}</dd>
@@ -1827,9 +1845,9 @@ function renderHero(){
    for(let r=8;r<=72;r+=8){const yy=y(r),dl=r%24===0;S('line',{x1:x0,x2:x1,y1:yy,y2:yy,stroke:dl?cGh_():css('--muted'),'stroke-width':dl?2:1.2,'stroke-opacity':dl?.9:.7},g);
      T(g,x0-8,yy+4,String(r),'sm',{'text-anchor':'end',fill:dl||r===8?css('--ink'):css('--muted')});}
    const ann=[[8,'p','E₈: the hole’s tensor, cubed','RH.CodeDescent.shtuka_from_one_hole; OpenAI CodeTensor.code_eq_tpow'],
-     [24,'p','+Δ: Leech, no roots','RH.Turyn.golay_from_tensor; RH.Turyn.leech_from_three_E8; RH.DeltaStep.golay_vs_leech'],
+     [24,'p','+Δ: Leech, no roots','RH.Turyn.golay_from_tensor; RH.Turyn.leech_from_three_E8; RH.Turyn.cyc3_mem_leechT_iff; RH.DeltaStep.golay_vs_leech'],
      [48,'p','+Δ: norms 2 and 4 gone','RH.DeltaStep.latExt_two; RH.DeltaStep.lat_extremal_unique'],[72,'p','+Δ: norms 2, 4, 6 gone','RH.DeltaStep.latExt_three']];
-   for(const [r,k,txt,lean] of ann){const a=S('g',{'data-tip':stTip(k,lean,txt+(r===24?'. Golay is three tensors and one twist; Leech is three E₈s glued the same way.':''))},g);stGlyph(a,x1+14,y(r),k,3.8);T(a,x1+24,y(r)+4,txt,'sm halo',{fill:r%24===0?cGh_():css('--ink')});}
+   for(const [r,k,txt,lean] of ann){const a=S('g',{'data-tip':stTip(k,lean,txt+(r===24?'. Golay is three tensors and one twist; Leech is three E₈s glued the same way, and an order-3 isometry cycles the three slots.':''))},g);stGlyph(a,x1+14,y(r),k,3.8);T(a,x1+24,y(r)+4,txt,'sm halo',{fill:r%24===0?cGh_():css('--ink')});}
    T(g,(x0+x1)/2,y(72)-24,'rungs','sm',{'text-anchor':'middle',fill:css('--muted')});marker(svg,x0-28,y(72)-28,5);
    S('path',{d:`M${x1} ${y(8)} C ${x1+140} ${y(8)+10}, ${cx-R-60} ${cy+70}, ${cx-R*0.94} ${cy+R*0.32}`,fill:'none',stroke:cLh_(),'stroke-opacity':.35,'stroke-dasharray':'3 4'},svg);}
   // ---- the bundle: E8 in its Coxeter plane
@@ -1868,7 +1886,7 @@ function renderHero(){
      const X=sx(i),inf=pl==='∞';
      S('path',{d:`M${sxp.toFixed(1)} ${syp.toFixed(1)} C ${(sxp+(sxp-cx)*.25).toFixed(1)} ${(syp+70).toFixed(1)}, ${X} ${ys-110}, ${X} ${ys-Rg-(inf?9:5)}`,fill:'none',stroke:inf?cGh_():'url(#legGrad)','stroke-width':inf?1.4:1.2,'stroke-opacity':inf?.85:.8,'stroke-dasharray':inf?'4 4':null},g);});}
   places.forEach((pl,i)=>{const X=sx(i);
-    if(pl==='∞'){const g=S('g',{'data-tip':`<b>∞, the real place</b><br>The quadratic form is the metric here. The tests of the candidate say ∞ must be a leg: the Frey modification is never balanced at the primes alone, and Čerednik–Drinfeld's shift has index q′² one way.<br>${stTip('o','RH.AbsoluteShtuka.freyMod_not_balanced','∞ as a leg is not built.')}`},svg);
+    if(pl==='∞'){const g=S('g',{'data-tip':`<b>∞, the real place</b><br>The quadratic form is the metric here, and ∞ is a leg. Its term −(n/2) log c balances Čerednik–Drinfeld's shift (index q′² one way) exactly at c = 1/q, and all the primes of N together at 1/N; E₈'s Kneser step is an absolute shtuka with ∞ as a leg at every prime.<br>${stTip('p','RH.CdBalance.cdMod_balancedInf_iff; RH.BsdRank.quotInf_balancedInf_iff; RH.CdBalance.e8ShtukaInf_balanced','∞ as a leg.')}<br>${stTip('o','RH.AbsoluteShtuka.freyMod_not_balanced','The Frey modification is never balanced at the primes alone; the tree does not test it with ∞ as a leg.')}`},svg);
       S('ellipse',{cx:X,cy:ys,rx:14,ry:7,transform:`rotate(-24 ${X} ${ys})`,fill:'none',stroke:css('--accent'),'stroke-width':1.3},g);
       S('circle',{cx:X,cy:ys,r:19,fill:'none',stroke:cGh_(),'stroke-width':1.1,'stroke-dasharray':'3 3',class:'pulse'},g);
       T(svg,X,ys+34,'∞','ser',{'text-anchor':'middle'});return}
@@ -1889,7 +1907,7 @@ function renderHero(){
        T(lab,mid,top-14,'u ↦ u⁻¹','ser halo',{'text-anchor':'middle',fill:cLh_()});marker(svg,mid+(xb>xa?-46:46),top-18,4);}}}
   // the legs' label
   {marker(svg,x0-2,ys+62,2);T(svg,x0+14,ys+66,'legs: one Kneser step at each prime, index p down and p up, balanced by the product formula','sm',{fill:css('--ink')});
-   marker(svg,x0-2,ys+84,7);T(svg,x0+14,ys+88,'∞: the tests say it must be a leg too; not built','sm',{fill:cGh_()});}
+   marker(svg,x0-2,ys+84,7);T(svg,x0+14,ys+88,'∞: a leg too, built; it balances Čerednik–Drinfeld’s shift at 1/q','sm',{fill:cGh_()});}
   // ---- the Monster strip
   {const y=612,xs=160,xe=800;T(svg,20,y+4,'Monster primes','sm',{fill:css('--ink')});marker(svg,140,y,6);
    S('line',{x1:xs-4,x2:xe+4,y1:y,y2:y,stroke:css('--line')},svg);
@@ -1911,13 +1929,15 @@ function renderFeq(){
   <div class="fr"><div class="k">rank 8</div><div class="v">${ST('p','RH.GluedGenus.globalHolonomy_rank8; RH.AbsoluteShtuka.e8Shtuka; RH.AbsoluteShtuka.legCount_shtuka')} <b>Proved.</b> E₈ is a full absolute shtuka at every prime with no hypothesis; its moduli count ${photonCount(8,2)} one-leg steps at 2.</div></div>
   <div class="fr"><div class="k">photon<small>every rank</small></div><div class="v">${ST('p','RH.ShtukaFamily.photon_woven; RH.ShtukaFamily.hasGaloisRep_photon')} <b>Proved.</b> R₈ₖ is a sum of powers of the cyclotomic character at every rank 8k.</div></div>
   <div class="fr"><div class="k">rank 16</div><div class="v">${ST('i','RH.ShtukaFamily.shtukaTwo_G; RH.GluedGenus.globalHolonomy_rank16_of_count','CLSpectrum and DeligneDelta','The Chenevier–Lannes spectrum at odd p; Deligne’s ρ_Δ.')} <b>Built on inputs:</b> the Chenevier–Lannes spectrum at odd p, and Deligne's ρ<sub>Δ</sub> for the matter.</div></div>
-  <div class="fr"><div class="k">rank 24</div><div class="v">${ST('i','RH.ShtukaThree.shtukaThree','published table','Chenevier–Lannes’ 2-neighbour table (after Borcherds), entries cited.')} ${ST('p','RH.ShtukaThree.rowSum_two; RH.ShtukaThree.massGap_two; RH.ShtukaThree.massGap_two_attained; RH.ShtukaThree.connected_two; RH.ShtukaThree.charpoly_two')} <b>Built at p = 2</b> from the published table; on it, proved: rows sum to ${grp(NV2[0])}, the mass gap is ${grp(gap)} = 3⁵·5²·691, and the graph is connected.</div></div>
+  <div class="fr"><div class="k">rank 24</div><div class="v">${ST('i','RH.ShtukaThree.shtukaThree','published table','Chenevier–Lannes’ 2-neighbour table (after Borcherds), entries cited.')} ${ST('p','RH.ShtukaThree.rowSum_two; RH.ShtukaThree.massGap_two; RH.ShtukaThree.massGap_two_attained; RH.ShtukaThree.connected_two; RH.ShtukaThree.charpoly_two')} <b>Built at p = 2</b> from the published table; on it, proved: rows sum to ${grp(NV2[0])}, the mass gap is ${grp(gap)} = 3⁵·5²·691, and the graph is connected. ${ST('i','RH.GaloisBlocks.globalHolonomy_rank24','named nodes','Representations of the eleven constituents (Δ₁₁ … Δ₂₁, Sym² Δ₁₁, the four Siegel forms) at one ℓ, and Chenevier–Lannes’ identification of the 24 eigen-systems off a finite set.')} <b>Holonomy from named nodes:</b> the eleven constituents’ representations and Chenevier–Lannes’ identification.</div></div>
+  <div class="fr"><div class="k">every rank<small>one node</small></div><div class="v">${ST('p','RH.ArthurSeries.globalHolonomy_of_arthurBlocks')} ${ST('i','RH.ArthurSeries (node ArthurBlocks)','ArthurBlocks','Every eigen-system off a finite set is the trace of blocks of forms with representations at ℓ, of total dimension the rank.')} <b>One node for the whole series:</b> ArthurBlocks gives the Frobenius equation at every rank. It holds at rank 8 with no hypothesis, at 16 from the two inputs above, at 24 from the constituents.</div></div>
   <div class="fr"><div class="k">matter<small>rank 16 up</small></div><div class="v">${ST('o','RH.ShtukaFamily.shtuka_every_dimension; RH.ShtukaFamily.globalHolonomy_of_5040','open','Given as hypotheses: QuadraticDescent, the unitary transfer, Twist5040.')} ${ST('i',null,'three inputs')} Rests on quadratic descent, the unitary transfer and the 5040 twist.</div></div>
   <div class="openlist"><h3 style="font-size:17px;margin:0"><span class="nbadge" style="border-color:var(--st-o);color:var(--st-o)">7</span> Open</h3>
    <ul><li>Matter's Frobenius from rank 16 up. ${ST('o','RH.ShtukaFamily.shtuka_every_dimension')}</li>
    <li>The Frey curve's ℓ-adic representation. ${ST('o','RH.FreyStitch.freyAB_galoisTrace_eq_apOfModel','open','The trace on E[n] is built where Frobenius has a cyclic vector; continuity, unramifiedness and T_ℓ ≅ ℤ_ℓ² are missing.')}</li>
    <li>Modularity and Mazur–Ribet. ${ST('o','RH.FreyStitch.no_freyPackage_of_modularity','open','Stated as SemistableModularity and MazurRibet; taken as hypotheses.')}</li>
-   <li>∞ as a leg. ${ST('o','RH.AbsoluteShtuka.freyMod_not_balanced')}</li></ul>
+   <li>The Frey modification with ∞ as a leg. ${ST('o','RH.AbsoluteShtuka.freyMod_not_balanced','Never balanced at the primes alone; ∞ as a leg is built (RH.CdBalance) but the Frey modification is not tested with it.')}</li>
+   <li>Ramanujan from the rank-8 rung itself. ${ST('o',null,'open','The one class bounds Hecke on E₈’s harmonic only by Nₚ; the Ramanujan window needs cancellation between neighbours (receipt 2026-12-21_one_class_bound). Deligne’s theorem gives the bound from outside.')} <a href="#hecke8">Hecke on E₈</a></li></ul>
    <div style="margin-top:6px">None of Alpöge's 41 closes them. ${ST('v','RH.AlpogeVerified')}</div></div>`;}
 
 function renderAnat(){
@@ -1925,25 +1945,28 @@ function renderAnat(){
   $('#anat').innerHTML=[
    card(1,'Bundle','An <b>even unimodular lattice of rank 8k</b>, one class of its genus. The quadratic form is the metric at ∞; the integral structure sits at each prime. Hamming<sup>k</sup> gives E₈<sup>k</sup> on every rung.',
      ST('p','RH.CodeLadder.e8Pow_lattice; RH.CodeLadder.rung_on_family')+ST('p','RH.PrimeLadder.three_ladders','three ladders'),[['ladder','Ladder'],['ladders','Three ladders']]),
-   card(2,'Legs','A leg at p is a <b>Kneser step</b> L ⊇ L ∩ L′ ⊆ L′ of index p down and p up. Off the legs L and L′ agree, and the degree change Σ v<sub>p</sub> log p balances by the product formula. The test it fails: the Frey modification is never balanced, and Čerednik–Drinfeld’s shift has index q′² one way, so <b>∞ must be a leg</b>.',
-     ST('p','RH.AbsoluteShtuka.kneser_shtuka; RH.AbsoluteShtuka.LegModification.agree_off_legs; RH.AbsoluteShtuka.LegModification.degChange_eq_sum; RH.AbsoluteShtuka.LegModification.balanced_iff')+ST('p','RH.AbsoluteShtuka.freyMod_not_balanced','Frey fails')+ST('i',null,'CD fails','Index q′² of the quaternion shift: standard, not proved in the tree.')+ST('o',null,'∞ as a leg'),[['frey','Frey switch'],['abc','abc']]),
+   card(2,'Legs','A leg at p is a <b>Kneser step</b> L ⊇ L ∩ L′ ⊆ L′ of index p down and p up. Off the legs L and L′ agree, and the degree change Σ v<sub>p</sub> log p balances by the product formula. Čerednik–Drinfeld’s shift has index q′² one way, so the primes alone cannot balance it: <b>∞ is a leg</b>. Its term −(n/2) log c balances the shift exactly at c = 1/q, and all the primes of N as one modification at 1/N. The Frey modification is still never balanced at the primes alone.',
+     ST('p','RH.AbsoluteShtuka.kneser_shtuka; RH.AbsoluteShtuka.LegModification.agree_off_legs; RH.AbsoluteShtuka.LegModification.degChange_eq_sum; RH.AbsoluteShtuka.LegModification.balanced_iff')+ST('p','RH.CdBalance.cdMod_balancedInf_iff; RH.CdBalance.e8ShtukaInf_balanced; RH.BsdRank.quotInf_balancedInf_iff','∞ as a leg')+ST('p','RH.AbsoluteShtuka.freyMod_not_balanced','Frey fails at the primes')+ST('o',null,'Frey with ∞','Not tested in the tree.'),[['frey','Frey switch'],['abc','abc']]),
    card(4,'Frobenius pairs','At a good prime (α, p/α) lies on the <b>spin circle</b> |α| = √p: matter, a rotation. At an odd prime of abc the Frey curve is a node and the pair is <b>(ε, εp) on the axis</b>: the vacuum pair, a boost. The inversion u ↦ u⁻¹ is the move between them.',
      ST('p','RH.FreyCollapse.frey_switch; RH.FreyStitch.freyAB_spin_circle; RH.FreyCollapse.split_pair_vacuum; RH.FreyCollapse.uOf_neg')+ST('i',null,'second eigenvalue εp','Tate’s uniformisation, cited; point counts see only ε.'),[['frey','Frey switch'],['hole','Black hole'],['twist','Twist']]),
-   card(5,'Rungs','Built from <b>OpenAI’s tensor plus one twist</b>: Hamming is tpow(hole, 3), Golay is three copies glued with one inversion, Leech is three E₈s glued the same way. Every 24 dimensions <b>one more Δ</b> deletes one more shell.',
-     ST('p','RH.Turyn.golay_from_tensor; RH.Turyn.leech_from_three_E8')+ST('i',null,'that it is Leech','Conway’s theorem, cited; Sage finds the isometry.')+ST('p','RH.DeltaStep.delta_step','Δ-step'),[['turyn','Turyn'],['ladders','Δ-step'],['twist','Twist']]),
+   card(5,'Rungs','Built from <b>OpenAI’s tensor plus one twist</b>: Hamming is tpow(hole, 3), Golay is three copies glued with one inversion, Leech is three E₈s glued the same way, mod 2 (A ∩ B = 2E₈), and <b>an order-3 isometry cycles its three slots</b>. Every 24 dimensions <b>one more Δ</b> deletes one more shell.',
+     ST('p','RH.Turyn.golay_from_tensor; RH.Turyn.leech_from_three_E8')+ST('p','RH.Turyn.cyc3_mem_leechT_iff; RH.Turyn.cyc3_cube; RH.Turyn.dot_cyc3','slot cycle')+ST('i',null,'that it is Leech','Conway’s theorem, cited; Sage finds the isometry.')+ST('p','RH.DeltaStep.delta_step','Δ-step'),[['turyn','Turyn'],['ladders','Δ-step'],['twist','Twist']]),
    card(6,'The synthesis','The <b>golden twist</b>: the jitterbug is a 5-design only at t = 1/φ, where t⁸ + t⁻⁸ = 47 and tanh(log φ) = 1/√5. The <b>Monster primes</b>: where Frobenius fixes every supersingular place; below 200 this page finds exactly the 15 primes of the Monster’s order.',
      ST('p','RH.Jitterbug.isDesign_five_iff; RH.Jitterbug.twist_forty_seven; RH.Jitterbug.golden_wick')+ST('i','RH.OggShtuka (node Ogg)','Ogg','Taken as input; measured to 9999 in the record’s receipt.'),[['jitterbug','Jitterbug']]),
+   card(8,'Hecke on E₈','At rank 8, Hecke at p moves E₈ to its <b>Nₚ Kneser neighbours</b>, each a rotated E₈. Weighted by the degree-8 harmonic, the move is <b>T(p²) on Δ</b>: summed over the neighbours in units of E₈’s own sum, p⁵ + p⁴ + p² + p + τ(p)²/p⁸. The kept roots give the main term, the new roots carry τ, and E₈’s shells break round symmetry by −(3/2)τ(n) at every n. The one class allows a boost of 3η<sub>p</sub>; Ramanujan is a pure rotation.',
+     ST('p','RH.E8Jitterbug.jitter_eq; RH.E8Jitterbug.old_part; RH.HeckeTau.jitter_eq_sym2; RH.HeckeTau.tau_sq')+ST('p','RH.LisiTriality.e8_defect_eq_tau_all','every shell')+ST('i',null,'one-class bound','Derived here; reached term by term in the receipt 2026-12-21_one_class_bound.')+ST('o',null,'cancellation'),[['hecke8','Hecke on E₈'],['hole','Black hole']]),
   ].join('');}
 
 function renderStlines(){
   const L={ladder:ST('p','RH.ShtukaFamily; RH.CodeLadder.rung_on_family; RH.ShtukaMassLaw')+ST('p','RH.ShtukaThree; RH.AbsoluteShtuka.e8Shtuka','new on 14 Dec')+ST('i',null,'|Aut| orders','Conway–Sloane, cited in RH.Rank24Ladder.niemeier.'),
    ladders:ST('p','RH.PrimeLadder.three_ladders; RH.CodeDescent.units_tower; RH.DeltaStep.delta_step')+ST('p','RH.LeechLattice.leech_no_roots; RH.LeechLattice.leech_shell_two','Leech in the tree')+ST('i',null,'Gleason, theta map','Cited: Gleason’s theorem, the theta map beyond q¹¹.')+ST('i',null,'QR(47) d = 12','Sage in the record; recounted on this page.'),
-   turyn:ST('p','RH.Turyn.golay_from_tensor; RH.Turyn.walsh_inv8; RH.Turyn.walsh_affine; RH.Turyn.turyn0_wcount_four')+ST('p','RH.Turyn.leech_from_three_E8','Leech from three E₈s')+ST('i',null,'Conway','An even unimodular rank-24 lattice with no roots is Leech: cited.')+ST('o','RH.Turyn (turyn_leech_isometric, not built)','tie to RH.LeechLattice'),
+   turyn:ST('p','RH.Turyn.golay_from_tensor; RH.Turyn.walsh_inv8; RH.Turyn.walsh_affine; RH.Turyn.turyn0_wcount_four')+ST('p','RH.Turyn.leech_from_three_E8','Leech from three E₈s')+ST('p','RH.Turyn.cyc3_mem_leechT_iff; RH.Turyn.cyc3_cube; RH.Turyn.dot_cyc3; RH.Turyn.two_mem_latB','slot cycle')+ST('i',null,'Conway','An even unimodular rank-24 lattice with no roots is Leech: cited.')+ST('o','RH.Turyn (turyn_leech_isometric, not built)','tie to RH.LeechLattice'),
    twist:ST('p','RH.TwistLadder.apn_iff; RH.TwistLadder.walsh_eq_kloosterman; RH.TwistLadder.curve_count; RH.TwistLadder.walsh_max_3; RH.TwistLadder.lucas_tower_1')+ST('i','RH.TwistLadder.kloosterman_lucas','zeta of Eₐ, general n','The curve’s zeta function and Hasse’s bound at general n are hypotheses of kloosterman_lucas.')+ST('i',null,'Sage only: length 96','Twisted Turyn from RM(2, 5): [96, 48, 16], against 8 untwisted.'),
    jb:ST('p','RH.Jitterbug.design_strength; RH.Jitterbug.isDesign_five_iff; RH.Jitterbug.golden_wick; RH.Jitterbug.fuller_jitterbug')+ST('i',null,'sphere moments','Designs by moments: Delsarte–Goethals–Seidel, cited.'),
    hole:ST('p','RH.BoostRotation; RH.KerrCFT; RH.KerrComplexTime; RH.ShtukaRungs')+ST('i',null,'rank-16 matter','The Δ block, Chenevier–Lannes, cited.'),
    frey:ST('p','RH.FreyCollapse.frey_switch; RH.FreyStitch.freyAB_spin_circle; RH.FreyCollapse.tate_inversion')+ST('i',null,'εp','The second ℓ-adic eigenvalue, from Tate’s uniformisation: cited.')+ST('o',null,'ℓ-adic representation'),
    abc:ST('p','RH.AbcRow.conjecture; RH.AbcSubspace.abc_effective_of_subspace; RH.FreyStitch.cuspForm_Gamma0_two_eq_zero')+ST('v','RH.AlpogeVerified.abc_explicit; RH.AlpogeVerified.szpiro_overRationals')+ST('i',null,'modularity, Mazur–Ribet','Stated, taken as hypotheses.'),
+   hecke8:ST('p','RH.E8Jitterbug.neighbour_roots; RH.E8Jitterbug.old_part; RH.E8Jitterbug.jitter_eq; RH.HeckeTau.hecke_eigen; RH.HeckeTau.tau_sq; RH.HeckeTau.jitter_eq_sym2')+ST('p','RH.LisiTriality.e8_defect_eq_tau_all','shells: −(3/2)τ(n) at every n')+ST('i',null,'receipt one_class_bound','p = 3, 5: every neighbour has 240 roots; 112 and 808 neighbours reach E₈’s own sum 30720; the one-class route to Ramanujan, verdict negative.')+ST('i','RH.PhaseIndependence.tau_sq_le_of_deligne','Deligne','Ramanujan |τ(p)| ≤ 2p^{11/2}: Deligne’s theorem, cited; a hypothesis in the tree.')+ST('o',null,'cancellation between neighbours','What would give Ramanujan from the rung itself; not proved here.'),
    ads:ST('p','RH.HorizonHecke'),tree:ST('p','RH.TreeTrapping'),lucas:ST('p','RH.LucasDiophantine'),
    codes:ST('p','RH.CodeLadder.golay_codeRH; RH.CodeLadder.not_ham3_codeRH; RH.CodeLadder.code_photon_touch'),
    mass:ST('p','RH.ShtukaMassLaw; RH.ExchangeCoupling')+ST('i',null,'Nebe–Venkov','The 24 eigenvalues of T₂, cited via Dummigan–Fretwell.')+ST('p','RH.ShtukaThree.cuspDet_two; RH.ShtukaThree.charpoly_two','now a theorem at p = 2')};
@@ -2086,8 +2109,66 @@ function renderL3(){const svg=$('#l3S');clr(svg);const W=660,cy=118,R=52,xs=[110
    <dt>roots: ¼u·u ≥ 4 for u ≠ 0</dt><dd>none ${ST('p','RH.Turyn.leechT_no_roots; RH.Turyn.leechT_min')}</dd>
    <dt>unimodular, rank 24</dt><dd>Gram determinant ±1 ${ST('p','RH.Turyn.leechT_lattice; RH.Turyn.leech_gram')}</dd>
    <dt>so it is the Leech lattice</dt><dd><small>Conway’s theorem; the Sage receipt gives the isometry and counts 196560 minimal vectors</small> ${ST('i',null,'Conway, Sage')}</dd>
+   <dt>slot cycle (u, v, w) ↦ (v, w, u)</dt><dd>an order-3 isometry of Λ onto Λ: a′ = −b, b′ = a − b, x′ = x + 2b, with 2E₈ ⊆ B ${ST('p','RH.Turyn.cyc3_mem_leechT_iff; RH.Turyn.cyc3_cube; RH.Turyn.dot_cyc3; RH.Turyn.two_mem_latB; RH.Turyn.KB_two')}</dd>
    <dt>tie to the ported Leech of RH.LeechLattice</dt><dd><small>turyn_leech_isometric, written but not built</small> ${ST('o')}</dd>
    <dt>the lattice twist</dt><dd><small>found by search in Sage as four simple reflections; it is not derived from x ↦ x⁻¹</small> ${ST('i',null,'a choice')}</dd>`;}
+
+/* =====================================================================
+   Hecke on E₈: the one class in motion (RH.E8Jitterbug, RH.HeckeTau; receipt 2026-12-21_one_class_bound)
+   ===================================================================== */
+const H8P=[3,5,7,11,13,17,19,23,29,31,37];
+const RECEIPT8={3:{lines:1120,attain:112,lam:'28000/81'},5:{lines:19656,attain:808,lam:'59995656/15625'}}; // compute/receipts/2026-12-21_one_class_bound
+let h8p=3;
+function h8Data(p){const P=BigInt(p),t=tau(p),N=photonCount(8,p);
+  const main4=P**5n+P**4n+P**2n+P,main5=main4+P**3n,one=(P**3n+1n)**2n,t2=t*t,p8=P**8n,p11=P**11n;
+  return {P,t,N,main4,main5,one,t2,p8,p11,lamQ:Q(main4*p8+t2,p8),
+    x:Number(t2)/Number(p11),xOne:Number(one)/Number(P**3n),eta:Math.log(p)/2,cos:Number(t)/(2*Math.pow(p,5.5))};}
+function renderHecke8(){
+  chk(photonCount(8,3)===1120n&&photonCount(8,5)===19656n,'E₈’s Kneser neighbours: photonCount(8, 3) = 1120 and photonCount(8, 5) = 19656, the receipt’s isotropic lines','Hecke on E₈');
+  chk(H8P.every(p=>{const d=h8Data(p);return d.N-d.main4===d.one}),'Nₚ − (p⁵ + p⁴ + p² + p) = (p³ + 1)² at every odd p ≤ 37: the room the one class leaves','Hecke on E₈');
+  chk(H8P.every(p=>{const d=h8Data(p);return d.t2<=4n*d.p11}),'Ramanujan τ(p)² ≤ 4p¹¹ at every odd p ≤ 37, τ from Δ’s q-expansion','Hecke on E₈');
+  chk(H8P.every(p=>{const d=h8Data(p);return d.t2<=d.p8*d.one}),'the one-class bound τ(p)² ≤ p⁸(p³ + 1)² at every odd p ≤ 37','Hecke on E₈');
+  chk([3,5].every(p=>DELTA[p*p]===tau(p)**2n-ipow(p,11)),'Hecke’s τ(p²) = τ(p)² − p¹¹ at p = 3, 5 (RH.HeckeTau.tau_sq), from the q-expansion','Hecke on E₈');
+  chk([3,5].every(p=>{const L=h8Data(p).lamQ;return `${L.n}/${L.d}`===RECEIPT8[p].lam}),'λ₃ = 28000/81 and λ₅ = 59995656/15625 from jitter_eq_sym2 equal the receipt’s neighbour sums','Hecke on E₈');
+  const seg=$('#h8Seg');
+  if(!seg.childElementCount){seg.innerHTML=H8P.map(p=>`<button data-p="${p}" aria-pressed="${p===h8p}">${p}</button>`).join('');
+    seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;h8p=+b.dataset.p;
+      [...seg.children].forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.p===h8p)));renderHecke8()});}
+  // the figure: per prime, the room for x = τ(p)²/p¹¹ on a log scale in 1 + x
+  const svg=$('#h8S');clr(svg);const W=640,ml=46,mr=20,mt=34,rh=30,lmax=5.2;const X=x=>ml+Math.log10(1+x)/lmax*(W-ml-mr);
+  const yb=mt+H8P.length*rh-6;
+  for(const v of [0,1,4,10,100,1e3,1e4,1e5]){const xx=X(v);
+    S('line',{x1:xx,x2:xx,y1:mt-8,y2:yb,stroke:v===4?cP_():css('--grid'),'stroke-opacity':v===4?.5:1,'stroke-width':1},svg);
+    T(svg,xx,mt-14,v>=1e3?`10${sup(Math.round(Math.log10(v)))}`:String(v),'sm',{'text-anchor':'middle',fill:v===4?cPh_():css('--muted')});}
+  H8P.forEach((p,i)=>{const d=h8Data(p),y=mt+i*rh+8,on=p===h8p;
+    const th=Math.acos(Math.max(-1,Math.min(1,d.cos)))*180/Math.PI;
+    const g=S('g',{'data-tip':`<b>p = ${p}</b><br>Nₚ = ${grp(d.N)} neighbours; τ(p) = ${grp(d.t)}<br>x = τ(p)²/p¹¹ = ${fx(d.x,4)} = 4cos²θ, θ = ${th.toFixed(2)}°<br>the one class allows x ≤ ${fx(d.xOne,2)} = 4cosh²(3η), η = ½ log p = ${fx(d.eta,4)}<br>Ramanujan: x ≤ 4`,style:'cursor:pointer'},svg);
+    g.addEventListener('click',()=>{h8p=p;[...seg.children].forEach(c=>c.setAttribute('aria-pressed',String(+c.dataset.p===h8p)));renderHecke8()});
+    S('rect',{x:ml-40,y:y-12,width:W-ml-mr+40,height:rh-6,fill:on?css('--soft'):'transparent',rx:6},g);
+    T(g,ml-10,y+4,String(p),'sm',{'text-anchor':'end',fill:on?css('--ink'):css('--muted')});
+    S('rect',{x:X(0),y:y-4,width:X(d.xOne)-X(0),height:8,rx:4,fill:css('--faint'),'fill-opacity':.6},g);
+    S('rect',{x:X(0),y:y-5,width:X(4)-X(0),height:10,rx:5,fill:cPh_(),'fill-opacity':.55},g);
+    dot(g,X(d.x),y,on?5:4,cMh_(),on);});
+  T(svg,X(4),yb+22,'Ramanujan: x ≤ 4, a pure rotation','sm',{'text-anchor':'middle',fill:cPh_()});
+  T(svg,W-mr,yb+40,'one class: x ≤ 4cosh²(3η), about p³','sm',{'text-anchor':'end',fill:css('--muted')});
+  // the readout for the chosen prime
+  const d=h8Data(h8p),p=h8p,R=RECEIPT8[p],lam=Number(d.lamQ.n)/Number(d.lamQ.d);
+  let rows=`<dt>neighbours Nₚ = photonCount 8 p</dt><dd>${grp(d.N)} ${ST('p','RH.ShtukaFamily.photonCount_isotropic')}</dd>
+   <dt>kept roots, summed: p⁵ + p⁴ + p³ + p² + p + 1</dt><dd>${grp(d.main5+1n)} ${ST('p','RH.E8Jitterbug.old_part')}</dd>
+   <dt>new roots, summed: (τ(p²) − p⁸)/p⁸ = (τ(p)² − p¹¹ − p⁸)/p⁸</dt><dd>${fx(Number(d.t2-d.p11-d.p8)/Number(d.p8),4)} ${ST('p','RH.E8Jitterbug.jitter_eq; RH.HeckeTau.tau_sq')}</dd>
+   <dt>λₚ = p⁵ + p⁴ + p² + p + τ(p)²/p⁸</dt><dd>${fx(lam,4)} ${ST('p','RH.HeckeTau.jitter_eq_sym2')}</dd>
+   <div class="sep"></div>
+   <dt>τ(p), from Δ’s q-expansion</dt><dd>${grp(d.t)}</dd>
+   <dt>matter angle: cos θ = τ(p)/(2p<sup>11/2</sup>)</dt><dd>${fx(d.cos,5)}</dd>
+   <dt>fluctuation λₚ − (p⁵ + p⁴ + p³ + p² + p) = p³(4cos²θ − 1)</dt><dd>${fx(lam-Number(d.main5),4)} <small>against Nₚ = ${grp(d.N)}</small></dd>
+   <div class="sep"></div>
+   <dt>one class: |λₚ| ≤ Nₚ, so |τ(p)| ≤ p⁴(p³ + 1) = 2p<sup>11/2</sup> cosh(3η)</dt><dd>${grp(d.P**4n*(d.P**3n+1n))} ${ST('i',null,'derived','From jitter_eq_sym2 and the neighbour count: each neighbour is a rotated E₈, so its harmonic root sum is at most E₈’s own.')}</dd>
+   <dt>Ramanujan: |τ(p)| ≤ 2p<sup>11/2</sup>, a pure rotation</dt><dd>${fx(2*Math.pow(p,5.5),1)} ${ST('i','RH.PhaseIndependence.tau_sq_le_of_deligne','Deligne')}</dd>
+   <dt>room, the one class over Ramanujan: (p³ + 1)²/(4p³)</dt><dd>${fx(d.xOne/4,2)}</dd>`;
+  rows+=R?`<div class="sep"></div><dt>receipt at p = ${p}: neighbours, each with 240 roots</dt><dd>${grp(BigInt(R.lines))} ${ST('i',null,'receipt','compute/receipts/2026-12-21_one_class_bound')}</dd>
+   <dt>neighbours whose harmonic root sum equals E₈’s own 30720: the term-by-term bound is reached</dt><dd>${grp(BigInt(R.attain))} ${ST('i',null,'receipt','compute/receipts/2026-12-21_one_class_bound')}</dd>`
+   :`<div class="sep"></div><dt>neighbour sums at p = ${p}</dt><dd><small>measured at p = 3 and 5 only (receipt 2026-12-21_one_class_bound)</small></dd>`;
+  $('#h8Read').innerHTML=rows;}
 
 function renderTwist(){
   const n=st.n,D=TW[n],q=D.F.q,sq=Math.sqrt(q);
@@ -2380,7 +2461,7 @@ function init(){
   renderLadders(); renderDescent(); renderDelta(); renderLeech();
   renderTuryn(); drawF8Wheel($('#f8S'),300,290); renderWalsh(); renderL3(); renderTwist();
   setupJB(); setupFrey(); renderFrey(); renderAbc(); setupNav();
-  setRung(16); renderAdS(); renderTree(); renderLucas(); renderCodes(); renderMass();
+  setRung(16); renderAdS(); renderTree(); renderLucas(); renderCodes(); renderMass(); renderHecke8();
   renderChecks(); runQR47();
   let rt; new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(renderTree,60)}).observe($('#treeC'));
   let rl; new ResizeObserver(()=>{clearTimeout(rl);rl=setTimeout(renderLucas,60)}).observe($('#lucBars').parentNode);
