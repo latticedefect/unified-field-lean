@@ -723,12 +723,22 @@ and "compression is the dimensional reduction".
   quaternions (rank 4, weight 2) it is Hasse–Weil, in the tree (`FreyStitch.hasse_bound`, the Brandt route). At the
   octavians (rank 8) the genus is one class.
 - On a genus with several classes, the Kneser operator is a finite quotient of the Bruhat–Tits tree, and a quotient
-  can carry eigenvalues outside `[−2√p, 2√p]`. At rank 8 the quotient is a single point, so there is nowhere for such
-  an eigenvalue to sit.
+  can carry eigenvalues outside `[−2√p, 2√p]`. At rank 8 the quotient is a single point. In scalar weight that leaves
+  no room: the only eigenvalue is the photon `N_p = photonCount 8 p`. In the harmonic weight it does not settle the
+  bound (receipt `2026-12-21_one_class_bound`, negative):
+  - each neighbour is a rotated `E8`, and `T_p` acts through those rotations, a continuous set of frames, not a point;
+  - so the one class bounds the eigenvalue only term by term, `|λ_p| ≤ N_p`, that is `|τ(p)| ≤ p⁴(p³ + 1) =
+    2p^{11/2} cosh(3η_p)` with `η_p = ½ log p` (`RH.BoostRotation.rapidity`). That is weaker than Hecke's
+    `τ(n) = O(n⁶)`, already in the tree (`RH.HeckeTau.tau_isBigO`);
+  - the term-by-term bound is reached. At `p = 3` and `5` every neighbour has 240 roots, and 112 and 808 neighbours have
+    exactly `E8`'s own sum 30720. `λ_p` lands in the Ramanujan window only through cancellation between neighbours.
 - `Δ` reaches rank 8 only through the harmonic weight (`RH.E8Harmonic`, `k = n/2 + d`, `d = 8`). So the question moves
   from graph combinatorics (rank 16, two classes) to the action of `T_p` on `W(E8)`-invariant degree-8 harmonics. Its
   eigenvalue there is `RH.HeckeTau.jitter_eq_sym2`: `p⁵ + p⁴ + p² + p + τ(p)²/p⁸`.
-- Ramanujan at `p` is the bound on that single eigenvalue, `τ(p)²/p⁸ ≤ 4p³`.
+- Ramanujan at `p` is the bound on that single eigenvalue, `τ(p)²/p⁸ ≤ 4p³`. The old roots give the main term exactly,
+  `p⁵ + p⁴ + p³ + p² + p + 1` per line (`RH.E8Jitterbug.old_part`). All of `τ` is in the new roots. Their sums over the
+  `N_p ≈ p⁶` neighbours must cancel down to size `p³ = √N_p`: at `p = 5` the fluctuation `λ₅ − (p⁵ + ⋯ + p)` is `−65.3`,
+  and the largest single neighbour's new-root sum is `0.70` of `E8`'s (receipt `2026-12-21_one_class_bound`).
 - Pieces to find or build first (search the tree before building):
   - `W(E8)` acting on the shells (`Turyn.sRefl` gives the simple reflections, as isometries and involutions;
     `E8Fold` has the roots closed under them). Lisi's order-3 triality (arXiv:2609.12112 eq. 5.1), an element of

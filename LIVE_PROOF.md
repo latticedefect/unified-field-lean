@@ -5354,3 +5354,15 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   - `NoZeroRightOfOne` beyond `ℚ` and `HeckeOfDirichlet`: not in the repo.
   - `DeligneDelta`, `DeligneBound`, `CountCL`, `WardBalanced16`: cited, not in the repo.
   - `LehmerTau`: Lehmer's conjecture, open; no repo module states `τ(p) ≠ 0`.
+
+### 2026-12-21 — E8's one class does not give Ramanujan at the octavian rung (Tom: "Work it out", "File it"; receipt `compute/receipts/2026-12-21_one_class_bound`; direction in `intake/raw/plans_2026-12-18/turok_cm_hartnoll_mp/NOTES.md`)
+
+- NEG (2026-12-21, `compute/sage/one_class_bound/`): the direction's reading "at rank 8 the quotient is a single point,
+  so there is nowhere for such an eigenvalue to sit" does not hold in the harmonic weight. `T_p` on the degree-8
+  harmonic acts through the rotations carrying `E8` to its `N_p = photonCount 8 p` Kneser neighbours, and the one class
+  bounds it only term by term: `|λ_p| ≤ N_p`, i.e. `|τ(p)| ≤ p⁴(p³ + 1)`, weaker than `RH.HeckeTau.tau_isBigO`.
+- TEST (same receipt): at `p = 3` and `5` every neighbour has 240 roots; `λ_p` equals `p⁵ + p⁴ + p² + p + τ(p)²/p⁸`
+  exactly (28000/81, 59995656/15625); the old roots give `p⁵ + ⋯ + p + 1` exactly and the new roots
+  `(τ(p²) − p⁸)/p⁸`. The term-by-term bound is reached: 112 and 808 neighbours have exactly `E8`'s own sum 30720. So the
+  Ramanujan window (`[336, 444]`, `[3780, 4280]` against `±1120`, `±19656`) is reached only through cancellation between
+  neighbours, of size `p³ = √N_p`.

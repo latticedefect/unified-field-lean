@@ -1,0 +1,21 @@
+E8 roots: 240, S(E8) = 30720 (imaginary part 0)
+p = 3: |shell p^2| = 181680 (240 sigma_3(p^2) = 181680), isotropic lines 1120, N_p = 1120, every neighbour 240 roots: True
+  lambda_p = 28000/81 = 345.679012 (imaginary part 0); formula 28000/81
+  old roots / S(E8) = 364, new roots / S(E8) = -1484/81 = (tau(p^2) - p^8)/p^8 = -1484/81
+  per-neighbour |S_l|/S(E8): max 1.000000, min 0.231824, mean 0.544738; neighbours with |S_l| = S(E8) exactly: 112
+  term-by-term one-class bound |lambda_p| <= 1120; Ramanujan window [336, 444]; fluctuation lambda_p - (p^5 + ... + p) = -17.3210, tr Sym^2 = -0.6415; largest single new-root sum / S(E8) = 0.4839; 0.8 s
+p = 5: |shell p^2| = 3780240 (240 sigma_3(p^2) = 3780240), isotropic lines 19656, N_p = 19656, every neighbour 240 roots: True
+  lambda_p = 59995656/15625 = 3839.721984 (imaginary part 0); formula 59995656/15625
+  old roots / S(E8) = 3906, new roots / S(E8) = -1035594/15625 = (tau(p^2) - p^8)/p^8 = -1035594/15625
+  per-neighbour |S_l|/S(E8): max 1.000000, min 0.097600, mean 0.440842; neighbours with |S_l| = S(E8) exactly: 808
+  term-by-term one-class bound |lambda_p| <= 19656; Ramanujan window [3780, 4280]; fluctuation lambda_p - (p^5 + ... + p) = -65.2780, tr Sym^2 = -0.5222; largest single new-root sum / S(E8) = 0.6989; 22.2 s
+check E8: 240 roots, S(E8) = 30720: True
+check (a) p = 3: every neighbour has 240 roots: True
+check (b) p = 3: lambda_p = p^5 + p^4 + p^2 + p + tau(p)^2/p^8: True
+check (c) p = 3: old = p^5+...+1, new = (tau(p^2) - p^8)/p^8: True
+check hypothesis p = 3: term-by-term one-class bound inside the Ramanujan window: False
+check (a) p = 5: every neighbour has 240 roots: True
+check (b) p = 5: lambda_p = p^5 + p^4 + p^2 + p + tau(p)^2/p^8: True
+check (c) p = 5: old = p^5+...+1, new = (tau(p^2) - p^8)/p^8: True
+check hypothesis p = 5: term-by-term one-class bound inside the Ramanujan window: False
+receipt written to compute/receipts/2026-12-21_one_class_bound (verdict: negative)
