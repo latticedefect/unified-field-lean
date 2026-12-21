@@ -23,15 +23,15 @@ already built.
 
 ## Where it sits
 
-The rank-24 rung is three E8 slots glued mod 2:
-- `A ∩ B = 2E8` is the glue, and it is what removes the roots (`RH.Turyn.leechT_min`);
-- the slot cycle is the order-3 symmetry of that glue.
+On no route; nothing uses it. What it is worth, plainly:
 
-One step down, E8 is two copies of D₄ and three glue classes `v, s, c` (`RH.HawkingPage.e8_glue_all_shells`). These are
-the three nonzero classes of D₄*/D₄ ≅ (ℤ/2)², and they have one theta function (`RH.HawkingPage.triality`,
-`e8_glue_three`).
-
-Lisi's (5.1) (`RH.LisiTriality.tri`) is a different order-3 element: it acts inside one E8.
+- It is easy algebra: `Λ` is closed under rotating its slots because `2E8 ⊆ B`. A cyclic symmetry is what one expects of
+  a Turyn-type glue.
+- It says nothing about the 2. That `A ∩ B = 2E8` removes the roots is `RH.Turyn.leechT_min`, already in the tree.
+- It is not the pattern of E8 = D₄ ⊕ D₄ one step down. There the three things are glue classes joining two copies of
+  D₄; here they are the three copies themselves. The record has only the order-2 swap of the vector and spinor classes
+  (`RH.HawkingPage.triality`), not a three-cycle of them.
+- Lisi's (5.1) (`RH.LisiTriality.tri`) is a different order-3 element: it acts inside one E8.
 
 ## Not done
 

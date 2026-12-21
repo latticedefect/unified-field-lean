@@ -11,9 +11,7 @@ import Vendor.Whole.Dec14.Turyn.Turyn
 - it maps `Λ` into `Λ` (`cyc3_mem_leechT`): `(b + x, a + b + x, a + x)` is the Turyn vector of
   `a' = −b`, `b' = a − b`, `x' = x + 2b`, and `2b ∈ 2E8 ⊆ B`; with its cube it maps `Λ` onto `Λ` (`cyc3_mem_leechT_iff`).
 
-Why it is here: the rank-24 rung is three `E8` slots glued mod 2 (`A ∩ B = 2E8` is what removes the roots,
-`RH.Turyn.leechT_min`), and this is the order-3 symmetry that cycles the slots, as the three glue classes of `D₄` enter
-`E8 = D₄ ⊕ D₄` symmetrically (`RH.HawkingPage.e8_glue_three`).
+On no route: a symmetry of the rank-24 lattice `RH.Turyn.leechT`, used by no theorem.
 -/
 
 set_option autoImplicit false
