@@ -75,13 +75,41 @@ neighbour-count part of `GlobalShtuka.IsStrict` at rank 16.
   neighbour.
 - `tuple_mem_L'_iff`: the version for `g`-tuples.
 
-No route yet: the door is (E_g) as a count, then (H).
+**Rank 16** (Tom: "Straight to rank 16"). `Vendor/Whole/Dec21/EichlerRelation/Rank16Neighbours.lean`, 16 theorems,
+standard axioms, `axioms.out`; 22 with `NeighbourVectors`.
+- `tuple_mem_L'_iff_lift` is (E_g) for one neighbour, in degree `g`. For `g` vectors with integral Gram matrix and even
+  norms: they lie in the neighbour `L'` iff `p x ∈ (pL + ℤv)^g` and, when `x` already lies in `L`, `x ⊥ v` mod `p`.
+  That is, the Gram-`T` configurations of `L'` are the old ones (configurations of `L` orthogonal to the line) and the
+  new ones (`1/p` times configurations of `L` with Gram `p²T` on the line).
+- `exists_kneser_on_line`: a Kneser step along every nonzero isotropic vector mod an odd `p`. It holds in any lattice
+  of `ℚⁿ` with integer coordinates, every `2eᵢ` and, for each `i`, a vector with odd `i`-th coordinate (Construction A
+  of a code containing the all-ones word). The construction:
+  1. fix the parity of the `i`-th coordinate;
+  2. make a second coordinate coprime to it, by Bézout;
+  3. take the dual vector `y` as a combination of `2eᵢ` and `2eₖ`;
+  4. apply the tree's `RH.HurwitzShtuka.kneserOfIsotropic`.
+  No unimodularity proof is needed.
+- On `E8 ⊕ E8` (`e8e8 = glue e8 e8`): its integer coordinates, `2eᵢ`, the all-ones vector (`rmWord (0, 1)`),
+  integrality and evenness. `e8e8_eichler_line`: for every odd `p` and every vector of `E8 ⊕ E8` that is nonzero and
+  isotropic mod `p`, there is a Kneser step of `E8 ⊕ E8` along it, and its neighbour's `g`-tuples are the old and new
+  ones. Before this, the tree's Kneser steps of `E8 ⊕ E8` were only `E8`'s glued with an untouched `E8`
+  (`RH.GlobalShtuka.kneserGlue`), whose neighbours are all `E8 ⊕ E8`.
+
+Quick tests at `p = 3`, building the neighbour's roots from the theorem's description (old roots plus new roots `z/3`):
+- `scratch/rank16_lines.sage`: a split line and 24 random mixed lines of roots and norm-4 vectors each give 480 roots,
+  in two components (`E8 ⊕ E8`).
+- `scratch/rank16_d16_line.sage`: `v₁` of half-norm 4 (the 2160-orbit) and `v₂` of half-norm 8 in a non-root class
+  (the 1920-orbit) give old 156 plus new 324, 480 roots in one component: `D16`, so the neighbour is `D16⁺`. This
+  matches the record's `p = 3` measurement (D16⁺ exactly on those orbit pairs).
+- Counting classes of `E8/3E8`: `Q = 1` is 240 root classes plus 1920 classes of minimal half-norm 8, `Q = 2` is 2160
+  classes of half-norm 4, and the 2240 isotropic classes are the rest.
 
 ## Next, in order
 
-1. (E_1) for `E8` at every shell as a count in Lean, generalizing `E8Jitterbug.neighbour_roots` from roots to all
-   shells.
-2. (E_g) in degree `g`, on rank 16: `E8 ⊕ E8` and `D16⁺` in doubled coordinates, from `RH.E8Anisotropy`.
+1. (E_g) as a count: summed over the isotropic lines of `(E8 ⊕ E8)/p`, one Kneser step per line (now in Lean),
+   `∑_ℓ r_{M_ℓ}(T) = ∑_x λ(span x̄) + #{y : Gram p²T, rank ȳ = 1}`.
+2. `D16⁺` as Construction A of the code `d16⁺`, with its own steps by `exists_kneser_on_line` (the genus sum needs
+   both classes).
 3. (S) by a kernel count.
 4. (H), Andrianov's operator.
 5. (I) as a named open node.

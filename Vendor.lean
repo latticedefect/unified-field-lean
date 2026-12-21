@@ -3587,6 +3587,7 @@ import Vendor.Whole.Dec20.LisiTriality.ShellClasses
 import Vendor.Whole.Dec20.LisiTriality.Triality
 import Vendor.Whole.Dec20.SlotCycle.SlotCycle
 import Vendor.Whole.Dec21.EichlerRelation.NeighbourVectors
+import Vendor.Whole.Dec21.EichlerRelation.Rank16Neighbours
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition
