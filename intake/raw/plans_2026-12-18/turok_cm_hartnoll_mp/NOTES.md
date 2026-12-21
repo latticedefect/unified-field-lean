@@ -662,8 +662,10 @@ theta series of `E8` (Chenevier–Lannes §V.4).
   `thetaUDL_eq_discriminant`: `∑_{v ∈ ℤ⁸} (((Φv)₀ + i(Φv)₁)/2)⁸ e^{πiτ vᵀE₈v} = 120 Δ(τ)`, and
   `harmCoeffDL_eq`: `∑_{vᵀE₈v = 2n} (((Φv)₀ + i(Φv)₁)/2)⁸ = 120 τ(n)`.
 This is the input of Chenevier–Lannes §V.4 (Théorème C, `k = 12`). Left for `CountCL` at every `p`: the Eichler
-commutation relations between the Hecke operator `T_p` on the genus and the harmonic theta series, triality from the
-octavians (`Vendor/Nov01/Octavians.lean`, `HawkingPage.triality`), and the genus-4 nonvanishing.
+commutation relation between the Hecke operator `T_p` on the genus and the Siegel theta series of degree 4 (not the
+harmonic ones of degree 1, which see the genus only with harmonic weights; `plans_2026-12-21/eichler_relation/`), the
+genus-4 nonvanishing (`E8 ⊕ E8` and `D16⁺` first differ in degree 4, at `D4` by 5160960), and the Hecke eigenvalue of
+the Schottky form.
 
 **The jitterbug on `E8` with a harmonic weight is the Hecke operator `T(p²)`** (Tom: "we need a breakthrough for
 underly number theory and mathemtical physics all the ingredients are there"). Quick test
