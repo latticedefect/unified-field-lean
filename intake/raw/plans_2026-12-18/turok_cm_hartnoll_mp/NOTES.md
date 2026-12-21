@@ -729,11 +729,13 @@ and "compression is the dimensional reduction".
   no room: the only eigenvalue is the photon `N_p = photonCount 8 p`. In the harmonic weight it does not settle the
   bound (receipt `2026-12-21_one_class_bound`, negative):
   - each neighbour is a rotated `E8`, and `T_p` acts through those rotations, a continuous set of frames, not a point;
-  - so the one class bounds the eigenvalue only term by term, `|λ_p| ≤ N_p`, that is `|τ(p)| ≤ p⁴(p³ + 1) =
+  - used term by term, the one class gives `|λ_p| ≤ N_p`, that is `|τ(p)| ≤ p⁴(p³ + 1) =
     2p^{11/2} cosh(3η_p)` with `η_p = ½ log p` (`RH.BoostRotation.rapidity`). That is weaker than Hecke's
     `τ(n) = O(n⁶)`, already in the tree (`RH.HeckeTau.tau_isBigO`);
   - the term-by-term bound is reached. At `p = 3` and `5` every neighbour has 240 roots, and 112 and 808 neighbours have
     exactly `E8`'s own sum 30720. `λ_p` lands in the Ramanujan window only through cancellation between neighbours.
+  - not shown: that no other use of the one class gives more. What fails is the term-by-term argument and the
+    single-point step, not every argument from the rung.
 - `Δ` reaches rank 8 only through the harmonic weight (`RH.E8Harmonic`, `k = n/2 + d`, `d = 8`). So the question moves
   from graph combinatorics (rank 16, two classes) to the action of `T_p` on `W(E8)`-invariant degree-8 harmonics. Its
   eigenvalue there is `RH.HeckeTau.jitter_eq_sym2`: `p⁵ + p⁴ + p² + p + τ(p)²/p⁸`.
