@@ -1,6 +1,6 @@
 # billiard_bound: the energy bound on Hartnoll–Yang's table
 
-Tom, 2026-12-21: "what would you need to prove quantum gravity", then "Build the bound", then "Prove they exist".
+Tom, 2026-12-21: "what would you need to prove quantum gravity", then "Build the bound", then "Prove they exist", then (on the Hecke eigenfunction) "Build it".
 
 Hartnoll–Yang (arXiv:2502.02661 eq. 4–6, read in `plans_2026-12-18/turok_cm_hartnoll_mp/HARTNOLL_READING.md`): near a
 spacelike singularity Einstein's equations at one point of space are a particle on the table `0 ≤ x ≤ ½`, `x² + y² ≥ 1`.
@@ -8,7 +8,7 @@ The Wheeler–DeWitt wave solves `−y²Δψ = λψ`, `λ = s(1 − s)`, with `�
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/BilliardBound/`, namespace `RH.BilliardBound`, 273 theorems and 53 definitions and instances,
+`Vendor/Whole/Dec21/BilliardBound/`, namespace `RH.BilliardBound`, 337 theorems and 63 definitions and instances,
 standard axioms (`Axioms.lean`, output `axioms.out`). Each module compiles in about 10 s at about 6.5 GB, most of it
 imports.
 
@@ -27,7 +27,11 @@ imports.
 | `Operator` | 34 | the smoothing operator on `L²(tile)`: bounded, symmetric, values smooth, odd and zero on the walls |
 | `Gradient`, `Compact` | 3, 17 | energy and cusp bounds; the squared operator is compact |
 | `Laplace` | 11 | the Laplacian commutes with the smoothing operator |
-| `Existence` | 15 | `exists_eigenfunction`, `exists_wave` |
+| `Existence` | 17 | `eigen_of_vector`, `wave_of_eigen`, `exists_eigenfunction`, `exists_wave` |
+| `HeckeCount` | 15 | the maps `(az + b)/d`; an image of the tile meets at most `n⁴` copies of it (`lintegral_comp_le`) |
+| `Hecke` | 23 | `T_p` on functions: keeps odd functions odd (`heckeOp_odd`); `T_p T_q = T_{pq}` (`heckeOp_heckeOp`) |
+| `HeckeOperator` | 20 | `T_p` on `L²(tile)`, commuting with the smoothing operator, the Laplacian and `T_q` |
+| `HeckeWave` | 4 | `exists_common_eigenvector`, `exists_hecke_wave` |
 
 ## The result
 
@@ -69,10 +73,31 @@ zero on the three walls and of finite energy on the table, with `−y²Δψ = s(
 The rank-one integral in step 3 is the idea of a private lemma in OpenAI's `RankCircuits/LT/Kernel/Gram.lean` (read in
 `Ports/OpenaiErh`), proved again here on `ℍ`.
 
+## The Hecke wave (Tom: "Build it")
+
+`exists_hecke_wave`: the wave can be taken with numbers `λ_p` such that, for every prime `p`,
+`ψ(pz) + ∑_{j<p} ψ((z + j)/p) = λ_p ψ(z)`, and for distinct primes `p`, `q`,
+`∑_{ad = pq, 0 ≤ b < d} ψ((az + b)/d) = λ_p λ_q ψ(z)`. The operator is unnormalised: the usual `T_p` is `p^{−1/2}` times it.
+1. **`T_p` on functions** (`Hecke`). It is `RH.HeckeTau.heckeT` in weight 0; its `S` law is that module's argument
+   (`up_S`, `down0_S`, `gam_smul`), and `z ↦ −z̄` turns the shift `j` into `−j`. So `T_p` keeps odd automorphic
+   functions odd (`heckeOp_odd`). For distinct primes both `T_p T_q` and `T_q T_p` reduce, by shifts of period one, to
+   the same `p + q + pq + 1` maps (`heckeOp_heckeOp`), so they commute.
+2. **Bounded on the table** (`HeckeCount`). `∫_tile G(αz) dμ ≤ n⁴ ∫_tile G dμ` for `α` an integer matrix of determinant
+   `n` and `G ≥ 0` invariant: two elements of the group that put `α⁻¹ g⁻¹ x` in the tile and agree mod `n` differ by
+   `B ≡ 1` mod `n`, and `α⁻¹ B α` is then integral and moves a point of the tile into the tile, so `B = ±1`. The bound
+   `n⁴` is crude (the sharp count is `p + 1`) and enough.
+3. **Commuting** (`HeckeOperator`). A point-pair kernel commutes with `T_p`: substitute `w ↦ (aw + b)/d`, which keeps the
+   area and `uu`. So `T_p` commutes with the smoothing operator and the Laplacian, and so it acts on the eigenspace of
+   `exists_wave`'s proof.
+4. **Common eigenvector** (`HeckeWave`). Commuting operators on a nonzero finite-dimensional space have one: a nonzero
+   invariant subspace of least dimension is inside every eigenspace it meets. `Existence` was split into
+   `eigen_of_vector` and `wave_of_eigen` so the same last steps serve both theorems.
+
 ## What it needs
 
 - **How many waves.** One is proved. That there are infinitely many, that they span `L²(tile)`, and Weyl's law are not.
-- **Hecke.** The wave is not shown to be a Hecke eigenfunction, so nothing here attaches an `L`-function to it.
+- **The `L`-function.** The `λ_p` are not shown to be real, nor bounded by `2√p`, nor tied to the Fourier coefficients
+  of `ψ` (that needs the expansion in `K_{ir}` Bessel functions). `T_{p²}` and the relation at `p²` are not built.
 - `RH.SelbergHalf.hilbertPolya_half` asks for an operator from a space to itself; `wave_on_half_line` goes through
   `selberg_iff` instead.
 - Not covered: even level-one waves (no wall at `x = 0`, `x = ½`), De Clerck–Hartnoll–Yang's table in `ℍ³`, any other level.

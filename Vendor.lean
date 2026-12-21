@@ -3592,6 +3592,10 @@ import Vendor.Whole.Dec21.BilliardBound.Existence
 import Vendor.Whole.Dec21.BilliardBound.Fold
 import Vendor.Whole.Dec21.BilliardBound.Gradient
 import Vendor.Whole.Dec21.BilliardBound.Green
+import Vendor.Whole.Dec21.BilliardBound.Hecke
+import Vendor.Whole.Dec21.BilliardBound.HeckeCount
+import Vendor.Whole.Dec21.BilliardBound.HeckeOperator
+import Vendor.Whole.Dec21.BilliardBound.HeckeWave
 import Vendor.Whole.Dec21.BilliardBound.Kernel
 import Vendor.Whole.Dec21.BilliardBound.KernelCalculus
 import Vendor.Whole.Dec21.BilliardBound.Laplace

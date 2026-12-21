@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec21.BilliardBound.Existence
+import Vendor.Whole.Dec21.BilliardBound.HeckeWave
 
 #print axioms RH.BilliardBound.slice_real
 #print axioms RH.BilliardBound.slice_complex
@@ -41,3 +41,22 @@ import Vendor.Whole.Dec21.BilliardBound.Existence
 #print axioms RH.BilliardBound.Kop_Lop
 #print axioms RH.BilliardBound.exists_eigenfunction
 #print axioms RH.BilliardBound.exists_wave
+#print axioms RH.BilliardBound.eigen_of_vector
+#print axioms RH.BilliardBound.wave_of_eigen
+#print axioms RH.BilliardBound.card_meet
+#print axioms RH.BilliardBound.lintegral_comp_le
+#print axioms RH.BilliardBound.uu_gen
+#print axioms RH.BilliardBound.sum_gen_mul
+#print axioms RH.BilliardBound.heckeOp_S
+#print axioms RH.BilliardBound.heckeOp_J
+#print axioms RH.BilliardBound.heckeOp_odd
+#print axioms RH.BilliardBound.heckeOp_heckeOp
+#print axioms RH.BilliardBound.heckeOp_comm
+#print axioms RH.BilliardBound.eLpNorm_hecke_le
+#print axioms RH.BilliardBound.kernel_hecke
+#print axioms RH.BilliardBound.Kop_Hop
+#print axioms RH.BilliardBound.Lop_Hop
+#print axioms RH.BilliardBound.Hop_comm
+#print axioms RH.BilliardBound.exists_common_eigenvector
+#print axioms RH.BilliardBound.exists_hecke_eigenfunction
+#print axioms RH.BilliardBound.exists_hecke_wave

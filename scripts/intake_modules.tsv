@@ -1519,3 +1519,7 @@ Vendor.Whole.Dec21.BilliardBound.Gradient	Vendor/Whole/Dec21/BilliardBound/Gradi
 Vendor.Whole.Dec21.BilliardBound.Compact	Vendor/Whole/Dec21/BilliardBound/Compact.lean		.			
 Vendor.Whole.Dec21.BilliardBound.Laplace	Vendor/Whole/Dec21/BilliardBound/Laplace.lean		.			
 Vendor.Whole.Dec21.BilliardBound.Existence	Vendor/Whole/Dec21/BilliardBound/Existence.lean		.			
+Vendor.Whole.Dec21.BilliardBound.HeckeCount	Vendor/Whole/Dec21/BilliardBound/HeckeCount.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Hecke	Vendor/Whole/Dec21/BilliardBound/Hecke.lean		.			
+Vendor.Whole.Dec21.BilliardBound.HeckeOperator	Vendor/Whole/Dec21/BilliardBound/HeckeOperator.lean		.			
+Vendor.Whole.Dec21.BilliardBound.HeckeWave	Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean		.			

@@ -9,6 +9,7 @@ import Vendor.Whole.Dec21.BilliardBound.WaveDoor
 * `Lop`, `Kop_Lop`: the Laplacian of the smoothed function, as an operator that commutes with the smoothing.
 * `exists_eigenfunction`: some eigenspace of the squared smoothing operator is nonzero and finite-dimensional, and the
   Laplacian acts on it, so it contains an eigenfunction of the Laplacian.
+* `eigen_of_vector`, `wave_of_eigen`: a vector of such an eigenspace that the Laplacian scales is a wave.
 * `exists_wave`: there is a nonzero smooth function on the upper half plane, invariant under `SL₂(ℤ)` and odd under
   `z ↦ −z̄`, zero on the three walls and of finite energy on the table, with `−y²Δψ = s(1 − s)ψ`, `Re s = ½` and
   `(Im s)² ≥ 4π² − ¼`.
@@ -145,6 +146,42 @@ theorem Kop_Lop (f : H) : Kop (Lop f) = Lop (Kop f) := by
 
 /-! ## 3. An eigenfunction -/
 
+/-- A vector of an eigenspace of the squared smoothing operator, for an eigenvalue `μ ≠ 0`, on which the Laplacian
+acts by `ν`, is a smooth function on the half plane, not zero on the tile, with `Lh ψ = ν ψ`. -/
+theorem eigen_of_vector {μ ν : ℂ} (hμ0 : μ ≠ 0) {v : H} (hv0 : v ≠ 0) (hKv : Kop (Kop v) = μ • v)
+    (hLv : μ⁻¹ • Lop (Kop v) = ν • v) :
+    Kop (Kop (μ⁻¹ • v)) = v ∧ (v : ℍ → ℂ) =ᵐ[volume.restrict tile] (fun z => psi (Kop (μ⁻¹ • v)) z) ∧
+      (∃ z ∈ tile, psi (Kop (μ⁻¹ • v)) z ≠ 0) ∧
+      ∀ z : ℍ, Lh (psi (Kop (μ⁻¹ • v))) z = ν * psi (Kop (μ⁻¹ • v)) z := by
+  set g : H := Kop (μ⁻¹ • v) with hg
+  have hKg : Kop g = v := by
+    rw [hg, map_smul, map_smul, hKv, smul_smul, inv_mul_cancel₀ hμ0, one_smul]
+  have hrep : (v : ℍ → ℂ) =ᵐ[volume.restrict tile] fun z => psi g z := by
+    have := Kop_ae g
+    rwa [hKg] at this
+  refine ⟨hKg, hrep, ?_, ?_⟩
+  · by_contra hc
+    push Not at hc
+    refine hv0 (Lp.ext ?_)
+    filter_upwards [hrep, ae_restrict_mem measurableSet_tile, Lp.coeFn_zero ℂ 2 (volume.restrict tile)] with z h1 h2 h3
+    rw [h1, hc z h2, h3]
+    rfl
+  · have hodd : Odd fun z : ℍ => ν * psi g z := fun a z => by
+      have h := psi_odd g a z
+      simp only at h
+      show ν * psi g (a • z : ℍ) = chi a * (ν * psi g z)
+      rw [h]; ring
+    have h1 : op2 (E g) =ᵐ[volume] fun z : ℍ => ν * psi g z := by
+      refine (op2_odd (odd_E g)).ae_eq hodd ?_
+      have h2 := Lop_ae g
+      have h3 : Lop g = ν • v := by rw [hg, map_smul, map_smul]; exact hLv
+      rw [h3] at h2
+      filter_upwards [h2, Lp.coeFn_smul ν v, hrep] with z h4 h5 h6
+      rw [← h4, h5, Pi.smul_apply, h6, smul_eq_mul]
+    rw [op2_eq] at h1
+    exact fun z => congrFun
+      (eq_of_ae (Lh_continuous (psi_smooth2 g)) (continuous_const.mul (psi_continuous g)) h1) z
+
 /-- A nonzero smoothed function that is an eigenfunction of the Laplacian on `ℍ`. -/
 theorem exists_eigenfunction : ∃ (g : H) (ν : ℂ), (∃ z ∈ tile, psi g z ≠ 0) ∧ ∀ z : ℍ, Lh (psi g) z = ν * psi g z := by
   -- a nonzero eigenvalue of the squared smoothing operator
@@ -170,35 +207,10 @@ theorem exists_eigenfunction : ∃ (g : H) (ν : ℂ), (∃ z ∈ tile, psi g z 
   obtain ⟨v, hv⟩ := hν.exists_hasEigenvector
   have hv0 : (v : H) ≠ 0 := fun h => hv.2 (Subtype.ext h)
   have hTev : T v = ν • (v : H) := congrArg Subtype.val hv.apply_eq_smul
-  -- the smooth representative
-  set g : H := Kop (μ⁻¹ • (v : H)) with hg
-  have hKg : Kop g = v := by
-    rw [hg, map_smul, map_smul, (hV v).1 v.2, smul_smul, inv_mul_cancel₀ hμ0, one_smul]
-  have hrep : (v : ℍ → ℂ) =ᵐ[volume.restrict tile] fun z => psi g z := by
-    have := Kop_ae g
-    rwa [hKg] at this
-  refine ⟨g, ν, ?_, ?_⟩
-  · by_contra hc
-    push Not at hc
-    refine hv0 (Lp.ext ?_)
-    filter_upwards [hrep, ae_restrict_mem measurableSet_tile, Lp.coeFn_zero ℂ 2 (volume.restrict tile)] with z h1 h2 h3
-    rw [h1, hc z h2, h3]
-    rfl
-  · have hodd : Odd fun z : ℍ => ν * psi g z := fun a z => by
-      have h := psi_odd g a z
-      simp only at h
-      show ν * psi g (a • z : ℍ) = chi a * (ν * psi g z)
-      rw [h]; ring
-    have h1 : op2 (E g) =ᵐ[volume] fun z : ℍ => ν * psi g z := by
-      refine (op2_odd (odd_E g)).ae_eq hodd ?_
-      have h2 := Lop_ae g
-      have h3 : Lop g = ν • (v : H) := by rw [hg, ← hTv]; exact hTev
-      rw [h3] at h2
-      filter_upwards [h2, Lp.coeFn_smul ν (v : H), hrep] with z h4 h5 h6
-      rw [← h4, h5, Pi.smul_apply, h6, smul_eq_mul]
-    rw [op2_eq] at h1
-    exact fun z => congrFun
-      (eq_of_ae (Lh_continuous (psi_smooth2 g)) (continuous_const.mul (psi_continuous g)) h1) z
+  have hKv : Kop (Kop (v : H)) = μ • (v : H) := (hV v).1 v.2
+  have hLv : μ⁻¹ • Lop (Kop (v : H)) = ν • (v : H) := hTev
+  obtain ⟨-, -, hne, hL⟩ := eigen_of_vector hμ0 hv0 hKv hLv
+  exact ⟨_, ν, hne, hL⟩
 
 /-! ## 4. The wave -/
 
@@ -213,16 +225,14 @@ theorem energy_psi (f : H) : IntegrableOn (energy (psi f)) table := by
     exact ((hd.norm.pow 2).mono table_subset_upper).aestronglyMeasurable measurableSet_table
   exact (key _ (continuousOn_px hs) (h f).1).add (key _ (continuousOn_py hs) (h f).2)
 
-/-- **A wave exists.** There is a nonzero smooth function `ψ` on the upper half plane, invariant under `SL₂(ℤ)` and odd
-under `z ↦ −z̄`, that vanishes on the three walls of Hartnoll–Yang's table, has finite energy on it, and satisfies
-`−y²Δψ = s(1 − s)ψ` with `Re s = ½` and `(Im s)² ≥ 4π² − ¼`. -/
-theorem exists_wave : ∃ (ψ : ℂ → ℂ) (s : ℂ),
-    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ Walls ψ ∧ IntegrableOn (energy ψ) table ∧
-    (∃ p ∈ table, ψ (p.1 + p.2 * Complex.I) ≠ 0) ∧
-    (∀ (γ : SL(2, ℤ)) (z : ℍ), ψ (γ • z : ℍ) = ψ z) ∧ (∀ z : ℍ, ψ (-conj (z : ℂ)) = -ψ z) ∧
-    (∀ z : ℍ, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧
+/-- The properties of a smoothed function that the Laplacian scales and that is not zero on the tile. -/
+theorem wave_of_eigen (g : H) (ν : ℂ) (hne : ∃ z ∈ tile, psi g z ≠ 0) (hL : ∀ z : ℍ, Lh (psi g) z = ν * psi g z) :
+    ∃ s : ℂ, (∀ n : ℕ, ContDiffOn ℝ n (psi g) upper) ∧ Walls (psi g) ∧ IntegrableOn (energy (psi g)) table ∧
+    (∃ p ∈ table, psi g (p.1 + p.2 * Complex.I) ≠ 0) ∧
+    (∀ (γ : SL(2, ℤ)) (z : ℍ), psi g (γ • z : ℍ) = psi g z) ∧ (∀ z : ℍ, psi g (-conj (z : ℂ)) = -psi g z) ∧
+    (∀ z : ℍ, RH.Paths.Scattering.hypLap (psi g) z = RH.SelbergHalf.lap 2 s * psi g z) ∧
     s.re = 1 / 2 ∧ 4 * Real.pi ^ 2 - 1 / 4 ≤ s.im ^ 2 := by
-  obtain ⟨g, ν, ⟨z, hz, hne⟩, hL⟩ := exists_eigenfunction
+  obtain ⟨z, hz, hne⟩ := hne
   obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (1 / 4 + ν : ℂ) two_pos
   have hlap : RH.SelbergHalf.lap 2 (1 / 2 + r) = -ν := by
     unfold RH.SelbergHalf.lap
@@ -247,7 +257,7 @@ theorem exists_wave : ∃ (ψ : ℂ → ℂ) (s : ℂ),
   have hw := wave_on_half_line (psi_smooth2 g) (psi_walls g) (energy_psi g) hnz (s := 1 / 2 + r) (fun p hp => by
     have := hyp ⟨p.1 + p.2 * Complex.I, mem_upper (table_subset_upper hp)⟩
     exact this)
-  refine ⟨psi g, 1 / 2 + r, psi_smooth g, psi_walls g, energy_psi g, hnz, fun γ w => ?_, fun w => ?_, hyp, hw.1, hw.2.2⟩
+  refine ⟨1 / 2 + r, psi_smooth g, psi_walls g, energy_psi g, hnz, fun γ w => ?_, fun w => ?_, hyp, hw.1, hw.2.2⟩
   · obtain ⟨a, ha1, ha2⟩ := exists_W_SL γ
     have := psi_odd g a w
     simp only [ha2, ha1] at this
@@ -256,5 +266,19 @@ theorem exists_wave : ∃ (ψ : ℂ → ℂ) (s : ℂ),
     have := psi_odd g a w
     simp only [ha2, ha1, coe_J_smul] at this
     rw [this]; simp
+
+
+/-- **A wave exists.** There is a nonzero smooth function `ψ` on the upper half plane, invariant under `SL₂(ℤ)` and odd
+under `z ↦ −z̄`, that vanishes on the three walls of Hartnoll–Yang's table, has finite energy on it, and satisfies
+`−y²Δψ = s(1 − s)ψ` with `Re s = ½` and `(Im s)² ≥ 4π² − ¼`. -/
+theorem exists_wave : ∃ (ψ : ℂ → ℂ) (s : ℂ),
+    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ Walls ψ ∧ IntegrableOn (energy ψ) table ∧
+    (∃ p ∈ table, ψ (p.1 + p.2 * Complex.I) ≠ 0) ∧
+    (∀ (γ : SL(2, ℤ)) (z : ℍ), ψ (γ • z : ℍ) = ψ z) ∧ (∀ z : ℍ, ψ (-conj (z : ℂ)) = -ψ z) ∧
+    (∀ z : ℍ, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧
+    s.re = 1 / 2 ∧ 4 * Real.pi ^ 2 - 1 / 4 ≤ s.im ^ 2 := by
+  obtain ⟨g, ν, hne, hL⟩ := exists_eigenfunction
+  obtain ⟨s, h⟩ := wave_of_eigen g ν hne hL
+  exact ⟨psi g, s, h⟩
 
 end RH.BilliardBound
