@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec21.BilliardBound.WaveDoor
+import Vendor.Whole.Dec21.BilliardBound.Existence
 
 #print axioms RH.BilliardBound.slice_real
 #print axioms RH.BilliardBound.slice_complex
@@ -15,3 +15,29 @@ import Vendor.Whole.Dec21.BilliardBound.WaveDoor
 #print axioms RH.BilliardBound.wave_on_half_line
 #print axioms RH.BilliardBound.walls_of_odd
 #print axioms RH.BilliardBound.odd_wave_on_half_line
+#print axioms RH.BilliardBound.tile_rigid
+#print axioms RH.BilliardBound.isFundamentalDomain_tile
+#print axioms RH.BilliardBound.finite_meet
+#print axioms RH.BilliardBound.fold_lintegral
+#print axioms RH.BilliardBound.fold_integral
+#print axioms RH.BilliardBound.schur
+#print axioms RH.BilliardBound.local_sq
+#print axioms RH.BilliardBound.kernel_mass
+#print axioms RH.BilliardBound.op_hasFDerivAt
+#print axioms RH.BilliardBound.op_contDiffOn
+#print axioms RH.BilliardBound.lapE_op
+#print axioms RH.BilliardBound.lapE_Phi0
+#print axioms RH.BilliardBound.lapE_parts
+#print axioms RH.BilliardBound.lintegral_tile
+#print axioms RH.BilliardBound.bound_tile
+#print axioms RH.BilliardBound.odd_walls
+#print axioms RH.BilliardBound.Kop_symm
+#print axioms RH.BilliardBound.grad_sq
+#print axioms RH.BilliardBound.tail_sq
+#print axioms RH.BilliardBound.compact_gram
+#print axioms RH.BilliardBound.Pop_compact
+#print axioms RH.BilliardBound.Lh_comm
+#print axioms RH.BilliardBound.Kop_ne_zero
+#print axioms RH.BilliardBound.Kop_Lop
+#print axioms RH.BilliardBound.exists_eigenfunction
+#print axioms RH.BilliardBound.exists_wave

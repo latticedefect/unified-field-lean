@@ -1508,3 +1508,14 @@ Vendor.Whole.Dec21.BilliardBound.Table	Vendor/Whole/Dec21/BilliardBound/Table.le
 Vendor.Whole.Dec21.BilliardBound.EnergyBound	Vendor/Whole/Dec21/BilliardBound/EnergyBound.lean		.			
 Vendor.Whole.Dec21.BilliardBound.Green	Vendor/Whole/Dec21/BilliardBound/Green.lean		.			
 Vendor.Whole.Dec21.BilliardBound.WaveDoor	Vendor/Whole/Dec21/BilliardBound/WaveDoor.lean		.			
+Vendor.Whole.Dec21.BilliardBound.ReflectionGroup	Vendor/Whole/Dec21/BilliardBound/ReflectionGroup.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Fold	Vendor/Whole/Dec21/BilliardBound/Fold.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Kernel	Vendor/Whole/Dec21/BilliardBound/Kernel.lean		.			
+Vendor.Whole.Dec21.BilliardBound.KernelCalculus	Vendor/Whole/Dec21/BilliardBound/KernelCalculus.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Smoothing	Vendor/Whole/Dec21/BilliardBound/Smoothing.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Parts	Vendor/Whole/Dec21/BilliardBound/Parts.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Operator	Vendor/Whole/Dec21/BilliardBound/Operator.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Gradient	Vendor/Whole/Dec21/BilliardBound/Gradient.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Compact	Vendor/Whole/Dec21/BilliardBound/Compact.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Laplace	Vendor/Whole/Dec21/BilliardBound/Laplace.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Existence	Vendor/Whole/Dec21/BilliardBound/Existence.lean		.			

@@ -48,7 +48,8 @@ copied here.
     the two sheets are two real decay rates, not time reverses.
   - Selberg's ¼ for a group says none occur. It is a theorem for `SL(2, ℤ)` and open for general congruence groups.
     In the Lean: the odd waves of finite energy, with `4π²` in place of `¼` (`RH.BilliardBound.odd_wave_on_half_line`,
-    and `wave_on_half_line` for any wave that vanishes on Hartnoll–Yang's walls). The even waves are cited.
+    and `wave_on_half_line` for any wave that vanishes on Hartnoll–Yang's walls), and one such wave exists
+    (`RH.BilliardBound.exists_wave`). The even waves are cited.
 - **Hilbert–Pólya is the reality of `λ`.** `λ` real is exactly "on the axis or real" (`lap_real_iff`). Self-adjointness
   gives reality; Selberg's bound removes the real case.
 - **The glue** (Tom: "Build the glue"; `RH.Glue`, `Vendor/Whole/Dec18/TurokCmHartnollMp/Glue.lean`, 14 theorems,

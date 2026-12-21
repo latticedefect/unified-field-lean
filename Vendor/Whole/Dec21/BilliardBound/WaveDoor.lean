@@ -17,7 +17,7 @@ with `ψ = 0` on the walls, and `λ = s(1 − s)` (`RH.SelbergHalf.lap 2 s`).
 * `walls_of_odd`, `odd_wave_on_half_line`: the same for a function invariant under `z ↦ z + 1` and `z ↦ −1/z` and odd
   under `z ↦ −z̄`, which vanishes on the walls by `RH.HartnollTurok.odd_automorphic_walls`.
 
-That nonzero waves exist is not proved here (they are the odd Maass forms of `SL₂(ℤ)`).
+`RH.BilliardBound.exists_wave` gives a nonzero wave for these to apply to.
 
 On the proof path: it supplies, for this table, the two inputs of `RH.SelbergHalf.selberg_iff`, the reality of `λ` and
 `λ > spinAxis(2)²`.
