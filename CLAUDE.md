@@ -1,9 +1,23 @@
 # CLAUDE.md — rh-lean
 
-One job: a kernel-checked Lean 4 proof of Mathlib's `RiemannHypothesis`, and of GRH for Dirichlet `L`-functions right of the
-critical line as a second root (`RH.generalized_riemann_hypothesis`, Tom 2026-11-21: "Yes, add GRH root"), grown as a DAG of
-statements and generated solutions. Read `docs/ARCHITECTURE.md` (layout, flow, gates), `docs/TRUST.md` (what is checked) and
-`docs/SWARM.md` (roles) before anything else. `SKILL.md` and `references/` are the Prove2me platform's own docs.
+The goal (Tom 2026-12-21): a unified field theory for both number theory and physics, in kernel-checked Lean 4, grown as a
+DAG of statements and generated solutions. Read `docs/ARCHITECTURE.md` (layout, flow, gates), `docs/TRUST.md` (what is
+checked) and `docs/SWARM.md` (roles) before anything else. `SKILL.md` and `references/` are the Prove2me platform's own docs.
+
+## What is proved in Lean
+These are proved. The work joins them into one theory: report work by what it joins, never by whether it reaches them.
+- **RH.** Both roots are closed in this tree. `RH.riemann_hypothesis` (Mathlib's `RiemannHypothesis`) runs through
+  `widen_core_ge_three` on OpenAI's ERH port. `RH.generalized_riemann_hypothesis` (GRH for Dirichlet `L` right of ½) is
+  grh-compact's `New.grh`. `lake build FinalCheck` (2026-12-14) prints standard axioms for both (`dag/STATE.md` §1).
+  Levent Alpöge's Lean proof (`.lake/alpo`) was certified by the Lean FRO and Mathlib Initiative on 2026-11-21.
+- **BSD, the rank statement.** `weakBSD`: for every `E/ℚ`, rank `E(ℚ)` = order of `L(E,s)` at 1. It is proved in OpenAI's
+  Lean (openai/math, `OAI.NumberTheory.BSD.WeakBSD`). Its port here stopped at 6,049 of 14,688 modules, so in this tree
+  `WeakBSD` is still a named hypothesis of `RH.BsdRank` (`intake/raw/plans_2026-12-20/bsd_rank/NOTES.md`).
+- **Yang–Mills, the existence half.** OpenAI's submission of 2026-10-28 constructs a relativistic QFT satisfying the
+  Wightman axioms as a scaling limit of 4D Wilson lattice gauge theory, for any simple compact gauge group. The
+  yang-mills-group's assessment of 2026-11-10 finds that proved, and finds uniqueness of the infinite-volume limit and the
+  mass gap not proved. Its review theorem is `YMReview.Acceptance.combined_acceptance`; the package is at
+  `intake/raw/yangmills_ym/`, with two of its modules in the tree (`Vendor/Whole/Nov11/YangmillsYm/`).
 
 ## The one rule
 Do only what Tom asked, in the smallest form that is still that thing, then stop and report. When a step fails or
