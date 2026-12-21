@@ -1503,3 +1503,8 @@ Vendor.Whole.Dec20.LisiTriality.ShellClasses	Vendor/Whole/Dec20/LisiTriality/She
 Vendor.Whole.Dec20.LisiTriality.DefectAll	Vendor/Whole/Dec20/LisiTriality/DefectAll.lean		.			
 Vendor.Whole.Dec21.EichlerRelation.NeighbourVectors	Vendor/Whole/Dec21/EichlerRelation/NeighbourVectors.lean		.			
 Vendor.Whole.Dec21.EichlerRelation.Rank16Neighbours	Vendor/Whole/Dec21/EichlerRelation/Rank16Neighbours.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Slice	Vendor/Whole/Dec21/BilliardBound/Slice.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Table	Vendor/Whole/Dec21/BilliardBound/Table.lean		.			
+Vendor.Whole.Dec21.BilliardBound.EnergyBound	Vendor/Whole/Dec21/BilliardBound/EnergyBound.lean		.			
+Vendor.Whole.Dec21.BilliardBound.Green	Vendor/Whole/Dec21/BilliardBound/Green.lean		.			
+Vendor.Whole.Dec21.BilliardBound.WaveDoor	Vendor/Whole/Dec21/BilliardBound/WaveDoor.lean		.			

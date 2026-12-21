@@ -3586,6 +3586,11 @@ import Vendor.Whole.Dec20.LisiTriality.DefectAll
 import Vendor.Whole.Dec20.LisiTriality.ShellClasses
 import Vendor.Whole.Dec20.LisiTriality.Triality
 import Vendor.Whole.Dec20.SlotCycle.SlotCycle
+import Vendor.Whole.Dec21.BilliardBound.EnergyBound
+import Vendor.Whole.Dec21.BilliardBound.Green
+import Vendor.Whole.Dec21.BilliardBound.Slice
+import Vendor.Whole.Dec21.BilliardBound.Table
+import Vendor.Whole.Dec21.BilliardBound.WaveDoor
 import Vendor.Whole.Dec21.EichlerRelation.NeighbourVectors
 import Vendor.Whole.Dec21.EichlerRelation.Rank16Neighbours
 import Vendor.Whole.Nov01.ArgumentPrinciple

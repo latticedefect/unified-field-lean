@@ -46,8 +46,9 @@ copied here.
 - **Selberg's bound is over-extremality.**
   - An exceptional eigenvalue `λ < spinAxis(D)²` is a sub-extremal hole: `s` is real, there is no oscillation, and
     the two sheets are two real decay rates, not time reverses.
-  - Selberg's ¼ for a group says none occur. It is a theorem for `SL(2, ℤ)` (cited; not in the Lean) and open for
-    general congruence groups.
+  - Selberg's ¼ for a group says none occur. It is a theorem for `SL(2, ℤ)` and open for general congruence groups.
+    In the Lean: the odd waves of finite energy, with `4π²` in place of `¼` (`RH.BilliardBound.odd_wave_on_half_line`,
+    and `wave_on_half_line` for any wave that vanishes on Hartnoll–Yang's walls). The even waves are cited.
 - **Hilbert–Pólya is the reality of `λ`.** `λ` real is exactly "on the axis or real" (`lap_real_iff`). Self-adjointness
   gives reality; Selberg's bound removes the real case.
 - **The glue** (Tom: "Build the glue"; `RH.Glue`, `Vendor/Whole/Dec18/TurokCmHartnollMp/Glue.lean`, 14 theorems,
@@ -83,7 +84,7 @@ copied here.
 ## Proved, cited, identified
 
 - **Proved (Lean, standard axioms):** every row in the right column above.
-- **Cited:** the papers' equations; Selberg's ¼ for `SL(2, ℤ)`; RH (proved outside the record; a hypothesis in
+- **Cited:** the papers' equations; Selberg's ¼ for the even waves of `SL(2, ℤ)`; RH (proved outside the record; a hypothesis in
   `zeros_time_reversal`).
 - **Identified, not proved:**
   - the sign of `Im s` as the physical arrow of time (Boyle–Turok's two sheets);
