@@ -96,8 +96,10 @@ The rank-one integral in step 3 is the idea of a private lemma in OpenAI's `Rank
 ## What it needs
 
 - **How many waves.** One is proved. That there are infinitely many, that they span `L²(tile)`, and Weyl's law are not.
-- **The `L`-function.** The `λ_p` are not shown to be real, nor bounded by `2√p`, nor tied to the Fourier coefficients
-  of `ψ` (that needs the expansion in `K_{ir}` Bessel functions). `T_{p²}` and the relation at `p²` are not built.
+- **The `L`-function.** The `λ_p` are not shown to be real (that needs `T_p` symmetric on the table), nor tied to the
+  Fourier coefficients of `ψ` (that needs the expansion in `K_{ir}` Bessel functions). `T_{p²}` and the relation at
+  `p²` are not built. `|λ_p| ≤ 2√p` is the Ramanujan–Petersson conjecture, open for Maass forms (from memory, the best
+  bound is Kim–Sarnak's exponent `7/64`).
 - `RH.SelbergHalf.hilbertPolya_half` asks for an operator from a space to itself; `wave_on_half_line` goes through
   `selberg_iff` instead.
 - Not covered: even level-one waves (no wall at `x = 0`, `x = ½`), De Clerck–Hartnoll–Yang's table in `ℍ³`, any other level.
