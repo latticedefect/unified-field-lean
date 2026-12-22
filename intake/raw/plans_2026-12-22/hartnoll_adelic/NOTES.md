@@ -71,6 +71,17 @@ measured. **Reading** means an identification, not proved.
 - `hurwitz_zonal.py` / `.out`: zonal harmonics, `y = (7, 3, 2, 1)`; stitch 10.
 - `ae3_walls.py` / `.out`: stitch 2.
 
+The symmetric square of the wave was built after that (Tom: "Build Sym^2 for the wave"): `SymSquare.lean`,
+`RH.BilliardBound`, 10 theorems, 12 s; the folder's 180 theorems standard axioms or fewer. At `p` its parameters are
+`α², 1, β²` and the coefficients of its local factor `1/((1 − α²X)(1 − X)(1 − β²X))` are `sym2Coef α β k`; Shimura's identity
+holds locally, `c_{2k+4} = e_{k+2} − e_k` (`shimura_local`, via `symTrace_even`: `c_{2k+2} = h_{k+1}(α², β²) + h_k(α², β²)`),
+the local form of `L(s, Sym² ψ) = ζ(2s) ∑ λ(n²) n^{−s}`; the trivial bound on it is `|α|⁴, |β|⁴ ≤ p` (`symTrivial_two_iff`) and
+gives `|a_k|⁴ ≤ (k + 1)⁴ p^{3k}`, `|λ_p|⁴ ≤ 16 p³`, the exponent `¼` (`tower_le_of_symTrivial_two`, `wave_sym2`). Not built: the
+lift itself, Gelbart–Jacquet's theorem that `Sym² ψ` is a cusp form on `GL₃` (which with Jacquet–Shalika gives the input
+`SymTrivial p α β 2`). It needs the wave's Fourier–Whittaker expansion, Shimura's integral of `|ψ|²` against a theta series
+or Eisenstein series on the table, and the converse theorem for `GL₃`; of these the record has only the Archimedean
+Rankin–Selberg integral (`RH.Bessel.RankinSelberg.exists_entire_apply_zero_eq_zero_mul_Gamma_mul_mellin_besselProfile_eq_one`).
+
 The symmetric-power door was built after that (Tom: "what if it is the vaccuum", "they are the same thing", "Build the
 door"): `SymPowerDoor.lean`, `RH.BilliardBound`, 11 theorems, 25 s; the folder's 170 theorems standard axioms or fewer. At
 `p` the wave has Satake parameters `α + β = λ_p/√p`, `αβ = 1` (`exists_satake`); its Hecke tower is the trace of the

@@ -10,6 +10,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.Slices
 import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 import Vendor.Whole.Dec22.HartnollAdelic.SymPowerDoor
+import Vendor.Whole.Dec22.HartnollAdelic.SymSquare
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -181,3 +182,13 @@ import Vendor.Whole.Dec22.HartnollAdelic.SymPowerDoor
 #print axioms RH.BilliardBound.symTrivial_one
 #print axioms RH.BilliardBound.unterberger84_iff_symTrivial
 #print axioms RH.BilliardBound.wave_sym_door
+#print axioms RH.BilliardBound.sym2Coef_succ
+#print axioms RH.BilliardBound.symTrace_zero
+#print axioms RH.BilliardBound.symTrace_one
+#print axioms RH.BilliardBound.symTrace_add_four
+#print axioms RH.BilliardBound.symTrace_even
+#print axioms RH.BilliardBound.shimura_local
+#print axioms RH.BilliardBound.shimura_low
+#print axioms RH.BilliardBound.symTrivial_two_iff
+#print axioms RH.BilliardBound.tower_le_of_symTrivial_two
+#print axioms RH.BilliardBound.wave_sym2
