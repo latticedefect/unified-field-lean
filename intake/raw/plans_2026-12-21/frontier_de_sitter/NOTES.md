@@ -3,11 +3,11 @@
 Tom, 2026-12-21: pasted arXiv:2612.30255 (De Luca, Silverstein, Torroba, *A Frontier de Sitter model in M theory*), then
 "read then apply to lean here"; then, on the reference minimum as a certificate, "Build it", "should be in lean", and "how does
 this connect with my space time lean"; then "don't we have more stuff with hartnold turok and", "think about this more" and
-"keep going with the E8 connection", "Prove it". Every numbered equation is accounted for in `READING.md`.
+"keep going with the E8 connection", "Prove it", "Build it on Lam0", "Build it". Every numbered equation is accounted for in `READING.md`.
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/FrontierDeSitter/`, 400 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
+`Vendor/Whole/Dec21/FrontierDeSitter/`, 438 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
 
 | Module | Namespace | Theorems | On |
 |---|---|---|---|
@@ -18,7 +18,8 @@ this connect with my space time lean"; then "don't we have more stuff with hartn
 | `HartnollTurokVacuum` | `RH.HartnollTurokVacuum` | 11 | `RH.HartnollTurok`, `RH.TurokRecent`, `RH.HorizonFreeEnergy` (`mp5`), `RH.VacuumUniverse` |
 | `WallLattice` | `RH.WallLattice` | 16 | `RH.ReferenceWell`, `RH.ModularHole`, `RH.Connect.Octavians.cartanE8`, `RH.OpenAIERH.Tensor.rmWord` |
 | `FluxQuaternion` | `RH.FluxQuaternion` | 50 | `RH.WallLattice`, `DesertOctavian.V172` (Hurwitz order), `RH.CdBalance`, `RH.Connect.Octavians`, `RH.LadderSeam`, `RH.SheetSwap` |
-| `RamifiedFrobenius` | `RH.RamifiedFrobenius` | 21 | `RH.Thesis.Ricci.CMOrders` (`Lam1`), `RH.Thesis.Ricci.FLTAtkinLehner` (`jB`, `normIdeal_Lam1_vendored`), `RH.Order167`, `RH.SupersingularJ` |
+| `RamifiedFrobenius` | `RH.RamifiedFrobenius` | 40 | `RH.Thesis.Ricci.CMOrders` (`Lam1`), `RH.Thesis.Ricci.FLTAtkinLehner` (`jB`, `normIdeal_Lam1_vendored`), `RH.Order167`, `RH.SupersingularJ` |
+| `PizerOrder` | `RH.PizerOrder` | 38 | `RH.RamifiedFrobenius`, `RH.CdBalance` (`trd_nrd_int_gen`, `hurwitzOrder`), `RH.MaximalLam1`, `RH.FluxQuaternion`, Mathlib's Dirichlet theorem |
 
 ## 1. The potential is a Hecke factor (`HeckeWell`)
 
@@ -193,10 +194,36 @@ Tom: "Prove it" (the statement of §7 at every prime, to reach `frob167`); "Buil
 The case `p = 2` is `RH.FluxQuaternion.swap_frobenius` on the Hurwitz order.
 
 Limits: `star_frobenius` takes the residue map as input. It is constructed here for `p ≡ 3 mod 4`, for odd `p ≡ 2 mod 3`
-and, in §7, at 2; for `p ≡ 1 mod 12` no residue map is built. At 167 the join is one field and one
+and, in §7, at 2; §9 adds every `p ≡ 1 mod 4`. At 167 the join is one field and one
 automorphism: the sheet swap on the order's residues and `frob167` on the `j`-invariants are the same `z ↦ z¹⁶⁷` on
 `𝔽₁₆₇[i]`. That the fifteen cells are the ideal classes of `Λ₁` with Atkin–Lehner acting on classes as `frob167` is
 Deuring's correspondence, the open input of `RH.Thesis.Bridge167`; it is not proved here.
+
+## 9. Pizer's order at `p ≡ 1 mod 4`, and every prime (`PizerOrder`, `RH.PizerOrder`, 38 theorems)
+
+Tom: "Build it" (a maximal order and its residue map at the primes `≡ 1 mod 12`). The order built covers all `p ≡ 1 mod 4`.
+
+- **The data** (`Data`): integers `q, c, s, t` with `q + 1 = 4s`, `q > 0`, `qt = pc² + 1`, and `−q` not a square mod `p`.
+- **The order** `O = ℤ⟨(1 + j)/2, (i + k)/2, (j + ck)/q, k⟩` in `ℍ[ℚ, −p, −q]` (Pizer, Prop. 5.2): its product table is integral
+  with `s` and `t` where Pizer divides (`comb_mul`), so it is an order (`isOrder_O2`).
+- **Maximal** (`isMaximalOrder_O2`): an order `Λ ⊇ O` has integral traces against `O`, so `i x ∈ O` for `x ∈ Λ` (`dual`);
+  `p` divides the norm of `i x`, and an element of `O` with norm divisible by `p` is `i z`, `z ∈ O` (`prime_dvd_norm`,
+  `dvd_of_sq`, `mul_iQ`); so `x = z` (`iQ_cancel`).
+- **The residue map** `resid2 : O → 𝔽_p[√−q]` reads `re x + imJ x · √−q`; it is a ring map onto (`resid2_surjective`), with
+  kernel the elements of norm divisible by `p`, the prime `iO` (`ker_resid2`). The sheet swap and Atkin–Lehner (conjugation
+  by `i`, `i² = −p`) are `z ↦ z^p` (`pizer_star`, `pizer_atkinLehner`).
+- **The data exist at every `p ≡ 1 mod 4`** (`exists_data`): a non-square `n` mod `p`, a prime `q ≡ 3 mod 4` with `q ≡ n mod p`
+  by Dirichlet's theorem (Mathlib's `Nat.forall_exists_prime_gt_and_modEq`), then quadratic reciprocity makes `−p` a square
+  mod `q`, which gives `c`.
+- **Every prime** (`frobenius_every_prime`): at 2 the Hurwitz order (maximal, `RH.CdBalance.isMaximalOrder_hurwitzOrder`;
+  conjugation is `q ↦ q²` mod `1 + i`), at `p ≡ 3 mod 4` the order `Λ₁`, at `p ≡ 1 mod 4` Pizer's order; in each a maximal
+  order whose residue map onto `𝔽_{p²}` carries conjugation to `z ↦ z^p`.
+
+Quick test (`scratch/pizer_order.sage`, output `pizer_order.out`): the product table in `p, q, c`, and for `p = 13, 17, 73, 37,
+61` the order has discriminant `p` and the algebra is ramified at `p` only, as Sage computes them.
+
+Limits: for Pizer's algebra `ℍ[ℚ, −p, −q]` FLT's `IsDefiniteRamifiedExactlyAt` is not proved here (it is for `Λ₁`, `Λ₀`:
+`ramified1`, `ramified0`); the order is maximal and its residue ring at `p` is `𝔽_{p²}`, which Sage confirms on five primes.
 
 ## Quick test (`scratch/check_wells.py`, output `check_wells.out`; not a receipt)
 

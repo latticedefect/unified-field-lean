@@ -1,3 +1,4 @@
+import Vendor.Whole.Dec21.FrontierDeSitter.PizerOrder
 import Vendor.Whole.Dec21.FrontierDeSitter.RamifiedFrobenius
 import Vendor.Whole.Dec21.FrontierDeSitter.FluxQuaternion
 import Vendor.Whole.Dec21.FrontierDeSitter.HartnollTurokVacuum
@@ -419,3 +420,41 @@ import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 #print axioms RH.RamifiedFrobenius.covers
 #print axioms RH.RamifiedFrobenius.maximal1
 #print axioms RH.RamifiedFrobenius.maximal0
+#print axioms RH.PizerOrder.q_ne
+#print axioms RH.PizerOrder.s_eq
+#print axioms RH.PizerOrder.t_eq
+#print axioms RH.PizerOrder.comb_mul
+#print axioms RH.PizerOrder.comb_add
+#print axioms RH.PizerOrder.comb_zero
+#print axioms RH.PizerOrder.zsmul_comb
+#print axioms RH.PizerOrder.comb_one
+#print axioms RH.PizerOrder.mem_O2
+#print axioms RH.PizerOrder.comb_mem
+#print axioms RH.PizerOrder.isOrder_O2
+#print axioms RH.PizerOrder.iQ_eq
+#print axioms RH.PizerOrder.iQ_mem
+#print axioms RH.PizerOrder.iQ_sq
+#print axioms RH.PizerOrder.iQ_cancel
+#print axioms RH.PizerOrder.mul_iQ
+#print axioms RH.PizerOrder.nrd_comb
+#print axioms RH.PizerOrder.norm_four
+#print axioms RH.PizerOrder.two_ne
+#print axioms RH.PizerOrder.q_ne_zmod
+#print axioms RH.PizerOrder.dvd_of_sq
+#print axioms RH.PizerOrder.prime_dvd_norm
+#print axioms RH.PizerOrder.dual
+#print axioms RH.PizerOrder.isMaximalOrder_O2
+#print axioms RH.PizerOrder.qtwice_cast
+#print axioms RH.PizerOrder.coords2
+#print axioms RH.PizerOrder.resid2_apply
+#print axioms RH.PizerOrder.twice_comb
+#print axioms RH.PizerOrder.qtwice_comb
+#print axioms RH.PizerOrder.resid2_surjective
+#print axioms RH.PizerOrder.hker2
+#print axioms RH.PizerOrder.htr2
+#print axioms RH.PizerOrder.hnrd2
+#print axioms RH.PizerOrder.pizer_star
+#print axioms RH.PizerOrder.pizer_atkinLehner
+#print axioms RH.PizerOrder.ker_resid2
+#print axioms RH.PizerOrder.exists_data
+#print axioms RH.PizerOrder.frobenius_every_prime
