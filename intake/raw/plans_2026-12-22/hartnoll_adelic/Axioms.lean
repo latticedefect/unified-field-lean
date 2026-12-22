@@ -11,6 +11,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 import Vendor.Whole.Dec22.HartnollAdelic.SymPowerDoor
 import Vendor.Whole.Dec22.HartnollAdelic.SymSquare
+import Vendor.Whole.Dec22.HartnollAdelic.Whittaker
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -192,3 +193,24 @@ import Vendor.Whole.Dec22.HartnollAdelic.SymSquare
 #print axioms RH.BilliardBound.symTrivial_two_iff
 #print axioms RH.BilliardBound.tower_le_of_symTrivial_two
 #print axioms RH.BilliardBound.wave_sym2
+#print axioms RH.BilliardBound.fc_eq_on
+#print axioms RH.BilliardBound.fc_eq_integral
+#print axioms RH.BilliardBound.two_pi_I_n_ne_zero
+#print axioms RH.BilliardBound.fc_deriv
+#print axioms RH.BilliardBound.fc_deriv_two
+#print axioms RH.BilliardBound.norm_fc_le
+#print axioms RH.BilliardBound.summable_fc
+#print axioms RH.BilliardBound.hasSum_fc
+#print axioms RH.BilliardBound.periodic_deriv
+#print axioms RH.BilliardBound.fc_neg_of_odd
+#print axioms RH.BilliardBound.contDiff_slice
+#print axioms RH.BilliardBound.wave_fourier
+#print axioms RH.BilliardBound.whittaker_ode_bessel
+#print axioms RH.BilliardBound.contDiffOn_dI
+#print axioms RH.BilliardBound.mem_upper_line
+#print axioms RH.BilliardBound.hasDerivAt_dI
+#print axioms RH.BilliardBound.hypLap_line
+#print axioms RH.BilliardBound.hasDerivAt_coef
+#print axioms RH.BilliardBound.coef_whittaker
+#print axioms RH.BilliardBound.slice_periodic
+#print axioms RH.BilliardBound.wave_whittaker

@@ -71,6 +71,17 @@ measured. **Reading** means an identification, not proved.
 - `hurwitz_zonal.py` / `.out`: zonal harmonics, `y = (7, 3, 2, 1)`; stitch 10.
 - `ae3_walls.py` / `.out`: stitch 2.
 
+The Whittaker expansion of the wave was started after that (Tom: "Start Whittaker"): `Whittaker.lean`,
+`RH.BilliardBound`, 21 theorems, 5 s; the folder's 201 theorems standard axioms or fewer. On every horizontal line the wave
+is its Fourier series, `ψ(x + iy) = ∑_n a_n(y) e^{2πinx}`, `a_n(y) = fc (slice ψ y) n`, with `a_{−n} = −a_n`
+(`wave_fourier`; `fc_deriv_two`, `summable_fc`, `hasSum_fc` for any periodic `C²` function). For `n ≠ 0` the coefficient
+solves the Whittaker equation `y² a_n'' + (¼ − ν² − (2π|n|)² y²) a_n = 0`, `ν = s − ½` (`wave_whittaker`, from
+`coef_whittaker`: differentiation under the integral, `hasDerivAt_coef`, and `Δ = −y²(∂²_x + ∂²_y)` on a line,
+`hypLap_line`), and `√y K_ν(2π|n|y)` solves the same equation (`whittaker_ode_bessel`, from the record's
+`RH.Bessel.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel`). Left for the expansion: that a solution of
+moderate growth is a multiple of `√y K_ν` (decay of `K` and the Wronskian), and the Hecke relation on the coefficients; both are
+being built in another session in `BesselUnique.lean` and `HeckeCoeff.lean`, against `fc` and `coef_whittaker`.
+
 The symmetric square of the wave was built after that (Tom: "Build Sym^2 for the wave"): `SymSquare.lean`,
 `RH.BilliardBound`, 10 theorems, 12 s; the folder's 180 theorems standard axioms or fewer. At `p` its parameters are
 `α², 1, β²` and the coefficients of its local factor `1/((1 − α²X)(1 − X)(1 − β²X))` are `sym2Coef α β k`; Shimura's identity

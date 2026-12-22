@@ -3681,6 +3681,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
 import Vendor.Whole.Dec22.HartnollAdelic.WaveGlue
+import Vendor.Whole.Dec22.HartnollAdelic.Whittaker
 import Vendor.Whole.Dec22.HolePlacement.HolePlacement
 import Vendor.Whole.Dec22.HolePlacement.HoleRotation
 import Vendor.Whole.Dec22.QuaternionRung.Cosets
