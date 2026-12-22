@@ -81,7 +81,7 @@ input[type=range]{width:200px}
 <body>
 <header>
   <h1>Holes, tori and ζ</h1>
-  <nav class="sec"><a href="#chain">The chain</a><a href="#limit">Lattice to continuum</a><a href="#bands">Holes as bands</a><a href="#torus">With rotation</a><a href="#table">The table</a><a href="#statements">Statements</a><a href="#open">Not proved</a></nav>
+  <nav class="sec"><a href="#chain">The chain</a><a href="#limit">Lattice to continuum</a><a href="#su3">SU(3)</a><a href="#bands">Holes as bands</a><a href="#torus">With rotation</a><a href="#table">The table</a><a href="#statements">Statements</a><a href="#open">Not proved</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <div id="tip"></div>
@@ -91,6 +91,8 @@ input[type=range]{width:200px}
   <p style="margin-top:0">Two lines of 22 December, each kernel-checked on the standard axioms. <b>Top:</b> the SU(2) lattice gauge theory on a
   torus, integrated over its links with Haar measure, has a continuum limit whose area transform is <span class="mono">Γ(s) ζ(2s)</span>; a
   coupling matched to a Hecke operator of degree <span class="mono">q + 1</span> reaches the same limit as <span class="mono">q → 1</span>.
+  Top right, SU(3): its Casimir is the norm of the Eisenstein integers, and its torus gives the Dedekind zeta function of
+  <span class="mono">ℚ(√−3)</span>, with and without a unit of flux (<a href="#su3">below</a>).
   <b>Bottom:</b> a prime's hole, its two horizons at radii <span class="mono">½</span> and <span class="mono">q/2</span>, placed in OpenAI's
   geometry: by dilation it is a band, by dilation and rotation a torus, a point of Hartnoll–Yang's table. Hover a box for its Lean
   statements; click it to list them.</p>
@@ -110,6 +112,45 @@ input[type=range]{width:200px}
     (<code>matched_weight</code>); as <span class="mono">β → ∞</span>, <span class="mono">q → 1</span> and <span class="mono">β (½ log q)² → 3</span>
     (<code>tendsto_matchedCoupling_mul_sq</code>). A prime <i>p</i> sets an area: the square lattice matched to <span class="mono">p^(1/N)</span>
     converges to the torus of area <span class="mono">(log p)²/24</span> (<code>tendsto_prime_torus</code>).</p></div>
+</div></section>
+
+<section id="su3"><h2>SU(3): the Eisenstein field</h2>
+<div class="row">
+  <div class="card grow"><canvas id="su3cv" style="width:100%;display:block;cursor:pointer"></canvas>
+    <div class="ctl"><label>norm N <input id="su3n" type="number" min="1" max="57" value="7" style="width:70px;font:13px var(--mono)"></label>
+      <span class="muted">click a point</span></div>
+    <div class="legend"><span><i class="sw" style="background:var(--photon-bg);border:1px solid var(--photon)"></i>sector m ≥ 1, n ≥ 0</span>
+      <span><i class="sw" style="background:var(--matter)"></i>3 ∤ N</span><span><i class="sw" style="background:var(--hi)"></i>3 ∣ N (λ divides)</span>
+      <span>dashed: the circle of norm N</span></div>
+    <p class="note">The points <span class="mono">m + nε</span> of <span class="mono">ℤ[ω]</span>, <span class="mono">ε = 1 + ω = e^(iπ/3)</span>, at their place in
+    the plane: <span class="mono">|m + nε|² = m² + mn + n²</span> (<code>norm_pt</code>). The six units are the powers of ε (<code>unit_eq_eps_pow</code>),
+    and multiplying by ε turns the plane by 60°, <span class="mono">(m, n) ↦ (−n, m + n)</span> (<code>pt_mul_eps</code>). So every nonzero point has
+    exactly one turn in the shaded sector (<code>exists_rot</code>, <code>rot_unique</code>), and every ideal is principal (<code>three_pid</code>): the
+    ideals of norm N are the sector's points on the circle of norm N (<code>card_ideals_eq</code>).</p></div>
+  <div class="card grow"><div class="kv" id="su3kv"></div><div class="kv" id="su3pt" style="margin-top:8px"></div>
+    <div style="overflow-x:auto;margin-top:8px"><table class="st" id="su3tab"></table></div>
+    <p class="note">Counts computed in the browser, an illustration of the Lean statements, not a receipt.</p></div>
+</div>
+<div class="row">
+  <div class="card grow"><h3 style="margin:0 0 6px;font-size:15px">The Casimir is a norm</h3>
+    <p class="note" style="margin-top:0">For SU(2) the spin-<i>k</i>/2 weight is <span class="mono">e^(−k(k+2)t)</span> and <span class="mono">k(k + 2) + 1 = (k + 1)²</span>: the norms of
+    <span class="mono">ℤ</span>, and the area transform is <span class="mono">Γ(s) ζ(2s)</span>. For SU(3) the irrep <span class="mono">(a, b)</span> has
+    <span class="mono">C₂ + 1 = (m² + mn + n²)/3</span>, <span class="mono">m = a + 1</span>, <span class="mono">n = b + 1</span> (<code>casimir_shift</code>): the
+    norms of the Eisenstein integers. The irreps are the sector's cone <span class="mono">m, n ≥ 1</span>; its edge
+    <span class="mono">n = 0</span> holds the squares <span class="mono">m²</span> and carries <span class="mono">ζ(2s)</span> (<code>tsum_sec_eq</code>). The sector
+    sums to the Dedekind zeta function of <span class="mono">ℚ(√−3)</span>, which is <span class="mono">ζ(s) L(s, χ₋₃)</span> by how each prime splits
+    (<code>dedekindZeta_eq_leta0</code>). So the SU(3) torus's area transform is
+    <span class="mono">Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s))</span> (<code>eisensteinCount</code>, <code>mellin_su3Torus_eq</code>), the record's photon-sector
+    <code>Leta0</code> less the edge.</p></div>
+  <div class="card grow"><h3 style="margin:0 0 6px;font-size:15px">The flux sees the prime 3</h3>
+    <p class="note" style="margin-top:0">The centre of SU(3) is <span class="mono">ℤ/3</span>. One unit of its flux weighs the irrep <span class="mono">(a, b)</span> by
+    <span class="mono">ω</span> to its triality <span class="mono">a + 2b</span>; an irrep and its conjugate together carry 2 when <span class="mono">3 ∣ N</span> and
+    −1 otherwise, a weight of 1 or <span class="mono">−½</span> each (<code>omega_pair</code>). 3 is the prime that ramifies in <span class="mono">ℚ(√−3)</span>: <span class="mono">λ = 1 + ε</span> has
+    norm 3, <span class="mono">(m + nε)λ = (m − n) + (m + 2n)ε</span>, and λ divides every point whose norm 3 divides (<code>exists_mul_lam</code>), so
+    the ideals of norm 3M are λ times those of norm M (<code>card_ideals_three_mul</code>). The flux transform is
+    <span class="mono">Γ(s) 3^s · ½[(3^(1−s) − 1) ζ(s) L(s, χ₋₃) + (1 − 3^(1−2s)) ζ(2s)]</span> (<code>twisted_eq</code>, <code>mellin_su3TorusTwisted_eq</code>).
+    For SU(2) the <span class="mono">ℤ/2</span> flux gave the factor <span class="mono">1 − 2^(1−2s)</span> at 2 (<code>mellin_ymTorusTwisted</code>): in both,
+    the flux of the centre <span class="mono">ℤ/N</span> acts at the prime N.</p></div>
 </div></section>
 
 <section id="bands"><h2>Holes as bands: dilation</h2>
@@ -164,6 +205,8 @@ input[type=range]{width:200px}
 <section id="open"><h2>Not proved</h2>
 <div class="card"><ul style="margin:0;padding-left:18px">
   <li>Four dimensions. The gauge theory here is two-dimensional, on a torus; nothing about the mass gap.</li>
+  <li>The SU(3) lattice. The SU(3) torus is defined by its heat-kernel sum over irreps; the lattice measure and its continuum limit are
+    in Lean for SU(2) only. SU(N) for N ≥ 4 is not done.</li>
   <li>ζ from the prime tori alone. The area transform integrates over all areas, not over the areas <span class="mono">(log p)²/24</span>.</li>
   <li>The angle between two primes' directions in OpenAI's Euclidean placement: products of holes do not see it (<code>width_product_holes</code>); one
     bit shared by three horizons would fix it (<code>width_shared_bit</code>), and no arithmetic value of that cost is in the record.</li>
@@ -273,6 +316,73 @@ function drawConv() {
     ['Z(0.3): lattice / continuum', (() => { const A = Math.round(0.6 * b); let z = 0; for (const w of Wk) z += Math.pow(w, Math.max(1, A)); return z.toFixed(6) + ' / ' + contZ(0.3).toFixed(6); })()]]
     .map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
 }
+
+/* ---------- SU(3): the Eisenstein lattice ---------- */
+const eN = (m, n) => m * m + m * n + n * n;
+const chi3 = d => d % 3 === 0 ? 0 : (d % 3 === 1 ? 1 : -1);
+const rCount = N => { let c = 0; for (let d = 1; d <= N; d++) if (N % d === 0) c += chi3(d); return c; };
+const isSq = N => Math.round(Math.sqrt(N)) ** 2 === N;
+const inS = (m, n) => m >= 1 && n >= 0;
+function secPts(N) { const o = []; for (let m = 1; m * m <= N; m++) for (let n = 0; eN(m, n) <= N; n++) if (eN(m, n) === N) o.push([m, n]); return o; }
+const rot = ([x, y]) => [-y, x + y];
+let SU3SEL = [2, 1], SU3V = null;
+function drawSU3() {
+  const [c, W, H] = canvas('su3cv', 0.82), N0 = Math.max(1, Math.min(57, +$('su3n').value || 1)), R = 8;
+  const sc = Math.min(W, H) / (2 * R + 1.2), cx = W / 2, cy = H / 2;
+  const X = (m, n) => cx + sc * (m + n / 2), Y = (m, n) => cy - sc * n * 0.8660254;
+  SU3V = {X, Y, sc};
+  c.clearRect(0, 0, W, H);
+  const RR = sc * R * 1.04;
+  c.fillStyle = css('--photon-bg'); c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, RR, 0, -Math.PI / 3, true); c.closePath(); c.fill();
+  c.strokeStyle = css('--edge'); c.setLineDash([3, 4]); c.lineWidth = 1;
+  for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; c.beginPath(); c.moveTo(cx, cy); c.lineTo(cx + RR * Math.cos(a), cy - RR * Math.sin(a)); c.stroke(); }
+  c.strokeStyle = css('--hi'); c.beginPath(); c.arc(cx, cy, sc * Math.sqrt(N0), 0, 7); c.stroke(); c.setLineDash([]);
+  for (let m = -2 * R; m <= 2 * R; m++) for (let n = -2 * R; n <= 2 * R; n++) {
+    const N = eN(m, n); if (N === 0 || N > R * R) continue;
+    const sec = inS(m, n), edge = sec && n === 0, three = N % 3 === 0;
+    c.globalAlpha = sec ? 1 : 0.35; c.fillStyle = three ? css('--hi') : css('--matter');
+    c.beginPath(); c.arc(X(m, n), Y(m, n), sec ? 4.2 : 2.8, 0, 7); c.fill();
+    if (edge) { c.strokeStyle = css('--ink'); c.lineWidth = 1.2; c.strokeRect(X(m, n) - 6, Y(m, n) - 6, 12, 12); }
+    if (N === N0) { c.globalAlpha = 1; c.strokeStyle = css('--ink'); c.lineWidth = 1.6; c.beginPath(); c.arc(X(m, n), Y(m, n), 7, 0, 7); c.stroke(); }
+  }
+  c.globalAlpha = 1;
+  if (SU3SEL) { const [m, n] = SU3SEL; c.strokeStyle = css('--accent'); c.lineWidth = 2.2; c.beginPath(); c.arc(X(m, n), Y(m, n), 9, 0, 7); c.stroke(); }
+  c.fillStyle = css('--ink'); c.beginPath(); c.arc(cx, cy, 2, 0, 7); c.fill();
+  c.fillStyle = css('--muted'); c.font = '11px sans-serif';
+  c.fillText('edge n = 0: ζ(2s)', X(R - 2.6, 0), Y(0, 0) + 18);
+  c.fillText('cone m, n ≥ 1: the irreps', cx + sc * 1.4, cy - sc * 7.6);
+  // the count for N0
+  const sp = secPts(N0), cone = sp.filter(([m, n]) => n >= 1), r = rCount(N0), sp3 = secPts(3 * N0);
+  $('su3kv').innerHTML = [['norm N', N0], ['sector points (ideals of norm N)', sp.length + (sp.length ? ': ' + sp.map(([m, n]) => '(' + m + ', ' + n + ')').join(' ') : '')],
+    ['Σ_{d∣N} χ₋₃(d)', r + (r === sp.length ? ' ✓' : ' ✗')],
+    ['cone: irreps with C₂ + 1 = N/3', cone.length + (cone.length ? ': ' + cone.map(([m, n]) => '(' + (m - 1) + ', ' + (n - 1) + ')').join(' ') : '') + ' = Σχ − [N square] = ' + (r - (isSq(N0) ? 1 : 0))],
+    ['ideals of norm 3N', sp3.length + (sp3.length === sp.length ? ' = ideals of norm N ✓' : ' ✗')]]
+    .map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
+  // the selected point
+  if (SU3SEL) {
+    const [m, n] = SU3SEL, N = eN(m, n); let v = [m, n], k = 0; while (!inS(...v) && k < 6) { v = rot(v); k++; }
+    const rows = [['point m + nε', '(' + m + ', ' + n + '), norm ' + N], ['turn into the sector', 'ε^' + k + ' → (' + v[0] + ', ' + v[1] + ')']];
+    if (inS(m, n) && n >= 1) { const a = m - 1, b = n - 1, t = (a + 2 * b) % 3;
+      rows.push(['SU(3) irrep (a, b)', '(' + a + ', ' + b + '), dimension ' + (a + 1) * (b + 1) * (a + b + 2) / 2]);
+      rows.push(['Casimir C₂ = N/3 − 1', ((N - 3) / 3).toFixed(4).replace(/\.?0+$/, '')]);
+      rows.push(['triality a + 2b mod 3; flux weight', t + '; ' + (N % 3 === 0 ? '1' : '−½')]); }
+    else if (inS(m, n)) rows.push(['on the edge', 'norm m² = ' + N + ', a term of ζ(2s)']);
+    if (N % 3 === 0) { const q = (m - n) / 3; rows.push(['3 ∣ N: λ divides it', '(' + m + ', ' + n + ') = λ·(' + (m - q) + ', ' + (-q) + ')']); }
+    $('su3pt').innerHTML = rows.map(([k, v]) => '<b>' + k + '</b><span class="mono">' + v + '</span>').join('');
+  }
+  const tr = ['<tr><th>N</th><th>ideals</th><th>Σχ₋₃</th><th>irreps (a, b)</th><th>flux weight</th></tr>'];
+  for (let N = 1; N <= 28; N++) { const p = secPts(N); if (!p.length) continue; const cn = p.filter(([m, n]) => n >= 1);
+    tr.push(`<tr${N === N0 ? ' style="background:var(--soft)"' : ''}><td class="mono">${N}</td><td class="mono">${p.length}</td><td class="mono">${rCount(N)}</td><td class="mono">${cn.map(([m, n]) => '(' + (m - 1) + ',' + (n - 1) + ')').join(' ') || '—'}</td><td class="mono">${cn.length ? (N % 3 === 0 ? '1' : '−½') : ''}</td></tr>`); }
+  $('su3tab').innerHTML = tr.join('');
+}
+$('su3cv').addEventListener('click', e => {
+  const r = $('su3cv').getBoundingClientRect(), mx = e.clientX - r.left, my = e.clientY - r.top, {X, Y} = SU3V;
+  let best = null, bd = 12;
+  for (let m = -20; m <= 20; m++) for (let n = -20; n <= 20; n++) { const N = eN(m, n); if (!N || N > 64) continue;
+    const d = Math.hypot(X(m, n) - mx, Y(m, n) - my); if (d < bd) { bd = d; best = [m, n]; } }
+  if (best) { SU3SEL = best; $('su3n').value = eN(...best); drawSU3(); }
+});
+$('su3n').addEventListener('input', drawSU3);
 
 /* ---------- holes as bands ---------- */
 function drawBands() {
@@ -434,8 +544,8 @@ $('beta').addEventListener('input', drawConv);
 $('pmax').addEventListener('change', () => { tablePoints(); SEL = []; drawTable(); });
 $('show11').addEventListener('change', () => { tablePoints(); SEL = []; drawTable(); });
 $('clear').onclick = () => { SEL = []; drawTable(); };
-window.addEventListener('resize', () => { drawConv(); drawTorus(); drawTable(); });
-drawFlow(); drawConv(); drawBands(); drawTorus(); tablePoints();
+window.addEventListener('resize', () => { drawConv(); drawSU3(); drawTorus(); drawTable(); });
+drawFlow(); drawConv(); drawSU3(); drawBands(); drawTorus(); tablePoints();
 SEL = PTS.filter(q => q.f === 'Δ' && (q.p === 5 || q.p === 7)); drawTable(); filterStatements(null);
 </script>
 </body>
