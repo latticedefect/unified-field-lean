@@ -1,3 +1,4 @@
+import Vendor.Whole.Dec21.FrontierDeSitter.FluxQuantumNumbers
 import Vendor.Whole.Dec21.FrontierDeSitter.PizerOrder
 import Vendor.Whole.Dec21.FrontierDeSitter.RamifiedFrobenius
 import Vendor.Whole.Dec21.FrontierDeSitter.FluxQuaternion
@@ -458,3 +459,8 @@ import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 #print axioms RH.PizerOrder.ker_resid2
 #print axioms RH.PizerOrder.exists_data
 #print axioms RH.PizerOrder.frobenius_every_prime
+#print axioms RH.FluxQuantumNumbers.parity_sector
+#print axioms RH.FluxQuantumNumbers.swap_sector
+#print axioms RH.FluxQuantumNumbers.quantum_numbers
+#print axioms RH.FluxQuantumNumbers.curvature_selects
+#print axioms RH.FluxQuantumNumbers.corner_types

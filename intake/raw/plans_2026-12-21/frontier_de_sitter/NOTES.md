@@ -3,11 +3,11 @@
 Tom, 2026-12-21: pasted arXiv:2612.30255 (De Luca, Silverstein, Torroba, *A Frontier de Sitter model in M theory*), then
 "read then apply to lean here"; then, on the reference minimum as a certificate, "Build it", "should be in lean", and "how does
 this connect with my space time lean"; then "don't we have more stuff with hartnold turok and", "think about this more" and
-"keep going with the E8 connection", "Prove it", "Build it on Lam0", "Build it". Every numbered equation is accounted for in `READING.md`.
+"keep going with the E8 connection", "Prove it", "Build it on Lam0", "Build it", "Quantum numbers". Every numbered equation is accounted for in `READING.md`.
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/FrontierDeSitter/`, 438 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
+`Vendor/Whole/Dec21/FrontierDeSitter/`, 443 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
 
 | Module | Namespace | Theorems | On |
 |---|---|---|---|
@@ -20,6 +20,7 @@ this connect with my space time lean"; then "don't we have more stuff with hartn
 | `FluxQuaternion` | `RH.FluxQuaternion` | 50 | `RH.WallLattice`, `DesertOctavian.V172` (Hurwitz order), `RH.CdBalance`, `RH.Connect.Octavians`, `RH.LadderSeam`, `RH.SheetSwap` |
 | `RamifiedFrobenius` | `RH.RamifiedFrobenius` | 40 | `RH.Thesis.Ricci.CMOrders` (`Lam1`), `RH.Thesis.Ricci.FLTAtkinLehner` (`jB`, `normIdeal_Lam1_vendored`), `RH.Order167`, `RH.SupersingularJ` |
 | `PizerOrder` | `RH.PizerOrder` | 38 | `RH.RamifiedFrobenius`, `RH.CdBalance` (`trd_nrd_int_gen`, `hurwitzOrder`), `RH.MaximalLam1`, `RH.FluxQuaternion`, Mathlib's Dirichlet theorem |
+| `FluxQuantumNumbers` | `RH.FluxQuantumNumbers` | 5 | `RH.FluxQuaternion`, `RH.WallLattice` |
 
 ## 1. The potential is a Hecke factor (`HeckeWell`)
 
@@ -224,6 +225,23 @@ Quick test (`scratch/pizer_order.sage`, output `pizer_order.out`): the product t
 
 Limits: for Pizer's algebra `ℍ[ℚ, −p, −q]` FLT's `IsDefiniteRamifiedExactlyAt` is not proved here (it is for `Λ₁`, `Λ₀`:
 `ramified1`, `ramified0`); the order is maximal and its residue ring at `p` is `𝔽_{p²}`, which Sage confirms on five primes.
+
+## 10. The quantum numbers of the fluxes (`FluxQuantumNumbers`, `RH.FluxQuantumNumbers`, 5 theorems)
+
+Tom: "Quantum numbers", "Yeah go for it".
+
+- **Each flux** `u = ½(1 + ε₁i + ε₂j + ε₃k)` (`quantum_numbers`) carries three parities `εₐ = ±1` (which member of each corner
+  pair is a leg), a `ℤ₃` charge `Q` with `u ≡ ω^Q` modulo `1 + i` (`ω = ½(1 + i + j + k)`, `𝔽₄^× = {1, ω, ω²}`), `Q = 1` exactly
+  when `ε₁ε₂ε₃ = 1` (`parity_sector`); `u + ū = 1`, `u ū = 1`, so `u, ū` are the two roots of `X² − X + 1`, and `u³ = −1`.
+- **The swap** of every corner pair is `u ↦ ū`, which is `u²` modulo `1 + i` (Frobenius), and sends `Q` to `3 − Q`
+  (`swap_sector`).
+- **The vacuum is the sector `Q = 1`, picked by the curvature** (`curvature_selects`): its four fluxes are the sourced flux
+  (pairing `−2` with the curvature wall) and the three fluxes orthogonal to the curvature wall; the four of `Q = 2` pair to
+  `±1`. The curvature reflection times a flux reflection is then parabolic, of order 2 (`j = 1728` corner) or of order 3
+  (`j = 0` corner) (`corner_types`, with `RH.WallLattice.twoReflections_spec`).
+
+Limits: this explains the vacuum's charge sector from the paper's choice of twist (the curvature wall); it does not derive
+the twist. The quantum numbers are those of the energy exponents on the billiard's walls.
 
 ## Quick test (`scratch/check_wells.py`, output `check_wells.out`; not a receipt)
 

@@ -436,3 +436,8 @@
 'RH.PizerOrder.ker_resid2' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PizerOrder.exists_data' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PizerOrder.frobenius_every_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxQuantumNumbers.parity_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxQuantumNumbers.swap_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxQuantumNumbers.quantum_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxQuantumNumbers.curvature_selects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FluxQuantumNumbers.corner_types' depends on axioms: [propext, Classical.choice, Quot.sound]
