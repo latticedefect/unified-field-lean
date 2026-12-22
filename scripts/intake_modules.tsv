@@ -1526,3 +1526,15 @@ Vendor.Whole.Dec21.BilliardBound.HeckeWave	Vendor/Whole/Dec21/BilliardBound/Heck
 Vendor.Whole.Dec21.BilliardBound.HeckeCoset	Vendor/Whole/Dec21/BilliardBound/HeckeCoset.lean		.			
 Vendor.Whole.Dec21.BilliardBound.HeckeReindex	Vendor/Whole/Dec21/BilliardBound/HeckeReindex.lean		.			
 Vendor.Whole.Dec21.BilliardBound.HeckeSymm	Vendor/Whole/Dec21/BilliardBound/HeckeSymm.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.Calculus	Vendor/Whole/Dec21/MyersPerryHole/Calculus.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.Spacetime	Vendor/Whole/Dec21/MyersPerryHole/Spacetime.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.KerrSchildAlgebra	Vendor/Whole/Dec21/MyersPerryHole/KerrSchildAlgebra.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.KerrSchild	Vendor/Whole/Dec21/MyersPerryHole/KerrSchild.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.KerrSchildRicci	Vendor/Whole/Dec21/MyersPerryHole/KerrSchildRicci.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.Oblate	Vendor/Whole/Dec21/MyersPerryHole/Oblate.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.NullField	Vendor/Whole/Dec21/MyersPerryHole/NullField.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.Vacuum	Vendor/Whole/Dec21/MyersPerryHole/Vacuum.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.OneWay	Vendor/Whole/Dec21/MyersPerryHole/OneWay.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.Outgoing	Vendor/Whole/Dec21/MyersPerryHole/Outgoing.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.BlackHole	Vendor/Whole/Dec21/MyersPerryHole/BlackHole.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.Rungs	Vendor/Whole/Dec21/MyersPerryHole/Rungs.lean		.			

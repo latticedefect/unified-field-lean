@@ -1,0 +1,29 @@
+import Vendor.Whole.Dec21.MyersPerryHole.Rungs
+
+#print axioms RH.MPHole.ricci_kerrSchild
+#print axioms RH.MPHole.VacuumData.christoffel_ks
+#print axioms RH.MPHole.mp_vacuumData
+#print axioms RH.MPHole.mp_ricci
+#print axioms RH.MPHole.norm_dr
+#print axioms RH.MPHole.dr_le
+#print axioms RH.MPHole.trapped
+#print axioms RH.MPHole.outgoing_null
+#print axioms RH.MPHole.escapes
+#print axioms RH.MPHole.region_eq
+#print axioms RH.MPHole.horizon_eq
+#print axioms RH.MPHole.mp_lorentzian
+#print axioms RH.MPHole.mp_flat_far
+#print axioms RH.MPHole.mp_time
+#print axioms RH.MPHole.mp_isVacuumBlackHole
+#print axioms RH.MPHole.blackHole_iff
+#print axioms RH.MPHole.extremal_region
+#print axioms RH.MPHole.golden_iff
+#print axioms RH.MPHole.kerr_isVacuumBlackHole
+#print axioms RH.MPHole.schwarzschild_isVacuumBlackHole
+#print axioms RH.MPHole.cell_isVacuumBlackHole
+#print axioms RH.MPHole.cell_iff
+#print axioms RH.MPHole.hamming_rung
+#print axioms RH.MPHole.hamPow_rung
+#print axioms RH.MPHole.d16_rung
+#print axioms RH.MPHole.golay_rung
+#print axioms RH.MPHole.rung_ratio

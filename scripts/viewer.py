@@ -287,6 +287,7 @@ AREA_OF_PREFIX = {
     'RH.LisiTriality': 9,
     'RH.EichlerRelation': 9,
     'RH.BilliardBound': 3,
+    'RH.MPHole': 3,
     'RH.HeckeTau': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,

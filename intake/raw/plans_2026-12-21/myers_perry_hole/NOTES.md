@@ -1,0 +1,62 @@
+# myers_perry_hole: the black hole behind the ladder's horizon functions
+
+Tom, 2026-12-21: "look at the thesis final chapter 4 and look at the the rh-lean and see if you can unconditionally prove
+blacholees", then "its myers peryy and goes z to e8 to higher dimensionn with hammond and golay codes".
+
+## What was missing
+
+Thesis chapter 4 (`intake/raw/thesis_other/04_substrate/chapter.md`) takes as its cell the extremal Myers–Perry black hole in
+`d = 8` with three equal spins (§4.1.1–4.1.4). For the vacuum equation it cites the literature: "Receipt `04` invokes this
+fact; it does not evaluate the Ricci tensor" (§4.1.4). In the tree every "hole" was a horizon polynomial: `RH.RungHoles.mp8`,
+`RH.KerrComplexTime` (`Δ`), `YangMills.KerrOrbits.kerrHorizon`, `RH.HeckeHoles`, `mp5`. No file had a metric, Einstein's
+equation or an event horizon (searched: Christoffel, Ricci, Lorentzian, event horizon, Myers).
+
+## What is proved, with no hypotheses
+
+`Vendor/Whole/Dec21/MyersPerryHole/`, namespace `RH.MPHole`, 189 theorems and 59 definitions, standard axioms
+(`Axioms.lean`, output `axioms.out`).
+
+| Module | Theorems | What it states |
+|---|---|---|
+| `Calculus` | 24 | partial derivatives on `ℝ^ι` |
+| `Spacetime` | 0 | definitions: `christoffel`, `riemann`, `ricci`, `IsLorentzian`, `FutureCurve`, `blackHoleRegion`, `IsVacuumBlackHole` |
+| `KerrSchildAlgebra`, `KerrSchild`, `KerrSchildRicci` | 3, 10, 20 | `ricci_kerrSchild`: `η + H k k` is Ricci-flat under seven flat-space equations, any dimension |
+| `Oblate`, `NullField` | 32, 18 | the oblate radius `r` and the null field `k` of the equal-spin metric |
+| `Vacuum` | 14 | `mp_ricci`: Ricci tensor `0` in every `d = 2m + 4`, every mass and spin |
+| `OneWay` | 12 | `trapped`: a future-directed causal curve from `r ≤ r₊` stays at `r ≤ r₊` |
+| `Outgoing` | 11 | `escapes`: from `r > r₊` an explicit light ray reaches every larger radius |
+| `BlackHole` | 28 | `region_eq`, `horizon_eq`, `mp_isVacuumBlackHole`, `blackHole_iff`, `golden_iff` |
+| `Rungs` | 17 | Kerr, Schwarzschild, the cell, the code rungs |
+
+* **The definition.** `IsVacuumBlackHole g U`: `U ⊂ ℝ^d` open and containing everything far from the axis of time; `g` smooth,
+  Lorentzian, Ricci-flat, tending to Minkowski's metric; every causal vector moves in `t`; the black-hole region (points whose
+  causal future stays within a bounded distance) and its complement both non-empty.
+* **The theorem.** `blackHole_iff`: for `μ, a > 0`, in every dimension `d = 2m + 4`, the equal-spin Myers–Perry spacetime is a
+  vacuum black hole exactly when `μ ≥ muExt m a = (r₀² + a²)^{m+1}/r₀`, `r₀ = a/√(d − 3)`. Its region is `{r ≤ r₊}` and its event
+  horizon `{r = r₊}`, `r₊` the largest zero of `(r² + a²)^{m+1} − μ r`. Below that mass the region is empty.
+* **The cell** (`cell_isVacuumBlackHole`): `d = 8`, `a = √5 r₀`, `μ = 216 r₀⁵`, region `{r ≤ r₀}`, `r₀/a = 1/(φ + φ⁻¹)`; among
+  even `d` that ratio occurs only at `d = 8` (`golden_iff`). Its horizon function is `RH.RungHoles.mp8`.
+* **Kerr** (`kerr_isVacuumBlackHole`): `0 ≤ a ≤ M`, region `{r ≤ RH.KerrComplexTime.rp M a}`; Schwarzschild at `a = 0`.
+* **The ladder.** `D = 1, 2` (ℤ, ℤ[i]) have no rotation plane (`ladder_start`); `D = 4` is Kerr; `hamming_rung` (Hamming code,
+  E8 lattice, `n = 8`, 3 planes), `hamPow_rung` (every `n = 8k`, `4k − 1` planes), `d16_rung` (16, 7 planes), `golay_rung`
+  (Golay code, 24, 11 planes). `rung_ratio`: `r₊/a = 1/√(8k − 3)` on rung `8k`, golden only at E8.
+
+## How the vacuum equation is proved
+
+With `P = r² + a²`, `c = z/r`, `S = r² + a²c²`, `ψ = μ/(P^m S)`, `H = rψ`: `k` is null and geodesic,
+`2r Σ ε ∂_α k_μ ∂_α k_ν = ∂_μ k_ν + ∂_ν k_μ`, `□H = 0`, `2∂H·∂k_μ + H□k_μ = ∂_μψ`, `k·∂H + H ∂·k = ψ`, `k·∂ψ + ψ ∂·k = 0`.
+Quick test before the Lean: `scratch/ks_check.py` (finite differences, `d = 4, 6, 8, 10`, residuals `10⁻⁶` or below).
+
+## Not proved here
+
+* The rungs join a lattice and a spacetime by dimension and plane count only. No lattice is placed in the spacetime, and
+  nothing here says spacetime is a packing of cells (the chapter's *[identification]*).
+* The curvature singularity at `r = 0, z = 0`; unequal spins; odd `d`; uniqueness, stability, formation by collapse.
+* The entropy, temperature and Kerr/CFT statements of §4.1.4d.
+* The spacetime is `{r > 0}`, one asymptotic end, not the maximal extension.
+
+## Doors
+
+`cell_isVacuumBlackHole` applies `RH.RungHoles.mp8_extremal` and `cellQuartic_pos`; `kerr_isVacuumBlackHole` applies
+`RH.KerrComplexTime.delta_eq`; the rungs apply `RH.CodeLadder.even_unimodular_of_code`, `hamPow_even_unimodular`,
+`d16_even_unimodular`, `golay_even_unimodular`. No RH or BSD statement takes any of these as input.
