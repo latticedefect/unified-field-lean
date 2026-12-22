@@ -1548,3 +1548,7 @@ Vendor.Whole.Dec21.FrontierDeSitter.FluxQuaternion	Vendor/Whole/Dec21/FrontierDe
 Vendor.Whole.Dec21.FrontierDeSitter.RamifiedFrobenius	Vendor/Whole/Dec21/FrontierDeSitter/RamifiedFrobenius.lean		.			
 Vendor.Whole.Dec21.FrontierDeSitter.PizerOrder	Vendor/Whole/Dec21/FrontierDeSitter/PizerOrder.lean		.			
 Vendor.Whole.Dec21.FrontierDeSitter.FluxQuantumNumbers	Vendor/Whole/Dec21/FrontierDeSitter/FluxQuantumNumbers.lean		.			
+Vendor.Whole.Dec22.QuaternionRung.HalfSpace	Vendor/Whole/Dec22/QuaternionRung/HalfSpace.lean		.			
+Vendor.Whole.Dec22.QuaternionRung.HeckeOperator	Vendor/Whole/Dec22/QuaternionRung/HeckeOperator.lean		.			
+Vendor.Whole.Dec22.QuaternionRung.Cosets	Vendor/Whole/Dec22/QuaternionRung/Cosets.lean		.			
+Vendor.Whole.Dec22.QuaternionRung.Hurwitz	Vendor/Whole/Dec22/QuaternionRung/Hurwitz.lean		.			

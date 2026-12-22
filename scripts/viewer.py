@@ -297,6 +297,7 @@ AREA_OF_PREFIX = {
     'RH.RamifiedFrobenius': 9,
     'RH.PizerOrder': 9,
     'RH.FluxQuantumNumbers': 9,
+    'RH.QuaternionRung': 4,
     'RH.HeckeTau': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
