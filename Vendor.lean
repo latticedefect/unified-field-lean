@@ -3611,6 +3611,8 @@ import Vendor.Whole.Dec21.BilliardBound.Table
 import Vendor.Whole.Dec21.BilliardBound.WaveDoor
 import Vendor.Whole.Dec21.EichlerRelation.NeighbourVectors
 import Vendor.Whole.Dec21.EichlerRelation.Rank16Neighbours
+import Vendor.Whole.Dec21.FrontierDeSitter.HeckeWell
+import Vendor.Whole.Dec21.FrontierDeSitter.WallFlux
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition

@@ -1526,3 +1526,5 @@ Vendor.Whole.Dec21.BilliardBound.HeckeWave	Vendor/Whole/Dec21/BilliardBound/Heck
 Vendor.Whole.Dec21.BilliardBound.HeckeCoset	Vendor/Whole/Dec21/BilliardBound/HeckeCoset.lean		.			
 Vendor.Whole.Dec21.BilliardBound.HeckeReindex	Vendor/Whole/Dec21/BilliardBound/HeckeReindex.lean		.			
 Vendor.Whole.Dec21.BilliardBound.HeckeSymm	Vendor/Whole/Dec21/BilliardBound/HeckeSymm.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.HeckeWell	Vendor/Whole/Dec21/FrontierDeSitter/HeckeWell.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.WallFlux	Vendor/Whole/Dec21/FrontierDeSitter/WallFlux.lean		.			
