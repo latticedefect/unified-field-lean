@@ -3611,6 +3611,7 @@ import Vendor.Whole.Dec21.BilliardBound.Table
 import Vendor.Whole.Dec21.BilliardBound.WaveDoor
 import Vendor.Whole.Dec21.EichlerRelation.NeighbourVectors
 import Vendor.Whole.Dec21.EichlerRelation.Rank16Neighbours
+import Vendor.Whole.Dec21.FrontierDeSitter.FluxQuaternion
 import Vendor.Whole.Dec21.FrontierDeSitter.HartnollTurokVacuum
 import Vendor.Whole.Dec21.FrontierDeSitter.HeckeWell
 import Vendor.Whole.Dec21.FrontierDeSitter.MomentValues1

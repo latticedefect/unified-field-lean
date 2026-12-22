@@ -1,3 +1,4 @@
+import Vendor.Whole.Dec21.FrontierDeSitter.FluxQuaternion
 import Vendor.Whole.Dec21.FrontierDeSitter.HartnollTurokVacuum
 import Vendor.Whole.Dec21.FrontierDeSitter.HeckeWell
 import Vendor.Whole.Dec21.FrontierDeSitter.MomentValues1
@@ -327,3 +328,53 @@ import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 #print axioms RH.WallLattice.flux_words_span
 #print axioms RH.WallLattice.glide_pairs
 #print axioms RH.WallLattice.stiff_direction
+#print axioms RH.FluxQuaternion.kept_fluxes
+#print axioms RH.FluxQuaternion.fluxWall_legs
+#print axioms RH.FluxQuaternion.flux_walls
+#print axioms RH.FluxQuaternion.toQ_of
+#print axioms RH.FluxQuaternion.frame_gram
+#print axioms RH.FluxQuaternion.flux_pairs
+#print axioms RH.FluxQuaternion.flux_units
+#print axioms RH.FluxQuaternion.shear_units
+#print axioms RH.FluxQuaternion.sheet_swap
+#print axioms RH.FluxQuaternion.flux_corner
+#print axioms RH.FluxQuaternion.shear_corner
+#print axioms RH.FluxQuaternion.oneI_ne
+#print axioms RH.FluxQuaternion.swap_isometry
+#print axioms RH.FluxQuaternion.swap_star
+#print axioms RH.FluxQuaternion.cycle_conj
+#print axioms RH.FluxQuaternion.swap_flux
+#print axioms RH.FluxQuaternion.corner_words
+#print axioms RH.FluxQuaternion.two_dvd_iff
+#print axioms RH.FluxQuaternion.mem_prime
+#print axioms RH.FluxQuaternion.embed_sub
+#print axioms RH.FluxQuaternion.swap_frobenius
+#print axioms RH.FluxQuaternion.atkinLehner_frobenius
+#print axioms RH.FluxQuaternion.rep_sq
+#print axioms RH.FluxQuaternion.residues
+#print axioms RH.FluxQuaternion.residues_distinct
+#print axioms RH.FluxQuaternion.reference_fluxes
+#print axioms RH.FluxQuaternion.fluxC_spec
+#print axioms RH.FluxQuaternion.flux_residue
+#print axioms RH.FluxQuaternion.sum_cast
+#print axioms RH.FluxQuaternion.pair_R
+#print axioms RH.FluxQuaternion.pair_I
+#print axioms RH.FluxQuaternion.pair_J
+#print axioms RH.FluxQuaternion.pair_K
+#print axioms RH.FluxQuaternion.glides_hurwitz
+#print axioms RH.FluxQuaternion.wall_dual
+#print axioms RH.FluxQuaternion.inversion_null_root
+#print axioms RH.FluxQuaternion.wall_reflection
+#print axioms RH.FluxQuaternion.wall_modes
+#print axioms RH.FluxQuaternion.oct_basis
+#print axioms RH.FluxQuaternion.toOct_eq
+#print axioms RH.FluxQuaternion.pZ_delta
+#print axioms RH.FluxQuaternion.oct_lattice
+#print axioms RH.FluxQuaternion.oct_kernel
+#print axioms RH.FluxQuaternion.oct_dot
+#print axioms RH.FluxQuaternion.glide_octavian
+#print axioms RH.FluxQuaternion.flux_octavians
+#print axioms RH.FluxQuaternion.glide_counts
+#print axioms RH.FluxQuaternion.stiff_swap
+#print axioms RH.FluxQuaternion.coefficient_swap
+#print axioms RH.FluxQuaternion.atkinLehner_affine

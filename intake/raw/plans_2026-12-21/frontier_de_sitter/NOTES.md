@@ -2,11 +2,12 @@
 
 Tom, 2026-12-21: pasted arXiv:2612.30255 (De Luca, Silverstein, Torroba, *A Frontier de Sitter model in M theory*), then
 "read then apply to lean here"; then, on the reference minimum as a certificate, "Build it", "should be in lean", and "how does
-this connect with my space time lean"; then "don't we have more stuff with hartnold turok and" and "think about this more". Every numbered equation is accounted for in `READING.md`.
+this connect with my space time lean"; then "don't we have more stuff with hartnold turok and", "think about this more" and
+"keep going with the E8 connection". Every numbered equation is accounted for in `READING.md`.
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/FrontierDeSitter/`, 310 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
+`Vendor/Whole/Dec21/FrontierDeSitter/`, 360 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
 
 | Module | Namespace | Theorems | On |
 |---|---|---|---|
@@ -16,6 +17,7 @@ this connect with my space time lean"; then "don't we have more stuff with hartn
 | `VacuumUniverse` | `RH.VacuumUniverse` | 5 | `RH.ReferenceWell`, `RH.FriedmannBilliard`, `RH.BilliardBound` (`table`) |
 | `HartnollTurokVacuum` | `RH.HartnollTurokVacuum` | 11 | `RH.HartnollTurok`, `RH.TurokRecent`, `RH.HorizonFreeEnergy` (`mp5`), `RH.VacuumUniverse` |
 | `WallLattice` | `RH.WallLattice` | 16 | `RH.ReferenceWell`, `RH.ModularHole`, `RH.Connect.Octavians.cartanE8`, `RH.OpenAIERH.Tensor.rmWord` |
+| `FluxQuaternion` | `RH.FluxQuaternion` | 50 | `RH.WallLattice`, `DesertOctavian.V172` (Hurwitz order), `RH.CdBalance`, `RH.Connect.Octavians`, `RH.LadderSeam`, `RH.SheetSwap` |
 
 ## 1. The potential is a Hecke factor (`HeckeWell`)
 
@@ -115,7 +117,8 @@ the `𝕆` rung of the ladder in `RH.SelbergHalf.ladder_axes`; the even Weyl gro
   glides are antipodes (`glide_pairs`).
 - **The certified minimum** (`stiff_direction`): its stiffest direction `RH.ReferenceWell.sV` is the curvature wall minus the
   sourced-flux wall.
-- The magnetic energy of the `E8` wall has norm 1, so it is not a root of the lattice (`gauge_wall`).
+- The magnetic energy of the `E8` wall has norm 1, half that of a root (`gauge_wall`). That is the ratio of short to long roots in
+  `BE₁₀`, the billiard of the heterotic string (Damour–Henneaux); that the two agree is not proved here.
 
 Prior art: real roots as fluxes and null roots as branes is
 [Brown–Ganor–Helfgott](https://arxiv.org/abs/hep-th/0401053); null roots as the twisted-sector branes of `ℤ₂` orbifolds is
@@ -126,6 +129,43 @@ Limits: this classifies the exponents of the energy terms. It does not say that 
 M-theory has an `E₁₀` symmetry, or that the `E₈` of the wall lattice is the gauge `E8` of the Hořava–Witten wall. That the
 walls of the full theory generate `E₁₀` is taken from the literature. Quick tests: `scratch/check_roots.py`,
 `scratch/e10_split.sage` (the splitting was found there; the Lean checks it).
+
+## 7. The fluxes are Hurwitz units (`FluxQuaternion`, `RH.FluxQuaternion`, 50 theorems)
+
+Tom: "keep going with the E8 connection"; "the paris are corners, shhet swap frobiues atkin leher".
+
+- **Eight fluxes** (`kept_fluxes`, `flux_walls`): the quotient of the paper's eq. 2.17 keeps exactly the four-forms with one leg
+  from each pair `(X, U)`, `(Y, V)`, `(F, W)` and the leg `Z`.
+- **They are the Hurwitz units `½(1 ± i ± j ± k)`** (`flux_units`), and the three shears are `i, j, k` (`shear_units`). In the words
+  of `RH.LadderSeam`, every flux is a `j = 0` corner (`flux_corner`) and every shear a `j = 1728` corner (`shear_corner`).
+- **The swap.** Exchanging the members of each pair is `q ↦ q̄` (`swap_star`), which exchanges the roots of `X² − tr X + N`
+  (`sheet_swap`). The four-cycle of directions `Y → F → V → W → Y` is conjugation by `1 + i` (`cycle_conj`), the Atkin–Lehner
+  element at the ramified prime 2. **For every Hurwitz quaternion both are `q ↦ q²` modulo `1 + i`** (`swap_frobenius`,
+  `atkinLehner_frobenius`), on a residue ring with the four elements `0, 1, ω, ω²` (`residues`, `residues_distinct`).
+- **The reference energy uses one residue class** (`reference_fluxes`, `flux_residue`): its four fluxes are `≡ ω`, the other four
+  `≡ ω²`. So the swap is not a symmetry of that energy: it carries its fluxes to the four that are not in it.
+- **On the cube** (`corner_words`) the exchange of opposite corners complements each reference flux and fixes the glides' two
+  sets of reversed directions. It also exchanges space with `Z`; the isometry of the walls is the exchange of the three pairs only.
+- **The quotient inside `E₈`.** A wall is kept by both glides iff its quaternion is Hurwitz (`glides_hurwitz`); all others are in
+  `(1 + i)⁻¹` times the order (`wall_dual`). The inversion at the five-planes acts by `(−1)^{(δ|w)}`, `δ` twice their tension
+  (`inversion_null_root`), so on `E₈ = δ^⊥/δ` it is trivial and the reflection at the `E8` wall is the product of the two glides
+  (`wall_reflection`).
+- **The octavians.** `toOct` is an isometry of `δ^⊥/δ` onto the record's octavians (`oct_basis`, `oct_lattice`, `oct_kernel`,
+  `oct_dot`); the fluxes are the eight units of real part `½` on the Hurwitz line (`flux_octavians`). Of the 240 roots each of the
+  three reflections keeps 112, and together they keep 48 = 24 + 24 (`glide_counts`); in the quick test these are `D₈` and
+  `D₄ ⊕ D₄`.
+- **Curvature and sourced flux** are exchanged by the reflection in the stiffest direction (`stiff_swap`), by Turok's duality on
+  the coefficients (`coefficient_swap`), and as the simple reflections of affine `SL₂` by the Atkin–Lehner matrix
+  (`atkinLehner_affine`).
+- **The wall's magnetic energies** (`wall_modes`): the flux wall has quaternion 0; the wall of the amplitude `b` is `½(i + j)`.
+
+Prior art: that a `ℤ₂` quotient of M-theory acts on `E₁₀` through the imaginary root of its twisted-sector branes is
+[Brown–Ganguli–Ganor–Helfgott](https://arxiv.org/abs/hep-th/0409037) (abstract); `inversion_null_root` is that relation computed for
+the five-planes here.
+
+Limits: these are statements about the lattice of energy exponents and the Hurwitz order at the prime 2. The Frobenius here is
+that of the residue field at 2, not the swap `frob167` of the record's Brandt graph at 167, and no map between the two is given.
+Quick tests: `scratch/e8_swap.py`, `scratch/e8_octavian.py`.
 
 ## Quick test (`scratch/check_wells.py`, output `check_wells.out`; not a receipt)
 

@@ -27,9 +27,9 @@ source matching and M-theory EFT power counting" (abstract). It is not a theorem
 | 2.1–2.10 | action, stress tensor, tension and charge of the planes, wall action, field equations, Bianchi identity | Read; the units of 2.5 are used in the test |
 | 2.11–2.15 | warped metric, Planck mass, the nilmanifold and its metric | Read |
 | 2.16 | scalar curvature `−½(NF/XY)²` | Input to `tension_completes_square`; not proved |
-| 2.17–2.20 | the quotient, its fixed planes, the plane metric | Read |
+| 2.17–2.20 | the quotient, its fixed planes, the plane metric | Its reflections in Lean: `RH.FluxQuaternion.kept_fluxes`, `glides_hurwitz`, `inversion_null_root`; the rest Read |
 | 2.21–2.22 | the invariant metric and volume | Read; volume used in the test |
-| 2.23–2.25 | flux ansatz and the Bianchi source | Read |
+| 2.23–2.25 | flux ansatz and the Bianchi source | The legs of the eight fluxes in Lean: `RH.FluxQuaternion.kept_fluxes`, `flux_units`; the rest Read |
 | 2.26 | `N c₀ = −32` | Input; `tension_completes_square` holds for every `N` and `c₀` |
 | 2.27–2.29 | total flux; the four-chain and the flux through it, `(−8 + p₃′)/4` | Input to `flux_iff` |
 | 2.30 | the Hořava–Witten condition: flux period = Chern–Simons period modulo 1 | Input |
