@@ -422,7 +422,9 @@ instance instIsTorsionFreeRingOfIntegersFactor (p : W.f.Factors) :
   inferInstance
 
 /-- If `z` is integral at the prime below `w`, then it is integral at `w`. -/
-lemma valuation_algebraMap_le_one [W.IsElliptic] [W.IsCharNeTwoNF] (p : W.f.Factors)
+-- PORT: their name without the prime; renamed, since `Vendor.FLT.Definitions.Def_EllipticCurve_FunctionFieldPullback`
+-- declares it and the two could not be imported together
+lemma valuation_algebraMap_le_one' [W.IsElliptic] [W.IsCharNeTwoNF] (p : W.f.Factors)
     (w : HeightOneSpectrum (W.ringOfIntegersFactor R p)) {z : K}
     (hz : (w.under R).valuation K z ≤ 1) :
     w.valuation (𝕃 p) (ι p z) ≤ 1 := by
@@ -468,14 +470,16 @@ include hW in
 `w`-integral: it satisfies the monic cubic `f`, whose coefficients are integral at `w`. -/
 lemma valuation_root_le_one : w.valuation (𝕃 p) (θ p) ≤ 1 :=
   Valuation.le_one_of_root_cubic _
-    (W.valuation_algebraMap_le_one R p w hW.a₂)
-    (W.valuation_algebraMap_le_one R p w hW.a₄)
-    (W.valuation_algebraMap_le_one R p w hW.a₆)
+    (W.valuation_algebraMap_le_one' R p w hW.a₂)
+    (W.valuation_algebraMap_le_one' R p w hW.a₄)
+    (W.valuation_algebraMap_le_one' R p w hW.a₆)
     (W.root_cubic_eq_zero p)
 
 /-- An element of `K` with trivial valuation at the prime below `w` has trivial valuation
 at `w`. -/
-lemma valuation_algebraMap_eq_one {z : K} (hz : (w.under R).valuation K z = 1) :
+-- PORT: their name without the prime; renamed, since `Vendor.FLT.Definitions.Def_EllipticCurve_FunctionFieldPullback`
+-- declares it and the two could not be imported together
+lemma valuation_algebraMap_eq_one' {z : K} (hz : (w.under R).valuation K z = 1) :
     w.valuation (𝕃 p) (ι p z) = 1 := by
   rw [← (w.under R).valuation_liesOver _ w z, hz, one_pow]
 
@@ -484,8 +488,8 @@ include hW in
 `w`-integral. -/
 lemma valuation_deriv_root_le_one :
     w.valuation (𝕃 p) (3 * θ p ^ 2 + 2 * ι p W.a₂ * θ p + ι p W.a₄) ≤ 1 :=
-  Valuation.map_cubic_deriv_le_one _ (W.valuation_algebraMap_le_one R p w hW.a₂)
-    (W.valuation_algebraMap_le_one R p w hW.a₄) (W.valuation_root_le_one R p hW)
+  Valuation.map_cubic_deriv_le_one _ (W.valuation_algebraMap_le_one' R p w hW.a₂)
+    (W.valuation_algebraMap_le_one' R p w hW.a₄) (W.valuation_root_le_one R p hW)
 
 include hW hd in
 /-- If the coefficients of the cubic are integral and `disc f` is a unit at the prime below
@@ -497,9 +501,9 @@ quadratic `c` with `w`-integral coefficients. Both factors are integral at `w` a
 unit, so both are units. -/
 lemma valuation_deriv_root_eq_one :
     w.valuation (𝕃 p) (3 * θ p ^ 2 + 2 * ι p W.a₂ * θ p + ι p W.a₄) = 1 :=
-  Valuation.map_cubic_deriv_eq_one _ (W.valuation_algebraMap_le_one R p w hW.a₂)
-    (W.valuation_algebraMap_le_one R p w hW.a₄) (W.valuation_algebraMap_le_one R p w hW.a₆)
-    (W.valuation_root_le_one R p hW) (W.valuation_algebraMap_eq_one R p hd)
+  Valuation.map_cubic_deriv_eq_one _ (W.valuation_algebraMap_le_one' R p w hW.a₂)
+    (W.valuation_algebraMap_le_one' R p w hW.a₄) (W.valuation_algebraMap_le_one' R p w hW.a₆)
+    (W.valuation_root_le_one R p hW) (W.valuation_algebraMap_eq_one' R p hd)
     (W.deriv_root_mul_eq_discr_f p)
 
 include hW in
@@ -519,11 +523,11 @@ lemma valuation_projFactor_torsion_eq_one {x : K} (hx : W.f.eval x = 0)
     (hdx : (w.under R).valuation K (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄) = 1) :
     w.valuation (𝕃 p) (ι p x - θ p + AdjoinRoot.mk (p : K[X]) (W.fCofactor x)) = 1 := by
   rw [W.mk_fCofactor_eq p x]
-  refine Valuation.map_sub_add_cofactor_eq_one _ (W.valuation_algebraMap_le_one R p w hW.a₂)
-    (W.valuation_algebraMap_le_one R p w hW.a₄) (W.valuation_algebraMap_le_one R p w hW.a₆)
+  refine Valuation.map_sub_add_cofactor_eq_one _ (W.valuation_algebraMap_le_one' R p w hW.a₂)
+    (W.valuation_algebraMap_le_one' R p w hW.a₄) (W.valuation_algebraMap_le_one' R p w hW.a₆)
     (by simpa using congr(ι p $hx)) (W.root_cubic_eq_zero p) ?_
   simpa only [map_add, map_mul, map_pow, map_ofNat] using
-    W.valuation_algebraMap_eq_one R p (w := w) hdx
+    W.valuation_algebraMap_eq_one' R p (w := w) hdx
 
 end RingOfIntegers
 
@@ -554,8 +558,8 @@ lemma two_dvd_log_valuation_sub_root_of_one_lt (hx' : 1 < w.valuation (𝕃 p) (
     (2 : ℤ) ∣ log (w.valuation (𝕃 p) (ι p x - θ p)) := by
   have heq : ι p y ^ 2 = ι p x ^ 3 + ι p W.a₂ * ι p x ^ 2 + ι p W.a₄ * ι p x + ι p W.a₆ := by
     rw [← map_pow, ← (equation_iff_eval_f_eq_sq W x y).mp h]; simp
-  rw [Valuation.map_sub_eq_map_div_sq _ (W.valuation_algebraMap_le_one R p w hW.a₂)
-    (W.valuation_algebraMap_le_one R p w hW.a₄) (W.valuation_algebraMap_le_one R p w hW.a₆)
+  rw [Valuation.map_sub_eq_map_div_sq _ (W.valuation_algebraMap_le_one' R p w hW.a₂)
+    (W.valuation_algebraMap_le_one' R p w hW.a₄) (W.valuation_algebraMap_le_one' R p w hW.a₆)
     (W.valuation_root_le_one R p hW) hx' heq]
   simp
 
@@ -574,7 +578,7 @@ lemma two_dvd_log_valuation_sub_root_of_le_one (hx' : w.valuation (𝕃 p) (ι p
   have hfac : (ι p x - θ p) * (ι p x ^ 2 + θ p * ι p x + θ p ^ 2 + ι p W.a₂ * (ι p x + θ p) +
       ι p W.a₄) = ι p y ^ 2 := by
     linear_combination -W.root_cubic_eq_zero p - heq
-  rcases Valuation.map_sub_eq_one_or_eq_map_sq _ (W.valuation_algebraMap_le_one R p w hW.a₂)
+  rcases Valuation.map_sub_eq_one_or_eq_map_sq _ (W.valuation_algebraMap_le_one' R p w hW.a₂)
     (W.valuation_root_le_one R p hW) hx' hderiv hfac with h1 | h1 <;> rw [h1] <;> simp
 
 include hderiv in

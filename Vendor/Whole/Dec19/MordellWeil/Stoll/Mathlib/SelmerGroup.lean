@@ -476,7 +476,7 @@ lemma exists_single_mem_range_sUnitLog [DecidableEq S] (v : S) :
   refine ⟨-(h : ℤ), by lia, .ofMul ⟨Units.mk0 _ hπK, fun w hw ↦
     valuation_algebraMap_eq_one_of_pow_eq_span (fun hc : w = v ↦ hw (hc ▸ v.prop)) hπ⟩,
     funext fun w ↦ ?_⟩
-  simp [valuation_eq_exp_neg_count _ hπK, count_spanSingleton_algebraMap_of_pow_eq_span K hπ,
+  simp [valuation_eq_exp_neg_count_of_ne_zero _ hπK, count_spanSingleton_algebraMap_of_pow_eq_span K hπ,
     Pi.single_apply, Subtype.ext_iff, eq_comm (a := w.val), neg_ite]
 
 /-- The range of `IsDedekindDomain.sUnitLog` has full rank `|S|`: it contains a nonzero multiple of
@@ -534,7 +534,7 @@ lemma mem_selmerGroup_iff_unitsNDivisible {u : Kˣ} :
     ← (SInteger.heightOneSpectrumEquiv K S).forall_congr_right, Subtype.forall]
   refine forall₂_congr fun v hv ↦ ?_
   rw [← SInteger.valuation_heightOneSpectrumEquiv K S ⟨v, hv⟩,
-    valuation_eq_exp_neg_count _ u.ne_zero, WithZero.log_exp, Int.dvd_neg]
+    valuation_eq_exp_neg_count_of_ne_zero _ u.ne_zero, WithZero.log_exp, Int.dvd_neg]
 
 /-- The surjection from the `n`-divisible units onto the Selmer group. -/
 noncomputable def selmerGroupFromUnits : unitsNDivisible (S.integer K) K n →* K⟮S, n⟯ :=

@@ -1,8 +1,8 @@
 -- Alpöge's cyclic level and its count `Gm`, as text from the record, so that the join can be stated against them here:
 -- `plans_2026-11-20/alpo_skeleton/Skeleton.lean` lines 26–194 (namespace `RH.AlpoSkeleton`: `PChar`, `Gl`, `sumLamChi`,
--- `gChiL`, `Level`, `Level.Gm`, `Level.ofSub`, `Level.cyc`) and `plans_2026-11-20/gz_door/GzDoor.lean` lines 108–113
--- (namespace `RH.GzDoor`: `Sz`, `Gz`), unchanged; only the imports are Mathlib's (that skeleton's own imports need
--- LeanArchitect, which is not built in this checkout). Same namespaces and names as there, so the text can be diffed.
+-- `gChiL`, `Level`, `Level.Gm`, `Level.ofSub`, `Level.cyc`), unchanged; only the imports are Mathlib's (that skeleton's
+-- own imports need LeanArchitect, which is not built in this checkout). Same namespaces and names as there, so the text
+-- can be diffed. `RH.GzDoor.Sz`, `Gz` are imported from `Vendor.Whole.Nov20.GzDoor`, where the same text lives.
 import Mathlib.NumberTheory.LSeries.DirichletContinuation
 import Mathlib.NumberTheory.ArithmeticFunction.VonMangoldt
 import Mathlib.NumberTheory.Harmonic.EulerMascheroni
@@ -10,25 +10,9 @@ import Mathlib.NumberTheory.DirichletCharacter.Basic
 import Mathlib.NumberTheory.DirichletCharacter.Orthogonality
 import Mathlib.NumberTheory.MulChar.Duality
 import Mathlib.NumberTheory.LSeries.Dirichlet
+import Vendor.Whole.Nov20.GzDoor
 
 set_option autoImplicit false
-
-noncomputable section
-
-namespace RH.GzDoor
-
-open scoped ArithmeticFunction
-
-/-- `Σ_{n≤x} Λ(n)(x/n − 1)`. -/
-def Sz (x : ℝ) : ℝ := ∑ n ∈ Finset.Icc 1 ⌊x⌋₊, (Λ n : ℝ) * (x / n - 1)
-
-/-- **The Guinand–Weil sum** `Gz(x) = Σ_{n≤x} Λ(n)(x/n − 1) − x log x + (1 + γ)x`. On the proof path it is the quantity
-whose one-sided growth the door turns into zero-freeness. -/
-def Gz (x : ℝ) : ℝ := Sz x - x * Real.log x + (1 + Real.eulerMascheroniConstant) * x
-
-end RH.GzDoor
-
-end
 
 namespace RH.AlpoSkeleton
 

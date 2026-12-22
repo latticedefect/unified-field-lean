@@ -412,7 +412,7 @@ lemma count_spanSingleton_heightOneSpectrumEquiv {v : HeightOneSpectrum R} (hv :
     count K (heightOneSpectrumEquiv K S ⟨v, hv⟩) (spanSingleton (S.integer K)⁰ (x : K)) =
       count K v (spanSingleton R⁰ (x : K)) := by
   refine neg_injective (WithZero.exp_injective ?_)
-  rw [← valuation_eq_exp_neg_count _ x.ne_zero, ← valuation_eq_exp_neg_count v x.ne_zero]
+  rw [← valuation_eq_exp_neg_count_of_ne_zero _ x.ne_zero, ← valuation_eq_exp_neg_count_of_ne_zero v x.ne_zero]
   exact valuation_heightOneSpectrumEquiv K S ⟨v, hv⟩ (x : K)
 
 /-- The classes of primes in `S` lie in the kernel of extension: such primes extend to `⊤`. -/
