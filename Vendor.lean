@@ -3618,6 +3618,9 @@ import Vendor.Whole.Dec21.MyersPerryHole.KerrSchildAlgebra
 import Vendor.Whole.Dec21.MyersPerryHole.KerrSchildRicci
 import Vendor.Whole.Dec21.MyersPerryHole.Kretschmann
 import Vendor.Whole.Dec21.MyersPerryHole.KretschmannFlat
+import Vendor.Whole.Dec21.MyersPerryHole.LatticeHole
+import Vendor.Whole.Dec21.MyersPerryHole.LatticeTurn
+import Vendor.Whole.Dec21.MyersPerryHole.LightLoop
 import Vendor.Whole.Dec21.MyersPerryHole.NullField
 import Vendor.Whole.Dec21.MyersPerryHole.Oblate
 import Vendor.Whole.Dec21.MyersPerryHole.OneWay

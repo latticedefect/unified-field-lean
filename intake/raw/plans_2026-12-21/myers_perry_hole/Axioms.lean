@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec21.MyersPerryHole.SingularRungs
+import Vendor.Whole.Dec21.MyersPerryHole.LatticeHole
 
 #print axioms RH.MPHole.ricci_kerrSchild
 #print axioms RH.MPHole.VacuumData.christoffel_ks
@@ -43,3 +44,28 @@ import Vendor.Whole.Dec21.MyersPerryHole.SingularRungs
 #print axioms RH.MPHole.schwarzschild_singularity
 #print axioms RH.MPHole.cell_singularity
 #print axioms RH.MPHole.codeHole_singularity
+#print axioms RH.LatticeTurn.Turn.mem
+#print axioms RH.LatticeTurn.Turn.step_mem
+#print axioms RH.LatticeTurn.Turn.step_norm
+#print axioms RH.LatticeTurn.Turn.step_angle
+#print axioms RH.LatticeTurn.Turn.two_steps
+#print axioms RH.LatticeTurn.Turn.keeps_iff
+#print axioms RH.LatticeTurn.ham_turn
+#print axioms RH.LatticeTurn.hamPow_turn
+#print axioms RH.LatticeTurn.d16_turn
+#print axioms RH.LatticeTurn.golay_turn
+#print axioms RH.MPHole.turn_isometry
+#print axioms RH.MPHole.light_loop
+#print axioms RH.MPHole.exists_turning
+#print axioms RH.MPHole.no_lattice
+#print axioms RH.MPHole.no_E8_in_eight
+#print axioms RH.MPHole.ham_in_hole
+#print axioms RH.MPHole.hamPow_in_hole
+#print axioms RH.MPHole.d16_in_hole
+#print axioms RH.MPHole.golay_in_hole
+#print axioms RH.MPHole.e8_in_hole
+#print axioms RH.MPHole.loop_keeps_iff
+#print axioms RH.MPHole.loop_lattice
+#print axioms RH.MPHole.loop_step
+#print axioms RH.MPHole.ergo_kerr
+#print axioms RH.MPHole.ergo_prime

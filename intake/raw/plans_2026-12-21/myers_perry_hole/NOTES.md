@@ -1,7 +1,8 @@
 # myers_perry_hole: the black hole behind the ladder's horizon functions
 
 Tom, 2026-12-21: "look at the thesis final chapter 4 and look at the the rh-lean and see if you can unconditionally prove
-blacholees", then "its myers peryy and goes z to e8 to higher dimensionn with hammond and golay codes", then "The singularity".
+blacholees", then "its myers peryy and goes z to e8 to higher dimensionn with hammond and golay codes", then "The singularity", then "Yes, try it" (E8 inside the spacetime), "i thinnk holomoy iss involved in
+higger dimension", "1/4 turn = 1/2 step.. ergopsphere heck frequncies".
 
 ## What was missing
 
@@ -13,7 +14,7 @@ equation or an event horizon (searched: Christoffel, Ricci, Lorentzian, event ho
 
 ## What is proved, with no hypotheses
 
-`Vendor/Whole/Dec21/MyersPerryHole/`, namespace `RH.MPHole`, 302 theorems and 99 definitions, standard axioms
+`Vendor/Whole/Dec21/MyersPerryHole/`, namespaces `RH.MPHole` and `RH.LatticeTurn`, 348 theorems and 110 definitions, standard axioms
 (`Axioms.lean`, output `axioms.out`).
 
 | Module | Theorems | What it states |
@@ -24,13 +25,16 @@ equation or an event horizon (searched: Christoffel, Ricci, Lorentzian, event ho
 | `Oblate`, `NullField` | 32, 18 | the oblate radius `r` and the null field `k` of the equal-spin metric |
 | `Vacuum` | 14 | `mp_ricci`: Ricci tensor `0` in every `d = 2m + 4`, every mass and spin |
 | `OneWay` | 12 | `trapped`: a future-directed causal curve from `r ≤ r₊` stays at `r ≤ r₊` |
-| `Outgoing` | 11 | `escapes`: from `r > r₊` an explicit light ray reaches every larger radius |
+| `Outgoing` | 12 | `escapes`: from `r > r₊` an explicit light ray reaches every larger radius |
 | `BlackHole` | 28 | `region_eq`, `horizon_eq`, `mp_isVacuumBlackHole`, `blackHole_iff`, `golden_iff` |
 | `Rungs` | 17 | Kerr, Schwarzschild, the cell, the code rungs |
 | `RaiseAlgebra`, `RiemannAlgebra` | 19, 25 | raising four indices with `η − H k k`; the Riemann tensor of `η + H k k` at a point as finite sums |
 | `KretschmannFlat`, `Kretschmann` | 7, 32 | `kretschmann_kerrSchild`: `R_{abcd} R^{abcd} = T(T(H · D D H))`, `D = k·∂`, `T f = D f + (∂·k) f`, any dimension |
 | `Singularity` | 23 | `kretschmann_equator`, `ends_in_singularity`, `infall_in_hole`, `naked` |
 | `SingularRungs` | 7 | `kerr_kretschmann`, `schwarzschild_singularity`, `cell_singularity`, `codeHole_singularity` |
+| `LatticeTurn` | 14 | the quarter turns `J` of the code lattices: `keeps_iff`, `step_angle`, `ham_turn`, `hamPow_turn`, `d16_turn`, `golay_turn` |
+| `LightLoop` | 12 | `turn_isometry`, `light_loop`, `exists_turning` |
+| `LatticeHole` | 19 | `no_E8_in_eight`, `LatticeInHole` on each code, `e8_in_hole`, `loop_lattice`, `loop_step`, `ergo_prime` |
 
 * **The definition.** `IsVacuumBlackHole g U`: `U ⊂ ℝ^d` open and containing everything far from the axis of time; `g` smooth,
   Lorentzian, Ricci-flat, tending to Minkowski's metric; every causal vector moves in `t`; the black-hole region (points whose
@@ -70,10 +74,44 @@ How: the part of the curvature linear in `H k k` carries the whole scalar (`kret
 double divergence, `∂_q ∂_r (H (D D H) k_q k_r)`. Quick test before the Lean: `scratch/kretschmann_check.py` (curvature from the
 metric by finite differences against the formula; `d = 4, 6, 8`; relative error `6·10⁻⁶` or below).
 
+## E8 inside the spacetime
+
+* **Not in the `d = 8` cell** (`no_E8_in_eight`): eight vectors of an eight-dimensional Minkowski space have Gram determinant `≤ 0`, E8
+  has `1`. So E8 cannot be a lattice of displacements in the cell's spacetime, not even far away. This bears on the picture of
+  chapter 4 ("a crystal of extremal 8D Kerr black holes packed on the E8 lattice").
+* **In the `d = 10` hole.** A hole spinning in `m + 1` planes has the rotation space `ℝⁿ`, `n = 2(m + 1)`, and `d = n + 2`. A code of
+  length `n` puts its lattice there: E8 at `d = 10`, `E8^k` at `8k + 2`, `D₁₆⁺` at 18, Golay at 26 (`ham_in_hole`, `hamPow_in_hole`,
+  `d16_in_hole`, `golay_in_hole`). What ties the two together is the rotation: the hole's quarter turn `J` (`J² = −1`) maps the
+  lattice to itself and is an isometry of the hole.
+* **On the horizon** (`e8_in_hole`): with `r₀ = ½`, `a = √7/2`, `μ = 32` (extremal; the scale is chosen so that this holds) the 240 roots
+  of E8 lie on the event horizon and every longer vector of E8 is outside. In general `r₀² = 2/n`.
+* **The light loop** (`light_loop`; Tom's holonomy). Light sent in from radius `r₁` to `r₂` and back returns to its starting point
+  turned in all planes at once by `−2a ∫ (u² + a²)^m/X du`; the turn per unit time at radius `u` is `a/(u² + a²)`, at the horizon
+  the `Ω₊` of `RH.KerrComplexTime.omp`. The angle runs through all of `[0, ∞)` as `r₂` goes to the horizon (`exists_turning`).
+  This is the turn of light rays in the coordinates `w`, not the holonomy of the Levi-Civita connection.
+* **Which loops keep the lattice** (`loop_keeps_iff`, `loop_lattice`): exactly those whose turn is a multiple of `π/2`; for each number
+  of quarter turns there is one. This holds for every code lattice of the ladder.
+* **Quarter turn and half step** (Tom: "1/4 turn = 1/2 step"): two quarter turns are `−1`. In the sense of the tree's steps the
+  quarter turn has norm 1, so it is a symmetry and not a step; the first step is `1 + J`, norm 2, an eighth of a turn, and
+  `(1 + J)² = 2J` (`Turn.two_steps`).
+* **The Hecke angles** (Tom: "ergopsphere heck frequncies"). `a' + b'J` maps the lattice into itself, multiplies the form by
+  `N = a'² + b'²`, and is `√N` times the turn by `θ` with `2√N cos θ = 2a'`, `(2a')² ≤ 4N` (`step_angle`): the shape of a Hecke value
+  `λ = 2√p cos θ`, for `p = a'² + b'²` the trace of the Gaussian prime `a' + b'i`. Each occurs as the turn of a light loop
+  (`loop_step`). That `2a'` is the Hecke eigenvalue of the curve with multiplication by `ℤ[i]` is standard and not proved here.
+* **The ergosurface** (`ergo_prime`): in Kerr's spacetime for the hole of `p` (`M = (p + 1)/4`, `a = √p/2`), `g_tt = 0` at the polar angle with
+  `λ = 2√p cos θ` exactly at `r = ((p + 1) ± √((p + 1)² − λ²))/4`, the ergosurfaces of `RH.ErgoTemp.ergo_sq_eq`. So there a Hecke value
+  `|λ| ≤ 2√p` is a polar angle of the hole.
+* **Looked for and not found**: the record's global holonomy of E8 (`RH.GlobalHoles`) has Frobenius eigenvalues `p^e`, not `±i`, so `J`
+  is not that holonomy; the horizon's rotation rate for the hole of `p`, `Ω₊ = 2/(√p (p + 1))`, is not a Hecke angle.
+
+Quick test before the Lean: `scratch/turn_check.py` (which pairings keep each code; the angles that keep the 240 roots:
+`0, 90, 180, 270` degrees; the turning radii of the `d = 10` hole).
+
 ## Not proved here
 
-* The rungs join a lattice and a spacetime by dimension and plane count only. No lattice is placed in the spacetime, and
-  nothing here says spacetime is a packing of cells (the chapter's *[identification]*).
+* `CodeHole` (the holes of dimension `n`) joins a lattice and a spacetime by dimension and plane count only; the lattice is inside the
+  spacetime in `LatticeInHole` (dimension `n + 2`). That is one hole with a lattice in its rotation space: no solution with a hole at
+  each lattice point is given, and nothing here says spacetime is a packing of cells (the chapter's *[identification]*).
 * For `a ≠ 0`, what happens on rays off the plane `z = 0` (the formula of `mp_kretschmann` covers them; no limit is taken), and that
   no `C²` extension of the metric exists past the end of the ray (the standard consequence of an unbounded curvature scalar).
 * Unequal spins; odd `d`; uniqueness, stability, formation by collapse.

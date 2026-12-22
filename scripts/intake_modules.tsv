@@ -1544,3 +1544,6 @@ Vendor.Whole.Dec21.MyersPerryHole.KretschmannFlat	Vendor/Whole/Dec21/MyersPerryH
 Vendor.Whole.Dec21.MyersPerryHole.Kretschmann	Vendor/Whole/Dec21/MyersPerryHole/Kretschmann.lean		.			
 Vendor.Whole.Dec21.MyersPerryHole.Singularity	Vendor/Whole/Dec21/MyersPerryHole/Singularity.lean		.			
 Vendor.Whole.Dec21.MyersPerryHole.SingularRungs	Vendor/Whole/Dec21/MyersPerryHole/SingularRungs.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.LatticeTurn	Vendor/Whole/Dec21/MyersPerryHole/LatticeTurn.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.LightLoop	Vendor/Whole/Dec21/MyersPerryHole/LightLoop.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.LatticeHole	Vendor/Whole/Dec21/MyersPerryHole/LatticeHole.lean		.			

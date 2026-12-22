@@ -228,9 +228,9 @@ theorem Fr_pos (hμ : 0 ≤ μ) (h0 : 0 < rr a p) {s : ℝ} (hs : rr a p ≤ s) 
   have hs0 : 0 < s := h0.trans_le hs
   exact div_pos (by positivity) (hX s hs)
 
-/-- **Light escapes**: from `p` a future-directed null curve reaches radius `R`, for every `R ≥ r(p)`. -/
-theorem escapes (hJ : IsRot J) (hμ : 0 ≤ μ) {R : ℝ} (hR : rr a p ≤ R) :
-    ∃ q, Reaches (mp m μ a J) (dom a) p q ∧ rr a q = R := by
+/-- The outgoing light ray is a future-directed causal curve from `p` to its point at radius `R`. -/
+theorem ray_reaches (hJ : IsRot J) (hμ : 0 ≤ μ) {R : ℝ} (hR : rr a p ≤ R) :
+    Reaches (mp m μ a J) (dom a) p (ray m μ a J p R) := by
   have h0 : 0 < rr a p := hp
   have hle : ∀ s ∈ Icc 0 (R - rr a p), rr a p ≤ rr a p + s := fun s hs => le_add_of_nonneg_right hs.1
   have hcomp : ∀ s ∈ Icc 0 (R - rr a p), HasDerivAt (fun s => ray m μ a J p (rr a p + s))
@@ -238,8 +238,8 @@ theorem escapes (hJ : IsRot J) (hμ : 0 ≤ μ) {R : ℝ} (hR : rr a p ≤ R) :
     intro s hs
     have h := ray_deriv (m := m) hp hX hJ (hle s hs)
     exact h.comp_const_add (rr a p) s
-  refine ⟨ray m μ a J p R, ⟨fun s => ray m μ a J p (rr a p + s), fun s => outv m μ a J (ray m μ a J p (rr a p + s)),
-    R - rr a p, sub_nonneg.2 hR, ?_, ?_, ?_⟩, ray_rr hp hX hJ hR⟩
+  refine ⟨fun s => ray m μ a J p (rr a p + s), fun s => outv m μ a J (ray m μ a J p (rr a p + s)),
+    R - rr a p, sub_nonneg.2 hR, ?_, ?_, ?_⟩
   · refine ⟨fun s hs => ray_mem hp hX hJ (hle s hs), fun s hs => (hcomp s hs).hasDerivWithinAt, ?_, fun s hs => ?_,
       fun s hs => ?_⟩
     · have hc : ContinuousOn (fun s => ray m μ a J p (rr a p + s)) (Icc 0 (R - rr a p)) :=
@@ -271,6 +271,11 @@ theorem escapes (hJ : IsRot J) (hμ : 0 ≤ μ) {R : ℝ} (hR : rr a p ≤ R) :
       exact Fr_pos hX hμ h0 (hle s hs)
   · simp only [add_zero]; exact ray_start hp
   · simp only [add_sub_cancel]
+
+/-- **Light escapes**: from `p` a future-directed null curve reaches radius `R`, for every `R ≥ r(p)`. -/
+theorem escapes (hJ : IsRot J) (hμ : 0 ≤ μ) {R : ℝ} (hR : rr a p ≤ R) :
+    ∃ q, Reaches (mp m μ a J) (dom a) p q ∧ rr a q = R :=
+  ⟨ray m μ a J p R, ray_reaches hp hX hJ hμ hR, ray_rr hp hX hJ hR⟩
 
 end Ray
 
