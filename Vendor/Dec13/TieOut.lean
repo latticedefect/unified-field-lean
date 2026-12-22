@@ -566,6 +566,10 @@ import Vendor.Whole.Nov20.StepanovM5
 import Vendor.Whole.Oct30.ZetaPoleDoor
 import Vendor.Whole.Other.V265AtPin
 
+/- The grh-compact port makes `Classical.decEq` an instance at priority 101 (see `RH.GlobalShtuka`); the statements
+tied out here were elaborated with `instDecidableEqFin`, so it is kept here. -/
+attribute [local instance high] instDecidableEqFin
+
 /-!
 # TieOut — the statements the record proves equivalent to RH (or to GRH), each derived from it
 
