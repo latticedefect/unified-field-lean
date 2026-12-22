@@ -3,6 +3,9 @@ import Vendor.Whole.Dec22.HartnollAdelic.AE3Walls
 import Vendor.Whole.Dec22.HartnollAdelic.OneCharacter
 import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
 import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
+import Vendor.Whole.Dec22.HartnollAdelic.SO3Torus
+import Vendor.Whole.Dec22.HartnollAdelic.WaveGlue
+import Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -49,3 +52,41 @@ import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
 #print axioms RH.BilliardBound.kasner_one
 #print axioms RH.BilliardBound.schwarzschild_j
 #print axioms RH.BilliardBound.kasner_zero
+#print axioms RH.YangMillsTheta.summable_casimir_twisted
+#print axioms RH.YangMillsTheta.hasSum_ymTorusSO3
+#print axioms RH.YangMillsTheta.hy_casimir_weight
+#print axioms RH.YangMillsTheta.hasSum_heatTraceSO3
+#print axioms RH.YangMillsTheta.hasSum_odd_zeta
+#print axioms RH.YangMillsTheta.mellin_heatTraceSO3
+#print axioms RH.Glue.wave_infinity
+#print axioms RH.Glue.local_ne_zero
+#print axioms RH.Glue.wave_adelic
+#print axioms RH.QuaternionRung.qmk_re
+#print axioms RH.QuaternionRung.qmk_imI
+#print axioms RH.QuaternionRung.qmk_imJ
+#print axioms RH.QuaternionRung.qmk_imK
+#print axioms RH.QuaternionRung.inv_eq
+#print axioms RH.QuaternionRung.normSq_eq
+#print axioms RH.QuaternionRung.omega_mem
+#print axioms RH.QuaternionRung.ints_le_gaussian
+#print axioms RH.QuaternionRung.ints_le_eisenstein
+#print axioms RH.QuaternionRung.gaussian_le_hurwitz
+#print axioms RH.QuaternionRung.eisenstein_le_hurwitz
+#print axioms RH.QuaternionRung.gam_mono
+#print axioms RH.QuaternionRung.modular_ladder
+#print axioms RH.QuaternionRung.intNorm_of_le
+#print axioms RH.QuaternionRung.finiteBalls_of_le
+#print axioms RH.QuaternionRung.ints_star
+#print axioms RH.QuaternionRung.gaussian_star
+#print axioms RH.QuaternionRung.eisenstein_star
+#print axioms RH.QuaternionRung.leftEuclid_of_near
+#print axioms RH.QuaternionRung.sq_sub_round_le
+#print axioms RH.QuaternionRung.inv_imJ_imK
+#print axioms RH.QuaternionRung.gaussian_leftEuclid
+#print axioms RH.QuaternionRung.inv_eis
+#print axioms RH.QuaternionRung.eisenstein_leftEuclid
+#print axioms RH.QuaternionRung.ints_leftEuclid
+#print axioms RH.QuaternionRung.gaussian_hecke
+#print axioms RH.QuaternionRung.eisenstein_hecke
+#print axioms RH.QuaternionRung.ints_hecke
+#print axioms RH.QuaternionRung.bianchi_generators
