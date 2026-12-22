@@ -3,11 +3,11 @@
 Tom, 2026-12-21: pasted arXiv:2612.30255 (De Luca, Silverstein, Torroba, *A Frontier de Sitter model in M theory*), then
 "read then apply to lean here"; then, on the reference minimum as a certificate, "Build it", "should be in lean", and "how does
 this connect with my space time lean"; then "don't we have more stuff with hartnold turok and", "think about this more" and
-"keep going with the E8 connection". Every numbered equation is accounted for in `READING.md`.
+"keep going with the E8 connection", "Prove it". Every numbered equation is accounted for in `READING.md`.
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/FrontierDeSitter/`, 360 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
+`Vendor/Whole/Dec21/FrontierDeSitter/`, 381 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
 
 | Module | Namespace | Theorems | On |
 |---|---|---|---|
@@ -18,6 +18,7 @@ this connect with my space time lean"; then "don't we have more stuff with hartn
 | `HartnollTurokVacuum` | `RH.HartnollTurokVacuum` | 11 | `RH.HartnollTurok`, `RH.TurokRecent`, `RH.HorizonFreeEnergy` (`mp5`), `RH.VacuumUniverse` |
 | `WallLattice` | `RH.WallLattice` | 16 | `RH.ReferenceWell`, `RH.ModularHole`, `RH.Connect.Octavians.cartanE8`, `RH.OpenAIERH.Tensor.rmWord` |
 | `FluxQuaternion` | `RH.FluxQuaternion` | 50 | `RH.WallLattice`, `DesertOctavian.V172` (Hurwitz order), `RH.CdBalance`, `RH.Connect.Octavians`, `RH.LadderSeam`, `RH.SheetSwap` |
+| `RamifiedFrobenius` | `RH.RamifiedFrobenius` | 21 | `RH.Thesis.Ricci.CMOrders` (`Lam1`), `RH.Thesis.Ricci.FLTAtkinLehner` (`jB`, `normIdeal_Lam1_vendored`), `RH.Order167`, `RH.SupersingularJ` |
 
 ## 1. The potential is a Hecke factor (`HeckeWell`)
 
@@ -164,8 +165,31 @@ Prior art: that a `ℤ₂` quotient of M-theory acts on `E₁₀` through the im
 the five-planes here.
 
 Limits: these are statements about the lattice of energy exponents and the Hurwitz order at the prime 2. The Frobenius here is
-that of the residue field at 2, not the swap `frob167` of the record's Brandt graph at 167, and no map between the two is given.
+that of the residue field at 2; the same statement at every prime, and at 167 on the field of `frob167`, is §8.
 Quick tests: `scratch/e8_swap.py`, `scratch/e8_octavian.py`.
+
+## 8. The sheet swap is Frobenius at every ramified prime (`RamifiedFrobenius`, `RH.RamifiedFrobenius`, 21 theorems)
+
+Tom: "Prove it" (the statement of §7 at every prime, to reach `frob167`).
+
+- **Every order, every prime** (`star_frobenius`): for a subring `O` of any `ℍ[ℚ, c₁, c₂]` with integral traces and norms,
+  and a ring map `ρ` from `O` to a field of characteristic `p` whose kernel has traces in `pℤ`, `ρ(x̄) = ρ(x)^p`. Behind it:
+  Frobenius permutes the roots of `X² − tr X + N` (`frob_root`), and its fixed points are the prime field (`fixed_intCast`).
+- **The family `p = 4m + 3`**, on the tree's order `Λ₁` (`RH.Thesis.Ricci.CMOrders.Lam1`): the residue map `resid` onto
+  `𝔽_p[i] = 𝔽_{p²}` is a ring map (`resid`, `resid_surjective`) whose kernel is FLT's `normIdeal Λ₁ p`, the prime `jΛ₁`
+  (`ker_resid`, through `normIdeal_Lam1_vendored`); `j` has norm `p` and square `−p` (`jB_prime`). The sheet swap is
+  Frobenius (`family_star`), and so is Atkin–Lehner: `j x = y j` with `ρ y = ρ(x)^p` (`family_atkinLehner`).
+- **At 167** (`frob167_frobenius`): `Λ₁` at `m = 41` is maximal (`RH.Order167.isMaximalOrder_Lam1_41`); its residue map
+  lands on `RH.SupersingularJ.F = 𝔽₁₆₇[i]`, the field of the fifteen supersingular `j`-invariants; there the sheet swap and
+  Atkin–Lehner are `z ↦ z¹⁶⁷`, which permutes the fifteen as `frob167` (`RH.SupersingularJ.frob_pow`).
+
+The case `p = 2` is `RH.FluxQuaternion.swap_frobenius` on the Hurwitz order.
+
+Limits: `star_frobenius` takes the residue map as input. It is constructed here only for `p ≡ 3 mod 4` and, in §7, at 2;
+for `p ≡ 1 mod 4` the maximal order has another shape and no residue map is built. At 167 the join is one field and one
+automorphism: the sheet swap on the order's residues and `frob167` on the `j`-invariants are the same `z ↦ z¹⁶⁷` on
+`𝔽₁₆₇[i]`. That the fifteen cells are the ideal classes of `Λ₁` with Atkin–Lehner acting on classes as `frob167` is
+Deuring's correspondence, the open input of `RH.Thesis.Bridge167`; it is not proved here.
 
 ## Quick test (`scratch/check_wells.py`, output `check_wells.out`; not a receipt)
 

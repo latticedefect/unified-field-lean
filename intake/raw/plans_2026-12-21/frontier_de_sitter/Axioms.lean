@@ -1,3 +1,4 @@
+import Vendor.Whole.Dec21.FrontierDeSitter.RamifiedFrobenius
 import Vendor.Whole.Dec21.FrontierDeSitter.FluxQuaternion
 import Vendor.Whole.Dec21.FrontierDeSitter.HartnollTurokVacuum
 import Vendor.Whole.Dec21.FrontierDeSitter.HeckeWell
@@ -378,3 +379,24 @@ import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 #print axioms RH.FluxQuaternion.stiff_swap
 #print axioms RH.FluxQuaternion.coefficient_swap
 #print axioms RH.FluxQuaternion.atkinLehner_affine
+#print axioms RH.RamifiedFrobenius.fixed_intCast
+#print axioms RH.RamifiedFrobenius.frob_root
+#print axioms RH.RamifiedFrobenius.star_mem
+#print axioms RH.RamifiedFrobenius.star_frobenius
+#print axioms RH.RamifiedFrobenius.mem_O1
+#print axioms RH.RamifiedFrobenius.coords
+#print axioms RH.RamifiedFrobenius.htr
+#print axioms RH.RamifiedFrobenius.hnrd
+#print axioms RH.RamifiedFrobenius.twice_cast
+#print axioms RH.RamifiedFrobenius.two_mul_inv
+#print axioms RH.RamifiedFrobenius.p_zero
+#print axioms RH.RamifiedFrobenius.resid_apply
+#print axioms RH.RamifiedFrobenius.not_sq
+#print axioms RH.RamifiedFrobenius.resid_surjective
+#print axioms RH.RamifiedFrobenius.hker
+#print axioms RH.RamifiedFrobenius.family_star
+#print axioms RH.RamifiedFrobenius.family_atkinLehner
+#print axioms RH.RamifiedFrobenius.jB_prime
+#print axioms RH.RamifiedFrobenius.ker_resid
+#print axioms RH.RamifiedFrobenius.p167
+#print axioms RH.RamifiedFrobenius.frob167_frobenius

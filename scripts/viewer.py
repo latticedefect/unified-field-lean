@@ -294,6 +294,7 @@ AREA_OF_PREFIX = {
     'RH.HartnollTurokVacuum': 3,
     'RH.WallLattice': 9,
     'RH.FluxQuaternion': 9,
+    'RH.RamifiedFrobenius': 9,
     'RH.HeckeTau': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,
