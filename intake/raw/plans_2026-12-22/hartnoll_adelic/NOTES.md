@@ -135,3 +135,8 @@ Stitch 1 was first compiled as a test, then moved into the tree as `RH.YangMills
   (`SymPowerDoor.lean`): Ramanujan at `p` ⟺ the trivial bound on every symmetric power of the wave (`ramanujan_iff_symTrivial`);
   the first is proved (`symTrivial_one`); the input is that each symmetric power is a cusp form on `GL_{k+1}`.
 - `READING_ADELIC.md` lists what of 2612.30019 I did not read myself.
+- `MISSING.md`: what Hartnoll's six papers say they lack, each matched to the Lean that has it (global character, the
+  quaternionic `ℍ⁵` step, the octavian step, the Maaß input of the forthcoming sigma model, the M-theory billiard), what
+  the record proves of his own derivations, and what is missing on both sides; quick tests `scratch/gl1_glue_lmfdb`,
+  `dchy_complex_average`, `e8_harmonic_ladder`, `kesten_mckay_lmfdb`. Open from it: the step from `gl1_glue` to "no global
+  character for any of his waves", which needs the wave's Fourier expansion in `K`-Bessel functions.
