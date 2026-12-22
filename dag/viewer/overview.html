@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview: how it fits together</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --photon:#b7791f; --photon-bg:#fff7e3; --matter:#2a78d6; --band:rgba(194,65,12,.10); --edge:#b9bcc3;
+  --hi:#e34948; --mid:#f0efec; --lo:#2a78d6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
+    --hi:#e66767; --mid:#383835; --lo:#3987e5;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
+  --hi:#e66767; --mid:#383835; --lo:#3987e5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:8px 16px;background:var(--panel);
+  border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0;white-space:nowrap}
+header nav{display:flex;gap:2px} header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative} header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;
+  border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;padding:6px;min-width:200px}
+main{max-width:1060px;margin:0 auto;padding:16px}
+section{margin:22px 0} h2{font-size:18px;margin:0 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:13px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start} .grow{flex:1;min-width:280px}
+button,select{font:13px var(--sans);padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);
+  color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.kv b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.note{font-size:13px;color:var(--muted)}
+</style>
+<style>
+.ln{stroke:var(--edge);stroke-width:2;fill:none;cursor:pointer} .ln:hover,.ln.on{stroke:var(--accent);stroke-width:3.5}
+.lt{fill:var(--muted);font:11px var(--sans);pointer-events:none} .lbg{fill:var(--bg);opacity:.9}
+.nd{cursor:pointer} .nd rect{fill:var(--panel);stroke:var(--line);stroke-width:1.4} .nd:hover rect{stroke:var(--accent);stroke-width:2.4}
+.nd text{fill:var(--ink);font:600 13px var(--sans)} .nd text.s{fill:var(--muted);font:11px var(--sans)}
+.hb ellipse{fill:var(--photon-bg);stroke:var(--photon);stroke-width:1.8} .hb text{fill:var(--ink);font:600 13px var(--sans)} .hb text.s{font:12px var(--mono);font-weight:400}
+.zt rect{stroke:var(--hi);stroke-width:2}
+#tip{position:fixed;z-index:20;display:none;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:8px 10px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.18);pointer-events:none}
+code{font-family:var(--mono);font-size:12px} .ok{color:#2f7d4f} .bad{color:var(--hi)}
+#links td,#links th,#mx td,#mx th{text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<header>
+  <h1>Overview</h1>
+  <nav class="sec"><a href="#map">The map</a><a href="#links-sec">Every link</a><a href="#counts">Edges between areas</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="index.html#/live">Statement graph</a></nav></details>
+</header>
+<div id="tip"></div>
+<main>
+<section id="map"><h2>How it fits together</h2>
+<div class="card">
+  <p style="margin-top:0">Every area of the record meets the others at three places. <b>The Hecke quadratic</b> <span class="mono">X² − λX + q</span>:
+  a prime's Hecke operator, a black hole's horizon equation, a factor of a code's zeta function, the potential of the M-theory vacuum.
+  <b>The rapidity</b> <span class="mono">½ log q</span>: the photon's stretch, the gauge coupling, the touch of a prime's hole, the length of its
+  orbit. <b>The table</b> <span class="mono">PGL₂(ℤ)\ℍ</span>: the billiard near a singularity, where the Hecke wave lives and where every hole
+  sits as a torus. ζ and its L-functions are where the lines land. Hover a link for the Lean statements that make it; click an area to open
+  its page.</p>
+  <svg id="map-svg" viewBox="0 0 1000 670"></svg>
+  <p class="note" id="mapnote"></p>
+</div></section>
+
+<section id="links-sec"><h2>Every link</h2>
+<div class="card" style="overflow-x:auto"><table id="links"></table></div></section>
+
+<section id="counts"><h2>Edges between areas</h2>
+<div class="card" style="overflow-x:auto"><p class="note" style="margin-top:0">Dependency edges between the areas' statements, read from
+<span class="mono">dag/graph.jsonl</span> (a statement's area is its namespace's). They count how much Lean already joins two areas, the
+links above included.</p><table id="mx"></table></div></section>
+</main>
+<script>
+const D = {"areas":[{"k":"zeta","t":"ζ and L-functions","page":"zeros.html","ns":["RH","RH.TieOut","RH.Thesis.Xi","RH.Golden","RH.PhotonSector","RH.OpenAIERH","RH.ProofStitch","RH.AlpoClose","RH.KnotsPrimes","RH.DedekindLine","RH.Hub","RH.Stitch","RH.ConnectLeeYang","RH.Thesis.Transfer","RH.Thesis.PhotonFree","RH.SelbergHalf"],"c":278},{"k":"gauge","t":"Gauge theory","page":"torus.html","ns":["RH.WilsonLoops","RH.WilsonBessel","RH.WilsonHecke","RH.WilsonEdgeODE","RH.WilsonTorus","RH.MigdalJoin","RH.ClassGaugeBridge","RH.HeckeGauge","RH.HeckeAngleLaw","RH.YangMillsTheta","RH.SU3Torus","YMCentre","YangMills","YMIRBasin","StatementsV3","RH.YMDictionary","RH.BrandtLoops","RH.TensorLoops"],"c":1553},{"k":"holes","t":"Black holes","page":"physics.html","ns":["RH.HeckeHoles","RH.KerrCFT","RH.HorizonHecke","RH.HorizonFreeEnergy","RH.FabricEntropy","RH.KerrComplexTime","RH.KerrOfRH","RH.HawkingPage","RH.HawkingRungs","RH.ModularHole","RH.ModularHoleZ","RH.LadderHoles","RH.RungHoles","RH.GlobalHoles","RH.Rank24Holes","RH.PrimonAverage"],"c":590},{"k":"rapidity","t":"The rapidity ½ log q","page":"physics.html","ns":["RH.BoostRotation","RH.DoubleCopy","RH.LucasDiophantine","RH.TreeTrapping","RH.GapSurvival","RH.TouchStep","RH.ExchangeCoupling","RH.TensorPhysics"],"c":390},{"k":"shtuka","t":"Brandt graphs, shtuka","page":"shtuka.html","ns":["RH.ShtukaFamily","RH.AbsoluteShtuka","RH.GlobalShtuka","RH.HurwitzShtuka","RH.GaussianShtuka","RH.ShtukaMassLaw","RH.ShtukaThree","RH.ShtukaRungs","RH.ShtukaRH","RH.CdBalance","RH.GluedGenus","RH.Rank16Holonomy","RH.Rank24Ladder","RH.EsTower","RH.BrandtTower","RH.HeckeTau","RH.MassCongruence","RH.HeckeLeeYang","RH.VertexWalks","RH.EichlerRelation"],"c":1362},{"k":"codes","t":"Codes and lattices","page":"codes.html","ns":["RH.CodeLadder","RH.CodeDescent","RH.Turyn","RH.TwistLadder","RH.PrimeLadder","RH.LeechLattice","RH.CodeZeta","RH.E8Anisotropy","RH.LisiTriality","RH.OpenAIERH.Tensor","RH.E8Modular","RH.E8Harmonic"],"c":1201},{"k":"cosmos","t":"Billiard, M-theory vacuum","page":"shtuka.html","ns":["RH.BilliardBound","RH.HartnollTurok","RH.HartnollTurokVacuum","RH.FriedmannBilliard","RH.ReferenceWell","RH.DeSitterWell","RH.WallLattice","RH.WallFlux","RH.FluxQuaternion","RH.FluxQuantumNumbers","RH.RamifiedFrobenius","RH.PizerOrder","RH.QuaternionRung","RH.SheetSwap","RH.VacuumUniverse","RH.HeckeDimension"],"c":1337},{"k":"placed","t":"The holes placed","page":"torus.html","ns":["RH.HolePlacement","RH.HoleRotation"],"c":37},{"k":"arith","t":"abc, Frey, Beal, BSD","page":"index.html#/live","ns":["RH.AbcRow","RH.AbcEffective","RH.AbcSubspace","RH.BealBridge","RH.FreyStitch","RH.FreyCollapse","RH.MordellWeil","RH.BsdRank","RH.FLTRamanujan","RH.ERHBridge"],"c":494}],"hubs":{"quad":{"t":"The Hecke quadratic","s":"X² − λX + q"},"rapidity":{"t":"The rapidity","s":"η = ½ log q"},"table":{"t":"The table","s":"PGL₂(ℤ)\\ℍ"}},"pos":{"zeta":[500,62],"quad":[500,300],"rapidity":[335,445],"table":[665,445],"gauge":[120,200],"holes":[880,200],"shtuka":[120,450],"codes":[230,630],"arith":[850,62],"placed":[770,630],"cosmos":[880,450]},"links":[{"a":"holes","b":"quad","l":"horizon = Hecke factor","s":"A black hole's horizon equation is the Hecke quadratic of a prime: its horizons are the Frobenius roots over 2.","L":[{"n":"RH.HeckeHoles.kerrDelta_hole","m":"Vendor.Whole.Dec18.TurokCmHartnollMp.HeckeHoles","open":false},{"n":"RH.HorizonHecke.horizon_is_hecke_factor","m":"Vendor.Whole.Dec14.HorizonHecke.HorizonHecke","open":false}],"t":0.5},{"a":"shtuka","b":"quad","l":"Frobenius at ℓ","s":"On the shtuka's genus, Frobenius at each prime ℓ is the Hecke polynomial X² − aX + ℓ; Ramanujan's Δ gives a hole at every prime.","L":[{"n":"RH.ShtukaRungs.shtuka_rungs","m":"Vendor.Whole.Dec13.ShtukaRungs.ShtukaRungs","open":false},{"n":"RH.LadderHoles.tau_hole_iff","m":"Vendor.Whole.Dec18.TurokCmHartnollMp.LadderHoles","open":false}],"t":0.5},{"a":"codes","b":"quad","l":"code zeta = holes","s":"The zeta functions of the Hamming and Golay codes factor into holes of degree 2.","L":[{"n":"RH.CodeZeta.hamming_hole","m":"Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta","open":false},{"n":"RH.CodeZeta.golay_holes","m":"Vendor.Whole.Dec18.TurokCmHartnollMp.CodeZeta","open":false}],"t":0.2},{"a":"cosmos","b":"quad","l":"vacuum = Hecke factor","s":"The M-theory volume potential is the Hecke quadratic; the sign of the vacuum energy is the regime of the hole.","L":[{"n":"RH.DeSitterWell.pot_hecke","m":"Vendor.Whole.Dec21.FrontierDeSitter.HeckeWell","open":false},{"n":"RH.DeSitterWell.vacuum_regime","m":"Vendor.Whole.Dec21.FrontierDeSitter.HeckeWell","open":false}],"t":0.5},{"a":"placed","b":"quad","l":"root √q e^δ","s":"Each hole is glued by its Frobenius root √q e^δ, a root of X² − 2√q cosh δ X + q.","L":[{"n":"RH.HoleRotation.root_quadratic","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","open":false}],"t":0.5},{"a":"quad","b":"rapidity","l":"λ = 2√q cosh δ","s":"The photon is λ = q + 1 = 2√q cosh(½ log q); matter is the same formula at imaginary rapidity.","L":[{"n":"RH.BoostRotation.vacuum_eq","m":"Vendor.Whole.Dec13.BoostRotation.BoostRotation","open":false},{"n":"RH.HoleRotation.photon_root","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","open":false}],"t":0.5},{"a":"gauge","b":"rapidity","l":"W₁ = sech η","s":"The gauge coupling matched to degree q has Wilson weight 2√q/(q + 1) = sech(½ log q); as q → 1 it is the continuum.","L":[{"n":"RH.ClassGaugeBridge.couplingStar_spec","m":"Vendor.Whole.Dec13.ClassGaugeBridge.ClassGaugeBridge","open":false},{"n":"RH.YangMillsTheta.tendsto_matchedCoupling_mul_sq","m":"Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit","open":false}],"t":0.5},{"a":"holes","b":"rapidity","l":"temperatures, horizon ratio","s":"The Kerr/CFT temperatures of a prime's hole are cosh and sinh of the rapidity; its horizon ratio is q = e^{2η}.","L":[{"n":"RH.KerrCFT.photon_temps","m":"Vendor.Whole.Dec14.KerrCFT.KerrCFT","open":false},{"n":"RH.TensorPhysics.band_eq_horizon_ratio","m":"Vendor.Whole.Dec14.TensorPhysics.TensorPhysics","open":false}],"t":0.5},{"a":"zeta","b":"rapidity","l":"touch ½ log p","s":"A prime's touch is ½ log p; its periodic orbit has length log p.","L":[{"n":"RH.TouchStep.touch_eq","m":"Vendor.Whole.Nov16.TouchStep","open":false},{"n":"RH.KnotsPrimes.orbit_weight","m":"Vendor.Whole.Nov08.KnotsPrimes","open":false}],"t":0.5},{"a":"gauge","b":"shtuka","l":"Hecke = Wilson loops","s":"The Brandt graph's Hecke operators act as Wilson-loop characters; every cusp mode lies below the Wilson area law.","L":[{"n":"RH.BrandtLoops.cusp_below_wilson","m":"Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops","open":false},{"n":"RH.WilsonEdgeODE.wilson_sandwich","m":"Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE","open":false}],"t":0.5},{"a":"gauge","b":"zeta","l":"torus → ζ","s":"The SU(2) lattice torus has a continuum limit whose area transform is Γ(s) ζ(2s); SU(3) gives ζ L(χ₋₃) given the Eisenstein count.","L":[{"n":"RH.YangMillsTheta.lattice_yangMills_zeta","m":"Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta","open":false},{"n":"RH.SU3Torus.mellin_su3Torus_of_count","m":"Vendor.Whole.Dec22.YangMillsTheta.SU3Torus","open":false}],"t":0.5},{"a":"shtuka","b":"zeta","l":"shtuka → L","s":"The shtuka's Frobenius determinants are Euler factors; the two outside proofs meet on one shtuka.","L":[{"n":"RH.ShtukaRH.shtuka_rh","m":"Vendor.Whole.Dec16.ShtukaRH.ShtukaRH","open":false},{"n":"RH.ProofStitch.shtuka_picture_proved","m":"Vendor.Whole.Dec14.ProofStitch.ProofStitch","open":false}],"t":0.5},{"a":"codes","b":"shtuka","l":"codes build rungs","s":"Doubly-even self-dual codes give the even unimodular lattices of the shtuka's rungs; Leech counts the rank-16 gap with 691.","L":[{"n":"RH.CodeLadder.even_unimodular_of_code","m":"Vendor.Whole.Dec14.CodeLadder.CodeLadder","open":false},{"n":"RH.PrimeLadder.three_ladders","m":"Vendor.Whole.Dec14.PrimeLadder.PrimeLadder","open":false},{"n":"RH.Rank24Ladder.gap16_leech","m":"Vendor.Whole.Dec14.Rank24Ladder.Rank24Ladder","open":false}],"t":0.5},{"a":"cosmos","b":"codes","l":"fluxes are E₈ roots","s":"The vacuum's fluxes are roots of E₈, and E₈'s first departure from roundness is Ramanujan's τ.","L":[{"n":"RH.WallLattice.fluxes_in_E8","m":"Vendor.Whole.Dec21.FrontierDeSitter.WallLattice","open":false},{"n":"RH.LisiTriality.e8_defect_eq_tau_all","m":"Vendor.Whole.Dec20.LisiTriality.DefectAll","open":false}],"t":0.5},{"a":"cosmos","b":"table","l":"Hecke wave","s":"On Hartnoll–Yang's table a wave exists that is a Hecke eigenfunction at every prime, on Re s = ½; de Sitter is the critical line.","L":[{"n":"RH.BilliardBound.exists_hecke_wave","m":"Vendor.Whole.Dec21.BilliardBound.HeckeWave","open":false},{"n":"RH.HartnollTurokVacuum.vacuum_selberg","m":"Vendor.Whole.Dec21.FrontierDeSitter.HartnollTurokVacuum","open":false},{"n":"RH.QuaternionRung.hurwitz_hecke","m":"Vendor.Whole.Dec22.QuaternionRung.Hurwitz","open":false}],"t":0.5},{"a":"placed","b":"table","l":"hole = point of the table","s":"A hole glued with rotation is a torus whose shape is a point of the table; distance between holes is hyperbolic.","L":[{"n":"RH.HoleRotation.shape_turn","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","open":false},{"n":"RH.HoleRotation.cosh_dist_holes","m":"Vendor.Whole.Dec22.HolePlacement.HoleRotation","open":false}],"t":0.5},{"a":"zeta","b":"table","l":"Re s = ½","s":"An eigenvalue above ¼ on the table is exactly Re s = ½.","L":[{"n":"RH.SelbergHalf.selberg_iff","m":"Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf","open":false}],"t":0.5},{"a":"placed","b":"zeta","l":"one dimension per prime","s":"A prime's hole is a loop of length log p; two primes never share one line.","L":[{"n":"RH.HolePlacement.holeBand_fundamental","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","open":false},{"n":"RH.HolePlacement.short_band_two_primes","m":"Vendor.Whole.Dec22.HolePlacement.HolePlacement","open":false}],"t":0.5},{"a":"arith","b":"zeta","l":"abc, Frey, Beal","s":"OpenAI's abc is Alpöge's height form at ℚ and Szpiro for Frey curves; Beal lands on the shtuka's Szpiro line; Mordell–Weil on the tree's curves.","L":[{"n":"RH.AbcRow.abc_iff_height_rat","m":"Vendor.Whole.Dec14.AbcRow.AbcHeight","open":false},{"n":"RH.FreyStitch.abc_iff_freySzpiro","m":"Vendor.Whole.Dec14.FreyStitch.FreyStitch","open":false},{"n":"RH.BealBridge.beal_on_shtuka","m":"Vendor.Whole.Dec14.BealBridge.BealBridge","open":false},{"n":"RH.MordellWeil.fg_and_canon_pos","m":"Vendor.Whole.Dec19.MordellWeil.HeightDoor","open":false}],"t":0.5},{"a":"shtuka","b":"quad","l":"Lee–Yang circle","s":"Every Hecke gluing with reciprocity is a Lee–Yang Ising model: its zeros lie on the unit circle.","L":[{"n":"RH.HeckeLeeYang.leeYang_circle","m":"Vendor.Whole.Dec14.HeckeLeeYang.HeckeLeeYang","open":false}],"t":0.5}],"edges":[{"a":"arith","b":"shtuka","c":106},{"a":"gauge","b":"rapidity","c":65},{"a":"cosmos","b":"shtuka","c":65},{"a":"rapidity","b":"shtuka","c":39},{"a":"codes","b":"shtuka","c":35},{"a":"holes","b":"rapidity","c":21},{"a":"gauge","b":"shtuka","c":21},{"a":"gauge","b":"holes","c":16},{"a":"arith","b":"rapidity","c":15},{"a":"cosmos","b":"holes","c":15},{"a":"codes","b":"holes","c":11},{"a":"cosmos","b":"zeta","c":8},{"a":"shtuka","b":"zeta","c":8},{"a":"holes","b":"shtuka","c":8},{"a":"holes","b":"zeta","c":7},{"a":"codes","b":"rapidity","c":6},{"a":"rapidity","b":"zeta","c":5},{"a":"arith","b":"zeta","c":3},{"a":"arith","b":"holes","c":3},{"a":"placed","b":"rapidity","c":3},{"a":"gauge","b":"zeta","c":2},{"a":"codes","b":"gauge","c":1},{"a":"codes","b":"zeta","c":1},{"a":"cosmos","b":"gauge","c":1},{"a":"arith","b":"cosmos","c":1},{"a":"codes","b":"placed","c":1}],"total":22983};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const A = {}; D.areas.forEach(a => A[a.k] = a);
+const title = k => A[k] ? A[k].t : D.hubs[k].t;
+const st = x => x.open ? '<span class="bad">open</span>' : '<span class="ok">closed in Lean</span>';
+function box(k) { const [x, y] = D.pos[k]; return {x, y, w: Math.max(k === 'zeta' ? 230 : 180, A[k].t.length * 7.6 + 24), h: k === 'zeta' ? 56 : 52}; }
+function draw() {
+  let s = '';
+  D.links.forEach((l, i) => {
+    const [x1, y1] = D.pos[l.a], [x2, y2] = D.pos[l.b], mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    s += `<path class="ln" data-i="${i}" d="M${x1} ${y1} Q ${mx + (y2 - y1) * 0.08} ${my - (x2 - x1) * 0.08} ${x2} ${y2}"/>`;
+  });
+  Object.entries(D.hubs).forEach(([k, h]) => { const [x, y] = D.pos[k];
+    const c = A[k] ? `<text class="s" text-anchor="middle" x="${x}" y="${y + 30}" style="font:11px var(--sans);fill:var(--muted)">${A[k].c} statements</text>` : '';
+    s += `<g class="hb"><ellipse cx="${x}" cy="${y + (A[k] ? 6 : 0)}" rx="100" ry="${A[k] ? 42 : 36}"/><text text-anchor="middle" x="${x}" y="${y - 3}">${esc(h.t)}</text><text class="s" text-anchor="middle" x="${x}" y="${y + 15}">${esc(h.s)}</text>${c}</g>`; });
+  D.areas.forEach(a => { if (D.hubs[a.k]) return; const b = box(a.k);
+    s += `<g class="nd ${a.k === 'zeta' ? 'zt' : ''}" data-k="${a.k}"><rect x="${b.x - b.w / 2}" y="${b.y - b.h / 2}" width="${b.w}" height="${b.h}" rx="10"/>` +
+      `<text text-anchor="middle" x="${b.x}" y="${b.y - 3}">${esc(a.t)}</text><text class="s" text-anchor="middle" x="${b.x}" y="${b.y + 15}">${a.c} statements</text></g>`; });
+  D.links.forEach((l, i) => {
+    const [x1, y1] = D.pos[l.a], [x2, y2] = D.pos[l.b], mx = x1 + (x2 - x1) * l.t + (y2 - y1) * 0.04, my = y1 + (y2 - y1) * l.t - (x2 - x1) * 0.04;
+    const w = l.l.length * 5.6 + 8;
+    s += `<rect class="lbg" x="${mx - w / 2}" y="${my - 9}" width="${w}" height="15" rx="4"/><text class="lt" text-anchor="middle" x="${mx}" y="${my + 2}">${esc(l.l)}</text>`;
+  });
+  $('map-svg').innerHTML = s;
+  const tip = $('tip'), show = (e, h) => { tip.innerHTML = h; tip.style.display = 'block'; tip.style.left = Math.min(e.clientX + 14, innerWidth - 460) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+  $('map-svg').querySelectorAll('.ln').forEach(p => { const l = D.links[+p.dataset.i];
+    p.addEventListener('mousemove', e => show(e, `<b>${esc(title(l.a))} — ${esc(title(l.b))}</b><br>${esc(l.s)}<br>` + l.L.map(x => `<code>${esc(x.n)}</code> ${st(x)}`).join('<br>')));
+    p.addEventListener('mouseleave', () => tip.style.display = 'none'); });
+  $('map-svg').querySelectorAll('.nd').forEach(g => { const a = A[g.dataset.k];
+    g.addEventListener('mousemove', e => show(e, `<b>${esc(a.t)}</b>: ${a.c} statements<br><span class="muted">${esc(a.ns.join(', '))}</span><br>click to open <code>${esc(a.page)}</code>`));
+    g.addEventListener('mouseleave', () => tip.style.display = 'none');
+    g.addEventListener('click', () => location.href = a.page); });
+  const n = D.links.reduce((t, l) => t + l.L.length, 0), o = D.links.reduce((t, l) => t + l.L.filter(x => x.open).length, 0);
+  $('mapnote').textContent = `${D.links.length} links resting on ${n} statements, ${n - o} closed in Lean and ${o} open; ` +
+    `${D.areas.reduce((t, a) => t + a.c, 0)} of the map's ${D.total} statements fall in these areas.`;
+}
+function tables() {
+  $('links').innerHTML = '<tr><th>between</th><th>what it says</th><th>Lean</th></tr>' + D.links.map(l =>
+    `<tr><td>${esc(title(l.a))} — ${esc(title(l.b))}</td><td>${esc(l.s)}</td><td>${l.L.map(x => `<code>${esc(x.n)}</code> ${st(x)}`).join('<br>')}</td></tr>`).join('');
+  $('mx').innerHTML = '<tr><th>areas</th><th>edges</th></tr>' + D.edges.map(e => `<tr><td>${esc(title(e.a))} — ${esc(title(e.b))}</td><td class="mono">${e.c}</td></tr>`).join('');
+}
+draw(); tables();
+</script>
+</body>
+</html>

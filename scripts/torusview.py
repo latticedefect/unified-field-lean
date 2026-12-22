@@ -27,7 +27,7 @@ AXIOMS = [
     'intake/raw/plans_2026-12-22/hole_placement/axioms_rotation.out',
 ]
 
-PAGES_NAV = ('<a href="index.html#/live">Statement graph</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a>'
+PAGES_NAV = ('<a href="overview.html">Overview</a><a href="index.html#/live">Statement graph</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a>'
              '<a href="kerr.html">Kerr</a><a href="holes.html">Holes</a><a href="loops.html">Loops</a><a href="tower.html">Tower</a>'
              '<a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="math.html">RH as mathematics</a>'
              '<a href="routes.html">Routes</a><a href="zeros.html">Zeros</a>')
