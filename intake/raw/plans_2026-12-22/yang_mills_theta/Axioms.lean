@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta
+import Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit
 
 #print axioms RH.YangMillsTheta.summable_casimir
 #print axioms RH.YangMillsTheta.shift
@@ -33,6 +33,20 @@ import Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta
 #print axioms RH.YangMillsTheta.tendsto_tsum_weight
 #print axioms RH.YangMillsTheta.tendsto_torus
 #print axioms RH.YangMillsTheta.tendsto_torus_twisted
+#print axioms RH.YangMillsTheta.matchedCoupling_pos
+#print axioms RH.YangMillsTheta.matched_weight
+#print axioms RH.YangMillsTheta.hecke_ratio_le_weight
+#print axioms RH.YangMillsTheta.mR_matched
+#print axioms RH.YangMillsTheta.tendsto_sinh_div
+#print axioms RH.YangMillsTheta.tendsto_one_sub_sech
+#print axioms RH.YangMillsTheta.rapidity_pos'
+#print axioms RH.YangMillsTheta.tendsto_rapidity
+#print axioms RH.YangMillsTheta.tendsto_matchedCoupling
+#print axioms RH.YangMillsTheta.tendsto_matchedCoupling_mul_sq
+#print axioms RH.YangMillsTheta.tendsto_hecke_torus
+#print axioms RH.YangMillsTheta.tendsto_prime_torus
+#print axioms RH.YangMillsTheta.tendsto_heckeSquare
+#print axioms RH.YangMillsTheta.hecke_gauge_zeta
 #print axioms RH.YangMillsTheta.tendsto_square
 #print axioms RH.YangMillsTheta.ymTorus_zeros_on_line
 #print axioms RH.YangMillsTheta.lattice_yangMills_zeta

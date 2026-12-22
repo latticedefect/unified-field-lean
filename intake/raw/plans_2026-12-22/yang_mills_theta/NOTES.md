@@ -2,8 +2,8 @@
 
 Tom, 2026-12-22: "we're not really doing RH lean now we're now trying to prove the phsyics and number theory".
 
-The Lean is in the tree: `Vendor/Whole/Dec22/YangMillsTheta/{ContinuumLimit, AreaTransform, LatticeZeta}.lean`, namespace
-`RH.YangMillsTheta`, 36 theorems. `Axioms.lean` prints the axioms of each into `axioms.out`: all
+The Lean is in the tree: `Vendor/Whole/Dec22/YangMillsTheta/{ContinuumLimit, AreaTransform, LatticeZeta, HeckeLimit}.lean`,
+namespace `RH.YangMillsTheta`, 50 theorems. `Axioms.lean` prints the axioms of each into `axioms.out`: all
 `[propext, Classical.choice, Quot.sound]`. No theorem has an open input.
 
 ## What it joins
@@ -28,6 +28,26 @@ measure on the links of an `(m + 1) × (n + 1)` torus, SU(2) on each link (Seth 
 7. **RH on the gauge theory** (`riemannHypothesis_iff_ymTorus`): `RiemannHypothesis` ⇔ that transform vanishes in the strip only
    on `Re s = 1/4`. With `RH.riemann_hypothesis`, it does (`ymTorus_zeros_on_line`). `lattice_yangMills_zeta` is the whole
    chain in one statement.
+
+## The Hecke side (`HeckeLimit.lean`; Tom, 2026-12-22: "Prove the link")
+
+8. **The matched coupling** (`matched_weight`, `hecke_ratio_le_weight`). `matchedCoupling q = 2β*(q)` (`RH.ClassGaugeBridge`) is the
+   coupling with `W_1 = 2√q/(q + 1)`, Ramanujan's bound over the trivial eigenvalue of a Hecke operator of degree `q + 1`.
+9. **Its rate** (`tendsto_matchedCoupling_mul_sq`). `matchedCoupling q · (½ log q)² → 3` as `q → 1⁺`: `β(1 − W_1) → 3/2` against
+   `(1 − sech η)/η² → 1/2`.
+10. **`q → 1` is the continuum limit** (`tendsto_hecke_torus`, `tendsto_heckeSquare`). With `A (½ log q)²/6 → t` plaquettes the
+    matched lattice torus converges to `ymTorus t`.
+11. **Every prime** (`tendsto_prime_torus`). For real `p > 1`, the `(N + 1) × (N + 1)` torus matched to the degree `p^{1/(N + 1)}`
+    converges to `ymTorus ((log p)²/24)`: the prime sets the area.
+12. **The chain** (`hecke_gauge_zeta`): matched coupling, limit at every area, limit at every `p`, transform `Γ(s) ζ(2s)`, zeros on
+    `Re s = 1/4`, in one statement.
+
+What it does not say: `q` is a real parameter of the coupling. No Hecke operator of degree `q + 1` is in play for
+non-integral `q`, and at an integral `q > 1` the lattice stays at a finite coupling. The area transform integrates over all areas,
+not over the areas `(log p)²/24` of the primes.
+
+`scratch/hecke_limit_check.py`, `.out`: quick test, not a receipt. At `p = 167` the square tori of side 4, 16, 64 give 1.046597,
+1.038542, 1.038041 against 1.038007.
 
 ## Read with
 
