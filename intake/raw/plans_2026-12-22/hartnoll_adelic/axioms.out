@@ -1,0 +1,2 @@
+'RH.YangMillsTheta.gamma_zeta_eq_pi_completed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.YangMillsTheta.ymRenorm_zero_iff_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]

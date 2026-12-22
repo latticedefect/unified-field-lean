@@ -1000,6 +1000,9 @@ The strands sample this at different places:
 
 ## Not read here (resume points)
 
+- Hartnoll's two papers after 2502.02661 and 2507.08788 (Hartnoll–Yang arXiv:2612.30019, Hartnoll–Zhiboedov
+  arXiv:2611.41791) are read in `plans_2026-12-22/hartnoll_adelic/`, with this folder's stitches to the Dec 19–22 work.
+
 - Thesis Ch 4 l.1311–1320 (Turok ↔ Hartnoll–Yang moduli); the thesis is outside this repository.
 - The Turok correspondence itself (`notes/Turok Correspondance/8_letter_to_send.md`); its claims ledger is
   `plans_2026-11-16/turok_letter/`. `ghost_parity` (Bateman–Turok) was not reread.

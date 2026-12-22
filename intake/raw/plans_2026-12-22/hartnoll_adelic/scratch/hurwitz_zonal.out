@@ -1,0 +1,9 @@
+l=2 (weight 4): zero for every n <= 30
+l=4 (weight 6): zero for every n <= 30
+l=6 (weight 8): first nonzero n=1; normalised a(1..10) = ['1', '-8', '12', '64', '-210', '-96', '1016', '-512', '-2043', '1680']
+   equals eta^8(z)eta^8(2z) through n=30: True
+l=8 (weight 10): first nonzero n=1; normalised a(1..10) = ['1', '16', '-156', '256', '870', '-2496', '-952', '4096', '4653', '13920']
+   equals the l=8 series of hurwitz_harmonic.py through n=10: True
+l=10 (weight 12): zero for every n <= 30
+l=12 (weight 14): first nonzero n=1; normalised a(1..10) = ['1', '121263890432/1264124975', '2531095877868/1264124975', '4096', '-18399345597822/252824995', '3515574976512/50564999', '238116535614616/1264124975', '496696895209472/1264124975', '-26616291998805/50564999', '-1145350924419072/252824995']
+   weight 14 has a 2-dim new space; multiplicative at (2,3),(3,5),(2,5),(3,7): False (False expected for a mixture)

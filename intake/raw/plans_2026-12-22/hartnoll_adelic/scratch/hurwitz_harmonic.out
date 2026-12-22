@@ -1,0 +1,10 @@
+r_Hurwitz(n)/24 for n=1..12: [1, 1, 4, 1, 6, 4, 8, 1, 13, 6, 12, 4] (paper eq. 26: 1, 1, 4, 1, 6, 4, 8, 1, 13, 6, 12, 4 = odd-divisor sums)
+l=2: c_l(n) = 0 for every n <= 30
+l=4: c_l(n) = 0 for every n <= 30
+l=6: c_l(n) = 0 for every n <= 30
+l=8: first nonzero at n=1, c_l(1) = (5+0j); normalised real=True integral=True
+   a(1..12) = [1, 16, -156, 256, 870, -2496, -952, 4096, 4653, 13920, -56148, -39936]
+   multiplicative=True, a(p^2)=a(p)^2-p^9 at 3,5: True, a(2^j)=a(2)^j: True, a(2)=16
+   Ramanujan |a_p| <= 2 p^((k-1)/2): {3: (-156, True), 5: (870, True), 7: (-952, True), 11: (-56148, True), 13: (178094, True)}
+   lambda_p = a_p/p^(l/2): 3: -52/27, 5: 174/125, 7: -136/343, 11: -56148/14641
+l=10: c_l(n) = 0 for every n <= 30

@@ -1,0 +1,79 @@
+# hartnoll_adelic: the Turok and Hartnoll work against the Dec 19–22 work, and Hartnoll's two new papers (2026-12-22)
+
+Tom, 2026-12-22: "can we look at the turok work and the newer work in the dag and see if there are more stiches or
+hartnolds work".
+
+## What was read
+
+- The Turok–Hartnoll folder: `plans_2026-12-18/turok_cm_hartnoll_mp/`. That is `NOTES.md` in full, `OVERLAP.md`,
+  `TUROK_RECENT_READING.md` and `HARTNOLL_READING.md`, and the declarations of `RH.HartnollTurok`, `RH.FriedmannBilliard`,
+  `RH.Vesica`, `RH.SelbergHalf`, `RH.Glue` and `RH.BerryPhase`.
+- The newer work:
+  - `plans_2026-12-19/selberg_counterexample`, `hecke_dimension` (first 9 kB);
+  - `plans_2026-12-21/billiard_bound`, `frontier_de_sitter` (`NOTES.md`, `DICTIONARY.md`), `eichler_relation`;
+  - `plans_2026-12-22/quaternion_rung`, `yang_mills_theta`, `hole_placement`, and the other session's `HoleRotation`
+    commit `228f86a5a`;
+  - the Lean of `HartnollTurokVacuum`, `VacuumUniverse`, `WallLattice`, `QuaternionRung`, `YangMillsTheta`,
+    `RH.ClassGaugeBridge` and `RH.DLadder.Four`.
+- Hartnoll's and Turok's arXiv listings, by author search, from 2024 on.
+  - Turok: nothing after the six papers already read (`TUROK_RECENT_READING.md`).
+  - Hartnoll: two new papers, read here: `READING_ADELIC.md` (Hartnoll–Yang, arXiv:2612.30019, 18 Dec) and
+    `READING_VEILED.md` (Hartnoll–Zhiboedov, arXiv:2611.41791, 30 Nov).
+  - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
+    2509.18255, 2510.18950); their titles were read, nothing else.
+
+## The finding in one paragraph
+
+Hartnoll–Yang's new paper builds, on the Hurwitz rung, what the record built on the octavian rung:
+- harmonic theta series of a one-class order give the cusp forms (`RH.E8Harmonic`);
+- the `p + 1` (or Kneser) neighbours carry the Hecke operator with a spin attached (`RH.E8Jitterbug`, `RH.HeckeTau`);
+- the places are glued by one common eigenvector (`RH.Glue`).
+
+Their §2 and App. A–B are already in the tree since 2026-11-02 as `RH.DLadder.Four`, including the `p + 1` count, the
+splitting mod `p` and `T_pΘ = (p + 1)Θ`. Their stated next step, the octavian version (§7, "Octonionic modularity?"), is
+the rung the record is on (`E8Harmonic`, `E8Jitterbug`, `WallLattice`, `FluxQuaternion`, `QuaternionRung`). And their
+Archimedean rotor has the weights of the record's Yang–Mills torus.
+
+## The stitches
+
+Each row names the Lean on both sides. **In Lean** means compiled here. **Quick test** means a scratch run, numbers as
+measured. **Reading** means an identification, not proved.
+
+| # | Joins | Status | What it says |
+|---|---|---|---|
+| 1 | `RH.YangMillsTheta` ↔ `RH.Paths.Scattering` (Hartnoll–Yang's table, its continuous spectrum) | **In Lean, in the tree**: `Vendor/Whole/Dec22/HartnollAdelic/ScatteringJoin.lean`, 2 theorems, standard axioms (`axioms.out`) | in `0 < Re s < ½`: `mellin ymRenorm s = 0 ↔ IsPole phi s` (`RH.YangMillsTheta.ymRenorm_zero_iff_resonance`, from `mellin_ymRenorm` and `isPole_phi_iff_vendored`); and `Γ(s)ζ(2s) = π^s Λ(2s)` (`gamma_zeta_eq_pi_completed`), the denominator of `φ(s) = Λ(2s − 1)/Λ(2s)`. So the zeros of the Yang–Mills torus's area transform are the resonances of the modular surface, and `riemannHypothesis_iff_ymTorus` is `rh_iff_resonances_quarter_vendored`. `area_duality` is θ's `S`-law at `τ = it/π`, on the wall `x = 0` of the table. |
+| 2 | `RH.Vesica`, `RH.FriedmannBilliard`, `RH.BilliardBound` ↔ `RH.WallLattice` | **Quick test** (`scratch/ae3_walls.out`) | Hartnoll–Yang's walls `2β₁`, `β₂ − β₁`, `β₃ − β₂` are the simple roots of **AE₃ = A₁⁺⁺**: Cartan matrix `[[2,−2,0],[−2,2,−1],[0,−1,2]]` in the dual DeWitt pairing `∑ww′ − (∑w)(∑w′)/(d − 1)` at `d = 3`. That is `WallLattice.pair` at `d = 10`. Their reflections are `x ↦ −x`, `Vesica.reflect_half`, `Vesica.reflect_unit` (200 random rational points). `TurokRecent.beta_dewitt` is the invariant hyperboloid. On Turok's parameters the walls are `6κ`, `2λ − 6κ`, `2r − 2λ`, so the Weyl chamber is `FriedmannBilliard`'s table `0 ≤ 3κ ≤ λ ≤ r`. Bottom rung (`ℝ`, AE₃, `PGL₂(ℤ)`) and top rung (`𝕆`, E₁₀) are one pairing. Not in Lean: the curvature-wall reflection `(β₁, β₂, β₃) ↦ (−β₁, β₂ + 2β₁, β₃ + 2β₁)`, one `ring`. |
+| 3 | `RH.QuaternionRung` ↔ `RH.DLadder.Four` | Reading (names checked) | `quaternion_rung/NOTES.md` lists as missing "the number of Hurwitz quaternions of norm `p` up to units, `p + 1`". It is `RH.DLadder.Four.card_S_prime'` (`#S(p) = 24(p + 1)`, odd `p`, no hypothesis), by `Phi : ℌ →+* M₂(ℤ/p)`. Two Hurwitz orders are in the tree: `RH.DLadder.Four.Hur ⊆ ℍ[ℚ]`, and `RH.QuaternionRung.hurwitz ⊆ ℍ[ℝ]` from `DesertOctavian.V172.IsHurwitz`. They are not identified in Lean. |
+| 4 | `RH.QuaternionRung` at `O = ℤ[i]`, `ℤ[ω]`, `ℤ` ↔ De Clerck–Hartnoll–Yang's Bianchi groups, `RH.BilliardBound` | Reading | `Cosets` and `heckeOp` take any subring with `LeftEuclid`, `IntNorm`, `FiniteBalls`. For a subring of `hurwitz` the last two hold by inclusion, and `LeftEuclid` is rounding for `ℤ[i]` and `ℤ[ω]`. So `T_n` for De Clerck–Hartnoll–Yang's 5d billiard is one instantiation away; `Gam O` there is the matrices of determinant a unit, a finite extension of `SL₂(ℤ[i])`. That is the `ℍ³` rung they studied, which has no Lean. At `O = ℤ` the operator should restrict on `ℍ² ⊂ ℍ⁵` to `RH.BilliardBound`'s `T_p`; not checked. |
+| 5 | `RH.Glue` ↔ `RH.BilliardBound.exists_hecke_wave` | Reading | `Glue.selberg_infinity` and `hy_infinity` need `lap 2 s` real. The wave's `s` has `Re s = ½`, `Im s ≠ 0`, proved. So the Archimedean factor of Hartnoll–Yang's own wave is a pure phase with no hypothesis. The finite places need `|λ_p| ≤ 2√p` (Ramanujan–Petersson, open for Maaß forms). `HARTNOLL_READING.md`'s "GL₂ reading … cited" now has a Lean object on its `ℍ²` side. |
+| 6 | `RH.BerryPhase.heckeTower` ↔ `RH.BoostRotation.su2Char` ↔ `RH.YangMillsTheta.weight` | Reading (statements read) | `heckeTower θ n` and `su2Char n θ` have the same values at 0, 1 and the same recursion (`su2Char_zero`, `su2Char_one`, `su2Char_succ_succ`), so they are equal. `OVERLAP.md` did not list it. `RH.WilsonBessel.decayRatio_eq` (`= bJ(k + 1)(2β)/bJ 1(2β)`) and `RH.YangMillsTheta.weight_eq` (`= bJ(k + 1)x/bJ 1 x`) make the gauge theory's spin weights the class-law moments of the same character. So Hartnoll–Yang's Hecke tower (their 2502 eqs. 11–13), the Berry holonomy, `ClassGaugeBridge` and the Yang–Mills weights are one object under two names. |
+| 7 | Hartnoll–Yang 2612 eq. 128 ↔ `RH.YangMillsTheta` | Reading | Their partition function is `∑_ℓ e^{−Mτℓ(ℓ+2)/4} ∑_i L_{ℓi}(s + ℓ/2)^M`, the Casimir weights of `ymTorus` at `t = Mτ/4` with spin `ℓ/2`. Only even `ℓ` occur, because `G(ℝ) = PGL(1, ℍ_ℝ) = SO(3)`. The even part of the torus is `(ymTorus + ymTorusTwisted)/2` (the `ℤ/2` flux average). By `mellin_ymTorus` and `mellin_ymTorusTwisted` its area transform is `(1 − 4^{−s})Γ(s)ζ(2s)`; that equation is not stated in Lean. So their model is the `SO(3)` lattice torus with each spin weighted by its `L`-values; the record has the `L ≡ 1` case. |
+| 8 | Hartnoll–Yang 2612 eqs. 5, 58, 75–79, 116–117, 198 ↔ the record's hole | Reading | `E(s) = p^s + p^{1−s}` is the Hecke pair of `GeneralSeat.seat_iff` and `LightCone.re_half_iff_confined`; principal series ⇔ `|λ_p| ≤ 2√p` is `seat_iff` at one base. `G^Ω = 1/((1 − p^{−s})(1 − p^{1−s}))` is `FabricEntropy.gas_photon`. Their poles `p^{−s} = 1/p, 1` are `HorizonFreeEnergy.large_small_holes` at `λ = q + 1`, which is `HolePlacement.holeBand_fundamental`'s band `[½, q/2]` in `r = 1/(2ρ)`. `t_p = θ_p/log p` is `Re τ/(2 Im τ)` for `HoleRotation.matter_shape`. `d = ∑ log p·d_p`, `d(o, ι(q)o) = log N(q)` is `HolePlacement.width_product_holes`. Kesten–McKay is `HeckeAngleLaw.plancherel_two_eq_hartnollYang`. |
+| 9 | Hartnoll–Zhiboedov's M-theory billiard ↔ `RH.BilliardBound` | Reading (argument checked by hand) | Their walls `u = ±1`, `u² + v² = 1` (2611 eqs. 2.15–2.17) have reflections `z ↦ ±2 − z̄ = T^{±2}(−z̄)` and `z ↦ 1/z̄ = S(−z̄)`. A `T`- and `S`-invariant wave that is odd under `z ↦ −z̄` is odd under all three, so it vanishes on their walls. Then `exists_hecke_wave` is a Hecke wave on the ABJM black-hole interior's billiard; the Lean is `HartnollTurok.odd_automorphic_walls` and the wave's invariances. |
+| 10 | Hartnoll–Yang 2612's harmonic theta series ↔ `RH.E8Harmonic`, `RH.E8Jitterbug` | **Quick test** (`scratch/hurwitz_harmonic.out`, `hurwitz_zonal.out`) | on the Hurwitz order, `∑_{N(q)=n} Z_ℓ(q)` with the zonal harmonic of degree `ℓ`, through `n = 30`, gives the following. `ℓ = 6`: exactly `η(z)⁸η(2z)⁸` (their eq. 35). `ℓ = 8`: the weight-10 newform, multiplicative, `a(p²) = a(p)² − p⁹`, `a(2) = 16`, `λ_3, λ_5, λ_7, λ_11 = −52/27, 174/125, −136/343, −56148/14641`, their Table 1 row. `ℓ = 2, 4, 10`: zero. At weight 12 the space is spanned by the old forms `Δ(z)`, `Δ(2z)`, so the series sees no old forms (Jacquet–Langlands at level 2). This is `RH.E8Harmonic`'s computation (`∑_{E8}(v₀ + iv₁)⁸ = 120τ(n)`) one rung down. Their Hecke matrix `B^ℓ_p = (1/24)∑_{N(q)=p} D^{ℓ/2}(q̂)` (eq. 174) and equidistribution on `S³` (eq. 178) are the Hurwitz-rung form of `E8Jitterbug.jitter_eq` and the record's reading of Ramanujan as cancellation on `S⁷`. |
+
+## Not stitched, and why
+
+- `RH.SelbergCounterexample`, `RH.HeckeDimension`, `RH.EichlerRelation`, `RH.LisiTriality`, `RH.BsdRank`: no Turok or
+  Hartnoll object in their statements, searched by name. Hecke's widths `2cos(π/q)` are the triangle groups whose `q = 3`
+  case is Hartnoll–Yang's table. Whether other `q` are BKL billiards was not looked up.
+- Hartnoll–Yang 2612's §6 moments of `ζ` and their random-matrix §5.5: nothing in the record was found by these names
+  (searched: sigma model, rotor; moments not searched).
+
+## Quick tests (`scratch/`; numbers as measured; not receipts)
+
+- `hurwitz_harmonic.py` / `.out`: `(a + ib)^ℓ`. Zero for `ℓ = 2, 4, 6, 10`, because `D^{ℓ/2}_{ℓ/2, ℓ/2}` with odd `ℓ/2` is
+  killed by the unit average (their eq. 34; so that zero at 6 and 10 tests nothing). `ℓ = 8` as in stitch 10.
+- `hurwitz_zonal.py` / `.out`: zonal harmonics, `y = (7, 3, 2, 1)`; stitch 10.
+- `ae3_walls.py` / `.out`: stitch 2.
+
+Stitch 1 was first compiled as a test, then moved into the tree as `RH.YangMillsTheta` in
+`Vendor/Whole/Dec22/HartnollAdelic/ScatteringJoin.lean` (`lake build Vendor.Whole.Dec22.HartnollAdelic.ScatteringJoin`,
+19 s, peak 6.8 GB). Its door: it joins the two existing doors `riemannHypothesis_iff_ymTorus` and
+`rh_iff_resonances_quarter_vendored`, and adds no hypothesis.
+
+## Resume here
+
+- Stitch 1 is in Lean. The others are not modules: 2 and 6 are short; 3, 4, 5, 9 need a few lemmas each; 7 needs the
+  even-part transform stated.
+- `READING_ADELIC.md` lists what of 2612.30019 I did not read myself.
