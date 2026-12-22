@@ -17,6 +17,7 @@ of names, and each hit that looked close was read in Lean.
 | `RH.Thesis.Reflection.reflect_fixed_iff`, `RH.GhostParity.rh_iff_ghost_free` | `Theorems/`, `Vendor/Whole/Nov17/GhostHost.lean` | the fixed set of the reflection is the critical line; RH iff every zero is fixed by it (Bateman–Turok's ghost-free condition) |
 | `RH.GhostParity.ZeroHost.weakGhost_nonneg` | the same | Bateman–Turok's eq. 7–8 on the zeros' Krein space |
 | `RH.JitterbugStates.beta1`, `beta2`, `beta3`, `hartnoll_wall`, `turokJ`, `turokJ_values` | `Vendor/Whole/Nov18/JitterbugStates.lean` | Hartnoll–Yang's three exponents and their wall `Re τ = 0`; Turok's `j` |
+| `RH.BoostRotation.su2Char`, `su2Char_succ_succ` (found 2026-12-22) | `Vendor/Whole/Dec13/BoostRotation/BoostRotation.lean` | the same function as `RH.BerryPhase.heckeTower`, defined twice; joined by `RH.BerryPhase.heckeTower_eq_su2Char` (`Vendor/Whole/Dec22/HartnollAdelic/OneCharacter.lean`) |
 | `RH.Plans.DedekindGaussian` (17 theorems) | `intake/raw/plans_2026-11-08/dedekind_gaussian/` | De Clerck–Hartnoll–Yang §5.3 eq. 105–111 read on 2026-11-08: the simplest complex primon gas is `ζ_{ℤ[i]} = ζ·L(χ₋₄)`, weights `1 + χ₄(n)` |
 | `RH.OggShtuka.exists_flipOdd_iff`, `Tp_invariant_flipOdd_iff`, `exists_invariant_odd_iff` | `Vendor/Whole/Dec14/OggShtuka/` | at any level, on the FLT tree's supersingular places: a flip-odd eigenvector of `T_p` exists iff the flip is not trivial |
 | `RH.MonsterFlip.golden_flipOdd167` | intake | a flip-odd vector at 167 satisfies `B²v + Bv − v = 0` |

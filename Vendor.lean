@@ -3668,6 +3668,9 @@ import Vendor.Whole.Dec21.FrontierDeSitter.VacuumUniverse
 import Vendor.Whole.Dec21.FrontierDeSitter.WallFlux
 import Vendor.Whole.Dec21.FrontierDeSitter.WallLattice
 import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
+import Vendor.Whole.Dec22.HartnollAdelic.AE3Walls
+import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
+import Vendor.Whole.Dec22.HartnollAdelic.OneCharacter
 import Vendor.Whole.Dec22.HartnollAdelic.ScatteringJoin
 import Vendor.Whole.Dec22.HolePlacement.HolePlacement
 import Vendor.Whole.Dec22.HolePlacement.HoleRotation

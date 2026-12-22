@@ -46,8 +46,10 @@ every odd prime up to 59, and 5 at the ramified prime 2.
 
 ## What is not proved
 
-- The count `1 + p + p² + p³` is not in Lean. It needs the number of Hurwitz quaternions of norm `p` up to units, `p + 1`
-  (the right ideals of norm `p`, a projective line over `𝔽_p`), and `[O : Od] = |d|⁴`.
+- The count `1 + p + p² + p³` is not in Lean. Its first input, the number of Hurwitz quaternions of norm `p`, is:
+  `RH.QuaternionRung.ncard_norm_prime` (`24(p + 1)` elements of `hurwitz` of odd prime norm `p`, `p + 1` per unit,
+  `ncard_norm_prime_units`), transported from `RH.DLadder.Four.card_S_prime'` through `hur_eq_hurwitzQ`
+  (`Vendor/Whole/Dec22/HartnollAdelic/HurwitzCount.lean`). Still missing: `[O : Od] = |d|⁴` and the cosets themselves.
 - Not built: `T_p T_q = T_q T_p`; the symmetry of `T_p` on `L²` of a fundamental domain (the pattern of
   `RH.BilliardBound.heckeOp_symm`); a fundamental domain of `PSL₂⁽⁰⁾(H)` or of the icosian group on `ℍ⁵`; the Laplacian on
   `ℍ⁵`; waves and their Hecke eigenvalues.
