@@ -7,6 +7,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.SO3Torus
 import Vendor.Whole.Dec22.HartnollAdelic.WaveGlue
 import Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke
 import Vendor.Whole.Dec22.HartnollAdelic.Slices
+import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -125,3 +126,34 @@ import Vendor.Whole.Dec22.HartnollAdelic.Slices
 #print axioms RH.QuaternionRung.rmat_injOn
 #print axioms RH.QuaternionRung.ints_hecke_eq_billiard
 #print axioms RH.QuaternionRung.ints_hecke_slice_billiard
+#print axioms RH.BilliardBound.nf_le
+#print axioms RH.BilliardBound.nf_balance
+#print axioms RH.BilliardBound.wordProd_nf
+#print axioms RH.BilliardBound.add_pow_words
+#print axioms RH.BilliardBound.bicyclic_pow
+#print axioms RH.BilliardBound.sp_ne_zero
+#print axioms RH.BilliardBound.sp_sq
+#print axioms RH.BilliardBound.boostOp_apply
+#print axioms RH.BilliardBound.lowerOp_apply
+#print axioms RH.BilliardBound.heckeOp_eq_boost_add_lower
+#print axioms RH.BilliardBound.lowerOp_boostOp
+#print axioms RH.BilliardBound.per_of_add_one
+#print axioms RH.BilliardBound.per_boostOp
+#print axioms RH.BilliardBound.per_lowerOp
+#print axioms RH.BilliardBound.mem_perSub
+#print axioms RH.BilliardBound.bU_mul_bR
+#print axioms RH.BilliardBound.coe_bR_pow_bU_pow
+#print axioms RH.BilliardBound.coe_bR_add_bU_pow
+#print axioms RH.BilliardBound.le_of_pow_mul_le
+#print axioms RH.BilliardBound.pow_apply_of_eigen
+#print axioms RH.BilliardBound.unterberger_door
+#print axioms RH.BilliardBound.towerC_zero
+#print axioms RH.BilliardBound.towerC_one
+#print axioms RH.BilliardBound.towerC_succ_succ
+#print axioms RH.BilliardBound.lowerOp_pow_tower
+#print axioms RH.BilliardBound.towerC_rotation
+#print axioms RH.BilliardBound.towerC_boost
+#print axioms RH.BilliardBound.boostDecay_of_bounded
+#print axioms RH.BilliardBound.nat_add_two_le_pow
+#print axioms RH.BilliardBound.unterberger84_iff
+#print axioms RH.BilliardBound.wave_unterberger

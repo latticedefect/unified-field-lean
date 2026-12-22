@@ -94,7 +94,10 @@ The joints that are open, each named in the Lean or the notes.
 
 1. **Ramanujan–Petersson for Hartnoll–Yang's wave**, `|λ_p| ≤ 2√p`. It is the hypothesis of `RH.Glue.wave_adelic`.
    Checked 2026-12-22: it is open for Maaß forms, and the best accepted bound is Kim–Sarnak's exponent `7/64`, not in Lean.
-   A. Unterberger's preprints claim it for `SL(2, ℤ)` (arXiv:2004.00284, arXiv:2001.10956); no independent check was found.
+   A. Unterberger's Maass-form paper (arXiv:2001.10956) is withdrawn by its author (v18, 26 Oct 2026: its Theorem 8.4 is
+   false); arXiv:2004.00284 is the holomorphic case. His scheme is in Lean on the wave, `RH.BilliardBound.unterberger_door`,
+   and its open input is Ramanujan at `p` (`unterberger84_iff`): the boost direction is the wave's decay toward the cusp, the
+   other direction the Hecke tower of `RH.BoostRotation` (`READING_UNTERBERGER.md`).
 2. **Waves on the higher rungs.** Hecke operators exist on `ℍ³` and `ℍ⁵`, but no Laplacian eigenfunction there.
    Hartnoll–Yang say a Maaß version of their sigma model is forthcoming (2612.30019 §7); that would be the `GL₂` glue on the
    `ℝ` rung.

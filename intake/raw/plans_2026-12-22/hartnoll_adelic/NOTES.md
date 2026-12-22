@@ -71,6 +71,18 @@ measured. **Reading** means an identification, not proved.
 - `hurwitz_zonal.py` / `.out`: zonal harmonics, `y = (7, 3, 2, 1)`; stitch 10.
 - `ae3_walls.py` / `.out`: stitch 2.
 
+Unterberger's Ramanujan scheme on the wave was built after that (Tom: "Build Unterberger's proof on our wave and update the
+viewr", "maybe we can fix it", "the bost decay"): `UnterbergerTower.lean`, `RH.BilliardBound`, 31 theorems, 15 s, peak 6.9 GB;
+the folder's 148 theorems standard axioms or fewer (`axioms.out`). Both papers read in full: `READING_UNTERBERGER.md`. The Maass
+paper (arXiv:2001.10956) is withdrawn by its author (v18, 26 Oct 2026: its 8.4 is false); its Prop. 6.3 and Theorems 9.2, 9.5
+are in Lean on `heckeOp` (`bicyclic_pow`, `unterberger_door`), with the weak Theorem 8.4 as the named hypothesis
+`Unterberger84`. On an eigenfunction, `U^{i+1}F = c_{i+1}F − c_iRF` with `c_k` the Hecke tower of `RH.BoostRotation`
+(`lowerOp_pow_tower`), so given decay along the boost the weak Theorem 8.4 is exactly `λ² ≤ 4p` (`unterberger84_iff`,
+`wave_unterberger`). Quick test on LMFDB `1.0.1.1.1` (`scratch/unterberger_boost.py`): the identity to `10⁻¹⁹`, decay toward
+the cusp, no decay of the horocycle mass toward the boundary. The folder's 153 statements are on the map (`dag/graph.jsonl`,
+`dag/routes.jsonl`, `dag/viewer/index.html`), written by `scripts/graph.lean` and `scripts/routes.lean` run on the folder's
+modules and merged.
+
 The slices of stitch 4 were built after that (Tom: "Build the slices and the Ramanujan bound for the wave"):
 `Slices.lean`, 34 theorems, 18 s; the folder's 117 theorems all standard axioms.
 
@@ -92,7 +104,9 @@ Stitch 1 was first compiled as a test, then moved into the tree as `RH.YangMills
 ## Resume here
 
 - Stitches 1–7, 9, 11, 12 are in Lean, with the slices of stitch 4; 8 and 10 are identifications. Left: Ramanujan–Petersson
-  for the wave's finite places in stitch 5. It is open for Maaß forms; as of 2026-12-22 there is no accepted proof. A preprint by
-  A. Unterberger claims it for `SL(2, ℤ)` (arXiv:2004.00284, v12 of March 2026; arXiv:2001.10956), not independently checked;
-  the best accepted bound is Kim–Sarnak's exponent `7/64`.
+  for the wave's finite places in stitch 5. It is open for Maaß forms; as of 2026-12-22 there is no accepted proof, and the best
+  accepted bound is Kim–Sarnak's exponent `7/64`. A. Unterberger's Maass-form paper (arXiv:2001.10956) is withdrawn by its
+  author, its Theorem 8.4 false; arXiv:2004.00284 is the holomorphic case. His scheme is in Lean on the wave
+  (`UnterbergerTower.lean`): its open input, the weak Theorem 8.4, is Ramanujan at `p` itself (`unterberger84_iff`). What would
+  close it is an independent bound on `U^iψ`, the Hecke tower at `p` (`READING_UNTERBERGER.md` §5–6).
 - `READING_ADELIC.md` lists what of 2612.30019 I did not read myself.
