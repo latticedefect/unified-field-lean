@@ -1558,3 +1558,4 @@ Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta	Vendor/Whole/Dec22/YangMillsTheta/
 Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit	Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean		.			
 Vendor.Whole.Dec22.HolePlacement.HolePlacement	Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean		.			
 Vendor.Whole.Dec22.HolePlacement.HoleRotation	Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean		.			
+Vendor.Whole.Dec22.YangMillsTheta.SU3Torus	Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean		.			

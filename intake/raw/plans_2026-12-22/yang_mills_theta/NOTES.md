@@ -70,3 +70,35 @@ b = 10, 100, 1000, 10000; the lattice sum at t = 0.3 is 1.509012 at b = 2000 aga
   Needs the genus-`g` lattice, which is not in the tree.
 - Matter or a character on the holonomy, to reach `L(s, χ)`: the `ℤ/N` Villain weights and `thetaChi5` in
   `ym_gap_wick_2026-12-14/YMGap/WilsonVillain.lean` are the start.
+
+## SU(3) (`SU3Torus.lean`; Tom, 2026-12-22: "Try SU(3)")
+
+`Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean`, namespace `RH.SU3Torus`, 23 theorems; in `Axioms.lean` / `axioms.out` with the
+rest of the folder, all on `[propext, Classical.choice, Quot.sound]` or fewer (`eisNorm_comm`: `[propext]`).
+
+The continuum SU(3) torus of area `t` is defined by its heat-kernel sum over the irreps `(a, b)`, `Σ e^{−C₂(a,b) t}`
+(`su3Torus`). The lattice limit is not done for SU(3): the record's lattice measure is SU(2) only.
+
+1. **The Casimir is the Eisenstein norm** (`casimir_shift`): `C₂(a, b) + 1 = (m² + mn + n²)/3`, `m = a + 1`, `n = b + 1`: the norm
+   form of `ℤ[ω]`.
+2. **The area transform** (`mellin_su3Torus`): `Γ(s) 3^s Σ_{m,n ≥ 1} (m² + mn + n²)^{−s}`, `Re s > 1`.
+3. **The `ℤ/3` flux sees the prime 3** (`three_dvd_eisNorm_iff`, `omega_pair`, `mellin_su3TorusTwisted`): with one unit of flux each
+   irrep carries `ω` to its triality `a + 2b`; `3 ∣ N` exactly at triality zero, and the transform is `Γ(s) 3^s Σ w(N) N^{−s}`,
+   `w = 1` on `3 ∣ N`, `−½` otherwise.
+4. **The named input** `EisensteinCount`: `Σ_{m,n ≥ 1} N^{−s} = ζ(s) L(s, χ₋₃) − ζ(2s)`, i.e.
+   `#{m, n ≥ 1 : m² + mn + n² = N} = Σ_{d ∣ N} χ₋₃(d) − [N square]`. With it (`mellin_su3Torus_of_count`) the transform is
+   `Γ(s) 3^s (Leta0 s − ζ(2s))`, `Leta0 = ζ · L(χ₋₃)` the record's `RH.PhotonSector.Leta0`.
+5. `su3_torus_eisenstein`: 1–4 in one statement.
+
+What SU(3) adds over SU(2): SU(2)'s transform is `ζ(2s)` alone; SU(3)'s is the Dedekind zeta function of `ℚ(√−3)`, whose Euler
+factor at `p` depends on `p mod 3` (split for `p ≡ 1`, inert for `p ≡ 2`). With flux, SU(2) gave the factor `1 − 2^{1−2s}` at 2;
+SU(3) gives (quick test, from the count) `½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]`, a factor at 3.
+
+Not in Lean: `EisensteinCount` itself. Its proof is the `ℚ(√−3)` analogue of `RH.ShtukaRH.dedekindZeta_eq_gaussLFun`
+(`ζ_{ℚ(i)} = ζ L(χ₄)`, by Euler products) plus the count of lattice points against ideals, from Mathlib's `three_pid`
+(`ℤ[ζ₃]` is a principal ideal domain) and `IsCyclotomicExtension.Rat.Three.Units.mem` (its six units). The SU(3) lattice
+measure and its limit are not in Lean either.
+
+`scratch/su3_check.py`, `.out`: quick test, not a receipt. The Casimir shift on `0 ≤ a, b ≤ 30`; the cone count against
+`Σ_{d|N} χ₋₃(d) − [N square]` for every `N < 400`; `E(2) = 0.20286764` against `0.20286772`, `E(3)` equal to 8 digits; the twisted sum
+`0.09272161` at `s = 2`, which the closed form above gives as `0.0927216`.

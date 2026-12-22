@@ -1,0 +1,7 @@
+Casimir shift holds on 0..30: True
+C2 values (fundamental, adjoint): 1.3333333333333333 3.0
+s = 2.0: E(s) = 0.20286764   zeta L(chi_-3) - zeta(2s) = 0.20286772
+s = 3.0: E(s) = 0.04530386   zeta L(chi_-3) - zeta(2s) = 0.04530386
+cone count = sum_{d|N} chi_-3(d) - [N square] for N < 400: True
+s = 2.0: twisted sector sum = 0.09272161 -8.68e-18i ;  zeta(s) L(chi_-3) -> 1.285191, zeta(2s) = 1.082323, 3^-s = 0.111111
+s = 3.0: twisted sector sum = 0.03429071 +4.49e-18i ;  zeta(s) L(chi_-3) -> 1.062647, zeta(2s) = 1.017343, 3^-s = 0.037037

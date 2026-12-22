@@ -17,6 +17,7 @@ FILES = [
     'Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean',
     'Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean',
     'Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean',
+    'Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean',
     'Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean',
     'Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean',
 ]
@@ -183,7 +184,7 @@ const STD = ['propext', 'Classical.choice', 'Quot.sound'];
 function stat(t) {
   if (!t) return '<span class="muted">earlier module, on the statement graph</span>';
   if (!t.ax) return '<span class="bad">no axiom line</span>';
-  return (t.ax.length === 3 && STD.every(a => t.ax.includes(a))) ? '<span class="ok">✓ standard axioms</span>' : '<span class="bad">' + esc(t.ax.join(', ')) + '</span>';
+  return t.ax.every(a => STD.includes(a)) ? '<span class="ok">✓ standard axioms</span>' : '<span class="bad">' + esc(t.ax.join(', ')) + '</span>';
 }
 function canvas(id, ratio) {
   const cv = $(id), W = cv.clientWidth, H = Math.round(W * ratio), d = window.devicePixelRatio || 1;
@@ -201,6 +202,7 @@ const BOX = [
   {x: 840, y: 170, w: 150, h: 84, g: 'zeta', t: 'zeros on Re s = ¼', s: ['RH, stated on the', 'gauge theory'], L: [N('riemannHypothesis_iff_ymTorus'), N('ymTorus_zeros_on_line'), N('lattice_yangMills_zeta')]},
   {x: 215, y: 30, w: 230, h: 76, g: 'gauge', t: 'Hecke degree q + 1', s: ['coupling with W₁ = 2√q/(q + 1)'], L: [N('matched_weight'), N('hecke_ratio_le_weight'), N('tendsto_matchedCoupling_mul_sq')]},
   {x: 480, y: 30, w: 230, h: 76, g: 'gauge', t: 'a prime p', s: ['N × N lattice at degree p^(1/N)'], L: [N('tendsto_prime_torus'), N('hecke_gauge_zeta')]},
+  {x: 745, y: 30, w: 245, h: 76, g: 'zeta', t: 'SU(3): Γ(s)3^s(ζL(χ₋₃) − ζ(2s))', s: ['Casimir = Eisenstein norm / 3;', 'flux weighs 3 | N (given the count)'], L: ['RH.SU3Torus.casimir_shift', 'RH.SU3Torus.mellin_su3Torus', 'RH.SU3Torus.mellin_su3TorusTwisted', 'RH.SU3Torus.mellin_su3Torus_of_count']},
   {x: 10, y: 330, w: 200, h: 84, g: 'hole', t: 'the hole of q', s: ['horizons ½ and q/2', '(rung q + 1)'], L: [HP('holeBand_horizons'), HP('holeBand_logLength')]},
   {x: 255, y: 330, w: 210, h: 84, g: 'hole', t: 'a band, a loop', s: ['dilation r ↦ q r,', 'length log q; holes stack'], L: [HP('holeBand_fundamental'), HP('stackBand_fundamental'), HP('stackBand_logLength'), HP('width_product_holes'), HP('width_shared_bit')]},
   {x: 520, y: 330, w: 220, h: 84, g: 'hole', t: 'a torus', s: ['root √q e^δ, δ = −iθ;', 'τ = θ/2π + i log q/4π'], L: [HR('root_quadratic'), HR('photon_root'), HR('matter_root'), HR('one_hole_torus'), HR('matter_shape'), HR('photon_shape')]},
@@ -210,7 +212,7 @@ const BOX = [
 ];
 const ARR = [
   [190, 212, 215, 212, ''], [385, 212, 430, 212, 'β → ∞'], [620, 212, 660, 212, ''], [810, 212, 840, 212, 'RH'],
-  [330, 106, 410, 205, 'q → 1'], [595, 106, 525, 170, '(log p)²/24'],
+  [330, 106, 410, 205, 'q → 1'], [595, 106, 525, 170, '(log p)²/24'], [800, 106, 735, 170, 'SU(3)'],
   [210, 372, 255, 372, 'dilate'], [465, 372, 520, 372, 'rotate'], [740, 372, 790, 372, ''],
   [360, 414, 360, 460, ''], [630, 414, 630, 460, ''],
 ];
@@ -420,7 +422,7 @@ function filterStatements(L) {
     rows.push(`<tr><td><code>${esc(t.n.replace(/^RH\.\w+\./, ''))}</code></td><td>${code(t.d || '')}</td><td>${TH[t.n] ? stat(t) : stat(null)}</td></tr>`);
   });
   $('sttab').innerHTML = rows.join('');
-  const ok = DATA.thms.filter(t => t.ax && t.ax.length === 3 && STD.every(a => t.ax.includes(a))).length;
+  const ok = DATA.thms.filter(t => t.ax && t.ax.every(a => STD.includes(a))).length;
   $('stnote').innerHTML = (L ? 'Showing the statements of one box. <a href="#statements" id="showall">Show all</a>. ' : '') +
     `${DATA.thms.length} theorems in ${new Set(DATA.thms.map(t => t.m)).size} modules; ${ok} on the standard axioms, read from the axiom outputs.`;
   const sa = $('showall'); if (sa) sa.onclick = e => { e.preventDefault(); filterStatements(null); };
@@ -448,7 +450,7 @@ def main():
     out = P('dag', 'viewer', 'torus.html')
     with open(out, 'w', encoding='utf-8') as f:
         f.write(HTML.replace('__CSS__', css).replace('__NAV__', PAGES_NAV).replace('__DATA__', blob))
-    bad = [t['n'] for t in thms if not (t['ax'] and sorted(t['ax']) == sorted(['propext', 'Classical.choice', 'Quot.sound']))]
+    bad = [t['n'] for t in thms if not (t['ax'] is not None and set(t['ax']) <= {'propext', 'Classical.choice', 'Quot.sound'})]
     print(f'torus: {len(thms)} theorems, {len(thms) - len(bad)} on the standard axioms; not: {bad or "none"}; '
           f'wrote dag/viewer/torus.html ({os.path.getsize(out) // 1024} KB)')
 

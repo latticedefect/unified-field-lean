@@ -301,6 +301,7 @@ AREA_OF_PREFIX = {
     'RH.YangMillsTheta': 4,
     'RH.HolePlacement': 4,
     'RH.HoleRotation': 4,
+    'RH.SU3Torus': 4,
     'RH.MigdalJoin': 4, 'YMCentre': 4, 'YMIRBasin': 4, 'StatementsV3': 4,
     'RH.HeckeTau': 5,
     'RH.ZetaLadder': 5,
