@@ -1538,3 +1538,9 @@ Vendor.Whole.Dec21.MyersPerryHole.OneWay	Vendor/Whole/Dec21/MyersPerryHole/OneWa
 Vendor.Whole.Dec21.MyersPerryHole.Outgoing	Vendor/Whole/Dec21/MyersPerryHole/Outgoing.lean		.			
 Vendor.Whole.Dec21.MyersPerryHole.BlackHole	Vendor/Whole/Dec21/MyersPerryHole/BlackHole.lean		.			
 Vendor.Whole.Dec21.MyersPerryHole.Rungs	Vendor/Whole/Dec21/MyersPerryHole/Rungs.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.RaiseAlgebra	Vendor/Whole/Dec21/MyersPerryHole/RaiseAlgebra.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.RiemannAlgebra	Vendor/Whole/Dec21/MyersPerryHole/RiemannAlgebra.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.KretschmannFlat	Vendor/Whole/Dec21/MyersPerryHole/KretschmannFlat.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.Kretschmann	Vendor/Whole/Dec21/MyersPerryHole/Kretschmann.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.Singularity	Vendor/Whole/Dec21/MyersPerryHole/Singularity.lean		.			
+Vendor.Whole.Dec21.MyersPerryHole.SingularRungs	Vendor/Whole/Dec21/MyersPerryHole/SingularRungs.lean		.			

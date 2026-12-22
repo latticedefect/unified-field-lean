@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec21.MyersPerryHole.Rungs
+import Vendor.Whole.Dec21.MyersPerryHole.SingularRungs
 
 #print axioms RH.MPHole.ricci_kerrSchild
 #print axioms RH.MPHole.VacuumData.christoffel_ks
@@ -27,3 +27,19 @@ import Vendor.Whole.Dec21.MyersPerryHole.Rungs
 #print axioms RH.MPHole.d16_rung
 #print axioms RH.MPHole.golay_rung
 #print axioms RH.MPHole.rung_ratio
+#print axioms RH.MPHole.Jet.kret_eq
+#print axioms RH.MPHole.VacuumData.riemann_eq
+#print axioms RH.MPHole.VacuumData.riemLow_eq
+#print axioms RH.MPHole.VacuumData.kretschmann_eq_flat
+#print axioms RH.MPHole.SmoothData.kretschmann_kerrSchild
+#print axioms RH.MPHole.mp_kretschmann
+#print axioms RH.MPHole.kretschmann_equator
+#print axioms RH.MPHole.VacuumData.geodesic
+#print axioms RH.MPHole.ends_in_singularity
+#print axioms RH.MPHole.infall_in_hole
+#print axioms RH.MPHole.naked
+#print axioms RH.MPHole.kerr_kretschmann
+#print axioms RH.MPHole.schwarzschild_kretschmann
+#print axioms RH.MPHole.schwarzschild_singularity
+#print axioms RH.MPHole.cell_singularity
+#print axioms RH.MPHole.codeHole_singularity

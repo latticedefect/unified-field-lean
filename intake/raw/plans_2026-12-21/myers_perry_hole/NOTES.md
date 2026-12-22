@@ -1,7 +1,7 @@
 # myers_perry_hole: the black hole behind the ladder's horizon functions
 
 Tom, 2026-12-21: "look at the thesis final chapter 4 and look at the the rh-lean and see if you can unconditionally prove
-blacholees", then "its myers peryy and goes z to e8 to higher dimensionn with hammond and golay codes".
+blacholees", then "its myers peryy and goes z to e8 to higher dimensionn with hammond and golay codes", then "The singularity".
 
 ## What was missing
 
@@ -13,7 +13,7 @@ equation or an event horizon (searched: Christoffel, Ricci, Lorentzian, event ho
 
 ## What is proved, with no hypotheses
 
-`Vendor/Whole/Dec21/MyersPerryHole/`, namespace `RH.MPHole`, 189 theorems and 59 definitions, standard axioms
+`Vendor/Whole/Dec21/MyersPerryHole/`, namespace `RH.MPHole`, 302 theorems and 99 definitions, standard axioms
 (`Axioms.lean`, output `axioms.out`).
 
 | Module | Theorems | What it states |
@@ -27,6 +27,10 @@ equation or an event horizon (searched: Christoffel, Ricci, Lorentzian, event ho
 | `Outgoing` | 11 | `escapes`: from `r > r₊` an explicit light ray reaches every larger radius |
 | `BlackHole` | 28 | `region_eq`, `horizon_eq`, `mp_isVacuumBlackHole`, `blackHole_iff`, `golden_iff` |
 | `Rungs` | 17 | Kerr, Schwarzschild, the cell, the code rungs |
+| `RaiseAlgebra`, `RiemannAlgebra` | 19, 25 | raising four indices with `η − H k k`; the Riemann tensor of `η + H k k` at a point as finite sums |
+| `KretschmannFlat`, `Kretschmann` | 7, 32 | `kretschmann_kerrSchild`: `R_{abcd} R^{abcd} = T(T(H · D D H))`, `D = k·∂`, `T f = D f + (∂·k) f`, any dimension |
+| `Singularity` | 23 | `kretschmann_equator`, `ends_in_singularity`, `infall_in_hole`, `naked` |
+| `SingularRungs` | 7 | `kerr_kretschmann`, `schwarzschild_singularity`, `cell_singularity`, `codeHole_singularity` |
 
 * **The definition.** `IsVacuumBlackHole g U`: `U ⊂ ℝ^d` open and containing everything far from the axis of time; `g` smooth,
   Lorentzian, Ricci-flat, tending to Minkowski's metric; every causal vector moves in `t`; the black-hole region (points whose
@@ -47,11 +51,32 @@ With `P = r² + a²`, `c = z/r`, `S = r² + a²c²`, `ψ = μ/(P^m S)`, `H = rψ
 `2r Σ ε ∂_α k_μ ∂_α k_ν = ∂_μ k_ν + ∂_ν k_μ`, `□H = 0`, `2∂H·∂k_μ + H□k_μ = ∂_μψ`, `k·∂H + H ∂·k = ψ`, `k·∂ψ + ψ ∂·k = 0`.
 Quick test before the Lean: `scratch/ks_check.py` (finite differences, `d = 4, 6, 8, 10`, residuals `10⁻⁶` or below).
 
+## The singularity
+
+`EndsInSingularity g U p`: a future-directed light ray from `p`, a geodesic with affine parameter `s`, stays in the spacetime for
+`0 ≤ s < S` with `S` finite, and the Kretschmann scalar `R_{abcd} R^{abcd}` tends to `+∞` along it as `s → S`.
+
+* `ends_in_singularity`: in every `d = 2m + 4`, for every `μ ≠ 0` and every spin, the infalling light ray from each point of the
+  plane `z = 0` ends in a singularity, at `S = r(p)`. With `a = 0` this holds from every point.
+* `mp_kretschmann`: the scalar is `ψ · D D (r · D D H)`. Where `a z = 0` it is `μ² q(y)/((r² + a²)^{2m} r⁶)`, `y = r²/(r² + a²)`, `q`
+  a polynomial of degree at most 4 with `q(0) = 12` (`kretschmann_equator`, `q4_zero`). Against the textbooks: `48 M²/r⁶` for
+  Schwarzschild everywhere and for Kerr's equator (`schwarzschild_kretschmann`, `kerr_kretschmann`); at `a = 0`,
+  `q(1) = (d − 1)(d − 2)²(d − 3)` (`q4_one`), Tangherlini's value.
+* `infall_in_hole`: from `s = r(p) − r₊` on the ray is in the black-hole region; `cell_singularity`, `codeHole_singularity`: on
+  the cell and on every code rung a ray starts outside the horizon, enters, and ends in the singularity.
+* `naked`: below the extremal mass there is no black-hole region and the same rays still end in the singularity.
+
+How: the part of the curvature linear in `H k k` carries the whole scalar (`kret_eq`) and is divergence-free, so its square is a
+double divergence, `∂_q ∂_r (H (D D H) k_q k_r)`. Quick test before the Lean: `scratch/kretschmann_check.py` (curvature from the
+metric by finite differences against the formula; `d = 4, 6, 8`; relative error `6·10⁻⁶` or below).
+
 ## Not proved here
 
 * The rungs join a lattice and a spacetime by dimension and plane count only. No lattice is placed in the spacetime, and
   nothing here says spacetime is a packing of cells (the chapter's *[identification]*).
-* The curvature singularity at `r = 0, z = 0`; unequal spins; odd `d`; uniqueness, stability, formation by collapse.
+* For `a ≠ 0`, what happens on rays off the plane `z = 0` (the formula of `mp_kretschmann` covers them; no limit is taken), and that
+  no `C²` extension of the metric exists past the end of the ray (the standard consequence of an unbounded curvature scalar).
+* Unequal spins; odd `d`; uniqueness, stability, formation by collapse.
 * The entropy, temperature and Kerr/CFT statements of §4.1.4d.
 * The spacetime is `{r > 0}`, one asymptotic end, not the maximal extension.
 
