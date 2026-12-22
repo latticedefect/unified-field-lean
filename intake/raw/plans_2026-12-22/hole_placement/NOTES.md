@@ -47,3 +47,50 @@ Searched before writing (`git grep` over `*.lean`, the notes, `dag/STATE.md`, `p
 kerrRp / rung_horizons; mean width / W_pair / W_triangle in our own modules; dense / closure_pair with log of primes. Found
 `band_eq_horizon_ratio` and `band_logLength` (TensorPhysics), `tension_band` (TensorLoops), no module of ours using
 OpenAI's mean width.
+
+## With rotation (`HoleRotation.lean`)
+
+Tom, 2026-12-22: "isn't the stretchign just dilation", "Redo with rotation", "wick rotation".
+`Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean`, namespace `RH.HoleRotation`, 19 theorems; `AxiomsRotation.lean` →
+`axioms_rotation.out`, all `[propext, Classical.choice, Quot.sound]`.
+
+The placement above uses only dilation, `r ↦ q r`. Here a hole is glued by its Frobenius root `α = √q e^δ`, dilation and
+rotation together.
+
+1. **One rapidity, Wick-rotated** (`root_quadratic`, `photon_root`, `matter_root`). For every complex `δ`, `√q e^δ` is a root of
+   `X² − 2√q cosh δ · X + q`. The photon is `δ = ½ log q` real (root `q`, value `q + 1`: `RH.BoostRotation.vacuum_eq`), matter is
+   `δ = −iθ` (root `√q e^{−iθ}`, value `2√q cos θ`).
+2. **One hole is a torus** (`one_hole_torus`): when the root is off the unit circle, `2πi` and `log α` span a discrete subgroup;
+   `ℂˣ/αᶻ = ℂ/(2πiℤ + log α ℤ)`.
+3. **Its shape** (`shape`, `matter_shape`, `edge_shape`, `photon_shape`): `τ = i log α/(2π)`; for matter
+   `τ = θ/(2π) + i log q/(4π)`. The Satake angle is the twist `Re τ`; the edge (`θ = 0`) and the photon are untwisted, the photon
+   twice as tall.
+4. **The angle's ambiguities are the table's symmetries** (`shape_log_choice`, `shape_turn`, `shape_swap`): another logarithm of
+   the root, or a full turn of `θ`, is `τ ↦ τ − n`; the other root is `τ ↦ −τ̄`. These are moves of `PGL₂(ℤ)`, whose quotient of
+   the upper half-plane is Hartnoll–Yang's table (`RH.BilliardBound.table`). So a hole's shape is a well-defined point of the
+   table.
+5. **Two primes still need two tori** (`periods_independent`, `no_common_torus`): for distinct primes and any angles, `2πi`,
+   `log α_p`, `log α_q` are independent over `ℤ` (`RH.PrimeDimensions.log_primes_independent`), so they span no discrete
+   subgroup of the plane (Mathlib's `Real.finrank_eq_int_finrank_of_discrete`).
+6. **The distance between two holes** (`cosh_dist_holes`): in the hyperbolic metric of the upper half-plane,
+   `cosh d = 1 + (4(θ_a − θ_b)² + (log a − log b)²)/(2 log a log b)`.
+7. `rotate_holes`: 1–5 in one statement.
+
+### What it says, and does not
+
+- The angle between two primes, left free by the dilation-only placement, is replaced here: each hole is a torus, tori are
+  compared by shape, and the space of shapes carries a metric fixed by its symmetry (the hyperbolic metric, unique up to
+  scale under `SL₂(ℝ)`). Comparing holes by shape is a choice of what "distance between holes" means.
+- On the table, the distance is the least over the images of one hole under `PGL₂(ℤ)`. `cosh_dist_holes` is the distance on the
+  upper half-plane before that quotient; the table distance is computed in the quick test, not in Lean.
+- Matter of `Δ` (`q = p¹¹`) sits high on the table (`Im τ = 11 log p/(4π)`); weight-2 matter has `Im τ = log p/(4π)`, thin tori,
+  carried up the cusp by `τ ↦ −1/τ`.
+- **Reading, not theorem.** The torus is the shape a Euclidean rotating black hole closes into: the dilation period plays inverse
+  temperature and the twist the angular potential, as for the Euclidean BTZ hole. The record's Wick pieces: in complex time the
+  Kerr boost is a rotation of period `2π/κ` (`RH.KerrComplexTime.rotation_periodic`, `wick_lapse_norm`); the golden Wick pair
+  `log φ`, `θ₅` (`RH.GoldenWick`); `τ = i` as the BTZ threshold of the modular bootstrap (`quarterTurnC_I`,
+  `Vendor/Whole/Nov16/ModularBootstrap/Paper.lean`).
+
+`scratch/rotation_shapes.py`, `.out`: quick test, not a receipt. `Δ` at `p = 2, 3, 5, 7, 11, 13` placed on the table; table
+distances between them from 0.087 (11, 13) to 0.814 (3, 13); the two roots of one hole and a full turn give distance 0.
+`cosh_dist_holes` gives `d = 0.1978` for `Δ` at 5 and 7, the table distance there.
