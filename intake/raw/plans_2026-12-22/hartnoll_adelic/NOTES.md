@@ -71,6 +71,15 @@ measured. **Reading** means an identification, not proved.
 - `hurwitz_zonal.py` / `.out`: zonal harmonics, `y = (7, 3, 2, 1)`; stitch 10.
 - `ae3_walls.py` / `.out`: stitch 2.
 
+The wave's Hecke tower was then bounded unconditionally (Tom: "Bound the Hecke tower at p for the wave?"):
+`TowerBound.lean`, `RH.BilliardBound`, 11 theorems, 17 s; the folder's 159 theorems standard axioms or fewer. The bound
+that closes stitch 5, the tower a rotation `|a_k| ≤ (k + 1)√p^k`, is Ramanujan–Petersson at `p` (open). What is proved:
+each point of the table sees exactly `p + 1` cosets (`card_cosets`), so they cover the table `p + 1` times
+(`lintegral_hecke_inv`), so `‖T_p‖ ≤ p + 1` on `L²(table)` (`norm_Hop_le`; the record had `(p + 1)p²`); the wave has
+`|λ_p| ≤ p + 1` (`exists_hecke_wave_bound`, Hecke's trivial bound, `|α_p| ≤ √p`); and its tower is at most the vacuum's,
+`|a_k| ≤ 1 + p + ⋯ + p^k` (`wave_tower_le_vacuum`, by `abs_heckePow_le_vacuum`: a rotation `√p^k χ_k(θ)` or a boost
+`√p^k B_k(η')` with `η'` at most the vacuum's rapidity `½ log p`, `RH.BoostRotation`).
+
 Unterberger's Ramanujan scheme on the wave was built after that (Tom: "Build Unterberger's proof on our wave and update the
 viewr", "maybe we can fix it", "the bost decay"): `UnterbergerTower.lean`, `RH.BilliardBound`, 31 theorems, 15 s, peak 6.9 GB;
 the folder's 148 theorems standard axioms or fewer (`axioms.out`). Both papers read in full: `READING_UNTERBERGER.md`. The Maass
@@ -108,5 +117,7 @@ Stitch 1 was first compiled as a test, then moved into the tree as `RH.YangMills
   accepted bound is Kim–Sarnak's exponent `7/64`. A. Unterberger's Maass-form paper (arXiv:2001.10956) is withdrawn by its
   author, its Theorem 8.4 false; arXiv:2004.00284 is the holomorphic case. His scheme is in Lean on the wave
   (`UnterbergerTower.lean`): its open input, the weak Theorem 8.4, is Ramanujan at `p` itself (`unterberger84_iff`). What would
-  close it is an independent bound on `U^iψ`, the Hecke tower at `p` (`READING_UNTERBERGER.md` §5–6).
+  close it is an independent bound on `U^iψ`, the Hecke tower at `p` (`READING_UNTERBERGER.md` §5–6). Proved unconditionally:
+  the tower is at most the vacuum's, `|a_k| ≤ 1 + p + ⋯ + p^k` (`TowerBound.lean`, Hecke's trivial bound `|λ_p| ≤ p + 1`). The
+  gap between the two is the exponent: the vacuum grows like `p^k`, a rotation like `√p^k`.
 - `READING_ADELIC.md` lists what of 2612.30019 I did not read myself.

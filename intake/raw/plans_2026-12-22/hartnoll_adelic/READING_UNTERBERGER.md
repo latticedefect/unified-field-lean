@@ -108,4 +108,5 @@ trivial bound. This paragraph is derived here, not in Lean.
 - Names the hypothesis of `RH.Glue.wave_adelic` as Unterberger's (weak) Theorem 8.4 on the wave, and shows the two are
   equivalent given decay toward the cusp. The door gives `λ_p² ≤ 4p`; `wave_adelic` takes `λ_p² < 4p`.
 - Left: an independent bound on `U^iψ`, the Hecke tower at `p`. Theorem 8.4 claimed one for the whole Poincaré series `𝔅`, and
-  that claim is withdrawn.
+  that claim is withdrawn. Proved since (Tom: "Bound the Hecke tower at p for the wave?", `TowerBound.lean`): the tower is at
+  most the vacuum's, `|a_k| ≤ 1 + p + ⋯ + p^k`, from `‖T_p‖ ≤ p + 1` on the table (`norm_Hop_le`, `wave_tower_le_vacuum`).

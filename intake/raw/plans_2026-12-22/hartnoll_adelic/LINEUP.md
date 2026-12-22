@@ -97,7 +97,9 @@ The joints that are open, each named in the Lean or the notes.
    A. Unterberger's Maass-form paper (arXiv:2001.10956) is withdrawn by its author (v18, 26 Oct 2026: its Theorem 8.4 is
    false); arXiv:2004.00284 is the holomorphic case. His scheme is in Lean on the wave, `RH.BilliardBound.unterberger_door`,
    and its open input is Ramanujan at `p` (`unterberger84_iff`): the boost direction is the wave's decay toward the cusp, the
-   other direction the Hecke tower of `RH.BoostRotation` (`READING_UNTERBERGER.md`).
+   other direction the Hecke tower of `RH.BoostRotation` (`READING_UNTERBERGER.md`). Proved without hypothesis: `‖T_p‖ ≤ p + 1`
+   on the table, so `|λ_p| ≤ p + 1` and the wave's tower is at most the vacuum's, `|a_k| ≤ 1 + p + ⋯ + p^k`
+   (`RH.BilliardBound.norm_Hop_le`, `wave_tower_le_vacuum`): exponent `½` where Ramanujan is `0`.
 2. **Waves on the higher rungs.** Hecke operators exist on `ℍ³` and `ℍ⁵`, but no Laplacian eigenfunction there.
    Hartnoll–Yang say a Maaß version of their sigma model is forthcoming (2612.30019 §7); that would be the `GL₂` glue on the
    `ℝ` rung.

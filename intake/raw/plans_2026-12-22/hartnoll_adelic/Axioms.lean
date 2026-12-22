@@ -8,6 +8,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveGlue
 import Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke
 import Vendor.Whole.Dec22.HartnollAdelic.Slices
 import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
+import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -157,3 +158,14 @@ import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 #print axioms RH.BilliardBound.nat_add_two_le_pow
 #print axioms RH.BilliardBound.unterberger84_iff
 #print axioms RH.BilliardBound.wave_unterberger
+#print axioms RH.BilliardBound.card_cosets
+#print axioms RH.BilliardBound.lintegral_hecke_inv
+#print axioms RH.BilliardBound.lintegral_hecke_sq_le
+#print axioms RH.BilliardBound.norm_Hop_le
+#print axioms RH.BilliardBound.exists_hecke_eigenfunction_bound
+#print axioms RH.BilliardBound.exists_hecke_wave_bound
+#print axioms RH.BilliardBound.heckePow_neg
+#print axioms RH.BilliardBound.boostChar_mono
+#print axioms RH.BilliardBound.succ_le_boostChar
+#print axioms RH.BilliardBound.abs_heckePow_le_vacuum
+#print axioms RH.BilliardBound.wave_tower_le_vacuum
