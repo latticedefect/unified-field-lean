@@ -29,9 +29,9 @@ Read for the same request as `READING_ADELIC.md` (Tom, 2026-12-22). 30 Nov 2026,
 | (1.1)–(1.5) | the five headline implications | — |
 | (2.1)–(2.3) | 11d uplift on `S⁷`; 4d Einstein–`SU(2)`–Λ action | — (`RH.YangMillsTheta` is `SU(2)` in two dimensions on a lattice) |
 | (2.4)–(2.10) | black-brane ansatz `f, s, B, w_x, w_y`; temperature; holographic dictionary; nematic order | — |
-| (2.11)–(2.13) | instantaneous Kasner exponents; `p_t = (β² − 1)/(β² + 3)`, `p_x`, `p_y` with `∑p = ∑p² = 1` | `RH.TurokRecent.kasner_not_free` (Kasner with `∑p = 1` is excluded by Turok's free boundary) |
+| (2.11)–(2.13) | instantaneous Kasner exponents; `p_t = (β² − 1)/(β² + 3)`, `p_x`, `p_y` with `∑p = ∑p² = 1` | **`RH.BilliardBound.hz_exponents`**: eq. 2.13 is `kasner ((1 + β)/(1 − β))`, on the Kasner circle (`kasner_sum`, `kasner_sum_sq`); `RH.TurokRecent.kasner_not_free` (Kasner with `∑p = 1` is excluded by Turok's free boundary) |
 | (2.14) | reduced Hamiltonian | — |
-| (2.15)–(2.17) | **the billiard**: `H² = v²(π_u² + π_v²) + V`, walls `u = ±1`, `u² + v² = 1`, domain `−1 < u < 1`, `u² + v² > 1` | the kinetic term is Hartnoll–Yang's (`RH.SelbergHalf.lap 2`). The paper calls the domain half a fundamental domain of `Γ(2)`, an ideal triangle with three cusps, Misner's mixmaster domain. Its area is `π`, six copies of the table of `RH.BilliardBound` (area `π/6`). The reflections in its walls, `z ↦ ±2 − z̄` and `z ↦ 1/z̄`, are elements of the table's group `W` (`RH.BilliardBound.ReflectionGroup`). So every odd automorphic wave vanishes on all three walls (`NOTES.md` stitch 9). |
+| (2.15)–(2.17) | **the billiard**: `H² = v²(π_u² + π_v²) + V`, walls `u = ±1`, `u² + v² = 1`, domain `−1 < u < 1`, `u² + v² > 1` | the kinetic term is Hartnoll–Yang's (`RH.SelbergHalf.lap 2`). The paper calls the domain half a fundamental domain of `Γ(2)`, an ideal triangle with three cusps, Misner's mixmaster domain. Its area is `π`, six copies of the table of `RH.BilliardBound` (area `π/6`). The reflections in its walls, `z ↦ ±2 − z̄` and `z ↦ 1/z̄`, are elements of the table's group `W` (`RH.BilliardBound.ReflectionGroup`). So every odd automorphic wave vanishes on all three walls: **`RH.BilliardBound.hz_walls`**, and the Hecke wave there, **`hecke_wave_hz`**. |
 | (2.18)–(2.20) | symmetric case; oscillatory mass inflation | — |
 | (2.21)–(2.25) | ABJM dictionary; boundary sources; thermal correlators | — |
 | (3.1)–(3.9) | shear perturbation; master equation; Schrödinger form; mixed boundary condition | — |
@@ -42,10 +42,10 @@ Read for the same request as `READING_ADELIC.md` (Tom, 2026-12-22). 30 Nov 2026,
 | (3.33)–(3.43) | thermal product formula; overdamped modes; complex-time singularities `t_{rsk}` | `hartnoll2026hearsingularity.md` (product formula, App. B there) |
 | (4.1)–(4.13) | Ryu–Takayanagi strip, complexified; veil area law; entanglement folds | — |
 | (5.1)–(5.2) | thermal one-point function (Grinberg–Maldacena); the coupling `αφW²` | — |
-| (5.3) | `Δ = 3/2 − iμ`, `−μ² = m² + 9/4` | the line is the spin axis of `ℍ⁴`: with `m² = Δ(Δ − 3)`, `RH.SelbergHalf.lap 4 Δ = Δ(3 − Δ) = 9/4 + μ²`, and for real `lap`, `μ` real iff `Re Δ = spinAxis 4 = 3/2` (`RH.SelbergHalf.selberg_iff` at `D = 4`). §6 calls this the principal series of `SO(3, 2)`. |
+| (5.3) | `Δ = 3/2 − iμ`, `−μ² = m² + 9/4` | the line is the spin axis of `ℍ⁴`: with `m² = Δ(Δ − 3)`, `RH.SelbergHalf.lap 4 Δ = Δ(3 − Δ) = 9/4 + μ²`, and for real `lap`, `μ` real iff `Re Δ = spinAxis 4 = 3/2` (`RH.SelbergHalf.selberg_iff` at `D = 4`): **`RH.BilliardBound.hz_dimension`, `hz_principal_series`**. §6 calls this the principal series of `SO(3, 2)`. |
 | (5.4)–(5.26) | the one-point function; Schwarzschild exact `O(μ)` with `Γ(½ − iμ/3)²` and Hankel functions | — |
 | (5.27)–(5.29) | Kasner near the singularity | `RH.TurokRecent.kasner_not_free` |
-| (5.30)–(5.36) | ideal bounce (Rosen); the Kasner map in Khalatnikov–Lifshitz `u`, before `(−u, u(u + 1), u + 1)/(u² + u + 1)`, after `(u, u(u − 1), 1 − u)/(u² − u + 1)` | — (no Kasner or BKL map in the record's Lean; searched: Khalatnikov, Kasner map, BKL map, Gauss map, continued fraction) |
+| (5.30)–(5.36) | ideal bounce (Rosen); the Kasner map in Khalatnikov–Lifshitz `u`, before `(−u, u(u + 1), u + 1)/(u² + u + 1)`, after `(u, u(u − 1), 1 − u)/(u² − u + 1)` | **`RH.BilliardBound.hz_bounce`**: before is `kasner u`, after is `kasner (u − 1)`, each permuted; `kasner_cubic`: the exponents are the roots of `X³ − X² + 256/j(−u)`, Legendre's `j`. Before this there was no Kasner or BKL map in the record's Lean (searched: Khalatnikov, Kasner map, BKL map, Gauss map, continued fraction) |
 | (5.37)–(5.39) | contour integral; Laplace inversion; ratio of the first two zeros as a function of `u` | — |
 | (A.1)–(A.11) | equations of motion; conservation laws; Smarr; Lifshitz solution, complex dimensions | — |
 | (B.1)–(B.22) | Hamiltonian reduction; the canonical map to `(u, v, τ)`; three walls `V_x + V_y + V_w`; bounce kicks | — |
@@ -71,6 +71,7 @@ Read for the same request as `READING_ADELIC.md` (Tom, 2026-12-22). 30 Nov 2026,
 ## For the record
 
 - The paper's billiard is the coarser, three-cusp table of `Γ(2)`, coming out of M-theory through `SU(2)` gauge fields.
-  The waves of `RH.BilliardBound` are waves on it (`NOTES.md` stitch 9).
+  The waves of `RH.BilliardBound` are waves on it (`hecke_wave_hz`), and its Kasner epochs are read by Legendre's `j`
+  (`kasner_cubic`; `NOTES.md` stitches 9, 11, 12).
 - Its §6 cites the same octonionic `ℍ⁹` rung that `RH.WallLattice` (`E₈ ⊕ U` in `E₁₀`) and `RH.FluxQuaternion` work on.
 - Nothing in it bears on a hypothesis of a door.

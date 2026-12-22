@@ -2,6 +2,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.ScatteringJoin
 import Vendor.Whole.Dec22.HartnollAdelic.AE3Walls
 import Vendor.Whole.Dec22.HartnollAdelic.OneCharacter
 import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
+import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -29,3 +30,22 @@ import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
 #print axioms RH.QuaternionRung.ncard_norm_prime
 #print axioms RH.QuaternionRung.ncard_norm_prime_units
 #print axioms RH.QuaternionRung.ncard_norm_prime_pow
+#print axioms RH.BilliardBound.table_subset_hzTable
+#print axioms RH.BilliardBound.odd_zero_of_reflection
+#print axioms RH.BilliardBound.coe_T_zpow_sig
+#print axioms RH.BilliardBound.coe_S_sig
+#print axioms RH.BilliardBound.hz_walls
+#print axioms RH.BilliardBound.hecke_wave_hz
+#print axioms RH.BilliardBound.hz_dimension
+#print axioms RH.BilliardBound.hz_principal_series
+#print axioms RH.BilliardBound.kasner_den_pos
+#print axioms RH.BilliardBound.kasner_sum
+#print axioms RH.BilliardBound.kasner_sum_sq
+#print axioms RH.BilliardBound.hz_exponents
+#print axioms RH.BilliardBound.hz_bounce
+#print axioms RH.BilliardBound.kasner_inv
+#print axioms RH.BilliardBound.kasner_neg_one_sub
+#print axioms RH.BilliardBound.kasner_cubic
+#print axioms RH.BilliardBound.kasner_one
+#print axioms RH.BilliardBound.schwarzschild_j
+#print axioms RH.BilliardBound.kasner_zero

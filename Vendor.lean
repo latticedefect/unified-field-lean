@@ -3672,6 +3672,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.AE3Walls
 import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
 import Vendor.Whole.Dec22.HartnollAdelic.OneCharacter
 import Vendor.Whole.Dec22.HartnollAdelic.ScatteringJoin
+import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
 import Vendor.Whole.Dec22.HolePlacement.HolePlacement
 import Vendor.Whole.Dec22.HolePlacement.HoleRotation
 import Vendor.Whole.Dec22.QuaternionRung.Cosets
