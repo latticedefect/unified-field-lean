@@ -85,20 +85,46 @@ The continuum SU(3) torus of area `t` is defined by its heat-kernel sum over the
 3. **The `ℤ/3` flux sees the prime 3** (`three_dvd_eisNorm_iff`, `omega_pair`, `mellin_su3TorusTwisted`): with one unit of flux each
    irrep carries `ω` to its triality `a + 2b`; `3 ∣ N` exactly at triality zero, and the transform is `Γ(s) 3^s Σ w(N) N^{−s}`,
    `w = 1` on `3 ∣ N`, `−½` otherwise.
-4. **The named input** `EisensteinCount`: `Σ_{m,n ≥ 1} N^{−s} = ζ(s) L(s, χ₋₃) − ζ(2s)`, i.e.
+4. **The Eisenstein count** `EisensteinCount`: `Σ_{m,n ≥ 1} N^{−s} = ζ(s) L(s, χ₋₃) − ζ(2s)`, i.e.
    `#{m, n ≥ 1 : m² + mn + n² = N} = Σ_{d ∣ N} χ₋₃(d) − [N square]`. With it (`mellin_su3Torus_of_count`) the transform is
-   `Γ(s) 3^s (Leta0 s − ζ(2s))`, `Leta0 = ζ · L(χ₋₃)` the record's `RH.PhotonSector.Leta0`.
+   `Γ(s) 3^s (Leta0 s − ζ(2s))`, `Leta0 = ζ · L(χ₋₃)` the record's `RH.PhotonSector.Leta0`. Proved in `EisensteinCount.lean`
+   (below).
 5. `su3_torus_eisenstein`: 1–4 in one statement.
 
 What SU(3) adds over SU(2): SU(2)'s transform is `ζ(2s)` alone; SU(3)'s is the Dedekind zeta function of `ℚ(√−3)`, whose Euler
 factor at `p` depends on `p mod 3` (split for `p ≡ 1`, inert for `p ≡ 2`). With flux, SU(2) gave the factor `1 − 2^{1−2s}` at 2;
 SU(3) gives (quick test, from the count) `½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]`, a factor at 3.
 
-Not in Lean: `EisensteinCount` itself. Its proof is the `ℚ(√−3)` analogue of `RH.ShtukaRH.dedekindZeta_eq_gaussLFun`
-(`ζ_{ℚ(i)} = ζ L(χ₄)`, by Euler products) plus the count of lattice points against ideals, from Mathlib's `three_pid`
-(`ℤ[ζ₃]` is a principal ideal domain) and `IsCyclotomicExtension.Rat.Three.Units.mem` (its six units). The SU(3) lattice
-measure and its limit are not in Lean either.
+The SU(3) lattice measure and its limit are not in Lean.
 
 `scratch/su3_check.py`, `.out`: quick test, not a receipt. The Casimir shift on `0 ≤ a, b ≤ 30`; the cone count against
 `Σ_{d|N} χ₋₃(d) − [N square]` for every `N < 400`; `E(2) = 0.20286764` against `0.20286772`, `E(3)` equal to 8 digits; the twisted sum
 `0.09272161` at `s = 2`, which the closed form above gives as `0.0927216`.
+
+## The Eisenstein count (`EisensteinCount.lean`; Tom, 2026-12-22: "Prove the count")
+
+`Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean`, namespace `RH.EisensteinCount`, 37 theorems; in `Axioms.lean` /
+`axioms.out` with the rest of the folder (110 theorems), all on `[propext, Classical.choice, Quot.sound]` or fewer.
+`RH.EisensteinCount.eisensteinCount : RH.SU3Torus.EisensteinCount`, and `mellin_su3Torus_eq`: the area transform of the
+continuum SU(3) torus is `Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s))` for `Re s > 1`, with no hypothesis.
+
+For any `K` with `IsCyclotomicExtension {3} ℚ K` (instantiated at Mathlib's `CyclotomicField 3 ℚ`):
+
+1. **`ζ_K = ζ · L(χ₋₃)`** (`dedekindZeta_eq_leta0`): OpenAI's Dedekind Euler product
+   (`OAI.NumberTheory.Transcendence.Artin.Dedekind.euler`), regrouped by the rational prime below each prime of `𝓞 K`, against
+   the Euler products of `ζ` and `L(χ₋₃)`; the local factors agree by the splitting of `p` in `K` (`eis_splitting`: 3 ramified with
+   `f = 1`, `p ≡ 1 mod 3` two primes of norm `p`, `p ≡ 2 mod 3` one of norm `p²`). The same route as
+   `RH.ShtukaRH.dedekindZeta_eq_gaussLFun` for `ℚ(i)`.
+2. **Ideals of norm `N` are the points of a sector** (`card_ideals_eq`, `N ≥ 1`): `ε = 1 + ζ₃` is a primitive sixth root of unity,
+   `𝓞 K = ℤ + ℤε`, `N(m + nε) = m² + mn + n²` (`norm_pt`, via the matrix of multiplication on the basis `1, ζ₃`), the units are
+   `ε^k`, `k < 6` (`unit_eq_eps_pow`, from Mathlib's `IsCyclotomicExtension.Rat.Three.Units.mem`), multiplying by `ε` is
+   `(m, n) ↦ (−n, m + n)` (`pt_mul_eps`), and every nonzero point has exactly one of its six rotations in `{m ≥ 1, n ≥ 0}`
+   (`exists_rot`, `rot_unique`). Ideals are principal (Mathlib's `three_pid`).
+3. **`ζ_K` is the sector sum** (`hasSum_sec_dedekindZeta`): Mathlib's `dedekindZeta` is the `L`-series of the ideal counts; the
+   sector sum converges (`summable_sec`, `m² + mn + n² ≥ m(n + 1)`), its fibres are finite (`fiber_finite`), and each fibre sums to the
+   `N`-th term (`hasSum_fiber`).
+4. **The sector is the cone plus its edge** (`tsum_sec_eq`): the edge `n = 0` has norm `m²` and sums to `ζ(2s)`; the rest is
+   `eisSum`.
+
+One snag: the import closure makes `Classical.decEq` the `DecidableEq (Fin 2)` instance, so `Matrix.det_fin_two` does not match
+the norm's determinant directly; `norm_elt` restates it under that instance (`hdet`, by `convert`).

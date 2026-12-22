@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta
 import Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit
 import Vendor.Whole.Dec22.YangMillsTheta.SU3Torus
+import Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount
 
 #print axioms RH.YangMillsTheta.weight_eq
 #print axioms RH.YangMillsTheta.weight_zero
@@ -75,3 +76,40 @@ import Vendor.Whole.Dec22.YangMillsTheta.SU3Torus
 #print axioms RH.SU3Torus.mellin_su3TorusTwisted
 #print axioms RH.SU3Torus.mellin_su3Torus_of_count
 #print axioms RH.SU3Torus.su3_torus_eisenstein
+#print axioms RH.EisensteinCount.leta0_hasProd
+#print axioms RH.EisensteinCount.eis_splitting
+#print axioms RH.EisensteinCount.chiNeg3_natCast_of_mod
+#print axioms RH.EisensteinCount.prod_primesOver_eq_eisLocal
+#print axioms RH.EisensteinCount.dedekindZeta_hasProd_eisLocal
+#print axioms RH.EisensteinCount.dedekindZeta_eq_leta0
+#print axioms RH.EisensteinCount.z_prim
+#print axioms RH.EisensteinCount.z_sq
+#print axioms RH.EisensteinCount.eps_sq
+#print axioms RH.EisensteinCount.eps_cube
+#print axioms RH.EisensteinCount.pt_mul_eps
+#print axioms RH.EisensteinCount.bas_apply
+#print axioms RH.EisensteinCount.repr_elt
+#print axioms RH.EisensteinCount.norm_elt
+#print axioms RH.EisensteinCount.pt_eq_elt
+#print axioms RH.EisensteinCount.norm_pt
+#print axioms RH.EisensteinCount.exists_pt
+#print axioms RH.EisensteinCount.pt_inj
+#print axioms RH.EisensteinCount.pt_mul_eps_pow
+#print axioms RH.EisensteinCount.rot_iter
+#print axioms RH.EisensteinCount.exists_rot
+#print axioms RH.EisensteinCount.rot_unique
+#print axioms RH.EisensteinCount.unit_eq_eps_pow
+#print axioms RH.EisensteinCount.eps_isUnit
+#print axioms RH.EisensteinCount.absNorm_span_pt
+#print axioms RH.EisensteinCount.card_ideals_eq
+#print axioms RH.EisensteinCount.secNorm_pos
+#print axioms RH.EisensteinCount.le_secNorm
+#print axioms RH.EisensteinCount.summable_sec
+#print axioms RH.EisensteinCount.fiber_finite
+#print axioms RH.EisensteinCount.hasSum_fiber
+#print axioms RH.EisensteinCount.hasSum_sec_dedekindZeta
+#print axioms RH.EisensteinCount.tsum_sec_eq
+#print axioms RH.EisensteinCount.eisSum_eq
+#print axioms RH.EisensteinCount.isCyclotomicExtension_three
+#print axioms RH.EisensteinCount.eisensteinCount
+#print axioms RH.EisensteinCount.mellin_su3Torus_eq

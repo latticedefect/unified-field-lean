@@ -13,7 +13,7 @@ labels `(a, b)`, `C₂(a, b) = (a² + b² + ab + 3a + 3b)/3` (`su3Torus`).
 * **The `ℤ/3` flux sees the prime 3** (`three_dvd_eisNorm_iff`, `omega_pair`, `mellin_su3TorusTwisted`): with one unit of flux
   each irrep carries `ω^{a + 2b}`, its triality; `3 ∣ N` exactly at triality zero, and the transform is
   `Γ(s) 3^s Σ w(N) N^{−s}`, `w(N) = 1` if `3 ∣ N` and `−½` otherwise.
-* **The named input** (`EisensteinCount`): `Σ_{m,n ≥ 1} N^{−s} = ζ(s) L(s, χ₋₃) − ζ(2s)`, the representation count of `ℤ[ω]`; with it
+* **The Eisenstein count** (`EisensteinCount`): `Σ_{m,n ≥ 1} N^{−s} = ζ(s) L(s, χ₋₃) − ζ(2s)`, the representation count of `ℤ[ω]`; with it
   the transform is `Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s))` (`mellin_su3Torus_of_count`), the record's `RH.PhotonSector.Leta0`.
 
 On the proof path: the SU(3) analogue of `RH.YangMillsTheta.mellin_ymTorus`; it joins the gauge group SU(3) to the Eisenstein field
@@ -254,9 +254,9 @@ theorem mellin_su3TorusTwisted {s : ℂ} (hs : 1 < s.re) :
   rw [show (M + M) / 2 = M by ring] at h3
   rw [← h3.tsum_eq, tsum_mul_left]
 
-/-! ## The named input: the representation count of `ℤ[ω]` -/
+/-! ## The representation count of `ℤ[ω]` -/
 
-/-- **The Eisenstein count**, the open input: for `Re s > 1` the lattice sum over the open cone is
+/-- **The Eisenstein count**: for `Re s > 1` the lattice sum over the open cone is
 `ζ(s) L(s, χ₋₃) − ζ(2s)`, i.e. `#{m, n ≥ 1 : m² + mn + n² = N} = Σ_{d ∣ N} χ₋₃(d) − [N square]`. -/
 def EisensteinCount : Prop :=
   ∀ s : ℂ, 1 < s.re → eisSum s = RH.PhotonSector.Leta0 s - riemannZeta (2 * s)
