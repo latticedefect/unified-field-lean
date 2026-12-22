@@ -1552,3 +1552,6 @@ Vendor.Whole.Dec22.QuaternionRung.HalfSpace	Vendor/Whole/Dec22/QuaternionRung/Ha
 Vendor.Whole.Dec22.QuaternionRung.HeckeOperator	Vendor/Whole/Dec22/QuaternionRung/HeckeOperator.lean		.			
 Vendor.Whole.Dec22.QuaternionRung.Cosets	Vendor/Whole/Dec22/QuaternionRung/Cosets.lean		.			
 Vendor.Whole.Dec22.QuaternionRung.Hurwitz	Vendor/Whole/Dec22/QuaternionRung/Hurwitz.lean		.			
+Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit	Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean		.			
+Vendor.Whole.Dec22.YangMillsTheta.AreaTransform	Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean		.			
+Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta	Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean		.			

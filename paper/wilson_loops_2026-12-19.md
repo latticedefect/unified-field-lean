@@ -399,7 +399,7 @@ On any such weights ym_gap proves:
   weights `e^{−jη}/(j + 1)` at even `j` and `0` at odd `j`: an SO(3) torus with `q = 1/(3q)`. Its time defect falls at
   `log 3q` per unit area, the rate of `RH.HeckeGauge.strip_gap`.
 
-**Reading (not in Lean).** The heat-kernel weights are Casimir weights, `n(n + 2)`. The Wilson weights at weak coupling
+**Reading.** (In Lean since 2026-12-22: the continuum limit of the torus onto the heat-kernel weights, `RH.YangMillsTheta.tendsto_torus`; the rest of this paragraph is not.) The heat-kernel weights are Casimir weights, `n(n + 2)`. The Wilson weights at weak coupling
 expand as `1 − k(k + 2)η²/6` (§5.5), so to leading order the Wilson torus near the bridge is the heat-kernel torus with
 `c/4 = η²/6`. They differ from `η⁴` on, with the sign fixed by Theorem A.
 
