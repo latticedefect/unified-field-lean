@@ -14,6 +14,7 @@ import Vendor.Whole.Dec21.FrontierDeSitter.ReferenceMoments
 import Vendor.Whole.Dec21.FrontierDeSitter.ReferencePotential
 import Vendor.Whole.Dec21.FrontierDeSitter.VacuumUniverse
 import Vendor.Whole.Dec21.FrontierDeSitter.WallFlux
+import Vendor.Whole.Dec21.FrontierDeSitter.WallLattice
 import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 
 #print axioms RH.DeSitterWell.radial_eq_pot
@@ -310,3 +311,19 @@ import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 #print axioms RH.HartnollTurokVacuum.universe_of_weight
 #print axioms RH.HartnollTurokVacuum.certified_waves
 #print axioms RH.HartnollTurokVacuum.certified_mirror
+#print axioms RH.WallLattice.energies_are_walls
+#print axioms RH.WallLattice.wall_gram
+#print axioms RH.WallLattice.null_root
+#print axioms RH.WallLattice.gauge_wall
+#print axioms RH.WallLattice.twoReflections_spec
+#print axioms RH.WallLattice.balance_parabolic
+#print axioms RH.WallLattice.parabolic_pairing
+#print axioms RH.WallLattice.split_gram
+#print axioms RH.WallLattice.split_mem
+#print axioms RH.WallLattice.split_span
+#print axioms RH.WallLattice.walls_in_lattice
+#print axioms RH.WallLattice.fluxes_in_E8
+#print axioms RH.WallLattice.flux_words
+#print axioms RH.WallLattice.flux_words_span
+#print axioms RH.WallLattice.glide_pairs
+#print axioms RH.WallLattice.stiff_direction

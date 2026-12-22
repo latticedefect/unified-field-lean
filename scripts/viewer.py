@@ -292,6 +292,7 @@ AREA_OF_PREFIX = {
     'RH.ReferenceWell': 4,
     'RH.VacuumUniverse': 3,
     'RH.HartnollTurokVacuum': 3,
+    'RH.WallLattice': 9,
     'RH.HeckeTau': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,

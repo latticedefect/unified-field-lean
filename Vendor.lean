@@ -3627,6 +3627,7 @@ import Vendor.Whole.Dec21.FrontierDeSitter.ReferenceMoments
 import Vendor.Whole.Dec21.FrontierDeSitter.ReferencePotential
 import Vendor.Whole.Dec21.FrontierDeSitter.VacuumUniverse
 import Vendor.Whole.Dec21.FrontierDeSitter.WallFlux
+import Vendor.Whole.Dec21.FrontierDeSitter.WallLattice
 import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS

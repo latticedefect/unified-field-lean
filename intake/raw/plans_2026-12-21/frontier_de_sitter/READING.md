@@ -49,7 +49,7 @@ source matching and M-theory EFT power counting" (abstract). It is not a theorem
 | 4.8 | `a` and `ℓ_B` | as 1.2 |
 | 4.9–4.10 | the flux combinations `n_i = 2/3`, `g_eff = 79966` | Lean: `residual`, `residual_flux`, `residual_flux_min` for `n_i`; `g_eff` Tested by use |
 | 4.11–4.14 | shears and the exact flux mode | the shears are variables of `potential`; the flux mode is at its minimum, as in 4.15 |
-| 4.15–4.16 | the reference potential and the Casimir density | Lean: `refEnergy`, `casimirD`, `potential`, `potential_eq` |
+| 4.15–4.16 | the reference potential and the Casimir density | Lean: `refEnergy`, `casimirD`, `potential`, `potential_eq`; its terms as walls: `RH.WallLattice.energies_are_walls` |
 | 4.17 | positive mass of the wall amplitude `b` | Lean: `height_amplitude`, `b = 0` at the minimum |
 | 4.18 | the radial coordinate `ρ` | as 1.3 |
 | 4.19 | `𝒜/ρ¹⁸ − ℬ/ρ²¹ + 𝒞/ρ²⁴` | Lean: `radial_eq_pot`, `pot_hecke`; it is Boyle–Turok's Friedmann polynomial, `RH.HartnollTurokVacuum.pot_turning` |

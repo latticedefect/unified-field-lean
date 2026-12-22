@@ -1543,3 +1543,4 @@ Vendor.Whole.Dec21.FrontierDeSitter.ReferenceGain	Vendor/Whole/Dec21/FrontierDeS
 Vendor.Whole.Dec21.FrontierDeSitter.ReferenceMinimum	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceMinimum.lean		.			
 Vendor.Whole.Dec21.FrontierDeSitter.VacuumUniverse	Vendor/Whole/Dec21/FrontierDeSitter/VacuumUniverse.lean		.			
 Vendor.Whole.Dec21.FrontierDeSitter.HartnollTurokVacuum	Vendor/Whole/Dec21/FrontierDeSitter/HartnollTurokVacuum.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.WallLattice	Vendor/Whole/Dec21/FrontierDeSitter/WallLattice.lean		.			

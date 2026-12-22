@@ -2,11 +2,11 @@
 
 Tom, 2026-12-21: pasted arXiv:2612.30255 (De Luca, Silverstein, Torroba, *A Frontier de Sitter model in M theory*), then
 "read then apply to lean here"; then, on the reference minimum as a certificate, "Build it", "should be in lean", and "how does
-this connect with my space time lean". Every numbered equation is accounted for in `READING.md`.
+this connect with my space time lean"; then "don't we have more stuff with hartnold turok and" and "think about this more". Every numbered equation is accounted for in `READING.md`.
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/FrontierDeSitter/`, 294 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
+`Vendor/Whole/Dec21/FrontierDeSitter/`, 310 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
 
 | Module | Namespace | Theorems | On |
 |---|---|---|---|
@@ -14,6 +14,8 @@ this connect with my space time lean". Every numbered equation is accounted for 
 | `WallFlux` | `RH.WallFlux` | 39 | `RH.HeckeGauge.centreSU3`, the record's `E8` (`RH.GluedGenus.InE8Dbl`, `e8RootsDbl`) |
 | `ReferencePotential`, `ReferenceLattice`, `WindingTail`, `ReferenceJet`, `ReferenceMoments`, `MomentValues1`, `MomentValues2`, `ReferenceCentre`, `ReferenceCasimir`, `ReferenceForm`, `ReferenceChart`, `ReferenceGain`, `ReferenceMinimum` | `RH.ReferenceWell` | 213 | Mathlib only |
 | `VacuumUniverse` | `RH.VacuumUniverse` | 5 | `RH.ReferenceWell`, `RH.FriedmannBilliard`, `RH.BilliardBound` (`table`) |
+| `HartnollTurokVacuum` | `RH.HartnollTurokVacuum` | 11 | `RH.HartnollTurok`, `RH.TurokRecent`, `RH.HorizonFreeEnergy` (`mp5`), `RH.VacuumUniverse` |
+| `WallLattice` | `RH.WallLattice` | 16 | `RH.ReferenceWell`, `RH.ModularHole`, `RH.Connect.Octavians.cartanE8`, `RH.OpenAIERH.Tensor.rmWord` |
 
 ## 1. The potential is a Hecke factor (`HeckeWell`)
 
@@ -89,6 +91,41 @@ Tom: "don't we have more stuff with hartnold turok and". The first pass wired on
   `2.06·10¹⁷` and `2.08·10¹⁷` (`certified_mirror`).
 
 These are identities on one quadratic. They do not say the internal volume and the scale factor are the same field.
+
+## 6. The energies are roots of the octonionic billiard (`WallLattice`, `RH.WallLattice`, 16 theorems)
+
+Tom: "think about this more". The earlier joins use the potential's quadratic; this one uses its exponents. Near a spacelike
+singularity eleven-dimensional supergravity is a billiard in ten logarithmic scale factors with walls the roots of `E₁₀`
+([Damour–Henneaux](https://arxiv.org/abs/hep-th/0012172), [Damour–Henneaux–Nicolai](https://arxiv.org/abs/hep-th/0212256)). That is
+the `𝕆` rung of the ladder in `RH.SelbergHalf.ladder_axes`; the even Weyl group is `PSL₂` of the integral octonions
+([Feingold–Kleinschmidt–Nicolai](https://arxiv.org/abs/0805.3018)). Each energy term of the paper's eq. 4.15 is a wall
+(`energies_are_walls`), and walls pair by `∑ wᵢw′ᵢ − (∑ w)(∑ w′)/9`.
+
+- **The classical energies have norm 2** (`wall_gram`): curvature and the four fluxes, pairwise orthogonal except that
+  curvature and the flux sourced by the five-planes pair to `−2`.
+- **The five-planes are a null root** (`null_root`): curvature plus sourced flux is `δ`, null and orthogonal to all five,
+  and the tension is `δ/2`.
+- **Why the first balance is extremal** (`balance_parabolic`, `parabolic_pairing`): the product of the reflections in two
+  norm-2 walls that pair to `t` has trace `t² − 2`; at `t = −2` it is parabolic, whose hole (`RH.ModularHole`) is extremal.
+  `RH.DeSitterWell.first_balance_extremal` is that balance on the coefficients.
+- **The lattice of walls is `E₈ ⊕ U`** (`split_gram`, `split_mem`, `split_span`), with the record's `cartanE8` and `δ` in `U`.
+  The four fluxes are roots of that `E₈` with no part in `U`; the curvature is `δ` minus the sourced flux (`fluxes_in_E8`).
+- **The four fluxes are code words** (`flux_words`, `flux_words_span`): on the cube `(space, F, X, V, Y, U, W, Z)` they are
+  weight-4 words of `RH.OpenAIERH.Tensor.rmWord` and span the words that vanish at `Z`. The pairs exchanged by the paper's
+  glides are antipodes (`glide_pairs`).
+- **The certified minimum** (`stiff_direction`): its stiffest direction `RH.ReferenceWell.sV` is the curvature wall minus the
+  sourced-flux wall.
+- The magnetic energy of the `E8` wall has norm 1, so it is not a root of the lattice (`gauge_wall`).
+
+Prior art: real roots as fluxes and null roots as branes is
+[Brown–Ganor–Helfgott](https://arxiv.org/abs/hep-th/0401053); null roots as the twisted-sector branes of `ℤ₂` orbifolds is
+[Brown–Ganguli–Ganor–Helfgott](https://arxiv.org/abs/hep-th/0409037). Both were
+seen as search results, not read in full. The computation for this vacuum is here; whether it is new was not established.
+
+Limits: this classifies the exponents of the energy terms. It does not say that the vacuum is near a singularity, that
+M-theory has an `E₁₀` symmetry, or that the `E₈` of the wall lattice is the gauge `E8` of the Hořava–Witten wall. That the
+walls of the full theory generate `E₁₀` is taken from the literature. Quick tests: `scratch/check_roots.py`,
+`scratch/e10_split.sage` (the splitting was found there; the Lean checks it).
 
 ## Quick test (`scratch/check_wells.py`, output `check_wells.out`; not a receipt)
 
