@@ -6,6 +6,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
 import Vendor.Whole.Dec22.HartnollAdelic.SO3Torus
 import Vendor.Whole.Dec22.HartnollAdelic.WaveGlue
 import Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke
+import Vendor.Whole.Dec22.HartnollAdelic.Slices
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -90,3 +91,37 @@ import Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke
 #print axioms RH.QuaternionRung.eisenstein_hecke
 #print axioms RH.QuaternionRung.ints_hecke
 #print axioms RH.QuaternionRung.bianchi_generators
+#print axioms RH.QuaternionRung.isPlane_re
+#print axioms RH.QuaternionRung.isPlane_cx
+#print axioms RH.QuaternionRung.isPlane_eis
+#print axioms RH.QuaternionRung.conj_entry
+#print axioms RH.QuaternionRung.herm_entry
+#print axioms RH.QuaternionRung.act_plane
+#print axioms RH.QuaternionRung.heckeOp_slice
+#print axioms RH.QuaternionRung.reps_plane
+#print axioms RH.QuaternionRung.ints_isRe
+#print axioms RH.QuaternionRung.gaussian_isCx
+#print axioms RH.QuaternionRung.eisenstein_isEis
+#print axioms RH.QuaternionRung.ints_slice
+#print axioms RH.QuaternionRung.gaussian_slice
+#print axioms RH.QuaternionRung.eisenstein_slice
+#print axioms RH.QuaternionRung.embed_isRe
+#print axioms RH.QuaternionRung.realMat_mul
+#print axioms RH.QuaternionRung.realMat_conjTranspose
+#print axioms RH.QuaternionRung.realMat_one
+#print axioms RH.QuaternionRung.delta_realMat
+#print axioms RH.QuaternionRung.herm_embed
+#print axioms RH.QuaternionRung.act_upper
+#print axioms RH.QuaternionRung.intMat_mul
+#print axioms RH.QuaternionRung.intMat_one
+#print axioms RH.QuaternionRung.intMat_injective
+#print axioms RH.QuaternionRung.inO_intMat
+#print axioms RH.QuaternionRung.delta_intMat
+#print axioms RH.QuaternionRung.exists_intMat
+#print axioms RH.QuaternionRung.intMat_rmat
+#print axioms RH.QuaternionRung.act_rmat
+#print axioms RH.QuaternionRung.gamOf_mem
+#print axioms RH.QuaternionRung.isReps_ints
+#print axioms RH.QuaternionRung.rmat_injOn
+#print axioms RH.QuaternionRung.ints_hecke_eq_billiard
+#print axioms RH.QuaternionRung.ints_hecke_slice_billiard

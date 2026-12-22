@@ -92,12 +92,14 @@ On the table:
 
 The joints that are open, each named in the Lean or the notes.
 
-1. **Ramanujan–Petersson for Hartnoll–Yang's wave**, `|λ_p| ≤ 2√p`. It is the hypothesis of `RH.Glue.wave_adelic`. It is
-   open for Maaß forms; the best known exponent, Kim–Sarnak's `7/64` (from memory), is not in Lean.
+1. **Ramanujan–Petersson for Hartnoll–Yang's wave**, `|λ_p| ≤ 2√p`. It is the hypothesis of `RH.Glue.wave_adelic`.
+   Checked 2026-12-22: it is open for Maaß forms, and the best accepted bound is Kim–Sarnak's exponent `7/64`, not in Lean.
+   A. Unterberger's preprints claim it for `SL(2, ℤ)` (arXiv:2004.00284, arXiv:2001.10956); no independent check was found.
 2. **Waves on the higher rungs.** Hecke operators exist on `ℍ³` and `ℍ⁵`, but no Laplacian eigenfunction there.
    Hartnoll–Yang say a Maaß version of their sigma model is forthcoming (2612.30019 §7); that would be the `GL₂` glue on the
    `ℝ` rung.
-3. **The slices.** That the `ℍ⁵` operators keep `ℍ²` and `ℍ³`, and agree there with `RH.BilliardBound`'s `T_p`.
+3. **The slices** (built after this file was first written): the `ℍ⁵` operators keep `ℍ²` and `ℍ³`, and on `ℍ²` the operator
+   of `Gam ℤ` is `RH.BilliardBound`'s `T_p` (`RH.QuaternionRung.ints_hecke_eq_billiard`, `ints_hecke_slice_billiard`).
 4. **The octavian rung's group.** A Hecke operator on `ℍ⁹` needs a replacement for matrices over a non-associative algebra.
 5. **Identifications that are not theorems** (`DICTIONARY.md` §5, `turok_cm_hartnoll_mp/NOTES.md`):
    - the M-theory internal volume as the scale factor;

@@ -3674,6 +3674,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
 import Vendor.Whole.Dec22.HartnollAdelic.OneCharacter
 import Vendor.Whole.Dec22.HartnollAdelic.SO3Torus
 import Vendor.Whole.Dec22.HartnollAdelic.ScatteringJoin
+import Vendor.Whole.Dec22.HartnollAdelic.Slices
 import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
 import Vendor.Whole.Dec22.HartnollAdelic.WaveGlue
 import Vendor.Whole.Dec22.HolePlacement.HolePlacement
