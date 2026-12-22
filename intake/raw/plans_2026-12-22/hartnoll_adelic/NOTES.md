@@ -18,7 +18,9 @@ hartnolds work".
 - Hartnoll's and Turok's arXiv listings, by author search, from 2024 on.
   - Turok: nothing after the six papers already read (`TUROK_RECENT_READING.md`).
   - Hartnoll: two new papers, read here: `READING_ADELIC.md` (Hartnoll–Yang, arXiv:2612.30019, 18 Dec) and
-    `READING_VEILED.md` (Hartnoll–Zhiboedov, arXiv:2611.41791, 30 Nov).
+    `READING_VEILED.md` (Hartnoll–Zhiboedov, arXiv:2611.41791, 30 Nov). The first pass used a fetch agent's equation
+    lists; on Tom's "did you read each ppaer in full" both were then read in full by me from the PDFs, and the readings
+    corrected (one wording fix, the additions under "Read in full" in each).
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 

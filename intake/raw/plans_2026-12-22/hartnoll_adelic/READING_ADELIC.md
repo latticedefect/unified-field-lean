@@ -6,12 +6,14 @@ reading: this one (18 Dec 2026, CC BY 4.0, 57 pages, 213 numbered equations) and
 (`READING_VEILED.md`). Neither number occurred anywhere in the repository before this file (`grep -rE '2612\.30019|2611\.41791'`).
 
 **How read.**
-- The equations' LaTeX was pulled from arXiv's HTML by a fetch agent, eqs. 1–189.
-- I read §1, §2 (to Thm 2.2), §7, Appendix C from eq. 189, and Appendices D and E myself, from the PDF's text (`pdftotext`).
-- Eqs. 190–213 are from my own reading.
+- The whole paper, read by me from the PDF's text (`pdftotext`, 57 pages): §§1–7, Appendices A–E, every numbered equation
+  (1)–(213). Not read: the figures (images) and the reference list past [14].
+- The LaTeX of eqs. 1–189 in the tables was first pulled from arXiv's HTML by a fetch agent; I checked each against the
+  PDF text on reading. Eqs. 190–213 are from my reading.
+- No equation of the agent's list was wrong. The additions from my reading are below the tables ("Read in full: what the
+  first pass did not have").
 - The PDF is not kept in the repository.
-- "—" means: not used in the record.
-- Lean names were read off the tree on 2026-12-22.
+- "—" means: not used in the record. Lean names were read off the tree on 2026-12-22.
 
 ## What the paper does
 
@@ -123,9 +125,26 @@ reading: this one (18 Dec 2026, CC BY 4.0, 57 pages, 213 numbered equations) and
 | (210)–(212) | `L^{(p)} ≤ 1/(1 − p^{1/2−s})²`; dominance of `ζ_O` for `s > s⋆ ≈ 1.8685` | `RH.HeckeHoles.edge_extremal` (the extremal hole bounds every over-extremal factor) |
 | (213) | the zeta model's momentum-space propagator `(e^{−τv²}ζ(s + iv)ζ(s − iv))^M` | — |
 
-## Not read
+## Read in full: what the first pass did not have
 
-- §§2.2 (after Thm 2.2) to 6, from the PDF myself. The equations there come from the fetch agent's HTML extraction; the
-  prose was read only where a table row needed it.
-- Appendix A after the proof of (17), and Appendix B's proofs.
-- The figures. Reference list beyond [1]–[14].
+- **§3.1, after eq. 26.** `Θ(z)` is the superpotential of `N = 1*` `SU(2)` Yang–Mills; `Γ₀(2)` is the part of its `S`-duality
+  group that fixes the Higgs vacuum. It also fixes the singularities of the `N = 2*` `SU(2)` Coulomb branch, and it appears
+  in the K3 twined elliptic genus. The paper asks whether the sigma model bears on these. The record's Yang–Mills
+  (`RH.YangMillsTheta`) is the 2D lattice theory; nothing in the record joins it to `Θ` or to `Γ₀(2)`.
+- **§3.1, eq. 25.** Poisson resummation gives the Fricke involution `Θ(−1/2z) = −2z²Θ(z)`, which is not in `Γ₀(2)`. With
+  translations it generates `Γ₀(2)`.
+- **§3.2.** All higher cusp forms of `Γ₀(2)` are `η(z)⁸η(2z)⁸` times a polynomial in `Θ` and `E₄`. App. B: the first nonzero
+  harmonic forms are at `ℓ = 6, 8` (one each) and `ℓ = 12` (two). This matches the quick test `scratch/hurwitz_zonal.out`:
+  zero at `ℓ = 2, 4, 10`, one form at 6 and at 8, a mixture of two at 12.
+- **§4.1.** The `(p + 1)p^{r−1}` primitive words of length `r` in the norm-`p` Hurwitz primes (no prime followed by its
+  conjugate) are the vertices at distance `r` on the `(p + 1)`-regular tree.
+- **App. A, proof of Thm 2.1.** Irreducible `q` of norm `p` up to left units ↔ left ideals `Oq` ↔ kernels of rank-one matrices
+  in `M₂(𝔽_p)` ↔ `ℙ¹(𝔽_p)`. This is the route of `RH.DLadder.Four.card_S_prime_vendored`.
+- **§5.3, footnote.** The Archimedean Green's function `∫dτ e^{−mτ}k_τ` in place of the heat kernel changes `e^{−τj(j+1)}`
+  into `1/(m² + j(j + 1))`.
+- **§5.5.** The large-`ℓ` statements rest on the CFKRS moment conjecture, as the paper says. The random-matrix limit is
+  `N = ⌊2 log((ℓ + 1)/(2√2 π))⌋`.
+- **§6.** The directed ("chiral") version of the zeta model gives `ζ^M` in place of `|ζ|^{2M}`.
+- **App. D.** The proof of eq. 106, `X′ = G(𝔸)/(T(ℝ) × ∏_p G(ℤ_p))`. The bound (210)–(212) behind `s⋆ ≈ 1.8685`.
+- **App. E.** The zeta model at `s < 1` is defined by continuing the momentum-space propagator (213) and then
+  transforming back. At `s = ½` that propagator decays like `e^{−|Δu′|/2}`.
