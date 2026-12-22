@@ -1,0 +1,5 @@
+hole 2 log-length 0.693147181 = log q 0.693147181 | covers modulo q: True
+hole 3 log-length 1.098612289 = log q 1.098612289 | covers modulo q: True
+hole 7 log-length 1.945910149 = log q 1.945910149 | covers modulo q: True
+hole 167 log-length 5.117993812 = log q 5.117993812 | covers modulo q: True
+modulo 2 and 3 together, an interval of log-length 0.01 covers all 300 radii tried; smallest |power of 2| that works, worst case over the radii: 116

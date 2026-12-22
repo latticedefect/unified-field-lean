@@ -1556,3 +1556,4 @@ Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit	Vendor/Whole/Dec22/YangMillsThe
 Vendor.Whole.Dec22.YangMillsTheta.AreaTransform	Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean		.			
 Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta	Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean		.			
 Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit	Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean		.			
+Vendor.Whole.Dec22.HolePlacement.HolePlacement	Vendor/Whole/Dec22/HolePlacement/HolePlacement.lean		.			
