@@ -7,7 +7,7 @@ this connect with my space time lean"; then "don't we have more stuff with hartn
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/FrontierDeSitter/`, 381 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
+`Vendor/Whole/Dec21/FrontierDeSitter/`, 400 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
 
 | Module | Namespace | Theorems | On |
 |---|---|---|---|
@@ -168,9 +168,9 @@ Limits: these are statements about the lattice of energy exponents and the Hurwi
 that of the residue field at 2; the same statement at every prime, and at 167 on the field of `frob167`, is §8.
 Quick tests: `scratch/e8_swap.py`, `scratch/e8_octavian.py`.
 
-## 8. The sheet swap is Frobenius at every ramified prime (`RamifiedFrobenius`, `RH.RamifiedFrobenius`, 21 theorems)
+## 8. The sheet swap is Frobenius at every ramified prime (`RamifiedFrobenius`, `RH.RamifiedFrobenius`, 40 theorems)
 
-Tom: "Prove it" (the statement of §7 at every prime, to reach `frob167`).
+Tom: "Prove it" (the statement of §7 at every prime, to reach `frob167`); "Build it on Lam0".
 
 - **Every order, every prime** (`star_frobenius`): for a subring `O` of any `ℍ[ℚ, c₁, c₂]` with integral traces and norms,
   and a ring map `ρ` from `O` to a field of characteristic `p` whose kernel has traces in `pℤ`, `ρ(x̄) = ρ(x)^p`. Behind it:
@@ -179,14 +179,21 @@ Tom: "Prove it" (the statement of §7 at every prime, to reach `frob167`).
   `𝔽_p[i] = 𝔽_{p²}` is a ring map (`resid`, `resid_surjective`) whose kernel is FLT's `normIdeal Λ₁ p`, the prime `jΛ₁`
   (`ker_resid`, through `normIdeal_Lam1_vendored`); `j` has norm `p` and square `−p` (`jB_prime`). The sheet swap is
   Frobenius (`family_star`), and so is Atkin–Lehner: `j x = y j` with `ρ y = ρ(x)^p` (`family_atkinLehner`).
+- **The family `p = 3m + 2`, `p` odd**, on the tree's order `Λ₀ = ℤ⟨1, (1 + i)/2, (j + k)/2, (i + k)/3⟩` of `ℍ[ℚ, −3, −p]`
+  (`RH.Thesis.Ricci.CMOrders.Lam0`): the residue map `resid0` onto `𝔽_p[√−3] = 𝔽_{p²}` reads `re x + imI x · √−3` mod `p`; it is
+  a ring map, onto (`resid0_surjective`), with kernel FLT's `normIdeal Λ₀ p` (`ker_resid0`, through `normIdeal_Lam0_vendored`);
+  the sheet swap and Atkin–Lehner (`j x = y j`, `j² = −p`, `jA_prime`) are both `z ↦ z^p` (`family0_star`,
+  `family0_atkinLehner`).
+- **Which primes** (`ramified1`, `ramified0`, `maximal1`, `maximal0`, `covers`): both algebras are definite and ramified
+  exactly at `p` (`RH.CdData`), and both orders are maximal there (`RH.MaximalLam1`, `RH.MaximalLam0`). With the Hurwitz order at 2, the two families reach every prime `p` with `p % 12 ≠ 1`.
 - **At 167** (`frob167_frobenius`): `Λ₁` at `m = 41` is maximal (`RH.Order167.isMaximalOrder_Lam1_41`); its residue map
   lands on `RH.SupersingularJ.F = 𝔽₁₆₇[i]`, the field of the fifteen supersingular `j`-invariants; there the sheet swap and
   Atkin–Lehner are `z ↦ z¹⁶⁷`, which permutes the fifteen as `frob167` (`RH.SupersingularJ.frob_pow`).
 
 The case `p = 2` is `RH.FluxQuaternion.swap_frobenius` on the Hurwitz order.
 
-Limits: `star_frobenius` takes the residue map as input. It is constructed here only for `p ≡ 3 mod 4` and, in §7, at 2;
-for `p ≡ 1 mod 4` the maximal order has another shape and no residue map is built. At 167 the join is one field and one
+Limits: `star_frobenius` takes the residue map as input. It is constructed here for `p ≡ 3 mod 4`, for odd `p ≡ 2 mod 3`
+and, in §7, at 2; for `p ≡ 1 mod 12` no residue map is built. At 167 the join is one field and one
 automorphism: the sheet swap on the order's residues and `frob167` on the `j`-invariants are the same `z ↦ z¹⁶⁷` on
 `𝔽₁₆₇[i]`. That the fifteen cells are the ideal classes of `Λ₁` with Atkin–Lehner acting on classes as `frob167` is
 Deuring's correspondence, the open input of `RH.Thesis.Bridge167`; it is not proved here.
