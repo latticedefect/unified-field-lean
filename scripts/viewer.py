@@ -298,6 +298,7 @@ AREA_OF_PREFIX = {
     'RH.PizerOrder': 9,
     'RH.FluxQuantumNumbers': 9,
     'RH.QuaternionRung': 4,
+    'RH.MigdalJoin': 4, 'YMCentre': 4, 'YMIRBasin': 4, 'StatementsV3': 4,
     'RH.HeckeTau': 5,
     'RH.ZetaLadder': 5,
     'RH.AlphaDigits': 4,

@@ -44,7 +44,7 @@ How Seth's route was built, and where it departs from his page 2:
 the math"): `Vendor/Whole/Dec18/SethWilsonNotes/WilsonLoops.lean`, `RH.WilsonLoops`, 19 theorems, 7 definitions and
 1 structure. Axioms are in the same `axioms.out`.
 
-His 2D pieces were rebuilt on our objects; his tree was not imported. Everything goes through the SU(2) character
+His 2D pieces were rebuilt on our objects. 34 of his modules were later moved into the tree as well, and `MigdalJoin` joins them to these (last section). Everything goes through the SU(2) character
 product formula on the class angle, `½∫₋₁¹ U_k(cos α cos β − t sin α sin β) dt = U_k(cos α)U_k(cos β)/(k+1)`
 (`conjAvg_cu`). Its proof substitutes `t ↦ γ`, uses `U_k(cos γ) sin γ = sin((k+1)γ)`, and integrates the sine. It
 makes the spin ratio of a composed class law multiplicative, hence the area law.
@@ -110,5 +110,27 @@ class laws:
 - **Confinement.** The time defect is at most `2e^{−σ₁(L²−1)} s(1)`, which is `2 sech(η)^{L²−1} s(1)` at `β*(q)`.
 - **The Hecke torus.** The Hecke law gives an SO(3) torus at rate `log 3q`.
 
-Still cited, in ym_gap and here alike: the passage from the lattice measure to Migdal's expansion. The full write-up's
+The passage from the lattice measure to Migdal's expansion, cited in ym_gap, is proved on his moved-in modules (`RH.MigdalJoin.migdal_torus`, last section). The full write-up's
 §8 covers this (`paper/wilson_loops_2026-12-19.md`).
+
+## His modules in the tree, and the join (`Seth/`, `MigdalJoin`)
+
+Tom, 2026-12-22: "Build MigdalJoin", "Fix and regenerate". Written on 2026-12-19 and committed on 2026-12-22, after its one
+failing line (a repeated `rw … at *` in `latticeZ_eq`) was removed.
+- `Vendor/Whole/Dec18/SethWilsonNotes/Seth/`: 34 modules of his `yang-mills` branch at `a85548f47b` (`YMCentre.Toy2D`,
+  `YMCentre.Compactified`, `YMCentre.LogConvexGap`, `YMIRBasin.ConcreteHaar`, `StatementsV3`), 392 theorems, moved in
+  with their imports renamed. The seven with a copy in `ym_branch_a85548f47b/lean/src/` differ from it only in imports and one
+  docstring line (`Compactified/HopfHaar.lean`); the other 27 have no copy in the repository. `Toy2D/CentreDecay` is not
+  among them.
+- `Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean`, `RH.MigdalJoin`, 12 theorems, on his `Toy2D.Torus` and the record's
+  `RH.WilsonTorus`, `YangMills.TorusTwoD`, `RH.WilsonLoops`:
+  - his coefficients are the record's Wilson ratios, `ĉ_k(β) = κ_k(β) = W_k(β/2)` (`cHat_eq_decayRatio`,
+    `kappa_eq_decayRatio`; his plaquette weight is `e^{β·½ Re tr U}`, so his `β` is twice the record's);
+  - **Migdal's expansion on the lattice**: for the `(m + 1) × (n + 1)` torus with product Haar measure on SU(2),
+    `Z/Z_β^A = Σ_j W_j(β/2)^A` (`migdal_torus`), ym_gap's `TorusTwoD` with the Wilson weights; with the 't Hooft twist,
+    `Σ_k (−1)ᵏ W_k(β/2)^A` (`migdal_torus_twisted`);
+  - the lattice torus is confined at the string tension: its time defect at its own period is at most
+    `2 W₁(β/2)^{L² − 1} s(1)` (`latticeZ_eq`, `lattice_torus_P_le`);
+  - the conjugation average is the Haar Schur integral (`schur_eq_conjAvg`), and the one-link class law is the Haar plaquette
+    law (`wilsonLaw_eq_haar`).
+- Axioms: every one of the 404 theorems prints a subset of the standard three (`Axioms.lean`, `axioms.out`).
