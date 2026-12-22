@@ -13,10 +13,14 @@ import Theorems.Thm_RH_PhotonSector_chiNeg3_two
   `𝓞 K = ℤ + ℤε`, `N(m + nε) = m² + mn + n²` (`norm_pt`), the units are `ε^k` (`unit_eq_eps_pow`), multiplying by `ε` is the
   rotation `(m, n) ↦ (−n, m + n)` (`pt_mul_eps`), and every nonzero point has exactly one rotation in `{m ≥ 1, n ≥ 0}`
   (`exists_rot`, `rot_unique`). Ideals are principal (Mathlib's `three_pid`).
-* **The sector is the cone plus its edge** (`sector_split`): the edge `n = 0` carries `ζ(2s)`.
+* **The sector is the cone plus its edge** (`tsum_split`, `tsum_sec_eq`): the edge `n = 0` carries `ζ(2s)`.
+* **One unit of `ℤ/3` flux** (`twisted_eq`): the weighted cone sum is `½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]`.
+  With `λ = 1 + ε` of norm 3, the ideals of norm `3M` are `(λ)` times those of norm `M` (`card_ideals_three_mul`), so the norms
+  divisible by 3 sum to `3^{−s} ζ_K` (`hasSum_sec_d3`); on the edge `3 ∣ m²` exactly when `3 ∣ m`, giving `3^{−2s} ζ(2s)`
+  (`hasSum_edge_d3`).
 
 On the proof path: closes the named input of `RH.SU3Torus.mellin_su3Torus_of_count`, so the SU(3) torus reaches `ζ L(χ₋₃)` with
-no hypothesis.
+no hypothesis, with and without flux (`mellin_su3Torus_eq`, `mellin_su3TorusTwisted_eq`).
 -/
 
 set_option autoImplicit false
@@ -453,44 +457,50 @@ theorem hasSum_sec_dedekindZeta {s : ℂ} (hs : 1 < s.re) :
   rw [NumberField.dedekindZeta, LSeries, h2.tsum_eq]
   exact (summable_sec hs).hasSum
 
+theorem shift_inj : Function.Injective fun p : ℕ × ℕ => (p.1, p.2 + 1) := fun p q h => by
+  simp only [Prod.mk.injEq, add_left_inj] at h
+  exact Prod.ext h.1 h.2
+
+/-- **A sum over the sector is its edge `n = 0` plus its cone `n ≥ 1`.** -/
+theorem tsum_split (F : ℕ × ℕ → ℂ) (hF : Summable F) :
+    ∑' p : ℕ × ℕ, F p = ∑' a : ℕ, F (a, 0) + ∑' p : ℕ × ℕ, F (p.1, p.2 + 1) := by
+  have hedge : Summable fun a : ℕ => F (a, 0) :=
+    hF.comp_injective (i := fun a : ℕ => (a, 0)) fun _ _ h => (Prod.mk.inj h).1
+  have hcone : Summable fun p : ℕ × ℕ => F (p.1, p.2 + 1) := hF.comp_injective shift_inj
+  have hcone2 : Summable fun a : ℕ => ∑' b : ℕ, F (a, b + 1) := hcone.prod
+  calc ∑' p : ℕ × ℕ, F p = ∑' a : ℕ, ∑' b : ℕ, F (a, b) := hF.tsum_prod' fun a => hF.prod_factor a
+    _ = ∑' a : ℕ, (F (a, 0) + ∑' b : ℕ, F (a, b + 1)) :=
+          tsum_congr fun a => (hF.prod_factor a).tsum_eq_zero_add
+    _ = ∑' a : ℕ, F (a, 0) + ∑' a : ℕ, ∑' b : ℕ, F (a, b + 1) := hedge.tsum_add hcone2
+    _ = ∑' a : ℕ, F (a, 0) + ∑' p : ℕ × ℕ, F (p.1, p.2 + 1) := by
+          rw [hcone.tsum_prod' fun a => hcone.prod_factor a]
+
+theorem summable_edge {s : ℂ} (hs : 1 < s.re) : Summable fun a : ℕ => ((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s) :=
+  (summable_sec hs).comp_injective (i := fun a : ℕ => (a, 0)) fun _ _ h => (Prod.mk.inj h).1
+
+/-- **The edge `n = 0` carries `ζ(2s)`**: its norms are the squares `m²`. -/
+theorem tsum_edge {s : ℂ} (hs : 1 < s.re) :
+    ∑' a : ℕ, ((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s) = riemannZeta (2 * s) := by
+  have h2 : 1 < (2 * s).re := by
+    rw [show (2 * s).re = 2 * s.re by simp]
+    linarith
+  rw [zeta_eq_tsum_one_div_nat_add_one_cpow h2]
+  refine tsum_congr fun a => ?_
+  have hne : ((a + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero a
+  have e : ((eisNorm (a + 1) 0 : ℕ) : ℂ) = ((a + 1 : ℕ) : ℂ) * ((a + 1 : ℕ) : ℂ) := by
+    unfold eisNorm
+    push_cast
+    ring
+  rw [e, Complex.natCast_mul_natCast_cpow, ← Complex.cpow_add _ _ hne, one_div, ← Complex.cpow_neg]
+  push_cast
+  congr 1
+  ring
+
 /-- **The sector is the cone plus its edge**: `Σ_{m ≥ 1, n ≥ 0} = Σ_{m, n ≥ 1} + ζ(2s)`. -/
 theorem tsum_sec_eq {s : ℂ} (hs : 1 < s.re) :
     ∑' p : ℕ × ℕ, ((eisNorm (p.1 + 1) p.2 : ℕ) : ℂ) ^ (-s) = eisSum s + riemannZeta (2 * s) := by
-  have hf := summable_sec hs
-  have hedge : Summable fun a : ℕ => ((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s) :=
-    hf.comp_injective (i := fun a : ℕ => (a, 0)) fun a b h => (Prod.mk.inj h).1
-  have hcone : Summable fun p : ℕ × ℕ => ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s) :=
-    hf.comp_injective (i := fun p : ℕ × ℕ => (p.1, p.2 + 1)) fun p q h => by
-      simp only [Prod.mk.injEq, add_left_inj] at h
-      exact Prod.ext h.1 h.2
-  have hcone2 : Summable fun a : ℕ => ∑' b : ℕ, ((eisNorm (a + 1) (b + 1) : ℕ) : ℂ) ^ (-s) := hcone.prod
-  have hrow : ∀ a : ℕ, ∑' b : ℕ, ((eisNorm (a + 1) b : ℕ) : ℂ) ^ (-s) =
-      ((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s) + ∑' b : ℕ, ((eisNorm (a + 1) (b + 1) : ℕ) : ℂ) ^ (-s) :=
-    fun a => (hf.prod_factor a).tsum_eq_zero_add
-  have hζ : ∑' a : ℕ, ((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s) = riemannZeta (2 * s) := by
-    have h2 : 1 < (2 * s).re := by
-      rw [show (2 * s).re = 2 * s.re by simp]
-      linarith
-    rw [zeta_eq_tsum_one_div_nat_add_one_cpow h2]
-    refine tsum_congr fun a => ?_
-    have hne : ((a + 1 : ℕ) : ℂ) ≠ 0 := by exact_mod_cast Nat.succ_ne_zero a
-    have e : ((eisNorm (a + 1) 0 : ℕ) : ℂ) = ((a + 1 : ℕ) : ℂ) * ((a + 1 : ℕ) : ℂ) := by
-      unfold eisNorm
-      push_cast
-      ring
-    rw [e, Complex.natCast_mul_natCast_cpow, ← Complex.cpow_add _ _ hne, one_div, ← Complex.cpow_neg]
-    push_cast
-    congr 1
-    ring
-  calc ∑' p : ℕ × ℕ, ((eisNorm (p.1 + 1) p.2 : ℕ) : ℂ) ^ (-s)
-      = ∑' a : ℕ, ∑' b : ℕ, ((eisNorm (a + 1) b : ℕ) : ℂ) ^ (-s) := hf.tsum_prod' fun a => hf.prod_factor a
-    _ = ∑' a : ℕ, (((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s) +
-          ∑' b : ℕ, ((eisNorm (a + 1) (b + 1) : ℕ) : ℂ) ^ (-s)) := tsum_congr hrow
-    _ = ∑' a : ℕ, ((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s) +
-          ∑' a : ℕ, ∑' b : ℕ, ((eisNorm (a + 1) (b + 1) : ℕ) : ℂ) ^ (-s) := hedge.tsum_add hcone2
-    _ = riemannZeta (2 * s) + eisSum s := by
-          rw [hζ, eisSum, hcone.tsum_prod' fun a => hcone.prod_factor a]
-    _ = eisSum s + riemannZeta (2 * s) := add_comm _ _
+  rw [tsum_split _ (summable_sec hs), tsum_edge hs, add_comm]
+  rfl
 
 /-- **The Eisenstein count**: `Σ_{m,n ≥ 1} (m² + mn + n²)^{−s} = ζ(s) L(s, χ₋₃) − ζ(2s)` for `Re s > 1`, with `ζ L(χ₋₃)` the
 Dedekind zeta function of any `ℚ(ζ₃)`. -/
@@ -515,5 +525,243 @@ theorem mellin_su3Torus_eq {s : ℂ} (hs : 1 < s.re) :
     mellin (fun t => ((Real.exp (-t) * RH.SU3Torus.su3Torus t : ℝ) : ℂ)) s =
       Complex.Gamma s * 3 ^ s * (Leta0 s - riemannZeta (2 * s)) :=
   RH.SU3Torus.mellin_su3Torus_of_count eisensteinCount hs
+
+/-! ## One unit of `ℤ/3` flux: the closed form -/
+
+section Flux
+
+open RH.SU3Torus
+
+variable (K) in
+/-- `λ = 1 + ε`, of norm 3: it generates the prime of `𝓞 K` above 3. -/
+def lam : 𝓞 K := 1 + eps K
+
+theorem pt_mul_lam (m n : ℤ) : pt K m n * lam K = pt K (m - n) (m + 2 * n) := by
+  unfold pt lam
+  push_cast
+  linear_combination (n : 𝓞 K) * (eps_sq (K := K))
+
+theorem norm_lam : Algebra.norm ℤ (lam K) = 3 := by
+  rw [show lam K = pt K 1 1 by unfold lam pt; push_cast; ring, norm_pt]
+  norm_num
+
+theorem lam_ne_zero : lam K ≠ 0 := fun h => by
+  have := norm_lam (K := K)
+  rw [h, Algebra.norm_zero] at this
+  norm_num at this
+
+theorem absNorm_span_lam : absNorm (span {lam K}) = 3 := by
+  rw [absNorm_span_singleton, norm_lam]
+  rfl
+
+/-- **`3 ∣ N(x)` makes `λ` divide `x`**: `N(m + nε) ≡ (m − n)² mod 3`, and `(m − n)/3` gives the quotient. -/
+theorem exists_mul_lam (x : 𝓞 K) (h : (3 : ℤ) ∣ Algebra.norm ℤ x) : ∃ y, x = y * lam K := by
+  obtain ⟨m, n, rfl⟩ := exists_pt x
+  rw [norm_pt] at h
+  have h2 : (3 : ℤ) ∣ (m - n) ^ 2 := by
+    have e : (m - n) ^ 2 = m ^ 2 + m * n + n ^ 2 - 3 * (m * n) := by ring
+    rw [e]
+    exact dvd_sub h (dvd_mul_right 3 _)
+  obtain ⟨k, hk⟩ := Int.prime_three.dvd_of_dvd_pow h2
+  refine ⟨pt K (m - k) (-k), ?_⟩
+  rw [pt_mul_lam]
+  congr 1 <;> linarith
+
+/-- **Ideals of norm `3M` are `(λ)` times the ideals of norm `M`.** -/
+theorem card_ideals_three_mul (M : ℕ) :
+    Nat.card {I : Ideal (𝓞 K) // absNorm I = 3 * M} = Nat.card {I : Ideal (𝓞 K) // absNorm I = M} := by
+  symm
+  have hP : span {lam K} ≠ (0 : Ideal (𝓞 K)) := by
+    rw [Ideal.zero_eq_bot, Ne, Ideal.span_singleton_eq_bot]
+    exact lam_ne_zero
+  let F : {I : Ideal (𝓞 K) // absNorm I = M} → {I : Ideal (𝓞 K) // absNorm I = 3 * M} :=
+    fun I => ⟨span {lam K} * I.1, by rw [map_mul, absNorm_span_lam, I.2]⟩
+  refine Nat.card_congr (Equiv.ofBijective F ⟨fun I J h => ?_, fun J => ?_⟩)
+  · exact Subtype.ext (mul_left_cancel₀ hP (congrArg Subtype.val h))
+  · obtain ⟨J, hJ⟩ := J
+    have := IsCyclotomicExtension.Rat.three_pid K
+    obtain ⟨g, rfl⟩ : ∃ g, J = span {g} := ⟨_, (Ideal.span_singleton_generator J).symm⟩
+    have h3 : (3 : ℤ) ∣ Algebra.norm ℤ g := by
+      have h' : 3 ∣ (Algebra.norm ℤ g).natAbs := by
+        rw [absNorm_span_singleton] at hJ
+        rw [hJ]
+        exact dvd_mul_right 3 M
+      exact Int.ofNat_dvd_left.2 h'
+    obtain ⟨y, rfl⟩ := exists_mul_lam g h3
+    have hJ' : span {y * lam K} = span {lam K} * span {y} := by
+      rw [mul_comm y, Ideal.span_singleton_mul_span_singleton]
+    have hy : absNorm (span {y}) = M := by
+      rw [hJ', map_mul, absNorm_span_lam] at hJ
+      omega
+    exact ⟨⟨span {y}, hy⟩, Subtype.ext hJ'.symm⟩
+
+/-- `1` on multiples of 3, `0` elsewhere. -/
+def d3 (N : ℕ) : ℂ := if 3 ∣ N then 1 else 0
+
+theorem fluxWeight_eq (N : ℕ) : fluxWeight N = 3 / 2 * d3 N - 1 / 2 := by
+  unfold fluxWeight d3
+  split_ifs <;> norm_num
+
+theorem hasSum_fiber_d3 (s : ℂ) (N : ℕ) :
+    HasSum (fun p : {p : ℕ × ℕ // eisNorm (p.1 + 1) p.2 = N} =>
+        d3 (eisNorm (p.1.1 + 1) p.1.2) * ((eisNorm (p.1.1 + 1) p.1.2 : ℕ) : ℂ) ^ (-s))
+      (LSeries.term (fun n => d3 n * (Nat.card {I : Ideal (𝓞 K) // absNorm I = n} : ℂ)) s N) := by
+  rcases Nat.eq_zero_or_pos N with rfl | hN
+  · have : IsEmpty {p : ℕ × ℕ // eisNorm (p.1 + 1) p.2 = 0} := ⟨fun p => (secNorm_pos p.1).ne' p.2⟩
+    rw [LSeries.term_zero]
+    exact hasSum_empty
+  have h := (hasSum_fiber (K := K) s N).mul_left (d3 N)
+  rw [LSeries.term_of_ne_zero hN.ne'] at h
+  have hf : (fun p : {p : ℕ × ℕ // eisNorm (p.1 + 1) p.2 = N} =>
+      d3 (eisNorm (p.1.1 + 1) p.1.2) * ((eisNorm (p.1.1 + 1) p.1.2 : ℕ) : ℂ) ^ (-s)) =
+      fun p => d3 N * ((eisNorm (p.1.1 + 1) p.1.2 : ℕ) : ℂ) ^ (-s) := funext fun p => by rw [p.2]
+  rw [hf, LSeries.term_of_ne_zero hN.ne', mul_div_assoc]
+  exact h
+
+/-- The Dedekind `L`-series of `K` term by term. -/
+theorem hasSum_term {s : ℂ} (hs : 1 < s.re) :
+    HasSum (fun N => LSeries.term (fun n => (Nat.card {I : Ideal (𝓞 K) // absNorm I = n} : ℂ)) s N)
+      (NumberField.dedekindZeta K s) := by
+  have h := (summable_sec hs).hasSum
+  rw [← (Equiv.sigmaFiberEquiv fun p : ℕ × ℕ => eisNorm (p.1 + 1) p.2).hasSum_iff] at h
+  have h2 := h.sigma (g := fun N => LSeries.term (fun n => (Nat.card {I : Ideal (𝓞 K) // absNorm I = n} : ℂ)) s N)
+    fun N => hasSum_fiber (K := K) s N
+  rw [NumberField.dedekindZeta, LSeries, h2.tsum_eq]
+  exact h2
+
+theorem term_three_mul (s : ℂ) (M : ℕ) :
+    LSeries.term (fun n => d3 n * (Nat.card {I : Ideal (𝓞 K) // absNorm I = n} : ℂ)) s (3 * M) =
+      (3 : ℂ) ^ (-s) * LSeries.term (fun n => (Nat.card {I : Ideal (𝓞 K) // absNorm I = n} : ℂ)) s M := by
+  rcases Nat.eq_zero_or_pos M with rfl | hM
+  · simp only [mul_zero, LSeries.term_zero]
+  have h3M : 3 * M ≠ 0 := by omega
+  have hd : d3 (3 * M) = 1 := by
+    unfold d3
+    rw [if_pos (dvd_mul_right 3 M)]
+  rw [LSeries.term_of_ne_zero h3M, LSeries.term_of_ne_zero hM.ne', card_ideals_three_mul, hd, one_mul, Nat.cast_mul,
+    Complex.natCast_mul_natCast_cpow, Nat.cast_ofNat, Complex.cpow_neg]
+  have h1 : (3 : ℂ) ^ s ≠ 0 := cpow_ne_zero' (by norm_num) s
+  have h2 : (M : ℂ) ^ s ≠ 0 := cpow_ne_zero' (by exact_mod_cast hM.ne') s
+  field_simp
+
+/-- **The norms divisible by 3 sum to `3^{−s} ζ_K`**: they are the norms of `(λ) I`. -/
+theorem hasSum_sec_d3 {s : ℂ} (hs : 1 < s.re) :
+    HasSum (fun p : ℕ × ℕ => d3 (eisNorm (p.1 + 1) p.2) * ((eisNorm (p.1 + 1) p.2 : ℕ) : ℂ) ^ (-s))
+      ((3 : ℂ) ^ (-s) * NumberField.dedekindZeta K s) := by
+  have hsum : Summable fun p : ℕ × ℕ => d3 (eisNorm (p.1 + 1) p.2) * ((eisNorm (p.1 + 1) p.2 : ℕ) : ℂ) ^ (-s) := by
+    refine Summable.of_norm_bounded (summable_norm_iff.2 (summable_sec hs)) fun p => ?_
+    rw [norm_mul]
+    refine mul_le_of_le_one_left (norm_nonneg _) ?_
+    unfold d3
+    split_ifs <;> simp
+  have h := hsum.hasSum
+  rw [← (Equiv.sigmaFiberEquiv fun p : ℕ × ℕ => eisNorm (p.1 + 1) p.2).hasSum_iff] at h
+  have h2 := h.sigma
+    (g := fun N => LSeries.term (fun n => d3 n * (Nat.card {I : Ideal (𝓞 K) // absNorm I = n} : ℂ)) s N)
+    fun N => hasSum_fiber_d3 (K := K) s N
+  have hinj : Function.Injective fun M : ℕ => 3 * M := fun a b h => by simp only at h; omega
+  have h3 : HasSum (fun N => LSeries.term (fun n => d3 n * (Nat.card {I : Ideal (𝓞 K) // absNorm I = n} : ℂ)) s N)
+      ((3 : ℂ) ^ (-s) * NumberField.dedekindZeta K s) := by
+    rw [← hinj.hasSum_iff]
+    · have hfun : ((fun N => LSeries.term (fun n => d3 n * (Nat.card {I : Ideal (𝓞 K) // absNorm I = n} : ℂ)) s N) ∘
+          fun M : ℕ => 3 * M) = fun M => (3 : ℂ) ^ (-s) *
+            LSeries.term (fun n => (Nat.card {I : Ideal (𝓞 K) // absNorm I = n} : ℂ)) s M :=
+        funext fun M => term_three_mul s M
+      rw [hfun]
+      exact (hasSum_term hs).mul_left _
+    · intro x hx
+      have h3 : ¬ 3 ∣ x := fun ⟨k, hk⟩ => hx ⟨k, hk.symm⟩
+      have hd : d3 x = 0 := by
+        unfold d3
+        rw [if_neg h3]
+      rcases eq_or_ne x 0 with rfl | hx0
+      · exact LSeries.term_zero _ _
+      · rw [LSeries.term_of_ne_zero hx0, hd, zero_mul, zero_div]
+  rw [← h2.unique h3]
+  exact hsum.hasSum
+
+/-- **The edge's norms divisible by 3 sum to `3^{−2s} ζ(2s)`**: `3 ∣ m²` exactly when `3 ∣ m`. -/
+theorem hasSum_edge_d3 {s : ℂ} (hs : 1 < s.re) :
+    HasSum (fun a : ℕ => d3 (eisNorm (a + 1) 0) * ((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s))
+      ((3 : ℂ) ^ (-s) * (3 : ℂ) ^ (-s) * riemannZeta (2 * s)) := by
+  have h := (summable_edge hs).hasSum
+  rw [tsum_edge hs] at h
+  have hinj : Function.Injective fun k : ℕ => 3 * k + 2 := fun a b h => by simp only at h; omega
+  rw [← hinj.hasSum_iff]
+  · have hfun : ((fun a : ℕ => d3 (eisNorm (a + 1) 0) * ((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s)) ∘ fun k : ℕ => 3 * k + 2) =
+        fun k => (3 : ℂ) ^ (-s) * (3 : ℂ) ^ (-s) * ((eisNorm (k + 1) 0 : ℕ) : ℂ) ^ (-s) := by
+      funext k
+      simp only [Function.comp_apply]
+      have e : eisNorm (3 * k + 2 + 1) 0 = 3 * (3 * eisNorm (k + 1) 0) := by
+        unfold eisNorm
+        ring
+      have hd : d3 (3 * (3 * eisNorm (k + 1) 0)) = 1 := by
+        unfold d3
+        rw [if_pos (dvd_mul_right 3 _)]
+      rw [e, hd, one_mul, Nat.cast_mul, Complex.natCast_mul_natCast_cpow, Nat.cast_mul,
+        Complex.natCast_mul_natCast_cpow, Nat.cast_ofNat]
+      ring
+    rw [hfun]
+    exact h.mul_left _
+  · intro a ha
+    have h3 : ¬ 3 ∣ eisNorm (a + 1) 0 := by
+      intro h
+      have e : eisNorm (a + 1) 0 = (a + 1) ^ 2 := by
+        unfold eisNorm
+        ring
+      rw [e] at h
+      have := Nat.prime_three.dvd_of_dvd_pow h
+      exact ha ⟨(a + 1) / 3 - 1, show 3 * ((a + 1) / 3 - 1) + 2 = a by omega⟩
+    show d3 _ * _ = 0
+    unfold d3
+    rw [if_neg h3, zero_mul]
+
+/-- **The cone's norms divisible by 3** sum to `3^{−s} ζ L(χ₋₃) − 3^{−2s} ζ(2s)`. -/
+theorem tsum_cone_d3 (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K] {s : ℂ} (hs : 1 < s.re) :
+    ∑' p : ℕ × ℕ, d3 (eisNorm (p.1 + 1) (p.2 + 1)) * ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s) =
+      (3 : ℂ) ^ (-s) * Leta0 s - (3 : ℂ) ^ (-s) * (3 : ℂ) ^ (-s) * riemannZeta (2 * s) := by
+  have hsec := hasSum_sec_d3 (K := K) hs
+  have hsplit : ∑' p : ℕ × ℕ, d3 (eisNorm (p.1 + 1) p.2) * ((eisNorm (p.1 + 1) p.2 : ℕ) : ℂ) ^ (-s) =
+      ∑' a : ℕ, d3 (eisNorm (a + 1) 0) * ((eisNorm (a + 1) 0 : ℕ) : ℂ) ^ (-s) +
+        ∑' p : ℕ × ℕ, d3 (eisNorm (p.1 + 1) (p.2 + 1)) * ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s) :=
+    tsum_split _ hsec.summable
+  rw [hsec.tsum_eq, (hasSum_edge_d3 hs).tsum_eq, dedekindZeta_eq_leta0 (K := K) hs] at hsplit
+  linear_combination -hsplit
+
+/-- **The flux closed form**: with one unit of `ℤ/3` flux the SU(3) lattice sum is
+`½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]` for `Re s > 1`. -/
+theorem twisted_eq (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K] {s : ℂ} (hs : 1 < s.re) :
+    ∑' p : ℕ × ℕ, fluxWeight (eisNorm (p.1 + 1) (p.2 + 1)) * ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s) =
+      ((3 : ℂ) ^ (1 - s) - 1) * Leta0 s / 2 + (1 - (3 : ℂ) ^ (1 - 2 * s)) * riemannZeta (2 * s) / 2 := by
+  have hc : Summable fun p : ℕ × ℕ => ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s) :=
+    (summable_sec hs).comp_injective (i := fun p : ℕ × ℕ => (p.1, p.2 + 1)) shift_inj
+  have hd : Summable fun p : ℕ × ℕ =>
+      d3 (eisNorm (p.1 + 1) (p.2 + 1)) * ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s) :=
+    (hasSum_sec_d3 (K := K) hs).summable.comp_injective (i := fun p : ℕ × ℕ => (p.1, p.2 + 1)) shift_inj
+  have e : ∀ p : ℕ × ℕ, fluxWeight (eisNorm (p.1 + 1) (p.2 + 1)) * ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s) =
+      3 / 2 * (d3 (eisNorm (p.1 + 1) (p.2 + 1)) * ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s)) -
+        1 / 2 * ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s) := fun p => by
+    rw [fluxWeight_eq]
+    ring
+  have hE : ∑' p : ℕ × ℕ, ((eisNorm (p.1 + 1) (p.2 + 1) : ℕ) : ℂ) ^ (-s) = Leta0 s - riemannZeta (2 * s) :=
+    eisSum_eq K hs
+  rw [tsum_congr e, (hd.mul_left _).tsum_sub (hc.mul_left _), tsum_mul_left, tsum_mul_left, tsum_cone_d3 K hs, hE]
+  have h1 : (3 : ℂ) ^ (1 - s) = 3 * (3 : ℂ) ^ (-s) := by
+    rw [sub_eq_add_neg, Complex.cpow_add _ _ (by norm_num), Complex.cpow_one]
+  have h2 : (3 : ℂ) ^ (1 - 2 * s) = 3 * ((3 : ℂ) ^ (-s) * (3 : ℂ) ^ (-s)) := by
+    rw [show 1 - 2 * s = 1 + (-s + -s) by ring, Complex.cpow_add _ _ (by norm_num), Complex.cpow_add _ _ (by norm_num),
+      Complex.cpow_one]
+  rw [h1, h2]
+  ring
+
+/-- **The SU(3) torus with one unit of `ℤ/3` flux**: its area transform is
+`Γ(s) 3^s · ½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]` for `Re s > 1`. -/
+theorem mellin_su3TorusTwisted_eq {s : ℂ} (hs : 1 < s.re) :
+    mellin (fun t => (Real.exp (-t) : ℂ) * su3TorusTwisted t) s =
+      Complex.Gamma s * 3 ^ s *
+        (((3 : ℂ) ^ (1 - s) - 1) * Leta0 s / 2 + (1 - (3 : ℂ) ^ (1 - 2 * s)) * riemannZeta (2 * s) / 2) := by
+  rw [mellin_su3TorusTwisted hs, @twisted_eq (CyclotomicField 3 ℚ) _ _ isCyclotomicExtension_three _ hs]
+
+end Flux
 
 end RH.EisensteinCount

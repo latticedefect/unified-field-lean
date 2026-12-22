@@ -16,7 +16,7 @@ AREAS = [
      'RH.AlpoClose', 'RH.KnotsPrimes', 'RH.DedekindLine', 'RH.Hub', 'RH.Stitch', 'RH.ConnectLeeYang', 'RH.Thesis.Transfer',
      'RH.Thesis.PhotonFree', 'RH.SelbergHalf']),
     ('gauge', 'Gauge theory', 'torus.html', ['RH.WilsonLoops', 'RH.WilsonBessel', 'RH.WilsonHecke', 'RH.WilsonEdgeODE', 'RH.WilsonTorus',
-     'RH.MigdalJoin', 'RH.ClassGaugeBridge', 'RH.HeckeGauge', 'RH.HeckeAngleLaw', 'RH.YangMillsTheta', 'RH.SU3Torus', 'YMCentre',
+     'RH.MigdalJoin', 'RH.ClassGaugeBridge', 'RH.HeckeGauge', 'RH.HeckeAngleLaw', 'RH.YangMillsTheta', 'RH.SU3Torus', 'RH.EisensteinCount', 'YMCentre',
      'YangMills', 'YMIRBasin', 'StatementsV3', 'RH.YMDictionary', 'RH.BrandtLoops', 'RH.TensorLoops']),
     ('holes', 'Black holes', 'physics.html', ['RH.HeckeHoles', 'RH.KerrCFT', 'RH.HorizonHecke', 'RH.HorizonFreeEnergy', 'RH.FabricEntropy',
      'RH.KerrComplexTime', 'RH.KerrOfRH', 'RH.HawkingPage', 'RH.HawkingRungs', 'RH.ModularHole', 'RH.ModularHoleZ', 'RH.LadderHoles',

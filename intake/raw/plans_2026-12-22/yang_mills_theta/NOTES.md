@@ -93,7 +93,7 @@ The continuum SU(3) torus of area `t` is defined by its heat-kernel sum over the
 
 What SU(3) adds over SU(2): SU(2)'s transform is `ζ(2s)` alone; SU(3)'s is the Dedekind zeta function of `ℚ(√−3)`, whose Euler
 factor at `p` depends on `p mod 3` (split for `p ≡ 1`, inert for `p ≡ 2`). With flux, SU(2) gave the factor `1 − 2^{1−2s}` at 2;
-SU(3) gives (quick test, from the count) `½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]`, a factor at 3.
+SU(3) gives `½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]`, a factor at 3 (proved in `EisensteinCount.lean`, below).
 
 The SU(3) lattice measure and its limit are not in Lean.
 
@@ -103,8 +103,8 @@ The SU(3) lattice measure and its limit are not in Lean.
 
 ## The Eisenstein count (`EisensteinCount.lean`; Tom, 2026-12-22: "Prove the count")
 
-`Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean`, namespace `RH.EisensteinCount`, 37 theorems; in `Axioms.lean` /
-`axioms.out` with the rest of the folder (110 theorems), all on `[propext, Classical.choice, Quot.sound]` or fewer.
+`Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean`, namespace `RH.EisensteinCount`, 56 theorems; in `Axioms.lean` /
+`axioms.out` with the rest of the folder (129 theorems), all on `[propext, Classical.choice, Quot.sound]` or fewer.
 `RH.EisensteinCount.eisensteinCount : RH.SU3Torus.EisensteinCount`, and `mellin_su3Torus_eq`: the area transform of the
 continuum SU(3) torus is `Γ(s) 3^s (ζ(s) L(s, χ₋₃) − ζ(2s))` for `Re s > 1`, with no hypothesis.
 
@@ -128,3 +128,17 @@ For any `K` with `IsCyclotomicExtension {3} ℚ K` (instantiated at Mathlib's `C
 
 One snag: the import closure makes `Classical.decEq` the `DecidableEq (Fin 2)` instance, so `Matrix.det_fin_two` does not match
 the norm's determinant directly; `norm_elt` restates it under that instance (`hdet`, by `convert`).
+
+**One unit of `ℤ/3` flux** (Tom, 2026-12-22: "Prove the flux closed form"). `twisted_eq`: for `Re s > 1`,
+`Σ_{m,n ≥ 1} w(N) N^{−s} = ½[(3^{1−s} − 1) ζ(s) L(s, χ₋₃) + (1 − 3^{1−2s}) ζ(2s)]`, `w(N) = 1` if `3 ∣ N` and `−½` otherwise; and
+`mellin_su3TorusTwisted_eq`: the area transform of the SU(3) torus with one unit of flux is `Γ(s) 3^s` times that. Since
+`w = (3/2)·[3 ∣ N] − ½`, it is `(3/2) A − ½ Σ_cone N^{−s}` with `A` the cone's norms divisible by 3:
+
+5. **Ideals of norm `3M` are `(λ)` times those of norm `M`** (`card_ideals_three_mul`), `λ = 1 + ε`, `N(λ) = 3`: `(m + nε)λ =
+   (m − n) + (m + 2n)ε` (`pt_mul_lam`), and `3 ∣ m² + mn + n²` forces `3 ∣ m − n`, so `λ` divides every element of norm
+   divisible by 3 (`exists_mul_lam`); ideals are principal, and `(λ)` cancels.
+6. **The sector's norms divisible by 3 sum to `3^{−s} ζ_K`** (`hasSum_sec_d3`): fibre by fibre the weighted sector sum is the
+   `L`-series of `[3 ∣ N]·#{I : N(I) = N}`, whose `3M`-th term is `3^{−s}` times the `M`-th term of `ζ_K` (`term_three_mul`).
+7. **The edge's** sum to `3^{−2s} ζ(2s)` (`hasSum_edge_d3`): `3 ∣ m²` exactly when `3 ∣ m`.
+8. `tsum_cone_d3`: `A = 3^{−s} ζ L(χ₋₃) − 3^{−2s} ζ(2s)`, by the split of the sector (`tsum_split`, any summable function on it).
+
