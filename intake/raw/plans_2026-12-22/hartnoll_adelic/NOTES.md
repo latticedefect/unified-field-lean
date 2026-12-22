@@ -71,6 +71,18 @@ measured. **Reading** means an identification, not proved.
 - `hurwitz_zonal.py` / `.out`: zonal harmonics, `y = (7, 3, 2, 1)`; stitch 10.
 - `ae3_walls.py` / `.out`: stitch 2.
 
+The symmetric-power door was built after that (Tom: "what if it is the vaccuum", "they are the same thing", "Build the
+door"): `SymPowerDoor.lean`, `RH.BilliardBound`, 11 theorems, 25 s; the folder's 170 theorems standard axioms or fewer. At
+`p` the wave has Satake parameters `α + β = λ_p/√p`, `αβ = 1` (`exists_satake`); its Hecke tower is the trace of the
+symmetric powers, `c_k = ∑_{j ≤ k} α^{k−j}β^j` (`towerC_eq_symTrace`). `SymTrivial p α β k`, every parameter of the `k`-th
+symmetric power at most `√p`, is the named input: Jacquet–Shalika's bound, which holds when the `k`-th symmetric power of the
+wave is a cusp form on `GL_{k+1}` (not statable in Lean here: no automorphic forms on `GL_{k+1}`; for Maaß forms known for
+`k ≤ 4`, Gelbart–Jacquet, Kim–Shahidi, Kim). Langlands' argument: `λ_p² ≤ 4p` exactly when `SymTrivial` holds at every `k`
+(`ramanujan_iff_symTrivial`); one `k` gives exponent `1/(2k)` (`symTrivial_pow`); `k = 1` is proved on the wave from
+`|λ_p| ≤ p + 1` (`symTrivial_one`, `wave_sym_door`); and Unterberger's weak Theorem 8.4 is the same input
+(`unterberger84_iff_symTrivial`). The vacuum and the rotation are one character at `θ` and `iη`; as bounds they agree only
+through every symmetric power.
+
 The wave's Hecke tower was then bounded unconditionally (Tom: "Bound the Hecke tower at p for the wave?"):
 `TowerBound.lean`, `RH.BilliardBound`, 11 theorems, 17 s; the folder's 159 theorems standard axioms or fewer. The bound
 that closes stitch 5, the tower a rotation `|a_k| ≤ (k + 1)√p^k`, is Ramanujan–Petersson at `p` (open). What is proved:
@@ -119,5 +131,7 @@ Stitch 1 was first compiled as a test, then moved into the tree as `RH.YangMills
   (`UnterbergerTower.lean`): its open input, the weak Theorem 8.4, is Ramanujan at `p` itself (`unterberger84_iff`). What would
   close it is an independent bound on `U^iψ`, the Hecke tower at `p` (`READING_UNTERBERGER.md` §5–6). Proved unconditionally:
   the tower is at most the vacuum's, `|a_k| ≤ 1 + p + ⋯ + p^k` (`TowerBound.lean`, Hecke's trivial bound `|λ_p| ≤ p + 1`). The
-  gap between the two is the exponent: the vacuum grows like `p^k`, a rotation like `√p^k`.
+  gap between the two is the exponent: the vacuum grows like `p^k`, a rotation like `√p^k`. Door to it
+  (`SymPowerDoor.lean`): Ramanujan at `p` ⟺ the trivial bound on every symmetric power of the wave (`ramanujan_iff_symTrivial`);
+  the first is proved (`symTrivial_one`); the input is that each symmetric power is a cusp form on `GL_{k+1}`.
 - `READING_ADELIC.md` lists what of 2612.30019 I did not read myself.

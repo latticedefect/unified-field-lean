@@ -99,7 +99,10 @@ The joints that are open, each named in the Lean or the notes.
    and its open input is Ramanujan at `p` (`unterberger84_iff`): the boost direction is the wave's decay toward the cusp, the
    other direction the Hecke tower of `RH.BoostRotation` (`READING_UNTERBERGER.md`). Proved without hypothesis: `‖T_p‖ ≤ p + 1`
    on the table, so `|λ_p| ≤ p + 1` and the wave's tower is at most the vacuum's, `|a_k| ≤ 1 + p + ⋯ + p^k`
-   (`RH.BilliardBound.norm_Hop_le`, `wave_tower_le_vacuum`): exponent `½` where Ramanujan is `0`.
+   (`RH.BilliardBound.norm_Hop_le`, `wave_tower_le_vacuum`): exponent `½` where Ramanujan is `0`. The door that closes the
+   gap is Langlands' (`RH.BilliardBound.ramanujan_iff_symTrivial`, `wave_sym_door`): Ramanujan at `p` exactly when the trivial
+   bound holds on every symmetric power of the wave; `k = 1` is proved; the input is functoriality of `Sym^k` to `GL_{k+1}`
+   (known for Maaß forms up to `k = 4`).
 2. **Waves on the higher rungs.** Hecke operators exist on `ℍ³` and `ℍ⁵`, but no Laplacian eigenfunction there.
    Hartnoll–Yang say a Maaß version of their sigma model is forthcoming (2612.30019 §7); that would be the `GL₂` glue on the
    `ℝ` rung.

@@ -9,6 +9,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke
 import Vendor.Whole.Dec22.HartnollAdelic.Slices
 import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
+import Vendor.Whole.Dec22.HartnollAdelic.SymPowerDoor
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -169,3 +170,14 @@ import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 #print axioms RH.BilliardBound.succ_le_boostChar
 #print axioms RH.BilliardBound.abs_heckePow_le_vacuum
 #print axioms RH.BilliardBound.wave_tower_le_vacuum
+#print axioms RH.BilliardBound.exists_satake
+#print axioms RH.BilliardBound.symTrace_succ
+#print axioms RH.BilliardBound.symTrace_succ_succ
+#print axioms RH.BilliardBound.towerC_eq_symTrace
+#print axioms RH.BilliardBound.symTrivial_pow
+#print axioms RH.BilliardBound.satake_cases
+#print axioms RH.BilliardBound.norm_satake_of_sq_le
+#print axioms RH.BilliardBound.ramanujan_iff_symTrivial
+#print axioms RH.BilliardBound.symTrivial_one
+#print axioms RH.BilliardBound.unterberger84_iff_symTrivial
+#print axioms RH.BilliardBound.wave_sym_door
