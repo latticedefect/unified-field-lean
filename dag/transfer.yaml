@@ -17,6 +17,10 @@ transfers:
     node: RH_generalized_riemann_hypothesis
     stage: verified
     note: "the second root closed by grh-compact's New.grh (Tom 2026-12-14: 'Yes, close it'): Alpöge's GRH proof as rewritten in grh-compact (lsernau/grh-lean @72fead1), ported whole at Ports/GrhCompact (795/795, intake/raw/plans_2026-12-14/grh_full_port/); the solution is the term New.grh, whose type is the root's statement; standard axioms; the shims shared with the OpenAI port made identical (intake/raw/plans_2026-12-14/grh_root/NOTES.md)"
+  - source: (none — DAG composition) :: P2MW.S_RH_Golden_goldenRH.solution
+    node: RH_Golden_goldenRH
+    stage: verified
+    note: "the golden target closed from the two roots (Tom 2026-12-22: 'Do both'): goldenRH_iff applied to the leaf RH.zeta_ne_zero_of_half_lt_re and to RH.generalized_riemann_hypothesis at modulus 5 (chi5_ne_one); not generated from a source; standard axioms"
   - source: new-physics/brandt_bridge@677706748/BrandtBridge/Target.lean :: BrandtBridge.Target
     node: def:Def_RH_Target
     stage: verified
