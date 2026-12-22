@@ -5,6 +5,8 @@ Tom, 2026-12-21: pasted arXiv:2612.30255 (De Luca, Silverstein, Torroba, *A Fron
 this connect with my space time lean"; then "don't we have more stuff with hartnold turok and", "think about this more" and
 "keep going with the E8 connection", "Prove it", "Build it on Lam0", "Build it", "Quantum numbers". Every numbered equation is accounted for in `READING.md`.
 
+The reading at a distance, with the literature, the de Sitter–Ramanujan dictionary and what it gives: `DICTIONARY.md`.
+
 ## Where the Lean went
 
 `Vendor/Whole/Dec21/FrontierDeSitter/`, 443 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
