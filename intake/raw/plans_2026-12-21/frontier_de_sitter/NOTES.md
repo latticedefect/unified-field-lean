@@ -1,16 +1,19 @@
 # frontier_de_sitter: the volume potential of an M-theory vacuum on the record's Hecke quadratic
 
 Tom, 2026-12-21: pasted arXiv:2612.30255 (De Luca, Silverstein, Torroba, *A Frontier de Sitter model in M theory*), then
-"read then apply to lean here". Every numbered equation is accounted for in `READING.md`.
+"read then apply to lean here"; then, on the reference minimum as a certificate, "Build it", "should be in lean", and "how does
+this connect with my space time lean". Every numbered equation is accounted for in `READING.md`.
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/FrontierDeSitter/`, 65 theorems and 21 definitions, standard axioms (`Axioms.lean`, `axioms.out`).
+`Vendor/Whole/Dec21/FrontierDeSitter/`, 283 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
 
 | Module | Namespace | Theorems | On |
 |---|---|---|---|
 | `HeckeWell` | `RH.DeSitterWell` | 26 | `RH.HeckeHoles`, `RH.FreyStitch.hasse_bound` |
 | `WallFlux` | `RH.WallFlux` | 39 | `RH.HeckeGauge.centreSU3`, the record's `E8` (`RH.GluedGenus.InE8Dbl`, `e8RootsDbl`) |
+| `ReferencePotential`, `ReferenceLattice`, `WindingTail`, `ReferenceJet`, `ReferenceMoments`, `MomentValues1`, `MomentValues2`, `ReferenceCentre`, `ReferenceCasimir`, `ReferenceForm`, `ReferenceChart`, `ReferenceGain`, `ReferenceMinimum` | `RH.ReferenceWell` | 213 | Mathlib only |
+| `VacuumUniverse` | `RH.VacuumUniverse` | 5 | `RH.ReferenceWell`, `RH.FriedmannBilliard`, `RH.BilliardBound` (`table`) |
 
 ## 1. The potential is a Hecke factor (`HeckeWell`)
 
@@ -40,6 +43,34 @@ quadratic at `λ = B`, `q = AC`.
 - The two cycles allow exactly `p₃′ = 20/3 + 8m` (`flux_iff`). The flux left in the potential is `2/3 − 4m`, smallest at
   `m = 0`, where it is the norm of the same root (`residual_flux_min`).
 
+## 3. The reference minimum (`ReferenceMinimum`)
+
+**`exists_deSitter_minimum`**: the potential `V_ref/M₄⁴` of eqs. 4.6, 4.7, 4.15, 4.16, with the full sum over `(ℤ + ½)⁵`, has a
+local minimum in all eleven fields, with lengths within one per cent of eq. 4.25, `b = 0`, and value between `6.96·10⁻³⁵` and
+`7.04·10⁻³⁵`.
+
+1. `casimir_const`, `casimir_zeta`: the Casimir constant is `60480 q`; with lengths over `2π` it is `945/π⁶ = 1/ζ(6)`.
+2. `windSum_eq`: the lattice sum is sixteen times a reduced sum. `winding_tail`: beyond length `R` it is at most
+   `(17/10)/(uvzwf R⁶)`, by Poisson summation on each shell.
+3. `moment_00` … `moment_55`: 21 integers, sums over the 1,991 windings of length at most `200·2π`, evaluated by the kernel.
+4. `casimir_bound`: near the centre the infinite sum is at most a quadratic form in the kernel's moments plus the tail.
+5. `dominant`, `form_ge`: in new variables the whole second-order form is at least `(509/1000)|y|²`, by diagonal dominance
+   checked in the kernel. These are the seven lengths and `d_w`; `d_x`, `d_y`, `b` are done by squares (`shear`).
+6. `gain`, `interior`: the potential is higher on the boundary of a compact neighbourhood than at the centre.
+
+The scripts `scratch/size_minimum.sage`, `make_certificate.py` and `check_certificate.py` found the centre and the change of
+variables. The Lean takes those numbers as data and recomputes everything it uses.
+
+## 4. The spacetime files (`VacuumUniverse`)
+
+`RH.FriedmannBilliard` takes a dark energy `λ > 0`. Here `λ` is the certified `V_ref/M₄⁴`.
+- `vacuum_universe`: every close-to-flat universe with that vacuum energy is a point of the half plane at a root of its turning
+  equation, and is on the open table of `RH.BilliardBound` exactly when `0 < 3κ < λ < r`.
+- `curvature_bound`: on the table, `κ < 2.4·10⁻³⁵`. `flat_point`: a flat universe is `i√(r/λ)`. `hubble`: `√(λ/3)` is between
+  `4.81·10⁻¹⁸` and `4.85·10⁻¹⁸`.
+- Through `HeckeWell` the same potential's radial dependence is on `RH.HeckeHoles`. No theorem yet places the certified point
+  itself on its hole.
+
 ## Quick test (`scratch/check_wells.py`, output `check_wells.out`; not a receipt)
 
 - The angle window against direct minimisation: 200,000 random wells, `n = 1..9`, no mismatch.
@@ -53,8 +84,9 @@ quadratic at `λ = B`, `q = AC`.
 
 - Nothing here proves that the M-theory vacuum exists. The paper's own claim is conditional on source matching and power
   counting, and those estimates (its §5 and Appendix C) were read, not checked.
-- The window is for the radial ray of the reference potential at fixed shape with the shears at zero (eq. 4.19). The full
-  minimum has eleven directions; its Hessian was not recomputed.
+- `exists_deSitter_minimum` is about the reference potential. It does not cover the inhomogeneous modes, the corrections or
+  the three compact angles, which are flat at this order. The paper's Hessian table (its Table 1) was not recomputed.
+- The window of §1 is for the radial ray of the reference potential at fixed shape with the shears at zero (eq. 4.19).
 - The join of §1 is an identity of quadratics. The paper says nothing about primes, and no map from the compactification
   to a curve is claimed.
 - Taken from the paper as inputs: the curvature `−½(NF/XY)²`, the charge `N c₀ = −32`, the wall condition (flux period =
@@ -64,6 +96,5 @@ quadratic at `λ = B`, `q = AC`.
 
 ## Attack points
 
-- The reference minimum as a certificate: `V_ref > 0` with positive Hessian at the printed radii, by interval bounds on the
-  winding sum. Finite, and it would replace the quick test.
+- The hole of the certified point: bounds on the radial coefficients at the minimum, so that `vacuum_regime` applies to it.
 - The curvature input from the metric (2.15), so that `A` in the potential has no input left.

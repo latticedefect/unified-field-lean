@@ -41,23 +41,23 @@ source matching and M-theory EFT power counting" (abstract). It is not a theorem
 | 2.36–2.38 | the period as an integral, the density, the value `−1/3` | Lean: `trace_density`, `wall_period` |
 | 2.39–2.40 | the two cycles; `p₃′ = 20/3 + 8m₃` | Lean: `flux_iff`; Tested |
 | 2.41 | the two flux terms at `m₃ = 0` | Read |
-| 2.42–2.43 | the Casimir sum over half-integral windings | Tested: summed to 8 windings each way |
+| 2.42–2.43 | the Casimir sum over half-integral windings | Lean: `windSum`, the full sum, with `winding_tail` and `casimir_const`; Tested |
 | 3.1–3.8 | the plane's exterior field; localising the tension costs nothing on the matched profile | Read |
 | 3.9–3.10 | the remaining tension is the cross term `−aℓ_B/2` | Lean: `tension_completes_square` |
 | 3.11–3.36 | fields that follow the warp factor; the trial configuration | Read |
-| 4.1–4.7 | the constrained functional and the Einstein-frame potential | Read |
+| 4.1–4.7 | the constrained functional and the Einstein-frame potential | Read; 4.6–4.7 are the normalisation of `potential` |
 | 4.8 | `a` and `ℓ_B` | as 1.2 |
 | 4.9–4.10 | the flux combinations `n_i = 2/3`, `g_eff = 79966` | Lean: `residual`, `residual_flux`, `residual_flux_min` for `n_i`; `g_eff` Tested by use |
-| 4.11–4.14 | shears and the exact flux mode | Read; the shears are used in the test |
-| 4.15–4.16 | the reference potential and the Casimir density | Tested at the paper's minimum |
-| 4.17 | positive mass of the wall amplitude `b` | Read |
+| 4.11–4.14 | shears and the exact flux mode | the shears are variables of `potential`; the flux mode is at its minimum, as in 4.15 |
+| 4.15–4.16 | the reference potential and the Casimir density | Lean: `refEnergy`, `casimirD`, `potential`, `potential_eq` |
+| 4.17 | positive mass of the wall amplitude `b` | Lean: `height_amplitude`, `b = 0` at the minimum |
 | 4.18 | the radial coordinate `ρ` | as 1.3 |
 | 4.19 | `𝒜/ρ¹⁸ − ℬ/ρ²¹ + 𝒞/ρ²⁴` | Lean: `radial_eq_pot`, `pot_hecke` |
 | 4.20–4.21 | the coefficients | Tested: `𝒜𝒞/ℬ² = 0.25108` with the shears at zero |
 | 4.22 | the larger stationary point | Lean: `isLocalMin_iff`, `isLocalMin_eq` |
 | 4.23 | the window `1/4 < 𝒜𝒞/ℬ² < 49/192` | Lean: `paper_window`, and as an angle `deSitter_angle`, `paper_angle` |
-| 4.24–4.26 | fluxes, radii, vacuum energy | Tested: `7.03·10⁻³⁵` and `H₄/M₄ = 4.84·10⁻¹⁸`, the paper's values |
-| 4.27–4.29 | the Hessian in the eleven mean fields | Read; not recomputed |
+| 4.24–4.26 | fluxes, radii, vacuum energy | Lean: `exists_deSitter_minimum`, `RH.VacuumUniverse.hubble`; Tested |
+| 4.27–4.29 | the Hessian in the eleven mean fields | Lean: positivity only (`form_ge`, `shear`, `height_amplitude`); the printed eigenvalues were not checked |
 | 4.30–4.34 | the physical scales | Read; `H₄` Tested |
 | 5.1–5.18 | hand estimates of forces on the inhomogeneous modes | Read |
 | 5.19–5.29 | bounds on forces and Hessian up to momentum `0.12/ℓ₁₁` | Read |

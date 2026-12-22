@@ -1528,3 +1528,17 @@ Vendor.Whole.Dec21.BilliardBound.HeckeReindex	Vendor/Whole/Dec21/BilliardBound/H
 Vendor.Whole.Dec21.BilliardBound.HeckeSymm	Vendor/Whole/Dec21/BilliardBound/HeckeSymm.lean		.			
 Vendor.Whole.Dec21.FrontierDeSitter.HeckeWell	Vendor/Whole/Dec21/FrontierDeSitter/HeckeWell.lean		.			
 Vendor.Whole.Dec21.FrontierDeSitter.WallFlux	Vendor/Whole/Dec21/FrontierDeSitter/WallFlux.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferencePotential	Vendor/Whole/Dec21/FrontierDeSitter/ReferencePotential.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferenceLattice	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceLattice.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.WindingTail	Vendor/Whole/Dec21/FrontierDeSitter/WindingTail.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferenceJet	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceJet.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferenceMoments	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceMoments.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.MomentValues1	Vendor/Whole/Dec21/FrontierDeSitter/MomentValues1.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.MomentValues2	Vendor/Whole/Dec21/FrontierDeSitter/MomentValues2.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferenceCentre	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceCentre.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferenceCasimir	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceCasimir.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferenceForm	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceForm.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferenceChart	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceChart.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferenceGain	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceGain.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.ReferenceMinimum	Vendor/Whole/Dec21/FrontierDeSitter/ReferenceMinimum.lean		.			
+Vendor.Whole.Dec21.FrontierDeSitter.VacuumUniverse	Vendor/Whole/Dec21/FrontierDeSitter/VacuumUniverse.lean		.			
