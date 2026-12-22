@@ -12,6 +12,10 @@ import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 import Vendor.Whole.Dec22.HartnollAdelic.SymPowerDoor
 import Vendor.Whole.Dec22.HartnollAdelic.SymSquare
 import Vendor.Whole.Dec22.HartnollAdelic.Whittaker
+import Vendor.Whole.Dec22.HartnollAdelic.HeckeCoeff
+import Vendor.Whole.Dec22.HartnollAdelic.BesselUnique
+import Vendor.Whole.Dec22.HartnollAdelic.WaveL
+import Vendor.Whole.Dec22.HartnollAdelic.WaveCoeff
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -214,3 +218,27 @@ import Vendor.Whole.Dec22.HartnollAdelic.Whittaker
 #print axioms RH.BilliardBound.coef_whittaker
 #print axioms RH.BilliardBound.slice_periodic
 #print axioms RH.BilliardBound.wave_whittaker
+#print axioms RH.BilliardBound.coeffLine_up
+#print axioms RH.BilliardBound.coeffLine_down
+#print axioms RH.BilliardBound.coeffLine_hecke
+#print axioms RH.BilliardBound.wave_coeff_hecke
+#print axioms RH.BilliardBound.wron_const
+#print axioms RH.BilliardBound.whitSol_unique
+#print axioms RH.BilliardBound.wron_eq_zero
+#print axioms RH.BilliardBound.norm_besselKernel_le
+#print axioms RH.BilliardBound.norm_besselKernel_deriv_le
+#print axioms RH.BilliardBound.whitSol_prof
+#print axioms RH.BilliardBound.prof_bounded
+#print axioms RH.BilliardBound.prof_ne_zero
+#print axioms RH.BilliardBound.coeff_eq_prof
+#print axioms RH.BilliardBound.prof_scale_up
+#print axioms RH.BilliardBound.prof_scale_down
+#print axioms RH.BilliardBound.scalar_hecke
+#print axioms RH.BilliardBound.norm_coeffLine_sq_le
+#print axioms RH.BilliardBound.integral_sym
+#print axioms RH.BilliardBound.wave_sym
+#print axioms RH.BilliardBound.dI_sym
+#print axioms RH.BilliardBound.integrableOn_normSq_table
+#print axioms RH.BilliardBound.integrableOn_pySq_table
+#print axioms RH.BilliardBound.integrable_coeff_sq
+#print axioms RH.BilliardBound.wave_coeff_numbers

@@ -78,9 +78,25 @@ is its Fourier series, `ψ(x + iy) = ∑_n a_n(y) e^{2πinx}`, `a_n(y) = fc (sli
 solves the Whittaker equation `y² a_n'' + (¼ − ν² − (2π|n|)² y²) a_n = 0`, `ν = s − ½` (`wave_whittaker`, from
 `coef_whittaker`: differentiation under the integral, `hasDerivAt_coef`, and `Δ = −y²(∂²_x + ∂²_y)` on a line,
 `hypLap_line`), and `√y K_ν(2π|n|y)` solves the same equation (`whittaker_ode_bessel`, from the record's
-`RH.Bessel.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel`). Left for the expansion: that a solution of
-moderate growth is a multiple of `√y K_ν` (decay of `K` and the Wronskian), and the Hecke relation on the coefficients; both are
-being built in another session in `BesselUnique.lean` and `HeckeCoeff.lean`, against `fc` and `coef_whittaker`.
+`RH.Bessel.ArchBessel.hasDerivAt_besselKernel_and_hasDerivAt_deriv_besselKernel`). The expansion was then carried to the numbers (Tom: "what is stopping us from taking the fourier coefficients and L
+function", "we are trying to fill"): `HeckeCoeff.lean`, `BesselUnique.lean`, `WaveL.lean`, `WaveCoeff.lean`, `RH.BilliardBound`,
+43 theorems, each target under 25 s, peak about 5 GB, standard axioms (`axioms.out`).
+- The Hecke relation on the coefficient functions, `λ a_n(y) = [p ∣ n] a_{n/p}(py) + p a_{np}(y/p)`, for any period-one Hecke
+  eigenfunction (`coeffLine_hecke`, from `coeffLine_up` and `coeffLine_down`) and for the wave (`wave_coeff_hecke`).
+- The Whittaker equation. The Wronskian of two solutions is constant (`wron_const`). If it vanishes and `g(y₀) ≠ 0`, then
+  `f = (f(y₀)/g(y₀)) g` (`whitSol_unique`, by `ODE_solution_unique_of_mem_Ioo`). It vanishes when `g`, `g'` are bounded and
+  `|f|² + |f'|²` is integrable beyond some `Y₀` (`wron_eq_zero`). `besselKernel ν x` and its derivative are at most `e^{1−x}`
+  times constants (`norm_besselKernel_le`, `norm_besselKernel_deriv_le`).
+- So a square-integrable solution is a multiple of the profile `√y K_ν(cy)` (`coeff_eq_prof`, with `whitSol_prof`,
+  `prof_bounded`, `prof_ne_zero`). The scaling `prof(c/p)(py) = √p prof(c)(y)` turns the coefficient relation into
+  `λ_p C_n = √p (C_{np} + [p ∣ n] C_{n/p})` (`scalar_hecke`).
+- For the wave, `|a_n(y)|² + |a_n'(y)|²` is integrable beyond `y = 1` (`integrable_coeff_sq`). The steps: Cauchy–Schwarz on a
+  period, the symmetry about `x = ½` (`wave_sym`, `dI_sym`), `|ψ|²` integrable on the table by `mass_bound`, the strip
+  `(0, ½) × (1, ∞)` inside the table, and Fubini. So `a_n(y) = C_n √y K_{s−½}(2π|n|y)` for every `n ≠ 0`, and
+  `λ_p C_n = √p (C_{np} + [p ∣ n] C_{n/p})` at every prime (`wave_coeff_numbers`).
+
+Left for the `L`-function: `C_1 ≠ 0` (from `wave_fourier` and the recursion); the Euler product
+`∑ b(n) n^{−s} = ∏_p (1 − b(p)p^{−s} + p^{−2s})^{−1}` with `b = C/C_1`, `b(p) = λ_p/√p`; and the continuation (`MISSING.md` §F).
 
 The symmetric square of the wave was built after that (Tom: "Build Sym^2 for the wave"): `SymSquare.lean`,
 `RH.BilliardBound`, 10 theorems, 12 s; the folder's 180 theorems standard axioms or fewer. At `p` its parameters are

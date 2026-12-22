@@ -96,6 +96,15 @@ The chain for the wave `ψ` of `exists_hecke_wave`, eigenvalue `s(1 − s)`, `s 
 | F5 | `L(s) = ∑ b(n) n^{−s} = ∏_p (1 − b(p)p^{−s} + p^{−2s})^{−1}` | `exists_hecke_wave_bound` gives `\|b(p)\| ≤ √p + 1/√p`, so the product converges for `Re s > 3/2` | follows from F4 |
 | F6 | continuation and functional equation: the Mellin transform of `∂_xψ` along `x = 0` (his eq. 3; 2502 eqs. 44–51) | the functional equation for holomorphic level-one cusp forms (`RH.HalfLineFE`, Mathlib's `ModularForm.Λ`), and `odd_axis` | the Maaß case. This step closes A1: if `b(p) = 2cos(ε log p)` at every prime, then `L(s) = ζ(s + iε)ζ(s − iε)` for `Re s > 3/2`, but the completed `L` is entire while `ζ` has its pole at `s = 1 ± iε` |
 
+**Built since (2026-12-22, later the same day).** F1 and F2 are the other session's `Whittaker.lean` (`wave_fourier`,
+`coef_whittaker`, `wave_whittaker`, `whittaker_ode_bessel`). F3 and F4 are `HeckeCoeff.lean`, `BesselUnique.lean`,
+`WaveL.lean` and `WaveCoeff.lean`:
+- `integrable_coeff_sq`: `|a_n|² + |a_n'|²` is integrable beyond `y = 1`;
+- `coeff_eq_prof`: a square-integrable coefficient is `C_n √y K_{s−½}(2π|n|y)`;
+- `wave_coeff_numbers`: `λ_p C_n = √p (C_{np} + [p ∣ n] C_{n/p})` at every prime.
+
+All are standard axioms. Left: F5 (`C_1 ≠ 0` and the Euler product) and F6.
+
 So nothing outside the tree's reach is needed. F1–F5 give the wave its `L`-series and Euler product. F6 is the
 analytic continuation, and it settles the global-character question.
 

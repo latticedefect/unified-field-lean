@@ -3669,7 +3669,9 @@ import Vendor.Whole.Dec21.FrontierDeSitter.WallFlux
 import Vendor.Whole.Dec21.FrontierDeSitter.WallLattice
 import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 import Vendor.Whole.Dec22.HartnollAdelic.AE3Walls
+import Vendor.Whole.Dec22.HartnollAdelic.BesselUnique
 import Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke
+import Vendor.Whole.Dec22.HartnollAdelic.HeckeCoeff
 import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
 import Vendor.Whole.Dec22.HartnollAdelic.OneCharacter
 import Vendor.Whole.Dec22.HartnollAdelic.SO3Torus
@@ -3680,7 +3682,9 @@ import Vendor.Whole.Dec22.HartnollAdelic.SymSquare
 import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
+import Vendor.Whole.Dec22.HartnollAdelic.WaveCoeff
 import Vendor.Whole.Dec22.HartnollAdelic.WaveGlue
+import Vendor.Whole.Dec22.HartnollAdelic.WaveL
 import Vendor.Whole.Dec22.HartnollAdelic.Whittaker
 import Vendor.Whole.Dec22.HolePlacement.HolePlacement
 import Vendor.Whole.Dec22.HolePlacement.HoleRotation
