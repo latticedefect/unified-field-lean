@@ -95,8 +95,19 @@ function", "we are trying to fill"): `HeckeCoeff.lean`, `BesselUnique.lean`, `Wa
   `(0, ½) × (1, ∞)` inside the table, and Fubini. So `a_n(y) = C_n √y K_{s−½}(2π|n|y)` for every `n ≠ 0`, and
   `λ_p C_n = √p (C_{np} + [p ∣ n] C_{n/p})` at every prime (`wave_coeff_numbers`).
 
-Left for the `L`-function: `C_1 ≠ 0` (from `wave_fourier` and the recursion); the Euler product
-`∑ b(n) n^{−s} = ∏_p (1 − b(p)p^{−s} + p^{−2s})^{−1}` with `b = C/C_1`, `b(p) = λ_p/√p`; and the continuation (`MISSING.md` §F).
+Then the Euler product (`WaveEuler.lean`, 12 theorems, 6 s, standard axioms):
+- `C_1 ≠ 0`: otherwise the recursion kills every `C_n`, the coefficients are odd (`wave_coeff_odd`), and the Fourier series
+  (`wave_hasSum`) makes `ψ = 0`.
+- `b = C/C_1` has `b(1) = 1` and Hecke's recursion (`HeckeRec`), with `b(p) = λ_p/√p`.
+- `b` is multiplicative on coprime arguments (`HeckeRec.mul`, from `mul_pow`, `pow_two_step`).
+- `|b(p)| ≤ (p + 1)/√p ≤ 2√p` gives `|b(n)| ≤ n³` (`norm_pow_le`, `norm_le`).
+- The local factor is `∑_e b(p^e)X^e = (1 − b(p)X + X²)⁻¹` (`local_hasSum`).
+- So `∑ b(n) n^{−w} = ∏_p (1 − b(p)p^{−w} + p^{−2w})⁻¹` for `Re w > 4` (`HeckeRec.euler`, Mathlib's `eulerProduct_tprod`), and
+  `a_n(y) = C_1 b(n) √y K_{s−½}(2πny)` (`wave_euler`).
+
+The half plane `Re w > 4` comes from the trivial bound. Left: the continuation of the wave's `L`-function to the strip, and its
+functional equation, the Mellin transform along `x = 0` (`MISSING.md` §F6). That step settles the global-character question of
+Hartnoll–Yang's eq. 117: Eisenstein values `b(p) = 2cos(ε log p)` would make the product `ζ(w − iε)ζ(w + iε)`.
 
 The symmetric square of the wave was built after that (Tom: "Build Sym^2 for the wave"): `SymSquare.lean`,
 `RH.BilliardBound`, 10 theorems, 12 s; the folder's 180 theorems standard axioms or fewer. At `p` its parameters are

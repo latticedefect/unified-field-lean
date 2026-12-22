@@ -103,7 +103,8 @@ The chain for the wave `ψ` of `exists_hecke_wave`, eigenvalue `s(1 − s)`, `s 
 - `coeff_eq_prof`: a square-integrable coefficient is `C_n √y K_{s−½}(2π|n|y)`;
 - `wave_coeff_numbers`: `λ_p C_n = √p (C_{np} + [p ∣ n] C_{n/p})` at every prime.
 
-All are standard axioms. Left: F5 (`C_1 ≠ 0` and the Euler product) and F6.
+F5 is `WaveEuler.lean`: `C_1 ≠ 0`, and `∑ b(n) n^{−w} = ∏_p (1 − b(p)p^{−w} + p^{−2w})⁻¹` for `Re w > 4` (`wave_euler`).
+All are standard axioms. Left: F6, the continuation, which closes A1.
 
 So nothing outside the tree's reach is needed. F1–F5 give the wave its `L`-series and Euler product. F6 is the
 analytic continuation, and it settles the global-character question.

@@ -16,6 +16,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.HeckeCoeff
 import Vendor.Whole.Dec22.HartnollAdelic.BesselUnique
 import Vendor.Whole.Dec22.HartnollAdelic.WaveL
 import Vendor.Whole.Dec22.HartnollAdelic.WaveCoeff
+import Vendor.Whole.Dec22.HartnollAdelic.WaveEuler
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -242,3 +243,15 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveCoeff
 #print axioms RH.BilliardBound.integrableOn_pySq_table
 #print axioms RH.BilliardBound.integrable_coeff_sq
 #print axioms RH.BilliardBound.wave_coeff_numbers
+#print axioms RH.BilliardBound.two_sqrt_le
+#print axioms RH.BilliardBound.HeckeRec.coprime_prime
+#print axioms RH.BilliardBound.HeckeRec.pow_two_step
+#print axioms RH.BilliardBound.HeckeRec.mul_pow
+#print axioms RH.BilliardBound.HeckeRec.mul
+#print axioms RH.BilliardBound.HeckeRec.norm_pow_le
+#print axioms RH.BilliardBound.HeckeRec.norm_le
+#print axioms RH.BilliardBound.HeckeRec.local_hasSum
+#print axioms RH.BilliardBound.HeckeRec.euler
+#print axioms RH.BilliardBound.wave_coeff_odd
+#print axioms RH.BilliardBound.wave_hasSum
+#print axioms RH.BilliardBound.wave_euler

@@ -3683,6 +3683,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
 import Vendor.Whole.Dec22.HartnollAdelic.WaveCoeff
+import Vendor.Whole.Dec22.HartnollAdelic.WaveEuler
 import Vendor.Whole.Dec22.HartnollAdelic.WaveGlue
 import Vendor.Whole.Dec22.HartnollAdelic.WaveL
 import Vendor.Whole.Dec22.HartnollAdelic.Whittaker
