@@ -95,6 +95,18 @@ in `dag/backlog.tsv`.
   file: search them by the idea, not by one word (one object has several names here: photon / pole / Eisenstein line; Gram /
   realisation / Born witness / Hodge form); name what was found; say which parts of the record were not read. A proposal's
   disclosure lists every earlier run of the idea by receipt name.
+- **Search the whole repository before saying anything is not there (Tom 2026-12-22: "I'm fucking tired of this bulshit of
+  you not seraching").** "Not in the Lean", "not in the record", "missing", "nothing ties it", "we don't have" are claims, and
+  each needs a search done first, in the same turn, before the sentence is written. The built tree is not the record: most of
+  the physics is in Lean outside it (`intake/raw/thesis_lean_framework/`, with `Framework/Brandt/` holding SU(3) colour, SO(10),
+  E6, quarks, leptons, electroweak; the outside submissions under `intake/raw/`).
+  1. `grep -rniE '<pattern>' --include='*.lean' --exclude-dir=.lake .` over the whole repository, and the same over
+     `intake/raw/*/*/NOTES.md`, `READING.md`, `docs/`, `paper/`, `dag/STATE.md`, `LIVE_PROOF.md`.
+  2. The pattern lists the idea's other names and spellings: SU(3) / su3 / colour / color / A2 / C₃ / triality; SO(10) / so10
+     / D5 / spinor 16; E6 / 27; quark / lepton / generation / hypercharge; and so on for every object.
+  3. Read the files that match, then say what they state, with their paths.
+  A claim of absence names the pattern and the places searched. If the search was not done, the answer is "not searched yet",
+  never "not there".
 - **Correct in place (Tom 2026-11-14: "make it tidy and incorporate the results").** When a result lands or contradicts a line, the
   line on that topic in `dag/STATE.md` is corrected or replaced in the same commit; a new dated entry alone is not filing. A new
   namespace gets its area in `scripts/viewer.py` (`AREA_OF_PREFIX`) in the same commit, so nothing sits under "Other".
