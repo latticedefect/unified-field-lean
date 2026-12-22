@@ -1,3 +1,4 @@
+import Vendor.Whole.Dec21.FrontierDeSitter.HartnollTurokVacuum
 import Vendor.Whole.Dec21.FrontierDeSitter.HeckeWell
 import Vendor.Whole.Dec21.FrontierDeSitter.MomentValues1
 import Vendor.Whole.Dec21.FrontierDeSitter.MomentValues2
@@ -298,3 +299,14 @@ import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 #print axioms RH.ReferenceWell.exp_dual_le
 #print axioms RH.ReferenceWell.shell_sum
 #print axioms RH.ReferenceWell.winding_tail
+#print axioms RH.HartnollTurokVacuum.pot_turning
+#print axioms RH.HartnollTurokVacuum.vacuum_selberg
+#print axioms RH.HartnollTurokVacuum.window_selberg
+#print axioms RH.HartnollTurokVacuum.window_weight
+#print axioms RH.HartnollTurokVacuum.window_below_waves
+#print axioms RH.HartnollTurokVacuum.pot_myersPerry
+#print axioms RH.HartnollTurokVacuum.vacuum_myersPerry
+#print axioms RH.HartnollTurokVacuum.certified_holes
+#print axioms RH.HartnollTurokVacuum.universe_of_weight
+#print axioms RH.HartnollTurokVacuum.certified_waves
+#print axioms RH.HartnollTurokVacuum.certified_mirror

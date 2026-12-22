@@ -52,10 +52,10 @@ source matching and M-theory EFT power counting" (abstract). It is not a theorem
 | 4.15–4.16 | the reference potential and the Casimir density | Lean: `refEnergy`, `casimirD`, `potential`, `potential_eq` |
 | 4.17 | positive mass of the wall amplitude `b` | Lean: `height_amplitude`, `b = 0` at the minimum |
 | 4.18 | the radial coordinate `ρ` | as 1.3 |
-| 4.19 | `𝒜/ρ¹⁸ − ℬ/ρ²¹ + 𝒞/ρ²⁴` | Lean: `radial_eq_pot`, `pot_hecke` |
+| 4.19 | `𝒜/ρ¹⁸ − ℬ/ρ²¹ + 𝒞/ρ²⁴` | Lean: `radial_eq_pot`, `pot_hecke`; it is Boyle–Turok's Friedmann polynomial, `RH.HartnollTurokVacuum.pot_turning` |
 | 4.20–4.21 | the coefficients | Tested: `𝒜𝒞/ℬ² = 0.25108` with the shears at zero |
 | 4.22 | the larger stationary point | Lean: `isLocalMin_iff`, `isLocalMin_eq` |
-| 4.23 | the window `1/4 < 𝒜𝒞/ℬ² < 49/192` | Lean: `paper_window`, and as an angle `deSitter_angle`, `paper_angle` |
+| 4.23 | the window `1/4 < 𝒜𝒞/ℬ² < 49/192` | Lean: `paper_window`, and as an angle `deSitter_angle`, `paper_angle`; as `¼ < s(1 − s) < ¼ + 1/192`, `RH.HartnollTurokVacuum.window_selberg` |
 | 4.24–4.26 | fluxes, radii, vacuum energy | Lean: `exists_deSitter_minimum`, `RH.VacuumUniverse.hubble`; Tested |
 | 4.27–4.29 | the Hessian in the eleven mean fields | Lean: positivity only (`form_ge`, `shear`, `height_amplitude`); the printed eigenvalues were not checked |
 | 4.30–4.34 | the physical scales | Read; `H₄` Tested |

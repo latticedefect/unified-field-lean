@@ -6,7 +6,7 @@ this connect with my space time lean". Every numbered equation is accounted for 
 
 ## Where the Lean went
 
-`Vendor/Whole/Dec21/FrontierDeSitter/`, 283 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
+`Vendor/Whole/Dec21/FrontierDeSitter/`, 294 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
 
 | Module | Namespace | Theorems | On |
 |---|---|---|---|
@@ -70,6 +70,25 @@ variables. The Lean takes those numbers as data and recomputes everything it use
   `4.81·10⁻¹⁸` and `4.85·10⁻¹⁸`.
 - Through `HeckeWell` the same potential's radial dependence is on `RH.HeckeHoles`. No theorem yet places the certified point
   itself on its hole.
+
+## 5. Hartnoll, Turok and Myers–Perry (`HartnollTurokVacuum`, `RH.HartnollTurokVacuum`, 11 theorems)
+
+Tom: "don't we have more stuff with hartnold turok and". The first pass wired only `RH.FriedmannBilliard`. The better join:
+
+- **The volume potential is `xⁿ` times Boyle–Turok's Friedmann polynomial** (`pot_turning`): `Cx² − Bx + A` is
+  `RH.SheetSwap.turning` with dark energy `C`, curvature `3κ = B`, radiation `A`.
+- **The sign of the vacuum energy is Selberg's trichotomy** (`vacuum_selberg`, on `RH.HartnollTurok.turok_eq6_wdw`): with
+  `s(1 − s) = AC/B²`, positive iff `s = ½ + iε`, `ε ≠ 0`; zero iff `s(1 − s) = ¼`; negative iff `s` is real off the line.
+- **The paper's window starts at Selberg's `¼`** (`window_selberg`): `¼ < AC/B² < ¼ + 1/(4n(n + 2))`, that is
+  `0 < ε² < 1/192` at `n = 6` (`window_weight`). It lies below every wave on the table, whose eigenvalue is at least `4π²`
+  (`window_below_waves`): the vacuum has a weight on the line but is not one of the table's waves.
+- **Myers–Perry** (`pot_myersPerry`, `vacuum_myersPerry`): the quadratic is `mp5` with mass `A + B + C` and spins `√A`, `√C`,
+  and the energy is positive iff that five-dimensional hole has no horizon.
+- **The certified vacuum**: its universes are holes (`certified_holes`); a Hecke wave on the table is a universe of it for
+  every curvature (`certified_waves`); the black-mirror equation with `H² = λ/3` has its horizon at `1/H`, between
+  `2.06·10¹⁷` and `2.08·10¹⁷` (`certified_mirror`).
+
+These are identities on one quadratic. They do not say the internal volume and the scale factor are the same field.
 
 ## Quick test (`scratch/check_wells.py`, output `check_wells.out`; not a receipt)
 
