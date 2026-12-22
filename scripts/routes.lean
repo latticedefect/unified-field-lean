@@ -72,6 +72,7 @@ def isRHConcl (e : Expr) : Bool :=
 
 def jstr (s : String) : String := (Json.str s).compress
 
+set_option maxHeartbeats 0 in
 run_meta do
   let env ← getEnv
   -- the live path's open statement: the hypothesis of the door the root goes through
