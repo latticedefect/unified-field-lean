@@ -77,15 +77,38 @@ Item 9 of `2026-12-23_priorities.md` (Deuring, Eichler, Jacquet–Langlands) is 
   - `wilsonLaw` takes the Haar measure as an argument, so `sunHaar N` can be passed in through the identification of
     `g.image` with `SU(N)`;
   - the side is `L : ℕ` with `[NeZero L]` here and `l : ℕ+` there.
-- The one piece with content is an OpenAI `GaugeGroup` whose `image` is `SU(N)` inside `U(N)`. Its field `generates` needs
-  `X ∈ 𝔰𝔲(N)` iff `exp(tX) ∈ SU(N)` for every `t`. No such instance was found in the submission (`specialUnitaryGroup` occurs
-  only in a comment of `checks/ImportedAFGauge.lean`).
+- `SU(n + 1)` as an OpenAI `GaugeGroup` takes no new mathematics:
+  - the record has it as OpenAI's `YM.Gauge`: `YangMills.SpecialUnitary.suGauge n`, with `suSubgroup`, `isClosed_suSubgroup` and
+    `scalarCommutant_suGauge` (ym_gap, `intake/raw/ym_gap_wick_2026-12-14/YMGap/SpecialUnitary.lean`);
+  - OpenAI's `YM.Gauge.lie` (`submission/YM/Gauge/Lie.lean`) is a submodule for every closed subgroup of `U(n + 1)`.
+    `generates_add` shows that `X + Y` generates when `X` and `Y` do, by the limit `tangent_approx`;
+  - so the public structure is `n`, `suSubgroup n`, `isClosed_suSubgroup n`, `(suGauge n).lie` and `generates := fun _ ↦
+    Iff.rfl`. Not compiled.
+  - `det (exp X) = exp (tr X)`, which is not in Mathlib at our pin, is not needed.
+  - `IsSimple` for it is not proved here (`SpecialUnitary.lean` says so). The law bridge does not need it; OpenAI's theorem
+    does.
 - Size:
   - `PublicWilson`'s cone is 2 local modules and `YM.Wilson.Law`'s is 6, over Mathlib alone.
   - The submission is on Lean `v4.32.0` (ours is `v4.33.1`).
   - Of the submission, only `Nonnegative` and `Kolmogorov` are in the tree.
 - This bridge is the law only. Reaching `YMReview.Acceptance.combined_acceptance` also goes through their family and its
   scaling limit (`WilsonBridge.lean`, 48 modules).
+- The earlier Yang–Mills gap work is already on OpenAI's lattice. It is `ym_gap` (`github.com/latticedefect/ym_gap` @`8fa511155`):
+  a clone is in `.lake/ym_gap` (510 files in `YMGap/`, Lean `v4.32.0`, not built at our pin), and 306 files are in
+  `intake/raw/ym_gap_wick_2026-12-14/YMGap/`. Its statements are on `YangMills.wilsonLaw` and `g.core`, for any `GaugeGroup`:
+  - `StrongSlice.sliceRatio_strong`: for `18 tanh b₁ < 1` (`b₁ < 0.0556`), one ratio `e^{−r}` of the transfer spectra on every
+    torus of side at least `n₀`, for every `0 ≤ β ≤ b₁`;
+  - `LimitGap.limit_has_gap`: the infinite-volume limit of the time correlators, with a gap, for `63 (e^{4|β|} − 1) < 1`;
+  - `StrongAnimals.wilson_rect_area_law`: the area law, for `121² (e^{2β} − 1) ≤ 1/2` and a scalar centre element of prime
+    order.
+  - `dag/YM_MAP.md` §8 lists these. The Dec 23 `RH.TransferOperator.uniformGap_small` (`β ≤ 1/160`, on `StatementsV3`)
+    covers less of `β` than `sliceRatio_strong`. Both are strong coupling. The open part is `RH.OneBox.SmallBox` at large
+    `β`, on either lattice.
+- Set aside (Tom, 2026-12-23: "lets leave YM until we find something a little more tangible to hook onto").
+  - Searched for this, over every `*.lean` outside `.lake/` and in `.lake/ym_gap`, and over `Vendor/`, `Ports/` and
+    `.lake/packages/mathlib`, by `det_exp`, `exp_trace`, `Jacobi`, `Liouville`, `logOneAdd`, `specialUnitaryGroup`,
+    `skewAdjoint`, skew-Hermitian, `lieAlgebra`, `LieSubalgebra`, `su(N)`, `SU(N)`, one-parameter group, `Trotter`, Lie product,
+    `GaugeGroup` and `generates :=`.
 
 ## 4. RH and GRH are theorems, and 191 hypothesis slots still ask for proved statements
 
@@ -158,8 +181,8 @@ Item 9 of `2026-12-23_priorities.md` (Deuring, Eichler, Jacquet–Langlands) is 
 
 1. Kronecker filled into the 27 statements (section 2). Done: `RH.KroneckerFill`.
 2. RH, GRH, ERH and `GainLowerBound` applied to the 44 + 5 + 9 + 7 statements about objects (section 4). One line each.
-3. The lattice-law bridge from `StatementsV3` to `YangMills.wilsonLaw` on the reviewers' template, with `SU(N)` as a
-   `GaugeGroup` (section 3). About 8 of OpenAI's modules and one file.
+3. The lattice-law bridge from `StatementsV3` to `YangMills.wilsonLaw` on the reviewers' template (section 3). With
+   `suGauge` and `YM.Gauge.lie` it is the law alone. Set aside on Tom's word, 2026-12-23.
 4. The explicit formula for `hecke_touch`: the closure of three outside modules, then the prime-sum chain into the tree
    (section 5).
 5. The Fermat tree's proofs of the 25 inputs (section 1). It reverses "Statements only" and is about 50 GB built, so it is
