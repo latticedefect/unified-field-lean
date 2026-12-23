@@ -49,6 +49,12 @@ hartnolds work".
     derivative `−1/x²` away from `1/n`, `∫₀¹ log x/(1 + x) = −π²/12`, and the mean log-stretch of an era under the Gauss
     measure, `π²/(6 log 2) = ζ(2)/log 2` (`levy_mean`, `levy_mean_zeta`). Joins `bkl_era_gauss` and `gaussMeasure` to
     `hasSum_zeta_two` and `riemannZeta_two`; no route.
+  - Tier 2 item 6 in Lean (Tom: "Push and start it"): `HYLevel.lean`, 13 theorems, standard axioms. Hartnoll–Yang's `ℓ = 0`
+    sector at every level: the photon's Euler factor beats every Ramanujan state's by `(q + 1 − λ)x ≥ (√q − 1)²x` (the touch
+    gap), so the free energy density is the photon's and its share of `Z_M` tends to `1` for real `s > 1`, on any finite set
+    of good primes; on half-step families from their Ramanujan bound (`hy_level_pages`). Open: the gauge reduction to the
+    class set (their eqs. 120–125), infinitely many primes, the `ℓ > 0` rotor sectors, and Ramanujan for the Brandt pages at
+    general `N` (Eichler–Deligne, item 9). No route.
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 
