@@ -1,0 +1,29 @@
+import Vendor.Whole.Dec23.KroneckerFill.KroneckerFill
+
+#print axioms RH.KroneckerFill.ramanujan_every_level
+#print axioms RH.KroneckerFill.flt_site_sq_le_four
+#print axioms RH.KroneckerFill.ssHeckeMatrixC_col_sum
+#print axioms RH.KroneckerFill.fltPencil_nonneg
+#print axioms RH.KroneckerFill.rh_of_flt_sites
+#print axioms RH.KroneckerFill.rh_of_flt_sites_vitali
+#print axioms RH.KroneckerFill.rh_of_flt_deficit_limit
+#print axioms RH.KroneckerFill.brandt_ramanujan_of_flt
+#print axioms RH.KroneckerFill.brandt_ramanujan_of_flt_of_definite
+#print axioms RH.KroneckerFill.ramanujan_ssGenus
+#print axioms RH.KroneckerFill.ramanujan_ssGenus_of_reduction
+#print axioms RH.KroneckerFill.ramanujan_ssGenus_of_specialFibreData
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_maximal
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_of_deuring
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_of_deuring_definite
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_of_matching
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_of_matching_definite
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_two
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_three
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_five
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_seven
+#print axioms RH.KroneckerFill.cd_ss_shtuka_ramanujan_thirteen
+#print axioms RH.KroneckerFill.shtuka_rungs
+#print axioms RH.KroneckerFill.theta_bound_every_level
+#print axioms RH.KroneckerFill.deepRH_every_level
+#print axioms RH.KroneckerFill.rung_every_level

@@ -51,7 +51,9 @@ Item 9 of `2026-12-23_priorities.md` (Deuring, Eichler, Jacquet–Langlands) is 
 - 27 theorems still take that hypothesis, and no theorem in the graph uses the proof. Among them:
   `RH.FLTRamanujan.Levels.rh_of_flt_sites_vitali`, `RH.ShtukaRungs.shtuka_rungs`, `RH.CdBalance.cd_ss_shtuka_ramanujan`,
   `RH.CdData.brandt_ramanujan_of_flt_of_definite`.
-- Filling it takes one line per statement. It drops one of the 25 inputs of section 1 from each of them.
+- Filled on 2026-12-23 (Tom: "Kronecker fill-in"): `RH.KroneckerFill` (`Vendor/Whole/Dec23/KroneckerFill/KroneckerFill.lean`,
+  27 theorems, standard axioms). Each statement is restated with the hypothesis supplied, so each has one of the 25 inputs
+  of section 1 fewer (`intake/raw/plans_2026-12-23/kronecker_fill/NOTES.md`).
 
 ## 3. The Dec 23 Yang–Mills gap and OpenAI's construction are on two lattice laws, and the record holds a bridge of this kind
 
@@ -154,7 +156,7 @@ Item 9 of `2026-12-23_priorities.md` (Deuring, Eichler, Jacquet–Langlands) is 
 
 ## 7. In order of size
 
-1. Kronecker filled into the 27 statements (section 2). One line each.
+1. Kronecker filled into the 27 statements (section 2). Done: `RH.KroneckerFill`.
 2. RH, GRH, ERH and `GainLowerBound` applied to the 44 + 5 + 9 + 7 statements about objects (section 4). One line each.
 3. The lattice-law bridge from `StatementsV3` to `YangMills.wilsonLaw` on the reviewers' template, with `SU(N)` as a
    `GaugeGroup` (section 3). About 8 of OpenAI's modules and one file.
