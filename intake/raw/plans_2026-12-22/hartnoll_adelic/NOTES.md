@@ -45,6 +45,10 @@ hartnolds work".
     zeros `ρ/2` at the touch, angle `0` and minus half the touch, with the proved RH), `CycleDilation.lean` (2: the cycle is
     conjugate to `diagMat (2 log μ)`, a geodesic of length `2 log μ`), `EpochErgo.lean` (3: every Legendre curve, so every
     integer epoch, is matter in every prime's ergoregion, by Hasse). Standard axioms or fewer; no route.
+  - Tier 2 item 5 in Lean (Tom: "Push and start Lévy"): `LevyDilation.lean`, 7 theorems, standard axioms. The Gauss map's
+    derivative `−1/x²` away from `1/n`, `∫₀¹ log x/(1 + x) = −π²/12`, and the mean log-stretch of an era under the Gauss
+    measure, `π²/(6 log 2) = ζ(2)/log 2` (`levy_mean`, `levy_mean_zeta`). Joins `bkl_era_gauss` and `gaussMeasure` to
+    `hasSum_zeta_two` and `riemannZeta_two`; no route.
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 

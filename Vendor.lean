@@ -3681,6 +3681,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.HalfColdRung
 import Vendor.Whole.Dec22.HartnollAdelic.HeckeCoeff
 import Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet
 import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
+import Vendor.Whole.Dec22.HartnollAdelic.LevyDilation
 import Vendor.Whole.Dec22.HartnollAdelic.OneCharacter
 import Vendor.Whole.Dec22.HartnollAdelic.RankinAverage
 import Vendor.Whole.Dec22.HartnollAdelic.RankinPole

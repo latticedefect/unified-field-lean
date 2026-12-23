@@ -43,6 +43,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.SchwarzschildSupersingular
 import Vendor.Whole.Dec22.HartnollAdelic.TouchStrip
 import Vendor.Whole.Dec22.HartnollAdelic.CycleDilation
 import Vendor.Whole.Dec22.HartnollAdelic.EpochErgo
+import Vendor.Whole.Dec22.HartnollAdelic.LevyDilation
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -666,3 +667,10 @@ import Vendor.Whole.Dec22.HartnollAdelic.EpochErgo
 #print axioms RH.BilliardBound.legendre_isElliptic
 #print axioms RH.BilliardBound.legendre_in_ergoregion
 #print axioms RH.BilliardBound.epoch_in_ergoregion
+#print axioms RH.BilliardBound.hasDerivAt_gaussMap
+#print axioms RH.BilliardBound.log_abs_deriv_gaussMap
+#print axioms RH.BilliardBound.integral_pow_mul_log
+#print axioms RH.BilliardBound.hasSum_alt_inv_sq
+#print axioms RH.BilliardBound.integral_log_div_one_add
+#print axioms RH.BilliardBound.levy_mean
+#print axioms RH.BilliardBound.levy_mean_zeta

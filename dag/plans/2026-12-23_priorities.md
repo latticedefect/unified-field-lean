@@ -37,7 +37,7 @@ Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work 
 
 ## Tier 2: medium, new content
 
-5. **Lévy's mean dilation.** The mean of `log |G′|` under the Gauss measure is `π²/(6 log 2) = ζ(2)/log 2`, the mean dilation of
+5. **Lévy's mean dilation.** Built 2026-12-23: `LevyDilation.lean`. The mean of `log |G′|` under the Gauss measure is `π²/(6 log 2) = ζ(2)/log 2`, the mean dilation of
    one era. It needs `∫₀¹ log x/(1 + x) dx = −π²/12`.
 6. **Hartnoll–Yang at any prime level `N`.**
    - Their gauging reduces to the class set of the maximal order of `B(N, ∞)` (`RH.CdData.finite_classSet` is proved), and the
