@@ -19,6 +19,7 @@ figures not. The thesis cites it under this key in Chapter 4 (`intake/raw/thesis
 with deficit `4π/(q + 1)` at each pole; the bound `A ≤ √3/2` holds exactly for `q ≥ 3`, so `q = 2` is the only prime that fails.
 (19), which footnote 2 leaves to a numerical demonstration, is proved there from the Kerr metric for every `0 ≤ A ≤ 1`
 (`ergo_totalCurvature` in `ErgoMetric.lean`), with the cone angle (22) at the north pole (`ergo_cone`) and `T_H = 4π`
-(`horizon_totalCurvature`). The horizon's curvature (16) at its pole is still the paper's closed form. The thesis's golden split
+(`horizon_totalCurvature`). The horizon's curvature (16) and the bound
+`A ≤ √3/2` from condition (43) are taken from the metric in `HorizonMetric.lean`. The thesis's golden split
 `A = φ^(−1/2)` is the photon's hole at `q = φ³`. The comparison result by result is in
 `intake/raw/plans_2026-12-23/queens_kerr/NOTES.md`.

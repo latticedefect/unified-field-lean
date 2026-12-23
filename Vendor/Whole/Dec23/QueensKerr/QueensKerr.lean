@@ -9,7 +9,7 @@ Two papers from Queen's University compute the intrinsic geometry of a Kerr hole
 "Properties of the instantaneous ergo surface of a Kerr black hole" (gr-qc/0012052, "PNL"), and Abdelqader, Lake, "Invariant
 characterization of the Kerr spacetime" (arXiv:1412.8757, "AL"). Their closed forms are definitions here (`ergoCurvature`,
 `poleDeficit`, `horizonPoleCurvature`, `horizonArea`, `weyl`, `detectH`, `detectE`). `ErgoMetric.lean` takes the first two from the
-Kerr metric; the others are not derived from it. The theorems evaluate them on the record's holes: the hole of a Hecke eigenvalue `λ` at `q` has `M = λ/4`,
+Kerr metric and `HorizonMetric.lean` the third; the others are not derived from it. The theorems evaluate them on the record's holes: the hole of a Hecke eigenvalue `λ` at `q` has `M = λ/4`,
 `a = √q/2`; the rung `D = q + 1` is the photon's hole `λ = q + 1`.
 
 * **The ergosurface's total curvature is the temperature**: `8π r₊κ₊ = 8π r₋κ₋` (`ergoCurvature_kappa`), `4π T_R/T_L`
