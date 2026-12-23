@@ -62,8 +62,10 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 - **2502.02661 §7.1, below eq. 117.** They do not know how the local characters of eq. 117 make a global adelic character.
   The answer: none exists, for any wave of their kind (`HeckeWave.no_global_character`). The global object that glues the
   local factors is the wave's own Euler product (`HeckeWave.euler`). `MISSING.md` A1.
-- **2502.02661 eqs. 3 and 44–51.** Their Mellin transform of the wave along the axis is `Λ` here: entire, with the
-  functional equation and the `Γ` factor `M` above.
+- **2502.02661 §§4.2–4.3, eqs. 45–51.** They take the Mellin transform of the boundary wavefunction along `y = 0` (45) and
+  get `L̃(s) = ∑ a_n n^{−iε} n^{−s}` (50), with a reflection condition that carries a minus sign (51). Here the transform is of
+  the bulk wave, `∂_xψ` along `x = 0`: `Λ` is entire with `Λ(w) = −Λ(2 − w)`, the same sign. That their `L̃` and this `L`
+  agree is not shown.
 - **2612.30019 §7.** They expect the completed `L`-function's `Γ` factor from an Archimedean propagator. For the wave, the
   factor is the Mellin transform of the Bessel profile (`mellin_prof` in `WaveLambda.lean`); that it is a propagator is not
   shown. `MISSING.md` C0.
