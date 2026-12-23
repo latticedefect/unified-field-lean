@@ -82,7 +82,8 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 - **The continuation of `E(z, s)`**, and with it `L(Sym², σ)` beyond `σ > 1`. The record has the constant term of the Eisenstein
   series (`RH.Paths.Scattering`) but not its Fourier expansion.
 - **The zeros of `Λ`** in the strip `0 < Re w < 2`. Only `Λ(1) = 0` is proved.
-- **How many waves.** One is constructed. Weyl's law is not in the record.
+- **Weyl's law.** Infinitely many waves are proved, pairwise orthogonal on the tile (`exists_heckeWave_seq`, `WaveCount.lean`);
+  their count below a given eigenvalue, and completeness on `L²` of the table, are not.
 
 ## How it was built
 

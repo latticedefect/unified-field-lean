@@ -343,3 +343,14 @@ as `σ → 1⁺` (`twist_double_pole`: the residue of `L(1_N, ·)` at `1`, `LFun
 `L(χ, 1 + iτ) ≠ 0`; when `χ² = 1` and `t = 0` the pole is higher still). These are the Hecke eigenvalues of the Eisenstein
 series `E_{χ, χ⁻¹}(z, ½ + it)` of level `N`. Left for the wave: its own pole at `σ = 1` is at most simple (`RankinPole.lean`,
 being built), which with `twist_double_pole` excludes all of them.
+
+Infinitely many waves (Tom: "we need to close and prove the math"): `WaveCount.lean`, `RH.BilliardBound`, 19 theorems,
+standard axioms, written by an Opus agent and checked here. The kernels `h_k(w) = hb(uu(¼ + t_k + 2i, w))`,
+`t_k = (1 − 2⁻ᵏ)/25`, lie in the tile (`mem_tile_of_cen`) and are linearly independent (`bump_sum_eq_zero`: a test point
+inside the `k`-th ball and outside the earlier ones). Since `∑ⱼ ḡⱼ psi f(cⱼ) = ∫ |∑ gᵢ hᵢ|²` (`sum_psi_cen`), their images
+under the squared smoothing operator `Pop` are linearly independent (`Pop_bump_linearIndependent`). By Mathlib's
+`orthogonalComplement_iSup_eigenspaces_eq_bot`, `Pop` then has infinitely many nonzero eigenvalues (`eigenvalues_infinite`).
+The argument of `exists_hecke_eigenfunction_bound`, run at any nonzero eigenvalue, puts an odd Hecke wave in each
+eigenspace (`heckeWave_of_eigenvalue`). Distinct eigenspaces are orthogonal, so there is a sequence of `HeckeWave`s with
+`∫_tile ψ̄ᵢ ψⱼ dμ = 0` for `i ≠ j` (`exists_heckeWave_seq`). Not built: completeness of the waves on `L²` of the table, and
+Weyl's count.
