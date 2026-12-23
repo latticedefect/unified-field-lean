@@ -58,6 +58,23 @@ lean_lib «OAIPort» where
   leanOptions := #[⟨`autoImplicit, false⟩]
   moreLeanArgs := #["--tstack=400000"]
 
+/-- Alpöge–Anonymous–Claude project-zeros, the edition published with Sutherland's verification report
+(math.mit.edu/~drew/alpoge-anon-claude/source/, `Arithmetic_part12of14.tar.gz`; Lean v4.34.1, Mathlib d13f23b7; no licence
+file): the import cone of its proofs of Artin holomorphy, Dedekind's conjecture and ERH, under module names `AlpogeZeros.*`,
+repaired for this pin with `-- PORT:` lines (Tom 2026-12-23: "Redo the port"), built only when targeted. Options are
+project-zeros' lakefile's: `P` and `Statements` here, `Q` in `AlpogeZerosQ`. Notes:
+intake/raw/plans_2026-12-23/alpoge_zeros_port/NOTES.md. -/
+lean_lib «AlpogeZerosPort» where
+  srcDir := "Ports/AlpogeZeros"
+  globs := #[.submodules `AlpogeZeros.P, .submodules `AlpogeZeros.Statements]
+  leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`maxSynthPendingDepth, (3 : Nat)⟩]
+
+/-- project-zeros' `Q` library, with its own options (`autoImplicit` and `relaxedAutoImplicit` on). -/
+lean_lib «AlpogeZerosQ» where
+  srcDir := "Ports/AlpogeZeros"
+  globs := #[.submodules `AlpogeZeros.Q]
+  leanOptions := #[⟨`autoImplicit, true⟩, ⟨`relaxedAutoImplicit, true⟩]
+
 
 lean_lib «Theorems» where
   globs := #[.andSubmodules `Theorems]
