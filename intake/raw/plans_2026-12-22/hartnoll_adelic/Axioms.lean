@@ -34,6 +34,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveCount
 import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
 import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet
+import Vendor.Whole.Dec22.HartnollAdelic.RankinTheta
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -512,3 +513,44 @@ import Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet
 #print axioms RH.BilliardBound.HeckeDirichlet.exists_dirichlet
 #print axioms RH.BilliardBound.dirichlet_of_hecke
 #print axioms RH.BilliardBound.HeckeWave.no_hecke_character
+#print axioms RH.Paths.Scattering.latTheta_eq_ofReal
+#print axioms RH.Paths.Scattering.latThetaR_inv
+#print axioms RH.Paths.Scattering.norm_gauss_term
+#print axioms RH.Paths.Scattering.summable_gauss_inv
+#print axioms RH.Paths.Scattering.thetaR_eq
+#print axioms RH.Paths.Scattering.tsum_shift_le
+#print axioms RH.Paths.Scattering.one_le_thetaR
+#print axioms RH.Paths.Scattering.thetaR_antitone
+#print axioms RH.Paths.Scattering.latThetaR_le
+#print axioms RH.Paths.Scattering.summable_zk
+#print axioms RH.Paths.Scattering.exp_neg_le_factorial_div
+#print axioms RH.Paths.Scattering.thetaR_sub_one_le
+#print axioms RH.Paths.Scattering.latThetaR_sub_one_le
+#print axioms RH.Paths.Scattering.continuous_latTerm
+#print axioms RH.Paths.Scattering.latThetaR_eq_toReal
+#print axioms RH.Paths.Scattering.measurable_latThetaR
+#print axioms RH.Paths.Scattering.one_le_latThetaR
+#print axioms RH.Paths.Scattering.latThetaR_anti
+#print axioms RH.BilliardBound.ofReal_im_rpow_le_eisW
+#print axioms RH.BilliardBound.HeckeWave.integrableOn_sq_mul_rpow
+#print axioms RH.BilliardBound.HeckeWave.integrableOn_sq
+#print axioms RH.BilliardBound.sq_mul_latThetaR_sub_one_le
+#print axioms RH.BilliardBound.HeckeWave.integrableOn_rsF_one
+#print axioms RH.BilliardBound.HeckeWave.integrableOn_rsF
+#print axioms RH.BilliardBound.rsF_inv
+#print axioms RH.BilliardBound.HeckeWave.rsF_sub_le
+#print axioms RH.BilliardBound.HeckeWave.rsF_isBigO
+#print axioms RH.BilliardBound.HeckeWave.rsF_antitoneOn
+#print axioms RH.BilliardBound.HeckeWave.locallyIntegrableOn_rsF
+#print axioms RH.BilliardBound.HeckeWave.rsPair_symm_Λ
+#print axioms RH.BilliardBound.HeckeWave.differentiableAt_rsR
+#print axioms RH.BilliardBound.HeckeWave.rsR_one_sub
+#print axioms RH.BilliardBound.HeckeWave.rsR_residue_one
+#print axioms RH.BilliardBound.HeckeWave.rsR_residue_zero
+#print axioms RH.BilliardBound.completedZeta_two_mul_re
+#print axioms RH.BilliardBound.latThetaR_mellin
+#print axioms RH.BilliardBound.lintegral_latThetaR_mellin
+#print axioms RH.BilliardBound.HeckeWave.rsF_sub_eq
+#print axioms RH.BilliardBound.measurable_latTerm₂
+#print axioms RH.BilliardBound.HeckeWave.rsR_eq
+#print axioms RH.BilliardBound.HeckeWave.rankin_continuation

@@ -379,8 +379,8 @@ The Eisenstein series was continued after that (Tom: "Continue E(z, s)"): `Eisen
   at `0` (`eisStar_residue_one`, `eisStar_residue_zero`), and `(s − 1)E(z, s) → 3/π` as `s → 1` from `Re s > 1`
   (`eisensteinE_residue`, with `Λ(2) = π/6`, `completedZeta_two`), the residue the other session reached by lattice counting
   (`eisW_residue`).
-Left: the Fourier expansion of `E(z, s)` (its non-constant terms with `K_{s−½}` and the divisor sums) and its growth in `z`
-uniformly in `s`, which continue the Rankin–Selberg integral `∫_tile |ψ|² E(·, s)` past `σ = 1`.
+Left then: the Fourier expansion of `E(z, s)` and its growth in `z`, which would continue the Rankin–Selberg integral
+`∫_tile |ψ|² E(·, s)` past `σ = 1`. The continuation was built without them (below).
 
 Eq. 117 in adelic form (Tom: "Adelic statement"): `HeckeDirichlet.lean`, `RH.BilliardBound`, 28 theorems, standard
 axioms, written by an Opus agent and checked here. Every finite-order idèle-class Hecke character of `ℚ` in OpenAI's
@@ -397,3 +397,23 @@ integers at `∞` (`phi_inf_nat`, a telescoping product of factors near `1`), an
 character `η` of `ℚ` and real `t` is `λ_{N(v)}/√N(v) = η(ϖ)N(v)^{it} + η(ϖ)⁻¹N(v)^{−it}` at every unramified `v`
 (`HeckeWave.no_hecke_character`). That is Hartnoll–Yang's eq. 117 in their own adelic terms: no global character glues
 the wave's local factors, for any odd Hecke wave.
+
+The Rankin–Selberg integral of every odd Hecke wave was continued after that (Tom: "Push and continue"): `RankinTheta.lean`,
+41 theorems in `RH.Paths.Scattering` and `RH.BilliardBound`, 30 s at about 7 GB, standard axioms. The theta method of
+`EisensteinTheta.lean`, integrated against `|ψ|²` over the tile, needs no Fourier expansion of `E(z, s)`:
+- a shifted Gaussian sum is at most the unshifted one (`tsum_shift_le`, Poisson), so `Θ_z(t) ≤ θ(t/y)θ(ty)` whatever `Re z`
+  (`latThetaR_le`), and `Θ_z(t) − 1 ≤ C_k(θ(½)y^k + 2^k)t^{−k}` for `t ≥ 1` (`latThetaR_sub_one_le`, from `e^{−u} ≤ k!/u^k`);
+- `y^σ ≤ E(z, σ)` on the tile (the identity coset, `ofReal_im_rpow_le_eisW`), so `∫_tile |ψ|² y^σ < ∞` for `σ > 1`
+  (`HeckeWave.integrableOn_sq_mul_rpow`, from `HeckeWave.lintegral_lt_top`);
+- `F(t) = ∫_tile |ψ|² Θ_z(t)` is finite for `t > 0`, `F(1/t) = tF(t)` (`rsF_inv`), antitone, and `F(t) − ‖ψ‖²_tile = O(t^r)` for
+  every `r` (`HeckeWave.rsF_isBigO`); so `(F, F)` is a weak functional-equation pair of weight `1` (`HeckeWave.rsPair`);
+- `R(w) = Λ_ψ(w)/2` (`HeckeWave.rsR`) is holomorphic off `w = 0, 1`, `R(1 − w) = R(w)`, `(w − 1)R(w) → ½‖ψ‖²` and
+  `wR(w) → −½‖ψ‖²`;
+- for real `σ > 1`, `R(σ) = Λ(2σ) ∫_tile |ψ|² E(·, σ)` (`HeckeWave.rsR_eq`: Tonelli on `(0, ∞) × tile`, the real Mellin
+  transform of `Θ_z − 1` being `2Λ(2σ)E(z, σ)` at generic `z`, `latThetaR_mellin`, `lintegral_latThetaR_mellin`, and `Λ(2σ) > 0`
+  real, `completedZeta_two_mul_re`), so `R(σ) = Λ(2σ) · ½(2π)^{−σ} besselSq (s − ½) σ ∑_n |C_n|²|n|^{−σ}`
+  (`HeckeWave.rankin_continuation`).
+This is Rankin–Selberg's theorem for the wave: the completed Rankin–Selberg series continues to the plane, holomorphic off
+`0, 1`, with `w ↔ 1 − w`. Left: `L(Sym², w)` past `σ = 1` through `HeckeWave.rankin_symSq` and the continuation of `besselSq`
+(the other session), and the Fourier expansion of `E(z, s)`.
+

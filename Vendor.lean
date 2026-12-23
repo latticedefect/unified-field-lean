@@ -3679,6 +3679,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
 import Vendor.Whole.Dec22.HartnollAdelic.OneCharacter
 import Vendor.Whole.Dec22.HartnollAdelic.RankinAverage
 import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
+import Vendor.Whole.Dec22.HartnollAdelic.RankinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.SO3Torus
 import Vendor.Whole.Dec22.HartnollAdelic.ScatteringJoin
 import Vendor.Whole.Dec22.HartnollAdelic.ShimuraIntegral
