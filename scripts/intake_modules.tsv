@@ -1566,3 +1566,7 @@ Vendor.Whole.Dec23.TransferOperator.SliceKernel	Vendor/Whole/Dec23/TransferOpera
 Vendor.Whole.Dec23.TransferOperator.LatticeTrace	Vendor/Whole/Dec23/TransferOperator/LatticeTrace.lean		.			
 Vendor.Whole.Dec23.TransferOperator.KernelGap	Vendor/Whole/Dec23/TransferOperator/KernelGap.lean		.			
 Vendor.Whole.Dec23.TransferOperator.LatticeGap	Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean		.			
+Vendor.Whole.Dec23.OneBox.Doubling	Vendor/Whole/Dec23/OneBox/Doubling.lean		.			
+Vendor.Whole.Dec23.OneBox.SiteKernel	Vendor/Whole/Dec23/OneBox/SiteKernel.lean		.			
+Vendor.Whole.Dec23.OneBox.BoxTorus	Vendor/Whole/Dec23/OneBox/BoxTorus.lean		.			
+Vendor.Whole.Dec23.OneBox.OneBox	Vendor/Whole/Dec23/OneBox/OneBox.lean		.			
