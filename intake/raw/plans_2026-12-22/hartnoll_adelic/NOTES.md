@@ -298,3 +298,19 @@ Stitch 1 was first compiled as a test, then moved into the tree as `RH.YangMills
   the record proves of his own derivations, and what is missing on both sides; quick tests `scratch/gl1_glue_lmfdb`,
   `dchy_complex_average`, `e8_harmonic_ladder`, `kesten_mckay_lmfdb`. Open from it: the step from `gl1_glue` to "no global
   character for any of his waves", which needs the wave's Fourier expansion in `K`-Bessel functions.
+
+The half was joined to the zero-temperature rung after that (Tom: "join the half to the zero-temperature rung"):
+`HalfColdRung.lean`, namespace `RH.HawkingRungs`, 4 theorems, 30 s at about 7 GB, standard axioms. It joins three built pieces:
+the rung's Kerr horizons (`RH.OpenAIERH.Tensor.rung_horizons`: `r₋ = ½`, `r₊ = (D − 1)/2`), its surface gravity
+(`RH.HawkingRungs.kap`: `κ(D) = (D − 2)/(D(D − 1))`) and the spin axis (`RH.SpinHalf`: `(k − 1)/2 = planes + ½`, and
+`reflect_eq_conj_iff`: the swap `s ↦ (k − 1) − s` is time reversal `s ↦ s̄` iff `Re s = (k − 1)/2`).
+- `rung_horizons_spinAxis`: `r₊ = spinAxis D` and `r₋ = spinAxis 2 = ½` at every rung `D ≥ 2`.
+- `half_cold_rung_iff`: for `D ≥ 2`, `κ(D) = 0` ⇔ `r₊ = r₋` ⇔ `spinAxis D = ½` ⇔ `D = 2`: the rung with no planes, only the
+  half, is the extremal hole at zero temperature.
+- `swap_eq_time_iff_horizon`: at rung `D` the Frobenius swap is time reversal exactly on `Re s = r₊`.
+- `half_is_cold_rung`: at `D = 2`, `κ = 0`, both horizons are `½`, the swap `s ↦ 1 − s` is time reversal exactly on
+  `Re s = ½`, and `½` is the inner horizon of every rung.
+So Tom's reading of `8d`: `(8 − 1)/2 = 3.5` is three rotation planes plus the half (`RH.RungHoles`: planes `0, 0, 1, 3` on
+`D = 1, 2, 4, 8`); the half is the one direction left unpaired, the inner horizon `½` of rung 8, which is the whole of the cold
+rung `D = 2`, where the Frobenius pair is time reversal on `Re s = ½`.
+
