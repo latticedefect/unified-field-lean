@@ -116,9 +116,14 @@ and of `HeckeWave.euler` (`C₁ b(n)`, `n ≥ 1`) agree, `C_n = C₁ b(n)` and `
 `2 ∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} besselSq (s − ½) σ · 2|C₁|² ∑_{n ≥ 1} |b(n)|² n^{−σ}` there (`HeckeWave.symSq_bridge`; the sum
 over `ℤ` folds by `HasSum.nat_add_neg`).
 
-Left: the other session generalizes `WaveSymSq`'s Euler product `∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)` from `Re w > 7` to
-`Re w > 1` under the summability above; composed with `HeckeWave.symSq_bridge`, the Rankin–Selberg integral is then
-`ζ(σ) L(Sym², σ)/ζ(2σ)` on `σ > 1`. And the continuation of `E(z, s)`, which the record does not have.
+The join, built after that (Tom: "Build the join"): `WaveSymSq`'s Euler product holds on `Re w > 1` whenever
+`∑ |b(n)|² n^{−Re w}` converges. Each local series is a subseries of it, and the local factor needs only `|X| < 1`
+(`HeckeRec.sq_local_hasSum_of_summable`, `sq_hasProd_of_summable`, `sq_eq_zeta_of_summable`; the `Re w > 7` versions follow
+from `summable_sq`). Composed with `HeckeWave.symSq_bridge` in `WaveSymSqJoin.lean`, for every odd Hecke wave, `b` real:
+`∑ |b(n)|² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)` for `Re w > 1`, with `symSqL` converging there, and
+`2 ∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} besselSq (s − ½) σ · 2|C₁|² ζ(σ) L(Sym² b, σ)/ζ(2σ)` for `σ > 1`
+(`HeckeWave.rankin_symSq`). 5 theorems, standard axioms. Left: the continuation of `E(z, s)`, which the record does not
+have.
 
 The Whittaker expansion of the wave was started after that (Tom: "Start Whittaker"): `Whittaker.lean`,
 `RH.BilliardBound`, 21 theorems, 5 s; the folder's 201 theorems standard axioms or fewer. On every horizontal line the wave
@@ -190,8 +195,7 @@ The Rankin–Selberg Dirichlet series, built after that (Tom: "yeah continue ple
   `∑ |b(n)|² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)` for `Re w > 7` (`HeckeWave.symSq`). Since `|C_n|² = |C₁|²|b(n)|²`, this is
   the Dirichlet series of the Rankin–Selberg integral (`HeckeWave.rankin_selberg`) as `ζ L(Sym²)/ζ(2σ)`.
 
-The half plane `Re w > 7` comes from the trivial bound `|b(n)| ≤ n³`. Not built: the join with `HeckeWave.rankin_selberg`
-(its sum is over `ℤ` in `ℝ≥0∞`, this one over `ℕ` in `ℂ`), and `L(Sym² b, w)` beyond `Re w > 7`.
+The half plane `Re w > 7` comes from the trivial bound `|b(n)| ≤ n³`; the join below carries it to `Re w > 1`.
 
 The chain restated for every odd Hecke wave (Tom: "Restate it"): `HeckeWave ψ s lam` in `WaveCoeff.lean` takes the
 wave's properties as hypotheses. They are: `ψ` smooth on the upper half plane, of finite energy on the table and not zero

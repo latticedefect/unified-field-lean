@@ -25,6 +25,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveSymSq
 import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 import Vendor.Whole.Dec22.HartnollAdelic.RankinAverage
 import Vendor.Whole.Dec22.HartnollAdelic.SymSqJoin
+import Vendor.Whole.Dec22.HartnollAdelic.WaveSymSqJoin
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -345,6 +346,10 @@ import Vendor.Whole.Dec22.HartnollAdelic.SymSqJoin
 #print axioms RH.BilliardBound.HeckeRec.sq_eq_zeta
 #print axioms RH.BilliardBound.HeckeRec.im_eq_zero
 #print axioms RH.BilliardBound.HeckeWave.symSq
+#print axioms RH.BilliardBound.HeckeRec.sq_local_hasSum_of_summable
+#print axioms RH.BilliardBound.HeckeRec.summable_sq
+#print axioms RH.BilliardBound.HeckeRec.sq_hasProd_of_summable
+#print axioms RH.BilliardBound.HeckeRec.sq_eq_zeta_of_summable
 #print axioms RH.BilliardBound.sqrt_mul_exp_neg_pi_le_one
 #print axioms RH.BilliardBound.HeckeWave.coeff_decay
 #print axioms RH.BilliardBound.HeckeWave.cusp_decay
@@ -357,3 +362,4 @@ import Vendor.Whole.Dec22.HartnollAdelic.SymSqJoin
 #print axioms RH.BilliardBound.coeff_eq_of_prof
 #print axioms RH.BilliardBound.coeff_neg_eq_of_prof
 #print axioms RH.BilliardBound.HeckeWave.symSq_bridge
+#print axioms RH.BilliardBound.HeckeWave.rankin_symSq

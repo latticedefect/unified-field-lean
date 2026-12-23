@@ -9,10 +9,12 @@ For `b : ℕ → ℂ` with Hecke's recursion (`HeckeRec`) and `|b(n)| ≤ n³`:
 
 * `HeckeRec.sq_pow_three_step`: along a prime's powers the squares satisfy
   `b(p^{k+3})² = (b(p)² − 1)(b(p^{k+2})² − b(p^{k+1})²) + b(p^k)²`.
-* `HeckeRec.sq_local_hasSum`: `∑_e b(p^e)² X^e = (1 + X)/((1 − X)(1 − (b(p)² − 2)X + X²))` for `p⁶|X| < 1`.
-* `HeckeRec.sq_hasProd`: `∑ b(n)² n^{−w}` is the product of these local factors at `X = p^{−w}`, for `Re w > 7`.
-* `HeckeRec.sq_eq_zeta`: `∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)`, with
-  `L(Sym² b, w) = ∏_p ((1 − p^{−w})(1 − (b(p)² − 2)p^{−w} + p^{−2w}))⁻¹` (`symSqL`).
+* `HeckeRec.sq_local_hasSum_of_summable`: `∑_e b(p^e)² X^e = (1 + X)/((1 − X)(1 − (b(p)² − 2)X + X²))` when the series
+  converges and `|X| < 1`; it converges for `p⁶|X| < 1` (`sq_local_hasSum`).
+* `HeckeRec.sq_hasProd_of_summable`: `∑ b(n)² n^{−w}` is the product of these local factors at `X = p^{−w}`, for `Re w > 1`
+  whenever `∑ |b(n)|² n^{−Re w}` converges; by `|b(n)| ≤ n³` it does for `Re w > 7` (`summable_sq`, `sq_hasProd`).
+* `HeckeRec.sq_eq_zeta_of_summable`: then `∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)`, with
+  `L(Sym² b, w) = ∏_p ((1 − p^{−w})(1 − (b(p)² − 2)p^{−w} + p^{−2w}))⁻¹` (`symSqL`); for `Re w > 7`, `sq_eq_zeta`.
 * `HeckeRec.im_eq_zero`: `b` is real when `b(p)` is real at every prime.
 
 For every odd Hecke wave (`HeckeWave.symSq`): its Hecke eigenvalues are real (`HeckeWave.lam_real`), so `b(n)` is real and
@@ -49,21 +51,12 @@ theorem sq_pow_three_step {p : ℕ} (hp : p.Prime) (k : ℕ) :
   rw [h3, h2]
   ring
 
-/-- **The local factor of `∑ b(n)² n^{−w}`**: `∑_e b(p^e)² X^e = (1 + X)/((1 − X)(1 − (b(p)² − 2)X + X²))` when
-`p⁶ |X| < 1` and `|b(n)| ≤ n³`. -/
-theorem sq_local_hasSum {p : ℕ} (hp : p.Prime) (hbn : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) {X : ℂ}
-    (hX : (p : ℝ) ^ 6 * ‖X‖ < 1) :
+/-- **The local factor of `∑ b(n)² n^{−w}`**: `∑_e b(p^e)² X^e = (1 + X)/((1 − X)(1 − (b(p)² − 2)X + X²))` when the series
+converges and `|X| < 1`. -/
+theorem sq_local_hasSum_of_summable {p : ℕ} (hp : p.Prime) {X : ℂ}
+    (hsum : Summable fun e : ℕ => b (p ^ e) ^ 2 * X ^ e) (hX : ‖X‖ < 1) :
     HasSum (fun e : ℕ => b (p ^ e) ^ 2 * X ^ e) ((1 + X) * ((1 - X) * (1 - (b p ^ 2 - 2) * X + X ^ 2))⁻¹) := by
   set c : ℕ → ℂ := fun e => b (p ^ e) ^ 2 * X ^ e with hc
-  have hsum : Summable c := by
-    refine Summable.of_norm_bounded (g := fun e : ℕ => ((p : ℝ) ^ 6 * ‖X‖) ^ e)
-      (summable_geometric_of_lt_one (by positivity) hX) fun e => ?_
-    rw [hc, norm_mul, norm_pow, norm_pow, _root_.mul_pow, ← pow_mul]
-    have h1 := hbn (p ^ e) (pow_pos hp.pos e)
-    have h2 : ‖b (p ^ e)‖ ^ 2 ≤ (p : ℝ) ^ (6 * e) := by
-      calc ‖b (p ^ e)‖ ^ 2 ≤ (((p ^ e : ℕ) : ℝ) ^ 3) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
-        _ = (p : ℝ) ^ (6 * e) := by push_cast; ring
-    exact mul_le_mul_of_nonneg_right h2 (by positivity)
   set S := ∑' e, c e with hS
   have e1 : S = c 0 + ∑' e, c (e + 1) := by
     rw [hS, ← hsum.sum_add_tsum_nat_add 1]
@@ -103,17 +96,53 @@ theorem sq_local_hasSum {p : ℕ} (hp : p.Prime) (hbn : ∀ n : ℕ, 0 < n → �
     intro h0
     rw [h0, mul_zero] at hmul
     have hX1 : X = -1 := by linear_combination -hmul
-    have hp1 : (1 : ℝ) ≤ (p : ℝ) ^ 6 := one_le_pow₀ (by exact_mod_cast hp.one_lt.le)
-    rw [hX1, norm_neg, norm_one, mul_one] at hX
-    linarith
+    rw [hX1, norm_neg, norm_one] at hX
+    exact lt_irrefl _ hX
   rw [show (1 + X) * ((1 - X) * (1 - (b p ^ 2 - 2) * X + X ^ 2))⁻¹ = S by
     rw [← hmul, mul_assoc, mul_inv_cancel₀ hD, mul_one]]
   exact hsum.hasSum
 
+/-- The local factor when `p⁶ |X| < 1` and `|b(n)| ≤ n³`. -/
+theorem sq_local_hasSum {p : ℕ} (hp : p.Prime) (hbn : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) {X : ℂ}
+    (hX : (p : ℝ) ^ 6 * ‖X‖ < 1) :
+    HasSum (fun e : ℕ => b (p ^ e) ^ 2 * X ^ e) ((1 + X) * ((1 - X) * (1 - (b p ^ 2 - 2) * X + X ^ 2))⁻¹) := by
+  refine hb.sq_local_hasSum_of_summable hp ?_ ?_
+  · refine Summable.of_norm_bounded (g := fun e : ℕ => ((p : ℝ) ^ 6 * ‖X‖) ^ e)
+      (summable_geometric_of_lt_one (by positivity) hX) fun e => ?_
+    rw [norm_mul, norm_pow, norm_pow, _root_.mul_pow, ← pow_mul]
+    have h1 := hbn (p ^ e) (pow_pos hp.pos e)
+    have h2 : ‖b (p ^ e)‖ ^ 2 ≤ (p : ℝ) ^ (6 * e) := by
+      calc ‖b (p ^ e)‖ ^ 2 ≤ (((p ^ e : ℕ) : ℝ) ^ 3) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) h1 2
+        _ = (p : ℝ) ^ (6 * e) := by push_cast; ring
+    exact mul_le_mul_of_nonneg_right h2 (by positivity)
+  · have hp1 : (1 : ℝ) ≤ (p : ℝ) ^ 6 := one_le_pow₀ (by exact_mod_cast hp.one_lt.le)
+    nlinarith [norm_nonneg X]
+
 /-! ## 2. The Euler product -/
 
-/-- **The Euler product of `∑ b(n)² n^{−w}`** for `Re w > 7`. -/
-theorem sq_hasProd (hb0 : b 0 = 0) (hbn : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) {w : ℂ} (hw : 7 < w.re) :
+omit hb in
+/-- `∑ |b(n)|² n^{−σ}` converges for `σ > 7` when `|b(n)| ≤ n³`. -/
+theorem summable_sq (hb0 : b 0 = 0) (hbn : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) {σ : ℝ} (hσ : 7 < σ) :
+    Summable fun n : ℕ => ‖b n‖ ^ 2 * (n : ℝ) ^ (-σ) := by
+  have hg : Summable fun n : ℕ => (n : ℝ) ^ (6 - σ) := Real.summable_nat_rpow.2 (by linarith)
+  refine Summable.of_nonneg_of_le (fun n => by positivity) (fun n => ?_) hg
+  rcases Nat.eq_zero_or_pos n with h | h
+  · subst h
+    simp [hb0]
+    exact Real.rpow_nonneg le_rfl _
+  · have hn : (0 : ℝ) < n := by exact_mod_cast h
+    have h6 : ‖b n‖ ^ 2 ≤ (n : ℝ) ^ 6 := by
+      calc ‖b n‖ ^ 2 ≤ ((n : ℝ) ^ 3) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (hbn n h) 2
+        _ = (n : ℝ) ^ 6 := by ring
+    calc ‖b n‖ ^ 2 * (n : ℝ) ^ (-σ) ≤ (n : ℝ) ^ 6 * (n : ℝ) ^ (-σ) := mul_le_mul_of_nonneg_right h6 (by positivity)
+      _ = (n : ℝ) ^ (6 - σ) := by
+          rw [sub_eq_add_neg, Real.rpow_add hn]
+          norm_cast
+
+/-- **The Euler product of `∑ b(n)² n^{−w}`** for `Re w > 1`, when `∑ |b(n)|² n^{−Re w}` converges: each local series is
+a subseries of it. -/
+theorem sq_hasProd_of_summable (hb0 : b 0 = 0) {w : ℂ} (hw : 1 < w.re)
+    (hsum : Summable fun n : ℕ => ‖b n‖ ^ 2 * (n : ℝ) ^ (-w.re)) :
     HasProd (fun p : Nat.Primes => (1 + (p : ℂ) ^ (-w)) *
       ((1 - (p : ℂ) ^ (-w)) * (1 - (b p ^ 2 - 2) * (p : ℂ) ^ (-w) + ((p : ℂ) ^ (-w)) ^ 2))⁻¹)
       (∑' n : ℕ, b n ^ 2 * (n : ℂ) ^ (-w)) := by
@@ -125,53 +154,50 @@ theorem sq_hasProd (hb0 : b 0 = 0) (hbn : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (
     simp only [hf]
     rw [hb.mul m n h, Nat.cast_mul, Complex.natCast_mul_natCast_cpow]
     ring
-  have hsum : Summable (fun n => ‖f n‖) := by
-    have hg : Summable fun n : ℕ => (n : ℝ) ^ (6 - w.re) := Real.summable_nat_rpow.2 (by linarith)
-    refine Summable.of_nonneg_of_le (fun n => norm_nonneg _) (fun n => ?_) hg
+  have hsumf : Summable (fun n => ‖f n‖) := by
+    refine hsum.congr fun n => ?_
     rcases Nat.eq_zero_or_pos n with h | h
     · subst h
-      simp [hf0]
-      exact Real.rpow_nonneg le_rfl _
+      simp [hf0, hb0]
     · simp only [hf]
       rw [norm_mul, norm_pow, Complex.norm_natCast_cpow_of_pos h, neg_re]
-      have hn : (0 : ℝ) < n := by exact_mod_cast h
-      have h6 : ‖b n‖ ^ 2 ≤ (n : ℝ) ^ 6 := by
-        calc ‖b n‖ ^ 2 ≤ ((n : ℝ) ^ 3) ^ 2 := pow_le_pow_left₀ (norm_nonneg _) (hbn n h) 2
-          _ = (n : ℝ) ^ 6 := by ring
-      calc ‖b n‖ ^ 2 * (n : ℝ) ^ (-w.re) ≤ (n : ℝ) ^ 6 * (n : ℝ) ^ (-w.re) :=
-            mul_le_mul_of_nonneg_right h6 (by positivity)
-        _ = (n : ℝ) ^ (6 - w.re) := by
-            rw [sub_eq_add_neg, Real.rpow_add hn]
-            norm_cast
-  have he := EulerProduct.eulerProduct_hasProd hf1 hmul hsum hf0
+  have he := EulerProduct.eulerProduct_hasProd hf1 hmul hsumf hf0
   have hfun : (fun p : Nat.Primes => (1 + (p : ℂ) ^ (-w)) *
       ((1 - (p : ℂ) ^ (-w)) * (1 - (b p ^ 2 - 2) * (p : ℂ) ^ (-w) + ((p : ℂ) ^ (-w)) ^ 2))⁻¹) =
       fun p : Nat.Primes => ∑' e, f ((p : ℕ) ^ e) := by
     funext p
     have hpp := p.2
-    have hX : (p : ℝ) ^ 6 * ‖(p : ℂ) ^ (-w)‖ < 1 := by
+    have hXn : ‖(p : ℂ) ^ (-w)‖ < 1 := by
       rw [Complex.norm_natCast_cpow_of_pos hpp.pos, neg_re]
-      have hp1 : (1 : ℝ) < p := by exact_mod_cast hpp.one_lt
-      have : (p : ℝ) ^ (6 : ℝ) * (p : ℝ) ^ (-w.re) = (p : ℝ) ^ (6 - w.re) := by
-        rw [sub_eq_add_neg, Real.rpow_add (by linarith)]
-      rw [← Real.rpow_natCast, Nat.cast_ofNat, this]
-      exact Real.rpow_lt_one_of_one_lt_of_neg hp1 (by linarith)
-    have hloc := hb.sq_local_hasSum hpp hbn hX
+      exact Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast hpp.one_lt) (by linarith)
+    have hpt : ∀ e : ℕ, f ((p : ℕ) ^ e) = b ((p : ℕ) ^ e) ^ 2 * ((p : ℂ) ^ (-w)) ^ e := fun e => by
+      simp only [hf]
+      congr 1
+      rw [Nat.cast_pow, ← Complex.natCast_cpow_natCast_mul, Complex.cpow_nat_mul]
+    have hloc_sum : Summable fun e : ℕ => b ((p : ℕ) ^ e) ^ 2 * ((p : ℂ) ^ (-w)) ^ e := by
+      have h1 : Summable fun e : ℕ => ‖f ((p : ℕ) ^ e)‖ :=
+        hsumf.comp_injective (Nat.pow_right_injective hpp.two_le)
+      exact h1.of_norm.congr hpt
+    have hloc := hb.sq_local_hasSum_of_summable hpp hloc_sum hXn
     rw [← hloc.tsum_eq]
-    congr 1
-    funext e
-    simp only [hf]
-    congr 1
-    rw [Nat.cast_pow, ← Complex.natCast_cpow_natCast_mul, Complex.cpow_nat_mul]
+    exact (tsum_congr hpt).symm
   rw [hfun]
   exact he
 
-/-- **`∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)`** for `Re w > 7`: the local factor is
+/-- **The Euler product of `∑ b(n)² n^{−w}`** for `Re w > 7`, when `|b(n)| ≤ n³`. -/
+theorem sq_hasProd (hb0 : b 0 = 0) (hbn : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) {w : ℂ} (hw : 7 < w.re) :
+    HasProd (fun p : Nat.Primes => (1 + (p : ℂ) ^ (-w)) *
+      ((1 - (p : ℂ) ^ (-w)) * (1 - (b p ^ 2 - 2) * (p : ℂ) ^ (-w) + ((p : ℂ) ^ (-w)) ^ 2))⁻¹)
+      (∑' n : ℕ, b n ^ 2 * (n : ℂ) ^ (-w)) :=
+  hb.sq_hasProd_of_summable hb0 (by linarith) (summable_sq hb0 hbn hw)
+
+/-- **`∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)`** for `Re w > 1`, when `∑ |b(n)|² n^{−Re w}` converges: the local factor is
 `(1 + X)/((1 − X)(1 − (b(p)² − 2)X + X²)) = (1 − X)⁻¹ · (1 − X²) · ((1 − X)(1 − (b(p)² − 2)X + X²))⁻¹`. -/
-theorem sq_eq_zeta (hb0 : b 0 = 0) (hbn : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) {w : ℂ} (hw : 7 < w.re) :
+theorem sq_eq_zeta_of_summable (hb0 : b 0 = 0) {w : ℂ} (hw : 1 < w.re)
+    (hsum : Summable fun n : ℕ => ‖b n‖ ^ 2 * (n : ℝ) ^ (-w.re)) :
     ∑' n : ℕ, b n ^ 2 * (n : ℂ) ^ (-w) = riemannZeta w * symSqL b w / riemannZeta (2 * w) := by
   have h2w : 1 < (2 * w).re := by simp; linarith
-  have hW := hb.sq_hasProd hb0 hbn hw
+  have hW := hb.sq_hasProd_of_summable hb0 hw hsum
   have hZ1 := riemannZeta_eulerProduct_hasProd (s := w) (by linarith)
   have hZ2 := riemannZeta_eulerProduct_hasProd (s := 2 * w) h2w
   have hz1 : riemannZeta w ≠ 0 := riemannZeta_ne_zero_of_one_lt_re (by linarith)
@@ -204,6 +230,11 @@ theorem sq_eq_zeta (hb0 : b 0 = 0) (hbn : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (
   have hS : symSqL b w = (∑' n : ℕ, b n ^ 2 * (n : ℂ) ^ (-w)) * riemannZeta (2 * w) / riemannZeta w :=
     hL.tprod_eq
   rw [hS, mul_div_assoc', mul_div_cancel_left₀ _ hz1, mul_div_cancel_right₀ _ hz2]
+
+/-- **`∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)`** for `Re w > 7`, when `|b(n)| ≤ n³`. -/
+theorem sq_eq_zeta (hb0 : b 0 = 0) (hbn : ∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) {w : ℂ} (hw : 7 < w.re) :
+    ∑' n : ℕ, b n ^ 2 * (n : ℂ) ^ (-w) = riemannZeta w * symSqL b w / riemannZeta (2 * w) :=
+  hb.sq_eq_zeta_of_summable hb0 (by linarith) (summable_sq hb0 hbn hw)
 
 /-- **`b` is real** when `b(p)` is real at every prime. -/
 theorem im_eq_zero (hb0 : b 0 = 0) (hp : ∀ p : ℕ, p.Prime → (b p).im = 0) : ∀ n : ℕ, (b n).im = 0 := by

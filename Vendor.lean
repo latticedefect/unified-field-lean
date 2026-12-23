@@ -3694,6 +3694,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveLambda
 import Vendor.Whole.Dec22.HartnollAdelic.WaveMellin
 import Vendor.Whole.Dec22.HartnollAdelic.WaveNoGlue
 import Vendor.Whole.Dec22.HartnollAdelic.WaveSymSq
+import Vendor.Whole.Dec22.HartnollAdelic.WaveSymSqJoin
 import Vendor.Whole.Dec22.HartnollAdelic.Whittaker
 import Vendor.Whole.Dec22.HolePlacement.HolePlacement
 import Vendor.Whole.Dec22.HolePlacement.HoleRotation
