@@ -76,8 +76,9 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 
 - **Ramanujan–Petersson**, `|λ_p| ≤ 2√p`: open for Maaß forms (Kim–Sarnak's `7/64` is not in Lean). Proved here: `p + 1` at
   every prime, and `2√p` on average (`HeckeWave.rankin_average`). It is the hypothesis of `RH.Glue.wave_adelic` (`LINEUP.md` §6).
-- **The `L`-series beyond `Re w > 4`.** The Euler product of `L` itself is proved where the trivial bound gives it. Beyond, `L`
-  is reached only through `Λ`.
+- **The `L`-series left of `Re w = 1`.** `L` is reached there only through `Λ`. On `Re w > 1` it converges absolutely and is
+  its Euler product (`HeckeWave.euler_one`, `WaveLOne.lean`: `∑ |b(n)| n^{−σ} ≤ ½ ∑ (|b(n)|² + 1) n^{−σ}` with Ramanujan on
+  average), and `Λ = Γ·L` holds on `Re w > 3/2`.
 - **The continuation of `E(z, s)`**, and with it `L(Sym², σ)` beyond `σ > 1`. The record has the constant term of the Eisenstein
   series (`RH.Paths.Scattering`) but not its Fourier expansion.
 - **The zeros of `Λ`** in the strip `0 < Re w < 2`. Only `Λ(1) = 0` is proved.

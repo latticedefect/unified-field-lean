@@ -314,3 +314,11 @@ So Tom's reading of `8d`: `(8 − 1)/2 = 3.5` is three rotation planes plus the 
 `D = 1, 2, 4, 8`); the half is the one direction left unpaired, the inner horizon `½` of rung 8, which is the whole of the cold
 rung `D = 2`, where the Frobenius pair is time reversal on `Re s = ½`.
 
+The `L`-function on `Re w > 1` (Tom: "we need to close and prove the math"): `WaveLOne.lean`, `RH.BilliardBound`, 5 theorems,
+standard axioms. The local factor `∑_e b(p^e) X^e = (1 − b(p)X + X²)⁻¹` needs only that the series converge
+(`HeckeRec.local_hasSum_of_summable`), so the Euler product holds wherever `∑ |b(n)| n^{−Re w}` converges
+(`HeckeRec.euler_of_summable`). From `2|b| ≤ |b|² + 1` and the convergence of `∑ |b(n)|² n^{−σ}` for `σ > 1`
+(`HeckeWave.symSq_bridge`), `∑ |b(n)| n^{−σ}` converges for `σ > 1` (`summable_norm_of_sq`). The two normalizations
+`HeckeWave.euler` produces through `symSq_bridge` and `lambda` agree (`norm_coeff_unique`, `prof_ne_zero`). So for every odd
+Hecke wave `L(w)` is its Euler product on `Re w > 1`, and by the identity theorem (`LSeries_analyticOnNhd`, abscissa `≤ 1`)
+`Λ(w) = 4πi C₁ (2π)^{−(w+½)} M(w + ½) L(w − ½)` on `Re w > 3/2` (`HeckeWave.euler_one`).

@@ -27,6 +27,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.RankinAverage
 import Vendor.Whole.Dec22.HartnollAdelic.SymSqJoin
 import Vendor.Whole.Dec22.HartnollAdelic.WaveSymSqJoin
 import Vendor.Whole.Dec22.HartnollAdelic.HalfColdRung
+import Vendor.Whole.Dec22.HartnollAdelic.WaveLOne
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -368,3 +369,8 @@ import Vendor.Whole.Dec22.HartnollAdelic.HalfColdRung
 #print axioms RH.HawkingRungs.half_cold_rung_iff
 #print axioms RH.HawkingRungs.swap_eq_time_iff_horizon
 #print axioms RH.HawkingRungs.half_is_cold_rung
+#print axioms RH.BilliardBound.HeckeRec.local_hasSum_of_summable
+#print axioms RH.BilliardBound.HeckeRec.euler_of_summable
+#print axioms RH.BilliardBound.summable_norm_of_sq
+#print axioms RH.BilliardBound.norm_coeff_unique
+#print axioms RH.BilliardBound.HeckeWave.euler_one

@@ -3691,6 +3691,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveCoeff
 import Vendor.Whole.Dec22.HartnollAdelic.WaveEuler
 import Vendor.Whole.Dec22.HartnollAdelic.WaveGlue
 import Vendor.Whole.Dec22.HartnollAdelic.WaveL
+import Vendor.Whole.Dec22.HartnollAdelic.WaveLOne
 import Vendor.Whole.Dec22.HartnollAdelic.WaveLambda
 import Vendor.Whole.Dec22.HartnollAdelic.WaveMellin
 import Vendor.Whole.Dec22.HartnollAdelic.WaveNoGlue
