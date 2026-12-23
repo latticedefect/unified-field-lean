@@ -201,21 +201,119 @@ theorem integrable_coeff_sq {ψ : ℂ → ℂ} (h : ContDiffOn ℝ ∞ ψ upper)
   rw [hsum]
   linarith
 
-/-! ## 4. The numbers `C_n` -/
+/-! ## 4. Odd Hecke waves -/
 
-/-- **The wave's Fourier coefficients are numbers with Hecke's recursion**: for the wave of `exists_hecke_wave`,
-`s = ½ + iε`, there are `C_n` with `a_n(y) = C_n √y K_{s−½}(2π|n|y)` for every `n ≠ 0`, `y > 0`, and at every prime
-`λ_p C_n = √p (C_{np} + [p ∣ n] C_{n/p})`. -/
-theorem wave_coeff_numbers : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C : ℤ → ℂ),
-    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ (∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0) ∧
-    (∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) ∧
-    (∀ z : UpperHalfPlane, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) ∧
-    (∀ z : UpperHalfPlane, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧
-    s.re = 1 / 2 ∧ (∀ p : ℕ, p.Prime → (lam p).im = 0) ∧ (∀ p : ℕ, p.Prime → ‖lam p‖ ≤ p + 1) ∧
+/-- **An odd Hecke wave on Hartnoll–Yang's table**: a smooth function on the upper half plane, invariant under `SL₂(ℤ)` and
+odd under `z ↦ −z̄`, of finite energy on the table and not identically zero there, with `−y²Δψ = s(1 − s)ψ` and
+`ψ(pz) + ∑_{j<p} ψ((z + j)/p) = λ_p ψ(z)` at every prime: the odd level-one Maaß Hecke eigenforms of finite energy, Hartnoll–
+Yang's Wheeler–DeWitt waves with their Dirichlet walls. -/
+structure HeckeWave (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) : Prop where
+  smooth : ∀ n : ℕ, ContDiffOn ℝ n ψ upper
+  finite_energy : IntegrableOn (energy ψ) table
+  ne : ∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0
+  inv : ∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z
+  odd : ∀ z : UpperHalfPlane, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z
+  lap : ∀ z : UpperHalfPlane, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z
+  hecke : ∀ p : ℕ, p.Prime → ∀ z : UpperHalfPlane, ψ (p * z) + ∑ j ∈ Finset.range p, ψ ((z + j) / p) = lam p * ψ z
+
+namespace HeckeWave
+
+variable {ψ : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (h : HeckeWave ψ s lam)
+include h
+
+theorem continuous_upper : Continuous fun z : UpperHalfPlane => ψ z :=
+  (h.smooth 0).continuousOn.comp_continuous UpperHalfPlane.continuous_coe fun z => z.im_pos
+
+/-- The wave is odd under the reflection group of the table. -/
+theorem oddW : Odd fun z : UpperHalfPlane => ψ z := by
+  intro g z
+  show ψ ↑(g • z) = (chi g : ℂ) * ψ ↑z
+  obtain ⟨σ, hg | hg⟩ := W_cases g
+  · rw [hg.2, hg.1, h.inv]
+    simp
+  · rw [hg.2, hg.1, UpperHalfPlane.coe_J_smul, h.odd, h.inv]
+    simp
+
+/-- It vanishes on the walls. -/
+theorem walls : Walls ψ := odd_walls h.oddW
+
+/-- **`Re s = ½`** (`wave_on_half_line`). -/
+theorem half : s.re = 1 / 2 :=
+  (wave_on_half_line (by exact_mod_cast h.smooth 2) h.walls h.finite_energy h.ne
+    (fun q hq => h.lap ⟨q.1 + q.2 * I, mem_upper hq.2.2.1⟩)).1
+
+/-- **Hecke's trivial bound**: `|λ_p| ≤ p + 1`, from `‖T_p F‖ ≤ (p + 1)‖F‖` on `L²` of the tile (`lintegral_hecke_sq_le`). -/
+theorem lam_le {p : ℕ} (hp : p.Prime) : ‖lam p‖ ≤ p + 1 := by
+  have : Fact p.Prime := ⟨hp⟩
+  set F : UpperHalfPlane → ℂ := fun z => ψ z with hFdef
+  have hFc : Continuous F := h.continuous_upper
+  have hFm : Measurable F := hFc.measurable
+  have hFo : Odd F := h.oddW
+  have hT : ∀ z, heckeOp p F z = lam p * F z := fun z => by
+    have := h.hecke p hp z
+    simp only [heckeOp, hFdef, RH.HeckeTau.coe_up, RH.HeckeTau.coe_down, Int.cast_natCast]
+    exact this
+  have hsq := lintegral_hecke_sq_le p hFo hFm
+  simp_rw [hT, enorm_mul, mul_pow] at hsq
+  have hGm : Measurable fun z => ‖F z‖ₑ ^ 2 := (hFm.enorm).pow_const 2
+  rw [lintegral_const_mul _ hGm] at hsq
+  set I0 := ∫⁻ z in tile, ‖F z‖ₑ ^ 2 with hI0
+  -- `0 < I0`
+  have hpos : I0 ≠ 0 := by
+    apply ne_of_gt
+    rw [hI0, setLIntegral_pos_iff hGm]
+    obtain ⟨q, hq, hψq⟩ := h.ne
+    let z₀ : UpperHalfPlane := ⟨q.1 + q.2 * I, mem_upper hq.2.2.1⟩
+    have hz₀ : z₀ ∈ tile := by
+      show 0 < ((q.1 : ℂ) + q.2 * I).re ∧ ((q.1 : ℂ) + q.2 * I).re < 1 / 2 ∧
+        1 < Complex.normSq ((q.1 : ℂ) + q.2 * I)
+      have h4 := hq.2.2.2
+      simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+        Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+      refine ⟨by linarith [hq.1], by linarith [hq.2.1], by nlinarith⟩
+    have hGc : Continuous fun z => ‖F z‖ₑ ^ 2 := (ENNReal.continuous_pow 2).comp (continuous_enorm.comp hFc)
+    have hopen : IsOpen (Function.support (fun z => ‖F z‖ₑ ^ 2) ∩ tile) :=
+      (isOpen_ne_fun hGc continuous_const).inter isOpen_tile
+    refine hopen.measure_pos volume ⟨z₀, ?_, hz₀⟩
+    simpa [F, z₀] using hψq
+  -- `I0 < ∞`
+  have hfin : I0 ≠ ⊤ := by
+    have h1 : ContDiffOn ℝ 1 ψ upper := by exact_mod_cast h.smooth 1
+    have hint := (integrableOn_normSq_table h1 h.walls h.finite_energy).hasFiniteIntegral
+    rw [HasFiniteIntegral] at hint
+    have e := lintegral_tile (G := fun z : ℂ => ‖ψ z‖ₑ ^ 2) hGm
+    rw [hI0]
+    show ∫⁻ z in tile, ‖ψ z‖ₑ ^ 2 ≠ ⊤
+    rw [e]
+    refine ne_top_of_le_ne_top (b := ENNReal.ofReal (4 / 3) * ∫⁻ q in table, ‖ψ (q.1 + q.2 * I)‖ₑ ^ 2) ?_ ?_
+    · refine ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ne_top_of_le_ne_top hint.ne (le_of_eq ?_))
+      refine lintegral_congr fun q => ?_
+      rw [enorm_pow, enorm_norm]
+    · rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+      refine setLIntegral_mono' measurableSet_table fun q hq => ?_
+      gcongr
+      have h34 := table_height hq
+      rw [inv_le_comm₀ (by positivity) (by norm_num)]
+      linarith
+  have hle := (ENNReal.mul_le_mul_iff_left hpos hfin).1 hsq
+  have h2 : ‖lam p‖ₑ ≤ ((p + 1 : ℕ) : ENNReal) := (ENNReal.pow_le_pow_left_iff two_ne_zero).1 hle
+  rw [← ofReal_norm, ← ENNReal.ofReal_natCast] at h2
+  have := (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h2
+  exact_mod_cast this
+
+/-- **The wave's Fourier coefficients are numbers with Hecke's recursion**: there are `C_n` with
+`a_n(y) = C_n √y K_{s−½}(2π|n|y)` for every `n ≠ 0`, `y > 0`, and `λ_p C_n = √p (C_{np} + [p ∣ n] C_{n/p})` at every prime. -/
+theorem coeff_numbers : ∃ C : ℤ → ℂ,
     (∀ n : ℤ, n ≠ 0 → ∀ y : ℝ, 0 < y → coeffLine ψ n y = C n * prof (s - 1 / 2) (freq n) y) ∧
     ∀ p : ℕ, p.Prime → ∀ n : ℤ, n ≠ 0 →
       lam p * C n = (√(p : ℝ) : ℂ) * (C (n * p) + if (p : ℤ) ∣ n then C (n / p) else 0) := by
-  obtain ⟨ψ, s, lam, hsm, hw, hE, hne, hinv, hodd, hlap, hre, -, hp, hreal, hbd⟩ := exists_hecke_wave_bound
+  have hsm := h.smooth
+  have hw := h.walls
+  have hE := h.finite_energy
+  have hinv := h.inv
+  have hodd := h.odd
+  have hlap := h.lap
+  have hp := h.hecke
   have h : ContDiffOn ℝ ∞ ψ upper := contDiffOn_infty.2 hsm
   have hc : ContinuousOn ψ upper := h.continuousOn
   have hcd : ContinuousOn (dI ψ) upper := (contDiffOn_dI h).continuousOn
@@ -274,8 +372,30 @@ theorem wave_coeff_numbers : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ
       obtain ⟨c, hc'⟩ := coeff_eq_prof (s - 1 / 2) hf1 hW' (integrable_coeff_sq h hw hE hinv hodd n)
       exact ⟨c, fun _ => hc'⟩
   choose C hCn using hC
-  refine ⟨ψ, s, lam, C, hsm, hne, hinv, hodd, hlap, hre, hreal, hbd, fun n hn => hCn n hn, fun p hpr n hn => ?_⟩
+  refine ⟨C, fun n hn => hCn n hn, fun p hpr n hn => ?_⟩
   exact scalar_hecke hpr.pos (fun m hm y hy => hCn m hm y hy)
     (fun m y hy => coeffLine_hecke hc (per_of_inv hinv) hpr.pos (hp p hpr) m hy) hn
+
+end HeckeWave
+
+/-- The wave of `exists_hecke_wave_bound` is an odd Hecke wave. -/
+theorem exists_heckeWave : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ), HeckeWave ψ s lam ∧ ∀ p : ℕ, p.Prime → (lam p).im = 0 := by
+  obtain ⟨ψ, s, lam, hsm, -, hE, hne, hinv, hodd, hlap, -, -, hp, hreal, -⟩ := exists_hecke_wave_bound
+  exact ⟨ψ, s, lam, ⟨hsm, hE, hne, hinv, hodd, hlap, hp⟩, hreal⟩
+
+/-- **The wave's Fourier coefficients are numbers with Hecke's recursion**, for the wave of `exists_hecke_wave`
+(`HeckeWave.coeff_numbers`). -/
+theorem wave_coeff_numbers : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C : ℤ → ℂ),
+    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ (∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0) ∧
+    (∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) ∧
+    (∀ z : UpperHalfPlane, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) ∧
+    (∀ z : UpperHalfPlane, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧
+    s.re = 1 / 2 ∧ (∀ p : ℕ, p.Prime → (lam p).im = 0) ∧ (∀ p : ℕ, p.Prime → ‖lam p‖ ≤ p + 1) ∧
+    (∀ n : ℤ, n ≠ 0 → ∀ y : ℝ, 0 < y → coeffLine ψ n y = C n * prof (s - 1 / 2) (freq n) y) ∧
+    ∀ p : ℕ, p.Prime → ∀ n : ℤ, n ≠ 0 →
+      lam p * C n = (√(p : ℝ) : ℂ) * (C (n * p) + if (p : ℤ) ∣ n then C (n / p) else 0) := by
+  obtain ⟨ψ, s, lam, h, hreal⟩ := exists_heckeWave
+  obtain ⟨C, hC1, hC2⟩ := h.coeff_numbers
+  exact ⟨ψ, s, lam, C, h.smooth, h.ne, h.inv, h.odd, h.lap, h.half, hreal, fun p hp => h.lam_le hp, hC1, hC2⟩
 
 end RH.BilliardBound
