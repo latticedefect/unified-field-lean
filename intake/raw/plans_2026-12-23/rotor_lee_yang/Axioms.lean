@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec23.RotorLeeYang.RotorDecayProof
 import Vendor.Whole.Dec23.RotorLeeYang.SU2Rotor
+import Vendor.Whole.Dec23.RotorLeeYang.SU2Wilson
 
 -- HeckeRotor
 #print axioms RH.RotorLeeYang.hecke_rotor_zeros
@@ -406,3 +407,25 @@ import Vendor.Whole.Dec23.RotorLeeYang.SU2Rotor
 #print axioms RH.RotorLeeYang.plaq_eq
 #print axioms RH.RotorLeeYang.timeAction_eq
 #print axioms RH.RotorLeeYang.slices_leeYang
+
+-- SU2Wilson
+#print axioms RH.RotorLeeYang.halfReTr_comm
+#print axioms RH.RotorLeeYang.halfReTr_self
+#print axioms RH.RotorLeeYang.density_oneDir
+#print axioms RH.RotorLeeYang.dirJ_symm
+#print axioms RH.RotorLeeYang.dirJ_nonneg
+#print axioms RH.RotorLeeYang.latticeShift_eq_iff
+#print axioms RH.RotorLeeYang.dirJ_row
+#print axioms RH.RotorLeeYang.wilson_oneDir
+#print axioms RH.RotorLeeYang.wilson_dir_leeYang
+#print axioms RH.RotorLeeYang.dirM_eq
+#print axioms RH.RotorLeeYang.dirCov_eq
+#print axioms RH.RotorLeeYang.natAbs_one_le
+#print axioms RH.RotorLeeYang.natAbs_add_le
+#print axioms RH.RotorLeeYang.torusDist_step
+#print axioms RH.RotorLeeYang.dirJ_step
+#print axioms RH.RotorLeeYang.adj_step
+#print axioms RH.RotorLeeYang.torusDist_le_edist
+#print axioms RH.RotorLeeYang.edist_layers
+#print axioms RH.RotorLeeYang.wilson_dir_decay
+#print axioms RH.RotorLeeYang.wilson_dir_layers

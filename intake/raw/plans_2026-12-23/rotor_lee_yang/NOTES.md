@@ -2,11 +2,11 @@
 
 Tom, 2026-12-23, with the link https://hexagonmath.org/2612.05780v1: "does this help our lee yang work?", "Add the Hecke join",
 "Start the proof",
-"Prove RotorDecay", "Build the SU(2) join".
+"Prove RotorDecay", "Build the SU(2) join", "Build step 1" (the 4D action with one direction of links free).
 
 The Lean is in the tree: `Vendor/Whole/Dec23/RotorLeeYang/`, modules `Vendor.Whole.Dec23.RotorLeeYang.*`, namespace
-`RH.RotorLeeYang`, imported by `Vendor.lean`. `Axioms.lean` here prints the axioms of its 368 theorems into `axioms.out`: all
-`[propext, Classical.choice, Quot.sound]`.
+`RH.RotorLeeYang`, imported by `Vendor.lean`. `Axioms.lean` here prints the axioms of its 388 theorems into `axioms.out`: all
+`[propext, Classical.choice, Quot.sound]` or fewer.
 
 ## Source
 
@@ -57,6 +57,33 @@ What it does not cover. The spatial plaquettes couple four links, not two, and a
 are independent chains in time, one for each link, so the statement is about a one-dimensional model and says nothing about the 4D gap.
 The field on the links is not gauge invariant, and the decay needs it to be nonzero.
 
+### The whole 4D action with one direction of links free (`SU2Wilson`)
+
+On the torus `(ℤ/L)⁴` set the links of three directions equal to one and leave the links `V x` of the direction `ρ` free. No plaquette of
+`StatementsV3.wilsonAction 2 L β` is dropped: one in the plane of `ρ` and `ν` is `V x · V(x + e_ν)⁻¹`, one in two other directions is `1`.
+
+| Theorem | Statement |
+|---|---|
+| **`wilson_oneDir`** | `−wilsonAction 2 L β` of that configuration is the pair energy of `SU(2)` spins on the sites, coupled between neighbours in the three directions other than `ρ`, up to a constant; every `L`, `L = 1, 2` included |
+| **`wilson_dir_leeYang`** | for every `β ≥ 0`, `L`, `ρ`: every zero in a field `z c_x · ½ Re tr (V x E⁻¹)`, `c ≥ 0`, has `Re z = 0` |
+| **`wilson_dir_decay`** | in the uniform field `z`, in a compact set of `Re z > 0`, the truncated correlations are at most `A₀ e^{−μ d}`, `d` the distance on the torus in the three directions, with `A₀, μ` that do not depend on `L` |
+| `wilson_dir_layers` | links with different `ρ`-coordinates are uncorrelated: the model is `L` copies of a three-dimensional one |
+
+What it does not say. Three directions are held at one, not integrated: it is a statement on part of the configurations. The decay needs a
+nonzero field; without it this three-dimensional rotor model is expected to order at large `β`, so its decay is not the gap of the gauge
+theory. With two directions free the plaquettes in their plane have four free links, and there the method fails ("Its method on a plaquette" below).
+
+### Why not `SU(3)` in the same field
+
+Quick test, `scratch/su_n_one_site.py`, output `su_n_one_site.out`: the one-spin integral `F(z) = ∫ exp(z Re tr U) dU`, by Toeplitz
+determinants of Bessel functions. For `SU(2)` the zeros are imaginary, `1.916i, 3.508i, …`. For `SU(3)` the first is `1.106 + 2.502i`, for
+`SU(4)` `±2.158 + 2.925i`, for `SU(5)` `−1.025 + 3.980i`, for `U(2)` `±1.280 + 2.980i`: off the axis, with no coupling at all. The reason,
+not in Lean: `F` is entire of order one, real on the real line, with `F(0) = 1`; were all its zeros imaginary it would be
+`e^{az} ∏ (1 + z²/t_j²)`, so the third cumulant of `Re tr U` would be zero and the fourth negative. For `SU(3)` the third is `1/4`; for
+`SU(4)` the fourth is `1/8`; for `SU(5)` and `U(2)` it is `0`. So the one-plaquette integral of `SU(3)` has zeros in complex coupling off the
+imaginary axis too. What passes to `SU(N)` is the field on one matrix element: a column of `U ∈ SU(N)` is uniform on the sphere of `ℝ^{2N}`,
+a rotor with `D = 2N`.
+
 ## The proof, module by module
 
 | Module | What it does |
@@ -79,6 +106,7 @@ The field on the links is not gauge invariant, and the decay needs it to be nonz
 | `RotorDecayProof` | `rotorDecay` and `hecke_rotor_decay'` |
 | `SU2Haar` | the sphere `S³` is `SU(2)`, the uniform measure is Haar measure (`map_toSU`) |
 | `SU2Rotor` | the two theorems for `SU(2)` spins, on the classes of a genus, on one plaquette and on the time plaquettes |
+| `SU2Wilson` | the two theorems for the whole 4D action with one direction of links free |
 
 Where it differs from the paper: the ball is given by its two inequalities and never by the Lie norm; the first zero is excluded by
 one rescaling and Hurwitz's theorem, not Rouché's; the generic starts are parametrised by subtracting the first-order Taylor

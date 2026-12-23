@@ -3756,6 +3756,7 @@ import Vendor.Whole.Dec23.RotorLeeYang.RotorTube
 import Vendor.Whole.Dec23.RotorLeeYang.RotorWeights
 import Vendor.Whole.Dec23.RotorLeeYang.SU2Haar
 import Vendor.Whole.Dec23.RotorLeeYang.SU2Rotor
+import Vendor.Whole.Dec23.RotorLeeYang.SU2Wilson
 import Vendor.Whole.Dec23.RotorLeeYang.SphereChart
 import Vendor.Whole.Dec23.RotorLeeYang.SphereGrace
 import Vendor.Whole.Dec23.RotorLeeYang.SphereMean
