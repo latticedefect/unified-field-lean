@@ -1,0 +1,10 @@
+D : ℝ → ℝ → ℝ
+def RH.KerrComplexTime.D : ℝ → ℝ → ℝ :=
+fun M a => √(M ^ 2 - a ^ 2)
+def RH.KerrComplexTime.rp : ℝ → ℝ → ℝ :=
+fun M a => M + D M a
+def RH.KerrComplexTime.rm : ℝ → ℝ → ℝ :=
+fun M a => M - D M a
+'ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'embeds' depends on axioms: [propext, Classical.choice, Quot.sound]
