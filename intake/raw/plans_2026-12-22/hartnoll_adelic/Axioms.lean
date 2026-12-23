@@ -38,6 +38,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.RankinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.SymSqCompleted
 import Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke
 import Vendor.Whole.Dec22.HartnollAdelic.CMEpochs
+import Vendor.Whole.Dec22.HartnollAdelic.GaussMeasure
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -617,3 +618,23 @@ import Vendor.Whole.Dec22.HartnollAdelic.CMEpochs
 #print axioms RH.BilliardBound.epoch16_periodic
 #print axioms RH.BilliardBound.epoch28_periodic
 #print axioms RH.BilliardBound.golden_epoch
+#print axioms RH.BilliardBound.mayer_const_zero
+#print axioms RH.BilliardBound.hasSum_sub_succ
+#print axioms RH.BilliardBound.mayer_one_gauss
+#print axioms RH.BilliardBound.measurable_gaussMap
+#print axioms RH.BilliardBound.gaussMap_inv_add
+#print axioms RH.BilliardBound.gaussMeasure_apply
+#print axioms RH.BilliardBound.gauss_log_two_pos
+#print axioms RH.BilliardBound.gaussCDF_zero
+#print axioms RH.BilliardBound.gaussCDF_one
+#print axioms RH.BilliardBound.gaussCDF_mono
+#print axioms RH.BilliardBound.continuousOn_gaussDensity
+#print axioms RH.BilliardBound.integral_gaussDensity
+#print axioms RH.BilliardBound.lintegral_gaussDensity
+#print axioms RH.BilliardBound.gaussMeasure_Iic
+#print axioms RH.BilliardBound.gaussMeasure_univ
+#print axioms RH.BilliardBound.gaussMap_preimage_Iic
+#print axioms RH.BilliardBound.gauss_pieces_disjoint
+#print axioms RH.BilliardBound.gauss_telescope
+#print axioms RH.BilliardBound.gaussMap_measurePreserving
+#print axioms RH.BilliardBound.bkl_era_gauss

@@ -35,7 +35,11 @@ Kneser operator and a mass gap.
    - `u ↦ 1/u` permutes the exponents (`kasner_inv`).
 
    The map is the Gauss map on eras, that is `PGL₂(ℤ)` acting on the boundary of the table.
-3. **[known]** Mayer (1991): the transfer operator of the Gauss map,
+3. **[Lean]** The operator and its first facts are in `GaussMeasure.lean`: `RH.BilliardBound.mayer`; `(L_s 1)(0) = ζ(2s)`
+   (`mayer_const_zero`); the Gauss density is fixed by `L₁` (`mayer_one_gauss`); the Gauss measure is invariant under the Gauss map
+   (`gaussMap_measurePreserving`); the eras of `bkl` are the Gauss map (`bkl_era_gauss`).
+
+   **[known]** Mayer (1991): the transfer operator of the Gauss map,
    `(L_s f)(z) = ∑_{n≥1} (z + n)^{−2s} f(1/(z + n))`, has `det(1 − L_s²) = Z(s)`, the Selberg zeta function of `PSL₂(ℤ)`.
    Efrat (1993) and Lewis–Zagier (2001) split it:
    - `det(1 + L_s)` vanishes at the odd Maass waves;
@@ -186,7 +190,8 @@ Kneser operator and a mass gap.
 
 ## Candidates to build (none started)
 
-1. **The Gauss measure at `s = 1`.** `L₁(1/(1 + z)) = 1/(1 + z)`, a telescoping sum, together with the operator `L_s` as a definition.
+1. **The Gauss measure at `s = 1`.** Built 2026-12-23: `GaussMeasure.lean` (the operator, its fixed point, the invariant measure).
+   Left: the operator on a Banach space of holomorphic functions, its nuclearity, and Mayer's determinant identity.
 2. **The CM epochs are periodic.** Built 2026-12-23: `Vendor/Whole/Dec22/HartnollAdelic/CMEpochs.lean`. Left: that the
    multipliers are powers of fundamental units (Mathlib's `Pell.IsFundamental`), and that the four `j` are CM.
 3. **Hartnoll–Yang at level `N`.** The partition function as the trace of Brandt-matrix powers on the record's 167 data.

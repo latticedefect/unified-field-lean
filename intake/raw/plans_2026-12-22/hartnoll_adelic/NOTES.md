@@ -30,6 +30,11 @@ hartnolds work".
     cycles (`bkl_era`, `bkl_cycle`, `cycleMatrix_eigen`), and the epochs of `j = 1728, 8000, 54000, 287496, 16581375, 2048`
     (`schwarzschild_next`, `epoch8_periodic` … `epoch28_periodic`, `golden_epoch`). Joins `hz_bounce`, `kasner_inv` and
     `kasner_cubic` to `RH.CMCorners.jLegendre` and `legendreCurve`; no route.
+  - Mayer's operator and the Gauss measure in Lean (Tom: "Build the Mayer operator and Gauss measure"):
+    `Vendor/Whole/Dec22/HartnollAdelic/GaussMeasure.lean`, namespace `RH.BilliardBound`, 20 theorems, standard axioms.
+    `mayer`, `mayer_const_zero` (`(L_s 1)(0) = ζ(2s)`), `mayer_one_gauss` (the Gauss density is fixed by `L₁`),
+    `gaussMap_measurePreserving` (the Gauss measure is invariant), `bkl_era_gauss` (the eras of `bkl` are the Gauss map).
+    Joins `bkl` and `bkl_era` to Mathlib's `riemannZeta`; no route. Open: Mayer's determinant identity with Selberg's zeta.
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 
