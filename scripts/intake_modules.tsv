@@ -1576,3 +1576,4 @@ Vendor.Whole.Dec23.TransferOperator.SlabWeight	Vendor/Whole/Dec23/TransferOperat
 Vendor.Whole.Dec23.TransferOperator.SmallCoupling	Vendor/Whole/Dec23/TransferOperator/SmallCoupling.lean		.			
 Vendor.Whole.Dec23.OneBox.Flux	Vendor/Whole/Dec23/OneBox/Flux.lean		.			
 Vendor.Whole.Dec23.OneBox.BoxFlux	Vendor/Whole/Dec23/OneBox/BoxFlux.lean		.			
+Vendor.Whole.Dec23.OneBox.FluxThree	Vendor/Whole/Dec23/OneBox/FluxThree.lean		.			

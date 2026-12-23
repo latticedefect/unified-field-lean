@@ -1,9 +1,10 @@
 # one_box (2026-12-23): one finite box gives the uniform gap of the 4D Wilson lattice
 
 Tom, 2026-12-23: "can you please look at seths repo and the new stuff there", then "Write the join"; for the flux split
-(below), "Start on SmallBox 2 β at weak coupling".
+(below), "Start on SmallBox 2 β at weak coupling", then "Write the three-direction flux split is this joined on preoperly with
+the other work".
 
-The Lean is in the tree: `Vendor/Whole/Dec23/OneBox/`, namespace `RH.OneBox`, 126 theorems (72 for the join, 54 for the flux
+The Lean is in the tree: `Vendor/Whole/Dec23/OneBox/`, namespace `RH.OneBox`, 159 theorems (72 for the join, 87 for the flux
 split). `Axioms.lean` prints the axioms of each into `axioms.out`: all within `[propext, Classical.choice, Quot.sound]`. Each
 module compiles in under 20 s.
 
@@ -19,7 +20,8 @@ module compiles in under 20 s.
   ratio `e^{−δ}`, `δ = −log(80u)/L₀`, at every side `L ≥ 2L₀`, not only at multiples of `L₀`.
 - **`uniformGap_strong`**: for `0 ≤ β < 1/245760` the box `L₀ = 2` satisfies it (`smallBox_strong`), so `UniformGap N β` holds
   there for every `N`. This shows that the hypothesis can be met at `β > 0`. The bound is crude: it uses only
-  `0 ≤ 1 − Re tr/N ≤ 2`.
+  `0 ≤ 1 − Re tr/N ≤ 2`. `RH.TransferOperator.uniformGap_small` (another session, same day) proves `UniformGap N β` for
+  `β ≤ 1/160` directly, so as a gap this one is superseded; `smallBox_strong` is still the only statement that a box is small.
 
 `UniformGap` asks about every volume. `SmallBox N β` asks for one inequality between two integrals over finitely many links.
 
@@ -117,17 +119,61 @@ was copied. There, `vortexDeficit_le` is `Φ ≤ 2 D` for the cubic doubling def
 - Neither half is bounded at weak coupling. `φ` is small exactly when the 't Hooft twist on the seam costs nothing
   (`φ = (1 − Z_twisted/Z)/2`): confinement of the electric flux at temperature `1/L₀`. `u₊` is small when the states with no
   flux have a gap. Both are open, and both are the physics of the problem.
-- One direction only. The flips in the other two directions commute with this one and with the transfer operator; with all
-  three the sectors are `(ℤ/2)³` and the lower bound improves to the sector with no flux in any direction. Not written.
+- With one direction, the sector "with no flux" still holds the flux along the other two directions. The three-direction split
+  below removes it.
 - Nothing about a fixed box at large `β`. With one plane twisted, a flat twisted configuration exists for `SU(2)` (by hand,
   not in Lean: the holonomies of the twisted plane can anticommute), so the twisted partition function does not vanish as `β → ∞`; a lower
   bound on `φ` there needs the weak-coupling analysis of the flat connections, which is not done.
+
+## The flux split in three directions (`FluxThree`, 33 theorems)
+
+The flips through the planes `x₁ = 0`, `x₂ = 0`, `x₃ = 0` (`flipAt z d`, the links in the direction `d` that start on the plane
+`x_d = 0`) are three twists of the transfer kernel, and they commute (`twistLinks_comm`: central factors). Nesting the
+one-direction construction (`Twist.under`: a twist commuting with `τ` is a twist of each sector kernel of `τ`) gives eight
+sectors, one for each sign `(s₁, s₂, s₃)` (`Twist3.leaf`), each a sum of powers of eigenvalues `≥ 0` (`spectral_leaf`).
+
+- **`leaf_eq`**: `leaf s = (1/8) ∑_k s^k T(κ^k)`, `k ∈ {0, 1}³`, with `T(g) = ∫ iter(x, g x)` the trace of `T^n` composed with `g`
+  (`twAt`); every `T(κ^k) > 0` (`twAt_pos`).
+- `sum_leafB`: the eight sectors add up to the trace. `leafB_le`: the sector `(+, +, +)`, no flux in any direction, is the
+  largest. **`double_le_three`**: `Z(2n) ≤ Z₀(n) Z(n)`, `Z₀` that sector.
+- On the box: `noFlux3Z` is that sector; `Φ = 1 − noFlux3Z(L₀)/Z(L₀)` on `(2L₀)³` (`fluxFrac3`) is the weight of all the states
+  with odd electric flux through at least one of the three planes, and `u₀` (`noFlux3Defect`) the defect of the rest.
+
+      fluxFrac ≤ Φ ≤ boxDefect N β L₀ ≤ u₀ + 2Φ
+      (fluxFrac_le_fluxFrac3, fluxFrac3_le_boxDefect, boxDefect_le_three; boxDefect_two_three for SU(2))
+
+- `fluxFrac3_lt_of_box`: a small box has `Φ < 1/80`. `smallBox_of_sectors3`: `Φ < 1/320` and `u₀ < 1/160` give `SmallBox N β`.
+- The lower bound is now the flux in all directions, so it is at least the one-direction bound (`noFlux3Z_le_noFluxZ`), and the
+  sector in the upper bound has no flux at all: its defect is the gap of the flux-free states only.
+- The algebra of the two bounds is one lemma, `defect_between`.
+
+**What it does not say.** The sectors are those of the flux through one plane in each direction, mod 2. Neither `Φ` nor `u₀` is
+bounded at weak coupling.
+
+## What it is joined to (checked from the Lean, 2026-12-23)
+
+- **Joined.** It is built on `RH.TransferOperator` (another session's): `transfer`, `transferKernel`, `HasRatio`, `UniformGap`,
+  `transfer_nonneg`, `transfer_symm` (`LatticeGap`, `LatticeTrace`) and `iter`, `cyclic`, `hasSum_eigenvalues` (`KernelTrace`).
+  The slice kernel here is `transferKernel` by `rfl` at `(ℤ/L)³` (`siteKernel_cube`), and the box `L⁴` is
+  `wilsonPartitionFunction` of `Statements.lean` (`boxZ_wilson`). The door is `uniformGap_of_smallBox : SmallBox N β →
+  UniformGap N β`.
+- **Not used by anything.** No module imports `RH.OneBox`, and no theorem takes `UniformGap` as a hypothesis: in this tree it is an
+  end. It does not reach `JointExistenceWithGap`, because the bridge from this lattice law to OpenAI's `YM.Wilson.law` is not in
+  Lean.
+- **Not on the map.** `dag/ROUTES.md` and `dag/graph.jsonl` were last generated on 2026-12-22. Neither has `RH.TransferOperator` or
+  `RH.OneBox`.
+- **Overlap with the other session's modules.** `SiteKernel` proves positivity for every finite slice, and `LatticeGap` proves it again
+  for the cube (`transfer_nonneg`). `hasRatio_of_eigenbasis` (here, from a Hilbert basis of eigenvectors) and `KernelChain.
+  hasRatio_of_eigen` (there, from a known ratio below one) give the same conclusion from different hypotheses.
+  `uniformGap_strong` is weaker than `uniformGap_small`.
+- **Not joined in Lean.** `ym_gap`'s `FluxCost`, `FluxSplit`, `TraceDoublingFour` and `FoldTrajectory` are the same ideas on
+  OpenAI's lattice at another pin. The number-theory side of the tree (`RH.WilsonHecke`, `RH.BrandtLoops`, …) does not refer to
+  this lattice. Seth Schultz's mid-slice Hellinger form of the box input is not built here.
 
 ## Attack points
 
 - `SmallBox 2 β` at large `β`: through the split, `φ < 1/320` (electric flux confinement on the box) and `u₊ < 1/160`.
 - The bound on `φ` is a bound on the ratio of the twisted to the untwisted partition function of one box, a statement about
   finitely many integrals at one `β`.
-- The three-direction split.
 - A larger range of small `β` than `1/245760` (another session's `uniformGap_small` has `β ≤ 1/160`).
 - The bridge from this lattice law to OpenAI's `YM.Wilson.law`.

@@ -284,6 +284,8 @@ The operator is built in this tree (Tom, 2026-12-23: "Start the operator"), and 
 `u₊ + 2φ` (`RH.OneBox.fluxFrac_le_boxDefect`, `boxDefect_le`): `φ` the weight of odd electric flux through a plane in the
 thermal state of the box at temperature `1/L₀`, `u₊` the defect of the sector with no flux. So `SmallBox` asks electric
 flux confinement on one box (`φ < 1/80` is necessary) and, with it, a gap of the flux-free states (`φ < 1/320`, `u₊ < 1/160`
-suffice, `smallBox_of_sectors`).
+suffice, `smallBox_of_sectors`). With the flips in all three directions (`RH.OneBox.FluxThree`) the same holds with `Φ ≥ φ` the
+weight of flux in any direction and `u₀` the defect of the states with none: `Φ ≤ boxDefect ≤ u₀ + 2Φ` (`boxDefect_two_three`).
+Nothing imports these modules and no theorem takes `UniformGap` as an input: without the bridge below it is an end.
 Left, in order: a larger range of small `β` (`ym_gap` has `β < 0.0556` on OpenAI's lattice); `SmallBox 2 β` at large `β`, the open input, now its two halves;
 the bridge from this lattice law to OpenAI's, without which a result here does not reach their theorem.

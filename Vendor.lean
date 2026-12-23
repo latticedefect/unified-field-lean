@@ -3723,6 +3723,7 @@ import Vendor.Whole.Dec23.OneBox.BoxFlux
 import Vendor.Whole.Dec23.OneBox.BoxTorus
 import Vendor.Whole.Dec23.OneBox.Doubling
 import Vendor.Whole.Dec23.OneBox.Flux
+import Vendor.Whole.Dec23.OneBox.FluxThree
 import Vendor.Whole.Dec23.OneBox.OneBox
 import Vendor.Whole.Dec23.OneBox.SiteKernel
 import Vendor.Whole.Dec23.TransferOperator.KernelChain

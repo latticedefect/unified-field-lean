@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec23.OneBox.OneBox
 import Vendor.Whole.Dec23.OneBox.BoxFlux
+import Vendor.Whole.Dec23.OneBox.FluxThree
 
 -- Doubling
 #print axioms RH.OneBox.finset_sq_le
@@ -133,3 +134,37 @@ import Vendor.Whole.Dec23.OneBox.BoxFlux
 #print axioms RH.OneBox.negOne_central
 #print axioms RH.OneBox.negOne_sq
 #print axioms RH.OneBox.boxDefect_two
+-- FluxThree
+#print axioms RH.OneBox.trZ_eq_twAt
+#print axioms RH.OneBox.iter_pos
+#print axioms RH.OneBox.twAt_pos
+#print axioms RH.OneBox.Twist.tw_eq_twAt
+#print axioms RH.OneBox.Twist.twAt_ker
+#print axioms RH.OneBox.Twist.under_κ
+#print axioms RH.OneBox.Twist3.leaf_eq
+#print axioms RH.OneBox.Twist3.symm₂
+#print axioms RH.OneBox.Twist3.pos₂
+#print axioms RH.OneBox.Twist3.spectral_leaf
+#print axioms RH.OneBox.Twist3.sgn_sq
+#print axioms RH.OneBox.Twist3.sum_leafB
+#print axioms RH.OneBox.Twist3.leafB_le
+#print axioms RH.OneBox.Twist3.leafB_nonneg
+#print axioms RH.OneBox.Twist3.double_le_three
+#print axioms RH.OneBox.Twist3.leafB_le_trZ
+#print axioms RH.OneBox.Twist3.sum_leafB_first
+#print axioms RH.OneBox.defect_between
+#print axioms RH.OneBox.coord_sliceSh
+#print axioms RH.OneBox.centreTwist_flipAt
+#print axioms RH.OneBox.twistLinks_comm
+#print axioms RH.OneBox.boxZ_double_le_three
+#print axioms RH.OneBox.noFlux3Z_le_boxZ
+#print axioms RH.OneBox.noFlux3Z_le_noFluxZ
+#print axioms RH.OneBox.noFlux3Z_pos
+#print axioms RH.OneBox.spectral_noFlux3
+#print axioms RH.OneBox.fluxFrac_le_fluxFrac3
+#print axioms RH.OneBox.box_between
+#print axioms RH.OneBox.fluxFrac3_le_boxDefect
+#print axioms RH.OneBox.boxDefect_le_three
+#print axioms RH.OneBox.fluxFrac3_lt_of_box
+#print axioms RH.OneBox.smallBox_of_sectors3
+#print axioms RH.OneBox.boxDefect_two_three
