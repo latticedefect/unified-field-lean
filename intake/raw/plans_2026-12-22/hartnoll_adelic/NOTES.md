@@ -382,3 +382,18 @@ The Eisenstein series was continued after that (Tom: "Continue E(z, s)"): `Eisen
 Left: the Fourier expansion of `E(z, s)` (its non-constant terms with `K_{s−½}` and the divisor sums) and its growth in `z`
 uniformly in `s`, which continue the Rankin–Selberg integral `∫_tile |ψ|² E(·, s)` past `σ = 1`.
 
+Eq. 117 in adelic form (Tom: "Adelic statement"): `HeckeDirichlet.lean`, `RH.BilliardBound`, 28 theorems, standard
+axioms, written by an Opus agent and checked here. Every finite-order idèle-class Hecke character of `ℚ` in OpenAI's
+definition (`RH.OpenAIERH.HeckeCharacter ℚ`) comes from a Dirichlet character: there are `N ≠ 0` and `χ` mod `N` with `ψ`
+unramified at every `v` with `N(v)` prime to `N` and `ψ(ϖ) = χ(N(v))` at every uniformizer `ϖ` there
+(`dirichlet_of_hecke`), the converse of the record's open node `HeckeOfDirichlet`. The proof pulls `ψ` back along
+OpenAI's comparison map from their place-indexed idèles `OAI.NumberTheory.Transcendence.Arith.Idele ℚ` to Mathlib's
+(`HeckeDirichlet.ideleMap`, its definitions restated word for word from the port's `LFunction/Hecke.lean`, where they are not
+exported): the kernel is open (`isOpen_ker_phi`), every idèle is the product of its singles (`Idele.hasProd_single`), so
+`ψ` is trivial on the local units at all but finitely many primes (`Idele.eventually_single_le`), trivial on the positive
+integers at `∞` (`phi_inf_nat`, a telescoping product of factors near `1`), and constant mod `p^k` at the rest
+(`exists_pow`); `χ(a)` is the inverse of the product of the local values of `a`, and the principal idèle of each prime
+`q` gives `ψ(ϖ_q) = χ(q)` (`exists_dirichlet`). With `HeckeWave.no_twisted_eisenstein`: for no finite-order idèle-class
+character `η` of `ℚ` and real `t` is `λ_{N(v)}/√N(v) = η(ϖ)N(v)^{it} + η(ϖ)⁻¹N(v)^{−it}` at every unramified `v`
+(`HeckeWave.no_hecke_character`). That is Hartnoll–Yang's eq. 117 in their own adelic terms: no global character glues
+the wave's local factors, for any odd Hecke wave.

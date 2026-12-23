@@ -52,6 +52,7 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 | eq. 117 | for no real `t` is `λ_p/√p = 2cos(t log p)` at every prime | [`HeckeWave.no_eisenstein`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean#L90) |
 | | no `σ` and angles `θ_p` with `λ_p/√p = 2cos θ_p` and `p^{σ+iε}p^{−σ}e^{iθ_p} = 1` at every prime, `ε = Im s` | [`HeckeWave.no_global_character`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean#L251), with [`RH.Glue.gl1_glue`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec18/TurokCmHartnollMp/Glue.lean#L59) |
 | | for no Dirichlet character `χ` mod `N` and real `t` is `λ_p/√p = χ(p)p^{it} + χ⁻¹(p)p^{−it}` at every `p ∤ N`: no Eisenstein series of any level and character | `HeckeWave.no_twisted_eisenstein` (`WaveNoTwist.lean`), with `HeckeRec.twist_double_pole` |
+| | every finite-order idèle-class Hecke character of `ℚ` (OpenAI's `HeckeCharacter ℚ`) is Dirichlet at its unramified primes; so none, twisted by `|·|^{it}`, has `λ_{N(v)}/√N(v) = η(ϖ)N(v)^{it} + η(ϖ)⁻¹N(v)^{−it}` at every unramified `v` | `dirichlet_of_hecke`, `HeckeWave.no_hecke_character` (`HeckeDirichlet.lean`) |
 | Rankin–Selberg | `2∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} besselSq (s − ½) σ ∑_n |C_n|² |n|^{−σ}` for `σ > 0`, in `[0, ∞]` | [`HeckeWave.rankin_selberg`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/ShimuraMellin.lean#L510) |
 | | finite for `σ > 1`, and `∑_{n ≤ N} |C_n|² ≤ A N^σ` (Ramanujan on average) | [`HeckeWave.rankin_average`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/RankinAverage.lean#L237) |
 | | `(σ − 1) ∑ |b(n)|² n^{−σ} → 6‖ψ‖²_tile/(besselSq · |C₁|²) > 0`: a simple pole at `σ = 1`, residue from `(σ − 1)E(z, σ) → 3/π` | `HeckeWave.rankin_pole`, `eisW_residue` (`RankinPole.lean`) |
@@ -62,7 +63,8 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 ## Where it meets the papers
 
 - **2502.02661 §7.1, below eq. 117.** They do not know how the local characters of eq. 117 make a global adelic character.
-  The answer: none exists, for any wave of their kind (`HeckeWave.no_global_character`). The global object that glues the
+  The answer: none exists, for any wave of their kind (`HeckeWave.no_global_character`), and in adelic form no finite-order
+  idèle-class character of `ℚ`, twisted by `|·|^{it}`, does (`HeckeWave.no_hecke_character`). The global object that glues the
   local factors is the wave's own Euler product (`HeckeWave.euler`). `MISSING.md` A1.
 - **2502.02661 §§4.2–4.3, eqs. 45–51.** They take the Mellin transform of the boundary wavefunction along `y = 0` (45) and
   get `L̃(s) = ∑ a_n n^{−iε} n^{−s}` (50), with a reflection condition that carries a minus sign (51). Here the transform is of

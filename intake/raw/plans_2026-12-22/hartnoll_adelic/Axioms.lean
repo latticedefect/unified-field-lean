@@ -33,6 +33,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveNoTwist
 import Vendor.Whole.Dec22.HartnollAdelic.WaveCount
 import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
 import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
+import Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -483,3 +484,31 @@ import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
 #print axioms RH.Paths.Scattering.eisStar_residue_zero
 #print axioms RH.Paths.Scattering.completedZeta_two
 #print axioms RH.Paths.Scattering.eisensteinE_residue
+#print axioms RH.BilliardBound.HeckeDirichlet.continuous_finiteSeed
+#print axioms RH.BilliardBound.HeckeDirichlet.finiteMap_algebraMap
+#print axioms RH.BilliardBound.HeckeDirichlet.continuous_finiteMap
+#print axioms RH.BilliardBound.HeckeDirichlet.norm_finiteMap
+#print axioms RH.BilliardBound.HeckeDirichlet.surjective_finiteMap
+#print axioms RH.BilliardBound.HeckeDirichlet.valuation_finiteMap_iff
+#print axioms RH.BilliardBound.HeckeDirichlet.surjective_localUnits
+#print axioms RH.BilliardBound.HeckeDirichlet.continuous_localComponent
+#print axioms RH.BilliardBound.HeckeDirichlet.mapsTo_localComponent
+#print axioms RH.BilliardBound.HeckeDirichlet.tendsto_fin
+#print axioms RH.BilliardBound.HeckeDirichlet.continuous_finiteComponent
+#print axioms RH.BilliardBound.HeckeDirichlet.continuous_infiniteMap
+#print axioms RH.BilliardBound.HeckeDirichlet.continuous_infiniteComponent
+#print axioms RH.BilliardBound.HeckeDirichlet.continuous_ideleMap
+#print axioms RH.BilliardBound.HeckeDirichlet.ideleMap_diag
+#print axioms RH.BilliardBound.HeckeDirichlet.ideleMap_single
+#print axioms RH.BilliardBound.HeckeDirichlet.continuous_phi
+#print axioms RH.BilliardBound.HeckeDirichlet.phi_diag
+#print axioms RH.BilliardBound.HeckeDirichlet.phi_single
+#print axioms RH.BilliardBound.HeckeDirichlet.isOpen_ker_phi
+#print axioms RH.BilliardBound.HeckeDirichlet.exists_ball
+#print axioms RH.BilliardBound.HeckeDirichlet.exists_near
+#print axioms RH.BilliardBound.HeckeDirichlet.norm_diag_inf_sub_one
+#print axioms RH.BilliardBound.HeckeDirichlet.phi_inf_nat
+#print axioms RH.BilliardBound.HeckeDirichlet.exists_pow
+#print axioms RH.BilliardBound.HeckeDirichlet.exists_dirichlet
+#print axioms RH.BilliardBound.dirichlet_of_hecke
+#print axioms RH.BilliardBound.HeckeWave.no_hecke_character
