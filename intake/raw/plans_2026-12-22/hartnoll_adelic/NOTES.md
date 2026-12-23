@@ -122,8 +122,8 @@ The join, built after that (Tom: "Build the join"): `WaveSymSq`'s Euler product 
 from `summable_sq`). Composed with `HeckeWave.symSq_bridge` in `WaveSymSqJoin.lean`, for every odd Hecke wave, `b` real:
 `∑ |b(n)|² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)` for `Re w > 1`, with `symSqL` converging there, and
 `2 ∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} besselSq (s − ½) σ · 2|C₁|² ζ(σ) L(Sym² b, σ)/ζ(2σ)` for `σ > 1`
-(`HeckeWave.rankin_symSq`). 5 theorems, standard axioms. Left: the continuation of `E(z, s)`, which the record does not
-have.
+(`HeckeWave.rankin_symSq`). 5 theorems, standard axioms. Left: the continuation of `E(z, s)` (built after this,
+`EisensteinTheta.lean`, below).
 
 The whole chain, from the hypotheses to the Rankin–Selberg integral, with links and what is open: `L_FUNCTION.md`.
 
@@ -365,3 +365,20 @@ The argument of `exists_hecke_eigenfunction_bound`, run at any nonzero eigenvalu
 eigenspace (`heckeWave_of_eigenvalue`). Distinct eigenspaces are orthogonal, so there is a sequence of `HeckeWave`s with
 `∫_tile ψ̄ᵢ ψⱼ dμ = 0` for `i ≠ j` (`exists_heckeWave_seq`). Not built: completeness of the waves on `L²` of the table, and
 Weyl's count.
+
+The Eisenstein series was continued after that (Tom: "Continue E(z, s)"): `EisensteinTheta.lean`, namespace
+`RH.Paths.Scattering`, 27 theorems, about 8 s at 4 GB, standard axioms. Riemann's theta method on the lattice `ℤz + ℤ`:
+- `Q_z(m, n) = |mz + n|²/y = (mx + n)²/y + m²y ≥ c_z(m² + n²)` (`latQ_eq`, `latQ_lower`);
+- `Θ_z(t) = ∑_{(m,n)} e^{−πtQ_z(m,n)}`; Poisson in `n` (`poisson_shift`, from Mathlib's `Complex.tsum_exp_neg_quadratic`) gives
+  `Θ_z(t) = √(t/y)⁻¹ ∑_{m,k} e^{−πtym² − π(y/t)k² + 2πixmk}` (`latTheta_eq`), symmetric under `t ↦ 1/t`, `m ↔ k`, so
+  `Θ_z(1/t) = tΘ_z(t)` (`latTheta_inv`); `Θ_z − 1` decays like `e^{−πc_z t}` (`norm_latTheta_sub_one_le`);
+- so `(Θ_z, Θ_z)` is a weak functional-equation pair of weight 1 (`latPair`); its Mellin transform is `2Λ(2s)E(z, s)` for
+  `Re s > 1` (`mellin_latTheta`, Mathlib's `hasSum_mellin`, the record's `eisensteinStar_eq_zeta_mul`);
+- `E*(z, s) = Λ_z(s)/2` (`eisStar`) is `Λ(2s)E(z, s)` on `Re s > 1` (`eisStar_eq`), holomorphic off `s = 0, 1`
+  (`differentiableAt_eisStar`), with `E*(z, 1 − s) = E*(z, s)` (`eisStar_one_sub`), simple poles of residue `½` at `1` and `−½`
+  at `0` (`eisStar_residue_one`, `eisStar_residue_zero`), and `(s − 1)E(z, s) → 3/π` as `s → 1` from `Re s > 1`
+  (`eisensteinE_residue`, with `Λ(2) = π/6`, `completedZeta_two`), the residue the other session reached by lattice counting
+  (`eisW_residue`).
+Left: the Fourier expansion of `E(z, s)` (its non-constant terms with `K_{s−½}` and the divisor sums) and its growth in `z`
+uniformly in `s`, which continue the Rankin–Selberg integral `∫_tile |ψ|² E(·, s)` past `σ = 1`.
+

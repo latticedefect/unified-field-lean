@@ -32,6 +32,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.ThermoHalf
 import Vendor.Whole.Dec22.HartnollAdelic.WaveNoTwist
 import Vendor.Whole.Dec22.HartnollAdelic.WaveCount
 import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
+import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -455,3 +456,30 @@ import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
 #print axioms RH.BilliardBound.tendsto_besselSq
 #print axioms RH.BilliardBound.HeckeWave.rankin_pole
 #print axioms RH.BilliardBound.HeckeWave.no_twisted_eisenstein
+#print axioms RH.Paths.Scattering.latQ_eq
+#print axioms RH.Paths.Scattering.latQ_nonneg
+#print axioms RH.Paths.Scattering.latC_pos
+#print axioms RH.Paths.Scattering.latQ_lower
+#print axioms RH.Paths.Scattering.latQ_ge_of_ne
+#print axioms RH.Paths.Scattering.summable_gauss
+#print axioms RH.Paths.Scattering.summable_latTerm
+#print axioms RH.Paths.Scattering.poisson_shift
+#print axioms RH.Paths.Scattering.norm_cexp_latExp
+#print axioms RH.Paths.Scattering.summable_latExp
+#print axioms RH.Paths.Scattering.latQ_mk
+#print axioms RH.Paths.Scattering.latTheta_eq
+#print axioms RH.Paths.Scattering.latTheta_inv
+#print axioms RH.Paths.Scattering.continuousOn_latTheta
+#print axioms RH.Paths.Scattering.norm_latTheta_sub_one_le
+#print axioms RH.Paths.Scattering.latTheta_sub_one_isBigO
+#print axioms RH.Paths.Scattering.latPair_symm_Λ
+#print axioms RH.Paths.Scattering.latQ_pos
+#print axioms RH.Paths.Scattering.completedZeta_two_mul
+#print axioms RH.Paths.Scattering.mellin_latTheta
+#print axioms RH.Paths.Scattering.eisStar_eq
+#print axioms RH.Paths.Scattering.differentiableAt_eisStar
+#print axioms RH.Paths.Scattering.eisStar_one_sub
+#print axioms RH.Paths.Scattering.eisStar_residue_one
+#print axioms RH.Paths.Scattering.eisStar_residue_zero
+#print axioms RH.Paths.Scattering.completedZeta_two
+#print axioms RH.Paths.Scattering.eisensteinE_residue

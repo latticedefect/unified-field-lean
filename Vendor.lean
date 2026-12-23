@@ -3671,6 +3671,7 @@ import Vendor.Whole.Dec21.FrontierDeSitter.WindingTail
 import Vendor.Whole.Dec22.HartnollAdelic.AE3Walls
 import Vendor.Whole.Dec22.HartnollAdelic.BesselUnique
 import Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke
+import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.HalfColdRung
 import Vendor.Whole.Dec22.HartnollAdelic.HeckeCoeff
 import Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount
