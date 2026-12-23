@@ -36,6 +36,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet
 import Vendor.Whole.Dec22.HartnollAdelic.RankinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.SymSqCompleted
+import Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -558,3 +559,40 @@ import Vendor.Whole.Dec22.HartnollAdelic.SymSqCompleted
 #print axioms RH.BilliardBound.gamma_besselSq
 #print axioms RH.BilliardBound.HeckeWave.rsR_eq_symSq
 #print axioms RH.BilliardBound.HeckeWave.symSq_completed
+#print axioms RH.BilliardBound.DirichletHecke.isProperMap_finiteMap
+#print axioms RH.BilliardBound.DirichletHecke.finiteEquiv_apply
+#print axioms RH.BilliardBound.DirichletHecke.continuous_finiteEquiv_symm
+#print axioms RH.BilliardBound.DirichletHecke.norm_finiteEquiv_symm_le_one
+#print axioms RH.BilliardBound.DirichletHecke.continuous_infiniteMap_symm
+#print axioms RH.BilliardBound.DirichletHecke.continuous_infEval
+#print axioms RH.BilliardBound.DirichletHecke.continuous_finEval
+#print axioms RH.BilliardBound.DirichletHecke.localInv_mem
+#print axioms RH.BilliardBound.DirichletHecke.eventually_localInv_mem
+#print axioms RH.BilliardBound.DirichletHecke.ideleInv_apply
+#print axioms RH.BilliardBound.DirichletHecke.continuous_localInv
+#print axioms RH.BilliardBound.DirichletHecke.continuous_ideleInv
+#print axioms RH.BilliardBound.DirichletHecke.ideleInv_ideleMap
+#print axioms RH.BilliardBound.DirichletHecke.ideleMap_ideleInv
+#print axioms RH.BilliardBound.DirichletHecke.continuous_toZModPow
+#print axioms RH.BilliardBound.DirichletHecke.continuous_locInt
+#print axioms RH.BilliardBound.DirichletHecke.continuous_locRed
+#print axioms RH.BilliardBound.DirichletHecke.locRed_intCast
+#print axioms RH.BilliardBound.DirichletHecke.continuous_evalSub
+#print axioms RH.BilliardBound.DirichletHecke.crt_toPi
+#print axioms RH.BilliardBound.DirichletHecke.continuous_sgnZ
+#print axioms RH.BilliardBound.DirichletHecke.continuous_redPi
+#print axioms RH.BilliardBound.DirichletHecke.continuous_ray
+#print axioms RH.BilliardBound.DirichletHecke.isReal_infQ
+#print axioms RH.BilliardBound.DirichletHecke.ray_diag
+#print axioms RH.BilliardBound.DirichletHecke.rayChar_restricted
+#print axioms RH.BilliardBound.DirichletHecke.rayChar_diag
+#print axioms RH.BilliardBound.DirichletHecke.continuous_rayChar
+#print axioms RH.BilliardBound.DirichletHecke.sign_base
+#print axioms RH.BilliardBound.DirichletHecke.rayChar_single
+#print axioms RH.BilliardBound.DirichletHecke.heckeQ_apply
+#print axioms RH.BilliardBound.DirichletHecke.continuous_heckeQ
+#print axioms RH.BilliardBound.DirichletHecke.heckeChar_single
+#print axioms RH.BilliardBound.DirichletHecke.heckeChar_unramified
+#print axioms RH.BilliardBound.heckeOfDirichlet
+#print axioms RH.BilliardBound.dirichletCriticalLine_openai
+#print axioms RH.BilliardBound.generalizedRH_openai

@@ -428,3 +428,17 @@ symmetric square to `ℂ`, holomorphic off `0`, `1` and the zeros of `ξ`, with 
 `completedRiemannZeta_residue_one`): the value at `1` is the wave's mass on the table (`HeckeWave.symSq_completed`). The
 two continuations are one function. Not built: that `Λ(Sym², ·)` is entire (at the zeros of `ξ` the integral side gives
 only a quotient).
+
+`HeckeOfDirichlet` closed (Tom: "Close HeckeOfDirichlet"): `DirichletHecke.lean`, `RH.BilliardBound`, 37 theorems,
+standard axioms, written by an Opus agent and checked here. OpenAI's place-indexed idèles and Mathlib's units of the adèle
+ring are isomorphic as topological groups, for every number field (`ideleEquiv`: `ideleMap` with the local inverses; the
+finite-place inverse is continuous because `finiteMap` is proper, hence closed; the whole inverse through OpenAI's
+`Idele.tendsto_iff` and Mathlib's `isOpen_forall_imp_mem`). On `ℚ`: `rayChar N`, sign at `∞` times the CRT reduction mod `N`
+of the components at the primes dividing `N` on the idèles that are units at every prime, extended by OpenAI's
+`Idele.extend` (`clears_rat_empty`), continuous and trivial on `ℚˣ`, equal to `q^{−ord}` on the single at `q ∤ N`
+(`rayChar_single`); `heckeChar N χ = χ(rayChar(ideleEquiv⁻¹ x))⁻¹` is a finite-order `HeckeCharacter ℚ`, unramified at
+`q ∤ N` with value `χ(q)` at uniformizers (`heckeChar_unramified`, `heckeChar_single`). So `heckeOfDirichlet :
+RH.OpenAIERH.HeckeOfDirichlet`, and OpenAI's route from their `dedekindZeta_criticalLine` gives GRH for Dirichlet `L`
+with no hypothesis (`generalizedRH_openai`, `dirichletCriticalLine_openai`). `infQ` is OpenAI's private
+`Idele.CycloRat.inf` word for word. The intake node `plans_2026-12-12/openai_erh/HeckeOfDirichletNode.lean` now applies
+the proof in place of its `sorry`.
