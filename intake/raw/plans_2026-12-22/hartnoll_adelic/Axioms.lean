@@ -21,6 +21,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveEuler
 import Vendor.Whole.Dec22.HartnollAdelic.WaveMellin
 import Vendor.Whole.Dec22.HartnollAdelic.WaveLambda
 import Vendor.Whole.Dec22.HartnollAdelic.WaveNoGlue
+import Vendor.Whole.Dec22.HartnollAdelic.WaveSymSq
 import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
@@ -253,6 +254,10 @@ import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 #print axioms RH.BilliardBound.HeckeWave.walls
 #print axioms RH.BilliardBound.HeckeWave.half
 #print axioms RH.BilliardBound.HeckeWave.lam_le
+#print axioms RH.BilliardBound.HeckeWave.heckeOp_eq
+#print axioms RH.BilliardBound.HeckeWave.lintegral_tile_ne_zero
+#print axioms RH.BilliardBound.HeckeWave.lintegral_tile_ne_top
+#print axioms RH.BilliardBound.HeckeWave.lam_real
 #print axioms RH.BilliardBound.HeckeWave.coeff_numbers
 #print axioms RH.BilliardBound.exists_heckeWave
 #print axioms RH.BilliardBound.isOpen_halfStrip
@@ -332,3 +337,9 @@ import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 #print axioms RH.BilliardBound.rankin_selberg_eisensteinE_of_coeff
 #print axioms RH.BilliardBound.HeckeWave.rankin_selberg
 #print axioms RH.BilliardBound.wave_rankin_selberg
+#print axioms RH.BilliardBound.HeckeRec.sq_pow_three_step
+#print axioms RH.BilliardBound.HeckeRec.sq_local_hasSum
+#print axioms RH.BilliardBound.HeckeRec.sq_hasProd
+#print axioms RH.BilliardBound.HeckeRec.sq_eq_zeta
+#print axioms RH.BilliardBound.HeckeRec.im_eq_zero
+#print axioms RH.BilliardBound.HeckeWave.symSq

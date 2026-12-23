@@ -158,6 +158,22 @@ The functional equation, built after that (Tom: "yeah continue please"): `Λ(w) 
 `mellin_cpow_smul`, which need no convergence), so for every odd Hecke wave (`HeckeWave.fe`) and `Λ(1) = 0` at the fixed
 point of `w ↦ 2 − w` (`HeckeWave.lambda_one`). 3 theorems, standard axioms. Not built: the critical-strip zeros of `L`.
 
+The Rankin–Selberg Dirichlet series, built after that (Tom: "yeah continue please"): `WaveSymSq.lean`, `RH.BilliardBound`,
+6 theorems, with 4 more in `WaveCoeff.lean`, standard axioms (`axioms.out`).
+- For `HeckeRec b`, the squares along a prime's powers satisfy a recursion of order three:
+  `b(p^{k+3})² = (b(p)² − 1)(b(p^{k+2})² − b(p^{k+1})²) + b(p^k)²` (`HeckeRec.sq_pow_three_step`).
+- So `∑_e b(p^e)² X^e = (1 + X)/((1 − X)(1 − (b(p)² − 2)X + X²))` for `p⁶|X| < 1` (`sq_local_hasSum`). With
+  `|b(n)| ≤ n³` that gives the Euler product of `∑ b(n)² n^{−w}` for `Re w > 7` (`sq_hasProd`).
+- Splitting the local factor as `(1 − X)⁻¹ (1 − X²) ((1 − X)(1 − (b(p)² − 2)X + X²))⁻¹` gives
+  `∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)`, with `L(Sym² b, w) = ∏_p ((1 − p^{−w})(1 − (b(p)² − 2)p^{−w} + p^{−2w}))⁻¹`
+  (`symSqL`, `sq_eq_zeta`, from Mathlib's `riemannZeta_eulerProduct_hasProd` and `HasProd.div₀`).
+- `b` is real when every `b(p)` is (`HeckeRec.im_eq_zero`). For every odd Hecke wave, `λ_p` is real (`lam_real`), so
+  `∑ |b(n)|² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)` for `Re w > 7` (`HeckeWave.symSq`). Since `|C_n|² = |C₁|²|b(n)|²`, this is
+  the Dirichlet series of the Rankin–Selberg integral (`HeckeWave.rankin_selberg`) as `ζ L(Sym²)/ζ(2σ)`.
+
+The half plane `Re w > 7` comes from the trivial bound `|b(n)| ≤ n³`. Not built: the join with `HeckeWave.rankin_selberg`
+(its sum is over `ℤ` in `ℝ≥0∞`, this one over `ℕ` in `ℂ`), and `L(Sym² b, w)` beyond `Re w > 7`.
+
 The chain restated for every odd Hecke wave (Tom: "Restate it"): `HeckeWave ψ s lam` in `WaveCoeff.lean` takes the
 wave's properties as hypotheses. They are: `ψ` smooth on the upper half plane, of finite energy on the table and not zero
 there, `SL₂(ℤ)`-invariant, odd under `z ↦ −z̄`, `−y²Δψ = s(1 − s)ψ`, and `ψ(pz) + ∑_{j<p} ψ((z + j)/p) = λ_p ψ(z)` at every
@@ -165,7 +181,9 @@ prime. Neither `λ_p` real nor a bound on `Im s` is assumed. From these alone:
 - `ψ` is odd under the table's reflection group (`HeckeWave.oddW`, from `W_cases`) and zero on the walls (`walls`), and
   `Re s = ½` (`half`, by `wave_on_half_line`).
 - `|λ_p| ≤ p + 1` (`lam_le`). This is `lintegral_hecke_sq_le` on the tile, with the mass of `ψ` on the tile positive (an open
-  set where `ψ ≠ 0`) and finite (`mass_bound`).
+  set where `ψ ≠ 0`, `lintegral_tile_ne_zero`) and finite (`mass_bound`, `lintegral_tile_ne_top`).
+- `λ_p` is real (`lam_real`): `ψ` on the tile is a nonzero vector of `L²` of the tile with `T_p ψ = λ_p ψ`, and `T_p` is
+  symmetric there (`Hop_isSymmetric`).
 - The coefficient numbers (`coeff_numbers`), the Euler product (`HeckeWave.euler`) and the entire `Λ` with its formula
   (`HeckeWave.lambda`) follow, by the same proofs as before.
 - For no real `t` is `λ_p/√p = 2cos(t log p)` at every prime (`HeckeWave.no_eisenstein`). For no `σ` is there a GL₁ glue with

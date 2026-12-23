@@ -242,64 +242,98 @@ theorem half : s.re = 1 / 2 :=
   (wave_on_half_line (by exact_mod_cast h.smooth 2) h.walls h.finite_energy h.ne
     (fun q hq => h.lap ⟨q.1 + q.2 * I, mem_upper hq.2.2.1⟩)).1
 
+/-- The Hecke relation in operator form, `T_p ψ = λ_p ψ` (`heckeOp`): the form `lintegral_hecke_sq_le` and `Hop` take. -/
+theorem heckeOp_eq (p : ℕ) [Fact p.Prime] (z : UpperHalfPlane) :
+    heckeOp p (fun z : UpperHalfPlane => ψ z) z = lam p * ψ z := by
+  have := h.hecke p Fact.out z
+  simp only [heckeOp, RH.HeckeTau.coe_up, RH.HeckeTau.coe_down, Int.cast_natCast]
+  exact this
+
+/-- The wave's mass on the tile is positive: `ψ ≠ 0` on an open subset of the tile. -/
+theorem lintegral_tile_ne_zero : ∫⁻ z in tile, ‖ψ z‖ₑ ^ 2 ≠ 0 := by
+  have hFc := h.continuous_upper
+  have hGm : Measurable fun z : UpperHalfPlane => ‖ψ z‖ₑ ^ 2 := (hFc.measurable.enorm).pow_const 2
+  apply ne_of_gt
+  rw [setLIntegral_pos_iff hGm]
+  obtain ⟨q, hq, hψq⟩ := h.ne
+  let z₀ : UpperHalfPlane := ⟨q.1 + q.2 * I, mem_upper hq.2.2.1⟩
+  have hz₀ : z₀ ∈ tile := by
+    show 0 < ((q.1 : ℂ) + q.2 * I).re ∧ ((q.1 : ℂ) + q.2 * I).re < 1 / 2 ∧
+      1 < Complex.normSq ((q.1 : ℂ) + q.2 * I)
+    have h4 := hq.2.2.2
+    simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
+      Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
+    refine ⟨by linarith [hq.1], by linarith [hq.2.1], by nlinarith⟩
+  have hGc : Continuous fun z : UpperHalfPlane => ‖ψ z‖ₑ ^ 2 :=
+    (ENNReal.continuous_pow 2).comp (continuous_enorm.comp hFc)
+  have hopen : IsOpen (Function.support (fun z : UpperHalfPlane => ‖ψ z‖ₑ ^ 2) ∩ tile) :=
+    (isOpen_ne_fun hGc continuous_const).inter isOpen_tile
+  refine hopen.measure_pos volume ⟨z₀, ?_, hz₀⟩
+  simpa [z₀] using hψq
+
+/-- The wave's mass on the tile is finite (`mass_bound`, through `integrableOn_normSq_table`). -/
+theorem lintegral_tile_ne_top : ∫⁻ z in tile, ‖ψ z‖ₑ ^ 2 ≠ ⊤ := by
+  have hGm : Measurable fun z : UpperHalfPlane => ‖ψ z‖ₑ ^ 2 := (h.continuous_upper.measurable.enorm).pow_const 2
+  have h1 : ContDiffOn ℝ 1 ψ upper := by exact_mod_cast h.smooth 1
+  have hint := (integrableOn_normSq_table h1 h.walls h.finite_energy).hasFiniteIntegral
+  rw [HasFiniteIntegral] at hint
+  have e := lintegral_tile (G := fun z : ℂ => ‖ψ z‖ₑ ^ 2) hGm
+  show ∫⁻ z in tile, ‖ψ z‖ₑ ^ 2 ≠ ⊤
+  rw [e]
+  refine ne_top_of_le_ne_top (b := ENNReal.ofReal (4 / 3) * ∫⁻ q in table, ‖ψ (q.1 + q.2 * I)‖ₑ ^ 2) ?_ ?_
+  · refine ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ne_top_of_le_ne_top hint.ne (le_of_eq ?_))
+    refine lintegral_congr fun q => ?_
+    rw [enorm_pow, enorm_norm]
+  · rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
+    refine setLIntegral_mono' measurableSet_table fun q hq => ?_
+    gcongr
+    have h34 := table_height hq
+    rw [inv_le_comm₀ (by positivity) (by norm_num)]
+    linarith
+
 /-- **Hecke's trivial bound**: `|λ_p| ≤ p + 1`, from `‖T_p F‖ ≤ (p + 1)‖F‖` on `L²` of the tile (`lintegral_hecke_sq_le`). -/
 theorem lam_le {p : ℕ} (hp : p.Prime) : ‖lam p‖ ≤ p + 1 := by
   have : Fact p.Prime := ⟨hp⟩
-  set F : UpperHalfPlane → ℂ := fun z => ψ z with hFdef
-  have hFc : Continuous F := h.continuous_upper
-  have hFm : Measurable F := hFc.measurable
-  have hFo : Odd F := h.oddW
-  have hT : ∀ z, heckeOp p F z = lam p * F z := fun z => by
-    have := h.hecke p hp z
-    simp only [heckeOp, hFdef, RH.HeckeTau.coe_up, RH.HeckeTau.coe_down, Int.cast_natCast]
-    exact this
-  have hsq := lintegral_hecke_sq_le p hFo hFm
-  simp_rw [hT, enorm_mul, mul_pow] at hsq
-  have hGm : Measurable fun z => ‖F z‖ₑ ^ 2 := (hFm.enorm).pow_const 2
-  rw [lintegral_const_mul _ hGm] at hsq
-  set I0 := ∫⁻ z in tile, ‖F z‖ₑ ^ 2 with hI0
-  -- `0 < I0`
-  have hpos : I0 ≠ 0 := by
-    apply ne_of_gt
-    rw [hI0, setLIntegral_pos_iff hGm]
-    obtain ⟨q, hq, hψq⟩ := h.ne
-    let z₀ : UpperHalfPlane := ⟨q.1 + q.2 * I, mem_upper hq.2.2.1⟩
-    have hz₀ : z₀ ∈ tile := by
-      show 0 < ((q.1 : ℂ) + q.2 * I).re ∧ ((q.1 : ℂ) + q.2 * I).re < 1 / 2 ∧
-        1 < Complex.normSq ((q.1 : ℂ) + q.2 * I)
-      have h4 := hq.2.2.2
-      simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im,
-        Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
-      refine ⟨by linarith [hq.1], by linarith [hq.2.1], by nlinarith⟩
-    have hGc : Continuous fun z => ‖F z‖ₑ ^ 2 := (ENNReal.continuous_pow 2).comp (continuous_enorm.comp hFc)
-    have hopen : IsOpen (Function.support (fun z => ‖F z‖ₑ ^ 2) ∩ tile) :=
-      (isOpen_ne_fun hGc continuous_const).inter isOpen_tile
-    refine hopen.measure_pos volume ⟨z₀, ?_, hz₀⟩
-    simpa [F, z₀] using hψq
-  -- `I0 < ∞`
-  have hfin : I0 ≠ ⊤ := by
-    have h1 : ContDiffOn ℝ 1 ψ upper := by exact_mod_cast h.smooth 1
-    have hint := (integrableOn_normSq_table h1 h.walls h.finite_energy).hasFiniteIntegral
-    rw [HasFiniteIntegral] at hint
-    have e := lintegral_tile (G := fun z : ℂ => ‖ψ z‖ₑ ^ 2) hGm
-    rw [hI0]
-    show ∫⁻ z in tile, ‖ψ z‖ₑ ^ 2 ≠ ⊤
-    rw [e]
-    refine ne_top_of_le_ne_top (b := ENNReal.ofReal (4 / 3) * ∫⁻ q in table, ‖ψ (q.1 + q.2 * I)‖ₑ ^ 2) ?_ ?_
-    · refine ENNReal.mul_ne_top ENNReal.ofReal_ne_top (ne_top_of_le_ne_top hint.ne (le_of_eq ?_))
-      refine lintegral_congr fun q => ?_
-      rw [enorm_pow, enorm_norm]
-    · rw [← lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-      refine setLIntegral_mono' measurableSet_table fun q hq => ?_
-      gcongr
-      have h34 := table_height hq
-      rw [inv_le_comm₀ (by positivity) (by norm_num)]
-      linarith
-  have hle := (ENNReal.mul_le_mul_iff_left hpos hfin).1 hsq
+  have hFm : Measurable fun z : UpperHalfPlane => ψ z := h.continuous_upper.measurable
+  have hsq := lintegral_hecke_sq_le p h.oddW hFm
+  simp_rw [h.heckeOp_eq p, enorm_mul, mul_pow] at hsq
+  rw [lintegral_const_mul _ ((hFm.enorm).pow_const 2)] at hsq
+  have hle := (ENNReal.mul_le_mul_iff_left h.lintegral_tile_ne_zero h.lintegral_tile_ne_top).1 hsq
   have h2 : ‖lam p‖ₑ ≤ ((p + 1 : ℕ) : ENNReal) := (ENNReal.pow_le_pow_left_iff two_ne_zero).1 hle
   rw [← ofReal_norm, ← ENNReal.ofReal_natCast] at h2
   have := (ENNReal.ofReal_le_ofReal_iff (by positivity)).1 h2
   exact_mod_cast this
+
+/-- **The Hecke eigenvalues are real**: `ψ` restricted to the tile is a nonzero vector of `L²` of the tile with
+`T_p ψ = λ_p ψ`, and `T_p` is symmetric there (`Hop_isSymmetric`). -/
+theorem lam_real {p : ℕ} (hp : p.Prime) : (lam p).im = 0 := by
+  have : Fact p.Prime := ⟨hp⟩
+  have hFc := h.continuous_upper
+  have hmem : MemLp (fun z : UpperHalfPlane => ψ z) 2 ((volume : Measure UpperHalfPlane).restrict tile) := by
+    refine ⟨hFc.aestronglyMeasurable, lt_top_iff_ne_top.2 fun htop => h.lintegral_tile_ne_top ?_⟩
+    have e := eLpNorm_sq (fun z : UpperHalfPlane => ψ z) ((volume : Measure UpperHalfPlane).restrict tile)
+    rw [htop, ENNReal.top_pow two_ne_zero] at e
+    exact e.symm
+  set v : H := hmem.toLp _ with hvdef
+  have hv : (v : UpperHalfPlane → ℂ) =ᵐ[(volume : Measure UpperHalfPlane).restrict tile] fun z => ψ z :=
+    hmem.coeFn_toLp
+  have hEv : E v =ᵐ[volume] fun z : UpperHalfPlane => ψ z := E_ae h.oddW hv
+  have hHv : Hop p v = lam p • v := by
+    refine Lp.ext ?_
+    filter_upwards [Hop_ae p v, ae_restrict_of_ae (heckeOp_ae p hEv), Lp.coeFn_smul (lam p) v, hv]
+      with z a b c d
+    rw [a, b, h.heckeOp_eq p z, c, Pi.smul_apply, d, smul_eq_mul]
+  have hv0 : v ≠ 0 := by
+    intro hv0
+    rw [hv0] at hv
+    apply h.lintegral_tile_ne_zero
+    refine (lintegral_congr_ae ?_).trans lintegral_zero
+    filter_upwards [hv, Lp.coeFn_zero ℂ 2 ((volume : Measure UpperHalfPlane).restrict tile)] with z a b
+    have h0 : ψ z = 0 := by rw [← a, b]; rfl
+    simp [h0]
+  have hev : Module.End.HasEigenvalue (Hop p : Module.End ℂ H) (lam p) :=
+    Module.End.hasEigenvalue_of_hasEigenvector ⟨Module.End.mem_eigenspace_iff.2 hHv, hv0⟩
+  exact Complex.conj_eq_iff_im.1 ((Hop_isSymmetric p).conj_eigenvalue_eq_self hev)
 
 /-- **The wave's Fourier coefficients are numbers with Hecke's recursion**: there are `C_n` with
 `a_n(y) = C_n √y K_{s−½}(2π|n|y)` for every `n ≠ 0`, `y > 0`, and `λ_p C_n = √p (C_{np} + [p ∣ n] C_{n/p})` at every prime. -/
