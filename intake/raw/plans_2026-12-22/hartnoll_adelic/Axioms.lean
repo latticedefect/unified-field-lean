@@ -24,6 +24,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveNoGlue
 import Vendor.Whole.Dec22.HartnollAdelic.WaveSymSq
 import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 import Vendor.Whole.Dec22.HartnollAdelic.RankinAverage
+import Vendor.Whole.Dec22.HartnollAdelic.SymSqJoin
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -353,3 +354,6 @@ import Vendor.Whole.Dec22.HartnollAdelic.RankinAverage
 #print axioms RH.BilliardBound.besselSq_pos
 #print axioms RH.BilliardBound.HeckeWave.rankin_average
 #print axioms RH.BilliardBound.wave_rankin_average
+#print axioms RH.BilliardBound.coeff_eq_of_prof
+#print axioms RH.BilliardBound.coeff_neg_eq_of_prof
+#print axioms RH.BilliardBound.HeckeWave.symSq_bridge

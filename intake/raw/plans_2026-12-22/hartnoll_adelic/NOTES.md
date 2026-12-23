@@ -109,8 +109,16 @@ Ramanujan on average was built after that (Tom: "yeah man we might have this"): 
 - with `rankin_selberg_of_coeff` and `besselSq_pos`, `∑_n |C_n|² |n|^{−σ}` converges for every `σ > 1` and
   `∑_{1 ≤ n ≤ N} |C_n|² ≤ A N^σ` (`HeckeWave.rankin_average`, `wave_rankin_average`). The pointwise `‖b(n)‖ ≤ n³` gives `σ > 7`.
 
-Left: the Euler product `ζ(w) L(Sym², w)/ζ(2w)` of the series is the other session's `HeckeWave.symSq` for `Re w > 7`; joined
-with this, `L(Sym², w)` on `σ > 1`; and the continuation of `E(z, s)`, which the record does not have.
+The bridge to the normalized coefficients was built after that (Tom: "Push and build join"): `SymSqJoin.lean`,
+`RH.BilliardBound`, 3 theorems, 25 s at about 7 GB, standard axioms. The coefficients of `HeckeWave.coeff_numbers` (over `ℤ`)
+and of `HeckeWave.euler` (`C₁ b(n)`, `n ≥ 1`) agree, `C_n = C₁ b(n)` and `C_{−n} = −C₁ b(n)` (`coeff_eq_of_prof`,
+`coeff_neg_eq_of_prof`, from `prof_ne_zero` and `wave_coeff_odd`). So `∑_n |b(n)|² n^{−σ}` converges for every `σ > 1`, and
+`2 ∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} besselSq (s − ½) σ · 2|C₁|² ∑_{n ≥ 1} |b(n)|² n^{−σ}` there (`HeckeWave.symSq_bridge`; the sum
+over `ℤ` folds by `HasSum.nat_add_neg`).
+
+Left: the other session generalizes `WaveSymSq`'s Euler product `∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)` from `Re w > 7` to
+`Re w > 1` under the summability above; composed with `HeckeWave.symSq_bridge`, the Rankin–Selberg integral is then
+`ζ(σ) L(Sym², σ)/ζ(2σ)` on `σ > 1`. And the continuation of `E(z, s)`, which the record does not have.
 
 The Whittaker expansion of the wave was started after that (Tom: "Start Whittaker"): `Whittaker.lean`,
 `RH.BilliardBound`, 21 theorems, 5 s; the folder's 201 theorems standard axioms or fewer. On every horizontal line the wave

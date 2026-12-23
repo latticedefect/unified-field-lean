@@ -326,3 +326,6 @@
 'RH.BilliardBound.besselSq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.HeckeWave.rankin_average' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.wave_rankin_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.coeff_eq_of_prof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.coeff_neg_eq_of_prof' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.HeckeWave.symSq_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
