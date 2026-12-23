@@ -3684,6 +3684,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.Slices
 import Vendor.Whole.Dec22.HartnollAdelic.SymPowerDoor
 import Vendor.Whole.Dec22.HartnollAdelic.SymSqJoin
 import Vendor.Whole.Dec22.HartnollAdelic.SymSquare
+import Vendor.Whole.Dec22.HartnollAdelic.ThermoHalf
 import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard

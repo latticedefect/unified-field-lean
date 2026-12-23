@@ -322,3 +322,14 @@ standard axioms. The local factor `∑_e b(p^e) X^e = (1 − b(p)X + X²)⁻¹` 
 `HeckeWave.euler` produces through `symSq_bridge` and `lambda` agree (`norm_coeff_unique`, `prof_ne_zero`). So for every odd
 Hecke wave `L(w)` is its Euler product on `Re w > 1`, and by the identity theorem (`LSeries_analyticOnNhd`, abscissa `≤ 1`)
 `Λ(w) = 4πi C₁ (2π)^{−(w+½)} M(w + ½) L(w − ½)` on `Re w > 3/2` (`HeckeWave.euler_one`).
+
+Tom's thermodynamic material was read after that, and the half wired to it (Tom: "Read the notes", "build join wire it all
+together"): `READING_THERMO.md` (four full readings: the thesis_rh and thesis_other notes, the Turok reads, the thesis Lean,
+the thermodynamic sections of chapter 4, RH_PROOF_PATH and the CONNECT notes; what is built, what is not, what fails) and
+`ThermoHalf.lean`, namespace `RH.HawkingRungs`, 11 theorems, about 30 s at 7 GB, standard axioms: `κ(D) = Ω(D) sinh(½ log(D − 1))`
+(`kap_eq_omg_mul_sinh`, `kap_eq_omg_mul_tR`: Hawking's temperature is `Ω T_R`); the hole of `λ = q^s + q^{1−s}` has
+`2πT_L = cosh((s − ½) log q)`, least exactly at `s = ½` (`twoPi_tL_rpow`); the Myers–Perry ratio of rung `D` is `(D − 1)/D`, `½`
+exactly at `D = 2` (`mp_half_iff`); every matter gas converges at `q^{−s}` on `Re s > ½` (`gas_half_line`); Turok's universe
+with horizons is cold exactly at the Einstein static universe (`turok_cold_iff`); and `cold_rung_wired` puts them together with
+`half_is_cold_rung`.
+

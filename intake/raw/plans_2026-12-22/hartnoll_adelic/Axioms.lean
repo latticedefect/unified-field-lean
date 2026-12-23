@@ -28,6 +28,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.SymSqJoin
 import Vendor.Whole.Dec22.HartnollAdelic.WaveSymSqJoin
 import Vendor.Whole.Dec22.HartnollAdelic.HalfColdRung
 import Vendor.Whole.Dec22.HartnollAdelic.WaveLOne
+import Vendor.Whole.Dec22.HartnollAdelic.ThermoHalf
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -374,3 +375,14 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveLOne
 #print axioms RH.BilliardBound.summable_norm_of_sq
 #print axioms RH.BilliardBound.norm_coeff_unique
 #print axioms RH.BilliardBound.HeckeWave.euler_one
+#print axioms RH.HawkingRungs.kap_eq_omg_mul_sinh
+#print axioms RH.HawkingRungs.omg_mul_cosh
+#print axioms RH.HawkingRungs.kap_eq_omg_mul_tR
+#print axioms RH.HawkingRungs.sinh_rapidity_eq_zero_iff
+#print axioms RH.HawkingRungs.twoPi_tL_rpow
+#print axioms RH.HawkingRungs.mp_ratio
+#print axioms RH.HawkingRungs.mp_half_iff
+#print axioms RH.HawkingRungs.norm_cpow_neg_lt_iff
+#print axioms RH.HawkingRungs.gas_half_line
+#print axioms RH.HawkingRungs.turok_cold_iff
+#print axioms RH.HawkingRungs.cold_rung_wired
