@@ -1,0 +1,8 @@
+check b=2.0 z=1.5: formula 4.78226-0.00000j  sampled 4.79266 +- 0.01103
+check b=3.0 z=2j: formula 0.38596-0.00000j  sampled 0.38377+0.00004j +- 0.00256
+check b=1.0 z=(1+2j): formula -0.14662+0.20586j  sampled -0.14852+0.20396j +- 0.00189
+beta=1e-06: min over 0<t<=30 of Z(it)*t^6 = 1.561e-08, max|Im| 6.3e-16; zeros Re>=0, Im>0: 0.023+3.809i, 0.022+3.854i, 0.023+6.993i, 0.022+7.038i
+beta=0.1: min over 0<t<=30 of Z(it)*t^6 = 1.562e-08, max|Im| 6.9e-16; zeros Re>=0, Im>0: 0.512+3.406i, 0.282+4.226i, 0.426+6.573i, 0.303+7.423i
+beta=1: min over 0<t<=30 of Z(it)*t^6 = 1.764e-08, max|Im| 8.6e-16; zeros Re>=0, Im>0: 0.960+2.918i, 0.608+4.458i, 0.642+6.116i, 0.497+7.622i
+beta=3: min over 0<t<=30 of Z(it)*t^6 = 4.113e-08, max|Im| 2.0e-15; zeros Re>=0, Im>0: 1.120+2.570i, 1.043+4.345i, 0.880+5.957i, 0.763+7.531i
+beta=10: min over 0<t<=30 of Z(it)*t^6 = 8.336e-06, max|Im| 4.3e-13; zeros Re>=0, Im>0: 1.163+2.380i, 1.311+4.098i, 1.325+5.763i, 1.266+7.392i

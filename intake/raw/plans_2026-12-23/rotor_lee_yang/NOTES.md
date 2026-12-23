@@ -71,7 +71,30 @@ On the torus `(ℤ/L)⁴` set the links of three directions equal to one and lea
 
 What it does not say. Three directions are held at one, not integrated: it is a statement on part of the configurations. The decay needs a
 nonzero field; without it this three-dimensional rotor model is expected to order at large `β`, so its decay is not the gap of the gauge
-theory. With two directions free the plaquettes in their plane have four free links, and there the method fails ("Its method on a plaquette" below).
+theory. With two directions free the plaquettes in their plane have four free links, and there the statement itself fails for this field (next section).
+
+### Four free links: a field on the links fails, the flux glues
+
+**A uniform field on the links.** For one plaquette with all four links free, `Z(β, z) = Σ_d c_d(β) c_d(z)⁴ / d³`, `c_d(z) = 2 d I_d(z)/z`. At
+`z = it` every term is `≥ 0`, since `i^{4d} = 1`, and not all vanish, since `J_1` and `J_2` have no common zero `t ≠ 0`: so for every `β > 0` no
+zero is imaginary. The zeros exist and are off the axis: the first at `0.960 + 2.918i` for `β = 1`, `1.120 + 2.570i` for `β = 3` (quick test,
+`scratch/plaquette_link_field.py`, the formula checked against sampling). Not in Lean. So the rotor theorems stop at two free links per plaquette
+in this variable, by the statement and not only by the method.
+
+**The flux through the plaquettes.** Its gluing is in the tree: characters across a shared link, `RH.MigdalJoin.migdal_torus` and, with a
+unit of 't Hooft flux, `migdal_torus_twisted`. What it does to the zeros:
+
+| Glued surface | Zeros in the complex coupling `β` |
+|---|---|
+| open sheet, any number of plaquettes | `Zβ^A`: all imaginary (`plaquette_zeros`) |
+| torus, `A ≡ 0 mod 4`, no flux; torus, `A ≡ 2 mod 4`, one unit of flux | none imaginary: every term `(±1)^k W_k^A` is `≥ 0` at `β = it` |
+| cube (closed surface of six plaquettes), no flux | 12 of 24 on the axis in `|Re β| < 14`, `0.3 < Im β < 14.6` (quick test, `scratch/flux_glued_zeros.py`) |
+
+So in the coupling the gluing carries until the surface closes. **In the area it carries further**: the glued torus in the continuum has all zeros of
+its transform on one line, `Re s = 1/4` (`RH.YangMillsTheta.ymTorus_zeros_on_line`, by the proved root). For a closed surface of genus `g` the
+same gluing gives the weights `n^{2−2g} e^{−n² t}`, with transform `Γ(s) ζ(2s + 2g − 2)`, so the line would be `Re s = 5/4 − g`; the formula was checked
+at `g = 0, 1, 2, 3`, and genus `g` is not in Lean. In four dimensions the fluxes through the six faces of each cube are tied; no gluing of that is
+in the tree.
 
 ### Why not `SU(3)` in the same field
 
@@ -127,7 +150,7 @@ derivative in the field, and uses explicit bounds on oscillations instead of the
   (`g + g* = 2(Re s₁ − Im s_⊥ · σ)`), the condition `Matrix.IsAccretive` of `Ports/GrhCompact`. The pair factor
   `1 + ε tr(g h⁻¹)/2` has no zero there for `0 ≤ ε ≤ 1` (its Lemma 2.2). The plaquette factor has: at `g = diag(w, w⁻¹)`,
   `w = e^{iπ/4 − t}`, which is in the tube, `1 + ε tr(g⁴)/2 = 1 − ε cosh 4t`, zero at `cosh 4t = 1/ε`. So the method does not
-  pass to the Wilson action; this does not say that the statement fails there.
+  pass to the Wilson action. That the statement fails for a uniform field on four free links is above.
 
 ## Open
 

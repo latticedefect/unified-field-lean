@@ -1,0 +1,22 @@
+region |Re b| < 14, 0.3 < Im b < 14.6: zeros with multiplicity, and simple zeros on the axis
+open   flux=0 A=1: total   4.00 (max step 0.00)  on axis: all, 4 points of multiplicity 1  Im/|F| on axis 2e-16
+open   flux=0 A=2: total   8.00 (max step 0.00)  on axis: all, 4 points of multiplicity 2  Im/|F| on axis 3e-16
+open   flux=0 A=4: total  16.00 (max step 0.01)  on axis: all, 4 points of multiplicity 4  Im/|F| on axis 7e-16
+open   flux=0 A=6: total  24.00 (max step 0.01)  on axis: all, 4 points of multiplicity 6  Im/|F| on axis 1e-15
+open   flux=0 A=8: total  32.00 (max step 0.02)  on axis: all, 4 points of multiplicity 8  Im/|F| on axis 1e-15
+torus  flux=0 A=2: total   8.00 (max step 0.00)  on axis: 8  Im/|F| on axis 3e-16
+torus  flux=0 A=4: total  16.00 (max step 0.01)  on axis: 0  Im/|F| on axis 7e-16
+torus  flux=0 A=6: total  24.00 (max step 0.02)  on axis: 12  Im/|F| on axis 1e-15
+torus  flux=0 A=8: total  32.00 (max step 0.27)  on axis: 0  Im/|F| on axis 1e-15
+torus  flux=1 A=2: total   8.00 (max step 0.00)  on axis: 0  Im/|F| on axis 3e-16
+torus  flux=1 A=4: total  16.00 (max step 0.01)  on axis: 8  Im/|F| on axis 7e-16
+torus  flux=1 A=6: total  24.00 (max step 0.16)  on axis: 0  Im/|F| on axis 1e-15
+torus  flux=1 A=8: total  32.00 (max step 0.04)  on axis: 12  Im/|F| on axis 1e-15
+sphere flux=0 A=2: total   9.00 (max step 0.06)  on axis: 9  Im/|F| on axis 3e-16
+sphere flux=0 A=4: total  16.00 (max step 0.01)  on axis: 0  Im/|F| on axis 7e-16
+sphere flux=0 A=6: total  24.00 (max step 0.21)  on axis: 12  Im/|F| on axis 1e-15
+sphere flux=0 A=8: total  32.00 (max step 0.04)  on axis: 0  Im/|F| on axis 1e-15
+sphere flux=1 A=2: total  -0.00 (max step 0.00)  on axis: 0  Im/|F| on axis 5e-15
+sphere flux=1 A=4: total  11.00 (max step 0.04)  on axis: 11  Im/|F| on axis 7e-16
+sphere flux=1 A=6: total  20.00 (max step 0.11)  on axis: 0  Im/|F| on axis 1e-15
+sphere flux=1 A=8: total  30.00 (max step 0.04)  on axis: 12  Im/|F| on axis 1e-15
