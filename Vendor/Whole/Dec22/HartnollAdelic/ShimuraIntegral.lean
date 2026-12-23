@@ -209,16 +209,22 @@ theorem norm_wave_W {ψ : ℂ → ℂ} (hinv : ∀ (γ : SL(2, ℤ)) (z : ℍ), 
   · rw [h.2, hinv]
   · rw [h.2, coe_J_smul, hodd, norm_neg, hinv]
 
-/-- **The Rankin–Selberg–Shimura integral of Hartnoll–Yang's wave, unfolded**: for every real `σ`,
-`2 ∫_tile |ψ|² E(·, σ) dμ = ∫_0^∞ y^{σ − 2} ∑_n |a_n(y)|² dy`, with `a_n(y) = fc (slice ψ y) n` the Fourier coefficients of
-the wave on the line at height `y` (`RH.BilliardBound.wave_fourier`). -/
-theorem wave_shimura : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ),
-    (∀ z : ℍ, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧ s.re = 1 / 2 ∧
-    (∀ p : ℕ, p.Prime → ∀ z : ℍ, ψ (p * z) + ∑ j ∈ Finset.range p, ψ ((z + j) / p) = lam p * ψ z) ∧
-    ∀ σ : ℝ, 2 * ∫⁻ z in tile, ‖ψ z‖ₑ ^ 2 * eisW σ z =
+/-- On a horizontal line an odd function `ψ(−z̄) = −ψ(z)` is odd in `x`. -/
+theorem slice_odd {ψ : ℂ → ℂ} (hodd : ∀ z : ℍ, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) {y : ℝ} (hy0 : 0 < y) (x : ℝ) :
+    slice ψ y (-x) = -slice ψ y x := by
+  have hz : 0 < ((x : ℂ) + (y : ℂ) * Complex.I).im := by simp [hy0]
+  have h : ψ (-(starRingEnd ℂ) ((x : ℂ) + (y : ℂ) * Complex.I)) = -ψ ((x : ℂ) + (y : ℂ) * Complex.I) :=
+    hodd ⟨_, hz⟩
+  simp only [slice]
+  rw [← h]; congr 1; apply Complex.ext <;> simp
+
+/-- **Shimura's integral, unfolded**, for a smooth `SL₂(ℤ)`-invariant `ψ` with `ψ(−z̄) = −ψ(z)`: for every real `σ`,
+`2 ∫_tile |ψ|² E(·, σ) dμ = ∫_0^∞ y^{σ − 2} ∑_n |a_n(y)|² dy`, with `a_n(y) = fc (slice ψ y) n`. -/
+theorem shimura_unfold {ψ : ℂ → ℂ} (hcd : ∀ n : ℕ, ContDiffOn ℝ n ψ upper)
+    (hinv : ∀ (γ : SL(2, ℤ)) (z : ℍ), ψ (γ • z : ℍ) = ψ z)
+    (hodd : ∀ z : ℍ, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) (σ : ℝ) :
+    2 * ∫⁻ z in tile, ‖ψ z‖ₑ ^ 2 * eisW σ z =
       ∫⁻ y in Ioi (0 : ℝ), ENNReal.ofReal (y ^ (σ - 2)) * ∑' n : ℤ, ‖fc (slice ψ y) n‖ₑ ^ 2 := by
-  obtain ⟨ψ, s, lam, hcd, -, -, -, hinv, hodd, hlap, hre, -, hp, -, -⟩ := exists_hecke_wave
-  refine ⟨ψ, s, lam, hlap, hre, hp, fun σ => ?_⟩
   have hcont : ContinuousOn ψ upper := (contDiffOn_infty.2 hcd).continuousOn
   have hGc : ContinuousOn (fun z => ‖ψ z‖ₑ ^ 2) upper :=
     (ENNReal.continuous_pow 2).comp_continuousOn (continuous_enorm.comp_continuousOn hcont)
@@ -228,14 +234,7 @@ theorem wave_shimura : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ),
   refine setLIntegral_congr_fun measurableSet_Ioi fun y hy => ?_
   have hy0 : 0 < y := hy
   have hslice : Continuous (slice ψ y) := (contDiff_slice hcd hy0).continuous
-  have hev : ∀ x, ‖slice ψ y (-x)‖ = ‖slice ψ y x‖ := fun x => by
-    have hz : 0 < ((x : ℂ) + (y : ℂ) * Complex.I).im := by simp [hy0]
-    have h : ψ (-(starRingEnd ℂ) ((x : ℂ) + (y : ℂ) * Complex.I)) = -ψ ((x : ℂ) + (y : ℂ) * Complex.I) :=
-      hodd ⟨_, hz⟩
-    have h' : ψ (((-x : ℝ) : ℂ) + (y : ℂ) * Complex.I) = -ψ ((x : ℂ) + (y : ℂ) * Complex.I) := by
-      rw [← h]; congr 1; apply Complex.ext <;> simp
-    simp only [slice]
-    rw [h', norm_neg]
+  have hev : ∀ x, ‖slice ψ y (-x)‖ = ‖slice ψ y x‖ := fun x => by rw [slice_odd hodd hy0, norm_neg]
   have hpar := two_mul_lintegral_half hslice (slice_periodic hinv hy0) hev
   have hc : ENNReal.ofReal (y ^ 2)⁻¹ * ENNReal.ofReal (y ^ σ) = ENNReal.ofReal (y ^ (σ - 2)) := by
     rw [← ENNReal.ofReal_mul (by positivity), Real.rpow_sub hy0, Real.rpow_two]
@@ -252,5 +251,16 @@ theorem wave_shimura : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ),
         rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
         ring
     _ = ENNReal.ofReal (y ^ (σ - 2)) * ∑' n : ℤ, ‖fc (slice ψ y) n‖ₑ ^ 2 := by rw [hpar]
+
+/-- **The Rankin–Selberg–Shimura integral of Hartnoll–Yang's wave, unfolded**: for every real `σ`,
+`2 ∫_tile |ψ|² E(·, σ) dμ = ∫_0^∞ y^{σ − 2} ∑_n |a_n(y)|² dy`, with `a_n(y) = fc (slice ψ y) n` the Fourier coefficients of
+the wave on the line at height `y` (`RH.BilliardBound.wave_fourier`). -/
+theorem wave_shimura : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ),
+    (∀ z : ℍ, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧ s.re = 1 / 2 ∧
+    (∀ p : ℕ, p.Prime → ∀ z : ℍ, ψ (p * z) + ∑ j ∈ Finset.range p, ψ ((z + j) / p) = lam p * ψ z) ∧
+    ∀ σ : ℝ, 2 * ∫⁻ z in tile, ‖ψ z‖ₑ ^ 2 * eisW σ z =
+      ∫⁻ y in Ioi (0 : ℝ), ENNReal.ofReal (y ^ (σ - 2)) * ∑' n : ℤ, ‖fc (slice ψ y) n‖ₑ ^ 2 := by
+  obtain ⟨ψ, s, lam, hcd, -, -, -, hinv, hodd, hlap, hre, -, hp, -, -⟩ := exists_hecke_wave
+  exact ⟨ψ, s, lam, hlap, hre, hp, shimura_unfold hcd hinv hodd⟩
 
 end RH.BilliardBound

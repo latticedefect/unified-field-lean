@@ -78,10 +78,28 @@ series is written in unfolded form, `eisW σ z = ∑_{g ∈ W} 1_{strip}(gz) (Im
 domain for the stabiliser of the cusp. Unfolding over the tile (`lintegral_tile_eisW`, by `isFundamentalDomain_tile`), the
 coordinates `dx dy/y²` (`lintegral_tile_eisW_coord`), and Parseval on half a period (`two_mul_lintegral_half`) give, for every real
 `σ`, `2 ∫_tile |ψ|² E(·, σ) dμ = ∫_0^∞ y^{σ−2} ∑_n |a_n(y)|² dy` (`wave_shimura`), in `ℝ≥0∞`, with no condition of
-integrability. Left: that `eisW` is the lattice sum `RH.Paths.Scattering.eisensteinE` (the cosets `W_∞ \ W` against coprime
-pairs); with `a_n = C_n √y K_ν(2π|n|y)` (`wave_coeff_numbers`) and the Mellin transform of `K²`
-(`RH.Bessel.ArchBessel.mellin_besselKernel_mul_besselKernel_eq`), the right side is `Γ`-factors times `∑ |C_n|² |n|^{−σ}`;
-its Euler product is `ζ L(Sym²)/ζ(2s)` (`HeckeRec.mul`); and the continuation of `E(z, s)`, which the record does not have.
+integrability. The body is `shimura_unfold`, for any smooth `SL₂(ℤ)`-invariant `ψ` with `ψ(−z̄) = −ψ(z)`.
+
+Steps 1 and 2 were built after that (Tom: "Do steps 1 and 2"): `ShimuraMellin.lean`, `RH.BilliardBound`, 25 theorems (and
+`slice_odd`, `shimura_unfold` in `ShimuraIntegral.lean`), each target under 30 s at about 7 GB, standard axioms.
+- Step 1, `eisW` is the lattice sum. At a point off the lines `Re(gz) ∈ ½ℤ` (`generic`, almost every point, `ae_generic`), the
+  pairs `(g, ±)` with `gz` in the half strip go one-to-one onto the coprime pairs `(c, d)` by the bottom row of a representative
+  (`bijective_bot`: two with the same bottom row differ by `z ↦ ±z + n`, which keeps the strip only for `+, 0`, `eq_of_bottom`;
+  a Bézout matrix and a translation or reflection reach every pair). With `Im(ρ(A) z) = y/|cz + d|²` (`im_rho`), `eisW σ z =
+  ½ ∑_{(c,d)=1} (y/|cz + d|²)^σ` for every real `σ` (`eisW_eq_half_tsum`), which for `σ > 1` is
+  `RH.Paths.Scattering.eisensteinE σ z`, real (`eisW_eq_eisensteinE`; under an integral over the tile,
+  `lintegral_tile_eisensteinE`).
+- Step 2, the Mellin step. For `Re ν = 0`, `σ > 0`, `∫₀^∞ t^{σ−1}|K_ν(t)|² dt` (`besselSq`) is the record's Mellin transform
+  of `K_ν K_ν̄` (`RH.Bessel.ArchBessel.mellin_besselKernel_mul_besselKernel_eq`, with `K̄_ν = K_ν̄` from the record's
+  Rankin–Selberg solution), `2^{σ−1} Γ(σ/2)² Γ(σ/2 + ν) Γ(σ/2 − ν)/Γ(σ)` (`besselSq_eq`); one coefficient `C √y K_ν(cy)`
+  gives `|C|² c^{−σ}` times it (`lintegral_prof_sq`); `a_0 = 0` by oddness. So for `ψ` with `a_n(y) = C_n √y K_{s−½}(2π|n|y)`
+  and `Re s = ½` (`rankin_selberg_of_coeff`, `rankin_selberg_eisensteinE_of_coeff`), for every odd Hecke wave
+  (`HeckeWave.rankin_selberg`, on the other session's `HeckeWave.coeff_numbers`) and for Hartnoll–Yang's wave
+  (`wave_rankin_selberg`): `2 ∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} (∫₀^∞ t^{σ−1}|K_{s−½}|² dt) ∑_n |C_n|² |n|^{−σ}` for `σ > 0`,
+  in `ℝ≥0∞`, and with `E = eisensteinE` for `σ > 1`.
+
+Left: the Euler product of `∑ |C_n|² n^{−σ}` as `ζ L(Sym²)/ζ(2s)` (`HeckeRec.mul`), and the continuation of `E(z, s)`, which the
+record does not have.
 
 The Whittaker expansion of the wave was started after that (Tom: "Start Whittaker"): `Whittaker.lean`,
 `RH.BilliardBound`, 21 theorems, 5 s; the folder's 201 theorems standard axioms or fewer. On every horizontal line the wave

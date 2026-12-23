@@ -21,6 +21,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveEuler
 import Vendor.Whole.Dec22.HartnollAdelic.WaveMellin
 import Vendor.Whole.Dec22.HartnollAdelic.WaveLambda
 import Vendor.Whole.Dec22.HartnollAdelic.WaveNoGlue
+import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -258,6 +259,8 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveNoGlue
 #print axioms RH.BilliardBound.lintegral_tile_eisW_coord
 #print axioms RH.BilliardBound.two_mul_lintegral_half
 #print axioms RH.BilliardBound.norm_wave_W
+#print axioms RH.BilliardBound.slice_odd
+#print axioms RH.BilliardBound.shimura_unfold
 #print axioms RH.BilliardBound.wave_shimura
 #print axioms RH.BilliardBound.two_sqrt_le
 #print axioms RH.BilliardBound.HeckeRec.coprime_prime
@@ -290,3 +293,28 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveNoGlue
 #print axioms RH.BilliardBound.differentiableAt_Gamma_of_re_pos
 #print axioms RH.BilliardBound.wave_no_eisenstein
 #print axioms RH.BilliardBound.wave_no_global_character
+#print axioms RH.BilliardBound.det_toR
+#print axioms RH.BilliardBound.im_rho
+#print axioms RH.BilliardBound.re_rho_of_bottom
+#print axioms RH.BilliardBound.isCoprime_bottom
+#print axioms RH.BilliardBound.botW_mem
+#print axioms RH.BilliardBound.latS_botW
+#print axioms RH.BilliardBound.re_transZ
+#print axioms RH.BilliardBound.re_reflZ
+#print axioms RH.BilliardBound.bottom_mul_transZ
+#print axioms RH.BilliardBound.bottom_mul_reflZ
+#print axioms RH.BilliardBound.eq_of_bottom
+#print axioms RH.BilliardBound.ae_generic
+#print axioms RH.BilliardBound.eq_of_rep_bottom
+#print axioms RH.BilliardBound.bottom_ne_neg
+#print axioms RH.BilliardBound.bijective_bot
+#print axioms RH.BilliardBound.eisW_eq_half_tsum
+#print axioms RH.BilliardBound.eisW_eq_eisensteinE
+#print axioms RH.BilliardBound.lintegral_tile_eisensteinE
+#print axioms RH.BilliardBound.besselSq_nonneg
+#print axioms RH.BilliardBound.besselSq_eq
+#print axioms RH.BilliardBound.lintegral_prof_sq
+#print axioms RH.BilliardBound.rankin_selberg_of_coeff
+#print axioms RH.BilliardBound.rankin_selberg_eisensteinE_of_coeff
+#print axioms RH.BilliardBound.HeckeWave.rankin_selberg
+#print axioms RH.BilliardBound.wave_rankin_selberg
