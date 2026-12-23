@@ -1,0 +1,3 @@
+d = 4, spins ['0.7']: largest |Ricci| = 4.29e-16 against single terms of size 1.41
+d = 8, spins ['0.9', '0.9', '0.9']: largest |Ricci| = 2.26e-15 against single terms of size 1.89
+d = 8, spins ['0.4', '0.9', '1.2']: largest |Ricci| = 2.26e-15 against single terms of size 1.96

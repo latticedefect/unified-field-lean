@@ -1,5 +1,5 @@
 import Vendor.Whole.Dec23.QueensKerr.QueensKerr
-import Vendor.Whole.Dec23.QueensKerr.SurfaceCurvature
+import Vendor.Whole.Dec23.QueensKerr.OblateSurface
 
 /-!
 # The ergosurface's total curvature from the Kerr metric
@@ -230,62 +230,30 @@ def horE (M a θ : ℝ) : ℝ := kerr M a (RH.KerrComplexTime.rp M a) θ 0 0 1 0
 /-- Its `dφ²` coefficient. -/
 def horG (M a θ : ℝ) : ℝ := kerr M a (RH.KerrComplexTime.rp M a) θ 0 0 0 1
 
-/-- The `dθ²` coefficient is `r₊² + a² cos² θ`. -/
-theorem horE_eq (M a θ : ℝ) : horE M a θ = RH.KerrComplexTime.rp M a ^ 2 + a ^ 2 * cos θ ^ 2 := by
-  unfold horE kerr; ring
-
 /-- The horizon's outer radius is positive. -/
 theorem rp_pos (hM : 0 < M) (a : ℝ) : 0 < RH.KerrComplexTime.rp M a := by
   rw [RH.KerrComplexTime.rp, RH.KerrComplexTime.D]; positivity
 
-/-- The `dφ²` coefficient is the square of `2M r₊ sin θ/√(r₊² + a² cos² θ)`. -/
-theorem horG_eq (hM : 0 < M) (ha : 0 ≤ a) (h : a ≤ M) (θ : ℝ) :
-    horG M a θ =
-      (sin θ * (2 * M * RH.KerrComplexTime.rp M a / √(RH.KerrComplexTime.rp M a ^ 2 + a ^ 2 * cos θ ^ 2))) ^ 2 := by
+/-- The induced `dθ²` coefficient is that of the surface `oblE`, `oblG` at `R = r₊`. -/
+theorem horE_eq (M a : ℝ) : horE M a = oblE (RH.KerrComplexTime.rp M a) a := by
+  funext θ; unfold horE kerr oblE; ring
+
+/-- So is the `dφ²` coefficient. -/
+theorem horG_eq (hM : 0 < M) (ha : 0 ≤ a) (h : a ≤ M) : horG M a = oblG (RH.KerrComplexTime.rp M a) a := by
+  funext θ
   have hr := rp_pos hM a
   have e0 := RH.KerrComplexTime.rp_sq_add h ha
-  generalize hR : RH.KerrComplexTime.rp M a = R at *
-  have hS : 0 < R ^ 2 + a ^ 2 * cos θ ^ 2 := by positivity
+  have hS := oblE_pos hr a θ
+  have hE : oblE (RH.KerrComplexTime.rp M a) a θ = RH.KerrComplexTime.rp M a ^ 2 + a ^ 2 * cos θ ^ 2 := rfl
+  rw [oblG, oblF, mul_pow, div_pow, Real.sq_sqrt hS.le, horG, kerr, ← hE]
   have := hS.ne'
-  rw [mul_pow, div_pow, Real.sq_sqrt hS.le, horG, kerr, hR]
   field_simp
-  linear_combination sin θ ^ 2 * ((R ^ 2 + a ^ 2 + 2 * M * R - a ^ 2 * sin θ ^ 2) * e0
-    + a ^ 2 * (R ^ 2 + a ^ 2) * sin_sq_add_cos_sq θ)
+  rw [hE]
+  linear_combination sin θ ^ 2 * (-(a ^ 2 * sin θ ^ 2) * e0
+    + a ^ 2 * (RH.KerrComplexTime.rp M a ^ 2 + a ^ 2) * sin_sq_add_cos_sq θ)
 
 /-- **The horizon's total curvature is `4π`** for every spin `0 ≤ a ≤ M`. -/
 theorem horizon_totalCurvature (hM : 0 < M) (ha : 0 ≤ a) (h : a ≤ M) : totalCurvature (horE M a) (horG M a) = 4 * π := by
-  set R := RH.KerrComplexTime.rp M a with hR
-  have hr : 0 < R := rp_pos hM a
-  have e0 : R ^ 2 + a ^ 2 = 2 * M * R := RH.KerrComplexTime.rp_sq_add h ha
-  have hS : ∀ θ, 0 < R ^ 2 + a ^ 2 * cos θ ^ 2 := fun θ => by positivity
-  have eE : ∀ θ, horE M a θ = R ^ 2 + a ^ 2 * cos θ ^ 2 := horE_eq M a
-  have eG : ∀ θ, horG M a θ = (sin θ * (2 * M * R / √(R ^ 2 + a ^ 2 * cos θ ^ 2))) ^ 2 := horG_eq hM ha h
-  have sm : ContDiff ℝ 2 fun θ => √(R ^ 2 + a ^ 2 * cos θ ^ 2) :=
-    ContDiff.sqrt (contDiff_const.add (contDiff_const.mul (contDiff_cos.pow 2))) fun θ => (hS θ).ne'
-  have sq : ∀ θ, 0 < √(R ^ 2 + a ^ 2 * cos θ ^ 2) := fun θ => Real.sqrt_pos.2 (hS θ)
-  have prof : Profile (horE M a) (horG M a) (fun θ => sin θ * (2 * M * R / √(R ^ 2 + a ^ 2 * cos θ ^ 2)))
-      (fun θ => (√(R ^ 2 + a ^ 2 * cos θ ^ 2))⁻¹) univ :=
-    { isOpen := isOpen_univ
-      sub := subset_univ _
-      smoothF := (contDiff_sin.mul (contDiff_const.div sm fun θ => (sq θ).ne')).contDiffOn
-      smoothP := ((sm.of_le (by norm_num)).inv fun θ => (sq θ).ne').contDiffOn
-      posF := fun θ hθ => by have := sin_pos_of_mem_Ioo hθ; have := sq θ; positivity
-      posP := fun θ _ => inv_pos.2 (sq θ)
-      eqG := fun θ _ => eG θ
-      eqE := fun θ _ => by rw [eE, inv_pow, inv_inv, Real.sq_sqrt (hS θ).le] }
-  have sl : ∀ θ, sin θ = 0 → deriv (fun t => sin t * (2 * M * R / √(R ^ 2 + a ^ 2 * cos t ^ 2))) θ
-      * (√(R ^ 2 + a ^ 2 * cos θ ^ 2))⁻¹ = cos θ := fun θ hs => by
-    have hd : DifferentiableAt ℝ (fun t => 2 * M * R / √(R ^ 2 + a ^ 2 * cos t ^ 2)) θ :=
-      ((contDiff_const.div sm fun θ => (sq θ).ne').differentiable (by norm_num)) θ
-    have h1 : HasDerivAt (fun t => sin t * (2 * M * R / √(R ^ 2 + a ^ 2 * cos t ^ 2)))
-        (cos θ * (2 * M * R / √(R ^ 2 + a ^ 2 * cos θ ^ 2)) + sin θ * deriv (fun t => 2 * M * R / √(R ^ 2 + a ^ 2 * cos t ^ 2)) θ)
-        θ := (hasDerivAt_sin θ).mul hd.hasDerivAt
-    have hc : cos θ ^ 2 = 1 := by have := sin_sq_add_cos_sq θ; rw [hs] at this; linarith
-    have h2 : √(R ^ 2 + a ^ 2 * cos θ ^ 2) ^ 2 = 2 * M * R := by rw [Real.sq_sqrt (hS θ).le, hc, mul_one, e0]
-    have h3 := (sq θ).ne'
-    rw [h1.deriv, hs, zero_mul, add_zero, ← h2]
-    field_simp
-  rw [prof.totalCurvature_eq, sl 0 sin_zero, sl π sin_pi, cos_zero, cos_pi]
-  ring
+  rw [horE_eq, horG_eq hM ha h, oblate_totalCurvature (rp_pos hM a)]
 
 end RH.QueensKerr

@@ -1604,3 +1604,7 @@ Vendor.Whole.Dec23.QueensKerr.SurfaceCurvature	Vendor/Whole/Dec23/QueensKerr/Sur
 Vendor.Whole.Dec23.QueensKerr.ErgoMetric	Vendor/Whole/Dec23/QueensKerr/ErgoMetric.lean		.			
 Vendor.Whole.Dec23.QueensKerr.HorizonMetric	Vendor/Whole/Dec23/QueensKerr/HorizonMetric.lean		.			
 Vendor.Whole.Dec23.ErhFill.ErhFill	Vendor/Whole/Dec23/ErhFill/ErhFill.lean		.			
+Vendor.Whole.Dec23.QueensKerr.OblateSurface	Vendor/Whole/Dec23/QueensKerr/OblateSurface.lean		.			
+Vendor.Whole.Dec23.QueensKerr.StaticLimit	Vendor/Whole/Dec23/QueensKerr/StaticLimit.lean		.			
+Vendor.Whole.Dec23.QueensKerr.MyersPerry	Vendor/Whole/Dec23/QueensKerr/MyersPerry.lean		.			
+Vendor.Whole.Dec23.QueensKerr.MyersPerryErgo	Vendor/Whole/Dec23/QueensKerr/MyersPerryErgo.lean		.			

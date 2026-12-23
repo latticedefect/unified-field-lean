@@ -13,6 +13,7 @@ its Levi-Civita connection (`gaussK`), and the total curvature is its integral a
 * `gaussK_mul_area`: with `G = F²` and `E = P⁻²`, `K √(EG) = −(F′ P)′`, an exact derivative.
 * `totalCurvature_eq`: so if `F` and `P` extend smoothly past both poles, the total curvature is
   `2π (F′P(0) − F′P(π))`, and `intervalIntegrable_gaussK` says that the integral converges.
+* `Profile.tendsto_gaussK_cusp`: the curvature at a pole where the slope `F′P` vanishes.
 * `gaussK_sphere`: the round sphere of radius `R` has `K = 1/R²`.
 
 On the proof path: the tool by which `ErgoMetric.lean` takes the ergosurface's total curvature from the Kerr metric.
@@ -147,6 +148,39 @@ theorem tendsto_slope_zero (h : Profile E G F P U) :
     rw [h.eqG t ht, Real.sqrt_sq (h.posF t ht).le]
   have hp := h.posP θ hθ
   rw [e.deriv_eq, h.eqE θ hθ, Real.sqrt_inv, Real.sqrt_sq hp.le, div_inv_eq_mul]
+
+/-- **The curvature at a cusp**: if `P = E^(−1/2)` vanishes at the pole together with `F`, the curvature tends to `−P′(0)²`. -/
+theorem tendsto_gaussK_cusp (h : Profile E G F P U) (hF0 : F 0 = 0) (hP0 : P 0 = 0) (hF1 : deriv F 0 ≠ 0) :
+    Tendsto (gaussK E G) (𝓝[>] 0) (𝓝 (-(deriv P 0) ^ 2)) := by
+  have h0 : (0 : ℝ) ∈ U := h.sub ⟨le_rfl, pi_pos.le⟩
+  have hU := h.isOpen.mem_nhds h0
+  have dF := ((h.smoothF.differentiableOn (by norm_num)).differentiableAt hU).hasDerivAt
+  have dP := ((h.smoothP.differentiableOn (by norm_num)).differentiableAt hU).hasDerivAt
+  have dF' := (((h.smoothF.deriv_of_isOpen h.isOpen (m := 1) (by norm_num)).differentiableOn (by norm_num)).differentiableAt
+    hU).hasDerivAt
+  have c1 : Tendsto (deriv fun t => deriv F t * P t) (𝓝[>] 0) (𝓝 (deriv F 0 * deriv P 0)) := by
+    have e : deriv (fun t => deriv F t * P t) 0 = deriv F 0 * deriv P 0 := (dF'.mul dP).deriv.trans (by rw [hP0]; ring)
+    rw [← e]
+    exact ((h.smooth_slope.continuousOn_deriv_of_isOpen h.isOpen le_rfl).continuousAt hU).tendsto.mono_left nhdsWithin_le_nhds
+  have hle : 𝓝[>] (0 : ℝ) ≤ 𝓝[≠] 0 := nhdsWithin_mono 0 fun x hx => ne_of_gt hx
+  have c2 := ((dP.tendsto_slope.mono_left hle).div (dF.tendsto_slope.mono_left hle) hF1)
+  have c3 := (c1.mul c2).neg
+  have e2 : -(deriv F 0 * deriv P 0 * (deriv P 0 / deriv F 0)) = -(deriv P 0) ^ 2 := by field_simp
+  rw [e2] at c3
+  refine c3.congr' ?_
+  filter_upwards [Ioo_mem_nhdsGT pi_pos] with θ hθ
+  have hf := h.posF θ hθ
+  have hp := h.posP θ hθ
+  have hθ0 := hθ.1
+  have key := h.area_eq hθ
+  have hs : √(E θ * G θ) = F θ / P θ := by
+    rw [h.eqE θ hθ, h.eqG θ hθ, show (P θ ^ 2)⁻¹ * F θ ^ 2 = (F θ / P θ) ^ 2 by field_simp, Real.sqrt_sq (by positivity)]
+  rw [hs] at key
+  have hq : gaussK E G θ = -deriv (fun t => deriv F t * P t) θ * (P θ / F θ) := by
+    rw [← key]; field_simp
+  rw [hq]
+  simp only [Pi.div_apply, slope_def_field, hF0, hP0, sub_zero]
+  field_simp
 
 end Profile
 

@@ -7,15 +7,18 @@ of `HawkingRungs` and `LatticeStates` only the area lines.
 
 The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `D = q + 1` is the photon's hole.
 
-**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 62 theorems and 21 definitions, standard axioms: `Axioms.lean`,
+**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 119 theorems and 38 definitions, standard axioms: `Axioms.lean`,
 `axioms.out`). No route of its own.
 - `QueensKerr.lean` (Tom: "Move it in"): the matches below. The papers' formulas are entered as closed forms and checked against
   their metrics by `scratch/compare.py` and `scratch/prime_holes.py`.
 - `SurfaceCurvature.lean`, `ErgoMetric.lean` (Tom: "Prove it"): PNL (19) from the Kerr metric.
 - `HorizonMetric.lean` (Tom: "Derive it"): PNL (16) and the embedding bound from the Kerr metric.
 
-The metric is the four-dimensional one. `D` is the rung, which sets the mass `D/4` and spin `√(D − 1)/2` of a four-dimensional hole;
-it is not a spacetime dimension. No metric of a higher-dimensional hole is in the Lean.
+- `OblateSurface.lean`, `StaticLimit.lean`, `MyersPerry.lean`, `MyersPerryErgo.lean` (Tom: "Do the 8D cell"): the Myers–Perry metric,
+  equal spins in every even dimension, and the cell.
+
+In `ErgoMetric` and `HorizonMetric` the metric is the four-dimensional one, and `D` is the rung, which sets the mass `D/4` and spin
+`√(D − 1)/2` of a four-dimensional hole; it is not a spacetime dimension.
 
 ## The total curvature, proved
 
@@ -44,6 +47,33 @@ Whether a proof of (19) has been published since 2001 was not searched.
 - `rh_iff_horizon_curvature`: `rh_iff_corner` with its bound `D ≤ 4` read as the sign of that limit. It says nothing new about zeros.
 - `scratch/horizon_check.py` evaluates the definitions as written: `K` agrees to 14 digits, and the sign at the pole and the
   embedding condition both change at `D = 4`.
+
+## Every even dimension with equal spins, and the 8D cell
+
+`myersPerry n` is the metric in `2n + 2` dimensions (Myers, arXiv:1111.1903), any spins. For `k + 1` equal spins `a`, dimension
+`2k + 4`, hold a direction in the spin planes fixed and turn all phases together: a meridian and that phase sweep `mpSlice k`,
+whatever the direction (`myersPerry_slice`). `k = 0` is Kerr (`mpSlice_kerr`), `k = 2` the cell. `R` is the horizon's radius,
+`B = R² + a²`, and the extremal spin is `a² = (2k + 1)R²`.
+
+| | every even dimension | the 8D cell, `R = r₀`, `a = √5 r₀` |
+|---|---|---|
+| horizon, total curvature | `4π` (`mpHor_totalCurvature`) | `4π` |
+| horizon, curvature at the pole | `(R² − 3a²)/B²` (`tendsto_gaussK_mpHor`) | `−7/(18 r₀²)` (`cell_horizon`) |
+| horizon, embedding condition | exactly `3a² ≤ R²` (`mpHor_embeds_iff`) | fails |
+| ergosurface, total curvature | `4πκ/√(κ² + Ω²)` (`mpErgo_totalCurvature`) | `0` (`cell_ergo`) |
+| ergosurface, curvature at the pole, extremal spin | `−(2k + 1)²/((2k + 2)a²)` (`tendsto_gaussK_mpErgo_extremal`) | `−25/(6a²)` |
+
+- `κ = ((2k + 1)R² − a²)/(2RB)` and `Ω = a/B` are entered as closed forms; at `k = 0` they are Kerr's (`mpKappa_kerr`).
+- For `k = 2` the total is the thesis's `4πγ₈` (`QUEENS_KERR_CELL_DERIVATION_2026-09-12.md` §5), and its limit `−25/(6a²)` is proved.
+- The radius of the ergosurface has no closed form for `k ≥ 1`. It is the root of `statF r = a² sin²θ`, proved to exist, to be unique
+  outside the horizon and to extend smoothly past the poles (`StaticLimit.lean`). For the cell the equation is
+  `(r − r₀)² cellQuartic r₀ r = 5r₀²(r² + 5r₀²)² sin²θ` (`cell_ergosurface`).
+- These are two-dimensional surfaces inside the `(2k + 2)`-dimensional horizon and ergosurface. The curvature of the whole surfaces,
+  unequal spins and odd dimensions are open.
+- That `myersPerry` solves the vacuum equation is not proved in Lean. `scratch/mp8_vacuum.py`: its Ricci tensor is below `3·10⁻¹⁵` in
+  4 dimensions and in 8, with equal and with three different spins. `scratch/mp_check.py` evaluates the Lean definitions as written:
+  the integral agrees with `4πκ/√(κ² + Ω²)` to 9 digits in 4, 6, 8 and 10 dimensions, and the cell's equatorial radius is the
+  thesis's `2.21032007285 r₀`.
 
 ## Matches
 
@@ -76,5 +106,4 @@ the closed forms of `W₁`, `Q₁` and `Q₂`. Still open: those last three from
 ## In the Lean, not in the papers
 
 The two sheets and the exchange of the horizons, the temperatures, `S₊S₋ = (2πJ)²`, the over-extremal (matter) holes, and the
-8D cell. The polynomial `cellQuartic` of `RungHoles.mp8_extremal` is the one in the thesis's 8D ergosurface equation
-(`QUEENS_KERR_CELL_DERIVATION_2026-09-12.md` §5).
+holes above four dimensions.

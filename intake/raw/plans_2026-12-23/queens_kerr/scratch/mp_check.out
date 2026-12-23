@@ -1,0 +1,6 @@
+d = 4: integral 5.91358617   4 pi kappa/sqrt(kappa^2+Omega^2) = 5.91358617
+d = 6: integral 9.70803454   4 pi kappa/sqrt(kappa^2+Omega^2) = 9.70803454
+d = 8: integral 10.4196896   4 pi kappa/sqrt(kappa^2+Omega^2) = 10.4196896
+d = 10: integral 11.7469716   4 pi kappa/sqrt(kappa^2+Omega^2) = 11.7469716
+8D cell, curvature near the pole of the ergosurface: ['-0.738947', '-0.8273188', '-0.8327731']  limit -5/6 = -0.8333333
+8D cell, equatorial radius over r0: 2.21032007285  (thesis: 2.21032007285)
