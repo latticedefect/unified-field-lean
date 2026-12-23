@@ -1,9 +1,11 @@
 # one_box (2026-12-23): one finite box gives the uniform gap of the 4D Wilson lattice
 
-Tom, 2026-12-23: "can you please look at seths repo and the new stuff there", then "Write the join".
+Tom, 2026-12-23: "can you please look at seths repo and the new stuff there", then "Write the join"; for the flux split
+(below), "Start on SmallBox 2 β at weak coupling".
 
-The Lean is in the tree: `Vendor/Whole/Dec23/OneBox/`, namespace `RH.OneBox`, 72 theorems. `Axioms.lean` prints the axioms of
-each into `axioms.out`: all `[propext, Classical.choice, Quot.sound]`. Each module compiles in under 10 s.
+The Lean is in the tree: `Vendor/Whole/Dec23/OneBox/`, namespace `RH.OneBox`, 126 theorems (72 for the join, 54 for the flux
+split). `Axioms.lean` prints the axioms of each into `axioms.out`: all within `[propext, Classical.choice, Quot.sound]`. Each
+module compiles in under 20 s.
 
 ## The result
 
@@ -77,8 +79,55 @@ experiments, the 2D O(3) work, his modules 88–101).
 - **A negative**: his test on neighbouring time blocks fails on every fixed box once `β` is large (`fixed_obstruction`,
   `TWIST.md`), so for that test the size must grow with `β`.
 
+## The flux split: `SmallBox` is confinement and a gap on one box
+
+Tom, 2026-12-23: "Start on SmallBox 2 β at weak coupling". This splits the one input into two statements on the same box.
+
+`z ∈ SU(N)` central with `z² = 1` (for `SU(2)`, `z = −1`, `negOne`). On the slice `a × b × c`, `flip z` multiplies by `z` the
+links in the first direction that start on the plane `x₁ = 0`. It is a symmetry of the transfer kernel
+(`siteKernel_flip`, from `sAct_twist`, `tAct_twist`: the factors cancel in every plaquette). So `J f = f ∘ flip` commutes with
+the transfer operator, `J² = 1`, and the states of a slice split into the even ones (no electric flux through the plane) and
+the odd ones (odd flux). The partition function of the box splits the same way, `Z = noFluxZ + fluxZ` (`boxZ_eq_sec`), each a
+sum of powers of eigenvalues `≥ 0` (`spectral_sec`), and `0 ≤ fluxZ < noFluxZ` (`fluxZ_nonneg`, `fluxZ_lt`; the second from
+`tw_pos`: the trace of `T^n J`, the partition function with 't Hooft's twist on the seam, is positive).
+
+With `φ = fluxZ(L₀)/Z(L₀)` on the box `L₀ × (2L₀)³`, the weight of odd flux in the thermal state at temperature `1/L₀`, and
+`u₊ = 1 − noFluxZ(2L₀)/noFluxZ(L₀)²` the defect of the sector with no flux:
+
+    φ ≤ boxDefect N β L₀ ≤ u₊ + 2φ                         (fluxFrac_le_boxDefect, boxDefect_le; boxDefect_two for SU(2))
+
+- **Necessary** (`fluxFrac_lt_of_box`): a small box has `φ < 1/80`. The thermal state of the box must be confined: less than
+  `1/80` of its weight on odd electric flux through a plane of side `2L₀`.
+- **Sufficient** (`smallBox_of_sectors`): `φ < 1/320` and `u₊ < 1/160` give `SmallBox N β`, so `UniformGap N β`.
+
+The lower bound is the doubling of a positive operator on its two sectors, `Z(2n) = noFluxZ(2n) + fluxZ(2n) ≤ noFluxZ(n)² +
+fluxZ(n)² ≤ noFluxZ(n) Z(n)` (`double_le`), since `fluxZ ≤ noFluxZ`. The upper bound uses `noFluxZ(2n) ≤ Z(2n)`.
+
+| Module | Theorems | What |
+|---|---|---|
+| `Flux` | 25 | a positive symmetric kernel with a measure-preserving involution that is a symmetry of it: `J`, its two sectors, their traces, positivity, the two inequalities (no lattice) |
+| `BoxFlux` | 29 | the central twist of the links of a slice, a symmetry of the transfer kernel; the two sectors of a box; the bounds on the box defect; `−1 ∈ SU(2)` |
+
+**What it is the same as.** `ym_gap`'s `FluxCost.double_le_noFlux` (`Z(2N) ≤ Z₀(N) Z(N)`) and `FluxSplit.doublingDefect_split`,
+on OpenAI's lattice at its pin; this is the same idea on this tree's operator, in the form of the purity of the box. Nothing
+was copied. There, `vortexDeficit_le` is `Φ ≤ 2 D` for the cubic doubling defect; here it is `φ ≤ u` for the box of
+`SmallBox`, with no factor.
+
+**What it does not say.**
+- Neither half is bounded at weak coupling. `φ` is small exactly when the 't Hooft twist on the seam costs nothing
+  (`φ = (1 − Z_twisted/Z)/2`): confinement of the electric flux at temperature `1/L₀`. `u₊` is small when the states with no
+  flux have a gap. Both are open, and both are the physics of the problem.
+- One direction only. The flips in the other two directions commute with this one and with the transfer operator; with all
+  three the sectors are `(ℤ/2)³` and the lower bound improves to the sector with no flux in any direction. Not written.
+- Nothing about a fixed box at large `β`. With one plane twisted, a flat twisted configuration exists for `SU(2)` (by hand,
+  not in Lean: the holonomies of the twisted plane can anticommute), so the twisted partition function does not vanish as `β → ∞`; a lower
+  bound on `φ` there needs the weak-coupling analysis of the flat connections, which is not done.
+
 ## Attack points
 
-- `SmallBox 2 β` at large `β`, directly or through the half-period form above.
-- A larger range of small `β` than `1/245760`.
+- `SmallBox 2 β` at large `β`: through the split, `φ < 1/320` (electric flux confinement on the box) and `u₊ < 1/160`.
+- The bound on `φ` is a bound on the ratio of the twisted to the untwisted partition function of one box, a statement about
+  finitely many integrals at one `β`.
+- The three-direction split.
+- A larger range of small `β` than `1/245760` (another session's `uniformGap_small` has `β ≤ 1/160`).
 - The bridge from this lattice law to OpenAI's `YM.Wilson.law`.

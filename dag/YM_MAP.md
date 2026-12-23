@@ -280,6 +280,10 @@ Gross–Waldspurger test of the Brandt weights (`compute/receipts/2026-10-26_gro
 The operator is built in this tree (Tom, 2026-12-23: "Start the operator"), and `RatioBaseAt`'s counterpart there is
 `RH.TransferOperator.UniformGap N β`: one spectral ratio `e^{−δ}` for every side from some `L₀` on. It is proved for
 `0 ≤ β ≤ 1/160` (`RH.TransferOperator.uniformGap_small`, with the ratio `40(1 − e^{−4β})` at every side), and at any `β ≥ 0` it follows from `RH.OneBox.SmallBox N β`: one `L₀ ≥ 2` with
-`1 − Z(2L₀,2L₀,2L₀,2L₀)/Z(L₀,2L₀,2L₀,2L₀)² < 1/80` (`uniformGap_of_smallBox`).
-Left, in order: a larger range of small `β` (`ym_gap` has `β < 0.0556` on OpenAI's lattice); `SmallBox 2 β` at large `β`, the open input;
+`1 − Z(2L₀,2L₀,2L₀,2L₀)/Z(L₀,2L₀,2L₀,2L₀)² < 1/80` (`uniformGap_of_smallBox`). That box defect lies between `φ` and
+`u₊ + 2φ` (`RH.OneBox.fluxFrac_le_boxDefect`, `boxDefect_le`): `φ` the weight of odd electric flux through a plane in the
+thermal state of the box at temperature `1/L₀`, `u₊` the defect of the sector with no flux. So `SmallBox` asks electric
+flux confinement on one box (`φ < 1/80` is necessary) and, with it, a gap of the flux-free states (`φ < 1/320`, `u₊ < 1/160`
+suffice, `smallBox_of_sectors`).
+Left, in order: a larger range of small `β` (`ym_gap` has `β < 0.0556` on OpenAI's lattice); `SmallBox 2 β` at large `β`, the open input, now its two halves;
 the bridge from this lattice law to OpenAI's, without which a result here does not reach their theorem.

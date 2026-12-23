@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec23.OneBox.OneBox
+import Vendor.Whole.Dec23.OneBox.BoxFlux
 
 -- Doubling
 #print axioms RH.OneBox.finset_sq_le
@@ -76,3 +77,59 @@ import Vendor.Whole.Dec23.OneBox.OneBox
 #print axioms RH.OneBox.siteZ_bounds
 #print axioms RH.OneBox.smallBox_strong
 #print axioms RH.OneBox.uniformGap_strong
+-- Flux
+#print axioms RH.OneBox.Spectral.nonneg
+#print axioms RH.OneBox.cint
+#print axioms RH.OneBox.trZ_eq_cyclic
+#print axioms RH.OneBox.Twist.integral_comp
+#print axioms RH.OneBox.Twist.iter_κ
+#print axioms RH.OneBox.Twist.ker_apply
+#print axioms RH.OneBox.Twist.ker_symm
+#print axioms RH.OneBox.Twist.continuous_iter_snd
+#print axioms RH.OneBox.Twist.iter_ker
+#print axioms RH.OneBox.Twist.sec_eq
+#print axioms RH.OneBox.Twist.J_ae
+#print axioms RH.OneBox.Twist.comp_ae
+#print axioms RH.OneBox.Twist.integrable_mul
+#print axioms RH.OneBox.Twist.integral_twist
+#print axioms RH.OneBox.Twist.kerOp_ker
+#print axioms RH.OneBox.Twist.J_kerOp
+#print axioms RH.OneBox.Twist.J_J
+#print axioms RH.OneBox.Twist.inner_J
+#print axioms RH.OneBox.Twist.kerOp_ker_nonneg
+#print axioms RH.OneBox.Twist.spectral_sec
+#print axioms RH.OneBox.Twist.tw_pos
+#print axioms RH.OneBox.Twist.trZ_eq_sec
+#print axioms RH.OneBox.Twist.tw_eq_sec
+#print axioms RH.OneBox.Twist.double_le
+#print axioms RH.OneBox.Twist.sec_double_le
+-- BoxFlux
+#print axioms RH.OneBox.central_plaq
+#print axioms RH.OneBox.sPlaq_twist
+#print axioms RH.OneBox.tPlaq_twist
+#print axioms RH.OneBox.sAct_twist
+#print axioms RH.OneBox.tAct_twist
+#print axioms RH.OneBox.siteKernel_twist
+#print axioms RH.OneBox.twistLinks_twistLinks
+#print axioms RH.OneBox.continuous_twistLinks
+#print axioms RH.OneBox.measurePreserving_twistLinks
+#print axioms RH.OneBox.stepKernel_pos
+#print axioms RH.OneBox.siteKernel_pos
+#print axioms RH.OneBox.sliceSh_fst
+#print axioms RH.OneBox.centreTwist_flip
+#print axioms RH.OneBox.boxZ_eq_trZ
+#print axioms RH.OneBox.boxZ_eq_sec
+#print axioms RH.OneBox.fluxZ_nonneg
+#print axioms RH.OneBox.fluxZ_lt
+#print axioms RH.OneBox.boxZ_double_le
+#print axioms RH.OneBox.noFluxZ_le
+#print axioms RH.OneBox.spectral_noFlux
+#print axioms RH.OneBox.fluxFrac_nonneg
+#print axioms RH.OneBox.fluxFrac_lt_half
+#print axioms RH.OneBox.fluxFrac_le_boxDefect
+#print axioms RH.OneBox.boxDefect_le
+#print axioms RH.OneBox.fluxFrac_lt_of_box
+#print axioms RH.OneBox.smallBox_of_sectors
+#print axioms RH.OneBox.negOne_central
+#print axioms RH.OneBox.negOne_sq
+#print axioms RH.OneBox.boxDefect_two
