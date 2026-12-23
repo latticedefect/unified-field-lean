@@ -307,6 +307,7 @@ AREA_OF_PREFIX = {
     'RH.OneBox': 4,
     'RH.RotorLeeYang': 2,
     'RH.KroneckerFill': 5,
+    'RH.QueensKerr': 4,
     'RH.MigdalJoin': 4, 'YMCentre': 4, 'YMIRBasin': 4, 'StatementsV3': 4,
     'RH.HeckeTau': 5,
     'RH.ZetaLadder': 5,
