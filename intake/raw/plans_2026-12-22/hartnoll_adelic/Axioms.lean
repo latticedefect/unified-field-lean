@@ -31,6 +31,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveLOne
 import Vendor.Whole.Dec22.HartnollAdelic.ThermoHalf
 import Vendor.Whole.Dec22.HartnollAdelic.WaveNoTwist
 import Vendor.Whole.Dec22.HartnollAdelic.WaveCount
+import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -410,3 +411,47 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveCount
 #print axioms RH.BilliardBound.hecke_eigen_of_eigenvalue
 #print axioms RH.BilliardBound.heckeWave_of_eigenvalue
 #print axioms RH.BilliardBound.exists_heckeWave_seq
+#print axioms RH.BilliardBound.lintegral_Ioc_rpow_mul_sq
+#print axioms RH.BilliardBound.HeckeWave.lintegral_pole_le
+#print axioms RH.BilliardBound.besselSq_lower
+#print axioms RH.BilliardBound.HeckeWave.rankin_pole_bound
+#print axioms RH.BilliardBound.indicator_Ioi_comp_add
+#print axioms RH.BilliardBound.integrableOn_Ioi_comp_add
+#print axioms RH.BilliardBound.integral_Ioi_comp_add
+#print axioms RH.BilliardBound.tsum_shift_half
+#print axioms RH.BilliardBound.tsum_int_shift_bounds
+#print axioms RH.BilliardBound.continuous_rpow_neg_sq_add_one
+#print axioms RH.BilliardBound.rpow_neg_sq_add_one_le
+#print axioms RH.BilliardBound.integrable_rpow_neg_sq_add_one
+#print axioms RH.BilliardBound.halfJ_one
+#print axioms RH.BilliardBound.halfJ_nonneg
+#print axioms RH.BilliardBound.halfJ_le
+#print axioms RH.BilliardBound.tendsto_halfJ
+#print axioms RH.BilliardBound.rowF_comp_mul
+#print axioms RH.BilliardBound.integrableOn_rowF
+#print axioms RH.BilliardBound.integral_rowF
+#print axioms RH.BilliardBound.row_bounds
+#print axioms RH.BilliardBound.hasSum_succ_rpow
+#print axioms RH.BilliardBound.one_le_zetaR
+#print axioms RH.BilliardBound.zetaR_le
+#print axioms RH.BilliardBound.hasSum_int_natAbs
+#print axioms RH.BilliardBound.hasSum_row_zero
+#print axioms RH.BilliardBound.normSq_lattice
+#print axioms RH.BilliardBound.div_rpow_eq
+#print axioms RH.BilliardBound.epsteinR_bounds
+#print axioms RH.BilliardBound.tendsto_zetaR_two_mul
+#print axioms RH.BilliardBound.tendsto_sub_mul_zetaR
+#print axioms RH.BilliardBound.rpow_le_rpow_add_rpow
+#print axioms RH.BilliardBound.zetaR_sub_mul_le
+#print axioms RH.BilliardBound.epsteinR_sandwich
+#print axioms RH.BilliardBound.tendsto_epsteinR
+#print axioms RH.BilliardBound.epsteinR_pole_le
+#print axioms RH.BilliardBound.eisW_eq_epsteinR
+#print axioms RH.BilliardBound.eisW_residue
+#print axioms RH.BilliardBound.eisW_pole_le
+#print axioms RH.BilliardBound.tile_im_gt
+#print axioms RH.BilliardBound.ofReal_im_sq_le_eisW
+#print axioms RH.BilliardBound.measurable_eisW
+#print axioms RH.BilliardBound.tendsto_besselSq
+#print axioms RH.BilliardBound.HeckeWave.rankin_pole
+#print axioms RH.BilliardBound.HeckeWave.no_twisted_eisenstein

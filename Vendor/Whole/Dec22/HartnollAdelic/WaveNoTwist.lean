@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec22.HartnollAdelic.WaveSymSq
+import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
 import Mathlib.NumberTheory.LSeries.Nonvanishing
 
 /-!
@@ -13,8 +14,12 @@ For `b : ℕ → ℂ` with Hecke's recursion and `∑ |b(n)|² n^{−σ}` conver
 * `HeckeRec.twist_double_pole`: then `(σ − 1)² ∑ |b(n)|² n^{−σ}` stays above a positive constant as `σ → 1⁺`: the pole of
   `L(1_N, ·)` at `1` is doubled, and `L(χ², 1 − 2it) L(χ⁻², 1 + 2it) ≠ 0` (Mathlib's non-vanishing on `Re s = 1`).
 
-On the proof path: these are the Hecke eigenvalues of the Eisenstein series `E_{χ, χ⁻¹}(z, ½ + it)` of level `N`; an odd
-Hecke wave's Rankin–Selberg series has at most a simple pole at `σ = 1`, so its coefficients are none of them.
+For every odd Hecke wave (`HeckeWave.no_twisted_eisenstein`): its Rankin–Selberg series has at most a simple pole at
+`σ = 1` (`HeckeWave.rankin_pole_bound`), so for no Dirichlet character `χ` mod `N` and real `t` is
+`λ_p/√p = χ(p)p^{it} + χ⁻¹(p)p^{−it}` at every `p ∤ N`.
+
+On the proof path: these are the Hecke eigenvalues of the Eisenstein series `E_{χ, χ⁻¹}(z, ½ + it)` of level `N`, the
+GL₁ data of ℚ. Hartnoll–Yang's eq. 117 asks for such a glue of the wave's local characters; none exists, of any level.
 -/
 
 set_option autoImplicit false
@@ -332,5 +337,37 @@ theorem twist_double_pole (hb0 : b 0 = 0) {N : ℕ} [NeZero N] (χ : DirichletCh
         mul_le_mul_of_nonneg_left hdom (by positivity)
 
 end HeckeRec
+
+/-- **No Eisenstein series of any level and character carries an odd Hecke wave's eigenvalues**: for no Dirichlet
+character `χ` mod `N` and real `t` is `λ_p/√p = χ(p)p^{it} + χ⁻¹(p)p^{−it}` at every `p ∤ N`. The wave's Rankin–Selberg
+series has at most a simple pole at `σ = 1` (`HeckeWave.rankin_pole_bound`); such coefficients would give it a double one
+(`HeckeRec.twist_double_pole`). -/
+theorem HeckeWave.no_twisted_eisenstein {ψ : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (h : HeckeWave ψ s lam)
+    {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) (t : ℝ) :
+    ¬ ∀ p : ℕ, p.Prime → p.Coprime N →
+      lam p / (√(p : ℝ) : ℂ) = χ p * (p : ℂ) ^ ((t : ℂ) * I) + χ⁻¹ p * (p : ℂ) ^ (-((t : ℂ) * I)) := by
+  intro htw
+  obtain ⟨C₁, b, -, hHR, hb0, -, hbp, hsum, M, hM⟩ := h.rankin_pole_bound
+  have htw' : ∀ p : ℕ, p.Prime → p.Coprime N →
+      b p = χ p * (p : ℂ) ^ ((t : ℂ) * I) + χ⁻¹ p * (p : ℂ) ^ (-((t : ℂ) * I)) :=
+    fun p hp hc => (hbp p hp).trans (htw p hp hc)
+  obtain ⟨c, hc, hev⟩ := hHR.twist_double_pole hb0 χ t htw' hsum
+  set M' := max M 0 with hM'
+  have h1 : Tendsto (fun σ : ℝ => (σ - 1) * M') (𝓝[>] (1 : ℝ)) (𝓝 0) := by
+    have : Tendsto (fun σ : ℝ => (σ - 1) * M') (𝓝 (1 : ℝ)) (𝓝 ((1 - 1) * M')) :=
+      ((continuous_id.sub continuous_const).mul continuous_const).tendsto 1
+    simpa using this.mono_left nhdsWithin_le_nhds
+  have hsmall : ∀ᶠ σ : ℝ in 𝓝[>] (1 : ℝ), σ < 2 ∧ (σ - 1) * M' < c := by
+    filter_upwards [Ioo_mem_nhdsGT (by norm_num : (1 : ℝ) < 2), h1.eventually (gt_mem_nhds hc)] with σ hσ h2
+    exact ⟨hσ.2, h2⟩
+  obtain ⟨σ, hcσ, ⟨h2, hlt⟩, h1σ⟩ := (hev.and (hsmall.and self_mem_nhdsWithin)).exists
+  have h1σ' : (1 : ℝ) < σ := h1σ
+  have hS := hM σ ⟨h1σ', h2.le⟩
+  have hpos : (0 : ℝ) ≤ σ - 1 := by linarith
+  have key := mul_le_mul_of_nonneg_left (hS.trans (le_max_left M 0)) hpos
+  have e : (σ - 1) ^ 2 * ∑' n : ℕ, ‖b n‖ ^ 2 * (n : ℝ) ^ (-σ) =
+      (σ - 1) * ((σ - 1) * ∑' n : ℕ, ‖b n‖ ^ 2 * (n : ℝ) ^ (-σ)) := by ring
+  rw [e] at hcσ
+  linarith
 
 end RH.BilliardBound

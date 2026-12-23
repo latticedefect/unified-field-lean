@@ -341,8 +341,19 @@ Eisenstein coefficients of any level and character have a double pole (Tom: "we 
 (`sq_coprime_eq_L`, Mathlib's Dirichlet Euler products), so `(σ − 1)² ∑ |b(n)|² n^{−σ}` stays above a positive constant
 as `σ → 1⁺` (`twist_double_pole`: the residue of `L(1_N, ·)` at `1`, `LFunctionTrivChar_residue_one`, and Mathlib's
 `L(χ, 1 + iτ) ≠ 0`; when `χ² = 1` and `t = 0` the pole is higher still). These are the Hecke eigenvalues of the Eisenstein
-series `E_{χ, χ⁻¹}(z, ½ + it)` of level `N`. Left for the wave: its own pole at `σ = 1` is at most simple (`RankinPole.lean`,
-being built), which with `twist_double_pole` excludes all of them.
+series `E_{χ, χ⁻¹}(z, ½ + it)` of level `N`.
+
+The pole at `σ = 1`, and eq. 117 for every level and character (Tom: "we need to close and prove the math"):
+`RankinPole.lean`, `RH.BilliardBound`, 43 theorems, written by an Opus agent and checked here, and one more in
+`WaveNoTwist.lean`, standard axioms. Unfolding (`shimura_unfold`), the part `y ≤ 1` gives `B²/(σ − 1)` and the cusp decay
+bounds the rest, with `besselSq` bounded below uniformly on `[1, 2]` (`besselSq_lower`), so
+`(σ − 1) ∑ |b(n)|² n^{−σ} ≤ M` on `(1, 2]` (`HeckeWave.rankin_pole_bound`). Each row of the lattice sum lies within
+`2A^{−2σ}` of `2A^{1−2σ}∫₀^∞ (u² + 1)^{−σ} du` (`row_bounds`, Mathlib's `AntitoneOn.tsum_le_integral`), `J(1) = π/2`, so
+`(σ − 1) E(z, σ) → 3/π` at generic `z` (`eisW_residue`, through `eisensteinStar_eq_zeta_mul_vendored`); dominated by
+`117 E(z, 2)` on the tile, this gives `(σ − 1) ∑ |b(n)|² n^{−σ} → 6‖ψ‖²_tile/(besselSq (s − ½) 1 · |C₁|²) > 0`
+(`HeckeWave.rankin_pole`, `tendsto_besselSq`): an exactly simple pole. With `twist_double_pole`: for no Dirichlet
+character `χ` mod `N` and real `t` is `λ_p/√p = χ(p)p^{it} + χ⁻¹(p)p^{−it}` at every `p ∤ N`
+(`HeckeWave.no_twisted_eisenstein`), Hartnoll–Yang's eq. 117 at every level.
 
 Infinitely many waves (Tom: "we need to close and prove the math"): `WaveCount.lean`, `RH.BilliardBound`, 19 theorems,
 standard axioms, written by an Opus agent and checked here. The kernels `h_k(w) = hb(uu(¼ + t_k + 2i, w))`,

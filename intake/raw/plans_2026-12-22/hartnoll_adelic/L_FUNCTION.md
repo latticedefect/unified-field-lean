@@ -51,8 +51,10 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 | | `Λ(1) = 0` | [`HeckeWave.lambda_one`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveLambda.lean#L293) |
 | eq. 117 | for no real `t` is `λ_p/√p = 2cos(t log p)` at every prime | [`HeckeWave.no_eisenstein`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean#L90) |
 | | no `σ` and angles `θ_p` with `λ_p/√p = 2cos θ_p` and `p^{σ+iε}p^{−σ}e^{iθ_p} = 1` at every prime, `ε = Im s` | [`HeckeWave.no_global_character`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean#L251), with [`RH.Glue.gl1_glue`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec18/TurokCmHartnollMp/Glue.lean#L59) |
+| | for no Dirichlet character `χ` mod `N` and real `t` is `λ_p/√p = χ(p)p^{it} + χ⁻¹(p)p^{−it}` at every `p ∤ N`: no Eisenstein series of any level and character | `HeckeWave.no_twisted_eisenstein` (`WaveNoTwist.lean`), with `HeckeRec.twist_double_pole` |
 | Rankin–Selberg | `2∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} besselSq (s − ½) σ ∑_n |C_n|² |n|^{−σ}` for `σ > 0`, in `[0, ∞]` | [`HeckeWave.rankin_selberg`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/ShimuraMellin.lean#L510) |
 | | finite for `σ > 1`, and `∑_{n ≤ N} |C_n|² ≤ A N^σ` (Ramanujan on average) | [`HeckeWave.rankin_average`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/RankinAverage.lean#L237) |
+| | `(σ − 1) ∑ |b(n)|² n^{−σ} → 6‖ψ‖²_tile/(besselSq · |C₁|²) > 0`: a simple pole at `σ = 1`, residue from `(σ − 1)E(z, σ) → 3/π` | `HeckeWave.rankin_pole`, `eisW_residue` (`RankinPole.lean`) |
 | | `C_n = C₁ b(n)`; the integral is `(2π)^{−σ} besselSq · 2|C₁|² ∑_{n≥1} |b(n)|² n^{−σ}` | [`HeckeWave.symSq_bridge`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/SymSqJoin.lean#L55) |
 | | `∑_e b(p^e)² X^e = (1 + X)/((1 − X)(1 − (b(p)² − 2)X + X²))`; `∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)` on `Re w > 1` when `∑ |b(n)|² n^{−Re w}` converges | [`sq_local_hasSum_of_summable`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveSymSq.lean#L56), [`sq_eq_zeta_of_summable`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveSymSq.lean#L196), [`symSqL`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveSymSq.lean#L36) |
 | | `∑ |b(n)|² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)` for `Re w > 1`, and `2∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} besselSq · 2|C₁|² ζ(σ) L(Sym², σ)/ζ(2σ)` for `σ > 1` | [`HeckeWave.rankin_symSq`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveSymSqJoin.lean#L31) |
@@ -79,8 +81,10 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 - **The `L`-series left of `Re w = 1`.** `L` is reached there only through `Λ`. On `Re w > 1` it converges absolutely and is
   its Euler product (`HeckeWave.euler_one`, `WaveLOne.lean`: `∑ |b(n)| n^{−σ} ≤ ½ ∑ (|b(n)|² + 1) n^{−σ}` with Ramanujan on
   average), and `Λ = Γ·L` holds on `Re w > 3/2`.
-- **The continuation of `E(z, s)`**, and with it `L(Sym², σ)` beyond `σ > 1`. The record has the constant term of the Eisenstein
-  series (`RH.Paths.Scattering`) but not its Fourier expansion.
+- **The continuation of `E(z, s)`** past its pole, and with it `L(Sym², σ)` beyond `σ > 1`. Proved: the residue,
+  `(σ − 1) E(z, σ) → 3/π` (`eisW_residue`, `RankinPole.lean`), so the Rankin–Selberg series has an exactly simple pole at
+  `σ = 1` with residue `6‖ψ‖²_tile/(besselSq (s − ½) 1 · |C₁|²) > 0` (`HeckeWave.rankin_pole`). The Fourier expansion of
+  `E(z, s)` is not in the record.
 - **The zeros of `Λ`** in the strip `0 < Re w < 2`. Only `Λ(1) = 0` is proved.
 - **Weyl's law.** Infinitely many waves are proved, pairwise orthogonal on the tile (`exists_heckeWave_seq`, `WaveCount.lean`);
   their count below a given eigenvalue, and completeness on `L²` of the table, are not.
