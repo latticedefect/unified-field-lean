@@ -98,8 +98,19 @@ Steps 1 and 2 were built after that (Tom: "Do steps 1 and 2"): `ShimuraMellin.le
   (`wave_rankin_selberg`): `2 ∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} (∫₀^∞ t^{σ−1}|K_{s−½}|² dt) ∑_n |C_n|² |n|^{−σ}` for `σ > 0`,
   in `ℝ≥0∞`, and with `E = eisensteinE` for `σ > 1`.
 
-Left: the Euler product of `∑ |C_n|² n^{−σ}` as `ζ L(Sym²)/ζ(2s)` (`HeckeRec.mul`), and the continuation of `E(z, s)`, which the
-record does not have.
+Ramanujan on average was built after that (Tom: "yeah man we might have this"): `RankinAverage.lean`, `RH.BilliardBound`,
+9 theorems, 21 s at about 7 GB, standard axioms. For every odd Hecke wave:
+- the coefficients decay at the cusp, `|a_n(y)| ≤ K |n|³ e^{−π|n|} √y e^{−πy}` for `y ≥ 1` (`HeckeWave.coeff_decay`, from
+  `‖b(n)‖ ≤ n³` of `HeckeWave.euler` and `norm_prof_le`), so `|ψ(x + iy)| ≤ D √y e^{−πy}` (`HeckeWave.cusp_decay`, the Fourier
+  series `wave_hasSum`), and `ψ` is bounded on `ℍ` (`HeckeWave.bounded`: the standard fundamental domain
+  `ModularGroup.exists_smul_mem_fd`, compact below `y = 1`);
+- Parseval on a line, `∑_n |a_n(y)|² ≤ sup |ψ|²` (`sum_fc_sq_le`), so the unfolded integral `∫_0^∞ y^{σ−2} ∑_n |a_n(y)|² dy` is
+  finite for `σ > 1`: `y^{σ−2}` is integrable at `0` and the cusp decays (`HeckeWave.lintegral_lt_top`);
+- with `rankin_selberg_of_coeff` and `besselSq_pos`, `∑_n |C_n|² |n|^{−σ}` converges for every `σ > 1` and
+  `∑_{1 ≤ n ≤ N} |C_n|² ≤ A N^σ` (`HeckeWave.rankin_average`, `wave_rankin_average`). The pointwise `‖b(n)‖ ≤ n³` gives `σ > 7`.
+
+Left: the Euler product `ζ(w) L(Sym², w)/ζ(2w)` of the series is the other session's `HeckeWave.symSq` for `Re w > 7`; joined
+with this, `L(Sym², w)` on `σ > 1`; and the continuation of `E(z, s)`, which the record does not have.
 
 The Whittaker expansion of the wave was started after that (Tom: "Start Whittaker"): `Whittaker.lean`,
 `RH.BilliardBound`, 21 theorems, 5 s; the folder's 201 theorems standard axioms or fewer. On every horizontal line the wave
