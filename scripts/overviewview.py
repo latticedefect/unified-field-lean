@@ -70,6 +70,9 @@ LINKS = [
      ['RH.WallLattice.fluxes_in_E8', 'RH.LisiTriality.e8_defect_eq_tau_all']),
     ('cosmos', 'table', 'Hecke wave', 'On Hartnoll–Yang\'s table a wave exists that is a Hecke eigenfunction at every prime, on Re s = ½; de Sitter is the critical line.',
      ['RH.BilliardBound.exists_hecke_wave', 'RH.HartnollTurokVacuum.vacuum_selberg', 'RH.QuaternionRung.hurwitz_hecke']),
+    ('cosmos', 'zeta', 'wave → L(Sym²)', 'Every odd Hecke wave on the table has Fourier coefficients C₁ b(n) with Hecke\'s recursion and an entire completed L-function with a functional equation, which is never ζ(s − it) ζ(s + it); its Rankin–Selberg integral against E(z, σ) is ζ(σ) L(Sym², σ)/ζ(2σ) on σ > 1, so b(n) is Ramanujan on average.',
+     ['RH.BilliardBound.HeckeWave.coeff_numbers', 'RH.BilliardBound.HeckeWave.fe', 'RH.BilliardBound.HeckeWave.no_global_character',
+      'RH.BilliardBound.HeckeWave.rankin_symSq', 'RH.BilliardBound.HeckeWave.rankin_average']),
     ('placed', 'table', 'hole = point of the table', 'A hole glued with rotation is a torus whose shape is a point of the table; distance between holes is hyperbolic.',
      ['RH.HoleRotation.shape_turn', 'RH.HoleRotation.cosh_dist_holes']),
     ('zeta', 'table', 'Re s = ½', 'An eigenvalue above ¼ on the table is exactly Re s = ½.',
@@ -82,7 +85,7 @@ LINKS = [
      ['RH.HeckeLeeYang.leeYang_circle']),
 ]
 
-LABEL_T = {('codes', 'quad'): 0.2}   # where along a link its label sits, when the middle is taken
+LABEL_T = {('codes', 'quad'): 0.2, ('cosmos', 'zeta'): 0.3}   # where along a link its label sits, when the middle is taken
 
 HUBS = {'quad': ('The Hecke quadratic', 'X² − λX + q'), 'rapidity': ('The rapidity', 'η = ½ log q'), 'table': ('The table', 'PGL₂(ℤ)\\ℍ')}
 POS = {'zeta': (500, 62), 'quad': (500, 300), 'rapidity': (335, 445), 'table': (665, 445),
