@@ -44,6 +44,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.TouchStrip
 import Vendor.Whole.Dec22.HartnollAdelic.CycleDilation
 import Vendor.Whole.Dec22.HartnollAdelic.EpochErgo
 import Vendor.Whole.Dec22.HartnollAdelic.LevyDilation
+import Vendor.Whole.Dec22.HartnollAdelic.HYLevel
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -674,3 +675,14 @@ import Vendor.Whole.Dec22.HartnollAdelic.LevyDilation
 #print axioms RH.BilliardBound.integral_log_div_one_add
 #print axioms RH.BilliardBound.levy_mean
 #print axioms RH.BilliardBound.levy_mean_zeta
+#print axioms RH.BilliardBound.hyFactor_photon
+#print axioms RH.BilliardBound.hy_den_sub
+#print axioms RH.BilliardBound.hy_den_gap
+#print axioms RH.BilliardBound.hy_cusp_lt_photon
+#print axioms RH.BilliardBound.hyL_photon
+#print axioms RH.BilliardBound.hyL_photon_pos
+#print axioms RH.BilliardBound.hyL_lt_photon
+#print axioms RH.BilliardBound.free_energy_limit
+#print axioms RH.BilliardBound.photon_ratio_limit
+#print axioms RH.BilliardBound.hy_level_photon
+#print axioms RH.BilliardBound.hy_level_pages

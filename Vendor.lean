@@ -3677,6 +3677,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke
 import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.EpochErgo
 import Vendor.Whole.Dec22.HartnollAdelic.GaussMeasure
+import Vendor.Whole.Dec22.HartnollAdelic.HYLevel
 import Vendor.Whole.Dec22.HartnollAdelic.HalfColdRung
 import Vendor.Whole.Dec22.HartnollAdelic.HeckeCoeff
 import Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet
