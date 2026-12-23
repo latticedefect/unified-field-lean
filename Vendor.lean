@@ -3693,6 +3693,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.ScatteringJoin
 import Vendor.Whole.Dec22.HartnollAdelic.SchwarzschildSupersingular
 import Vendor.Whole.Dec22.HartnollAdelic.ShimuraIntegral
 import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
+import Vendor.Whole.Dec22.HartnollAdelic.ShtukaOneClass
 import Vendor.Whole.Dec22.HartnollAdelic.Slices
 import Vendor.Whole.Dec22.HartnollAdelic.SymPowerDoor
 import Vendor.Whole.Dec22.HartnollAdelic.SymSqCompleted

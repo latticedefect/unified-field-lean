@@ -60,6 +60,12 @@ hartnolds work".
     gives the curve's order-6 symmetry and does not exist in `𝔽_ℓ` there; `a_ℓ = 0` and the ergosurface at `2M`. Joins
     `RH.FluxQuaternion.flux_corner` to `RH.FreyStitch` and `RH.ErgoTemp`; no route. The four other CM epochs need Deuring
     (quick test `scratch/cm_epochs_inert.out`).
+  - Tier 2 item 8 in Lean (Tom: "start the Gaussian and Hurwitz one-class data"): `ShtukaOneClass.lean`, 33 theorems,
+    standard axioms. Ideals: `ℤ[i]` and the Hurwitz order are (left) principal, by Mathlib's Euclidean `ℤ[i]` and
+    `RH.DLadder.Four.exists_divide`. Lattices: every unimodular positive binary form is `x² + y²` (Gauss's reduction), and
+    every Kneser neighbour of `D₄ = (1 + i)·Hurwitz` is an isometric image of `D₄`, a sandwich `E 𝒪 F / p` with
+    `v = E H F` from `RH.DLadder.Four.cover`. Joins both to `gaussShtuka` and `d4Shtuka` (their `L'` is in the class of
+    `L`); no route. The genus of `D₄` in rank 4 (every even lattice of determinant 4) is not built.
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 

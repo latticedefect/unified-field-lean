@@ -56,6 +56,8 @@ Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work 
 8. **The one-class data in `RH.GaussianShtuka` and `RH.HurwitzShtuka`.** Check whether `GaussianInt` (Euclidean in Mathlib) and
    `RH.DLadder.Four.exists_divide`/`bezout` discharge it, and wire them if they do. One ideal class and one lattice class are
    different statements; that difference is the check.
+   Built 2026-12-23: `ShtukaOneClass.lean`. Both discharge it: ideals principal on both sides, and the lattice side by
+   Gauss's reduction (all of the genus of `ℤ²`) and by `cover` (every Kneser neighbour of `D₄`); the genus of `D₄` is not built.
 
 ## Tier 3: large known mathematics, where the routes stop
 

@@ -46,6 +46,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.EpochErgo
 import Vendor.Whole.Dec22.HartnollAdelic.LevyDilation
 import Vendor.Whole.Dec22.HartnollAdelic.HYLevel
 import Vendor.Whole.Dec22.HartnollAdelic.FluxCornerSupersingular
+import Vendor.Whole.Dec22.HartnollAdelic.ShtukaOneClass
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -703,3 +704,36 @@ import Vendor.Whole.Dec22.HartnollAdelic.FluxCornerSupersingular
 #print axioms RH.BilliardBound.flux_noTorsion
 #print axioms RH.BilliardBound.flux_trace_eq_zero
 #print axioms RH.BilliardBound.flux_ergo_equator
+#print axioms RH.BilliardBound.gaussInt_principal
+#print axioms RH.BilliardBound.gaussInt_ideal_isometric
+#print axioms RH.BilliardBound.gauss_reduction_aux
+#print axioms RH.BilliardBound.gauss_reduction
+#print axioms RH.BilliardBound.redForms_neg4_one_class
+#print axioms RH.BilliardBound.gaussShtuka_one_class
+#print axioms RH.BilliardBound.hurwitz_left_principal
+#print axioms RH.BilliardBound.hurwitz_isPrincipalIdealRing
+#print axioms RH.BilliardBound.star_mem_Hur
+#print axioms RH.BilliardBound.hurTr_apply
+#print axioms RH.BilliardBound.hurTr_eq_re
+#print axioms RH.BilliardBound.hurTr_symm
+#print axioms RH.BilliardBound.hurTr_self
+#print axioms RH.BilliardBound.hurTr_polar
+#print axioms RH.BilliardBound.re_mul_comm'
+#print axioms RH.BilliardBound.sandwich_identity
+#print axioms RH.BilliardBound.hurSandwich_apply
+#print axioms RH.BilliardBound.mul_coe_mul
+#print axioms RH.BilliardBound.hurSandwich_normSq
+#print axioms RH.BilliardBound.hurTr_sandwich
+#print axioms RH.BilliardBound.hurSandwich_cancel
+#print axioms RH.BilliardBound.hurSandwich_cancel'
+#print axioms RH.BilliardBound.kneser_factor
+#print axioms RH.BilliardBound.hurwitz_kneser_one_class
+#print axioms RH.BilliardBound.d4Coord_apply
+#print axioms RH.BilliardBound.d4Coord_isometry
+#print axioms RH.BilliardBound.d4_eq_map
+#print axioms RH.BilliardBound.mem_d4_of_hur
+#print axioms RH.BilliardBound.hur_of_mem_d4
+#print axioms RH.BilliardBound.kneserL'_map
+#print axioms RH.BilliardBound.d4_kneser_one_class
+#print axioms RH.BilliardBound.d4Shtuka_one_class
+#print axioms RH.BilliardBound.one_class
