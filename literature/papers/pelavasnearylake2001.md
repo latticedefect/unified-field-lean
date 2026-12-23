@@ -17,7 +17,8 @@ figures not. The thesis cites it under this key in Chapter 4 (`intake/raw/thesis
 `RH.QueensKerr` (`Vendor/Whole/Dec23/QueensKerr/QueensKerr.lean`): on the hole of a Hecke eigenvalue `λ ≥ 2√q` at `q` (`M = λ/4`,
 `a = √q/2`), `T_S = 4π T_R/T_L = 4π√(λ² − 4q)/λ`, zero at the Ramanujan edge; at the photon `λ = q + 1` it is `4π(q − 1)/(q + 1)`,
 with deficit `4π/(q + 1)` at each pole; the bound `A ≤ √3/2` holds exactly for `q ≥ 3`, so `q = 2` is the only prime that fails.
-`T_S` and the curvature are the paper's closed forms there, not derived from the metric; quadrature from the metric at
-`q = 2, 3, 5, 7, 11, φ³` agrees (`intake/raw/plans_2026-12-23/queens_kerr/scratch/prime_holes.out`). The thesis's golden split
+(19), which footnote 2 leaves to a numerical demonstration, is proved there from the Kerr metric for every `0 ≤ A ≤ 1`
+(`ergo_totalCurvature` in `ErgoMetric.lean`), with the cone angle (22) at the north pole (`ergo_cone`) and `T_H = 4π`
+(`horizon_totalCurvature`). The horizon's curvature (16) at its pole is still the paper's closed form. The thesis's golden split
 `A = φ^(−1/2)` is the photon's hole at `q = φ³`. The comparison result by result is in
 `intake/raw/plans_2026-12-23/queens_kerr/NOTES.md`.

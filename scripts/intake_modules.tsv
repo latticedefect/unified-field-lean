@@ -1599,3 +1599,5 @@ Vendor.Whole.Dec23.RotorLeeYang.SU2Rotor	Vendor/Whole/Dec23/RotorLeeYang/SU2Roto
 Vendor.Whole.Dec23.KroneckerFill.KroneckerFill	Vendor/Whole/Dec23/KroneckerFill/KroneckerFill.lean		.			
 Vendor.Whole.Dec23.QueensKerr.QueensKerr	Vendor/Whole/Dec23/QueensKerr/QueensKerr.lean		.			
 Vendor.Whole.Dec23.RootFill.RootFill	Vendor/Whole/Dec23/RootFill/RootFill.lean		.			
+Vendor.Whole.Dec23.QueensKerr.SurfaceCurvature	Vendor/Whole/Dec23/QueensKerr/SurfaceCurvature.lean		.			
+Vendor.Whole.Dec23.QueensKerr.ErgoMetric	Vendor/Whole/Dec23/QueensKerr/ErgoMetric.lean		.			
