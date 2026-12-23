@@ -3676,6 +3676,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.CycleDilation
 import Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke
 import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.EpochErgo
+import Vendor.Whole.Dec22.HartnollAdelic.FluxCornerSupersingular
 import Vendor.Whole.Dec22.HartnollAdelic.GaussMeasure
 import Vendor.Whole.Dec22.HartnollAdelic.HYLevel
 import Vendor.Whole.Dec22.HartnollAdelic.HalfColdRung

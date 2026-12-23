@@ -55,6 +55,11 @@ hartnolds work".
     of good primes; on half-step families from their Ramanujan bound (`hy_level_pages`). Open: the gauge reduction to the
     class set (their eqs. 120–125), infinitely many primes, the `ℓ > 0` rotor sectors, and Ramanujan for the Brandt pages at
     general `N` (Eichler–Deligne, item 9). No route.
+  - The flux corner `j = 0` in Lean (Tom: "Build j = 0"): `FluxCornerSupersingular.lean`, 16 theorems, standard axioms or
+    fewer. `y² = x³ + 1` is supersingular over `𝔽_ℓ` exactly when `ℓ ≡ 2 mod 3`; a root of the flux equation `w² = w − 1`
+    gives the curve's order-6 symmetry and does not exist in `𝔽_ℓ` there; `a_ℓ = 0` and the ergosurface at `2M`. Joins
+    `RH.FluxQuaternion.flux_corner` to `RH.FreyStitch` and `RH.ErgoTemp`; no route. The four other CM epochs need Deuring
+    (quick test `scratch/cm_epochs_inert.out`).
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 

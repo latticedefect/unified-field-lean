@@ -52,7 +52,7 @@ Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work 
    `p < 200`), but a proof needs Deuring's criterion, through the CM endomorphism commuting with Frobenius (item 9), or
    Brillhart–Morton's identities for the Deuring polynomial. Elementary and available now: `j = 0`, `y² = x³ + 1`,
    supersingular exactly at `p ≡ 2 mod 3` (cubing is a bijection of `𝔽_p`). That is the flux corner of
-   `RH.FluxQuaternion.flux_corner`.
+   `RH.FluxQuaternion.flux_corner`. Built 2026-12-23: `FluxCornerSupersingular.lean`.
 8. **The one-class data in `RH.GaussianShtuka` and `RH.HurwitzShtuka`.** Check whether `GaussianInt` (Euclidean in Mathlib) and
    `RH.DLadder.Four.exists_divide`/`bezout` discharge it, and wire them if they do. One ideal class and one lattice class are
    different statements; that difference is the check.
