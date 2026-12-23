@@ -1,0 +1,79 @@
+# Priorities after the BKL, Mayer and Gauss-measure work (2026-12-23)
+
+Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work you think", "no specific 167".
+
+**Sources.**
+- The open inputs named in the 114 folder rows of `dag/STATE.md`, and the `open:` clauses of `dag/backlog.tsv`.
+- Counts of each idea by its other names, over the Lean folders and the notes.
+- The touch, dilation and ergosphere modules: `Vendor/Nov22/ErgoBand.lean`, `ErgoTemp.lean`, `Vendor/Whole/Nov16/TouchStep.lean`,
+  `Vendor/Nov02/BKModular.lean`.
+- `RH.FreyStitch` (`hasse_bound`, `hasse_legendre`), `RH.SupersingularJ`, `Ports/GrhCompact/Lib/Shimura/TraceFormula`.
+
+**Order.**
+- **Tier 1:** small Lean joins at every prime that put today's dynamics into the existing touch, dilation and ergosphere
+  picture. The first is also the first piece of the most common missing link.
+- **Tier 2:** new content of medium size.
+- **Tier 3:** where the record's routes actually stop. Known mathematics, large; plan each one before starting it.
+
+## Tier 1: small joins, every prime
+
+1. **The Schwarzschild epoch is supersingular at every `p ≡ 3 mod 4`.**
+   - `hasse_legendre` at `t = −1` is `(−4)^m ∑_i C(m, i)² (−1)^i`, `m = (p − 1)/2`. For odd `m` the terms `i` and `m − i` cancel, so it is 0.
+   - This joins `CMEpochs.schwarzschild_next` (`j = 1728`, `y² = x³ − x`) to `RH.FreyStitch`, to `ErgoTemp` (`a_p = 0` puts the
+     ergosurface on the equator, `c = 0`), and to `RH.SupersingularJ` at every such prime.
+   - It is the first piece of the quaternion–modular bridge (item 9).
+   - Check first whether the record has "Hasse invariant 0 ⇒ `a_p ≡ 0 mod p`". With `hasse_bound` that would give `a_p = 0` for
+     `p ≥ 5`.
+2. **The touch.** Four pieces:
+   - the cycle matrix's trace `a + 2 = μ + 1/μ = 2 cosh(touch(μ² + 1))`;
+   - `ErgoBand` stated for real `q > 1`;
+   - on the bounce operator's strip, `s = 1` (the Gauss density, `mayer_one_gauss`) at the touch and the waves at the real angles;
+   - the Riemann zeros at `Re s = ¼`, half the touch, by `RH.riemann_hypothesis`.
+3. **The dilation.** `cycleMatrix a` is conjugate in `SL(2, ℝ)` to `diagMat (2 log μ)`, so each periodic universe is a geodesic
+   translation by `2 log μ` (`dilation_is_geodesic_translation_vendored`).
+4. **The ergosphere.** Every epoch with rational `u` is `y² = x(x − 1)(x + u)`. At every prime of good reduction its matter lies in
+   that prime's ergoregion (`hasse_bound`, `ergo_outside_iff_ramanujan_vendored`).
+
+## Tier 2: medium, new content
+
+5. **Lévy's mean dilation.** The mean of `log |G′|` under the Gauss measure is `π²/(6 log 2) = ζ(2)/log 2`, the mean dilation of
+   one era. It needs `∫₀¹ log x/(1 + x) dx = −π²/12`.
+6. **Hartnoll–Yang at any prime level `N`.**
+   - Their gauging reduces to the class set of the maximal order of `B(N, ∞)` (`RH.CdData.finite_classSet` is proved), and the
+     transfer matrix is the Brandt matrix's Dirichlet series.
+   - Jacquet–Langlands is a named hypothesis.
+7. **The other CM epochs at their inert primes** (`j = 8000, 54000, 287496, 16581375`). Use a model over `ℚ` with that `j`, since
+   `u` itself is not rational, and its Hasse invariant.
+8. **The one-class data in `RH.GaussianShtuka` and `RH.HurwitzShtuka`.** Check whether `GaussianInt` (Euclidean in Mathlib) and
+   `RH.DLadder.Four.exists_divide`/`bezout` discharge it, and wire them if they do. One ideal class and one lattice class are
+   different statements; that difference is the check.
+
+## Tier 3: large known mathematics, where the routes stop
+
+The counts are Lean folders / notes that name the idea.
+
+9. **The quaternion–modular bridge: Deuring, Eichler, Jacquet–Langlands.**
+   - It recurs as `DeuringEnd`, `DeuringFrobenius`, `DeuringEvery`, the glued genus's (G), `JZeroReduction`, `PlaceCongruence`, and
+     "the moduli and Frobenius equation of the quaternion class set".
+   - Today it is needed by the CM epochs, by Hartnoll–Yang at level `N`, and by Gross's CM states.
+   - First read `Ports/GrhCompact/Lib/Shimura` (a simple trace formula, `MarkedEqDefinite`, and `CongruenceRelation`, for unitary
+     groups over CM fields) for pieces that carry over.
+10. **Siegel–Weil and Eichler's commutation relation**, giving `CountCL`, then `CLSpectrum`, then the rank-16 holonomy (13/19). This
+    is the `eichler_relation` folder.
+11. **Spectral theory of `SL(2, ℤ)\ℍ`** (trace formula 24/43, Eisenstein series 23/16):
+    - the Fourier expansion of `E(z, s)`;
+    - Selberg's trace formula, now `TraceData` hypotheses;
+    - Fredholm determinants for Mayer's identity `det(1 − L_s²) = Z(s)`.
+12. **Finish the `WeakBSD` port.** It stopped at 6,049 of 14,688 modules. Finishing it moves BSD's rank statement from hypothesis to
+    theorem in the tree; the build is large.
+13. **The Gauss–Kuzmin contraction of `L₁`**, the bounce chain's mass gap. Find a constant with a short proof in the literature
+    before starting.
+14. **The CM multipliers as fundamental units** (Mathlib's `Pell.IsFundamental`). Small, but of low value.
+
+## Not to start
+
+- **Ramanujan–Petersson for Maass waves** (`RH.Glue.wave_adelic`'s hypothesis, the `Sym^k` door). It is open mathematics; the
+  best known is Kim–Sarnak's `7/64`.
+- **A group law for the octavians.** It is research, the step Hartnoll–Yang name as their next.
+- **Deligne for `Δ`** (`DeligneDelta`, 14/19, with `TowerLefschetz` and `WeilOne`). It is known mathematics resting on the Weil
+  conjectures. Take it only from a port, after searching the outside trees for `ρ_Δ`.
