@@ -91,6 +91,8 @@ Kneser operator and a mass gap.
 2. **[Lean] + [tested]** The Schwarzschild epoch is `u = 1` with `j = 1728` (`kasner_one`, `schwarzschild_j`).
    - Its curve is `y² = x³ − x`, which is 32a2: CM by `ℤ[i]`, rank 0, `L(E, 1) = Ω/8`.
    - Its next epoch is `u − 1 = 0`, the flat epoch (`kasner_zero`), and the orbit ends there.
+   - **[Lean]** It is supersingular over `𝔽_ℓ` exactly when `ℓ ≡ 3 mod 4`, the primes inert in `ℤ[i]`, with `a_ℓ = 0` there for
+     `ℓ ≥ 5` and its ergosurface at the equator (`SchwarzschildSupersingular.lean`).
 3. **[Lean]** The other rational CM `j` at least 1728 (`RH.BilliardBound.epoch8_periodic`, `epoch12_periodic`, `epoch16_periodic`,
    `epoch28_periodic` in `CMEpochs.lean`; first found in `scratch/bkl_cm_epochs.out`). Each `u ≥ 1` is the only one with its `j`, and
    `bkl_cycle` gives the period. That these `j` are CM is cited, not proved.

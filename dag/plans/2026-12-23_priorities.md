@@ -17,7 +17,8 @@ Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work 
 
 ## Tier 1: small joins, every prime
 
-1. **The Schwarzschild epoch is supersingular at every `p ≡ 3 mod 4`.**
+1. **The Schwarzschild epoch is supersingular at every `p ≡ 3 mod 4`.** Built 2026-12-23:
+   `Vendor/Whole/Dec22/HartnollAdelic/SchwarzschildSupersingular.lean` (exactly at `ℓ ≡ 3 mod 4`; `a_ℓ = 0` for `ℓ ≥ 5`).
    - `hasse_legendre` at `t = −1` is `(−4)^m ∑_i C(m, i)² (−1)^i`, `m = (p − 1)/2`. For odd `m` the terms `i` and `m − i` cancel, so it is 0.
    - This joins `CMEpochs.schwarzschild_next` (`j = 1728`, `y² = x³ − x`) to `RH.FreyStitch`, to `ErgoTemp` (`a_p = 0` puts the
      ergosurface on the equator, `c = 0`), and to `RH.SupersingularJ` at every such prime.

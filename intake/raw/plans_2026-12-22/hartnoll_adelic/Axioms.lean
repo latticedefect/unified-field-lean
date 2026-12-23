@@ -39,6 +39,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.SymSqCompleted
 import Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke
 import Vendor.Whole.Dec22.HartnollAdelic.CMEpochs
 import Vendor.Whole.Dec22.HartnollAdelic.GaussMeasure
+import Vendor.Whole.Dec22.HartnollAdelic.SchwarzschildSupersingular
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -638,3 +639,13 @@ import Vendor.Whole.Dec22.HartnollAdelic.GaussMeasure
 #print axioms RH.BilliardBound.gauss_telescope
 #print axioms RH.BilliardBound.gaussMap_measurePreserving
 #print axioms RH.BilliardBound.bkl_era_gauss
+#print axioms RH.BilliardBound.schwarzschild_curve
+#print axioms RH.BilliardBound.hasse_schwarzschild
+#print axioms RH.BilliardBound.schwarzschild_hasse_eq_zero_iff
+#print axioms RH.BilliardBound.schwarzschild_supersingular_iff_inert
+#print axioms RH.BilliardBound.schwarzschild_Δ
+#print axioms RH.BilliardBound.schwarzschild_isElliptic
+#print axioms RH.BilliardBound.schwarzschild_trace_dvd_iff
+#print axioms RH.BilliardBound.schwarzschild_noTorsion
+#print axioms RH.BilliardBound.schwarzschild_trace_eq_zero
+#print axioms RH.BilliardBound.schwarzschild_ergo_equator

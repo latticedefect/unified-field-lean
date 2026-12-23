@@ -35,6 +35,11 @@ hartnolds work".
     `mayer`, `mayer_const_zero` (`(L_s 1)(0) = ζ(2s)`), `mayer_one_gauss` (the Gauss density is fixed by `L₁`),
     `gaussMap_measurePreserving` (the Gauss measure is invariant), `bkl_era_gauss` (the eras of `bkl` are the Gauss map).
     Joins `bkl` and `bkl_era` to Mathlib's `riemannZeta`; no route. Open: Mayer's determinant identity with Selberg's zeta.
+  - The Schwarzschild epoch supersingular in Lean (Tom: "Start item 1" of `dag/plans/2026-12-23_priorities.md`):
+    `Vendor/Whole/Dec22/HartnollAdelic/SchwarzschildSupersingular.lean`, 10 theorems, standard axioms or fewer. `y² = x³ − x`
+    is supersingular over `𝔽_ℓ` exactly when `ℓ ≡ 3 mod 4`, the primes inert in `ℤ[i]`; there `a_ℓ = 0` (`ℓ ≥ 5`) and the
+    ergosurface sits at `2M`. Joins `schwarzschild_next` to `RH.FreyStitch` (`hasse_freyAB`, `freyAB_trace_dvd_iff`,
+    `noTorsion_of_hasse_eq_zero`, `hasse_bound`) and `RH.ErgoTemp`; no route.
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 

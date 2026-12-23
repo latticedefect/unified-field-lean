@@ -3685,6 +3685,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
 import Vendor.Whole.Dec22.HartnollAdelic.RankinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.SO3Torus
 import Vendor.Whole.Dec22.HartnollAdelic.ScatteringJoin
+import Vendor.Whole.Dec22.HartnollAdelic.SchwarzschildSupersingular
 import Vendor.Whole.Dec22.HartnollAdelic.ShimuraIntegral
 import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 import Vendor.Whole.Dec22.HartnollAdelic.Slices
