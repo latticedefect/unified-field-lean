@@ -354,3 +354,6 @@
 'RH.HawkingRungs.gas_half_line' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HawkingRungs.turok_cold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.HawkingRungs.cold_rung_wired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.HeckeRec.sq_coprime_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.HeckeRec.sq_coprime_eq_L' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.HeckeRec.twist_double_pole' depends on axioms: [propext, Classical.choice, Quot.sound]

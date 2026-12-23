@@ -333,3 +333,13 @@ exactly at `D = 2` (`mp_half_iff`); every matter gas converges at `q^{−s}` on 
 with horizons is cold exactly at the Einstein static universe (`turok_cold_iff`); and `cold_rung_wired` puts them together with
 `half_is_cold_rung`.
 
+Eisenstein coefficients of any level and character have a double pole (Tom: "we need to close and prove the math"):
+`WaveNoTwist.lean`, `RH.BilliardBound`, 3 theorems so far, standard axioms. For `b` with Hecke's recursion and
+`∑ |b(n)|² n^{−σ}` convergent for `σ > 1`: the Euler product of `∑_{(n,N)=1} b(n)² n^{−σ}`, with factor
+`(1 + X)/((1 − X)(1 − (b(p)² − 2)X + X²))` at `p ∤ N` and `1` at `p ∣ N` (`HeckeRec.sq_coprime_hasProd`). If
+`b(p) = χ(p)p^{it} + χ⁻¹(p)p^{−it}` at every `p ∤ N`, that series is `L(1_N, σ)² L(χ², σ − 2it) L(χ⁻², σ + 2it)/L(1_N, 2σ)`
+(`sq_coprime_eq_L`, Mathlib's Dirichlet Euler products), so `(σ − 1)² ∑ |b(n)|² n^{−σ}` stays above a positive constant
+as `σ → 1⁺` (`twist_double_pole`: the residue of `L(1_N, ·)` at `1`, `LFunctionTrivChar_residue_one`, and Mathlib's
+`L(χ, 1 + iτ) ≠ 0`; when `χ² = 1` and `t = 0` the pole is higher still). These are the Hecke eigenvalues of the Eisenstein
+series `E_{χ, χ⁻¹}(z, ½ + it)` of level `N`. Left for the wave: its own pole at `σ = 1` is at most simple (`RankinPole.lean`,
+being built), which with `twist_double_pole` excludes all of them.
