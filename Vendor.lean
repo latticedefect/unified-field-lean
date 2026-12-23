@@ -3686,6 +3686,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.ShimuraIntegral
 import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 import Vendor.Whole.Dec22.HartnollAdelic.Slices
 import Vendor.Whole.Dec22.HartnollAdelic.SymPowerDoor
+import Vendor.Whole.Dec22.HartnollAdelic.SymSqCompleted
 import Vendor.Whole.Dec22.HartnollAdelic.SymSqJoin
 import Vendor.Whole.Dec22.HartnollAdelic.SymSquare
 import Vendor.Whole.Dec22.HartnollAdelic.ThermoHalf

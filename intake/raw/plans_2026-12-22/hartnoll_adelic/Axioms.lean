@@ -35,6 +35,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
 import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet
 import Vendor.Whole.Dec22.HartnollAdelic.RankinTheta
+import Vendor.Whole.Dec22.HartnollAdelic.SymSqCompleted
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -554,3 +555,6 @@ import Vendor.Whole.Dec22.HartnollAdelic.RankinTheta
 #print axioms RH.BilliardBound.measurable_latTerm₂
 #print axioms RH.BilliardBound.HeckeWave.rsR_eq
 #print axioms RH.BilliardBound.HeckeWave.rankin_continuation
+#print axioms RH.BilliardBound.gamma_besselSq
+#print axioms RH.BilliardBound.HeckeWave.rsR_eq_symSq
+#print axioms RH.BilliardBound.HeckeWave.symSq_completed

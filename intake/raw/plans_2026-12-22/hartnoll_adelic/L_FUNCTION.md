@@ -55,6 +55,7 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 | | every finite-order idèle-class Hecke character of `ℚ` (OpenAI's `HeckeCharacter ℚ`) is Dirichlet at its unramified primes; so none, twisted by `|·|^{it}`, has `λ_{N(v)}/√N(v) = η(ϖ)N(v)^{it} + η(ϖ)⁻¹N(v)^{−it}` at every unramified `v` | `dirichlet_of_hecke`, `HeckeWave.no_hecke_character` (`HeckeDirichlet.lean`) |
 | Rankin–Selberg | `2∫_tile |ψ|² E(·, σ) dμ = (2π)^{−σ} besselSq (s − ½) σ ∑_n |C_n|² |n|^{−σ}` for `σ > 0`, in `[0, ∞]` | [`HeckeWave.rankin_selberg`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/ShimuraMellin.lean#L510) |
 | | finite for `σ > 1`, and `∑_{n ≤ N} |C_n|² ≤ A N^σ` (Ramanujan on average) | [`HeckeWave.rankin_average`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/RankinAverage.lean#L237) |
+| | `R(σ) = (|C₁|²/2) ξ(σ) Γ_ℝ(σ)Γ_ℝ(σ + 2ν)Γ_ℝ(σ − 2ν) L(Sym², σ)`; `Λ(Sym², s) := 2R(s)/(|C₁|²ξ(s))` continued with `Λ(Sym², 1 − s) = Λ(Sym², s)` and value `‖ψ‖²/|C₁|²` at `1` | `HeckeWave.rsR_eq_symSq`, `HeckeWave.symSq_completed` (`SymSqCompleted.lean`) |
 | | `(σ − 1) ∑ |b(n)|² n^{−σ} → 6‖ψ‖²_tile/(besselSq · |C₁|²) > 0`: a simple pole at `σ = 1`, residue from `(σ − 1)E(z, σ) → 3/π` | `HeckeWave.rankin_pole`, `eisW_residue` (`RankinPole.lean`) |
 | | `C_n = C₁ b(n)`; the integral is `(2π)^{−σ} besselSq · 2|C₁|² ∑_{n≥1} |b(n)|² n^{−σ}` | [`HeckeWave.symSq_bridge`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/SymSqJoin.lean#L55) |
 | | `∑_e b(p^e)² X^e = (1 + X)/((1 − X)(1 − (b(p)² − 2)X + X²))`; `∑ b(n)² n^{−w} = ζ(w) L(Sym² b, w)/ζ(2w)` on `Re w > 1` when `∑ |b(n)|² n^{−Re w}` converges | [`sq_local_hasSum_of_summable`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveSymSq.lean#L56), [`sq_eq_zeta_of_summable`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveSymSq.lean#L196), [`symSqL`](https://github.com/latticedefect/rh-lean/blob/6449d057c7f5962ea032b426cb668c110813782c/Vendor/Whole/Dec22/HartnollAdelic/WaveSymSq.lean#L36) |
@@ -83,7 +84,10 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 - **The `L`-series left of `Re w = 1`.** `L` is reached there only through `Λ`. On `Re w > 1` it converges absolutely and is
   its Euler product (`HeckeWave.euler_one`, `WaveLOne.lean`: `∑ |b(n)| n^{−σ} ≤ ½ ∑ (|b(n)|² + 1) n^{−σ}` with Ramanujan on
   average), and `Λ = Γ·L` holds on `Re w > 3/2`.
-- **`L(Sym², σ)` beyond `σ > 1`.** The Eisenstein series itself is continued: `E*(z, s) = ξ(2s) E(z, s)` is holomorphic off
+- **`L(Sym², s)` entire.** It is continued: `Λ(Sym², s) = 2R(s)/(|C₁|²ξ(s))`, with `R` the other session's continued
+  Rankin–Selberg integral, equals `Γ_ℝ(s)Γ_ℝ(s + 2ν)Γ_ℝ(s − 2ν)L(Sym², s)` on `σ > 1`, satisfies `Λ(Sym², 1 − s) = Λ(Sym², s)`,
+  and tends to `‖ψ‖²_tile/|C₁|²` at `s = 1` (`HeckeWave.symSq_completed`, `SymSqCompleted.lean`). Holomorphy at the zeros of
+  `ξ` is not shown. Before that: the Eisenstein series itself is continued: `E*(z, s) = ξ(2s) E(z, s)` is holomorphic off
   `s = 0, 1` with `E*(z, 1 − s) = E*(z, s)` (`RH.Paths.Scattering.eisStar_eq`, `differentiableAt_eisStar`, `eisStar_one_sub`,
   `EisensteinTheta.lean`, Riemann's theta method), and `(σ − 1) E(z, σ) → 3/π` (`eisW_residue`, `eisensteinE_residue`). So
   the Rankin–Selberg series has an exactly simple pole at `σ = 1` with residue `6‖ψ‖²_tile/(besselSq (s − ½) 1 · |C₁|²) > 0`

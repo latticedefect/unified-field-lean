@@ -417,3 +417,14 @@ This is Rankin–Selberg's theorem for the wave: the completed Rankin–Selberg 
 `0, 1`, with `w ↔ 1 − w`. Left: `L(Sym², w)` past `σ = 1` through `HeckeWave.rankin_symSq` and the continuation of `besselSq`
 (the other session), and the Fourier expansion of `E(z, s)`.
 
+The Rankin–Selberg integral is `ξ` times the completed symmetric square (Tom: "maybe its the same thing just a different
+view", "Write it in Lean"): `SymSqCompleted.lean`, `RH.BilliardBound`, 3 theorems, standard axioms. With
+`besselSq_eq`, `Γ_ℝ(2σ)(2π)^{−σ}∫₀^∞ t^{σ−1}|K_ν|² dt = Γ_ℝ(σ) · Γ_ℝ(σ)Γ_ℝ(σ + 2ν)Γ_ℝ(σ − 2ν)/2` (`gamma_besselSq`), so the
+other session's continued integral `R` (`HeckeWave.rsR`, `RankinTheta.lean`) is
+`R(σ) = (|C₁|²/2) ξ(σ) Γ_ℝ(σ)Γ_ℝ(σ + 2ν)Γ_ℝ(σ − 2ν) L(Sym² b, σ)` for `σ > 1` (`HeckeWave.rsR_eq_symSq`, from `rsR_eq`,
+`rankin_symSq` and `riemannZeta_def_of_ne_zero`). Hence `Λ(Sym², w) := 2R(w)/(|C₁|²ξ(w))` continues the completed
+symmetric square to `ℂ`, holomorphic off `0`, `1` and the zeros of `ξ`, with `Λ(Sym², 1 − w) = Λ(Sym², w)` (`rsR_one_sub`,
+`completedRiemannZeta_one_sub`) and `Λ(Sym², w) → ‖ψ‖²_tile/|C₁|²` as `w → 1` (`rsR_residue_one`,
+`completedRiemannZeta_residue_one`): the value at `1` is the wave's mass on the table (`HeckeWave.symSq_completed`). The
+two continuations are one function. Not built: that `Λ(Sym², ·)` is entire (at the zeros of `ξ` the integral side gives
+only a quotient).
