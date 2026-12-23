@@ -6,6 +6,7 @@ import Vendor.Whole.Dec23.QueensKerr.HorizonMetric
 import Vendor.Whole.Dec23.QueensKerr.StaticLimit
 import Vendor.Whole.Dec23.QueensKerr.MyersPerry
 import Vendor.Whole.Dec23.QueensKerr.MyersPerryErgo
+import Vendor.Whole.Dec23.QueensKerr.RungDimension
 
 #print axioms RH.QueensKerr.sqrt_one_sub_sq
 #print axioms RH.QueensKerr.ergoCurvature_kappa
@@ -133,3 +134,21 @@ import Vendor.Whole.Dec23.QueensKerr.MyersPerryErgo
 #print axioms RH.QueensKerr.cell_ergosurface
 #print axioms RH.QueensKerr.cell_horizon
 #print axioms RH.QueensKerr.cell_ergo
+
+#print axioms RH.QueensKerr.inner_eq
+#print axioms RH.QueensKerr.rungOf_ge
+#print axioms RH.QueensKerr.spinOf_sq
+#print axioms RH.QueensKerr.spinOf_pos
+#print axioms RH.QueensKerr.spinOf_le
+#print axioms RH.QueensKerr.rm_rungOf
+#print axioms RH.QueensKerr.partner_planes
+#print axioms RH.QueensKerr.partner_axis
+#print axioms RH.QueensKerr.partner_extremal
+#print axioms RH.QueensKerr.partner_iff
+#print axioms RH.QueensKerr.partner_horizon
+#print axioms RH.QueensKerr.partner_omega
+#print axioms RH.QueensKerr.partner_cold
+#print axioms RH.QueensKerr.partner_mass
+#print axioms RH.QueensKerr.partner_pole
+#print axioms RH.QueensKerr.partner_pole_ratio
+#print axioms RH.QueensKerr.cell_rung

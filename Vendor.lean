@@ -3744,6 +3744,7 @@ import Vendor.Whole.Dec23.QueensKerr.MyersPerry
 import Vendor.Whole.Dec23.QueensKerr.MyersPerryErgo
 import Vendor.Whole.Dec23.QueensKerr.OblateSurface
 import Vendor.Whole.Dec23.QueensKerr.QueensKerr
+import Vendor.Whole.Dec23.QueensKerr.RungDimension
 import Vendor.Whole.Dec23.QueensKerr.StaticLimit
 import Vendor.Whole.Dec23.QueensKerr.SurfaceCurvature
 import Vendor.Whole.Dec23.RootFill.RootFill

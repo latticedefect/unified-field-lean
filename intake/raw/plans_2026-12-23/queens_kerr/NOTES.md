@@ -7,7 +7,7 @@ of `HawkingRungs` and `LatticeStates` only the area lines.
 
 The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `D = q + 1` is the photon's hole.
 
-**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 119 theorems and 38 definitions, standard axioms: `Axioms.lean`,
+**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 136 theorems and 42 definitions, standard axioms: `Axioms.lean`,
 `axioms.out`). No route of its own.
 - `QueensKerr.lean` (Tom: "Move it in"): the matches below. The papers' formulas are entered as closed forms and checked against
   their metrics by `scratch/compare.py` and `scratch/prime_holes.py`.
@@ -16,6 +16,7 @@ The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `
 
 - `OblateSurface.lean`, `StaticLimit.lean`, `MyersPerry.lean`, `MyersPerryErgo.lean` (Tom: "Do the 8D cell"): the Myers–Perry metric,
   equal spins in every even dimension, and the cell.
+- `RungDimension.lean` (Tom: "Add the link"): the rung `D` and the spacetime dimension `D + 2`.
 
 In `ErgoMetric` and `HorizonMetric` the metric is the four-dimensional one, and `D` is the rung, which sets the mass `D/4` and spin
 `√(D − 1)/2` of a four-dimensional hole; it is not a spacetime dimension.
@@ -74,6 +75,26 @@ whatever the direction (`myersPerry_slice`). `k = 0` is Kerr (`mpSlice_kerr`), `
   4 dimensions and in 8, with equal and with three different spins. `scratch/mp_check.py` evaluates the Lean definitions as written:
   the integral agrees with `4πκ/√(κ² + Ω²)` to 9 digits in 4, 6, 8 and 10 dimensions, and the cell's equatorial radius is the
   thesis's `2.21032007285 r₀`.
+
+## The rung `D` and the spacetime dimension `D + 2`
+
+`D` is a spacetime dimension in `rotationPlanes` and `RungHoles` (`D − 1` space directions, `⌊(D − 1)/2⌋` planes) and a rung in
+`KerrComplexTime` (the four-dimensional hole of mass `D/4`, spin `√(D − 1)/2`, horizons `½` and `(D − 1)/2`). For even `D = 2k + 2` the
+rung's partner is the extremal hole with `k + 1` equal spins in `D + 2` spacetime dimensions, horizon at `½`, with the rung's spin.
+
+| dimension | planes | `(d − 1)/2` | rung `D` | `D − 1` | `(D − 1)/2` |
+|---|---|---|---|---|---|
+| 4 (extremal Kerr) | 1 | 3/2 | 2, the cold rung | 1 | 1/2 |
+| 6 | 2 | 5/2 | 4, the photon rung | 3 | 3/2 |
+| 8, the cell | 3 | 7/2 | 6 | 5 | 5/2 |
+| 10 | 4 | 9/2 | 8, the `E₈` rung | 7 | 7/2 |
+
+- **Same surface** (`partner_horizon`): the meridian surface of the partner's horizon carries the metric of the rung's inner horizon,
+  and turns at its angular velocity (`partner_omega`).
+- **Different temperature** (`partner_cold`): the partner has `κ = 0`, the rung's inner horizon `κ₋ = (D − 2)/D`.
+- **The planes** (`partner_axis`): in the count `spinAxis D = (D − 1)/2`, half-integers allowed, the whole planes are the dimension's
+  value less `½` and the rung's value plus `½`. The value `7/2` belongs to the dimension `8` and to the rung `8`, two different holes.
+- Even `D`, equal spins and the extremal hole only.
 
 ## Matches
 
