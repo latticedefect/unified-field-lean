@@ -10,14 +10,15 @@ Hartnoll–Yang (arXiv:2502.02661 §7.1) ask how the local characters of their e
 coefficients to be the Eisenstein values `b(p) = 2cos(ε log p)`.
 
 * `eisenstein_euler`: if `b(p) = 2cos(t log p)` at every prime, the Euler product of `HeckeRec.euler` is `ζ(u − it) ζ(u + it)`.
-* `wave_no_eisenstein`: the wave's coefficients are not the Eisenstein values for any real `t`. Otherwise its completed
-  `L`-function `Λ` (entire, `wave_lambda`) would equal `G(w) ζ(w − ½ − it) ζ(w − ½ + it)` on `Re w > 3/2` (identity theorem),
+* `HeckeWave.no_eisenstein`: an odd Hecke wave's coefficients `λ_p/√p` are not the Eisenstein values for any real `t`.
+  Otherwise its completed `L`-function `Λ` (entire, `HeckeWave.lambda`) would equal `G(w) ζ(w − ½ − it) ζ(w − ½ + it)` on `Re w > 3/2` (identity theorem),
   with `G(3/2 + it) ≠ 0` and `ζ(1 + 2it) ≠ 0`; near `w = 3/2 + it` the pole of `ζ` makes `δ Λ(3/2 + it + δ)` tend to a
   nonzero number, while it tends to `0`.
-* `wave_no_global_character`: so no GL₁ glue of the wave's local characters exists at every prime.
+* `HeckeWave.no_global_character`: so no GL₁ glue of the wave's local characters exists at every prime.
+* `wave_no_eisenstein`, `wave_no_global_character`: the same for the wave of `exists_hecke_wave`.
 
-On the proof path: this is Hartnoll–Yang's open question of eq. 117 answered for the wave of `exists_hecke_wave`: the
-global object that glues its local factors is the wave itself (its Euler product, `wave_euler`), not a character.
+On the proof path: this is Hartnoll–Yang's open question of eq. 117 answered for every odd Hecke wave on their table: the
+global object that glues its local factors is the wave itself (its Euler product, `HeckeWave.euler`), not a character.
 -/
 
 set_option autoImplicit false
@@ -79,19 +80,19 @@ theorem differentiableAt_Gamma_of_re_pos {z : ℂ} (hz : 0 < z.re) : Differentia
     simp at this
     linarith [(Nat.cast_nonneg m : (0 : ℝ) ≤ m)]
 
-/-- **The wave's coefficients are not the Eisenstein values.** -/
-theorem wave_no_eisenstein : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁ : ℂ) (b : ℕ → ℂ),
-    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ (∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0) ∧
-    (∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) ∧
-    (∀ z : UpperHalfPlane, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) ∧
-    (∀ z : UpperHalfPlane, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧ s.re = 1 / 2 ∧
-    C₁ ≠ 0 ∧ HeckeRec b ∧
-    (∀ n : ℕ, 0 < n → ∀ y : ℝ, 0 < y → coeffLine ψ n y = C₁ * b n * prof (s - 1 / 2) (freq n) y) ∧
-    (∀ p : ℕ, p.Prime → b p = lam p / (√(p : ℝ) : ℂ)) ∧
-    ∀ t : ℝ, ¬ ∀ p : ℕ, p.Prime → b p = ((2 * Real.cos (t * Real.log p) : ℝ) : ℂ) := by
-  obtain ⟨ψ, s, lam, C₁, b, hsm, hne, hinv, hodd, hlap, hre, hC1, hHR, hb0, hcoef, hbp, hbn, heul, hent, hmel⟩ :=
-    wave_lambda
-  refine ⟨ψ, s, lam, C₁, b, hsm, hne, hinv, hodd, hlap, hre, hC1, hHR, hcoef, hbp, fun t heis => ?_⟩
+namespace HeckeWave
+
+variable {ψ : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (h : HeckeWave ψ s lam)
+include h
+
+/-- **An odd Hecke wave's coefficients are not the Eisenstein values**: for no real `t` is
+`λ_p/√p = 2cos(t log p)` at every prime. -/
+theorem no_eisenstein : ∀ t : ℝ, ¬ ∀ p : ℕ, p.Prime → lam p / (√(p : ℝ) : ℂ) = ((2 * Real.cos (t * Real.log p) : ℝ) : ℂ) := by
+  obtain ⟨C₁, b, hC1, hHR, hb0, hcoef, hbp, hbn, heul, hent, hmel⟩ := h.lambda
+  have hre := h.half
+  intro t heis'
+  have heis : ∀ p : ℕ, p.Prime → b p = ((2 * Real.cos (t * Real.log p) : ℝ) : ℂ) := fun p hp =>
+    (hbp p hp).trans (heis' p hp)
   set ν := s - 1 / 2 with hν
   have hνre : ν.re = 0 := by simp [hν, hre]
   set Λ := mellin (gx ψ) with hΛ
@@ -244,11 +245,42 @@ theorem wave_no_eisenstein : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ
     simp only [one_mul] at this
     exact (mul_ne_zero hG0 hz0) this
 
+/-- **No GL₁ glue of an odd Hecke wave's local characters** (Hartnoll–Yang's eq. 117): with spectral parameter
+`ε = Im s`, there is no `σ` and no choice of angles `θ_p` with `λ_p/√p = 2cos θ_p` at which the local characters glue,
+`p^{σ+iε} p^{−σ} e^{iθ_p} = 1`, at every prime. -/
+theorem no_global_character : ∀ σ : ℂ, ¬ ∀ p : ℕ, p.Prime → ∃ θ : ℝ,
+    lam p / (√(p : ℝ) : ℂ) = ((2 * Real.cos θ : ℝ) : ℂ) ∧
+      ((p : ℝ) : ℂ) ^ (σ + s.im * I) * (((p : ℝ) : ℂ) ^ (-σ) * cexp (θ * I)) = 1 := by
+  intro σ hglue
+  refine h.no_eisenstein s.im fun p hp => ?_
+  obtain ⟨θ, hb, hg⟩ := hglue p hp
+  have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
+  have hgl := RH.Glue.gl1_glue (ε := s.im) (θ := θ) hp0 σ
+  have hc : Real.cos θ = Real.cos (s.im * Real.log p) := hgl.2 (hgl.1.1 hg)
+  rw [hb, hc]
+
+end HeckeWave
+
+/-- **The wave's coefficients are not the Eisenstein values**, for the wave of `exists_hecke_wave`
+(`HeckeWave.no_eisenstein`). -/
+theorem wave_no_eisenstein : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁ : ℂ) (b : ℕ → ℂ),
+    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ (∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0) ∧
+    (∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) ∧
+    (∀ z : UpperHalfPlane, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) ∧
+    (∀ z : UpperHalfPlane, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧ s.re = 1 / 2 ∧
+    C₁ ≠ 0 ∧ HeckeRec b ∧
+    (∀ n : ℕ, 0 < n → ∀ y : ℝ, 0 < y → coeffLine ψ n y = C₁ * b n * prof (s - 1 / 2) (freq n) y) ∧
+    (∀ p : ℕ, p.Prime → b p = lam p / (√(p : ℝ) : ℂ)) ∧
+    ∀ t : ℝ, ¬ ∀ p : ℕ, p.Prime → b p = ((2 * Real.cos (t * Real.log p) : ℝ) : ℂ) := by
+  obtain ⟨ψ, s, lam, h, -⟩ := exists_heckeWave
+  obtain ⟨C₁, b, hC1, hHR, -, hcoef, hbp, -, -⟩ := h.euler
+  exact ⟨ψ, s, lam, C₁, b, h.smooth, h.ne, h.inv, h.odd, h.lap, h.half, hC1, hHR, hcoef, hbp,
+    fun t heis => h.no_eisenstein t fun p hp => (hbp p hp).symm.trans (heis p hp)⟩
+
 /-! ## 3. No global character -/
 
-/-- **No GL₁ glue of the wave's local characters** (Hartnoll–Yang's eq. 117): for the wave of `exists_hecke_wave`,
-with Hecke coefficients `b(p) = λ_p/√p` and spectral parameter `ε = Im s`, there is no choice of angles `θ_p` with
-`b(p) = 2cos θ_p` at which the local characters glue, `p^{σ+iε} p^{−σ} e^{iθ_p} = 1`, at every prime. -/
+/-- **No GL₁ glue of the wave's local characters** (Hartnoll–Yang's eq. 117), for the wave of `exists_hecke_wave`
+(`HeckeWave.no_global_character`), with `b(p) = λ_p/√p`. -/
 theorem wave_no_global_character : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (b : ℕ → ℂ),
     (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ (∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0) ∧
     (∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) ∧
@@ -257,12 +289,11 @@ theorem wave_no_global_character : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ �
     HeckeRec b ∧ (∀ p : ℕ, p.Prime → b p = lam p / (√(p : ℝ) : ℂ)) ∧
     ∀ σ : ℂ, ¬ ∀ p : ℕ, p.Prime → ∃ θ : ℝ, b p = ((2 * Real.cos θ : ℝ) : ℂ) ∧
       ((p : ℝ) : ℂ) ^ (σ + s.im * I) * (((p : ℝ) : ℂ) ^ (-σ) * cexp (θ * I)) = 1 := by
-  obtain ⟨ψ, s, lam, C₁, b, hsm, hne, hinv, hodd, hlap, hre, -, hHR, -, hbp, hno⟩ := wave_no_eisenstein
-  refine ⟨ψ, s, lam, b, hsm, hne, hinv, hodd, hlap, hre, hHR, hbp, fun σ hglue => hno s.im fun p hp => ?_⟩
+  obtain ⟨ψ, s, lam, h, -⟩ := exists_heckeWave
+  obtain ⟨-, b, -, hHR, -, -, hbp, -, -⟩ := h.euler
+  refine ⟨ψ, s, lam, b, h.smooth, h.ne, h.inv, h.odd, h.lap, h.half, hHR, hbp,
+    fun σ hglue => h.no_global_character σ fun p hp => ?_⟩
   obtain ⟨θ, hb, hg⟩ := hglue p hp
-  have hp0 : (0 : ℝ) < p := by exact_mod_cast hp.pos
-  have h := RH.Glue.gl1_glue (ε := s.im) (θ := θ) hp0 σ
-  have hc : Real.cos θ = Real.cos (s.im * Real.log p) := h.2 (h.1.1 hg)
-  rw [hb, hc]
+  exact ⟨θ, (hbp p hp).symm.trans hb, hg⟩
 
 end RH.BilliardBound

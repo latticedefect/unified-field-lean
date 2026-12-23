@@ -151,10 +151,27 @@ Then the continuation, and the answer to Hartnoll–Yang's eq. 117 (Tom: "Build 
   The wave's coefficients are therefore never the Eisenstein values (`wave_no_eisenstein`).
 - With `RH.Glue.gl1_glue`: no choice of angles `θ_p`, `b(p) = 2cos θ_p`, glues the local characters
   `p^{σ+iε}p^{−σ}e^{iθ_p} = 1` at every prime (`wave_no_global_character`). That is the global-character question of their
-  eq. 117, answered for the wave of `exists_hecke_wave`.
+  eq. 117, answered for every odd Hecke wave (below).
 
 Not built: the functional equation `Λ(w) = −Λ(2 − w)` (it follows from `gx_S` the same way, and was not needed); the
 critical-strip zeros of `L`.
+
+The chain restated for every odd Hecke wave (Tom: "Restate it"): `HeckeWave ψ s lam` in `WaveCoeff.lean` takes the
+wave's properties as hypotheses. They are: `ψ` smooth on the upper half plane, of finite energy on the table and not zero
+there, `SL₂(ℤ)`-invariant, odd under `z ↦ −z̄`, `−y²Δψ = s(1 − s)ψ`, and `ψ(pz) + ∑_{j<p} ψ((z + j)/p) = λ_p ψ(z)` at every
+prime. Neither `λ_p` real nor a bound on `Im s` is assumed. From these alone:
+- `ψ` is odd under the table's reflection group (`HeckeWave.oddW`, from `W_cases`) and zero on the walls (`walls`), and
+  `Re s = ½` (`half`, by `wave_on_half_line`).
+- `|λ_p| ≤ p + 1` (`lam_le`). This is `lintegral_hecke_sq_le` on the tile, with the mass of `ψ` on the tile positive (an open
+  set where `ψ ≠ 0`) and finite (`mass_bound`).
+- The coefficient numbers (`coeff_numbers`), the Euler product (`HeckeWave.euler`) and the entire `Λ` with its formula
+  (`HeckeWave.lambda`) follow, by the same proofs as before.
+- For no real `t` is `λ_p/√p = 2cos(t log p)` at every prime (`HeckeWave.no_eisenstein`). For no `σ` is there a GL₁ glue with
+  `λ_p/√p = 2cos θ_p` and `p^{σ+iε}p^{−σ}e^{iθ_p} = 1` at every prime, `ε = Im s` (`HeckeWave.no_global_character`).
+
+The wave of `exists_hecke_wave_bound` is one (`exists_heckeWave`). `wave_coeff_numbers`, `wave_euler`, `wave_lambda`,
+`wave_no_eisenstein` and `wave_no_global_character` keep their statements, now as corollaries. 11 new theorems, standard
+axioms (`axioms.out`).
 
 The symmetric square of the wave was built after that (Tom: "Build Sym^2 for the wave"): `SymSquare.lean`,
 `RH.BilliardBound`, 10 theorems, 12 s; the folder's 180 theorems standard axioms or fewer. At `p` its parameters are

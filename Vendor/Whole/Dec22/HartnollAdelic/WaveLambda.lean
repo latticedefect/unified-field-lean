@@ -6,7 +6,8 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveMellin
 `Λ(w) = ∫₀^∞ ∂_x ψ(iy) y^{w−1} dy` (`mellin (gx ψ) w`).
 
 * `mellin_prof`: the Mellin transform of the Bessel profile is `c^{−(w+½)} 2^{w−½} Γ((w + ½ + ν)/2) Γ((w + ½ − ν)/2)`.
-* `wave_lambda`: for the wave, `Λ` is entire (`∂_x ψ(iy)` is `O(e^{−πy})` at `∞` and, by `gx_S`, `O(y^c)` for every `c` at
+* `HeckeWave.lambda` (`wave_lambda` for the wave of `exists_hecke_wave`): for every odd Hecke wave, `Λ` is entire
+  (`∂_x ψ(iy)` is `O(e^{−πy})` at `∞` and, by `gx_S`, `O(y^c)` for every `c` at
   `0`), and for `Re w > 9/2`, `Λ(w) = 4πi C₁ (2π)^{−(w+½)} M(w + ½) L(w − ½)` with `L(u) = ∑ b(n) n^{−u}` and
   `M(z) = 2^{z−1} Γ((z + ν)/2) Γ((z − ν)/2)`, `ν = s − ½`.
 
@@ -98,15 +99,16 @@ theorem summable_lseries {b : ℕ → ℂ} (hb0 : b 0 = 0) (hbn : ∀ n : ℕ, 0
           rw [sub_eq_add_neg, Real.rpow_add hn]
           norm_cast
 
-/-- **The completed `L`-function of the wave.** For the wave of `exists_hecke_wave`, `ν = s − ½`: the Mellin transform
-`Λ(w) = ∫₀^∞ ∂_x ψ(iy) y^{w−1} dy` is entire, and for `Re w > 9/2`
+namespace HeckeWave
+
+variable {ψ : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (h : HeckeWave ψ s lam)
+include h
+
+/-- **The completed `L`-function of an odd Hecke wave.** With `ν = s − ½` and `C₁`, `b` from `HeckeWave.euler`: the
+Mellin transform `Λ(w) = ∫₀^∞ ∂_x ψ(iy) y^{w−1} dy` is entire, and for `Re w > 9/2`
 `Λ(w) = 4πi C₁ (2π)^{−(w+½)} M(w + ½) ∑ b(n) n^{−(w−½)}`, where `b(n) = C_n/C₁` are the wave's Hecke-normalised Fourier
 coefficients and `M(z) = 2^{z−1} Γ((z + ν)/2) Γ((z − ν)/2)`. -/
-theorem wave_lambda : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁ : ℂ) (b : ℕ → ℂ),
-    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ (∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0) ∧
-    (∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) ∧
-    (∀ z : UpperHalfPlane, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) ∧
-    (∀ z : UpperHalfPlane, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧ s.re = 1 / 2 ∧
+theorem lambda : ∃ (C₁ : ℂ) (b : ℕ → ℂ),
     C₁ ≠ 0 ∧ HeckeRec b ∧ b 0 = 0 ∧
     (∀ n : ℕ, 0 < n → ∀ y : ℝ, 0 < y → coeffLine ψ n y = C₁ * b n * prof (s - 1 / 2) (freq n) y) ∧
     (∀ p : ℕ, p.Prime → b p = lam p / (√(p : ℝ) : ℂ)) ∧ (∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) ∧
@@ -116,7 +118,11 @@ theorem wave_lambda : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁
     ∀ w : ℂ, 9 / 2 < w.re →
       mellin (gx ψ) w = 4 * π * I * C₁ * ((2 * π : ℝ) : ℂ) ^ (-(w + 1 / 2)) * besselMellin (s - 1 / 2) (w + 1 / 2) *
         ∑' n : ℕ, b n * (n : ℂ) ^ (-(w - 1 / 2)) := by
-  obtain ⟨ψ, s, lam, C₁, b, hsm, hne, hinv, hodd, hlap, hre, hC1, hHR, hb0, hcoef, hbp, hbn, heul⟩ := wave_euler
+  obtain ⟨C₁, b, hC1, hHR, hb0, hcoef, hbp, hbn, heul⟩ := h.euler
+  have hsm := h.smooth
+  have hinv := h.inv
+  have hodd := h.odd
+  have hre := h.half
   set ν := s - 1 / 2 with hν
   have hνre : ν.re = 0 := by simp [hν, hre]
   have h1 : ContDiffOn ℝ 1 ψ upper := by exact_mod_cast hsm 1
@@ -167,8 +173,7 @@ theorem wave_lambda : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁
   have hentire : ∀ w : ℂ, DifferentiableAt ℂ (mellin (gx ψ)) w := fun w =>
     mellin_differentiableAt_of_isBigO_rpow_exp (b := w.re - 1) Real.pi_pos hloc htop (hbot (-(w.re - 1)))
       (by linarith)
-  refine ⟨ψ, s, lam, C₁, b, hsm, hne, hinv, hodd, hlap, hre, hC1, hHR, hb0, hcoef, hbp, hbn, heul, hentire,
-    fun w hw => ?_⟩
+  refine ⟨C₁, b, hC1, hHR, hb0, hcoef, hbp, hbn, heul, hentire, fun w hw => ?_⟩
   -- the Mellin transform, term by term
   set σ := w.re with hσ
   have hw' : |ν.re| < w.re + 1 / 2 := by rw [hνre, abs_zero]; linarith
@@ -259,5 +264,26 @@ theorem wave_lambda : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁
   have hsum := summable_lseries hb0 hbn (u := w - 1 / 2) (by simp; linarith)
   rw [hsum.tsum_eq_zero_add]
   simp [hb0]
+
+end HeckeWave
+
+/-- **The completed `L`-function of the wave**, for the wave of `exists_hecke_wave` (`HeckeWave.lambda`). -/
+theorem wave_lambda : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁ : ℂ) (b : ℕ → ℂ),
+    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ (∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0) ∧
+    (∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) ∧
+    (∀ z : UpperHalfPlane, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) ∧
+    (∀ z : UpperHalfPlane, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧ s.re = 1 / 2 ∧
+    C₁ ≠ 0 ∧ HeckeRec b ∧ b 0 = 0 ∧
+    (∀ n : ℕ, 0 < n → ∀ y : ℝ, 0 < y → coeffLine ψ n y = C₁ * b n * prof (s - 1 / 2) (freq n) y) ∧
+    (∀ p : ℕ, p.Prime → b p = lam p / (√(p : ℝ) : ℂ)) ∧ (∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) ∧
+    (∀ w : ℂ, 4 < w.re →
+      ∏' p : Nat.Primes, (1 - b p * (p : ℂ) ^ (-w) + ((p : ℂ) ^ (-w)) ^ 2)⁻¹ = ∑' n : ℕ, b n * (n : ℂ) ^ (-w)) ∧
+    (∀ w : ℂ, DifferentiableAt ℂ (mellin (gx ψ)) w) ∧
+    ∀ w : ℂ, 9 / 2 < w.re →
+      mellin (gx ψ) w = 4 * π * I * C₁ * ((2 * π : ℝ) : ℂ) ^ (-(w + 1 / 2)) * besselMellin (s - 1 / 2) (w + 1 / 2) *
+        ∑' n : ℕ, b n * (n : ℂ) ^ (-(w - 1 / 2)) := by
+  obtain ⟨ψ, s, lam, h, -⟩ := exists_heckeWave
+  obtain ⟨C₁, b, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := h.lambda
+  exact ⟨ψ, s, lam, C₁, b, h.smooth, h.ne, h.inv, h.odd, h.lap, h.half, h1, h2, h3, h4, h5, h6, h7, h8, h9⟩
 
 end RH.BilliardBound

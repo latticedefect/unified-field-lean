@@ -11,9 +11,10 @@ For `b : ℕ → ℂ` with `b 1 = 1` and Hecke's recursion `b(p) b(n) = b(pn) + 
 * `HeckeRec.local_hasSum`: `∑_e b(p^e) X^e = (1 − b(p) X + X²)⁻¹` for `p³|X| < 1`.
 * `HeckeRec.euler`: `∑ b(n) n^{−s} = ∏_p (1 − b(p) p^{−s} + p^{−2s})⁻¹` for `Re s > 4` (Mathlib's `eulerProduct_tprod`).
 
-For the wave (`wave_euler`): the first coefficient `C_1` is nonzero (otherwise the recursion kills every `C_n` and the
-Fourier series `wave_fourier` makes `ψ = 0`), `b(n) = C_n/C_1` satisfies the recursion with `b(p) = λ_p/√p`, and
-`|b(p)| ≤ (p + 1)/√p ≤ 2√p` (Hecke's trivial bound), so the wave's `L`-series is the Euler product above.
+For every odd Hecke wave (`HeckeWave.euler`; `wave_euler` for the wave of `exists_hecke_wave`): the first coefficient
+`C_1` is nonzero (otherwise the recursion kills every `C_n` and the Fourier series `wave_hasSum` makes `ψ = 0`),
+`b(n) = C_n/C_1` satisfies the recursion with `b(p) = λ_p/√p`, and `|b(p)| ≤ (p + 1)/√p ≤ 2√p` (Hecke's trivial bound),
+so the wave's `L`-series is the Euler product above.
 
 On the proof path: this is the global object that glues the local factors of Hartnoll–Yang's eq. 117. Their GL₁ glue forces
 `b(p) = 2cos(ε log p)` at every prime (`RH.Glue.gl1_glue`), which would make this product `ζ(s − iε)ζ(s + iε)`; the
@@ -327,22 +328,27 @@ theorem wave_hasSum {ψ : ℂ → ℂ} (hsm : ∀ n : ℕ, ContDiffOn ℝ n ψ u
   simp only [hfc] at h
   exact h
 
-/-- **The wave's `L`-function is an Euler product.** For the wave of `exists_hecke_wave`, `s = ½ + iε`: there are `C₁ ≠ 0`
-and `b : ℕ → ℂ` with Hecke's recursion (`HeckeRec`), `a_n(y) = C₁ b(n) √y K_{s−½}(2π n y)` for `n ≥ 1`,
-`b(p) = λ_p/√p`, `|b(n)| ≤ n³`, and for `Re w > 4`
-`∑ b(n) n^{−w} = ∏_p (1 − b(p) p^{−w} + p^{−2w})⁻¹`. -/
-theorem wave_euler : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁ : ℂ) (b : ℕ → ℂ),
-    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ (∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0) ∧
-    (∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) ∧
-    (∀ z : UpperHalfPlane, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) ∧
-    (∀ z : UpperHalfPlane, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧ s.re = 1 / 2 ∧
+namespace HeckeWave
+
+variable {ψ : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (h : HeckeWave ψ s lam)
+include h
+
+/-- **The `L`-function of an odd Hecke wave is an Euler product.** There are `C₁ ≠ 0` and `b : ℕ → ℂ` with Hecke's
+recursion (`HeckeRec`), `a_n(y) = C₁ b(n) √y K_{s−½}(2π n y)` for `n ≥ 1`, `b(p) = λ_p/√p`, `|b(n)| ≤ n³`, and for
+`Re w > 4` `∑ b(n) n^{−w} = ∏_p (1 − b(p) p^{−w} + p^{−2w})⁻¹`. -/
+theorem euler : ∃ (C₁ : ℂ) (b : ℕ → ℂ),
     C₁ ≠ 0 ∧ HeckeRec b ∧ b 0 = 0 ∧
     (∀ n : ℕ, 0 < n → ∀ y : ℝ, 0 < y → coeffLine ψ n y = C₁ * b n * prof (s - 1 / 2) (freq n) y) ∧
     (∀ p : ℕ, p.Prime → b p = lam p / (√(p : ℝ) : ℂ)) ∧
     (∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) ∧
     ∀ w : ℂ, 4 < w.re →
       ∏' p : Nat.Primes, (1 - b p * (p : ℂ) ^ (-w) + ((p : ℂ) ^ (-w)) ^ 2)⁻¹ = ∑' n : ℕ, b n * (n : ℂ) ^ (-w) := by
-  obtain ⟨ψ, s, lam, C, hsm, hne, hinv, hodd, hlap, hre, hreal, hbd, hcoef, hrec⟩ := wave_coeff_numbers
+  obtain ⟨C, hcoef, hrec⟩ := h.coeff_numbers
+  have hsm := h.smooth
+  have hne := h.ne
+  have hinv := h.inv
+  have hodd := h.odd
+  have hbd : ∀ p : ℕ, p.Prime → ‖lam p‖ ≤ p + 1 := fun p hp => h.lam_le hp
   -- the recursion at a natural number
   have hrecN : ∀ p : ℕ, p.Prime → ∀ m : ℕ, 0 < m →
       lam p * C m = (√(p : ℝ) : ℂ) * (C ((p * m : ℕ) : ℤ) + if p ∣ m then C ((m / p : ℕ) : ℤ) else 0) := by
@@ -444,9 +450,27 @@ theorem wave_euler : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁ 
     have h1 : (1 : ℝ) ≤ p := by exact_mod_cast hp.one_lt.le
     have := hbd p hp
     nlinarith
-  refine ⟨ψ, s, lam, C 1, b, hsm, hne, hinv, hodd, hlap, hre, hC1, hHR, hb0, fun n hn y hy => ?_, hbp,
-    hHR.norm_le hbound, fun w hw => hHR.euler hb0 hbound hw⟩
+  refine ⟨C 1, b, hC1, hHR, hb0, fun n hn y hy => ?_, hbp, hHR.norm_le hbound, fun w hw => hHR.euler hb0 hbound hw⟩
   rw [hcoef n (by exact_mod_cast hn.ne') y hy, hbn n hn]
   field_simp
+
+end HeckeWave
+
+/-- **The wave's `L`-function is an Euler product**, for the wave of `exists_hecke_wave`, `s = ½ + iε`
+(`HeckeWave.euler`). -/
+theorem wave_euler : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (C₁ : ℂ) (b : ℕ → ℂ),
+    (∀ n : ℕ, ContDiffOn ℝ n ψ upper) ∧ (∃ p ∈ table, ψ (p.1 + p.2 * I) ≠ 0) ∧
+    (∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) ∧
+    (∀ z : UpperHalfPlane, ψ (-(starRingEnd ℂ) (z : ℂ)) = -ψ z) ∧
+    (∀ z : UpperHalfPlane, RH.Paths.Scattering.hypLap ψ z = RH.SelbergHalf.lap 2 s * ψ z) ∧ s.re = 1 / 2 ∧
+    C₁ ≠ 0 ∧ HeckeRec b ∧ b 0 = 0 ∧
+    (∀ n : ℕ, 0 < n → ∀ y : ℝ, 0 < y → coeffLine ψ n y = C₁ * b n * prof (s - 1 / 2) (freq n) y) ∧
+    (∀ p : ℕ, p.Prime → b p = lam p / (√(p : ℝ) : ℂ)) ∧
+    (∀ n : ℕ, 0 < n → ‖b n‖ ≤ (n : ℝ) ^ 3) ∧
+    ∀ w : ℂ, 4 < w.re →
+      ∏' p : Nat.Primes, (1 - b p * (p : ℂ) ^ (-w) + ((p : ℂ) ^ (-w)) ^ 2)⁻¹ = ∑' n : ℕ, b n * (n : ℂ) ^ (-w) := by
+  obtain ⟨ψ, s, lam, h, -⟩ := exists_heckeWave
+  obtain ⟨C₁, b, h1, h2, h3, h4, h5, h6, h7⟩ := h.euler
+  exact ⟨ψ, s, lam, C₁, b, h.smooth, h.ne, h.inv, h.odd, h.lap, h.half, h1, h2, h3, h4, h5, h6, h7⟩
 
 end RH.BilliardBound

@@ -248,6 +248,13 @@ import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 #print axioms RH.BilliardBound.integrableOn_pySq_table
 #print axioms RH.BilliardBound.integrable_coeff_sq
 #print axioms RH.BilliardBound.wave_coeff_numbers
+#print axioms RH.BilliardBound.HeckeWave.continuous_upper
+#print axioms RH.BilliardBound.HeckeWave.oddW
+#print axioms RH.BilliardBound.HeckeWave.walls
+#print axioms RH.BilliardBound.HeckeWave.half
+#print axioms RH.BilliardBound.HeckeWave.lam_le
+#print axioms RH.BilliardBound.HeckeWave.coeff_numbers
+#print axioms RH.BilliardBound.exists_heckeWave
 #print axioms RH.BilliardBound.isOpen_halfStrip
 #print axioms RH.BilliardBound.measurableSet_halfStrip
 #print axioms RH.BilliardBound.measurable_im_rpow
@@ -274,6 +281,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 #print axioms RH.BilliardBound.wave_coeff_odd
 #print axioms RH.BilliardBound.wave_hasSum
 #print axioms RH.BilliardBound.wave_euler
+#print axioms RH.BilliardBound.HeckeWave.euler
 #print axioms RH.BilliardBound.fc_deriv_mul
 #print axioms RH.BilliardBound.gx_hasSum_int
 #print axioms RH.BilliardBound.gx_hasSum
@@ -287,12 +295,15 @@ import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 #print axioms RH.BilliardBound.besselNormConst_nonneg
 #print axioms RH.BilliardBound.summable_lseries
 #print axioms RH.BilliardBound.wave_lambda
+#print axioms RH.BilliardBound.HeckeWave.lambda
 #print axioms RH.BilliardBound.two_cos_eq
 #print axioms RH.BilliardBound.eisenstein_euler
 #print axioms RH.BilliardBound.Gamma_ne_zero_of_re_pos
 #print axioms RH.BilliardBound.differentiableAt_Gamma_of_re_pos
 #print axioms RH.BilliardBound.wave_no_eisenstein
 #print axioms RH.BilliardBound.wave_no_global_character
+#print axioms RH.BilliardBound.HeckeWave.no_eisenstein
+#print axioms RH.BilliardBound.HeckeWave.no_global_character
 #print axioms RH.BilliardBound.det_toR
 #print axioms RH.BilliardBound.im_rho
 #print axioms RH.BilliardBound.re_rho_of_bottom
