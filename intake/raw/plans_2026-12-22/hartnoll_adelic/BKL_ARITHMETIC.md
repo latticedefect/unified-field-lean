@@ -87,8 +87,9 @@ Kneser operator and a mass gap.
 2. **[Lean] + [tested]** The Schwarzschild epoch is `u = 1` with `j = 1728` (`kasner_one`, `schwarzschild_j`).
    - Its curve is `y² = x³ − x`, which is 32a2: CM by `ℤ[i]`, rank 0, `L(E, 1) = Ω/8`.
    - Its next epoch is `u − 1 = 0`, the flat epoch (`kasner_zero`), and the orbit ends there.
-3. **[tested]** The other rational CM `j` at least 1728 are `j(−u) ≥ 1728` for `u > 0`, with equality only at `u = 1`
-   (`scratch/bkl_cm_epochs.out`).
+3. **[Lean]** The other rational CM `j` at least 1728 (`RH.BilliardBound.epoch8_periodic`, `epoch12_periodic`, `epoch16_periodic`,
+   `epoch28_periodic` in `CMEpochs.lean`; first found in `scratch/bkl_cm_epochs.out`). Each `u ≥ 1` is the only one with its `j`, and
+   `bkl_cycle` gives the period. That these `j` are CM is cited, not proved.
 
    | `D` | `j` | `u` | its field | continued fraction | multiplier per period |
    |---|---|---|---|---|---|
@@ -97,11 +98,13 @@ Kneser operator and a mass gap.
    | −16 | 287496 | `16 + 12√2` | `ℚ(√2)` | `1, 32, …` | `(1 + √2)⁴` |
    | −28 | 16581375 | `127 + 48√7 = (8 + 3√7)²` | `ℚ(√7)` | `1, 252, …` | `(8 + 3√7)²` |
 
-   - So every CM epoch past Schwarzschild is a periodic universe. Its Lyapunov exponent per period is `2 log ε`, with `ε` a fundamental
-     unit, and its orbit is a closed geodesic of the modular surface. It is one of the Euler factors of `Z(s)` in §1.
+   - So every CM epoch past Schwarzschild is a periodic universe. The cycle's matrix `!![a + 1, a; 1, 1]` is in `SL(2, ℤ)` with
+     eigenvalue `x + 1` (`cycleMatrix_det`, `cycleMatrix_eigen`), the multiplier above. Its orbit is a closed geodesic of the
+     modular surface. That these units are fundamental is not proved here. It is one of the Euler factors of `Z(s)` in §1.
    - The reason `u` is quadratic: `λ = −u` lies in the 2-division field of the CM curve, and for these four it is real quadratic.
    - Not found in either paper; not searched in the literature.
-4. **[tested] The golden universe** `u = φ` has one epoch per era, period 1.
+4. **[Lean] + [tested] The golden universe** `u = φ` has one epoch per era, period 1: `bkl φ = φ`, `j(−φ) = 2048`, exponents
+   `(−1/(2φ), 1/2, φ/2)` (`RH.BilliardBound.golden_epoch`).
    - `j(−φ) = 2048 = 2¹¹`, a rational `j`, though `u` is not rational.
    - `E_{−φ}` over `ℚ(√5)` is the twist of 200b1 by `−(5 + √5)/10`.
    - 200b1 has rank 1 and analytic rank 1.
@@ -184,9 +187,8 @@ Kneser operator and a mass gap.
 ## Candidates to build (none started)
 
 1. **The Gauss measure at `s = 1`.** `L₁(1/(1 + z)) = 1/(1 + z)`, a telescoping sum, together with the operator `L_s` as a definition.
-2. **The CM epochs are periodic.**
-   - `u = 2 + 2√2` has the BKL orbit `[1, 4]` repeating, with multiplier `(1 + √2)²`; likewise the other three.
-   - This is algebra over `ℚ(√d)` with `kasner_cubic` at `j = 8000, 54000, 287496, 16581375`.
+2. **The CM epochs are periodic.** Built 2026-12-23: `Vendor/Whole/Dec22/HartnollAdelic/CMEpochs.lean`. Left: that the
+   multipliers are powers of fundamental units (Mathlib's `Pell.IsFundamental`), and that the four `j` are CM.
 3. **Hartnoll–Yang at level `N`.** The partition function as the trace of Brandt-matrix powers on the record's 167 data.
 
 ## Not read

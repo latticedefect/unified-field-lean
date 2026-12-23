@@ -37,6 +37,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet
 import Vendor.Whole.Dec22.HartnollAdelic.RankinTheta
 import Vendor.Whole.Dec22.HartnollAdelic.SymSqCompleted
 import Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke
+import Vendor.Whole.Dec22.HartnollAdelic.CMEpochs
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -596,3 +597,23 @@ import Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke
 #print axioms RH.BilliardBound.heckeOfDirichlet
 #print axioms RH.BilliardBound.dirichletCriticalLine_openai
 #print axioms RH.BilliardBound.generalizedRH_openai
+#print axioms RH.BilliardBound.bkl_of_two_le
+#print axioms RH.BilliardBound.bkl_of_lt_two
+#print axioms RH.BilliardBound.bkl_kasner
+#print axioms RH.BilliardBound.bkl_era_succ
+#print axioms RH.BilliardBound.bkl_era
+#print axioms RH.BilliardBound.bkl_cycle
+#print axioms RH.BilliardBound.cycleMatrix_eq
+#print axioms RH.BilliardBound.cycleMatrix_det
+#print axioms RH.BilliardBound.cycleMatrix_trace
+#print axioms RH.BilliardBound.cycleMatrix_eigen
+#print axioms RH.BilliardBound.jLegendre_neg
+#print axioms RH.BilliardBound.jLegendre_neg_eq_iff
+#print axioms RH.BilliardBound.legendre_neg_isElliptic
+#print axioms RH.BilliardBound.legendre_neg_j
+#print axioms RH.BilliardBound.schwarzschild_next
+#print axioms RH.BilliardBound.epoch8_periodic
+#print axioms RH.BilliardBound.epoch12_periodic
+#print axioms RH.BilliardBound.epoch16_periodic
+#print axioms RH.BilliardBound.epoch28_periodic
+#print axioms RH.BilliardBound.golden_epoch

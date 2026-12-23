@@ -24,7 +24,12 @@ hartnolds work".
   - 2026-12-23: both read again in full from the arXiv LaTeX, their numbers recomputed ("Second reading" in each; PDFs now
     in `literature/papers/`), and read speculatively against the record in `BKL_ARITHMETIC.md`: the bounces are the Gauss
     map, whose transfer determinant vanishes at the Maass waves and at the Riemann zeros halved (quick test
-    `scratch/bkl_mayer_zeros.out`); the CM epochs are periodic universes (`scratch/bkl_cm_epochs.out`). No Lean.
+    `scratch/bkl_mayer_zeros.out`); the CM epochs are periodic universes (`scratch/bkl_cm_epochs.out`).
+  - The CM epochs in Lean (Tom: "CM epochs periodic"): `Vendor/Whole/Dec22/HartnollAdelic/CMEpochs.lean`, namespace
+    `RH.BilliardBound`, 24 theorems, standard axioms (`axioms.out`). BKL's map `bkl` on `kasner`'s parameter, its eras and
+    cycles (`bkl_era`, `bkl_cycle`, `cycleMatrix_eigen`), and the epochs of `j = 1728, 8000, 54000, 287496, 16581375, 2048`
+    (`schwarzschild_next`, `epoch8_periodic` … `epoch28_periodic`, `golden_epoch`). Joins `hz_bounce`, `kasner_inv` and
+    `kasner_cubic` to `RH.CMCorners.jLegendre` and `legendreCurve`; no route.
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 
