@@ -11,6 +11,9 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveMellin
   `0`), and for `Re w > 9/2`, `Λ(w) = 4πi C₁ (2π)^{−(w+½)} M(w + ½) L(w − ½)` with `L(u) = ∑ b(n) n^{−u}` and
   `M(z) = 2^{z−1} Γ((z + ν)/2) Γ((z − ν)/2)`, `ν = s − ½`.
 
+* `mellin_gx_fe`, `HeckeWave.fe`: `Λ(w) = −Λ(2 − w)` (substituting `y ↦ 1/y` in `gx_S`), so `Λ(1) = 0`
+  (`HeckeWave.lambda_one`); in `Λ(w) = G(w) L(w − ½)` the centre `w = 1` corresponds to `L` at `½`.
+
 On the proof path: `Λ` continues the wave's `L`-function to the whole plane; `WaveNoGlue.lean` uses it to show that the
 wave cannot carry the Eisenstein eigenvalues a GL₁ glue of Hartnoll–Yang's eq. 117 would force.
 -/
@@ -98,6 +101,23 @@ theorem summable_lseries {b : ℕ → ℂ} (hb0 : b 0 = 0) (hbn : ∀ n : ℕ, 0
       _ = (n : ℝ) ^ (3 - u.re) := by
           rw [sub_eq_add_neg, Real.rpow_add hn]
           norm_cast
+
+/-- **The functional equation**: `Λ(w) = −Λ(2 − w)` for every `w`, where `Λ(w) = ∫₀^∞ ∂_x ψ(iy) y^{w−1} dy`, for every
+smooth `SL₂(ℤ)`-invariant `ψ`: substitute `y ↦ 1/y` in `∂_x ψ(iy) = −y⁻² ∂_x ψ(i/y)` (`gx_S`). -/
+theorem mellin_gx_fe {ψ : ℂ → ℂ} (hsm : ∀ n : ℕ, ContDiffOn ℝ n ψ upper)
+    (hinv : ∀ (γ : SL(2, ℤ)) (z : UpperHalfPlane), ψ (γ • z : UpperHalfPlane) = ψ z) (w : ℂ) :
+    mellin (gx ψ) w = -mellin (gx ψ) (2 - w) := by
+  have hneg : ∀ (g : ℝ → ℂ) (u : ℂ), mellin (fun t => -g t) u = -mellin g u := fun g u => by
+    simp only [mellin, smul_neg, integral_neg]
+  have h1 : mellin (gx ψ) w = mellin (fun t : ℝ => (t : ℂ) ^ (-2 : ℂ) • -gx ψ t⁻¹) w := by
+    refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
+    have ht0 : (0 : ℝ) < t := ht
+    simp only
+    rw [gx_S hsm hinv ht0, Complex.cpow_neg, Complex.cpow_two, smul_eq_mul, smul_eq_mul, smul_eq_mul]
+    ring
+  rw [h1, mellin_cpow_smul, hneg, mellin_comp_inv]
+  congr 2
+  ring
 
 namespace HeckeWave
 
@@ -264,6 +284,16 @@ theorem lambda : ∃ (C₁ : ℂ) (b : ℕ → ℂ),
   have hsum := summable_lseries hb0 hbn (u := w - 1 / 2) (by simp; linarith)
   rw [hsum.tsum_eq_zero_add]
   simp [hb0]
+
+/-- **The functional equation of an odd Hecke wave's completed `L`-function**: `Λ(w) = −Λ(2 - w)` (`mellin_gx_fe`). -/
+theorem fe (w : ℂ) : mellin (gx ψ) w = -mellin (gx ψ) (2 - w) :=
+  mellin_gx_fe h.smooth h.inv w
+
+/-- **The central value vanishes**: `Λ(1) = 0`, at `w = 1`, the fixed point of `w ↦ 2 − w`. -/
+theorem lambda_one : mellin (gx ψ) 1 = 0 := by
+  have := h.fe 1
+  rw [show (2 : ℂ) - 1 = 1 by norm_num] at this
+  linear_combination this / 2
 
 end HeckeWave
 

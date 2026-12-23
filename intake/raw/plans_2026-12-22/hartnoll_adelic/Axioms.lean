@@ -296,6 +296,9 @@ import Vendor.Whole.Dec22.HartnollAdelic.ShimuraMellin
 #print axioms RH.BilliardBound.summable_lseries
 #print axioms RH.BilliardBound.wave_lambda
 #print axioms RH.BilliardBound.HeckeWave.lambda
+#print axioms RH.BilliardBound.mellin_gx_fe
+#print axioms RH.BilliardBound.HeckeWave.fe
+#print axioms RH.BilliardBound.HeckeWave.lambda_one
 #print axioms RH.BilliardBound.two_cos_eq
 #print axioms RH.BilliardBound.eisenstein_euler
 #print axioms RH.BilliardBound.Gamma_ne_zero_of_re_pos

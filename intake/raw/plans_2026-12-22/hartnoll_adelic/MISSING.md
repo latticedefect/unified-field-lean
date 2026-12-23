@@ -104,7 +104,7 @@ The chain for the wave `ψ` of `exists_hecke_wave`, eigenvalue `s(1 − s)`, `s 
 - `wave_coeff_numbers`: `λ_p C_n = √p (C_{np} + [p ∣ n] C_{n/p})` at every prime.
 
 F5 is `WaveEuler.lean`: `C_1 ≠ 0`, and `∑ b(n) n^{−w} = ∏_p (1 − b(p)p^{−w} + p^{−2w})⁻¹` for `Re w > 4` (`wave_euler`).
-F6 is `WaveMellin.lean`, `WaveLambda.lean`, `WaveNoGlue.lean`. `Λ` is entire and is the Γ factors times `L` (`wave_lambda`). Eisenstein coefficients would put `ζ`'s pole into `Λ` (`wave_no_eisenstein`), so no GL₁ glue exists at every prime (`wave_no_global_character`). **A1 is closed.**
+F6 is `WaveMellin.lean`, `WaveLambda.lean`, `WaveNoGlue.lean`. `Λ` is entire and is the Γ factors times `L` (`wave_lambda`), with `Λ(w) = −Λ(2 − w)` (`HeckeWave.fe`) and `Λ(1) = 0` (`HeckeWave.lambda_one`). Eisenstein coefficients would put `ζ`'s pole into `Λ` (`wave_no_eisenstein`), so no GL₁ glue exists at every prime (`wave_no_global_character`). **A1 is closed.**
 The whole chain holds for every odd Hecke wave, with the wave's properties as hypotheses (`HeckeWave`): `HeckeWave.coeff_numbers`, `HeckeWave.euler`, `HeckeWave.lambda`, `HeckeWave.no_eisenstein`, `HeckeWave.no_global_character`. `Re s = ½` and `|λ_p| ≤ p + 1` are proved from those properties (`HeckeWave.half`, `HeckeWave.lam_le`), not assumed.
 All are standard axioms.
 

@@ -153,8 +153,10 @@ Then the continuation, and the answer to Hartnoll–Yang's eq. 117 (Tom: "Build 
   `p^{σ+iε}p^{−σ}e^{iθ_p} = 1` at every prime (`wave_no_global_character`). That is the global-character question of their
   eq. 117, answered for every odd Hecke wave (below).
 
-Not built: the functional equation `Λ(w) = −Λ(2 − w)` (it follows from `gx_S` the same way, and was not needed); the
-critical-strip zeros of `L`.
+The functional equation, built after that (Tom: "yeah continue please"): `Λ(w) = −Λ(2 − w)` for every `w` and every smooth
+`SL₂(ℤ)`-invariant `ψ` (`mellin_gx_fe`: substitute `y ↦ 1/y` in `gx_S`, with Mathlib's `mellin_comp_inv` and
+`mellin_cpow_smul`, which need no convergence), so for every odd Hecke wave (`HeckeWave.fe`) and `Λ(1) = 0` at the fixed
+point of `w ↦ 2 − w` (`HeckeWave.lambda_one`). 3 theorems, standard axioms. Not built: the critical-strip zeros of `L`.
 
 The chain restated for every odd Hecke wave (Tom: "Restate it"): `HeckeWave ψ s lam` in `WaveCoeff.lean` takes the
 wave's properties as hypotheses. They are: `ψ` smooth on the upper half plane, of finite energy on the table and not zero
