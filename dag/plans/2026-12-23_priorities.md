@@ -59,6 +59,9 @@ The counts are Lean folders / notes that name the idea.
    - Today it is needed by the CM epochs, by Hartnoll–Yang at level `N`, and by Gross's CM states.
    - First read `Ports/GrhCompact/Lib/Shimura` (a simple trace formula, `MarkedEqDefinite`, and `CongruenceRelation`, for unitary
      groups over CM fields) for pieces that carry over.
+   - Its Deuring, Eichler–Shimura, toric-part and Weil pieces are already stated here as the Fermat tree's theorems,
+     `RHIntake.FLTInputs.*`, proved upstream at our pin. `DeuringEvery` is one of them. Their proofs are not in the tree, by
+     Tom's "Statements only" of 2026-11-19 (`2026-12-23_missing_joins.md` §1).
 10. **Siegel–Weil and Eichler's commutation relation**, giving `CountCL`, then `CLSpectrum`, then the rank-16 holonomy (13/19). This
     is the `eichler_relation` folder.
 11. **Spectral theory of `SL(2, ℤ)\ℍ`** (trace formula 24/43, Eisenstein series 23/16):
