@@ -7,7 +7,8 @@ Read for the same request as `READING_ADELIC.md` (Tom, 2026-12-22). 30 Nov 2026,
   figures (images) and the reference list.
 - The equation list in the table was first printed by a fetch agent from arXiv's HTML. I checked each row against the PDF
   text on reading; the one correction is in the (2.15)–(2.17) row.
-- The PDF is not kept in the repository. Lean names were read off the tree on 2026-12-22.
+- The PDF is `literature/papers/hartnoll2026veiledbkl.pdf` (added 2026-12-23). It was read again in full that day from the arXiv
+  LaTeX source, with Figs. 2, 3, 5, 13 and 14; see "Second reading" at the end. Lean names were read off the tree on 2026-12-22.
 
 ## What the paper does
 
@@ -60,8 +61,9 @@ Read for the same request as `READING_ADELIC.md` (Tom, 2026-12-22). 30 Nov 2026,
   `p_t = 1` (an inner-horizon regime). There is no inner horizon (App. A, from the conservation law (A.7)); this is mass
   inflation.
 - **§3.3–3.6.** Only the first magnetic veil is on the physical sheet; the later ones (Table 1) are not. Electric bounces give no
-  veil in this Kasner frame. The overdamped modes' spacing `π/𝒵_I` with `𝒵_I = −2 Im 𝒵_cut` is posited (3.34) and checked
-  numerically (App. C: `≈ 661.5 T`), not derived.
+  veil in this Kasner frame. The overdamped modes' spacing `π/𝒵_I` with `𝒵_I = −2 Im 𝒵_cut` comes from the thermal product formula and the known
+  large-`ω` decay, once a family with linear spacing (3.34) is assumed; it is checked numerically (App. C: `≈ 661.5 T`). A direct WKB derivation
+  is left open.
 - **§5.3–5.4.** The double zero of `W²` at each bounce forces at least two zeros of the one-point function in `μ`. By (5.38)
   `μ` is a clock conjugate to proper time to the singularity. The ratio of the first two zeros fixes `u` (Fig. 11), and
   the paper recovers `u` for four bounces of its numerical interior.
@@ -75,3 +77,33 @@ Read for the same request as `READING_ADELIC.md` (Tom, 2026-12-22). 30 Nov 2026,
   (`kasner_cubic`; `NOTES.md` stitches 9, 11, 12).
 - Its §6 cites the same octonionic `ℍ⁹` rung that `RH.WallLattice` (`E₈ ⊕ U` in `E₁₀`) and `RH.FluxQuaternion` work on.
 - Nothing in it bears on a hypothesis of a door.
+
+## Second reading (2026-12-23): what the bounce does, and the paper's numbers recomputed
+
+**The veil in one line.** During a magnetic bounce `z q′ = (q − q_in)(q − q_out)/q` with `q = h/z³` (from eq. 3.23). The two Kasner epochs are
+the zeros of the right side; the veil is its pole `q = 0`, where `z − z_v ∝ q²`. An electric bounce keeps `q` constant, so it has none.
+
+**The veil's position in Khalatnikov–Lifshitz's `u`** (mine; eq. 3.27 with `q_in/q_out = ((u + 1)/(u − 1))²`): with
+`L = log((u + 1)/(u − 1))` and `k = ½(u + 1/u)`,
+`log z_v = log z_m + kL − log sinh L + iπ(u − 1)²(2n + 1)/(4u)`.
+In the coordinate of eq. 5.31 it is `tanh σ = k`, that is `σ = L + iπ/2`, while the double zero of `W²` is at the real point `σ = 0`. So the
+two-point function's obstruction and the one-point function's zeros are two different points of the same solution.
+
+**The bounces are a continued fraction.** The paper names Kasner eras but not the map. From `q_in/q_out` of bounce M2 alone, the step
+`u ↦ u − 1`, then `1/(u − 1)` when `u − 1 < 1` (`hz_bounce`, `kasner_inv`), gives
+`1.4787, 2.0891, 1.0891, 11.2199, 10.2199, …, 2.2199`; Table 1's M3–M7 are `10.2199, 8.2199, 6.2199, 4.2199, 2.2199`. Three electric bounces
+separate M2 from M3 (Fig. 2, lower plot), then the walls alternate, so `u` drops by 2 between magnetic ones. The four values of Fig. 14, read
+by eye, follow it too (`1.59 → 1.69`, `1.67 → 1.49`). The map itself is BKL's and well known; what is checked here is that Table 1 obeys it.
+
+**Zeros of the one-point function are not like zeros of `ζ`.** They come in pairs (sometimes fours), one group per bounce, from the double zero
+of `W²`; no primes enter. The bounce scales grow doubly exponentially (`hartnoll2026hearsingularity.md`, eq. 4.22: `log log n_(m) ~ m/log m`), so if
+`μ` follows the same clock the count up to `μ` grows only like `log log μ` up to logarithms, against `(T/2π) log T` for `ζ`. This is an
+inference, not in the paper.
+
+**Quick test** `scratch/hz_veiled_check.py` / `.out` (not a receipt):
+- Table 1's seven veils M2–M7 from eq. 3.27 and from the formula in `u`. M1 is not tested: the paper gives a larger error there.
+- `R = 0` and `W²` of eq. 5.34 for the bounce metric; `k` of eq. 5.28; the exact Schwarzschild `O(μ)` (eq. 5.16) at `μ = 3` against its integral.
+- `T = 0.221195` from the horizon data; `π/(T𝒵_I) = 661.500`; the leading WKB frequencies against Table 2, gap `1.9 %, 0.8 %, 0.3 %` at
+  `n = 20, 40, 80`.
+- Inverting eq. 5.38 (incident wave only): two zeros at `u = 2.19`, four at `u = 1.48`, as in Fig. 10; the large-`μ` limit is within `1.3 %` and
+  `0.1 %` of the Kasner ratio.

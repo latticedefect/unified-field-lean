@@ -12,7 +12,8 @@ reading: this one (18 Dec 2026, CC BY 4.0, 57 pages, 213 numbered equations) and
   PDF text on reading. Eqs. 190–213 are from my reading.
 - No equation of the agent's list was wrong. The additions from my reading are below the tables ("Read in full: what the
   first pass did not have").
-- The PDF is not kept in the repository.
+- The PDF is `literature/papers/hartnoll2026adelicsigma.pdf` (added 2026-12-23). It was read again in full that day from the arXiv
+  LaTeX source, with Figs. 10, 12 and 14; see "Second reading" at the end.
 - "—" means: not used in the record. Lean names were read off the tree on 2026-12-22.
 
 ## What the paper does
@@ -148,3 +149,24 @@ reading: this one (18 Dec 2026, CC BY 4.0, 57 pages, 213 numbered equations) and
 - **App. D.** The proof of eq. 106, `X′ = G(𝔸)/(T(ℝ) × ∏_p G(ℤ_p))`. The bound (210)–(212) behind `s⋆ ≈ 1.8685`.
 - **App. E.** The zeta model at `s < 1` is defined by continuing the momentum-space propagator (213) and then
   transforming back. At `s = ½` that propagator decays like `e^{−|Δu′|/2}`.
+
+## Second reading (2026-12-23): the argument in one paragraph, and its numbers recomputed
+
+**The argument.** Gauging `G(ℚ)` lets every position on every tree be moved to the origin, so only the gauge links are left: one
+primitive Hurwitz integer `q` per time step, at cost `N(q)^{−s}`, turning the rotor by `q̂`. One time step is therefore the matrix
+`(ζ(2s)/24) ∑_{q prim} D^j(q̂)/N(q)^s`, which is the matrix of `L`-functions (eqs. 123–125; the transfer matrix is eq. 127); its eigenvectors are the `A₄`-invariant
+harmonics and its eigenvalues the `L_{ℓi}`. The tree picture explains each Euler factor; the averaging over the 24 units and the
+sum over `q` select which `λ_p` occur together. The sum converges for `s > 2`; everything on the critical line `s = 1 + iv` is by
+continuation.
+
+**What is proved, quoted, conjectured.** The evaluation of `Z_M` is a derivation. Deligne's bound, Jacquet–Langlands and
+multiplicity one are quoted. The large-`ℓ` averages (eqs. 137–145) adapt the CFKRS moment conjecture and are compared with
+numerics at `ℓ = 202`.
+
+**Quick test** `scratch/hy_adelic_check.py` / `.out` (not a receipt), from the Hurwitz integers alone:
+- `#{N q = p}/24 = 4, 6, 8, 12` at `p = 3, 5, 7, 11`.
+- The eigenvalues of `B_p` (eq. 174) give all 20 entries of Table 1, `a_2 = −8, 16, −64, 64, −128`, and no form at weights 4, 6, 12.
+- One time step at `ℓ = 6` (eqs. 123–125, `s = 5`, norms `≤ 12`) equals the `η(z)⁸η(2z)⁸` series to 15 digits.
+- `s⋆ = 1.868466` (eq. 212); `τ_c = 2.98865 × 10⁻³`, first jump to `v = 17.651` (eq. 159 and the text after eq. 160; Fig. 12); Kesten–McKay has mass 1 (eq. 198).
+- The constant `6/π²` of the variance (eqs. 142–143) is the diagonal's `½ ∏_{p>2}(1 + p^{−2})`: the `½` is the missing pole factor at the
+  ramified prime 2.

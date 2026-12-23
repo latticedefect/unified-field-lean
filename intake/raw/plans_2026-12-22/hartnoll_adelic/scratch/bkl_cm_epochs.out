@@ -1,0 +1,26 @@
+CM epochs (rational CM j >= 1728; j(-u) >= 1728 for u > 0, equality only at u = 1):
+  D = -4, j = 1728: u = 1 rational; orbit [1] -> u - 1 = 0, the flat epoch kasner 0: the orbit ends
+  D = -8, j = 8000: u = u^2 - 4*u - 4 = 4.8284271247, field Q(sqrt(2)), fundamental unit 1/2*a - 2, continued fraction digits [1, 4, 1, 4, 1, 4, 1, 4, 1, 4, 1, 4] ...
+      one period [1, 4]: matrix trace 6, multiplier x^2 - 6*x + 1 = 5.828427; fundamental unit^2 = 5.828427
+  D = -12, j = 54000: u = u^2 - 14*u + 1 = 13.9282032303, field Q(sqrt(3)), fundamental unit -1/4*a + 15/4, continued fraction digits [1, 12, 1, 12, 1, 12, 1, 12, 1, 12, 1, 12] ...
+      one period [1, 12]: matrix trace 14, multiplier x^2 - 14*x + 1 = 13.928203; fundamental unit^2 = 13.928203
+  D = -16, j = 287496: u = u^2 - 32*u - 32 = 32.9705627485, field Q(sqrt(2)), fundamental unit 1/12*a - 1/3, continued fraction digits [1, 32, 1, 32, 1, 32, 1, 32, 1, 32, 1, 32] ...
+      one period [1, 32]: matrix trace 34, multiplier x^2 - 34*x + 1 = 33.970563; fundamental unit^2 = 5.828427
+  D = -28, j = 16581375: u = u^2 - 254*u + 1 = 253.9960629311, field Q(sqrt(7)), fundamental unit 1/16*a - 255/16, continued fraction digits [1, 252, 1, 252, 1, 252, 1, 252, 1, 252, 1, 252] ...
+      one period [1, 252]: matrix trace 254, multiplier x^2 - 254*x + 1 = 253.996063; fundamental unit^2 = 253.996063
+
+The golden universe u = phi (one epoch per era, period 1):
+  j(-phi) = 2048
+  a curve over Q with j = 2048, minimal twist: (0, 1, 0, -3, -2) conductor 200 Cremona 200b1 rank 1 analytic rank 1 torsion 2
+  is E_{-phi}: y^2 = x(x-1)(x+phi) over Q(sqrt5) a twist of it: j = 2048: True ; twist parameter: -1/10*s5 - 1/2
+
+Schwarzschild u = 1: y^2 = x(x-1)(x+1) = x^3 - x: 32a2 rank 0 CM True -4 L(E,1) = 1/8 * Omega
+
+Hartnoll-Yang's gauged model at a prime level N: physical space = the class set of the maximal order of B(N, oo);
+its transfer matrix is the Brandt matrix; the alpha-states are the weight-2 newforms of level N.
+  N = 37: classes h = 3, elliptic curves of conductor N (label, analytic rank): [('37a1', 1), ('37b1', 0)]
+  N = 389: classes h = 33, elliptic curves of conductor N (label, analytic rank): [('389a1', 2)]
+  N = 5077: classes h = 423, elliptic curves of conductor N (label, analytic rank): [('5077a1', 3)]
+  N = 167: classes h = 15, elliptic curves of conductor N (label, analytic rank): []
+  N = 37: Brandt T2 eigenvalues (x - 3) * x * (x + 2)   a_2 of 37a, 37b: -2 0
+/usr/local/bin/sage bkl_cm_epochs.sage  6.32s user 0.64s system 99% cpu 6.983 total

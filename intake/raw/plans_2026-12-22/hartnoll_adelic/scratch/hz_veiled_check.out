@@ -1,0 +1,29 @@
+Table 1, eq. 3.27, and the same position written in the Khalatnikov-Lifshitz u:
+  log z_v - log z_m = k L - log sinh L + i pi (u-1)^2/(4u) (2n+1),  L = log((u+1)/(u-1)), k = (u+1/u)/2
+  M2 n=0: u = 1.4787  eq.3.27 15.377711+0.121700j  in u 15.377711+0.121700j  paper's numerics (15.37771+0.1216996j)
+  M3 n=0: u = 10.2199  eq.3.27 1050.137388+6.532777j  in u 1050.137388+6.532777j  paper's numerics (1050.137+6.532773j)
+  M4 n=0: u = 8.2199  eq.3.27 2473.978357+4.980678j  in u 2473.978357+4.980678j  paper's numerics (2473.978+4.980675j)
+  M5 n=0: u = 6.2199  eq.3.27 3904.402251+3.440602j  in u 3904.402251+3.440602j  paper's numerics (3904.403+3.440602j)
+  M6 n=0: u = 4.2199  eq.3.27 5356.493498+1.929651j  in u 5356.493498+1.929651j  paper's numerics (5356.494+1.929651j)
+  M7 n=0: u = 2.2199  eq.3.27 6899.757430+0.526531j  in u 6899.757430+0.526531j  paper's numerics (6899.757+0.5265313j)
+  M7 n=1: u = 2.2199  eq.3.27 6899.757430+1.579594j  in u 6899.757430+1.579594j  paper's numerics (6899.757+1.579594j)
+
+eq. 5.34: R = 0 for the bounce metric (|R| against |Ric|): [True, True, True]  W^2 / claimed W^2: [1.0, 0.9999999999999998, 1.0000000000000004]
+eq. 5.28: k, on sum p = 1: True
+
+eq. 5.16 exact Schwarzschild, mu = 3: integral (-4.277221286 - 2.166581132j)  formula (-4.277221286 - 2.166581132j)
+
+App. C: T from horizon data 0.22119514044864497   Im Z_QNM 1.11948844 against 1/(4T) = 1.1302237449382062
+  overdamped spacing pi/(T Z_I) = 661.5000942123063
+  n = 20: leading WKB omega/T 95.397-207.143j  paper's numerics (99.48355-208.7151j)  relative gap 0.0192
+  n = 40: leading WKB omega/T 191.070-417.332j  paper's numerics (194.9458-417.2907j)  relative gap 0.0084
+  n = 80: leading WKB omega/T 382.418-837.709j  paper's numerics (384.8294-836.3932j)  relative gap 0.0030
+
+Section 5.3, zeros of the one-point function of one ideal bounce (incident wave only, eq. 5.38 inverted):
+  u = 2.19: sign changes at mu/mu_0 = [4.579, 12.699]; F(400)/F(.02) = 1.0283, Kasner limits O_+/O_- = 1.0157
+  u = 1.48: sign changes at mu/mu_0 = [3.863, 9.841, 28.478, 30.138]; F(400)/F(.02) = 0.4611, Kasner limits O_+/O_- = 0.4616
+
+The bounces against the continued-fraction step (u -> u-1, and 1/(u-1) once u-1 < 1):
+  from M2 alone: [1.4787, 2.0891, 1.0891, 11.2199, 10.2199, 9.2199, 8.2199, 7.2199, 6.2199, 5.2199, 4.2199, 3.2199, 2.2199]
+  Table 1      : {'M2': 1.4787, 'M3': 10.2199, 'M4': 8.2199, 'M5': 6.2199, 'M6': 4.2199, 'M7': 2.2199}
+  Fig. 14, read by eye: E_y 1.59 -> 1.69 (E_x 1.67);  E_x 1.67 -> 1.49 (M2 1.48)

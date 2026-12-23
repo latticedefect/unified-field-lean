@@ -1,0 +1,25 @@
+Theorem 2.1, #norm-p / 24: {2: 1.0, 3: 4.0, 5: 6.0, 7: 8.0, 11: 12.0}
+
+Table 1: eigenvalues of B_p = (1/24) sum_{N q = p} D^{l/2}(q), as a_p = lambda_p p^{l/2}
+ weight  4: no form
+ weight  6: no form
+ weight  8: a_p = {2: np.float64(-8.0), 3: np.float64(12.0), 5: np.float64(-210.0), 7: np.float64(1016.0), 11: np.float64(1092.0)}  |lam_p| <= 2 sqrt p: True
+ weight 10: a_p = {2: np.float64(16.0), 3: np.float64(-156.0), 5: np.float64(870.0), 7: np.float64(-952.0), 11: np.float64(-56148.0)}  |lam_p| <= 2 sqrt p: True
+ weight 12: no form
+ weight 14: a_p = {2: np.float64(-64.0), 3: np.float64(-1836.0), 5: np.float64(3990.0), 7: np.float64(-433432.0), 11: np.float64(1619772.0)}  |lam_p| <= 2 sqrt p: True
+ weight 14: a_p = {2: np.float64(64.0), 3: np.float64(1236.0), 5: np.float64(-57450.0), 7: np.float64(64232.0), 11: np.float64(2464572.0)}  |lam_p| <= 2 sqrt p: True
+ weight 16: a_p = {2: np.float64(-128.0), 3: np.float64(6252.0), 5: np.float64(90510.0), 7: np.float64(56.0), 11: np.float64(-95889948.0)}  |lam_p| <= 2 sqrt p: True
+ the paper's Table 1 times p^{l/2}:
+  weight 8 ['12', '-210', '1016', '1092']
+  weight 10 ['-156', '870', '-952', '-56148']
+  weight 14a ['-1836', '3990', '-433432', '1619772']
+  weight 14b ['1236', '-57450', '64232', '2464572']
+  weight 16 ['6252', '90510', '56', '-95889948']
+
+eqs. 123-125, one time step: tr over l = 6 of (1/24) sum_q D^3(q)/N^s at s = 5 against sum a_n n^{-s-3} from eta(z)^8 eta(2z)^8
+  Hurwitz sum, norms <= 12: 0.9710827407960374   eta quotient: 0.9710827407960373   a_n: [1, -8, 12, 64, -210, -96, 1016]
+
+eq. 212, s_star: 1.868465548712736114492163
+eq. 159 and the text after 160, tau_c: 0.0029886519  first jump lands at v = 17.651177
+eq. 198, Kesten-McKay total mass: ['1.0', '1.0', '1.0']
+eq. 142-143, 6/pi^2 from the diagonal: (1/2) prod_{p>2}(1+p^-2) = 0.60792687  6/pi^2 = 0.6079271

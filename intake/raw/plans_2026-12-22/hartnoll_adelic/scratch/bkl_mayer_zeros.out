@@ -1,0 +1,21 @@
+s = 1 (Gauss measure, eigenvalue 1): |det(1-L)| = 4.15e-19, |det(1+L)| = 1.4926   [1.3s]
+  same at K = 40: 3.76e-14
+Maass r1, odd  s = (0.5 + 9.53369526135j): |det(1-L)| =      1.81  |det(1+L)| =   1.7e-18
+Maass r2, odd  s = (0.5 + 12.1730083247j): |det(1-L)| =     0.917  |det(1+L)| =  6.12e-14
+Maass r3, even s = (0.5 + 13.7797513519j): |det(1-L)| =  6.98e-12  |det(1+L)| =      2.19
+Maass r4, odd  s = (0.5 + 14.3585095183j): |det(1-L)| =      1.38  |det(1+L)| =  1.27e-10
+rho1/2 s = (0.25 + 7.06736257087j): |det(1-L)| =  1.75e-22  |det(1+L)| =      1.68
+rho2/2 s = (0.25 + 10.5110198194j): |det(1-L)| =  2.72e-16  |det(1+L)| =      2.05
+rho3/2 s = (0.25 + 12.5054287901j): |det(1-L)| =   3.2e-13  |det(1+L)| =      1.98
+control s = (0.5 + 11.0j): |det(1-L)| =      1.13  |det(1+L)| =      1.85
+control s = (0.25 + 9.0j): |det(1-L)| =      2.54  |det(1+L)| =     0.985
+[21.4s]
+zero found from Maass r1, odd : s = (0.5 + 9.533695261353558j)  off by 1.1e-18   (det(1+L))
+zero found from Maass r2, odd : s = (0.5000000000000171 + 12.17300832467967j)  off by 2.0e-14   (det(1+L))
+zero found from Maass r3, even: s = (0.5000000000019896 + 13.77975135189254j)  off by 2.7e-12   (det(1-L))
+zero found from Maass r4, odd : s = (0.5000000000113945 + 14.35850951823283j)  off by 2.9e-11   (det(1+L))
+zero found from rho1/2: s = (0.25 + 7.067362570867347j)  off by 1.3e-22   (det(1-L))
+zero found from rho2/2: s = (0.25 + 10.51101981938578j)  off by 8.6e-17   (det(1-L))
+zero found from rho3/2: s = (0.2500000000000645 + 12.50542879007278j)  off by 9.1e-14   (det(1-L))
+[220.5s]
+/usr/local/bin/sage -python bkl_mayer_zeros.py  219.86s user 0.71s system 99% cpu 3:41.29 total

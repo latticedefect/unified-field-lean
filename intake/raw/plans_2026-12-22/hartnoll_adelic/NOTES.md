@@ -21,6 +21,10 @@ hartnolds work".
     `READING_VEILED.md` (Hartnoll–Zhiboedov, arXiv:2611.41791, 30 Nov). The first pass used a fetch agent's equation
     lists; on Tom's "did you read each ppaer in full" both were then read in full by me from the PDFs, and the readings
     corrected (one wording fix, the additions under "Read in full" in each).
+  - 2026-12-23: both read again in full from the arXiv LaTeX, their numbers recomputed ("Second reading" in each; PDFs now
+    in `literature/papers/`), and read speculatively against the record in `BKL_ARITHMETIC.md`: the bounces are the Gauss
+    map, whose transfer determinant vanishes at the Maass waves and at the Riemann zeros halved (quick test
+    `scratch/bkl_mayer_zeros.out`); the CM epochs are periodic universes (`scratch/bkl_cm_epochs.out`). No Lean.
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 
