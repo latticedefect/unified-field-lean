@@ -223,6 +223,7 @@ inputs as "hypothesis". The connected-group forms are live; groups with several 
 | 4D, strong coupling | the infinite-volume gap and clustering for `\|β\| < log(64/63)/4 ≈ 0.0039` | `ym_gap`: `LimitGap.limit_has_gap`, `TimeClustering` |
 | 4D, strong coupling | a gap of the transfer spectra with one rate on every large torus, for `18 tanh β < 1` (`β < 0.0556`) | `ym_gap`: `StrongSlice.sliceRatio_strong` |
 | 4D, strong coupling | the area law for Wilson loops, for groups with a scalar centre element of prime order, while `121²(e^{2β} − 1) ≤ 1/2` (`β ≤ 1.7·10⁻⁵`) | `ym_gap`: `StrongAnimals.wilson_rect_area_law` |
+| 4D, `SU(N)`, each side `L`, `β ≥ 0` | the transfer operator has a simple top eigenvalue and a ratio `r < 1`, `r` depending on `L`; the partition function is `∑ λ_i^L`, `λ_i ≥ 0` | **in this tree**: `RH.TransferOperator.transfer_hasRatio`, `transfer_spectrum_nonneg` |
 | 4D, one finite torus, any `β` | a gap that falls to 0 as the slice grows | `ym_gap`: `TripleJoin.slicePoincare_finite_volume` |
 | 4D, weak coupling, every volume | **open** | — |
 
@@ -255,9 +256,9 @@ Ramanujan, but the step from the walks to the `ℤ⁴` lattice is the open class
   limit is not in Lean.
 - The 4D SU(N) Wilson lattice as definitions, with product Haar measure, gauge invariance and bounds
   (`Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean`). It also defines `WightmanMassGapQFT`, a structure; no instance of
-  it was found in `Vendor/`. **It has no transfer operator**: searched `Vendor/` and `Definitions/` for definitions and theorems
-  named `transfer`, `timeStep`, `kineticKernel`, `sliceKernel`, `sliceOp`, `osHilbert`, `osTransfer`; the only one for a gauge
-  theory is the 2D `toyS`.
+  it was found in `Vendor/`.
+- **Its time transfer operator** (2026-12-23, `RH.TransferOperator`, 88 theorems, `intake/raw/plans_2026-12-23/transfer_operator/`):
+  compact, symmetric, positive, with the 4D partition function as its trace and a gap at every volume.
 
 None of these is an input of a door in §8.3.
 
@@ -268,8 +269,9 @@ object (Birch, Swinnerton-Dyer, Mordell–Weil, Heegner, Gross–Zagier, Waldspu
 Yang–Mills, a gap or a gauge theory were read, not every file. No statement joins the rank to a 4D gap. The nearest record is the
 Gross–Waldspurger test of the Brandt weights (`compute/receipts/2026-10-26_gross_waldspurger`, negative as registered).
 
-### 8.8 Next (proposed 2026-12-23, not started)
+### 8.8 Next
 
-Work on SU(2) in this tree: build the time transfer operator on the 4D lattice of `Statements.lean`, state `RatioBaseAt` there as
-the one open statement, and attack it. It would still need a bridge from that lattice law to OpenAI's to reach their theorem. The
-other choice is a fresh clone of `ym_gap`, which has the bridge and the older pin.
+The operator is built in this tree (Tom, 2026-12-23: "Start the operator"), and `RatioBaseAt`'s counterpart there is
+`RH.TransferOperator.UniformGap N β`: one spectral ratio `e^{−δ}` for every side from some `L₀` on. It is proved at `β = 0` only.
+Left, in order: `UniformGap` at small `β > 0` (`ym_gap` has it on OpenAI's lattice); `UniformGap 2 β` at large `β`, the open input;
+the bridge from this lattice law to OpenAI's, without which a result here does not reach their theorem.

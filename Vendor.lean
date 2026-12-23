@@ -3719,6 +3719,12 @@ import Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount
 import Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit
 import Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta
 import Vendor.Whole.Dec22.YangMillsTheta.SU3Torus
+import Vendor.Whole.Dec23.TransferOperator.KernelGap
+import Vendor.Whole.Dec23.TransferOperator.KernelOperator
+import Vendor.Whole.Dec23.TransferOperator.KernelTrace
+import Vendor.Whole.Dec23.TransferOperator.LatticeGap
+import Vendor.Whole.Dec23.TransferOperator.LatticeTrace
+import Vendor.Whole.Dec23.TransferOperator.SliceKernel
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition

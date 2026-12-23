@@ -1560,3 +1560,9 @@ Vendor.Whole.Dec22.HolePlacement.HolePlacement	Vendor/Whole/Dec22/HolePlacement/
 Vendor.Whole.Dec22.HolePlacement.HoleRotation	Vendor/Whole/Dec22/HolePlacement/HoleRotation.lean		.			
 Vendor.Whole.Dec22.YangMillsTheta.SU3Torus	Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean		.			
 Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount	Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean		.			
+Vendor.Whole.Dec23.TransferOperator.KernelOperator	Vendor/Whole/Dec23/TransferOperator/KernelOperator.lean		.			
+Vendor.Whole.Dec23.TransferOperator.KernelTrace	Vendor/Whole/Dec23/TransferOperator/KernelTrace.lean		.			
+Vendor.Whole.Dec23.TransferOperator.SliceKernel	Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean		.			
+Vendor.Whole.Dec23.TransferOperator.LatticeTrace	Vendor/Whole/Dec23/TransferOperator/LatticeTrace.lean		.			
+Vendor.Whole.Dec23.TransferOperator.KernelGap	Vendor/Whole/Dec23/TransferOperator/KernelGap.lean		.			
+Vendor.Whole.Dec23.TransferOperator.LatticeGap	Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean		.			

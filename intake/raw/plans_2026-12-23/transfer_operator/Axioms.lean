@@ -1,0 +1,96 @@
+import Vendor.Whole.Dec23.TransferOperator.LatticeGap
+
+-- KernelOperator
+#print axioms RH.TransferOperator.rowVec_ae
+#print axioms RH.TransferOperator.inner_rowVec
+#print axioms RH.TransferOperator.inner_rowVec_rowVec
+#print axioms RH.TransferOperator.smooth_apply
+#print axioms RH.TransferOperator.kerOp_ae_smooth
+#print axioms RH.TransferOperator.kerOp_ae
+#print axioms RH.TransferOperator.integrable_L2
+#print axioms RH.TransferOperator.integrable_form
+#print axioms RH.TransferOperator.inner_kerOp
+#print axioms RH.TransferOperator.kerOp_symm
+#print axioms RH.TransferOperator.kerOp_compact
+#print axioms RH.TransferOperator.continuous_comp_aux
+#print axioms RH.TransferOperator.comp_apply
+#print axioms RH.TransferOperator.kerOp_comp
+#print axioms RH.TransferOperator.hasSum_inner_kerOp
+-- KernelTrace
+#print axioms RH.TransferOperator.kerOp_iter
+#print axioms RH.TransferOperator.continuous_path
+#print axioms RH.TransferOperator.integral_path
+#print axioms RH.TransferOperator.path_eq_prod
+#print axioms RH.TransferOperator.prod_cyclic
+#print axioms RH.TransferOperator.cyclic_eq_iter
+#print axioms RH.TransferOperator.inner_kerOp_swap
+#print axioms RH.TransferOperator.hasSum_trace
+#print axioms RH.TransferOperator.countable_of_orthonormal
+#print axioms RH.TransferOperator.exists_eigenbasis
+#print axioms RH.TransferOperator.hasSum_eigenvalues
+-- SliceKernel
+#print axioms RH.TransferOperator.continuous_plaq
+#print axioms RH.TransferOperator.plaq_nonneg
+#print axioms RH.TransferOperator.plaq_conj
+#print axioms RH.TransferOperator.plaq_mul_comm
+#print axioms RH.TransferOperator.plaq_inv
+#print axioms RH.TransferOperator.sliceAction_nonneg
+#print axioms RH.TransferOperator.timeAction_nonneg
+#print axioms RH.TransferOperator.continuous_sliceAction
+#print axioms RH.TransferOperator.continuous_timeAction
+#print axioms RH.TransferOperator.gaugeHaar_inv
+#print axioms RH.TransferOperator.gaugeHaar_mul_left
+#print axioms RH.TransferOperator.gaugeHaar_mul_right
+#print axioms RH.TransferOperator.continuous_linkIntegrand
+#print axioms RH.TransferOperator.continuous_linkKernel
+#print axioms RH.TransferOperator.integrable_linkIntegrand
+#print axioms RH.TransferOperator.linkKernel_pos
+#print axioms RH.TransferOperator.linkKernel_le_one
+#print axioms RH.TransferOperator.timeAction_symm
+#print axioms RH.TransferOperator.linkKernel_symm
+#print axioms RH.TransferOperator.slicePlaquette_rotate
+#print axioms RH.TransferOperator.sliceAction_rotate
+#print axioms RH.TransferOperator.timeAction_rotate_right
+#print axioms RH.TransferOperator.linkKernel_gauge_right
+#print axioms RH.TransferOperator.transferKernel_apply
+#print axioms RH.TransferOperator.transferKernel_pos
+#print axioms RH.TransferOperator.transferKernel_le_one
+#print axioms RH.TransferOperator.transferKernel_symm
+#print axioms RH.TransferOperator.transferKernel_gauge_right
+#print axioms RH.TransferOperator.transferKernel_gauge_left
+-- LatticeTrace
+#print axioms RH.TransferOperator.splitTime_symm_apply
+#print axioms RH.TransferOperator.measurePreserving_splitTime
+#print axioms RH.TransferOperator.slices_fst
+#print axioms RH.TransferOperator.slices_snd
+#print axioms RH.TransferOperator.measurePreserving_slices
+#print axioms RH.TransferOperator.latticeShift_zero
+#print axioms RH.TransferOperator.latticeShift_succ
+#print axioms RH.TransferOperator.density_slices
+#print axioms RH.TransferOperator.wilsonAction_slices
+#print axioms RH.TransferOperator.partition_eq_cyclic
+#print axioms RH.TransferOperator.transfer_symm
+#print axioms RH.TransferOperator.transfer_compact
+#print axioms RH.TransferOperator.transfer_spectrum
+-- KernelGap
+#print axioms RH.TransferOperator.HasRatio.mono
+#print axioms RH.TransferOperator.int_abs_sq_le
+#print axioms RH.TransferOperator.exists_hasRatio
+#print axioms RH.TransferOperator.exp_form_nonneg
+-- LatticeGap
+#print axioms RH.TransferOperator.continuous_gramVec
+#print axioms RH.TransferOperator.abs_gramVec_le
+#print axioms RH.TransferOperator.re_trace_mul_inv
+#print axioms RH.TransferOperator.timeAction_rotate
+#print axioms RH.TransferOperator.exp_timeAction_eq
+#print axioms RH.TransferOperator.continuous_rotKernel
+#print axioms RH.TransferOperator.norm_rotKernel_le
+#print axioms RH.TransferOperator.rotForm_nonneg
+#print axioms RH.TransferOperator.integral_rotKernel_links
+#print axioms RH.TransferOperator.integrable_rotKernel
+#print axioms RH.TransferOperator.integral_rotKernel
+#print axioms RH.TransferOperator.linkForm_nonneg
+#print axioms RH.TransferOperator.transfer_nonneg
+#print axioms RH.TransferOperator.transfer_spectrum_nonneg
+#print axioms RH.TransferOperator.transfer_hasRatio
+#print axioms RH.TransferOperator.uniformGap_zero
