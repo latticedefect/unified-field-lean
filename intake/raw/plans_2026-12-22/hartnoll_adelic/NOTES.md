@@ -71,6 +71,18 @@ measured. **Reading** means an identification, not proved.
 - `hurwitz_zonal.py` / `.out`: zonal harmonics, `y = (7, 3, 2, 1)`; stitch 10.
 - `ae3_walls.py` / `.out`: stitch 2.
 
+The integral of the wave against the Eisenstein series was built after that (Tom: "Build Shimura's integral for the wave"):
+`ShimuraIntegral.lean`, `RH.BilliardBound`, 12 theorems, 14 s, standard axioms. It is the Rankin–Selberg integral at level one;
+Shimura's own integral for `Sym²` pairs with a weight-½ theta series on `Γ₀(4)`, which the record does not have. The Eisenstein
+series is written in unfolded form, `eisW σ z = ∑_{g ∈ W} 1_{strip}(gz) (Im gz)^σ` with the strip `0 < x < ½` a fundamental
+domain for the stabiliser of the cusp. Unfolding over the tile (`lintegral_tile_eisW`, by `isFundamentalDomain_tile`), the
+coordinates `dx dy/y²` (`lintegral_tile_eisW_coord`), and Parseval on half a period (`two_mul_lintegral_half`) give, for every real
+`σ`, `2 ∫_tile |ψ|² E(·, σ) dμ = ∫_0^∞ y^{σ−2} ∑_n |a_n(y)|² dy` (`wave_shimura`), in `ℝ≥0∞`, with no condition of
+integrability. Left: that `eisW` is the lattice sum `RH.Paths.Scattering.eisensteinE` (the cosets `W_∞ \ W` against coprime
+pairs); with `a_n = C_n √y K_ν(2π|n|y)` (`wave_coeff_numbers`) and the Mellin transform of `K²`
+(`RH.Bessel.ArchBessel.mellin_besselKernel_mul_besselKernel_eq`), the right side is `Γ`-factors times `∑ |C_n|² |n|^{−σ}`;
+its Euler product is `ζ L(Sym²)/ζ(2s)` (`HeckeRec.mul`); and the continuation of `E(z, s)`, which the record does not have.
+
 The Whittaker expansion of the wave was started after that (Tom: "Start Whittaker"): `Whittaker.lean`,
 `RH.BilliardBound`, 21 theorems, 5 s; the folder's 201 theorems standard axioms or fewer. On every horizontal line the wave
 is its Fourier series, `ψ(x + iy) = ∑_n a_n(y) e^{2πinx}`, `a_n(y) = fc (slice ψ y) n`, with `a_{−n} = −a_n`

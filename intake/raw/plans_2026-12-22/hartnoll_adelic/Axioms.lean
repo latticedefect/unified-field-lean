@@ -16,6 +16,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.HeckeCoeff
 import Vendor.Whole.Dec22.HartnollAdelic.BesselUnique
 import Vendor.Whole.Dec22.HartnollAdelic.WaveL
 import Vendor.Whole.Dec22.HartnollAdelic.WaveCoeff
+import Vendor.Whole.Dec22.HartnollAdelic.ShimuraIntegral
 import Vendor.Whole.Dec22.HartnollAdelic.WaveEuler
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
@@ -243,6 +244,18 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveEuler
 #print axioms RH.BilliardBound.integrableOn_pySq_table
 #print axioms RH.BilliardBound.integrable_coeff_sq
 #print axioms RH.BilliardBound.wave_coeff_numbers
+#print axioms RH.BilliardBound.isOpen_halfStrip
+#print axioms RH.BilliardBound.measurableSet_halfStrip
+#print axioms RH.BilliardBound.measurable_im_rpow
+#print axioms RH.BilliardBound.lintegral_tile_eisW
+#print axioms RH.BilliardBound.measurableSet_halfStripR
+#print axioms RH.BilliardBound.image_halfStrip
+#print axioms RH.BilliardBound.lintegral_halfStrip_coord
+#print axioms RH.BilliardBound.lintegral_halfStripR
+#print axioms RH.BilliardBound.lintegral_tile_eisW_coord
+#print axioms RH.BilliardBound.two_mul_lintegral_half
+#print axioms RH.BilliardBound.norm_wave_W
+#print axioms RH.BilliardBound.wave_shimura
 #print axioms RH.BilliardBound.two_sqrt_le
 #print axioms RH.BilliardBound.HeckeRec.coprime_prime
 #print axioms RH.BilliardBound.HeckeRec.pow_two_step
