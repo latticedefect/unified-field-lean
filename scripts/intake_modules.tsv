@@ -1577,3 +1577,4 @@ Vendor.Whole.Dec23.TransferOperator.SmallCoupling	Vendor/Whole/Dec23/TransferOpe
 Vendor.Whole.Dec23.OneBox.Flux	Vendor/Whole/Dec23/OneBox/Flux.lean		.			
 Vendor.Whole.Dec23.OneBox.BoxFlux	Vendor/Whole/Dec23/OneBox/BoxFlux.lean		.			
 Vendor.Whole.Dec23.OneBox.FluxThree	Vendor/Whole/Dec23/OneBox/FluxThree.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.HeckeRotor	Vendor/Whole/Dec23/RotorLeeYang/HeckeRotor.lean		.			
