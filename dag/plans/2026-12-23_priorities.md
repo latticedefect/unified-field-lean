@@ -44,8 +44,15 @@ Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work 
    - Their gauging reduces to the class set of the maximal order of `B(N, ∞)` (`RH.CdData.finite_classSet` is proved), and the
      transfer matrix is the Brandt matrix's Dirichlet series.
    - Jacquet–Langlands is a named hypothesis.
-7. **The other CM epochs at their inert primes** (`j = 8000, 54000, 287496, 16581375`). Use a model over `ℚ` with that `j`, since
-   `u` itself is not rational, and its Hasse invariant.
+7. **The other CM epochs at their inert primes** (`j = 8000, 54000, 287496, 16581375`). Not medium, as first written: checked
+   2026-12-23. The Schwarzschild proof (`hasse_schwarzschild`) works because `λ = −1` is fixed by `λ ↦ 1/λ`, which forces
+   the Deuring polynomial to vanish for odd `m`; no element of `S₃` fixes the other four epochs' `λ`, so nothing forces it
+   there. The statement holds (quick test `intake/raw/plans_2026-12-22/hartnoll_adelic/scratch/cm_epochs_inert.out`: each
+   curve is supersingular exactly at its inert primes `5 ≤ p < 400`, and each epoch's quadratic divides `H_m` mod every inert
+   `p < 200`), but a proof needs Deuring's criterion, through the CM endomorphism commuting with Frobenius (item 9), or
+   Brillhart–Morton's identities for the Deuring polynomial. Elementary and available now: `j = 0`, `y² = x³ + 1`,
+   supersingular exactly at `p ≡ 2 mod 3` (cubing is a bijection of `𝔽_p`). That is the flux corner of
+   `RH.FluxQuaternion.flux_corner`.
 8. **The one-class data in `RH.GaussianShtuka` and `RH.HurwitzShtuka`.** Check whether `GaussianInt` (Euclidean in Mathlib) and
    `RH.DLadder.Four.exists_divide`/`bezout` discharge it, and wire them if they do. One ideal class and one lattice class are
    different statements; that difference is the check.

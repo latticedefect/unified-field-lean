@@ -1,0 +1,13 @@
+D = -4, j = 1728: supersingular exactly at the inert primes for 5 <= p < 400: True (39 inert primes)
+D = -3, j = 0: supersingular exactly at the inert primes for 5 <= p < 400: True (39 inert primes)
+D = -8, j = 8000: supersingular exactly at the inert primes for 5 <= p < 400: True (42 inert primes)
+D = -12, j = 54000: supersingular exactly at the inert primes for 5 <= p < 400: True (39 inert primes)
+D = -16, j = 287496: supersingular exactly at the inert primes for 5 <= p < 400: True (39 inert primes)
+D = -28, j = 16581375: supersingular exactly at the inert primes for 5 <= p < 400: True (40 inert primes)
+D = -8: the epoch's quadratic t-polynomial divides Deuring's H_m mod every inert p < 200: True (25 primes)
+D = -12: the epoch's quadratic t-polynomial divides Deuring's H_m mod every inert p < 200: True (23 primes)
+D = -16: the epoch's quadratic t-polynomial divides Deuring's H_m mod every inert p < 200: True (23 primes)
+D = -28: the epoch's quadratic t-polynomial divides Deuring's H_m mod every inert p < 200: True (22 primes)
+1728 [True, False, False]
+8000 [False, False, False]
+54000 [False, False, False]
