@@ -117,9 +117,26 @@ Then the Euler product (`WaveEuler.lean`, 12 theorems, 6 s, standard axioms):
 - So `∑ b(n) n^{−w} = ∏_p (1 − b(p)p^{−w} + p^{−2w})⁻¹` for `Re w > 4` (`HeckeRec.euler`, Mathlib's `eulerProduct_tprod`), and
   `a_n(y) = C_1 b(n) √y K_{s−½}(2πny)` (`wave_euler`).
 
-The half plane `Re w > 4` comes from the trivial bound. Left: the continuation of the wave's `L`-function to the strip, and its
-functional equation, the Mellin transform along `x = 0` (`MISSING.md` §F6). That step settles the global-character question of
-Hartnoll–Yang's eq. 117: Eisenstein values `b(p) = 2cos(ε log p)` would make the product `ζ(w − iε)ζ(w + iε)`.
+The half plane `Re w > 4` comes from the trivial bound.
+
+Then the continuation, and the answer to Hartnoll–Yang's eq. 117 (Tom: "Build the continuation"): `WaveMellin.lean`,
+`WaveLambda.lean`, `WaveNoGlue.lean`, `RH.BilliardBound`, 19 theorems, each target under 35 s, standard axioms (`axioms.out`).
+- `∂_x ψ(iy) = ∑_{n ≥ 1} 4πin a_n(y)` (`gx_hasSum`, from the Fourier series of `∂_x ψ` and `fc_deriv_mul`).
+- `∂_x ψ(iy) = −y⁻² ∂_x ψ(i/y)` (`gx_S`, the chain rule through `z ↦ −1/z`). `|∂_x ψ(iy)| ≤ D e^{−πy}` for `y ≥ 1`
+  (`series_bound`).
+- So the Mellin transform `Λ(w) = ∫₀^∞ ∂_x ψ(iy) y^{w−1} dy` is entire (`mellin_differentiableAt_of_isBigO_rpow_exp`). For
+  `Re w > 9/2` it is `4πi C₁ (2π)^{−(w+½)} M(w + ½) L(w − ½)`, with `M(z) = 2^{z−1}Γ((z + ν)/2)Γ((z − ν)/2)` (`wave_lambda`,
+  term by term: `mellin_prof`, `integral_norm_prof`, `hasSum_integral_of_summable_integral_norm`).
+- If `b(p) = 2cos(t log p)` at every prime, the Euler product is `ζ(u − it)ζ(u + it)` (`eisenstein_euler`). Then
+  `Λ = G(w)ζ(w − ½ − it)ζ(w − ½ + it)` on `Re w > 3/2` (identity theorem), with `G(3/2 + it) ≠ 0` and `ζ(1 + 2it) ≠ 0`. So
+  `δΛ(3/2 + it + δ)` tends to a nonzero number as `δ → 0⁺`, and also to `0`. For `t = 0` the same argument runs with `δ²`.
+  The wave's coefficients are therefore never the Eisenstein values (`wave_no_eisenstein`).
+- With `RH.Glue.gl1_glue`: no choice of angles `θ_p`, `b(p) = 2cos θ_p`, glues the local characters
+  `p^{σ+iε}p^{−σ}e^{iθ_p} = 1` at every prime (`wave_no_global_character`). That is the global-character question of their
+  eq. 117, answered for the wave of `exists_hecke_wave`.
+
+Not built: the functional equation `Λ(w) = −Λ(2 − w)` (it follows from `gx_S` the same way, and was not needed); the
+critical-strip zeros of `L`.
 
 The symmetric square of the wave was built after that (Tom: "Build Sym^2 for the wave"): `SymSquare.lean`,
 `RH.BilliardBound`, 10 theorems, 12 s; the folder's 180 theorems standard axioms or fewer. At `p` its parameters are
