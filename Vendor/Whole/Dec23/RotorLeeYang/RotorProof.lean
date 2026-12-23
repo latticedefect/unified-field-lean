@@ -26,11 +26,10 @@ open MvPolynomial Filter Topology MeasureTheory RH.HeckeLeeYang
 
 variable {m : ℕ} {V : Type} [Fintype V] [DecidableEq V]
 
-/-- An integral over a compact space of entire functions, jointly continuous, is entire. -/
-theorem differentiable_integral {Θ : Type*} [TopologicalSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [OpensMeasurableSpace Θ]
+/-- An integral over a compact space of entire functions, jointly continuous, may be differentiated under the integral sign. -/
+theorem hasDerivAt_integral {Θ : Type*} [TopologicalSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [OpensMeasurableSpace Θ]
     [SecondCountableTopology Θ] {μ : Measure Θ} [IsFiniteMeasure μ] {K : Θ → ℂ → ℂ} (hK : Continuous (Function.uncurry K))
-    (hd : ∀ θ, Differentiable ℂ (K θ)) : Differentiable ℂ fun z => ∫ θ, K θ z ∂μ := by
-  intro z₀
+    (hd : ∀ θ, Differentiable ℂ (K θ)) (z₀ : ℂ) : HasDerivAt (fun z => ∫ θ, K θ z ∂μ) (∫ θ, deriv (K θ) z₀ ∂μ) z₀ := by
   obtain ⟨C, hC⟩ := ((isCompact_univ (X := Θ)).prod (isCompact_closedBall z₀ 2)).exists_bound_of_continuousOn hK.continuousOn
   have hC' : ∀ θ, ∀ z ∈ Metric.closedBall z₀ 2, ‖K θ z‖ ≤ C := fun θ z hz => hC (θ, z) ⟨trivial, hz⟩
   have hcθ : ∀ z, Continuous fun θ => K θ z := fun z => hK.comp (continuous_id.prodMk continuous_const)
@@ -59,7 +58,13 @@ theorem differentiable_integral {Θ : Type*} [TopologicalSpace Θ] [CompactSpace
     ((hcθ z₀).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)) hmeas
     (Eventually.of_forall fun θ z hz => hbound θ z hz) (integrable_const C)
     (Eventually.of_forall fun θ z _ => ((hd θ) z).hasDerivAt)
-  exact h.2.differentiableAt
+  exact h.2
+
+/-- An integral over a compact space of entire functions, jointly continuous, is entire. -/
+theorem differentiable_integral {Θ : Type*} [TopologicalSpace Θ] [CompactSpace Θ] [MeasurableSpace Θ] [OpensMeasurableSpace Θ]
+    [SecondCountableTopology Θ] {μ : Measure Θ} [IsFiniteMeasure μ] {K : Θ → ℂ → ℂ} (hK : Continuous (Function.uncurry K))
+    (hd : ∀ θ, Differentiable ℂ (K θ)) : Differentiable ℂ fun z => ∫ θ, K θ z ∂μ :=
+  fun z₀ => (hasDerivAt_integral hK hd z₀).differentiableAt
 
 /-- The integral of a positive continuous function of the spins is not zero. -/
 theorem integral_pos_ne_zero {f : (V → Rotor m) → ℂ} {g : (V → Rotor m) → ℝ} (hg : Continuous g) (hpos : ∀ s, 0 < g s)
@@ -259,12 +264,11 @@ theorem stepInt_one_ne_zero (hJ : ∀ x y, 0 ≤ J x y) (hc : ∀ x, 0 ≤ c x) 
 /-- **The polynomial weights have no zero for `Re z > 0`.** -/
 theorem stepInt_ne_zero (hJ : ∀ x y, 0 ≤ J x y) (hc : ∀ x, 0 ≤ c x) {M : ℕ} (hMpos : (0 : ℝ) < M) (hJM : ∀ x y, J x y < M)
     (hcM : ∀ x, c x < M) {z : ℂ} (hz : 0 < z.re) : ∫ s : V → Rotor m, stepW J c M ((1 : ℝ) : ℂ) z s ∂spins V m ≠ 0 := by
-  have hM1 : 1 ≤ M := by exact_mod_cast hMpos
   have hU : IsOpen {z : ℂ | 0 < z.re} := isOpen_lt continuous_const Complex.continuous_re
   have hUc : IsPreconnected {z : ℂ | 0 < z.re} := (convex_halfSpace_re_gt 0).isPreconnected
   have hne : ∀ᶠ r : ℝ in 𝓝[<] (1 : ℝ), ∀ z ∈ {z : ℂ | 0 < z.re}, ∫ s : V → Rotor m, stepW J c M (r : ℂ) z s ∂spins V m ≠ 0 := by
     filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)] with r hr z hz
-    refine weight_integral_ne_zero (fun x y => ?_) (fun x y => ?_) (fun x => ?_) hM1 hr.1.le hr.2
+    refine weight_integral_ne_zero (fun x y => ?_) (fun x y => ?_) (fun x => ?_) hr.1.le hr.2
     · exact div_nonneg (div_nonneg (hJ x y) two_pos.le) hMpos.le
     · rw [div_le_one hMpos]; linarith [hJM x y, hJ x y]
     · have : z * c x / (M : ℂ) = ((c x / M : ℝ) : ℂ) * z := by push_cast; ring

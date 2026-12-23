@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec23.RotorLeeYang.RotorProof
+import Vendor.Whole.Dec23.RotorLeeYang.RotorDecayProof
 
 -- HeckeRotor
 #print axioms RH.RotorLeeYang.hecke_rotor_zeros
@@ -178,6 +178,7 @@ import Vendor.Whole.Dec23.RotorLeeYang.RotorProof
 #print axioms RH.RotorLeeYang.qq_axis
 #print axioms RH.RotorLeeYang.ball_axis
 #print axioms RH.RotorLeeYang.grace
+#print axioms RH.RotorLeeYang.grace'
 
 -- RotorWeights
 #print axioms RH.RotorLeeYang.isH_const
@@ -195,14 +196,26 @@ import Vendor.Whole.Dec23.RotorLeeYang.RotorProof
 #print axioms RH.RotorLeeYang.isH_dil
 #print axioms RH.RotorLeeYang.continuous_dil
 #print axioms RH.RotorLeeYang.weight_ne_zero
-#print axioms RH.RotorLeeYang.weight_isH
+#print axioms RH.RotorLeeYang.SepH.const
+#print axioms RH.RotorLeeYang.SepH.mul
+#print axioms RH.RotorLeeYang.SepH.pow
+#print axioms RH.RotorLeeYang.SepH.prod
+#print axioms RH.RotorLeeYang.SepH.lin
+#print axioms RH.RotorLeeYang.isH_pairW_left
+#print axioms RH.RotorLeeYang.isH_pairW_right
+#print axioms RH.RotorLeeYang.SepH.pair
+#print axioms RH.RotorLeeYang.SepH.pairs
+#print axioms RH.RotorLeeYang.SepH.weight
+#print axioms RH.RotorLeeYang.IsH.comp_dil
 #print axioms RH.RotorLeeYang.continuous_pairW
 #print axioms RH.RotorLeeYang.continuous_weight
 #print axioms RH.RotorLeeYang.integrable_spins
 #print axioms RH.RotorLeeYang.integral_update
+#print axioms RH.RotorLeeYang.spins_integral_ne_zero
 #print axioms RH.RotorLeeYang.weight_integral_ne_zero
 
 -- RotorProof
+#print axioms RH.RotorLeeYang.hasDerivAt_integral
 #print axioms RH.RotorLeeYang.differentiable_integral
 #print axioms RH.RotorLeeYang.integral_pos_ne_zero
 #print axioms RH.RotorLeeYang.spin_dot
@@ -234,3 +247,127 @@ import Vendor.Whole.Dec23.RotorLeeYang.RotorProof
 #print axioms RH.RotorLeeYang.rotorZ_ne_zero
 #print axioms RH.RotorLeeYang.leeYangRotors
 #print axioms RH.RotorLeeYang.hecke_rotor_zeros'
+
+-- DecayInterp
+#print axioms RH.RotorLeeYang.norm_le_of_re_nonneg
+#print axioms RH.RotorLeeYang.norm_deriv_le_of_re_nonneg
+#print axioms RH.RotorLeeYang.norm_cosh_add
+#print axioms RH.RotorLeeYang.norm_cosh_le
+#print axioms RH.RotorLeeYang.exists_cosh
+#print axioms RH.RotorLeeYang.ellipse_interp
+
+-- StrongField
+#print axioms RH.RotorLeeYang.gap_nonneg
+#print axioms RH.RotorLeeYang.gap_sq
+#print axioms RH.RotorLeeYang.gap_le_two
+#print axioms RH.RotorLeeYang.continuous_gap
+#print axioms RH.RotorLeeYang.continuous_fst0
+#print axioms RH.RotorLeeYang.continuous_dotR_left
+#print axioms RH.RotorLeeYang.dotR_sub_le
+#print axioms RH.RotorLeeYang.integrableR
+#print axioms RH.RotorLeeYang.abs_int_sub_le
+#print axioms RH.RotorLeeYang.int_split
+#print axioms RH.RotorLeeYang.cap_pos
+#print axioms RH.RotorLeeYang.concentration
+#print axioms RH.RotorLeeYang.exp_int_pos
+#print axioms RH.RotorLeeYang.site_compare
+
+-- StrongDecay
+#print axioms RH.RotorLeeYang.dotR_comm
+#print axioms RH.RotorLeeYang.totE_update
+#print axioms RH.RotorLeeYang.siteE_update_self
+#print axioms RH.RotorLeeYang.siteE_update_ne
+#print axioms RH.RotorLeeYang.continuous_dotR2
+#print axioms RH.RotorLeeYang.continuous_totE
+#print axioms RH.RotorLeeYang.continuous_siteE
+#print axioms RH.RotorLeeYang.continuous_siteE_right
+#print axioms RH.RotorLeeYang.integrable_spinsR
+#print axioms RH.RotorLeeYang.int_splitS
+#print axioms RH.RotorLeeYang.continuous_expE
+#print axioms RH.RotorLeeYang.continuous_update_pair
+#print axioms RH.RotorLeeYang.continuous_param
+#print axioms RH.RotorLeeYang.continuous_avg
+#print axioms RH.RotorLeeYang.avg_update_self
+#print axioms RH.RotorLeeYang.integral_update'
+#print axioms RH.RotorLeeYang.ev_avg
+#print axioms RH.RotorLeeYang.OscB.nonneg
+#print axioms RH.RotorLeeYang.OscB.total
+#print axioms RH.RotorLeeYang.J_le
+#print axioms RH.RotorLeeYang.site_concentration
+#print axioms RH.RotorLeeYang.avg_osc
+#print axioms RH.RotorLeeYang.average_step
+#print axioms RH.RotorLeeYang.exists_small
+#print axioms RH.RotorLeeYang.ev_one_pos
+#print axioms RH.RotorLeeYang.abs_covR_le
+#print axioms RH.RotorLeeYang.abs_comp_le
+#print axioms RH.RotorLeeYang.continuous_comp
+#print axioms RH.RotorLeeYang.strong_decay
+
+-- RotorTube
+#print axioms RH.RotorLeeYang.cone_gen_ne_zero
+#print axioms RH.RotorLeeYang.isH_genW
+#print axioms RH.RotorLeeYang.Dl_none
+#print axioms RH.RotorLeeYang.Dl_zero
+#print axioms RH.RotorLeeYang.Dl_succ
+#print axioms RH.RotorLeeYang.pairW_Dl
+#print axioms RH.RotorLeeYang.Gp_zero
+#print axioms RH.RotorLeeYang.genW_Dl
+#print axioms RH.RotorLeeYang.Gf_zero
+#print axioms RH.RotorLeeYang.continuous_Dl
+#print axioms RH.RotorLeeYang.continuous_genW
+#print axioms RH.RotorLeeYang.continuous_pairDl
+#print axioms RH.RotorLeeYang.cube_bound
+#print axioms RH.RotorLeeYang.half_bound
+#print axioms RH.RotorLeeYang.norm_Dl_le
+#print axioms RH.RotorLeeYang.norm_Gf_le
+#print axioms RH.RotorLeeYang.abs_Gp_le
+#print axioms RH.RotorLeeYang.zeroFree_limit
+#print axioms RH.RotorLeeYang.famW_ne_zero
+#print axioms RH.RotorLeeYang.famW_Dl
+#print axioms RH.RotorLeeYang.norm_genW_Dl_le
+#print axioms RH.RotorLeeYang.norm_famW_le
+#print axioms RH.RotorLeeYang.tendsto_one_div
+#print axioms RH.RotorLeeYang.tendsto_step
+#print axioms RH.RotorLeeYang.genW_Dl_zero
+#print axioms RH.RotorLeeYang.famB_eq
+#print axioms RH.RotorLeeYang.continuous_Gp_left
+#print axioms RH.RotorLeeYang.continuous_Gf_left
+#print axioms RH.RotorLeeYang.tendsto_lastW
+#print axioms RH.RotorLeeYang.tendsto_famW
+#print axioms RH.RotorLeeYang.continuous_gform
+#print axioms RH.RotorLeeYang.continuous_pairE
+#print axioms RH.RotorLeeYang.limit_ne_zero
+
+-- RotorMean
+#print axioms RH.RotorLeeYang.gform_zero
+#print axioms RH.RotorLeeYang.gform_single
+#print axioms RH.RotorLeeYang.norm_gform_le
+#print axioms RH.RotorLeeYang.int_lin
+#print axioms RH.RotorLeeYang.U3_sq
+#print axioms RH.RotorLeeYang.z3_re
+#print axioms RH.RotorLeeYang.famB_fieldE
+#print axioms RH.RotorLeeYang.tube_ne_zero
+#print axioms RH.RotorLeeYang.continuous_fieldE
+#print axioms RH.RotorLeeYang.mean_re_nonneg
+#print axioms RH.RotorLeeYang.uniE_eq
+#print axioms RH.RotorLeeYang.continuous_uniE
+#print axioms RH.RotorLeeYang.uI_diff_z
+#print axioms RH.RotorLeeYang.uI_diff_t
+#print axioms RH.RotorLeeYang.uZ_ne_zero
+#print axioms RH.RotorLeeYang.continuous_gform_at
+#print axioms RH.RotorLeeYang.gM_re
+#print axioms RH.RotorLeeYang.gM_real_le
+#print axioms RH.RotorLeeYang.deriv_gM_le
+#print axioms RH.RotorLeeYang.deriv_mean_le
+
+-- RotorDecayProof
+#print axioms RH.RotorLeeYang.hasDerivAt_expInt
+#print axioms RH.RotorLeeYang.continuous_comp_at
+#print axioms RH.RotorLeeYang.rotorZ_fields
+#print axioms RH.RotorLeeYang.ddlogZ_eq
+#print axioms RH.RotorLeeYang.deriv_cM
+#print axioms RH.RotorLeeYang.uI_real
+#print axioms RH.RotorLeeYang.deriv_cM_real
+#print axioms RH.RotorLeeYang.deriv_cM_holo
+#print axioms RH.RotorLeeYang.rotorDecay
+#print axioms RH.RotorLeeYang.hecke_rotor_decay'

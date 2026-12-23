@@ -327,4 +327,14 @@ theorem grace {F : MvPolynomial (Idx m) ℂ} {N : ℕ} (hN : 1 ≤ N) (hF : F.Is
     exact mul_ne_zero (pow_ne_zero _ h1s) (hζne s₁ hs₁ hs₁ζ)
   · simp only [K]; rw [hval, hζ0, mul_zero]
 
+/-- `grace` in every degree. -/
+theorem grace' {F : MvPolynomial (Idx m) ℂ} {N : ℕ} (hF : F.IsHomogeneous N) (hzf : ∀ q, CBall q → eval (conePt q) F ≠ 0) :
+    mean F ≠ 0 := by
+  rcases Nat.eq_zero_or_pos N with rfl | hN
+  · rw [← totalDegree_zero_iff_isHomogeneous, totalDegree_eq_zero_iff_eq_C] at hF
+    have h1 := hzf (axis 0) (ball_axis (by simp)).cball
+    rw [hF, eval_C] at h1
+    rw [hF]; simpa [mean] using h1
+  · exact grace hN hF hzf
+
 end RH.RotorLeeYang

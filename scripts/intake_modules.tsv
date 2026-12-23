@@ -1588,3 +1588,9 @@ Vendor.Whole.Dec23.RotorLeeYang.SphereMean	Vendor/Whole/Dec23/RotorLeeYang/Spher
 Vendor.Whole.Dec23.RotorLeeYang.SphereGrace	Vendor/Whole/Dec23/RotorLeeYang/SphereGrace.lean		.			
 Vendor.Whole.Dec23.RotorLeeYang.RotorWeights	Vendor/Whole/Dec23/RotorLeeYang/RotorWeights.lean		.			
 Vendor.Whole.Dec23.RotorLeeYang.RotorProof	Vendor/Whole/Dec23/RotorLeeYang/RotorProof.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.DecayInterp	Vendor/Whole/Dec23/RotorLeeYang/DecayInterp.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.StrongField	Vendor/Whole/Dec23/RotorLeeYang/StrongField.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.StrongDecay	Vendor/Whole/Dec23/RotorLeeYang/StrongDecay.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.RotorTube	Vendor/Whole/Dec23/RotorLeeYang/RotorTube.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.RotorMean	Vendor/Whole/Dec23/RotorLeeYang/RotorMean.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.RotorDecayProof	Vendor/Whole/Dec23/RotorLeeYang/RotorDecayProof.lean		.			

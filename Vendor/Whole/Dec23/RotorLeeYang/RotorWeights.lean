@@ -7,6 +7,8 @@ import Vendor.Whole.Dec23.RotorLeeYang.SphereGrace
 and `dil r` the linear map that takes `conePt q` to `conePt (r q)`.
 
 * `isH_integral`: an integral of homogeneous polynomials of degree `N` depending continuously on a parameter is one;
+* `spins_integral_ne_zero`: a function that is a homogeneous polynomial in each variable separately (`SepH`), with no zero on the cone
+  over the ball, has a non-zero integral over all spins after the dilation by `r < 1`;
 * `weight_integral_ne_zero`: for `0 ≤ ε ≤ 1`, `Re ζ ≥ 0` and `0 ≤ r < 1` the integral of the weight, dilated by `r`, over all spins
   is not zero.
 
@@ -186,37 +188,72 @@ theorem weight_ne_zero {ε : V → V → ℝ} (h0 : ∀ x y, 0 ≤ ε x y) (h1 :
   · rw [if_pos hxy]; exact one_ne_zero
   · rw [if_neg hxy]; exact cone_pair_ne_zero (hq x) (hq y) (h0 x y) (h1 x y)
 
-/-- In each variable the dilated weight is homogeneous, of positive degree. -/
-theorem weight_isH (ε : V → V → ℝ) (ζ : V → ℂ) {M : ℕ} (hM : 1 ≤ M) (r : ℂ) (Z : V → Idx m → ℂ) (x₀ : V) :
-    ∃ N, 1 ≤ N ∧ ∀ Z' : V → Idx m → ℂ, IsH N fun Y => weight ε ζ M fun x => dil r (Function.update Z' x₀ Y x) := by
+/-- `Φ` is a homogeneous polynomial in each variable separately, of a degree that does not depend on the others. -/
+def SepH (Φ : (V → Idx m → ℂ) → ℂ) : Prop := ∀ x₀, ∃ N, ∀ Z : V → Idx m → ℂ, IsH N fun Y => Φ (Function.update Z x₀ Y)
+
+theorem SepH.const (a : ℂ) : SepH (V := V) (m := m) fun _ => a := fun _ => ⟨0, fun _ => isH_const a⟩
+
+theorem SepH.mul {Φ Ψ : (V → Idx m → ℂ) → ℂ} (h1 : SepH Φ) (h2 : SepH Ψ) : SepH fun Y => Φ Y * Ψ Y := fun x₀ => by
+  obtain ⟨N, hN⟩ := h1 x₀
+  obtain ⟨K, hK⟩ := h2 x₀
+  exact ⟨N + K, fun Z => (hN Z).mul (hK Z)⟩
+
+theorem SepH.pow {Φ : (V → Idx m → ℂ) → ℂ} (h : SepH Φ) (k : ℕ) : SepH fun Y => Φ Y ^ k := fun x₀ => by
+  obtain ⟨N, hN⟩ := h x₀
+  exact ⟨N * k, fun Z => (hN Z).pow k⟩
+
+theorem SepH.prod {ι : Type*} (S : Finset ι) {Φ : ι → (V → Idx m → ℂ) → ℂ} (h : ∀ i ∈ S, SepH (Φ i)) :
+    SepH fun Y => ∏ i ∈ S, Φ i Y := by
   classical
-  let d : V → V → ℕ := fun x y => if x = y then 0 else if x = x₀ then 1 else if y = x₀ then 1 else 0
-  let d' : V → ℕ := fun x => if x = x₀ then 1 else 0
-  refine ⟨(∑ x, ∑ y, d x y) * M + (∑ x, d' x) * M, ?_, fun Z' => ?_⟩
-  · have : ∑ x, d' x = 1 := by simp [d']
-    rw [this]; omega
-  · refine IsH.mul (IsH.pow (IsH.prod _ fun x _ => IsH.prod _ fun y _ => ?_) _) (IsH.pow (IsH.prod _ fun x _ => ?_) _)
-    · by_cases hxy : x = y
-      · simp only [d, if_pos hxy]; exact isH_const 1
-      · simp only [d, if_neg hxy]
-        by_cases hx : x = x₀
-        · have hy : y ≠ x₀ := fun h => hxy (hx.trans h.symm)
-          subst hx
-          simp only [if_true, Function.update_self, Function.update_of_ne hy, pairW]
-          refine IsH.add ?_ (IsH.const_mul (IsH.sum _ fun j _ => ?_) _)
-          · simpa only [mul_comm (dil r (Z' y) none)] using (isH_dil r none).const_mul (dil r (Z' y) none)
-          · simpa only [mul_comm (dil r (Z' y) (some j))] using (isH_dil r (some j)).const_mul (dil r (Z' y) (some j))
-        · simp only [if_neg hx]
-          by_cases hy : y = x₀
-          · subst hy
-            simp only [if_true, Function.update_self, Function.update_of_ne hx, pairW]
-            exact IsH.add ((isH_dil r none).const_mul _) (IsH.const_mul (IsH.sum _ fun j _ => (isH_dil r (some j)).const_mul _) _)
-          · simp only [if_neg hy, Function.update_of_ne hx, Function.update_of_ne hy]; exact isH_const _
-    · by_cases hx : x = x₀
-      · subst hx
-        simp only [d', if_true, Function.update_self, fieldW]
-        exact (isH_dil r none).add ((isH_dil r (some 0)).const_mul _)
-      · simp only [d', if_neg hx, Function.update_of_ne hx]; exact isH_const _
+  induction S using Finset.induction_on with
+  | empty => simpa using SepH.const (V := V) (m := m) 1
+  | insert a S ha ih =>
+    simp only [Finset.prod_insert ha]
+    exact (h a (Finset.mem_insert_self _ _)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+
+/-- A linear function of one of the variables. -/
+theorem SepH.lin {f : (Idx m → ℂ) → ℂ} (hf : IsH 1 f) (x : V) : SepH fun Y => f (Y x) := fun x₀ => by
+  by_cases hx : x = x₀
+  · subst hx; exact ⟨1, fun Z => by simpa only [Function.update_self] using hf⟩
+  · exact ⟨0, fun Z => by simpa only [Function.update_of_ne hx] using isH_const (f (Z x))⟩
+
+theorem isH_pairW_left (ε : ℝ) (B : Idx m → ℂ) : IsH 1 fun A => pairW ε A B := by
+  refine IsH.add ?_ (IsH.const_mul (IsH.sum _ fun j _ => ?_) _)
+  · simpa only [mul_comm (B none)] using (isH_coord none).const_mul (B none)
+  · simpa only [mul_comm (B (some j))] using (isH_coord (some j)).const_mul (B (some j))
+
+theorem isH_pairW_right (ε : ℝ) (A : Idx m → ℂ) : IsH 1 fun B => pairW ε A B :=
+  IsH.add ((isH_coord none).const_mul _) (IsH.const_mul (IsH.sum _ fun j _ => (isH_coord (some j)).const_mul _) _)
+
+theorem SepH.pair (ε : ℝ) {x y : V} (hxy : x ≠ y) : SepH (m := m) fun Y => pairW ε (Y x) (Y y) := fun x₀ => by
+  by_cases hx : x = x₀
+  · subst hx
+    exact ⟨1, fun Z => by simpa only [Function.update_self, Function.update_of_ne hxy.symm] using isH_pairW_left ε (Z y)⟩
+  · by_cases hy : y = x₀
+    · subst hy
+      exact ⟨1, fun Z => by simpa only [Function.update_self, Function.update_of_ne hx] using isH_pairW_right ε (Z x)⟩
+    · exact ⟨0, fun Z => by simpa only [Function.update_of_ne hx, Function.update_of_ne hy] using isH_const (pairW ε (Z x) (Z y))⟩
+
+theorem SepH.pairs (ε : V → V → ℝ) : SepH (m := m) fun Y => ∏ x, ∏ y, if x = y then 1 else pairW (ε x y) (Y x) (Y y) :=
+  SepH.prod _ fun x _ => SepH.prod _ fun y _ => by
+    by_cases hxy : x = y
+    · simp only [if_pos hxy]; exact SepH.const 1
+    · simp only [if_neg hxy]; exact SepH.pair _ hxy
+
+theorem SepH.weight (ε : V → V → ℝ) (ζ : V → ℂ) (M : ℕ) : SepH (m := m) (weight ε ζ M) :=
+  ((SepH.pairs ε).pow M).mul ((SepH.prod _ fun x _ => SepH.lin ((isH_coord none).add ((isH_coord (some 0)).const_mul _)) x).pow M)
+
+/-- Homogeneity is preserved by the dilation. -/
+theorem IsH.comp_dil {N : ℕ} {f : (Idx m → ℂ) → ℂ} (hf : IsH N f) (r : ℂ) : IsH N fun Y => f (dil r Y) := by
+  obtain ⟨F, hF, h1⟩ := hf
+  choose G hG h2 using fun o => isH_dil (m := m) r o
+  refine ⟨eval₂ C G F, by simpa using hF.eval₂ C G (fun a => isHomogeneous_C _ a) hG, fun Y => ?_⟩
+  have e : (eval Y).comp (eval₂Hom C G) = eval (dil r Y) := by
+    apply MvPolynomial.ringHom_ext
+    · intro a; simp
+    · intro o; simpa using (h2 o Y).symm
+  simp only [h1]
+  exact (congrArg (fun g : MvPolynomial (Idx m) ℂ →+* ℂ => g F) e).symm
 
 theorem continuous_pairW : Continuous fun p : ℝ × (Idx m → ℂ) × (Idx m → ℂ) => pairW p.1 p.2.1 p.2.2 := by unfold pairW; fun_prop
 
@@ -244,7 +281,8 @@ theorem integrable_spins {f : (V → Rotor m) → ℂ} (hf : Continuous f) : Int
   hf.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace f)
 
 /-- Integrating over one spin separately. -/
-theorem integral_update {f : (V → Rotor m) → ℂ} (hf : Continuous f) (x : V) :
+theorem integral_update {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [SecondCountableTopology E] {f : (V → Rotor m) → E}
+    (hf : Continuous f) (x : V) :
     ∫ s, f s ∂spins V m = ∫ t, ∫ s, f (Function.update s x t) ∂spins V m ∂rotorMeasure m := by
   have hcont : Continuous fun p : (V → Rotor m) × Rotor m => Function.update p.1 x p.2 := continuous_fst.update x continuous_snd
   have hmap : ((spins V m).prod (rotorMeasure m)).map (fun p => Function.update p.1 x p.2) = spins V m := by
@@ -279,10 +317,11 @@ theorem integral_update {f : (V → Rotor m) → ℂ} (hf : Continuous f) (x : V
   rw [integral_map hcont.aemeasurable hf.aestronglyMeasurable]
   exact integral_prod_symm _ hi
 
-/-- **The integral of the dilated weight over all spins is not zero.** -/
-theorem weight_integral_ne_zero {ε : V → V → ℝ} (h0 : ∀ x y, 0 ≤ ε x y) (h1 : ∀ x y, ε x y ≤ 1) {ζ : V → ℂ}
-    (hζ : ∀ x, 0 ≤ (ζ x).re) {M : ℕ} (hM : 1 ≤ M) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
-    ∫ s : V → Rotor m, weight ε ζ M (fun x => dil r (one1 (s x))) ∂spins V m ≠ 0 := by
+/-- **Integrating out the spins one by one**: a function that is a homogeneous polynomial in each variable, with no zero when all are on
+the cone over the open ball, has a non-zero integral over all spins after a dilation by `r < 1`. -/
+theorem spins_integral_ne_zero {Φ : (V → Idx m → ℂ) → ℂ} (hc : Continuous Φ) (hS : SepH Φ)
+    (hne : ∀ q : V → Fin (m + 1) → ℂ, (∀ x, Ball (q x)) → Φ (fun x => conePt (q x)) ≠ 0) {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    ∫ s : V → Rotor m, Φ (fun x => dil r (one1 (s x))) ∂spins V m ≠ 0 := by
   classical
   let Y : Finset V → (V → Fin (m + 1) → ℂ) → (V → Rotor m) → V → Idx m → ℂ := fun A q s x => if x ∈ A then one1 (s x) else conePt (q x)
   have hY : ∀ A q x, Continuous fun s => Y A q s x := by
@@ -293,26 +332,36 @@ theorem weight_integral_ne_zero {ε : V → V → ℝ} (h0 : ∀ x y, 0 ≤ ε x
   have hdil : ∀ {X : Type} [TopologicalSpace X] {u : X → Idx m → ℂ}, Continuous u → Continuous fun p => dil (r : ℂ) (u p) :=
     fun hu => continuous_dil.comp (continuous_const.prodMk hu)
   have key : ∀ A : Finset V, ∀ q : V → Fin (m + 1) → ℂ, (∀ x, CBall (q x)) →
-      ∫ s, weight ε ζ M (fun x => dil (r : ℂ) (Y A q s x)) ∂spins V m ≠ 0 := by
+      ∫ s, Φ (fun x => dil (r : ℂ) (Y A q s x)) ∂spins V m ≠ 0 := by
     intro A
     induction A using Finset.induction_on with
     | empty =>
       intro q hq
       simp only [Y, Finset.notMem_empty, if_false, dil_conePt, integral_const, probReal_univ, one_smul]
-      refine weight_ne_zero h0 h1 hζ M fun x => ?_
+      refine hne _ fun x => ?_
       have hw : eunorm (0 : Fin (m + 1) → ℂ) < 1 / 3 := by simp [eunorm]
       have := ball_mix (hq x) hw (ε := 1 - r) (by linarith) (by linarith)
       simpa using this
     | insert x₀ A hx₀ ih =>
       intro q hq
-      obtain ⟨N, hN, hIsH⟩ := weight_isH ε ζ hM (r : ℂ) (fun x => conePt (q x)) x₀
-      have hfc : ∀ Z, Continuous fun s => weight ε ζ M fun x => dil (r : ℂ) (Function.update (Y A q s) x₀ Z x) := by
+      obtain ⟨N, hN⟩ := hS x₀
+      have hupd : ∀ s Z, (fun x => dil (r : ℂ) (Function.update (Y A q s) x₀ Z x))
+          = Function.update (fun x => dil (r : ℂ) (Y A q s x)) x₀ (dil (r : ℂ) Z) := by
+        intro s Z; funext x
+        by_cases hx : x = x₀
+        · subst hx; simp
+        · simp [Function.update_of_ne hx]
+      have hIsH : ∀ s, IsH N fun Z => Φ fun x => dil (r : ℂ) (Function.update (Y A q s) x₀ Z x) := by
+        intro s
+        simp only [hupd]
+        exact (hN fun x => dil (r : ℂ) (Y A q s x)).comp_dil r
+      have hfc : ∀ Z, Continuous fun s => Φ fun x => dil (r : ℂ) (Function.update (Y A q s) x₀ Z x) := by
         intro Z
-        refine continuous_weight ε continuous_const M fun x => hdil ?_
+        refine hc.comp (continuous_pi fun x => hdil ?_)
         by_cases hx : x = x₀
         · subst hx; simp only [Function.update_self]; exact continuous_const
         · simp only [Function.update_of_ne hx]; exact hY A q x
-      obtain ⟨P, hP, hPe⟩ := isH_integral (μ := spins V m) (fun s => hIsH (Y A q s)) hfc
+      obtain ⟨P, hP, hPe⟩ := isH_integral (μ := spins V m) hIsH hfc
       have hzf : ∀ q', CBall q' → eval (conePt q') P ≠ 0 := by
         intro q' hq'
         rw [← hPe]
@@ -320,13 +369,12 @@ theorem weight_integral_ne_zero {ε : V → V → ℝ} (h0 : ∀ x y, 0 ≤ ε x
           by_cases hx : x = x₀
           · subst hx; rw [Function.update_self]; exact hq'
           · rw [Function.update_of_ne hx]; exact hq x)
-        convert this using 6 with s x
+        convert this using 5 with s x
         by_cases hx : x = x₀
         · subst hx; simp [Y, hx₀]
         · simp [Y, Function.update_of_ne hx]
-      have hm := grace hN hP hzf
-      have hcont : Continuous fun s => weight ε ζ M fun x => dil (r : ℂ) (Y (insert x₀ A) q s x) :=
-        continuous_weight ε continuous_const M fun x => hdil (hY _ _ x)
+      have hm := grace' hP hzf
+      have hcont : Continuous fun s => Φ fun x => dil (r : ℂ) (Y (insert x₀ A) q s x) := hc.comp (continuous_pi fun x => hdil (hY _ _ x))
       rw [integral_update hcont x₀]
       convert hm using 1
       unfold mean
@@ -345,5 +393,12 @@ theorem weight_integral_ne_zero {ε : V → V → ℝ} (h0 : ∀ x y, 0 ≤ ε x
     have : (0 : Fin (m + 1) → ℂ) = axis 0 := by funext i; simp [axis]
     rw [this]; exact (ball_axis (by simp)).cball
   simpa [Y] using h
+
+/-- **The integral of the dilated weight over all spins is not zero.** -/
+theorem weight_integral_ne_zero {ε : V → V → ℝ} (h0 : ∀ x y, 0 ≤ ε x y) (h1 : ∀ x y, ε x y ≤ 1) {ζ : V → ℂ}
+    (hζ : ∀ x, 0 ≤ (ζ x).re) {M : ℕ} {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) :
+    ∫ s : V → Rotor m, weight ε ζ M (fun x => dil r (one1 (s x))) ∂spins V m ≠ 0 :=
+  spins_integral_ne_zero (continuous_weight (X := V → Idx m → ℂ) ε continuous_const M fun x => continuous_apply x)
+    (SepH.weight ε ζ M) (fun _ hq => weight_ne_zero h0 h1 hζ M hq) hr0 hr1
 
 end RH.RotorLeeYang

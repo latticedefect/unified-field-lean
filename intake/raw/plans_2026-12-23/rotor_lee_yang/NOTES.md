@@ -1,10 +1,11 @@
 # rotor_lee_yang: Lee–Yang for rotors coupled by a Hecke operator (2026-12-23)
 
 Tom, 2026-12-23, with the link https://hexagonmath.org/2612.05780v1: "does this help our lee yang work?", "Add the Hecke join",
-"Start the proof".
+"Start the proof",
+"Prove RotorDecay".
 
 The Lean is in the tree: `Vendor/Whole/Dec23/RotorLeeYang/`, modules `Vendor.Whole.Dec23.RotorLeeYang.*`, namespace
-`RH.RotorLeeYang`, imported by `Vendor.lean`. `Axioms.lean` here prints the axioms of its 213 theorems into `axioms.out`: all
+`RH.RotorLeeYang`, imported by `Vendor.lean`. `Axioms.lean` here prints the axioms of its 338 theorems into `axioms.out`: all
 `[propext, Classical.choice, Quot.sound]`.
 
 ## Source
@@ -26,14 +27,15 @@ statement file and the check file were read.
 | `grace` | a polynomial homogeneous in `(X₀, X)` with no zero on the cone over the closed Lie ball has a mean over the real sphere that is not zero |
 | `heat_closure`, `no_first_zero` | the heat flow on the sphere creates no zeros in the Lie ball |
 | `flux_row_le` | the row sums of `β · flux` are at most `β N` for weights in `[0, 1]` and rows of `B` at most `N` |
-| `hecke_rotor_decay` | from the named `RotorDecay`: the truncated correlations decay as `A e^{-μ d}` in a uniform field with `Re z > 0`, with `A, μ` depending on `D, β, N, z` and not on the number of classes |
+| **`rotorDecay`** | for every `D ≥ 2`, `K` and compact `C ⊂ {Re z > 0}` there are `A, μ > 0` such that for every finite set, `J ≥ 0` symmetric with row sums at most `K`, and uniform field `z ∈ C`, the truncated correlations at distance `d` are at most `A e^{-μ d}`; no hypothesis |
+| `hecke_rotor_decay'` | so for the rotors on the classes of a genus, with `A, μ` depending on `D, β, N, z` and not on the number of classes |
 
 `LeeYangRotors` is the paper's Theorem 1.1, second part (`Challenge.Thm_1_1_b`), and `RotorDecay` its Corollary 1.5(c)
 (`Challenge.Cor_1_5_c`): each is its statement at `Type`, by `Iff.rfl` in Lean on our pin against the paper's statement file, and
-`leeYangRotors` was accepted there as a proof of `Challenge.Thm_1_1_b`.
+`leeYangRotors` and `rotorDecay` were accepted there as proofs of `Challenge.Thm_1_1_b` and `Challenge.Cor_1_5_c`.
 
 `RH.HeckeLeeYang.leeYang_circle` is the statement for Ising spins (`D = 1`). A Brandt matrix `B(p)` has rows summing to `p + 1`
-and weights `1/w_i ≤ 1`, so at a fixed prime the rate of `hecke_rotor_decay` is one for every level.
+and weights `1/w_i ≤ 1`, so at a fixed prime the rate of `hecke_rotor_decay'` is one for every level.
 
 ## The proof, module by module
 
@@ -48,11 +50,20 @@ and weights `1/w_i ≤ 1`, so at a fixed prime the rate of `hecke_rotor_decay` i
 | `SphereMean` | rotation invariance, the mean of the Laplacian is zero, the spectral decomposition by division by `X₀` |
 | `SphereGrace` | `t → ∞`: the mean is not zero |
 | `RotorWeights` | one spin after another |
-| `RotorProof` | `M → ∞` by this tree's Vitali and Hurwitz theorems (`RH.VitaliLeeYang.tendstoLocallyUniformlyOn_of_segment`, `RH.Hurwitz.hurwitz_ne_zero`); any direction of the field |
+| `RotorProof` | `leeYangRotors`: `M → ∞` by this tree's Vitali and Hurwitz theorems (`RH.VitaliLeeYang.tendstoLocallyUniformlyOn_of_segment`, `RH.Hurwitz.hurwitz_ne_zero`); any direction of the field |
+| `DecayInterp` | the three-lines theorem on the ellipse `c + cosh(L s)`, `0 ≤ Re s ≤ 1` (`ellipse_interp`); Harnack on a disc |
+| `StrongField` | one rotor in a strong real field: concentration, and small dependence of its law on the energy |
+| `StrongDecay` | averaging over one spin after another: `4·2^{-d}` at real fields `h ≥ h₀(D, K)` (`strong_decay`) |
+| `RotorTube` | the polynomial approximation along a holomorphic family of fields of the tube, with one extra linear factor (`limit_ne_zero`) |
+| `RotorMean` | Lee–Yang in the tube (`tube_ne_zero`), means with non-negative real part (`mean_re_nonneg`), the bound uniform in the volume (`deriv_mean_le`) |
+| `RotorDecayProof` | `rotorDecay` and `hecke_rotor_decay'` |
 
 Where it differs from the paper: the ball is given by its two inequalities and never by the Lie norm; the first zero is excluded by
 one rescaling and Hurwitz's theorem, not Rouché's; the generic starts are parametrised by subtracting the first-order Taylor
-polynomial; the mean of the Laplacian uses rotations rational in the half-tangent; the limit uses Vitali's theorem.
+polynomial; the mean of the Laplacian uses rotations rational in the half-tangent; the limit uses Vitali's theorem. For the decay:
+that a mean `M` has non-negative real part is read from `1 + a M ≠ 0` for `Re a > 0`, the zero-free statement with one more linear
+factor, not from logarithmic derivatives of the approximants; the strong-field step compares two single-spin laws directly, with no
+derivative in the field, and uses explicit bounds on oscillations instead of their suprema.
 
 ## What the paper does not give the record
 
@@ -70,4 +81,5 @@ polynomial; the mean of the Laplacian uses rotations rational in the half-tangen
 
 ## Open
 
-`RotorDecay` in this tree; the paper's other statements (fields in the whole tube, anisotropic couplings, `φ⁴`, the pressure).
+Nothing the two theorems here depend on. Not proved in this tree, of the paper: fields in the whole tube `Re h₁ > |Im h_⊥|` (here: along
+two components, `|β| < ⅔ Re α`), anisotropic couplings, `φ⁴`, the pressure, the bound of the truncated by the transverse correlations.
