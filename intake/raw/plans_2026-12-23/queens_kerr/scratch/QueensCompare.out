@@ -1,0 +1,7 @@
+'QueensCompare.slope_kappa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensCompare.slope_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensCompare.rh_iff_poleK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensCompare.weyl_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensCompare.area_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensCompare.detectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QueensCompare.matter_closes' depends on axioms: [propext, Classical.choice, Quot.sound]

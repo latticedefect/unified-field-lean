@@ -21,3 +21,4 @@ On the hole of a Hecke eigenvalue `λ ≥ 2√q` at `q` (`M = λ/4`, `a = √q/2
 - The thesis's golden split `A = φ^(−1/2)` is the photon's hole at `q = φ³`.
 `QueensTest.lean` checks `ratio`, `photon` and `embeds` (standard axioms). `T_S` itself and the embedding condition are the
 paper's, checked by quadrature at `q = 2, 3, 5, 7, 11, φ³` (`prime_holes.out`), not proved in Lean.
+The full comparison with the Lean black holes is in `intake/raw/plans_2026-12-23/queens_kerr/NOTES.md`.
