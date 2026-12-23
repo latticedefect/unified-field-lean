@@ -1570,3 +1570,7 @@ Vendor.Whole.Dec23.OneBox.Doubling	Vendor/Whole/Dec23/OneBox/Doubling.lean		.
 Vendor.Whole.Dec23.OneBox.SiteKernel	Vendor/Whole/Dec23/OneBox/SiteKernel.lean		.			
 Vendor.Whole.Dec23.OneBox.BoxTorus	Vendor/Whole/Dec23/OneBox/BoxTorus.lean		.			
 Vendor.Whole.Dec23.OneBox.OneBox	Vendor/Whole/Dec23/OneBox/OneBox.lean		.			
+Vendor.Whole.Dec23.TransferOperator.SwapExpansion	Vendor/Whole/Dec23/TransferOperator/SwapExpansion.lean		.			
+Vendor.Whole.Dec23.TransferOperator.KernelChain	Vendor/Whole/Dec23/TransferOperator/KernelChain.lean		.			
+Vendor.Whole.Dec23.TransferOperator.SlabWeight	Vendor/Whole/Dec23/TransferOperator/SlabWeight.lean		.			
+Vendor.Whole.Dec23.TransferOperator.SmallCoupling	Vendor/Whole/Dec23/TransferOperator/SmallCoupling.lean		.			

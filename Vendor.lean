@@ -3723,12 +3723,16 @@ import Vendor.Whole.Dec23.OneBox.BoxTorus
 import Vendor.Whole.Dec23.OneBox.Doubling
 import Vendor.Whole.Dec23.OneBox.OneBox
 import Vendor.Whole.Dec23.OneBox.SiteKernel
+import Vendor.Whole.Dec23.TransferOperator.KernelChain
 import Vendor.Whole.Dec23.TransferOperator.KernelGap
 import Vendor.Whole.Dec23.TransferOperator.KernelOperator
 import Vendor.Whole.Dec23.TransferOperator.KernelTrace
 import Vendor.Whole.Dec23.TransferOperator.LatticeGap
 import Vendor.Whole.Dec23.TransferOperator.LatticeTrace
+import Vendor.Whole.Dec23.TransferOperator.SlabWeight
 import Vendor.Whole.Dec23.TransferOperator.SliceKernel
+import Vendor.Whole.Dec23.TransferOperator.SmallCoupling
+import Vendor.Whole.Dec23.TransferOperator.SwapExpansion
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition

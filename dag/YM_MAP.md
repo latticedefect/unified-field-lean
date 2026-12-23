@@ -224,6 +224,7 @@ inputs as "hypothesis". The connected-group forms are live; groups with several 
 | 4D, strong coupling | a gap of the transfer spectra with one rate on every large torus, for `18 tanh β < 1` (`β < 0.0556`) | `ym_gap`: `StrongSlice.sliceRatio_strong` |
 | 4D, strong coupling | the area law for Wilson loops, for groups with a scalar centre element of prime order, while `121²(e^{2β} − 1) ≤ 1/2` (`β ≤ 1.7·10⁻⁵`) | `ym_gap`: `StrongAnimals.wilson_rect_area_law` |
 | 4D, `SU(N)`, each side `L`, `β ≥ 0` | the transfer operator has a simple top eigenvalue and a ratio `r < 1`, `r` depending on `L`; the partition function is `∑ λ_i^L`, `λ_i ≥ 0` | **in this tree**: `RH.TransferOperator.transfer_hasRatio`, `transfer_spectrum_nonneg` |
+| 4D, `SU(N)`, small coupling, every side `L ≥ 1` | the transfer operator has the ratio `40(1 − e^{−4β})`, the same at every volume; below `1` for `0 ≤ β ≤ 1/160` | **in this tree**: `RH.TransferOperator.transfer_hasRatio_rate`, `uniformGap_small` |
 | 4D, `SU(N)`, `β ≥ 0`, **from one box** | if `1 − Z(2L₀,2L₀,2L₀,2L₀)/Z(L₀,2L₀,2L₀,2L₀)² < 1/80` for one `L₀ ≥ 2`, one ratio `e^{−δ}` at every side `L ≥ 2L₀`; the box holds for `β < 1/245760` | **in this tree**: `RH.OneBox.uniformGap_of_box`, `uniformGap_strong` |
 | 4D, one finite torus, any `β` | a gap that falls to 0 as the slice grows | `ym_gap`: `TripleJoin.slicePoincare_finite_volume` |
 | 4D, weak coupling, every volume | **open** | — |
@@ -258,8 +259,9 @@ Ramanujan, but the step from the walks to the `ℤ⁴` lattice is the open class
 - The 4D SU(N) Wilson lattice as definitions, with product Haar measure, gauge invariance and bounds
   (`Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean`). It also defines `WightmanMassGapQFT`, a structure; no instance of
   it was found in `Vendor/`.
-- **Its time transfer operator** (2026-12-23, `RH.TransferOperator`, 88 theorems, `intake/raw/plans_2026-12-23/transfer_operator/`):
-  compact, symmetric, positive, with the 4D partition function as its trace and a gap at every volume.
+- **Its time transfer operator** (2026-12-23, `RH.TransferOperator`, 158 theorems, `intake/raw/plans_2026-12-23/transfer_operator/`):
+  compact, symmetric, positive, with the 4D partition function as its trace and a gap at every volume; for `β ≤ 1/160` one ratio,
+  `40(1 − e^{−4β})`, at every volume (`uniformGap_small`).
 - **Its uniform gap from one box** (2026-12-23, `RH.OneBox`, 72 theorems, `intake/raw/plans_2026-12-23/one_box/`): `UniformGap N β`
   follows from one inequality between the partition functions of two boxes, for every `SU(N)` (`uniformGap_of_box`). The statement is
   Seth Schultz's for SU(2), proved here on this tree's operator.
@@ -277,7 +279,7 @@ Gross–Waldspurger test of the Brandt weights (`compute/receipts/2026-10-26_gro
 
 The operator is built in this tree (Tom, 2026-12-23: "Start the operator"), and `RatioBaseAt`'s counterpart there is
 `RH.TransferOperator.UniformGap N β`: one spectral ratio `e^{−δ}` for every side from some `L₀` on. It is proved for
-`0 ≤ β < 1/245760` (`RH.OneBox.uniformGap_strong`), and at any `β ≥ 0` it follows from `RH.OneBox.SmallBox N β`: one `L₀ ≥ 2` with
+`0 ≤ β ≤ 1/160` (`RH.TransferOperator.uniformGap_small`, with the ratio `40(1 − e^{−4β})` at every side), and at any `β ≥ 0` it follows from `RH.OneBox.SmallBox N β`: one `L₀ ≥ 2` with
 `1 − Z(2L₀,2L₀,2L₀,2L₀)/Z(L₀,2L₀,2L₀,2L₀)² < 1/80` (`uniformGap_of_smallBox`).
 Left, in order: a larger range of small `β` (`ym_gap` has `β < 0.0556` on OpenAI's lattice); `SmallBox 2 β` at large `β`, the open input;
 the bridge from this lattice law to OpenAI's, without which a result here does not reach their theorem.

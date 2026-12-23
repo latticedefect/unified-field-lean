@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec23.TransferOperator.LatticeGap
+import Vendor.Whole.Dec23.TransferOperator.SmallCoupling
 
 -- KernelOperator
 #print axioms RH.TransferOperator.rowVec_ae
@@ -94,3 +94,77 @@ import Vendor.Whole.Dec23.TransferOperator.LatticeGap
 #print axioms RH.TransferOperator.transfer_spectrum_nonneg
 #print axioms RH.TransferOperator.transfer_hasRatio
 #print axioms RH.TransferOperator.uniformGap_zero
+-- SwapExpansion
+#print axioms RH.TransferOperator.measurePreserving_swapOn
+#print axioms RH.TransferOperator.swapOn_swapOn
+#print axioms RH.TransferOperator.measurable_swapOn
+#print axioms RH.TransferOperator.LocalWeight.measurable_dw
+#print axioms RH.TransferOperator.LocalWeight.dw_pos
+#print axioms RH.TransferOperator.LocalWeight.dw_le_one
+#print axioms RH.TransferOperator.LocalWeight.rem_nonneg
+#print axioms RH.TransferOperator.LocalWeight.rem_le
+#print axioms RH.TransferOperator.LocalWeight.dw_swap
+#print axioms RH.TransferOperator.sum_term
+#print axioms RH.TransferOperator.LocalWeight.term_nonneg
+#print axioms RH.TransferOperator.LocalWeight.term_le
+#print axioms RH.TransferOperator.LocalWeight.measurable_term
+#print axioms RH.TransferOperator.LocalWeight.sum_term_le
+#print axioms RH.TransferOperator.card_chains
+#print axioms RH.TransferOperator.reach_mono
+#print axioms RH.TransferOperator.subset_reach
+#print axioms RH.TransferOperator.exists_chain
+#print axioms RH.TransferOperator.level_reach
+#print axioms RH.TransferOperator.swap_bound
+-- KernelChain
+#print axioms RH.TransferOperator.cls_ae
+#print axioms RH.TransferOperator.inner_cls
+#print axioms RH.TransferOperator.act_apply
+#print axioms RH.TransferOperator.cls_act
+#print axioms RH.TransferOperator.exists_continuous_eigen
+#print axioms RH.TransferOperator.chainZ_zero
+#print axioms RH.TransferOperator.chainZ_succ
+#print axioms RH.TransferOperator.chainZ_smul
+#print axioms RH.TransferOperator.chainZ_eigen
+#print axioms RH.TransferOperator.chainZ_eq_inner
+#print axioms RH.TransferOperator.chainZ_one_le
+#print axioms RH.TransferOperator.norm_le_of_ratio
+#print axioms RH.TransferOperator.hasRatio_of_eigen
+-- SlabWeight
+#print axioms RH.TransferOperator.edge_mem
+#print axioms RH.TransferOperator.level_edge
+#print axioms RH.TransferOperator.level_cell
+#print axioms RH.TransferOperator.dirLink_edge
+#print axioms RH.TransferOperator.card_dirKind
+#print axioms RH.TransferOperator.sliceShift_injective
+#print axioms RH.TransferOperator.endOf_injective
+#print axioms RH.TransferOperator.edge_injective
+#print axioms RH.TransferOperator.card_cells_link
+#print axioms RH.TransferOperator.card_cells_le
+#print axioms RH.TransferOperator.plaq_le_two
+#print axioms RH.TransferOperator.continuous_slabWeight
+#print axioms RH.TransferOperator.slabWeight_local
+#print axioms RH.TransferOperator.sum_planes
+#print axioms RH.TransferOperator.prod_slabWeight
+#print axioms RH.TransferOperator.measurePreserving_curry
+#print axioms RH.TransferOperator.slabCut_fst
+#print axioms RH.TransferOperator.slabCut_snd
+#print axioms RH.TransferOperator.measurePreserving_slabCut
+#print axioms RH.TransferOperator.slab_integral
+-- SmallCoupling
+#print axioms RH.TransferOperator.integral_two
+#print axioms RH.TransferOperator.continuous_slabSlice
+#print axioms RH.TransferOperator.continuous_slabForm
+#print axioms RH.TransferOperator.integral_slabForm_two
+#print axioms RH.TransferOperator.integrable_slabForm_two
+#print axioms RH.TransferOperator.integral_four
+#print axioms RH.TransferOperator.prod_dw
+#print axioms RH.TransferOperator.integral_twist
+#print axioms RH.TransferOperator.mem_sliceLinks
+#print axioms RH.TransferOperator.twist_swap
+#print axioms RH.TransferOperator.continuous_twist
+#print axioms RH.TransferOperator.abs_twist_le
+#print axioms RH.TransferOperator.rate_nonneg
+#print axioms RH.TransferOperator.eigen_pow_le
+#print axioms RH.TransferOperator.transfer_hasRatio_rate
+#print axioms RH.TransferOperator.uniformGap_of_rate
+#print axioms RH.TransferOperator.uniformGap_small
