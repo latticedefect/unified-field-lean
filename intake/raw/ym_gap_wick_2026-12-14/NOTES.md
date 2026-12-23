@@ -30,6 +30,6 @@ the golden Wick pair is `Vendor/Whole/Dec13/PhaseIndependence/GoldenWick.lean`.
 
 - **Toolchain:** ym_gap is on Lean v4.32.0 and Mathlib `81a5d257c8e4`. The tree is on v4.33.1 and `0df444a`.
   Nothing here is built at the tree's pin yet.
-- **Not ready to move as is:** 15 files of the closure contain `sorry` (BlockRoute.lean ClassClock.lean CubeGap.lean FoldTerminal.lean IcosianTower.lean IcosianBaseChange.lean MassGap.lean OpeningTraceWilson.lean MixedToSelected.lean OddFromEven.lean ReferenceLevel.lean SpinWilson.lean ThreeMirrors.lean TimeDefectRoute.lean TwoComponent.lean ). Before any of it moves into the
+- **No `sorry` in the code (corrected 2026-12-23):** 15 files of the closure have the word `sorry` in a comment or docstring only (BlockRoute.lean ClassClock.lean CubeGap.lean FoldTerminal.lean IcosianTower.lean IcosianBaseChange.lean MassGap.lean OpeningTraceWilson.lean MixedToSelected.lean OddFromEven.lean ReferenceLevel.lean SpinWilson.lean ThreeMirrors.lean TimeDefectRoute.lean TwoComponent.lean ). Before any of it moves into the
   tree, the closure of the four files actually wanted (BisectorWick, GoldenDescent, DiagonalBisector, WickAngle)
-  has to be checked file by file: it must be free of `sorry` and compile at the pin.
+  has to compile at the pin, checked file by file.

@@ -18,7 +18,7 @@ where it and a generated file differ, the generated file wins. Checked on 2026-1
 | `dag/plans/2026-11-10_wire_routes.md` | the build plan for the routes in intake (order of building) | yes; its route table is merged into §4 here |
 | `dag/plans/` (the other 45) | dated plans of the units, 2026-10-25 to 11-09 | history |
 | `LIVE_PROOF.md` | §8: the register of negatives, by date (the rule: a negative verdict goes there the same day); §0–§7: snapshots of 2026-10-24 to 10-31 and the map inherited from `new-physics/brandt_bridge` (2026-10-22) | §8 yes; §0–§7 history, superseded by this page |
-| `dag/YM_MAP.md` | the Yang–Mills comparison written 2026-11-11 | not re-checked against Lean (Tom: built on stale docstrings and notes); use §4 here for what is in Lean |
+| `dag/YM_MAP.md` | Yang–Mills: §8 is where the 4D mass gap stands; §§1–6 are the comparison written 2026-11-11 | §§7–8 yes (2026-12-23); §§1–6 not re-checked against Lean (Tom: built on stale docstrings and notes), so use §4 here for what is in Lean |
 | `dag/backlog.tsv` | the filing list of intake files (generated 2026-11-06 for 2026-10-30 … 11-06, appended since) | partial; `dag/INVENTORY.md` is the complete list |
 | `intake/MANIFEST.md` | every copy into `intake/`, from where and at which commit | yes |
 | `dag/nodes.yaml`, `dag/transfer.yaml` | the node registry and the ledger | yes |
@@ -482,6 +482,12 @@ nothing in `Refutations/`); `RH.Flips.widenCore_of_dilation_galerkin` (vacuous a
 `RH.Flips.not_nondegAlong_zero`; asked only for `0 < N`, the same proof gives `WidenCore n` (`widenCore_of_dilation_galerkin_pos`) and
 the door `RH.Flips.riemannHypothesis_of_dilation_galerkin` onto the sealed `riemannHypothesis_of_widen_core`, intake
 `plans_2026-11-17/door_repairs/`; its open input is in the row "Widening step" of §4).
+
+**The 4D Yang–Mills mass gap** (2026-12-23; not a statement of this tree). OpenAI's existence theorem is proved and claims no gap. The work toward
+the gap is Tom's `ym_gap` (`github.com/latticedefect/ym_gap` @ `8fa511155`, 2026-11-28), where the one open statement is `WordLossContraction`,
+which gives existence with a gap. Proved: the 2D SU(2) gap at every coupling (in this tree, `YMCentre.Toy2D.toy2D_vacuum_gap_unconditional`) and the
+4D lattice gap at strong coupling, uniform in the volume for `β < 0.0556` (in `ym_gap`). Open: a gap at one weak coupling (theirs is above `650000`)
+that does not close as the volume grows, and its transport along their levels. The full account is `dag/YM_MAP.md` §8.
 
 ## 7. Negatives that bound the attack (`LIVE_PROOF.md` §8; receipts by name)
 

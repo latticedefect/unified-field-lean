@@ -1,7 +1,9 @@
-# YM_MAP — Yang–Mills, the thesis and rh-lean on one page (2026-11-11)
+# YM_MAP — Yang–Mills, the thesis and rh-lean on one page (2026-11-11; §§7–8 rewritten 2026-12-23)
 
-> **Status (2026-11-12).** Not re-checked against Lean after Tom's review of 2026-11-11 (claims taken from docstrings and
-> stale notes). For what is in Lean use `dag/STATE.md` §4 and `dag/INVENTORY.md`.
+> **Status (2026-12-23).** Where the 4D mass gap stands is **§8**, current as of today. §§1–6 are of 2026-11-11 and were not
+> re-checked against Lean after Tom's review of that day (claims taken from docstrings and stale notes), except the mass-gap
+> and partition-function rows of §4, corrected today. For what is in Lean on the RH side use `dag/STATE.md` §4 and
+> `dag/INVENTORY.md`.
 
 Tom 2026-11-11: "write the one map", after "the notes are … not well kept or updated … and scattered". This page indexes
 every file in the repository that bears on the Yang–Mills comparison and says, ingredient by ingredient, what each side
@@ -121,11 +123,11 @@ that tie fails on the thesis's own numbers (§6).
 | ingredient | YM submission | thesis | rh-lean | joined in Lean |
 |---|---|---|---|---|
 | finite lattice | Wilson theory on the 4D torus, Haar links (`YM.Wilson.law`) | Brandt graph `B_q(p)`; its vertices 4D lattices | `RH.BrandtTower`; Hurwitz lattice (`hurwitz_wilson`, `e8_4d`) | no gauge theory on the Brandt graph |
-| partition function | Wilson `Z` | Ihara zeta = KM = primon gas (`02_ihara…sage`, cited) | `RH.IharaKM` (abstract graph); local Ihara factors (`RH.EsTower.ihara_root_on_circle`, `RH.WilsonPencil.pencil`) | integrands only; the Brandt graph is not an `IharaKM.Graph`; no Gaussian or Haar integral |
+| partition function | Wilson `Z` | Ihara zeta = KM = primon gas (`02_ihara…sage`, cited) | `RH.IharaKM` (abstract graph); local Ihara factors (`RH.EsTower.ihara_root_on_circle`, `RH.WilsonPencil.pencil`) | on the Brandt side integrands only: the Brandt graph is not an `IharaKM.Graph`, no Gaussian or Haar integral; for Wilson's SU(2) in 2D the Haar integral over the torus is Migdal's sum (`RH.MigdalJoin.migdal_torus`) |
 | transfer matrix / evolution | OS Hamiltonian from reflection positivity; transfer operator in the bounds of Thm 5.1 | `BrandtUnitary`: `U(t)`, heat kernel, at 167 | `RH.KreinLanger` flow at every level (`kernelMat_stationary`, `kernel_posSemidef`) | no YM transfer operator applied to a Brandt object |
 | positivity at the cutoff (OS-3) | `YM.Slice.reflected_positive`, `NNKernel` | receipt 97; `S2_167_isHermitian` | `ham_selfAdjoint_ip`; `YMPositivity.gram_nnKernel`, `weilKernel_nnKernel_le_seven_halves`; `HurwitzWilson.crossing_boltzmann_nnKernel` | yes, in intake: YM's `NNKernel` on the Weil kernel and on the Hurwitz crossing weight |
 | vacuum, Ward identity | Ward identity (13): stress flux generates translations; unique vacuum per phase | photon = Eisenstein vector, the stationary phase `e^{−3it}`; `PhotonGoldstone` | `ham_photon`, `photon_eigen`, `YMDictionary.ham_kernel`, `FourD.hurwitz_shell_odd` | different identities (translations vs a fixed zero mode) |
-| **mass gap** | none | `BrandtUnitary.frequency_gap` (167, proved); `MassGapDeligne` (algebra); `ContinuumLimit` (placeholders) | `ham_cusp_bounds`, `YMDictionary.finite_massGap` (from `ramanujan`), `FillM8.BrandtCert.lap_gap_two` | finite Brandt gap only; no gap of any 4D theory in either repository |
+| **mass gap** | none | `BrandtUnitary.frequency_gap` (167, proved); `MassGapDeligne` (algebra); `ContinuumLimit` (placeholders) | `ham_cusp_bounds`, `YMDictionary.finite_massGap` (from `ramanujan`), `FillM8.BrandtCert.lap_gap_two` | the finite Brandt gap; the 2D SU(2) gap at every coupling (`YMCentre.Toy2D.toy2D_vacuum_gap_unconditional`); in `ym_gap` the 4D lattice gap at strong coupling only; no gap of the 4D continuum theory (§8) |
 | Euclidean invariance | §6.3: Ward identities, multi-plane reflection positivity; `ℤ⁴` symmetries | E8 7-design, Elser–Sloane (Sage 68, 129, 243) | `FourD.cubic_not_isotropic_four`, `hurwitz_moment_four`, `hurwitz_not_isotropic_six` | geometry only |
 | Casimir, `β₀` | `YM.Gauge.casimir`; slope `11 C / (24π²)` | `C_A = 3`, `β₀ = 11`; `Framework/YangMills` β-function files | SL₂ Casimir only | normalisations not compared |
 | asymptotic freedom | Thm 7.2 | receipt 239 (Ricci surgery raises the gap) | none | — |
@@ -163,55 +165,111 @@ that tie fails on the thesis's own numbers (§6).
 ## 7. Open inputs
 
 - **rh-lean**: realisations of the windows whose Gram kernels converge to the Weil kernel at every level above `7/2`
-  (equivalent to RH, `rh_iff_gram_gt_seven_halves`); Vitali's `hbd` and `hseg` on the Lee–Yang doors; the root's hole
-  `RH.Stitch.TransferStep.widen_core_ge_three` (`dag/STATE.md`).
-- **YM submission**: the mass gap; uniqueness of the infinite-volume limit.
+  (equivalent to RH, `rh_iff_gram_gt_seven_halves`; RH itself is closed in the tree, `dag/STATE.md` §1); Vitali's `hbd` and
+  `hseg` on the Lee–Yang doors.
+- **4D Yang–Mills**: the mass gap, and uniqueness of the infinite-volume limit. Neither is proved in any source read here.
+  Where the gap stands: §8.
 - **Thesis**: the continuum-assembly lemma in both readings.
 - **Between them**: no theorem in either repository maps a Brandt object into a 4D gauge theory, or a 4D gauge theory's
-  transfer matrix onto the Brandt operator.
+  transfer matrix onto the Brandt operator. In `ym_gap` this is the class model (`ClassTimeInput`, `ClassBlockInput`), open.
 
-## 8. ym_gap (new-physics): the mass gap for their existence statement, reduced to one inequality (2026-11-15)
+## 8. Where the 4D mass gap stands (2026-12-23)
 
-Added from the new-physics session, Tom 2026-11-15: "update the dag". This is a pointer; nothing from `ym_gap` is in
-this repository's registry (`nodes.yaml`, `graph.jsonl`, `intake_graph.jsonl`), and it is at their pin (Lean 4.32.0,
-Mathlib `81a5d257`), not ours. Five of its files are copied into intake, `intake/raw/plans_2026-11-15/ym_krein_pencil/`
-(below, "Into this repository").
+Tom, 2026-12-23: "update the notes on where we are with YM". This replaces the entry of 2026-11-15, which stopped at
+`OneScaleInequality`. Read for it: `ym_gap`'s `Challenge.lean`, `dag/ROUTES.md` (generated 2026-11-27), the route tables and
+last rows of its `PLAN.md`, and the statements named below. **Nothing of `ym_gap` was rebuilt**, so its counts and
+"proved" are its own record.
 
-- **Where.** `~/Developer/new-physics/ym_gap/` (untracked there). The record is its `README.md`; the thesis-side
-  account is `new-physics/thesis_final/09_strong_yangmills_qed_precision/OPENAI_YM_THESIS_MECHANISMS_2026-11-14.md`
-  §3.11–§3.19. Their whole submission closure is copied in unchanged (9,467 modules, hashes checked) and their
-  `YangMills.constructed` and `YangMills.jointExistence` build there on the three standard axioms.
-- **The result.** `YangMills.jointExistenceWithGap_of_inequality : OneScaleInequality → JointExistenceWithGap`
-  (`YMGap/TheirTheorem.lean`), using their `YangMills.constructed` for existence. `JointExistenceWithGap` is their
-  `JointExistence` with `HasMassGap Δ` added. One `sorry` in the project, `oneScaleInequality` (`YMGap/Challenge.lean`,
-  not in the default target). Last whole build 2026-11-15, 18,174 jobs, standard axioms.
-- **The open statement** (`OneScaleInequality`, `LatticeBlockContraction`): for every family with their data `Final`
-  there are a physical time `s > 0` and `κ < 1` such that every finite combination `F` of smeared words in the future
-  half-space satisfies, under the Wilson law of the lattice, on all large volumes and in each all fine lattices, up to
-  any `ε > 0`: `Re⟨(θF)^* F_s⟩ − |⟨F⟩|² ≤ κ (Re⟨(θF)^* F⟩ − |⟨F⟩|²)`.
-- **The chain, all proved for the hierarchies of their construction:**
-  - Euclidean vectors: `hierarchy_euclideanVectorsWith` (`ConstructedVectors.lean`);
-  - lattice clustering passes to the continuum: `hierarchy_timeClusters` (`ConstructedTransfer.lean`, from their
-    `PointLimits`);
-  - clustering makes the vacuum of the mixed theory unique and the phase space a point: `uniqueHeat_of_timeClusters`,
-    `subsingleton_phases`, `hierarchy_phasesAgree` (`ConstructedPhases.lean`);
-  - one step of the transfer operator blocked in Euclidean time contracting off the vacuum gives the gap:
-    `ContractsAt`, `hasMassGap_of_contractsAt`; uniform clustering gives it: `contractsAt_of_timeClusters`
-    (`BlockContraction.lean`);
-  - the same inequality on the Wilson lattice measures, equivalent to the one on the limit: `contractsAt_of_lattice`
-    (`LatticeContraction.lean`), `latticeBlockContraction_of_contractsAt`, `constructedLatticeContraction_iff_block`
-    (`SmearedVectors.lean`).
-- **Strong coupling, not on their sequence.** For the Wilson weight, weight per lattice step `63 (e^{4|β|} − 1)`
-  (`time_clustering`, `limit_channel_operator`); for any plaquette weight `w` with `0 < lower ≤ w ≤ upper`,
-  `63 ((upper/lower)² − 1)` (`PlaquetteWeight.time_clustering`, `PlaquetteWeightClustering.lean`).
-- **From this repository.** `GoldenResidue.lean` (§3.6 of this page, `plans_2026-11-08/golden_residue/`) is copied there
-  adapted to their pin (ten lines, `GoldenResidue.pin.diff`) and used by `YMGap/GoldenArithmetic.lean`.
-- **Into this repository** (`intake/raw/plans_2026-11-15/ym_krein_pencil/`, copied 2026-11-15, not frozen):
-  `KreinPencil`, `ReplicaArea`, `WilsonPencil`, `TraceDoubling`, `TraceConcentration` from `ym_gap/YMGap/`.
-  `WilsonPencil`, `TraceDoubling`, `TraceConcentration` (Mathlib only) compile at our pin, one file at a time
-  (`test.sh`), with one change: `TraceConcentration`'s `import YMGap.TraceDoubling` became `import TraceDoubling`.
-  `KreinPencil` and `ReplicaArea` need ym_gap's library (`YMGap.BlockContraction`, `YMGap.SmearedVectors`) and are
-  copies only.
-- **Effect on §7.** "YM submission: the mass gap" is now: their theorem plus `OneScaleInequality` gives the gap; the
-  inequality is open and nothing proves it. Under the inequality there is one phase. Uniqueness of the subsequential
-  infinite-volume limit itself is not addressed.
+### 8.1 Where the work is
+
+- **`ym_gap`**: `github.com/latticedefect/ym_gap`, `master` at `8fa511155` (2026-11-28, the only branch). There is no local
+  clone. Its pin is Lean 4.32.0, Mathlib `81a5d257`; it contains OpenAI's submission and builds on it.
+- **In this repository**: 306 of its `YMGap/` files at that commit, in `intake/raw/ym_gap_wick_2026-12-14/YMGap/`, not built at
+  our pin. Not among them, of the files cited below: `Challenge`, `NoLongRange`, `LeeYangBase`, `StrongSlice`, `StrongAnimals`,
+  `TripleJoin`, `ShellDrop` (read on GitHub). Smaller copies:
+  `plans_2026-11-15/ym_krein_pencil/`, `plans_2026-11-17/ym_gap_newer/`.
+
+### 8.2 The target and the one open statement
+
+- The target is `JointExistenceWithGap`: OpenAI's `JointExistence` with `HasMassGap Δ` added. Existence is their theorem.
+- The open statement is `WordLossContraction` (`YMGap/Challenge.lean`). For every family carrying their data `Final` there
+  are a time step `s > 0` and `κ < 1` such that, for each single word `W`, with `C(t)` its reflected two-point function in the
+  mixed state and `D_k = Re C(ks) − Re C((k+1)s)`, `D_{m+1} ≤ κ D_m` at arbitrarily late `m`.
+- `OneScaleInequality → OneScaleGap → MixedWordDecay ↔ WordLossContraction → JointExistenceWithGap`, each arrow proved there.
+  Uniqueness of the vacuum is no longer needed for the gap (`jointExistenceWithGap_of_gap`).
+
+### 8.3 The routes
+
+Its map lists 12,102 theorems in 510 modules and 149 doors to the target. A door is a theorem with an open input, so the
+number of doors is not progress on the gap. The live ones meet in three places (`PLAN.md`, 2026-11-23):
+
+1. a gap of one transfer step of their theory (`WordLossContraction` and its symmetry sectors);
+2. the defect of the torus at its own period decaying, at connected groups;
+3. their renormalisation group carried from the reference coupling down.
+
+**Refuted there, so the doors from them prove nothing.** Asked of every simple group, `SO(3) × ℤ/2` (two components) breaks
+the own start, the period rate and the level count (`TwoComponent.not_ownStart`, `PeriodRateRefuted.not_periodRate`,
+`LevelCount.not_levelCount`), and with them the mixing, iteration, split and directional forms (`not_mixingByGroup`,
+`not_iterationByGroup`, `not_referenceIterationByGroup`, `not_familySplitStart`, `not_familyDirectionalStart`),
+`not_shellDropByGroup` and `not_rungsReferenceByGroup`. `FamilyScalarCentreHalves` is false too. `ROUTES.md` still prints such
+inputs as "hypothesis". The connected-group forms are live; groups with several components need `ComponentsTerminal`.
+
+### 8.4 What is proved at each end
+
+| where | result | Lean |
+|---|---|---|
+| 2D, SU(2), every `β > 0` | a gap of the transfer on the cylinder of circumference `L`, at least `L·(4/β)(1 − 2/β)` | **in this tree**: `YMCentre.Toy2D.toy2D_vacuum_gap_unconditional`, `toy2D_mass_lower` (`#print axioms` of the first on 2026-12-23: standard) |
+| 2D torus, SU(2) | the lattice integral, its continuum limit, its transform `Γ(s)ζ(2s)` | **in this tree**: `RH.MigdalJoin.migdal_torus`, `RH.YangMillsTheta` |
+| 4D, strong coupling | the infinite-volume gap and clustering for `\|β\| < log(64/63)/4 ≈ 0.0039` | `ym_gap`: `LimitGap.limit_has_gap`, `TimeClustering` |
+| 4D, strong coupling | a gap of the transfer spectra with one rate on every large torus, for `18 tanh β < 1` (`β < 0.0556`) | `ym_gap`: `StrongSlice.sliceRatio_strong` |
+| 4D, strong coupling | the area law for Wilson loops, for groups with a scalar centre element of prime order, while `121²(e^{2β} − 1) ≤ 1/2` (`β ≤ 1.7·10⁻⁵`) | `ym_gap`: `StrongAnimals.wilson_rect_area_law` |
+| 4D, one finite torus, any `β` | a gap that falls to 0 as the slice grows | `ym_gap`: `TripleJoin.slicePoincare_finite_volume` |
+| 4D, weak coupling, every volume | **open** | — |
+
+OpenAI's family runs at couplings above `650000`. The 2D gap says nothing about 4D.
+
+### 8.5 The last attack (2026-11-27) and its four inputs
+
+`LeeYangBase.jointExistenceWithGapConnected_of_leeYangBase` gives the target at connected groups from
+`FamilyLeeYangBase`. Its inputs, all open, with `bar` the family's one reference coupling:
+
+| input | says |
+|---|---|
+| **`FoldTrajectory.RatioBaseAt`** | at `bar`, on every torus of large side, every transfer ratio off the vacuum is at most `e^{−δ₀}`, one `δ₀` for all of them |
+| `FoldTrajectory.RatioCompressionAt` | one block of their schedule divides the log of that ratio by at most the block |
+| `HalfPeriodDoor.HalfTrajectoryCompressionAt` | the half-period defect does not grow down their levels, up to a decaying correction |
+| `LeeYangBase.DoublingBoundAt` at `bar` | the cube's doubling defect stays bounded on large tori; bounded only, which its docstring expects in a massless phase too |
+
+**What is missing is `RatioBaseAt`: a gap at one weak coupling that does not close as the volume grows, and then its
+transport along their levels.** `PLAN.md` says the same of the way down from their coupling: "Every route needs control across
+it, and nothing in the record supplies it". The Brandt walks have the gap from
+Ramanujan, but the step from the walks to the `ℤ⁴` lattice is the open class model. Another door does not change this.
+
+### 8.6 What this repository has added since 2026-11-15
+
+- `0 < W_k < H_k < W_1^k` for SU(2) at every spin `k ≥ 2` and matched coupling (`RH.WilsonHecke`, `RH.WilsonBessel`,
+  `RH.WilsonEdgeODE.wilsonBelowEdge`): one plaquette's Wilson ratios sit below the Hecke edge.
+- The 2D results of §8.4, and the Wilson loops of class laws, the Brandt graph and the tensor geometry (`RH.WilsonLoops`,
+  `RH.BrandtLoops`, `RH.TensorLoops`).
+- The SU(3) torus in the continuum, `Γ(s) 3^s (ζ(s)L(s, χ₋₃) − ζ(2s))` (`RH.SU3Torus`, `RH.EisensteinCount`). The SU(3) lattice
+  limit is not in Lean.
+- The 4D SU(N) Wilson lattice as definitions, with product Haar measure, gauge invariance and bounds
+  (`Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean`). It also defines `WightmanMassGapQFT`, a structure; no instance of
+  it was found in `Vendor/`. **It has no transfer operator**: searched `Vendor/` and `Definitions/` for definitions and theorems
+  named `transfer`, `timeStep`, `kineticKernel`, `sliceKernel`, `sliceOp`, `osHilbert`, `osTransfer`; the only one for a gauge
+  theory is the 2D `toyS`.
+
+None of these is an input of a door in §8.3.
+
+### 8.7 BSD and Yang–Mills
+
+Searched 2026-12-23 for a join, over `*.md`, `*.lean`, `*.tex` outside OpenAI's submissions and `Ports/`: 271 files name a BSD
+object (Birch, Swinnerton-Dyer, Mordell–Weil, Heegner, Gross–Zagier, Waldspurger, Selmer, Sha), and the lines that also name
+Yang–Mills, a gap or a gauge theory were read, not every file. No statement joins the rank to a 4D gap. The nearest record is the
+Gross–Waldspurger test of the Brandt weights (`compute/receipts/2026-10-26_gross_waldspurger`, negative as registered).
+
+### 8.8 Next (proposed 2026-12-23, not started)
+
+Work on SU(2) in this tree: build the time transfer operator on the 4D lattice of `Statements.lean`, state `RatioBaseAt` there as
+the one open statement, and attack it. It would still need a bridge from that lattice law to OpenAI's to reach their theorem. The
+other choice is a fresh clone of `ym_gap`, which has the bridge and the older pin.
