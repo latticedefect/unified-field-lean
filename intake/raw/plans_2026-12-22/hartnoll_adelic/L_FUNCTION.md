@@ -81,10 +81,12 @@ Neither `Re s = ½`, nor `λ_p` real, nor any bound on `λ_p` or `Im s` is assum
 - **The `L`-series left of `Re w = 1`.** `L` is reached there only through `Λ`. On `Re w > 1` it converges absolutely and is
   its Euler product (`HeckeWave.euler_one`, `WaveLOne.lean`: `∑ |b(n)| n^{−σ} ≤ ½ ∑ (|b(n)|² + 1) n^{−σ}` with Ramanujan on
   average), and `Λ = Γ·L` holds on `Re w > 3/2`.
-- **The continuation of `E(z, s)`** past its pole, and with it `L(Sym², σ)` beyond `σ > 1`. Proved: the residue,
-  `(σ − 1) E(z, σ) → 3/π` (`eisW_residue`, `RankinPole.lean`), so the Rankin–Selberg series has an exactly simple pole at
-  `σ = 1` with residue `6‖ψ‖²_tile/(besselSq (s − ½) 1 · |C₁|²) > 0` (`HeckeWave.rankin_pole`). The Fourier expansion of
-  `E(z, s)` is not in the record.
+- **`L(Sym², σ)` beyond `σ > 1`.** The Eisenstein series itself is continued: `E*(z, s) = ξ(2s) E(z, s)` is holomorphic off
+  `s = 0, 1` with `E*(z, 1 − s) = E*(z, s)` (`RH.Paths.Scattering.eisStar_eq`, `differentiableAt_eisStar`, `eisStar_one_sub`,
+  `EisensteinTheta.lean`, Riemann's theta method), and `(σ − 1) E(z, σ) → 3/π` (`eisW_residue`, `eisensteinE_residue`). So
+  the Rankin–Selberg series has an exactly simple pole at `σ = 1` with residue `6‖ψ‖²_tile/(besselSq (s − ½) 1 · |C₁|²) > 0`
+  (`HeckeWave.rankin_pole`). Carrying the integral `∫_tile |ψ|² E(·, s)`, and with it `L(Sym², s)`, past `σ = 1` needs the
+  growth of `E(z, s)` in `z` (or its Fourier expansion), which is not built.
 - **The zeros of `Λ`** in the strip `0 < Re w < 2`. Only `Λ(1) = 0` is proved.
 - **Weyl's law.** Infinitely many waves are proved, pairwise orthogonal on the tile (`exists_heckeWave_seq`, `WaveCount.lean`);
   their count below a given eigenvalue, and completeness on `L²` of the table, are not.
