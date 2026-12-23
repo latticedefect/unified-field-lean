@@ -1578,3 +1578,13 @@ Vendor.Whole.Dec23.OneBox.Flux	Vendor/Whole/Dec23/OneBox/Flux.lean		.
 Vendor.Whole.Dec23.OneBox.BoxFlux	Vendor/Whole/Dec23/OneBox/BoxFlux.lean		.			
 Vendor.Whole.Dec23.OneBox.FluxThree	Vendor/Whole/Dec23/OneBox/FluxThree.lean		.			
 Vendor.Whole.Dec23.RotorLeeYang.HeckeRotor	Vendor/Whole/Dec23/RotorLeeYang/HeckeRotor.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.Jets	Vendor/Whole/Dec23/RotorLeeYang/Jets.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.LieBall	Vendor/Whole/Dec23/RotorLeeYang/LieBall.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.FlatTube	Vendor/Whole/Dec23/RotorLeeYang/FlatTube.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.LorentzFrame	Vendor/Whole/Dec23/RotorLeeYang/LorentzFrame.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.SphereChart	Vendor/Whole/Dec23/RotorLeeYang/SphereChart.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.HeatFlow	Vendor/Whole/Dec23/RotorLeeYang/HeatFlow.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.SphereMean	Vendor/Whole/Dec23/RotorLeeYang/SphereMean.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.SphereGrace	Vendor/Whole/Dec23/RotorLeeYang/SphereGrace.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.RotorWeights	Vendor/Whole/Dec23/RotorLeeYang/RotorWeights.lean		.			
+Vendor.Whole.Dec23.RotorLeeYang.RotorProof	Vendor/Whole/Dec23/RotorLeeYang/RotorProof.lean		.			
