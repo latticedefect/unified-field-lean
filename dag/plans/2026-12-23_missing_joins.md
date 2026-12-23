@@ -141,7 +141,8 @@ Item 9 of `2026-12-23_priorities.md` (Deuring, Eichler, Jacquet–Langlands) is 
 - Done on 2026-12-23 (Tom: "Apply RH and GRH"): `RH.RootFill` (`Vendor/Whole/Dec23/RootFill/RootFill.lean`, 46 theorems,
   standard axioms), 45 under RH and 1 under GRH (`intake/raw/plans_2026-12-23/root_fill/NOTES.md`).
   - Of the GRH users, only `RH.AlpoClose.pfLevel_of_everyCharacter` was not already covered.
-  - The ERH and `GainLowerBound` users are not done.
+  - ERH and `GainLowerBound` done the same day (Tom: "Fill ERH and Gain"): `RH.ErhFill`, 5 distinct statements
+    (`intake/raw/plans_2026-12-23/erh_fill/NOTES.md`). `GainLowerBound` adds none of its own.
 
 ## 5. The GRH prime sums are stranded in intake
 
@@ -184,7 +185,8 @@ Item 9 of `2026-12-23_priorities.md` (Deuring, Eichler, Jacquet–Langlands) is 
 ## 7. In order of size
 
 1. Kronecker filled into the 27 statements (section 2). Done: `RH.KroneckerFill`.
-2. RH and GRH applied to the statements about objects (section 4). Done: `RH.RootFill`, 46. ERH and `GainLowerBound` not done.
+2. RH and GRH applied to the statements about objects (section 4). Done: `RH.RootFill`, 46. ERH and `GainLowerBound`:
+   `RH.ErhFill`, 5.
 3. The lattice-law bridge from `StatementsV3` to `YangMills.wilsonLaw` on the reviewers' template (section 3). With
    `suGauge` and `YM.Gauge.lie` it is the law alone. Set aside on Tom's word, 2026-12-23.
 4. The explicit formula for `hecke_touch`: the closure of three outside modules, then the prime-sum chain into the tree
