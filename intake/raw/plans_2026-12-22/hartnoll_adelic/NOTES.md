@@ -125,6 +125,8 @@ from `summable_sq`). Composed with `HeckeWave.symSq_bridge` in `WaveSymSqJoin.le
 (`HeckeWave.rankin_symSq`). 5 theorems, standard axioms. Left: the continuation of `E(z, s)`, which the record does not
 have.
 
+The whole chain, from the hypotheses to the Rankin–Selberg integral, with links and what is open: `L_FUNCTION.md`.
+
 The Whittaker expansion of the wave was started after that (Tom: "Start Whittaker"): `Whittaker.lean`,
 `RH.BilliardBound`, 21 theorems, 5 s; the folder's 201 theorems standard axioms or fewer. On every horizontal line the wave
 is its Fourier series, `ψ(x + iy) = ∑_n a_n(y) e^{2πinx}`, `a_n(y) = fc (slice ψ y) n`, with `a_{−n} = −a_n`
