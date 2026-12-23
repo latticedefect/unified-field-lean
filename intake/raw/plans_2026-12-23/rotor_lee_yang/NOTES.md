@@ -2,10 +2,10 @@
 
 Tom, 2026-12-23, with the link https://hexagonmath.org/2612.05780v1: "does this help our lee yang work?", "Add the Hecke join",
 "Start the proof",
-"Prove RotorDecay".
+"Prove RotorDecay", "Build the SU(2) join".
 
 The Lean is in the tree: `Vendor/Whole/Dec23/RotorLeeYang/`, modules `Vendor.Whole.Dec23.RotorLeeYang.*`, namespace
-`RH.RotorLeeYang`, imported by `Vendor.lean`. `Axioms.lean` here prints the axioms of its 338 theorems into `axioms.out`: all
+`RH.RotorLeeYang`, imported by `Vendor.lean`. `Axioms.lean` here prints the axioms of its 368 theorems into `axioms.out`: all
 `[propext, Classical.choice, Quot.sound]`.
 
 ## Source
@@ -37,6 +37,26 @@ statement file and the check file were read.
 `RH.HeckeLeeYang.leeYang_circle` is the statement for Ising spins (`D = 1`). A Brandt matrix `B(p)` has rows summing to `p + 1`
 and weights `1/w_i ≤ 1`, so at a fixed prime the rate of `hecke_rotor_decay'` is one for every level.
 
+## The join to the gauge group: spins in `SU(2)`
+
+`D = 4` is the group: `toSU` sends the unit sphere of `ℝ⁴` onto `SU(2)`, `½ Re tr (toSU s · (toSU t)⁻¹) = s · t` (`halfReTr_toSU`), and it
+carries the uniform measure of the sphere to `StatementsV3.sunHaar 2`, the Haar measure of the Yang–Mills files (`map_toSU`: left
+multiplication by a group element is a rotation of the sphere, and Haar measure is unique). So the two theorems hold for spins
+`U_x ∈ SU(2)` coupled by `J x y · ½ Re tr (U_x U_y⁻¹)`, `J ≥ 0`, on any finite set.
+
+| Theorem | Statement |
+|---|---|
+| **`su2_leeYang`** | in the field `z c_x · ½ Re tr (U_x E⁻¹)`, `c ≥ 0`, `E ∈ SU(2)`, every zero has `Re z = 0`; no hypothesis |
+| **`su2_decay`** | in the uniform field `z · ½ Re tr U_x`, `z` in a compact set of `Re z > 0`, the truncated correlation of `½ Re tr (U_x A⁻¹)` and `½ Re tr (U_y B⁻¹)` is at most `A₀ e^{-μ d}`, with `A₀, μ` from the row sums of `J` and the set only; no hypothesis |
+| `hecke_su2_zeros`, `hecke_su2_decay` | both for `SU(2)` spins on the classes of a genus, one rate for every genus at a fixed degree |
+| `plaquette_zeros`, `plaquette_real` | `∫ exp (z · ½ Re tr U) dU` has only imaginary zeros; at real `z = β` it is `YMCentre.Toy2D.Zβ β` |
+| `timeAction_eq` | with time links equal to one, `-β ∑_t RH.TransferOperator.timeAction` over consecutive slices is the pair energy of such a ferromagnet on the spatial links, up to a constant |
+| `slices_leeYang` | so with those plaquettes alone, for every `β ≥ 0`, side `L` and number of slices, every zero in a uniform field on the spatial links has `Re z = 0` |
+
+What it does not cover. The spatial plaquettes couple four links, not two, and are not in `slices_leeYang`; without them the spatial links
+are independent chains in time, one for each link, so the statement is about a one-dimensional model and says nothing about the 4D gap.
+The field on the links is not gauge invariant, and the decay needs it to be nonzero.
+
 ## The proof, module by module
 
 | Module | What it does |
@@ -57,6 +77,8 @@ and weights `1/w_i ≤ 1`, so at a fixed prime the rate of `hecke_rotor_decay'` 
 | `RotorTube` | the polynomial approximation along a holomorphic family of fields of the tube, with one extra linear factor (`limit_ne_zero`) |
 | `RotorMean` | Lee–Yang in the tube (`tube_ne_zero`), means with non-negative real part (`mean_re_nonneg`), the bound uniform in the volume (`deriv_mean_le`) |
 | `RotorDecayProof` | `rotorDecay` and `hecke_rotor_decay'` |
+| `SU2Haar` | the sphere `S³` is `SU(2)`, the uniform measure is Haar measure (`map_toSU`) |
+| `SU2Rotor` | the two theorems for `SU(2)` spins, on the classes of a genus, on one plaquette and on the time plaquettes |
 
 Where it differs from the paper: the ball is given by its two inequalities and never by the Lie norm; the first zero is excluded by
 one rescaling and Hurwitz's theorem, not Rouché's; the generic starts are parametrised by subtracting the first-order Taylor
