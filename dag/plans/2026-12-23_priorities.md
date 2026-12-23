@@ -25,14 +25,14 @@ Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work 
    - It is the first piece of the quaternion–modular bridge (item 9).
    - Check first whether the record has "Hasse invariant 0 ⇒ `a_p ≡ 0 mod p`". With `hasse_bound` that would give `a_p = 0` for
      `p ≥ 5`.
-2. **The touch.** Four pieces:
+2. **The touch.** Built 2026-12-23: `TouchStrip.lean`. Four pieces:
    - the cycle matrix's trace `a + 2 = μ + 1/μ = 2 cosh(touch(μ² + 1))`;
    - `ErgoBand` stated for real `q > 1`;
    - on the bounce operator's strip, `s = 1` (the Gauss density, `mayer_one_gauss`) at the touch and the waves at the real angles;
    - the Riemann zeros at `Re s = ¼`, half the touch, by `RH.riemann_hypothesis`.
-3. **The dilation.** `cycleMatrix a` is conjugate in `SL(2, ℝ)` to `diagMat (2 log μ)`, so each periodic universe is a geodesic
+3. **The dilation.** Built 2026-12-23: `CycleDilation.lean`. `cycleMatrix a` is conjugate in `SL(2, ℝ)` to `diagMat (2 log μ)`, so each periodic universe is a geodesic
    translation by `2 log μ` (`dilation_is_geodesic_translation_vendored`).
-4. **The ergosphere.** Every epoch with rational `u` is `y² = x(x − 1)(x + u)`. At every prime of good reduction its matter lies in
+4. **The ergosphere.** Built 2026-12-23 for integer `u`: `EpochErgo.lean`. Every epoch with rational `u` is `y² = x(x − 1)(x + u)`. At every prime of good reduction its matter lies in
    that prime's ergoregion (`hasse_bound`, `ergo_outside_iff_ramanujan_vendored`).
 
 ## Tier 2: medium, new content

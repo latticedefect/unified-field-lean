@@ -40,6 +40,9 @@ import Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke
 import Vendor.Whole.Dec22.HartnollAdelic.CMEpochs
 import Vendor.Whole.Dec22.HartnollAdelic.GaussMeasure
 import Vendor.Whole.Dec22.HartnollAdelic.SchwarzschildSupersingular
+import Vendor.Whole.Dec22.HartnollAdelic.TouchStrip
+import Vendor.Whole.Dec22.HartnollAdelic.CycleDilation
+import Vendor.Whole.Dec22.HartnollAdelic.EpochErgo
 
 #print axioms RH.YangMillsTheta.gamma_zeta_eq_pi_completed
 #print axioms RH.YangMillsTheta.ymRenorm_zero_iff_resonance
@@ -649,3 +652,17 @@ import Vendor.Whole.Dec22.HartnollAdelic.SchwarzschildSupersingular
 #print axioms RH.BilliardBound.schwarzschild_noTorsion
 #print axioms RH.BilliardBound.schwarzschild_trace_eq_zero
 #print axioms RH.BilliardBound.schwarzschild_ergo_equator
+#print axioms RH.BilliardBound.touch_sq_add_one
+#print axioms RH.BilliardBound.cycle_trace_touch
+#print axioms RH.BilliardBound.stripAngle_eq_imAngle
+#print axioms RH.BilliardBound.touch_add_one
+#print axioms RH.BilliardBound.strip_iff_inside_touch_real
+#print axioms RH.BilliardBound.stripAngle_eq_zero_iff
+#print axioms RH.BilliardBound.stripAngle_one
+#print axioms RH.BilliardBound.stripAngle_quarter
+#print axioms RH.BilliardBound.bounce_strip
+#print axioms RH.BilliardBound.cycle_conj_diagMat
+#print axioms RH.BilliardBound.cycle_dilation
+#print axioms RH.BilliardBound.legendre_isElliptic
+#print axioms RH.BilliardBound.legendre_in_ergoregion
+#print axioms RH.BilliardBound.epoch_in_ergoregion

@@ -40,6 +40,11 @@ hartnolds work".
     is supersingular over `𝔽_ℓ` exactly when `ℓ ≡ 3 mod 4`, the primes inert in `ℤ[i]`; there `a_ℓ = 0` (`ℓ ≥ 5`) and the
     ergosurface sits at `2M`. Joins `schwarzschild_next` to `RH.FreyStitch` (`hasse_freyAB`, `freyAB_trace_dvd_iff`,
     `noTorsion_of_hasse_eq_zero`, `hasse_bound`) and `RH.ErgoTemp`; no route.
+  - Tier 1 items 2–4 of `dag/plans/2026-12-23_priorities.md` in Lean (Tom: "can we work on the priorities"):
+    `TouchStrip.lean` (9 theorems: the cycle trace is `2 cosh(touch)`; the strip at every real norm; `s = 1`, the waves and the
+    zeros `ρ/2` at the touch, angle `0` and minus half the touch, with the proved RH), `CycleDilation.lean` (2: the cycle is
+    conjugate to `diagMat (2 log μ)`, a geodesic of length `2 log μ`), `EpochErgo.lean` (3: every Legendre curve, so every
+    integer epoch, is matter in every prime's ergoregion, by Hasse). Standard axioms or fewer; no route.
   - Three other Hartnoll papers of 2024–25 are matrix models and transport (2408.05274, 2409.18706, 2504.06481,
     2509.18255, 2510.18950); their titles were read, nothing else.
 

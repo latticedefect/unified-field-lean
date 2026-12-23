@@ -3672,8 +3672,10 @@ import Vendor.Whole.Dec22.HartnollAdelic.AE3Walls
 import Vendor.Whole.Dec22.HartnollAdelic.BesselUnique
 import Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke
 import Vendor.Whole.Dec22.HartnollAdelic.CMEpochs
+import Vendor.Whole.Dec22.HartnollAdelic.CycleDilation
 import Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke
 import Vendor.Whole.Dec22.HartnollAdelic.EisensteinTheta
+import Vendor.Whole.Dec22.HartnollAdelic.EpochErgo
 import Vendor.Whole.Dec22.HartnollAdelic.GaussMeasure
 import Vendor.Whole.Dec22.HartnollAdelic.HalfColdRung
 import Vendor.Whole.Dec22.HartnollAdelic.HeckeCoeff
@@ -3694,6 +3696,7 @@ import Vendor.Whole.Dec22.HartnollAdelic.SymSqCompleted
 import Vendor.Whole.Dec22.HartnollAdelic.SymSqJoin
 import Vendor.Whole.Dec22.HartnollAdelic.SymSquare
 import Vendor.Whole.Dec22.HartnollAdelic.ThermoHalf
+import Vendor.Whole.Dec22.HartnollAdelic.TouchStrip
 import Vendor.Whole.Dec22.HartnollAdelic.TowerBound
 import Vendor.Whole.Dec22.HartnollAdelic.UnterbergerTower
 import Vendor.Whole.Dec22.HartnollAdelic.VeiledBilliard
