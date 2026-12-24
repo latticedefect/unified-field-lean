@@ -116,10 +116,14 @@ pointwise, after unfolding.
 
 ## What it needs
 
-- **How many waves.** One is proved. That there are infinitely many, that they span `L²(tile)`, and Weyl's law are not.
-- **The `L`-function.** The `λ_p` are real (`heckeOp_symm`). They are not tied to the Fourier coefficients of `ψ` (that needs the expansion in `K_{ir}` Bessel functions). `T_{p²}` and the relation at
-  `p²` are not built. `|λ_p| ≤ 2√p` is the Ramanujan–Petersson conjecture, open for Maass forms (from memory, the best
-  bound is Kim–Sarnak's exponent `7/64`).
+- **How many waves.** Infinitely many pairwise orthogonal Hecke waves are proved
+  (`RH.BilliardBound.exists_heckeWave_seq`, `Vendor/Whole/Dec22/HartnollAdelic/WaveCount.lean:372`; this folder proves one).
+  Not proved: that their eigenvalues are distinct or unbounded, that they span `L²(tile)`, and Weyl's law.
+- **The `L`-function.** The `λ_p` are real (`heckeOp_symm`). They are tied to the Fourier coefficients of `ψ` in
+  `HartnollAdelic`: the expansion in Bessel functions (`Whittaker`, `BesselUnique`), `b p = λ_p/√p` with the Euler product
+  on `Re w > 1` (`HeckeWave.euler_one`, `WaveLOne.lean:141`), the entire completion and the functional equation
+  (`WaveLambda.lean`). `|λ_p| ≤ 2√p` is the Ramanujan–Petersson conjecture, open for Maass forms (from memory, the best
+  bound is Kim–Sarnak's exponent `7/64`); it enters `WaveGlue.wave_adelic` as a hypothesis.
 - `RH.SelbergHalf.hilbertPolya_half` asks for an operator from a space to itself; `wave_on_half_line` goes through
   `selberg_iff` instead.
 - Not covered: even level-one waves (no wall at `x = 0`, `x = ½`), De Clerck–Hartnoll–Yang's table in `ℍ³`, any other level.
