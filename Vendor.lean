@@ -11076,6 +11076,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrWave
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Linearised
 import Vendor.Whole.Dec24.GravityLaw.Axioms.ManyPoints
 import Vendor.Whole.Dec24.GravityLaw.Axioms.MyersPerryVacuum
+import Vendor.Whole.Dec24.GravityLaw.Axioms.QuantumWalls
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Root
 import Vendor.Whole.Dec24.GravityLaw.Axioms.TwoDim
 import Vendor.Whole.Dec24.GravityLaw.Axioms.WaveBasis
@@ -11316,6 +11317,19 @@ import Vendor.Whole.Dec24.GravityLaw.MyersPerryVacuum.Metric
 import Vendor.Whole.Dec24.GravityLaw.MyersPerryVacuum.ToCartesian
 import Vendor.Whole.Dec24.GravityLaw.MyersPerryVacuum.Vacuum
 import Vendor.Whole.Dec24.GravityLaw.OpenaiTwo
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Abstract
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.CutWave
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Equation
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Fold
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Form
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Limit
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Main
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Pair
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Potential
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Slices
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.TestFn
+import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.WeakGreen
 import Vendor.Whole.Dec24.GravityLaw.Root
 import Vendor.Whole.Dec24.GravityLaw.Root.Circle
 import Vendor.Whole.Dec24.GravityLaw.Root.Complete

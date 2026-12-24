@@ -50,7 +50,7 @@ No named `Prop` is left as a hypothesis.
   (`wdwWave_solves`, `wdwWave_contDiffOn`), not only on the chamber.
 - Target 7: `s^(−s_j) = s^(−½) e^(−iγ_j log s)`, so the phase is `−γ_j log s`; the conjugate solution `s^(s_j − 1)` has `+γ_j log s`.
 - The operator is the flat wave operator with no added first-order or potential term: that is the ordering `wdwOp` fixes. The walls
-  enter as a Dirichlet condition, not as a potential.
+  enter as a Dirichlet condition, not as a potential. `QuantumWalls` derives that condition from the potential (`notes/QuantumWalls.md`).
 - The exponent `s` here is the time variable of `RH.Vesica`, `dewitt β = −2s²`.
 
 ## Sage (quick test, `compute/sage/gravity_law/DeWittWave/polar.out`)
