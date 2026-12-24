@@ -49,7 +49,9 @@ lemma tail_weight (hh : LocalOn C.siteSet C.seen) (he : Measurable C.seen) (hf :
   constructor
   · exact (measurable_const.add he).sub
       (measurable_const.add (masked_measurable _ _ _ he))
+  -- PORT: our simp leaves the two sides with different Decidable instances of one condition; by cases on it
   · intro t U; simp only [hf t U]; simp [masked, Set.indicator, Healthy,hf t U]
+    by_cases hd : Disjoint C.siteSet (flags P.p.threshold U) <;> simp [hd]
   · intro U V h hg
     dsimp only
     rw [hh U V h]

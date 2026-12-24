@@ -84,7 +84,8 @@ lemma on_pattern (z : Site (A.side m p)) (x : Site (A.side k p)) : (center A p (
   let Y := center A p hm 0; let B := A.toDepth hN p
   let X := center A p (hm.trans hN) 0
   have ho : X.omega z=Y.omega z := rfl
-  rw [Tiling.copyMap,Tiling.copyMap,translateBy0,translateBy0, embed_comp (A.toDepth hm p) B (A.toDepth (hm.trans hN) p) z]
+  -- PORT: our rw has no equation theorem of Tiling.copyMap to use; unfold
+  unfold Tiling.copyMap; rw [translateBy0,translateBy0, embed_comp (A.toDepth hm p) B (A.toDepth (hm.trans hN) p) z]
   simp only [affine]; change _ = B.root ( (Y.omega z).act x+_)
   rw [map_add, Ratio.root_embed B, B.signed]; simp only [Ratio.root_embed]; rfl
 
@@ -155,8 +156,9 @@ lemma Fit.stop (p : ℕ) (hN : k≤N) (z : Site (F.side (width F.path.levels b k
   let s := a.S.toDepth (before a b k) p
   let t := a.S.toDepth (wider a b k) p
   unfold ancestor
-  rw [exact_camp F, parent_nested s (F.S.toDepth hN p) _ (a.S.toDepth_odd _ _) (F.S.toDepth_odd _ _),Ratio.embed_parent,Tiling.copyMap,
-    translateBy0,embed_comp t s]
+  rw [exact_camp F, parent_nested s (F.S.toDepth hN p) _ (a.S.toDepth_odd _ _) (F.S.toDepth_odd _ _),Ratio.embed_parent]
+  -- PORT: as above, unfold Tiling.copyMap
+  unfold Tiling.copyMap; rw [translateBy0,embed_comp t s]
   unfold affine
   rw [parent_offset,s.parent_signed (a.S.toDepth_odd (before a b k) p),show s.parent (wrap _ (choose a b k x z.2))=0 from at_stop h p z.2]
   rw [Signed.act_zero,zero_add]

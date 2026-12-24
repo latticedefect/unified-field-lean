@@ -85,7 +85,10 @@ lemma fire_extra (h : ∀ i,(Q i).Pitched R) (hf : C.Green R fun i => (Q i).root
   let f (k : (V×ℕ⊕ℕ)) := (A.ray (enr V k) U).part (r.fire i)
   have hX : Summable (fun k : ℕ => (A.ray k U).part (r.fire i)) := (Poly.get (r.fire i)).summable (f:=fun k => A.ray k U) he
   have hp : Summable f := (Equiv.summable_iff (enr V) (f:=fun k => (A.ray k U).part (r.fire i))).mpr hX
-  have hv (b : ℕ) : f (Sum.inr b)=0 := by simp only [f,A,Bands.ray,meld,Equiv.symm_apply_apply,Sum.elim_inr,Poly.part_send,if_neg (distant i (C.aims b) (hf.loaded b))]
+  -- PORT: our simp only does not use the if_neg given to it; applied after it
+  have hv (b : ℕ) : f (Sum.inr b)=0 := by
+    simp only [f,A,Bands.ray,meld,Equiv.symm_apply_apply,Sum.elim_inr,Poly.part_send]
+    exact if_neg (distant i (C.aims b) (hf.loaded b))
   have hm (j : V) (b : ℕ) : f (.inl (j,b))= if i=j then masked R.p.threshold ((Q j).annals b) ((Q j).body b) U else 0 := by
     simp [f,A,Bands.ray,meld]
   calc

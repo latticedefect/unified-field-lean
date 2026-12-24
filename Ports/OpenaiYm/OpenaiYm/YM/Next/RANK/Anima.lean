@@ -21,8 +21,12 @@ lemma typist (h : n+2≤d) (k : ℕ) (hk : k ≤ n) (A : Taylor G n) : ∃ v : S
   let w (p : Fin (Labels.dim G n)) := (axes G n).repr A p • Pi.single (fan p h hk) (1:ℝ)
   refine ⟨∑ p,w p,?_⟩
   have hc p : iris d k G (w p)=(sweep n) ((axes G n).repr A p • axes G n p) := by
-    unfold w; rw [map_smul,map_smul]; congr 1; unfold iris piano
-    simp only [LinearMap.coe_mk,AddHom.coe_mk, Pi.single_apply,ite_smul,zero_smul,one_smul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]; rfl
+    -- PORT: our unfold of iris leaves its structure ill-typed (its proofs mention piano); the goal is stated through
+    -- piano, which iris applies
+    unfold w; rw [map_smul,map_smul]; congr 1
+    show piano G d k (Pi.single (fan p h hk) (1:ℝ)) = _
+    unfold piano
+    simp only [Pi.single_apply,ite_smul,zero_smul,one_smul, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte]; rfl
   rw [map_sum]; simp_rw [hc]; rw [← map_sum]; simp
 
 private def embedKey (h : d≤k) (i : Shelf G d 0) : Shelf G k 0 := ⟨⟨i.val.val,i.val.property.trans h⟩,Nat.zero_le _⟩
@@ -31,7 +35,9 @@ private lemma dup (h : d ≤ k) (v : Shelf G d 0 → ℝ) : ∃ w : Shelf G k 0 
   let f := embedKey (G:=G) h
   let w := ∑ i : Shelf G d 0, v i • Pi.single (f i) (1:ℝ)
   have he i : iris k 0 G (Pi.single (f i) 1)=tester i.val.val := by
-    unfold iris piano; simp only [LinearMap.coe_mk,AddHom.coe_mk,Pi.single_apply,ite_smul,one_smul,zero_smul,sum_ite_eq', Finset.mem_univ,↓reduceIte]; rfl
+    -- PORT: as in typist, stated through piano
+    show piano G k 0 (Pi.single (f i) 1) = _
+    unfold piano; simp only [Pi.single_apply,ite_smul,one_smul,zero_smul,sum_ite_eq', Finset.mem_univ,↓reduceIte]; rfl
   refine ⟨w,?_⟩; change iris k 0 G w=_; dsimp only [w]; rw [map_sum]; simp_rw [map_smul,he]; rfl
 
 lemma daylight (d : ℕ) (f : Horizon G) (h : shutter f) : ∃ v, focus (d:=d) 0 f=focus (d:=d) 0 (iris d 0 G v) := by
@@ -51,7 +57,9 @@ lemma daylight (d : ℕ) (f : Horizon G) (h : shutter f) : ∃ v, focus (d:=d) 0
     ext1 i; rcases i with ⟨L,h₁,h₂,h₃⟩
     by_cases hp : L.degree=n
     · have hZ : gesture L (iris (n+1) 0 G v)=0 := by
-        unfold iris piano; dsimp only [LinearMap.coe_mk,AddHom.coe_mk]; rw [map_sum]
+        -- PORT: as in typist, stated through piano
+        show gesture L (piano G (n+1) 0 v) = 0
+        unfold piano; rw [map_sum]
         refine sum_eq_zero fun i _ => ?_; rw [map_smul,tester,gesture_over L ?_,smul_zero]
         have hz := i.val.property; unfold generation at hz; omega
       change gesture L f=gesture L _+gesture L _; rw [hA _ hp h₁,hZ,zero_add]
@@ -64,7 +72,9 @@ private def root (i : Shelf G d k) : Shelf G d 0 := ⟨i.val,Nat.zero_le _⟩
 private lemma root_scale (v : Shelf G d 0 → ℝ) (k) :
     focus (d:=d) k (iris d 0 G v)=focus (d:=d) k (iris d k G (fun i => v (root i))) := by
   funext i; rcases i with ⟨L,h₁,h₂,h₃⟩; change gesture L _=gesture L _
-  unfold iris piano; dsimp only [LinearMap.coe_mk,AddHom.coe_mk]; rw [map_sum,map_sum]
+  -- PORT: as in typist, stated through piano
+  show gesture L (piano G d 0 v) = gesture L (piano G d k (fun i => v (root i)))
+  unfold piano; rw [map_sum,map_sum]
   symm
   change (∑ i : Shelf G d k, gesture L (v (root i) • tester (root i).val.val)) = _
   rw [← sum_image (g:=root (G:=G) (k:=k) (d:=d)) (s:=univ) (f:=fun i => gesture L (v i • tester i.val.val)) (by intro i _ j _ h; exact Subtype.ext (congr_arg (Subtype.val : Shelf G d 0 → _) h))]
@@ -100,7 +110,9 @@ def cloud (d : ℕ) (f : Horizon G) : Horizon G := ∑ i : KeyIn G d,predicts i 
 lemma visible (d : ℕ) (f : Horizon G) (h : shutter f) : focus (d:=d) 0 (cloud d f)=focus (d:=d) 0 f := by
   obtain ⟨v,hv⟩ := daylight d f h
   have he : cloud d f=iris d 0 G v := by
-    unfold cloud iris piano; dsimp only [LinearMap.coe_mk,AddHom.coe_mk]; simp_rw [predicts_sensor f v hv]
+    -- PORT: as in typist, stated through piano
+    show cloud d f = piano G d 0 v
+    unfold cloud piano; simp_rw [predicts_sensor f v hv]
     let hT : KeyIn G d ≃ Shelf G d 0 := ⟨fun i => ⟨i,Nat.zero_le _⟩, Subtype.val,fun _ => rfl,fun _ => rfl⟩
     exact Fintype.sum_equiv hT _ _ (fun i => rfl)
   rw [he,hv]
@@ -109,7 +121,9 @@ lemma forecast (i j : KeyIn G d) : predicts i (tester j.val)=if i=j then 1 else 
   let s : Shelf G d 0 := ⟨j,Nat.zero_le _⟩
   let v : Shelf G d 0 → ℝ := Pi.single s 1
   have hv : iris d 0 G v=tester j.val := by
-    unfold iris piano v; simp only [LinearMap.coe_mk,AddHom.coe_mk,Pi.single_apply,ite_smul,zero_smul,one_smul,Finset.sum_ite_eq',Finset.mem_univ,↓reduceIte]; rfl
+    -- PORT: as in typist, stated through piano
+    show piano G d 0 v = _
+    unfold piano v; simp only [Pi.single_apply,ite_smul,zero_smul,one_smul,Finset.sum_ite_eq',Finset.mem_univ,↓reduceIte]; rfl
   rw [predicts_sensor _ v (by rw [hv]), show v _ = if (⟨i,Nat.zero_le _⟩ : Shelf G d 0) = s then (1:ℝ) else 0 from Pi.single_apply ..]
   simp only [s,Subtype.mk.injEq]
 end YM.Next.Rank.Beamer

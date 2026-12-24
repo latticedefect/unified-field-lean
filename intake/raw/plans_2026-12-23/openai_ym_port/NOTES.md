@@ -115,6 +115,13 @@ and `debug.skipKernelTC`:
   - `Next/FLUCTUATIONS/Linear`: `ContinuousLinearMap.adjoint_id` for simp.
   - `Heat/Rows`: `Set.restrict` is `Set.domRestrict`.
   - `Next/RANK/EntryWord`: `split_ifs` leaves an `if` on the same condition; `simp_all` with the case hypotheses.
+- After the third pass (1,000 built):
+  - `Next/MULTISOURCE/Birth`: two `Decidable` instances of one condition; `by_cases`.
+  - `Next/RANK/Anima` (five places): our `unfold iris piano` leaves `iris`'s structure ill-typed (its proofs mention
+    `piano`). Each goal is stated through `piano`, which `iris` applies, with `show`.
+  - `Next/RANK/Coordinates` (two places) and `Work/I03`: no equation theorems of `Tiling.copyMap`, `camp` for `rw`; `unfold`.
+  - `Next/RANK/Matrices`: our simp stops at the conjugate of an entry; restated by unfolding, then `simp [map_ofNat]`.
+  - `Next/WARD_BIN/Alone`: our `simp only` does not use the `if_neg` given to it; applied after it.
 
 ## Status
 

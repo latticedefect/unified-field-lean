@@ -163,7 +163,10 @@ lemma from_labels (X : Columns C S d) : Nonempty (Representatives C X) := by
     obtain ⟨y,h⟩ := F.onto d (X.basis i)
     let p := ((2:ℂ)⁻¹) • (y+star y)
     refine ⟨p,?_, ?_,fun h => (hi h).elim⟩
-    · ext1 i; change star (p i)=p i; simp [p, add_comm]
+    -- PORT: our simp stops at the conjugate of the entry; restated by unfolding, then simp
+    · ext1 i; change star (p i)=p i
+      change (starRingEnd ℂ) (2⁻¹ * (y i + star (y i))) = 2⁻¹ * (y i + star (y i))
+      simp [add_comm, map_ofNat]
     unfold p; rw [map_smul,map_add, ← F.conj_project X.H d y,h,X.realBasis]
     rw [← two_smul ℂ, smul_smul, inv_mul_cancel₀ (by norm_num),one_smul]
   exact ⟨⟨a,hx,hy,hz 0 rfl⟩⟩

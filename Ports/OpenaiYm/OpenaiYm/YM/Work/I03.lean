@@ -43,7 +43,8 @@ theorem camp_step {G : Gauge} (C : Family G) (p : ℕ) {m j : ℕ} (hj : m ≤ j
 theorem answer : YM.Bid.I03 := by
   intro G C k hk ht m i ho N _ p hN
   refine ⟨fun v => ?_, ?_, fun r hir _ x y hxy => ?_⟩
-  · rw [copy_home, camp, dif_pos hN, zero_add]
+  -- PORT: our rw has no equation theorem of camp to use; unfold
+  · rw [copy_home]; unfold camp; rw [dif_pos hN, zero_add]
   · intro j hj _ v
     rw [← camp_step C p hj, Ratio.embed_parent]
   · obtain ⟨hm, he⟩ := Tabs.open_later _ _ ht ho hir (zero_le_one.trans hk)
