@@ -29,6 +29,12 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
   theorems that take `DeuringEnd`, with it and `DeuringEvery` supplied; they keep `OggCurves` and `DeuringFrobenius`. (The
   tree already had `OggRings` from `OggCurves` alone: `HeckeMatchLevelOne.oggRings_of_curves`.)
   Written by three agents, each in its own file; rebuilt and axioms rerun here.
+- `OggFrobenius.lean` (Tom: "Feed it in"): the six theorems that take `DeuringFrobenius`, with `RH.FltInputs.deuringFrobenius`
+  and the other proved inputs supplied: `OggShtuka.j_frob_iff_containsSqrtNeg` (for a supersingular curve matched with an
+  order `Λ`, `j^p = j` exactly when `Λ` contains `√−p`, with no hypothesis), `OggShtuka.ogg_rings_curve` (keeps `OggRings`),
+  and `containsSqrtNeg_of_monster_of_curves`, `monster_of_containsSqrtNeg_of_curves`, `oggRings_of_deuring_of_curves`,
+  `oggRings_of_flt_of_curves` (each keeps only `OggCurves`). So Ogg's statement in the rings, `OggRings`, and both its
+  directions rest on `OggCurves` alone.
 - `IharaEveryLevel.lean` (Tom: "did we get ruelle as well?", "Write it"): `RH.FltInputs.ihara_rh_every_level`, Ihara's
   Riemann hypothesis for the supersingular 2-isogeny graph at every odd prime level: for a mass-zero eigenvector of `B(2)` of
   level 1 mod `p` with eigenvalue `λ`, every root `u` of `2u² − λu + 1` has `|u|² = 1/2`. It is the Ruelle route's

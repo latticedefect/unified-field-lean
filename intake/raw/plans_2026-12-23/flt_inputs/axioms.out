@@ -75,6 +75,12 @@
 'RH.FltInputs.endHasSqrtNeg_baseChange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FltInputs.endHasSqrtNeg_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FltInputs.deuringFrobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.j_frob_iff_containsSqrtNeg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.ogg_rings_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.containsSqrtNeg_of_monster_of_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.monster_of_containsSqrtNeg_of_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.oggRings_of_deuring_of_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.oggRings_of_flt_of_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FltInputs.OggShtuka.monster_of_containsSqrtNeg_of_ogg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FltInputs.OggShtuka.oggRings_of_deuring_of_ogg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FltInputs.HeckeMatchLevelOne.flipTrivial_iff_rings_of_curves' depends on axioms: [propext,
@@ -179,4 +185,4 @@ RH.FltInputs.ihara_rh_every_level : ∀ (p : ℕ),
                 ∑ b, ↑(ModularCurve.ssHeckeMatrixC p (IsLocalRing.ResidueField ↥A) 1 2 ⋯ ⋯ b a) * v b = lam * v a) →
               ∑ a, v a / ↑(ModularCurve.placeWidthChar p 1 ↑a) = 0 →
                 v ≠ 0 → ∀ (u : ℂ), 2 * u ^ 2 - ↑lam * u + 1 = 0 → Complex.normSq u = 1 / 2
-memguard: lowest available 25270 MB, largest Lean process 9053 MB, 7 s, done
+memguard: lowest available 24993 MB, largest Lean process 9052 MB, 9 s, done
