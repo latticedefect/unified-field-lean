@@ -8,7 +8,9 @@ public import Mathlib.Tactic.ComputeDegree
 public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 @[expose] public section
-local notation:max "cf% " m:max p:max => AddMonoidAlgebra.coeff (p : MvPolynomial _ _) m
+-- PORT: their `cf%` unfolds `MvPolynomial.coeff`; at our pin `MvPolynomial.coeff` is not reducible to that form, so
+-- the coefficient lemmas (`coeff_rename_mapDomain`, `coeff_monomial`) see `cf%` only as `MvPolynomial.coeff`
+local notation:max "cf% " m:max p:max => MvPolynomial.coeff m (p : MvPolynomial _ _)
 namespace v921748
 open Finset MvPolynomial
 open scoped Polynomial
@@ -119,9 +121,11 @@ lemma w684421 (J : Bool × C → ℕ) (p q : MvPolynomial C R) :
       by_cases h1 : s = v208596 fun c => J (false, c) <;> by_cases h2 : t = v208596 fun c => J (true, c) <;>
         simp [h1, h2]
     | add q q' hq hq' =>
-      simp only [map_add, mul_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hq, hq']
+      -- PORT: `cf%` is `MvPolynomial.coeff` here (see the notation), so its additivity is `coeff_add`
+      simp only [map_add, mul_add, coeff_add, hq, hq']
   | add p p' hp hp' =>
-    simp only [map_add, add_mul, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hp']
+    -- PORT: `cf%` is `MvPolynomial.coeff` here (see the notation), so its additivity is `coeff_add`
+    simp only [map_add, add_mul, coeff_add, hp, hp']
 
 def wt {n : ℕ} (S : Fin n → ℕ) : ℕ := ∑ r, S r * (2 * r + 1)
 def w279451 {n : ℕ} (m : ℕ) : Finset (Fin n → ℕ) := Fintype.piFinset fun _ => range (m + 1)

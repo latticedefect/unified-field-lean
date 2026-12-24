@@ -86,7 +86,8 @@ theorem w453991 : M.w879582 (Spec K) where
         dsimp only
         rw [e1]
         linarith [k z, k w])
-      (by rw [closure_prod_eq, closure_Ioi]; exact Set.mk_mem_prod h le_rfl)
+      -- PORT: our `exact` does not read `0 ∈ Set.Ici 0` as `0 ≤ 0`
+      (by rw [closure_prod_eq, closure_Ioi]; exact Set.mk_mem_prod h (Set.mem_Ici.2 le_rfl))
     simp only [add_zero] at hb h1 h3
     refine ⟨_, b, .inl, fun x y r => .inr (x, y, r), hb, h1, fun x y r hr => ?_,
       fun x y r hr r' hr' => ?_, fun x y x' y' r hr => (h3 r hr.1 hr.2 x y).2.2.2 x' y'⟩

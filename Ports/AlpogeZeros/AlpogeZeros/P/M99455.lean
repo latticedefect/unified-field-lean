@@ -153,7 +153,9 @@ theorem w959417 {m : ℕ} (w513829 : 0 < J) (hm : m ≤ k) (P : ℕ) :
   have hab : (min P (u * m) : ℝ) + ((u * m - P : ℕ) : ℝ) = u * m := by
     exact_mod_cast (by omega : min P (u * m) + (u * m - P) = u * m)
   simp only [Fin.sum_univ_four]
-  norm_num [Real.log_mul, Real.log_pow, Nat.cast_sub hm, (by positivity : ((J : ℝ) + 1) ^ k ≠ 0)]
+  -- PORT: our `norm_num` leaves `![…] 2`, `![…] 3` unevaluated
+  norm_num [Real.log_mul, Real.log_pow, Nat.cast_sub hm, (by positivity : ((J : ℝ) + 1) ^ k ≠ 0),
+    Matrix.cons_val_two, Matrix.cons_val_three, Matrix.tail_cons, Matrix.head_cons]
   nlinarith [mul_le_mul_of_nonneg_left hJ1 (by positivity : (0 : ℝ) ≤ 3 * k), hab,
     Real.log_nonneg one_le_two]
 
