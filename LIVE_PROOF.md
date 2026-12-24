@@ -167,6 +167,16 @@ All in Lean, standard axioms.
   width balance, Eichler–Shimura, the toric part, Weil for `X_H` mod `ℓ`, the reductions mod `ℓ`.
 - Rank 16: `DeligneDelta`, `DeligneBound`, `LehmerTau`, `CountCL`, `WardBalanced16` are hypotheses where used. `ShellInertia` is
   proved; an extension unramified at the shells is open, and Gross–Koblitz is not in Lean.
+  - The rank-16 gap needs only `WardBalanced16` at `p` and one `D16⁺`-neighbour of `E8 ⊕ E8`: spectrum `{0, 691 t(p)}`
+    (`RH.D16Rung.massGap16_of_ward`). `CountCL` fixes its value (`countCL_iff_gap`) and is `CLSpectrum` under `WardBalanced16`
+    (`clSpectrum_iff_countCL`).
+  - The row sums of `WardBalanced16` are proved for `E8 ⊕ E8` and `D16⁺` at every odd `p`: `d16Neighbours p` isotropic lines
+    (`RH.D16Rung.kneserCount_e8e8`, `kneserCount_d16p`).
+  - The counts are defined from the lattices (`RH.D16Rung.genusNbr`: lines of `L_i/pL_i` by whether their neighbour is
+    isometric to `E8 ⊕ E8`), with row sums `d16Neighbours p` (`ward_rows_genusNbr`). `E8 ⊕ E8` has a `D16⁺`-neighbour at every
+    odd `p` (`exists_d16_neighbour`), so the walk `rank16 genusNbr` has a positive gap and unique vacuum at every odd prime
+    with no hypothesis (`massGap_lattices`). Open: reciprocity for these counts, class `1` = `D16⁺` (Witt, cited), and
+    `CountCL` for the gap's value.
 - Other open nodes: `Ogg`, `OggCurves`, `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
   `ClassSetHeckeLaws`. Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
@@ -428,3 +438,16 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   - TEST: at `p = 3, 5`, `λ_p = p⁵ + p⁴ + p² + p + τ(p)²/p⁸` exactly.
   - The Ramanujan window is reached only through cancellation between neighbours, of size `p³ = √N_p`.
   - Not shown: that no other use of the one class gives more.
+
+### 2026-12-24
+- FIX (said in another session today, "the rank-16 mass gap depends on its `CLSpectrum` hypothesis"): the gap's existence does not.
+  With Kneser's count and reciprocity at `p` the spectrum is `{0, 691 t(p)}`, positive exactly when `E8 ⊕ E8` has a
+  `p`-neighbour in the class of `D16⁺` (`RH.D16Rung.massGap16_of_ward`). `CLSpectrum`, equivalently `CountCL`, gives its value
+  `(1 + p + p² + p³)(1 + p¹¹ − τ(p))` (`countCL_iff_gap`, `clSpectrum_iff_countCL`).
+- PROVED (`RH.D16Rung`, `Vendor/Whole/Dec24/D16Rung/`, 25 theorems): Kneser's count for the two rank-16 lattices at every odd
+  prime (`kneserCount_e8e8`, `kneserCount_d16p`), from the splitting of sixteen squares over `𝔽_p` (`card_sumSq16_eq_hyp`).
+- PROVED (`RH.D16Rung.Neighbours`, `D16Neighbour`, 65 theorems): the rank-16 neighbour counts defined from the lattices, and a
+  `D16⁺`-neighbour of `E8 ⊕ E8` at every odd prime: along `c = (1,1,1,0,1,0,0,0 | w, 0)` with `w · w = 2p − 4` (Lagrange for
+  `p − 2`) the neighbour is the reflection in `c` of a permuted `D16⁺` (`nbrOf_family`); `D16⁺ ≇ E8 ⊕ E8` by roots
+  (`d16_not_e8e8`). Hence the positive gap at every odd prime (`massGap_lattices`). TEST behind the family (Sage, stdout): all
+  sampled lines of this shape at `p = 3 … 23` gave `D16⁺`; lines on smaller supports gave `E8 ⊕ E8`.
