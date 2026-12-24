@@ -86,7 +86,8 @@ lemma budgets_at (H : C.Makes) (hS : CellHyp C f) (h : ℕ) (v : C.book.Token) :
   let b := Cells.span C.S he p
   have hb : 9*b ≤ T.side.val := by
     apply (Nat.cast_le (α:=ℝ)).1; apply le_of_mul_le_mul_left _ (C.S.a_pos N)
-    rw [C.S.embeds_scale]; push_cast
+    -- PORT: T.side is the count of the ratio only by unfolding, so our rw cannot match embeds_scale; erw
+    erw [C.S.embeds_scale]; push_cast
     change C.S.a N*(9*(↑b:ℝ)) ≤ C.S.a _
     rw [mul_left_comm, show C.S.a N * b= _ from C.S.embeds_scale (C.S.toDepth he p)]; exact hw
   have ha : 0<b := (C.S.toDepth he p).count.property

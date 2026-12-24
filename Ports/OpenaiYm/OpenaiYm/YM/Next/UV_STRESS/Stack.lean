@@ -60,7 +60,8 @@ lemma copy_step (p m : ℕ) {t : ℕ} (hm : t≤m) (i : Site (C.side t p)) :
     M.translateBy i = (operation C p m).ratio.embed (Q.translateBy i) := by
   intro Q M
   have he (m : ℕ) (h : t≤m) : (center C.S p h 0).translateBy i=(C.S.toDepth h p).embed i := by
-    have he := copy_home C.S h 0 i; rwa [Tiling.copyMap,affine, Signed.act_zero, zero_add, zero_add] at he
+    -- PORT: our rw has no equation theorem of Tiling.copyMap to use; unfold
+    have he := copy_home C.S h 0 i; unfold Tiling.copyMap at he; rwa [affine, Signed.act_zero, zero_add, zero_add] at he
   dsimp only [Q,M]; rw [he,he]
   let S := C.S.toDepth (hm.trans (Nat.le_succ m)) p
   let T := C.S.toDepth hm p
@@ -84,7 +85,8 @@ private lemma copy_advance {m p t : ℕ} (h : t ≤ m) (f : Config G (C.side m p
       A.copy i g= (if A.hand i then fun u => star ((g ∘ Lattice.pull (A.omega i) (A.translateBy i)) u) else
         g ∘ Lattice.pull (A.omega i) (A.translateBy i)) := by
     funext u; by_cases h : A.hand i <;> simp [Tiling.copy,h]
-  rw [hb,hb,show Q.omega i=T.omega i from rfl, hh]
+  -- PORT: the cells of T and Q agree only by unfolding, so our rw cannot match hb; erw
+  erw [hb,hb]; rw [show Q.omega i=T.omega i from rfl, hh]
   split
   · rename_i hv; rw [if_pos (show Q.hand i from hv),conjugate_back,ht]
   rename_i hv; rw [if_neg (show ¬Q.hand i from hv),ht]

@@ -101,9 +101,10 @@ lemma gathered : Width.LocalCharge P.p v (unionOf Q p.val) (activated L p) := by
   · exact Measurable.ite (seenFlags p) he.borel measurable_const
   · intro U W hx hu
     unfold activated; simp only [actual, hu]
-    split
-    · exact he.reads U W hx hu
-    rfl
+    -- PORT: our split decides only one of the two ifs on this condition (two Decidable instances); by cases on it
+    by_cases hw : unionOf Q p.val ∩ flags P.p.threshold W = inventory P p.val
+    · simp only [hw, ↓reduceIte]; exact he.reads U W hx hu
+    simp only [hw, ↓reduceIte]
   intro U i hi w hw
   unfold activated at hi; split at hi
   · exact he.carry U i hi w hw

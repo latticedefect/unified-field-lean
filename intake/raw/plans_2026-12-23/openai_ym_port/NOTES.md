@@ -133,6 +133,14 @@ and `debug.skipKernelTC`:
   - `Work/C05`: our simp splits the coercion of `g s - g t` before it can use `vanish_j`; `rw` first.
   - `Work/C23`: entries at a `Fin.cast`; `rfl`.
   - `Extra/ITERATION_NO_LOSS/Atoms` (`blank_silent`): an `if` with zero on both sides under sums; `by_cases`.
+- After the fifth pass (1,315 built):
+  - `ProjectorNext/PROJECTOR_EQUIVARIANCE/Pricing` (two places): our simp meets the edge as `bonds s b e`, the hypothesis
+    has `sendEdge s b e` (the same by unfolding); the hypothesis restated.
+  - `Push/FINITE_DETECTION/Response`: a linear map applied as a structure; `rfl`.
+  - `Push/CORRECTED_COLUMNS/Pieces`: our `split` decides one of two `if`s on one condition; `by_cases`.
+  - `Next/UV_STRESS/Atom`, `Next/UV_STRESS/Stack`: statements type-correct only by unfolding; `erw`. `Stack` also has
+    `unfold Tiling.copyMap`.
+  - `Push/FINITE_DETECTION/Pairs`: two updates at numerals; `rfl`.
 
 ## Status
 

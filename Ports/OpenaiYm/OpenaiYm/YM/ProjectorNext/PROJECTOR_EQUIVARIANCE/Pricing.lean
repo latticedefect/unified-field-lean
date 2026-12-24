@@ -35,11 +35,17 @@ lemma one_glide (s : Signed) (b : Site n) (i : Instruction G n) (h : oneSign s b
   unfold glide increment
   split <;> rename_i he
   · rcases i with ⟨p,i⟩; cases p
-    · have ht : i (sendEdge s b e) = 0 := h e (by simp [he]); simp [pull_formula,he,dispatchBack,ht]
+    · have ht : i (sendEdge s b e) = 0 := h e (by simp [he])
+      -- PORT: our simp meets the edge as bonds s b e, not sendEdge s b e (the same by unfolding); ht restated
+      have ht' : i ((bonds s b) e) = 0 := ht
+      simp [pull_formula,he,dispatchBack,ht,ht']
     simp [pull_formula,he,dispatchBack,exp_opposite]
   rcases i with ⟨p,i⟩; cases p
   · simp [pull_formula,he,dispatchBack]
-  have ht : i (sendEdge s b e) = 0 := h e he; simp [pull_formula,he,dispatchBack,ht]
+  have ht : i (sendEdge s b e) = 0 := h e he
+  -- PORT: the same
+  have ht' : i ((bonds s b) e) = 0 := ht
+  simp [pull_formula,he,dispatchBack,ht,ht']
 
 lemma price_glide (s : Signed) (b : Site n) (o : Site n) (e : Edge (Site n)) :
     separation (bonds s b e).1 (affine s b o) ≤ separation e.1 o + 1 := by

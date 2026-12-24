@@ -41,7 +41,8 @@ def frob (Y : TwoJet G.Color j) : Extended G j := ∑ c : G.ColorIndex, ∑ a : 
   ∑ u : Fin j → Axis, (Y a b (basis ∘ u) c) • fromF G (basis ∘ u) c a b
 
 lemma frob_apply (Y Z : TwoJet G.Color j) : frob (G := G) Y Z = ∑ c : G.ColorIndex, ∑ a : Axis, ∑ b : Axis,
-    ∑ u : Fin j → Axis, Y a b (basis ∘ u) c * Z a b (basis ∘ u) c := by simp [frob,fromF]
+    -- PORT: our simp leaves the linear map applied to Z as a structure; rfl
+    ∑ u : Fin j → Axis, Y a b (basis ∘ u) c * Z a b (basis ∘ u) c := by simp [frob,fromF]; rfl
 
 lemma component_left (c d : G.ColorIndex) (a b k m : Axis) (u : Fin j → Axis) {x : E4} (hx : x ≠ 0) :
     nth (leftF G d k m) j x a b (basis ∘ u) c = if c=d then coeff (bareCurl a b k m) j x (basis ∘ u) else 0 := by

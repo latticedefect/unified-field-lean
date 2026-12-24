@@ -42,7 +42,8 @@ lemma pair_mem {L : Register G} (t : Test 2) (v w : L.Ref d) : (pairShot (L := L
     fun j : Fin 2 => (⟨d,(![v,w] : Fin 2 → L.Ref d) j⟩ : L.Token) := by
   funext i
   change Fin 2 at i
-  fin_cases i <;> simp [pairShot,Shot.record]
+  -- PORT: our simp leaves the two updates at numerals, which are rfl
+  fin_cases i <;> simp [pairShot,Shot.record] <;> rfl
 
 lemma pair_snap (C : Family G) (t : Test 2) (d u) (v w : C.label d) :
     scanPair C t d u v w = snapshots (pairShot t (d := d) w) d u v := by
