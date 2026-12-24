@@ -118,13 +118,15 @@ private lemma grid_copy (h : k ≤ N) (x : Site Λ) (F : Config G Λ → ℂ) (�
   have ho : Y.omega (s⁻¹.act i)=T.omega i := rotate_cells Y s⁻¹ (diag_inv hd) i
   have hc : Y.translateBy (s⁻¹.act i) = Y.copyMap (s⁻¹.act i) 0 := by simp only [Tiling.copyMap, affine,Signed.act_zero,zero_add]
   have hp : affine s x (Y.translateBy (s⁻¹.act i)) = T.copyMap i x := by
-    rw [hc, show Y.copyMap _ _=_ from copy_home S h _ _, show T.copyMap _ _=_ from copy_home S h _ _]
+    -- PORT: the right side is type-correct only by unfolding (the cell of T), so our rw cannot match it; erw
+    rw [hc, show Y.copyMap _ _=_ from copy_home S h _ _]; erw [show T.copyMap _ _=_ from copy_home S h _ _]
     -- don't let the Cell notation obscure the scale
     dsimp only [Y,T]
     change affine s x (0+(S.toDepth h p).embed (s⁻¹.act (R:=Per (S.side k p)) i)) = x+_
     rw [affine, zero_add, ← Ratio.signed, Signed.act_inv]; abel
   have ht : Y.hand (s⁻¹.act i) = T.hand i := by unfold Tiling.hand; rw [ho]
-  rw [copied]
+  -- PORT: as above; erw
+  erw [copied]
   unfold Tiling.copy oriented
   rw [pull_pull, hp, ho, ht, diag_comm hd (show diag (T.omega i) from rfl)]
   by_cases he : T.hand i <;> cases χ <;> simp [he,hand]
@@ -143,7 +145,8 @@ theorem center_price (h : k ≤ N) (x : Site Λ) (F : Config G Λ → ℂ) (χ :
     funext U
     unfold Tiling.fullAt
     have ho (i : V) : T.copy i _ U = hand χ (Y.copy (s⁻¹.act i) F (pull s x U)) := grid_copy h x F χ s hd i U
-    simp_rw [ho]
+    -- PORT: our simp_rw does not match ho under the product (the index type V is a let); the product rewritten whole
+    erw [Finset.prod_congr rfl fun i _ => ho i]
     have he : ∏ i : V, hand χ (Y.copy (s⁻¹.act i) F (pull s x U)) = ∏ i : V, hand χ (Y.copy i F (pull s x U)) :=
       Equiv.prod_comp (show V ≃ V from s⁻¹.actEquiv.toEquiv) (fun i => hand χ (Y.copy i F (pull s x U)))
     change (∏ i : V, hand χ (Y.copy (s⁻¹.act i) F (pull s x U))) = _

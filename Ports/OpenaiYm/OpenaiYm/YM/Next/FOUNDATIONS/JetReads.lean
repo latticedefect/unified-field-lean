@@ -100,12 +100,16 @@ def capRead (d : ℕ) (p : Pol G) := ∑ k ∈ Finset.range (d+1), tier k p
 lemma coeff_capRead (d : ℕ) (p : Pol G) (m) :
     (capRead d p).coeff m = if height m ≤ d then p.coeff m else 0 := by
   simp [capRead, height, MvPolynomial.coeff_sum, tier, MvPolynomial.coeff_weightedHomogeneousComponent]
+  -- PORT: our simp leaves the two sides with different Decidable instances of one condition; by cases on it
+  by_cases hm : (Finsupp.weight generation) m ≤ d <;> simp [hm]
 
 lemma tier_capRead (d : ℕ) (p : Pol G) (k : ℕ) (hk : k ≤ d) :
     tier k (capRead d p) = tier k p := by
   ext m
   simp only [tier, MvPolynomial.coeff_weightedHomogeneousComponent, coeff_capRead, height]
-  split_ifs <;> first | rfl | omega
+  -- PORT: our split_ifs leaves an if on the same condition (another Decidable instance); simp_all with the case
+  -- hypotheses before omega
+  split_ifs <;> first | rfl | omega | simp_all | (simp_all; omega)
 
 lemma cap_limited (d : ℕ) (p : Pol G) : capRead d p ∈ limited G d := by
   classical

@@ -128,7 +128,9 @@ unwrapped linear translation coefficients. Separate from the numerical price. -/
 def Silent (A : ι → Atom G 2) := ∀ i b, HasSum (fun p => charge (A p) i b) 0 ∧
     ∀ l : Axis, HasSum (fun p => charge (A p) i b * delta (A p) l) 0
 lemma blank_silent : Silent (fun _ : ι => blank G 2) := by
+  -- PORT: our simp leaves an if with zero on both sides under the sums; by cases on its condition
   simp [Silent,charge,blank]
+  intro i b; by_cases hc : (fun _ : Fin 2 => Classical.arbitrary PlaqAxes) = i <;> simp [hc]
 lemma join_silent {A B : ℕ → Atom G 2} (ha : Silent A) (hb : Silent B) : Silent (join A B) := by
   intro i b
   let f := numbering (ℕ ⊕ ℕ)

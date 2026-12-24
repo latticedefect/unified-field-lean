@@ -29,7 +29,8 @@ theorem analytic_integral {K : Set (Points n)} (hK : IsCompact K) (B : ℂ → P
   haveI : IsFiniteMeasure (volume : Measure K) :=
     ⟨by rw [Measure.Subtype.volume_univ hK.isClosed.measurableSet.nullMeasurableSet]
         exact hK.measure_lt_top⟩
-  let D (z : ℂ) := ContinuousMap.mkD (K.restrict (B z)) (0 : C(K,ℂ))
+  -- PORT: our Mathlib names Set.restrict Set.domRestrict, as mkD_of_continuousOn states it
+  let D (z : ℂ) := ContinuousMap.mkD (K.domRestrict (B z)) (0 : C(K,ℂ))
   have he (z) (hz : z ∈ U) : ContinuousOn (B z) K :=
     hc.comp (Continuous.prodMk_right z).continuousOn fun _ hw => ⟨hz, hw⟩
   have hD (z) (hz : z ∈ U) (p : K) : D z p = B z p := by

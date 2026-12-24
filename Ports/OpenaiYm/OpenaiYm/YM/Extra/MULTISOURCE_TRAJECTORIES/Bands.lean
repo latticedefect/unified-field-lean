@@ -106,7 +106,10 @@ lemma borel (hX : X.Ready) (hK : P.activities.ForcedFamily P.p) (l : Letter α) 
 lemma symmetric (hX : X.Ready) (hK : P.activities.ForcedFamily P.p) (l : Letter α) : GaugeInvariant (fun U => X.weight U l) := by
   cases l with
   | inl i => exact fun t U => congrArg Complex.ofReal (hK.sym i t U)
-  | inr i => intro t U; simp [weight,residual,Healthy,(hX.regular i).symmetry t U]
+  -- PORT: our simp leaves the two sides with different Decidable instances of one condition; by cases on it
+  | inr i =>
+    intro t U; simp [weight,residual,Healthy,(hX.regular i).symmetry t U]
+    by_cases hd : Disjoint (X.region i) (flags P.p.threshold U) <;> simp [hd]
 
 lemma stamp_nonempty (hX : X.Anchored) (c : X.Component) : (X.stamp c).val.Nonempty := by
   obtain ⟨i,hi⟩ := c.property.mark

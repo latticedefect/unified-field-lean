@@ -209,9 +209,11 @@ lemma heatCup_shift (B : Small S C) (K : Spins S) {R l} (ht : K.Descends R l) (v
   let w := K.po (Poincare.translation b) v
   have he : w.length=v.length := by simp [w,Spins.po]
   have hx : (fun i => (w.get (Fin.cast he.symm i)).1) = fun i => (v.get i).1 := by
-    funext i; simp [w,Spins.po,Letter.read,Poincare.translation,ht.identity]
+    -- PORT: our simp leaves the entry at a Fin.cast of the index; rfl
+    funext i; simp [w,Spins.po,Letter.read,Poincare.translation,ht.identity]; rfl
   have hy : (fun i => (w.get (Fin.cast he.symm i)).2) = fun i => Joint.push (Poincare.translation b) (v.get i).2 := by
-    funext i; simp [w,Spins.po,Letter.read]
+    -- PORT: the same
+    funext i; simp [w,Spins.po,Letter.read]; rfl
   rw [heatCup_n B w k v.length he, hx,hy]
   exact integral_shift B _ _ _ _ (Small.suitable h) b
 

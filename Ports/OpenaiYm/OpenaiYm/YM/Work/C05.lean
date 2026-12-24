@@ -59,7 +59,8 @@ lemma continuous_of_common_compact (g : ℝ → Probe X) (hg : ContDiff ℝ ∞ 
     have eqz (u : ℝ) : g u y = 0 := by by_contra! h; exact hy (hs u h)
     change g s y - g t y = 0
     rw [eqz, eqz, sub_zero]
-  simp [Probe.vanish_j _ _ h0, (half_pos hε).le]
+  -- PORT: our simp splits the coercion of g s - g t before it can use vanish_j; rw first
+  rw [Probe.vanish_j _ _ h0]; simp [(half_pos hε).le]
 
 lemma smooth_exp_slope : ContDiff ℝ ∞ (dslope Complex.exp 0) := by
   apply ContDiff.restrict_scalars ℝ (𝕜' := ℂ)

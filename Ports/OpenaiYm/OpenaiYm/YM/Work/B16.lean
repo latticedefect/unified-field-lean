@@ -122,9 +122,12 @@ lemma translate_generic (e : b ≤ k) : ∀ᶠ t : ℕ in atTop,
 
 lemma nowSlot_limit (s : Slot E i) : F.limits (fun _ => True) (nowSlot E i s) (labelSlot E i s) := by
   unfold nowSlot labelSlot
-  split
-  · obtain ⟨hp,v,hv,hs⟩ := E.views _ s.2
+  -- PORT: our split does not find the if under the lambda; by cases on its condition
+  by_cases hs0 : (s.fst : ℕ) % 2 = 0
+  · simp only [hs0, ↓reduceIte]
+    obtain ⟨hp,v,hv,hs⟩ := E.views _ s.2
     exact ⟨hp,fun p => star (v p),fun p ht => (hv p ht).star,hs.star⟩
+  simp only [hs0, ↓reduceIte]
   exact E.views _ _
 
 def slotObs (e : b ≤ k) (t N p : ℕ) (U : Config G (C.side N p)) (s : Slot E i) :=

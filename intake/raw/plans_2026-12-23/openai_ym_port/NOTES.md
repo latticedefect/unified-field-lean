@@ -122,6 +122,17 @@ and `debug.skipKernelTC`:
   - `Next/RANK/Coordinates` (two places) and `Work/I03`: no equation theorems of `Tiling.copyMap`, `camp` for `rw`; `unfold`.
   - `Next/RANK/Matrices`: our simp stops at the conjugate of an entry; restated by unfolding, then `simp [map_ofNat]`.
   - `Next/WARD_BIN/Alone`: our `simp only` does not use the `if_neg` given to it; applied after it.
+- After the fourth pass (1,180 built):
+  - `Push/RELAY_DIFFERENCE/Placement` (three places): statements type-correct only by unfolding; `erw`, and the product
+    rewritten whole with `Finset.prod_congr`.
+  - `Next/FOUNDATIONS/JetReads`, `Extra/MULTISOURCE_TRAJECTORIES/Bands`: two `Decidable` instances; `by_cases`, and
+    `simp_all` after `split_ifs`.
+  - `Push/STATIONARY_UNIFORM/BranchJets`: `erw [iteratedFDeriv_one_apply]`.
+  - `Work/C07/Continue`: `Set.restrict` is `Set.domRestrict`.
+  - `Work/B16` (`nowSlot_limit`): our `split` does not find an `if` under a lambda; `by_cases` on its condition.
+  - `Work/C05`: our simp splits the coercion of `g s - g t` before it can use `vanish_j`; `rw` first.
+  - `Work/C23`: entries at a `Fin.cast`; `rfl`.
+  - `Extra/ITERATION_NO_LOSS/Atoms` (`blank_silent`): an `if` with zero on both sides under sums; `by_cases`.
 
 ## Status
 

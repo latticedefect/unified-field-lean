@@ -71,7 +71,8 @@ lemma comp_step (hf : ContDiffAt ℝ ω f x) (hg : ContDiffAt ℝ ω g (f x)) (k
   congr 1
   ext v
   change iteratedFDeriv ℝ 1 g (f x) _ = _
-  rw [iteratedFDeriv_one_apply]; rfl
+  -- PORT: our rw does not match the application of the first derivative here (the instance of its coercion); erw
+  erw [iteratedFDeriv_one_apply]; rfl
 
 /-- Besides the equation's own jet budget `M`, the branch's value `R` and
 invertibility budget `C`, pay also Id on the horizontal (assumes input norm
