@@ -1,0 +1,20 @@
+import Mathlib
+import P2M.Util
+import Vendor.FLT.P2M.Sol.S_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper
+-- PORT: the options the Fermat repository's lakefile sets for every file (this repository's Vendor library sets none of them)
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency.types false
+
+universe u
+
+open CategoryTheory AlgebraicGeometry
+
+theorem AlgebraicGeometry.Scheme.exists_iso_comp_eq_of_isOpenImmersion_of_isProper
+    {K : Type u} [Field K] {C C' : Scheme.{u}}
+    (c : C ⟶ Spec (CommRingCat.of K)) (c' : C' ⟶ Spec (CommRingCat.of K))
+    [IsIntegral C] [IsProper c] [SmoothOfRelativeDimension 1 c]
+    [IsIntegral C'] [IsProper c'] [Smooth c']
+    (U : C.Opens) (hU : (U : Set C).Nonempty)
+    (j : (U : Scheme.{u}) ⟶ C') [IsOpenImmersion j] (hj : j ≫ c' = U.ι ≫ c) :
+    ∃ e : C ≅ C', e.hom ≫ c' = c ∧ U.ι ≫ e.hom = j := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_Scheme_exists_iso_comp_eq_of_isOpenImmersion_of_isProper.solution

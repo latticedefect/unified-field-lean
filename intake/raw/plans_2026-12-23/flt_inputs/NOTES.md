@@ -14,14 +14,14 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
 - `FromFlt.lean`: supersingular places finite and nonempty, their widths at least 1, Galois commuting with Hecke on
   `J₀(N)`, the Hecke operators on `J₀(N)` commuting, the `q`-expansion function field of `Γ₀(M)`, reduction mod `ℓ`
   carrying a Frobenius at `ℓ` to the Frobenius mod `ℓ`, the reduction inputs mod `ℓ` and injectivity on prime-to-`ℓ` torsion,
-  the two width balances, Deuring (every maximal order is an endomorphism ring) and the Čerednik–Drinfeld matching, each
-  the Fermat tree's
+  the two width balances, Deuring (every maximal order is an endomorphism ring), the Čerednik–Drinfeld matching and
+  Eichler–Shimura on `J₀(N)`, each the Fermat tree's
   own theorem, built in `Vendor/FLT` from the fetched closure.
 
 `Axioms.lean` prints the axioms of each theorem and checks that each has exactly its input's type; the output is in
 `axioms.out`. The modules are in `Vendor.lean`.
 
-**Which doors these feed.** Each of the 20 inputs is a hypothesis of the same theorems as before (`dag/plans/2026-12-23_missing_joins.md` §1);
+**Which doors these feed.** Each of the 21 inputs is a hypothesis of the same theorems as before (`dag/plans/2026-12-23_missing_joins.md` §1);
 those theorems are not restated here.
 
 **What is open.** `MISSING.md`, per input.

@@ -50,4 +50,5 @@
 'RH.FltInputs.modularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-guard: lowest available 25328 MB, 7 s, done
+'RH.FltInputs.modularCurve_frobeniusQuadratic_JZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+guard: lowest available 23063 MB, 12 s, done

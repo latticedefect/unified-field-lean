@@ -29,6 +29,7 @@ import Vendor.Whole.Dec23.FltInputs.FromFlt
 #print axioms RH.FltInputs.weierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder
 #print axioms RH.FltInputs.modularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd
 #print axioms RH.FltInputs.modularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
+#print axioms RH.FltInputs.modularCurve_frobeniusQuadratic_JZero
 
 -- each theorem's type is exactly its input
 example : RHIntake.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0} :=
@@ -71,3 +72,5 @@ example : RHIntake.FLTInputs.ModularCurve_exists_transcendental_and_reductionInp
   RH.FltInputs.modularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd
 example : RHIntake.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero :=
   RH.FltInputs.modularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
+example : RHIntake.FLTInputs.ModularCurve_frobeniusQuadratic_JZero :=
+  RH.FltInputs.modularCurve_frobeniusQuadratic_JZero

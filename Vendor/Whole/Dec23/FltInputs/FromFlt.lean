@@ -24,6 +24,8 @@ import Definitions.Def_U64_ModularCurve_exists_transcendental_and_reductionInput
 import Vendor.FLT.Theorems.Thm_ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd
 import Definitions.Def_U64_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
 import Vendor.FLT.Theorems.Thm_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
+import Definitions.Def_U64_ModularCurve_frobeniusQuadratic_JZero
+import Vendor.FLT.Theorems.Thm_ModularCurve_frobeniusQuadratic_JZero
 
 universe u
 
@@ -115,5 +117,13 @@ theorem modularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of
 theorem modularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero :
     RHIntake.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero :=
   @ModularCurve.eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
+
+/-- Eichler–Shimura on `J₀(N)`: when the Hecke operators on `J₀(N)` commute and Galois commutes with the Hecke algebra, a
+Frobenius at a good prime `p` satisfies `σ² − T_p σ + p = 0` on the prime-power torsion (`ModularCurve.FrobeniusQuadratic`):
+the input `RHIntake.FLTInputs.ModularCurve_frobeniusQuadratic_JZero`, with no hypothesis, as
+`ModularCurve.frobeniusQuadratic_JZero` of the FLT tree states it. On the proof path: Eichler–Shimura, which with Weil gives
+the Ramanujan bound on the Hecke eigenvalues of `J₀(N)`. -/
+theorem modularCurve_frobeniusQuadratic_JZero : RHIntake.FLTInputs.ModularCurve_frobeniusQuadratic_JZero :=
+  @ModularCurve.frobeniusQuadratic_JZero
 
 end RH.FltInputs
