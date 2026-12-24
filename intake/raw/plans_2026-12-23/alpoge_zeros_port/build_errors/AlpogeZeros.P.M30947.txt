@@ -1,67 +1,4 @@
-⚠ [8716/8741] Replayed AlpogeZeros.P.M91662
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M91662.lean:1:0: Use RingTheory.RamificationInertia.Basic
-'Mathlib.NumberTheory.RamificationInertia.Basic' has been deprecated: please replace this import by
-
-import Mathlib.LinearAlgebra.Dimension.DivisionRing
-import Mathlib.NumberTheory.RamificationInertia.Inertia
-import Mathlib.NumberTheory.RamificationInertia.Ramification
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M91662.lean:189:10: `Ideal.card_primesOverFinset_le_finrank` has been deprecated: Use results of RingTheory.RamificationInertia.Basic
-⚠ [8718/8741] Replayed AlpogeZeros.P.M88918
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M88918.lean:121:27: Variable name `he` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _he
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M88918.lean:126:27: Variable name `he` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _he
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M88918.lean:253:30: Variable name `he` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _he
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8719/8741] Replayed AlpogeZeros.P.M37170
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M37170.lean:37:23: This simp argument is unused:
-  w059667
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [w201473]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M37170.lean:38:25: This simp argument is unused:
-  w059667
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [w283546]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M37170.lean:136:25: Unused tactic linter: `ring` does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8731/8741] Replayed AlpogeZeros.P.M24581
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M24581.lean:43:0: automatically included section variable(s) unused in theorem `w920300.v335278.v372424.w461527`:
-  [NumberField K]
-  [NumberField L]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [NumberField K] [NumberField L] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M24581.lean:148:0: automatically included section variable(s) unused in theorem `w920300.v335278.v372424.w683821`:
-  [NumberField L]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [NumberField L] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M24581.lean:163:2: Unused tactic linter: `beta_reduce` does nothing
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8732/8741] Replayed AlpogeZeros.P.M45137
+⚠ [8722/8729] Replayed AlpogeZeros.P.M45137
 warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:35:0: automatically included section variable(s) unused in theorem `w920300.v335278.w334899.w652623.w797578`:
   [IsGalois ℚ M]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -125,95 +62,89 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [8736/8741] Replayed AlpogeZeros.P.M95528
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M95528.lean:54:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-⚠ [8737/8741] Replayed AlpogeZeros.P.M54570
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M54570.lean:48:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-✔ [8738/8741] Built AlpogeZeros.P.M81228 (3.9s)
-✖ [8739/8741] Building AlpogeZeros.P.M29016 (4.5s)
-trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M29016.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M29016.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M29016.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M29016.setup.json --json
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean:50:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean:51:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean:52:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean:58:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean:64:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-error: Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean:104:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  (?x ^ ?y) ^ ?n
+✖ [8728/8729] Building AlpogeZeros.P.M23278 (2.8s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M23278.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M23278.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M23278.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M23278.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M23278.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M23278.lean:63:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  logDeriv (fun z => (z - ρ) ^ m * g z) z
 in the target expression
-  Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid
+  logDeriv ((fun w => (w - ρ) ^ m) * g) z = ↑m / (z - ρ) + logDeriv g z
 
-case e'_3
-N : ℕ
-hN : 2 ≤ N
+G : Type u_1
+inst✝¹ : Group G
+inst✝ : Fintype G
+sh : G → ℕ → ℝ
+D : v478720 sh
+k : D.idx
+t0 : ℝ
+ρ : ℂ := 1 / 2 + ↑t0 * I
+hρ : ρ = 1 / 2 + ↑t0 * I
+w741467 : AnalyticOnNhd ℂ (D.fn k) Set.univ
+h2 : analyticOrderAt (D.fn k) 2 ≠ ⊤
+w610867 : analyticOrderAt (D.fn k) ρ ≠ ⊤
+m : ℕ := analyticOrderNatAt (D.fn k) ρ
+hm : m = analyticOrderNatAt (D.fn k) ρ
+w835561 : analyticOrderAt (D.fn k) ρ = ↑m
+g : ℂ → ℂ
+hga : AnalyticAt ℂ g ρ
+hgne : g ρ ≠ 0
+hfg : ∀ᶠ (z : ℂ) in nhds ρ, D.fn k z = (z - ρ) ^ m • g z
+w000881 : ∀ᶠ (z : ℂ) in nhds ρ, D.fn k z = (z - ρ) ^ m • g z ∧ AnalyticAt ℂ g z ∧ g z ≠ 0
+ε : ℝ
+hε : ε > 0
+hball : ∀ y ∈ Metric.ball ρ ε, D.fn k y = (y - ρ) ^ m • g y ∧ AnalyticAt ℂ g y ∧ g y ≠ 0
+hKsub : Metric.closedBall ρ (ε / 2) ⊆ Metric.ball ρ ε
+hcont : ContinuousOn (logDeriv g) (Metric.closedBall ρ (ε / 2))
+M : ℝ
+hM : ∀ x ∈ Metric.closedBall ρ (ε / 2), ‖logDeriv g x‖ ≤ M
+δ s : ℝ
+hδ : 0 < δ
+hδr : δ ≤ ε / 4
+hs : |s| ≤ ε / 4
+z : ℂ := 1 / 2 + ↑δ + ↑(t0 + s) * I
+hz : z = 1 / 2 + ↑δ + ↑(t0 + s) * I
+hzρ : z - ρ = ↑δ + ↑s * I
+hdist : dist z ρ ≤ ε / 2
+w769612 : z ∈ Metric.closedBall ρ (ε / 2)
+w552476 : z ∈ Metric.ball ρ ε
+w713276 : z - ρ ≠ 0
+hloc : D.fn k =ᶠ[nhds z] fun w => (w - ρ) ^ m * g w
+w101753 : D.fn k z = (z - ρ) ^ m • g z ∧ AnalyticAt ℂ g z ∧ g z ≠ 0
+⊢ logDeriv ((fun w => (w - ρ) ^ m) * g) z = ↑m / (z - ρ) + logDeriv g z
+error: Lean exited with code 1
+✖ [8729/8729] Building AlpogeZeros.P.M20614 (5.3s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M20614.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M20614.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M20614.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M20614.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M20614.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M20614.lean:69:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  LSeries (LSeries.logMul f) z
+in the target expression
+  addCommGroup = instCommCStarAlgebraComplex.toCStarAlgebra.toAddCommGroup
+
+case e'_4
+f g : ℕ → ℂ
+hf1 : f 1 = 1
+hf : ∀ (s : ℂ), 1 < s.re → LSeriesSummable f s
+hg : ∀ (s : ℂ), 1 < s.re → LSeriesSummable g s
+hconv : ∀ (n : ℕ), ∑ d ∈ n.divisors, g d * f (n / d) = f n * ↑(Real.log ↑n)
 s : ℂ
 hs : 1 < s.re
-w595136 : 0 < ↑N
-hz : ‖↑N ^ (-s)‖ < 1
-h : HasSum (fun n => (↑N ^ (-s)) ^ (n + 1) / ↑(n + 1)) (-Complex.log (1 - ↑N ^ (-s)))
-⊢ Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid
+h : ℕ → ℂ := fun n => g n / ↑(Real.log ↑n)
+hh : h = fun n => g n / ↑(Real.log ↑n)
+hg1 : g 1 = 0
+w203211 : 0 < Real.log 2
+w800729 : ∀ (z : ℂ), 1 < z.re → LSeriesSummable h z
+habs :
+  ∀ {F : ℕ → ℂ}, (∀ (z : ℂ), 1 < z.re → LSeriesSummable F z) → ∀ (z : ℂ), 1 < z.re → LSeries.abscissaOfAbsConv F < ↑z.re
+hlm : ∀ (z : ℂ), 1 < z.re → LSeries (LSeries.logMul f) z = LSeries g z * LSeries f z
+hlh : ∀ (z : ℂ), LSeries (LSeries.logMul h) z = LSeries g z
+U : Set ℂ := {z | 1 < z.re}
+hU : U = {z | 1 < z.re}
+z : ℂ
+hz : z ∈ U
+h1 : HasDerivAt (LSeries f) (-LSeries (LSeries.logMul f) z) z
+h2 : HasDerivAt (fun x => cexp ((-LSeries h) x)) (cexp ((-LSeries h) z) * - -LSeries (LSeries.logMul h) z) z
+⊢ addCommGroup = instCommCStarAlgebraComplex.toCStarAlgebra.toAddCommGroup
 error: Lean exited with code 1
-⚠ [8740/8741] Built AlpogeZeros.P.M52367 (4.5s)
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M52367.lean:52:59: Variable name `hi` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hi
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M52367.lean:61:80: Variable name `hr` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hr
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [8741/8741] Built AlpogeZeros.P.M19241 (10s)
 Some required targets logged failures:
-- AlpogeZeros.P.M29016
+- AlpogeZeros.P.M23278
+- AlpogeZeros.P.M20614
 error: build failed
-guard: lowest available 20342 MB, 13 s, done
+guard: lowest available 19914 MB, 9 s, done

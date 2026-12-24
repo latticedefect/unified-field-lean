@@ -66,6 +66,8 @@ theorem w774012.w578876 {ν : Measure (ℝ × ℝ)} (h : w774012 ν) (u v : ℝ)
       ring_nf))
   convert ((analyticOnNhd_const (v := ∫ p, Real.exp (f p) ∂ν)).mul
     (analyticOnNhd_mgf (X := X) (μ := ν.tilted f))).mono (by simp [w181343]) with τ
+  -- PORT: our pin's shortcut instances on ℝ leave instance goals after convert
+  all_goals try with_reducible_and_instances rfl
   rw [mgf, integral_tilted, ← integral_const_mul, w953428]
   refine integral_congr_ae (ae_of_all _ fun p => ?_)
   simp only [smul_eq_mul]
@@ -101,7 +103,8 @@ def w010032 (p q s : ℝ) : Measure (ℝ × ℝ) :=
   ((gaussianReal 0 1).prod (gaussianReal 0 1)).map fun z => (p * z.1, q * z.1 + s * z.2)
 
 instance (p q s : ℝ) : IsProbabilityMeasure (w010032 p q s) :=
-  by rw [w010032]; infer_instance
+  -- PORT: the image of a probability measure is not found by instance search at our pin
+  by rw [w010032]; exact Measure.isProbabilityMeasure_map (by fun_prop)
 
 theorem w688907 (t : ℝ) :
     ∫ z, Real.exp (t * z) ∂gaussianReal 0 1 = Real.exp (t ^ 2 / 2) := by

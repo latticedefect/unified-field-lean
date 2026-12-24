@@ -18,7 +18,8 @@ theorem w199600 {F : ℝ → ℝ} {M : ℝ} (anti : Antitone F)
     { toFun := fun x => F (-x)
       mono' := fun x y h => anti (neg_le_neg h)
       right_continuous' := fun x =>
-        (left (-x)).comp continuous_neg.continuousWithinAt fun y hy => neg_le_neg hy }
+        -- PORT: membership in Iic is not unfolded against `-?a ≤ -?b` at our pin; go through Set.mem_Iic
+        (left (-x)).comp continuous_neg.continuousWithinAt fun y hy => Set.mem_Iic.2 (neg_le_neg hy) }
   have hG : Tendsto G atBot (𝓝 0) := top.comp tendsto_neg_atBot_atTop
   have := G.isFiniteMeasure_of_forall_abs_le (C := M) fun x =>
     (abs_of_nonneg (nonneg (-x))).trans_le (bdd _)

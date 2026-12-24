@@ -1,60 +1,111 @@
-⚠ [8709/8719] Replayed AlpogeZeros.P.M49428
+⚠ [8708/8730] Replayed AlpogeZeros.P.M49428
 warning: Ports/AlpogeZeros/AlpogeZeros/P/M49428.lean:107:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M49428.0.w357961.w919496.v113546`:
   [w919496 L]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [w919496 L] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✖ [8715/8719] Building AlpogeZeros.P.M71312 (4.2s)
-trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M71312.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M71312.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M71312.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M71312.setup.json --json
-error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:26:36: unsolved goals
-⊢ 4 / 125 = 4 / 25 * ![2 / 5, 2 / 5, 1 / 5] 2
-error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:32:47: unsolved goals
-⊢ 4 / 25 = (1 - ![2 / 5, 2 / 5, 1 / 5] 2) * ![2 / 5, 2 / 5, 1 / 5] 2
-info: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:87:77: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:83:2: unsolved goals
-case «2»
-σ τ : ℝ
-⊢ 56 / 625 + σ * (24 / 625) + σ * τ * (16 / 625) + τ * (24 / 625) =
-    σ * τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (4 / 25) + σ * τ * ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-4 / 25) +
-                σ * ![2 / 5, 2 / 5, 1 / 5] 2 * (6 / 25) +
-              σ * ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-6 / 25) +
-            τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (6 / 25) +
-          τ * ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-6 / 25) +
-        ![2 / 5, 2 / 5, 1 / 5] 2 * (14 / 25) +
-      ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-14 / 25)
-info: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:100:2: Try this:
-  [apply] ring_nf
-  
-  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
-    
-  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
-error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:94:104: unsolved goals
-σ τ : ℝ
-⊢ 34 / 125 + σ * (6 / 125) + σ * τ * (4 / 125) +
-                      σ * τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ *
-                        (-16 / 625) +
-                    σ * τ * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (16 / 625) +
-                  σ * ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ *
-                    (-24 / 625) +
-                σ * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (24 / 625) +
-              τ * (6 / 125) +
-            τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (-24 / 625) +
-          τ * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (24 / 625) +
-        ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (-36 / 625) +
-      (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (36 / 625) =
-    14 / 25 + σ * (6 / 25) + σ * τ * (4 / 25) + τ * (6 / 25)
+⚠ [8718/8730] Replayed AlpogeZeros.P.M81603
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M81603.lean:144:19: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_le.2 ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M81603.lean:157:19: This simp argument is unused:
+  lt_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_lt.2 ht.le, lt_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8724/8730] Replayed AlpogeZeros.P.M46146
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46146.lean:158:0: automatically included section variable(s) unused in theorem `w357961.w972188.v121055`:
+  [IsFiniteMeasure ν]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure ν] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46146.lean:161:0: automatically included section variable(s) unused in theorem `w357961.w972188.pow`:
+  [IsFiniteMeasure ν]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure ν] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8725/8730] Replayed AlpogeZeros.P.M39226
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M39226.lean:55:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8726/8730] Replayed AlpogeZeros.P.M14348
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:29:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:53:40: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:73:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:78:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✖ [8728/8730] Building AlpogeZeros.P.M00392 (5.5s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M00392.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M00392.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M00392.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M00392.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M00392.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M00392.lean:54:51: Application type mismatch: The argument
+  h
+has type
+  z.1 ∉ Ici (a - ε)
+but is expected to have type
+  ¬?m.876 ≤ ?m.877
+in the application
+  not_le.mp h
+error: Ports/AlpogeZeros/AlpogeZeros/P/M00392.lean:55:51: Application type mismatch: The argument
+  h
+has type
+  z.2 ∉ Ici (b - ε)
+but is expected to have type
+  ¬?m.898 ≤ ?m.899
+in the application
+  not_le.mp h
 error: Lean exited with code 1
-✔ [8716/8719] Built AlpogeZeros.P.M54542 (7.7s)
-✔ [8717/8719] Built AlpogeZeros.P.M65040 (7.0s)
-✔ [8718/8719] Built AlpogeZeros.P.M66885 (8.6s)
-✔ [8719/8719] Built AlpogeZeros.P.M49919 (11s)
+✖ [8729/8730] Building AlpogeZeros.P.M26168 (5.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M26168.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M26168.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M26168.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M26168.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M26168.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M26168.lean:182:4: `ring_nf` made no progress on the goal
+error: Lean exited with code 1
+✖ [8730/8730] Building AlpogeZeros.P.M22506 (5.9s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M22506.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M22506.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M22506.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M22506.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M22506.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M22506.lean:139:10: `field_simp` made no progress on the goal
+error: Ports/AlpogeZeros/AlpogeZeros/P/M22506.lean:170:8: `ring_nf` made no progress on the goal
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M22506.lean:206:55: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: Lean exited with code 1
 Some required targets logged failures:
-- AlpogeZeros.P.M71312
+- AlpogeZeros.P.M00392
+- AlpogeZeros.P.M26168
+- AlpogeZeros.P.M22506
 error: build failed
-guard: lowest available 18973 MB, 15 s, done
+guard: lowest available 19157 MB, 10 s, done

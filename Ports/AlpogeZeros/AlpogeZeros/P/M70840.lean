@@ -177,7 +177,8 @@ theorem v480167 : ∃ s : ℝ → L, Antitone s ∧ (∀ a, s a = ⨅ b ∈ Iio 
     hmax⟩
   · conv_rhs => rw [hs a]
     refine le_iInf₂ fun c hc => ?_
-    obtain ⟨b, hcb, hba⟩ := exists_between hc.2
+    -- PORT: membership in Iio is not unfolded against `?a < ?b` at our pin; go through Set.mem_Iio
+    obtain ⟨b, hcb, hba⟩ := exists_between (Set.mem_Iio.1 hc.2)
     calc ⨅ b ∈ Iio a, s b ≤ s b := iInf₂_le b hba
       _ ≤ m c := by rw [hs b]; exact iInf₂_le c ⟨hc.1, hcb⟩
   · apply w694147.w614521

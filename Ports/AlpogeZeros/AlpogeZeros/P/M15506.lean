@@ -30,6 +30,8 @@ theorem w553426 (K : Type*) [Field K] [NumberField K] {P h G : ℂ → ℂ}
     have w376021 : HasDerivAt h (deriv h w) w :=
       (hh.differentiableAt (w117673.mem_nhds (by simp only [mem_ofPred_eq]; linarith))).hasDerivAt
     convert (w463900.add (hP w hw)).add w376021 using 1
+    -- PORT: our pin's convert leaves instance goals (shortcut instances on ℂ)
+    all_goals try with_reducible_and_instances rfl
     ring
   have w313712 := w229525 1
   have hsub : {w : ℂ | 1 < w.re} ⊆ {w : ℂ | 1 / 2 < w.re} := fun w hw => by

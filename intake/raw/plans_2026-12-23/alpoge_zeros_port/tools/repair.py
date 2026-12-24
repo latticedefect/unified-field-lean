@@ -121,7 +121,7 @@ for pat, new, why in REGEX_EDITS:
 for rel, old, new, why in EDITS:
     p = os.path.join(ROOT, rel)
     s = open(p, encoding='utf-8').read()
-    if new in s and old not in s:
+    if new in s:
         continue
     assert s.count(old) == 1, (rel, old, s.count(old))
     i = s.index(old)
@@ -135,7 +135,8 @@ for rel, old, new, why in EDITS:
 # 3. After a `convert`, our pin can leave an instance goal that theirs closes: our Mathlib has shortcut instances (such as
 # `instance : AddCommMonoid ℂ`, Data/Complex/Basic.lean:416) that `convert`'s reducible `rfl` does not unfold. For every
 # module whose last failure shows such a goal, a line closing it goes after the `convert` that precedes each error.
-INSTANCE_GOALS = ['Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid']
+INSTANCE_GOALS = ['Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid',
+                  'Real.normedAddCommGroup = NonUnitalNormedRing.toNormedAddCommGroup']
 CONVERT_FIX = 'all_goals try with_reducible_and_instances rfl'
 CONVERT_WHY = "-- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)"
 HERE = 'intake/raw/plans_2026-12-23/alpoge_zeros_port'
@@ -175,5 +176,58 @@ for mod, st in sorted(last.items()):
         pad = ' ' * ind
         lines[j:j] = [f'{pad}{CONVERT_WHY}\n', f'{pad}{CONVERT_FIX}\n']
         done.add(i)
-    open(p, 'w', encoding='utf-8').write(''.join(lines))
-    print('convert fix', rel, sorted(done))
+    if done:
+        open(p, 'w', encoding='utf-8').write(''.join(lines))
+        print('convert fix', rel, sorted(done))
+
+
+# 4. At their pin a hypothesis `x ∈ Set.Iio c` passes where `x < c` is expected; at ours it does not. For every module
+# whose last failure is "Application type mismatch" with the argument of type `… ∈ Iio …` (Ioi, Iic, Ici) where an
+# inequality is expected, the argument at the error's position is wrapped in `Set.mem_Iio.mp (…)`.
+MEM = {'Iio': 'Set.mem_Iio.mp', 'Ioi': 'Set.mem_Ioi.mp', 'Iic': 'Set.mem_Iic.mp', 'Ici': 'Set.mem_Ici.mp'}
+mism = re.compile(r'(\d+):(\d+): Application type mismatch: The argument\n\s+(\S+)\nhas type\n\s+.* ∈ (?:Set\.)?(Iio|Ioi|Iic|Ici) .*\n'
+                  r'but is expected to have type\n\s+\S+ [<≤] \S+')
+SKIP = set(os.environ.get('REPAIR_SKIP', '').split())
+for mod, st in sorted(last.items()):
+    if st != 'failed' or mod.split('.')[-1] in SKIP:
+        continue
+    rel = os.path.join(*mod.split('.')[1:]) + '.lean'
+    p, e = os.path.join(ROOT, rel), os.path.join(HERE, 'build_errors', mod + '.txt')
+    if not os.path.exists(e) or os.path.getmtime(e) < os.path.getmtime(p):
+        continue
+    text = open(e, encoding='utf-8').read()
+    me = os.path.join('Ports/AlpogeZeros/AlpogeZeros', rel) + ':'
+    sites = []
+    # both forms: Lake's `error: <file>:L:C: msg` and lean's `<file>:L:C: error: msg`
+    text = re.sub(re.escape(me) + r'(\d+):(\d+): error: ', lambda g: 'error: ' + me + g.group(1) + ':' + g.group(2) + ': ', text)
+    for chunk in text.split('error: ' + me)[1:]:
+        g = mism.match(chunk)
+        if g:
+            sites.append((int(g.group(1)), int(g.group(2)), g.group(3), g.group(4)))
+    if not sites:
+        continue
+    lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
+    done = []
+    for ln, col, arg, kind in sorted(sites, reverse=True):
+        line = lines[ln - 1]
+        # the term at the error's column (the printed `arg` can differ from the source, `c'.2` against `c'.property`)
+        if line[col:col + 1] == '(':
+            depth, k = 0, col
+            while k < len(line):
+                depth += {'(': 1, ')': -1}.get(line[k], 0)
+                k += 1
+                if depth == 0:
+                    break
+            arg = line[col:k]
+        else:
+            g = re.match(r"[\w.'₀-₉!?]+", line[col:])
+            if not g:
+                continue
+            arg = g.group(0)
+        lines[ln - 1] = line[:col] + f'({MEM[kind]} {arg})' + line[col + len(arg):]
+        ind = re.match(r'\s*', line).group(0)
+        lines[ln - 1:ln - 1] = [f'{ind}-- PORT: our pin does not read `∈ {kind}` as the inequality here\n']
+        done.append(ln)
+    if done:
+        open(p, 'w', encoding='utf-8').write(''.join(lines))
+        print('interval fix', rel, done)

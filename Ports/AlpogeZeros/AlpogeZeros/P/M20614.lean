@@ -66,6 +66,8 @@ theorem w623977 {f g : ℕ → ℂ} (hf1 : f 1 = 1)
     have h1 := LSeries_hasDerivAt (habs hf z hz)
     have h2 := (LSeries_hasDerivAt (habs w800729 z hz)).neg.cexp
     convert h1.mul h2 using 1
+    -- PORT: our pin's convert leaves instance goals (shortcut instances on ℂ)
+    all_goals try with_reducible_and_instances rfl
     rw [hlm z hz, hlh z]
     ring
   have hUo : IsOpen U := isOpen_lt continuous_const Complex.continuous_re

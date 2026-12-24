@@ -178,6 +178,8 @@ theorem w427681 (int : Integrable id μ)
       0 t := fun t => by
     convert (w435450 int w885818 t).mul
       (((hasDerivAt_pow 2 (t : ℂ)).const_mul ((c : ℝ) : ℂ)).div_const 2).cexp.comp_ofReal using 1
+    -- PORT: our pin's convert leaves instance goals (shortcut instances on ℂ)
+    all_goals try with_reducible_and_instances rfl
     push_cast
     ring
   have hk := is_const_of_deriv_eq_zero (fun t => (hψ t).differentiableAt) (fun t => (hψ t).deriv)

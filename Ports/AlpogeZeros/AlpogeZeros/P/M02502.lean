@@ -122,7 +122,8 @@ theorem w942934 (c : ℝ) : (v078602 x y).step c = ⨅ c' : Iio c, w755921 x y c
   rw [w358225]
   apply le_antisymm
   · refine le_iInf fun c' => ?_
-    obtain ⟨m, h1, h2⟩ := exists_between c'.2
+    -- PORT: our pin does not read `∈ Iio` as the inequality here
+    obtain ⟨m, h1, h2⟩ := exists_between (Set.mem_Iio.mp c'.2)
     exact (iInf₂_le m h2).trans (iSup_le fun a => w317942 x y (p := (a, m - a)) (by simpa))
   · refine le_iInf₂ fun c' hc' => (iInf_le _ ⟨c', hc'⟩).trans (iSup_le fun q => ?_)
     have hle : ((q.v749107.1, c' - q.v749107.1) : ℝ × ℝ) ≤ q.v749107 :=

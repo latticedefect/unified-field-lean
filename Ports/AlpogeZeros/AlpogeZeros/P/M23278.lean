@@ -59,8 +59,8 @@ theorem w144968 (D : v478720 sh) (k : D.idx) (t0 : ℝ) : ∃ r : ℝ, 0 < r ∧
   have w101753 := hball z w552476
   have w463900 : logDeriv (D.fn k) z = (m : ℂ) / (z - ρ) + logDeriv g z := by
     rw [logDeriv_apply, hloc.deriv_eq, hloc.self_of_nhds, ← logDeriv_apply]
-    rw [show (fun w => (w - ρ) ^ m * g w) = (fun w => (w - ρ) ^ m) * g from rfl,
-      logDeriv_mul (f := fun w => (w - ρ) ^ m) z (pow_ne_zero _ w713276) w101753.2.2
+    -- PORT: our logDeriv_mul is for the pointwise product `fun z => f z * g z`, theirs for `f * g`
+    rw [logDeriv_mul (f := fun w => (w - ρ) ^ m) z (pow_ne_zero _ w713276) w101753.2.2
       (by fun_prop) w101753.2.1.differentiableAt]
     rw [logDeriv_fun_pow (f := fun w => w - ρ) (by fun_prop)]
     congr 1

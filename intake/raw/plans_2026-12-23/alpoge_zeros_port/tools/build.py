@@ -76,7 +76,9 @@ while rnd < ROUNDS:
         sys.exit(2)
     ok, bad = set(done_re.findall(out)), set(fail_re.findall(out))
     for m in ready:
-        if m in ok or (p.returncode == 0 and m not in bad):
+        # Lake prints nothing for a module already up to date, so a module is built unless Lake reports it failed; a
+        # failure with no module named (a configuration error, say) counts against the whole round
+        if m in ok or (m not in bad and (p.returncode == 0 or bad)):
             built.add(m)
             aside.pop(m, None)
             log(m, 'built', secs, rnd)

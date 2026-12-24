@@ -136,6 +136,8 @@ private theorem w372286 {m u : ℝ} (hm : 0 < m) (hu : 0 < u) :
             simpa using ((hasDerivAt_id' x).const_mul k).const_sub a
           have h := (h1.pow 3).mul_const (-1 / (3 * k * u))
           convert h using 1
+          -- PORT: our pin's convert leaves instance goals (shortcut instances on ℝ)
+          all_goals try with_reducible_and_instances rfl
           field_simp
           ring)
         (Continuous.intervalIntegrable (by fun_prop) _ _)]
@@ -166,6 +168,8 @@ private theorem w557524 {m s : ℝ} (hm : 0 < m) (hs : 0 ≤ s) (hs' : s ≤ 1 /
           simpa using ((hasDerivAt_id' x).const_mul (2 : ℝ)).const_sub (1 : ℝ)
         have h := (h1.pow 4).mul_const (-m / 96)
         convert h using 1
+        -- PORT: our pin's convert leaves instance goals (shortcut instances on ℝ)
+        all_goals try with_reducible_and_instances rfl
         push_cast
         ring)
       (Continuous.intervalIntegrable (by fun_prop) _ _)]

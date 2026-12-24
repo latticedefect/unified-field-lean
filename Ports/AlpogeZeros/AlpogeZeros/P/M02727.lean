@@ -76,7 +76,8 @@ theorem w063321 {u : ℕ → w560912 L}
   have w367924 : ∀ a ∈ A, ∀ a', a < a' → y a' ≤ w a := fun a ha a' h => iInf₂_le a ⟨ha, h⟩
   refine ⟨y, anti, fun a => le_antisymm (le_iInf₂ fun b hb => anti (le_of_lt hb))
     (le_iInf₂ fun c hc => ?_), ?_⟩
-  · obtain ⟨b, hcb, hba⟩ := exists_between hc.2
+  -- PORT: our pin does not read `∈ Iio` as the inequality here
+  · obtain ⟨b, hcb, hba⟩ := exists_between (Set.mem_Iio.mp hc.2)
     exact (iInf₂_le b hba).trans (iInf₂_le c ⟨hc.1, hcb⟩)
   · have hψ : Antitone fun a => val (y a) := fun a a' h => w919496.w472769 (anti h)
     filter_upwards [h, hψ.countable_not_continuousAt.ae_notMem volume] with a ha hca

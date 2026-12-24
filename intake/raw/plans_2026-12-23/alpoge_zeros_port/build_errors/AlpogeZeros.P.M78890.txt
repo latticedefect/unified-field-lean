@@ -1,111 +1,81 @@
-⚠ [8706/8729] Replayed AlpogeZeros.P.M64373
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M64373.lean:102:19: This simp argument is unused:
-  Matrix.one_apply
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [w996693, h, Ne.symm h]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8708/8729] Replayed AlpogeZeros.P.M80787
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:45:0: automatically included section variable(s) unused in theorem `w357961.v747052.Sub.w797022`:
-  [Fintype J]
+⚠ [8708/8722] Replayed AlpogeZeros.P.M49428
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M49428.lean:107:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M49428.0.w357961.w919496.v113546`:
+  [w919496 L]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype J] in theorem ...
+  omit [w919496 L] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:47:0: automatically included section variable(s) unused in theorem `w357961.v747052.Sub.w257107`:
-  [Fintype J]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype J] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:182:0: automatically included section variable(s) unused in theorem `w357961.v747052.Hom.w710231`:
-  [Fintype J]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype J] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:184:0: automatically included section variable(s) unused in theorem `w357961.v747052.Hom.w801567`:
-  [Fintype J]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype J] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:213:0: automatically included section variable(s) unused in theorem `w357961.v747052.v968609.v109439`:
-  [Fintype J]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype J] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:216:0: automatically included section variable(s) unused in theorem `w357961.v747052.v968609.v592613`:
-  [Fintype J]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype J] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8709/8729] Replayed AlpogeZeros.P.M72098
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M72098.lean:216:0: automatically included section variable(s) unused in theorem `w357961.v982146.w225904`:
-  [Fintype κ]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype κ] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8711/8729] Replayed AlpogeZeros.P.M12098
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M12098.lean:55:0: automatically included section variable(s) unused in theorem `w357961.v982146.w356032.w366369`:
-  [Fintype κ]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype κ] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8717/8729] Replayed AlpogeZeros.P.M19394
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M19394.lean:65:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M19394.0.w357961.v747052.w882574`:
-  [Fintype κ]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype κ] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M19394.lean:83:0: automatically included section variable(s) unused in theorem `w357961.v747052.w442151`:
-  [Fintype κ]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype κ] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M19394.lean:119:36: Variable name `he` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _he
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8722/8729] Replayed AlpogeZeros.P.M13674
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M13674.lean:97:21: This simp argument is unused:
-  lt_max_iff
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [ht.not_gt]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M13674.lean:112:21: This simp argument is unused:
+⚠ [8718/8722] Replayed AlpogeZeros.P.M81603
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M81603.lean:144:19: This simp argument is unused:
   le_max_iff
 
 Hint: Omit it from the simp argument list.
-  [apply] simp [ht.not_ge]
+  [apply] simp [not_le.2 ht]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [8724/8729] Built AlpogeZeros.P.M93497 (5.7s)
-✔ [8725/8729] Built AlpogeZeros.P.M19928 (5.7s)
-✔ [8726/8729] Built AlpogeZeros.P.M52437 (5.7s)
-✖ [8727/8729] Building AlpogeZeros.P.M78890 (5.9s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M81603.lean:157:19: This simp argument is unused:
+  lt_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_lt.2 ht.le, lt_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [8721/8722] Building AlpogeZeros.P.M78890 (3.6s)
 trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M78890.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M78890.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M78890.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M78890.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M78890.setup.json --json
-error: Ports/AlpogeZeros/AlpogeZeros/P/M78890.lean:69:6: Failed to rewrite using equation theorems for `mgf`
-error: Ports/AlpogeZeros/AlpogeZeros/P/M78890.lean:104:19: failed to synthesize instance of type class
+error: Ports/AlpogeZeros/AlpogeZeros/P/M78890.lean:70:6: Failed to rewrite using equation theorems for `mgf`
+info: Ports/AlpogeZeros/AlpogeZeros/P/M78890.lean:69:2: case e'_7
+ν : Measure (ℝ × ℝ)
+h : w774012 ν
+u v : ℝ
+f : ℝ × ℝ → ℝ := fun p => p.1 + p.2
+X : ℝ × ℝ → ℝ := fun p => u * p.1 + v * p.2
+hf : Integrable (fun p => Real.exp (f p)) ν
+hν : NeZero ν
+w181343 : integrableExpSet X (ν.tilted f) = univ
+⊢ Real.normedAddCommGroup = NonUnitalNormedRing.toNormedAddCommGroup
+
+case e'_8
+ν : Measure (ℝ × ℝ)
+h : w774012 ν
+u v : ℝ
+f : ℝ × ℝ → ℝ := ⋯
+X : ℝ × ℝ → ℝ := ⋯
+hf : Integrable (fun p => Real.exp (f p)) ν
+hν : NeZero ν
+w181343 : integrableExpSet X (ν.tilted f) = univ
+τ : Real.normedAddCommGroup = NonUnitalNormedRing.toNormedAddCommGroup
+⊢ RCLike.toInnerProductSpaceReal.toNormedSpace = NormedAlgebra.toNormedSpace ℝ
+
+case e'_9
+ν : Measure (ℝ × ℝ)
+h : w774012 ν
+u v : ℝ
+f : ℝ × ℝ → ℝ := fun p => p.1 + p.2
+X : ℝ × ℝ → ℝ := fun p => u * p.1 + v * p.2
+hf : Integrable (fun p => Real.exp (f p)) ν
+hν : NeZero ν
+w181343 : integrableExpSet X (ν.tilted f) = univ
+x✝ : ℝ
+⊢ w953428 ν (1 + x✝ * u) (1 + x✝ * v) = (∫ (p : ℝ × ℝ), Real.exp (f p) ∂ν) * mgf X (ν.tilted f) x✝
+error: Ports/AlpogeZeros/AlpogeZeros/P/M78890.lean:105:19: failed to synthesize instance of type class
   IsProbabilityMeasure
     (Measure.map (fun z => (p * z.1, q * z.1 + s * z.2)) ((gaussianReal 0 1).prod (gaussianReal 0 1)))
 
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 error: Lean exited with code 1
-✔ [8728/8729] Built AlpogeZeros.P.M05623 (6.1s)
-✔ [8729/8729] Built AlpogeZeros.P.M51352 (6.5s)
+✖ [8722/8722] Building AlpogeZeros.P.M02727 (3.9s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M02727.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M02727.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M02727.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M02727.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M02727.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M02727.lean:79:43: Application type mismatch: The argument
+  hc.right
+has type
+  c ∈ Iio a
+but is expected to have type
+  ?m.330 < ?m.331
+in the application
+  exists_between hc.right
+error: Lean exited with code 1
 Some required targets logged failures:
 - AlpogeZeros.P.M78890
+- AlpogeZeros.P.M02727
 error: build failed
-guard: lowest available 17924 MB, 10 s, done
+guard: lowest available 19422 MB, 8 s, done

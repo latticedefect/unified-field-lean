@@ -117,6 +117,8 @@ theorem w533436 (D : v478720 sh) (w800729 : w883580.w909312 sh) {T δ : ℝ} (hT
           ring
   have hfin := w158879.mul_left ((1 : ℂ) / (2 * Real.pi))
   convert hfin using 1
+  -- PORT: our pin's shortcut instance AddCommMonoid ℂ leaves an instance goal after convert
+  all_goals try with_reducible_and_instances rfl
   · funext pj
     exact w220495 pj
   · congr 1
