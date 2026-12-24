@@ -200,4 +200,6 @@ lemma hot_profile (B : Small S V) (v : Fin n → S.Union) (f : Fin n → Test4) 
     hot B v (Joint.materialize n f) (Small.logD t, Small.profile t n)=B.heatCup (tensorWord v f) t := by
   rw [Work.C23.heatCup_n B _ t n (by simp [tensorWord])]
   simp [tensorWord, hot]
+  -- PORT: our simp leaves the entries at a Fin.cast of the index; rfl
+  rfl
 end YM.Next.BOUNDARY

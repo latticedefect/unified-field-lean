@@ -141,6 +141,7 @@ and `debug.skipKernelTC`:
   - `Next/UV_STRESS/Atom`, `Next/UV_STRESS/Stack`: statements type-correct only by unfolding; `erw`. `Stack` also has
     `unfold Tiling.copyMap`.
   - `Push/FINITE_DETECTION/Pairs`: two updates at numerals; `rfl`.
+  - `Next/BOUNDARY/Heights` (`hot_profile`): entries at a `Fin.cast` under an integral; `rfl`.
 
 ## Status
 
