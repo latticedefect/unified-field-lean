@@ -3726,6 +3726,8 @@ import Vendor.Whole.Dec22.QuaternionRung.Hurwitz
 import Vendor.Whole.Dec22.YangMillsTheta.AreaTransform
 import Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit
 import Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount
+import Vendor.Whole.Dec22.YangMillsTheta.GenusGlue
+import Vendor.Whole.Dec22.YangMillsTheta.GenusZeta
 import Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit
 import Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta
 import Vendor.Whole.Dec22.YangMillsTheta.SU3Torus

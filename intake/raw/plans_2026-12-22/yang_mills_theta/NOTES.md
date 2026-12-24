@@ -54,7 +54,7 @@ not over the areas `(log p)²/24` of the primes.
 - Migdal's solution of 2D Yang–Mills, its heat-kernel form, and theta's Mellin transform are classical. What is new to the
   record is the chain in Lean from the lattice integral to `ζ`. `paper/wilson_loops_2026-12-19.md` §8 had the
   heat-kernel weights as a reading, not in Lean.
-- It is two-dimensional and on a torus. It says nothing about the mass gap or the limit in four dimensions.
+- It is two-dimensional, on closed surfaces. It says nothing about the mass gap or the limit in four dimensions.
 - `Σ_k` runs over all spins. The transform's variable is `2s`, so the line `Re s = 1/4` is `ζ`'s line `1/2`.
 - Searched before starting (`git grep` over every `*.lean`, `NOTES.md`, `READING.md`, `DICTIONARY.md`, `docs/`, `paper/`, `STATE.md`,
   `LIVE_PROOF.md`): Witten zeta, heat kernel with gauge / Yang–Mills / Casimir, Villain, Migdal, `torusZ`, continuum limit with
@@ -66,10 +66,33 @@ b = 10, 100, 1000, 10000; the lattice sum at t = 0.3 is 1.509012 at b = 2000 aga
 
 ## Next on this line (not done)
 
-- Closed surfaces of genus `g`: the weights become `(k + 1)^{2−2g} e^{−k(k+2)t}`, and at zero area the sum is `ζ(2g − 2)`.
-  Needs the genus-`g` lattice, which is not in the tree.
 - Matter or a character on the holonomy, to reach `L(s, χ)`: the `ℤ/N` Villain weights and `thetaChi5` in
   `ym_gap_wick_2026-12-14/YMGap/WilsonVillain.lean` are the start.
+
+## Genus `g` (`GenusGlue.lean`, `GenusZeta.lean`; Tom, 2026-12-23: "we have the geometry and the glueing of the flux", "Build genus g")
+
+40 theorems in `RH.YangMillsTheta`, in `Axioms.lean` / `axioms.out` with the rest of the folder (169 theorems), all on
+`[propext, Classical.choice, Quot.sound]` or fewer. No theorem has an open input.
+
+1. **The lattice surface.** `disc β n` is `n + 1` plaquettes with the Wilson weight, each glued to the last along one link; `surface β (g + 1) n`
+   glues a handle on `surface β g n`, two links `a, b` with holonomy `a b a⁻¹ b⁻¹`; `genusZ β g n tw` closes the loop on `±1`. All links are
+   integrated over `sunHaar 2`. The closed surface has `n + 1` faces, `2g + n` links and one vertex.
+2. **The gluing.** `∫ χ_j(U) χ_k(U⁻¹W) dU = δ_jk χ_k(W)/(k + 1)` (`chiK_glue`) and `∫∫ χ_k(a b a⁻¹ b⁻¹ W) = χ_k(W)/(k + 1)²` (`chiK_handle`), both from
+   Schur's junction `schur_junction_native`. So surfaces glue along their loops, genera and plaquettes adding (`surface_glue`).
+3. **Migdal's sum** (`genusZ_hasSum`): `Z/Z_β^{n+1} = Σ_k (−1)^{k tw} (k + 1)^{2−2g} κ_k^{n+1}`. At `g = 1` it is the lattice torus `torusZ` with the same
+   number of plaquettes (`genusZ_one_eq_torusZ`), a different cell structure.
+4. **The continuum limit** (`tendsto_genus`, `tendsto_genus_twisted`): `ymGenus g t = Σ_k (k + 1)^{2−2g} e^{−k(k+2)t}`.
+5. **The transform** (`mellin_ymGenus`): `Γ(s) ζ(2s + 2g − 2)` for `Re s > max(0, 3/2 − g)`; with flux the factor `1 − 2^{3−2g−2s}`.
+6. **The zeros.** For `g ≥ 2` the strip is outside the region where the integral converges, so the statement is for the analytic continuation, which is unique
+   on the plane without the poles (`genus_continuation`). It vanishes in `1 − g < Re s < 3/2 − g` only on `Re s = 5/4 − g` (`genus_zeros_on_line`), and for
+   each `g` that is equivalent to `RiemannHypothesis` (`riemannHypothesis_iff_genus`). The input is the proved root: nothing here proves it from the
+   gauge theory.
+7. **Zero area** (`tendsto_zero_area`): `ζ(2g − 2)` for `g ≥ 2`; `π²/6` in genus two (`tendsto_zero_area_two`).
+
+`scratch/genus_check.py`, `.out`: quick test, not a receipt. The lattice integral of `genusZ` sampled from Haar measure against the sum of 3, in eight
+cases with `g = 0, …, 3`: all within 1.1 standard errors.
+
+Not covered: four dimensions, where the fluxes through the faces of each cube are tied; SU(3).
 
 ## SU(3) (`SU3Torus.lean`; Tom, 2026-12-22: "Try SU(3)")
 

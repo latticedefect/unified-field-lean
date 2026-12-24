@@ -92,8 +92,8 @@ unit of 't Hooft flux, `migdal_torus_twisted`. What it does to the zeros:
 
 So in the coupling the gluing carries until the surface closes. **In the area it carries further**: the glued torus in the continuum has all zeros of
 its transform on one line, `Re s = 1/4` (`RH.YangMillsTheta.ymTorus_zeros_on_line`, by the proved root). For a closed surface of genus `g` the
-same gluing gives the weights `n^{2−2g} e^{−n² t}`, with transform `Γ(s) ζ(2s + 2g − 2)`, so the line would be `Re s = 5/4 − g`; the formula was checked
-at `g = 0, 1, 2, 3`, and genus `g` is not in Lean. In four dimensions the fluxes through the six faces of each cube are tied; no gluing of that is
+same gluing gives the weights `n^{2−2g} e^{−n² t}`, with transform `Γ(s) ζ(2s + 2g − 2)`, and the zeros of its continuation in
+`1 − g < Re s < 3/2 − g` are on `Re s = 5/4 − g` (`RH.YangMillsTheta.genus_zeros_on_line`, from the lattice by `tendsto_genus`). In four dimensions the fluxes through the six faces of each cube are tied; no gluing of that is
 in the tree.
 
 ### Why not `SU(3)` in the same field

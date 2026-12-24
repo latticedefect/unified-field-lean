@@ -2,6 +2,7 @@ import Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta
 import Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit
 import Vendor.Whole.Dec22.YangMillsTheta.SU3Torus
 import Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount
+import Vendor.Whole.Dec22.YangMillsTheta.GenusZeta
 
 #print axioms RH.YangMillsTheta.weight_eq
 #print axioms RH.YangMillsTheta.weight_zero
@@ -132,3 +133,45 @@ import Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount
 #print axioms RH.EisensteinCount.tsum_cone_d3
 #print axioms RH.EisensteinCount.twisted_eq
 #print axioms RH.EisensteinCount.mellin_su3TorusTwisted_eq
+
+#print axioms RH.YangMillsTheta.CharSeries.norm_le
+#print axioms RH.YangMillsTheta.CharSeries.continuous
+#print axioms RH.YangMillsTheta.CharSeries.integral
+#print axioms RH.YangMillsTheta.chiK_glue
+#print axioms RH.YangMillsTheta.chiK_handle
+#print axioms RH.YangMillsTheta.CharSeries.glue
+#print axioms RH.YangMillsTheta.CharSeries.handle
+#print axioms RH.YangMillsTheta.plaqWeight_series
+#print axioms RH.YangMillsTheta.disc_series
+#print axioms RH.YangMillsTheta.surface_series
+#print axioms RH.YangMillsTheta.surface_glue
+#print axioms RH.YangMillsTheta.chiK_one
+#print axioms RH.YangMillsTheta.dim_euler
+#print axioms RH.YangMillsTheta.genusZ_hasSum
+#print axioms RH.YangMillsTheta.genusZ_one_eq_torusZ
+#print axioms RH.YangMillsTheta.summable_dim_sq
+#print axioms RH.YangMillsTheta.tendsto_tsum_weight_sq
+#print axioms RH.YangMillsTheta.ymGenus_one
+#print axioms RH.YangMillsTheta.ymGenusTwisted_one
+#print axioms RH.YangMillsTheta.dim_euler_le
+#print axioms RH.YangMillsTheta.kappa_eq_weight
+#print axioms RH.YangMillsTheta.tendsto_genus
+#print axioms RH.YangMillsTheta.tendsto_genus_twisted
+
+#print axioms RH.YangMillsTheta.summable_genus
+#print axioms RH.YangMillsTheta.hasSum_genusHeat
+#print axioms RH.YangMillsTheta.hasSum_genusHeatTwisted
+#print axioms RH.YangMillsTheta.genus_term
+#print axioms RH.YangMillsTheta.summable_genus_rpow
+#print axioms RH.YangMillsTheta.mellin_ymGenus
+#print axioms RH.YangMillsTheta.mellin_ymGenusTwisted
+#print axioms RH.YangMillsTheta.mem_genusDomain
+#print axioms RH.YangMillsTheta.isOpen_genusDomain
+#print axioms RH.YangMillsTheta.isPreconnected_genusDomain
+#print axioms RH.YangMillsTheta.differentiableOn_genusXi
+#print axioms RH.YangMillsTheta.genus_continuation
+#print axioms RH.YangMillsTheta.strip_mem_genusDomain
+#print axioms RH.YangMillsTheta.riemannHypothesis_iff_genus
+#print axioms RH.YangMillsTheta.genus_zeros_on_line
+#print axioms RH.YangMillsTheta.tendsto_zero_area
+#print axioms RH.YangMillsTheta.tendsto_zero_area_two
