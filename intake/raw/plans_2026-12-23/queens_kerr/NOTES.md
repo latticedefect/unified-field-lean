@@ -276,6 +276,27 @@ in `scratch/icosian_levels.out` and tables in `scratch/icosian_levels_tables.jso
       - `htransfer`: `T`'s integer polynomial relations hold for the level's counts on the mass-zero vectors.
 
       All on the standard axioms.
+    - **The door's inputs in the record** (searched 2026-12-23, Tom: "Build the Shimura curve inputs i thought we had this").
+      Patterns: Shimura curve, ShimuraCurve, Čerednik / Cerednik / Drinfeld, Ribet, character group, toric part, Jacobian, JZero,
+      Pic0, Eichler–Shimura, congruence relation, Hilbert modular, icosian with curve. Searched every `*.lean` outside `.lake`,
+      the three DAG graphs, `docs/`, `paper/`, `LIVE_PROOF.md` and the plan NOTES. No Shimura curve over `ℚ(√5)` is in the record.
+      What is there:
+      - *Over `ℚ`*, the whole chain:
+        - Eichler–Shimura on `Pic⁰` of the modular curve mod `ℓ` (`Vendor/FLT`, `heckeFibreGeomLevelPic0_eq_add`;
+          `RH.MixedEichlerShimura`);
+        - Čerednik–Drinfeld's matching of the classes of a definite algebra over `ℚ` with the supersingular places
+          (`RH.CdData`, `RH.CdBalance`, `RH.OggShtuka`, `RH.DeuringBridge`);
+        - Ramanujan at every prime level, given the FLT tree's statements (`RH.GluedGenus.ramanujan_ssGenus`,
+          `RH.FLTRamanujan.Levels.ramanujan_every_level`).
+      - *grh-compact* (`Ports/GrhCompact/Lib/Shimura`, `Lib/GaloisRep`):
+        - unitary Shimura varieties `GU(1, n−1)` over CM fields, with integral Kuga–Sato models and the Eichler–Shimura congruence
+          relation at split places (`exists_model`, `congruence_step`; no parity condition);
+        - the transfer of definite eigensystems onto them, for odd `n` only (`exists_occursInWeight`, `Odd a`);
+        - Galois representations for eigenforms on definite `U(n)` of every rank, with the Hecke polynomial killing Frobenius
+          (`sphericalCompat_std`, standard axioms, printed 2026-12-23), but no bound on Frobenius's eigenvalues (no purity).
+
+        The icosians' norm-one group is `SU(2)` of the standard definite hermitian form over `ℚ(√5, i)`, which is even rank.
+        `RH.GluedGenus.transfer_rank8` does the same kind of transfer for ℤ-lattice genera over imaginary quadratic fields.
     - **Open between them** is Eichler–Shimura at `3` for a Shimura curve over `ℚ(√5)` whose Jacobian carries the level's forms,
       with the icosian classes of the level carried into it (Čerednik–Drinfeld at a second prime `𝔭 ∤ 3𝔫`, Ribet). The cell's
       algebra `(φ − 3, 3φ)` exchanges at `3` itself, which is bad reduction at the Hecke prime. The `ℚ` version of the same chain
