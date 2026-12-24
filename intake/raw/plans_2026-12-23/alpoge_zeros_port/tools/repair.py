@@ -47,6 +47,16 @@ EDITS = [
      '(tendsto_measure_iUnion_accumulate (μ := C.ν) (f := E))', "our `tendsto_measure_iUnion_accumulate` calls the family `f`"),
     ('P/M04798.lean', 'exact Measure.map_smul _ measurable_fst.aemeasurable', 'exact Measure.map_smul _ _ _',
      "our `Measure.map_smul` takes `c μ f` and no measurability"),
+    ('P/M29129.lean', "      convert Differentiable.finset_prod (u := Finset.univ) (fun i _ => (w943557 i).pow (k i)) using 1\n      ext s",
+     "      convert Differentiable.finset_prod (u := Finset.univ) (fun i _ => (w943557 i).pow (k i)) using 1\n      all_goals try with_reducible_and_instances rfl\n      ext s",
+     "our `convert` leaves instance goals (`Complex.addCommGroup = …`)"),
+    ('P/M17649.lean', '(by unfold wt at hS; convert hS)', '(by unfold wt at hS; convert hS <;> try with_reducible_and_instances rfl)',
+     "our `convert` leaves the instance goal `Nat.instPreorder.toLE = instLENat`"),
+    ('P/M30363.lean', "  show logDeriv ((fun w => ∏ i, (w - ρ i)) * g) z = _\n  rw [logDeriv_mul z", "  rw [logDeriv_mul z",
+     "their `logDeriv_mul` is for `f * g`, ours for `fun z => f z * g z`: the goal is already in our form, so no `show`"),
+    ('P/M31527.lean', "  convert ((integrable_indicator_iff measurableSet_Ioi).2 hn).comp_neg.neg using 1\n  ext a",
+     "  convert ((integrable_indicator_iff measurableSet_Ioi).2 hn).comp_neg.neg using 1\n  all_goals try with_reducible_and_instances rfl\n  ext a",
+     "our `convert` leaves an instance goal (`ContinuousENorm ℝ`) before the main one"),
     ('P/M46753.lean', 'by convert w163393 u1 using 1⟩', 'by convert w163393 u1 using 2 <;> first | rfl | (funext i; simp)⟩',
      "our `convert … using 1` leaves the membership `↔`; one level deeper, `rfl` and `funext; simp` close it"),
 ]
@@ -135,7 +145,14 @@ for pat, new, why in REGEX_EDITS:
 for rel, old, new, why in EDITS:
     p = os.path.join(ROOT, rel)
     s = open(p, encoding='utf-8').read()
-    if new in s:
+    # already applied? (old and new can contain each other)
+    if old in new:
+        done_already = new in s and s.count(new) >= s.count(old)
+    elif new in old:
+        done_already = old not in s
+    else:
+        done_already = old not in s and new in s
+    if done_already:
         continue
     assert s.count(old) == 1, (rel, old, s.count(old))
     i = s.index(old)
@@ -168,6 +185,8 @@ for mod, st in sorted(last.items()):
         continue                    # the error is older than the file: rebuild first
     text = open(e, encoding='utf-8').read()
     me = 'error: ' + os.path.join('Ports/AlpogeZeros/AlpogeZeros', rel) + ':'
+    me0 = os.path.join('Ports/AlpogeZeros/AlpogeZeros', rel) + ':'
+    text = re.sub(re.escape(me0) + r'(\d+):(\d+): error: ', lambda g: me + g.group(1) + ':' + g.group(2) + ': ', text)
     blocks = text.split('\nerror: ')
     hits = sorted({int(b.split(':')[1]) for b in ('\n' + text).split('\nerror: ')[1:]
                    if b.startswith(me[len('error: '):])
@@ -177,7 +196,7 @@ for mod, st in sorted(last.items()):
     lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
     done = set()
     for ln in hits:
-        i = ln - 2
+        i = ln - 1                  # the convert may be on the error's own line
         while i >= 0 and not re.match(r'\s*(?:·\s*)?convert\b', lines[i]):
             i -= 1
         if i < 0 or i in done:

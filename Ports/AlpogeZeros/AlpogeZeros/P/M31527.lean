@@ -251,7 +251,9 @@ theorem w447641 {s : ℝ → L} (anti : Antitone s) {C : ℝ} {x : ℕ → w5609
     (fun t ht => mul_nonneg ht.le (sub_nonneg.2 (w919496.w543731 le_top)))
     (fun t => (ev (-t)).mono fun n h => by simp [h]) fun n => (w836956 _).trans (sq n)
   rw [← integrable_indicator_iff measurableSet_Iio]
+  -- PORT: our `convert` leaves an instance goal (`ContinuousENorm ℝ`) before the main one
   convert ((integrable_indicator_iff measurableSet_Ioi).2 hn).comp_neg.neg using 1
+  all_goals try with_reducible_and_instances rfl
   ext a
   by_cases ha : a < 0 <;> simp [indicator_apply, ha]
 

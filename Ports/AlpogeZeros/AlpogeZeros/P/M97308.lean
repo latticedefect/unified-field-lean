@@ -49,6 +49,8 @@ theorem w118812.v011456 {κ : Type} [Fintype κ] {S' : κ → (∀ v, X v) → �
     simpa using sum_le_sum fun k (_ : k ∈ univ) => hι k
   · convert (abs_add_le _ _).trans (add_le_add (h x) ((abs_sum_le_sum_abs _ _).trans
       (sum_le_sum fun k (_ : k ∈ univ) => hx k x))) using 2
+    -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+    all_goals try with_reducible_and_instances rfl
     · simp only [Fintype.sum_sigma, sum_sub_distrib]
       push_cast
       ring

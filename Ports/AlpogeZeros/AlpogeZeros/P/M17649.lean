@@ -137,7 +137,8 @@ lemma w434752 [Fintype J] {O : Type} {N : ℕ} (ε : O ≃ Fin N) {a : J → F} 
     (∀ o, v844889 (a · = 1) v (ε o) = v844889 (a · = 1) v' (ε o)) ↔ ∀ j, a j = 1 → v j = v' j := by
   refine ⟨fun H j hj => ?_, fun H o => by rw [@w567012 Val.v509967 _ _ _ _ _ H]⟩
   have hr : v857391 (a · = 1) j < N :=
-    lt_of_lt_of_le (w860225 (V₀ := Val.v509967) (S := (a · = 1)) hj) (by unfold wt at hS; convert hS)
+    -- PORT: our `convert` leaves the instance goal `Nat.instPreorder.toLE = instLENat`
+    lt_of_lt_of_le (w860225 (V₀ := Val.v509967) (S := (a · = 1)) hj) (by unfold wt at hS; convert hS <;> try with_reducible_and_instances rfl)
   simpa [w329456 (V₀ := Val.v509967) (S := (a · = 1)) hj] using H (ε.symm ⟨_, hr⟩)
 
 end w333723

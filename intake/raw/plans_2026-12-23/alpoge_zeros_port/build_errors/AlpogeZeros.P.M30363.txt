@@ -30,4 +30,4 @@ macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
 ```
 Ports/AlpogeZeros/AlpogeZeros/P/M30363.lean:244:7: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
 Ports/AlpogeZeros/AlpogeZeros/P/M30363.lean:256:12: warning: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
-guard: lowest available 21808 MB, 7 s, done
+guard: lowest available 20234 MB, 8 s, done

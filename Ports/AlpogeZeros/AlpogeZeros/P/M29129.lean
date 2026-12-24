@@ -232,7 +232,9 @@ theorem w942415 (hH : w632576) (hR : w590000) (w512847 : w230043) (w051453 : w88
   obtain ⟨W, hW, w179694⟩ := w758852 m w396723 w536022 hmN
   have hdiff : ∀ k : ι → ℕ, Differentiable ℂ fun s => ∏ i, Ξ i s ^ k i := fun k =>
     by
+      -- PORT: our `convert` leaves instance goals (`Complex.addCommGroup = …`)
       convert Differentiable.finset_prod (u := Finset.univ) (fun i _ => (w943557 i).pow (k i)) using 1
+      all_goals try with_reducible_and_instances rfl
       ext s
       simp [Finset.prod_apply]
   refine ⟨fun s => (∏ i, Ξ i s ^ (n i).toNat) * W s, fun s => ∏ i, Ξ i s ^ (-n i).toNat,

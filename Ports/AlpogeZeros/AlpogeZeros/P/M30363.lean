@@ -27,7 +27,7 @@ theorem w470736 {n : ℕ} (ρ : Fin n → ℂ) (g : ℂ → ℂ) (z : ℂ)
   have hi : ∀ i, z - ρ i ≠ 0 := fun i => (Finset.prod_ne_zero_iff.mp hP) i (Finset.mem_univ i)
   have w990265 : (fun w => ∏ i, (w - ρ i)) = ∏ i ∈ Finset.univ, fun w => w - ρ i := by
     funext w; rw [Finset.prod_apply]
-  show logDeriv ((fun w => ∏ i, (w - ρ i)) * g) z = _
+  -- PORT: their `logDeriv_mul` is for `f * g`, ours for `fun z => f z * g z`: the goal is already in our form, so no `show`
   rw [logDeriv_mul z hP w101753 (by fun_prop) (hg z), w990265,
     -- PORT: their `logDeriv_prod` (a product of functions) is `logDeriv_prod_pi` here; ours is for `fun x => ∏ i ∈ s, f i x`
     logDeriv_prod_pi (fun i _ => hi i) (fun i _ => by fun_prop)]
