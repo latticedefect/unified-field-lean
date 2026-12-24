@@ -1,14 +1,26 @@
 -- rh-lean's own. Builds on the thesis modules `RiemannHypothesis.*`, `RHWindow.PhotonFree` (the unit-11 Gate-A layout of
--- intake/raw/thesis_rh/lean_rh_final and intake/raw/plans_2026-10-30/window_doors, committed as intake/raw/plans_2026-11-12/thesis_unit11_layout/ and compiled
--- at the pin by its build.sh into .lake/intake_thesis, where their declarations are public), on `ChiZeroFamily` (this folder, built by `build.sh`) and on
--- the intake `RH.Plans.DedekindGaussian`. `annihilatorPolyBound_sq_le_of_strip` and `far_key_bound_of_strip` are the
+-- intake/raw/thesis_rh/lean_rh_final and intake/raw/plans_2026-10-30/window_doors, now Vendor/Whole/Nov12/ThesisUnit11Layout/,
+-- where their declarations are public), on `ChiZeroFamily` (Vendor/Nov12/ChiZeroFamily) and on
+-- `RH.Plans.DedekindGaussian` (its Theorems nodes). `annihilatorPolyBound_sq_le_of_strip` and `far_key_bound_of_strip` are the
 -- thesis's `AnnihilatorTail.annihilatorPolyBound_sq_le` and `ZoneTwoTaper.far_key_bound` with the zero of `ξ` replaced by a
 -- point of the open strip (the proofs read only `0 < Re ρ < 1`); the window argument is the thesis's
 -- `ZoneTwoTaper.exists_window_weilForm_neg_taper` and `PhotonFree.exists_photonFree_window_neg` run on the zeros of `ξ`
--- and the zeros of a `ChiZeroFamily` together. Does not import `QiChain` (its imports carry the vendored
--- `RiemannHypothesis.WeilForm` of Vendor/Nov08, which clashes with the thesis module of the same name).
+-- and the zeros of a `ChiZeroFamily` together.
 import Vendor.Whole.Nov12.ThesisUnit11Layout.RHWindow.PhotonFree
-import Vendor.Whole.Nov12.WeilCriterionK.ChiZeroFamily
+import Vendor.Nov12.ChiZeroFamily
+import Theorems.Thm_RH_Plans_DedekindGaussian_LFunction_chiC_one_ne_zero
+import Theorems.Thm_RH_Plans_DedekindGaussian_archKernelChi_sub_archKernel
+import Theorems.Thm_RH_Plans_DedekindGaussian_chi4_cases
+import Theorems.Thm_RH_Plans_DedekindGaussian_chi4_three
+import Theorems.Thm_RH_Plans_DedekindGaussian_chi4_two
+import Theorems.Thm_RH_Plans_DedekindGaussian_digamma_sub_digamma_one_sub
+import Theorems.Thm_RH_Plans_DedekindGaussian_primeCombChi_three
+import Theorems.Thm_RH_Plans_DedekindGaussian_primeComb_add_primeCombChi
+import Theorems.Thm_RH_Plans_DedekindGaussian_re_cot_quarter
+import Theorems.Thm_RH_Plans_DedekindGaussian_re_digamma_three_quarters_sub_one_quarter
+import Theorems.Thm_RH_Plans_DedekindGaussian_riemannHypothesis_of_dedekindGaussian_ne_zero
+import Theorems.Thm_RH_Plans_DedekindGaussian_weightK_nonneg
+import Theorems.Thm_RH_Plans_DedekindGaussian_weilFormK_three
 
 /-!
 # `WeilCriterionK` from the explicit formula of `L(·, χ₋₄)`

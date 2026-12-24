@@ -15,7 +15,11 @@ namespace RH.Connections.NullWindow
 
 section
 
-/-- RH from the absence of critical null vectors: if for every natural number `n ≥ 2` with `PFLevel n`, no level `y*` with `n ≤ y* ≤ n + 1`, `PosAt n y*` and `¬ PosAt n y` for every `y > y*` has a function `g*` with `IsNullVector n y* g*`, then Mathlib's `RiemannHypothesis` holds. Proof path: the null-window route, a door of its own — riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) applied to widen_core_of_no_null_vector at every `n`; the door's hypothesis is what the route leaves. -/
+/-- **RH from the absence of critical null vectors**, through the sealed door `RH.Stitch.riemannHypothesis_of_widen_core`:
+if for no `n ≥ 2` with `W_n ≥ 0` at level `n` does a critical level `y* ∈ [n, n + 1]` (positive at `y*`, failing above)
+carry a null vector of `W_n`, then RH. On route 1 this is the route's door: its one hypothesis is the non-existence of the
+critical null vector. Proof path: riemannHypothesis_of_widen_core (the widening step at every `n ≥ 2` implies RH) applied
+to widen_core_of_no_null_vector at every `n`. -/
 @[blueprint "thm:rh-connections-nullwindow-riemannhypothesis-of-no-null-vector"]
 theorem riemannHypothesis_of_no_null_vector
     (hno : ∀ n : ℕ, 2 ≤ n → RH.Thesis.Transfer.PFLevel (n : ℝ) →

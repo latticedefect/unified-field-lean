@@ -11,42 +11,23 @@
 #   spans    the line ranges kept (1-based, inclusive) when the file's other lines are another listed file's declarations
 # The 124 `QiChunk_*` modules that `Cover` imports are built by plans_2026-11-11/qi_level_four/build_chunks.sh.
 module	source	search	root	aliases	imports	spans
-Vendor.Whole.Nov11.QiLevelFour.LevelFour	Vendor/Whole/Nov11/QiLevelFour/LevelFour.lean		.			
-Vendor.Whole.Nov11.VitaliLeeyang.VitaliLeeYang	Vendor/Whole/Nov11/VitaliLeeyang/VitaliLeeYang.lean		.			
-Vendor.Whole.Nov11.IharaKm.IharaKM	Vendor/Whole/Nov11/IharaKm/IharaKM.lean		.			
 Vendor.Whole.Nov11.YangmillsYm.Nonnegative	Vendor/Whole/Nov11/YangmillsYm/Nonnegative.lean		.			
 Vendor.Whole.Nov11.YangmillsYm.Kolmogorov	Vendor/Whole/Nov11/YangmillsYm/Kolmogorov.lean		.			
 Vendor.Whole.Nov11.YmPositivity.WeilKernel	Vendor/Whole/Nov11/YmPositivity/WeilKernel.lean		.			
 Vendor.Whole.Nov11.HurwitzWilson.HurwitzWilson	Vendor/Whole/Nov11/HurwitzWilson/HurwitzWilson.lean		.			
-Vendor.Whole.Nov08.ConnesQuadratic.Prop41	Vendor/Whole/Nov08/ConnesQuadratic/Prop41.lean		.			
 ArchLevy	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean			ConnesQuadArchLevy	Prop41	1-39,50-71,107-599
-Vendor.Whole.Nov08.ConnesQuadratic.Gaps	Vendor/Whole/Nov08/ConnesQuadratic/Gaps.lean		.			
-Vendor.Whole.Nov08.ConnesQuadratic.Helicity	Vendor/Whole/Nov08/ConnesQuadratic/Helicity.lean		.			
-Vendor.Whole.Nov08.NullWindow.NullWindow	Vendor/Whole/Nov08/NullWindow/NullWindow.lean		.			
-Vendor.Whole.Nov07.FoldRungs.EisensteinPoint	Vendor/Whole/Nov07/FoldRungs/EisensteinPoint.lean		.			
 Vendor.Whole.Nov07.FoldRungs.RungMap	Vendor/Whole/Nov07/FoldRungs/RungMap.lean		.			
-Vendor.Whole.Nov07.NaturalHodge.TowerLimit	Vendor/Whole/Nov07/NaturalHodge/TowerLimit.lean		.			
 Vendor.Whole.Nov07.WeilPositivity.WeilStepEnd	Vendor/Whole/Nov07/WeilPositivity/WeilStepEnd.lean		.			
-Vendor.Whole.Nov07.ZqSwitch.RungMagic	Vendor/Whole/Nov07/ZqSwitch/RungMagic.lean		.			
 Vendor.Whole.Nov07.AxiommathStacks.PositiveExponentialSums	Vendor/Whole/Nov07/AxiommathStacks/PositiveExponentialSums.lean		.			
 Vendor.Whole.Nov07.WeilDeligne.RamanujanFromDeligne	Vendor/Whole/Nov07/WeilDeligne/RamanujanFromDeligne.lean		.			
 Vendor.Whole.Nov07.WeilDeligne.RankinFromDeligne	Vendor/Whole/Nov07/WeilDeligne/RankinFromDeligne.lean		.			
 Vendor.Whole.Nov07.WeilDeligne.RamanujanFromPointCount	Vendor/Whole/Nov07/WeilDeligne/RamanujanFromPointCount.lean		.			
 Vendor.Whole.Nov07.WeilDeligne.ESWeilFromWeilKummer	Vendor/Whole/Nov07/WeilDeligne/ESWeilFromWeilKummer.lean		.			
-Vendor.Whole.Nov10.PhotonDoors.PhotonDoors	Vendor/Whole/Nov10/PhotonDoors/PhotonDoors.lean		.			
 Vendor.Whole.Nov10.WireWeil.WireWeil	Vendor/Whole/Nov10/WireWeil/WireWeil.lean		.			
-Vendor.Whole.Nov12.QiLevelFive.LevelFive	Vendor/Whole/Nov12/QiLevelFive/LevelFive.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.Cover5	Vendor/Whole/Nov12/QiLevelFive/Cover5.lean		.			
-Vendor.Whole.Nov12.OddPrimeTwo.OddPrimeTwo	Vendor/Whole/Nov12/OddPrimeTwo/OddPrimeTwo.lean		.			
-Vendor.Whole.Nov12.WeilCriterionK.ChiZeroFamily	Vendor/Whole/Nov12/WeilCriterionK/ChiZeroFamily.lean		.			
 Vendor.Whole.Nov12.WeilCriterionK.WeilCriterionK	Vendor/Whole/Nov12/WeilCriterionK/WeilCriterionK.lean		.			
 Vendor.Whole.Nov12.WeilEichlerStacks.WireStacks	Vendor/Whole/Nov12/WeilEichlerStacks/WireStacks.lean		.			
-Vendor.Whole.Nov13.LevinsonStep.LevinsonStep	Vendor/Whole/Nov13/LevinsonStep/LevinsonStep.lean		.			
 Vendor.Whole.Nov13.LevinsonStep.LevinsonEquiv	Vendor/Whole/Nov13/LevinsonStep/LevinsonEquiv.lean		.			
-Vendor.Whole.Nov15.WilsonCycles.WilsonCycles	Vendor/Whole/Nov15/WilsonCycles/WilsonCycles.lean		.			
-Vendor.Whole.Nov15.WilsonCycles.NewtonBridge	Vendor/Whole/Nov15/WilsonCycles/NewtonBridge.lean		.			
-Vendor.Whole.Nov15.YmKreinPencil.TraceDoubling	Vendor/Whole/Nov15/YmKreinPencil/TraceDoubling.lean		.			
-Vendor.Whole.Nov15.YmKreinPencil.TraceConcentration	Vendor/Whole/Nov15/YmKreinPencil/TraceConcentration.lean		.			
 Main	intake/raw/plans_2026-10-31/connes_consani/Main.lean				Definitions.Def_RH_Thesis_CC,Theorems.Thm_RH_Thesis_CC_archKernel_ge_partial,Theorems.Thm_RH_Thesis_CC_archKernel_zero_ge,Theorems.Thm_RH_Thesis_CC_archKernel_zero_gt2,Theorems.Thm_RH_Thesis_CC_cosTransform_Q,Theorems.Thm_RH_Thesis_CC_cosTransform_abs,Theorems.Thm_RH_Thesis_CC_cumulative_bathtub,Theorems.Thm_RH_Thesis_CC_deriv_contDiff,Theorems.Thm_RH_Thesis_CC_exists_Qpre,Theorems.Thm_RH_Thesis_CC_fourier_sq_window,Theorems.Thm_RH_Thesis_CC_fourier_window,Theorems.Thm_RH_Thesis_CC_hasSum_arch,Theorems.Thm_RH_Thesis_CC_hasSum_t0,Theorems.Thm_RH_Thesis_CC_hasSum_termK,Theorems.Thm_RH_Thesis_CC_integrable_cosTransform_sq,Theorems.Thm_RH_Thesis_CC_integrable_mul_cont,Theorems.Thm_RH_Thesis_CC_integral_sin_window,Theorems.Thm_RH_Thesis_CC_photonFree_le_seven_fifths,Theorems.Thm_RH_Thesis_CC_photonFree_upto_1_4,Theorems.Thm_RH_Thesis_CC_plancherel_window,Theorems.Thm_RH_Thesis_CC_poleMoment_Q,Theorems.Thm_RH_Thesis_CC_primeComb_eq_zero_of_lt_two,Theorems.Thm_RH_Thesis_CC_re_inv_tail,Theorems.Thm_RH_Thesis_CC_step_bathtub,Theorems.Thm_RH_Thesis_CC_sum_t0_ge,Theorems.Thm_RH_Thesis_CC_t0_ge,Theorems.Thm_RH_Thesis_CC_termK_nonneg,Theorems.Thm_RH_Thesis_CC_window_hasCompactSupport	1-42,46-46,52-52,61-61,78-79,96-96,102-108,111-111,122-122,147-148,159-159,175-207,292-299,308-308,312-312,320-513,516-566,585-588,600-600,646-650,659-659,676-676,682-682,694-694,708-708,724-922,927-937,956-966,971-1008,1019-1025,1123-1272
 Vendor.Whole.Oct31.ConnesConsani.Open	Vendor/Whole/Oct31/ConnesConsani/Open.lean		.			
 Vendor.Whole.Nov01.ConnectLeeyang.XiHub	Vendor/Whole/Nov01/ConnectLeeyang/XiHub.lean		.			

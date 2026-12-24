@@ -3,7 +3,38 @@
 -- form of a window is `(1/π) ∫ ĝ² dμ₀` for the boundary measure `μ₀` of the zeros (`weilForm_eq_onLine_add_offLine`,
 -- `offLine_zero_of_rh`, `integral_boundaryMeasure`), applied to three even windows.
 import Vendor.Whole.Nov05.EFBridge
-import Vendor.Whole.Nov13.LevinsonStep.LevinsonStep
+import Definitions.Def_U63_LevinsonStep
+import Definitions.Def_U63_OddPrimeTwo
+import Theorems.Thm_RH_LevinsonStep_IsBump_add
+import Theorems.Thm_RH_LevinsonStep_cosTransform_of_odd
+import Theorems.Thm_RH_LevinsonStep_cross_of_statPos
+import Theorems.Thm_RH_LevinsonStep_poleMoment_deriv2_window
+import Theorems.Thm_RH_LevinsonStep_poleMoment_deriv_window
+import Theorems.Thm_RH_LevinsonStep_poleP_deriv_window
+import Theorems.Thm_RH_LevinsonStep_poleP_of_even
+import Theorems.Thm_RH_LevinsonStep_riemannHypothesis_of_cross
+import Theorems.Thm_RH_LevinsonStep_stability_of_statPos
+import Theorems.Thm_RH_LevinsonStep_statPos_of_sectors
+import Theorems.Thm_RH_OddPrimeTwo_autocorr_deriv_far
+import Theorems.Thm_RH_OddPrimeTwo_autocorr_polar
+import Theorems.Thm_RH_OddPrimeTwo_deriv_anti
+import Theorems.Thm_RH_OddPrimeTwo_isWindow_anti
+import Theorems.Thm_RH_OddPrimeTwo_isWindow_deriv2
+import Theorems.Thm_RH_OddPrimeTwo_sinTransform_deriv
+import Theorems.Thm_RH_OddPrimeTwo_tau_sq_mul_sq
+import Vendor.Nov12.OddPrimeTwo
+import Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh
+import Theorems.Thm_RH_Window_leaf_of_thesisRH
+import Theorems.Thm_RH_riemann_hypothesis_of_zeta_ne_zero
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import Mathlib.MeasureTheory.Group.Integral
+import Mathlib.Algebra.QuadraticDiscriminant
+import Theorems.Thm_RH_Thesis_LevyEnergy_autocorr_eq_spectral_real
+import Theorems.Thm_RH_Thesis_CC_cosTransform_Q
+import Theorems.Thm_RH_Bet_integrableOn_sq_arch
+import Theorems.Thm_RH_Thesis_CC_integrable_cosTransform_sq
+import Theorems.Thm_RH_Hammer_WeilCohnElkies_autocorr_eq_zero_of_far
+import Theorems.Thm_RH_Thesis_Base_window_hasCompactSupport
 import Theorems.Thm_RH_Thesis_TheSwing_stability_of_rh
 import Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH
 

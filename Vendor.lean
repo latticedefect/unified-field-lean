@@ -4419,7 +4419,6 @@ import Vendor.Whole.Nov07.ESWeilFromWeil
 import Vendor.Whole.Nov07.EichlerFromFLTWeil
 import Vendor.Whole.Nov07.EichlerFromRamanujan
 import Vendor.Whole.Nov07.Euler23
-import Vendor.Whole.Nov07.FoldRungs.EisensteinPoint
 import Vendor.Whole.Nov07.FoldRungs.RungMap
 import Vendor.Whole.Nov07.FrSurjectiveFromFLT
 import Vendor.Whole.Nov07.GoldenRH
@@ -4430,7 +4429,6 @@ import Vendor.Whole.Nov07.Joins
 import Vendor.Whole.Nov07.KerrComplexTime
 import Vendor.Whole.Nov07.MaximalLam0
 import Vendor.Whole.Nov07.MonsterFlip
-import Vendor.Whole.Nov07.NaturalHodge.TowerLimit
 import Vendor.Whole.Nov07.RealisationNoGo
 import Vendor.Whole.Nov07.RungTwo
 import Vendor.Whole.Nov07.ScratchSession92ee3691.BL
@@ -4449,10 +4447,6 @@ import Vendor.Whole.Nov07.WeilPositivity.L1
 import Vendor.Whole.Nov07.WeilPositivity.L2
 import Vendor.Whole.Nov07.WeilPositivity.WeilStatement
 import Vendor.Whole.Nov07.WeilPositivity.WeilStepEnd
-import Vendor.Whole.Nov07.ZqSwitch.RungMagic
-import Vendor.Whole.Nov08.ConnesQuadratic.Gaps
-import Vendor.Whole.Nov08.ConnesQuadratic.Helicity
-import Vendor.Whole.Nov08.ConnesQuadratic.Prop41
 import Vendor.Whole.Nov08.Cutoff
 import Vendor.Whole.Nov08.Divisors
 import Vendor.Whole.Nov08.Doubling
@@ -4467,7 +4461,6 @@ import Vendor.Whole.Nov08.LevelThree.Complement
 import Vendor.Whole.Nov08.LevelThree.Cross
 import Vendor.Whole.Nov08.LevelThree.MatrixForm
 import Vendor.Whole.Nov08.LoogleConnections.DoorsFromSource
-import Vendor.Whole.Nov08.NullWindow.NullWindow
 import Vendor.Whole.Nov08.Orbits
 import Vendor.Whole.Nov08.PinningLemma
 import Vendor.Whole.Nov08.Superradiance
@@ -4476,7 +4469,6 @@ import Vendor.Whole.Nov08.Toeplitz
 import Vendor.Whole.Nov08.WindowTowerRefuted
 import Vendor.Whole.Nov08.ZeroSquares
 import Vendor.Whole.Nov10.CoupledNoGo
-import Vendor.Whole.Nov10.PhotonDoors.PhotonDoors
 import Vendor.Whole.Nov10.WireConnes
 import Vendor.Whole.Nov10.WireKerr
 import Vendor.Whole.Nov10.WireWeil.WireWeil
@@ -4486,9 +4478,7 @@ import Vendor.Whole.Nov11.CoverCore
 import Vendor.Whole.Nov11.FiniteMassGap
 import Vendor.Whole.Nov11.FourD
 import Vendor.Whole.Nov11.HurwitzWilson.HurwitzWilson
-import Vendor.Whole.Nov11.IharaKm.IharaKM
 import Vendor.Whole.Nov11.QiLevelFour.Cover
-import Vendor.Whole.Nov11.QiLevelFour.LevelFour
 import Vendor.Whole.Nov11.QiLevelFour.QiChunk_0_0
 import Vendor.Whole.Nov11.QiLevelFour.QiChunk_0_1
 import Vendor.Whole.Nov11.QiLevelFour.QiChunk_0_10
@@ -4613,7 +4603,6 @@ import Vendor.Whole.Nov11.QiLevelFour.QiChunk_3_6
 import Vendor.Whole.Nov11.QiLevelFour.QiChunk_3_7
 import Vendor.Whole.Nov11.QiLevelFour.QiChunk_3_8
 import Vendor.Whole.Nov11.QiLevelFour.QiChunk_3_9
-import Vendor.Whole.Nov11.VitaliLeeyang.VitaliLeeYang
 import Vendor.Whole.Nov11.YangmillsYm.Kolmogorov
 import Vendor.Whole.Nov11.YangmillsYm.Nonnegative
 import Vendor.Whole.Nov11.YmPositivity.WeilKernel
@@ -4712,7 +4701,6 @@ import Vendor.Whole.Nov12.OddPrimeTwo.OddChunk_2_9
 import Vendor.Whole.Nov12.OddPrimeTwo.OddCover
 import Vendor.Whole.Nov12.OddPrimeTwo.OddCoverCore
 import Vendor.Whole.Nov12.OddPrimeTwo.OddK0
-import Vendor.Whole.Nov12.OddPrimeTwo.OddPrimeTwo
 import Vendor.Whole.Nov12.OddPrimeTwo.OddPrimeTwoLevel
 import Vendor.Whole.Nov12.OddSector
 import Vendor.Whole.Nov12.Oscillator
@@ -4722,7 +4710,6 @@ import Vendor.Whole.Nov12.Parity
 import Vendor.Whole.Nov12.PrimonGasLeeYang
 import Vendor.Whole.Nov12.QiGroundStateDoor
 import Vendor.Whole.Nov12.QiLevelFive.Cover5
-import Vendor.Whole.Nov12.QiLevelFive.LevelFive
 import Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_0
 import Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_1
 import Vendor.Whole.Nov12.QiLevelFive.QiChunk5_0_10
@@ -4941,14 +4928,12 @@ import Vendor.Whole.Nov12.ThesisUnit11Layout.RiemannHypothesis.ZeroSideSwap
 import Vendor.Whole.Nov12.ThesisUnit11Layout.RiemannHypothesis.Zeros
 import Vendor.Whole.Nov12.ThesisUnit11Layout.RiemannHypothesis.ZoneTwoTaper
 import Vendor.Whole.Nov12.TowerLimitResidue
-import Vendor.Whole.Nov12.WeilCriterionK.ChiZeroFamily
 import Vendor.Whole.Nov12.WeilCriterionK.WeilCriterionK
 import Vendor.Whole.Nov12.WeilCriterionKBody
 import Vendor.Whole.Nov12.WeilEichlerStacks.WireStacks
 import Vendor.Whole.Nov12.ZetaCounts
 import Vendor.Whole.Nov13.CrossPairing
 import Vendor.Whole.Nov13.LevinsonStep.LevinsonEquiv
-import Vendor.Whole.Nov13.LevinsonStep.LevinsonStep
 import Vendor.Whole.Nov13.OddSectorTwo
 import Vendor.Whole.Nov14.PhotonPole
 import Vendor.Whole.Nov14.SCount
@@ -4966,16 +4951,12 @@ import Vendor.Whole.Nov15.OneSidedWire
 import Vendor.Whole.Nov15.PhotonFreeDoor
 import Vendor.Whole.Nov15.PieceTransform
 import Vendor.Whole.Nov15.PositivityDoor
-import Vendor.Whole.Nov15.WilsonCycles.NewtonBridge
-import Vendor.Whole.Nov15.WilsonCycles.WilsonCycles
 import Vendor.Whole.Nov15.WiringAuto
 import Vendor.Whole.Nov15.WiringPass
 import Vendor.Whole.Nov15.WiringPass2
 import Vendor.Whole.Nov15.WiringPass3
 import Vendor.Whole.Nov15.WiringPass4
 import Vendor.Whole.Nov15.WiringPass5
-import Vendor.Whole.Nov15.YmKreinPencil.TraceConcentration
-import Vendor.Whole.Nov15.YmKreinPencil.TraceDoubling
 import Vendor.Whole.Nov15.YmKreinPencil.WilsonPencil
 import Vendor.Whole.Nov16.BlowupReader.VinogradovKorobov
 import Vendor.Whole.Nov16.BlowupReader.WardBase
