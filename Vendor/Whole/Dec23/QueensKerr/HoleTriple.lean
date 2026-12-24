@@ -23,8 +23,8 @@ Read as the orders of a triangle and as the exponents of `x^k + y^(k+1) = z^(2k+
   `±1` (`RH.IcosianCorners`), the area of the triangle is `−π/15`, and `2 · 3 · 5 = 30` is the order of the Coxeter element of `E₈`
   (`RH.Connect.E8Arithmetic`).
 
-The hole gives the three numbers. That they are the exponents of the equation is a reading; no map from the hole to the equation is
-constructed.
+The hole gives the three numbers. That they are the exponents of the equation is a reading. `HorizonMap.lean` gives the cell another way
+to the exponents `2, 3, 5`, through its horizon equation and the icosians, with two cited theorems on the way.
 
 On the proof path: joins the holes of `MyersPerryErgo.lean` to Beal's theorem, the icosians and the triangle groups.
 -/

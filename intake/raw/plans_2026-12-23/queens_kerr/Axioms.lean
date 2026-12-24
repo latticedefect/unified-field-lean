@@ -8,6 +8,7 @@ import Vendor.Whole.Dec23.QueensKerr.MyersPerry
 import Vendor.Whole.Dec23.QueensKerr.MyersPerryErgo
 import Vendor.Whole.Dec23.QueensKerr.RungDimension
 import Vendor.Whole.Dec23.QueensKerr.HoleTriple
+import Vendor.Whole.Dec23.QueensKerr.HorizonMap
 
 #print axioms RH.QueensKerr.sqrt_one_sub_sq
 #print axioms RH.QueensKerr.ergoCurvature_kappa
@@ -163,3 +164,20 @@ import Vendor.Whole.Dec23.QueensKerr.HoleTriple
 #print axioms RH.QueensKerr.triple_prime_iff
 #print axioms RH.QueensKerr.cell_tfae
 #print axioms RH.QueensKerr.cell_icosahedral
+
+#print axioms RH.QueensKerr.horizonMap_horizon
+#print axioms RH.QueensKerr.hasDerivAt_horizonMap
+#print axioms RH.QueensKerr.deriv_horizonMap_eq_zero_iff
+#print axioms RH.QueensKerr.horizonMap_values
+#print axioms RH.QueensKerr.extremalValue_le
+#print axioms RH.QueensKerr.cell_factor
+#print axioms RH.QueensKerr.cell_other_horizons
+#print axioms RH.QueensKerr.triKappa_eq
+#print axioms RH.QueensKerr.cell_kappa
+#print axioms RH.QueensKerr.triKappa_six
+#print axioms RH.QueensKerr.triKappa_conj_pos
+#print axioms RH.QueensKerr.cell_only_arithmetic
+#print axioms RH.QueensKerr.cell_real_places
+#print axioms RH.QueensKerr.golden_not_square_mod_three
+#print axioms RH.QueensKerr.golden_square_mod_sqrt_five
+#print axioms RH.QueensKerr.klein_icosahedral

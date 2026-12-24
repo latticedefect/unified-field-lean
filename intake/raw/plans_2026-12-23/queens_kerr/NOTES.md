@@ -7,7 +7,7 @@ of `HawkingRungs` and `LatticeStates` only the area lines.
 
 The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `D = q + 1` is the photon's hole.
 
-**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 145 theorems and 42 definitions, standard axioms: `Axioms.lean`,
+**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 161 theorems and 45 definitions, standard axioms: `Axioms.lean`,
 `axioms.out`). No route of its own.
 - `QueensKerr.lean` (Tom: "Move it in"): the matches below. The papers' formulas are entered as closed forms and checked against
   their metrics by `scratch/compare.py` and `scratch/prime_holes.py`.
@@ -18,6 +18,7 @@ The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `
   equal spins in every even dimension, and the cell.
 - `RungDimension.lean` (Tom: "Add the link"): the rung `D` and the spacetime dimension `D + 2`.
 - `HoleTriple.lean` (Tom: "Add the triples"): the hole's three numbers, the triangle groups and Beal.
+- `HorizonMap.lean` (Tom: "Work out the map"): the horizon equation as a map of the sphere, and the golden triangle of the cell.
 
 In `ErgoMetric` and `HorizonMetric` the metric is the four-dimensional one, and `D` is the rung, which sets the mass `D/4` and spin
 `√(D − 1)/2` of a four-dimensional hole; it is not a spacetime dimension.
@@ -113,8 +114,35 @@ The extremal hole with equal spins in `2k + 4` dimensions carries `k`, its `k + 
   same statement (`cell_tfae`). Beal is `OAI.NumberTheory.Beal.conjecture`, proved in the tree.
 - `2, 3, 5` are the orders above 1 of the 120 unit icosians modulo `±1`, and `2·3·5 = 30` is the order of the Coxeter element of `E₈`
   (`cell_icosahedral`).
-- **Not explained:** the hole gives three numbers; that they are the exponents of the equation, or the orders of a rotation group, is a
-  reading. No map from the hole to either is constructed. That is the open step.
+- The hole gives three numbers; that they are the exponents of the equation is a reading. The next section is a route from the cell to
+  `2, 3, 5` that does not use it.
+
+## The horizon equation as a map, and the cell's way to 2, 3, 5
+
+In `z = r²/a²` the horizon equation, squared, is `(1 + z)^(2k+2)/z = μ²a²/(a²)^(2k+2)`: a map of the sphere of degree `2k + 2` with
+three branch values, `0` (order `2k + 2`), `∞` (order `2k + 1`) and the extremal hole (order `2`).
+
+| dimension | triangle | extremal value | invariant and conjugates |
+|---|---|---|---|
+| 6 | (2, 3, 4), octahedral | `2⁸/3³` | `−1`, spherical |
+| 8, the cell | (2, 5, 6) | `6⁶/5⁵`, primes 2, 3, 5 | `φ`; `−φ⁻¹`: arithmetic |
+| 10 and above | (2, 7, 8), … | `8⁸/7⁷`, … | another conjugate is positive: not arithmetic |
+
+The way from the cell:
+1. The horizon map gives the triangle `(2, 5, 6)` (**Lean**).
+2. Its invariant is the golden ratio and the conjugate is negative (**Lean**, `cell_kappa`), so the triangle group is arithmetic, over
+   `ℚ(√5)` (**cited**, Takeuchi 1977), and the cell is the only such hole from dimension 8 on (**Lean**, `cell_only_arithmetic`, for the
+   conjugate that decides it).
+3. Its quaternion algebra is `(φ − 3, 3φ)` (**cited**, Takeuchi), ramified at one real place and at `3` only (**Sage**, every place;
+   **Lean**, the real places, `3` and `√5`). The area of a maximal order's norm-one group is `8π/15`, that of `(3, 5, 5)`, which has
+   index 2 in `(2, 5, 6)` (**Sage**).
+4. Exchanging the split real place and `3` gives the algebra ramified at both real places and nowhere else: the icosians'
+   (**Sage** for the discriminants; the exchange is Čerednik–Drinfeld, over a totally real field Boutot–Zink, **cited**). At `3` the
+   icosahedral group turns the ten neighbours transitively, with stabiliser `S₃` (**Sage**).
+5. The unit icosians have the rotation orders `2, 3, 5` (**Lean**, `RH.IcosianCorners`), and their invariants satisfy
+   `T² + H³ = 1728f⁵` (**Lean**, `klein_icosahedral`): the orders as exponents.
+
+Steps 2 to 4 hold for the cell alone. The two cited theorems are not in Lean; stating and proving them for this group is the open step.
 
 ## Matches
 
