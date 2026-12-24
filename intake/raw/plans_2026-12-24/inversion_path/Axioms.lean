@@ -95,3 +95,17 @@ open RH.InversionPath
 #print axioms six_blocks
 #print axioms e8_inflation
 #print axioms fractal_tower
+#print axioms fifth_power_not_twist
+#print axioms turyn_twist_negates
+#print axioms inf_of_cert
+#print axioms tree_twist_isTurynTwist
+#print axioms not_turynTwist_of_witness
+#print axioms glued_even
+#print axioms glued_min
+#print axioms KF_eq
+#print axioms fiveTurn_isTurynTwist
+#print axioms order_three_not_turynTwist
+#print axioms order_six_not_turynTwist
+#print axioms mem_glued_iff
+#print axioms leech_from_fivefold_turn
+#print axioms gluings_compared

@@ -208,8 +208,13 @@ every level; the degree-25 local factor is the second level (one fixed direction
 `E8`); `E8` is two blocks and its own image at the golden scale; and the tree already has the tower as fields,
 `RH.IcosianTower`. The matches reported above as separate are this one object.
 
+**The gluings** (Tom: "Test whether the tower's fifth-root gluing is the Turyn twist, in Lean"). `Gluings.lean`: as a
+map the fifth root is not the Turyn twist (five-to-one against a bijection of order two); but the fivefold turn `C⁶`
+is a Turyn twist, `A ∩ C⁶(A) = 2E8`, and three copies of `E8` glued by it are even, unimodular, of rank 24 and without
+roots, as with the tree's own twist; the order-3 and order-6 parts of the Coxeter element are not Turyn twists.
+
 **Still lacking.** The multiplicity of the sheet step and the Frobenius swap at a general level; the paper's nodes
-above its cutoff; the paper's gluing against the Turyn twist; OpenAI's Schanuel as a theorem here, which would remove the hypothesis from every door
+above its cutoff; an explicit isometry between the two glued lattices; OpenAI's Schanuel as a theorem here, which would remove the hypothesis from every door
 above; a statement of Beal on the modulus beyond the tree's `beal_on_shtuka`; and J7 to J11.
 
 ## 1. What the dag is, as one object

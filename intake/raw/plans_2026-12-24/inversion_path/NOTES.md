@@ -24,13 +24,15 @@ to J6, the theorem that states the path, and the joins that put the abc, Frey, B
 | `Degree25.lean` | 21 | the degree-25 local factor, the fifth roots of unity, the `E8` fold, the golden plane at 167 |
 | `Nodes.lean` | 17, 4 defs | the degree-25 function's nodes against the `E8` shells, the fold and a cut-and-project set |
 | `Tower.lean` | 8 | the fivefold block glued to itself, `5, 25, 125, …`; the degree-25 factor as the second level; `RH.IcosianTower` |
+| `Gluings.lean` | 26, 10 defs | the tower's fifth root against the Turyn twist; the fivefold turn as a Turyn twist |
 | `Path.lean` | 2 | `turok_rung`, `inversion_path` |
 
 Each built with `lake build Vendor.Whole.Dec24.InversionPath.<File>` under the memory guard
 (`intake/raw/plans_2026-12-23/alpoge_zeros_port/tools/sysguard.sh`, lowest available memory 10.0 GB; the rules' `admit.sh`
-is not at the path they give). `Axioms.lean` here prints 93 of the 113 theorems (`axioms.out`): 88 on
+is not at the path they give). `Axioms.lean` here prints 107 of the 139 theorems (`axioms.out`): 100 on
 `[propext, Classical.choice, Quot.sound]`, `toF8_bijective` on `[propext]`, and `frey_swap`, `phi2_symm`,
-`weight_integral_dvd`, `degree25_unique` on `[propext, Quot.sound]`. No `sorry`, no `native_decide`; the finite checks are
+`weight_integral_dvd`, `degree25_unique`, `fifth_power_not_twist` on `[propext, Quot.sound]`, `turyn_twist_negates` on
+`[propext]`. No `sorry`, no `native_decide`; the finite checks are
 `decide +kernel`.
 
 ## J1 to J6
@@ -300,13 +302,54 @@ gluing across primes.
 
 `fractal_tower` is the conjunction, and a conjunct of `inversion_path`.
 
-Not shown: that the paper's gluing (the fifth root of the level) is the gluing of `E8` to rank 24 (the Turyn twist,
-`RH.Turyn.leech_from_three_E8`); the counts agree (six blocks) and the two gluings are not compared. The identification
+The two gluings are compared in the next section: the fifth-root map is not the Turyn twist, and the fivefold turn is
+a Turyn twist. The identification
 of the Euler factors with the tower's zeta function is the classical statement above, not a theorem here.
+
+## The two gluings compared (`Gluings.lean`)
+
+Tom: "Compare the gluings", "Test whether the tower's fifth-root gluing is the Turyn twist, in Lean".
+
+**Answer.** As a map, no: the fifth-root map of the tower is not the Turyn twist. As what it does, yes: the fivefold
+turn the tower is built on is a Turyn twist, and three copies of `E8` glued by it give the same kind of lattice the
+tree's twist gives. Of the commuting parts of `E8`'s rotation it is the only one that does.
+
+In plain terms. The tree glues three copies of `E8` by `(a, b, x) ↦ (a + x, b + x, a + b + x)`, with `a, b` in a
+doubled copy `A` of `E8` and `x` in a moved copy of it (`RH.Turyn.leech_from_three_E8`; the move there is four
+reflections, `s₅s₃s₁s₀`, found by Sage). Reading that proof, the only things it asks of the move are: it is a symmetry
+of `E8`, and `A` and the moved copy share nothing beyond `2E8`. So the test is whether the fivefold turn `C⁶` has that
+property.
+
+- `fifth_power_not_twist`, `turyn_twist_negates`: the fifth power on the 25th roots of unity, `x ↦ 5x` on exponents, is
+  five-to-one; the code's twist `inv8` is a bijection, its own inverse, and negates the exponent in `F₈`. Different maps.
+- `IsTurynTwist`, `inf_of_cert`, `glued`, `glued_even`, `glued_min`: the tree's argument with the twist as a parameter.
+  For any symmetry of `E8` with `A ∩ g(A) = 2E8` the glued lattice is even and has no vector of norm below 4.
+  `tree_twist_isTurynTwist`: the tree's own twist is one.
+- **`fiveTurn_isTurynTwist`, `leech_from_fivefold_turn`**: with `C` the tree's `coxE8`, `KF = KA (C⁶)ᵀ` (`KF_eq`); `C⁶` is
+  a Turyn twist (certificate `certMF`, checked by the kernel); the lattice
+  `{(a + x, b + x, a + b + x) : a, b ∈ A, x ∈ C⁶(A)}` with `¼ u · u'` is isometric to `ℤ²⁴` with the even form `gluedG` of
+  determinant `±1` (`glued_gram`, `glued_inv`, `glued_U`), and has no roots. These are exactly the properties the tree
+  proves for its own twist; by Conway's theorem (cited in `Turyn.lean`, not proved) each is the Leech lattice.
+- **`order_three_not_turynTwist`, `order_six_not_turynTwist`**: `C¹⁰` and `C⁵` are not Turyn twists: `A` and its image
+  share a vector outside `2E8` (explicit witnesses).
+
+Quick test `scratch/turyn_twist.py`, output `turyn_twist.out` (not a receipt; the tree's matrices, exact integers): for
+every power `C^k`, the rank modulo 2 of `KA` stacked on `KA C^k`. It is 8, the Turyn condition, at
+`k = 1, 2, 3, 6, 9, 12, 13, 14, 16, 17, 18, 21, 24, 27, 28, 29`, and below 8 at every multiple of 5 and at
+`4, 7, 8, 11, 19, 22, 23, 26`. So every power of the fivefold part (`6, 12, 18, 24`) works; the order-3 part
+(`10, 20`), the order-6 part (`5, 25`) and `C¹⁵ = −1` do not; and no power with trivial fivefold part works. The tree's
+own twist has rank 8, as it must. `scratch/gen_gluings.py` computes the matrices the Lean file states; the kernel
+checks each. A first version of the rank routine counted repeated rows twice and gave a wrong table; the table above is
+from the corrected routine, and the Lean statements do not depend on it.
+
+Not shown: an explicit isometry between the lattice glued by the fivefold turn and the tree's `leechT` (both are Leech
+by the cited theorem); whether the fivefold turn can replace `inv8` in the code (Golay) version of the gluing; why the
+fivefold part works and the order-3 and order-6 parts do not (modulo 2 the fivefold turn makes `E8/2E8` a plane over the
+field with 16 elements and `A/2E8` is not a line of it; I have not turned that into a statement).
 
 ## The path theorem
 
-`RH.InversionPath.inversion_path` (`Path.lean`) is one conjunction of 40 statements, each the type of a theorem of the
+`RH.InversionPath.inversion_path` (`Path.lean`) is one conjunction of 41 statements, each the type of a theorem of the
 tree (`type_of%`), in the order of the path: `turok_hecke` over `ℝ`; J2; `turok_rung` (the rung `D` is Turok's universe
 `(λ, κ, r) = (1, D/3, D − 1)` with turning points `1` and `D − 1`); J3 and its two instances; J1; J4; J5;
 `walsh_walsh_frob`; `frob_inversion_doubles`; `RH.CodeDescent.units_tower`, `latDet_eq_one_iff`;
@@ -316,7 +359,7 @@ tree (`type_of%`), in the order of the path: `turok_hecke` over `ℝ`; J2; `turo
 `RH.QueensKerr.triple_solution_iff`, `prime_touch_inversion`,
 `RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs`, `frey_angles_linearIndependent`,
 `frey_angles_of_logIndependence`, `RH.PhaseIndependence.phi_rpow_e_of_schanuel`, `sheet_swap_ss_iff`,
-`frey_ss_iff_time_torus`, `ss_cells_are_frey`, `turokX_root_of_unity`, `degree25_golden` (itself ten statements), `nodes_compared` (seven), `fractal_tower` (nine). Three of the conjuncts are implications
+`frey_ss_iff_time_torus`, `ss_cells_are_frey`, `turokX_root_of_unity`, `degree25_golden` (itself ten statements), `nodes_compared` (seven), `fractal_tower` (nine), `gluings_compared` (six). Three of the conjuncts are implications
 from OpenAI's statements (`OAIPiPrimeLogs`, `OAILogIndependence`, `OAISchanuel`); the theorem assumes none of them.
 
 It is a conjunction: it places the statements on shared objects (one hole, one code, one modulus, one inversion) and

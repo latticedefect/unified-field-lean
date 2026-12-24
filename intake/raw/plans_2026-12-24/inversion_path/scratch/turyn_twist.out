@@ -1,0 +1,37 @@
+the tree's twist w = s0 s1 s3 s5: KB = KA w: True ; w w = 1: False ; rank mod 2 of KA: 4 ; of [KA; KA w]: 8
+C = s0 s1 ... s7: order 30 ; 1 + C^6 + C^12 + C^18 + C^24 = 0: True ; C isometry (C E8 C^T = E8): True
+the tree's coxE8 (E8Arithmetic) equals: ['(C^-1)^T']
+
+k   order of C^k   rank mod 2 of [KA; KA C^k]   A meets C^k(A) in 2E8
+1   30             8                            True
+2   15             8                            True
+3   10             8                            True
+4   15             6                            False
+5   6              6                            False
+6   5              8                            True
+7   30             6                            False
+8   15             6                            False
+9   10             8                            True
+10  3              6                            False
+11  30             6                            False
+12  5              8                            True
+13  30             8                            True
+14  15             8                            True
+15  2              4                            False
+16  15             8                            True
+17  30             8                            True
+18  5              8                            True
+19  30             6                            False
+20  3              6                            False
+21  10             8                            True
+22  15             6                            False
+23  30             6                            False
+24  5              8                            True
+25  6              6                            False
+26  15             6                            False
+27  10             8                            True
+28  15             8                            True
+29  30             8                            True
+
+powers of C that can serve as the Turyn twist: [1, 2, 3, 6, 9, 12, 13, 14, 16, 17, 18, 21, 24, 27, 28, 29]
+the fivefold turn C^6: True ; its powers C^12, C^18, C^24: [True, True, True] ; the order-3 part C^10, C^20: [False, False] ; the order-6 part C^5, C^25: [False, False] ; C^15 = -1: False
