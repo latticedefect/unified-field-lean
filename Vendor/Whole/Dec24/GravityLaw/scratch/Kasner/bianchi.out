@@ -1,0 +1,8 @@
+R00 0
+Rjj 0
+Rjj 0
+Rjj 0
+off diagonal [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+EH - d/dt(2 V S/N) - V/N dewitt = 0
+Kasner R00 -(p0**2 - p0 + p1**2 - p1 + p2**2 - p2)/t**2
+Kasner Rjj [p0*(p0 + p1 + p2 - 1), p1*(p0 + p1 + p2 - 1), p2*(p0 + p1 + p2 - 1)]

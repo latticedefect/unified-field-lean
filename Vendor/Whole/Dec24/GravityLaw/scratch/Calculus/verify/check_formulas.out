@@ -1,0 +1,9 @@
+n 1 general max abs error so far 0
+n 2 general max abs error so far 3.0093e-36
+n 3 general max abs error so far 1.2037e-35
+n 4 general max abs error so far 3.6111e-35
+n 4 time max abs error so far 3.6111e-35
+n 5 time max abs error so far 3.6111e-35
+scaling: ricci err 0.0 scalar err 1.8807909613156600127499784595555931e-37 scalar -0.52200874 christoffel/ricci symmetric err 0.0
+unit 2-sphere ricci [[1, 0], [0, sin(x0)^2]]
+rotating inverse True

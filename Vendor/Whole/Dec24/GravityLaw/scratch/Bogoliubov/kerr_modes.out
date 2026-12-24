@@ -1,0 +1,3 @@
+det block + D sin^2 = 0
+Sigma*box - rhs = 0
+radial = 0
