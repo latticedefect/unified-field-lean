@@ -11,6 +11,24 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
   `ringHom_isIntegral_of_adjoin`.
 - `PrincipalRoof.lean`: principal divisors on the degeneracy curve, through `Vendor/FLT`'s separability of `j(q^m)` and
   `Vendor/P2M`'s `hasPrincipalDivisors_of_transcendental_of_isSeparable`.
+- `EichlerTower.lean` (Tom: "Build it", "should build all 3 with agents"): `eichlerCorrespondence_ss`, Eichler's correspondence
+  (`RH.EsTower.EichlerCorrespondence`) for the supersingular family at every odd prime level, from `|λ| ≤ 2√2` of
+  `Levels.flt_site_sq_le_four` and the tree's `RHIntake.EichlerRam.eichlerCorrespondence_of_ramanujan`
+  (`Vendor/Whole/Nov07/EichlerFromRamanujan.lean`, which also gives `esWeilDatum_of_bound`, a two-dimensional datum);
+  and `EsTower.ramanujan_of_eichler`, `pencil_of_eichler`, `lap_gap_of_eichler` with both their hypotheses supplied: the
+  bound `|λ| ≤ 2√ℓ`, the pencil bound and the Laplacian gap `ℓ + 1 − 2√ℓ` of the supersingular Brandt walk at every odd
+  prime level. As the tree states it, `EichlerCorrespondence` asks only for some `ESWeilDatum` with the eigenvalue, so it is
+  the Ramanujan bound; its docstring in `Definitions/Def_RH_Tower_EsTower.lean` still calls it not in Lean.
+- `DeuringDescent.lean`: `deuringFrobenius : RH.OggShtuka.DeuringFrobenius` with no hypothesis — over every algebraically
+  closed `κ` of characteristic `p`, a supersingular curve has `j^p = j` exactly when its endomorphism ring has a square
+  root of `−p`. The descent: `j(X) ∈ 𝔽_{p²}`, a model `W` over a finite field with that `j` on which Frobenius is a scalar
+  (`exists_frobenius_model`), all its endomorphisms defined over that field (the Fermat tree's
+  `rationalEndSubring_baseChange_eq_of_frobenius_eq_smul`), the square root carried between `𝔽̄_p` and `κ`
+  (`exists_mul_self_eq_neg_iff`) and across the variable change to `X`, and `deuringFrobenius_every_prime` over `𝔽̄_p`.
+- `OggDeuringEnd.lean`: `OggShtuka.oggRings_of_deuring_of_ogg` and `OggShtuka.monster_of_containsSqrtNeg_of_ogg`, the two
+  theorems that take `DeuringEnd`, with it and `DeuringEvery` supplied; they keep `OggCurves` and `DeuringFrobenius`. (The
+  tree already had `OggRings` from `OggCurves` alone: `HeckeMatchLevelOne.oggRings_of_curves`.)
+  Written by three agents, each in its own file; rebuilt and axioms rerun here.
 - `IharaEveryLevel.lean` (Tom: "did we get ruelle as well?", "Write it"): `RH.FltInputs.ihara_rh_every_level`, Ihara's
   Riemann hypothesis for the supersingular 2-isogeny graph at every odd prime level: for a mass-zero eigenvector of `B(2)` of
   level 1 mod `p` with eigenvalue `λ`, every root `u` of `2u² − λu + 1` has `|u|² = 1/2`. It is the Ruelle route's

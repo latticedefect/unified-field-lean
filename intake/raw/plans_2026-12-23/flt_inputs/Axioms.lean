@@ -8,6 +8,9 @@ import Vendor.Whole.Dec23.FltInputs.EveryLevel
 import Vendor.Whole.Dec23.FltInputs.Applied
 import Vendor.Whole.Dec23.FltInputs.AppliedInner
 import Vendor.Whole.Dec23.FltInputs.IharaEveryLevel
+import Vendor.Whole.Dec23.FltInputs.EichlerTower
+import Vendor.Whole.Dec23.FltInputs.DeuringDescent
+import Vendor.Whole.Dec23.FltInputs.OggDeuringEnd
 
 #print axioms RH.FltInputs.valuationSubring_isAlgClosed_residueField_of_isAlgClosed
 #print axioms RH.FltInputs.valuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat
@@ -38,6 +41,24 @@ import Vendor.Whole.Dec23.FltInputs.IharaEveryLevel
 #print axioms RH.FltInputs.modularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC
 #print axioms RH.FltInputs.ramanujan_every_level
 #print axioms RH.FltInputs.ihara_rh_every_level
+#print axioms RH.FltInputs.esWeilDatum_of_bound
+#print axioms RH.FltInputs.eichlerCorrespondence_ss
+#print axioms RH.FltInputs.EsTower.ramanujan_of_eichler
+#print axioms RH.FltInputs.EsTower.pencil_of_eichler
+#print axioms RH.FltInputs.EsTower.lap_gap_of_eichler
+#print axioms RH.FltInputs.evalEvalBC_algebraMap
+#print axioms RH.FltInputs.exists_nonsingular
+#print axioms RH.FltInputs.eq_zero_of_forall_map
+#print axioms RH.FltInputs.exists_restrict
+#print axioms RH.FltInputs.exists_mul_self_eq_neg_iff
+#print axioms RH.FltInputs.map_frobenius_eq_smul
+#print axioms RH.FltInputs.exists_frobenius_model
+#print axioms RH.FltInputs.endHasSqrtNeg_iff_exists
+#print axioms RH.FltInputs.endHasSqrtNeg_baseChange_iff
+#print axioms RH.FltInputs.endHasSqrtNeg_congr
+#print axioms RH.FltInputs.deuringFrobenius
+#print axioms RH.FltInputs.OggShtuka.monster_of_containsSqrtNeg_of_ogg
+#print axioms RH.FltInputs.OggShtuka.oggRings_of_deuring_of_ogg
 #print axioms RH.FltInputs.HeckeMatchLevelOne.flipTrivial_iff_rings_of_curves
 #print axioms RH.FltInputs.HeckeMatchLevelOne.flipTrivial_iff_rings_of_flt
 #print axioms RH.FltInputs.HeckeMatchLevelOne.forall_j_frob_iff_forall_containsSqrtNeg
@@ -150,3 +171,4 @@ example : RHIntake.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPar
 -- the door applied: its binders, with no FLT input among them
 #check @RH.FltInputs.ramanujan_every_level
 #check @RH.FltInputs.ihara_rh_every_level
+example : RH.OggShtuka.DeuringFrobenius := RH.FltInputs.deuringFrobenius

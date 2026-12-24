@@ -59,6 +59,24 @@
  Quot.sound]
 'RH.FltInputs.ramanujan_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FltInputs.ihara_rh_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.esWeilDatum_of_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.eichlerCorrespondence_ss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.EsTower.ramanujan_of_eichler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.EsTower.pencil_of_eichler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.EsTower.lap_gap_of_eichler' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.evalEvalBC_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.exists_nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.eq_zero_of_forall_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.exists_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.exists_mul_self_eq_neg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.map_frobenius_eq_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.exists_frobenius_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.endHasSqrtNeg_iff_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.endHasSqrtNeg_baseChange_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.endHasSqrtNeg_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.deuringFrobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.monster_of_containsSqrtNeg_of_ogg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.oggRings_of_deuring_of_ogg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FltInputs.HeckeMatchLevelOne.flipTrivial_iff_rings_of_curves' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -161,4 +179,4 @@ RH.FltInputs.ihara_rh_every_level : ∀ (p : ℕ),
                 ∑ b, ↑(ModularCurve.ssHeckeMatrixC p (IsLocalRing.ResidueField ↥A) 1 2 ⋯ ⋯ b a) * v b = lam * v a) →
               ∑ a, v a / ↑(ModularCurve.placeWidthChar p 1 ↑a) = 0 →
                 v ≠ 0 → ∀ (u : ℂ), 2 * u ^ 2 - ↑lam * u + 1 = 0 → Complex.normSq u = 1 / 2
-memguard: lowest available 26682 MB, largest Lean process 9051 MB, 11 s, done
+memguard: lowest available 25270 MB, largest Lean process 9053 MB, 7 s, done

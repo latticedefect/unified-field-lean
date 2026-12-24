@@ -1186,10 +1186,13 @@ Vendor.Whole.Dec23.FltInputs.Applied	Vendor/Whole/Dec23/FltInputs/Applied.lean		
 Vendor.Whole.Dec23.FltInputs.AppliedInner	Vendor/Whole/Dec23/FltInputs/AppliedInner.lean		.			
 Vendor.Whole.Dec23.FltInputs.CorrespondenceSingle	Vendor/Whole/Dec23/FltInputs/CorrespondenceSingle.lean		.			
 Vendor.Whole.Dec23.FltInputs.DegeneracyIntegral	Vendor/Whole/Dec23/FltInputs/DegeneracyIntegral.lean		.			
+Vendor.Whole.Dec23.FltInputs.DeuringDescent	Vendor/Whole/Dec23/FltInputs/DeuringDescent.lean		.			
+Vendor.Whole.Dec23.FltInputs.EichlerTower	Vendor/Whole/Dec23/FltInputs/EichlerTower.lean		.			
 Vendor.Whole.Dec23.FltInputs.EveryLevel	Vendor/Whole/Dec23/FltInputs/EveryLevel.lean		.			
 Vendor.Whole.Dec23.FltInputs.FrobeniusPlace	Vendor/Whole/Dec23/FltInputs/FrobeniusPlace.lean		.			
 Vendor.Whole.Dec23.FltInputs.FromFlt	Vendor/Whole/Dec23/FltInputs/FromFlt.lean		.			
 Vendor.Whole.Dec23.FltInputs.IharaEveryLevel	Vendor/Whole/Dec23/FltInputs/IharaEveryLevel.lean		.			
+Vendor.Whole.Dec23.FltInputs.OggDeuringEnd	Vendor/Whole/Dec23/FltInputs/OggDeuringEnd.lean		.			
 Vendor.Whole.Dec23.FltInputs.PrincipalRoof	Vendor/Whole/Dec23/FltInputs/PrincipalRoof.lean		.			
 Vendor.Whole.Dec23.FltInputs.ResidueFields	Vendor/Whole/Dec23/FltInputs/ResidueFields.lean		.			
 Vendor.Whole.Dec23.QueensKerr.OblateSurface	Vendor/Whole/Dec23/QueensKerr/OblateSurface.lean		.			
