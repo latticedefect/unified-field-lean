@@ -1,5 +1,9 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.LCScale
 
+-- PORT: the next two options are the build options of the source project (its lakefile).
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 open MeasureTheory Filter StatementsV3 R35.Spokes R35.Cut R35.Block YMIRBasin.ConcreteLink
@@ -28,8 +32,8 @@ theorem sub_total (β : ℝ) (S R : Finset (Link L)) (x : Ω) (hr : R ⊆ S)
 between the two centered predictions. -/
 theorem response_drop (β : ℝ) (S R D : Finset (Link L)) (x : Ω)
     (hr : R ⊆ S) (hd : D ⊆ R) (X : C(Ω,ℝ)) :
-    let V := response β S R x X
-    let W := response β S D x X
+    let V := rowResponse β S R x X
+    let W := rowResponse β S D x X
     total β S x (V*V) + total β S x ((W-V)*(W-V)) = total β S x (W*W) := by
   intro V W
   have hv : Supports Rᶜ V := by
@@ -42,7 +46,7 @@ theorem response_drop (β : ℝ) (S R D : Finset (Link L)) (x : Ω)
     (sub_cross β S D x (hd.trans hr) X V hv').symm.trans (sub_cross β S R x hr X V hv)
   have horth : total β S x ((W-V)*V) = 0 := by
     have he : W - V = conditionalMean β D X - conditionalMean β R X := by
-      unfold W V response
+      unfold W V rowResponse
       abel
     rw [he, sub_mul, map_sub, hq, sub_self]
   have hid : W*W = V*V + (W-V)*(W-V) + ((W-V)*V + (W-V)*V) := by ring
@@ -51,7 +55,7 @@ theorem response_drop (β : ℝ) (S R D : Finset (Link L)) (x : Ω)
 theorem response_energy (β : ℝ) (S R : Finset (Link L)) (x : Ω) (hr : R ⊆ S)
     (X : C(Ω,ℝ)) :
     let q := conditionalMean β R X
-    let v := response β S R x X
+    let v := rowResponse β S R x X
     total β S x (v*v) = total β S x (q*q) - conditionalMean β S X x * total β S x X := by
   intro q v
   let a := conditionalMean β S X x

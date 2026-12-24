@@ -1,6 +1,10 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.VTTrace
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.VTEnvelope
 
+-- PORT: the next two options are the build options of the source project (its lakefile).
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 open MeasureTheory Filter StatementsV3 R35.Spokes R35.Cut R35.Block YMIRBasin.ConcreteLink
@@ -22,7 +26,7 @@ theorem charge_range (β : ℝ) (S R : Finset (Link L)) (x : Ω) (hr : R ⊆ S)
   let q := conditionalMean β R X
   let T := total β S x
   have hm : 0 ≤ T X := total_nonneg β S x X hx
-  change T (response β S R x X * response β S R x X) / T X ≤ _
+  change T (rowResponse β S R x X * rowResponse β S R x X) / T X ≤ _
   rcases hm.eq_or_lt with hz | hp
   · rw [← hz, div_zero]
     exact h0
@@ -37,7 +41,7 @@ theorem charge_range (β : ℝ) (S R : Finset (Link L)) (x : Ω) (hr : R ⊆ S)
   have hw : T (ContinuousMap.const Ω (w^2)) = w^2 * refresh S (mass β) x :=
     total_const β S x _
   rw [hw] at hb
-  have ha : T (response β S R x X * response β S R x X) =
+  have ha : T (rowResponse β S R x X * rowResponse β S R x X) =
       T (q*q) - conditionalMean β S X x * T X := response_energy β S R x hr X
   rw [div_le_iff₀ hp,ha]
   have hu : T X = conditionalMean β S X x * refresh S (mass β) x := total_eq β S x X

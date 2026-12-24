@@ -2,6 +2,8 @@ import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35CenteredWilson.CutLocal
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35CenteredWilson.CenterRows
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35CenteredWilson.CenterCap
 
+-- PORT: the project builds every module with maxSynthPendingDepth = 3 (leanOptions of its lakefile.toml)
+set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 set_option maxHeartbeats 240000
 

@@ -1,5 +1,9 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.LCWilson
 
+-- PORT: the next two options are the build options of the source project (its lakefile).
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 open MeasureTheory Filter StatementsV3 R35.Spokes R35.Cut R35.Block YMIRBasin.ConcreteLink
@@ -84,15 +88,16 @@ theorem gram_value {ι : Type} [Fintype ι] (β : ℝ) (S : Finset (Link L)) (x 
   simp only [gramValue, F, Finset.sum_mul, Finset.mul_sum, he, map_sum, map_smul, smul_eq_mul]
   exact Finset.sum_comm
 
-def response (β : ℝ) (S R : Finset (Link L)) (x : Ω) (X : C(Ω,ℝ)) : C(Ω,ℝ) :=
+-- PORT: `response` in the source; renamed because `RSLayer` declares `R35.Twist.response` too.
+def rowResponse (β : ℝ) (S R : Finset (Link L)) (x : Ω) (X : C(Ω,ℝ)) : C(Ω,ℝ) :=
   conditionalMean β R X - ContinuousMap.const Ω (conditionalMean β S X x)
 
 theorem response_cross (β : ℝ) (S R : Finset (Link L)) (x : Ω) (hr : R ⊆ S)
     (X Y : C(Ω,ℝ)) (hy : Supports Rᶜ Y) (hz : conditionalMean β S Y x = 0) :
-    total β S x (X * Y) = total β S x (response β S R x X * Y) := by
+    total β S x (X * Y) = total β S x (rowResponse β S R x X * Y) := by
   have hn : total β S x Y = 0 := by rw [total_eq, hz, zero_mul]
   have hu (v : ℝ) : ContinuousMap.const Ω v * Y = v • Y := by ext u; rfl
-  rw [response, sub_mul, map_sub, hu, map_smul, hn, smul_zero, sub_zero]
+  rw [rowResponse, sub_mul, map_sub, hu, map_smul, hn, smul_zero, sub_zero]
   have he (F : C(Ω,ℝ)) : total β S x (F * Y) =
       refresh S (Y * refresh R (F * mass β)) x := by
     rw [← pull R Y _ hy, haar_union, Finset.union_eq_left.mpr hr, mul_comm F, ← mul_assoc]
@@ -101,12 +106,12 @@ theorem response_cross (β : ℝ) (S R : Finset (Link L)) (x : Ω) (hr : R ⊆ S
 
 theorem gram_sign {ι : Type} [Fintype ι] (β : ℝ) (S R : Finset (Link L)) (x : Ω)
     (hr : R ⊆ S) (X : ι → C(Ω,ℝ)) (d : ℝ) (hd : 0 < d)
-    (hb : ∀ a, gramValue β S x (fun i => response β S R x (X i)) a ≤
+    (hb : ∀ a, gramValue β S x (fun i => rowResponse β S R x (X i)) a ≤
       d^2 * gramValue β S x X a)
     (Y : C(Ω,ℝ)) (hy : Supports Rᶜ Y) (hz : conditionalMean β S Y x = 0) (a : ι → ℝ) :
     signedPair β S d (∑ i, a i • X i) Y x ≤ 0 := by
   let F := ∑ i, a i • X i
-  let A := ∑ i, a i • response β S R x (X i)
+  let A := ∑ i, a i • rowResponse β S R x (X i)
   have he : total β S x (F * Y) = total β S x (A * Y) := by
     simp only [F, A, Finset.sum_mul, smul_mul_assoc, map_sum, map_smul]
     exact Finset.sum_congr rfl fun i _ =>
@@ -127,7 +132,7 @@ def phaseProbes (z : LatticeSite L) (N : ℕ) (i : Fin (N+1)) : C(Ω,ℝ) :=
 /-- One finite quadratic form in the actual Wilson law, independent of Y. -/
 def PhaseGram (β : ℝ) (S R : Finset (Link L)) (x : Ω) (z : LatticeSite L) (N : ℕ) : Prop :=
   ∀ a : Fin (N+1) → ℝ,
-    gramValue β S x (fun i => response β S R x (phaseProbes z N i)) a ≤
+    gramValue β S x (fun i => rowResponse β S R x (phaseProbes z N i)) a ≤
       (3/8:ℝ)^2 * gramValue β S x (phaseProbes z N) a
 
 theorem fan_from_gram (β : ℝ) (S R : Finset (Link L)) (x : Ω) (hr : R ⊆ S)

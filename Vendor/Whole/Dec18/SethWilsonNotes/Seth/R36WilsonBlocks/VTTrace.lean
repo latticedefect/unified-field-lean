@@ -1,5 +1,9 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.VTLayer
 
+-- PORT: the next two options are the build options of the source project (its lakefile).
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 open MeasureTheory Filter StatementsV3 R35.Spokes R35.Cut R35.Block YMIRBasin.ConcreteLink
@@ -13,7 +17,7 @@ local notation "H" => latticeHaar 2 L
 
 /-- Charge is zero for a bin of zero mass. -/
 def responseCharge (β : ℝ) (S R : Finset (Link L)) (x : Ω) (X : C(Ω,ℝ)) : ℝ :=
-  let Z := response β S R x X
+  let Z := rowResponse β S R x X
   total β S x (Z*Z) / total β S x X
 
 def responseSum (β : ℝ) (S R : Finset (Link L)) (x : Ω) (z : LatticeSite L) (N : ℕ) : ℝ :=
@@ -32,7 +36,7 @@ theorem probe_sum (z : LatticeSite L) (N : ℕ) :
 
 def layerLoss (β : ℝ) (S R D : Finset (Link L)) (x : Ω) (z : LatticeSite L) (N : ℕ) : ℝ :=
   ∑ i, let X := phaseProbes z N i
-       let Z := response β S D x X - response β S R x X
+       let Z := rowResponse β S D x X - rowResponse β S R x X
        total β S x (Z*Z) / total β S x X
 
 theorem sum_drop (β : ℝ) (S R D : Finset (Link L)) (x : Ω) (hr : R ⊆ S) (hd : D ⊆ R)
@@ -73,7 +77,7 @@ theorem charge_square (β : ℝ) (S R : Finset (Link L)) (x : Ω) (hr : R ⊆ S)
     total β S x (X*(Y*Y)) - responseCharge β S R x X * total β S x (Y*Y) ≤
     total β S x (X*((ContinuousMap.const Ω a - Y)*(ContinuousMap.const Ω a - Y))) := by
   let T := total β S x
-  let Z := response β S R x X
+  let Z := rowResponse β S R x X
   have he (r : ℝ) : T (X*((ContinuousMap.const Ω r-Y)*(ContinuousMap.const Ω r-Y))) =
       r^2*T X + T (X*(Y*Y)) - 2*r*T (X*Y) := by
     have hh : X*((ContinuousMap.const Ω r-Y)*(ContinuousMap.const Ω r-Y)) =

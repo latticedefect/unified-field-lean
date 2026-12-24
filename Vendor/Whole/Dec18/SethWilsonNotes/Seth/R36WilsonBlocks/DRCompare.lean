@@ -3,6 +3,10 @@ import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.DRRoots
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.DRFace
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.HMVariance
 
+-- PORT: the next two options are the build options of the source project (its lakefile).
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 open MeasureTheory Filter StatementsV3 R35.Spokes R35.Cut R35.Block YMIRBasin.ConcreteLink

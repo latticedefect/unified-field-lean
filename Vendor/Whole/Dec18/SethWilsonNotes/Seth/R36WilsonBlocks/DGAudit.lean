@@ -1,5 +1,9 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.DGTransfer
 
+-- PORT: the next two options are the build options of the source project (its lakefile).
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 open Filter StatementsV3 YMSpec YMCentre.Reflection YMCentre.OSGapConverter YMCentre.OSGapSchedule

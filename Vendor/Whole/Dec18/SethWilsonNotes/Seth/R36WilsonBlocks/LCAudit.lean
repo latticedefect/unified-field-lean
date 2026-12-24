@@ -1,5 +1,9 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.LCScale
 
+-- PORT: the next two options are the build options of the source project (its lakefile).
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 open Filter MeasureTheory R35.Twist R35.Block R35.Cut R35.Spokes StatementsV3 YMIRBasin.ConcreteLink
@@ -90,7 +94,7 @@ example (β : ℝ) (S R : Finset (Link L)) (x : Ω)
     (hL : 2 ≤ L) (hr : R ⊆ S) (z : LatticeSite L) (hs : (z,(1:Fin 4)) ∈ R)
     (N : ℕ) (hN : 0 < N) (hn : 1600 * Real.pi * |β| ≤ (N:ℝ))
     (hM : ∀ a : Fin (N+1) → ℝ,
-      gramValue β S x (fun i => response β S R x (phaseProbes z N i)) a ≤
+      gramValue β S x (fun i => rowResponse β S R x (phaseProbes z N i)) a ≤
         (9/64:ℝ) * gramValue β S x (phaseProbes z N) a)
     (Y : C(Ω,ℝ)) (hy : Supports Rᶜ Y) (hz : conditionalMean β S Y x = 0)
     (g : C(SUN 2,ℝ)) (hg : ∀ b q, g (b*q*b⁻¹) = g q) :

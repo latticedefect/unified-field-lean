@@ -1,5 +1,9 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.VTApply
 
+-- PORT: the next two options are the build options of the source project (its lakefile).
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 open MeasureTheory Filter StatementsV3 R35.Spokes R35.Cut R35.Block YMIRBasin.ConcreteLink
@@ -107,11 +111,11 @@ theorem sum_count (β : ℝ) (S R : Finset (Link L)) (x : Ω)
       dsimp only [T] at hb hb' hq hx ⊢
       linarith only [hb,hb',hq,hx]
     have hm : T X = conditionalMean β S X x * d := total_eq β S x X
-    change T (response β S R x X * response β S R x X) / T X ≤ 1 - T X/d
+    change T (rowResponse β S R x X * rowResponse β S R x X) / T X ≤ 1 - T X/d
     rcases (show 0 ≤ T X from total_nonneg β S x X (probe_nonneg z N i)).eq_or_lt with h0 | hp
     · rw [← h0,div_zero,zero_div,sub_zero]
       exact zero_le_one
-    have he : T (response β S R x X * response β S R x X) =
+    have he : T (rowResponse β S R x X * rowResponse β S R x X) =
         T (q*q) - conditionalMean β S X x * T X := response_energy β S R x hr X
     have ha : T X / d = conditionalMean β S X x := (div_eq_iff hd.ne').mpr hm
     rw [ha,div_le_iff₀ hp,he,sub_mul,one_mul]

@@ -1,6 +1,8 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35WilsonMixedLoss.ContrastDeficit
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35WilsonMixedLoss.ContrastPaid
 
+-- PORT: the project builds every module with maxSynthPendingDepth = 3 (leanOptions of its lakefile.toml)
+set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 
 open StatementsV3 YMIRBasin.ConcreteLink

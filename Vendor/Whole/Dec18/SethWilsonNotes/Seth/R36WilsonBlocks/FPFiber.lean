@@ -2,6 +2,10 @@ import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.FPQuadratic
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.FPPin
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R36WilsonBlocks.FPScale
 
+-- PORT: the next two options are the build options of the source project (its lakefile).
+set_option maxSynthPendingDepth 3
+set_option maxHeartbeats 4000000
+
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 

@@ -1,6 +1,8 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35WilsonWard.WardWitness
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35WilsonWard.WardLocal
 
+-- PORT: the project builds every module with maxSynthPendingDepth = 3 (leanOptions of its lakefile.toml)
+set_option maxSynthPendingDepth 3
 set_option autoImplicit false
 
 open StatementsV3 R35.Spokes
