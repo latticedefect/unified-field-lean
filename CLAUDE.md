@@ -28,5 +28,16 @@ Search all of it before saying something is not there, with no directory left ou
 `rg --no-ignore --hidden -i -e '<every name of the idea>' .` over the Lean, and again over the notes, Sage and Python. Read
 the files that match. Not searched is "not searched yet", never "not there".
 
+**Assume it is already done; the job is to wire it** (Tom 2026-12-24: "can you make a rule to search all VENDOR", "and
+stuff always", "assume that a lot of this work has been done but needs to be wired and integrated for insights"). Before
+proposing, building, or briefing an agent on any statement, every time:
+1. Search all of `Vendor/` (every `Vendor/Whole/<MonDD>/` folder and `Vendor/FLT`, `Vendor/P2M`, `Vendor/Nov*`, `Vendor/Dec*`)
+   with `Theorems/` and `Definitions/`, then the rest of the tree: `rg --no-ignore -n -e '<names>' -e '<key numbers>'
+   -e '<objects>' Vendor Theorems Definitions`. Search by the statement's names, by its key numbers (`196560`, `240`,
+   `65520`), and by the objects it is about, not only by the name you would give it.
+2. Open every hit and read what it states.
+3. What is proved there is used by name and wired to what is being built, never proved again. The new work is the join.
+4. Every agent brief opens with this rule and lists the hits it found, with their files and statements.
+
 New Lean is written to `Vendor/Whole/<MonDD>/<Folder>/` so that `lake build` compiles it (`sh scripts/mk_roots.sh` lists it in
 `Vendor.lean`). The maps are `dag/STATE.md`, `dag/ROUTES.md`, `dag/YM_MAP.md`.
