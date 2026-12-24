@@ -79,7 +79,8 @@ theorem w275133 {ι : Type} [Fintype ι] (F : ℂ → ℂ) (f : ι → ℂ → �
     fun h hh x _ => (hh.analyticAt x).meromorphicAt
   have w723505 : MeromorphicOn G U := by
     have hsum : MeromorphicOn (fun s => ∑ k, b k * (deriv (f k) s / f k s)) U :=
-      MeromorphicOn.fun_sum fun k _ =>
+      -- PORT: our `MeromorphicOn.fun_sum` takes `∀ σ, MeromorphicOn (f σ) U`, theirs `∀ σ ∈ s, …`
+      MeromorphicOn.fun_sum fun k =>
         (MeromorphicOn.const (b k)).mul (((hM _ (hf k)).deriv).div (hM _ (hf k)))
     have w907243 : MeromorphicOn R U := fun x hx => (hR.analyticAt (hUo.mem_nhds hx)).meromorphicAt
     exact (((hM _ hF).deriv).div (hM _ hF)).sub (hsum.add w907243)

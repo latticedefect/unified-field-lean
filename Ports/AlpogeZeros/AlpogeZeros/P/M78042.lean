@@ -6,6 +6,7 @@ public import AlpogeZeros.P.M73415
 public import AlpogeZeros.P.M55677
 public import AlpogeZeros.P.M90468
 public import AlpogeZeros.P.M24581
+public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import AlpogeZeros.P.M58920
 public import Mathlib.NumberTheory.EulerProduct.ExpLog
 public import Mathlib.NumberTheory.PrimeCounting
 public import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
+public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 @[expose] public section
 

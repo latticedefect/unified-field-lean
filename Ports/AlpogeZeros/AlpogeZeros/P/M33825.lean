@@ -3,6 +3,7 @@ public import AlpogeZeros.P.M37994
 public import AlpogeZeros.P.M93186
 import AlpogeZeros.P.M15305
 import AlpogeZeros.P.M38313
+public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 @[expose] public section
 open scoped NNReal BigOperators

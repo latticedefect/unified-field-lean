@@ -4,6 +4,7 @@ public import AlpogeZeros.P.M91757
 public import AlpogeZeros.P.M04182
 public import AlpogeZeros.P.M79079
 public import Mathlib.Analysis.Complex.ExponentialBounds
+public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 @[expose] public section
 

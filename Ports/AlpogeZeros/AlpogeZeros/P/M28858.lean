@@ -1,6 +1,7 @@
 module
 public import AlpogeZeros.P.M82133
 public import AlpogeZeros.P.M52599
+public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 @[expose] public section
 open scoped NNReal BigOperators

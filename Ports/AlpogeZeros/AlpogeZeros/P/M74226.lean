@@ -2,6 +2,7 @@ module
 public import AlpogeZeros.P.M84332
 import AlpogeZeros.P.M56888
 import AlpogeZeros.P.M55535
+public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 @[expose] public section
 open Filter Topology MeasureTheory
 open scoped NNReal BigOperators

@@ -1,0 +1,81 @@
+✖ [8722/8729] Building AlpogeZeros.P.M67636 (2.4s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M67636.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M67636.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M67636.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M67636.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M67636.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M67636.lean:39:6: Unknown constant `Ideal.mem_inertia`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M67636.lean:32:61: unsolved goals
+S : Type u_1
+G : Type u_2
+inst✝⁴ : CommRing S
+inst✝³ : Group G
+inst✝² : Finite G
+inst✝¹ : MulSemiringAction G S
+Q : Ideal S
+inst✝ : Q.IsPrime
+n : ℕ
+g₀ g : G
+h₀ : ∀ (y : S), g₀ • y - y ^ n ∈ Q
+w686030 : g₀ • Q = Q
+hQ : g₀⁻¹ • Q = Q
+key : ∀ r ∈ Q, g₀⁻¹ • r ∈ Q
+w415429 : ∀ r ∈ Q, g₀ • r ∈ Q
+⊢ (∀ (y : S), g • y - y ^ n ∈ Q) ↔ g₀⁻¹ * g ∈ Ideal.inertia G Q
+error: Lean exited with code 1
+✖ [8723/8729] Building AlpogeZeros.P.M76478 (3.5s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M76478.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M76478.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M76478.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M76478.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M76478.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M76478.lean:83:8: Type mismatch
+  MeromorphicOn.mul (MeromorphicOn.const (b k))
+    (MeromorphicOn.div (MeromorphicOn.deriv (hM (f k) (hf k))) (hM (f k) (hf k)))
+has type
+  MeromorphicOn ((fun x => b k) * (deriv (f k) / f k)) U
+but is expected to have type
+  x✝ ∈ U → MeromorphicAt (fun s => b k * (deriv (f k) s / f k s)) x✝
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M76478.lean:100:45: `tendsto_finset_sum` has been deprecated: Use `tendsto_finsetSum` instead
+error: Lean exited with code 1
+✖ [8724/8729] Building AlpogeZeros.P.M06376 (3.6s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M06376.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M06376.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M06376.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M06376.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M06376.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M06376.lean:57:10: Unknown constant `Finset.prod_le_prod₀`
+error: Lean exited with code 1
+✖ [8725/8729] Building AlpogeZeros.P.M35620 (3.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M35620.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M35620.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M35620.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M35620.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M35620.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M35620.lean:85:15: Unknown identifier `dite_eq_left_of_eq_true`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M35620.lean:82:62: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : NumberField K
+w : ℂ
+P : { P // P.IsPrime ∧ P ≠ ⊥ }
+h : ∃ Q, w456063 K ↑Q = w456063 K ↑P
+⊢ (if h : ∃ P_1, w456063 K ↑P_1 = w456063 K ↑P then ↑(absNorm ↑h.choose) ^ (-w) else 0) = ↑(absNorm ↑P) ^ (-w)
+error: Ports/AlpogeZeros/AlpogeZeros/P/M35620.lean:90:27: Unknown identifier `dite_eq_right_of_eq_false`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M35620.lean:90:11: unsolved goals
+K : Type u_1
+inst✝¹ : Field K
+inst✝ : NumberField K
+w : ℂ
+p : ℕ
+h : w894430 K w p ≠ 0
+hn : ¬∃ P, w456063 K ↑P = p
+⊢ (if h : ∃ P, w456063 K ↑P = p then ↑(absNorm ↑h.choose) ^ (-w) else 0) = 0
+error: Lean exited with code 1
+✖ [8726/8729] Building AlpogeZeros.P.M05478 (3.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M05478.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M05478.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M05478.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M05478.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M05478.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M05478.lean:33:10: Unknown constant `Finset.prod_le_prod₀`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M05478.lean:52:10: Unknown constant `Finset.prod_le_prod₀`
+error: Lean exited with code 1
+✔ [8727/8729] Built AlpogeZeros.P.M05692 (5.2s)
+✔ [8728/8729] Built AlpogeZeros.P.M82919 (5.6s)
+⚠ [8729/8729] Built AlpogeZeros.P.M99978 (6.1s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M99978.lean:71:0: automatically included section variable(s) unused in theorem `w920300.w780888.w858121`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Some required targets logged failures:
+- AlpogeZeros.P.M67636
+- AlpogeZeros.P.M76478
+- AlpogeZeros.P.M06376
+- AlpogeZeros.P.M35620
+- AlpogeZeros.P.M05478
+error: build failed
+guard: peak 10400 MB, 8 s, done

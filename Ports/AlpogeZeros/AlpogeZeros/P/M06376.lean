@@ -4,6 +4,7 @@ public import Mathlib.Analysis.Complex.BorelCaratheodory
 public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.Analytic.Order
+public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 @[expose] public section
 

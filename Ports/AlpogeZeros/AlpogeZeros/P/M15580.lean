@@ -2,6 +2,7 @@ import Mathlib
 import AlpogeZeros.P.M33870
 import AlpogeZeros.P.M36118
 import AlpogeZeros.P.M62525
+import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 namespace v648205
 

@@ -3,6 +3,7 @@ public import AlpogeZeros.Q.M96161
 public import AlpogeZeros.Q.M59716
 public import Mathlib.Topology.Instances.RealVectorSpace
 public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 @[expose] public section
 namespace v921748

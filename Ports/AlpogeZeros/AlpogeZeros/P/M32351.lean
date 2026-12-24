@@ -5,6 +5,7 @@ import AlpogeZeros.P.M56506
 import AlpogeZeros.P.M26144
 import AlpogeZeros.P.M93503
 import AlpogeZeros.P.M12218
+import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 namespace v648205
 
