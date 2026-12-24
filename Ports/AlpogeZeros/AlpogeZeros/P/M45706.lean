@@ -128,7 +128,7 @@ theorem w517326 (sc : w816080) (g : w566519) (hK : Real.exp (g.K * g.η) ≤ sc.
 
 section
 
-attribute [-instance] w357961.w075803.instNeZeroNatHPowValPrime_p
+attribute [-instance] w357961.w075803.instNeZeroNatHPowValPrime_alpogeZeros
 
 theorem w964974 (hS : w555471) : ∃ c : ℕ, ∀ (w : w178017) (sc : w816080) (g : w566519), w111917 c sc g →
     ∀ (P : Nat.Primes), (P : ℝ) ≤ sc.T →

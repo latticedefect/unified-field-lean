@@ -191,7 +191,7 @@ private theorem w371602 {m k : ℕ} (E : v746865.w494126 w.A m) (hm : m ≤ k + 
       _ = X ^ 80 := by ring
   linarith
 
-attribute [-instance] w357961.w075803.instFactPrimeValNat_p w357961.w075803.instNeZeroNatHPowValPrime_p
+attribute [-instance] w357961.w075803.instFactPrimeValNat_alpogeZeros w357961.w075803.instNeZeroNatHPowValPrime_alpogeZeros
 
 theorem w282327 (hT : 100 ≤ T) (hn : ∀ P ∈ ω.S, n * Real.log P ≤ T)
     (hcard : (Fintype.card (Option (σ₀ ⊕ σ₁)) : ℝ) ≤ T) (hb : ∀ α, w849085 n (b α))

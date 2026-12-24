@@ -24,7 +24,7 @@ noncomputable section
 namespace w883580
 open w357961 w357961.w080701 w903466
 
-attribute [-instance] w075803.instNeZeroNatHPowValPrime_p
+attribute [-instance] w075803.instNeZeroNatHPowValPrime_alpogeZeros
 
 private theorem w866054 {Γ : Type} [Fintype Γ] {E : w131897 → Γ} (h : w369767 E) : w369767 fun o (_ : Unit) => E o := by
   have h' := w063112.w523873 h (Equiv.funUnique Unit Γ).symm

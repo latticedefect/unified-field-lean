@@ -14,7 +14,7 @@ noncomputable section
 namespace w883580
 open w357961 w357961.w080701 w903466
 
-attribute [-instance] w357961.w075803.instFactPrimeValNat_p
+attribute [-instance] w357961.w075803.instFactPrimeValNat_alpogeZeros
 
 set_option maxHeartbeats 800000
 
