@@ -7,6 +7,7 @@ import Vendor.Whole.Dec23.FltInputs.FromFlt
 import Vendor.Whole.Dec23.FltInputs.EveryLevel
 import Vendor.Whole.Dec23.FltInputs.Applied
 import Vendor.Whole.Dec23.FltInputs.AppliedInner
+import Vendor.Whole.Dec23.FltInputs.IharaEveryLevel
 
 #print axioms RH.FltInputs.valuationSubring_isAlgClosed_residueField_of_isAlgClosed
 #print axioms RH.FltInputs.valuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat
@@ -36,6 +37,7 @@ import Vendor.Whole.Dec23.FltInputs.AppliedInner
 #print axioms RH.FltInputs.modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
 #print axioms RH.FltInputs.modularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC
 #print axioms RH.FltInputs.ramanujan_every_level
+#print axioms RH.FltInputs.ihara_rh_every_level
 #print axioms RH.FltInputs.HeckeMatchLevelOne.flipTrivial_iff_rings_of_curves
 #print axioms RH.FltInputs.HeckeMatchLevelOne.flipTrivial_iff_rings_of_flt
 #print axioms RH.FltInputs.HeckeMatchLevelOne.forall_j_frob_iff_forall_containsSqrtNeg
@@ -147,3 +149,4 @@ example : RHIntake.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPar
 
 -- the door applied: its binders, with no FLT input among them
 #check @RH.FltInputs.ramanujan_every_level
+#check @RH.FltInputs.ihara_rh_every_level

@@ -11,6 +11,11 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
   `ringHom_isIntegral_of_adjoin`.
 - `PrincipalRoof.lean`: principal divisors on the degeneracy curve, through `Vendor/FLT`'s separability of `j(q^m)` and
   `Vendor/P2M`'s `hasPrincipalDivisors_of_transcendental_of_isSeparable`.
+- `IharaEveryLevel.lean` (Tom: "did we get ruelle as well?", "Write it"): `RH.FltInputs.ihara_rh_every_level`, Ihara's
+  Riemann hypothesis for the supersingular 2-isogeny graph at every odd prime level: for a mass-zero eigenvector of `B(2)` of
+  level 1 mod `p` with eigenvalue `λ`, every root `u` of `2u² − λu + 1` has `|u|² = 1/2`. It is the Ruelle route's
+  `RH.ConnectRuelle.ihara_rh_of_leeYang_site` fed `λ² ≤ 8` from `Levels.flt_site_sq_le_four` (through `ramanujan_iff_site`);
+  the record had it at level 167 only (`brandt167_ihara_rh_via_site`).
 - `Applied.lean` (Tom: "Apply them"): the theorems of the tree that take FLT inputs as their first hypotheses, with those
   hypotheses supplied: 44 of them, each `RH.FltInputs.<namespace>.<name> : type_of% (@T p₁ … p_k) := @T p₁ … p_k`, so its
   statement is exactly `T`'s with the k inputs removed, and `fltLevelInputs`, the eleven-field bundle

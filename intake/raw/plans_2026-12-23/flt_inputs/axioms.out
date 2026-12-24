@@ -58,6 +58,7 @@
  Classical.choice,
  Quot.sound]
 'RH.FltInputs.ramanujan_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.ihara_rh_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.FltInputs.HeckeMatchLevelOne.flipTrivial_iff_rings_of_curves' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
@@ -147,4 +148,17 @@ RH.FltInputs.ramanujan_every_level : ∀ (p : ℕ),
                     (∀ (i : ↑(ModularCurve.ssPlaces p 1 (IsLocalRing.ResidueField ↥A))),
                         F.mass i = 1 / ↑(ModularCurve.placeWidthChar p 1 ↑i)) ∧
                       F.Ramanujan
-memguard: lowest available 28561 MB, largest Lean process 9051 MB, 8 s, done
+RH.FltInputs.ihara_rh_every_level : ∀ (p : ℕ),
+  Nat.Prime p →
+    p ≠ 2 →
+      ∀ (A : ValuationSubring (AlgebraicClosure ℚ)),
+        A.LiesOverPrime p →
+          ∀ [inst : DecidableEq (IsLocalRing.ResidueField ↥A)]
+            [inst_1 : Fintype ↑(ModularCurve.ssPlaces p 1 (IsLocalRing.ResidueField ↥A))]
+            [DecidableEq ↑(ModularCurve.ssPlaces p 1 (IsLocalRing.ResidueField ↥A))]
+            (v : ↑(ModularCurve.ssPlaces p 1 (IsLocalRing.ResidueField ↥A)) → ℝ) (lam : ℝ),
+            (∀ (a : ↑(ModularCurve.ssPlaces p 1 (IsLocalRing.ResidueField ↥A))),
+                ∑ b, ↑(ModularCurve.ssHeckeMatrixC p (IsLocalRing.ResidueField ↥A) 1 2 ⋯ ⋯ b a) * v b = lam * v a) →
+              ∑ a, v a / ↑(ModularCurve.placeWidthChar p 1 ↑a) = 0 →
+                v ≠ 0 → ∀ (u : ℂ), 2 * u ^ 2 - ↑lam * u + 1 = 0 → Complex.normSq u = 1 / 2
+memguard: lowest available 26682 MB, largest Lean process 9051 MB, 11 s, done
