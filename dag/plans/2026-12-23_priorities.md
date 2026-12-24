@@ -53,13 +53,18 @@ Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work 
    Brillhart–Morton's identities for the Deuring polynomial. Elementary and available now: `j = 0`, `y² = x³ + 1`,
    supersingular exactly at `p ≡ 2 mod 3` (cubing is a bijection of `𝔽_p`). That is the flux corner of
    `RH.FluxQuaternion.flux_corner`. Built 2026-12-23: `FluxCornerSupersingular.lean`.
-   Built 2026-12-23 (`plans_2026-12-23/deuring_bridge/CMReduction.lean`): the inert direction for `j = 8000` (`p ≡ 5, 7 mod 8`),
+   Built 2026-12-23 (`Vendor/Whole/Dec23/DeuringBridge/CMReduction.lean`): the inert direction for `j = 8000` (`p ≡ 5, 7 mod 8`),
    `54000` (`p ≡ 2 mod 3`) and `287496` (`p ≡ 3 mod 4`), through the CM endomorphism against Frobenius
    (`RH.OggShtuka.cmEpoch_supersingular`, `cmEpoch_end`), and for `j = 16581375` at the primes inert in `ℚ(√−7)`
    (`CMReductionSeven.lean`: Vélu's 7-isogeny `√−7` of `j = −3375` to its `−7` twist, then a 2-isogeny;
    `RH.OggShtuka.cm28Epoch_supersingular`, `cm28Epoch_end`). In Hasse form (`HasseForms.lean`): supersingular exactly when
    the Hasse invariant vanishes, so the inert halves of `RH.ClosedPolynomial.hasse_8000` and `hasse_3375` hold
-   (`RH.OggShtuka.hasse_f8000`, `hasse_f3375`). Open: the split direction.
+   (`RH.OggShtuka.hasse_f8000`, `hasse_f3375`). Built 2026-12-24 (`CMSplit.lean`, Tom: "Build the split direction"): the
+   split direction for `j = 1728, 0, 8000, 287496, 54000` (`RH.OggShtuka.cm8_ordinary`: `a + α` with `α ∘ α = [−2]`, `a² ≡ −2`,
+   and the Fermat tree's ordinarity criterion), so Deuring's criterion is an iff for those epochs
+   (`RH.OggShtuka.deuring_criterion_8000`, `deuring_criterion_287496`, `deuring_criterion_54000`) and
+   `RH.ClosedPolynomial.hasse_8000` is proved (`RH.OggShtuka.hasse_f8000_iff`). Open: the split direction for `D = −7`
+   (`j = −3375`, `16581375`), the other half of `hasse_3375`.
 8. **The one-class data in `RH.GaussianShtuka` and `RH.HurwitzShtuka`.** Check whether `GaussianInt` (Euclidean in Mathlib) and
    `RH.DLadder.Four.exists_divide`/`bezout` discharge it, and wire them if they do. One ideal class and one lattice class are
    different statements; that difference is the check.
@@ -86,7 +91,8 @@ The counts are Lean folders / notes that name the idea.
      (`RH.OggShtuka.deuringFrobenius_two`). Pizer's algebra is ramified exactly at `p`
      (`RH.OggShtuka.isDefiniteRamifiedExactlyAt_pizer`), so the criterion holds at every prime
      (`RH.OggShtuka.deuringFrobenius_every_prime`). Deuring's reduction criterion at the inert primes of three CM epochs
-     (`RH.OggShtuka.cmEpoch_supersingular`, item 7). Still open here: the rest of the reduction criterion (item 7),
+     (`RH.OggShtuka.cmEpoch_supersingular`, item 7), and at the split primes (`RH.OggShtuka.deuring_criterion_8000`,
+     item 7). Still open here: the split direction for `D = −7` (item 7),
      Eichler–Shimura and Jacquet–Langlands at level `N`.
 10. **Siegel–Weil and Eichler's commutation relation**, giving `CountCL`, then `CLSpectrum`, then the rank-16 holonomy (13/19). This
     is the `eichler_relation` folder.

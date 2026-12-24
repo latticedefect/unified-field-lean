@@ -1,4 +1,5 @@
 import Vendor.Whole.Nov20.LevelJoin.HeckeTwoTrace
+import Vendor.Whole.Dec23.DeuringBridge.CMSplit
 
 /-!
 # ClosedPolynomial: the Brandt traces of the levels from one integer polynomial per rung
@@ -299,10 +300,24 @@ theorem hasse_1728 (q : ℕ) [hq' : Fact q.Prime] (hq : 5 ≤ q) : hasse q (f172
   · rw [if_neg h2, if_neg (fun h => h2 (Nat.dvd_of_mod_eq_zero h))]
     simp
 
-/-- **N2.** `j = 8000` is supersingular mod `q` exactly when `q` is inert in `ℚ(√−2)`. A proof for all `q` needs
-Deuring's criterion for this curve: the trace of Frobenius of `y² = x³ + 4x² + 2x` is `0` at the inert primes (the
-endomorphism `√−2` anticommutes with Frobenius) and is `2u` with `q = u² + 2v²`, `0 < |u| < √q`, at the split primes. -/
-theorem hasse_8000 (q : ℕ) [Fact q.Prime] (hq : 5 ≤ q) : hasse q (f8000 q) = 0 ↔ chi8mZ q = -1 := sorry
+/-- **N2.** `j = 8000` is supersingular mod `q` exactly when `q` is inert in `ℚ(√−2)`: Deuring's criterion for
+`y² = x³ + 4x² + 2x`, both halves, from `RH.OggShtuka.hasse_f8000_iff` (the endomorphism `√−2` anticommutes with
+Frobenius at the inert primes, and `a + √−2` with `a² ≡ −2` gives a point of order `q` at the split primes). -/
+theorem hasse_8000 (q : ℕ) [Fact q.Prime] (hq : 5 ≤ q) : hasse q (f8000 q) = 0 ↔ chi8mZ q = -1 := by
+  have hq2 : q ≠ 2 := by omega
+  have hodd : q % 2 = 1 := Nat.odd_iff.mp ((Fact.out : q.Prime).odd_of_ne_two hq2)
+  unfold hasse f8000
+  rw [RH.OggShtuka.hasse_f8000_iff hq2]
+  unfold chi8mZ
+  rw [if_neg (by omega)]
+  by_cases h1 : q % 8 = 1 ∨ q % 8 = 3
+  · rw [if_pos h1]
+    constructor
+    · intro h; omega
+    · intro h; norm_num at h
+  · rw [if_neg h1]
+    simp only [iff_true]
+    omega
 
 /-- **N3.** `j = −3375` is supersingular mod `q` exactly when `q` is inert in `ℚ(√−7)`. A proof for all `q` needs
 Deuring's criterion for this curve: the trace of Frobenius of `y² = x³ − 35x − 98` is `0` at the inert primes and is

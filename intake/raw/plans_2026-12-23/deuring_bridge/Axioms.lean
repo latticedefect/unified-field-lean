@@ -5,6 +5,7 @@ import Vendor.Whole.Dec23.DeuringBridge.PizerRamified
 import Vendor.Whole.Dec23.DeuringBridge.CMReduction
 import Vendor.Whole.Dec23.DeuringBridge.CMReductionSeven
 import Vendor.Whole.Dec23.DeuringBridge.HasseForms
+import Vendor.Whole.Dec23.DeuringBridge.CMSplit
 
 #print axioms RH.OggShtuka.baseGen_comb
 #print axioms RH.OggShtuka.mem_baseOrder
@@ -150,3 +151,20 @@ import Vendor.Whole.Dec23.DeuringBridge.HasseForms
 #print axioms RH.OggShtuka.hasse_cm7
 #print axioms RH.OggShtuka.hasse_f8000
 #print axioms RH.OggShtuka.hasse_f3375
+#print axioms RH.OggShtuka.ordinary_of_hasse_ne_zero
+#print axioms RH.OggShtuka.ordinary_of_map
+#print axioms RH.OggShtuka.ordinary_of_addEquiv
+#print axioms RH.OggShtuka.ordinary_of_j_eq
+#print axioms RH.OggShtuka.schCurve_ordinary
+#print axioms RH.OggShtuka.fluxE_ordinary
+#print axioms RH.OggShtuka.cm8_alpha
+#print axioms RH.OggShtuka.cm8_alpha_sq
+#print axioms RH.OggShtuka.cm8_ordinary
+#print axioms RH.OggShtuka.cm16_ordinary
+#print axioms RH.OggShtuka.cm12_ordinary
+#print axioms RH.OggShtuka.deuring_criterion_8000
+#print axioms RH.OggShtuka.deuring_criterion_287496
+#print axioms RH.OggShtuka.deuring_criterion_54000
+#print axioms RH.OggShtuka.hasse_cm8_eq
+#print axioms RH.OggShtuka.hasse_cm8_iff
+#print axioms RH.OggShtuka.hasse_f8000_iff

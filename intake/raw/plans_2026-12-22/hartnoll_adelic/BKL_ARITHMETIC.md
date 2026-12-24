@@ -221,7 +221,11 @@ Tom, 2026-12-23: "can we spectulalte and extend hartnolds ideas and prove some o
      `cm28Epoch_end`): `√−7` on `j = −3375` is Vélu's 7-isogeny onto the `−7` twist, and Frobenius anticommutes with it.
      So all four of BKL's other CM epochs are points of the level-`p` model at their inert primes.
    - **[guess]** The algebras are `(−2, −p)`, `(−3, −p)`, `(−1, −p)`, `(−7, −p)` with the CM orders inside; not built.
-   - Open: the split direction.
+   - At the split primes (Tom: "Build the split direction") `j = 8000, 54000, 287496` are ordinary (`RH.OggShtuka.cm8_ordinary`,
+     `cm12_ordinary`, `cm16_ordinary`: `a + α` with `α ∘ α = [−2]`, `a² ≡ −2`, has a point of order `p`), so each is a point of
+     the level-`p` model exactly at its inert primes (`deuring_criterion_8000`, `deuring_criterion_54000`,
+     `deuring_criterion_287496`).
+   - Open: the split direction for `j = 16581375` (`D = −7`).
 7. **[Lean] Pizer reaches every prime** (Tom: "Pizer ramification").
    - Hartnoll–Yang cite Pizer for the Jacquet–Langlands step. The record has Pizer's maximal order at every `p ≡ 1 mod 4`
      (`RH.PizerOrder.isMaximalOrder_O2`, `exists_data`).

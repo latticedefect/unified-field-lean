@@ -6,8 +6,8 @@ Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axi
 `Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems), `DeuringFrobenius.lean` (43 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas",
 "Build the flux corner as (−3, −p)") `EpochSupersingular.lean` (13 theorems, Tom: "Prove supersingularity over the
 algebraic closure"), `PizerRamified.lean` (8 theorems, Tom: "Pizer ramification"), `CMReduction.lean` (24 theorems,
-Tom: "CM reduction criterion"), `CMReductionSeven.lean` (35 theorems, Tom: "Build j = 16581375") and `HasseForms.lean`
-(12 theorems, Tom: "Hasse forms").
+Tom: "CM reduction criterion"), `CMReductionSeven.lean` (35 theorems, Tom: "Build j = 16581375"), `HasseForms.lean`
+(12 theorems, Tom: "Hasse forms") and `CMSplit.lean` (17 theorems, Tom: "Build the split direction").
 
 ## What it proves
 
@@ -131,7 +131,7 @@ What the sweep found before this was built (every `.lean` in the repository outs
 `.lake/alpoge_dl`, the thesis framework, and the notes, for CM / complex multiplication / supersingular / inert / twist /
 isogeny / Deuring / the four `j`): no proof of the inert direction. `Ports/GrhCompact/Lib/CM/FormalGroup/FormalHeight.lean`
 proves the other direction for CM lattices over `ℂ_p` of prime discriminant `≡ 7 mod 8` (`one_le_norm_coeff_translatedWp_nonsplit`:
-a vanishing Hasse invariant forces a non-split prime). `intake/raw/plans_2026-11-21/closed_polynomial/ClosedPolynomial.lean`
+a vanishing Hasse invariant forces a non-split prime). `Vendor/Whole/Nov21/ClosedPolynomial/ClosedPolynomial.lean`
 states the criterion for `j = 8000` and `j = −3375` over `𝔽_q` as Hasse invariants, `hasse_8000` and `hasse_3375`, with
 `sorry` (kernel-checked at the 58 levels). `Vendor/Oct31/PendantDisc.lean` lists the discriminants of a degree-2
 endomorphism; `Vendor/Oct31/BornHeight.lean` cites the inert case in prose.
@@ -143,7 +143,7 @@ the 2-isogeny route would need `α − β` identified (the Fermat tree's `DualEn
 integer trace and norm, but nothing fixes them for this one, and it has no theorem that the endomorphism ring is a domain
 or that duals add). Instead, `√−7` itself: on `y² = x³ − 35x − 98` (`cm7`) Vélu's 7-isogeny with a Frobenius-stable kernel
 lands on the twist by `−7`, as at `j = 8000`.
-- The kernel (`seven_*`; quick tests `scratch/cm28_kernel.sage`, `cm7_certs.sage`, certificates `cm7_subst_certs.sage`):
+- The kernel (`seven_*`, every certificate written into the Lean lemma it proves):
   `t` a root of `h = x³ + 7x² − 21x − 91` (Sage's kernel polynomial), `y² = t³ − 35t − 98`, `Q = (t, y)`;
   `2Q = ((−t² − 6t + 7)/4, y(t² + 2t − 47)/16)`, `3Q = ((t² + 2t − 35)/4, y(t² + 4t − 29)/8)`, `6Q = −Q`, so `Q` has
   order 7 (Mathlib's group law; each coordinate identity a `linear_combination` certificate, multipliers powers of 2 and
@@ -173,18 +173,41 @@ For a curve `W` over `𝔽_p`, `p` odd, supersingular exactly when the Hasse inv
   `cm8_supersingular`, `cm7_supersingular` apply), and in the record's polynomial form `hasse_f8000`:
   `[x^{q−1}] (x³ + 4x² + 2x)^{(q−1)/2} = 0` at `q ≡ 5, 7 mod 8`, and `hasse_f3375`: `[x^{q−1}] (x³ − 35x − 98)^{(q−1)/2} = 0`
   where `−7` is not a square mod `q`. These are the inert halves of `RH.ClosedPolynomial.hasse_8000` and `hasse_3375`
-  (intake, `plans_2026-11-21/closed_polynomial/ClosedPolynomial.lean`, still `sorry` there: they are iffs).
+  (`Vendor/Whole/Nov21/ClosedPolynomial/ClosedPolynomial.lean`).
 
-Not built: the split direction (ordinary at split primes), which is the other half of those iffs.
+### The split direction (Tom: "Build the split direction"; `CMSplit.lean`)
+
+Ordinary means a nonzero point of order `p` over an algebraically closed `κ` of characteristic `p`.
+- `ordinary_of_hasse_ne_zero`: for `W` over `𝔽_p`, `H_p ≠ 0` gives a point of order `p` over every algebraically closed
+  `κ` over `𝔽_p`: `hasse_eq_zero_iff_noTorsion` gives one over a finite field, and `IsAlgClosed.lift` embeds that field in
+  `κ`. `ordinary_of_map` (along `ψ` with `φ ψ = [n]`, `p ∤ n`), `ordinary_of_j_eq` (it depends only on `j`).
+- `schCurve_ordinary` (`j = 1728`, `p ≡ 1 mod 4`), `fluxE_ordinary` (`j = 0`, `p ≡ 1 mod 3`): from the record's
+  `RH.BilliardBound.schwarzschild_hasse_eq_zero_iff`, `flux_hasse_eq_zero_iff`.
+- `j = 8000`: `cm8_alpha`, the 2-isogeny of `y² = x³ + 4x² + 2x` at `(0, 0)` followed by the twist `u² = −2`, a rational
+  endomorphism `α(x, y) = (u⁻²(x + 2/x + 4), u⁻³(y − 2y/x²))`; `cm8_alpha_sq`, `α ∘ α = [−2]` (Mathlib's doubling and
+  `linear_combination` certificates, multipliers `2⁵X₁y²x²` and `2⁹X₁³yx⁶`). `cm8_ordinary`: at `p ≡ 1, 3 mod 8` pick
+  `a² ≡ −2`; `β = a + α` satisfies `β² − 2aβ + (a² + 2) = 0` with `p ∣ a² + 2`, `p ∤ 2a`, so the Fermat tree's
+  `exists_ne_zero_and_char_nsmul_eq_zero_of_comp_self_add_smul_eq_smul_of_dvd_of_not_dvd` gives a point of order `p`.
+- `cm16_ordinary` (`j = 287496`, `p ≡ 1 mod 4`), `cm12_ordinary` (`j = 54000`, `p ≡ 1 mod 3`): along the Fermat tree's
+  2-isogenies (`φ ∘ φ' = [2]`) to `y² = x³ − x` and `y² = x³ + 1`.
+- With the inert side, Deuring's criterion is an iff over every `κ` algebraic over `𝔽_p`: `deuring_criterion_8000`
+  (`p ≠ 2`: no `p`-torsion iff `p ≡ 5, 7 mod 8`), `deuring_criterion_287496` (iff `p ≡ 3 mod 4`), `deuring_criterion_54000`
+  (`p ≥ 5`: iff `p ≡ 2 mod 3`).
+- `hasse_cm8_iff`, `hasse_f8000_iff`: at every odd prime `q`, `[x^{q−1}] (x³ + 4x² + 2x)^{(q−1)/2} = 0` iff `q ≡ 5, 7 mod 8`.
+  `RH.ClosedPolynomial.hasse_8000` now has this as its proof (standard axioms); `ClosedPolynomial.lean` imports
+  `CMSplit`.
+- Lean cost: 21 s, about 7.8 GB.
 
 ## What item 9 still needs
 
 - `RH.OggShtuka.DeuringFrobenius` as stated quantifies over every algebraically closed `κ` of characteristic `p`; the
   theorem here takes `κ` algebraic over `𝔽_p` (where `DeuringEnd` and the matching live). The Ogg doors use it at
   `AlgebraicClosure (ZMod p)`.
-- Deuring's reduction criterion beyond its inert side for the four CM epochs and `j = −3375` (`CMReduction.lean`,
-  `CMReductionSeven.lean`, `HasseForms.lean`): the split direction, which is also the missing half of
-  `RH.ClosedPolynomial.hasse_8000` / `hasse_3375`.
+- The split direction for `D = −7` (`j = −3375`, `16581375`), the missing half of `RH.ClosedPolynomial.hasse_3375` (and
+  so of `ssRootsTwo_eq_coins`). It needs a rational endomorphism with a quadratic relation over the split primes: the
+  2-isogeny `ω` with `ω² − ω + 2 = 0` (its kernel is a 2-torsion point that is rational exactly at the split primes),
+  or `α₇ = (u-twist) ∘ φ₇` from `CMReductionSeven` with `α₇ ∘ α₇ = [−7]`. Both are group-law certificates like
+  `cm8_alpha_sq`.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.
 
 No route of its own: `deuringEnd_of_flt` feeds `RH.OggShtuka.oggRings_of_deuring`.
