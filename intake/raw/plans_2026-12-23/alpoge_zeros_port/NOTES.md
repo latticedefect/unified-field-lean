@@ -46,3 +46,17 @@ expect:
 - `TensorProduct.inductionOn` renamed to `induction_on`;
 - `Measurable.of_eval` replaced by `measurable_pi_lambda`;
 - the five failures of its first pass: `P/M67636`, `P/M35620`, `P/M76478`, `P/M23278` and `P/M30363`.
+
+## State (2026-12-24)
+
+- `lake build AlpogeZerosPort AlpogeZerosQ` builds all 6,418 modules at our pin. The repairs are the `-- PORT:` lines in the
+  files. Heartbeat budgets were raised per theorem in M91596, M29408, M80924, M96343 and M87104.
+- The four targets are on `[propext, Classical.choice, Quot.sound]` from the tree's build.
+- Two names had a second copy in the tree, and Lean refuses to import both copies. The port now uses the tree's:
+  - `Measurable.of_eval`: `OAI.PortShim2` has it, so `PortShim.lean` no longer states it, and its four users write
+    `measurable_pi_lambda _`;
+  - `Polynomial.add_divByMonic`: `Backport/PolynomialDivByMonic.lean` imports it from
+    `Vendor.Whole.Dec19.MordellWeil.MathlibPolynomialDiv`.
+- No other declaration name is shared with any other module built in the repository. A scan of the built `.olean` files
+  found none apart from auto-generated `eq_n` and `congr_simp` lemmas, which Lean allows in several modules.
+- The ERH target on the tree's statements: `../../plans_2026-12-24/alpoge_port_erh/`.

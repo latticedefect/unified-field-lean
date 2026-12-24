@@ -60,8 +60,8 @@ run_meta do
         if frozenSet.contains x then some x else none
       else none
     | _ => none
-  -- the ports (`Ports/GrhCompact`: Lib, New, Statements; `Ports/OpenaiErh`: OAI)
-  let ports : List Name := [`Lib, `New, `Statements, `OAI]
+  -- the ports (`Ports/GrhCompact`: Lib, New, Statements; `Ports/OpenaiErh`: OAI; `Ports/AlpogeZeros`: AlpogeZeros)
+  let ports : List Name := [`Lib, `New, `Statements, `OAI, `AlpogeZeros]
   let portMod : Array Bool := mods.map fun m => ports.contains m.getRoot
   let isPort (n : Name) : Bool := match env.getModuleIdxFor? n with
     | some i => portMod[i.toNat]?.getD false | none => false
