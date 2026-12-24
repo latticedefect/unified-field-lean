@@ -5,10 +5,12 @@ targets.
 
 ## Where the Lean went
 
-- The module is `Vendor/Whole/Dec24/AlpogePortTargets/ArtinDedekind.lean`,
-  `Vendor.Whole.Dec24.AlpogePortTargets.ArtinDedekind`, namespace `RH.AlpogePortTargets`, 11 theorems.
+- Two modules, namespace `RH.AlpogePortTargets`:
+  - `Vendor/Whole/Dec24/AlpogePortTargets/ArtinDedekind.lean`, 11 theorems (the join below);
+  - `Vendor/Whole/Dec24/AlpogePortTargets/ArtinGRH.lean`, 6 theorems (GRH for Artin L-functions, below; Tom: "Go for
+    Artin GRH").
 - Every theorem is on `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`, `axioms.out`).
-- It builds in 22 s at a peak of about 8.2 GB, once the port is built.
+- Each builds in about 25 s at a peak of about 8.2 GB, once the port is built.
 
 ## The join
 
@@ -34,8 +36,7 @@ Dedekind theorems act on the same functions whose zeros `RH.AlpogePortErh.erh` p
 The tree has one door that takes `Alpoge.ArtinHolomorphy.Statement`: `RH.CyclotomicStitch.Artin.artinL_entire_zeros_on_line`
 (`Vendor/Whole/Dec24/CyclotomicStitch/ArtinDirichlet.lean`, `../rh_cyclotomic/`). With OpenAI's critical line, it gives
 every Artin L-function of a nontrivial irreducible representation an entire continuation with its strip zeros on the
-line. That file is another session's and is not committed yet, so it is not imported here. Applied to `artinHolomorphy`,
-it closes once it is in.
+line. `ArtinGRH.lean` supplies it with `artinHolomorphy` (`RH.AlpogePortTargets.artinL_entire_zeros_on_line`).
 
 No door of the tree takes `Alpoge.DedekindConjecture`. The search was the whole repository's `*.lean` files, by
 `ArtinConjecture|ArtinHolomorph|DedekindConjecture|Aramata|ArtinEntire|artinL_entire|DedekindQuotient|zetaQuotient` and
@@ -61,3 +62,34 @@ stdin, so there is no file.
   other's final theorem (`w920300.v556251.w562178` for Artin, `w920300.w591126.w012975` for ERH).
 - The Dedekind quotient shares 6,170 of its 6,180 port modules with Artin holomorphy. It uses no constant of the Artin
   proof's namespace `w920300.v556251`: it is built from the same machinery, not from the Artin theorem.
+
+## GRH for Artin L-functions (`ArtinGRH.lean`)
+
+project-zeros proves ERH for every Artin L-function on its way to Artin holomorphy. `M86128` derives three theorems from
+the same two inputs: Artin holomorphy `w305450`, the continuation `w165825`, and `w934547`, proved as
+`w920300.v556251.w640480`. Let `L/K` be Galois, `ρ` a finite-dimensional complex representation of `Gal(L/K)`, `m` the
+dimension of its invariants, and `P` its Euler factors. Then `(s − 1)^m L(ρ, s)` continues to an entire function whose
+zeros with `Re s > 0` all have `Re s = ½`. The port's Euler factor `w969198` is the tree's `IsEulerFactor` field for
+field: the prime over `v`, the Frobenius condition, the inertia invariants and `det(1 − z A)`.
+
+| theorem | statement |
+|---|---|
+| `artinERH` | `w934547` in the tree's `IsEulerFactor` |
+| `invariants_eq_bot` | a representation with no stable subspace but `⊥`, `⊤` and some `ρ g ≠ 1` has no nonzero invariant vector |
+| `artinGRH` | for `ρ` nontrivial irreducible: `L(ρ, s)` is entire and `≠ 0` for every `Re s > ½` |
+| `artinERH_openai`, `artinGRH_openai` | the same for OpenAI's Artin Euler denominators (`HasArtinEulerFactors`), through `RH.CyclotomicStitch.Artin.isEulerFactor_of_hasArtinEulerFactors` |
+| `artinL_entire_zeros_on_line` | the record's Artin door with `artinHolomorphy` supplied |
+
+So the zeros of Artin L-functions are on the line, and Re s ≥ 1 needed no separate argument: `w934547` places every zero
+with `Re s > 0`. OpenAI's `ArtinCriticalStrip` asks only that no zero or pole lies in the strip off the line;
+`artinGRH_openai` gives no zero on the whole of `Re s > ½` and no pole.
+
+A constant-closure walk (a quick test through stdin): `artinGRH` and `artinGRH_openai` reach `w920300.v556251.w640480`
+and none of OpenAI's `dedekindZeta_criticalLine`, `artinCriticalStrip_of_criticalLine` or `gainLowerBound`, nor
+grh-compact's `New.grh`, nor the port's ERH `w493061.w765667`. The filled door `artinL_entire_zeros_on_line` reaches
+OpenAI's `dedekindZeta_criticalLine` and `artinCriticalStrip_of_criticalLine`, which is how that door was written.
+
+Not done: Dirichlet GRH from `artinGRH`. At `galRep N χ` over `ℚ(ζ_N)/ℚ` it would give the GRH root's
+statement on Alpöge's Artin ERH alone, with no theorem of OpenAI's. It needs OpenAI-style Euler denominators of `galRep N χ`
+(`artinEulerFactor_galRep` takes them from a `HasArtinEulerFactors`) and the identity theorem against Mathlib's
+`L(χ, s)`, as in `RH.CyclotomicStitch.Artin.zero_re_of_eulerFactors`.
