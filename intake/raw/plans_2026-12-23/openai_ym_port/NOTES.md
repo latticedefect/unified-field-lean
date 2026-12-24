@@ -81,6 +81,11 @@ and `debug.skipKernelTC`:
 - `OpenaiYm/YM/Next/STATIONARY/Lift/ManyLegs.lean` (`jets_cob`): our `unfold` leaves a `have` and beta-redexes, cleared by
   `dsimp only`. The sum is then pointwise, so `IsBigO.fun_sum`, which our Mathlib generates separately by `to_fun`. In the
   same file a `simp` leaves an embedding applied; `rfl`.
+- `OpenaiYm/WilsonBridge.lean` (`smear_eq`, `fromWilson`): our simp does not match `moment_eq`, whose tokens are
+  `C.book.Token` while the goal's are `(wilsonFamily C).Token` (the same by unfolding). The `rfl` after it then unfolds the
+  integral without end: over an hour with the submission's `maxHeartbeats 0`, where the driver's round was stopped. Now
+  `moment_eq` is applied term by term (`congrArg₂`, `Finset.sum_congr`; `congr 1` itself loops on its `rfl` attempts), and
+  `fromWilson` rewrites the one limit. It compiles in 4 s, also under a limit of 400000 heartbeats.
 
 ## Status
 

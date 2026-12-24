@@ -56,14 +56,22 @@ theorem moment_eq (N p : ℕ) {n : ℕ} (v : Fin n → C.book.Token)
 
 theorem smear_eq (N p : ℕ) {n : ℕ} (v : Fin n → C.book.Token) (t : YM.Test n) :
     (wilsonFamily C).smear N p v t = YM.Extraction.Order.smears C N p v t := by
-  simp only [WilsonFamily.smear, YM.Extraction.Order.smears, moment_eq]
-  rfl
+  -- PORT: our simp does not match moment_eq (its tokens are C.book.Token, the goal's (wilsonFamily C).Token, the same by
+  -- unfolding), and the rfl after it unfolds the integral without end; moment_eq applied term by term
+  simp only [WilsonFamily.smear, YM.Extraction.Order.smears]
+  refine congrArg₂ (· * ·) ?_ ?_
+  · rfl
+  · exact Finset.sum_congr rfl fun x _ => by rw [moment_eq C N p v x]; rfl
 
 theorem fromWilson {S : YM.Table C.book} {s : YM.Extraction.Sequence}
     (h : (YM.Extraction.Order.mk .full s).Ordered C S) :
     (wilsonFamily C).Converges s (fun v x => S.read x v) := by
+  -- PORT: our simp_rw cannot use smear_eq here (the tokens again); the limit is rewritten by itself
   intro n v t
-  simp_rw [smear_eq]
-  exact h.reads n v t
+  obtain ⟨h1, row, h2, h3⟩ := h.reads n v t
+  refine ⟨h1, row, fun p hp => ?_, h3⟩
+  have e : (fun N => (wilsonFamily C).smear N p v t) = fun N => YM.Extraction.Order.smears C N p v t :=
+    funext fun N => smear_eq C N p v t
+  rw [e]; exact h2 p hp
 
 end YangMills
