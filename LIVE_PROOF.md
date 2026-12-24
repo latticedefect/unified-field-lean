@@ -451,3 +451,7 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   `p − 2`) the neighbour is the reflection in `c` of a permuted `D16⁺` (`nbrOf_family`); `D16⁺ ≇ E8 ⊕ E8` by roots
   (`d16_not_e8e8`). Hence the positive gap at every odd prime (`massGap_lattices`). TEST behind the family (Sage, stdout): all
   sampled lines of this shape at `p = 3 … 23` gave `D16⁺`; lines on smaller supports gave `E8 ⊕ E8`.
+- PROVED (`RH.RungCount`, `Vendor/Whole/Dec24/RungCount/`, 15 theorems): Kneser's count at every rung. A sum of `4m` squares over
+  `𝔽_p` is split (`card_sumSqN_eq_hyp`), so Construction A of any binary code of length `n`, `4 ∣ n`, has `photonCount n p`
+  isotropic lines mod every odd `p` (`kneserCount`): the `kneser` field of `Shtuka k` at rung `8k` (`kneserCount_rung`), for
+  `E8^k`, the Golay lattice and both rank-32 lattices.
