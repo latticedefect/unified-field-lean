@@ -354,3 +354,13 @@ round 300: 1 tried, 0 built, 2365/6408 built, 7 set aside, 8 s, lowest available
   repair: pattern edit P/M19922.lean
 round 301: 6 tried, 0 built, 2365/6408 built, 7 set aside, 19 s, lowest available 17687 MB, 5936 s total
 round 302: 1 tried, 0 built, 2365/6408 built, 7 set aside, 10 s, lowest available 18417 MB, 5985 s total
+round 303: 5 tried, 5 built, 2370/6408 built, 2 set aside, 24 s, lowest available 17702 MB, 6399 s total
+round 304: 6 tried, 6 built, 2376/6408 built, 2 set aside, 15 s, lowest available 18151 MB, 6415 s total
+round 305: 6 tried, 6 built, 2382/6408 built, 2 set aside, 15 s, lowest available 17679 MB, 6431 s total
+round 306: 6 tried, 6 built, 2388/6408 built, 2 set aside, 18 s, lowest available 17913 MB, 6449 s total
+round 307: 6 tried, 5 built, 2393/6408 built, 3 set aside, 14 s, lowest available 18274 MB, 6503 s total
+round 308: 6 tried, 6 built, 2399/6408 built, 2 set aside, 15 s, lowest available 17886 MB, 6519 s total
+round 309: 6 tried, 6 built, 2405/6408 built, 2 set aside, 21 s, lowest available 18033 MB, 6541 s total
+round 310: 6 tried, 6 built, 2411/6408 built, 2 set aside, 14 s, lowest available 18184 MB, 6555 s total
+round 311: 5 tried, 5 built, 2416/6408 built, 2 set aside, 12 s, lowest available 18204 MB, 6568 s total
+round 312: 6 tried, 6 built, 2422/6408 built, 2 set aside, 17 s, lowest available 17832 MB, 6586 s total

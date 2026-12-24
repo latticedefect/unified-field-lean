@@ -11,6 +11,17 @@ open scoped NNReal BigOperators
 namespace w357961.w075803.w016296
 open w913560
 
+-- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an
+-- instance for every `f`; ours needs `f` measurable. Maps out of a discrete space get it from a local instance, maps out
+-- of `w131897` from their `Loc` proof (`w_port_map`), given at each use below
+private theorem w_port_map_discrete {γ δ : Type*} [MeasurableSpace γ] [DiscreteMeasurableSpace γ]
+    [MeasurableSpace δ] {μ : Measure γ} [IsProbabilityMeasure μ] {f : γ → δ} : IsProbabilityMeasure (μ.map f) :=
+  Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable
+attribute [local instance] w_port_map_discrete
+private theorem w_port_map {γ : Type} [MeasurableSpace γ] {Z : w131897 → γ} (h : Loc Z) :
+    IsProbabilityMeasure (w682678.map Z) :=
+  Measure.isProbabilityMeasure_map (w208564 h).aemeasurable
+
 theorem w945152 {ι : Type} {l : Filter ι} {f a g : ι → ℝ} (ha : a =O[l] g) (h0 : ∀ i, 0 ≤ f i)
     (h : ∀ᶠ i in l, f i ≤ a i) : f =O[l] g := by
   have w741467 : f =O[l] a := by
@@ -44,6 +55,7 @@ theorem v891182 {α β : Type} [MeasurableSpace α] [MeasurableSpace β] [Discre
 theorem w512642 {α β : Type} [MeasurableSpace α] [MeasurableSpace β] [DiscreteMeasurableSpace α]
     [DiscreteMeasurableSpace β] {Z : w131897 → α} (l : Loc Z) (f : α → β) (p : Measure α) [IsProbabilityMeasure p] :
     w514042 (w682678.map fun ω => f (Z ω)) (p.map f) ≤ w514042 (w682678.map Z) p := by
+  have := w_port_map l
   have := w095889 (w682678.map Z) p f
   rwa [v891182 l] at this
 
@@ -70,6 +82,18 @@ def w552288 (R : w913560) (Z : w453644) (z : ℕ → ℝ) (V : τ → w453644) :
 theorem w572891 {Z : w453644} {z} {V : τ → w453644} (h : R.v322820 Z z) (hi : R.w172008 Z V) : w552288 R Z z V := by
   have hs := (w957314.1 h).2.2
   apply w945152 (hi.add hs) (fun _ => w859181 _ _) (Eventually.of_forall fun i => ?_)
+  -- PORT: no `Loc` of `V` here; at our pin a non-measurable `V` maps `w682678` to `0`, where the bound is `0 ≤ _`
+  have : IsProbabilityMeasure (w682678.map (Z i)) := w_port_map ((w957314.1 h).1 i)
+  by_cases hV : AEMeasurable (fun ω β => V β i ω) w682678
+  swap
+  · have h0 : (w682678.map fun ω β => V β i ω) = 0 := Measure.map_of_not_aemeasurable hV
+    have h1 : (w682678.map fun ω => (Z i ω, fun β => V β i ω)) = 0 :=
+      Measure.map_of_not_aemeasurable fun hp => hV hp.snd
+    calc _ = (0 : ℝ) := by simp only [h0, h1, Measure.prod_zero, w883264]
+      _ ≤ _ := add_nonneg (w859181 _ _) (w859181 _ _)
+  have : IsProbabilityMeasure (w682678.map fun ω β => V β i ω) := Measure.isProbabilityMeasure_map hV
+  have : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, fun β => V β i ω)) :=
+    Measure.isProbabilityMeasure_map ((w208564 ((w957314.1 h).1 i)).aemeasurable.prodMk hV)
   set w863079 := w682678.map fun ω β => V β i ω
   have step := w460993 (w682678.map fun ω => (Z i ω, fun β => V β i ω)) ((w682678.map (Z i)).prod w863079)
     ((w631431 (z i)).prod w863079)
@@ -81,12 +105,19 @@ theorem w552288.w276738 {Z : w453644} {z} {V : τ → w453644} (h : w552288 R Z 
     (l' : ∀ β i, Loc (V β i)) (hz : R.w300071 z) : R.v322820 Z z ∧ R.w172008 Z V := by
   have w512847 : R.w045432 fun i => w514042 (w682678.map (Z i)) (w631431 (z i)) := by
     apply w945152 h (fun _ => w859181 _ _) (Eventually.of_forall fun i => ?_)
+    -- PORT: the instances their `Measure.map` gives every map (see `w_port_map`)
+    have : IsProbabilityMeasure (w682678.map fun ω β => V β i ω) := w_port_map (w080701.Loc.v361912 fun β => l' β i)
     have hf := w512642 ((l i).v908891 (w080701.Loc.v361912 fun β => l' β i)) Prod.fst
       ((w631431 (z i)).prod (w682678.map fun ω β => V β i ω))
     rw [Measure.map_fst_prod, measure_univ, one_smul] at hf
     exact hf
   refine ⟨w957314.2 ⟨l, hz, w512847⟩, ?_⟩
   apply w945152 (h.add w512847) (fun _ => w859181 _ _) (Eventually.of_forall fun i => ?_)
+  -- PORT: the instances their `Measure.map` gives every map (see `w_port_map`)
+  have : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, fun β => V β i ω)) :=
+    w_port_map ((l i).v908891 (w080701.Loc.v361912 fun β => l' β i))
+  have : IsProbabilityMeasure (w682678.map (Z i)) := w_port_map (l i)
+  have : IsProbabilityMeasure (w682678.map fun ω β => V β i ω) := w_port_map (w080701.Loc.v361912 fun β => l' β i)
   set w863079 := w682678.map fun ω β => V β i ω
   have step := w460993 (w682678.map fun ω => (Z i ω, fun β => V β i ω)) ((w631431 (z i)).prod w863079)
     ((w682678.map (Z i)).prod w863079)
@@ -102,6 +133,11 @@ theorem w406372 {Z : w131897 → ℤ} {V : w131897 → β} (l : Loc Z) (l' : Loc
     w514042 (w682678.map fun ω => (Z ω + f (V ω), V ω)) ((w631431 z).prod (w682678.map V)) ≤
       w514042 (w682678.map fun ω => (Z ω, V ω)) ((w631431 z).prod (w682678.map V)) +
         (2 * |N| / Real.exp z + w682678.real {ω | N < |(f (V ω) : ℝ)|}) := by
+  -- PORT: the instances their `Measure.map` gives every map (see `w_port_map`)
+  have : IsProbabilityMeasure (w682678.map fun ω => (Z ω + f (V ω), V ω)) :=
+    w_port_map ((l.v908891 l').comp fun c => (c.1 + f c.2, c.2))
+  have : IsProbabilityMeasure (w682678.map fun ω => (Z ω, V ω)) := w_port_map (l.v908891 l')
+  have : IsProbabilityMeasure (w682678.map V) := w_port_map l'
   set g : ℤ × β → ℤ × β := fun c => (c.1 + f c.2, c.2)
   have w623877 := w512642 (l.v908891 l') g ((w631431 z).prod (w682678.map V))
   have w522194 : w514042 (((w631431 z).prod (w682678.map V)).map g) ((w631431 z).prod (w682678.map V)) ≤
@@ -122,6 +158,10 @@ theorem w973018 {α γ : Type} [MeasurableSpace α] [DiscreteMeasurableSpace α]
     (p : Measure α) [IsProbabilityMeasure p] (p' : Measure γ) [IsProbabilityMeasure p'] (f : α → γ) :
     w514042 (w682678.map fun ω => (f (Z ω), V ω)) (p'.prod (w682678.map V)) ≤
       w514042 (w682678.map fun ω => (Z ω, V ω)) (p.prod (w682678.map V)) + w514042 (p.map f) p' := by
+  -- PORT: the instances their `Measure.map` gives every map (see `w_port_map`)
+  have : IsProbabilityMeasure (w682678.map fun ω => (f (Z ω), V ω)) := w_port_map ((l.v908891 l').comp (Prod.map f id))
+  have : IsProbabilityMeasure (w682678.map fun ω => (Z ω, V ω)) := w_port_map (l.v908891 l')
+  have : IsProbabilityMeasure (w682678.map V) := w_port_map l'
   have w623877 := w512642 (l.v908891 l') (Prod.map f id) (p.prod (w682678.map V))
   have w522194 : w514042 ((p.prod (w682678.map V)).map (Prod.map f id)) (p'.prod (w682678.map V)) ≤ w514042 (p.map f) p' := by
     rw [← Measure.map_prod_map _ _ Measurable.of_discrete measurable_id, Measure.map_id]
@@ -136,6 +176,14 @@ theorem w096097 {W X : w131897 → ℤ} {V : w131897 → β} (w271016 : Loc W) (
   have := w772196 (u := Q) (by exact_mod_cast hQ)
   have lq : Loc fun ω => W ω / (Q : ℤ) := w271016.comp (· / (Q : ℤ))
   have w797567 : Loc fun ω => (X ω % (Q : ℤ), V ω) := (l.comp (· % (Q : ℤ))).v908891 l'
+  -- PORT: the instances their `Measure.map` gives every map (see `w_port_map`)
+  have : IsProbabilityMeasure (w682678.map fun ω => ((W ω / (Q : ℤ), X ω % (Q : ℤ)), V ω)) :=
+    w_port_map ((lq.v908891 w797567).comp fun c => ((c.1, c.2.1), c.2.2))
+  have : IsProbabilityMeasure (w682678.map W) := w_port_map w271016
+  have : IsProbabilityMeasure (w682678.map fun ω => (X ω, V ω)) := w_port_map (l.v908891 l')
+  have : IsProbabilityMeasure (w682678.map V) := w_port_map l'
+  have : IsProbabilityMeasure (w682678.map fun ω => W ω / (Q : ℤ)) := w_port_map lq
+  have : IsProbabilityMeasure (w682678.map fun ω => (X ω % (Q : ℤ), V ω)) := w_port_map w797567
   have hind : IndepFun (fun ω => W ω / (Q : ℤ)) (fun ω => (X ω % (Q : ℤ), V ω)) w682678 :=
     hi.comp (φ := (· / (Q : ℤ))) (ψ := Prod.map (· % (Q : ℤ)) id) Measurable.of_discrete Measurable.of_discrete
   have w812489 := w512642 (lq.v908891 w797567) MeasurableEquiv.prodAssoc.symm

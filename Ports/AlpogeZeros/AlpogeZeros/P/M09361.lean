@@ -116,7 +116,9 @@ theorem w190664 (h : w483981 D j p 4 (2 ^ l) s) :
         exact (cut row).mono (by omega)
       · refine (w230929.v394241 (cut hi).w917848 (by simp [w307730, hr])).mono ?_
         cases hi <;> simp [w307730] <;> omega
-    · exact (w230929.v394241 (hG b) (by simp [w307730])).mono (by omega)
+    -- PORT: our `simp` leaves `Fintype.card (Fin 8) = 8` at a `Fintype` instance other than `Fin`'s
+    · exact (w230929.v394241 (hG b) (by simp [w307730]; exact (Fintype.card_congr (Equiv.refl _)).trans (Fintype.card_fin 8))).mono
+        (by omega)
   unfold w230929 at hR
   choose A hA w459112 using hR
   exact ⟨A, ⟨ψ, ht, w459112⟩, hA⟩
