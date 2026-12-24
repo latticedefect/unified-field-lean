@@ -20,6 +20,8 @@ theorem w571092 {w : w883580.w178017} {sc : w816080} {h η : ℝ} {m : ℕ} {k�
   obtain ⟨h1, h2⟩ := hS P hP
   exact ⟨fun Q _ a b => h1 Q a (b.trans w492985), fun q _ a b => h2 q a (b.trans w492985)⟩
 
+-- PORT: at our pin this proof's elaboration runs past 200000 heartbeats.
+set_option maxHeartbeats 800000 in
 theorem w274528 : ∃ c : ℕ, ∀ {w : w883580.w178017} {sc : w816080} {h η : ℝ} {m : ℕ} {k₀ k₁ : ℤ} {lo U zc z : ℝ}
     {σ : Type} [Fintype σ] [DecidableEq σ] {P : σ → w189047} {D R o ε S S₁ w480636 : ℝ} (e j h₀ : ℕ),
     w648824.w841544 sc → sc.e ≤ (sc.T ^ c)⁻¹ → w332475 w sc h η m k₀ k₁ lo (U + 30 * Real.log sc.T) zc →

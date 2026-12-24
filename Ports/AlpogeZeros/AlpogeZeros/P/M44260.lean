@@ -25,7 +25,9 @@ theorem w061648 {w499190 : ℝ≥0} (w378092 : 0 < w499190) {b : ℝ} (hb : 0 < 
   classical
   have w262360 : (0 : ℝ) < w499190 := by exact_mod_cast w378092
   have w789970 : ∀ v, 0 ≤ v599770 v := fun v => by fin_cases v <;> norm_num [v599770, A]
-  have w609089 : ∑ v, v599770 v = 2 := by norm_num [v599770, A, Fin.sum_univ_three]
+  -- PORT: our `norm_num` does not evaluate `![a, b, c] 2`; `Matrix.cons_val_two` and friends do.
+  have w609089 : ∑ v, v599770 v = 2 := by
+    norm_num [v599770, A, Fin.sum_univ_three, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
   have hpos : ∀ μ ∈ U, 0 < μ := fun μ hμ => hb.trans (w455757 hμ).1
   have hUI : U ⊆ Set.Icc b (w499190 : ℝ) := fun μ hμ => ⟨(w455757 hμ).1.le, (w455757 hμ).2⟩
   have w713276 : ∀ x ∈ Set.Icc b (w499190 : ℝ), x ≠ 0 := fun x hx => (hb.trans_le hx.1).ne'

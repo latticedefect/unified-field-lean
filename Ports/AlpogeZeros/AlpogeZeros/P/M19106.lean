@@ -77,7 +77,9 @@ theorem w093727 {κ m N N₁ : ℕ} [NeZero N] [NeZero N₁] (𝓔 : Finset (w53
         Finset.univ.filter fun p : P => N ≤ (p.1.2.2 α).val + (p.2 α).val := by
     intro p hp
     simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hp
-    simpa using hp
+    -- PORT: `simpa` times out synthesizing `Nonempty P` here; the membership is given directly.
+    obtain ⟨α, hα⟩ := hp
+    exact Finset.mem_biUnion.2 ⟨α, Finset.mem_univ _, Finset.mem_filter.2 ⟨Finset.mem_univ _, hα⟩⟩
   have h1 := (Finset.card_le_card hsub).trans Finset.card_biUnion_le
   have h2 : ∀ α : w536022 κ m, ((Finset.univ.filter fun p : P => N ≤ (p.1.2.2 α).val + (p.2 α).val).card : ℝ)
       ≤ N₁ * Fintype.card P / N := by

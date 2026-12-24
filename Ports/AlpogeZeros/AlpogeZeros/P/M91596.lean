@@ -54,6 +54,8 @@ theorem w307822 {w : w883580.w178017} {Pl w776805 : Type} [Fintype Pl] [Fintype 
 def w162893 {σ Pl w776805 : Type} (e : w561867 Pl w776805 σ) : Pl ⊕ w776805 → σ :=
   Sum.elim (fun π => e.up π) (fun i => e (Sum.inr i))
 
+-- PORT: our kernel's check of this proof runs past 200000 heartbeats.
+set_option maxHeartbeats 800000 in
 theorem w799345 {w : w883580.w178017} {σ Pl w776805 : Type} [Fintype σ] [DecidableEq σ] [Fintype Pl] [DecidableEq Pl]
     [Fintype w776805] {e : w561867 Pl w776805 σ} {Q : σ → ℕ} [∀ α, NeZero (Q α)] {a : ℕ} [∀ α, NeZero (e.w342685 a Q α)]
     (w468052 : e.w077896 a Q) (J' : ∀ α, w889322 w (ZMod (e.w342685 a Q α))) (w757713 : ∀ π, w889322 w (ZMod (Q (e.lo π))))

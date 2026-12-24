@@ -198,6 +198,7 @@ theorem v841068 (c₁ : ℕ) : ∃ c₀ : ℕ, ∀ c : ℕ, c₀ ≤ c → ∀ {
       _ ≤ (o + 10 / σ') + ((2 * o) + o + 10 / σ') := by gcongr; exact w137697.trans (by gcongr)
       _ ≤ (sc.T ^ c₁)⁻¹ + 20 / σ' := by
         have : (20 : ℝ) / σ' = 10 / σ' + 10 / σ' := by ring
-        linarith
+        -- PORT: plain `linarith` times out in `whnf` on this context's hypotheses; given the two it uses.
+        linarith only [w190211, this]
 
 end w920300.v307400
