@@ -87,7 +87,8 @@ private theorem w966962 {τ S T : ℝ} (hT : 100 ≤ T) (h0 : 0 ≤ τ) (hτ : �
         rw [this]
         have : (0:ℝ) ≤ 1 / T ^ 2 := by positivity
         have w734877 : 3 * (2 / T ^ 2) + 2 / T ^ 2 = 8 / T ^ 2 := by ring
-        have w089285 : 8 / T ^ 2 ≤ 9 / T ^ 2 := by gcongr; norm_num
+        -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+        have w089285 : 8 / T ^ 2 ≤ 9 / T ^ 2 := by gcongr <;> norm_num
         linarith
     _ = 3 / T := Real.sqrt_sq (by positivity)
 

@@ -274,7 +274,8 @@ theorem w178017.w514595.w061711 {q qc Ω u v' : ℕ} [NeZero q] [NeZero qc] (hq 
       _ = 2 * 10 ^ 7 * X ^ 5 * (800 * S) * (1 / sc.e ^ 2) := by ring
       _ ≤ 2 * 10 ^ 7 * X ^ 5 * (800 * S) * X ^ 2 := by gcongr
       _ = 32 * 10 ^ 10 * X ^ 9 := by rw [w677583]; ring
-      _ ≤ 10 ^ 13 * X ^ 9 := by gcongr; norm_num
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+      _ ≤ 10 ^ 13 * X ^ 9 := by gcongr <;> norm_num
   set S₁ := sc.G + 10 * sc.T / sc.e + 4 with hS₁
   have w331329 : S₁ ≤ 15 * X ^ 2 := by linarith
   have w107420 : 4 ≤ S₁ := by
@@ -322,7 +323,8 @@ theorem w178017.w514595.w061711 {q qc Ω u v' : ℕ} [NeZero q] [NeZero qc] (hq 
       _ = 10 ^ 8 * X ^ 5 * (800 * S') * (1 / sc.e ^ 2) := by ring
       _ ≤ 10 ^ 8 * X ^ 5 * (800 * S') * X ^ 2 := by gcongr
       _ = 32 * 10 ^ 11 * X ^ 9 := by rw [w177208]; ring
-      _ ≤ 10 ^ 13 * X ^ 9 := by gcongr; norm_num
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+      _ ≤ 10 ^ 13 * X ^ 9 := by gcongr <;> norm_num
   have hdist := w.w761885 hx₁ hx₂ w522544 w672147 w672147 w382530 sc.ω hfin (by linarith)
   rw [w447733] at hdist
   linarith

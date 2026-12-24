@@ -111,3 +111,36 @@ round 72: 6 tried, 6 built, 1195/6408 built, 9 set aside, 12 s, lowest available
 round 73: 6 tried, 5 built, 1200/6408 built, 10 set aside, 10 s, lowest available 19749 MB, 1620 s total
 round 74: 6 tried, 6 built, 1206/6408 built, 10 set aside, 17 s, lowest available 19112 MB, 1637 s total
 round 75: 6 tried, 6 built, 1212/6408 built, 9 set aside, 9 s, lowest available 20104 MB, 1646 s total
+round 76: 6 tried, 6 built, 1218/6408 built, 9 set aside, 17 s, lowest available 19133 MB, 1663 s total
+round 77: 6 tried, 6 built, 1224/6408 built, 9 set aside, 12 s, lowest available 18840 MB, 1675 s total
+round 78: 6 tried, 5 built, 1229/6408 built, 10 set aside, 21 s, lowest available 18039 MB, 1712 s total
+round 79: 6 tried, 6 built, 1235/6408 built, 10 set aside, 10 s, lowest available 16604 MB, 1722 s total
+round 80: 6 tried, 6 built, 1241/6408 built, 10 set aside, 15 s, lowest available 16937 MB, 1737 s total
+round 81: 6 tried, 6 built, 1247/6408 built, 10 set aside, 10 s, lowest available 16912 MB, 1748 s total
+round 82: 6 tried, 6 built, 1253/6408 built, 10 set aside, 13 s, lowest available 17253 MB, 1761 s total
+round 83: 6 tried, 6 built, 1259/6408 built, 10 set aside, 16 s, lowest available 16929 MB, 1777 s total
+  repair: zero-case fix P/M77634.lean [159]
+round 84: 6 tried, 5 built, 1264/6408 built, 11 set aside, 12 s, lowest available 18662 MB, 1806 s total
+round 85: 6 tried, 6 built, 1270/6408 built, 10 set aside, 12 s, lowest available 16895 MB, 1818 s total
+round 86: 6 tried, 6 built, 1276/6408 built, 10 set aside, 10 s, lowest available 16664 MB, 1829 s total
+round 87: 6 tried, 6 built, 1282/6408 built, 10 set aside, 9 s, lowest available 16619 MB, 1837 s total
+round 88: 6 tried, 6 built, 1288/6408 built, 10 set aside, 9 s, lowest available 16842 MB, 1847 s total
+round 89: 6 tried, 6 built, 1294/6408 built, 10 set aside, 11 s, lowest available 17719 MB, 1858 s total
+round 90: 6 tried, 6 built, 1300/6408 built, 10 set aside, 10 s, lowest available 18698 MB, 1868 s total
+round 91: 6 tried, 6 built, 1306/6408 built, 10 set aside, 10 s, lowest available 18596 MB, 1878 s total
+round 92: 6 tried, 6 built, 1312/6408 built, 10 set aside, 11 s, lowest available 18427 MB, 1889 s total
+round 93: 6 tried, 6 built, 1318/6408 built, 10 set aside, 10 s, lowest available 18492 MB, 1898 s total
+round 94: 6 tried, 6 built, 1324/6408 built, 10 set aside, 9 s, lowest available 18391 MB, 1908 s total
+round 95: 6 tried, 6 built, 1330/6408 built, 10 set aside, 10 s, lowest available 18434 MB, 1917 s total
+round 96: 6 tried, 6 built, 1336/6408 built, 10 set aside, 11 s, lowest available 17397 MB, 1929 s total
+round 97: 6 tried, 5 built, 1341/6408 built, 11 set aside, 11 s, lowest available 17505 MB, 1958 s total
+round 98: 6 tried, 5 built, 1346/6408 built, 12 set aside, 12 s, lowest available 16747 MB, 1987 s total
+round 99: 6 tried, 6 built, 1352/6408 built, 12 set aside, 10 s, lowest available 17008 MB, 1997 s total
+round 100: 6 tried, 6 built, 1358/6408 built, 12 set aside, 16 s, lowest available 16919 MB, 2013 s total
+round 101: 6 tried, 6 built, 1364/6408 built, 12 set aside, 10 s, lowest available 17890 MB, 2023 s total
+round 102: 6 tried, 6 built, 1370/6408 built, 12 set aside, 13 s, lowest available 18039 MB, 2036 s total
+round 103: 6 tried, 6 built, 1376/6408 built, 12 set aside, 11 s, lowest available 17779 MB, 2048 s total
+round 104: 6 tried, 6 built, 1382/6408 built, 12 set aside, 10 s, lowest available 17869 MB, 2057 s total
+round 105: 6 tried, 6 built, 1388/6408 built, 12 set aside, 11 s, lowest available 17683 MB, 2068 s total
+  repair: pattern edit P/M14576.lean
+round 106: 6 tried, 5 built, 1393/6408 built, 13 set aside, 11 s, lowest available 17645 MB, 2097 s total

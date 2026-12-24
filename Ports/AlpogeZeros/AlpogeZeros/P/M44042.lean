@@ -41,24 +41,28 @@ private lemma size {c c' C j κ W T n k a a' q₁ q₂ p p' : ℕ} (hκ : κ ≤
   have h₁ : q₁ * (n + 1) ≤ 2 * c * ((j + 1) ^ 4 * W * (n + T + 1)) :=
     calc _ ≤ c * (j + 1) ^ 1 * (2 * W) * (n + T + 1) := by
           rw [pow_one]; exact Nat.mul_le_mul (hq₁.trans (Nat.mul_le_mul_left _ hp)) hU
-      _ ≤ c * (j + 1) ^ 4 * (2 * W) * (n + T + 1) := by gcongr; norm_num
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+      _ ≤ c * (j + 1) ^ 4 * (2 * W) * (n + T + 1) := by gcongr <;> norm_num
       _ = _ := by ring
   have h₂ : c * (j + 1) ^ 2 * (p * a) * (n + 1 + k + j + 1) ≤ 2 * c * (C + 4) * ((j + 1) ^ 4 * W * (n + T + 1)) :=
     calc _ ≤ c * (j + 1) ^ 4 * (2 * W) * ((C + 4) * (n + T + 1)) := by
-          gcongr; norm_num
+          -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+          gcongr <;> norm_num
       _ = _ := by ring
   have h₃ : q₂ * (n + 1) ≤ 2 * c ^ 2 * ((j + 1) ^ 4 * W * (n + T + 1)) :=
     calc _ ≤ c ^ 2 * (j + 1) ^ 2 * (2 * W) * (n + T + 1) := by
           refine Nat.mul_le_mul (hq₂.trans ?_) hU
           calc c * (j + 1) * (p * (c * (j + 1) * a)) = c ^ 2 * (j + 1) ^ 2 * (p * a) := by ring
             _ ≤ _ := Nat.mul_le_mul_left _ hp
-      _ ≤ c ^ 2 * (j + 1) ^ 4 * (2 * W) * (n + T + 1) := by gcongr; norm_num
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+      _ ≤ c ^ 2 * (j + 1) ^ 4 * (2 * W) * (n + T + 1) := by gcongr <;> norm_num
       _ = _ := by ring
   have h₄ : c * (j + 1) ^ 2 * (p * (c * (j + 1) * a)) * (n + 1 + k + j + 1) ≤
       2 * c ^ 2 * (C + 4) * ((j + 1) ^ 4 * W * (n + T + 1)) :=
     calc _ = c ^ 2 * (j + 1) ^ 3 * (p * a) * (n + 1 + k + j + 1) := by ring
       _ ≤ c ^ 2 * (j + 1) ^ 4 * (2 * W) * ((C + 4) * (n + T + 1)) := by
-          gcongr; norm_num
+          -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+          gcongr <;> norm_num
       _ = _ := by ring
   have h₅ : c' * (κ + 1) * (p' * (C * (j + 1) ^ 2 * a')) * (n + k + κ + 1) ≤
       2 * c' * C * (C + 4) * ((j + 1) ^ 4 * W * (n + T + 1)) :=

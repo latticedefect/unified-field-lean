@@ -157,6 +157,8 @@ theorem w513030 [IsAlgClosed K] {w : RatFunc K ⊗[K] M.W}
     (hw : ∀ c : K, w ∈ w882759 (c : OnePoint K) (⊤ : Submodule K M.W)) : ∃ e y, w = v602423 K e y := by
   have hc : ∀ u, u ∈ clear (w657597.const (⊤ : M.Sub Unit)).sat.mul := fun u => by
     induction u with
+    -- PORT: our `TensorProduct` induction has a `zero` case
+    | zero => simp
     | tmul r x =>
       have h1 : (1 : RatFunc K) ⊗ₜ x ∈ clear (w657597.const (⊤ : M.Sub Unit)).sat.mul :=
         ⟨1, one_ne_zero, 1, fun _ => x, by rw [w657597.w951173]; exact Submodule.mem_top, by simp [w015062]⟩

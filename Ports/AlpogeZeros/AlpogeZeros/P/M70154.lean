@@ -168,7 +168,8 @@ theorem w379299.w094047 [Fintype K] (h : W.w163708 V dec enc) (h1 : card V.w2296
   have e2 : s * (b + 13) ≤ (s + 2 ^ b) * (13 * (b + 1) ^ 3) := Nat.mul_le_mul (by omega) (by omega)
   calc s * (b + 13) + w630736 s b ≤ (s + 2 ^ b) * (13 * (b + 1) ^ 3) + w630736 s b := by gcongr
     _ = 24013 * ((s + 2 ^ b) * (b + 1) ^ 3) := by unfold w630736; ring
-    _ ≤ 10 ^ 5 * ((s + 2 ^ b) * (b + 1) ^ 3) := by gcongr; norm_num
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+    _ ≤ 10 ^ 5 * ((s + 2 ^ b) * (b + 1) ^ 3) := by gcongr <;> norm_num
     _ = _ := by ring
 end
 

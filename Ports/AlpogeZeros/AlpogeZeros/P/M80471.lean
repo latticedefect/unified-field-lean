@@ -66,7 +66,8 @@ private theorem w879161 {w : w883580.w178017} {sc : w816080} {Θ : ℝ} {κ m : 
           gcongr
       _ = 100 * Θ * ((Fintype.card (w536022 κ m) + 1 : ℕ) : ℝ) * (((1 : ℝ≥0) : ℝ) * (sc.T ^ 2)⁻¹) := by ring
       _ ≤ 1 / sc.T := he1
-      _ ≤ 100 / sc.T := by gcongr; norm_num
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+      _ ≤ 100 / sc.T := by gcongr <;> norm_num
 
 private theorem w322953 {w201609 : ℝ} {w : w883580.w178017} {sc : w816080} {Θ : ℝ} {κ m : ℕ} {ϖ : ℝ≥0} {R : ℕ}
     {Q : Fin (m + 1) → ℕ} [∀ i, NeZero (Q i)] {a : ℕ → ℝ → ℝ≥0} (J : ∀ i, w.w514595 sc (Q i) a)

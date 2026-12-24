@@ -38,7 +38,8 @@ theorem w745615 {T G Λ δ S N c : ℝ} (hT : (1000000 : ℝ) ≤ T) (hc : 0 < c
       _ = 32008 * (N ^ 2 * (S ^ 3 * T ^ 3)) := by ring
       _ ≤ 32008 * ((2 * (G ^ 2 * T ^ 2)) ^ 2 * ((21 * (G ^ 3 * T ^ 2)) ^ 3 * T ^ 3)) := by gcongr
       _ = 1185704352 * (G ^ 13 * T ^ 13) := by ring
-      _ ≤ 2 * 10 ^ 9 * (G ^ 13 * T ^ 13) := by gcongr; norm_num
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+      _ ≤ 2 * 10 ^ 9 * (G ^ 13 * T ^ 13) := by gcongr <;> norm_num
   have hfin : 2 * 10 ^ 9 * (G ^ 13 * T ^ 13) * (2 * c) ≤ G ^ 20 * T ^ 400 := by
     have g1 : G ^ 13 ≤ G ^ 20 := pow_le_pow_right₀ hG (by norm_num)
     have t2 : 4 * 10 ^ 9 * T ^ 14 ≤ T ^ 400 := by

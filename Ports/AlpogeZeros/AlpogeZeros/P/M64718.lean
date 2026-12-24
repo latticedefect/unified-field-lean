@@ -48,7 +48,8 @@ lemma w862380.w517605 {c : w865836 → w559729 ⊕ w536022 → F} (h : w266442 �
       funext q
       obtain ⟨b, p⟩ := q
       by_cases hb : c b fail = 1
-      · have hi := hp ⟨v857391 (fun b => c b fail = 1) b, (w860225 (S := fun b => c b fail = 1) hb).trans_le (by convert h.w117086)⟩
+      -- PORT: our `convert` leaves the instance goal `Nat.instPreorder.toLE = instLENat`
+      · have hi := hp ⟨v857391 (fun b => c b fail = 1) b, (w860225 (S := fun b => c b fail = 1) hb).trans_le (by convert h.w117086 <;> try with_reducible_and_instances rfl)⟩
         simp only [w329456 (S := fun b => c b fail = 1) hb] at hi
         simp [hb, hi]
       · simp [hb, h0 (b, p) hb]

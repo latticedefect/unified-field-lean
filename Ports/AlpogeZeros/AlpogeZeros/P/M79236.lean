@@ -84,7 +84,8 @@ theorem w746604 (hT : w648824.w841544 sc) {τ' : ℝ} (hτ : 0 < τ') (w925897 :
   refine v052466.w953472.mono sc.ω hM ?_ ?_
   · rw [he]
     have : (0 : ℝ) ≤ 124 / sc.T := by positivity
-    have h2 : (2 : ℝ) / sc.T ≤ 124 / sc.T := by gcongr; norm_num
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+    have h2 : (2 : ℝ) / sc.T ≤ 124 / sc.T := by gcongr <;> norm_num
     linarith
   rintro P w572634 ⟨⟨g1, g2⟩, rr⟩
   set m : ℕ := (P : ℕ) ^ sc.n with w358442
@@ -151,7 +152,8 @@ theorem w746604 (hT : w648824.w841544 sc) {τ' : ℝ} (hτ : 0 < τ') (w925897 :
   have c1 : dist i' a' = dist a' i' := dist_comm _ _
   have w915672 : dist j b = dist b j := dist_comm _ _
   have w383179 : dist w290106 w271790 = dist w271790 w290106 := dist_comm _ _
-  have w387345 : (2 : ℝ) / sc.T ≤ 124 / sc.T := by gcongr; norm_num
+  -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+  have w387345 : (2 : ℝ) / sc.T ≤ 124 / sc.T := by gcongr <;> norm_num
   have w735590 : (0 : ℝ) < sc.T := by linarith
   set R' := w.A.w420401 P (ξ.Y (fun o => w961946 (A o) (X o)) ⊞₂
       (w889322.w883630 (w889322.v361912 fun _ : σ => w889322.w780036 θ) y).Y X) with hR'

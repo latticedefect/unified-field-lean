@@ -50,6 +50,8 @@ EDITS = [
     ('P/M29129.lean', "      convert Differentiable.finset_prod (u := Finset.univ) (fun i _ => (w943557 i).pow (k i)) using 1\n      ext s",
      "      convert Differentiable.finset_prod (u := Finset.univ) (fun i _ => (w943557 i).pow (k i)) using 1\n      all_goals try with_reducible_and_instances rfl\n      ext s",
      "our `convert` leaves instance goals (`Complex.addCommGroup = …`)"),
+    ('P/M64718.lean', '(by convert h.w117086)⟩', '(by convert h.w117086 <;> try with_reducible_and_instances rfl)⟩',
+     "our `convert` leaves the instance goal `Nat.instPreorder.toLE = instLENat`"),
     ('P/M17649.lean', '(by unfold wt at hS; convert hS)', '(by unfold wt at hS; convert hS <;> try with_reducible_and_instances rfl)',
      "our `convert` leaves the instance goal `Nat.instPreorder.toLE = instLENat`"),
     ('P/M30363.lean', "  show logDeriv ((fun w => ∏ i, (w - ρ i)) * g) z = _\n  rw [logDeriv_mul z", "  rw [logDeriv_mul z",
@@ -63,6 +65,7 @@ EDITS = [
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
 REGEX_EDITS = [
+    (r'(?<=\bgcongr); norm_num$', ' <;> norm_num', 'our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed'),
     (r'(?<![\w.])EventuallyEqSet\.countable_iUnion\b', 'EventuallyEq.countable_iUnion',
      'their `EventuallyEqSet.countable_iUnion` is our `EventuallyEq.countable_iUnion`'),
     (r'(?<![\w.])TensorProduct\.inductionOn\b', 'TensorProduct.induction_on',

@@ -115,7 +115,8 @@ theorem w779608 (hT : (10 : ℝ) ^ 5000 ≤ sc.T) :
   have w911673 : (6 : ℝ) ≤ sc.T ^ (657 / 48600 : ℝ) := by
     have a1 : (6 : ℝ) ^ (100 : ℕ) ≤ sc.T := by
       refine le_trans ?_ hT
-      calc (6 : ℝ) ^ (100 : ℕ) ≤ 10 ^ (100 : ℕ) := by gcongr; norm_num
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+      calc (6 : ℝ) ^ (100 : ℕ) ≤ 10 ^ (100 : ℕ) := by gcongr <;> norm_num
         _ ≤ 10 ^ (5000 : ℕ) := pow_le_pow_right₀ (by norm_num) (by norm_num)
     have a2 : (6 : ℝ) = ((6 : ℝ) ^ (100 : ℕ)) ^ ((100 : ℕ) : ℝ)⁻¹ :=
       (Real.pow_rpow_inv_natCast (by norm_num) (by norm_num)).symm

@@ -13,7 +13,8 @@ theorem w426590 {T : ℝ} (hT : (10 : ℝ) ^ 5000 ≤ T) : 1000 ≤ Real.log T :
   have h3 : Real.exp 1 ≤ 3 := le_of_lt (lt_trans Real.exp_one_lt_d9 (by norm_num))
   calc Real.exp 1000 = Real.exp 1 ^ 1000 := by rw [← Real.exp_nat_mul]; norm_num
     _ ≤ 3 ^ 1000 := by gcongr
-    _ ≤ 10 ^ 1000 := by gcongr; norm_num
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+    _ ≤ 10 ^ 1000 := by gcongr <;> norm_num
     _ ≤ 10 ^ 5000 := pow_le_pow_right₀ (by norm_num) (by norm_num)
 
 theorem w680414 {T Θ : ℝ} (hΘ : 100 ≤ Θ) (w671688 : Θ ^ (10 ^ 6 : ℕ) ≤ T ^ (1 / 10 ^ 5 : ℝ)) :

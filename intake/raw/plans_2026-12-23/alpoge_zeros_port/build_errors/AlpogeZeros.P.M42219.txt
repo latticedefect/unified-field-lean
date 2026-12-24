@@ -87,4 +87,4 @@ hO :
       L y.1 *
           (v777704 (∀ (j : ℕ × Bool), ∑ q, w361913 w501155 (y.2.1 q) j ≤ p.σ) * ∏ q, M (y.2.1 q) (y.1 q) (y.2.2 q)) *
         ∑ st, v777704 (w528058 p.σ st) * ∏ u, g (y.2.1 u.1) (y.1 u.1) (y.2.2 u.1) u.2 (st u)
-guard: lowest available 21733 MB, 6 s, done
+guard: lowest available 18848 MB, 11 s, done
