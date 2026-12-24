@@ -3737,6 +3737,7 @@ import Vendor.Whole.Dec23.CubeGlue.ColourSum
 import Vendor.Whole.Dec23.CubeGlue.CubeFlux
 import Vendor.Whole.Dec23.CubeGlue.FluxSum
 import Vendor.Whole.Dec23.DeuringBridge.DeuringEnd
+import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 import Vendor.Whole.Dec23.ErhFill.ErhFill
 import Vendor.Whole.Dec23.KroneckerFill.KroneckerFill
 import Vendor.Whole.Dec23.OneBox.BoxFlux

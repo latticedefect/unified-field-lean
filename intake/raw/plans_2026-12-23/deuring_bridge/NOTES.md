@@ -2,8 +2,8 @@
 
 Tom, 2026-12-23: "Start item 9, the Deuring bridge" (item 9 of `dag/plans/2026-12-23_priorities.md`).
 
-Lean in the tree: `Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (`Vendor.Whole.Dec23.DeuringBridge.DeuringEnd`,
-namespace `RH.OggShtuka`), 9 theorems, standard axioms (`Axioms.lean`, `axioms.out`).
+Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axioms.out`):
+`Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems) and `DeuringFrobenius.lean` (24 theorems, Tom: "Build it").
 
 ## What it proves
 
@@ -25,10 +25,36 @@ namespace `RH.OggShtuka`), 9 theorems, standard axioms (`Axioms.lean`, `axioms.o
   `oggRings_of_deuring` with `DeuringEnd` discharged).
 - `deuring_both_ways`: the capstone (maximal orders exist, `DeuringEvery`, `DeuringEnd`).
 
+## Deuring's Frobenius criterion (`DeuringFrobenius.lean`)
+
+Over `κ` algebraically closed and algebraic over `𝔽_p`, for a supersingular `X`: `j(X)^p = j(X)` iff `End(X)` contains
+`√−p`, at every odd `p` with a definite algebra ramified exactly at `p` (`deuringFrobenius_of_flt`), so at every
+`p ≡ 3 mod 4` and every odd `p ≡ 2 mod 3` (`deuringFrobenius_three_mod_four`, `deuringFrobenius_two_mod_three`); the
+converse `√−p ⇒ j^p = j` at every such `p` including `2` (`j_frob_of_sqrtNeg`). The inputs are the Fermat tree's
+theorems in the record, not new isogeny theory:
+
+- `[p] = ε ∘ Frob ∘ Frob` for a supersingular curve, `ε` a rational isomorphism;
+- the kernel ideal of Frobenius is `P = {h ∈ Λ : p ∣ nrd h}`;
+- `β² + q = tβ` with `p ∣ q`, `p ∤ t` gives a point of order `p`;
+- Frobenius is rational, rational maps compose, points are divisible;
+- with `DeuringEnd` for the matching with a maximal order, and the Čerednik–Drinfeld matching for the converse.
+
+Forward: `j^p = j` gives a change of variables `μ : X^{(p)} ≅ X` (rational, inverse rational:
+`exists_rational_iso_of_j_eq`); `φ = μ ∘ Frob` lies in `P`; `ψ = ε ∘ Frob ∘ μ⁻¹` has `ψφ = p`, so `nrd θ(φ) ∣ p²`; an
+element of `P` of norm exactly `p` rules out `p²`; the trace `t` of `θ(φ)` is divisible by `p` (else a point of order
+`p`) and `t² < 4p` (definite), so `t = 0` for `p ≥ 5`; at `p = 3`, `t = ±3` and `(2φ − t)² = −3`.
+Converse: `φ² = −p` puts `θ(φ)` in `P`, so `φ = β ∘ Frob` (`frob_factor_of_sq`); `τ = Frob ∘ β` on `X^{(p)}` has
+`τ² = −p`, so `τ = β₁ ∘ Frob`; with `Frob ∘ Frob = ε' ∘ [p]`, `β₁ ∘ ε'` and `−β` are inverse rational maps; the
+matching's classes (`RH.CdData.classSet_eq_of_kernelIdealSet`) then put `X^{(p)}` and `X` at one place, so
+`j(X)^p = j(X)`.
+
 ## What item 9 still needs
 
-- `DeuringFrobenius` (`j^p = j` iff the endomorphism ring contains `√−p`) is still a node: it needs an endomorphism of
-  degree `p` of a supersingular curve to factor through Frobenius, isogeny theory the tree does not have.
+- `RH.OggShtuka.DeuringFrobenius` as stated quantifies over every algebraically closed `κ` of characteristic `p`; the
+  theorem here takes `κ` algebraic over `𝔽_p` (where `DeuringEnd` and the matching live). The Ogg doors use it at
+  `AlgebraicClosure (ZMod p)`.
+- The forward direction at `p = 2` (the trace can be `±2`; a trace-zero element of norm `2` needs more of the order).
+- A definite algebra ramified exactly at `p` for the primes `p ≡ 1 mod 12` not covered by the record's algebras.
 - Deuring's reduction criterion for CM curves (a curve with CM by `K` is supersingular at `p` exactly when `p` does not
   split in `K`), which the four CM epochs of `CMEpochs` need (priorities item 7), is not this theorem and is not built.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.
