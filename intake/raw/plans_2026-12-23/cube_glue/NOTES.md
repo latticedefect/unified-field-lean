@@ -12,6 +12,28 @@ and on the characters of `YMCentre.Toy2D`.
 
 `χ_k` of the holonomy of a face is read as `k` units of flux through it.
 
+## What the record had before this folder
+
+Tom, 2026-12-23: "pretty sure we have all of this". The searches made before building were by too few names and missed most of the following, all in
+`ym_gap` (`.lake/ym_gap/YMGap/`; `Z2Torus`, `CycleCount`, `SectorCyclesQ` and `ZNDuality` also in `intake/raw/ym_gap_wick_2026-12-14/YMGap/`), which is not in the built tree.
+
+| Here | Before |
+|---|---|
+| `faceCode` over `ℤ/2`, `planeWord_mem`, `wrap_plane` | `Z2Torus`: the 2-cycles `kerT (d1 n)`, `torus_mem_kerT`, `cotorus_dot_torus`; `Z2Vacua.coset_injective`: the 64 classes are distinct modulo cubes; `Z2FluxFano`: the classes as 't Hooft's twists |
+| the dimension `3L⁴ + 3` (quick test here) | a theorem over `ℤ/2`: `CycleCount.card_kerT`, `2^(3V + 3)` 2-cycles for any four periods |
+| `codeword_decomp` over `ℤ/2` | not found as a statement, but it follows from those counts |
+| signs, `ℤ/N` | `SectorCyclesQ` (signed coboundaries and 2-cycles for every `q`), `ZNDuality` |
+| `merge`, `cap_up`, the value `1/d⁴` of a cube in the defining representation | `SphereFusion.integral_fuse` and `SphereRun.Chain.value`: links fused one by one, for any gauge group with only scalar commutant; a cube is a case of it that is not written there |
+| `neutral`, `colour_conserved` | `SphereValue.integral_prodTr_eq_zero`: the centre kills a product of traces with the wrong net use of a link |
+| `quark_irr` | `SpecialUnitary.scalarCommutant_suGauge` |
+| baryon, meson and two quarks modulo three | the thesis's `GaugeGroupFCC` (`baryon_triality`, `meson_triality`), as arithmetic |
+| the tetracode's weights, `4·6 + 8·27 = 240` | the thesis's `SpinlessBootstrap`, as arithmetic; the first copy of `A₂` in `E₈` and its pairing with the rest: `RH.WallFlux` |
+
+Not found before, by the names in the search above and `tetracode`, `A₂⁴`, `SU(3)⁴`, glue, triality, baryon, Schur, Peter–Weyl, Bianchi, 2-cycle, toric, winding, 't Hooft, genus:
+the decomposition over every ring and its use for the colour of `SU(N)` (`codeword_decomp`, `colour_pattern`); the cube for any irreducible flux and for unequal ones
+(`cube_flux`, `cube_colour`); cubes that share a face (`four_cubes`, `three_cubes_baryon`); `flux_sum`, `colour_sum`; the integral `baryon`; `e8_glue`, `roots_states`,
+`centre_invisible`. Everything of this folder is stated on the tree's `StatementsV3` lattice, `ym_gap` on OpenAI's.
+
 ## What is proved for `SU(2)`
 
 | Theorem | Statement |
@@ -76,7 +98,7 @@ The proof (`div_lift3`, `fill_mem`): a word that obeys the rule can be slid alon
 and the others are gathered at one height. After the four directions only the six planes are left (`flat_eq`).
 
 `scratch/lattice_code.py`, `.out`: quick test, not a receipt. For `L = 2, 3` modulo 2 and 3 the code has dimension `3L⁴ + 3` and the cubes span `3L⁴ − 3`. The
-dimensions are not in Lean. As a code with six wrapped classes on the faces of the 4D torus it is, as far as known here, the 4D toric code of the literature; that
+dimensions are not in this folder; over `ℤ/2` the count is `CycleCount.card_kerT` of `ym_gap`. As a code with six wrapped classes on the faces of the 4D torus it is, as far as known here, the 4D toric code of the literature; that
 was not looked up.
 
 Against the record's codes: the Hamming and Golay codes are doubly even and a cube has weight six, so this code is in neither.
@@ -120,5 +142,5 @@ colour outwards, with one face reversed, and the three integrals at a face.
 Searched before starting: `bianchi`, `character expansion`, `spin foam`, `intertwin`, `6j`, `clebsch`, `fusion` over `*.lean` in `Vendor/` and `intake/raw/`
 and over the notes, `STATE.md`, `YM_MAP.md`, `docs/`, and theorem names with `cube`. For colour: `SU(3)`, `su3`, `colour`, `color`, `triality`, `baryon`, `quark`, `gluon`,
 `schur`, `peter-weyl`, `irrep`, `commutant` over the same places. Found: `scalarCommutant_suGauge` (above), the centre `centreSU3` of `RH.HeckeGauge`, the
-clock and shift of `RH.WallFlux`, the `SU(3)` torus of `RH.SU3Torus`; no Schur orthogonality or cube of `SU(3)`. For `SU(2)`: `RH.ClassGaugeBridge.clebschGordan` (the rule for one factor
-`χ₁`), Schultz's 2D character expansion; no cube of `SU(2)` faces.
+clock and shift of `RH.WallFlux`, the `SU(3)` torus of `RH.SU3Torus`; no Schur orthogonality for a general flux of `SU(3)`; the fusion of links for the defining representation is in `ym_gap` (first section). For `SU(2)`: `RH.ClassGaugeBridge.clebschGordan` (the rule for one factor
+`χ₁`), Schultz's 2D character expansion; the cubes and cycles of `ym_gap` were missed (first section).
