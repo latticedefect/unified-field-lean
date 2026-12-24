@@ -4,6 +4,7 @@ import Vendor.Whole.Dec23.FltInputs.CorrespondenceSingle
 import Vendor.Whole.Dec23.FltInputs.DegeneracyIntegral
 import Vendor.Whole.Dec23.FltInputs.PrincipalRoof
 import Vendor.Whole.Dec23.FltInputs.FromFlt
+import Vendor.Whole.Dec23.FltInputs.EveryLevel
 
 #print axioms RH.FltInputs.valuationSubring_isAlgClosed_residueField_of_isAlgClosed
 #print axioms RH.FltInputs.valuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat
@@ -32,6 +33,7 @@ import Vendor.Whole.Dec23.FltInputs.FromFlt
 #print axioms RH.FltInputs.modularCurve_frobeniusQuadratic_JZero
 #print axioms RH.FltInputs.modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
 #print axioms RH.FltInputs.modularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC
+#print axioms RH.FltInputs.ramanujan_every_level
 
 -- each theorem's type is exactly its input
 example : RHIntake.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0} :=
@@ -80,3 +82,6 @@ example : RHIntake.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushfo
   RH.FltInputs.modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
 example : RHIntake.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC :=
   RH.FltInputs.modularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC
+
+-- the door applied: its binders, with no FLT input among them
+#check @RH.FltInputs.ramanujan_every_level

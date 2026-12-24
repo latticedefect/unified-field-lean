@@ -48,7 +48,9 @@ Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
 
 ## Open: none
 
-All 16 that were open are now proved (table above). The lists below are what was recorded for each while it was open.
+All 16 that were open are now proved (table above). `RH.FltInputs.ramanujan_every_level` (`EveryLevel.lean`) supplies
+the nineteen of them that `RH.FLTRamanujan.Levels.ramanujan_every_level_vendored` takes, so that theorem holds with no FLT
+hypothesis. The lists below are what was recorded for each while it was open.
 
 ### Deuring and Čerednik–Drinfeld
 

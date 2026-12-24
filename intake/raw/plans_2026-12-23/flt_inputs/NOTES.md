@@ -11,6 +11,11 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
   `ringHom_isIntegral_of_adjoin`.
 - `PrincipalRoof.lean`: principal divisors on the degeneracy curve, through `Vendor/FLT`'s separability of `j(q^m)` and
   `Vendor/P2M`'s `hasPrincipalDivisors_of_transcendental_of_isSeparable`.
+- `EveryLevel.lean`: `RH.FltInputs.ramanujan_every_level`, which is `RH.FLTRamanujan.Levels.ramanujan_every_level_vendored`
+  with its nineteen FLT inputs supplied by the theorems here: for every prime `p`, a place `A` of `ℚ̄` over `p` and a prime
+  `ℓ ≠ p` with both degeneracy maps of level 1 integral, a half-step family on the supersingular places of level 1 with the
+  transposed supersingular Hecke matrix as counts and the inverse widths as masses satisfies the Ramanujan bound
+  `Σ mᵢ (Σⱼ cᵢⱼ uⱼ)² ≤ 4ℓ Σ mᵢ uᵢ²` on observables of weighted sum zero. No FLT hypothesis.
 - `FromFlt.lean`: supersingular places finite and nonempty, their widths at least 1, Galois commuting with Hecke on
   `J₀(N)`, the Hecke operators on `J₀(N)` commuting, the `q`-expansion function field of `Γ₀(M)`, reduction mod `ℓ`
   carrying a Frobenius at `ℓ` to the Frobenius mod `ℓ`, the reduction inputs mod `ℓ` and injectivity on prime-to-`ℓ` torsion,
