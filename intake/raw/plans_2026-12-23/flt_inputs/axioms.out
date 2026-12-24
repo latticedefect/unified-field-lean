@@ -29,4 +29,7 @@
  Classical.choice,
  Quot.sound]
 'RH.FltInputs.modularCurve_heckeOperatorsCommuteBar' depends on axioms: [propext, Classical.choice, Quot.sound]
-guard: lowest available 15938 MB, 6 s, done
+'RH.FltInputs.modularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+guard: lowest available 7583 MB, 17 s, done

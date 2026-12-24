@@ -22,6 +22,7 @@ import Vendor.Whole.Dec23.FltInputs.FromFlt
 #print axioms RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
 #print axioms RH.FltInputs.modularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
 #print axioms RH.FltInputs.modularCurve_heckeOperatorsCommuteBar
+#print axioms RH.FltInputs.modularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt
 
 -- each theorem's type is exactly its input
 example : RHIntake.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0} :=
@@ -50,3 +51,5 @@ example : RHIntake.FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modul
   RH.FltInputs.modularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
 example : RHIntake.FLTInputs.ModularCurve_heckeOperatorsCommuteBar :=
   RH.FltInputs.modularCurve_heckeOperatorsCommuteBar
+example : RHIntake.FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt :=
+  RH.FltInputs.modularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt

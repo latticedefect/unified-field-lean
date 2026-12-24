@@ -14,7 +14,7 @@ disk, so their import lines were unknown; they are now fetched (last section), a
   input in its depth-first walk (new nodes below the input), or names that share its stem. None of them is established
   as an import of the input.
 
-## Proved here: 14 of 24, each a theorem with exactly the input's type and no hypothesis
+## Proved here: 15 of 24, each a theorem with exactly the input's type and no hypothesis
 
 Axioms are in `axioms.out` (`lake env lean Axioms.lean`). Each line reads `[propext, Classical.choice, Quot.sound]`.
 Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
@@ -34,11 +34,12 @@ Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
 | `ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar` | `RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar` | same | its `ModularCurve.smulCommClass_JZero_of_heckeOperatorsCommuteBar` |
 | `ModularCurve_heckeOperatorsCommuteBar` | `RH.FltInputs.modularCurve_heckeOperatorsCommuteBar` | `.../FromFlt.lean` | its `ModularCurve.heckeOperatorsCommuteBar` |
 | `ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` | `RH.FltInputs.modularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` | same | its `ModularCurve.qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` |
+| `ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt` | `RH.FltInputs.modularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt` | `.../FromFlt.lean` | its `ModularCurve.reductionQExpModL_gammaH_smul_of_isFrobeniusAt` |
 | `ModularCurve_kroneckerCongruence` (already in the tree) | `RH.KroneckerVanishing.modularCurve_kroneckerCongruence` | `Vendor/Whole/Dec18/TurokCmHartnollMp/KroneckerDoors.lean:21` | the tree |
 
-## Open: 10 inputs
+## Open: 9 inputs
 
-Numbered as when 16 were open; 3, 4, 5, 8, 9 and 16 are now proved (table above). The lists are kept for the 10.
+Numbered as when 16 were open; 3, 4, 5, 8, 9, 14 and 16 are now proved (table above). The lists are kept for the 9.
 
 ### Deuring and Čerednik–Drinfeld
 
@@ -149,7 +150,7 @@ of the definite algebra ramified at `q` is `End` of a supersingular curve).
   to `AlgebraicCurve.Pic0`.
 
 **13. `ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd`**,
-**14. `ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt`**,
+**14. `ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt`** (proved, `FromFlt.lean`; the notes below are for 13 and 15),
 **15. `ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero`**.
 - Seeds; closures unknown.
 - (S) `reductionQExpModL` is `laurentReduction`, a `dif` on `LaurentReductionInputs`: a place map `r` with

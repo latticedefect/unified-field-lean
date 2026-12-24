@@ -9,7 +9,11 @@ driver waits for a set-aside file to change, and stops after IDLE seconds of tha
 
 STEM: an input, as in ../scratch/fetch/per_input.tsv; its closure is that of Vendor.FLT.Theorems.Thm_<STEM> within the
 modules of ../build/order.txt. With no STEM, every module of order.txt. State: ../build/build_log.tsv (module, status,
-seconds, round) and ../build/build_errors/<module>.txt. Run from the repository root."""
+seconds, round) and ../build/build_errors/<module>.txt. Run from the repository root.
+
+A laid-out file not yet built is kept as `<path>.lean.wait` (park.py), so that neither Lake's `Vendor` glob nor
+scripts/mk_roots.sh sees it; the driver renames the files of a round to `.lean` before it builds them, and a file that fails
+back to `.lean.wait`."""
 import os, re, subprocess, sys, time
 
 K = int(sys.argv[1])
@@ -31,8 +35,13 @@ def path(m):
     return os.path.join(*m.split('.')) + '.lean'
 
 
+def src(m):
+    p = path(m)
+    return p if os.path.exists(p) else p + '.wait'
+
+
 def deps_of(m):
-    return [g.group(1) for g in map(imp.match, open(path(m), encoding='utf-8')) if g and g.group(1) in OURS]
+    return [g.group(1) for g in map(imp.match, open(src(m), encoding='utf-8')) if g and g.group(1) in OURS]
 
 
 if STEMS:
@@ -67,7 +76,7 @@ print(f'{len(order)} modules wanted, {sum(m in built for m in order)} built alre
 while True:
     ready = []
     for m in order:
-        if m in built or (m in aside and os.path.getmtime(path(m)) <= aside[m]):
+        if m in built or (m in aside and os.path.getmtime(src(m)) <= aside[m]):
             continue
         if all(d in built for d in deps_of(m)):
             ready.append(m)
@@ -80,11 +89,17 @@ while True:
         continue
     idle_since = time.time()
     rnd += 1
+    for m in ready:
+        if not os.path.exists(path(m)):
+            os.rename(path(m) + '.wait', path(m))
     t0 = time.time()
     p = subprocess.run(['sh', GUARD, LIMIT, '3600', 'lake', 'build'] + ready, capture_output=True, text=True)
     secs = time.time() - t0
     out = p.stdout + p.stderr
     if 'STOPPED' in out:
+        for m in ready:
+            if m not in built and os.path.exists(path(m)):
+                os.rename(path(m), path(m) + '.wait')
         print(f'round {rnd}: stopped by the memory guard; batch {ready}', flush=True)
         sys.exit(2)
     ok = set(done_re.findall(out))
@@ -94,7 +109,8 @@ while True:
             aside.pop(m, None)
             log(m, 'built', secs, rnd)
         else:
-            aside[m] = os.path.getmtime(path(m))
+            os.rename(path(m), path(m) + '.wait')
+            aside[m] = os.path.getmtime(path(m) + '.wait')
             open(os.path.join(ERR, m + '.txt'), 'w').write(out)
             log(m, 'failed', secs, rnd)
     pk = re.search(r'guard: lowest available (\d+) MB', out)

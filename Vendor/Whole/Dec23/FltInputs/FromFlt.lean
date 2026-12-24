@@ -10,6 +10,8 @@ import Definitions.Def_U64_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modular
 import Definitions.Def_U64_ModularCurve_heckeOperatorsCommuteBar
 import Vendor.FLT.Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
 import Vendor.FLT.Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
+import Definitions.Def_U64_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt
+import Vendor.FLT.Theorems.Thm_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt
 
 universe u
 
@@ -61,5 +63,15 @@ hypothesis, as `ModularCurve.heckeOperatorsCommuteBar` of the FLT tree states it
 `J₀(N)` as `T_ℓ`, and it is the hypothesis of `modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar`. -/
 theorem modularCurve_heckeOperatorsCommuteBar : RHIntake.FLTInputs.ModularCurve_heckeOperatorsCommuteBar :=
   @ModularCurve.heckeOperatorsCommuteBar
+
+/-- For `ℓ` prime not dividing `M`, a valuation ring `A` of `ℚ̄` over `ℓ` whose residue field has characteristic `ℓ`, the
+reduction inputs of `J_H(M)` at `A`, and `σ` a Frobenius at `ℓ` for `A`: reducing `σ • z` mod `ℓ` is applying the
+`ℓ`-Frobenius pushforward to the reduction of `z`. The input
+`RHIntake.FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt`, with no hypothesis, as
+`ModularCurve.reductionQExpModL_gammaH_smul_of_isFrobeniusAt` of the FLT tree states it. On the proof path: reduction
+mod `ℓ` carries a Frobenius at `ℓ` to the Frobenius of the curve mod `ℓ`, for Eichler–Shimura and Weil. -/
+theorem modularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt :
+    RHIntake.FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt :=
+  @ModularCurve.reductionQExpModL_gammaH_smul_of_isFrobeniusAt
 
 end RH.FltInputs

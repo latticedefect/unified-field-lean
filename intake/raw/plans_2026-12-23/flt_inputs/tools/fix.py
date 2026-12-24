@@ -11,6 +11,8 @@ PORTS = os.path.join(HERE, 'flt_ports.json')
 rel, old, new = sys.argv[1], open(sys.argv[2], encoding='utf-8').read(), open(sys.argv[3], encoding='utf-8').read()
 assert '-- PORT:' in new, 'a repair carries a -- PORT: comment'
 dst = os.path.join('Vendor/FLT', rel)
+if not os.path.exists(dst) and os.path.exists(dst + '.wait'):   # a file not yet built is parked (park.py)
+    dst += '.wait'
 t = open(dst, encoding='utf-8').read()
 assert t.count(old) == 1, ('old text occurs', t.count(old), 'times in', dst)
 open(dst, 'w', encoding='utf-8').write(t.replace(old, new))
