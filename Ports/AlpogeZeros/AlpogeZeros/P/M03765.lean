@@ -56,7 +56,8 @@ theorem w715077 {x y z : X} {τ : ℝ} (hτ : τ ∈ Set.Ioo (0:ℝ) 1) (h : dis
   w372068.w715077 hτ h hs ht
 theorem w318740 {Y : Type*} [MetricSpace Y] [v767560 Y] {f : X → Y} (hf : Isometry f)
     (x y : X) {t : ℝ} (ht : t ∈ Set.Icc (0:ℝ) 1) : f (w281695 x y t) = w281695 (f x) (f y) t :=
-  w649846 hf.lipschitzWith (hf.dist_eq x y) ht
+  -- PORT: their `Isometry.lipschitzWith` is our `Isometry.lipschitz`
+  w649846 hf.lipschitz (hf.dist_eq x y) ht
 theorem w773943 {G : Type*} [SMul G X] [IsIsometricSMul G X] (g : G) (x y : X) {t : ℝ}
     (ht : t ∈ Set.Icc (0:ℝ) 1) : g • w281695 x y t = w281695 (g • x) (g • y) t :=
   w318740 (isometry_smul X g) x y ht

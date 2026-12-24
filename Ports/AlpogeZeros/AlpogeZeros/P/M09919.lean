@@ -1,6 +1,7 @@
 module
 
-public import Mathlib.Basic.Real.Basic
+-- PORT: their Mathlib moved `Mathlib.Data.Real.Basic` to `Mathlib.Basic.Real.Basic`
+public import Mathlib.Data.Real.Basic
 public import Mathlib.Data.Nat.Choose.Sum
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 public import Mathlib.Algebra.BigOperators.Intervals

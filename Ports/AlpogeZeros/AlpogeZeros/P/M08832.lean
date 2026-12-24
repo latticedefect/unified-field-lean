@@ -50,7 +50,8 @@ theorem w253712 {f g : ℝ → ℝ} (hf : AEStronglyMeasurable f volume)
   · rw [intervalIntegral.integral_of_ge hT.le]
     have := setIntegral_nonneg (μ := volume) (s := Set.Ioc T 0) measurableSet_Ioc
       (fun u _ => h0 u)
-    have := integral_nonneg (μ := volume) fun u => (h0 u).trans (hfg u)
+    -- PORT: our integral_nonneg is for any ordered codomain; name the function
+    have := integral_nonneg (μ := volume) (f := g) fun u => (h0 u).trans (hfg u)
     linarith
 
 theorem w408660 {η β : ℝ} (hη : 0 < η) {ψ : ℕ → ℝ} (w774950 : ∀ k, 0 ≤ ψ k)

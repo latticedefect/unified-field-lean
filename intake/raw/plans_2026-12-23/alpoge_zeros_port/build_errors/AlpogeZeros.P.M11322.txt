@@ -1,38 +1,60 @@
-✖ [8706/8711] Building AlpogeZeros.P.M11322 (4.8s)
-trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M11322.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M11322.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M11322.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M11322.setup.json --json
-error: Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean:30:6: `simp` made no progress
-error: Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean:26:103: unsolved goals
-case e'_8
-n : ℕ
-x : ℝ
-⊢ (fun y => -gaussianPDFReal 0 1 y) = -fun y => (√(2 * Real.pi))⁻¹ * Real.exp ((-fun x => (id ^ 2) x / 2) y)
+⚠ [8709/8719] Replayed AlpogeZeros.P.M49428
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M49428.lean:107:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M49428.0.w357961.w919496.v113546`:
+  [w919496 L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [w919496 L] in theorem ...
 
-case e'_9
-n : ℕ
-x : ℝ
-⊢ x * gaussianPDFReal 0 1 x =
-    -((√(2 * Real.pi))⁻¹ * (Real.exp ((-fun x => (id ^ 2) x / 2) x) * -(↑2 * id x ^ (2 - 1) * 1 / 2)))
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean:29:19: This simp argument is unused:
-  gaussianPDFReal
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [neg_div]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean:29:36: This simp argument is unused:
-  neg_div
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [gaussianPDFReal]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [8715/8719] Building AlpogeZeros.P.M71312 (4.2s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M71312.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M71312.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M71312.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M71312.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:26:36: unsolved goals
+⊢ 4 / 125 = 4 / 25 * ![2 / 5, 2 / 5, 1 / 5] 2
+error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:32:47: unsolved goals
+⊢ 4 / 25 = (1 - ![2 / 5, 2 / 5, 1 / 5] 2) * ![2 / 5, 2 / 5, 1 / 5] 2
+info: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:87:77: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:83:2: unsolved goals
+case «2»
+σ τ : ℝ
+⊢ 56 / 625 + σ * (24 / 625) + σ * τ * (16 / 625) + τ * (24 / 625) =
+    σ * τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (4 / 25) + σ * τ * ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-4 / 25) +
+                σ * ![2 / 5, 2 / 5, 1 / 5] 2 * (6 / 25) +
+              σ * ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-6 / 25) +
+            τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (6 / 25) +
+          τ * ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-6 / 25) +
+        ![2 / 5, 2 / 5, 1 / 5] 2 * (14 / 25) +
+      ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-14 / 25)
+info: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:100:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:94:104: unsolved goals
+σ τ : ℝ
+⊢ 34 / 125 + σ * (6 / 125) + σ * τ * (4 / 125) +
+                      σ * τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ *
+                        (-16 / 625) +
+                    σ * τ * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (16 / 625) +
+                  σ * ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ *
+                    (-24 / 625) +
+                σ * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (24 / 625) +
+              τ * (6 / 125) +
+            τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (-24 / 625) +
+          τ * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (24 / 625) +
+        ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (-36 / 625) +
+      (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (36 / 625) =
+    14 / 25 + σ * (6 / 25) + σ * τ * (4 / 25) + τ * (6 / 25)
 error: Lean exited with code 1
-✔ [8707/8711] Built AlpogeZeros.P.M14174 (5.2s)
-✔ [8708/8711] Built AlpogeZeros.P.M58324 (5.3s)
-✔ [8709/8711] Built AlpogeZeros.P.M43925 (5.5s)
-✔ [8710/8711] Built AlpogeZeros.P.M46939 (5.0s)
-✔ [8711/8711] Built AlpogeZeros.P.M32900 (11s)
+✔ [8716/8719] Built AlpogeZeros.P.M54542 (7.7s)
+✔ [8717/8719] Built AlpogeZeros.P.M65040 (7.0s)
+✔ [8718/8719] Built AlpogeZeros.P.M66885 (8.6s)
+✔ [8719/8719] Built AlpogeZeros.P.M49919 (11s)
 Some required targets logged failures:
-- AlpogeZeros.P.M11322
+- AlpogeZeros.P.M71312
 error: build failed
-guard: lowest available 19009 MB, 14 s, done
+guard: lowest available 18973 MB, 15 s, done

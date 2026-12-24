@@ -128,7 +128,8 @@ theorem w857405 {K : Type} [Field K] (W : w058570 K) {Pl Γ : Type} [Fintype Pl]
   have hcM : Fintype.card (∀ π : Pl, ZMod m) ≤ Fintype.card ((∀ π, ZMod (q π)) × Γ) := by
     rw [Fintype.card_prod, Fintype.card_pi, Fintype.card_pi]
     simp only [ZMod.card]
-    calc ∏ w423293 : Pl, m ≤ ∏ π, q π := Finset.prod_le_prod fun π _ => by
+    -- PORT: their `Finset.prod_le_prod` (ordered monoids) is our `Finset.prod_le_prod'`; our unprimed one is their `₀`
+    calc ∏ w423293 : Pl, m ≤ ∏ π, q π := Finset.prod_le_prod' fun π _ => by
             have := w091341 π; omega
       _ ≤ (∏ π, q π) * Fintype.card Γ := Nat.le_mul_of_pos_right _ Fintype.card_pos
   have w944725 : Real.log (Fintype.card (∀ π : Pl, ZMod m)) ≤ L :=

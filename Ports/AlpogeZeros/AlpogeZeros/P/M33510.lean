@@ -94,7 +94,8 @@ theorem w276177 : w603684 := by
   set h := w618426 K M m with hh
   set r := (w685162 K M).card with hr
   have w600442 : X ≤ Λ := by
-    apply Finset.prod_le_prod
+    -- PORT: their `Finset.prod_le_prod` (ordered monoids) is our `Finset.prod_le_prod'`; our unprimed one is their `₀`
+    apply Finset.prod_le_prod'
     intro p hp
     by_cases hpr : w988379 K M p
     · have w718960 : p ∈ R := (hR p).2 ⟨hS p hp, hpr⟩

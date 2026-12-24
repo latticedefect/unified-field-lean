@@ -64,7 +64,8 @@ private lemma w821350 {K : Type*} [Field K] [NumberField K] (q : ℕ)
   rw [hnorm] at hd
   have hle : q ^ s.card ≤ ∏ v ∈ s, Ideal.absNorm v.asIdeal := by
     rw [← Finset.prod_const]
-    refine Finset.prod_le_prod fun v w573381 => ?_
+    -- PORT: their `Finset.prod_le_prod` (ordered monoids) is our `Finset.prod_le_prod'`; our unprimed one is their `₀`
+    refine Finset.prod_le_prod' fun v w573381 => ?_
     exact Nat.le_of_dvd (Nat.pos_of_ne_zero (Ideal.absNorm_eq_zero_iff.not.mpr v.ne_bot)) (hs v w573381)
   have h2 := le_trans hle (Nat.le_of_dvd (pow_pos hq.pos _) hd)
   exact (Nat.pow_le_pow_iff_right hq.two_le).1 h2

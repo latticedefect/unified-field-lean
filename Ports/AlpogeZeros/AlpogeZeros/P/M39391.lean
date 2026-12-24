@@ -71,6 +71,8 @@ theorem w440973 {a : ℝ} {z : ℂ} (ha : 0 ≤ a) (hz : 0 < z.re) :
       simpa using h
     have h := (he.neg.mul hl).comp_ofReal
     convert h using 1
+    -- PORT: our pin's shortcut instance AddCommMonoid ℂ leaves an instance goal after convert
+    all_goals try with_reducible_and_instances rfl
     simp only [Pi.neg_apply]
     field_simp
     ring

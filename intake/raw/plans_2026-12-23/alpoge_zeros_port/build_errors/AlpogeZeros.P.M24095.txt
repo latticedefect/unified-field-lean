@@ -1,0 +1,285 @@
+⚠ [2616/2926] Replayed AlpogeZeros.P.M34343
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M34343.lean:20:0: automatically included section variable(s) unused in theorem `w920300.w383927.w700291`:
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M34343.lean:24:6: Unused tactic linter: `simp [mapEquiv, Subgroup.coe_equivMapOfInjective_apply]` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M34343.lean:24:6: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+⚠ [2617/2926] Replayed AlpogeZeros.P.M00541
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M00541.lean:20:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2618/2926] Replayed AlpogeZeros.P.M38741
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M38741.lean:21:62: `Submodule.linearProjOfIsCompl` has been deprecated: Use `Submodule.projectionOnto` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M38741.lean:25:26: `Submodule.linearProjOfIsCompl_apply_left` has been deprecated: Use `Submodule.projectionOnto_apply_left` instead
+⚠ [2619/2926] Replayed AlpogeZeros.P.M72434
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M72434.lean:33:0: automatically included section variable(s) unused in theorem `w920300.w264822.w414212`:
+  [Fintype H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2621/2926] Replayed AlpogeZeros.P.M14865
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:24:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:26:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:30:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:35:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:74:45: `Subgroup.closureCommGroupOfComm` has been deprecated: Use `Subgroup.isMulCommutative_closure` instead
+
+Note: The updated constant has a different type:
+  ∀ {G : Type u_1} [inst : Group G] {k : Set G},
+    (∀ x ∈ k, ∀ y ∈ k, x * y = y * x) → IsMulCommutative ↥(Subgroup.closure k)
+instead of
+  {G : Type u_1} → [inst : Group G] → {k : Set G} → (∀ x ∈ k, ∀ y ∈ k, x * y = y * x) → CommGroup ↥(Subgroup.closure k)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:74:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [2622/2926] Replayed AlpogeZeros.P.M09104
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M09104.lean:20:0: automatically included section variable(s) unused in theorem `w920300.w999115.w453893`:
+  [FiniteDimensional ℂ W]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ W] [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M09104.lean:84:0: automatically included section variable(s) unused in theorem `w920300.w999115.w563663`:
+  [Fintype H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M09104.lean:90:0: automatically included section variable(s) unused in theorem `w920300.w999115.w801475`:
+  [Fintype H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M09104.lean:136:0: automatically included section variable(s) unused in theorem `w920300.w999115.w052062`:
+  [Fintype H]
+  [FiniteDimensional ℂ W]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] [FiniteDimensional ℂ W] [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M09104.lean:202:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M09104.lean:199:0: automatically included section variable(s) unused in theorem `w920300.w999115.w284388`:
+  [FiniteDimensional ℂ W]
+  [Fintype I]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ W] [Fintype I] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3234/3238] Replayed AlpogeZeros.P.M97638
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M97638.lean:22:0: automatically included section variable(s) unused in theorem `w920300.w949700.w456369`:
+  [FiniteDimensional ℂ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℂ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M97638.lean:34:0: automatically included section variable(s) unused in theorem `w920300.w949700.w781321`:
+  [Fintype H]
+  [FiniteDimensional ℂ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] [FiniteDimensional ℂ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M97638.lean:35:37: This simp argument is unused:
+  Module.End.mem_eigenspace_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w648953, Submodule.mem_iInf]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M97638.lean:44:0: automatically included section variable(s) unused in theorem `w920300.w949700.w983258`:
+  [Fintype H]
+  [FiniteDimensional ℂ W]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] [FiniteDimensional ℂ W] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M97638.lean:66:0: automatically included section variable(s) unused in theorem `w920300.w949700.w644430`:
+  [Fintype H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M97638.lean:71:0: automatically included section variable(s) unused in theorem `w920300.w949700.w986445`:
+  [Fintype H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M97638.lean:97:0: Definition `w920300.w949700.v670625` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [3236/3543] Replayed AlpogeZeros.P.M80685
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80685.lean:22:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80685.lean:25:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80685.lean:27:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8719/8729] Replayed AlpogeZeros.P.M11484
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M11484.lean:25:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8724/8729] Built AlpogeZeros.P.M91716 (3.8s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M91716.lean:70:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [8725/8729] Built AlpogeZeros.P.M67382 (3.6s)
+✔ [8726/8729] Built AlpogeZeros.P.M81282 (5.5s)
+✔ [8727/8729] Built AlpogeZeros.P.M30983 (5.8s)
+✖ [8728/8729] Building AlpogeZeros.P.M24095 (6.1s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M24095.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M24095.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M24095.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M24095.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M24095.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M24095.lean:15:15: Type mismatch: After simplification, term
+  Integrable.re h
+ has type
+  Integrable (fun x => u x) (volume.restrict s)
+but is expected to have type
+  IntegrableOn u s volume
+error: Ports/AlpogeZeros/AlpogeZeros/P/M24095.lean:169:4: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  Complex.instAddCommMonoid = Complex.instNormedAddCommGroup.toAddCommMonoid
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.841} {β : α → Sort ?u.840} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_3
+f : ℝ → ℝ
+F : ℂ → ℂ
+σ₀ σ₁ σ₂ t₀ : ℝ
+h₁₂ : σ₁ < σ₂
+hpos : ∀ t ≥ t₀, 0 ≤ f t
+hint : ∀ (σ : ℝ), σ₁ < σ → IntegrableOn (fun t => f t * rexp (-σ * t)) (Ioi 0) volume
+hF : ∀ (σ : ℝ), σ₀ < σ → σ < σ₂ → AnalyticAt ℂ F ↑σ
+w915532 : ∀ (σ : ℝ), σ₁ < σ → σ < σ₂ → F ↑σ = ∫ (t : ℝ) in Ioi 0, ↑(f t) * Complex.exp (-↑σ * ↑t)
+σ : ℝ
+w732630 : σ₀ < σ
+w413779 : ¬IntegrableOn (fun t => f t * rexp (-σ * t)) (Ioi 0) volume
+S : Set ℝ := {τ | IntegrableOn (fun t => f t * rexp (-τ * t)) (Ioi 0) volume}
+hS : S = {τ | IntegrableOn (fun t => f t * rexp (-τ * t)) (Ioi 0) volume}
+hbelow : ∀ τ ∈ S, σ < τ
+w713276 : S.Nonempty
+hbdd : BddBelow S
+σs : ℝ := sInf S
+w087689 : σs = sInf S
+w619246 : σ ≤ σs
+hgt : ∀ (τ : ℝ), σs < τ → τ ∈ S
+w711853 : σs ≤ σ₁
+w853175 : σs < σ₂
+g : ℝ → ℂ := fun t => ↑(f t)
+w697879 : g = fun t => ↑(f t)
+hgint : ∀ (τ : ℝ), σs < τ → IntegrableOn (fun t => g t * Complex.exp (-↑τ * ↑t)) (Ioi 0) volume
+w531587 : AnalyticOnNhd ℂ (w936423 g) {s | σs < s.re}
+w157966 : ∀ (x : ℝ), AnalyticAt ℝ (fun y => ↑y) x
+w688553 : ∀ (x : ℝ), σs < x → x < σ₂ → F ↑x = w936423 g ↑x
+η₁ : ℝ
+hη₁ : 0 < η₁
+w866928 : AnalyticOnNhd ℂ F (Metric.ball (↑σs) η₁)
+η : ℝ := min η₁ (σ₂ - σs)
+w086375 : η = min η₁ (σ₂ - σs)
+hη : 0 < η
+w602455 : AnalyticOnNhd ℂ F (Metric.ball (↑σs) η)
+w943700 : η ≤ σ₂ - σs
+a : ℝ := σs + η / 4
+w112074 : a = σs + η / 4
+r : ℝ := 3 * η / 8
+w125413 : r = 3 * η / 8
+ha : σs < a
+hr : 0 < r
+w398367 : a < σ₂
+hFa : AnalyticAt ℂ F ↑a
+w364312 : AnalyticAt ℂ (w936423 g) ↑a
+w703955 : F =ᶠ[𝓝 ↑a] w936423 g
+w329790 : Metric.ball (↑a) (η / 2) ⊆ Metric.ball (↑σs) η
+hdiff : DifferentiableOn ℂ F (Metric.ball (↑a) (η / 2))
+hz : ↑(a - r) ∈ Metric.ball (↑a) (η / 2)
+hT : HasSum (fun n => (↑n !)⁻¹ • (↑(a - r) - ↑a) ^ n • iteratedDeriv n F ↑a) (F ↑(a - r))
+w292462 : ∀ (n : ℕ) (τ : ℝ), σs < τ → IntegrableOn (fun t => (-↑t) ^ n * g t * Complex.exp (-↑τ * ↑t)) (Ioi 0) volume
+w898421 : ∀ (n : ℕ), IntegrableOn (fun t => t ^ n * (f t * rexp (-a * t))) (Ioi 0) volume
+w868616 : ∀ (u : ℝ → ℝ), ↑(∫ (t : ℝ) in Ioi 0, u t) = ∫ (t : ℝ) in Ioi 0, ↑(u t)
+w220495 :
+  ∀ (n : ℕ),
+    (↑n !)⁻¹ • (↑(a - r) - ↑a) ^ n • iteratedDeriv n F ↑a =
+      ↑(∫ (t : ℝ) in Ioi 0, (r * t) ^ n / ↑n ! * (f t * rexp (-a * t)))
+⊢ Complex.instAddCommMonoid = Complex.instNormedAddCommGroup.toAddCommMonoid
+error: Lean exited with code 1
+✔ [8729/8729] Built AlpogeZeros.P.M43192 (9.0s)
+Some required targets logged failures:
+- AlpogeZeros.P.M24095
+error: build failed
+guard: lowest available 19500 MB, 14 s, done

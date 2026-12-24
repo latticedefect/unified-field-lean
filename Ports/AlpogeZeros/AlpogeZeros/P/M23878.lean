@@ -29,8 +29,10 @@ theorem w379590 {n : ℕ} (hn : 0 < n) :
                   exact mem_Icc.2 ⟨hp.1.2.one_lt.le, hp.2⟩
             _ = _ := by simp
   · calc ∏ p ∈ P with ¬p ≤ Nat.sqrt (2 * n), f p ≤ ∏ p ∈ P, p := by
-          refine (Finset.prod_le_prod (g := fun p => p) fun p hp => ?_).trans
-            (prod_le_prod_of_subset_of_one_le (filter_subset _ _) fun p hp _ => ?_)
+          -- PORT: their `Finset.prod_le_prod` (ordered monoids) is our `Finset.prod_le_prod'`; our unprimed one is their `₀`
+          refine (Finset.prod_le_prod' (g := fun p => p) fun p hp => ?_).trans
+            -- PORT: their `prod_le_prod_of_subset_of_one_le` is our primed one (Mathlib dropped the prime later)
+            (prod_le_prod_of_subset_of_one_le' (filter_subset _ _) fun p hp _ => ?_)
           · simp only [P, mem_filter] at hp
             calc f p ≤ p ^ 1 := Nat.pow_le_pow_right hp.1.2.pos
                     (Nat.factorization_choose_le_one (Nat.sqrt_lt'.1 (not_le.1 hp.2)))

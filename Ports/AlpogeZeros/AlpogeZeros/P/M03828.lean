@@ -29,6 +29,8 @@ theorem w512036 (z : ℝ) :
         simp [max_eq_left hz.le]
       rw [max_eq_left h.le]
       convert (hasDerivAt_pow 3 y).congr_of_eventuallyEq w000881 using 1
+      -- PORT: our pin's convert leaves instance goals (shortcut instances on ℝ)
+      all_goals try with_reducible_and_instances rfl
   rcases eq_or_ne z 0 with rfl | hz
   · exact hasDerivAt_of_hasDerivAt_of_ne w713276 (by fun_prop) (by fun_prop)
   · exact w713276 z hz
@@ -37,6 +39,8 @@ theorem w697705 (T v : ℝ) : HasDerivAt (w507377 T) (w162592 T v) v := by
   have w660186 : HasDerivAt (fun v => 1 - rexp (T - v)) (rexp (T - v)) v := by
     simpa using (((hasDerivAt_id v).const_sub T).exp).const_sub 1
   convert ((w512036 _).comp v w660186).const_mul 4 using 1
+  -- PORT: our pin's convert leaves instance goals (shortcut instances on ℝ)
+  all_goals try with_reducible_and_instances rfl
   · ext w
     simp [w507377, Function.comp]
   · simp only [w162592]

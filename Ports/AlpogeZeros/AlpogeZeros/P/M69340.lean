@@ -112,6 +112,8 @@ theorem w678769 {g : ℝ → ℂ} {σ₀ : ℝ}
   · filter_upwards with t z _
     have h := (((hasDerivAt_neg z).mul_const (t : ℂ)).cexp).const_mul (g t)
     convert h using 1
+    -- PORT: our pin's shortcut instance AddCommMonoid ℂ leaves an instance goal after convert
+    all_goals try with_reducible_and_instances rfl
     ring
 
 theorem w945255 {g : ℝ → ℂ} {σ₀ : ℝ}

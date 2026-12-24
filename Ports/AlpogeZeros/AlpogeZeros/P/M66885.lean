@@ -109,7 +109,8 @@ theorem w397303 {lo hi δ ε : ℝ} (hlo : lo ≤ hi) (hδ : 0 < δ) (hs : ∀�
         (hψ.v371112 hS.compl) (by
           filter_upwards [hs, hsup] with x hx h0 w713276
           obtain ⟨hxS, w713276⟩ := indicator_apply_ne_zero.1 w713276
-          exact ⟨by linarith [min_le_left (lo + (m + 1) * δ) hi, not_le.1 hxS],
+          -- PORT: membership in (Iic _)ᶜ is not unfolded against `¬?a ≤ ?b` at our pin; go through mem_compl_iff, mem_Iic
+          exact ⟨by linarith [min_le_left (lo + (m + 1) * δ) hi, not_le.1 (mem_Iic.not.1 ((mem_compl_iff _ _).1 hxS))],
             le_min (by simpa using h0 w713276) hx.2⟩)
       have := w081924 _ _ _ (hψ.v371112 hS) (hψ.v371112 hS.compl) hψ
         fun x => (indicator_self_add_compl_apply _ ψ x).symm

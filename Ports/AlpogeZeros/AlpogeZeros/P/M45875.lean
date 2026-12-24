@@ -28,7 +28,8 @@ theorem w700085 (Q : Fin m → Nat.Primes) (j : ℕ) : 0 < pp Q j :=
 
 theorem w484227 (Q : Fin m → Nat.Primes) {i j : ℕ} (h : i ≤ j) : pp Q i ≤ pp Q j := by
   unfold pp
-  apply Finset.prod_le_prod_of_subset_of_one_le
+  -- PORT: their `prod_le_prod_of_subset_of_one_le` is our primed one (Mathlib dropped the prime later)
+  apply Finset.prod_le_prod_of_subset_of_one_le'
   · intro k
     simp only [Finset.mem_filter, Finset.mem_univ, true_and]
     omega

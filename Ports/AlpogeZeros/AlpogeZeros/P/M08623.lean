@@ -23,7 +23,8 @@ theorem w633440 {Y : Type*} [MetricSpace Y] [v767560 Y] [Nonempty X] {f : X → 
   closed := hf.isClosedEmbedding.isClosed_range
   convex := by
     rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ t ht
-    exact ⟨w281695 a b t, w649846 hf.lipschitzWith (hf.dist_eq a b) ht⟩
+    -- PORT: their `Isometry.lipschitzWith` is our `Isometry.lipschitz`
+    exact ⟨w281695 a b t, w649846 hf.lipschitz (hf.dist_eq a b) ht⟩
   ne := range_nonempty f
 
 theorem w716778 {K : Set X} (h : w248633 K) : v767560 K :=

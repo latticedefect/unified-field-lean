@@ -26,6 +26,8 @@ theorem w465469 (n : ℕ) :
   have w573381 (x : ℝ) : HasDerivAt (fun y => -gaussianPDFReal 0 1 y) (x * gaussianPDFReal 0 1 x) x := by
     convert ((((hasDerivAt_id x).pow 2).div_const 2).neg.exp.const_mul
       (√(2 * Real.pi))⁻¹).neg using 1
+    -- PORT: our pin's convert leaves instance goals (shortcut instances on ℝ)
+    all_goals try with_reducible_and_instances rfl
     · ext y; simp [gaussianPDFReal, neg_div]
     · simp [gaussianPDFReal, neg_div]; ring
   have key := integral_mul_deriv_eq_deriv_mul_of_integrable

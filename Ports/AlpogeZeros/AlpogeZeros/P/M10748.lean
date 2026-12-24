@@ -29,6 +29,8 @@ theorem w565828 {ι : Type*} (s : Finset ι) {f : ι → ℝ → ℝ} {a b : ℝ
     IntervalIntegrable (fun u => ∑ i ∈ s, f i u) MeasureTheory.volume a b := by
   have := IntervalIntegrable.sum s h
   convert this using 1
+  -- PORT: our pin's convert leaves instance goals (ENormed instances)
+  all_goals try with_reducible_and_instances rfl
   funext u
   simp [Finset.sum_apply]
 

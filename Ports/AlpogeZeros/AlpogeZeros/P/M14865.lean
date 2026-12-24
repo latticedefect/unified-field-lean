@@ -72,7 +72,8 @@ theorem w558470 {H : Type} [Group H] [Fintype H]
       rw [hrw]
       exact inv_mem hx
   · letI : CommGroup (Subgroup.closure S) := Subgroup.closureCommGroupOfComm
-      fun x hx x' hx' _ => hS x hx x' hx'
+      -- PORT: our closureCommGroupOfComm's hypothesis has no extra binder
+      fun x hx x' hx' => hS x hx x' hx'
     exact congrArg Subtype.val (mul_comm (⟨u, hu⟩ : Subgroup.closure S) ⟨v, w573381⟩)
   · exact w687878 (hle (Subgroup.subset_closure (Set.mem_insert _ _)))
 

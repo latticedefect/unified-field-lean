@@ -106,7 +106,8 @@ theorem w848196 (S : Finset (Ideal (𝓞 K))) (x : Mˣ) (hx : x ∈ w891744 K M 
   have hxf : ∀ σ, ∃ u v : 𝓞 M, u ∉ f σ ∧ v ∉ f σ ∧ (x : M) * (v : M) = (u : M) := by
     intro σ
     have := (hfm σ).isPrime
-    have h := hx (f σ) ⟨hfm σ, by rw [(w323213 σ Q₀ w236377).2, w636459]; exact w569101⟩
+    -- PORT: our exists_ideal_over_maximal_of_isIntegral states `comap`, theirs `under`; unfold under_def
+    have h := hx (f σ) ⟨hfm σ, by rw [(w323213 σ Q₀ w236377).2, Ideal.under_def, w636459]; exact w569101⟩
     rwa [w968574] at h
   let I : Ideal (𝓞 M) :=
     { carrier := {b | ∃ c : 𝓞 M, (b : M) * (x : M) = (c : M)}

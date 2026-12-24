@@ -74,7 +74,8 @@ theorem w690707 {α : Type*} [CompleteLattice α] (s : ℝ → α) (a : ℝ) :
   refine le_antisymm (le_iInf₂ fun b hb =>
     le_iInf₂ fun c hc => iInf₂_le c (mem_Iio.2 (lt_trans hc hb)))
     (le_iInf₂ fun b hb => ?_)
-  obtain ⟨c, hbc, hca⟩ := exists_between hb
+  -- PORT: membership in Iio is not unfolded against `?a < ?b` at our pin; go through mem_Iio
+  obtain ⟨c, hbc, hca⟩ := exists_between (mem_Iio.1 hb)
   exact (iInf₂_le c hca).trans (iInf₂_le b hbc)
 
 end w357961.w859841

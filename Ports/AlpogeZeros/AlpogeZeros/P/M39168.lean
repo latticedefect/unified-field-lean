@@ -30,15 +30,19 @@ theorem w948019 {z : P ⊗[K] M} (h : ∀ f : Module.Dual K M, v606587 P f z = 0
   let b := Module.Free.chooseBasis K M
   refine (Algebra.TensorProduct.basis P b).forall_coord_eq_zero_iff.mp fun i => ?_
   rw [← h (b.coord i)]
+  -- PORT: our `TensorProduct` induction has a `zero` case
   clear h
   induction z with
+  | zero => simp
   | tmul p x => simp [Algebra.TensorProduct.basis_repr_tmul, Algebra.smul_def, mul_comm]
   | add u v hu w573381 => simp only [map_add, hu, w573381]
 end Contract
 
 theorem w781531 (φ : P →ₐ[K] R) (f : Module.Dual K A) (z : P ⊗[K] A) :
     v606587 R f (push A φ z) = φ (v606587 P f z) := by
+  -- PORT: our `TensorProduct` induction has a `zero` case
   induction z with
+  | zero => simp
   | tmul p a => simp
   | add u v hu w573381 => simp only [map_add, hu, w573381]
 

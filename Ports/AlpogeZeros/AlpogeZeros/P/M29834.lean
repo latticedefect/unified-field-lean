@@ -113,7 +113,8 @@ theorem w817567 (x : w560912 L) {S : L} {a : ℝ} (h : ∀ b < a, S ≤ x.step b
   exact le_iInf₂ h
 
 theorem w713717 (x : w560912 L) (a : ℝ) : Directed (· ≥ ·) fun b : Iio a => x.step b :=
-  fun i j => ⟨⟨max (i : ℝ) j, max_lt i.2 j.2⟩, x.anti (le_max_left _ _), x.anti (le_max_right _ _)⟩
+  -- PORT: membership in Iio is not unfolded by unification at our pin; go through Set.mem_Iio
+  fun i j => ⟨⟨max (i : ℝ) j, Set.mem_Iio.2 (max_lt i.2 j.2)⟩, x.anti (le_max_left _ _), x.anti (le_max_right _ _)⟩
 
 theorem w526747 (x : w560912 L) (a : ℝ) : x.step a = ⨅ b : Iio a, x.step b := by
   rw [x.left a, iInf_subtype']

@@ -1,0 +1,103 @@
+⚠ [8713/8727] Replayed AlpogeZeros.P.M42569
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42569.lean:179:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8722/8727] Built AlpogeZeros.P.M68454 (4.0s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M68454.lean:23:5: Variable name `hr0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [8723/8727] Building AlpogeZeros.P.M08186 (4.9s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M08186.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M08186.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M08186.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M08186.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M08186.setup.json --json
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M08186.lean:43:0: automatically included section variable(s) unused in theorem `w920300.w484680.w507694`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M08186.lean:147:2: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  instAddCommMonoid = instNonUnitalCommRing.toNonUnitalNonAssocCommRing.toNonUnitalNonAssocSemiring.toAddCommMonoid
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.336} {β : α → Sort ?u.335} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_3
+G : Type u_1
+inst✝² : Group G
+inst✝¹ : Fintype G
+inst✝ : DecidableEq G
+sh : G → ℕ → ℝ
+D : v478720 sh
+w800729 : w883580.w909312 sh
+σ : G
+ξ h : ℝ
+hξ : 0 < ξ
+hh : 0 < h
+hW : Integrable (fun t => w519685 ξ h (2 + ↑t * I)) volume
+hnorm :
+  ∀ (pj : ℕ × ℕ) (t : ℝ),
+    ‖w150584 sh σ (2 + ↑t * I) pj * w519685 ξ h (2 + ↑t * I)‖ = ‖w150584 sh σ 2 pj‖ * ‖w519685 ξ h (2 + ↑t * I)‖
+hint : ∀ (pj : ℕ × ℕ), Integrable (fun t => w150584 sh σ (2 + ↑t * I) pj * w519685 ξ h (2 + ↑t * I)) volume
+hsum : Summable fun pj => ∫ (t : ℝ), ‖w150584 sh σ (2 + ↑t * I) pj * w519685 ξ h (2 + ↑t * I)‖
+w167635 :
+  ∀ (t : ℝ), ∑' (pj : ℕ × ℕ), w150584 sh σ (2 + ↑t * I) pj * w519685 ξ h (2 + ↑t * I) = D.w327473 σ ξ h (2 + ↑t * I)
+hS :
+  HasSum (fun x => ∫ (a : ℝ), w150584 sh σ (2 + ↑a * I) x * w519685 ξ h (2 + ↑a * I) ∂volume)
+    (∫ (a : ℝ), D.w327473 σ ξ h (2 + ↑a * I) ∂volume)
+⊢ instAddCommMonoid = instNonUnitalCommRing.toNonUnitalNonAssocCommRing.toNonUnitalNonAssocSemiring.toAddCommMonoid
+error: Lean exited with code 1
+⚠ [8724/8727] Built AlpogeZeros.P.M27949 (11s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M27949.lean:14:5: Variable name `hr0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8725/8727] Built AlpogeZeros.P.M45359 (12s)
+⚠ [8726/8727] Built AlpogeZeros.P.M45381 (12s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M45381.lean:33:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M45381.lean:80:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8727/8727] Built AlpogeZeros.P.M82514 (16s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M82514.lean:32:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M82514.lean:14:95: Variable name `hρ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hρ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M82514.lean:15:45: Variable name `w221587` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w221587
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- AlpogeZeros.P.M08186
+error: build failed
+guard: lowest available 18903 MB, 19 s, done

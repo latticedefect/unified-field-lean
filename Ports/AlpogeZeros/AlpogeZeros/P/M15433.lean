@@ -43,6 +43,9 @@ theorem w723916 (K : Type) [Field K] [NumberField K] :
   have : Nonempty (K →ₐ[ℚ] AlgebraicClosure ℚ) := ⟨g⟩
   let L := IntermediateField.normalClosure ℚ K (AlgebraicClosure ℚ)
   have : NumberField L := { }
+  -- PORT: instance search at our pin does not see through the let-bound L
+  have : Normal ℚ L :=
+    inferInstanceAs (Normal ℚ (IntermediateField.normalClosure ℚ K (AlgebraicClosure ℚ)))
   have : IsGalois ℚ L := IsGalois.mk
   let f : K →ₐ[ℚ] L := (normalClosure.algHomEquiv ℚ K (AlgebraicClosure ℚ)).symm g
   exact ⟨L, inferInstance, inferInstance, inferInstance, f.fieldRange,

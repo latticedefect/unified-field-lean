@@ -98,6 +98,8 @@ theorem w632003 (hN : ∀ i ∈ S, 2 ≤ N i) (ha : ∀ i ∈ S, ‖a i‖ ≤ 1
     have h := (((hasDerivAt_neg s).const_cpow (c := (N i : ℂ)) (Or.inl (w595136 i hi))).const_mul
       (a i)).const_sub 1
     convert h using 1
+    -- PORT: our pin's shortcut instance AddCommMonoid ℂ leaves an instance goal after convert
+    all_goals try with_reducible_and_instances rfl
     ring
   have hL : deriv (w746702 S N a) s / w746702 S N a s = ∑ i ∈ S,
       a i * (N i : ℂ) ^ (-s) * Complex.log (N i : ℂ) / (1 - a i * (N i : ℂ) ^ (-s)) := by
@@ -116,6 +118,8 @@ theorem w632003 (hN : ∀ i ∈ S, 2 ≤ N i) (ha : ∀ i ∈ S, ‖a i‖ ≤ 1
       (a i * (N i : ℂ) ^ (-s) * Complex.log (N i : ℂ))
     rw [← div_eq_mul_inv] at hg
     convert hg using 1
+    -- PORT: our pin's shortcut instance AddCommMonoid ℂ leaves an instance goal after convert
+    all_goals try with_reducible_and_instances rfl
     funext j
     rw [show -(((j : ℂ) + 1) * s) = ((j + 1 : ℕ) : ℂ) * (-s) by push_cast; ring,
       Complex.cpow_nat_mul]

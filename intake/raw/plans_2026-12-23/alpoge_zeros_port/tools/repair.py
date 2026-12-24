@@ -33,10 +33,24 @@ EDITS = [
      'instance search at our pin does not see through `let M := normalClosure ℚ L A`'),
     ('P/M21374.lean', 'convert key using 1\n  funext c', 'convert key using 1\n  case e\'_3 => rfl\n  funext c',
      'our `convert` leaves the instance goal `Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid`'),
+] + [(f'P/{m}.lean', 'hf.lipschitzWith (hf.dist_eq', 'hf.lipschitz (hf.dist_eq',
+      "their `Isometry.lipschitzWith` is our `Isometry.lipschitz`") for m in ('M08623', 'M03765')] + [
+    ('P/M15486.lean', 'def conv (r : ℕ)', 'noncomputable def conv (r : ℕ)',
+     "our `Int.instConditionallyCompleteLinearOrder` is noncomputable"),
+    ('P/M39168.lean', '  clear h\n  induction z with\n  | tmul p x =>', '  clear h\n  induction z with\n  | zero => simp\n  | tmul p x =>',
+     "our `TensorProduct` induction has a `zero` case"),
+    ('P/M39168.lean', '  induction z with\n  | tmul p a => simp', '  induction z with\n  | zero => simp\n  | tmul p a => simp',
+     "our `TensorProduct` induction has a `zero` case"),
 ]
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
 REGEX_EDITS = [
+    (r'Finset\.prod_le_prod(?![\w\'₀])', "Finset.prod_le_prod'",
+     "their `Finset.prod_le_prod` (ordered monoids) is our `Finset.prod_le_prod'`; our unprimed one is their `₀`"),
+    (r'(?<![\w.])((?:Finset\.)?)prod_le_prod_of_subset_of_one_le(?![\w\'₀])', "\\1prod_le_prod_of_subset_of_one_le'",
+     "their `prod_le_prod_of_subset_of_one_le` is our primed one (Mathlib dropped the prime later)"),
+    (r'^(public import )Mathlib\.Basic\.Real\.Basic\b', '\\1Mathlib.Data.Real.Basic',
+     'their Mathlib moved `Mathlib.Data.Real.Basic` to `Mathlib.Basic.Real.Basic`'),
     (r'(?<![\w.])logDeriv_prod(?![\w\'₀-₉])', 'logDeriv_prod_pi',
      'their `logDeriv_prod` (a product of functions) is `logDeriv_prod_pi` here; ours is for `fun x => ∏ i ∈ s, f i x`'),
     (r'(?<![\w.(])isIntegral_algebraMap_iff\.mp\b', '(isIntegral_algebraMap_iff (FaithfulSMul.algebraMap_injective _ _)).mp',
@@ -53,6 +67,8 @@ SHIMS = [
     (['map_inertia_of_surjective', 'map_stabilizer_of_surjective', 'stabilizer_quotient', 'inertia_quotient'],
      'AlpogeZeros.Backport.InvariantBasic',
      '-- PORT: a section of Mathlib newer than our pin (AlpogeZeros/Backport/InvariantBasic.lean)'),
+    (['inertia_smul'], 'AlpogeZeros.Backport.IdealPointwise',
+     '-- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/IdealPointwise.lean)'),
 ]
 top_import = re.compile(r'^(?:public\s+)?(?:meta\s+)?import\s')
 for names, module, mark in SHIMS:
@@ -92,7 +108,7 @@ for pat, new, why in REGEX_EDITS:
             lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
             out, hit = [], False
             for line in lines:
-                if rx.search(line):
+                if rx.search(line) and not line.lstrip().startswith('--'):
                     indent = re.match(r'\s*', line).group(0)
                     out.append(f'{indent}-- PORT: {why}\n')
                     line = rx.sub(new, line)

@@ -206,6 +206,8 @@ theorem w149979 {z : ℂ} (hz : ‖z‖ < 1) :
   simp only [Finset.range_one, Finset.sum_singleton, pow_zero, Nat.cast_zero, div_zero,
     sub_zero] at h
   convert h using 2 with j
+  -- PORT: our pin's convert leaves instance goals (shortcut instances on ℂ)
+  all_goals try with_reducible_and_instances rfl
   push_cast
   rfl
 

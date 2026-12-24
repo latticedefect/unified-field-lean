@@ -73,7 +73,8 @@ theorem w325365 (hG : LipschitzOnWith L G (Set.Ici 0)) {T : ℝ}
     simp only [w505451, Set.indicator_of_mem   hpos, Complex.ofReal_zero, neg_zero, zero_mul,
       Complex.exp_zero, mul_one, mul_zero, add_zero]
     rw [← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
-    have hd := hG.dist_le_mul T hT (T - u) (le_of_lt hpos)
+    -- PORT: membership in Ioi/Ici is not unfolded against `?a < ?b` at our pin; go through mem_Ioi/mem_Ici
+    have hd := hG.dist_le_mul T hT (T - u) (Set.mem_Ici.2 (le_of_lt (Set.mem_Ioi.1 hpos)))
     rw [Real.dist_eq, Real.dist_eq, sub_sub_cancel] at hd
     calc |G T - G (T - u)| * ‖w314113 u‖ ≤     (L * |u|) * ‖w314113 u‖ :=
           mul_le_mul_of_nonneg_right hd hφ
