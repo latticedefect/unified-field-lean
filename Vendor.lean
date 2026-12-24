@@ -3731,6 +3731,10 @@ import Vendor.Whole.Dec22.YangMillsTheta.GenusZeta
 import Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit
 import Vendor.Whole.Dec22.YangMillsTheta.LatticeZeta
 import Vendor.Whole.Dec22.YangMillsTheta.SU3Torus
+import Vendor.Whole.Dec23.ChemicalPotential.ChargedGas
+import Vendor.Whole.Dec23.ChemicalPotential.ColourCharge
+import Vendor.Whole.Dec23.ChemicalPotential.FluxColour
+import Vendor.Whole.Dec23.ChemicalPotential.HartnollLevel
 import Vendor.Whole.Dec23.CubeGlue.Colour
 import Vendor.Whole.Dec23.CubeGlue.ColourCube
 import Vendor.Whole.Dec23.CubeGlue.ColourSum

@@ -1599,6 +1599,10 @@ Vendor.Whole.Dec23.RotorLeeYang.RotorDecayProof	Vendor/Whole/Dec23/RotorLeeYang/
 Vendor.Whole.Dec23.RotorLeeYang.SU2Haar	Vendor/Whole/Dec23/RotorLeeYang/SU2Haar.lean		.			
 Vendor.Whole.Dec23.RotorLeeYang.SU2Rotor	Vendor/Whole/Dec23/RotorLeeYang/SU2Rotor.lean		.			
 Vendor.Whole.Dec23.RotorLeeYang.SU2Wilson	Vendor/Whole/Dec23/RotorLeeYang/SU2Wilson.lean		.			
+Vendor.Whole.Dec23.ChemicalPotential.ChargedGas	Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean		.			
+Vendor.Whole.Dec23.ChemicalPotential.ColourCharge	Vendor/Whole/Dec23/ChemicalPotential/ColourCharge.lean		.			
+Vendor.Whole.Dec23.ChemicalPotential.FluxColour	Vendor/Whole/Dec23/ChemicalPotential/FluxColour.lean		.			
+Vendor.Whole.Dec23.ChemicalPotential.HartnollLevel	Vendor/Whole/Dec23/ChemicalPotential/HartnollLevel.lean		.			
 Vendor.Whole.Dec23.CubeGlue.CubeFlux	Vendor/Whole/Dec23/CubeGlue/CubeFlux.lean		.			
 Vendor.Whole.Dec23.CubeGlue.FluxSum	Vendor/Whole/Dec23/CubeGlue/FluxSum.lean		.			
 Vendor.Whole.Dec23.CubeGlue.Colour	Vendor/Whole/Dec23/CubeGlue/Colour.lean		.			

@@ -307,6 +307,7 @@ AREA_OF_PREFIX = {
     'RH.OneBox': 4,
     'RH.CubeGlue': 4,
     'RH.ColourGlue': 4,
+    'RH.ChemicalPotential': 4,
     'RH.RotorLeeYang': 2,
     'RH.KroneckerFill': 5,
     'RH.RootFill': 10,

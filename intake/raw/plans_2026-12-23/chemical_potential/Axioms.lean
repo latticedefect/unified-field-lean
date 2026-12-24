@@ -1,0 +1,65 @@
+import Vendor.Whole.Dec23.ChemicalPotential.ChargedGas
+import Vendor.Whole.Dec23.ChemicalPotential.ColourCharge
+import Vendor.Whole.Dec23.ChemicalPotential.HartnollLevel
+import Vendor.Whole.Dec23.ChemicalPotential.FluxColour
+
+#print axioms RH.ChemicalPotential.exp_potential
+#print axioms RH.ChemicalPotential.pair_hasSum
+#print axioms RH.ChemicalPotential.gas_swap
+#print axioms RH.ChemicalPotential.pair_summable_iff
+#print axioms RH.ChemicalPotential.hasDerivAt_grand
+#print axioms RH.ChemicalPotential.hasDerivAt_meanCharge
+#print axioms RH.ChemicalPotential.axis_pos
+#print axioms RH.ChemicalPotential.chargeVar_pos
+#print axioms RH.ChemicalPotential.hasDerivAt_twist
+#print axioms RH.ChemicalPotential.hasDerivAt_twist₂
+#print axioms RH.ChemicalPotential.twist_second_zero
+#print axioms RH.ChemicalPotential.twist_second_pi
+#print axioms RH.ChemicalPotential.gas_prime
+#print axioms RH.ChemicalPotential.prime_summable_iff
+#print axioms RH.ChemicalPotential.photon_potential
+#print axioms RH.ChemicalPotential.photon_condenses
+#print axioms RH.ChemicalPotential.ramanujan_iff_imaginary
+#print axioms RH.ChemicalPotential.real_iff_photonic
+#print axioms RH.ChemicalPotential.potential_temps
+#print axioms RH.ChemicalPotential.pole_re
+#print axioms RH.ChemicalPotential.pole_line
+#print axioms RH.ChemicalPotential.sector_hasSum
+#print axioms RH.ChemicalPotential.charge_expansion
+#print axioms RH.ChemicalPotential.charge_law
+#print axioms RH.ChemicalPotential.chargeProb_sum
+#print axioms RH.ChemicalPotential.kerr_charge
+#print axioms RH.ChemicalPotential.neutral_rung
+#print axioms RH.ChemicalPotential.average_neutral
+#print axioms RH.ChemicalPotential.hasDerivAt_factor
+#print axioms RH.ChemicalPotential.joint_response
+#print axioms RH.ChemicalPotential.tagged_pair
+#print axioms RH.ChemicalPotential.ising_zero_imaginary
+#print axioms RH.ChemicalPotential.current_eq
+#print axioms RH.ChemicalPotential.dissipation_eq
+#print axioms RH.ChemicalPotential.equilibrium_iff
+#print axioms RH.ChemicalPotential.second_law
+#print axioms RH.ChemicalPotential.walk_mode
+#print axioms RH.ChemicalPotential.occupation_eq_tail
+#print axioms RH.ChemicalPotential.depth_stationary
+#print axioms RH.ChemicalPotential.coe_centre_mul
+#print axioms RH.ChemicalPotential.coe_centre_mul_inv
+#print axioms RH.ChemicalPotential.colour_twist
+#print axioms RH.ChemicalPotential.quarkGas_period
+#print axioms RH.ChemicalPotential.word_charge
+#print axioms RH.ChemicalPotential.neutral_charge
+#print axioms RH.ChemicalPotential.hadrons
+#print axioms RH.ChemicalPotential.centre_projection
+#print axioms RH.ChemicalPotential.electric_turn
+#print axioms RH.ChemicalPotential.electric_period
+#print axioms RH.ChemicalPotential.electric_integral
+#print axioms RH.ChemicalPotential.hyFactor_potential
+#print axioms RH.ChemicalPotential.hyFactor_charge
+#print axioms RH.ChemicalPotential.photon_below
+#print axioms RH.ChemicalPotential.hyL_photon_pressure
+#print axioms RH.ChemicalPotential.level_pressure
+#print axioms RH.ChemicalPotential.flux_triality
+#print axioms RH.ChemicalPotential.swap_conj
+#print axioms RH.ChemicalPotential.flux_neutral
+#print axioms RH.ChemicalPotential.vacuum_three
+#print axioms RH.ChemicalPotential.vacuum_four
