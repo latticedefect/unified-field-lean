@@ -6,6 +6,10 @@ import Vendor.FLT.Theorems.Thm_ModularCurve_ssPlaces_finite
 import Vendor.FLT.Theorems.Thm_ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
 import Vendor.FLT.Theorems.Thm_ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces
 import Vendor.FLT.Theorems.Thm_ModularCurve_ssPlaces_nonempty
+import Definitions.Def_U64_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
+import Definitions.Def_U64_ModularCurve_heckeOperatorsCommuteBar
+import Vendor.FLT.Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
+import Vendor.FLT.Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
 
 universe u
 
@@ -42,5 +46,20 @@ input to Eichler–Shimura on `J₀(N)`. -/
 theorem modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar :
     RHIntake.FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar :=
   @ModularCurve.smulCommClass_JZero_of_heckeOperatorsCommuteBar
+
+/-- For every level `M ≠ 0`, the `q`-expansion function field of `Γ₀(M)` over `ℚ` is `modularFunctionFieldFull M`: the
+input `RHIntake.FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull`, with no hypothesis, as
+`ModularCurve.qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` of the FLT tree states it. On the proof path: it is
+the function field `J₀(M)` is built on. -/
+theorem modularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull :
+    RHIntake.FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull :=
+  @ModularCurve.qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull
+
+/-- For every level `N ≠ 0`, the Hecke operators `heckeOperatorBar N ℓ` on `J₀(N)` commute with each other
+(`ModularCurve.HeckeOperatorsCommuteBar N`): the input `RHIntake.FLTInputs.ModularCurve_heckeOperatorsCommuteBar`, with no
+hypothesis, as `ModularCurve.heckeOperatorsCommuteBar` of the FLT tree states it. On the proof path: `heckeGen ℓ` acts on
+`J₀(N)` as `T_ℓ`, and it is the hypothesis of `modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar`. -/
+theorem modularCurve_heckeOperatorsCommuteBar : RHIntake.FLTInputs.ModularCurve_heckeOperatorsCommuteBar :=
+  @ModularCurve.heckeOperatorsCommuteBar
 
 end RH.FltInputs

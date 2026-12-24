@@ -25,4 +25,8 @@
 'RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-guard: lowest available 11903 MB, 29 s, done
+'RH.FltInputs.modularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.FltInputs.modularCurve_heckeOperatorsCommuteBar' depends on axioms: [propext, Classical.choice, Quot.sound]
+guard: lowest available 15938 MB, 6 s, done

@@ -14,7 +14,7 @@ disk, so their import lines were unknown; they are now fetched (last section), a
   input in its depth-first walk (new nodes below the input), or names that share its stem. None of them is established
   as an import of the input.
 
-## Proved here: 12 of 24, each a theorem with exactly the input's type and no hypothesis
+## Proved here: 14 of 24, each a theorem with exactly the input's type and no hypothesis
 
 Axioms are in `axioms.out` (`lake env lean Axioms.lean`). Each line reads `[propext, Classical.choice, Quot.sound]`.
 Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
@@ -32,11 +32,13 @@ Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
 | `ModularCurve_ssPlaces_nonempty` | `RH.FltInputs.modularCurve_ssPlaces_nonempty` | same | its `ModularCurve.ssPlaces_nonempty` |
 | `ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces` | `RH.FltInputs.modularCurve_one_le_placeWidthChar_of_mem_ssPlaces` | same | its `ModularCurve.one_le_placeWidthChar_of_mem_ssPlaces` |
 | `ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar` | `RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar` | same | its `ModularCurve.smulCommClass_JZero_of_heckeOperatorsCommuteBar` |
+| `ModularCurve_heckeOperatorsCommuteBar` | `RH.FltInputs.modularCurve_heckeOperatorsCommuteBar` | `.../FromFlt.lean` | its `ModularCurve.heckeOperatorsCommuteBar` |
+| `ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` | `RH.FltInputs.modularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` | same | its `ModularCurve.qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` |
 | `ModularCurve_kroneckerCongruence` (already in the tree) | `RH.KroneckerVanishing.modularCurve_kroneckerCongruence` | `Vendor/Whole/Dec18/TurokCmHartnollMp/KroneckerDoors.lean:21` | the tree |
 
-## Open: 12 inputs
+## Open: 10 inputs
 
-Numbered as when 16 were open; 3, 4, 5 and 9 are now proved (table above). The lists are kept for the 12.
+Numbered as when 16 were open; 3, 4, 5, 8, 9 and 16 are now proved (table above). The lists are kept for the 10.
 
 ### Deuring and Čerednik–Drinfeld
 
@@ -89,11 +91,7 @@ of the definite algebra ramified at `q` is `End` of a supersingular curve).
 
 ### `J₀(N)`: Hecke, Galois, Eichler–Shimura, the toric part
 
-**8. `ModularCurve_heckeOperatorsCommuteBar`**.
-- A Prove2me seed (crawl line 4); its subtree cannot be told apart from the other seeds'.
-- (C) missing: `heckeOperatorsCommuteBar_of_heckeExchangeAt`, `heckeOperatorBar_comm_of_heckeExchangeAt`,
-  `exists_ringHom_heckeAlgebra_heckeOperatorBar`. Nothing in the tree, OpenAI's ports or grh-compact
-  (search: `heckeOperatorBar`, `HeckeOperatorsCommute`, `commute`).
+**8. `ModularCurve_heckeOperatorsCommuteBar`**: proved, `RH.FltInputs.modularCurve_heckeOperatorsCommuteBar` (`FromFlt.lean`), from the Fermat tree's own proof built in `Vendor/FLT`.
 
 **9. `ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar`**: proved, `RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar` (`FromFlt.lean`), from the Fermat tree's own proof built in `Vendor/FLT`.
 
@@ -161,14 +159,7 @@ of the definite algebra ramified at `q` is `End` of a supersingular curve).
 - In 13, the first conjunct (`j` transcendental, field finite over `k(j)`) has its ingredients here
   (`transcendental_jqModC`, the integrality argument of `DegeneracyIntegral.lean`). The second conjunct does not.
 
-**16. `ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull`**.
-- The field of ratios of `Γ₀(M)` forms with integral `q`-expansions is `ℚ(j(q^d) : d ∣ M)`. That is the analytic theory
-  of modular forms (valence formula / dimension bounds).
-- Held, built: `modularFunctionFieldC_eq_modularFunctionFieldFullC` and its char-0 / char-`p` forms,
-  `finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi`.
-- (C) 68 missing names share the stems `qExpFunctionFieldC` / `modularFunctionFieldFull`, among them
-  `finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index`,
-  `exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField`.
+**16. `ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull`**: proved, `RH.FltInputs.modularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` (`FromFlt.lean`), from the Fermat tree's own proof built in `Vendor/FLT`.
 
 ## What could not be established without the missing files
 
@@ -211,11 +202,20 @@ repairs, each recorded in `flt_ports.json` with a `-- PORT:` comment in the file
 - Two statements declared as `P2M.Dup.AlgebraicCurve.RationalFunctionField.{eq_ofHeightOneSpectrum_or_eq_placeInfty,
   placeInfty_ne_ofHeightOneSpectrum}` and their proofs are Vendor/P2M's `Thm_P2M_Dup_*` / `S_P2M_Dup_*` (the same statements);
   the laid-out copies are removed and their 19 importers changed (`tools/p2m_dup.py`).
+- `simp` at our pin does not open `mapGL ℝ` of an unfolded `⟨M, _⟩`: `one_mem_strictPeriods` (seven copies) simplifies with
+  `mapGL_coe_matrix`, `map_apply_coe` and `coe_T` before `T` is unfolded, and `heckeDiagMatrix_mul_mapGL` opens `mapGL` before
+  `conjSL` is unfolded (quick test `scratch/t_mapgl.lean`).
+- In `heckeOperatorBar_comm_of_heckeExchangeAt`, `rw [heckeOperatorBar_apply]` (an `rfl` lemma) does not match; the `show`
+  that follows it unfolds it, so the two `rw` lines are dropped.
+- Instances that take more than the default 20,000 heartbeats at our pin: `synthInstance.maxHeartbeats 400000`, the limit of
+  the Prove2me preamble, on two theorems of `modularFunctionFieldBar_eq_restrictScalars` and on the file
+  `relfinrank_laurentBaseChange`.
 
 A scan of declared names (`scratch/decls.py` over `Vendor`, `Definitions`, `Theorems`, `Solutions`, `P2M`) finds no other public
-name declared both in a laid-out file and elsewhere. Built so far: 191 modules, the closures of `ssPlaces_finite`,
-`ssPlaces_nonempty`, `one_le_placeWidthChar_of_mem_ssPlaces` and `smulCommClass_JZero_of_heckeOperatorsCommuteBar`; these are in
-`Vendor.lean`. The other 6,913 laid-out files are not built yet and not committed.
+name declared both in a laid-out file and elsewhere. Built so far: 421 modules, the closures of `ssPlaces_finite`,
+`ssPlaces_nonempty`, `one_le_placeWidthChar_of_mem_ssPlaces`, `smulCommClass_JZero_of_heckeOperatorsCommuteBar`,
+`heckeOperatorsCommuteBar` and `qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull`; these are in `Vendor.lean`. The
+other 6,683 laid-out files are not built yet and not committed.
 
 | input | closure | in the tree | fetched |
 |---|---|---|---|

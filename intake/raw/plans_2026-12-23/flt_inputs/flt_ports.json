@@ -4169,6 +4169,10 @@
   [
    "attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_vendor -- PORT: anonymous instance names follow the module root (Definitions -> Vendor)\n",
    "attribute [-instance] AlgebraicCurve.instFundamentalIdentityOfSumRamificationInertia AlgebraicCurve.Place.instIsScalarTowerResidueFieldRestrictPushforward AlgebraicCurve.Place.instAlgebraResidueFieldRestrictPushforward AlgebraicCurve.Place.instIsLocalHomRestrictInclusion AlgebraicCurve.Place.instIsPrimeCenter AlgebraicCurve.Place.instIsFractionRingIntegralClosureAt AlgebraicCurve.Place.instIsTorsionFreeSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsDedekindDomainIntegralClosureAt AlgebraicCurve.Place.instFiniteSubtypeMemValuationSubringToValuationSubringIntegralClosureAt AlgebraicCurve.Place.instIsRankOneDiscreteWithZeroMultiplicativeIntAdicValuation AlgebraicCurve.Place.instIsTrivialOnWithZeroMultiplicativeIntAdicValuation instDecEqAlgebraicClosureRat WeierstrassCurve.Affine.Point.instDistribMulActionAlgEquiv WeierstrassCurve.Affine.Point.instModuleZModTorsionBy WeierstrassCurve.Affine.Point.instSMulTorsionBy WeierstrassCurve.Affine.Point.instDistribMulActionTorsionBy WeierstrassCurve.Affine.Point.instSMulAlgEquiv WeierstrassCurve.Affine.Point.instSMulCommClassAlgEquivZModTorsionBy -- PORT: removed instNontrivialSubtypeUnitsWithZeroMultip…: in Vendor/P2M's copy of Def_AlgebraicCurve_RatFuncPlaceInfty this fact is the theorem nontrivial_valueGroup_inftyValuation, not an instance (and: PORT: anonymous instance names follow the module root (Definitions -> Vendor))\n"
+  ],
+  [
+   "  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]\n",
+   "  -- PORT: at our pin simp does not open mapGL ℝ of the unfolded ⟨!![1, 1; 0, 1], _⟩; mapGL_coe_matrix and map_apply_coe\n  -- with coe_T, before T is unfolded, give the entries\n  fin_cases i <;> fin_cases j <;>\n    simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T,\n      Matrix.GeneralLinearGroup.upperRightHom]\n"
   ]
  ],
  "P2M/Sol/S_ModularCurve_reductionModL_heckeOperatorBar.lean": [
@@ -8427,6 +8431,74 @@
   [
    "  change autPt (negVC W) _ P = -P\n",
    "  -- PORT: the proof argument is given, so that rw [autPt_some] matches it at reducible transparency (our Lean checks the\n  -- type of an assigned proof at the rewrite's transparency, and (negAut W).1 unfolds to negVC W only at default)\n  change autPt (negVC W) (negVC_smul W) P = -P\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_JOneES_exists_transcendental_finiteDimensional_qExpFunctionFieldC.lean": [
+  [
+   "  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]\n",
+   "  -- PORT: at our pin simp does not open mapGL ℝ of the unfolded ⟨!![1, 1; 0, 1], _⟩; mapGL_coe_matrix and map_apply_coe\n  -- with coe_T, before T is unfolded, give the entries\n  fin_cases i <;> fin_cases j <;>\n    simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T,\n      Matrix.GeneralLinearGroup.upperRightHom]\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_exists_constantReduction_pic0Map_eq_reductionQExpModL.lean": [
+  [
+   "  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]\n",
+   "  -- PORT: at our pin simp does not open mapGL ℝ of the unfolded ⟨!![1, 1; 0, 1], _⟩; mapGL_coe_matrix and map_apply_coe\n  -- with coe_T, before T is unfolded, give the entries\n  fin_cases i <;> fin_cases j <;>\n    simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T,\n      Matrix.GeneralLinearGroup.upperRightHom]\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_exists_regularProlongation_laurentBaseChange_qExpFunctionFieldC.lean": [
+  [
+   "  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]\n",
+   "  -- PORT: at our pin simp does not open mapGL ℝ of the unfolded ⟨!![1, 1; 0, 1], _⟩; mapGL_coe_matrix and map_apply_coe\n  -- with coe_T, before T is unfolded, give the entries\n  fin_cases i <;> fin_cases j <;>\n    simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T,\n      Matrix.GeneralLinearGroup.upperRightHom]\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_finrank_adjoin_jqModC_laurentBaseChange_qExpFunctionFieldC_le_index.lean": [
+  [
+   "  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]\n",
+   "  -- PORT: at our pin simp does not open mapGL ℝ of the unfolded ⟨!![1, 1; 0, 1], _⟩; mapGL_coe_matrix and map_apply_coe\n  -- with coe_T, before T is unfolded, give the entries\n  fin_cases i <;> fin_cases j <;>\n    simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T,\n      Matrix.GeneralLinearGroup.upperRightHom]\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_isIntegral_adjoin_jqModC_qExpansion_div_of_forall_isBoundedUnder.lean": [
+  [
+   "  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]\n",
+   "  -- PORT: at our pin simp does not open mapGL ℝ of the unfolded ⟨!![1, 1; 0, 1], _⟩; mapGL_coe_matrix and map_apply_coe\n  -- with coe_T, before T is unfolded, give the entries\n  fin_cases i <;> fin_cases j <;>\n    simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T,\n      Matrix.GeneralLinearGroup.upperRightHom]\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_ord_sub_algebraMap_le_one_laurentBaseChange_qExpFunctionFieldC_of_ne_zero_of_ne_1728.lean": [
+  [
+   "  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, Matrix.GeneralLinearGroup.upperRightHom]\n",
+   "  -- PORT: at our pin simp does not open mapGL ℝ of the unfolded ⟨!![1, 1; 0, 1], _⟩; mapGL_coe_matrix and map_apply_coe\n  -- with coe_T, before T is unfolded, give the entries\n  fin_cases i <;> fin_cases j <;>\n    simp [Matrix.SpecialLinearGroup.mapGL_coe_matrix, Matrix.SpecialLinearGroup.map_apply_coe, ModularGroup.coe_T,\n      Matrix.GeneralLinearGroup.upperRightHom]\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_exists_sl2_heckeDiagMatrix_smul_eq.lean": [
+  [
+   "  ext i j\n  fin_cases i <;> fin_cases j <;>\n    simp [hp, conjSL, Matrix.mul_apply, Fin.sum_univ_two]\n",
+   "  ext i j\n  -- PORT: mapGL is opened before conjSL is unfolded; at our pin simp does not open mapGL ℝ of the unfolded ⟨M, _⟩\n  simp only [Units.val_mul, mapGL_coe_matrix, map_apply_coe]\n  fin_cases i <;> fin_cases j <;>\n    simp [hp, conjSL, Matrix.mul_apply, Fin.sum_univ_two]\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_heckeOperatorBar_comm_of_heckeExchangeAt.lean": [
+  [
+   "      rw [heckeOperatorBar_apply]\n      show heckeOperatorAlong L N ℓ x = 0\n",
+   "      -- PORT: rw [heckeOperatorBar_apply] (an rfl lemma) does not match at our pin; the show below unfolds it\n      show heckeOperatorAlong L N ℓ x = 0\n"
+  ],
+  [
+   "      rw [heckeOperatorBar_apply]\n      show heckeOperatorAlong L N ℓ' x = 0\n",
+   "      -- PORT: rw [heckeOperatorBar_apply] (an rfl lemma) does not match at our pin; the show below unfolds it\n      show heckeOperatorAlong L N ℓ' x = 0\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_modularFunctionFieldBar_eq_restrictScalars.lean": [
+  [
+   "\ntheorem compat :\n",
+   "\n-- PORT: at our pin the instance Algebra 𝕂 𝕂⟮jb ℓ⟯ takes more than the default 20000 heartbeats to find\nset_option synthInstance.maxHeartbeats 400000 in\ntheorem compat :\n"
+  ],
+  [
+   "\ntheorem finiteDimensional_adjoin_jb :\n",
+   "\n-- PORT: at our pin the instance Algebra 𝕂 𝕂⟮jb ℓ⟯ takes more than the default 20000 heartbeats to find\nset_option synthInstance.maxHeartbeats 400000 in\ntheorem finiteDimensional_adjoin_jb :\n"
+  ]
+ ],
+ "P2M/Sol/S_ModularCurve_relfinrank_laurentBaseChange.lean": [
+  [
+   "namespace P2MW.S_ModularCurve_relfinrank_laurentBaseChange\n",
+   "namespace P2MW.S_ModularCurve_relfinrank_laurentBaseChange\n-- PORT: at our pin several instances here take more than the default 20000 heartbeats to find (the Prove2me preamble's limit)\nset_option synthInstance.maxHeartbeats 400000\n"
   ]
  ]
 }

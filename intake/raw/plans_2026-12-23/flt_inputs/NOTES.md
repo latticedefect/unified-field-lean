@@ -11,13 +11,14 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
   `ringHom_isIntegral_of_adjoin`.
 - `PrincipalRoof.lean`: principal divisors on the degeneracy curve, through `Vendor/FLT`'s separability of `j(q^m)` and
   `Vendor/P2M`'s `hasPrincipalDivisors_of_transcendental_of_isSeparable`.
-- `FromFlt.lean`: supersingular places finite and nonempty, their widths at least 1, and Galois commuting with Hecke on
-  `J₀(N)`, each the Fermat tree's own theorem, built in `Vendor/FLT` from the fetched closure.
+- `FromFlt.lean`: supersingular places finite and nonempty, their widths at least 1, Galois commuting with Hecke on
+  `J₀(N)`, the Hecke operators on `J₀(N)` commuting, and the `q`-expansion function field of `Γ₀(M)`, each the Fermat tree's
+  own theorem, built in `Vendor/FLT` from the fetched closure.
 
 `Axioms.lean` prints the axioms of each theorem and checks that each has exactly its input's type; the output is in
 `axioms.out`. The modules are in `Vendor.lean`.
 
-**Which doors these feed.** Each of the 11 inputs is a hypothesis of the same theorems as before (`dag/plans/2026-12-23_missing_joins.md` §1);
+**Which doors these feed.** Each of the 13 inputs is a hypothesis of the same theorems as before (`dag/plans/2026-12-23_missing_joins.md` §1);
 those theorems are not restated here.
 
 **What is open.** `MISSING.md`, per input.
