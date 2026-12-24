@@ -220,11 +220,11 @@ repairs, each recorded in `flt_ports.json` with a `-- PORT:` comment in the file
   `relfinrank_laurentBaseChange`.
 
 A scan of declared names (`scratch/decls.py` over `Vendor`, `Definitions`, `Theorems`, `Solutions`, `P2M`) finds no other public
-name declared both in a laid-out file and elsewhere. Built so far: 5,099 modules: the closures of `ssPlaces_finite`,
-`ssPlaces_nonempty`, `one_le_placeWidthChar_of_mem_ssPlaces`, `smulCommClass_JZero_of_heckeOperatorsCommuteBar`,
-`heckeOperatorsCommuteBar` and `qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` in full, and part of each of the
-other ten (`build/build_log.tsv`; `build/run_all.out` is the run over the ten, 5.8 hours, ended by the memory guard with 198
-modules set aside); these are in `Vendor.lean`. The other 2,005 laid-out files are not built yet and not committed.
+name declared both in a laid-out file and elsewhere. Built so far: 5,099 modules: the closures of the 21 inputs proved from them in full, and part of each of
+the other two, Weil for `X_H` mod `ℓ` and the toric part (`build/build_log.tsv`; `build/run_all.out` is the first run over
+the ten, 5.8 hours, ended by the memory guard with 198 modules set aside before the upstream options were set;
+`build/run_all2.out` the run since); these are in `Vendor.lean`. The other 2,005 laid-out files are not built yet and not
+committed.
 
 | input | closure | in the tree | fetched |
 |---|---|---|---|
