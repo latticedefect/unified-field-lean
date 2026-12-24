@@ -1,124 +1,133 @@
 # ClassicalLimit: the waves against the classical billiard
 
-Lean: `Vendor/Whole/Dec24/GravityLaw/ClassicalLimit.lean` and 18 files in `ClassicalLimit/`, namespace
-`RH.GravityLaw.ClassicalLimit`. Main theorem: `waves_and_cycles`.
-
-## What is proved, with no hypothesis
-
-`L_s` is the tree's `mayer s` (`GaussMeasure.lean`), the transfer operator of the Gauss map (the eras of `bkl`).
-
-1. **The space.** `W`: functions `∑ a_j (⅔(z−1))^j` with `∑|a_j| < ∞`, holomorphic on `|z−1| < 3/2` (`DiscSpace`).
-   `mayerOp s : W →L W` is `mayer s` on the disc (`fn_mayerOp`) and is nuclear (`mayerOp_nuclear`), for `Re s > ½`.
-2. **The trace and the determinant.** `Tr` is the diagonal sum; `Tr_eq_of_nuclear`: it equals `∑ φ_n(x_n)` for every nuclear
-   representation. `fdet` is the limit of the `N × N` determinants (`tendsto_detN`); `Det_eq_exp`: it is
-   `exp(−∑ Tr Tⁿ/n)` whenever that series converges absolutely.
-3. **Traces are sums over orbits.** `hasSum_Tr_Fix`: `Tr L_sⁿ = ∑ μ^{−2s}/(1 − (−1)ⁿ μ^{−2})` over the points of `(0,1)` of period
-   `n` under the Gauss map. The convergence bound `summable_mult` uses the tree's `mayer_one_gauss`.
-4. **Mayer's identity** (`hasProd_mayer_selberg`, `mayer_selberg`), `Re s > 1`:
-   `det(1 − L_s) det(1 + L_s) = ∏_O ∏_{k≥0} (1 − e^{−(s+k) len O})`, over the primitive closed orbits `O` of the square of the Gauss
-   map. `len O` is computed from the orbit; for the cycles of `bkl_cycle` it is the `2 log(x+1)` of `cycle_dilation`
-   (`bkl_cycle_orbit`).
-5. **Continuation.** `detMinus`, `detPlus` are holomorphic on `Re s > 0`, `s ≠ ½`, and equal the two determinants on `Re s > ½`.
-6. **The odd waves.** For every `HeckeWave ψ s lam`:
-   - `perR_three_term`: `P(ζ) − P(ζ+1) = −ζ^{−2s} P(1 + 1/ζ)`, `P(ζ) = ∫₀^∞ (t/(ζ²+t²))^s ∂ₓψ(it) dt`. Green's form of `ψ` and the
-     kernel over the ideal triangle `(−1, 0, ∞)`, on whose sides `ψ` vanishes; at the cusps only the finite energy is used.
-   - `mayer_perW`: `mayer s f = −f` for `f(z) = P(z+1)`, at the wave's own `s` on `Re s = ½`. The tree's series converges
-     there because `f(0) = P(1) = 0` (`perR_one`, `summable_perW`).
-   - `exists_perW_ne_zero`: `f ≠ 0`.
-   - `detPlus_wave`: `detPlus s = 0`. `detPlus` has no zero in `Re s > 1` (`detPlus_ne_zero`).
+Lean: `Vendor/Whole/Dec24/GravityLaw/ClassicalLimit.lean` and the files of `ClassicalLimit/`, namespace
+`RH.GravityLaw.ClassicalLimit`. Main theorems: `waves_and_cycles`, `odd_trace_formula`, `que_iff_limits`.
 
 ## Targets
 
 | Target | Lean | Status |
 |---|---|---|
-| 1. Trace formula of the odd spectrum | `OddTraceFormula` (the exact statement), `oddTraceData`, `oddKernel`, `orbTerm`, `Adm`, `adm_example` | **Not proved.** Stated as a `Prop`; the tree's `TraceData` is built from the waves |
-| 2a. `mayer s` nuclear on a space of holomorphic functions | `mayerOp_nuclear`, `fn_mayerOp` | Proved for `Re s > ½` |
-| 2b. The determinants entire in `s` | `differentiableOn_detMinus`, `differentiableOn_detPlus`, `no_extension_at_half` | **Corrected**, below |
-| 2c. The product is the Selberg zeta function | `mayer_selberg` | Proved over the closed orbits of the era map |
-| 2c'. The same over the classes of `SL₂(ℤ)` | `selbergZeta_classes` | Proved under the named `Prop` `OrbitClasses` |
-| 2d. The `s_j` of the odd waves are zeros; which factor | `detPlus_wave`, `basis_zeros` | Proved: the factor `det(1 + L_s)` |
-| 3. Quantum unique ergodicity | `QuantumUniqueErgodicity` (the exact statement) | **Not proved.** Stated as a `Prop` |
+| 1. Trace formula of the odd spectrum, `TraceData.Trace` for the `TraceData` built from the waves | `odd_trace_formula`, `exists_odd_trace`, `odd_trace_converges` | Proved, no hypothesis |
+| 2a. `mayer s` nuclear on a Banach space of holomorphic functions on a disc | `mayerOp_nuclear`, `fn_mayerOp` | Proved, `Re s > 1/2` |
+| 2b. The determinants entire in `s` | `differentiable_detE`, `detMinus_eq_Gamma`, `detPlus_eq_Gamma`, `differentiableOn_detPlusC`, `mayer_meromorphicOn` | Corrected and proved, below |
+| 2c. Their product is the Selberg zeta function of the modular surface | `selbergZeta_classes`, `orbitClasses` | Proved, no hypothesis, `Re s > 1` |
+| 2d. The `s_j` of the odd waves are zeros; which factor | `detPlus_wave`, `basis_zeros`, `wave_mem_extU` | Proved: the factor `det(1 + L_s)`; `s_j` is in the region, `s_j != 1/2` |
+| 3. Quantum unique ergodicity | `que_iff_limits`, `que_of_limit`, `mean_equidist`, `mean_count` | **Not closed.** Equivalent to the unproved `Prop` `WaveLimitsExist` |
 
-### What was corrected in 2b
+### 2b, the correction
 
-"Entire in `s`" is not kept.
-- The tree's `mayer s` is a `tsum`; on a function with `f(0) ≠ 0` it diverges for `Re s ≤ ½`, where Lean gives it the value `0`.
-- `(L_s 1)(0) = ζ(2s)` has a pole at `s = ½`. `no_extension_at_half` proves no operator-valued function continuous at `½` agrees with
-  `mayerOp` on `Re s > ½`.
-- What is proved instead is holomorphy on `Re s > 0`, `s ≠ ½`. The continuation to `ℂ` is the unproved `Prop` `MayerMeromorphic`.
-- Not proved: that a determinant itself (rather than the operator) has a pole at `½`.
+"Entire" is not what holds. Proved instead: `det(1 - L_s) = Gamma(2s-1) E_-(s)` and `det(1 + L_s) = Gamma(2s-1) E_+(s)` with `E_-`, `E_+`
+entire (`detE (-1)`, `detE 1`), on `Re s > 0`, `s != 1/2`. So both continue meromorphically to the plane, with poles at most at
+`s = 1/2, 0, -1/2, ...`; and `E_+(1/2) = 0` (`detE_half`), so `det(1 + L_s)`, the factor of the odd waves, is holomorphic on all of
+`Re s > 0` (`detPlusC`).
+- Not proved in Lean: that a pole is really there. The numbers are in `scratch/ClassicalLimit/verify/poles.out`
+  (`det(1 - L_s)` at `1/2`, residue -0.81421; `det(1 + L_s)` at `0`, residue 0.86726).
+- The vector that gives `E_+(1/2) = 0`: `(1 + L_s)(1 - (z+1)^(-2s)) = 1` (`nullV_eq`), and that function vanishes at `z = 0`.
 
-### The named `Prop`s
+### 3, what is missing
 
-- `OrbitClasses`: a length-preserving bijection between `Orb` and the primitive hyperbolic classes of `SL₂(ℤ)` (Gauss reduction).
-  Used only by `selbergZeta_classes`.
-- `MayerMeromorphic`, `OddTraceFormula`, `QuantumUniqueErgodicity`: used by no theorem.
+`WaveLimitsExist` (ClassicalLimit.lean): for every Hilbert basis of Hecke waves and every continuous `f` of compact support,
+`int_tile f |psi_j|^2` converges, to whatever limit. `que_iff_limits` proves that this is equivalent to `QuantumUniqueErgodicity`: by the
+trace formula a limit can only be the mean of `f`. `mean_equidist` with `mean_count` is the equidistribution in the mean, with a smooth
+cut-off in the frequency. The literature's proof of the convergence (Lindenstrauss 2006, Soundararajan 2010) was not started: no
+microlocal lift, entropy bound, measure classification or bound on the mass in the cusp is in these files.
 
-## The numerical test behind `OddTraceFormula`
+## The proof of the trace formula
 
-`scratch/ClassicalLimit/odd_trace.py`, output `odd_trace.out`; a quick test, not a receipt. Odd level-one spectral parameters below 45
-from LMFDB `maass_rigor` (57 values, typed in to 8 digits), 75 orbits of length at most 6, 185 test functions
-`cos(r u) e^{−r²/162}`. The area term is fixed; six coefficients are fitted.
-- With the sign `(−1)^{rn}` on the orbits: largest residual `2.04e-5` against values up to `4.50`.
-- Without the sign: `1.44`.
-- Fitted: `0.06251, 0.09623, −0.08274, −0.00001 (Re ψ(1+ir)), −0.07957, 0 (h(0))`. `oddKernel` uses
-  `1/16, 1/(6√3), −3 log 2/(8π), 0, −1/(4π), 0`. These closed forms were recognised from the fit, not derived.
-- The `h(0)` column was entered as the constant `1` with every test function having `h(0) = 1`.
+1. `PointPair`, `WaveEigen`: every odd Hecke wave is an eigenfunction of every point-pair kernel `k(u(z,w))`, `k` continuous of compact
+   support, with eigenvalue `hsel k s` (`opk_wave`). By the Fourier coefficients of the wave (`coeff_numbers`), the Fourier integral of a power
+   of the height for `Re s > 1/2`, and continuity down to the line.
+2. `PreTrace`: Parseval in `L2(tile)` against an approximate identity (`kapF` of `WaveBasis/Family`):
+   `sum_j hsel k s_j` is the integral over the tile of the kernel summed over the reflection group (`pretrace`).
+3. `Unfold`: the sum over a union of conjugacy classes is one integral for each class (`unfold_classes`), from two fundamental domains of the
+   group on `H x classes`.
+4. `Classes`, `ClassesTwo`: one class of order two, one of order three, the translations by `n >= 1`, the two walls `x = 0`, `x = 1/2`, each
+   with a domain of its centraliser. `GaussReduction`, `OrbitClasses`, `HypClasses`: the hyperbolic classes are the primitive closed orbits of
+   the Gauss map with their repetitions (`cd_hyp`).
+5. `Ray`, `OrbTerms`, `CuspTerm`: the integrals. Parabolic elements and walls each diverge; below a height `Y` their logarithms cancel
+   (`cusp_limit`).
+6. `GeoSide`: `trace_kernel`, the formula for a kernel. `AbelInv`: a kernel for every even `g`, `C4` of compact support. `Kernels`, `HSide`: the
+   terms as integrals against `h` (`trace_GT`).
+7. `TraceAdm`: extension to the class `Adm` (even, holomorphic on `|Im z| < 1/2 + d`, `O((1+|z|)^(-2-d))`), using Weyl's law
+   (`WeylLaw.weyl_of_waveBasis`) on the waves and the periodic-point bounds (`summable_mult`) on the orbits.
 
-The script tests the formula on Gaussians; it says nothing about the class `Adm` beyond them.
+The constants of `oddKernel`, which an earlier version recognised from a fit, come out of the integrals unchanged. The earlier numerical test
+(`scratch/ClassicalLimit/odd_trace.py`, `verify/trace_exact.py`: 57 eigenvalues, 75 orbits, largest residual 2.0e-5 on 185 Gaussians) agrees.
 
-## What was searched, and what was reused
+## Defects of the check, and what was done
 
-Searched with `rg --no-ignore --hidden` over `*.lean`: `HeckeWave|mayer_const_zero|TraceData|cycleMatrix_eigen|cycle_dilation`;
-`fredholm|nuclear operator|traceclass|trace_class|IsNuclear`; `quantum unique ergod|QUE|Lindenstrauss|Soundararajan|selberg
-zeta|Selberg trace`; `trace.?formula`. Over `*.md, *.sage, *.py, *.tex`: `mayer's operator|determinant`, `transfer operator`,
-`selberg zeta`, `quantum unique ergod`, `bkl_mayer`. Listings were cut at 30 to 100 files and most matches were not opened, so this is not a
-claim that nothing more is on disk. In particular the kernel and determinant files of `RankCircuits/LT/Kernel` and the Yang–Mills port were
-not opened.
+- `OddTraceFormula` a `Prop`: replaced by the theorem `odd_trace_formula`.
+- `OrbitClasses` a `Prop`: replaced by the theorem `orbitClasses`; `selbergZeta_classes` has no hypothesis.
+- `MayerMeromorphic` a `Prop`: replaced by `mayer_meromorphicOn` and the sharper Gamma factorisation.
+- `detPlus` excluding `1/2`: `detPlusC`. `s != 1/2` for the waves: `wave_mem_extU`, now in `waves_and_cycles`.
+- `oddKernel` not derived: derived.
+- Docstrings of `Joins`, `FiniteDet`, `TraceOrbits`, `PeriodFn`, `ClassicalLimit`: corrected.
+- `QuantumUniqueErgodicity`: still open, reduced to `WaveLimitsExist`.
 
-Reused: `HartnollAdelic/GaussMeasure` (`mayer`, `mayer_const_zero`, `mayer_one_gauss`, `gaussMap_inv_add`, `hasSum_sub_succ`), `CMEpochs`,
-`CycleDilation`, `WaveCoeff`, `WaveMellin` (`gx`, `gx_S`, `series_bound`), `WaveLambda` (`lambda`), `BilliardBound`, `GravityLaw/WaveBasis`,
-the horn and triangle definitions.
+## Searched and reused
 
-Seen and not used:
-- `Ports/GrhCompact/Lib/Shimura/TraceFormula`: by its lemma names, traces over definite quaternion forms.
-- `Vendor/P2M` `fredholmDeterminant`: finite free modules, polynomial.
+Searched in this pass with `rg --no-ignore --hidden` over `*.lean`: `serret|gauss reduction|eventually periodic|reduced form|continuant|hyperbolic
+class|cutting sequence`; `lindenstrauss|soundararajan|measure rigidity|unique ergodic`; `selberg transform|abel transform|point-pair`;
+`selberg trace|pretrace|trace_formula`. The listings were cut at 30 to 60 files and not every match was opened, so this is not a claim that
+nothing more is on disk; the notes, Sage and Python files were not searched again in this pass.
 
-Earlier test in the record: `intake/raw/plans_2026-12-22/hartnoll_adelic/scratch/bkl_mayer_zeros.out` has the odd parameters at zeros of
-`det(1+L)`, the even one and the `ρ/2` at zeros of `det(1−L)`. The odd half of that is now `detPlus_wave`.
+Reused by import:
+- `BilliardBound` (`ReflectionGroup`, `Fold`, `Kernel`, `Operator`), `WaveBasis` (basis, approximate identity), `WeylLaw`.
+- `HartnollAdelic` (`WaveCoeff`, `WaveEuler`, `WaveL`, `Whittaker`, `GaussMeasure`, `CycleDilation`).
+- `Nov03/TriangleGeometric` (`digamma_re_series`), the definitions of `TraceData`, `gFun`, `reDigammaHalf`.
 
 ## Next
 
-1. `OrbitClasses`: Gauss reduction in `SL₂(ℤ)`.
-2. `OddTraceFormula`: the operators `Kop` of `WaveBasis` have the waves as eigenvectors; the step is their trace as an integral of the kernel over the
-   tile, unfolded over the conjugacy classes of the reflection group.
-3. `QuantumUniqueErgodicity`.
+1. `WaveLimitsExist`.
+2. A Lean proof that `detE (-1) (1/2) != 0`, which would make the pole of `det(1 - L_s)` at `1/2` a theorem.
 
 ## Build and axioms
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.ClassicalLimit`: `Build completed successfully (10976 jobs).` No `sorry`, `axiom`,
-`native_decide`, `unsafe`, `implemented_by` or `#eval` in the files.
+`check.sh Vendor.Whole.Dec24.GravityLaw.ClassicalLimit`: `Build completed successfully (11012 jobs).` No `sorry`, `axiom`, `native_decide`,
+`unsafe`, `implemented_by` or `#eval` in the files.
 
 ```
 'RH.GravityLaw.ClassicalLimit.waves_and_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.basis_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GravityLaw.ClassicalLimit.detPlus_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.wave_mem_extU' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.selbergZeta_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.orbitClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.differentiable_detE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.detMinus_eq_Gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.detPlus_eq_Gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.differentiableOn_detPlusC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.mayer_meromorphicOn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.odd_trace_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.odd_trace_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.exists_odd_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.que_iff_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.que_of_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.mean_equidist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.mean_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.trace_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.trace_GT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.pretrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.opk_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.unfold_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.cd_hyp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.cd_ell2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.cd_ell3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.cd_par' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.cd_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.orb_int' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.cusp_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.adm_example' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.detPlus_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.mayerOp_nuclear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.fn_mayerOp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.Tr_eq_of_nuclear' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.Det_mayerOp' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.hasSum_Tr_Fix' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.mayer_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GravityLaw.ClassicalLimit.hasProd_mayer_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.perR_three_term' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.mayer_perW' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.exists_perW_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.detPlus_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GravityLaw.ClassicalLimit.differentiableOn_detPlus' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GravityLaw.ClassicalLimit.differentiableOn_detMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GravityLaw.ClassicalLimit.det_mul_eq_selbergZeta' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.bkl_cycle_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ClassicalLimit.no_extension_at_half' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

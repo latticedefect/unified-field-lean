@@ -1,62 +1,65 @@
-# ClassicalLimit: check of the Lean against its targets
+# ClassicalLimit: check of the Lean against its targets (second check, 2026-12-24)
 
-Files read in full: `ClassicalLimit.lean`, the 18 files of `ClassicalLimit/`, `Axioms/ClassicalLimit.lean`, `Defs.lean`, `notes/ClassicalLimit.md`.
-Scratch and outputs: `scratch/ClassicalLimit/verify/`.
+Read: `ClassicalLimit.lean`, `Axioms/ClassicalLimit.lean`, `Defs.lean`, `notes/ClassicalLimit.md`, and in the 38 files of `ClassicalLimit/` every
+docstring, definition and theorem statement. Of the proofs only a few were read (`ClassicalLimit.lean`, the end of `TraceAdm.lean` and of
+`QueMean.lean`); the others are left to the kernel. Scratch and outputs: `scratch/ClassicalLimit/verify/`.
 
 ## Build
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.ClassicalLimit`: `Build completed successfully (10976 jobs)`, exit 0 (`build.out`).
-- `check.sh Axioms/ClassicalLimit.lean`: 21 theorems, each `[propext, Classical.choice, Quot.sound]`, exit 0 (`axioms.out`).
-- No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`. The word search hits only "partial" in three docstrings.
-- The module does not use `Defs.lean` (no metric occurs in it).
+- `check.sh Vendor.Whole.Dec24.GravityLaw.ClassicalLimit`: `Build completed successfully (11012 jobs)`, no error.
+- `check.sh Axioms/ClassicalLimit.lean`: 43 theorems, each `[propext, Classical.choice, Quot.sound]` (`axioms2.out`).
+- No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`. The word search hits only "partial" in docstrings.
+- The module does not use `Defs.lean`: no metric occurs in it.
 
 ## Verdicts
 
 | Target | Lean | Verdict |
 |---|---|---|
-| 1. Trace formula of the odd spectrum | `OddTraceFormula`, ClassicalLimit.lean:166, a `def : Prop` | missing |
+| 1. Trace formula of the odd spectrum | `odd_trace_formula` TraceAdm.lean:612, `exists_odd_trace` ClassicalLimit.lean:137 | ok |
 | 2a. Nuclear | `mayerOp_nuclear` MayerOp.lean:307, `fn_mayerOp` :268 | ok, `Re s > 1/2` |
-| 2b. Determinants entire | `differentiableOn_detMinus/Plus` Continuation.lean:453, 457 | weakened |
-| 2c. Product over the closed orbits | `hasProd_mayer_selberg` SelbergProduct.lean:345 | ok, `Re s > 1` |
-| 2c'. Selberg zeta function of the modular surface | `selbergZeta_classes` ClassicalLimit.lean:78 | conditional on `OrbitClasses` (:74) |
-| 2d. The odd `s_j` are zeros, parity | `detPlus_wave` Continuation.lean:491, `mayer_perW` PeriodFn.lean:283 | ok, factor `det(1 + L_s)` |
-| 3. Quantum unique ergodicity | `QuantumUniqueErgodicity`, ClassicalLimit.lean:174, a `def : Prop` | missing |
+| 2b. Determinants entire | `differentiable_detE` Meromorphic.lean:451, `detMinus_eq_Gamma` :552, `detPlus_eq_Gamma` :556 | weakened: the target as written is false (numerically), and the Lean has neither it nor its negation |
+| 2c. Product is the Selberg zeta function | `selbergZeta_classes` ClassicalLimit.lean, `orbitClasses` OrbitClasses.lean:587 | ok, `Re s > 1` |
+| 2d. The odd `s_j` are zeros; parity | `basis_zeros` ClassicalLimit.lean:84, `detPlus_wave` Continuation.lean:491 | ok, factor `det(1 + L_s)` |
+| 3. Quantum unique ergodicity | `que_iff_limits` ClassicalLimit.lean:161 | conditional on `WaveLimitsExist` (:154) |
 
-## 2b: what is true, and what the module says
+## Target 1
 
-Computed from the operator's matrix, continued with Hurwitz zeta values, sizes 36 and 50 (`poles.out`):
+- The left side is the sum over an arbitrary Hilbert basis of Hecke waves. `exists_waveBasis` shows that one exists, and `adm_example` that `Adm` is not empty.
+- `oddKernel` is a closed formula, but it is not assumed: `GT.geoK_kinv` (HSide.lean:265) derives it from the orbital integrals.
+- `odd_trace_converges` rules out a `tsum` that is 0 for lack of convergence.
+- Numbers, with the Lean's constants and nothing fitted (57 eigenvalues up to 45, 75 orbits up to length 6), largest residual by Gaussian width `S`
+  (`trace_widths.out`): `S = 2`: 2e-7, 3: 3e-11, 4: 3e-10, 5: 1e-9, 6.5: 3e-9, 8: 6e-7, and `S = 9`: 2.0e-5 (`trace_exact.out`). Without the sign `(-1)^(rn)` it is 4.49 at
+  `S = 9`. A small `S` needs longer orbits and a large `S` more eigenvalues than the lists hold; that this accounts for the larger residuals was not tested.
 
-| `s0` | `det(1 − L_s)` | `det(1 + L_s)` |
+## Target 2b
+
+A second discretisation, by interpolation on [0.2, 1.8], not the Lean's matrix (`colloc.sage.py`, `colloc.out`), agrees with the first check (`poles.out`):
+
+| | `det(1 - L_s)` | `det(1 + L_s)` |
 |---|---|---|
-| 1/2 | pole, `(s − 1/2) det → −0.81421` | finite, `2.3183` |
-| 0 | finite, `4.4777` | pole, `s det → 0.86726` |
-| −1/2 | pole, `0.90721` | finite, `−1.2415` |
-| −1 | finite (near 0) | finite, `−0.42154` |
-| −3/2 | pole, `0.23927` | finite, `−0.17919` |
-| −5/2 | pole, `0.08177` | finite, `−0.03422` |
+| `s = 1/2` | pole, residue -0.81421 | finite, 2.3183 |
+| `s = 0` | finite, 4.4777 | pole, residue 0.86726 |
 
-- "Entire" is false for both factors, so a correction is needed.
-- At `s = 1/2` only `det(1 − L_s)` has a pole. `det(1 + L_s)`, the factor of the odd waves, has a removable singularity there. The Lean excludes 1/2 for both.
-- The proved region is `Re s > 0`, `s ≠ 1/2`. The continuation to the plane is the unproved `MayerMeromorphic` (ClassicalLimit.lean:89).
-- `no_extension_at_half` (Joins.lean:73) is about the operator, not the determinants.
+- So neither factor is entire. What is proved, `Gamma(2s-1)` times an entire function, is an upper bound on the poles and agrees with these values.
+- What would settle the target in Lean: `detE (-1) (1/2) ≠ 0` and `detE 1 0 ≠ 0`, which would prove that the two poles are there.
+- At `s = 3` the product is 0.99526692180, equal to the orbit product to length 12.
+- `|det(1 + L_s)|` is 5.5e-12 and 3.1e-12 at the odd parameters 9.5337 and 12.1730, and 2.19 at the even 13.7798, where `|det(1 - L_s)|` is 1.3e-10.
 
-## Checks that passed
+## Target 3
 
-- Wave parameters are in the region of continuation: `scratch/.../verify/Check.lean` proves `HeckeWave ψ s lam → s ∈ extU`, and that a zero of `detPlus` in `extU` exists
-  (from `wave_on_half_line`, `exists_heckeWave`); standard axioms. So `detPlus s = 0` is not a value at the excluded point. The module does not state this.
-- `IsWaveBasis` is satisfiable (`exists_waveBasis`), so the two open Props do not have an empty hypothesis.
-- Product: at `s = 3`, `det det = 0.995266921804`, orbit product to length 12 `0.995266921806`; at `3 + i` agreement to 1e-11 (`mayer.out`).
-- Parity: `|det(1+L)|` is `6e-10`, `4e-6` at the odd parameters 9.5337, 12.1730 and `2.19` at the even 13.7798, where `|det(1−L)|` is `2e-4`.
-- `OrbitClasses`: the numbers of cyclic even words and of `SL2(Z)` classes (narrow class numbers) agree for every trace 3 to 60 (`classes.out`). A count, not a proof.
-- `oddKernel` with its exact constants, nothing fitted: largest residual `2.0e-5` with the sign, `4.49` without (`trace_exact.out`), on 185 Gaussian tests.
-  This uses the same 57 eigenvalues and 75 orbits as the original fit, so it is not independent data.
+- `QuantumUniqueErgodicity` (:146) is the target's statement. No theorem proves it.
+- `WaveLimitsExist` is equivalent to it by `que_iff_limits`, so the hypothesis is as strong as the conclusion.
+- Proved without hypothesis: `que_of_limit`, `mean_equidist`, `mean_count` (QueMean.lean:613, 296, 469).
+- A search of the repository's Lean, `.md` and `.tsv` files for Lindenstrauss, Soundararajan, "quantum unique" finds no Lean outside this module.
 
-## Docstrings that say more than the Lean
+## Docstrings that say more than, or differ from, the Lean
 
-- Joins.lean:10-11: "the determinants of `mayer s` … continue past the point ½, not through it". Not proved, and numerically false for `det(1 + L_s)`.
-- Joins.lean:72: "The operator has a pole". Proved: no family continuous at 1/2 extends it.
-- FiniteDet.lean:18-19: the determinant's "value at `z = ±1` is the Selberg zeta function". Only the product of the two values is.
-- TraceOrbits.lean:13-14: "becomes the Selberg zeta function of the modular surface". Unconditionally only the product over Gauss-map orbits; the surface needs `OrbitClasses`.
-- ClassicalLimit.lean:37-38: "there every odd Hecke wave has …", `there` being `Re s > 0`, `s ≠ 1/2`. The statement does not give `s ≠ 1/2` (true, see above).
-- ClassicalLimit.lean:109: "The area, elliptic and boundary terms of the table". No theorem derives them; the constants were recognised from a fit.
-- PeriodFn.lean:145: "`perR (1/a) = −a^{2s} perR a`". Proved only: `perR ψ s 1 = 0`.
+- Meromorphic.lean:13: "the true form of 'the determinants are entire in `s`'". That the poles occur is not proved.
+- QueMean.lean:295: "The mean of the waves is the area". The statement is the limit `cW g * ∫_tile f`.
+- PreTrace.lean:10: "at almost every point of the table". `pretrace_point` is at a point where the series is assumed to converge absolutely.
+- PreTrace.lean:11: `∑_j hsel k s_j`. The statement has the complex conjugates.
+- QueMean.lean:10 names `que_of_limits`, and CompTrace.lean:10 names `hasSum_diag`. The theorems are `que_of_limit` and `tendsto_diag`.
+
+## Not in the library root
+
+`Vendor.lean` lists none of the 38 files of `ClassicalLimit/` (checked by name); `sh scripts/mk_roots.sh` was not run here.

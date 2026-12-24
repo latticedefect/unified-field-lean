@@ -1,21 +1,24 @@
 import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.Joins
 import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.Meromorphic
 import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.OrbitClasses
+import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.TraceAdm
+import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.QueMean
 import Vendor.Whole.Dec24.GravityLaw.WaveBasis
-import Definitions.Def_RH_Triangle_Horn
-import Definitions.Def_RH_Triangle_TriangleFamily
 
 /-!
 # The waves against the classical billiard
 
 * `waves_and_cycles`: Mayer's operator is nuclear and is the tree's `mayer s`; the product of its determinants
-  `det (1 − L_s)`, `det (1 + L_s)` is the product over the primitive closed orbits of the billiard's era map; both continue
-  holomorphically to `Re s > 0`, `s ≠ ½`; and the parameter of every odd Hecke wave is a zero of the second.
-* `selbergZeta_classes`: under `OrbitClasses`, that product is the Selberg zeta function over the primitive hyperbolic classes
-  of the modular group.
-* `OddTraceFormula`, `MayerMeromorphic`, `OrbitClasses`, `QuantumUniqueErgodicity`: four statements, not proved here.
+  `det (1 − L_s)`, `det (1 + L_s)` is the Selberg zeta function over the primitive hyperbolic classes of the modular group; each is
+  `Γ(2s − 1)` times an entire function; `det (1 + L_s)` is holomorphic on `Re s > 0`; and the parameter of every odd Hecke wave is
+  a zero of it.
+* `odd_trace_formula` (in `TraceAdm.lean`), `exists_odd_trace`: the trace formula of the odd spectrum, `TraceData.Trace` for the
+  `TraceData` built from the waves.
+* `que_iff_limits`: quantum unique ergodicity is equivalent to `WaveLimitsExist`, the convergence of every sequence `∫ f |ψ_j|²`: the
+  trace formula fixes the value of the limit (`que_of_limit`, `mean_equidist` in `QueMean.lean`). `WaveLimitsExist` is a statement;
+  no theorem here proves it.
 
-On the proof path: `waves_and_cycles` is the join of the quantum spectrum of the table with its classical closed orbits.
+On the proof path: the two theorems join the quantum spectrum of the table with its classical closed orbits.
 -/
 
 set_option autoImplicit false
@@ -93,40 +96,6 @@ theorem mayer_meromorphicOn :
 
 /-! ## The trace formula of the odd spectrum -/
 
-/-- The primitive closed orbits of the Gauss map itself, orientation-reversing ones included. -/
-def OrbT : Type := {O : Cycle ℝ // ∃ x ∈ Ioo (0 : ℝ) 1, x ∈ Function.periodicPts gaussMap ∧ O = Function.periodicOrbit gaussMap x}
-
-/-- The length `2 log μ` of a closed orbit of the Gauss map: the sum of `−2 log x` over its points. -/
-def lenT (O : OrbT) : ℝ := (O.1.toMultiset.map fun x => -2 * Real.log x).sum
-
-/-- The sign `(−1)^{rn}` of the `r`-fold orbit of `n` points. -/
-def sgnT (O : OrbT) (r : ℕ) : ℝ := (-1) ^ (r * O.1.length)
-
-/-- The orbit term: over the closed orbits and their repetitions `r ≥ 1`,
-`(−1)^{rn} ℓ e^{−rℓ/2}/(1 − (−1)^{rn} e^{−rℓ}) g(rℓ)`, `g` the cosine transform of `h`. -/
-def orbTerm (h : ℝ → ℝ) : ℝ :=
-  ∑' O : OrbT, ∑' r : ℕ, sgnT O (r + 1) * lenT O * Real.exp (-((r + 1) * lenT O / 2)) /
-    (1 - sgnT O (r + 1) * Real.exp (-((r + 1) * lenT O))) * RH.TriangleFamily.gFun h ((r + 1) * lenT O)
-
-/-- The area, elliptic and boundary terms of the table:
-`r tanh(πr)/24 + 1/(16 cosh πr) + cosh(πr/3)/(6√3 cosh πr) − (Re ψ(½ + ir) + (3/2) log 2)/(4π)`. -/
-def oddKernel (r : ℝ) : ℝ :=
-  r * Real.tanh (π * r) / 24 + 1 / (16 * Real.cosh (π * r)) + Real.cosh (π * r / 3) / (6 * √3 * Real.cosh (π * r)) -
-    (RH.TriangleFamily.reDigammaHalf r + 3 / 2 * Real.log 2) / (4 * π)
-
-/-- **The tree's `TraceData` built from the waves**: the discrete term is `∑_j h(Im s_j)`; no continuous and no parabolic term. -/
-def oddTraceData (s : ℕ → ℂ) : RH.Horn.TraceData where
-  K := oddKernel
-  disc := fun h => ∑' j, h (s j).im
-  cont := fun _ => 0
-  hyp := orbTerm
-  par := fun _ => 0
-
-/-- The test functions: even, holomorphic on `|Im z| < ½ + δ`, and `O((1 + |z|)^{−2−δ})` there, for some `δ > 0`. -/
-def Adm (h : ℝ → ℝ) : Prop :=
-  ∃ (δ C : ℝ) (F : ℂ → ℂ), 0 < δ ∧ DifferentiableOn ℂ F {z | |z.im| < 1 / 2 + δ} ∧ (∀ z, F (-z) = F z) ∧
-    (∀ r : ℝ, F r = h r) ∧ ∀ z : ℂ, |z.im| < 1 / 2 + δ → ‖F z‖ ≤ C * (1 + ‖z‖) ^ (-2 - δ)
-
 /-- The class is not empty: `h(r) = 1/(r² + 4)²`. -/
 theorem adm_example : Adm fun r => 1 / (r ^ 2 + 4) ^ 2 := by
   have hf : ∀ z : ℂ, |z.im| < 1 / 2 + 1 / 2 → (1 + ‖z‖) / 4 ≤ ‖z + 2 * Complex.I‖ ∧ (1 + ‖z‖) / 4 ≤ ‖z - 2 * Complex.I‖ := by
@@ -163,11 +132,12 @@ theorem adm_example : Adm fun r => 1 / (r ^ 2 + 4) ^ 2 := by
           gcongr
           norm_num
 
-/-- **The trace formula of the odd spectrum**, a statement: for every Hilbert basis of Hecke waves of the table, the tree's
-`TraceData.Trace` holds for `oddTraceData` on the class `Adm`. -/
-def OddTraceFormula : Prop :=
-  ∀ (b : HilbertBasis ℕ ℂ H) (ψ : ℕ → ℂ → ℂ) (s : ℕ → ℂ) (lam : ℕ → ℕ → ℂ), IsWaveBasis b ψ s lam →
-    (oddTraceData s).Trace Adm
+/-- **The trace formula of the odd spectrum of the table**, for a basis that exists: the tree's `TraceData.Trace` holds for the
+`TraceData` built from the waves, on the class `Adm` (`odd_trace_converges`: both sides converge absolutely). -/
+theorem exists_odd_trace : ∃ (b : HilbertBasis ℕ ℂ H) (ψ : ℕ → ℂ → ℂ) (s : ℕ → ℂ) (lam : ℕ → ℕ → ℂ), IsWaveBasis b ψ s lam ∧
+    (oddTraceData s).Trace Adm := by
+  obtain ⟨b, ψ, s, lam, h, -⟩ := exists_waveBasis
+  exact ⟨b, ψ, s, lam, h, odd_trace_formula h⟩
 
 /-! ## Quantum unique ergodicity -/
 
@@ -178,5 +148,23 @@ def QuantumUniqueErgodicity : Prop :=
     ∀ f : UpperHalfPlane → ℝ, Continuous f → HasCompactSupport f →
       Tendsto (fun j => ∫ z in tile, f z * ‖ψ j z‖ ^ 2) atTop
         (𝓝 ((volume.real tile)⁻¹ * ∫ z in tile, f z))
+
+/-- **The convergence of the wave densities**, a statement: for every Hilbert basis of Hecke waves and every continuous `f` of compact
+support, the sequence `∫ f |ψ_j|²` over the table converges, to whatever limit. -/
+def WaveLimitsExist : Prop :=
+  ∀ (b : HilbertBasis ℕ ℂ H) (ψ : ℕ → ℂ → ℂ) (s : ℕ → ℂ) (lam : ℕ → ℕ → ℂ), IsWaveBasis b ψ s lam →
+    ∀ f : UpperHalfPlane → ℝ, Continuous f → HasCompactSupport f →
+      ∃ L : ℝ, Tendsto (fun j => ∫ z in tile, f z * ‖ψ j z‖ ^ 2) atTop (𝓝 L)
+
+/-- **Quantum unique ergodicity is the existence of the limits**: the trace formula shows that a limit of `∫ f |ψ_j|²` can only be the
+mean of `f` over the table. -/
+theorem que_iff_limits : QuantumUniqueErgodicity ↔ WaveLimitsExist := by
+  constructor
+  · intro h b ψ s lam hb f hf hfc
+    exact ⟨_, h b ψ s lam hb f hf hfc⟩
+  · intro h b ψ s lam hb f hf hfc
+    obtain ⟨L, hL⟩ := h b ψ s lam hb f hf hfc
+    rw [← que_of_limit hb hf hfc hL]
+    exact hL
 
 end RH.GravityLaw.ClassicalLimit

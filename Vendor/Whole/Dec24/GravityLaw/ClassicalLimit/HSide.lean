@@ -98,7 +98,7 @@ theorem GT.integrable (h : GT g T) : Integrable g := h.smooth.continuous.integra
 
 theorem GT.decay (h : GT g T) : ∃ C : ℝ, 0 ≤ C ∧ ∀ r, |hh g r| * (1 + r ^ 4) ≤ C := by
   obtain ⟨h1, h2⟩ := h.iter
-  refine ⟨_, by positivity, fun r => ?_⟩
+  refine ⟨(∫ t, |g t|) + ∫ t, |iteratedDeriv 4 g t|, by positivity, fun r => ?_⟩
   have := decay4 h1 (fun j hj => (h2 j hj).1.integrable_of_hasCompactSupport (h2 j hj).2) r
   rwa [iteratedDeriv_zero] at this
 
@@ -198,7 +198,7 @@ theorem inversion_deriv {f : ℝ → ℝ} (hf : ∀ u, f u = 1 / (2 * π) * ∫ 
       rw [norm_neg, norm_mul, norm_mul, Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs, ← mul_assoc]
       exact mul_le_of_le_one_right (by positivity) (Real.abs_sin_le_one _)) hb (ae_of_all _ fun r x _ => by
       have := ((Real.hasDerivAt_cos (r * x)).comp x ((hasDerivAt_id x).const_mul r)).const_mul (hh f r)
-      exact this.congr_deriv (by simp; ring))).2
+      exact this.congr_deriv (by ring))).2
   have h1 : f = fun u => 1 / (2 * π) * ∫ r, hh f r * Real.cos (r * u) := funext hf
   have h2 := (hd.const_mul (1 / (2 * π))).deriv
   rw [← h1] at h2
@@ -215,7 +215,8 @@ theorem parseval_cos {f m : ℝ → ℝ} (hf : ∀ u, f u = 1 / (2 * π) * ∫ r
     · simp only [hΨ]
       rw [norm_mul, norm_mul]
       exact mul_le_mul_of_nonneg_left (mul_le_of_le_one_right (norm_nonneg _) (Real.abs_cos_le_one _)) (norm_nonneg _)
-  have e1 : ∀ r, ∫ u, Ψ (r, u) = hh f r * ∫ u, m u * Real.cos (r * u) := fun r => integral_const_mul _ _
+  have e1 : ∀ r, ∫ u, Ψ (r, u) = hh f r * ∫ u, m u * Real.cos (r * u) := fun r => by
+    simp only [hΨ]; rw [integral_const_mul]
   constructor
   · have := hΨi.integral_prod_left
     simpa only [e1] using this
@@ -257,5 +258,199 @@ theorem parseval_sin {f m : ℝ → ℝ} (hf : ∀ u, deriv f u = -(1 / (2 * π)
   · refine (hΨi.integral_prod_right.const_mul (-(1 / (2 * π)))).congr (ae_of_all _ fun u => (h1 u).symm)
   · rw [integral_congr_ae (ae_of_all _ h1), integral_const_mul, ← integral_integral_swap (f := fun r u => Ψ (r, u)) hΨi]
     simp_rw [e1]
+
+/-! ## The terms of the formula -/
+
+/-- **The area, rotation and cusp terms are integrals against `oddKernel`.** -/
+theorem GT.geoK_kinv (h : GT g T) : (Integrable fun r => hh g r * oddKernel r) ∧
+    geoK (kinv g) = (∫ r, hh g r * oddKernel r) + ∑' p : OrbT × ℕ, sgnT p.1 (p.2 + 1) * orbW p * g (ellO p) := by
+  have hc := continuous_hh h.integrable
+  obtain ⟨hi0, hi2⟩ := h.hh_integrable
+  have hinv := inversion h.smooth.continuous h.even h.integrable hi0
+  have hinvd := inversion_deriv hinv hc hi0 hi2
+  have hp := Real.pi_pos
+  -- the area
+  obtain ⟨a1, -, a3⟩ := parseval_sin (m := fun t => 1 / Real.sinh (t / 2)) hinvd hc hi2 KA.1 (by fun_prop)
+  simp only [KA.2] at a1 a3
+  -- the rotations
+  obtain ⟨b1, b2⟩ := parseval_cos (m := fun t => 1 / Real.cosh (t / 2)) hinv hc hi0 KB.1 (by fun_prop)
+  simp only [KB.2] at b1 b2
+  obtain ⟨c1, c2⟩ := parseval_cos (m := fun t => Real.cosh (t / 2) / (3 + 4 * Real.sinh (t / 2) ^ 2)) hinv hc hi0 KC.1 (by fun_prop)
+  simp only [KC.2] at c1 c2
+  -- the cusp
+  obtain ⟨d1, d2, d3⟩ := parseval_sin (m := fun t => Real.log (Real.tanh (t / 4))) hinvd hc hi2 KD.1 (by
+    refine Real.measurable_log.comp ?_
+    have : (fun t : ℝ => Real.tanh (t / 4)) = fun t => Real.sinh (t / 4) / Real.cosh (t / 4) := funext fun t => Real.tanh_eq_sinh_div_cosh _
+    rw [this]; fun_prop)
+  simp only [KD.2] at d1 d3
+  have hg0 : g 0 = 1 / (2 * π) * ∫ r, hh g r := by
+    have := hinv 0
+    simpa using this
+  -- `∫₀^∞ g′ = −g(0)`
+  have hd0 : IntegrableOn (deriv g) (Ioi 0) ∧ ∫ t in Ioi (0 : ℝ), deriv g t = -g 0 := by
+    have h1 : Integrable (deriv g) := h.contDiff_deriv.continuous.integrable_of_hasCompactSupport h.compact.deriv
+    refine ⟨h1.integrableOn, ?_⟩
+    have h2 := integral_Ioi_of_hasDerivAt_of_tendsto' (f := g) (f' := deriv g) (a := 0) (m := 0) (fun x _ => h.hasDerivAt x) h1.integrableOn
+      (tendsto_const_nhds.congr' (by
+        filter_upwards [eventually_ge_atTop T] with x hx using (h.zero x (hx.trans (le_abs_self x))).symm))
+    rw [h2, zero_sub]
+  have hlog : ∫ t in Ioi (0 : ℝ), deriv g t * Real.log (2 * Real.tanh (t / 4)) =
+      Real.log 2 * -g 0 + ∫ t in Ioi (0 : ℝ), deriv g t * Real.log (Real.tanh (t / 4)) := by
+    rw [← hd0.2, ← integral_const_mul, ← integral_add (hd0.1.const_mul _) d2]
+    refine setIntegral_congr_fun measurableSet_Ioi fun t ht => ?_
+    have ht' : (0 : ℝ) < t := ht
+    have h4 : 0 < Real.tanh (t / 4) := by
+      rw [Real.tanh_eq_sinh_div_cosh]; exact div_pos (Real.sinh_pos_iff.2 (by linarith)) (Real.cosh_pos _)
+    rw [Real.log_mul two_ne_zero h4.ne']; ring
+  set A := ∫ r, hh g r with hA
+  set IA := ∫ r, hh g r * (r * (π * Real.tanh (π * r))) with hIA
+  set IB := ∫ r, hh g r * (2 * π / Real.cosh (π * r)) with hIB
+  set IC := ∫ r, hh g r * (π / √3 * (Real.cosh (π * r / 3) / Real.cosh (π * r))) with hIC
+  set ID := ∫ r, hh g r * -(RH.TriangleFamily.reDigammaHalf r + 2 * Real.log 2 + Real.eulerMascheroniConstant) with hID
+  -- the kernel as a combination
+  have hK : ∀ r, hh g r * oddKernel r = 1 / (24 * π) * (hh g r * (r * (π * Real.tanh (π * r)))) + (1 / (32 * π) * (hh g r * (2 * π / Real.cosh (π * r))) +
+      (1 / (6 * π) * (hh g r * (π / √3 * (Real.cosh (π * r / 3) / Real.cosh (π * r)))) +
+      (1 / (4 * π) * (hh g r * -(RH.TriangleFamily.reDigammaHalf r + 2 * Real.log 2 + Real.eulerMascheroniConstant)) +
+        (Real.log 2 / 2 + Real.eulerMascheroniConstant) / (4 * π) * hh g r))) := fun r => by
+    rw [oddKernel]
+    have h3 : 0 < √(3 : ℝ) := by positivity
+    have h5 := (Real.cosh_pos (π * r)).ne'
+    field_simp; ring
+  have i5 := hi0.const_mul ((Real.log 2 / 2 + Real.eulerMascheroniConstant) / (4 * π))
+  have i4 := (d1.const_mul (1 / (4 * π))).add i5
+  have i3 := (c1.const_mul (1 / (6 * π))).add i4
+  have i2 := (b1.const_mul (1 / (32 * π))).add i3
+  have i1 := (a1.const_mul (1 / (24 * π))).add i2
+  have hval : ∫ r, hh g r * oddKernel r = 1 / (24 * π) * IA + (1 / (32 * π) * IB + (1 / (6 * π) * IC + (1 / (4 * π) * ID +
+      (Real.log 2 / 2 + Real.eulerMascheroniConstant) / (4 * π) * A))) := by
+    rw [integral_congr_ae (ae_of_all _ hK)]
+    have e1 := integral_add (a1.const_mul (1 / (24 * π))) i2
+    have e2 := integral_add (b1.const_mul (1 / (32 * π))) i3
+    have e3 := integral_add (c1.const_mul (1 / (6 * π))) i4
+    have e4 := integral_add (d1.const_mul (1 / (4 * π))) i5
+    simp only [Pi.add_apply] at e1 e2 e3 e4
+    rw [e1, e2, e3, e4, integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul]
+  refine ⟨i1.congr (ae_of_all _ fun r => (hK r).symm), ?_⟩
+  -- the four terms
+  have t1 : π / 6 * kinv g 0 = 1 / (24 * π) * IA := by
+    have e : ∀ t, deriv g t / Real.sinh (t / 2) = deriv g t * (1 / Real.sinh (t / 2)) := fun t => by rw [mul_one_div]
+    rw [h.kinv_zero]; simp_rw [e]; rw [a3]; field_simp; ring
+  have t2 : ∫ u : ℝ, abel (kinv g) u / (16 * Real.cosh (u / 2)) = 1 / (32 * π) * IB := by
+    have e : ∀ u, abel (kinv g) u / (16 * Real.cosh (u / 2)) = 1 / 16 * (g u * (1 / Real.cosh (u / 2))) := fun u => by
+      rw [h.abel_kinv]; have := (Real.cosh_pos (u / 2)).ne'; field_simp
+    simp_rw [e]; rw [integral_const_mul, b2]; field_simp; ring
+  have t3 : 1 / 3 * ∫ u : ℝ, abel (kinv g) u * Real.cosh (u / 2) / (3 + 4 * Real.sinh (u / 2) ^ 2) = 1 / (6 * π) * IC := by
+    have e : ∀ u, abel (kinv g) u * Real.cosh (u / 2) / (3 + 4 * Real.sinh (u / 2) ^ 2) = g u * (Real.cosh (u / 2) / (3 + 4 * Real.sinh (u / 2) ^ 2)) := fun u => by
+      rw [h.abel_kinv, mul_div_assoc]
+    simp_rw [e]; rw [c2]; field_simp; ring
+  have t4 : cuspT (kinv g) = 1 / (4 * π) * ID + (Real.log 2 / 2 + Real.eulerMascheroniConstant) / (4 * π) * A := by
+    rw [h.cuspT_kinv, hlog, d3, hg0]; field_simp; ring
+  rw [geoK, t1, t2, t3, t4, hval]
+  simp only [h.abel_kinv]
+  ring
+
+/-- The transform of the kernel of `g` on the line. -/
+theorem GT.hsel_kinv (h : GT g T) {s : ℂ} (hs : s.re = 1 / 2) : hsel (kinv g) s = ((hh g s.im : ℝ) : ℂ) := by
+  set r := s.im
+  have hsr : s - 1 / 2 = (r : ℂ) * Complex.I := by
+    apply Complex.ext
+    · simp [hs]
+    · simp [r]
+  have hodd : ∫ t, g t * Real.sin (r * t) = 0 := by
+    have h1 := integral_neg_eq_self (fun t => g t * Real.sin (r * t)) volume
+    have h2 : ∀ t, g (-t) * Real.sin (r * -t) = -(g t * Real.sin (r * t)) := fun t => by rw [h.even, mul_neg, Real.sin_neg]; ring
+    simp_rw [h2, integral_neg] at h1
+    linarith
+  have hbs : Integrable fun t => g t * Real.sin (r * t) :=
+    h.integrable.mul_bdd (c := 1) (by fun_prop) (ae_of_all _ fun t => by rw [Real.norm_eq_abs]; exact Real.abs_sin_le_one _)
+  have hbc : Integrable fun t => g t * Real.cos (r * t) :=
+    h.integrable.mul_bdd (c := 1) (by fun_prop) (ae_of_all _ fun t => by rw [Real.norm_eq_abs]; exact Real.abs_cos_le_one _)
+  have e : ∀ t : ℝ, (abel (kinv g) t : ℂ) * Complex.exp ((s - 1 / 2) * t) =
+      ((g t * Real.cos (r * t) : ℝ) : ℂ) + ((g t * Real.sin (r * t) : ℝ) : ℂ) * Complex.I := fun t => by
+    rw [h.abel_kinv, hsr, show (r : ℂ) * Complex.I * t = ((r * t : ℝ) : ℂ) * Complex.I by push_cast; ring, Complex.exp_mul_I,
+      ← Complex.ofReal_cos, ← Complex.ofReal_sin]
+    push_cast; ring
+  rw [hsel]
+  simp_rw [e]
+  rw [integral_add hbc.ofReal (hbs.ofReal.mul_const _), integral_mul_const, integral_complex_ofReal, integral_complex_ofReal, hodd]
+  simp [hh]
+
+/-! ## Convergence over the waves -/
+
+/-- **Sums over the waves converge** against `(1 + |r|)^{−p}`, `p > 2`. -/
+theorem summable_waves {b : HilbertBasis ℕ ℂ H} {ψ : ℕ → ℂ → ℂ} {s : ℕ → ℂ} {lam : ℕ → ℕ → ℂ} (hb : IsWaveBasis b ψ s lam) {p : ℝ}
+    (hp : 2 < p) : Summable fun j => (1 + |(s j).im|) ^ (-p) := by
+  obtain ⟨hfin, hN, -⟩ := WeylLaw.weyl_of_waveBasis hb
+  have hcount : ∀ T : ℝ, 1 ≤ T → (WeylLaw.waveCount s T : ℝ) ≤ 24 * T ^ 2 := fun T hT => by
+    have h1 := (abs_le.1 (hN T hT)).2
+    have h2 : T ^ (5 / 3 : ℝ) ≤ T ^ 2 := by
+      rw [← Real.rpow_natCast]; exact Real.rpow_le_rpow_of_exponent_le hT (by norm_num)
+    nlinarith
+  set κ : ℕ → ℕ := fun j => Nat.log 2 ⌊1 + |(s j).im|⌋₊ with hκ
+  have hκ1 : ∀ j, (2 : ℝ) ^ κ j ≤ 1 + |(s j).im| := fun j => by
+    have h0 : 1 ≤ ⌊1 + |(s j).im|⌋₊ := Nat.one_le_floor_iff _ |>.2 (by linarith [abs_nonneg (s j).im])
+    have h1 := Nat.pow_log_le_self 2 (by omega : ⌊1 + |(s j).im|⌋₊ ≠ 0)
+    have h2 : ((2 ^ κ j : ℕ) : ℝ) ≤ ⌊1 + |(s j).im|⌋₊ := by exact_mod_cast h1
+    push_cast at h2
+    exact h2.trans (Nat.floor_le (by positivity))
+  have hκ2 : ∀ j, |(s j).im| ≤ (2 : ℝ) ^ (κ j + 1) := fun j => by
+    have h1 := Nat.lt_pow_succ_log_self one_lt_two ⌊1 + |(s j).im|⌋₊
+    have h2 : ((⌊1 + |(s j).im|⌋₊ : ℕ) : ℝ) + 1 ≤ ((2 ^ (κ j + 1) : ℕ) : ℝ) := by exact_mod_cast h1
+    push_cast at h2
+    linarith [Nat.lt_floor_add_one (1 + |(s j).im|)]
+  set q : ℝ := 2 ^ (2 - p) with hq
+  have hq0 : 0 < q := by positivity
+  have hq1 : q < 1 := Real.rpow_lt_one_of_one_lt_of_neg (by norm_num) (by linarith)
+  have hgeo : Summable fun n : ℕ => 96 * q ^ n := (summable_geometric_of_lt_one hq0.le hq1).mul_left _
+  refine summable_of_sum_le (c := ∑' n : ℕ, 96 * q ^ n) (fun j => by positivity) fun u => ?_
+  rw [← Finset.sum_fiberwise_of_maps_to (s := u) (t := u.image κ) (g := κ) fun j hj => Finset.mem_image_of_mem κ hj]
+  refine le_trans (Finset.sum_le_sum fun n _ => ?_) (hgeo.sum_le_tsum (u.image κ) fun _ _ => by positivity)
+  have h1 : ∀ j ∈ u.filter (fun j => κ j = n), (1 + |(s j).im|) ^ (-p) ≤ ((2 : ℝ) ^ n) ^ (-p) := fun j hj => by
+    have h2 := hκ1 j
+    rw [(Finset.mem_filter.1 hj).2] at h2
+    exact Real.rpow_le_rpow_of_nonpos (by positivity) h2 (by linarith)
+  have h2 : ((u.filter fun j => κ j = n).card : ℝ) ≤ 24 * ((2 : ℝ) ^ (n + 1)) ^ 2 := by
+    refine le_trans ?_ (hcount _ (one_le_pow₀ (by norm_num)))
+    have h3 : ((u.filter fun j => κ j = n : Finset ℕ) : Set ℕ) ⊆ {j | |(s j).im| ≤ (2 : ℝ) ^ (n + 1)} := fun j hj => by
+      have h4 := (Finset.mem_filter.1 (Finset.mem_coe.1 hj)).2
+      have h5 := hκ2 j
+      rw [h4] at h5; exact h5
+    have h6 := Set.ncard_le_ncard h3 (hfin _)
+    rw [Set.ncard_coe_finset] at h6
+    exact_mod_cast h6
+  calc ∑ j ∈ u.filter (fun j => κ j = n), (1 + |(s j).im|) ^ (-p) ≤ (u.filter fun j => κ j = n).card • ((2 : ℝ) ^ n) ^ (-p) :=
+        Finset.sum_le_card_nsmul _ _ _ h1
+    _ ≤ 24 * ((2 : ℝ) ^ (n + 1)) ^ 2 * ((2 : ℝ) ^ n) ^ (-p) := by rw [nsmul_eq_mul]; gcongr
+    _ = 96 * q ^ n := by
+        have e : q ^ n = ((2 : ℝ) ^ n) ^ 2 * ((2 : ℝ) ^ n) ^ (-p) := by
+          rw [hq, ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), ← Real.rpow_natCast 2 n, ← Real.rpow_mul (by norm_num),
+            ← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), ← Real.rpow_add (by norm_num)]
+          congr 1; push_cast; ring
+        rw [e, pow_succ]; ring
+
+theorem cube_le (r : ℝ) : (1 + |r|) ^ (3 : ℕ) ≤ 8 * (1 + r ^ 4) := by
+  have h : r ^ 4 = |r| ^ 4 := by rw [← abs_pow, abs_of_nonneg (by positivity)]
+  rw [h]
+  have := abs_nonneg r
+  generalize |r| = x at *
+  nlinarith [sq_nonneg (x ^ 2 - 1), sq_nonneg (x - 1), sq_nonneg (x ^ 2 - x), mul_nonneg this (sq_nonneg (x - 1))]
+
+/-- **The trace formula for smooth functions `g` of compact support.** -/
+theorem trace_GT {b : HilbertBasis ℕ ℂ H} {ψ : ℕ → ℂ → ℂ} {s : ℕ → ℂ} {lam : ℕ → ℕ → ℂ} (hb : IsWaveBasis b ψ s lam) (h : GT g T) :
+    ∑' j, hh g (s j).im = (∫ r, hh g r * oddKernel r) + ∑' p : OrbT × ℕ, sgnT p.1 (p.2 + 1) * orbW p * g (ellO p) := by
+  obtain ⟨C, hC0, hC⟩ := h.decay
+  have hs : Summable fun j => ‖hsel (kinv g) (s j)‖ := by
+    refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun j => ?_) ((summable_waves hb (p := 3) (by norm_num)).mul_left (8 * C))
+    rw [h.hsel_kinv (hb j).wave.half, Complex.norm_real, Real.norm_eq_abs]
+    have h1 := cube_le (s j).im
+    have h2 := hC (s j).im
+    have h3 : (1 + |(s j).im|) ^ (-3 : ℝ) = 1 / (1 + |(s j).im|) ^ 3 := by
+      rw [Real.rpow_neg (by positivity), one_div]; norm_num
+    rw [h3, mul_one_div, le_div_iff₀ (by positivity)]
+    calc |hh g (s j).im| * (1 + |(s j).im|) ^ 3 ≤ |hh g (s j).im| * (8 * (1 + (s j).im ^ 4)) := by gcongr
+      _ ≤ 8 * C := by linarith
+  have h1 := trace_kernel hb h.kinv_prf hs
+  rw [tsum_congr fun j => h.hsel_kinv (hb j).wave.half, ← Complex.ofReal_tsum, Complex.ofReal_inj] at h1
+  rw [h1, h.geoK_kinv.2]
 
 end RH.GravityLaw.ClassicalLimit

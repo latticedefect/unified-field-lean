@@ -1,0 +1,7 @@
+75 primitive T-orbits with length <= 6.0
+S 2.0 max residual 2.2297032832574448e-07   size of the spectral side at u0=0: 1.1644903927698859e-05
+S 3.0 max residual 2.7585433937105108e-11   size of the spectral side at u0=0: 0.006689677926673269
+S 4.0 max residual 3.0483909840839374e-10   size of the spectral side at u0=0: 0.07025475646143248
+S 5.0 max residual 1.0646195869323805e-09   size of the spectral side at u0=0: 0.24195419216304748
+S 6.5 max residual 2.784725769422458e-09   size of the spectral side at u0=0: 0.7375602425004482
+S 8.0 max residual 5.691785441821694e-07   size of the spectral side at u0=0: 1.5380987938061965
