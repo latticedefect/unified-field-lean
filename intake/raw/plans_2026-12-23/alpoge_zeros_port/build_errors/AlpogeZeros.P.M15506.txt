@@ -1,0 +1,116 @@
+⚠ [8719/8724] Built AlpogeZeros.P.M91186 (2.5s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M91186.lean:30:5: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8720/8724] Built AlpogeZeros.P.M18135 (3.1s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M18135.lean:19:0: automatically included section variable(s) unused in theorem `w920300.v850939.w111972`:
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M18135.lean:39:0: automatically included section variable(s) unused in theorem `w920300.v850939.w239115`:
+  [DecidableEq F]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq F] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M18135.lean:72:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M18135.lean:73:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8721/8724] Built AlpogeZeros.P.M71816 (3.9s)
+⚠ [8722/8724] Built AlpogeZeros.P.M07107 (3.9s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:27:0: automatically included section variable(s) unused in theorem `w920300.v850939.w461947`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:30:0: automatically included section variable(s) unused in theorem `w920300.v850939.w733139.add`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:38:0: automatically included section variable(s) unused in theorem `w920300.v850939.w733139.smul`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:63:0: automatically included section variable(s) unused in theorem `w920300.v850939.w388155`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:74:0: automatically included section variable(s) unused in theorem `w920300.v850939.w543085`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:177:8: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:187:8: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:182:0: automatically included section variable(s) unused in theorem `w920300.v850939.w876153`:
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:193:0: automatically included section variable(s) unused in theorem `w920300.v850939.w429581`:
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:197:0: automatically included section variable(s) unused in theorem `w920300.v850939.w038246`:
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:206:0: automatically included section variable(s) unused in theorem `w920300.v850939.w961123`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07107.lean:226:0: automatically included section variable(s) unused in theorem `w920300.v850939.w247911`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [8723/8724] Building AlpogeZeros.P.M15506 (4.0s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M15506.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M15506.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M15506.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M15506.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M15506.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M15506.lean:33:4: `ring_nf` made no progress on the goal
+error: Lean exited with code 1
+✔ [8724/8724] Built AlpogeZeros.P.M56117 (16s)
+Some required targets logged failures:
+- AlpogeZeros.P.M15506
+error: build failed
+guard: lowest available 18024 MB, 21 s, done

@@ -1,0 +1,50 @@
+✔ [8709/8714] Built AlpogeZeros.P.M43611 (4.5s)
+⚠ [8710/8714] Built AlpogeZeros.P.M57568 (4.9s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M57568.lean:13:67: Variable name `hc0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8711/8714] Built AlpogeZeros.P.M37013 (5.7s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M37013.lean:85:25: Variable name `hP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M37013.lean:85:46: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [8712/8714] Building AlpogeZeros.P.M65040 (5.9s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M65040.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M65040.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M65040.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M65040.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M65040.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M65040.lean:76:43: Application type mismatch: The argument
+  le_of_lt ?m.517
+has type
+  ?m.515 ≤ ?m.516
+but is expected to have type
+  T - u ∈ Set.Ici 0
+in the application
+  LipschitzOnWith.dist_le_mul hG T hT (T - u) (le_of_lt ?m.517)
+error: Lean exited with code 1
+⚠ [8713/8714] Built AlpogeZeros.P.M14305 (7.3s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14305.lean:58:5: Variable name `w579870` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w579870
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14305.lean:95:49: Variable name `w847779` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w847779
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8714/8714] Built AlpogeZeros.P.M29101 (10s)
+Some required targets logged failures:
+- AlpogeZeros.P.M65040
+error: build failed
+guard: lowest available 18345 MB, 14 s, done

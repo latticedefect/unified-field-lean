@@ -4,6 +4,7 @@ public import OAI.PortShim
 public import Mathlib.MeasureTheory.MeasurableSpace.Constructions
 public import Mathlib.RingTheory.Ideal.Defs
 public import Mathlib.RingTheory.Ideal.GoingUp
+public import Mathlib.Analysis.Calculus.LogDeriv
 
 /-!
 # PORT: names that project-zeros' pin (Lean v4.34.1, Mathlib d13f23b7) has and this repository's (v4.33.1, 0df444a) lacks
@@ -54,5 +55,15 @@ theorem Ideal.isMaximal_of_isIntegral_of_isMaximal_under {R S : Type*} [CommRing
 theorem Ideal.eq_bot_of_under_eq_bot {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Nontrivial R] [IsDomain S]
     [Algebra.IsIntegral R S] {I : Ideal S} (hI : I.under R = ⊥) : I = ⊥ :=
   Ideal.eq_bot_of_comap_eq_bot hI
+
+-- PORT: their `logDeriv_prod` is for the product of functions `∏ i ∈ s, f i`; ours (their `logDeriv_fun_prod`) is for
+-- `fun x => ∏ i ∈ s, f i x`. The copied files' uses of the former are renamed to this.
+theorem logDeriv_prod_pi {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
+    {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'} {x : 𝕜} (hf : ∀ i ∈ s, f i x ≠ 0)
+    (hd : ∀ i ∈ s, DifferentiableAt 𝕜 (f i) x) :
+    logDeriv (∏ i ∈ s, f i) x = ∑ i ∈ s, logDeriv (f i) x := by
+  have h : (∏ i ∈ s, f i) = fun y => ∏ i ∈ s, f i y := funext fun y => Finset.prod_apply y s f
+  rw [h]
+  exact logDeriv_prod hf hd
 
 end

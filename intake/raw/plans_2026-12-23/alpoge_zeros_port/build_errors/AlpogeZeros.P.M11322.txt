@@ -1,0 +1,38 @@
+✖ [8706/8711] Building AlpogeZeros.P.M11322 (4.8s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M11322.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M11322.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M11322.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M11322.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean:30:6: `simp` made no progress
+error: Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean:26:103: unsolved goals
+case e'_8
+n : ℕ
+x : ℝ
+⊢ (fun y => -gaussianPDFReal 0 1 y) = -fun y => (√(2 * Real.pi))⁻¹ * Real.exp ((-fun x => (id ^ 2) x / 2) y)
+
+case e'_9
+n : ℕ
+x : ℝ
+⊢ x * gaussianPDFReal 0 1 x =
+    -((√(2 * Real.pi))⁻¹ * (Real.exp ((-fun x => (id ^ 2) x / 2) x) * -(↑2 * id x ^ (2 - 1) * 1 / 2)))
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean:29:19: This simp argument is unused:
+  gaussianPDFReal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [neg_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M11322.lean:29:36: This simp argument is unused:
+  neg_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gaussianPDFReal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+✔ [8707/8711] Built AlpogeZeros.P.M14174 (5.2s)
+✔ [8708/8711] Built AlpogeZeros.P.M58324 (5.3s)
+✔ [8709/8711] Built AlpogeZeros.P.M43925 (5.5s)
+✔ [8710/8711] Built AlpogeZeros.P.M46939 (5.0s)
+✔ [8711/8711] Built AlpogeZeros.P.M32900 (11s)
+Some required targets logged failures:
+- AlpogeZeros.P.M11322
+error: build failed
+guard: lowest available 19009 MB, 14 s, done

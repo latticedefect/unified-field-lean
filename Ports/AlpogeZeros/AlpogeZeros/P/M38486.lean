@@ -101,7 +101,8 @@ theorem w632003 (hN : ∀ i ∈ S, 2 ≤ N i) (ha : ∀ i ∈ S, ‖a i‖ ≤ 1
     ring
   have hL : deriv (w746702 S N a) s / w746702 S N a s = ∑ i ∈ S,
       a i * (N i : ℂ) ^ (-s) * Complex.log (N i : ℂ) / (1 - a i * (N i : ℂ) ^ (-s)) := by
-    rw [← logDeriv_apply, hE, logDeriv_prod
+    -- PORT: their `logDeriv_prod` (a product of functions) is `logDeriv_prod_pi` here; ours is for `fun x => ∏ i ∈ s, f i x`
+    rw [← logDeriv_apply, hE, logDeriv_prod_pi
       (fun i hi => w680365 (hN i hi) (ha i hi) hs)
       (fun i hi => (hderiv i hi).differentiableAt)]
     refine Finset.sum_congr rfl (fun i hi => ?_)

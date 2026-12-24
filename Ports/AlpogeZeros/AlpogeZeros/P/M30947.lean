@@ -29,7 +29,7 @@ theorem w499763 [IsGalois K L] {V : Type} [AddCommGroup V] [Module ℂ V]
       have hb' : IsIntegral ℤ (b : L) := b.2
       rw [← hk] at hb'
       -- PORT: our `isIntegral_algebraMap_iff` takes the injectivity of `algebraMap A B` explicitly
-      exact (isIntegral_algebraMap_iff (algebraMap _ _).injective).mp hb'
+      exact (isIntegral_algebraMap_iff (FaithfulSMul.algebraMap_injective _ _)).mp hb'
     refine ⟨⟨k, hki⟩, RingOfIntegers.ext ?_⟩
     rw [← hk]
     rfl

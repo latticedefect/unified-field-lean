@@ -28,7 +28,8 @@ theorem w470736 {n : ℕ} (ρ : Fin n → ℂ) (g : ℂ → ℂ) (z : ℂ)
     funext w; rw [Finset.prod_apply]
   show logDeriv ((fun w => ∏ i, (w - ρ i)) * g) z = _
   rw [logDeriv_mul z hP w101753 (by fun_prop) (hg z), w990265,
-    logDeriv_prod (fun i _ => hi i) (fun i _ => by fun_prop)]
+    -- PORT: their `logDeriv_prod` (a product of functions) is `logDeriv_prod_pi` here; ours is for `fun x => ∏ i ∈ s, f i x`
+    logDeriv_prod_pi (fun i _ => hi i) (fun i _ => by fun_prop)]
   congr 1
   refine Finset.sum_congr rfl fun i _ => ?_
   simp [logDeriv_apply]

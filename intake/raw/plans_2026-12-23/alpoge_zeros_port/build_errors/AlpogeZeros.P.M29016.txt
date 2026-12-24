@@ -1,4 +1,4 @@
-⚠ [8716/8738] Replayed AlpogeZeros.P.M91662
+⚠ [8716/8727] Replayed AlpogeZeros.P.M91662
 warning: Ports/AlpogeZeros/AlpogeZeros/P/M91662.lean:1:0: Use RingTheory.RamificationInertia.Basic
 'Mathlib.NumberTheory.RamificationInertia.Basic' has been deprecated: please replace this import by
 
@@ -7,7 +7,7 @@ import Mathlib.NumberTheory.RamificationInertia.Inertia
 import Mathlib.NumberTheory.RamificationInertia.Ramification
 import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 warning: Ports/AlpogeZeros/AlpogeZeros/P/M91662.lean:189:10: `Ideal.card_primesOverFinset_le_finrank` has been deprecated: Use results of RingTheory.RamificationInertia.Basic
-⚠ [8726/8738] Replayed AlpogeZeros.P.M24581
+⚠ [8726/8727] Replayed AlpogeZeros.P.M24581
 warning: Ports/AlpogeZeros/AlpogeZeros/P/M24581.lean:43:0: automatically included section variable(s) unused in theorem `w920300.v335278.v372424.w461527`:
   [NumberField K]
   [NumberField L]
@@ -24,155 +24,7 @@ Note: This linter can be disabled with `set_option linter.unusedSectionVars fals
 warning: Ports/AlpogeZeros/AlpogeZeros/P/M24581.lean:163:2: Unused tactic linter: `beta_reduce` does nothing
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-⚠ [8727/8738] Replayed AlpogeZeros.P.M45387
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45387.lean:20:0: automatically included section variable(s) unused in theorem `w920300.v335278.w149180.w424551`:
-  [NumberField K]
-  [NumberField L]
-  [NumberField M]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [NumberField K] [NumberField L] [NumberField M] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✖ [8733/8738] Building AlpogeZeros.P.M42707 (7.1s)
-trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M42707.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M42707.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M42707.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M42707.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M42707.setup.json --json
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M42707.lean:16:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M42707.lean:14:0: automatically included section variable(s) unused in theorem `w920300.v335278.w149180.w928891`:
-  [NumberField K]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [NumberField K] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M42707.lean:43:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M42707.lean:44:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-error: Ports/AlpogeZeros/AlpogeZeros/P/M42707.lean:47:12: Unknown constant `Ideal.map_inertia_of_surjective`
-error: Ports/AlpogeZeros/AlpogeZeros/P/M42707.lean:42:49: unsolved goals
-K L M : Type
-inst✝¹² : Field K
-inst✝¹¹ : NumberField K
-inst✝¹⁰ : Field L
-inst✝⁹ : NumberField L
-inst✝⁸ : Field M
-inst✝⁷ : NumberField M
-inst✝⁶ : Algebra K L
-inst✝⁵ : Algebra K M
-inst✝⁴ : Algebra L M
-inst✝³ : IsScalarTower K L M
-inst✝² : IsGalois K L
-inst✝¹ : IsGalois K M
-Q : Ideal (𝓞 M)
-inst✝ : Q.IsPrime
-i : Gal(L/K)
-hi : i ∈ Ideal.inertia Gal(L/K) (Ideal.comap (algebraMap (𝓞 L) (𝓞 M)) Q)
-this✝ : Q.LiesOver (Ideal.comap (algebraMap (𝓞 L) (𝓞 M)) Q)
-this : Algebra.IsInvariant (𝓞 L) (𝓞 M) ↥(v163401 L).ker
-hsurj : Function.Surjective ⇑(v163401 L)
-⊢ ∃ g ∈ Ideal.inertia Gal(M/K) Q, (v163401 L) g = i
-error: Lean exited with code 1
-✖ [8734/8738] Building AlpogeZeros.P.M45137 (7.4s)
-trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M45137.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M45137.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M45137.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M45137.setup.json --json
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:35:0: automatically included section variable(s) unused in theorem `w920300.v335278.w334899.w652623.w797578`:
-  [IsGalois ℚ M]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [IsGalois ℚ M] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:54:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:51:0: automatically included section variable(s) unused in theorem `w920300.v335278.w334899.w652623.v700045`:
-  [IsGalois ℚ M]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [IsGalois ℚ M] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:59:0: automatically included section variable(s) unused in theorem `w920300.v335278.w334899.w652623.v449516`:
-  [IsGalois ℚ M]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [IsGalois ℚ M] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:67:0: automatically included section variable(s) unused in theorem `w920300.v335278.w334899.w652623.w450265`:
-  [NumberField M]
-  [IsGalois ℚ M]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [NumberField M] [IsGalois ℚ M] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:67:25: Variable name `hp` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hp
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-error: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:85:37: Application type mismatch: The argument
-  RingHom.injective ?m.148
-has type
-  Function.Injective ⇑?m.148
-but is expected to have type
-  Function.Injective ⇑(algebraMap ℚ M)
-in the application
-  isIntegral_algebraMap_iff (RingHom.injective ?m.148)
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:94:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:95:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M45137.lean:96:2: Try this: 
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-error: Lean exited with code 1
-✖ [8735/8738] Building AlpogeZeros.P.M29016 (7.5s)
-trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M29016.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M29016.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M29016.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M29016.setup.json --json
-error: Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean:43:37: Application type mismatch: The argument
-  RingHom.injective ?m.151
-has type
-  Function.Injective ⇑?m.151
-but is expected to have type
-  Function.Injective ⇑(algebraMap K L)
-in the application
-  isIntegral_algebraMap_iff (RingHom.injective ?m.151)
+⚠ [8727/8727] Replayed AlpogeZeros.P.M29016
 warning: Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean:50:2: Try this: 
   haveI̵
 
@@ -213,38 +65,5 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-error: Ports/AlpogeZeros/AlpogeZeros/P/M29016.lean:104:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  (?x ^ ?y) ^ ?n
-in the target expression
-  Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid
-
-case e'_3
-N : ℕ
-hN : 2 ≤ N
-s : ℂ
-hs : 1 < s.re
-w595136 : 0 < ↑N
-hz : ‖↑N ^ (-s)‖ < 1
-h : HasSum (fun n => (↑N ^ (-s)) ^ (n + 1) / ↑(n + 1)) (-Complex.log (1 - ↑N ^ (-s)))
-⊢ Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid
-error: Lean exited with code 1
-✖ [8736/8738] Building AlpogeZeros.P.M30947 (7.7s)
-trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M30947.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M30947.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M30947.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M30947.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M30947.setup.json --json
-error: Ports/AlpogeZeros/AlpogeZeros/P/M30947.lean:32:39: Application type mismatch: The argument
-  RingHom.injective ?m.179
-has type
-  Function.Injective ⇑?m.179
-but is expected to have type
-  Function.Injective ⇑(algebraMap K L)
-in the application
-  isIntegral_algebraMap_iff (RingHom.injective ?m.179)
-error: Lean exited with code 1
-✔ [8737/8738] Built AlpogeZeros.P.M40699 (9.5s)
-✔ [8738/8738] Built AlpogeZeros.P.M98006 (11s)
-Some required targets logged failures:
-- AlpogeZeros.P.M42707
-- AlpogeZeros.P.M45137
-- AlpogeZeros.P.M29016
-- AlpogeZeros.P.M30947
-error: build failed
-guard: lowest available 17050 MB, 14 s, done
+Build completed successfully (8727 jobs).
+guard: lowest available 17810 MB, 4 s, done

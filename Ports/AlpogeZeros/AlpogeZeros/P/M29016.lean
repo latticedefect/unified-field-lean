@@ -40,7 +40,7 @@ theorem w370557 [IsGalois K L] :
     have hb' : IsIntegral ℤ (b : L) := b.2
     rw [← hk] at hb'
     -- PORT: our `isIntegral_algebraMap_iff` takes the injectivity of `algebraMap A B` explicitly
-    exact (isIntegral_algebraMap_iff (algebraMap _ _).injective).mp hb'
+    exact (isIntegral_algebraMap_iff (FaithfulSMul.algebraMap_injective _ _)).mp hb'
   refine ⟨⟨k, hki⟩, RingOfIntegers.ext ?_⟩
   rw [← hk]
   rfl
@@ -100,6 +100,8 @@ theorem w117794 {N : ℕ} (hN : 2 ≤ N) {s : ℂ} (hs : 1 < s.re) :
   simp only [Finset.range_one, Finset.sum_singleton, pow_zero, Nat.cast_zero, div_zero,
     sub_zero] at h
   convert h using 2 with j
+  -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+  all_goals try with_reducible_and_instances rfl
   push_cast
   rw [← Complex.cpow_nat_mul]
   push_cast

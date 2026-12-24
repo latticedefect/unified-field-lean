@@ -18,6 +18,7 @@ SHIM_NAMES = [
     # from AlpogeZeros.PortShim
     'dite_eq_left_of_eq_true', 'dite_eq_right_of_eq_false', 'ite_eq_left_of_eq_true', 'ite_eq_right_of_eq_false',
     'mem_inertia', 'of_eval', 'isMaximal_of_isIntegral_of_isMaximal_under', 'eq_bot_of_under_eq_bot',
+    'logDeriv_prod_pi',
 ]
 MARK = '-- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)'
 
@@ -36,7 +37,9 @@ EDITS = [
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
 REGEX_EDITS = [
-    (r'(?<![\w.(])isIntegral_algebraMap_iff\.mp\b', '(isIntegral_algebraMap_iff (algebraMap _ _).injective).mp',
+    (r'(?<![\w.])logDeriv_prod(?![\w\'₀-₉])', 'logDeriv_prod_pi',
+     'their `logDeriv_prod` (a product of functions) is `logDeriv_prod_pi` here; ours is for `fun x => ∏ i ∈ s, f i x`'),
+    (r'(?<![\w.(])isIntegral_algebraMap_iff\.mp\b', '(isIntegral_algebraMap_iff (FaithfulSMul.algebraMap_injective _ _)).mp',
      'our `isIntegral_algebraMap_iff` takes the injectivity of `algebraMap A B` explicitly'),
     (r'isIntegral_algebraMap_iff \(R := ℤ\) \(A := L\) \(B := M\)(?! \(algebraMap)',
      'isIntegral_algebraMap_iff (R := ℤ) (A := L) (B := M) (algebraMap L M).injective',
@@ -80,8 +83,10 @@ for names, module, mark in SHIMS:
 for pat, new, why in REGEX_EDITS:
     rx = re.compile(pat)
     for dirpath, _, files in os.walk(ROOT):
+        if os.path.relpath(dirpath, ROOT).startswith('Backport'):
+            continue
         for fn in files:
-            if not fn.endswith('.lean'):
+            if not fn.endswith('.lean') or fn == 'PortShim.lean' and dirpath == ROOT:
                 continue
             p = os.path.join(dirpath, fn)
             lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
@@ -109,3 +114,50 @@ for rel, old, new, why in EDITS:
     s = s[:j] + f'{indent}-- PORT: {why}\n' + s[j:i] + new + s[i + len(old):]
     open(p, 'w', encoding='utf-8').write(s)
     print('edited', rel)
+
+
+# 3. After a `convert`, our pin can leave an instance goal that theirs closes: our Mathlib has shortcut instances (such as
+# `instance : AddCommMonoid ℂ`, Data/Complex/Basic.lean:416) that `convert`'s reducible `rfl` does not unfold. For every
+# module whose last failure shows such a goal, a line closing it goes after the `convert` that precedes each error.
+INSTANCE_GOALS = ['Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid']
+CONVERT_FIX = 'all_goals try with_reducible_and_instances rfl'
+CONVERT_WHY = "-- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)"
+HERE = 'intake/raw/plans_2026-12-23/alpoge_zeros_port'
+last = {}
+if os.path.exists(os.path.join(HERE, 'build_log.tsv')):
+    for line in open(os.path.join(HERE, 'build_log.tsv')):
+        mod, st = line.split('\t')[:2]
+        last[mod] = st
+for mod, st in sorted(last.items()):
+    if st != 'failed':
+        continue
+    rel = os.path.join(*mod.split('.')[1:]) + '.lean'
+    p, e = os.path.join(ROOT, rel), os.path.join(HERE, 'build_errors', mod + '.txt')
+    if not os.path.exists(e) or os.path.getmtime(e) < os.path.getmtime(p):
+        continue                    # the error is older than the file: rebuild first
+    text = open(e, encoding='utf-8').read()
+    me = 'error: ' + os.path.join('Ports/AlpogeZeros/AlpogeZeros', rel) + ':'
+    blocks = text.split('\nerror: ')
+    hits = sorted({int(b.split(':')[1]) for b in ('\n' + text).split('\nerror: ')[1:]
+                   if b.startswith(me[len('error: '):]) and any(g in b for g in INSTANCE_GOALS)}, reverse=True)
+    if not hits:
+        continue
+    lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
+    done = set()
+    for ln in hits:
+        i = ln - 2
+        while i >= 0 and not re.match(r'\s*(?:·\s*)?convert\b', lines[i]):
+            i -= 1
+        if i < 0 or i in done:
+            continue
+        ind = len(re.match(r'\s*(?:·\s*)?', lines[i]).group(0))
+        j = i + 1                   # past the convert's continuation lines
+        while j < len(lines) and lines[j].strip() and len(lines[j]) - len(lines[j].lstrip()) > ind:
+            j += 1
+        if j < len(lines) and CONVERT_FIX in lines[j]:
+            continue
+        pad = ' ' * ind
+        lines[j:j] = [f'{pad}{CONVERT_WHY}\n', f'{pad}{CONVERT_FIX}\n']
+        done.add(i)
+    open(p, 'w', encoding='utf-8').write(''.join(lines))
+    print('convert fix', rel, sorted(done))
