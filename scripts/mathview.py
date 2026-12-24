@@ -38,7 +38,6 @@ GLOSS = {
     'RH.RungRoute.rungMap_all': 'The rung kernel is a Gram kernel (RungMap D) at every D ∈ (2, 4]; riemannHypothesis_of_rungMaps turns that into RH.',
     'RH.Thesis.CC.Skel.sonin_trace_identity': "Connes–Consani's Theorem 7: a continuous even ε with sonTr(g) = archPart(g) + ∫A_g ε on photon-free windows of level 1 < x ≤ 2.",
     'RH.Thesis.CC.Skel.eps_form_bound': "Connes–Consani's Theorem 11: given that ε, ∫A_g ε ≤ 17(∫g)² on photon-free windows of level 1 < x ≤ 2.",
-    'RH.NaturalHodgeWiring.windowRealisation_tower': 'A window realisation on a tower of Brandt levels exists (the input of the natural Hodge route).',
     'RH.Golden.goldenRH': 'ζ(s)·L(χ₅, s), the Dedekind zeta of ℚ(√5), has no zero with Re s > ½: RH plus GRH for χ₅.',
     'RH.PhotonRenorm.riemannHypothesis_of_renormalized': 'A renormalized tower of photon levels that is locally zero-free gives RH.',
     'RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels': 'A tower of symmetric photon levels gives RH.',

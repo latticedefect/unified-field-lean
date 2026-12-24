@@ -35,16 +35,12 @@ STRENGTH = {
     CORE: 'equivalent to RH',
     'RH.RungRoute.rungMap_all': 'equivalent to RH: zero-free to Re s ≤ D/4 for every D > 2',
     'RH.Golden.goldenRH': 'stronger than RH: RH plus GRH for χ₅',
-    'RH.NaturalHodgeWiring.windowRealisation_tower': 'implies RH',
     'RH.PhotonRenorm.riemannHypothesis_of_renormalized': 'an open door: its own step to RH is the missing proof',
     'RH.SymmetricLevels.riemannHypothesis_of_symmetricLevels': 'an open door: its own step to RH is the missing proof',
     'RH.Thesis.CC.Skel.sonin_trace_identity': 'below RH: a published base-case theorem (Connes–Consani, Theorem 7)',
     'RH.Thesis.CC.Skel.eps_form_bound': 'below RH: a published base-case theorem (Connes–Consani, Theorem 11)',
 }
 NOTES = {  # findings written in intake, not proved in Lean; shown as such
-    'RH.NaturalHodgeWiring.windowRealisation_tower': ('intake/raw/plans_2026-11-07/zq_switch/NOTES.md',
-        'a rank argument says the structure is empty as frozen: a finite-rank v x would give a nonzero photon-free window with '
-        'W = 0 at a level where the band base gives W > 0. Not proved in Lean.'),
 }
 WAY_GLOSS = {
     'RH.ZQSwitch.Rung.widen_core_of_rungMagic': 'a RungMagic n certificate: the level-n kernel plus cosines at frequencies ≥ log(n+1) plus c × the photon kernel, ≥ 0 pointwise',

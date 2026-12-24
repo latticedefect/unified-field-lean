@@ -30674,9 +30674,9 @@ nodes:
     blueprint: thm:rh-naturalhodgewiring-fibremap-mulvec
   - id: RH_NaturalHodgeWiring_windowRealisation_tower
     name: RH.NaturalHodgeWiring.windowRealisation_tower
-    tier: Conjecture
+    tier: Theorem
     statement: >-
-      Lean statement: `: windowRealisation_tower_statement`. A window realisation on a tower of Brandt levels exists. Proof path: the natural Hodge route; the single open input, from which the route concludes `RiemannHypothesis`.
+      Lean statement: `: ¬ windowRealisation_tower_statement`. No window realisation on a tower of Brandt levels exists: its Hecke and Fricke conditions put the Fricke defect `heckeW_p g − g` of a photon-free window in the kernel of the window map, where the Weil form is nonzero. Proof path: the natural Hodge route; the input of its door `riemannHypothesis_of_windowRealisation_tower` is false as stated.
     source: "intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean (whole file; commit 75b0533e, the natural Hodge route wired: Hodge hypothesis on a Brandt level, window realisation tower to NaturalHodgeRealisation, fibre maps, the open input and its composition with rh_of_natural) :: RH.NaturalHodgeWiring.windowRealisation_tower @ 75b0533e (intake copy intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean; unit44)"
     receipts: []
     blueprint: thm:rh-naturalhodgewiring-windowrealisation-tower
