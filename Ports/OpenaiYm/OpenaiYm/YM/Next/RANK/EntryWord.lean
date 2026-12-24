@@ -130,8 +130,10 @@ def merged (p : Latch K F) : Lifted G ζ τ where
   meas := Measurable.ite (within_bounds K F p) (tint K F _) measurable_const
   flag U := by by_cases h : inside K F p U; exact fun _ => h; simp only [if_neg h,ne_eq,not_true,false_imp_iff]
   only := by
-    intro U V h1 h2; simp only [inside, sees K F p U V h1 h2,h2]; split_ifs <;> rfl
-  inv := by intro k U; simp only [turns K F p, inside,gauge_flags]; split_ifs <;> rfl
+    -- PORT: our split_ifs leaves an if on the same condition (another Decidable instance); closed by the case
+    -- hypotheses
+    intro U V h1 h2; simp only [inside, sees K F p U V h1 h2,h2]; split_ifs <;> simp_all
+  inv := by intro k U; simp only [turns K F p, inside,gauge_flags]; split_ifs <;> simp_all
 
 lemma look_inside (p : Latch K F) (U : Config G n) :
     (merged K F p).amount U= if keep K F p ∩ flags τ U = owns K F p then cube K F p.val U else 0 := by

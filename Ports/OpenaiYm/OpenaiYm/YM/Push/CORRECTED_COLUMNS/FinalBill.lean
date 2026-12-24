@@ -45,14 +45,17 @@ lemma sight (h : ∀ i, Continuous fun U => Marks.part (P U) i) (z) : Integrable
 lemma first_value (h : ∀ i, Continuous fun U => Marks.part (P U) i) (z) :
     (∫ U,B.term hr P z U ∂prior G _) = (partition G (C.side N p) (C.beta N p):ℂ)*
       moment (C.beta N p) (fun U => Marks.part (Marks.replicate (center C.S p hr 0) P U) z) := by
-  rw [moment_formula _ _ (continuous_integrable _ (Marks.continuous_array _ P h _)),← mul_assoc,
+  -- PORT: the statement is type-correct only by unfolding (the index of the replicated array), so our rw cannot
+  -- match moment; erw
+  erw [moment_formula _ _ (continuous_integrable _ (Marks.continuous_array _ P h _))]; rw [← mul_assoc,
     mul_inv_cancel₀ (Complex.ofReal_ne_zero.mpr (partition_pos _).ne'),one_mul]; exact B.mass _ (possible hr P h z) _ _
 lemma compare (h : ∀ i, Continuous fun U => Marks.part (P U) i) (u) :
     let T := center C.S p hr 0
     ‖(∫ U,B.term hr P (Marks.packed T u) U ∂prior G _)‖ = partition G (C.side N p) (C.beta N p)*
       (T.rootTest (C.beta N p) (fun U => Marks.part (P U) u))^(Fintype.card (Site (C.side r p))) := by
   dsimp only
-  rw [first_value B hr P h,norm_mul,Complex.norm_real,Real.norm_of_nonneg (partition_pos _).le]
+  -- PORT: as in first_value, the statement is type-correct only by unfolding; erw for first_value
+  erw [first_value B hr P h]; rw [norm_mul,Complex.norm_real,Real.norm_of_nonneg (partition_pos _).le]
   let T := center C.S p hr (0 : Site (C.side N p))
   simp_rw [Marks.folded]
   rw [← show Fintype.card T.Cell= Fintype.card (Site (C.side r p)) from rfl,T.powering]; rfl

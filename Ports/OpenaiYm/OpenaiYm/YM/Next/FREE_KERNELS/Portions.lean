@@ -63,13 +63,16 @@ lemma toe_bar (p : Momentum) : P.toe (-p)=-P.toe p := by simpa using alias_rever
 lemma toe_feed {p : Momentum} (hp : p∈realCube zone) (he : p≠0) (a) :
     P.land.levelD k a p = heel k P p a / P.span p + tailings k P p a := by
   let L := P.L
-  unfold land; rw [Train.D_feedback]
+  -- PORT: the unfolded target is type-correct only by unfolding (P.mono against the patch), so our rw cannot match;
+  -- erw
+  unfold land; erw [Train.D_feedback]
   have ht : slide P.patch a (P.wing.levelD k a) p = heel k P p a / P.span p + above k P p a := by
     let f (l : Site P.L) := yen (pullLine P.patch a) (aliasAt p l) * portD k P p l a
     calc
       _ = ∑ i, f i := by
         unfold slide shuttle; rw [Finset.mul_sum]; apply Finset.sum_congr rfl; intro i hi
-        unfold f; rw [portD_match k P hp _ (Or.inr he)]; unfold scaleD; ring!
+        -- PORT: the same, for portD_match; erw
+        unfold f; erw [portD_match k P hp _ (Or.inr he)]; unfold scaleD; ring!
       _ = f 0 + ∑ i∈Finset.univ.erase 0, f i := (Finset.add_sum_erase _ f (Finset.mem_univ _)).symm
       _ = _ := by unfold f above portD heel toe; rw [span_root P]; ring
   exact (congr_arg (·+(k:ℂ)⁻¹) ht).trans (by unfold tailings; ring)

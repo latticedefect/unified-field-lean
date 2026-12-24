@@ -35,7 +35,8 @@ lemma xLin_component (A : Clip) (P : PathData G) (B : Bed) {σ C Λ}
   exact Work.F03.ellLine_mulVec B h hl i a k
 
 private lemma adjoint_scalar (x : ℝ) : (scalar G x).adjoint = scalar G x := by
-  simp [scalar]
+  -- PORT: our simp does not know the adjoint of the identity; ContinuousLinearMap.adjoint_id added
+  simp [scalar, ContinuousLinearMap.adjoint_id]
 
 section functional
 variable {α β γ δ : Type*} [Fintype α] [Fintype β] [Fintype γ] [Fintype δ]

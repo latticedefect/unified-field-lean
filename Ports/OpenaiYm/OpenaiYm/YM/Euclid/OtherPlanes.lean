@@ -34,6 +34,8 @@ lemma via (v : ClassWords S) (n) (h : n=v.length) (x : Points n) (w : Fin n → 
 lemma read_lift (hp : T.Symmetric) (hr : T.respects S) (w : L.Word) (h : distinct w) : read T (lifted (S := S) w)=T.expect w := by
   rw [via T _ w.length (by simp [lifted]) (positions w) (S.classTokens ∘ tokens w),S.at_project T hp hr h]; rfl
   simp [lifted,positions,tokens]
+  -- PORT: our simp leaves the entries at a Fin.cast of the index, which are rfl
+  exact fun i => ⟨rfl, rfl, rfl⟩
 
 def pre (x : E4) := Ortho.move K⁻¹ (x-b)
 def beyond (v : ClassWords S) := independent v ∧ ∀ p ∈ v, 0 < pre K b p.1 a
@@ -64,6 +66,8 @@ lemma preserves (h : R.Oriented T) (hu : T.Homogeneous) (v : ClassWords S) (hi :
     let y := R.label K ∘ w
     exact hu _ k (Points.move_in K he) b fun i => ⟨(y i).1,S.representative (y i).1 (y i).2⟩
   simp [across,k,x,w]
+  -- PORT: our simp leaves the entries at a Fin.cast of the index, which are rfl
+  exact fun i => ⟨rfl, rfl⟩
 
 def axis (v : ClassWords S) := v.reverse.map fun p =>
     (Ortho.move (Signed.reflect a) p.1, (⟨p.2.1,S.adj H _ a p.2.2⟩ : S.Tag))

@@ -69,7 +69,8 @@ lemma joins_root : ContinuousOn S.roots inside := by
   apply continuous_iff_continuousAt.mpr
   intro x
   rcases x with ⟨⟨p,hp⟩,z⟩
-  rw [show uncurry (fun (x : inside) y => (inside.restrict S.roots x) y) = fun x => x.2.val ^ (x.1.val : ℂ) from
+  -- PORT: our Mathlib names Set.restrict Set.domRestrict, and the goal carries the new name
+  rw [show uncurry (fun (x : inside) y => (inside.domRestrict S.roots x) y) = fun x => x.2.val ^ (x.1.val : ℂ) from
     funext fun x => S.on_root x.1.property x.2]
   have he : 0 ≤ z.val.re := by
     obtain ⟨r,hr,-,hy⟩ := S.at_root z.property; rwa [hy,ofReal_re]

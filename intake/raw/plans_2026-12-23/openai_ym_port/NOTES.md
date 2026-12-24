@@ -104,6 +104,17 @@ and `debug.skipKernelTC`:
     other summand and in the other case; `if_pos`, `if_neg` with the case hypothesis.
   - `Work/E03`: after our dsimp the target is not type-correct at implicit transparency, so `rw`, `split` and `simp` fail;
     the same bounds through `le_of_le_of_eq`, `le_of_eq_of_le`, `ite_nonneg`.
+- After the second pass (915 built):
+  - `Euclid/OtherPlanes` (`read_lift`, `preserves`): entries at a `Fin.cast` of the index; `rfl`.
+  - `Cells/OnGrid` (`belongs`): our rw finds the target ill-typed at implicit transparency; `copy_home` by `Eq.trans`.
+  - `AnalyticNext/CONNECTED_LOG_IDENTITY/Prices` (`logWeighed`): two `Decidable` instances inside a lambda; `convert`, then
+    `by_cases`.
+  - `Push/CORRECTED_COLUMNS/FinalBill` and `Next/FREE_KERNELS/Portions`: statements type-correct only by unfolding, so our
+    `rw` cannot match; `erw`.
+  - `Next/RANK/Finite` (`profile_pair`): `Subtype.ext_iff` for `simp_all`.
+  - `Next/FLUCTUATIONS/Linear`: `ContinuousLinearMap.adjoint_id` for simp.
+  - `Heat/Rows`: `Set.restrict` is `Set.domRestrict`.
+  - `Next/RANK/EntryWord`: `split_ifs` leaves an `if` on the same condition; `simp_all` with the case hypotheses.
 
 ## Status
 

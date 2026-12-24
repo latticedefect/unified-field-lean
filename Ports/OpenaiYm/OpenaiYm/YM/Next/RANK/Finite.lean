@@ -83,7 +83,8 @@ lemma profile_pair (h : S.Symmetric) (x : Points n) (hx : x∈conf n) (t : Fin n
   let f : Fin 2 → ↥(scene {i,j}).val := ![⟨i,by simp [scene]⟩,⟨j,by simp [scene]⟩]
   have ho : Bijective f := by
     refine ⟨?_, fun a => ?_⟩
-    · intro a b h; fin_cases a <;> fin_cases b <;> simp_all [f,he.symm]
+    -- PORT: our simp_all does not open the equality of the two subtypes; Subtype.ext_iff added
+    · intro a b h; fin_cases a <;> fin_cases b <;> simp_all [f,he.symm,Subtype.ext_iff]
     rcases show a.val=i ∨ a.val=j from (by exact (Finset.mem_insert.mp a.property).imp_right Finset.mem_singleton.mp) with hv|hv
     · exact ⟨0,Subtype.ext (by simp [f,hv])⟩
     · exact ⟨1,Subtype.ext (by simp [f,hv])⟩

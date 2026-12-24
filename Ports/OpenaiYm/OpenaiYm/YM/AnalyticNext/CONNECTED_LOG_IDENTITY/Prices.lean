@@ -42,8 +42,12 @@ lemma logWeighed {b : ι → ℝ} (hn : ∀ i,(X i).Nonempty)
     {γ a δ q : ℝ} (ha : 0 ≤ a) (h : Ready X B b a γ δ q) :
     Ac.Hit (Z X) B (logPrice X b) a (γ*(1-q)⁻¹) := by
   intro x
-  simpa only [logPrice,Z,currency,Nat.zero_le,true_and,pow_zero,mul_one] using
-    Ursell.log_hit_tail (blocked X) X B (literal_test X hn) h ha 0 x
+  -- PORT: our simp leaves the two sides with different Decidable instances of the membership; convert, then by
+  -- cases on it
+  have H := Ursell.log_hit_tail (blocked X) X B (literal_test X hn) h ha 0 x
+  simp only [logPrice,Z,currency,Nat.zero_le,true_and,pow_zero,mul_one] at H ⊢
+  convert H with z
+  by_cases hx : x ∈ unionOf X z.snd <;> simp [hx]
 
 lemma log_bound {b u : ι → ℝ} (i : Clusters ι) (hu : ∀ j, ‖u (i.2 j)‖ ≤ b (i.2 j)) :
     ‖Restore.raw X u i‖ ≤ logPrice X b i := by

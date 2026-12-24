@@ -70,7 +70,9 @@ lemma belongs {x : Site (S.side N p)} : x∈onCenters S h (homeFor S h T) ↔ �
   choose z hz using fun a => hG a
   let v := wrap (S.side k p) z
   refine ⟨v,?_⟩
-  rw [copy_home]
+  -- PORT: our rw finds the target ill-typed at implicit transparency (v is a site, the cell type by unfolding);
+  -- copy_home applied by Eq.trans
+  refine Eq.trans ?_ (copy_home (o := homeFor S h T) (v := v)).symm
   unfold v
   rw [Ratio.embed_wrap]; ext1 i
   rw [hz]
