@@ -21,7 +21,10 @@ def v724479 (l : K' →ₗ[K] K) : K' ⊗[K] W →ₗ[K] W := (TensorProduct.lid
 
 theorem w573080 (l : K' →ₗ[K] K) (c : K') (y : K' ⊗[K] W) :
     v724479 l (c • y) = v724479 (l ∘ₗ LinearMap.mulLeft K c) y := by
-  induction y using TensorProduct.inductionOn with
+  -- PORT: their `TensorProduct.inductionOn` is our `TensorProduct.induction_on`
+  induction y using TensorProduct.induction_on with
+  -- PORT: our `TensorProduct` induction has a `zero` case
+  | zero => simp
   | tmul a w => simp [TensorProduct.smul_tmul']
   | add y y' hy hy' => simp [smul_add, hy, hy']
 
@@ -92,7 +95,10 @@ theorem w679408 [Fintype ι] (t : Matrix κ ι F) (x : ι × n → W) :
 theorem w915623 (s : F) (y : K' ⊗[K] W) (l : n) :
     v724479 (v489398 b π l) (algebraMap F K' s • y) =
       ∑ m, Algebra.leftMulMatrix b s l m • v724479 (v489398 b π m) y := by
-  induction y using TensorProduct.inductionOn with
+  -- PORT: their `TensorProduct.inductionOn` is our `TensorProduct.induction_on`
+  induction y using TensorProduct.induction_on with
+  -- PORT: our `TensorProduct` induction has a `zero` case
+  | zero => simp
   | tmul a w =>
     simp [TensorProduct.smul_tmul', ← Algebra.leftMulMatrix_mulVec_repr, Matrix.mulVec, dotProduct,
       Finset.sum_smul, smul_smul]
@@ -116,7 +122,10 @@ omit [DecidableEq n] in
 theorem w405655 {J : Type} (c : Module.Basis J F K') (y : K' ⊗[K] W) :
     ∀ᶠ s : Finset J in atTop,
     ∑ j ∈ s, c j • ∑ l, algebraMap F K' (b l) ⊗ₜ[K] v724479 (v489398 b (c.coord j) l) y = y := by
-  induction y using TensorProduct.inductionOn with
+  -- PORT: their `TensorProduct.inductionOn` is our `TensorProduct.induction_on`
+  induction y using TensorProduct.induction_on with
+  -- PORT: our `TensorProduct` induction has a `zero` case
+  | zero => simp
   | tmul a w =>
     refine eventually_atTop.2 ⟨(c.repr a).support, fun s hs => ?_⟩
     simp only [w022661, w625403, w959814, TensorProduct.smul_tmul', smul_eq_mul,

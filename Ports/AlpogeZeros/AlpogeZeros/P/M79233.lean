@@ -146,7 +146,8 @@ theorem w192795 {x y : w560912 L} (h : x ≤ y) (hm : y.v463997 ≤ x.v463997) :
   refine w560912.ext (funext fun a => w919496.w088851 (h a) ?_)
   rw [← w509481 x y a, ← w229428 x y a]
   exact (congrArg ENNReal.toReal (measure_congr
-    (eventuallyEqSet_iff.2 (heq.mono fun p hp => by simp [hp])))).symm.le
+    -- PORT: their `eventuallyEqSet_iff` is our `Filter.eventuallyEq_set`
+    (Filter.eventuallyEq_set.2 (heq.mono fun p hp => by simp [hp])))).symm.le
 
 theorem w516820 (x y : w560912 L) : (v078602 x y).v463997 = x.v463997 + y.v463997 := by
   rw [v463997, w862918, integral_map (by fun_prop) (by fun_prop),

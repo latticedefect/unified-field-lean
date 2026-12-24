@@ -161,7 +161,8 @@ theorem w220464 (r : ℕ) :
   exact v504292 r
 
 theorem w990926 : ∑ v, v599770 v = 2 := by
-  norm_num [v599770, A, Fin.sum_univ_three]
+  -- PORT: our `norm_num` does not reduce `![…] 2` without `Matrix.cons_val_two`
+  norm_num [v599770, A, Fin.sum_univ_three, Matrix.cons_val_two]
 
 theorem w008539 (v : Fin 3) : 0 < v599770 v := by
   fin_cases v <;> norm_num [v599770, A]

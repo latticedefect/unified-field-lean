@@ -41,10 +41,16 @@ EDITS = [
      "our `TensorProduct` induction has a `zero` case"),
     ('P/M39168.lean', '  induction z with\n  | tmul p a => simp', '  induction z with\n  | zero => simp\n  | tmul p a => simp',
      "our `TensorProduct` induction has a `zero` case"),
+    ('P/M91757.lean', 'norm_num [v599770, A, Fin.sum_univ_three]', 'norm_num [v599770, A, Fin.sum_univ_three, Matrix.cons_val_two]',
+     "our `norm_num` does not reduce `![…] 2` without `Matrix.cons_val_two`"),
 ]
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
 REGEX_EDITS = [
+    (r'(?<![\w.])TensorProduct\.inductionOn\b', 'TensorProduct.induction_on',
+     'their `TensorProduct.inductionOn` is our `TensorProduct.induction_on`'),
+    (r'(?<![\w.])(?:Filter\.)?eventuallyEqSet_iff\b', 'Filter.eventuallyEq_set',
+     'their `eventuallyEqSet_iff` is our `Filter.eventuallyEq_set`'),
     (r'Finset\.prod_le_prod(?![\w\'₀])', "Finset.prod_le_prod'",
      "their `Finset.prod_le_prod` (ordered monoids) is our `Finset.prod_le_prod'`; our unprimed one is their `₀`"),
     (r'(?<![\w.])((?:Finset\.)?)prod_le_prod_of_subset_of_one_le(?![\w\'₀])', "\\1prod_le_prod_of_subset_of_one_le'",
@@ -298,3 +304,35 @@ for mod, st in sorted(last.items()):
     if done:
         open(p, 'w', encoding='utf-8').write(''.join(lines))
         print('noncomputable fix', rel, done)
+
+
+# 7. A `TensorProduct` induction (`induction z with`, `induction z using … with`) at our pin has a `zero` alternative: where
+# Lean says "Alternative `zero` has not been provided", a `| zero => simp` case goes in before the first alternative.
+zalt = re.compile(r'(\d+):(\d+): Alternative `zero` has not been provided')
+for mod, st in sorted(last.items()):
+    if st != 'failed' or mod.split('.')[-1] in SKIP:
+        continue
+    rel = os.path.join(*mod.split('.')[1:]) + '.lean'
+    p, e = os.path.join(ROOT, rel), os.path.join(HERE, 'build_errors', mod + '.txt')
+    if not os.path.exists(e) or os.path.getmtime(e) < os.path.getmtime(p):
+        continue
+    me = os.path.join('Ports/AlpogeZeros/AlpogeZeros', rel) + ':'
+    text = re.sub(re.escape(me) + r'(\d+):(\d+): error: ', lambda g: 'error: ' + me + g.group(1) + ':' + g.group(2) + ': ',
+                  open(e, encoding='utf-8').read())
+    sites = sorted({int(g.group(1)) for chunk in text.split('error: ' + me)[1:] for g in [zalt.match(chunk)] if g},
+                   reverse=True)
+    lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
+    done = []
+    for ln in sites:
+        i = ln - 1
+        if not re.search(r'\binduction\b.*\bwith\s*$', lines[i]):
+            continue
+        j = i + 1
+        if j >= len(lines) or not lines[j].lstrip().startswith('|') or '| zero' in lines[j]:
+            continue
+        ind = re.match(r'\s*', lines[j]).group(0)
+        lines[j:j] = [ind + '-- PORT: our `TensorProduct` induction has a `zero` case\n', ind + '| zero => simp\n']
+        done.append(ln)
+    if done:
+        open(p, 'w', encoding='utf-8').write(''.join(lines))
+        print('zero-case fix', rel, done)
