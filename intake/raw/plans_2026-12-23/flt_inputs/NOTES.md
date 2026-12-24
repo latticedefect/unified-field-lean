@@ -20,4 +20,7 @@ those theorems are not restated here.
 
 **What is open.** `MISSING.md`, per input.
 
+**The proofs of the 16 open inputs, fetched** (Tom: "Fetch them"): 7,419 files of their closure, from the pinned Fermat repository,
+in `.lake/flt_fetch/src/`, with the 1,192 already in `Vendor/FLT` and `Vendor/P2M` not fetched again (`MISSING.md`, last section).
+
 `scratch/t1.lean`–`t5.lean` are the probes the modules were written from. They compile, with no `sorry`.

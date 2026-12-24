@@ -5,8 +5,8 @@ Tom: "we should have most of it already if you search". Scope: the 24 propositio
 
 **Terms.** *Held* means a file `S_<name>.lean` or `Sol_<name>.lean` without `sorry` is on disk (`scratch/count_held.py`,
 `scratch/held_and_missing.json`, matched by file name). A held file may still import something missing. *Missing* means
-no such file is on disk. None of the 16 open inputs has its own upstream proof file on disk, so their import lines are
-unknown. The lists below are therefore of three kinds:
+no such file is on disk. When the lists below were written none of the 16 open inputs had its own upstream proof file on
+disk, so their import lines were unknown; they are now fetched (last section), and the closures there replace the (C) lists. The lists below are of three kinds:
 
 - **(S)** the statement's own hypotheses and instances, read from the Lean;
 - **(T)** a door in this tree that takes the input apart, read from the Lean;
@@ -198,10 +198,41 @@ of the definite algebra ramified at `q` is `End` of a supersingular curve).
 
 ## What could not be established without the missing files
 
-For every open input, its own upstream proof is not on disk, so its direct imports are unknown. The (C) lists are names
-only.
+When this was written, no open input's own upstream proof was on disk, so the (C) lists are names only. The proofs are now
+fetched (next section); each input's real closure is in `scratch/fetch/per_input.tsv`, and the paths in `scratch/fetch/closure.txt`.
 
-The upstream proofs are on Prove2me (`prove2.me/api/v1`, FLT tree, Mathlib `0df444a`) and on GitHub
-(`anthropics/fermats-last-theorem@6e837e753555`). Nothing was fetched here; Tom decides.
-- Fetching `Sol_<name>` for each open input name above would give its import lines.
-- `scratch/count_held.py` (or the walker used for row 12) would then give each closure's missing set.
+## The proofs of the 16, fetched (Tom, 2026-12-23: "Fetch them")
+
+The proof closure of the 16 open inputs, from `anthropics/fermats-last-theorem` at `6e837e753555` (`raw.githubusercontent.com`, GET only),
+walked import by import from each input's `Theorems/Thm_<Stem>.lean` by `scratch/fetch_closure.py`. Files already in `Vendor/FLT`, or for
+Definitions in `Vendor/P2M`, were not fetched; their import lines were read from those copies.
+
+- 8,611 files in the closure: 1,192 were in the tree, 7,419 fetched (1,551,878 lines, 110 MB: 270 Definitions, 3,574 Theorems,
+  3,574 `P2M/Sol` proofs, and `P2M/Util.lean`). None failed.
+- They are in `.lake/flt_fetch/src/` (not committed; `.lake/` is ignored). `scratch/fetch/MANIFEST.sha256` has the sha256 of each,
+  `closure.txt`, `held.txt`, `fetched.txt` the paths, `per_input.tsv` the closure of each input alone.
+- Scanned before anything else was done with them: no `sorry`, `axiom`, `native_decide`, `implemented_by`, `extern`, `unsafe`,
+  `#eval`, `run_cmd`, `initialize`, `IO.Process`, `IO.FS` or `debug.skipKernelTC`. The one file with `macro`/`syntax` and an
+  `import Lean` is `P2M/Util.lean`, the same bytes as the tree's `P2M/Util.lean`. No file outside `Definitions/`, `Theorems/`, `P2M/`.
+- 1,156 of the fetched proofs have a file of the same name in `intake/raw/prove2me_fetch`; none has the same body once import,
+  namespace, `open` and `set_option` lines are removed, so the copy of the one pinned revision is the one used.
+- Not read end to end yet, not built, nothing moved into `Vendor/`.
+
+| input | closure | in the tree | fetched |
+|---|---|---|---|
+| `CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` | 1622 | 1137 | 485 |
+| `ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` | 1905 | 909 | 996 |
+| `ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC` | 7249 | 1078 | 6171 |
+| `ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt` | 2608 | 172 | 2436 |
+| `ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd` | 1882 | 904 | 978 |
+| `ModularCurve_frobeniusQuadratic_JZero` | 2267 | 824 | 1443 |
+| `ModularCurve_heckeOperatorsCommuteBar` | 488 | 272 | 216 |
+| `ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces` | 933 | 811 | 122 |
+| `ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime` | 1409 | 849 | 560 |
+| `ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime` | 1392 | 849 | 543 |
+| `ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` | 411 | 258 | 153 |
+| `ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt` | 605 | 143 | 462 |
+| `ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar` | 48 | 22 | 26 |
+| `ModularCurve_ssPlaces_finite` | 293 | 264 | 29 |
+| `ModularCurve_ssPlaces_nonempty` | 460 | 343 | 117 |
+| `WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder` | 1725 | 1149 | 576 |
