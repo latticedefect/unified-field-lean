@@ -34,3 +34,8 @@ import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 #print axioms RH.OggShtuka.deuringFrobenius_of_flt
 #print axioms RH.OggShtuka.deuringFrobenius_three_mod_four
 #print axioms RH.OggShtuka.deuringFrobenius_two_mod_three
+#print axioms RH.OggShtuka.conjEnd_apply
+#print axioms RH.OggShtuka.conj_mem_rationalEndSubring
+#print axioms RH.OggShtuka.iAddJ_mem_sq
+#print axioms RH.OggShtuka.sqrtNeg_two
+#print axioms RH.OggShtuka.deuringFrobenius_two

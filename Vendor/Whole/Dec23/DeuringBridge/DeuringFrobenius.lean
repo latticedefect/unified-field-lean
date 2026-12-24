@@ -17,7 +17,7 @@ import Vendor.FLT.Definitions.Def_WeierstrassCurve_PointAddEquivOfEq
 
 Over an algebraically closed field `κ` of characteristic `p`, algebraic over `𝔽_p`, a supersingular curve `X` has
 `j(X)^p = j(X)` exactly when its endomorphism ring contains a square root of `−p` (`RH.OggShtuka.DeuringFrobenius`'s
-equivalence), here at every odd `p` with a definite algebra ramified exactly at `p`, and the converse at every `p`.
+equivalence), here at `2` and at every odd `p` with a definite algebra ramified exactly at `p`.
 
 The inputs are the Fermat tree's theorems in the record: `[p] = ε ∘ Frob ∘ Frob` with `ε` a rational isomorphism
 (`exists_ratPointHom_frobenius_comp_ratPointHom_frobenius_eq_comp_nsmul_of_forall_nsmul_eq_zero`); the kernel ideal of
@@ -37,10 +37,14 @@ a rational `β` with `β² + q = tβ`, `p ∣ q`, `p ∤ t` has a point of order
   `β₁ ∘ ε'` an inverse of `−β`; the Čerednik–Drinfeld matching then puts `X^{(p)}` and `X` at one supersingular place
   (`RH.CdData.classSet_eq_of_kernelIdealSet`), so `j(X)^p = j(X^{(p)}) = j(X)`;
 * **the criterion** (`deuringFrobenius_of_flt`), and at every prime `p ≡ 3 mod 4` and every odd `p ≡ 2 mod 3` through
-  the record's algebras `(−1, −p)` and `(−3, −p)` (`deuringFrobenius_three_mod_four`, `deuringFrobenius_two_mod_three`).
+  the record's algebras `(−1, −p)` and `(−3, −p)` (`deuringFrobenius_three_mod_four`, `deuringFrobenius_two_mod_three`);
+* **the prime `2`** (`sqrtNeg_two`, `deuringFrobenius_two`): the Hurwitz order has one class
+  (`RH.CdBalance.classNumberOne_two`), so there is one supersingular place and every supersingular curve is a change of
+  variables of `DeuringEvery`'s curve with endomorphism ring the Hurwitz order; `i + j` there squares to `−2`, and
+  conjugation along a rational isomorphism keeps the endomorphism ring (`conj_mem_rationalEndSubring`).
 
-Not here: the forward direction at `p = 2` (the trace can be `±2` there), and the primes `p ≡ 1 mod 12` other than those
-with an algebra in the record, which need a definite algebra ramified exactly at `p`.
+Not here: the primes `p ≡ 1 mod 12` other than those with an algebra in the record, which need a definite algebra
+ramified exactly at `p`.
 -/
 
 set_option autoImplicit false
@@ -677,5 +681,128 @@ theorem deuringFrobenius_two_mod_three (hD : DeuringEvery)
     X.j ^ p = X.j ↔ EndHasSqrtNeg κ X p :=
   deuringFrobenius_of_flt hD hCD hfin p hp2
     (RH.CdData.isDefiniteRamifiedExactlyAt_neg_three_family p Fact.out hp3 hp2) κ X hss
+
+/-! ## 8. The prime `2`: one supersingular curve, and `i + j` in the Hurwitz order -/
+
+section Two
+
+variable {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]
+
+/-- Conjugation `f ↦ μ⁻¹ ∘ f ∘ μ` of endomorphisms along `μ : X ≅ X₀`. -/
+def conjEnd (X X₀ : WeierstrassCurve κ) (μ : (X.baseChange κ).toAffine.Point ≃+ (X₀.baseChange κ).toAffine.Point)
+    (f : AddMonoid.End (X₀.baseChange κ).toAffine.Point) : AddMonoid.End (X.baseChange κ).toAffine.Point :=
+  μ.symm.toAddMonoidHom.comp (f.comp μ.toAddMonoidHom)
+
+omit [IsAlgClosed κ] in
+theorem conjEnd_apply (X X₀ : WeierstrassCurve κ)
+    (μ : (X.baseChange κ).toAffine.Point ≃+ (X₀.baseChange κ).toAffine.Point)
+    (f : AddMonoid.End (X₀.baseChange κ).toAffine.Point) (P : (X.baseChange κ).toAffine.Point) :
+    conjEnd X X₀ μ f P = μ.symm (f (μ P)) := rfl
+
+omit [IsAlgClosed κ] in
+/-- **Conjugation along a rational isomorphism keeps the endomorphism ring**: for `μ : X ≅ X₀` with `μ`, `μ⁻¹` rational,
+`f ↦ μ⁻¹ ∘ f ∘ μ` sends the endomorphism ring of `X₀` into that of `X`. -/
+theorem conj_mem_rationalEndSubring (X X₀ : WeierstrassCurve κ)
+    (μ : (X.baseChange κ).toAffine.Point ≃+ (X₀.baseChange κ).toAffine.Point)
+    (hμ : μ.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ X X₀)
+    (hμs : μ.symm.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ X₀ X)
+    {f : AddMonoid.End (X₀.baseChange κ).toAffine.Point} (hf : f ∈ WeierstrassCurve.rationalEndSubring κ X₀) :
+    conjEnd X X₀ μ f ∈ WeierstrassCurve.rationalEndSubring κ X := by
+  induction hf using Subring.closure_induction with
+  | mem g hg =>
+    exact Subring.subset_closure (WeierstrassCurve.comp_mem_rationalHomSet κ X X₀ X
+      (WeierstrassCurve.comp_mem_rationalHomSet κ X X₀ X₀ hμ hg) hμs)
+  | zero =>
+    have : conjEnd X X₀ μ 0 = 0 := AddMonoidHom.ext fun P => by
+      show μ.symm 0 = 0; exact map_zero _
+    rw [this]; exact Subring.zero_mem _
+  | one =>
+    have : conjEnd X X₀ μ 1 = 1 := AddMonoidHom.ext fun P => by
+      show μ.symm (μ P) = P; exact μ.symm_apply_apply P
+    rw [this]; exact Subring.one_mem _
+  | add g h _ _ hg hh =>
+    have : conjEnd X X₀ μ (g + h) = conjEnd X X₀ μ g + conjEnd X X₀ μ h := AddMonoidHom.ext fun P => by
+      show μ.symm (g (μ P) + h (μ P)) = μ.symm (g (μ P)) + μ.symm (h (μ P)); exact map_add _ _ _
+    rw [this]; exact Subring.add_mem _ hg hh
+  | neg g _ hg =>
+    have : conjEnd X X₀ μ (-g) = -conjEnd X X₀ μ g := AddMonoidHom.ext fun P => by
+      show μ.symm (-(g (μ P))) = -(μ.symm (g (μ P))); exact map_neg _ _
+    rw [this]; exact Subring.neg_mem _ hg
+  | mul g h _ _ hg hh =>
+    have : conjEnd X X₀ μ (g * h) = conjEnd X X₀ μ g * conjEnd X X₀ μ h := AddMonoidHom.ext fun P => by
+      show μ.symm (g (h (μ P))) = μ.symm (g (μ (μ.symm (h (μ P)))))
+      rw [AddEquiv.apply_symm_apply]
+    rw [this]; exact Subring.mul_mem _ hg hh
+
+/-- **`(i + j)² = −2`, and `i + j` is a Hurwitz quaternion.** -/
+theorem iAddJ_mem_sq :
+    (basisOneIJK (-1 : ℚ) 0 (-1) 1 + basisOneIJK (-1 : ℚ) 0 (-1) 2) ∈ RH.CdBalance.hurwitzOrder ∧
+      (basisOneIJK (-1 : ℚ) 0 (-1) 1 + basisOneIJK (-1 : ℚ) 0 (-1) 2) *
+        (basisOneIJK (-1 : ℚ) 0 (-1) 1 + basisOneIJK (-1 : ℚ) 0 (-1) 2) = -(2 : ℍ[ℚ, -1, -1]) := by
+  refine ⟨add_mem (RH.CdBalance.basisOneIJK_mem_hurwitzOrder 1) (RH.CdBalance.basisOneIJK_mem_hurwitzOrder 2), ?_⟩
+  ext <;> simp [basisOneIJK, Module.Basis.coe_ofEquivFun]
+  norm_num
+
+/-- **At `2` the endomorphism ring of every supersingular curve contains `√−2`.** The Hurwitz order has one class
+(`RH.CdBalance.classNumberOne_two`), so the Čerednik–Drinfeld matching has one supersingular place, every supersingular
+curve has the `j` of `DeuringEvery`'s curve `X₀` with endomorphism ring the Hurwitz order, and `i + j` carried back along
+the change of variables `X ≅ X₀` squares to `−2`. On the proof path: the forward half of `DeuringFrobenius` at `2`. -/
+theorem sqrtNeg_two (hD : DeuringEvery)
+    (hCD : RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring)
+    (hfin : RHIntake.FLTInputs.ModularCurve_ssPlaces_finite.{0})
+    [CharP κ 2] [Algebra (ZMod 2) κ] [Algebra.IsAlgebraic (ZMod 2) κ]
+    (X : WeierstrassCurve κ) [X.IsElliptic] (hss : ∀ P : X.toAffine.Point, 2 • P = 0 → P = 0) :
+    EndHasSqrtNeg κ X 2 := by
+  classical
+  have hdef := RH.CdData.isDefiniteRamifiedExactlyAt_two
+  have hΛ := RH.CdBalance.isMaximalOrder_hurwitzOrder
+  obtain ⟨X₀, hX₀, hss₀, θ₀, hθ₀, hθ₀Λ⟩ := hD (κ := κ) 2 (-1) (-1) hdef RH.CdBalance.hurwitzOrder hΛ
+  have : Fintype (ClassSet (Submodule.finiteIdeleStabilizer RH.CdBalance.hurwitzOrder)) :=
+    @Fintype.ofFinite _ (RH.CdData.finite_classSet_of_isOrder (by norm_num) (by norm_num) _ hΛ.isOrder)
+  have : Fintype ↥(ModularCurve.ssPlaces 2 1 κ) := (hfin 2 1 κ).fintype
+  obtain ⟨Φ₁, -, -⟩ := hCD (κ := κ) 2 X₀ hss₀ (-1) (-1) hdef RH.CdBalance.hurwitzOrder hΛ θ₀ hθ₀ hθ₀Λ
+  -- one supersingular place, so one supersingular `j`
+  have : Subsingleton (ClassSet (Submodule.finiteIdeleStabilizer RH.CdBalance.hurwitzOrder)) :=
+    RH.CdBalance.classNumberOne_two
+  have hsub : Subsingleton ↥(ModularCurve.ssPlaces 2 1 κ) := Φ₁.symm.injective.subsingleton
+  obtain ⟨V, hV, -, hVj⟩ :=
+    RH.CdData.exists_ssPlace_of_moduliPlace_one 2 X (mem_ssJSet_of_supersingular 2 X hss) ⊥ (by simp)
+  obtain ⟨V₀, hV₀, -, hV₀j⟩ :=
+    RH.CdData.exists_ssPlace_of_moduliPlace_one 2 X₀ (mem_ssJSet_of_supersingular 2 X₀ hss₀) ⊥ (by simp)
+  have hVV : V = V₀ := congrArg Subtype.val (Subsingleton.elim (⟨V, hV⟩ : ↥(ModularCurve.ssPlaces 2 1 κ)) ⟨V₀, hV₀⟩)
+  have hj : X.j = X₀.j := by rw [← hVj, ← hV₀j, hVV]
+  obtain ⟨μ, hμ, hμs⟩ := exists_rational_iso_of_j_eq X X₀ hj
+  -- `i + j` in the endomorphism ring of `X₀`
+  obtain ⟨hηΛ, hηη⟩ := iAddJ_mem_sq
+  obtain ⟨δ₀, hδ₀⟩ : (basisOneIJK (-1 : ℚ) 0 (-1) 1 + basisOneIJK (-1 : ℚ) 0 (-1) 2) ∈ Set.range θ₀ := by
+    rw [hθ₀Λ]; exact hηΛ
+  have hδδ : δ₀ * δ₀ = -(2 : ↥(WeierstrassCurve.rationalEndSubring κ X₀)) := by
+    apply hθ₀
+    rw [map_mul, hδ₀, hηη, map_neg, map_ofNat]
+  have hδδP : ∀ Q : (X₀.baseChange κ).toAffine.Point,
+      (δ₀ : AddMonoid.End (X₀.baseChange κ).toAffine.Point) ((δ₀ : AddMonoid.End (X₀.baseChange κ).toAffine.Point) Q) =
+        -(2 • Q) :=
+    fun Q => congrArg (fun f : ↥(WeierstrassCurve.rationalEndSubring κ X₀) =>
+      (f : AddMonoid.End (X₀.baseChange κ).toAffine.Point) Q) hδδ
+  -- carried back to `X`
+  let μb : (X.baseChange κ).toAffine.Point ≃+ (X₀.baseChange κ).toAffine.Point := μ
+  have hmem := conj_mem_rationalEndSubring X X₀ μb hμ hμs δ₀.2
+  refine ⟨⟨conjEnd X X₀ μb δ₀, hmem⟩, end_ext X fun P => ?_⟩
+  show μb.symm ((δ₀ : AddMonoid.End (X₀.baseChange κ).toAffine.Point)
+      (μb (μb.symm ((δ₀ : AddMonoid.End (X₀.baseChange κ).toAffine.Point) (μb P))))) = -(2 • P)
+  rw [AddEquiv.apply_symm_apply, hδδP, map_neg, map_nsmul, AddEquiv.symm_apply_apply]
+
+/-- **Deuring's Frobenius criterion at `2`.** Over an algebraically closed field algebraic over `𝔽₂`, a supersingular
+curve has `j² = j` exactly when its endomorphism ring contains `√−2`; here both hold. -/
+theorem deuringFrobenius_two (hD : DeuringEvery)
+    (hCD : RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring)
+    (hfin : RHIntake.FLTInputs.ModularCurve_ssPlaces_finite.{0})
+    [CharP κ 2] [Algebra (ZMod 2) κ] [Algebra.IsAlgebraic (ZMod 2) κ]
+    (X : WeierstrassCurve κ) [X.IsElliptic] (hss : ∀ P : X.toAffine.Point, 2 • P = 0 → P = 0) :
+    X.j ^ 2 = X.j ↔ EndHasSqrtNeg κ X 2 :=
+  ⟨fun _ => sqrtNeg_two hD hCD hfin X hss,
+    j_frob_of_sqrtNeg hD hCD hfin RH.CdData.isDefiniteRamifiedExactlyAt_two X hss⟩
+
+end Two
 
 end RH.OggShtuka

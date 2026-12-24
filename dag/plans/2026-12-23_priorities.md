@@ -75,8 +75,9 @@ The counts are Lean folders / notes that name the idea.
    - Started 2026-12-23 (`plans_2026-12-23/deuring_bridge/`): `DeuringEnd` from the Fermat tree's statements
      (`RH.OggShtuka.deuringEnd_of_flt`), with a maximal order in every `ℍ[ℚ, a, b]`; and Deuring's Frobenius criterion at
      every odd prime with a definite algebra ramified exactly at it, the converse at every such prime
-     (`RH.OggShtuka.deuringFrobenius_of_flt`). Still open here: `DeuringFrobenius` at `p = 2` and at primes `p ≡ 1 mod 12`
-     without an algebra in the record, Deuring's reduction criterion for CM curves, Eichler–Shimura and Jacquet–Langlands
+     (`RH.OggShtuka.deuringFrobenius_of_flt`), and at `2` by the Hurwitz order's one class
+     (`RH.OggShtuka.deuringFrobenius_two`). Still open here: `DeuringFrobenius` at primes `p ≡ 1 mod 12` without an
+     algebra in the record, Deuring's reduction criterion for CM curves, Eichler–Shimura and Jacquet–Langlands
      at level `N`.
 10. **Siegel–Weil and Eichler's commutation relation**, giving `CountCL`, then `CLSpectrum`, then the rank-16 holonomy (13/19). This
     is the `eichler_relation` folder.

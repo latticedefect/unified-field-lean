@@ -3,7 +3,7 @@
 Tom, 2026-12-23: "Start item 9, the Deuring bridge" (item 9 of `dag/plans/2026-12-23_priorities.md`).
 
 Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axioms.out`):
-`Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems) and `DeuringFrobenius.lean` (24 theorems, Tom: "Build it").
+`Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems) and `DeuringFrobenius.lean` (29 theorems, Tom: "Build it", "Build p = 2").
 
 ## What it proves
 
@@ -47,13 +47,17 @@ Converse: `φ² = −p` puts `θ(φ)` in `P`, so `φ = β ∘ Frob` (`frob_facto
 `τ² = −p`, so `τ = β₁ ∘ Frob`; with `Frob ∘ Frob = ε' ∘ [p]`, `β₁ ∘ ε'` and `−β` are inverse rational maps; the
 matching's classes (`RH.CdData.classSet_eq_of_kernelIdealSet`) then put `X^{(p)}` and `X` at one place, so
 `j(X)^p = j(X)`.
+At `2` (`sqrtNeg_two`, `deuringFrobenius_two`): the Hurwitz order of `(−1, −1)` has one class
+(`RH.CdBalance.classNumberOne_two`), so the matching has one supersingular place and every supersingular curve has the
+`j` of `DeuringEvery`'s curve `X₀`, whose endomorphism ring is the Hurwitz order; `i + j` there squares to `−2`
+(`iAddJ_mem_sq`), and conjugating it along the change of variables `X ≅ X₀` (`conj_mem_rationalEndSubring`) gives `√−2`
+in `End(X)`. So the criterion holds at `2`, both sides true.
 
 ## What item 9 still needs
 
 - `RH.OggShtuka.DeuringFrobenius` as stated quantifies over every algebraically closed `κ` of characteristic `p`; the
   theorem here takes `κ` algebraic over `𝔽_p` (where `DeuringEnd` and the matching live). The Ogg doors use it at
   `AlgebraicClosure (ZMod p)`.
-- The forward direction at `p = 2` (the trace can be `±2`; a trace-zero element of norm `2` needs more of the order).
 - A definite algebra ramified exactly at `p` for the primes `p ≡ 1 mod 12` not covered by the record's algebras.
 - Deuring's reduction criterion for CM curves (a curve with CM by `K` is supersingular at `p` exactly when `p` does not
   split in `K`), which the four CM epochs of `CMEpochs` need (priorities item 7), is not this theorem and is not built.
