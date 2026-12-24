@@ -1,0 +1,3 @@
+75 primitive T-orbits with length <= 6.0
+sign coef sech,ell3,const,psi(1+ir),psi(1/2+ir),h(0): [ 6.251e-02  9.623e-02 -8.274e-02 -1.000e-05 -7.957e-02  0.000e+00]  max residual 2.037632559614977e-05  of 4.498502698419985
+no sign coef sech,ell3,const,psi(1+ir),psi(1/2+ir),h(0): [  4.88055 -30.7986   -0.51719  27.62109 -27.53095  -7.71239]  max residual 1.4402146329736607  of 4.498502698419985

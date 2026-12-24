@@ -1,0 +1,16 @@
+n=1 theta D 4 max|Ric| 8.8312e-25
+n=1 theta r<0 D 4 max|Ric| 9.4773e-25
+n=1 inside D 4 max|Ric| 8.9643e-24
+n=2 D 6 max|Ric| 6.3214e-22
+n=3 equal D 8 max|Ric| 5.3225e-22
+n=3 general D 8 max|Ric| 2.0384e-22
+n=3 general inside D 8 max|Ric| 3.3826e-21
+control (perturbed g_tt) max|Ric| 0.003623
+generator n 1 off horizon g(xi,xi) -0.53660343 minus formula 7.78e-62
+generator n 1 at horizon g(xi,xi) -6.0771634e-63 minus formula -6.08e-63
+generator n 2 off horizon g(xi,xi) -0.78880096 minus formula -1.56e-61
+generator n 2 at horizon g(xi,xi) 1.7016057e-62 minus formula 1.7e-62
+generator n 3 off horizon g(xi,xi) -0.82995311 minus formula -2.33e-61
+generator n 3 at horizon g(xi,xi) 3.2816682e-62 minus formula 3.28e-62
+Kerr match 3.89e-62
+/usr/local/bin/sage -python $V/ricci_check.py  1.51s user 0.08s system 78% cpu 2.046 total

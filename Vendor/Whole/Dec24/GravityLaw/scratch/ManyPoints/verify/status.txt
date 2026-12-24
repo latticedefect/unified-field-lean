@@ -1,0 +1,2 @@
+ M Vendor/Whole/Dec24/GravityLaw/ManyPoints/Continuum.lean
+ M Vendor/Whole/Dec24/GravityLaw/ManyPoints/Obstruction.lean

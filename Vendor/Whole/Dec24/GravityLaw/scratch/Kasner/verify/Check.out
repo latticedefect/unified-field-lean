@@ -1,0 +1,4 @@
+'RH.GravityLaw.Kasner.sqrt_det_bianchiOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Kasner.kasner_ne_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Kasner.future_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

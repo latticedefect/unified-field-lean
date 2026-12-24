@@ -30,14 +30,14 @@ theorem zW_im : zW.im = 10 := by simp [zW, UpperHalfPlane.im]
 theorem down3_re (j : ℤ) (w : ℍ) : (down 3 j w).re = (w.re + j) / 3 := by
   have h := congrArg Complex.re (coe_down (p := 3) j w)
   have e : ((w : ℂ) + j) / ((3 : ℕ) : ℂ) = (((w.re + j) / 3 : ℝ) : ℂ) + ((w.im / 3 : ℝ) : ℂ) * Complex.I := by
-    rw [← coe_xy w]; push_cast; simp; ring
+    rw [← coe_xy w]; push_cast; ring
   rw [e] at h
   simpa using h
 
 theorem down3_im (j : ℤ) (w : ℍ) : (down 3 j w).im = w.im / 3 := by
   have h := congrArg Complex.im (coe_down (p := 3) j w)
   have e : ((w : ℂ) + j) / ((3 : ℕ) : ℂ) = (((w.re + j) / 3 : ℝ) : ℂ) + ((w.im / 3 : ℝ) : ℂ) * Complex.I := by
-    rw [← coe_xy w]; push_cast; simp; ring
+    rw [← coe_xy w]; push_cast; ring
   rw [e] at h
   simpa using h
 

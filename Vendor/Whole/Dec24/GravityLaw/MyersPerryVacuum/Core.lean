@@ -256,13 +256,7 @@ theorem pd_H (μ : ℝ) (hq : q ∈ X.V) (a : Fin D) : pd a (X.H μ) q = X.H μ 
     rw [← pd_r hq]
     have : ∀ b, (if a = b then (1 : ℝ) else 0) * pd b X.r q + q b * pd a (pd b X.r) q =
         (if a = b then pd b X.r q else 0) + q b * (jet hq).R b a := fun b => by simp only [jet]; split_ifs <;> ring
-    first
-      | (simp only [this, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true]; done)
-      | (rw [← Finset.sum_ite_eq Finset.univ a (fun b => pd b X.r q)] <;> skip
-         rw [if_pos (Finset.mem_univ a)]
-         rw [show pd a X.r q = ∑ b, if a = b then pd b X.r q else 0 by simp, ← Finset.sum_add_distrib]
-         refine Finset.sum_congr rfl fun b _ => ?_
-         rw [← this]; ring)
+    simp only [this, Finset.sum_add_distrib, Finset.sum_ite_eq, Finset.mem_univ, if_true]
   have hx : (pt X hq).P *ᵥ q = (pt X hq).K := P_pos hq
   rw [(jet hq).dtau hs hx] at h1
   have h2 : pd a (X.H μ) q = μ * (pd a (fun q => X.ψ (X.r q)) q * (∑ b, q b * pd b X.r q) +

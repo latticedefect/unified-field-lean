@@ -14,7 +14,7 @@ For every odd Hecke wave `ψ` (`RH.BilliardBound.HeckeWave ψ s lam`) and every 
 * `RamanujanPetersson`: the statement `(Re λ_p)² ≤ 4p` for every Hecke wave and prime. `rp_iff_unterberger`,
   `rp_iff_symTrivial` restate it as Unterberger's bound and as the trivial bound on every symmetric power.
 * Under it: `wave_adelic_rp` (the glued factor of `RH.Glue.wave_adelic` over any finite set of primes is a pure phase on
-  the half line, with no temperedness input), `hy_level_waves` (Hartnoll–Yang's photon limit with the waves as the cusp
+  the half line, with `RamanujanPetersson` in place of the strict bound `λ_p² < 4p`), `hy_level_waves` (Hartnoll–Yang's photon limit with the waves as the cusp
   states), `symTrivial_two_rp` (the trivial bound on the symmetric square).
 -/
 
@@ -110,11 +110,19 @@ theorem symTrivial_two_rp (hRP : RamanujanPetersson) (h : HeckeWave ψ s lam) (p
     (hs : α + β = (((lam p).re / √(p : ℝ) : ℝ) : ℂ)) (hm : α * β = 1) : SymTrivial p α β 2 :=
   (rp_iff_symTrivial.1 hRP) ψ s lam h p α β hs hm 2
 
+/-- **The trivial bound on the first symmetric power, for every wave**: `SymTrivial p α β 1` for the Satake parameters of
+every odd Hecke wave at every prime, from Hecke's bound `‖λ_p‖ ≤ p + 1` (`HeckeWave.lam_le`). On the path: the `k = 1`
+member of `rp_iff_symTrivial` with no input. -/
+theorem symTrivial_one_wave (h : HeckeWave ψ s lam) (p : ℕ) [Fact p.Prime] {α β : ℂ}
+    (hs : α + β = (((lam p).re / √(p : ℝ) : ℝ) : ℂ)) (hm : α * β = 1) : SymTrivial p α β 1 :=
+  symTrivial_one p hs hm ((Complex.abs_re_le_norm _).trans (h.lam_le Fact.out))
+
 /-! ## The corollaries -/
 
 /-- **The glue on every Hecke wave**, under `RamanujanPetersson`: for every finite set `S` of primes there are Satake
 angles with `Re λ_p = 2√p cos θ_p` on `S`, and Hartnoll–Yang's glued factor over `∞` and `S` is a pure phase at every point
-of the half line. On the path: `RH.Glue.wave_adelic` with its temperedness input removed. -/
+of the half line. On the path: `RH.Glue.wave_adelic` with its strict temperedness input `λ_p² < 4p` replaced by
+`RamanujanPetersson`'s `≤`. -/
 theorem wave_adelic_rp (hRP : RamanujanPetersson) (h : HeckeWave ψ s lam) (S : Finset ℕ) (hS : ∀ p ∈ S, p.Prime) :
     ∃ θ : ℕ → ℝ, (∀ p ∈ S, (lam p).re = 2 * √(p : ℝ) * Real.cos (θ p)) ∧
       ∀ w : ℂ, w.re = 1 / 2 →
@@ -137,8 +145,8 @@ theorem wave_adelic_rp (hRP : RamanujanPetersson) (h : HeckeWave ψ s lam) (S : 
   refine RH.Glue.adelic_phase S θ (fun p hp => (hS p hp).pos) hw hne fun p hp => ?_
   exact RH.Glue.local_ne_zero (by exact_mod_cast (hS p hp).one_lt) (θ p) hw
 
-/-- **`RH.Glue.wave_adelic` with no input**, under `RamanujanPetersson`: Hartnoll–Yang's wave, and at every finite set of
-primes Satake angles and a glued factor of norm one on the half line. -/
+/-- **`RH.Glue.wave_adelic` with `RamanujanPetersson` as its one input**: Hartnoll–Yang's wave, and at every finite set
+of primes Satake angles and a glued factor of norm one on the half line. -/
 theorem wave_adelic_of_rp (hRP : RamanujanPetersson) : ∃ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ),
     HeckeWave ψ s lam ∧ s.re = 1 / 2 ∧ (∀ p : ℕ, p.Prime → (lam p).im = 0) ∧
     ∀ S : Finset ℕ, (∀ p ∈ S, p.Prime) →

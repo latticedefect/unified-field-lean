@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec22.HartnollAdelic.WaveLOne
+import Vendor.Whole.Dec22.HartnollAdelic.RankinPole
 import Vendor.Whole.Dec13.AlpogeStatements.ExtendedRiemannHypothesis
 
 /-!
@@ -37,9 +38,9 @@ theorem re_reflect (w : ℂ) : (2 - w).re = w.re ↔ w.re = 1 := by
 theorem zero_on_line (h : HeckeWave ψ s lam) : mellin (gx ψ) 1 = 0 ∧ (1 : ℂ).re = 1 :=
   ⟨h.lambda_one, by simp⟩
 
-/-- **The Riemann hypothesis for the odd Hecke waves**: every zero of the completed `L`-function `Λ` of every odd Hecke
-wave in the critical strip `½ < Re w < 3/2` lies on the centre line `Re w = 1`. On the path: the wave's `L`-function in
-the place of `ζ` in the tree's RH statements. -/
+/-- The statement that every zero of the completed `L`-function `Λ` of every odd Hecke wave in the open strip
+`½ < Re w < 3/2` lies on the centre line `Re w = 1` (outside the closed strip `Λ` has no zero, `zeros_in_strip`). On the
+path: the wave's `L`-function in the place of `ζ` in the tree's RH statements. -/
 def WaveZerosOnLine : Prop :=
   ∀ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ), HeckeWave ψ s lam →
     ∀ w : ℂ, 1 / 2 < w.re → w.re < 3 / 2 → mellin (gx ψ) w = 0 → w.re = 1
@@ -82,8 +83,9 @@ theorem waveZerosOnLine_of_factor (herh : Alpoge.ExtendedRiemannHypothesis.State
   fun ψ s lam h w hw _ h0 => zeros_on_line_of_factor herh (hF ψ s lam h) w hw h0
 
 /-- **What the wave's `L`-function has, of the inputs of an `L`-function in the tree's zero theorems**: `Λ` is entire, it
-is `−Λ(2 − ·)`, and on `Re w > 3/2` it is `G(w) L(w − ½)` with `L` an absolutely convergent Euler product of degree two,
-and the Rankin–Selberg series `∑ |b(n)|² n^{−σ}` converges for `σ > 1`. -/
+is `−Λ(2 − ·)`, and on `Re w > 3/2` it is `G(w) L(w − ½)` with `L` an Euler product of degree two; the series of `L` converges
+absolutely for `σ > 1` (`∑ |b(n)| n^{−σ}`); the Rankin–Selberg series `∑ |b(n)|² n^{−σ}` converges for `σ > 1` and has a
+simple pole at `σ = 1` with positive residue (`HeckeWave.rankin_pole`). -/
 theorem wave_L_inputs (h : HeckeWave ψ s lam) :
     (∀ w : ℂ, DifferentiableAt ℂ (mellin (gx ψ)) w) ∧ (∀ w : ℂ, mellin (gx ψ) w = -mellin (gx ψ) (2 - w)) ∧
     ∃ (C₁ : ℂ) (b : ℕ → ℂ), C₁ ≠ 0 ∧ HeckeRec b ∧ (∀ p : ℕ, p.Prime → b p = lam p / (√(p : ℝ) : ℂ)) ∧
@@ -93,10 +95,24 @@ theorem wave_L_inputs (h : HeckeWave ψ s lam) :
       (∀ w : ℂ, 3 / 2 < w.re →
         mellin (gx ψ) w = 4 * Real.pi * I * C₁ * ((2 * Real.pi : ℝ) : ℂ) ^ (-(w + 1 / 2)) *
           besselMellin (s - 1 / 2) (w + 1 / 2) * ∑' n : ℕ, b n * (n : ℂ) ^ (-(w - 1 / 2))) ∧
-      ∀ σ : ℝ, 1 < σ → Summable fun n : ℕ => ‖b n‖ * (n : ℝ) ^ (-σ) := by
-  obtain ⟨C₁, b, hC1, hHR, -, -, hbp, hsum, hprod, hmel⟩ := h.euler_one
+      (∀ σ : ℝ, 1 < σ → Summable fun n : ℕ => ‖b n‖ * (n : ℝ) ^ (-σ)) ∧
+      (∀ σ : ℝ, 1 < σ → Summable fun n : ℕ => ‖b n‖ ^ 2 * (n : ℝ) ^ (-σ)) ∧
+      0 < 6 * (∫⁻ z in tile, ‖ψ z‖ₑ ^ 2).toReal / (besselSq (s - 1 / 2) 1 * ‖C₁‖ ^ 2) ∧
+      Filter.Tendsto (fun σ : ℝ => (σ - 1) * ∑' n : ℕ, ‖b n‖ ^ 2 * (n : ℝ) ^ (-σ)) (nhdsWithin 1 (Set.Ioi 1))
+        (nhds (6 * (∫⁻ z in tile, ‖ψ z‖ₑ ^ 2).toReal / (besselSq (s - 1 / 2) 1 * ‖C₁‖ ^ 2))) := by
+  obtain ⟨C₁, b, hC1, hHR, hb0, hcoef, hbp, hsum, hprod, hmel⟩ := h.euler_one
+  obtain ⟨C', b', -, hHR', hb0', hcoef', -, hrs, hpos, hpole⟩ := h.rankin_pole
+  obtain ⟨hC, hbb⟩ := norm_coeff_unique hC1 hHR.one hHR'.one hb0 hb0' hcoef hcoef'
+  subst hC hbb
   obtain ⟨-, -, -, -, -, -, -, -, -, hent, -⟩ := h.lambda
-  refine ⟨hent, h.fe, C₁, b, hC1, hHR, hbp, hprod, hmel, fun σ hσ => ?_⟩
+  refine ⟨hent, h.fe, C', b', hC1, hHR, hbp, hprod, hmel, fun σ hσ => ?_, hrs, hpos, hpole⟩
   simpa using hsum (σ : ℂ) (by simpa using hσ)
+
+/-- **What `DedekindFactor` asks of the field**: with `Λ(1) = 0` (`HeckeWave.lambda_one`), any `Z = G · Λ(· + ½)`, so the
+entire continuation `Z` of `(u − 1) ζ_F(u)` in `DedekindFactor ψ`, vanishes at `u = ½`. On the path: the ERH route needs a number field whose `ζ_F`
+continuation vanishes at the centre, in addition to the divisibility. -/
+theorem dedekindFactor_half (h : HeckeWave ψ s lam) {G Z : ℂ → ℂ}
+    (hZG : ∀ u : ℂ, Z u = G u * mellin (gx ψ) (u + 1 / 2)) : Z (1 / 2) = 0 := by
+  rw [hZG, show (1 / 2 : ℂ) + 1 / 2 = 1 by norm_num, h.lambda_one, mul_zero]
 
 end RH.GravityLaw.WaveRamanujan

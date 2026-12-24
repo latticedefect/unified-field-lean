@@ -264,7 +264,7 @@ theorem isLorentzianAt_hole {k μ L : ℝ} {p : Coord (n + 3)} (hp : p ∈ holeD
   · have e : hole n k μ L p = diagExp (sgn (-1) (-1)) (expo k (lapse n k μ L)) p :=
       stat_eq_diagExp (Or.inr rfl) (by linarith) hr.ne' hc
     have h2 := isLorentzianAt_diagExp (e := sgn (n := n) (-1) (-1)) (f := expo k (lapse n k μ L)) 1
-      (forall_index (by simp [zero_ne_one']) (by simp) fun i => by simp) p
+      (forall_index (by simp) (by simp) fun i => by simp) p
     unfold IsLorentzianAt at h2 ⊢
     rwa [e]
   · have e : hole n k μ L p = diagExp (sgn (-1) 1) (expo k (lapse n k μ L)) p :=

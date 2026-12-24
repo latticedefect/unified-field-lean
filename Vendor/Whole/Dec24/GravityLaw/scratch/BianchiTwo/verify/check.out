@@ -1,0 +1,11 @@
+Ricci = combination of the ODE residuals: True
+taub factor 2 k 3/2 max |Ric| 1.3892e-163
+taub factor 2 k 1 max |Ric| 1.7365e-164
+taub factor 3 k 3/2 max |Ric| 28.729
+taub factor 3 k 1 max |Ric| 49.640
+kasner used here (compare the tree): [-u/(u**2 + u + 1), (u + 1)/(u**2 + u + 1), u*(u + 1)/(u**2 + u + 1)]
+u 5/2 in=kasner u: True  out perm of kasner(bkl u): True  reflection: True  wrong-map control kasner(u+1): False
+u 7/5 in=kasner u: True  out perm of kasner(bkl u): True  reflection: True  wrong-map control kasner(u+1): False
+u 2 in=kasner u: True  out perm of kasner(bkl u): True  reflection: True  wrong-map control kasner(u+1): False
+u 3 in=kasner u: True  out perm of kasner(bkl u): True  reflection: True  wrong-map control kasner(u+1): False
+u 11/10 in=kasner u: True  out perm of kasner(bkl u): True  reflection: True  wrong-map control kasner(u+1): False

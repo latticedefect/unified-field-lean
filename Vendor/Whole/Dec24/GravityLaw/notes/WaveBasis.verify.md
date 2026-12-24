@@ -32,7 +32,8 @@ used were read (`tile`, `H`, `E`, `Hop`, `heckeOp`, `hypLap`, `lap`, `Walls`, `e
 - `IsTableFn` asks for smoothness on the open half plane, so a function must extend smoothly across the walls. The target's odd functions do.
 
 ## Numbers (`scratch/WaveBasis/verify/num.py`, a quick test, mpmath under Sage)
-- `∂/∂t kap = D (kt t)` at two points: equal to 24 digits. The mass of `kap t`: 4.67394e−43 at t = 0.2, 0.5, 0.9; by hand it is `4π hb(0)`.
+- `∂/∂t kap = D (kt t)` at two points: equal to 24 digits. The mass of `kap t` at t = 0.2, 0.5, 0.9 (`mass.py`)
+  is 4.674785342521e−43 each time, against `4π hb(0)` = 4.674785342825e−43, its value by hand (quadrature error 1e−10).
 - The odd wave of `R = 9.5336952613…`, coefficients solved from automorphy: `hypLap ψ/ψ = 91.1413453364 = s(1−s) = ¼ + R²`;
   `T_2 ψ/ψ = −1.510851797`, `T_3 ψ/ψ = −0.7901569963`, each `√p a_p`; the three walls are zero to 1e−24. No sign or factor is off.
 

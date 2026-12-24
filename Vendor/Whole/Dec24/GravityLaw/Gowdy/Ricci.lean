@@ -81,6 +81,7 @@ def ric (j : Jet) : Matrix (Fin 4) (Fin 4) ℝ :=
     0, 0, j.E * j.S⁻¹ * j.W⁻¹ / 2 * (j.Q * wP j + wQ j),
       j.S⁻¹ * j.W⁻¹ / 2 * ((j.E * j.Q ^ 2 - j.E⁻¹) * wP j + 2 * j.E * j.Q * wQ j)]
 
+set_option maxHeartbeats 4000000 in
 /-- The polynomial identity behind `ricci_gowdy`. -/
 theorem ric_algebra {t : Jet} (hE : t.E ≠ 0) (hS : t.S ≠ 0) (hW : t.W ≠ 0) (k j : Fin 4) :
     (∑ l, ((![gamT t l j k, gamX t l j k, 0, 0] : Fin 4 → ℝ) l - (![gamT t l l k, gamX t l l k, 0, 0] : Fin 4 → ℝ) j +
@@ -239,8 +240,8 @@ theorem gowdy_isVacuum_iff (hV : IsOpen V) (hP : ∀ r ∈ V, ContDiffAt ℝ 2 P
     generalize jt P Q lam p = t at *
     fin_cases k <;> fin_cases j <;> simp [ric, e1, e2]
     · linear_combination e3 / 2 + e5 / 4
-    · linear_combination e4 / 4
-    · linear_combination e4 / 4
+    · linear_combination e4
+    · linear_combination e4
     · linear_combination (-(t.S⁻¹ ^ 2) / 4) * e5 + (-(t.L11) / 4 + (t.P1 ^ 2 + t.E ^ 2 * t.Q1 ^ 2) / 2) * hs
 
 end Vacuum

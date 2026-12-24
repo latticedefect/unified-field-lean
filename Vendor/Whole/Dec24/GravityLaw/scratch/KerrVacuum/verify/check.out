@@ -1,0 +1,9 @@
+PASS ansatz: metric, inverse, partials, Christoffel, Riemann, Ricci, det, R, R_cc at ['1/2', '3', '1/3', '5/7', '2/9', '-3/5'] nonzero Ricci entries 6
+PASS ansatz: metric, inverse, partials, Christoffel, Riemann, Ricci, det, R, R_cc at ['-4/3', '-2/5', '-3/4', '7/2', '-1/6', '8/3'] nonzero Ricci entries 6
+PASS ansatz: metric, inverse, partials, Christoffel, Riemann, Ricci, det, R, R_cc at ['2', '1/7', '5/8', '-9/4', '11/5', '1/2'] nonzero Ricci entries 6
+PASS ansatz: metric, inverse, partials, Christoffel, Riemann, Ricci, det, R, R_cc at ['0', '5/2', '1/5', '3', '1', '4'] nonzero Ricci entries 4
+PASS Kerr M,a,r,c = 1 1/2 3 1/3 : Ricci=0 in both charts, Kretschmann = closed form
+PASS Kerr M,a,r,c = 2 3/2 1 -3/5 : Ricci=0 in both charts, Kretschmann = closed form
+PASS Kerr M,a,r,c = 1 1 5/2 1/2 : Ricci=0 in both charts, Kretschmann = closed form
+PASS Kerr M,a,r,c = -1 2 -3 4/5 : Ricci=0 in both charts, Kretschmann = closed form
+PASS Kerr M,a,r,c = 1 0 3 1/4 : Ricci=0 in both charts, Kretschmann = closed form

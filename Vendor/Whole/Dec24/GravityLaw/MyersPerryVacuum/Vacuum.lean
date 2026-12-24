@@ -209,7 +209,7 @@ theorem mpMetric_local (μ : ℝ) (a : Fin n → ℝ) (c : SphereChart n) {p₀ 
     ← form_identity hr (hball _ hpU.1).2 hu (chart_tangent c hpU.2.1 (lat v)) (s := s (p (iR n))) rfl
       (h' := fun j => -(a j * (1 + s (p (iR n)))) / (p (iR n) ^ 2 + a j ^ 2)) (fun _ => rfl)]
   have k1 : ∀ i, X.k i (mpMap a c f h p) = mpDir c h p i + if i = iT n then 1 else 0 := fun i => by
-    rw [RotData.k, show mpMap a c f h p = φ p from rfl, hX_K]; rfl
+    rw [RotData.k, show mpMap a c f h p = φ p from rfl, hX_K]
   have ep : ∀ i, X.eps i = if i = iT n then -1 else 1 := fun _ => rfl
   simp only [k1, ep, vec_T, vec_R, vec_Y, vec_F, mpDir, if_true, iR_ne_iT, iY_ne_iT, iF_ne_iT, if_false]
   rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]

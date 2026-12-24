@@ -60,8 +60,11 @@ theorem quad_corot {a b : ℝ} (hℓ : 0 < ℓ) (ha : a ≠ 0) (hM : a ^ 2 + b ^
     -quad (btz ℓ M J) q (corot (b / (ℓ * a))) = (a ^ 2 - b ^ 2) / (ℓ ^ 2 * a ^ 2) * (q 1 ^ 2 - a ^ 2) := by
   have hJ' : J = 2 * a * b / ℓ := by field_simp; linarith
   have hM' : M = (a ^ 2 + b ^ 2) / ℓ ^ 2 := by field_simp; linarith
-  rw [quad_btz]
-  simp only [corot, btzN, hJ', hM', cons_val_zero, cons_val_one, cons_val]
+  have c0 : corot (b / (ℓ * a)) 0 = 1 := rfl
+  have c1 : corot (b / (ℓ * a)) 1 = 0 := rfl
+  have c2 : corot (b / (ℓ * a)) 2 = b / (ℓ * a) := rfl
+  rw [quad_btz, c0, c1, c2, zero_pow two_ne_zero, zero_div]
+  simp only [btzN, hJ', hM']
   field_simp
   ring
 
@@ -160,8 +163,8 @@ theorem btz_zero (ℓ M : ℝ) : (btz ℓ M 0 : MetricField 3) = hole 0 0 M ℓ 
   rw [e]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [btz, Matrix.diagonal_apply]
-  · exact e0.symm
-  · exact e1.symm
+  · exact hl.symm
+  · exact hl.symm
   · exact e2.symm
 
 end RH.GravityLaw.AdsHole

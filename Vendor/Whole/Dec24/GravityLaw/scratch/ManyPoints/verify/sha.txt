@@ -1,0 +1,17 @@
+b16b2d5ab44513ffcfb016df022a1261af70dfe2  Vendor/Whole/Dec24/GravityLaw/ManyPoints.lean
+38b73e2453b74306b017c6625f20e42cac1d3f52  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Continuum.lean
+f9292c8f694a4b8eff54d7785754bd137491304a  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Coupled.lean
+ca4412dc0869521266e7c02e5711247f00b6b461  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Coupling.lean
+b01f032c00c11ab5119188589a7fd61b88873a69  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Eigenvalues.lean
+b6a0c9bac3482ad0f067a03bbf33d1831d4b4c9a  Vendor/Whole/Dec24/GravityLaw/ManyPoints/FormOperator.lean
+aec51875373e29ac236a11a306c8061e10502d65  Vendor/Whole/Dec24/GravityLaw/ManyPoints/FreeEvolution.lean
+0e0bc65cb5f08aa8bd4990d0937ee473b86ae376  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Geometry.lean
+1e6d1a29c031d289e6f5ad9dd3d41b466285d69e  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Lattice.lean
+eb80f0b3b4d84cea5c667be0b11bd1447afd3380  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Moebius.lean
+5cc3a2e5eeed3f46de875e6a78019da41908a32a  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Obstruction.lean
+335cf6cd64b8baef937e30dcfbc45636eba3701a  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Perturbation.lean
+29549d54b29cf20c24216818a25cd3ce1cb6ce22  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Product.lean
+a3dc85be42812611de2cb270fcc18278e3a6f841  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Shift.lean
+25c57a2e1d97c107a884dc062b7050a04fa6fe0e  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Slices.lean
+54e91ff2420a7d0d28bb472f227faeeca924ec45  Vendor/Whole/Dec24/GravityLaw/ManyPoints/Symmetry.lean
+03975407417b8e1f3f2c24d27a24afc7b83fb373  Vendor/Whole/Dec24/GravityLaw/ManyPoints/WaveProducts.lean

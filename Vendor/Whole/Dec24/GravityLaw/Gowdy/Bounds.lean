@@ -308,22 +308,31 @@ theorem NullSys.c_step (h : NullSys T0 ℓ a1 a2 b1 b2) {T1 t x K G : ℝ} (hT :
       linarith)
   simpa using hd
 
-theorem periodic_Dp {F : Coord 2 → ℝ} (hd : ∀ r : Coord 2, T0 < r 0 → DifferentiableAt ℝ F r)
+theorem periodic_partial {F : Coord 2 → ℝ} (hd : ∀ r : Coord 2, T0 < r 0 → DifferentiableAt ℝ F r)
     (hp : ∀ t x, T0 < t → F (pt t (x + ℓ)) = F (pt t x)) (t x : ℝ) (ht : T0 < t) :
-    Dp F (pt t (x + ℓ)) = Dp F (pt t x) := by
-  have h1 : coordPartial 1 F (pt t (x + ℓ)) = coordPartial 1 F (pt t x) := by
-    have e1 := (hasDerivAt_theta (hd (pt t (x + ℓ)) ht)).comp_add_const x ℓ
-    have e2 := hasDerivAt_theta (hd (pt t x) ht)
-    have e : (fun y => F (pt t (y + ℓ))) = fun y => F (pt t y) := by funext y; exact hp t y ht
-    rw [e] at e1
-    exact e1.unique e2
-  have h0 : coordPartial 0 F (pt t (x + ℓ)) = coordPartial 0 F (pt t x) := by
-    have e1 := hasDerivAt_tau (hd (pt t (x + ℓ)) ht)
+    coordPartial 0 F (pt t (x + ℓ)) = coordPartial 0 F (pt t x) ∧
+      coordPartial 1 F (pt t (x + ℓ)) = coordPartial 1 F (pt t x) := by
+  constructor
+  · have e1 := hasDerivAt_tau (hd (pt t (x + ℓ)) ht)
     have e2 := hasDerivAt_tau (hd (pt t x) ht)
     refine (e1.congr_of_eventuallyEq ?_).unique e2
     filter_upwards [lt_mem_nhds ht] with s hs
     exact (hp s x hs).symm
-  simp only [Dp, h0, h1, pt_zero]
+  · have e1 := (hasDerivAt_theta (hd (pt t (x + ℓ)) ht)).comp_add_const x ℓ
+    have e2 := hasDerivAt_theta (hd (pt t x) ht)
+    have e : (fun y => F (pt t (y + ℓ))) = fun y => F (pt t y) := by funext y; exact hp t y ht
+    rw [e] at e1
+    exact e1.unique e2
+
+theorem periodic_Dp {F : Coord 2 → ℝ} (hd : ∀ r : Coord 2, T0 < r 0 → DifferentiableAt ℝ F r)
+    (hp : ∀ t x, T0 < t → F (pt t (x + ℓ)) = F (pt t x)) (t x : ℝ) (ht : T0 < t) :
+    Dp F (pt t (x + ℓ)) = Dp F (pt t x) := by
+  simp only [Dp, periodic_partial hd hp t x ht, pt_zero]
+
+theorem periodic_Dm {F : Coord 2 → ℝ} (hd : ∀ r : Coord 2, T0 < r 0 → DifferentiableAt ℝ F r)
+    (hp : ∀ t x, T0 < t → F (pt t (x + ℓ)) = F (pt t x)) (t x : ℝ) (ht : T0 < t) :
+    Dm F (pt t (x + ℓ)) = Dm F (pt t x) := by
+  simp only [Dm, periodic_partial hd hp t x ht, pt_zero]
 
 theorem NullSys.c_bound (h : NullSys T0 ℓ a1 a2 b1 b2) {T1 : ℝ} (hT : T0 < T1) :
     ∃ H, 0 ≤ H ∧ ∀ t, T1 ≤ t → ∀ x, nsq (Dp a1) (Dp a2) (pt t x) ≤ H := by

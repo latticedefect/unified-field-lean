@@ -1,0 +1,7 @@
+OddTraceFormula : Prop
+def RH.Horn.TraceData.Trace : ((ℝ → ℝ) → Prop) → RH.Horn.TraceData → Prop :=
+fun adm D => ∀ (h : ℝ → ℝ), adm h → D.disc h + D.cont h = (∫ (r : ℝ), h r * D.K r) + D.hyp h + D.par h
+'wave_mem_extU' depends on axioms: [propext, Classical.choice, Quot.sound]
+'exists_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.len_orbOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

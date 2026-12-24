@@ -1,0 +1,49 @@
+ray 1 0.6 1 0.7 null 5.0e-16 geod 5.8e-10
+ray 1 0.6 1 2.9 null -6.4e-16 geod 1.5e-10
+ray 1 0.6 1 5.0 null 8.7e-18 geod 9.3e-12
+ray 1 0.6 -1 0.7 null 5.0e-16 geod 5.8e-10
+ray 1 0.6 -1 2.9 null -6.4e-16 geod 1.5e-10
+ray 1 0.6 -1 5.0 null 8.7e-18 geod 9.3e-12
+ray 1 -0.6 1 0.7 null 5.0e-16 geod 5.8e-10
+ray 1 -0.6 1 2.9 null -6.4e-16 geod 1.5e-10
+ray 1 -0.6 1 5.0 null 8.7e-18 geod 9.3e-12
+ray 1 -0.6 -1 0.7 null 5.0e-16 geod 5.8e-10
+ray 1 -0.6 -1 2.9 null -6.4e-16 geod 1.5e-10
+ray 1 -0.6 -1 5.0 null 8.7e-18 geod 9.3e-12
+ray 1 1.3 1 0.7 null 7.9e-16 geod 4.5e-10
+ray 1 1.3 1 2.9 null -1.7e-17 geod 8.4e-12
+ray 1 1.3 1 5.0 null 2.7e-16 geod 1.2e-12
+ray 1 1.3 -1 0.7 null 7.9e-16 geod 4.5e-10
+ray 1 1.3 -1 2.9 null -1.7e-17 geod 8.4e-12
+ray 1 1.3 -1 5.0 null 2.7e-16 geod 1.2e-12
+ray 1 1.0 1 0.7 null 5.1e-14 geod 3.0e-07
+ray 1 1.0 1 2.9 null 3.7e-16 geod 6.1e-11
+ray 1 1.0 1 5.0 null 1.7e-16 geod 7.1e-12
+ray 1 1.0 -1 0.7 null 5.1e-14 geod 3.0e-07
+ray 1 1.0 -1 2.9 null 3.7e-16 geod 6.1e-11
+ray 1 1.0 -1 5.0 null 1.7e-16 geod 7.1e-12
+ingoing ray r<0 0.0 at r+ 0.0
+photon a 0.0 r0 3.0 [(np.float64(0.19245), '8.5e-19', '4.0e-18'), (np.float64(-0.19245), '8.5e-19', '4.0e-18')]
+photon a 0.0 r0 3.0 [(np.float64(0.19245), '8.5e-19', '4.0e-18'), (np.float64(-0.19245), '8.5e-19', '4.0e-18')]
+photon a 0.3 r0 3.328855 [(np.float64(0.173204), '1.2e-01', '1.9e-02'), (np.float64(-0.173204), '1.2e-15', '1.7e-16')]
+photon a 0.3 r0 2.630026 [(np.float64(0.219048), '7.0e-16', '1.2e-16'), (np.float64(-0.219048), '2.0e-01', '3.8e-02')]
+photon a 0.3 r0 0.041119 [(np.float64(3.243192), '1.1e-14', '5.9e-11'), (np.float64(-3.243192), '1.9e+02', '4.1e+05')]
+photon a 0.9 r0 3.910268 [(np.float64(0.146363), '2.7e-01', '3.6e-02'), (np.float64(-0.146363), '1.3e-16', '1.3e-17')]
+photon a 0.9 r0 1.557855 [(np.float64(0.351565), '1.7e-16', '1.3e-16'), (np.float64(-0.351565), '1.6e+00', '7.0e-01')]
+photon a 0.9 r0 0.531877 [(np.float64(0.776459), '3.4e-16', '4.5e-15'), (np.float64(-0.776459), '1.1e+01', '3.8e+01')]
+photon a 1.0 r0 4.0 [(np.float64(0.142857), '2.9e-01', '3.8e-02'), (np.float64(-0.142857), '3.7e-16', '5.9e-17')]
+photon a 1.0 r0 1.0 [(np.float64(0.5), '1.4e-16', '1.7e-17'), (np.float64(-0.5), '4.0e+00', '4.0e+00')]
+photon a 1.0 r0 1.0 [(np.float64(0.5), '1.4e-16', '1.8e-16'), (np.float64(-0.5), '4.0e+00', '4.0e+00')]
+photon a 1.5 r0 4.425989 [(np.float64(0.128018), '3.5e-01', '4.4e-02'), (np.float64(-0.128018), '3.7e-16', '6.1e-17')]
+off-curve 0.5 3.0 0.02042456923611077
+off-curve 0.5 2.5 0.0056330850000004705
+off-curve 0.0 4.0 0.03139831999999973
+E L mu K start [ 9.83276462e-01  2.26309082e+00  1.10861629e+00  7.22695553e+00
+ -7.78044296e-13]
+drift [5.37347944e-14 5.18252108e-12 8.90176821e-13 1.71578307e-11
+ 2.92921243e-12] r range 4.842874153869479 8.0 theta range 0.79129655901835 2.3502961518251677
+circle 5.0 circ residual 1.8e-17 min r 2.1508185329585285 max r 5.0 plunges
+circle 5.9 circ residual 1.6e-17 min r 2.1763589332865116 max r 5.9 plunges
+circle 6.0 circ residual 4.0e-18 min r 2.107768757436249 max r 6.0 plunges
+circle 6.5 circ residual 2.4e-18 min r 6.455844751312894 max r 6.543562534115125 bounded
+circle 8.0 circ residual 2.0e-18 min r 7.96430247452462 max r 8.035857526165115 bounded

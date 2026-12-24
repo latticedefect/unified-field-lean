@@ -7,7 +7,7 @@ import Vendor.Whole.Dec24.GravityLaw.GaussErgodic.Coords
 * `TP`: the states that are in the table just after the present instant.
 * `exists_TP`, `TP_unique`: each generic state is moved into `TP` by `GL(2, ℤ)`, and two elements that do so act alike.
   `fold s` is the resulting state.
-* `toB_refl`: on a wall the group's reflection keeps the point and mirrors the velocity in the wall.
+* `refl_point`, `refl_vel`: on a wall the group's reflection keeps the point and mirrors the velocity in the wall.
 * `fold_isBilliardPath`: **`t ↦ fold (gfl t s)` obeys the law of the billiard.**
 
 On the path: with `billiard_unique` this identifies the billiard flow, so its measure and its return map can be computed.

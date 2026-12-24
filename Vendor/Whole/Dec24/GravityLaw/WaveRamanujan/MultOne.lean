@@ -10,10 +10,9 @@ import Vendor.Whole.Dec22.HartnollAdelic.WaveEuler
 * `proportional`: two odd Hecke waves with the same `s` and the same `λ_p` at every prime are proportional on `ℍ`: their
   Fourier coefficients are `C₁ b(n) √y K_{s−½}(2π|n|y)` with one `b`, so `ψ₂ = (C₁'/C₁) ψ₁`.
 * `exists_lam_ne`: so two waves with `s₂ ∈ {s₁, 1 − s₁}` that are not proportional differ in `λ_p` at some prime.
-* `exists_lam_ne_seq`: two different waves of `exists_heckeWave_seq` (orthogonal on the tile) with the same spectral
-  parameter up to `s ↦ 1 − s` differ in `λ_p` at some prime.
+* `not_proportional_of_orth`: waves orthogonal on the tile are not proportional.
 * `MultiplicityOne`: the statement that the `λ_p` fix `s` up to `s ↦ 1 − s`; with it the eigenvalues at primes separate
-  any two non-proportional waves (`exists_lam_ne_of_mult`).
+  any two non-proportional waves (`exists_lam_ne_of_mult`). It is proved in `MultOneFull.lean` (`multiplicityOne`).
 -/
 
 set_option autoImplicit false
@@ -165,15 +164,6 @@ theorem not_proportional_of_orth {ψ₁ ψ₂ : ℂ → ℂ} {s₁ s₂ : ℂ} {
       exact ⟨⟨q.1 + q.2 * I, by simpa using hq.2.2.1⟩, hψq⟩)
     exact hz₀ (by rw [hc z₀ z₀.im_pos, h0, zero_mul])
   · exact (integral_normSq_pos h₁).ne' (by exact_mod_cast h0)
-
-/-- **Distinct waves of the orthogonal family differ in some eigenvalue**: for the waves of `exists_heckeWave_seq`, two
-different indices with spectral parameters equal up to `s ↦ 1 − s` have `λ_p` different at some prime. -/
-theorem exists_lam_ne_seq : ∃ (ψ : ℕ → ℂ → ℂ) (s : ℕ → ℂ) (lam : ℕ → ℕ → ℂ),
-    (∀ j, HeckeWave (ψ j) (s j) (lam j)) ∧
-    ∀ i j, i ≠ j → (s j = s i ∨ s j = 1 - s i) → ∃ p : ℕ, p.Prime ∧ lam i p ≠ lam j p := by
-  obtain ⟨ψ, s, lam, hW, horth⟩ := exists_heckeWave_seq
-  exact ⟨ψ, s, lam, hW, fun i j hij hs =>
-    exists_lam_ne (hW i) (hW j) hs (not_proportional_of_orth (hW i) (hW j) (horth i j hij))⟩
 
 /-- **Multiplicity one, the spectral part**: two odd Hecke waves with the same eigenvalue at every prime have spectral
 parameters equal up to `s ↦ 1 − s`. On the path: with `proportional` it makes the eigenvalues at primes a complete label of

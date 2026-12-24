@@ -172,11 +172,13 @@ theorem exists_nonconstant_obs : ∃ f : Obs, f.Nonconstant := by
     rw [h2, norm_zero, min_eq_left zero_le_one]
     exact (lt_min (norm_pos_iff.2 hne) one_pos).ne'
 
-/-- **Lorentz symmetry at short distance**: waves travel along the circle with speed `1`, so the connected two-point
-function of every nonconstant observable at a small distance in Euclidean time and at the same distance in space agree to
-leading order. -/
+/-- **Lorentz symmetry at short distance**: waves travel along the circle with speed `1`, so for every nonconstant
+observable the two-point function falls from its value at coincident points by the same amount, to leading order, over a
+small distance in Euclidean time and over the same distance in space. The falls are compared, not the values: for a bounded
+observable the values have the same limit whatever the speed. -/
 def Isotropic (K : List Letter → List Letter → ℂ) : Prop :=
-  ∀ f : Obs, f.Nonconstant → Tendsto (fun r : ℝ => connTwo K f r.toNNReal 0 / connTwo K f 0 r) (𝓝[>] 0) (𝓝 1)
+  ∀ f : Obs, f.Nonconstant → Tendsto
+    (fun r : ℝ => (connTwo K f 0 0 - connTwo K f r.toNNReal 0) / (connTwo K f 0 0 - connTwo K f 0 r)) (𝓝[>] 0) (𝓝 1)
 
 /-- The limit is not a single classical configuration, and its fields move: some observable has a connected two-point
 function that depends on time. -/

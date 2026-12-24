@@ -1,0 +1,9 @@
+T1 max err 8.881784197001252e-16 scale 20.0
+T2 max 1.618e-15
+T5 ricci lin [[6.0, 0.0, 0.0, 0.0], [0.0, 6.0, -0.0, 0.0], [0.0, -0.0, 6.0, -0.0], [0.0, 0.0, -0.0, 6.0]] Lap 6.0
+k0 sign 1 dimP 6 dimG 4 L k=k True
+  dim 2 arg/alpha [ 2. -2.]
+  off cone: dimP 4 (gauge 4)
+k0 sign -1 dimP 6 dimG 4 L k=k True
+  dim 2 arg/alpha [ 2. -2.]
+  off cone: dimP 4 (gauge 4)

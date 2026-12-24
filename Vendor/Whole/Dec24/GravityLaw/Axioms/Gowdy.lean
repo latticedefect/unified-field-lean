@@ -1,0 +1,36 @@
+import Vendor.Whole.Dec24.GravityLaw.Gowdy
+
+#print axioms RH.GravityLaw.Gowdy.quad_gowdy
+#print axioms RH.GravityLaw.Gowdy.isLorentzianAt_gowdy
+#print axioms RH.GravityLaw.Gowdy.christoffel_gowdy
+#print axioms RH.GravityLaw.Gowdy.ricci_gowdy
+#print axioms RH.GravityLaw.Gowdy.lambda_wave
+#print axioms RH.GravityLaw.Gowdy.gowdy_isVacuum_iff
+#print axioms RH.GravityLaw.Gowdy.isWaveMap_gowdyTarget_iff
+#print axioms RH.GravityLaw.Gowdy.isWaveMap_halfPlane_iff
+#print axioms RH.GravityLaw.Gowdy.homogeneous_iff_geodesic
+#print axioms RH.GravityLaw.Gowdy.homogeneous_iff_halfPlane
+#print axioms RH.GravityLaw.Gowdy.homogeneous_classification
+#print axioms RH.GravityLaw.Gowdy.homogeneous_speed
+#print axioms RH.GravityLaw.Gowdy.kasner_isVacuum
+#print axioms RH.GravityLaw.Gowdy.homogeneous_velocity_sq
+#print axioms RH.GravityLaw.Gowdy.max_principle
+#print axioms RH.GravityLaw.Gowdy.NullSys.exists_bounds
+#print axioms RH.GravityLaw.Gowdy.near_max_cone
+#print axioms RH.GravityLaw.Gowdy.cone_limit
+#print axioms RH.GravityLaw.Gowdy.riccati_limit
+#print axioms RH.GravityLaw.Gowdy.cone_velocity
+#print axioms RH.GravityLaw.Gowdy.cone_transverse
+#print axioms RH.GravityLaw.Gowdy.IsGowdySolution.nullSys
+#print axioms RH.GravityLaw.Gowdy.cone_asymptotic_velocity
+#print axioms RH.GravityLaw.Gowdy.asymptotic_velocity
+#print axioms RH.GravityLaw.Gowdy.lambda_asymptotic
+#print axioms RH.GravityLaw.Gowdy.vacuum_asymptotic_velocity
+#print axioms RH.GravityLaw.Gowdy.hasDerivAt_energy
+#print axioms RH.GravityLaw.Gowdy.energy_antitone
+#print axioms RH.GravityLaw.Gowdy.energy_tendsto
+#print axioms RH.GravityLaw.Gowdy.points_decouple
+#print axioms RH.GravityLaw.Gowdy.hasDerivAt_modeD
+#print axioms RH.GravityLaw.Gowdy.wavy_isVacuum
+#print axioms RH.GravityLaw.Gowdy.wavy_isGowdySolution
+#print axioms RH.GravityLaw.Gowdy.wavy_depends

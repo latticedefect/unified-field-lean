@@ -115,7 +115,9 @@ theorem mdiff_frameVec {x : Coord 4} (h : sin (x 1) ≠ 0) : MDiff frameVec x :=
 
 /-- The derivative of the coframe in each coordinate. -/
 def coframeD (x : Coord 4) : Fin 4 → Matrix (Fin 4) (Fin 4) ℝ :=
-  ![0, !![0, 0, 0, 0; 0, 0, sin (x 3) * cos (x 1), 0; 0, 0, cos (x 3) * cos (x 1), 0; 0, 0, -sin (x 1), 0], 0,
+  ![!![0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0],
+    !![0, 0, 0, 0; 0, 0, sin (x 3) * cos (x 1), 0; 0, 0, cos (x 3) * cos (x 1), 0; 0, 0, -sin (x 1), 0],
+    !![0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0],
     !![0, 0, 0, 0; 0, -sin (x 3), cos (x 3) * sin (x 1), 0; 0, -cos (x 3), -sin (x 3) * sin (x 1), 0; 0, 0, 0, 0]]
 
 theorem mpartial_coframe (x : Coord 4) (i : Fin 4) : mpartial i coframe x = coframeD x i := by
@@ -138,7 +140,8 @@ theorem mpartial_coframe (x : Coord 4) (i : Fin 4) : mpartial i coframe x = cofr
 
 /-- The structure constants of `(dt, σ¹, σ², σ³)`: `dσᵃ = ½ C^a_{cd} σᶜ ∧ σᵈ`, `C^1_{23} = −1` and its cyclic images. -/
 def su2 : Fin 4 → Fin 4 → Fin 4 → ℝ :=
-  ![0, !![0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, -1; 0, 0, 1, 0], !![0, 0, 0, 0; 0, 0, 0, 1; 0, 0, 0, 0; 0, -1, 0, 0],
+  ![!![0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, 0],
+    !![0, 0, 0, 0; 0, 0, 0, 0; 0, 0, 0, -1; 0, 0, 1, 0], !![0, 0, 0, 0; 0, 0, 0, 1; 0, 0, 0, 0; 0, -1, 0, 0],
     !![0, 0, 0, 0; 0, 0, -1, 0; 0, 1, 0, 0; 0, 0, 0, 0]]
 
 /-- **The Maurer–Cartan equations** `dσ¹ = −σ² ∧ σ³`, `dσ² = −σ³ ∧ σ¹`, `dσ³ = −σ¹ ∧ σ²`. -/

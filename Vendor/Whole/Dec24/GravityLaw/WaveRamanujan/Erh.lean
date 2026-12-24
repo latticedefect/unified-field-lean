@@ -25,4 +25,17 @@ theorem waveZerosOnLine_of_dedekindFactor
     (hF : ∀ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ), HeckeWave ψ s lam → DedekindFactor ψ) : WaveZerosOnLine :=
   waveZerosOnLine_of_factor RH.AlpogePortErh.erh hF
 
+/-- **Every zero of `Λ` on the centre line, for a wave whose `Λ` divides a Dedekind zeta function**: the zeros with
+`Re w > ½` by `zeros_on_line_of_dedekindFactor`, the others through `Λ(w) = −Λ(2 − w)`. On the path: the whole zero set
+of the wave's `L`-function from the one input `DedekindFactor`. -/
+theorem all_zeros_on_line_of_dedekindFactor {ψ : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (h : HeckeWave ψ s lam)
+    (hF : DedekindFactor ψ) : ∀ w : ℂ, mellin (gx ψ) w = 0 → w.re = 1 := by
+  intro w h0
+  by_cases hw : 1 / 2 < w.re
+  · exact zeros_on_line_of_dedekindFactor hF w hw h0
+  · have h0' : mellin (gx ψ) (2 - w) = 0 := by rw [← neg_eq_zero, ← h.fe w]; exact h0
+    have := zeros_on_line_of_dedekindFactor hF (2 - w) (by simp; linarith) h0'
+    simp at this
+    linarith
+
 end RH.GravityLaw.WaveRamanujan

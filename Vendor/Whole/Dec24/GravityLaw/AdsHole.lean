@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec24.GravityLaw.AdsHole.Action
 import Vendor.Whole.Dec24.GravityLaw.AdsHole.BtzHorizon
+import Vendor.Whole.Dec24.GravityLaw.Horizon.Generator
 import Vendor.Whole.Nov22.HeckeTouch.HawkingRungs
 import Vendor.Whole.Dec14.HorizonFreeEnergy.HorizonFreeEnergy
 
@@ -25,6 +26,19 @@ open Filter Matrix RH.HorizonHecke
 open scoped Topology
 
 variable {n : ℕ}
+
+/-- In four dimensions `kappaSq` is the expression `radialKappaSq` by which the Kerr horizon's surface gravity is taken. -/
+theorem kappaSq_eq_radialKappaSq (k : ℝ) (F : ℝ → ℝ) (p : Coord 4) :
+    kappaSq (stat (n := 1) (-1) k F) (dt 1) p = Horizon.radialKappaSq (stat (n := 1) (-1) k F) (dt 1) p := by
+  have hN : (fun q : Coord 4 => -quad (stat (n := 1) (-1) k F) q (dt 1)) = fun q => F (q 1) := by
+    funext q; rw [quad_dt (n := 1)]; ring
+  have hd : ∀ i : Fin 4, i ≠ 1 → coordPartial i (fun q : Coord 4 => F (q 1)) p = 0 := fun i hi => by
+    rw [Calculus.coordPartial_coord_fun F i 1 p, if_neg hi]
+  rw [kappaSq, Horizon.radialKappaSq, hN]
+  congr 1
+  rw [Finset.sum_eq_single 1 (fun i _ hi => Finset.sum_eq_zero fun j _ => by rw [hd i hi]; ring) (by simp),
+    Finset.sum_eq_single 1 (fun j _ hj => by rw [hd j hj]; ring) (by simp)]
+  ring
 
 /-- The temperature of the five-dimensional hole of radius `L = 1` is the tree's `RH.HawkingRungs.tAdS`. -/
 theorem temperature_five {rp : ℝ} (h : 0 < rp) (T : ℝ) :

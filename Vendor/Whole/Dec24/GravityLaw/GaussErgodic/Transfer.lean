@@ -12,10 +12,8 @@ import Mathlib.Topology.ContinuousMap.Weierstrass
 `gaussMap` for `gaussMeasure`; conjugated by the Gauss density it is `mayer 1`.
 
 * `gaussP_lip`: if `f` is `L`-Lipschitz on `[0, 1]`, `gaussP f` is `(5/6) L`-Lipschitz there.
-* `gauss_duality`: `∫ f · (g ∘ gaussMap) dμ = ∫ gaussP f · g dμ`.
-* `gauss_decay`: `|∫ f · (g ∘ gaussMap^[n]) dμ − ∫ f dμ ∫ g dμ| ≤ (5/6)ⁿ L ∫ |g| dμ`.
-* `gauss_mixing`: for `f, g ∈ L²(μ)` the correlations tend to `∫ f ∫ g`.
-* `gauss_ergodic`: `Ergodic gaussMap gaussMeasure`.
+* `gaussP_iter_lip`: so the constants of the iterates are at most `(5/6)ⁿ L`.
+* `gaussP_eq_mayer`: `gaussP f (x) = (1 + x) · mayer 1 (f/(1 + ·)) (x)`.
 
 On the path: ergodicity of the eras of the billiard, from which its flow's ergodicity follows.
 -/

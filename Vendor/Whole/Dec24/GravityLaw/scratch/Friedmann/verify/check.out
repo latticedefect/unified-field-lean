@@ -1,0 +1,11 @@
+ricci_flrw True
+scalar True
+einsteinTensor True
+G00 eq = 3C/A^2 True  Gii eq = (3C-... ) True
+gamma_K const curvature True
+dS flat 0.0
+dS closed 4.440892098500626e-16
+AdS hyp 1.8041124150158794e-16
+AdS half-space True
+static [(3/2, 9/4, 0, 0), (1, 2, 0, -1)]
+inversion True True

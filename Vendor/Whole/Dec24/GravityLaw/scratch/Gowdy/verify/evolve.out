@@ -1,0 +1,7 @@
+t=  0.0 E=1.21095919 dE_formula=-4.256e-01 dE_numeric=-4.250e-01 P_t range=(0.3000,0.7000) max|e^P Q_t|=3.66e-01 max e^-t|P_x|=2.00e-01 1/2 int v^2=0.84823002
+t=  2.0 E=0.89158786 dE_formula=-4.570e-02 dE_numeric=-4.566e-02 P_t range=(0.3484,0.6619) max|e^P Q_t|=1.87e-01 max e^-t|P_x|=4.51e-02 1/2 int v^2=0.84090881
+t=  4.0 E=0.85080757 dE_formula=-7.044e-03 dE_numeric=-7.037e-03 P_t range=(0.3638,0.6500) max|e^P Q_t|=8.30e-02 max e^-t|P_x|=1.04e-02 1/2 int v^2=0.84219311
+t=  6.0 E=0.84410092 dE_formula=-1.295e-03 dE_numeric=-1.294e-03 P_t range=(0.3669,0.6475) max|e^P Q_t|=3.71e-02 max e^-t|P_x|=2.18e-03 1/2 int v^2=0.84249825
+t=  8.0 E=0.84280886 dE_formula=-2.654e-04 dE_numeric=-2.652e-04 P_t range=(0.3676,0.6469) max|e^P Q_t|=1.69e-02 max e^-t|P_x|=4.04e-04 1/2 int v^2=0.84249220
+t= 10.0 E=0.84253851 dE_formula=-5.705e-05 dE_numeric=-5.701e-05 P_t range=(0.3678,0.6467) max|e^P Q_t|=7.77e-03 max e^-t|P_x|=6.95e-05 1/2 int v^2=0.84247376
+t= 12.0 E=0.84247980 dE_formula=-1.256e-05 dE_numeric=-1.255e-05 P_t range=(0.3679,0.6467) max|e^P Q_t|=3.62e-03 max e^-t|P_x|=1.14e-05 1/2 int v^2=0.84246626

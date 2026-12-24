@@ -96,9 +96,9 @@ theorem symSq_extend (h : HeckeWave ψ s lam) :
         filter_upwards [isOpen_ne.mem_nhds hw0, isOpen_ne.mem_nhds hw1] with v hv0 hv1
         exact hval v hv0 hv1
 
-/-- **The completed symmetric square is entire**: for every odd Hecke wave and every `C₁ ≠ 0`, some entire function equals
-`symSqΛ C₁` at every `w ∉ {0, 1}` with `ξ(w) ≠ 0`. On the path: Gelbart–Jacquet's lift of the wave to `GL₃`, the input
-of the trivial bound on its symmetric square. -/
+/-- The statement that, for every odd Hecke wave and every `C₁ ≠ 0`, some entire function equals `symSqΛ C₁` at every
+`w ∉ {0, 1}` with `ξ(w) ≠ 0`. On the path: the analytic continuation of `L(Sym², ·)` of the wave; by `symSq_extend` what it
+adds is holomorphy at the zeros of `ξ`. -/
 def SymSqEntire : Prop :=
   ∀ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ) (h : HeckeWave ψ s lam) (C₁ : ℂ), C₁ ≠ 0 →
     ∃ F : ℂ → ℂ, Differentiable ℂ F ∧

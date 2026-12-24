@@ -1,0 +1,11 @@
+2 [1, 1] R = -0.46875 {'sym': True, 'bianchi2': True, 'divG': True, 'divRic_nonzero': True, 'contracted': True, 'nabla_g': True, 'wave': True, 'riem2': True}
+2 [-1, 1] R = 0.90625 {'sym': True, 'bianchi2': True, 'divG': True, 'divRic_nonzero': True, 'contracted': True, 'nabla_g': True, 'wave': True, 'riem2': True}
+3 [1, 1, 1] R = 2.0312 {'sym': True, 'bianchi2': True, 'divG': True, 'divRic_nonzero': True, 'contracted': True, 'nabla_g': True, 'wave': True, 'riem3': True}
+3 [-1, 1, 1] R = -3.0312 {'sym': True, 'bianchi2': True, 'divG': True, 'divRic_nonzero': True, 'contracted': True, 'nabla_g': True, 'wave': True, 'riem3': True}
+2 [1, 1] R = 1.8438 {'sym': True, 'bianchi2': True, 'divG': True, 'divRic_nonzero': True, 'contracted': True, 'nabla_g': True, 'wave': True, 'riem2': True}
+2 [-1, 1] R = -1.8438 {'sym': True, 'bianchi2': True, 'divG': True, 'divRic_nonzero': True, 'contracted': True, 'nabla_g': True, 'wave': True, 'riem2': True}
+3 [1, 1, 1] R = -0.84375 {'sym': True, 'bianchi2': True, 'divG': True, 'divRic_nonzero': True, 'contracted': True, 'nabla_g': True, 'wave': True, 'riem3': True}
+3 [-1, 1, 1] R = 5.5938 {'sym': True, 'bianchi2': True, 'divG': True, 'divRic_nonzero': True, 'contracted': True, 'nabla_g': True, 'wave': True, 'riem3': True}
+4 [-1, 1, 1, 1] R = 2.5312 {'sym': True, 'bianchi2': True, 'divG': True, 'divRic_nonzero': True, 'contracted': True, 'nabla_g': True, 'wave': True}
+sphere 3 True
+sphere 4 True

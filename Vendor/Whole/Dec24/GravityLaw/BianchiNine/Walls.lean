@@ -414,9 +414,9 @@ theorem relabel_bigTable {g : Equiv.Perm ℍ} (hg : g ∈ relabelGroup) (z : ℍ
     rw [mem_bigTable_iff one_pos, mem_bigTable_iff one_pos]
     rcases hx with rfl | rfl
     · rw [beta_halfRefl]
-      exact (Equiv.swap (0 : Fin 3) 1).surjective.forall.symm
+      exact ((Equiv.swap (0 : Fin 3) 1).surjective.forall (p := fun i => 0 < betaOf 1 z i)).symm
     · rw [beta_unitRefl]
-      exact (Equiv.swap (1 : Fin 3) 2).surjective.forall.symm
+      exact ((Equiv.swap (1 : Fin 3) 2).surjective.forall (p := fun i => 0 < betaOf 1 z i)).symm
   | one => rfl
   | mul x y _ _ hx hy => rw [Equiv.Perm.mul_apply, hx, hy]
   | inv x _ hx => rw [← hx, Equiv.Perm.inv_def, Equiv.apply_symm_apply]

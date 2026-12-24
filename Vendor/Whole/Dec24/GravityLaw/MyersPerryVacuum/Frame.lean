@@ -109,7 +109,7 @@ theorem blk_smul (c t z : ℝ) (A B C E : Fin n → ℝ) :
 theorem blk_one : (1 : Matrix (Fin (2 + (n + n))) (Fin (2 + (n + n))) ℝ) = blk 1 1 1 0 0 1 := by
   ext i k
   induction i using casesD <;> induction k using casesD <;>
-    simp [blk, diagonal_apply, one_apply]
+    simp [blk, one_apply]
 
 theorem blk_mulVec (t z : ℝ) (A B C E : Fin n → ℝ) (c : Fin (2 + (n + n)) → ℝ) :
     blk t z A B C E *ᵥ c = vec (t * c (iT n)) (z * c (iR n)) (fun j => A j * c (iY j) + B j * c (iF j))
