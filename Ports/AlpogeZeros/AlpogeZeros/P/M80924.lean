@@ -23,6 +23,8 @@ open w883580 w357961 w357961.w080701 w903466 w920300.v477383 w920300.w502244 w92
 
 open Classical
 
+-- PORT: at our pin this proof's elaboration runs past 200000 heartbeats.
+set_option maxHeartbeats 800000 in
 theorem w942170 (hH : w883580.w416668) (hT : w920300.v193216.w103517) : w920300.w665743.w932320 := by
   obtain ⟨w725714, hB⟩ := w920300.Base.w663268 hH hT
   obtain ⟨w601006, w438222, K, hK1, hW⟩ := w915280 hH

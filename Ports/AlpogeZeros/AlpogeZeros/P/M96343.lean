@@ -20,6 +20,8 @@ namespace w920300.v468098.w167928
 
 open w883580 w357961 w357961.w080701 w903466 w920300.v477383 w920300.w502244
 
+-- PORT: at our pin this proof's elaboration runs past 200000 heartbeats.
+set_option maxHeartbeats 800000 in
 theorem w955424 (hH : w416668) : ∃ w269188 C₀ : ℕ, ∃ C : ℝ, 1 ≤ C ∧ ∀ ce : ℕ, w269188 ≤ ce → ∃ c : ℕ, ∀ {B x w743383 Θ : ℝ} {w : w883580.w178017} {sc : w816080} {h η : ℝ}
     {σ : Type} [Fintype σ] [DecidableEq σ] [Nonempty σ]
     {P : σ → w189047} {m e : ℕ} {f : σ → ℕ} {D R o ε : ℝ} (N : ℕ),
