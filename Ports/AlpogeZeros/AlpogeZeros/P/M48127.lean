@@ -44,7 +44,8 @@ theorem w068773 {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMea
   exact w905682 (Antitone.comp hs ha) (monotone_const.inf hmono) fun n => h (a n)
 
 theorem w328477 {U : Set ℝ} (hU : IsUpperSet U) : ⋃ a ∈ U, Ici a = U :=
-  Subset.antisymm (iUnion₂_subset fun _ ha _ hat => hU hat ha) fun _ ht => mem_biUnion ht le_rfl
+  -- PORT: give the interval membership as membership
+  Subset.antisymm (iUnion₂_subset fun _ ha _ hat => hU hat ha) fun _ ht => mem_biUnion ht (Set.mem_Ici.2 le_rfl)
 
 theorem w992893 (x y : w560912 L) {U V : Set ℝ} (hU : IsUpperSet U) (hV : IsUpperSet V) :
     (w663959 x y).real (U ×ˢ V) = val ((⨆ a ∈ U, x.step a) ⊓ ⨆ b ∈ V, y.step b) := by
@@ -74,7 +75,8 @@ theorem w494806 (x : w560912 L) : w663959 x x = x.v008408.map fun a => (a, a) :=
   rcases le_total a b with h | h <;> simp [h, x.anti h]
 
 theorem w276239 (x : w560912 L) (a : ℝ) : ⨆ b ∈ Ici a, x.step b = x.step a :=
-  le_antisymm (iSup₂_le fun _ hb => x.anti hb) (le_iSup₂_of_le a le_rfl le_rfl)
+  -- PORT: give the interval membership as membership
+  le_antisymm (iSup₂_le fun _ hb => x.anti hb) (le_iSup₂_of_le a (Set.mem_Ici.2 le_rfl) le_rfl)
 
 theorem w745800 (t : ℝ≥0) : w143928 fun a => (t : ℝ) * a :=
   ⟨fun a b hab => by gcongr, t, fun a => by rw [abs_mul, NNReal.abs_eq]; gcongr; linarith⟩

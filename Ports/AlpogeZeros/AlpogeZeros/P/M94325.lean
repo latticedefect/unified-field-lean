@@ -13,6 +13,23 @@ open scoped nonZeroDivisors
 
 variable {K : Type*} [Field K] [NumberField K]
 
+-- PORT: their Mathlib's integral_comp_exp, missing at ours (proof as at their pin)
+private theorem integral_comp_exp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (g : ℝ → E) : ∫ x, Real.exp x • g (Real.exp x) = ∫ y in Set.Ioi 0, g y := by
+  symm
+  rw [← Real.range_exp, ← Set.image_univ]
+  simpa using integral_image_eq_integral_abs_deriv_smul .univ
+    (fun x _ ↦ (Real.hasDerivAt_exp x).hasDerivWithinAt) Real.exp_injective.injOn g
+
+-- PORT: their Mathlib's integrable_comp_exp, missing at ours (proof as at their pin)
+private theorem integrable_comp_exp {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    (g : ℝ → E) :
+    Integrable (fun x ↦ Real.exp x • g (Real.exp x)) ↔ IntegrableOn g (Set.Ioi 0) := by
+  rw [← integrableOn_univ, ← Real.range_exp, ← Set.image_univ]
+  symm
+  simpa using integrableOn_image_iff_integrableOn_abs_deriv_smul
+    .univ (fun x _ ↦ (Real.hasDerivAt_exp x).hasDerivWithinAt) Real.exp_injective.injOn g
+
 theorem w451357 (c : ℝ) (hc : 0 < c) (β : ℂ) (hβ : 0 < β.re) :
     Integrable (fun x : ℝ ↦ ((Real.exp (-(c * Real.exp x)) : ℝ) : ℂ) * exp (β * x)) ∧
     ∫ x : ℝ, ((Real.exp (-(c * Real.exp x)) : ℝ) : ℂ) * exp (β * x) = (c : ℂ) ^ (-β) * Gamma β := by

@@ -1,154 +1,113 @@
-⚠ [8730/8765] Replayed AlpogeZeros.P.M49428
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M49428.lean:107:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M49428.0.w357961.w919496.v113546`:
-  [w919496 L]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [w919496 L] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [8736/8765] Replayed AlpogeZeros.P.M13674
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M13674.lean:97:21: This simp argument is unused:
-  lt_max_iff
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [ht.not_gt]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M13674.lean:112:21: This simp argument is unused:
-  le_max_iff
-
-Hint: Omit it from the simp argument list.
-  [apply] simp [ht.not_ge]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [8745/8765] Replayed AlpogeZeros.P.M34558
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M34558.lean:119:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+⚠ [8715/8736] Replayed AlpogeZeros.Q.M19235
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M19235.lean:108:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
 open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M34558.lean:134:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M34558.lean:255:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M34558.lean:271:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-⚠ [8746/8765] Replayed AlpogeZeros.P.M38359
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M38359.lean:130:26: Variable name `hB₁` is not explicitly referenced.
+⚠ [8716/8736] Replayed AlpogeZeros.Q.M38425
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M38425.lean:55:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hB₁
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [8747/8765] Replayed AlpogeZeros.P.M39226
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M39226.lean:55:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-⚠ [8748/8765] Replayed AlpogeZeros.P.M14348
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:29:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:53:40: Variable name `hc` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hc
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:73:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:78:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-⚠ [8750/8765] Replayed AlpogeZeros.P.M22506
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M22506.lean:210:55: Variable name `hc` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hc
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [8760/8765] Built AlpogeZeros.P.M56139 (4.1s)
-✖ [8761/8765] Building AlpogeZeros.P.M08186 (4.4s)
-trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M08186.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M08186.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M08186.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M08186.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M08186.setup.json --json
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8731/8736] Replayed AlpogeZeros.P.M08186
 warning: Ports/AlpogeZeros/AlpogeZeros/P/M08186.lean:43:0: automatically included section variable(s) unused in theorem `w920300.w484680.w507694`:
   [DecidableEq G]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq G] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-error: Ports/AlpogeZeros/AlpogeZeros/P/M08186.lean:147:2: Tactic `apply` failed: could not unify the conclusion of `@funext`
-  ?f = ?g
-with the goal
-  instAddCommMonoid = instNonUnitalCommRing.toNonUnitalNonAssocCommRing.toNonUnitalNonAssocSemiring.toAddCommMonoid
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M08186.lean:112:42: Variable name `w800729` is not explicitly referenced.
 
-Note: The full type of `@funext` is
-  ∀ {α : Sort ?u.336} {β : α → Sort ?u.335} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w800729
 
-case e'_3
-G : Type u_1
-inst✝² : Group G
-inst✝¹ : Fintype G
-inst✝ : DecidableEq G
-sh : G → ℕ → ℝ
-D : v478720 sh
-w800729 : w883580.w909312 sh
-σ : G
-ξ h : ℝ
-hξ : 0 < ξ
-hh : 0 < h
-hW : Integrable (fun t => w519685 ξ h (2 + ↑t * I)) volume
-hnorm :
-  ∀ (pj : ℕ × ℕ) (t : ℝ),
-    ‖w150584 sh σ (2 + ↑t * I) pj * w519685 ξ h (2 + ↑t * I)‖ = ‖w150584 sh σ 2 pj‖ * ‖w519685 ξ h (2 + ↑t * I)‖
-hint : ∀ (pj : ℕ × ℕ), Integrable (fun t => w150584 sh σ (2 + ↑t * I) pj * w519685 ξ h (2 + ↑t * I)) volume
-hsum : Summable fun pj => ∫ (t : ℝ), ‖w150584 sh σ (2 + ↑t * I) pj * w519685 ξ h (2 + ↑t * I)‖
-w167635 :
-  ∀ (t : ℝ), ∑' (pj : ℕ × ℕ), w150584 sh σ (2 + ↑t * I) pj * w519685 ξ h (2 + ↑t * I) = D.w327473 σ ξ h (2 + ↑t * I)
-hS :
-  HasSum (fun x => ∫ (a : ℝ), w150584 sh σ (2 + ↑a * I) x * w519685 ξ h (2 + ↑a * I) ∂volume)
-    (∫ (a : ℝ), D.w327473 σ ξ h (2 + ↑a * I) ∂volume)
-⊢ instAddCommMonoid = instNonUnitalCommRing.toNonUnitalNonAssocCommRing.toNonUnitalNonAssocSemiring.toAddCommMonoid
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [8732/8736] Building AlpogeZeros.Q.M46942 (1.5s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/Q/M46942.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/Q/M46942.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/Q/M46942.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/Q/M46942.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/Q/M46942.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/Q/M46942.lean:34:59: unsolved goals
+case hmn
+W : Type
+inst✝¹ : Fintype W
+inst✝ : Inhabited W
+z : ℕ
+hz : Fact (2 ≤ z)
+c : ℕ
+Γ : v479324 W z
+n : ℕ
+this : 2 ≤ z
+⊢ c ≤ n + c
 error: Lean exited with code 1
-⚠ [8762/8765] Built AlpogeZeros.P.M96164 (4.5s)
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M96164.lean:14:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M96164.0.w357961.v767560.w449347.w187252`:
-  [v767560 X]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [v767560 X] in theorem ...
+✖ [8733/8736] Building AlpogeZeros.P.M71312 (2.0s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M71312.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M71312.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M71312.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M71312.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:26:36: unsolved goals
+⊢ 4 / 125 = 4 / 25 * ![2 / 5, 2 / 5, 1 / 5] 2
+error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:32:47: unsolved goals
+⊢ 4 / 25 = (1 - ![2 / 5, 2 / 5, 1 / 5] 2) * ![2 / 5, 2 / 5, 1 / 5] 2
+info: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:87:77: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:83:2: unsolved goals
+case «2»
+σ τ : ℝ
+⊢ 56 / 625 + σ * (24 / 625) + σ * τ * (16 / 625) + τ * (24 / 625) =
+    σ * τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (4 / 25) + σ * τ * ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-4 / 25) +
+                σ * ![2 / 5, 2 / 5, 1 / 5] 2 * (6 / 25) +
+              σ * ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-6 / 25) +
+            τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (6 / 25) +
+          τ * ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-6 / 25) +
+        ![2 / 5, 2 / 5, 1 / 5] 2 * (14 / 25) +
+      ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2 * (-14 / 25)
+info: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:100:2: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M71312.lean:94:104: unsolved goals
+σ τ : ℝ
+⊢ 34 / 125 + σ * (6 / 125) + σ * τ * (4 / 125) +
+                      σ * τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ *
+                        (-16 / 625) +
+                    σ * τ * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (16 / 625) +
+                  σ * ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ *
+                    (-24 / 625) +
+                σ * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (24 / 625) +
+              τ * (6 / 125) +
+            τ * ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (-24 / 625) +
+          τ * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (24 / 625) +
+        ![2 / 5, 2 / 5, 1 / 5] 2 * (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (-36 / 625) +
+      (![2 / 5, 2 / 5, 1 / 5] 2 - ![2 / 5, 2 / 5, 1 / 5] 2 ^ 2)⁻¹ * (36 / 625) =
+    14 / 25 + σ * (6 / 25) + σ * τ * (4 / 25) + τ * (6 / 25)
+error: Lean exited with code 1
+✖ [8734/8736] Building AlpogeZeros.P.M10533 (2.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M10533.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M10533.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M10533.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M10533.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M10533.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M10533.lean:34:4: `ring_nf` made no progress on the goal
+error: Ports/AlpogeZeros/AlpogeZeros/P/M10533.lean:27:43: unsolved goals
+case e'_8
+u : ℝ
+h :
+  HasDerivAt ((((fun y => 4 * id y) - fun y => 3 * y ^ 2) + fun y => 4 / 3 * y ^ 3) - fun x => x ^ 4 / 4)
+    (4 * 1 - 3 * (↑2 * u ^ (2 - 1)) + 4 / 3 * (↑3 * u ^ (3 - 1)) - ↑4 * u ^ (4 - 1) / 4) u
+⊢ (fun u => 4 * u - 3 * u ^ 2 + 4 / 3 * u ^ 3 - u ^ 4 / 4) =
+    (((fun y => 4 * id y) - fun y => 3 * y ^ 2) + fun y => 4 / 3 * y ^ 3) - fun x => x ^ 4 / 4
 
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✖ [8763/8765] Building AlpogeZeros.P.M24095 (4.8s)
+case e'_9
+u : ℝ
+h :
+  HasDerivAt ((((fun y => 4 * id y) - fun y => 3 * y ^ 2) + fun y => 4 / 3 * y ^ 3) - fun x => x ^ 4 / 4)
+    (4 * 1 - 3 * (↑2 * u ^ (2 - 1)) + 4 / 3 * (↑3 * u ^ (3 - 1)) - ↑4 * u ^ (4 - 1) / 4) u
+⊢ 4 - 6 * u + 4 * u ^ 2 - u ^ 3 = 4 * 1 - 3 * (↑2 * u ^ (2 - 1)) + 4 / 3 * (↑3 * u ^ (3 - 1)) - ↑4 * u ^ (4 - 1) / 4
+error: Lean exited with code 1
+✖ [8735/8736] Building AlpogeZeros.P.M47064 (2.9s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M47064.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M47064.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M47064.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M47064.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M47064.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M47064.lean:17:48: unsolved goals
+⊢ (1 - ![2 / 5, 2 / 5, 1 / 5] 2) * ![2 / 5, 2 / 5, 1 / 5] 2 = 4 / 25
+error: Lean exited with code 1
+✖ [8736/8736] Building AlpogeZeros.P.M24095 (3.3s)
 trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M24095.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M24095.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M24095.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M24095.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M24095.setup.json --json
 error: Ports/AlpogeZeros/AlpogeZeros/P/M24095.lean:15:15: Type mismatch: After simplification, term
   Integrable.re h
@@ -156,97 +115,12 @@ error: Ports/AlpogeZeros/AlpogeZeros/P/M24095.lean:15:15: Type mismatch: After s
   Integrable (fun x => u x) (volume.restrict s)
 but is expected to have type
   IntegrableOn u s volume
-error: Ports/AlpogeZeros/AlpogeZeros/P/M24095.lean:169:4: Tactic `apply` failed: could not unify the conclusion of `@funext`
-  ?f = ?g
-with the goal
-  Complex.instAddCommMonoid = Complex.instNormedAddCommGroup.toAddCommMonoid
-
-Note: The full type of `@funext` is
-  ∀ {α : Sort ?u.841} {β : α → Sort ?u.840} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
-
-case e'_3
-f : ℝ → ℝ
-F : ℂ → ℂ
-σ₀ σ₁ σ₂ t₀ : ℝ
-h₁₂ : σ₁ < σ₂
-hpos : ∀ t ≥ t₀, 0 ≤ f t
-hint : ∀ (σ : ℝ), σ₁ < σ → IntegrableOn (fun t => f t * rexp (-σ * t)) (Ioi 0) volume
-hF : ∀ (σ : ℝ), σ₀ < σ → σ < σ₂ → AnalyticAt ℂ F ↑σ
-w915532 : ∀ (σ : ℝ), σ₁ < σ → σ < σ₂ → F ↑σ = ∫ (t : ℝ) in Ioi 0, ↑(f t) * Complex.exp (-↑σ * ↑t)
-σ : ℝ
-w732630 : σ₀ < σ
-w413779 : ¬IntegrableOn (fun t => f t * rexp (-σ * t)) (Ioi 0) volume
-S : Set ℝ := {τ | IntegrableOn (fun t => f t * rexp (-τ * t)) (Ioi 0) volume}
-hS : S = {τ | IntegrableOn (fun t => f t * rexp (-τ * t)) (Ioi 0) volume}
-hbelow : ∀ τ ∈ S, σ < τ
-w713276 : S.Nonempty
-hbdd : BddBelow S
-σs : ℝ := sInf S
-w087689 : σs = sInf S
-w619246 : σ ≤ σs
-hgt : ∀ (τ : ℝ), σs < τ → τ ∈ S
-w711853 : σs ≤ σ₁
-w853175 : σs < σ₂
-g : ℝ → ℂ := fun t => ↑(f t)
-w697879 : g = fun t => ↑(f t)
-hgint : ∀ (τ : ℝ), σs < τ → IntegrableOn (fun t => g t * Complex.exp (-↑τ * ↑t)) (Ioi 0) volume
-w531587 : AnalyticOnNhd ℂ (w936423 g) {s | σs < s.re}
-w157966 : ∀ (x : ℝ), AnalyticAt ℝ (fun y => ↑y) x
-w688553 : ∀ (x : ℝ), σs < x → x < σ₂ → F ↑x = w936423 g ↑x
-η₁ : ℝ
-hη₁ : 0 < η₁
-w866928 : AnalyticOnNhd ℂ F (Metric.ball (↑σs) η₁)
-η : ℝ := min η₁ (σ₂ - σs)
-w086375 : η = min η₁ (σ₂ - σs)
-hη : 0 < η
-w602455 : AnalyticOnNhd ℂ F (Metric.ball (↑σs) η)
-w943700 : η ≤ σ₂ - σs
-a : ℝ := σs + η / 4
-w112074 : a = σs + η / 4
-r : ℝ := 3 * η / 8
-w125413 : r = 3 * η / 8
-ha : σs < a
-hr : 0 < r
-w398367 : a < σ₂
-hFa : AnalyticAt ℂ F ↑a
-w364312 : AnalyticAt ℂ (w936423 g) ↑a
-w703955 : F =ᶠ[𝓝 ↑a] w936423 g
-w329790 : Metric.ball (↑a) (η / 2) ⊆ Metric.ball (↑σs) η
-hdiff : DifferentiableOn ℂ F (Metric.ball (↑a) (η / 2))
-hz : ↑(a - r) ∈ Metric.ball (↑a) (η / 2)
-hT : HasSum (fun n => (↑n !)⁻¹ • (↑(a - r) - ↑a) ^ n • iteratedDeriv n F ↑a) (F ↑(a - r))
-w292462 : ∀ (n : ℕ) (τ : ℝ), σs < τ → IntegrableOn (fun t => (-↑t) ^ n * g t * Complex.exp (-↑τ * ↑t)) (Ioi 0) volume
-w898421 : ∀ (n : ℕ), IntegrableOn (fun t => t ^ n * (f t * rexp (-a * t))) (Ioi 0) volume
-w868616 : ∀ (u : ℝ → ℝ), ↑(∫ (t : ℝ) in Ioi 0, u t) = ∫ (t : ℝ) in Ioi 0, ↑(u t)
-w220495 :
-  ∀ (n : ℕ),
-    (↑n !)⁻¹ • (↑(a - r) - ↑a) ^ n • iteratedDeriv n F ↑a =
-      ↑(∫ (t : ℝ) in Ioi 0, (r * t) ^ n / ↑n ! * (f t * rexp (-a * t)))
-⊢ Complex.instAddCommMonoid = Complex.instNormedAddCommGroup.toAddCommMonoid
 error: Lean exited with code 1
-⚠ [8764/8765] Built AlpogeZeros.P.M41275 (5.1s)
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M41275.lean:205:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M41275.lean:216:26: Variable name `hB₁` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hB₁
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M41275.lean:220:26: Variable name `hB₁` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hB₁
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [8765/8765] Built AlpogeZeros.P.M28492 (5.6s)
 Some required targets logged failures:
-- AlpogeZeros.P.M08186
+- AlpogeZeros.Q.M46942
+- AlpogeZeros.P.M71312
+- AlpogeZeros.P.M10533
+- AlpogeZeros.P.M47064
 - AlpogeZeros.P.M24095
 error: build failed
-guard: lowest available 18258 MB, 8 s, done
+guard: lowest available 20269 MB, 6 s, done

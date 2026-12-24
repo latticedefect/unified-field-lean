@@ -38,6 +38,8 @@ lemma w977174 (n) : n * Γ.v115716 c ≤ Γ.v115716 (n + c) := by
   gcongr
   · exact Nat.lt_two_pow_self.le
   · omega
+  -- PORT: our gcongr leaves the exponent goal c ≤ n + c open
+  · omega
 lemma w962835 {a b} (h : a ≤ Γ.v115716 c) (h' : b ≤ Γ.v115716 c') : a + b ≤ Γ.v115716 (2 + (c + c')) := by
   have h1 := w813017 (Γ := Γ) (Nat.le_add_right c c')
   have h2 := w813017 (Γ := Γ) (Nat.le_add_left c' c)

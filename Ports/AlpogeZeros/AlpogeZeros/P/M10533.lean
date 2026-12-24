@@ -28,6 +28,8 @@ theorem w655852 (u : ℝ) :
   have h := ((((hasDerivAt_id u).const_mul 4).sub ((hasDerivAt_pow 2 u).const_mul 3)).add
     ((hasDerivAt_pow 3 u).const_mul (4 / 3))).sub ((hasDerivAt_pow 4 u).div_const 4)
   convert h using 1
+  -- PORT: close the instance goals convert leaves at our pin
+  all_goals try with_reducible_and_instances rfl
   · ext x
     simp
   · norm_num

@@ -92,7 +92,8 @@ theorem w375085.w598568 (h : w375085 γ c) (n : X) {t : ℝ≥0} (ht : 0 < t) :
 theorem w375085.w556342 (h : w375085 γ c) (n : X) :
     Tendsto (w333742 γ n) atTop (𝓝 (w427330 γ n)) ∧
     ∀ t, 0 < t → w427330 γ n ≤ w333742 γ n t + dist n (γ 0) ^ 2 / (2 * t) := by
-  have : Nonempty (Ioi (0:ℝ≥0)) := ⟨⟨1, one_pos⟩⟩
+  -- PORT: give the interval membership as membership
+  have : Nonempty (Ioi (0:ℝ≥0)) := ⟨⟨1, Set.mem_Ioi.2 one_pos⟩⟩
   have hbdd : BddBelow (range fun t : Ioi (0:ℝ≥0) =>
       w333742 γ n t + dist n (γ 0) ^ 2 / (2 * (t : ℝ≥0))) :=
     ⟨-(c * dist n (γ 0)), by rintro _ ⟨t, rfl⟩; exact h.w598568 n t.2⟩

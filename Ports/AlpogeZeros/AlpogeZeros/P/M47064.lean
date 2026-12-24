@@ -14,7 +14,8 @@ namespace w920300.Filter.w979706
 open w920300.Filter
 
 private lemma w694643 : la 2 = 2 / 5 := by
-  have h : v599770 2 * A 2 = (2 / 5 : ℝ) ^ 2 := by norm_num [v599770, A]
+  -- PORT: norm_num does not reduce ![…] 2 at our pin; cons_val_two does
+  have h : v599770 2 * A 2 = (2 / 5 : ℝ) ^ 2 := by norm_num [v599770, A, Matrix.cons_val_two]
   rw [la, h, Real.sqrt_sq (by norm_num)]
 
 private lemma v536934 : 0 ≤ det := by norm_num [det, w181017, w416749, w302917]

@@ -24,12 +24,14 @@ theorem v009412 : 0 < det := by rw [w481183]; norm_num
 theorem w458356 : Real.sqrt det ^ 2 = det := Real.sq_sqrt v009412.le
 
 theorem v232785 : det = ∏ v, A v := by
-  rw [Fin.prod_univ_three, w481183]; norm_num [A]
+  -- PORT: norm_num does not reduce ![…] 2 at our pin; cons_val_two does
+  rw [Fin.prod_univ_three, w481183]; norm_num [A, Matrix.cons_val_two]
 
 theorem w714864 {v : Fin 3} {t : ℤ} (h : v253188 v = some t) : w439279 t t = v599770 v * A v := by
   fin_cases v <;> simp [v253188] at h <;> subst h <;> norm_num [w439279, v599770, A, w181017, w416749, w302917]
 
-theorem w378141 : w302917 = v599770 2 * A 2 := by norm_num [w302917, v599770, A]
+-- PORT: norm_num does not reduce ![…] 2 at our pin; cons_val_two does
+theorem w378141 : w302917 = v599770 2 * A 2 := by norm_num [w302917, v599770, A, Matrix.cons_val_two]
 
 theorem w063691 : v514491 0 = C ((w181017 + w416749 * (-1)) / la 0) + C ((w416749 + w302917 * (-1)) / la 0) * X := by
   simp [v514491, v253188]
@@ -84,7 +86,8 @@ theorem w123885 (v : Fin 3) (σ τ : ℝ) :
     rw [w054488, w806910]
     simp only [eval_add, eval_mul, eval_C, eval_X]
     refine w788490 (w662414 2).ne' (w461367 2) w458356 ?_
-    rw [w481183]; norm_num [w439279, v599770, A, w181017, w416749, w302917]; ring
+    -- PORT: norm_num does not reduce ![…] 2 at our pin; cons_val_two does
+    rw [w481183]; norm_num [w439279, v599770, A, Matrix.cons_val_two, w181017, w416749, w302917]; ring
 
 theorem w824299 {ℓ q α a b σ τ : ℝ} (hℓ : ℓ ≠ 0) (hq : ℓ ^ 2 = q) :
     α * ((a / ℓ + b / ℓ * σ) * (a / ℓ + b / ℓ * τ)) = α / q * ((a + b * σ) * (a + b * τ)) := by
@@ -96,7 +99,8 @@ theorem w473052 (σ τ : ℝ) : ∑ v, v599770 v * ((v514491 v).eval σ * (v5144
   simp only [eval_add, eval_mul, eval_C, eval_X]
   rw [w824299 (w662414 0).ne' (w461367 0), w824299 (w662414 1).ne' (w461367 1),
     w824299 (w662414 2).ne' (w461367 2)]
-  norm_num [w439279, v599770, A, w181017, w416749, w302917]
+  -- PORT: norm_num does not reduce ![…] 2 at our pin; cons_val_two does
+  norm_num [w439279, v599770, A, Matrix.cons_val_two, w181017, w416749, w302917]
   ring
 
 end w920300.Filter.w674175

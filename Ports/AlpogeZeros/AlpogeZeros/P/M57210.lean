@@ -140,7 +140,8 @@ private theorem w116339 (S : Finset (Ideal (𝓞 K))) (σ : Gal(M/K))
   apply w108094 q hq Q hQ hQq
   rw [w428092]
   simp only [w891744, Subgroup.mem_iInf] at hu
-  exact hu Q ⟨hQ, hQq ▸ w569101⟩
+  -- PORT: our exists_ideal_over_maximal_of_isIntegral states comap, not under
+  exact hu Q ⟨hQ, by rw [Ideal.under_def, hQq]; exact w569101⟩
 
 private theorem w815589 (σ : Gal(M/K)) (hσ : ∀ g, g ∈ Subgroup.zpowers σ) (y : M) :
     ∏ i ∈ Finset.range (Module.finrank K M), (σ ^ i) y = algebraMap K M (Algebra.norm K y) := by
@@ -248,7 +249,8 @@ theorem w927712 (σ : Gal(M/K)) (hσ : ∀ g, g ∈ Subgroup.zpowers σ)
     congr 1
     rw [QuotientGroup.mk'_apply, QuotientGroup.eq_one_iff, Subgroup.mem_subgroupOf]
     exact w342468 S k _
-  let G := QuotientAddGroup.lift _ F hN
+  -- PORT: name the groups, so our unifier matches F's AddZero instances
+  let G := QuotientAddGroup.lift (M := Additive (w066961 K S ⧸ L)) (G := (1 - φ).ker) _ F hN
   have w391614 : Function.Surjective G := by
     intro t
     obtain ⟨y, rfl⟩ := hFs t

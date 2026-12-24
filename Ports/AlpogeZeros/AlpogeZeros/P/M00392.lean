@@ -51,8 +51,10 @@ private theorem w309216 (a b : ℝ) {ε : ℝ} (hε : 0 < ε) : ∃ f : ℝ × �
       (le_indicator (fun z _ => (hf z).2) fun z hz => ?_)⟩
   · simp [w193338 _ (sub_nonneg.2 hz.1), w193338 _ (sub_nonneg.2 hz.2)]
   · rcases not_and_or.1 hz with h | h
-    · rw [w921339 (z.1 - a) (by linarith [not_le.1 h]), zero_mul]
-    · rw [w921339 (z.2 - b) (by linarith [not_le.1 h]), mul_zero]
+    -- PORT: read the interval membership as the inequality
+    · rw [w921339 (z.1 - a) (by linarith [not_le.1 (mt Set.mem_Ici.2 h)]), zero_mul]
+    -- PORT: read the interval membership as the inequality
+    · rw [w921339 (z.2 - b) (by linarith [not_le.1 (mt Set.mem_Ici.2 h)]), mul_zero]
 
 private theorem w547726 {ν γ : Measure (ℝ × ℝ)} [IsFiniteMeasure ν] [IsFiniteMeasure γ]
     (h : ∀ a b, ν.real (Ici a ×ˢ Ici b) = γ.real (Ici a ×ˢ Ici b)) : ν = γ := by

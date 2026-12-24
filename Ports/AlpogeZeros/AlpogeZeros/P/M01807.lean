@@ -109,6 +109,8 @@ theorem w776436 (c : ι → ℝ) :
     congr 1; funext ω
     simp only [Function.comp_apply, P, NNReal.coe_add, NNReal.coe_mul,
       Finset.mul_sum, ← Finset.sum_add_distrib, add_mul, mul_assoc]
+  -- PORT: the image measure's instance, given explicitly
+  have : IsProbabilityMeasure (μ.map P) := Measure.isProbabilityMeasure_map w717005.aemeasurable
   obtain ⟨v, w573381⟩ := w821310 (μ.map P) cone 1 (-1)
   refine ⟨v, ?_⟩
   rw [← w573381, Measure.map_map (by fun_prop) w717005]

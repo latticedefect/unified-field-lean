@@ -12,7 +12,8 @@ open w883580.w491361
 
 theorem w058889 {u : ℝ → ℝ} {s : Set ℝ} :
     IntegrableOn (fun t => (u t : ℂ)) s ↔ IntegrableOn u s :=
-  ⟨fun h => by simpa using h.re, fun h => h.ofReal⟩
+  -- PORT: unfold IntegrableOn so simpa's closing step matches
+  ⟨fun h => by simpa [IntegrableOn] using h.re, fun h => h.ofReal⟩
 
 theorem w617968 {R : Type*} [CommRing R] (r t : R) (n : ℕ) :
     (-r) ^ n * (-t) ^ n = (r * t) ^ n := by
