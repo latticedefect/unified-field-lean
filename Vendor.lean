@@ -4251,6 +4251,7 @@ import Vendor.Whole.Dec23.TransferOperator.SwapExpansion
 import Vendor.Whole.Dec24.AlpogePortErh.PortErh
 import Vendor.Whole.Dec24.AlpogePortTargets.ArtinDedekind
 import Vendor.Whole.Dec24.AlpogePortTargets.ArtinGRH
+import Vendor.Whole.Dec24.AlpogePortTargets.DirichletGRH
 import Vendor.Whole.Dec24.CentreFlux.CentreSectors
 import Vendor.Whole.Dec24.CentreFlux.FluxDuality
 import Vendor.Whole.Dec24.CentreFlux.GaussVacuum

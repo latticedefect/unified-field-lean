@@ -1234,3 +1234,4 @@ Vendor.Whole.Dec24.InversionPath.FourCorners	Vendor/Whole/Dec24/InversionPath/Fo
 Vendor.Whole.Dec24.InversionPath.Path	Vendor/Whole/Dec24/InversionPath/Path.lean		.			
 Vendor.Whole.Dec24.AlpogePortTargets.ArtinDedekind	Vendor/Whole/Dec24/AlpogePortTargets/ArtinDedekind.lean		.			
 Vendor.Whole.Dec24.AlpogePortTargets.ArtinGRH	Vendor/Whole/Dec24/AlpogePortTargets/ArtinGRH.lean		.			
+Vendor.Whole.Dec24.AlpogePortTargets.DirichletGRH	Vendor/Whole/Dec24/AlpogePortTargets/DirichletGRH.lean		.			

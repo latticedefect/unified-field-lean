@@ -5,12 +5,15 @@ targets.
 
 ## Where the Lean went
 
-- Two modules, namespace `RH.AlpogePortTargets`:
+- Three modules, namespace `RH.AlpogePortTargets`:
   - `Vendor/Whole/Dec24/AlpogePortTargets/ArtinDedekind.lean`, 11 theorems (the join below);
   - `Vendor/Whole/Dec24/AlpogePortTargets/ArtinGRH.lean`, 6 theorems (GRH for Artin L-functions, below; Tom: "Go for
-    Artin GRH").
+    Artin GRH");
+  - `Vendor/Whole/Dec24/AlpogePortTargets/DirichletGRH.lean`, 8 theorems (GRH for Dirichlet L-functions from the Artin
+    ERH, below; Tom: "lets chase this").
 - Every theorem is on `[propext, Classical.choice, Quot.sound]` (`Axioms.lean`, `axioms.out`).
-- Each builds in about 25 s at a peak of about 8.2 GB, once the port is built.
+- Each builds in about 25 s at a peak of about 8.5 GB, once the port is built (`DirichletGRH` took 95 s under another
+  session's full build).
 
 ## The join
 
@@ -89,7 +92,44 @@ and none of OpenAI's `dedekindZeta_criticalLine`, `artinCriticalStrip_of_critica
 grh-compact's `New.grh`, nor the port's ERH `w493061.w765667`. The filled door `artinL_entire_zeros_on_line` reaches
 OpenAI's `dedekindZeta_criticalLine` and `artinCriticalStrip_of_criticalLine`, which is how that door was written.
 
-Not done: Dirichlet GRH from `artinGRH`. At `galRep N χ` over `ℚ(ζ_N)/ℚ` it would give the GRH root's
-statement on Alpöge's Artin ERH alone, with no theorem of OpenAI's. It needs OpenAI-style Euler denominators of `galRep N χ`
-(`artinEulerFactor_galRep` takes them from a `HasArtinEulerFactors`) and the identity theorem against Mathlib's
-`L(χ, s)`, as in `RH.CyclotomicStitch.Artin.zero_re_of_eulerFactors`.
+Dirichlet GRH from it: `DirichletGRH.lean`, below.
+
+## GRH for Dirichlet L-functions from the Artin ERH (`DirichletGRH.lean`)
+
+A Dirichlet character `χ mod N` is the one-dimensional representation `galRep N χ` of `Gal(ℚ(ζ_N)/ℚ) ≃ (ℤ/N)ˣ`
+(`RH.CyclotomicStitch.Artin.galRep`). The steps:
+
+- Euler factors `P` of `galRep N χ` at every prime exist (project-zeros' `w920300.v556251.w750324`, first half).
+- `artinERH` gives an entire `f` with every zero of `Re s > 0` on `Re s = ½` and `∏_v P_v(p^{−s})⁻¹ = f(s)/(s − 1)^m` on
+  `Re s > 1`.
+- `det_one_sub_smul_scalar`, `eulerFactor_galRep_shape`: the representation is one-dimensional, so every Euler factor
+  at every prime is `(1 − z c)^d` with `‖c‖ ≤ 1` (`c` a value of `χ`, `d` the dimension of the inertia invariants).
+- `eulerFactor_galRep_unramified`: at `p ∤ N` it is `1 − χ(p) z`. Alpöge's prime over `p` and Frobenius become a place
+  and an arithmetic Frobenius in Mathlib's sense. `frob_data` and `RH.OpenAIERH.Join.galEquivZMod_eq_of_frob` make the
+  Frobenius `p mod N`, and `galEquivZMod_inertia` makes the inertia trivial.
+- `dirichlet_zero_re`: let `E(s) = ∏_{p ∣ N} P_p(p^{−s})`. It is entire and has no zero on `Re s > 0`
+  (`one_sub_mul_pow_ne_zero`, `norm_absNorm_cpow_lt_one`). Mathlib's Euler product gives
+  `L(χ, s) = E(s) f(s)/(s − 1)^m` on `Re s > 1`, since at `p ∣ N` Mathlib's factor is 1. The identity theorem carries
+  this to `ℂ ∖ {1}`, so every zero `s ≠ 1` of `L(χ, s)` with `Re s > 0` has `Re s = ½`.
+- `dirichletCriticalLine`: OpenAI's Dirichlet node.
+- `generalized_riemann_hypothesis`: the statement of the GRH root, by door (b). Door (b) uses only Mathlib's
+  nonvanishing of `L(χ, s)` on `Re s ≥ 1`.
+
+A constant-closure walk of `generalized_riemann_hypothesis` (198,283 constants; a quick test through stdin) found:
+
+- It reaches `w920300.v556251.w640480` (the Artin ERH) and `w920300.v556251.w750324` (the Euler factors).
+- It reaches none of OpenAI's `dedekindZeta_criticalLine`, `heckeCriticalStrip_of_criticalLine`,
+  `artinCriticalStrip_of_criticalLine` or `gainLowerBound`. Nor does it reach grh-compact's `New.grh`, the tree's
+  `heckeOfDirichlet`, or the port's ERH `w493061.w765667`.
+- From OpenAI's port it uses 13 theorems:
+  - the 9 Mathlib renames of `OAI.PortShim` (listed above);
+  - `FinPlace.prime_mem_iff`, `FinPlace.natCast_mem`, `FinPlace.intCast_mem` and an `SMulCommClass` instance of
+    `OAI.NumberTheory.Transcendence.Arith`: the residue prime of a place, through `frob_data` and the tree's
+    `galEquivZMod_eq_of_frob`.
+
+The GRH root's statement now rests on three independent bodies of proof in the tree:
+- grh-compact's `New.grh`, the root's own proof;
+- OpenAI's Theorem 1.1, through their Hecke corollary (`RH.BilliardBound.generalizedRH_openai`) or their Artin
+  corollary (`RH.CyclotomicStitch.Artin.generalizedRH_artin`);
+- project-zeros: its ERH with OpenAI's Hecke corollary (`RH.AlpogePortErh.generalized_riemann_hypothesis`), and its
+  Artin ERH alone (here, the first route that rests on project-zeros and Mathlib only).

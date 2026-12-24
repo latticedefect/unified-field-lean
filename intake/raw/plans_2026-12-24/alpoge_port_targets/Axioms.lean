@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec24.AlpogePortTargets.ArtinDedekind
 import Vendor.Whole.Dec24.AlpogePortTargets.ArtinGRH
+import Vendor.Whole.Dec24.AlpogePortTargets.DirichletGRH
 
 #print axioms RH.AlpogePortTargets.artin_statement_eq
 #print axioms RH.AlpogePortTargets.quotient_statement_eq
@@ -18,3 +19,11 @@ import Vendor.Whole.Dec24.AlpogePortTargets.ArtinGRH
 #print axioms RH.AlpogePortTargets.artinERH_openai
 #print axioms RH.AlpogePortTargets.artinGRH_openai
 #print axioms RH.AlpogePortTargets.artinL_entire_zeros_on_line
+#print axioms RH.AlpogePortTargets.det_one_sub_smul_scalar
+#print axioms RH.AlpogePortTargets.eulerFactor_galRep_shape
+#print axioms RH.AlpogePortTargets.eulerFactor_galRep_unramified
+#print axioms RH.AlpogePortTargets.one_sub_mul_pow_ne_zero
+#print axioms RH.AlpogePortTargets.norm_absNorm_cpow_lt_one
+#print axioms RH.AlpogePortTargets.dirichlet_zero_re
+#print axioms RH.AlpogePortTargets.dirichletCriticalLine
+#print axioms RH.AlpogePortTargets.generalized_riemann_hypothesis
