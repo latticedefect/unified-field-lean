@@ -45,7 +45,8 @@ theorem w865550 (a : σ) (e : τ → σ) (he : ∀ b, e b ≠ a) :
   set F₁ := fun y : {i // i = a} → α => y ⟨a, rfl⟩
   set F₂ := fun (z : {i // ¬ i = a} → α) b => z ⟨e b, he b⟩
   have m₁ : Measurable F₁ := measurable_pi_apply _
-  have m₂ : Measurable F₂ := Measurable.of_eval fun b => measurable_pi_apply _
+  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` with its function explicit.
+  have m₂ : Measurable F₂ := measurable_pi_lambda _ fun b => measurable_pi_apply _
   have h₁ : (Measure.pi μ).map (fun x => x a) = P₁.map F₁ := by
     rw [show (fun x : σ → α => x a) = (F₁ ∘ Prod.fst) ∘ Φ from rfl,
       ← Measure.map_map (m₁.comp measurable_fst) Φ.measurable, hΦ.map_eq,

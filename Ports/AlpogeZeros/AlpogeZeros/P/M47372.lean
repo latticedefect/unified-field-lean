@@ -23,7 +23,8 @@ theorem w435568 (N : Finset (OnePoint (ZMod p))) (s : OnePoint (ZMod p)) {y : On
   choose w592082 nd w958848 hd' using fun v => w715958 (hd v) hδ
   choose w425977 w597550 w827205 hc' using fun v => w715958 (hc v) hδ
   let π : ℝ → (OnePoint (ZMod p) → ℕ) × (OnePoint (ZMod p) → ℕ) := fun μ => (fun v => w592082 v μ, fun v => w425977 v μ)
-  have hπ : Measurable π := (Measurable.of_eval fun v => w958848 v).prodMk (Measurable.of_eval fun v => w827205 v)
+  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` with its function explicit.
+  have hπ : Measurable π := (measurable_pi_lambda _ fun v => w958848 v).prodMk (measurable_pi_lambda _ fun v => w827205 v)
   let γ : (OnePoint (ZMod p) → ℕ) × (OnePoint (ZMod p) → ℕ) → ℝ → ℝ≥0 := fun i =>
     (π ⁻¹' {i}).indicator Real.toNNReal
   have hγ : ∀ i, w485894 p (γ i) := fun i => w485894.v011996.v371112 (hπ (measurableSet_singleton i))

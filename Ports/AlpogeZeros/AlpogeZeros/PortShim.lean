@@ -42,10 +42,8 @@ theorem Ideal.mem_inertia {α : Type*} [Ring α] {G : Type*} [Group G] [MulActio
     σ ∈ I.inertia G ↔ ∀ x, σ • x - x ∈ I :=
   Iff.rfl
 
--- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` with its function explicit.
-theorem Measurable.of_eval {α δ : Type*} {X : δ → Type*} [MeasurableSpace α] [∀ a, MeasurableSpace (X a)]
-    {f : α → ∀ a, X a} (h : ∀ a, Measurable fun c => f c a) : Measurable f :=
-  measurable_pi_lambda f h
+-- PORT: their `Measurable.of_eval` is not stated here: `OAI.PortShim2` states it, and a second copy stops any module
+-- importing both ports. The four files that use it write our `measurable_pi_lambda _`.
 
 -- PORT: their `Ideal.isMaximal_of_isIntegral_of_isMaximal_under`, our `…_isMaximal_comap` (`under` is `comap`).
 theorem Ideal.isMaximal_of_isIntegral_of_isMaximal_under {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]

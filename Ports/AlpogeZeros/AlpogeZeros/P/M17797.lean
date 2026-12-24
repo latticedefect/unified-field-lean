@@ -72,7 +72,8 @@ theorem w334028 {Z : w131897 → Γ} {Z' : w131897 → Δ} (h : Loc Z) (h' : Loc
   let ⟨J, w513829⟩ := h; let ⟨K, hK⟩ := h'; ⟨J ∪ K, w513829.mono (by simp), hK.mono (by simp)⟩
 
 theorem w357407 (I : Finset v642603) : Measurable (w886509 I) :=
-  Measurable.of_eval fun _ => measurable_pi_apply _
+  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` with its function explicit.
+  measurable_pi_lambda _ fun _ => measurable_pi_apply _
 
 theorem w629870 (I : Finset v642603) (x : w934409 I) :
     (w682678.map (w886509 I)).real {x} = 1 / Fintype.card (w934409 I) := by

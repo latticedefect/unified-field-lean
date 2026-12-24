@@ -36,7 +36,8 @@ theorem w364148 (N : Finset (OnePoint (ZMod p))) :
 theorem w165992 (N : Finset (OnePoint (ZMod p))) {d c : OnePoint (ZMod p) → ℝ → ℝ≥0}
     (hd : ∀ v, Measurable (d v)) (hc : ∀ v, Measurable (c v)) : Measurable (w441391 N d c) := by
   have hq : Measurable fun μ : ℝ => fun v => d v μ / μ.toNNReal :=
-    Measurable.of_eval fun v => by exact (hd v).div measurable_real_toNNReal
+    -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` with its function explicit.
+    measurable_pi_lambda _ fun v => by exact (hd v).div measurable_real_toNNReal
   have hs : Measurable fun μ : ℝ => (w322081 N (fun v => d v μ / μ.toNNReal) : ℝ) :=
     (w364148 N).measurable.comp hq
   have hsum : Measurable fun μ : ℝ => ∑ v ∈ N, ((d v μ : ℝ) / 2 + c v μ) :=
