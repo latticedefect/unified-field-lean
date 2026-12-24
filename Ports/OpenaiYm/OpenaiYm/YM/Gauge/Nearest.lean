@@ -83,7 +83,9 @@ theorem tubularDeriv : HasFDerivAt G.tubular (G.addNormal : (G.Color × G.Normal
   convert! hh using 1
   apply ContinuousLinearMap.ext
   intro p; simp [d]
-  exact add_comm (G.colorMat p.1) ↑p.2
+  -- PORT: our convert leaves the right side on another instance path; restated, then by one_mul and add_comm
+  change G.colorMat p.1 + (p.2 : G.Mat) = (1 : G.Mat) * (p.2 : G.Mat) + G.colorMat p.1
+  rw [one_mul, add_comm]
 
 private abbrev tube : OpenPartialHomeomorph (G.Color × G.Normal) G.Mat :=
     G.tubularDiff.toOpenPartialHomeomorph _ G.tubularDeriv (by simp)

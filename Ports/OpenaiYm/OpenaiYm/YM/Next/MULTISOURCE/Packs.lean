@@ -38,8 +38,9 @@ lemma labeled (P : Rep G n) (U : Config G n) (b : Finset ℕ) :
     P.activities.admissible P.p U b ↔ b.image (ofAddress P.activities) ∈ clears (flags P.p.threshold U) ∧
     Set.InjOn (ofAddress P.activities) b := by
   let k := ofAddress P.activities
-  simp only [Activities.admissible, clears, Finset.mem_filter, Finset.mem_univ, true_and,
-    Set.PairwiseDisjoint]
+  -- PORT: our simp unfolds PairwiseDisjoint inside the filter of clears first, and then cannot use mem_filter; two passes
+  simp only [Activities.admissible, clears, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [Set.PairwiseDisjoint]
   have he : (b.image k).biUnion flagsAt=b.biUnion (fun i => (P.activities.forced i).inventory) := by
     rw [Finset.image_biUnion]; rfl
   rw [he]

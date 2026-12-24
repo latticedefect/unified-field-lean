@@ -59,7 +59,10 @@ lemma at_identity (z : Dir G n)(i) : HasDerivAt (fun r : ℝ => G.mat (represent
     let f:=fun r: ℝ=> r • z i
     have ht : HasFDerivAt (fun a:G.Color => G.mat (G.lieExp a)) G.colorMat.toContinuousLinearMap (f 0) := by dsimp only [f];rw [zero_smul];exact G.expDiff_zero
     exact ht.comp_hasDerivAt 0 (show HasDerivAt f (z i) 0 from by simpa only [one_smul] using! (hasDerivAt_id' (0:ℝ)).smul_const (z i))
-  unfold variation genJet representative links liftLinks splitLink;dsimp only [LinearMap.coe_mk,AddHom.coe_mk,Pi.smul_apply];split_ifs
+  -- PORT: our unfold rewrites genJet inside the proofs of the variation structure, which leaves the goal ill-typed;
+  -- genJet is unfolded after dsimp has applied the structure
+  unfold variation representative links liftLinks splitLink;dsimp only [LinearMap.coe_mk,AddHom.coe_mk,Pi.smul_apply]
+  unfold genJet;split_ifs
   all_goals first
   | simp only [map_zero,neg_zero]; exact hasDerivAt_const ..
   | exact hy _

@@ -51,7 +51,8 @@ lemma delta_integrable : IntegrableOn (fun p : E4 => (delta p)⁻¹) cube := by
   · unfold f
     by_cases h : p∈cube; swap; · rw [indicator_of_notMem h]; simp only [norm_zero]; positivity
     by_cases hx : p=0
-    · subst p; rw [indicator_of_mem h]; simp [cube,delta]; positivity
+    -- PORT: our simp closes the goal; the positivity after it removed
+    · subst p; rw [indicator_of_mem h]; simp [cube,delta]
     rw [indicator_of_mem h, Real.norm_of_nonneg (inv_pos.mpr (delta_pos h hx)).le]; exact delta_grade h hx
   have hg := MeasureTheory.integrableOn_ball_of_norm_le_rpow (by simp : 1 ≤ Module.finrank ℝ E4) (by norm_num [E4,Axis] : (2:ℝ)<Module.finrank ℝ E4) hp hf
   apply (hg.mono_set cube_subset).congr_fun (fun x h => indicator_of_mem h _) cube_compact.isClosed.measurableSet

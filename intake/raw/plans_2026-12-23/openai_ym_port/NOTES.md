@@ -57,11 +57,23 @@ and `debug.skipKernelTC`:
 - `OpenaiYm/YM/Space/Orthogonal.lean` (`mirrored`): our simp hits the maximum recursion depth on `eq_comm`, so the two cases are
   done by hand.
 - `OpenaiYm/YM/Gauge/Lie.lean` (`tangent_generates`): our simp leaves the `OneHom` coercion (`G.mat u`), closed by `hu`.
+- `OpenaiYm/YM/Gauge/Nearest.lean` (`tubularDeriv`): after `convert!` the right side is on another instance path, and the `1` is
+  the identity matrix acting on the map. Restated with `change`, then `one_mul`, `add_comm`.
+- `OpenaiYm/YM/Labels/Jet.lean` (`turn_value`): our simp leaves the coercion of a linear map; closed by `rfl`.
+- `OpenaiYm/YM/Next/MULTISOURCE/Packs.lean` (`labeled`): our simp unfolds `PairwiseDisjoint` inside the filter of `clears`
+  before it can use `mem_filter`; two passes.
+- `OpenaiYm/YM/Pert/Lattice/Cubical.lean`: our simp closes the goal, so the `positivity` after it is removed.
+- `OpenaiYm/YM/PertExtension/OrbHessian.lean` (`at_identity`): our `unfold genJet` rewrites inside the proofs of the
+  `variation` structure and leaves the goal ill-typed; `genJet` is unfolded after `dsimp`.
+- `OpenaiYm/YM/Slice/Sequence.lean` (`closed_eval`): our simp leaves a `Fin.cast` of the index; closed by `rfl`.
+- `OpenaiYm/YM/UVExtension/Lamppost/Loom.lean` (`finance`): our `rw` does not find `g ⟨f y, _⟩`; the same step by `congrArg`.
+- `OpenaiYm/YM/Work/F05/PiDensity.lean`: our `simp_rw` rewrites `succAbove 0` inside the product's measurable space and leaves
+  it ill-typed. The integral is restated over `j.succ` with `change`, then simplified.
 
 ## Status
 
-First three rounds (K = 4): 10 built, 2 failed, both repaired above. The driver then runs in the background. `build_log.tsv`
-has the count.
+First three rounds (K = 4): 10 built, 2 failed. After 108 rounds: 418 built and 16 failed, 10 of them repaired above, at about one
+failure in 40 modules. The driver runs in the background; `build_log.tsv` has the count.
 
 ## Next
 

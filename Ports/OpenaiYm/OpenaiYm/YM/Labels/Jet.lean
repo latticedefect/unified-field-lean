@@ -99,6 +99,8 @@ theorem turn_value (s : Ortho) (A : Taylor G j) (i : Axis) (x : E4) :
     value (turn s A) i x = ∑ k, s.val i k • value A k (Ortho.move s⁻¹ x) := by
   unfold turn value Tensor.diagonal
   simp [Ortho.motion]
+  -- PORT: our simp leaves the coercion of the linear map, which is s⁻¹.move x
+  rfl
 
 @[simp] theorem oneTurn (A : Taylor G j) : turn 1 A = A := by
   apply value_ext; funext i x; rw [turn_value, inv_one, Ortho.move_one]

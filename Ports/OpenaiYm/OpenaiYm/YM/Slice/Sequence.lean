@@ -155,7 +155,8 @@ def travelTour (b : Per n) (h : duration B=n.val) : Tour n B.length where
 lemma closed_eval (β) (b : Per n) (h : duration B=n.val) :
     (partition G n β:ℂ)* moment β (word B b) = TimeKernel.closed (trans n G a) (cores B β) := by
   let K (i : Fin B.length) := (B.get i).pulse β
-  rw [closedViaList (m := B.length) (by simp [cores]) K (by simp [cores,K])]
+  -- PORT: our simp leaves the cast of the index (Fin.cast keeps the value); closed by rfl
+  rw [closedViaList (m := B.length) (by simp [cores]) K (by simp [cores,K]; intro i; rfl)]
   let T := travelTour B b h
   exact T.calculated a β (fun i => (B.get i).symbol) (fun i => (B.get i).reads)
 end Time

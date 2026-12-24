@@ -28,9 +28,13 @@ private lemma lprodFin {n : ℕ} {E : Fin n → Type}
       _ = ∫⁻ x : E 0 × ((i : Fin n) → E (Fin.succ i)),
           f 0 x.1 * ∏ i : Fin n, f i.succ (x.2 i) ∂((μ 0).prod (Measure.pi (fun i ↦ μ i.succ))) := by
             rw [W.lintegral_map_equiv]
-            simp_rw [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv,
+            -- PORT: our simp_rw rewrites succAbove 0 inside the measurable space of the product, which leaves it
+            -- ill-typed; the integral is restated over j.succ (the same by unfolding) and then simplified
+            change ∫⁻ (a : E 0 × ((j : Fin n) → E j.succ)), ∏ i, f i ((MeasurableEquiv.piFinSuccAbove E 0).symm a i)
+              ∂(μ 0).prod (Measure.pi fun j => μ j.succ) = _
+            simp only [MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv,
               Fin.prod_univ_succ, Fin.insertNth_zero, Equiv.coe_fn_mk, Fin.cons_succ,
-              Fin.zero_succAbove, cast_eq, Fin.cons_zero]
+              cast_eq, Fin.cons_zero]
             rfl
       _ = (∫⁻ x, f 0 x ∂μ 0) * (∫⁻ x : (i : Fin n) → E (Fin.succ i),
           ∏ i : Fin n, f i.succ (x i) ∂Measure.pi (fun i ↦ μ i.succ)) :=

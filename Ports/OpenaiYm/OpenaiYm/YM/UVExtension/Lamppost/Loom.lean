@@ -55,7 +55,8 @@ lemma finance (f:Y →ₗ[ℂ] L) (p:Y→ₗ[ℂ] ℂ) (h:∀ y, ‖p y‖ ≤ M
   have hg x (h : f x∈ LinearMap.range f) : g ⟨f x,h⟩=p x:= by
     unfold g; simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, LinearMap.quotKerEquivRange_symm_apply_image]; rfl
   have hL (x): ‖g x‖ ≤ M* ‖x‖:=by
-    rcases x with ⟨x,y,hy⟩; subst x; rw [hg]; exact h y
+    -- PORT: our rw does not find g ⟨f y, _⟩ in the goal; the same step by congrArg
+    rcases x with ⟨x,y,hy⟩; subst x; exact (congrArg norm (hg y _)).le.trans (h y)
   let G:= g.mkContinuous M hL
   obtain ⟨F,hF,hr⟩:= exists_extension_norm_eq _ G
   exact ⟨F,hr.trans_le (G.opNorm_le_bound hm hL),fun x=> (hF ⟨f x,by simp⟩).trans (hg _ _)⟩
