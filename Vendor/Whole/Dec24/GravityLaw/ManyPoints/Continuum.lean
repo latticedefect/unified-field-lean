@@ -17,10 +17,11 @@ of one theory with the listed properties. As there, the insertions depend on the
 * `limit_field_sub_le`: with bounded insertions every limit is continuous in the test functions.
 * `ContinuumExistence`: the target, with the clauses of `KernelAxioms` and the six clauses of
   `RH.GravityLaw.ManyPoints.Clauses`. `continuumExistence_iff`: it is equivalent to `ContinuumRemaining`, the same statement
-  without the clauses of `KernelAxioms`. `ContinuumRemaining` is a proposition, not a theorem.
+  without the clauses of `KernelAxioms`. `ContinuumRemaining` is a proposition, not a theorem;
+  `RH.GravityLaw.ManyPoints.continuumExistence_of_core` derives it from two uniform bounds and three properties of the limits.
 
-`RH.GravityLaw.ManyPoints.FreeModel` gives a kernel with all the clauses except `Interacting`, so these do not contradict each
-other.
+`RH.GravityLaw.ManyPoints.clauses_consistent` gives a kernel with all the clauses except `Interacting`, so these do not contradict
+each other.
 
 On the proof path: the quantum theory of all the points of the circle.
 -/

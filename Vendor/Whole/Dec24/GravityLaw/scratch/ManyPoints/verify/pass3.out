@@ -1,0 +1,11 @@
+A max d^2/(2y^2+2w^2) = 0.0871, max d^2/(8(y+w)) = 0.0697
+B 0.2 0.14225009825614085j 0.1422500982560775j
+B 0.4 0.12637644533477754j 0.12637644533466935j
+B 0.7 -0.13990792962956475j -0.13990792962967968j
+C N=1 energy of weyl.vac 1.0538, weyl.evolve.weyl.vac 1.3197; bounds g^2 L h^2 G^2/2 = 4.5, and 2E+2*4.5
+C N=2 energy of weyl.vac 1.0405, weyl.evolve.weyl.vac 1.0735; bounds g^2 L h^2 G^2/2 = 4.5, and 2E+2*4.5
+C N=3 energy of weyl.vac 0.9920, weyl.evolve.weyl.vac 0.9939; bounds g^2 L h^2 G^2/2 = 4.5, and 2E+2*4.5
+D tau 0.05 (supports 0.36 apart) Im = 7.785e-20
+D tau 0.1 (supports 0.36 apart) Im = -2.475e-20
+D tau 0.5 (supports 0.36 apart) Im = -1.774e-04
+D tau 0.6 (supports 0.36 apart) Im = -7.416e-04

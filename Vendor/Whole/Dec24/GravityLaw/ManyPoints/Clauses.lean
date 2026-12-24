@@ -21,9 +21,7 @@ Exact statements about a kernel `K` of correlations on words, on a circle of len
   `TimeContinuous`, `FieldContinuous` and `Clustering`, and have correlations in real time, at every number of points; the
   bounds behind the first and the third are not uniform in it, and the bound behind the second grows with the insertion.
 
-The fields are smeared and enter through exponentials, and their insertions may be rescaled with the number of points. Bounded
-functions of the value at one sharp point would not do: `RH.GravityLaw.ManyPoints.FreeModel` shows that for smeared fields
-the clauses other than `Interacting` hold together.
+The clauses other than `Interacting` hold together for a free field: `RH.GravityLaw.ManyPoints.clauses_consistent`.
 
 On the proof path: what a limit of the lattice theories has to satisfy to be the quantum wave map with speed one.
 -/
@@ -200,7 +198,7 @@ def freeEnergies (L : ℝ) {r q : ℕ} (m : Fin r → ℝ) (Q : Matrix (Fin q) (
 
 /-- **The theory has the spectrum of free fields**: there are finitely many free fields on the circle such that every correlation
 is, as a function of the Euclidean time between the two words, a sum of exponentials `e^{−tE}` with `E` among their energies.
-Every function of free fields, smeared or not, has correlations of this form. -/
+The free field of `RH.GravityLaw.ManyPoints.freeK_free` is one. -/
 def FreeSpectrum (K : List (Letter L) → List (Letter L) → ℂ) : Prop :=
   ∃ (r q : ℕ) (m : Fin r → ℝ) (Q : Matrix (Fin q) (Fin q) ℝ), (∀ j, 0 ≤ m j) ∧ Q.PosDef ∧ ∀ w w', ∃ (ι : Type)
     (E : ι → ℝ) (c : ι → ℂ), (∀ i, E i ∈ freeEnergies L m Q) ∧ ∀ t : ℝ≥0, 0 < t →

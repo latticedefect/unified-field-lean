@@ -1,3 +1,54 @@
+# ManyPoints: verification, third pass
+
+Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`. Outputs: `scratch/ManyPoints/verify/` (`build3.out`, `axioms3.out`, `pass3.py`, `pass3.out`). The second pass is kept
+below; its paper argument is about definitions that are no longer in the module.
+
+**Build.** `check.sh Vendor.Whole.Dec24.GravityLaw.ManyPoints`: "Build completed successfully (10979 jobs).", exit 0. `check.sh .../Axioms/ManyPoints.lean`: 144 lines, all
+`[propext, Classical.choice, Quot.sound]`, exit 0. **Forbidden constructs**: none.
+
+| Target | Verdict | Where |
+|---|---|---|
+| 1 products of waves | ok | `ManyPoints/WaveProducts.lean:121,129,141,151,153,159`; `Continuum.lean`, `exists_waveSystem` |
+| 2 uncoupled evolution | ok | `ManyPoints/FreeEvolution.lean` |
+| 3 coupled operator | ok, for `ε ≥ 0` | `ManyPoints/Coupled.lean:128,133,171,259,320,349,363,372,379,385,390` |
+| 4 symmetry | ok | `ManyPoints/StateSymmetry.lean:102,114,127`, `heckeOne_not_commutes`, `ManyPoints/HeckeZero.lean:143,257,263` |
+| 5a clauses uniform in `N` | **weakened**: continuity in time is missing | `ManyPoints/Compactness.lean:41,380` |
+| 5b the clause list | ok; the contradiction of the second pass is gone | `ManyPoints/Continuum.lean`, `ContinuumExistence`; `ManyPoints/FreeSpeed.lean:372` |
+| 5c existence of the theory (not asked by the target) | conditional on `ContinuumCore T` | `ManyPoints/Compactness.lean:380,386` |
+
+## 5a. `UniformTime` is a hypothesis, and the finite theories give it (paper argument, not in Lean)
+
+`Compactness.lean:41` defines `UniformTime`, `:380` puts it into the open Prop `ContinuumCore`. For `C²` insertions with `g_n ‖∇A_{n,v}‖ ≤ G_v` at every `n` (hyperbolic gradient; and
+second derivatives bounded at each `n`, so that the form domain is kept) it follows from the finite theories:
+
+1. `H_n = scaleL · (ham − λ_0) ≥ 0`, `E(x) = ⟪x, H_n x⟫` on the form domain. For `Φ = smear L A n v h`, `|∇(e^{iΦ}x)|² = |∇x|² + |x|²|∇Φ|² + (term odd in Φ)`, and the coupling commutes
+   with `e^{iΦ}`. So `E(e^{iΦ}x) + E(e^{−iΦ}x) = 2E(x) + 2 (g²/2a) ∫ |∇Φ|² |x|²`, and both terms on the left are `≥ 0`.
+2. `|∇Φ|² = ∑_i a² h(x_i)² |∇A(z_i)|² ≤ (n+1) a² ‖h‖² ‖∇A‖²`, `a = L/(n+1)`. So `(g²/2a)|∇Φ|² ≤ L ‖h‖² G_v²/2`, with no `n` in it.
+3. The vacuum has `E = 0`, `heat` does not raise `E`, each `weyl` letter gives `E ↦ ≤ 2E + L‖h‖²G_v²`. So `E(word w) ≤ C_w` for every `n`.
+4. `|⟪w, (e^{−tH} − 1) w⟫| ≤ t E(w) ≤ t C_w`: this is `UniformTime`, hence `TimeContinuous` for every limit.
+
+`pass3.out` C computes `E` on a toy target (an interval with Dirichlet walls) for `N = 1, 2, 3`: `1.05, 1.04, 0.99` for one exponential, `1.32, 1.07, 0.99` for two, against the bounds
+`4.5` and `2E + 9`. With `uniformField_of_bounded` this gives, for insertions bounded with their gradients and bounded `g`, convergence of all words along a subsequence and limits with
+`KernelAxioms`, `TimeContinuous`, `FieldContinuous`, `TranslationInvariant`, with no open Prop. The module states none of this; `notes/ManyPoints.md:143` lists the energy bound as the next step.
+
+## 5b. What the clauses say
+- `clauses_consistent` was read with its proof: a massless free field; `comm_exponent` was checked numerically with sign and factor (`pass3.out` B, 10 digits).
+- `Interacting` (`Clauses.lean:208`) only refuses finitely many free fields. On paper, a sum of free fields with infinitely many algebraically independent masses `m_j ≥ 1` and summable weights has every other
+  clause and `Interacting`, because the energies of finitely many fields lie in a field of finite transcendence degree. So the full list is consistent, and `Interacting` does not mean
+  interaction. (`pass3.out` D: its commutator vanishes inside the distance.)
+- `uniformField_of_bounded` cannot serve `ContinuumCore` for all the fields: with `TimeContinuous`, `TranslationInvariant` and the first half of `SpeedOne`, a field with uniformly bounded insertions has
+  `H Φ(h)Ω = 0` (argument of the second pass, applied to `Φ(h)Ω = ∑ ĥ(k) e_k`, `∑ ‖e_k‖² < ∞`); `Clustering` makes `Φ(h)Ω` a multiple of `Ω`; then it commutes with everything in the vacuum. The second half of
+  `SpeedOne` needs two insertions with unbounded norms. Paper argument.
+
+## Docstrings that say more than the Lean
+- `FreeSpeed.lean:13-14`: "the clause `Interacting` separates the wave map from the free one": nothing about the wave map is proved.
+- `Continuum.lean:265-266`: "signals travel with speed one and no slower": `SpeedOne` (`Clauses.lean:126`) is only the vacuum expectation of one commutator, not the commutator in every state.
+
+## Other
+- `Vendor.lean` does not import the module, so the library build from that root does not name it.
+
+---
+
 # ManyPoints: verification, second pass
 
 Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`. Outputs: `scratch/ManyPoints/verify/` (`build2.out`, `axioms2.out`, `triviality.py`, `triviality.out`;

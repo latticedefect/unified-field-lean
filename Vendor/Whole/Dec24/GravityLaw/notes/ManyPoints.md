@@ -20,6 +20,9 @@ Namespace `RH.GravityLaw.ManyPoints`. Main file `ManyPoints.lean` (`many_points`
 | `MinPrinciple`, `GroundOne`, `GroundState` | the strong minimum principle on the table; the state of lowest energy is unique |
 | `Lattice`, `Vacuum` | correlations of the lattice theory; independence of the vacuum chosen, lattice translation, decay at the rate of the gap |
 | `Clauses`, `Continuum` | the clauses of the continuum theory; limits; the continuum target |
+| `HeckeZero` | the diagonal Hecke operators at zero coupling |
+| `FreeFourier`, `FreeModel`, `FreeSpeed` | a free field with every clause of the target except `Interacting`: the clauses do not contradict each other |
+| `Compactness` | two uniform bounds give convergence of all correlations, continuity and rotation invariance |
 
 ## Searched
 
@@ -38,6 +41,14 @@ Opened by their matching lines: `Vendor/Whole/Nov12/GroundStateDoor.lean`, `inta
 `SelbergZerosFull.lean` (Perron's formula). None was used. Only the first 80 matching files were listed, the others among them were seen
 by name only, and this second pass did not cover `*.md`, `*.sage`, `*.py`, `*.tex`: it is not a claim that nothing related is on disk. A search for a Hecke operator
 on `L²` (`Vendor`, `Ports`, `intake`, `Theorems`, `Definitions`) led to `BilliardBound/HeckeOperator.lean`, which is used.
+
+Third pass, over `*.lean` in the whole folder with `--no-ignore --hidden`, Lake packages excluded from the list:
+`weyl operator|exponential vector|fock space|coherent state|canonical commutation|weyl relation|free field|gaussian field|klein.?gordon`
+and `posSemidef.*exp|hadamard.*PosSemidef|schur product`. Opened: `Bogoliubov/Fock.lean` (an algebraic Fock space of polynomials, no
+exponentials of fields), `Evolution/KleinGordon.lean` (the Klein–Gordon form of the one-point theory), the head of
+`.lake/ym_gap/YM/TraceExtension/Wick/Refute.lean`; `Ports/OpenaiYm/OpenaiYm/ChallengeSpec.lean` was read again. None is a Weyl
+system on the circle; the kernel is written with Mathlib's `posSemidef_gram`, `PosSemidef.hadamard`, `fourierBasis`. The other
+matches (the oscillator files of `Ports/GrhCompact/Lib/Weil/Fock` among them) were seen by name only.
 
 ## Reused
 
@@ -72,56 +83,71 @@ on `L²` (`Vendor`, `Ports`, `intake`, `Theorems`, `Definitions`) led to `Billia
    - `W`, diagonal action: commutes at every coupling (`diagW_commutes`); on extensions of states it is multiplication by `χ(g)^N`.
    - `T_p` at one point (`heckeOne`, equal to the tree's `Hop p` on one factor): commutes at `ε = 0` (`heckeOne_commutes_zero`) and, for `N = 1`,
      at every `ε` (`heckeOne_commutes_one`). For `N ≥ 2`, every prime `p` and every `ε > 0` it does not (`heckeOne_not_commutes`).
-   - The diagonal `T_p` restricted to the table (`heckeAll`): for `N ≥ 2`, every prime and every `ε > 0` it does not (`heckeAll_not_commutes`).
-     Nothing is proved about it at `ε = 0`.
+   - The diagonal `T_p` restricted to the table (`heckeAll`): for `N ≥ 2` and every prime it commutes at no coupling `ε ≥ 0`
+     (`heckeAll_never_commutes`; zero coupling: `heckeAll_not_commutes_zero`). For `N = 1` it is `T_p` and commutes at every coupling
+     (`heckeAll_commutes_one`).
    - The diagonal `T_3` of the extension of a state need not be the extension of any state, almost everywhere (`heckeDiag_not_state`).
    - `hamH_W`, `hamH_heckeDiag` are kept: they are about the differential expression on `C²` functions of `ℍᴺ` with the unfolded distance.
    - `ham_translation`, `ham_perm`: translation along the circle commutes with `ham`.
-5. **Continuum. Stated; the uniform clauses proved; the target is conditional on the named Prop `ContinuumRemaining T`.**
-   - Proved at every number of points: `latK_axioms` (14 clauses), `norm_latK_le`; the vacuum is unique (`ground_unique`, `lamN_gap`,
-     `many_points_vacuum`), so the correlations do not depend on the vacuum or the eigenbasis chosen (`latK_vacuum`, `heat_unique`);
-     lattice translation (`latK_translation_int`); decay at the rate of the gap (`latK_clustering`); `lat_time_continuous`,
-     `lat_clustering`, `exists_realTime`. The last four are for fixed `n`; the bounds are not uniform in `n`.
-   - Limits: `exists_limit`, `exists_limit_countable`; `exists_limit_translation`: limits invariant under every rotation by a rational part of
-     the circle, along the lattices with `(n + 1)!` points. These limits may be trivial; nothing proved excludes it.
-   - `continuumExistence_iff : ContinuumExistence T ↔ ContinuumRemaining T`.
-   - **Where it stops: `ContinuumRemaining T`**: for each `L > 0` couplings `g` such that every sequence of lattices has a subsequence
-     converging for all words at once, with `TimeContinuous`, `SpaceContinuous`, `TranslationInvariant`, `SpeedOne L`, `Interacting L`,
-     `Clustering`. It is not proved, and not known here to be true.
+5. **Continuum. The target was corrected: the clause list of the earlier passes contradicted itself.**
+   - Proved at every number of points, for every choice of couplings and insertions: `latK_axioms` (13 clauses, the bound `|K| ≤ 1` among
+     them); the correlations do not depend on the vacuum chosen (`latK_vacuum`, `heat_unique`); lattice translation (`latK_translation_int`);
+     decay at the rate of the gap (`latK_clustering`); `lat_time_continuous`, `lat_field_continuous`, `lat_clustering`, `exists_realTime`.
+   - Limits: `exists_limit`, `exists_limit_countable`, `exists_limit_translation` (they may be trivial; nothing proved excludes it).
+   - The clauses are consistent: `clauses_consistent` gives, on every circle, a kernel with all of `KernelAxioms` and `TimeContinuous`,
+     `FieldContinuous`, `TranslationInvariant`, `SpeedOne`, `Clustering`. It is a free field, and `freeK_free` says that `Interacting` refuses it.
+   - Under two bounds uniform in the number of points, `UniformTime` and `UniformField`, a subsequence converges for **all** words
+     (`exists_subseq_converges`) and every limit is continuous in time and in the test functions and invariant under **every** rotation
+     (`limit_time`, `limit_field`, `limit_translation`). `uniformField_of_bounded`: bounded insertions give the second bound.
+     `limit_clustering`: if `scaleL · (λ_1 − λ_0) ≥ γ > 0` at every `n`, limits have `Clustering`, at the rate `γ`.
+   - `continuumExistence_iff : ContinuumExistence T ↔ ContinuumRemaining T`; `continuumExistence_of_core : ContinuumCore T → ContinuumExistence T`.
+   - **Where it stops: `ContinuumCore T`** (`Compactness.lean`): for each `L > 0`, couplings `g n > 0` and insertions `A n v` with
+     `UniformTime` and `UniformField` such that every limit along a sequence of lattices satisfies `SpeedOne`, `Interacting` and `Clustering`.
+     It is not proved. It is sufficient; that it is necessary is not claimed.
 
-## Repairs after the check
+## Repairs of this pass
 
 | Defect | Repair |
 |---|---|
-| symmetry only for `hamH` | target 4 on the state space, above |
-| witnesses that are zero in `L²` | `heckeH_not_comm`, `heckeDiag_not_oddEach` removed; replaced by the theorems on `L²` |
-| `Isotropic` does not give speed 1 | replaced by `SpeedOne`: the imaginary part of the real-time two-point function vanishes for `|τ|` below the distance on the circle, and for no `c < 1` for `c|τ|` below it. `SpeedOne.rescale`: a theory and its time-rescaling by `c` satisfy it only for `c = 1`. Quick test on a free field: `scratch/ManyPoints/speed.py`, `speed.out` |
-| `Interacting` admits free fields | now the negation of `FreeTwoPoint` (power series in finitely many free propagators on the circle, after `TraceTest.excludes`); `Interacting.moves` recovers the old clause |
-| the vacuum is a choice | it is unique |
-| `ham_core` hypothesis | proved |
-| docstrings | corrected |
+| the clauses contradict each other (paper proof in `ManyPoints.verify.md`) | the fields changed. `Letter.field x f`, a bounded function at a sharp point, is replaced by `Letter.weyl v h = e^{iΦ_v(h)}`, `Φ_v(h) = ∑_i a h(x_i) A_{n,v}(z_i)`, with `h` a smooth test function on the circle and an insertion `A n v` that may depend on the number of points, as `insertion N p v` does in `ChallengeSpec.lean`. The exponentials are unitary whatever the size of the insertion, so the uniform bound is kept while the fields may be rescaled |
+| `continuumExistence_iff` between two false statements | the same theorem for the corrected target; `clauses_consistent` shows the clauses other than `Interacting` hold together |
+| `SpeedOne` for sharp fields | for the commutator of two exponentials of smeared fields and the distance of the supports; `SpeedOne.rescale` still fixes the speed |
+| `SpaceContinuous` | replaced by `FieldContinuous` (`e^{iΦ_v(h)} → 1` as finitely many derivatives of `h` tend to `0`) |
+| `FreeTwoPoint` was about sharp fields | `FreeSpectrum`: the energies in all correlations are those of finitely many free fields, massless ones valued in a flat torus included |
+| `speed.py` tested a field of infinite norm | rewritten for smeared fields: the norm converges with the cut-off, the commutator vanishes inside the distance at speed one (`speed.out`) |
+| docstring of `hamH_heckeDiag` | says it is about the differential expression and not about `ham` |
+| diagonal `T_p` at `ε = 0` undecided | `heckeAll_not_commutes_zero` |
+| docstrings of `Clauses`, `Continuum`, `Lattice` | rewritten |
 
-How uniqueness is proved: the modulus does not raise the energy, so the resolvent keeps nonnegative states nonnegative and commutes with the
-indicator of the set where a nonnegative lowest state is nonzero; the coupling is a multiplication and splits over that set too, so the
-uncoupled form splits, and the uncoupled lowest state is the product of one wave without zeros in the table.
+The contradiction of the old list is a paper argument of the checker and is not formalised in Lean; the old definitions are gone.
+
+How `heckeAll_not_commutes_zero` goes: an operator that commutes takes a product of waves to a finite combination of products, which vanishes
+when one point is on a wall. So `∑_k ψ(α_k w) ∏_j ψ_{J j}(α_k z_j) = 0` for `w` on the unit circle and all products, hence for all states of the
+other points; a state supported above height `4` isolates the term `ψ(p w)`, and the lowest wave has no zero in the table.
+
+How `clauses_consistent` goes: the massless field through its derivative, one-quantum states `i √|k| ĥ(k)`, words applied to the vacuum are
+numbers times exponential vectors. The commutator is governed by `∫ h(x)(f'(x − τ) − f'(x + τ)) dx` (`comm_exponent`).
 
 ## Choices and corrections
 
-- `SpeedOne` and `FreeTwoPoint` are about vacuum two-point functions. That `Im Φ(iτ)` is half the commutator's expectation, and that functions of
-  free fields have the form `FreeTwoPoint`, are the reasons for the definitions and are not theorems here.
+- `SpeedOne` is about vacuum expectations of the commutator, not the commutator as an operator.
+- `Interacting` is the negation of `FreeSpectrum`. That every function of free fields has correlations of the form `FreeSpectrum` is the
+  reason for the definition and is not a theorem here; `freeK_free` proves it for one free field. No kernel with `Interacting` and the other
+  clauses together is constructed in Lean.
+- The insertions are free: any sequence of bounded `W`-invariant functions of the value at one point. The Hamiltonian is always `ham`.
 - Neighbours are `finRotate N`. For `N = 1` the coupling is `0`; for `N = 2` each pair is counted twice, as in the task's formula.
 - `lamAt` at a negative coupling is defined as its value at `0`; every statement about it is for `ε ≥ 0`.
 
 ## Next step
 
-`ContinuumRemaining`, one clause at a time. `TranslationInvariant` holds for rational rotations along `(n + 1)!` points; all rotations need
-continuity in space uniform in `n`. `TimeContinuous` needs a bound on the energy of `word`, uniform in `n`. `Clustering` needs a lower bound,
-uniform in `n`, of `scaleL · (λ_1 − λ_0)`, which `lamN_gap` gives as positive at each `n`.
+`ContinuumCore`: `UniformTime` asks for a bound on the energy of `word`, uniform in `n`; by `limit_clustering`, `Clustering` follows from a lower
+bound, uniform in `n`, of `scaleL · (λ_1 − λ_0)`, which `lamN_gap` gives as positive at each `n`; then `SpeedOne` and `Interacting` for the limits.
+`Vendor.lean` does not list this module; it is not one of this module's files.
 
 ## Build and axioms
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.ManyPoints`: "Build completed successfully (10974 jobs)." Output of
-`check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/ManyPoints.lean` (108 lines):
+`check.sh Vendor.Whole.Dec24.GravityLaw.ManyPoints`: "Build completed successfully (10979 jobs)." Output of
+`check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/ManyPoints.lean` (144 lines):
 
 ```
 'RH.GravityLaw.ManyPoints.orthonormal_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -232,4 +258,40 @@ uniform in `n`, of `scaleL · (λ_1 − λ_0)`, which `lamN_gap` gives as positi
 'RH.GravityLaw.ManyPoints.exists_limit_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ManyPoints.many_points_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ManyPoints.many_points_symmetry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.smear_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.latK_field_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.limit_field_sub_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.lat_field_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.VacCommute.rescale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.fc_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.bump_pos_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.exp_gram_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.freeK_axioms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.freeK_realTime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.freeK_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.freeK_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.freeK_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.freeK_clustering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.comm_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.comm_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.exists_signal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.freeK_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.freeK_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.clauses_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.heckeAll_waveBasis_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.heckeAll_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.heckeAll_not_commutes_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.heckeAll_never_commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.heckeAll_commutes_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.many_points_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.uniformField_of_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.exists_countable_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.word_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.exists_subseq_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.limit_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.limit_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.limit_translation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.continuumExistence_of_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.limit_clustering' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

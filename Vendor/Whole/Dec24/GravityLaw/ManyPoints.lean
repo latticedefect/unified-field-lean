@@ -1,5 +1,8 @@
+import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Compactness
 import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Continuum
 import Vendor.Whole.Dec24.GravityLaw.ManyPoints.FreeEvolution
+import Vendor.Whole.Dec24.GravityLaw.ManyPoints.FreeSpeed
+import Vendor.Whole.Dec24.GravityLaw.ManyPoints.HeckeZero
 import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Obstruction
 import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Shift
 
@@ -15,8 +18,11 @@ import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Shift
 * `many_points_vacuum`: the lowest eigenvalue is simple at every number of points and every coupling, and its eigenstate can be
   taken positive almost everywhere.
 * `many_points_symmetry`: on the state space of `N` points the diagonal action of the reflection group `W` commutes with the
-  Hamiltonian at every coupling; the Hecke operators at each point commute with it at zero coupling; for `N ≥ 2` and every
-  positive coupling neither they nor the diagonal Hecke operators do, for any prime.
+  Hamiltonian at every coupling; the Hecke operators at each point commute with it at zero coupling and, for `N ≥ 2`, at no
+  positive one; the diagonal Hecke operators, for `N ≥ 2`, commute with it at no coupling, zero included; for any prime.
+* `many_points_limits`: for every choice of couplings and insertions the correlations of the lattice theories have the properties
+  `KernelAxioms` at every number of points, and there are limits, along the lattices with `(n + 1)!` points, that have them and are
+  invariant under the rotations by rational parts of the circle.
 
 On the proof path: the step from one point of space, Hartnoll–Yang's table, to many, and the decoupling of the points at
 the singularity.
@@ -68,9 +74,17 @@ theorem many_points_symmetry {κ : Type*} (T : WaveSystem κ) (N : ℕ) :
       (∀ F : HN N, (S F : (Fin N → UpperHalfPlane) → ℂ) =ᵐ[muN N] fun z => extN F fun k => g • z k) ∧
         Commutes T N hε S) ∧
     (∀ (p : ℕ) [Fact p.Prime] (i : Fin N), Commutes T N le_rfl (heckeOne p i)) ∧
-    ∀ (p : ℕ) [Fact p.Prime] (ε : ℝ) (hε : 0 < ε), 2 ≤ N →
-      (∀ i : Fin N, ¬ Commutes T N hε.le (heckeOne p i)) ∧ ¬ Commutes T N hε.le (heckeAll (N := N) p) :=
+    (∀ (p : ℕ) [Fact p.Prime] (ε : ℝ) (hε : 0 < ε), 2 ≤ N → ∀ i : Fin N, ¬ Commutes T N hε.le (heckeOne p i)) ∧
+    ∀ (p : ℕ) [Fact p.Prime] (ε : ℝ) (hε : 0 ≤ ε), 2 ≤ N → ¬ Commutes T N hε (heckeAll (N := N) p) :=
   ⟨fun _ hε g => diagW_commutes T N hε g, fun p _ i => heckeOne_commutes_zero T N p i,
-    fun p _ _ hε hN => ⟨fun i => heckeOne_not_commutes p T hN hε i, heckeAll_not_commutes p T hN hε⟩⟩
+    fun p _ _ hε hN i => heckeOne_not_commutes p T hN hε i, fun p _ _ hε hN => heckeAll_never_commutes T p hN hε⟩
+
+/-- **What the theory of `N` points gives for the continuum**, on every circle and for every choice of couplings and insertions. -/
+theorem many_points_limits {κ : Type*} (T : WaveSystem κ) (L : ℝ) (g : ℕ → ℝ) (A : ℕ → ℕ → Obs) :
+    (∀ n, KernelAxioms L (latK T L g A n)) ∧
+    ∃ (p : ℕ → ℕ) (𝓕 : Filter ℕ) (K : List (Letter L) → List (Letter L) → ℂ), StrictMono p ∧ 𝓕.NeBot ∧ 𝓕 ≤ atTop ∧
+      (∀ w w', Tendsto (fun n => latK T L g A (p n) w w') 𝓕 (𝓝 (K w w'))) ∧ KernelAxioms L K ∧
+      ∀ (q : ℚ) (w w' : List (Letter L)), K (w.map (Letter.shift (q * L))) (w'.map (Letter.shift (q * L))) = K w w' :=
+  ⟨latK_axioms T L g A, exists_limit_translation T g A⟩
 
 end RH.GravityLaw.ManyPoints

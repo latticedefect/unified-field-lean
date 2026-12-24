@@ -160,7 +160,9 @@ theorem slice_diag {α : ℍ → ℍ} (hα : IsSym α) {G : (Fin N → ℍ) → 
   rw [e]
   exact hα.c2 _ (hG.slice _ i)
 
-/-- **The diagonal Hecke operators commute with the coupled operator.** -/
+/-- **The diagonal Hecke operators commute with the coupled differential expression** `hamH ε` on `C²` functions on `ℍᴺ`, in which the
+coupling is the unfolded distance. This is not a statement about the Hamiltonian `ham` on the states of the table, with which they
+do not commute (`RH.GravityLaw.ManyPoints.heckeAll_never_commutes`). -/
 theorem hamH_heckeDiag (ε : ℝ) {G : (Fin N → ℍ) → ℂ} (hG : C2N G) (z : Fin N → ℍ) :
     hamH ε (heckeDiag p G) z = heckeDiag p (hamH ε G) z := by
   have h1 : ∀ i, lapH i (heckeDiag p G) z = lapH i (fun z => G fun k => up p (z k)) z +
