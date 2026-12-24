@@ -521,9 +521,9 @@ def main():
     for n in INTAKE_G:
         if n in IG:
             intake[n] = {'f': IG[n]['source'], 'ax': '[' + ', '.join(sorted(IG[n]['axioms'])) + ']'}
-    # the record's own measurement of the index of the window form: the LIVE_PROOF.md paragraph as written, the verdict from compute/INDEX.md
-    with open(P('LIVE_PROOF.md'), encoding='utf-8') as f:
-        m_ = re.search(r'\*\*The photon pays for exactly one negative direction.*?(?=\n\s*\n)', f.read(), re.S)
+    # the record's own measurement of the index of the window form: the receipt's verdict as written, the verdict from compute/INDEX.md
+    with open(P('compute', 'receipts', '2026-10-30_photon_index', 'RESULTS.md'), encoding='utf-8') as f:
+        m_ = re.search(r'VERDICT:.*?(?=\n\s*\n)', f.read(), re.S)
     para = html.escape(' '.join(m_.group(0).split()), quote=False) if m_ else ''
     para = re.sub(r'`([^`]+)`', r'<span class="mono">\1</span>', re.sub(r'\*\*(.+?)\*\*', r'<b>\1</b>', para))
     with open(P('compute', 'INDEX.md'), encoding='utf-8') as f:
@@ -2303,7 +2303,7 @@ function renderHome(){
     on the photon-free plane the least of Q is ${small ? 'below what this page resolves (' + tol.toExponential(0) + ')' : nu[0].toExponential(2)}; with the pole square back, the least of W is ${smallW ? 'below what this page resolves (' + tolW.toExponential(0) + ')' : h.eW.val[0].toExponential(2)}.
     The margin shown is the least over this span only; over all windows of the level it is smaller, and the Step page draws the measured minima by level.
     The span is cos⁴(πw/2a) · cos(jπw/a), j &lt; ${HDIM}, which is even and finitely smooth (<span class="mono">IsWindow</span> asks for smooth); the integrals are trapezoid sums over τ in float64, repeated at a second step to set the resolution: pictures of the definitions, not receipts.`
-    + (pi.id ? `<br>The record's own measurement of the count, receipt <span class="mono">${esc(pi.id)}</span> (${esc(pi.verdict || '?')}), in the words of <span class="mono">LIVE_PROOF.md</span>: ${pi.para}` : '');
+    + (pi.id ? `<br>The record's own measurement of the count, receipt <span class="mono">${esc(pi.id)}</span> (${esc(pi.verdict || '?')}), in the words of its <span class="mono">RESULTS.md</span>: ${pi.para}` : '');
 }
 function renderHomeFacts(){ $('home-facts').innerHTML = [
     ['W ≥ 0 on every window of every level is RH, and W ≥ 0 on the windows with M₀ = 0 at every level is RH', ['RH.Thesis.TheSwing.stability_iff_rh', 'RH.Thesis.PhotonFree.photonFree_iff_rh']],

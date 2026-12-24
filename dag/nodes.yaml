@@ -43,7 +43,7 @@ nodes:
       For every complex $s$ with $\operatorname{Re} s>1/2$, $\zeta(s)\neq 0$. This is the half-plane form of the
       Riemann Hypothesis; with the functional equation it is equivalent to the root. It is the leaf every route in the
       live proof ends in (the κ route, the Weil sectors, the Möbius door each conclude it or the root from their inputs).
-    source: LIVE_PROOF.md §7.9 (the open input); equivalent to `RiemannHypothesis` by Thm_RH_riemann_hypothesis_of_zeta_ne_zero and the trivial converse
+    source: intake/raw/brandt_bridge/LIVE_PROOF.md §7.9 (the open input); equivalent to `RiemannHypothesis` by Thm_RH_riemann_hypothesis_of_zeta_ne_zero and the trivial converse
     receipts: []
     blueprint: thm:zeta-ne-zero-half
   - id: RH_exists_joint_basis

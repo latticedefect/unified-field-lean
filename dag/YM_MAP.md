@@ -102,7 +102,7 @@ that tie fails on the thesis's own numbers (§6).
 - `RH.KreinLanger`: `ham_selfAdjoint_ip`, `ham_photon`, `ham_cusp_bounds`, `ham_comm_T`, `ham_comm_W`, `kernel_posSemidef`
   (an orbit's time kernel is PSD in the Eichler metric), `kernelMat_stationary` (it depends on time differences only),
   `eichlerRealisation_posSemidef`, `windowPositive_of_eichlerRealisation` (an Eichler realisation of the window form gives
-  window positivity), `pencilRealisation_card_negEigen_le_one`. `LIVE_PROOF.md` §7.12.15 (2026-10-25): this is
+  window positivity), `pencilRealisation_card_negEigen_le_one`. `intake/raw/thesis_rh/BRIDGE_RECORD_2026-10-21_to_25.md` §7.12.15 (2026-10-25): this is
   BrandtUnitary's flow and the thesis's Krein space carried to every level, with the RH index `κ ≤ 1`.
 - `RH.LocalWeil.pen_frickeOdd_nonneg`, `pen_add_photon_nonneg`; `RH.FillM8.BrandtCert.lap_gap_two` (the gap at `ℓ = 2` on
   certified levels); `RH.LevelThree.Band.Wire.weilForm_nonneg_of_le_seven_halves` (Weil positivity for `1 < x ≤ 7/2`).
