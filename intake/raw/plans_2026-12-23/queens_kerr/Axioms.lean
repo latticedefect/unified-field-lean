@@ -7,6 +7,7 @@ import Vendor.Whole.Dec23.QueensKerr.StaticLimit
 import Vendor.Whole.Dec23.QueensKerr.MyersPerry
 import Vendor.Whole.Dec23.QueensKerr.MyersPerryErgo
 import Vendor.Whole.Dec23.QueensKerr.RungDimension
+import Vendor.Whole.Dec23.QueensKerr.HoleTriple
 
 #print axioms RH.QueensKerr.sqrt_one_sub_sq
 #print axioms RH.QueensKerr.ergoCurvature_kappa
@@ -152,3 +153,13 @@ import Vendor.Whole.Dec23.QueensKerr.RungDimension
 #print axioms RH.QueensKerr.partner_pole
 #print axioms RH.QueensKerr.partner_pole_ratio
 #print axioms RH.QueensKerr.cell_rung
+
+#print axioms RH.QueensKerr.hole_triple
+#print axioms RH.QueensKerr.invOrd_natCast
+#print axioms RH.QueensKerr.triple_reciprocals
+#print axioms RH.QueensKerr.triple_area_neg_iff
+#print axioms RH.QueensKerr.triple_hyperbolic_iff
+#print axioms RH.QueensKerr.triple_solution_iff
+#print axioms RH.QueensKerr.triple_prime_iff
+#print axioms RH.QueensKerr.cell_tfae
+#print axioms RH.QueensKerr.cell_icosahedral

@@ -7,7 +7,7 @@ of `HawkingRungs` and `LatticeStates` only the area lines.
 
 The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `D = q + 1` is the photon's hole.
 
-**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 136 theorems and 42 definitions, standard axioms: `Axioms.lean`,
+**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 145 theorems and 42 definitions, standard axioms: `Axioms.lean`,
 `axioms.out`). No route of its own.
 - `QueensKerr.lean` (Tom: "Move it in"): the matches below. The papers' formulas are entered as closed forms and checked against
   their metrics by `scratch/compare.py` and `scratch/prime_holes.py`.
@@ -17,6 +17,7 @@ The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `
 - `OblateSurface.lean`, `StaticLimit.lean`, `MyersPerry.lean`, `MyersPerryErgo.lean` (Tom: "Do the 8D cell"): the Myers–Perry metric,
   equal spins in every even dimension, and the cell.
 - `RungDimension.lean` (Tom: "Add the link"): the rung `D` and the spacetime dimension `D + 2`.
+- `HoleTriple.lean` (Tom: "Add the triples"): the hole's three numbers, the triangle groups and Beal.
 
 In `ErgoMetric` and `HorizonMetric` the metric is the four-dimensional one, and `D` is the rung, which sets the mass `D/4` and spin
 `√(D − 1)/2` of a four-dimensional hole; it is not a spacetime dimension.
@@ -95,6 +96,25 @@ rung's partner is the extremal hole with `k + 1` equal spins in `D + 2` spacetim
 - **The planes** (`partner_axis`): in the count `spinAxis D = (D − 1)/2`, half-integers allowed, the whole planes are the dimension's
   value less `½` and the rung's value plus `½`. The value `7/2` belongs to the dimension `8` and to the rung `8`, two different holes.
 - Even `D`, equal spins and the extremal hole only.
+
+## The triple of the hole, and Beal
+
+The extremal hole with equal spins in `2k + 4` dimensions carries `k`, its `k + 1` planes and `a²/R² = 2k + 1`, and
+`k + (k + 1) = 2k + 1` (`hole_triple`).
+
+| dimension | triple | triangle | coprime `a^k + b^(k+1) = c^(2k+1)` |
+|---|---|---|---|
+| 6 | 1, 2, 3 | spherical | `7 + 1² = 2³` |
+| 8, the cell | 2, 3, 5 | spherical, area `−π/15` | `654² + 127³ = 19⁵` |
+| 10 | 3, 4, 7 | hyperbolic | none, by Beal |
+| 12 and above | 4, 5, 9, … | hyperbolic | none, by Beal |
+
+- From dimension 8 on, "the dimension is 8", "all three are prime", "the triangle is spherical" and "there is a coprime solution" are the
+  same statement (`cell_tfae`). Beal is `OAI.NumberTheory.Beal.conjecture`, proved in the tree.
+- `2, 3, 5` are the orders above 1 of the 120 unit icosians modulo `±1`, and `2·3·5 = 30` is the order of the Coxeter element of `E₈`
+  (`cell_icosahedral`).
+- **Not explained:** the hole gives three numbers; that they are the exponents of the equation, or the orders of a rotation group, is a
+  reading. No map from the hole to either is constructed. That is the open step.
 
 ## Matches
 
