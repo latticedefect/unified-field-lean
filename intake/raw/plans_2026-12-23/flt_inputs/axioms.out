@@ -51,4 +51,7 @@
  Classical.choice,
  Quot.sound]
 'RH.FltInputs.modularCurve_frobeniusQuadratic_JZero' depends on axioms: [propext, Classical.choice, Quot.sound]
-guard: lowest available 23063 MB, 12 s, done
+'RH.FltInputs.modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+guard: lowest available 18657 MB, 29 s, done

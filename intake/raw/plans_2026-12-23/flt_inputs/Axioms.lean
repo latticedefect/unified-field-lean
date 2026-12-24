@@ -30,6 +30,7 @@ import Vendor.Whole.Dec23.FltInputs.FromFlt
 #print axioms RH.FltInputs.modularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd
 #print axioms RH.FltInputs.modularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
 #print axioms RH.FltInputs.modularCurve_frobeniusQuadratic_JZero
+#print axioms RH.FltInputs.modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
 
 -- each theorem's type is exactly its input
 example : RHIntake.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0} :=
@@ -74,3 +75,5 @@ example : RHIntake.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq
   RH.FltInputs.modularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
 example : RHIntake.FLTInputs.ModularCurve_frobeniusQuadratic_JZero :=
   RH.FltInputs.modularCurve_frobeniusQuadratic_JZero
+example : RHIntake.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.{0} :=
+  RH.FltInputs.modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt

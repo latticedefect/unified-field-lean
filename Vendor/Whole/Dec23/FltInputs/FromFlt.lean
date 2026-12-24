@@ -26,6 +26,8 @@ import Definitions.Def_U64_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_z
 import Vendor.FLT.Theorems.Thm_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
 import Definitions.Def_U64_ModularCurve_frobeniusQuadratic_JZero
 import Vendor.FLT.Theorems.Thm_ModularCurve_frobeniusQuadratic_JZero
+import Definitions.Def_U64_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
+import Vendor.FLT.Theorems.Thm_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
 
 universe u
 
@@ -125,5 +127,15 @@ the input `RHIntake.FLTInputs.ModularCurve_frobeniusQuadratic_JZero`, with no hy
 the Ramanujan bound on the Hecke eigenvalues of `J₀(N)`. -/
 theorem modularCurve_frobeniusQuadratic_JZero : RHIntake.FLTInputs.ModularCurve_frobeniusQuadratic_JZero :=
   @ModularCurve.frobeniusQuadratic_JZero
+
+/-- Weil for the curve of `Γ` mod `p`: over an algebraically closed `K` of characteristic `p`, when the `q`-expansion
+function field of `Γ` is finite over a transcendental element, there is a monic `P ∈ ℤ[X]` of degree `2g` with `P(0) = p^g`
+that kills the `ℓ`-power torsion of `Pic⁰` under the `p`-Frobenius pushforward for every prime `ℓ ≠ p`, and every complex root
+of `P` has absolute value `√p`: the input `RHIntake.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt`, with no hypothesis, as
+`ModularCurve.exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt` of the FLT tree states it.
+On the proof path: with Eichler–Shimura, the Ramanujan bound `|a_p| ≤ 2√p` on `J₀(N)`. -/
+theorem modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt :
+    RHIntake.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.{u} :=
+  @ModularCurve.exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
 
 end RH.FltInputs
