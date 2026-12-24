@@ -1,7 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd, is that of Definitions.Def_U64_ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd (the same text), imported here so it lives in one module.
-import Mathlib
-import Vendor.FLT.Definitions.Def_ModularCurve_QExpReductionModL
-import Vendor.FLT.Definitions.Def_ModularCurve_XH
-import Vendor.FLT.Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import Definitions.Def_U64_ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd

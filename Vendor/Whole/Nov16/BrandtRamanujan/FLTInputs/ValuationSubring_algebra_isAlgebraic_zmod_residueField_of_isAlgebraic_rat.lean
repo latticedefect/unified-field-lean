@@ -1,4 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat, is that of Definitions.Def_U64_ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat (the same text), imported here so it lives in one module.
-import Mathlib
-import P2M.Util
-import Definitions.Def_U64_ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat

@@ -1,6 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder, is that of Definitions.Def_U64_WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder (the same text), imported here so it lives in one module.
-import Mathlib
-import Vendor.FLT.Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Vendor.FLT.Definitions.Def_WeierstrassCurve_RationalEnd
-import P2M.Util
-import Definitions.Def_U64_WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder

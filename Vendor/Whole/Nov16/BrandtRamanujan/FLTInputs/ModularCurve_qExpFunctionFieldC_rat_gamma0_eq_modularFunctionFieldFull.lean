@@ -1,5 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull, is that of Definitions.Def_U64_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull (the same text), imported here so it lives in one module.
-import Vendor.FLT.Definitions.Def_ModularCurve_X0
-import Vendor.FLT.Definitions.Def_ModularCurve_X1
-import P2M.Util
-import Definitions.Def_U64_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull

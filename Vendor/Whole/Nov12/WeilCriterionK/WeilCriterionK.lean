@@ -7,7 +7,7 @@
 -- `ZoneTwoTaper.exists_window_weilForm_neg_taper` and `PhotonFree.exists_photonFree_window_neg` run on the zeros of `ξ`
 -- and the zeros of a `ChiZeroFamily` together. Does not import `QiChain` (its imports carry the vendored
 -- `RiemannHypothesis.WeilForm` of Vendor/Nov08, which clashes with the thesis module of the same name).
-import RHWindow.PhotonFree
+import Vendor.Whole.Nov12.ThesisUnit11Layout.RHWindow.PhotonFree
 import Vendor.Whole.Nov12.WeilCriterionK.ChiZeroFamily
 
 /-!

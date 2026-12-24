@@ -1,8 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt, is that of Definitions.Def_U64_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt (the same text), imported here so it lives in one module.
-import Mathlib
-import Vendor.FLT.Definitions.Def_ModularCurve_QExpReductionModL
-import Vendor.FLT.Definitions.Def_ModularCurve_QExpFrobeniusModL
-import Vendor.FLT.Definitions.Def_ModularCurve_XH
-import Vendor.FLT.Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import Definitions.Def_U64_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt

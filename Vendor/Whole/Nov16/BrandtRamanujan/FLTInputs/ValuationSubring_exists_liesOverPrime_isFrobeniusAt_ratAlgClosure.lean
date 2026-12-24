@@ -1,5 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure, is that of Definitions.Def_U64_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure (the same text), imported here so it lives in one module.
-import Mathlib
-import Vendor.FLT.Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import Definitions.Def_U64_ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure

@@ -1,7 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC, is that of Definitions.Def_U64_ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC (the same text), imported here so it lives in one module.
-import Vendor.FLT.Definitions.Def_ModularCurve_HeckeModule
-import Vendor.FLT.Definitions.Def_ModularCurve_ToricMonodromyPart
-import Vendor.FLT.Definitions.Def_ModularCurve_ComponentGroupHecke
-import Vendor.FLT.Definitions.Def_ModularCurve_SSDegeneracyHecke
-import P2M.Util
-import Definitions.Def_U64_ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC

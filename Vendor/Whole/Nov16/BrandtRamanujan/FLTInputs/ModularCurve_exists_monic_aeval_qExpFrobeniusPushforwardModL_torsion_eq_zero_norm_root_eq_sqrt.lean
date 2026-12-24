@@ -1,6 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt, is that of Definitions.Def_U64_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt (the same text), imported here so it lives in one module.
-import Mathlib
-import Vendor.FLT.Definitions.Def_ModularCurve_QExpFrobeniusModL
-import Vendor.P2M.Definitions.Def_AlgebraicCurve_Repartitions
-import P2M.Util
-import Definitions.Def_U64_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt

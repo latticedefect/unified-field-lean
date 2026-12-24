@@ -1,9 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring, is that of Definitions.Def_U64_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring (the same text), imported here so it lives in one module.
-import Mathlib
-import Vendor.FLT.Definitions.Def_QuaternionAlgebra_EichlerOrder
-import Vendor.FLT.Definitions.Def_WeierstrassCurve_RationalEnd
-import Vendor.FLT.Definitions.Def_WeierstrassCurve_KernelIdeal
-import Vendor.FLT.Definitions.Def_CerednikDrinfeld_ClassSetGraph
-import Vendor.FLT.Definitions.Def_ModularCurve_SSDegeneracyHecke
-import P2M.Util
-import Definitions.Def_U64_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring

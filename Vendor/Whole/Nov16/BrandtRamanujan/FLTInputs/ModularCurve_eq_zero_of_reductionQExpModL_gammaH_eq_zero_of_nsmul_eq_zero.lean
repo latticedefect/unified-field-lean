@@ -1,7 +1,0 @@
--- The declaration of this module, RHIntake.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero, is that of Definitions.Def_U64_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero (the same text), imported here so it lives in one module.
-import Mathlib
-import Vendor.FLT.Definitions.Def_ModularCurve_QExpReductionModL
-import Vendor.FLT.Definitions.Def_ModularCurve_XH
-import Vendor.FLT.Definitions.Def_EllipticCurve_FrobeniusTrace
-import P2M.Util
-import Definitions.Def_U64_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
