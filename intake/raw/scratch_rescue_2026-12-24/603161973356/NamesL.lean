@@ -1,0 +1,16 @@
+import Vendor.Whole.Dec22.HartnollAdelic.GaussMeasure
+open MeasureTheory
+#check @Real.continuous_mul_log
+#check @hasDerivAt_inv
+#check @continuousAt_inv₀
+#check @hasSum_geometric_of_abs_lt_one
+#check @MeasureTheory.integral_tsum
+#check @MeasureTheory.ofReal_integral_norm_eq_lintegral_enorm
+#check @riemannZeta_two
+#check @MeasureTheory.integral_withDensity_eq_integral_toReal_smul
+#check @HasSum.even_add_odd
+#check @hasSum_nat_add_iff'
+#check @IntervalIntegrable.continuousOn_mul
+#check @intervalIntegral.integral_eq_sub_of_hasDeriv_right_of_le
+#check @intervalIntegral.integral_of_le
+#check @Summable.of_nonneg_of_le

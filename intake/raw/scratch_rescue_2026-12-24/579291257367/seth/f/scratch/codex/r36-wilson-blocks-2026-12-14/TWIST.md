@@ -1,0 +1,31 @@
+# A counterexample to uniformity in the inverse coupling at fixed volume
+
+Private local Lean draft for the November Yang–Mills project at `4b716a3c`. Track A. Read after [the sequence estimate](GRID.md).
+
+## 1. What was proved
+
+For the actual periodic SU(2) Wilson action on side $L=nh$, $n\ge8$, $h\ge2$, fix $0\le c<1$. The [pinned test](FPMain.lean#L80) of the time-direction blocks fails for every sufficiently large real $\beta$. The threshold may depend on $n,h,c$. There is a **single** threshold per fixed box for all $c=1/[2(1+\delta/4^r)]$, $\delta\ge0$, $r\in\mathbb N$, since these coefficients are at most $1/2$. See [fixed_obstruction and fixed_threshold](EXTrial.lean#L61). These statements have no trial-field or minimizer assumptions.
+
+**Proof.** Set $N=3h$ and put the origin at base time $-1$. Write $t=(v_0+1)\bmod L$ and $s=v_1\bmod L$ with representatives from zero to $L-1$. [The union of masks 0 and 1](EXMask.lean#L9) frees exactly the links with $0<t<N$. Write $D(a)=\mathrm{diag}(e^{ia},e^{-ia})$ and $p=\pi/(NL)$.
+
+* [Boundary and trial](EXField.lean). At $t=0$ the horizontal winding is $I$. At $t=N$ place $-I$ on the last horizontal link in each row. Put the traceless marker $D(\pi/2)$ on the direction-2 seam $v_2=0$ throughout. Other boundary links are identity. Extend with horizontal links $D(tp)$ for $t<N$, temporal links $D(-sNp)$ at $t=N-1$ and identity on the other temporal links. Every direction-3 link is identity.
+* [Face accounting](EXFaces.lean#L25). For $0\le t<N$ each time-horizontal plaquette has angle $p$. At the last corner its signed angle is $-(L-1)Np+\pi-(N-1)p=p$. All faces involving directions 2 or 3 are flat. Every untiled time-horizontal face, including the return jump, is entirely frozen by [exterior_faces](EXTrial.lean#L11).
+* [Sharp lower bound](TWCylinder.lean#L20). Angular triangle inequalities telescope to $\sum\theta_i\ge\pi$ on each of the cylinders with $NL$ faces. [The sharp cost](TWScalar.lean#L28) is $NL(1-\cos p)<1$. At or below this cost every angle is below $\pi/2$, so strict Jensen forces equality at $p$ on every tile. The trial attains this value. [Exact decomposition](TWDeficit.lean#L551) and componentwise lower bounds force equality in every cylinder and every remaining face at every minimizer.
+* [Two readings](TWCylinder.lean#L317). Let $X,Y$ be the horizontal and transverse windings. With $\chi=\frac12\operatorname{Re}\operatorname{Tr}$ use $\chi(XY)-\chi(X)\chi(Y)$ at $t=h,2h$. Flat transverse faces transport one common marker. The horizontal phases are $\pi/3$ and $2\pi/3$. The transported windings commute with the marker and lie within $\pi/3$ of each other. The SU(2) identities force $U=V$ and $U^2=3/4$ at every minimizer. Individual signs may vary. Flipping the seam by the center and conjugating by [rot](EXCircle.lean) fixes the boundary, preserves Haar and action, and negates both readings. Thus each is conditionally centered at every $\beta$.
+* [Cold limit](TWCold.lean#L30). The signed deficit $F=2UV-c(U^2+V^2)$ is $3(1-c)/2>0$ at every action minimizer. Compactness gives $a=\min(A+\max(F,0))>\min A$ for unit-coupling action $A$. With $P=(a-A)_+^2$ we have $\int P>0$ by full support. For $\beta\ge0$ and $K=|\min F|$, $F e^{\beta(a-A)}\ge\beta P-K$. Integration gives strict violation when $\beta>K/\int P$. [The fiber implication](TWDeficit.lean#L88) uses the actual rims and [pinned_iff](FPMain.lean#L84).
+
+**Evidence.** [First replay](twist-replay.txt) and [explicit field replay](exhibit-replay.txt) use Lean 4.33.1, Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`, pinned dependencies and the existing project definitions. [TW audit](TWAudit.lean) and [EX audit](EXAudit.lean) check exact applications. The two endpoint theorems use only `propext`, `Classical.choice`, `Quot.sound`. Independent source reviews checked the seam, the complement, and the order of limits.
+
+**Public inputs.** The ASTERISM read-only public graph returned [angular triangle inequality](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Geometry/Euclidean/Angle/Unoriented/TriangleInequality.lean) `checked:51099dc2c7b03a20db3fddd3895e48788bd1da532a549edf9efa91090704a6d5` for three vectors in a real inner product space, and [strict Jensen equality](https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Convex/Jensen.lean) `checked:804f7f76fc13130cb3a495507a5464fcd1b4bc0f414be8997d88a7216a88e396` for a strictly concave function, positive finite weights summing to one, points in its domain and the reverse Jensen inequality. Both records report local verification on Lean 4.34.1 with the three standard axioms. The pinned project checked the declarations independently. No external endorsement is implied.
+
+## 2. Which open hypothesis was removed
+
+The assumption that a twist-saturating trial and symmetry exist is discharged by [field_trial](EXTrial.lean#L44) and [turned](EXField.lean#L55). A bound uniform over both all sufficiently large boxes and all sufficiently large inverse couplings with independent cutoffs is impossible for this test.
+
+## 3. What remains unproved
+
+[The volume-first estimate](FPMain.lean#L101) allows the size threshold to depend on the cutoff. The example's cold threshold can grow with the size. The two orders of limits cannot be interchanged here. [The subsequence hypothesis](GRID.md) also remains open. The example gives no massless excitation, failure of physical contraction, or continuum construction. Pure spectral estimates, nontrivial continuum limits, reconstruction and other compact simple gauge groups remain separate obligations.
+
+## 4. Next smallest decisive question
+
+At fixed cutoff, how much of the signed defect from these winding probes survives as the transverse volume grows? For the [exceptional-boundary criterion](RESCUE.md), isolate a continuous exterior weight that dominates the actual bad set. Test its conditional mean after either adjacent refresh, separately and uniformly over the remaining exterior. The sufficient target there is $1/76$ for the good-set coefficient $15/34$. An unconditional probability or the Haar mass of one prescribed boundary does not settle this.

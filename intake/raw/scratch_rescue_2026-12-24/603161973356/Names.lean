@@ -1,0 +1,15 @@
+import Vendor.Whole.Dec22.HartnollAdelic.CMEpochs
+open MeasureTheory
+#check @ENNReal.ofReal_tsum_of_nonneg
+#check @Finset.sum_range_sub'
+#check @Nat.cast_floor_eq_int_floor
+#check @Int.natCast_floor_eq_floor
+#check @Summable.hasSum_iff_tendsto_nat
+#check @withDensity_apply
+#check @Measure.restrict_restrict
+#check @Measure.map_apply
+#check @intervalIntegral.integral_eq_sub_of_hasDerivAt
+#check @Real.summable_one_div_nat_pow
+#check @Ioc_ae_eq_Icc
+#check @setLIntegral_congr
+#check @Measure.restrict_congr_set

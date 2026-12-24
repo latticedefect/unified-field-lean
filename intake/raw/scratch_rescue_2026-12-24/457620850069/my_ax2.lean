@@ -1,0 +1,20 @@
+import Vendor.Whole.Dec22.HartnollAdelic.WaveNoGlue
+#print axioms RH.BilliardBound.fc_deriv_mul
+#print axioms RH.BilliardBound.gx_hasSum_int
+#print axioms RH.BilliardBound.gx_hasSum
+#print axioms RH.BilliardBound.gx_S
+#print axioms RH.BilliardBound.norm_prof_le
+#print axioms RH.BilliardBound.besselConst_nonneg
+#print axioms RH.BilliardBound.series_bound
+#print axioms RH.BilliardBound.prof_eq_smul
+#print axioms RH.BilliardBound.mellin_prof
+#print axioms RH.BilliardBound.integral_norm_prof
+#print axioms RH.BilliardBound.besselNormConst_nonneg
+#print axioms RH.BilliardBound.summable_lseries
+#print axioms RH.BilliardBound.wave_lambda
+#print axioms RH.BilliardBound.two_cos_eq
+#print axioms RH.BilliardBound.eisenstein_euler
+#print axioms RH.BilliardBound.Gamma_ne_zero_of_re_pos
+#print axioms RH.BilliardBound.differentiableAt_Gamma_of_re_pos
+#print axioms RH.BilliardBound.wave_no_eisenstein
+#print axioms RH.BilliardBound.wave_no_global_character

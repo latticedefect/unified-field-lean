@@ -1,0 +1,63 @@
+# Independent review of the one-site Wilson comparison
+
+**PASS at finite volume for the one-site change.** For periodic four-dimensional SU(2), $L\ge2$ and $0\le\beta\le3/50$, the two time-slice operators of [SpokeBoundary](SpokeBoundary.lean) satisfy
+
+$$
+\|T-B\|\le \frac1{39},\qquad
+\|T-B\|\le\sum_{S\subseteq\mathrm{oct}}\|K_S\|
+\le \frac25 D_{\rm ST}(n,18,39/500)\quad (n\ge6).
+$$
+
+Here $K_S$ is the compressed correction for a spatial support. Below $D_{\rm ST}(d)$ abbreviates the same threshold at dimension 18 and parameter $39/500$. [SpokeEndpoint](SpokeEndpoint.lean) gives the exact sum and proves $\|T\|=1$ by the constant probes. The $2/5$ factor controls the normalized change. Each allowed placement also has a separate mask norm bound with its own index. The identity for $T-B$ uses the full neutral expansion. I reviewed the proofs independently of the authors. The axis-zero application is [past_future](SpokeEndpoint.lean).
+
+## L1. Logic, signs and denominators
+
+The [Haar refill](SpokeHaar.lean) takes six coordinates simultaneously. Multiplication on opposite sides of the stored links handles the inversion of incoming links. I checked the product-Haar invariance, the continuity on compact spaces used for exchanging integrals and the restriction $L\ge2$ that separates the two stored links on each axis. The [Wilson identities](SpokeLaw.lean) reach the actual numerator and positive partition function in [StatementsV3](../../../lean/src/Statements.lean#L258-L290). They apply to every continuous real observable, including signed ones, for all real $\beta$. [Anchor subtraction](SpokeResidual.lean) retains the fluctuating parts in both numerator and denominator. An arbitrary function of the outer configuration works as an anchor because the combined expression agrees pointwise with the original integrand. No separate integrability of an arbitrary anchor is asserted.
+
+For a patch, [expansion](PatchExpand.lean) assigns each nonempty support $s$ to exactly one mask $S=s\cap C$. The vacuum is subtracted only for $S=\varnothing$. The absolute bounds follow this signed expansion. For $h_e=c_e(D_\beta-1)$ with $|c_e|\le50/41$, Haar integration kills a leaf when the twists are fixed. At degree three at most eight triangles remain. With $\delta=7/90$, the [SU(2) half-trace moment](PatchMoment.lean) gives $\int h_e^2\le\delta^2/4$ for every allowed edge coefficient. For two distinct edges the inequality $2|h_eh_f|\le h_e^2+h_f^2$ gives the factor $1/4$ in [pair_bound](PatchBound.lean) without any independence hypothesis. Remaining factors cost at most $\delta$ each. This gives the aggregate Haar bound $1/160$.
+
+The [mixed faces](SpokeMixed.lean) carry the factor $M=\exp(-12\beta+\beta r)$ with $|r|\le12$. For each of the two time directions the character sum has second moment six. Their average has [second moment at most six](SpokeMoment.lean) even when the tails coincide. Simultaneous central negation sends $r$ to $-r$ and leaves every spatial term invariant. [Even averaging](SpokeTilt.lean) therefore gives a normalized cosh weight with denominator at least one after removing the common exponential. This identity needs an even integrand. For the mixed correction every support is charged, including leaves. [The remainder](PatchCoshSharp.lean) uses $|\beta r|\le18/25$. Summing the bounds gives
+
+$$
+\frac1{160}+\big((1+\delta)^{|E|}-1\big)\frac{53}{100}
+\left(\frac3{50}\right)^2 6 \le \frac1{40}.
+$$
+
+Write $H=\int MP$ and $M_0=\int M$ with $P$ the full normalized spatial product. [The ratio](SpokeRatio.lean) satisfies $|H/M_0-1|\le1/40$ and $M_0>0$. In the normalized Wilson state the [multiplication operator](SpokeAdjust.lean) has coefficient $(H/M_0-1)M_0/H=1-M_0/H$. This explains the factor $40/39$ and norm bound $1/39$. For a patch supported on $A$, $|A|\le d$ and $d\ge3$, [mixed_margin](PatchMargin.lean) gives $39D_{\rm ST}(d)/100$ before this conversion. Multiplying by $40/39$ yields $2D_{\rm ST}(d)/5$. For $d=3$ the proof uses at most four edges and a threshold of at least $1/36$. For $d=4,5$ it uses at most eight edges and a threshold of at least $41/1000$. This sharper estimate is needed because $16/39>2/5$.
+
+## L2. Exact graph, law and Hilbert spaces
+
+[Incidence](SpokeIncident.lean), [oriented paths](SpokeOrientation.lean) and [the shell split](SpokeShell.lean) give twelve distinct spatial faces and twelve distinct mixed faces through the site. Each spatial twist uses the opposite two links, unchanged by the refill. The mixed tails and all temporal links remain in the integral. The complement contributes its unchanged Wilson weight. I checked the four sign choices via trace invariance under conjugation and inversion, without equating the four group elements. The spatial prefactor $(e^{-\beta} Z_\beta)^{12}$ is kept when those twelve normalized factors are removed.
+
+[Placement](PatchPlacement.lean) uses $A_2\subseteq A$ and $k_4\le |A\setminus A_2|$. I compared the 74 attainable count profiles, $d=k_2+2k_3+3k_4$, the [placement loop][placement], [sign convention][orientation] and [threshold][dst]. The vertex bit and permutation sign determine the oriented weight. Incoming means strictly negative displacement. For $k_2\ge2$ a positive tilt exponent pairs the heavy positive spoke with an outgoing extra or the heavy negative spoke with an incoming extra. Fewer than two extras give neutral coefficients. The $0330$ example has core $012$ with edges $02,12$ and is a genuine nontriangle. The Python matching is source inspection. The Lean inequalities treat exact SU(2) integrals and are independent of the [finite-group estimators][dispatch].
+
+[PatchTransfer](PatchTransfer.lean) maps $L^2(Y,\nu)$ to $L^2(X,\mu)$ for compact Borel probability boundaries with a continuous joint twist probe. It retains a single Wilson configuration throughout the sum over masks. Its powers use $2^{-|S|/2}\|T_S\|$. For every real $p\ge1$ the Wilson expectation of the sum of powers precedes the root. [Placement.contraction](PatchDraw.lean) also gives the pointwise version. With at least two extra vertices the geometric mean over 384 signed permutations uses a $10^{-30}$ floor before the maximum over time assignments. Probes can distinguish redundant assignments. With fewer extras a single neutral draw is used.
+
+[Patch.every](PatchRecover.lean) takes all twelve edges as crossings with coefficients one, actual exterior paths and no extra mask factors. The empty subset contributes zero among the 4,096 masks. Their sum gives $H/M_0-1$. [SpokeMasks](SpokeMasks.lean) and [SpokeSharp](SpokeSharp.lean) transfer the sum and absolute norm bound to multiplication on the full configuration space. Arbitrary continuous weights bounded by one retain norm control. Identifying the corresponding entry with the deleted-density integral requires exterior observables and exterior weights. There is no summation over the 74 profiles in this identity.
+
+For each time slice, [physical states](SpokeAxis.lean) multiply the reoriented continuous spatial-link observables by $\sqrt{e^{-S_W}/Z_W}$ in the real $L^2$ of configuration Haar measure. The boundary spaces are their closed linear spans. From input time $t$ to output time $s$, $T$ includes the former and projects onto the latter. Its entries are exactly the full Wilson two-slice pairings. $B$ compresses multiplication by $M_0/H$ between the same spaces. The difference identity and norm bounds require no slice separation. Identifying the entries of $B$ with [referenceAt](SpokeAxis.lean) requires $s,t\ne x_d$ for the designated time axis $d$. This reference retains the original partition function and spatial prefactor. Its mass has no imposed unit normalization. One cannot assume that $B$ fixes the constant state simply because $T$ does. The axis swap preserves Wilson action and measure. [past_future](SpokeEndpoint.lean) takes input $x_0+1$ and output $x_0-1$. At $L=2$ these are the same slice.
+
+## L3. Falsification and the remaining bridge
+
+At zero coupling the spatial corrections vanish. Constant probes saturate the full norm at every coupling. A change to one star cannot certify decay of all time correlations. The proof exploits the SU(2) character normalization and central sign, yet its finite local conclusion supplies no large-coupling exclusion of a massless compact U(1) sector. An independent gapless factor could leave these local readings intact. No persistence, Hessian, torus modification or crossover claim is used. This is a proof check with no numerical enclosure or production experiment.
+
+One possible next comparison is at even period $2M$ with $M>1$ and axis zero. Take $x_0=0$ and center a spatial slice observable at $t=1$ by its full Wilson mean. Choose its reflected copy at $-1$. Match the two-slice entry with the [positive-half reflection form](../../../lean/src/YMCentre/Reflection/Positivity.lean#L187-L192), keeping the vacuum subtraction for the full Wilson law. The deleted spatial factors lie on the reflecting plane. Their dependence on boundary links must be tracked explicitly in the two half-space integrals. For an operator on the reflection-positive quotient, the correction must respect null directions and be bounded relative to the reflected Gram seminorm. The ambient configuration $L^2$ bound alone gives no such relative bound and no strict decay estimate for the reference part.
+
+A full comparison must also handle the [connected shifted products](../../../lean/src/YMCentre/Reflection/MultiPointConnectedRP.lean#L19-L23). A semigroup law for the compressed operators, descent to the reflection-positive quotient and identification with the [OS time shift](../../../lean/src/Statements.lean#L759-L776) remain open. The [schedule target](../../../lean/src/YMCentre/OSGapSchedule.lean#L49-L57) concerns vacuum-subtracted products at all window times eventually along refinement. The present interval in $\beta$ and the single-site estimates leave this open. No canonical status changes follow.
+
+## Reproduction and scope of verification
+
+The base is `8da014310eb4f6538beec4058436478e9ce122ac`. The default `bash replay.sh` from this directory rebuilds the project sources using the installed packages and pinned Docker image. The recorded run used `R35_CACHE` with the exact 161-object prerequisite manifest `a4a2e0d4c66fbd99b2ede3859a5dc57a3b5620632026d3c016ef2508a21ed98a`. Its [prior closure](../asterism-r35-crossings-2026-12-13/REVIEW.md) comprises 77 earlier prerequisites, 44 A34 modules and 40 crossing modules. I verified those object and source hashes. I checked the source pins and import order for all 213 project modules of the cold path. The recorded run compiled the additional 52 from scratch. No object from transfer development entered the independent run.
+
+On 2026-12-13 a fresh offline single-thread worker used Lean 4.33.1 and Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. All seven additional canonical reflection and twist prerequisites and all 45 new modules compiled from source with warnings as errors. Each passed a separate `leanchecker -v` replay. [TransferAudit](TransferAudit.lean) checked 70 typed examples and 507 named declarations, 156 canonical and 351 new, including constructors, fields and the decidability instance. All named reports use only `propext`, `Classical.choice` and `Quot.sound`. Module replay includes the 24 new private helpers and 14 private helpers from the seven additional dependencies. No admissions, custom axioms, native shortcuts or increases above the pinned limits were found. The independent process exited successfully, released its lease and recorded idle compute.
+
+| Checked file | SHA-256 |
+|---|---|
+| [TransferAudit.lean](TransferAudit.lean) | `e7766e0eb8ca1ebea50ae157585e939ef41a1d68e63a5bab44c9634cb4f564c2` |
+| [replay.sh](replay.sh) | `3a07d35fd44071d02bd36eaa0d205462b1e6c059bd28b3230ec64644f4ae6c49` |
+| [replay.txt](replay.txt) | `3ddfdf34d5e5c9d72fae17144289347580a70648e9cd65c06719284c71f83bf5` |
+
+[placement]: ../../../scratch/antigravity/r35-4d-all96-haar-halfplane-l3-kill-and-polyakov-lab-2026-12-08/exp46b_complex_stage2_1110_and_real_audit.py#L904-L941
+[dispatch]: ../../../scratch/antigravity/r35-4d-all96-haar-halfplane-l3-kill-and-polyakov-lab-2026-12-08/exp46b_complex_stage2_1110_and_real_audit.py#L1284-L1355
+[orientation]: ../../../scratch/antigravity/r35-4d-all96-haar-halfplane-l3-kill-and-polyakov-lab-2026-12-08/exp46b_complex_stage2_1110_and_real_audit.py#L771-L794
+[dst]: ../../../scratch/antigravity/r35-4d-all96-haar-halfplane-l3-kill-and-polyakov-lab-2026-12-08/exp46b_complex_stage2_1110_and_real_audit.py#L105-L106

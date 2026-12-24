@@ -1,0 +1,9 @@
+import Mathlib
+#check @EulerProduct.eulerProduct_hasProd
+#check @Complex.natCast_mul_natCast_cpow
+#check @Complex.norm_natCast_cpow_of_pos
+#check @summable_of_isBigO_nat
+#check @Real.summable_nat_rpow
+#check @tprod_one_add_ne_zero_of_summable
+#check @CuspForm.hasSum_L
+#check @Asymptotics.IsBigO.norm_left

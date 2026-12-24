@@ -1,0 +1,9 @@
+import Vendor.Whole.Dec22.YangMillsTheta.GenusZeta
+open RH.YangMillsTheta
+#check @surface_glue
+#check @genusZ_hasSum
+#check @genusZ_one_eq_torusZ
+#check @tendsto_genus
+#check @mellin_ymGenus
+#check @genus_zeros_on_line
+#check @tendsto_zero_area_two
