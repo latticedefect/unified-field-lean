@@ -6,7 +6,8 @@ Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axi
 `Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems), `DeuringFrobenius.lean` (43 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas",
 "Build the flux corner as (−3, −p)") `EpochSupersingular.lean` (13 theorems, Tom: "Prove supersingularity over the
 algebraic closure"), `PizerRamified.lean` (8 theorems, Tom: "Pizer ramification"), `CMReduction.lean` (24 theorems,
-Tom: "CM reduction criterion") and `CMReductionSeven.lean` (35 theorems, Tom: "Build j = 16581375").
+Tom: "CM reduction criterion"), `CMReductionSeven.lean` (35 theorems, Tom: "Build j = 16581375") and `HasseForms.lean`
+(12 theorems, Tom: "Hasse forms").
 
 ## What it proves
 
@@ -158,9 +159,23 @@ lands on the twist by `−7`, as at `j = 8000`.
   carries to `cm7`. `jNeg3375_supersingular`, `cm28Epoch_supersingular`, `cm28Epoch_end` (maximal order, FLT inputs).
 - Lean cost: the module compiles in about a minute at about 9.7 GB (the two Vélu certificates are the largest).
 
-Not built: the split direction (ordinary at split primes); and the Hasse-invariant forms
-`RH.ClosedPolynomial.hasse_8000` / `hasse_3375`, whose inert sides need "no `p`-torsion over the closure ⇒ Hasse invariant
-zero" (not in the tree).
+### Hasse forms (Tom: "Hasse forms"; `HasseForms.lean`)
+
+For a curve `W` over `𝔽_p`, `p` odd, supersingular exactly when the Hasse invariant vanishes
+(`hasse_eq_zero_iff_noTorsion`), joining `RH.FreyStitch`'s Hasse invariant to supersingularity both ways:
+- `hasseInvariant_pow`: `H_{pⁿ} = H_pⁿ`. `f^{(p^{n+1}−1)/2} = g · (f^{(pⁿ−1)/2})ᵖ`, `g = f^{(p−1)/2}`; over `𝔽_p` the `p`-th
+  power is `expand p` (Mathlib's `ZMod.expand_card`), and in the coefficient of `x^{p^{n+1}−1}` only `g`'s coefficient at
+  `p − 1` meets a multiple of `p`, since `deg g ≤ 3(p−1)/2 < 2p − 1`.
+- `hasse_eq_zero_of_noTorsion`: if `H_p ≠ 0` then `H_{p^{p−1}} = H_p^{p−1} = 1`, so `#W(𝔽_{p^{p−1}}) ≡ 0` mod `p`
+  (`RH.FreyStitch.natCard_points` over `GaloisField p (p − 1)`) and Cauchy gives a point of order `p`. The other way is
+  `RH.FreyStitch.noTorsion_of_hasse_eq_zero` with `H_{pⁿ} = 0`.
+- `hasse_cm8`, `hasse_cm7` (finite fields embed in their algebraic closures, `noTorsion_of_ratPointHom`, so
+  `cm8_supersingular`, `cm7_supersingular` apply), and in the record's polynomial form `hasse_f8000`:
+  `[x^{q−1}] (x³ + 4x² + 2x)^{(q−1)/2} = 0` at `q ≡ 5, 7 mod 8`, and `hasse_f3375`: `[x^{q−1}] (x³ − 35x − 98)^{(q−1)/2} = 0`
+  where `−7` is not a square mod `q`. These are the inert halves of `RH.ClosedPolynomial.hasse_8000` and `hasse_3375`
+  (intake, `plans_2026-11-21/closed_polynomial/ClosedPolynomial.lean`, still `sorry` there: they are iffs).
+
+Not built: the split direction (ordinary at split primes), which is the other half of those iffs.
 
 ## What item 9 still needs
 
@@ -168,8 +183,8 @@ zero" (not in the tree).
   theorem here takes `κ` algebraic over `𝔽_p` (where `DeuringEnd` and the matching live). The Ogg doors use it at
   `AlgebraicClosure (ZMod p)`.
 - Deuring's reduction criterion beyond its inert side for the four CM epochs and `j = −3375` (`CMReduction.lean`,
-  `CMReductionSeven.lean`): the split direction, and the Hasse-invariant form of `RH.ClosedPolynomial.hasse_8000` /
-  `hasse_3375`.
+  `CMReductionSeven.lean`, `HasseForms.lean`): the split direction, which is also the missing half of
+  `RH.ClosedPolynomial.hasse_8000` / `hasse_3375`.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.
 
 No route of its own: `deuringEnd_of_flt` feeds `RH.OggShtuka.oggRings_of_deuring`.

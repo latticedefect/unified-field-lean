@@ -3750,6 +3750,7 @@ import Vendor.Whole.Dec23.DeuringBridge.CMReductionSeven
 import Vendor.Whole.Dec23.DeuringBridge.DeuringEnd
 import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 import Vendor.Whole.Dec23.DeuringBridge.EpochSupersingular
+import Vendor.Whole.Dec23.DeuringBridge.HasseForms
 import Vendor.Whole.Dec23.DeuringBridge.PizerRamified
 import Vendor.Whole.Dec23.ErhFill.ErhFill
 import Vendor.Whole.Dec23.FltInputs.CorrespondenceSingle

@@ -4,6 +4,7 @@ import Vendor.Whole.Dec23.DeuringBridge.EpochSupersingular
 import Vendor.Whole.Dec23.DeuringBridge.PizerRamified
 import Vendor.Whole.Dec23.DeuringBridge.CMReduction
 import Vendor.Whole.Dec23.DeuringBridge.CMReductionSeven
+import Vendor.Whole.Dec23.DeuringBridge.HasseForms
 
 #print axioms RH.OggShtuka.baseGen_comb
 #print axioms RH.OggShtuka.mem_baseOrder
@@ -137,3 +138,15 @@ import Vendor.Whole.Dec23.DeuringBridge.CMReductionSeven
 #print axioms RH.OggShtuka.jNeg3375_supersingular
 #print axioms RH.OggShtuka.cm28Epoch_supersingular
 #print axioms RH.OggShtuka.cm28Epoch_end
+#print axioms RH.OggShtuka.hasseInvariant_map
+#print axioms RH.OggShtuka.natDegree_twoTorsion_le
+#print axioms RH.OggShtuka.hasseInvariant_pow_succ
+#print axioms RH.OggShtuka.hasseInvariant_pow
+#print axioms RH.OggShtuka.isElliptic_map
+#print axioms RH.OggShtuka.hasse_eq_zero_of_noTorsion
+#print axioms RH.OggShtuka.hasse_eq_zero_iff_noTorsion
+#print axioms RH.OggShtuka.noTorsion_of_ratPointHom
+#print axioms RH.OggShtuka.hasse_cm8
+#print axioms RH.OggShtuka.hasse_cm7
+#print axioms RH.OggShtuka.hasse_f8000
+#print axioms RH.OggShtuka.hasse_f3375

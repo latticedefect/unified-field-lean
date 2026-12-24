@@ -57,7 +57,9 @@ Tom, 2026-12-23: "do you see common missing links", "can we prioritize the work 
    `54000` (`p ≡ 2 mod 3`) and `287496` (`p ≡ 3 mod 4`), through the CM endomorphism against Frobenius
    (`RH.OggShtuka.cmEpoch_supersingular`, `cmEpoch_end`), and for `j = 16581375` at the primes inert in `ℚ(√−7)`
    (`CMReductionSeven.lean`: Vélu's 7-isogeny `√−7` of `j = −3375` to its `−7` twist, then a 2-isogeny;
-   `RH.OggShtuka.cm28Epoch_supersingular`, `cm28Epoch_end`). Open: the split direction.
+   `RH.OggShtuka.cm28Epoch_supersingular`, `cm28Epoch_end`). In Hasse form (`HasseForms.lean`): supersingular exactly when
+   the Hasse invariant vanishes, so the inert halves of `RH.ClosedPolynomial.hasse_8000` and `hasse_3375` hold
+   (`RH.OggShtuka.hasse_f8000`, `hasse_f3375`). Open: the split direction.
 8. **The one-class data in `RH.GaussianShtuka` and `RH.HurwitzShtuka`.** Check whether `GaussianInt` (Euclidean in Mathlib) and
    `RH.DLadder.Four.exists_divide`/`bezout` discharge it, and wire them if they do. One ideal class and one lattice class are
    different statements; that difference is the check.
