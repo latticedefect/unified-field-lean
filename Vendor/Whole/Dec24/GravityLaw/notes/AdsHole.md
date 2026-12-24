@@ -70,9 +70,9 @@ Every target is proved with no named hypothesis.
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.AdsHole`: `Build completed successfully (10772 jobs).`
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.AdsHole`: `Build completed successfully (10772 jobs).`
 
-`check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/AdsHole.lean`:
+`scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/AdsHole.lean`:
 
 ```
 'RH.GravityLaw.AdsHole.horizon_quadric' depends on axioms: [propext, Classical.choice, Quot.sound]

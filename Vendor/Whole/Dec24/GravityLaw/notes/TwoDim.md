@@ -50,7 +50,7 @@ Anyone using `IsGeodesic` elsewhere in this folder needs the same two hypotheses
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.TwoDim` ended with `✔ [10950/10950] Built Vendor.Whole.Dec24.GravityLaw.TwoDim (6.9s)`
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.TwoDim` ended with `✔ [10950/10950] Built Vendor.Whole.Dec24.GravityLaw.TwoDim (6.9s)`
 and `Build completed successfully (10950 jobs).` No scratch computation was needed.
 
 ## Next step
@@ -58,7 +58,7 @@ and `Build completed successfully (10950 jobs).` No scratch computation was need
 The geodesic flow on the tile with reflection at the walls (item B2 of `NEEDS.md`), from `isGeodesic_iff` and the reflection
 group `RH.BilliardBound.W`. `Vendor.lean` does not import this module yet.
 
-## Axioms (`check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/TwoDim.lean`)
+## Axioms (`scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/TwoDim.lean`)
 
 ```
 'RH.GravityLaw.TwoDim.coordPartial_comm' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -20,7 +20,7 @@ read there is no wave equation on a hole; `RH.KerrCFT` has the two temperatures 
 - `GravityLaw/Horizon/Basic.lean`: `kerrBL`, `kerrInv`, `inverseMetric_kerrBL`, `eq_kerrBL_of_quad`, `kerrDomain`, `kerrExterior`.
 - `Vendor/Whole/Dec23/QueensKerr/ErgoMetric.lean`: `kerr`. `Vendor/Whole/Nov07/KerrComplexTime.lean`: `rp`, `rm`, `D`, `omp`, `omm`.
 - `Vendor/Whole/Dec14/KerrCFT/KerrCFT.lean`: `tL`, `tR`. `Vendor/Whole/Dec18/TurokCmHartnollMp/SelbergHalf.lean`: `lap`.
-- The fields are those of arXiv:1004.0996, written from memory (the paper was not opened) and checked in `scratch/KerrWave/check.sage`
+- The fields are those of arXiv:1004.0996, written from memory (the paper was not opened) and checked in `compute/sage/gravity_law/KerrWave/check.sage`
   (output `check.out`): brackets, commuting, both Casimirs, near-region split, all residuals 0.
 
 ## Targets
@@ -63,9 +63,9 @@ through `Covariance.waveOpC_pullback`, which joins it to the half-space waves.
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.KerrWave`: `Build completed successfully (10898 jobs).`
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.KerrWave`: `Build completed successfully (10898 jobs).`
 
-`check.sh …/Axioms/KerrWave.lean`:
+`scripts/lean_queue.sh …/Axioms/KerrWave.lean`:
 
 ```
 'RH.GravityLaw.KerrWave.contracted_kerr' depends on axioms: [propext, Classical.choice, Quot.sound]

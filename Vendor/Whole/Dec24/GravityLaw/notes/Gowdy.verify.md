@@ -5,9 +5,9 @@ Read in full: `Defs.lean`, `Gowdy.lean`, the twelve files of `Gowdy/`, `Axioms/G
 
 ## Compile, constructs, axioms
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.Gowdy`: `Build completed successfully (8732 jobs).`
-- `check.sh …/Axioms/Gowdy.lean`: exit 0; 34 theorems, each `[propext, Classical.choice, Quot.sound]`
-  (`scratch/Gowdy/verify/axioms.out`).
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Gowdy`: `Build completed successfully (8732 jobs).`
+- `scripts/lean_queue.sh …/Axioms/Gowdy.lean`: exit 0; 34 theorems, each `[propext, Classical.choice, Quot.sound]`
+  (`compute/sage/gravity_law/Gowdy/verify/axioms.out`).
 - `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`: none in the module's files.
 
 ## Targets

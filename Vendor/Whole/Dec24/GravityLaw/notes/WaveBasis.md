@@ -55,7 +55,7 @@ Smooth means `C^n` on the open half plane for every `n`. `s_j(1 − s_j) = ¼ + 
 was written separately and the two are not joined.
 
 ## Build
-`check.sh Vendor.Whole.Dec24.GravityLaw.WaveBasis`: `Build completed successfully (10941 jobs).` One warning in these files:
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.WaveBasis`: `Build completed successfully (10941 jobs).` One warning in these files:
 `Compact.lean:247:8`, `ContinuousLinearMap.sub_apply` deprecated.
 
 ## Axioms (`Axioms/WaveBasis.lean`)

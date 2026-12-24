@@ -1,9 +1,9 @@
 # ManyPoints: verification, third pass
 
-Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`. Outputs: `scratch/ManyPoints/verify/` (`build3.out`, `axioms3.out`, `pass3.py`, `pass3.out`). The second pass is kept
+Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`. Outputs: `compute/sage/gravity_law/ManyPoints/verify/` (`build3.out`, `axioms3.out`, `pass3.py`, `pass3.out`). The second pass is kept
 below; its paper argument is about definitions that are no longer in the module.
 
-**Build.** `check.sh Vendor.Whole.Dec24.GravityLaw.ManyPoints`: "Build completed successfully (10979 jobs).", exit 0. `check.sh .../Axioms/ManyPoints.lean`: 144 lines, all
+**Build.** `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.ManyPoints`: "Build completed successfully (10979 jobs).", exit 0. `scripts/lean_queue.sh .../Axioms/ManyPoints.lean`: 144 lines, all
 `[propext, Classical.choice, Quot.sound]`, exit 0. **Forbidden constructs**: none.
 
 | Target | Verdict | Where |
@@ -51,12 +51,12 @@ second derivatives bounded at each `n`, so that the form domain is kept) it foll
 
 # ManyPoints: verification, second pass
 
-Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`. Outputs: `scratch/ManyPoints/verify/` (`build2.out`, `axioms2.out`, `triviality.py`, `triviality.out`;
+Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`. Outputs: `compute/sage/gravity_law/ManyPoints/verify/` (`build2.out`, `axioms2.out`, `triviality.py`, `triviality.out`;
 `build.out`, `axioms.out`, `numeric.*` are from the first pass). Definitions, statements and the proofs of `Clauses`, `Continuum`, `Lattice`, `Vacuum`, `Coupled`, `Coupling`,
 `Geometry`, `HeckeState`, `StateSymmetry`, `Obstruction`, `Shift`, `WaveProducts`, `FreeEvolution` were read. For the other files the statements were read, not the proofs.
 
-**Build.** `check.sh Vendor.Whole.Dec24.GravityLaw.ManyPoints`: "Build completed successfully (10974 jobs).", exit 0.
-`check.sh .../Axioms/ManyPoints.lean`: 108 lines, all `[propext, Classical.choice, Quot.sound]`, exit 0.
+**Build.** `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.ManyPoints`: "Build completed successfully (10974 jobs).", exit 0.
+`scripts/lean_queue.sh .../Axioms/ManyPoints.lean`: 108 lines, all `[propext, Classical.choice, Quot.sound]`, exit 0.
 **Forbidden constructs** (`sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`, `extern`): none.
 
 | Target | Verdict | Where |

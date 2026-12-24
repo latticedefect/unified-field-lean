@@ -2,8 +2,8 @@
 
 Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`.
 
-- Build: `check.sh Vendor.Whole.Dec24.GravityLaw.BianchiTwo` succeeds (10938 jobs; the module was replayed from its build
-  record); two style warnings, `BianchiTwo/Bounce.lean:77`, `:84`. `check.sh …/Axioms/BianchiTwo.lean` succeeds; all 25 theorems
+- Build: `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.BianchiTwo` succeeds (10938 jobs; the module was replayed from its build
+  record); two style warnings, `BianchiTwo/Bounce.lean:77`, `:84`. `scripts/lean_queue.sh …/Axioms/BianchiTwo.lean` succeeds; all 25 theorems
   print `propext, Classical.choice, Quot.sound`.
 - Forbidden constructs in the module's files: none.
 
@@ -21,7 +21,7 @@ Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`.
 
 ## Exact check
 
-`scratch/BianchiTwo/verify/check.py`, `check.out` (sympy in Sage): the Ricci tensor from the formulas of `Defs.lean` equals the
+`compute/sage/gravity_law/BianchiTwo/verify/check.py`, `check.out` (sympy in Sage): the Ricci tensor from the formulas of `Defs.lean` equals the
 combination of the ODE residuals for a general lapse; the Taub metric has Ricci zero at the points tried, and `2k` replaced by
 `3k` does not; reflection and exponent map hold at u = 5/2, 7/5, 2, 3, 11/10. A first run printed `False` for the exponent map at
 u = 2, 3: the script divided Python integers into floats there; corrected, it holds.

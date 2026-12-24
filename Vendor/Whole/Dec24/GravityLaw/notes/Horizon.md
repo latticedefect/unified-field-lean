@@ -58,9 +58,9 @@ derived here from an integral at infinity.
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.Horizon`: `Build completed successfully (9906 jobs).`
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Horizon`: `Build completed successfully (9906 jobs).`
 
-`check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/Horizon.lean`:
+`scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/Horizon.lean`:
 
 ```
 'RH.GravityLaw.Horizon.quad_kerrBL' depends on axioms: [propext, Classical.choice, Quot.sound]

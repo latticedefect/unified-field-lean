@@ -4,14 +4,16 @@ import Vendor.Whole.Dec24.GravityLaw.DeWittWave
 /-!
 # Every Wheeler–DeWitt solution with the wall condition is made of Hecke waves
 
-* `eigen_waves`: in a Hilbert basis of Hecke waves, a function on the table with the wall condition and finite energy
-  (`IsTableFn`) that is an eigenfunction of the hyperbolic Laplacian with eigenvalue `μ` is a finite combination of the waves
+`IsTableFn f`: `f` is smooth on the whole half-plane, odd under the reflections in the walls, and `f`, its gradient and its Laplacian are
+square-integrable on the table.
+
+* `eigen_waves`: in a Hilbert basis of Hecke waves, a function with `IsTableFn` that is an eigenfunction of the hyperbolic Laplacian with eigenvalue `μ` is a finite combination of the waves
   with `s_j(1 − s_j) = μ`: there are finitely many such `j`, the other coefficients vanish, and the class of `f` is the finite sum.
-* `wdw_waves`: a separated solution `R(s) ψ(z)` of the Wheeler–DeWitt equation on the nappe whose angular part has the wall condition
-  and finite energy has a radial part that solves the radial equation of some `μ`, and its angular part is a finite combination of the
+* `wdw_waves`: a separated solution `R(s) ψ(z)` of the Wheeler–DeWitt equation on the nappe whose angular part has
+  `IsTableFn` has a radial part that solves the radial equation of some `μ`, and its angular part is a finite combination of the
   Hecke waves of eigenvalue `μ`.
 
-On the proof path: the solutions of the quantum constraint with the wall condition are the Hecke waves, not only some of them.
+On the proof path: the separated solutions of the quantum constraint with `IsTableFn` are the Hecke waves, not only some of them.
 -/
 
 set_option autoImplicit false
@@ -25,7 +27,7 @@ open MeasureTheory Set UpperHalfPlane RH.BilliardBound RH.GravityLaw.WaveBasis
 open RH.Paths.Scattering (hypLap)
 open RH.WallLattice (betaVec)
 
-/-- **An eigenfunction of the Laplacian with the wall condition is a finite combination of Hecke waves of its eigenvalue.** -/
+/-- **An eigenfunction of the Laplacian with `IsTableFn` is a finite combination of Hecke waves of its eigenvalue.** -/
 theorem eigen_waves {ι : Type} {b : HilbertBasis ι ℂ H} {ψ : ι → ℂ → ℂ} {s : ι → ℂ} {lam : ι → ℕ → ℂ}
     (hb : IsWaveBasis b ψ s lam) {f : ℂ → ℂ} (hf : IsTableFn f) {μ : ℂ} (he : ∀ z : ℍ, hypLap f z = μ * f z) :
     {j | s j * (1 - s j) = μ}.Finite ∧
@@ -59,9 +61,9 @@ theorem eigen_waves {ι : Type} {b : HilbertBasis ι ℂ H} {ψ : ι → ℂ →
   refine ((b.hasSum_repr (hf.memLp.toLp _)).unique (hasSum_sum_of_ne_finset_zero fun j hj => ?_))
   rw [hz j fun h => hj (hfin.mem_toFinset.2 h), zero_smul]
 
-/-- **A separated solution of the Wheeler–DeWitt equation with the wall condition is made of Hecke waves.** Let `F(s, x, y) =
+/-- **A separated solution of the Wheeler–DeWitt equation whose angular part has `IsTableFn` is made of Hecke waves.** Let `F(s, x, y) =
 R(s) ψ(x + iy)` be `C²` on the nappe and solve the Wheeler–DeWitt equation there, with `R` and `ψ` not identically zero, and let
-`ψ` vanish on the walls and have finite energy and square-integrable Laplacian on the table. Then for some `μ` the radial part solves
+`ψ` have `IsTableFn`. Then for some `μ` the radial part solves
 the radial equation of `μ`, and the class of `ψ` in `L²` of the tile is a finite combination of the Hecke waves of any Hilbert
 basis with `s_j(1 − s_j) = μ`. -/
 theorem wdw_waves {ι : Type} {b : HilbertBasis ι ℂ H} {ψw : ι → ℂ → ℂ} {s : ι → ℂ} {lam : ι → ℕ → ℂ}

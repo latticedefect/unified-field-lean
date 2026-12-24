@@ -2,7 +2,7 @@
 
 Namespace `RH.GravityLaw.BianchiTwo`. Files: `BianchiTwo.lean` (the joined statement), `BianchiTwo/Metric.lean`,
 `BianchiTwo/Christoffel.lean`, `BianchiTwo/Ricci.lean`, `BianchiTwo/Taub.lean`, `BianchiTwo/Bounce.lean`,
-`Axioms/BianchiTwo.lean`; the exact computation is `scratch/BianchiTwo/ricci.py` with `ricci.out`.
+`Axioms/BianchiTwo.lean`; the exact computation is `compute/sage/gravity_law/BianchiTwo/ricci.py` with `ricci.out`.
 
 The tree's scale factors are indexed from 0, so the task's `b1, b2, b3` are `b 0, b 1, b 2`; coordinates
 `(t, x, y, z) = (x₀, x₁, x₂, x₃)`.
@@ -63,10 +63,10 @@ the iterates of `bkl`.
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.BianchiTwo`: `Build completed successfully (10938 jobs).` with two linter warnings
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.BianchiTwo`: `Build completed successfully (10938 jobs).` with two linter warnings
 (`unnecessarySeqFocus`, `Bounce.lean:77`, `:84`).
 
-`check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/BianchiTwo.lean`:
+`scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/BianchiTwo.lean`:
 
 ```
 'RH.GravityLaw.BianchiTwo.quad_bianchiTwo' depends on axioms: [propext, Classical.choice, Quot.sound]

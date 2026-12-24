@@ -1,7 +1,7 @@
 # Kasner: notes
 
 Files: `Kasner.lean` (joins), `Kasner/Bianchi.lean` (Bianchi I, the Einstein–Hilbert density), `Kasner/Epochs.lean` (Kasner),
-`Axioms/Kasner.lean`, `scratch/Kasner/bianchi.py` with `bianchi.out`. Namespace `RH.GravityLaw.Kasner`.
+`Axioms/Kasner.lean`, `compute/sage/gravity_law/Kasner/bianchi.py` with `bianchi.out`. Namespace `RH.GravityLaw.Kasner`.
 
 ## Searched
 
@@ -51,7 +51,7 @@ by zero and gives `0`, whose exponents `(0, 1, 0)` are out of order (`bkl_one`),
   `b(t) = c + t v` with `dewitt v = 0`. For all times they are the null geodesics of `dewittMetric`.
 - Target 5: the constant is `+1`: `√|det g| R = d/dt (2 e^(∑ b) (∑ b')/N) + (e^(∑ b)/N) dewitt(b')`, equivalently
   `−2 (e^(∑ b)/N)(b₀'b₁' + b₁'b₂' + b₂'b₀')` for the last term.
-- `scratch/Kasner/bianchi.py` (run with `sage -python`) computes the Ricci tensor from the definitions of `Defs.lean`; differences from
+- `compute/sage/gravity_law/Kasner/bianchi.py` (run with `sage -python`) computes the Ricci tensor from the definitions of `Defs.lean`; differences from
   the formulas above, as printed in `bianchi.out`:
 
 ```
@@ -67,8 +67,8 @@ Kasner Rjj [p0*(p0 + p1 + p2 - 1), p1*(p0 + p1 + p2 - 1), p2*(p0 + p1 + p2 - 1)]
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.Kasner`: `Build completed successfully (10932 jobs).`, exit 0.
-`check.sh …/Axioms/Kasner.lean`, exit 0:
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Kasner`: `Build completed successfully (10932 jobs).`, exit 0.
+`scripts/lean_queue.sh …/Axioms/Kasner.lean`, exit 0:
 
 ```
 'RH.GravityLaw.Kasner.bianchiOne_isLorentzianAt' depends on axioms: [propext, Classical.choice, Quot.sound]

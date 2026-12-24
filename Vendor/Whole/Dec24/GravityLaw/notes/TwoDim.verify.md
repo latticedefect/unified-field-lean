@@ -6,8 +6,8 @@ their definitions (LadderGap, OpenAI's `Metric.lean`, `hypLap`, `tile`, `table`,
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.TwoDim`: `Build completed successfully (10950 jobs).`, exit 0.
-`check.sh .../Axioms/TwoDim.lean`: exit 0, 44 lines, each `[propext, Classical.choice, Quot.sound]`.
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.TwoDim`: `Build completed successfully (10950 jobs).`, exit 0.
+`scripts/lean_queue.sh .../Axioms/TwoDim.lean`: exit 0, 44 lines, each `[propext, Classical.choice, Quot.sound]`.
 No sorry, axiom, native_decide, unsafe, implemented_by, #eval or admit in the module's files.
 
 ## Targets
@@ -26,7 +26,7 @@ No hypothesis is a named `Prop` or contradictory; the domains are nonempty (`upp
 
 ## Independent computation
 
-`scratch/TwoDim/verify/check.sage`, from the formulas of `Defs.lean`: Ricci `= K g` and `R = 2K` at a point for a generic
+`compute/sage/gravity_law/TwoDim/verify/check.sage`, from the formulas of `Defs.lean`: Ricci `= K g` and `R = 2K` at a point for a generic
 Riemannian metric and (Ricci only) a Lorentzian one, targets 2, 3 and 5 symbolically, the geodesic equation on both families
 at a point (and a control curve that fails it), the tile's area and three triangles. All agree with the Lean's signs and factors.
 
@@ -34,7 +34,7 @@ at a point (and a control curve that fails it), the tile's area and three triang
 
 - `Geodesic.lean:14` and `:355`, and `notes/TwoDim.md` ("needs the same two hypotheses"): the counterexample
   `stepCurve` fails only the first differentiability hypothesis. Its derivative is `0` everywhere, so it satisfies the second
-  (`scratch/TwoDim/verify/Step.lean`, `stepCurve_second`, compiled). Nothing shows the second is needed. On paper it follows
+  (`compute/sage/gravity_law/TwoDim/verify/Step.lean`, `stepCurve_second`, compiled). Nothing shows the second is needed. On paper it follows
   from the others: where the velocity is not zero the equation forces both derivatives to be differentiable, the speed is
   constant on such an interval, and a derivative cannot jump to 0 at its end. That argument is not in Lean.
 - `Geodesic.lean:16`: "the free motion between two bounces" is a segment; `IsGeodesic` is over all `t : ℝ`, and no statement

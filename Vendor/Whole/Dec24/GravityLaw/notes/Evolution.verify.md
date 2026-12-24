@@ -1,9 +1,9 @@
 # Evolution: check of the statements
 
 ## Compile, constructs, axioms
-- `check.sh` on `Vendor.Whole.Dec24.GravityLaw.Evolution`: "Build completed successfully (10937 jobs)", exit 0; on `….Evolution.Metric`:
+- `scripts/lean_queue.sh` on `Vendor.Whole.Dec24.GravityLaw.Evolution`: "Build completed successfully (10937 jobs)", exit 0; on `….Evolution.Metric`:
   "Build completed successfully (10965 jobs)", exit 0. Only linter warnings, none from this module.
-- `check.sh` on `Axioms/Evolution.lean`: exit 0, 30 theorems, each `[propext, Classical.choice, Quot.sound]`.
+- `scripts/lean_queue.sh` on `Axioms/Evolution.lean`: exit 0, 30 theorems, each `[propext, Classical.choice, Quot.sound]`.
 - No sorry, axiom, native_decide, unsafe, implemented_by, extern, admit or #eval in the module's files.
 
 ## Targets
@@ -17,7 +17,7 @@
 
 The hypotheses are inhabited: `nonempty_waveFamily`, from `exists_heckeWave_seq`. No named Prop is a hypothesis.
 
-## Tests (`scratch/Evolution/verify/`)
+## Tests (`compute/sage/gravity_law/Evolution/verify/`)
 - `Restate.lean`: targets 1, 2 (sign on a mode), 5 and the spectrum's nonemptiness written out raw and closed by the module's theorems; exit 0.
 - `check.sage`, `sage.out`: residual of the reduction below 4e-14 at three points; `Ω` on a mode is `±2γ` at `s = 0.3, 1, 5`; both radial
   solutions satisfy the equation; `waveOpC_eq`'s factor `−½ s⁻²` agrees to 5e-16 at two points; `√(4π² − ¼) = 6.2633`.

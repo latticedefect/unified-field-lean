@@ -75,13 +75,13 @@ these units `x^(3/2) + 1` is the prograde formula; the retrograde one is `x^(3/2
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.KerrGeodesic`:
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.KerrGeodesic`:
 
 ```
 Build completed successfully (9936 jobs).
 ```
 
-`check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/KerrGeodesic.lean`:
+`scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/KerrGeodesic.lean`:
 
 ```
 'RH.GravityLaw.KerrGeodesic.isGeodesic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

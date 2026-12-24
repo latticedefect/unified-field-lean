@@ -69,12 +69,12 @@ bound for the limits there; `planck_average` uses its value.
 
 ## Sage
 
-`scratch/Bogoliubov/kerr_modes.py`, output `kerr_modes.out`: exact, all three differences `0` (block determinant, the wave operator of Kerr
+`compute/sage/gravity_law/Bogoliubov/kerr_modes.py`, output `kerr_modes.out`: exact, all three differences `0` (block determinant, the wave operator of Kerr
 on `e^{−iωt}R(r)S(θ)`, the radial operator with the potential `pot`).
 
 ## Build
 
-`sh Vendor/Whole/Dec24/GravityLaw/check.sh Vendor.Whole.Dec24.GravityLaw.Bogoliubov`, last lines as printed:
+`sh scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Bogoliubov`, last lines as printed:
 
 ```
 ✔ [10919/10925] Built Vendor.Whole.Dec24.GravityLaw.Bogoliubov.Planck (35s)

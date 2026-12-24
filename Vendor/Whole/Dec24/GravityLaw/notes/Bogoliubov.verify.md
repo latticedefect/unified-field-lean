@@ -2,7 +2,7 @@
 
 Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`.
 
-- Build: `check.sh Vendor.Whole.Dec24.GravityLaw.Bogoliubov`: `Build completed successfully (10925 jobs).` `check.sh .../Axioms/Bogoliubov.lean`: exit 0,
+- Build: `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Bogoliubov`: `Build completed successfully (10925 jobs).` `scripts/lean_queue.sh .../Axioms/Bogoliubov.lean`: exit 0,
   44 theorems, each `[propext, Classical.choice, Quot.sound]`.
 - `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`: no hit in the module's files.
 - No theorem takes a named open Prop. Hypotheses are ranges (`0 ≤ a < M`, `κ > 0`, `ω − mΩ₊ > 0`, `D > 2`), regularity, and the angular
@@ -16,7 +16,7 @@ Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`.
 | 4 | `Bogoliubov/Planck.lean:149, 238`, `Bogoliubov/Fock.lean:193, 223`, `Bogoliubov.lean:39, 49, 58, 68, 111` | ok |
 | 5 | `Bogoliubov/Rindler.lean:37, 81, 100, 126, 147, 175` | ok, in 1+1 dimensions |
 
-## Numbers (quick test, `scratch/Bogoliubov/verify/check.py`, `check.out`; not a receipt)
+## Numbers (quick test, `compute/sage/gravity_law/Bogoliubov/verify/check.py`, `check.out`; not a receipt)
 
 - `negPart (toU κ f)` by FFT in `U` against `planck_average`: 0.129277 / 0.129381, 0.121402 / 0.121436, 0.138214 / 0.138250; `posPart − negPart`
   against `kgForm`: equal to 6 digits in those three. The narrowest packet (`δ = 0.15`) gives 0.132583 / 0.137442; its `U` grid does not resolve

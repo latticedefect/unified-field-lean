@@ -146,8 +146,8 @@ bound, uniform in `n`, of `scaleL · (λ_1 − λ_0)`, which `lamN_gap` gives as
 
 ## Build and axioms
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.ManyPoints`: "Build completed successfully (10979 jobs)." Output of
-`check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/ManyPoints.lean` (144 lines):
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.ManyPoints`: "Build completed successfully (10979 jobs)." Output of
+`scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/ManyPoints.lean` (144 lines):
 
 ```
 'RH.GravityLaw.ManyPoints.orthonormal_prod' depends on axioms: [propext, Classical.choice, Quot.sound]

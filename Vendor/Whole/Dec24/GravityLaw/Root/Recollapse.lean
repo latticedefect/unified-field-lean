@@ -645,4 +645,14 @@ theorem recollapse : Recollapse := fun b t₀ hb hV => by
     show 0 ≤ -deriv (b 0) (-s) + -deriv (b 1) (-s) + -deriv (b 2) (-s)
     linarith
 
+/-- **Every vacuum Bianchi IX metric on `t < t₀` approaches the billiard.** Its volume tends to `0` as `t → −∞`, it grows at some time `t₁`,
+and every sequence of rescalings toward the singularity has a subsequence with a limit in the sense of `BlowLimit`, to which `approach`
+applies. -/
+theorem every_vacuum_approaches {b : Fin 3 → ℝ → ℝ} {t₀ : ℝ} (hb : ∀ i, ContDiffOn ℝ 2 (b i) (Iio t₀))
+    (hV : IsVacuum (mixmasterMetric b) (eulerSlab (Iio t₀))) : Tendsto (fun t => ∑ i, b i t) atBot atBot ∧
+      ∃ t₁ < t₀, 0 < ∑ i, deriv (b i) t₁ ∧ ∀ ℓ : ℕ → ℝ, Tendsto ℓ atTop atTop →
+        ∃ φ : ℕ → ℕ, StrictMono φ ∧ ∃ X, BlowLimit b t₁ (ℓ ∘ φ) X := by
+  obtain ⟨t₁, ht₁, h1⟩ := recollapse b t₀ hb hV
+  exact ⟨singular_of_recollapse recollapse hb hV, t₁, ht₁, h1, (approach hb hV ht₁ h1).2.2.1⟩
+
 end RH.GravityLaw.Root

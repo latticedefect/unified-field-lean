@@ -24,7 +24,9 @@ open RH.GravityLaw.Root
 #print axioms const_vacuum
 #print axioms exists_wavy_in_table
 #print axioms GowdyField.weyl_add
-#print axioms GowdyField.Clauses.decoupling_of_causal
+#print axioms GowdyField.Clauses.commute_late
+#print axioms GowdyField.IsLimit.evolution
+#print axioms wavy_vacuum_in_table
 #print axioms CircleTheory.Reconstructs.realTime
 #print axioms lat_reconstructs
 #print axioms frozen_flow
@@ -36,3 +38,13 @@ open RH.GravityLaw.Root
 #print axioms gRen_eps
 #print axioms gRen_decouples
 #print axioms exists_separating
+#print axioms recollapse
+#print axioms every_vacuum_approaches
+#print axioms exists_solves
+#print axioms Sys.exists_flow
+#print axioms coup_exists
+#print axioms ham_dom
+#print axioms exists_latticeFlow
+#print axioms exists_gowdyFlow
+#print axioms freeFlow_waves
+#print axioms flow_decouples

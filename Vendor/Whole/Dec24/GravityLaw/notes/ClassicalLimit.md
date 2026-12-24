@@ -36,7 +36,7 @@ How the two values are shown nonzero, all in Lean:
    (`arr_zero_one`, `hasSum_arr_row_one`, where the pole of zeta leaves the constant). By the rigidity, real and imaginary parts vanish on `[0, 1]`, and
    a power series vanishing on a segment is zero (`eq_zero_of_fn`).
 
-The numbers of the first check (`scratch/ClassicalLimit/verify/poles.out`, `colloc.out`: residues -0.81421 at `1/2`, 0.86726 at `0`) agree in sign with
+The numbers of the first check (`compute/sage/gravity_law/ClassicalLimit/verify/poles.out`, `colloc.out`: residues -0.81421 at `1/2`, 0.86726 at `0`) agree in sign with
 `(1/2) detE(-1)(1/2)` and `-(1/2) detE(1)(0)`; the Lean does not compute the values, only that they are not zero.
 
 ### 3, what is proved and what is missing
@@ -78,7 +78,7 @@ these files.
    (`WeylLaw.weyl_of_waveBasis`) on the waves and the periodic-point bounds (`summable_mult`) on the orbits.
 
 The constants of `oddKernel`, which an earlier version recognised from a fit, come out of the integrals unchanged. The earlier numerical test
-(`scratch/ClassicalLimit/odd_trace.py`, `verify/trace_exact.py`: 57 eigenvalues, 75 orbits, largest residual 2.0e-5 on 185 Gaussians) agrees.
+(`compute/sage/gravity_law/ClassicalLimit/odd_trace.py`, `verify/trace_exact.py`: 57 eigenvalues, 75 orbits, largest residual 2.0e-5 on 185 Gaussians) agrees.
 
 ## Defects of the check, and what was done
 
@@ -124,11 +124,11 @@ Reused by import:
 
 ## Build and axioms
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.ClassicalLimit`: `Build completed successfully (11016 jobs).` No `sorry`, `axiom`, `native_decide`,
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.ClassicalLimit`: `Build completed successfully (11016 jobs).` No `sorry`, `axiom`, `native_decide`,
 `unsafe`, `implemented_by` or `#eval` in the files. New files this pass: `ClassicalLimit/FredholmKer.lean`, `GaussRigid.lean`, `Poles.lean`,
 `QueLimits.lean`.
 
-`check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/ClassicalLimit.lean` (output also in `scratch/ClassicalLimit/axioms3.out`):
+`scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/ClassicalLimit.lean` (output also in `compute/sage/gravity_law/ClassicalLimit/axioms3.out`):
 
 ```
 'RH.GravityLaw.ClassicalLimit.waves_and_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]

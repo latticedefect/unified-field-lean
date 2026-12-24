@@ -56,7 +56,7 @@ Use `equations_coordinate_free` / `isVacuum_pullback_iff` to carry a hole's vacu
 writing the second metric as `pullback φ` of the first on an explicit `U`.
 
 ## Build, as printed
-`sh check.sh Vendor.Whole.Dec24.GravityLaw.Covariance`: `Build completed successfully (2241 jobs).`
+`sh scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Covariance`: `Build completed successfully (2241 jobs).`
 
 ## Axioms, as printed
 ```

@@ -1,12 +1,12 @@
 # Calculus: verification
 
 Read in full: `Defs.lean`, `Calculus.lean`, `Calculus/{Partial,Curvature,Diagonal}.lean`, `Axioms/Calculus.lean`, `notes/Calculus.md`.
-Scratch: `scratch/Calculus/verify/`.
+Scratch: `compute/sage/gravity_law/Calculus/verify/`.
 
 ## Build, axioms, forbidden constructs
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.Calculus`: `Build completed successfully (2272 jobs).`, exit 0 (`build.out`).
-- `check.sh …/Axioms/Calculus.lean`: exit 0, 91 theorems, each `[propext, Classical.choice, Quot.sound]` (`axioms.out`).
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Calculus`: `Build completed successfully (2272 jobs).`, exit 0 (`build.out`).
+- `scripts/lean_queue.sh …/Axioms/Calculus.lean`: exit 0, 91 theorems, each `[propext, Classical.choice, Quot.sound]` (`axioms.out`).
   The 91 names are exactly the public theorems of the three files; the 4 private ones (`Diagonal.lean:195-212`) are used by
   `ricci_diagExp`, which is listed.
 - No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`.

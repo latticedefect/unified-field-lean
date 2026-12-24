@@ -2,7 +2,7 @@
 
 Vacuum Bianchi IX: the mixmaster equations from the Ricci tensor, the table and its group, the approach to the singularity.
 Files: `BianchiNine.lean` (joins), `BianchiNine/{Frame,Metric,Su2,Vacuum,Walls,Flow,Decay,Slow,SharpWall,Limit,Billiard,Approach,Existence,Realise,HalfPlane,Cusp,VolTime,Cone,Equal,Attractor}.lean`,
-`Axioms/BianchiNine.lean`, `scratch/BianchiNine/{ricci,recollapse}.py` with their `.out`. Namespace `RH.GravityLaw.BianchiNine`.
+`Axioms/BianchiNine.lean`, `compute/sage/gravity_law/BianchiNine/{ricci,recollapse}.py` with their `.out`. Namespace `RH.GravityLaw.BianchiNine`.
 
 ## Searched
 
@@ -39,7 +39,7 @@ Coordinates `(t, θ, φ, ψ)`, `σ¹ = cos ψ dθ + sin ψ sin θ dφ`, `σ² = 
 - `bᵢ'' = ½((e^(2 bⱼ) − e^(2 b_k))² − e^(4 bᵢ))`, which is `−½ ∑ⱼ G^{ij} ∂ⱼV`, `G` the DeWitt metric;
 - `dewitt(b') + V = 0`, `V = ½ ∑ e^(4 bᵢ) − ∑_{i<j} e^(2(bᵢ + bⱼ))`, the potential of the target.
 
-For a general lapse the right sides carry `N²/e^(2 ∑ b)`, and `bⱼ'(∑ b' − N'/N)` is added to `bⱼ''`. `scratch/BianchiNine/ricci.py` compares the Ricci tensor from the
+For a general lapse the right sides carry `N²/e^(2 ∑ b)`, and `bⱼ'(∑ b' − N'/N)` is added to `bⱼ''`. `compute/sage/gravity_law/BianchiNine/ricci.py` compares the Ricci tensor from the
 definitions with these components at one point, for explicit `N`, `bᵢ`, to 40 digits; as printed:
 
 ```
@@ -84,7 +84,7 @@ def Recollapse : Prop :=
 ```
 
 It would remove the hypothesis `0 < ∑ b'(t₁)`: a volume that never grows on `t < t₀` is an expansion without end toward `t → −∞`, and such a solution has no singularity of zero volume there.
-The literature's statement is Lin and Wald's recollapse theorem for Bianchi IX (Phys. Rev. D 40, 1989; cited from memory, not looked up). Quick test (`scratch/BianchiNine/recollapse.py`: 300 random expanding
+The literature's statement is Lin and Wald's recollapse theorem for Bianchi IX (Phys. Rev. D 40, 1989; cited from memory, not looked up). Quick test (`compute/sage/gravity_law/BianchiNine/recollapse.py`: 300 random expanding
 data; then one solution toward the singularity, to compare with `attractor`), as printed:
 
 ```
@@ -111,8 +111,8 @@ t = -3000: n0n1 = 9.809e-69, n1n2 = 1.705e-163, n2n0 = 3.694e-175, constraint 4.
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.BianchiNine`: `Build completed successfully (10967 jobs).`
-`check.sh …/Axioms/BianchiNine.lean`, exit 0:
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.BianchiNine`: `Build completed successfully (10967 jobs).`
+`scripts/lean_queue.sh …/Axioms/BianchiNine.lean`, exit 0:
 
 ```
 'RH.GravityLaw.BianchiNine.christoffel_unique' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -62,7 +62,7 @@ No named Prop is left as a hypothesis.
 3. `mpMap` takes the hole's coordinates to these, with primitives of `μ r/(Π − μ r)` and `−a_j Π/((r² + a_j²)(Π − μ r))` on an interval of `r`;
    its inverse comes from the inverse function theorem, and `Covariance` carries the equations back.
 
-Quick test before the Lean: `scratch/MyersPerryVacuum/ks_check.py`, output `ks_check.out`: the four flat-space identities at one
+Quick test before the Lean: `compute/sage/gravity_law/MyersPerryVacuum/ks_check.py`, output `ks_check.out`: the four flat-space identities at one
 random point each for `n = 1, 2, 3, 4`, 60 digits, finite differences; largest residual 3.7e-27.
 
 ## Next step
@@ -73,7 +73,7 @@ random point each for `n = 1, 2, 3, 4`, 60 digits, finite differences; largest r
 
 ## Build, as printed
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.MyersPerryVacuum`: `Build completed successfully (10840 jobs).`
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.MyersPerryVacuum`: `Build completed successfully (10840 jobs).`
 
 ## Axioms, as printed
 

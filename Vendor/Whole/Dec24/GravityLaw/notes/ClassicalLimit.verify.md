@@ -3,12 +3,12 @@
 Read: `ClassicalLimit.lean`, `ClassicalLimit/QueLimits.lean`, `ClassicalLimit/FredholmKer.lean`, `Axioms/ClassicalLimit.lean`, `Defs.lean`,
 `WaveBasis.lean` and `notes/ClassicalLimit.md` in full; parts of the proofs in `Poles.lean` and `GaussRigid.lean`; in the other files of
 `ClassicalLimit/` every docstring, definition and theorem statement, not the proofs, which are left to the kernel.
-Scratch and outputs: `scratch/ClassicalLimit/verify/`.
+Scratch and outputs: `compute/sage/gravity_law/ClassicalLimit/verify/`.
 
 ## Build
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.ClassicalLimit`: `Build completed successfully (11016 jobs)`, no error (`build3.out`).
-- `check.sh Axioms/ClassicalLimit.lean`: 58 theorems, each `[propext, Classical.choice, Quot.sound]` (`axioms3.out`).
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.ClassicalLimit`: `Build completed successfully (11016 jobs)`, no error (`build3.out`).
+- `scripts/lean_queue.sh Axioms/ClassicalLimit.lean`: 58 theorems, each `[propext, Classical.choice, Quot.sound]` (`axioms3.out`).
 - No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`. The search hits only the word "partial" in docstrings.
 
 ## Verdicts

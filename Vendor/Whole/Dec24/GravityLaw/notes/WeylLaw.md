@@ -48,7 +48,7 @@ The strip `0 ≤ x < ½` is cut into squares of side `1/(2M)`; `Λ` bounds the e
 
 ## Build
 
-`check.sh` on the modules: `Build completed successfully (10956 jobs)` for `…WeylLaw` and `…WeylLaw.OnTable`.
+`scripts/lean_queue.sh` on the modules: `Build completed successfully (10956 jobs)` for `…WeylLaw` and `…WeylLaw.OnTable`.
 
 Axioms (`Axioms/WeylLaw.lean`, as printed):
 

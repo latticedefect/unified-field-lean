@@ -1,9 +1,9 @@
 # Linearised: check
 
-Build: `check.sh Vendor.Whole.Dec24.GravityLaw.Linearised` completes (2929 jobs). `Axioms/Linearised.lean` prints 42 theorems,
+Build: `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Linearised` completes (2929 jobs). `Axioms/Linearised.lean` prints 42 theorems,
 each on `[propext, Classical.choice, Quot.sound]`. No forbidden construct in the module's files.
 
-Scratch: `scratch/Linearised/verify/Check.lean` (compiles) and `check.py` with `check.out`. These are quick tests, not receipts.
+Scratch: `compute/sage/gravity_law/Linearised/verify/Check.lean` (compiles) and `check.py` with `check.out`. These are quick tests, not receipts.
 
 | target | theorem | verdict |
 |---|---|---|

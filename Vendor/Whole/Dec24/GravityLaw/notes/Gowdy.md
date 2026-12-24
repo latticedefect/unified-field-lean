@@ -17,7 +17,7 @@ notes and two paper sources under `scratch_rescue_2026-12-24`, matched by `belin
 - `TwoDim/Geodesic.lean`: `isGeodesic_halfPlane_iff`, `isGeodesic_iff`, `geodesic_dist` (on `LadderGap`'s
   `verticalPoint`, `circlePoint`).
 
-Sage: `scratch/Gowdy/gowdy_ricci.sage` (output `gowdy_ricci.out`) computes the Ricci tensor from the formulas of `Defs.lean`
+Sage: `compute/sage/gravity_law/Gowdy/gowdy_ricci.sage` (output `gowdy_ricci.out`) computes the Ricci tensor from the formulas of `Defs.lean`
 over a jet ring; `gen_lean.sage` prints the Lean tables `gam`, `gamT`, `gamX`.
 
 ## Targets
@@ -62,7 +62,7 @@ point where it is nearly attained `a − b` is nearly `0` on the whole backward 
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.Gowdy`:
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Gowdy`:
 
 ```
 ✔ [8731/8732] Built Vendor.Whole.Dec24.GravityLaw.Gowdy.Example (4.2s)

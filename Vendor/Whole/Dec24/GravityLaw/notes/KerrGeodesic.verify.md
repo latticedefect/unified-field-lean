@@ -3,8 +3,8 @@
 All files of the module, `Defs.lean`, `Horizon/Basic.lean`, `Horizon/Ingoing.lean` (to the tortoise coordinate) and the note were read.
 Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`.
 
-- Build: `check.sh Vendor.Whole.Dec24.GravityLaw.KerrGeodesic` printed `Build completed successfully (9936 jobs).`, no error.
-- Axioms: `check.sh .../Axioms/KerrGeodesic.lean` printed 44 theorems, each `[propext, Classical.choice, Quot.sound]`.
+- Build: `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.KerrGeodesic` printed `Build completed successfully (9936 jobs).`, no error.
+- Axioms: `scripts/lean_queue.sh .../Axioms/KerrGeodesic.lean` printed 44 theorems, each `[propext, Classical.choice, Quot.sound]`.
 - Forbidden constructs (sorry, axiom, native_decide, unsafe, implemented_by, #eval, admit): no hit in the module's files, comments included.
 
 ## Targets
@@ -33,7 +33,7 @@ Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`.
 
 ## Numbers
 
-Quick test `scratch/KerrGeodesic/verify/check.py`, output `check.out`; Christoffel symbols by the formula of `Defs.lean`, `M = 1`:
+Quick test `compute/sage/gravity_law/KerrGeodesic/verify/check.py`, output `check.out`; Christoffel symbols by the formula of `Defs.lean`, `M = 1`:
 
 - Principal rays at `a = 0.6, −0.6, 1, 1.3`, both signs, three radii: null to 5e-14; residual of the geodesic equation at most 3e-7
   (finite difference of the velocity).

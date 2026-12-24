@@ -4,8 +4,8 @@ Paths are under `Vendor/Whole/Dec24/GravityLaw/`. Read: `Defs.lean`, `BianchiNin
 
 ## Compile, axioms, scan
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.BianchiNine`: `Build completed successfully (10967 jobs).`, exit 0.
-- `check.sh …/Axioms/BianchiNine.lean`: exit 0; 77 `#print axioms`, 77 lines `[propext, Classical.choice, Quot.sound]`, no other.
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.BianchiNine`: `Build completed successfully (10967 jobs).`, exit 0.
+- `scripts/lean_queue.sh …/Axioms/BianchiNine.lean`: exit 0; 77 `#print axioms`, 77 lines `[propext, Classical.choice, Quot.sound]`, no other.
 - `sorry, axiom, native_decide, unsafe, implemented_by, #eval, admit, extern, partial def`: no hit.
 
 ## Targets
@@ -31,7 +31,7 @@ covered by `attractor` only through `nᵢnⱼ → 0`; no theorem says that the v
 
 ## Numerical test
 
-`scratch/BianchiNine/verify/follow.py`, output `follow.out`: three solutions in volume time, against the `ConeBilliard` from the same point and velocity on `l ∈ [1, 4]`. The largest difference falls from up
+`compute/sage/gravity_law/BianchiNine/verify/follow.py`, output `follow.out`: three solutions in volume time, against the `ConeBilliard` from the same point and velocity on `l ∈ [1, 4]`. The largest difference falls from up
 to 0.41 at `L ≤ 256` to 0.0004–0.026 at `L = 1024, 2048`; `sup nᵢnⱼ` goes from 1e-6 to below 1e-200. The constraint is imposed after each step of 2 in the volume time; without that the integration broke down.
 Ideal billiards, 20000 bounces each from four directions: least `−dewitt` at `∑ X = 1` between 6e-8 and 4e-6. Nothing contradicts the statements.
 

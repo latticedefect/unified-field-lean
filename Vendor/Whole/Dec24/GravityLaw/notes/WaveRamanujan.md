@@ -3,7 +3,7 @@
 Namespace `RH.GravityLaw.WaveRamanujan`. Files: `WaveRamanujan.lean` (root, `wave_door`), `WaveRamanujan/Door.lean`,
 `WaveRamanujan/MultOne.lean`, `WaveRamanujan/MultOneFull.lean`, `WaveRamanujan/Zeros.lean`, `WaveRamanujan/SymSq.lean`,
 `WaveRamanujan/Erh.lean`, `WaveRamanujan/ZeroFree.lean`, `Axioms/WaveRamanujan.lean`.
-`sh check.sh Vendor.Whole.Dec24.GravityLaw.WaveRamanujan`: `Build completed successfully (16563 jobs).`
+`sh scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.WaveRamanujan`: `Build completed successfully (16563 jobs).`
 Not yet in `Vendor.lean` (not mine to edit).
 
 ## Searched
@@ -122,7 +122,7 @@ the tree's inputs: `wave_L_inputs` gives the Rankin–Selberg series with its si
 `ShimuraMellin.lean`, `RankinTheta.lean`) but not Shimura's theta integral for `L(Sym²)`, which is the route to holomorphy at
 the zeros of `ξ`. The zero-free half planes are now proved (`zeros_in_strip`).
 
-## Axioms (`sh check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/WaveRamanujan.lean`, exit 0)
+## Axioms (`sh scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/WaveRamanujan.lean`, exit 0)
 ```
 'RH.GravityLaw.WaveRamanujan.unterberger84_iff_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.WaveRamanujan.unterberger84_iff_symTrivial'' depends on axioms: [propext, Classical.choice, Quot.sound]

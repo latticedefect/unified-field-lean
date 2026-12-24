@@ -3,8 +3,8 @@
 Read in full: `Defs.lean`, `Covariance.lean`, `Covariance/{Calculus,Curvature,Fields}.lean`, `Axioms/Covariance.lean`, `notes/Covariance.md`.
 
 ## Compile, axioms, forbidden constructs
-- `check.sh Vendor.Whole.Dec24.GravityLaw.Covariance`: `Build completed successfully (2241 jobs).`
-- `check.sh …/Axioms/Covariance.lean`: exit 0; all 22 theorems print `[propext, Classical.choice, Quot.sound]`.
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Covariance`: `Build completed successfully (2241 jobs).`
+- `scripts/lean_queue.sh …/Axioms/Covariance.lean`: exit 0; all 22 theorems print `[propext, Classical.choice, Quot.sound]`.
 - sorry, axiom, native_decide, unsafe, implemented_by, #eval, admit: none.
 
 ## Hypotheses
@@ -26,7 +26,7 @@ The Lean examples are flat; the Sage test below uses a metric with nonzero Ricci
 | 4e quad | Covariance/Fields.lean:67 | ok; no hypothesis |
 
 ## Numerical test (quick test, not a receipt)
-`scratch/Covariance/verify/check.sage`, output `check.out`. n = 3, one rational point, exact rationals, a nonlinear φ and a metric with
+`compute/sage/gravity_law/Covariance/verify/check.sage`, output `check.out`. n = 3, one rational point, exact rationals, a nonlinear φ and a metric with
 nonzero Ricci tensor; `Defs.lean`'s formulas transcribed. Both sides agree exactly for the Christoffel (all c,i,j), Riemann (all c,k,i,j),
 Ricci, scalar, Einstein, real wave operator, geodesic residual and Lie derivative laws. Not tested numerically: waveOpC, signature, quad.
 

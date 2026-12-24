@@ -1,0 +1,21 @@
+hbar 1.0
+  N=      64  var u_i=0.6819  exp(-var/2)=0.7111  <Phi^2>/classical=0.5116
+  N=    1024  var u_i=1.1232  exp(-var/2)=0.5703  <Phi^2>/classical=0.3291
+  N=   16384  var u_i=1.5644  exp(-var/2)=0.4574  <Phi^2>/classical=0.2117
+  N=  262144  var u_i=2.0057  exp(-var/2)=0.3668  <Phi^2>/classical=0.1362
+  N= 4194304  var u_i=2.4470  exp(-var/2)=0.2942  <Phi^2>/classical=0.0876
+  power of N in <Phi^2>: -0.15915   -hbar/(2 pi)=-0.15915
+hbar 0.5
+  N=      64  var u_i=0.3409  exp(-var/2)=0.8433  <Phi^2>/classical=0.7131
+  N=    1024  var u_i=0.5616  exp(-var/2)=0.7552  <Phi^2>/classical=0.5719
+  N=   16384  var u_i=0.7822  exp(-var/2)=0.6763  <Phi^2>/classical=0.4587
+  N=  262144  var u_i=1.0029  exp(-var/2)=0.6057  <Phi^2>/classical=0.3678
+  N= 4194304  var u_i=1.2235  exp(-var/2)=0.5424  <Phi^2>/classical=0.2950
+  power of N in <Phi^2>: -0.07958   -hbar/(2 pi)=-0.07958
+hbar 0.1
+  N=      64  var u_i=0.0682  exp(-var/2)=0.9665  <Phi^2>/classical=0.9342
+  N=    1024  var u_i=0.1123  exp(-var/2)=0.9454  <Phi^2>/classical=0.8939
+  N=   16384  var u_i=0.1564  exp(-var/2)=0.9248  <Phi^2>/classical=0.8553
+  N=  262144  var u_i=0.2006  exp(-var/2)=0.9046  <Phi^2>/classical=0.8183
+  N= 4194304  var u_i=0.2447  exp(-var/2)=0.8848  <Phi^2>/classical=0.7830
+  power of N in <Phi^2>: -0.01592   -hbar/(2 pi)=-0.01592

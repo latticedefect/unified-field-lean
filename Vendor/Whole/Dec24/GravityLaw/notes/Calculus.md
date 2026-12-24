@@ -50,7 +50,7 @@ All eight are proved with no hypothesis left as a named Prop.
    `ricci_diagTime_zero`, `ricci_diagTime_self`, `ricci_diagTime_of_ne`, `ricci_diagTime_eq_zero_iff` (vacuum at `p` as
    ordinary differential equations at `x_0`).
 
-Quick test `scratch/Calculus/diag_ricci.sage` (output `diag_ricci.out`): the formula of `ricci_diagExp` against the Ricci
+Quick test `compute/sage/gravity_law/Calculus/diag_ricci.sage` (output `diag_ricci.out`): the formula of `ricci_diagExp` against the Ricci
 tensor computed from the definitions, dimensions 2 and 3 with free functions of all coordinates and dimension 4 with
 functions of `x_0`; all components agree.
 
@@ -61,7 +61,7 @@ functions of `x_0`; all components agree.
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.Calculus`: `Build completed successfully (2272 jobs).`
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Calculus`: `Build completed successfully (2272 jobs).`
 
 `Axioms/Calculus.lean`:
 

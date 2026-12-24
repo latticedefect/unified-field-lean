@@ -4,10 +4,10 @@ Files read in full: `KerrWave.lean`, `KerrWave/{Contracted,Separation,Fields,Hid
 `Axioms/KerrWave.lean`, `notes/KerrWave.md`; also `Defs.lean`, `Horizon/Basic.lean`, and the definitions `kerr`, `rp`, `rm`, `D`,
 `omp`, `omm`, `tL`, `tR`, `lap`.
 
-- Build: `check.sh Vendor.Whole.Dec24.GravityLaw.KerrWave` printed `Build completed successfully (10898 jobs).`
-- Axioms: `check.sh …/Axioms/KerrWave.lean` exits 0; 30 theorems, each `[propext, Classical.choice, Quot.sound]`.
+- Build: `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.KerrWave` printed `Build completed successfully (10898 jobs).`
+- Axioms: `scripts/lean_queue.sh …/Axioms/KerrWave.lean` exits 0; 30 theorems, each `[propext, Classical.choice, Quot.sound]`.
 - Forbidden words (sorry, axiom, native_decide, unsafe, implemented_by, #eval, admit, extern, partial def): no hit.
-- Numbers: `scratch/KerrWave/verify/check.sage`, output `check.out`. A quick test at a few points, 200 bits. The wave operator is built
+- Numbers: `compute/sage/gravity_law/KerrWave/verify/check.sage`, output `check.out`. A quick test at a few points, 200 bits. The wave operator is built
   there from the metric matrix, its inverse and Christoffel symbols. All differences are below 1e-54.
 
 | Target | Lean | Verdict |

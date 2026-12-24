@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec24.GravityLaw.Root.Wave
+import Vendor.Whole.Dec24.GravityLaw.Root.LatticeDomain
 
 /-!
 # The lattice side of the quantised Gowdy wave map
@@ -9,10 +9,11 @@ import Vendor.Whole.Dec24.GravityLaw.Root.Wave
 * `gowdy_decouples`: its eigenvalues tend, as `τ → ∞`, to those of `n + 1` uncoupled billiards; `gRen_eps`, `gRen_decouples`: the same
   with any renormalisation `Z > 0`.
 * `gRen_one`, `renormalised_one`: these are the couplings `gRen` with no renormalisation, which satisfies `Renormalised`.
-* `frozen_flow`: with couplings that do not depend on the time the evolution of `RH.GravityLaw.ManyPoints` satisfies `IsLatticeFlow`.
+* `frozen_flow`: with couplings that do not depend on the time the evolution of `RH.GravityLaw.ManyPoints` satisfies `IsLatticeFlow`;
+  `Root/LatticeFlow.lean` gives the evolution for the couplings of the Gowdy metric.
 * `exists_separating`: there are observables that distinguish the points of the table.
 
-On the proof path: the clauses of `RH.GravityLaw.Root.RootII` about the finite theories can be met, and are those of the Gowdy metric.
+On the proof path: the couplings in `RH.GravityLaw.Root.RootII` are those of the Gowdy metric.
 -/
 
 set_option autoImplicit false
@@ -111,14 +112,6 @@ section frozen
 
 variable {κ : Type*} (T : WaveSystem κ)
 
-/-- In the basis of eigenvectors the Hamiltonian multiplies the coefficients by the eigenvalues. -/
-theorem repr_ham (N : ℕ) [NeZero N] {ε : ℝ} (hε : 0 ≤ ε) (x : (ham T N hε).domain) (j : ℕ) :
-    (eigB T N hε).repr (ham T N hε x) j = (lamN T N j ε : ℂ) * (eigB T N hε).repr (x : HN N) j := by
-  obtain ⟨h, e⟩ := eigB_eigen T N hε j
-  have hs : ⟪ham T N hε ⟨eigB T N hε j, h⟩, (x : HN N)⟫_ℂ = ⟪eigB T N hε j, ham T N hε x⟫_ℂ :=
-    op_formalAdjoint _ _ ⟨eigB T N hε j, h⟩ x
-  rw [HilbertBasis.repr_apply_apply, HilbertBasis.repr_apply_apply, ← hs, e, inner_smul_left, Complex.conj_ofReal]
-
 variable (L : ℝ) (g c : ℕ → ℝ) (n : ℕ)
 
 /-- The frequencies of the evolution with the couplings `g n`, `c n`. -/
@@ -131,12 +124,13 @@ theorem frozen_flow : IsLatticeFlow T L (fun m _ => g m) (fun m _ => c m) n
   refl τ := by rw [sub_self, Evolution.flow_zero]
   comp ρ σ τ := by rw [← Evolution.flow_add]; congr 1; ring
   continuous σ x := (Evolution.continuous_flow _ _ x).comp (continuous_id.sub continuous_const)
-  schrodinger σ x F τ := by
-    obtain ⟨h, -⟩ := ham_core T (n + 1) (eps_nonneg (fun m _ => g m) n τ) F
+  schrodinger σ x f τ := by
+    obtain ⟨_, _, _, _, _, _, hdom⟩ := ham_dom T (n + 1) f
+    obtain ⟨h, -⟩ := hdom (eps_nonneg (fun m _ => g m) n τ)
     refine ⟨h, ?_⟩
     set b := eigB T (n + 1) (epsL_nonneg g n)
     set r := rate L (fun m _ => g m) (fun m _ => c m) n 0 with hr
-    set u : HN (n + 1) := cv none F
+    set u : HN (n + 1) := (f : HN (n + 1))
     set Hu : HN (n + 1) := ham T (n + 1) (epsL_nonneg g n) ⟨u, h⟩
     set l0 := lamN T (n + 1) 0 (epsL g n)
     have hH : ∀ j, b.repr Hu j = (lamN T (n + 1) j (epsL g n) : ℂ) * b.repr u j := fun j =>

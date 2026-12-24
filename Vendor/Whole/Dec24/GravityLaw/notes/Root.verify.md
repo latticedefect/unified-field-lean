@@ -1,57 +1,50 @@
-# Root: verification, second pass
+# Root: verification, third pass
 
-Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`. Read in full: `Root.lean`, the nine files of `Root/`, `Axioms/Root.lean`, `notes/Root.md`, `Defs.lean`. Read for the statements they use:
-`ManyPoints/{Lattice,Continuum,Coupling}.lean`, `Gowdy/{Ricci,Solution,Example}.lean`, `WaveBasis`, `DeWittWave/Separation.lean`, `HeckeWave`, `Bogoliubov.lean`. The other conjuncts were judged by
-their statements in part and by their own `*.verify.md`; their proofs were not read.
+Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`. Read in full: `Root.lean`, the fifteen files of `Root/`, `Axioms/Root.lean`, `notes/Root.md`, `Defs.lean`. Read for the statements they use:
+`ManyPoints/{Lattice,Coupling,Compactness}.lean`, `BianchiNine.lean`, `WaveRamanujan/Zeros.lean`, `Bogoliubov.lean`, `KerrWave.lean` (in part). The other conjuncts of `RootI` and `KerrPath` were judged
+from their own `*.verify.md` and the earlier passes; their proofs were not read again.
 
 ## Compile, constructs, axioms
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.Root`: `Build completed successfully (16872 jobs).` (replayed from the build record).
-- `check.sh …/Axioms/Root.lean`: 30 lines, each `[propext, Classical.choice, Quot.sound]`.
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Root`: `Build completed successfully (16878 jobs).`
+- `scripts/lean_queue.sh …/Axioms/Root.lean`: 42 lines, each `[propext, Classical.choice, Quot.sound]`.
 - `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`: none.
 
 ## Targets
 
 | # | Lean | Verdict |
 |---|---|---|
-| 1 | `RootI` (`Root/Path.lean:66`) | ok |
-| 1b | `rootI_conditional` (`Root/OpenInputs.lean:75`) | conditional, as the target asks, on seven Props |
-| 2 | `OpenInputs` (`Root/OpenInputs.lean:38`) | ok as a list; its field `whole_metric` is `RootII`, see 3 |
-| 3 | `RootII` (`Root/Theory.lean:75`) | **weakened** (nearest label: a stated Prop, not proved, two of whose clauses do not fit the lattice theory they are about) |
-| 4 | `KerrPath` (`Root/Kerr.lean:56`) | ok |
+| 1 | `RootI` (`Root/Path.lean:70`) | ok, 45 conjuncts, no hypothesis |
+| 1b | `rootI_conditional` (`Root/OpenInputs.lean:71`) | conditional, as the target asks, on six Props |
+| 2 | `OpenInputs` (`Root/OpenInputs.lean:37`) | ok as a list of 8 fields; `whole_metric` is `RootII`, see 3; `DedekindFactor` is left out, and the docstring says so |
+| 3 | `RootII` (`Root/Theory.lean:78`) | **weakened** (a stated Prop, not proved; its evolution clause has no content) |
+| 4 | `KerrPath` (`Root/Kerr.lean:56`) | ok, 35 conjuncts, no hypothesis |
+| — | `recollapse`, `every_vacuum_approaches` (`Root/Recollapse.lean:622,651`) | ok; the hypotheses are met by `BianchiNine.exists_unequal` |
+| — | `exists_gowdyFlow`, `flow_decouples` (`Root/LatticeFlow.lean:72,242`) | ok; `ħ Z > 0`, `L > 0` only; finite number of points |
 
-**1.** The two gaps of the first pass are closed: `eigen_waves`, `wdw_waves` (`Root/Waves.lean:29,67`) and one family in `evolution_complete` (`Root/Complete.lean:47`). `IsWaveBasis` is inhabited by
-`exists_waveBasis`; `Re s = ½` is not a field of `HeckeWave`, so `HeckeWave.half` is a theorem.
+## Target 3, what is wrong now
 
-**3.** Repaired since the first pass: `λ` and its equations, one theory with both a propagator and a classical limit, couplings fixed. What is wrong now:
+1. **The unitary evolution of the Gowdy field says nothing.** `H τ`, `φ τ`, `U τ σ` enter `IsLimit`, `Clauses` and `ClassicalLimit` only through `W τ = U 0 τ ∘ φ τ ∘ U τ 0` (`Root/Wave.lean:139`), and
+   the clauses on `U` itself are `U τ τ = 1` and the composition law (`:174-175`). Nothing ties `φ τ` to `φ 0` or `U` to a Hamiltonian. Proved in Lean, `compute/sage/gravity_law/Root/verify/Frozen.lean`: for any `Q` the field `frozen Q` with
+   `H τ = H 0`, `U = 1`, `φ = W` has the same `Clauses`, `IsLimit` and `ClassicalLimit` (`frozen_clauses`, `frozen_isLimit`, `frozen_classical`), and `GowdyExistence` implies the same statement with every `Q ħ` of
+   this form (`gowdyExistence_frozen`; standard axioms). So the target's "with its unitary evolution" is met by the identity. `IsLimit.evolution` (`Root/Theory.lean:124`) is `IsLimit` for `w, w'` rewritten: its
+   right side is `⟪state w, state w'⟫`. The dynamics that `RootII` does contain is in the time dependence of `W`. `CircleExistence` is not affected: there `U` is tied to the Euclidean evolution. `notes/Root.md` mentions the
+   case `U = 1`; the docstrings do not.
+2. **`Renormalised` forbids the factor that the fields need (numerical evidence in an analogue, not a proof).** `Renormalised` (`Root/Wave.lean:106-109`) asks `A ħ n v → f v` and `Z ħ n → 1` uniformly in `n`, while `Q ħ` is
+   the limit `n → ∞` at fixed `ħ`. Test C: same lattice Hamiltonian at `τ = 0`, target a circle in place of the table, `f = cos u`. The variance of one point grows like `(ħ/2π) log n`, and `⟪vac, Φ(1)² vac⟫` falls like
+   `n^(−ħ/2π)`. There the smeared field tends to `0` for every `ħ > 0`, so its exponential becomes `1`: `signal` fails, and the `ħ → 0` limit is `0`, not `f(z(τ,θ))`. An `A` within `ε` of `f` changes the field by at most `Lε sup|h|`.
+   A factor of `A` that grows with `n` is what the analogue needs, and the clause excludes it. For the table nothing is proved either way.
+3. **Decoupling.** The new clause (`Root/Wave.lean:188`) is not a formal consequence of `causal` that I could find; it says each arc is determined by the fields of its neighbourhood. That the evolution of the limit becomes that
+   of independent billiards is a theorem at each finite number of points (`flow_decouples`), with a time `T0` that depends on `n`; for the continuum field it is not stated.
 
-1. *The classical limit at the walls.* `ClassicalLimit` (`Root/Wave.lean:195`) no longer asks that the solution stays in the table, and asks for the folded solution. The lattice couples neighbours by
-   `gap = dist (z i) (z (i+1))` between points of the tile (`ManyPoints/Coupling.lean:33`), not by the distance between orbits of the reflection group. Where a solution crosses a wall at some `θ`, its fold has a
-   kink there, and this coupling pulls the kink straight. Test A below: started on the folded data the classical chain leaves the folded solution by an amount that does not shrink with the number of points
-   (control away from the walls: error to 0). The metric is in the range of the clause: `wavyP 0`, `wavyL 0` (`Gowdy/Example.lean:217`), and the same `λ` with `Q = ¼`. So the clause asks of these
-   lattices a limit that their classical motion does not have. This is numerical evidence, not a proof of `¬ RootII`.
-2. *The propagator in a fixed Hilbert space.* `IsLimit.evolution` (`Root/Wave.lean:137`) makes `U τ σ` the limit of the matrix elements of `V`, and `Clauses` makes `U` unitary and strongly continuous with
-   `U 0 0 = 1`, so `⟪vac, V(τ,0) vac⟫` must stay away from `0` for small `τ` as `n → ∞`. Test B: in the free analogue it tends to `0` at every fixed `τ > 0`. The answer in `notes/Root.md` ("on bounded
-   observables, not on the linear field") does not meet this: `evolution` speaks of `V` itself, whatever the insertions, and a rescaling of the field is not available in the clause. For the interacting lattice nothing is proved.
-3. *Decoupling.* `Clauses.decoupling` (`:170`) follows from `causal` (`Clauses.decoupling_of_causal`), so it adds nothing. That the evolution of the limit tends to that of independent billiards is not stated;
-   `gRen_decouples` says it for the eigenvalues at each fixed number of points.
-4. No Lean theorem gives a `V` for the couplings `gRen`, `cCl` that `RootII` uses; `frozen_flow` is for couplings constant in time.
+Repaired since the second pass: the classical limit is restricted to one copy of the table and `wavy_vacuum_in_table` meets its hypotheses; the decoupling clause is no longer the light cones restated; the lattice evolution for the Gowdy
+couplings exists. No clause is `True`. No contradiction was derived in Lean from `RootII`.
 
-No clause is `True`, `WaveSystem ℕ` is inhabited, and the hypotheses of `ClassicalLimit` can be met. No contradiction was derived in Lean.
+## Numbers: `compute/sage/gravity_law/Root/verify/pass3.py`, `pass3.out`
 
-**4.** Unchanged. The Planck law is for packets in the retarded time, now said in the docstring. `temperature_right`, `temperature_left` give `β²` inside a family.
+`ħ = 1`, `N = 64, 1024, 16384, 262144, 4194304`: `⟪Φ²⟫` over its classical value `0.512, 0.329, 0.212, 0.136, 0.088`; fitted power `−0.15915`, `−ħ/2π = −0.15915`. `ħ = 0.5`: `0.713 … 0.295`, power `−0.07958`. `ħ = 0.1`: `0.934 … 0.783`, power `−0.01592`.
 
-## Numbers: `scratch/Root/verify/pass2.py`, `pass2.out` (floating point, quick tests)
+## Docstrings that say more than the Lean
 
-- A. `P = f(τ) cos θ`, `Q = 0`: on `x = 0` with `u = log y` the lattice is a flat chain `u ≥ 0` with a hard wall. From `τ = 0`: at `τ = 0.25` sup error 1.12, 1.16, 1.18, 1.19, 1.20 and L¹ error 0.5326 at
-  every size for `N = 200 … 3200`; control `P + 10`: 8e-6 to 3e-8.
-- B. `|⟪vac₀, V(τ,0) vac₀⟫|` for the free modes `φ″ + e^(−2τ) w² φ = 0`, `n + 1 = 41, 161, 641, 2561`: 0.985, 0.907, 0.671, 0.202 at `τ = 0.1`; 0.546, 0.087, 5e-5, 6e-18 at `τ = 0.5`.
-- The first pass's `check.py` (ingoing Kerr `g^{rr}`, `gowdy_rate`, `gowdy_eps`, the wavy mode) still applies; these statements did not change.
-
-## Docstrings and notes that say more than the Lean
-
-- `Root/Wave.lean:191-193`, `Root/Theory.lean:19-20`: "solutions that meet the walls are included" as the classical limit; see 3.1.
-- `Root/Lattice.lean:15`: the clauses of `RootII` about the finite theories "can be met"; the flow is shown only for frozen couplings.
-- `Root/Theory.lean:16-17`, `Root/Wave.lean:93`: the renormalisation "vanishes"; the statement is `Z → 1` and `A → f`.
-- `Root/Path.lean:53-54`, `Root/Waves.lean:7-12`: "wall condition and finite energy"; `IsTableFn` also asks smoothness of every order on the whole half-plane and a square-integrable Laplacian.
-- `notes/Root.md` ("Not checked", "Next step" 2): `λ` for the wavy solution "not in Lean"; `wavyL`, `wavy_isVacuum` (`Gowdy/Example.lean:133,217`) give it for `Q = 0`, every `v`.
+- `Root/Theory.lean:17-18, 63-64, 76-77, 122-123`, `Root/Wave.lean:32-35`: a unitary evolution "that is the limit of the lattice evolutions", "they are what `U τ σ` is"; any `U` with the composition law, the identity included, will do.
+- `Root/Theory.lean:289-290`, `Root/OpenInputs.lean:54-57`: "with a unitary evolution" as part of the content; see 1.

@@ -2,13 +2,13 @@
 
 Read in full: `DeWittWave.lean`, `DeWittWave/{Geometry,Polar,Separation}.lean`, `Axioms/DeWittWave.lean`, `Defs.lean`,
 `notes/DeWittWave.md`; and the definitions used from the tree (`pairD`, `betaVec`, `hypLap`, `table`, `tile`, `Walls`, `HeckeWave`,
-`exists_heckeWave_seq`, `lap`, `β₁ β₂ β₃`). Outputs: `scratch/DeWittWave/verify/{build,axioms,check}.out`, script `check.py`.
+`exists_heckeWave_seq`, `lap`, `β₁ β₂ β₃`). Outputs: `compute/sage/gravity_law/DeWittWave/verify/{build,axioms,check}.out`, script `check.py`.
 
 ## Compile
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.DeWittWave`: `Build completed successfully (10961 jobs).`, exit 0 (the module was replayed from
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.DeWittWave`: `Build completed successfully (10961 jobs).`, exit 0 (the module was replayed from
   the existing build, whose inputs lake found unchanged). One style warning, `DeWittWave/Geometry.lean:317`.
-- `check.sh …/Axioms/DeWittWave.lean`: exit 0; 30 theorems, each `[propext, Classical.choice, Quot.sound]`.
+- `scripts/lean_queue.sh …/Axioms/DeWittWave.lean`: exit 0; 30 theorems, each `[propext, Classical.choice, Quot.sound]`.
 - `sorry|axiom|native_decide|unsafe|implemented_by|#eval|admit|extern|partial def|skipKernel` in the module's files: only the `#print axioms` lines.
 
 ## Targets

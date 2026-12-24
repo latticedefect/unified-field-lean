@@ -5,8 +5,8 @@ Verdict: **pass**. Every target is proved in full; the defects below are docstri
 
 ## Build and scan
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.MyersPerryVacuum`: `Build completed successfully (10840 jobs).`
-- `check.sh …/Axioms/MyersPerryVacuum.lean`: exit 0; 29 theorems, each `[propext, Classical.choice, Quot.sound]`.
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.MyersPerryVacuum`: `Build completed successfully (10840 jobs).`
+- `scripts/lean_queue.sh …/Axioms/MyersPerryVacuum.lean`: exit 0; 29 theorems, each `[propext, Classical.choice, Quot.sound]`.
 - No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`, `extern`, `opaque` in the module's files.
 
 ## Targets
@@ -28,7 +28,7 @@ Verdict: **pass**. Every target is proved in full; the defects below are docstri
 
 ## Numerical attempt to refute
 
-`scratch/MyersPerryVacuum/verify/ricci_check.py`, output `.out`: Ricci by the formulas of `Defs.lean` from the matrix of `mpMetric`, 60 digits,
+`compute/sage/gravity_law/MyersPerryVacuum/verify/ricci_check.py`, output `.out`: Ricci by the formulas of `Defs.lean` from the matrix of `mpMetric`, 60 digits,
 one point per case (`n = 1` outside, inside, `r < 0`; `n = 2`; `n = 3` equal, general, general inside). Largest entry 3.4e-21; a perturbed
 metric gives 3.6e-3. The length formula of the generator (`n = 1, 2, 3`, on and off the horizon) and the Kerr match with `μ = 2M`, `−a` hold to 1e-60.
 

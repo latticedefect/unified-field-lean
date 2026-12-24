@@ -62,7 +62,7 @@ module of this folder), and Mathlib's `ModularGroup.exists_smul_mem_fd`, `eq_one
   states of the wall, whose coordinates are almost all pairs `a < 0`, `b > 1` (`ae_goodEp`).
 - Ergodicity of the flow is for sets invariant under all times. Ergodicity of one time-`t` map and mixing of the flow are not
   stated.
-- `scratch/GaussErgodic/mirror.sage` (output `mirror.out`) gives the two coefficients used in `refl_vel`.
+- `compute/sage/gravity_law/GaussErgodic/mirror.sage` (output `mirror.out`) gives the two coefficients used in `refl_vel`.
 
 ## Next step
 
@@ -71,7 +71,7 @@ the statement to put next to `billiardFlow_ergodic` is that the mass of the tabl
 
 ## Axioms
 
-`sh Vendor/Whole/Dec24/GravityLaw/check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/GaussErgodic.lean`:
+`sh scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/GaussErgodic.lean`:
 
 ```
 'RH.GravityLaw.GaussErgodic.gaussP_lip' depends on axioms: [propext, Classical.choice, Quot.sound]

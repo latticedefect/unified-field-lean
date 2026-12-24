@@ -69,7 +69,7 @@ in `newton_of_isGeodesic` locally; the quantised field on `Graviton k` (row C4 o
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.Linearised`: `Build completed successfully (2929 jobs).`
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Linearised`: `Build completed successfully (2929 jobs).`
 
 `Axioms/Linearised.lean`:
 

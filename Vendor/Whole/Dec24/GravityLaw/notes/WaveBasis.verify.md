@@ -6,10 +6,10 @@ used were read (`tile`, `H`, `E`, `Hop`, `heckeOp`, `hypLap`, `lap`, `Walls`, `e
 `integral_halfPlane`).
 
 ## Compile
-- `check.sh Vendor.Whole.Dec24.GravityLaw.WaveBasis`: exit 0, `Build completed successfully (10941 jobs).` In the module's files one
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.WaveBasis`: exit 0, `Build completed successfully (10941 jobs).` In the module's files one
   warning, `Compact.lean:247:8` (deprecated `ContinuousLinearMap.sub_apply`).
-- `check.sh …/Axioms/WaveBasis.lean`: exit 0, 22 lines, each `[propext, Classical.choice, Quot.sound]`.
-- `scratch/WaveBasis/verify/Check.lean`: exit 0; `diagOp_isSelfAdjoint`, `lap_eq`, `Hop_wave` (not in `Axioms/WaveBasis.lean`): same three.
+- `scripts/lean_queue.sh …/Axioms/WaveBasis.lean`: exit 0, 22 lines, each `[propext, Classical.choice, Quot.sound]`.
+- `compute/sage/gravity_law/WaveBasis/verify/Check.lean`: exit 0; `diagOp_isSelfAdjoint`, `lap_eq`, `Hop_wave` (not in `Axioms/WaveBasis.lean`): same three.
 - Word search for `sorry axiom native_decide unsafe implemented_by #eval admit extern partial debug.skipKernelTC`: no construct.
 
 ## Targets
@@ -31,7 +31,7 @@ used were read (`tile`, `H`, `E`, `Hop`, `heckeOp`, `hypLap`, `lap`, `Walls`, `e
   the intended pairs. `Check.lean` proves the domain of `lapOpOdd` holds a pair with both entries nonzero.
 - `IsTableFn` asks for smoothness on the open half plane, so a function must extend smoothly across the walls. The target's odd functions do.
 
-## Numbers (`scratch/WaveBasis/verify/num.py`, a quick test, mpmath under Sage)
+## Numbers (`compute/sage/gravity_law/WaveBasis/verify/num.py`, a quick test, mpmath under Sage)
 - `∂/∂t kap = D (kt t)` at two points: equal to 24 digits. The mass of `kap t` at t = 0.2, 0.5, 0.9 (`mass.py`)
   is 4.674785342521e−43 each time, against `4π hb(0)` = 4.674785342825e−43, its value by hand (quadrature error 1e−10).
 - The odd wave of `R = 9.5336952613…`, coefficients solved from automorphy: `hypLap ψ/ψ = 91.1413453364 = s(1−s) = ¼ + R²`;

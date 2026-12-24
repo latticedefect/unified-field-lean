@@ -1,10 +1,10 @@
 # Friedmann: check of the statements
 
-Compiled through `check.sh`: the module builds ("Build completed successfully (9939 jobs)"); `Axioms/Friedmann.lean` exits 0. It
-prints 89 lines, one per theorem of the module, each `[propext, Classical.choice, Quot.sound]` (`scratch/Friedmann/verify/axioms.out`).
+Compiled through `scripts/lean_queue.sh`: the module builds ("Build completed successfully (9939 jobs)"); `Axioms/Friedmann.lean` exits 0. It
+prints 89 lines, one per theorem of the module, each `[propext, Classical.choice, Quot.sound]` (`compute/sage/gravity_law/Friedmann/verify/axioms.out`).
 No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval` or `admit` in the module's files.
 
-Closed formulas recomputed in Sage from the definitions of `Defs.lean` (`scratch/Friedmann/verify/check.sage`, `check.out`): Ricci,
+Closed formulas recomputed in Sage from the definitions of `Defs.lean` (`compute/sage/gravity_law/Friedmann/verify/check.sage`, `check.out`): Ricci,
 scalar, Einstein tensor, both field equations with `T = (ρ+P)uu + Pg`, the constant curvature of `γ_K`, the four (anti-)de Sitter
 metrics, the static values and the inversion. All agree.
 

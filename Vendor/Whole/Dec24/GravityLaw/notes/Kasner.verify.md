@@ -3,8 +3,8 @@
 Paths are under `Vendor/Whole/Dec24/GravityLaw/`. Statements were read against `Defs.lean`; docstrings and the fill report were not relied on.
 
 ## Compile, axioms, forbidden constructs
-- `check.sh Vendor.Whole.Dec24.GravityLaw.Kasner`: `Build completed successfully (10932 jobs).`, exit 0.
-- `check.sh Axioms/Kasner.lean`: exit 0, 32 theorems, each `[propext, Classical.choice, Quot.sound]`.
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Kasner`: `Build completed successfully (10932 jobs).`, exit 0.
+- `scripts/lean_queue.sh Axioms/Kasner.lean`: exit 0, 32 theorems, each `[propext, Classical.choice, Quot.sound]`.
 - No sorry, axiom, native_decide, unsafe, implemented_by, #eval or admit in the module (the only matches are `#print axioms`).
 - No theorem takes a named Prop as a hypothesis.
 
@@ -28,12 +28,12 @@ gives existence and uniqueness of `u ≥ 1` otherwise. Nothing else is lost.
 
 ## Not empty, not by definition
 - `ricci`, `scalarCurvature`, `IsVacuum`, `IsLorentzianAt` are those of `Defs.lean`; the closed formulas are theorems.
-- `future` is nonempty. `scratch/Kasner/verify/Check.lean` (exit 0) restates target 2 with metric and domain written out, gives the
+- `future` is nonempty. `compute/sage/gravity_law/Kasner/verify/Check.lean` (exit 0) restates target 2 with metric and domain written out, gives the
   non-static vacuum solution `b = t (2,2,-1)`, and shows `p = (1,1,1)` is not vacuum.
 - Hypotheses are `C²`, `N ≠ 0` (or `N > 0`), `I` open (and preconnected for the straight lines), `y ≠ 0`.
 
 ## Numbers
-`scratch/Kasner/verify/num.py` (output `num.out`, 0 mismatches) recomputes Ricci and scalar curvature from the index conventions of `Defs.lean`:
+`compute/sage/gravity_law/Kasner/verify/num.py` (output `num.out`, 0 mismatches) recomputes Ricci and scalar curvature from the index conventions of `Defs.lean`:
 two Bianchi I data sets, one with `N < 0`, at two times each; Kasner with `p = (1/3, -2/5, 7/4)`; vacuum at `u = -3/2, 0, 1/3, 1, 7/2` and at
 `(0,0,1)`; the gauge with null and non-null `v`; `dewitt(β)`; `pairD`. The sign and constant `+1` in target 5 agree.
 

@@ -4,8 +4,8 @@ Verdict: pass. All files were read; paths are relative to `Vendor/Whole/Dec24/Gr
 
 ## Build
 
-* `check.sh Vendor.Whole.Dec24.GravityLaw.WeylLaw` and `….WeylLaw.OnTable`: exit 0, `Build completed successfully (10956 jobs)`; the module's files were replayed from the build cache, not recompiled.
-* `check.sh Axioms/WeylLaw.lean`: exit 0; all 13 theorems print `[propext, Classical.choice, Quot.sound]`.
+* `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.WeylLaw` and `….WeylLaw.OnTable`: exit 0, `Build completed successfully (10956 jobs)`; the module's files were replayed from the build cache, not recompiled.
+* `scripts/lean_queue.sh Axioms/WeylLaw.lean`: exit 0; all 13 theorems print `[propext, Classical.choice, Quot.sound]`.
 * `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`, `extern`, `partial def`: only the `#print axioms` lines of the axioms file.
 
 ## Targets
@@ -21,7 +21,7 @@ Verdict: pass. All files were read; paths are relative to `Vendor/Whole/Dec24/Gr
 * `waveCount` (`WeylLaw.lean:36`) is `Set.ncard`, which is 0 on an infinite set; `finite_waves` rules that case out.
 * `Re s = ½` is not assumed; it is `HeckeWave.half`. The constant 1/24 comes out of the counts of modes, not out of a definition.
 
-## Numbers (`scratch/WeylLaw/verify/check.py`, `check.out`; a quick test, not a receipt)
+## Numbers (`compute/sage/gravity_law/WeylLaw/verify/check.py`, `check.out`; a quick test, not a receipt)
 
 * Finite elements for `−y²Δ` with Dirichlet walls on the tile: `r = 9.5337, 12.173, 14.3586, 16.1382, 16.6443`, the known odd level-one values (typed in from memory) to about 1e-4.
 * At `T = 1, 9, 10, 15, 20, 30, 40, 45`: `loCount ≤ N(T) ≤ upCount` for the best grid with `M ≤ 6`, both counts obey `le_loCount` and `upCount_le`, and the remainder bound holds. `N(45) = 57`, `T²/24 = 84.4`.

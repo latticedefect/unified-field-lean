@@ -71,7 +71,7 @@ What the results say:
 
 ## Build
 
-`sh Vendor/Whole/Dec24/GravityLaw/check.sh Vendor.Whole.Dec24.GravityLaw.Friedmann`:
+`sh scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Friedmann`:
 
     ✔ [9938/9939] Built Vendor.Whole.Dec24.GravityLaw.Friedmann.Solutions (5.6s)
     ✔ [9939/9939] Built Vendor.Whole.Dec24.GravityLaw.Friedmann (9.4s)

@@ -5,7 +5,7 @@ equation (the wave equation of the DeWitt metric on the three logarithmic scale 
 operator is defined as the wave operator of a metric (`RH.GravityLaw.waveOpC`); the hyperbolic Laplacian comes out of it.
 
 Files: `DeWittWave/Geometry.lean`, `DeWittWave/Polar.lean`, `DeWittWave/Separation.lean`, `DeWittWave.lean`,
-`Axioms/DeWittWave.lean`, `scratch/DeWittWave/polar.sage` with `polar.out`. Namespace `RH.GravityLaw.DeWittWave`.
+`Axioms/DeWittWave.lean`, `compute/sage/gravity_law/DeWittWave/polar.sage` with `polar.out`. Namespace `RH.GravityLaw.DeWittWave`.
 
 ## Searched and reused
 
@@ -53,7 +53,7 @@ No named `Prop` is left as a hypothesis.
   enter as a Dirichlet condition, not as a potential.
 - The exponent `s` here is the time variable of `RH.Vesica`, `dewitt β = −2s²`.
 
-## Sage (quick test, `scratch/DeWittWave/polar.out`)
+## Sage (quick test, `compute/sage/gravity_law/DeWittWave/polar.out`)
 
 ```
 polar form exact on 35 monomials: True
@@ -70,7 +70,7 @@ Hamiltonian constraint is the quadratic form `dewitt`, so that `wdwOp` is the qu
 
 ## Build and axioms
 
-`lake build Vendor.Whole.Dec24.GravityLaw.DeWittWave` through `check.sh`: `Build completed successfully (10961 jobs).`
+`lake build Vendor.Whole.Dec24.GravityLaw.DeWittWave` through `scripts/lean_queue.sh`: `Build completed successfully (10961 jobs).`
 
 ```
 exit 0

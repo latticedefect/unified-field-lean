@@ -5,11 +5,11 @@ Files read in full: `WaveRamanujan.lean`, `WaveRamanujan/{Door,Erh,MultOne,MultO
 definitions: it rests on `RH.BilliardBound.HeckeWave` (`Vendor/Whole/Dec22/HartnollAdelic/WaveCoeff.lean`).
 
 ## Compile
-- `sh check.sh Vendor.Whole.Dec24.GravityLaw.WaveRamanujan`: exit 0, `Build completed successfully (16563 jobs).`
-  (`scratch/WaveRamanujan/verify/build.out`).
-- `sh check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/WaveRamanujan.lean`: exit 0. There are 34 `#print axioms` lines, and
+- `sh scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.WaveRamanujan`: exit 0, `Build completed successfully (16563 jobs).`
+  (`compute/sage/gravity_law/WaveRamanujan/verify/build.out`).
+- `sh scripts/lean_queue.sh Vendor/Whole/Dec24/GravityLaw/Axioms/WaveRamanujan.lean`: exit 0. There are 34 `#print axioms` lines, and
   every one is `[propext, Classical.choice, Quot.sound]`. Two of them wrap over three lines
-  (`scratch/WaveRamanujan/verify/axioms.out`).
+  (`compute/sage/gravity_law/WaveRamanujan/verify/axioms.out`).
 - Forbidden scan (`sorry|axiom|native_decide|unsafe|implemented_by|admit|extern|#eval|partial def`) over the 9 Lean files:
   no hits.
 
@@ -18,7 +18,7 @@ definitions: it rests on `RH.BilliardBound.HeckeWave` (`Vendor/Whole/Dec22/Hartn
   hypothesis sets examined is contradictory.
 - The centre is right. `HeckeWave.fe` gives `Λ(w) = −Λ(2 − w)`, so the centre line is `Re w = 1` and the critical strip is
   `½ < Re w < 3/2` (Zeros.lean:29,33).
-- `euler_factor_ne_zero` (ZeroFree.lean:46). Quick test in `scratch/WaveRamanujan/verify/zerofree_check.py` (`.out`).
+- `euler_factor_ne_zero` (ZeroFree.lean:46). Quick test in `compute/sage/gravity_law/WaveRamanujan/verify/zerofree_check.py` (`.out`).
   It takes `p ∈ {2,3,5,7,11}`, `σ ∈ {1.0001, 1.1, 1.5}`, `|t| ≤ 20` and the extreme `b = ±(p+1)/√p`. The minimum of
   `|1 − b p^{−u} + p^{−2u}|` was ≥ 0.189 in every case, so it stays away from zero. This is consistent with the claim.
 - The normalisation is consistent: `b(p) = λ_p/√p` and the factor is `1 − b(p)p^{−u} + p^{−2u}`. So `(Re λ_p)² ≤ 4p`

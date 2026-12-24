@@ -1,10 +1,10 @@
 # Horizon: check of the statements
 
-Compiled through `check.sh`: `Vendor.Whole.Dec24.GravityLaw.Horizon` "Build completed successfully (9906 jobs)"; `Axioms/Horizon.lean`
+Compiled through `scripts/lean_queue.sh`: `Vendor.Whole.Dec24.GravityLaw.Horizon` "Build completed successfully (9906 jobs)"; `Axioms/Horizon.lean`
 prints 40 lines, all `[propext, Classical.choice, Quot.sound]`; ten further theorems not listed there print the same.
 Forbidden words outside comments: none (three hits of "partial" are docstrings).
 
-Scratch, `scratch/Horizon/verify/`:
+Scratch, `compute/sage/gravity_law/Horizon/verify/`:
 - `Restate.lean.txt` restates targets 1, 3, 4, 6, 7 (pullback) with the definitions written out, and
   `KerrVacuum.kerrBL = Horizon.kerrBL` by `rfl`; it compiled without error (renamed from `.lean` so the `Vendor` glob does not take it).
 - `check.py` (Sage's mpmath, 40 digits; `(M, a)` = (1, -0.6), (1, 0.7), (2, 1.9), (1, 0), one latitude each): surface-gravity limit,

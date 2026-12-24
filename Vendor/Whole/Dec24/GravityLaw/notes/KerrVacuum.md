@@ -1,7 +1,7 @@
 # KerrVacuum: Kerr solves Einstein's vacuum equations
 
 Lean, namespace `RH.GravityLaw.KerrVacuum`, root `KerrVacuum.lean`. Files under `KerrVacuum/`:
-`Jet` (partials of functions of `(r, c)`), `Tables`, `JetMetric`, `JetGamma` (written by `scratch/KerrVacuum/gen.sage`), `Attr`, `Rel`
+`Jet` (partials of functions of `(r, c)`), `Tables`, `JetMetric`, `JetGamma` (written by `compute/sage/gravity_law/KerrVacuum/gen.sage`), `Attr`, `Rel`
 (relations of the chart and the tactic `kfin`), `AlgGamma`, `AlgRiemannDef/A/B/C`, `AlgRicci` (the tables checked against the
 formulas), `Curvature`, `Vacuum`, `BoyerLindquist`, `Kretschmann` (definition and trace form for any metric), `KerrKretschmann`,
 `KretschmannChart`.
@@ -55,7 +55,7 @@ the committed text), `traces.sage` (traces of the Riemann planes, output `traces
 
 ## Build
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.KerrVacuum`: `Build completed successfully (9929 jobs).`
+`scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.KerrVacuum`: `Build completed successfully (9929 jobs).`
 
 `Axioms/KerrVacuum.lean`:
 

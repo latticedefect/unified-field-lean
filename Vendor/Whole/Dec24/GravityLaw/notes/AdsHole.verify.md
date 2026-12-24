@@ -4,8 +4,8 @@ Verdict: the module compiles, uses only the three standard axioms, and all five 
 docstrings that say more than their statements, and one gap in the results beyond the targets.
 
 ## Build
-- `check.sh Vendor.Whole.Dec24.GravityLaw.AdsHole`: `Build completed successfully (10772 jobs).` (dependencies replayed from cache).
-- `check.sh …/Axioms/AdsHole.lean`: exit 0; 53 lines, each `[propext, Classical.choice, Quot.sound]`.
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.AdsHole`: `Build completed successfully (10772 jobs).` (dependencies replayed from cache).
+- `scripts/lean_queue.sh …/Axioms/AdsHole.lean`: exit 0; 53 lines, each `[propext, Classical.choice, Quot.sound]`.
 - `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`, `extern`, `partial def`: no hit in the module's files, comments included.
 
 ## Targets
@@ -21,7 +21,7 @@ docstrings that say more than their statements, and one gap in the results beyon
    `scalarCurvature` plus the boundary term; the reference is thermal anti-de Sitter space with the circle matched on the wall. The tree's `freeEnergy` is in
    `RH.HorizonHecke` and `offShell` in `RH.HorizonFreeEnergy`; `Nov16/HawkingPage.lean` has no gravitational free energy.
 
-## Tests (`scratch/AdsHole/verify/`)
+## Tests (`compute/sage/gravity_law/AdsHole/verify/`)
 - `check.sage.py`, `check.out`: a separate implementation of the `Defs` formulas. `R_ab = c g_ab` for `d = 3..6`, `k = 1, 0, −1, 7/10`, on both sides of the
   horizon, and for BTZ in all three regions; the two BTZ surface gravities; the conical ratio; `4πLT − heat`; and the action difference at a large cutoff
   against the closed form for `n = 1, 2, 3`, `r₊` below and above `L`. All agree. (Quick test, not a receipt.)

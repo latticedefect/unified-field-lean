@@ -6,9 +6,9 @@ partial entries (`Tables.lean`, `JetGamma.lean`) were read with their lines cut;
 
 ## Build
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.KerrVacuum`: `Build completed successfully (9929 jobs).`, exit 0, no error. Lake replayed
+- `scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.KerrVacuum`: `Build completed successfully (9929 jobs).`, exit 0, no error. Lake replayed
   the last modules from its cache; it was not a clean rebuild. One warning in the module, an unused `done` (`KerrVacuum/BoyerLindquist.lean:64`).
-- `check.sh …/Axioms/KerrVacuum.lean`: exit 0; 27 theorems, each `[propext, Classical.choice, Quot.sound]`.
+- `scripts/lean_queue.sh …/Axioms/KerrVacuum.lean`: exit 0; 27 theorems, each `[propext, Classical.choice, Quot.sound]`.
 - `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`, `partial def`, `extern`, `skipKernelTC`: no hit.
 
 ## Targets
@@ -30,7 +30,7 @@ No hypothesis is a named open Prop. The antisymmetry hypothesis of `kretschmann_
 
 ## Numerical check
 
-`scratch/KerrVacuum/verify/check.py`, output `check.out`. Exact rational arithmetic; the tensors are coded from `Defs.lean`, the
+`compute/sage/gravity_law/KerrVacuum/verify/check.py`, output `check.out`. Exact rational arithmetic; the tensors are coded from `Defs.lean`, the
 metrics from the target and from `RH.QueensKerr.kerr`, and the tables are parsed from `Tables.lean`. All comparisons are equalities.
 - 4 points with arbitrary `h, h', h''`: `gT, giT, gTr, gTc, Gm, RicT, R01 … R23`, the determinant, `R = h''/S` and `R_cc` agree. The
   Ricci tensor is not zero at these points, so the vacuum statement is not true of every `h`.

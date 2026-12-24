@@ -4,7 +4,7 @@ Files read in full: `Identities.lean`, `Identities/{Riemann, Bianchi, Wave, LowD
 `notes/Identities.md`, `Defs.lean`, `Covariance/Calculus.lean`; of `Covariance/{Curvature, Fields}.lean` and
 `Calculus/Curvature.lean`, the definitions the module uses. Paths are relative to `Vendor/Whole/Dec24/GravityLaw/`.
 
-- `check.sh` on the module: `Build completed successfully (2499 jobs)`. On `Axioms/Identities.lean`: exit 0, 32 theorems,
+- `scripts/lean_queue.sh` on the module: `Build completed successfully (2499 jobs)`. On `Axioms/Identities.lean`: exit 0, 32 theorems,
   each `[propext, Classical.choice, Quot.sound]`.
 - Forbidden constructs: none (`sorry, axiom, native_decide, unsafe, implemented_by, #eval, admit, extern, partial, opaque`).
 
@@ -26,7 +26,7 @@ Hypotheses: `IsMetricOn` (Covariance/Curvature.lean:27) is `C²`, symmetric, non
 inhabited in Lean by `minkowski_isMetricOn` (LowDim.lean:223), and numerically by the curved metrics below. No named Prop,
 no hypothesis that restates a conclusion. The curvature is that of `Defs.lean` throughout.
 
-Exact test (`scratch/Identities/verify/check.sage`, `check.out`): random polynomial metrics over ℚ at a point, dimensions 2, 3
+Exact test (`compute/sage/gravity_law/Identities/verify/check.sage`, `check.out`): random polynomial metrics over ℚ at a point, dimensions 2, 3
 (Riemannian and Lorentzian, two seeds each) and 4 (Lorentzian, one). The symmetries, both Bianchi identities, `div G = 0`,
 `∂R = 2 div Ric`, `∇g = 0`, the wave form and the dimension 2 and 3 formulas hold; `div Ric ≠ 0` in each sample, so the
 divergence test is not trivial. The unit sphere in dimensions 3 and 4 has `Ric = (n − 1) g`, the sign of the `c = 2Λ/(n − 2)` formula.
