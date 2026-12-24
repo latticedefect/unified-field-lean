@@ -1,0 +1,935 @@
+check: intake/raw/plans_2026-12-24/rh_tieout_fill/scratch/statements.lean (waited 15 s, 9 GB available)
+@@ Vendor.Whole.Dec24.TieOutFill.Fill | RH.TieOutFill.leaf
+DOC The leaf `RH.Hub.Leaf`: `riemannZeta s ≠ 0` whenever `½ < Re s`. On the proof path: the root, for the statements that
+take the leaf as a hypothesis or as one side of an equivalence. 
+TYPE RH.Hub.Leaf
+@@ Vendor.Whole.Dec24.TieOutFill.Fill | RH.TieOutFill.thesisRH
+DOC RH in the thesis's form, `RH.Thesis.RiemannHypothesis`, from `RH.riemann_hypothesis` through
+`RH.Hub.mathlibRH_imp_thesisRH`. On the proof path: the root, for the statements that take RH in that form. 
+TYPE RH.Thesis.RiemannHypothesis
+@@ Vendor.Whole.Dec24.TieOutFill.Fill | RH.TieOutFill.stability
+DOC Weil's stability hypothesis, `RH.Thesis.StabilityHypothesis`: the Weil form is nonnegative on every window of every
+level `x > 1`, from the leaf through `RH.Hub.leaf_iff_stability`. On the proof path: the root read as Weil positivity, for
+the statements that take it. 
+TYPE RH.Thesis.StabilityHypothesis
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.Horn.rh_of_hornLimit.in5
+DOC The statement of `RH.TieOut.Door.Horn.rh_of_hornLimit.in5_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.Horn.rh_of_hornLimit.in5_vendored` states it. On the proof path it is `RH.TieOut.Door.Horn.rh_of_hornLimit.in5_vendored` read off the proved root.
+TYPE ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+  RH.Horn.HornLimit adm Dn Dc → RH.Horn.PositivityDescends adm Dn Dc → RH.Horn.HornBridge adm Dc
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16
+DOC The statement of `RH.TieOut.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16_vendored` read off the proved root.
+TYPE ∀ {n : ℕ} {c : RH.FillM8.BrandtCert n} {q : ℕ},
+  Nat.Prime q →
+    q ≠ 2 →
+      c.Good q →
+        ∀ (r : RH.FillM8.RamCert n),
+          r.Good c →
+            ∀ {n' : ℕ} {c' : RH.FillM8.BrandtCert n'} {q' : ℕ},
+              Nat.Prime q' →
+                q' ≠ 2 → c'.Good q' → ∀ (r' : RH.FillM8.RamCert n'), r'.Good c' → RH.WeilParity.WeilCriterion
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Thesis.GraphCasimir.casimir_im_eq_zero_iff
+DOC The statement of `RH.TieOut.Thesis.GraphCasimir.casimir_im_eq_zero_iff_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Thesis.GraphCasimir.casimir_im_eq_zero_iff_vendored` states it. On the proof path it is `RH.TieOut.Thesis.GraphCasimir.casimir_im_eq_zero_iff_vendored` read off the proved root.
+TYPE ∀ {s : ℂ}, RH.Thesis.IsNontrivialZero s → (RH.Thesis.GraphCasimir.casimir s).im = 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_340.in7
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_340.in7_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_340.in7_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_340.in7_vendored` read off the proved root.
+TYPE ∀ {θ D : ℝ},
+  1 / 2 ≤ θ → 4 * θ < D → D ≤ 4 → ∀ (t : ℝ), 1 / 2 ≤ θ → ∀ (D : ℝ), 4 * θ < D → D ≤ 4 → RH.FoldOrbits.RungDefinite D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_192.in5
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_192.in5_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_192.in5_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_192.in5_vendored` read off the proved root.
+TYPE ∀ {x₀ : ℝ},
+  1 < x₀ →
+    (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+      ∀ (s : ℂ), 1 / 2 < s.re → ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.SecondDiffDoor.rh_iff_secondDiff
+DOC The statement of `RH.TieOut.SecondDiffDoor.rh_iff_secondDiff` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.SecondDiffDoor.rh_iff_secondDiff` states it. On the proof path it is `RH.TieOut.SecondDiffDoor.rh_iff_secondDiff` read off the proved root.
+TYPE ∀ {h : ℝ}, 0 < h → RH.SecondDiffDoor.SecondDiffBounded h
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.ZQSwitch.OneWindow.rh_iff_bddBelow
+DOC The statement of `RH.TieOut.ZQSwitch.OneWindow.rh_iff_bddBelow_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.ZQSwitch.OneWindow.rh_iff_bddBelow_vendored` states it. On the proof path it is `RH.TieOut.ZQSwitch.OneWindow.rh_iff_bddBelow_vendored` read off the proved root.
+TYPE ∀ (n : ℕ),
+  2 ≤ n → ∃ m, ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 1 → m ≤ RH.Thesis.weilForm (↑n) g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four
+DOC The statement of `RH.TieOut.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four_vendored` states it. On the proof path it is `RH.TieOut.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four_vendored` read off the proved root.
+TYPE ∀ (D : ℝ), 2 < D → D < 4 → D ∉ RH.FoldOrbits.badRungs
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Hub.leaf_iff_selfAdjoint
+DOC The statement of `RH.TieOut.Hub.leaf_iff_selfAdjoint_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Hub.leaf_iff_selfAdjoint_vendored` states it. On the proof path it is `RH.TieOut.Hub.leaf_iff_selfAdjoint_vendored` read off the proved root.
+TYPE RH.Hub.SelfAdjointFace
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_9.in0
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_9.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_9.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_9.in0_vendored` read off the proved root.
+TYPE ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.FoldOrbits.NoSplit D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.ConnectLeeYang.rh_iff_realRooted_approximants
+DOC The statement of `RH.TieOut.ConnectLeeYang.rh_iff_realRooted_approximants_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.ConnectLeeYang.rh_iff_realRooted_approximants_vendored` states it. On the proof path it is `RH.TieOut.ConnectLeeYang.rh_iff_realRooted_approximants_vendored` read off the proved root.
+TYPE ∃ F,
+  (∀ (k : ℕ), Differentiable ℂ (F k)) ∧
+    (∀ (k : ℕ) (z : ℂ), F k z = 0 → z.im = 0) ∧ TendstoLocallyUniformly F RH.ConnectLeeYang.xiLine Filter.atTop
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.FoldStepChase.foldStepAt_four_iff_uniform
+DOC The statement of `RH.TieOut.FoldStepChase.foldStepAt_four_iff_uniform_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.FoldStepChase.foldStepAt_four_iff_uniform_vendored` states it. On the proof path it is `RH.TieOut.FoldStepChase.foldStepAt_four_iff_uniform_vendored` read off the proved root.
+TYPE ∃ ε, 0 < ε ∧ ∀ (T D'' : ℝ), 2 < D'' → 4 - ε < D'' → D'' ≤ 4 → RH.FoldStepChase.RungDefiniteUpTo D'' T
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.HorizonWindow.rh_iff_zero_horizons_coincide
+DOC The statement of `RH.TieOut.HorizonWindow.rh_iff_zero_horizons_coincide_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.HorizonWindow.rh_iff_zero_horizons_coincide_vendored` states it. On the proof path it is `RH.TieOut.HorizonWindow.rh_iff_zero_horizons_coincide_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → ‖2 ^ (-s)‖ = ‖2 ^ (s - 1)‖
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1
+DOC The statement of `RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1_vendored` read off the proved root.
+TYPE (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+  ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_343.in0
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_343.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_343.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_343.in0_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 1 - 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.FoldStepChase.foldStepAt_iff_abscissa
+DOC The statement of `RH.TieOut.FoldStepChase.foldStepAt_iff_abscissa_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.FoldStepChase.foldStepAt_iff_abscissa_vendored` states it. On the proof path it is `RH.TieOut.FoldStepChase.foldStepAt_iff_abscissa_vendored` read off the proved root.
+TYPE ∀ {D : ℝ}, 2 < D → D ≤ 4 → RH.FoldStepChase.ZeroFreeAbove (D / 4) → ∃ θ < D / 4, RH.FoldStepChase.ZeroFreeAbove θ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.GrossKeatingHeight.gkSplit_noBorn_iff
+DOC The statement of `RH.TieOut.GrossKeatingHeight.gkSplit_noBorn_iff` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.GrossKeatingHeight.gkSplit_noBorn_iff` states it. On the proof path it is `RH.TieOut.GrossKeatingHeight.gkSplit_noBorn_iff` read off the proved root.
+TYPE ∀ (G : RH.GrossKeatingHeight.GKType) {t₀ : G.Idx},
+  0 < G.eisCoeff t₀ →
+    ∃ cycles weight,
+      (∀ (x : ℝ) (g : ℝ → ℝ) (t : G.Idx), 0 ≤ weight x g t) ∧
+        ∀ (x : ℝ),
+          1 < x →
+            ∀ (g : ℝ → ℝ),
+              RH.Thesis.IsWindow x g →
+                RH.Thesis.poleMoment g = 0 → RH.Thesis.weilForm x g = ∑ t ∈ cycles x g, weight x g t * G.eisCoeff t
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0
+DOC The statement of `RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0_vendored` read off the proved root.
+TYPE ∃ s, RH.Thesis.Polya.RealRooted s
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Paths.Casimir.rh_iff_casimir_floor
+DOC The statement of `RH.TieOut.Paths.Casimir.rh_iff_casimir_floor_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Paths.Casimir.rh_iff_casimir_floor_vendored` states it. On the proof path it is `RH.TieOut.Paths.Casimir.rh_iff_casimir_floor_vendored` read off the proved root.
+TYPE ∀ (s : ℂ),
+  riemannZeta s = 0 →
+    (¬∃ n, s = -2 * (↑n + 1)) →
+      s ≠ 1 → (RH.Thesis.GraphCasimir.casimir s).im = 0 ∧ 1 / 4 ≤ (RH.Thesis.GraphCasimir.casimir s).re
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Connections.Wire.widen_core_iff_weilHodgeIndex
+DOC The statement of `RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex_vendored` states it. On the proof path it is `RH.TieOut.Connections.Wire.widen_core_iff_weilHodgeIndex_vendored` read off the proved root.
+TYPE RH.Paths.WeilHodge.WeilHodgeIndex
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.GrossKeatingHeight.nonempty_gkHeight_iff
+DOC The statement of `RH.TieOut.GrossKeatingHeight.nonempty_gkHeight_iff` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.GrossKeatingHeight.nonempty_gkHeight_iff` states it. On the proof path it is `RH.TieOut.GrossKeatingHeight.nonempty_gkHeight_iff` read off the proved root.
+TYPE ∀ (G : RH.GrossKeatingHeight.GKType), Nonempty (RH.GrossKeatingHeight.GKHeight G)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Plans.DoorWiden.pfLevel_iff_all_cuts
+DOC The statement of `RH.TieOut.Plans.DoorWiden.pfLevel_iff_all_cuts_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Plans.DoorWiden.pfLevel_iff_all_cuts_vendored` states it. On the proof path it is `RH.TieOut.Plans.DoorWiden.pfLevel_iff_all_cuts_vendored` read off the proved root.
+TYPE ∀ {y : ℝ},
+  1 < y →
+    ∀ (x : ℝ), y ≤ x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow y g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm x g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.TouchStep.rh_iff_stretch_residual
+DOC The statement of `RH.TieOut.TouchStep.rh_iff_stretch_residual` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.TouchStep.rh_iff_stretch_residual` states it. On the proof path it is `RH.TieOut.TouchStep.rh_iff_stretch_residual` read off the proved root.
+TYPE ∀ (n : ℕ),
+  2 ≤ n →
+    RH.Thesis.Transfer.PFLevel ↑n →
+      ∀ (g : ℝ → ℝ),
+        RH.Thesis.IsWindow (↑n + 1) g →
+          RH.Thesis.poleMoment g = 0 →
+            0 ≤ RH.TouchStep.stepResidual (RH.TouchStep.touch (↑n + 2) / RH.TouchStep.touch (↑n + 1)) n g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_266.in3
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_266.in3` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_266.in3` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_266.in3` read off the proved root.
+TYPE (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+  ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Counting.B.rh_iff_floor_ge_flips
+DOC The statement of `RH.TieOut.Counting.B.rh_iff_floor_ge_flips_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Counting.B.rh_iff_floor_ge_flips_vendored` states it. On the proof path it is `RH.TieOut.Counting.B.rh_iff_floor_ge_flips_vendored` read off the proved root.
+TYPE ∀ (x : ℝ),
+  1 < x →
+    ∀ (g : ℝ → ℝ),
+      RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.Counting.B.flipTerm x g ≤ RH.Counting.B.floorTerm g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Connections.Wire.widen_core_iff_rungMap_all
+DOC The statement of `RH.TieOut.Connections.Wire.widen_core_iff_rungMap_all_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Connections.Wire.widen_core_iff_rungMap_all_vendored` states it. On the proof path it is `RH.TieOut.Connections.Wire.widen_core_iff_rungMap_all_vendored` read off the proved root.
+TYPE ∀ (D : ℝ), 2 < D → D ≤ 4 → RH.RungRoute.RungMap D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.ZQSwitch.MagicMap.widen_core_iff_poincare
+DOC The statement of `RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare_vendored` states it. On the proof path it is `RH.TieOut.ZQSwitch.MagicMap.widen_core_iff_poincare_vendored` read off the proved root.
+TYPE ∀ {n : ℕ},
+  2 ≤ n →
+    ∀ (g : ℝ → ℝ),
+      RH.Thesis.IsWindow (↑n + 1) g →
+        RH.Thesis.poleMoment g = 0 →
+          -RH.ZQSwitch.MagicMap.rungMass n * ∫ (w : ℝ), g w ^ 2 ≤
+            RH.ZQSwitch.MagicMap.nearEnergy (Real.log (↑n + 1)) g + RH.Thesis.LevyEnergy.combEnergy (↑n) g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_192.in6
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_192.in6_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_192.in6_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_192.in6_vendored` read off the proved root.
+TYPE ∀ {x₀ : ℝ},
+  1 < x₀ →
+    (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+      ∀ (s : ℂ),
+        1 / 2 < s.re →
+          (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+            ∀ (x : ℝ),
+              2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_326.in1
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_326.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_326.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_326.in1_vendored` read off the proved root.
+TYPE (∀ (D : ℝ), 2 < D → D < 4 → RH.FoldStepChase.FoldStepAt D) → RH.FoldStepChase.FoldStepAt 4
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Paths.Shedding.leaf_iff_shed
+DOC The statement of `RH.TieOut.Paths.Shedding.leaf_iff_shed_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Paths.Shedding.leaf_iff_shed_vendored` states it. On the proof path it is `RH.TieOut.Paths.Shedding.leaf_iff_shed_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 1 / 2 < s.re → s ≠ 1 → RH.Thesis.GraphCasimir.casimir s * completedRiemannZeta₀ s ≠ 1
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.WidenCoreAttempt.cofinal_iff_riemannHypothesis
+DOC The statement of `RH.TieOut.WidenCoreAttempt.cofinal_iff_riemannHypothesis` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.WidenCoreAttempt.cofinal_iff_riemannHypothesis` states it. On the proof path it is `RH.TieOut.WidenCoreAttempt.cofinal_iff_riemannHypothesis` read off the proved root.
+TYPE RH.WidenCoreAttempt.PFCofinal
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_52.in1
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_52.in1` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_52.in1` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_52.in1` read off the proved root.
+TYPE (∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Plans.WidenPrime.PrimeStep p k) →
+  ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg
+DOC The statement of `RH.TieOut.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg_vendored` states it. On the proof path it is `RH.TieOut.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg_vendored` read off the proved root.
+TYPE ∀ (n : ℕ),
+  2 ≤ n →
+    ∀ (g : ℝ → ℝ),
+      RH.Thesis.IsWindow (↑n) g →
+        RH.Thesis.poleMoment g = 0 →
+          0 ≤
+            ((∫ (y : ℝ) in 0..Real.log ↑n,
+                  2 * Real.cosh (y / 2) *
+                    (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) y +
+                        RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) (-y)).re) +
+                RH.ConnesVSQuad.archPair (Real.log ↑n) fun y =>
+                  (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) y +
+                      RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) (-y)).re) +
+              ∑ k ∈ Finset.Icc 1 ⌊↑n⌋₊,
+                -(ArithmeticFunction.vonMangoldt k / √↑k) *
+                  (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) (Real.log ↑k) +
+                      RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) (-Real.log ↑k)).re
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_57.in1
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_57.in1` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_57.in1` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_57.in1` read off the proved root.
+TYPE (∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Plans.WidenPrime.PrimeStep p k) →
+  ∀ (n : ℕ),
+    3 ≤ n →
+      RH.Thesis.Transfer.PFLevel ↑n →
+        ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.FoldStepChase.foldStep_iff_abscissa
+DOC The statement of `RH.TieOut.FoldStepChase.foldStep_iff_abscissa_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.FoldStepChase.foldStep_iff_abscissa_vendored` states it. On the proof path it is `RH.TieOut.FoldStepChase.foldStep_iff_abscissa_vendored` read off the proved root.
+TYPE ∀ (c : ℝ), 1 / 2 < c → c ≤ 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds
+DOC The statement of `RH.TieOut.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds` states it. On the proof path it is `RH.TieOut.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds` read off the proved root.
+TYPE ∀ (t : ℝ) (ht : 0 < t),
+  ConnesGreen.canonicalNegativeSynthesis t ht ∘SL
+      ContinuousLinearMap.adjoint (ConnesGreen.canonicalNegativeSynthesis t ht) ≤
+    ConnesGreen.canonicalPositiveCovariance t ht
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Bootstrap.Kerr.rh_iff_zeros_in_gap
+DOC The statement of `RH.TieOut.Bootstrap.Kerr.rh_iff_zeros_in_gap` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Bootstrap.Kerr.rh_iff_zeros_in_gap` states it. On the proof path it is `RH.TieOut.Bootstrap.Kerr.rh_iff_zeros_in_gap` read off the proved root.
+TYPE ∀ (ρ : ℂ),
+  RH.Thesis.IsNontrivialZero ρ →
+    (RH.Bootstrap.Kerr.slitVar ρ).im = 0 ∧
+      Real.exp (-(2 * Real.arsinh 1)) ≤ (RH.Bootstrap.Kerr.slitVar ρ).re ∧
+        (RH.Bootstrap.Kerr.slitVar ρ).re ≤ Real.exp (2 * Real.arsinh 1)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Bet.photonFree_iff_S3
+DOC The statement of `RH.TieOut.Bet.photonFree_iff_S3_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Bet.photonFree_iff_S3_vendored` states it. On the proof path it is `RH.TieOut.Bet.photonFree_iff_S3_vendored` read off the proved root.
+TYPE ∀ (x : ℝ), 1 < x → RH.Bet.S3 x (RH.Bet.Tcut x)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Hammer.WidenHammer.widen_iff_dilation
+DOC The statement of `RH.TieOut.Hammer.WidenHammer.widen_iff_dilation_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Hammer.WidenHammer.widen_iff_dilation_vendored` states it. On the proof path it is `RH.TieOut.Hammer.WidenHammer.widen_iff_dilation_vendored` read off the proved root.
+TYPE ∀ (n : ℕ), 2 ≤ n → RH.Hammer.WidenHammer.DilationStep n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Bootstrap.CriticalDuality.step_iff_no_critical_below
+DOC The statement of `RH.TieOut.Bootstrap.CriticalDuality.step_iff_no_critical_below_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Bootstrap.CriticalDuality.step_iff_no_critical_below_vendored` states it. On the proof path it is `RH.TieOut.Bootstrap.CriticalDuality.step_iff_no_critical_below_vendored` read off the proved root.
+TYPE ∀ {n : ℕ},
+  2 ≤ n →
+    RH.Thesis.Transfer.PFLevel ↑n →
+      ∀ (ystar : ℝ),
+        ↑n ≤ ystar →
+          ystar < ↑n + 1 →
+            RH.Connections.NullWindow.PosAt (↑n) ystar → ¬∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Connections.Wire.widen_core_iff_li_nonneg
+DOC The statement of `RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg_vendored` states it. On the proof path it is `RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg_vendored` read off the proved root.
+TYPE ∀ (n : ℕ), 0 ≤ RH.DoorDeBruijn.LiXi.liCoeff n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.RiemannRochAttack.rr_any_eff_iff_rh
+DOC The statement of `RH.TieOut.RiemannRochAttack.rr_any_eff_iff_rh_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.RiemannRochAttack.rr_any_eff_iff_rh_vendored` states it. On the proof path it is `RH.TieOut.RiemannRochAttack.rr_any_eff_iff_rh_vendored` read off the proved root.
+TYPE ∀ (E : ℝ → (ℝ → ℝ) → Prop),
+  (∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → E x g → 0 < RH.Thesis.poleMoment g) →
+    ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → 0 < -RH.Thesis.weilForm x g → E x g ∨ E x fun w => -g w
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_382.in1
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_382.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_382.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_382.in1_vendored` read off the proved root.
+TYPE (∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Connections.WidenShell.CrossBound n) →
+  ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LeechLock.riemannHypothesis_iff_leechLock
+DOC The statement of `RH.TieOut.LeechLock.riemannHypothesis_iff_leechLock` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LeechLock.riemannHypothesis_iff_leechLock` states it. On the proof path it is `RH.TieOut.LeechLock.riemannHypothesis_iff_leechLock` read off the proved root.
+TYPE RH.LeechLock.DeltaEulerNonvanishing → RH.LeechLock.LeechLockOnLine
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.GhostParity.rh_iff_ghost_free
+DOC The statement of `RH.TieOut.GhostParity.rh_iff_ghost_free_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.GhostParity.rh_iff_ghost_free_vendored` states it. On the proof path it is `RH.TieOut.GhostParity.rh_iff_ghost_free_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), RH.Thesis.IsNontrivialZero s → RH.Thesis.Reflection.reflect s = s
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0
+DOC The statement of `RH.TieOut.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0_vendored` read off the proved root.
+TYPE ∀ (n : ℕ),
+  4 ≤ n →
+    ∀ (g : ℝ → ℝ),
+      RH.Thesis.IsWindow (↑n) g →
+        RH.Thesis.poleMoment g = 0 →
+          0 ≤
+            ((∫ (y : ℝ) in 0..Real.log ↑n,
+                  2 * Real.cosh (y / 2) *
+                    (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) y +
+                        RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) (-y)).re) +
+                RH.ConnesVSQuad.archPair (Real.log ↑n) fun y =>
+                  (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) y +
+                      RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) (-y)).re) +
+              ∑ k ∈ Finset.Icc 1 ⌊↑n⌋₊,
+                -(ArithmeticFunction.vonMangoldt k / √↑k) *
+                  (RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) (Real.log ↑k) +
+                      RH.ConnesVSQuad.convStar (fun w => ↑(g w)) (fun w => ↑(g w)) (-Real.log ↑k)).re
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_174.in5
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_174.in5` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_174.in5` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_174.in5` read off the proved root.
+TYPE ∀ {x₀ : ℝ},
+  1 < x₀ →
+    (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+      ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_337.in0
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_337.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_337.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_337.in0_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 2 / 4 < s.re → RH.Thesis.Xi.xi s ≠ 0 → 0 ≤ (logDeriv RH.Thesis.Xi.xi s).re
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LeechLock.riemannHypothesis_iff_bwLockSum
+DOC The statement of `RH.TieOut.LeechLock.riemannHypothesis_iff_bwLockSum` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LeechLock.riemannHypothesis_iff_bwLockSum` states it. On the proof path it is `RH.TieOut.LeechLock.riemannHypothesis_iff_bwLockSum` read off the proved root.
+TYPE RH.LeechLock.BWLockSumOnLine
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Connections.Wire.widen_core_iff_lambdaT_le_zero
+DOC The statement of `RH.TieOut.Connections.Wire.widen_core_iff_lambdaT_le_zero_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Connections.Wire.widen_core_iff_lambdaT_le_zero_vendored` states it. On the proof path it is `RH.TieOut.Connections.Wire.widen_core_iff_lambdaT_le_zero_vendored` read off the proved root.
+TYPE RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ≤ 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.BrandtSeries.rh_iff_eisEigen_zeros
+DOC The statement of `RH.TieOut.BrandtSeries.rh_iff_eisEigen_zeros` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.BrandtSeries.rh_iff_eisEigen_zeros` states it. On the proof path it is `RH.TieOut.BrandtSeries.rh_iff_eisEigen_zeros` read off the proved root.
+TYPE ∀ {p : ℕ},
+  Nat.Prime p →
+    ∀ (s : ℂ), 0 < s.re → s.re < 2 → RH.BrandtSeries.eisEigen p s = 0 → s.re = 1 / 2 ∨ s.re = 1 ∨ s.re = 3 / 2
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_413.in2
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_413.in2_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_413.in2_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_413.in2_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 1 / 2 < s.re → RH.Paths.WeilHodge.WeilHodgeIndex
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Paths.Scattering.rh_iff_resonances_quarter
+DOC The statement of `RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter_vendored` states it. On the proof path it is `RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s → s.re = 1 / 4
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds
+DOC The statement of `RH.TieOut.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds` states it. On the proof path it is `RH.TieOut.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds` read off the proved root.
+TYPE ∀ (g : ℝ → ℂ), ConnesRZ.IsTest g → 0 ≤ (ConnesRZ.weilDistribution (ConnesRZ.conv g (ConnesRZ.starInv g))).re
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Bootstrap.CriticalDuality.step_iff_critical_approxFar
+DOC The statement of `RH.TieOut.Bootstrap.CriticalDuality.step_iff_critical_approxFar` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Bootstrap.CriticalDuality.step_iff_critical_approxFar` states it. On the proof path it is `RH.TieOut.Bootstrap.CriticalDuality.step_iff_critical_approxFar` read off the proved root.
+TYPE ∀ {n : ℕ},
+  2 ≤ n →
+    RH.Thesis.Transfer.PFLevel ↑n →
+      ∀ (ystar : ℝ),
+        ↑n ≤ ystar →
+          ystar < ↑n + 1 →
+            RH.Connections.NullWindow.PosAt (↑n) ystar →
+              (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) →
+                Nonempty (RH.Bootstrap.NullWire.ApproxFar ystar)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.Shot.rh_of_selfAdjoint.in0
+DOC The statement of `RH.TieOut.Door.Shot.rh_of_selfAdjoint.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.Shot.rh_of_selfAdjoint.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.Shot.rh_of_selfAdjoint.in0_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → (s * (1 - s)).im = 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0
+DOC The statement of `RH.TieOut.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0_vendored` read off the proved root.
+TYPE ∀ (n : ℕ),
+  3 ≤ n →
+    RH.Thesis.Transfer.PFLevel ↑n →
+      ∀ (g : ℝ → ℝ),
+        RH.Thesis.IsWindow (↑n + 1) g →
+          RH.Thesis.poleMoment g = 0 →
+            -RH.ZQSwitch.MagicMap.rungMass n * ∫ (w : ℝ), g w ^ 2 ≤
+              RH.ZQSwitch.MagicMap.nearEnergy (Real.log (↑n + 1)) g + RH.Thesis.LevyEnergy.combEnergy (↑n) g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LeechLock.riemannHypothesis_iff_leechLockSum
+DOC The statement of `RH.TieOut.LeechLock.riemannHypothesis_iff_leechLockSum` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LeechLock.riemannHypothesis_iff_leechLockSum` states it. On the proof path it is `RH.TieOut.LeechLock.riemannHypothesis_iff_leechLockSum` read off the proved root.
+TYPE RH.LeechLock.LeechLockSumOnLine
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_96.in6
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_96.in6_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_96.in6_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_96.in6_vendored` read off the proved root.
+TYPE ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+  RH.Horn.HornLimit adm Dn Dc →
+    RH.Horn.PositivityDescends adm Dn Dc →
+      (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+        ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LeechLock.riemannHypothesis_iff_lock
+DOC The statement of `RH.TieOut.LeechLock.riemannHypothesis_iff_lock` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LeechLock.riemannHypothesis_iff_lock` states it. On the proof path it is `RH.TieOut.LeechLock.riemannHypothesis_iff_lock` read off the proved root.
+TYPE ∀ {k : ℕ} (hk : 3 ≤ k),
+  Even k →
+    4 ∣ k →
+      ∀ (f : CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range ↑k),
+        RH.LeechLock.lockConst k ≠ 0 → RH.LeechLock.EulerNonvanishing hk f → RH.LeechLock.LockOnLine hk f
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LeechLock.bwLockSumOnLine_iff
+DOC The statement of `RH.TieOut.LeechLock.bwLockSumOnLine_iff` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LeechLock.bwLockSumOnLine_iff` states it. On the proof path it is `RH.TieOut.LeechLock.bwLockSumOnLine_iff` read off the proved root.
+TYPE RH.LeechLock.LockSumOnLine ⋯ RH.LeechLock.f16
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three
+DOC The statement of `RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three_vendored` states it. On the proof path it is `RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three_vendored` read off the proved root.
+TYPE ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → (2 ^ ρ + 2 ^ (1 - ρ)).im = 0 ∧ (3 ^ ρ + 3 ^ (1 - ρ)).im = 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_326.in0
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_326.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_326.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_326.in0_vendored` read off the proved root.
+TYPE ∀ (D : ℝ), 2 < D → D < 4 → RH.FoldStepChase.FoldStepAt D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_223.in6
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_223.in6_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_223.in6_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_223.in6_vendored` read off the proved root.
+TYPE ∀ {x₀ : ℝ},
+  1 < x₀ →
+    RH.Thesis.Fib.PFLevel x₀ →
+      ∀ (s : ℂ),
+        1 / 2 < s.re →
+          (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+            ∀ (x : ℝ),
+              2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_233.in3
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_233.in3_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_233.in3_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_233.in3_vendored` read off the proved root.
+TYPE (∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y) →
+  ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Transfer.PFLevel 2
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.FoldStepChase.rungs_definite_iff_zeroFree
+DOC The statement of `RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree_vendored` states it. On the proof path it is `RH.TieOut.FoldStepChase.rungs_definite_iff_zeroFree_vendored` read off the proved root.
+TYPE ∀ {θ : ℝ}, 1 / 2 ≤ θ → RH.FoldStepChase.ZeroFreeAbove θ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.FoldOrbits.noSplit_iff_rh
+DOC The statement of `RH.TieOut.FoldOrbits.noSplit_iff_rh_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.FoldOrbits.noSplit_iff_rh_vendored` states it. On the proof path it is `RH.TieOut.FoldOrbits.noSplit_iff_rh_vendored` read off the proved root.
+TYPE ∀ (D : ℝ), RH.FoldOrbits.NoSplit D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_426.in2
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_426.in2_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_426.in2_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_426.in2_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 1 / 2 < s.re → ∀ (x : ℝ), 1 < x → RH.Bet.S3 x (RH.Bet.Tcut x)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower
+DOC The statement of `RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower_vendored` states it. On the proof path it is `RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower_vendored` read off the proved root.
+TYPE ∀ (b : ℝ), 1 < b → ∃ C, ∀ (n : ℕ), -C * b ^ n ≤ RH.DoorDeBruijn.LiXi.liCoeff n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_387.in1
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_387.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_387.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_387.in1_vendored` read off the proved root.
+TYPE (∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Connections.WidenShell.CrossBound n) →
+  ∀ (n : ℕ),
+    3 ≤ n →
+      RH.Thesis.Transfer.PFLevel ↑n →
+        ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.HeatStep.rh_iff_paysHeat
+DOC The statement of `RH.TieOut.HeatStep.rh_iff_paysHeat` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.HeatStep.rh_iff_paysHeat` states it. On the proof path it is `RH.TieOut.HeatStep.rh_iff_paysHeat` read off the proved root.
+TYPE ∀ (n : ℕ), 4 ≤ n → RH.HeatStep.PaysHeatAt ↑n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Helicity.rh_iff_no_antiAligned
+DOC The statement of `RH.TieOut.Helicity.rh_iff_no_antiAligned_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Helicity.rh_iff_no_antiAligned_vendored` states it. On the proof path it is `RH.TieOut.Helicity.rh_iff_no_antiAligned_vendored` read off the proved root.
+TYPE ∀ (ρ : ℂ), RH.FoldOrbits.StripZero ρ → 0 ≤ RH.Helicity.helicity ρ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LineCount.riemannHypothesis_iff_count
+DOC The statement of `RH.TieOut.LineCount.riemannHypothesis_iff_count_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LineCount.riemannHypothesis_iff_count_vendored` states it. On the proof path it is `RH.TieOut.LineCount.riemannHypothesis_iff_count_vendored` read off the proved root.
+TYPE ∀ (T : ℝ), RH.LineCount.N₀ T = RH.LineCount.N T
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter
+DOC The statement of `RH.TieOut.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter_vendored` states it. On the proof path it is `RH.TieOut.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter_vendored` read off the proved root.
+TYPE ∀ (s : ℂ),
+  RH.Thesis.IsNontrivialZero s →
+    (RH.Thesis.GraphCasimir.casimir s).im = 0 ∧ 1 / 4 ≤ (RH.Thesis.GraphCasimir.casimir s).re
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.FoldOrbits.orbitFoldStep_iff_foldStep
+DOC The statement of `RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep_vendored` states it. On the proof path it is `RH.TieOut.FoldOrbits.orbitFoldStep_iff_foldStep_vendored` read off the proved root.
+TYPE RH.FoldOrbits.OrbitFoldStep
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.FoldStepChase.foldStepAt_four_iff_quasiRH
+DOC The statement of `RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH_vendored` states it. On the proof path it is `RH.TieOut.FoldStepChase.foldStepAt_four_iff_quasiRH_vendored` read off the proved root.
+TYPE ∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.KerrComplexTime.rh_iff_corner_temperature
+DOC The statement of `RH.TieOut.KerrComplexTime.rh_iff_corner_temperature` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.KerrComplexTime.rh_iff_corner_temperature` states it. On the proof path it is `RH.TieOut.KerrComplexTime.rh_iff_corner_temperature` read off the proved root.
+TYPE ∀ (D : ℝ),
+  2 < D →
+    RH.KerrComplexTime.km (D / 4) (√(D - 1) / 2) / (2 * Real.pi) ≤
+        RH.KerrComplexTime.km (4 / 4) (√(4 - 1) / 2) / (2 * Real.pi) →
+      RH.FoldOrbits.RungDefinite D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.FoldOrbits.rh_iff_no_badRung
+DOC The statement of `RH.TieOut.FoldOrbits.rh_iff_no_badRung_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.FoldOrbits.rh_iff_no_badRung_vendored` states it. On the proof path it is `RH.TieOut.FoldOrbits.rh_iff_no_badRung_vendored` read off the proved root.
+TYPE ∀ (D : ℝ), 2 < D → D ≤ 4 → D ∉ RH.FoldOrbits.badRungs
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LightCone.rh_iff_zeros_confined
+DOC The statement of `RH.TieOut.LightCone.rh_iff_zeros_confined` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LightCone.rh_iff_zeros_confined` states it. On the proof path it is `RH.TieOut.LightCone.rh_iff_zeros_confined` read off the proved root.
+TYPE ∀ (s : ℂ),
+  riemannZeta s = 0 →
+    (¬∃ n, s = -2 * (↑n + 1)) → s ≠ 1 → (RH.LightCone.lam 2 s).im = 0 ∧ (RH.LightCone.lam 2 s).re ^ 2 ≤ 4 * 2
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0
+DOC The statement of `RH.TieOut.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0_vendored` read off the proved root.
+TYPE ∀ (n : ℕ), 4 ≤ n → RH.Thesis.Transfer.PFLevel ↑n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.OneSided.riemannHypothesis_iff_softLower
+DOC The statement of `RH.TieOut.OneSided.riemannHypothesis_iff_softLower` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.OneSided.riemannHypothesis_iff_softLower` states it. On the proof path it is `RH.TieOut.OneSided.riemannHypothesis_iff_softLower` read off the proved root.
+TYPE ∀ (e : ℝ), 0 < e → ∃ C, 0 ≤ C ∧ RH.OneSided.SoftLower e C
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Connections.WidenShell.posAt_succ_iff_crossBound
+DOC The statement of `RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_vendored` states it. On the proof path it is `RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_vendored` read off the proved root.
+TYPE ∀ {n : ℕ}, 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Connections.WidenShell.CrossBound n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Bootstrap.Winding.rh_iff_winding_bound
+DOC The statement of `RH.TieOut.Bootstrap.Winding.rh_iff_winding_bound_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Bootstrap.Winding.rh_iff_winding_bound_vendored` states it. On the proof path it is `RH.TieOut.Bootstrap.Winding.rh_iff_winding_bound_vendored` read off the proved root.
+TYPE ∀ (ρ : ℂ),
+  RH.Thesis.IsNontrivialZero ρ → ∃ ℓ, 1 < ℓ ∧ ∃ C, ∀ (k : ℕ), ‖(↑ℓ ^ ρ) ^ k + (↑ℓ ^ (1 - ρ)) ^ k‖ ≤ C * √ℓ ^ k
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Thesis.BornHeight.nonempty_construction_iff
+DOC The statement of `RH.TieOut.Thesis.BornHeight.nonempty_construction_iff_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Thesis.BornHeight.nonempty_construction_iff_vendored` states it. On the proof path it is `RH.TieOut.Thesis.BornHeight.nonempty_construction_iff_vendored` read off the proved root.
+TYPE Nonempty RH.Thesis.BornHeight.Construction
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.HawkingPage.rh_iff_flips_le_oneLoopFloor
+DOC The statement of `RH.TieOut.HawkingPage.rh_iff_flips_le_oneLoopFloor` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.HawkingPage.rh_iff_flips_le_oneLoopFloor` states it. On the proof path it is `RH.TieOut.HawkingPage.rh_iff_flips_le_oneLoopFloor` read off the proved root.
+TYPE ∀ (x : ℝ),
+  1 < x →
+    ∀ (g : ℝ → ℝ),
+      RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.Counting.B.flipTerm x g ≤ RH.HawkingPage.oneLoopFloor g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_223.in5
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_223.in5_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_223.in5_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_223.in5_vendored` read off the proved root.
+TYPE ∀ {x₀ : ℝ},
+  1 < x₀ → RH.Thesis.Fib.PFLevel x₀ → ∀ (s : ℂ), 1 / 2 < s.re → ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LeechLock.riemannHypothesis_iff_lockSum
+DOC The statement of `RH.TieOut.LeechLock.riemannHypothesis_iff_lockSum` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LeechLock.riemannHypothesis_iff_lockSum` states it. On the proof path it is `RH.TieOut.LeechLock.riemannHypothesis_iff_lockSum` read off the proved root.
+TYPE ∀ {k : ℕ} (hk : 3 ≤ k),
+  Even k →
+    ∀ (f : CuspForm (Matrix.SpecialLinearGroup.mapGL ℝ).range ↑k),
+      RH.LeechLock.lockConst k ≠ 0 → RH.LeechLock.LockSumOnLine hk f
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.TwoSheets.riemannHypothesis_iff_golayLock
+DOC The statement of `RH.TieOut.TwoSheets.riemannHypothesis_iff_golayLock` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.TwoSheets.riemannHypothesis_iff_golayLock` states it. On the proof path it is `RH.TieOut.TwoSheets.riemannHypothesis_iff_golayLock` read off the proved root.
+TYPE ∀ (Θ : ModularForm (Matrix.SpecialLinearGroup.mapGL ℝ).range 12),
+  (∀ (n : ℕ), (PowerSeries.coeff n) (UpperHalfPlane.qExpansion 1 ⇑Θ) = ↑(RH.TwoSheets.golayShell n)) →
+    RH.TwoSheets.GolayLockSumOnLine Θ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_96.in5
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_96.in5_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_96.in5_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_96.in5_vendored` read off the proved root.
+TYPE ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+  RH.Horn.HornLimit adm Dn Dc →
+    RH.Horn.PositivityDescends adm Dn Dc → ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_421.in2
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_421.in2_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_421.in2_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_421.in2_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 1 / 2 < s.re → ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LeechLock.riemannHypothesis_iff_bwLock
+DOC The statement of `RH.TieOut.LeechLock.riemannHypothesis_iff_bwLock` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LeechLock.riemannHypothesis_iff_bwLock` states it. On the proof path it is `RH.TieOut.LeechLock.riemannHypothesis_iff_bwLock` read off the proved root.
+TYPE RH.LeechLock.F16EulerNonvanishing → RH.LeechLock.BWLockOnLine
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Counting.D.rh_iff_count
+DOC The statement of `RH.TieOut.Counting.D.rh_iff_count_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Counting.D.rh_iff_count_vendored` states it. On the proof path it is `RH.TieOut.Counting.D.rh_iff_count_vendored` read off the proved root.
+TYPE ∀ (T : ℝ), 0 < T → RH.Counting.D.N₀ T = RH.Counting.D.N T
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.DimensionCollapse.rh_of_strip.in0
+DOC The statement of `RH.TieOut.Door.DimensionCollapse.rh_of_strip.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.DimensionCollapse.rh_of_strip.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.DimensionCollapse.rh_of_strip.in0_vendored` read off the proved root.
+TYPE ∀ (ρ : ℂ), riemannZeta ρ = 0 → 0 < ρ.re → ρ.re < 1 → ρ.re = 1 / 2
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WeilParity.riemannHypothesis_of_sectors.in0
+DOC The statement of `RH.TieOut.Door.WeilParity.riemannHypothesis_of_sectors.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WeilParity.riemannHypothesis_of_sectors.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.WeilParity.riemannHypothesis_of_sectors.in0_vendored` read off the proved root.
+TYPE RH.WeilParity.WeilCriterion
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_185.in5
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_185.in5_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_185.in5_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_185.in5_vendored` read off the proved root.
+TYPE ∀ {x₀ : ℝ},
+  1 < x₀ →
+    (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+      ∀ (s : ℂ), 1 / 2 < s.re → Nonempty (RH.RiemannRochAttack.WeilRRQ x₀)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_403.in2
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_403.in2` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_403.in2` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_403.in2` read off the proved root.
+TYPE ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1
+DOC The statement of `RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1_vendored` read off the proved root.
+TYPE (∀ (s : ℂ), 7 / 8 < s.re → riemannZeta s ≠ 0) → ∀ (D : ℝ), 2 < D → D ≤ 7 / 2 → RH.FoldOrbits.RungDefinite D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_78.in5
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_78.in5` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_78.in5` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_78.in5` read off the proved root.
+TYPE ∀ {adm : (ℝ → ℝ) → Prop} {Dn : ℕ → RH.Horn.TraceData} {Dc : RH.Horn.TraceData},
+  RH.Horn.HornLimit adm Dn Dc → RH.Horn.PositivityDescends adm Dn Dc → RH.Plans.FillM3M7.CompanionUnitary
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_501.in0
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_501.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_501.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_501.in0_vendored` read off the proved root.
+TYPE OAIZeroFree
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1
+DOC The statement of `RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1_vendored` read off the proved root.
+TYPE (∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ) →
+  ∀ (c : ℝ), 1 / 2 < c → c < 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.EFBridge.riemannHypothesis_iff_offLine_zero
+DOC The statement of `RH.TieOut.EFBridge.riemannHypothesis_iff_offLine_zero` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.EFBridge.riemannHypothesis_iff_offLine_zero` states it. On the proof path it is `RH.TieOut.EFBridge.riemannHypothesis_iff_offLine_zero` read off the proved root.
+TYPE ∀ (x : ℝ),
+  1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.poleMoment g = 0 → RH.EFBridge.offLineSum g = 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.ZQSwitch.OneWindow.stability_iff_posSpan
+DOC The statement of `RH.TieOut.ZQSwitch.OneWindow.stability_iff_posSpan_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.ZQSwitch.OneWindow.stability_iff_posSpan_vendored` states it. On the proof path it is `RH.TieOut.ZQSwitch.OneWindow.stability_iff_posSpan_vendored` read off the proved root.
+TYPE ∀ (x : ℝ),
+  1 < x → ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ), (∀ (i : Fin N), RH.Thesis.IsWindow x (φ i)) → RH.ConnectWeil.PosSpan x φ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.FoldStepChase.above_iff_zeroFree
+DOC The statement of `RH.TieOut.FoldStepChase.above_iff_zeroFree_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.FoldStepChase.above_iff_zeroFree_vendored` states it. On the proof path it is `RH.TieOut.FoldStepChase.above_iff_zeroFree_vendored` read off the proved root.
+TYPE ∀ {D : ℝ}, 2 < D → ∀ (D' : ℝ), D < D' → D' ≤ 4 + 1 → RH.FoldOrbits.RungDefinite D'
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Paths.Scattering.rh_iff_resonances_re_le_quarter
+DOC The statement of `RH.TieOut.Paths.Scattering.rh_iff_resonances_re_le_quarter_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Paths.Scattering.rh_iff_resonances_re_le_quarter_vendored` states it. On the proof path it is `RH.TieOut.Paths.Scattering.rh_iff_resonances_re_le_quarter_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s → s.re ≤ 1 / 4
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_236.in3
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_236.in3` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_236.in3` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_236.in3` read off the proved root.
+TYPE (∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y) →
+  ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.RiemannRochAttack.exists_weilRR_iff_rh
+DOC The statement of `RH.TieOut.RiemannRochAttack.exists_weilRR_iff_rh_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.RiemannRochAttack.exists_weilRR_iff_rh_vendored` states it. On the proof path it is `RH.TieOut.RiemannRochAttack.exists_weilRR_iff_rh_vendored` read off the proved root.
+TYPE ∀ (x : ℝ), 1 < x → Nonempty (RH.RiemannRochAttack.WeilRR x)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_497.in1
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_497.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_497.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_497.in1_vendored` read off the proved root.
+TYPE (∀ (c : ℝ), 1 / 2 < c → c < 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ) →
+  RH.FoldStepChase.FoldStepAt 4
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.GrossKeatingHeight.heightHalf_zero_iff
+DOC The statement of `RH.TieOut.GrossKeatingHeight.heightHalf_zero_iff` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.GrossKeatingHeight.heightHalf_zero_iff` states it. On the proof path it is `RH.TieOut.GrossKeatingHeight.heightHalf_zero_iff` read off the proved root.
+TYPE RH.GrossKeatingHeight.HeightHalf fun x0 x1 => 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_110.in0
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_110.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_110.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_110.in0_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 7 / 8 < s.re → riemannZeta s ≠ 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1
+DOC The statement of `RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1_vendored` read off the proved root.
+TYPE (∀ (n : ℕ),
+    3 ≤ n →
+      n < 10 ^ 10 →
+        RH.Thesis.Transfer.PFLevel ↑n →
+          ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g) →
+  ∀ (n : ℕ), 10 ^ 10 ≤ n → RH.Thesis.Transfer.PFLevel ↑n → RH.Connections.WidenShell.CrossBound n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.DimensionCollapse.rh_iff_e8Lines
+DOC The statement of `RH.TieOut.DimensionCollapse.rh_iff_e8Lines_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.DimensionCollapse.rh_iff_e8Lines_vendored` states it. On the proof path it is `RH.TieOut.DimensionCollapse.rh_iff_e8Lines_vendored` read off the proved root.
+TYPE RH.DimensionCollapse.E8Lines
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower
+DOC The statement of `RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower_vendored` states it. On the proof path it is `RH.TieOut.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower_vendored` read off the proved root.
+TYPE ∃ C K, ∀ (n : ℕ), -C * (↑n + 1) ^ K ≤ RH.DoorDeBruijn.LiXi.liCoeff n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.RiemannRochAttack.weilRRQ_iff_rh
+DOC The statement of `RH.TieOut.RiemannRochAttack.weilRRQ_iff_rh_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.RiemannRochAttack.weilRRQ_iff_rh_vendored` states it. On the proof path it is `RH.TieOut.RiemannRochAttack.weilRRQ_iff_rh_vendored` read off the proved root.
+TYPE ∀ (x : ℝ), 1 < x → Nonempty (RH.RiemannRochAttack.WeilRRQ x)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.PinnedLatch.free_pencil_limit_iff_rh
+DOC The statement of `RH.TieOut.PinnedLatch.free_pencil_limit_iff_rh` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.PinnedLatch.free_pencil_limit_iff_rh` states it. On the proof path it is `RH.TieOut.PinnedLatch.free_pencil_limit_iff_rh` read off the proved root.
+TYPE ∀ {q : ℕ},
+  Nat.Prime q →
+    ∀ (p : ℕ → ℕ) (B : (k : ℕ) → RH.BrandtTower (p k)),
+      (∀ (k : ℕ), q.Coprime (p k)) →
+        ∀ (u : (k : ℕ) → Fin (B k).H → ℂ),
+          (∀ (k : ℕ), (B k).ip (RH.BrandtTower.photon (B k).H) (u k) = 0) →
+            (∀ (k : ℕ), 0 < ((B k).pen q (u k) (u k)).re) →
+              ∃ Φ,
+                (∀ (k : ℕ) (y : ℝ) (v : ℝ → ℝ),
+                    1 < y →
+                      RH.Thesis.IsWindow y v →
+                        RH.Thesis.poleMoment v = 0 → (B k).ip (RH.BrandtTower.photon (B k).H) (Φ k y v) = 0) ∧
+                  ∀ (y : ℝ) (v : ℝ → ℝ),
+                    1 < y →
+                      RH.Thesis.IsWindow y v →
+                        RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) →
+                          RH.Thesis.poleMoment v = 0 →
+                            Filter.Tendsto (fun k => ((B k).pen q (Φ k y v) (Φ k y v)).re) Filter.atTop
+                              (nhds (RH.BrandtLatch.zetaDeficit q y v))
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.HawkingPage.rh_iff_confined_rungs
+DOC The statement of `RH.TieOut.HawkingPage.rh_iff_confined_rungs` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.HawkingPage.rh_iff_confined_rungs` states it. On the proof path it is `RH.TieOut.HawkingPage.rh_iff_confined_rungs` read off the proved root.
+TYPE ∀ (D : ℝ), 2 < D → RH.HawkingPage.z (RH.HawkingPage.yRung D) ≤ 1 → RH.FoldOrbits.RungDefinite D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Paths.Scattering.rh_iff_casimir_parabola
+DOC The statement of `RH.TieOut.Paths.Scattering.rh_iff_casimir_parabola_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Paths.Scattering.rh_iff_casimir_parabola_vendored` states it. On the proof path it is `RH.TieOut.Paths.Scattering.rh_iff_casimir_parabola_vendored` read off the proved root.
+TYPE ∀ (s : ℂ),
+  0 < s.re →
+    s.re < 1 / 2 →
+      RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s →
+        (RH.Thesis.GraphCasimir.casimir s).re = 3 / 16 + 4 * (RH.Thesis.GraphCasimir.casimir s).im ^ 2
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Bridge.DeBruijn.realRooted_zero_iff_rh
+DOC The statement of `RH.TieOut.Bridge.DeBruijn.realRooted_zero_iff_rh_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Bridge.DeBruijn.realRooted_zero_iff_rh_vendored` states it. On the proof path it is `RH.TieOut.Bridge.DeBruijn.realRooted_zero_iff_rh_vendored` read off the proved root.
+TYPE RH.Thesis.Polya.RealRooted 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Connections.Wire.widen_core_iff_allLevels
+DOC The statement of `RH.TieOut.Connections.Wire.widen_core_iff_allLevels_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Connections.Wire.widen_core_iff_allLevels_vendored` states it. On the proof path it is `RH.TieOut.Connections.Wire.widen_core_iff_allLevels_vendored` read off the proved root.
+TYPE ∀ (n : ℕ), 2 ≤ n → RH.Thesis.Transfer.PFLevel ↑n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.EisensteinPoint.rh_iff_eisenstein_points
+DOC The statement of `RH.TieOut.EisensteinPoint.rh_iff_eisenstein_points_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.EisensteinPoint.rh_iff_eisenstein_points_vendored` states it. On the proof path it is `RH.TieOut.EisensteinPoint.rh_iff_eisenstein_points_vendored` read off the proved root.
+TYPE ∀ (D : ℝ), 2 < D → D ≤ 4 → ∀ (t : ℝ), RH.EisensteinPoint.eisL (↑D / 4) (1 / 2 + ↑t * Complex.I) ≠ 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Letter.rh_iff_pointwise
+DOC The statement of `RH.TieOut.Letter.rh_iff_pointwise` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Letter.rh_iff_pointwise` states it. On the proof path it is `RH.TieOut.Letter.rh_iff_pointwise` read off the proved root.
+TYPE ∀ s ∈ RH.Letter.halfStrip, ∃ F S M, S = riemannZeta s * M ∧ ‖F - S‖ < ‖F‖
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_275.in3
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_275.in3_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_275.in3_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_275.in3_vendored` read off the proved root.
+TYPE (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+  ∀ (s : ℂ),
+    1 / 2 < s.re →
+      ∀ (n : ℕ),
+        2 ≤ n →
+          RH.Thesis.Transfer.PFLevel ↑n →
+            ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Bootstrap.CriticalDuality.step_iff_critical_tailDom
+DOC The statement of `RH.TieOut.Bootstrap.CriticalDuality.step_iff_critical_tailDom` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Bootstrap.CriticalDuality.step_iff_critical_tailDom` states it. On the proof path it is `RH.TieOut.Bootstrap.CriticalDuality.step_iff_critical_tailDom` read off the proved root.
+TYPE ∀ {n : ℕ},
+  2 ≤ n →
+    RH.Thesis.Transfer.PFLevel ↑n →
+      ∀ (ystar : ℝ),
+        ↑n ≤ ystar →
+          ystar < ↑n + 1 →
+            RH.Connections.NullWindow.PosAt (↑n) ystar →
+              (∀ (y : ℝ), ystar < y → ¬RH.Connections.NullWindow.PosAt (↑n) y) →
+                RH.Bootstrap.CriticalDuality.TailDom (↑n) ystar
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Plans.WidenPrime.rh_iff_steps
+DOC The statement of `RH.TieOut.Plans.WidenPrime.rh_iff_steps` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Plans.WidenPrime.rh_iff_steps` states it. On the proof path it is `RH.TieOut.Plans.WidenPrime.rh_iff_steps` read off the proved root.
+TYPE (∀ (p k : ℕ), Nat.Prime p → k ≠ 0 → RH.Plans.WidenPrime.PrimeStep p k) ∧
+  ∀ (n : ℕ), 2 ≤ n → ¬IsPrimePow n → RH.Plans.WidenPrime.FreeStep n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.LeechLock.leechLockSumOnLine_iff
+DOC The statement of `RH.TieOut.LeechLock.leechLockSumOnLine_iff` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.LeechLock.leechLockSumOnLine_iff` states it. On the proof path it is `RH.TieOut.LeechLock.leechLockSumOnLine_iff` read off the proved root.
+TYPE RH.LeechLock.LockSumOnLine ⋯ CuspForm.discriminant
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.DimensionCollapse.rh_iff_d4Lines
+DOC The statement of `RH.TieOut.DimensionCollapse.rh_iff_d4Lines_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.DimensionCollapse.rh_iff_d4Lines_vendored` states it. On the proof path it is `RH.TieOut.DimensionCollapse.rh_iff_d4Lines_vendored` read off the proved root.
+TYPE RH.DimensionCollapse.D4Lines
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_246.in3
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_246.in3_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_246.in3_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_246.in3_vendored` read off the proved root.
+TYPE (∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y) →
+  ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Fib.PFLevel 2
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4
+DOC The statement of `RH.TieOut.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4_vendored` states it. On the proof path it is `RH.TieOut.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4_vendored` read off the proved root.
+TYPE ∀ {p q : ℕ} (B : RH.BrandtTower p) (B' : RH.BrandtTower q), RH.WeilParity.WeilCriterion
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1
+DOC The statement of `RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1_vendored` read off the proved root.
+TYPE (∀ (s : ℂ), riemannZeta s = 0 → 1 / 2 < s.re → (s * (1 - s)).im = 0) →
+  ∀ (σ : ℝ), 1 / 2 < σ → σ < 1 → riemannZeta ↑σ ≠ 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_203.in5
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_203.in5` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_203.in5` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_203.in5` read off the proved root.
+TYPE ∀ {x₀ : ℝ}, 1 < x₀ → RH.Thesis.Fib.PFLevel x₀ → ∀ (s : ℂ), 1 / 2 < s.re → RH.Plans.FillM3M7.CompanionUnitary
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_427.in2
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_427.in2` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_427.in2` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_427.in2` read off the proved root.
+TYPE ∀ (s : ℂ), 1 / 2 < s.re → TestE.WeilHodgeIndex
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Plans.Stitches.leaf_iff_definite_double
+DOC The statement of `RH.TieOut.Plans.Stitches.leaf_iff_definite_double_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Plans.Stitches.leaf_iff_definite_double_vendored` states it. On the proof path it is `RH.TieOut.Plans.Stitches.leaf_iff_definite_double_vendored` read off the proved root.
+TYPE ∃ V, ∀ (x : ℝ), 1 < x → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow x g → RH.Thesis.weilForm x g = ‖V x g‖ ^ 2
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.KerrComplexTime.rh_iff_resonances_inner_horizon
+DOC The statement of `RH.TieOut.KerrComplexTime.rh_iff_resonances_inner_horizon` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.KerrComplexTime.rh_iff_resonances_inner_horizon` states it. On the proof path it is `RH.TieOut.KerrComplexTime.rh_iff_resonances_inner_horizon` read off the proved root.
+TYPE ∀ (s : ℂ),
+  0 < s.re →
+    s.re < 1 / 2 →
+      RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s → (2 * s).re = RH.KerrComplexTime.rm (4 / 4) (√(4 - 1) / 2)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.ZQSwitch.OneWindow.mathlibRH_iff_energy
+DOC The statement of `RH.TieOut.ZQSwitch.OneWindow.mathlibRH_iff_energy_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.ZQSwitch.OneWindow.mathlibRH_iff_energy_vendored` states it. On the proof path it is `RH.TieOut.ZQSwitch.OneWindow.mathlibRH_iff_energy_vendored` read off the proved root.
+TYPE ∀ (x : ℝ),
+  1 < x →
+    ∀ (N : ℕ) (φ : Fin N → ℝ → ℝ),
+      (∀ (i : Fin N), RH.Thesis.IsWindow x (φ i)) →
+        RH.ConnectWeil.PFMat x φ ∧
+          RH.ZQSwitch.OneWindow.EnergyMargin (RH.ConnectWeil.gram x φ) (RH.ConnectWeil.poleVec φ)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_497.in0
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_497.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_497.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_497.in0_vendored` read off the proved root.
+TYPE ∀ (c : ℝ), 1 / 2 < c → c < 1 → RH.FoldStepChase.ZeroFreeAbove c → ∃ θ < c, RH.FoldStepChase.ZeroFreeAbove θ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.HodgeRealisation.rh_iff_nonempty_hodgeRealisation
+DOC The statement of `RH.TieOut.HodgeRealisation.rh_iff_nonempty_hodgeRealisation_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.HodgeRealisation.rh_iff_nonempty_hodgeRealisation_vendored` states it. On the proof path it is `RH.TieOut.HodgeRealisation.rh_iff_nonempty_hodgeRealisation_vendored` read off the proved root.
+TYPE Nonempty RH.HodgeRealisation.HodgeRealisation
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Stitch.TransferStep.widen_core_iff
+DOC The statement of `RH.TieOut.Stitch.TransferStep.widen_core_iff_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Stitch.TransferStep.widen_core_iff_vendored` states it. On the proof path it is `RH.TieOut.Stitch.TransferStep.widen_core_iff_vendored` read off the proved root.
+TYPE ∀ {n : ℕ},
+  2 ≤ n → ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Hammer.WidenTwo.widenCore_two_iff
+DOC The statement of `RH.TieOut.Hammer.WidenTwo.widenCore_two_iff_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Hammer.WidenTwo.widenCore_two_iff_vendored` states it. On the proof path it is `RH.TieOut.Hammer.WidenTwo.widenCore_two_iff_vendored` read off the proved root.
+TYPE ∀ (g : ℝ → ℝ),
+  RH.Thesis.IsWindow 3 g →
+    RH.Thesis.poleMoment g = 0 → 0 ≤ ∫ (τ : ℝ) in Set.Ioi 0, RH.Thesis.cosTransform g τ ^ 2 * RH.Hammer.WidenTwo.K2 τ
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto
+DOC The statement of `RH.TieOut.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto` states it. On the proof path it is `RH.TieOut.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto` read off the proved root.
+TYPE ∃ x m,
+  Filter.Tendsto x Filter.atTop Filter.atTop ∧
+    Filter.Tendsto m Filter.atTop (nhds 0) ∧ ∀ (k : ℕ), RH.Connections.NullWindow.LowerAt (x k) (m k)
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0
+DOC The statement of `RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0_vendored` read off the proved root.
+TYPE ∀ (n : ℕ),
+  3 ≤ n →
+    n < 10 ^ 10 →
+      RH.Thesis.Transfer.PFLevel ↑n →
+        ∀ (g : ℝ → ℝ), RH.Thesis.IsWindow (↑n + 1) g → RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.HorizonWindow.rh_iff_window_rungs
+DOC The statement of `RH.TieOut.HorizonWindow.rh_iff_window_rungs` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.HorizonWindow.rh_iff_window_rungs` states it. On the proof path it is `RH.TieOut.HorizonWindow.rh_iff_window_rungs` read off the proved root.
+TYPE ∀ (D : ℝ), 2 * √2 < RH.HorizonWindow.rungTemp D → RH.HorizonWindow.rungTemp D < 3 → RH.FoldOrbits.RungDefinite D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_190.in7
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_190.in7_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_190.in7_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_190.in7_vendored` read off the proved root.
+TYPE ∀ {x₀ : ℝ},
+  1 < x₀ →
+    (∀ (x : ℝ), x₀ ≤ x → RH.Thesis.Fib.PFLevel x → RH.Thesis.Fib.PFLevel (x ^ Real.goldenRatio)) →
+      ∀ (s : ℂ), 1 / 2 < s.re → 1 < x₀ → x₀ ≤ x₀ → RH.Thesis.Transfer.PFLevel x₀
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell
+DOC The statement of `RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell_vendored` states it. On the proof path it is `RH.TieOut.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell_vendored` read off the proved root.
+TYPE ∀ {n : ℕ},
+  2 ≤ n →
+    RH.Thesis.Transfer.PFLevel ↑n →
+      (∀ (e : ℝ → ℝ), RH.Connections.WidenShell.ShellWindow n e → 0 ≤ RH.Thesis.weilForm (↑n) e) →
+        RH.Connections.WidenShell.CrossBound n
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1
+DOC The statement of `RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1_vendored` read off the proved root.
+TYPE (∃ θ < 1, RH.FoldStepChase.ZeroFreeAbove θ) → ∀ (D : ℝ), 2 < D → D < 4 → RH.FoldStepChase.FoldStepAt D
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_158.in0
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_158.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_158.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_158.in0_vendored` read off the proved root.
+TYPE ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1
+DOC The statement of `RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1_vendored` states it. On the proof path it is `RH.TieOut.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1_vendored` read off the proved root.
+TYPE (∃ s, RH.Thesis.Polya.RealRooted s) → RH.Hammer.DeBruijnWired.RH.Plans.FillM13.LambdaT ≤ 0
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.WiringAuto.door_421.in3
+DOC The statement of `RH.TieOut.Door.WiringAuto.door_421.in3_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.WiringAuto.door_421.in3_vendored` states it. On the proof path it is `RH.TieOut.Door.WiringAuto.door_421.in3_vendored` read off the proved root.
+TYPE ∀ (s : ℂ),
+  1 / 2 < s.re →
+    (∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x) →
+      ∀ (x : ℝ), 2 ≤ x → RH.Thesis.Transfer.PFLevel x → ∀ (y : ℝ), x ≤ y → y ≤ x + 1 → RH.Thesis.Transfer.PFLevel y
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Paths.Scattering.rh_iff_zeta_two_mul
+DOC The statement of `RH.TieOut.Paths.Scattering.rh_iff_zeta_two_mul_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Paths.Scattering.rh_iff_zeta_two_mul_vendored` states it. On the proof path it is `RH.TieOut.Paths.Scattering.rh_iff_zeta_two_mul_vendored` read off the proved root.
+TYPE ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → riemannZeta (2 * s) = 0 → s.re = 1 / 4
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0
+DOC The statement of `RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0_vendored` states it. On the proof path it is `RH.TieOut.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0_vendored` read off the proved root.
+TYPE ∀ (x : ℝ), 1 < x → x ≤ 2 → RH.Thesis.Transfer.PFLevel x
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.WardSpectral.spectral_iff_rh
+DOC The statement of `RH.TieOut.WardSpectral.spectral_iff_rh_vendored` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.WardSpectral.spectral_iff_rh_vendored` states it. On the proof path it is `RH.TieOut.WardSpectral.spectral_iff_rh_vendored` read off the proved root.
+TYPE RH.WardSpectral.SpectralPositivity
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.HawkingPage.rh_iff_primeTrace_le_oneLoop
+DOC The statement of `RH.TieOut.HawkingPage.rh_iff_primeTrace_le_oneLoop` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.HawkingPage.rh_iff_primeTrace_le_oneLoop` states it. On the proof path it is `RH.TieOut.HawkingPage.rh_iff_primeTrace_le_oneLoop` read off the proved root.
+TYPE ∀ (x : ℝ),
+  1 < x →
+    ∀ (g : ℝ → ℝ),
+      RH.Thesis.IsWindow x g →
+        RH.Thesis.poleMoment g = 0 → RH.HawkingPage.primeFlips x g ≤ RH.HawkingPage.oneLoopFloor g
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.HawkingPage.rh_iff_pullback_and_exceptional
+DOC The statement of `RH.TieOut.HawkingPage.rh_iff_pullback_and_exceptional` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.HawkingPage.rh_iff_pullback_and_exceptional` states it. On the proof path it is `RH.TieOut.HawkingPage.rh_iff_pullback_and_exceptional` read off the proved root.
+TYPE (∀ (D : ℝ),
+    2 < D → D < 4 → RH.FoldOrbits.RungDefinite (RH.HawkingPage.dualRung D) → RH.FoldOrbits.RungDefinite D) ∧
+  ∀ (n : ℕ), 1 ≤ n → RH.FoldOrbits.RungDefinite (RH.HawkingPage.dualRung (8 * ↑n + 12))
+@@ Vendor.Whole.Dec24.TieOutFill.FromTieOut | RH.TieOutFill.Plans.FillM3M7.companionUnitary_iff_mathlibRH
+DOC The statement of `RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH` with its hypotheses that are roots supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH` states it. On the proof path it is `RH.TieOut.Plans.FillM3M7.companionUnitary_iff_mathlibRH` read off the proved root.
+TYPE RH.Plans.FillM3M7.CompanionUnitary
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.CrossThread.two_threads
+DOC The side of the equivalence `RH.CrossThread.rh_iff_two_threads` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.CrossThread.rh_iff_two_threads` states it. On the proof path it is `RH.CrossThread.rh_iff_two_threads` read off the proved root.
+TYPE ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → (RH.LightCone.lam 2 ρ).im = 0 ∧ (RH.LightCone.lam 3 ρ).im = 0
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.ModeClock.zeros_clocks
+DOC The side of the equivalence `RH.ModeClock.rh_iff_zeros_clocks` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.ModeClock.rh_iff_zeros_clocks` states it. On the proof path it is `RH.ModeClock.rh_iff_zeros_clocks` read off the proved root.
+TYPE ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → ∃ T, T ≠ 0 ∧ Function.Periodic (RH.ModeClock.flow ρ) T
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.ConnesGreen.cofinal_quartet_half_windows
+DOC The side of the equivalence `ConnesGreen.mathlib_RH_iff_cofinal_quartet_half_windows` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `ConnesGreen.mathlib_RH_iff_cofinal_quartet_half_windows` states it. On the proof path it is `ConnesGreen.mathlib_RH_iff_cofinal_quartet_half_windows` read off the proved root.
+TYPE ∀ (ρ : ConnesRZFrontier.CriticalZeros) (B : ℝ),
+  ∃ T, ∃ (hT : 0 < T), B < T ∧ (1 / 2) • 1 ≤ ConnesGreen.canonicalPicardMarker T hT (ConnesRZQuartet.quartet ρ)
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.YMPositivity.gram_gt_seven_halves
+DOC The side of the equivalence `RH.YMPositivity.rh_iff_gram_gt_seven_halves` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.YMPositivity.rh_iff_gram_gt_seven_halves` states it. On the proof path it is `RH.YMPositivity.rh_iff_gram_gt_seven_halves` read off the proved root.
+TYPE ∀ (x : ℝ), 7 / 2 < x → Nonempty (YM.Kernel.Gram (RH.YMPositivity.weilKernel x))
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.LaxPhillips.LP_vertical
+DOC The side of the equivalence `RH.Paths.Scattering.LaxPhillips.rh_iff_LP_vertical_vendored` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.Paths.Scattering.LaxPhillips.rh_iff_LP_vertical_vendored` states it. On the proof path it is `RH.Paths.Scattering.LaxPhillips.rh_iff_LP_vertical_vendored` read off the proved root.
+TYPE ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  (L : RH.Paths.Scattering.LaxPhillips H), L.ModularSpectrum → ∀ (μ : ℂ), L.IsEigen μ → μ.re = -1 / 4
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.LineCount.poisson
+DOC The side of the equivalence `RH.LineCount.riemannHypothesis_iff_poisson_vendored` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.LineCount.riemannHypothesis_iff_poisson_vendored` states it. On the proof path it is `RH.LineCount.riemannHypothesis_iff_poisson_vendored` read off the proved root.
+TYPE ∀ (T : ℝ),
+  0 < T →
+    (∀ (u : RH.Thesis.Xi.XiZeros), (↑u).re = 1 / 2 → |(↑u).im| ≠ T) →
+      Filter.Tendsto (fun σ => ∫ (τ : ℝ) in -T..T, (logDeriv RH.Thesis.Xi.xi (↑σ + ↑τ * Complex.I)).re)
+        (nhdsWithin (1 / 2) (Set.Ioi (1 / 2))) (nhds (Real.pi * ↑(RH.LineCount.N T)))
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.TouchStep.touch_step
+DOC The side of the equivalence `RH.TouchStep.rh_iff_touch_step` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TouchStep.rh_iff_touch_step` states it. On the proof path it is `RH.TouchStep.rh_iff_touch_step` read off the proved root.
+TYPE ∀ (n : ℕ),
+  2 ≤ n →
+    RH.Thesis.Transfer.PFLevel ↑n →
+      ∀ (g : ℝ → ℝ),
+        ContDiff ℝ (↑⊤) g →
+          (∀ (w : ℝ), g (-w) = g w) →
+            (∀ (w : ℝ), RH.TouchStep.touch (↑n + 2) < |w| → g w = 0) →
+              RH.Thesis.poleMoment g = 0 → 0 ≤ RH.Thesis.weilForm (↑n) g
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.LaxPhillips.LP_decay
+DOC The side of the equivalence `RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay_vendored` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay_vendored` states it. On the proof path it is `RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay_vendored` read off the proved root.
+TYPE ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  (L : RH.Paths.Scattering.LaxPhillips H),
+  L.ModularSpectrum →
+    ∀ (μ : ℂ),
+      ∀ x ∈ L.K,
+        x ≠ 0 →
+          (∀ (t : ℝ), 0 ≤ t → L.Z t x = Complex.exp (μ * ↑t) • x) →
+            ∀ (t : ℝ), 0 ≤ t → ‖L.Z t x‖ ≤ Real.exp (-t / 4) * ‖x‖
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.XiHub.zeroFree_xi_limit
+DOC The side of the equivalence `RH.ConnectLeeYang.XiHub.zeroFree_xi_limit_iff` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.ConnectLeeYang.XiHub.zeroFree_xi_limit_iff` states it. On the proof path it is `RH.ConnectLeeYang.XiHub.zeroFree_xi_limit_iff` read off the proved root.
+TYPE ∃ F,
+  (∀ (k : ℕ), DifferentiableOn ℂ (F k) {s | 1 / 2 < s.re}) ∧
+    (∀ (k : ℕ) (s : ℂ), 1 / 2 < s.re → F k s ≠ 0) ∧
+      TendstoLocallyUniformlyOn F RH.Thesis.Xi.xi Filter.atTop {s | 1 / 2 < s.re}
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.HconvLevels.tower_door_input
+DOC The side of the equivalence `RH.HconvLevels.tower_door_says_nothing` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.HconvLevels.tower_door_says_nothing` states it. On the proof path it is `RH.HconvLevels.tower_door_says_nothing` read off the proved root.
+TYPE ∀ {q : ℕ},
+  Nat.Prime q →
+    ∀ (T : RH.TowerDoors.Tower q),
+      (∀ (n : ℕ), ∃ u, ∑ i, (T.page n).mass i * u i = 0 ∧ 0 < RH.TowerDoors.familyPencil (T.page n) u) →
+        ∃ Φ,
+          (∀ (n : ℕ) (y : ℝ) (v : ℝ → ℝ),
+              1 < y → RH.Thesis.IsWindow y v → RH.Thesis.poleMoment v = 0 → ∑ i, (T.page n).mass i * Φ n y v i = 0) ∧
+            ∀ (y : ℝ) (v : ℝ → ℝ),
+              1 < y →
+                RH.Thesis.IsWindow y v →
+                  RH.Thesis.IsWindow y (RH.NaturalHodge.heckeW q v) →
+                    RH.Thesis.poleMoment v = 0 →
+                      Filter.Tendsto (fun n => RH.TowerDoors.familyPencil (T.page n) (Φ n y v)) Filter.atTop
+                        (nhds (RH.BrandtLatch.zetaDeficit q y v))
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.HeatRamanujan.ramanujan_pairs
+DOC The side of the equivalence `RH.HeatRamanujan.rh_iff_ramanujan_pairs` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.HeatRamanujan.rh_iff_ramanujan_pairs` states it. On the proof path it is `RH.HeatRamanujan.rh_iff_ramanujan_pairs` read off the proved root.
+TYPE ∀ (u : RH.Thesis.Xi.XiZeros) (p : ℕ), Nat.Prime p → RH.HeatRamanujan.pairSum (↑p) (↑u).re ^ 2 ≤ 4 * ↑p
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.ThetaLifts.exponent_in_half_lattice
+DOC The side of the equivalence `RH.ThetaLifts.rh_iff_exponent_in_half_lattice` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.ThetaLifts.rh_iff_exponent_in_half_lattice` states it. On the proof path it is `RH.ThetaLifts.rh_iff_exponent_in_half_lattice` read off the proved root.
+TYPE ∀ (u : RH.Thesis.Xi.XiZeros), ∃ m, 2 * ((↑u).re - 1 / 2) = ↑m
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.QueensKerr.horizon_curvature
+DOC The side of the equivalence `RH.QueensKerr.rh_iff_horizon_curvature` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.QueensKerr.rh_iff_horizon_curvature` states it. On the proof path it is `RH.QueensKerr.rh_iff_horizon_curvature` read off the proved root.
+TYPE ∀ (D : ℝ),
+  2 < D →
+    ∀ (K : ℝ),
+      Filter.Tendsto
+          (RH.QueensKerr.gaussK (RH.QueensKerr.horE (D / 4) (√(D - 1) / 2)) (RH.QueensKerr.horG (D / 4) (√(D - 1) / 2)))
+          (nhdsWithin 0 (Set.Ioi 0)) (nhds K) →
+        K ≤ 0 → RH.FoldOrbits.RungDefinite D
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.HawkingPage.strictly_confined_rungs
+DOC The side of the equivalence `RH.HawkingPage.rh_iff_strictly_confined_rungs` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.HawkingPage.rh_iff_strictly_confined_rungs` states it. On the proof path it is `RH.HawkingPage.rh_iff_strictly_confined_rungs` read off the proved root.
+TYPE ∀ (D : ℝ), 2 < D → RH.HawkingPage.z (RH.HawkingPage.yRung D) < 1 → RH.FoldOrbits.RungDefinite D
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.XiHub.xiLine_real_zeros
+DOC The side of the equivalence `RH.ConnectLeeYang.XiHub.riemannHypothesis_iff_xiLine_real_zeros` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.ConnectLeeYang.XiHub.riemannHypothesis_iff_xiLine_real_zeros` states it. On the proof path it is `RH.ConnectLeeYang.XiHub.riemannHypothesis_iff_xiLine_real_zeros` read off the proved root.
+TYPE ∀ (t : ℂ), RH.ConnectLeeYang.XiHub.xiLine t = 0 → t.im = 0
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.SpiralTime.halfStepTransport
+DOC The side of the equivalence `RH.SpiralTime.halfStepTransport_iff_rh` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.SpiralTime.halfStepTransport_iff_rh` states it. On the proof path it is `RH.SpiralTime.halfStepTransport_iff_rh` read off the proved root.
+TYPE RH.SpiralTime.HalfStepTransport
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.GoldenRungs.quantised_boost_at
+DOC The side of the equivalence `RH.GoldenRungs.riemannHypothesis_iff_quantised_boost_at` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.GoldenRungs.riemannHypothesis_iff_quantised_boost_at` states it. On the proof path it is `RH.GoldenRungs.riemannHypothesis_iff_quantised_boost_at` read off the proved root.
+TYPE ∀ {x : ℝ},
+  1 < x →
+    x ≤ Real.goldenRatio ^ 2 →
+      ∀ (u : RH.Thesis.Xi.XiZeros), ∃ n, RH.GoldenRungs.boost (↑u) x = ↑n * Real.log Real.goldenRatio
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.QueensKerr.horizonPoleCurvature
+DOC The side of the equivalence `RH.QueensKerr.rh_iff_horizonPoleCurvature` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.QueensKerr.rh_iff_horizonPoleCurvature` states it. On the proof path it is `RH.QueensKerr.rh_iff_horizonPoleCurvature` read off the proved root.
+TYPE ∀ (D : ℝ), 2 < D → RH.QueensKerr.horizonPoleCurvature (D / 4) (√(D - 1) / 2) ≤ 0 → RH.FoldOrbits.RungDefinite D
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.YMPositivity.weilKernel_nnKernel
+DOC The side of the equivalence `RH.YMPositivity.rh_iff_weilKernel` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.YMPositivity.rh_iff_weilKernel` states it. On the proof path it is `RH.YMPositivity.rh_iff_weilKernel` read off the proved root.
+TYPE ∀ (x : ℝ), 1 < x → YM.Analysis.NNKernel (RH.YMPositivity.weilKernel x)
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.SpiralTime.spiralTransport
+DOC The side of the equivalence `RH.SpiralTime.spiralTransport_iff_rh` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.SpiralTime.spiralTransport_iff_rh` states it. On the proof path it is `RH.SpiralTime.spiralTransport_iff_rh` read off the proved root.
+TYPE RH.SpiralTime.SpiralTransport
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.TowerDilation.secondDiff_layer
+DOC The side of the equivalence `RH.TowerDilation.rh_iff_secondDiff_layer` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TowerDilation.rh_iff_secondDiff_layer` states it. On the proof path it is `RH.TowerDilation.rh_iff_secondDiff_layer` read off the proved root.
+TYPE ∀ (n : ℕ), RH.SecondDiffDoor.SecondDiffBounded (RH.TowerDilation.layerDilation n)
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.SelbergHalf.selberg_zeros
+DOC The side of the equivalence `RH.SelbergHalf.rh_iff_selberg_zeros` other than `RH.Thesis.RiemannHypothesis`, with every root it takes supplied by `RH.TieOutFill.thesisRH`, and every other hypothesis as `RH.SelbergHalf.rh_iff_selberg_zeros` states it. On the proof path it is `RH.SelbergHalf.rh_iff_selberg_zeros` read off the proved root.
+TYPE ∀ (s : ℂ),
+  RH.Thesis.IsNontrivialZero s →
+    (RH.SelbergHalf.lap 2 s).im = 0 ∧ RH.FoldOrbits.spinAxis 2 ^ 2 ≤ (RH.SelbergHalf.lap 2 s).re
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.XiHub.xi_zeroFree
+DOC The side of the equivalence `RH.ConnectLeeYang.XiHub.leaf_iff_xi_zeroFree` other than `RH.Hub.Leaf`, with every root it takes supplied by `RH.TieOutFill.leaf`, and every other hypothesis as `RH.ConnectLeeYang.XiHub.leaf_iff_xi_zeroFree` states it. On the proof path it is `RH.ConnectLeeYang.XiHub.leaf_iff_xi_zeroFree` read off the proved root.
+TYPE ∀ (s : ℂ), 1 / 2 < s.re → RH.Thesis.Xi.xi s ≠ 0
+@@ Vendor.Whole.Dec24.TieOutFill.Iffs | RH.TieOutFill.TowerDilation.tower_pairsWithin
+DOC The side of the equivalence `RH.TowerDilation.rh_iff_tower_pairsWithin` other than `RiemannHypothesis`, with every root it takes supplied by `RH.riemann_hypothesis`, and every other hypothesis as `RH.TowerDilation.rh_iff_tower_pairsWithin` states it. On the proof path it is `RH.TowerDilation.rh_iff_tower_pairsWithin` read off the proved root.
+TYPE ∀ (u : RH.Thesis.Xi.XiZeros) (n : ℕ), RH.BoundGivesHeat.PairWithin (RH.TowerDilation.layerNorm n) ↑u
+@@ Vendor.Whole.Dec24.TieOutFill.Thesis | RH.TieOutFill.SelbergHalf.zeros_time_reversal
+DOC The statement of `RH.SelbergHalf.zeros_time_reversal` with its hypotheses that are roots supplied by `RH.TieOutFill.thesisRH`, and every other hypothesis as `RH.SelbergHalf.zeros_time_reversal` states it. On the proof path it is `RH.SelbergHalf.zeros_time_reversal` read off the proved root.
+TYPE ∀ {ρ : ℂ},
+  RH.Thesis.IsNontrivialZero ρ →
+    (RH.SelbergHalf.lap 2 ρ).im = 0 ∧ (RH.SelbergHalf.lap 2 ρ).re = 1 / 4 + ρ.im ^ 2 ∧ ↑(2 - 1) - ρ = (starRingEnd ℂ) ρ
+@@ Vendor.Whole.Dec24.TieOutFill.Thesis | RH.TieOutFill.Thesis.CasimirMoments.atom_mem_cone
+DOC The statement of `RH.Thesis.CasimirMoments.atom_mem_cone_of_rh` with its hypotheses that are roots supplied by `RH.TieOutFill.thesisRH`, and every other hypothesis as `RH.Thesis.CasimirMoments.atom_mem_cone_of_rh` states it. On the proof path it is `RH.Thesis.CasimirMoments.atom_mem_cone_of_rh` read off the proved root.
+TYPE ∀ C₀ < 0,
+  ∀ (u : RH.Thesis.Xi.XiZeros),
+    (RH.Thesis.CasimirMoments.atom C₀ u).im = 0 ∧ 0 < (RH.Thesis.CasimirMoments.atom C₀ u).re
+@@ Vendor.Whole.Dec24.TieOutFill.Thesis | RH.TieOutFill.Thesis.CasimirMoments.det_hankel_mem_cone
+DOC The statement of `RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh` with its hypotheses that are roots supplied by `RH.TieOutFill.thesisRH`, and every other hypothesis as `RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh` states it. On the proof path it is `RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh` read off the proved root.
+TYPE ∀ C₀ < 0,
+  ∀ (h : ℕ),
+    (RH.Thesis.CasimirMoments.hankel (RH.Thesis.CasimirMoments.moment C₀) h).det ∈ RH.Thesis.CasimirMoments.cone
+@@ Vendor.Whole.Dec24.TieOutFill.Thesis | RH.TieOutFill.EFBridge.stability_explicit_formula
+DOC Weil's stability hypothesis: the Weil form is nonnegative on every window of every level `x > 1`. On the proof path:
+the thesis's RH read through the explicit formula on windows (`RH.EFBridge.stability_of_rh_copy`), a route to the
+statement of `stability` other than the hub's. 
+TYPE RH.Thesis.StabilityHypothesis
+@@ Vendor.Whole.Dec24.TieOutFill.SecondRing | RH.TieOutFill.Companion.companionUnitary
+DOC The Hecke companion is unitary (`RH.Companion.CompanionUnitary`). On the proof path: `RH.Companion.companionUnitary_of`
+with photon-free positivity and the Ramanujan bound from the root, and the Weil triangle from photon-free positivity. 
+TYPE RH.Companion.CompanionUnitary
+@@ Vendor.Whole.Dec24.TieOutFill.SecondRing | RH.TieOutFill.OneSided.neg_weilSB_le
+DOC The statement of `RH.OneSided.neg_weilSB_le_of_photonFree` with its hypotheses that are roots supplied by `RH.RootFill.GrossKeatingHeight.photonFree`, and every other hypothesis as `RH.OneSided.neg_weilSB_le_of_photonFree` states it. On the proof path it is `RH.OneSided.neg_weilSB_le_of_photonFree` read off the proved root.
+TYPE ∀ {a : ℝ} {φ : ℝ → ℝ},
+  RH.LevinsonStep.IsBump 0 a φ →
+    0 < a →
+      ∀ {S : ℝ},
+        a < S →
+          -RH.LevinsonStep.weilSB (fun w => RH.OneSided.polePiece φ (a - w))
+                (RH.LevinsonStep.shift S (RH.OneSided.polePiece φ)) ≤
+            ((RH.LevinsonStep.weilS fun w => RH.OneSided.polePiece φ (a - w)) +
+                RH.LevinsonStep.weilS (RH.OneSided.polePiece φ)) /
+              2
+@@ Vendor.Whole.Dec24.TieOutFill.SecondRing | RH.TieOutFill.Plans.Stitches.companionUnitary
+DOC The statement of `RH.Plans.Stitches.companionUnitary_of_pf_ramanujan` with its hypotheses that are roots supplied by `RH.RootFill.GrossKeatingHeight.photonFree`, `RH.RootFill.HeatRamanujan.ramanujanBound`, and every other hypothesis as `RH.Plans.Stitches.companionUnitary_of_pf_ramanujan` states it. On the proof path it is `RH.Plans.Stitches.companionUnitary_of_pf_ramanujan` read off the proved root.
+TYPE RH.Plans.Stitches.CompanionUnitary
+@@ Vendor.Whole.Dec24.TieOutFill.SecondRing | RH.TieOutFill.FoldDoor.foldStepPointwise
+DOC The statement of `RH.FoldDoor.foldStepPointwise_of_foldStep` with its hypotheses that are roots supplied by `RH.RootFill.FoldDoor.foldStep`, and every other hypothesis as `RH.FoldDoor.foldStepPointwise_of_foldStep` states it. On the proof path it is `RH.FoldDoor.foldStepPointwise_of_foldStep` read off the proved root.
+TYPE RH.FoldDoor.FoldStepPointwise
+@@ Vendor.Whole.Dec24.TieOutFill.SecondRing | RH.TieOutFill.ConnectLeeYang.weil_conv_nonneg
+DOC The statement of `RH.ConnectLeeYang.weil_conv_nonneg_of_stability` with its hypotheses that are roots supplied by `RH.TieOutFill.stability`, and every other hypothesis as `RH.ConnectLeeYang.weil_conv_nonneg_of_stability` states it. On the proof path it is `RH.ConnectLeeYang.weil_conv_nonneg_of_stability` read off the proved root.
+TYPE ∀ {x : ℝ} {g : ℝ → ℝ}, 1 < x → RH.Thesis.IsWindow x g → 0 ≤ RH.WeilParity.weil (RH.WeilParity.conv g g)
+@@ Vendor.Whole.Dec24.TieOutFill.SecondRing | RH.TieOutFill.Plans.Stitches.weilTriangle
+DOC The statement of `RH.Plans.Stitches.weilTriangle_of_pf` with its hypotheses that are roots supplied by `RH.RootFill.GrossKeatingHeight.photonFree`, and every other hypothesis as `RH.Plans.Stitches.weilTriangle_of_pf` states it. On the proof path it is `RH.Plans.Stitches.weilTriangle_of_pf` read off the proved root.
+TYPE RH.Plans.Stitches.WeilTriangle
+@@ Vendor.Whole.Dec24.TieOutFill.Ramanujan | RH.TieOutFill.BoundGivesHeat.pairAt_secondDiff_le
+DOC For a prime `q` and a symmetric bump `φ` on `[0, a]`: the second difference of `pairAt (cen a φ)` at step `2 log q` is
+at most twice `pairAt (cen a φ) 0 − pairAt (cen a φ) (2 log q)`. On the proof path: `RH.BoundGivesHeat.pairAt_secondDiff_le`
+with the window bound at `q` from `RH.CoinPays.ramanujanAt`. 
+TYPE ∀ {q : ℕ},
+  Nat.Prime q →
+    ∀ {a : ℝ} {φ : ℝ → ℝ},
+      RH.LevinsonStep.IsBump 0 a φ →
+        0 < a →
+          (∀ (w : ℝ), φ (a - w) = φ w) →
+            ∀ (S : ℝ),
+              RH.BoundGivesHeat.pairAt (RH.BoundGivesHeat.cen a φ) (S + 2 * Real.log ↑q) +
+                    RH.BoundGivesHeat.pairAt (RH.BoundGivesHeat.cen a φ) (S - 2 * Real.log ↑q) -
+                  2 * RH.BoundGivesHeat.pairAt (RH.BoundGivesHeat.cen a φ) S ≤
+                2 *
+                  (RH.BoundGivesHeat.pairAt (RH.BoundGivesHeat.cen a φ) 0 -
+                    RH.BoundGivesHeat.pairAt (RH.BoundGivesHeat.cen a φ) (2 * Real.log ↑q))
+@@ Vendor.Whole.Dec24.TieOutFill.Ramanujan | RH.TieOutFill.OneSided.weilSB_le
+DOC The statement of `RH.OneSided.weilSB_le_of_dilationRamanujan` with its hypotheses that are roots supplied by `RH.RootFill.OneSided.dilationRamanujan`, and every other hypothesis as `RH.OneSided.weilSB_le_of_dilationRamanujan` states it. On the proof path it is `RH.OneSided.weilSB_le_of_dilationRamanujan` read off the proved root.
+TYPE ∀ {a : ℝ} {φ : ℝ → ℝ},
+  RH.LevinsonStep.IsBump 0 a φ →
+    0 < a →
+      (∀ (w : ℝ), φ (a - w) = φ w) →
+        ∀ {S : ℝ},
+          a < S →
+            RH.LevinsonStep.weilSB (fun w => RH.OneSided.polePiece φ (a - w))
+                (RH.LevinsonStep.shift S (RH.OneSided.polePiece φ)) ≤
+              ((RH.LevinsonStep.weilS fun w => RH.OneSided.polePiece φ (a - w)) +
+                  RH.LevinsonStep.weilS (RH.OneSided.polePiece φ)) /
+                2
+@@ Vendor.Whole.Dec24.TieOutFill.Ramanujan | RH.TieOutFill.BoundGivesHeat.pairAt_le_rpow
+DOC For a prime `q`, a symmetric bump `φ` on `[0, a]` and every `e > 0`: `pairAt (cen a φ) (log x + a + ⅛) ≤ C x^e` for
+all `x ≥ 1`, for some `C`. On the proof path: `RH.BoundGivesHeat.pairAt_le_rpow` with the window bound at `q` from
+`RH.CoinPays.ramanujanAt`. 
+TYPE ∀ {q : ℕ},
+  Nat.Prime q →
+    ∀ {a : ℝ} {φ : ℝ → ℝ},
+      RH.LevinsonStep.IsBump 0 a φ →
+        0 < a →
+          (∀ (w : ℝ), φ (a - w) = φ w) →
+            ∀ {e : ℝ},
+              0 < e →
+                ∃ C,
+                  ∀ (x : ℝ),
+                    1 ≤ x → RH.BoundGivesHeat.pairAt (RH.BoundGivesHeat.cen a φ) (Real.log x + (a + 1 / 8)) ≤ C * x ^ e
+guard: lowest available 7543 MB, 67 s, done

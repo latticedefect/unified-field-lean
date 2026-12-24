@@ -1,0 +1,256 @@
+'RH.TieOutFill.leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.stability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.thesisRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Bet.photonFree_iff_S3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Bootstrap.CriticalDuality.step_iff_critical_approxFar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Bootstrap.CriticalDuality.step_iff_critical_tailDom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Bootstrap.CriticalDuality.step_iff_no_critical_below' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Bootstrap.Kerr.rh_iff_zeros_in_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Bootstrap.Winding.rh_iff_winding_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.BrandtSeries.rh_iff_eisEigen_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Bridge.DeBruijn.realRooted_zero_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.ConnectLeeYang.rh_iff_realRooted_approximants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Connections.WidenShell.posAt_succ_iff_crossBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Connections.Wire.widen_core_iff_allLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Connections.Wire.widen_core_iff_lambdaT_le_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Connections.Wire.widen_core_iff_li_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Connections.Wire.widen_core_iff_rungMap_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Connections.Wire.widen_core_iff_weilHodgeIndex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Counting.B.rh_iff_floor_ge_flips' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Counting.D.rh_iff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.DimensionCollapse.rh_iff_d4Lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.DimensionCollapse.rh_iff_e8Lines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.DimensionCollapse.rh_of_strip.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.Horn.rh_of_hornLimit.in5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.Shot.rh_of_selfAdjoint.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.WeilParity.riemannHypothesis_of_sectors.in0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_110.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_158.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_174.in5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_185.in5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_190.in7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_192.in5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_192.in6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_203.in5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_223.in5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_223.in6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_233.in3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_236.in3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_246.in3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_266.in3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_275.in3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_326.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_326.in1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_337.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_340.in7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_343.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_382.in1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_387.in1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_403.in2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_413.in2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_421.in2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_421.in3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_426.in2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_427.in2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_497.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_497.in1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_501.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_52.in1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_57.in1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_78.in5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_9.in0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_96.in5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringAuto.door_96.in6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.EFBridge.riemannHypothesis_iff_offLine_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.EisensteinPoint.rh_iff_eisenstein_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldOrbits.noSplit_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldOrbits.orbitFoldStep_iff_foldStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldOrbits.rh_iff_no_badRung' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldStepChase.above_iff_zeroFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldStepChase.foldStepAt_four_iff_quasiRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldStepChase.foldStepAt_four_iff_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldStepChase.foldStepAt_iff_abscissa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldStepChase.foldStep_iff_abscissa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldStepChase.rungs_definite_iff_zeroFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.GhostParity.rh_iff_ghost_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.GrossKeatingHeight.gkSplit_noBorn_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.GrossKeatingHeight.heightHalf_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.GrossKeatingHeight.nonempty_gkHeight_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Hammer.WidenHammer.widen_iff_dilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Hammer.WidenTwo.widenCore_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HawkingPage.rh_iff_confined_rungs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HawkingPage.rh_iff_flips_le_oneLoopFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HawkingPage.rh_iff_primeTrace_le_oneLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HawkingPage.rh_iff_pullback_and_exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HeatStep.rh_iff_paysHeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Helicity.rh_iff_no_antiAligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HodgeRealisation.rh_iff_nonempty_hodgeRealisation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.HorizonWindow.rh_iff_window_rungs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HorizonWindow.rh_iff_zero_horizons_coincide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Hub.leaf_iff_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.KerrComplexTime.rh_iff_corner_temperature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.KerrComplexTime.rh_iff_resonances_inner_horizon' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.LeechLock.bwLockSumOnLine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LeechLock.leechLockSumOnLine_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LeechLock.riemannHypothesis_iff_bwLock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LeechLock.riemannHypothesis_iff_bwLockSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LeechLock.riemannHypothesis_iff_leechLock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LeechLock.riemannHypothesis_iff_leechLockSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LeechLock.riemannHypothesis_iff_lock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LeechLock.riemannHypothesis_iff_lockSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Letter.rh_iff_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LightCone.rh_iff_zeros_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LineCount.riemannHypothesis_iff_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.OneSided.riemannHypothesis_iff_softLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Paths.Casimir.rh_iff_casimir_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Paths.Scattering.rh_iff_casimir_parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Paths.Scattering.rh_iff_resonances_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Paths.Scattering.rh_iff_resonances_re_le_quarter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.Paths.Scattering.rh_iff_zeta_two_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Paths.Shedding.leaf_iff_shed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.PinnedLatch.free_pencil_limit_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Plans.DoorWiden.pfLevel_iff_all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Plans.FillM3M7.companionUnitary_iff_mathlibRH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Plans.Stitches.leaf_iff_definite_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Plans.WidenPrime.rh_iff_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.RiemannRochAttack.exists_weilRR_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.RiemannRochAttack.rr_any_eff_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.RiemannRochAttack.weilRRQ_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.SecondDiffDoor.rh_iff_secondDiff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Stitch.TransferStep.widen_core_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Thesis.BornHeight.nonempty_construction_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Thesis.GraphCasimir.casimir_im_eq_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.TouchStep.rh_iff_stretch_residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.TwoSheets.riemannHypothesis_iff_golayLock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.WardSpectral.spectral_iff_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.WidenCoreAttempt.cofinal_iff_riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.TieOutFill.ZQSwitch.MagicMap.widen_core_iff_poincare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.ZQSwitch.OneWindow.mathlibRH_iff_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.ZQSwitch.OneWindow.rh_iff_bddBelow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.ZQSwitch.OneWindow.stability_iff_posSpan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.ConnesGreen.cofinal_quartet_half_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.CrossThread.two_threads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.GoldenRungs.quantised_boost_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HawkingPage.strictly_confined_rungs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HconvLevels.tower_door_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.HeatRamanujan.ramanujan_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LaxPhillips.LP_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LaxPhillips.LP_vertical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.LineCount.poisson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.ModeClock.zeros_clocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.QueensKerr.horizonPoleCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.QueensKerr.horizon_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.SelbergHalf.selberg_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.SpiralTime.halfStepTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.SpiralTime.spiralTransport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.ThetaLifts.exponent_in_half_lattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.TouchStep.touch_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.TowerDilation.secondDiff_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.TowerDilation.tower_pairsWithin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.XiHub.xiLine_real_zeros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.XiHub.xi_zeroFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.XiHub.zeroFree_xi_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.YMPositivity.gram_gt_seven_halves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.YMPositivity.weilKernel_nnKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.EFBridge.stability_explicit_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.SelbergHalf.zeros_time_reversal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Thesis.CasimirMoments.atom_mem_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Thesis.CasimirMoments.det_hankel_mem_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Companion.companionUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.ConnectLeeYang.weil_conv_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.FoldDoor.foldStepPointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.OneSided.neg_weilSB_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Plans.Stitches.companionUnitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.Plans.Stitches.weilTriangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.BoundGivesHeat.pairAt_le_rpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.BoundGivesHeat.pairAt_secondDiff_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TieOutFill.OneSided.weilSB_le' depends on axioms: [propext, Classical.choice, Quot.sound]

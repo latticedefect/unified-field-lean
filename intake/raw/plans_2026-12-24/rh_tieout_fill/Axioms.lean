@@ -1,0 +1,212 @@
+import Vendor.Whole.Dec24.TieOutFill.FromTieOut
+import Vendor.Whole.Dec24.TieOutFill.Iffs
+import Vendor.Whole.Dec24.TieOutFill.Thesis
+import Vendor.Whole.Dec24.TieOutFill.SecondRing
+import Vendor.Whole.Dec24.TieOutFill.Ramanujan
+
+/-! The axioms of every theorem of `RH.TieOutFill` (`Vendor/Whole/Dec24/TieOutFill/`), by module. Run with
+`lake env lean intake/raw/plans_2026-12-24/rh_tieout_fill/Axioms.lean`; output in `axioms.out`. -/
+
+-- Fill
+#print axioms RH.TieOutFill.leaf
+#print axioms RH.TieOutFill.stability
+#print axioms RH.TieOutFill.thesisRH
+
+-- FromTieOut
+#print axioms RH.TieOutFill.Bet.photonFree_iff_S3
+#print axioms RH.TieOutFill.Bootstrap.CriticalDuality.step_iff_critical_approxFar
+#print axioms RH.TieOutFill.Bootstrap.CriticalDuality.step_iff_critical_tailDom
+#print axioms RH.TieOutFill.Bootstrap.CriticalDuality.step_iff_no_critical_below
+#print axioms RH.TieOutFill.Bootstrap.Kerr.rh_iff_zeros_in_gap
+#print axioms RH.TieOutFill.Bootstrap.Winding.rh_iff_winding_bound
+#print axioms RH.TieOutFill.BrandtSeries.rh_iff_eisEigen_zeros
+#print axioms RH.TieOutFill.Bridge.DeBruijn.realRooted_zero_iff_rh
+#print axioms RH.TieOutFill.ConnectLeeYang.rh_iff_realRooted_approximants
+#print axioms RH.TieOutFill.Connections.NullWindow.riemannHypothesis_iff_lowerAt_tendsto
+#print axioms RH.TieOutFill.Connections.WidenShell.posAt_succ_iff_crossBound
+#print axioms RH.TieOutFill.Connections.WidenShell.posAt_succ_iff_crossBound_of_shell
+#print axioms RH.TieOutFill.Connections.Wire.widen_core_iff_allLevels
+#print axioms RH.TieOutFill.Connections.Wire.widen_core_iff_lambdaT_le_zero
+#print axioms RH.TieOutFill.Connections.Wire.widen_core_iff_li_nonneg
+#print axioms RH.TieOutFill.Connections.Wire.widen_core_iff_rungMap_all
+#print axioms RH.TieOutFill.Connections.Wire.widen_core_iff_weilHodgeIndex
+#print axioms RH.TieOutFill.ConnesVSQuad.Wire.rh_iff_no_badRung_lt_four
+#print axioms RH.TieOutFill.ConnesVSQuad.Wire.rh_iff_weilPairing_nonneg
+#print axioms RH.TieOutFill.Counting.B.rh_iff_floor_ge_flips
+#print axioms RH.TieOutFill.Counting.D.rh_iff_count
+#print axioms RH.TieOutFill.DimensionCollapse.rh_iff_d4Lines
+#print axioms RH.TieOutFill.DimensionCollapse.rh_iff_e8Lines
+#print axioms RH.TieOutFill.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in0
+#print axioms RH.TieOutFill.Door.Connections.WidenShell.riemannHypothesis_of_crossBound.in1
+#print axioms RH.TieOutFill.Door.ConnesVSQuad.Wire.riemannHypothesis_of_weilPairing_nonneg_ge_four.in0
+#print axioms RH.TieOutFill.Door.DimensionCollapse.rh_of_strip.in0
+#print axioms RH.TieOutFill.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_abscissa.in1
+#print axioms RH.TieOutFill.Door.FoldStepChase.Wire.riemannHypothesis_of_quasiRH_and_foldStepAt.in1
+#print axioms RH.TieOutFill.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in0
+#print axioms RH.TieOutFill.Door.Hammer.DeBruijnWired.RH.Plans.FillM13.rh_of_lambdaT_le_zero.in1
+#print axioms RH.TieOutFill.Door.Horn.rh_of_hornLimit.in5
+#print axioms RH.TieOutFill.Door.LevelThree.Band.Wire.riemannHypothesis_of_pfLevel_ge_four.in0
+#print axioms RH.TieOutFill.Door.PencilGaps.Wire.riemannHypothesis_of_eichlerGram_sectors_no_harch.in4
+#print axioms RH.TieOutFill.Door.Shot.rh_of_selfAdjoint.in0
+#print axioms RH.TieOutFill.Door.Shot.zeta_ne_zero_of_selfAdjoint_of_noRealZero.in1
+#print axioms RH.TieOutFill.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in0
+#print axioms RH.TieOutFill.Door.Thesis.Transfer.zeta_ne_zero_of_base_and_transfer.in1
+#print axioms RH.TieOutFill.Door.WeilParity.riemannHypothesis_of_sectors.in0
+#print axioms RH.TieOutFill.Door.WiringAuto.door_110.in0
+#print axioms RH.TieOutFill.Door.WiringAuto.door_158.in0
+#print axioms RH.TieOutFill.Door.WiringAuto.door_174.in5
+#print axioms RH.TieOutFill.Door.WiringAuto.door_185.in5
+#print axioms RH.TieOutFill.Door.WiringAuto.door_190.in7
+#print axioms RH.TieOutFill.Door.WiringAuto.door_192.in5
+#print axioms RH.TieOutFill.Door.WiringAuto.door_192.in6
+#print axioms RH.TieOutFill.Door.WiringAuto.door_203.in5
+#print axioms RH.TieOutFill.Door.WiringAuto.door_223.in5
+#print axioms RH.TieOutFill.Door.WiringAuto.door_223.in6
+#print axioms RH.TieOutFill.Door.WiringAuto.door_233.in3
+#print axioms RH.TieOutFill.Door.WiringAuto.door_236.in3
+#print axioms RH.TieOutFill.Door.WiringAuto.door_246.in3
+#print axioms RH.TieOutFill.Door.WiringAuto.door_266.in3
+#print axioms RH.TieOutFill.Door.WiringAuto.door_275.in3
+#print axioms RH.TieOutFill.Door.WiringAuto.door_326.in0
+#print axioms RH.TieOutFill.Door.WiringAuto.door_326.in1
+#print axioms RH.TieOutFill.Door.WiringAuto.door_337.in0
+#print axioms RH.TieOutFill.Door.WiringAuto.door_340.in7
+#print axioms RH.TieOutFill.Door.WiringAuto.door_343.in0
+#print axioms RH.TieOutFill.Door.WiringAuto.door_382.in1
+#print axioms RH.TieOutFill.Door.WiringAuto.door_387.in1
+#print axioms RH.TieOutFill.Door.WiringAuto.door_403.in2
+#print axioms RH.TieOutFill.Door.WiringAuto.door_413.in2
+#print axioms RH.TieOutFill.Door.WiringAuto.door_421.in2
+#print axioms RH.TieOutFill.Door.WiringAuto.door_421.in3
+#print axioms RH.TieOutFill.Door.WiringAuto.door_426.in2
+#print axioms RH.TieOutFill.Door.WiringAuto.door_427.in2
+#print axioms RH.TieOutFill.Door.WiringAuto.door_497.in0
+#print axioms RH.TieOutFill.Door.WiringAuto.door_497.in1
+#print axioms RH.TieOutFill.Door.WiringAuto.door_501.in0
+#print axioms RH.TieOutFill.Door.WiringAuto.door_52.in1
+#print axioms RH.TieOutFill.Door.WiringAuto.door_57.in1
+#print axioms RH.TieOutFill.Door.WiringAuto.door_78.in5
+#print axioms RH.TieOutFill.Door.WiringAuto.door_9.in0
+#print axioms RH.TieOutFill.Door.WiringAuto.door_96.in5
+#print axioms RH.TieOutFill.Door.WiringAuto.door_96.in6
+#print axioms RH.TieOutFill.Door.WiringPass.riemannHypothesis_of_certified_gram_sectors.in16
+#print axioms RH.TieOutFill.Door.WiringPass.riemannHypothesis_of_sevenEighths_and_low_rungs.in1
+#print axioms RH.TieOutFill.Door.ZQSwitch.MagicMap.Wire.riemannHypothesis_of_poincare_ge_three.in0
+#print axioms RH.TieOutFill.DoorDeBruijn.LiXi.thesisRH_iff_li_poly_lower
+#print axioms RH.TieOutFill.DoorDeBruijn.LiXi.thesisRH_iff_li_subexp_lower
+#print axioms RH.TieOutFill.EFBridge.riemannHypothesis_iff_offLine_zero
+#print axioms RH.TieOutFill.EisensteinPoint.rh_iff_eisenstein_points
+#print axioms RH.TieOutFill.FoldOrbits.noSplit_iff_rh
+#print axioms RH.TieOutFill.FoldOrbits.orbitFoldStep_iff_foldStep
+#print axioms RH.TieOutFill.FoldOrbits.rh_iff_no_badRung
+#print axioms RH.TieOutFill.FoldStepChase.above_iff_zeroFree
+#print axioms RH.TieOutFill.FoldStepChase.foldStepAt_four_iff_quasiRH
+#print axioms RH.TieOutFill.FoldStepChase.foldStepAt_four_iff_uniform
+#print axioms RH.TieOutFill.FoldStepChase.foldStepAt_iff_abscissa
+#print axioms RH.TieOutFill.FoldStepChase.foldStep_iff_abscissa
+#print axioms RH.TieOutFill.FoldStepChase.rungs_definite_iff_zeroFree
+#print axioms RH.TieOutFill.GhostParity.rh_iff_ghost_free
+#print axioms RH.TieOutFill.GrossKeatingHeight.gkSplit_noBorn_iff
+#print axioms RH.TieOutFill.GrossKeatingHeight.heightHalf_zero_iff
+#print axioms RH.TieOutFill.GrossKeatingHeight.nonempty_gkHeight_iff
+#print axioms RH.TieOutFill.Hammer.WidenHammer.widen_iff_dilation
+#print axioms RH.TieOutFill.Hammer.WidenTwo.widenCore_two_iff
+#print axioms RH.TieOutFill.HawkingPage.rh_iff_confined_rungs
+#print axioms RH.TieOutFill.HawkingPage.rh_iff_flips_le_oneLoopFloor
+#print axioms RH.TieOutFill.HawkingPage.rh_iff_primeTrace_le_oneLoop
+#print axioms RH.TieOutFill.HawkingPage.rh_iff_pullback_and_exceptional
+#print axioms RH.TieOutFill.HeatStep.rh_iff_paysHeat
+#print axioms RH.TieOutFill.Helicity.rh_iff_no_antiAligned
+#print axioms RH.TieOutFill.HodgeRealisation.rh_iff_nonempty_hodgeRealisation
+#print axioms RH.TieOutFill.HorizonWindow.rh_iff_window_rungs
+#print axioms RH.TieOutFill.HorizonWindow.rh_iff_zero_horizons_coincide
+#print axioms RH.TieOutFill.Hub.leaf_iff_selfAdjoint
+#print axioms RH.TieOutFill.KerrComplexTime.rh_iff_corner_temperature
+#print axioms RH.TieOutFill.KerrComplexTime.rh_iff_resonances_inner_horizon
+#print axioms RH.TieOutFill.LeechLock.bwLockSumOnLine_iff
+#print axioms RH.TieOutFill.LeechLock.leechLockSumOnLine_iff
+#print axioms RH.TieOutFill.LeechLock.riemannHypothesis_iff_bwLock
+#print axioms RH.TieOutFill.LeechLock.riemannHypothesis_iff_bwLockSum
+#print axioms RH.TieOutFill.LeechLock.riemannHypothesis_iff_leechLock
+#print axioms RH.TieOutFill.LeechLock.riemannHypothesis_iff_leechLockSum
+#print axioms RH.TieOutFill.LeechLock.riemannHypothesis_iff_lock
+#print axioms RH.TieOutFill.LeechLock.riemannHypothesis_iff_lockSum
+#print axioms RH.TieOutFill.Letter.rh_iff_pointwise
+#print axioms RH.TieOutFill.LightCone.rh_iff_zeros_confined
+#print axioms RH.TieOutFill.LineCount.riemannHypothesis_iff_count
+#print axioms RH.TieOutFill.OneSided.riemannHypothesis_iff_softLower
+#print axioms RH.TieOutFill.P2M.ConnesGreen.mathlib_RH_iff_all_full_covariance_bounds
+#print axioms RH.TieOutFill.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds
+#print axioms RH.TieOutFill.Paths.Casimir.rh_iff_casimir_floor
+#print axioms RH.TieOutFill.Paths.Scattering.rh_iff_casimir_parabola
+#print axioms RH.TieOutFill.Paths.Scattering.rh_iff_resonances_quarter
+#print axioms RH.TieOutFill.Paths.Scattering.rh_iff_resonances_re_le_quarter
+#print axioms RH.TieOutFill.Paths.Scattering.rh_iff_zeta_two_mul
+#print axioms RH.TieOutFill.Paths.Shedding.leaf_iff_shed
+#print axioms RH.TieOutFill.PinnedLatch.free_pencil_limit_iff_rh
+#print axioms RH.TieOutFill.Plans.DoorWiden.pfLevel_iff_all_cuts
+#print axioms RH.TieOutFill.Plans.FillM3M7.companionUnitary_iff_mathlibRH
+#print axioms RH.TieOutFill.Plans.Stitches.leaf_iff_definite_double
+#print axioms RH.TieOutFill.Plans.WidenPrime.rh_iff_steps
+#print axioms RH.TieOutFill.RiemannRochAttack.exists_weilRR_iff_rh
+#print axioms RH.TieOutFill.RiemannRochAttack.rr_any_eff_iff_rh
+#print axioms RH.TieOutFill.RiemannRochAttack.weilRRQ_iff_rh
+#print axioms RH.TieOutFill.SecondDiffDoor.rh_iff_secondDiff
+#print axioms RH.TieOutFill.Stitch.TransferStep.widen_core_iff
+#print axioms RH.TieOutFill.Thesis.BornHeight.nonempty_construction_iff
+#print axioms RH.TieOutFill.Thesis.GraphCasimir.casimir_im_eq_zero_iff
+#print axioms RH.TieOutFill.Thesis.GraphCasimir.rh_iff_casimir_ge_quarter
+#print axioms RH.TieOutFill.TouchStep.rh_iff_stretch_residual
+#print axioms RH.TieOutFill.TwoSheets.riemannHypothesis_iff_golayLock
+#print axioms RH.TieOutFill.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three
+#print axioms RH.TieOutFill.WardSpectral.spectral_iff_rh
+#print axioms RH.TieOutFill.WidenCoreAttempt.cofinal_iff_riemannHypothesis
+#print axioms RH.TieOutFill.ZQSwitch.MagicMap.widen_core_iff_poincare
+#print axioms RH.TieOutFill.ZQSwitch.OneWindow.mathlibRH_iff_energy
+#print axioms RH.TieOutFill.ZQSwitch.OneWindow.rh_iff_bddBelow
+#print axioms RH.TieOutFill.ZQSwitch.OneWindow.stability_iff_posSpan
+
+-- Iffs
+#print axioms RH.TieOutFill.ConnesGreen.cofinal_quartet_half_windows
+#print axioms RH.TieOutFill.CrossThread.two_threads
+#print axioms RH.TieOutFill.GoldenRungs.quantised_boost_at
+#print axioms RH.TieOutFill.HawkingPage.strictly_confined_rungs
+#print axioms RH.TieOutFill.HconvLevels.tower_door_input
+#print axioms RH.TieOutFill.HeatRamanujan.ramanujan_pairs
+#print axioms RH.TieOutFill.LaxPhillips.LP_decay
+#print axioms RH.TieOutFill.LaxPhillips.LP_vertical
+#print axioms RH.TieOutFill.LineCount.poisson
+#print axioms RH.TieOutFill.ModeClock.zeros_clocks
+#print axioms RH.TieOutFill.QueensKerr.horizonPoleCurvature
+#print axioms RH.TieOutFill.QueensKerr.horizon_curvature
+#print axioms RH.TieOutFill.SelbergHalf.selberg_zeros
+#print axioms RH.TieOutFill.SpiralTime.halfStepTransport
+#print axioms RH.TieOutFill.SpiralTime.spiralTransport
+#print axioms RH.TieOutFill.ThetaLifts.exponent_in_half_lattice
+#print axioms RH.TieOutFill.TouchStep.touch_step
+#print axioms RH.TieOutFill.TowerDilation.secondDiff_layer
+#print axioms RH.TieOutFill.TowerDilation.tower_pairsWithin
+#print axioms RH.TieOutFill.XiHub.xiLine_real_zeros
+#print axioms RH.TieOutFill.XiHub.xi_zeroFree
+#print axioms RH.TieOutFill.XiHub.zeroFree_xi_limit
+#print axioms RH.TieOutFill.YMPositivity.gram_gt_seven_halves
+#print axioms RH.TieOutFill.YMPositivity.weilKernel_nnKernel
+
+-- Thesis
+#print axioms RH.TieOutFill.EFBridge.stability_explicit_formula
+#print axioms RH.TieOutFill.SelbergHalf.zeros_time_reversal
+#print axioms RH.TieOutFill.Thesis.CasimirMoments.atom_mem_cone
+#print axioms RH.TieOutFill.Thesis.CasimirMoments.det_hankel_mem_cone
+
+-- SecondRing
+#print axioms RH.TieOutFill.Companion.companionUnitary
+#print axioms RH.TieOutFill.ConnectLeeYang.weil_conv_nonneg
+#print axioms RH.TieOutFill.FoldDoor.foldStepPointwise
+#print axioms RH.TieOutFill.OneSided.neg_weilSB_le
+#print axioms RH.TieOutFill.Plans.Stitches.companionUnitary
+#print axioms RH.TieOutFill.Plans.Stitches.weilTriangle
+
+-- Ramanujan
+#print axioms RH.TieOutFill.BoundGivesHeat.pairAt_le_rpow
+#print axioms RH.TieOutFill.BoundGivesHeat.pairAt_secondDiff_le
+#print axioms RH.TieOutFill.OneSided.weilSB_le
