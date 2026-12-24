@@ -138,7 +138,8 @@ private theorem w696542 {g : Ω → ℝ} (hg : Measurable g) (h : MemLp g 2 C.ν
     ?_, ?_⟩
   · intro a
     refine le_antisymm
-      (le_iInf₂ fun b hb => C.w927027 (lv a) (lv b) fun ω hω => le_trans (le_of_lt hb) hω) ?_
+      -- PORT: our unifier does not read `b ∈ Set.Iio a` as `b < a` here (`Set.mem_Iio.1`)
+      (le_iInf₂ fun b hb => C.w927027 (lv a) (lv b) fun ω hω => le_trans (le_of_lt (Set.mem_Iio.1 hb)) hω) ?_
     have e : {ω | a ≤ g ω} = ⋂ n : ℕ, {ω | a - 1 / ((n : ℝ) + 1) ≤ g ω} := by
       ext ω
       simp only [Set.mem_ofPred_eq, Set.mem_iInter]
@@ -297,7 +298,8 @@ theorem w023243 (S : L) : C.w911999 S ↔ ∀ f, w560912.w911999 (C.w499190 f) (
       rwa [C.w964579, Measure.map_congr w160708, Measure.map_apply hf' (measurableSet_singleton a)] at ha
     have e : C.cell {ω | -a ≤ -f' ω} = C.cell {ω | a ≤ f' ω}ᶜ :=
       C.w559314 (v538031 hf'.neg _) hE.compl ((measure_eq_zero_iff_ae_notMem.1 h0).mono
-        fun ω hω => propext (by simp at hω ⊢; grind))
+        -- PORT: our `simp` leaves the sets applied to `ω`; state the predicates first (`show`)
+        fun ω hω => propext (show -a ≤ -f' ω ↔ ¬ a ≤ f' ω by simp at hω ⊢; grind))
     rw [C.w871590 f hf' w160708, C.w871590 (-f) (g := fun ω => -f' ω) hf'.neg en, e]
     exact h _ hE
   · intro h E hE
