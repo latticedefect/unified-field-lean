@@ -4,8 +4,8 @@ Tom, 2026-12-23: "Start item 9, the Deuring bridge" (item 9 of `dag/plans/2026-1
 
 Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axioms.out`):
 `Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems), `DeuringFrobenius.lean` (43 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas",
-"Build the flux corner as (−3, −p)") and `EpochSupersingular.lean` (13 theorems, Tom: "Prove supersingularity over the
-algebraic closure").
+"Build the flux corner as (−3, −p)") `EpochSupersingular.lean` (13 theorems, Tom: "Prove supersingularity over the
+algebraic closure") and `PizerRamified.lean` (8 theorems, Tom: "Pizer ramification").
 
 ## What it proves
 
@@ -89,13 +89,27 @@ and `flux_quaternion_algClosed` need only the FLT inputs.
   `ratPointHom` (with `pointAddEquivOfEq` for `(W ⊗ K) ⊗ κ = W ⊗ κ`), so it has order `p` there.
 - `schCurve_supersingular` (`p ≡ 3 mod 4`), `fluxE_supersingular` (`p ≡ 2 mod 3`, `p ≠ 2`).
 
+## Pizer's algebra is ramified exactly at `p` (Tom: "Pizer ramification")
+
+`PizerRamified.lean`. For Pizer's data at `p` (`RH.PizerOrder.Data`: `q + 1 = 4s`, `qt = pc² + 1`, `−q` not a square mod
+`p`), `ℍ[ℚ, −p, −q]`, the algebra of Pizer's maximal order `RH.PizerOrder.O2`, is definite and ramified exactly at `p`
+(`isDefiniteRamifiedExactlyAt_pizer`), through the record's door `RH.CdData.isDefiniteRamifiedExactlyAt_of_aniso_iff`:
+- at `p`: `s² + qt² = 0` mod `p` only at `0` (`pizer_nonresidue`), so `ℍ[ℚ_p, −q, −p]` is anisotropic
+  (`RH.CdData.aniso_of_nonresidue`), and swapping the generators keeps it (`aniso_comm`);
+- at `2`: `q ≡ 3 mod 4`, so `−q ≡ 1 mod 8` (`q ≡ 7`) or `−4p − q ≡ 1 mod 8` (`q ≡ 3`) is a square in `ℤ_2`
+  (`RH.CdData.exists_sq_two`), a zero of the norm form;
+- at odd `ℓ ∣ q`: `−pc² = 1 − qt ≡ 1 mod ℓ` is a square in `ℤ_ℓ` (`RH.CdData.exists_sq_of_odd`);
+- at odd `ℓ ∤ pq`: `RH.CdData.not_aniso_odd`.
+`q` need not be prime. Then `exists_isDefiniteRamifiedExactlyAt`: every prime has a definite algebra ramified exactly
+there (`(−1, −1)` at `2`, `(−1, −p)` at `p ≡ 3 mod 4`, Pizer's at `p ≡ 1 mod 4` by `RH.PizerOrder.exists_data`); so
+`deuringFrobenius_one_mod_four`, `deuringFrobenius_every_prime` and `deuringEnd_every_prime` (every supersingular curve
+over `κ` algebraic over `𝔽_p` has endomorphism ring a maximal order of a definite algebra ramified exactly at `p`).
+
 ## What item 9 still needs
 
 - `RH.OggShtuka.DeuringFrobenius` as stated quantifies over every algebraically closed `κ` of characteristic `p`; the
   theorem here takes `κ` algebraic over `𝔽_p` (where `DeuringEnd` and the matching live). The Ogg doors use it at
   `AlgebraicClosure (ZMod p)`.
-- A definite algebra ramified exactly at `p` for the primes `p ≡ 1 mod 12` not covered by the record's algebras: the record
-  has Pizer's maximal order there (`RH.PizerOrder`), not its algebra's ramification.
 - Deuring's reduction criterion for CM curves (a curve with CM by `K` is supersingular at `p` exactly when `p` does not
   split in `K`), which the four CM epochs of `CMEpochs` need (priorities item 7), is not this theorem and is not built.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.

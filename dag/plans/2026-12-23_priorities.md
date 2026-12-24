@@ -76,9 +76,10 @@ The counts are Lean folders / notes that name the idea.
      (`RH.OggShtuka.deuringEnd_of_flt`), with a maximal order in every `ℍ[ℚ, a, b]`; and Deuring's Frobenius criterion at
      every odd prime with a definite algebra ramified exactly at it, the converse at every such prime
      (`RH.OggShtuka.deuringFrobenius_of_flt`), and at `2` by the Hurwitz order's one class
-     (`RH.OggShtuka.deuringFrobenius_two`). Still open here: `DeuringFrobenius` at primes `p ≡ 1 mod 12` without an
-     algebra in the record, Deuring's reduction criterion for CM curves, Eichler–Shimura and Jacquet–Langlands
-     at level `N`.
+     (`RH.OggShtuka.deuringFrobenius_two`). Pizer's algebra is ramified exactly at `p`
+     (`RH.OggShtuka.isDefiniteRamifiedExactlyAt_pizer`), so the criterion holds at every prime
+     (`RH.OggShtuka.deuringFrobenius_every_prime`). Still open here: Deuring's reduction criterion for CM curves,
+     Eichler–Shimura and Jacquet–Langlands at level `N`.
 10. **Siegel–Weil and Eichler's commutation relation**, giving `CountCL`, then `CLSpectrum`, then the rank-16 holonomy (13/19). This
     is the `eichler_relation` folder.
 11. **Spectral theory of `SL(2, ℤ)\ℍ`** (trace formula 24/43, Eisenstein series 23/16):

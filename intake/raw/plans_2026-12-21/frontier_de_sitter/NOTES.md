@@ -226,7 +226,8 @@ Quick test (`scratch/pizer_order.sage`, output `pizer_order.out`): the product t
 61` the order has discriminant `p` and the algebra is ramified at `p` only, as Sage computes them.
 
 Limits: for Pizer's algebra `ℍ[ℚ, −p, −q]` FLT's `IsDefiniteRamifiedExactlyAt` is not proved here (it is for `Λ₁`, `Λ₀`:
-`ramified1`, `ramified0`); the order is maximal and its residue ring at `p` is `𝔽_{p²}`, which Sage confirms on five primes.
+`ramified1`, `ramified0`); it is `RH.OggShtuka.isDefiniteRamifiedExactlyAt_pizer` in `plans_2026-12-23/deuring_bridge/`.
+The order is maximal and its residue ring at `p` is `𝔽_{p²}`, which Sage confirms on five primes.
 
 ## 10. The quantum numbers of the fluxes (`FluxQuantumNumbers`, `RH.FluxQuantumNumbers`, 5 theorems)
 

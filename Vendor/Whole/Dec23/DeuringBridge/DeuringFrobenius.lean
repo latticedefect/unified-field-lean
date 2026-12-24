@@ -52,9 +52,6 @@ a rational `β` with `β² + q = tβ`, `p ∣ q`, `p ∤ t` has a point of order
   supersingular over `κ`, the third turn `ρ : (x, y) ↦ (ζx, y)` and Frobenius have `ρ³ = 1`, `πρ = ρ²π`, `π² = −p`;
   `ρ ≠ 1` and the order has no zero divisors, so `ρ² + ρ + 1 = 0`, and `I = 2ρ + 1` has `I² = −3`, `πI = −Iπ`: the
   relations of `(−3, −p)`.
-
-Not here: the primes `p ≡ 1 mod 12` other than those with an algebra in the record, which need a definite algebra
-ramified exactly at `p`.
 -/
 
 set_option autoImplicit false

@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec23.DeuringBridge.DeuringEnd
 import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 import Vendor.Whole.Dec23.DeuringBridge.EpochSupersingular
+import Vendor.Whole.Dec23.DeuringBridge.PizerRamified
 
 #print axioms RH.OggShtuka.baseGen_comb
 #print axioms RH.OggShtuka.mem_baseOrder
@@ -67,3 +68,11 @@ import Vendor.Whole.Dec23.DeuringBridge.EpochSupersingular
 #print axioms RH.OggShtuka.fluxE_supersingular
 #print axioms RH.OggShtuka.schwarzschild_quaternion_algClosed
 #print axioms RH.OggShtuka.flux_quaternion_algClosed
+#print axioms RH.OggShtuka.aniso_comm
+#print axioms RH.OggShtuka.pizer_nonresidue
+#print axioms RH.OggShtuka.aniso_iff_pizer
+#print axioms RH.OggShtuka.isDefiniteRamifiedExactlyAt_pizer
+#print axioms RH.OggShtuka.exists_isDefiniteRamifiedExactlyAt
+#print axioms RH.OggShtuka.deuringFrobenius_one_mod_four
+#print axioms RH.OggShtuka.deuringFrobenius_every_prime
+#print axioms RH.OggShtuka.deuringEnd_every_prime

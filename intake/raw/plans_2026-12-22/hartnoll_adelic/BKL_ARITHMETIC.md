@@ -213,13 +213,15 @@ Tom, 2026-12-23: "can we spectulalte and extend hartnolds ideas and prove some o
 6. **[guess] The other CM epochs.** `j = 8000, 54000, 287496, 16581375` at their inert primes would carry the algebras
    `(−2, −p)`, `(−3, −p)`, `(−1, −p)`, `(−7, −p)` with their CM orders inside. This needs Deuring's reduction criterion,
    which is not in the tree.
-7. **[Lean] + open: Pizer reaches every prime.**
+7. **[Lean] Pizer reaches every prime** (Tom: "Pizer ramification").
    - Hartnoll–Yang cite Pizer for the Jacquet–Langlands step. The record has Pizer's maximal order at every `p ≡ 1 mod 4`
      (`RH.PizerOrder.isMaximalOrder_O2`, `exists_data`).
-   - Its algebra `(−p, −q)` being ramified exactly at `p` is not proved. **[known]** It is (Hilbert symbols at `p`, at the
-     primes of `q` and at `2`).
-   - The record's door for it is `RH.CdData.isDefiniteRamifiedExactlyAt_of_aniso_iff`. With that, `DeuringEnd` and
-     `DeuringFrobenius` hold at every prime.
+   - Its algebra `(−p, −q)` is definite and ramified exactly at `p` (`RH.OggShtuka.isDefiniteRamifiedExactlyAt_pizer`,
+     through `RH.CdData.isDefiniteRamifiedExactlyAt_of_aniso_iff`): anisotropic at `p`, split at `2`, at the primes of `q`
+     and at the other odd primes.
+   - So `DeuringEnd` and `DeuringFrobenius` hold at every prime (`RH.OggShtuka.deuringEnd_every_prime`,
+     `deuringFrobenius_every_prime`): every state of Hartnoll–Yang's model at level `p` is a maximal order of the algebra
+     ramified at `p`, at every prime.
 
 ## What "we have it" covers
 
