@@ -13,39 +13,39 @@
 module	source	search	root	aliases	imports	spans
 DedekindGaussian	intake/raw/plans_2026-11-08/dedekind_gaussian/DedekindGaussian.lean
 QiChain	intake/raw/plans_2026-11-11/qi_chain/QiChain.lean
-LevelFour	intake/raw/plans_2026-11-11/qi_level_four/LevelFour.lean
+Vendor.Whole.Nov11.QiLevelFour.LevelFour	Vendor/Whole/Nov11/QiLevelFour/LevelFour.lean		.			
 Lift	intake/raw/plans_2026-11-11/qi_level_four/Lift.lean
-CheckComp	intake/raw/plans_2026-11-11/qi_level_four/CheckComp.lean
+Vendor.Whole.Nov11.QiLevelFour.CheckComp	Vendor/Whole/Nov11/QiLevelFour/CheckComp.lean		.			
 CheckSound	intake/raw/plans_2026-11-11/qi_level_four/CheckSound.lean
 CoverCore	intake/raw/plans_2026-11-11/qi_level_four/CoverCore.lean
 Cover	intake/raw/plans_2026-11-11/qi_level_four/Cover.lean
-VitaliLeeYang	intake/raw/plans_2026-11-11/vitali_leeyang/VitaliLeeYang.lean
+Vendor.Whole.Nov11.VitaliLeeyang.VitaliLeeYang	Vendor/Whole/Nov11/VitaliLeeyang/VitaliLeeYang.lean		.			
 BrandtSites	intake/raw/plans_2026-11-11/brandt_sites/BrandtSites.lean
-BornFloor	intake/raw/plans_2026-11-11/born_floor/BornFloor.lean
+Vendor.Whole.Nov11.BornFloor.BornFloor	Vendor/Whole/Nov11/BornFloor/BornFloor.lean		.			
 FourD	intake/raw/plans_2026-11-11/e8_4d/FourD.lean
-IharaKM	intake/raw/plans_2026-11-11/ihara_km/IharaKM.lean
+Vendor.Whole.Nov11.IharaKm.IharaKM	Vendor/Whole/Nov11/IharaKm/IharaKM.lean		.			
 FiniteMassGap	intake/raw/plans_2026-11-11/ym_dictionary/FiniteMassGap.lean
 Vendor.Whole.Nov11.YangmillsYm.Nonnegative	Vendor/Whole/Nov11/YangmillsYm/Nonnegative.lean		.			
 Vendor.Whole.Nov11.YangmillsYm.Kolmogorov	Vendor/Whole/Nov11/YangmillsYm/Kolmogorov.lean		.			
 Vendor.Whole.Nov11.YmPositivity.WeilKernel	Vendor/Whole/Nov11/YmPositivity/WeilKernel.lean		.			
 Vendor.Whole.Nov11.HurwitzWilson.HurwitzWilson	Vendor/Whole/Nov11/HurwitzWilson/HurwitzWilson.lean		.			
-Prop41	intake/raw/plans_2026-11-08/connes_quadratic/Prop41.lean			ConnesQuadProp41
+Vendor.Whole.Nov08.ConnesQuadratic.Prop41	Vendor/Whole/Nov08/ConnesQuadratic/Prop41.lean		.			
 ArchLevy	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean			ConnesQuadArchLevy	Prop41	1-39,50-71,107-599
-Gaps	intake/raw/plans_2026-11-08/connes_quadratic/Gaps.lean			ConnesQuadGaps
+Vendor.Whole.Nov08.ConnesQuadratic.Gaps	Vendor/Whole/Nov08/ConnesQuadratic/Gaps.lean		.			
 Toeplitz	intake/raw/plans_2026-11-08/connes_quadratic/Toeplitz.lean			ConnesQuadToeplitz
 PhotonRow	intake/raw/plans_2026-11-08/connes_quadratic/PhotonRow.lean			ConnesQuadPhotonRow
-Helicity	intake/raw/plans_2026-11-08/connes_quadratic/Helicity.lean			ConnesQuadHelicity
-GoldenResidue	intake/raw/plans_2026-11-08/golden_residue/GoldenResidue.lean
+Vendor.Whole.Nov08.ConnesQuadratic.Helicity	Vendor/Whole/Nov08/ConnesQuadratic/Helicity.lean		.			
+Vendor.Whole.Nov08.GoldenResidue.GoldenResidue	Vendor/Whole/Nov08/GoldenResidue/GoldenResidue.lean		.			
 ModeMap	intake/raw/plans_2026-11-08/kerr_superradiance/ModeMap.lean			KerrModeMap
 WardSpectral	intake/raw/plans_2026-11-08/kerr_superradiance/WardSpectral.lean			KerrWardSpectral
 Superradiance	intake/raw/plans_2026-11-08/kerr_superradiance/Superradiance.lean			KerrSuperradiance
 KnotsPrimes	intake/raw/plans_2026-11-08/knots_primes/KnotsPrimes.lean
-NullWindow	intake/raw/plans_2026-11-08/null_window/NullWindow.lean
+Vendor.Whole.Nov08.NullWindow.NullWindow	Vendor/Whole/Nov08/NullWindow/NullWindow.lean		.			
 FoldStep	intake/raw/plans_2026-11-08/fold_step/FoldStep.lean
 HarchDischarge	intake/raw/plans_2026-11-08/loogle_connections/HarchDischarge.lean
 WindowTowerRefuted	intake/raw/plans_2026-11-08/loogle_connections/WindowTowerRefuted.lean
 Joins	intake/raw/plans_2026-11-07/brandt_joins/Joins.lean
-EisensteinPoint	intake/raw/plans_2026-11-07/fold_rungs/EisensteinPoint.lean
+Vendor.Whole.Nov07.FoldRungs.EisensteinPoint	Vendor/Whole/Nov07/FoldRungs/EisensteinPoint.lean		.			
 EisensteinRung	intake/raw/plans_2026-11-07/fold_rungs/EisensteinRung.lean
 Euler23	intake/raw/plans_2026-11-07/fold_rungs/Euler23.lean
 Gross23	intake/raw/plans_2026-11-07/fold_rungs/Gross23.lean
@@ -53,30 +53,30 @@ GrossLattice	intake/raw/plans_2026-11-07/fold_rungs/GrossLattice.lean
 MaximalLam0	intake/raw/plans_2026-11-07/fold_rungs/MaximalLam0.lean
 MonsterFlip	intake/raw/plans_2026-11-07/fold_rungs/MonsterFlip.lean
 PrimePath	intake/raw/plans_2026-11-07/fold_rungs/PrimePath.lean
-RungMap	intake/raw/plans_2026-11-07/fold_rungs/RungMap.lean
+Vendor.Whole.Nov07.FoldRungs.RungMap	Vendor/Whole/Nov07/FoldRungs/RungMap.lean		.			
 KerrComplexTime	intake/raw/plans_2026-11-07/kerr_complex_time/KerrComplexTime.lean
-NaturalHodgeWiring	intake/raw/plans_2026-11-07/natural_hodge/NaturalHodgeWiring.lean
-RealisationNoGo	intake/raw/plans_2026-11-07/natural_hodge/RealisationNoGo.lean
-TowerLimit	intake/raw/plans_2026-11-07/natural_hodge/TowerLimit.lean
-RungTwo	intake/raw/plans_2026-11-07/rung_two/RungTwo.lean
+Vendor.Whole.Nov07.NaturalHodge.NaturalHodgeWiring	Vendor/Whole/Nov07/NaturalHodge/NaturalHodgeWiring.lean		.			
+Vendor.Whole.Nov07.NaturalHodge.RealisationNoGo	Vendor/Whole/Nov07/NaturalHodge/RealisationNoGo.lean		.			
+Vendor.Whole.Nov07.NaturalHodge.TowerLimit	Vendor/Whole/Nov07/NaturalHodge/TowerLimit.lean		.			
+Vendor.Whole.Nov07.RungTwo.RungTwo	Vendor/Whole/Nov07/RungTwo/RungTwo.lean		.			
 SectorSplit	intake/raw/plans_2026-11-07/sonin_fourier/SectorSplit.lean
 SoninFourier	intake/raw/plans_2026-11-07/sonin_fourier/SoninFourier.lean
 ThetaFourier	intake/raw/plans_2026-11-07/sonin_fourier/ThetaFourier.lean
 BrandtGap	intake/raw/plans_2026-11-07/weil_positivity/BrandtGap.lean
 G1Fields	intake/raw/plans_2026-11-07/weil_positivity/G1Fields.lean
 G1Rel	intake/raw/plans_2026-11-07/weil_positivity/G1Rel.lean
-HasseElliptic	intake/raw/plans_2026-11-07/weil_positivity/HasseElliptic.lean
-HeckeMatch	intake/raw/plans_2026-11-07/weil_positivity/HeckeMatch.lean
+Vendor.Whole.Nov07.WeilPositivity.HasseEllipticIntake	Vendor/Whole/Nov07/WeilPositivity/HasseEllipticIntake.lean		.			
+Vendor.Whole.Nov07.WeilPositivity.HeckeMatch	Vendor/Whole/Nov07/WeilPositivity/HeckeMatch.lean		.			
 L1	intake/raw/plans_2026-11-07/weil_positivity/L1.lean
 L2	intake/raw/plans_2026-11-07/weil_positivity/L2.lean
-WeilStatement	intake/raw/plans_2026-11-07/weil_positivity/WeilStatement.lean
+Vendor.Whole.Nov07.WeilPositivity.WeilStatementIntake	Vendor/Whole/Nov07/WeilPositivity/WeilStatementIntake.lean		.			
 Vendor.Whole.Nov07.WeilPositivity.WeilStepEnd	Vendor/Whole/Nov07/WeilPositivity/WeilStepEnd.lean		.			
 GoldenRH	intake/raw/plans_2026-11-07/zq_switch/GoldenRH.lean
 GoldenStep	intake/raw/plans_2026-11-07/zq_switch/GoldenStep.lean
 HyperbolicKappa	intake/raw/plans_2026-11-07/zq_switch/HyperbolicKappa.lean
 MagicMap	intake/raw/plans_2026-11-07/zq_switch/MagicMap.lean
 OneWindow	intake/raw/plans_2026-11-07/zq_switch/OneWindow.lean
-RungMagic	intake/raw/plans_2026-11-07/zq_switch/RungMagic.lean
+Vendor.Whole.Nov07.ZqSwitch.RungMagic	Vendor/Whole/Nov07/ZqSwitch/RungMagic.lean		.			
 SwitchAlgebra	intake/raw/plans_2026-11-07/zq_switch/SwitchAlgebra.lean
 Vendor.Whole.Nov07.AxiommathStacks.PositiveExponentialSums	Vendor/Whole/Nov07/AxiommathStacks/PositiveExponentialSums.lean		.			
 Vendor.Whole.Nov07.WeilDeligne.RamanujanFromDeligne	Vendor/Whole/Nov07/WeilDeligne/RamanujanFromDeligne.lean		.			
@@ -91,16 +91,16 @@ FrSurjectiveFromFLT	intake/raw/plans_2026-11-07/weil_deligne/FrSurjectiveFromFLT
 EichlerFromRamanujan	intake/raw/plans_2026-11-07/weil_deligne/EichlerFromRamanujan.lean
 BandLevel	intake/raw/plans_2026-11-10/band_level/BandLevel.lean
 CoupledNoGo	intake/raw/plans_2026-11-10/coupled_nogo/CoupledNoGo.lean
-PhotonDoors	intake/raw/plans_2026-11-10/photon_doors/PhotonDoors.lean
+Vendor.Whole.Nov10.PhotonDoors.PhotonDoors	Vendor/Whole/Nov10/PhotonDoors/PhotonDoors.lean		.			
 RouteDoors	intake/raw/plans_2026-11-10/route_doors/RouteDoors.lean
 WireConnes	intake/raw/plans_2026-11-10/wire_connes/WireConnes.lean
 WireGolden	intake/raw/plans_2026-11-10/wire_golden/WireGolden.lean
 WireKerr	intake/raw/plans_2026-11-10/wire_kerr/WireKerr.lean
 WireRungs	intake/raw/plans_2026-11-10/wire_rungs/WireRungs.lean
 Vendor.Whole.Nov10.WireWeil.WireWeil	Vendor/Whole/Nov10/WireWeil/WireWeil.lean		.			
-LevelFive	intake/raw/plans_2026-11-12/qi_level_five/LevelFive.lean
+Vendor.Whole.Nov12.QiLevelFive.LevelFive	Vendor/Whole/Nov12/QiLevelFive/LevelFive.lean		.			
 Lift5	intake/raw/plans_2026-11-12/qi_level_five/Lift5.lean
-CheckComp5	intake/raw/plans_2026-11-12/qi_level_five/CheckComp5.lean
+Vendor.Whole.Nov12.QiLevelFive.CheckComp5	Vendor/Whole/Nov12/QiLevelFive/CheckComp5.lean		.			
 CheckSound5	intake/raw/plans_2026-11-12/qi_level_five/CheckSound5.lean
 BornPhoton	intake/raw/plans_2026-11-12/born_photon/BornPhoton.lean
 CoverCore5	intake/raw/plans_2026-11-12/qi_level_five/CoverCore5.lean
@@ -108,17 +108,17 @@ Vendor.Whole.Nov12.QiLevelFive.Cover5	Vendor/Whole/Nov12/QiLevelFive/Cover5.lean
 GroundStateDoor	intake/raw/plans_2026-11-12/ground_state_door/GroundStateDoor.lean
 EisensteinChain	intake/raw/plans_2026-11-12/eisenstein_chain/EisensteinChain.lean
 QiGroundStateDoor	intake/raw/plans_2026-11-12/qi_ground_state_door/QiGroundStateDoor.lean
-OddPrimeTwo	intake/raw/plans_2026-11-12/odd_prime_two/OddPrimeTwo.lean
-TowerLimitRealisation	intake/raw/plans_2026-11-12/tower_limit/TowerLimitRealisation.lean
-TowerLimitResidue	intake/raw/plans_2026-11-12/tower_limit/TowerLimitResidue.lean
+Vendor.Whole.Nov12.OddPrimeTwo.OddPrimeTwo	Vendor/Whole/Nov12/OddPrimeTwo/OddPrimeTwo.lean		.			
+Vendor.Whole.Nov12.TowerLimit.TowerLimitRealisation	Vendor/Whole/Nov12/TowerLimit/TowerLimitRealisation.lean		.			
+Vendor.Whole.Nov12.TowerLimit.TowerLimitResidue	Vendor/Whole/Nov12/TowerLimit/TowerLimitResidue.lean		.			
 CertTower	intake/raw/plans_2026-11-12/brandt_tower/CertTower.lean
 CertTowerGap	intake/raw/plans_2026-11-12/brandt_tower/CertTowerGap.lean	
-ChiZeroFamily	intake/raw/plans_2026-11-12/weil_criterion_k/ChiZeroFamily.lean
+Vendor.Whole.Nov12.WeilCriterionK.ChiZeroFamily	Vendor/Whole/Nov12/WeilCriterionK/ChiZeroFamily.lean		.			
 WeilCriterionKBody	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionKBody.lean
-WeilCriterionK	intake/raw/plans_2026-11-12/weil_criterion_k/WeilCriterionK.lean	thesis
+Vendor.Whole.Nov12.WeilCriterionK.WeilCriterionK	Vendor/Whole/Nov12/WeilCriterionK/WeilCriterionK.lean	thesis	.			
 ZetaCounts	intake/raw/plans_2026-11-12/weil_eichler_stacks/ZetaCounts.lean
 Vendor.Whole.Nov12.WeilEichlerStacks.WireStacks	Vendor/Whole/Nov12/WeilEichlerStacks/WireStacks.lean		.			
-LevinsonStep	intake/raw/plans_2026-11-13/levinson_step/LevinsonStep.lean
+Vendor.Whole.Nov13.LevinsonStep.LevinsonStep	Vendor/Whole/Nov13/LevinsonStep/LevinsonStep.lean		.			
 Parity	intake/raw/plans_2026-11-12/door_h3_level_two/Parity.lean
 Fourier	intake/raw/plans_2026-11-12/door_h3_level_two/Fourier.lean
 LevelTwoForm	intake/raw/plans_2026-11-12/door_h3_level_two/LevelTwoForm.lean
@@ -128,20 +128,20 @@ Certificate	intake/raw/plans_2026-11-12/door_h3_level_two/Certificate.lean
 EvenTrial	intake/raw/plans_2026-11-12/door_h3_level_two/EvenTrial.lean
 OddSectorTwo	intake/raw/plans_2026-11-13/levinson_step/OddSectorTwo.lean
 CrossPairing	intake/raw/plans_2026-11-13/levinson_step/CrossPairing.lean
-LevinsonEquiv	intake/raw/plans_2026-11-13/levinson_step/LevinsonEquiv.lean	thesis
+Vendor.Whole.Nov13.LevinsonStep.LevinsonEquiv	Vendor/Whole/Nov13/LevinsonStep/LevinsonEquiv.lean	thesis	.			
 PhotonPole	intake/raw/plans_2026-11-14/photon_pole/PhotonPole.lean
 Sections	intake/raw/plans_2026-11-14/sections/Sections.lean
 SCount	intake/raw/plans_2026-11-14/s_count/SCount.lean
 SectionsGrassmann	intake/raw/plans_2026-11-14/sections/SectionsGrassmann.lean
 SectionsLevel	intake/raw/plans_2026-11-14/sections/SectionsLevel.lean
 SectionsStep	intake/raw/plans_2026-11-14/sections/SectionsStep.lean
-WilsonCycles	intake/raw/plans_2026-11-15/wilson_cycles/WilsonCycles.lean
+Vendor.Whole.Nov15.WilsonCycles.WilsonCycles	Vendor/Whole/Nov15/WilsonCycles/WilsonCycles.lean		.			
 NonnegativeMellinBoundary	intake/raw/lattice_collab/src/research/candidates/v305-one-sided-projected-rh-bridge/NonnegativeMellinBoundary.lean
 OneSidedDoor	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedDoor.lean
 RieszReader	intake/raw/plans_2026-11-15/one_sided_riesz/RieszReader.lean
 TailPrimitive	intake/raw/plans_2026-11-15/one_sided_riesz/TailPrimitive.lean
 RieszDoor	intake/raw/plans_2026-11-15/one_sided_riesz/RieszDoor.lean
-NewtonBridge	intake/raw/plans_2026-11-15/wilson_cycles/NewtonBridge.lean
+Vendor.Whole.Nov15.WilsonCycles.NewtonBridge	Vendor/Whole/Nov15/WilsonCycles/NewtonBridge.lean		.			
 OneSidedWire	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedWire.lean
 OneSidedGeneral	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedGeneral.lean
 MertensOneSided	intake/raw/plans_2026-11-15/one_sided_riesz/MertensOneSided.lean
@@ -161,92 +161,92 @@ LevelJoins	intake/raw/plans_2026-11-15/level_joins/LevelJoins.lean
 MultiplierCover	intake/raw/plans_2026-11-15/one_sided_riesz/MultiplierCover.lean
 PieceTransform	intake/raw/plans_2026-11-15/one_sided_riesz/PieceTransform.lean
 PhotonFreeDoor	intake/raw/plans_2026-11-15/one_sided_riesz/PhotonFreeDoor.lean
-KFarPairing	intake/raw/plans_2026-11-15/one_sided_riesz/KFarPairing.lean
-WilsonPencil	intake/raw/plans_2026-11-15/ym_krein_pencil/WilsonPencil.lean
-TraceDoubling	intake/raw/plans_2026-11-15/ym_krein_pencil/TraceDoubling.lean
-TraceConcentration	intake/raw/plans_2026-11-15/ym_krein_pencil/TraceConcentration.lean
-HeckeBlocking	intake/raw/plans_2026-11-15/hecke_blocking/HeckeBlocking.lean
-ZetaPoleDoor	intake/raw/plans_2026-10-30/ZetaPoleDoor.lean
-Lucas	intake/raw/plans_2026-10-30/window_doors/Lucas.lean
+Vendor.Whole.Nov15.OneSidedRiesz.KFarPairing	Vendor/Whole/Nov15/OneSidedRiesz/KFarPairing.lean		.			
+Vendor.Whole.Nov15.YmKreinPencil.WilsonPencilIntake	Vendor/Whole/Nov15/YmKreinPencil/WilsonPencilIntake.lean		.			
+Vendor.Whole.Nov15.YmKreinPencil.TraceDoubling	Vendor/Whole/Nov15/YmKreinPencil/TraceDoubling.lean		.			
+Vendor.Whole.Nov15.YmKreinPencil.TraceConcentration	Vendor/Whole/Nov15/YmKreinPencil/TraceConcentration.lean		.			
+Vendor.Whole.Nov15.HeckeBlocking.HeckeBlockingIntake	Vendor/Whole/Nov15/HeckeBlocking/HeckeBlockingIntake.lean		.			
+Vendor.Whole.Oct30.Plans20261030.ZetaPoleDoor	Vendor/Whole/Oct30/Plans20261030/ZetaPoleDoor.lean		.			
+Vendor.Whole.Oct30.WindowDoors.Lucas	Vendor/Whole/Oct30/WindowDoors/Lucas.lean		.			
 Main	intake/raw/plans_2026-10-31/connes_consani/Main.lean				Definitions.Def_RH_Thesis_CC,Theorems.Thm_RH_Thesis_CC_archKernel_ge_partial,Theorems.Thm_RH_Thesis_CC_archKernel_zero_ge,Theorems.Thm_RH_Thesis_CC_archKernel_zero_gt2,Theorems.Thm_RH_Thesis_CC_cosTransform_Q,Theorems.Thm_RH_Thesis_CC_cosTransform_abs,Theorems.Thm_RH_Thesis_CC_cumulative_bathtub,Theorems.Thm_RH_Thesis_CC_deriv_contDiff,Theorems.Thm_RH_Thesis_CC_exists_Qpre,Theorems.Thm_RH_Thesis_CC_fourier_sq_window,Theorems.Thm_RH_Thesis_CC_fourier_window,Theorems.Thm_RH_Thesis_CC_hasSum_arch,Theorems.Thm_RH_Thesis_CC_hasSum_t0,Theorems.Thm_RH_Thesis_CC_hasSum_termK,Theorems.Thm_RH_Thesis_CC_integrable_cosTransform_sq,Theorems.Thm_RH_Thesis_CC_integrable_mul_cont,Theorems.Thm_RH_Thesis_CC_integral_sin_window,Theorems.Thm_RH_Thesis_CC_photonFree_le_seven_fifths,Theorems.Thm_RH_Thesis_CC_photonFree_upto_1_4,Theorems.Thm_RH_Thesis_CC_plancherel_window,Theorems.Thm_RH_Thesis_CC_poleMoment_Q,Theorems.Thm_RH_Thesis_CC_primeComb_eq_zero_of_lt_two,Theorems.Thm_RH_Thesis_CC_re_inv_tail,Theorems.Thm_RH_Thesis_CC_step_bathtub,Theorems.Thm_RH_Thesis_CC_sum_t0_ge,Theorems.Thm_RH_Thesis_CC_t0_ge,Theorems.Thm_RH_Thesis_CC_termK_nonneg,Theorems.Thm_RH_Thesis_CC_window_hasCompactSupport	1-42,46-46,52-52,61-61,78-79,96-96,102-108,111-111,122-122,147-148,159-159,175-207,292-299,308-308,312-312,320-513,516-566,585-588,600-600,646-650,659-659,676-676,682-682,694-694,708-708,724-922,927-937,956-966,971-1008,1019-1025,1123-1272
-Open	intake/raw/plans_2026-10-31/connes_consani/Open.lean
-Finite	intake/raw/plans_2026-10-31/connes_vansuijlekom/Finite.lean
-FourthMoment	intake/raw/plans_2026-10-31/sonnet_grind/FourthMoment.lean
-Stitch	intake/raw/plans_2026-10-31/sonnet_grind/Stitch.lean
-BCGNS	intake/raw/plans_2026-11-01/bostconnes/BCGNS.lean
-BCPartition	intake/raw/plans_2026-11-01/bostconnes/BCPartition.lean
-BCSpec	intake/raw/plans_2026-11-01/bostconnes/BCSpec.lean
-ArgumentPrinciple	intake/raw/plans_2026-11-01/bridge_port/ArgumentPrinciple.lean
+Vendor.Whole.Oct31.ConnesConsani.Open	Vendor/Whole/Oct31/ConnesConsani/Open.lean		.			
+Vendor.Whole.Oct31.ConnesVansuijlekom.Finite	Vendor/Whole/Oct31/ConnesVansuijlekom/Finite.lean		.			
+Vendor.Whole.Oct31.SonnetGrind.FourthMoment	Vendor/Whole/Oct31/SonnetGrind/FourthMoment.lean		.			
+Vendor.Whole.Oct31.SonnetGrind.Stitch	Vendor/Whole/Oct31/SonnetGrind/Stitch.lean		.			
+Vendor.Whole.Nov01.Bostconnes.BCGNS	Vendor/Whole/Nov01/Bostconnes/BCGNS.lean		.			
+Vendor.Whole.Nov01.Bostconnes.BCPartition	Vendor/Whole/Nov01/Bostconnes/BCPartition.lean		.			
+Vendor.Whole.Nov01.Bostconnes.BCSpec	Vendor/Whole/Nov01/Bostconnes/BCSpec.lean		.			
+Vendor.Whole.Nov01.BridgePort.ArgumentPrinciple	Vendor/Whole/Nov01/BridgePort/ArgumentPrinciple.lean		.			
 Vendor.Whole.Nov01.ConnectLeeyang.XiHub	Vendor/Whole/Nov01/ConnectLeeyang/XiHub.lean		.			
-Connect	intake/raw/plans_2026-11-01/debruijn/Connect.lean
-DeBruijnLadder	intake/raw/plans_2026-11-01/debruijn/DeBruijnLadder.lean
-Door1	intake/raw/plans_2026-11-01/doors/door1/Door1.lean
-Door2	intake/raw/plans_2026-11-01/doors/door2/Door2.lean
-Door3	intake/raw/plans_2026-11-01/doors/door3/Door3.lean
-Gas_scratch	intake/raw/plans_2026-11-01/doors/door3/Gas_scratch.lean
-Door4	intake/raw/plans_2026-11-01/doors/door4/Door4.lean
-Ghost	intake/raw/plans_2026-11-01/doors/ghost/Ghost.lean
+Vendor.Whole.Nov01.Debruijn.Connect	Vendor/Whole/Nov01/Debruijn/Connect.lean		.			
+Vendor.Whole.Nov01.Debruijn.DeBruijnLadder	Vendor/Whole/Nov01/Debruijn/DeBruijnLadder.lean		.			
+Vendor.Whole.Nov01.Doors.Door1.Door1	Vendor/Whole/Nov01/Doors/Door1/Door1.lean		.			
+Vendor.Whole.Nov01.Doors.Door2.Door2	Vendor/Whole/Nov01/Doors/Door2/Door2.lean		.			
+Vendor.Whole.Nov01.Doors.Door3.Door3	Vendor/Whole/Nov01/Doors/Door3/Door3.lean		.			
+Vendor.Whole.Nov01.Doors.Door3.Gas_scratch	Vendor/Whole/Nov01/Doors/Door3/Gas_scratch.lean		.			
+Vendor.Whole.Nov01.Doors.Door4.Door4	Vendor/Whole/Nov01/Doors/Door4/Door4.lean		.			
+Vendor.Whole.Nov01.Doors.Ghost.Ghost	Vendor/Whole/Nov01/Doors/Ghost/Ghost.lean		.			
 E8Theta	intake/raw/plans_2026-11-01/packing/E8Theta.lean
-KreinGuptaBleuler	intake/raw/plans_2026-11-01/paths/KreinGuptaBleuler.lean
-SpecZCohomology	intake/raw/plans_2026-11-01/paths/SpecZCohomology.lean
-ArchSplit	intake/raw/plans_2026-11-03/attack_thermal/ArchSplit.lean
-DoorWiden	intake/raw/plans_2026-11-03/door_widen/DoorWiden.lean
-FillDeBruijn	intake/raw/plans_2026-11-03/fill/FillDeBruijn.lean
-FillM3M7	intake/raw/plans_2026-11-03/fill/FillM3M7.lean
-check_feeds	intake/raw/plans_2026-11-03/scan/check_feeds.lean
-Stitches	intake/raw/plans_2026-11-03/stitches/Stitches.lean
-WidenPrime	intake/raw/plans_2026-11-03/widen_prime/WidenPrime.lean
+Vendor.Whole.Nov01.Paths.KreinGuptaBleuler	Vendor/Whole/Nov01/Paths/KreinGuptaBleuler.lean		.			
+Vendor.Whole.Nov01.Paths.SpecZCohomology	Vendor/Whole/Nov01/Paths/SpecZCohomology.lean		.			
+Vendor.Whole.Nov03.AttackThermal.ArchSplit	Vendor/Whole/Nov03/AttackThermal/ArchSplit.lean		.			
+Vendor.Whole.Nov03.DoorWiden.DoorWiden	Vendor/Whole/Nov03/DoorWiden/DoorWiden.lean		.			
+Vendor.Whole.Nov03.Fill.FillDeBruijn	Vendor/Whole/Nov03/Fill/FillDeBruijn.lean		.			
+Vendor.Whole.Nov03.Fill.FillM3M7	Vendor/Whole/Nov03/Fill/FillM3M7.lean		.			
+Vendor.Whole.Nov03.Scan.check_feeds	Vendor/Whole/Nov03/Scan/check_feeds.lean		.			
+Vendor.Whole.Nov03.Stitches.Stitches	Vendor/Whole/Nov03/Stitches/Stitches.lean		.			
+Vendor.Whole.Nov03.WidenPrime.WidenPrime	Vendor/Whole/Nov03/WidenPrime/WidenPrime.lean		.			
 CollapseBridge	intake/raw/plans_2026-11-05/dimension_collapse/CollapseBridge.lean				Definitions.Def_RH_Tower_DimensionCollapse,Theorems.Thm_RH_DimensionCollapse_d2Lines_iff,Theorems.Thm_RH_DimensionCollapse_d2Lines_imp_higher,Theorems.Thm_RH_DimensionCollapse_e8Lines_iff_d4Lines,Theorems.Thm_RH_DimensionCollapse_rh_iff_d4Lines,Theorems.Thm_RH_DimensionCollapse_rh_iff_e8Lines,Theorems.Thm_RH_DimensionCollapse_rh_of_strip,Vendor.Whole.Nov05.EFBridge	1-9842,9849-9869,9890-9890,9908-9910,9938-9938,9948-9948,9953-9953,9959-9959,9962-9962,9966-9966,10160-10160,10169-10169,10356-10356,10363-10372,10375-10375,10380-10380,10384-10384,10439-10439,10446-10446,10457-10457,10461-10461,10487-10487,10501-10501,10515-10515,10521-10530,10535-10535,10540-10540,10567-10567,10594-10594,10600-10600,10607-10607,10617-10617,10647-10647,10657-10664,10668-10668,10672-10672,10676-10676,10685-10685,10690-10690,10695-10695,10698-10698,10702-10702,10711-10711,10715-10744
-DimCascade	intake/raw/plans_2026-11-05/dimension_collapse/DimCascade.lean
-WidenCoreHammer	intake/raw/plans_2026-11-05/hammer/WidenCoreHammer.lean
-EFBridge	intake/raw/plans_2026-11-05/line_count/EFBridge.lean
-Dictionary	intake/raw/openai_knp/Dictionary.lean
-FlipTemperature	intake/raw/plans_2026-11-08/flip_temperature/FlipTemperature.lean
-PinningLemma	intake/raw/plans_2026-11-08/thesis_gaps/PinningLemma.lean
-Doubling	intake/raw/plans_2026-11-08/doubling/Doubling.lean
-V265AtPin	intake/raw/lattice_collab/pin/V265AtPin.lean
-SethWindow	intake/raw/lattice_collab/pin/SethWindow.lean
-SethWindowArch	intake/raw/lattice_collab/pin/SethWindowArch.lean
-Cutoff	intake/raw/plans_2026-11-08/level_three/Cutoff.lean
-ZeroSquares	intake/raw/plans_2026-11-08/level_three/ZeroSquares.lean
-Divisors	intake/raw/plans_2026-11-08/jacobian_specZ/Divisors.lean
-Orbits	intake/raw/plans_2026-11-08/jacobian_specZ/Orbits.lean
-ThetaOrbits	intake/raw/plans_2026-11-08/jacobian_specZ/ThetaOrbits.lean
-PrimonGasLeeYang	intake/raw/plans_2026-11-12/p2_theta/PrimonGasLeeYang.lean
-Oscillator	intake/raw/plans_2026-11-12/p2_theta/Oscillator.lean
-V319ShellCount	intake/raw/lattice_collab/pin/V319ShellCount.lean
-V319AtPin	intake/raw/lattice_collab/pin/V319AtPin.lean
+Vendor.Whole.Nov05.DimensionCollapse.DimCascade	Vendor/Whole/Nov05/DimensionCollapse/DimCascade.lean		.			
+Vendor.Whole.Nov05.Hammer.WidenCoreHammer	Vendor/Whole/Nov05/Hammer/WidenCoreHammer.lean		.			
+Vendor.Whole.Nov05.LineCount.EFBridge	Vendor/Whole/Nov05/LineCount/EFBridge.lean		.			
+Vendor.Whole.Other.OpenaiKnp.Dictionary	Vendor/Whole/Other/OpenaiKnp/Dictionary.lean		.			
+Vendor.Whole.Nov08.FlipTemperature.FlipTemperature	Vendor/Whole/Nov08/FlipTemperature/FlipTemperature.lean		.			
+Vendor.Whole.Nov08.ThesisGaps.PinningLemma	Vendor/Whole/Nov08/ThesisGaps/PinningLemma.lean		.			
+Vendor.Whole.Nov08.Doubling.Doubling	Vendor/Whole/Nov08/Doubling/Doubling.lean		.			
+Vendor.Whole.Other.LatticeCollabPin.V265AtPin	Vendor/Whole/Other/LatticeCollabPin/V265AtPin.lean		.			
+Vendor.Whole.Other.LatticeCollabPin.SethWindow	Vendor/Whole/Other/LatticeCollabPin/SethWindow.lean		.			
+Vendor.Whole.Other.LatticeCollabPin.SethWindowArch	Vendor/Whole/Other/LatticeCollabPin/SethWindowArch.lean		.			
+Vendor.Whole.Nov08.LevelThree.Cutoff	Vendor/Whole/Nov08/LevelThree/Cutoff.lean		.			
+Vendor.Whole.Nov08.LevelThree.ZeroSquares	Vendor/Whole/Nov08/LevelThree/ZeroSquares.lean		.			
+Vendor.Whole.Nov08.JacobianSpecZ.Divisors	Vendor/Whole/Nov08/JacobianSpecZ/Divisors.lean		.			
+Vendor.Whole.Nov08.JacobianSpecZ.Orbits	Vendor/Whole/Nov08/JacobianSpecZ/Orbits.lean		.			
+Vendor.Whole.Nov08.JacobianSpecZ.ThetaOrbits	Vendor/Whole/Nov08/JacobianSpecZ/ThetaOrbits.lean		.			
+Vendor.Whole.Nov12.P2Theta.PrimonGasLeeYang	Vendor/Whole/Nov12/P2Theta/PrimonGasLeeYang.lean		.			
+Vendor.Whole.Nov12.P2Theta.Oscillator	Vendor/Whole/Nov12/P2Theta/Oscillator.lean		.			
+Vendor.Whole.Other.LatticeCollabPin.V319ShellCount	Vendor/Whole/Other/LatticeCollabPin/V319ShellCount.lean		.			
+Vendor.Whole.Other.LatticeCollabPin.V319AtPin	Vendor/Whole/Other/LatticeCollabPin/V319AtPin.lean		.			
 OneSidedFarDoor	intake/raw/plans_2026-11-15/one_sided_riesz/OneSidedFarDoor.lean
-WiringPass	intake/raw/plans_2026-11-15/wiring_pass/WiringPass.lean
-WiringPass2	intake/raw/plans_2026-11-15/wiring_pass/WiringPass2.lean
-WiringPass3	intake/raw/plans_2026-11-15/wiring_pass/WiringPass3.lean
-WiringPass4	intake/raw/plans_2026-11-15/wiring_pass/WiringPass4.lean
-WiringPass5	intake/raw/plans_2026-11-15/wiring_pass/WiringPass5.lean
-WiringAuto	intake/raw/plans_2026-11-15/wiring_pass/WiringAuto.lean
-ChiL	intake/raw/plans_2026-11-16/qi_criterion/ChiL.lean
-QiDoor	intake/raw/plans_2026-11-16/qi_criterion/QiDoor.lean
-QiCriterion	intake/raw/plans_2026-11-16/qi_criterion/QiCriterion.lean
+Vendor.Whole.Nov15.WiringPass.WiringPass	Vendor/Whole/Nov15/WiringPass/WiringPass.lean		.			
+Vendor.Whole.Nov15.WiringPass.WiringPass2	Vendor/Whole/Nov15/WiringPass/WiringPass2.lean		.			
+Vendor.Whole.Nov15.WiringPass.WiringPass3	Vendor/Whole/Nov15/WiringPass/WiringPass3.lean		.			
+Vendor.Whole.Nov15.WiringPass.WiringPass4	Vendor/Whole/Nov15/WiringPass/WiringPass4.lean		.			
+Vendor.Whole.Nov15.WiringPass.WiringPass5	Vendor/Whole/Nov15/WiringPass/WiringPass5.lean		.			
+Vendor.Whole.Nov15.WiringPass.WiringAuto	Vendor/Whole/Nov15/WiringPass/WiringAuto.lean		.			
+Vendor.Whole.Nov16.QiCriterion.ChiL	Vendor/Whole/Nov16/QiCriterion/ChiL.lean		.			
+Vendor.Whole.Nov16.QiCriterion.QiDoor	Vendor/Whole/Nov16/QiCriterion/QiDoor.lean		.			
+Vendor.Whole.Nov16.QiCriterion.QiCriterion	Vendor/Whole/Nov16/QiCriterion/QiCriterion.lean		.			
 Vendor.Whole.Nov16.QiCriterion.QiLevelSix	Vendor/Whole/Nov16/QiCriterion/QiLevelSix.lean		.			
-ChiGen	intake/raw/plans_2026-11-16/eisenstein_criterion/ChiGen.lean
-ChiNeg3	intake/raw/plans_2026-11-16/eisenstein_criterion/ChiNeg3.lean
-GenDoor	intake/raw/plans_2026-11-16/eisenstein_criterion/GenDoor.lean
-EFarPairing	intake/raw/plans_2026-11-16/eisenstein_criterion/EFarPairing.lean
-ECriterion	intake/raw/plans_2026-11-16/eisenstein_criterion/ECriterion.lean
-ThreeForm	intake/raw/plans_2026-11-16/odd_sector_three/ThreeForm.lean
-DkExact	intake/raw/plans_2026-11-16/odd_sector_three/DkExact.lean
-KValues	intake/raw/plans_2026-11-16/odd_sector_three/KValues.lean
-DiagLemmas	intake/raw/plans_2026-11-16/odd_sector_three/DiagLemmas.lean
-DiagModes	intake/raw/plans_2026-11-16/odd_sector_three/DiagModes.lean
-Cert3	intake/raw/plans_2026-11-16/odd_sector_three/Cert3.lean
-Odd3	intake/raw/plans_2026-11-16/odd_sector_three/Odd3.lean
-OddSectorThree	intake/raw/plans_2026-11-16/odd_sector_three/OddSectorThree.lean
-RicciHorth	intake/raw/plans_2026-11-16/ricci_clip_horth/RicciHorth.lean
+Vendor.Whole.Nov16.EisensteinCriterion.ChiGen	Vendor/Whole/Nov16/EisensteinCriterion/ChiGen.lean		.			
+Vendor.Whole.Nov16.EisensteinCriterion.ChiNeg3	Vendor/Whole/Nov16/EisensteinCriterion/ChiNeg3.lean		.			
+Vendor.Whole.Nov16.EisensteinCriterion.GenDoor	Vendor/Whole/Nov16/EisensteinCriterion/GenDoor.lean		.			
+Vendor.Whole.Nov16.EisensteinCriterion.EFarPairing	Vendor/Whole/Nov16/EisensteinCriterion/EFarPairing.lean		.			
+Vendor.Whole.Nov16.EisensteinCriterion.ECriterion	Vendor/Whole/Nov16/EisensteinCriterion/ECriterion.lean		.			
+Vendor.Whole.Nov16.OddSectorThree.ThreeForm	Vendor/Whole/Nov16/OddSectorThree/ThreeForm.lean		.			
+Vendor.Whole.Nov16.OddSectorThree.DkExact	Vendor/Whole/Nov16/OddSectorThree/DkExact.lean		.			
+Vendor.Whole.Nov16.OddSectorThree.KValues	Vendor/Whole/Nov16/OddSectorThree/KValues.lean		.			
+Vendor.Whole.Nov16.OddSectorThree.DiagLemmas	Vendor/Whole/Nov16/OddSectorThree/DiagLemmas.lean		.			
+Vendor.Whole.Nov16.OddSectorThree.DiagModes	Vendor/Whole/Nov16/OddSectorThree/DiagModes.lean		.			
+Vendor.Whole.Nov16.OddSectorThree.Cert3	Vendor/Whole/Nov16/OddSectorThree/Cert3.lean		.			
+Vendor.Whole.Nov16.OddSectorThree.Odd3	Vendor/Whole/Nov16/OddSectorThree/Odd3.lean		.			
+Vendor.Whole.Nov16.OddSectorThree.OddSectorThree	Vendor/Whole/Nov16/OddSectorThree/OddSectorThree.lean		.			
+Vendor.Whole.Nov16.RicciClipHorth.RicciHorth	Vendor/Whole/Nov16/RicciClipHorth/RicciHorth.lean		.			
 HopfE8	intake/raw/plans_2026-11-16/hopf_e8/HopfE8.lean
-HawkingPage	intake/raw/plans_2026-11-16/hawking_page/HawkingPage.lean
-Bootstrap	intake/raw/plans_2026-11-16/modular_bootstrap/Bootstrap.lean
-StepThree	intake/raw/plans_2026-11-16/modular_bootstrap/StepThree.lean
-Winding	intake/raw/plans_2026-11-16/modular_bootstrap/Winding.lean
-GoldenChain	intake/raw/plans_2026-11-16/modular_bootstrap/GoldenChain.lean
+Vendor.Whole.Nov16.HawkingPage.HawkingPage	Vendor/Whole/Nov16/HawkingPage/HawkingPage.lean		.			
+Vendor.Whole.Nov16.ModularBootstrap.Bootstrap	Vendor/Whole/Nov16/ModularBootstrap/Bootstrap.lean		.			
+Vendor.Whole.Nov16.ModularBootstrap.StepThree	Vendor/Whole/Nov16/ModularBootstrap/StepThree.lean		.			
+Vendor.Whole.Nov16.ModularBootstrap.Winding	Vendor/Whole/Nov16/ModularBootstrap/Winding.lean		.			
+Vendor.Whole.Nov16.ModularBootstrap.GoldenChain	Vendor/Whole/Nov16/ModularBootstrap/GoldenChain.lean		.			
 Midpoint	intake/raw/plans_2026-11-16/modular_bootstrap/Midpoint.lean
 TouchStep	intake/raw/plans_2026-11-16/shell_ladder/TouchStep.lean
 TwelveFold	intake/raw/plans_2026-11-16/shell_ladder/TwelveFold.lean
@@ -262,248 +262,248 @@ LightCone	intake/raw/plans_2026-11-16/thesis_holonomy/LightCone.lean
 PrimeFixedPoint	intake/raw/plans_2026-11-16/blowup_reader/PrimeFixedPoint.lean
 Vendor.Whole.Nov16.BlowupReader.WardBase	Vendor/Whole/Nov16/BlowupReader/WardBase.lean		.			
 RealAxisDoor	intake/raw/plans_2026-11-17/real_axis_door/RealAxisDoor.lean
-LocalisedLimit	intake/raw/plans_2026-11-17/real_axis_door/LocalisedLimit.lean
-ZeroSidePolar	intake/raw/plans_2026-11-17/real_axis_door/ZeroSidePolar.lean
-KernelCut	intake/raw/plans_2026-11-17/real_axis_door/KernelCut.lean
-KernelLimit	intake/raw/plans_2026-11-17/real_axis_door/KernelLimit.lean
-KernelTail	intake/raw/plans_2026-11-17/real_axis_door/KernelTail.lean
-Mollify	intake/raw/plans_2026-11-17/real_axis_door/Mollify.lean
-MollifiedCut	intake/raw/plans_2026-11-17/real_axis_door/MollifiedCut.lean
-CutOverlap	intake/raw/plans_2026-11-17/real_axis_door/CutOverlap.lean
+Vendor.Whole.Nov17.RealAxisDoor.LocalisedLimit	Vendor/Whole/Nov17/RealAxisDoor/LocalisedLimit.lean		.			
+Vendor.Whole.Nov17.RealAxisDoor.ZeroSidePolar	Vendor/Whole/Nov17/RealAxisDoor/ZeroSidePolar.lean		.			
+Vendor.Whole.Nov17.RealAxisDoor.KernelCut	Vendor/Whole/Nov17/RealAxisDoor/KernelCut.lean		.			
+Vendor.Whole.Nov17.RealAxisDoor.KernelLimit	Vendor/Whole/Nov17/RealAxisDoor/KernelLimit.lean		.			
+Vendor.Whole.Nov17.RealAxisDoor.KernelTail	Vendor/Whole/Nov17/RealAxisDoor/KernelTail.lean		.			
+Vendor.Whole.Nov17.RealAxisDoor.Mollify	Vendor/Whole/Nov17/RealAxisDoor/Mollify.lean		.			
+Vendor.Whole.Nov17.RealAxisDoor.MollifiedCut	Vendor/Whole/Nov17/RealAxisDoor/MollifiedCut.lean		.			
+Vendor.Whole.Nov17.RealAxisDoor.CutOverlap	Vendor/Whole/Nov17/RealAxisDoor/CutOverlap.lean		.			
 LeeYangOpening	intake/raw/plans_2026-11-17/leeyang_opening/LeeYangOpening.lean
-GrossKeatingHeight	intake/raw/plans_2026-11-17/gross_keating/GrossKeatingHeight.lean
-EisensteinIndex	intake/raw/plans_2026-11-17/eisenstein_congruence/EisensteinIndex.lean
-PoleWeight	intake/raw/plans_2026-11-17/additive_overdraft/PoleWeight.lean
-MomentOperator	intake/raw/plans_2026-11-17/ym_gap_newer/MomentOperator.lean
-GoldenTree	intake/raw/plans_2026-11-17/ym_gap_newer/GoldenTree.lean
-PrimeTrees	intake/raw/plans_2026-11-17/ym_gap_newer/PrimeTrees.lean
+Vendor.Whole.Nov17.GrossKeating.GrossKeatingHeight	Vendor/Whole/Nov17/GrossKeating/GrossKeatingHeight.lean		.			
+Vendor.Whole.Nov17.EisensteinCongruence.EisensteinIndex	Vendor/Whole/Nov17/EisensteinCongruence/EisensteinIndex.lean		.			
+Vendor.Whole.Nov17.AdditiveOverdraft.PoleWeight	Vendor/Whole/Nov17/AdditiveOverdraft/PoleWeight.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.MomentOperatorIntake	Vendor/Whole/Nov17/YmGapNewer/MomentOperatorIntake.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.GoldenTreeIntake	Vendor/Whole/Nov17/YmGapNewer/GoldenTreeIntake.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.PrimeTreesIntake	Vendor/Whole/Nov17/YmGapNewer/PrimeTreesIntake.lean		.			
 GoldenArithmetic	intake/raw/plans_2026-11-17/ym_gap_newer/GoldenArithmetic.lean
-WalkEntropy	intake/raw/plans_2026-11-17/ym_gap_newer/WalkEntropy.lean
-LatticeClasses	intake/raw/plans_2026-11-17/ym_gap_newer/LatticeClasses.lean
+Vendor.Whole.Nov17.YmGapNewer.WalkEntropy	Vendor/Whole/Nov17/YmGapNewer/WalkEntropy.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.LatticeClasses	Vendor/Whole/Nov17/YmGapNewer/LatticeClasses.lean		.			
 Ramanujan167a	intake/raw/plans_2026-11-17/ym_gap_newer/Ramanujan167a.lean
 Ramanujan167b	intake/raw/plans_2026-11-17/ym_gap_newer/Ramanujan167b.lean
-TwoPlaces	intake/raw/plans_2026-11-17/ym_gap_newer/TwoPlaces.lean
-ClassField	intake/raw/plans_2026-11-17/ym_gap_newer/ClassField.lean
-PolyakovClasses	intake/raw/plans_2026-11-17/ym_gap_newer/PolyakovClasses.lean
-LinkHolonomy	intake/raw/plans_2026-11-17/ym_gap_newer/LinkHolonomy.lean
-Level23	intake/raw/plans_2026-11-17/ym_gap_newer/Level23.lean
-Flip167	intake/raw/plans_2026-11-17/ym_gap_newer/Flip167.lean
+Vendor.Whole.Nov17.YmGapNewer.TwoPlacesIntake	Vendor/Whole/Nov17/YmGapNewer/TwoPlacesIntake.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.ClassFieldIntake	Vendor/Whole/Nov17/YmGapNewer/ClassFieldIntake.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.PolyakovClassesIntake	Vendor/Whole/Nov17/YmGapNewer/PolyakovClassesIntake.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.LinkHolonomyIntake	Vendor/Whole/Nov17/YmGapNewer/LinkHolonomyIntake.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.Level23Intake	Vendor/Whole/Nov17/YmGapNewer/Level23Intake.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.Flip167Intake	Vendor/Whole/Nov17/YmGapNewer/Flip167Intake.lean		.			
 Level167Curves	intake/raw/plans_2026-11-17/ym_gap_newer/Level167Curves.lean
 HalfBlock	intake/raw/plans_2026-11-17/ym_gap_newer/HalfBlock.lean
-E8Block	intake/raw/plans_2026-11-17/ym_gap_newer/E8Block.lean
-HolonomyTrace	intake/raw/plans_2026-11-17/ym_gap_newer/HolonomyTrace.lean
-WindingCopies	intake/raw/plans_2026-11-17/ym_gap_newer/WindingCopies.lean
-HankelGap	intake/raw/plans_2026-11-17/ym_gap_newer/HankelGap.lean
+Vendor.Whole.Nov17.YmGapNewer.E8BlockIntake	Vendor/Whole/Nov17/YmGapNewer/E8BlockIntake.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.HolonomyTrace	Vendor/Whole/Nov17/YmGapNewer/HolonomyTrace.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.WindingCopiesIntake	Vendor/Whole/Nov17/YmGapNewer/WindingCopiesIntake.lean		.			
+Vendor.Whole.Nov17.YmGapNewer.HankelGapIntake	Vendor/Whole/Nov17/YmGapNewer/HankelGapIntake.lean		.			
 TreeFoldDoor	intake/raw/plans_2026-11-17/ym_gap_newer/TreeFoldDoor.lean
 # thesis_final_2026-11-17 (NOTES.md): the 15 sphere-packing port modules of the E₂ closure that RHClose.EisensteinFricke imports, then the folder's modules that compile (not BrandtAsAutomorphicForm, ContinuumBridge, AxiomCheck)
-SpherePacking.ModularForms.BigO	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/BigO.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.Equivs	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/Equivs.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.IteratedDerivs	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/IteratedDerivs.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.TSumDerivWithin	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/TSumDerivWithin.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.SummableLemmas.Basic	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/Basic.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.SummableLemmas.Cotangent	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/Cotangent.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.SummableLemmas.G2	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/G2.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.SummableLemmas.QExpansion	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/QExpansion.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.SummableLemmas.IntPNat	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SummableLemmas/IntPNat.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.Cauchylems	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/Cauchylems.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.LimUnderLemmas	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/LimUnderLemmas.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.TendsToLemmas	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/TendsToLemmas.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.E2.Basic	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Basic.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.SlashActionAuxil	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/SlashActionAuxil.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-SpherePacking.ModularForms.E2.Transform	intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/ModularForms/E2/Transform.lean		intake/raw/plans_2026-11-02/sphere_packing_mathinc/port
-RHClose.EisensteinFricke	intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final/RHClose/EisensteinFricke.lean		intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final
-Framework.Substrate.SpinlessBootstrap	intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/SpinlessBootstrap.lean		intake/raw/thesis_final_2026-11-17/lean
-Framework.Substrate.HagedornGibbsBias	intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/HagedornGibbsBias.lean		intake/raw/thesis_final_2026-11-17/lean
-SheetSwapIcosian	intake/raw/thesis_final_2026-11-17/09_strong_yangmills_qed_precision/review_checks_2026-10-29/sheet_swap_icosian/SheetSwapIcosian.lean
-YMClosure.FourLevelPackage	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/FourLevelPackage.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.IntegerMassGapPositivity	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/IntegerMassGapPositivity.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.FoldUnfoldOperator	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/FoldUnfoldOperator.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.HeckeOperatorsFromFLT	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/HeckeOperatorsFromFLT.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.CMSZLatticeAtH167	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CMSZLatticeAtH167.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.BrandtAsCMSZBigraph	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BrandtAsCMSZBigraph.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.SpherePackingStubs	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/SpherePackingStubs.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.SpinCountsByDecide	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/SpinCountsByDecide.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.VacuumStability	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/VacuumStability.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.StrongResolventContraction	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/StrongResolventContraction.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.KreinMassGap	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/KreinMassGap.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.LeeYangProof	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangProof.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.LeeYangAsano	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangAsano.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.LeeYangClose	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangClose.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.LeeYangFull	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangFull.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.LeeYangNSpin	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpin.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.LeeYangNSpinFull	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/LeeYangNSpinFull.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.YangMillsAtLevel167	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsAtLevel167.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.Theorem_YM1	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM1.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.Theorem_YM2	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM2.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.Theorem_YM3	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Theorem_YM3.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.ClayCorollary	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/ClayCorollary.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.CascadeAsProjectiveLimit	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CascadeAsProjectiveLimit.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.BCSK25SurfaceSumLink	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BCSK25SurfaceSumLink.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.Cha21AreaLawComposition	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Cha21AreaLawComposition.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.CNS25_SigmaModel_FromBrandt	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CNS25_SigmaModel_FromBrandt.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.Viazovska_E8_Cascade_d8	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/Viazovska_E8_Cascade_d8.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.CKMRV_Leech_Cascade_d24	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/CKMRV_Leech_Cascade_d24.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.BrandtGJBridge	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/BrandtGJBridge.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure.NissimDeligneComposition	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/NissimDeligneComposition.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.BigO	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/BigO.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.Equivs	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/Equivs.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.IteratedDerivs	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/IteratedDerivs.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.TSumDerivWithin	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/TSumDerivWithin.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.Basic	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/SummableLemmas/Basic.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.Cotangent	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/SummableLemmas/Cotangent.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.G2	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/SummableLemmas/G2.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.QExpansion	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/SummableLemmas/QExpansion.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.IntPNat	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/SummableLemmas/IntPNat.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.Cauchylems	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/Cauchylems.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.LimUnderLemmas	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/LimUnderLemmas.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.TendsToLemmas	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/TendsToLemmas.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.E2.Basic	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/E2/Basic.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SlashActionAuxil	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/SlashActionAuxil.lean		.			
+Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.E2.Transform	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/E2/Transform.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX16RiemannHypothesis.RHClose.EisensteinFricke	Vendor/Whole/Nov17/ThesisFinalX16RiemannHypothesis/RHClose/EisensteinFricke.lean		.			
+Vendor.Whole.Nov17.ThesisFinalLean.Framework.Substrate.SpinlessBootstrap	Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/SpinlessBootstrap.lean		.			
+Vendor.Whole.Nov17.ThesisFinalLean.Framework.Substrate.HagedornGibbsBias	Vendor/Whole/Nov17/ThesisFinalLean/Framework/Substrate/HagedornGibbsBias.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX09StrongYangmillsQedPrecision.ReviewChecks20261029.SheetSwapIcosian.SheetSwapIcosian	Vendor/Whole/Nov17/ThesisFinalX09StrongYangmillsQedPrecision/ReviewChecks20261029/SheetSwapIcosian/SheetSwapIcosian.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.FourLevelPackage	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/FourLevelPackage.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.IntegerMassGapPositivity	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/IntegerMassGapPositivity.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.FoldUnfoldOperator	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/FoldUnfoldOperator.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.HeckeOperatorsFromFLT	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/HeckeOperatorsFromFLT.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.CMSZLatticeAtH167	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/CMSZLatticeAtH167.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.BrandtAsCMSZBigraph	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/BrandtAsCMSZBigraph.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.SpherePackingStubs	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/SpherePackingStubs.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.SpinCountsByDecide	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/SpinCountsByDecide.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.VacuumStability	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/VacuumStability.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.StrongResolventContraction	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/StrongResolventContraction.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.KreinMassGap	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/KreinMassGap.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.LeeYangProof	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/LeeYangProof.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.LeeYangAsano	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/LeeYangAsano.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.LeeYangClose	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/LeeYangClose.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.LeeYangFull	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/LeeYangFull.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.LeeYangNSpin	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/LeeYangNSpin.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.LeeYangNSpinFull	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/LeeYangNSpinFull.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.YangMillsAtLevel167	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/YangMillsAtLevel167.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.Theorem_YM1	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/Theorem_YM1.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.Theorem_YM2	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/Theorem_YM2.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.Theorem_YM3	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/Theorem_YM3.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.ClayCorollary	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/ClayCorollary.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.CascadeAsProjectiveLimit	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/CascadeAsProjectiveLimit.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.BCSK25SurfaceSumLink	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/BCSK25SurfaceSumLink.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.Cha21AreaLawComposition	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/Cha21AreaLawComposition.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.CNS25_SigmaModel_FromBrandt	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/CNS25_SigmaModel_FromBrandt.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.Viazovska_E8_Cascade_d8	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/Viazovska_E8_Cascade_d8.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.CKMRV_Leech_Cascade_d24	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/CKMRV_Leech_Cascade_d24.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.BrandtGJBridge	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/BrandtGJBridge.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.NissimDeligneComposition	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure/NissimDeligneComposition.lean		.			
 YMClosure.RicciFlowSurgery	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/RicciFlowSurgery.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
 YMClosure.RicciFlowConvergence	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/RicciFlowConvergence.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
 YMClosure.YangMillsMeasure	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsMeasure.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
 YMClosure.YangMillsExistence	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure/YangMillsExistence.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
-YMClosure	intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean/YMClosure.lean		intake/raw/thesis_final_2026-11-17/15_self_energy_synthesis/lean
+Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure	Vendor/Whole/Nov17/ThesisFinalX15SelfEnergySynthesis/YMClosure.lean		.			
 SquareDoor	intake/raw/plans_2026-11-17/additive_overdraft/SquareDoor.lean
-GhostHost	intake/raw/plans_2026-11-17/ghost_parity/GhostHost.lean
-LeechLock	intake/raw/plans_2026-11-17/leech_lock/LeechLock.lean
-RHClose.EisensteinFrickeDoor	intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final/RHClose/EisensteinFrickeDoor.lean		intake/raw/thesis_final_2026-11-17/16_riemann_hypothesis/lean_rh_final
+Vendor.Whole.Nov17.GhostParity.GhostHost	Vendor/Whole/Nov17/GhostParity/GhostHost.lean		.			
+Vendor.Whole.Nov17.LeechLock.LeechLock	Vendor/Whole/Nov17/LeechLock/LeechLock.lean		.			
+Vendor.Whole.Nov17.ThesisFinalX16RiemannHypothesis.RHClose.EisensteinFrickeDoor	Vendor/Whole/Nov17/ThesisFinalX16RiemannHypothesis/RHClose/EisensteinFrickeDoor.lean		.			
 HeckeReality	intake/raw/plans_2026-11-17/hecke_reality/HeckeReality.lean
-GhostHalf	intake/raw/plans_2026-11-17/hodge_count/GhostHalf.lean
-FarGhost	intake/raw/plans_2026-11-17/hodge_count/FarGhost.lean
-SoftLower	intake/raw/plans_2026-11-17/soft_lower/SoftLower.lean
+Vendor.Whole.Nov17.HodgeCount.GhostHalf	Vendor/Whole/Nov17/HodgeCount/GhostHalf.lean		.			
+Vendor.Whole.Nov17.HodgeCount.FarGhost	Vendor/Whole/Nov17/HodgeCount/FarGhost.lean		.			
+Vendor.Whole.Nov17.SoftLower.SoftLower	Vendor/Whole/Nov17/SoftLower/SoftLower.lean		.			
 RamanujanDoor	intake/raw/plans_2026-11-18/ramanujan_door/RamanujanDoor.lean
 GroundStateExists	intake/raw/plans_2026-11-18/ground_state_exists/GroundStateExists.lean
 # 2026-11-18 (viewer refresh): the 16–18 Nov intake files committed since the last map run
 MellinSide	intake/raw/plans_2026-11-16/modular_bootstrap/MellinSide.lean
 TemperatureLink	intake/raw/plans_2026-11-16/modular_bootstrap/TemperatureLink.lean
 ZeroModel	intake/raw/plans_2026-11-17/zero_model/ZeroModel.lean
-CountLimit	intake/raw/plans_2026-11-17/hodge_count/CountLimit.lean
+Vendor.Whole.Nov17.HodgeCount.CountLimit	Vendor/Whole/Nov17/HodgeCount/CountLimit.lean		.			
 H4Fold	intake/raw/plans_2026-11-18/h4_fold/H4Fold.lean
 H4FoldClock	intake/raw/plans_2026-11-18/h4_fold/H4FoldClock.lean
 CodeHodge	intake/raw/plans_2026-11-18/hamming_hodge/CodeHodge.lean
 OverlapGap	intake/raw/plans_2026-11-18/overlap_gap/OverlapGap.lean
 ApproxGround	intake/raw/plans_2026-11-18/overlap_gap/ApproxGround.lean
 KernelOverlap	intake/raw/plans_2026-11-18/overlap_gap/KernelOverlap.lean
-TwoSheets	intake/raw/plans_2026-11-18/hamming_hodge/TwoSheets.lean
-SheetIdentity	intake/raw/plans_2026-11-18/two_block_n3/SheetIdentity.lean
-BandFour	intake/raw/plans_2026-11-18/band_level_four/BandFour.lean
-GoldenCodes	intake/raw/plans_2026-11-18/brandt_primes/GoldenCodes.lean
-ColourCells	intake/raw/plans_2026-11-18/brandt_primes/ColourCells.lean
-JitterbugStates	intake/raw/plans_2026-11-18/jitterbug_states/JitterbugStates.lean
-Reflection	intake/raw/plans_2026-11-18/levinson_reflection/Reflection.lean
-CoinDoor	intake/raw/plans_2026-11-19/coin_door/CoinDoor.lean
-HeatStep	intake/raw/plans_2026-11-19/heat_step/HeatStep.lean
-HeatRamanujan	intake/raw/plans_2026-11-19/heat_step/HeatRamanujan.lean
-BoundGivesHeat	intake/raw/plans_2026-11-19/heat_step/BoundGivesHeat.lean
-BrandtLatch	intake/raw/plans_2026-11-19/heat_step/BrandtLatch.lean
-PinnedLatch	intake/raw/plans_2026-11-19/heat_step/PinnedLatch.lean
-PinnedReading	intake/raw/plans_2026-11-19/heat_step/PinnedReading.lean
-SecondDiffDoor	intake/raw/plans_2026-11-19/heat_step/SecondDiffDoor.lean
-KernelBlock4.Defs	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Defs.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.HalfWidth	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/HalfWidth.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.FarFloor	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/FarFloor.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.Glue	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Glue.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.Expand	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Expand.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.XExpand	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/XExpand.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.Poly	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Poly.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.MinorantData	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/MinorantData.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.Minorant	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Minorant.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.Moments	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Moments.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.Cert	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Cert.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows0	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows0.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows1	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows1.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows2	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows2.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows3	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows3.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows4	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows4.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows5	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows5.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows6	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows6.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows7	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows7.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows8	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows8.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows9	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows9.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows10	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows10.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows11	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows11.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows12	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows12.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows13	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows13.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertRows14	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertRows14.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertData	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertData.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA0	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA0.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA1	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA1.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA2	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA2.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA3	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA3.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA4	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA4.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA5	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA5.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA6	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA6.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA7	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA7.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA8	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA8.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA9	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA9.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA10	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA10.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA11	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA11.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA12	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA12.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA13	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA13.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestA14	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestA14.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY0	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY0.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY1	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY1.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY2	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY2.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY3	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY3.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY4	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY4.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY5	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY5.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY6	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY6.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY7	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY7.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY8	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY8.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY9	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY9.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY10	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY10.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY11	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY11.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY12	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY12.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY13	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY13.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestY14	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestY14.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE0	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE0.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE1	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE1.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE2	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE2.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE3	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE3.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE4	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE4.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE5	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE5.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE6	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE6.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE7	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE7.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE8	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE8.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE9	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE9.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE10	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE10.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE11	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE11.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE12	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE12.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE13	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE13.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestE14	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestE14.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD0	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD0.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD1	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD1.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD2	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD2.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD3	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD3.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD4	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD4.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD5	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD5.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD6	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD6.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD7	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD7.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD8	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD8.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD9	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD9.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD10	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD10.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD11	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD11.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD12	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD12.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD13	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD13.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestD14	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestD14.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTestG	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTestG.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertMinorant	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertMinorant.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertTest	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertTest.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.CertReal	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/CertReal.lean		intake/raw/plans_2026-11-19/block4_kernel			
-KernelBlock4.Block4Kernel	intake/raw/plans_2026-11-19/block4_kernel/KernelBlock4/Block4Kernel.lean		intake/raw/plans_2026-11-19/block4_kernel			
-AlpoClose	intake/raw/plans_2026-11-20/alpo_links/AlpoClose.lean					
-StepanovM5	intake/raw/plans_2026-11-20/stepanov_m5/StepanovM5.lean					
-GzDoor	intake/raw/plans_2026-11-20/gz_door/GzDoor.lean					
+Vendor.Whole.Nov18.HammingHodge.TwoSheets	Vendor/Whole/Nov18/HammingHodge/TwoSheets.lean		.			
+Vendor.Whole.Nov18.TwoBlockN3.SheetIdentity	Vendor/Whole/Nov18/TwoBlockN3/SheetIdentity.lean		.			
+Vendor.Whole.Nov18.BandLevelFour.BandFour	Vendor/Whole/Nov18/BandLevelFour/BandFour.lean		.			
+Vendor.Whole.Nov18.BrandtPrimes.GoldenCodesIntake	Vendor/Whole/Nov18/BrandtPrimes/GoldenCodesIntake.lean		.			
+Vendor.Whole.Nov18.BrandtPrimes.ColourCellsIntake	Vendor/Whole/Nov18/BrandtPrimes/ColourCellsIntake.lean		.			
+Vendor.Whole.Nov18.JitterbugStates.JitterbugStates	Vendor/Whole/Nov18/JitterbugStates/JitterbugStates.lean		.			
+Vendor.Whole.Nov18.LevinsonReflection.Reflection	Vendor/Whole/Nov18/LevinsonReflection/Reflection.lean		.			
+Vendor.Whole.Nov19.CoinDoor.CoinDoor	Vendor/Whole/Nov19/CoinDoor/CoinDoor.lean		.			
+Vendor.Whole.Nov19.HeatStep.HeatStep	Vendor/Whole/Nov19/HeatStep/HeatStep.lean		.			
+Vendor.Whole.Nov19.HeatStep.HeatRamanujan	Vendor/Whole/Nov19/HeatStep/HeatRamanujan.lean		.			
+Vendor.Whole.Nov19.HeatStep.BoundGivesHeat	Vendor/Whole/Nov19/HeatStep/BoundGivesHeat.lean		.			
+Vendor.Whole.Nov19.HeatStep.BrandtLatch	Vendor/Whole/Nov19/HeatStep/BrandtLatch.lean		.			
+Vendor.Whole.Nov19.HeatStep.PinnedLatch	Vendor/Whole/Nov19/HeatStep/PinnedLatch.lean		.			
+Vendor.Whole.Nov19.HeatStep.PinnedReading	Vendor/Whole/Nov19/HeatStep/PinnedReading.lean		.			
+Vendor.Whole.Nov19.HeatStep.SecondDiffDoor	Vendor/Whole/Nov19/HeatStep/SecondDiffDoor.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.Defs	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/Defs.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.HalfWidth	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/HalfWidth.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.FarFloor	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/FarFloor.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.Glue	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/Glue.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.Expand	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/Expand.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.XExpand	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/XExpand.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.Poly	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/Poly.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.MinorantData	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/MinorantData.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.Minorant	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/Minorant.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.Moments	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/Moments.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.Cert	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/Cert.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows0	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows0.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows1	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows1.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows2	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows2.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows3	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows3.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows4	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows4.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows5	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows5.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows6	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows6.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows7	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows7.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows8	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows8.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows9	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows9.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows10	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows10.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows11	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows11.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows12	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows12.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows13	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows13.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertRows14	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertRows14.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertData	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertData.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA0	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA0.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA1	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA1.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA2	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA2.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA3	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA3.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA4	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA4.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA5	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA5.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA6	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA6.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA7	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA7.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA8	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA8.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA9	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA9.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA10	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA10.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA11	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA11.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA12	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA12.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA13	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA13.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestA14	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestA14.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY0	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY0.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY1	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY1.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY2	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY2.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY3	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY3.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY4	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY4.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY5	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY5.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY6	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY6.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY7	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY7.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY8	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY8.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY9	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY9.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY10	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY10.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY11	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY11.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY12	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY12.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY13	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY13.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestY14	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestY14.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE0	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE0.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE1	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE1.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE2	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE2.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE3	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE3.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE4	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE4.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE5	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE5.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE6	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE6.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE7	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE7.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE8	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE8.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE9	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE9.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE10	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE10.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE11	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE11.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE12	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE12.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE13	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE13.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestE14	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestE14.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD0	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD0.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD1	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD1.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD2	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD2.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD3	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD3.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD4	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD4.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD5	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD5.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD6	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD6.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD7	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD7.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD8	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD8.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD9	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD9.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD10	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD10.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD11	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD11.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD12	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD12.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD13	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD13.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestD14	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestD14.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTestG	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTestG.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertMinorant	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertMinorant.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertTest	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertTest.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.CertReal	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/CertReal.lean		.			
+Vendor.Whole.Nov19.Block4Kernel.KernelBlock4.Block4Kernel	Vendor/Whole/Nov19/Block4Kernel/KernelBlock4/Block4Kernel.lean		.			
+Vendor.Whole.Nov20.AlpoLinks.AlpoClose	Vendor/Whole/Nov20/AlpoLinks/AlpoClose.lean		.			
+Vendor.Whole.Nov20.StepanovM5.StepanovM5	Vendor/Whole/Nov20/StepanovM5/StepanovM5.lean		.			
+Vendor.Whole.Nov20.GzDoor.GzDoor	Vendor/Whole/Nov20/GzDoor/GzDoor.lean		.			
 StepanovWindows	intake/raw/plans_2026-11-20/stepanov_windows/StepanovWindows.lean					
 UpperLandau	intake/raw/plans_2026-11-20/real_zeros/UpperLandau.lean					
-LettersCharacters	intake/raw/plans_2026-11-20/letters_characters/LettersCharacters.lean					
-FamilyDoor	intake/raw/plans_2026-11-20/family_door/FamilyDoor.lean					
-GzAuxiliary	intake/raw/plans_2026-11-20/gz_auxiliary/GzAuxiliary.lean					
+Vendor.Whole.Nov20.LettersCharacters.LettersCharactersIntake	Vendor/Whole/Nov20/LettersCharacters/LettersCharactersIntake.lean		.			
+Vendor.Whole.Nov20.FamilyDoor.FamilyDoorIntake	Vendor/Whole/Nov20/FamilyDoor/FamilyDoorIntake.lean		.			
+Vendor.Whole.Nov20.GzAuxiliary.GzAuxiliaryIntake	Vendor/Whole/Nov20/GzAuxiliary/GzAuxiliaryIntake.lean		.			
 CoinLatch	intake/raw/plans_2026-11-20/coin_latch/CoinLatch.lean					
 CoinPays	intake/raw/plans_2026-11-20/coin_latch/CoinPays.lean					
 FamilyUpper	intake/raw/plans_2026-11-20/family_upper/FamilyUpper.lean					
 HeckeTwoTrace	intake/raw/plans_2026-11-20/level_join/HeckeTwoTrace.lean					
-LatchClose	intake/raw/plans_2026-11-20/level_join/LatchClose.lean					
-FirstRung	intake/raw/plans_2026-11-20/level_join/FirstRung.lean					
-HconvCore	intake/raw/plans_2026-11-21/hconv/HconvCore.lean					
+Vendor.Whole.Nov20.LevelJoin.LatchClose	Vendor/Whole/Nov20/LevelJoin/LatchClose.lean		.			
+Vendor.Whole.Nov20.LevelJoin.FirstRung	Vendor/Whole/Nov20/LevelJoin/FirstRung.lean		.			
+Vendor.Whole.Nov21.Hconv.HconvCore	Vendor/Whole/Nov21/Hconv/HconvCore.lean		.			
 LevelPencil	intake/raw/plans_2026-11-21/level_pencil/LevelPencil.lean					
 ExponentLadder	intake/raw/plans_2026-11-21/closed_polynomial/ExponentLadder.lean					
 ExponentLevels	intake/raw/plans_2026-11-21/closed_polynomial/ExponentLevels.lean					
 ExponentDeficit	intake/raw/plans_2026-11-21/closed_polynomial/ExponentDeficit.lean					
-ClosedPolynomial	intake/raw/plans_2026-11-21/closed_polynomial/ClosedPolynomial.lean					
-ClosedCerts	intake/raw/plans_2026-11-21/closed_polynomial/ClosedCerts.lean					
+Vendor.Whole.Nov21.ClosedPolynomial.ClosedPolynomial	Vendor/Whole/Nov21/ClosedPolynomial/ClosedPolynomial.lean		.			
+Vendor.Whole.Nov21.ClosedPolynomial.ClosedCerts	Vendor/Whole/Nov21/ClosedPolynomial/ClosedCerts.lean		.			
 HodgeKernel	intake/raw/plans_2026-11-21/hodge_kernel/HodgeKernel.lean					
-ChessboardRungs	intake/raw/plans_2026-11-20/chessboard_rungs/ChessboardRungs.lean					
+Vendor.Whole.Nov20.ChessboardRungs.ChessboardRungsIntake	Vendor/Whole/Nov20/ChessboardRungs/ChessboardRungsIntake.lean		.			
 ThermalChessboard	intake/raw/plans_2026-11-20/chessboard_rungs/ThermalChessboard.lean					
-CyclicCode	intake/raw/plans_2026-11-20/cyclic_code/CyclicCode.lean					
-TowerDoors	intake/raw/plans_2026-11-21/tower_doors/TowerDoors.lean					
+Vendor.Whole.Nov20.CyclicCode.CyclicCodeIntake	Vendor/Whole/Nov20/CyclicCode/CyclicCodeIntake.lean		.			
+Vendor.Whole.Nov21.TowerDoors.TowerDoors	Vendor/Whole/Nov21/TowerDoors/TowerDoors.lean		.			
 DRHDoors	intake/raw/plans_2026-11-21/drh_challenge/DRHDoors.lean					
 KerrDoubling	intake/raw/plans_2026-11-21/kerr_doubling/KerrDoubling.lean					
 Vendor.Whole.Nov21.PrimeDimensions.PrimeDimensions	Vendor/Whole/Nov21/PrimeDimensions/PrimeDimensions.lean		.			
@@ -512,12 +512,12 @@ ArchimedesLadder	intake/raw/plans_2026-11-21/archimedes_ladder/ArchimedesLadder.
 SpiralTime	intake/raw/plans_2026-11-21/spiral_time/SpiralTime.lean					
 Vendor.Whole.Nov21.CrossThread.CrossThread	Vendor/Whole/Nov21/CrossThread/CrossThread.lean		.			
 ModeClock	intake/raw/plans_2026-11-21/mode_clock/ModeClock.lean					
-LetterCodes	intake/raw/plans_2026-11-21/letter_codes/LetterCodes.lean					
+Vendor.Whole.Nov21.LetterCodes.LetterCodesIntake	Vendor/Whole/Nov21/LetterCodes/LetterCodesIntake.lean		.			
 ClockSum	intake/raw/plans_2026-11-21/drh_challenge/ClockSum.lean					
 FifthsCircle	intake/raw/plans_2026-11-21/fifths_circle/FifthsCircle.lean					
 Vendor.Whole.Nov21.GeometricClock.GeometricClock	Vendor/Whole/Nov21/GeometricClock/GeometricClock.lean		.			
-HconvLevels	intake/raw/plans_2026-11-21/hconv/HconvLevels.lean					
-HconvIwasawa	intake/raw/plans_2026-11-21/hconv/HconvIwasawa.lean					
+Vendor.Whole.Nov21.Hconv.HconvLevelsIntake	Vendor/Whole/Nov21/Hconv/HconvLevelsIntake.lean		.			
+Vendor.Whole.Nov21.Hconv.HconvIwasawaIntake	Vendor/Whole/Nov21/Hconv/HconvIwasawaIntake.lean		.			
 # the intake modules glued_genus imported (glued_genus itself is in the tree, units 64 and 67), in build order (2026-12-13, Tom: "why are these scratch and not incroporating into the the dag")
 Lib.General.LinearAlgebra.Base	Ports/GrhCompact/Lib/General/LinearAlgebra/Base.lean		Ports/GrhCompact			
 Lib.General.LinearAlgebra.SubmersionZero	Ports/GrhCompact/Lib/General/LinearAlgebra/SubmersionZero.lean		Ports/GrhCompact			
@@ -599,44 +599,44 @@ Lib.ClassField.Global.AlbertBrauerHasseNoether	Ports/GrhCompact/Lib/ClassField/G
 Lib.ClassField.Global.ArtinReciprocity	Ports/GrhCompact/Lib/ClassField/Global/ArtinReciprocity.lean		Ports/GrhCompact			
 Lib.ClassField.Global.NormTheorems	Ports/GrhCompact/Lib/ClassField/Global/NormTheorems.lean		Ports/GrhCompact			
 Lib.ClassField.Chebotarev.FrobeniusFilter	Ports/GrhCompact/Lib/ClassField/Chebotarev/FrobeniusFilter.lean		Ports/GrhCompact			
-RamanujanFromWeil	intake/raw/plans_2026-11-19/flt_ramanujan/RamanujanFromWeil.lean					
+Vendor.Whole.Nov19.FltRamanujan.RamanujanFromWeil	Vendor/Whole/Nov19/FltRamanujan/RamanujanFromWeil.lean		.			
 RamanujanOfToric	intake/raw/plans_2026-11-16/brandt_ramanujan/RamanujanOfToric.lean					
-FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_heckeOperatorsCommuteBar	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_heckeOperatorsCommuteBar.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_frobeniusQuadratic_JZero	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_frobeniusQuadratic_JZero.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_ssPlaces_finite	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_ssPlaces_finite.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_kroneckerCongruence	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_kroneckerCongruence.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_heckeAlphaCIntegral_unconditional	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_heckeAlphaCIntegral_unconditional.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-FLTInputs.ModularCurve_heckeBetaCIntegral_unconditional	intake/raw/plans_2026-11-16/brandt_ramanujan/FLTInputs/ModularCurve_heckeBetaCIntegral_unconditional.lean		intake/raw/plans_2026-11-16/brandt_ramanujan			
-BrandtRamanujanFLT	intake/raw/plans_2026-11-16/brandt_ramanujan/BrandtRamanujanFLT.lean					
-FLTDefs.Def_ModularCurve_PlaceWidthChar	intake/raw/plans_2026-11-19/flt_ramanujan/FLTDefs/Def_ModularCurve_PlaceWidthChar.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
-FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
-FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
-FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
-FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
-FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single	intake/raw/plans_2026-11-19/flt_ramanujan/FLTWidthInputs/AlgebraicCurve_Divisor_correspondence_single.lean		intake/raw/plans_2026-11-19/flt_ramanujan			
-FLTRamanujanLevels	intake/raw/plans_2026-11-19/flt_ramanujan/FLTRamanujanLevels.lean					
-Octavians	intake/raw/plans_2026-11-01/connect_groups/Octavians.lean					
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_heckeOperatorsCommuteBar	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_heckeOperatorsCommuteBar.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_frobeniusQuadratic_JZero	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_frobeniusQuadratic_JZero.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_ssPlaces_finite	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_ssPlaces_finite.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_kroneckerCongruence	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_kroneckerCongruence.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_heckeAlphaCIntegral_unconditional	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_heckeAlphaCIntegral_unconditional.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.FLTInputs.ModularCurve_heckeBetaCIntegral_unconditional	Vendor/Whole/Nov16/BrandtRamanujan/FLTInputs/ModularCurve_heckeBetaCIntegral_unconditional.lean		.			
+Vendor.Whole.Nov16.BrandtRamanujan.BrandtRamanujanFLT	Vendor/Whole/Nov16/BrandtRamanujan/BrandtRamanujanFLT.lean		.			
+Vendor.Whole.Nov19.FltRamanujan.FLTDefs.Def_ModularCurve_PlaceWidthChar	Vendor/Whole/Nov19/FltRamanujan/FLTDefs/Def_ModularCurve_PlaceWidthChar.lean		.			
+Vendor.Whole.Nov19.FltRamanujan.FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime	Vendor/Whole/Nov19/FltRamanujan/FLTWidthInputs/ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.lean		.			
+Vendor.Whole.Nov19.FltRamanujan.FLTWidthInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime	Vendor/Whole/Nov19/FltRamanujan/FLTWidthInputs/ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.lean		.			
+Vendor.Whole.Nov19.FltRamanujan.FLTWidthInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces	Vendor/Whole/Nov19/FltRamanujan/FLTWidthInputs/ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.lean		.			
+Vendor.Whole.Nov19.FltRamanujan.FLTWidthInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof	Vendor/Whole/Nov19/FltRamanujan/FLTWidthInputs/ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.lean		.			
+Vendor.Whole.Nov19.FltRamanujan.FLTWidthInputs.AlgebraicCurve_Divisor_correspondence_single	Vendor/Whole/Nov19/FltRamanujan/FLTWidthInputs/AlgebraicCurve_Divisor_correspondence_single.lean		.			
+Vendor.Whole.Nov19.FltRamanujan.FLTRamanujanLevels	Vendor/Whole/Nov19/FltRamanujan/FLTRamanujanLevels.lean		.			
+Vendor.Whole.Nov01.ConnectGroups.Octavians	Vendor/Whole/Nov01/ConnectGroups/Octavians.lean		.			
 Rank16Defs	intake/raw/plans_2026-12-13/rank16_holonomy/Rank16Defs.lean					
 Cyclotomic16	intake/raw/plans_2026-12-13/rank16_holonomy/Cyclotomic16.lean					
 Rank16Reduction	intake/raw/plans_2026-12-13/rank16_holonomy/Rank16Reduction.lean					
 Rank16Holonomy	intake/raw/plans_2026-12-13/rank16_holonomy/Rank16Holonomy.lean					
 EvenOddTrace	intake/raw/plans_2026-11-17/ym_gap_newer/EvenOddTrace.lean					
 KerrOrbits	intake/raw/plans_2026-11-17/ym_gap_newer/KerrOrbits.lean					
-HeckeTouch	intake/raw/plans_2026-11-22/hecke_touch/HeckeTouch.lean					
-ErgoBand	intake/raw/plans_2026-11-22/hecke_touch/ErgoBand.lean					
-ErgoTemp	intake/raw/plans_2026-11-22/hecke_touch/ErgoTemp.lean					
+Vendor.Whole.Nov22.HeckeTouch.HeckeTouch	Vendor/Whole/Nov22/HeckeTouch/HeckeTouch.lean		.			
+Vendor.Whole.Nov22.HeckeTouch.ErgoBand	Vendor/Whole/Nov22/HeckeTouch/ErgoBand.lean		.			
+Vendor.Whole.Nov22.HeckeTouch.ErgoTemp	Vendor/Whole/Nov22/HeckeTouch/ErgoTemp.lean		.			
 Vendor.Dec13.OAIStatements	Vendor/Dec13/OAIStatements.lean		.			
 Vendor.Dec13.PhaseIndependence	Vendor/Dec13/PhaseIndependence.lean		.			
 # phase_independence (plans_2026-12-13): the files after OAIStatements, PhaseIndependence (2026-12-13, Tom: "make sure its wired and intergrated into the theoroms and dag")
@@ -1650,6 +1650,7 @@ Vendor.Whole.Dec23.QueensKerr.CellRotations	Vendor/Whole/Dec23/QueensKerr/CellRo
 Vendor.Whole.Dec23.QueensKerr.IcosianHecke	Vendor/Whole/Dec23/QueensKerr/IcosianHecke.lean		.			
 Vendor.Whole.Dec23.QueensKerr.IcosianLevels	Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean		.			
 Vendor.Whole.Dec23.QueensKerr.IcosianCurve	Vendor/Whole/Dec23/QueensKerr/IcosianCurve.lean		.			
+Vendor.Whole.Dec24.AlpogePortErh.PortErh	Vendor/Whole/Dec24/AlpogePortErh/PortErh.lean		.			
 Vendor.Whole.Dec24.InversionPath.HoleJoin	Vendor/Whole/Dec24/InversionPath/HoleJoin.lean		.			
 Vendor.Whole.Dec24.InversionPath.SheetStep	Vendor/Whole/Dec24/InversionPath/SheetStep.lean		.			
 Vendor.Whole.Dec24.InversionPath.CodeJoin	Vendor/Whole/Dec24/InversionPath/CodeJoin.lean		.			
