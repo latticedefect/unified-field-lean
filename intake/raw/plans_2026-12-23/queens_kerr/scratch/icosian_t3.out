@@ -1,0 +1,25 @@
+icosians of nrd 3: 1200
+cosets 10
+p=11 r=4 h=1 sizes=[12] rowsums={10} charpoly=x - 10 max_cusp_over_6=0.0000
+p=19 r=5 h=1 sizes=[20] rowsums={10} charpoly=x - 10 max_cusp_over_6=0.0000
+p=29 r=6 h=1 sizes=[30] rowsums={10} charpoly=x - 10 max_cusp_over_6=0.0000
+p=31 r=13 h=2 sizes=[20, 12] rowsums={10} charpoly=(x - 10) * (x - 2) max_cusp_over_6=0.3333
+p=41 r=7 h=2 sizes=[30, 12] rowsums={10} charpoly=(x - 10) * (x + 4) max_cusp_over_6=0.6667
+p=59 r=26 h=1 sizes=[60] rowsums={10} charpoly=x - 10 max_cusp_over_6=0.0000
+p=61 r=18 h=3 sizes=[30, 20, 12] rowsums={10} charpoly=(x - 10) * (x^2 + 5*x + 5) max_cusp_over_6=0.6030
+p=71 r=9 h=2 sizes=[60, 12] rowsums={10} charpoly=(x - 10) * (x + 2) max_cusp_over_6=0.3333
+p=79 r=30 h=2 sizes=[20, 60] rowsums={10} charpoly=(x - 10) * (x + 2) max_cusp_over_6=0.3333
+p=89 r=10 h=2 sizes=[30, 60] rowsums={10} charpoly=(x - 10) * (x - 4) max_cusp_over_6=0.6667
+p=101 r=23 h=3 sizes=[30, 60, 12] rowsums={10} charpoly=(x - 10) * (x^2 + 4*x - 4) max_cusp_over_6=0.8047
+p=109 r=11 h=3 sizes=[30, 60, 20] rowsums={10} charpoly=(x - 10) * (x^2 + x - 11) max_cusp_over_6=0.6424
+reps:
+  [-3/2, -1/2, -1/2, -1/2]
+  [-3/2, -1/2, -1/2, 1/2]
+  [-3/2, -1/2, 1/2, -1/2]
+  [-3/2, -1/2, 1/2, 1/2]
+  [-3/2, 1/2*phi - 1/2, 0, -1/2*phi]
+  [-3/2, 1/2*phi - 1/2, 0, 1/2*phi]
+  [-3/2, -1/2*phi, 1/2*phi - 1/2, 0]
+  [-3/2, -1/2*phi, -1/2*phi + 1/2, 0]
+  [-3/2, 0, -1/2*phi, 1/2*phi - 1/2]
+  [-3/2, 0, -1/2*phi, -1/2*phi + 1/2]

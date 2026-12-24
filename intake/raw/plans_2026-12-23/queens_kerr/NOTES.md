@@ -7,7 +7,7 @@ of `HawkingRungs` and `LatticeStates` only the area lines.
 
 The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `D = q + 1` is the photon's hole.
 
-**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 184 theorems and 49 definitions, standard axioms: `Axioms.lean`,
+**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 205 theorems and 76 definitions, standard axioms: `Axioms.lean`,
 `axioms.out`). No route of its own.
 - `QueensKerr.lean` (Tom: "Move it in"): the matches below. The papers' formulas are entered as closed forms and checked against
   their metrics by `scratch/compare.py` and `scratch/prime_holes.py`.
@@ -21,6 +21,7 @@ The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `
 - `HorizonMap.lean` (Tom: "Work out the map"): the horizon equation as a map of the sphere, and the golden triangle of the cell.
 - `CellRotations.lean` (Tom: "Build the rotations", "the rotations are really important that is sort of the mass gap mechanism"): the
   triangle's rotations as explicit quaternions, and their lags in `RH.BoostRotation`.
+- `IcosianHecke.lean` (Tom: "Build it"): the Hecke operator at 3 on the icosians, levels 31, 41, 61, with Ramanujan and the gap.
 
 In `ErgoMetric` and `HorizonMetric` the metric is the four-dimensional one, and `D` is the rung, which sets the mass `D/4` and spin
 `√(D − 1)/2` of a four-dimensional hole; it is not a spacetime dimension.
@@ -170,6 +171,30 @@ In `ℍ[K, t − 3, 3t]`, `t² = t + 1` (`CellRotations.lean`; `scratch/cell_rot
 - **Not proved:** that `g` and `h` generate a discrete group with exactly these relations (Poincaré's polygon theorem), and that its
   algebra is `(φ − 3, 3φ)` (Takeuchi). Read as matter of a Hecke step, `h` sits at one `q`; a Hecke operator on the triangle group's
   Shimura curve, which would make all its eigenvalues such rotations, is not built.
+
+## The Hecke operator at 3
+
+At `3` the cell's algebra is ramified. Exchanging that place with its split real place gives the icosians (Čerednik–Drinfeld, cited),
+where `3` is unramified with residue field `𝔽₉`, so the operator at `3` has degree `10` (`IcosianHecke.lean`; `scratch/icosian_t3.sage`,
+`scratch/icosian_t3_data.sage`, data in `scratch/icosian_t3_data.json`).
+
+- **The neighbours** are `1 + u` for ten units `u` of trace 1, the sixth roots of unity: norm `3`, pairwise inequivalent (kernel-checked).
+  That they are all of them (`1200 = 120 · 10` icosians of norm 3) is Eichler's count, enumerated in Sage. The cell's `h = 1 + c` has the
+  same form, `1 + ζ₆`, which is why it turns by `π/6`.
+- **The levels.** The first prime levels with matter are `31`, `41`, `61` (levels `11`, `19`, `29`, `59` have one class). The classes are
+  the orbits of the 120 units on `P¹(𝔽_p)`, and the counts are the same from every point of a class (kernel-checked):
+
+| level | classes (points) | `T₃` | matter | LMFDB form, `a` at the prime of norm 9 |
+|---|---|---|---|---|
+| 31 | 20, 12 | `[[7,3],[5,5]]` | `2` | `2.2.5.1-31.1-a`: `2` |
+| 41 | 30, 12 | `[[6,4],[10,0]]` | `−4` | `2.2.5.1-41.1-a`: `−4` |
+| 61 | 30, 20, 12 | `[[4,4,2],[6,1,3],[5,5,0]]` | `−√5φ`, `−√5/φ` (`x² + 5x + 5`) | `2.2.5.1-61.1-a`: `−e/2 − 3`, `e² + 2e − 4 = 0`, the same |
+
+- **The gap.** Each level is a `YangMills.HalfStepFamily` at `q = 9` with Ramanujan's bound proved (`ramanujan31`, `41`, `61`), so through
+  `RH.HeckeTouch` every matter eigenvalue is `6 cos θ` at a real angle and stays at least `(√9 − 1)² = 4` below the vacuum's touch
+  (`gap31`, `gap41`, `gap61`). The level-31 matter turns by `arccos(1/3)`, the level-41 by `arccos(−2/3)`.
+- **Open:** the bound for every level at once. That is Ramanujan for Hilbert modular forms of parallel weight 2 over `ℚ(√5)` (Blasius),
+  the input `RH.TowerDoors` takes as cited; here it is proved level by level.
 
 ## Matches
 

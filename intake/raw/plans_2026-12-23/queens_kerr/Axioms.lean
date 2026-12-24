@@ -10,6 +10,7 @@ import Vendor.Whole.Dec23.QueensKerr.RungDimension
 import Vendor.Whole.Dec23.QueensKerr.HoleTriple
 import Vendor.Whole.Dec23.QueensKerr.HorizonMap
 import Vendor.Whole.Dec23.QueensKerr.CellRotations
+import Vendor.Whole.Dec23.QueensKerr.IcosianHecke
 
 #print axioms RH.QueensKerr.sqrt_one_sub_sq
 #print axioms RH.QueensKerr.ergoCurvature_kappa
@@ -206,3 +207,25 @@ import Vendor.Whole.Dec23.QueensKerr.CellRotations
 #print axioms RH.QueensKerr.rotation_angles
 #print axioms RH.QueensKerr.h_gap
 #print axioms RH.QueensKerr.g_lag
+
+#print axioms RH.QueensKerr.nbr_nrd
+#print axioms RH.QueensKerr.nbr_inequiv
+#print axioms RH.QueensKerr.lv31_valid
+#print axioms RH.QueensKerr.lv31_orbits
+#print axioms RH.QueensKerr.lv31_counts
+#print axioms RH.QueensKerr.lv41_valid
+#print axioms RH.QueensKerr.lv41_orbits
+#print axioms RH.QueensKerr.lv41_counts
+#print axioms RH.QueensKerr.lv61_valid
+#print axioms RH.QueensKerr.lv61_orbits
+#print axioms RH.QueensKerr.lv61_counts
+#print axioms RH.QueensKerr.ramanujan31
+#print axioms RH.QueensKerr.ramanujan41
+#print axioms RH.QueensKerr.ramanujan61
+#print axioms RH.QueensKerr.matter31
+#print axioms RH.QueensKerr.matter41
+#print axioms RH.QueensKerr.T61_relation
+#print axioms RH.QueensKerr.matter61
+#print axioms RH.QueensKerr.gap31
+#print axioms RH.QueensKerr.gap41
+#print axioms RH.QueensKerr.gap61
