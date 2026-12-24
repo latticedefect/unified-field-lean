@@ -51,6 +51,8 @@ EDITS = [
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
 REGEX_EDITS = [
+    (r'(?<![\w.])EventuallyEqSet\.countable_iUnion\b', 'EventuallyEq.countable_iUnion',
+     'their `EventuallyEqSet.countable_iUnion` is our `EventuallyEq.countable_iUnion`'),
     (r'(?<![\w.])TensorProduct\.inductionOn\b', 'TensorProduct.induction_on',
      'their `TensorProduct.inductionOn` is our `TensorProduct.induction_on`'),
     (r'(?<![\w.])(?:Filter\.)?eventuallyEqSet_iff\b', 'Filter.eventuallyEq_set',

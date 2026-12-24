@@ -154,7 +154,8 @@ theorem w951503 (closed : ∀ b : ℕ → B, Monotone b → ∃ c, ι c = ⨆ n,
       (𝓝 (ν.real (v487102 c))) := by
     simpa only [hν, hc] using w694147.w446637 (a := fun n => ι (partialSups b n))
       ((OrderHomClass.mono ι).comp (partialSups b).monotone)
-  refine ⟨c, (EventuallyEqSet.countable_iUnion hb).trans (ae_eq_of_subset_of_measure_ge
+  -- PORT: their `EventuallyEqSet.countable_iUnion` is our `EventuallyEq.countable_iUnion`
+  refine ⟨c, (EventuallyEq.countable_iUnion hb).trans (ae_eq_of_subset_of_measure_ge
     (iUnion_subset fun i => w780862 ((le_partialSups b i).trans (hle i))) ?_
     (MeasurableSet.iUnion fun i => w534164 _).nullMeasurableSet
     (measure_ne_top _ _))⟩
