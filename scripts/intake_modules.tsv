@@ -1223,3 +1223,11 @@ Vendor.Whole.Dec24.AlpogePortTargets.DirichletGRH	Vendor/Whole/Dec24/AlpogePortT
 Vendor.Whole.Dec24.WavePrimeDoor.Satake	Vendor/Whole/Dec24/WavePrimeDoor/Satake.lean		.			
 Vendor.Whole.Dec24.WavePrimeDoor.Continuation	Vendor/Whole/Dec24/WavePrimeDoor/Continuation.lean		.			
 Vendor.Whole.Dec24.WavePrimeDoor.Door	Vendor/Whole/Dec24/WavePrimeDoor/Door.lean		.			
+Vendor.Whole.Dec24.PackingJoins.PackingConstant	Vendor/Whole/Dec24/PackingJoins/PackingConstant.lean		.			
+Vendor.Whole.Dec24.PackingJoins.E8Kissing	Vendor/Whole/Dec24/PackingJoins/E8Kissing.lean		.			
+Vendor.Whole.Dec24.PackingJoins.CodeCertificate	Vendor/Whole/Dec24/PackingJoins/CodeCertificate.lean		.			
+Vendor.Whole.Dec24.PackingJoins.KissingEight	Vendor/Whole/Dec24/PackingJoins/KissingEight.lean		.			
+Vendor.Whole.Dec24.PackingJoins.DesignsGegenbauer	Vendor/Whole/Dec24/PackingJoins/DesignsGegenbauer.lean		.			
+Vendor.Whole.Dec24.PackingJoins.LeechCertificate	Vendor/Whole/Dec24/PackingJoins/LeechCertificate.lean		.			
+Vendor.Whole.Dec24.PackingJoins.LeechKissing	Vendor/Whole/Dec24/PackingJoins/LeechKissing.lean		.			
+Vendor.Whole.Dec24.PackingJoins.KissingTwentyFour	Vendor/Whole/Dec24/PackingJoins/KissingTwentyFour.lean		.			

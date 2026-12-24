@@ -11957,6 +11957,14 @@ import Vendor.Whole.Dec24.OpenaiLawBridge.Group
 import Vendor.Whole.Dec24.OpenaiLawBridge.Lattice
 import Vendor.Whole.Dec24.OpenaiLawBridge.Letter
 import Vendor.Whole.Dec24.OpenaiLawBridge.Slice
+import Vendor.Whole.Dec24.PackingJoins.CodeCertificate
+import Vendor.Whole.Dec24.PackingJoins.DesignsGegenbauer
+import Vendor.Whole.Dec24.PackingJoins.E8Kissing
+import Vendor.Whole.Dec24.PackingJoins.KissingEight
+import Vendor.Whole.Dec24.PackingJoins.KissingTwentyFour
+import Vendor.Whole.Dec24.PackingJoins.LeechCertificate
+import Vendor.Whole.Dec24.PackingJoins.LeechKissing
+import Vendor.Whole.Dec24.PackingJoins.PackingConstant
 import Vendor.Whole.Dec24.RankCircuitsRH.GaloisRH
 import Vendor.Whole.Dec24.RankCircuitsRH.NFVonKochConverse
 import Vendor.Whole.Dec24.RankCircuitsRH.VonKochConverse
