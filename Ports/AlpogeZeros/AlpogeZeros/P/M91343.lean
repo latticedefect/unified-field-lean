@@ -144,7 +144,8 @@ private theorem w924398 (ST : w621322 w sc g S hi q J P s cS) {z : ℝ}
     simp only [w621322.w673210, Fintype.card_prod, Fintype.card_pi, ZMod.card]
     push_cast
     rw [← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
-    refine Finset.prod_le_prod₀ (fun α _ => by positivity) fun α _ => ?_
+    -- PORT: their `Finset.prod_le_prod₀` is our `Finset.prod_le_prod`
+    refine Finset.prod_le_prod (fun α _ => by positivity) fun α _ => ?_
     have w462345 : (1 : ℝ) ≤ sc.T ^ 40 := one_le_pow₀ (by linarith)
     have w258905 : (1 : ℝ) ≤ sc.T ^ 41 := one_le_pow₀ (by linarith)
     have hP1 : (1 : ℝ) ≤ (P : ℕ) := by exact_mod_cast P.2.one_lt.le

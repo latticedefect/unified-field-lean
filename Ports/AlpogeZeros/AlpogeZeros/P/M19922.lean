@@ -44,7 +44,8 @@ private theorem w268270 {N : ℕ} {u : Fin N → w.A.M.F} {R D c s : ℝ} (hu : 
     exact pow_le_pow_left₀ (w603083 _) (hn i) 2
   rw [w967129]
   calc ∏ i, ∫ t, Real.exp (s * t) ∂(u i).v008408 ≤ ∏ _i : Fin N, Real.exp (s ^ 2 * c ^ 2) :=
-        Finset.prod_le_prod₀ (fun i _ => integral_nonneg fun t => (Real.exp_pos _).le) fun i _ => w313712 i
+        -- PORT: their `Finset.prod_le_prod₀` is our `Finset.prod_le_prod`
+        Finset.prod_le_prod (fun i _ => integral_nonneg fun t => (Real.exp_pos _).le) fun i _ => w313712 i
     _ = Real.exp (N * (s ^ 2 * c ^ 2)) := by
         rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← Real.exp_nat_mul]
 

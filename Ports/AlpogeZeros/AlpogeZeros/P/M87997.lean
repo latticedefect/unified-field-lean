@@ -1,6 +1,7 @@
 module
 
 public import AlpogeZeros.P.M33057
+public import AlpogeZeros.Backport.AdjoinSimpleAdd  -- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/AdjoinSimpleAdd.lean)
 
 @[expose] public section
 

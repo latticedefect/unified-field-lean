@@ -78,7 +78,8 @@ theorem w688224 {ι : Type} [Fintype ι] [DecidableEq ι] {κ m Q : ℕ} {q : ι
   rw [Fintype.card_pi]
   push_cast
   calc (∏ γ : w130799 x y, (Fintype.card (w778835 E.w.D (q γ.1)) : ℝ)) ≤ ∏ w472892 : w130799 x y, Real.exp (2 * E.Z ^ 6) :=
-        Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun γ _ => hfac γ)
+        -- PORT: their `Finset.prod_le_prod₀` is our `Finset.prod_le_prod`
+        Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun γ _ => hfac γ)
     _ = Real.exp (Fintype.card (w130799 x y) * (2 * E.Z ^ 6)) := by
         rw [Finset.prod_const, Finset.card_univ, ← Real.exp_nat_mul]
     _ ≤ Real.exp E.sc.T := by

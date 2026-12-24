@@ -54,7 +54,8 @@ theorem w019358 {E : w541013 L} (F : E.w168529) {k : ℕ} (hk : k < F.r) (w46137
   have w539986 : (Fintype.card ((i : Fin k) → w778835 E.w.D (F.S.N i)) : ℝ) ≤ t ^ k := by
     rw [Fintype.card_pi]; push_cast
     calc (∏ i : Fin k, (Fintype.card (w778835 E.w.D (F.S.N i)) : ℝ)) ≤ ∏ _i : Fin k, t :=
-          Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun i _ => by
+          -- PORT: their `Finset.prod_le_prod₀` is our `Finset.prod_le_prod`
+          Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun i _ => by
             rw [w331110]
             exact pow_le_pow_left₀ (Nat.cast_nonneg _) (w365757 i (by have := i.isLt; omega)) _)
       _ = t ^ k := by simp
@@ -63,7 +64,8 @@ theorem w019358 {E : w541013 L} (F : E.w168529) {k : ℕ} (hk : k < F.r) (w46137
     rw [Fintype.card_pi]; push_cast
     calc (∏ i : Fin (F.S.r - k - 1), (Fintype.card (w778835 E.w.D (F.S.N (k + (i + 2)))) : ℝ)) ≤
           ∏ _i : Fin (F.S.r - k - 1), t :=
-          Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun i _ => by
+          -- PORT: their `Finset.prod_le_prod₀` is our `Finset.prod_le_prod`
+          Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun i _ => by
             rw [w331110]
             exact pow_le_pow_left₀ (Nat.cast_nonneg _) (w365757 _ (by have := i.isLt; omega)) _)
       _ = t ^ (F.S.r - k - 1) := by simp

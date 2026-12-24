@@ -1,6 +1,7 @@
 module
 
 public import AlpogeZeros.P.M61676
+public import AlpogeZeros.Backport.SetCardIco  -- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/SetCardIco.lean)
 
 @[expose] public section
 
