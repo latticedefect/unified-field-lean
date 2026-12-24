@@ -14,7 +14,7 @@ disk, so their import lines were unknown; they are now fetched (last section), a
   input in its depth-first walk (new nodes below the input), or names that share its stem. None of them is established
   as an import of the input.
 
-## Proved here: 15 of 24, each a theorem with exactly the input's type and no hypothesis
+## Proved here: 21 of 24, each a theorem with exactly the input's type and no hypothesis
 
 Axioms are in `axioms.out` (`lake env lean Axioms.lean`). Each line reads `[propext, Classical.choice, Quot.sound]`.
 Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
@@ -35,11 +35,17 @@ Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
 | `ModularCurve_heckeOperatorsCommuteBar` | `RH.FltInputs.modularCurve_heckeOperatorsCommuteBar` | `.../FromFlt.lean` | its `ModularCurve.heckeOperatorsCommuteBar` |
 | `ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` | `RH.FltInputs.modularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` | same | its `ModularCurve.qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull` |
 | `ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt` | `RH.FltInputs.modularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt` | `.../FromFlt.lean` | its `ModularCurve.reductionQExpModL_gammaH_smul_of_isFrobeniusAt` |
+| `CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` | `RH.FltInputs.cerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` | `.../FromFlt.lean` | its `CerednikDrinfeld.exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` |
+| `ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime` | `RH.FltInputs.modularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime` | `.../FromFlt.lean` | its `ModularCurve.placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime` |
+| `ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime` | `RH.FltInputs.modularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime` | `.../FromFlt.lean` | its `ModularCurve.placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime` |
+| `WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder` | `RH.FltInputs.weierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder` | `.../FromFlt.lean` | its `WeierstrassCurve.exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder` |
+| `ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd` | `RH.FltInputs.modularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd` | `.../FromFlt.lean` | its `ModularCurve.exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd` |
+| `ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` | `RH.FltInputs.modularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` | `.../FromFlt.lean` | its `ModularCurve.eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` |
 | `ModularCurve_kroneckerCongruence` (already in the tree) | `RH.KroneckerVanishing.modularCurve_kroneckerCongruence` | `Vendor/Whole/Dec18/TurokCmHartnollMp/KroneckerDoors.lean:21` | the tree |
 
-## Open: 9 inputs
+## Open: 3 inputs
 
-Numbered as when 16 were open; 3, 4, 5, 8, 9, 14 and 16 are now proved (table above). The lists are kept for the 9.
+Numbered as when 16 were open; all but 10, 11 and 12 are now proved (table above). The lists are kept for all 16.
 
 ### Deuring and Čerednik–Drinfeld
 

@@ -12,6 +12,18 @@ import Vendor.FLT.Theorems.Thm_ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_mod
 import Vendor.FLT.Theorems.Thm_ModularCurve_heckeOperatorsCommuteBar
 import Definitions.Def_U64_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt
 import Vendor.FLT.Theorems.Thm_ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt
+import Definitions.Def_U64_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring
+import Vendor.FLT.Theorems.Thm_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring
+import Definitions.Def_U64_ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime
+import Vendor.FLT.Theorems.Thm_ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime
+import Definitions.Def_U64_ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime
+import Vendor.FLT.Theorems.Thm_ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime
+import Definitions.Def_U64_WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder
+import Vendor.FLT.Theorems.Thm_WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder
+import Definitions.Def_U64_ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd
+import Vendor.FLT.Theorems.Thm_ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd
+import Definitions.Def_U64_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
+import Vendor.FLT.Theorems.Thm_ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
 
 universe u
 
@@ -73,5 +85,35 @@ mod `ℓ` carries a Frobenius at `ℓ` to the Frobenius of the curve mod `ℓ`, 
 theorem modularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt :
     RHIntake.FLTInputs.ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt :=
   @ModularCurve.reductionQExpModL_gammaH_smul_of_isFrobeniusAt
+
+/-- For a supersingular elliptic curve `X₀` over an algebraically closed field of characteristic `q'` and a maximal order `Λ` of the definite quaternion algebra ramified exactly at `q'` that is its endomorphism ring, the class set of `Λ` is in bijection with the supersingular places of level 1, by kernel ideals: the input `RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring`, with no hypothesis, as `CerednikDrinfeld.exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring` of the FLT tree states it. On the proof path: the Čerednik–Drinfeld matching of the Brandt side with the supersingular places. -/
+theorem cerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring :
+    RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring :=
+  @CerednikDrinfeld.exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring
+
+/-- For primes `s ≠ q'` not dividing `M`, the width-weighted correspondence of `β` then `α` from `w₀` to `w'` equals the width-weighted correspondence of `α` then `β` from `w'` to `w₀`: the input `RHIntake.FLTInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime`, with no hypothesis, as `ModularCurve.placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime` of the FLT tree states it. On the proof path: the width balance that makes the supersingular Hecke matrix symmetric for the width inner product. -/
+theorem modularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime :
+    RHIntake.FLTInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime.{u} :=
+  @ModularCurve.placeWidthChar_mul_correspondence_heckeBetaC_heckeAlphaC_single_apply_eq_of_prime
+
+/-- For primes `s ≠ q'` not dividing `M`, the width-weighted correspondence of `α` then `β` is symmetric in the two places: the input `RHIntake.FLTInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime`, with no hypothesis, as `ModularCurve.placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime` of the FLT tree states it. On the proof path: the second width balance of the supersingular Hecke matrix. -/
+theorem modularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime :
+    RHIntake.FLTInputs.ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime.{u} :=
+  @ModularCurve.placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime
+
+/-- Every maximal order of the definite quaternion algebra ramified exactly at `q'` is the endomorphism ring of a supersingular elliptic curve over an algebraically closed field of characteristic `q'`: the input `RHIntake.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder`, with no hypothesis, as `WeierstrassCurve.exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder` of the FLT tree states it. On the proof path: Deuring's correspondence, the abbrev `RH.OggShtuka.DeuringEvery`. -/
+theorem weierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder :
+    RHIntake.FLTInputs.WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder :=
+  @WeierstrassCurve.exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder
+
+/-- For `ℓ` prime not dividing `M` and a valuation ring of `ℚ̄` over `ℓ`, the function field of `X_H(M)` over the residue field is finite over a transcendental element, and the reduction inputs of `J_H(M)` at `A` hold: the input `RHIntake.FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd`, with no hypothesis, as `ModularCurve.exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd` of the FLT tree states it. On the proof path: the reduction of `J_H(M)` mod `ℓ`, for Eichler–Shimura and Weil. -/
+theorem modularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd :
+    RHIntake.FLTInputs.ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd :=
+  @ModularCurve.exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd
+
+/-- For `ℓ` prime not dividing `M` and `m` prime to `ℓ`, an `m`-torsion point of `J_H(M)` whose reduction mod `ℓ` is zero is zero: the input `RHIntake.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero`, with no hypothesis, as `ModularCurve.eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` of the FLT tree states it. On the proof path: reduction mod `ℓ` is injective on prime-to-`ℓ` torsion, for Eichler–Shimura and Weil. -/
+theorem modularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero :
+    RHIntake.FLTInputs.ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero :=
+  @ModularCurve.eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero
 
 end RH.FltInputs
