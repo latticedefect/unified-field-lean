@@ -40,9 +40,9 @@ Item 9 of `2026-12-23_priorities.md` (Deuring, Eichler, Jacquet–Langlands) is 
 - The proofs are not in the tree. The closure is 7,698 files, about 50 GB built (`dag/plans/2026-11-19_flt_brandt_two_agents.md`
   §1). Tom's word of 2026-11-19 was "Statements only (20 files)". Track 1 of that plan, bringing the proofs in, is still
   decision 1 for Tom.
-- Not checked: whether `RH.OggShtuka.DeuringEnd` (every supersingular curve's endomorphism ring is a maximal order) follows
-  from the two Deuring inputs. The class-set bijection reaches every supersingular `W` from `X₀` by a kernel-ideal isogeny,
-  which suggests that it does.
+- `RH.OggShtuka.DeuringEnd` (every supersingular curve's endomorphism ring is a maximal order) follows from the two Deuring
+  inputs and `ModularCurve_ssPlaces_finite` (`RH.OggShtuka.deuringEnd_of_flt`, `plans_2026-12-23/deuring_bridge/`), with a
+  maximal order built in every `ℍ[ℚ, a, b]` (`exists_isMaximalOrder`).
 
 ## 2. Kronecker's congruence is proved, and substituted nowhere
 

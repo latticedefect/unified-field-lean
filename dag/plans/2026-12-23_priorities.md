@@ -72,6 +72,9 @@ The counts are Lean folders / notes that name the idea.
    - Its Deuring, Eichler–Shimura, toric-part and Weil pieces are already stated here as the Fermat tree's theorems,
      `RHIntake.FLTInputs.*`, proved upstream at our pin. `DeuringEvery` is one of them. Their proofs are not in the tree, by
      Tom's "Statements only" of 2026-11-19 (`2026-12-23_missing_joins.md` §1).
+   - Started 2026-12-23 (`plans_2026-12-23/deuring_bridge/`): `DeuringEnd` from the Fermat tree's statements
+     (`RH.OggShtuka.deuringEnd_of_flt`), with a maximal order in every `ℍ[ℚ, a, b]`. Still open here: `DeuringFrobenius`,
+     Deuring's reduction criterion for CM curves, Eichler–Shimura and Jacquet–Langlands at level `N`.
 10. **Siegel–Weil and Eichler's commutation relation**, giving `CountCL`, then `CLSpectrum`, then the rank-16 holonomy (13/19). This
     is the `eichler_relation` folder.
 11. **Spectral theory of `SL(2, ℤ)\ℍ`** (trace formula 24/43, Eisenstein series 23/16):
