@@ -104,7 +104,8 @@ def vals (v : Fin n → L.Token) {d} (A : L.Ref d) : L.Vector (readDegrees (v :=
   Fin.cons (α := fun i => L.Ref (readDegrees (v := v) d i)) (headValue v A) (fun i => (v i).2)
 theorem update_front (v : Fin n → L.Token) {d} (A B : L.Ref d) :
     vals v B = update (vals v A) 0 (headValue v B) := by
-  funext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp [vals]
+  -- PORT: our simp does not reduce Fin.cons with this explicit motive at 0 and at a successor; both are rfl
+  funext i; refine Fin.cases ?_ (fun j => ?_) i <;> simp [vals] <;> rfl
 theorem front_eq (v : Fin n → L.Token) (x) {d} (A : L.Ref d) :
     S.read x (Fin.cons ⟨d,A⟩ v) = S.value (readDegrees (v := v) d) x (vals v A) := by
   rw [← read_eq]

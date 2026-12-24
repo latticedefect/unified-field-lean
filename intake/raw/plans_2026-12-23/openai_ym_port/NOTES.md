@@ -69,6 +69,18 @@ and `debug.skipKernelTC`:
 - `OpenaiYm/YM/UVExtension/Lamppost/Loom.lean` (`finance`): our `rw` does not find `g ⟨f y, _⟩`; the same step by `congrArg`.
 - `OpenaiYm/YM/Work/F05/PiDensity.lean`: our `simp_rw` rewrites `succAbove 0` inside the product's measurable space and leaves
   it ill-typed. The integral is restated over `j.succ` with `change`, then simplified.
+- `OpenaiYm/YM/Next/STATIONARY/Infrastructure/Jets.lean` (`atom_left`): our `congr!` does not split this structure; it uses
+  `OrderedFinpartition.ext`, with the dependent fields as `HEq` (`Function.hfunext`).
+- `OpenaiYm/YM/Euclid/Table.lean` (`update_front`): our simp does not reduce `Fin.cons` with an explicit motive; `rfl`.
+- `OpenaiYm/YM/Next/FREE_KERNELS/Glue.lean`: our `dsimp` does not open membership in a set-builder `let`; stated with `show`.
+- `OpenaiYm/YM/Next/MULTISOURCE/Split.lean` (`one_inj`): our simp does not reduce an equality of subtypes; through `sites`.
+- `OpenaiYm/YM/Exterior/Complex.lean` (`d_sites`): our simp does not rewrite the condition `b ∈ {i}` inside a `dite`;
+  `dif_neg` with that condition.
+- `OpenaiYm/YM/Pert/Fourier/Inversion.lean` (`toroid_even`): our simp leaves the imaginary part of the natural number `n⁴`;
+  expanded with `pow_succ`, `Complex.mul_im`.
+- `OpenaiYm/YM/Next/STATIONARY/Lift/ManyLegs.lean` (`jets_cob`): our `unfold` leaves a `have` and beta-redexes, cleared by
+  `dsimp only`. The sum is then pointwise, so `IsBigO.fun_sum`, which our Mathlib generates separately by `to_fun`. In the
+  same file a `simp` leaves an embedding applied; `rfl`.
 
 ## Status
 

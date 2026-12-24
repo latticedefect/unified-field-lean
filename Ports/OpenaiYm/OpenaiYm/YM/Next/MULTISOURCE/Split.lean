@@ -34,7 +34,10 @@ def one (R : Census V) (v : V) : Hot R := ⟨R.fire v, singleton_nonempty _⟩
 @[simp] lemma sites_one (v : V) : sites (one R v) = {v} := rfl
 
 @[simp] lemma one_inj (v w : V) : one R v = one R w ↔ v = w := by
-  simp [one]
+  -- PORT: our simp no longer reduces the equality of the two subtypes; through their sites
+  constructor
+  · intro h; have := congrArg sites h; simpa using this
+  · rintro rfl; rfl
 
 lemma eq_of_sites {x y : Hot R} : sites x = sites y → x = y := fun h => Subtype.ext (Subtype.ext h)
 

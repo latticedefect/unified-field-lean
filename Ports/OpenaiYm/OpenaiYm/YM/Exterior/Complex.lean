@@ -33,7 +33,8 @@ lemma d_sites (x : Site n) (i : Axis) (a : form 0 n) : (d 0 n *ᵥ a) (x,coord i
   rw [discrete]
   rw [Finset.sum_eq_single i]
   · rw [dif_pos (show i ∈ (coord i).val from mem_singleton_self i)]; simp [vac_only,parity,pre,coord, Finset.filter_singleton]
-  · intro b _ hb; simp only [coord,mem_singleton,dif_neg hb]
+  -- PORT: our simp does not rewrite the condition b ∈ {i} inside the dite; dif_neg with that condition
+  · intro b _ hb; simp only [coord]; exact dif_neg (by simpa using hb)
   simp
 
 lemma d_plaquettes (x : Site n) (p : PlaqAxes) (a : form 1 n) :

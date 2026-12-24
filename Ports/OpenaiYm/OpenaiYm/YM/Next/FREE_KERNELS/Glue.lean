@@ -113,7 +113,10 @@ lemma physical_overlap_hol {η : ℝ} (hη : 0<η) (f : Momentum → ℂ)
       simpa only [Complex.ofReal_zero] using hr 0
     intro i; simpa [reach] using hx.2 i
   have hi : reach p Complex.I=p := by funext i; apply Complex.ext <;> simp [reach]
-  have hie : Complex.I ∈ U := by dsimp only [U,mem_setOf_eq]; rw [hi]; exact ⟨h,hx⟩
+  -- PORT: our dsimp does not open the membership of the set-builder U; stated with show
+  have hie : Complex.I ∈ U := by
+    show reach p Complex.I ∈ cube η ∧ reach p Complex.I + reciprocal x ∈ cube η
+    rw [hi]; exact ⟨h,hx⟩
   have hh : ∃ᶠ (z : ℂ) in 𝓝[≠] 0, (f ∘ g) z = (f ∘ reach p) z := by
     rw [frequently_nhdsWithin_iff, frequently_nhds_iff]
     intro V hv hv'

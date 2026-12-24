@@ -66,4 +66,6 @@ lemma toroid_even (x : Site n) : (toroid (-x)).re=(toroid x).re := by
   change reCLM _ = reCLM _
   rw [map_sum, map_sum]
   simp [Complex.mul_re,he,topWeight,← Complex.ofReal_inv,← Complex.ofReal_zpow, ← Complex.ofReal_natCast]
+  -- PORT: our simp leaves the imaginary part of the natural number n^4, which is zero; expanded
+  simp [pow_succ, Complex.mul_im]
 end YM.Pert.Full

@@ -369,10 +369,16 @@ open OrderedFinpartition
 lemma atom_left (n) : (atomic n).extendLeft=atomic (n+1) := by
   have hp (i : Fin (n+1)) : ((atomic n).extendLeft).partSize i=1 := by cases i using Fin.cases <;> rfl
   have hh (i : Fin (n+1)) (j) : ((atomic n).extendLeft).emb i j=i := by cases i using Fin.cases <;> rfl
-  unfold extendLeft atomic; congr!
-  · exact hp _
-  · exact hp _
-  rename_i H i u e j j' h; exact (hh i j).trans e
+  -- PORT: our congr! does not split this structure; its ext lemma, with the dependent fields as HEq
+  ext
+  · rfl
+  · exact heq_of_eq (funext hp)
+  · apply Function.hfunext rfl
+    intro i i' hi
+    obtain rfl := eq_of_heq hi
+    apply Function.hfunext (by rw [hp i]; rfl)
+    intro j j' _
+    exact heq_of_eq ((hh i j).trans rfl)
 lemma allSingle {n : ℕ} (c : OrderedFinpartition n) (hc : c.length = n) : c=atomic n := by
   induction n with
   | zero => exact Subsingleton.elim ..

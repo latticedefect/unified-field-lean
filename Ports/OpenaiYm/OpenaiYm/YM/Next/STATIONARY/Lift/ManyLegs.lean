@@ -122,8 +122,11 @@ lemma pay_cob (m : Axis ↪ α) (h : 0<σ) {f : SheetLeg α ξ (r+1)} (H : CostW
   · unfold billCon; simp; ring
   rfl
 lemma jets_cob {m : Phase α → Momentum} (hm : ∀ (a : TypeFace (r+1)) (b : TypeFace r), Rays 1 (fun p => symbol r (m (axes p)) a b)) {f : SheetLeg α ξ (r+1)} {s : ℕ} (h : JetWall s f) : JetWall (s+1) (cob r m f) := by
+  -- PORT: our unfold leaves a have and beta-redexes, cleared by dsimp only; the sum is then pointwise, so fun_sum
+  -- (our Mathlib generates the pointwise form of IsBigO.sum separately, by to_fun)
   intro i x p; unfold cob Matrix.mulVec dotProduct
-  apply Asymptotics.IsBigO.sum; intro j _
+  dsimp only
+  apply Asymptotics.IsBigO.fun_sum; intro j _
   simp_rw [Matrix.transpose_apply]
   rw [add_comm s]
   exact Rays.mul (hm j i) (h j x) p
@@ -371,7 +374,8 @@ theorem dimensionShift (t r : ℕ) (h : r+1+2*t>4) (σ : ℝ) (hs : 0 < σ) :
     have hz (p : Corn (Keys t)) : cob (r+2) missing Z (axes p)=0 := by
       have he : V (axes (extendVar p 0))=0 := by
         funext i x; simp only [V,headPress]
-        rw [show projected (stick t) (axes (extendVar p 0))=0 from funext fun j => by simp [projected,axes,stick,strand]]
+        -- PORT: our simp leaves the embedding of strand 0 applied to j; the rest is rfl
+        rw [show projected (stick t) (axes (extendVar p 0))=0 from funext fun j => by simp [projected,axes,stick,strand]; rfl]
         simp [symbol,q,wedge]
       have he := (Hy (extendVar p 0)).symm.trans he
       funext a x
