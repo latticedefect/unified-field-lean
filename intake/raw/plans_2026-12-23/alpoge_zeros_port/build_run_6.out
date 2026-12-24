@@ -99,3 +99,9 @@ round 94: 1 tried, 1 built, 961/6408 built, 1 set aside, 5 s, lowest available 2
 round 95: 1 tried, 1 built, 962/6408 built, 0 set aside, 9 s, lowest available 19684 MB, 2550 s total
 round 96: 1 tried, 1 built, 963/6408 built, 0 set aside, 6 s, lowest available 18962 MB, 2555 s total
 round 97: 1 tried, 1 built, 964/6408 built, 0 set aside, 5 s, lowest available 18142 MB, 2561 s total
+round 98: 1 tried, 1 built, 965/6408 built, 0 set aside, 6 s, lowest available 17895 MB, 2567 s total
+round 99: 2 tried, 1 built, 966/6408 built, 1 set aside, 8 s, lowest available 17260 MB, 2586 s total
+round 100: 1 tried, 1 built, 967/6408 built, 1 set aside, 7 s, lowest available 19843 MB, 2593 s total
+round 101: 1 tried, 1 built, 968/6408 built, 1 set aside, 5 s, lowest available 20684 MB, 2598 s total
+round 102: 1 tried, 1 built, 969/6408 built, 0 set aside, 3 s, lowest available 20185 MB, 2967 s total
+done: 969 built, 0 failed, 5439 blocked, 2967 s

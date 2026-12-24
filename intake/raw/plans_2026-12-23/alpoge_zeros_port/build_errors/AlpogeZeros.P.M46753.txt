@@ -1,0 +1,31 @@
+Ports/AlpogeZeros/AlpogeZeros/P/M46753.lean:66:59: error: unsolved goals
+K : Type
+inst✝ : Field K
+M : w322504 K
+a b : M.F
+h : w560912.w880964 a b
+t : ℝ
+e : ↥M.w775052
+he : e * e = e
+hA : v945542 e ⊤ = a.step t
+U : M.Sub Unit
+hU : w560912.w911999 a b U
+B' : M.Sub Unit := ⋯
+hB : v945542 (1 - e) ⊤ = B'
+w105405 : ∀ (w : Unit → M.W), (fun i => ↑e (w i)) ∈ ↑(a.step t)
+w163393 : ∀ (w : Unit → M.W), (fun i => ↑(1 - e) (w i)) ∈ ↑B'
+kill : ∀ w ∈ ↑B', (fun i => ↑e (w i)) = 0
+r : ℝ
+hr : r < t
+hr0 : (w560912.v008408 a) {r} = 0
+w098450 : a.step t ≤ a.step r
+w224255 : b.step (-r) ≤ B'
+u1 : Unit → M.W
+hu1 : u1 ∈ ↑(U ⊓ a.step r)
+w780697 : Unit → M.W
+hu2 : w780697 ∈ ↑(U ⊓ b.step (-r))
+hu : u1 + w780697 ∈ ↑↑(U ⊓ a.step r ⊔ U ⊓ b.step (-r))
+w475049 : ∀ (a : Unit), ↑e (w780697 a) = 0 a
+e1 : (fun i => ↑e ((u1 + w780697) i)) = u1 - (u1 - fun i => ↑e (u1 i))
+⊢ (u1 - fun i => ↑e (u1 i)) ∈ ↑↑B' ↔ (fun i => ↑(1 - e) (u1 i)) ∈ ↑B'
+guard: lowest available 20542 MB, 4 s, done

@@ -63,7 +63,8 @@ theorem w621171 (h : w560912.w880964 a b) (t : ℝ) :
       show (fun i => e.1 ((u1 + w780697) i)) ∈ (U ⊔ a.step r ⊓ B').1
       rw [e1]
       exact Submodule.sub_mem_sup hu1.1
-        ⟨Submodule.sub_mem _ hu1.2 (w098450 (w105405 u1)), by convert w163393 u1 using 1⟩
+        -- PORT: our `convert … using 1` leaves the membership `↔`; one level deeper, `rfl` and `funext; simp` close it
+        ⟨Submodule.sub_mem _ hu1.2 (w098450 (w105405 u1)), by convert w163393 u1 using 2 <;> first | rfl | (funext i; simp)⟩
     have hs : a.step t ⊔ a.step r ⊓ B' = a.step r := by
       rw [inf_comm, ← sup_inf_assoc_of_le _ w098450, (h.w497637 t).sup_eq_top, top_inf_eq]
     have m := w863387 (a.step t) (a.step r ⊓ B')

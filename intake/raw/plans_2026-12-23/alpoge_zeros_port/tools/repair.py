@@ -47,6 +47,8 @@ EDITS = [
      '(tendsto_measure_iUnion_accumulate (μ := C.ν) (f := E))', "our `tendsto_measure_iUnion_accumulate` calls the family `f`"),
     ('P/M04798.lean', 'exact Measure.map_smul _ measurable_fst.aemeasurable', 'exact Measure.map_smul _ _ _',
      "our `Measure.map_smul` takes `c μ f` and no measurability"),
+    ('P/M46753.lean', 'by convert w163393 u1 using 1⟩', 'by convert w163393 u1 using 2 <;> first | rfl | (funext i; simp)⟩',
+     "our `convert … using 1` leaves the membership `↔`; one level deeper, `rfl` and `funext; simp` close it"),
 ]
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes

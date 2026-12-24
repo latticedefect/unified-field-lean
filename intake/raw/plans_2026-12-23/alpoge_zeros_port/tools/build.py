@@ -43,8 +43,11 @@ def stamp(m):
                                   for f in fs if f.endswith('.lean')]
     return max(os.path.getmtime(f) for f in files)
 
+CONE = set(order)
+
 def deps_of(m):
-    return [g.group(1) for g in map(imp.match, open(path(m), encoding='utf-8')) if g]
+    # imports inside the cone; the shim and the backports are outside it and Lake builds them with their first user
+    return [g.group(1) for g in map(imp.match, open(path(m), encoding='utf-8')) if g and g.group(1) in CONE]
 
 built = set()
 if os.path.exists(LOG):
