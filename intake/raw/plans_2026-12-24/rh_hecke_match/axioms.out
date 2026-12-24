@@ -1,0 +1,45 @@
+admit: 13 GB available, started after 40 s
+'RH.HeckeMatchLevelOne.evalAt_jGeomGen_of_eq_comap_moduliPlace_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeMatchLevelOne.eq_of_evalAt_jGeomGen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.ssPlace_eq_of_evalAt_jGeomGen_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.evalAt_eq_and_mem_ssJSet_of_eq_comap_moduliPlace_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeMatchLevelOne.eq_comap_moduliPlace_one_of_j_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.ssPlaces_eq_iff_j_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.j_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.ne_zero_of_natCard_ker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.exists_dualPair_of_j_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.j_eq_of_dualPair_ker_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.DualPairCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.geomFibreCount_one_of_dualPairCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.sum_ssHeckeMatrixC_one_col_of_geomFibreCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeMatchLevelOne.sum_ssHeckeMatrixC_one_col_of_dualPairCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeMatchLevelOne.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_geomFibreCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeMatchLevelOne.ssHeckeMatrixC_matching_eq_classSetHeckeMatrix_of_geomFibreCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeMatchLevelOne.ssHeckeMatrixC_matching_eq_classSetHeckeMatrix_of_dualPairCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeMatchLevelOne.flipTrivial_one_iff_j_frob' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.oggAlg_iff_oggCurves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.oggCurves_of_ogg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.forall_j_frob_iff_forall_containsSqrtNeg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeMatchLevelOne.oggRings_of_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.oggCurves_of_oggRings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.oggRings_iff_oggCurves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.flipTrivial_iff_rings_of_flt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.flipTrivial_iff_rings_of_curves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeMatchLevelOne.heckeAlphaC_heckeBetaC_isIntegral' depends on axioms: [propext, Classical.choice, Quot.sound]
+guard: peak 7108 MB, 20 s, done

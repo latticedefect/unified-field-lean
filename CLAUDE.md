@@ -62,9 +62,7 @@ in `dag/backlog.tsv`.
     or, where the tree already holds a copy of the same declarations, the copy is used and the duplicate dropped; the
     folder's `NOTES.md` says which.
   - Live: `sh scripts/mk_roots.sh` puts the module into `Vendor.lean`, the root every library build imports.
-  - Build the module targets (`lake build Vendor.Whole.Dec13.PhaseIndependence.DeltaAngles`), under
-    `intake/raw/plans_2026-12-23/stitch_review/tools/admit.sh`, which waits for free memory and stops a run past its limit:
-    an out-of-memory stops every session on the machine.
+  - Build the module targets: `lake build Vendor.Whole.Dec13.PhaseIndependence.DeltaAngles`.
   - Axioms: an `Axioms.lean` in the intake folder imports the modules and prints `#print axioms` for each theorem (output
     `axioms.out`), run with `lake env lean`.
   - DAG: the folder's rows in `scripts/intake_modules.tsv` take the new module name, source path and root `.`, and

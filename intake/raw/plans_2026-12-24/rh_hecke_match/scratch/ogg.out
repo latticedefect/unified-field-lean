@@ -1,0 +1,27 @@
+admit: 17 GB available, started after 60 s
+Vendor/Whole/Dec24/HeckeMatchLevelOne/OggPlaces.lean:65:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Vendor/Whole/Dec24/HeckeMatchLevelOne/OggPlaces.lean:96:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Vendor/Whole/Dec24/HeckeMatchLevelOne/OggPlaces.lean:127:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+guard: peak 7159 MB, 5 s, done
+exit 0

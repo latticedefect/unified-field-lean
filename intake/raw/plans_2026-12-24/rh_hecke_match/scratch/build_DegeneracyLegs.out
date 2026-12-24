@@ -1,0 +1,2284 @@
+admit: 12 GB available, started after 200 s
+⚠ [8706/8812] Replayed Vendor.FLT.Definitions.Def_AlgebraicCurve_DivisorPushPull
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_DivisorPushPull.lean:77:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_DivisorPushPull.lean:79:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_DivisorPushPull.lean:524:45: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8708/8812] Replayed Vendor.FLT.Definitions.Def_AlgebraicCurve_Correspondence
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:75:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:76:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:77:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:82:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:83:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:84:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:85:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:108:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:109:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:110:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:121:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:122:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:123:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:124:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:225:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:226:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:227:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:234:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:235:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:236:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:243:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:244:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:245:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:279:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:280:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:281:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:289:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:290:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_Correspondence.lean:291:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8710/8812] Replayed Vendor.FLT.Definitions.Def_AlgebraicCurve_FrobeniusEndoPic0
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_FrobeniusEndoPic0.lean:57:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_FrobeniusEndoPic0.lean:120:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_FrobeniusEndoPic0.lean:141:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_FrobeniusEndoPic0.lean:142:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_FrobeniusEndoPic0.lean:143:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_FrobeniusEndoPic0.lean:261:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_FrobeniusEndoPic0.lean:262:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_FrobeniusEndoPic0.lean:263:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_AlgebraicCurve_FrobeniusEndoPic0.lean:264:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8711/8812] Replayed Vendor.FLT.Definitions.Def_ModularCurve_X0
+warning: Vendor/FLT/Definitions/Def_ModularCurve_X0.lean:40:9: `HahnSeries.embDomain_notin_range` has been deprecated: Use `HahnSeries.embDomain_of_notMem_range` instead
+warning: Vendor/FLT/Definitions/Def_ModularCurve_X0.lean:163:9: `HahnSeries.embDomain_notin_range` has been deprecated: Use `HahnSeries.embDomain_of_notMem_range` instead
+warning: Vendor/FLT/Definitions/Def_ModularCurve_X0.lean:239:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_X0.lean:325:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_X0.lean:334:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_X0.lean:335:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8719/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_map_intCast_pow_char_eq_qExpand
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_map_intCast_pow_char_eq_qExpand.lean:107:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_map_intCast_pow_char_eq_qExpand.lean:116:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_map_intCast_pow_char_eq_qExpand.lean:147:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8723/8812] Replayed Vendor.FLT.Definitions.Def_ModularCurve_SpecializationWitness
+warning: Vendor/FLT/Definitions/Def_ModularCurve_SpecializationWitness.lean:59:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [8728/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_exists_phiGenDescends
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_exists_phiGenDescends.lean:315:0: 'P2MW.S_ModularCurve_PhiGen_exists_phiGenDescends.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8730/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_PhiGenDescends_intCoeffs
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_intCoeffs.lean:239:0: 'P2MW.S_ModularCurve_PhiGen_PhiGenDescends_intCoeffs.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8751/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_PhiGenDescends_hasSum_cosetPoly_coeff
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_hasSum_cosetPoly_coeff.lean:136:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_hasSum_cosetPoly_coeff.lean:137:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_hasSum_cosetPoly_coeff.lean:138:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8753/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_coeff_eq_zero_of_hasSum_of_slash_invariant
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_coeff_eq_zero_of_hasSum_of_slash_invariant.lean:44:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [8757/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_exists_aeval_jq_sub_holomorphicAtInfty
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_aeval_jq_sub_holomorphicAtInfty.lean:84:0: 'P2MW.S_ModularCurve_exists_aeval_jq_sub_holomorphicAtInfty.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8761/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_cosetPoly_smul
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_cosetPoly_smul.lean:226:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [8769/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_PhiGenDescends_c_top
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_c_top.lean:321:0: 'P2MW.S_ModularCurve_PhiGen_PhiGenDescends_c_top.ModularCurve.PhiGen.evalAtJ_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_c_top.lean:328:0: 'P2MW.S_ModularCurve_PhiGen_PhiGenDescends_c_top.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8771/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_PhiGenDescends_c_eq_zero
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_c_eq_zero.lean:321:0: 'P2MW.S_ModularCurve_PhiGen_PhiGenDescends_c_eq_zero.ModularCurve.PhiGen.evalAtJ_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_c_eq_zero.lean:328:0: 'P2MW.S_ModularCurve_PhiGen_PhiGenDescends_c_eq_zero.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8773/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_PhiGenDescends_poleOrderLE
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_poleOrderLE.lean:321:0: 'P2MW.S_ModularCurve_PhiGen_PhiGenDescends_poleOrderLE.ModularCurve.PhiGen.evalAtJ_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_poleOrderLE.lean:328:0: 'P2MW.S_ModularCurve_PhiGen_PhiGenDescends_poleOrderLE.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8775/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_PhiGenDescends_sum_mul_jqN_pow_eq_zero
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_sum_mul_jqN_pow_eq_zero.lean:321:0: 'P2MW.S_ModularCurve_PhiGen_PhiGenDescends_sum_mul_jqN_pow_eq_zero.ModularCurve.PhiGen.evalAtJ_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_PhiGenDescends_sum_mul_jqN_pow_eq_zero.lean:328:0: 'P2MW.S_ModularCurve_PhiGen_PhiGenDescends_sum_mul_jqN_pow_eq_zero.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8777/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_evalAtJ_injective
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_evalAtJ_injective.lean:321:0: '_private.Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_evalAtJ_injective.0.P2MW.S_ModularCurve_PhiGen_evalAtJ_injective.ModularCurve.PhiGen.evalAtJ_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_evalAtJ_injective.lean:328:0: 'P2MW.S_ModularCurve_PhiGen_evalAtJ_injective.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8779/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent.lean:301:0: '_private.Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent.0.P2MW.S_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent.ModularCurve.PhiGen.aeval_jq_intCoeffs_descent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent.lean:308:0: 'P2MW.S_ModularCurve_PhiGen_aeval_jq_intCoeffs_descent.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8783/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_exists_modularPolynomialData_coeff_eq
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_exists_modularPolynomialData_coeff_eq.lean:191:0: 'P2MW.S_ModularCurve_PhiGen_exists_modularPolynomialData_coeff_eq.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8785/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_phiProd_conj_coeff_zero_lead
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_phiProd_conj_coeff_zero_lead.lean:384:0: 'P2MW.S_ModularCurve_PhiGen_phiProd_conj_coeff_zero_lead.ModularCurve.PhiGen.phiProd_conj_coeff_eq_zero_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_phiProd_conj_coeff_zero_lead.lean:391:0: 'P2MW.S_ModularCurve_PhiGen_phiProd_conj_coeff_zero_lead.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8787/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_phiProd_conj_coeff_eq_zero_of_le
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_phiProd_conj_coeff_eq_zero_of_le.lean:384:0: '_private.Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_phiProd_conj_coeff_eq_zero_of_le.0.P2MW.S_ModularCurve_PhiGen_phiProd_conj_coeff_eq_zero_of_le.ModularCurve.PhiGen.phiProd_conj_coeff_eq_zero_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_phiProd_conj_coeff_eq_zero_of_le.lean:391:0: 'P2MW.S_ModularCurve_PhiGen_phiProd_conj_coeff_eq_zero_of_le.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8789/8812] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_splits_of_coeff_evalAtJ_eq
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_coeff_evalAtJ_eq.lean:41:0: 'P2MW.S_ModularCurve_PhiGen_splits_of_coeff_evalAtJ_eq.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8798/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_ModularPolynomialData_transposeToAdjoin_monic_of_qExpansion
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_transposeToAdjoin_monic_of_qExpansion.lean:273:14: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_transposeToAdjoin_monic_of_qExpansion.lean:341:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_transposeToAdjoin_monic_of_qExpansion.lean:342:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_transposeToAdjoin_monic_of_qExpansion.lean:887:0: 'P2MW.S_ModularCurve_ModularPolynomialData_transposeToAdjoin_monic_of_qExpansion.ModularCurve.PhiGen.evalSymm_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_transposeToAdjoin_monic_of_qExpansion.lean:894:0: 'P2MW.S_ModularCurve_ModularPolynomialData_transposeToAdjoin_monic_of_qExpansion.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8800/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_one_le_coeff_jq
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_one_le_coeff_jq.lean:384:0: 'P2MW.S_ModularCurve_one_le_coeff_jq.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_one_le_coeff_jq.lean:386:0: 'P2MW.S_ModularCurve_one_le_coeff_jq.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8802/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_evalSymm_of_splits
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_evalSymm_of_splits.lean:274:14: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_evalSymm_of_splits.lean:342:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_evalSymm_of_splits.lean:343:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_evalSymm_of_splits.lean:888:0: '_private.Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_evalSymm_of_splits.0.P2MW.S_ModularCurve_PhiGen_evalSymm_of_splits.ModularCurve.PhiGen.evalSymm_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_evalSymm_of_splits.lean:895:0: 'P2MW.S_ModularCurve_PhiGen_evalSymm_of_splits.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8804/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_evalSymm_of_coeff_evalAtJ_eq
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_evalSymm_of_coeff_evalAtJ_eq.lean:124:0: 'P2MW.S_ModularCurve_PhiGen_evalSymm_of_coeff_evalAtJ_eq.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8806/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_phiIrreducible_of_splits
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_phiIrreducible_of_splits.lean:274:14: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_phiIrreducible_of_splits.lean:342:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_phiIrreducible_of_splits.lean:343:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_phiIrreducible_of_splits.lean:888:0: 'P2MW.S_ModularCurve_PhiGen_phiIrreducible_of_splits.ModularCurve.PhiGen.evalSymm_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_phiIrreducible_of_splits.lean:895:0: 'P2MW.S_ModularCurve_PhiGen_phiIrreducible_of_splits.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8808/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_exists_phiIrreducible_evalSymm
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_evalSymm.lean:26:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_evalSymm.lean:27:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_evalSymm.lean:29:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_evalSymm.lean:31:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_evalSymm.lean:62:0: 'P2MW.S_ModularCurve_exists_phiIrreducible_evalSymm.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8810/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_finrank_adjoin_jqN_eq_of_prime
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_prime.lean:45:0: @ModularCurve.finrank_adjoin_jqN_eq : ∀ {N : ℕ} [inst : NeZero.{0} N] (data : ModularCurve.ModularPolynomialData N),
+  ModularCurve.PhiIrreducible data →
+    Eq.{1} (Module.finrank.{0, 0} ↥ℚ⟮ModularCurve.jq⟯ ↥(↥ℚ⟮ModularCurve.jq⟯)⟮ModularCurve.jqN N⟯)
+      (ModularCurve.dedekindPsi N)
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_prime.lean:52:0: 'P2MW.S_ModularCurve_finrank_adjoin_jqN_eq_of_prime.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8812/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_ModularPolynomialData_eq_of_prime
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_eq_of_prime.lean:73:0: 'P2MW.S_ModularCurve_ModularPolynomialData_eq_of_prime.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8814/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_splits_of_prime
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:190:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:191:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:309:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:310:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:311:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:312:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:331:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:332:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:343:20: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_of_prime.lean:353:0: 'P2MW.S_ModularCurve_PhiGen_splits_of_prime.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8816/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_PhiGen_splits_prime_at_slot
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_PhiGen_splits_prime_at_slot.lean:288:0: 'P2MW.S_ModularCurve_PhiGen_splits_prime_at_slot.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8820/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_dedekindPsi_mul_of_coprime
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_dedekindPsi_mul_of_coprime.lean:471:0: 'P2MW.S_ModularCurve_dedekindPsi_mul_of_coprime.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8822/8905] Replayed Vendor.FLT.P2M.Sol.S_Polynomial_mem_range_of_unique_common_root
+info: Vendor/FLT/P2M/Sol/S_Polynomial_mem_range_of_unique_common_root.lean:182:0: 'P2MW.S_Polynomial_mem_range_of_unique_common_root.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8824/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_full_eq_adjoin_primes
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:190:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:191:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:405:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:406:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:407:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:408:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:413:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:414:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:428:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:564:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:565:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_primes.lean:600:0: 'P2MW.S_ModularCurve_full_eq_adjoin_primes.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8826/8905] Replayed Vendor.FLT.P2M.Sol.S_Polynomial_irreducible_of_transitive_ringAut
+info: Vendor/FLT/P2M/Sol/S_Polynomial_irreducible_of_transitive_ringAut.lean:182:0: 'P2MW.S_Polynomial_irreducible_of_transitive_ringAut.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8828/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem.lean:189:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem.lean:190:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem.lean:312:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem.lean:348:0: 'P2MW.S_ModularCurve_finrank_adjoin_jqN_prime_of_not_mem.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8830/8905] Replayed Vendor.FLT.P2M.Sol.S_Polynomial_mem_range_of_eval_eq_const
+info: Vendor/FLT/P2M/Sol/S_Polynomial_mem_range_of_eval_eq_const.lean:182:0: 'P2MW.S_Polynomial_mem_range_of_eval_eq_const.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8832/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_jqN_prime_not_mem_adjoin
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:196:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:197:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:432:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:455:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:584:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:605:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:606:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:617:39: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:632:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_adjoin.lean:653:0: 'P2MW.S_ModularCurve_jqN_prime_not_mem_adjoin.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8834/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_dedekindPsi_of_squarefree
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_dedekindPsi_of_squarefree.lean:69:0: 'P2MW.S_ModularCurve_dedekindPsi_of_squarefree.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8836/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_relfinrank_full_of_squarefree
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_relfinrank_full_of_squarefree.lean:192:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_relfinrank_full_of_squarefree.lean:193:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_relfinrank_full_of_squarefree.lean:432:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_relfinrank_full_of_squarefree.lean:433:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_relfinrank_full_of_squarefree.lean:506:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_relfinrank_full_of_squarefree.lean:526:0: 'P2MW.S_ModularCurve_relfinrank_full_of_squarefree.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8838/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:197:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:198:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:437:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:447:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:459:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:491:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:518:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:702:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:716:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:728:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:747:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:755:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:765:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:766:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:784:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:785:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:815:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:816:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.lean:866:0: 'P2MW.S_ModularCurve_finrank_adjoin_jqN_eq_of_squarefree.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8840/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_relfinrank_modularFunctionField
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_relfinrank_modularFunctionField.lean:31:0: 'P2MW.S_ModularCurve_relfinrank_modularFunctionField.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8842/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_functionFieldGeneration_iff_full_eq
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_functionFieldGeneration_iff_full_eq.lean:17:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+ℹ [8844/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_functionFieldGeneration_of_squarefree
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_functionFieldGeneration_of_squarefree.lean:54:0: 'P2MW.S_ModularCurve_functionFieldGeneration_of_squarefree.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8846/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_minpoly_jqN_map_eq_prod_slots
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:197:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:198:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:726:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:727:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:839:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:916:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:938:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:939:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:946:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:948:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1002:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1008:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1119:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1214:10: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1417:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1425:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1597:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1598:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1613:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1647:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:1880:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_map_eq_prod_slots.lean:2002:0: 'P2MW.S_ModularCurve_minpoly_jqN_map_eq_prod_slots.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8848/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_jqN_prime_not_mem_full
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:197:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:198:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:726:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:727:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:839:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:916:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:938:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:939:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:946:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:948:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1002:6: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1008:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1119:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1214:10: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1417:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1425:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1597:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1598:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1613:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1647:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:1880:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_prime_not_mem_full.lean:2002:0: 'P2MW.S_ModularCurve_jqN_prime_not_mem_full.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8850/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_jqN_pow_not_mem_adjoin_full
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_pow_not_mem_adjoin_full.lean:191:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_pow_not_mem_adjoin_full.lean:192:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_pow_not_mem_adjoin_full.lean:552:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_pow_not_mem_adjoin_full.lean:995:0: 'P2MW.S_ModularCurve_jqN_pow_not_mem_adjoin_full.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8852/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_full_eq_adjoin_full_div_prime
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:190:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:191:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:405:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:406:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:407:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:408:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:413:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:414:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:428:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:575:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:577:8: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_full_eq_adjoin_full_div_prime.lean:624:0: 'P2MW.S_ModularCurve_full_eq_adjoin_full_div_prime.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8854/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_finrank_adjoin_jqN_pow_succ_of_not_mem
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_pow_succ_of_not_mem.lean:192:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_pow_succ_of_not_mem.lean:193:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_pow_succ_of_not_mem.lean:633:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_pow_succ_of_not_mem.lean:673:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_pow_succ_of_not_mem.lean:758:0: 'P2MW.S_ModularCurve_finrank_adjoin_jqN_pow_succ_of_not_mem.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8856/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_relfinrank_full_eq_mul
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_relfinrank_full_eq_mul.lean:81:0: 'P2MW.S_ModularCurve_relfinrank_full_eq_mul.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8858/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_jqN_div_mem_modularFunctionField
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:190:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:191:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:405:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:406:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:407:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:408:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:413:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:414:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:428:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:578:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:712:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_jqN_div_mem_modularFunctionField.lean:735:0: 'P2MW.S_ModularCurve_jqN_div_mem_modularFunctionField.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8860/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_modularFunctionField_eq_full_of
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:190:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:191:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:405:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:406:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:407:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:408:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:413:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:414:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:428:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:578:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:712:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full_of.lean:735:0: 'P2MW.S_ModularCurve_modularFunctionField_eq_full_of.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8862/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_exists_monic_evalAtJ_jqN_eq_zero
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_monic_evalAtJ_jqN_eq_zero.lean:65:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_monic_evalAtJ_jqN_eq_zero.lean:81:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_monic_evalAtJ_jqN_eq_zero.lean:82:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_monic_evalAtJ_jqN_eq_zero.lean:83:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_monic_evalAtJ_jqN_eq_zero.lean:84:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_monic_evalAtJ_jqN_eq_zero.lean:89:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_monic_evalAtJ_jqN_eq_zero.lean:108:0: 'P2MW.S_ModularCurve_exists_monic_evalAtJ_jqN_eq_zero.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8864/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_exists_phiIrreducible_of_finrank_eq
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_of_finrank_eq.lean:51:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_of_finrank_eq.lean:52:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_of_finrank_eq.lean:53:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_of_finrank_eq.lean:57:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_exists_phiIrreducible_of_finrank_eq.lean:158:0: 'P2MW.S_ModularCurve_exists_phiIrreducible_of_finrank_eq.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8866/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi.lean:201:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi.lean:202:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi.lean:482:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi.lean:561:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi.lean:633:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi.lean:655:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi.lean:658:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi.lean:752:0: 'P2MW.S_ModularCurve_finrank_adjoin_jqN_eq_dedekindPsi.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8871/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_minpoly_jqN_eq_toAdjoin
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_eq_toAdjoin.lean:37:0: @ModularCurve.finrank_adjoin_jqN_eq : ∀ {N : ℕ} [inst : NeZero.{0} N] (data : ModularCurve.ModularPolynomialData N),
+  ModularCurve.PhiIrreducible data →
+    Eq.{1} (Module.finrank.{0, 0} ↥ℚ⟮ModularCurve.jq⟯ ↥(↥ℚ⟮ModularCurve.jq⟯)⟮ModularCurve.jqN N⟯)
+      (ModularCurve.dedekindPsi N)
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_minpoly_jqN_eq_toAdjoin.lean:44:0: 'P2MW.S_ModularCurve_minpoly_jqN_eq_toAdjoin.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8873/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_aeval_jqN_toAdjoin
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_aeval_jqN_toAdjoin.lean:37:0: @ModularCurve.finrank_adjoin_jqN_eq : ∀ {N : ℕ} [inst : NeZero.{0} N] (data : ModularCurve.ModularPolynomialData N),
+  ModularCurve.PhiIrreducible data →
+    Eq.{1} (Module.finrank.{0, 0} ↥ℚ⟮ModularCurve.jq⟯ ↥(↥ℚ⟮ModularCurve.jq⟯)⟮ModularCurve.jqN N⟯)
+      (ModularCurve.dedekindPsi N)
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_aeval_jqN_toAdjoin.lean:44:0: 'P2MW.S_ModularCurve_aeval_jqN_toAdjoin.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8875/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_phiIrreducible_of_prime
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_phiIrreducible_of_prime.lean:73:0: 'P2MW.S_ModularCurve_phiIrreducible_of_prime.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8877/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_phiIrreducible_all
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_phiIrreducible_all.lean:193:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_phiIrreducible_all.lean:194:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_phiIrreducible_all.lean:434:0: 'P2MW.S_ModularCurve_phiIrreducible_all.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8879/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_modularFunctionField_eq_full
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full.lean:201:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full.lean:202:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full.lean:482:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full.lean:561:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full.lean:633:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full.lean:655:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full.lean:658:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_modularFunctionField_eq_full.lean:752:0: 'P2MW.S_ModularCurve_modularFunctionField_eq_full.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8881/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible.lean:273:14: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible.lean:341:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible.lean:342:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible.lean:887:0: 'P2MW.S_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible.ModularCurve.PhiGen.evalSymm_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible.lean:894:0: 'P2MW.S_ModularCurve_ModularPolynomialData_evalSymm_of_irreducible.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8883/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_swapBivar_monic_of_coeff_bounds
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_swapBivar_monic_of_coeff_bounds.lean:273:14: `Polynomial.degree_sub_lt` has been deprecated: Use `Polynomial.degree_sub_lt_left` instead
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_swapBivar_monic_of_coeff_bounds.lean:341:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_swapBivar_monic_of_coeff_bounds.lean:342:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_swapBivar_monic_of_coeff_bounds.lean:887:0: 'P2MW.S_ModularCurve_swapBivar_monic_of_coeff_bounds.ModularCurve.PhiGen.evalSymm_of_splits' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/FLT/P2M/Sol/S_ModularCurve_swapBivar_monic_of_coeff_bounds.lean:894:0: 'P2MW.S_ModularCurve_swapBivar_monic_of_coeff_bounds.solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8885/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt.lean:292:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_ModularPolynomialData_evalSymm_of_one_lt.lean:299:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8893/8905] Replayed Vendor.FLT.Definitions.Def_ModularCurve_CharLFrobeniusGeomLevel
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:187:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:257:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:280:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:281:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:282:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:394:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:395:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:396:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:502:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:504:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:637:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:789:8: `Finsupp.mapDomain_notin_range` has been deprecated: Use `Finsupp.mapDomain_of_notMem_range` instead
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:926:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:927:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:987:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLFrobeniusGeomLevel.lean:1011:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8894/8905] Replayed Vendor.FLT.Definitions.Def_ModularCurve_CharLSpecialFibrePic0ForallMBridge
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLSpecialFibrePic0ForallMBridge.lean:45:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLSpecialFibrePic0ForallMBridge.lean:85:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLSpecialFibrePic0ForallMBridge.lean:96:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLSpecialFibrePic0ForallMBridge.lean:107:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLSpecialFibrePic0ForallMBridge.lean:120:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8895/8905] Replayed Vendor.FLT.Definitions.Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge.lean:74:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/Definitions/Def_ModularCurve_CharLSpecialFibrePic0CommutingFamilyBridge.lean:94:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8899/8905] Replayed Vendor.FLT.P2M.Sol.S_ModularCurve_nonempty_modularPolynomialData
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_nonempty_modularPolynomialData.lean:71:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Vendor/FLT/P2M/Sol/S_ModularCurve_nonempty_modularPolynomialData.lean:93:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8905/8905] Built Vendor.Whole.Dec24.HeckeMatchLevelOne.DegeneracyLegs (19s)
+Build completed successfully (8905 jobs).
+guard: peak 6330 MB, 24 s, done

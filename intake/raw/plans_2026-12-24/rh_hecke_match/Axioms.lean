@@ -1,0 +1,36 @@
+import Vendor.Whole.Dec24.HeckeMatchLevelOne.LevelOnePlaces
+import Vendor.Whole.Dec24.HeckeMatchLevelOne.GeomFibreCount
+import Vendor.Whole.Dec24.HeckeMatchLevelOne.OggPlaces
+import Vendor.Whole.Dec24.HeckeMatchLevelOne.DegeneracyLegs
+
+-- LevelOnePlaces
+#print axioms RH.HeckeMatchLevelOne.evalAt_jGeomGen_of_eq_comap_moduliPlace_one
+#print axioms RH.HeckeMatchLevelOne.eq_of_evalAt_jGeomGen_eq
+#print axioms RH.HeckeMatchLevelOne.ssPlace_eq_of_evalAt_jGeomGen_eq
+#print axioms RH.HeckeMatchLevelOne.evalAt_eq_and_mem_ssJSet_of_eq_comap_moduliPlace_one
+#print axioms RH.HeckeMatchLevelOne.eq_comap_moduliPlace_one_of_j_eq
+#print axioms RH.HeckeMatchLevelOne.ssPlaces_eq_iff_j_eq
+-- GeomFibreCount
+#print axioms RH.HeckeMatchLevelOne.j_congr
+#print axioms RH.HeckeMatchLevelOne.ne_zero_of_natCard_ker
+#print axioms RH.HeckeMatchLevelOne.exists_dualPair_of_j_eq
+#print axioms RH.HeckeMatchLevelOne.j_eq_of_dualPair_ker_eq
+#print axioms RH.HeckeMatchLevelOne.DualPairCount
+#print axioms RH.HeckeMatchLevelOne.geomFibreCount_one_of_dualPairCount
+#print axioms RH.HeckeMatchLevelOne.sum_ssHeckeMatrixC_one_col_of_geomFibreCount
+#print axioms RH.HeckeMatchLevelOne.sum_ssHeckeMatrixC_one_col_of_dualPairCount
+#print axioms RH.HeckeMatchLevelOne.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_geomFibreCount
+#print axioms RH.HeckeMatchLevelOne.ssHeckeMatrixC_matching_eq_classSetHeckeMatrix_of_geomFibreCount
+#print axioms RH.HeckeMatchLevelOne.ssHeckeMatrixC_matching_eq_classSetHeckeMatrix_of_dualPairCount
+-- OggPlaces
+#print axioms RH.HeckeMatchLevelOne.flipTrivial_one_iff_j_frob
+#print axioms RH.HeckeMatchLevelOne.oggAlg_iff_oggCurves
+#print axioms RH.HeckeMatchLevelOne.oggCurves_of_ogg
+#print axioms RH.HeckeMatchLevelOne.forall_j_frob_iff_forall_containsSqrtNeg
+#print axioms RH.HeckeMatchLevelOne.oggRings_of_curves
+#print axioms RH.HeckeMatchLevelOne.oggCurves_of_oggRings
+#print axioms RH.HeckeMatchLevelOne.oggRings_iff_oggCurves
+#print axioms RH.HeckeMatchLevelOne.flipTrivial_iff_rings_of_flt
+#print axioms RH.HeckeMatchLevelOne.flipTrivial_iff_rings_of_curves
+-- DegeneracyLegs
+#print axioms RH.HeckeMatchLevelOne.heckeAlphaC_heckeBetaC_isIntegral

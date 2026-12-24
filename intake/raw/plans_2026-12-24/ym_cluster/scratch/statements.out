@@ -1,0 +1,102 @@
+admit: 19 GB available, started after 40 s
+@RH.TransferCluster.torus_cluster : ∀ {N : ℕ} {β : ℝ},
+  0 ≤ β →
+    RH.OneBox.SmallBox N β →
+      ∃ δ > 0,
+        ∃ C L₁ ε,
+          Filter.Tendsto ε Filter.atTop (nhds 0) ∧
+            ∀ (L : ℕ) [inst : NeZero L],
+              L₁ ≤ L →
+                ∀ (A B : C(RH.TransferOperator.SliceConfig N L, ℝ)),
+                  ∀ t ≤ L,
+                    |(StatementsV3.wilsonExpectation N L β fun U =>
+                            RH.TransferCluster.sliceObs A 0 U * RH.TransferCluster.sliceObs B (↑t) U) -
+                          StatementsV3.wilsonExpectation N L β (RH.TransferCluster.sliceObs A 0) *
+                            StatementsV3.wilsonExpectation N L β (RH.TransferCluster.sliceObs B 0)| ≤
+                      C * ‖A‖ * ‖B‖ * (Real.exp (-δ * ↑t) + Real.exp (-δ * (↑L - ↑t)) + ε L)
+@RH.TransferCluster.sliceObs_reflection_nonneg : ∀ {N L : ℕ} [inst : NeZero L] {β : ℝ},
+  0 ≤ β →
+    ∀ (A : C(RH.TransferOperator.SliceConfig N L, ℝ)) (s : ZMod L),
+      0 ≤
+        StatementsV3.wilsonExpectation N L β fun U =>
+          RH.TransferCluster.sliceObs A (-s) U * RH.TransferCluster.sliceObs A s U
+@RH.TransferCluster.uniformGap_cluster : ∀ {N : ℕ} {β : ℝ},
+  RH.TransferOperator.UniformGap N β →
+    ∃ δ > 0,
+      ∃ L₀,
+        ∀ (L : ℕ) [inst : NeZero L],
+          L₀ ≤ L →
+            ∃ lam ω,
+              0 < lam ∧
+                RH.TransferOperator.act (RH.TransferOperator.sliceHaar N L) (RH.TransferOperator.transferKernel N L β)
+                      ω =
+                    lam • ω ∧
+                  ∫ (U : RH.TransferOperator.SliceConfig N L), ω U * ω U ∂ RH.TransferOperator.sliceHaar N L = 1 ∧
+                    ∀ (a b : C(RH.TransferOperator.SliceConfig N L, ℝ)) (t : ℕ),
+                      |RH.TransferOperator.chainZ (RH.TransferOperator.sliceHaar N L)
+                                (RH.TransferOperator.transferKernel N L β) t (a * ω) (b * ω) /
+                              lam ^ t -
+                            (∫ (U : RH.TransferOperator.SliceConfig N L), a U * ω U ^ 2 ∂
+                                RH.TransferOperator.sliceHaar N L) *
+                              ∫ (U : RH.TransferOperator.SliceConfig N L), b U * ω U ^ 2 ∂
+                                RH.TransferOperator.sliceHaar N L| ≤
+                        Real.exp (-δ * ↑t) * ‖a‖ * ‖b‖
+RH.TransferCluster.uniformGap_iff_oneSided : ∀ (N : ℕ) (β : ℝ),
+  RH.TransferOperator.UniformGap N β ↔
+    ∃ Δ > 0,
+      ∃ L₀,
+        ∀ (L : ℕ) [inst : NeZero L],
+          L₀ ≤ L →
+            ∃ lam Ω,
+              0 < lam ∧
+                ‖Ω‖ = 1 ∧
+                  (RH.TransferOperator.transfer N L β) Ω = lam • Ω ∧
+                    YMCentre.Toy2D.OneSidedGramDecay (lam⁻¹ • RH.TransferOperator.transfer N L β) Ω
+                      {ψ | inner ℝ Ω ψ = 0} Δ
+@RH.TransferCluster.uniformGap_of_oneSided : ∀ {N : ℕ} {β Δ : ℝ},
+  0 < Δ →
+    ∀ (L₀ : ℕ),
+      (∀ (L : ℕ) [inst : NeZero L],
+          L₀ ≤ L →
+            ∃ lam Ω D,
+              0 < lam ∧
+                ‖Ω‖ = 1 ∧
+                  (RH.TransferOperator.transfer N L β) Ω = lam • Ω ∧
+                    (∀ ψ ∈ D, inner ℝ Ω ψ = 0) ∧
+                      (∀ (φ : RH.TransferOperator.L2 (RH.TransferOperator.sliceHaar N L)),
+                          inner ℝ Ω φ = 0 → φ ∈ closure D) ∧
+                        YMCentre.Toy2D.OneSidedGramDecay (lam⁻¹ • RH.TransferOperator.transfer N L β) Ω D Δ) →
+        RH.TransferOperator.UniformGap N β
+RH.TransferCluster.gram_eq_chainZ : ∀ (N L : ℕ) [inst : NeZero L] (β lam : ℝ)
+  (f : C(RH.TransferOperator.SliceConfig N L, ℝ)) (t : ℕ),
+  inner ℝ (RH.TransferOperator.cls (RH.TransferOperator.sliceHaar N L) f)
+      ((⇑(lam⁻¹ • RH.TransferOperator.transfer N L β))^[t]
+        (RH.TransferOperator.cls (RH.TransferOperator.sliceHaar N L) f)) =
+    RH.TransferOperator.chainZ (RH.TransferOperator.sliceHaar N L) (RH.TransferOperator.transferKernel N L β) t f f /
+      lam ^ t
+RH.TransferCluster.hasSum_slicePair_eigen : ∀ (N L : ℕ) [inst : NeZero L] (β : ℝ) {ι : Type u_1} [Countable ι]
+  (e : HilbertBasis ι ℝ (RH.TransferOperator.L2 (RH.TransferOperator.sliceHaar N L))) (lam : ι → ℝ),
+  (∀ (i : ι), (RH.TransferOperator.transfer N L β) (e i) = lam i • e i) →
+    ∀ (A B : C(RH.TransferOperator.SliceConfig N L, ℝ)) {t : ℕ},
+      0 < t →
+        t < L →
+          HasSum
+            (fun i =>
+              lam i ^ t *
+                inner ℝ ((RH.TransferCluster.mulOp (RH.TransferOperator.sliceHaar N L) B) (e i))
+                  ((RH.TransferOperator.transfer N L β ^ (L - t))
+                    ((RH.TransferCluster.mulOp (RH.TransferOperator.sliceHaar N L) A) (e i))))
+            (∫ (U : StatementsV3.LatticeConfig N L),
+              RH.TransferCluster.sliceObs A 0 U * RH.TransferCluster.sliceObs B (↑t) U *
+                Real.exp (-StatementsV3.wilsonAction N L β U) ∂StatementsV3.latticeHaar N L)
+@RH.TransferCluster.hasRatio_cluster : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  {T : H →L[ℝ] H},
+  (↑T).IsSymmetric →
+    ∀ {lam r : ℝ} {Ω : H},
+      0 < lam →
+        0 ≤ r →
+          ‖Ω‖ = 1 →
+            T Ω = lam • Ω →
+              (∀ (f : H), inner ℝ Ω f = 0 → ‖T f‖ ≤ r * lam * ‖f‖) →
+                ∀ (φ ψ : H) (t : ℕ), |inner ℝ φ ((T ^ t) ψ) / lam ^ t - inner ℝ φ Ω * inner ℝ Ω ψ| ≤ r ^ t * ‖φ‖ * ‖ψ‖
+guard: peak 5854 MB, 4 s, done
