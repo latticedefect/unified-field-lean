@@ -1,0 +1,36 @@
+resolvent term at the fixed point : 0.031865984680638504292
+delta (8 digits)                  : 0.004133099319359345728
+fixed point with the first n digits of delta:
+  n=0: 137.031867026725520448137   digit 0 =    -  contributes 0.0e+00
+  n=1: 137.036032642884518899078   digit 1 =    1  contributes 4.2e-03
+  n=2: 137.035997929416242752194   digit 2 =   -2  contributes 3.5e-05
+  n=3: 137.035999086531851880059   digit 3 =   16  contributes 1.2e-06
+  n=4: 137.035999084121194361037   digit 4 =   -8  contributes 2.4e-09
+  n=5: 137.035999083999405934295   digit 5 =  -97  contributes 1.2e-10
+  n=6: 137.035999083999997089459   digit 6 =  113  contributes 5.9e-13
+  n=7: 137.035999083999997852381   digit 7 =   35  contributes 7.6e-16
+  n=8: 137.035999083999997850019   digit 8 =  -26  contributes 2.4e-18
+one unit of digit k, against the 2018 and 2022 uncertainty 2.1e-8:
+  k=1: 4.17e-03   uncertainty = 5.04e-06 units
+  k=2: 1.74e-05   uncertainty = 0.00121 units
+  k=3: 7.23e-08   uncertainty = 0.29 units
+  k=4: 3.01e-10   uncertainty = 69.7 units
+  k=5: 1.26e-12   uncertainty = 1.67e+04 units
+  k=6: 5.23e-15   uncertainty = 4.01e+06 units
+  k=7: 2.18e-17   uncertainty = 9.63e+08 units
+  k=8: 9.08e-20   uncertainty = 2.31e+11 units
+against CODATA:
+  2010: 137.035999074(44)  fixed point with 3 digits - value = +1.253e-08 = +2.85e-01 sigma
+  2010: 137.035999074(44)  fixed point with 8 digits - value = +1.000e-08 = +2.27e-01 sigma
+  2014: 137.035999139(31)  fixed point with 3 digits - value = -5.247e-08 = -1.69e+00 sigma
+  2014: 137.035999139(31)  fixed point with 8 digits - value = -5.500e-08 = -1.77e+00 sigma
+  2018: 137.035999084(21)  fixed point with 3 digits - value = +2.532e-09 = +1.21e-01 sigma
+  2018: 137.035999084(21)  fixed point with 8 digits - value = -2.150e-15 = -1.02e-07 sigma
+  2022: 137.035999177(21)  fixed point with 3 digits - value = -9.047e-08 = -4.31e+00 sigma
+  2022: 137.035999177(21)  fixed point with 8 digits - value = -9.300e-08 = -4.43e+00 sigma
+balanced base-240 digits of the delta each CODATA central value needs, read as an exact decimal:
+  2010: delta needed 0.0041330893168397233642  digits [1, -2, 16, -42, 99, -38, -29, -64]
+  2014: delta needed 0.0041331543332312471169  digits [1, -2, 17, -66, 29, -12, -51, -28]
+  2018: delta needed 0.0041330993193614962504  digits [1, -2, 16, -8, -97, 114, -106, -114]
+  2022: delta needed 0.0041331923428139840722  digits [1, -2, 17, 60, 55, -108, 39, 119]
+  the file's digits:                                     [1, -2, 16, -8, -97, 113, 35, -26]

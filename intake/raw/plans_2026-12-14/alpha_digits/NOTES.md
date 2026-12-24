@@ -164,3 +164,5 @@ constant.
 | CODATA 2022, 137.035999177(21) | −9.30e−8 | −4.4 |
 
 No measured number enters the Lean or the receipt's checks.
+
+Quick test, 2026-12-24 (`scratch/base240_codata.py`, `scratch/base240_codata.out`; not a receipt): the fixed point with the first `n` digits of `δ`, the size of one unit of each digit against the measured uncertainty, and the balanced base-240 digits of the `δ` each CODATA central value (2010, 2014, 2018, 2022) needs, beside `c`. Read in `dag/plans/2026-12-23_physics_maths_diagnostic.md` §2.4.

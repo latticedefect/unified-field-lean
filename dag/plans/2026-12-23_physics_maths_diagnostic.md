@@ -5,16 +5,20 @@ mathemticatics", "dag". 2026-12-24, on the first version of this file: "how the 
 the dag or understand".
 
 The first version (commit `c276150da`) counted names with regular expressions and did not read `dag/STATE.md`,
-`dag/ROUTES.md` or `dag/YM_MAP.md`. Its verdict on Kerr ("a dictionary by substitution", "nothing makes a Hecke eigenvalue a
-mode") was wrong: `RH.Bootstrap.Kerr.euler_term_kerr` makes each Euler factor's kernel on the line a Kerr function of the
-prime's clock, and `RH.SpinReal`, `RH.SelbergHalf` make each zero a half-plane mode. Its "the Standard Model numbers are in
-comments" missed `RH.AlphaDigits.alpha_fixed_point`. Its "17 unread files" on the billiard are answered by
-`bkl_kasner` and `bkl_era_gauss`. This version is written from the dag.
+`dag/ROUTES.md` or `dag/YM_MAP.md`. The second (`19b585cbb`) read both maps in full but took its statements from STATE's
+wording. Tom, 2026-12-24: "why don;t you look closer pleae". This third pass opened the Lean behind each statement the
+diagnosis rests on. What it changed is marked **(Lean)** below: `hconv_iff_rh` has no level in it (§2.1); the half-line is
+derived, not assumed, for the billiard's wave (§2.2); the Kerr reading is stated exactly (§2.3); and the digits of `α` were
+tested against the measured values (§2.4).
 
 **Read.** `dag/STATE.md` §0–§10, every line (530 KB). `dag/YM_MAP.md`, every line. `dag/ROUTES.md` §1 and the head of §2.
 `dag/plans/2026-12-23_missing_joins.md` and `2026-12-23_priorities.md`, every line. Lean opened: `KerrOfRH.lean` (the
 structure), `ErgoTemp.lean`, `LatticeZeta.lean`, `Torus.lean` (`torusZ`), `Statements.lean` (`wilsonAction`), `LatticeGap.lean`,
-`OneBox.lean`, `ErgoMetric.lean`, `AlphaDigits.lean` (header and definitions), `Def_U64_LatticeClasses.lean`.
+`OneBox.lean`, `ErgoMetric.lean`, `Def_U64_LatticeClasses.lean`; and in the third pass `Bootstrap.lean` Part 7 (the Kerr
+section), `KerrComplexTime.lean`, `SpinHalf.lean`, `GeneralSeat.lean`, `Def_U64_HconvCore.lean`, `HconvLevels.lean`,
+`WaveDoor.lean`, `Existence.lean`, `EnergyBound.lean`, `HeckeWave.lean`, `ScatteringJoin.lean`, `Def_U64_GluedGenus.lean`
+(`HasGaloisRep`, `GlobalHolonomy`), `HorizonHecke.lean`, `ProofStitch.lean` (its statements), `AlphaDigits.lean` (the
+invariants, `rhs`, the corner functionals, `route_two`).
 **Not read:** the list at the end.
 
 The section-by-section notes of the reading are the appendix. The diagnosis below cites STATE's own words where it has them.
@@ -50,50 +54,77 @@ the same quadratic, proved, with no hypothesis.
 
 ## 2. The diagnosis
 
-### 2.1 Everything local is proved. Everything open is the gluing across places, and the dag says so itself.
+### 2.1 The algebra of the quadratic is proved everywhere. Which side of `λ² = 4q` an arithmetic eigenvalue falls on is not.
 
-- `RH.HconvCore.hconv_iff_rh`: the convergence of the levels' deficits to `ζ`'s is RH itself, "so the levels' nonnegativity
-  carries none of it".
-- STATE §7: "A Gram of level vectors gives values of `L`, not its zeros." "By Eichler `ζ` sits only on the photon of a
-  level"; the cusp part carries the newforms' `L(f)`.
-- `RH.PhaseIndependence.no_finite_frobenius`: `ζ`'s clocks `p^{−it}` are the powers of no finite set of Frobenius elements.
-  STATE: "this stops at the passage from the levels to `ζ`".
-- The latch battery: "Weights on forms carry the smooth part and the terms at the powers of `q`, never the other primes'
-  terms."
-- The Kerr row: "every statement holds for a pair off the line as well, so none puts a zero on it."
-- The Selberg counterexample (kernel-checked here): "local roots on the circle and a functional equation do not give the
-  line".
-- STATE §7: "The modular surface's Maass and scattering side sees `ζ` on `Re s = 1`, not on the line."
+§1's readings are identities in `λ` and `q`. What they do not decide is the trichotomy for a given arithmetic object:
 
-So the physics dictionary is a theorem at each prime, and the content of the theory is the object that ties the primes
-together. The dag has already found what that object is in each rank:
+| object | `λ² ≤ 4q` (matter is a rotation, over-extremal, a real angle) | how |
+|---|---|---|
+| the photon | no: `λ = q + 1`, sub-extremal, at the touch | algebra |
+| a curve over a finite field | proved | `hasse_bound`, `weil_conjectures_curves`, `RH.FFAllCurves.lightCone` |
+| Brandt levels 11 to 293, 167 at 2 and 3, icosian 31, 41, 61 | proved | kernel certificates |
+| every prime level | open | 16 of the 24 Fermat-tree inputs |
+| `Δ` (rank 16) | open; `τ(p) ≤ 1 + p¹¹` from the lattice | `DeligneBound` |
+| the wave | open; `abs λ_p ≤ p + 1` proved | Ramanujan–Petersson |
+
+And the zeros: the tree has them on the line for `ζ`, Dirichlet, Dedekind, Hecke and Artin `L`-functions
+(`RH.ProofStitch`, `RH.GeneralSeat`). **(Lean)** No theorem in `Vendor/` or `Theorems/` puts the zeros of a cusp form's
+`L`-function on a line (searched the theorem names for `LDelta`, `cuspForm`, `modularForm`, `WeierstrassCurve.LSeries`
+with `criticalLine`, `zeros_on`, `re_eq_half`, `on_line`); `shtuka_rh` says so: "`L(Δ, s)` and its RH are not in the tree".
+So matter has neither its local bound nor its zeros, except where Weil's theorem for curves reaches.
+
+**The levels and `ζ` (Lean).** I cited `RH.HconvCore.hconv_iff_rh` as "the convergence of the levels is RH". Its
+`DeficitLimit q` (`Definitions/Def_U64_HconvCore.lean:36`) is `∃ D : ℕ → ℝ → (ℝ → ℝ) → ℝ`, any forms nonnegative on the side
+conditions that converge to `ζ`'s deficit. No level is in it; under RH `ζ`'s own deficit is such a `D`. The statement about
+levels is `RH.HconvLevels.Realisation` (linear maps to each page, intertwining `T_q`, mass zero on pole-free windows, Gram
+forms converging to the Weil form), and beside it `riemannHypothesis_of_gram`: "Neither the intertwining nor the pages'
+Ramanujan is used: a sum of squares with positive masses is `≥ 0`". So a realisation would give RH because the Weil form
+would be a limit of sums of squares, and the Brandt structure does no work in the implication. STATE §7 gives the evidence
+on whether one exists: "A Gram of level vectors gives values of `L`, not its zeros", found four times; "By Eichler `ζ` sits
+only on the photon of a level".
+
+What ties the places together, by rank, as the dag has found it:
 
 | rank | the glue | state |
 |---|---|---|
-| `GL₁` | an idèle-class Hecke character (Hartnoll–Yang's eq. 117–120) | **done**: `heckeOfDirichlet`, `dirichlet_of_hecke`, `ideleEquiv`; every strip zero seated, no hypothesis (`RH.GeneralSeat`) |
-| the photon, every rank | sums of powers of the cyclotomic character | **done**: `hasGaloisRep_photon`; ranks 2, 4, 8 whole (`gaussShtuka`, `d4Shtuka`, `globalHolonomy_rank8`) |
-| `GL₂`, holomorphic matter | a continuous ℓ-adic representation (`RH.GeneralGLn.glue_unique`) | **open**: `DeligneDelta`, `CountCL`; "existence of the representation over `ℚ`" |
-| level `N` | Deuring, Eichler–Shimura, Jacquet–Langlands | **open**: 16 of the 24 Fermat-tree inputs (`flt_inputs/MISSING.md`), `JZeroReduction`, `PlaceCongruence N` |
-| the wave (Hartnoll–Yang's own state) | none exists in `GL₁` (`wave_no_global_character`); its `L`-function is built | **open**: Ramanujan–Petersson, as `ramanujan_iff_symTrivial` |
+| `GL₁` | an idèle-class Hecke character (Hartnoll–Yang's eq. 117–120) | **done**: `heckeOfDirichlet`, `dirichlet_of_hecke`, `ideleEquiv` |
+| the photon, every rank | sums of powers of the cyclotomic character | **done**: `hasGaloisRep_photon`; ranks 2, 4, 8 whole |
+| `GL₂`, holomorphic matter | a continuous ℓ-adic representation; `HasGaloisRep n a` is `∃ ℓ ρ S`, `ρ` continuous on `Gal(ℚ̄/ℚ)`, Frobenius traces `a p` off `S` **(Lean)** | **open**: `DeligneDelta`, `CountCL`; "existence of the representation over `ℚ`" |
+| level `N` | Deuring, Eichler–Shimura, Jacquet–Langlands | **open**: 16 Fermat-tree inputs, `JZeroReduction`, `PlaceCongruence N` |
+| the wave | none exists in `GL₁` (`wave_no_global_character`); its `L`-function is built | **open**: Ramanujan–Petersson, as `ramanujan_iff_symTrivial` |
 | all rungs as one object | `RH.GlobalShtuka` | STATE: "a candidate definition … Weaker than the words" |
 
-This is the centre of the diagnostic. The first matter rung with its glue is rank 16, and it waits on `ρ_Δ`.
+### 2.2 Where the half-line is derived, and where it is put in
 
-### 2.2 RH goes into the physics. It does not come out of it.
+The second version said "RH goes into the physics. It does not come out of it." That is true of `ζ` and false of the wave.
 
-- `kerrPicture`, `SolvedPhysics`, `zeros_confined`, `ymTorus_zeros_on_line`, `genus_zeros_on_line`, `photon_rh`: each applies
-  the root to a dictionary. `solvedPhysics_iff_rh` and the 143 equivalences are STATE §10's kind 4, "each hypothesis is RH
-  said again".
-- The two roots are closed by OpenAI's and Alpöge's proofs (`Ports/OpenaiErh`, `Ports/GrhCompact`). Each of the record's own
-  routes stops at an input of RH's strength (STATE §4, §10: the margins `λ(3) = 9.45·10⁻⁴`, `λ(4) ≈ 10⁻⁷`; "As Lean stands
-  the step has no inductive content").
-- What the record itself has proved, with no hypothesis, is the part worth naming: Weil positivity to level `7/2` and
-  `ℚ(i)` to level 5 by kernel certificates; `WeilCriterionK`, `WeilCriterionE` with no explicit formula;
-  `riemannHypothesis_of_statPos`; the explicit formula on windows; the kernel of `ξ` as a null vector; the glued genus and
-  the hypothesis-free rungs; Deuring at every prime; Kronecker's congruence; Hecke operators on level-one forms; an odd
-  Maass wave with its Hecke operators, Euler product, functional equation and Rankin–Selberg continuation; Lee–Yang for
-  rotors; the Wilson–Hecke chain; the 2D torus to `ζ`; the 4D transfer operator. The joins of the two outside proofs
-  (`abc_iff_height_rat`, `alpoge_erh`, `GmJoin`) are theorems too.
+**Derived (Lean).** `RH.BilliardBound.wave_on_half_line` (`WaveDoor.lean:108`): a nonzero `C²` function on the table that
+vanishes on the walls, has finite energy and satisfies `−y²Δψ = s(1 − s)ψ` has `Re s = ½` and `(Im s)² ≥ 4π² − ¼`. Its proof
+is the physical one: Green's identity makes the eigenvalue real, the walls give `4π²∫|ψ|²/y² ≤ ∫|ψ_x|²` (`energy_bound`), so
+the eigenvalue exceeds `¼`, and `selberg_iff` turns a real eigenvalue above `spinAxis(D)²` into `Re s = spinAxis D`. And
+`exists_wave` (`Existence.lean:274`) proves such a wave exists, with no hypothesis. This is Hilbert–Pólya's mechanism
+carried out: a symmetric operator and one positivity bound give the line. The same holds, each from its own positivity, for:
+
+| system | the line | the positivity it comes from |
+|---|---|---|
+| the wave on the table | `wave_on_half_line` | symmetric Laplacian, the walls' energy bound, finite energy |
+| curves over finite fields | `RH.FFAllCurves.lightCone`, `spin_circle` | Weil (the record's Bombieri and Stepanov bounds, P2M's Hasse) |
+| ferromagnets on any graph or genus | `leeYangRotors`, `leeYang_circle` | nonnegative couplings |
+| the Hamming and Golay codes | `golay_codeRH` | kernel check (and `not_ham3_codeRH`: it fails for Hamming³) |
+
+**Put in.** For `ζ` the same sentence is `rh_iff_resonances_quarter`: RH iff every pole of `φ(s) = Λ(2s − 1)/Λ(2s)` in
+`0 < Re s < ½` has `Re s = ¼`. The zeros are poles of the scattering matrix of the same surface, not eigenvalues of a
+finite-energy `ψ`; `wave_on_half_line`'s hypothesis `IntegrableOn (energy ψ) table` is what a scattering state does not
+have. The 2D Yang–Mills torus lands on the same set (`ymRenorm_zero_iff_resonance`). STATE §7 says it in its own words:
+"squeezing the spectrum toward `½` cannot see RH", "the Lax–Phillips margin is indefinite whether RH holds or not". So
+`kerrPicture`, `SolvedPhysics`, `ymTorus_zeros_on_line` and `photon_rh` apply the root; the root itself is closed by
+OpenAI's and Alpöge's proofs. I have not read either proof in Lean; STATE describes them by Frobenius-class counts and
+prices, and by lifted rows with a windowed Landau step, not by an operator of this kind.
+
+That is the exact place the physics stops: it proves the line for bound states and has only the dictionary for resonances.
+The record's own unconditional results are in the appendix; among them Weil positivity to level `7/2` and `ℚ(i)` to level
+5, `riemannHypothesis_of_statPos`, the glued genus and the hypothesis-free rungs, Deuring at every prime, Kronecker's
+congruence, the wave with its Hecke operators and Rankin–Selberg continuation, Lee–Yang for rotors, the 2D torus to `ζ`.
 
 ### 2.3 Where a physical law is in Lean, and where the object is its closed form
 
@@ -119,6 +150,20 @@ The dag marks its own readings. They are the places where physics is asserted an
 - The orbital frequencies `log 2, log 3, log 5` on spinning holes: "Not distinctive: at least 26% and 40% of random number
   sets fit likewise."
 
+**What the Kerr reading is, exactly (Lean).** `RH.Bootstrap.Kerr.kerr_poisson` (`Bootstrap.lean:1291`) holds for every
+`0 < a < M`: `poissonK (a/r₊) θ = √(M² − a²)/(M − a cos θ)`. So the Poisson kernel of radius `r` is a Kerr function for the
+hole with `a/r₊ = r`, that is `a/M = 2r/(1 + r²)`; at `r = 1/√p` it is `sech(½ log p)`, the boost of §1. `euler_term_kerr`
+is that identity at the hole fixed by `r₋ = ½`, `r₊ = p/2`. Three things should be kept apart:
+- Specific to Kerr: `κ₊r₊ = κ₋r₋` holds iff `r₊r₋ = a²` (`kappa_law_iff`), fails for Kerr–Newman with charge
+  (`kerrNewman_kappa_law_iff`), has no second horizon in Myers–Perry `D ≥ 5` with one spin, and holds for BTZ
+  (`btz_two_horizons`). With it `κ₋/κ₊ = r₊/r₋ = p` (`prime_is_kappa_ratio`). This uses the Kerr area factor `r² + a²` and is
+  more than the quadratic.
+- A normalisation: the scale `r₋ = ½`. Only `a/M` enters `kerr_poisson`.
+- A reading: the angle. In `kerr_poisson` and `Ex_neg_inside_horizon` `θ` is the Poisson kernel's angle `τ log p`; the
+  latter's Lean conclusion is `1/√p < cos(τ log p)`, and "inside the inner horizon" is its docstring. In
+  `RH.QueensKerr.kerr` (checked: it is the Boyer–Lindquist metric) `θ` is the polar angle. No statement identifies the two
+  through a field on the metric; `Teukolsky` is in no file.
+
 **The one missing law that would turn the Kerr reading into a derivation.** The record's wave equation is the Laplacian
 on `ℍ^D` (`RH.SelbergHalf`: eigenvalue `s(D − 1 − s)`), and its hole is the Kerr metric. Nothing in Lean joins the two.
 `RH.KerrCFT` takes `T_{L,R} = (r₊ ± r₋)/(4πa)` from Castro–Maloney–Strominger as definitions. Their paper's content is a
@@ -129,17 +174,36 @@ that are now connected only through the quadratic. (My proposal; not searched fo
 
 ### 2.4 The physical numbers
 
-- **`α`** (`RH.AlphaDigits.alpha_fixed_point`): the map `β ↦ 137 + δ + Tr[B(β − B)⁻¹]`, `B = B₂(167)`, has one fixed point
-  for `β > 3`, in a kernel-checked window of width `10⁻²¹` at `137.035999083999997850…`.
-  - From `B₂(167)` with no choice: the resolvent term, about `0.0319`, and the backbone `137 = 144 − 7`.
-  - Chosen: `δ = g(1/240)`, where `g`'s eight integer coefficients are the unique solution of `A c = rhs` with
-    `rhs = (2^S, σ₁σ₃ + 1 − H, n_c^S, −S^{σ₁}, −(Z_A² + 1), −n_c b², σ₁ b, −S³)`; `S = 5`, `Z_A = 12` and the base 240 are,
-    in the file's words, "Framework integers, not read off `B₂(167)`". The uniqueness theorem is about the linear system.
-    No statement says why these eight right-hand sides, or why `α⁻¹` is this map's fixed point.
-  - Against measurement (STATE's own line): CODATA 2018 "to within `10⁻⁷` of its uncertainty", and "`4.4σ` below CODATA
-    2022". A value that sits on one measurement's central value ten million times closer than that measurement's error
-    bar, and `4.4σ` from the next measurement, reads to a physicist as matched to the 2018 number. Eight coefficients in
-    base 240 carry about 19 digits. That is the question a referee will ask first, and the file has no answer to it yet.
+- **`α`** (`RH.AlphaDigits.alpha_fixed_point`): the map `β ↦ 137 + δ + Tr[B(β − B)⁻¹]`, `B = B₂(167)`,
+  `δ = Σ c_k/240^k`, `c = (1, −2, 16, −8, −97, 113, 35, −26)`, has one fixed point for `β > 3`, in a kernel-checked window
+  of width `10⁻²¹` at `137.035999083999997850…`. The file and its notes say "No floating point, no fitted number": `c` is
+  the unique solution of `A c = rhs`, and by `route_two` each digit is also a walk-count expression.
+  **Quick test (2026-12-24, not a receipt;** `intake/raw/plans_2026-12-14/alpha_digits/scratch/base240_codata.py`, `.out`**).**
+  - From `B₂(167)` with no choice: `137 = 144 − 7` and the resolvent, `0.0318660`. Without `δ` the fixed point is
+    `137.0318670`.
+  - One unit of digit `k` is `240^{−k}`. The measured uncertainty `2.1·10⁻⁸` is `0.29` units of digit 3, `70` units of digit
+    4 and `1.7·10⁴` units of digit 5. So measurement tests digits 1 to 3 and cannot see digit 4 or beyond.
+  - With digits 1 to 3 only, `137.0359990865`: `+0.12σ` from CODATA 2018, `+0.29σ` from 2010, `−1.7σ` from 2014,
+    `−4.3σ` from 2022.
+  - The `δ` that makes each CODATA central value, read as an exact decimal, the fixed point, in balanced base 240:
+
+    | | digits |
+    |---|---|
+    | 2010, `137.035999074(44)` | `1, −2, 16, −42, 99, −38, −29, −64` |
+    | 2014, `137.035999139(31)` | `1, −2, 17, −66, 29, −12, −51, −28` |
+    | 2018, `137.035999084(21)` | `1, −2, 16, −8, −97, 114, −106, −114` |
+    | 2022, `137.035999177(21)` | `1, −2, 17, 60, 55, −108, 39, 119` |
+    | the file | `1, −2, 16, −8, −97, 113, 35, −26` |
+
+  - **The file's digits 1 to 5 are the base-240 digits of the 2018 central value.** Digits 4 and 5 (`−8`, `−97`) lie below
+    what any measurement resolves, so an independent derivation would match them by chance about once in 40,000 (digit 4 has a Gaussian spread of `70`
+    units about the true value, digit 5 is uniform on 240). That
+    is why the fixed point sits `10⁻⁷σ` from the 2018 value. Digits 6 to 8 differ from the 2018 expansion; the three linear
+    conditions `g(1) = 2⁵`, `g′(1) = 3⁵`, `g′(−1) = −5⁴` determine them once digits 1 to 5 are given.
+  - My inference, which the test cannot prove: digits 4 and 5 came from the 2018 number, and the `rhs` entries and
+    `route_two`'s expressions (eight different shapes) name them afterwards. What the Lean proves is unaffected: the fixed
+    point of this map is that number. What is tested by experiment is `137 + Tr[B(β − B)⁻¹] + 1/240 − 2/240² + 16/240³`, and
+    CODATA 2022 would need `17` where it has `16 = σ₁²`.
 - **`sin²θ_W`** (`RH.ExchangeCoupling`): "range contains its running, no prime matches" (receipt).
 - The thesis framework's mixing angles and masses (`intake/raw/thesis_lean_framework`) are integer identities with the
   reading in comments; `missing_joins` §6 says the same. None is in the built tree.
@@ -186,7 +250,7 @@ In the order the gluing table gives, each with what it would make unconditional:
 4. **The wave**: `SymTrivial` at each `k` (`ramanujan_iff_symTrivial`); `k = 2` needs Gelbart–Jacquet.
 5. **Kerr from its wave equation** (§2.3): the near-region Casimir from `RH.QueensKerr.kerr`, and the vacuum equations for
    `kerr`.
-6. **`α`**: a statement of where `rhs` comes from, and the comparison with CODATA 2022 on the record.
+6. **`α`**: digits 4 to 8 derived without the measured number, or dropped; and digit 3 against CODATA 2022 (§2.4).
 7. **4D**: `SmallBox`, and the class model (`ClassDefect`), the one place a Brandt object could meet the `ℤ⁴` lattice.
 8. **The map**: `STATE.md` §4, §8, §10 corrected to the closed roots; a physics axis in the viewer.
 
