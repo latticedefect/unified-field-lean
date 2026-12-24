@@ -526,3 +526,20 @@ round 108: 12 tried, 12 built, 3657/6408 built, 1 set aside, 38 s, lowest availa
 round 109: 12 tried, 12 built, 3669/6408 built, 1 set aside, 29 s, lowest available 9535 MB, 2621 s total
 round 110: 12 tried, 12 built, 3681/6408 built, 1 set aside, 20 s, lowest available 11437 MB, 2641 s total
 round 111: 12 tried, 12 built, 3693/6408 built, 1 set aside, 40 s, lowest available 10463 MB, 2681 s total
+round 112: 12 tried, 12 built, 3705/6408 built, 0 set aside, 37 s, lowest available 10481 MB, 2717 s total
+round 113: 12 tried, 12 built, 3717/6408 built, 0 set aside, 32 s, lowest available 11579 MB, 2749 s total
+round 114: 12 tried, 12 built, 3729/6408 built, 0 set aside, 17 s, lowest available 11226 MB, 2766 s total
+round 115: 12 tried, 12 built, 3741/6408 built, 0 set aside, 24 s, lowest available 11516 MB, 2790 s total
+round 116: stopped by the memory guard; batch ['AlpogeZeros.P.M03383', 'AlpogeZeros.P.M07457', 'AlpogeZeros.P.M63955', 'AlpogeZeros.P.M33898', 'AlpogeZeros.P.M19741', 'AlpogeZeros.P.M99365', 'AlpogeZeros.P.M16909', 'AlpogeZeros.P.M83414', 'AlpogeZeros.P.M26220', 'AlpogeZeros.P.M96020', 'AlpogeZeros.P.M29147', 'AlpogeZeros.P.M96760']
+--- restart 2026-12-23 23:42 at K=12 after the memory guard stopped round 116 ---
+round 1: 12 tried, 12 built, 3753/6408 built, 0 set aside, 22 s, lowest available 11440 MB, 22 s total
+round 2: 12 tried, 12 built, 3765/6408 built, 0 set aside, 29 s, lowest available 10893 MB, 51 s total
+round 3: 12 tried, 12 built, 3777/6408 built, 0 set aside, 29 s, lowest available 11982 MB, 80 s total
+round 4: 12 tried, 12 built, 3789/6408 built, 0 set aside, 27 s, lowest available 12120 MB, 107 s total
+round 5: 12 tried, 12 built, 3801/6408 built, 0 set aside, 26 s, lowest available 12089 MB, 133 s total
+round 6: 12 tried, 12 built, 3813/6408 built, 0 set aside, 35 s, lowest available 9030 MB, 168 s total
+round 7: 12 tried, 12 built, 3825/6408 built, 0 set aside, 25 s, lowest available 10065 MB, 193 s total
+round 8: stopped by the memory guard; batch ['AlpogeZeros.P.M28411', 'AlpogeZeros.P.M27986', 'AlpogeZeros.P.M96213', 'AlpogeZeros.P.M44785', 'AlpogeZeros.P.M30268', 'AlpogeZeros.P.M31661', 'AlpogeZeros.P.M81766', 'AlpogeZeros.P.M09873', 'AlpogeZeros.P.M63565', 'AlpogeZeros.P.M98076', 'AlpogeZeros.P.M13728', 'AlpogeZeros.P.M03085']
+--- restart 2026-12-24 04:04 at K=6 (12 tripped the memory floor twice beside two other sessions' builds) ---
+round 1: 6 tried, 6 built, 3831/6408 built, 0 set aside, 24 s, lowest available 15854 MB, 24 s total
+round 2: 6 tried, 6 built, 3837/6408 built, 0 set aside, 15 s, lowest available 15940 MB, 39 s total
