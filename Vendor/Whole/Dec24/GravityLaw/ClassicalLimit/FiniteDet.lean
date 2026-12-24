@@ -15,8 +15,8 @@ import Mathlib.Analysis.Complex.Basic
 
 `det (1 − z M) = exp (−∑_{n ≥ 1} zⁿ tr(Mⁿ)/n)` for `‖z‖ ‖M‖ < 1`, and the row bound `‖det M‖ ≤ ∏ᵢ ∑ⱼ ‖Mᵢⱼ‖`.
 
-On the proof path: these are the finite steps of the Fredholm determinant of Mayer's transfer operator, whose value at
-`z = ±1` is the Selberg zeta function of the billiard's closed orbits.
+On the proof path: these are the finite steps of the Fredholm determinant of Mayer's transfer operator; the product of its values
+at `z = 1` and `z = −1` is the zeta function of the billiard's closed orbits.
 -/
 
 set_option autoImplicit false

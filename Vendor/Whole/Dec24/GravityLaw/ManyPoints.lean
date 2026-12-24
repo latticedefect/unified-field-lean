@@ -12,6 +12,11 @@ import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Shift
   translation of the circle, and has a Hilbert basis of eigenvectors with eigenvalues increasing to infinity and at least
   `4π² N`; at `ε = 0` the eigenvalues are the sums `∑_i s_{J i}(1 − s_{J i})`; and
   `λ_n(0) ≤ λ_n(ε) ≤ (1 + ε/π²) λ_n(0)`, so that `λ_n(e^{−2τ}) → λ_n(0)` as `τ → ∞`.
+* `many_points_vacuum`: the lowest eigenvalue is simple at every number of points and every coupling, and its eigenstate can be
+  taken positive almost everywhere.
+* `many_points_symmetry`: on the state space of `N` points the diagonal action of the reflection group `W` commutes with the
+  Hamiltonian at every coupling; the Hecke operators at each point commute with it at zero coupling; for `N ≥ 2` and every
+  positive coupling neither they nor the diagonal Hecke operators do, for any prime.
 
 On the proof path: the step from one point of space, Hartnoll–Yang's table, to many, and the decoupling of the points at
 the singularity.
@@ -23,7 +28,7 @@ noncomputable section
 
 namespace RH.GravityLaw.ManyPoints
 
-open Filter Topology Real
+open Filter Topology Real MeasureTheory
 
 /-- **The quantum theory of `N` coupled points of space.** -/
 theorem many_points : ∃ T : WaveSystem ℕ, ∀ (N : ℕ) [NeZero N],
@@ -46,5 +51,26 @@ theorem many_points : ∃ T : WaveSystem ℕ, ∀ (N : ℕ) [NeZero N],
     rwa [sub_zero, one_div_mul_eq_div] at h
   · obtain ⟨g, hg⟩ := lamN_zero T N
     exact ⟨g, fun n => by rw [hg, T.evN_eq]⟩
+
+/-- **The vacuum of `N` coupled points of space is unique**, at every coupling, and is positive almost everywhere. -/
+theorem many_points_vacuum {κ : Type*} (T : WaveSystem κ) (N : ℕ) [NeZero N] {ε : ℝ} (hε : 0 ≤ ε) :
+    lamN T N 0 ε < lamN T N 1 ε ∧ ∃ w : HN N,
+      (∃ h : w ∈ (ham T N hε).domain, ham T N hε ⟨w, h⟩ = (lamN T N 0 ε : ℂ) • w) ∧ ‖w‖ = 1 ∧
+      (∀ᵐ z ∂muN N, w z = ((‖w z‖ : ℝ) : ℂ) ∧ w z ≠ 0) ∧
+      ∀ x : HN N, (∃ h : x ∈ (ham T N hε).domain, ham T N hε ⟨x, h⟩ = (lamN T N 0 ε : ℂ) • x) → ∃ c : ℂ, x = c • w := by
+  obtain ⟨w, h1, h2, h3, h4, h5⟩ := ground_unique (N := N) T hε
+  exact ⟨lamN_gap T hε, w, (isGround_iff_ham T N hε w).1 h1, h2, h3.and h4,
+    fun x hx => h5 x ((isGround_iff_ham T N hε x).2 hx)⟩
+
+/-- **The symmetries of `N` coupled points of space, on the state space.** -/
+theorem many_points_symmetry {κ : Type*} (T : WaveSystem κ) (N : ℕ) :
+    (∀ (ε : ℝ) (hε : 0 ≤ ε) (g : RH.BilliardBound.W), ∃ S : HN N →L[ℂ] HN N,
+      (∀ F : HN N, (S F : (Fin N → UpperHalfPlane) → ℂ) =ᵐ[muN N] fun z => extN F fun k => g • z k) ∧
+        Commutes T N hε S) ∧
+    (∀ (p : ℕ) [Fact p.Prime] (i : Fin N), Commutes T N le_rfl (heckeOne p i)) ∧
+    ∀ (p : ℕ) [Fact p.Prime] (ε : ℝ) (hε : 0 < ε), 2 ≤ N →
+      (∀ i : Fin N, ¬ Commutes T N hε.le (heckeOne p i)) ∧ ¬ Commutes T N hε.le (heckeAll (N := N) p) :=
+  ⟨fun _ hε g => diagW_commutes T N hε g, fun p _ i => heckeOne_commutes_zero T N p i,
+    fun p _ _ hε hN => ⟨fun i => heckeOne_not_commutes p T hN hε i, heckeAll_not_commutes p T hN hε⟩⟩
 
 end RH.GravityLaw.ManyPoints

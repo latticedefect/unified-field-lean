@@ -142,7 +142,7 @@ theorem differentiableOn_perW (h : HeckeWave ψ s lam) : DifferentiableOn ℂ (p
       simpa using (((hasDerivAt_id z).add_const 1).pow 2).add_const ((t : ℂ) ^ 2)
     exact ((h2.cpow_const (sq_add_slit (hr0.trans_le h1) t)).const_mul _).mul_const _
 
-/-- **The substitution `t ↦ 1/t`**: `perR (1/a) = −a^{2s} perR a`, at `a = 1`: the period integral vanishes there. -/
+/-- **The period integral vanishes at `1`**, by the substitution `t ↦ 1/t`. -/
 theorem perR_one (h : HeckeWave ψ s lam) : perR ψ s 1 = 0 := by
   have h1 : perR ψ s 1 = -perR ψ s 1 := by
     have h2 := integral_comp_rpow_Ioi (perK ψ s 1) (p := -1) (by norm_num)

@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Lattice
+import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Clauses
 import Vendor.Whole.Dec24.GravityLaw.WaveBasis
 
 /-!
@@ -13,10 +13,10 @@ listed properties.
 * `exists_limit`: for every choice of couplings, along every sequence of lattices, the correlations of all words converge
   along some filter finer than `n → ∞`, and the limit satisfies `KernelAxioms`.
 * `exists_limit_countable`: on any countable set of words they converge along a subsequence.
-* `TimeContinuous`, `SpaceContinuous`, `TranslationInvariant`, `Isotropic`, `Interacting`, `Clustering`: the clauses the
-  uniform bounds do not give, each an exact statement about a kernel of correlations.
-* `ContinuumExistence`: the target. `continuumExistence_iff`: it is equivalent to `ContinuumRemaining`, the same statement
-  without the clauses of `KernelAxioms`.
+* `exists_limit_translation`: there are limits invariant under every rotation of the circle by a rational part of its length.
+* `ContinuumExistence`: the target, with the clauses of `KernelAxioms` and the six clauses of
+  `RH.GravityLaw.ManyPoints.Clauses`. `continuumExistence_iff`: it is equivalent to `ContinuumRemaining`, the same statement
+  without the clauses of `KernelAxioms`. `ContinuumRemaining` is a proposition, not a theorem: it is not proved here.
 
 On the proof path: the quantum theory of all the points of the circle.
 -/
@@ -124,32 +124,76 @@ theorem exists_limit_countable {L : ℝ} (hL : L ≠ 0) (g : ℕ → ℝ) (p : �
     ((continuous_apply ((⟨w, hw⟩, ⟨w', hw'⟩) : A × A)).tendsto _).comp hlim
   rwa [tendsto_nhds_unique (h3 w w') (h5.mono_left h2)]
 
-/-! ## 3. The clauses the uniform bounds do not give -/
+/-- On the lattice with `n + 1` points the correlations are invariant under the translation by every multiple of the
+spacing. -/
+theorem latK_translation_int {L : ℝ} (hL : L ≠ 0) (g : ℕ → ℝ) (n : ℕ) (k : ℤ) (w w' : List Letter) :
+    latK T L g n (w.map (Letter.shift (k * (L / (n + 1))))) (w'.map (Letter.shift (k * (L / (n + 1))))) =
+      latK T L g n w w' := by
+  have hadd : ∀ (a b : ℝ) (w : List Letter), (w.map (Letter.shift a)).map (Letter.shift b) = w.map (Letter.shift (a + b)) :=
+    fun a b w => by
+      rw [List.map_map]
+      refine List.map_congr_left fun l _ => ?_
+      cases l with
+      | evolve t => rfl
+      | field x f => simp only [Function.comp_apply, Letter.shift, add_assoc]
+  have h0 : ∀ w : List Letter, w.map (Letter.shift 0) = w := fun w => by
+    conv_rhs => rw [← List.map_id w]
+    refine List.map_congr_left fun l _ => ?_
+    cases l with
+    | evolve t => rfl
+    | field x f => simp only [Letter.shift, add_zero, id]
+  have hnat : ∀ (j : ℕ) (w w' : List Letter), latK T L g n (w.map (Letter.shift (j * (L / (n + 1)))))
+      (w'.map (Letter.shift (j * (L / (n + 1))))) = latK T L g n w w' := by
+    intro j
+    induction j with
+    | zero => intro w w'; simp only [Nat.cast_zero, zero_mul, h0]
+    | succ j ih =>
+      intro w w'
+      have e : ((j + 1 : ℕ) : ℝ) * (L / (n + 1)) = j * (L / (n + 1)) + L / (n + 1) := by push_cast; ring
+      rw [e, ← hadd, ← hadd, latK_translation T g hL, ih]
+  rcases Int.eq_nat_or_neg k with ⟨j, rfl | rfl⟩
+  · exact_mod_cast hnat j w w'
+  · have h1 := hnat j (w.map (Letter.shift (((-(j : ℤ) : ℤ) : ℝ) * (L / (n + 1)))))
+      (w'.map (Letter.shift (((-(j : ℤ) : ℤ) : ℝ) * (L / (n + 1)))))
+    have e : (((-(j : ℤ) : ℤ) : ℝ) * (L / (n + 1))) + j * (L / (n + 1)) = 0 := by push_cast; ring
+    rw [hadd, hadd, e, h0, h0] at h1
+    exact h1.symm
 
-/-- The Euclidean evolution is strongly continuous at time `0`: the Hamiltonian of the limit exists. -/
-def TimeContinuous (K : List Letter → List Letter → ℂ) : Prop :=
-  ∀ w, Tendsto (fun t : ℝ≥0 => K w (Letter.evolve t :: w)) (𝓝 0) (𝓝 (K w w))
+/-- **Limits with a translation symmetry exist for every choice of couplings**: along the lattices with `(n + 1)!` points
+there are limits of the correlations of all words that have all the properties of `KernelAxioms` and are invariant under
+every rotation of the circle by a rational part of its length. -/
+theorem exists_limit_translation {L : ℝ} (hL : L ≠ 0) (g : ℕ → ℝ) : ∃ (p : ℕ → ℕ) (𝓕 : Filter ℕ)
+    (K : List Letter → List Letter → ℂ), StrictMono p ∧ 𝓕.NeBot ∧ 𝓕 ≤ atTop ∧
+      (∀ w w', Tendsto (fun n => latK T L g (p n) w w') 𝓕 (𝓝 (K w w'))) ∧ KernelAxioms L K ∧
+      ∀ (q : ℚ) (w w' : List Letter), K (w.map (Letter.shift (q * L))) (w'.map (Letter.shift (q * L))) = K w w' := by
+  let p : ℕ → ℕ := fun n => (n + 1).factorial - 1
+  have hp1 : ∀ n, p n + 1 = (n + 1).factorial := fun n => Nat.sub_add_cancel (Nat.factorial_pos _)
+  have hp : StrictMono p := strictMono_nat_of_lt_succ fun n => by
+    have := (Nat.factorial_lt (Nat.succ_pos n)).2 (Nat.lt_succ_self (n + 1))
+    have h1 := hp1 n
+    have h2 := hp1 (n + 1)
+    omega
+  obtain ⟨𝓕, K, h1, h2, h3, h4⟩ := exists_limit T hL g p
+  refine ⟨p, 𝓕, K, hp, h1, h2, h3, h4, fun q w w' => ?_⟩
+  refine tendsto_nhds_unique (h3 _ _) ((h3 w w').congr' ?_)
+  filter_upwards [h2 (eventually_ge_atTop q.den)] with n hn
+  obtain ⟨m, hm⟩ : q.den ∣ (n + 1).factorial := Nat.dvd_factorial q.den_pos (Nat.le_succ_of_le hn)
+  have hden : (q.den : ℝ) ≠ 0 := by exact_mod_cast q.den_ne_zero
+  have hf : ((p n : ℝ) + 1) = q.den * m := by exact_mod_cast (hp1 n).trans hm
+  have hm0 : (m : ℝ) ≠ 0 := fun h0 => by
+    rw [h0, mul_zero] at hf
+    have : (0 : ℝ) < (p n : ℝ) + 1 := by positivity
+    linarith
+  have e : (q : ℝ) * L = ((q.num * m : ℤ) : ℝ) * (L / ((p n : ℝ) + 1)) := by
+    rw [hf]
+    have hq : (q : ℝ) = q.num / q.den := by exact_mod_cast (Rat.num_div_den q).symm
+    rw [hq]
+    push_cast
+    field_simp
+  rw [e]
+  exact (latK_translation_int T hL g (p n) _ w w').symm
 
-/-- The fields after a positive time are continuous along the circle. -/
-def SpaceContinuous (K : List Letter → List Letter → ℂ) : Prop :=
-  ∀ (t : ℝ≥0) (f : Obs) (w w' : List Letter), 0 < t →
-    Continuous fun x : ℝ => K w (Letter.evolve t :: Letter.field x f :: Letter.evolve t :: w')
-
-/-- A letter moved along the circle by `a`. -/
-def Letter.shift (a : ℝ) : Letter → Letter
-  | Letter.evolve t => Letter.evolve t
-  | Letter.field x f => Letter.field (x + a) f
-
-/-- The correlations are invariant under every rotation of the circle. -/
-def TranslationInvariant (K : List Letter → List Letter → ℂ) : Prop :=
-  ∀ (a : ℝ) (w w' : List Letter), K (w.map (Letter.shift a)) (w'.map (Letter.shift a)) = K w w'
-
-/-- The connected two-point function of the observable `f` at time separation `t` and space separation `x`. -/
-def connTwo (K : List Letter → List Letter → ℂ) (f : Obs) (t : ℝ≥0) (x : ℝ) : ℝ :=
-  (K [Letter.field 0 f] [Letter.evolve t, Letter.field x f]).re - (K [] [Letter.field 0 f] * K [] [Letter.field x f]).re
-
-/-- An observable that is not constant on the half plane. -/
-def Obs.Nonconstant (f : Obs) : Prop := ∃ z w : ℍ, f.1 z ≠ f.1 w
+/-! ## 3. The target -/
 
 /-- There are nonconstant observables: `min(|ψ|, 1)` for a Hecke wave `ψ`. -/
 theorem exists_nonconstant_obs : ∃ f : Obs, f.Nonconstant := by
@@ -172,47 +216,30 @@ theorem exists_nonconstant_obs : ∃ f : Obs, f.Nonconstant := by
     rw [h2, norm_zero, min_eq_left zero_le_one]
     exact (lt_min (norm_pos_iff.2 hne) one_pos).ne'
 
-/-- **Lorentz symmetry at short distance**: waves travel along the circle with speed `1`, so for every nonconstant
-observable the two-point function falls from its value at coincident points by the same amount, to leading order, over a
-small distance in Euclidean time and over the same distance in space. The falls are compared, not the values: for a bounded
-observable the values have the same limit whatever the speed. -/
-def Isotropic (K : List Letter → List Letter → ℂ) : Prop :=
-  ∀ f : Obs, f.Nonconstant → Tendsto
-    (fun r : ℝ => (connTwo K f 0 0 - connTwo K f r.toNNReal 0) / (connTwo K f 0 0 - connTwo K f 0 r)) (𝓝[>] 0) (𝓝 1)
-
-/-- The limit is not a single classical configuration, and its fields move: some observable has a connected two-point
-function that depends on time. -/
-def Interacting (K : List Letter → List Letter → ℂ) : Prop :=
-  ∃ (f : Obs) (r t : ℝ≥0), 0 < r ∧ r < t ∧ connTwo K f r 0 ≠ connTwo K f t 0
-
-/-- The vacuum is the only state of lowest energy: correlations factorise at large times. -/
-def Clustering (K : List Letter → List Letter → ℂ) : Prop :=
-  ∀ w w', Tendsto (fun t : ℝ≥0 => K w (Letter.evolve t :: w')) atTop (𝓝 (K w [] * K [] w'))
-
 /-- The correlations of all words converge along the lattices `p 0, p 1, …`. -/
 def Converges (L : ℝ) (g : ℕ → ℝ) (p : ℕ → ℕ) (K : List Letter → List Letter → ℂ) : Prop :=
   ∀ w w', Tendsto (fun n => latK T L g (p n) w w') atTop (𝓝 (K w w'))
 
 /-- The clauses that remain once the uniform ones are proved. -/
-structure RemainingClauses (K : List Letter → List Letter → ℂ) : Prop where
+structure RemainingClauses (L : ℝ) (K : List Letter → List Letter → ℂ) : Prop where
   time_continuous : TimeContinuous K
   space_continuous : SpaceContinuous K
   translation_invariant : TranslationInvariant K
-  isotropic : Isotropic K
-  interacting : Interacting K
+  speed_one : SpeedOne L K
+  interacting : Interacting L K
   clustering : Clustering K
 
 /-- **The continuum theory.** On every circle there is a choice of couplings such that along every sequence of lattices a
 further subsequence converges, for all words, to a kernel of correlations that is normalised, hermitian and reflection
 positive with a symmetric contraction semigroup, an invariant vacuum and bounded real commuting periodic fields, and is
-continuous in time and space, invariant under rotations of the circle, Lorentz-symmetric at short distance, interacting,
-and has a unique vacuum. -/
+continuous in time and space and invariant under rotations of the circle, in which signals travel with speed one and no
+slower, whose two-point functions are not all those of functions of free fields, and which has a unique vacuum. -/
 def ContinuumExistence : Prop := ∀ L : ℝ, 0 < L → ∃ g : ℕ → ℝ, (∀ n, 0 < g n) ∧ ∀ p : ℕ → ℕ, StrictMono p →
-  ∃ q : ℕ → ℕ, StrictMono q ∧ ∃ K, Converges T L g (p ∘ q) K ∧ KernelAxioms L K ∧ RemainingClauses K
+  ∃ q : ℕ → ℕ, StrictMono q ∧ ∃ K, Converges T L g (p ∘ q) K ∧ KernelAxioms L K ∧ RemainingClauses L K
 
 /-- What remains of it: convergence along a subsequence for all words at once, and the clauses of `RemainingClauses`. -/
 def ContinuumRemaining : Prop := ∀ L : ℝ, 0 < L → ∃ g : ℕ → ℝ, (∀ n, 0 < g n) ∧ ∀ p : ℕ → ℕ, StrictMono p →
-  ∃ q : ℕ → ℕ, StrictMono q ∧ ∃ K, Converges T L g (p ∘ q) K ∧ RemainingClauses K
+  ∃ q : ℕ → ℕ, StrictMono q ∧ ∃ K, Converges T L g (p ∘ q) K ∧ RemainingClauses L K
 
 /-- **The finite theories give every clause of `KernelAxioms`**: the target is equivalent to what remains. -/
 theorem continuumExistence_iff : ContinuumExistence T ↔ ContinuumRemaining T := by

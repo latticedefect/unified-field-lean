@@ -11,7 +11,7 @@ import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.PeriodicPoints
   orbits of the square of the Gauss map.
 
 On the proof path: the squares of the Gauss map are the orientation-preserving returns, so this is where the product of the two
-determinants becomes the Selberg zeta function of the modular surface.
+determinants becomes a sum over the closed orbits of the square of the Gauss map.
 -/
 
 set_option autoImplicit false

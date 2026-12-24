@@ -6,8 +6,7 @@ import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Moebius
 
 * `isCore_of_compact`: a `C²` function of `N` points with compact support inside the open table is in the core of the
   energy form.
-* `ham_bump`: on such a function the Hamiltonian acts as `∑_i −y_i²Δ_i + ε ∑_i d(z_i, z_{i+1})²`, with no further
-  hypothesis.
+* `ham_bump`: on such a function the Hamiltonian acts as `∑_i −y_i²Δ_i + ε ∑_i d(z_i, z_{i+1})²`.
 * `exists_bump`: around every configuration in the open table there is such a function, real, between `0` and `1`, equal
   to `1` at the configuration, with support in a given neighbourhood.
 
@@ -154,21 +153,16 @@ theorem isCore_of_compact : IsCore F := by
   · exact memLp_of_compact (continuous_lapAt hF.contDiffOn i) hc hu fun z hz =>
       lapAt_zero_of_notMem hF.contDiffOn i hz
 
-theorem continuous_coupling : Continuous (coupling : (Fin N → ℍ) → ℝ) :=
-  continuous_finsetSum _ fun i _ => (continuous_gap i).pow 2
-
 /-- The coupling times such a function is square-integrable. -/
-theorem memLp_coupling_mul : MemLp (fun z => ((coupling z : ℝ) : ℂ) * F (cz z)) 2 (muN N) := by
-  refine memLp_of_compact ((Complex.continuous_ofReal.comp (continuous_coupling hF hc hs)).mul
-    (continuous_F (hF.of_le (by norm_num)).contDiffOn)) hc (hs.trans tc_subset) fun z hz => ?_
-  rw [image_eq_zero_of_notMem_tsupport hz, mul_zero]
+theorem memLp_coupling_mul : MemLp (fun z => ((coupling z : ℝ) : ℂ) * F (cz z)) 2 (muN N) :=
+  memLp_coupling_core N (isCore_of_compact hF hc hs)
 
 /-- **The Hamiltonian on smooth functions with compact support in the open table** is
 `∑_i −y_i²Δ_i + ε ∑_i d(z_i, z_{i+1})²`. -/
 theorem ham_bump {κ : Type*} (T : WaveSystem κ) {ε : ℝ} (hε : 0 ≤ ε) :
     ∃ h : cv none (⟨F, isCore_of_compact hF hc hs⟩ : Core N) ∈ (ham T N hε).domain,
       (ham T N hε ⟨_, h⟩ : (Fin N → ℍ) → ℂ) =ᵐ[muN N] fun z => ∑ i, lapAt i F z + ε * (coupling z * F (cz z)) :=
-  ham_core T N hε ⟨F, isCore_of_compact hF hc hs⟩ (memLp_coupling_mul hF hc hs)
+  ham_core T N hε ⟨F, isCore_of_compact hF hc hs⟩
 
 end compact
 

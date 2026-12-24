@@ -7,15 +7,19 @@ import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Coupling
 Functions of `N` points of the half plane. `hamH ε G = ∑_i −y_i²Δ_i G + ε (∑_i d(z_i, z_{i+1})²) G` is the coupled
 operator; `lapAt_eq_lapH` says it is the operator of the core.
 
-* `hamH_W`: it commutes with the diagonal action of the reflection group `W` of the table.
+These are statements about functions of `N` points of the half plane with the hyperbolic distance of the points themselves.
+On the state space, the square-integrable functions on `N` copies of the table, the coupling is the distance of the
+representatives in the table; what commutes with the Hamiltonian there is the subject of `StateSymmetry`.
+
+* `hamH_W`: the operator commutes with the diagonal action of the reflection group `W` of the table.
 * `heckeDiag p`: the diagonal Hecke operator, `G ↦ ∑_α G(α z_0, …, α z_{N−1})` over the `p + 1` maps of the tree's `T_p`;
   `hamH_heckeDiag`: it commutes with the coupled operator.
 * `heckeDiag_odd`: it preserves the functions with `G(g z) = χ(g) G(z)` for the diagonal action.
 * `coupling_moved`: the coupling is not invariant under `W` acting on one point alone.
-* `heckeH_not_comm`: the Hecke operator acting on one point alone does not commute with the coupling, even after the
-  coupling is made invariant under `W` at each point.
+* `foldT`, `heckeH`, `OddEach`: the representative of a point in the table, the Hecke operator at one point, and the
+  functions odd in each point.
 
-On the proof path: with one point of space every `T_p` is conserved; with coupled points only the diagonal ones are.
+On the proof path: the symmetries of the coupled differential expression before the points are confined to the table.
 -/
 
 set_option autoImplicit false
@@ -348,103 +352,11 @@ theorem foldT_of_mem {z : ℍ} {g : W} (h : g • z ∈ tile) : foldT z = g • 
     exact h
   rw [foldT, dif_pos he, mul_inv_eq_one.1 h1]
 
-/-- **The coupling of `L²` of the table, as a function on the half planes**: the coupling of the representatives in the
-table, invariant under `W` at each point. -/
-def couplingW (z : Fin N → ℍ) : ℝ := coupling fun k => foldT (z k)
-
 /-- The Hecke operator `T_p` of the tree acting on the point `i` alone. -/
 def heckeH (i : Fin N) (p : ℕ) [Fact p.Prime] (G : (Fin N → ℍ) → ℂ) (z : Fin N → ℍ) : ℂ :=
   heckeOp p (fun w => G (Function.update z i w)) (z i)
 
 /-- Odd in each point separately: the functions of the state space of `N` points on the table, extended to `ℍᴺ`. -/
 def OddEach (G : (Fin N → ℍ) → ℂ) : Prop := ∀ (i : Fin N) (z : Fin N → ℍ), RH.BilliardBound.Odd fun w => G (Function.update z i w)
-
-/-- **The Hecke operator at one point does not commute with the coupling**, already for two points and `p = 2`: there is a
-function, odd in each point, at which the two orders give different values. -/
-theorem heckeH_not_comm : ∃ (G : (Fin 2 → ℍ) → ℂ) (z : Fin 2 → ℍ), OddEach G ∧
-    heckeH 0 2 (fun z => (couplingW z : ℂ) * G z) z ≠ (couplingW z : ℂ) * heckeH 0 2 G z := by
-  classical
-  -- the image `z/2` lies in the table; `2z` and `(z + 1)/2` are carried into it with different heights or abscissas
-  have hdr : ∀ j : ℤ, (down 2 j zA).re = (3 / 10 + j) / 2 := fun j => by
-    have h := congrArg Complex.re (coe_down 2 j zA)
-    have e : ((zA : ℂ) + j) / ((2 : ℕ) : ℂ) = (((zA.re + j) / 2 : ℝ) : ℂ) + ((zA.im / 2 : ℝ) : ℂ) * Complex.I := by
-      rw [← coe_xy zA]; push_cast; ring
-    rw [e] at h
-    simpa [zA_re] using h
-  have hdi : ∀ j : ℤ, (down 2 j zA).im = 5 := fun j => by
-    have h := congrArg Complex.im (coe_down 2 j zA)
-    have e : ((zA : ℂ) + j) / ((2 : ℕ) : ℂ) = (((zA.re + j) / 2 : ℝ) : ℂ) + ((zA.im / 2 : ℝ) : ℂ) * Complex.I := by
-      rw [← coe_xy zA]; push_cast; ring
-    rw [e] at h
-    have h' : (down 2 j zA).im = zA.im / 2 := by simpa using h
-    rw [h', zA_im]; norm_num
-  have hur : (up 2 zA).re = 6 / 10 := by
-    have h := congrArg Complex.re (coe_up 2 zA)
-    have h' : (up 2 zA).re = 2 * zA.re := by simpa using h
-    rw [h', zA_re]; norm_num
-  have hui : (up 2 zA).im = 20 := by
-    have h := congrArg Complex.im (coe_up 2 zA)
-    have h' : (up 2 zA).im = 2 * zA.im := by simpa using h
-    rw [h', zA_im]; norm_num
-  set q : ℍ := down 2 0 zA with hq
-  have hqm : q ∈ tile := mem_tile_of (by rw [hdr]; norm_num) (by rw [hdr]; norm_num) (by rw [hdi]; norm_num)
-  -- `z ↦ 1 − z̄` as an element of `W`
-  obtain ⟨gJ, hJ1, hJ2⟩ := exists_W_J
-  obtain ⟨gT, hT1, hT2⟩ := exists_W_SL ModularGroup.T
-  have hr : ∀ w : ℍ, ((gT * gJ) • w).re = 1 - w.re ∧ ((gT * gJ) • w).im = w.im := fun w => by
-    rw [mul_smul, hT2, hJ2, ← vadd_one_eq, vadd_re, vadd_im, J_re, J_im]
-    exact ⟨by ring, rfl⟩
-  let fq : ℍ → ℂ := ext fun w => if w = q then 1 else 0
-  let fz : ℍ → ℂ := ext fun w => if w = zA then 1 else 0
-  have hfq : fq q = 1 := by simp only [fq]; rw [ext_of_mem_tile hqm, if_pos rfl]
-  have hfz : fz zA = 1 := by simp only [fz]; rw [ext_of_mem_tile zA_mem, if_pos rfl]
-  have hzero : ∀ w : ℍ, 1 / 2 < w.re → w.re < 1 → 1 < w.im → (1 - w.re, w.im) ≠ (q.re, q.im) → fq w = 0 := by
-    intro w h1 h2 h3 h4
-    have hm : (gT * gJ) • w ∈ tile :=
-      mem_tile_of (by rw [(hr w).1]; linarith) (by rw [(hr w).1]; linarith) (by rw [(hr w).2]; exact h3)
-    simp only [fq]
-    rw [ext_of_mem hm, if_neg, mul_zero]
-    intro h
-    refine h4 ?_
-    rw [← h, (hr w).1, (hr w).2]
-  have hup0 : fq (up 2 zA) = 0 := hzero _ (by rw [hur]; norm_num) (by rw [hur]; norm_num) (by rw [hui]; norm_num) (by
-    rw [hur, hui, hdr, hdi]; norm_num)
-  have hd1 : fq (down 2 1 zA) = 0 := hzero _ (by rw [hdr]; norm_num) (by rw [hdr]; norm_num) (by rw [hdi]; norm_num) (by
-    rw [hdr, hdi, hdr, hdi]; norm_num)
-  refine ⟨fun z => fq (z 0) * fz (z 1), fun _ => zA, ?_, ?_⟩
-  · intro i z g w
-    fin_cases i
-    · simp only [Fin.zero_eta, Function.update_self, Function.update_of_ne (show (1 : Fin 2) ≠ 0 by decide)]
-      rw [show fq (g • w) = (chi g : ℂ) * fq w from ext_odd _ g w]
-      ring
-    · simp only [Fin.mk_one, Function.update_self, Function.update_of_ne (show (0 : Fin 2) ≠ 1 by decide)]
-      rw [show fz (g • w) = (chi g : ℂ) * fz w from ext_odd _ g w]
-      ring
-  · have h1 : (1 : Fin 2) ≠ 0 := by decide
-    have hz0 : couplingW (fun _ : Fin 2 => zA) = 0 := by simp [couplingW, coupling, gap]
-    have hL : heckeH 0 2 (fun z : Fin 2 → ℍ => (couplingW z : ℂ) * (fq (z 0) * fz (z 1))) (fun _ => zA) =
-        (couplingW (Function.update (fun _ : Fin 2 => zA) 0 q) : ℂ) := by
-      simp only [heckeH, heckeOp, Function.update_self, Function.update_of_ne h1, hfz, mul_one]
-      rw [hup0, Finset.sum_range_succ, Finset.sum_range_one]
-      simp only [Nat.cast_zero, Nat.cast_one]
-      rw [hd1, ← hq, hfq]
-      ring
-    rw [hL, hz0]
-    simp only [Complex.ofReal_zero, zero_mul]
-    rw [Complex.ofReal_ne_zero]
-    refine ne_of_gt (show 0 < ∑ i : Fin 2, gap i (fun k => foldT (Function.update (fun _ : Fin 2 => zA) 0 q k)) ^ 2 from
-      Finset.sum_pos' (fun _ _ => sq_nonneg _) ⟨0, Finset.mem_univ _, ?_⟩)
-    have h2 : (finRotate 2) 0 = 1 := by decide
-    have k : ∀ w ∈ tile, foldT w = w := fun w hw => by
-      have := foldT_of_mem (z := w) (g := 1) (by rwa [one_smul])
-      rwa [one_smul] at this
-    simp only [gap, h2, Function.update_self, Function.update_of_ne h1]
-    rw [k q hqm, k zA zA_mem]
-    have h3 : q ≠ zA := fun h => by
-      have := congrArg UpperHalfPlane.im h
-      rw [hdi, zA_im] at this
-      norm_num at this
-    have h4 : 0 < dist q zA := dist_pos.2 h3
-    positivity
 
 end RH.GravityLaw.ManyPoints

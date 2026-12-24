@@ -1,4 +1,6 @@
 import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.Joins
+import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.Meromorphic
+import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.OrbitClasses
 import Vendor.Whole.Dec24.GravityLaw.WaveBasis
 import Definitions.Def_RH_Triangle_Horn
 import Definitions.Def_RH_Triangle_TriangleFamily
@@ -31,63 +33,63 @@ theorem detPlus_ne_zero {s : ℂ} (hs : 1 < s.re) : detPlus s ≠ 0 := fun h => 
   rw [h, mul_zero] at h1
   exact selbergZeta_ne_zero hs h1.symm
 
-/-- **The waves and the cycles.** For `Re s > ½` the operator `mayerOp s` on the holomorphic functions of the disc is `mayer s`
-and is nuclear, and `detMinus`, `detPlus` are the determinants of `1 ∓ mayerOp s`; for `Re s > 1` their product is the
-convergent product over the primitive closed orbits `O` and `k ≥ 0` of `1 − e^{−(s+k) len O}`; both are holomorphic on
-`Re s > 0`, `s ≠ ½`; and there every odd Hecke wave has an eigenfunction of `mayer s` with eigenvalue `−1`, not zero, and its
-parameter is a zero of `detPlus`. -/
-theorem waves_and_cycles :
-    (∀ s : ℂ, 1 / 2 < s.re → IsNuclear (mayerOp s) ∧ (∀ (a : W) (z : ℂ), z ∈ disc → fn (mayerOp s a) z = mayer s (fn a) z) ∧
-      detMinus s = Det (mayerOp s) ∧ detPlus s = Det (-mayerOp s)) ∧
-    (∀ s : ℂ, 1 < s.re → HasProd (factor s) (detMinus s * detPlus s) ∧ detMinus s * detPlus s ≠ 0) ∧
-    DifferentiableOn ℂ detMinus extU ∧ DifferentiableOn ℂ detPlus extU ∧
-    ∀ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ), HeckeWave ψ s lam → s.re = 1 / 2 ∧ detPlus s = 0 ∧
-      (∀ z : ℂ, -1 < z.re → mayer s (perW ψ s) z = -perW ψ s z) ∧ ∃ z ∈ Metric.ball (1 : ℂ) (3 / 2), perW ψ s z ≠ 0 := by
-  refine ⟨fun s hs => ⟨mayerOp_nuclear hs, fun a z hz => fn_mayerOp hs a hz, detMinus_eq hs, detPlus_eq hs⟩, fun s hs => ?_,
-    differentiableOn_detMinus, differentiableOn_detPlus, fun ψ s lam h => ⟨h.half, detPlus_wave h, fun z hz => mayer_perW h hz,
-      exists_perW_ne_zero h⟩⟩
-  refine ⟨?_, by rw [det_mul_eq_selbergZeta hs]; exact selbergZeta_ne_zero hs⟩
-  rw [detMinus_eq (by linarith), detPlus_eq (by linarith)]
-  exact hasProd_mayer_selberg hs
-
-/-- For a Hilbert basis of Hecke waves, every parameter `s_j` is a zero of `det (1 + L_s)`. -/
-theorem basis_zeros {ι : Type} {b : HilbertBasis ι ℂ H} {ψ : ι → ℂ → ℂ} {s : ι → ℂ} {lam : ι → ℕ → ℂ}
-    (hb : IsWaveBasis b ψ s lam) (j : ι) : detPlus (s j) = 0 := detPlus_wave (hb j).wave
-
-/-! ## The conjugacy classes of the modular group -/
-
-/-- A primitive hyperbolic matrix: trace greater than `2`, and not `± δᵏ` with `|k| ≠ 1`. -/
-def IsPrimHyp (γ : SL(2, ℤ)) : Prop :=
-  2 < (γ : Matrix (Fin 2) (Fin 2) ℤ).trace ∧ ∀ (δ : SL(2, ℤ)) (k : ℤ), γ = δ ^ k ∨ γ = -δ ^ k → k.natAbs = 1
-
-/-- The primitive hyperbolic classes of the modular group. -/
-def HypClass : Type := {c : ConjClasses SL(2, ℤ) // ∃ γ, ConjClasses.mk γ = c ∧ IsPrimHyp γ}
-
-/-- The trace of a class. -/
-def classTrace (c : HypClass) : ℝ := ((c.2.choose : Matrix (Fin 2) (Fin 2) ℤ).trace : ℝ)
-
-/-- The length of the closed geodesic of a class: `2 cosh (ℓ/2) = tr`. -/
-def classLen (c : HypClass) : ℝ := 2 * Real.arcosh (classTrace c / 2)
-
-/-- **The statement of Gauss's reduction**: the primitive closed orbits of the square of the Gauss map correspond to the
-primitive hyperbolic classes of the modular group, with the same lengths. -/
-def OrbitClasses : Prop := ∃ e : Orb ≃ HypClass, ∀ O, classLen (e O) = len O
-
-/-- **Mayer's identity for the modular surface**: under `OrbitClasses`, the product of the two determinants is the Selberg zeta
-function `∏_c ∏_{k ≥ 0} (1 − e^{−(s+k) ℓ(c)})` over the primitive hyperbolic classes, `Re s > 1`. -/
-theorem selbergZeta_classes (h : OrbitClasses) {s : ℂ} (hs : 1 < s.re) :
+/-- **Mayer's identity for the modular surface**: the product of the two determinants is the Selberg zeta function
+`∏_c ∏_{k ≥ 0} (1 − e^{−(s+k) ℓ(c)})` over the primitive hyperbolic classes of `SL₂(ℤ)`, `Re s > 1`. -/
+theorem selbergZeta_classes {s : ℂ} (hs : 1 < s.re) :
     HasProd (fun p : HypClass × ℕ => 1 - Complex.exp (-((s + p.2) * (classLen p.1 : ℝ))))
       (Det (mayerOp s) * Det (-mayerOp s)) := by
-  obtain ⟨e, he⟩ := h
+  obtain ⟨e, he⟩ := orbitClasses
   rw [← (e.prodCongr (Equiv.refl ℕ)).hasProd_iff]
   refine (hasProd_mayer_selberg hs).congr_fun fun p => ?_
   show 1 - Complex.exp (-((s + p.2) * (classLen (e p.1) : ℝ))) = factor s p
   rw [he, factor]
 
-/-- **The continuation to the whole plane**, a statement: `detMinus` and `detPlus` are the restrictions to `Re s > 0`, `s ≠ ½`
-of functions meromorphic on `ℂ`. -/
-def MayerMeromorphic : Prop :=
-  ∃ D₁ D₂ : ℂ → ℂ, MeromorphicOn D₁ univ ∧ MeromorphicOn D₂ univ ∧ EqOn D₁ detMinus extU ∧ EqOn D₂ detPlus extU
+/-- The parameter of a wave is in the region where the two determinants are defined: `Re s = ½` and `s ≠ ½`. -/
+theorem wave_mem_extU {ψ : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (h : HeckeWave ψ s lam) : s ∈ extU := by
+  have h1 := wave_on_half_line (by exact_mod_cast h.smooth 2) h.walls h.finite_energy h.ne
+    (fun q hq => h.lap ⟨q.1 + q.2 * Complex.I, mem_upper hq.2.2.1⟩)
+  refine ⟨?_, fun h2 => h1.2.1 ?_⟩
+  · show 0 < s.re
+    rw [h1.1]; norm_num
+  · rw [show s = 1 / 2 from h2]; norm_num
+
+/-- **The waves and the cycles.** For `Re s > ½` the operator `mayerOp s` on the holomorphic functions of the disc is `mayer s`
+and is nuclear, and `detMinus`, `detPlus` are the determinants of `1 ∓ mayerOp s`. For `Re s > 1` their product is the
+convergent product over the primitive hyperbolic classes `c` of `SL₂(ℤ)` and `k ≥ 0` of `1 − e^{−(s+k) ℓ(c)}`. Each is
+`Γ(2s − 1)` times an entire function on `Re s > 0`, `s ≠ ½`, and `detPlusC`, equal to `detPlus` there, is holomorphic on all of
+`Re s > 0`. The parameter `s` of every odd Hecke wave has `Re s = ½`, `s ≠ ½`; the wave has an eigenfunction of `mayer s` with
+eigenvalue `−1`, not zero; and `detPlusC s = 0`. -/
+theorem waves_and_cycles :
+    (∀ s : ℂ, 1 / 2 < s.re → IsNuclear (mayerOp s) ∧ (∀ (a : W) (z : ℂ), z ∈ disc → fn (mayerOp s a) z = mayer s (fn a) z) ∧
+      detMinus s = Det (mayerOp s) ∧ detPlus s = Det (-mayerOp s)) ∧
+    (∀ s : ℂ, 1 < s.re → HasProd (fun p : HypClass × ℕ => 1 - Complex.exp (-((s + p.2) * (classLen p.1 : ℝ))))
+      (detMinus s * detPlus s) ∧ detMinus s * detPlus s ≠ 0) ∧
+    (Differentiable ℂ (detE (-1)) ∧ Differentiable ℂ (detE 1) ∧ ∀ s ∈ extU,
+      detMinus s = Complex.Gamma (2 * s - 1) * detE (-1) s ∧ detPlus s = Complex.Gamma (2 * s - 1) * detE 1 s) ∧
+    (DifferentiableOn ℂ detPlusC {s | 0 < s.re} ∧ EqOn detPlusC detPlus extU) ∧
+    ∀ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ), HeckeWave ψ s lam → s.re = 1 / 2 ∧ s ≠ 1 / 2 ∧ detPlusC s = 0 ∧
+      (∀ z : ℂ, -1 < z.re → mayer s (perW ψ s) z = -perW ψ s z) ∧ ∃ z ∈ Metric.ball (1 : ℂ) (3 / 2), perW ψ s z ≠ 0 := by
+  refine ⟨fun s hs => ⟨mayerOp_nuclear hs, fun a z hz => fn_mayerOp hs a hz, detMinus_eq hs, detPlus_eq hs⟩, fun s hs => ?_,
+    ⟨differentiable_detE _, differentiable_detE _, fun s hs => ⟨detMinus_eq_Gamma hs, detPlus_eq_Gamma hs⟩⟩,
+    ⟨differentiableOn_detPlusC, fun s hs => detPlusC_eq hs⟩, fun ψ s lam h => ⟨h.half, (wave_mem_extU h).2,
+      by rw [detPlusC_eq (wave_mem_extU h), detPlus_wave h], fun z hz => mayer_perW h hz, exists_perW_ne_zero h⟩⟩
+  refine ⟨?_, by rw [det_mul_eq_selbergZeta hs]; exact selbergZeta_ne_zero hs⟩
+  rw [detMinus_eq (by linarith), detPlus_eq (by linarith)]
+  exact selbergZeta_classes hs
+
+/-- For a Hilbert basis of Hecke waves, every parameter `s_j` is a zero of `det (1 + L_s)`, continued to `Re s > 0`. -/
+theorem basis_zeros {ι : Type} {b : HilbertBasis ι ℂ H} {ψ : ι → ℂ → ℂ} {s : ι → ℂ} {lam : ι → ℕ → ℂ}
+    (hb : IsWaveBasis b ψ s lam) (j : ι) : detPlusC (s j) = 0 := by
+  rw [detPlusC_eq (wave_mem_extU (hb j).wave), detPlus_wave (hb j).wave]
+
+/-- **The continuation to the whole plane**: `detMinus` and `detPlus` are the restrictions to `Re s > 0`, `s ≠ ½` of functions
+meromorphic on `ℂ`. -/
+theorem mayer_meromorphicOn :
+    ∃ D₁ D₂ : ℂ → ℂ, MeromorphicOn D₁ univ ∧ MeromorphicOn D₂ univ ∧ EqOn D₁ detMinus extU ∧ EqOn D₂ detPlus extU :=
+  ⟨fun s => Complex.Gamma (2 * s - 1) * detE (-1) s, fun s => Complex.Gamma (2 * s - 1) * detE 1 s,
+    meromorphic_Gamma_two_mul.mul fun s _ => ((differentiable_detE (-1)).analyticAt s).meromorphicAt,
+    meromorphic_Gamma_two_mul.mul fun s _ => ((differentiable_detE 1).analyticAt s).meromorphicAt,
+    fun _ hs => (detMinus_eq_Gamma hs).symm, fun _ hs => (detPlus_eq_Gamma hs).symm⟩
 
 /-! ## The trace formula of the odd spectrum -/
 

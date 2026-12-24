@@ -61,7 +61,7 @@ theorem Rescaled.nonneg_zero (h1 : 0 < B 0 0 + B 1 0) (h2 : 0 < B 2 0 + B 0 0) {
     have c1 := abs_le.1 (h.bd n τ hτ 1)
     have c2 := abs_le.1 (h.bd n τ hτ 2)
     exact sq_le_sq' (by linarith) (by linarith)
-  have hbig : 9 * K ^ 2 + 3 < L n * -B 0 τ := by rwa [gt_iff_lt, div_lt_iff₀ (by linarith)] at b4
+  have hbig : 9 * K ^ 2 + 3 < L n * -B 0 τ := by rwa [div_lt_iff₀ (by linarith)] at b4
   set x := exp (2 * -(L n * u n 0 τ))
   set y := exp (2 * -(L n * u n 1 τ))
   set z := exp (2 * -(L n * u n 2 τ))
@@ -155,7 +155,7 @@ theorem exists_near_start {B₀ v₀ : Fin 3 → ℝ} (hB : ∀ i, 0 < B₀ i) (
     have h1 : Tendsto (fun L => 1 + 3 * lam L) atTop (𝓝 1) := by simpa using (hlam0.const_mul 3).const_add 1
     simpa using h1.log one_ne_zero
   have hlen : Tendsto (fun L => L + 3 / 2 * log (1 + 3 * lam L)) atTop atTop :=
-    tendsto_atTop_add_tendsto_const.elim tendsto_id (hP0.const_mul (3 / 2))
+    tendsto_id.atTop_add (hP0.const_mul (3 / 2))
   have hr : ∀ i, Tendsto (fun L => (L * B₀ i + 1 / 2 * log (1 + 3 * lam L)) / (L + 3 / 2 * log (1 + 3 * lam L))) atTop
       (𝓝 (B₀ i)) := by
     intro i
@@ -167,7 +167,7 @@ theorem exists_near_start {B₀ v₀ : Fin 3 → ℝ} (hB : ∀ i, 0 < B₀ i) (
     refine h2.congr' ?_
     filter_upwards [hlen.eventually_gt_atTop 0] with L hL
     have := hL.ne'
-    field_simp
+    rw [eq_div_iff this, add_mul, div_mul_cancel₀ _ this]
     ring
   have hw : ∀ i, Tendsto (fun L => (v₀ i + lam L) / (1 + 3 * lam L)) atTop (𝓝 (v₀ i)) := by
     intro i
@@ -219,9 +219,11 @@ theorem exists_near_start {B₀ v₀ : Fin 3 → ℝ} (hB : ∀ i, 0 < B₀ i) (
     rw [neg_neg] at h1
     refine h1.congr fun T => ?_
     simp only [rescale, mul_zero, sub_zero]
+    rfl
   have trv : ∀ i, Tendsto (fun T => rescaleV b v T i 0) (𝓝[<] 0) (𝓝 ((v₀ i + lam L) / (1 + 3 * lam L))) := fun i => by
     refine ((tv i).div tP hPpos.ne').congr fun T => ?_
-    simp only [rescaleV, mul_zero, sub_zero, hvdef]
+    simp only [rescaleV, mul_zero, sub_zero]
+    rfl
   have near' : ∀ {f : ℝ → ℝ} {l l' : ℝ}, Tendsto f (𝓝[<] 0) (𝓝 l) → |l - l'| < δ / 2 → ∀ᶠ T in 𝓝[<] (0 : ℝ), |f T - l'| < δ :=
     fun {f l l'} hf hl => by
       have := (Metric.tendsto_nhds.1 hf) (δ / 2) (by positivity)

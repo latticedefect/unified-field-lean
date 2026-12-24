@@ -7,6 +7,7 @@ import Vendor.Whole.Dec24.GravityLaw.ManyPoints.HeckeState
 and commutes with it there.
 
 * `commutes_iff_res`: this is commutation with the resolvent.
+* `diagW_commutes`: the diagonal action of the reflection group `W` commutes with the Hamiltonian at every coupling.
 * `heckeOne_commutes_zero`: at zero coupling every Hecke operator at every point commutes with the Hamiltonian;
   `heckeOne_commutes_one`: with one point of space it does so at every coupling.
 * `not_commutes_of_local`: an operator that near some configuration is a composition with hyperbolic isometries which
@@ -94,6 +95,18 @@ theorem commutes_zero_of_eigen (S : HN N →L[ℂ] HN N) (t : (Fin N → κ) →
     show S (res (formE T N) (formM N 0) (T.waveBasis N J)) = res (formE T N) (formM N 0) (S (T.waveBasis N J))
     rw [hR, h, map_smul, map_smul, h, hR, smul_comm])
   exact congrArg (fun A : HN N →L[ℂ] HN N => A f) this
+
+/-- **The diagonal action of `W` commutes with the coupled Hamiltonian on the state space**, at every coupling: an element
+`g` acting on all the points of the extension of a state gives an operator on states, which commutes with the Hamiltonian.
+By `extN_diag` it is multiplication by `χ(g)^N`. -/
+theorem diagW_commutes (g : W) : ∃ S : HN N →L[ℂ] HN N,
+    (∀ F : HN N, (S F : (Fin N → ℍ) → ℂ) =ᵐ[muN N] fun z => extN F fun k => g • z k) ∧ Commutes T N hε S := by
+  refine ⟨((chi g : ℂ) ^ N) • ContinuousLinearMap.id ℂ (HN N), fun F => ?_, ?_⟩
+  · filter_upwards [Lp.coeFn_smul ((chi g : ℂ) ^ N) F, ae_mem_tile N] with z h1 h2
+    rw [extN_diag, extN_tile _ h2]
+    exact h1
+  · rw [commutes_iff_res]
+    exact fun f => (map_smul (res (formE T N) (formM N ε)) ((chi g : ℂ) ^ N) f).symm
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
@@ -355,34 +368,39 @@ theorem not_commutes_of_local {κ : Type*} (T : WaveSystem κ) {ε : ℝ} (hε :
 
 /-! ## 3. High points of the half plane -/
 
-/-- A point above height `1` is carried into the closed table by an element of `W` that keeps the height. -/
-theorem exists_strip (w : ℍ) : ∃ g : W, (g • w).im = w.im ∧ 0 ≤ (g • w).re ∧ (g • w).re ≤ 1 / 2 := by
+/-- The representative in the strip of a point above height `1`: a translate by an integer, or a translate of its mirror
+image. -/
+theorem exists_strip (w : ℍ) : ∃ (g : W) (n : ℤ), (g • w).im = w.im ∧ 0 ≤ (g • w).re ∧ (g • w).re ≤ 1 / 2 ∧
+    ((g • w).re = w.re - n ∨ (g • w).re = n - w.re) := by
   obtain ⟨gn, -, hn⟩ := exists_W_SL (ModularGroup.T ^ (-⌊w.re⌋))
-  have h1 : ∀ v : ℍ, (gn • v).re = v.re - ⌊w.re⌋ ∧ (gn • v).im = v.im := fun v => by
+  have h1 : (gn • w).re = w.re - ⌊w.re⌋ ∧ (gn • w).im = w.im := by
     rw [hn, modular_T_zpow_smul, vadd_re, vadd_im]
     push_cast
     exact ⟨by ring, rfl⟩
   have h2 := Int.floor_le w.re
   have h3 := Int.lt_floor_add_one w.re
   by_cases h : w.re - ⌊w.re⌋ ≤ 1 / 2
-  · exact ⟨gn, (h1 w).2, by rw [(h1 w).1]; linarith, by rw [(h1 w).1]; exact h⟩
+  · exact ⟨gn, ⌊w.re⌋, h1.2, by rw [h1.1]; linarith, by rw [h1.1]; exact h, Or.inl h1.1⟩
   · obtain ⟨gJ, -, hJ⟩ := exists_W_J
     obtain ⟨gT, -, hT⟩ := exists_W_SL ModularGroup.T
-    refine ⟨gT * gJ * gn, ?_, ?_, ?_⟩ <;>
-      rw [mul_smul, mul_smul, hT, hJ, ← vadd_one_eq]
-    · rw [vadd_im, J_im, (h1 w).2]
-    · rw [vadd_re, J_re, (h1 w).1]; linarith
-    · rw [vadd_re, J_re, (h1 w).1]; push Not at h; linarith
+    have e : ((gT * gJ * gn) • w).re = 1 - (w.re - ⌊w.re⌋) ∧ ((gT * gJ * gn) • w).im = w.im := by
+      rw [mul_smul, mul_smul, hT, hJ, ← vadd_one_eq, vadd_re, vadd_im, J_re, J_im, h1.1, h1.2]
+      exact ⟨by ring, rfl⟩
+    push Not at h
+    exact ⟨gT * gJ * gn, ⌊w.re⌋ + 1, e.2, by rw [e.1]; linarith, by rw [e.1]; linarith,
+      Or.inr (by rw [e.1]; push_cast; ring)⟩
 
-/-- The odd extension at a point above height `1` is `0` when the function vanishes at that height. -/
-theorem ext_high {f : ℍ → ℂ} {w : ℍ} (h1 : 1 < w.im) (hf : ∀ t ∈ tile, t.im = w.im → f t = 0) : ext f w = 0 := by
-  obtain ⟨g, h2, h3, h4⟩ := exists_strip w
+/-- The odd extension at a point above height `1` is `0` when the function vanishes at the points of the table at that
+height whose abscissa is that of the point, up to sign and integers. -/
+theorem ext_high' {f : ℍ → ℂ} {w : ℍ} (h1 : 1 < w.im)
+    (hf : ∀ t ∈ tile, ∀ n : ℤ, t.im = w.im → (t.re = w.re - n ∨ t.re = n - w.re) → f t = 0) : ext f w = 0 := by
+  obtain ⟨g, n, h2, h3, h4, hre⟩ := exists_strip w
   have h5 : ext f (g • w) = 0 := by
     have hn : 1 < (g • w).re ^ 2 + (g • w).im ^ 2 := by rw [h2]; nlinarith [sq_nonneg (g • w).re]
     by_cases hw : 0 < (g • w).re ∧ (g • w).re < 1 / 2
     · have hm : g • w ∈ tile := mem_tile_of hw.1 hw.2 (by rw [h2]; exact h1)
       rw [ext_of_mem_tile hm]
-      exact hf _ hm h2
+      exact hf _ hm n h2 hre
     · have hodd : RH.BilliardBound.Odd fun z : ℍ => (fun ζ : ℂ => ext f (ofComplex ζ)) z := fun a z => by
         simp only [ofComplex_apply]
         exact ext_odd f a z
@@ -400,6 +418,10 @@ theorem ext_high {f : ℍ → ℂ} {w : ℍ} (h1 : 1 < w.im) (hf : ∀ t ∈ til
     have := norm_chi g
     rw [h0, norm_zero] at this
     exact zero_ne_one this
+
+/-- The odd extension at a point above height `1` is `0` when the function vanishes at that height. -/
+theorem ext_high {f : ℍ → ℂ} {w : ℍ} (h1 : 1 < w.im) (hf : ∀ t ∈ tile, t.im = w.im → f t = 0) : ext f w = 0 :=
+  ext_high' h1 fun t ht _ hi _ => hf t ht hi
 
 /-- The extension in all the points is `0` when one point is above height `1` and the function vanishes whenever that
 point has that height. -/

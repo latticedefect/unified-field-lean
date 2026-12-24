@@ -7,7 +7,9 @@ import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Coupling
 `T` is a Hilbert basis of `L²` of the table made of Hecke waves. `ham T N ε` is the self-adjoint operator of the form
 `∑_i ‖∇_i u‖² + ε ∫ (∑_i d(z_i, z_{i+1})²) |u|²` on functions of `N` points that vanish on the walls.
 
-* `ham_isSelfAdjoint`, `ham_core`: it is self-adjoint and acts on the core as `∑_i −y_i²Δ_i + ε ∑_i d(z_i, z_{i+1})²`.
+* `ham_isSelfAdjoint`, `ham_core`: it is self-adjoint and acts on every function of the core as
+  `∑_i −y_i²Δ_i + ε ∑_i d(z_i, z_{i+1})²`. The coupling times a function of the core is square-integrable
+  (`memLp_coupling_core`): on the table `d(z, w)² ≤ 8 (Im z + Im w)`, and the energy controls the height.
 * `ham_form_closed`, `ham_lower_bound`: the form is closed and at least `4π² N ‖u‖²`.
 * `ham_resolvent_compact`: `(ham + 1)⁻¹` is compact. `ham_resolvent_continuous`: it is norm-continuous in `ε`.
 * `exists_ham_eigenbasis`: a Hilbert basis of eigenvectors, eigenvalues `lamN T N n ε` increasing to infinity.
@@ -175,11 +177,89 @@ theorem ham_lower_bound {ε : ℝ} (hε : 0 ≤ ε) (x : (ham T N hε).domain) :
     rw [this]
     linarith) x
 
+/-- On the table the distance to `i` satisfies `d² ≤ 4 Im z`: it grows like the logarithm of the height. -/
+theorem dist_I_sq_le_im {z : ℍ} (hz : z ∈ tile) : dist z UpperHalfPlane.I ^ 2 ≤ 4 * z.im := by
+  obtain ⟨h1, h2, h3⟩ := hz
+  have hy := z.im_pos
+  rw [Complex.normSq_apply] at h3
+  have h3 : 1 < z.re * z.re + z.im * z.im := h3
+  have hh : 17 / 20 < z.im := by nlinarith
+  set d := dist z UpperHalfPlane.I with hd
+  have e : 2 * (Real.cosh d - 1) = (z.re ^ 2 + (z.im - 1) ^ 2) / z.im := by
+    rw [hd, cosh_dist', I_re, I_im]
+    field_simp
+    ring
+  have h4 : 2 * (Real.cosh d - 1) ≤ z.im ^ 2 := by
+    rw [e, div_le_iff₀ hy]
+    have h4 : z.re ^ 2 ≤ 1 / 4 := by nlinarith
+    nlinarith [mul_pos hy hy, sq_nonneg (z.im - 1), mul_nonneg (sub_nonneg.2 hh.le) (sq_nonneg (z.im - 1)),
+      mul_nonneg (sub_nonneg.2 hh.le) (sq_nonneg z.im)]
+  have h5 : (d / 2) ^ 2 ≤ 2 * (Real.cosh (d / 2) - 1) := sq_le_two_cosh_sub_one (d / 2)
+  have h6 : Real.cosh d = 2 * Real.cosh (d / 2) ^ 2 - 1 := by
+    have h7 := Real.cosh_two_mul (d / 2)
+    have h8 := Real.cosh_sq (d / 2)
+    rw [show 2 * (d / 2) = d by ring] at h7
+    linarith
+  have h9 : d ^ 2 / 8 ≤ Real.cosh (d / 2) - 1 := by nlinarith
+  have h10 : (d ^ 2) ^ 2 ≤ (4 * z.im) ^ 2 := by nlinarith [sq_nonneg d]
+  exact le_of_sq_le_sq h10 (by positivity)
+
+/-- `d(z, w)² ≤ 8 (Im z + Im w)` on the table. -/
+theorem dist_sq_le_im {z w : ℍ} (hz : z ∈ tile) (hw : w ∈ tile) : dist z w ^ 2 ≤ 8 * (z.im + w.im) := by
+  have h1 := dist_I_sq_le_im hz
+  have h2 := dist_I_sq_le_im hw
+  have h3 := dist_triangle_right z w UpperHalfPlane.I
+  have h4 : dist z w ^ 2 ≤ (dist z UpperHalfPlane.I + dist w UpperHalfPlane.I) ^ 2 :=
+    pow_le_pow_left₀ dist_nonneg h3 2
+  nlinarith [sq_nonneg (dist z UpperHalfPlane.I - dist w UpperHalfPlane.I)]
+
+/-- On the table the coupling is at most `16 ∑_i Im z_i`. -/
+theorem coupling_le_im {z : Fin N → ℍ} (hz : ∀ i, z i ∈ tile) : coupling z ≤ 16 * ∑ i, (z i).im := by
+  have h1 : coupling z ≤ ∑ i, 8 * ((z i).im + (z (finRotate N i)).im) :=
+    Finset.sum_le_sum fun i _ => dist_sq_le_im (hz i) (hz _)
+  refine h1.trans (le_of_eq ?_)
+  rw [← Finset.mul_sum, Finset.sum_add_distrib, Equiv.sum_comp (finRotate N) fun i => (z i).im]
+  ring
+
+/-- The height at one point times a function of the core is square-integrable. -/
+theorem memLp_height {F : (Fin N → ℂ) → ℂ} (h : IsCore F) (i : Fin N) :
+    MemLp (fun z => (((z i).im : ℝ) : ℂ) * F (cz z)) 2 (muN N) := by
+  have hc : Continuous fun z : Fin N → ℍ => (((z i).im : ℝ) : ℂ) * F (cz z) :=
+    (Complex.continuous_ofReal.comp (continuous_im.comp (continuous_apply i))).mul (continuous_F h.c1)
+  refine ⟨hc.aestronglyMeasurable, lt_top_iff_ne_top.2 fun htop => ?_⟩
+  have e := eLpNorm_sq (fun z : Fin N → ℍ => (((z i).im : ℝ) : ℂ) * F (cz z)) (muN N)
+  rw [htop, ENNReal.top_pow two_ne_zero] at e
+  have e2 : ∫⁻ z, ‖(((z i).im : ℝ) : ℂ) * F (cz z)‖ₑ ^ 2 ∂muN N =
+      ∫⁻ z, (ENNReal.ofReal (z i).im * ‖F (cz z)‖ₑ) ^ 2 ∂muN N := by
+    refine lintegral_congr fun z => ?_
+    rw [enorm_mul]
+    congr 2
+    rw [← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg (z i).im_pos.le]
+  have h1 := mass_core h i
+  have h2 := eLpNorm_sq (Dx i F) (muN N)
+  rw [← e2, ← e, ← h2, ENNReal.mul_top (by simp)] at h1
+  exact (ENNReal.pow_ne_top (h.memx i).2.ne) (top_le_iff.1 h1)
+
+/-- **The coupling times a function of the core is square-integrable.** -/
+theorem memLp_coupling_core {F : (Fin N → ℂ) → ℂ} (h : IsCore F) :
+    MemLp (fun z => ((coupling z : ℝ) : ℂ) * F (cz z)) 2 (muN N) := by
+  have h1 : MemLp (fun z => ∑ i, (((z i).im : ℝ) : ℂ) * F (cz z)) 2 (muN N) :=
+    memLp_finsetSum _ fun i _ => memLp_height N h i
+  have hc : Continuous (coupling : (Fin N → ℍ) → ℝ) := continuous_finsetSum _ fun i _ => (continuous_gap i).pow 2
+  refine MemLp.of_le_mul (c := 16) h1
+    ((Complex.continuous_ofReal.comp hc).mul (continuous_F h.c1)).aestronglyMeasurable ?_
+  filter_upwards [ae_mem_tile N] with z hz
+  have h2 := coupling_le_im N hz
+  have h3 : 0 ≤ ∑ i, (z i).im := Finset.sum_nonneg fun i _ => (z i).im_pos.le
+  rw [← Finset.sum_mul, ← Complex.ofReal_sum, norm_mul, norm_mul, Complex.norm_real, Complex.norm_real,
+    Real.norm_of_nonneg (coupling_nonneg N z), Real.norm_of_nonneg h3, ← mul_assoc]
+  exact mul_le_mul_of_nonneg_right h2 (norm_nonneg _)
+
 /-- **On the core the Hamiltonian is `∑_i −y_i²Δ_i + ε ∑_i d(z_i, z_{i+1})²`.** -/
-theorem ham_core {ε : ℝ} (hε : 0 ≤ ε) (F : Core N)
-    (hV : MemLp (fun z => ((coupling z : ℝ) : ℂ) * F.1 (cz z)) 2 (muN N)) :
+theorem ham_core {ε : ℝ} (hε : 0 ≤ ε) (F : Core N) :
     ∃ h : cv none F ∈ (ham T N hε).domain, (ham T N hε ⟨cv none F, h⟩ : (Fin N → ℍ) → ℂ) =ᵐ[muN N]
       fun z => ∑ i, lapAt i F.1 z + ε * (coupling z * F.1 (cz z)) := by
+  have hV := memLp_coupling_core N F.2
   obtain ⟨h, e⟩ := (mem_op_iff (formE T N) (one_le_formM N hε) (cv none F)
     (∑ i, lv i F + (ε : ℂ) • hV.toLp _)).2 ⟨toQ F, rfl, fun v => by
       have h1 : ⟪v, coupOp N (toQ F)⟫_ℂ = ⟪embN N v, hV.toLp _⟫_ℂ := by

@@ -2,13 +2,13 @@ import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.Continuation
 import Vendor.Whole.Dec22.HartnollAdelic.CycleDilation
 
 /-!
-# Joins: the tree's cycles as closed orbits, and the pole at `s = ½`
+# Joins: the tree's cycles as closed orbits, and the point `s = ½`
 
 * `bkl_cycle_orbit`: the periodic universe `x² = a x + a` of `bkl_cycle` is a primitive closed orbit of the era map's square,
   and its length, computed from the orbit, is the `2 log (x + 1)` of `cycle_dilation`.
 * `golden_factor`: the shortest of them, `a = 1`.
-* `no_extension_at_half`: no operator-valued function continuous at `s = ½` agrees with `mayerOp` on `Re s > ½`; so the
-  determinants of `mayer s` are holomorphic on `Re s > ½` and continue past the point `½`, not through it.
+* `no_extension_at_half`: no operator-valued function continuous at `s = ½` agrees with `mayerOp` on `Re s > ½`. This
+  is a statement on the operator; its determinants are continued in `Meromorphic.lean`.
 
 On the proof path: it puts the tree's classical cycles into the zeta function that the transfer operator's determinants give.
 -/
@@ -69,7 +69,7 @@ theorem bkl_cycle_orbit {a : ℕ} (ha : 1 ≤ a) {x : ℝ} (hx : 0 < x) (h : x ^
     nlinarith
   exact ⟨bkl_cycle ha hx h, _, rfl, hl, fun y hy => by rw [hl]; exact (cycle_dilation hx y hy).2⟩
 
-/-- **The operator has a pole at `s = ½`**: nothing continuous there extends it. -/
+/-- **The operator does not extend to `s = ½`**: no family of operators continuous there agrees with it on `Re s > ½`. -/
 theorem no_extension_at_half : ¬ ∃ F : ℂ → W →L[ℂ] W, ContinuousAt F (1 / 2) ∧ ∀ s : ℂ, 1 / 2 < s.re → F s = mayerOp s := by
   rintro ⟨F, hF, hFs⟩
   have h0 : (0 : ℂ) ∈ disc := by simp [disc]; norm_num

@@ -4,7 +4,7 @@
 #   sh Vendor/Whole/Dec24/GravityLaw/check.sh Vendor.Whole.Dec24.GravityLaw.Foo        -> lake build of the module
 # Exit status is Lean's. Output is Lean's.
 cd "$(dirname "$0")/../../../.." || exit 2
-SLOTS=${SLOTS:-4}
+SLOTS=${SLOTS:-6}
 DIR=Vendor/Whole/Dec24/GravityLaw/.slots
 mkdir -p "$DIR"
 free_gb() { vm_stat | awk '/Pages free|Pages inactive|Pages speculative|Pages purgeable/ {gsub("\\.","",$NF); s+=$NF} END {printf "%d", s*16384/1073741824}'; }
