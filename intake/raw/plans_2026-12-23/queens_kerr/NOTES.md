@@ -7,7 +7,7 @@ of `HawkingRungs` and `LatticeStates` only the area lines.
 
 The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `D = q + 1` is the photon's hole.
 
-**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 161 theorems and 45 definitions, standard axioms: `Axioms.lean`,
+**Lean:** `Vendor/Whole/Dec23/QueensKerr/` (`RH.QueensKerr`, 184 theorems and 49 definitions, standard axioms: `Axioms.lean`,
 `axioms.out`). No route of its own.
 - `QueensKerr.lean` (Tom: "Move it in"): the matches below. The papers' formulas are entered as closed forms and checked against
   their metrics by `scratch/compare.py` and `scratch/prime_holes.py`.
@@ -19,6 +19,8 @@ The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `
 - `RungDimension.lean` (Tom: "Add the link"): the rung `D` and the spacetime dimension `D + 2`.
 - `HoleTriple.lean` (Tom: "Add the triples"): the hole's three numbers, the triangle groups and Beal.
 - `HorizonMap.lean` (Tom: "Work out the map"): the horizon equation as a map of the sphere, and the golden triangle of the cell.
+- `CellRotations.lean` (Tom: "Build the rotations", "the rotations are really important that is sort of the mass gap mechanism"): the
+  triangle's rotations as explicit quaternions, and their lags in `RH.BoostRotation`.
 
 In `ErgoMetric` and `HorizonMetric` the metric is the four-dimensional one, and `D` is the rung, which sets the mass `D/4` and spin
 `√(D − 1)/2` of a four-dimensional hole; it is not a spacetime dimension.
@@ -146,6 +148,28 @@ The way from the cell:
    `Klein.finite347` (`Beal/Klein/`).
 
 Steps 2 to 4 hold for the cell alone. The two cited theorems are not in Lean; stating and proving them for this group is the open step.
+
+## The rotations, and the gap
+
+In `ℍ[K, t − 3, 3t]`, `t² = t + 1` (`CellRotations.lean`; `scratch/cell_rotations.sage`, `scratch/rotation_coeffs.sage`):
+
+| element | coordinates | norm | relation | angle at `t = φ` |
+|---|---|---|---|---|
+| `g` | `(t + i)/2` | 1 | `g⁵ = −1` | `π/5` |
+| `h` | `3/2 + ((9t+3)/10) i + ((t+2)/5) k` | 3 | `h⁶ = −27` | `π/6` |
+| `gh` | | 3 | `(gh)² = −3` | `π/2` |
+| `c = h − 1` | | 1 | `c³ = −1` | |
+| `g' = hgh⁻¹` | `t/2 + ((6t+7)/10) i + ½ j + ((3t+1)/10) k` | 1 | `g'⁵ = −1`, `gg'c = −1` | |
+
+- `1, g, h, gh` multiply among themselves over `ℤ[t]` (`g_sq`, `h_sq'`, `hg`); their trace form has determinant `−(3φ)²` (Sage only).
+- **The gap.** `RH.BoostRotation` reads a step of degree `q + 1` as a boost (the vacuum, `2√q cosh η`) against rotations (matter,
+  `2√q cos θ`), the gap being their lag. `h` is matter at `q = 3` with `θ = π/6`: lag `2√3(cosh η₃ − cos(π/6)) = 1`, above the floor
+  `(√3 − 1)²`, decay `3/4` per step (`h_gap`). `g` has norm 1: its lag `2 − φ = 2(1 − cos(π/5))` is `φ⁻²`, the Yang–Mills deficit of
+  `YangMills.GoldenTree.goldenWeight` (`g_lag`). `3` is also the prime where the algebra ramifies (`HorizonMap.golden_not_square_mod_three`).
+- The fixed points of `g`, `h`, `gh` in the upper half-plane form a triangle with angles `π/5`, `π/6`, `π/2` (Sage, 30 digits).
+- **Not proved:** that `g` and `h` generate a discrete group with exactly these relations (Poincaré's polygon theorem), and that its
+  algebra is `(φ − 3, 3φ)` (Takeuchi). Read as matter of a Hecke step, `h` sits at one `q`; a Hecke operator on the triangle group's
+  Shimura curve, which would make all its eigenvalues such rotations, is not built.
 
 ## Matches
 

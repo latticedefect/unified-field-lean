@@ -1,0 +1,8 @@
+g: trace phi norm 1  h: trace 3 norm 3  gh: trace 0 norm 3
+g^5 = -1  h^6 = -27  (gh)^2 = -3  hg == phi h + 3 g - 3 phi - gh: True
+norm one: c = h - 1, c^3 = -1  c == h^2/3: True  g' = h g h^-1: trace phi  g g' c = -1
+trace form of 1, g, h, gh: [(2, phi, 3, 0), (phi, phi - 1, 0, -3), (3, 0, 3, -3*phi), (0, -3, -3*phi, -6)]  det -9*phi - 9  = -(3 phi)^2: True
+g' in the basis: (-2*phi, 2, phi, -1)
+structure constants integral: True
+fixed points [1.1756*I, 0.25848*I, -0.31833 + 0.50051*I]
+angles of their triangle over pi: at g 0.20000000  at h 0.16666667  at gh 0.50000000

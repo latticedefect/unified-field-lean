@@ -9,6 +9,7 @@ import Vendor.Whole.Dec23.QueensKerr.MyersPerryErgo
 import Vendor.Whole.Dec23.QueensKerr.RungDimension
 import Vendor.Whole.Dec23.QueensKerr.HoleTriple
 import Vendor.Whole.Dec23.QueensKerr.HorizonMap
+import Vendor.Whole.Dec23.QueensKerr.CellRotations
 
 #print axioms RH.QueensKerr.sqrt_one_sub_sq
 #print axioms RH.QueensKerr.ergoCurvature_kappa
@@ -181,3 +182,27 @@ import Vendor.Whole.Dec23.QueensKerr.HorizonMap
 #print axioms RH.QueensKerr.golden_not_square_mod_three
 #print axioms RH.QueensKerr.golden_square_mod_sqrt_five
 #print axioms RH.QueensKerr.klein_icosahedral
+
+#print axioms RH.QueensKerr.c_eq
+#print axioms RH.QueensKerr.g_sq
+#print axioms RH.QueensKerr.c_sq
+#print axioms RH.QueensKerr.h_sq
+#print axioms RH.QueensKerr.gh_sq
+#print axioms RH.QueensKerr.gp_sq
+#print axioms RH.QueensKerr.conj
+#print axioms RH.QueensKerr.triangle
+#print axioms RH.QueensKerr.hg
+#print axioms RH.QueensKerr.h_sq'
+#print axioms RH.QueensKerr.nrd_g
+#print axioms RH.QueensKerr.nrd_h
+#print axioms RH.QueensKerr.nrd_c
+#print axioms RH.QueensKerr.nrd_gp
+#print axioms RH.QueensKerr.nrd_gh
+#print axioms RH.QueensKerr.pow_five_of_sq
+#print axioms RH.QueensKerr.c_pow_three
+#print axioms RH.QueensKerr.cell_triangle
+#print axioms RH.QueensKerr.norm_one_triangle
+#print axioms RH.QueensKerr.cos_pi_div_five'
+#print axioms RH.QueensKerr.rotation_angles
+#print axioms RH.QueensKerr.h_gap
+#print axioms RH.QueensKerr.g_lag
