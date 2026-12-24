@@ -3,6 +3,7 @@ public import AlpogeZeros.P.M30832
 import AlpogeZeros.P.M01807
 import AlpogeZeros.P.M94857
 import AlpogeZeros.P.M48627
+public import AlpogeZeros.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeZeros/Backport/Convert.lean)
 
 @[expose] public section
 open MeasureTheory ProbabilityTheory

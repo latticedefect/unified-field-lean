@@ -5,6 +5,7 @@ import AlpogeZeros.P.M11781
 import AlpogeZeros.P.M42762
 import AlpogeZeros.P.M10674
 public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
+public import AlpogeZeros.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeZeros/Backport/Convert.lean)
 
 @[expose] public section
 

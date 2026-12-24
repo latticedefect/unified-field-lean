@@ -4,6 +4,7 @@ public import AlpogeZeros.P.M48660
 public import AlpogeZeros.P.M30217
 import AlpogeZeros.P.M28858
 import AlpogeZeros.P.M36592
+public import AlpogeZeros.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeZeros/Backport/Convert.lean)
 
 @[expose] public section
 open scoped NNReal BigOperators

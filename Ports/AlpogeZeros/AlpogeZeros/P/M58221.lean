@@ -4,6 +4,7 @@ public import AlpogeZeros.P.M89365
 public import Mathlib.RingTheory.WittVector.TeichmullerSeries
 public import AlpogeZeros.P.M21443
 public import AlpogeZeros.P.M22305
+public import AlpogeZeros.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeZeros/Backport/Convert.lean)
 
 @[expose] public section
 

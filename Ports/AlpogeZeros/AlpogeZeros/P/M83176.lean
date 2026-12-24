@@ -37,6 +37,8 @@ private theorem w573967 (n : ℕ) (c : ℝ) :
   refine Integrable.const_mul ?_ c
   convert ((continuous_pow n).integrableOn_Icc.mono_set (Set.Ioo_subset_Icc_self : w247121 η l ⊆ _)
     |>.integrable_indicator (measurableSet_Ioo : MeasurableSet (w247121 η l))) using 1
+  -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+  all_goals try with_reducible_and_instances rfl
   · funext μ; by_cases w : μ ∈ w247121 η l <;> simp_all [w609296, w247121]
   · infer_instance
 

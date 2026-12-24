@@ -190,6 +190,8 @@ lemma w771084 {a} {y : Bool × Bool × w433119 x' w → F}
 end
 
 include S in
+-- PORT: our instance search for `Nonempty` of this sum type needs more than the default heartbeats
+set_option synthInstance.maxHeartbeats 200000 in
 theorem w918998 (hx : x' ≤ x) (hs : w ≤ s) : v905648 D i p x x' w (1000 * (x + 2) ^ 2 * (s + 1)) := by
   have e : ∀ c : Fin (x' + 1), Option (Bool × Fin c) ↪ Fin (2 * x + 1) := fun c =>
     (Function.Embedding.nonempty_of_card_le (by have := c.2; simp [Fintype.card_option]; omega)).some

@@ -201,10 +201,12 @@ theorem v132757 : w830890 := by
       fun X Y hY h => by linarith
     have := key _ _ (sum_nonneg fun _ _ => sq_nonneg _) h3
     rw [← Nat.cast_le (α := ℝ)]; push_cast
-    convert this
+    -- PORT: our `convert` leaves instance goals (`Real.partialOrder.toLE = Real.instLE`, `NatCast ℝ`)
+    convert this <;> try with_reducible_and_instances rfl
   · have key : ∀ Y : ℝ, 0 ≤ Y → (40 + 2 ^ k * (45 / 64) ^ m) * Y + C ≤ 1000 * Y + ⌈C⌉₊ :=
       fun Y hY => by nlinarith [mul_le_mul_of_nonneg_right hm.le hY]
     have := (h4 v).trans (key _ (sum_nonneg fun _ _ => sq_nonneg _))
     rw [← Nat.cast_le (α := ℝ)]; push_cast
-    convert this
+    -- PORT: our `convert` leaves instance goals (`Real.partialOrder.toLE = Real.instLE`, `NatCast ℝ`)
+    convert this <;> try with_reducible_and_instances rfl
 end w983227

@@ -2,6 +2,7 @@ module
 
 public import AlpogeZeros.P.M98809
 public import AlpogeZeros.P.M28576
+public import AlpogeZeros.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeZeros/Backport/Convert.lean)
 
 @[expose] public section
 

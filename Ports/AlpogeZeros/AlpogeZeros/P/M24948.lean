@@ -130,7 +130,8 @@ theorem w923253 (j : ℕ) (hj : j < S.r) (c : D) :
           omega
   have w559366 : ((Finset.univ.filter fun y : ZMod (S.N (j + 1)) => y.val < S.Ω ∨ S.N (j + 1) ≤ y.val + S.Ω).card : ℝ) ≤
       2 * S.Ω := by exact_mod_cast hcard
-  convert w559366
+  -- PORT: our `convert` leaves the instance goal `Real.partialOrder.toLE = Real.instLE`
+  convert w559366 <;> try with_reducible_and_instances rfl
 
 end v743419
 
