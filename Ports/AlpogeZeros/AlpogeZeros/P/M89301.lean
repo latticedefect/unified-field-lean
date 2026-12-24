@@ -114,7 +114,8 @@ lemma v205952 (h : w478944 k w824431 P) (L : v752461 k.a k.e k.K k.n₀) (X : w3
     (by simpa using h.w668428) h.w071046 (by simpa [v037641.w949636] using h.w934026)
   have w043364 := hR.mono (c' := P.c + (P.w743629 k + 0) * 2 ^ P.T + (0 + 0) * 2 ^ P.T) (by have := h.w586567; simp only [add_zero, zero_mul]; omega) rfl
     (q := P.p₂ k) (by simp only [Fintype.card_fin, hX]; exact w926654.w738572 _)
-  have w513829 : card (Fin P.W₀ × Fin (P.w730013 false) ⊕ Fin P.w103826 × Fin (P.w730013 true)) = P.w072758 := by simp [v037641.w072758, v037641.w730013]
+  have w513829 : card (Fin P.W₀ × Fin (P.w730013 false) ⊕ Fin P.w103826 × Fin (P.w730013 true)) = P.w072758 := by
+    simp [v037641.w072758, v037641.w730013]; exact (Fintype.card_congr (Equiv.refl _)).trans (by simp)
   have hs : (P.w196953 k).s = P.s := rfl
   have w672386 : (P.p₂ k).cm = 0 := rfl
   have w643367 := w497969 (V := P.w117315 k w824431 φ) (w196953 := P.w196953 k) (T := P.T) (i := 1 + k.e * P.I₁ + j * P.k₁ k + k.e * P.I₂)

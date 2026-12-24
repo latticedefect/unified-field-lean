@@ -80,7 +80,7 @@ theorem w561859 (hj : ∀ l, j l ≤ m + 1) : S.w975828 γ ι (v930599 g j) = S.
   exact S.w732182 hγ ex.choose_spec.1 hj ex.choose_spec.2.symm
 
 theorem w953790 : S.w975828 γ ι (⊥ : w943200 p m) = 0 := by
-  have e : (⊥ : w943200 p m) = v930599 (1 : w234091 p m) (Fin.elim0 : Fin 0 → ℕ) := by simp [v930599]
+  have e : (⊥ : w943200 p m) = v930599 (1 : w234091 p m) (Fin.elim0 : Fin 0 → ℕ) := by simp [v930599, iSup_of_empty]
   rw [e, S.w561859 hγ fun l => l.elim0, w595411]
   simp [w381257]
 
