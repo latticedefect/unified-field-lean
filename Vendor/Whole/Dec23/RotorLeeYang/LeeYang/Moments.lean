@@ -6,6 +6,10 @@ open Finset Filter Topology MeasureTheory MvPolynomial
 
 namespace LeeYang
 
+-- PORT: instance resolution finds `SigmaFinite` but not `SFinite` for this product measure at this pin; the instance is given
+instance spins_sfinite (m : ℕ) {V : Type*} [Fintype V] : SFinite (Measure.pi fun _ : V => sigma m) :=
+  @instSFiniteOfSigmaFinite _ _ _ inferInstance
+
 variable {m : ℕ}
 
 theorem sph_int {f : Sph m → ℝ} (hf : Continuous f) : Integrable f (sigma m) := by

@@ -1,5 +1,5 @@
-import CondMean
-import VisibleList
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35P1ConditionalMean.CondMean
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35VisibleWilson.VisibleList
 
 /-!
 # The conditional mean is the floor of Codex's visible passes

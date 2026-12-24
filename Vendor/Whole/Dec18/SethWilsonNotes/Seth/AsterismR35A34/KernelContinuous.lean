@@ -1,6 +1,8 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.AsterismR35A34.KernelBlocks
 
 set_option autoImplicit false
+-- PORT: his lakefile sets this option for every module; this library does not.
+set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 160000
 
 open MeasureTheory StatementsV3 WithLp

@@ -1,88 +1,118 @@
-import Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMIRBasin.ConcreteLinkIntegrate
-import Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMIRBasin.ConcreteHaarSU2
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMIRBasin.ConcreteLinkVanish
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMIRBasin.ConcreteHaarSU2Moments
 
 /-!
-# One plaquette under product Haar
+# Concrete lattice bricks, part 4: the plaquette law and pair independence at `β = 0`
 
-PORT: rebuilt here. Seth Wilson's `YMIRBasin/ConcreteLinkBetaZero.lean` is not on disk; the names and
-statements below are the ones the `AsterismR35*` modules apply, and the proofs were written for this tree.
+TASK-011 Stage 2a (seam `O-IR`) on `StatementsV3.latticeHaar` (`Statements.lean:274`),
+`plaquetteHolonomy` (`:258`) and `wilsonExpectation` (`:288`, at `β = 0` it is the
+`latticeHaar` integral, `wilsonExpectation_zero`, `:456`). Hypothesis `2 ≤ L` throughout: at
+`L = 1`, `e_ν = 0` in `ZMod 1`, the two `μ`-links of a plaquette coincide, and the holonomy is a
+commutator, not Haar distributed.
 
-On a periodic lattice of side at least two, the base link of a plaquette occurs in it exactly once, so
-under product Haar the plaquette holonomy is Haar distributed, and it is independent of every plaquette
-that does not contain that link. The one-face moments under the Wilson law (`R35.wilson_face_haar_lp1c`)
-and the pair energies (`R35.Pair.energy_mode`) start from this.
+* `integral_plaquette`: for `μ ≠ ν`, the plaquette holonomy of independent Haar links is Haar
+  distributed: `∫ g(U_p) d(latticeHaar N L) = ∫ g d(sunHaar N)` (integrate out the base link,
+  then right invariance).
+* `integral_plaquette_mul`: if the base link `(x, μ)` of `p` is not a link of `q`, then
+  `∫ g₁(U_p) g₂(U_q) = (∫ g₁ d(sunHaar N)) · ∫ g₂(U_q)`; `integral_plaquette_mul_of_disjoint`.
+* At `β = 0` on `SU(2)`: `⟨Re tr U_p⟩ = 0`, `⟨(Re tr U_p)²⟩ = 1`, and the covariance of
+  `Re tr U_p`, `Re tr U_q` vanishes when `p`, `q` share no link.
 -/
 
 set_option autoImplicit false
+set_option relaxedAutoImplicit false
 
 noncomputable section
 
 namespace YMIRBasin.ConcreteLink
 
-open MeasureTheory StatementsV3
+open StatementsV3 MeasureTheory YMIRBasin.ConcreteHaar
 
-variable {L : ℕ}
+/-! ## 1. The plaquette holonomy is Haar distributed -/
 
-theorem one_ne_zero_zmod (hL : 2 ≤ L) : (1 : ZMod L) ≠ 0 := by
-  haveI : Fact (1 < L) := ⟨hL⟩
-  exact one_ne_zero
-
-theorem latticeShift_ne_self (hL : 2 ≤ L) (x : LatticeSite L) (μ : Fin 4) :
-    latticeShift x μ ≠ x := by
-  intro h
-  apply one_ne_zero_zmod hL
-  simpa [latticeShift] using congrFun h μ
-
-/-- The four links of the plaquette at `x` in directions `μ, ν`. -/
-def plaqLinks (x : LatticeSite L) (μ ν : Fin 4) : Finset (LatticeSite L × Fin 4) :=
-  {(x, μ), (latticeShift x μ, ν), (latticeShift x ν, μ), (x, ν)}
-
-/-- The last three factors of the plaquette holonomy. -/
-def plaqRest {N : ℕ} (U : LatticeConfig N L) (x : LatticeSite L) (μ ν : Fin 4) : SUN N :=
-  U (latticeShift x μ) ν * (U (latticeShift x ν) μ)⁻¹ * (U x ν)⁻¹
-
-theorem plaquetteHolonomy_linkUpdate_base {N : ℕ} (hL : 2 ≤ L) (U : LatticeConfig N L)
-    (x : LatticeSite L) {μ ν : Fin 4} (hμν : μ ≠ ν) (V : SUN N) :
-    plaquetteHolonomy (linkUpdate U x μ V) x μ ν = V * plaqRest U x μ ν := by
-  unfold plaquetteHolonomy plaqRest
-  rw [linkUpdate_same, linkUpdate_of_ne U V (by simp [Prod.ext_iff, hμν.symm]),
-    linkUpdate_of_ne U V (by simp [Prod.ext_iff, latticeShift_ne_self hL x ν]),
-    linkUpdate_of_ne U V (by simp [Prod.ext_iff, hμν.symm])]
-  simp only [mul_assoc]
-
-theorem plaquetteHolonomy_linkUpdate_of_notMem {N : ℕ} (U : LatticeConfig N L)
-    {x y : LatticeSite L} {μ ν ρ : Fin 4} (V : SUN N) (h : (y, ρ) ∉ plaqLinks x μ ν) :
-    plaquetteHolonomy (linkUpdate U y ρ V) x μ ν = plaquetteHolonomy U x μ ν := by
-  simp only [plaqLinks, Finset.mem_insert, Finset.mem_singleton, not_or] at h
-  obtain ⟨h1, h2, h3, h4⟩ := h
-  unfold plaquetteHolonomy
-  rw [linkUpdate_of_ne U V (Ne.symm h1), linkUpdate_of_ne U V (Ne.symm h2),
-    linkUpdate_of_ne U V (Ne.symm h3), linkUpdate_of_ne U V (Ne.symm h4)]
-
-variable [NeZero L]
-
-/-- A plaquette factors out of any second plaquette that does not contain its base link. -/
-theorem integral_plaquette_mul (hL : 2 ≤ L) (a b : SUN 2 → ℝ) (ha : Continuous a)
-    (hb : Continuous b) (x y : LatticeSite L) {μ ν ρ σ : Fin 4} (hμν : μ ≠ ν)
-    (h : (x, μ) ∉ plaqLinks y ρ σ) :
-    (∫ U, a (plaquetteHolonomy U x μ ν) * b (plaquetteHolonomy U y ρ σ) ∂(latticeHaar 2 L)) =
-      (∫ V, a V ∂(sunHaar 2)) * ∫ U, b (plaquetteHolonomy U y ρ σ) ∂(latticeHaar 2 L) := by
-  rw [integral_linkUpdate _ (integrable_config_of_continuous
-    ((ha.comp (plaquetteHolonomy_continuous x μ ν)).mul
-      (hb.comp (plaquetteHolonomy_continuous y ρ σ)))) x μ, ← integral_const_mul]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun U => ?_)
-  simp only [plaquetteHolonomy_linkUpdate_base hL U x hμν,
-    plaquetteHolonomy_linkUpdate_of_notMem U _ h, integral_mul_const]
-  rw [integral_mul_right_eq_self (μ := sunHaar 2) a]
-
-/-- Under product Haar the holonomy of one plaquette is Haar distributed. -/
-theorem integral_plaquette (hL : 2 ≤ L) (g : SUN 2 → ℝ) (hg : Continuous g)
+/-- **The plaquette law.** For `μ ≠ ν` and `2 ≤ L`, `U_p` is `sunHaar N`-distributed under
+`latticeHaar N L`. -/
+theorem integral_plaquette {N L : ℕ} [NeZero L] (hL : 2 ≤ L) {E : Type*}
+    [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (g : SUN N → E) (hg : Continuous g)
     (x : LatticeSite L) {μ ν : Fin 4} (hμν : μ ≠ ν) :
-    (∫ U, g (plaquetteHolonomy U x μ ν) ∂(latticeHaar 2 L)) = ∫ V, g V ∂(sunHaar 2) := by
-  rw [integral_linkUpdate _ (integrable_config_of_continuous
-    (hg.comp (plaquetteHolonomy_continuous x μ ν))) x μ]
-  simp only [plaquetteHolonomy_linkUpdate_base hL _ x hμν]
-  simp_rw [integral_mul_right_eq_self (μ := sunHaar 2) g]
-  simp
+    ∫ U, g (plaquetteHolonomy U x μ ν) ∂(latticeHaar N L) = ∫ V, g V ∂(sunHaar N) := by
+  rw [integral_linkUpdate (fun U => g (plaquetteHolonomy U x μ ν))
+    (integrable_config_of_continuous (hg.comp (plaquetteHolonomy_continuous x μ ν))) x μ]
+  have hb : ∀ (U : LatticeConfig N L) (V : SUN N),
+      plaquetteHolonomy (linkUpdate U x μ V) x μ ν = V * plaqRest U x μ ν :=
+    fun U V => plaquetteHolonomy_linkUpdate_base hL U x hμν V
+  simp_rw [hb, integral_mul_right_eq_self (μ := sunHaar N) g]
+  rw [integral_const, probReal_univ, one_smul]
+
+/-- **Pair factorization.** If the base link `(x, μ)` of `p` is not a link of `q`, then
+`∫ g₁(U_p) g₂(U_q) = (∫ g₁ d(sunHaar N)) · ∫ g₂(U_q)`. -/
+theorem integral_plaquette_mul {N L : ℕ} [NeZero L] (hL : 2 ≤ L) (g₁ g₂ : SUN N → ℝ)
+    (hg₁ : Continuous g₁) (hg₂ : Continuous g₂) (x y : LatticeSite L) {μ ν ρ σ : Fin 4}
+    (hμν : μ ≠ ν) (hx : (x, μ) ∉ plaqLinks y ρ σ) :
+    ∫ U, g₁ (plaquetteHolonomy U x μ ν) * g₂ (plaquetteHolonomy U y ρ σ) ∂(latticeHaar N L) =
+      (∫ V, g₁ V ∂(sunHaar N)) * ∫ U, g₂ (plaquetteHolonomy U y ρ σ) ∂(latticeHaar N L) := by
+  have hc : Continuous (fun U : LatticeConfig N L =>
+      g₁ (plaquetteHolonomy U x μ ν) * g₂ (plaquetteHolonomy U y ρ σ)) :=
+    (hg₁.comp (plaquetteHolonomy_continuous x μ ν)).mul
+      (hg₂.comp (plaquetteHolonomy_continuous y ρ σ))
+  rw [integral_linkUpdate _ (integrable_config_of_continuous hc) x μ]
+  have hb : ∀ (U : LatticeConfig N L) (V : SUN N),
+      plaquetteHolonomy (linkUpdate U x μ V) x μ ν = V * plaqRest U x μ ν :=
+    fun U V => plaquetteHolonomy_linkUpdate_base hL U x hμν V
+  have hq : ∀ (U : LatticeConfig N L) (V : SUN N),
+      plaquetteHolonomy (linkUpdate U x μ V) y ρ σ = plaquetteHolonomy U y ρ σ :=
+    fun U V => plaquetteHolonomy_linkUpdate_of_notMem U V hx
+  simp_rw [hb, hq, integral_mul_const, integral_mul_right_eq_self (μ := sunHaar N) g₁]
+  rw [integral_const_mul]
+
+/-- Two plaquettes sharing no link are independent at `β = 0`. -/
+theorem integral_plaquette_mul_of_disjoint {N L : ℕ} [NeZero L] (hL : 2 ≤ L)
+    (g₁ g₂ : SUN N → ℝ) (hg₁ : Continuous g₁) (hg₂ : Continuous g₂) (x y : LatticeSite L)
+    {μ ν ρ σ : Fin 4} (hμν : μ ≠ ν)
+    (hdisj : Disjoint (plaqLinks x μ ν) (plaqLinks y ρ σ)) :
+    ∫ U, g₁ (plaquetteHolonomy U x μ ν) * g₂ (plaquetteHolonomy U y ρ σ) ∂(latticeHaar N L) =
+      (∫ U, g₁ (plaquetteHolonomy U x μ ν) ∂(latticeHaar N L)) *
+        ∫ U, g₂ (plaquetteHolonomy U y ρ σ) ∂(latticeHaar N L) := by
+  rw [integral_plaquette_mul hL g₁ g₂ hg₁ hg₂ x y hμν
+    (Finset.disjoint_left.mp hdisj (base_mem_plaqLinks x μ ν)), integral_plaquette hL g₁ hg₁ x hμν]
+
+/-! ## 2. Base facts at `β = 0` on `SU(2)` -/
+
+theorem continuous_re_trace : Continuous (fun V : SUN 2 =>
+    (Matrix.trace (V : Matrix (Fin 2) (Fin 2) ℂ)).re) :=
+  Complex.continuous_re.comp continuous_subtype_val.matrix_trace
+
+/-- `⟨Re tr U_p⟩_{β=0} = 0`. -/
+theorem wilsonExpectation_zero_re_trace_plaquette {L : ℕ} [NeZero L] (hL : 2 ≤ L)
+    (x : LatticeSite L) {μ ν : Fin 4} (hμν : μ ≠ ν) :
+    wilsonExpectation 2 L 0 (fun U =>
+      (Matrix.trace (plaquetteHolonomy U x μ ν : Matrix (Fin 2) (Fin 2) ℂ)).re) = 0 := by
+  rw [wilsonExpectation_zero, integral_plaquette hL _ continuous_re_trace x hμν]
+  exact integral_re_trace
+
+/-- `⟨(Re tr U_p)²⟩_{β=0} = 1`. -/
+theorem wilsonExpectation_zero_re_trace_plaquette_sq {L : ℕ} [NeZero L] (hL : 2 ≤ L)
+    (x : LatticeSite L) {μ ν : Fin 4} (hμν : μ ≠ ν) :
+    wilsonExpectation 2 L 0 (fun U =>
+      (Matrix.trace (plaquetteHolonomy U x μ ν : Matrix (Fin 2) (Fin 2) ℂ)).re ^ 2) = 1 := by
+  rw [wilsonExpectation_zero, integral_plaquette hL (fun V : SUN 2 =>
+    (Matrix.trace (V : Matrix (Fin 2) (Fin 2) ℂ)).re ^ 2) (continuous_re_trace.pow 2) x hμν]
+  exact integral_re_trace_sq
+
+/-- **Zero covariance at `β = 0`.** For plaquettes `p`, `q` sharing no link,
+`⟨Re tr U_p · Re tr U_q⟩ - ⟨Re tr U_p⟩⟨Re tr U_q⟩ = 0` (indeed both terms vanish). -/
+theorem wilsonExpectation_zero_cov_eq_zero {L : ℕ} [NeZero L] (hL : 2 ≤ L)
+    (x y : LatticeSite L) {μ ν ρ σ : Fin 4} (hμν : μ ≠ ν)
+    (hdisj : Disjoint (plaqLinks x μ ν) (plaqLinks y ρ σ)) :
+    wilsonExpectation 2 L 0 (fun U =>
+      (Matrix.trace (plaquetteHolonomy U x μ ν : Matrix (Fin 2) (Fin 2) ℂ)).re *
+        (Matrix.trace (plaquetteHolonomy U y ρ σ : Matrix (Fin 2) (Fin 2) ℂ)).re) -
+    wilsonExpectation 2 L 0 (fun U =>
+      (Matrix.trace (plaquetteHolonomy U x μ ν : Matrix (Fin 2) (Fin 2) ℂ)).re) *
+    wilsonExpectation 2 L 0 (fun U =>
+      (Matrix.trace (plaquetteHolonomy U y ρ σ : Matrix (Fin 2) (Fin 2) ℂ)).re) = 0 := by
+  rw [wilsonExpectation_zero, wilsonExpectation_zero, wilsonExpectation_zero,
+    integral_plaquette_mul_of_disjoint hL _ _ continuous_re_trace continuous_re_trace x y hμν hdisj]
+  ring
 
 end YMIRBasin.ConcreteLink

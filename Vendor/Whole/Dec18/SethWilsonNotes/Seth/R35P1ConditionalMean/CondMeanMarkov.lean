@@ -1,4 +1,4 @@
-import CondMean
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35P1ConditionalMean.CondMean
 
 /-!
 # Lattice Markov property of the conditional mean (lane P1, T7)

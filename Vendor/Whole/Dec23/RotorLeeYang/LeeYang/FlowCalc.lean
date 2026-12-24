@@ -74,14 +74,18 @@ theorem taylor_exp (X Y : Co n →L[ℂ] Co n) : ∃ K : ℝ, 0 ≤ K ∧ ∀ τ
     have := (hasDerivAt_exp_smul_const' (𝕂 := ℝ) X 0).mul (hasDerivAt_exp_smul_const' (𝕂 := ℝ) Y 0)
     have e : X * NormedSpace.exp ((0 : ℝ) • X) * NormedSpace.exp ((0 : ℝ) • Y) +
         NormedSpace.exp ((0 : ℝ) • X) * (Y * NormedSpace.exp ((0 : ℝ) • Y)) = X + Y := by
-      simp [NormedSpace.exp_zero]
+      -- PORT: `simp` does not find `zero_smul` for these operators at this pin; it is given as a term
+      rw [show (0 : ℝ) • X = 0 from zero_smul ℝ X, show (0 : ℝ) • Y = 0 from zero_smul ℝ Y, NormedSpace.exp_zero, mul_one, one_mul, mul_one, mul_one]
     rw [e] at this
     exact this
   refine ⟨max C 0, le_max_right _ _, fun τ hτ => ?_⟩
   have h := hC τ hτ
   rw [taylorWithinEval_succ, taylor_within_zero_eval, iteratedDerivWithin_one,
     hd.hasDerivWithinAt.derivWithin (uniqueDiffOn_Icc_zero_one 0 (by simp))] at h
-  have h0 : f 0 = 1 := by simp [f, NormedSpace.exp_zero]
+  -- PORT: `zero_smul` given as a term, as above
+  have h0 : f 0 = 1 := by
+    show NormedSpace.exp ((0 : ℝ) • X) * NormedSpace.exp ((0 : ℝ) • Y) = 1
+    rw [show (0 : ℝ) • X = 0 from zero_smul ℝ X, show (0 : ℝ) • Y = 0 from zero_smul ℝ Y, NormedSpace.exp_zero, mul_one]
   rw [h0] at h
   have h1 : ‖f τ - (1 + τ • (X + Y))‖ ≤ C * τ ^ 2 := by simpa using h
   exact h1.trans (mul_le_mul_of_nonneg_right (le_max_left _ _) (sq_nonneg _))
@@ -158,7 +162,10 @@ theorem dilation (Φ : Co n →ₗ[ℂ] MvPolynomial ι ℂ) (B : Co n →L[ℂ]
     (fun t => (hd t).deriv) s 0
   have e1 : x s = q := by funext i; simp [hx]
   have e2 : x 0 = (Real.exp (-s) : ℂ) • q := by funext i; simp [hx]
-  have e3 : W 0 = w := by simp [hW, NormedSpace.exp_zero]
+  -- PORT: `zero_smul` given as a term, as above
+  have e3 : W 0 = w := by
+    show NormedSpace.exp ((0 : ℝ) • B) w = w
+    rw [show (0 : ℝ) • B = 0 from zero_smul ℝ B, NormedSpace.exp_zero]; rfl
   simp only [e1, e2, e3] at hconst
   exact hconst
 

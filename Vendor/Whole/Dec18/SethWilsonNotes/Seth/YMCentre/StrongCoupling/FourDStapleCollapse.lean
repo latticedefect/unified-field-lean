@@ -101,7 +101,7 @@ private theorem incident_bwd (x : LatticeSite L) (ρ : Fin 4) (j : Fin 3) :
       orderedPlaq (shiftBack x (otherDir ρ j)) ρ (otherDir ρ j) := by
   fin_cases j <;> rfl
 
-private theorem ordered_inj {y z : LatticeSite L} {ρ σ τ : Fin 4} (hσ : σ ≠ ρ) (hτ : τ ≠ ρ)
+private theorem ordered_inj {y z : LatticeSite L} {ρ σ τ : Fin 4} (hσ : σ ≠ ρ)
     (h : orderedPlaq y ρ σ = orderedPlaq z ρ τ) : y = z ∧ σ = τ := by
   unfold orderedPlaq at h
   split_ifs at h <;> simp only [Prod.mk.injEq] at h
@@ -120,7 +120,7 @@ theorem incidentPlaq_injective (hL : 2 ≤ L) (x : LatticeSite L) (ρ : Fin 4) :
   intro i j h
   rcases fin_six i with ⟨a, rfl⟩ | ⟨a, rfl⟩ <;> rcases fin_six j with ⟨b, rfl⟩ | ⟨b, rfl⟩ <;>
     simp only [incident_fwd, incident_bwd] at h <;>
-    obtain ⟨h1, h2⟩ := ordered_inj (otherDir_ne ρ _) (otherDir_ne ρ _) h
+    obtain ⟨h1, h2⟩ := ordered_inj (otherDir_ne ρ _) h
   · rw [otherDir_injective ρ h2]
   · exact absurd h1.symm (shiftBack_ne_self hL x _)
   · exact absurd h1 (shiftBack_ne_self hL x _)
@@ -216,17 +216,21 @@ private theorem action_split (hL : 2 ≤ L) (β : ℝ) (U : LatticeConfig 2 L) (
     (ρ : Fin 4) (g : SUN 2) :
     wilsonAction 2 L β (updateLink U x ρ g) =
       linkRestAction L β U x ρ + β * ∑ j : Fin 6, (1 - halfReTr (g * staple U x ρ j)) := by
-  rw [action_eq, ← Finset.sum_sdiff (incident_subset x ρ), mul_add, linkRestAction]
-  congr 2
-  · refine Finset.sum_congr rfl fun p hp => ?_
+  have h1 : (∑ p ∈ orderedPlaqs L \ Finset.univ.image (incidentPlaq x ρ),
+      plaqCost (updateLink U x ρ g) p) =
+      ∑ p ∈ orderedPlaqs L \ Finset.univ.image (incidentPlaq x ρ), plaqCost U p := by
+    refine Finset.sum_congr rfl fun p hp => ?_
     obtain ⟨hp1, hp2⟩ := Finset.mem_sdiff.mp hp
     obtain ⟨y, a, b⟩ := p
     have hn : (x, ρ) ∉ plaqLinks y a b := fun hm => hp2 <| by
-      obtain ⟨r, hr⟩ := mem_incidentPlaq_of_mem_plaqLinks x y ρ (by simpa [orderedPlaqs] using hp1) hm
+      obtain ⟨r, hr⟩ := mem_incidentPlaq_of_mem_plaqLinks x y ρ (Finset.mem_filter.mp hp1).2 hm
       exact Finset.mem_image.mpr ⟨r, Finset.mem_univ _, hr.symm⟩
     simp only [plaqCost, updateLink, plaquetteHolonomy_linkUpdate_of_notMem U g hn]
-  · rw [Finset.sum_image (incidentPlaq_injective hL x ρ).injOn]
+  have h2 : (∑ p ∈ Finset.univ.image (incidentPlaq x ρ), plaqCost (updateLink U x ρ g) p) =
+      ∑ j : Fin 6, (1 - halfReTr (g * staple U x ρ j)) := by
+    rw [Finset.sum_image fun i _ j _ h => incidentPlaq_injective hL x ρ h]
     exact Finset.sum_congr rfl fun j _ => cost_incident hL U x ρ g j
+  rw [action_eq, ← Finset.sum_sdiff (incident_subset x ρ), h1, h2, mul_add, linkRestAction]
 
 /-- As a function of one link, the Wilson weight is a constant times the one-plaquette weight at
 coupling `β r`, where `r W` with `0 ≤ r ≤ 6` and `W ∈ SU(2)` is the sum of the six staples. -/

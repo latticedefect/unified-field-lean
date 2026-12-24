@@ -3,6 +3,8 @@ import Vendor.Whole.Dec18.SethWilsonNotes.Seth.AsterismR35A34.TriangleFourth
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.AsterismR35OneCycle.LocalFace
 
 set_option autoImplicit false
+-- PORT: his lakefile sets this option for every module; this library does not.
+set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 180000
 
 open MeasureTheory StatementsV3 YMCentre.Toy2D YMIRBasin.ConcreteLink

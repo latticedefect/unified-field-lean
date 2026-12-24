@@ -1,4 +1,0 @@
-import Vendor.P2M.Theorems.Thm_WeilConjectures_weil_conjectures_curves
-import Vendor.P2M.Theorems.Thm_WeilConjectures_hasse_elliptic_curve
-#print axioms WeilConjectures.weil_conjectures_curves
-#print axioms WeilConjectures.hasse_elliptic_curve

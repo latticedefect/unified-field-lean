@@ -11,7 +11,7 @@ The objects are the same: `Challenge.Z` is `RH.RotorLeeYang.rotorZ` (`Z_eq_rotor
   Corollary 1.5(c), for sites in `Type`; `leeYangRotors_of_solution` and `rotorDecay_of_solution` prove them from this library.
 * `thm_4_1_iff`: Theorem 4.1 is the tree's `grace'` in the Lie norm.
 * `rotorZ_ne_zero_of_mem_Omega`: Theorem 1.1, first part, for `rotorZ`: every field with `Re h₁ > |Im h_⊥|` at each site.
-  The tree's zero-free fields are special cases: those along one direction (`leeYangRotors_of_tube`), and those along two
+  The tree's zero-free fields are special cases: those along one direction (`leeYangRotors_of_solution`), and those along two
   components with `‖β‖ < ⅔ Re α` (`tube_ne_zero_of_solution`). `exists_mem_Omega_not_directed` is a field of `Ω` along no real
   direction, so the first part covers fields that `LeeYangRotors` does not mention.
 * `hecke_rotor_tube`: hence no zero in the whole tube for rotors on the classes of a genus coupled by a Hecke operator.
@@ -36,7 +36,14 @@ variable {m : ℕ} {V : Type} [Fintype V] [DecidableEq V]
 theorem Z_eq_rotorZ (J : V → V → ℝ) (h : V → Fin (m + 2) → ℂ) : Challenge.Z J h = rotorZ J h := rfl
 
 /-- The closed unit ball of the Lie norm is the tree's closed Lie ball. -/
-theorem lieNorm_le_one_iff (q : Fin (m + 1) → ℂ) : Challenge.lieNorm q ≤ 1 ↔ CBall q := LeeYang.lieNorm_le_one_iff q
+theorem lieNorm_le_one_iff (q : Fin (m + 1) → ℂ) : Challenge.lieNorm q ≤ 1 ↔ CBall q := by
+  have h : Challenge.lieNorm q ≤ 1 ↔ LeeYang.CBall q := LeeYang.lieNorm_le_one_iff q
+  rw [h]; simp only [LeeYang.CBall, CBall, nsq, qq]
+  have h1 := LeeYang.norm_Q_le q
+  have h2 := norm_nonneg (∑ i, q i ^ 2)
+  constructor
+  · rintro ⟨h3, h4⟩; exact ⟨by nlinarith, h4⟩
+  · rintro ⟨h3, h4⟩; exact ⟨h1.trans h3, h4⟩
 
 /-- The point `(1, s)` over the real sphere. -/
 theorem onSphere_eq (s : Rotor m) : (Challenge.onSphere s : Idx m → ℂ) = one1 s := by
@@ -196,7 +203,8 @@ theorem isingField_eq {J : Fin n → Fin n → ℝ} (hJs : ∀ x y, J x y = J y 
       rw [Finset.sum_ite_mem, Finset.univ_inter]
     rw [h1, ← Finset.sum_add_distrib]
     refine Finset.sum_congr rfl fun x _ => ?_
-    by_cases hx : x ∈ S <;> simp [sgn, hx] <;> ring
+    by_cases hx : x ∈ S <;> simp [sgn, hx]
+    ring
   rw [hpair, hswap, hfield]
   push_cast; ring
 
@@ -213,10 +221,10 @@ theorem isingField_ne_zero {J : Fin n → Fin n → ℝ} (hJs : ∀ x y, J x y =
 /-- The field `-h` gives the same value as `h`. -/
 theorem isingField_neg (J : Fin n → Fin n → ℝ) (h : Fin n → ℂ) : isingField J (fun x => -h x) = isingField J h := by
   unfold isingField
-  refine Fintype.sum_equiv (Equiv.compl (Finset (Fin n))) _ _ fun S => ?_
+  refine Fintype.sum_equiv (Function.Involutive.toPerm compl compl_involutive) _ _ fun S => ?_
   have hs : ∀ x, sgn Sᶜ x = -sgn S x := fun x => by by_cases hx : x ∈ S <;> simp [sgn, hx]
   change _ = Complex.exp (1 / 2 * ∑ x, ∑ y, (if x = y then 0 else J x y * (sgn Sᶜ x * sgn Sᶜ y)) + ∑ x, h x * sgn Sᶜ x)
-  simp only [hs, neg_mul_neg, neg_mul, mul_neg]
+  simp only [hs, neg_mul, mul_neg, neg_neg]
 
 /-- **The zeros for one component**: in the field `z c_x` with `c_x > 0` every zero has `Re z = 0`, the statement of
 `LeeYangRotors` for spins `±1` and positive weights. -/

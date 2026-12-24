@@ -158,7 +158,12 @@ theorem step_back (Φ : Co n →ₗ[ℂ] MvPolynomial (Fin (m + 1)) ℂ) (N : �
       have h2 : Continuous T := ((contDiff_exp_smul (ε • B) 0).continuous).mul
         ((contDiff_exp_smul (-A) 0).continuous)
       exact h2.clm_apply continuous_const
-    have h3 : g 0 = w := by simp [g, T, NormedSpace.exp_zero]
+    -- PORT: `simp` does not find `zero_smul` for these operators at this pin; it is given as a term
+    have h3 : g 0 = w := by
+      show NormedSpace.exp ((0 : ℝ) • ε • B) (NormedSpace.exp ((0 : ℝ) • (-A)) w) = w
+      rw [show (0 : ℝ) • ε • B = 0 from zero_smul ℝ (ε • B), show (0 : ℝ) • (-A) = 0 from zero_smul ℝ (-A),
+        NormedSpace.exp_zero]
+      rfl
     rw [← h3]
     exact (h1.tendsto 0).mono_left nhdsWithin_le_nhds
   have hderiv : ∀ᶠ τ in 𝓝[>] (0 : ℝ), dd / 2 < ‖eval (γ τ) (pderiv i (Φ (g τ)))‖ := by

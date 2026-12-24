@@ -1,4 +1,4 @@
-import CenterSigned
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35CenteredWilson.CenterSigned
 
 /-!
 # Conditional mean given the links outside a finite link set (lane P1)

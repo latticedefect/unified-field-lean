@@ -5,6 +5,8 @@ import Mathlib.Analysis.MeanInequalities
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Series
 import Mathlib.MeasureTheory.Integral.Bochner.Set
+-- PORT: the source project's lakefile sets this limit for every file
+set_option maxHeartbeats 4000000
 noncomputable section
 namespace YMCentre.Spectral
 abbrev PosSpectrum := YMCentre.IR.CoupledPurityDoubling4D.PosSpectrum

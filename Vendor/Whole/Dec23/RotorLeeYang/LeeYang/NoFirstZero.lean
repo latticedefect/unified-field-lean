@@ -25,8 +25,12 @@ theorem tendsto_exp_back (A : Co n →L[ℂ] Co n) (w₀ : Co n) (t₀ : ℝ) :
 theorem exp_back (A : Co n →L[ℂ] Co n) (w₀ : Co n) (t₀ τ : ℝ) :
     NormedSpace.exp ((t₀ - τ) • A) w₀ =
       NormedSpace.exp (τ • (-A)) (NormedSpace.exp (t₀ • A) w₀) := by
-  have hc : Commute (τ • (-A)) (t₀ • A) :=
-    (((Commute.refl A).neg_left).smul_left τ).smul_right t₀
+  -- PORT: `Commute.smul_left` finds no `SMulCommClass ℝ` instance for these operators at this pin; proved on vectors
+  have hc : Commute (τ • (-A)) (t₀ • A) := ContinuousLinearMap.ext fun v => by
+    show τ • -(A (t₀ • A v)) = t₀ • A (τ • -(A v))
+    rw [← Complex.coe_smul t₀ (A v), ← Complex.coe_smul τ (-(A v)), map_smul, map_smul, map_neg, Complex.coe_smul,
+      Complex.coe_smul]
+    module
   have h1 := exp_add_comm hc
   have h2 : τ • (-A) + t₀ • A = (t₀ - τ) • A := by module
   rw [h2] at h1
@@ -76,7 +80,8 @@ theorem no_first_zero (Φ : Co n →ₗ[ℂ] MvPolynomial (Fin (m + 1)) ℂ) (N 
     (continuous_exp_orbit _ w₀) ?_ (tendsto_exp_back _ w₀) hgen ?_ t ht q hq
   · intro q hq
     have h : NormedSpace.exp ((0 : ℝ) • (L + ε • B)) w₀ = w₀ := by
-      rw [zero_smul, NormedSpace.exp_zero]; rfl
+      -- PORT: `zero_smul` given as a term
+      rw [show (0 : ℝ) • (L + ε • B) = 0 from zero_smul ℝ (L + ε • B), NormedSpace.exp_zero]; rfl
     show eval q (Φ (NormedSpace.exp ((0 : ℝ) • (L + ε • B)) w₀)) ≠ 0
     rw [h]; exact h0 q hq
   · intro t₀ hpos hopen qs hqs hnb hzero hi

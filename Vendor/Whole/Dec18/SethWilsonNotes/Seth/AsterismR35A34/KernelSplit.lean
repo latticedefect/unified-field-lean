@@ -2,6 +2,8 @@ import Vendor.Whole.Dec18.SethWilsonNotes.Seth.AsterismR35A34.KernelBlocks
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.AsterismR35OneCycle.OffBlock
 
 set_option autoImplicit false
+-- PORT: his lakefile sets this option for every module; this library does not.
+set_option maxSynthPendingDepth 3
 
 open MeasureTheory StatementsV3 WithLp
 

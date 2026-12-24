@@ -1,6 +1,6 @@
--- PORT: YMSpec.OSReconstruction, YMSpec.V3Content and YMCentre.Reflection.ShiftedLogConvex are not on disk;
--- PairStepSupport supplies the declarations of them used here.
-import Vendor.Whole.Dec18.SethWilsonNotes.Seth.ContinuumPair.PairStepSupport
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMSpec.OSReconstruction
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMSpec.V3Content
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.Reflection.ShiftedLogConvex
 
 /-! # Continuum pair step: kinematic identities (Claude, 2026-12-14)
 
@@ -255,9 +255,7 @@ theorem pairStepAndAnchor_iff (L_k : ℕ → ℕ) (L_pos : ∀ k, 0 < L_k k) (a_
 the site-0 Wilson mean satisfies `PairStepAndAnchor` with its own `L_k, a_k, β_k, z_k, r_step, c0`. It
 uses only the `n = 2` instance of `dyadic_step_bound` at `![actionObs, actionObs]` and the pair
 conjunct of `lat_nonGaussian_actionObs`. -/
--- PORT: the source takes `D : YMSpec.ContinuumSchwingerData 2`; `ContinuumSchwingerPairData` has only the fields the
--- proof uses, so this asks for less data.
-theorem pairStepAndAnchor_of_data (D : YMSpec.ContinuumSchwingerPairData 2)
+theorem pairStepAndAnchor_of_data (D : YMSpec.ContinuumSchwingerData 2)
     (hc : ∀ k, D.c_k k = @wilsonExpectation 2 (D.L_k k) ⟨(D.L_pos k).ne'⟩ (D.β_k k)
       (fun U => localWilsonDensity 2 (D.L_k k) U 0)) :
     PairStepAndAnchor D.L_k D.L_pos D.a_k D.β_k D.z_k D.r_step D.c0 := by
@@ -275,8 +273,8 @@ theorem pairStepAndAnchor_of_data (D : YMSpec.ContinuumSchwingerPairData 2)
       ![D.actionObs] ![x] (D.actionObs_latObs k) (hc k)
   unfold PairStepAndAnchor
   refine ⟨?_, fun x x' hne => ?_⟩
-  · -- PORT: the source uses the first conjunct of `lat_nonGaussian_actionObs`, here the field `lat_pair_actionObs`
-    filter_upwards [D.lat_pair_actionObs] with k h1
+  · filter_upwards [D.lat_nonGaussian_actionObs] with k hk
+    obtain ⟨h1, -⟩ := hk
     unfold connectedTwoPoint connectedPair at h1
     rwa [hP, hO, hO, mul_zero, sub_zero] at h1
   · obtain ⟨Dc, k₀, hD, hs⟩ := D.dyadic_step_bound 2 ![D.actionObs, D.actionObs] ![x, x']

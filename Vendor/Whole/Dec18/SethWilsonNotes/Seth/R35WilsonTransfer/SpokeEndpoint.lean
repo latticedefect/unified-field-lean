@@ -64,6 +64,8 @@ theorem boundary_signed (R : Placement) (τ : Placement.Times) (ω : Draw)
       2/5 * dst R.d :=
   (compress_le _ _ _ _ _).trans (placement_signed hL hβ h _ R τ ω w hw)
 
+-- PORT: the source is built with `maxSynthPendingDepth = 3` (its lakefile); the instance search here needs it.
+set_option maxSynthPendingDepth 3 in
 theorem difference_ratio {n : ℕ} (hn : 6 ≤ n) :
     ‖transfer d β s t - comparison hL hβ h d x s t‖ / dst n ≤ 2/5 := by
   rw [div_le_iff₀ (dst_pos hn), boundary_sum]

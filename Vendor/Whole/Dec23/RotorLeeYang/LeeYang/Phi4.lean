@@ -353,6 +353,9 @@ theorem Gi_eval (r β : V → ℝ) (hr : ∀ x, 0 < r x) (A : B → V → ℝ) (
         ((1 / 2 * ∑ e, ‖∑ x, A e x • φ x‖ ^ 2 : ℝ) : ℂ) + ∑ x, ∑ j, h x j * φ x j) := by
   set C₁ : ℂ := ∏ _e : B, ((Real.pi : ℂ) / ((1 / 2 : ℝ) : ℂ)) ^ ((Module.finrank ℝ (ES m) : ℂ) / 2) with hC₁
   refine ⟨C₁, ?_⟩
+  -- PORT: the search for this instance times out at this pin; it is given
+  have hsf : SigmaFinite (volume : Measure (ES m)) := inferInstance
+  haveI : ∀ i : V ⊕ B, SigmaFinite (volume : Measure ((fun _ : V ⊕ B => ES m) i)) := fun _ => hsf
   have hmp := (volume_measurePreserving_sumPiEquivProdPi_symm fun _ : V ⊕ B => ES m)
   have h1 := hmp.integral_comp (MeasurableEquiv.sumPiEquivProdPi fun _ : V ⊕ B => ES m).symm.measurableEmbedding
     (Gi r β A h)

@@ -1,5 +1,7 @@
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35WilsonProjectedResponse.NextWilson
 import Vendor.Whole.Dec18.SethWilsonNotes.Seth.R35WilsonLinkLoss.LossNormalized
+-- PORT: `wilsonAction_updateLink_split` is in its own module here.
+import Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.StrongCoupling.FourDStapleSplit
 
 set_option autoImplicit false
 

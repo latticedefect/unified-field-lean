@@ -1,7 +1,0 @@
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Distance
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.Triangle
-import OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.MeanWidth
-#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.PlacementMetric.placementRules
-#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.W_image_smul
-#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.W_translate
-#print axioms OAI.NumberTheory.ExtendedRiemannHypothesis.TensorRate.W_union_of_subset

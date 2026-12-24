@@ -132,13 +132,25 @@ theorem heat_hasSum {N : ℕ} (L : Co (dimS m N) →L[ℂ] Co (dimS m N))
     induction k with
     | zero => rfl
     | succ k ih => rw [Function.iterate_succ_apply', ← ih, ← hL, pow_succ']; rfl
+  -- PORT: `smul_pow` finds no `IsScalarTower ℝ` instance for these operators at this pin; proved here by induction
+  have hsp : ∀ k : ℕ, (t • L) ^ k = t ^ k • L ^ k := by
+    intro k
+    induction k with
+    | zero =>
+      rw [pow_zero, pow_zero, pow_zero]
+      exact (one_smul ℝ (1 : Co (dimS m N) →L[ℂ] Co (dimS m N))).symm
+    | succ k ih =>
+      rw [pow_succ, pow_succ, pow_succ, ih]
+      refine ContinuousLinearMap.ext fun v => ?_
+      show t ^ k • (L ^ k) (t • L v) = (t ^ k * t) • (L ^ k) (L v)
+      rw [← Complex.coe_smul t (L v), map_smul, Complex.coe_smul, smul_smul]
   have h := (NormedSpace.exp_series_hasSum_exp' (𝕂 := ℂ) (t • L)).mapL
     (LinearMap.toContinuousLinearMap l0)
   simp only [LinearMap.coe_toContinuousLinearMap'] at h
   rw [hl] at h
   refine h.congr_fun ?_
   intro k
-  rw [hl, smul_pow]
+  rw [hl, hsp]
   have e : (((k.factorial : ℂ)⁻¹ • (t ^ k • L ^ k)) w) =
       ((t ^ k / (k.factorial : ℝ) : ℝ) : ℂ) • ((L ^ k) w) := by
     show (k.factorial : ℂ)⁻¹ • ((t ^ k : ℝ) • ((L ^ k) w)) = _
@@ -167,8 +179,14 @@ theorem flow_ne_zero {N : ℕ} (L : Co (dimS m N) →L[ℂ] Co (dimS m N))
   set w' := NormedSpace.exp (t • L) w with hw'
   have hinv : NormedSpace.exp ((-t) • L) w' = w := by
     have h1 : NormedSpace.exp ((-t) • L) * NormedSpace.exp (t • L) = 1 := by
-      rw [← exp_add_comm (((Commute.refl L).smul_left _).smul_right _), ← add_smul,
-        neg_add_cancel, zero_smul, NormedSpace.exp_zero]
+      -- PORT: `Commute.smul_left`, `add_smul` and `zero_smul` are not found for these operators at this pin; given as terms
+      have hc : Commute ((-t) • L) (t • L) := ContinuousLinearMap.ext fun v => by
+        show (-t) • L (t • L v) = t • L ((-t) • L v)
+        rw [← Complex.coe_smul t (L v), ← Complex.coe_smul (-t) (L v), map_smul, map_smul, Complex.coe_smul, Complex.coe_smul]
+        exact smul_comm _ _ _
+      have hz : (-t) • L + t • L = 0 :=
+        (add_smul (-t) t L).symm.trans (by rw [neg_add_cancel]; exact zero_smul ℝ L)
+      rw [← exp_add_comm hc, hz, NormedSpace.exp_zero]
     exact congrArg (fun T : Co (dimS m N) →L[ℂ] Co (dimS m N) => T w) h1
   apply MvPolynomial.funext
   intro q

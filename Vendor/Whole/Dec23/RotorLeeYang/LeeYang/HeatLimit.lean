@@ -53,7 +53,9 @@ theorem heat_abstract (Φ : Co n →ₗ[ℂ] MvPolynomial (Fin (m + 1)) ℂ) (N 
     tendsto_iff_dist_tendsto_zero.2 (squeeze_zero (fun _ => dist_nonneg) (fun k => (hwd k).le) hεt)
   have hA : Tendsto (fun k => t • (L + ε k • B)) atTop (𝓝 (t • L)) := by
     have h1 := ((hεt.smul_const B).const_add L).const_smul t
-    simpa using h1
+    -- PORT: `simp` does not find `zero_smul` for these operators at this pin; it is given as a term
+    rw [show (0 : ℝ) • B = 0 from zero_smul ℝ B, add_zero] at h1
+    exact h1
   have hE : Tendsto (fun k => NormedSpace.exp (t • (L + ε k • B))) atTop
       (𝓝 (NormedSpace.exp (t • L))) := (continuous_exp_op.tendsto _).comp hA
   have hlim : Tendsto (fun k => NormedSpace.exp (t • (L + ε k • B)) (w k)) atTop

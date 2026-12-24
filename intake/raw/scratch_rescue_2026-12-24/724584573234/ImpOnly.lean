@@ -1,4 +1,0 @@
-import Vendor.Whole.Dec23.QueensKerr.IcosianLevels
-import Vendor.Nov19.RamanujanFromWeil
-import Vendor.P2M.Theorems.Thm_WeilConjectures_weil_conjectures_curves
-#check @RH.FLTRamanujan.ramanujan_of_eichlerShimura_weil_vendored
