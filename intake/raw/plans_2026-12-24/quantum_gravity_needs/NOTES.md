@@ -20,8 +20,10 @@ list. `NEEDS.md` §7 lists what was not done.
 
 ## The finding in four lines
 
-- No statement of Einstein's equations is in the built tree, the thesis Lean or the pinned Mathlib; no metric is proved to
-  solve them.
+- Einstein's equations for a spacetime are not yet a Lean statement, and their pieces are on disk: Christoffel symbols, the
+  Riemann tensor and curvature in dimension 2 (OpenAI's `OAI.SmoothLocal.Geometry`, used in `LadderGap.lean` for the
+  half-plane), and the thesis's exact Sage Ricci tensor of Kerr, vanishing for `h = Cr`. The first version of `NEEDS.md`
+  said they were absent after greps that left out `.lake`; its correction section lists what the full search found.
 - Every gravity object is defined by the closed formula for its answer; the joins to arithmetic are identities of one
   quadratic for all real parameters.
 - Proved with no hypothesis: infinitely many orthogonal odd Hecke waves on the table, on `Re s = ½`, with their

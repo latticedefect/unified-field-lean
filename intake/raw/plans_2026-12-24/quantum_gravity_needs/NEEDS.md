@@ -18,18 +18,40 @@ Read by me directly: `docs/ARCHITECTURE.md`, `docs/TRUST.md`, `dag/STATE.md` §0
 Mathlib's `Geometry/Manifold`. The three readings were made by agents reading signatures, not proofs; I checked five of
 their quotations against the Lean and all five matched. Nothing was built or rerun.
 
+## Correction (2026-12-24, same day): A is on disk
+
+The first version of this file said Einstein's equations, Christoffel symbols and curvature were "not a statement anywhere
+in the built tree". That came from greps that left out `.lake` and from never opening two files they did return. Tom:
+"we should have A in the repo if you actually fucking searched". Searched again over every directory on disk with no
+exclusion (`rg --no-ignore --hidden`, the Lean and then the notes, Sage and Python, by Christoffel, Ricci, Riemann tensor,
+Einstein, curvature, Kerr–Schild, Schwarzschild, vacuum, metric jet, Levi-Civita, geodesic). What is there:
+
+| What | Where | What it states |
+|---|---|---|
+| Christoffel symbols, the Riemann tensor and the Gauss curvature of a metric in coordinates | OpenAI's `OAI.SmoothLocal.Geometry`: `.lake/ym_gap/OAI/Geometry/IsometricImmersion/{Calculus/CoordinateDerivatives, Metric, Metrics/WarpedMetric}.lean`, copy in `intake/raw/plans_2026-11-17/ym_gap_newer/OAI/` | `coordPartial`, `MetricField`, `inverseMetric`, `christoffel`, `covHessian`, `riemann`, `gaussianCurvature`, for `Coord := Fin 2 → ℝ`; `christoffel_warpedMetric`, `riemann_warpedMetric_0101`, `gaussianCurvature_warpedMetric` computed from the definitions. Dimension 2 |
+| The half-plane's curvature from the Riemann tensor, Gauss–Bonnet, geodesics, the `¼` bound | Tom's `LadderGap.lean` (1,343 lines): `.lake/ym_gap/YMGap/`, `intake/raw/ym_gap_wick_2026-12-14/YMGap/`, `intake/raw/plans_2026-11-17/ym_gap_newer/` | `gaussianCurvature_hyperbolic` (`:707`, curvature `−κ` at every point), `halfPlane_pullback` (`:748`), `halfPlane_curvature` (`:618`, Liouville), `gaussBonnet_triangle` (`:956`, area `π/6 − θ`), `vertical_isGeodesic`, `circle_isGeodesic` (`:1254`, `:1267`), `mckean_halfplane` (`:495`), `rpow_eigen` (`:373`) |
+| **Kerr solves the vacuum equations, exactly** | the thesis: `intake/raw/thesis_other/04_substrate/sage/queens_kerr_radial_vacuum_derivation_2026_09_12.sage`, output `_out/…json` (20 exact checks, all pass), note `04_substrate/QUEENS_KERR_CELL_DERIVATION_2026-09-12.md` (Theorem 1) | over `ℚ(r, a, c, h, h′, h″)`, `c = cos θ`: the metric, its inverse, every Christoffel symbol and all ten Ricci components of the Kerr ansatz with a free radial `h(r)`; Ricci scalar `h″/Σ`; every component vanishes when `h = Cr`; the Kretschmann invariant. Exact Sage, not Lean |
+| The Ricci tensor, scalar curvature and constraint densities of a 3-metric; a Schwarzschild spacetime form | OpenAI's `intake/raw/openai_knp/CKSBondiPenrose.lean` | `MetricJet`, `gamma`, `ricci`, `scalar`, `energy`, `momentum`, `advancedMetric`; its two theorems are `sorry` |
+| The Ricci curvature of a compact gauge group | `.lake/ym_gap/YMGap/RicciFlow.lean` | `ricci G := G.casimir / 4`, `ricciForm_eq`, `ricci_pos` |
+| Einstein's equations from lattice elasticity, in prose | `docs/DERIVATION_CHAIN_CLEAN.md` §9.2–§9.4 | the metric as a window-alignment field; the weak-field Schwarzschild limit |
+
+So A1's definitions exist in dimension 2 with a worked method, and A2 exists as an exact computation. What is still not
+found, after the full search: the same definitions for a 4-dimensional metric in Lean, and a Lean theorem that a
+spacetime metric solves the vacuum equations. §0 item 2 and rows A1, A2, B2 below are corrected to this.
+
 ## 0. In short
 
-1. **The gravity Lean is already unconditional in the usual sense, and that is not what is missing.** The gravity modules
-   of the built tree contain no `sorry` and no `axiom`, their committed axiom outputs are the standard three, and few of
+1. **The gravity Lean is already unconditional in the usual sense, and that is not what is missing.** The Kerr, billiard
+   and cosmology modules read here contain no `sorry` and no `axiom`, their committed axiom outputs are the standard three, and few of
    their theorems take a named open statement as a hypothesis (§5 lists those that do). What is missing is that no
    statement in them is about gravity's law. Every gravity object is defined by the closed formula for its answer, with
    the paper cited in a docstring, and almost every join to arithmetic is an identity of one quadratic that holds for all
    real parameters.
-2. **Einstein's equations are not a statement anywhere in the built tree,** in the thesis Lean, or in the pinned Mathlib.
-   There is no Christoffel symbol, Ricci tensor or Einstein tensor of a spacetime metric, and no theorem that `kerr` or
-   any other metric solves the vacuum equations (searches in `READ_KERR.md` §2 and `READ_THESIS.md` §3; Mathlib at the pin
-   has covariant derivatives and torsion, and no Levi-Civita connection and no curvature).
+2. **Einstein's equations for a spacetime are not yet a Lean statement, and their pieces are on disk** (the correction
+   above). Christoffel symbols, the Riemann tensor and curvature are defined in coordinates in dimension 2 and used for the
+   half-plane; the Kerr ansatz's Ricci tensor is computed exactly in Sage and vanishes for `h = Cr`. No Lean theorem says
+   `kerr` or any 4-dimensional metric solves the vacuum equations. Mathlib at the pin has covariant derivatives and
+   torsion, and no Levi-Civita connection and no curvature.
 3. **There is no target.** RH had Mathlib's `RiemannHypothesis`, Yang–Mills has OpenAI's `JointExistence`
    (`Ports/OpenaiYm/OpenaiYm/ChallengeSpec.lean:186`), BSD has `weakBSD`. No declaration in the repository states what a
    quantum theory of gravity is. The first thing to produce is that statement (§2).
@@ -107,8 +129,8 @@ literature I name it, from memory and not checked today.
 
 | # | Statement | Has | Missing |
 |---|---|---|---|
-| A1 | Einstein's equations: for a metric given by its components on an open set of `ℝ⁴`, the Christoffel symbols, Ricci tensor and Einstein tensor, and `Ric = Λ g` as a `Prop` | nothing in the built tree. The 3-dimensional version exists as text: `intake/raw/openai_knp/CKSBondiPenrose.lean:157–222` (OpenAI's `MetricJet`, `gamma`, `ricci`, `scalar`, and the constraint densities `energy`, `momentum`), Lean 4.34.1, not built here, both of its theorems `sorry` | the definitions at our pin, in any dimension |
-| A2 | `kerr` solves the vacuum equations; so does `myersPerry` | `RH.QueensKerr.kerr` (`ErgoMetric.lean:35`) is the Boyer–Lindquist quadratic form at a point, a function `ℝ⁸ → ℝ`; `myersPerry` likewise. The only check is `scratch/mp8_vacuum.py`, finite differences at one point per case | the theorem. The Kerr–Schild form `η + φ k k`, whose profile the thesis has (`KerrSchildProfile.phi`), is a second way to state it |
+| A1 | Einstein's equations: for a metric given by its components on an open set of `ℝ⁴`, the Christoffel symbols, Ricci tensor and Einstein tensor, and `Ric = Λ g` as a `Prop` | in dimension 2: `OAI.SmoothLocal.Geometry.{coordPartial, MetricField, inverseMetric, christoffel, riemann, gaussianCurvature}` with the warped metric worked through, and `LadderGap.gaussianCurvature_hyperbolic` on them. In dimension 3 at a point: `CKSBondiPenrose.lean:157–222` (`MetricJet`, `gamma`, `ricci`, `scalar`, `energy`, `momentum`) | the same definitions with `Fin n` in place of `Fin 2`, the contraction to Ricci, and the `Prop` |
+| A2 | `kerr` solves the vacuum equations; so does `myersPerry` | the exact computation: `queens_kerr_radial_vacuum_derivation_2026_09_12.sage` gives the inverse metric, every Christoffel symbol and all ten Ricci components in the chart `(t, r, c = cos θ, φ)`, where everything is a rational function, and they vanish for `h = Cr` (20 exact checks). `RH.QueensKerr.kerr` (`ErgoMetric.lean:35`) is the same metric as a quadratic form at a point. `scratch/mp8_vacuum.py` checks Myers–Perry by finite differences | the Lean theorem: A1's Ricci tensor applied to `kerr`, each component closed by the Sage certificate's identity. The same for `myersPerry` |
 | A3 | The horizon quantities derived from the metric: the horizon as the surface where a Killing field is null, `κ` from that field, the area as the integral of the induced metric, and the first law for independent `δM`, `δJ` | derived from `kerr` today: the induced metric and Gauss curvature of the horizon and the ergosurface, their total curvature, `∂_t` null on the ergosurface. By closed formula: `kp`, `km`, `hawkT`, `area`, `tL`, `tR`, the photon orbit (`kerrHorizon`, `Def_U64_KerrOrbits.lean`). `first_law_high` holds along the one curve `M = D/4`, `a = √(D−1)/2` | `κ`, area and `Ω_H` as theorems about `kerr`; the first law in two variables |
 | A4 | Dynamics on the hole: the wave equation of `kerr`, its separation, and geodesics (the photon orbit from the geodesic equation) | none: no wave, Klein–Gordon, Teukolsky or geodesic equation on a hole (`READ_KERR.md` §3) | all of it. The diagnostic's §2.3 names the one that joins the two halves of the record: the near-region wave operator of `kerr` is the `SL(2,ℝ)` Casimir with the temperatures `tL`, `tR`, which would make `s(1 − s)` come out of the metric |
 
@@ -117,7 +139,7 @@ literature I name it, from memory and not checked today.
 | # | Statement | Has | Missing |
 |---|---|---|---|
 | B1 | From A1 to the table: the Kasner metric with exponents `kasner u` solves the vacuum equations and the constraint forces `∑p = ∑p² = 1`; the homogeneous (Bianchi IX) equations are a particle in `(β₁, β₂, β₃)` with the DeWitt form and three walls; a bounce sends `u` to `u − 1` | `kasner_sum`, `kasner_sum_sq` (algebra on the defined exponents); `beta_dewitt` (`β₁β₂ + β₂β₃ + β₃β₁ = s²`); the walls of the defined `β` are the walls of the table (`β₁_eq_zero_iff` …, `ae3_walls`); `bkl_kasner`. The table, `kasner`, `bkl` and `β` are each a `def` | every arrow from the equations: the metric ansatz, the constraint, the reduction, the bounce law (Taub's solution) |
-| B2 | The classical flow: the billiard flow on the table, its ergodicity, and that solutions of B1 follow it toward the singularity | `gaussMap_measurePreserving` (invariance only), `bkl_era_gauss`, `bkl_cycle`, `levy_mean_zeta`. The flow is not defined; ergodicity and mixing are not stated | the flow, ergodicity of the Gauss map, the approach theorem. For the homogeneous case the literature has theorems (Ringström 2001; Béguin 2010; Liebscher and others 2011; Reiterer–Trubowitz 2010) |
+| B2 | The classical flow: the billiard flow on the table, its ergodicity, and that solutions of B1 follow it toward the singularity | `gaussMap_measurePreserving` (invariance only), `bkl_era_gauss`, `bkl_cycle`, `levy_mean_zeta`; in `LadderGap.lean` the half-plane's geodesics (`vertical_isGeodesic`, `circle_isGeodesic`), its curvature and the area of the `(2,3,n)` triangle (`gaussBonnet_triangle`). The flow is not defined; ergodicity and mixing are not stated | the flow, ergodicity of the Gauss map, the approach theorem. For the homogeneous case the literature has theorems (Ringström 2001; Béguin 2010; Liebscher and others 2011; Reiterer–Trubowitz 2010) |
 | B3 | The Wheeler–DeWitt equation: the quantised constraint of B1 with its time variable, and the table problem as its spatial part | the spatial eigenvalue problem only. "Wheeler–DeWitt" occurs in docstrings; `turok_eq6_wdw` is algebra on `s(1 − s)` | the operator, the choice of ordering as a definition, the separation |
 | B4 | Completeness: the Laplacian on `H = L²(tile, dx dy/y²)` with zero on the walls is self-adjoint, its Hecke waves are a complete orthonormal basis, their eigenvalues tend to infinity by Weyl's law | `exists_heckeWave_seq` (infinitely many pairwise orthogonal Hecke waves), `wave_on_half_line` (`Re s = ½`, `(Im s)² ≥ 4π² − ¼`), `Hop_isSymmetric`, `norm_Hop_le`, `Pop_compact`. Not stated: that the `s_j` are distinct or unbounded, completeness, Weyl's law; the even waves; `hypLap_eisensteinE` | self-adjointness, the basis, the count (Selberg's Weyl law in the literature); the even sector with its Eisenstein series if the physics keeps it |
 | B5 | Evolution and probability: a conserved positive inner product on solutions of B3 and a unitary evolution in the time variable | nothing (`READ_BILLIARD.md` §2.5) | all of it |
@@ -187,6 +209,6 @@ It would be Root I. Root II's real content is C1–C3, and nothing in the tree o
 - The readings read signatures and definitions, not proofs. Their "Not read" lists are long and exact; the largest gaps
   are thesis Chapters 11 and 12 (emergent general relativity, cosmology and gravity), which are not in this repository,
   about 9,300 of the 11,774 lines of Chapter 4, and most of `FrontierDeSitter`'s lattice files.
-- Not searched: the outside trees (`.lake/alpo`, `.lake/ym_gap`, OpenAI's releases beyond what is ported) for a curvature
-  tensor or a general-relativity library.
+- The three readings were made before the full search of the correction above. They searched with `.lake` left out, so
+  where one of them says a definition is absent, the correction at the top of this file is what holds.
 - The literature attributions in §2 and §3 are from memory.
