@@ -9,6 +9,13 @@ open scoped NNReal BigOperators ENNReal
 
 namespace w357961.w075803
 
+-- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an
+-- instance for every `f`; ours needs `f` measurable, which every map in this file is: each starts from a discrete space
+private theorem w_port_isProbabilityMeasure_map {γ δ : Type*} [MeasurableSpace γ] [DiscreteMeasurableSpace γ]
+    [MeasurableSpace δ] {μ : Measure γ} [IsProbabilityMeasure μ] {f : γ → δ} : IsProbabilityMeasure (μ.map f) :=
+  Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable
+attribute [local instance] w_port_isProbabilityMeasure_map
+
 section w206673
 variable {α β : Type} [MeasurableSpace α] [MeasurableSpace β] [DiscreteMeasurableSpace α] [DiscreteMeasurableSpace β]
 

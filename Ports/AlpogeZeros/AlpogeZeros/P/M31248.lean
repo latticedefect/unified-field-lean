@@ -151,7 +151,8 @@ theorem w147767 : ∃ D : ℝ, ∀ (n : ℕ) (ψ : w354910 (p := p)),
           ((u.1 μ : ℝ) = c.1 μ ∧ (ψ.1 μ : ℝ) < ((n : ℝ) + 1) * c.1 μ + p * c.1 μ) := by
         by_cases hμA : μ ∈ {μ | ((n : ℝ≥0) + 1) * c.1 μ + p * c.1 μ ≤ ψ.1 μ}
         · exact .inl ⟨by simp [u, w741152 hA _ _ hμA, v001901], by exact_mod_cast hμA⟩
-        · exact .inr ⟨by simp [u, w166009 hA _ _ hμA], by exact_mod_cast not_le.1 hμA⟩
+        -- PORT: our `exact_mod_cast` reads `not_le.1 hμA` against its normal form `↑(n + 1)`, not `hμA`'s set
+        · exact .inr ⟨by simp [u, w166009 hA _ _ hμA], by exact_mod_cast not_le.1 (show ¬((n : ℝ≥0) + 1) * c.1 μ + p * c.1 μ ≤ ψ.1 μ from hμA)⟩
       have h4 := mul_nonneg (sub_nonneg.2 hp1) ha
       have h5 := mul_nonneg (Nat.cast_nonneg (α := ℝ) n) ha
       have w911673 := mul_nonneg (Nat.cast_nonneg (α := ℝ) n) h4

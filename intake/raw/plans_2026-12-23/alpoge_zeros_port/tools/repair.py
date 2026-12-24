@@ -98,6 +98,8 @@ SHIMS = [
      '-- PORT: a section of Mathlib newer than our pin (AlpogeZeros/Backport/InvariantBasic.lean)'),
     (['inertia_smul'], 'AlpogeZeros.Backport.IdealPointwise',
      '-- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/IdealPointwise.lean)'),
+    (['add_divByMonic', 'smul_divByMonic', 'divByMonicHom', 'divByMonicHom_apply'], 'AlpogeZeros.Backport.PolynomialDivByMonic',
+     '-- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/PolynomialDivByMonic.lean)'),
 ]
 top_import = re.compile(r'^(?:public\s+)?(?:meta\s+)?import\s')
 for names, module, mark in SHIMS:

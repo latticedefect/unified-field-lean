@@ -87,6 +87,10 @@ theorem v265048.w920525 (T : A.M.Sub κ) (u : κ → ℤ) :
   have := (h.v508012 (Int.castRingHom ℚ)).w616772 (M := A.M.tov747052) ⊤ T fun j => (u j : ℚ)
   rw [v668818, top_inf_eq, top_inf_eq] at this
   convert this using 3
+  -- PORT: our `convert` leaves `Int.cast = ⇑(Int.castRingHom ℚ)` and `w837720 ℚ s = s.map ⇑(Int.castRingHom ℚ)`, which
+  -- hold by unfolding
+  · rfl
+  · rfl
   ext k; simp [Matrix.mulVec, dotProduct]
 
 theorem v265048.w878902 (hc : Fintype.card ι = Fintype.card κ + 1) (T : A.M.Sub κ) :

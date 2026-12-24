@@ -2,6 +2,7 @@ module
 
 public import AlpogeZeros.P.M83759
 public import Mathlib.Algebra.Polynomial.RingDivision
+public import AlpogeZeros.Backport.PolynomialDivByMonic  -- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/PolynomialDivByMonic.lean)
 
 @[expose] public section
 

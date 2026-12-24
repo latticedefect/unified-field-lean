@@ -2,6 +2,7 @@ module
 
 public import AlpogeZeros.P.M62985
 public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
+public import AlpogeZeros.Backport.PolynomialDivByMonic  -- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/PolynomialDivByMonic.lean)
 
 @[expose] public section
 

@@ -1,5 +1,6 @@
 module
 public import AlpogeZeros.P.M17457
+public import AlpogeZeros.Backport.PolynomialDivByMonic  -- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/PolynomialDivByMonic.lean)
 
 @[expose] public section
 

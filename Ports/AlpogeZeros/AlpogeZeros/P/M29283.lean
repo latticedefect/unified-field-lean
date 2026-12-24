@@ -164,7 +164,8 @@ theorem w815958 (hℓ : ℓ.Prime) : T.v001542 ℓ := by
   intro ι _ _ S hS q hq
   have hp := Nat.prime_iff_prime_int.mp hℓ
   obtain ⟨r, hr, hnd⟩ := (FiniteMultiplicity.of_prime_left hp hq).exists_eq_pow_mul_and_not_dvd
-  rw [← v042732, padicValInt.of_ne_one_ne_zero, ← w463684 h hS]
+  -- PORT: our `rw` leaves `padicValInt.of_ne_one_ne_zero`'s hypotheses `ℓ ≠ 1`, `q ≠ 0` as goals
+  rw [← v042732, padicValInt.of_ne_one_ne_zero hℓ.ne_one hq, ← w463684 h hS]
   nth_rw 1 [hr]
   rw [v747052.Sub.v591520, w493584 h (hp.coprime_iff_not_dvd.2 hnd).symm hS]
 end Prime
