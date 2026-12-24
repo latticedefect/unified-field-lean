@@ -27,7 +27,8 @@ def half (S : Schedule) (m p : ℕ) : Side := ⟨(S.side m p).val / 2, by
   apply Nat.div_pos (show 2 ≤ _ from (le_trans (by norm_num) (show 4 ≤ _ from Nat.le_of_dvd (S.side m p).property (S.side_four m p)))) (by norm_num)⟩
 
 lemma original (S : Schedule) (m p : ℕ) : (S.side m p).val = 2*(half S m p).val := by
-  have := S.side_four m p; dsimp [half]; omega
+  -- PORT: our dsimp leaves the value of the subtype half unreduced, which omega reads as an atom; stated with show
+  have := S.side_four m p; show (S.side m p).val = 2 * ((S.side m p).val / 2); omega
 
 /-- Translate tiling so that initial cell is *centered* at cutoff site o.
 Use odd subdivision from level m. -/

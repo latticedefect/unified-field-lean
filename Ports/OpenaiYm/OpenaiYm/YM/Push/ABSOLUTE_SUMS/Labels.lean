@@ -134,6 +134,8 @@ theorem forced (A : Activities G f) (b : BudgetPoint) {γ : ℝ} (h : A.KBound b
   have he : Ac.Hit (forcedCore A) b.B w b.supportExponent γ := by
     intro x; convert hh x using 1
     ext i; simp [BudgetPoint.mass,forcedCore,mul_comm]
+    -- PORT: our simp leaves the two sides with different Decidable instances of one condition; by cases on it
+    by_cases hx : x ∈ (A.forced i).support <;> simp [hx]
   refine ⟨w,hw,he,fun p l B C a ε hC hr hB hs k g Y hy hg hG => ?_⟩
   choose o ho using fun i => (A.forced i).inventory_ne
   have hk i := (A.forced i).inventory_sup (ho i)

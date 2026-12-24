@@ -103,6 +103,8 @@ lemma readCast {s : ℕ} {w : L.Word} (h : s=w.length) (p : Fin s → L.Plant) (
 @[simp] theorem readAt (v : Fin n → L.Token) (x : Points n) : S.expect (realize v x) = S.read x v := by
   refine S.readCast (by simp [realize]) (fun i => (x i,v i)) x v ?_ (fun _ => rfl)
   simp [realize]
+  -- PORT: our simp leaves the components at a Fin.cast of the index, which are rfl
+  exact fun i => ⟨rfl, rfl⟩
 
 theorem order {v w : L.Word} (h : S.Symmetric) (hx : distinct v) (hv : List.Perm v w) : S.expect w = S.expect v := by
   have hw : distinct w := locations.mpr ((hv.map Prod.fst).nodup (locations.mp hx))

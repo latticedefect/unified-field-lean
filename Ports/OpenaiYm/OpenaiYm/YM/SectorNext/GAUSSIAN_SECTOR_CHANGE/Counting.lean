@@ -40,6 +40,8 @@ lemma fibre_volume : MeasurePreserving (fibres (ι:=ι) (θ:=θ)) volume volume 
   · simp_rw [volume_pi_pi, Fintype.prod_prod_type]
   ext x
   simp [fibres, Set.mem_pi, uncurry]
+  -- PORT: our simp leaves the symm of the equiv applied; it is uncurry by unfolding
+  exact Iff.rfl
 
 abbrev Prices (G : Gauge) (ι : Type) := Vec (ι × G.ColorIndex)
 

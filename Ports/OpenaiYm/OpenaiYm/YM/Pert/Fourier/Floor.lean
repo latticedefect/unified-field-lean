@@ -20,7 +20,8 @@ lemma point_tax (t : ℝ) (ht : t∈Set.Icc (0:ℝ) 2) (D : List Axis) (p : Site
   by_cases h : p∈window t n; swap
   · rw [if_neg h,crop,disk_out (le_of_not_ge (fun hx=>h (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hx⟩)))]; simp
   have htq : ‖stretch t p‖ ≤ 1 := Finset.mem_filter.mp h|>.2; let q:= stretch t p
-  have hp : ‖(D.map (numerator t q)).prod‖≤1 := by induction D with | nil => simp | cons a D e=> dsimp only [List.map_cons,List.prod_cons]; rw [Complex.norm_mul]; exact mul_le_one₀ (numerator_bd _ _ htq a) (norm_nonneg _) e
+  -- PORT: our dsimp makes no progress with List.map_cons, List.prod_cons here; simp only
+  have hp : ‖(D.map (numerator t q)).prod‖≤1 := by induction D with | nil => simp | cons a D e=> simp only [List.map_cons,List.prod_cons]; rw [Complex.norm_mul]; exact mul_le_one₀ (numerator_bd _ _ htq a) (norm_nonneg _) e
   have e : 0 ≤ latticeD t q := by unfold latticeD; exact Finset.sum_nonneg fun i hi=>sq_nonneg _
   rw [if_pos h,Complex.norm_mul,symbol, Complex.norm_mul,norm_inv,Complex.norm_real,Complex.norm_real, Real.norm_of_nonneg (by unfold crop; exact disk.nonneg)]
   have : 0≤crop t p := disk.nonneg

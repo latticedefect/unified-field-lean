@@ -67,7 +67,8 @@ lemma undo_meas : Measurable H.undo := by
     have hx : H.undo =ᶠ[𝓝 (G.lieExp v)] (fun u=>G.plog (G.mat u)) := by
       filter_upwards [ho.mem_nhds hk] with u hu; exact if_pos hu
     exact (he.congr hx.symm).continuousWithinAt
-  · have hx : sᶜ.restrict H.undo = fun _ => (0:G.Color) := by
+  -- PORT: our Mathlib names Set.restrict Set.domRestrict, and the goal carries the new name
+  · have hx : sᶜ.domRestrict H.undo = fun _ => (0:G.Color) := by
       funext i; exact if_neg (show i.val∉H.enters from i.property)
     rw [hx]; exact measurable_const
 

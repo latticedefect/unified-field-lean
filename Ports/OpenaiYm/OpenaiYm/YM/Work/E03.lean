@@ -204,8 +204,10 @@ lemma leap_anchored (S : StepData c f) (M : Towers S.patch.L) (B : ℕ) (V : Con
     (fun i j u => casted S M (B/100000) V (mesh i) (mesh j) u) B he hK ?_ ?_
   · intro i j u; rw [hsplit]; dsimp only [casted, meshEquiv, Equiv.coe_fn_mk]
     split
-    next h => rw [if_pos h.2]; exact norm_rated_le ..
-    next h => split <;> simp
+    -- PORT: after our dsimp the target is not type-correct at implicit transparency, so rw, split and simp cannot
+    -- open the if; the same bounds through le_of_le_of_eq, le_of_eq_of_le and ite_nonneg
+    next h => exact le_of_le_of_eq (norm_rated_le ..) (if_pos h.2).symm
+    next h => exact le_of_eq_of_le norm_zero (ite_nonneg (norm_nonneg _) le_rfl)
   intro i j u h; rw [hsplit]; dsimp only [casted] at h; split at h
   next hq =>
     let x := (mesh i).1

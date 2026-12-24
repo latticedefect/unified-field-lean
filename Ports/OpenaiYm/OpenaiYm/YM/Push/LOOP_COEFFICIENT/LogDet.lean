@@ -113,6 +113,10 @@ lemma logdet_mixed {X : E → Matrix ι ι ℝ} {x : E} (hx : ContDiffAt ℝ ω 
     h.fderiv_eq, H]
   simp only [ContinuousLinearMap.comp_zero, zero_add, Function.comp_apply, ContinuousLinearMap.comp_apply,
     _root_.add_apply, _root_.smul_apply, ContinuousLinearMap.flip_apply, traceFee, iteratedFDeriv_two_apply]
+  -- PORT: our simp does not apply the composite with the trace τ (another instance path on the matrices); the left
+  -- side restated by unfolding, the trace of the product rule
+  change ((X x)⁻¹ * fderiv ℝ (fderiv ℝ X) x v w +
+    fderiv ℝ (fun X => X⁻¹) (X x) (fderiv ℝ X x v) * fderiv ℝ X x w).trace = _
   erw [inv_variation _ hu]
   change (_ + -(M⁻¹ * _ * M⁻¹) * _).trace = _
   rw [neg_mul, trace_add, trace_neg]

@@ -68,7 +68,8 @@ def fold {ω : Type*} (f : ι → (n : ℕ) → (Fin n → ω) → ω) (a : Rose
 
 @[simp] theorem fold_node {ω : Type*} {f : ι → (n : ℕ) → (Fin n → ω) → ω} {n : ℕ} {i} (x : Fin n → Rose ι) :
     fold f (root i x)=f i _ (fun j => fold f (x j)) := by
-  unfold fold root; rw [WType.elim]
+  -- PORT: our WType.elim has no equation theorem for rw here; elim on a node reduces, so rfl
+  unfold fold root; rfl
 
 variable {c : Side} (S : ι → Support c) (B : ℕ)
 

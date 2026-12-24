@@ -155,7 +155,10 @@ lemma Cohere.smooth (hh : Cohere A) (j l : I) (i : Axis) : Cohere (operate j l i
     have he : along i ((X l).1+b) (S.erase i) (peek l (move b ∘ X) A) =
         fun y => along i (X l).1 (S.erase i) (peek l X A) (y - b i) := funext <| along_present _ _ _ _ _ ht
     rw [he,Ray.translate]
-  rfl
+    -- PORT: our split leaves the if on the same condition in the other summand and in the other case; each is
+    -- decided by the case hypothesis
+    exact (if_pos (by assumption)).trans rfl
+  exact (if_neg (by assumption)).trans rfl
 
 
 namespace Pricing

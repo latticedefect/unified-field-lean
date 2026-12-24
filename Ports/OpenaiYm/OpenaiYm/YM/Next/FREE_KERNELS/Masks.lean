@@ -26,7 +26,10 @@ lemma mask_nil (t : Axis → ℂ) : mask 0 t=1 := by
 lemma mask_value (t : Axis → ℂ) (a b : TypeFace 1) : mask 1 t a b=if a=b then t (axisEquiv.symm a) else 0 := by
   by_cases h : a=b <;> simp [mask,h]
   obtain ⟨x,rfl⟩ := axisEquiv.surjective b
+  -- PORT: our simp leaves the product over the face of x through Equiv.ofBijective; restated over coord x
   rw [axisEquiv.symm_apply_apply]; simp [inventory,axisEquiv,coord]
+  show ∏ i ∈ (coord x).val, t i = t x
+  simp [coord]
 lemma mask_trans (r : ℕ) (q : Axis → ℂ) : (mask r q).transpose=mask r q := Matrix.diagonal_transpose _
 lemma mask_adj (r : ℕ) (q : Axis → ℂ) : (mask r q)ᴴ=mask r (star q) := by
   unfold mask; ext i j; simp [inventory,Matrix.conjTranspose_apply,Matrix.diagonal_apply,eq_comm]; split_ifs with h <;> simp [*]

@@ -38,7 +38,10 @@ lemma exists_budget (G : Gauge) : Nonempty (HaarBudget G) := by
 variable {G : Gauge} {n : Side} {R : Rep G n} {σ A Λ δ w : ℝ} (h : R.Lawful σ A Λ δ w)
 
 private lemma mask_law {X : Type*} [Zero X] (t : ℝ) (S : Support n) (F : Config G n → X) (hf : GaugeInvariant F) :
-    GaugeInvariant (masked t S F) := by intro k U; classical simp [masked,indicator,Healthy,hf k U]
+    GaugeInvariant (masked t S F) := by
+  -- PORT: our classical simp leaves the two sides with different Decidable instances of one condition; by cases on it
+  intro k U; classical simp [masked,indicator,Healthy,hf k U]
+  by_cases hc : Disjoint S (flags t U) <;> simp [hc]
 
 include h
 

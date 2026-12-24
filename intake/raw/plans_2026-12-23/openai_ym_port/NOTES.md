@@ -86,6 +86,24 @@ and `debug.skipKernelTC`:
   integral without end: over an hour with the submission's `maxHeartbeats 0`, where the driver's round was stopped. Now
   `moment_eq` is applied term by term (`congrArg₂`, `Finset.sum_congr`; `congr 1` itself loops on its `rfl` attempts), and
   `fromWilson` rewrites the one limit. It compiles in 4 s, also under a limit of 400000 heartbeats.
+- After the first pass of the driver (778 built, the other 8,701 behind these 13):
+  - `Cells/Packing` (`original`): our dsimp leaves the value of the subtype `half`; stated with `show`, then `omega`.
+  - `Pert/Fourier/Floor`: our dsimp makes no progress with `List.map_cons`, `List.prod_cons`; `simp only`.
+  - `Euclid/Words` (`readAt`): our simp leaves components at a `Fin.cast` of the index; `rfl`.
+  - `Next/FREE_KERNELS/Masks` (`mask_value`): our simp leaves a product through `Equiv.ofBijective`; restated over `coord x`.
+  - `Next/RANK/Determinant` (`mask_law`) and `Push/ABSOLUTE_SUMS/Labels`: our simp leaves two sides with different
+    `Decidable` instances of one condition; `by_cases` on it.
+  - `SectorNext/GAUSSIAN_SECTOR_CHANGE/Counting` (`fibre_volume`): our simp leaves an equiv's `symm` applied; `Iff.rfl`.
+  - `Further/DENSE_MIXED_KERNELS/Port`: our Mathlib names `Set.restrict` `Set.domRestrict`.
+  - `SectorNext/RECONNECTED_LOCALITY/Rose` (`fold_node`): no equation theorem of `WType.elim` for `rw`; `rfl`.
+  - `UVNext/FREE_STRESS_CERTIFICATE/Components`: our simp leaves `valueAt` applied as a structure in the hypothesis only;
+    `simp ... at H ⊢`, `exact`.
+  - `Push/LOOP_COEFFICIENT/LogDet`: our simp does not apply the composite with the trace (another instance path on the
+    matrices); the left side restated with `change`.
+  - `AnalyticNext/QUARTIC_MATCH/Cells/Long` (`Cohere.smooth`): our `split` leaves the `if` on the same condition in the
+    other summand and in the other case; `if_pos`, `if_neg` with the case hypothesis.
+  - `Work/E03`: after our dsimp the target is not type-correct at implicit transparency, so `rw`, `split` and `simp` fail;
+    the same bounds through `le_of_le_of_eq`, `le_of_eq_of_le`, `ite_nonneg`.
 
 ## Status
 

@@ -146,7 +146,10 @@ theorem synth (h : G.Simple) (j : ℕ) :
       change inner ℝ y ((dye (b i) A y).value a v) = _ at H
       rw [dye_value, real_inner_smul_right] at H
       change inner ℝ (b i) (A.value a v) * inner ℝ y y = _ at H
-      simpa [y, b.inner_eq_one,valueAt] using H.symm
+      -- PORT: our simp leaves the linear map valueAt applied as a structure in H, not in the goal; the two agree by
+      -- unfolding, so exact
+      simp [y, b.inner_eq_one,valueAt] at H ⊢
+      exact H.symm
     _ = A.value a v := by simp only [← b.repr_apply_apply,b.sum_repr]
 
 theorem component_form (h : G.Simple) (B : Taylor G j →ₗ[ℝ] Taylor G l →ₗ[ℝ] ℂ)
