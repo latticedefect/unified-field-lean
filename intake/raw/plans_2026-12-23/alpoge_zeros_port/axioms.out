@@ -1,0 +1,9 @@
+w897157 : ArtinHolomorphy.Statement
+'w897157' depends on axioms: [propext, Classical.choice, Quot.sound]
+w257247.w765667 : DedekindConjecture.Quotient
+'w257247.w765667' depends on axioms: [propext, Classical.choice, Quot.sound]
+w638770.w765667 : DedekindConjecture.Compositum
+'w638770.w765667' depends on axioms: [propext, Classical.choice, Quot.sound]
+w493061.w765667 : ExtendedRiemannHypothesis.Statement
+'w493061.w765667' depends on axioms: [propext, Classical.choice, Quot.sound]
+guard: lowest available 15298 MB, 30 s, done
