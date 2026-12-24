@@ -1,0 +1,97 @@
+⚠ [8706/8711] Replayed OpenaiYm.YM.Gauge.MatrixGroup
+warning: Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:63:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:81:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:85:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:87:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [8707/8711] Built OpenaiYm.YM.Lattice.Site (3.2s)
+✖ [8709/8711] Building OpenaiYm.YM.Gauge.Lie (3.0s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/OpenaiYm/OpenaiYm/YM/Gauge/Lie.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/OpenaiYm/YM/Gauge/Lie.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/OpenaiYm/YM/Gauge/Lie.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/OpenaiYm/YM/Gauge/Lie.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/OpenaiYm/YM/Gauge/Lie.setup.json --json
+warning: Ports/OpenaiYm/OpenaiYm/YM/Gauge/Lie.lean:84:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/OpenaiYm/OpenaiYm/YM/Gauge/Lie.lean:93:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: Ports/OpenaiYm/OpenaiYm/YM/Gauge/Lie.lean:99:53: unsolved goals
+G : Gauge
+f : ℝ → G.Mat
+X : G.Mat
+h : HasDerivAt f X 0
+h0 : f 0 = 1
+hm : ∀ (t : ℝ), f t ∈ range G.mat
+t : ℝ
+F : ℝ → G.Mat := fun s => f (t * s)
+dh : HasDerivAt F (t • X) 0
+n : ℕ
+u : G.El
+hu : G.mat u = f (t * (↑n)⁻¹)
+b : G.El →* G.Mat := { toFun := G.mat, map_one' := ⋯, map_mul' := ⋯ }
+⊢ { toFun := G.mat, map_one' := ⋯ } u ^ n = f (t * (↑n)⁻¹) ^ n
+warning: Ports/OpenaiYm/OpenaiYm/YM/Gauge/Lie.lean:111:43: This simp argument is unused:
+  OneHom.coe_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_pow, b, MonoidHom.coe_mk, hu]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/OpenaiYm/OpenaiYm/YM/Gauge/Lie.lean:111:58: This simp argument is unused:
+  hu
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_pow, b, MonoidHom.coe_mk, OneHom.coe_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/OpenaiYm/OpenaiYm/YM/Gauge/Lie.lean:147:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: Lean exited with code 1
+⚠ [8710/8711] Built OpenaiYm.YM.Space.Configurations (4.3s)
+warning: Ports/OpenaiYm/OpenaiYm/YM/Space/Configurations.lean:87:27: `Set.mem_setOf` has been deprecated: Use `Set.mem_ofPred` instead
+✔ [8711/8711] Built YmGapWick.LatticeLetter (19s)
+Some required targets logged failures:
+- OpenaiYm.YM.Gauge.Lie
+error: build failed
+guard: lowest available 19704 MB, 24 s, done

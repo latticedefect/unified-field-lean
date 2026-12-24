@@ -76,6 +76,16 @@ lean_lib «AlpogeZerosQ» where
   globs := #[.submodules `AlpogeZeros.Q]
   leanOptions := #[⟨`autoImplicit, true⟩, ⟨`relaxedAutoImplicit, true⟩]
 
+/-- OpenAI's Yang–Mills submission of 2026-10-28 (`intake/raw/yangmills_ym/submissions/openai-20261028/submission`; Lean
+v4.32.0, Mathlib 81a5d257) and the ym_gap modules of `ClassClock`'s closure (`intake/raw/ym_gap_wick_2026-12-14/YMGap`,
+latticedefect/ym_gap @8fa51115): the import cone of `ClassClock`, under module names `OpenaiYm.*` and `YmGapWick.*`, repaired
+for this pin with `-- PORT:` lines (Tom 2026-12-23: "Port ClassClock first", "Add the library"), built only when targeted.
+Options are the submission's lakefile's. Notes: intake/raw/plans_2026-12-23/openai_ym_port/NOTES.md. -/
+lean_lib «OpenaiYmPort» where
+  srcDir := "Ports/OpenaiYm"
+  globs := #[.submodules `OpenaiYm, .submodules `YmGapWick]
+  leanOptions := #[⟨`maxHeartbeats, (0 : Nat)⟩, ⟨`maxRecDepth, (4096 : Nat)⟩]
+
 
 lean_lib «Theorems» where
   globs := #[.andSubmodules `Theorems]
