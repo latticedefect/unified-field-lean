@@ -4269,6 +4269,7 @@ import Vendor.Whole.Dec24.InversionPath.CodeJoin
 import Vendor.Whole.Dec24.InversionPath.Degree25
 import Vendor.Whole.Dec24.InversionPath.EveryLevel
 import Vendor.Whole.Dec24.InversionPath.HoleJoin
+import Vendor.Whole.Dec24.InversionPath.Nodes
 import Vendor.Whole.Dec24.InversionPath.Path
 import Vendor.Whole.Dec24.InversionPath.SheetStep
 import Vendor.Whole.Dec24.InversionPath.TwistJoin

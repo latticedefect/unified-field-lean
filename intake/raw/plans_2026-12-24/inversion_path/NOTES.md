@@ -22,11 +22,12 @@ to J6, the theorem that states the path, and the joins that put the abc, Frey, B
 | `ArithJoin.lean` | 18, 2 defs, 1 instance | Frey, abc, Beal, the phases |
 | `EveryLevel.lean` | 6 | the sheet swap and the Frey curve at every odd prime |
 | `Degree25.lean` | 21 | the degree-25 local factor, the fifth roots of unity, the `E8` fold, the golden plane at 167 |
+| `Nodes.lean` | 17, 4 defs | the degree-25 function's nodes against the `E8` shells, the fold and a cut-and-project set |
 | `Path.lean` | 2 | `turok_rung`, `inversion_path` |
 
 Each built with `lake build Vendor.Whole.Dec24.InversionPath.<File>` under the memory guard
 (`intake/raw/plans_2026-12-23/alpoge_zeros_port/tools/sysguard.sh`, lowest available memory 10.0 GB; the rules' `admit.sh`
-is not at the path they give). `Axioms.lean` here prints 70 of the 88 theorems (`axioms.out`): 65 on
+is not at the path they give). `Axioms.lean` here prints 85 of the 105 theorems (`axioms.out`): 80 on
 `[propext, Classical.choice, Quot.sound]`, `toF8_bijective` on `[propext]`, and `frey_swap`, `phi2_symm`,
 `weight_integral_dvd`, `degree25_unique` on `[propext, Quot.sound]`. No `sorry`, no `native_decide`; the finite checks are
 `decide +kernel`.
@@ -205,13 +206,68 @@ What this says for the record: a function can carry the quasicrystal's golden lo
 unit-circle roots and a functional equation, and have zeros off the line. The golden plane at 167 has the same quadratic
 with the Hecke algebra around it. No statement here derives the degree-25 function from level 167 or from `E8`.
 
-Not done: the paper's measure (radial on `ℝ²⁵`, equal to its Fourier transform, nodes `n^{1/25}/N²`) compared with the
-tree's `E8` shells or with a cut-and-project set. Its nodes below `Y` are the radii `k/N²` and `p^{1/25}k/N²`; no golden
-number occurs among them, and I have no statement that they are a model set.
+The comparison of the paper's nodes with the `E8` shells and a cut-and-project set is the next section.
+
+## The nodes against the `E8` shells and a cut-and-project set (`Nodes.lean`)
+
+Tom: "Test the nodes", "Compare the nodes n^(1/25)／N² with the E8 shells and a cut-and-project set". Quick test
+`../../plans_2026-12-19/selberg_counterexample/scratch/nodes.py`, output `nodes.out` (not a receipt; exact integers for
+the matrices, read from `Definitions/Def_RH_Lattice_E8Arithmetic.lean`; 50-digit decimals for the radii), and Lean.
+
+The paper's nodes are `r_n = n^(1/25)/N²` at the `n` with `a(n) ≠ 0`; below `Y = N²⁵` those are `n = k²⁵` (`k < N`,
+coefficient 1) and `n = p k²⁵` (`p` one of the `N⁹` primes just above `N¹⁶`, coefficient −1) (its Proposition 5.2). In
+units of `h = 1/N²`:
+
+| | the paper's nodes | `E8` shells | projected `E8` (the fold) | a cut-and-project set (Fibonacci chain) |
+|---|---|---|---|---|
+| law of the radii | 25th power is `n`: one node per unit of volume of `ℝ²⁵` (`node_volume`) | square is `2m` | square is `(b + φa)/√5`, `a = ⟨v,v⟩`, `b = ⟨v,Gv⟩` integers | `m + nφ` with `m − n/φ` in a window |
+| ratios | `p^(1/25)`; `p^(2/25)` irrational, of degree 25, not in `ℚ(√5)` (`node_irrational`, `node_ratio_not_quadratic`, `node_ratio_not_golden`) | squares rational | in `ℚ(√5)`: `1 ± √5/5` on the roots; `0.2111, 1.1056, 2, 2.8944, 3.7889` on norm 4 (measured) | in `ℚ(√5)` |
+| least gap | none: a node `p^(1/25)k` within `1/(n+1)` of an integer node for some `k ≤ n` (`nodes_accumulate`); measured `2.5e−2, 8.2e−3, 3.9e−4, 7.3e−5, 8.8e−6` at `K = 10 … 65536` | `√(2m+2) − √(2m)`, decreasing | | `φ` (two gap lengths `φ, φ²`) |
+| below `Y`, `N = 2` | one node at `1`, 512 at `1.55833 … 1.56355`, 512 distinct gaps, least `1.8e−6` | | | |
+| below `Y`, `N = 3` | nodes at `1, 2`, 19683 at `2.020029 … 2.020675`, least gap `3.7e−9` | | | |
+| multiplicity | 1 at `k²⁵`, −1 at `p k²⁵` | `240 σ₃(m)`: 240, 17520, 181680 at `m = 1, 4, 9` | 120 + 120 on the roots; 120, 600, 720, 600, 120 on norm 4 (measured) | 1 |
+| in logarithm | `(Σ_p v_p(n) log p)/25` (`node_log`) | `½ log 2 + ½ Σ_p v_p(m) log p` | | |
+
+What does not match. Scaled so that the node `h` is the shell `m = 1`, the node `kh` is the shell `m = k²` (`node_power`)
+and no node `p^(1/25)kh` is a shell (`p^(2/25)k²` is irrational; `2.4284`, `9.7136` at the first block prime of `N = 2`).
+The nodes are not the radii of the fold either: its squared radii lie in `ℚ(√5)` and `p^(2/25)` satisfies no rational
+quadratic.
+
+As a set of radii the nodes are not a cut-and-project set: such a set is uniformly discrete, and `nodes_accumulate` gives
+nodes arbitrarily close. The shells' radii `√(2m)` are not uniformly discrete either; the variable in which a lattice's
+shells, and the fold's, are uniformly discrete is the squared radius. In that variable the nodes are `k²` and
+`p^(2/25)k²`; their differences contain every odd integer `m` and every `p^(2/25)m`, which come arbitrarily close because
+`p^(2/25)` is irrational (`node_irrational`, Dirichlet), so the set of differences is not uniformly discrete and the nodes
+are not a Meyer set (this step is an argument, not in Lean). The variable in which the nodes are uniformly discrete is
+the 25th power, where they are integers: in its own variable, volume, the node set is a subset of `ℤ`.
+
+What does match, and it is the cyclotomic one.
+
+- `e8_two_copies_of_phi5`: with `M = C⁶`, the vectors `α₁, Mα₁, M²α₁, M³α₁, α₂, Mα₂, M²α₂, M³α₂` (`α₁`, `α₂` the first two
+  simple roots) are a `ℤ`-basis of `E8` (`foldBasis`, inverse `foldBasisInv`), and in it `M` is `phi5Block`: two copies of
+  the companion matrix of `X⁴ + X³ + X² + X + 1` (`phi5Block_blocks`, `phi5Companion_cyclic`). So `E8` is free of rank two
+  over `ℤ[ζ₅]` with `C⁶` as `ζ₅`: the lattice of the quasicrystal is two copies of the module whose polynomial is the
+  golden part of the degree-25 local factor (`selberg_generic_factor`). Found by the quick test (determinant 1 at the
+  first pair of simple roots tried), then checked by the kernel.
+- In logarithm both node sets are the image of the exponent lattice of the primes under one linear form, with slope
+  `(log p)/25` for the nodes and `(log p)/2` for the shells, injective because the prime logarithms are independent
+  (`RH.PhaseIndependence.log_primes_linearIndependent`). That is a lattice and an irrational projection, the scheme of a
+  cut-and-project set, with one dimension per prime and no bounded window: the record's quasicrystal (B) of
+  `intake/raw/research/notes/2026-10-24_quasicrystal_strand.md` (the logarithms of integers), not (A) (Elser–Sloane).
+- The nodes are multiplicative (`node_mul`), and the 25 in `n^(1/25)` is the degree of the local factor `1 − X²⁵` whose
+  golden part is `Φ₅`.
+
+So: the radii do not line up with `E8`'s, shells or fold; the modules do. The degree-25 function's local factor and the
+`E8` lattice carry the same `ℤ[ζ₅]`, once and twice.
+
+Cited, not proved here: a cut-and-project set has a dense set of Bragg peaks, while a measure equal to its Fourier
+transform with locally finite support has locally finite spectrum (Meyer; Lev–Olevskii), so the paper's measure is not
+the comb of a cut-and-project set on that ground as well. Not done: the nodes above `Y`, where the coefficients come
+from a fixed point and are not explicit; whether the icosian quasicrystal's own radii satisfy a volume law in `ℝ⁴`.
 
 ## The path theorem
 
-`RH.InversionPath.inversion_path` (`Path.lean`) is one conjunction of 38 statements, each the type of a theorem of the
+`RH.InversionPath.inversion_path` (`Path.lean`) is one conjunction of 39 statements, each the type of a theorem of the
 tree (`type_of%`), in the order of the path: `turok_hecke` over `ℝ`; J2; `turok_rung` (the rung `D` is Turok's universe
 `(λ, κ, r) = (1, D/3, D − 1)` with turning points `1` and `D − 1`); J3 and its two instances; J1; J4; J5;
 `walsh_walsh_frob`; `frob_inversion_doubles`; `RH.CodeDescent.units_tower`, `latDet_eq_one_iff`;
@@ -221,7 +277,7 @@ tree (`type_of%`), in the order of the path: `turok_hecke` over `ℝ`; J2; `turo
 `RH.QueensKerr.triple_solution_iff`, `prime_touch_inversion`,
 `RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs`, `frey_angles_linearIndependent`,
 `frey_angles_of_logIndependence`, `RH.PhaseIndependence.phi_rpow_e_of_schanuel`, `sheet_swap_ss_iff`,
-`frey_ss_iff_time_torus`, `ss_cells_are_frey`, `turokX_root_of_unity`, `degree25_golden` (itself ten statements). Three of the conjuncts are implications
+`frey_ss_iff_time_torus`, `ss_cells_are_frey`, `turokX_root_of_unity`, `degree25_golden` (itself ten statements), `nodes_compared` (seven). Three of the conjuncts are implications
 from OpenAI's statements (`OAIPiPrimeLogs`, `OAILogIndependence`, `OAISchanuel`); the theorem assumes none of them.
 
 It is a conjunction: it places the statements on shared objects (one hole, one code, one modulus, one inversion) and

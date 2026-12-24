@@ -197,8 +197,13 @@ and `C⁶` is itself a root of the local factor. The golden quadratics divide `1
 negative: the paper's own five is not forced by this; its inequalities hold at degrees 27, 29, 31
 (`intake/raw/plans_2026-12-24/inversion_path/NOTES.md`).
 
+**The nodes** (Tom: "Compare the nodes n^(1/25)／N² with the E8 shells and a cut-and-project set"). `Nodes.lean` and a
+quick test: the radii do not line up (25th powers in an arithmetic progression against squares; ratios `p^(1/25)` of
+degree 25 against `ℚ(√5)`; no least gap against a uniformly discrete set), the modules do: `E8` under `C⁶` is two copies
+of the companion of `Φ₅`, the polynomial of the golden part of the degree-25 local factor.
+
 **Still lacking.** The multiplicity of the sheet step and the Frobenius swap at a general level; the paper's nodes
-against a cut-and-project set; OpenAI's Schanuel as a theorem here, which would remove the hypothesis from every door
+above its cutoff; OpenAI's Schanuel as a theorem here, which would remove the hypothesis from every door
 above; a statement of Beal on the modulus beyond the tree's `beal_on_shtuka`; and J7 to J11.
 
 ## 1. What the dag is, as one object

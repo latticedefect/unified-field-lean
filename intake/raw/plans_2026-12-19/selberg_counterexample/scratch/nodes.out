@@ -1,0 +1,40 @@
+A. the paper's nodes below Y = N^25 (R = 1/N), in units of h = 1/N^2
+  N = 2: 1 nodes k (k < N), 512 nodes p^(1/25) k; block primes 65537..71257
+     block nodes lie in [1.558330110443, 1.563554779184] h; N^(16/25) = 1.558329159321
+     smallest gap 1.762e-6 h, largest 0.558330 h, distinct gap lengths 512 of 512
+  N = 3: 2 nodes k (k < N), 19683 nodes p^(1/25) k; block primes 43046747..43392403
+     block nodes lie in [2.020029042747, 2.020675370786] h; N^(16/25) = 2.020028993944
+     smallest gap 3.725e-9 h, largest 1.000000 h, distinct gap lengths 19684 of 19684
+
+B. two progressions of nodes, k h and p^(1/25) k h (p the first block prime of N = 2): closest approach for k <= K
+  K =     10: |k p^(1/25) - j| = 2.497e-2 at k = 9, j = 14   (Dirichlet's bound 1/(K+1) = 9.091e-02)
+  K =    100: |k p^(1/25) - j| = 8.195e-3 at k = 43, j = 67   (Dirichlet's bound 1/(K+1) = 9.901e-03)
+  K =   1000: |k p^(1/25) - j| = 3.867e-4 at k = 120, j = 187   (Dirichlet's bound 1/(K+1) = 9.990e-04)
+  K =  10000: |k p^(1/25) - j| = 7.306e-5 at k = 2563, j = 3994   (Dirichlet's bound 1/(K+1) = 9.999e-05)
+  K =  65536: |k p^(1/25) - j| = 8.792e-6 at k = 41368, j = 64465   (Dirichlet's bound 1/(K+1) = 1.526e-05)
+
+C. against the E8 shells (radius^2 = 2m), scaled so that the node h is the shell m = 1 (radius^2 = 2m h^2/2)
+  node k h is the shell m = k^2: k = 1, 2, 3 -> m = [1, 4, 9]
+  node p^(1/25) k h, k = 1: m would be p^(2/25) k^2 = 2.428392733112267, distance to an integer 0.428393
+  node p^(1/25) k h, k = 2: m would be p^(2/25) k^2 = 9.713570932449066, distance to an integer 0.286429
+  shell sizes 240 sigma_3(m) at m = 1, 4, 9: [240, 17520, 181680] ; the paper's coefficient at k^25 is 1
+
+D. the fold of E8 (the tree's coxE8, goldE8, cartanE8): M = C^6
+  1 + M + M^2 + M^3 + M^4 = 0: True ; G = M + M^4: True
+  E8 is free of rank 2 over Z[zeta_5] = Z[X]/(X^4+X^3+X^2+X+1) with M as zeta_5: basis e_0, M e_0, M^2 e_0, M^3 e_0, e_1, ..., det = 1
+  M P = P B with B = companion(Phi_5) + companion(Phi_5): True ; P Q = 1: True
+  P = [[1, 1, 0, -1, 0, 1, 1, -1], [0, 1, 0, 0, 1, 1, 1, -1], [0, 2, 1, -1, 0, 2, 1, -1], [0, 2, 1, -1, 0, 3, 2, -2], [0, 2, 1, -1, 0, 2, 2, -1], [0, 1, 1, 0, 0, 1, 2, -1], [0, 1, 0, 0, 0, 1, 1, 0], [0, 1, 0, 0, 0, 0, 1, 0]]
+  Q = [[1, 0, 1, -1, -1, 1, 1, -1], [0, 0, 1, 0, -1, 0, 0, 1], [0, 0, 1, -1, 0, 1, 0, -1], [0, 0, 1, 0, -2, 1, 1, 0], [0, 1, 0, -1, 1, 0, 0, -1], [0, 0, 0, 0, 0, 0, 1, -1], [0, 0, -1, 0, 1, 0, 0, 0], [0, 0, 0, -1, 1, 0, 1, -1]]
+  240 roots; b = <v, G v> takes the values {-2: 120, 0: 120}; projected radius^2 = (b + phi a)/sqrt 5 with a = <v, v> = 2:
+     b = -2: 0.552786404500   (1 + sqrt5/5 = 1.447213595500, 1 - sqrt5/5 = 0.552786404500)
+     b =  0: 1.447213595500   (1 + sqrt5/5 = 1.447213595500, 1 - sqrt5/5 = 0.552786404500)
+  2160 vectors of norm 4; b takes {-6: 120, -4: 600, -2: 720, 0: 600, 2: 120}; projected radius^2: 0.211146, 1.105573, 2.000000, 2.894427, 3.788854
+  every projected radius^2 is (b + phi a)/sqrt 5 with integers a, b: an element of Q(sqrt 5); the node ratio
+  p^(2/25) = 2.428392733112 is a root of X^25 - p^2, of degree 25 over Q
+
+E. a cut-and-project set for contrast: the Fibonacci chain {m + n phi : 0 <= m - n/phi < 1}, lattice Z^2, on [0, 200]
+  89 points, distinct gap lengths [1.618033989, 2.618033989], ratio 1.618033989 (phi = 1.618033989), smallest gap 1.618033989
+  the paper's nodes: smallest gap -> 0 against the spacing h (part B), distinct gap lengths ~ number of nodes (part A)
+
+F. in log-radius: log(N^2 r_n) = (1/25) sum_p v_p(n) log p; E8 shells: log(radius) = (1/2) log 2 + (1/2) sum_p v_p(m) log p
+  n = 2^3 3^2 65537: (1/25) log n = 0.614681450666 = (3 log 2 + 2 log 3 + log 65537)/25 = 0.614681450666

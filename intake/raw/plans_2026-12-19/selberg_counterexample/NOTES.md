@@ -174,6 +174,18 @@ part, evaluates every exponent inequality of the paper at `(d, w)`: all hold at 
 names no root of unity, cyclotomic polynomial or `√5` (grep count 0). Below 25 the only failure is the printed constant
 `2⁻¹³`.
 
+## The nodes against the `E8` shells and a cut-and-project set (2026-12-24)
+
+Tom: "Compare the nodes n^(1/25)／N² with the E8 shells and a cut-and-project set". Quick test `scratch/nodes.py`,
+`nodes.out` (not a receipt); Lean `Vendor/Whole/Dec24/InversionPath/Nodes.lean`; the table and the reading are in
+`../../plans_2026-12-24/inversion_path/NOTES.md`. In short: the nodes have 25th powers in an arithmetic progression (one
+per unit of volume of `ℝ²⁵`), irrational squared ratios `p^(2/25)` of degree 25 that are not in `ℚ(√5)`, and no least
+gap, so they are neither `E8` shells (squares `2m`) nor radii of the `E8` fold (squares in `ℚ(√5)`) nor a
+cut-and-project set; below `Y` they are `k` and, tightly clustered at `N^(16/25)`, the `N⁹` values `p^(1/25)`. What
+matches is the module: `E8` under `C⁶` is two copies of the companion of `X⁴ + X³ + X² + X + 1`
+(`e8_two_copies_of_phi5`), the polynomial of the golden part of `P 0`; and in logarithm both node sets are the exponent
+lattice of the primes projected by one linear form.
+
 ## Not read, not checked
 
 - The proof part of their Lean, line by line (the kernel has; I have not), and the other three Zenodo files.
