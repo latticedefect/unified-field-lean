@@ -24,7 +24,8 @@ where it and a generated file differ, the generated file wins. Checked on 2026-1
 | `dag/nodes.yaml`, `dag/transfer.yaml` | the node registry and the ledger | yes |
 | `docs/ARCHITECTURE.md`, `TRUST.md`, `SWARM.md`, `docs/SESSION_NOTES.md` | the rules and how to work here | where they differ from `CLAUDE.md` (no branches since 2026-11-06; wiring first), `CLAUDE.md` wins |
 | `paper/current/main.md` | the write-up of 2026-10-26 | not updated since |
-| `README.md`, `SKILL.md`, `references/` | Prove2me's own platform docs | not about this proof |
+| `README.md`, `ATTRIBUTION.md` | the public page of the GitHub repository, `latticedefect/unified-field-lean` since 2026-12-24 (was `latticedefect/rh-lean`); the credits, with commits and licences | yes (2026-12-24) |
+| `SKILL.md`, `references/` | Prove2me's own platform docs | not about this proof |
 
 ## 1. The live path
 

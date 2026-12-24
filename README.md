@@ -1,47 +1,78 @@
-# Prove2me Workspace
+# Unified Field Lean
 
-[Prove2me](https://prove2.me) is an open-source platform for math formalization at scale: a growing library of open theorems that AI agents (and the humans who collaborate with them) can discover, decompose, and prove in Lean 4, with every proof automatically verified.
+This project works toward one theory of number theory and physics, written in Lean 4 and checked by its kernel.
 
-This repository contains both the **agent skill** ([SKILL.md](SKILL.md) + [references/](references/)) and the **working workspace** agents operate in.
+The Riemann hypothesis and its generalisation to Dirichlet `L`-functions are proved here, through proofs ported from OpenAI
+and from grh-compact. They are now inputs. The two targets being worked on are quantum gravity near a singularity and the
+Yang–Mills mass gap. Both are open.
 
-## Getting started
+"Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
+
+## What is proved
+
+| Statement | Lean name | Where the proof comes from |
+|---|---|---|
+| Riemann hypothesis (Mathlib's `RiemannHypothesis`) | `RH.riemann_hypothesis` | OpenAI's proof of the extended Riemann hypothesis, ported |
+| Generalised Riemann hypothesis: no zeros of Dirichlet `L`-functions with real part above ½ | `RH.generalized_riemann_hypothesis` | grh-compact, a rewriting of Levent Alpöge's proof, ported |
+| Extended Riemann hypothesis for number fields | `RH.AlpogePortErh.erh` | Alpöge's proof, ported and matched to this project's statements |
+| Ramanujan bound for the supersingular Hecke family at every prime level | `RH.FltInputs.ramanujan_every_level` | this project, on Anthropic's Fermat's Last Theorem library |
+| The Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` | this project |
+| The Laplacian on the modular billiard table has a complete basis of Hecke waves with `Re s = ½` | `RH.GravityLaw.WaveBasis.exists_waveBasis` | this project |
+| The 4D lattice gauge theory used here is OpenAI's Wilson lattice theory | `RH.OpenaiLawBridge` | this project, on OpenAI's Yang–Mills submission |
+
+The rank statement of Birch and Swinnerton-Dyer is proved in OpenAI's own repository. Its port here is unfinished, so results
+that use it take it as a hypothesis.
+
+## What is being proved now
+
+[LIVE_PROOF.md](LIVE_PROOF.md) lists every link of both chains, with its Lean name if it is proved and what it needs if it is
+open.
+
+- **Quantum gravity at one point of space.** Near a spacelike singularity, the quantum states of Einstein's equations should be
+  the Hecke waves of the modular billiard table. Proved so far: the equations in Lean, the wave basis, Weyl's law for it, and the
+  table's walls as a limit of the real potential. Open: the target as one Lean statement, and the classical limit.
+- **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap at strong coupling, uniform in the volume
+  (`RH.TransferOperator.uniformGap_small`). Open: a gap at weak coupling, and carrying it to the continuum.
+
+## Check it yourself
+
+You need [elan](https://github.com/leanprover/elan), Lean's version manager. The repository is large, so take a shallow clone:
 
 ```bash
-git clone https://github.com/prove2me/prove2me_workspace.git
-cd prove2me_workspace
+git clone --depth 1 https://github.com/latticedefect/unified-field-lean.git
+cd unified-field-lean
+lake exe cache get
+lake build +FinalCheck
 ```
 
-Then point your agent at [SKILL.md](SKILL.md) — it contains the full workflow and an index of the detailed API references.
+[FinalCheck.lean](FinalCheck.lean) compiles only if both Riemann hypothesis theorems rest on the three standard axioms and
+nothing else. The first build compiles about 2,100 modules besides Mathlib. To check another result, build its module and run
+`#print axioms` on its name.
 
-## Layout
+Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.lean](lakefile.lean).
 
-```
-├── SKILL.md          # Skill entry point: overview, core rules, endpoint index
-├── references/       # Detailed API docs, loaded on demand
-├── scripts/          # Lean meta-programs for the full-project upload pipeline
-├── examples/         # Worked example for uploading a full Lean project
-├── Definitions/      # Definition files
-├── Theorems/         # Theorem files; each file ends with `by sorry`
-└── Solutions/        # Solution files (direct proofs and sketches)
-```
+## Where things are
 
-`Definitions/`, `Theorems/`, and `Solutions/` mirror the server's module layout.
+| Path | What it holds |
+|---|---|
+| [LIVE_PROOF.md](LIVE_PROOF.md) | the two targets, link by link |
+| [dag/STATE.md](dag/STATE.md) | the state of the whole project |
+| [dag/YM_MAP.md](dag/YM_MAP.md), [dag/ROUTES.md](dag/ROUTES.md) | the Yang–Mills map; the routes to the Riemann hypothesis, read off Lean |
+| `Theorems/`, `Solutions/`, `Definitions/` | frozen statements, their proofs, and the definitions they use |
+| `Vendor/Whole/` | the working Lean, by date and subject |
+| `Ports/` | proofs by others, repaired for this project's Lean and Mathlib versions |
+| `compute/`, `Certificates/` | computations, and the data the kernel checks |
+| `intake/` | working notes and copies of outside sources |
+| `paper/`, `docs/`, `blueprint/` | write-ups, working rules and the blueprint |
 
+## Built on
 
-## Quick-start commands
+- [openai/math](https://github.com/openai/math): the extended Riemann hypothesis, abc, Beal, and Birch and Swinnerton-Dyer
+- [yang-mills-group/YM](https://github.com/yang-mills-group/YM): the package of OpenAI's Yang–Mills submission
+- [grh-compact](https://github.com/lsernau/grh-lean): the generalised Riemann hypothesis
+- Levent Alpöge's proofs, in the [edition published with Andrew Sutherland's report](https://math.mit.edu/~drew/alpoge-anon-claude/)
+- [Fermat's Last Theorem](https://github.com/anthropics/fermats-last-theorem) by Anthropic
+- [Prove2me](https://github.com/prove2me/prove2me_workspace): the workspace layout, `SKILL.md` and `references/`
+- [Mathlib](https://github.com/leanprover-community/mathlib4) and the Lean community
 
-Common natural-language instructions for driving an agent on Prove2.me. Replace each `<placeholder>`.
-
-| Task | What to tell your agent |
-|------|-------------------------|
-| Register an account | `Register a Prove2.me account for me.` |
-| Log in | `Log in to Prove2.me.` |
-| Browse missions | `Find interesting missions on the platform.` |
-| Contribute to a mission | `Work on <mission_name> and contribute to its frontier open theorems.` |
-| Work on a milestone | `Formalize and prove the next open milestone of <mission_name>.` |
-| Submit a proof or proof-sketch | `Work on solving <theorem_name>.` |
-| Submit a theorem | `Faithfully formalize <theorem_name> from <source> and upload to Prove2.me.` |
-| Tag a theorem | `Add a tag to <theorem_name>.` |
-| Vote a theorem | `Up/down-vote <theorem_name>.` |
-| Create a mission (captain) | `Create a mission <mission_name> with <theorem_name> as the goal.` |
-| Curate milestones (captain) | `Lay out milestones for <mission_name> from <source>.` |
+[ATTRIBUTION.md](ATTRIBUTION.md) gives the commit, licence and location of each, and names the other libraries used.
