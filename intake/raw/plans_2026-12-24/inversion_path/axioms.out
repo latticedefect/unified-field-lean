@@ -105,3 +105,7 @@
 'RH.InversionPath.mem_glued_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.InversionPath.leech_from_fivefold_turn' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.InversionPath.gluings_compared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InversionPath.gluedN_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InversionPath.gluedN_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InversionPath.four_copies_fivefold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.InversionPath.turyn_map_det' depends on axioms: [propext, Classical.choice, Quot.sound]

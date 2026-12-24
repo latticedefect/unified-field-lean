@@ -4268,6 +4268,7 @@ import Vendor.Whole.Dec24.IcosianStitch.Satake
 import Vendor.Whole.Dec24.IcosianStitch.Splittings
 import Vendor.Whole.Dec24.InversionPath.ArithJoin
 import Vendor.Whole.Dec24.InversionPath.CodeJoin
+import Vendor.Whole.Dec24.InversionPath.Copies
 import Vendor.Whole.Dec24.InversionPath.Degree25
 import Vendor.Whole.Dec24.InversionPath.EveryLevel
 import Vendor.Whole.Dec24.InversionPath.Gluings

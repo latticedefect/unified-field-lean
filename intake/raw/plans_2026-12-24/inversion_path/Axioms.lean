@@ -109,3 +109,7 @@ open RH.InversionPath
 #print axioms mem_glued_iff
 #print axioms leech_from_fivefold_turn
 #print axioms gluings_compared
+#print axioms gluedN_even
+#print axioms gluedN_min
+#print axioms four_copies_fivefold
+#print axioms turyn_map_det

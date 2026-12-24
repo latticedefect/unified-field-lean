@@ -8,6 +8,7 @@ import Vendor.Whole.Dec24.InversionPath.Degree25
 import Vendor.Whole.Dec24.InversionPath.Nodes
 import Vendor.Whole.Dec24.InversionPath.Tower
 import Vendor.Whole.Dec24.InversionPath.Gluings
+import Vendor.Whole.Dec24.InversionPath.Copies
 import Theorems.Thm_RH_PhaseIndependence_phi_rpow_e_of_schanuel
 
 /-!
@@ -88,7 +89,8 @@ squared ratios outside `ℚ(√5)` and no least gap, while `E8` under the order-
 of the companion of the fifth cyclotomic polynomial; and the degree-25 local factor is the second level of the tower
 `5, 25, 125, …`, each level the one below glued to five copies of itself, with the golden pair at the bottom of every
 level; and the fivefold turn of `E8` is a Turyn twist, three copies of `E8` glued by it forming an even unimodular
-lattice of rank 24 without roots, while the order-3 and order-6 parts of the Coxeter element are not. Each conjunct is a theorem of the tree, stated on the same hole, the same code, the
+lattice of rank 24 without roots, while the order-3 and order-6 parts of the Coxeter element are not; and the same gluing with `n ≥ 3` copies has no
+roots, in particular four copies at rank 32. Each conjunct is a theorem of the tree, stated on the same hole, the same code, the
 same modulus and the same inversion. -/
 theorem inversion_path :
     (∀ m : ℝ, m ≠ 0 →
@@ -112,7 +114,8 @@ theorem inversion_path :
     type_of% (RH.PhaseIndependence.phi_rpow_e_of_schanuel) ∧
     type_of% (@sheet_swap_ss_iff.{0}) ∧ type_of% (@frey_ss_iff_time_torus.{0}) ∧ type_of% (@ss_cells_are_frey.{0}) ∧
     type_of% (turokX_root_of_unity) ∧ type_of% (degree25_golden) ∧ type_of% (nodes_compared) ∧
-    type_of% (fractal_tower) ∧ type_of% (gluings_compared) :=
+    type_of% (fractal_tower) ∧ type_of% (gluings_compared) ∧ type_of% (@gluedN_min) ∧
+    type_of% (four_copies_fivefold) :=
   ⟨fun _ hm => turok_hecke hm, @turok_swap_is_inversion, @turok_rung, @sheet_swap_brandt_step, sheet_step_1728,
     sheet_step_zero, fun M a => ⟨kerrRp_eq_rp M a, kerrRm_eq_rm M a⟩, @rung_horizons_kerrDelta,
     @hole_is_inversion_character, @codeMat_eq_tpow, @walsh_walsh_frob, @frob_inversion_doubles,
@@ -124,6 +127,6 @@ theorem inversion_path :
     RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs, @frey_angles_linearIndependent.{0},
     @frey_angles_of_logIndependence, RH.PhaseIndependence.phi_rpow_e_of_schanuel,
     @sheet_swap_ss_iff.{0}, @frey_ss_iff_time_torus.{0}, @ss_cells_are_frey.{0}, turokX_root_of_unity, degree25_golden,
-    nodes_compared, fractal_tower, gluings_compared⟩
+    nodes_compared, fractal_tower, gluings_compared, @gluedN_min, four_copies_fivefold⟩
 
 end RH.InversionPath
