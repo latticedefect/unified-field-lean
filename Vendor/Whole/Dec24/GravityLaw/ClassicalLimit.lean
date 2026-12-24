@@ -3,6 +3,8 @@ import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.Meromorphic
 import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.OrbitClasses
 import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.TraceAdm
 import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.QueMean
+import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.QueLimits
+import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.Poles
 import Vendor.Whole.Dec24.GravityLaw.WaveBasis
 
 /-!
@@ -14,9 +16,11 @@ import Vendor.Whole.Dec24.GravityLaw.WaveBasis
   a zero of it.
 * `odd_trace_formula` (in `TraceAdm.lean`), `exists_odd_trace`: the trace formula of the odd spectrum, `TraceData.Trace` for the
   `TraceData` built from the waves.
-* `que_iff_limits`: quantum unique ergodicity is equivalent to `WaveLimitsExist`, the convergence of every sequence `∫ f |ψ_j|²`: the
-  trace formula fixes the value of the limit (`que_of_limit`, `mean_equidist` in `QueMean.lean`). `WaveLimitsExist` is a statement;
-  no theorem here proves it.
+* `determinants_not_entire`: neither `det (1 − L_s)` nor `det (1 + L_s)` is entire; the first has a simple pole at `s = ½`, the
+  continuation of the second a simple pole at `s = 0`; each is `Γ(2s − 1)` times an entire function.
+* `que_of_lindenstrauss_soundararajan`: quantum unique ergodicity follows from the two statements `LimitsAreArea` (Lindenstrauss) and
+  `NoEscape` (Soundararajan), by Prokhorov's theorem. `que_iff_limits`: it is also equivalent to `WaveLimitsExist`, the convergence of
+  every sequence `∫ f |ψ_j|²`, because the trace formula fixes the value of a limit (`que_of_limit`).
 
 On the proof path: the two theorems join the quantum spectrum of the table with its classical closed orbits.
 -/
@@ -166,5 +170,25 @@ theorem que_iff_limits : QuantumUniqueErgodicity ↔ WaveLimitsExist := by
     obtain ⟨L, hL⟩ := h b ψ s lam hb f hf hfc
     rw [← que_of_limit hb hf hfc hL]
     exact hL
+
+/-- **Quantum unique ergodicity from Lindenstrauss's and Soundararajan's theorems.** -/
+theorem que_of_lindenstrauss_soundararajan (hL : LimitsAreArea) (hS : NoEscape) : QuantumUniqueErgodicity :=
+  fun _ _ _ _ hb _ hf hfc => que_of_limits_noEscape hL hS hb hf hfc
+
+/-! ## The determinants are not entire -/
+
+/-- **The determinants on the plane.** `det (1 − L_s)` and `det (1 + L_s)` are not entire: no entire function agrees with either on
+`Re s > 1`. Each is `Γ(2s − 1)` times an entire function; `det (1 − L_s)` has a simple pole at `s = ½`, and the continuation
+`Γ(2s − 1) detE 1 s` of `det (1 + L_s)` a simple pole at `s = 0`. -/
+theorem determinants_not_entire :
+    (¬ ∃ D : ℂ → ℂ, Differentiable ℂ D ∧ ∀ s : ℂ, 1 < s.re → D s = Det (mayerOp s)) ∧
+    (¬ ∃ D : ℂ → ℂ, Differentiable ℂ D ∧ ∀ s : ℂ, 1 < s.re → D s = Det (-mayerOp s)) ∧
+    (Differentiable ℂ (detE (-1)) ∧ Differentiable ℂ (detE 1) ∧ ∀ s ∈ extU,
+      detMinus s = Complex.Gamma (2 * s - 1) * detE (-1) s ∧ detPlus s = Complex.Gamma (2 * s - 1) * detE 1 s) ∧
+    detE (-1) (1 / 2) ≠ 0 ∧ detE 1 0 ≠ 0 ∧
+    (∃ r : ℂ, r ≠ 0 ∧ Tendsto (fun s => (s - 1 / 2) * detMinus s) (𝓝[≠] (1 / 2)) (𝓝 r)) ∧
+    (∃ r : ℂ, r ≠ 0 ∧ Tendsto (fun s => s * (Complex.Gamma (2 * s - 1) * detE 1 s)) (𝓝[≠] 0) (𝓝 r)) :=
+  ⟨detMinus_not_entire, detPlus_not_entire, ⟨differentiable_detE _, differentiable_detE _,
+    fun _ hs => ⟨detMinus_eq_Gamma hs, detPlus_eq_Gamma hs⟩⟩, detE_neg_half_ne, detE_pos_zero_ne, detMinus_pole, detPlus_pole⟩
 
 end RH.GravityLaw.ClassicalLimit

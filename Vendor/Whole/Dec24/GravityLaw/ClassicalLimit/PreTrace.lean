@@ -7,8 +7,9 @@ import Vendor.Whole.Dec24.GravityLaw.WeylLaw.OnTable
 `fo G w = ∑_g χ(g) G(g w)` over the reflection group `W` of the table.
 
 * `exists_fin`: on the table only finitely many `g` contribute, for `G` of compact support.
-* `pretrace_point`: `∑_j conj(hsel k s_j) |ψ_j(z)|² = ∑_g χ(g) k(u(z, g z))` at almost every point of the table.
-* `pretrace`: **`∑_j hsel k s_j = ∫_tile ∑_g χ(g) k(u(z, g z)) dz`** when the left side converges absolutely.
+* `pretrace_point`: `∑_j conj(hsel k s_j) |ψ_j(z)|² = ∑_g χ(g) k(u(z, g z))` at a point of the table where the left side converges
+  absolutely.
+* `pretrace`: **`∑_j conj(hsel k s_j) = ∫_tile ∑_g χ(g) k(u(z, g z)) dz`** when the left side converges absolutely.
 
 On the proof path: the right side is a sum over the elements of the reflection group, which its conjugacy classes turn into the
 area, elliptic, boundary and orbit terms of the trace formula.

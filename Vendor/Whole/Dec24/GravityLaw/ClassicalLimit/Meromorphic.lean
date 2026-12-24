@@ -10,8 +10,8 @@ import Vendor.Whole.Dec24.GravityLaw.ClassicalLimit.Continuation
 * `detPlusC`: `det (1 + L_s)` is holomorphic at `s = ½` too: at `½` the function `1 − (z + 1)^{−1}` is a null vector of the row
   of residues.
 
-On the proof path: this is the true form of "the determinants are entire in `s`", the continuation of the zeta function of the
-classical orbits to the line where the waves are.
+On the proof path: it continues the zeta function of the classical orbits to the line where the waves are; `Poles.lean` shows that
+the factor `Γ(2s − 1)` cannot be removed.
 -/
 
 set_option autoImplicit false

@@ -7,7 +7,7 @@ import Mathlib.Analysis.Calculus.FDeriv.Analytic
 # The trace of a weighted composition operator
 
 An operator `T` of `W` acting by `(T f)(t) = φ(t) f(τ(t))`, with `φ, τ` holomorphic beyond the closed unit disc and `τ` mapping
-it into a smaller disc, has trace `φ(t₀)/(1 − τ'(t₀))` at the fixed point `t₀` of `τ` (`hasSum_diag`).
+it into a smaller disc, has trace `φ(t₀)/(1 − τ'(t₀))` at the fixed point `t₀` of `τ` (`tendsto_diag`).
 
 On the proof path: the branches of the Gauss map and their composites are such operators, and `t₀` is the closed orbit; this is
 where the trace of the transfer operator becomes a sum over closed orbits.

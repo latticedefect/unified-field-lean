@@ -1,0 +1,13 @@
+g^rr - Delta/Sigma 4.875e-32 value -0.21786
+g^rr - Delta/Sigma -1.1787e-31 value 2.526
+g^rr - Delta/Sigma 0.0 value 0.0
+g^rr - Delta/Sigma 6.9135e-32 value 1.2526e-17
+g^rr - Delta/Sigma 8.1316e-32 value -1.2857e-16
+kin 0.0 grad 0.0
+kin -1.9722e-31 grad 7.8886e-31
+mode 0.0 4.8078789
+mode -1.9722e-31 5.9700264
+mode 0.0 6.283184
+sum 10 literal 26.168636 rescaled 0.032091314
+sum 100 literal 291.28385 rescaled 0.032251856
+sum 1000 literal 2948.4603 rescaled 0.032252065

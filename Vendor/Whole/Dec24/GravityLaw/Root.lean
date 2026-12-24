@@ -1,0 +1,29 @@
+import Vendor.Whole.Dec24.GravityLaw.Root.Path
+import Vendor.Whole.Dec24.GravityLaw.Root.Kerr
+import Vendor.Whole.Dec24.GravityLaw.Root.OpenInputs
+
+/-!
+# The root of the folder: quantum gravity from Einstein's equations
+
+* `RootI` (`Root/Path.lean`): a homogeneous vacuum universe near its singularity is the billiard on the record's table, and its
+  Wheeler–DeWitt equation is a unitary quantum theory of the Hecke waves on `Re s = ½`. No open input.
+* `KerrPath` (`Root/Kerr.lean`): the rotating hole from the vacuum equations to Hawking's temperature. No open input.
+* `rootI_conditional` and `OpenInputs` (`Root/OpenInputs.lean`): what follows from named inputs, and the list of all the statements the
+  folder leaves open.
+* `RootII` (`Root/Theory.lean`): the statement of the quantum theory of a metric that depends on a point of a circle, the quantised Gowdy wave
+  map, with its classical limit and its decoupling at the singularity; `RootII.gowdy`: what it contains. A proposition, not a theorem.
+* `Root/Complete.lean`, `Root/Circle.lean`, `Root/Wave.lean`, `Root/Lattice.lean`: the joins and definitions these rest on.
+
+`root` puts the two unconditional theorems together.
+
+On the proof path: the one file that says what the folder proves and what it leaves open.
+-/
+
+set_option autoImplicit false
+
+namespace RH.GravityLaw.Root
+
+/-- **The homogeneous universe and the rotating hole, from Einstein's vacuum equations to their quantum theory**: `RootI` and `KerrPath`. -/
+theorem root : type_of% RootI ∧ type_of% KerrPath := ⟨RootI, KerrPath⟩
+
+end RH.GravityLaw.Root

@@ -25,13 +25,13 @@ noncomputable section
 namespace RH.GravityLaw.ClassicalLimit
 
 open scoped Topology Real ENNReal NNReal
-open UpperHalfPlane MeasureTheory Set Filter RH.BilliardBound RH.GravityLaw.WaveBasis
+open UpperHalfPlane MeasureTheory BoundedContinuousFunction Set Filter RH.BilliardBound RH.GravityLaw.WaveBasis
 
 variable {b : HilbertBasis ℕ ℂ H} {ψ : ℕ → ℂ → ℂ} {s : ℕ → ℂ} {lam : ℕ → ℕ → ℂ}
 
 theorem integrableOn_sq (hb : IsWaveBasis b ψ s lam) (j : ℕ) : IntegrableOn (fun z : ℍ => ‖ψ j z‖ ^ 2) tile := by
   have h := (norm_wave hb j).1.re
-  simpa using h
+  exact h.congr (ae_of_all _ fun z => by simp [sq])
 
 theorem integral_sq (hb : IsWaveBasis b ψ s lam) (j : ℕ) : ∫ z in tile, ‖ψ j z‖ ^ 2 = 1 := by
   have h := (norm_wave hb j).2
@@ -47,7 +47,7 @@ theorem waveMeas_apply (hb : IsWaveBasis b ψ s lam) (j : ℕ) {A : Set ℍ} (hA
   rw [waveMeas, withDensity_apply _ hA, Measure.restrict_restrict hA, inter_comm,
     ofReal_integral_eq_lintegral_ofReal ((integrableOn_sq hb j).mono_set inter_subset_left) (ae_of_all _ fun z => by positivity)]
 
-instance isProb_waveMeas (hb : IsWaveBasis b ψ s lam) (j : ℕ) : IsProbabilityMeasure (waveMeas ψ j) := by
+theorem isProb_waveMeas (hb : IsWaveBasis b ψ s lam) (j : ℕ) : IsProbabilityMeasure (waveMeas ψ j) := by
   refine ⟨?_⟩
   rw [waveMeas_apply hb j MeasurableSet.univ, inter_univ, integral_sq hb j, ENNReal.ofReal_one]
 
@@ -97,20 +97,21 @@ theorem isCompact_lowTile (Y : ℝ) : IsCompact (lowTile Y) := by
     have h2 : w.re * w.re ≤ 1 / 4 := by nlinarith [hw.1, hw.2.1]
     have h3 : 0 ≤ w.im := hw.2.2.2.1
     nlinarith
-  have e : lowTile Y = Subtype.val ⁻¹' K := by
+  have e : lowTile Y = ((↑) : ℍ → ℂ) ⁻¹' K := by
     ext z
-    simp only [lowTile, hK, mem_setOf_eq, mem_preimage]
+    simp only [lowTile, hK, mem_ofPred_eq, mem_preimage]
     constructor
     · rintro ⟨a, b, c, d⟩; exact ⟨a, b, c, z.im_pos.le, d⟩
     · rintro ⟨a, b, c, -, d⟩; exact ⟨a, b, c, d⟩
-  rw [e, Subtype.isCompact_iff, Subtype.image_preimage_coe, inter_eq_left.2 fun w hw => hpos w hw]
-  exact hKc
+  rw [e, isEmbedding_coe.isCompact_iff, image_preimage_eq_inter_range]
+  convert hKc using 1
+  refine inter_eq_left.2 fun w hw => ?_
+  exact ⟨⟨w, hpos w hw⟩, rfl⟩
 
 theorem tile_diff_lowTile (Y : ℝ) : tile ∩ (lowTile Y)ᶜ ⊆ tile ∩ {z | Y < z.im} := fun z hz => by
   refine ⟨hz.1, ?_⟩
   by_contra h
-  push Not at h
-  exact hz.2 ⟨hz.1.1.le, hz.1.2.1.le, hz.1.2.2.le, h⟩
+  exact hz.2 ⟨hz.1.1.le, hz.1.2.1.le, hz.1.2.2.le, not_lt.1 h⟩
 
 theorem measurableSet_lowTile (Y : ℝ) : MeasurableSet (lowTile Y) := (isCompact_lowTile Y).isClosed.measurableSet
 

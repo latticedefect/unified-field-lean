@@ -7,7 +7,7 @@ For `f` continuous of compact support on the half plane, `μ_j(f) = ∫_tile f |
 
 * `mean_equidist`: for `h = hh g`, `t² ∑_j h(t Im s_j) μ_j(f) → (1/4π) ∫ h(r)|r| dr · ∫_tile f` as `t → 0`.
 * `mean_count`: `t² ∑_j h(t Im s_j) → (1/4π) ∫ h(r)|r| dr · area`.
-* `que_of_limits`: **if `μ_j(f)` converges, its limit is the mean of `f`.**
+* `que_of_limit`: **if `μ_j(f)` converges, its limit is the mean of `f`.**
 
 On the proof path: it is the part of quantum unique ergodicity that the trace formula gives; what is left is that the limits exist.
 -/
@@ -292,7 +292,7 @@ theorem Rg_mono {a b : ℝ} (ha : 0 ≤ a) (hab : a ≤ b) : Rg a ≤ Rg b := by
   have h2 : Real.sinh (a / 2) ≤ Real.sinh (b / 2) := Real.sinh_le_sinh.2 (by linarith)
   nlinarith [pow_le_pow_left₀ h1 h2 2]
 
-/-- **The mean of the waves is the area.** -/
+/-- **Equidistribution in the mean**: `τ² ∑_j h(τ Im s_j) μ_j(f)` tends to `cW g · ∫_tile f` as `τ → 0`. -/
 theorem mean_equidist (hb : IsWaveBasis b ψ s lam) (h : GT g T) {f : ℍ → ℝ} (hf : Continuous f) (hfc : HasCompactSupport f)
     {τ : ℕ → ℝ} (hτ0 : ∀ n, 0 < τ n) (hτ1 : ∀ n, τ n ≤ 1) (hτ : Tendsto τ atTop (𝓝 0)) :
     Tendsto (fun n => τ n ^ 2 * ∑' j, hh g (τ n * (s j).im) * muW ψ f j) atTop (𝓝 (cW g * ∫ z in tile, f z)) := by
