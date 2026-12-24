@@ -195,18 +195,18 @@ Tom, 2026-12-23: "can we spectulalte and extend hartnolds ideas and prove some o
    - **[guess]** In Hartnoll–Zhiboedov's language, the bounce at the prime has phase `i`: `π/√p` is an order-4 rotation.
 4. **[Lean] The Schwarzschild epoch at an inert prime is the quaternion algebra `(−1, −p)`.**
    - On `y² = x³ − x` (BKL's `u = 1`) at `p ≡ 3 mod 4`, `p ≥ 7`, the quarter turn `ι : (x, y) ↦ (−x, iy)` and Frobenius `π`
-     have `ι² = −1`, `π² = −p`, `πι = −ιπ` (`RH.OggShtuka.schwarzschild_quaternion_of_flt`). These are the relations of `i`
-     and `j` in the record's algebra `(−1, −p)` (`RH.CdData.isDefiniteRamifiedExactlyAt_neg_one_family`).
-   - Hypothesis: the curve is supersingular over the algebraically closed field. The record proves it over `𝔽_p`
-     (`schwarzschild_noTorsion`), not over the closure.
+     have `ι² = −1`, `π² = −p`, `πι = −ιπ` (`RH.OggShtuka.schwarzschild_quaternion_algClosed`). These are the relations of
+     `i` and `j` in the record's algebra `(−1, −p)` (`RH.CdData.isDefiniteRamifiedExactlyAt_neg_one_family`).
+   - The curve is supersingular over the closure (`RH.OggShtuka.schCurve_supersingular`): its Hasse invariant vanishes at
+     every `pⁿ` (Lucas at the lowest digit), and a point of order `p` would live over the finite field of its coordinates.
    - So the Schwarzschild bounce is, at each inert prime, a point of Hartnoll–Yang's model at level `p`. `ι` is the shear `i`
      of `RH.FluxQuaternion`, and `π` is the bounce at the prime.
    - **[known]** It is Gross's CM point for `ℚ(i)` at level `p`. **[guess]** By Gross's formula its overlap with a Brandt
      eigenstate is `L(f, 1) L(f ⊗ χ₋₄, 1)`, so a curve of positive rank is invisible to the Schwarzschild state.
 5. **[Lean] The flux corner at `p ≡ 2 mod 3` is `(−3, −p)`** (Tom: "Build the flux corner as (−3, −p)").
-   - On `y² = x³ + 1` at `p ≥ 5`, supersingular over the closure, the third turn `ρ : (x, y) ↦ (ζx, y)` and Frobenius have
-     `ρ³ = 1`, `πρ = ρ²π` (since `ζ^p = ζ²`) and `π² = −p`. `ρ` moves `(2, 3)` and the order has no zero divisors, so
-     `ρ² + ρ + 1 = 0`. Then `I = 2ρ + 1` has `I² = −3` and `πI = −Iπ` (`RH.OggShtuka.flux_quaternion_of_flt`).
+   - On `y² = x³ + 1` at `p ≥ 5` (supersingular over the closure, `RH.OggShtuka.fluxE_supersingular`), the third turn
+     `ρ : (x, y) ↦ (ζx, y)` and Frobenius have `ρ³ = 1`, `πρ = ρ²π` (since `ζ^p = ζ²`) and `π² = −p`. `ρ` moves `(2, 3)`
+     and the order has no zero divisors, so `ρ² + ρ + 1 = 0`. Then `I = 2ρ + 1` has `I² = −3` and `πI = −Iπ` (`RH.OggShtuka.flux_quaternion_algClosed`).
    - These are the relations of `i`, `j` in the record's `(−3, −p)` (`RH.CdData.isDefiniteRamifiedExactlyAt_neg_three_family`).
    - So the record's two algebra families `(−1, −p)` and `(−3, −p)` are the endomorphism algebras of BKL's two special
      epochs, Schwarzschild and the flux corner, at their supersingular primes.

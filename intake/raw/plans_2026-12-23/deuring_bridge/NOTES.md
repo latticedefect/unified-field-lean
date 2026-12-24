@@ -3,8 +3,9 @@
 Tom, 2026-12-23: "Start item 9, the Deuring bridge" (item 9 of `dag/plans/2026-12-23_priorities.md`).
 
 Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axioms.out`):
-`Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems) and `DeuringFrobenius.lean` (43 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas",
-"Build the flux corner as (−3, −p)").
+`Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems), `DeuringFrobenius.lean` (43 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas",
+"Build the flux corner as (−3, −p)") and `EpochSupersingular.lean` (13 theorems, Tom: "Prove supersingularity over the
+algebraic closure").
 
 ## What it proves
 
@@ -62,13 +63,31 @@ in `End(X)`. So the criterion holds at `2`, both sides true.
 - `schwarzschild_quaternion`, `schwarzschild_quaternion_of_flt`: on `y² = x³ − x` (`schCurve`) at `p ≡ 3 mod 4`, `p ≥ 7`,
   supersingular over `κ`, the quarter turn `ι : (x, y) ↦ (−x, iy)` (a change of variables, `exists_sch_iota`) and Frobenius
   `π` (an endomorphism, since the coefficients are in `𝔽_p`, `schCurve_map_frobenius`) have `ι² = −1`, `π² = −p`,
-  `πι = −ιπ`: the relations of `i`, `j` in the record's `(−1, −p)`. Hypothesis: supersingular over `κ` (the record has it
-  over `𝔽_p`, `RH.BilliardBound.schwarzschild_noTorsion`).
+  `πι = −ιπ`: the relations of `i`, `j` in the record's `(−1, −p)`. The hypothesis supersingular over `κ` is discharged
+  below (`schwarzschild_quaternion_algClosed`).
 - `flux_quaternion`, `flux_quaternion_of_flt`: on `y² = x³ + 1` (`fluxE`) at `p ≡ 2 mod 3`, `p ≥ 5`, supersingular over
   `κ`, the third turn `ρ : (x, y) ↦ (ζx, y)` (`exists_flux_rho`) and Frobenius have `ρ³ = 1`, `πρ = ρ²π`, `π² = −p`; `ρ ≠ 1`
   (it moves `(2, 3)`) and a definite order has no zero divisors (`eq_zero_or_eq_zero_of_mul`), so `ρ² + ρ + 1 = 0`, and
   `I = 2ρ + 1` has `I² = −3`, `πI = −Iπ`: the relations of the record's `(−3, −p)`.
 - The speculative reading against Hartnoll's papers is §5 of `plans_2026-12-22/hartnoll_adelic/BKL_ARITHMETIC.md`.
+
+## Supersingular over the algebraic closure (Tom: "Prove supersingularity over the algebraic closure")
+
+`EpochSupersingular.lean` removes the hypothesis `hss` of the two structures above: `schwarzschild_quaternion_algClosed`
+and `flux_quaternion_algClosed` need only the FLT inputs.
+- Hasse invariant zero at every `q = pⁿ`, `n ≥ 1` (`sch_hasse_pow`, `flux_hasse_pow`). The record's
+  `hasse_schwarzschild` and `hasse_flux` give `H(2m + 1)` as `4ᵐ` times a binomial `C(m, m/2)` or `C(m, 2m/3)`. With
+  `2m + 1 = pⁿ` and `p = 2r + 1`, the lowest base-`p` digit of `m` is `r` (`half_mod_prime`). At `p ≡ 3 mod 4` the lowest
+  digit `s` of `m/2` has `2s ≡ r mod p`; `2s = r` would make `p ≡ 1 mod 4`, so `2s = p + r` and `s > r` (`sch_digit`). At
+  `p ≡ 2 mod 3` the lowest digit of `2m/3` has `3s ≡ 2r mod p`; `3s = 2r` and `3s = 2r + 2p` contradict `p ≡ 2 mod 3`, so
+  `3s = 2r + p` and `s > r` (`flux_digit`). Lucas at the lowest digit (`prime_dvd_choose_of_mod_lt`, Mathlib's
+  `Choose.choose_modEq_choose_mod_mul_choose_div_nat`) then gives `p ∣` the binomial.
+- No `p`-torsion over a finite field of characteristic `p` (`sch_noTorsion_of_finite`, `flux_noTorsion_of_finite`): its
+  size is `pⁿ` (`FiniteField.card`), and `RH.FreyStitch.noTorsion_of_hasse_eq_zero`.
+- Descent (`noTorsion_of_finiteSubfields`, any curve over `𝔽_p`, any `κ` algebraic over `𝔽_p`): a point `(x, y)` of
+  order `p` over `κ` is the image of `(x, y)` over the finite field `𝔽_p(x, y)` under the injective group map
+  `ratPointHom` (with `pointAddEquivOfEq` for `(W ⊗ K) ⊗ κ = W ⊗ κ`), so it has order `p` there.
+- `schCurve_supersingular` (`p ≡ 3 mod 4`), `fluxE_supersingular` (`p ≡ 2 mod 3`, `p ≠ 2`).
 
 ## What item 9 still needs
 
@@ -77,7 +96,6 @@ in `End(X)`. So the criterion holds at `2`, both sides true.
   `AlgebraicClosure (ZMod p)`.
 - A definite algebra ramified exactly at `p` for the primes `p ≡ 1 mod 12` not covered by the record's algebras: the record
   has Pizer's maximal order there (`RH.PizerOrder`), not its algebra's ramification.
-- Supersingularity of `y² = x³ − x` (at `p ≡ 3 mod 4`) and of `y² = x³ + 1` (at `p ≡ 2 mod 3`) over the algebraic closure.
 - Deuring's reduction criterion for CM curves (a curve with CM by `K` is supersingular at `p` exactly when `p` does not
   split in `K`), which the four CM epochs of `CMEpochs` need (priorities item 7), is not this theorem and is not built.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.

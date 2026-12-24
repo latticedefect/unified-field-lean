@@ -54,7 +54,7 @@ a rational `β` with `β² + q = tβ`, `p ∣ q`, `p ∤ t` has a point of order
   relations of `(−3, −p)`.
 
 Not here: the primes `p ≡ 1 mod 12` other than those with an algebra in the record, which need a definite algebra
-ramified exactly at `p`; supersingularity of `y² = x³ − x` and `y² = x³ + 1` over `κ` itself (the record has it over `𝔽_p`).
+ramified exactly at `p`.
 -/
 
 set_option autoImplicit false

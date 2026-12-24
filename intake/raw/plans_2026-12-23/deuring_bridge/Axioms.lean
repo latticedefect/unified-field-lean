@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec23.DeuringBridge.DeuringEnd
 import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
+import Vendor.Whole.Dec23.DeuringBridge.EpochSupersingular
 
 #print axioms RH.OggShtuka.baseGen_comb
 #print axioms RH.OggShtuka.mem_baseOrder
@@ -53,3 +54,16 @@ import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 #print axioms RH.OggShtuka.eq_zero_or_eq_zero_of_mul
 #print axioms RH.OggShtuka.flux_quaternion
 #print axioms RH.OggShtuka.flux_quaternion_of_flt
+#print axioms RH.OggShtuka.prime_dvd_choose_of_mod_lt
+#print axioms RH.OggShtuka.half_mod_prime
+#print axioms RH.OggShtuka.sch_digit
+#print axioms RH.OggShtuka.flux_digit
+#print axioms RH.OggShtuka.sch_hasse_pow
+#print axioms RH.OggShtuka.flux_hasse_pow
+#print axioms RH.OggShtuka.sch_noTorsion_of_finite
+#print axioms RH.OggShtuka.flux_noTorsion_of_finite
+#print axioms RH.OggShtuka.noTorsion_of_finiteSubfields
+#print axioms RH.OggShtuka.schCurve_supersingular
+#print axioms RH.OggShtuka.fluxE_supersingular
+#print axioms RH.OggShtuka.schwarzschild_quaternion_algClosed
+#print axioms RH.OggShtuka.flux_quaternion_algClosed
