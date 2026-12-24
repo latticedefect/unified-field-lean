@@ -65,6 +65,8 @@ EDITS = [
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
 REGEX_EDITS = [
+    (r'(?<![\w.])ite_eq_(left_of_eq_true|right_of_eq_false) _ _ \(', r'ite_eq_\1 (',
+     "their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`"),
     (r'(?<=\bgcongr); norm_num$', ' <;> norm_num', 'our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed'),
     (r'(?<![\w.])EventuallyEqSet\.countable_iUnion\b', 'EventuallyEq.countable_iUnion',
      'their `EventuallyEqSet.countable_iUnion` is our `EventuallyEq.countable_iUnion`'),

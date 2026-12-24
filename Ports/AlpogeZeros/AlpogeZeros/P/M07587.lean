@@ -31,6 +31,8 @@ theorem w962943 {H H' : Matrix (Fin 3) (Fin 3) K} (hH : H.det ≠ 0) {l : Fin 3 
   set m := v957874 (H⁻¹ 2)
   refine ⟨m ^ q - (m - v957874 l) ^ q, ?_, ?_, ?_⟩
   · convert ((w233837 _).pow q).sub (((w233837 _).sub (w233837 _)).pow q) using 1
+    -- PORT: our `convert` leaves the instance goal `Field.toSemifield.toCommSemiring = CommRing.toCommSemiring`
+    all_goals try with_reducible_and_instances rfl
     simp
   · rw [map_sub, _root_.map_pow, _root_.map_pow, map_sub, (w291469 hH).2.2, w884831, h₁]
     refine ⟨-(-C (C (Matrix.vecMul l H 0) * X + C (Matrix.vecMul l H 1))) ^ q, ?_⟩

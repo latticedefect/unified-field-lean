@@ -108,6 +108,8 @@ theorem w786430 {A B : Type} [Fintype A] [Fintype B] [Nonempty B] (ψ : B → A)
     rw [hcard]
     field_simp
   convert hfin using 4
+  -- PORT: our `convert` leaves an instance goal of `NatCast ℝ`
+  all_goals try with_reducible_and_instances rfl
   ext a
   simp
 

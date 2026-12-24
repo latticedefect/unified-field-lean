@@ -48,7 +48,8 @@ theorem w517326 (sc : w816080) (g : w566519) (hK : Real.exp (g.K * g.η) ≤ sc.
         at hd ⊢
       unfold w726018 at hd ⊢
       by_cases hc : S.φ i ≠ 0 ∧ S.f i ≠ 0 ∧ 3 * hi / ((P : ℕ) : ℝ) ≤ g.β * Real.exp (i * g.η)
-      · rw [ite_eq_left_of_eq_true _ _ (eq_true hc)] at hd ⊢
+      -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+      · rw [ite_eq_left_of_eq_true (eq_true hc)] at hd ⊢
         set st := min (g.β * Real.exp (i * g.η)) (s / S.f i) with hst
         have he : g.β ≤ g.β * Real.exp (i * g.η) :=
           le_mul_of_one_le_right hβ.le (Real.one_le_exp (mul_nonneg (Nat.cast_nonneg _) g.w890138.le))
@@ -96,7 +97,8 @@ theorem w517326 (sc : w816080) (g : w566519) (hK : Real.exp (g.K * g.η) ≤ sc.
           · calc g.β / sc.T ^ 2 = g.β / sc.T / sc.T := by ring
               _ ≤ s / sc.T := div_le_div_of_nonneg_right h.1 w404670.le
               _ ≤ s / S.f i := div_le_div_of_nonneg_left hs0 (by linarith) w860469
-      · rw [ite_eq_right_of_eq_false _ _ (eq_false hc)] at hd
+      -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+      · rw [ite_eq_right_of_eq_false (eq_false hc)] at hd
         simp at hd
     · push Not at hμ
       simp [w775997.w140978 g S hi s P _ _ hμ] at hd

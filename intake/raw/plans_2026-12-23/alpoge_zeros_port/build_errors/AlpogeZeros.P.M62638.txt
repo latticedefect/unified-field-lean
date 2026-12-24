@@ -1,0 +1,379 @@
+⚠ [8706/8779] Replayed AlpogeZeros.Q.M19235
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M19235.lean:108:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8707/8779] Replayed AlpogeZeros.Q.M38425
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M38425.lean:55:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8711/8779] Replayed AlpogeZeros.Q.M05996
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M05996.lean:49:60: this parameter is redundant, environment already contains `Finset.mem_insert` annotated with `@[grind =]`
+⚠ [8715/8779] Replayed AlpogeZeros.Q.M58372
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M58372.lean:73:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8727/8779] Replayed AlpogeZeros.P.M77116
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M77116.lean:21:11: Definition `w357961.v810778.Val.fin` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [8729/8779] Replayed AlpogeZeros.P.M25273
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M25273.lean:92:35: This simp argument is unused:
+  Fintype.sum_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M25273.lean:92:72: This simp argument is unused:
+  Fintype.prod_bool
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M25273.lean:127:54: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M25273.lean:127:54: Unused tactic linter: `(constructor <;> intro <;> omega)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8730/8779] Replayed AlpogeZeros.P.M73922
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:70:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:111:46: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:170:43: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:182:54: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:177:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:189:12: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:189:31: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:202:48: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hj]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:214:48: This simp argument is unused:
+  hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M73922.lean:249:38: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8731/8779] Replayed AlpogeZeros.P.M71847
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M71847.lean:45:48: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M71847.lean:45:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8733/8779] Replayed AlpogeZeros.P.M76094
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M76094.lean:116:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M76094.lean:162:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8743/8779] Replayed AlpogeZeros.P.M29512
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M29512.lean:25:40: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M29512.lean:95:45: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M29512.lean:173:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M29512.lean:224:68: This simp argument is unused:
+  ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v133105, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8744/8779] Replayed AlpogeZeros.P.M57404
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M57404.lean:201:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M57404.lean:333:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8747/8779] Replayed AlpogeZeros.P.M62709
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62709.lean:140:59: This simp argument is unused:
+  and_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [w511624, j.2, h4.1, h4.2.1, h4.2.2, and_true, true_or, or_true, ↓reduceIte, mul_one, decide_true,
+    decide_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8748/8779] Replayed AlpogeZeros.P.M41421
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M41421.lean:92:61: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8749/8779] Replayed AlpogeZeros.P.M02262
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M02262.lean:114:11: `forall_swap` has been deprecated: Use `forall_comm` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M02262.lean:114:68: `forall_swap` has been deprecated: Use `forall_comm` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M02262.lean:118:11: `forall_swap` has been deprecated: Use `forall_comm` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M02262.lean:118:68: `forall_swap` has been deprecated: Use `forall_comm` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M02262.lean:119:8: `forall_swap` has been deprecated: Use `forall_comm` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M02262.lean:119:82: `forall_swap` has been deprecated: Use `forall_comm` instead
+⚠ [8751/8779] Replayed AlpogeZeros.P.M07105
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07105.lean:91:60: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w577217]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07105.lean:154:19: `Fin.coe_castLE` has been deprecated: Use `Fin.val_castLE` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07105.lean:187:57: This simp argument is unused:
+  sum_ite_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Fintype.sum_prod_type, hact, sum_ite_eq', mem_univ, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8758/8779] Replayed AlpogeZeros.P.M88508
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M88508.lean:40:42: This simp argument is unused:
+  Fintype.card_fun
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ZMod.card, pow_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8759/8779] Replayed AlpogeZeros.P.M65418
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M65418.lean:26:41: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8760/8779] Replayed AlpogeZeros.P.M53093
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M53093.lean:75:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M53093.lean:105:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8761/8779] Replayed AlpogeZeros.P.M06369
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M06369.lean:145:80: This simp argument is unused:
+  and_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Sum.forall, Sum.elim_inl, Sum.elim_inr, hS, funext_iff, eq_comm, and_comm, and_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8762/8779] Replayed AlpogeZeros.P.M60289
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M60289.lean:160:68: `Fin.coe_castLE` has been deprecated: Use `Fin.val_castLE` instead
+⚠ [8765/8779] Replayed AlpogeZeros.P.M77173
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M77173.lean:163:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M77173.lean:272:19: This simp argument is unused:
+  w573381
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hG]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M77173.lean:287:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✖ [8774/8779] Building AlpogeZeros.P.M62638 (4.8s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M62638.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M62638.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M62638.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M62638.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M62638.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M62638.lean:28:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  |?a| * |?b|
+in the target expression
+  Real.instLE = Real.instPreorder.toLE
+
+case e'_2
+V V' : Type
+X Y : V → Type
+inst✝⁶ : Fintype V
+inst✝⁵ : DecidableEq V
+inst✝⁴ : (v : V) → Fintype (X v)
+inst✝³ : (v : V) → Fintype (Y v)
+S : ((v : V) → X v) → ℚ
+T : ((v : V) → Y v) → ℚ
+θ acc : ℝ
+J : ℕ
+inst✝² : Fintype V'
+inst✝¹ : DecidableEq V'
+X' Y' : V' → Type
+inst✝ : (v : V') → Fintype (Y' v)
+S' : ((v : V') → X' v) → ℚ
+T' : ((v : V') → Y' v) → ℚ
+φ : ((v : V') → X' v) → (v : V) → X v
+m : ((v : V') → X' v) → ℤ
+M : ℝ
+hm : ∀ (x : (v : V') → X' v), |↑(m x)| ≤ M
+hS : ∀ (x : (v : V') → X' v), S' x = S (φ x) * ↑(m x)
+hA : ∀ (A : (v : V) → X v → Y v → SignType), ∃ A', ∀ (x : (v : V') → X' v), w780338 A' T' x = w780338 A T (φ x) * ↑(m x)
+A : Fin J → (v : V) → X v → Y v → SignType
+e : Fin J → ℕ
+Z : ((v : V) → X v) → ℤ
+h : ∀ (x : (v : V) → X v), |θ * ↑(S x) - ∑ j, ↑(w780338 (A j) T x) / 2 ^ e j - ↑(Z x)| ≤ acc
+B : Fin J → (v : V') → X' v → Y' v → SignType
+hB : ∀ (j : Fin J) (x : (v : V') → X' v), w780338 (B j) T' x = w780338 (A j) T (φ x) * ↑(m x)
+x : (v : V') → X' v
+⊢ Real.instLE = Real.instPreorder.toLE
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62638.lean:69:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: Lean exited with code 1
+✔ [8775/8779] Built AlpogeZeros.P.M13892 (5.0s)
+⚠ [8776/8779] Built AlpogeZeros.P.M44394 (6.2s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44394.lean:128:35: This simp argument is unused:
+  Sum.forall
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v089970]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44394.lean:128:76: This simp argument is unused:
+  Sum.forall
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [v089970, w591572]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44394.lean:149:15: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44394.lean:149:15: Unused tactic linter: `rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8777/8779] Built AlpogeZeros.P.M80834 (6.2s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80834.lean:44:7: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80834.lean:104:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80834.lean:105:63: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80834.lean:113:9: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8778/8779] Built AlpogeZeros.P.M29239 (6.2s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M29239.lean:66:4: This simp argument is unused:
+  forall_and
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Sum.comp_elim, Sum.elim_comp_map, Function.comp_id, ← Function.comp_assoc, Sum.elim_comp_inl,
+    Sum.elim_comp_inr, Prod.map_apply, id_eq, prod_mul_distrib, w781523, Sum.forall, Sum.elim_inl, Sum.elim_inr,
+    ← w123454, Prod.forall, Prod.exists, Prod.mk.injEq, exists_and_left, exists_eq_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8779/8779] Built AlpogeZeros.P.M84179 (8.8s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M84179.lean:82:6: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M84179.lean:85:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M84179.lean:86:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M84179.lean:115:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Some required targets logged failures:
+- AlpogeZeros.P.M62638
+error: build failed
+guard: lowest available 18147 MB, 12 s, done

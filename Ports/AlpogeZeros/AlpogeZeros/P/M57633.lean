@@ -65,7 +65,9 @@ lemma w797732 (e : J ≃ Fin n) {m : ℕ} (hm : 0 < m) (ι : ℕ → v188849 T) 
     rw [← w122121, ← w036682, ← hs, hc]
   calc m * v990159 (fun s => w319538 (w672876 (shift e m ι) φ) c (g, s) = v089970 γ)
       ≤ m * ∑ j ∈ range m, v990159 (fun s => k (g - ι j) s = v089970 γ ∧ (e s : ℕ) % m = j) :=
-        Nat.mul_le_mul_left _ (by unfold v990159; convert (card_le_card sub).trans card_biUnion_le)
+        -- PORT: our `convert` leaves the instance goal `instLENat = Nat.instPreorder.toLE`
+        Nat.mul_le_mul_left _ (by unfold v990159; convert (card_le_card sub).trans card_biUnion_le <;>
+          try with_reducible_and_instances rfl)
     _ = ∑ j ∈ range m, m * v990159 (fun s => k (g - ι j) s = v089970 γ ∧ (e s : ℕ) % m = j) := mul_sum _ _ _
     _ ≤ ∑ j ∈ range m, (v990159 (k (g - ι j) · = v089970 γ) + m) := sum_le_sum fun j _ => (hk _).w674535 _ _ _
     _ = _ := by rw [sum_add_distrib, sum_const, card_range, smul_eq_mul]

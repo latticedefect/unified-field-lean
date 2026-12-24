@@ -160,7 +160,8 @@ theorem w811660 (hR : w327258) : ∃ c : ℕ, ∀ (w : w178017) (sc : w816080) (
     · have e : w136914 ((w667124.w038799 L k) (.inr w271445)) = L.w641148 (k + 1) := by
         rw [w667124.w935623 L k hk]
         simp only [Sum.elim_inr, hj0, add_zero]
-        exact ite_eq_right_of_eq_false _ _ (eq_false (by omega))
+        -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+        exact ite_eq_right_of_eq_false (eq_false (by omega))
       rw [e]
       exact (L.w622658 hk).trans w265392
     · rw [L.w401194 k hk] at hx

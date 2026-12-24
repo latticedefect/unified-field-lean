@@ -1,0 +1,666 @@
+⚠ [8721/9047] Replayed AlpogeZeros.P.M96164
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M96164.lean:14:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M96164.0.w357961.v767560.w449347.w187252`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8738/9047] Replayed AlpogeZeros.P.M10674
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M10674.lean:122:0: automatically included section variable(s) unused in theorem `w357961.w903466.w520121`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8740/9047] Replayed AlpogeZeros.P.M19375
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19375.lean:19:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M19375.0.w357961.w903466.w575409`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19375.lean:41:0: automatically included section variable(s) unused in theorem `w357961.w903466.w478944.symm`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19375.lean:43:0: automatically included section variable(s) unused in theorem `w357961.w903466.w858241`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19375.lean:58:0: automatically included section variable(s) unused in theorem `w357961.w903466.w064423`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8742/9047] Replayed AlpogeZeros.P.M64373
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M64373.lean:102:19: This simp argument is unused:
+  Matrix.one_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w996693, h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8744/9047] Replayed AlpogeZeros.P.M80787
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:45:0: automatically included section variable(s) unused in theorem `w357961.v747052.Sub.w797022`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:47:0: automatically included section variable(s) unused in theorem `w357961.v747052.Sub.w257107`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:182:0: automatically included section variable(s) unused in theorem `w357961.v747052.Hom.w710231`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:184:0: automatically included section variable(s) unused in theorem `w357961.v747052.Hom.w801567`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:213:0: automatically included section variable(s) unused in theorem `w357961.v747052.v968609.v109439`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80787.lean:216:0: automatically included section variable(s) unused in theorem `w357961.v747052.v968609.v592613`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8747/9047] Replayed AlpogeZeros.P.M49428
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M49428.lean:107:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M49428.0.w357961.w919496.v113546`:
+  [w919496 L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [w919496 L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8759/9047] Replayed AlpogeZeros.P.M81603
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M81603.lean:144:19: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_le.2 ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M81603.lean:157:19: This simp argument is unused:
+  lt_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_lt.2 ht.le, lt_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8764/9047] Replayed AlpogeZeros.P.M20270
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M20270.lean:120:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M20270.0.w357961.w560912.w575358.w998379`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8768/9047] Replayed AlpogeZeros.P.M80258
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80258.lean:20:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80258.lean:23:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8802/9047] Replayed AlpogeZeros.P.M36691
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36691.lean:147:70: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_le.2 (Set.mem_Ioi.mp ht)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8807/9047] Replayed AlpogeZeros.P.M82246
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M82246.lean:48:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M82246.0.w357961.w960171.w370292`:
+  [IsFiniteMeasure ρ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure ρ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8810/9047] Replayed AlpogeZeros.P.M46146
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46146.lean:158:0: automatically included section variable(s) unused in theorem `w357961.w972188.v121055`:
+  [IsFiniteMeasure ν]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure ν] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46146.lean:161:0: automatically included section variable(s) unused in theorem `w357961.w972188.pow`:
+  [IsFiniteMeasure ν]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure ν] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8813/9047] Replayed AlpogeZeros.P.M52006
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M52006.lean:158:14: `EventuallyEq.countable_iUnion` has been deprecated: Use `Filter.EventuallyEq.countable_iUnion` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.countable_iUnion` to `Filter.EventuallyEq.countable_iUnion x`).
+⚠ [8821/9047] Replayed AlpogeZeros.P.M13674
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M13674.lean:97:21: This simp argument is unused:
+  lt_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ht.not_gt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M13674.lean:112:21: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ht.not_ge]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8833/9047] Replayed AlpogeZeros.P.M19394
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19394.lean:65:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M19394.0.w357961.v747052.w882574`:
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19394.lean:83:0: automatically included section variable(s) unused in theorem `w357961.v747052.w442151`:
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19394.lean:119:36: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8837/9047] Replayed AlpogeZeros.P.M72098
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M72098.lean:216:0: automatically included section variable(s) unused in theorem `w357961.v982146.w225904`:
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8839/9047] Replayed AlpogeZeros.P.M12098
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M12098.lean:55:0: automatically included section variable(s) unused in theorem `w357961.v982146.w356032.w366369`:
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8848/9047] Replayed AlpogeZeros.P.M68011
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M68011.lean:38:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M68011.0.w357961.w289466.v378741`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8863/9047] Replayed AlpogeZeros.P.M78375
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M78375.lean:103:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M78375.0.w357961.w219305.w953810`:
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8865/9047] Replayed AlpogeZeros.P.M62723
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62723.lean:70:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M62723.0.w357961.w219305.w087990`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8867/9047] Replayed AlpogeZeros.P.M53795
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M53795.lean:31:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8875/9047] Replayed AlpogeZeros.P.M23373
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M23373.lean:41:6: Variable name `ι` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ι
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8883/9047] Replayed AlpogeZeros.P.M56010
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M56010.lean:105:6: Unused tactic linter: `change _ = P _` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8891/9047] Replayed AlpogeZeros.P.M44535
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44535.lean:33:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M44535.0.w357961.w898840.w080008`:
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44535.lean:38:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M44535.0.w357961.w898840.w845674`:
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44535.lean:77:0: automatically included section variable(s) unused in theorem `w357961.w898840.w925072.v906890`:
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44535.lean:81:0: automatically included section variable(s) unused in theorem `w357961.w898840.w925072.v467638`:
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44535.lean:85:0: automatically included section variable(s) unused in theorem `w357961.w898840.w925072.v479243`:
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M44535.lean:107:0: automatically included section variable(s) unused in theorem `w357961.w898840.w925072.w910061`:
+  [DecidableEq n]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq n] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8897/9047] Replayed AlpogeZeros.P.M19577
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19577.lean:32:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M19577.0.w357961.w924590.w297463`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8932/9047] Replayed AlpogeZeros.P.M25589
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M25589.lean:128:63: `_root_.not_imp` has been deprecated: Use `Classical.not_imp` instead
+⚠ [8937/9047] Replayed AlpogeZeros.P.M69934
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M69934.lean:70:32: Variable name `o` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _o
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8938/9047] Replayed AlpogeZeros.P.M24769
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M24769.lean:29:65: Variable name `hP` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hP
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8944/9047] Replayed AlpogeZeros.P.M21999
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M21999.lean:82:19: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M21999.lean:173:17: `LinearEquiv.ofLinear` has been deprecated: Use `LinearEquiv.ofLinearMap` instead
+⚠ [8960/9047] Replayed AlpogeZeros.P.M46753
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46753.lean:67:107: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46753.lean:67:89: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46753.lean:67:107: Unused tactic linter: `(funext i; simp)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8961/9047] Replayed AlpogeZeros.P.M37078
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M37078.lean:147:32: This simp argument is unused:
+  w791961 (S ⊓ U.pow ι) ⊥
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [w569741, w791961 S ⊥, w322504.w629957]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8983/9047] Replayed AlpogeZeros.P.M57330
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M57330.lean:28:28: Variable name `s` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _s
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9002/9047] Replayed AlpogeZeros.P.M88264
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M88264.lean:55:87: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [9005/9047] Replayed AlpogeZeros.P.M80932
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:15:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M80932.0.w357961.w889567.w550118`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:16:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M80932.0.w357961.w889567.w304459`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:19:0: automatically included section variable(s) unused in theorem `w357961.w889567.w963656`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:37:0: automatically included section variable(s) unused in theorem `w357961.w889567.w245513`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:39:0: automatically included section variable(s) unused in theorem `w357961.w889567.w196757`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:41:0: automatically included section variable(s) unused in theorem `w357961.w889567.w845438`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:49:0: automatically included section variable(s) unused in theorem `w357961.w889567.w402580`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:56:0: automatically included section variable(s) unused in theorem `w357961.w889567.w168728`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:60:0: automatically included section variable(s) unused in theorem `w357961.w889567.w835970`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80932.lean:113:0: automatically included section variable(s) unused in theorem `w357961.w889567.w546084`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9032/9047] Replayed AlpogeZeros.P.M94857
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M94857.lean:44:0: automatically included section variable(s) unused in theorem `w357961.w903466.w062227.ext`:
+  [v767560 X]
+  h
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] h in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9039/9047] Replayed AlpogeZeros.P.M66599
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M66599.lean:37:0: automatically included section variable(s) unused in theorem `w357961.w075803.w594725.w865550`:
+  [Fintype τ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype τ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9041/9047] Replayed AlpogeZeros.P.M72889
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M72889.lean:78:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [9042/9047] Built AlpogeZeros.P.M44888 (5.5s)
+✔ [9043/9047] Built AlpogeZeros.P.M27107 (5.7s)
+✔ [9044/9047] Built AlpogeZeros.P.M74339 (6.0s)
+⚠ [9045/9047] Built AlpogeZeros.P.M47836 (6.5s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M47836.lean:152:32: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [9046/9047] Built AlpogeZeros.P.M62551 (6.0s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62551.lean:85:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M62551.0.w357961.w080701.w628763`:
+  [W.IsDense]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [W.IsDense] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62551.lean:185:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M62551.0.w357961.w080701.w204848`:
+  [W.IsDense]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [W.IsDense] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62551.lean:201:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M62551.0.w357961.w080701.w229524`:
+  [W.IsDense]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [W.IsDense] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62551.lean:201:16: Overlapping instance parameters in `w229524`:
+
+⚠️ There are 2 `[W.IsDense]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62551.lean:294:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M62551.0.w357961.w080701.w329681`:
+  [W.IsDense]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [W.IsDense] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62551.lean:308:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M62551.0.w357961.w080701.w138602`:
+  [W.IsDense]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [W.IsDense] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M62551.lean:308:16: Overlapping instance parameters in `w138602`:
+
+⚠️ There are 2 `[W.IsDense]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+✖ [9047/9047] Building AlpogeZeros.P.M60024 (8.3s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M60024.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M60024.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M60024.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M60024.setup.json --json
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:99:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:160:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:171:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:181:12: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map f w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:208:15: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:290:35: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:299:35: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:302:32: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:316:79: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => Z' α i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:320:5: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => Z α i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:320:5: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => Z' α i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:332:10: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => Z α i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:335:12: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => Z α i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:344:12: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω x => Z i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:351:12: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (Z i) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:355:35: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (Z i) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:365:11: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω => (Z α i ω, fun β => (Z ∘ e) β i ω)) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:365:11: failed to synthesize instance of type class
+  IsProbabilityMeasure
+    ((Measure.map (fun x => x α) (Measure.pi fun α => w631431 (z α i))).prod
+      (Measure.map (fun x b => x (e b)) (Measure.pi fun α => w631431 (z α i))))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:365:11: failed to synthesize instance of type class
+  IsProbabilityMeasure ((Measure.map (Z α i) w682678).prod (Measure.map (fun ω β => (Z ∘ e) β i ω) w682678))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:367:8: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun x => x α) (Measure.pi fun α => w631431 (z α i)))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:367:8: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (Z α i) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:367:8: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun x b => x (e b)) (Measure.pi fun α => w631431 (z α i)))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:367:8: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω β => (Z ∘ e) β i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:363:75: unsolved goals
+R : w913560
+σ τ : Type
+inst✝¹ : Fintype σ
+inst✝ : Fintype τ
+Z : σ → w453644
+z : σ → ℕ → ℝ
+h : R.v490046 Z z
+α : σ
+e : τ → σ
+he : ∀ (β : τ), e β ≠ α
+i : ℕ
+⊢ w514042 (Measure.map (fun ω => (Z α i ω, fun β => (Z ∘ e) β i ω)) w682678)
+      ((Measure.map (Z α i) w682678).prod (Measure.map (fun ω β => (Z ∘ e) β i ω) w682678)) ≤
+    w514042 (Measure.map (fun ω => (Z α i ω, fun b => Z (e b) i ω)) w682678)
+          ((Measure.map (fun x => x α) (Measure.pi fun α => w631431 (z α i))).prod
+            (Measure.map (fun x b => x (e b)) (Measure.pi fun α => w631431 (z α i)))) +
+        w514042 (Measure.map (fun ω => Z α i ω) w682678)
+          (Measure.map (fun x => x α) (Measure.pi fun α => w631431 (z α i))) +
+      w514042 (Measure.map (fun ω b => Z (e b) i ω) w682678)
+        (Measure.map (fun x b => x (e b)) (Measure.pi fun α => w631431 (z α i)))
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:374:12: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω => (Z i ω, fun α => V α i ω)) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:390:12: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω => (Z i ω, fun α => V α i ω)) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:394:48: failed to synthesize instance of type class
+  IsProbabilityMeasure ((Measure.map (Z i) w682678).prod (Measure.map (fun ω α => V α i ω) w682678))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:399:4: No goals to be solved
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:432:10: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω => (fun γ => f γ i fun α => Z α i ω, fun β => W β i ω)) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:438:46: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω γ => f γ i fun α => Z α i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M60024.lean:425:87: unsolved goals
+case refine_2
+R : w913560
+σ τ : Type
+inst✝¹ : Fintype σ
+inst✝ : Fintype τ
+Z : σ → w453644
+h : ∀ (α : σ) (i : ℕ), Loc (Z α i)
+w : τ → ℕ → ℝ
+hw : ∀ (β : τ), R.w300071 (w β)
+W : τ → w453644
+hW : R.v490046 W w
+hm : ∀ (i : ℕ), Measure.map (fun ω β => W β i ω) w682678 = Measure.pi fun β => w631431 (w β i)
+hi : ∀ (i : ℕ), ProbabilityTheory.IndepFun (fun ω β => W β i ω) (fun ω α => Z α i ω) w682678
+ρ : Type
+x✝ : Fintype ρ
+f : ρ → ℕ → (σ → ℤ) → ℤ
+y : ρ → ℕ → ℝ
+hY : R.v490046 (fun γ i ω => f γ i fun α => Z α i ω) y
+i : ℕ
+mF : Measurable fun v γ => f γ i v
+w117776 : Measurable fun ω γ => f γ i fun α => Z α i ω
+w487940 : Measurable fun ω α => W α i ω
+this :
+  w514042
+      (Measure.map ((fun c x => Sum.elim c.1 c.2 x) ∘ fun a => (fun γ => f γ i fun α => Z α i a, fun α => W α i a))
+        w682678)
+      (Measure.pi (Sum.elim (fun γ => w631431 (y γ i)) fun β => w631431 (w β i))) ≤
+    w514042 ((Measure.map (fun ω γ => f γ i fun α => Z α i ω) w682678).prod (Measure.pi fun β => w631431 (w β i)))
+      ((Measure.pi fun γ => w631431 (y γ i)).prod (Measure.pi fun β => w631431 (w β i)))
+⊢ IsProbabilityMeasure (Measure.map (fun ω γ => f γ i fun α => Z α i ω) w682678)
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeZeros.P.M60024
+error: build failed
+guard: lowest available 17240 MB, 12 s, done

@@ -41,7 +41,8 @@ theorem w582841 (hA : ∀ b, T.v229830 (A b)) (hN : ∀ c, IsLUB (w982453 A a c)
   calc ENNReal.ofReal ((y - x) * T.v857391 (A y)) = T.rel (T.w857491 (-y) (A y)) (T.w857491 (-x) (T.o.pow ι)) := by
         rw [e, w530617 _ (hA y).1 (w388190 _), w158477 (hA y) (sub_nonneg.2 h),
           w407204 (hA y) (sub_nonneg.2 h)]
-    _ ≤ T.rel (N y) (N x) := (T.w473026 ((hN y).1 (Set.mem_insert_of_mem _ ⟨y, le_rfl, rfl⟩)) _).trans
+    -- PORT: our anonymous constructor does not read `y ∈ Set.Iic y` as `y ≤ y`
+    _ ≤ T.rel (N y) (N x) := (T.w473026 ((hN y).1 (Set.mem_insert_of_mem _ ⟨y, Set.mem_Iic.2 le_rfl, rfl⟩)) _).trans
         (T.w895721 _ ((hN x).2 (w673199 hA hx le_rfl)))
 
 theorem w073070 (hA : ∀ b, T.v229830 (A b)) (anti : Antitone A) (hN : ∀ c, IsLUB (w982453 A a c) (N c)) {x y : ℝ}

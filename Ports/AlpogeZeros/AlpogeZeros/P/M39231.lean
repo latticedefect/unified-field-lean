@@ -44,7 +44,8 @@ theorem w467632 {A : v746865} {k : ℕ} (E : v746865.w494126 A k) {p : ℤ × �
       refine ⟨fun w => c w + if w = v then Δ else 0, fun w => ?_, ?_, hle.trans w254759, fun ℓ => ?_⟩
       · show 0 ≤ c w + (if w = v then Δ else 0)
         split_ifs <;> linarith [hc0 w]
-      · rw [Finset.sum_add_distrib, hcs, Finset.sum_ite_eq' Finset.univ v, ite_eq_left_of_eq_true _ _ (eq_true (Finset.mem_univ v)), hΔ]
+      -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+      · rw [Finset.sum_add_distrib, hcs, Finset.sum_ite_eq' Finset.univ v, ite_eq_left_of_eq_true (eq_true (Finset.mem_univ v)), hΔ]
         ring
       · have w424931 := w653189 E hp hoff ℓ d v m
         have hb01 := ((A.w199037 ℓ).monotone w254759)

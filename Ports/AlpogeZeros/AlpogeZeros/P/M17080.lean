@@ -100,6 +100,8 @@ theorem w575831 : T.x₀.v463997 + T.x'.v463997 = 0 := by
     rw [T.w472858.1 a, T.w318804.1 (-a), Int.ceil_neg]
     rw [hc] at this ⊢
     convert this using 3
+    -- PORT: our `convert` leaves the instance goal `instW694147Sub.toBoundedOrder = v747052.instBoundedOrderSub`
+    all_goals try with_reducible_and_instances rfl
     push_cast; ring
   rw [h.v463997]
   ring

@@ -178,9 +178,11 @@ theorem w923587 (k : ℕ) (β : Fin k ⊕ Fin (L.n - k)) : NeZero ((w456020 L) k
 theorem w935623 (k : ℕ) (hk : k < L.n) (β : Fin k ⊕ Fin (L.n - k)) :
     w136914 ((w038799 L) k β) = L.w299127 k (Sum.elim (fun a : Fin k => (a : ℕ)) (fun b : Fin (L.n - k) => k + 1 + (b : ℕ)) β) := by
   rcases β with a | b
-  · exact (ite_eq_left_of_eq_true _ _ (eq_true a.2)).symm
+  -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+  · exact (ite_eq_left_of_eq_true (eq_true a.2)).symm
   · have := b.2
-    have e : L.w299127 k (k + 1 + b) = L.w641148 (k + 1 + b) := ite_eq_right_of_eq_false _ _ (eq_false (by omega))
+    -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+    have e : L.w299127 k (k + 1 + b) = L.w641148 (k + 1 + b) := ite_eq_right_of_eq_false (eq_false (by omega))
     simp only [w038799, Sum.elim_inr, e]
     exact L.w058114 (by omega)
 
@@ -206,19 +208,22 @@ theorem w528443 : w398963 ((L.q₀ : ℕ) ^ L.b₁) (w136914 L.R) = L.R := by
 theorem w920887 {c : ℤ} (hc : c = 0 ∨ c = 1) (k : ℕ) (hk : k < L.n) (β : Fin k ⊕ Fin (L.n - k)) :
     w136914 ((w947571 L) c k β) = L.w143513 c k (Sum.elim (fun a : Fin k => (a : ℕ)) (fun b : Fin (L.n - k) => k + 1 + (b : ℕ)) β) := by
   rcases β with a | b
-  · exact (ite_eq_left_of_eq_true _ _ (eq_true a.2)).symm
+  -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+  · exact (ite_eq_left_of_eq_true (eq_true a.2)).symm
   · have := b.2
     have := (w218709 L) k (.inr b)
     simp only [w947571, Sum.elim_inr]
     by_cases h : k + 1 + b < L.n
     · have e : L.w143513 c k (k + 1 + (b : ℕ)) = L.small (L.w603930 c) (k + 1 + b) := by
         simp only [w143513]
-        rw [ite_eq_right_of_eq_false _ _ (eq_false (by omega)), ite_eq_right_of_eq_false _ _ (eq_false (by omega))]
+        -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+        rw [ite_eq_right_of_eq_false (eq_false (by omega)), ite_eq_right_of_eq_false (eq_false (by omega))]
       rw [e]
       exact w528623 (by simp [w786284, h]) (L.w554645 hc h)
     · have e : L.w143513 c k (k + 1 + (b : ℕ)) = w136914 L.R := by
         simp only [w143513]
-        rw [ite_eq_right_of_eq_false _ _ (eq_false (by omega)), ite_eq_left_of_eq_true _ _ (eq_true (by omega))]
+        -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+        rw [ite_eq_right_of_eq_false (eq_false (by omega)), ite_eq_left_of_eq_true (eq_true (by omega))]
       rw [e]
       refine w528623 (m := (L.q₀ : ℕ) ^ L.b₁) (by simp [w786284, h]) ?_
       rw [(w528443 L)]
@@ -227,7 +232,8 @@ theorem w920887 {c : ℤ} (hc : c = 0 ∨ c = 1) (k : ℕ) (hk : k < L.n) (β : 
 theorem w931669 (c : ℤ) {k j : ℕ} (h1 : k < j) (h2 : j < L.n) :
     L.w143513 c k j = L.small (L.w603930 c) j := by
   simp only [w143513]
-  rw [ite_eq_right_of_eq_false _ _ (eq_false (by omega)), ite_eq_right_of_eq_false _ _ (eq_false (by omega))]
+  -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+  rw [ite_eq_right_of_eq_false (eq_false (by omega)), ite_eq_right_of_eq_false (eq_false (by omega))]
 
 theorem w471260 (c : ℤ) {k : ℕ} (hk : k < L.n) : L.w143513 c k L.n = w136914 L.R := by
   unfold w143513

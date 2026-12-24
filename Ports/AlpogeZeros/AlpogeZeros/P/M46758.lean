@@ -124,7 +124,8 @@ theorem w258922 (hd : ¬ (P : ℤ) ∣ NumberField.discr L) [Fintype (𝓞 L →
     rw [← w815906 L P (fun 𝔓 => IsArithFrobAt ℤ c 𝔓), ← Fintype.card_subtype,
       ← Nat.card_eq_fintype_card]
     exact Nat.card_congr (Equiv.subtypeEquivRight (fun ι => w050738 hd ι c))
-  rw [hcard, w761053, ite_eq_left_of_eq_true _ _ (eq_true ⟨hP.out, hd⟩)]
+  -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+  rw [hcard, w761053, ite_eq_left_of_eq_true (eq_true ⟨hP.out, hd⟩)]
   have hg : (Nat.card {𝔓 : Ideal (𝓞 L) // 𝔓 ∈ (Ideal.span {(P : ℤ)}).primesOver (𝓞 L)} : ℝ) ≠ 0 := by
     intro h0
     apply w579870

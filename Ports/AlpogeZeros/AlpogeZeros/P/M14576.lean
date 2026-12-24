@@ -46,7 +46,8 @@ theorem w212204 (sc : w816080) :
   have hu : x ≤ 2 * (2 / sc.T ^ 2) ^ 4 := by
     refine w501123.trans ?_
     rw [show 2 * (2 / sc.T ^ 2) ^ 4 = 32 / sc.T ^ 8 by ring]
-    gcongr; norm_num
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+    gcongr <;> norm_num
   have w254762 : x * sc.T ≤ √x := by
     have hs : √x ≤ 1 / sc.T := by
       rw [Real.sqrt_le_left (by positivity)]

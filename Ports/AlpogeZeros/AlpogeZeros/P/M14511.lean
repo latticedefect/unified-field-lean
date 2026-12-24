@@ -44,7 +44,8 @@ theorem w431800 {J : Type} [Countable J] {E : J → Set X}
     (hE : ∀ j, MeasurableSet (E j)) :
     C.cell (⋃ j, E j) = ⨆ j, C.cell (E j) := by
   cases isEmpty_or_nonempty J
-  · simp [C.w476128]
+  -- PORT: our `simp` does not take `⨆ j, _ = ⊥` over an empty index type unasked
+  · simp [C.w476128, iSup_of_empty]
   obtain ⟨g, hg⟩ := exists_surjective_nat J
   rw [← hg.iUnion_comp E, ← hg.iSup_comp fun j => C.cell (E j)]
   exact C.w644102 fun n => hE (g n)

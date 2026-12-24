@@ -97,7 +97,8 @@ theorem w125482 (k q : ℕ) [NeZero k] [NeZero q] (hk : k ≤ q) :
     split_ifs <;> simp
   have e2 : (∑ i ∈ Finset.Ico (a * (m + 1)) (n + 1), if i < a * (m + 1) then
       (if ((i : ℕ) : ZMod (m + 1)) = c then m + 1 else 0) else 1) = n + 1 - a * (m + 1) := by
-    rw [Finset.sum_congr rfl fun i hi => ite_eq_right_of_eq_false _ _ (eq_false (Nat.not_lt.2 (Finset.mem_Ico.1 hi).1))]
+    -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+    rw [Finset.sum_congr rfl fun i hi => ite_eq_right_of_eq_false (eq_false (Nat.not_lt.2 (Finset.mem_Ico.1 hi).1))]
     simp
   rw [e1, e2]
   rw [Nat.mul_comm]

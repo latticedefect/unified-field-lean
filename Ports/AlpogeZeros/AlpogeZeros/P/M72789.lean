@@ -53,6 +53,8 @@ protected theorem w451035.trans (hU : Integral U) (h : w451035 O S T) (h' : w451
     simp only [← Real.exp_add, neg_mul]
     convert w412451 (a := K * C * n) (a' := K * C * n - η / 2 * n - b * n) (b := C * n)
       (by nlinarith) (by nlinarith) using 3
+    -- PORT: our `convert` leaves the instance goal `Real.instPreorder.toLE = Real.instLE`
+    all_goals try with_reducible_and_instances rfl
     ring
   · rw [← Real.exp_add]; congr 1; ring
 

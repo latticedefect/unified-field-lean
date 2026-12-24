@@ -128,7 +128,8 @@ lemma w272919 (i : ℕ) (f : (Fin 4 → Fin n → F) → SignType × ℤ) (x : F
   · intro d _ hd; by_contra w713276
     obtain ⟨hC, hp⟩ := mul_ne_zero_iff.1 w713276
     have H : ∀ v, (∀ b r, d v (.inl b, r) = 0) ∧ ∀ r, d v (.inr v, r) = x v r := by
-      intro v; by_contra w573381; apply prod_ne_zero_iff.1 hp v (mem_univ _); rw [w146833, ite_eq_right_of_eq_false _ _ (eq_false w573381), w701050]
+      -- PORT: their core `ite_eq_left_of_eq_true`/`ite_eq_right_of_eq_false` take `a b` explicitly; the shim's take only `h`
+      intro v; by_contra w573381; apply prod_ne_zero_iff.1 hp v (mem_univ _); rw [w146833, ite_eq_right_of_eq_false (eq_false w573381), w701050]
     apply hd; funext v e; rcases e with ⟨b | k, r⟩
     · exact (H v).1 b r
     · exact (v810778.w703454 hC none (.inr k, r) (by simp [w529345, v777704]) v k trivial).trans ((H k).2 r)

@@ -25,6 +25,8 @@ theorem w186463.transfer [Fintype V'] [DecidableEq V'] {X' Y' : V' → Type} [�
   choose B hB using fun j => hA (A j)
   refine ⟨B, e, fun x => Z (φ x) * m x, fun x => ?_⟩
   convert mul_le_mul (h (φ x)) (hm x) (abs_nonneg _) ((abs_nonneg _).trans (h (φ x))) using 1
+  -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+  all_goals try with_reducible_and_instances rfl
   rw [← abs_mul]
   congr 1
   simp only [hS, hB, Rat.cast_mul, Rat.cast_intCast, Int.cast_mul, sub_mul, sum_mul,

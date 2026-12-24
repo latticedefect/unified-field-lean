@@ -30,7 +30,8 @@ theorem w367690 [DecidableEq ρ] (w573381 : w803745 v) (z : M.F) (y : κ → M.F
   refine w100862 fun i => ?_
   rw [w560912.w823686, w560912.w823686]
   refine le_iInf₂ fun b' hb' => ?_
-  have hc : b' - β i ∈ Set.Iio (b - β i) := sub_lt_sub_right hb' _
+  -- PORT: our `have` does not read `b' - β i ∈ Set.Iio (b - β i)` as `<`
+  have hc : b' - β i ∈ Set.Iio (b - β i) := Set.mem_Iio.2 (sub_lt_sub_right hb' _)
   refine (w766337 _ (iInf₂_le _ hc)).trans ?_
   show v747052.Sub.map _ (⨆ a, _) ≤ _
   rw [w322504.v818941]

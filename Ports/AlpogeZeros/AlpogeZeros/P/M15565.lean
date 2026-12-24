@@ -108,7 +108,8 @@ theorem w843048 (x y : w775528 Λ M) : ∃ m : w775528 Λ M, Tendsto (fun s => v
   show v560712 ((𝔞.v467638 𝔟).at Λ f s) _ ≤ ε
   linarith [w654087 ((𝔞.v467638 𝔟).at Λ f s) (𝔞.at Λ f s ⊓ 𝔟.at Λ f s) (x.1 s ⊓ y.1 s), ha' s, hb' s,
     w570256 (𝔞.at Λ f s) (x.1 s) (𝔟.at Λ f s) (y.1 s), w640794 (x.1 s) (𝔞.at Λ f s),
-    w640794 (y.1 s) (𝔟.at Λ f s), Set.mem_Iic.1 hs]
+    -- PORT: our `filter_upwards` already gives `hs` as `≤`, not as membership in `Set.Iic`
+    w640794 (y.1 s) (𝔟.at Λ f s), hs]
 
 theorem w975088 (x y : w775528 Λ M) : ∃ j : w775528 Λ M, Tendsto (fun s => v560712 (j.1 s) (x.1 s ⊔ y.1 s)) cofinite (𝓝 0) := by
   refine w278811 fun ε hε => ?_
@@ -119,7 +120,8 @@ theorem w975088 (x y : w775528 Λ M) : ∃ j : w775528 Λ M, Tendsto (fun s => v
   show v560712 ((𝔞.v769418 𝔟).at Λ f s) _ ≤ ε
   linarith [w654087 ((𝔞.v769418 𝔟).at Λ f s) (𝔞.at Λ f s ⊔ 𝔟.at Λ f s) (x.1 s ⊔ y.1 s), ha' s, hb' s,
     w665369 (𝔞.at Λ f s) (x.1 s) (𝔟.at Λ f s) (y.1 s), w640794 (x.1 s) (𝔞.at Λ f s),
-    w640794 (y.1 s) (𝔟.at Λ f s), Set.mem_Iic.1 hs]
+    -- PORT: our `filter_upwards` already gives `hs` as `≤`, not as membership in `Set.Iic`
+    w640794 (y.1 s) (𝔟.at Λ f s), hs]
 
 theorem w799898 {x y m : w775528 Λ M} (h : Tendsto (fun s => v560712 (m.1 s) (x.1 s ⊓ y.1 s)) cofinite (𝓝 0)) :
     IsGLB {x, y} m := by
