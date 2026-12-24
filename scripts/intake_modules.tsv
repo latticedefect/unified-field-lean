@@ -1618,6 +1618,11 @@ Vendor.Whole.Dec23.QueensKerr.SurfaceCurvature	Vendor/Whole/Dec23/QueensKerr/Sur
 Vendor.Whole.Dec23.QueensKerr.ErgoMetric	Vendor/Whole/Dec23/QueensKerr/ErgoMetric.lean		.			
 Vendor.Whole.Dec23.QueensKerr.HorizonMetric	Vendor/Whole/Dec23/QueensKerr/HorizonMetric.lean		.			
 Vendor.Whole.Dec23.ErhFill.ErhFill	Vendor/Whole/Dec23/ErhFill/ErhFill.lean		.			
+Vendor.Whole.Dec23.FltInputs.CorrespondenceSingle	Vendor/Whole/Dec23/FltInputs/CorrespondenceSingle.lean		.			
+Vendor.Whole.Dec23.FltInputs.DegeneracyIntegral	Vendor/Whole/Dec23/FltInputs/DegeneracyIntegral.lean		.			
+Vendor.Whole.Dec23.FltInputs.FrobeniusPlace	Vendor/Whole/Dec23/FltInputs/FrobeniusPlace.lean		.			
+Vendor.Whole.Dec23.FltInputs.PrincipalRoof	Vendor/Whole/Dec23/FltInputs/PrincipalRoof.lean		.			
+Vendor.Whole.Dec23.FltInputs.ResidueFields	Vendor/Whole/Dec23/FltInputs/ResidueFields.lean		.			
 Vendor.Whole.Dec23.QueensKerr.OblateSurface	Vendor/Whole/Dec23/QueensKerr/OblateSurface.lean		.			
 Vendor.Whole.Dec23.QueensKerr.StaticLimit	Vendor/Whole/Dec23/QueensKerr/StaticLimit.lean		.			
 Vendor.Whole.Dec23.QueensKerr.MyersPerry	Vendor/Whole/Dec23/QueensKerr/MyersPerry.lean		.			

@@ -1,0 +1,207 @@
+# The 24 FLT inputs: what is proved here, and what is missing for each (2026-12-23)
+
+Tom: "we should have most of it already if you search". Scope: the 24 propositions `RHIntake.FLTInputs.<Stem>`
+(`Definitions/Def_U64_*`, `Vendor/Whole/Nov19/FltRamanujan/ModularCurve_ssPlaces_nonempty.lean`).
+
+**Terms.** *Held* means a file `S_<name>.lean` or `Sol_<name>.lean` without `sorry` is on disk (`scratch/count_held.py`,
+`scratch/held_and_missing.json`, matched by file name). A held file may still import something missing. *Missing* means
+no such file is on disk. None of the 16 open inputs has its own upstream proof file on disk, so their import lines are
+unknown. The lists below are therefore of three kinds:
+
+- **(S)** the statement's own hypotheses and instances, read from the Lean;
+- **(T)** a door in this tree that takes the input apart, read from the Lean;
+- **(C)** candidates: upstream names that `../../plans_2026-11-19/flt_ramanujan/scratch/crawl.log` fetched right after the
+  input in its depth-first walk (new nodes below the input), or names that share its stem. None of them is established
+  as an import of the input.
+
+## Proved here: 8 of 24, each a theorem with exactly the input's type and no hypothesis
+
+Axioms are in `axioms.out` (`lake env lean Axioms.lean`). Each line reads `[propext, Classical.choice, Quot.sound]`.
+Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
+
+| input | theorem | file | from |
+|---|---|---|---|
+| `ValuationSubring_isAlgClosed_residueField_of_isAlgClosed` | `RH.FltInputs.valuationSubring_isAlgClosed_residueField_of_isAlgClosed` | `Vendor/Whole/Dec23/FltInputs/ResidueFields.lean` | Mathlib; the argument of OpenAI's `residue_closed` |
+| `ValuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat` | `RH.FltInputs.valuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat` | same | Mathlib (primitive part of an integer polynomial, reduced mod `p`) |
+| `ValuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure` | `RH.FltInputs.valuationSubring_exists_liesOverPrime_isFrobeniusAt_ratAlgClosure` | `.../FrobeniusPlace.lean` | grh-compact: `exists_rat_place_of_prime`, `FinPlace.isPlaceOver_placeOver`, `IsPlaceOver.exists_isFrob` (compiled; `Ω` is `AlgebraicClosure ℚ`) |
+| `AlgebraicCurve_Divisor_correspondence_single` | `RH.FltInputs.algebraicCurve_divisor_correspondence_single` | `.../CorrespondenceSingle.lean` | `Vendor/FLT` `Divisor.pullbackAlong_single`, `pushforwardAlong_single` |
+| `ModularCurve_heckeAlphaCIntegral_unconditional` | `RH.FltInputs.modularCurve_heckeAlphaCIntegral_unconditional` | `.../DegeneracyIntegral.lean` | `Vendor/FLT` `nonempty_modularPolynomialData`, `ModularPolynomialData.eval_jqNModC_mul_eq_zero` |
+| `ModularCurve_heckeBetaCIntegral_unconditional` | `RH.FltInputs.modularCurve_heckeBetaCIntegral_unconditional` | same | the same, with `transcendental_jqModC` and `transcendental_jqNModC` |
+| `ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof` | `RH.FltInputs.modularCurve_hasPrincipalDivisors_charLDegeneracyRoof` | `.../PrincipalRoof.lean` | `Vendor/FLT` `isSeparable_jqNModC_of_natCast_ne_zero`; `Vendor/P2M` `hasPrincipalDivisors_of_transcendental_of_isSeparable` |
+| `ModularCurve_kroneckerCongruence` (already in the tree) | `RH.KroneckerVanishing.modularCurve_kroneckerCongruence` | `Vendor/Whole/Dec18/TurokCmHartnollMp/KroneckerDoors.lean:21` | the tree |
+
+## Open: 16 inputs
+
+### Deuring and Čerednik–Drinfeld
+
+**1. `WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder`** (Deuring: every maximal order
+of the definite algebra ramified at `q` is `End` of a supersingular curve).
+- The upstream name is not in the Nov 19 crawl. It came from the Nov 16 GitHub cache, which is gone, so its closure is
+  unknown.
+- (T) `RH.OggShtuka.DeuringEvery` is an `abbrev` for it (`Vendor/Whole/Dec14/OggShtuka/OggDeuring.lean`).
+  `Vendor/Whole/Dec23/DeuringBridge` uses it as a hypothesis (`deuringEnd_of_flt`, `deuringFrobenius_of_flt`) and does
+  not prove it.
+- The tree has the other direction (`deuringEnd_every_prime`, conditional on it), maximal orders in every `ℍ[ℚ,a,b]`
+  (`exists_isMaximalOrder`), explicit supersingular curves at `q ≡ 3 mod 4` and `q ≡ 2 mod 3`
+  (`EpochSupersingular.lean`), and 10 held `IsMaximalOrder` lemmas in `Vendor/FLT`.
+- Missing: the construction of a curve for an arbitrary maximal order. That is the Deuring correspondence: an ideal
+  class gives an isogeny from a fixed supersingular `X₀`. No candidate upstream name was found.
+
+**2. `CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring`**.
+- Not in the Nov 19 crawl; closure unknown.
+- (S) It needs `Fintype (ssPlaces q' 1 κ)` (input 9). Its `hα hβ` are bound inside its conclusion, and
+  `DegeneracyIntegral.lean` now supplies them.
+- Held in `Vendor/FLT`: `CerednikDrinfeld.exists_kernelIdealSet_eq_star_smul_ofFiniteIdele`,
+  `exists_injective_mem_rationalHomSet_kernelIdealSet_eq_nrd_dvd`,
+  `exists_kernelIdealSet_realisation_isAddCyclic_ker_of_inf_conjByFiniteIdele`,
+  `WeierstrassCurve.exists_mem_rationalHomSet_ker_eq_and_forall_comp_and_kernelIdealSet_eq`,
+  `exists_quotient_dualPair_kernelIdealSet_comp_eq`. In the tree: `Vendor/Whole/Dec15/CdData` (finite class sets,
+  `mem_ssJSet_of_isogeny`, `exists_ssPlace_of_moduliPlace_one`).
+- (C) missing: `CerednikDrinfeld.classSet_mk_eq_iff_nonempty_variableChange_of_kernelIdealSet`,
+  `exists_mem_rationalHomSet_comp_eq_id_forall_mem_ker_of_image_kernelIdealSet_eq_image_mul`,
+  `exists_units_image_kernelIdealSet_eq_image_mul_of_exists_variableChange`.
+
+### Supersingular places and widths
+
+**3. `ModularCurve_ssPlaces_finite`**.
+- Missing: the upstream proof.
+- (C), from the crawl right after it: `ModularCurve.ssJSet_finite`,
+  `WeierstrassCurve.j_pow_q_sq_eq_j_of_forall_q_zsmul_eq_zero` (no `q`-torsion ⇒ `j^{q²} = j`),
+  `hasPrincipalDivisors_modularFunctionFieldC_of_perfectField`; `WeierstrassCurve.Psi2Sq_ne_zero_of_isElliptic` is held.
+- The tree has the converse half only: Hasse invariant `0` ⇒ no `q`-torsion over finite fields
+  (`Vendor/Whole/Dec14/FreyStitch/Deuring.lean`: `noTorsion_of_hasse_eq_zero`, `ssJSetHasse_subset_ssJSet`).
+- `DeuringFrobenius.lean` derives `j^p = j` statements from `DeuringEvery` plus this input, so it is not a source.
+- Established need: finiteness of `ssJSet q K`, which is supersingular ⇒ `j ∈ 𝔽_{q²}`; and finitely many places over each
+  `j`-value. For the second, the integrality of `j(q^N)` over `k(j)` is the `α` argument of `DegeneracyIntegral.lean`; the step to
+  finitely many places is not written (inference, not Lean).
+
+**4. `ModularCurve_ssPlaces_nonempty`** (a `def … : Prop` only).
+- (C): `ModularCurve.ssJSet_nonempty`, `ValuationSubring.eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime`.
+- The tree has supersingular curves at `q ≡ 3 mod 4` and `q ≡ 2 mod 3` (`EpochSupersingular.lean`), and a supersingular
+  `j` gives a level-1 place (`CdData` `exists_ssPlace_of_moduliPlace_one`).
+- Missing: a supersingular `j` for `q ≡ 1 mod 12`, for example a root of the Legendre Hasse polynomial carried through
+  "Hasse `= 0` ⇒ no torsion over `K`". The tree has that implication only over finite fields and for curves over `ZMod p`
+  (`noTorsion_of_finiteSubfields`). Also missing: a rational affine place of `K(j, j(q^N))` over it at level `N`.
+
+**5. `ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces`**.
+- `placeRamificationJ N w ≥ 1` should follow from `ord_sub_evalAt_pos_of_isRational` (`Vendor/FLT` Dictionary) at a
+  rational affine place. Read, not compiled here.
+- What remains is `placeRamificationJ ∣ jWidthChar`, the ramification of `X₀(N) → X(1)` at `j = 0, 1728`.
+- (C) missing: `ModularCurve.placeRamificationJ_dvd_jWidth_of_mem_ssPlaces`,
+  `placeRamificationJ_dvd_jWidthChar_two_of_mem_ssPlaces`, `placeRamificationJ_dvd_jWidthChar_three_of_mem_ssPlaces`.
+
+**6. `ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime`** and
+**7. `…heckeBetaC_heckeAlphaC_single_apply_eq_of_prime`** (the width balance).
+- (S) Their `HasPrincipalDivisors` instance and their `hα hβ` are now theorems here (`PrincipalRoof.lean`,
+  `DegeneracyIntegral.lean`).
+- Neither follows from the other, as I read the statements over `K = K̄` (inference, not Lean): `f = 1` at rational
+  places, so 6 compares `e(α)`-sums and 7 compares an `e(β)`-sum with an `e(α)`-sum.
+- (C) for 6: `placeWidthChar_restrictAlong_mul_ramificationIndexAlong_heckeAlphaC_heckeBetaC_cross_of_prime`,
+  `ord_jGeomGen_sub_algebraMap_eq_one_of_evalAt_eq`, `WeierstrassCurve.natCard_fibre_dvd_jWidth_of_variableChange_orbitMap`,
+  `card_stabilizer_variableChange_eq_two_mul_jWidth`.
+- (C) for 7: the `ModularCurve.PlaceSpecialization.*` family (`mapDomain_reduceFst_heckeDivBar_single_apply_eq_correspondence_of_ne`,
+  `exists_placeSpecialization_prolongationTuple_isModel_regularityLaw_nodeValueLaw_orderLawFixed`, …). All missing.
+
+### `J₀(N)`: Hecke, Galois, Eichler–Shimura, the toric part
+
+**8. `ModularCurve_heckeOperatorsCommuteBar`**.
+- A Prove2me seed (crawl line 4); its subtree cannot be told apart from the other seeds'.
+- (C) missing: `heckeOperatorsCommuteBar_of_heckeExchangeAt`, `heckeOperatorBar_comm_of_heckeExchangeAt`,
+  `exists_ringHom_heckeAlgebra_heckeOperatorBar`. Nothing in the tree, OpenAI's ports or grh-compact
+  (search: `heckeOperatorBar`, `HeckeOperatorsCommute`, `commute`).
+
+**9. `ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar`**.
+- (S) `heckeModuleBar N` is `Module.compHom` of `heckeEvalBar`, a polynomial in the `heckeOperatorBar N ℓ`, and
+  `heckeOperatorAlong` is `0` when `HeckeInputsAlong` fails. So it reduces to: `arithmeticGalois σ` commutes with
+  `heckePic0Bar`.
+- (C), from the crawl right after it: `ModularCurve.heckePic0Bar_smul`, `heckeAlg_smul_comm_of_forall_gen`,
+  `degeneracyPushforwardPair_heckeOperatorBar_of_not_dvd`.
+- By stem: `AlgebraicCurve.SemilinearAut.{restrict_smul, pullback_smul, pullbackAlong_smul, pushforward_smul,
+  pushforwardAlong_smul, correspondence_smul, pic0_correspondence_smul}`, `ModularCurve.galois_smul_genOpH_comm`,
+  `exists_semilinearAut_intertwinesAlong_heckeAlphaC_heckeBetaC_coeffSemilinearAut`. All missing.
+- Held, built: `SemilinearAut.inertiaDeg_smul`, `ramificationIndex_smul`, `ord_algebraMap_smul`.
+- OpenAI's `XL/Analytic/Actions.lean:63` (`SMulCommClass GQ GA (Sect (V p))`) is the same idea in another formalism and
+  is not compiled here.
+
+**10. `ModularCurve_frobeniusQuadratic_JZero`** (Eichler–Shimura).
+- (T) `RH.MixedEichlerShimura.frobeniusQuadratic_JZero_of_specialFibreData`
+  (`Vendor/Whole/Dec14/MixedEichlerShimura/JZeroJoin.lean:73`) reduces it to `Nonempty (SpecialFibreData N p ℓ A)` at
+  every good `ℓ`. The fields of that bundle:
+  - `IsCurveOver` of `modularFunctionFieldC` mod `ℓ`;
+  - `HeckeInputsAlong` (`hα`, `hβ`, `principal`, `hFI`, `hfin`, `hN` over `ℚ̄`; these are not the char-`ℓ` lemmas proved
+    here);
+  - `LaurentReductionInputs`;
+  - `PlaceCongruence` (proved at `N = 1`: `PlaceCongruenceOne.lean:528`);
+  - `frobenius_comm`;
+  - `injective_torsion`.
+- Also `frobeniusQuadratic_JZero_of_reduction (hR : JZeroReduction)`.
+- The tree supplies `KroneckerCongruence` and the residue fields (proved here). The reduction-of-places fields are
+  missing (no candidate held).
+- OpenAI's `XL/Fiber/Glacier/Case.lean:31` (`es`) is an Eichler–Shimura relation up to a constant `b`. It is not
+  compiled here, and its objects are not `JZero`.
+
+**11. `ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC`** (the toric part).
+- A seed; closure unknown.
+- (S) `KroneckerCongruence` (proved), `hlegs` (proved here: `DegeneracyIntegral.lean`), `Fintype (ssPlaces …)`
+  (input 3).
+- (C) missing: `PlaceSpecialization.exists_heckeModule_componentGroup_toricMonodromyPart_mem_of_isModel`,
+  `exists_mem_toricMonodromyPart_sp_eq_of_toPic0Pair_eq_zero_of_isModel`,
+  `CerednikDrinfeld.exists_cartierAnchors_degeneracyDuality_jZero_ssPlaces_correspondence_arithFrobC_restrictAlong_placeWidthChar`.
+- Search for toric / character group / Raynaud / Néron / component group in the tree, `Ports/OpenaiErh`, grh-compact:
+  no hit.
+
+### Weil for `X_H` mod `ℓ` and the reduction
+
+**12. `ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt`** (Weil).
+- A seed. The curve-level theorem is on disk under another name, for any curve `F` over `K = K̄` with a model `F₀` over
+  a finite `k` (`hgen : K·F₀ = F`, `φ` the `k`-Frobenius):
+  - `AlgebraicCurve.exists_monic_natCard_fixedPoints_restrictAlong_eq_of_constantFieldExtension`: a monic `P`,
+    `deg = 2g`, `P(0) = q^g`, point counts. Its closure on disk is 138 files, 0 missing, 3 unbuilt (in
+    `intake/raw/prove2me_fetch`).
+  - `AlgebraicCurve.norm_eq_sqrt_of_mem_roots_of_natCard_fixedPoints_restrictAlong_eq`: roots of norm `√q`. Built in
+    `Vendor/P2M` (closure 140, all built).
+  - `AlgebraicCurve.isPrincipal_aeval_pushforwardAlong_torsion_of_natCard_fixedPoints_restrictAlong_eq`: `P(φ_*)` kills
+    the `ℓ`-power torsion. Closure 1,373 files, 0 missing, 1,120 unbuilt in `intake/raw/prove2me_fetch`.
+  - `Pic0.exists_monic_natCard_fixedPoints_iterate_eq_resultant_of_pushforwardAlong_frobenius`: 152, 0 missing, 12
+    unbuilt.
+- Missing is the bridge to `F = qExpFunctionFieldC K Γ`, none of it on disk by name:
+  - `F₀ = qExpFunctionFieldC (ZMod p) Γ` with the coefficient map;
+  - `IsCurveOver` for both;
+  - `hfg`, `hgen`;
+  - `φ = qExpand p` as the `K`-Frobenius;
+  - `qExpFrobeniusPushforwardModL K Γ p` as `φ_*` on `Pic⁰`.
+- Also missing: building the 1,120 unbuilt modules (beyond the 4-module bound of one build).
+- (C) missing: `ModularCurve.qExpFrobeniusPullbackModL_qExpFrobeniusPushforwardModL_of_transcendental`,
+  `genusFF_xHFunctionFieldC_eq_genusFF_xHFunctionFieldBar_of_not_dvd`.
+- `WeilConjectures.weil_conjectures_curves` (`Vendor/P2M`, built) is the scheme form, over `k` finite, and is not joined
+  to `AlgebraicCurve.Pic0`.
+
+**13. `ModularCurve_exists_transcendental_and_reductionInputsQExpModL_gammaH_of_not_dvd`**,
+**14. `ModularCurve_reductionQExpModL_gammaH_smul_of_isFrobeniusAt`**,
+**15. `ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero`**.
+- Seeds; closures unknown.
+- (S) `reductionQExpModL` is `laurentReduction`, a `dif` on `LaurentReductionInputs`: a place map `r` with
+  `deg (r P) = deg P` and the integral principal divisors generating. These statements are not true by construction.
+- (C) missing: `reductionInputsModL_of_not_dvd`, `reductionInputsQExpModL_of_finrank_le_of_genusFF_eq`,
+  `exists_constantReduction_pic0Map_eq_reductionQExpModL`, `reductionQExpModL_gammaH_heckeOperatorHAlong`.
+- In 13, the first conjunct (`j` transcendental, field finite over `k(j)`) has its ingredients here
+  (`transcendental_jqModC`, the integrality argument of `DegeneracyIntegral.lean`). The second conjunct does not.
+
+**16. `ModularCurve_qExpFunctionFieldC_rat_gamma0_eq_modularFunctionFieldFull`**.
+- The field of ratios of `Γ₀(M)` forms with integral `q`-expansions is `ℚ(j(q^d) : d ∣ M)`. That is the analytic theory
+  of modular forms (valence formula / dimension bounds).
+- Held, built: `modularFunctionFieldC_eq_modularFunctionFieldFullC` and its char-0 / char-`p` forms,
+  `finrank_adjoin_jqModC_modularFunctionFieldFullC_eq_dedekindPsi`.
+- (C) 68 missing names share the stems `qExpFunctionFieldC` / `modularFunctionFieldFull`, among them
+  `finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index`,
+  `exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField`.
+
+## What could not be established without the missing files
+
+For every open input, its own upstream proof is not on disk, so its direct imports are unknown. The (C) lists are names
+only.
+
+The upstream proofs are on Prove2me (`prove2.me/api/v1`, FLT tree, Mathlib `0df444a`) and on GitHub
+(`anthropics/fermats-last-theorem@6e837e753555`). Nothing was fetched here; Tom decides.
+- Fetching `Sol_<name>` for each open input name above would give its import lines.
+- `scratch/count_held.py` (or the walker used for row 12) would then give each closure's missing set.

@@ -1,0 +1,19 @@
+intake/raw/plans_2026-12-23/flt_inputs/scratch/t4.lean:15:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+intake/raw/plans_2026-12-23/flt_inputs/scratch/t4.lean:16:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'alpha_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'beta_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 24s peak 6570 MB

@@ -1,0 +1,12 @@
+intake/raw/plans_2026-12-23/flt_inputs/scratch/t1.lean:43:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+intake/raw/plans_2026-12-23/flt_inputs/scratch/t1.lean:53:60: warning: `Prime.not_unit` has been deprecated: Use `Prime.not_isUnit` instead
+'residue_isAlgClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'residue_isAlgebraic' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 6s peak 2893 MB

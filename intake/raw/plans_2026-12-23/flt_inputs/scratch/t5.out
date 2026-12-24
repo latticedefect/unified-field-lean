@@ -1,0 +1,29 @@
+intake/raw/plans_2026-12-23/flt_inputs/scratch/t5.lean:32:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+intake/raw/plans_2026-12-23/flt_inputs/scratch/t5.lean:33:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+intake/raw/plans_2026-12-23/flt_inputs/scratch/t5.lean:59:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+@IsSeparable.tower_top : ∀ {F : Type u_1} (L : Type u_2) [inst : CommRing F] {E : Type u_3} [inst_1 : Field L]
+  [inst_2 : Ring E] [inst_3 : Algebra F L] [inst_4 : Algebra F E] [inst_5 : Algebra L E] [IsScalarTower F L E] {x : E},
+  IsSeparable F x → IsSeparable L x
+'roof_principal' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0 22s peak 6587 MB

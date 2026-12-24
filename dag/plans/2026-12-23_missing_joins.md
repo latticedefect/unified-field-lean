@@ -31,6 +31,8 @@ Item 9 of `2026-12-23_priorities.md` (Deuring, Eichler, Jacquet–Langlands) is 
   - Eichler–Shimura `σ² − T_ℓσ + ℓ = 0` on `J₀`: `ModularCurve_frobeniusQuadratic_JZero`;
   - Weil for `X_H` mod `ℓ`: `ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt`;
   - reduction, Hecke commutation, and the widths.
+- Eight of them are now theorems: Kronecker's congruence (section 2) and seven in `RH.FltInputs` (`plans_2026-12-23/flt_inputs/`,
+  which lists what each of the other 16 needs).
 - Each is a hypothesis of 24 to 27 theorems. Among them: `RH.FLTRamanujan.Levels.ramanujan_every_level`,
   `RH.GluedGenus.ramanujan_ssGenus`, `RHIntake.BrandtRamanujan.brandt_ramanujan_of_flt`,
   `RH.CdData.brandt_ramanujan_of_flt_of_definite`, `RH.CdBalance.cd_ss_shtuka_ramanujan`, `RH.ShtukaRungs.shtuka_rungs`.

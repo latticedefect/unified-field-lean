@@ -310,6 +310,7 @@ AREA_OF_PREFIX = {
     'RH.ChemicalPotential': 4,
     'RH.RotorLeeYang': 2,
     'RH.KroneckerFill': 5,
+    'RH.FltInputs': 5,
     'RH.RootFill': 10,
     'RH.ErhFill': 10,
     'RH.QueensKerr': 4,
