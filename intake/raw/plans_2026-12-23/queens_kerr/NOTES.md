@@ -140,7 +140,10 @@ The way from the cell:
    (**Sage** for the discriminants; the exchange is Čerednik–Drinfeld, over a totally real field Boutot–Zink, **cited**). At `3` the
    icosahedral group turns the ten neighbours transitively, with stabiliser `S₃` (**Sage**).
 5. The unit icosians have the rotation orders `2, 3, 5` (**Lean**, `RH.IcosianCorners`), and their invariants satisfy
-   `T² + H³ = 1728f⁵` (**Lean**, `klein_icosahedral`): the orders as exponents.
+   `T² + H³ = 1728f⁵` (**Lean**, `klein_icosahedral`): the orders as exponents. The same identity, with the forms scaled, is OpenAI's
+   `OAI.NumberTheory.Beal.Edwards.syzygy` (`Ports/OpenaiErh/OAI/NumberTheory/Beal/Edwards/Klein.lean`), used there for the signature
+   `(3, 4, 5)`; both are kept (Tom: "Keep both"). The 10-dimensional hole's triple `(3, 4, 7)` is the signature of Beal's
+   `Klein.finite347` (`Beal/Klein/`).
 
 Steps 2 to 4 hold for the cell alone. The two cited theorems are not in Lean; stating and proving them for this group is the open step.
 
