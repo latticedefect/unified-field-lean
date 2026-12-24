@@ -240,6 +240,23 @@ in `scratch/icosian_levels.out` and tables in `scratch/icosian_levels_tables.jso
   - It is proved at 31, 41 and 61 (`IcosianHecke`).
   - The record's every-level bound, `RH.FLTRamanujan.Levels.ramanujan_every_level`, is the one over `ℚ` (supersingular places), not
     this one.
+  - **What the RH and GRH proofs in the tree give it** (searched 2026-12-23).
+    - `RH.riemann_hypothesis` gives the record's `RH.Companion.RamanujanBound`, through `rh_iff_ramanujanBound`
+      (`Vendor/Whole/Nov19/BoundGivesHeat.lean`). That bound is `W(T_p v) ≤ 4p·W(v)` on ζ's windows at every prime, the shape of
+      `HalfStepFamily.Ramanujan`, but on ζ's Weil form rather than on a level's classes. No door in the tree carries it to a
+      family's `Ramanujan`. Searched: every theorem concluding `.Ramanujan`; they are certificates at fixed levels, `level23_two`,
+      the 167 levels, and the doors below.
+    - `RH.generalized_riemann_hypothesis` (grh-compact's `New.grh`, `Ports/GrhCompact`) is the non-vanishing of Dirichlet `L`
+      right of `½`. Its port has Galois representations for eigenforms on definite unitary groups, with the Hecke polynomial
+      killing Frobenius (`sphericalCompat_std`, `Lib/GaloisRep/Main/SphericalAllRanks.lean`). It also has a trace formula on
+      definite groups and Stepanov's count of zeros. It has no bound on the size of Frobenius or Hecke eigenvalues. Searched
+      `Ports/GrhCompact` for Ramanujan, Deligne, Petersson, purity, tempered, and Weil or Hasse bound: they appear only in
+      citations, the one `√q` norm is a Gauss sum's, and `IsWeilPair` is Weil-group bookkeeping.
+    - The door for families is `RH.FLTRamanujan.ramanujan_of_weil` and `ramanujan_of_eichlerShimura_weil`: Ramanujan for any
+      `HalfStepFamily` from a monic polynomial with roots of norm `√q` that kills the count on the mass-zero vectors, with
+      Eichler–Shimura. It applies to `IcoLevel.family` as it stands. Its input at `q = 9` is Weil's bound for the curve at `3`.
+      The nearest bound proved in the tree is OpenAI's Hasse bound `OAI.NumberTheory.RankCircuits.EC.Model.Good.hasse`,
+      `tr² ≤ 4p`, for elliptic curves over `ℤ` at prime fields (`Ports/OpenaiErh`, built).
 - **Not done:**
   - Prime-power levels `𝔭ⁿ`. A level over `O/𝔭ⁿ` needs the splitting lifted (Hensel); the generic family applies once one is given.
   - Levels divisible by 2 or 3. There the operator at 3 is not this one.
