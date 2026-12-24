@@ -84,6 +84,8 @@ theorem w685711 (hH : w632576) (hR : w590000) (w512847 : w230043)
     by
       have h := Differentiable.finset_prod (u := Finset.range (orderOf ψ)) (fun j _ => w921471 j)
       convert h using 1
+      -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+      all_goals try with_reducible_and_instances rfl
       funext z
       exact (Finset.prod_apply z _ _).symm
   have w779249 : Differentiable ℂ (fun z => (∏ j ∈ Finset.range (orderOf ψ), w589007 j z) *

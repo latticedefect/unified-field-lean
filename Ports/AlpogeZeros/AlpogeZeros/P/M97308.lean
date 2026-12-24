@@ -124,6 +124,8 @@ theorem w118812.v121055 {X' : V → Type} [∀ v, Fintype (X' v)] {S' : (∀ v, 
     rw [abs_mul]
     exact mul_le_of_le_one_left (abs_nonneg _) (hp x) |>.trans ((hR i).2 _)
   · convert mul_le_of_le_one_left (abs_nonneg _) (hp x) |>.trans (hx fun v => g v (x v)) using 1
+    -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+    all_goals try with_reducible_and_instances rfl
     rw [hS, ← abs_mul]
     push_cast [SignType.intCast_cast, w353566]
     simp only [mul_sub, mul_sum]

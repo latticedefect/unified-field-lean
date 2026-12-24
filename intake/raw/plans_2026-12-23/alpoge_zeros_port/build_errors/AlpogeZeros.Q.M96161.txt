@@ -1,0 +1,388 @@
+⚠ [8709/8782] Replayed AlpogeZeros.P.M30006
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M30006.lean:102:19: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M30006.lean:102:37: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M30006.lean:129:13: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M30006.lean:131:4: This simp argument is unused:
+  Matrix.mul_diagonal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Matrix.sum_apply, Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Matrix.transpose_apply,
+    Matrix.diagonal_apply, mul_ite, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8714/8782] Replayed AlpogeZeros.Q.M19235
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M19235.lean:108:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8715/8782] Replayed AlpogeZeros.Q.M38425
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M38425.lean:55:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8719/8782] Replayed AlpogeZeros.Q.M05996
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M05996.lean:49:60: this parameter is redundant, environment already contains `Finset.mem_insert` annotated with `@[grind =]`
+⚠ [8723/8782] Replayed AlpogeZeros.Q.M58372
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M58372.lean:73:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8730/8782] Replayed AlpogeZeros.P.M51015
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:16:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w509951`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:20:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w930419.mul`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:35:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w347216`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:75:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w530772`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:82:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w272714`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:86:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w067565`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:91:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w901511`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8733/8782] Replayed AlpogeZeros.P.M36118
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36118.lean:21:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M36118.0.v648205.w507089.v043024.w048023`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36118.lean:26:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M36118.0.v648205.w507089.v043024.w557509`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36118.lean:29:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M36118.0.v648205.w507089.v043024.w708741`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36118.lean:62:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M36118.0.v648205.w507089.v043024.w755202`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36118.lean:66:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M36118.0.v648205.w507089.v043024.w051448`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36118.lean:69:36: This simp argument is unused:
+  w557509
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [w743629, Pi.mul_apply, map_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36118.lean:81:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M36118.0.v648205.w507089.v043024.w653003`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8744/8782] Replayed AlpogeZeros.P.M23285
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M23285.lean:35:17: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Equiv.sigmaFiberEquiv_apply, c.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8751/8782] Replayed AlpogeZeros.P.M07671
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M07671.lean:33:10: This simp argument is unused:
+  LSeries.term_def
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8753/8782] Replayed AlpogeZeros.P.M79085
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M79085.lean:38:10: This simp argument is unused:
+  Set.indicator_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hS, hT, w573381]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8754/8782] Replayed AlpogeZeros.P.M34319
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M34319.lean:75:15: `Ideal.card_primesOverFinset_le_finrank` has been deprecated: Use results of RingTheory.RamificationInertia.Basic
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M34319.lean:101:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w166300`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8770/8782] Replayed AlpogeZeros.P.M46889
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46889.lean:27:45: `Polynomial.eval_finset_sum` has been deprecated: Use `Polynomial.eval_finsetSum` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46889.lean:114:2: Unused tactic linter: `all_goals rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46889.lean:114:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46889.lean:265:2: Unused tactic linter: `beta_reduce` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [8771/8782] Replayed AlpogeZeros.P.M91757
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M91757.lean:79:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8772/8782] Replayed AlpogeZeros.P.M79079
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M79079.lean:30:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M79079.lean:37:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M79079.lean:57:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M79079.lean:71:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M79079.lean:74:19: `Fin.coe_castLE` has been deprecated: Use `Fin.val_castLE` instead
+✔ [8777/8782] Built AlpogeZeros.P.M76666 (3.8s)
+✔ [8778/8782] Built AlpogeZeros.P.M97400 (3.9s)
+✔ [8779/8782] Built AlpogeZeros.P.M50631 (4.6s)
+✖ [8780/8782] Building AlpogeZeros.Q.M96161 (5.0s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/Q/M96161.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/Q/M96161.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/Q/M96161.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/Q/M96161.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:78:19: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coeff (Finsupp.mapDomain ⇑e.symm ?d) ((rename ⇑e.symm) ?φ)
+in the target expression
+  ((rename ⇑e.symm) (∏ c, v957874 (M c) ^ I c)).coeff (Finsupp.mapDomain (⇑e.symm) (v208596 J)) =
+    (∏ c, v957874 (M c) ^ I c).coeff (v208596 J)
+
+R C : Type
+inst✝¹ : CommRing R
+inst✝ : Fintype C
+e : C ≃ C
+M : C → C → R
+I J : C → ℕ
+hl : ∀ (v : C → R), v957874 (v ∘ ⇑e) = (rename ⇑e.symm) (v957874 v)
+w513829 : v208596 (J ∘ ⇑e) = Finsupp.mapDomain (⇑e.symm) (v208596 J)
+hP : ∏ c, (v957874 fun c' => M (e c) (e c')) ^ (I ∘ ⇑e) c = (rename ⇑e.symm) (∏ c, v957874 (M c) ^ I c)
+⊢ ((rename ⇑e.symm) (∏ c, v957874 (M c) ^ I c)).coeff (Finsupp.mapDomain (⇑e.symm) (v208596 J)) =
+    (∏ c, v957874 (M c) ^ I c).coeff (v208596 J)
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:85:39: `Finsupp.finset_sum_apply` has been deprecated: Use `Finsupp.finsetSum_apply` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:85:67: `Equiv.apply_eq_iff_eq_symm_apply` has been deprecated: Use `Equiv.eq_symm_apply` instead
+
+Note: The updated constant has a different type:
+  ∀ {α : Sort u_1} {β : Sort u_2} (e : α ≃ β) {x : β} {y : α}, y = e.symm x ↔ e y = x
+instead of
+  ∀ {α : Sort u} {β : Sort v} {x : α} {y : β} (f : α ≃ β), f x = y ↔ x = f.symm y
+error: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:80:54: unsolved goals
+R C : Type
+inst✝² : CommRing R
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+e : C ≃ C
+I J : C → ℕ
+hl : ∀ (c : C), (v957874 fun c' => if c' = e c then 1 else 0) = (monomial (Finsupp.single (e c) 1)) 1
+key : ∑ c, I c • Finsupp.single (e c) 1 = v208596 (I ∘ ⇑e.symm)
+hI : v208596 (I ∘ ⇑e.symm) = v208596 J ↔ I = J ∘ ⇑e
+⊢ ((monomial (v208596 (I ∘ ⇑e.symm))) 1).coeff (v208596 J) = if I = J ∘ ⇑e then 1 else 0
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:89:60: This simp argument is unused:
+  coeff_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hl, monomial_pow, one_pow, ← monomial_sum_one, key, hI]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:89:81: This simp argument is unused:
+  hI
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hl, monomial_pow, one_pow, ← monomial_sum_one, coeff_monomial, key]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:116:67: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coeff ?m ((monomial ?n) ?a)
+in the target expression
+  ((monomial (Finsupp.mapDomain (fun x => (false, x)) s + Finsupp.mapDomain (fun x => (true, x)) t)) (a * b)).coeff
+      (v208596 J) =
+    ((monomial s) a).coeff (v208596 fun c => J (false, c)) * ((monomial t) b).coeff (v208596 fun c => J (true, c))
+
+case monomial.monomial
+R C : Type
+inst✝¹ : CommRing R
+inst✝ : Fintype C
+J : Bool × C → ℕ
+hf : Function.Injective fun c => (false, c)
+ht : Function.Injective fun c => (true, c)
+s : C →₀ ℕ
+a : R
+t : C →₀ ℕ
+b : R
+e1 : ∀ (c : C), (Finsupp.mapDomain (fun x => (false, x)) s) (false, c) = s c
+e2 : ∀ (c : C), (Finsupp.mapDomain (fun x => (true, x)) t) (true, c) = t c
+w694113 : ∀ (c : C), (Finsupp.mapDomain (fun x => (false, x)) s) (true, c) = 0
+w033666 : ∀ (c : C), (Finsupp.mapDomain (fun x => (true, x)) t) (false, c) = 0
+key :
+  Finsupp.mapDomain (fun x => (false, x)) s + Finsupp.mapDomain (fun x => (true, x)) t = v208596 J ↔
+    (s = v208596 fun c => J (false, c)) ∧ t = v208596 fun c => J (true, c)
+⊢ ((monomial (Finsupp.mapDomain (fun x => (false, x)) s + Finsupp.mapDomain (fun x => (true, x)) t)) (a * b)).coeff
+      (v208596 J) =
+    ((monomial s) a).coeff (v208596 fun c => J (false, c)) * ((monomial t) b).coeff (v208596 fun c => J (true, c))
+info: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:170:4: Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+error: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:165:77: unsolved goals
+C K : Type
+inst✝¹ : Fintype C
+inst✝ : Field K
+n : ℕ
+N : C → C → K[X]
+A B : C → Fin n → K[X]
+j : ℕ
+M : Bool × C → Bool × C → K[X] :=
+  fun c c' => if c.1 = c'.1 then N c.2 c'.2 else ∑ r, A c.2 r * Polynomial.X ^ (2 * ↑r + 1) * B c'.2 r
+F : (C → ℕ) → MvPolynomial (Fin n) (MvPolynomial C K[X]) :=
+  fun I => ∏ c, (MvPolynomial.C (v957874 (N c)) + ∑ r, MvPolynomial.C (MvPolynomial.C (A c r)) * X r) ^ I c
+u : (Fin n → ℕ) → MvPolynomial C K[X] := fun S => ∏ r, (v957874 fun c' => B c' r) ^ S r
+Φ : (C → ℕ) → (C → ℕ) → (Fin n → ℕ) → (Fin n → ℕ) → K[X] :=
+  fun I J S S' => ((F I).coeff (v208596 S) * u S').coeff (v208596 J)
+ψ : Bool → MvPolynomial (Fin n) (MvPolynomial C K[X]) →+* MvPolynomial (Bool × C) K[X] :=
+  fun s =>
+    eval₂Hom (rename fun x => (s, x)).toRingHom fun r =>
+      MvPolynomial.C (Polynomial.X ^ (2 * ↑r + 1)) * (rename fun x => (!s, x)) (v957874 fun c' => B c' r)
+w745081 :
+  ∀ (a : Fin n → K[X]) (v : Fin n → C → K[X]),
+    (v957874 fun c' => ∑ r, a r * v r c') = ∑ r, MvPolynomial.C (a r) * v957874 (v r)
+side : ∀ (s : Bool) (I' : C → ℕ), ∏ c, v957874 (M (s, c)) ^ I' c = (ψ s) (F I')
+s : Bool
+I' : C → ℕ
+d : Fin n →₀ ℕ
+x✝ : d ∈ (F I').support
+⊢ ((rename fun x => (s, x)) (coeff d (F I')) * MvPolynomial.C Polynomial.X ^ ∑ x, (d x + d x * ↑x * 2)) *
+      ∏ x, (rename fun x => (!s, x)) (v957874 fun c' => B c' x) ^ d x =
+    ((MvPolynomial.C Polynomial.X ^ ∑ x, (d x + d x * ↑x * 2)) *
+        ∏ x, (rename fun x => (!s, x)) (v957874 fun c' => B c' x) ^ d x) *
+      (rename fun x => (s, x)) ((F I').coeff d)
+error: Ports/AlpogeZeros/AlpogeZeros/Q/M96161.lean:180:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coeff ?m (∑ x ∈ ?s, ?f x)
+in the target expression
+  ((∑ i ∈ (F fun y => I (false, y)).support,
+              ∑ j ∈ (F fun y => I (true, y)).support,
+                MvPolynomial.C (Polynomial.X ^ wt ⇑i) *
+                    ((rename fun x => (false, x)) ((F fun y => I (false, y)).coeff (v208596 ⇑i)) *
+                      (rename fun x => (!false, x)) (u ⇑i)) *
+                  (MvPolynomial.C (Polynomial.X ^ wt ⇑j) *
+                    ((rename fun x => (true, x)) ((F fun y => I (true, y)).coeff (v208596 ⇑j)) *
+                      (rename fun x => (!true, x)) (u ⇑j)))).coeff
+          (v208596 J)).coeff
+      j =
+    ∑ d ∈ (F fun c => I (false, c)).support, ∑ d' ∈ (F fun c => I (true, c)).support, G (⇑d, ⇑d')
+
+C K : Type
+inst✝¹ : Fintype C
+inst✝ : Field K
+n : ℕ
+N : C → C → K[X]
+A B : C → Fin n → K[X]
+j : ℕ
+M : Bool × C → Bool × C → K[X] :=
+  fun c c' => if c.1 = c'.1 then N c.2 c'.2 else ∑ r, A c.2 r * Polynomial.X ^ (2 * ↑r + 1) * B c'.2 r
+F : (C → ℕ) → MvPolynomial (Fin n) (MvPolynomial C K[X]) :=
+  fun I => ∏ c, (MvPolynomial.C (v957874 (N c)) + ∑ r, MvPolynomial.C (MvPolynomial.C (A c r)) * X r) ^ I c
+u : (Fin n → ℕ) → MvPolynomial C K[X] := fun S => ∏ r, (v957874 fun c' => B c' r) ^ S r
+Φ : (C → ℕ) → (C → ℕ) → (Fin n → ℕ) → (Fin n → ℕ) → K[X] :=
+  fun I J S S' => ((F I).coeff (v208596 S) * u S').coeff (v208596 J)
+ψ : Bool → MvPolynomial (Fin n) (MvPolynomial C K[X]) →+* MvPolynomial (Bool × C) K[X] :=
+  fun s =>
+    eval₂Hom (rename fun x => (s, x)).toRingHom fun r =>
+      MvPolynomial.C (Polynomial.X ^ (2 * ↑r + 1)) * (rename fun x => (!s, x)) (v957874 fun c' => B c' r)
+w745081 :
+  ∀ (a : Fin n → K[X]) (v : Fin n → C → K[X]),
+    (v957874 fun c' => ∑ r, a r * v r c') = ∑ r, MvPolynomial.C (a r) * v957874 (v r)
+side : ∀ (s : Bool) (I' : C → ℕ), ∏ c, v957874 (M (s, c)) ^ I' c = (ψ s) (F I')
+hψ :
+  ∀ (s : Bool) (I' : C → ℕ),
+    (ψ s) (F I') =
+      ∑ d ∈ (F I').support,
+        MvPolynomial.C (Polynomial.X ^ wt ⇑d) *
+          ((rename fun x => (s, x)) ((F I').coeff (v208596 ⇑d)) * (rename fun x => (!s, x)) (u ⇑d))
+I J : Bool × C → ℕ
+G : (Fin n → ℕ) × (Fin n → ℕ) → K :=
+  fun p =>
+    (Polynomial.X ^ (wt p.1 + wt p.2) * Φ (fun c => I (false, c)) (fun c => J (false, c)) p.1 p.2 *
+          Φ (fun c => I (true, c)) (fun c => J (true, c)) p.2 p.1).coeff
+      j
+⊢ ((∑ i ∈ (F fun y => I (false, y)).support,
+              ∑ j ∈ (F fun y => I (true, y)).support,
+                MvPolynomial.C (Polynomial.X ^ wt ⇑i) *
+                    ((rename fun x => (false, x)) ((F fun y => I (false, y)).coeff (v208596 ⇑i)) *
+                      (rename fun x => (!false, x)) (u ⇑i)) *
+                  (MvPolynomial.C (Polynomial.X ^ wt ⇑j) *
+                    ((rename fun x => (true, x)) ((F fun y => I (true, y)).coeff (v208596 ⇑j)) *
+                      (rename fun x => (!true, x)) (u ⇑j)))).coeff
+          (v208596 J)).coeff
+      j =
+    ∑ d ∈ (F fun c => I (false, c)).support, ∑ d' ∈ (F fun c => I (true, c)).support, G (⇑d, ⇑d')
+error: Lean exited with code 1
+✔ [8781/8782] Built AlpogeZeros.P.M53564 (5.9s)
+✔ [8782/8782] Built AlpogeZeros.P.M43214 (8.0s)
+Some required targets logged failures:
+- AlpogeZeros.Q.M96161
+error: build failed
+guard: lowest available 17479 MB, 11 s, done

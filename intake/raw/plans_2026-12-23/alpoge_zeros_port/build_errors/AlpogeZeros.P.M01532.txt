@@ -1,0 +1,3 @@
+Ports/AlpogeZeros/AlpogeZeros/P/M01532.lean:70:9: error(lean.unknownIdentifier): Unknown constant `Algebra.HasSeparableResidueFieldsAt`
+Ports/AlpogeZeros/AlpogeZeros/P/M01532.lean:71:4: error(lean.unknownIdentifier): Unknown constant `Algebra.HasSeparableResidueFieldsAt.tower_top`
+guard: lowest available 21627 MB, 8 s, done

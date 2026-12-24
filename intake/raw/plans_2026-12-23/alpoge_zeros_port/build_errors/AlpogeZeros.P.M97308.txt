@@ -1,0 +1,58 @@
+Ports/AlpogeZeros/AlpogeZeros/P/M97308.lean:52:6: error: `simp` made no progress
+Ports/AlpogeZeros/AlpogeZeros/P/M97308.lean:55:6: error: `simp` made no progress
+Ports/AlpogeZeros/AlpogeZeros/P/M97308.lean:50:2: error: unsolved goals
+case e'_3.e'_4
+V : Type
+X Y : V → Type
+inst✝⁴ : Fintype V
+inst✝³ : DecidableEq V
+inst✝² : (v : V) → Fintype (X v)
+inst✝¹ : (v : V) → Fintype (Y v)
+S : ((v : V) → X v) → ℚ
+T : ((v : V) → Y v) → ℚ
+H θ acc acc' J : ℝ
+κ : Type
+inst✝ : Fintype κ
+S' : κ → ((v : V) → X v) → ℚ
+c : κ → ℝ
+W : ((v : V) → X v) → ℤ
+h : ∀ (x : (v : V) → X v), |θ * ↑(S x) - ∑ k, c k * ↑(S' k x) - ↑(W x)| ≤ acc
+ι : κ → Type
+x✝ : (k : κ) → Fintype (ι k)
+R : (k : κ) → ι k → ((v : V) → X v) → ℚ
+d : (k : κ) → ι k → ℝ
+Z : κ → ((v : V) → X v) → ℤ
+hι : ∀ (k : κ), ↑(Fintype.card (ι k)) ≤ J
+hR : ∀ (k : κ) (i : ι k), w476846 H (R k i) T ∧ ∀ (x : (v : V) → X v), |↑(R k i x)| ≤ H
+hx : ∀ (k : κ) (x : (v : V) → X v), |c k * ↑(S' k x) - ∑ i, d k i * ↑(R k i x) - ↑(Z k x)| ≤ acc'
+x : (v : V) → X v
+⊢ θ * ↑(S x) - ∑ i, (fun p => d p.fst p.snd) i * ↑((fun p => R p.fst p.snd) i x) - ↑((fun x => W x + ∑ k, Z k x) x) =
+    θ * ↑(S x) - ∑ k, c k * ↑(S' k x) - ↑(W x) + ∑ i, (c i * ↑(S' i x) - ∑ i_1, d i i_1 * ↑(R i i_1 x) - ↑(Z i x))
+
+case e'_4
+V : Type
+X Y : V → Type
+inst✝⁴ : Fintype V
+inst✝³ : DecidableEq V
+inst✝² : (v : V) → Fintype (X v)
+inst✝¹ : (v : V) → Fintype (Y v)
+S : ((v : V) → X v) → ℚ
+T : ((v : V) → Y v) → ℚ
+H θ acc acc' J : ℝ
+κ : Type
+inst✝ : Fintype κ
+S' : κ → ((v : V) → X v) → ℚ
+c : κ → ℝ
+W : ((v : V) → X v) → ℤ
+h : ∀ (x : (v : V) → X v), |θ * ↑(S x) - ∑ k, c k * ↑(S' k x) - ↑(W x)| ≤ acc
+ι : κ → Type
+x✝ : (k : κ) → Fintype (ι k)
+R : (k : κ) → ι k → ((v : V) → X v) → ℚ
+d : (k : κ) → ι k → ℝ
+Z : κ → ((v : V) → X v) → ℤ
+hι : ∀ (k : κ), ↑(Fintype.card (ι k)) ≤ J
+hR : ∀ (k : κ) (i : ι k), w476846 H (R k i) T ∧ ∀ (x : (v : V) → X v), |↑(R k i x)| ≤ H
+hx : ∀ (k : κ) (x : (v : V) → X v), |c k * ↑(S' k x) - ∑ i, d k i * ↑(R k i x) - ↑(Z k x)| ≤ acc'
+x : (v : V) → X v
+⊢ ↑(Fintype.card κ) * acc' = ∑ i, acc'
+guard: lowest available 21830 MB, 5 s, done

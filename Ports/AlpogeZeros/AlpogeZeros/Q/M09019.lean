@@ -55,6 +55,8 @@ lemma w867326 (L : (V → V → ℝ) →ₗ[ℝ] ℝ)
     · rw [if_neg huw, sub_zero]
       refine (min_le_min ?_ ?_).trans (ht u v w) <;> split_ifs <;> linarith
   · convert add_nonneg key (smul_nonneg hθ.le (hL fun u => 0 < g a u)) using 1
+    -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+    all_goals try with_reducible_and_instances rfl
     rw [← map_smul, ← map_add]
     congr 1
     ext u v

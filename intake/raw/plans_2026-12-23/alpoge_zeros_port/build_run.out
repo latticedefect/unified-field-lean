@@ -1,0 +1,95 @@
+round 1: 6 tried, 6 built, 975/6408 built, 0 set aside, 14 s, lowest available 19950 MB, 14 s total
+round 2: 6 tried, 6 built, 981/6408 built, 0 set aside, 12 s, lowest available 20830 MB, 26 s total
+round 3: 6 tried, 5 built, 986/6408 built, 1 set aside, 20 s, lowest available 19758 MB, 57 s total
+round 4: 6 tried, 5 built, 991/6408 built, 2 set aside, 15 s, lowest available 18477 MB, 83 s total
+round 5: 6 tried, 6 built, 997/6408 built, 2 set aside, 9 s, lowest available 16717 MB, 92 s total
+round 6: 6 tried, 6 built, 1003/6408 built, 2 set aside, 10 s, lowest available 17295 MB, 102 s total
+round 7: 6 tried, 6 built, 1009/6408 built, 2 set aside, 9 s, lowest available 17512 MB, 111 s total
+  repair: convert fix P/M73415.lean [85]
+round 8: 6 tried, 5 built, 1014/6408 built, 3 set aside, 10 s, lowest available 16660 MB, 132 s total
+round 9: 6 tried, 6 built, 1020/6408 built, 2 set aside, 10 s, lowest available 17468 MB, 141 s total
+round 10: 6 tried, 6 built, 1026/6408 built, 2 set aside, 10 s, lowest available 17356 MB, 151 s total
+round 11: 6 tried, 4 built, 1030/6408 built, 4 set aside, 10 s, lowest available 17278 MB, 172 s total
+round 12: 6 tried, 6 built, 1036/6408 built, 4 set aside, 14 s, lowest available 17750 MB, 186 s total
+round 13: 6 tried, 6 built, 1042/6408 built, 4 set aside, 12 s, lowest available 16480 MB, 198 s total
+round 14: 6 tried, 6 built, 1048/6408 built, 4 set aside, 11 s, lowest available 17690 MB, 209 s total
+round 15: 6 tried, 6 built, 1054/6408 built, 4 set aside, 11 s, lowest available 17677 MB, 221 s total
+round 16: 6 tried, 5 built, 1059/6408 built, 5 set aside, 11 s, lowest available 17479 MB, 243 s total
+round 17: 6 tried, 6 built, 1065/6408 built, 5 set aside, 14 s, lowest available 17366 MB, 258 s total
+round 18: 6 tried, 6 built, 1071/6408 built, 5 set aside, 8 s, lowest available 17985 MB, 266 s total
+  repair: convert fix Q/M09019.lean [56]
+round 19: 6 tried, 5 built, 1076/6408 built, 6 set aside, 7 s, lowest available 18118 MB, 284 s total
+round 20: 6 tried, 6 built, 1082/6408 built, 5 set aside, 7 s, lowest available 18111 MB, 291 s total
+  repair: convert fix P/M42219.lean [58]
+round 21: 6 tried, 3 built, 1085/6408 built, 8 set aside, 7 s, lowest available 17691 MB, 309 s total
+  repair: convert fix P/M42219.lean [58]
+round 22: 6 tried, 5 built, 1090/6408 built, 8 set aside, 7 s, lowest available 18018 MB, 327 s total
+  repair: convert fix P/M42219.lean [58]
+round 23: 6 tried, 3 built, 1093/6408 built, 10 set aside, 11 s, lowest available 18573 MB, 350 s total
+  repair: convert fix P/M42219.lean [58]
+round 24: 6 tried, 5 built, 1098/6408 built, 10 set aside, 8 s, lowest available 17753 MB, 368 s total
+  repair: convert fix P/M42219.lean [58]
+round 25: 6 tried, 5 built, 1103/6408 built, 10 set aside, 10 s, lowest available 19337 MB, 389 s total
+  repair: convert fix P/M42219.lean [58]
+round 26: 6 tried, 5 built, 1108/6408 built, 10 set aside, 8 s, lowest available 17738 MB, 408 s total
+  repair: convert fix P/M42219.lean [58]
+round 27: 6 tried, 5 built, 1113/6408 built, 10 set aside, 7 s, lowest available 17358 MB, 426 s total
+  repair: convert fix P/M42219.lean [58]
+round 28: 3 tried, 2 built, 1115/6408 built, 10 set aside, 7 s, lowest available 19570 MB, 444 s total
+  repair: convert fix P/M42219.lean [58]
+round 29: 6 tried, 5 built, 1120/6408 built, 10 set aside, 9 s, lowest available 19036 MB, 464 s total
+  repair: convert fix P/M42219.lean [58]
+  repair: convert fix P/M97308.lean [125]
+round 30: 6 tried, 4 built, 1124/6408 built, 11 set aside, 8 s, lowest available 18967 MB, 483 s total
+  repair: convert fix P/M42219.lean [58]
+round 31: 5 tried, 3 built, 1127/6408 built, 11 set aside, 9 s, lowest available 16716 MB, 503 s total
+  repair: convert fix P/M42219.lean [58]
+round 32: 6 tried, 4 built, 1131/6408 built, 12 set aside, 8 s, lowest available 17123 MB, 522 s total
+  repair: convert fix P/M42219.lean [58]
+round 33: 6 tried, 4 built, 1135/6408 built, 13 set aside, 9 s, lowest available 17321 MB, 542 s total
+  repair: convert fix P/M42219.lean [58]
+round 34: 5 tried, 4 built, 1139/6408 built, 13 set aside, 8 s, lowest available 17275 MB, 560 s total
+  repair: convert fix P/M42219.lean [58]
+round 35: 2 tried, 1 built, 1140/6408 built, 13 set aside, 7 s, lowest available 19554 MB, 578 s total
+  repair: convert fix P/M42219.lean [58]
+round 36: 2 tried, 1 built, 1141/6408 built, 13 set aside, 7 s, lowest available 19532 MB, 595 s total
+  repair: convert fix P/M42219.lean [58]
+round 37: 3 tried, 2 built, 1143/6408 built, 13 set aside, 7 s, lowest available 18814 MB, 617 s total
+  repair: convert fix P/M42219.lean [58]
+round 38: 2 tried, 1 built, 1144/6408 built, 13 set aside, 9 s, lowest available 20233 MB, 642 s total
+  repair: convert fix P/M42219.lean [58]
+round 39: 3 tried, 2 built, 1146/6408 built, 13 set aside, 9 s, lowest available 19917 MB, 668 s total
+  repair: convert fix P/M42219.lean [58]
+round 40: 2 tried, 1 built, 1147/6408 built, 13 set aside, 9 s, lowest available 20724 MB, 693 s total
+  repair: convert fix P/M42219.lean [58]
+round 41: 2 tried, 1 built, 1148/6408 built, 13 set aside, 9 s, lowest available 22204 MB, 718 s total
+  repair: convert fix P/M42219.lean [58]
+round 42: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22992 MB, 742 s total
+  repair: convert fix P/M42219.lean [58]
+round 43: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22970 MB, 767 s total
+  repair: convert fix P/M42219.lean [58]
+round 44: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22944 MB, 791 s total
+  repair: convert fix P/M42219.lean [58]
+round 45: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22872 MB, 816 s total
+  repair: convert fix P/M42219.lean [58]
+round 46: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22626 MB, 840 s total
+  repair: convert fix P/M42219.lean [58]
+round 47: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22787 MB, 864 s total
+  repair: convert fix P/M42219.lean [58]
+round 48: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22826 MB, 888 s total
+  repair: convert fix P/M42219.lean [58]
+round 49: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22847 MB, 912 s total
+  repair: convert fix P/M42219.lean [58]
+round 50: 1 tried, 0 built, 1148/6408 built, 13 set aside, 9 s, lowest available 22017 MB, 938 s total
+  repair: convert fix P/M42219.lean [58]
+round 51: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22164 MB, 962 s total
+  repair: convert fix P/M42219.lean [58]
+round 52: 1 tried, 0 built, 1148/6408 built, 13 set aside, 11 s, lowest available 21710 MB, 989 s total
+  repair: convert fix P/M42219.lean [58]
+round 53: 1 tried, 0 built, 1148/6408 built, 13 set aside, 9 s, lowest available 22469 MB, 1014 s total
+  repair: convert fix P/M42219.lean [58]
+round 54: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22332 MB, 1039 s total
+  repair: convert fix P/M42219.lean [58]
+round 55: 1 tried, 0 built, 1148/6408 built, 13 set aside, 8 s, lowest available 22298 MB, 1064 s total
+round 56: 1 tried, 0 built, 1148/6408 built, 13 set aside, 14 s, lowest available 22153 MB, 1094 s total
+round 57: 1 tried, 0 built, 1148/6408 built, 13 set aside, 12 s, lowest available 21991 MB, 1123 s total

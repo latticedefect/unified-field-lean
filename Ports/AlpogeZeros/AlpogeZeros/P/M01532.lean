@@ -67,8 +67,8 @@ theorem w310052 {p : ℕ} (hp : p.Prime)
   have : P.LiesOver (span {(p : ℤ)}) := LiesOver.trans P 𝔭 (span {(p : ℤ)})
   have hPL : P ∈ (span {(p : ℤ)}).primesOver (𝓞 L) := ⟨hP.1, this⟩
   have := w176943 K
-  have : Algebra.HasSeparableResidueFieldsAt (𝓞 K) (𝓞 L) 𝔭 :=
-    Algebra.HasSeparableResidueFieldsAt.tower_top (span {(p : ℤ)}) 𝔭
+  -- PORT: our `ncard_primesOver_mul_card_inertia_mul_finrank` asks `PerfectField 𝔭.ResidueField` (found by instance
+  -- search) where theirs asks `Algebra.HasSeparableResidueFieldsAt`, which our pin does not have
   have h := Ideal.ncard_primesOver_mul_card_inertia_mul_finrank (G := K.fixingSubgroup) 𝔭 P
   have hI : P.inertia K.fixingSubgroup = ⊥ := by
     refine (Subgroup.eq_bot_iff_forall _).mpr fun τ hτ => ?_

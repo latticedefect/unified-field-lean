@@ -1,0 +1,261 @@
+⚠ [8706/8765] Replayed AlpogeZeros.Q.M19235
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M19235.lean:108:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8707/8765] Replayed AlpogeZeros.Q.M38425
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M38425.lean:55:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8711/8765] Replayed AlpogeZeros.Q.M05996
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M05996.lean:49:60: this parameter is redundant, environment already contains `Finset.mem_insert` annotated with `@[grind =]`
+⚠ [8715/8765] Replayed AlpogeZeros.Q.M58372
+warning: Ports/AlpogeZeros/AlpogeZeros/Q/M58372.lean:73:37: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8747/8765] Replayed AlpogeZeros.P.M33831
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M33831.lean:33:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8749/8765] Replayed AlpogeZeros.P.M00506
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M00506.lean:70:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M00506.lean:234:8: This simp argument is unused:
+  Fin.exists_fin_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M00506.lean:250:29: This simp argument is unused:
+  Fin.exists_fin_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [or_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M00506.lean:416:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8752/8765] Replayed AlpogeZeros.P.M75689
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M75689.lean:22:4: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [v485645, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M75689.lean:31:82: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [v485645, PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Real.dist_eq, sq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8755/8765] Replayed AlpogeZeros.P.M14297
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14297.lean:17:68: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14297.lean:19:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M14297.0.w357961.w080086.w084097`:
+  [DecidableEq Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8758/8765] Replayed AlpogeZeros.P.M36926
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36926.lean:15:24: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M36926.lean:84:28: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+⚠ [8759/8765] Replayed AlpogeZeros.P.M52881
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M52881.lean:27:61: This simp argument is unused:
+  Fintype.prod_ite_mem
+
+Hint: Omit it from the simp argument list.
+  [apply] simp +contextual [w394463, w595371, w472680]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8760/8765] Built AlpogeZeros.P.M62579 (3.0s)
+⚠ [8761/8765] Built AlpogeZeros.P.M20026 (4.1s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M20026.lean:73:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✖ [8762/8765] Building AlpogeZeros.P.M99455 (4.4s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M99455.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M99455.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M99455.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M99455.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M99455.setup.json --json
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M99455.lean:103:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M99455.lean:157:2: linarith failed to find a contradiction
+J k u m : ℕ
+w513829 : 0 < J
+hm : m ≤ k
+P : ℕ
+hJ1 : Real.log (↑J + 1) ≤ Real.log 2 + Real.log ↑J
+hab : min (↑P) (↑u * ↑m) + ↑(u * m - P) = ↑u * ↑m
+a✝ :
+  (2 * ↑u * ↑k + 2 * ↑u * (↑k - ↑m) + 3 * ↑k) * Real.log 2 + 3 * ↑k * Real.log ↑J <
+    ↑k * Real.log (↑J + 1) + (min (↑P) (↑u * ↑m) + ↑u * (↑k - ↑m)) * Real.log 2 +
+          (↑k * Real.log (↑J + 1) + (min (↑P) (↑u * ↑m) + ↑u * (↑k - ↑m)) * Real.log 2) +
+        (↑(![1, 1, 1, 0] 2) * (↑k * Real.log (↑J + 1)) +
+          (↑(![min P (u * m), min P (u * m), u * m - P, u * m - P] 2) + ↑u * (↑k - ↑m) * ↑(![1, 1, 2, 0] 2)) *
+            Real.log 2) +
+      (↑(![1, 1, 1, 0] 3) * (↑k * Real.log (↑J + 1)) +
+        (↑(![min P (u * m), min P (u * m), u * m - P, u * m - P] 3) + ↑u * (↑k - ↑m) * ↑(![1, 1, 2, 0] 3)) * Real.log 2)
+⊢ False
+failed
+error: Lean exited with code 1
+✔ [8763/8765] Built AlpogeZeros.P.M60486 (4.5s)
+✔ [8764/8765] Built AlpogeZeros.P.M86327 (4.5s)
+✖ [8765/8765] Building AlpogeZeros.P.M42219 (5.1s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M42219.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M42219.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M42219.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M42219.setup.json --json
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:61:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:63:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:65:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:67:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:69:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:71:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:73:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:75:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:77:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:79:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:81:4: Unused tactic linter: `all_goals try with_reducible_and_instances rfl` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:613:4: `simp` made no progress
+error: Ports/AlpogeZeros/AlpogeZeros/P/M42219.lean:565:27: unsolved goals
+case e'_3.e'_3
+p : w110169
+k : ℕ
+X R : Type
+inst✝⁴ : Fintype X
+inst✝³ : Fintype R
+f : X → w654877
+w501155 : R → Option (ℕ × Bool)
+V : (R → F) → X → w654877
+H : v162585 p k f w501155 V
+A U B : Type
+inst✝² : Fintype A
+inst✝¹ : Fintype U
+inst✝ : Fintype B
+m u : ℕ
+t : w049791
+hF : p.w196953.Flat p.i₀ (p.i₀ + k + 1) p.h
+M : (R → F) → X → A → w654877
+I : (R → F) → X → A → U → Prop
+g : (R → F) → X → A → U → w599270 → w654877
+g' : (R → F) → X → A → U → (Bool ⊕ B → F) → w654877
+hV : ∀ (κ : R → F) (x : X), V κ x = ∑ a, M κ x a * ∏ u, v777704 (I κ x a u)
+hM : ∀ (κ : R → F) (x : X) (a : A), w988864 0 (p.i₀ + k) (M κ x a)
+hn : ∀ (x : X), ∑ κ, ∑ a, w225675 p.w196953.D (M κ x a) ≤ 2 ^ m
+hg : ∀ (κ : R → F) (x : X) (a : A) (u : U), w279396 p.w196953.D (p.i₀ + k) t (I κ x a u) (g κ x a u)
+hg' :
+  ∀ (κ : R → F) (x : X) (a : A) (u : U) (s : w599270),
+    g κ x a u s = ∑ b, v777704 (∀ (c : Bool), b (Sum.inl c) = v777704 (s = some c)) * g' κ x a u b
+hz :
+  ∀ (κ : R → F) (x : X) (a : A) (u : U) (b : Bool ⊕ B → F),
+    b (Sum.inl false) = 1 → b (Sum.inl true) = 1 → g' κ x a u b = 0
+hU : Fintype.card U ≤ u
+hc : p.c + p.Q * m + p.Q * u * (t.m + 2) + p.w196953.s ≤ p.h
+ht : t.w077896 p.h (p.Q * u) p.σ
+Q : Type
+x✝ : Fintype Q
+hQ : Fintype.card Q ≤ p.Q
+L : (Q → X) → w654877
+hL : ∀ (x : Q → X), w988864 0 p.i₀ (L x)
+w452441 : ∑ x, w225675 p.w196953.D (L x) ≤ 2 ^ p.c
+w247127 : 1 ≤ p.i₀ + k
+w187560 : p.w196953.H (p.i₀ + k - 1) ≤ p.h
+w850106 : p.h ≤ p.w196953.H (p.i₀ + k)
+hl : ∀ (r : R) (j : ℕ × Bool), w501155 r = some j → j.1 < p.i₀ + k
+hS :
+  ∀ (x : Q → X) (κ : Q → R → F) (α : Q → A),
+    ∑ st, v777704 (w528058 p.σ st) * ∏ v, g (κ v.1) (x v.1) (α v.1) v.2 (st v) =
+      ∑ β, v777704 (∀ (c : Bool), #{v | β v (Sum.inl c) = 1} ≤ p.σ) * ∏ v, g' (κ v.1) (x v.1) (α v.1) v.2 (β v)
+hO :
+  ∀ (x : Q → X),
+    (∑ ω,
+        v777704
+            (∀ (j : ℕ × Bool),
+              ∑ q,
+                  w361913 (Sum.elim w501155 fun r => Sum.elim (fun c => some (p.i₀ + k, c)) (fun x => none) r.2) (ω q)
+                    j ≤
+                p.σ) *
+          ∏ q,
+            ∑ a,
+              M (fun r => ω q (Sum.inl r)) (x q) a *
+                ∏ u, g' (fun r => ω q (Sum.inl r)) (x q) a u fun b => ω q (Sum.inr (u, b))) =
+      ∑ κ,
+        ∑ β,
+          v777704 (∀ (j : ℕ × Bool), ∑ q, w361913 w501155 (κ q) j ≤ p.σ) *
+              v777704 (∀ (c : Bool), #{v | β v (Sum.inl c) = 1} ≤ p.σ) *
+            ∑ α, ∏ q, M (κ q) (x q) (α q) * ∏ u, g' (κ q) (x q) (α q) u (β (q, u))
+⊢ ∑ x,
+      L x *
+        ∑ κ,
+          v777704
+              (∀ (j : ℕ × Bool),
+                ∑ q,
+                    w361913 (Sum.elim w501155 fun r => Sum.elim (fun c => some (p.i₀ + k, c)) (fun x => none) r.2) (κ q)
+                      j ≤
+                  p.σ) *
+            ∏ q,
+              (fun ω x =>
+                  ∑ a,
+                    M (fun r => ω (Sum.inl r)) x a * ∏ u, g' (fun r => ω (Sum.inl r)) x a u fun b => ω (Sum.inr (u, b)))
+                (κ q) (x q) =
+    ∑ y,
+      L y.1 *
+          (v777704 (∀ (j : ℕ × Bool), ∑ q, w361913 w501155 (y.2.1 q) j ≤ p.σ) * ∏ q, M (y.2.1 q) (y.1 q) (y.2.2 q)) *
+        ∑ st, v777704 (w528058 p.σ st) * ∏ u, g (y.2.1 u.1) (y.1 u.1) (y.2.2 u.1) u.2 (st u)
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeZeros.P.M99455
+- AlpogeZeros.P.M42219
+error: build failed
+guard: lowest available 17123 MB, 7 s, done

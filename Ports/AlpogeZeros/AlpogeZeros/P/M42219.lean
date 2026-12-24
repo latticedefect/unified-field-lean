@@ -57,6 +57,8 @@ lemma trans (H : w623087 s h k r A B) (H' : w623087 s h k' r' B C) : w623087 s h
     push_cast
     linarith
   · convert (c1 x y).trans ((c2 x y).v815015 (D1 x y)) using 1
+    -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+    all_goals try with_reducible_and_instances rfl
     all_goals first | (rw [Matrix.add_apply]; ring) | (push_cast; ring)
 end w623087
 

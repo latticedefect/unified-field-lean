@@ -1,0 +1,33 @@
+Ports/AlpogeZeros/AlpogeZeros/P/M30363.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  logDeriv (fun z => ?m.194 z * g z) z
+in the target expression
+  logDeriv ((fun w => ∏ i, (w - ρ i)) * g) z = ∑ i, (z - ρ i)⁻¹ + logDeriv g z
+
+n : ℕ
+ρ : Fin n → ℂ
+g : ℂ → ℂ
+z : ℂ
+hg : Differentiable ℂ g
+hz : (∏ i, (z - ρ i)) * g z ≠ 0
+hP : ∏ i, (z - ρ i) ≠ 0
+w101753 : g z ≠ 0
+hi : ∀ (i : Fin n), z - ρ i ≠ 0
+w990265 : (fun w => ∏ i, (w - ρ i)) = ∏ i, fun w => w - ρ i
+⊢ logDeriv ((fun w => ∏ i, (w - ρ i)) * g) z = ∑ i, (z - ρ i)⁻¹ + logDeriv g z
+Ports/AlpogeZeros/AlpogeZeros/P/M30363.lean:86:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Ports/AlpogeZeros/AlpogeZeros/P/M30363.lean:168:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Ports/AlpogeZeros/AlpogeZeros/P/M30363.lean:244:7: warning: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+Ports/AlpogeZeros/AlpogeZeros/P/M30363.lean:256:12: warning: `intervalIntegral.integral_finset_sum` has been deprecated: Use `intervalIntegral.integral_finsetSum` instead
+guard: lowest available 21808 MB, 7 s, done

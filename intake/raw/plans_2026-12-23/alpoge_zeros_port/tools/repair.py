@@ -186,7 +186,7 @@ for mod, st in sorted(last.items()):
         j = i + 1                   # past the convert's continuation lines
         while j < len(lines) and lines[j].strip() and len(lines[j]) - len(lines[j].lstrip()) > ind:
             j += 1
-        if j < len(lines) and CONVERT_FIX in lines[j]:
+        if any(CONVERT_FIX in l for l in lines[j:j + 2]):
             continue
         pad = ' ' * ind
         lines[j:j] = [f'{pad}{CONVERT_WHY}\n', f'{pad}{CONVERT_FIX}\n']
