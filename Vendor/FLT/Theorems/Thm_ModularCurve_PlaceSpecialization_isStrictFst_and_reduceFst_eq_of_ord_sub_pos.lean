@@ -1,0 +1,42 @@
+import Mathlib
+import Vendor.FLT.Definitions.Def_ModularCurve_ProlongationTuple
+import Vendor.FLT.Definitions.Def_ModularCurve_ProlongationTupleSmoothPoint
+import Vendor.FLT.Definitions.Def_MDivRepresents
+import P2M.Util
+import Vendor.FLT.P2M.Sol.S_ModularCurve_PlaceSpecialization_isStrictFst_and_reduceFst_eq_of_ord_sub_pos
+-- PORT: the options the Fermat repository's lakefile sets for every file (this repository's Vendor library sets none of them)
+set_option maxHeartbeats 4000000
+set_option synthInstance.maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency.types false
+set_option synthInstance.maxHeartbeats 400000
+set_option maxHeartbeats 800000
+set_option autoImplicit false
+
+open AlgebraicCurve ModularCurve
+theorem ModularCurve.PlaceSpecialization.isStrictFst_and_reduceFst_eq_of_ord_sub_pos
+    {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} {N : ℕ} [NeZero N]
+    {k : Type*} [Field k] [CharP k q] [IsAlgClosed k] [DecidableEq k] {red : A →+* k}
+    {data : ModularPolynomialData q} {hKr : KroneckerCongruence q data}
+    {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N q}
+    {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q}
+    (P : PlaceSpecialization A q N data hKr k red hα hβ) (hqN : ¬ q ∣ N)
+    (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
+    (Q : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) (hQ : P.IsStrictFst Q)
+    (hsm : ∃ c : k × k, IsCentreOf k N c (P.reduceFst Q) ∧
+      ∀ v' : Place k ↥(modularFunctionFieldC k N), IsCentreOf k N c v' → v' = P.reduceFst Q)
+    (hgen : (P.reduceFst Q).evalAt (jNGeomGen k N) ^ (q ^ 2) ≠ (P.reduceFst Q).evalAt (jNGeomGen k N))
+    (a b c a' b' c' : A) (ha : red a' = red a) (hb : red b' = red b) (hc : red c' = red c)
+    (haQ : 0 < Q.ord (PlaceSpecialization.ProlongationTuple.jFun N q -
+      algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ)))
+    (hbQ : 0 < Q.ord (PlaceSpecialization.jNFun N q -
+      algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (b : AlgebraicClosure ℚ)))
+    (hcQ : 0 < Q.ord (PlaceSpecialization.jNQFun N q -
+      algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (c : AlgebraicClosure ℚ)))
+    (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)))
+    (haW : 0 < W.ord (PlaceSpecialization.ProlongationTuple.jFun N q -
+      algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a' : AlgebraicClosure ℚ)))
+    (hbW : 0 < W.ord (PlaceSpecialization.jNFun N q -
+      algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (b' : AlgebraicClosure ℚ)))
+    (hcW : 0 < W.ord (PlaceSpecialization.jNQFun N q -
+      algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (c' : AlgebraicClosure ℚ))) :
+    P.IsStrictFst W ∧ P.reduceFst W = P.reduceFst Q := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_PlaceSpecialization_isStrictFst_and_reduceFst_eq_of_ord_sub_pos.solution

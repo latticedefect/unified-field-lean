@@ -15,13 +15,13 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
   `J₀(N)`, the Hecke operators on `J₀(N)` commuting, the `q`-expansion function field of `Γ₀(M)`, reduction mod `ℓ`
   carrying a Frobenius at `ℓ` to the Frobenius mod `ℓ`, the reduction inputs mod `ℓ` and injectivity on prime-to-`ℓ` torsion,
   the two width balances, Deuring (every maximal order is an endomorphism ring), the Čerednik–Drinfeld matching,
-  Eichler–Shimura on `J₀(N)` and Weil for the curve mod `p`, each the Fermat tree's
+  Eichler–Shimura on `J₀(N)`, Weil for the curve mod `p` and the toric part of `J₀` at `p`, each the Fermat tree's
   own theorem, built in `Vendor/FLT` from the fetched closure.
 
 `Axioms.lean` prints the axioms of each theorem and checks that each has exactly its input's type; the output is in
 `axioms.out`. The modules are in `Vendor.lean`.
 
-**Which doors these feed.** Each of the 22 inputs is a hypothesis of the same theorems as before (`dag/plans/2026-12-23_missing_joins.md` §1);
+**Which doors these feed.** Each of the 23 inputs is a hypothesis of the same theorems as before (`dag/plans/2026-12-23_missing_joins.md` §1);
 those theorems are not restated here.
 
 **What is open.** `MISSING.md`, per input.

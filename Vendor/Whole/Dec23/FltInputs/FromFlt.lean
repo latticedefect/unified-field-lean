@@ -28,6 +28,8 @@ import Definitions.Def_U64_ModularCurve_frobeniusQuadratic_JZero
 import Vendor.FLT.Theorems.Thm_ModularCurve_frobeniusQuadratic_JZero
 import Definitions.Def_U64_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
 import Vendor.FLT.Theorems.Thm_ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
+import Definitions.Def_U64_ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC
+import Vendor.FLT.Theorems.Thm_ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC
 
 universe u
 
@@ -137,5 +139,16 @@ On the proof path: with Eichler–Shimura, the Ramanujan bound `|a_p| ≤ 2√p`
 theorem modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt :
     RHIntake.FLTInputs.ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt.{u} :=
   @ModularCurve.exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
+
+/-- The toric part at `p` for the level `Lp = L·p`, `p ∤ L`: for a valuation ring `A` of `ℚ̄` over `p` and the supersingular
+places mod `p`, there are column sums `n ℓ` of the supersingular Hecke matrices `ssHeckeFamilyC` and an isomorphism of the
+toric monodromy part of `J₀(Lp)` at the inertia of `A` with the character group of the supersingular places, carrying
+`T_ℓ` to the supersingular Hecke matrix (the Cartier anchor): the input `RHIntake.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC`, with no hypothesis, as
+`ModularCurve.exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC` of the FLT tree states it. On the proof path: the
+toric part of `J₀` at `p` is `Hom(X, κ̄ˣ)` with `T_ℓ` acting by the supersingular Hecke matrix, which joins the Brandt side
+to `J₀`. -/
+theorem modularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC :
+    RHIntake.FLTInputs.ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC :=
+  @ModularCurve.exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC
 
 end RH.FltInputs

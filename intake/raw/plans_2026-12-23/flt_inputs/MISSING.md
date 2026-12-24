@@ -14,7 +14,7 @@ disk, so their import lines were unknown; they are now fetched (last section), a
   input in its depth-first walk (new nodes below the input), or names that share its stem. None of them is established
   as an import of the input.
 
-## Proved here: 23 of 24, each a theorem with exactly the input's type and no hypothesis
+## Proved here: 24 of 24, each a theorem with exactly the input's type and no hypothesis
 
 Axioms are in `axioms.out` (`lake env lean Axioms.lean`). Each line reads `[propext, Classical.choice, Quot.sound]`.
 Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
@@ -43,11 +43,12 @@ Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
 | `ModularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` | `RH.FltInputs.modularCurve_eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` | `.../FromFlt.lean` | its `ModularCurve.eq_zero_of_reductionQExpModL_gammaH_eq_zero_of_nsmul_eq_zero` |
 | `ModularCurve_frobeniusQuadratic_JZero` | `RH.FltInputs.modularCurve_frobeniusQuadratic_JZero` | `.../FromFlt.lean` | its `ModularCurve.frobeniusQuadratic_JZero` (Eichler–Shimura) |
 | `ModularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt` | `RH.FltInputs.modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt` | `.../FromFlt.lean` | its `ModularCurve.exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt` (Weil) |
+| `ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC` | `RH.FltInputs.modularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC` | `.../FromFlt.lean` | its `ModularCurve.exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC` (the toric part) |
 | `ModularCurve_kroneckerCongruence` (already in the tree) | `RH.KroneckerVanishing.modularCurve_kroneckerCongruence` | `Vendor/Whole/Dec18/TurokCmHartnollMp/KroneckerDoors.lean:21` | the tree |
 
-## Open: 1 input
+## Open: none
 
-Numbered as when 16 were open; all but 11 (the toric part) are now proved (table above). The lists are kept for all 16.
+All 16 that were open are now proved (table above). The lists below are what was recorded for each while it was open.
 
 ### Deuring and Čerednik–Drinfeld
 
@@ -221,11 +222,9 @@ repairs, each recorded in `flt_ports.json` with a `-- PORT:` comment in the file
   `relfinrank_laurentBaseChange`.
 
 A scan of declared names (`scratch/decls.py` over `Vendor`, `Definitions`, `Theorems`, `Solutions`, `P2M`) finds no other public
-name declared both in a laid-out file and elsewhere. Built so far: 6,599 modules: the closures of the 22 inputs proved from them in full, and part of
-the toric part's (`build/build_log.tsv`; `build/run_all.out` is the first run over
+name declared both in a laid-out file and elsewhere. Built: 7,104 modules, the closures of all 23 inputs proved from them, each module once (`build/build_log.tsv`; `build/run_all.out` is the first run over
 the ten, 5.8 hours, ended by the memory guard with 198 modules set aside before the upstream options were set;
-`build/run_all2.out` the run since); these are in `Vendor.lean`. The other 505 laid-out files are not built yet and not
-committed. `build/run_all3.out` to `run_all5.out` are runs at 8 and 12 modules a round, `build/run_pipe.out` the run
+`build/run_all2.out` the run since); these are in `Vendor.lean`. All 7,104 laid-out files are built and committed; none is left parked. `build/run_all3.out` to `run_all5.out` are runs at 8 and 12 modules a round, `build/run_pipe.out` the run
 of `tools/build_pipe.py`, which starts a module as soon as a slot is free (10 at once).
 
 | input | closure | in the tree | fetched |
