@@ -221,10 +221,10 @@ repairs, each recorded in `flt_ports.json` with a `-- PORT:` comment in the file
   `relfinrank_laurentBaseChange`.
 
 A scan of declared names (`scratch/decls.py` over `Vendor`, `Definitions`, `Theorems`, `Solutions`, `P2M`) finds no other public
-name declared both in a laid-out file and elsewhere. Built so far: 5,842 modules: the closures of the 22 inputs proved from them in full, and part of
+name declared both in a laid-out file and elsewhere. Built so far: 6,221 modules: the closures of the 22 inputs proved from them in full, and part of
 the toric part's (`build/build_log.tsv`; `build/run_all.out` is the first run over
 the ten, 5.8 hours, ended by the memory guard with 198 modules set aside before the upstream options were set;
-`build/run_all2.out` the run since); these are in `Vendor.lean`. The other 1,262 laid-out files are not built yet and not
+`build/run_all2.out` the run since); these are in `Vendor.lean`. The other 883 laid-out files are not built yet and not
 committed. `build/run_all3.out` to `run_all5.out` are runs at 8 and 12 modules a round, `build/run_pipe.out` the run
 of `tools/build_pipe.py`, which starts a module as soon as a slot is free (10 at once).
 
