@@ -186,6 +186,16 @@ matches is the module: `E8` under `C⁶` is two copies of the companion of `X⁴
 (`e8_two_copies_of_phi5`), the polynomial of the golden part of `P 0`; and in logarithm both node sets are the exponent
 lattice of the primes projected by one linear form.
 
+## The local factor as a level of the icosian tower (2026-12-24)
+
+Tom: "its glued copies of it", "its a fractal latitice". `Vendor/Whole/Dec24/InversionPath/Tower.lean`: `1 − X^(5^(n+1))`
+is `1 − X^(5^n)` times the fivefold block at `X^(5^n)` (`layer_factor`), `P 0` is the level `5²` (`selberg_factor_layer`),
+the golden pair is at the bottom of every level (`golden_pair_every_layer`), and on the level of degree `5^n` of the
+tree's `RH.IcosianTower` the Frobenius of 2 has order `5^n` (`frobenius_two_order`), so its Euler factor at the second
+level is `1 − X²⁵`. Reading (classical, not in Lean): the paper's function is that level's zeta function with every prime
+made to run the full cycle; the real one is a product of Dirichlet `L`-functions. Notes:
+`../../plans_2026-12-24/inversion_path/NOTES.md`.
+
 ## Not read, not checked
 
 - The proof part of their Lean, line by line (the kernel has; I have not), and the other three Zenodo files.

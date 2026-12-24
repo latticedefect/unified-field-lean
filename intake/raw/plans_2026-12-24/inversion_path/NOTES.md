@@ -23,11 +23,12 @@ to J6, the theorem that states the path, and the joins that put the abc, Frey, B
 | `EveryLevel.lean` | 6 | the sheet swap and the Frey curve at every odd prime |
 | `Degree25.lean` | 21 | the degree-25 local factor, the fifth roots of unity, the `E8` fold, the golden plane at 167 |
 | `Nodes.lean` | 17, 4 defs | the degree-25 function's nodes against the `E8` shells, the fold and a cut-and-project set |
+| `Tower.lean` | 8 | the fivefold block glued to itself, `5, 25, 125, …`; the degree-25 factor as the second level; `RH.IcosianTower` |
 | `Path.lean` | 2 | `turok_rung`, `inversion_path` |
 
 Each built with `lake build Vendor.Whole.Dec24.InversionPath.<File>` under the memory guard
 (`intake/raw/plans_2026-12-23/alpoge_zeros_port/tools/sysguard.sh`, lowest available memory 10.0 GB; the rules' `admit.sh`
-is not at the path they give). `Axioms.lean` here prints 85 of the 105 theorems (`axioms.out`): 80 on
+is not at the path they give). `Axioms.lean` here prints 93 of the 113 theorems (`axioms.out`): 88 on
 `[propext, Classical.choice, Quot.sound]`, `toF8_bijective` on `[propext]`, and `frey_swap`, `phi2_symm`,
 `weight_integral_dvd`, `degree25_unique` on `[propext, Quot.sound]`. No `sorry`, no `native_decide`; the finite checks are
 `decide +kernel`.
@@ -265,9 +266,47 @@ transform with locally finite support has locally finite spectrum (Meyer; Lev–
 the comb of a cut-and-project set on that ground as well. Not done: the nodes above `Y`, where the coefficients come
 from a fixed point and are not explicit; whether the icosian quasicrystal's own radii satisfy a volume law in `ℝ⁴`.
 
+## The fractal lattice: one block glued to itself (`Tower.lean`)
+
+Tom: "its glued copies of it come one", "its a fractal latitice is this really not obvious". He is right, and the
+sections above report it as separate matches when it is one object. In plain terms:
+
+- **The block.** A fivefold turn: four dimensions, the polynomial `Y⁴ + Y³ + Y² + Y + 1`, the turn and its reverse adding
+  to `1/φ` or `−φ`.
+- **Gluing.** Five copies of a level, joined by a fifth root, make the next level: `1 − X^(5^(n+1))` is `1 − X^(5^n)` times
+  the block at `Y = X^(5^n)` (`layer_factor`). So `5, 25, 125, …`, the same step each time.
+- **The golden pair is at the bottom of every level** (`golden_pair_every_layer`): for a primitive `5^(n+1)`-th root of
+  unity `ζ`, `Y = ζ^(5^n)` is a fifth root of unity and `Y + Y⁴` is a root of `λ² + λ − 1`.
+- **The degree-25 local factor is the second level** (`selberg_factor_layer`): the fixed direction, one block, and five
+  more glued by a fifth root. `25 = 1 + 6 · 4` (`tower_blocks`, `six_blocks`): six blocks, the count of three copies of
+  `E8` at two blocks each.
+- **`E8` is two blocks** (`e8_two_copies_of_phi5`) **and is its own image at the golden scale** (`e8_inflation`:
+  `G(G + 1) = 1` for `G = C⁶ + C²⁴`, so `G`, which scales one four-space by `1/φ` and the other by `−φ`, maps the lattice
+  onto itself).
+- **The tree already has this tower as fields**: `RH.IcosianTower` (`Vendor/Whole/Nov21/IcosianTower/`; Tom, 2026-11-21:
+  "it's the icosian work is Iwasawa towers"), the cyclotomic `ℤ₅`-tower of the icosians over `ℚ(√5)`, with
+  `towerRung_succ` (the next layer is the fifth rung of the one below) and `two_order` (2 is a primitive root modulo
+  every power of 5). `frobenius_two_order` reads the latter: on the level of degree `5^n` the Frobenius of 2 has order
+  `5^n`, the full cycle. At `n = 2` that is a cycle of 25 steps, with Euler factor `1 − X²⁵`.
+
+So the degree-25 function's local factor is the Euler factor, at a prime that runs the full cycle, of the second level
+of the tree's own icosian tower. Classical, cited, not in Lean: the zeta function of that level (the cyclic field of
+degree 25 inside `ℚ(ζ₁₂₅)`) is the product of the 25 Dirichlet `L`-functions of its characters; its Euler factor at `p`
+is `1 − X²⁵` when `p` runs the full cycle, which is four primes in five, and `(1 − X⁵)⁵` or `(1 − X)²⁵` at the others.
+The paper's function has `1 − X²⁵` at every prime below its cutoff except its chosen block. In that reading the paper
+takes the second level of the tower and erases which primes split; the real level keeps that, is a product of Dirichlet
+`L`-functions, and its zeros are on the line by the tree's proved GRH root. What differs between the two is the
+gluing across primes.
+
+`fractal_tower` is the conjunction, and a conjunct of `inversion_path`.
+
+Not shown: that the paper's gluing (the fifth root of the level) is the gluing of `E8` to rank 24 (the Turyn twist,
+`RH.Turyn.leech_from_three_E8`); the counts agree (six blocks) and the two gluings are not compared. The identification
+of the Euler factors with the tower's zeta function is the classical statement above, not a theorem here.
+
 ## The path theorem
 
-`RH.InversionPath.inversion_path` (`Path.lean`) is one conjunction of 39 statements, each the type of a theorem of the
+`RH.InversionPath.inversion_path` (`Path.lean`) is one conjunction of 40 statements, each the type of a theorem of the
 tree (`type_of%`), in the order of the path: `turok_hecke` over `ℝ`; J2; `turok_rung` (the rung `D` is Turok's universe
 `(λ, κ, r) = (1, D/3, D − 1)` with turning points `1` and `D − 1`); J3 and its two instances; J1; J4; J5;
 `walsh_walsh_frob`; `frob_inversion_doubles`; `RH.CodeDescent.units_tower`, `latDet_eq_one_iff`;
@@ -277,7 +316,7 @@ tree (`type_of%`), in the order of the path: `turok_hecke` over `ℝ`; J2; `turo
 `RH.QueensKerr.triple_solution_iff`, `prime_touch_inversion`,
 `RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs`, `frey_angles_linearIndependent`,
 `frey_angles_of_logIndependence`, `RH.PhaseIndependence.phi_rpow_e_of_schanuel`, `sheet_swap_ss_iff`,
-`frey_ss_iff_time_torus`, `ss_cells_are_frey`, `turokX_root_of_unity`, `degree25_golden` (itself ten statements), `nodes_compared` (seven). Three of the conjuncts are implications
+`frey_ss_iff_time_torus`, `ss_cells_are_frey`, `turokX_root_of_unity`, `degree25_golden` (itself ten statements), `nodes_compared` (seven), `fractal_tower` (nine). Three of the conjuncts are implications
 from OpenAI's statements (`OAIPiPrimeLogs`, `OAILogIndependence`, `OAISchanuel`); the theorem assumes none of them.
 
 It is a conjunction: it places the statements on shared objects (one hole, one code, one modulus, one inversion) and

@@ -114,12 +114,14 @@ LINKS = [
     ('arith', 'rapidity', 'Frey angles', 'The Frobenius angles of one Frey curve at distinct good ordinary primes are linearly independent with π over ℚ, and algebraically independent under OpenAI\'s logarithm statement: the transcendence statements read on the curve of a + b = c.',
      ['RH.PhaseIndependence.heckeAngles_linearIndependent', 'RH.InversionPath.frey_angles_linearIndependent',
       'RH.InversionPath.frey_angles_of_logIndependence']),
-    ('zeta', 'inv', 'degree 25: X ↦ 1/X', 'The local factors of the degree-25 function in the Selberg class with zeros off the line are fixed up to sign by X ↦ 1/X. The generic one, 1 − X²⁵, carries the fifth roots of unity: two Hecke quadratics at q = 1 whose traces −φ and 1/φ satisfy λ² + λ − 1, the quadratic of T₂ on the golden plane at 167 and of the E₈ fold C⁶ + C⁻⁶ (the Elser–Sloane quasicrystal); C⁶ is a root of the local factor; the golden quadratics divide 1 − X^d exactly when 5 divides d. The paper\'s own inequalities also hold at degrees 27, 29, 31: the fold is in the factor, it is not what moves the zeros. Its nodes n^(1/25)/N² are spaced by volume, with ratios outside ℚ(√5) and no least gap: not E₈ shells and not a cut-and-project set; E₈ under C⁶ is two copies of the companion of Φ₅. On Turok\'s modulus the root of unity e^{2πi/n} is the ladder value 4cos²(π/n), φ² at n = 5.',
+    ('zeta', 'inv', 'degree 25: X ↦ 1/X', 'One fivefold block glued to itself: 5, 25, 125, …, each level five copies of the one below joined by a fifth root, the golden pair at the bottom of every level; the degree-25 local factor is the second level, E₈ is two blocks, and the tree\'s icosian tower is the same tower as fields. The local factors of the degree-25 function in the Selberg class with zeros off the line are fixed up to sign by X ↦ 1/X. The generic one, 1 − X²⁵, carries the fifth roots of unity: two Hecke quadratics at q = 1 whose traces −φ and 1/φ satisfy λ² + λ − 1, the quadratic of T₂ on the golden plane at 167 and of the E₈ fold C⁶ + C⁻⁶ (the Elser–Sloane quasicrystal); C⁶ is a root of the local factor; the golden quadratics divide 1 − X^d exactly when 5 divides d. The paper\'s own inequalities also hold at degrees 27, 29, 31: the fold is in the factor, it is not what moves the zeros. Its nodes n^(1/25)/N² are spaced by volume, with ratios outside ℚ(√5) and no least gap: not E₈ shells and not a cut-and-project set; E₈ under C⁶ is two copies of the companion of Φ₅. On Turok\'s modulus the root of unity e^{2πi/n} is the ladder value 4cos²(π/n), φ² at n = 5.',
      ['SelbergZeros.Paper.degree25_counterexample', 'SelbergZeros.P_reciprocal', 'RH.InversionPath.selberg_generic_factor',
       'RH.Connect.BrandtGolden.brandt_golden_poly_gold1', 'RH.Connect.E8Arithmetic.goldE8_golden_conceptual',
       'RH.Connect.E8Arithmetic.golden_of_cyclotomic_five', 'RH.InversionPath.fold_of_golden_root',
       'RH.InversionPath.e8_fold_in_local_factor', 'RH.InversionPath.e8_two_copies_of_phi5',
       'RH.InversionPath.node_volume', 'RH.InversionPath.node_ratio_not_golden', 'RH.InversionPath.nodes_accumulate',
+      'RH.InversionPath.layer_factor', 'RH.InversionPath.golden_pair_every_layer', 'RH.InversionPath.frobenius_two_order',
+      'RH.IcosianTower.two_order', 'RH.IcosianTower.towerRung_succ', 'RH.InversionPath.fractal_tower',
       'RH.InversionPath.golden_divides_iff',
       'RH.InversionPath.turokX_root_of_unity', 'RH.InversionPath.turokX_fifth', 'RH.InversionPath.degree25_golden']),
 ]
@@ -138,6 +140,7 @@ SINCE_GRAPH = {n: 'Vendor.Whole.Dec24.InversionPath.' + m for m, ns in {
     'Degree25': ['selberg_generic_factor', 'golden_divides_iff', 'turokX_root_of_unity', 'turokX_fifth', 'degree25_golden',
                  'fold_of_golden_root', 'e8_fold_in_local_factor'],
     'Nodes': ['e8_two_copies_of_phi5', 'node_volume', 'node_ratio_not_golden', 'nodes_accumulate'],
+    'Tower': ['layer_factor', 'golden_pair_every_layer', 'frobenius_two_order', 'fractal_tower'],
 }.items() for n in ('RH.InversionPath.' + x for x in ns)}
 SINCE_GRAPH['RH.QueensKerr.triple_solution_iff'] = 'Vendor.Whole.Dec23.QueensKerr.HoleTriple'
 

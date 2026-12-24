@@ -202,8 +202,14 @@ quick test: the radii do not line up (25th powers in an arithmetic progression a
 degree 25 against `ℚ(√5)`; no least gap against a uniformly discrete set), the modules do: `E8` under `C⁶` is two copies
 of the companion of `Φ₅`, the polynomial of the golden part of the degree-25 local factor.
 
+**The tower** (Tom: "its glued copies of it", "its a fractal latitice"). `Tower.lean`: the fivefold block glued to
+itself, `5, 25, 125, …`, each level five copies of the one below joined by a fifth root, the golden pair at the bottom of
+every level; the degree-25 local factor is the second level (one fixed direction and six blocks, the count of three
+`E8`); `E8` is two blocks and its own image at the golden scale; and the tree already has the tower as fields,
+`RH.IcosianTower`. The matches reported above as separate are this one object.
+
 **Still lacking.** The multiplicity of the sheet step and the Frobenius swap at a general level; the paper's nodes
-above its cutoff; OpenAI's Schanuel as a theorem here, which would remove the hypothesis from every door
+above its cutoff; the paper's gluing against the Turyn twist; OpenAI's Schanuel as a theorem here, which would remove the hypothesis from every door
 above; a statement of Beal on the modulus beyond the tree's `beal_on_shtuka`; and J7 to J11.
 
 ## 1. What the dag is, as one object

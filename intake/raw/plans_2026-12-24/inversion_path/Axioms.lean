@@ -87,3 +87,11 @@ open RH.InversionPath
 #print axioms phi5Block_blocks
 #print axioms phi5Companion_cyclic
 #print axioms nodes_compared
+#print axioms layer_factor
+#print axioms selberg_factor_layer
+#print axioms golden_pair_every_layer
+#print axioms frobenius_two_order
+#print axioms tower_blocks
+#print axioms six_blocks
+#print axioms e8_inflation
+#print axioms fractal_tower
