@@ -104,16 +104,22 @@ neither.
   another link: `walsh_walsh_frob` (link 4) uses link 3, and `golay_from_tensor` (link 6) uses link 4. No statement in the
   tree has a proof that reaches three of the nine links. The links share definitions (`hole`, `code` of `CodeTensor` are
   imported by `CodeDescent`, `Turyn`, `TwistLadder`), but no theorem composes them.
-- **`overview.html`** (`scripts/overviewview.py`) has three hubs, the Hecke quadratic, the rapidity and the table, and 21
-  hand-listed links. The inversion is not a hub. None of the path's joins is among the 21: there is no link for the sheet
+- **`overview.html`** (`scripts/overviewview.py`) had three hubs, the Hecke quadratic, the rapidity and the table, and 22
+  hand-listed links (this file first said 21, a miscount). The inversion was not a hub. None of the path's joins was among
+  the 22: there is no link for the sheet
   swap as Hecke at 2, for the hole as a bit and OpenAI's `tpow`, for the twist as a Frobenius trace, or for the hole as a
   Bose band. `RH.SheetSwap` is filed under "Billiard, M-theory vacuum", `RH.OpenAIERH.Tensor` under "Codes and lattices",
   `RH.TensorPhysics` under "The rapidity"; the only link between the first two is "fluxes are E₈ roots".
+  Since 2026-12-24 the inversion is a fourth hub with eight links, each naming its Lean statements
+  (`intake/raw/plans_2026-12-24/inversion_path/NOTES.md`).
 - **`shtuka.html`** has the code half ("Turyn: tensors plus one twist", "The twist across dimensions", "One move in three
   places: u ↦ u⁻¹") and does not name Turok or the sheet swap. **`physics.html`** has the hole and does not name a code.
 
-**What the Lean lacks.** The links are proved; the statements that join one to the next are not written. Each line is one
-missing statement, with what it would rest on.
+**What the Lean lacked.** The links are proved; the statements that join one to the next were not written. Each line is one
+statement, with what it rests on. J1 to J6 are written since, in `Vendor/Whole/Dec24/InversionPath/` (`RH.InversionPath`):
+J1 `kerrRp_eq_rp`, `rung_horizons_kerrDelta`; J2 `turok_swap_is_inversion`; J3 `sheet_swap_brandt_step`; J4
+`hole_is_inversion_character`; J5 `codeMat_eq_tpow`; J6 `walshZ_inv8_eq_kloosterman`, `golay_twist_counts_points`,
+`golay_twist_hasse`. J7 to J11 are not written.
 
 | # | joins | the missing statement | what it needs |
 |---|---|---|---|
@@ -129,12 +135,56 @@ missing statement, with what it would rest on.
 | J10 | 4 → 9 | the code tensor inside OpenAI's comparison: a statement about `gain` or `ArithmeticBound` on `tpow (hole) m` | `code_pure` and the price bounds exist; their proof's price cone is not read, so what this takes is not known here |
 | J11 | 2 | Turok's two sheets are the two Frobenius-swapped cells; his odd scale factor is the golden plane | a model of his field `ϕ̃` on the fifteen cells; not a Lean gap, a missing definition |
 
-With J1 to J6 one theorem can state the path through link 7 as a conjunction on shared objects (one hole, one code, one
-inversion), and that theorem is the node the statement graph does not have. J7 and J8 make links 7 and 8 hold at every `n`
+With J1 to J6 one theorem states the path through link 7 as a conjunction on shared objects (one hole, one code, one
+inversion): `RH.InversionPath.inversion_path`, the node the statement graph did not have. It is a conjunction: it places
+the statements on shared objects and derives none from the next. J7 and J8 make links 7 and 8 hold at every `n`
 and as functions. J10 is the join to `ζ`.
 
 Past `E8` the tree proves a fork, not a gap: `RM(2, 5)` and `QR(31)` are different codes with non-isometric lattices
 (`rank32_codes_differ`, `rank32_lattices_not_isometric`).
+
+## 0.2 The arithmetic on the path: abc, Frey, Beal, Schanuel
+
+Tom, 2026-12-24, on the hub: "why isn;t beal, and abc schenel intergrated into any of this we did a ton of work on that",
+"please don't tell me its in temp and have been lost". §0 follows nine links and names none of this work; that was an
+omission of this reading, not of the record.
+
+**It is all in the repository, tracked in git.** Searched: every `*.lean` outside `.lake`, the notes, `dag/STATE.md` and
+`git log`, for `schanuel`, `beal`, `abc|Szpiro|Frey|radical`.
+
+- abc: OpenAI's proof (`Ports/OpenaiErh/OAI/NumberTheory/ABC/`, 306 files), `RH.AbcRow` (Fermat–Catalan, the stitch to
+  Alpöge's height form `abc_iff_height_rat`), `RH.AbcEffective`, `RH.AbcSubspace`.
+- Frey: `RH.FreyStitch`, 142 theorems (abc is Szpiro for Frey curves, `abc_iff_freySzpiro`; Deuring's criterion; the
+  conductor `rad(abc)`; `S₂(Γ₀(2)) = 0`; the Tate module; the spin circle `freyAB_spin_circle`, `freyAB_matter`).
+- Beal: OpenAI's proof (`Ports/OpenaiErh/OAI/NumberTheory/Beal/`, 655 files), `RH.BealBridge` (no Frey package with no
+  hypothesis; perfect powers on Szpiro's line, emptied by Beal), `RH.QueensKerr.HoleTriple` (the cold hole's three numbers).
+- Schanuel: `RH.PhaseIndependence`, 128 theorems. OpenAI's four transcendence statements are named hypotheses there; the
+  doors read them on the prime touches, the golden twist, `φ^e` and the Hecke angles; the valuation lemma
+  (`heckeAngles_linearIndependent`) is proved with no hypothesis. OpenAI's proof of Schanuel is not a theorem of the tree.
+
+**Why it was not on the path.** On the overview abc, Frey and Beal were one box with one link, to ζ, and
+`RH.PhaseIndependence` was in no area. In Lean no theorem tied the Frey curve to Turok's modulus, although both ends were
+there: `RH.SheetSwap.curves_isogenous` makes the sheet-swap quotient Legendre's curve at the modulus, and
+`RH.FreyStitch.legendreCurve_eq_freyAB` makes Legendre's curve at `t` the Frey curve `E_{1,−t}`.
+
+**The joins, written** (`Vendor/Whole/Dec24/InversionPath/ArithJoin.lean`, standard axioms):
+
+| join | statement |
+|---|---|
+| Frey curve ↔ link 1 | `frey_j`: `j(E_{A,B}) = jLegendre (−B/A)`. `frey_is_sheet_quotient`: `Φ₂(jSn (turokX (−B/A)), j(E_{A,B})) = 0` and `turokX (−A/B) = turokX (−B/A)`. The triple is a modulus of the two-sheeted universe; the sheet swap is `A ↔ B` |
+| a triple ↔ link 2 | `abc_triple_step_167`: for `5 + 27 = 32` the time torus is cell 0 (`j = 1728`), the Frey curve is cell 1, `brandt167 0 1 = 2` |
+| Frey curve ↔ link 3 | `matter_inversion`, `matter_conj`: a Hecke value with `a² ≤ 4q` is the hole `(a/4, √q/2)` with complex horizons `(√q/2) e^{±iθ}`, exchanged by `r ↦ (√q/2)²/r` and by conjugation. `frey_hole_inversion`: the Frey curve at a good prime is one, `a_p² < 4p` |
+| abc ↔ the swap | `abc_height_inv`: the height and the logarithmic radical of `1/x` are those of `x`. Of the six substitutions of the modulus only the inversion fixes both |
+| Beal ↔ link 3 | `cold_kerr_fixed_point`: the Kerr surface gravity is `(R − a²/R)/(2(R² + a²))`, zero at the fixed point of the inversion; `hole_triple` and `triple_solution_iff` (the tree's) carry the cold point's numbers to Beal's exponents, a reading |
+| Schanuel ↔ link 3 | `prime_touch_inversion`: the inversion negates the touch, `±½ log p` at a prime's rung, the logarithms of `OAIPiPrimeLogs` |
+| Schanuel ↔ Frey | `frey_angles_linearIndependent`: the Frobenius angles of one Frey curve at distinct good ordinary primes, with `π`, are `ℚ`-linearly independent; `frey_angles_of_logIndependence`: algebraically, under OpenAI's logarithm statement |
+
+`inversion_path` now has these as conjuncts, with `abc_iff_freySzpiro`, `freySzpiro`, `beal_on_shtuka`,
+`triple_solution_iff`, `prime_touches_real_of_piPrimeLogs` and `phi_rpow_e_of_schanuel`.
+
+**Still lacking.** The Frey curve as a cell at a general supersingular prime (the step is proved at 167 only); OpenAI's
+Schanuel as a theorem here, which would remove the hypothesis from every door above; a statement of Beal on the modulus
+beyond the tree's `beal_on_shtuka`; and J7 to J11.
 
 ## 1. What the dag is, as one object
 

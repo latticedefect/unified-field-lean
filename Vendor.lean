@@ -4264,6 +4264,12 @@ import Vendor.Whole.Dec24.IcosianStitch.Readings
 import Vendor.Whole.Dec24.IcosianStitch.Rotors
 import Vendor.Whole.Dec24.IcosianStitch.Satake
 import Vendor.Whole.Dec24.IcosianStitch.Splittings
+import Vendor.Whole.Dec24.InversionPath.ArithJoin
+import Vendor.Whole.Dec24.InversionPath.CodeJoin
+import Vendor.Whole.Dec24.InversionPath.HoleJoin
+import Vendor.Whole.Dec24.InversionPath.Path
+import Vendor.Whole.Dec24.InversionPath.SheetStep
+import Vendor.Whole.Dec24.InversionPath.TwistJoin
 import Vendor.Whole.Dec24.OpenaiLawBridge.Group
 import Vendor.Whole.Dec24.OpenaiLawBridge.Lattice
 import Vendor.Whole.Dec24.OpenaiLawBridge.Letter

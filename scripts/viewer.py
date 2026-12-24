@@ -237,6 +237,7 @@ AREA_OF_PREFIX = {
     'RH.CornerSeam': 10,
     'RH.LadderSeam': 10,
     'RH.SheetSwap': 10,
+    'RH.InversionPath': 9,
     'RH.SupersingularJ': 4,
     'RH.ModularHole': 5,
     'RH.RungHoles': 10,

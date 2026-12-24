@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """scripts/overviewview.py — write dag/viewer/overview.html: one map of the whole record. Every area (ζ and L-functions, gauge theory,
 black holes, Brandt graphs and the shtuka, codes and lattices, the billiard and the M-theory vacuum, the holes placed, the
-arithmetic of abc / Frey / BSD) is joined to three hubs: the Hecke quadratic X² − λX + q, the rapidity ½ log q, and the modular
-table. Each link is labelled by the Lean statements that make it; each statement is looked up in dag/graph.jsonl and
-dag/routes.jsonl (its module, its open flag), and the generator stops if one is missing. The counts of dependency edges between
+arithmetic of abc / Frey / BSD) is joined to four hubs: the Hecke quadratic X² − λX + q, the rapidity ½ log q, the modular
+table, and the inversion u ↦ u⁻¹ (the path from the sheet swap to the codes and to the arithmetic of a + b = c). Each link is labelled by the Lean statements that make it; each statement is looked up in dag/graph.jsonl and
+dag/routes.jsonl (its module, its open flag), and the generator stops if one is missing; a statement built after the last
+regeneration of the graph is listed in SINCE_GRAPH with its module and is checked in that module's source instead. The counts of dependency edges between
 areas are read from dag/graph.jsonl by namespace. No library. Run from the repo root with /usr/bin/python3."""
 import collections, html, json, os, sys
 
@@ -22,7 +23,7 @@ AREAS = [
      'RH.KerrComplexTime', 'RH.KerrOfRH', 'RH.HawkingPage', 'RH.HawkingRungs', 'RH.ModularHole', 'RH.ModularHoleZ', 'RH.LadderHoles',
      'RH.RungHoles', 'RH.GlobalHoles', 'RH.Rank24Holes', 'RH.PrimonAverage']),
     ('rapidity', 'The rapidity ½ log q', 'physics.html', ['RH.BoostRotation', 'RH.DoubleCopy', 'RH.LucasDiophantine', 'RH.TreeTrapping',
-     'RH.GapSurvival', 'RH.TouchStep', 'RH.ExchangeCoupling', 'RH.TensorPhysics']),
+     'RH.GapSurvival', 'RH.TouchStep', 'RH.ExchangeCoupling', 'RH.TensorPhysics', 'RH.PhaseIndependence']),
     ('shtuka', 'Brandt graphs, shtuka', 'shtuka.html', ['RH.ShtukaFamily', 'RH.AbsoluteShtuka', 'RH.GlobalShtuka', 'RH.HurwitzShtuka',
      'RH.GaussianShtuka', 'RH.ShtukaMassLaw', 'RH.ShtukaThree', 'RH.ShtukaRungs', 'RH.ShtukaRH', 'RH.CdBalance', 'RH.GluedGenus',
      'RH.Rank16Holonomy', 'RH.Rank24Ladder', 'RH.EsTower', 'RH.BrandtTower', 'RH.HeckeTau', 'RH.MassCongruence', 'RH.HeckeLeeYang',
@@ -86,14 +87,55 @@ LINKS = [
      ['RH.AbcRow.abc_iff_height_rat', 'RH.FreyStitch.abc_iff_freySzpiro', 'RH.BealBridge.beal_on_shtuka', 'RH.MordellWeil.fg_and_canon_pos']),
     ('shtuka', 'quad', 'Lee–Yang circle', 'Every Hecke gluing with reciprocity is a Lee–Yang Ising model: its zeros lie on the unit circle.',
      ['RH.HeckeLeeYang.leeYang_circle']),
+    ('cosmos', 'inv', 'sheet swap m ↔ 1/m', 'Turok\'s two sheets are exchanged by m ↦ 1/m: the two roots of a Hecke quadratic, the two horizons of a hole, and over 𝔽₁₆₇² one step of the Brandt graph.',
+     ['RH.SheetSwap.turok_hecke', 'RH.SheetSwap.sheet_quotient_isogenous', 'RH.InversionPath.turok_swap_is_inversion',
+      'RH.InversionPath.sheet_swap_brandt_step', 'RH.InversionPath.turok_rung']),
+    ('inv', 'holes', 'r ↦ a²/r', 'The inversion exchanges the two horizons of every hole; the code chain\'s hole and the Kerr module\'s hole are one.',
+     ['RH.OpenAIERH.Tensor.rung_inversion', 'RH.InversionPath.kerr_inversion', 'RH.InversionPath.kerrRp_eq_rp',
+      'RH.InversionPath.rung_horizons_kerrDelta']),
+    ('codes', 'inv', 'bit, twist', 'The hole is the character table of the inversion and holes tensor to the codes; the inversion of 𝔽₈, as a twist, makes Golay, and its transform counts the points of a curve within Hasse\'s bound.',
+     ['RH.OpenAIERH.Tensor.code_eq_tpow', 'RH.Turyn.golay_from_tensor', 'RH.TwistLadder.curve_count',
+      'RH.InversionPath.hole_is_inversion_character', 'RH.InversionPath.codeMat_eq_tpow', 'RH.InversionPath.twist_is_kloosterman',
+      'RH.InversionPath.golay_twist_counts_points', 'RH.InversionPath.golay_twist_hasse']),
+    ('inv', 'shtuka', 'Frobenius α ↦ q/α', 'On the Brandt cells the swap is Frobenius, odd exactly on the golden plane; in PSL(2, 𝔽_q) the inversion doubles the torus to the rung.',
+     ['RH.SheetSwap.odd_iff_golden', 'RH.OpenAIERH.Tensor.frob_inversion_doubles', 'RH.OpenAIERH.Tensor.rung_frobenius']),
+    ('quad', 'inv', 'the two roots swap', 'The inversion exchanges the two roots of X² − λX + q; on s it is s ↦ 1 − s, which is time reversal exactly on Re s = ½. The path theorem states the chain as one conjunction.',
+     ['RH.SpinHalf.reflect_eq_conj_iff', 'RH.GeneralSeat.seat_iff', 'RH.InversionPath.inversion_path']),
+    ('arith', 'inv', 'Frey = sheet quotient', 'The sheet-swap quotient at the modulus −B/A is the Frey curve of A + B = C, and the swap exchanges A and B; at a good prime the curve is a hole with complex horizons the inversion exchanges; abc is fixed by the swap; Beal empties Szpiro\'s line of perfect powers, and the cold hole is the inversion\'s fixed point.',
+     ['RH.SheetSwap.curves_isogenous', 'RH.FreyStitch.legendreCurve_eq_freyAB', 'RH.InversionPath.frey_is_sheet_quotient',
+      'RH.InversionPath.abc_triple_step_167', 'RH.FreyStitch.freyAB_matter', 'RH.InversionPath.frey_hole_inversion',
+      'RH.InversionPath.abc_height_inv', 'RH.FreyStitch.abc_iff_freySzpiro', 'RH.BealBridge.beal_on_shtuka',
+      'RH.InversionPath.cold_kerr_fixed_point', 'RH.QueensKerr.triple_solution_iff']),
+    ('rapidity', 'inv', 'touch ↦ −touch', 'The inversion negates the phase: the touch ½ log p of a prime\'s rung, and the golden ratio is moved by exactly 1. Under OpenAI\'s statement on π and the prime logarithms the touches are algebraically independent; under Schanuel so are log φ, e, φ^e, π.',
+     ['RH.PhaseIndependence.touch_prime', 'RH.InversionPath.prime_touch_inversion', 'RH.InversionPath.golden_inversion',
+      'RH.PhaseIndependence.golden_touch_eq_regulator', 'RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs',
+      'RH.PhaseIndependence.phi_rpow_e_of_schanuel']),
+    ('arith', 'rapidity', 'Frey angles', 'The Frobenius angles of one Frey curve at distinct good ordinary primes are linearly independent with π over ℚ, and algebraically independent under OpenAI\'s logarithm statement: the transcendence statements read on the curve of a + b = c.',
+     ['RH.PhaseIndependence.heckeAngles_linearIndependent', 'RH.InversionPath.frey_angles_linearIndependent',
+      'RH.InversionPath.frey_angles_of_logIndependence']),
 ]
 
-LABEL_T = {('codes', 'quad'): 0.2, ('cosmos', 'zeta'): 0.3}   # where along a link its label sits, when the middle is taken
+# statements built in the tree after the last regeneration of dag/graph.jsonl: name -> module. Each is checked in its
+# module's source; once the graph has it, the graph's row is used.
+SINCE_GRAPH = {n: 'Vendor.Whole.Dec24.InversionPath.' + m for m, ns in {
+    'HoleJoin': ['kerrRp_eq_rp', 'rung_horizons_kerrDelta', 'kerr_inversion', 'turok_swap_is_inversion', 'hole_is_inversion_character'],
+    'SheetStep': ['sheet_swap_brandt_step'],
+    'CodeJoin': ['codeMat_eq_tpow'],
+    'TwistJoin': ['twist_is_kloosterman', 'golay_twist_counts_points', 'golay_twist_hasse'],
+    'Path': ['turok_rung', 'inversion_path'],
+    'ArithJoin': ['frey_is_sheet_quotient', 'abc_triple_step_167', 'frey_hole_inversion', 'abc_height_inv', 'cold_kerr_fixed_point',
+                  'prime_touch_inversion', 'golden_inversion', 'frey_angles_linearIndependent', 'frey_angles_of_logIndependence'],
+}.items() for n in ('RH.InversionPath.' + x for x in ns)}
+SINCE_GRAPH['RH.QueensKerr.triple_solution_iff'] = 'Vendor.Whole.Dec23.QueensKerr.HoleTriple'
 
-HUBS = {'quad': ('The Hecke quadratic', 'X² − λX + q'), 'rapidity': ('The rapidity', 'η = ½ log q'), 'table': ('The table', 'PGL₂(ℤ)\\ℍ')}
+LABEL_T = {('codes', 'quad'): 0.2, ('cosmos', 'zeta'): 0.3, ('cosmos', 'inv'): 0.3, ('inv', 'holes'): 0.75, ('inv', 'shtuka'): 0.7,
+           ('arith', 'inv'): 0.12, ('arith', 'rapidity'): 0.25}   # where along a link its label sits, when the middle is taken
+
+HUBS = {'quad': ('The Hecke quadratic', 'X² − λX + q'), 'rapidity': ('The rapidity', 'η = ½ log q'), 'table': ('The table', 'PGL₂(ℤ)\\ℍ'),
+        'inv': ('The inversion', 'u ↦ u⁻¹')}
 POS = {'zeta': (500, 62), 'quad': (500, 300), 'rapidity': (335, 445), 'table': (665, 445),
        'gauge': (120, 200), 'holes': (880, 200), 'shtuka': (120, 450), 'codes': (230, 630), 'arith': (850, 62),
-       'placed': (770, 630), 'cosmos': (880, 450)}
+       'placed': (770, 630), 'cosmos': (880, 450), 'inv': (500, 628)}
 
 
 def main():
@@ -107,6 +149,12 @@ def main():
             if n.startswith('*'):
                 hit = [x for x in G if x.endswith('.' + n[1:]) and x.startswith('RH.BsdRank')]
                 n = hit[0] if hit else n
+            if n not in G and n in SINCE_GRAPH:
+                src = P(*SINCE_GRAPH[n].split('.')) + '.lean'
+                short = n.rsplit('.', 1)[1]
+                if os.path.exists(src) and ('theorem ' + short + ' ') in open(src, encoding='utf-8').read().replace('\n', ' '):
+                    got.append({'n': n, 'm': SINCE_GRAPH[n], 'open': False, 'since': True})
+                    continue
             if n not in G:
                 missing.append(n)
                 continue
@@ -176,11 +224,14 @@ code{font-family:var(--mono);font-size:12px} .ok{color:#2f7d4f} .bad{color:var(-
 <main>
 <section id="map"><h2>How it fits together</h2>
 <div class="card">
-  <p style="margin-top:0">Every area of the record meets the others at three places. <b>The Hecke quadratic</b> <span class="mono">X² − λX + q</span>:
+  <p style="margin-top:0">Every area of the record meets the others at four places. <b>The Hecke quadratic</b> <span class="mono">X² − λX + q</span>:
   a prime's Hecke operator, a black hole's horizon equation, a factor of a code's zeta function, the potential of the M-theory vacuum.
   <b>The rapidity</b> <span class="mono">½ log q</span>: the photon's stretch, the gauge coupling, the touch of a prime's hole, the length of its
   orbit. <b>The table</b> <span class="mono">PGL₂(ℤ)\ℍ</span>: the billiard near a singularity, where the Hecke wave lives and where every hole
-  sits as a torus. ζ and its L-functions are where the lines land. Hover a link for the Lean statements that make it; click an area to open
+  sits as a torus. <b>The inversion</b> <span class="mono">u ↦ u⁻¹</span>: Turok's sheet swap, the exchange of a hole's two horizons, the
+  Frobenius swap, the bit of the codes and the twist that makes Golay; its links are the path from the sheet swap to the codes,
+  and, on the modulus, to the Frey curve of a + b = c, abc, Beal and the phases the transcendence statements are about.
+  ζ and its L-functions are where the lines land. Hover a link for the Lean statements that make it; click an area to open
   its page.</p>
   <svg id="map-svg" viewBox="0 0 1000 670"></svg>
   <p class="note" id="mapnote"></p>
@@ -200,7 +251,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const A = {}; D.areas.forEach(a => A[a.k] = a);
 const title = k => A[k] ? A[k].t : D.hubs[k].t;
-const st = x => x.open ? '<span class="bad">open</span>' : '<span class="ok">closed in Lean</span>';
+const st = x => x.open ? '<span class="bad">open</span>' : '<span class="ok">closed in Lean</span>' + (x.since ? ' <span class="muted">(built after the statement graph)</span>' : '');
 function box(k) { const [x, y] = D.pos[k]; return {x, y, w: Math.max(k === 'zeta' ? 230 : 180, A[k].t.length * 7.6 + 24), h: k === 'zeta' ? 56 : 52}; }
 function draw() {
   let s = '';

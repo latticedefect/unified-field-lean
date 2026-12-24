@@ -1650,3 +1650,9 @@ Vendor.Whole.Dec23.QueensKerr.CellRotations	Vendor/Whole/Dec23/QueensKerr/CellRo
 Vendor.Whole.Dec23.QueensKerr.IcosianHecke	Vendor/Whole/Dec23/QueensKerr/IcosianHecke.lean		.			
 Vendor.Whole.Dec23.QueensKerr.IcosianLevels	Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean		.			
 Vendor.Whole.Dec23.QueensKerr.IcosianCurve	Vendor/Whole/Dec23/QueensKerr/IcosianCurve.lean		.			
+Vendor.Whole.Dec24.InversionPath.HoleJoin	Vendor/Whole/Dec24/InversionPath/HoleJoin.lean		.			
+Vendor.Whole.Dec24.InversionPath.SheetStep	Vendor/Whole/Dec24/InversionPath/SheetStep.lean		.			
+Vendor.Whole.Dec24.InversionPath.CodeJoin	Vendor/Whole/Dec24/InversionPath/CodeJoin.lean		.			
+Vendor.Whole.Dec24.InversionPath.TwistJoin	Vendor/Whole/Dec24/InversionPath/TwistJoin.lean		.			
+Vendor.Whole.Dec24.InversionPath.ArithJoin	Vendor/Whole/Dec24/InversionPath/ArithJoin.lean		.			
+Vendor.Whole.Dec24.InversionPath.Path	Vendor/Whole/Dec24/InversionPath/Path.lean		.			
