@@ -1,0 +1,46 @@
+{
+ "unit": "rh_jensen",
+ "folder": "JensenHyperbolic",
+ "module_dir": "Vendor/Whole/Dec24/JensenHyperbolic",
+ "intake_dir": "intake/raw/plans_2026-12-24/rh_jensen",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "R1-17",
+    "title": "Pólya: RH gives every Jensen polynomial of Ξ hyperbolic (the input of rh_of_jensen_hyperbolic, never derived)",
+    "kind": "discharge",
+    "joins": "The JensenClosed route (RH.Hammer.JensenClosed.RH.Jensen: jensenPoly, Hyperbolic, the Turán inequalities already proved from phi_logConcave) with the proved root. This is the classical Laguerre–Pólya direction: Ξ real entire of order 1 with real zeros, so in the Laguerre–Pólya class, so its Jensen polynomials are hyperbolic.",
+    "uses": [
+     {
+      "name": "RH.Hammer.JensenClosed.RH.Jensen.rh_of_jensen_hyperbolic",
+      "path_line": "Theorems/Thm_RH_Hammer_JensenClosed_RH_Jensen_rh_of_jensen_hyperbolic.lean (theorem line)",
+      "signature": "theorem rh_of_jensen_hyperbolic (h : ∀ d, 1 ≤ d → Hyperbolic (jensenPoly d 0)) : _root_.RiemannHypothesis"
+     },
+     {
+      "name": "RH.Hammer.JensenClosed.RH.Jensen.jensen_two_hyperbolic_of_phiLogConcave",
+      "path_line": "Theorems/Thm_RH_Hammer_JensenClosed_RH_Jensen_jensen_two_hyperbolic_of_phiLogConcave.lean:22",
+      "signature": "theorem jensen_two_hyperbolic_of_phiLogConcave (hq : PhiLogConcave) (n : ℕ) : Hyperbolic (jensenPoly 2 n)"
+     }
+    ],
+    "proposed_lean": "theorem RH.JensenFill.jensen_hyperbolic (d n : ℕ) (hd : 1 ≤ d) : RH.Hammer.JensenClosed.RH.Jensen.Hyperbolic (RH.Hammer.JensenClosed.RH.Jensen.jensenPoly d n) := by\n  -- Ξ(√z) has real nonpositive zeros (RH via XiHub.riemannHypothesis_iff_xiLine_real_zeros), genus 0 in z (Hadamard: Thesis.Xi.xiFactor_multipliableLocallyUniformlyOn), so Ξ is Laguerre–Pólya;\n  -- the derivatives of an LP function are LP, and Jensen polynomials of LP functions are hyperbolic (Pólya–Schur)\n  sorry",
+    "imports": [
+     "Theorems.Thm_RH_Hammer_JensenClosed_RH_Jensen_rh_of_jensen_hyperbolic",
+     "Vendor.Whole.Nov01.ConnectLeeyang.XiHub",
+     "Theorems.Thm_RH_riemann_hypothesis"
+    ],
+    "imports_built": true,
+    "proof_plan": "Hadamard product of Ξ (the tree has xiFactor products), real zeros from RH, the Laguerre–Pólya closure under differentiation, then Jensen hyperbolicity via the Pólya–Schur multiplier sequence. The tree has the d = 2 case (Turán) unconditionally.",
+    "size": "substantial",
+    "already_searched": "grep 'rh_of_jensen_hyperbolic\\|jensen_hyperbolic_of_rh\\|hyperbolic_of_rh': only the door and WiringAuto. grep -c 'Jensen\\|jensen' among TieOut theorems: 0, so TieOut never derived this door's input.",
+    "value": "Proves the Jensen-polynomial form of RH (Griffin–Ono–Rolen–Zagier's setting) in the record's own objects. It is one of several one-way doors whose input follows from RH but was never derived."
+   },
+   "check": {
+    "id": "R1-17",
+    "verdict": "keep",
+    "reason": "The definitions are the Griffin–Ono–Rolen–Zagier normalisation: γ(m) = 4·b m·m!/(2m)! and jensenPoly d n = Σ_j C(d,j) γ(n+j) X^j (Definitions/Def_RH_Jensen_JensenHardyCollapse.lean:104, 118). Hyperbolic means every complex root is real (:132). By Pólya, RH holds exactly when J^{d,n} is hyperbolic for all d and n, so the statement is true. It is non-vacuous for d ≥ 1. The door rh_of_jensen_hyperbolic is the converse at n = 0. TieOut imports the Jensen stubs but ties none of them. Substantial: Laguerre–Pólya closure and multiplier sequences are not in the tree. The tree has only d = 2 (Turán) from PhiLogConcave."
+   },
+   "slice": "R1-proved-hypotheses"
+  }
+ ],
+ "checker_missed_notes": {}
+}

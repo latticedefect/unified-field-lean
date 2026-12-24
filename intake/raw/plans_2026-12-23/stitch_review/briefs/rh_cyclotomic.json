@@ -1,0 +1,507 @@
+{
+ "unit": "rh_cyclotomic",
+ "folder": "CyclotomicStitch",
+ "module_dir": "Vendor/Whole/Dec24/CyclotomicStitch",
+ "intake_dir": "intake/raw/plans_2026-12-24/rh_cyclotomic",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "R3-04",
+    "title": "ζ of ℚ(ζ_N) with the places over N removed is ∏_{χ mod N} L(χ,s); ERH(ℚ(ζ_N)) ⇔ GRH(mod N), both directions",
+    "kind": "join",
+    "joins": "Mathlib's NumberField.dedekindZeta (CyclotomicField N ℚ) with Mathlib's DirichletCharacter.LFunction, through OpenAI's Euler product over finite places and our CountJoin; then OpenAI's ERH (fc_of_openai) and grh-compact's GRH (New.grh) meet at every cyclotomic field: grh-compact alone gives ERH for ℚ(ζ_N), and OpenAI's Dedekind theorem gives GRH a route that uses neither Hecke characters nor Artin L",
+    "uses": [
+     {
+      "name": "OAI.NumberTheory.Transcendence.Artin.Dedekind.euler",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/Transcendence/Arith/Artin/AnalyticDedekind.lean:139",
+      "signature": "theorem euler (hs : 1 < s.re) : HasProd (fun v : FinPlace K => (1 - weight K s v.asIdeal)⁻¹) (dedekindZeta K s)"
+     },
+     {
+      "name": "RH.ShtukaRH.dedekindZeta_hasProd_gaussLocal (template, N = 4)",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:472",
+      "signature": "theorem dedekindZeta_hasProd_gaussLocal {s : ℂ} (hs : 1 < s.re) : HasProd (fun p : Nat.Primes => gaussLocal p s) (NumberField.dedekindZeta K s)"
+     },
+     {
+      "name": "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd",
+      "path_line": ".lake/packages/mathlib/Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean:291",
+      "signature": "theorem inertiaDeg_eq_of_not_dvd (hm : ¬ p ∣ m) : inertiaDeg P ℤ = orderOf (p : ZMod m)"
+     },
+     {
+      "name": "IsCyclotomicExtension.Rat.ramificationIdx_eq_of_not_dvd",
+      "path_line": ".lake/packages/mathlib/Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean:311",
+      "signature": "theorem ramificationIdx_eq_of_not_dvd (hm : ¬ p ∣ m) : ramificationIdx P ℤ = 1"
+     },
+     {
+      "name": "DirichletCharacter.LSeries_eulerProduct_hasProd",
+      "path_line": ".lake/packages/mathlib/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean:112",
+      "signature": "theorem DirichletCharacter.LSeries_eulerProduct_hasProd {N : ℕ} (χ : DirichletCharacter ℂ N) (hs : 1 < s.re) : HasProd (fun p : Primes ↦ (1 - χ p * (p : ℂ) ^ (-s))⁻¹) (L ↗χ s)"
+     },
+     {
+      "name": "RH.ERHBridge.ERHBridge.eqOn_compl_one",
+      "path_line": "Vendor/Whole/Dec14/ERHBridge/ERHBridge.lean:160",
+      "signature": "theorem eqOn_compl_one (g Z W : ℂ → ℂ) (hZ : DifferentiableOn ℂ Z {1}ᶜ) (hZg : ∀ s : ℂ, 1 < s.re → Z s = g s) (hW : DifferentiableOn ℂ W {1}ᶜ) (hWg : ∀ s : ℂ, 1 < s.re → W s = g s) : Set.EqOn Z W {1}ᶜ"
+     },
+     {
+      "name": "RH.ERHBridge.fc_of_openai",
+      "path_line": "Vendor/Whole/Dec14/ERHBridge/ERHBridge.lean:251",
+      "signature": "theorem fc_of_openai (K : Type) [Field K] [NumberField K] : FC.ERH.ExtendedRiemannHypothesis K"
+     },
+     {
+      "name": "RH.DedekindLine.exists_continuation",
+      "path_line": "Vendor/Whole/Dec16/DedekindLine/DedekindLine.lean:369",
+      "signature": "theorem exists_continuation (K : Type) [Field K] [NumberField K] : ∃ Z : ℂ → ℂ, DifferentiableOn ℂ Z {1}ᶜ ∧ (∀ s : ℂ, 1 < s.re → Z s = _root_.NumberField.dedekindZeta K s) ∧ ∀ s : ℂ, 1 ≤ s.re → s ≠ 1 → Z s ≠ 0"
+     },
+     {
+      "name": "New.zeros_on_line",
+      "path_line": "Ports/GrhCompact/New/Main.lean:194",
+      "signature": "lemma New.zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : DirichletLZerosOnLine"
+     },
+     {
+      "name": "New.grh",
+      "path_line": "Ports/GrhCompact/New/Main.lean:174",
+      "signature": "lemma New.grh : DirichletLNonvanishingRightOfHalf"
+     },
+     {
+      "name": "RH.OpenAIERH.DirichletCriticalLine",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHNodes.lean:29",
+      "signature": "def DirichletCriticalLine : Prop := ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/CyclotomicZeta/CyclotomicZeta.lean, namespace RH.CyclotomicZeta\nopen NumberField IsDedekindDomain\nvariable (N : ℕ) [NeZero N]\n\n/-- the Euler product of ζ_{ℚ(ζ_N)} without the places over N -/\ntheorem hasProd_omit_eq_prod_LFunction {s : ℂ} (hs : 1 < s.re) :\n    HasProd (fun v : HeightOneSpectrum (𝓞 (CyclotomicField N ℚ)) =>\n        if (Ideal.absNorm (v.asIdeal.under ℤ)).Coprime N then (1 - (Ideal.absNorm v.asIdeal : ℂ) ^ (-s))⁻¹ else 1)\n      (∏ χ : DirichletCharacter ℂ N, DirichletCharacter.LFunction χ s)\n\ntheorem fc_cyclotomic_of_dirichletCriticalLine (h : RH.OpenAIERH.DirichletCriticalLine) :\n    RH.ERHBridge.FC.ERH.ExtendedRiemannHypothesis (CyclotomicField N ℚ)\n\ntheorem dirichletCriticalLine_of_fc_cyclotomic\n    (h : ∀ (N : ℕ) [NeZero N], RH.ERHBridge.FC.ERH.ExtendedRiemannHypothesis (CyclotomicField N ℚ)) :\n    RH.OpenAIERH.DirichletCriticalLine\n\n/-- ERH for every cyclotomic field from grh-compact alone -/\ntheorem fc_cyclotomic_grhCompact : RH.ERHBridge.FC.ERH.ExtendedRiemannHypothesis (CyclotomicField N ℚ) :=\n  fc_cyclotomic_of_dirichletCriticalLine N (New.zeros_on_line New.grh)\n\n/-- GRH from OpenAI's Dedekind theorem through the cyclotomic fields (no Hecke, no Artin) -/\ntheorem dirichletCriticalLine_dedekind_openai : RH.OpenAIERH.DirichletCriticalLine :=\n  dirichletCriticalLine_of_fc_cyclotomic fun N _ => RH.ERHBridge.fc_of_openai (CyclotomicField N ℚ)",
+    "imports": [
+     "Vendor.Whole.Dec16.ShtukaRH.ShtukaRH",
+     "Vendor.Whole.Dec16.DedekindLine.DedekindLine",
+     "Vendor.Whole.Dec12.OpenaiErh.CountJoin",
+     "OAI.NumberTheory.Transcendence.Arith.Artin.AnalyticDedekind",
+     "Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal",
+     "New.Main"
+    ],
+    "imports_built": true,
+    "proof_plan": "Generalise ShtukaRH §3 from N = 4. (1) From Dedekind.euler (or Dedekind.excise with the finite set of places over N) regroup by the rational prime below (ShtukaRH.primeBelow, fiberEquiv, HasProd.sigma). (2) For p ∤ N: the places over p are φ(N)/f of norm p^f, f = orderOf (p : ZMod N), e = 1 (inertiaDeg_eq_of_not_dvd, ramificationIdx_eq_of_not_dvd, Ideal.ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn as in ShtukaRH.gauss_splitting), so the local factor is (1 − p^{−fs})^{−φ(N)/f}. (3) Character identity ∏_{χ mod N}(1 − χ(a)X) = (1 − X^f)^{φ(N)/f}, f = orderOf a: χ ↦ χ(a) maps the dual group onto the f-th roots of unity with fibres of size φ(N)/f (MulChar duality; CountJoin.mass_eq_charSum uses the same orthogonality), and ∏_{ζ^f=1}(1 − ζX) = 1 − X^f. (4) For p ∣ N every χ(p) = 0 and the omitted factor is 1. HasProd.unique with ∏_χ of LSeries_eulerProduct_hasProd (HasProd.prod over the finite character group). (5) Both directions: E(s) := ∏ᶠ over places over N of (1 − Nv^{−s}) is entire and nonzero for Re s > 0; Z·E = ∏_χ L(χ,·) on Re s > 1, both holomorphic on ℂ∖{1}, so equal there by eqOn_compl_one; a strip zero of Z gives a zero of some L(χ,·) (direction a, DirichletCriticalLine), and a strip zero of L(χ,·) gives Z = 0 for the continuation from exists_continuation (direction b).",
+    "size": "substantial",
+    "already_searched": "grep -rln 'dedekindZeta' --include='*.lean' --exclude-dir=.lake . (hits: ShtukaRH N = 4 only for a cyclotomic factorisation; DedekindLine; ERHBridge; NFVonKoch; golden/masullo intake; AlpogeZeros port); grep 'dedekindZeta_eq_gaussLFun\\|dedekindZeta_cyclotomicField_four' (N = 4 only); OAI's Orders.lean cyclic_order factors orders of OAI's CFT Artin L, not Mathlib's LFunction; no theorem relates dedekindZeta (CyclotomicField N ℚ) to DirichletCharacter.LFunction for general N.",
+    "value": "Turns the ℚ(i) case into every cyclotomic field. It is a two-way join of OpenAI's ERH and grh-compact's GRH on one identity of Mathlib objects: ERH for all abelian-over-ℚ cyclotomic fields from Alpöge's proof alone, and a fourth OpenAI route to GRH."
+   },
+   "check": {
+    "id": "R3-04",
+    "verdict": "keep",
+    "reason": "Not in the tree: dedekindZeta of a cyclotomic field is factored only at N = 4 (ShtukaRH.dedekindZeta_eq_gaussLFun). Searched Vendor, intake, Ports/OpenaiErh and Ports/AlpogeZeros for dedekindZeta together with LFunction or CyclotomicField. The cited names and signatures match: Artin.Dedekind.euler at AnalyticDedekind.lean:139 is public and ShtukaRH already uses it, and inertiaDeg_eq_of_not_dvd and ramificationIdx_eq_of_not_dvd need [NeZero m] [IsCyclotomicExtension {m} ℚ K] P [LiesOver]. Mathlib gives NumberField (CyclotomicField n K) and IsCyclotomicExtension {n} ℚ (CyclotomicField n ℚ) as instances for every n. The `if` on Nat.Coprime is decidable. The identity is true: characters mod N vanish at p | N, ∏_χ(1 − χ(p)X) = (1 − X^f)^{φ(N)/f}, there are g = φ(N)/f places of norm p^f, and e = 1. Both directions work by eqOn_compl_one, because E(s) = ∏_{v|N}(1 − Nv^{-s}) is entire and nonzero on Re s > 0. One wording fix: the 'grh-compact alone' theorem still uses OpenAI's Euler-product lemma Dedekind.euler, though none of OpenAI's ERH theorems. All imports are built and none is off limits."
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-03",
+    "title": "OpenAI's Artin L of the cyclotomic Galois character of χ is L(χ,s): the Artin route to Dirichlet GRH (the 'third way' of STATE line 105)",
+    "kind": "join",
+    "joins": "OpenAI's Artin objects (HasArtinEulerFactors, IsLFunction, ArtinCriticalStrip, artinCriticalStrip_of_criticalLine) with Mathlib's DirichletCharacter.LFunction, through our CountJoin Frobenius dictionary on ℚ(ζ_N) (isFrob_iff / galEquivZMod_eq_of_frob). It gives DirichletCriticalLine from OpenAI's Artin corollary, independent of heckeOfDirichlet",
+    "uses": [
+     {
+      "name": "RH.OpenAIERH.artinCriticalStrip_of_criticalLine",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHNodes.lean:54",
+      "signature": "theorem artinCriticalStrip_of_criticalLine (h : CriticalLine) : ArtinCriticalStrip"
+     },
+     {
+      "name": "RH.OpenAIERH.dedekindZeta_criticalLine",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHNodes.lean:44",
+      "signature": "theorem dedekindZeta_criticalLine : CriticalLine"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.HasArtinEulerFactors",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/EulerFactors.lean:126",
+      "signature": "structure HasArtinEulerFactors (ρ : Representation ℂ Gal(F/K) V) (D : FinitePrime K → ℂ → ℂ) : Prop where exists_prime (v) : ∃ w : FinitePrime F, w.asIdeal.LiesOver v.asIdeal; exists_frobenius (w) : ∃ g : Gal(F/K), IsArithFrobAt (𝓞 K) g w.asIdeal; formula (v w hw g hg) : ∃ h : ∀ x ∈ inertiaInvariants ρ w, ρ g x ∈ inertiaInvariants ρ w, ∀ s : ℂ, D v s = LinearMap.det (1 - ((v.asIdeal.absNorm : ℂ) ^ (-s)) • (ρ g).restrict h)"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.ArtinCriticalStrip",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/EulerFactors.lean:139",
+      "signature": "def ArtinCriticalStrip : Prop := ∀ (K F : Type) [Field K] [Field F] [NumberField K] [NumberField F] [Algebra K F] [IsGalois K F] (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (ρ : Representation ℂ Gal(F/K) V), ∃ D, HasArtinEulerFactors ρ D ∧ ∀ S, ∃ L, IsLFunction D S L ∧ RegularOffCriticalLine L"
+     },
+     {
+      "name": "RH.OpenAIERH.Join.galEquivZMod_eq_of_frob",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/CountJoin.lean:71",
+      "signature": "theorem galEquivZMod_eq_of_frob (p : Nat.Primes) (hp : Nat.Coprime p N) (v : FinPlace (Kc N)) (hv : v.resPrime = p) (g : Gal(Kc N/ℚ)) (h : ∀ x : 𝓞 (Kc N), g • x - x ^ v.resPrime.val ∈ v.asIdeal) : IsCyclotomicExtension.Rat.galEquivZMod N (Kc N) g = unitOf N p hp"
+     },
+     {
+      "name": "Ideal.card_inertia_eq_ramificationIdxIn",
+      "path_line": ".lake/packages/mathlib/Mathlib/NumberTheory/RamificationInertia/Galois.lean:317",
+      "signature": "lemma card_inertia_eq_ramificationIdxIn [IsDomain R] [IsDomain S] [Module.Finite R S] [Flat R S] (p : Ideal R) (P : Ideal S) [P.LiesOver p] [p.IsPrime] [P.IsPrime] [PerfectField p.ResidueField] : Nat.card (P.inertia G) = Ideal.ramificationIdxIn p S"
+     },
+     {
+      "name": "IsCyclotomicExtension.Rat.ramificationIdxIn_eq_of_not_dvd",
+      "path_line": ".lake/packages/mathlib/Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean:336",
+      "signature": "theorem ramificationIdxIn_eq_of_not_dvd (hm : ¬ p ∣ m) : 𝒑.ramificationIdxIn (𝓞 K) = 1"
+     },
+     {
+      "name": "RH.OpenAIERH.dirichletCriticalLine_of_heckeCriticalStrip (template for the L = L(χ) step)",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHDoors.lean:149",
+      "signature": "theorem dirichletCriticalLine_of_heckeCriticalStrip (hH : HeckeCriticalStrip) (hC : HeckeOfDirichlet) : DirichletCriticalLine"
+     },
+     {
+      "name": "RH.OpenAIERH.primeEquiv",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHDoors.lean:99",
+      "signature": "def primeEquiv : FinitePrime ℚ ≃ Nat.Primes"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/ArtinDirichlet/ArtinDirichlet.lean, namespace RH.OpenAIERH.Join\nvariable (N : ℕ) [NeZero N]\n\n/-- χ as a one-dimensional representation of Gal(ℚ(ζ_N)/ℚ) ≃ (ℤ/N)ˣ -/\nnoncomputable def galRep (χ : DirichletCharacter ℂ N) : Representation ℂ Gal(Kc N/ℚ) ℂ where\n  toFun g := (χ ((IsCyclotomicExtension.Rat.galEquivZMod N (Kc N) g : (ZMod N)ˣ) : ZMod N)) • LinearMap.id\n  map_one' := by simp\n  map_mul' g h := by ext; simp [map_mul, mul_comm]\n\ntheorem artinEulerFactor_galRep (χ : DirichletCharacter ℂ N) {D : RH.OpenAIERH.FinitePrime ℚ → ℂ → ℂ}\n    (hD : RH.OpenAIERH.HasArtinEulerFactors (galRep N χ) D) (v : RH.OpenAIERH.FinitePrime ℚ) (s : ℂ)\n    (hv : IsUnit ((Ideal.absNorm v.asIdeal : ℕ) : ZMod N)) :\n    D v s = 1 - χ ((Ideal.absNorm v.asIdeal : ℕ) : ZMod N) * (Ideal.absNorm v.asIdeal : ℂ) ^ (-s)\n\ntheorem dirichletCriticalLine_of_artinCriticalStrip (hA : RH.OpenAIERH.ArtinCriticalStrip) :\n    RH.OpenAIERH.DirichletCriticalLine\n\ntheorem dirichletCriticalLine_artin : RH.OpenAIERH.DirichletCriticalLine :=\n  dirichletCriticalLine_of_artinCriticalStrip\n    (RH.OpenAIERH.artinCriticalStrip_of_criticalLine RH.OpenAIERH.dedekindZeta_criticalLine)",
+    "imports": [
+     "Vendor.Whole.Dec12.OpenaiErh.CountJoin",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHDoors",
+     "Mathlib.NumberTheory.RamificationInertia.Galois",
+     "Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal"
+    ],
+    "imports_built": true,
+    "proof_plan": "artinEulerFactor_galRep: w from hD.exists_prime v, g from hD.exists_frobenius w. Inertia at w is trivial for p ∤ N (card_inertia_eq_ramificationIdxIn over ℤ with G = Gal(Kc N/ℚ), Algebra.IsInvariant ℤ (𝓞 (Kc N)) Gal as used in CountJoin.isFrob_iff, ramificationIdxIn_eq_of_not_dvd = 1), so inertiaInvariants (galRep N χ) w = ⊤. The restriction is multiplication by c = χ(galEquivZMod g) on a 1-dimensional space, so det(1 − z • c • id) = 1 − z c (LinearMap.det_smul, finrank ⊤ = 1). IsArithFrobAt (𝓞 ℚ) g w gives the ∀x form with exponent Nat.card (𝓞 ℚ ⧸ v) = absNorm v = p (as in ERHDoors.absNorm_prime / primeEquiv), so galEquivZMod_eq_of_frob gives c = χ(p). dirichletCriticalLine_of_artinCriticalStrip: apply hA ℚ (Kc N) ℂ (galRep N χ) with S = the primes dividing N (the Finset hfin.toFinset from the Hecke door). The rest of the Hecke door is copied verbatim: Euler factors match Mathlib's at every prime, L = L(χ,·) on Re > 1, hence near every point of ℂ∖{1} (meromorphicOrderAt = ⊤), then RegularOffCriticalLine at an off-line strip zero is a contradiction.",
+    "size": "short",
+    "already_searched": "grep -rln 'HasArtinEulerFactors\\|ArtinCriticalStrip\\|artinCriticalStrip' Vendor Theorems Solutions (only ERHDefs/ERHNodes abbrevs, ShtukaWire.strips_of_criticalLine, GeneralSeat.artin which restates the strip for every ρ); no theorem evaluates an OpenAI Artin Euler factor at a Dirichlet character; find intake/raw -iname 'FormalConjectures*' and grep IsPrimitive in Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis: OpenAI's own primitive-character GRH file is not on disk.",
+    "value": "Writes the 'third way' STATE line 105 describes, on our objects: OpenAI's Artin corollary at ℚ(ζ_N)/ℚ gives Dirichlet GRH. This joins OpenAI's Artin L layer to Mathlib's Dirichlet L, which no theorem does now, and it reuses our CountJoin Frobenius dictionary."
+   },
+   "check": {
+    "id": "R3-03",
+    "verdict": "fix",
+    "reason": "The math is right and the join is new: in Vendor, HasArtinEulerFactors appears only in the ERHDefs abbrev, ERHNodes, ShtukaWire and GeneralSeat.artin. As written the statement does not elaborate: HasArtinEulerFactors needs [IsGalois ℚ (Kc N)], and Mathlib has no such instance. IsCyclotomicExtension.isGalois is a theorem, not an instance (Mathlib Cyclotomic/Basic.lean:565), and CountJoin supplies it only by a local `have`. The fix adds an instance. Two notes for the proof: IsArithFrobAt here is over 𝓞 ℚ, not ℤ as in CountJoin.isArithFrobAt_iff, so its exponent Nat.card (𝓞 ℚ ⧸ w.under) has to be rewritten to w.resPrime.val through LiesOver and absNorm before galEquivZMod_eq_of_frob applies. OpenAI's HasArtinEulerFactors.unique (Uniqueness.lean:23) is available. All imports are built.",
+    "corrected_lean": "-- Vendor/Whole/Dec23/ArtinDirichlet/ArtinDirichlet.lean, namespace RH.OpenAIERH.Join\nvariable (N : ℕ) [NeZero N]\n\ninstance instGaloisKc : IsGalois ℚ (Kc N) := IsCyclotomicExtension.isGalois {N} ℚ (Kc N)\n\n/-- χ as a one-dimensional representation of Gal(ℚ(ζ_N)/ℚ) ≃ (ℤ/N)ˣ -/\nnoncomputable def galRep (χ : DirichletCharacter ℂ N) : Representation ℂ Gal(Kc N/ℚ) ℂ where\n  toFun g := (χ ((IsCyclotomicExtension.Rat.galEquivZMod N (Kc N) g : (ZMod N)ˣ) : ZMod N)) • LinearMap.id\n  map_one' := by simp\n  map_mul' g h := by ext; simp [map_mul, mul_comm]\n\ntheorem artinEulerFactor_galRep (χ : DirichletCharacter ℂ N) {D : RH.OpenAIERH.FinitePrime ℚ → ℂ → ℂ}\n    (hD : RH.OpenAIERH.HasArtinEulerFactors (galRep N χ) D) (v : RH.OpenAIERH.FinitePrime ℚ) (s : ℂ)\n    (hv : IsUnit ((Ideal.absNorm v.asIdeal : ℕ) : ZMod N)) :\n    D v s = 1 - χ ((Ideal.absNorm v.asIdeal : ℕ) : ZMod N) * (Ideal.absNorm v.asIdeal : ℂ) ^ (-s)\n\ntheorem dirichletCriticalLine_of_artinCriticalStrip (hA : RH.OpenAIERH.ArtinCriticalStrip) :\n    RH.OpenAIERH.DirichletCriticalLine\n\ntheorem dirichletCriticalLine_artin : RH.OpenAIERH.DirichletCriticalLine :=\n  dirichletCriticalLine_of_artinCriticalStrip\n    (RH.OpenAIERH.artinCriticalStrip_of_criticalLine RH.OpenAIERH.dedekindZeta_criticalLine)",
+    "corrected_imports": [
+     "Vendor.Whole.Dec12.OpenaiErh.CountJoin",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHDoors",
+     "Mathlib.NumberTheory.RamificationInertia.Galois",
+     "Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal",
+     "Mathlib.NumberTheory.Cyclotomic.Basic"
+    ]
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-02",
+    "title": "OpenAI's HeckeNonvanishing and ArtinNonvanishing as theorems (proved only inside a private theorem now)",
+    "kind": "discharge",
+    "joins": "OpenAI's Transcendence-library L-functions (CFT.Hecke K .L S, Artin qbar (GK K) .complexL S) with their Theorem 1.1. The two Props are proved only as a `have` inside the private criticalStrips_of_criticalLine",
+    "uses": [
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.HeckeNonvanishing",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Nonvanishing.lean:24",
+      "signature": "def HeckeNonvanishing : Prop := ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (χ : CFT.Hecke K) (S : Finset (FinPlace K)) (s : ℂ), 0 < s.re → s.re < 1 → s.re ≠ 1 / 2 → χ.L S s ≠ 0"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.ArtinNonvanishing",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Nonvanishing.lean:30",
+      "signature": "def ArtinNonvanishing : Prop := ∀ (K : IntermediateField ℚ ℂ) [NumberField K] (ρ : Artin qbar (GK K)) (S : Finset (FinPlace K)) (s : ℂ), 0 < s.re → s.re < 1 → s.re ≠ 1 / 2 → ρ.complexL S s ≠ 0"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.heckeNonvanishing_of_trivial",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Orders.lean:90",
+      "signature": "public theorem heckeNonvanishing_of_trivial [Existence] (h : ∀ (F : IntermediateField ℚ ℂ) [NumberField F] (s : ℂ), 0 < s.re → s.re < 1 → s.re ≠ 1 / 2 → (1 : Hecke F).L ∅ s ≠ 0) : HeckeNonvanishing   [section variables [ComplexTheory] [Thesis.LTheory.{0}] [Reciprocity]]"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.artinNonvanishing_of_hecke",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Orders.lean:107",
+      "signature": "public theorem artinNonvanishing_of_hecke [Thesis.LTheory.{0}] [Reciprocity] [ComplexTheory] (h : HeckeNonvanishing) : ArtinNonvanishing"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.classFieldTheory",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/ClassFieldTheory.lean:23",
+      "signature": "public theorem OAI.NumberTheory.ExtendedRiemannHypothesis.classFieldTheory : CFT.Full"
+     },
+     {
+      "name": "OAI.NumberTheory.Transcendence.Arith.Thesis.assemblyStepLTheory / OAI.NumberTheory.Transcendence.Artin.Euler.theory",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/Transcendence/Arith/Thesis/LTheory.lean:65",
+      "signature": "theorem Thesis.assemblyStepLTheory : Thesis.LTheory;  (AnalyticContinuation.lean:131) theorem theory : ComplexTheory"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean:16",
+      "signature": "theorem dedekindZeta_criticalLine : ∀ (K : Type) [Field K] [NumberField K], ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g 1 ≠ 0 ∧ (∀ s : ℂ, 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧ (∀ s : ℂ, 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2)"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/OaiNonvanishing/OaiNonvanishing.lean, namespace RH.OpenAIERH\nopen OAI.NumberTheory.ExtendedRiemannHypothesis OAI.NumberTheory.Transcendence Arith in\ntheorem heckeNonvanishing : HeckeNonvanishing := by\n  let := classFieldTheory\n  let := Thesis.assemblyStepLTheory.{0}\n  let := Artin.Euler.theory\n  refine heckeNonvanishing_of_trivial ?_\n  intro F inst s hlo hhi hoff\n  have hs : s ≠ 1 := by rintro rfl; exact lt_irrefl _ hhi\n  obtain ⟨g, hg₁, hg₂, hg₃, hline⟩ := OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine F\n  have hg : IsContinuation F g := ⟨hg₁, hg₂, hg₃⟩\n  rw [← hg.meromorphicZeta_eq_L, Ne, meromorphicZeta_zero_iff hs]\n  exact fun hz => hoff (hline s hlo hhi hz)\n\nopen OAI.NumberTheory.ExtendedRiemannHypothesis OAI.NumberTheory.Transcendence Arith in\ntheorem artinNonvanishing : ArtinNonvanishing := by\n  let := classFieldTheory\n  let := Thesis.assemblyStepLTheory.{0}\n  let := Artin.Euler.theory\n  exact artinNonvanishing_of_hecke heckeNonvanishing",
+    "imports": [
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Main",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.Orders",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.ClassFieldTheory",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.Trivial",
+     "OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory",
+     "OAI.NumberTheory.Transcendence.Arith.Artin.AnalyticContinuation"
+    ],
+    "imports_built": true,
+    "proof_plan": "The body of OpenAI's private criticalStrips_of_criticalLine (CriticalStrip.lean:21-32), with dedekindZeta_criticalLine in place of h. All lemmas used are public, and all imports are built.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'HeckeNonvanishing\\|ArtinNonvanishing' --include='*.lean' --exclude-dir=.lake . (definitions and private/internal uses in Ports/OpenaiErh only).",
+    "value": "Exports OpenAI's zero-freeness for their own CFT Hecke and Artin L-functions, the form the record needs to stitch their Transcendence library's L-functions (CFT.Hecke, euler_asHecke) to anything else."
+   },
+   "check": {
+    "id": "R3-02",
+    "verdict": "keep",
+    "reason": "Searched: HeckeNonvanishing and ArtinNonvanishing are proved only as the `have hH` inside OpenAI's private criticalStrips_of_criticalLine (CriticalStrip.lean:21-32). Every lemma it uses is public in a module: heckeNonvanishing_of_trivial [Existence] and artinNonvanishing_of_hecke (Orders.lean:90, 107); classFieldTheory : CFT.Full; Thesis.assemblyStepLTheory (an @[expose] public section); Artin.Euler.theory (AnalyticContinuation.lean:131); IsContinuation.meromorphicZeta_eq_L (Zeta/Trivial.lean, public section); meromorphicZeta_zero_iff and IsContinuation (DedekindZeta.lean, public). Main.lean, where dedekindZeta_criticalLine lives, is not a module. The `let :=` instance pattern is OpenAI's own. No name clash with RH.OpenAIERH.heckeNonvanishing. All imports are built."
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-06",
+    "title": "grh-compact's prime-in-a-window lemma gives OpenAI's Chebotarev auxPrime for every cyclotomic field",
+    "kind": "join",
+    "joins": "grh-compact's exists_prime_modEq_one_log_mem (primes ≡ 1 mod M^k in log-windows) with OpenAI's Chebotarev.auxPrime / Primes.Splits on CyclotomicField N ℚ, through Mathlib's cyclotomic ramification lemmas and OpenAI's FinPlace.deg = e·f",
+    "uses": [
+     {
+      "name": "exists_prime_modEq_one_log_mem",
+      "path_line": "Ports/GrhCompact/Lib/Analytic/Primes/AuxiliaryPrimes.lean:69",
+      "signature": "lemma exists_prime_modEq_one_log_mem (M A : ℕ) [NeZero M] (hM : 4 ∣ M) : ∀ᶠ W : ℝ in atTop, ∀ k > 1, M ^ k ≤ W ^ A → ∀ U ∈ Icc W (W ^ A), ∃ p, p.Prime ∧ p ≡ 1 [MOD M ^ k] ∧ .log p ∈ Icc U (U + W)"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Chebotarev",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Chebotarev.lean:24",
+      "signature": "structure Chebotarev (K : Type*) [Field K] [NumberField K] : Prop where band (g : Gal(K/ℚ)) (B : Band) {c : ℝ} : c < B.logLength / Module.finrank ℚ K → ∀ᶠ s in 𝓝[>] (0 : ℝ), c ≤ B.weight s (primeWeight g); auxPrime : ∀ᶠ m : ℝ in atTop, ∃ p : Nat.Primes, m ^ 2 ≤ Real.log p.val ∧ Real.log p.val ≤ 2 * m ^ 2 ∧ Splits K p"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Splits",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/Primes/Frob.lean:49",
+      "signature": "def Splits (p : Nat.Primes) : Prop := ∀ v : FinPlace K, v.resPrime = p → v.deg = 1"
+     },
+     {
+      "name": "OAI.NumberTheory.Transcendence.Arith.FinPlace.deg / e / f",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean:78",
+      "signature": "def e : ℕ := v.asIdeal.ramificationIdx ℤ; def f : ℕ := v.asIdeal.inertiaDeg ℤ; def deg : ℕ := v.e * v.f"
+     },
+     {
+      "name": "IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd / ramificationIdx_eq_of_not_dvd",
+      "path_line": ".lake/packages/mathlib/Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.lean:291",
+      "signature": "theorem inertiaDeg_eq_of_not_dvd (hm : ¬ p ∣ m) : inertiaDeg P ℤ = orderOf (p : ZMod m); theorem ramificationIdx_eq_of_not_dvd (hm : ¬ p ∣ m) : ramificationIdx P ℤ = 1"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/AuxPrimeJoin/AuxPrimeJoin.lean, namespace RH.AuxPrimeJoin\ntheorem splits_cyclotomic_of_modEq_one (N : ℕ) [NeZero N] (p : Nat.Primes) (hp : p.val ≡ 1 [MOD N]) :\n    OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Splits (CyclotomicField N ℚ) p\n\ntheorem auxPrime_cyclotomic_of_grhCompact (N : ℕ) [NeZero N] :\n    ∀ᶠ m : ℝ in Filter.atTop, ∃ p : Nat.Primes,\n      m ^ 2 ≤ Real.log p.val ∧ Real.log p.val ≤ 2 * m ^ 2 ∧\n        OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Splits (CyclotomicField N ℚ) p",
+    "imports": [
+     "Lib.Analytic.Primes.AuxiliaryPrimes",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.Chebotarev",
+     "Vendor.Whole.Dec12.OpenaiErh.CountJoin",
+     "Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal"
+    ],
+    "imports_built": true,
+    "proof_plan": "Apply exists_prime_modEq_one_log_mem (4*N) 1 (dvd_mul_right 4 N), pulled back along m ↦ m² (tendsto_pow_atTop) and intersected with (4N)² ≤ m² eventually. Take k = 2 and U = W = m² ∈ Icc W W. This gives p prime, p ≡ 1 mod (4N)², log p ∈ [m², 2m²]. Then Nat.ModEq.of_dvd gives p ≡ 1 mod N. splits: v.resPrime = p ∤ N (p ≡ 1 mod N with p ∣ N forces N = 1). v.e = 1 by ramificationIdx_eq_of_not_dvd and v.f = orderOf (p : ZMod N) = 1 by inertiaDeg_eq_of_not_dvd, with LiesOver from FinPlace.under_int. Hence deg = 1.",
+    "size": "short",
+    "already_searched": "grep -rn 'auxPrime\\|Primes.Splits\\|exists_prime_modEq_one_log_mem' outside the ports (only an unbuilt upstream copy intake/raw/plans_2026-12-20/bsd_rank/upstream/oai/...); OpenAI's own chebotarev/frobAnalytic are for K : IntermediateField ℚ ℂ, not for the Type CyclotomicField N ℚ.",
+    "value": "A grh-compact theorem proves an OpenAI input (the auxiliary split prime of their Activation step) at every cyclotomic field, on the Type that CountJoin uses, which OpenAI's IntermediateField version does not reach."
+   },
+   "check": {
+    "id": "R3-06",
+    "verdict": "keep",
+    "reason": "Not in the tree. OpenAI's chebotarev (ChebotarevProof.lean:203) works for a Type K but needs FrobAnalytic K, and OpenAI proves frobAnalytic only for K : IntermediateField ℚ ℂ (FrobHecke.lean:22). The signatures match: exists_prime_modEq_one_log_mem (M A) [NeZero M] (hM : 4 ∣ M) at AuxiliaryPrimes.lean:69; Chebotarev.auxPrime and Splits K p := ∀ v, v.resPrime = p → v.deg = 1, with deg = e·f over ℤ. Taking M = 4N, A = 1, k = 2 and U = W = m² gives log p ∈ [m², 2m²] and p ≡ 1 mod N, so p ∤ N, e = 1 and f = orderOf 1 = 1 (Mathlib's not_dvd lemmas need [NeZero m] [IsCyclotomicExtension {m} ℚ K] [P.LiesOver]). All imports are built."
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-07",
+    "title": "grh-compact's endgame prime weight λ(p) = Λ(p)(1 − (p/d))[p ≡ 1 mod M] is 2 log p times OpenAI's Frobenius mass on ℚ(ζ_{Md})",
+    "kind": "join",
+    "joins": "grh-compact's lambdaClass (the weight of the inequality (⋆), New/Endgame/PrimeError) with OpenAI's mass/galPow Frobenius count on ℚ(ζ_{Md}) (CountJoin). √−d ∈ ℚ(ζ_d) for prime d ≡ 3 mod 4, so the non-split condition is a Frobenius class",
+    "uses": [
+     {
+      "name": "lambdaClass",
+      "path_line": "Ports/GrhCompact/New/Endgame/PrimeError.lean:25",
+      "signature": "def lambdaClass ν := @residueClass M 1 ν * (1 - chiK d ν)   [variable (d : ℕ) [Fact d.Prime] (M : ℕ)]"
+     },
+     {
+      "name": "chiK / chiK_eq_legendreSym",
+      "path_line": "Ports/GrhCompact/Lib/General/NumberTheory/QuadField.lean:20",
+      "signature": "def chiK : DirichletCharacter ℤ d := open Calc in quadraticChar _; lemma chiK_eq_legendreSym (n : ℕ) : chiK d n = legendreSym d n"
+     },
+     {
+      "name": "ArithmeticFunction.vonMangoldt.residueClass",
+      "path_line": ".lake/packages/mathlib/Mathlib/NumberTheory/LSeries/PrimesInAP.lean:88",
+      "signature": "noncomputable abbrev residueClass : ℕ → ℝ := {n : ℕ | (n : ZMod q) = a}.indicator (vonMangoldt ·)"
+     },
+     {
+      "name": "RH.OpenAIERH.Join.mass_galPow",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/CountJoin.lean:148",
+      "signature": "theorem mass_galPow (p : Nat.Primes) (hp : Nat.Coprime p N) (g : Gal(Kc N/ℚ)) : mass g p = if g = galPow N (unitOf N p hp) then 1 else 0"
+     },
+     {
+      "name": "RH.OpenAIERH.Join.galPow / unitOf",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/CountJoin.lean:53",
+      "signature": "def galPow : (ZMod N)ˣ ≃* Gal(Kc N/ℚ) := (IsCyclotomicExtension.Rat.galEquivZMod N (Kc N)).symm; def unitOf (p : Nat.Primes) (hp : Nat.Coprime p N) : (ZMod N)ˣ := ZMod.unitOfCoprime p hp"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/NonsplitFrob/NonsplitFrob.lean, namespace RH.NonsplitFrob\ntheorem lambdaClass_eq_mass (d M : ℕ) [Fact d.Prime] [NeZero M] [NeZero (M * d)] (p : Nat.Primes)\n    (hp : Nat.Coprime p (M * d)) :\n    lambdaClass d M p = 2 * Real.log p *\n      ∑ a ∈ Finset.univ.filter (fun a : (ZMod (M * d))ˣ =>\n          ZMod.castHom (dvd_mul_right M d) (ZMod M) a = 1 ∧\n          legendreSym d ((ZMod.castHom (dvd_mul_left d M) (ZMod d) a).val) = -1),\n        OAI.NumberTheory.ExtendedRiemannHypothesis.Primes.mass (RH.OpenAIERH.Join.galPow (M * d) a) p",
+    "imports": [
+     "New.Endgame.PrimeError",
+     "Vendor.Whole.Dec12.OpenaiErh.CountJoin"
+    ],
+    "imports_built": true,
+    "proof_plan": "By mass_galPow the sum is the indicator of unitOf (M*d) p ∈ filter, i.e. of [p ≡ 1 mod M ∧ (p/d) = −1] (ZMod.castHom_apply, legendreSym depends on p mod d). lambdaClass at a prime is vonMangoldt p = log p (ArithmeticFunction.vonMangoldt_apply_prime) times [p ≡ 1 mod M] times (1 − (p/d)) (chiK_eq_legendreSym). With p ∤ d, legendreSym ∈ {1, −1} (legendreSym.eq_one_or_neg_one), so 1 − (p/d) = 2·[(p/d) = −1]. Case split.",
+    "size": "short",
+    "already_searched": "grep -rn 'lambdaClass\\|primeError\\|nonsplitWeight' outside Ports/GrhCompact (none); CountJoin/LevelJoin/GmJoin join OpenAI's count to Alpöge's skeleton Gm (AlpoLevel), not to grh-compact's endgame weight; ExcessJoin joins OpenAI's excess to character sums.",
+    "value": "Identifies the prime quantity of grh-compact's inequality (⋆) with OpenAI's Frobenius mass. grh-compact's unconditional bound eventually_primeError_le_rpow then reads as a one-sided bound on an OpenAI Frobenius count in ℚ(ζ_{Md}), which joins the two proofs' central counts."
+   },
+   "check": {
+    "id": "R3-07",
+    "verdict": "keep",
+    "reason": "The definitions are as cited. lambdaClass d M ν = @residueClass M 1 ν * (1 − chiK d ν) (PrimeError.lean:25). Mathlib's residueClass is the von Mangoldt indicator of n ≡ a mod q. chiK d is quadraticChar into ℤ, and chiK_eq_legendreSym holds. mass_galPow gives mass(σ_a) p = [a = p mod Md] for p prime to Md, so the filtered sum is [p ≡ 1 mod M ∧ (p/d) = −1]. For p ∤ d, (p/d) is ±1, so 1 − (p/d) = 2·[(p/d) = −1], and the identity holds. It is stated for primes only, which is correct (prime powers are left out). The casts (castHom with M ∣ M*d and d ∣ M*d, Units coercion, .val into legendreSym) elaborate, and the filter predicate is decidable. Not in the tree: lambdaClass is used nowhere outside the port. Both imports are built."
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-16",
+    "title": "Every primitive Dirichlet Gauss sum is a Satake point on the spin circle of rung q + 1 (not only prime q)",
+    "kind": "join",
+    "joins": "grh-compact's norm_gaussSum_of_isPrimitive (any conductor q) with the record's satake / rungSpin objects (RH.ShtukaRungs.satake_facts, used by RH.ProofStitch.gaussSum_on_spin_circle for prime moduli only)",
+    "uses": [
+     {
+      "name": "norm_gaussSum_of_isPrimitive",
+      "path_line": "Ports/GrhCompact/Lib/Analytic/PolyaVinogradov/PolyaVinogradov.lean:21",
+      "signature": "lemma norm_gaussSum_of_isPrimitive (hχ : χ.IsPrimitive) : ‖gaussSum χ stdAddChar‖ = √q   [variable {q : ℕ} [NeZero q] {χ : DirichletCharacter ℂ q}]"
+     },
+     {
+      "name": "RH.ShtukaRungs.satake_facts",
+      "path_line": "Vendor/Whole/Dec13/ShtukaRungs/ShtukaRungs.lean:121",
+      "signature": "theorem satake_facts (q : ℕ) (hq : 1 < q) (θ : ℝ) : (∀ x : ℂ, x ^ 2 - ((2 * Real.sqrt q * Real.cos θ : ℝ) : ℂ) * x + q = (x - satake q θ) * (x - (starRingEnd ℂ) (satake q θ))) ∧ ‖satake q θ‖ = 2 * rungSpin ((q : ℝ) + 1) ∧ (starRingEnd ℂ) (satake q θ) = q / satake q θ ∧ ∃ s : ℂ, s.re = 1 / 2 ∧ satake q θ = (q : ℂ) ^ s"
+     },
+     {
+      "name": "RH.ShtukaRungs.satake",
+      "path_line": "Vendor/Whole/Dec13/ShtukaRungs/ShtukaRungs.lean:117",
+      "signature": "def satake (q : ℕ) (θ : ℝ) : ℂ := ⟨Real.sqrt q * Real.cos θ, Real.sqrt q * Real.sin θ⟩"
+     },
+     {
+      "name": "RH.ProofStitch.gaussSum_eq_satake (prime template)",
+      "path_line": "Vendor/Whole/Dec14/ProofStitch/ProofStitch.lean:148",
+      "signature": "theorem gaussSum_eq_satake {χ : MulChar (ZMod p) ℂ} (hχ : χ ≠ 1) {ψ : AddChar (ZMod p) ℂ} (hψ : ψ.IsPrimitive) : gaussSum χ ψ = satake p (Complex.arg (gaussSum χ ψ))"
+     }
+    ],
+    "proposed_lean": "theorem gaussSum_primitive_on_spin_circle {q : ℕ} [NeZero q] (hq : 1 < q) {χ : DirichletCharacter ℂ q}\n    (hχ : χ.IsPrimitive) :\n    gaussSum χ ZMod.stdAddChar = RH.ShtukaRungs.satake q (Complex.arg (gaussSum χ ZMod.stdAddChar)) ∧\n    ‖gaussSum χ ZMod.stdAddChar‖ = 2 * RH.OpenAIERH.Tensor.rungSpin ((q : ℝ) + 1) ∧\n    ∃ s : ℂ, s.re = 1 / 2 ∧ gaussSum χ ZMod.stdAddChar = (q : ℂ) ^ s",
+    "imports": [
+     "Lib.Analytic.PolyaVinogradov.PolyaVinogradov",
+     "Vendor.Whole.Dec14.ProofStitch.ProofStitch"
+    ],
+    "imports_built": true,
+    "proof_plan": "Polar form exactly as in ProofStitch.gaussSum_eq_satake, with ‖g‖ = √q from norm_gaussSum_of_isPrimitive (Complex.norm_mul_cos_arg, norm_mul_sin_arg). Then rewrite satake_facts q hq θ.",
+    "size": "mechanical",
+    "already_searched": "grep 'norm_gaussSum_of_isPrimitive' outside Ports/GrhCompact (none); ProofStitch.norm_gaussSum_sq / gaussSum_on_spin_circle are for MulChar (ZMod p) at prime p only.",
+    "value": "Moves the record's Gauss-sum spin-circle statement from prime moduli to every conductor using a grh-compact lemma. It is a small object stitch between grh-compact's Lib and the shtuka rungs."
+   },
+   "check": {
+    "id": "R3-16",
+    "verdict": "keep",
+    "reason": "Not in the tree: norm_gaussSum_of_isPrimitive is used nowhere outside the port, and ProofStitch.gaussSum_eq_satake and gaussSum_on_spin_circle cover MulChar (ZMod p) at prime p only. The signature matches: norm_gaussSum_of_isPrimitive {q} [NeZero q] {χ : DirichletCharacter ℂ q} (hχ : χ.IsPrimitive) : ‖gaussSum χ stdAddChar‖ = √q, where stdAddChar is ZMod.stdAddChar under `open ZMod`. satake q θ = ⟨√q cos θ, √q sin θ⟩ and satake_facts q (hq : 1 < q) θ are as cited, and rungSpin there is RH.OpenAIERH.Tensor.rungSpin (ShtukaRungs opens RH.OpenAIERH.Tensor). The polar form g = ‖g‖ e^{i arg g} with ‖g‖ = √q gives g = satake q (arg g). It is true, and hq excludes the modulus-1 case. Imports are built."
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-12",
+    "title": "Alpöge's Artin Euler factors are OpenAI's; with Alpöge's ArtinHolomorphy, OpenAI's ArtinCriticalStrip makes every nontrivial irreducible Artin L entire with strip zeros on the line",
+    "kind": "join",
+    "joins": "Alpöge's statement layer Alpoge.ArtinHolomorphy.ArtinLSeries (inertiaInvariants, IsFrobeniusAt, IsEulerFactor, ArtinConjecture; proved upstream in project-zeros, being ported as Ports/AlpogeZeros) with OpenAI's HasArtinEulerFactors / ArtinCriticalStrip",
+    "uses": [
+     {
+      "name": "Alpoge.ArtinHolomorphy.ArtinLSeries.IsEulerFactor",
+      "path_line": "Vendor/Whole/Dec13/AlpogeStatements/ArtinHolomorphy.lean:36",
+      "signature": "def IsEulerFactor (ρ : Representation ℂ (L ≃ₐ[K] L) V) (v : HeightOneSpectrum (𝓞 K)) (P : ℂ → ℂ) : Prop := ∃ Q : Ideal (𝓞 L), Q.IsPrime ∧ Q.comap (algebraMap (𝓞 K) (𝓞 L)) = v.asIdeal ∧ ∃ σ : L ≃ₐ[K] L, IsFrobeniusAt v σ Q ∧ ∃ A : Module.End ℂ (inertiaInvariants ρ Q), (∀ x, (A x : V) = ρ σ x) ∧ ∀ z : ℂ, P z = LinearMap.det (1 - z • A)"
+     },
+     {
+      "name": "Alpoge.ArtinHolomorphy.ArtinLSeries.IsFrobeniusAt",
+      "path_line": "Vendor/Whole/Dec13/AlpogeStatements/ArtinHolomorphy.lean:33",
+      "signature": "def IsFrobeniusAt (v : HeightOneSpectrum (𝓞 K)) (σ : L ≃ₐ[K] L) (Q : Ideal (𝓞 L)) : Prop := ∀ x : 𝓞 L, σ • x - x ^ Nat.card (𝓞 K ⧸ v.asIdeal) ∈ Q"
+     },
+     {
+      "name": "Alpoge.ArtinHolomorphy.Statement",
+      "path_line": "Vendor/Whole/Dec13/AlpogeStatements/ArtinHolomorphy.lean:59",
+      "signature": "def Statement : Prop := ArtinLSeries.ArtinConjecture"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.HasArtinEulerFactors",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/EulerFactors.lean:126",
+      "signature": "structure HasArtinEulerFactors (ρ : Representation ℂ Gal(F/K) V) (D : FinitePrime K → ℂ → ℂ) : Prop (exists_prime, exists_frobenius : ∃ g, IsArithFrobAt (𝓞 K) g w.asIdeal, formula : ... D v s = LinearMap.det (1 - ((v.asIdeal.absNorm : ℂ) ^ (-s)) • (ρ g).restrict h))"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.IsLFunction.unique",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Uniqueness.lean:37",
+      "signature": "theorem IsLFunction.unique {S : Finset (FinitePrime K)} {L L' : ℂ → ℂ} (h : IsLFunction D S L) (h' : IsLFunction D S L') : L = L'"
+     },
+     {
+      "name": "RH.OpenAIERH.artinCriticalStrip_of_criticalLine",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHNodes.lean:54",
+      "signature": "theorem artinCriticalStrip_of_criticalLine (h : CriticalLine) : ArtinCriticalStrip"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/ArtinJoin/ArtinJoin.lean, namespace RH.ArtinJoin\ntheorem isEulerFactor_of_hasArtinEulerFactors {K F : Type} [Field K] [Field F] [NumberField K] [NumberField F]\n    [Algebra K F] [IsGalois K F] {V : Type} [AddCommGroup V] [Module ℂ V]\n    (ρ : Representation ℂ Gal(F/K) V) {D : RH.OpenAIERH.FinitePrime K → ℂ → ℂ}\n    (hD : RH.OpenAIERH.HasArtinEulerFactors ρ D) (v : RH.OpenAIERH.FinitePrime K) :\n    ∃ P : ℂ → ℂ, Alpoge.ArtinHolomorphy.ArtinLSeries.IsEulerFactor ρ v P ∧\n      ∀ s : ℂ, D v s = P ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s))\n\ntheorem artinL_entire_zeros_on_line (hAC : Alpoge.ArtinHolomorphy.Statement)\n    (K F : Type) [Field K] [Field F] [NumberField K] [NumberField F] [Algebra K F] [IsGalois K F]\n    (V : Type) [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (ρ : Representation ℂ Gal(F/K) V)\n    (hV : Nontrivial V) (hirr : ∀ W : Submodule ℂ V, (∀ g, ∀ x ∈ W, ρ g x ∈ W) → W = ⊥ ∨ W = ⊤)\n    (hne : ∃ g, ρ g ≠ 1) :\n    ∃ D, RH.OpenAIERH.HasArtinEulerFactors ρ D ∧ ∃ f : ℂ → ℂ, Differentiable ℂ f ∧\n      (∀ s : ℂ, 1 < s.re → HasProd (fun v => (D v s)⁻¹) (f s)) ∧\n      ∀ s : ℂ, 0 < s.re → s.re < 1 → f s = 0 → s.re = 1 / 2",
+    "imports": [
+     "Vendor.Whole.Dec13.AlpogeStatements.ArtinHolomorphy",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHNodes",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.Uniqueness"
+    ],
+    "imports_built": true,
+    "proof_plan": "isEulerFactor_of_hasArtinEulerFactors: w from exists_prime, g from exists_frobenius, h from formula. Set Q := w.asIdeal, σ := g, A := (ρ g).restrict h, P z := det(1 − z • A). The two inertiaInvariants are the same expression (Representation.invariants of ρ.comp of the inertia subtype, with Gal(F/K) = F ≃ₐ[K] F). IsFrobeniusAt follows from IsArithFrobAt, since Q.under (𝓞 K) = v.asIdeal by LiesOver, so the exponents Nat.card agree; comap = v by LiesOver. artinL_entire_zeros_on_line: D, L from OpenAI's ArtinCriticalStrip (artinCriticalStrip_of_criticalLine dedekindZeta_criticalLine) with S = ∅. The P v from part 1 satisfy hAC's hypothesis, so hAC gives f entire with the Euler product of the P v (Nv^{−s}) = (D v s) on Re > 1. f is entire, hence MeromorphicNF; f = L on Re > 1 by HasProd.unique, so f = L (Thesis.meroNF_ext as in IsLFunction.unique). An off-line strip zero contradicts RegularOffCriticalLine L.",
+    "size": "short",
+    "already_searched": "grep -rln 'Alpoge.ArtinHolomorphy\\|ArtinLSeries\\.' --include='*.lean' --exclude-dir=.lake . (only the statement port, intake Axioms prints and AlpogeZeros); grep 'HasArtinEulerFactors' in Vendor (only ERHDefs, ERHNodes, GeneralSeat restating OpenAI's strip).",
+    "value": "Joins Alpöge's Artin-holomorphy objects with OpenAI's Artin objects. It also writes the door that, once the AlpogeZeros port lands (its Statements.ArtinHolomorphyProved, w897157), gives Artin L-functions that are entire with every strip zero on the line, one result from the two outside proofs together."
+   },
+   "check": {
+    "id": "R3-12",
+    "verdict": "keep",
+    "reason": "The objects match. Alpöge's inertiaInvariants and OpenAI's are the same expression, invariants (ρ.comp (Q.inertia (L ≃ₐ[K] L)).subtype), with Gal(F/K) = F ≃ₐ[K] F. IsArithFrobAt (𝓞 K) g Q unfolds to ∀ x, g • x − x ^ Nat.card (𝓞 K ⧸ Q.under (𝓞 K)) ∈ Q, and LiesOver gives Q.under = v.asIdeal = Q.comap, so IsFrobeniusAt and the comap clause follow. A := (ρ g).restrict h gives P z = det(1 − z • A). The hypotheses of ArtinConjecture are copied in order: Nontrivial, irreducibility, ∃ g, ρ g ≠ 1, and [IsGalois]. The uniqueness step works as in IsLFunction.unique (Thesis.meroNF_ext), since an entire f is in normal form. Not in the tree: IsEulerFactor appears only in the statement files. It is a conditional door on Alpoge.ArtinHolomorphy.Statement. Its imports are built and do not touch Ports/AlpogeZeros."
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-15",
+    "title": "OpenAI's Tate-thesis functional equation discharges NFExplicit's open input HeckeFE (two completed Dedekind zetas: Γ-factor form vs Tate's arch factor)",
+    "kind": "discharge",
+    "joins": "OpenAI's Transcendence Tate thesis (Thesis.Test.Z_fe, CFT.Hecke.L_eq_arch_mul_Z, IsContinuation.meromorphicZeta_eq_L) with the record's completed Dedekind zeta |d|^{s/2} Γℝ^{r₁} Γℂ^{r₂} g/(s − 1) in RH.NFExplicit (intake), whose HeckeFE is an open input of lcmBoundK_of_criticalLine (von Koch for every number field)",
+    "uses": [
+     {
+      "name": "OAI.NumberTheory.Transcendence.Arith.Thesis.Test.Z_fe",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/Transcendence/Arith/Thesis/Zeta.lean:129",
+      "signature": "lemma Test.Z_fe (hf : Test f) (s : ℂ) : Z f ψ s = Z (Thesis.hat f) ψ⁻¹ (1-s)"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.IsContinuation.meromorphicZeta_eq_L",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/Zeta/Trivial.lean:71",
+      "signature": "theorem IsContinuation.meromorphicZeta_eq_L {g : ℂ → ℂ} (hg : IsContinuation K g) : meromorphicZeta g = (1 : Hecke K).L ∅"
+     },
+     {
+      "name": "RH.NFExplicit.HeckeFE (intake)",
+      "path_line": "intake/raw/plans_2026-12-13/nf_explicit/NFExplicit.lean:66",
+      "signature": "def HeckeFE (g : ℂ → ℂ) : Prop := ∀ s : ℂ, (∀ n : ℤ, s ≠ n) → completed K g (1 - s) = completed K g s"
+     },
+     {
+      "name": "RH.NFExplicit.completed (intake)",
+      "path_line": "intake/raw/plans_2026-12-13/nf_explicit/NFExplicit.lean:59",
+      "signature": "noncomputable def completed (g : ℂ → ℂ) (s : ℂ) : ℂ := ((|discr K| : ℝ) : ℂ) ^ (s / 2) * Complex.Gammaℝ s ^ nrRealPlaces K * Complex.Gammaℂ s ^ nrComplexPlaces K * (g s / (s - 1))"
+     },
+     {
+      "name": "RH.NFExplicit.lcmBoundK_of_criticalLine (intake)",
+      "path_line": "intake/raw/plans_2026-12-13/nf_explicit/NFExplicit.lean:328",
+      "signature": "theorem lcmBoundK_of_criticalLine (hCL : OpenAICriticalLine) (hHecke : ∀ (K : Type) [Field K] [NumberField K] (g : ℂ → ℂ), IsContinuation K g → HeckeFE K g ∧ FiniteOrder g) (K : Type) [Field K] [NumberField K] : LcmBoundK K"
+     }
+    ],
+    "proposed_lean": "theorem heckeFE_of_tate (K : Type) [Field K] [NumberField K] (g : ℂ → ℂ)\n    (hg : OAI.NumberTheory.ExtendedRiemannHypothesis.IsContinuation K g) : RH.NFExplicit.HeckeFE K g",
+    "imports": [
+     "intake NFExplicit (RH.NFExplicit, not built: intake/raw/plans_2026-12-13/nf_explicit/NFExplicit.lean; has two sorry nodes zero_density, explicit_formula)",
+     "OAI.NumberTheory.Transcendence.Arith.Thesis.Functional",
+     "OAI.NumberTheory.Transcendence.Arith.Thesis.LTheory",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.Trivial"
+    ],
+    "imports_built": false,
+    "proof_plan": "g/(s − 1) = (1 : Hecke K).L ∅ off the pole (meromorphicZeta_eq_L). Then L = arch·Z(standard test) (CFT.Hecke.L_eq_arch_mul_Z in Thesis/LTheory; read its exact form first), and Z_fe with ψ = 1 = ψ⁻¹. The remaining work is identifying OpenAI's archimedean factor and the hat of the standard test with |d_K|^{s/2} Γℝ^{r₁} Γℂ^{r₂}. Off the integers no Γ factor vanishes, so the equality transfers. NFExplicit must first be moved raw into the tree (Vendor/Whole/Dec13/NfExplicit/) by the convention.",
+    "size": "substantial",
+    "already_searched": "grep -rn 'HeckeFE\\|OpenAICriticalLine' (NFVonKoch in Vendor; NFExplicit only in intake); NFExplicit's docstring says HeckeFE is 'Neither in Mathlib at the pin nor in the record'. Searched Ports/OpenaiErh Thesis: Functional.lean (ZetaPair, completed), Zeta.lean (Test.Z_fe), LTheory.lean (dual_eq_zero uses Z_fe, L_eq_arch_mul_Z). So the record does hold a Hecke functional equation, in OpenAI's Tate thesis. Memory note: an outside Lean completed Dedekind ζ (arXiv:2610.38870) also exists, not fetched.",
+    "value": "Corrects the record's 'not in the record' claim for Hecke's functional equation, and joins two completed Dedekind zetas. It leaves NFExplicit's two sorry nodes (zero density, truncated explicit formula) as the only gap between OpenAI's ERH and von Koch's bound for every number field."
+   },
+   "check": {
+    "id": "R3-15",
+    "verdict": "fix",
+    "reason": "The statement is true (Hecke's functional equation). The plan and the value are wrong about what exists. (1) OpenAI's thesis does not give the Γ-form completed functional equation. Test.Z_fe (Zeta.lean:129) is the Tate zeta-integral equation Z f ψ s = Z (hat f) ψ⁻¹ (1−s). Reflection.lean's docstring says they avoid evaluating the proportionality factor between the standard and the Fourier-transformed standard test. Their dual_product and hat_ratio (Standard.lean:215, 233) exist only for [IsTotallyReal K], with an unevaluated entire F, and their gammaFactor at complex places is π·Gammaℂ. So the |d_K|^{s/2} and Γ identification needs new local computations (the hat of 1_{𝓞_v} through the inverse different, the complex Gaussian, measures), or a port of the outside completed Dedekind ζ (memory note: arXiv:2610.38870). (2) NFExplicit cannot be moved into Vendor: it has two `sorry` nodes (lines 76, 84), and scripts/forbidden-scan.sh bans sorry in Vendor. (3) NFExplicit has its own RH.NFExplicit.IsContinuation (a conjunction), which is not OAI's structure, so the statement should take that one to feed lcmBoundK_of_criticalLine. (4) FiniteOrder g is a third open input of lcmBoundK_of_criticalLine, so the two sorry nodes are not 'the only gap'. Intake already has the special case RH.NFExplicit.heckeFE_golden (ℚ(√5), NFGolden.lean:155).",
+    "corrected_lean": "-- intake/raw/plans_2026-12-13/nf_explicit/HeckeFETate.lean (intake: NFExplicit has two sorry nodes and cannot enter Vendor)\n-- or move the sorry-free definitions (completed, HeckeFE, FiniteOrder, IsContinuation) to a separate tree module first\ntheorem heckeFE_of_tate (K : Type) [Field K] [NumberField K] (g : ℂ → ℂ)\n    (hg : RH.NFExplicit.IsContinuation K g) : RH.NFExplicit.HeckeFE K g\n-- needs: an explicit evaluation of Z (hat standard) ψ⁻¹ against Z standard ψ at every place (not in OAI), or a port of an outside completed Dedekind ζ",
+    "corrected_imports": [
+     "NFExplicit (intake, run with lake env lean)",
+     "OAI.NumberTheory.Transcendence.Arith.Thesis.Zeta",
+     "OAI.NumberTheory.Transcendence.Arith.Thesis.Standard",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.Zeta.Trivial"
+    ]
+   },
+   "slice": "R3-two-proofs-stitched"
+  }
+ ],
+ "checker_missed_notes": {}
+}

@@ -1,0 +1,460 @@
+{
+ "unit": "ym_2d_continuum",
+ "folder": "TorusContinuum",
+ "module_dir": "Vendor/Whole/Dec24/TorusContinuum",
+ "intake_dir": "intake/raw/plans_2026-12-24/ym_2d_continuum",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "Y2-08",
+    "title": "ym_gap's heat-kernel torus is the continuum torus: (TorusTwoD.heat c hc).Z A = ymTorus (c·A/4), and Wilson weights → heat weights",
+    "kind": "identification",
+    "joins": "ym_gap's YangMills.TorusTwoD (heat, Weights.Z, heat_P_le) and RH.WilsonTorus.wilsonWeights with RH.YangMillsTheta.ymTorus (whose transform is Γ(s)ζ(2s))",
+    "uses": [
+     {
+      "name": "YangMills.TorusTwoD.heat",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/TorusTwoD.lean:277",
+      "signature": "def heat (c : ℝ) (hc : 0 < c) : Weights where a n := Real.exp (-(c / 4 * (n * (n + 2)))) ..."
+     },
+     {
+      "name": "YangMills.TorusTwoD.Weights.Z",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/TorusTwoD.lean:87",
+      "signature": "def Z (A : ℕ) : ℝ := ∑' j, W.a j ^ A"
+     },
+     {
+      "name": "YangMills.TorusTwoD.heat_P_le",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/TorusTwoD.lean:301",
+      "signature": "theorem heat_P_le (c : ℝ) (hc : 0 < c) {L : ℕ} (hL : 1 ≤ L) : (heat c hc).P L ≤ 2 * (Real.exp (-(c / 4 * 3)) ^ (L * L - 1) * (heat c hc).s 1)"
+     },
+     {
+      "name": "RH.YangMillsTheta.ymTorus",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean:241",
+      "signature": "def ymTorus (t : ℝ) : ℝ := ∑' k : ℕ, exp (-((k : ℝ) * (k + 2)) * t)"
+     },
+     {
+      "name": "RH.YangMillsTheta.tendsto_tsum_weight",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean:220",
+      "signature": "theorem tendsto_tsum_weight (ht : 0 < t) (hb : Tendsto b l atTop) (hA : Tendsto (fun i => (A i : ℝ) / (2 * b i)) l (𝓝 t)) (ε : ℕ → ℝ) (hε : ∀ k, |ε k| ≤ 1) : Tendsto (fun i => ∑' k, ε k * weight k (b i) ^ A i) l (𝓝 (∑' k : ℕ, ε k * exp (-((k : ℝ) * (k + 2)) * t)))"
+     },
+     {
+      "name": "RH.YangMillsTheta.weight",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean:29",
+      "signature": "def weight (k : ℕ) (x : ℝ) : ℝ := decayRatio k (x / 2)"
+     },
+     {
+      "name": "RH.WilsonTorus.wilsonWeights",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/WilsonTorus.lean:92",
+      "signature": "def wilsonWeights (β : ℝ) (hβ : 0 < β) : Weights where a j := decayRatio j β ..."
+     }
+    ],
+    "proposed_lean": "theorem heat_Z (c : ℝ) (hc : 0 < c) (A : ℕ) :\n    (YangMills.TorusTwoD.heat c hc).Z A = RH.YangMillsTheta.ymTorus (c * A / 4)\n\ntheorem tendsto_wilsonWeights_heat {ι : Type*} {l : Filter ι} {b : ι → ℝ} {A : ι → ℕ} {t : ℝ} (ht : 0 < t)\n    (hb0 : ∀ i, 0 < b i) (hb : Filter.Tendsto b l Filter.atTop)\n    (hA : Filter.Tendsto (fun i => (A i : ℝ) / (2 * b i)) l (nhds t)) :\n    Filter.Tendsto (fun i => (RH.WilsonTorus.wilsonWeights (b i / 2) (half_pos (hb0 i))).Z (A i)) l\n      (nhds ((YangMills.TorusTwoD.heat (4 * t) (by positivity)).Z 1))",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit"
+    ],
+    "imports_built": true,
+    "proof_plan": "heat_Z: unfold Weights.Z, heat, ymTorus; tsum_congr; ← Real.exp_nat_mul; ring_nf on the exponent. Limit: (wilsonWeights (x/2) _).Z A is ∑' j, decayRatio j (x/2) ^ A = ∑' j, weight j x ^ A by rfl; tendsto_tsum_weight ht hb hA (fun _ => 1) (by simp), simp only [one_mul]; rewrite the target by heat_Z (4t·1/4 = t).",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'TorusTwoD' over all *.lean: only TorusTwoD, WilsonTorus, MigdalJoin, Vendor.lean, intake Axioms; grep 'heat c|TorusTwoD.heat|heat_P_le' outside TorusTwoD: none; grep 'ymTorus' outside YangMillsTheta: only HartnollAdelic.SO3Torus.",
+    "value": "ym_gap's own heat-kernel torus (with its time-defect door heat_P_le and compression) is YangMillsTheta's continuum torus, whose area transform is Γ(s)ζ(2s), and it is the continuum limit of ym_gap's Wilson torus. Joins ym_gap's 2D doors to the ζ chain; heat_P_le becomes a bound on the continuum torus with rate 3 (the spin-½ Casimir)."
+   },
+   "check": {
+    "id": "Y2-08",
+    "verdict": "keep",
+    "reason": "(a) TorusTwoD.heat is used nowhere outside TorusTwoD, and ymTorus is used only in YangMillsTheta and HartnollAdelic. (c) heat_Z holds termwise for every A: exp(-(c/4)j(j+2))^A = exp(-(j(j+2))·(cA/4)). (wilsonWeights (x/2) _).Z A = Σ' weight j x ^ A holds by rfl, since weight k x := decayRatio k (x/2). tendsto_tsum_weight with ε = 1 gives ymTorus t, and the target heat (4t) has Z 1 = ymTorus t. The hypothesis hb0 is needed for the proof argument of wilsonWeights. (d) The ContinuumLimit olean exists."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-11",
+    "title": "The Hecke-edge torus as a TorusTwoD.Weights; the Wilson torus and the Hecke-matched lattice torus are termwise below it",
+    "kind": "join",
+    "joins": "WilsonHecke/WilsonEdgeODE/BrandtLoops (Ramanujan edge and cusp ratios) with ym_gap's TorusTwoD and HeckeLimit's matched lattice torus",
+    "uses": [
+     {
+      "name": "YangMills.TorusTwoD.Weights",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/TorusTwoD.lean:59",
+      "signature": "structure Weights where a : ℕ → ℝ; a_zero : a 0 = 1; nonneg : ∀ j, 0 ≤ a j; q : ℝ; q_lt_one : q < 1; le_q : ∀ j, a (j + 1) ≤ q; summable : Summable a"
+     },
+     {
+      "name": "RH.WilsonHecke.heckeEdge",
+      "path_line": "Vendor/Whole/Dec16/WilsonHecke/WilsonHecke.lean:42",
+      "signature": "noncomputable def heckeEdge (k : ℕ) (η : ℝ) : ℝ := (k + 1) / boostChar k η"
+     },
+     {
+      "name": "RH.WilsonHecke.heckeEdge_le_sech_pow",
+      "path_line": "Vendor/Whole/Dec16/WilsonHecke/WilsonHecke.lean:201",
+      "signature": "theorem heckeEdge_le_sech_pow {η : ℝ} (hη : 0 < η) (k : ℕ) : heckeEdge k η ≤ (1 / cosh η) ^ k"
+     },
+     {
+      "name": "RH.WilsonHecke.heckeEdge_pos",
+      "path_line": "Vendor/Whole/Dec16/WilsonHecke/WilsonHecke.lean:48",
+      "signature": "theorem heckeEdge_pos (k : ℕ) (η : ℝ) : 0 < heckeEdge k η"
+     },
+     {
+      "name": "RH.BoostRotation.boostChar_one",
+      "path_line": "Vendor/Whole/Dec13/BoostRotation/BoostRotation.lean:275",
+      "signature": "theorem boostChar_one (η : ℝ) : boostChar 1 η = 2 * cosh η"
+     },
+     {
+      "name": "RH.WilsonEdgeODE.wilson_sandwich",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/WilsonEdgeODE.lean:433",
+      "signature": "theorem wilson_sandwich {β η : ℝ} (hβ : 0 < β) (hη : 0 < η) (hr : r1 β = 1 / cosh η) {k : ℕ} (hk : 2 ≤ k) : 0 < decayRatio k β ∧ decayRatio k β < heckeEdge k η ∧ heckeEdge k η < decayRatio 1 β ^ k"
+     },
+     {
+      "name": "RH.MigdalJoin.migdal_torus",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:61",
+      "signature": "theorem migdal_torus {β : ℝ} (hβ : 0 < β) (m n : ℕ) : YMCentre.Toy2D.torusZ m n β 0 / YMCentre.Toy2D.Zβ β ^ ((m + 1) * (n + 1)) = (wilsonWeights (β / 2) (half_pos hβ)).Z ((m + 1) * (n + 1))"
+     },
+     {
+      "name": "RH.YangMillsTheta.heckeSquare",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean:199",
+      "signature": "def heckeSquare (q : ℝ) (N : ℕ) : ℝ := YMCentre.Toy2D.torusZ N N (matchedCoupling q) 0 / YMCentre.Toy2D.Zβ (matchedCoupling q) ^ ((N + 1) * (N + 1))"
+     },
+     {
+      "name": "RH.BrandtLoops.cusp_over_vacuum",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/BrandtLoops.lean:111",
+      "signature": "theorem cusp_over_vacuum {q lam : ℝ} (hq : 0 < q) (hlam : |lam| ≤ 2 * √q) (k : ℕ) : |heckeSeq q lam k| / heckeSeq q (q + 1) k ≤ heckeEdge k (rapidity q)"
+     }
+    ],
+    "proposed_lean": "noncomputable def edgeWeights (η : ℝ) (hη : 0 < η) : YangMills.TorusTwoD.Weights where\n  a k := RH.WilsonHecke.heckeEdge k η\n  a_zero := by simp [RH.WilsonHecke.heckeEdge, RH.BoostRotation.boostChar_zero]\n  nonneg k := (RH.WilsonHecke.heckeEdge_pos k η).le\n  q := 1 / Real.cosh η\n  q_lt_one := by rw [div_lt_one (Real.cosh_pos η)]; exact Real.one_lt_cosh.2 hη.ne'\n  le_q j := ...\n  summable := ...\n\ntheorem wilson_Z_le_edge {β η : ℝ} (hβ : 0 < β) (hη : 0 < η) (hr : RH.ClassGaugeBridge.r1 β = 1 / Real.cosh η)\n    {A : ℕ} (hA : 1 ≤ A) : (RH.WilsonTorus.wilsonWeights β hβ).Z A ≤ (edgeWeights η hη).Z A\n\ntheorem heckeSquare_le_edge {q : ℝ} (hq : 1 < q) (N : ℕ) : RH.YangMillsTheta.heckeSquare q N ≤\n    (edgeWeights (RH.BoostRotation.rapidity q) (RH.WilsonHecke.rapidity_pos hq)).Z ((N + 1) * (N + 1))",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit",
+     "Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops"
+    ],
+    "imports_built": true,
+    "proof_plan": "Weights fields: heckeEdge 0 η = 1/boostChar 0 η = 1 (boostChar_zero); q_lt_one by Real.one_lt_cosh; le_q: heckeEdge_le_sech_pow hη (j+1) then pow_le_of_le_one; summable: Summable.of_nonneg_of_le against summable_geometric_of_lt_one. Termwise comparison: k = 0 both 1; k = 1: decayRatio 1 β = r1 β = 1/cosh η = 2/boostChar 1 η (boostChar_one); k ≥ 2: (wilson_sandwich hβ hη hr hk).2.1.le; pow_le_pow_left₀; Summable.tsum_le_tsum with Weights.summable_pow. heckeSquare: migdal_torus at matchedCoupling q, matchedCoupling q / 2 = couplingStar q, couplingStar_spec for the matching. A cusp torus from |a_k(λ)|/a_k(q+1) is below the same edge torus by cusp_over_vacuum.",
+    "size": "short",
+    "already_searched": "grep -rn 'Weights where|: Weights' over all *.lean: only wilsonWeights, heckeWeights, heat; grep 'heckeEdge' outside Dec16/WilsonHecke: only BrandtLoops, WilsonBessel, WilsonEdgeODE (no torus).",
+    "value": "The Hecke-matched SU(2) lattice torus (HeckeLimit) is dominated termwise by a torus built from Hecke eigenvalue ratios alone, and so is every Ramanujan cusp torus. edgeWeights inherits every TorusTwoD door (P_le time defect, chess, compression)."
+   },
+   "check": {
+    "id": "Y2-11",
+    "verdict": "keep",
+    "reason": "(a) WilsonTorus.heckeWeights (WilsonTorus.lean:163) is a different torus: the Hecke angle law, weights e^{-jη}/(j+1) at even j with q = 1/(3q). The edge torus heckeEdge k η = (k+1)/boostChar k η is not a Weights anywhere. (c) The termwise comparison holds. k = 0 gives 1 = 1. k = 1 gives decayRatio 1 β = r1 β = 1/cosh η = 2/boostChar 1 η. k ≥ 2 uses wilson_sandwich .2.1. heckeSquare_le_edge goes through migdal_torus at matchedCoupling q, matchedCoupling q / 2 = couplingStar q, and couplingStar_spec .2 for r1. The Weights proof argument differs, but Z depends only on a. (b) RH.WilsonHecke.rapidity_pos (WilsonHecke.lean:223), boostChar_zero/one and heckeEdge_le_sech_pow all exist as cited. The le_q and summable fields are still placeholders."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-12",
+    "title": "The Hecke-edge torus has the same continuum limit: (edgeWeights η).Z A → ymTorus t when η → 0⁺ and A η²/6 → t",
+    "kind": "join",
+    "joins": "WilsonHecke (heckeEdge, boostChar) with YangMillsTheta's continuum torus, parallel to HeckeLimit.tendsto_hecke_torus",
+    "uses": [
+     {
+      "name": "RH.BoostRotation.boostChar",
+      "path_line": "Vendor/Whole/Dec13/BoostRotation/BoostRotation.lean:262",
+      "signature": "noncomputable def boostChar (k : ℕ) (η : ℝ) : ℝ := ∑ j ∈ Finset.range (k + 1), cosh (((k : ℝ) - 2 * j) * η)"
+     },
+     {
+      "name": "RH.YangMillsTheta.tendsto_one_sub_sech",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean:67",
+      "signature": "theorem tendsto_one_sub_sech : Tendsto (fun u : ℝ => (1 - 1 / cosh u) / u ^ 2) (𝓝[≠] 0) (𝓝 (1 / 2))"
+     },
+     {
+      "name": "RH.YangMillsTheta.tendsto_hecke_torus",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean:179",
+      "signature": "theorem tendsto_hecke_torus {m n : ι → ℕ} {t : ℝ} (ht : 0 < t) (hq : Tendsto q l (𝓝[>] 1)) (hA : Tendsto (fun i => (((m i + 1) * (n i + 1) : ℕ) : ℝ) * rapidity (q i) ^ 2 / 6) l (𝓝 t)) : Tendsto (fun i => YMCentre.Toy2D.torusZ (m i) (n i) (matchedCoupling (q i)) 0 / YMCentre.Toy2D.Zβ (matchedCoupling (q i)) ^ ((m i + 1) * (n i + 1))) l (𝓝 (ymTorus t))"
+     },
+     {
+      "name": "RH.YangMillsTheta.tendsto_tsum_weight (template)",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean:220",
+      "signature": "(as in Y2-08)"
+     },
+     {
+      "name": "RH.WilsonHecke.heckeEdge_le_sech_pow",
+      "path_line": "Vendor/Whole/Dec16/WilsonHecke/WilsonHecke.lean:201",
+      "signature": "theorem heckeEdge_le_sech_pow {η : ℝ} (hη : 0 < η) (k : ℕ) : heckeEdge k η ≤ (1 / cosh η) ^ k"
+     }
+    ],
+    "proposed_lean": "theorem tendsto_one_sub_heckeEdge (k : ℕ) :\n    Filter.Tendsto (fun η => (1 - RH.WilsonHecke.heckeEdge k η) / η ^ 2) (nhdsWithin 0 (Set.Ioi 0))\n      (nhds ((k : ℝ) * (k + 2) / 6))\n\ntheorem tendsto_edge_torus {ι : Type*} {l : Filter ι} {η : ι → ℝ} (hη0 : ∀ i, 0 < η i) {A : ι → ℕ} {t : ℝ}\n    (ht : 0 < t) (hη : Filter.Tendsto η l (nhdsWithin 0 (Set.Ioi 0)))\n    (hA : Filter.Tendsto (fun i => (A i : ℝ) * η i ^ 2 / 6) l (nhds t)) :\n    Filter.Tendsto (fun i => (edgeWeights (η i) (hη0 i)).Z (A i)) l (nhds (RH.YangMillsTheta.ymTorus t))",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit",
+     "Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops"
+    ],
+    "imports_built": true,
+    "proof_plan": "(cosh u − 1)/u² → 1/2 at 0; Σ_{j≤k} (k − 2j)² = k(k+1)(k+2)/3 by induction; hence (boostChar k η − (k+1))/η² → k(k+1)(k+2)/6 and (1 − H_k)/η² = (B_k − (k+1))/(η² B_k) → k(k+2)/6. Then the log squeeze of ContinuumLimit.tendsto_weight_pow (with 2β replaced by 6/η²) gives H_k(η_i)^{A_i} → e^{−k(k+2)t}; dominated convergence with H_k^A ≤ (sech η^A)^k (heckeEdge_le_sech_pow) and sech η^A → e^{−3t} < e^{−t} (tendsto_one_sub_sech), as in tendsto_tsum_weight. Compose with tendsto_rapidity (HeckeLimit.lean:105) for the q → 1⁺ form.",
+    "size": "short",
+    "already_searched": "grep heckeEdge in Dec22: none; grep 'ymTorus' with 'heckeEdge|boostChar': none; tendsto_hecke_torus is the only q → 1 limit and it goes through the lattice integral.",
+    "value": "The Hecke side alone (edge eigenvalue ratios of T_{q^k}) reaches the same continuum torus, hence the same Γ(s)ζ(2s), as the Hecke-matched lattice gauge theory: hecke_gauge_zeta's chain can start from the Hecke operators without a lattice integral, and with Y2-11 the two converge from the same side."
+   },
+   "check": {
+    "id": "Y2-12",
+    "verdict": "keep",
+    "reason": "(c) It is true. B_k(η) = Σ_{j≤k} cosh((k-2j)η) = (k+1) + η²·k(k+1)(k+2)/6 + O(η⁴), so (1 - H_k)/η² → k(k+2)/6; at k = 1 this is HeckeLimit.tendsto_one_sub_sech's 1/2. Then A·log H_k → -k(k+2)t when Aη²/6 → t. Domination: H_k^A ≤ (sech η^A)^k with sech η^A → e^{-3t} < e^{-t}. The normalisation matches tendsto_hecke_torus (A·rapidity²/6). (a) Not in the tree: there is no heckeEdge continuum limit in Dec22."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-13",
+    "title": "OneBox.Spectral for ym_gap's 2D torus weights and for Seth's lattice torus in time; torus symmetry in the two periods",
+    "kind": "tieout",
+    "joins": "Dec23 OneBox.Doubling (Spectral, Spectral.double, Spectral.log_le, exists_top) with TorusTwoD.Weights.Z and Toy2D.torusZ",
+    "uses": [
+     {
+      "name": "RH.OneBox.Spectral",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Doubling.lean:32",
+      "signature": "def Spectral (z : ℕ → ℝ) : Prop := ∃ (ι : Type) (lam : ι → ℝ), (∀ i, 0 ≤ lam i) ∧ ∀ n, 2 ≤ n → HasSum (fun i => lam i ^ n) (z n)"
+     },
+     {
+      "name": "RH.OneBox.Spectral.double",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Doubling.lean:124",
+      "signature": "theorem Spectral.double (h : Spectral z) {n : ℕ} (hn : 2 ≤ n) (hz : 0 < z n) (hz2 : 0 < z (2 * n)) {v : ℝ} (hv : v ≤ 1 / 8) (hP : 1 - v ≤ z (2 * n) / z n ^ 2) : 1 - 2 / 3 * v ^ 2 ≤ z (2 * (2 * n)) / z (2 * n) ^ 2"
+     },
+     {
+      "name": "YangMills.TorusTwoD.Weights.summable_pow",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/TorusTwoD.lean:79",
+      "signature": "lemma summable_pow {A : ℕ} (hA : 1 ≤ A) : Summable fun j => W.a j ^ A"
+     },
+     {
+      "name": "YangMills.TorusTwoD.Weights.chess",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/TorusTwoD.lean:128",
+      "signature": "theorem chess {A : ℕ} (hA : 1 ≤ A) : W.Z (2 * A) ≤ W.Z A ^ 2"
+     },
+     {
+      "name": "YMCentre.Toy2D.torusZ_hasSum",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Torus.lean:163",
+      "signature": "(as in Y2-03)"
+     },
+     {
+      "name": "YMCentre.Toy2D.kappa_eq_cHat",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharStatements.lean:54",
+      "signature": "theorem kappa_eq_cHat (β : ℝ) (k : ℕ) : kappa β k = cHat β k (section variable H)"
+     }
+    ],
+    "proposed_lean": "theorem weights_spectral (W : YangMills.TorusTwoD.Weights) : RH.OneBox.Spectral W.Z\n\ntheorem torusZ_spectral {β : ℝ} (hβ : 0 < β) (m : ℕ) :\n    RH.OneBox.Spectral fun T => YMCentre.Toy2D.torusZ m (T - 1) β 0\n\ntheorem torusZ_swap {β : ℝ} (hβ : 0 < β) (m n : ℕ) (tw : ZMod 2) :\n    YMCentre.Toy2D.torusZ m n β tw = YMCentre.Toy2D.torusZ n m β tw",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.Doubling",
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin"
+    ],
+    "imports_built": true,
+    "proof_plan": "weights_spectral: ⟨ℕ, W.a, W.nonneg, fun n hn => (W.summable_pow (by omega)).hasSum⟩. torusZ_spectral: λ_k := (kappa β k * Zβ β)^(m+1) ≥ 0 (kappa_eq_cHat openSU2CharacterStatements, cHat_pos, Zβ_pos); torusZ_hasSum m (T−1) hβ 0 with ZMod.val_zero, Nat.sub_add_cancel and pow_mul. torusZ_swap: HasSum.unique of torusZ_hasSum m n and n m after mul_comm on (m+1)(n+1).",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'Spectral\\b' over all *.lean excluding IsSpectral/spectral_: only Dec23/OneBox; no TorusTwoD or torusZ instance.",
+    "value": "OneBox's doubling machinery applies to ym_gap's 2D torus and to Seth's lattice torus, where every number is explicit; TorusTwoD.chess is OneBox.Spectral.sq_le, and Spectral.double/log_le/exists_top become new 2D facts that test the 4D route on a solved model."
+   },
+   "check": {
+    "id": "Y2-13",
+    "verdict": "keep",
+    "reason": "(c) It is true and mechanical. Spectral needs ι : Type and ℕ : Type. W.summable_pow (n ≥ 1) gives the HasSum. For torusZ_spectral, (κ_kZ)^{(m+1)T} = ((κ_kZ)^{m+1})^T with T-1+1 = T for T ≥ 2, and the λ_k are ≥ 0 by cHat_pos and Zβ_pos. torusZ_swap follows from HasSum.unique after mul_comm. (a) There is no Spectral instance for TorusTwoD or torusZ, and no torusZ swap lemma (grep)."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-14",
+    "title": "Seth's log-convexity converter and OneBox's Spectral are one fact: Spectral z ⇒ z(n+1)² ≤ z n · z(n+2), and seq_ratio_le applies to box partition functions",
+    "kind": "join",
+    "joins": "Seth's YMCentre.LogConvexGap (seq_ratio_le) with Dec23 OneBox.Doubling (Spectral)",
+    "uses": [
+     {
+      "name": "YMCentre.LogConvexGap.seq_ratio_le",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/LogConvexGap.lean:31",
+      "signature": "theorem seq_ratio_le {n : ℕ → ℝ} (hn : ∀ k, 0 ≤ n k) (hlc : ∀ k, n (k + 1) ^ 2 ≤ n k * n (k + 2)) {c K : ℝ} (hc : 0 < c) (hwin : ∀ s₀ : ℕ, ∃ s ≥ s₀, n s ^ 2 ≤ K * (c ^ 2) ^ s) : n 1 ≤ c * n 0"
+     },
+     {
+      "name": "RH.OneBox.Spectral",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Doubling.lean:32",
+      "signature": "(as in Y2-13)"
+     },
+     {
+      "name": "RH.OneBox.Spectral.nonneg",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:29",
+      "signature": "theorem Spectral.nonneg {z : ℕ → ℝ} (h : Spectral z) {n : ℕ} (hn : 2 ≤ n) : 0 ≤ z n"
+     },
+     {
+      "name": "RH.OneBox.hasSum_sq_le (template)",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Doubling.lean:65",
+      "signature": "theorem hasSum_sq_le (hy : ∀ i, 0 ≤ y i) {A B : ℝ} (hA : HasSum y A) (hB : HasSum (fun i => y i ^ 2) B) : B ≤ A ^ 2"
+     },
+     {
+      "name": "Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul",
+      "path_line": ".lake/packages/mathlib/Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean (used by the deprecated sum_sq_le_sum_mul_sum_of_sq_eq_mul at :152)",
+      "signature": "(s : Finset ι) {r f g : ι → R} (hf : ∀ i ∈ s, 0 ≤ f i) (hg : ∀ i ∈ s, 0 ≤ g i) (ht : ∀ i ∈ s, r i ^ 2 ≤ f i * g i) : (∑ i ∈ s, r i) ^ 2 ≤ (∑ i ∈ s, f i) * ∑ i ∈ s, g i"
+     }
+    ],
+    "proposed_lean": "theorem RH.OneBox.Spectral.sq_succ_le {z : ℕ → ℝ} (h : RH.OneBox.Spectral z) {n : ℕ} (hn : 2 ≤ n) :\n    z (n + 1) ^ 2 ≤ z n * z (n + 2)\n\ntheorem RH.OneBox.Spectral.ratio_le {z : ℕ → ℝ} (h : RH.OneBox.Spectral z) {c K : ℝ} (hc : 0 < c)\n    (hwin : ∀ s₀ : ℕ, ∃ s ≥ s₀, z (s + 2) ^ 2 ≤ K * (c ^ 2) ^ s) : z 3 ≤ c * z 2",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.Flux",
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.LogConvexGap"
+    ],
+    "imports_built": true,
+    "proof_plan": "obtain ⟨ι, lam, h0, hs⟩ := h; le_of_tendsto_of_tendsto' ((hs (n+1) _).pow 2) ((hs n hn).mul (hs (n+2) _)) fun S => Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul S (r := λ^{n+1}, f := λ^n, g := λ^{n+2}) with r² = f·g, the pattern of Doubling.hasSum_sq_le. ratio_le: seq_ratio_le (n := fun k => z (k + 2)) (Spectral.nonneg) (sq_succ_le) hc hwin.",
+    "size": "short",
+    "already_searched": "grep -rn 'seq_ratio_le|discrete_gap_of_windows|norm_iterate_sq_le' uses: only LogConvexGap.lean and Toy2D/Gap.lean (and intake copies); grep 'sq_succ_le|LogConvex' in Dec23: none.",
+    "value": "The engine of Seth's converter (seq_ratio_le, behind discrete_gap_of_windows) and OneBox's spectral partition functions (boxZ, noFluxZ via box_boxZ.spec and spectral_noFlux) are the same log-convexity, so the converter's window argument applies to OneBox's box defects directly."
+   },
+   "check": {
+    "id": "Y2-14",
+    "verdict": "keep",
+    "reason": "(a) Spectral.log_le (Doubling:144) is z(q)^p ≤ z(p)^q, not log-convexity z(n+1)² ≤ z(n)z(n+2); neither exists. (b) seq_ratio_le (LogConvexGap:31) matches. Finset.sum_sq_le_sum_mul_sum_of_sq_le_mul exists in the pinned Mathlib (Finset.lean:126); the _of_sq_eq_mul form is deprecated. (c) It is true: Cauchy–Schwarz on λ^{n+1} = √(λ^n λ^{n+2}). ratio_le with n_k := z(k+2) uses Spectral.nonneg and sq_succ_le at k+2 ≥ 2."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-15",
+    "title": "The lattice SO(3) torus (no-flux sector) and its continuum limit, HartnollAdelic's ymTorusSO3",
+    "kind": "join",
+    "joins": "Toy2D/YangMillsTheta lattice torus (torusZ_div_hasSum, tendsto_torus, tendsto_torus_twisted) with Dec22 HartnollAdelic.SO3Torus (ymTorusSO3, Hartnoll–Yang's SO(3) factor)",
+    "uses": [
+     {
+      "name": "YMCentre.Toy2D.torusZ_div_hasSum",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Torus.lean:194",
+      "signature": "theorem torusZ_div_hasSum {β : ℝ} (hβ : 0 < β) (tw : ZMod 2) : HasSum (fun k => (-1) ^ (k * tw.val) * cHat β k ^ ((m + 1) * (n + 1))) (torusZ m n β tw / Zβ β ^ ((m + 1) * (n + 1)))"
+     },
+     {
+      "name": "RH.YangMillsTheta.tendsto_torus",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean:249",
+      "signature": "theorem tendsto_torus {ι : Type*} {l : Filter ι} {b : ι → ℝ} {m n : ι → ℕ} {t : ℝ} (ht : 0 < t) (hb : Tendsto b l atTop) (hA : Tendsto (fun i => (((m i + 1) * (n i + 1) : ℕ) : ℝ) / (2 * b i)) l (𝓝 t)) : Tendsto (fun i => YMCentre.Toy2D.torusZ (m i) (n i) (b i) 0 / YMCentre.Toy2D.Zβ (b i) ^ ((m i + 1) * (n i + 1))) l (𝓝 (ymTorus t))"
+     },
+     {
+      "name": "RH.YangMillsTheta.tendsto_torus_twisted",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean:261",
+      "signature": "(same hypotheses) : Tendsto (fun i => YMCentre.Toy2D.torusZ (m i) (n i) (b i) 1 / YMCentre.Toy2D.Zβ (b i) ^ ((m i + 1) * (n i + 1))) l (𝓝 (ymTorusTwisted t))"
+     },
+     {
+      "name": "RH.YangMillsTheta.ymTorusSO3",
+      "path_line": "Vendor/Whole/Dec22/HartnollAdelic/SO3Torus.lean:28",
+      "signature": "noncomputable def ymTorusSO3 (t : ℝ) : ℝ := (ymTorus t + ymTorusTwisted t) / 2"
+     },
+     {
+      "name": "RH.YangMillsTheta.hasSum_ymTorusSO3 (template)",
+      "path_line": "Vendor/Whole/Dec22/HartnollAdelic/SO3Torus.lean:39",
+      "signature": "theorem hasSum_ymTorusSO3 {t : ℝ} (ht : 0 < t) : HasSum (fun j : ℕ => rexp (-(4 * ((j : ℝ) * (j + 1))) * t)) (ymTorusSO3 t)"
+     }
+    ],
+    "proposed_lean": "theorem hasSum_latticeSO3 {β : ℝ} (hβ : 0 < β) (m n : ℕ) :\n    HasSum (fun j : ℕ => YMCentre.Toy2D.cHat β (2 * j) ^ ((m + 1) * (n + 1)))\n      ((YMCentre.Toy2D.torusZ m n β 0 + YMCentre.Toy2D.torusZ m n β 1) / 2 / YMCentre.Toy2D.Zβ β ^ ((m + 1) * (n + 1)))\n\ntheorem tendsto_latticeSO3 {ι : Type*} {l : Filter ι} {b : ι → ℝ} {m n : ι → ℕ} {t : ℝ} (ht : 0 < t)\n    (hb : Filter.Tendsto b l Filter.atTop)\n    (hA : Filter.Tendsto (fun i => (((m i + 1) * (n i + 1) : ℕ) : ℝ) / (2 * b i)) l (nhds t)) :\n    Filter.Tendsto (fun i => (YMCentre.Toy2D.torusZ (m i) (n i) (b i) 0 + YMCentre.Toy2D.torusZ (m i) (n i) (b i) 1) / 2 /\n      YMCentre.Toy2D.Zβ (b i) ^ ((m i + 1) * (n i + 1))) l (nhds (RH.YangMillsTheta.ymTorusSO3 t))",
+    "imports": [
+     "Vendor.Whole.Dec22.HartnollAdelic.SO3Torus",
+     "Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit"
+    ],
+    "imports_built": true,
+    "proof_plan": "hasSum: add the tw = 0 and tw = 1 cases of torusZ_div_hasSum, divide by 2 (add_div), odd terms vanish ((−1)^k), reindex by the injective j ↦ 2j exactly as hasSum_ymTorusSO3 does. Limit: ((tendsto_torus ht hb hA).add (tendsto_torus_twisted ht hb hA)).div_const 2 and add_div, unfold ymTorusSO3.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'ymTorusSO3|heatTraceSO3' outside SO3Torus.lean: none; grep 'torusZ m n β 0 + torusZ': none; intake CentreDecay.lean (Seth's branch) has the sector sums but imports YMCentre.Toy2D.CentreStrict, which is not in the repository, and is not built.",
+    "value": "Hartnoll–Yang's SO(3) torus (Archimedean factor of their adelic model, transform (1 − 2^{−2s})Γ(s)ζ(2s) by mellin_heatTraceSO3) becomes the continuum limit of a lattice integral: the no-flux sector of the SU(2) lattice torus (Y2-07)."
+   },
+   "check": {
+    "id": "Y2-15",
+    "verdict": "keep",
+    "reason": "(c) It is true. Adding the tw = 0 and tw = 1 cases of torusZ_div_hasSum and halving kills the odd k; reindexing by 2j as in hasSum_ymTorusSO3 gives Σ cHat β (2j)^A. The limit is (tendsto_torus + tendsto_torus_twisted)/2 = ymTorusSO3 t (namespace RH.YangMillsTheta, SO3Torus.lean:28). (a) Not in the tree. Seth's unbuilt intake CentreDecay.lean has torusZe sector identities (torusZ_zero_eq_N/one_eq_N), but it imports the missing CentreStrict and is not built. (d) The SO3Torus and ContinuumLimit oleans exist."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "X1-13",
+    "title": "SO(3) Yang–Mills on a surface of genus g: the flux average (genus + twisted)/2, its continuum limit, and its area transform (1 − 2^{−(2s+2g−2)}) Γ(s) ζ(2s+2g−2)",
+    "kind": "join",
+    "joins": "HartnollAdelic SO3Torus (Hartnoll–Yang: G(ℝ) = PGL(1,ℍ) = SO(3), the even spins, torus only) ↔ YangMillsTheta GenusGlue/GenusZeta (SU(2) at every genus, with and without the ℤ/2 flux)",
+    "uses": [
+     {
+      "name": "RH.YangMillsTheta.ymTorusSO3 / mellin_heatTraceSO3",
+      "path_line": "Vendor/Whole/Dec22/HartnollAdelic/SO3Torus.lean:28,86",
+      "signature": "noncomputable def ymTorusSO3 (t : ℝ) : ℝ := (ymTorus t + ymTorusTwisted t) / 2; theorem mellin_heatTraceSO3 {s : ℂ} (hs : 1 / 2 < s.re) : mellin (fun t => (heatTraceSO3 t : ℂ)) s = (1 - 2 ^ (-(2 * s))) * (Complex.Gamma s * riemannZeta (2 * s))"
+     },
+     {
+      "name": "RH.YangMillsTheta.mellin_ymGenus / mellin_ymGenusTwisted / genusHeat",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusZeta.lean:77,89,31",
+      "signature": "theorem mellin_ymGenus (g : ℕ) {s : ℂ} (h0 : 0 < s.re) (hs : 3 / 2 < s.re + g) : mellin (fun t => (genusHeat g t : ℂ)) s = Complex.Gamma s * riemannZeta (2 * s + 2 * g - 2); theorem mellin_ymGenusTwisted (g : ℕ) {s : ℂ} (h0 : 0 < s.re) (hs : 3 / 2 < s.re + g) : mellin (fun t => (genusHeatTwisted g t : ℂ)) s = (1 - 2 ^ (1 - (2 * s + 2 * g - 2))) * (Complex.Gamma s * riemannZeta (2 * s + 2 * g - 2)); def genusHeat (g : ℕ) (t : ℝ) : ℝ := rexp (-t) * ymGenus g t"
+     },
+     {
+      "name": "RH.YangMillsTheta.tendsto_genus / tendsto_genus_twisted",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:293,304",
+      "signature": "theorem tendsto_genus (g : ℕ) {ι : Type*} {l : Filter ι} {b : ι → ℝ} {n : ι → ℕ} {t : ℝ} (ht : 0 < t) (hb : Tendsto b l atTop) (hA : Tendsto (fun i => ((n i + 1 : ℕ) : ℝ) / (2 * b i)) l (𝓝 t)) : Tendsto (fun i => genusZ (b i) g (n i) 0 / Zβ (b i) ^ (n i + 1)) l (𝓝 (ymGenus g t))"
+     }
+    ],
+    "proposed_lean": "namespace RH.YangMillsTheta\n\nnoncomputable def ymGenusSO3 (g : ℕ) (t : ℝ) : ℝ := (ymGenus g t + ymGenusTwisted g t) / 2\ntheorem hasSum_ymGenusSO3 (g : ℕ) {t : ℝ} (ht : 0 < t) :\n    HasSum (fun j : ℕ => ((2 * j + 1 : ℕ) : ℝ) ^ (2 - 2 * (g : ℤ)) * Real.exp (-(4 * ((j : ℝ) * (j + 1))) * t)) (ymGenusSO3 g t)\ntheorem tendsto_genusSO3 (g : ℕ) ... : Tendsto (fun i => (genusZ (b i) g (n i) 0 + genusZ (b i) g (n i) 1) / 2 / Zβ (b i) ^ (n i + 1)) l (𝓝 (ymGenusSO3 g t))\ntheorem mellin_genusHeatSO3 (g : ℕ) {s : ℂ} (h0 : 0 < s.re) (hs : 3 / 2 < s.re + g) :\n    mellin (fun t => (((genusHeat g t + genusHeatTwisted g t) / 2 : ℝ) : ℂ)) s =\n      (1 - 2 ^ (-(2 * s + 2 * g - 2))) * (Complex.Gamma s * riemannZeta (2 * s + 2 * g - 2))\nend RH.YangMillsTheta",
+    "imports": [
+     "Vendor.Whole.Dec22.HartnollAdelic.SO3Torus",
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusZeta",
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusGlue"
+    ],
+    "imports_built": true,
+    "proof_plan": "hasSum: average the two series (as hasSum_ymTorusSO3 does at g = 1). Odd k cancel; even k = 2j gives (2j+1)^{2−2g} e^{−2j(2j+2)t}. tendsto: Tendsto.add of tendsto_genus and tendsto_genus_twisted, then div_const. mellin: rerun the hasSum_mellin step of mellin_ymGenus with coefficients ((1 + (−1)^k)/2)(k+1)^{2−2g}, then SO3Torus.hasSum_odd_zeta at w = 2s + 2g − 2. Alternatively use linearity of mellin, with MellinConvergent taken from the two existing proofs.",
+    "size": "short",
+    "already_searched": "Files mentioning heatTraceSO3|ymTorusSO3 intersected with genus|Genus: none. YangMillsTheta NOTES (genus g) does not mention SO(3). HartnollAdelic row 7 is the torus only.",
+    "value": "Joins Hartnoll–Yang's SO(3) reading (HartnollAdelic) to the genus-g gluing (YangMillsTheta). The SO(3) theory on every closed surface has the odd-n part of ζ(2s+2g−2) as its transform, with the factor at 2 that the centre ℤ/2 removes."
+   },
+   "check": {
+    "id": "X1-13",
+    "verdict": "fix",
+    "reason": "The maths is true. The average keeps the even k = 2j: (2j+1)^{2−2g} e^{−2j(2j+2)t} = (2j+1)^{2−2g} e^{−4j(j+1)t}. The transform is ½[1 + (1 − 2^{1−w})] Γ ζ(w) = (1 − 2^{−w}) Γ ζ(w) with w = 2s + 2g − 2, which agrees with mellin_heatTraceSO3 at g = 1. ymGenus, ymGenusTwisted (GenusGlue:275,278), genusHeat/genusHeatTwisted, mellin_ymGenus(Twisted) and tendsto_genus(_twisted) are as cited, with the same hypotheses. Not in the tree: SO3 appears only in HartnollAdelic/SO3Torus, on the torus. One thing to fix: tendsto_genusSO3 is elided. Zβ is YMCentre.Toy2D.Zβ, opened in GenusGlue, so qualify it. As physics the name SO(3) carries a convention-dependent factor 2^{2g−2} (group volume); the Lean defines the average and is correct as typed.",
+    "corrected_lean": "namespace RH.YangMillsTheta\nopen Filter Topology\n\nnoncomputable def ymGenusSO3 (g : ℕ) (t : ℝ) : ℝ := (ymGenus g t + ymGenusTwisted g t) / 2\n\ntheorem hasSum_ymGenusSO3 (g : ℕ) {t : ℝ} (ht : 0 < t) :\n    HasSum (fun j : ℕ => ((2 * j + 1 : ℕ) : ℝ) ^ (2 - 2 * (g : ℤ)) * Real.exp (-(4 * ((j : ℝ) * (j + 1))) * t))\n      (ymGenusSO3 g t)\n\ntheorem tendsto_genusSO3 (g : ℕ) {ι : Type*} {l : Filter ι} {b : ι → ℝ} {n : ι → ℕ} {t : ℝ} (ht : 0 < t)\n    (hb : Tendsto b l atTop) (hA : Tendsto (fun i => ((n i + 1 : ℕ) : ℝ) / (2 * b i)) l (𝓝 t)) :\n    Tendsto (fun i => (genusZ (b i) g (n i) 0 + genusZ (b i) g (n i) 1) / 2 / YMCentre.Toy2D.Zβ (b i) ^ (n i + 1)) l\n      (𝓝 (ymGenusSO3 g t))\n\ntheorem mellin_genusHeatSO3 (g : ℕ) {s : ℂ} (h0 : 0 < s.re) (hs : 3 / 2 < s.re + g) :\n    mellin (fun t => (((genusHeat g t + genusHeatTwisted g t) / 2 : ℝ) : ℂ)) s =\n      (1 - 2 ^ (-(2 * s + 2 * g - 2))) * (Complex.Gamma s * riemannZeta (2 * s + 2 * g - 2))\n\nend RH.YangMillsTheta",
+    "corrected_imports": [
+     "Vendor.Whole.Dec22.HartnollAdelic.SO3Torus",
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusZeta",
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusGlue"
+    ]
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "Y2-26",
+    "title": "Mechanical restatements: genus one = torus in GenusZeta; the three lattice-torus normalisations; unconditional Toy2D cylinder lemmas; a genus-g lattice-to-ζ bundle",
+    "kind": "tieout",
+    "joins": "GenusZeta vs AreaTransform; LatticeZeta/HeckeLimit vs MigdalJoin; Toy2D CylinderCorr vs Unconditional",
+    "uses": [
+     {
+      "name": "RH.YangMillsTheta.genusHeat",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusZeta.lean:31",
+      "signature": "def genusHeat (g : ℕ) (t : ℝ) : ℝ := rexp (-t) * ymGenus g t"
+     },
+     {
+      "name": "RH.YangMillsTheta.heatTrace",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/AreaTransform.lean:34",
+      "signature": "def heatTrace (t : ℝ) : ℝ := rexp (-t) * ymTorus t"
+     },
+     {
+      "name": "RH.YangMillsTheta.ymGenus_one",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:280",
+      "signature": "theorem ymGenus_one : ymGenus 1 = ymTorus"
+     },
+     {
+      "name": "RH.YangMillsTheta.genusXi",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusZeta.lean:107",
+      "signature": "def genusXi (g : ℕ) (s : ℂ) : ℂ := Complex.Gamma s * riemannZeta (2 * s + 2 * g - 2)"
+     },
+     {
+      "name": "RH.YangMillsTheta.squareLattice",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean:25",
+      "signature": "def squareLattice (t : ℝ) (N : ℕ) : ℝ := YMCentre.Toy2D.torusZ N N (((N : ℝ) + 1) ^ 2 / (2 * t)) 0 / YMCentre.Toy2D.Zβ (((N : ℝ) + 1) ^ 2 / (2 * t)) ^ ((N + 1) * (N + 1))"
+     },
+     {
+      "name": "RH.MigdalJoin.latticeZ",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:79",
+      "signature": "def latticeZ (β : ℝ) (L T : ℕ) : ℝ := YMCentre.Toy2D.torusZ (L - 1) (T - 1) β 0 / YMCentre.Toy2D.Zβ β ^ (L * T)"
+     },
+     {
+      "name": "YMCentre.Toy2D.cylConnGram_eq",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CylinderCorr.lean:177",
+      "signature": "theorem cylConnGram_eq {β : ℝ} (hβ : 0 < β) (a : ℕ →₀ ℝ) {n t : ℕ} (ht : t ≤ n) : cylConnGram L β n a t = ∑ j ∈ a.support.erase 0, a j ^ 2 * cHat β (2 * j) ^ (L * t) (section variable H)"
+     }
+    ],
+    "proposed_lean": "theorem genusHeat_one : RH.YangMillsTheta.genusHeat 1 = RH.YangMillsTheta.heatTrace\ntheorem genusXi_one (s : ℂ) : RH.YangMillsTheta.genusXi 1 s = Complex.Gamma s * riemannZeta (2 * s)\ntheorem squareLattice_eq (t : ℝ) (N : ℕ) :\n    RH.YangMillsTheta.squareLattice t N = RH.MigdalJoin.latticeZ (((N : ℝ) + 1) ^ 2 / (2 * t)) (N + 1) (N + 1)\ntheorem heckeSquare_eq (q : ℝ) (N : ℕ) :\n    RH.YangMillsTheta.heckeSquare q N = RH.MigdalJoin.latticeZ (RH.YangMillsTheta.matchedCoupling q) (N + 1) (N + 1)\ntheorem cylConnGram_eq' {β : ℝ} (hβ : 0 < β) (L : ℕ) [NeZero L] (a : ℕ →₀ ℝ) {n t : ℕ} (ht : t ≤ n) :\n    YMCentre.Toy2D.cylConnGram L β n a t = ∑ j ∈ a.support.erase 0, a j ^ 2 * YMCentre.Toy2D.cHat β (2 * j) ^ (L * t) :=\n  YMCentre.Toy2D.cylConnGram_eq L YMCentre.Toy2D.openSU2CharacterStatements hβ a ht",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusZeta",
+     "Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit"
+    ],
+    "imports_built": true,
+    "proof_plan": "genusHeat_one: funext, unfold, ymGenus_one. genusXi_one: push_cast; ring_nf (2s + 2 − 2 = 2s). squareLattice/heckeSquare: unfold latticeZ, Nat.add_sub_cancel. cylConnGram_eq': instantiate H. A bundle theorem lattice_genus_zeta g (tendsto_genus + mellin_ymGenus + genus_zeros_on_line), the genus-g form of lattice_yangMills_zeta.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'genusHeat 1|genusXi 1|squareLattice_eq|heckeSquare_eq|lattice_genus' over all *.lean: none.",
+    "value": "Restatements only: they let the genus-g chain, the torus chain and the three lattice normalisations be used interchangeably, and give Toy2D's H-carrying cylinder lemmas an unconditional name."
+   },
+   "check": {
+    "id": "Y2-26",
+    "verdict": "keep",
+    "reason": "(c) All five are true. genusHeat 1 = heatTrace follows by funext and ymGenus_one. genusXi 1 s: 2s + 2·1 - 2 = 2s after push_cast. squareLattice t N and heckeSquare q N are latticeZ β (N+1) (N+1) after N+1-1 = N (MigdalJoin.latticeZ:79). cylConnGram_eq' instantiates cylConnGram_eq L H hβ a ht (CylinderCorr:177, L explicit, [NeZero L]). (a) None of them exists (grep genusHeat 1, squareLattice_eq, heckeSquare_eq). The bundle lattice_genus_zeta has no Lean yet."
+   },
+   "slice": "Y2-2d-surfaces"
+  }
+ ],
+ "checker_missed_notes": {
+  "Y2-2d-surfaces": "1) The Ell2 toy and the genuine operator are never joined. j ↦ χ_{2j}∘hol is an isometry Ell2 → L²(Slice L) that intertwines toyS L hβ with Z_β^{-L}·kerOp(sliceKer L β) on the centre-even sector (Toy2D/L2Model.lean diag/vacuum, Gap.lean:91). Y2-02's prose says this but no candidate states it. 2) There is no genus-g SO(3) sector: (genusZ β g n 0 + genusZ β g n 1)/2 and its limit (ymGenus g + ymGenusTwisted g)/2, the genus-g analogue of Y2-15. GenusGlue has tendsto_genus and tendsto_genus_twisted, and HartnollAdelic/SO3Torus covers only the torus. 3) The Hecke angle-law torus WilsonTorus.heckeWeights (SO(3)-like, even j, q = 1/(3q)) is not compared with edgeWeights (Y2-11), with ymTorusSO3, or with any continuum limit. 4) Lee–Yang through Y2-06 is not stated: once the SU(2) chain on ZMod T is the sphere, su2_leeYang gives a zero-location theorem for the sphere partition function with a link field. 5) Seth's unbuilt intake/raw/plans_2026-12-18/seth_wilson_notes/ym_branch_a85548f47b/lean/src/YMCentre/Toy2D/CentreDecay.lean has two-sided torus flux-sector bounds (torusZe_flux_bounds, torusZ_twist_decay at rate -log cHat β 1). It imports the missing YMCentre.Toy2D.CentreStrict; it bears on Y2-07 and Y2-15, and the 2D analogue of OneBox's fluxFrac/boxDefect is not stated. 6) Name collisions if all candidates go in one RH.Stitch2D module that opens both namespaces: sliceHaar and plaq (RH.TransferOperator vs YMCentre.Toy2D), sliceAt (RH.RotorLeeYang vs Toy2D), negOne (RH.OneBox vs YMIRBasin, needed by genusZ and chiK_negOne_mul). 7) The 2D analogue of MigdalJoin.lattice_torus_P_le / TorusTwoD.P, the time defect, is not stated against OneBox's boxDefect form. 8) Y2-16 could reuse WilsonLoops.tension k β := -log decayRatio k β (WilsonLoops.lean:242), which has no limit theorem in the tree."
+ }
+}

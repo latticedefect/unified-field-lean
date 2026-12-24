@@ -1,0 +1,329 @@
+{
+ "unit": "ym_hecke_coupling",
+ "folder": "HeckeCoupling",
+ "module_dir": "Vendor/Whole/Dec24/HeckeCoupling",
+ "intake_dir": "intake/raw/plans_2026-12-24/ym_hecke_coupling",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "Y2-10",
+    "title": "At the Hecke-matched coupling the 2D transfer contracts at least as fast as the Ramanujan-edge spin-1 Hecke ratio: HasRatio (toyS L _) ((a₂(2√q)/a₂(q+1))^L) = (3q/(q²+q+1))^L",
+    "kind": "join",
+    "joins": "Toy2D (toyS) + HeckeLimit (matchedCoupling) + WilsonEdgeODE/HeckeAngleLaw (Seth's Wilson-below-edge chain, edge_ratio) + TransferOperator.HasRatio",
+    "uses": [
+     {
+      "name": "RH.YangMillsTheta.matchedCoupling",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean:33",
+      "signature": "def matchedCoupling (q : ℝ) : ℝ := 2 * couplingStar q"
+     },
+     {
+      "name": "RH.YangMillsTheta.matchedCoupling_pos",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean:35",
+      "signature": "theorem matchedCoupling_pos {q : ℝ} (hq : 1 < q) : 0 < matchedCoupling q"
+     },
+     {
+      "name": "RH.MigdalJoin.cHat_eq_decayRatio",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:49",
+      "signature": "theorem cHat_eq_decayRatio {β : ℝ} (hβ : 0 < β) (k : ℕ) : YMCentre.Toy2D.cHat β k = decayRatio k (β / 2)"
+     },
+     {
+      "name": "RH.WilsonEdgeODE.wilson_lt_edge_couplingStar",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/WilsonEdgeODE.lean:439",
+      "signature": "theorem wilson_lt_edge_couplingStar {q : ℝ} (hq : 1 < q) {k : ℕ} (hk : 2 ≤ k) : decayRatio k (couplingStar q) < heckePow q (2 * √q) k / heckePow q (q + 1) k ∧ heckePow q (2 * √q) k / heckePow q (q + 1) k < decayRatio 1 (couplingStar q) ^ k"
+     },
+     {
+      "name": "RH.BoostRotation.heckePow",
+      "path_line": "Vendor/Whole/Dec13/BoostRotation/BoostRotation.lean:251",
+      "signature": "noncomputable def heckePow (q lam : ℝ) : ℕ → ℝ | 0 => 1 | 1 => lam | k + 2 => lam * heckePow q lam (k + 1) - q * heckePow q lam k"
+     },
+     {
+      "name": "RH.Stitch2D.toyS_hasRatio",
+      "path_line": "(Y2-09, proposed)",
+      "signature": "HasRatio (toyS L hβ) (cHat β 2 ^ L)"
+     }
+    ],
+    "proposed_lean": "theorem toy_hasRatio_matched {q : ℝ} (hq : 1 < q) (L : ℕ) [NeZero L] :\n    RH.TransferOperator.HasRatio (YMCentre.Toy2D.toyS L (RH.YangMillsTheta.matchedCoupling_pos hq))\n      ((RH.BoostRotation.heckePow q (2 * √q) 2 / RH.BoostRotation.heckePow q (q + 1) 2) ^ L)\n\ntheorem edge_spin_one {q : ℝ} (hq : 0 ≤ q) :\n    RH.BoostRotation.heckePow q (2 * √q) 2 / RH.BoostRotation.heckePow q (q + 1) 2 = 3 * q / (q ^ 2 + q + 1)",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit",
+     "Vendor.Whole.Dec23.TransferOperator.KernelGap"
+    ],
+    "imports_built": true,
+    "proof_plan": "cHat (matchedCoupling q) 2 = decayRatio 2 (couplingStar q) by cHat_eq_decayRatio and matchedCoupling q / 2 = couplingStar q (unfold, ring); (wilson_lt_edge_couplingStar hq le_rfl).1 bounds it by the edge; HasRatio.mono (toyS_hasRatio _ L) (pow_le_pow_left₀ (cHat_pos _ 2).le h.le L). edge_spin_one: heckePow q λ 2 = λ² − q by the recursion; (2√q)² = 4q (Real.sq_sqrt), (q+1)² − q = q² + q + 1.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'heckeEdge|heckePow' in Vendor/Whole/Dec22 and Toy2D: none; matchedCoupling used only in HeckeLimit; toyS used only in Toy2D Gap/Unconditional.",
+    "value": "One statement through four constructions: Seth's 2D transfer operator, at the coupling HeckeLimit matches to Hecke degree q + 1, contracts the vacuum complement per spatial site at least by the Ramanujan-edge spin-1 Hecke ratio a₂(2√q)/a₂(q+1) = 3q/(q²+q+1), from Seth's W_k < H_k chain."
+   },
+   "check": {
+    "id": "Y2-10",
+    "verdict": "keep",
+    "reason": "(b) matchedCoupling q = 2·couplingStar q (HeckeLimit:33), so cHat (matchedCoupling q) 2 = decayRatio 2 (couplingStar q) by cHat_eq_decayRatio. (wilson_lt_edge_couplingStar hq (k := 2) le_rfl).1 gives the strict bound by heckePow q (2√q) 2 / heckePow q (q+1) 2. (c) heckePow q λ 2 = λ² - q from the recursion (BoostRotation:251), so the ratio is 3q/(q²+q+1) for q ≥ 0. The composition with toyS_hasRatio (Y2-09) and HasRatio.mono is correct. (a) The spin-one edge identity is in no Vendor file (grep 'q ^ 2 + q + 1', '3 * q /')."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-16",
+    "title": "Seth's toy mass bound is sharp: β·(−log cHat β 2) → 4 and β·(−log cHat β 1) → 3/2",
+    "kind": "join",
+    "joins": "Toy2D.CHat/Gap (cHat_one_scaling, toy2D_mass_lower) with YangMillsTheta.ContinuumLimit (tendsto_weight, the Casimir rates) via MigdalJoin.cHat_eq_decayRatio",
+    "uses": [
+     {
+      "name": "YMCentre.Toy2D.toy2D_mass_lower",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Gap.lean:163",
+      "signature": "theorem toy2D_mass_lower {β : ℝ} (hβ : 0 < β) (L : ℕ) : (L : ℝ) * ((4 / β) * (1 - 2 / β)) ≤ -((L : ℝ) * Real.log (cHat β 2))"
+     },
+     {
+      "name": "YMCentre.Toy2D.cHat_one_scaling",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CHat.lean:89",
+      "signature": "theorem cHat_one_scaling (hβ : 0 < β) : (4 / β) * (1 - 2 / β) ≤ -Real.log (cHat β 2)"
+     },
+     {
+      "name": "RH.YangMillsTheta.tendsto_weight",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean:153",
+      "signature": "theorem tendsto_weight : ∀ k : ℕ, Tendsto (fun x => x * (1 - weight k x)) atTop (𝓝 ((k : ℝ) * (k + 2) / 2))"
+     },
+     {
+      "name": "RH.YangMillsTheta.tendsto_one_of_rate",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/ContinuumLimit.lean:143",
+      "signature": "theorem tendsto_one_of_rate {f : ℝ → ℝ} {c : ℝ} (h : Tendsto (fun x => x * (1 - f x)) atTop (𝓝 c)) : Tendsto f atTop (𝓝 1)"
+     },
+     {
+      "name": "RH.MigdalJoin.cHat_eq_decayRatio",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:49",
+      "signature": "(as in Y2-10)"
+     }
+    ],
+    "proposed_lean": "theorem tendsto_toy_mass :\n    Filter.Tendsto (fun β => β * -Real.log (YMCentre.Toy2D.cHat β 2)) Filter.atTop (nhds 4)\n\ntheorem tendsto_fund_mass :\n    Filter.Tendsto (fun β => β * -Real.log (YMCentre.Toy2D.cHat β 1)) Filter.atTop (nhds (3 / 2))",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.ContinuumLimit"
+    ],
+    "imports_built": true,
+    "proof_plan": "Eventually (β > 0) cHat β k = weight k β (cHat_eq_decayRatio; weight k x := decayRatio k (x/2)). tendsto_weight 2 (limit 2·4/2 = 4) and 1 (3/2); weight → 1 by tendsto_one_of_rate; squeeze x(1 − w) ≤ x(−log w) ≤ x(1 − w)/w (Real.log_le_sub_one_of_pos, Real.one_sub_inv_le_log_of_pos), the hlog step of ContinuumLimit.tendsto_weight_pow.",
+    "size": "short",
+    "already_searched": "grep -rn 'toy2D_mass_lower|cHat_one_scaling' outside Toy2D: none; grep 'cHat' in Vendor/Whole/Dec22 and Dec23: only GenusGlue's kappa_eq_cHat.",
+    "value": "Joins Seth's 2D mass bound to YangMillsTheta's Casimir rates: the coefficient 4/β is sharp, and per unit physical area (A/(2β) → t) the toy gap is the adjoint Casimir 8 and the full-operator gap (Y2-02) the fundamental Casimir 3, the exponents of ymTorus."
+   },
+   "check": {
+    "id": "Y2-16",
+    "verdict": "keep",
+    "reason": "(c) It is true. For β > 0, cHat β k = weight k β (cHat_eq_decayRatio; weight k x := decayRatio k (x/2)). tendsto_weight gives β(1-w) → 4 for k = 2 and → 3/2 for k = 1. The squeeze 1-w ≤ -log w ≤ (1-w)/w with w → 1 (tendsto_one_of_rate) finishes. toy2D_mass_lower already gives the lower bound 4(1-2/β), so the limit 4 is sharp. (a) There is no log-rate limit in the tree; ContinuumLimit.tendsto_gap is the (1-w) form. WilsonLoops.tension k β := -log decayRatio k β exists, so this could be stated as β·tension k (β/2)."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y3-11",
+    "title": "Every face weight of the 4D flux sum is below the Brandt Hecke edge at matched coupling",
+    "kind": "join",
+    "joins": "The 4D SU(2) partition function's flux coefficients (RH.CubeGlue.flux_sum, kappa β k) with the Hecke-edge weights of the (q+1)-regular Brandt/Hecke walk (RH.WilsonHecke.heckeEdge), through MigdalJoin.kappa_eq_decayRatio and WilsonEdgeODE.wilsonBelowEdge.",
+    "uses": [
+     {
+      "name": "RH.CubeGlue.flux_sum",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/FluxSum.lean:127",
+      "signature": "theorem flux_sum {β : ℝ} (hβ : 0 < β) : HasSum (fun k : Face L → ℕ => (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * fluxAmp k) (wilsonPartitionFunction 2 L β / (Real.exp (-β) * Zβ β) ^ Fintype.card (Face L))"
+     },
+     {
+      "name": "RH.WilsonHecke.sandwich_of_wilsonBelowEdge",
+      "path_line": "Vendor/Whole/Dec16/WilsonHecke/WilsonHecke.lean:241",
+      "signature": "theorem sandwich_of_wilsonBelowEdge (h : WilsonBelowEdge) {β η : ℝ} (hβ0 : 0 < β) (hη : 0 < η) (hβ : r1 β = 1 / cosh η) {k : ℕ} (hk : 2 ≤ k) : 0 < decayRatio k β ∧ decayRatio k β < heckeEdge k η ∧ heckeEdge k η < decayRatio 1 β ^ k"
+     },
+     {
+      "name": "RH.WilsonEdgeODE.wilsonBelowEdge",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/WilsonEdgeODE.lean:430",
+      "signature": "theorem wilsonBelowEdge : WilsonBelowEdge"
+     },
+     {
+      "name": "RH.MigdalJoin.kappa_eq_decayRatio",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:54",
+      "signature": "theorem kappa_eq_decayRatio {β : ℝ} (hβ : 0 < β) (k : ℕ) : YMCentre.Toy2D.kappa β k = decayRatio k (β / 2)"
+     }
+    ],
+    "proposed_lean": "namespace RH.CubeGlue\n\ntheorem flux_weight_below_edge {β η : ℝ} (hβ : 0 < β) (hη : 0 < η)\n    (hr : RH.ClassGaugeBridge.r1 (β / 2) = 1 / Real.cosh η) {k : ℕ} (hk : 2 ≤ k) :\n    0 < YMCentre.Toy2D.kappa β k ∧ YMCentre.Toy2D.kappa β k < RH.WilsonHecke.heckeEdge k η ∧\n      RH.WilsonHecke.heckeEdge k η < YMCentre.Toy2D.kappa β 1 ^ k",
+    "imports": [
+     "Vendor.Whole.Dec23.CubeGlue.FluxSum",
+     "Vendor.Whole.Dec18.SethWilsonNotes.WilsonEdgeODE",
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin"
+    ],
+    "imports_built": true,
+    "proof_plan": "Rewrite with kappa_eq_decayRatio hβ (at k and at 1), then sandwich_of_wilsonBelowEdge RH.WilsonEdgeODE.wilsonBelowEdge (half_pos hβ) hη hr hk. About 10 lines.",
+    "size": "mechanical",
+    "already_searched": "- `grep -rln -E 'heckeEdge|wilsonBelowEdge|sandwich_of_wilsonBelowEdge' Vendor`: only WilsonHecke, WilsonBessel, WilsonEdgeODE, WilsonLoops, BrandtLoops.\n- No file in Dec22/Dec23 (CubeGlue, GenusGlue) uses them.\n- GenusGlue.kappa_eq_weight (GenusGlue.lean:288) identifies kappa with YangMillsTheta.weight but not with the edge.",
+    "value": "This is the record's spin-sandwich 0 < W_k < H_k < W₁^k read on the 4D torus: each face coefficient of the 4D flux expansion sits strictly between 0 and the Brandt-walk edge weight. It joins the Dec23 4D glue to the Dec16/Dec18 Hecke-edge work."
+   },
+   "check": {
+    "id": "Y3-11",
+    "verdict": "keep",
+    "reason": "(a) Not in the tree. heckeEdge and sandwich_of_wilsonBelowEdge are used only in WilsonHecke, WilsonBessel, WilsonEdgeODE, WilsonLoops and BrandtLoops. The only kappa-to-ratio statements are MigdalJoin.kappa_eq_decayRatio and GenusGlue.kappa_eq_weight, and no Dec22/Dec23 file names an edge bound. (b) The signatures match: kappa_eq_decayRatio (MigdalJoin.lean:54, needs 0 < β), sandwich_of_wilsonBelowEdge (WilsonHecke.lean:241, `r1 β = 1 / cosh η` with Real.cosh under `open Real`) and wilsonBelowEdge (WilsonEdgeODE.lean:430). FluxSum's kappa is YMCentre.Toy2D.kappa (FluxSum.lean:25). (c) It is true for β > 0 and k ≥ 2 with r1(β/2) = sech η; the hypotheses can be met through couplingStar_spec. It is a three-line restatement: it names flux_sum's face weight but does not use flux_sum. (d) The oleans exist."
+   },
+   "slice": "Y3-ym-outside"
+  },
+  {
+   "candidate": {
+    "id": "X1-05",
+    "title": "At every Hecke degree q ≥ q₀ the matched coupling is in the 4D uniform-gap range: UniformGap N (matchedCoupling q)",
+    "kind": "join",
+    "joins": "YangMillsTheta HeckeLimit.matchedCoupling and ClassGaugeBridge.couplingStar (the coupling with W₁ = 2√q/(q+1), Ramanujan's ratio) ↔ TransferOperator SmallCoupling.uniformGap_small (the 4D SU(N) Wilson transfer has a gap uniform in the volume for 0 ≤ β ≤ 1/160)",
+    "uses": [
+     {
+      "name": "RH.YangMillsTheta.matchedCoupling",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean:33",
+      "signature": "def matchedCoupling (q : ℝ) : ℝ := 2 * couplingStar q"
+     },
+     {
+      "name": "RH.ClassGaugeBridge.r1 / r1_strictMono / r1_couplingStar / decayRatio_zero",
+      "path_line": "Vendor/Whole/Dec13/ClassGaugeBridge/ClassGaugeBridge.lean:82,402,444,157",
+      "signature": "noncomputable def r1 (β : ℝ) : ℝ := decayRatio 1 β; theorem r1_strictMono : StrictMono r1; theorem r1_couplingStar {q : ℝ} (hq : 1 < q) : 0 ≤ couplingStar q ∧ r1 (couplingStar q) = 2 * √q / (q + 1); theorem decayRatio_zero {k : ℕ} (hk : 1 ≤ k) : decayRatio k 0 = 0"
+     },
+     {
+      "name": "RH.TransferOperator.uniformGap_small / UniformGap",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SmallCoupling.lean:269; LatticeGap.lean:248",
+      "signature": "theorem uniformGap_small (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 160) : UniformGap N β; def UniformGap (N : ℕ) (β : ℝ) : Prop := ∃ δ : ℝ, 0 < δ ∧ ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L → HasRatio (transfer N L β) (Real.exp (-δ))"
+     }
+    ],
+    "proposed_lean": "namespace RH.MatchedGap\n\ntheorem couplingStar_lt {q β₀ : ℝ} (hq : 1 < q) (hβ₀ : 0 < β₀) (h : 2 * √q / (q + 1) < RH.ClassGaugeBridge.r1 β₀) :\n    RH.ClassGaugeBridge.couplingStar q < β₀\n\ntheorem matched_uniformGap (N : ℕ) : ∃ q₀ : ℝ, 1 < q₀ ∧ ∀ q : ℝ, q₀ ≤ q →\n    RH.TransferOperator.UniformGap N (RH.YangMillsTheta.matchedCoupling q)\nend RH.MatchedGap",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit",
+     "Vendor.Whole.Dec23.TransferOperator.SmallCoupling"
+    ],
+    "imports_built": true,
+    "proof_plan": "couplingStar_lt: (r1_couplingStar hq).2 ▸ r1_strictMono.lt_iff_lt.1 h. matched_uniformGap: c := r1 (1/320) > 0 by r1_strictMono applied to 0 < 1/320 and decayRatio_zero (k = 1). Use 2√q/(q+1) ≤ 2/√q, and choose q₀ with 2/√q₀ < c (q₀ = max 2 ((2/c)^2 + 1)). Then couplingStar q < 1/320, so matchedCoupling q < 1/160. Nonnegativity is (r1_couplingStar hq).1. Finish with uniformGap_small N.",
+    "size": "short",
+    "already_searched": "grep in Vendor/Whole/Dec23 for matchedCoupling|couplingStar: no hit. Files mentioning UniformGap: LatticeGap, SmallCoupling, OneBox and RotorGap (in progress); none mentions couplingStar or matchedCoupling. OneBox NOTES: no theorem takes UniformGap as a hypothesis.",
+    "value": "Joins two YM sessions' objects. The Hecke-matched lattice coupling of the 2D tower (ClassGaugeBridge/HeckeLimit) at large degree lands in the 4D transfer operator's proved uniform-gap range. This is the strong-coupling end (q → ∞); the continuum end, q → 1, is HeckeLimit's tendsto_hecke_torus. Reading the matched coupling as a 4D coupling is a reading."
+   },
+   "check": {
+    "id": "X1-05",
+    "verdict": "fix",
+    "reason": "Not in the tree: matchedCoupling and couplingStar are never used with UniformGap. The Lean is true: r1 is StrictMono with r1 0 = 0 (decayRatio_zero), so r1(1/320) > 0, and 2√q/(q+1) → 0; then r1(couplingStar q) = 2√q/(q+1) < r1(1/320) gives couplingStar q < 1/320 and matchedCoupling q < 1/160. couplingStar_bounds' upper bound is only 1/(1 − sech), so strict monotonicity is the right tool, and hβ₀ is not needed. The conventions agree only at N = 2. couplingStar is an SU(2) one-link coupling, e^{2β cos θ}. weight 1 x = decayRatio 1 (x/2), so matchedCoupling q has weight e^{(x/2) Re tr U}. TransferOperator.plaq N = 1 − Re tr/N, so at N = 2 that is exactly β·plaq up to e^{−β}. For N ≠ 2 the statement substitutes a number for a coupling. State it at N = 2, with the real new content, couplingStar → 0 as q → ∞, as its own lemma.",
+    "corrected_lean": "namespace RH.MatchedGap\nopen Filter Topology\n\ntheorem couplingStar_lt {q β₀ : ℝ} (hq : 1 < q) (h : 2 * √q / (q + 1) < RH.ClassGaugeBridge.r1 β₀) :\n    RH.ClassGaugeBridge.couplingStar q < β₀\n\ntheorem tendsto_matchedCoupling : Tendsto RH.YangMillsTheta.matchedCoupling atTop (𝓝 0)\n\n/-- the matched coupling is an SU(2) coupling: weight e^{(β/2) Re tr U}, the 4D SU(2) Wilson action β·(1 − Re tr/2) -/\ntheorem matched_uniformGap : ∃ q₀ : ℝ, 1 < q₀ ∧ ∀ q : ℝ, q₀ ≤ q →\n    RH.TransferOperator.UniformGap 2 (RH.YangMillsTheta.matchedCoupling q)\n\nend RH.MatchedGap",
+    "corrected_imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit",
+     "Vendor.Whole.Dec23.TransferOperator.SmallCoupling"
+    ]
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "Y2-17",
+    "title": "Seth's Weyl/Villain coefficients are the Toy2D Haar character coefficients: ∫ f(classAngle U) χ_k(U) dU = charCoeff f (k+1); aW and the EAV weight's coefficients",
+    "kind": "identification",
+    "joins": "Seth's YMCentre.Compactified.Basic (villain, eavWeight, sliceCoeff, charCoeff, Theorem B charCoeff_eq_sub) with Toy2D/GenusGlue character calculus (chiK, aW, CharSeries)",
+    "uses": [
+     {
+      "name": "YMCentre.Compactified.charCoeff",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Compactified/Basic.lean:44",
+      "signature": "def charCoeff (f : ℝ → ℝ) (n : ℕ) : ℝ := (2 / π) * ∫ φ in (0 : ℝ)..π, f φ * Real.sin ((n : ℝ) * φ) * Real.sin φ"
+     },
+     {
+      "name": "YMCentre.Compactified.eavWeight",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Compactified/Basic.lean:36",
+      "signature": "def eavWeight (b : ℝ) (U : SUN 2) : ℝ := villain b (classAngle U)"
+     },
+     {
+      "name": "YMCentre.Compactified.villain",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Compactified/Basic.lean:33",
+      "signature": "def villain (b θ : ℝ) : ℝ := ∑' k : ℤ, Real.exp (-(b / 2) * (θ + 2 * π * (k : ℝ)) ^ 2)"
+     },
+     {
+      "name": "YMCentre.Compactified.charCoeff_eq_sub",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Compactified/Basic.lean:120",
+      "signature": "theorem charCoeff_eq_sub (f : ℝ → ℝ) (hf : Continuous f) (n : ℕ) (hn : 1 ≤ n) : charCoeff f n = sliceCoeff f (n - 1) - sliceCoeff f (n + 1)"
+     },
+     {
+      "name": "YMCentre.Toy2D.weyl_class_native",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/WeylClass.lean:146",
+      "signature": "theorem weyl_class_native (f : ℝ → ℝ) (hf : Continuous f) : ∫ U, f (halfReTr U) ∂(sunHaar 2) = (2 / π) * ∫ θ in (0 : ℝ)..π, f (Real.cos θ) * Real.sin θ ^ 2"
+     },
+     {
+      "name": "RH.MigdalJoin.cos_classAngle",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:116",
+      "signature": "theorem cos_classAngle (U : SUN 2) : Real.cos (classAngle U) = halfReTr U"
+     },
+     {
+      "name": "RH.MigdalJoin.chiK_eq_cu",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:113",
+      "signature": "theorem chiK_eq_cu (k : ℕ) (U : SUN 2) : YMCentre.Toy2D.chiK k U = cu k (halfReTr U)"
+     },
+     {
+      "name": "RH.WilsonLoops.cu_cos_mul_sin",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/WilsonLoops.lean:46",
+      "signature": "theorem cu_cos_mul_sin (θ : ℝ) (k : ℕ) : cu k (cos θ) * sin θ = sin (((k : ℝ) + 1) * θ)"
+     }
+    ],
+    "proposed_lean": "theorem integral_classAngle_chiK (f : ℝ → ℝ) (hf : Continuous f) (k : ℕ) :\n    ∫ U, f (YMCentre.Compactified.classAngle U) * YMCentre.Toy2D.chiK k U ∂(sunHaar 2) =\n      YMCentre.Compactified.charCoeff f (k + 1)\n\ntheorem aW_eq_charCoeff (β : ℝ) (k : ℕ) :\n    YMCentre.Toy2D.aW β k = YMCentre.Compactified.charCoeff (fun φ => Real.exp (β * Real.cos φ)) (k + 1)\n\ntheorem eav_charCoeff {b : ℝ} (hb : 0 < b) (k : ℕ) :\n    ∫ U, YMCentre.Compactified.eavWeight b U * YMCentre.Toy2D.chiK k U ∂(sunHaar 2) =\n      YMCentre.Compactified.charCoeff (YMCentre.Compactified.villain b) (k + 1)",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin",
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.Compactified.MeasurePos"
+    ],
+    "imports_built": true,
+    "proof_plan": "weyl_class_native applied to x ↦ f (arccos x) * U_k(x) (Real.continuous_arccos); on [0, π], arccos (cos θ) = θ (Real.arccos_cos) and U_k(cos θ)·sin θ = sin((k+1)θ) (chiK_eq_cu, cu_cos_mul_sin), so the Weyl integral is charCoeff f (k+1) (intervalIntegral.integral_congr on [0, π]). aW: plaqWeight β U = exp(β cos(classAngle U)) by cos_classAngle. eav: eavWeight is villain ∘ classAngle by definition, villain continuous (MeasurePos.villain_continuous).",
+    "size": "short",
+    "already_searched": "grep -rn 'charCoeff|sliceCoeff|eavWeight' outside Compactified/: none; grep 'villain' in Toy2D, GenusGlue, YangMillsTheta: none.",
+    "value": "Seth's compactified-model coefficients and the Toy2D/GenusGlue character calculus become one: with a completeness theorem for EAV (CharComplete's argument generalized to any continuous class function), CharSeries.glue/handle give EAV surfaces of every genus. Follow-on (substantial): sliceCoeff of villain is a Gaussian by Poisson summation, so the EAV ratios are e^{−k(k+2)/(2b)}·sinh((k+1)/b)/((k+1) sinh(1/b)) and the EAV torus has the same continuum limit ymTorus."
+   },
+   "check": {
+    "id": "Y2-17",
+    "verdict": "keep",
+    "reason": "(a) charCoeff, sliceCoeff and eavWeight are used nowhere outside Compactified/. (c) It is true. weyl_class_native applies to x ↦ f(arccos x)·U_k(x), which is continuous. On [0, π], arccos(cos θ) = θ (Real.arccos_cos) and U_k(cos θ)·sin θ = sin((k+1)θ) (chiK_eq_cu, cu_cos_mul_sin), which is exactly charCoeff f (k+1) after a cast push. aW holds for every β by cos_classAngle. eav uses villain_continuous hb (MeasurePos:92). (d) The MigdalJoin and MeasurePos oleans exist."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-18",
+    "title": "2D SU(N) Migdal for character-polynomial weights from CubeGlue's colour gluing (Colour.glue_same) on GenusGlue's surfaces",
+    "kind": "join",
+    "joins": "Dec23 CubeGlue.Colour (Flux, glue_same, glue_apart, entry_same; 4D colour gluing) with Dec22 GenusGlue (disc, surface, genus-g sums; SU(2) only)",
+    "uses": [
+     {
+      "name": "RH.ColourGlue.Flux",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:35",
+      "signature": "structure Flux (N : ℕ) where dim : ℕ; dim_pos : 0 < dim; rep : SUN N →* Matrix (Fin dim) (Fin dim) ℂ; cont : Continuous rep; irr : ∀ M, (∀ U, rep U * M = M * rep U) → ∃ c : ℂ, M = c • 1"
+     },
+     {
+      "name": "RH.ColourGlue.glue_same",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:168",
+      "signature": "theorem glue_same (r : Flux N) (A B : SUN N) : ∫ g, r.char (g * A) * r.char (g⁻¹ * B) ∂sunHaar N = r.char (B * A) / r.dim"
+     },
+     {
+      "name": "RH.ColourGlue.glue_apart",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:177",
+      "signature": "theorem glue_apart {r s : Flux N} (h : Apart r s) (A B : SUN N) : ∫ g, r.char (g * A) * s.char (g⁻¹ * B) ∂sunHaar N = 0"
+     },
+     {
+      "name": "RH.ColourGlue.entry_same",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:111",
+      "signature": "theorem entry_same (r : Flux N) (i j k l : Fin r.dim) : ..."
+     },
+     {
+      "name": "RH.ColourGlue.Family",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/ColourCube.lean:32",
+      "signature": "def Family (F : ι → Flux N) : Prop := ∀ a b, a ≠ b → Apart (F a) (F b)"
+     },
+     {
+      "name": "RH.YangMillsTheta.surface_glue (SU(2) template)",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:212",
+      "signature": "(as in Y2-05)"
+     }
+    ],
+    "proposed_lean": "noncomputable def colourDisc {N : ℕ} {ι : Type*} [Fintype ι] (F : ι → RH.ColourGlue.Flux N) (c : ι → ℂ) :\n    ℕ → SUN N → ℂ\n  | 0 => fun U => ∑ a, c a * (F a).char U\n  | n + 1 => fun W => ∫ U, colourDisc F c n U * ∑ a, c a * (F a).char (U⁻¹ * W) ∂sunHaar N\n\ntheorem colourDisc_eq {N : ℕ} [NeZero N] {ι : Type*} [Fintype ι] {F : ι → RH.ColourGlue.Flux N}\n    (hF : RH.ColourGlue.Family F) (c : ι → ℂ) (n : ℕ) (W : SUN N) :\n    colourDisc F c n W = ∑ a, c a ^ (n + 1) / ((F a).dim : ℂ) ^ n * (F a).char W\n\n-- with a handle lemma ∫∫ χ(a b a⁻¹ b⁻¹ W) = χ(W)/dim² and the closed genus-g sum Σ_a dim_a^{2−2g} (c_a/dim_a)^{n+1}",
+    "imports": [
+     "Vendor.Whole.Dec23.CubeGlue.ColourCube"
+    ],
+    "imports_built": true,
+    "proof_plan": "Induction with glue_same/glue_apart after U ↦ U⁻¹ and char_mul_comm (the template is GenusGlue.CharSeries.glue for SU(2)). Handle: from entry_same (matrix-coefficient orthogonality) derive ∫ χ(g A g⁻¹ B) dg = χ(A)χ(B)/dim (the SU(N) form of schur_junction_native), then ∫∫ χ(a b a⁻¹ b⁻¹ W) = χ(W)/dim² as in GenusGlue.chiK_handle. Closed surfaces evaluate at W = 1 with char_one.",
+    "size": "substantial",
+    "already_searched": "grep -rn 'colourDisc|Flux.*genus|colour.*surface' in Vendor: none; grep 'Flux 3' constructions: only vacuum 3, quark 3, (quark 3).bar (Colour.colours); yang_mills_theta/NOTES.md says the SU(3) lattice measure and limit are not in Lean (StatementsV3.sunHaar N exists for every N, Statements.lean:165).",
+    "value": "2D SU(N) Yang–Mills on every closed surface for weights in the span of a colour family, joining the 4D colour gluing of CubeGlue to the 2D surfaces of GenusGlue. It does not reach the Wilson or heat-kernel action: that needs every SU(3) irrep as a Flux 3, of which only 1, 3, 3̄ are built, so su3Torus's lattice side stays open."
+   },
+   "check": {
+    "id": "Y2-18",
+    "verdict": "fix",
+    "reason": "(c) The colourDisc_eq formula is true. Gluing via glue_same with A = 1, B = W gives c_a^{n+2}/d_a^{n+1}·χ_a(W), and glue_apart kills the cross terms. (b) Family is declared in ColourCube.lean under `variable {ι : Type*} [DecidableEq ι]`. By Lean 4's variable-inclusion rule, the instance on the included ι is likely part of Family's signature, so a statement with only [Fintype ι] may fail to synthesize DecidableEq ι. Adding [DecidableEq ι] is safe either way, and [NeZero N] is not needed. (a) Not in the tree: CubeGlue does only 4D cube gluing and has no colour surfaces."
+   },
+   "slice": "Y2-2d-surfaces"
+  }
+ ],
+ "checker_missed_notes": {}
+}

@@ -41,15 +41,11 @@ variable {p : ℕ} (B : BrandtTower p)
 
 /-! ### Transport to Mathlib's Euclidean space -/
 
-/-- **Deligne at every index from Ramanujan at the primes.** On the cusp space,
-`‖⟪w, T n w⟫‖ ≤ d(n) √n ⟪w, w⟫` for every `n` coprime to `p`. Classical (Hecke), proved here for every `n ≥ 1`
-(`cusp_bound_all_pos`): in the Euclidean model (`toE`) the cusp space is the orthogonal complement of the photon,
-`T ℓ` restricts to a symmetric operator on it with numerical radius `≤ 2√ℓ` (the `ramanujan` field), and by `T_rec`
-the orbit `k ↦ T(ℓ^k) w` is the Chebyshev recursion `ℓ^{k/2} U_k(T ℓ / 2√ℓ) w`; the eigenbasis of the symmetric
-operator and `|U_k| ≤ k + 1` on `[-1, 1]` give `‖T(ℓ^k) w‖ ≤ (k+1) ℓ^{k/2} ‖w‖` (`prime_pow_norm_bound`), and
-`T_mul` with the multiplicativity of `d` and `√·` extends it to all `n` (`cusp_norm_bound`). The one case not covered
-is the degenerate index `n = 0` (only when `p = 1`), which the structure fields do not constrain
-(`cusp_bound_zero_index`, a named sorry whose statement is false in general: the fix is a hypothesis `0 < n`). -/
+/-- **Deligne at every index from Ramanujan at the primes.** On the cusp space (vectors orthogonal to the photon),
+`‖⟪w, T n w⟫‖ ≤ d(n) √n ⟪w, w⟫` for every `n ≥ 1` coprime to `p`. In the Euclidean model (`toE`) `T ℓ` restricts to a
+symmetric operator on the cusp space with numerical radius `≤ 2√ℓ` (the `ramanujan` field); by `T_rec` the orbit
+`k ↦ T(ℓ^k) w` is the Chebyshev recursion `ℓ^{k/2} U_k(T ℓ / 2√ℓ) w`, `|U_k| ≤ k + 1` on `[-1, 1]` gives
+`‖T(ℓ^k) w‖ ≤ (k+1) ℓ^{k/2} ‖w‖`, and `T_mul` with the multiplicativity of `d` and `√·` extends it to all `n`. -/
 @[blueprint "thm:brandttower-cusp-bound-all"]
 theorem cusp_bound_all (n : ℕ) (hn0 : 0 < n) (hn : Nat.Coprime n p) (w : Fin B.H → ℂ)
     (hw : B.ip (photon B.H) w = 0) :

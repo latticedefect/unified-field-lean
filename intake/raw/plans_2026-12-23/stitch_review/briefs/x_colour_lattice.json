@@ -1,0 +1,299 @@
+{
+ "unit": "x_colour_lattice",
+ "folder": "ColourLattice",
+ "module_dir": "Vendor/Whole/Dec24/ColourLattice",
+ "intake_dir": "intake/raw/plans_2026-12-24/x_colour_lattice",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "X1-03",
+    "title": "The clock and shift of WallFlux are a 't Hooft pair in the colour SU(3): their commutator is ColourGlue.centre 3, flat Wilson lines are centre powers; one e^{2πi/3} and one −1 ∈ SU(2) across five folders",
+    "kind": "identification",
+    "joins": "FrontierDeSitter WallFlux (De Luca–Silverstein–Torroba face identifications: clock, shift, wilson; centreSU3 of Dec14 HeckeGauge) ↔ CubeGlue ColourGlue.centre/root/quark/Nality (used by ChemicalPotential colour_twist and Tetracode centre_invisible) ↔ YangMillsTheta SU3Torus.ω (the SU(3) torus's flux phase) ↔ OneBox.negOne (the 4D box twist) ↔ Seth's YMIRBasin.ConcreteHaar.negOne (YangMillsTheta genusZ tw = 1)",
+    "uses": [
+     {
+      "name": "RH.WallFlux.clock / shift / clock_shift",
+      "path_line": "Vendor/Whole/Dec21/FrontierDeSitter/WallFlux.lean:41,44,47",
+      "signature": "noncomputable def clock : Matrix (Fin 3) (Fin 3) ℂ := !![1, 0, 0; 0, centreSU3, 0; 0, 0, centreSU3 ^ 2]; def shift : Matrix (Fin 3) (Fin 3) ℂ := !![0, 0, 1; 1, 0, 0; 0, 1, 0]; theorem clock_shift : clock * shift = centreSU3 • (shift * clock)"
+     },
+     {
+      "name": "RH.WallFlux.wilson / wilson_commute_iff",
+      "path_line": "Vendor/Whole/Dec21/FrontierDeSitter/WallFlux.lean:55,60",
+      "signature": "noncomputable def wilson (a : ℝ) : Matrix (Fin 3) (Fin 3) ℂ := !![Complex.exp (2 * π * Complex.I * a / 3), 0, 0; 0, Complex.exp (2 * π * Complex.I * a / 3), 0; 0, 0, Complex.exp (-(4 * π * Complex.I * a / 3))]; theorem wilson_commute_iff (a : ℝ) : shift * wilson a = wilson a * shift ↔ ∃ m : ℤ, a = m"
+     },
+     {
+      "name": "RH.HeckeGauge.centreSU3",
+      "path_line": "Vendor/Whole/Dec14/HeckeGauge/HeckeGauge.lean:799",
+      "signature": "noncomputable def centreSU3 : ℂ := Complex.exp (2 * π * Complex.I / 3)"
+     },
+     {
+      "name": "RH.ColourGlue.root / centre / quark / char_quark",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:188,195,309,328",
+      "signature": "def root (N : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / N); def centre (N : ℕ) [NeZero N] : SUN N := ⟨root N • 1, by ...⟩; def quark (N : ℕ) [NeZero N] : Flux N where dim := N ...; theorem char_quark [NeZero N] (U : SUN N) : (quark N).char U = (U : Matrix (Fin N) (Fin N) ℂ).trace := rfl"
+     },
+     {
+      "name": "RH.SU3Torus.ω",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean:148",
+      "signature": "def ω : ℂ := Complex.exp (2 * π * Complex.I / 3)"
+     },
+     {
+      "name": "RH.OneBox.negOne",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:292",
+      "signature": "def negOne : SUN 2 := ⟨-1, Matrix.mem_specialUnitaryGroup_iff.2 ⟨Matrix.mem_unitaryGroup_iff.2 (by simp), by rw [Matrix.det_neg]; simp⟩⟩"
+     },
+     {
+      "name": "YMIRBasin.ConcreteHaar.negOne",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMIRBasin/ConcreteHaarSU2.lean:58",
+      "signature": "def negOne : SUN 2 := ⟨-1, neg_one_mem⟩  (used in RH.YangMillsTheta.genusZ, GenusGlue.lean:177)"
+     }
+    ],
+    "proposed_lean": "namespace RH.CentreJoin\nopen StatementsV3\n\ntheorem root_three : RH.ColourGlue.root 3 = RH.HeckeGauge.centreSU3\ntheorem su3Torus_omega : RH.SU3Torus.ω = RH.HeckeGauge.centreSU3\n\nnoncomputable def clockSU : SUN 3 := ⟨RH.WallFlux.clock, _⟩\ndef shiftSU : SUN 3 := ⟨RH.WallFlux.shift, _⟩\n\n/-- the face identifications are a 't Hooft twisted pair: their commutator is the colour centre -/\ntheorem clock_shift_centre : clockSU * shiftSU = RH.ColourGlue.centre 3 * (shiftSU * clockSU)\n\n/-- flat Wilson lines (wilson_commute_iff) are the centre powers -/\ntheorem wilson_nat (m : ℕ) : RH.WallFlux.wilson m = ((RH.ColourGlue.centre 3 ^ m : SUN 3) : Matrix (Fin 3) (Fin 3) ℂ)\n\ntheorem quark_char_clock_shift : (RH.ColourGlue.quark 3).char clockSU = 0 ∧ (RH.ColourGlue.quark 3).char shiftSU = 0\n\ntheorem negOne_eq_centre : RH.OneBox.negOne = RH.ColourGlue.centre 2 ∧ YMIRBasin.ConcreteHaar.negOne = RH.ColourGlue.centre 2\nend RH.CentreJoin",
+    "imports": [
+     "Vendor.Whole.Dec23.CubeGlue.Colour",
+     "Vendor.Whole.Dec21.FrontierDeSitter.WallFlux",
+     "Vendor.Whole.Dec22.YangMillsTheta.SU3Torus",
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusGlue"
+    ],
+    "imports_built": true,
+    "proof_plan": "root_three, su3Torus_omega: unfold and congr 1; push_cast (the ℕ-cast 3) and ring. clockSU membership: Matrix.mem_specialUnitaryGroup_iff. Unitarity: ext i j with fin_cases and simp [Matrix.mul_apply, Fin.sum_univ_three], using star ζ * ζ = 1 from ‖ζ‖ = 1 (IsPrimitiveRoot.norm'_eq_one, as in ColourGlue.centre's proof). Determinant: Matrix.det_fin_three with WallFlux.centre_pow_three. shiftSU: unitary and det 1 by Matrix.det_fin_three and decide/simp. clock_shift_centre: Subtype.ext, push the coercion, then WallFlux.clock_shift, centre's value root 3 • 1, root_three, Matrix.smul_mul and one_mul. wilson_nat: ext with fin_cases, using exp(2πi m/3) = ζ^m and exp(−4πi m/3) = ζ^m (Complex.exp_eq_exp_iff_exists_int with integer m), and centre^m = root^m • 1 (as in centre_pow). quark_char: trace clock = 1 + ζ + ζ² = 0 (IsPrimitiveRoot.geom_sum_eq_zero on root_primitive); trace shift = 0 by simp [Matrix.trace_fin_three]. negOne: Subtype.ext, then root 2 = exp(πi) = −1 (Complex.exp_pi_mul_I). First check that both negOne live in StatementsV3.SUN 2.",
+    "size": "short",
+    "already_searched": "Files mentioning centreSU3 intersected with SU3Torus|ColourGlue.root: none. SU3Torus.ω: no use outside SU3Torus. WallFlux users: only Tetracode (triple) and Vendor.lean; WallFlux intersected with specialUnitaryGroup|SUN 3: none. OneBox.negOne|ConcreteHaarSU2.negOne intersected with ColourGlue: none. grep clock|shift in CubeGlue, OneBox, ChemicalPotential: only LatticeCode's latticeShift.",
+    "value": "Joins the M-theory compactification's flat SU(3) connection to the lattice colour group. The commutator of the face identifications is the centre element whose N-ality ColourGlue.neutral, ChemicalPotential.colour_twist and Tetracode.centre_invisible all use, so the wall's fractional flux is a 't Hooft twist. It also makes one object of the five copies of e^{2πi/3} and the three of −1 ∈ SU(2) used by the 2D twisted genus sector and the 4D box flux split."
+   },
+   "check": {
+    "id": "X1-03",
+    "verdict": "keep",
+    "reason": "Not in the tree. Outside its own file, centreSU3 is used only in WallFlux. SU3Torus.ω has no outside user. WallFlux.clock/shift have no SUN 3 packaging, and Tetracode uses only WallFlux.triple. All the objects line up. ColourGlue.centre N : StatementsV3.SUN N is root N • 1 with root N = exp(2πI/N); centreSU3 = SU3Torus.ω = exp(2πI/3); both negOne are ⟨-1, _⟩ : StatementsV3.SUN 2. Every claim is true: clock has det ζ³ = 1 and unit diagonal; shift is a 3-cycle with det 1; clock*shift = ζ•(shift*clock) with ζ = root 3; wilson m = ζ^m·1, since e^{-4πim/3} = e^{2πim/3}; tr clock = 1 + ζ + ζ² = 0 and tr shift = 0; root 2 = −1. The membership proofs of clockSU/shiftSU are left as `_` and must be supplied (`by …`). The statements as typed are right.",
+    "corrected_lean": "",
+    "corrected_imports": []
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "X1-06",
+    "title": "One E8: construction A of the code (shtuka/Eichler E8) is isometric, scale √2, to the doubled D8⁺ model of the colour/tetracode/WallFlux E8, through DLadder's Cartan coordinates; the three copies of 'InE8' are one",
+    "kind": "identification",
+    "joins": "Dec12 OpenaiErh ConstructionE8.cA, behind RH.AbsoluteShtuka.e8, EichlerRelation.e8e8 and the Kneser data ↔ RH.E8Absorption.Φ/Ψ (DLadder's Cartan coordinates) ↔ RH.GluedGenus.InE8Dbl (CubeGlue Tetracode/TetracodeRoots, WallFlux) = RH.Thesis.PackingE8.InE8 (E8Theta, E8HarmonicTheta, LisiTriality) = RH.E8Absorption.IsE8",
+    "uses": [
+     {
+      "name": "RH.OpenAIERH.Tensor.constructionA_e8 / cA",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ConstructionE8.lean:160,51",
+      "signature": "theorem constructionA_e8 : ∃ e : (Fin 8 → ℤ) ≃+ cA, (∀ c c', (e c : Fin 8 → ℤ) ⬝ᵥ (e c' : Fin 8 → ℤ) = 2 * (c ⬝ᵥ (CartanMatrix.E₈ *ᵥ c'))) ∧ CartanMatrix.E₈.det = 1; def cA : AddSubgroup (Fin 8 → ℤ) := rmCode.toAddSubgroup.comap red"
+     },
+     {
+      "name": "RH.E8Absorption.Φ / Ψ / Φ_isE8 / Ψ_Φ / Φ_Ψ / nrm_Φ / IsE8",
+      "path_line": "Definitions/Def_RH_E8Absorption.lean:798,813,829,844,858,876,401",
+      "signature": "def Φ (v : Fin 8 → ℤ) : Fin 8 → ℤ := ![v 0 + 2 * v 1 - 2 * v 2, ...]; lemma Φ_isE8 (v : Fin 8 → ℤ) : IsE8 (Φ v); lemma Ψ_Φ (v : Fin 8 → ℤ) : Ψ (Φ v) = v; lemma Φ_Ψ {y : Fin 8 → ℤ} (h : IsE8 y) : Φ (Ψ y) = y; lemma nrm_Φ (v : Fin 8 → ℤ) : nrm (Φ v) = 4 * (v ⬝ᵥ (E₈ *ᵥ v)); def IsE8 (y : Fin 8 → ℤ) : Prop := (∀ i, y i % 2 = y 0 % 2) ∧ (∑ i, y i) % 4 = 0"
+     },
+     {
+      "name": "RH.GluedGenus.InE8Dbl / e8RootsDbl",
+      "path_line": "Definitions/Def_U64_Designs.lean:98,121",
+      "signature": "def InE8Dbl (x : Fin 8 → ℤ) : Prop := (∀ i, x i % 2 = x 0 % 2) ∧ (∑ i, x i) % 4 = 0"
+     },
+     {
+      "name": "RH.Thesis.PackingE8.InE8 / e8RootsDbl",
+      "path_line": "Vendor/Whole/Nov01/E8Theta.lean:109,133",
+      "signature": "def InE8 (x : Fin 8 → ℤ) : Prop := (∀ i, x i % 2 = x 0 % 2) ∧ (∑ i, x i) % 4 = 0"
+     },
+     {
+      "name": "RH.AbsoluteShtuka.e8",
+      "path_line": "Vendor/Whole/Dec14/AbsoluteShtuka/AbsoluteShtuka.lean:527",
+      "signature": "def e8 : AddSubgroup (Fin 8 → ℚ) := cA.map (castVec 8)"
+     }
+    ],
+    "proposed_lean": "namespace RH.E8Models\n\ntheorem inE8Dbl_iff_isE8 (x : Fin 8 → ℤ) : RH.GluedGenus.InE8Dbl x ↔ RH.E8Absorption.IsE8 x := Iff.rfl\ntheorem inE8_iff_inE8Dbl (x : Fin 8 → ℤ) : RH.Thesis.PackingE8.InE8 x ↔ RH.GluedGenus.InE8Dbl x := Iff.rfl\ntheorem e8RootsDbl_eq : RH.GluedGenus.e8RootsDbl = RH.Thesis.PackingE8.e8RootsDbl := rfl\n\ntheorem cA_doubled : ∃ f : RH.OpenAIERH.Tensor.cA ≃ {x : Fin 8 → ℤ // RH.GluedGenus.InE8Dbl x},\n    ∀ y y', (f y : Fin 8 → ℤ) ⬝ᵥ (f y' : Fin 8 → ℤ) = 2 * ((y : Fin 8 → ℤ) ⬝ᵥ (y' : Fin 8 → ℤ))\nend RH.E8Models",
+    "imports": [
+     "Vendor.Whole.Dec12.OpenaiErh.ConstructionE8",
+     "Definitions.Def_RH_E8Absorption",
+     "Definitions.Def_U64_Designs",
+     "Vendor.Whole.Nov01.E8Theta"
+    ],
+    "imports_built": true,
+    "proof_plan": "The first three lemmas hold because the definitions have the same body (Iff.rfl and rfl). If rfl fails on the Finset unions, prove e8RootsDbl_eq by decide +kernel, as e8RootsDbl_card does. cA_doubled: obtain ⟨e, he, -⟩ := constructionA_e8. Set f y := ⟨Φ (e.symm y), Φ_isE8 _⟩, with inverse x ↦ e (Ψ x) (Ψ_Φ, Φ_Ψ, e.apply_symm_apply). For the inner product: Φ is additive (ext, simp [Φ], ring), so polarisation of nrm_Φ gives Φ c ⬝ᵥ Φ c' = 4 * (c ⬝ᵥ E₈ *ᵥ c'), using that E₈ is symmetric (CartanMatrix.E₈ transpose by decide). With he that is 2 * (e c ⬝ᵥ e c').",
+    "size": "short",
+    "already_searched": "Files mentioning InE8Dbl (6) intersected with cA|constructionA|AbsoluteShtuka.e8|rmCode: none. constructionA_e8|cA intersected with E8Absorption|InE8Dbl|IsE8|PackingE8: none. E8HarmonicTheta uses E8Absorption.Φ to PackingE8.InE8 (shell bijection at line 732), never with cA. No theorem equates GluedGenus.e8RootsDbl with PackingE8.e8RootsDbl; TetracodeRoots.mem_e8RootsDbl re-derives the membership by hand.",
+    "value": "Joins two sessions' E8s. The code/shtuka E8 (Kneser neighbours, AbsoluteShtuka, EichlerRelation's E8 ⊕ E8) becomes the colour E8 of the tetracode, WallFlux's A2 glue and the theta series, so the tetracode charges and the slots of the 240 roots can be read on the shtuka's neighbours."
+   },
+   "check": {
+    "id": "X1-06",
+    "verdict": "keep",
+    "reason": "The definitions match. GluedGenus.InE8Dbl (Def_U64_Designs:98), Thesis.PackingE8.InE8 (E8Theta:109) and E8Absorption.IsE8 (Def_RH_E8Absorption:401) have the same body, so Iff.rfl works. e8RootsDbl_eq should be rfl: the Decidable instances differ only by Eq.mpr proofs, which are irrelevant; Finset.filter_congr_decidable is the fallback. E8Absorption's E₈ is CartanMatrix.E₈ (open CartanMatrix; the docstring at :795 labels it to Mathlib's diagram), the same matrix as constructionA_e8. So Φ c ⬝ Φ c' = 4 (c ⬝ E₈ c') (by polarising nrm_Φ, or directly by simp), and he gives f y ⬝ f y' = 2 (y ⬝ y'). Not in the tree: constructionA_e8/cA is used in CodeLadder, CodeDescent, PrimeLadder, Turyn, ShtukaRungs and AbsoluteShtuka, never with InE8Dbl/IsE8. Nearby but different: E8Anisotropy.IsE8 (ℚ⁸, halve ∘ InE8Dbl) and E8HarmonicTheta's Φ-to-InE8 shell map.",
+    "corrected_lean": "",
+    "corrected_imports": []
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "X1-08",
+    "title": "The states of the colour fluxes in E8's A2 slots are the units of ℤ[ω]: the quark's three states are μ3, the antiquark's −μ3, and TetracodeRoots.quad is the norm",
+    "kind": "join",
+    "joins": "CubeGlue TetracodeRoots.states/quad (the 1, 3, 3̄ states in each of the four A2 slots of E8; 240 = 4·6 + 8·27) ↔ YangMillsTheta EisensteinCount (𝓞(ℚ(ζ3)) as pt m n = m + nε, its units ε^k, its norm m² + mn + n²)",
+    "uses": [
+     {
+      "name": "RH.ColourGlue.states / quad / mem_states_of_quad / quad_of_mem",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/TetracodeRoots.lean:43,49,60,70",
+      "signature": "def states (a : ZMod 3) : Finset (ℤ × ℤ) := if a = 0 then {(0, 0)} else if a = 1 then {(1, 0), (-1, 1), (0, -1)} else {(-1, 0), (1, -1), (0, 1)}; def quad (z : ℤ × ℤ) : ℤ := z.1 ^ 2 + z.1 * z.2 + z.2 ^ 2; theorem mem_states_of_quad {z : ℤ × ℤ} (h : quad z = 1) : z ∈ states ((z.1 - z.2 : ℤ) : ZMod 3); theorem quad_of_mem {a : ZMod 3} {z : ℤ × ℤ} (h : z ∈ states a) : quad z = (if a = 0 then 0 else 1) ∧ ((z.1 - z.2 : ℤ) : ZMod 3) = a"
+     },
+     {
+      "name": "RH.EisensteinCount.pt / eps / norm_pt / pt_inj / pt_mul_eps_pow / rot_iter / unit_eq_eps_pow / eps_isUnit",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean:172,169,232,244,254,259,295,319",
+      "signature": "def pt (m n : ℤ) : 𝓞 K := m + n * eps K; def eps : 𝓞 K := 1 + z K; theorem norm_pt (m n : ℤ) : Algebra.norm ℤ (pt K m n) = m ^ 2 + m * n + n ^ 2; theorem pt_inj {m n m' n' : ℤ} (h : pt K m n = pt K m' n') : m = m' ∧ n = n'; theorem pt_mul_eps_pow (k : ℕ) (v : ℤ × ℤ) : pt K v.1 v.2 * eps K ^ k = pt K (rot^[k] v).1 (rot^[k] v).2; theorem unit_eq_eps_pow (u : (𝓞 K)ˣ) : ∃ k < 6, (u : 𝓞 K) = eps K ^ k"
+     }
+    ],
+    "proposed_lean": "namespace RH.ColourUnits\nvariable (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]\n\ntheorem quad_eq_norm (z : ℤ × ℤ) : RH.ColourGlue.quad z = Algebra.norm ℤ (RH.EisensteinCount.pt K z.1 z.2)\n\ntheorem charged_states_iff_unit (z : ℤ × ℤ) :\n    (∃ a : ZMod 3, a ≠ 0 ∧ z ∈ RH.ColourGlue.states a) ↔ IsUnit (RH.EisensteinCount.pt K z.1 z.2)\n\ntheorem quark_states_iff (z : ℤ × ℤ) :\n    z ∈ RH.ColourGlue.states 1 ↔ ∃ k < 3, RH.EisensteinCount.pt K z.1 z.2 = RH.EisensteinCount.eps K ^ (2 * k)\n\ntheorem antiquark_states_iff (z : ℤ × ℤ) :\n    z ∈ RH.ColourGlue.states 2 ↔ ∃ k < 3, RH.EisensteinCount.pt K z.1 z.2 = -RH.EisensteinCount.eps K ^ (2 * k)\nend RH.ColourUnits",
+    "imports": [
+     "Vendor.Whole.Dec23.CubeGlue.TetracodeRoots",
+     "Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount"
+    ],
+    "imports_built": true,
+    "proof_plan": "quad_eq_norm: norm_pt, then rfl or ring. Units: by unit_eq_eps_pow and eps_isUnit.pow, IsUnit (pt z) ↔ ∃ k < 6, pt z = eps^k. eps^k = pt 1 0 * eps^k = pt (rot^[k] (1,0)) (pt_mul_eps_pow), and pt_inj gives z = rot^[k] (1,0). rot_iter lists (1,0),(0,1),(−1,1),(−1,0),(0,−1),(1,−1), which is states 1 ∪ states 2 (decide on the explicit Finsets). Even k gives states 1, odd k states 2, with eps^3 = −1 (eps_cube) for the sign. Note eps^(2k) = z^k, the cube roots of unity, since eps² = eps − 1 = z.",
+    "size": "short",
+    "already_searched": "Files mentioning ColourGlue.states|TetracodeRoots intersected with EisensteinCount|𝓞: none. The norm m² + mn + n² is defined three times (TetracodeRoots.quad on ℤ×ℤ, SU3Torus.eisNorm on ℕ, and EisensteinCount.norm_pt on 𝓞 K), and no theorem relates the first to the other two.",
+    "value": "Joins the colour reading of E8's roots (CubeGlue) to the SU(3) torus's number field (YangMillsTheta). The weights of 3 and 3̄ in each A2 slot are ±μ3 ⊂ ℤ[ω], the norm form is the field norm, and the 27 roots per tetracode word become choices of units of ℤ[ω]."
+   },
+   "check": {
+    "id": "X1-08",
+    "verdict": "keep",
+    "reason": "Checked by hand. pt K m n = m + n·eps with eps = 1 + z, and eps² = z, eps³ = −1, eps⁴ = z² = −1 − z = pt 0 (−1). So states 1 = {(1,0), (−1,1), (0,−1)} = {eps⁰, eps², eps⁴} = μ3, and states 2 = {(−1,0), (1,−1), (0,1)} = −μ3. quad = norm_pt's m² + mn + n². The units are the six eps^k (unit_eq_eps_pow), which are states 1 ∪ states 2. In EisensteinCount, `variable (K)` makes K explicit in z/eps/pt, as the proposal writes. Not in the tree: TetracodeRoots never meets 𝓞 K, and the norm form is defined three times with no theorem between them.",
+    "corrected_lean": "",
+    "corrected_imports": []
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "X1-09",
+    "title": "BianchiHecke's Eisenstein order in ℍ[ℝ] is 𝓞(ℚ(ζ3)), norm to norm, and FluxQuantumNumbers' ω = ½(1+i+j+k) is the unit ε = 1 + ζ3",
+    "kind": "join",
+    "joins": "HartnollAdelic BianchiHecke.eisenstein (the order behind De Clerck–Hartnoll–Yang's Bianchi Hecke operators T_n on ℍ³, inside the Hurwitz order) ↔ YangMillsTheta EisensteinCount (𝓞 K, the ideal counts of the SU(3) torus) ↔ FrontierDeSitter FluxQuantumNumbers.omega (the vacuum fluxes' ℤ3 charge u ≡ ω^Q)",
+    "uses": [
+     {
+      "name": "RH.QuaternionRung.eisenstein / qmk / omega_mem",
+      "path_line": "Vendor/Whole/Dec22/HartnollAdelic/BianchiHecke.lean:81,36,96",
+      "signature": "def eisenstein : Subring ℍ[ℝ] where carrier := {x | ∃ a b : ℤ, x = qmk ((a : ℝ) - b / 2) ((b : ℝ) / 2) ((b : ℝ) / 2) ((b : ℝ) / 2)} ...; def qmk (a b c d : ℝ) : ℍ[ℝ] := ⟨a, b, c, d⟩; theorem omega_mem : qmk (-1 / 2) (1 / 2) (1 / 2) (1 / 2) ∈ eisenstein ∧ qmk (-1 / 2) (1 / 2) (1 / 2) (1 / 2) ^ 2 + qmk (-1 / 2) (1 / 2) (1 / 2) (1 / 2) + 1 = 0"
+     },
+     {
+      "name": "RH.EisensteinCount.z / eps / pt / norm_pt / card_ideals_eq",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean:166,169,172,232,333",
+      "signature": "def z : 𝓞 K := (IsCyclotomicExtension.zeta_spec 3 ℚ K).toInteger; theorem card_ideals_eq (N : ℕ) (hN : 1 ≤ N) : Nat.card {I : Ideal (𝓞 K) // absNorm I = N} = Nat.card {p : ℕ × ℕ // RH.SU3Torus.eisNorm (p.1 + 1) p.2 = N}"
+     },
+     {
+      "name": "RH.FluxQuantumNumbers.omega",
+      "path_line": "Vendor/Whole/Dec21/FrontierDeSitter/FluxQuantumNumbers.lean:45",
+      "signature": "def omega : Q := hurwitzEmbed (rep 2)"
+     },
+     {
+      "name": "RH.QuaternionRung.castQ",
+      "path_line": "Vendor/Whole/Dec22/QuaternionRung/Hurwitz.lean:45",
+      "signature": "def castQ : ℍ[ℚ] →+* ℍ[ℝ] where ..."
+     }
+    ],
+    "proposed_lean": "namespace RH.BianchiEisenstein\nvariable (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {3} ℚ K]\n\nnoncomputable def eisEmbed : 𝓞 K →+* ℍ[ℝ]   -- 1 ↦ 1, z K ↦ qmk (-1/2) (1/2) (1/2) (1/2)\ntheorem eisEmbed_pt (m n : ℤ) : eisEmbed K (RH.EisensteinCount.pt K m n) = RH.QuaternionRung.qmk (m + n / 2) (n / 2) (n / 2) (n / 2)\ntheorem eisEmbed_injective : Function.Injective (eisEmbed K)\ntheorem eisEmbed_range : (eisEmbed K).range = RH.QuaternionRung.eisenstein\ntheorem normSq_eisEmbed (x : 𝓞 K) : Quaternion.normSq (eisEmbed K x) = (Algebra.norm ℤ x : ℝ)\ntheorem castQ_fluxOmega : RH.QuaternionRung.castQ RH.FluxQuantumNumbers.omega = eisEmbed K (RH.EisensteinCount.eps K)\n/-- substantial follow-up: elements of norm n in the Bianchi order, 6 per ideal -/\ntheorem ncard_eisenstein_norm (n : ℕ) (hn : 1 ≤ n) :\n    Set.ncard {x : ℍ[ℝ] | x ∈ RH.QuaternionRung.eisenstein ∧ Quaternion.normSq x = n} = 6 * Nat.card {I : Ideal (𝓞 K) // absNorm I = n}\nend RH.BianchiEisenstein",
+    "imports": [
+     "Vendor.Whole.Dec22.HartnollAdelic.BianchiHecke",
+     "Vendor.Whole.Dec22.YangMillsTheta.EisensteinCount",
+     "Vendor.Whole.Dec21.FrontierDeSitter.FluxQuantumNumbers"
+    ],
+    "imports_built": true,
+    "proof_plan": "eisEmbed: write x in the basis (bas K): x = a + b z. Map it to a + b ω_B, with ω_B = qmk (-1/2) (1/2) (1/2) (1/2). Additivity comes from (bas K).repr; multiplicativity from z² = −z − 1 (EisensteinCount.z_sq) and ω_B² = −ω_B − 1 (omega_mem.2), since ω_B commutes with the reals. Alternatively build it with PowerBasis.lift on IsPrimitiveRoot.integralPowerBasis, if Mathlib's lift accepts this target. eisEmbed_pt: pt m n = (m+n) + n z (pt_eq_elt), then ext and simp. Range: eisenstein's carrier with a = m+n, b = n. Injective: from coordinates and pt_inj. normSq: (m + n/2)² + 3n²/4 = m² + mn + n², which is norm_pt. castQ_fluxOmega: unfold hurwitzEmbed (rep 2) and check the coordinates (1/2, 1/2, 1/2, 1/2) = 1 + ω_B; the FluxQuantumNumbers docstring's ½(1+i+j+k) has to be checked against the Lean. ncard: transport by eisEmbed. Units: 6 (unit_eq_eps_pow and eps_isUnit). Principal ideals: Mathlib's three_pid, as card_ideals_eq uses.",
+    "size": "substantial",
+    "already_searched": "Files mentioning QuaternionRung.eisenstein|eisenstein_leftEuclid intersected with EisensteinCount|NumberField|𝓞: none. HartnollAdelic NOTES row 3: 'The rest of the coset count of Γ \\ Hk(p) ... is not built'. Row 4 builds T_n for the Eisenstein order without counting it. FluxQuantumNumbers.omega has no user outside its file.",
+    "value": "Joins the Hecke operators of the Bianchi group over ℤ[ω] (HartnollAdelic: De Clerck–Hartnoll–Yang's ℍ³) to the ring whose ideal counts give the SU(3) torus transform (YangMillsTheta). The degree count of T_n then follows from EisensteinCount, as HurwitzCount does for the Hurwitz order. The vacuum fluxes' ω lands in the same ring."
+   },
+   "check": {
+    "id": "X1-09",
+    "verdict": "keep",
+    "reason": "Checked. QuaternionRung.eisenstein = {qmk (a − b/2) (b/2) (b/2) (b/2)} with ω_B = qmk (−1/2) (1/2) (1/2) (1/2) and ω_B² + ω_B + 1 = 0 (omega_mem). pt m n = (m + n) + n z maps to qmk (m + n/2) (n/2) (n/2) (n/2), whose normSq is (m + n/2)² + 3n²/4 = m² + mn + n². FluxQuantumNumbers.omega = hurwitzEmbed (rep 2) with rep 2 = ![0,0,0,1], which is ⟨1/2, 1/2, 1/2, 1/2⟩ : ℍ[ℚ] (DesertOctavian.V172.Q = Quaternion ℚ). That is 1 + ω_B, the image of eps = 1 + z, so castQ_fluxOmega holds. Each norm-n element of ℤ[ω] accounts for 6 of the ideal count (PID, 6 units), so ncard = 6·#ideals is true. Not in the tree: eisenstein is used only in Slices.lean (IsEis, slices), and omega has no outside user. Building eisEmbed as a ring map takes work, via bas K or the cyclotomic power basis.",
+    "corrected_lean": "",
+    "corrected_imports": []
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "X1-11",
+    "title": "The three rational Hurwitz orders are one: CdBalance.hurwitzOrder (DeuringBridge's p = 2, maximal, one class) = QuaternionRung.hurwitzQ (ℍ⁵ Hecke operators) = DLadder.Four.Hur",
+    "kind": "identification",
+    "joins": "Dec14 CdBalance (DeuringFrobenius's p = 2 criterion: 'the Hurwitz order has one class') ↔ Dec22 QuaternionRung/HartnollAdelic HurwitzCount (Γ = SL2(H) on ℍ⁵, 24(p+1) elements of norm p) ↔ DLadder.Four.Hur (hur_eq_hurwitzQ already joins these two)",
+    "uses": [
+     {
+      "name": "RH.CdBalance.hurwitzOrder / ofH / isMaximalOrder_hurwitzOrder",
+      "path_line": "Vendor/Whole/Dec14/CdBalance/CdGammaTwo.lean:76,38,182",
+      "signature": "def hurwitzOrder : Submodule ℤ ℍ[ℚ, -1, -1] where carrier := {q | IsHurwitz (ofH q)} ...; def ofH (x : ℍ[ℚ, -1, -1]) : Q := x; theorem isMaximalOrder_hurwitzOrder : IsMaximalOrder hurwitzOrder"
+     },
+     {
+      "name": "RH.QuaternionRung.hurwitzQ / hurwitz",
+      "path_line": "Vendor/Whole/Dec22/QuaternionRung/Hurwitz.lean:70,79",
+      "signature": "def hurwitzQ : Subring ℍ[ℚ] where carrier := {q | IsHurwitz q} ...; def hurwitz : Subring ℍ[ℝ] := hurwitzQ.map castQ"
+     },
+     {
+      "name": "RH.QuaternionRung.hur_eq_hurwitzQ / ncard_norm_prime",
+      "path_line": "Vendor/Whole/Dec22/HartnollAdelic/HurwitzCount.lean:30,90",
+      "signature": "theorem hur_eq_hurwitzQ : RH.DLadder.Four.Hur = hurwitzQ; theorem ncard_norm_prime {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) : Set.ncard {x : ℍ[ℝ] | x ∈ hurwitz ∧ normSq x = p} = 24 * (p + 1)"
+     }
+    ],
+    "proposed_lean": "namespace RH.HurwitzOrders\n\ntheorem hurwitzOrder_eq_hurwitzQ : (RH.CdBalance.hurwitzOrder : Set ℍ[ℚ]) = (RH.QuaternionRung.hurwitzQ : Set ℍ[ℚ])\ntheorem hur_eq_hurwitzOrder : (RH.DLadder.Four.Hur : Set ℍ[ℚ]) = RH.CdBalance.hurwitzOrder\n/-- the order of the ℍ⁵ Hecke operators is a maximal order in FLT's sense -/\ntheorem hurwitzQ_isMaximalOrder : IsMaximalOrder (Subring.toSubmodule RH.QuaternionRung.hurwitzQ).restrictScalars ℤ  -- stated as the Submodule ℤ equal to hurwitzOrder\ntheorem ncard_hurwitzOrder_norm_prime {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :\n    Set.ncard {x : ℍ[ℚ] | x ∈ RH.CdBalance.hurwitzOrder ∧ Quaternion.normSq x = p} = 24 * (p + 1)\nend RH.HurwitzOrders",
+    "imports": [
+     "Vendor.Whole.Dec14.CdBalance.CdGammaTwo",
+     "Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount"
+    ],
+    "imports_built": true,
+    "proof_plan": "Set.ext fun _ => Iff.rfl: ℍ[ℚ, -1, -1] is ℍ[ℚ] and ofH is the identity (CdGammaTwo:38, and toH_ofH is rfl). Maximality: rewrite the Submodule as hurwitzOrder by Submodule.ext and use isMaximalOrder_hurwitzOrder. Count: transport ncard_norm_prime along the injective castQ (HurwitzCount's toReal_injective and norm_set_eq).",
+    "size": "mechanical",
+    "already_searched": "grep for CdBalance.hurwitzOrder intersected with hurwitzQ|DLadder|Hur: none (only a docstring mention in QuaternionRung/Hurwitz.lean:22). Five Hurwitz orders appear in the tree (CdBalance.hurwitzOrder, QuaternionRung.hurwitzQ/hurwitz, DLadder.Four.Hur, Nov03 check_feeds HurΛ, DesertOctavian IsHurwitz); only Hur = hurwitzQ is proved.",
+    "value": "Joins DeuringBridge's prime 2 (Deuring's criterion from the one class of the maximal Hurwitz order) to the Hecke operators of SL2(H) on ℍ⁵ and their norm counts (QuaternionRung/HartnollAdelic)."
+   },
+   "check": {
+    "id": "X1-11",
+    "verdict": "fix",
+    "reason": "The identification is definitional. CdBalance.hurwitzOrder's carrier is {q | IsHurwitz (ofH q)} with ofH the identity (ℍ[ℚ, −1, −1] = QuaternionAlgebra ℚ (−1) 0 (−1), defeq to Quaternion ℚ). QuaternionRung.hurwitzQ's carrier is {q | IsHurwitz q}, the same DesertOctavian.V172.IsHurwitz. hur_eq_hurwitzQ (HurwitzCount:30) gives the DLadder leg. Not in the tree: hurwitzOrder is never compared with hurwitzQ; PizerOrder:622 uses only its maximality. One thing to fix: the proposed maximality line is garbled. IsMaximalOrder is QuaternionAlgebra.IsMaximalOrder (Vendor/FLT/Definitions/Def_QuaternionAlgebra_EichlerOrder.lean:63) and takes a Submodule ℤ ℍ[ℚ, a, b], and `Subring.toSubmodule …restrictScalars` is not a valid term. State it as an existence with the carrier equal to hurwitzQ, which follows at once from isMaximalOrder_hurwitzOrder. The count transports ncard_norm_prime along castQ; state it on hurwitzQ to avoid a Membership type clash between ℍ[ℚ] and ℍ[ℚ, −1, −1].",
+    "corrected_lean": "namespace RH.HurwitzOrders\nopen DesertOctavian.V172\n\ntheorem hurwitzOrder_eq_hurwitzQ :\n    (RH.CdBalance.hurwitzOrder : Set ℍ[ℚ, -1, -1]) = (RH.QuaternionRung.hurwitzQ : Set ℍ[ℚ])\n\ntheorem hur_eq_hurwitzOrder :\n    (RH.DLadder.Four.Hur : Set ℍ[ℚ]) = (RH.CdBalance.hurwitzOrder : Set ℍ[ℚ, -1, -1])\n\n/-- the order of the ℍ⁵ Hecke operators is a maximal order in FLT's sense -/\ntheorem hurwitzQ_isMaximalOrder : ∃ Λ : Submodule ℤ ℍ[ℚ, -1, -1], QuaternionAlgebra.IsMaximalOrder Λ ∧\n    (Λ : Set ℍ[ℚ, -1, -1]) = (RH.QuaternionRung.hurwitzQ : Set ℍ[ℚ])\n\ntheorem ncard_hurwitzQ_norm_prime {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :\n    Set.ncard {x : ℍ[ℚ] | x ∈ RH.QuaternionRung.hurwitzQ ∧ Quaternion.normSq x = p} = 24 * (p + 1)\n\nend RH.HurwitzOrders",
+    "corrected_imports": [
+     "Vendor.Whole.Dec14.CdBalance.CdGammaTwo",
+     "Vendor.Whole.Dec22.HartnollAdelic.HurwitzCount"
+    ]
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "Y3-13",
+    "title": "BrandtLoops.ihPow is IcosianTower.dk (the same Lucas recursion)",
+    "kind": "join",
+    "joins": "RH.BrandtLoops.ihPow (Ihara cycle weights of one Brandt mode, used by brandt167_ihara and TensorLoops) with RH.IcosianTower.dk (the icosian tower's rung recursion, used by TowerDilation).",
+    "uses": [
+     {
+      "name": "RH.BrandtLoops.ihPow",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/BrandtLoops.lean:153",
+      "signature": "def ihPow (q lam : ℝ) : ℕ → ℝ | 0 => 2 | 1 => lam | m + 2 => lam * ihPow q lam (m + 1) - q * ihPow q lam m"
+     },
+     {
+      "name": "RH.IcosianTower.dk",
+      "path_line": "Vendor/Whole/Nov21/IcosianTower/IcosianTower.lean:179",
+      "signature": "def dk {R : Type*} [CommRing R] (lam q : R) : ℕ → R | 0 => 2 | 1 => lam | (x + 2) => lam * dk lam q (x + 1) - q * dk lam q x"
+     }
+    ],
+    "proposed_lean": "theorem RH.BrandtLoops.ihPow_eq_dk (q lam : ℝ) : ∀ m : ℕ, RH.BrandtLoops.ihPow q lam m = RH.IcosianTower.dk lam q m",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops",
+     "Vendor.Whole.Nov21.IcosianTower.IcosianTower"
+    ],
+    "imports_built": true,
+    "proof_plan": "Two-step induction (m = 0, 1, m+2); each case rfl or rewrite with the induction hypotheses. About 8 lines.",
+    "size": "mechanical",
+    "already_searched": "`grep -rn --include='*.lean' --exclude-dir=.lake -E 'ihPow.*dk|dk.*ihPow|IcosianTower\\.dk|BrandtLoops\\.ihPow' .`: only Axioms prints and TowerDilation's own use of dk.",
+    "value": "A restatement join between the Brandt/Wilson loop expansion and the icosian tower's rungs (ihPow_roots ↔ pw_eq_dk). It is one recursion with two names."
+   },
+   "check": {
+    "id": "Y3-13",
+    "verdict": "keep",
+    "reason": "(a) Not proved. The definitions are identical: ihPow q lam 0,1,m+2 = 2, lam, lam·p_{m+1} − q·p_m (BrandtLoops.lean:153) and IcosianTower.dk lam q (IcosianTower.lean:179), with the arguments swapped. No theorem relates them. (c) It is true by two-step induction. (b) The names and argument order are right. Missed: a third copy, RH.ExponentEveryLevel.dk (Vendor/Whole/Nov21/ClosedPolynomial/ExponentEveryLevel.lean:41, with its own pw_eq_dk and dk_cos), is also unrelated to the other two. Add ihPow_eq_dk' for it, or IcosianTower.dk = ExponentEveryLevel.dk, in the same pass. ihPow_roots/ihPow_cos and pw_eq_dk/dk_cos are each the same theorem twice. IcosianTower.lean imports all of Mathlib and carries #print axioms lines. (d) The oleans exist."
+   },
+   "slice": "Y3-ym-outside"
+  }
+ ],
+ "checker_missed_notes": {}
+}

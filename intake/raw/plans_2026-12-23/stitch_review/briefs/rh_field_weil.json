@@ -1,0 +1,63 @@
+{
+ "unit": "rh_field_weil",
+ "folder": "FieldWeilLevels",
+ "module_dir": "Vendor/Whole/Dec24/FieldWeilLevels",
+ "intake_dir": "intake/raw/plans_2026-12-24/rh_field_weil",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "R1-16",
+    "title": "Field Weil positivity at every level (PFLevelK, PFLevelE, PFLevelG) from GRH for χ₋₄, χ₋₃, χ₅: the converse of the field Weil criteria",
+    "kind": "discharge",
+    "joins": "The ℚ(i), ℚ(√−3) and ℚ(√5) level chains (QiChain, EisChain, GoldenChain: weilFormX = weilForm + weilFormChiX) with RH and with GRH for the three characters (Alpöge, or OpenAI at the field). The tree proves only low levels (pfLevelK_five, pfLevelE_le_two, pfLevelG_of_le_two) and WeilCriterionE/G/K (the other direction).",
+    "uses": [
+     {
+      "name": "RH.Plans.DedekindGaussian.weilFormK",
+      "path_line": "Definitions/Def_U63_DedekindGaussian.lean:120",
+      "signature": "noncomputable def weilFormK (x : ℝ) (g : ℝ → ℝ) : ℝ := weilForm x g + weilFormChi x g"
+     },
+     {
+      "name": "RH.Plans.DedekindGaussian.weilFormChi",
+      "path_line": "Definitions/Def_U63_DedekindGaussian.lean:106",
+      "signature": "noncomputable def weilFormChi (x : ℝ) (g : ℝ → ℝ) : ℝ := (1 / Real.pi) * (∫ τ in Set.Ioi (0 : ℝ), cosTransform g τ ^ 2 * archKernelChi τ) - 2 * primeCombChi x g"
+     },
+     {
+      "name": "RH.Plans.DedekindGaussian.PFLevelK",
+      "path_line": "Definitions/Def_U63_DedekindGaussian.lean:133",
+      "signature": "def PFLevelK (x : ℝ) : Prop := ∀ g : ℝ → ℝ, IsWindow x g → poleMoment g = 0 → 0 ≤ weilFormK x g"
+     },
+     {
+      "name": "RH.QiChain.riemannHypothesis_of_pfLevelK_ge_five",
+      "path_line": "Vendor/Whole/Nov11/QiLevelFour/Cover.lean:183",
+      "signature": "theorem riemannHypothesis_of_pfLevelK_ge_five (hW : RH.QiChain.WeilCriterionK) (hPF : ∀ n : ℕ, 5 ≤ n → …"
+     },
+     {
+      "name": "RH.EFBridge.stability_of_rh_copy",
+      "path_line": "Vendor/Whole/Nov05/EFBridge.lean:9842",
+      "signature": "theorem _root_.RH.EFBridge.stability_of_rh_copy (h : RiemannHypothesis) : StabilityHypothesis"
+     }
+    ],
+    "proposed_lean": "namespace RH.FieldPositivity\n/-- Weil positivity for L(χ₋₄) on windows, from GRH for χ₋₄ through the explicit formula for L(s, χ). -/\ntheorem weilFormChi_nonneg {x : ℝ} (hx : 1 < x) {g : ℝ → ℝ} (hg : RH.Thesis.IsWindow x g) : 0 ≤ RH.Plans.DedekindGaussian.weilFormChi x g := by\n  -- explicit formula: weilFormChi x g = Σ over zeros ρ of L(χ₋₄) of m_ρ · Re(ĝ(ρ)), as EFBridge's Assembly.explicit_formula_windows_weighted does for ζ;\n  -- with ρ on the line (R1-01 grhChi4) each term is m_ρ·(cosTransform g γ)² ≥ 0 (TheSwing.stability_of_formula_of_rh's argument)\n  sorry\ntheorem pfLevelK (x : ℝ) (hx : 1 < x) : RH.Plans.DedekindGaussian.PFLevelK x := fun g hg hM =>\n  add_nonneg (RH.EFBridge.stability_of_rh_copy RH.IffFill.thesisRH x hx g hg) (weilFormChi_nonneg hx hg)\n-- the same for weilFormChi3 / PFLevelE and weilFormChi5 / PFLevelG\nend RH.FieldPositivity",
+    "imports": [
+     "Definitions.Def_U63_DedekindGaussian",
+     "Definitions.Def_U63_EisensteinChain",
+     "Vendor.Whole.Nov16.GoldenChain",
+     "Vendor.Whole.Nov05.EFBridge",
+     "New.Main"
+    ],
+    "imports_built": true,
+    "proof_plan": "The ζ half is the EFBridge stability, already proved. The new mathematics is the explicit formula on windows for L(s, χ) with χ = χ₋₄, χ₋₃, χ₅ (archKernelChi, primeCombChi), on the model of Assembly.explicit_formula_windows_weighted. Then each zero's term is a square once the zeros are on the line (R1-01 and R1-02).",
+    "size": "substantial",
+    "already_searched": "grep -c 'PFLevelE\\|PFLevelK\\|PFLevelG' in TieOut.lean: 0. grep 'theorem … pfLevel[EGK]' gives only bounded levels (≤ 2, = 5, ≤ 4 with a magic certificate). grep 'theorem.*weilFormChi\\|0 ≤ weilFormChi': only SheetIdentity.weilFormChi_eq_sheet.",
+    "value": "Gives the inputs of the three field level-chain doors at every level, the positivity the ℚ(i), photon and golden routes were built around."
+   },
+   "check": {
+    "id": "R1-16",
+    "verdict": "keep",
+    "reason": "The definitions match: PFLevelK (Def_U63_DedekindGaussian.lean:133), weilFormK = weilForm + weilFormChi (:120), and PFLevelE/PFLevelG are the same shape. No unbounded-level PFLevel[EGK] theorem exists, and TieOut has none. RootFill's AlpoClose.pfLevel is the ζ-only RH.Thesis.Transfer.PFLevel. The ζ half is EFBridge.stability_of_rh_copy, as claimed. Two notes. (1) Replace RH.IffFill.thesisRH, a file that does not exist yet, with RH.Hub.mathlibRH_imp_thesisRH RH.riemann_hypothesis. (2) Nothing in the tree shows that weilFormChi is the explicit-formula sum over the zeros of L(s,χ₋₄). SheetIdentity.weilFormChi_eq_sheet (Vendor/Whole/Nov18/SheetIdentity.lean:55) relates it only to ζ's form (plus flip, log 4·L² and swap terms). So weilFormChi_nonneg under GRH stands or falls with that normalisation. The first step of the substantial work is the explicit formula identity for archKernelChi and primeCombChi, and that also tests the definition."
+   },
+   "slice": "R1-proved-hypotheses"
+  }
+ ],
+ "checker_missed_notes": {}
+}

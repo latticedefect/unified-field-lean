@@ -1,0 +1,270 @@
+{
+ "unit": "ym_cluster",
+ "folder": "TransferCluster",
+ "module_dir": "Vendor/Whole/Dec24/TransferCluster",
+ "intake_dir": "intake/raw/plans_2026-12-24/ym_cluster",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "Y1-04",
+    "title": "UniformGap ⇔ one-sided Gram decay, uniform in L (Seth's Toy2D converter on the 4D transfer)",
+    "kind": "join",
+    "joins": "RH.TransferOperator.UniformGap and HasRatio (Dec23) with Seth's YMCentre.Toy2D.OneSidedGramDecay and discrete_gap_of_oneSided (Dec18, the interface his 2D gap closes) and with KernelChain's slab integrals chainZ.",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.UniformGap",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean:248",
+      "signature": "def UniformGap (N : ℕ) (β : ℝ) : Prop := ∃ δ : ℝ, 0 < δ ∧ ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L → HasRatio (transfer N L β) (Real.exp (-δ))"
+     },
+     {
+      "name": "RH.TransferOperator.HasRatio",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelGap.lean:28",
+      "signature": "def HasRatio {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (T : H →L[ℝ] H) (r : ℝ) : Prop := ∃ (lam : ℝ) (Ω : H), 0 < lam ∧ ‖Ω‖ = 1 ∧ T Ω = lam • Ω ∧ ∀ f, inner ℝ Ω f = 0 → ‖T f‖ ≤ r * lam * ‖f‖"
+     },
+     {
+      "name": "YMCentre.Toy2D.OneSidedGramDecay",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Gap.lean:39",
+      "signature": "def OneSidedGramDecay (S : E →L[ℝ] E) (Ω : E) (D : Set E) (Δ : ℝ) : Prop := ∀ ψ ∈ D, ∀ δ > 0, ∃ K : ℝ, ∀ T₀ : ℕ, ∃ T₁ ≥ T₀, ∀ t ∈ Set.Icc T₁ (2 * T₁), inner ℝ ψ (S^[t] ψ) - inner ℝ Ω ψ ^ 2 ≤ K * Real.exp (-((Δ - δ) * t))"
+     },
+     {
+      "name": "YMCentre.Toy2D.discrete_gap_of_oneSided",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Gap.lean:53",
+      "signature": "theorem discrete_gap_of_oneSided (Ω : E) {S : E →L[ℝ] E} (hS : ∀ x y : E, inner ℝ (S x) y = inner ℝ x (S y)) (hSΩ : S Ω = Ω) (D : Set E) (hDΩ : ∀ ψ ∈ D, inner ℝ Ω ψ = 0) (hDdense : ∀ φ, inner ℝ Ω φ = 0 → φ ∈ closure D) {Δ : ℝ} (h : OneSidedGramDecay S Ω D Δ) : ∀ (n : ℕ) (φ : E), inner ℝ Ω φ = 0 → ‖S^[n] φ‖ ≤ Real.exp (-Δ * n) * ‖φ‖"
+     },
+     {
+      "name": "RH.TransferOperator.transfer_symm",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeTrace.lean:207",
+      "signature": "theorem transfer_symm (N L : ℕ) [NeZero L] (β : ℝ) : ((transfer N L β : L2 (sliceHaar N L) →L[ℝ] L2 (sliceHaar N L)) : L2 (sliceHaar N L) →ₗ[ℝ] L2 (sliceHaar N L)).IsSymmetric"
+     },
+     {
+      "name": "RH.TransferOperator.chainZ_eq_inner",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:134",
+      "signature": "theorem chainZ_eq_inner (K : C(X × X, ℝ)) (n : ℕ) (a b : C(X, ℝ)) : chainZ μ K n a b = inner ℝ (cls μ a) ((kerOp μ K ^ n) (cls μ b))"
+     }
+    ],
+    "proposed_lean": "theorem uniformGap_iff_oneSided (N : ℕ) (β : ℝ) :\n    RH.TransferOperator.UniformGap N β ↔ ∃ Δ > 0, ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L →\n      ∃ (lam : ℝ) (Ω : RH.TransferOperator.L2 (sliceHaar N L)), 0 < lam ∧ ‖Ω‖ = 1 ∧ transfer N L β Ω = lam • Ω ∧\n        YMCentre.Toy2D.OneSidedGramDecay (lam⁻¹ • transfer N L β) Ω {ψ | inner ℝ Ω ψ = 0} Δ\n/-- The Gram value in slab integrals. -/\ntheorem gram_eq_chainZ (… ) (f : C(SliceConfig N L, ℝ)) (t : ℕ) :\n    inner ℝ (cls _ f) ((lam⁻¹ • transfer N L β)^[t] (cls _ f)) = chainZ (sliceHaar N L) (transferKernel N L β) t f f / lam ^ t",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.Toy2D.Gap",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ],
+    "imports_built": true,
+    "proof_plan": "(→) From HasRatio (e^{−δ}), S := lam⁻¹•T maps Ω^⊥ into Ω^⊥ (symmetry: ⟪Ω, Sψ⟫ = ⟪SΩ, ψ⟫ = ⟪Ω, ψ⟫ = 0). ‖S^t ψ‖ ≤ e^{−δt}‖ψ‖. So ⟪ψ, S^t ψ⟫ − ⟪Ω, ψ⟫² ≤ e^{−δt}‖ψ‖², and K := ‖ψ‖² works for every δ' > 0 with Δ := δ, since e^{−δt} ≤ e^{−(δ−δ')t}. (←) Apply discrete_gap_of_oneSided with hS from transfer_symm scaled by lam⁻¹, hSΩ by smul_smul, D = Ω^⊥, hDdense := subset_closure. At n = 1 this gives ‖Tφ‖ ≤ e^{−Δ} lam ‖φ‖, which is HasRatio. gram_eq_chainZ: S^[t] = lam^{−t}•T^t (Function.iterate of a scalar multiple), then chainZ_eq_inner. Note: Toy2D/Gap's closure imports all of Mathlib (LogConvexGap, L2Model).",
+    "size": "short",
+    "already_searched": "grep -rln 'LogConvexGap|discrete_gap_of_windows|OneSidedGramDecay|semigroup_gap_of_windows' over every .lean outside .lake: only Toy2D/Gap.lean, LogConvexGap.lean, Vendor.lean and Seth's intake copy. grep '\\bUniformGap\\b|\\bHasRatio\\b' outside TransferOperator/, OneBox/ and Axioms files: none.",
+    "value": "The 4D lattice mass gap becomes exactly the statement shape that Seth's 2D toy proves (toy2D_oneSided). It is also the shape of ym_gap's ScheduleOneSidedRPDecay, per Gap.lean's docstring. One converter then serves 2D and 4D, and UniformGap is restated as one-sided decay of finite slab integrals."
+   },
+   "check": {
+    "id": "Y1-04",
+    "verdict": "fix",
+    "reason": "True, and not already proved: OneSidedGramDecay and discrete_gap_of_oneSided are used only in Seth's Gap.lean. (→): S = lam⁻¹T maps Ω^⊥ into itself by transfer_symm, so ⟪ψ,S^tψ⟫ ≤ e^{−δt}‖ψ‖², with K = ‖ψ‖² and Δ = δ. (←): discrete_gap_of_oneSided at n = 1 gives HasRatio(e^{−Δ}). Defects as typed: (1) UniformGap is in LatticeGap, which neither listed import brings in. (2) gram_eq_chainZ has elided binders `(… )`. (3) Do not open YMCentre.Toy2D together with RH.TransferOperator: Toy2D also defines sliceHaar and plaq (Cylinder.lean:63,152). The equivalence is close to a tautology on D = Ω^⊥, but it is not vacuous.",
+    "corrected_lean": "open MeasureTheory StatementsV3 RH.TransferOperator in\ntheorem uniformGap_iff_oneSided (N : ℕ) (β : ℝ) :\n    UniformGap N β ↔ ∃ Δ > 0, ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L →\n      ∃ (lam : ℝ) (Ω : L2 (sliceHaar N L)), 0 < lam ∧ ‖Ω‖ = 1 ∧ transfer N L β Ω = lam • Ω ∧\n        YMCentre.Toy2D.OneSidedGramDecay (lam⁻¹ • transfer N L β) Ω {ψ | inner ℝ Ω ψ = 0} Δ\n\nopen MeasureTheory StatementsV3 RH.TransferOperator in\n/-- The Gram value in slab integrals. -/\ntheorem gram_eq_chainZ (N L : ℕ) [NeZero L] (β lam : ℝ) (f : C(SliceConfig N L, ℝ)) (t : ℕ) :\n    inner ℝ (cls (sliceHaar N L) f) ((lam⁻¹ • transfer N L β)^[t] (cls (sliceHaar N L) f)) =\n      chainZ (sliceHaar N L) (transferKernel N L β) t f f / lam ^ t",
+    "corrected_imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.Toy2D.Gap",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap"
+    ]
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y2-24",
+    "title": "Door: the 4D UniformGap from Seth's one-sided Gram windows on each side",
+    "kind": "tieout",
+    "joins": "Seth's Toy2D.Gap one-sided interface (OneSidedGramDecay, discrete_gap_of_oneSided) with the 4D RH.TransferOperator.UniformGap",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.UniformGap",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean:248",
+      "signature": "(as in Y2-02)"
+     },
+     {
+      "name": "RH.TransferOperator.transfer",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeTrace.lean:203",
+      "signature": "noncomputable def transfer (N L : ℕ) [NeZero L] (β : ℝ) : L2 (sliceHaar N L) →L[ℝ] L2 (sliceHaar N L) := kerOp (sliceHaar N L) (transferKernel N L β)"
+     },
+     {
+      "name": "RH.TransferOperator.transfer_symm",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeTrace.lean:207",
+      "signature": "theorem transfer_symm (N L : ℕ) [NeZero L] (β : ℝ) : ((transfer N L β : ...) : ... →ₗ[ℝ] ...).IsSymmetric"
+     },
+     {
+      "name": "YMCentre.Toy2D.discrete_gap_of_oneSided",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Gap.lean:53",
+      "signature": "(as in Y2-09)"
+     }
+    ],
+    "proposed_lean": "theorem uniformGap_of_oneSided {N : ℕ} {β Δ : ℝ} (hΔ : 0 < Δ) (L₀ : ℕ)\n    (h : ∀ (L : ℕ) [NeZero L], L₀ ≤ L → ∃ (lam : ℝ) (Ω : RH.TransferOperator.L2 (RH.TransferOperator.sliceHaar N L))\n      (D : Set (RH.TransferOperator.L2 (RH.TransferOperator.sliceHaar N L))),\n      0 < lam ∧ ‖Ω‖ = 1 ∧ RH.TransferOperator.transfer N L β Ω = lam • Ω ∧ (∀ ψ ∈ D, inner ℝ Ω ψ = 0) ∧\n      (∀ φ, inner ℝ Ω φ = 0 → φ ∈ closure D) ∧\n      YMCentre.Toy2D.OneSidedGramDecay (lam⁻¹ • RH.TransferOperator.transfer N L β) Ω D Δ) :\n    RH.TransferOperator.UniformGap N β",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.Toy2D.Gap",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap"
+    ],
+    "imports_built": true,
+    "proof_plan": "For each L ≥ L₀: S := lam⁻¹ • T is symmetric (transfer_symm) with S Ω = Ω; discrete_gap_of_oneSided at n = 1 gives ‖S f‖ ≤ e^{−Δ}‖f‖ on Ω^⊥, i.e. ‖T f‖ ≤ e^{−Δ}·lam·‖f‖, which is HasRatio T (e^{−Δ}); δ := Δ.",
+    "size": "short",
+    "already_searched": "grep 'OneSidedGramDecay' outside Toy2D: none; grep 'UniformGap' uses: LatticeGap, SmallCoupling, OneBox only.",
+    "value": "States the 4D open input in the exact interface the 2D toy discharges (toy2D_oneSided_unconditional); the 2D and 4D routes then differ only in the window inequality. A door, not a discharge."
+   },
+   "check": {
+    "id": "Y2-24",
+    "verdict": "keep",
+    "reason": "(c) It is true and the hypotheses are satisfiable. S := lam⁻¹ • transfer is symmetric (transfer_symm) with S Ω = Ω. discrete_gap_of_oneSided at n = 1 gives ‖T f‖ ≤ e^{-Δ}·lam·‖f‖ on Ω^⊥, which is HasRatio (transfer N L β) (exp(-Δ)) with δ = Δ and the same L₀, so it matches UniformGap (LatticeGap:248). (b) RH.TransferOperator.sliceHaar N L and transfer N L β match LatticeTrace/SliceKernel. (a) OneSidedGramDecay is used nowhere outside Toy2D. This is a door only, as stated."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y1-16",
+    "title": "The consumer UniformGap lacks: vacuum two-point functions of slice observables cluster at e^{-δt}, uniformly in L",
+    "kind": "discharge",
+    "joins": "RH.TransferOperator.UniformGap (LatticeGap) with KernelChain's chainZ, cls, exists_continuous_eigen. This is the consumer YM_MAP §8.8 says is missing, in its vacuum (ground-state) form.",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.UniformGap",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean:248",
+      "signature": "def UniformGap (N : ℕ) (β : ℝ) : Prop := ∃ δ : ℝ, 0 < δ ∧ ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L → HasRatio (transfer N L β) (Real.exp (-δ))"
+     },
+     {
+      "name": "RH.TransferOperator.chainZ",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:78",
+      "signature": "noncomputable def chainZ (K : C(X × X, ℝ)) (n : ℕ) (a b : C(X, ℝ)) : ℝ := ∫ u, a (u 0) * b (u (Fin.last n)) * ∏ t : Fin n, K (u t.castSucc, u t.succ) ∂(Measure.pi fun _ : Fin (n + 1) => μ)"
+     },
+     {
+      "name": "RH.TransferOperator.chainZ_eq_inner",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:134",
+      "signature": "theorem chainZ_eq_inner (K : C(X × X, ℝ)) (n : ℕ) (a b : C(X, ℝ)) : chainZ μ K n a b = inner ℝ (cls μ a) ((kerOp μ K ^ n) (cls μ b))"
+     },
+     {
+      "name": "RH.TransferOperator.exists_continuous_eigen",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:62",
+      "signature": "theorem exists_continuous_eigen (K : C(X × X, ℝ)) {e : L2 μ} {κ : ℝ} (hκ : κ ≠ 0) (he : kerOp μ K e = κ • e) : ∃ f : C(X, ℝ), cls μ f = e ∧ act μ K f = κ • f"
+     },
+     {
+      "name": "RH.TransferOperator.transfer_symm",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeTrace.lean:207",
+      "signature": "theorem transfer_symm (N L : ℕ) [NeZero L] (β : ℝ) : ((transfer N L β : …) : …).IsSymmetric"
+     },
+     {
+      "name": "StatementsV3.connectedTwoPoint",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:481",
+      "signature": "def connectedTwoPoint {Obs : Type} (schwingerN : (n : ℕ) → (Fin n → Obs) → (Fin n → Spacetime4D) → ℝ) (O : Obs) (t : ℝ) : ℝ := connectedPair schwingerN O 0 (euclideanTimePoint t)"
+     }
+    ],
+    "proposed_lean": "theorem HasRatio.cluster {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] {T : H →L[ℝ] H}\n    (hs : (T : H →ₗ[ℝ] H).IsSymmetric) {lam r : ℝ} {Ω : H} (hl : 0 < lam) (hr : 0 ≤ r) (hΩ : ‖Ω‖ = 1)\n    (hT : T Ω = lam • Ω) (hf : ∀ f, inner ℝ Ω f = 0 → ‖T f‖ ≤ r * lam * ‖f‖) (φ ψ : H) (t : ℕ) :\n    |inner ℝ φ ((T ^ t) ψ) / lam ^ t - inner ℝ φ Ω * inner ℝ Ω ψ| ≤ r ^ t * ‖φ‖ * ‖ψ‖\ntheorem uniformGap_cluster {N : ℕ} {β : ℝ} (h : UniformGap N β) :\n    ∃ δ > 0, ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L →\n      ∃ (lam : ℝ) (ω : C(SliceConfig N L, ℝ)), 0 < lam ∧ act (sliceHaar N L) (transferKernel N L β) ω = lam • ω ∧\n        ∫ U, ω U * ω U ∂sliceHaar N L = 1 ∧ ∀ (a b : C(SliceConfig N L, ℝ)) (t : ℕ),\n          |chainZ (sliceHaar N L) (transferKernel N L β) t (a * ω) (b * ω) / lam ^ t -\n              (∫ U, a U * ω U ^ 2 ∂sliceHaar N L) * (∫ U, b U * ω U ^ 2 ∂sliceHaar N L)|\n            ≤ Real.exp (-δ * t) * ‖a‖ * ‖b‖",
+    "imports": [
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap"
+    ],
+    "imports_built": true,
+    "proof_plan": "Abstract part: T maps Ω^⊥ into Ω^⊥ by symmetry. Split ψ = ⟪Ω,ψ⟫Ω + ψ⊥. Then T^t ψ = lam^t⟪Ω,ψ⟫Ω + T^t ψ⊥ with ‖T^t ψ⊥‖ ≤ (r lam)^t ‖ψ⊥‖ ≤ (r lam)^t ‖ψ‖, and Cauchy–Schwarz finishes. Lattice part: unpack HasRatio(e^{−δ}) to (lam, Ω). Take ω from exists_continuous_eigen. Use chainZ_eq_inner with φ = cls(aω), ψ = cls(bω). ⟪cls(aω), Ω⟫ = ∫ a ω² by inner_cls. ‖cls(aω)‖² = ∫ a²ω² ≤ ‖a‖² ∫ ω² = ‖a‖².",
+    "size": "short",
+    "already_searched": "grep '\\bUniformGap\\b|\\bHasRatio\\b' outside TransferOperator/, OneBox/ and Axioms files: none. grep 'wilsonExpectation|connectedPair|connectedTwoPoint' outside Statements: only intake/raw/plans_2026-12-18/seth_wilson_notes/Axioms.lean. No clustering theorem for the 4D lattice.",
+    "value": "UniformGap stops being a dead end. It gives exponential clustering in time of slice observables in the lattice vacuum, at a rate uniform in the volume: the lattice counterpart of EuclideanOSPackage.os4_exponential_clustering and of WightmanMassGapQFT.semigroup_mass_gap at integer times. About 100 lines."
+   },
+   "check": {
+    "id": "Y1-16",
+    "verdict": "keep",
+    "reason": "True and not proved: no clustering theorem exists for the 4D lattice, and UniformGap and HasRatio are not used outside TransferOperator and OneBox. HasRatio.cluster: T preserves Ω^⊥ by symmetry, and T^tψ = lam^t⟪Ω,ψ⟫Ω + T^tψ⊥ with ‖T^tψ⊥‖ ≤ (r·lam)^t‖ψ‖ (needs hr ≥ 0, which is given). uniformGap_cluster: exists_continuous_eigen at κ = lam ≠ 0; chainZ_eq_inner (transfer is kerOp by definition); ⟪cls(aω),cls ω⟫ = ∫aω² (inner_cls); ‖cls(aω)‖ ≤ ‖a‖ since ∫ω² = 1. act is written with sliceHaar N L explicitly, so it elaborates. The observables are vacuum-dressed (aω), so this is the semi-infinite-time vacuum correlation: meaningful, not vacuous."
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y1-18",
+    "title": "Lattice reflection positivity for slice observables from the transfer's positivity",
+    "kind": "discharge",
+    "joins": "RH.TransferOperator.transfer_spectrum_nonneg and transfer_nonneg with StatementsV3.wilsonExpectation. This is this tree's own route to a lattice OS2, independent of Y1-03.",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.transfer_spectrum_nonneg",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean:226",
+      "signature": "theorem transfer_spectrum_nonneg (N L : ℕ) [NeZero L] (hL : 2 ≤ L) {β : ℝ} (hβ : 0 ≤ β) : ∃ (ι : Type) (_ : Countable ι) (e : HilbertBasis ι ℝ (L2 (sliceHaar N L))) (lam : ι → ℝ), (∀ i, 0 ≤ lam i) ∧ (∀ i, transfer N L β (e i) = lam i • e i) ∧ HasSum (fun i => lam i ^ L) (wilsonPartitionFunction N L β)"
+     },
+     {
+      "name": "RH.TransferOperator.transfer_nonneg",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean:204",
+      "signature": "theorem transfer_nonneg (N L : ℕ) [NeZero L] {β : ℝ} (hβ : 0 ≤ β) (f : L2 (sliceHaar N L)) : 0 ≤ inner ℝ f (transfer N L β f)"
+     },
+     {
+      "name": "StatementsV3.wilsonPartitionFunction_pos",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:324",
+      "signature": "theorem wilsonPartitionFunction_pos (N L : ℕ) [NeZero L] (β : ℝ) : 0 < wilsonPartitionFunction N L β"
+     }
+    ],
+    "proposed_lean": "theorem sliceObs_reflection_nonneg {N L : ℕ} [NeZero L] (hL : 2 ≤ L) {β : ℝ} (hβ : 0 ≤ β) (A : C(SliceConfig N L, ℝ)) (t : ℕ) :\n    0 ≤ wilsonExpectation N L β (fun U => sliceObs A (-(t : ZMod L)) U * sliceObs A (t : ZMod L) U)",
+    "imports": [
+     "(the Y1-17 insertion module)",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap"
+    ],
+    "imports_built": true,
+    "proof_plan": "Translate by t (Y1-21's wilsonExpectation_configShift) to positions 0 and 2t mod L. The insertion lemma of Y1-17 gives Σ_i λ_i^{a} ⟪A e_i, T^{b}(A e_i)⟫ with a + b = L, a, b ≥ 0. λ_i ≥ 0 by transfer_spectrum_nonneg. ⟪f, T^b f⟫ ≥ 0: for even b it is ‖T^{b/2} f‖²; for odd b it is ⟪T^k f, T T^k f⟫ ≥ 0 by transfer_nonneg. HasSum of nonnegative terms is nonnegative. Divide by Z > 0.",
+    "size": "short",
+    "already_searched": "Same searches as Y1-03. No lattice RP statement on Statements' measure anywhere.",
+    "value": "Reflection positivity for time-reflected slice observables at every β ≥ 0 and every L ≥ 2, proved from this tree's own transfer. It complements Y1-03, which covers general half-space observables via OpenAI. Short once Y1-17's insertion lemma exists."
+   },
+   "check": {
+    "id": "Y1-18",
+    "verdict": "keep",
+    "reason": "True. ∫A(U_s)A(U_{s'})e^{−S} = Tr(A T^a A T^{L−a}) = Σ_i λ_i^{L−a}⟨Ae_i, T^a Ae_i⟩. This is ≥ 0 because λ_i ≥ 0 (transfer_spectrum_nonneg) and ⟨f,T^a f⟩ ≥ 0: for even a it is ‖T^{a/2}f‖², and for odd a it comes from transfer_nonneg at T^k f. Not proved anywhere on Statements' measure. It is a single-slice form of OS2. It needs Y1-17's insertion lemma, and Y1-21's translation unless the insertion lemma is stated at general positions. On OpenAI's lattice the counterpart is intake YMGap/TorusExtension torus_positivity, which is not in the tree."
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y1-17",
+    "title": "Torus clustering: SmallBox ⇒ |⟨A₀B_t⟩_L − ⟨A⟩_L⟨B⟩_L| ≤ C‖A‖‖B‖(e^{−δt} + e^{−δ(L−t)} + ε_L), ε_L → 0",
+    "kind": "discharge",
+    "joins": "RH.OneBox (SmallBox, purity_cube, exists_top, transfer_hasRatio_of_box) with RH.TransferOperator (slices, partition_eq_cyclic, eigenbasis) and StatementsV3.wilsonExpectation on the L⁴ torus.",
+    "uses": [
+     {
+      "name": "StatementsV3.wilsonExpectation",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:288",
+      "signature": "def wilsonExpectation (N L : ℕ) [NeZero L] (β : ℝ) (F : LatticeConfig N L → ℝ) : ℝ := (∫ U, F U * Real.exp (-wilsonAction N L β U) ∂(latticeHaar N L)) / wilsonPartitionFunction N L β"
+     },
+     {
+      "name": "RH.TransferOperator.slices",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeTrace.lean:76",
+      "signature": "noncomputable def slices (N L : ℕ) [NeZero L] : LatticeConfig N L ≃ᵐ (ZMod L → SliceGauge N L) × (ZMod L → SliceConfig N L)"
+     },
+     {
+      "name": "RH.TransferOperator.measurePreserving_slices",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeTrace.lean:89",
+      "signature": "theorem measurePreserving_slices (N L : ℕ) [NeZero L] : MeasurePreserving (slices N L) (latticeHaar N L) ((Measure.pi fun _ : ZMod L => gaugeHaar N L).prod (Measure.pi fun _ : ZMod L => sliceHaar N L))"
+     },
+     {
+      "name": "RH.OneBox.Box.purity_cube",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Doubling.lean:347",
+      "signature": "theorem purity_cube (h : Box Z) {L₀ : ℕ} (hL₀ : 2 ≤ L₀) {u : ℝ} (hu0 : 0 ≤ u) (hu : u ≤ 1 / 80) (h0 : 1 - u ≤ Z (2 * L₀) (2 * L₀) (2 * L₀) (2 * L₀) / Z L₀ (2 * L₀) (2 * L₀) (2 * L₀) ^ 2) {L : ℕ} (hL : 2 * L₀ ≤ L) : ∃ k : ℕ, 1 - 1 / 80 * (80 * u) ^ 2 ^ (k + 1) ≤ Z (2 * (2 ^ (k + 1) * L₀)) L L L / Z (2 ^ (k + 1) * L₀) L L L ^ 2"
+     },
+     {
+      "name": "RH.OneBox.transfer_hasRatio_of_box",
+      "path_line": "Vendor/Whole/Dec23/OneBox/OneBox.lean:56",
+      "signature": "theorem transfer_hasRatio_of_box {N : ℕ} {β : ℝ} (hβ : 0 ≤ β) {L₀ : ℕ} (hL₀ : 2 ≤ L₀) {u : ℝ} (hu0 : 0 < u) (hu : u < 1 / 80) (hbox : boxDefect N β L₀ ≤ u) (L : ℕ) [NeZero L] (hL : 2 * L₀ ≤ L) : HasRatio (transfer N L β) (Real.exp (-(-Real.log (80 * u) / L₀)))"
+     },
+     {
+      "name": "RH.TransferOperator.hasSum_inner_kerOp",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelOperator.lean (Hilbert–Schmidt pairing)",
+      "signature": "theorem hasSum_inner_kerOp {ι : Type*} [Countable ι] (e : HilbertBasis ι ℝ (L2 μ)) (K K' : C(X × X, ℝ)) : HasSum (fun i => inner ℝ (kerOp μ K (e i)) (kerOp μ K' (e i))) (∫ x, ∫ y, K (x, y) * K' (x, y) ∂μ ∂μ)"
+     }
+    ],
+    "proposed_lean": "def sliceObs {N L : ℕ} [NeZero L] (A : C(SliceConfig N L, ℝ)) (t : ZMod L) (U : LatticeConfig N L) : ℝ := A ((slices N L U).2 t)\ntheorem torus_cluster {N : ℕ} {β : ℝ} (hβ : 0 ≤ β) (h : RH.OneBox.SmallBox N β) :\n    ∃ δ > 0, ∃ C : ℝ, ∃ L₁ : ℕ, ∃ ε : ℕ → ℝ, Filter.Tendsto ε Filter.atTop (𝓝 0) ∧\n      ∀ (L : ℕ) [NeZero L], L₁ ≤ L → ∀ (A B : C(SliceConfig N L, ℝ)) (t : ℕ), t ≤ L →\n        |wilsonExpectation N L β (fun U => sliceObs A 0 U * sliceObs B t U)\n            - wilsonExpectation N L β (sliceObs A 0) * wilsonExpectation N L β (sliceObs B 0)|\n          ≤ C * ‖A‖ * ‖B‖ * (Real.exp (-δ * t) + Real.exp (-δ * (L - t)) + ε L)",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.OneBox",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ],
+    "imports_built": true,
+    "proof_plan": "(i) Insertion: through slices (the partition_eq_cyclic pattern), ∫ A(U₀)B(U_t)e^{−S} = ∫∫ A(x) iter_{t−1}(x,y) B(y) iter_{L−t−1}(y,x). By hasSum_inner_kerOp with kernels A⊗1·iter and iter·1⊗B, this is Σ_i λ_i^t ⟪A e_i, T^{L−t}(B e_i)⟫ = Σ_{i,j} λ_i^t λ_j^{L−t} a_{ji} b_{ij}. This needs multiplication by a continuous A as a CLM on L², via MemLp.mul_of_top_left. (ii) Split off i₀ (the top). Terms (i, i₀) and (i₀, j) are bounded by the ratio r^t and r^{L−t}. For the block i, j ≠ i₀ use Young, λ_i^tλ_j^{L−t} ≤ (t/L)λ_i^L + ((L−t)/L)λ_j^L, then Cauchy–Schwarz and Parseval: bounded by ‖A‖‖B‖ Σ_{i≠i₀} λ_i^L = ‖A‖‖B‖ λ^L ε_L. (iii) SmallBox gives the uniform ratio (transfer_hasRatio_of_box). purity_cube and the exists_top argument give ε_{n(L)} → 0 with n(L) ≤ L, and ε_L ≤ ε_{n(L)} since λ_i/λ ≤ 1.",
+    "size": "substantial",
+    "already_searched": "wilsonExpectation is used nowhere outside Statements and an Axioms file. No slice-observable or two-point lemma for the 4D lattice. YM_MAP §8.8: 'no theorem takes UniformGap as an input'.",
+    "value": "The honest finite-torus consumer. UniformGap alone cannot control the thermal term ε_L, but SmallBox controls both the ratio and ε_L. The result is clustering of wilsonExpectation itself on L⁴, uniform in L, the lattice form of os4_exponential_clustering. The insertion lemma (i) also serves Y1-18."
+   },
+   "check": {
+    "id": "Y1-17",
+    "verdict": "keep",
+    "reason": "The statement is true and not proved: wilsonExpectation is used nowhere outside Statements and Axioms. Checked: Tr(A T^t B T^{L−t})/Tr T^L minus ⟨A⟩⟨B⟩ is at most C‖A‖‖B‖(r^t + r^{L−t} + ε'_L). The mixed terms are bounded by Parseval and Cauchy–Schwarz, and the excited block by Young, x_i^{L−t}x_j^t ≤ ((L−t)/L)x_i^L + (t/L)x_j^L, each row sum being ≤ ‖A‖‖B‖. The uniform r comes from transfer_hasRatio_of_box for L ≥ 2L₀. It is not vacuous, because ε must tend to 0 and the bound must hold at t ≈ L/2. There is a gap in the proof plan: Box.purity_cube (Doubling.lean:347) only gives ∃ k, with no lower bound, so as stated it does not give n(L) → ∞ or ε_L → 0. Its proof picks k = Nat.log 2 (L/(2L₀)), so n ∈ (L/2, L]. Expose that (restate purity_cube with the k bound, or copy its proof); then S_n ≲ v_n gives ε_L ≤ S_n → 0. Also choose u strictly between boxDefect and 1/80. In `sliceObs B t U`, t : ℕ is coerced to ZMod L automatically."
+   },
+   "slice": "Y1-4d-lattice"
+  }
+ ],
+ "checker_missed_notes": {}
+}

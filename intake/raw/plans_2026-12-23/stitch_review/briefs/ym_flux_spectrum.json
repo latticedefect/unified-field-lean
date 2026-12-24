@@ -1,0 +1,211 @@
+{
+ "unit": "ym_flux_spectrum",
+ "folder": "FluxSpectrum",
+ "module_dir": "Vendor/Whole/Dec24/FluxSpectrum",
+ "intake_dir": "intake/raw/plans_2026-12-24/ym_flux_spectrum",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "Y1-08",
+    "title": "Two views of one Z: Σ λ_i^L of the transfer equals the flux sum (SU(2)) and the colour-line sum (SU(N))",
+    "kind": "tieout",
+    "joins": "RH.TransferOperator.transfer_spectrum_nonneg with RH.CubeGlue.flux_sum and RH.ColourGlue.colour_sum (and RH.OneBox.boxZ_wilson for the box form).",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.transfer_spectrum_nonneg",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean:226",
+      "signature": "theorem transfer_spectrum_nonneg (N L : ℕ) [NeZero L] (hL : 2 ≤ L) {β : ℝ} (hβ : 0 ≤ β) : ∃ (ι : Type) (_ : Countable ι) (e : HilbertBasis ι ℝ (L2 (sliceHaar N L))) (lam : ι → ℝ), (∀ i, 0 ≤ lam i) ∧ (∀ i, transfer N L β (e i) = lam i • e i) ∧ HasSum (fun i => lam i ^ L) (wilsonPartitionFunction N L β)"
+     },
+     {
+      "name": "RH.CubeGlue.flux_sum",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/FluxSum.lean:127",
+      "signature": "theorem flux_sum {β : ℝ} (hβ : 0 < β) : HasSum (fun k : Face L → ℕ => (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * fluxAmp k) (wilsonPartitionFunction 2 L β / (Real.exp (-β) * Zβ β) ^ Fintype.card (Face L))"
+     },
+     {
+      "name": "RH.ColourGlue.colour_sum",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/ColourSum.lean:94",
+      "signature": "theorem colour_sum (N : ℕ) (β : ℝ) : HasSum (fun k : Face L × Bool → ℕ => (∏ q, (β / (2 * N) : ℂ) ^ k q / ((k q).factorial : ℂ)) * colourAmp N k) ((wilsonPartitionFunction N L β / Real.exp (-β) ^ Fintype.card (Face L) : ℝ) : ℂ)"
+     },
+     {
+      "name": "RH.OneBox.boxZ_wilson",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxTorus.lean:323",
+      "signature": "theorem boxZ_wilson (N L : ℕ) [NeZero L] (β : ℝ) : boxZ N β L L L L = wilsonPartitionFunction N L β"
+     }
+    ],
+    "proposed_lean": "theorem spectrum_flux_sum (L : ℕ) [NeZero L] (hL : 2 ≤ L) {β : ℝ} (hβ : 0 < β) :\n    ∃ (ι : Type) (_ : Countable ι) (e : HilbertBasis ι ℝ (L2 (sliceHaar 2 L))) (lam : ι → ℝ),\n      (∀ i, 0 ≤ lam i) ∧ (∀ i, transfer 2 L β (e i) = lam i • e i) ∧\n      ∑' i, lam i ^ L = (Real.exp (-β) * Zβ β) ^ Fintype.card (Face L) *\n        ∑' k : Face L → ℕ, (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * fluxAmp k\ntheorem spectrum_colour_sum (N L : ℕ) [NeZero L] (hL : 2 ≤ L) {β : ℝ} (hβ : 0 ≤ β) : ∃ … ,\n      ((∑' i, lam i ^ L : ℝ) : ℂ) = (Real.exp (-β) : ℂ) ^ Fintype.card (Face L) *\n        ∑' k : Face L × Bool → ℕ, (∏ q, (β / (2 * N) : ℂ) ^ k q / ((k q).factorial : ℂ)) * colourAmp N k\ntheorem boxZ_flux_sum … : boxZ 2 β L L L L = (Real.exp (-β) * Zβ β) ^ Fintype.card (Face L) * ∑' k, …",
+    "imports": [
+     "Vendor.Whole.Dec23.CubeGlue.ColourSum",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap",
+     "Vendor.Whole.Dec23.OneBox.BoxTorus"
+    ],
+    "imports_built": true,
+    "proof_plan": "HasSum.tsum_eq on both sides, then eq_div_iff with (exp(−β)·Zβ)^{card} ≠ 0 (Zβ_pos, Real.exp_pos). For colours, Complex.ofReal_tsum and a div_eq_iff. For the box form, boxZ_wilson.",
+    "size": "mechanical",
+    "already_searched": "grep -rln 'flux_sum|colour_sum' | xargs grep -ln 'transfer_spectrum|hasSum_eigenvalues|partition_eq_cyclic|boxZ': no file uses both.",
+    "value": "Restatement through the common Z, following the memory note 'same object, different view'. The eigenvalue sum of the 4D transfer operator equals the character sum over face fluxes. It is the start of a strong-coupling reading of the spectrum. Low on its own."
+   },
+   "check": {
+    "id": "Y1-08",
+    "verdict": "fix",
+    "reason": "Mechanical and true: HasSum.tsum_eq on transfer_spectrum_nonneg, flux_sum and colour_sum, plus boxZ_wilson. Not already proved: no file uses both a flux/colour sum and the spectrum. As typed, spectrum_colour_sum and boxZ_flux_sum contain `∃ … ,` and `∑' k, …` placeholders and cannot be elaborated. The full statements are below. colour_sum takes L implicitly and has no hβ; colour_sum's HasSum target is ((Z / e^{−β·card} : ℝ) : ℂ), so the ofReal casts close by ofReal_div and ofReal_pow.",
+    "corrected_lean": "open MeasureTheory StatementsV3 RH.TransferOperator YMCentre.Toy2D in\ntheorem spectrum_flux_sum (L : ℕ) [NeZero L] (hL : 2 ≤ L) {β : ℝ} (hβ : 0 < β) :\n    ∃ (ι : Type) (_ : Countable ι) (e : HilbertBasis ι ℝ (L2 (sliceHaar 2 L))) (lam : ι → ℝ),\n      (∀ i, 0 ≤ lam i) ∧ (∀ i, transfer 2 L β (e i) = lam i • e i) ∧\n      ∑' i, lam i ^ L = (Real.exp (-β) * Zβ β) ^ Fintype.card (RH.CubeGlue.Face L) *\n        ∑' k : RH.CubeGlue.Face L → ℕ, (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * RH.CubeGlue.fluxAmp k\n\nopen MeasureTheory StatementsV3 RH.TransferOperator in\ntheorem spectrum_colour_sum (N L : ℕ) [NeZero L] (hL : 2 ≤ L) {β : ℝ} (hβ : 0 ≤ β) :\n    ∃ (ι : Type) (_ : Countable ι) (e : HilbertBasis ι ℝ (L2 (sliceHaar N L))) (lam : ι → ℝ),\n      (∀ i, 0 ≤ lam i) ∧ (∀ i, transfer N L β (e i) = lam i • e i) ∧\n      ((∑' i, lam i ^ L : ℝ) : ℂ) = (Real.exp (-β) : ℂ) ^ Fintype.card (RH.CubeGlue.Face L) *\n        ∑' k : RH.CubeGlue.Face L × Bool → ℕ,\n          (∏ q, (β / (2 * N) : ℂ) ^ k q / ((k q).factorial : ℂ)) * RH.ColourGlue.colourAmp N k\n\nopen YMCentre.Toy2D in\ntheorem boxZ_flux_sum (L : ℕ) [NeZero L] {β : ℝ} (hβ : 0 < β) :\n    RH.OneBox.boxZ 2 β L L L L = (Real.exp (-β) * Zβ β) ^ Fintype.card (RH.CubeGlue.Face L) *\n      ∑' k : RH.CubeGlue.Face L → ℕ, (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * RH.CubeGlue.fluxAmp k",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.CubeGlue.ColourSum",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap",
+     "Vendor.Whole.Dec23.OneBox.BoxTorus"
+    ]
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "X1-16",
+    "title": "OneBox's box partition function is CubeGlue's colour-line sum: boxZ N β L L L L / e^{−β·#faces} = Σ_k w_k colourAmp N k",
+    "kind": "tieout",
+    "joins": "OneBox BoxTorus.boxZ (the periodic box behind SmallBox and the flux split) ↔ CubeGlue ColourSum.colour_sum, colour_conserved and LatticeCode.colour_pattern (the strong-coupling colour expansion on the same StatementsV3 lattice)",
+    "uses": [
+     {
+      "name": "RH.OneBox.boxZ_wilson",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxTorus.lean:323",
+      "signature": "theorem boxZ_wilson (N L : ℕ) [NeZero L] (β : ℝ) : boxZ N β L L L L = wilsonPartitionFunction N L β"
+     },
+     {
+      "name": "RH.ColourGlue.colour_sum",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/ColourSum.lean:94",
+      "signature": "theorem colour_sum (N : ℕ) (β : ℝ) : HasSum (fun k : Face L × Bool → ℕ => (∏ q, (β / (2 * N) : ℂ) ^ k q / ((k q).factorial : ℂ)) * colourAmp N k) ((wilsonPartitionFunction N L β / Real.exp (-β) ^ Fintype.card (Face L) : ℝ) : ℂ)"
+     },
+     {
+      "name": "RH.CubeGlue.colour_pattern",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/LatticeCode.lean:626",
+      "signature": "theorem colour_pattern {N : ℕ} [NeZero N] {k : Face L × Bool → ℕ} (h : colourAmp N k ≠ 0) : (fun p => (charge k p : ZMod N)) - ∑ q : Pair, wrap q (fun p => (charge k p : ZMod N)) • planeWord (ZMod N) q 0 ∈ cubes (ZMod N) L"
+     }
+    ],
+    "proposed_lean": "theorem RH.OneBox.boxZ_colour_sum (N L : ℕ) [NeZero L] (β : ℝ) :\n    HasSum (fun k : RH.CubeGlue.Face L × Bool → ℕ =>\n        (∏ q, (β / (2 * N) : ℂ) ^ k q / ((k q).factorial : ℂ)) * RH.ColourGlue.colourAmp N k)\n      ((RH.OneBox.boxZ N β L L L L / Real.exp (-β) ^ Fintype.card (RH.CubeGlue.Face L) : ℝ) : ℂ) := by\n  rw [RH.OneBox.boxZ_wilson]; exact RH.ColourGlue.colour_sum N β\n-- substantial follow-up: the 't Hooft-twisted box (BoxFlux's twist on the seam) as the same sum weighted by\n-- root N ^ (wrap of the charge through the seam), i.e. OneBox's electric flux sectors read through LatticeCode.wrap",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxTorus",
+     "Vendor.Whole.Dec23.CubeGlue.LatticeCode"
+    ],
+    "imports_built": true,
+    "proof_plan": "Rewrite with boxZ_wilson and apply colour_sum. The follow-up needs the twisted integrand: ColourSum.line_turn for each twisted link, with the product over the seam's links giving root^{Σ turn·charge}. The 4D seam twist is not a change of variables of the whole configuration, so that part is new work.",
+    "size": "mechanical",
+    "already_searched": "Files mentioning boxZ intersected with colourAmp|colour_sum|ColourGlue: none. The OneBox NOTES 'What it is joined to' list TransferOperator and Statements only; the CubeGlue NOTES do not mention OneBox.",
+    "value": "The mechanical half is a restatement that puts the two sessions' 4D objects on one partition function. Its value is the follow-up: OneBox's confinement input φ (the weight of odd electric flux through a plane) read as a sum over CubeGlue's colour lines with wrapped flux. That is the strong-coupling side of the open SmallBox input."
+   },
+   "check": {
+    "id": "X1-16",
+    "verdict": "keep",
+    "reason": "Checked. boxZ_wilson (BoxTorus:323) gives boxZ N β L L L L = StatementsV3.wilsonPartitionFunction N L β. colour_sum (ColourSum:94; L implicit, [NeZero L], Face from RH.CubeGlue) has exactly that partition function divided by e^{−β·#faces}. The conventions agree: plaquette action 1 − Re tr/N, and e^{−β} e^{(β/2N)(tr + conj tr)}. LatticeCode imports ColourSum, so the imports suffice. Not in the tree: boxZ never meets colourAmp/colour_sum. The mechanical half is a two-step rewrite. The twisted follow-up is new work, as the candidate says.",
+    "corrected_lean": "",
+    "corrected_imports": []
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "Y1-15",
+    "title": "Character expansion of the SU(2) transfer kernel over its time plaquettes",
+    "kind": "join",
+    "joins": "RH.TransferOperator.linkKernel and transferKernel with YMCentre.Toy2D characters (hasSum_plaqWeight) and RH.CubeGlue.prodSeries, i.e. the flux language of CubeGlue at the level of one time step.",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.linkKernel",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:170",
+      "signature": "noncomputable def linkKernel (β : ℝ) (U V : SliceConfig N L) : ℝ := ∫ W, Real.exp (-(β * timeAction U W V)) ∂gaugeHaar N L"
+     },
+     {
+      "name": "RH.TransferOperator.timeAction",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:94",
+      "signature": "noncomputable def timeAction (U : SliceConfig N L) (W : SliceGauge N L) (V : SliceConfig N L) : ℝ := ∑ x : SliceSite L, ∑ i : Fin 3, plaq N (timePlaquette U W V x i)"
+     },
+     {
+      "name": "YMCentre.Toy2D.hasSum_plaqWeight",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharComplete.lean:61",
+      "signature": "theorem hasSum_plaqWeight (hβ : 0 < β) (U : SUN 2) : …"
+     },
+     {
+      "name": "RH.CubeGlue.prodSeries",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/FluxSum.lean:88",
+      "signature": "theorem prodSeries (ι : Type) [Fintype ι] : ProdSeries 𝕜 ι"
+     }
+    ],
+    "proposed_lean": "theorem linkKernel_flux {L : ℕ} [NeZero L] {β : ℝ} (hβ : 0 < β) (U V : SliceConfig 2 L) :\n    HasSum (fun k : SliceSite L × Fin 3 → ℕ => (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) *\n        ∫ W, ∏ p, chiK (k p) (timePlaquette U W V p.1 p.2) ∂gaugeHaar 2 L)\n      (linkKernel β U V / (Real.exp (-β) * Zβ β) ^ (Fintype.card (SliceSite L) * 3))",
+    "imports": [
+     "Vendor.Whole.Dec23.CubeGlue.FluxSum",
+     "Vendor.Whole.Dec23.TransferOperator.SliceKernel"
+    ],
+    "imports_built": true,
+    "proof_plan": "exp(−β timeAction) = e^{−β·3|S|} ∏ plaqWeight β (timePlaquette) by exp_neg_plaq_two (Y1-14). Then copy the flux_sum proof (FluxSum.lean:127-160) with the time plaquettes in place of the faces and gaugeHaar in place of latticeHaar. A next step, which is new mathematics: each time link W x sits in six time plaquettes, so integrating W x is a six-fold Clebsch–Gordan coupling at the site (chi_mul, triple, CubeFlux.lean:516-562).",
+    "size": "short",
+    "already_searched": "grep 'chiK|kappa|plaqWeight' in Vendor/Whole/Dec23/TransferOperator/*.lean: none. The transfer kernel is never expanded in characters.",
+    "value": "Puts one step of the transfer operator in CubeGlue's flux language. It is the strong-coupling side of the spectrum (Y1-08) at the level of the kernel. The site integrals after it are substantial."
+   },
+   "check": {
+    "id": "Y1-15",
+    "verdict": "keep",
+    "reason": "True and not proved: there is no chiK, kappa or plaqWeight in TransferOperator. exp(−β·timeAction) = e^{−β·3|S|}∏ plaqWeight(timePlaquette), because plaq 2 = 1 − halfReTr (RotorLeeYang.plaq_eq, or inline). Then the flux_sum proof applies verbatim with gaugeHaar 2 L, and the exponent card(SliceSite L)·3 is right. Builder note: open YMCentre.Toy2D for chiK, kappa and Zβ, but qualify RH.TransferOperator.timePlaquette and linkKernel, and avoid bare `plaq`/`sliceHaar` (both namespaces define them). Both oleans exist."
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y1-05",
+    "title": "The boundary of a 4D cube is Migdal's genus-0 sphere: cube_flux summed with Wilson weights is genusZ β 0 5 tw",
+    "kind": "join",
+    "joins": "RH.CubeGlue.cube_flux (Dec23, 4D) with RH.YangMillsTheta.genusZ and genusZ_hasSum (Dec22, 2D surfaces of genus g).",
+    "uses": [
+     {
+      "name": "RH.CubeGlue.cube_flux",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/CubeFlux.lean:375",
+      "signature": "theorem cube_flux (hL : 2 ≤ L) (hμν : μ ≠ ν) (hμ : μ ≠ ρ) (hν : ν ≠ ρ) (x : LatticeSite L) (a a₁ a₂ a₃ a₄ c : ℕ) : ∫ U, chiK a (plaquetteHolonomy U (latticeShift x ρ) μ ν) * (chiK a₁ (plaquetteHolonomy U x μ ρ) * (chiK a₂ (plaquetteHolonomy U (latticeShift x μ) ν ρ) * (chiK a₃ (plaquetteHolonomy U (latticeShift x ν) μ ρ) * (chiK a₄ (plaquetteHolonomy U x ν ρ) * chiK c (plaquetteHolonomy U x μ ν))))) ∂latticeHaar 2 L = if (a = a₁ ∧ a = a₂ ∧ a = a₃ ∧ a = a₄) ∧ a = c then 1 / ((a : ℝ) + 1) ^ 4 else 0"
+     },
+     {
+      "name": "RH.YangMillsTheta.genusZ",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:177",
+      "signature": "def genusZ (β : ℝ) (g n : ℕ) (tw : ZMod 2) : ℝ := surface β g n (negOne ^ tw.val)"
+     },
+     {
+      "name": "RH.YangMillsTheta.genusZ_hasSum",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:231",
+      "signature": "theorem genusZ_hasSum (hβ : 0 < β) (g n : ℕ) (tw : ZMod 2) : HasSum (fun k : ℕ => (-1) ^ (k * tw.val) * ((k : ℝ) + 1) ^ (2 - 2 * (g : ℤ)) * kappa β k ^ (n + 1)) (genusZ β g n tw / Zβ β ^ (n + 1))"
+     },
+     {
+      "name": "RH.YangMillsTheta.plaqWeight_series",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:181",
+      "signature": "theorem plaqWeight_series (hβ : 0 < β) : CharSeries (fun k => ((k : ℝ) + 1) * (kappa β k * Zβ β)) (plaqWeight β)"
+     },
+     {
+      "name": "RH.YangMillsTheta.CharSeries",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:39",
+      "signature": "structure CharSeries (c : ℕ → ℝ) (F : SUN 2 → ℝ) : Prop where summable : Summable fun k => |c k| * 3 ^ k; hasSum : ∀ U, HasSum (fun k => c k * chiK k U) (F U)"
+     },
+     {
+      "name": "RH.CubeGlue.prodSeries",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/FluxSum.lean:88",
+      "signature": "theorem prodSeries (ι : Type) [Fintype ι] : ProdSeries 𝕜 ι"
+     },
+     {
+      "name": "YMCentre.Toy2D.chiK_negOne_pow_mul",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharExpansion.lean:86",
+      "signature": "theorem chiK_negOne_pow_mul (k : ℕ) : ∀ (v : ℕ) (U : SUN 2), chiK k (negOne ^ v * U) = (-1) ^ (k * v) * chiK k U"
+     }
+    ],
+    "proposed_lean": "theorem cube_sphere {L : ℕ} [NeZero L] (hL : 2 ≤ L) {μ ν ρ : Fin 4} (hμν : μ ≠ ν) (hμ : μ ≠ ρ) (hν : ν ≠ ρ)\n    (x : LatticeSite L) {β : ℝ} (hβ : 0 < β) (tw : ZMod 2) :\n    ∫ U, plaqWeight β (negOne ^ tw.val * plaquetteHolonomy U (latticeShift x ρ) μ ν) *\n        (plaqWeight β (plaquetteHolonomy U x μ ρ) * (plaqWeight β (plaquetteHolonomy U (latticeShift x μ) ν ρ) *\n        (plaqWeight β (plaquetteHolonomy U (latticeShift x ν) μ ρ) * (plaqWeight β (plaquetteHolonomy U x ν ρ) *\n        plaqWeight β (plaquetteHolonomy U x μ ν))))) ∂latticeHaar 2 L\n      = RH.YangMillsTheta.genusZ β 0 5 tw",
+    "imports": [
+     "Vendor.Whole.Dec23.CubeGlue.FluxSum"
+    ],
+    "imports_built": true,
+    "proof_plan": "Expand the six weights by plaqWeight_series with c_k = (k+1)κ_k Zβ. The twisted face uses chiK_negOne_pow_mul, which gives the factor (−1)^{k·tw}. Form the product series over Fin 6 → ℕ with prodSeries ℝ (Fin 6), and swap sum and integral with hasSum_integral_of_summable_integral_norm, using the bound |c_k|3^k and abs_chiK_le. This is the pattern of flux_sum, FluxSum.lean:127-160. Each term integrates by cube_flux to [all six equal a]/(a+1)⁴. Collapse to the diagonal with Function.Injective.hasSum_iff along a ↦ fun _ => a. That leaves Σ_a (−1)^{a tw} c_a⁶/(a+1)⁴ = Zβ⁶ Σ_a (−1)^{a tw}(a+1)²κ_a⁶. genusZ_hasSum β 0 5 tw has exponent 2 − 2·0 = 2. Finish with HasSum.unique.",
+    "size": "short",
+    "already_searched": "grep 'genusZ|surface_series|disc_series' outside GenusGlue.lean: only intake Axioms files and a docstring at CubeFlux.lean:19. cube_flux is used only in FluxSum.fluxAmp_cube.",
+    "value": "States in Lean that the six faces of a 4D cube form a genus-0 surface and give Migdal's sphere sum, Σ (k+1)² κ_k⁶. The twisted version is the 't Hooft flux through it. This ties the Dec23 4D cube gluing to the Dec22 genus series, and through it to that file's continuum limit and GenusZeta's genus-0 transform."
+   },
+   "check": {
+    "id": "Y1-05",
+    "verdict": "keep",
+    "reason": "Correct as stated, and not proved anywhere: genusZ appears only in GenusGlue, a docstring at CubeFlux:19 and Axioms files. The six faces and their nesting match cube_flux (CubeFlux.lean:375) exactly. Expanding with c_k = (k+1)κ_kZβ, plus (−1)^{k·tw} on the twisted face (chiK_negOne_pow_mul), gives Σ_a (−1)^{a·tw} c_a⁶/(a+1)⁴ = Zβ⁶ Σ (−1)^{a·tw}(a+1)²κ_a⁶. genusZ_hasSum β 0 5 tw has exponent 2 − 0 = 2 and κ^{5+1}, so the integral is genusZ β 0 5 tw. Summability comes from plaqWeight_series.summable. `negOne` must be YMIRBasin.ConcreteHaar.negOne, opened as FluxSum does; RH.OneBox.negOne is not imported here. The FluxSum olean exists."
+   },
+   "slice": "Y1-4d-lattice"
+  }
+ ],
+ "checker_missed_notes": {}
+}

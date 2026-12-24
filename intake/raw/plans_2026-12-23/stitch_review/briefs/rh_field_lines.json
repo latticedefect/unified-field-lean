@@ -1,0 +1,749 @@
+{
+ "unit": "rh_field_lines",
+ "folder": "FieldLines",
+ "module_dir": "Vendor/Whole/Dec24/FieldLines",
+ "intake_dir": "intake/raw/plans_2026-12-24/rh_field_lines",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "R1-01",
+    "title": "GRH for χ₋₄ from Alpöge (New.grh) and from OpenAI's ERH at ℚ(i): closes GRHchi4, D2Lines, the ℤ² ladder lines, the cuboctahedral colour spectrum, and the ℚ(i) door to RH",
+    "kind": "join",
+    "joins": "grh-compact's New.grh (Alpöge) and OpenAI's ERH at K = ℚ(i) (RH.ShtukaRH.gaussLFun_zero_strip_dedekind, through ERHBridge.fc_of_openai) with the thesis D-ladder (RH.DimensionCollapse.GRHchi4 / D2Lines, RH.DLadder.Low.d2_lines_of_grh), the Jitterbug colour spectrum (RH.JitterbugStates.cuboct_lines_of_rh) and the record's ℚ(i) door (RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero). RootFill fills only hRH in d2_lines and cuboct_lines and leaves hL (GRH for χ₋₄) as a hypothesis.",
+    "uses": [
+     {
+      "name": "New.grh",
+      "path_line": "Ports/GrhCompact/New/Main.lean:174",
+      "signature": "lemma New.grh : DirichletLNonvanishingRightOfHalf"
+     },
+     {
+      "name": "New.zeros_on_line",
+      "path_line": "Ports/GrhCompact/New/Main.lean:194",
+      "signature": "lemma New.zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : DirichletLZerosOnLine"
+     },
+     {
+      "name": "RH.DimensionCollapse.GRHchi4",
+      "path_line": "Definitions/Def_RH_Tower_DimensionCollapse.lean:77",
+      "signature": "def GRHchi4 : Prop := ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → DirichletCharacter.LFunction RH.DLadder.Low.chiC ρ = 0 → ρ.re = 1 / 2"
+     },
+     {
+      "name": "RH.DimensionCollapse.d2Lines_iff",
+      "path_line": "Theorems/Thm_RH_DimensionCollapse_d2Lines_iff.lean:18",
+      "signature": "theorem d2Lines_iff : D2Lines ↔ _root_.RiemannHypothesis ∧ GRHchi4"
+     },
+     {
+      "name": "RH.DLadder.Low.d2_lines_of_grh",
+      "path_line": "Theorems/Thm_RH_DLadder_Low_d2_lines_of_grh.lean:33",
+      "signature": "theorem d2_lines_of_grh (hZ : ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → riemannZeta ρ = 0 → ρ.re = 1 / 2) (hL : ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → DirichletCharacter.LFunction chiC ρ = 0 → ρ.re = 1 / 2) {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 2) (hz : mellin (fun u => ((P2reg u : ℝ) : ℂ)) s = 0) : s.re = 1"
+     },
+     {
+      "name": "RH.JitterbugStates.cuboct_lines_of_rh",
+      "path_line": "Vendor/Whole/Nov18/JitterbugStates.lean:1545",
+      "signature": "theorem cuboct_lines_of_rh (hRH : RiemannHypothesis) (hL : ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → DirichletCharacter.LFunction chiC ρ = 0 → ρ.re = 1 / 2) : ∀ s : ℂ, 0 < s.re → s.re < 2 → mellin (fun u => ((colourSpectrum 1 1 u : ℝ) : ℂ)) s = 0 → s.re = 1"
+     },
+     {
+      "name": "RH.ShtukaRH.gaussLFun_zero_strip_dedekind",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:522",
+      "signature": "theorem gaussLFun_zero_strip_dedekind {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1) (hz : gaussLFun s = 0) : s.re = 1 / 2"
+     },
+     {
+      "name": "RH.ShtukaRH.gaussLFun_ne_zero_dedekind",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:527",
+      "signature": "theorem gaussLFun_ne_zero_dedekind {s : ℂ} (hs : 1 ≤ s.re) (hs1 : s ≠ 1) : gaussLFun s ≠ 0"
+     },
+     {
+      "name": "RH.ShtukaRH.gaussLFun",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:233",
+      "signature": "def gaussLFun (s : ℂ) : ℂ := riemannZeta s * DirichletCharacter.LFunction chiC s  -- chiC = RH.Plans.DedekindGaussian.chiC"
+     },
+     {
+      "name": "RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero",
+      "path_line": "Theorems/Thm_RH_Plans_DedekindGaussian_riemannHypothesis_of_dedekindGaussian_ne_zero.lean:28",
+      "signature": "theorem riemannHypothesis_of_dedekindGaussian_ne_zero (h : ∀ s : ℂ, 1 / 2 < s.re → riemannZeta s * DirichletCharacter.LFunction chiC s ≠ 0) : _root_.RiemannHypothesis"
+     },
+     {
+      "name": "RH.DLadder.Low.chiC_ne_one",
+      "path_line": "Vendor/Nov02/DLadderLow.lean:974",
+      "signature": "lemma chiC_ne_one : chiC ≠ 1"
+     },
+     {
+      "name": "RH.riemann_hypothesis",
+      "path_line": "Theorems/Thm_RH_riemann_hypothesis.lean:10",
+      "signature": "theorem RH.riemann_hypothesis : RiemannHypothesis"
+     }
+    ],
+    "proposed_lean": "namespace RH.GaussianLine\nopen RH.DimensionCollapse\n/-- GRH for χ₋₄, from grh-compact's New.grh. -/\ntheorem grhChi4 : GRHchi4 := fun ρ h0 h1 hz => New.zeros_on_line New.grh 4 RH.DLadder.Low.chiC ρ h0 h1 hz\n/-- GRH for χ₋₄, from OpenAI's ERH at ℚ(i), independently of New.grh (the two chiC are the same term `ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)`, defeq). -/\ntheorem grhChi4_openai : GRHchi4 := fun ρ h0 h1 hz =>\n  RH.ShtukaRH.gaussLFun_zero_strip_dedekind h0 h1 (mul_eq_zero.2 (Or.inr hz))\ntheorem d2Lines : D2Lines := d2Lines_iff.2 ⟨RH.riemann_hypothesis, grhChi4⟩\ntheorem cuboct_lines := RH.JitterbugStates.cuboct_lines_of_rh RH.riemann_hypothesis grhChi4  -- with its type written out, or `: type_of% (...)`\n/-- ζ·L(χ₋₄) has no zero right of ½: the input of the ℚ(i) door, from OpenAI's ERH at ℚ(i). -/\ntheorem gauss_ne_zero (s : ℂ) (hs : 1 / 2 < s.re) :\n    riemannZeta s * DirichletCharacter.LFunction RH.Plans.DedekindGaussian.chiC s ≠ 0 := by\n  rcases lt_or_le s.re 1 with h1 | h1\n  · exact fun hz => by have := RH.ShtukaRH.gaussLFun_zero_strip_dedekind (by linarith) h1 hz; linarith\n  · rcases eq_or_ne s 1 with rfl | hs1\n    · exact mul_ne_zero riemannZeta_one_ne_zero (DirichletCharacter.LFunction_ne_zero_of_one_le_re _ (Or.inl RH.DLadder.Low.chiC_ne_one) (by simp))\n    · exact RH.ShtukaRH.gaussLFun_ne_zero_dedekind h1 hs1\n/-- RH through the ℚ(i) door. -/\ntheorem riemannHypothesis_gaussian : RiemannHypothesis :=\n  RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero gauss_ne_zero\nend RH.GaussianLine",
+    "imports": [
+     "New.Main",
+     "Theorems.Thm_RH_riemann_hypothesis",
+     "Theorems.Thm_RH_DimensionCollapse_d2Lines_iff",
+     "Theorems.Thm_RH_DLadder_Low_d2_lines_of_grh",
+     "Vendor.Nov02.DLadderLow",
+     "Vendor.Whole.Nov18.JitterbugStates",
+     "Vendor.Whole.Dec16.ShtukaRH.ShtukaRH",
+     "Theorems.Thm_RH_Plans_DedekindGaussian_riemannHypothesis_of_dedekindGaussian_ne_zero"
+    ],
+    "imports_built": true,
+    "proof_plan": "grhChi4 is New.zeros_on_line New.grh at N = 4. grhChi4_openai: an L-zero is a zero of gaussLFun, whose strip zeros are on the line by gaussLFun_zero_strip_dedekind. d2Lines is d2Lines_iff.mpr. cuboct_lines and d2_lines are the two sources with both hypotheses supplied. gauss_ne_zero splits Re s < 1 (strip), Re s ≥ 1 with s ≠ 1 (gaussLFun_ne_zero_dedekind), and s = 1 (riemannZeta_one_ne_zero and LFunction_ne_zero_of_one_le_re). The ℚ(i) door then gives RH.",
+    "size": "short",
+    "already_searched": "grep -rn GRHchi4 over all *.lean: only the def and d2Lines_iff. 'D2Lines' and 'd2_lines\\|cuboct_lines\\|d2Lines' over Vendor and Theorems: only conditional versions (RootFill.lean fills hRH and leaves hL). ShtukaRH proves the strip statement for gaussLFun but states neither GRHchi4 nor D2Lines. riemannHypothesis_of_dedekindGaussian_ne_zero is applied only in TwelveFold (with an open input) and WiringAuto. 'gauss_ne_zero\\|dedekindGaussian.*≠ 0' finds nothing unconditional.",
+    "value": "Two outside GRH proofs, Alpöge's and OpenAI's at ℚ(i), each discharge the χ₋₄ hypothesis of the thesis ℤ² rung and of the Jitterbug colour spectrum. It also records an RH proof that runs through ℚ(i) rather than ℚ."
+   },
+   "check": {
+    "id": "R1-01",
+    "verdict": "fix",
+    "reason": "Nothing in the tree states GRHchi4 or D2Lines unconditionally. The nearest are ShtukaRH.gaussLFun_zero_strip (Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:288, which applies New.zeros_on_line New.grh 4 chiC to the product) and gauss_rung_rh's seventh conjunct. RootFill fills only hRH in d2_lines_of_rh and cuboct_lines_of_rh. All imports are built. The two chiC are different constants with the same body, `ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)`: RH.DLadder.Low.chiC (Definitions/Def_RH_DLadderLow.lean:504) and RH.Plans.DedekindGaussian.chiC (Definitions/Def_U63_DedekindGaussian.lean:147). They are defeq by delta, so `Or.inr hz` and `Or.inl chiC_ne_one` check. There are two defects. (1) `theorem cuboct_lines :=` has no type, which Lean rejects; the fix uses `type_of%`, as ProofStitch.innerHorizon does. (2) gauss_ne_zero uses `lt_or_le`, which is deprecated at newer Mathlib; `lt_or_ge` is safe. At s = 1 the proof can use the tree's own RH.Plans.DedekindGaussian.LFunction_chiC_one_ne_zero together with Mathlib's riemannZeta_one_ne_zero (Mathlib/NumberTheory/Harmonic/ZetaAsymp.lean:441).",
+    "corrected_lean": "namespace RH.GaussianLine\nopen RH.DimensionCollapse\n\ntheorem grhChi4 : GRHchi4 := fun ρ h0 h1 hz =>\n  New.zeros_on_line New.grh 4 RH.DLadder.Low.chiC ρ h0 h1 hz\n\ntheorem grhChi4_openai : GRHchi4 := fun ρ h0 h1 hz =>\n  RH.ShtukaRH.gaussLFun_zero_strip_dedekind h0 h1\n    (show RH.ShtukaRH.gaussLFun ρ = 0 from mul_eq_zero.2 (Or.inr hz))\n\ntheorem d2Lines : D2Lines := d2Lines_iff.2 ⟨RH.riemann_hypothesis, grhChi4⟩\n\ntheorem cuboct_lines : type_of% (RH.JitterbugStates.cuboct_lines_of_rh RH.riemann_hypothesis grhChi4) :=\n  RH.JitterbugStates.cuboct_lines_of_rh RH.riemann_hypothesis grhChi4\n\ntheorem gauss_ne_zero (s : ℂ) (hs : 1 / 2 < s.re) :\n    riemannZeta s * DirichletCharacter.LFunction RH.Plans.DedekindGaussian.chiC s ≠ 0 := by\n  rcases lt_or_ge s.re 1 with h1 | h1\n  · intro hz\n    have := RH.ShtukaRH.gaussLFun_zero_strip_dedekind (by linarith) h1 hz\n    linarith\n  · rcases eq_or_ne s 1 with rfl | hs1\n    · exact mul_ne_zero riemannZeta_one_ne_zero RH.Plans.DedekindGaussian.LFunction_chiC_one_ne_zero\n    · exact RH.ShtukaRH.gaussLFun_ne_zero_dedekind h1 hs1\n\ntheorem riemannHypothesis_gaussian : RiemannHypothesis :=\n  RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero gauss_ne_zero\n\nend RH.GaussianLine",
+    "corrected_imports": [
+     "New.Main",
+     "Theorems.Thm_RH_riemann_hypothesis",
+     "Theorems.Thm_RH_DimensionCollapse_d2Lines_iff",
+     "Vendor.Nov02.DLadderLow",
+     "Vendor.Whole.Nov18.JitterbugStates",
+     "Vendor.Whole.Dec16.ShtukaRH.ShtukaRH",
+     "Theorems.Thm_RH_Plans_DedekindGaussian_riemannHypothesis_of_dedekindGaussian_ne_zero",
+     "Theorems.Thm_RH_Plans_DedekindGaussian_LFunction_chiC_one_ne_zero"
+    ]
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R1-02",
+    "title": "OpenAI's ERH at ℚ(√5) and GRH for χ₋₃ close the golden and photon-sector field doors: GoldenRH from ℚ(√5) alone, and Leta0 ≠ 0 right of ½",
+    "kind": "join",
+    "joins": "OpenAI's dedekindZeta_criticalLine at K = RH.GoldenResidue.K (ℚ(√5)) and RH.DedekindLine's nonvanishing on Re ≥ 1 with the golden door (RH.GoldenResidue.goldenRH_iff_dedekind and riemannHypothesis_of_dedekindGolden). The tree's goldenRH comes from RH.generalized_riemann_hypothesis (Solutions/S_RH_Golden_goldenRH.lean); this gives it a second, Dedekind-field route. Also grh-compact or RH.generalized_riemann_hypothesis at N = 3 with the photon-sector door RH.EisChain.riemannHypothesis_of_Leta0_ne_zero, whose input is not proved anywhere.",
+    "uses": [
+     {
+      "name": "RH.GoldenResidue.goldenRH_iff_dedekind",
+      "path_line": "Vendor/Whole/Nov15/GoldenDoor.lean:147",
+      "signature": "theorem goldenRH_iff_dedekind : GoldenRH ↔ ∃ G : ℂ → ℂ, DifferentiableOn ℂ G {s : ℂ | 1 / 2 < s.re} ∧ (∀ s : ℂ, 1 < s.re → G s = (s - 1) * dedekindZeta K s) ∧ ∀ s : ℂ, 1 / 2 < s.re → G s ≠ 0"
+     },
+     {
+      "name": "RH.OpenAIERH.dedekindZeta_criticalLine",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHNodes.lean:44",
+      "signature": "theorem dedekindZeta_criticalLine : CriticalLine"
+     },
+     {
+      "name": "RH.DedekindLine.isDedekindZeta_ne_zero_of_one_le_re",
+      "path_line": "Vendor/Whole/Dec16/DedekindLine/DedekindLine.lean:382",
+      "signature": "theorem isDedekindZeta_ne_zero_of_one_le_re (K : Type) [Field K] [NumberField K] (Z : ℂ → ℂ) (hZ : RH.ERHBridge.FC.ERH.IsDedekindZeta K Z) {s : ℂ} (hs : 1 ≤ s.re) (hs1 : s ≠ 1) : Z s ≠ 0"
+     },
+     {
+      "name": "RH.EisChain.riemannHypothesis_of_Leta0_ne_zero",
+      "path_line": "Theorems/Thm_RH_EisChain_riemannHypothesis_of_Leta0_ne_zero.lean:27",
+      "signature": "theorem riemannHypothesis_of_Leta0_ne_zero (h : ∀ s : ℂ, 1 / 2 < s.re → RH.PhotonSector.Leta0 s ≠ 0) : _root_.RiemannHypothesis"
+     },
+     {
+      "name": "RH.PhotonSector.Leta0",
+      "path_line": "Definitions/Def_RH_PhotonSector_Leta0.lean:77",
+      "signature": "def Leta0 (s : ℂ) : ℂ := riemannZeta s * DirichletCharacter.LFunction chiNeg3 s"
+     },
+     {
+      "name": "RH.PhotonSector.chiNeg3_ne_one",
+      "path_line": "Theorems/Thm_RH_PhotonSector_chiNeg3_ne_one.lean:67",
+      "signature": "theorem chiNeg3_ne_one : chiNeg3 ≠ 1"
+     },
+     {
+      "name": "RH.generalized_riemann_hypothesis",
+      "path_line": "Theorems/Thm_RH_generalized_riemann_hypothesis.lean:12",
+      "signature": "theorem RH.generalized_riemann_hypothesis : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0"
+     },
+     {
+      "name": "RH.zeta_ne_zero_of_half_lt_re",
+      "path_line": "Theorems/Thm_RH_zeta_ne_zero_of_half_lt_re.lean (theorem line)",
+      "signature": "theorem RH.zeta_ne_zero_of_half_lt_re (s : ℂ) (hs : 1 / 2 < s.re) : riemannZeta s ≠ 0"
+     }
+    ],
+    "proposed_lean": "namespace RH.FieldDoors\n/-- The photon sector ζ·L(χ₋₃) has no zero right of ½. -/\ntheorem leta0_ne_zero (s : ℂ) (hs : 1 / 2 < s.re) : RH.PhotonSector.Leta0 s ≠ 0 :=\n  mul_ne_zero (RH.zeta_ne_zero_of_half_lt_re s hs)\n    (RH.generalized_riemann_hypothesis 3 RH.PhotonSector.chiNeg3 s hs (Or.inl RH.PhotonSector.chiNeg3_ne_one))\ntheorem riemannHypothesis_photon : RiemannHypothesis := RH.EisChain.riemannHypothesis_of_Leta0_ne_zero leta0_ne_zero\n/-- GoldenRH from OpenAI's ERH at ℚ(√5), with no Dirichlet input. -/\ntheorem goldenRH_openai : RH.Golden.GoldenRH := by\n  obtain ⟨g, hg, hg1, hgz, hzero⟩ := RH.OpenAIERH.dedekindZeta_criticalLine RH.GoldenResidue.K\n  refine RH.GoldenResidue.goldenRH_iff_dedekind.2 ⟨g, hg.differentiableOn, hgz, fun s hs => ?_⟩\n  -- 1/2 < Re s < 1: hzero gives Re s = 1/2, a contradiction; Re s ≥ 1, s ≠ 1: g s = (s-1)·Z s with Z the continuation, nonzero by isDedekindZeta_ne_zero_of_one_le_re; s = 1: hg1\n  sorry\nend RH.FieldDoors",
+    "imports": [
+     "Theorems.Thm_RH_EisChain_riemannHypothesis_of_Leta0_ne_zero",
+     "Theorems.Thm_RH_PhotonSector_chiNeg3_ne_one",
+     "Theorems.Thm_RH_generalized_riemann_hypothesis",
+     "Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re",
+     "Vendor.Whole.Nov15.GoldenDoor",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHNodes",
+     "Vendor.Whole.Dec16.DedekindLine.DedekindLine",
+     "Vendor.Whole.Dec14.ERHBridge.ERHBridge"
+    ],
+    "imports_built": true,
+    "proof_plan": "leta0_ne_zero is mul_ne_zero of the leaf and the GRH root at N = 3. goldenRH_openai takes G := OpenAI's g. In the open strip, g ≠ 0 because a zero would have Re = 1/2. For Re ≥ 1 and s ≠ 1, the case split of ShtukaRH.gauss_ne_zero_dedekind applies, with (s-1)⁻¹·g as the IsDedekindZeta continuation on {1}ᶜ. At s = 1, hg1. The sorry in the sketch stands for these ~25 lines.",
+    "size": "short",
+    "already_searched": "grep 'Leta0 s ≠ 0\\|leta0_ne_zero' over Vendor and Theorems: only conditional forms (ECriterion.leta0_ne_zero_of_pfLevelE, the door itself). grep 'riemannHypothesis_of_dedekindGolden\\|goldenRH_iff_dedekind' finds the golden door used only in WiringAuto. Solutions/S_RH_Golden_goldenRH.lean proves goldenRH from RH.generalized_riemann_hypothesis, not from the ℚ(√5) node. Dec12 OpenaiErh/GoldenDoor.lean gives the strip zeros on the line but not the door's input.",
+    "value": "Closes the photon-sector (ℚ(√−3)) door with its input proved, and proves GoldenRH from OpenAI's ERH at ℚ(√5) alone. Together with R1-01 each quadratic-field route of the record then has its door input proved."
+   },
+   "check": {
+    "id": "R1-02",
+    "verdict": "fix",
+    "reason": "The photon half is correct. Leta0 is RH.PhotonSector.Leta0 := riemannZeta s * LFunction chiNeg3 s (Definitions/Def_RH_PhotonSector_Leta0.lean:77), and the leaf and the GRH root match their signatures. Its input is stated nowhere unconditionally: JitterbugStates.triangle_state_iff and ECriterion only have it as an iff or conditional, and TieOut has no LFunction statement. GoldenRH is proved only via GRH at modulus 5 (Solutions/S_RH_Golden_goldenRH.lean). The sketch's sorry can be closed with what the golden door already has, without DedekindLine. goldenReg_unique (Vendor/Whole/Nov15/GoldenDoor.lean:103) identifies OpenAI's g with goldenReg on Re > 1/2. On Re ≥ 1 the factors are nonzero by goldenReg_of_ne and RH.Golden.golden_ne_zero_of_one_le_re, which is Mathlib's Re ≥ 1 nonvanishing, not GRH. At s = 1 it is goldenReg_one_ne_zero. K = QuadraticAlgebra ℚ 1 1 has global Field and NumberField instances, so `dedekindZeta_criticalLine K` elaborates, as NFVonKoch's `hCL K` does.",
+    "corrected_lean": "namespace RH.FieldDoors\n\ntheorem leta0_ne_zero (s : ℂ) (hs : 1 / 2 < s.re) : RH.PhotonSector.Leta0 s ≠ 0 :=\n  mul_ne_zero (RH.zeta_ne_zero_of_half_lt_re s hs)\n    (RH.generalized_riemann_hypothesis 3 RH.PhotonSector.chiNeg3 s hs (Or.inl RH.PhotonSector.chiNeg3_ne_one))\n\ntheorem riemannHypothesis_photon : RiemannHypothesis :=\n  RH.EisChain.riemannHypothesis_of_Leta0_ne_zero leta0_ne_zero\n\ntheorem goldenRH_openai : RH.Golden.GoldenRH := by\n  obtain ⟨g, hg, -, hgz, hzero⟩ := RH.OpenAIERH.dedekindZeta_criticalLine RH.GoldenResidue.K\n  refine RH.GoldenResidue.goldenRH_iff_dedekind.2 ⟨g, hg.differentiableOn, hgz, fun s hs => ?_⟩\n  rcases lt_or_ge s.re 1 with h1 | h1\n  · intro h\n    have := hzero s (by linarith) h1 h\n    linarith\n  · rw [RH.GoldenResidue.goldenReg_unique hg.differentiableOn hgz hs]\n    rcases eq_or_ne s 1 with rfl | hs1\n    · exact RH.GoldenResidue.goldenReg_one_ne_zero\n    · rw [RH.GoldenResidue.goldenReg_of_ne hs1]\n      exact mul_ne_zero (sub_ne_zero.2 hs1) (RH.Golden.golden_ne_zero_of_one_le_re s h1)\n\nend RH.FieldDoors",
+    "corrected_imports": [
+     "Theorems.Thm_RH_EisChain_riemannHypothesis_of_Leta0_ne_zero",
+     "Theorems.Thm_RH_PhotonSector_chiNeg3_ne_one",
+     "Theorems.Thm_RH_generalized_riemann_hypothesis",
+     "Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re",
+     "Theorems.Thm_RH_Golden_golden_ne_zero_of_one_le_re",
+     "Vendor.Whole.Nov15.GoldenDoor",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHNodes"
+    ]
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "X1-10",
+    "title": "GRH supplied to the record's Dedekind zetas: L(η₀) = ζ·L(χ₋₃), ζ·L(χ₋₄) and Z12 have no zero right of ½, so the triangle state's zero-free continuation exists",
+    "kind": "discharge",
+    "joins": "RH.generalized_riemann_hypothesis (grh-compact's New.grh) ↔ PhotonSector.Leta0, which EisensteinCount identifies with ζ_{ℚ(ζ3)}, the SU(3) torus's transform (YangMillsTheta) ↔ ShtukaRH.gaussLFun (ℚ(i)) ↔ TwelveFold.Z12 ↔ JitterbugStates.triangle_state_iff, whose right side was the open input of the triangle door",
+    "uses": [
+     {
+      "name": "RH.generalized_riemann_hypothesis",
+      "path_line": "Theorems/Thm_RH_generalized_riemann_hypothesis.lean:12",
+      "signature": "theorem RH.generalized_riemann_hypothesis : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0"
+     },
+     {
+      "name": "RH.PhotonSector.Leta0 / chiNeg3",
+      "path_line": "Definitions/Def_RH_PhotonSector_Leta0.lean:77,74",
+      "signature": "def Leta0 (s : ℂ) : ℂ := riemannZeta s * DirichletCharacter.LFunction chiNeg3 s; def chiNeg3 : DirichletCharacter ℂ 3 := (quadraticChar (ZMod 3)).ringHomComp (Int.castRingHom ℂ)"
+     },
+     {
+      "name": "RH.PhotonSector.chiNeg3_two",
+      "path_line": "Theorems/Thm_RH_PhotonSector_chiNeg3_two.lean",
+      "signature": "theorem chiNeg3_two : chiNeg3 2 = -1"
+     },
+     {
+      "name": "RH.JitterbugStates.Leta0_one_ne_zero / triangle_state_iff",
+      "path_line": "Vendor/Whole/Nov18/JitterbugStates.lean:1607,1667",
+      "signature": "lemma Leta0_one_ne_zero : RH.PhotonSector.Leta0 1 ≠ 0; theorem triangle_state_iff : (∃ F : ℂ → ℂ, (∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → DifferentiableAt ℂ F s) ∧ (∀ s : ℂ, 1 < s.re → F s = triSpectrum s) ∧ (∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → F s ≠ 0)) ↔ ∀ s : ℂ, 1 / 2 < s.re → RH.PhotonSector.Leta0 s ≠ 0"
+     },
+     {
+      "name": "RH.TwelveFold.Z12 / chi12C",
+      "path_line": "Vendor/Whole/Nov16/TwelveFold.lean:173,167",
+      "signature": "noncomputable def Z12 (s : ℂ) : ℂ := riemannZeta s * DirichletCharacter.LFunction chiC s * DirichletCharacter.LFunction RH.PhotonSector.chiNeg3 s * DirichletCharacter.LFunction chi12C s; noncomputable def chi12C : DirichletCharacter ℂ 12 := DirichletCharacter.changeLevel (show 4 ∣ 12 by norm_num) chiC * DirichletCharacter.changeLevel (show 3 ∣ 12 by norm_num) RH.PhotonSector.chiNeg3"
+     },
+     {
+      "name": "RH.ShtukaRH.gaussLFun / gaussLFun_ne_zero",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:233,300",
+      "signature": "def gaussLFun (s : ℂ) : ℂ := riemannZeta s * DirichletCharacter.LFunction chiC s; theorem gaussLFun_ne_zero {s : ℂ} (hs : 1 ≤ s.re) (hs1 : s ≠ 1) : gaussLFun s ≠ 0"
+     },
+     {
+      "name": "RH.AlpoClose.leaf_of_everyCharacter (the pattern)",
+      "path_line": "Vendor/Whole/Nov20/AlpoClose.lean:~32",
+      "signature": "theorem leaf_of_everyCharacter (h : EveryCharacter) : RH.Hub.Leaf"
+     }
+    ],
+    "proposed_lean": "namespace RH.GRHZetas\n\ntheorem zeta_ne_zero {s : ℂ} (hs : 1 / 2 < s.re) : riemannZeta s ≠ 0\ntheorem leta0_ne_zero (s : ℂ) (hs : 1 / 2 < s.re) : RH.PhotonSector.Leta0 s ≠ 0\ntheorem gaussLFun_ne_zero_half (s : ℂ) (hs : 1 / 2 < s.re) : RH.ShtukaRH.gaussLFun s ≠ 0\ntheorem z12_ne_zero (s : ℂ) (hs : 1 / 2 < s.re) : RH.TwelveFold.Z12 s ≠ 0\n\n/-- the triangle state's spectrum continues to Re s > 1/2 with no zero -/\ntheorem triangle_state : ∃ F : ℂ → ℂ, (∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → DifferentiableAt ℂ F s) ∧\n    (∀ s : ℂ, 1 < s.re → F s = RH.JitterbugStates.triSpectrum s) ∧ (∀ s : ℂ, 1 / 2 < s.re → s ≠ 1 → F s ≠ 0) :=\n  RH.JitterbugStates.triangle_state_iff.2 leta0_ne_zero\nend RH.GRHZetas",
+    "imports": [
+     "Theorems.Thm_RH_generalized_riemann_hypothesis",
+     "Theorems.Thm_RH_PhotonSector_chiNeg3_two",
+     "Vendor.Whole.Nov18.JitterbugStates",
+     "Vendor.Whole.Nov16.TwelveFold",
+     "Vendor.Whole.Dec16.ShtukaRH.ShtukaRH"
+    ],
+    "imports_built": true,
+    "proof_plan": "zeta: at s = 1, Mathlib's riemannZeta_one_ne_zero. Otherwise GRH at N = 1 with the trivial character and DirichletCharacter.LFunction_modOne_eq, as in leaf_of_everyCharacter. L factors: GRH with χ ≠ 1, shown by evaluating at a unit: chiNeg3 2 = −1 ≠ 1 (chiNeg3_two), chiC 3 = −1 (ZMod.χ₄ 3 = −1 by decide), chi12C 5 = χ₄(5)·χ₋₃(5) = −1 (changeLevel_apply and decide). Leta0 at s = 1: Leta0_one_ne_zero. gaussLFun and Z12 at s = 1: riemannZeta_one_ne_zero and Mathlib's non-vanishing of L(χ, 1) for χ ≠ 1 (DirichletCharacter.LFunction_apply_one_ne_zero; confirm the name with lean_local_search). Products by mul_ne_zero.",
+    "size": "mechanical",
+    "already_searched": "grep for hypotheses of the form (h : ∀ s : ℂ, 1 / 2 < s.re → ... ≠ 0): EisensteinChain, DedekindGaussian, TwelveFold and the zeta door; every one concludes RiemannHypothesis, and none has been turned into a theorem of the zeta-free statement itself. Files mentioning Leta0 intersected with generalized_riemann_hypothesis|EveryCharacter|New.grh: none. RootFill fills only binders of type RiemannHypothesis or EveryCharacter, so these Prop-valued inputs were not touched. gaussLFun_ne_zero covers Re s ≥ 1 only.",
+    "value": "The proved GRH root now reaches the record's Eisenstein, Gaussian and order-12 lattice zetas right of ½. The triangle-state door's open input (JitterbugStates) becomes a theorem, and with X1-04 the zeros of the SU(3) torus's Eisenstein series at ρ are located. It does not give PFLevelE/PFLevelK (Weil positivity for ℚ(√−3), ℚ(i)), the inputs of Z12_ne_zero_iff_interaction; those need the explicit formula for Dirichlet L, which is not in the tree."
+   },
+   "check": {
+    "id": "X1-10",
+    "verdict": "keep",
+    "reason": "Checked. RH.generalized_riemann_hypothesis has exactly EveryCharacter's form (Theorems/Thm_RH_generalized_riemann_hypothesis.lean:12), and (χ ≠ 1 ∨ s ≠ 1) covers s = 1 for nontrivial χ. The characters are nontrivial at units: chiNeg3 2 = −1, χ₄ 3 = −1, and chi12C 5 = χ₄(5)·χ₋₃(5) = 1·(−1) = −1. triangle_state_iff (JitterbugStates:1667) has exactly the right side ∀ s, 1/2 < s.re → Leta0 s ≠ 0, so triangle_state := triangle_state_iff.2 leta0_ne_zero typechecks. Not in the tree for the L-factors: TieOut (Vendor/Dec13) has no Leta0/Jitterbug/TwelveFold/gaussLFun tie-out, RootFill fills only binders of type RiemannHypothesis or EveryCharacter, and gaussLFun_ne_zero covers only Re s ≥ 1. The zeta part is already proved: it is RH.Hub.Leaf, by RH.AlpoClose.leaf_of_everyCharacter RH.generalized_riemann_hypothesis or by RH.TieOut.Hub.leaf_iff_mathlibRH_vendored RH.riemann_hypothesis. Use that rather than re-proving it.",
+    "corrected_lean": "",
+    "corrected_imports": []
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "R3-05",
+    "title": "ERH for ℚ(i) in the Formal Conjectures form and in the CM form, from grh-compact alone",
+    "kind": "join",
+    "joins": "grh-compact's New.grh (both factors, ζ through New.zeta_zeros_on_line) with ShtukaRH's ζ_{ℚ(i)} = ζ·L(χ₄) and the ERHBridge statement layer (FC ERH; the CM proof's DedekindZetaZerosOnLine at the CM field ℚ(i)). ShtukaRH.gaussLFun_zero_strip uses OpenAI's RH for the ζ factor",
+    "uses": [
+     {
+      "name": "RH.ShtukaRH.gaussLFun",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:233",
+      "signature": "def gaussLFun (s : ℂ) : ℂ := riemannZeta s * DirichletCharacter.LFunction chiC s"
+     },
+     {
+      "name": "RH.ShtukaRH.dedekindZeta_eq_gaussLFun",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:492",
+      "signature": "theorem dedekindZeta_eq_gaussLFun {s : ℂ} (hs : 1 < s.re) : NumberField.dedekindZeta K s = riemannZeta s * DirichletCharacter.LFunction chiC s   [K with IsCyclotomicExtension {4} ℚ K]"
+     },
+     {
+      "name": "RH.ShtukaRH.gaussLFun_differentiableOn",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:497",
+      "signature": "theorem gaussLFun_differentiableOn : DifferentiableOn ℂ gaussLFun {1}ᶜ"
+     },
+     {
+      "name": "RH.ShtukaRH.gaussLFun_ne_zero",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:300",
+      "signature": "theorem gaussLFun_ne_zero {s : ℂ} (hs : 1 ≤ s.re) (hs1 : s ≠ 1) : gaussLFun s ≠ 0"
+     },
+     {
+      "name": "RH.ShtukaRH.isCyclotomicExtension_four",
+      "path_line": "Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean:508",
+      "signature": "theorem isCyclotomicExtension_four : IsCyclotomicExtension {4} ℚ (CyclotomicField 4 ℚ)"
+     },
+     {
+      "name": "New.zeta_zeros_on_line",
+      "path_line": "Ports/GrhCompact/New/Main.lean:200",
+      "signature": "lemma New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : RiemannZetaZerosOnLine"
+     },
+     {
+      "name": "RH.ERHBridge.ERHBridge.eqOn_compl_one",
+      "path_line": "Vendor/Whole/Dec14/ERHBridge/ERHBridge.lean:160",
+      "signature": "theorem eqOn_compl_one (g Z W : ℂ → ℂ) (hZ : DifferentiableOn ℂ Z {1}ᶜ) (hZg : ∀ s : ℂ, 1 < s.re → Z s = g s) (hW : DifferentiableOn ℂ W {1}ᶜ) (hWg : ∀ s : ℂ, 1 < s.re → W s = g s) : Set.EqOn Z W {1}ᶜ"
+     },
+     {
+      "name": "RH.ERHBridge.CM.DedekindZetaZerosOnLine",
+      "path_line": "Vendor/Whole/Dec14/ERHBridge/ERHBridge.lean:112",
+      "signature": "def DedekindZetaZerosOnLine (K : Type) [Field K] [NumberField K] : Prop := ∃ f : ℂ → ℂ, DifferentiableOn ℂ f {1}ᶜ ∧ (∀ s : ℂ, 1 < s.re → f s = NumberField.dedekindZeta K s) ∧ ∀ s : ℂ, 0 < s.re → s ≠ 1 → f s = 0 → s.re = 1 / 2"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/GaussianGrh/GaussianGrh.lean, namespace RH.GaussianGrh\ntheorem gaussLFun_zero_strip_grhCompact {s : ℂ} (h0 : 0 < s.re) (h1 : s.re < 1)\n    (hz : RH.ShtukaRH.gaussLFun s = 0) : s.re = 1 / 2 := by\n  rcases mul_eq_zero.1 hz with h | h\n  · exact New.zeta_zeros_on_line New.grh s h (by rintro ⟨k, rfl⟩; simp at h0; linarith [k.cast_nonneg (α := ℝ)])\n      (by rintro rfl; simp at h1)\n  · exact New.zeros_on_line New.grh 4 RH.Plans.DedekindGaussian.chiC s h0 h1 h\n\ntheorem fc_gaussian_grhCompact : RH.ERHBridge.FC.ERH.ExtendedRiemannHypothesis (CyclotomicField 4 ℚ) := by\n  haveI := RH.ShtukaRH.isCyclotomicExtension_four\n  rintro Z ⟨hZ, hZeq⟩ s h0 h1 hZs\n  have hs : s ∈ ({1}ᶜ : Set ℂ) := by rintro rfl; simp at h1\n  have key := RH.ERHBridge.ERHBridge.eqOn_compl_one (NumberField.dedekindZeta _) Z RH.ShtukaRH.gaussLFun hZ hZeq\n    RH.ShtukaRH.gaussLFun_differentiableOn (fun t ht => (RH.ShtukaRH.dedekindZeta_eq_gaussLFun ht).symm) hs\n  exact gaussLFun_zero_strip_grhCompact h0 h1 (key ▸ hZs)\n\ntheorem cm_gaussian_grhCompact : RH.ERHBridge.CM.DedekindZetaZerosOnLine (CyclotomicField 4 ℚ)",
+    "imports": [
+     "Vendor.Whole.Dec16.ShtukaRH.ShtukaRH"
+    ],
+    "imports_built": true,
+    "proof_plan": "As written. For cm_gaussian_grhCompact: f := gaussLFun, with differentiableOn and the Re > 1 identity (dedekindZeta_eq_gaussLFun under the local instance). A zero with Re s ≥ 1, s ≠ 1, contradicts gaussLFun_ne_zero (Mathlib only). For Re s < 1 use gaussLFun_zero_strip_grhCompact.",
+    "size": "mechanical",
+    "already_searched": "grep 'gaussLFun' (ShtukaRH, GeneralSeat.dchy_gaussian); ShtukaRH.gaussLFun_zero_strip takes the ζ factor from OAI's riemannHypothesis and gaussLFun_zero_strip_dedekind from fc_of_openai; grep 'DedekindZetaZerosOnLine (CyclotomicField' (none). No ERH statement for ℚ(i) rests on New.grh alone.",
+    "value": "The first number field whose ERH, in both bridge forms, rests on Alpöge's proof with no OpenAI theorem. It sits beside fc_of_openai at the same field, and it is the N = 4 instance of R3-04, writable now."
+   },
+   "check": {
+    "id": "R3-05",
+    "verdict": "keep",
+    "reason": "Not in the tree. ShtukaRH.gaussLFun_zero_strip takes the ζ factor from OAI's riemannHypothesis, and gaussLFun_zero_strip_dedekind takes it from fc_of_openai. The proof checks against the source: gaussLFun is ζ·L(chiC), unfolded by mul_eq_zero as ShtukaRH already does. New.zeta_zeros_on_line New.grh has grh-compact's RiemannZetaZerosOnLine shape. New.zeros_on_line New.grh 4 chiC matches ShtukaRH:298. FC.ERH.ExtendedRiemannHypothesis K = ∀ Z, IsDedekindZeta K Z → ..., and IsDedekindZeta = DifferentiableOn {1}ᶜ ∧ (Re > 1 → Z = dedekindZeta), so `rintro Z ⟨hZ, hZeq⟩` fits. isCyclotomicExtension_four is already a Mathlib instance ([CharZero K] : IsCyclotomicExtension {n} K (CyclotomicField n K)), so the haveI is redundant but harmless. The CM form comes from gaussLFun_ne_zero (Mathlib only) on Re ≥ 1. One wording fix: ζ_{ℚ(i)} = ζ·L(χ₄) itself uses OpenAI's Euler-product lemma Dedekind.euler, so 'no OpenAI theorem' should read 'no OpenAI ERH theorem'. Note that CM.DedekindZetaZerosOnLine K is already proved for every K by RH.DedekindLine.cm_form_all, through OpenAI; this adds the grh-compact route."
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R1-20",
+    "title": "The comparator's GRH forms as named theorems in the built tree: DirichletLZerosOnLine, PrimitiveDirichletLZerosOnLine, RiemannZetaZerosOnLine",
+    "kind": "identification",
+    "joins": "grh-compact's Statements.lean props (the challenge statements verification/comparator/Challenge.lean inlines) with New.grh, inside the built tree. Today only verification/comparator/Solution.lean (outside the build) proves the primitive form.",
+    "uses": [
+     {
+      "name": "PrimitiveDirichletLZerosOnLine",
+      "path_line": "Ports/GrhCompact/Statements.lean:14",
+      "signature": "def PrimitiveDirichletLZerosOnLine : Prop := ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → ∀ s : ℂ, 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2"
+     },
+     {
+      "name": "New.zeta_zeros_on_line",
+      "path_line": "Ports/GrhCompact/New/Main.lean:200",
+      "signature": "lemma New.zeta_zeros_on_line (h : DirichletLNonvanishingRightOfHalf) : RiemannZetaZerosOnLine"
+     }
+    ],
+    "proposed_lean": "namespace RH.GrhForms\ntheorem dirichletLZerosOnLine : DirichletLZerosOnLine := New.zeros_on_line New.grh\ntheorem primitiveDirichletLZerosOnLine : PrimitiveDirichletLZerosOnLine := fun N _ χ _ s h0 h1 hz => New.zeros_on_line New.grh N χ s h0 h1 hz\ntheorem riemannZetaZerosOnLine : RiemannZetaZerosOnLine := New.zeta_zeros_on_line New.grh\nend RH.GrhForms",
+    "imports": [
+     "New.Main",
+     "Statements"
+    ],
+    "imports_built": true,
+    "proof_plan": "Three one-liners.",
+    "size": "mechanical",
+    "already_searched": "grep 'PrimitiveDirichletLZerosOnLine' over all *.lean (.lake excluded): only Statements.lean, an intake Challenge copy and the comparator. grep 'DirichletLZerosOnLine' in Vendor and Theorems: none (ProofStitch.dirichletCriticalLine_of_alpoge has the defeq OpenAI-named type).",
+    "value": "Restatement: the outside challenge statements become theorems of the built tree."
+   },
+   "check": {
+    "id": "R1-20",
+    "verdict": "keep",
+    "reason": "Statements.lean:1–17 defines the four Props at root, and New.zeros_on_line and New.zeta_zeros_on_line have the cited types. The Statements and New.Main oleans are built. The one-liners elaborate: in `fun N _ χ _ …`, the bound NeZero N is a local instance. Only up to defeq does the tree have this already: ProofStitch.dirichletCriticalLine_of_alpoge has the OpenAI-named twin, and riemannHypothesis_alpoge gives RiemannHypothesis, not RiemannZetaZerosOnLine. It is a restatement, as labelled."
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R3-01",
+    "title": "grh-compact's Statements.lean names on the record: ↔ OpenAI's Dirichlet layer, Mathlib, AlpoClose; grh-compact's challenge from OpenAI alone",
+    "kind": "identification",
+    "joins": "grh-compact's four named Props (RiemannZetaZerosOnLine, DirichletLNonvanishingRightOfHalf, DirichletLZerosOnLine, PrimitiveDirichletLZerosOnLine; its comparator challenge) with Mathlib's RiemannHypothesis, RH.OpenAIERH.DirichletCriticalLine and RH.AlpoClose.EveryCharacter. Each challenge statement gets a proof through OpenAI's route alone (generalizedRH_openai, dirichletCriticalLine_openai), not using New.grh",
+    "uses": [
+     {
+      "name": "RiemannZetaZerosOnLine / DirichletLNonvanishingRightOfHalf / DirichletLZerosOnLine / PrimitiveDirichletLZerosOnLine",
+      "path_line": "Ports/GrhCompact/Statements.lean:3",
+      "signature": "def RiemannZetaZerosOnLine : Prop := ∀ s : ℂ, riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * ((n : ℂ) + 1)) → s ≠ 1 → s.re = 1 / 2; def DirichletLNonvanishingRightOfHalf : Prop := ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0; def DirichletLZerosOnLine : Prop := ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2; def PrimitiveDirichletLZerosOnLine : Prop := ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N), χ.IsPrimitive → ∀ s : ℂ, 0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re = 1 / 2"
+     },
+     {
+      "name": "RiemannHypothesis (Mathlib)",
+      "path_line": ".lake/packages/mathlib/Mathlib/NumberTheory/LSeries/RiemannZeta.lean:185",
+      "signature": "def RiemannHypothesis : Prop := ∀ (s : ℂ) (_ : riemannZeta s = 0) (_ : ¬∃ n : ℕ, s = -2 * (n + 1)) (_ : s ≠ 1), s.re = 1 / 2"
+     },
+     {
+      "name": "RH.AlpoClose.EveryCharacter",
+      "path_line": "Vendor/Whole/Nov20/AlpoClose.lean:25",
+      "signature": "def EveryCharacter : Prop := ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0"
+     },
+     {
+      "name": "RH.OpenAIERH.generalizedRH_of_dirichletCriticalLine",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHDoors.lean:211",
+      "signature": "theorem generalizedRH_of_dirichletCriticalLine (h : DirichletCriticalLine) : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0"
+     },
+     {
+      "name": "RH.BilliardBound.dirichletCriticalLine_openai / generalizedRH_openai",
+      "path_line": "Vendor/Whole/Dec22/HartnollAdelic/DirichletHecke.lean:485",
+      "signature": "theorem dirichletCriticalLine_openai : RH.OpenAIERH.DirichletCriticalLine; theorem generalizedRH_openai : ∀ (N : ℕ) [NeZero N] (χ : DirichletCharacter ℂ N) (s : ℂ), 1 / 2 < s.re → (χ ≠ 1 ∨ s ≠ 1) → DirichletCharacter.LFunction χ s ≠ 0"
+     },
+     {
+      "name": "RH.OpenAIERH.riemannHypothesis",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHDoors.lean:279",
+      "signature": "theorem riemannHypothesis : RiemannHypothesis"
+     },
+     {
+      "name": "RH.OpenAIERH.generalized_riemann_hypothesis_of_dirichletCriticalLine",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/RootCheck.lean:18",
+      "signature": "theorem generalized_riemann_hypothesis_of_dirichletCriticalLine (h : DirichletCriticalLine) : type_of% @RH.generalized_riemann_hypothesis"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/GrhStatements/GrhStatements.lean, namespace RH.GrhStatements\ntheorem riemannZetaZerosOnLine_iff : RiemannZetaZerosOnLine ↔ RiemannHypothesis := Iff.rfl\ntheorem dirichletLZerosOnLine_iff : DirichletLZerosOnLine ↔ RH.OpenAIERH.DirichletCriticalLine := Iff.rfl\ntheorem everyCharacter_iff : RH.AlpoClose.EveryCharacter ↔ DirichletLNonvanishingRightOfHalf := Iff.rfl\ntheorem nonvanishing_iff_zerosOnLine : DirichletLNonvanishingRightOfHalf ↔ DirichletLZerosOnLine :=\n  ⟨New.zeros_on_line, RH.OpenAIERH.generalizedRH_of_dirichletCriticalLine⟩\ntheorem primitive_of_zerosOnLine (h : DirichletLZerosOnLine) : PrimitiveDirichletLZerosOnLine :=\n  fun N _ χ _ s h0 h1 hz => h N χ s h0 h1 hz\n/-- grh-compact's comparator challenge, through OpenAI's proof alone -/\ntheorem grhCompact_challenge_openai : RiemannZetaZerosOnLine ∧ DirichletLNonvanishingRightOfHalf ∧\n    DirichletLZerosOnLine ∧ PrimitiveDirichletLZerosOnLine :=\n  ⟨RH.OpenAIERH.riemannHypothesis, RH.BilliardBound.generalizedRH_openai, RH.BilliardBound.dirichletCriticalLine_openai,\n    primitive_of_zerosOnLine RH.BilliardBound.dirichletCriticalLine_openai⟩\n/-- the GRH root through OpenAI alone, typed by the root constant -/\ntheorem generalized_riemann_hypothesis_openai : type_of% @RH.generalized_riemann_hypothesis :=\n  RH.OpenAIERH.generalized_riemann_hypothesis_of_dirichletCriticalLine RH.BilliardBound.dirichletCriticalLine_openai",
+    "imports": [
+     "Statements",
+     "New.Main",
+     "Vendor.Whole.Dec12.OpenaiErh.RootCheck",
+     "Vendor.Whole.Nov20.AlpoClose",
+     "Vendor.Whole.Dec22.HartnollAdelic.DirichletHecke"
+    ],
+    "imports_built": true,
+    "proof_plan": "Definitional (identical bodies). nonvanishing_iff_zerosOnLine is New.zeros_on_line one way and OpenAI's door (b) the other, the ← direction using Mathlib's LFunction_ne_zero_of_one_le_re inside it. The challenge tuple elaborates each OpenAI term against grh-compact's def by delta. If needed, rewrite with the iff lemmas.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'PrimitiveDirichletLZerosOnLine\\|DirichletLZerosOnLine\\|RiemannZetaZerosOnLine\\|DirichletLNonvanishingRightOfHalf' outside Ports/GrhCompact: only the Solution's comment, intake grh_full_port/Axioms.lean examples, glued_genus upstream Challenge.lean, the comparator's prose and ShtukaRH's uses of New.zeros_on_line. ProofStitch.dirichletCriticalLine_of_alpoge / riemannHypothesis_alpoge already use the defeq one way; nothing proves grh-compact's challenge from OpenAI.",
+    "value": "Bookkeeping, ranked last among the joins. grh-compact's named challenge statements become theorems of OpenAI's proof, and the root's second closure through OpenAI is typed against the root constant."
+   },
+   "check": {
+    "id": "R3-01",
+    "verdict": "keep",
+    "reason": "The definitions match. RiemannZetaZerosOnLine and Mathlib's RiemannHypothesis differ only by binder style and the ℕ→ℂ cast, and ProofStitch.riemannHypothesis_alpoge already relies on that defeq. DirichletLZerosOnLine matches DirichletCriticalLine (ERHNodes:29), and DirichletLNonvanishingRightOfHalf matches AlpoClose.EveryCharacter. RH.BilliardBound.generalizedRH_openai and dirichletCriticalLine_openai exist (DirichletHecke.lean:503-516) and need no hypothesis. RootCheck's generalized_riemann_hypothesis_of_dirichletCriticalLine is typed by type_of% @RH.generalized_riemann_hypothesis. The lambda `fun N _ χ _ s ...` binds the NeZero instance, as DedekindLine does. Nothing proves grh-compact's challenge tuple from OpenAI. Bookkeeping; imports are built."
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R1-12",
+    "title": "Ford's Vinogradov–Korobov zero-free region ('a cited input, not proved here') from RH",
+    "kind": "discharge",
+    "joins": "The BlowupReader's cited Ford region (VKRegion) with the proved leaf. vkWidth 3 ≈ 0.036 < 1/2 and vkWidth is antitone on [3, ∞).",
+    "uses": [
+     {
+      "name": "RH.BlowupReader.VK.VKRegion",
+      "path_line": "Vendor/Whole/Nov16/BlowupReader/VinogradovKorobov.lean:22",
+      "signature": "def VKRegion : Prop := ∀ s : ℂ, 3 ≤ |s.im| → 1 - vkWidth |s.im| ≤ s.re → riemannZeta s ≠ 0"
+     },
+     {
+      "name": "RH.BlowupReader.VK.vkWidth",
+      "path_line": "Vendor/Whole/Nov16/BlowupReader/VinogradovKorobov.lean:17",
+      "signature": "def vkWidth (t : ℝ) : ℝ := 1 / (57.54 * Real.log t ^ ((2 : ℝ) / 3) * Real.log (Real.log t) ^ ((1 : ℝ) / 3))"
+     },
+     {
+      "name": "RH.BlowupReader.VK.vkWidth_anti",
+      "path_line": "Vendor/Whole/Nov16/BlowupReader/VinogradovKorobov.lean:36",
+      "signature": "lemma vkWidth_anti {t T : ℝ} (ht : 3 ≤ t) (htT : t ≤ T) : vkWidth T ≤ vkWidth t"
+     },
+     {
+      "name": "RH.BlowupReader.VK.zeroFreeBand_of_VK",
+      "path_line": "Vendor/Whole/Nov16/BlowupReader/VinogradovKorobov.lean:51",
+      "signature": "theorem zeroFreeBand_of_VK (hVK : VKRegion) (T : ℝ) : ZeroFreeBand (1 - vkWidth T) 3 T"
+     },
+     {
+      "name": "RH.VonKoch.one_lt_log_three",
+      "path_line": "Vendor/Whole/Dec12/VonKoch/VonKoch.lean:32",
+      "signature": "theorem one_lt_log_three : 1 < Real.log 3"
+     }
+    ],
+    "proposed_lean": "namespace RH.BlowupReader.VK\ntheorem vkWidth_three_lt : vkWidth 3 < 1 / 2 := by\n  -- log 3 > 1 (one_lt_log_three); log 3 > log 2 + 1/3 > 1.02 (Real.log_two_gt_d9, one_sub_inv_le_log_of_pos), so log(log 3) > 0.019;\n  -- (log 3)^(2/3) ≥ 1 and (log log 3)^(1/3) > 0.26, so the denominator is > 2\n  sorry\ntheorem vkRegion : VKRegion := fun s h3 hσ =>\n  RH.zeta_ne_zero_of_half_lt_re s (by linarith [vkWidth_anti (le_refl 3) h3, vkWidth_three_lt])\ntheorem zeroFreeBand (T : ℝ) : ZeroFreeBand (1 - vkWidth T) 3 T := zeroFreeBand_of_VK vkRegion T\nend RH.BlowupReader.VK",
+    "imports": [
+     "Vendor.Whole.Nov16.BlowupReader.VinogradovKorobov",
+     "Vendor.Whole.Dec12.VonKoch.VonKoch",
+     "Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re"
+    ],
+    "imports_built": true,
+    "proof_plan": "The only work is the numeric bound vkWidth 3 < 1/2, about 20 lines with rpow monotonicity and Mathlib's log bounds. vkRegion then follows from antitonicity and the leaf.",
+    "size": "short",
+    "already_searched": "grep 'VKRegion' over all *.lean (.lake excluded): only its def and zeroFreeBand_of_VK in VinogradovKorobov.lean. No theorem of type VKRegion.",
+    "value": "Discharges a cited outside input (Ford 2002) on the Ward-route reader."
+   },
+   "check": {
+    "id": "R1-12",
+    "verdict": "keep",
+    "reason": "The definitions match (VinogradovKorobov.lean:17, 22, 36, 51), and VKRegion has no proof anywhere. vkWidth_anti (le_refl 3) h3 gives vkWidth |Im s| ≤ vkWidth 3. With vkWidth 3 < 1/2 and the leaf, linarith closes vkRegion. The numeric bound is true: log 3 ≈ 1.0986 and log log 3 ≈ 0.094, so vkWidth 3 ≈ 1/27.9 ≈ 0.036. A route that avoids decimal bounds on log 3: log 3 ≥ log 2 + (1 − 2/3) > 1.026 (Real.log_two_gt_d9, one_sub_inv_le_log_of_pos), then log log 3 ≥ 1 − 1/log 3 > 0.025 > 0.26³, and rpow monotonicity gives a denominator > 57.54 · 1 · 0.26 > 2."
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R1-13",
+    "title": "OpenAI's quasi-RH strip OAIZeroFree ('not built in this repository') and the 7/8 strip, supplied in CollapseRung 8, FoldStepAt 4 and the rung-definiteness consumers",
+    "kind": "discharge",
+    "joins": "The XiReflect and LineCount copies of OpenAI's OAI.riemannZeta_ne_zero_of_seven_eighths_lt_re (named as an input) and the FoldStep 7/8 strip with the proved leaf.",
+    "uses": [
+     {
+      "name": "RH.Plans.Hammer.XiReflect.OAIZeroFree",
+      "path_line": "Vendor/Whole/Nov05/Hammer/XiReflect.lean:565",
+      "signature": "def OAIZeroFree : Prop := ∀ s : ℂ, (41999 / 48000 : ℝ) < s.re → riemannZeta s ≠ 0"
+     },
+     {
+      "name": "OAIZeroFree (root copy)",
+      "path_line": "Definitions/Def_RH_LineCount_Wire.lean:84",
+      "signature": "def OAIZeroFree : Prop := ∀ s : ℂ, (41999 / 48000 : ℝ) < s.re → riemannZeta s ≠ 0"
+     },
+     {
+      "name": "RH.Plans.Hammer.XiReflect.collapseRung_eight_of_OAI",
+      "path_line": "Vendor/Whole/Nov05/Hammer/XiReflect.lean:603",
+      "signature": "theorem collapseRung_eight_of_OAI (h : OAIZeroFree) : CollapseRung 8"
+     },
+     {
+      "name": "RH.Plans.Hammer.XiReflect.rungs_definite_of_OAI",
+      "path_line": "Vendor/Whole/Nov05/Hammer/XiReflect.lean:572",
+      "signature": "theorem rungs_definite_of_OAI (h : OAIZeroFree) {D : ℝ} (hD : 4 * (41999 / 48000) < D) (h4 : D ≤ 4) : RungDefinite D"
+     },
+     {
+      "name": "RH.FoldStepChase.foldStepAt_four_of_sevenEighths_vendored",
+      "path_line": "Vendor/Nov08/FoldStep.lean:165",
+      "signature": "theorem foldStepAt_four_of_sevenEighths_vendored (hzf : ∀ s : ℂ, 7 / 8 < s.re → riemannZeta s ≠ 0) : FoldStepAt 4"
+     }
+    ],
+    "proposed_lean": "namespace RH.StripFill\ntheorem oaiZeroFree : RH.Plans.Hammer.XiReflect.OAIZeroFree := fun s hs => RH.zeta_ne_zero_of_half_lt_re s (by linarith)\ntheorem oaiZeroFree' : _root_.OAIZeroFree := fun s hs => RH.zeta_ne_zero_of_half_lt_re s (by linarith)\ntheorem collapseRung_eight : RH.Plans.Hammer.XiReflect.CollapseRung 8 := RH.Plans.Hammer.XiReflect.collapseRung_eight_of_OAI oaiZeroFree\ntheorem foldStepAt_four : RH.FoldStepChase.FoldStepAt 4 :=\n  RH.FoldStepChase.foldStepAt_four_of_sevenEighths_vendored fun s hs => RH.zeta_ne_zero_of_half_lt_re s (by linarith)\nend RH.StripFill",
+    "imports": [
+     "Vendor.Whole.Nov05.Hammer.XiReflect",
+     "Definitions.Def_RH_LineCount_Wire",
+     "Vendor.Nov08.FoldStep",
+     "Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re"
+    ],
+    "imports_built": true,
+    "proof_plan": "One line each, by linarith on 1/2 < 41999/48000 or 1/2 < 7/8. TieOutFill (R1-07) also yields the OAIZeroFree door inputs (TieOut.lean:2520, 2571); this file names the consumers directly.",
+    "size": "mechanical",
+    "already_searched": "grep 'OAIZeroFree' outside XiReflect/Wire: TieOut (conditional), WiringAuto and the Theorems stubs zeroFree_of_OAI, rungs_definite_of_OAI and re_logDeriv_xi_nonneg_of_OAI, all with (h : OAIZeroFree). grep 'CollapseRung 8\\|FoldStepAt 4' for an unconditional theorem: none.",
+    "value": "Closes the record's stand-in for OpenAI's unported 7/8 nonvanishing theorem."
+   },
+   "check": {
+    "id": "R1-13",
+    "verdict": "keep",
+    "reason": "Correct as typed. XiReflect is namespace RH.Plans.Hammer.XiReflect; the root copy OAIZeroFree is at top level in Definitions/Def_RH_LineCount_Wire.lean:84. Linarith handles 1/2 < 41999/48000 and 1/2 < 7/8. Port/Ports/OpenaiErh has no `seven_eighths` theorem, so the stand-in is still the record's. Two caveats. FoldStepAt 4 (Definitions/Def_FoldStep.lean:51, with RH.FoldOrbits.RungDefinite through `open`) is, word for word, RH.FoldOrbits.FoldStep (Def_RH_Triangle_FoldOrbits.lean:95) instantiated at D = 4, so `RH.RootFill.FoldOrbits.foldStep 4 (by norm_num) le_rfl` already proves it. Also CollapseRung 2 (all ξ-zeros Re ≤ ½, the bottom rung) follows from RH just as directly and implies CollapseRung 8, but it is stated nowhere unconditionally. It is the stronger line to add."
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R1-15",
+    "title": "de Bruijn: H_t has only real zeros for every t ≥ 0, and the squeeze at θ = ½",
+    "kind": "discharge",
+    "joins": "The FillDeBruijn/FillM13 de Bruijn chain (realRooted_of_zero_free, lambdaT_squeeze) with the proved leaf at θ = 1/2. TieOut has only t = 0 (realRooted_zero_iff_rh).",
+    "uses": [
+     {
+      "name": "RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_of_zero_free",
+      "path_line": "Theorems/Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_realRooted_of_zero_free.lean (theorem line)",
+      "signature": "theorem realRooted_of_zero_free {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : ∀ t : ℝ, (θ - 1 / 2) ^ 2 / 2 ≤ t → RH.Thesis.Polya.RealRooted t"
+     },
+     {
+      "name": "RH.Hammer.DeBruijnWired.RH.Plans.FillM13.lambdaT_squeeze",
+      "path_line": "Theorems/Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillM13_lambdaT_squeeze.lean (theorem line)",
+      "signature": "theorem lambdaT_squeeze {θ : ℝ} (hθ : 1 / 2 ≤ θ) (hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0) : 0 ≤ LambdaT ∧ LambdaT ≤ (θ - 1 / 2) ^ 2 / 2"
+     }
+    ],
+    "proposed_lean": "theorem RH.DeBruijnFill.realRooted (t : ℝ) (ht : 0 ≤ t) : RH.Thesis.Polya.RealRooted t :=\n  RH.Hammer.DeBruijnWired.RH.Plans.FillDeBruijn.realRooted_of_zero_free (le_refl _) RH.zeta_ne_zero_of_half_lt_re t (by simpa using ht)",
+    "imports": [
+     "Theorems.Thm_RH_Hammer_DeBruijnWired_RH_Plans_FillDeBruijn_realRooted_of_zero_free",
+     "Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re"
+    ],
+    "imports_built": true,
+    "proof_plan": "θ = 1/2, so (θ − 1/2)²/2 = 0. The same one-liner applies to the other '_of_zero_free' theorems at θ = 1/2 (Connect, DeBruijnLadder, FillM13: stripAt_zero_of_zero_free, near_line_of_zero_free). Their content mostly coincides with RootFill's lambdaT_eq_zero.",
+    "size": "mechanical",
+    "already_searched": "grep '(hzf : ∀ s : ℂ, θ < s.re → riemannZeta s ≠ 0)' over Vendor and Theorems: 30+ hits in DeBruijnWired, Connect, FillM13 and FillDeBruijn. None is applied to RH.zeta_ne_zero_of_half_lt_re (grep of each name's uses). TieOut covers RealRooted 0 only.",
+    "value": "De Bruijn's real-rootedness for every t ≥ 0, joined to the root."
+   },
+   "check": {
+    "id": "R1-15",
+    "verdict": "keep",
+    "reason": "The Hammer.DeBruijnWired realRooted_of_zero_free (Theorems/…realRooted_of_zero_free.lean:30) has no DeBruijnStrip hypothesis, unlike the Vendor FillM13 one. θ is implicit, so `le_refl _` fixes θ := 1/2. hzf is the leaf with the right argument order. `by simpa using ht` runs after θ is assigned and reduces (1/2 − 1/2)²/2 ≤ t to 0 ≤ t. No theorem in Vendor or Theorems concludes RealRooted t for all t ≥ 0 unconditionally (OneSidedWire and Connect have 9/128 ≤ t under hypotheses). TieOut has only RealRooted 0."
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R1-04",
+    "title": "The de Bruijn–Newman constant is zero: Prove2me's DeBruijnNewman.Lambda = 0",
+    "kind": "join",
+    "joins": "The Prove2me platform's de Bruijn–Newman objects (Vendor/P2M: DeBruijnNewman.Lambda and the Rodgers–Tao bound debruijn_newman_constant_nonneg through Dobner) with the thesis de Bruijn chain (RH.Plans.FillM13.LambdaT, lambdaT_eq) and the proved root (RootFill.Plans.FillM13.lambdaT_eq_zero).",
+    "uses": [
+     {
+      "name": "RH.Plans.FillM13.lambdaT_eq",
+      "path_line": "Vendor/Whole/Nov03/Fill/FillM13.lean:116",
+      "signature": "theorem lambdaT_eq : LambdaT = DeBruijnNewman.Lambda / 4"
+     },
+     {
+      "name": "RH.Plans.FillM13.lambdaT_eq_zero_of_rh",
+      "path_line": "Vendor/Whole/Nov03/Fill/FillM13.lean:365",
+      "signature": "theorem lambdaT_eq_zero_of_rh (hRH : _root_.RiemannHypothesis) : LambdaT = 0  -- filled as RH.RootFill.Plans.FillM13.lambdaT_eq_zero (RootFill.lean, fill_root line)"
+     },
+     {
+      "name": "DeBruijnNewman.debruijn_newman_constant_nonneg",
+      "path_line": "Vendor/P2M/Theorems/Thm_DeBruijnNewman_debruijn_newman_constant_nonneg.lean:8",
+      "signature": "theorem debruijn_newman_constant_nonneg : 0 ≤ Lambda ∧ ∀ t : ℝ, HasOnlyRealZeros t → 0 ≤ t"
+     },
+     {
+      "name": "DeBruijnNewman.Lambda",
+      "path_line": "Vendor/P2M/Definitions/Def_DeBruijnNewman_core.lean:28",
+      "signature": "noncomputable def Lambda : ℝ := sInf {t : ℝ | HasOnlyRealZeros t}"
+     }
+    ],
+    "proposed_lean": "theorem RH.NewmanZero.lambda_eq_zero : DeBruijnNewman.Lambda = 0 := by\n  have h := RH.RootFill.Plans.FillM13.lambdaT_eq_zero\n  rw [RH.Plans.FillM13.lambdaT_eq] at h\n  linarith\ntheorem RH.NewmanZero.hasOnlyRealZeros_zero : DeBruijnNewman.HasOnlyRealZeros 0 := by\n  -- realRooted 0 from RH (RH.Plans.FillM13.realRooted_zero_iff_rh.2 RH.riemann_hypothesis) transported by the 1/4 rescaling inside lambdaT_eq's proof\n  sorry",
+    "imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Vendor.P2M.Theorems.Thm_DeBruijnNewman_debruijn_newman_constant_nonneg"
+    ],
+    "imports_built": true,
+    "proof_plan": "lambda_eq_zero takes two lines: rewrite lambdaT_eq in the RootFill theorem, then linarith. The second statement, H_0 has only real zeros in P2M's normalisation, follows from realRooted_zero_iff_rh and the rescaling set identity used in lambdaT_eq.",
+    "size": "mechanical",
+    "already_searched": "grep 'Lambda = 0\\|Lambda ≤ 0\\|LambdaT = 0\\|LambdaT ≤ 0' over Vendor and Theorems: only LambdaT forms (conditional ones, plus RootFill's LambdaT = 0). Nothing states DeBruijnNewman.Lambda = 0. grep 'Newman' theorem names in Vendor/P2M: only the nonneg and Dobner lemmas.",
+    "value": "States Λ = 0 in the Prove2me platform's own constant, so P2M's Rodgers–Tao half meets the RH half through the thesis normalisation."
+   },
+   "check": {
+    "id": "R1-04",
+    "verdict": "fix",
+    "reason": "Confirmed absent: nothing states DeBruijnNewman.Lambda = 0, and TieOut has only LambdaT and RealRooted forms. In Vendor/Whole/Nov03/Fill/FillM13.lean, `DeBruijnNewman.Lambda` is the root P2M constant (Vendor/P2M/Definitions/Def_DeBruijnNewman_core.lean:28). RH.P2M.DeBruijnNewman is only a namespace for a theorem stub. RootFill fills the Vendor FillM13's lambdaT_eq_zero_of_rh as RH.RootFill.Plans.FillM13.lambdaT_eq_zero. The second statement needs no sorry: realRooted_iff_hasOnlyRealZeros t : RealRooted t ↔ HasOnlyRealZeros (4 * t) (FillM13.lean:86) and realRooted_zero_iff_rh (:330) give it directly. Write `_root_.` to avoid any RH.* shadowing.",
+    "corrected_lean": "theorem RH.NewmanZero.lambda_eq_zero : _root_.DeBruijnNewman.Lambda = 0 := by\n  have h := RH.RootFill.Plans.FillM13.lambdaT_eq_zero\n  rw [RH.Plans.FillM13.lambdaT_eq] at h\n  linarith\n\ntheorem RH.NewmanZero.hasOnlyRealZeros_zero : _root_.DeBruijnNewman.HasOnlyRealZeros 0 := by\n  simpa using (RH.Plans.FillM13.realRooted_iff_hasOnlyRealZeros 0).1\n    (RH.Plans.FillM13.realRooted_zero_iff_rh.2 RH.riemann_hypothesis)",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Vendor.Whole.Nov03.Fill.FillM13",
+     "Vendor.P2M.Theorems.Thm_DeBruijnNewman_debruijn_newman_constant_nonneg"
+    ]
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R1-14",
+    "title": "Hawking–Page duality does not preserve rung-definiteness (from duality_preserving_refutes_rh and the root)",
+    "kind": "discharge",
+    "joins": "The HawkingPage dual-rung construction with the proved root. The record's one theorem that concludes ¬ RiemannHypothesis becomes an unconditional negation of its hypothesis.",
+    "uses": [
+     {
+      "name": "RH.HawkingPage.duality_preserving_refutes_rh",
+      "path_line": "Vendor/Whole/Nov16/HawkingPage.lean:1319",
+      "signature": "theorem duality_preserving_refutes_rh (h : ∀ D : ℝ, 2 < D → D < 4 → (RH.FoldOrbits.RungDefinite D ↔ RH.FoldOrbits.RungDefinite (dualRung D))) : ¬ RiemannHypothesis"
+     },
+     {
+      "name": "RH.HawkingPage.dualRung",
+      "path_line": "Vendor/Whole/Nov16/HawkingPage.lean:1253",
+      "signature": "noncomputable def dualRung (D : ℝ) : ℝ := 1 + ((Real.sqrt (D - 1) + 1) / (Real.sqrt (D - 1) - 1)) ^ 2"
+     }
+    ],
+    "proposed_lean": "theorem RH.HawkingPage.duality_breaks_definiteness :\n    ¬ ∀ D : ℝ, 2 < D → D < 4 → (RH.FoldOrbits.RungDefinite D ↔ RH.FoldOrbits.RungDefinite (RH.HawkingPage.dualRung D)) :=\n  fun h => RH.HawkingPage.duality_preserving_refutes_rh h RH.riemann_hypothesis",
+    "imports": [
+     "Vendor.Whole.Nov16.HawkingPage",
+     "Theorems.Thm_RH_riemann_hypothesis"
+    ],
+    "imports_built": true,
+    "proof_plan": "One line.",
+    "size": "mechanical",
+    "already_searched": "grep '¬ *(_root_\\.)?RiemannHypothesis' as a conclusion over Vendor and Theorems: only HawkingPage.lean:1321. The other hits take ¬RH as a hypothesis (NullWindow, FirstFailure), which is now vacuous. grep 'duality_preserving_refutes_rh' uses: none.",
+    "value": "An unconditional structural fact about the Hawking–Page rung duality."
+   },
+   "check": {
+    "id": "R1-14",
+    "verdict": "keep",
+    "reason": "Verified at HawkingPage.lean:1319. The binder RiemannHypothesis is Mathlib's: hRH is passed to RH.FoldOrbits.rungDefinite_of_rh, which RootFill fills with the Mathlib root, and no RH.Thesis open is in scope there. The one-liner is correct, and the theorem is used nowhere. TieOut's HawkingPage.rh_iff_pullback_and_exceptional (:880) gives the positive half (dual definiteness pulls back); this states the negation of full preservation."
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R1-19",
+    "title": "NFVonKoch: discharge OpenAICriticalLine (its local copy of OpenAI's CriticalLine) with the ported proof",
+    "kind": "discharge",
+    "joins": "The VonKoch number-field door (Dec12) with OpenAI's ported dedekindZeta_criticalLine. NFVonKoch.OpenAICriticalLine is the same text as RH.OpenAIERH.CriticalLine, so ErhFill's syntactic match misses it.",
+    "uses": [
+     {
+      "name": "RH.NFVonKoch.zeroFree_of_lcmBoundK",
+      "path_line": "Vendor/Whole/Dec12/VonKoch/NFVonKoch.lean:121",
+      "signature": "theorem zeroFree_of_lcmBoundK (hCL : OpenAICriticalLine) (h : LcmBoundK K) : ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g 1 ≠ 0 ∧ (∀ s : ℂ, 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧ ∀ s : ℂ, 1 / 2 < s.re → g s ≠ 0"
+     },
+     {
+      "name": "RH.NFVonKoch.OpenAICriticalLine",
+      "path_line": "Vendor/Whole/Dec12/VonKoch/NFVonKoch.lean:113",
+      "signature": "def OpenAICriticalLine : Prop := ∀ (K : Type) [Field K] [NumberField K], ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g 1 ≠ 0 ∧ (∀ s : ℂ, 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧ (∀ s : ℂ, 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2)"
+     },
+     {
+      "name": "RH.OpenAIERH.dedekindZeta_criticalLine",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHNodes.lean:44",
+      "signature": "theorem dedekindZeta_criticalLine : CriticalLine"
+     }
+    ],
+    "proposed_lean": "theorem RH.NFVonKoch.openAICriticalLine : RH.NFVonKoch.OpenAICriticalLine := RH.OpenAIERH.dedekindZeta_criticalLine\ntheorem RH.NFVonKoch.zeroFree_of_lcmBoundK' (K : Type) [Field K] [NumberField K] (h : RH.NFVonKoch.LcmBoundK K) :=\n  RH.NFVonKoch.zeroFree_of_lcmBoundK K RH.NFVonKoch.openAICriticalLine h",
+    "imports": [
+     "Vendor.Whole.Dec12.VonKoch.NFVonKoch",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHNodes"
+    ],
+    "imports_built": true,
+    "proof_plan": "The two Props are the same term after unfolding, so the first is the ported proof by defeq. LcmBoundK K stays a hypothesis; its proof is R1-03's psi_effective K route.",
+    "size": "mechanical",
+    "already_searched": "grep 'OpenAICriticalLine': only NFVonKoch.lean. ErhFill's roots (ErhFill.lean, roots def) name RH.OpenAIERH.CriticalLine and OAI…CriticalLine, not this copy.",
+    "value": "Small. It removes one hypothesis from the number-field von Koch door, ahead of R1-03."
+   },
+   "check": {
+    "id": "R1-19",
+    "verdict": "fix",
+    "reason": "NFVonKoch.OpenAICriticalLine (NFVonKoch.lean:113) has the same text as OAI's CriticalLine (Ports/OpenaiErh/…/Rational.lean:17), and both bind (K : Type), so the first theorem checks by delta. K is an explicit section variable (NFVonKoch.lean:28), so `zeroFree_of_lcmBoundK K …` is right. But the second theorem has no type. Note that zeroFree_of_lcmBoundK uses only the continuation clauses. With ERH proved, its conclusion already follows outright, so the content is LcmBoundK K itself (R1-03's psi_effective K route).",
+    "corrected_lean": "theorem RH.NFVonKoch.openAICriticalLine : RH.NFVonKoch.OpenAICriticalLine :=\n  RH.OpenAIERH.dedekindZeta_criticalLine\n\ntheorem RH.NFVonKoch.zeroFree_of_lcmBoundK' (K : Type) [Field K] [NumberField K] (h : RH.NFVonKoch.LcmBoundK K) :\n    type_of% (RH.NFVonKoch.zeroFree_of_lcmBoundK K RH.NFVonKoch.openAICriticalLine h) :=\n  RH.NFVonKoch.zeroFree_of_lcmBoundK K RH.NFVonKoch.openAICriticalLine h",
+    "corrected_imports": [
+     "Vendor.Whole.Dec12.VonKoch.NFVonKoch",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHNodes"
+    ]
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R3-14",
+    "title": "RH.NFVonKoch.OpenAICriticalLine is OpenAI's CriticalLine (Iff.rfl); discharge hCL; correct erh_fill/NOTES.md:53",
+    "kind": "discharge",
+    "joins": "The record's von Koch door for number fields (RH.NFVonKoch.zeroFree_of_lcmBoundK, hypothesis OpenAICriticalLine) with OpenAI's proved CriticalLine. The two Props are the same text, g 1 ≠ 0 included",
+    "uses": [
+     {
+      "name": "RH.NFVonKoch.OpenAICriticalLine",
+      "path_line": "Vendor/Whole/Dec12/VonKoch/NFVonKoch.lean:113",
+      "signature": "def OpenAICriticalLine : Prop := ∀ (K : Type) [Field K] [NumberField K], ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g 1 ≠ 0 ∧ (∀ s : ℂ, 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧ (∀ s : ℂ, 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2)"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.CriticalLine",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/Rational.lean:17",
+      "signature": "def CriticalLine : Prop := ∀ (K : Type) [Field K] [NumberField K], ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g 1 ≠ 0 ∧ (∀ s : ℂ, 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧ (∀ s : ℂ, 0 < s.re → s.re < 1 → g s = 0 → s.re = 1 / 2)"
+     },
+     {
+      "name": "RH.NFVonKoch.zeroFree_of_lcmBoundK",
+      "path_line": "Vendor/Whole/Dec12/VonKoch/NFVonKoch.lean:121",
+      "signature": "theorem zeroFree_of_lcmBoundK (hCL : OpenAICriticalLine) (h : LcmBoundK K) : ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g 1 ≠ 0 ∧ (∀ s : ℂ, 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧ ∀ s : ℂ, 1 / 2 < s.re → g s ≠ 0"
+     },
+     {
+      "name": "RH.OpenAIERH.dedekindZeta_criticalLine",
+      "path_line": "Vendor/Whole/Dec12/OpenaiErh/ERHNodes.lean:44",
+      "signature": "theorem dedekindZeta_criticalLine : CriticalLine"
+     }
+    ],
+    "proposed_lean": "namespace RH.NFVonKochFill\ntheorem openAICriticalLine_iff : RH.NFVonKoch.OpenAICriticalLine ↔ RH.OpenAIERH.CriticalLine := Iff.rfl\ntheorem openAICriticalLine : RH.NFVonKoch.OpenAICriticalLine :=\n  openAICriticalLine_iff.2 RH.OpenAIERH.dedekindZeta_criticalLine\ntheorem zeroFree_of_lcmBoundK (K : Type) [Field K] [NumberField K] (h : RH.NFVonKoch.LcmBoundK K) :\n    ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ g 1 ≠ 0 ∧\n      (∀ s : ℂ, 1 < s.re → g s = (s - 1) * NumberField.dedekindZeta K s) ∧ ∀ s : ℂ, 1 / 2 < s.re → g s ≠ 0 :=\n  RH.NFVonKoch.zeroFree_of_lcmBoundK K openAICriticalLine h\nend RH.NFVonKochFill",
+    "imports": [
+     "Vendor.Whole.Dec12.VonKoch.NFVonKoch",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHNodes"
+    ],
+    "imports_built": true,
+    "proof_plan": "Iff.rfl (identical bodies, both plain defs). The filled door is the source applied. Also correct intake/raw/plans_2026-12-23/erh_fill/NOTES.md:53, which lists OpenAICriticalLine under 'Forms with no proof in the tree' because 'it adds g 1 ≠ 0'. OpenAI's CriticalLine has g 1 ≠ 0 at Rational.lean:19. The open direction of von Koch for K (ERH ⇒ PsiBoundK K) stays as R3-15's NFExplicit nodes.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'OpenAICriticalLine\\|zeroFree_of_lcmBoundK' (NFVonKoch only, plus intake NFExplicit.lcmBoundK_of_criticalLine); RH.RootFill / RH.ErhFill do not fill it (erh_fill NOTES line 53 says so, for the wrong reason).",
+    "value": "A hypothesis the tree already proves, missed by the ERH fill on a misread. One line, and it corrects a false 'no proof in the tree' note."
+   },
+   "check": {
+    "id": "R3-14",
+    "verdict": "keep",
+    "reason": "The bodies are identical: NFVonKoch.lean:113-117 against OAI Rational.lean:17-21, g 1 ≠ 0 included, and RH.OpenAIERH.CriticalLine is an abbrev of the latter, so Iff.rfl holds. zeroFree_of_lcmBoundK takes the section variable (K : Type) explicitly first, then hCL and h, so `RH.NFVonKoch.zeroFree_of_lcmBoundK K openAICriticalLine h` is correct. The ERH fill missed it for a different reason than its note gives: RH.ErhFill.firstRoot matches binder types with `t == mkConst P` (ErhFill.lean), and OpenAICriticalLine is a distinct constant. Adding it to ErhFill.roots would do the same job. erh_fill/NOTES.md:53 should be corrected as proposed."
+   },
+   "slice": "R3-two-proofs-stitched"
+  }
+ ],
+ "checker_missed_notes": {
+  "R1-proved-hypotheses": "1. A photon-sector route through OpenAI's ERH, the analogue of R1-01's grhChi4_openai, is not covered. Vendor/Whole/Dec22/YangMillsTheta/EisensteinCount.lean:156 proves dedekindZeta_eq_leta0 (ζ_{ℚ(ζ₃)} = Leta0 on Re > 1). Add an IsDedekindZeta lemma (as ShtukaRH.gaussLFun_isDedekindZeta does at :502), then ERHBridge.fc_of_openai and DedekindLine.isDedekindZeta_ne_zero_of_one_le_re. That gives Leta0 ≠ 0 right of ½, and GRH for χ₋₃, from OpenAI at ℚ(√−3), independently of New.grh and RH.generalized_riemann_hypothesis.\n2. CollapseRung 2 (Definitions/Def_RH_LineCount_Wire.lean:92: every ξ-zero has Re ≤ ½) from RH is stated nowhere unconditionally. It is the bottom of the collapse ladder and implies R1-13's CollapseRung 8.\n3. FoldStepAt 4 is already RH.RootFill.FoldOrbits.foldStep at D = 4, word for word.\n4. The product strip statement for ℤ² is already proved twice: ShtukaRH.gaussLFun_zero_strip (:288, New.grh) and gauss_rung_rh's seventh conjunct. GRHchi4 is one mul_eq_zero away from it.\n5. Overlaps between candidates. R1-07 (TieOutFill) already concludes: R1-08's ConnesRZFrontier, Reflection, heightHalf, GraphCasimir.casimir_real and Connections.windowPositivity lines; R1-09's liCoeff, spectralPositivity and windowPositivity (= StabilityHypothesis, word for word); R1-11's RamanujanAt (TieOut BoundGivesHeat.rh_iff_ramanujanAt at :604, and CoinPays.ramanujanAt); all of R1-18. Only proof routes differ, for example EFBridge stability.\n6. Namespace errors. IsBump is RH.LevinsonStep.IsBump, not RH.OneSided.IsBump (R1-10, R1-11). Several candidate theorems were written with no type (R1-01, R1-09, R1-10, R1-19). Where the remaining binders are explicit, type_of% on the application fixes this.\n7. The Lax–Phillips fills in R1-08 may be vacuous: laxPhillips_modular_exists was cut (Def_RH_Triangle_Scattering.lean header), so no L with ModularSpectrum is known.\n8. R1-06 also fails apart from its off-limits imports. The HasPrincipalDivisors FLT input needs [Fact ℓ.Prime], (N : K) ≠ 0 and (ℓ : K) ≠ 0, which ssHeckeMatrixC_apply lacks. Its instance binder and hα/hβ cannot be matched as Prop constants.\n9. R1-16's weilFormChi has been related only to ζ's form (SheetIdentity.weilFormChi_eq_sheet), never to the zeros of L(s, χ₋₄). Its explicit formula is the untested content.\nNot read: the bodies of most R1-08 iff sources beyond their statements (non-vacuity of QueensKerr, TowerDilation and ThetaLifts sides unchecked); EisChain/GoldenChain weilFormE/weilFormG definitions; RankCircuits Euler.lean beyond the defs; intake/raw/plans_2026-12-2*/ Lean other than the bsd_rank skeleton hits.",
+  "R3-two-proofs-stitched": "Items in this slice the reviewer did not cover:\n\n1. **FC.Green93.ZeroOneRootFieldsRH has no proof in the tree.** It is a one-line fill: `RH.ERHBridge.ERHBridge.green93_of_fc fun K _ _ => RH.ERHBridge.fc_of_openai K`. erh_fill/NOTES.md:56 says green93_of_fc is not filled. Searched: green93_of_fc and ZeroOneRootFieldsRH appear only in ERHBridge.lean and intake/raw/plans_2026-12-14/erh_bridge/Axioms.lean.\n\n2. **A second false line in erh_fill/NOTES.md (line 54).** It lists `RH.ERHBridge.CM.DedekindZetaZerosOnLine K` for a given K under 'no proof in the tree'. RH.DedekindLine.cm_form_all (DedekindLine.lean:405) and RH.AlpogeVerified.cm_form_all prove it for every K. Correct it alongside R3-14.\n\n3. **ErhFill and RootFill match hypotheses by constant name.** Both use `t == mkConst P` and so miss defeq copies. That is how NFVonKoch.OpenAICriticalLine was skipped. RootFill.roots also lacks RH.OpenAIERH.DirichletCriticalLine and grh-compact's DirichletLNonvanishingRightOfHalf, DirichletLZerosOnLine and RiemannZetaZerosOnLine. Adding the copies to `roots` would fill any future door stated on them.\n\n4. **OAI's LFunction/Hecke.lean exports almost nothing.** It is a `module` file, and only heckeCriticalStrip_of_nonvanishing is public. asChar, asHecke, euler_asHecke, ideleMap and component_asHecke are invisible to the tree. hartnoll_adelic/NOTES.md:437 says so, which is why HeckeDirichlet.lean restates ideleMap. Any Hecke join (R3-10, R3-11, R3-18) must restate them too. A shared restatement of asChar.isOpen_ker and a direct Euler-denominator constructor would serve all three.\n\n5. **dirichletCriticalLine_of_heckeCriticalStrip (ERHDoors.lean:149) takes HeckeCriticalStrip for every K but uses only `hH ℚ`.** A ℚ-only version is needed before R3-11 gives a literal iff at ℚ.\n\n6. **R3-15 details.** intake/raw/plans_2026-12-13/nf_explicit/NFGolden.lean already proves HeckeFE for ℚ(√5) (heckeFE_golden, not built). FiniteOrder is a third open input of lcmBoundK_of_criticalLine.\n\n7. **ShtukaRH.isCyclotomicExtension_four duplicates a Mathlib instance.** Mathlib's `[CharZero K] : IsCyclotomicExtension {n} K (CyclotomicField n K)` and `NumberField (CyclotomicField n K)` hold for every n. By contrast, IsGalois ℚ (CyclotomicField N ℚ) is not an instance, so any Artin-side cyclotomic join must declare it (see R3-03)."
+ }
+}

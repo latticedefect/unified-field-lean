@@ -1,0 +1,427 @@
+{
+ "unit": "rh_hecke_match",
+ "folder": "HeckeMatchLevelOne",
+ "module_dir": "Vendor/Whole/Dec24/HeckeMatchLevelOne",
+ "intake_dir": "intake/raw/plans_2026-12-24/rh_hecke_match",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "R2-01",
+    "title": "HeckeMatch's open input G at level one, from the Fermat tree's level-one fibre count",
+    "kind": "join",
+    "joins": "HeckeMatch's geometric fibre count G (the open statement Theorems/Thm_HeckeMatch_geomFibreCount, N = 1) with the Fermat tree's ModularCurve.ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair (the correspondence column counts dual-pair isogenies), through CdData's level-one moduli places and Deuring's rational isomorphism for equal j",
+    "uses": [
+     {
+      "name": "HeckeMatch.GeomFibreCount",
+      "path_line": "Definitions/Def_U64_HeckeMatch.lean:154",
+      "signature": "def GeomFibreCount (q' : ℕ) (κ : Type) [Field κ] [DecidableEq κ] (N : ℕ) [NeZero N] (ℓ : ℕ) [NeZero ℓ] (hα : (heckeAlphaC κ N ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ N ℓ).toRingHom.IsIntegral) : Prop := ∀ (E : WeierstrassCurve κ) [E.IsElliptic] (C : AddSubgroup E.toAffine.Point), IsAddCyclic C → Nat.card C = N → ∀ x : ↥(ssPlaces q' N κ), x.1.toValuationSubring = resVS κ N E C → ∀ (Q : (D : {D : AddSubgroup E.toAffine.Point // Nat.card D = ℓ}) → IsogQuot E D.1 ℓ) (g : {D : AddSubgroup E.toAffine.Point // Nat.card D = ℓ} → ↥(ssPlaces q' N κ)), (∀ D, (g D).1.toValuationSubring = resVS κ N (Q D).V (C.map (Q D).φ)) → ∀ y : ↥(ssPlaces q' N κ), ssHeckeMatrixC q' κ N ℓ hα hβ y x = Nat.card {D // g D = y}"
+     },
+     {
+      "name": "HeckeMatch.geomFibreCount (open)",
+      "path_line": "Theorems/Thm_HeckeMatch_geomFibreCount.lean:59",
+      "signature": "theorem geomFibreCount {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ] (N : ℕ) [NeZero N] (hq'N : ¬ q' ∣ N) (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] (hℓq' : ℓ ≠ q') (hℓN : ¬ ℓ ∣ N) (hα : (heckeAlphaC κ N ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ N ℓ).toRingHom.IsIntegral) : GeomFibreCount q' κ N ℓ hα hβ := by sorry"
+     },
+     {
+      "name": "ModularCurve.ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair",
+      "path_line": "Vendor/FLT/Theorems/Thm_ModularCurve_ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair.lean:25 (untracked, no olean; same file in .lake/flt_fetch/src/Theorems/)",
+      "signature": "theorem ModularCurve.ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ] (ℓ : ℕ) [NeZero ℓ] (hℓ : ℓ.Prime) (hℓq : ℓ ≠ q') (hα : (heckeAlphaC κ 1 ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ 1 ℓ).toRingHom.IsIntegral) (x y : ↥(ssPlaces q' 1 κ)) (E_x E_y : WeierstrassCurve κ) [E_x.IsElliptic] [E_y.IsElliptic] (hx : E_x.j = (x.1).evalAt (jGeomGen κ 1)) (hy : E_y.j = (y.1).evalAt (jGeomGen κ 1)) : ssHeckeMatrixC q' κ 1 ℓ hα hβ y x = (Nat.card {C : AddSubgroup (E_x.baseChange κ).toAffine.Point // Nat.card C = ℓ ∧ ∃ ψ ∈ WeierstrassCurve.rationalHomSet κ E_x E_y, ∃ ψ' ∈ WeierstrassCurve.rationalHomSet κ E_y E_x, ψ.ker = C ∧ ψ'.comp ψ = ℓ • AddMonoidHom.id _ ∧ ψ.comp ψ' = ℓ • AddMonoidHom.id _} : ℤ)"
+     },
+     {
+      "name": "RH.CdData.exists_ssPlace_of_moduliPlace_one",
+      "path_line": "Vendor/Whole/Dec15/CdData/HePlace.lean:89",
+      "signature": "theorem exists_ssPlace_of_moduliPlace_one (q' : ℕ) (W : WeierstrassCurve κ) [W.IsElliptic] (hss : W.j ∈ ssJSet q' κ) (C : AddSubgroup W.toAffine.Point) (hC : Nat.card C = 1) : ∃ V ∈ ssPlaces q' 1 κ, V.toValuationSubring = (moduliPlace κ 1 W C).toValuationSubring.comap (IntermediateField.inclusion (modularFunctionFieldC_le_full κ 1)).toRingHom ∧ V.evalAt (jGeomGen κ 1) = W.j"
+     },
+     {
+      "name": "RH.OggShtuka.exists_rational_iso_of_j_eq",
+      "path_line": "Vendor/Whole/Dec23/DeuringBridge/DeuringFrobenius.lean:142",
+      "signature": "theorem exists_rational_iso_of_j_eq [IsAlgClosed κ] (W₁ W₂ : WeierstrassCurve κ) [W₁.IsElliptic] [W₂.IsElliptic] (hj : W₁.j = W₂.j) : ∃ e : W₁.toAffine.Point ≃+ W₂.toAffine.Point, e.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ W₁ W₂ ∧ e.symm.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ W₂ W₁"
+     },
+     {
+      "name": "HeckeMatch.exists_comp_eq_of_dualPair_vendored",
+      "path_line": "Vendor/Nov07/HeckeMatch.lean:227",
+      "signature": "theorem exists_comp_eq_of_dualPair_vendored {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] (q' : ℕ) [Fact q'.Prime] [CharP κ q'] {W W' X : WeierstrassCurve κ} [W.IsElliptic] [W'.IsElliptic] [X.IsElliptic] (ψ : W.toAffine.Point →+ W'.toAffine.Point) (hψ : ψ ∈ WeierstrassCurve.rationalHomSet κ W W') (ψ' : W'.toAffine.Point →+ W.toAffine.Point) (hψ' : ψ' ∈ WeierstrassCurve.rationalHomSet κ W' W) (n : ℕ) [NeZero n] (hq'n : ¬ q' ∣ n) (h1' : ψ'.comp ψ = n • AddMonoidHom.id _) (h2 : ψ.comp ψ' = n • AddMonoidHom.id _) (σ : W.toAffine.Point →+ X.toAffine.Point) (hσ : σ ∈ WeierstrassCurve.rationalHomSet κ W X) (hker : ∀ P ∈ ψ.ker, σ P = 0) : ∃ ρ ∈ WeierstrassCurve.rationalHomSet κ W' X, σ = ρ.comp ψ"
+     },
+     {
+      "name": "ModularCurve.eq_charLGeomPlaceOfPoint_of_ord_pos",
+      "path_line": "Vendor/FLT/Theorems/Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos.lean:9 (untracked; olean present)",
+      "signature": "theorem ModularCurve.eq_charLGeomPlaceOfPoint_of_ord_pos {k : Type*} [Field k] {v : Place k ↥(modularFunctionFieldC k 1)} {c : k} (h : 0 < v.ord ((⟨jqModC k, jqModC_mem k 1⟩ : modularFunctionFieldC k 1) - algebraMap k (modularFunctionFieldC k 1) c)) : v = charLGeomPlaceOfPoint k c"
+     },
+     {
+      "name": "WeierstrassCurve.exists_variableChange_of_comp_eq_id_of_mem_rationalHomSet",
+      "path_line": "Vendor/FLT/Theorems/Thm_WeierstrassCurve_exists_variableChange_of_comp_eq_id_of_mem_rationalHomSet.lean:6 (untracked, no olean)",
+      "signature": "theorem WeierstrassCurve.exists_variableChange_of_comp_eq_id_of_mem_rationalHomSet {F : Type*} [Field F] (k : Type*) [Field k] [Algebra F k] [IsAlgClosed k] [DecidableEq k] (W W' : WeierstrassCurve F) [W.IsElliptic] [W'.IsElliptic] (u : (W.baseChange k).toAffine.Point →+ (W'.baseChange k).toAffine.Point) (hu : u ∈ WeierstrassCurve.rationalHomSet k W W') (u' : …) (hu' : u' ∈ WeierstrassCurve.rationalHomSet k W' W) (h : u'.comp u = AddMonoidHom.id _) (h' : u.comp u' = AddMonoidHom.id _) : ∃ γ : WeierstrassCurve.VariableChange F, γ • W = W'"
+     }
+    ],
+    "proposed_lean": "namespace HeckeMatch\nopen scoped Quaternion TensorProduct NumberField Pointwise\nopen QuaternionAlgebra CerednikDrinfeld ModularCurve AlgebraicCurve\n\n/-- The geometric fibre count `G` at level one: the `ℓ`-correspondence column at the supersingular place of `E` counts\nthe order-`ℓ` subgroups `D` of `E` by the place of `E/D`. It is the input `hG` of the `ℓ ≠ q'` Hecke match and of\n`RH.GluedGenus.hecke_eq_heckeAt_brandtGenus_of_geom_vendored`, read off the Fermat tree's level-one count. -/\ntheorem geomFibreCount_one {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]\n    (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ]\n    (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] (hℓq' : ℓ ≠ q')\n    (hα : (heckeAlphaC κ 1 ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ 1 ℓ).toRingHom.IsIntegral) :\n    GeomFibreCount q' κ 1 ℓ hα hβ := by\n  intro E _ C hC hCN x hx Q g hg y\n  -- E.j = x(j): exists_ssPlace_of_moduliPlace_one gives V with the same valuation subring, so V = x\n  -- choose E_y with E_y.j = y(j) (WeierstrassCurve.ofJ); rw [ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair ... x y E E_y hxj hyj]\n  -- then Nat.card_congr: {D // g D = y} ≃ {C' // Nat.card C' = ℓ ∧ ∃ dual pair E → E_y with kernel C'}\n  sorry\n\nend HeckeMatch",
+    "imports": [
+     "Vendor.FLT.Theorems.Thm_ModularCurve_ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair",
+     "Vendor.FLT.Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos",
+     "Vendor.FLT.Theorems.Thm_WeierstrassCurve_exists_variableChange_of_comp_eq_id_of_mem_rationalHomSet",
+     "Vendor.Nov07.HeckeMatch",
+     "Vendor.Whole.Dec15.CdData.HePlace",
+     "Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius"
+    ],
+    "imports_built": false,
+    "proof_plan": "1. hx: x.toValuationSubring = resVS κ 1 E C with C trivial. exists_ssPlace_of_moduliPlace_one q' E (ss, since x ∈ ssPlaces and E has the j of x) gives V with the same valuation subring and V(j) = E.j. So x = V (Place equality from the valuation subring, or eq_charLGeomPlaceOfPoint_of_ord_pos at c = E.j) and E.j = x(j).\n2. Take E_y with j = y(j) (Mathlib WeierstrassCurve.ofJ / ofJ_j) and rewrite with the FLT count.\n3. Build the bijection with Nat.card_congr, transporting (E.baseChange κ).Point to E.Point by WeierstrassCurve.map_id / pointAddEquivOfEq (Vendor/FLT/Definitions/Def_WeierstrassCurve_PointAddEquivOfEq).\n   Forward: g D = y. Step 1 applied to (Q D).V gives (Q D).V.j = y(j) = E_y.j. exists_rational_iso_of_j_eq gives μ : (Q D).V ≅ E_y, and ψ := μ ∘ (Q D).φ, ψ' := (Q D).φ' ∘ μ⁻¹ is a dual pair with ker ψ = D (IsogQuot.ker_eq, comp_mem_rationalHomSet).\n   Backward: a dual pair ψ : E → E_y with ker = C'. exists_comp_eq_of_dualPair_vendored, applied both ways with Q C', gives inverse rational maps E_y ⇄ (Q C').V. exists_variableChange_of_comp_eq_id_of_mem_rationalHomSet then gives a variable change, so the j-invariants agree, so g C' has j-value y(j). Level-one places with the same j-value are equal (eq_charLGeomPlaceOfPoint_of_ord_pos), so g C' = y.\n4. The source docstring of Theorems/Thm_HeckeMatch_geomFibreCount stays: G at level N > 1 remains open (R2-11).",
+    "size": "substantial",
+    "already_searched": "grep -rn GeomFibreCount over every .lean file outside .lake: the only hits are its definition, the sorry statement and hypotheses hG (HeckeJoin.lean, ClassFiniteDoors.lean, OlderDoors.lean, Vendor/Nov07/HeckeMatch.lean). grep for ssHeckeMatrixC_one_apply and natCard_subgroup_dualPair: no built or tracked file; the theorem is only in the untracked Vendor/FLT port and in .lake/flt_fetch/src. Its import closure walked from .lake/flt_fetch: 124 files not in the committed tree.",
+    "value": "Closes the only open content of HeckeMatch at level one, joining HeckeMatch's quaternion and moduli match to the Fermat tree's own fibre count. With R2-02 and R2-03 it also makes the level-one ℓ-Hecke match and its column sums theorems with FLT inputs only."
+   },
+   "check": {
+    "id": "R2-01",
+    "verdict": "keep",
+    "reason": "Checked against the source, the statement is true and new. GeomFibreCount (Def_U64_HeckeMatch.lean:154) at N = 1 is exactly what the Fermat-tree count says: ssHeckeMatrixC y x = #{C ⊂ E_x of order ℓ with a rational dual pair E_x → E_y}. That theorem is Vendor/FLT/Theorems/Thm_ModularCurve_ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair.lean:25; I diffed it against .lake/flt_fetch and only the imports differ. Its Sol has no sorry. Place.ext exists (Def_AlgebraicCurve_DivisorClassGroup.lean:65), so places with equal valuation subrings are equal. GeomFibreCount is proved nowhere in the tree, the intake copies or work_unit64. Four caveats. (1) The FLT theorem and exists_variableChange_of_comp_eq_id_of_mem_rationalHomSet are untracked and have no olean. They sit in the active flt_inputs session's port queue (build/order.txt lines 984-985 and 713-714), so this waits for that session. (2) There is a gap in proof step 1. exists_ssPlace_of_moduliPlace_one (HePlace.lean:89) takes hss : W.j ∈ ssJSet as input, so it cannot be used to show E is supersingular. HePlace needs to be split into an evalAt lemma for moduliPlace κ 1 W C with no hss (its proof uses hss only for membership in ssPlaces). (3) (Q D).V needs supersingular j: use mem_ssJSet_of_isogeny with φ ≠ 0. (4) The FLT theorem file carries attribute [-instance] lines (instIsEllipticBaseChange and others). The new module must copy them, as OggFrobCD.lean does, so the statement elaborates with the same instances."
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "R2-02",
+    "title": "The ℓ-part of the Čerednik–Drinfeld input from its class-set part, through HeckeMatch and G at level one",
+    "kind": "join",
+    "joins": "The second conjunct of RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring (ssHeckeMatrixC (Φ₁ i) (Φ₁ j) = classSetHeckeMatrix) with HeckeMatch's ℓ ≠ q' match. RH.CdData.he_of_matching turns the first conjunct into HeckeMatch's `he`.",
+    "uses": [
+     {
+      "name": "RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring",
+      "path_line": "Definitions/Def_U64_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring.lean:115",
+      "signature": "def … : Prop := ∀ {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ] (X₀ : WeierstrassCurve κ) [X₀.IsElliptic] (hss : …) (a b : ℚ) (hdef : IsDefiniteRamifiedExactlyAt a b q') (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsMaximalOrder Λ) (θ …) (hθ …) (hθΛ …) [Fintype (ClassSet …)] [Fintype ↥(ssPlaces q' 1 κ)], ∃ Φ₁ : ClassSet (Submodule.finiteIdeleStabilizer Λ) ≃ ↥(ssPlaces q' 1 κ), (∀ x W [W.IsElliptic], W.j = ((Φ₁ (ClassSet.mk _ x)).1).evalAt (jGeomGen κ 1) → (∃ χ ∈ rationalHomSet κ X₀ W, χ ≠ 0 ∧ ∃ d, θ '' kernelIdealSet κ X₀ W χ = star '' (d • ofFiniteIdele Λ x)) ∧ (∃ θW, …)) ∧ (∀ (ℓ : ℕ) [NeZero ℓ], ℓ.Prime → ℓ ≠ q' → ∀ hα hβ (i j), ssHeckeMatrixC q' κ 1 ℓ hα hβ (Φ₁ i) (Φ₁ j) = classSetHeckeMatrix (Submodule.finiteIdeleStabilizer Λ) (primeHeckeSet Λ ℓ) i j)"
+     },
+     {
+      "name": "RH.CdData.he_of_matching",
+      "path_line": "Vendor/Whole/Dec15/CdData/HeBridge.lean:44",
+      "signature": "theorem he_of_matching (q' : ℕ) [Fact q'.Prime] (X₁ : WeierstrassCurve κ) [X₁.IsElliptic] (hss : ∀ P : X₁.toAffine.Point, q' • P = 0 → P = 0) {a b : ℚ} (Λ₁ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ₁ : IsMaximalOrder Λ₁) (θ₁ : ↥(WeierstrassCurve.rationalEndSubring κ X₁) →+* ℍ[ℚ, a, b]) (Φ : ClassSet (Submodule.finiteIdeleStabilizer Λ₁) ≃ ↥(ssPlaces q' 1 κ)) (hΦ : ∀ x W [W.IsElliptic], W.j = ((Φ (ClassSet.mk _ x)).1).evalAt (jGeomGen κ 1) → ∃ χ ∈ …, χ ≠ 0 ∧ ∃ d, …) : ∀ x W [W.IsElliptic] χ, χ ∈ rationalHomSet κ X₁ W → χ ≠ 0 → ∀ d, … → ∀ W' [W'.IsElliptic] ψ, … → ∀ ψ', … → ψ'.comp ψ = (1 : ℕ) • AddMonoidHom.id _ → ψ.comp ψ' = (1 : ℕ) • AddMonoidHom.id _ → θ₁ '' kernelIdealSet κ X₁ W' (ψ.comp χ) = star '' (d • ofFiniteIdele Λ₁ x) → IsAddCyclic ψ.ker → Nat.card ψ.ker = 1 → (Φ (ClassSet.mk _ x)).1.toValuationSubring = (moduliPlace κ 1 W ψ.ker).toValuationSubring.comap (IntermediateField.inclusion (modularFunctionFieldC_le_full κ 1)).toRingHom"
+     },
+     {
+      "name": "HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom_vendored",
+      "path_line": "Vendor/Nov07/HeckeMatch.lean:714",
+      "signature": "theorem … {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ] (X₁ …) (hss …) (a b : ℚ) (hdef …) (Λ₁ …) (hΛ₁ : IsMaximalOrder Λ₁) (θ₁ …) (hθ₁ …) (hθ₁Λ …) (N : ℕ) [NeZero N] (hq'N : ¬ q' ∣ N) (m …) (hm₁ …) (hmN …) (hm …) (R …) (hR : R = Λ₁ ⊓ Submodule.conjByFiniteIdele Λ₁ m) (hRN …) (e : ClassSet (Submodule.finiteIdeleStabilizer R) ≃ ↥(ssPlaces q' N κ)) (he : …) (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] (hℓq' : ℓ ≠ q') (hℓN : ¬ ℓ ∣ N) (hα …) (hβ …) (hL4 : ∃ s : Fin (ℓ + 1) → …, (∀ i, s i ∈ primeHeckeSet R ℓ) ∧ Function.Injective …) (hG : GeomFibreCount q' κ N ℓ hα hβ) (i j : ClassSet (Submodule.finiteIdeleStabilizer R)) : ssHeckeMatrixC q' κ N ℓ hα hβ (e i) (e j) = classSetHeckeMatrix (Submodule.finiteIdeleStabilizer R) (primeHeckeSet R ℓ) i j"
+     },
+     {
+      "name": "HeckeMatch.exists_primeHeckeSet_injective_cosets_vendored",
+      "path_line": "Vendor/Nov07/HeckeMatch.lean:670",
+      "signature": "theorem exists_primeHeckeSet_injective_cosets_vendored {a b : ℚ} (q' : ℕ) [Fact q'.Prime] (hdef : IsDefiniteRamifiedExactlyAt a b q') (Λ₁ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ₁ : IsMaximalOrder Λ₁) (N : ℕ) [NeZero N] (m …) (hm₁ …) (hmN …) (R …) (hR : R = Λ₁ ⊓ Submodule.conjByFiniteIdele Λ₁ m) (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓq' : ℓ ≠ q') (hℓN : ¬ ℓ ∣ N) : ∃ s : Fin (ℓ + 1) → (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ, (∀ i, s i ∈ primeHeckeSet R ℓ) ∧ Function.Injective (fun i => (s i : … ⧸ Submodule.finiteIdeleStabilizer R))"
+     }
+    ],
+    "proposed_lean": "namespace RH.CdData\n/-- The level-one ℓ-Hecke match of the Čerednik–Drinfeld matching `Φ₁` (the second conjunct of the Fermat tree's\nmatching statement), from its first conjunct: `he_of_matching` gives HeckeMatch's `he` at `m = 1`, `R = Λ₁`, and\nthe `ℓ ≠ q'` match applies with (L4) proved and (G) at level one (`geomFibreCount_one`). -/\ntheorem ssHeckeMatrixC_matching_eq_classSetHeckeMatrix {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]\n    (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ]\n    (X₁ : WeierstrassCurve κ) [X₁.IsElliptic] (hss : ∀ P : X₁.toAffine.Point, q' • P = 0 → P = 0)\n    (a b : ℚ) (hdef : IsDefiniteRamifiedExactlyAt a b q') (Λ₁ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ₁ : IsMaximalOrder Λ₁)\n    (θ₁ : ↥(WeierstrassCurve.rationalEndSubring κ X₁) →+* ℍ[ℚ, a, b]) (hθ₁ : Function.Injective θ₁)\n    (hθ₁Λ : Set.range θ₁ = (Λ₁ : Set ℍ[ℚ, a, b]))\n    (Φ : ClassSet (Submodule.finiteIdeleStabilizer Λ₁) ≃ ↥(ssPlaces q' 1 κ))\n    (hΦ : <the first conjunct's curve clause, as in he_of_matching>)\n    (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] (hℓq' : ℓ ≠ q')\n    (hα : (heckeAlphaC κ 1 ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ 1 ℓ).toRingHom.IsIntegral)\n    (i j : ClassSet (Submodule.finiteIdeleStabilizer Λ₁)) :\n    ssHeckeMatrixC q' κ 1 ℓ hα hβ (Φ i) (Φ j) =\n      classSetHeckeMatrix (Submodule.finiteIdeleStabilizer Λ₁) (primeHeckeSet Λ₁ ℓ) i j := sorry\nend RH.CdData",
+    "imports": [
+     "Vendor.Nov07.HeckeMatch",
+     "Vendor.Whole.Dec15.CdData.HeBridge",
+     "<the module of R2-01>"
+    ],
+    "imports_built": false,
+    "proof_plan": "1. Specialise ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom_vendored to N = 1 and m = 1. hm₁ and hmN: 1 ∈ finiteAdeleBox Λ₁ (Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox or the box of an order contains 1). hm: conjByFiniteIdele Λ₁ 1 = Λ₁.\n2. R := Λ₁ ⊓ conjByFiniteIdele Λ₁ 1, rewritten to Λ₁ (inf_idem). hRN: relIndex = 1. The ClassSet of R is identified with that of Λ₁ by `subst`/cast; to avoid a cast, state the theorem with R and hR as in the source.\n3. he: he_of_matching … Φ hΦ, rewritten with x * 1 = x (mul_one).\n4. hL4: exists_primeHeckeSet_injective_cosets_vendored. hG: geomFibreCount_one (R2-01).",
+    "size": "short",
+    "already_searched": "grep -rn 'he_of_matching' (only HeBridge.lean, used by cd_ss_shtuka_ramanujan_of_matching); grep for theorems concluding ssHeckeMatrixC … = classSetHeckeMatrix …: only the HeckeMatch _of_cosets_of_geom / _eq_of_geom_of_quat (with hG) and HeckeJoin (with hG). No theorem derives the CD ℓ-part from anything.",
+    "value": "Joins the Fermat tree's Čerednik–Drinfeld ℓ-part with HeckeMatch's construction and shows the two are one statement. hMatch's Hecke half then becomes a theorem given its class-set half. Through cd_ss_shtuka_ramanujan_of_matching, the level-one shtuka's Hecke data rest on one fewer Fermat statement."
+   },
+   "check": {
+    "id": "R2-02",
+    "verdict": "keep",
+    "reason": "True given R2-01, and stronger than the Fermat-tree statement. That statement gives ∃ Φ with both conjuncts; this one gives the ℓ-part for every Φ that satisfies the curve clause. The signatures of he_of_matching (HeBridge.lean:44) and _of_cosets_of_geom_vendored (Nov07/HeckeMatch.lean:714) match the plan. Proof step 2 does not work as written. If the theorem is stated with R as in the source, its ClassSet is not Φ's ClassSet (finiteIdeleStabilizer Λ₁). So take R := Λ₁, which needs a lemma Submodule.conjByFiniteIdele Λ₁ 1 = Λ₁. No such lemma exists (grep conjByFiniteIdele_one: none). It follows from RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox_iff. Also needed: hm₁ (1 ∈ finiteAdeleBox Λ₁, from tmul_one_mem_finiteAdeleBox with 1 ∈ Λ₁), hm := hΛ₁.conjByFiniteIdele 1, and mul_one for the x * 1 in he. The size is 'short' only once those are written. imports_built is false through R2-01. The full CD theorem (Vendor/FLT/Theorems/Thm_CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring.lean) is written, has no olean yet, and is queued in the flt_inputs port (order.txt:1128). That will make hCD a theorem, but not this every-Φ form."
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "R2-03",
+    "title": "Column sums ℓ + 1 of the level-one supersingular Hecke matrix without the toric part",
+    "kind": "join",
+    "joins": "RH.FLTRamanujan.Levels.ssHeckeMatrixC_col_sum (proved from the toric part of J₀(p), hToric) with the moduli fibre count. The column sum is the number of order-ℓ subgroups.",
+    "uses": [
+     {
+      "name": "RH.FLTRamanujan.Levels.ssHeckeMatrixC_col_sum",
+      "path_line": "Vendor/Whole/Nov19/FltRamanujan/FLTCascadeLevels.lean:56",
+      "signature": "theorem ssHeckeMatrixC_col_sum (hToric : ModularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC) (hKr : ModularCurve_kroneckerCongruence) (hα : ModularCurve_heckeAlphaCIntegral_unconditional.{0}) (hβ : ModularCurve_heckeBetaCIntegral_unconditional.{0}) (p : ℕ) (hp : p.Prime) (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField A)] [Fintype ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))] [DecidableEq ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))] (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓp : ℓ ≠ p) [NeZero ℓ] (hαc : (heckeAlphaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral) (hβc : (heckeBetaC (IsLocalRing.ResidueField A) 1 ℓ).toRingHom.IsIntegral) (i : ↥(ssPlaces p 1 (IsLocalRing.ResidueField A))) : ∑ j, ssHeckeMatrixC p (IsLocalRing.ResidueField A) 1 ℓ hαc hβc j i = (ℓ : ℤ) + 1"
+     },
+     {
+      "name": "HeckeMatch.natCard_addSubgroup_eq_prime_vendored",
+      "path_line": "Vendor/Nov07/HeckeMatch.lean:282",
+      "signature": "theorem natCard_addSubgroup_eq_prime_vendored {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] (W : WeierstrassCurve κ) [W.IsElliptic] (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓκ : (ℓ : κ) ≠ 0) : Nat.card {D : AddSubgroup W.toAffine.Point // Nat.card D = ℓ} = ℓ + 1"
+     },
+     {
+      "name": "HeckeMatch.GeomFibreCount",
+      "path_line": "Definitions/Def_U64_HeckeMatch.lean:154",
+      "signature": "(as in R2-01)"
+     }
+    ],
+    "proposed_lean": "theorem RH.FLTRamanujan.Levels.ssHeckeMatrixC_col_sum_of_geom {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]\n    (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ]\n    [Fintype ↥(ssPlaces q' 1 κ)] (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] (hℓq' : ℓ ≠ q')\n    (hα : (heckeAlphaC κ 1 ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ 1 ℓ).toRingHom.IsIntegral)\n    (x : ↥(ssPlaces q' 1 κ)) :\n    ∑ y, ssHeckeMatrixC q' κ 1 ℓ hα hβ y x = (ℓ : ℤ) + 1 := sorry",
+    "imports": [
+     "Vendor.Nov07.HeckeMatch",
+     "Vendor.Whole.Dec15.CdData.HePlace",
+     "<the module of R2-01>"
+    ],
+    "proof_plan": "1. Take E with E.j = x(j) (x supersingular, so E is supersingular by ssJSet). x = level-one place of (E, ⊥) by exists_ssPlace_of_moduliPlace_one and level-one uniqueness.\n2. For each D of order ℓ, take a quotient IsogQuot E D ℓ (Vélu: HeckeMatch uses WeierstrassCurve.exists_quotient_dualPair_kernelIdealSet_comp_eq; or the Fermat tree's exists_veluPointHom_oddOrderSummingSet_of_isAlgClosed), giving Q. Its target is supersingular (mem_ssJSet_of_isogeny), so g D := its level-one ss place.\n3. Apply geomFibreCount_one, so the sum equals ∑ y Nat.card {D // g D = y} = Nat.card {D // Nat.card D = ℓ} (Finset.card_eq_sum_card_fiberwise / Nat.card_sigma). Then natCard_addSubgroup_eq_prime_vendored with (ℓ : κ) ≠ 0 from ℓ ≠ q' (CharP.cast_eq_zero_iff).\n4. Specialise to κ = IsLocalRing.ResidueField A to restate ssHeckeMatrixC_col_sum without hToric, hKr, hα and hβ (the legs from RH.FltInputs).",
+    "imports_built": false,
+    "size": "short",
+    "already_searched": "grep -rn 'col_sum' over Vendor/Theorems: only FLTCascadeLevels.lean:56 and its KroneckerFill restatement (RH.KroneckerFill.ssHeckeMatrixC_col_sum, which still takes hToric, hα and hβ).",
+    "value": "Two Fermat-tree routes give the same row sums: the toric part of J₀(p) (open input hToric, closure 7,249 files) and the moduli count (R2-01). This removes hToric from fltBrandtFacts' row-sum leg and from every user of ssHeckeMatrixC_col_sum."
+   },
+   "check": {
+    "id": "R2-03",
+    "verdict": "keep",
+    "reason": "True: each order-ℓ subgroup of a supersingular E has a quotient with supersingular j, and that j lies in exactly one level-one ss place. The count of such subgroups is natCard_addSubgroup_eq_prime_vendored (Nov07/HeckeMatch.lean:282). The quotient Q D exists in the tree: WeierstrassCurve.exists_quotient_dualPair_kernelIdealSet_comp_eq (Vendor/FLT/Theorems, tracked, olean built) gives V, φ, φ' with ker φ = C and φ'φ = φφ' = Nat.card C, for supersingular W. The Fintype hypothesis on ssPlaces is supplied. Depends on R2-01, so imports_built is false. To specialise to the residue field you need IsAlgClosed and IsAlgebraic, which FltInputs ResidueFields supplies (FltInputs is on the off-limits list, but it is committed and built and would only be imported)."
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "R2-05",
+    "title": "The shtuka's flip at level one is Ogg on the curves: FlipTrivial ↔ every supersingular j lies in 𝔽_p",
+    "kind": "join",
+    "joins": "The Ogg node on the shtuka (FlipTrivial p K 1: Frobenius on the Fermat tree's supersingular places fixes every place) with OggCurves (every supersingular curve has j^p = j). The link is the Fermat tree's frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius, which OggDeuring.lean cites in a docstring but no theorem applies.",
+    "uses": [
+     {
+      "name": "RH.OggShtuka.FlipTrivial",
+      "path_line": "Vendor/Whole/Dec14/OggShtuka/OggShtuka.lean:39",
+      "signature": "def FlipTrivial : Prop := ∀ x : ↥(ssPlaces p N K), frobOnPlacesGeomLevel K N data hKr x.1 = x.1  (variables (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] [DecidableEq K] (N : ℕ) [NeZero N] (data : ModularPolynomialData p) (hKr : KroneckerCongruence p data))"
+     },
+     {
+      "name": "RH.OggShtuka.Ogg",
+      "path_line": "Vendor/Whole/Dec14/OggShtuka/OggShtuka.lean:160",
+      "signature": "def Ogg : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [IsAlgClosed K] [CharP K p] [DecidableEq K] (data : ModularPolynomialData p) (hKr : KroneckerCongruence p data), FlipTrivial p K 1 data hKr ↔ p ∈ RH.Thesis.PackingMass.monsterPrimes"
+     },
+     {
+      "name": "ModularCurve.frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius",
+      "path_line": "Vendor/FLT/Theorems/Thm_ModularCurve_frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius.lean:24",
+      "signature": "theorem … {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] (q' : ℕ) [Fact q'.Prime] [CharP κ q'] (N : ℕ) [NeZero N] (hq'N : ¬ q' ∣ N) (data : ModularPolynomialData q') (hKr : KroneckerCongruence q' data) (W : WeierstrassCurve κ) [W.IsElliptic] (C : AddSubgroup W.toAffine.Point) (hC : IsAddCyclic C) (hCN : Nat.card C = N) (w : Place κ ↥(modularFunctionFieldC κ N)) (hw : w.toValuationSubring = (moduliPlace κ N W C).toValuationSubring.comap (IntermediateField.inclusion (modularFunctionFieldC_le_full κ N)).toRingHom) : (frobOnPlacesGeomLevel κ N data hKr w).toValuationSubring = (moduliPlace κ N (W.map (frobenius κ q')) (C.map (WeierstrassCurve.ratPointHom (frobenius κ q') (W₀ := W)))).toValuationSubring.comap (IntermediateField.inclusion (modularFunctionFieldC_le_full κ N)).toRingHom"
+     },
+     {
+      "name": "RH.CdData.exists_ssPlace_of_moduliPlace_one",
+      "path_line": "Vendor/Whole/Dec15/CdData/HePlace.lean:89",
+      "signature": "(as in R2-01)"
+     },
+     {
+      "name": "RH.OggShtuka.j_frobeniusTwist",
+      "path_line": "Vendor/Whole/Dec14/OggShtuka/OggDeuring.lean:63",
+      "signature": "theorem j_frobeniusTwist (K : Type) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p] (W : WeierstrassCurve K) [W.IsElliptic] : (W.map (frobenius K p)).j = W.j ^ p"
+     },
+     {
+      "name": "RH.OggShtuka.mem_ssJSet_of_supersingular",
+      "path_line": "Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean:175",
+      "signature": "theorem mem_ssJSet_of_supersingular (p : ℕ) (X : WeierstrassCurve κ) [X.IsElliptic] (hss : ∀ P : X.toAffine.Point, p • P = 0 → P = 0) : X.j ∈ ModularCurve.ssJSet p κ"
+     },
+     {
+      "name": "ModularCurve.eq_charLGeomPlaceOfPoint_of_ord_pos",
+      "path_line": "Vendor/FLT/Theorems/Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos.lean:9 (untracked; olean present)",
+      "signature": "(as in R2-01)"
+     }
+    ],
+    "proposed_lean": "namespace RH.OggShtuka\ntheorem flipTrivial_one_iff_j_frob {p : ℕ} [Fact p.Prime] {K : Type} [Field K] [IsAlgClosed K] [CharP K p]\n    [DecidableEq K] (data : ModularPolynomialData p) (hKr : KroneckerCongruence p data) :\n    FlipTrivial p K 1 data hKr ↔\n      ∀ (X : WeierstrassCurve K) [X.IsElliptic], (∀ P : X.toAffine.Point, p • P = 0 → P = 0) → X.j ^ p = X.j := sorry\n\n/-- On fields algebraic over `𝔽_p`, Ogg on the shtuka and Ogg on the curves are one statement. -/\ntheorem ogg_iff_oggCurves :\n    (∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [IsAlgClosed K] [CharP K p] [DecidableEq K]\n      [Algebra (ZMod p) K] [Algebra.IsAlgebraic (ZMod p) K] (data : ModularPolynomialData p)\n      (hKr : KroneckerCongruence p data), FlipTrivial p K 1 data hKr ↔ p ∈ RH.Thesis.PackingMass.monsterPrimes) ↔\n    OggCurves := sorry\nend RH.OggShtuka",
+    "imports": [
+     "Vendor.Whole.Dec14.OggShtuka.OggShtuka",
+     "Vendor.Whole.Dec23.DeuringBridge.DeuringEnd",
+     "Vendor.Whole.Dec15.CdData.HePlace",
+     "Vendor.FLT.Theorems.Thm_ModularCurve_frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius",
+     "Vendor.FLT.Theorems.Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos"
+    ],
+    "imports_built": false,
+    "proof_plan": "(→) Let X be supersingular. Its level-one ss place V comes from exists_ssPlace_of_moduliPlace_one … X (mem_ssJSet_of_supersingular) ⊥, and V(j) = X.j. The FLT theorem (N = 1, hq'N from Nat.Prime.not_dvd_one, C = ⊥) gives frob V's valuation subring as the comap of moduliPlace of (X.map frob, ⊥.map _). X.map frob is supersingular (isogenous by Frobenius: frob_mem_rationalHomSet in DeuringFrobenius.lean:192 with mem_ssJSet_of_isogeny in HeSupersingular.lean:78). exists_ssPlace_of_moduliPlace_one then gives V' with the same valuation subring and V'(j) = X.j^p (j_frobeniusTwist), so V' = frob V. The hypothesis frob V = V gives X.j^p = X.j.\n(←) Take x ∈ ssPlaces and W with W.j = x(j) (WeierstrassCurve.ofJ). x is W's level-one place (eq_charLGeomPlaceOfPoint_of_ord_pos, or Place equality from IsSupersingularPlace.isCentreOf_evalAt plus IsCentreOf.eq). frob x is the place of W.map frob, whose j is W.j^p = W.j, so frob x = x by the same uniqueness.\nogg_iff_oggCurves is pointwise in p from flipTrivial_one_iff_j_frob, with OggCurves' K algebraic over 𝔽_p and any data (ModularCurve.nonempty_modularPolynomialData, and Kronecker by RH.KroneckerVanishing.modularCurve_kroneckerCongruence for the ← direction).",
+    "size": "short",
+    "already_searched": "grep -rn 'frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius': used by no theorem (only cited in the OggDeuring.lean docstring, the FLT Sol files, and the Vendor/FLT Thm file). grep 'FlipTrivial\\b': its uses are Tp_eq_one_iff, flipOdd_*, flipTrivial_iff_rings and OggFrobCD; none relates it to j^p = j. grep 'OggCurves': only OggDeuring.lean and DeuringEnd.lean.",
+    "value": "Joins the shtuka's Frobenius on places (FLT moduli) with the curve reading (Deuring). With R2-04, the three Ogg nodes Ogg, OggCurves and OggRings become one statement plus the Fermat inputs. The Ogg node's 15 Monster primes are then read in places, curves and rings at once."
+   },
+   "check": {
+    "id": "R2-05",
+    "verdict": "keep",
+    "reason": "True, and no theorem relates FlipTrivial to j^p = j. The only FlipTrivial uses are in OggShtuka, OggRings:186 and OggFrobCD:124. The FLT theorem (Thm_ModularCurve_frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius.lean:15) matches the cited signature. For (→), use frob_supersingular (DeuringFrobenius.lean, section Frob, needs only IsAlgClosed and CharP) for X.map frob, and IsAddCyclic of ⊥ with AddSubgroup.map_bot for C. Two corrections. (1) imports_built is in fact true. frobOnPlaces is tracked and has an olean. Thm_ModularCurve_eq_charLGeomPlaceOfPoint_of_ord_pos is untracked, from the flt_inputs port, but its olean is built (build_log.tsv:161). (2) The Kronecker witness (RH.KroneckerVanishing.modularCurve_kroneckerCongruence p data, with ModularCurve.nonempty_modularPolynomialData) is needed in the → direction of ogg_iff_oggCurves (the shtuka statement implies OggCurves), not the ← direction. For (←) you still need a lemma from evalAt and IsRational/IsAffineGeomPlace to 0 < ord(j − c), to feed eq_charLGeomPlaceOfPoint_of_ord_pos. Budget for it."
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "R2-04",
+    "title": "Ogg in the rings with Deuring's Frobenius criterion discharged by the Deuring bridge",
+    "kind": "discharge",
+    "joins": "The Deuring session's deuringFrobenius_every_prime (today, κ algebraic over 𝔽_p) into the Ogg doors oggRings_of_deuring / oggRings_of_flt. Those doors use the node DeuringFrobenius only at κ = AlgebraicClosure (ZMod p).",
+    "uses": [
+     {
+      "name": "RH.OggShtuka.oggRings_of_flt",
+      "path_line": "Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean:212",
+      "signature": "theorem oggRings_of_flt (hC : OggCurves) (hF : DeuringFrobenius) (hD : DeuringEvery) (hCD : RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring) (hfin : RHIntake.FLTInputs.ModularCurve_ssPlaces_finite.{0}) : OggRings"
+     },
+     {
+      "name": "RH.OggShtuka.deuringFrobenius_every_prime",
+      "path_line": "Vendor/Whole/Dec23/DeuringBridge/PizerRamified.lean:148",
+      "signature": "theorem deuringFrobenius_every_prime (hD : DeuringEvery) (hCD : RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring) (hfin : RHIntake.FLTInputs.ModularCurve_ssPlaces_finite.{0}) (p : ℕ) [Fact p.Prime] (κ : Type) [Field κ] [IsAlgClosed κ] [DecidableEq κ] [CharP κ p] [Algebra (ZMod p) κ] [Algebra.IsAlgebraic (ZMod p) κ] (X : WeierstrassCurve κ) [X.IsElliptic] (hss : ∀ P : X.toAffine.Point, p • P = 0 → P = 0) : X.j ^ p = X.j ↔ EndHasSqrtNeg κ X p"
+     },
+     {
+      "name": "RH.OggShtuka.deuringEnd_of_flt",
+      "path_line": "Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean:190",
+      "signature": "theorem deuringEnd_of_flt (hD : DeuringEvery) (hCD : RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring) (hfin : RHIntake.FLTInputs.ModularCurve_ssPlaces_finite.{0}) : DeuringEnd"
+     },
+     {
+      "name": "RH.OggShtuka.DeuringFrobenius",
+      "path_line": "Vendor/Whole/Dec14/OggShtuka/OggRings.lean:128",
+      "signature": "def DeuringFrobenius : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ : Type) [Field κ] [IsAlgClosed κ] [CharP κ p] [DecidableEq κ] (X : WeierstrassCurve κ) [X.IsElliptic], (∀ P : X.toAffine.Point, p • P = 0 → P = 0) → (X.j ^ p = X.j ↔ EndHasSqrtNeg κ X p)"
+     },
+     {
+      "name": "RH.OggShtuka.OggCurves",
+      "path_line": "Vendor/Whole/Dec14/OggShtuka/OggDeuring.lean:54",
+      "signature": "def OggCurves : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ : Type) [Field κ] [IsAlgClosed κ] [DecidableEq κ] [CharP κ p] [Algebra (ZMod p) κ] [Algebra.IsAlgebraic (ZMod p) κ], (∀ (X : WeierstrassCurve κ) [X.IsElliptic], (∀ P : X.toAffine.Point, p • P = 0 → P = 0) → X.j ^ p = X.j) ↔ p ∈ RH.Thesis.PackingMass.monsterPrimes"
+     },
+     {
+      "name": "RH.OggShtuka.OggRings",
+      "path_line": "Vendor/Whole/Dec14/OggShtuka/OggRings.lean:136",
+      "signature": "def OggRings : Prop := ∀ (p : ℕ) [Fact p.Prime] (a b : ℚ), IsDefiniteRamifiedExactlyAt a b p → ((∀ Λ : Submodule ℤ ℍ[ℚ, a, b], IsMaximalOrder Λ → ContainsSqrtNeg Λ p) ↔ p ∈ RH.Thesis.PackingMass.monsterPrimes)"
+     },
+     {
+      "name": "RH.OggShtuka.endHasSqrtNeg_iff_containsSqrtNeg",
+      "path_line": "Vendor/Whole/Dec14/OggShtuka/OggRings.lean:105",
+      "signature": "theorem endHasSqrtNeg_iff_containsSqrtNeg {a b : ℚ} (X : WeierstrassCurve κ) (p : ℕ) (Λ : Submodule ℤ ℍ[ℚ, a, b]) (θ : ↥(WeierstrassCurve.rationalEndSubring κ X) →+* ℍ[ℚ, a, b]) (hθ : Function.Injective θ) (hθΛ : Set.range θ = (Λ : Set ℍ[ℚ, a, b])) : EndHasSqrtNeg κ X p ↔ ContainsSqrtNeg Λ p"
+     },
+     {
+      "name": "RH.OggShtuka.containsSqrtNeg_of_monster / monster_of_containsSqrtNeg",
+      "path_line": "Vendor/Whole/Dec14/OggShtuka/OggDeuring.lean:74, :84",
+      "signature": "theorem containsSqrtNeg_of_monster (hC : OggCurves) (hF : DeuringFrobenius) (hD : DeuringEvery) (hdef : IsDefiniteRamifiedExactlyAt a b p) (hp : p ∈ RH.Thesis.PackingMass.monsterPrimes) {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsMaximalOrder Λ) : ContainsSqrtNeg Λ p  (proof applies hD and hF at κ := AlgebraicClosure (ZMod p)); theorem monster_of_containsSqrtNeg (hC : OggCurves) (hF : DeuringFrobenius) (hE : DeuringEnd) (hdef …) (h : ∀ Λ, IsMaximalOrder Λ → ContainsSqrtNeg Λ p) : p ∈ RH.Thesis.PackingMass.monsterPrimes"
+     }
+    ],
+    "proposed_lean": "import Vendor.Whole.Dec23.DeuringBridge.PizerRamified\n\nnamespace RH.OggShtuka\nopen QuaternionAlgebra\n\n/-- **Ogg in the rings from Ogg on the curves and the Fermat tree's statements.** `oggRings_of_flt` with Deuring's\nFrobenius criterion supplied by `deuringFrobenius_every_prime` at `AlgebraicClosure (ZMod p)`, the one field the\nOgg doors use. On the proof path: the rings' reading of the shtuka's flip is the curves' reading. -/\ntheorem oggRings_of_curves (hC : OggCurves) (hD : DeuringEvery)\n    (hCD : RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring)\n    (hfin : RHIntake.FLTInputs.ModularCurve_ssPlaces_finite.{0}) : OggRings := by\n  classical\n  intro p _ a b hdef\n  refine ⟨fun h => (hC p (AlgebraicClosure (ZMod p))).1 fun X _ hss => ?_, fun hp Λ hΛ => ?_⟩\n  · obtain ⟨Λ, θ, hΛ, hθ, hθΛ⟩ := deuringEnd_of_flt hD hCD hfin p (AlgebraicClosure (ZMod p)) a b hdef X hss\n    exact ((deuringFrobenius_every_prime hD hCD hfin p _ X hss).trans\n      (endHasSqrtNeg_iff_containsSqrtNeg _ X p Λ θ hθ hθΛ)).2 (h Λ hΛ)\n  · obtain ⟨X, hX, hss, θ, hθ, hθΛ⟩ := hD (κ := AlgebraicClosure (ZMod p)) p a b hdef Λ hΛ\n    exact ((deuringFrobenius_every_prime hD hCD hfin p _ X hss).trans\n      (endHasSqrtNeg_iff_containsSqrtNeg _ X p Λ θ hθ hθΛ)).1 ((hC p _).2 hp X hss)\n\n/-- `flipTrivial_iff_rings` with `OggRings` from `oggRings_of_curves`. -/\ntheorem flipTrivial_iff_rings_of_curves (hO : Ogg) (hC : OggCurves) (hD : DeuringEvery) (hCD : …) (hfin : …)\n    {p : ℕ} [Fact p.Prime] {a b : ℚ} (K : Type) [Field K] [IsAlgClosed K] [CharP K p] [DecidableEq K]\n    (data : ModularPolynomialData p) (hKr : KroneckerCongruence p data) (hdef : IsDefiniteRamifiedExactlyAt a b p) :\n    FlipTrivial p K 1 data hKr ↔ ∀ Λ : Submodule ℤ ℍ[ℚ, a, b], IsMaximalOrder Λ → ContainsSqrtNeg Λ p :=\n  flipTrivial_iff_rings hO (oggRings_of_curves hC hD hCD hfin) K data hKr hdef\n\nend RH.OggShtuka",
+    "imports": [
+     "Vendor.Whole.Dec23.DeuringBridge.PizerRamified",
+     "Vendor.Whole.Dec14.OggShtuka.OggDeuring"
+    ],
+    "imports_built": true,
+    "proof_plan": "The two branches are the bodies of monster_of_containsSqrtNeg and containsSqrtNeg_of_monster, with j_frob_iff_containsSqrtNeg hF replaced by (deuringFrobenius_every_prime …).trans (endHasSqrtNeg_iff_containsSqrtNeg …), and hE by deuringEnd_of_flt. The Algebra / IsAlgebraic / CharP instances on AlgebraicClosure (ZMod p) are already resolved in the source doors. Optional correction in the same file: a node DeuringFrobeniusAlg (DeuringFrobenius with [Algebra (ZMod p) κ] [Algebra.IsAlgebraic (ZMod p) κ]), proved by deuringFrobenius_every_prime, and j_frob_iff_containsSqrtNeg / ogg_rings_curve restated on it.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'oggRings_of\\|OggRings\\b' over every .lean: oggRings_of_deuring (OggDeuring.lean:98) and oggRings_of_flt (DeuringEnd.lean:212), both still taking hF : DeuringFrobenius. grep 'deuringFrobenius_every_prime\\|deuringEnd_every_prime': only PizerRamified.lean and the CMReduction files use them; no Ogg door applies them.",
+    "value": "OggRings then needs only OggCurves and the three Fermat statements (DeuringEvery, the CD matching, ss places finite). Deuring's criterion, a node until today, leaves every Ogg door."
+   },
+   "check": {
+    "id": "R2-04",
+    "verdict": "keep",
+    "reason": "Checked line by line. OggRings (OggRings.lean:136) is an iff, so the two branches are right. deuringEnd_of_flt (DeuringEnd.lean:190) produces ⟨Λ, θ, hΛ, hθ, hθΛ⟩ in that order. deuringFrobenius_every_prime (PizerRamified.lean:148) takes κ explicitly. endHasSqrtNeg_iff_containsSqrtNeg takes κ as its first explicit argument. The source doors (OggDeuring.lean:74, :84) use the same hD/hC instantiations at AlgebraicClosure (ZMod p). PizerRamified imports DeuringFrobenius, which imports DeuringEnd, which imports OggDeuring, and every olean is present. No existing door drops hF (grep oggRings_of: only oggRings_of_deuring and oggRings_of_flt, both with hF). One more input is now available: hfin (ModularCurve_ssPlaces_finite) is proved as ModularCurve.ssPlaces_finite in the untracked, built flt_inputs port (Vendor/FLT/Theorems/Thm_ModularCurve_ssPlaces_finite.lean)."
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "R2-09",
+    "title": "The degeneracy legs `hlegs` supplied wherever they are carried",
+    "kind": "discharge",
+    "joins": "The binder `hlegs : ∀ (ℓ : ℕ) [NeZero ℓ], (heckeAlphaC K N ℓ).toRingHom.IsIntegral ∧ (heckeBetaC K N ℓ).toRingHom.IsIntegral` of the supersingular genus ssGenus and its doors (GluedGenus, OggShtuka, CdBalance, CdData, MixedEichlerShimura, ShtukaRungs) with DegeneracyIntegral's two theorems, for every K and N. FltInputs/MISSING.md item 11 marks hlegs 'proved here' but nothing applies it.",
+    "uses": [
+     {
+      "name": "RH.OggShtuka.Tp / ssGenus binder",
+      "path_line": "Vendor/Whole/Dec14/OggShtuka/OggShtuka.lean:44",
+      "signature": "variable [Fintype ↥(ssPlaces p N K)] (hlegs : ∀ (ℓ : ℕ) [NeZero ℓ], (heckeAlphaC K N ℓ).toRingHom.IsIntegral ∧ (heckeBetaC K N ℓ).toRingHom.IsIntegral) (hw : ∀ x : ↥(ssPlaces p N K), 0 < placeWidthChar p N x.1)"
+     },
+     {
+      "name": "RH.FltInputs.modularCurve_heckeAlphaCIntegral_unconditional / _heckeBetaC_",
+      "path_line": "Vendor/Whole/Dec23/FltInputs/DegeneracyIntegral.lean:74, :116",
+      "signature": "(as in R2-07)"
+     }
+    ],
+    "proposed_lean": "namespace RH.FltFill\nopen ModularCurve\ntheorem legs (K : Type) [Field K] (N : ℕ) [NeZero N] :\n    ∀ (ℓ : ℕ) [NeZero ℓ], (heckeAlphaC K N ℓ).toRingHom.IsIntegral ∧ (heckeBetaC K N ℓ).toRingHom.IsIntegral :=\n  fun ℓ _ => ⟨RH.FltInputs.modularCurve_heckeAlphaCIntegral_unconditional K N ℓ,\n    RH.FltInputs.modularCurve_heckeBetaCIntegral_unconditional K N ℓ⟩\n-- `fill_legs src`: the R2-06 elaborator with the binder pattern `∀ ℓ [NeZero ℓ], _ ∧ _` matched by isDefEq against\n-- `legs K N` at the K, N of the earlier binders; applied to RH.GluedGenus.ramanujan_ssGenus, balancedAt_ssGenus,\n-- heckeAt_ssGenus_self, heckeAt_ssGenus_of_ne, the OggShtuka doors (ogg_monster, ogg_not_monster, flipOdd_iff_not_monster,\n-- OggFrobCD, OggAtkinLehner), CdData.cd_ss_shtuka_ramanujan_of_* and CdBalance's CdSSGenus statements\nend RH.FltFill",
+    "imports": [
+     "Vendor.Whole.Dec23.FltInputs.DegeneracyIntegral",
+     "Vendor.Whole.Dec14.OggShtuka.OggShtuka",
+     "Vendor.Whole.Dec14.OggShtuka.OggFrobCD",
+     "Vendor.Whole.Dec14.OggShtuka.OggAtkinLehner",
+     "Vendor.Whole.Dec15.CdData.ClassFiniteDoors",
+     "Vendor.Whole.Dec14.CdBalance.CdSSGenus",
+     "Vendor.Dec12.SSGenus"
+    ],
+    "imports_built": true,
+    "proof_plan": "`legs` as written (the same proof sits inside ssHeckeMatrixC_col_sum, FLTCascadeLevels.lean:79). The fill then works like KroneckerFill, with the binder found by type pattern rather than by constant. hlegs is a Prop, so proof irrelevance makes ssGenus … hlegs … and ssGenus … (legs K N) … defeq.",
+    "size": "mechanical",
+    "already_searched": "grep -rln '(hlegs : ∀ (ℓ : ℕ) \\[NeZero ℓ\\]' over Vendor/Theorems: 20 files (13 committed outside Vendor/FLT). grep 'fun m _ => ⟨hα' found the proof inline in ssHeckeMatrixC_col_sum, built from the hypotheses hα, hβ, not from RH.FltInputs.",
+    "value": "Removes one hypothesis from each of the supersingular-genus doors (Ogg, Čerednik–Drinfeld shtuka, glued genus Ramanujan) at every level. After R2-06 and R2-10, hw (positive widths) is the last structural binder of ssGenus."
+   },
+   "check": {
+    "id": "R2-09",
+    "verdict": "keep",
+    "reason": "legs is correct: the anonymous constructor checks by defeq of HeckeAlphaCIntegral/HeckeBetaCIntegral, and [NeZero N] [NeZero ℓ] supply the instances. The binder appears in the 15 committed files listed (OggShtuka, OggFrobCD, OggAtkinLehner, CdSSGenus, JZeroJoin, MixedEichlerShimura, ShtukaRungs, HeBridge, CdInstances, ClassFiniteDoors, Vendor/Dec12/SSGenus and four Theorems nodes). In OggShtuka's Doors section hlegs is an implicit {hlegs} variable, so the fill must also remove implicit binders. Proof irrelevance makes the replaced ssGenus terms defeq. Dependency: FltInputs (off-limits list, import only)."
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "R2-10",
+    "title": "HeckeMatch's open matrix statement reduced exactly to G, with L4 and the legs supplied",
+    "kind": "discharge",
+    "joins": "The open statement Theorems/Thm_HeckeMatch_ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet with its proved inputs: L4 (exists_primeHeckeSet_injective_cosets_vendored) and hα, hβ (FltInputs). Its docstring still says it 'rests on the coset input (L4)', which is proved.",
+    "uses": [
+     {
+      "name": "HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet (open)",
+      "path_line": "Theorems/Thm_HeckeMatch_ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet.lean:107",
+      "signature": "theorem ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet {κ : Type} … (q' : ℕ) … (X₁ …) (hss …) (a b : ℚ) (hdef …) (Λ₁ …) (hΛ₁ …) (θ₁ …) (hθ₁ …) (hθ₁Λ …) (N : ℕ) [NeZero N] (hq'N …) (m …) (hm₁ …) (hmN …) (hm …) (R …) (hR …) (hRN …) (e …) (he …) (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] (hℓq' : ℓ ≠ q') (hℓN : ¬ ℓ ∣ N) (hα …) (hβ …) (i j …) : ssHeckeMatrixC q' κ N ℓ hα hβ (e i) (e j) = classSetHeckeMatrix (Submodule.finiteIdeleStabilizer R) (primeHeckeSet R ℓ) i j := by sorry"
+     },
+     {
+      "name": "HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom_vendored",
+      "path_line": "Vendor/Nov07/HeckeMatch.lean:714",
+      "signature": "(as in R2-02)"
+     },
+     {
+      "name": "HeckeMatch.exists_primeHeckeSet_injective_cosets_vendored",
+      "path_line": "Vendor/Nov07/HeckeMatch.lean:670",
+      "signature": "(as in R2-02)"
+     }
+    ],
+    "proposed_lean": "namespace HeckeMatch\n/-- The `ℓ ≠ q'` Hecke match from (G) alone: the coset input (L4) is `exists_primeHeckeSet_injective_cosets_vendored`. -/\ntheorem ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_geom\n    <the binders of the open statement, verbatim> (hG : GeomFibreCount q' κ N ℓ hα hβ) (i j) :\n    ssHeckeMatrixC q' κ N ℓ hα hβ (e i) (e j) =\n      classSetHeckeMatrix (Submodule.finiteIdeleStabilizer R) (primeHeckeSet R ℓ) i j :=\n  ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet_of_cosets_of_geom_vendored q' X₁ hss a b hdef Λ₁ hΛ₁ θ₁ hθ₁\n    hθ₁Λ N hq'N m hm₁ hmN hm R hR hRN e he ℓ hℓq' hℓN hα hβ\n    (exists_primeHeckeSet_injective_cosets_vendored q' hdef Λ₁ hΛ₁ N m hm₁ hmN R hR ℓ Fact.out hℓq' hℓN) hG i j\nend HeckeMatch\n-- correction: the open statement's docstring 'It rests on the coset input (L4) and the geometric fibre count (G)'\n-- becomes 'It rests on the geometric fibre count (G)'.",
+    "imports": [
+     "Vendor.Nov07.HeckeMatch"
+    ],
+    "imports_built": true,
+    "proof_plan": "Term application as written (the same shape as HeckeJoin.lean:85's matrix-form door). With R2-01 at N = 1 this gives the open statement at level one outright.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'theorem.*_of_geom\\b' over Vendor/Theorems: only RH.GluedGenus.hecke_eq_heckeAt_brandtGenus_of_geom(_vendored) (matrix in ℚ via heckeAt brandtGenus, with [Fintype ClassSet]); no entrywise ℤ form with only hG.",
+    "value": "States the open HeckeMatch statement as exactly G, so dag/ROUTES.md's five open statements are, in content, four. The stale docstring that names L4 as open is corrected."
+   },
+   "check": {
+    "id": "R2-10",
+    "verdict": "keep",
+    "reason": "Term checked against _of_cosets_of_geom_vendored (Nov07/HeckeMatch.lean:714): argument order q' X₁ hss a b hdef Λ₁ hΛ₁ θ₁ hθ₁ hθ₁Λ N hq'N m hm₁ hmN hm R hR hRN e he ℓ hℓq' hℓN hα hβ hL4 hG i j. Also checked against exists_primeHeckeSet_injective_cosets_vendored (:670): {a b} q' hdef Λ₁ hΛ₁ N m hm₁ hmN R hR ℓ hℓ hℓq' hℓN, with Fact.out for hℓ. The binders of the open statement (Theorems/…primeHeckeSet.lean:107) are those of the source minus hL4 and hG. The ℚ-matrix form with only hG already exists as RH.GluedGenus.hecke_eq_heckeAt_brandtGenus_of_geom_vendored (Vendor/Dec12/HeckeJoin.lean:85). The entrywise ℤ form with only hG does not, and the name is free. The docstring correction is right: L4 is proved."
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "R2-11",
+    "title": "G at every level N: the level-N analogue of the Fermat tree's fibre count",
+    "kind": "discharge",
+    "joins": "HeckeMatch.geomFibreCount (the open statement, all N with q' ∤ N, ℓ ∤ qN) with the Fermat tree's level-one proof pieces: the orbit map on cyclic-subgroup places, the inertia degree of α being 1, and placeRamificationJ = 1 at charL geometric places. These are generalised from κ(j) to κ(j, j(q^N)) with the level structure C carried along.",
+    "uses": [
+     {
+      "name": "HeckeMatch.geomFibreCount (open)",
+      "path_line": "Theorems/Thm_HeckeMatch_geomFibreCount.lean:59",
+      "signature": "(as in R2-01)"
+     },
+     {
+      "name": "ModularCurve.exists_orbitMap_cyclicAddSubgroup_places_restrictAlong_heckeAlphaC_heckeBetaC_eq",
+      "path_line": "Vendor/FLT/Theorems/Thm_ModularCurve_exists_orbitMap_cyclicAddSubgroup_places_restrictAlong_heckeAlphaC_heckeBetaC_eq.lean (untracked; also .lake/flt_fetch/src/Theorems/)",
+      "signature": "not read end to end (an import of the level-one fibre count's proof)"
+     },
+     {
+      "name": "ModularCurve.frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius",
+      "path_line": "Vendor/FLT/Theorems/Thm_ModularCurve_frobOnPlacesGeomLevel_toValuationSubring_eq_comap_moduliPlace_map_frobenius.lean:24",
+      "signature": "(as in R2-05; the level-N moduli-place calculus it uses is the template)"
+     }
+    ],
+    "proposed_lean": "theorem HeckeMatch.geomFibreCount' {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]\n    (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ]\n    (N : ℕ) [NeZero N] (hq'N : ¬ q' ∣ N) (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] (hℓq' : ℓ ≠ q') (hℓN : ¬ ℓ ∣ N)\n    (hα : (heckeAlphaC κ N ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ N ℓ).toRingHom.IsIntegral) :\n    HeckeMatch.GeomFibreCount q' κ N ℓ hα hβ := sorry",
+    "imports": [
+     "<the Fermat tree's level-one fibre count closure, once committed and built>",
+     "Vendor.Nov07.HeckeMatch",
+     "Theorems.Thm_RH_FLTRamanujan_Levels_ssHeckeMatrixC_apply"
+    ],
+    "imports_built": false,
+    "proof_plan": "1. Rewrite with R2-07: the column is the correspondence β_*α^*[x].\n2. Places of the roof k(j, j_N, j_ℓ, j_{Nℓ}) over x correspond to (E, C, D) with D of order ℓ. Use the Fermat tree's orbit map on cyclic subgroups, generalised from N = 1: ℓ ∤ N, so D ∩ C = 0 and C ⊕ D is cyclic of order Nℓ.\n3. α^*[x] = Σ_w e_w [w] with residue degree 1 (κ algebraically closed). β_* sends w to the place of (E/D, C.map φ).\n4. Count with multiplicity e_w: the D's in one Aut(E, C)-orbit give one w, and e_w is the orbit size. That is the content of placeRamificationJ_mul_jWidthChar_evalAt_jNGeomGen_eq_of_mem_ssPlaces at level N, which is in the fetched closure.",
+    "size": "substantial",
+    "already_searched": "ls .lake/flt_fetch/src/Theorems | grep -i 'ssHeckeMatrixC\\|natCard_subgroup\\|orbitMap_cyclicAddSubgroup': only the level-one ssHeckeMatrixC_one_apply_eq_natCard_subgroup_dualPair and three orbit-map lemmas. No level-N fibre count exists upstream or in the tree.",
+    "value": "Removes the last open input of HeckeMatch at every Eichler level, and with it the hG of RH.GluedGenus.hecke_eq_heckeAt_brandtGenus_of_geom and ClassFiniteDoors/OlderDoors. That puts the glued genus at level N on FLT's statements only."
+   },
+   "check": {
+    "id": "R2-11",
+    "verdict": "fix",
+    "reason": "The proposed geomFibreCount' has exactly the binders and conclusion of the existing open statement HeckeMatch.geomFibreCount (Theorems/Thm_HeckeMatch_geomFibreCount.lean:59). A primed sorry copy adds nothing. The work is the proof of that node: a Vendor theorem with the _vendored suffix (the convention), with the node's Solution pointed at it once it has no sorry. The statement itself is plausibly true: classically β_*α^*[x] = Σ_D [(E/D, C')], with e_w equal to the Aut(E, C) orbit size; residue degree is 1 over an algebraically closed field, and ℓ, N are prime to q'. R2-07 gives step 1, with hN and hℓ from CharP and ¬ q' ∣ N, ℓ ≠ q'. The orbit-map lemmas it relies on are untracked in the flt_inputs port. Some of their Sol files failed to build there (build_log.tsv: S_WeierstrassCurve_natCard_fibre_dvd_jWidth_of_variableChange_orbitMap and S_ModularCurve_placeRamificationJ_dvd_jWidthChar_{two,three}_of_mem_ssPlaces failed). So the closure is not yet available.",
+    "corrected_lean": "-- No new statement. Target: the open node HeckeMatch.geomFibreCount (Theorems/Thm_HeckeMatch_geomFibreCount.lean).\n-- Work module (e.g. Vendor/Whole/Dec24/StitchReview/GeomFibreCount.lean), sorry-free before it is filed:\nnamespace HeckeMatch\nopen scoped Quaternion TensorProduct NumberField Pointwise\nopen QuaternionAlgebra CerednikDrinfeld ModularCurve AlgebraicCurve\ntheorem geomFibreCount_vendored {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]\n    (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ]\n    (N : ℕ) [NeZero N] (hq'N : ¬ q' ∣ N) (ℓ : ℕ) [Fact ℓ.Prime] [NeZero ℓ] (hℓq' : ℓ ≠ q') (hℓN : ¬ ℓ ∣ N)\n    (hα : (heckeAlphaC κ N ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC κ N ℓ).toRingHom.IsIntegral) :\n    GeomFibreCount q' κ N ℓ hα hβ := by\n  sorry -- the work; R2-07's ssHeckeMatrixC_apply rewrites the column as the correspondence of a point\nend HeckeMatch\n-- then Solutions/S_HeckeMatch_geomFibreCount.lean:\n--   theorem solution : type_of% @HeckeMatch.geomFibreCount_vendored := @HeckeMatch.geomFibreCount_vendored\n-- and in Theorems/Thm_HeckeMatch_geomFibreCount.lean `by sorry` becomes\n--   by p2m_exact_reverting @P2MW.S_HeckeMatch_geomFibreCount.solution",
+    "corrected_imports": [
+     "Vendor.Nov07.HeckeMatch",
+     "Theorems.Thm_RH_FLTRamanujan_Levels_ssHeckeMatrixC_apply",
+     "Vendor.FLT.Theorems.Thm_ModularCurve_exists_orbitMap_cyclicAddSubgroup_places_restrictAlong_heckeAlphaC_heckeBetaC_eq (untracked, flt_inputs port, not yet built)"
+    ]
+   },
+   "slice": "R2-open-statements"
+  }
+ ],
+ "checker_missed_notes": {}
+}

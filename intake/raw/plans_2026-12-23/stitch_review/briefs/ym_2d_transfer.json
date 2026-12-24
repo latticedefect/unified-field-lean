@@ -1,0 +1,462 @@
+{
+ "unit": "ym_2d_transfer",
+ "folder": "TwoDTransfer",
+ "module_dir": "Vendor/Whole/Dec24/TwoDTransfer",
+ "intake_dir": "intake/raw/plans_2026-12-24/ym_2d_transfer",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "Y2-01",
+    "title": "The genuine 2D Wilson transfer kernel on a slice, as a TransferOperator kernel, with its full character (Mercer) series",
+    "kind": "join",
+    "joins": "Seth's Toy2D cylinder (rowWeight, ring_insert, hasSum_plaqWeight) with Dec23 RH.TransferOperator (C(X×X,ℝ) kernels, kerOp)",
+    "uses": [
+     {
+      "name": "YMCentre.Toy2D.rowWeight",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Cylinder.lean:156",
+      "signature": "def rowWeight (β : ℝ) (s : Slice L) (r : Row L) : ℝ := ∏ x, plaqWeight β (plaq L s r x)"
+     },
+     {
+      "name": "YMCentre.Toy2D.continuous_rowWeight",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Cylinder.lean:158",
+      "signature": "theorem continuous_rowWeight (β : ℝ) : Continuous fun p : Slice L × Row L => rowWeight L β p.1 p.2"
+     },
+     {
+      "name": "YMCentre.Toy2D.ring_insert",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/TorusRing.lean:169",
+      "signature": "theorem ring_insert (β : ℝ) (k m : ℕ) (s s' : Slice (m + 1)) : ∫ u, (∏ x : Fin m, plaqWeight β (plaq (m + 1) s (u, s') x.castSucc)) * chiK k (plaq (m + 1) s (u, s') (Fin.last m)) ∂(sliceHaar (m + 1)) = (kappa β k * Zβ β) ^ m * (chiK k (holonomy s) * chiK k (holonomy s') / ((k : ℝ) + 1))"
+     },
+     {
+      "name": "YMCentre.Toy2D.hasSum_plaqWeight",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharComplete.lean:61",
+      "signature": "theorem hasSum_plaqWeight (hβ : 0 < β) (U : SUN 2) : HasSum (fun k => aW β k * chiK k U) (plaqWeight β U)"
+     },
+     {
+      "name": "YMCentre.Toy2D.aW_eq_kappa",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharExpansion.lean:110",
+      "signature": "theorem aW_eq_kappa (β : ℝ) (k : ℕ) : aW β k = ((k : ℝ) + 1) * (kappa β k * Zβ β)"
+     },
+     {
+      "name": "YMCentre.Toy2D.summable_aW",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharExpansion.lean:171",
+      "signature": "theorem summable_aW (hβ : 0 < β) : Summable fun k => |aW β k| * 3 ^ k"
+     },
+     {
+      "name": "YMCentre.Toy2D.norm_aW_chiK_le",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharExpansion.lean:175",
+      "signature": "theorem norm_aW_chiK_le (k : ℕ) (U : SUN 2) : ‖aW β k * chiK k U‖ ≤ |aW β k| * 3 ^ k"
+     },
+     {
+      "name": "RH.TransferOperator.kerOp",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelOperator.lean:78",
+      "signature": "noncomputable def kerOp (K : C(X × X, ℝ)) : L2 μ →L[ℝ] L2 μ"
+     },
+     {
+      "name": "RH.TransferOperator.continuous_linkKernel (template)",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:178",
+      "signature": "theorem continuous_linkKernel (β : ℝ) : Continuous fun p : SliceConfig N L × SliceConfig N L => linkKernel β p.1 p.2"
+     },
+     {
+      "name": "YMCentre.Toy2D.torusZ_hasSum (proof template)",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Torus.lean:163",
+      "signature": "theorem torusZ_hasSum {β : ℝ} (hβ : 0 < β) (tw : ZMod 2) : HasSum (fun k => (-1) ^ (k * tw.val) * (kappa β k * Zβ β) ^ ((m + 1) * (n + 1))) (torusZ m n β tw)"
+     }
+    ],
+    "proposed_lean": "namespace RH.Stitch2D\nopen MeasureTheory StatementsV3 YMCentre.Toy2D\n\n/-- The 2D SU(2) Wilson transfer kernel between two slices of `L` spatial links, time links integrated out. -/\nnoncomputable def sliceKer (L : ℕ) [NeZero L] (β : ℝ) : C(Slice L × Slice L, ℝ) :=\n  ⟨fun p => ∫ u, rowWeight L β p.1 (u, p.2) ∂(sliceHaar L), by\n    simpa using continuous_parametric_integral_of_continuous (μ := sliceHaar L) (s := Set.univ)\n      (f := fun (p : Slice L × Slice L) (u : Slice L) => rowWeight L β p.1 (u, p.2))\n      ((continuous_rowWeight L β).comp (by fun_prop)) isCompact_univ⟩\n\ntheorem hasSum_sliceKer {β : ℝ} (hβ : 0 < β) (m : ℕ) (s s' : Slice (m + 1)) :\n    HasSum (fun k => (kappa β k * Zβ β) ^ (m + 1) * (chiK k (holonomy s) * chiK k (holonomy s')))\n      (sliceKer (m + 1) β (s, s'))\n\ntheorem sliceKer_symm {β : ℝ} (hβ : 0 < β) (m : ℕ) (s s' : Slice (m + 1)) :\n    sliceKer (m + 1) β (s, s') = sliceKer (m + 1) β (s', s)",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ],
+    "imports_built": true,
+    "proof_plan": "Split rowWeight (m+1) β s (u,s') by Fin.prod_univ_castSucc into the m castSucc plaquettes times plaqWeight of plaq (Fin.last m); expand the last factor by hasSum_plaqWeight hβ; exchange sum and integral with hasSum_integral_of_summable_integral_norm, bound |aW β k|·3^k·M with M a bound of the continuous castSucc product on the compact slice (norm_aW_chiK_le, summable_aW), exactly the pattern of torusZ_hasSum (Torus.lean:163-192); each term is aW β k * ring_insert β k m s s', and aW_eq_kappa cancels the 1/(k+1). Continuity as in SliceKernel.continuous_linkKernel. Symmetry: the series is symmetric in s, s' (HasSum.unique).",
+    "size": "short",
+    "already_searched": "grep -rn 'C(SUN 2 × SUN 2|C(Slice|sliceKer|linkKer' over Vendor Ports Definitions Theorems: no hits; grep -rln 'kerOp|chainZ|RH.TransferOperator.cyclic' over all *.lean: only Dec23/TransferOperator, Dec23/OneBox, intake Axioms; ring_insert is used only in Toy2D/Torus.lean; intake/raw/plans_2026-12-23/transfer_operator/NOTES.md:74 records that the only earlier transfer object was the 2D toyS.",
+    "value": "Seth's 2D cylinder becomes a genuine kernel on all of L²(slice) in the Dec23 framework, with its complete decomposition K(s,s') = Σ_k (κ_k Z_β)^L χ_k(hol s) χ_k(hol s'). Completeness comes from Toy2D's native hasSum_plaqWeight, not from Peter–Weyl (which ym_gap's RepLetter.lean names as missing). Base of Y2-02, Y2-03, Y2-04, Y2-07."
+   },
+   "check": {
+    "id": "Y2-01",
+    "verdict": "keep",
+    "reason": "(a) Not in the tree: no C(Slice×Slice) kernel, sliceKer or 2D kerOp anywhere in Vendor/Ports/Theorems/Solutions/Definitions/intake Dec2x Lean. The only 2D transfer object is Toy2D.toyS on Ell2. (b) Names and signatures match the source: rowWeight (Cylinder.lean:156) integrates the temporal links r.1 with r.2 = s', and ring_insert (TorusRing.lean:169) has exactly this integrand order. ring_insert, hasSum_plaqWeight and aW_eq_kappa are unconditional, because TorusRing, Torus and CharExpansion use openSU2CharacterStatements internally. (c) The series is right: aW_k·(κ_kZ)^m·χχ/(k+1) = (κ_kZ)^{m+1}χ_k(hol s)χ_k(hol s'), and symmetry follows from the series. (d) The oleans for MigdalJoin and KernelChain exist, and the candidate uses no off-limits file. Elaboration note: Cylinder.lean warns that `.comp` against an expected type can unfold rowWeight (whnf timeout), so build the continuity term with a `have` and no expected type, as in continuous_boltz."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-02",
+    "title": "Exact, volume-uniform gap of the genuine 2D transfer operator: HasRatio (kerOp (sliceHaar L) (sliceKer L β)) (cHat β 1 ^ L), and the 2D UniformGap",
+    "kind": "join",
+    "joins": "Toy2D characters (integral_holonomy, char_orthonormal, kappa) and Seth's Wilson chain (wilson_le_pow) with RH.TransferOperator.HasRatio / UniformGap shape",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.HasRatio",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelGap.lean:28",
+      "signature": "def HasRatio {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] (T : H →L[ℝ] H) (r : ℝ) : Prop := ∃ (lam : ℝ) (Ω : H), 0 < lam ∧ ‖Ω‖ = 1 ∧ T Ω = lam • Ω ∧ ∀ f, inner ℝ Ω f = 0 → ‖T f‖ ≤ r * lam * ‖f‖"
+     },
+     {
+      "name": "RH.TransferOperator.HasRatio.mono",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelGap.lean:31",
+      "signature": "theorem HasRatio.mono ... (h : HasRatio T r) (hr : r ≤ r') : HasRatio T r'"
+     },
+     {
+      "name": "RH.TransferOperator.UniformGap",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean:248",
+      "signature": "def UniformGap (N : ℕ) (β : ℝ) : Prop := ∃ δ : ℝ, 0 < δ ∧ ∃ L₀ : ℕ, ∀ (L : ℕ) [NeZero L], L₀ ≤ L → HasRatio (transfer N L β) (Real.exp (-δ))"
+     },
+     {
+      "name": "YMCentre.Toy2D.integral_holonomy",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/RowKernel.lean:80",
+      "signature": "theorem integral_holonomy {m : ℕ} (φ : SUN 2 → ℝ) (hφ : Continuous φ) : ∫ s : Fin (m + 1) → SUN 2, φ (holonomy s) ∂(Measure.pi fun _ => sunHaar 2) = ∫ U, φ U ∂(sunHaar 2)"
+     },
+     {
+      "name": "YMCentre.Toy2D.char_orthonormal",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharStatements.lean:114",
+      "signature": "theorem char_orthonormal (j l : ℕ) : ∫ U, chiK j U * chiK l U ∂(sunHaar 2) = if j = l then 1 else 0 (section variable H : OpenSU2CharacterStatements)"
+     },
+     {
+      "name": "YMCentre.Toy2D.kappa_zero",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/HaarJunction.lean:93",
+      "signature": "theorem kappa_zero (β : ℝ) : kappa β 0 = 1"
+     },
+     {
+      "name": "RH.MigdalJoin.cHat_eq_decayRatio",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:49",
+      "signature": "theorem cHat_eq_decayRatio {β : ℝ} (hβ : 0 < β) (k : ℕ) : YMCentre.Toy2D.cHat β k = decayRatio k (β / 2)"
+     },
+     {
+      "name": "RH.WilsonTorus.wilson_le_pow",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/WilsonTorus.lean:80",
+      "signature": "theorem wilson_le_pow {β : ℝ} (hβ : 0 < β) (j : ℕ) : decayRatio j β ≤ decayRatio 1 β ^ j"
+     },
+     {
+      "name": "RH.TransferOperator.kerOp_ae",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelOperator.lean:85",
+      "signature": "theorem kerOp_ae (K : C(X × X, ℝ)) (f : L2 μ) : (kerOp μ K f : X → ℝ) =ᵐ[μ] fun x => ∫ y, K (x, y) * f y ∂μ"
+     }
+    ],
+    "proposed_lean": "theorem sliceKer_hasRatio {β : ℝ} (hβ : 0 < β) (m : ℕ) :\n    RH.TransferOperator.HasRatio (RH.TransferOperator.kerOp (sliceHaar (m + 1)) (sliceKer (m + 1) β))\n      (cHat β 1 ^ (m + 1))\n\ntheorem uniformGap2D {β : ℝ} (hβ : 0 < β) : ∃ δ : ℝ, 0 < δ ∧ ∀ (L : ℕ) [NeZero L],\n    RH.TransferOperator.HasRatio (RH.TransferOperator.kerOp (sliceHaar L) (sliceKer L β)) (Real.exp (-δ))",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ],
+    "imports_built": true,
+    "proof_plan": "e_k := RH.TransferOperator.cls (sliceHaar (m+1)) (χ_k ∘ holonomy) is orthonormal (integral_holonomy + char_orthonormal openSU2CharacterStatements). From hasSum_sliceKer (Y2-01) and kerOp_ae, T f = Σ_k μ_k^{m+1} ⟪e_k, f⟫ e_k in L² (dominated: μ_k^{m+1}·9^k summable via aW_bound/cHat_le_factorial), μ_k = κ_k Z_β. Ω := e_0 = cls 1 (chiK_zero, kappa_zero: T Ω = Z_β^{m+1} • Ω, ‖Ω‖ = 1 on a probability space). For ⟪Ω,f⟫ = 0, ‖T f‖² = Σ_{k≥1} μ_k^{2(m+1)}⟪e_k,f⟫² ≤ μ_1^{2(m+1)}‖f‖² by Bessel (Orthonormal.tsum_inner_products_le), using μ_k ≤ μ_1 for k ≥ 1: cHat β k = decayRatio k (β/2) ≤ decayRatio 1 (β/2)^k ≤ decayRatio 1 (β/2) (cHat_eq_decayRatio, wilson_le_pow, r1_lt_one, decayRatio_pos) and kappa_eq_cHat. uniformGap2D: δ := -log (cHat β 1) > 0, then HasRatio.mono with cHat β 1 ^ L ≤ cHat β 1.",
+    "size": "substantial",
+    "already_searched": "grep -rn 'HasRatio' over all *.lean: only Dec23/TransferOperator, Dec23/OneBox and intake Axioms (no 2D instance); grep 'UniformGap' only LatticeGap/SmallCoupling/OneBox; dag/YM_MAP.md §8.4 lists the 2D gap only for toyS (YMCentre.Toy2D.toy2D_vacuum_gap_unconditional).",
+    "value": "The 2D instance of the 4D open input UniformGap, for the true transfer operator on all of L²(slice), at every β > 0 with explicit rate -log cHat β 1 (continuum value 3/2·(1/β), Y2-16). It also proves in 2D what transfer_operator/NOTES.md says is not stated in 4D: nothing outside gauge-invariant functions survives a step. Seth's toyS (centre-even sector, ratio cHat β 2^L) becomes the even part of this operator."
+   },
+   "check": {
+    "id": "Y2-02",
+    "verdict": "keep",
+    "reason": "(a) Not proved: HasRatio occurs only in Dec23 TransferOperator/OneBox, and no 2D instance exists. (c) The statement is true. e_k = χ_k∘hol is orthonormal (integral_holonomy plus char_orthonormal). With μ_k = κ_kZ_β > 0, T f = Σ μ_k^{L}⟪e_k,f⟫e_k, so Ω = cls 1 and lam = Z_β^L > 0. For k ≥ 1, cHat β k = decayRatio k (β/2) ≤ decayRatio 1 (β/2)^k ≤ decayRatio 1 (β/2) (wilson_le_pow, r1_lt_one), so the ratio cHat β 1^L is exact; e_1 attains it. uniformGap2D follows with δ = -log cHat β 1 and HasRatio.mono. Size substantial; it depends on Y2-01."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-03",
+    "title": "2D partition function = trace of the transfer operator (2D LatticeTrace): torusZ m n β 0 = cyclic (sliceHaar (m+1)) (sliceKer (m+1) β) (n+1)",
+    "kind": "identification",
+    "joins": "Seth's torus integral over TorusConfig (Toy2D.Torus) with RH.TransferOperator.cyclic / hasSum_eigenvalues",
+    "uses": [
+     {
+      "name": "YMCentre.Toy2D.torusZ",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Torus.lean:63",
+      "signature": "def torusZ (β : ℝ) (tw : ZMod 2) : ℝ := ∫ p, torusWeight m n β tw p ∂(torusHaar m n)"
+     },
+     {
+      "name": "YMCentre.Toy2D.torusZ_hasSum",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Torus.lean:163",
+      "signature": "theorem torusZ_hasSum {β : ℝ} (hβ : 0 < β) (tw : ZMod 2) : HasSum (fun k => (-1) ^ (k * tw.val) * (kappa β k * Zβ β) ^ ((m + 1) * (n + 1))) (torusZ m n β tw)"
+     },
+     {
+      "name": "RH.TransferOperator.cyclic",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelTrace.lean:97",
+      "signature": "noncomputable def cyclic (K : C(X × X, ℝ)) (T : ℕ) [NeZero T] : ℝ := ∫ u, ∏ t : ZMod T, K (u t, u (t + 1)) ∂(Measure.pi fun _ : ZMod T => μ)"
+     },
+     {
+      "name": "RH.TransferOperator.cyclic_eq_iter",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelTrace.lean:110",
+      "signature": "theorem cyclic_eq_iter (K : C(X × X, ℝ)) (n : ℕ) : cyclic μ K (n + 1) = ∫ x, iter μ K n (x, x) ∂μ"
+     },
+     {
+      "name": "RH.TransferOperator.iter",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelTrace.lean:37",
+      "signature": "noncomputable def iter (K : C(X × X, ℝ)) : ℕ → C(X × X, ℝ) | 0 => K | n + 1 => comp μ K (iter K n)"
+     },
+     {
+      "name": "RH.TransferOperator.comp_apply",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelOperator.lean:157",
+      "signature": "theorem comp_apply (K K' : C(X × X, ℝ)) (x y : X) : comp μ K K' (x, y) = ∫ z, K (x, z) * K' (z, y) ∂μ"
+     },
+     {
+      "name": "RH.TransferOperator.hasSum_eigenvalues",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelTrace.lean:233",
+      "signature": "theorem hasSum_eigenvalues {K : C(X × X, ℝ)} (hK : ∀ x y, K (x, y) = K (y, x)) : ∃ (ι : Type u) (_ : Countable ι) (e : HilbertBasis ι ℝ (L2 μ)) (lam : ι → ℝ), (∀ i, kerOp μ K (e i) = lam i • e i) ∧ ∀ n : ℕ, HasSum (fun i => lam i ^ (n + 2)) (cyclic μ K (n + 2))"
+     },
+     {
+      "name": "RH.TransferOperator.partition_eq_cyclic (4D analog)",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeTrace.lean:156",
+      "signature": "theorem partition_eq_cyclic (N L : ℕ) [NeZero L] (β : ℝ) : ..."
+     }
+    ],
+    "proposed_lean": "theorem iter_sliceKer {β : ℝ} (hβ : 0 < β) (m n : ℕ) (s s' : Slice (m + 1)) :\n    HasSum (fun k => (kappa β k * Zβ β) ^ ((m + 1) * (n + 1)) * (chiK k (holonomy s) * chiK k (holonomy s')))\n      (RH.TransferOperator.iter (sliceHaar (m + 1)) (sliceKer (m + 1) β) n (s, s'))\n\ntheorem torusZ_eq_cyclic {β : ℝ} (hβ : 0 < β) (m n : ℕ) :\n    torusZ m n β 0 = RH.TransferOperator.cyclic (sliceHaar (m + 1)) (sliceKer (m + 1) β) (n + 1)\n\ntheorem torusZ_spectrum {β : ℝ} (hβ : 0 < β) (m : ℕ) : ∃ (ι : Type) (_ : Countable ι)\n    (e : HilbertBasis ι ℝ (RH.TransferOperator.L2 (sliceHaar (m + 1)))) (lam : ι → ℝ),\n    (∀ i, RH.TransferOperator.kerOp (sliceHaar (m + 1)) (sliceKer (m + 1) β) (e i) = lam i • e i) ∧\n      ∀ n : ℕ, HasSum (fun i => lam i ^ (n + 2)) (torusZ m (n + 1) β 0)",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ],
+    "imports_built": true,
+    "proof_plan": "iter by induction: comp_apply, product of two absolutely summable character series integrated termwise, ∫ χ_j(hol z) χ_k(hol z) dz = δ_jk (integral_holonomy + char_orthonormal). cyclic_eq_iter, then ∫ χ_k(hol x)² = 1 gives cyclic (n+1) = Σ_k (κ_k Z_β)^{(m+1)(n+1)}; equal to torusZ m n β 0 by HasSum.unique with torusZ_hasSum m n hβ 0 (ZMod.val 0 = 0). Spectrum: hasSum_eigenvalues with hK := sliceKer_symm (Y2-01), rewritten by torusZ_eq_cyclic.",
+    "size": "short",
+    "already_searched": "grep -rn 'torusZ' over all *.lean: uses only in MigdalJoin, ContinuumLimit, LatticeZeta, HeckeLimit, GenusGlue, intake CentreDecay (none with cyclic/kerOp); cyclic used only in Dec23/TransferOperator and OneBox (BoxTorus.siteZ_time, Flux).",
+    "value": "The 2D analog of LatticeTrace.partition_eq_cyclic and transfer_spectrum: Seth's torus integral is the trace of powers of the TransferOperator kernel and Migdal's sum is its spectral sum. Puts the 2D torus inside OneBox's trZ/cyclic objects (Flux.trZ_eq_cyclic)."
+   },
+   "check": {
+    "id": "Y2-03",
+    "verdict": "keep",
+    "reason": "(a) Not in the tree: torusZ is never related to cyclic, iter or kerOp. (b) The signatures match: iter (KernelTrace:37), cyclic (:97, [NeZero (n+1)] automatic), cyclic_eq_iter (:110), hasSum_eigenvalues (:233, ι : Type u with u = 0 since Slice : Type), and torusZ_hasSum m n hβ tw with m n explicit. (c) It is true. torusHaar m n is cylHaar(m+1) n × one closing row, so there are n+1 time rows, (m+1)(n+1) plaquettes and n+1 slices, matching cyclic over ZMod (n+1). Orientation does not matter because the identification is by HasSum.unique on Σ_k (κ_kZ)^{(m+1)(n+1)}. torusZ_spectrum at n+2 uses torusZ_eq_cyclic at n+1."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-04",
+    "title": "Seth's cylinder measure is n steps of the transfer chain: ∫ a(slice 0) b(top) boltz = chainZ (sliceHaar L) (sliceKer L β) n a b; cylZ = ⟪1, Tⁿ 1⟫",
+    "kind": "identification",
+    "joins": "Toy2D's recursive CylConfig/boltz/cylZ/cylNum with RH.TransferOperator.chainZ (KernelChain)",
+    "uses": [
+     {
+      "name": "YMCentre.Toy2D.boltz",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Cylinder.lean:168",
+      "signature": "def boltz (β : ℝ) : (n : ℕ) → CylConfig L n → ℝ | 0, _ => 1 | n + 1, c => boltz β n (cylSplit L c).1 * rowWeight L β (top L n (cylSplit L c).1) (cylSplit L c).2"
+     },
+     {
+      "name": "YMCentre.Toy2D.cylZ",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Cylinder.lean:199",
+      "signature": "def cylZ (β : ℝ) (n : ℕ) : ℝ := ∫ c, boltz L β n c ∂(cylHaar L n)"
+     },
+     {
+      "name": "YMCentre.Toy2D.sliceAt",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Cylinder.lean:125",
+      "signature": "def sliceAt : (n : ℕ) → CylConfig L n → ℕ → Slice L"
+     },
+     {
+      "name": "YMCentre.Toy2D.integral_cyl_succ (template)",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CylinderCorr.lean:30",
+      "signature": "theorem integral_cyl_succ (β : ℝ) (n : ℕ) (A : CylConfig L n → ℝ) (hA : Continuous A) {g : SUN 2 → ℝ} (hg : Continuous g) (hcl : ∀ h P : SUN 2, g (h * P * h⁻¹) = g P) : ∫ p : CylConfig L n × Row L, A p.1 * (rowWeight L β (top L n p.1) p.2 * g (holonomy p.2.2)) ∂((cylHaar L n).prod (rowHaar L)) = ∫ c, A c * rowKernel L β g (holonomy (top L n c)) ∂(cylHaar L n)"
+     },
+     {
+      "name": "RH.TransferOperator.chainZ",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:78",
+      "signature": "noncomputable def chainZ (K : C(X × X, ℝ)) (n : ℕ) (a b : C(X, ℝ)) : ℝ := ∫ u, a (u 0) * b (u (Fin.last n)) * ∏ t : Fin n, K (u t.castSucc, u t.succ) ∂(Measure.pi fun _ : Fin (n + 1) => μ)"
+     },
+     {
+      "name": "RH.TransferOperator.chainZ_zero",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:81",
+      "signature": "theorem chainZ_zero (K : C(X × X, ℝ)) (a b : C(X, ℝ)) : chainZ μ K 0 a b = ∫ x, a x * b x ∂μ"
+     },
+     {
+      "name": "RH.TransferOperator.chainZ_succ",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:90",
+      "signature": "theorem chainZ_succ (K : C(X × X, ℝ)) (n : ℕ) (a b : C(X, ℝ)) : chainZ μ K (n + 1) a b = chainZ μ K n a (act μ K b)"
+     },
+     {
+      "name": "RH.TransferOperator.chainZ_eq_inner",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:134",
+      "signature": "theorem chainZ_eq_inner (K : C(X × X, ℝ)) (n : ℕ) (a b : C(X, ℝ)) : chainZ μ K n a b = inner ℝ (cls μ a) ((kerOp μ K ^ n) (cls μ b))"
+     },
+     {
+      "name": "RH.TransferOperator.act_apply",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:48",
+      "signature": "theorem act_apply (K : C(X × X, ℝ)) (b : C(X, ℝ)) (x : X) : act μ K b x = ∫ y, K (x, y) * b y ∂μ"
+     }
+    ],
+    "proposed_lean": "theorem cyl_eq_chainZ (β : ℝ) (L : ℕ) [NeZero L] (n : ℕ) (a b : C(Slice L, ℝ)) :\n    ∫ c, a (sliceAt L n c 0) * b (top L n c) * boltz L β n c ∂(cylHaar L n) =\n      RH.TransferOperator.chainZ (sliceHaar L) (sliceKer L β) n a b\n\ntheorem cylZ_eq_inner (β : ℝ) (L : ℕ) [NeZero L] (n : ℕ) :\n    cylZ L β n = inner ℝ (RH.TransferOperator.cls (sliceHaar L) 1)\n      ((RH.TransferOperator.kerOp (sliceHaar L) (sliceKer L β) ^ n) (RH.TransferOperator.cls (sliceHaar L) 1))",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ],
+    "imports_built": true,
+    "proof_plan": "Induction on n. n = 0: sliceAt L 0 c 0 = c, top L 0 c = c, boltz 0 = 1, chainZ_zero. n + 1: unfold as in cylNum_succ_of_le (simp only [sliceAt, boltz, cylSplit_prod, if_pos (Nat.zero_le n)]); integral_prod over (cylHaar L n).prod (rowHaar L) (continuity: continuous_boltz, continuous_sliceAt, continuous_top); the row integral ∫ r, rowWeight L β (top c) r * b r.2 ∂((sliceHaar L).prod (sliceHaar L)) equals act (sliceHaar L) (sliceKer L β) b (top c) by integral_prod_symm and act_apply; apply the induction hypothesis at b := act K b and chainZ_succ. cylZ_eq_inner: a = b = 1, chainZ_eq_inner. No character facts are needed (works for every β).",
+    "size": "short",
+    "already_searched": "grep chainZ outside Dec23/TransferOperator: only intake Axioms; grep cylZ/cylNum outside Toy2D: none; SlabWeight.slab_integral is the 4D analog (Vendor/Whole/Dec23/TransferOperator/SlabWeight.lean:310).",
+    "value": "Seth's cylinder correlators (cylZ, cylNum, cylConnGram, the Gram values of toy2D_oneSided) become inner products of powers of one TransferOperator kernel, the same form slab_integral gives in 4D, so 2D and 4D share the chain interface."
+   },
+   "check": {
+    "id": "Y2-04",
+    "verdict": "keep",
+    "reason": "(a) chainZ is used only in Dec23 TransferOperator and intake Axioms, and cylZ/cylNum only in Toy2D. (b) The pieces match: sliceAt L (n+1) c 0 unfolds through if_pos (0 ≤ n) to sliceAt L n c.1 0, top L (n+1) c = c.2.2, boltz_succ holds, and cylZ is defined under [NeZero L]. chainZ_succ adds a step at the last slice, which is exactly the shape of the cylinder recursion (act K b evaluated at top). (c) It is true for every β, and no character facts are needed. cylZ_eq_inner follows from chainZ_eq_inner with a = b = 1."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-20",
+    "title": "A cylinder row is a disc: rowKernel (m+1) β g W = ∫ U, disc β m U · g(U W)",
+    "kind": "identification",
+    "joins": "Toy2D's cylinder row kernel (Fin m-indexed product integral) with GenusGlue's recursively glued disc",
+    "uses": [
+     {
+      "name": "YMCentre.Toy2D.rowKernel",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CylinderRow.lean:32",
+      "signature": "def rowKernel (m : ℕ) (β : ℝ) (g : SUN 2 → ℝ) (W : SUN 2) : ℝ := ∫ Z : Fin m → SUN 2, (∏ x, plaqWeight β (Z x)) * g (holonomy Z * W) ∂(Measure.pi fun _ => sunHaar 2)"
+     },
+     {
+      "name": "YMCentre.Toy2D.integral_pi_succ",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/RowKernel.lean:26",
+      "signature": "theorem integral_pi_succ {m : ℕ} (F : (Fin (m + 1) → SUN 2) → ℝ) (hF : Continuous F) : ∫ Z, F Z ∂(Measure.pi fun _ => sunHaar 2) = ∫ t : Fin m → SUN 2, ∫ a, F (Fin.cons a t) ∂(sunHaar 2) ∂(Measure.pi fun _ => sunHaar 2)"
+     },
+     {
+      "name": "YMCentre.Toy2D.holonomy_succ",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Cylinder.lean:40",
+      "signature": "theorem holonomy_succ {m : ℕ} (s : Fin (m + 1) → SUN 2) : holonomy s = s 0 * holonomy (fun i => s i.succ)"
+     },
+     {
+      "name": "RH.YangMillsTheta.disc",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:167",
+      "signature": "(as in Y2-05)"
+     },
+     {
+      "name": "YMCentre.Toy2D.plaqWeight_conj",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/HaarJunction.lean:76",
+      "signature": "theorem plaqWeight_conj (β : ℝ) (g U : SUN 2) : plaqWeight β (g * U * g⁻¹) = plaqWeight β U"
+     }
+    ],
+    "proposed_lean": "theorem rowKernel_eq_disc {β : ℝ} (hβ : 0 < β) (m : ℕ) {g : SUN 2 → ℝ} (hg : Continuous g) (W : SUN 2) :\n    YMCentre.Toy2D.rowKernel (m + 1) β g W = ∫ U, RH.YangMillsTheta.disc β m U * g (U * W) ∂sunHaar 2",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusGlue"
+    ],
+    "imports_built": true,
+    "proof_plan": "Induction on m. m = 0: one plaquette, holonomy of a one-element row (holonomy_succ). m + 1: integral_pi_succ peels coordinate 0, holonomy_succ, the induction hypothesis inside (with g replaced by V ↦ g (a * V)), Fubini, substitution and plaqWeight_conj to reach disc's recursion ∫ disc β m U * plaqWeight β (U⁻¹ * V).",
+    "size": "short",
+    "already_searched": "grep -rn 'rowKernel' outside Toy2D: none; grep 'disc β' outside GenusGlue: none.",
+    "value": "Two definitions of the m-plaquette convolution are one: the cylinder's row kernel and the disc of the genus-g gluing. rowKernel_chiK and disc_series become one fact, and Toy2D's cylinders join GenusGlue's surfaces."
+   },
+   "check": {
+    "id": "Y2-20",
+    "verdict": "keep",
+    "reason": "(b) rowKernel (CylinderRow.lean:32) is ∫ ∏ w(Z_x)·g(hol Z·W) over Fin m → SUN 2, and disc is the iterated convolution (GenusGlue:167). (c) It is true for every β: m+1 plaquettes give disc β m, which at m = 0 is ∫ w(Z_0) g(Z_0 W) by holonomy_succ. Induction by integral_pi_succ and invariance matches disc's recursion. (a) rowKernel is used nowhere outside Toy2D."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-09",
+    "title": "Seth's 2D gap in TransferOperator form: HasRatio (toyS L hβ) (cHat β 2 ^ L); toy UniformGap shape; the one-sided converter outputs HasRatio",
+    "kind": "tieout",
+    "joins": "Seth's Toy2D.Gap / LogConvexGap (OneSidedGramDecay, discrete_gap_of_oneSided, toyS) with Dec23 RH.TransferOperator.HasRatio",
+    "uses": [
+     {
+      "name": "YMCentre.Toy2D.OneSidedGramDecay",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Gap.lean:39",
+      "signature": "def OneSidedGramDecay (S : E →L[ℝ] E) (Ω : E) (D : Set E) (Δ : ℝ) : Prop := ∀ ψ ∈ D, ∀ δ > 0, ∃ K : ℝ, ∀ T₀ : ℕ, ∃ T₁ ≥ T₀, ∀ t ∈ Set.Icc T₁ (2 * T₁), inner ℝ ψ (S^[t] ψ) - inner ℝ Ω ψ ^ 2 ≤ K * Real.exp (-((Δ - δ) * t))"
+     },
+     {
+      "name": "YMCentre.Toy2D.discrete_gap_of_oneSided",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Gap.lean:53",
+      "signature": "theorem discrete_gap_of_oneSided (Ω : E) {S : E →L[ℝ] E} (hS : ∀ x y : E, inner ℝ (S x) y = inner ℝ x (S y)) (hSΩ : S Ω = Ω) (D : Set E) (hDΩ : ∀ ψ ∈ D, inner ℝ Ω ψ = 0) (hDdense : ∀ φ, inner ℝ Ω φ = 0 → φ ∈ closure D) {Δ : ℝ} (h : OneSidedGramDecay S Ω D Δ) : ∀ (n : ℕ) (φ : E), inner ℝ Ω φ = 0 → ‖S^[n] φ‖ ≤ Real.exp (-Δ * n) * ‖φ‖"
+     },
+     {
+      "name": "YMCentre.Toy2D.toyS",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Gap.lean:91",
+      "signature": "def toyS (L : ℕ) {β : ℝ} (hβ : 0 < β) : Ell2 →L[ℝ] Ell2 := diag (toyLam L β) (abs_toyLam_le L hβ)"
+     },
+     {
+      "name": "YMCentre.Toy2D.toy2D_vacuum_gap_one_unconditional",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Unconditional.lean:41",
+      "signature": "theorem toy2D_vacuum_gap_one_unconditional {β : ℝ} (hβ : 0 < β) (L : ℕ) [NeZero L] (φ : Ell2) (hφ : inner ℝ vacuum φ = 0) : ‖toyS L hβ φ‖ ≤ cHat β 2 ^ L * ‖φ‖"
+     },
+     {
+      "name": "YMCentre.Toy2D.vacuum",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/L2Model.lean:84",
+      "signature": "def vacuum : Ell2 := lp.single 2 0 1"
+     },
+     {
+      "name": "YMCentre.Toy2D.diag_vacuum",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/L2Model.lean:89",
+      "signature": "theorem diag_vacuum (h0 : lam 0 = 1) : diag lam hlam vacuum = vacuum"
+     },
+     {
+      "name": "YMCentre.Toy2D.cHat_two_lt_one",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CHat.lean:47",
+      "signature": "theorem cHat_two_lt_one (hβ : 0 < β) : cHat β 2 < 1"
+     },
+     {
+      "name": "lp.norm_single",
+      "path_line": ".lake/packages/mathlib/Mathlib/Analysis/Normed/Lp/lpSpace.lean:1102",
+      "signature": "protected theorem norm_single (hp : 0 < p) (i : α) (x : E i) : ‖lp.single p i x‖ = ‖x‖"
+     },
+     {
+      "name": "RH.TransferOperator.HasRatio",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelGap.lean:28",
+      "signature": "(as in Y2-02)"
+     }
+    ],
+    "proposed_lean": "theorem hasRatio_of_oneSided {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (Ω : E) (hΩ : ‖Ω‖ = 1)\n    {S : E →L[ℝ] E} (hS : ∀ x y : E, inner ℝ (S x) y = inner ℝ x (S y)) (hSΩ : S Ω = Ω) (D : Set E)\n    (hDΩ : ∀ ψ ∈ D, inner ℝ Ω ψ = 0) (hDdense : ∀ φ, inner ℝ Ω φ = 0 → φ ∈ closure D) {Δ : ℝ}\n    (h : YMCentre.Toy2D.OneSidedGramDecay S Ω D Δ) : RH.TransferOperator.HasRatio S (Real.exp (-Δ))\n\ntheorem toyS_hasRatio {β : ℝ} (hβ : 0 < β) (L : ℕ) [NeZero L] :\n    RH.TransferOperator.HasRatio (YMCentre.Toy2D.toyS L hβ) (YMCentre.Toy2D.cHat β 2 ^ L)\n\ntheorem toy_uniformGap {β : ℝ} (hβ : 0 < β) : ∃ δ : ℝ, 0 < δ ∧ ∀ (L : ℕ) [NeZero L],\n    RH.TransferOperator.HasRatio (YMCentre.Toy2D.toyS L hβ) (Real.exp (-δ))",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.Toy2D.Unconditional",
+     "Vendor.Whole.Dec23.TransferOperator.KernelGap"
+    ],
+    "imports_built": true,
+    "proof_plan": "hasRatio_of_oneSided: ⟨1, Ω, one_pos, hΩ, by rw [one_smul]; exact hSΩ, fun f hf => by simpa using discrete_gap_of_oneSided Ω hS hSΩ D hDΩ hDdense h 1 f hf⟩. toyS_hasRatio: ⟨1, vacuum, one_pos, lp.norm_single (by norm_num) 0 1 with ‖(1:ℝ)‖ = 1, one_smul and diag_vacuum _ _ (by simp [toyLam, cHat_zero hβ]), fun f hf => by simpa using toy2D_vacuum_gap_one_unconditional hβ L f hf⟩. toy_uniformGap: δ := −log (cHat β 2) > 0 (cHat_pos, cHat_two_lt_one), Real.exp_log, HasRatio.mono with pow_le_of_le_one (L ≠ 0).",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'HasRatio' over all *.lean: only Dec23/TransferOperator, Dec23/OneBox, intake Axioms; grep 'discrete_gap_of_oneSided|seq_ratio_le|discrete_gap_of_windows' uses: only Toy2D/Gap.lean and intake copies.",
+    "value": "Seth's 2D gap and the Dec23 4D gap become one notion, and Seth's decisive one-sided interface outputs HasRatio directly, the shape that UniformGap asks for at every side."
+   },
+   "check": {
+    "id": "Y2-09",
+    "verdict": "keep",
+    "reason": "(c) It is true. discrete_gap_of_oneSided at n = 1 with lam = 1 gives HasRatio S (exp(-Δ)). For toyS: diag_vacuum applies because toyLam L β 0 = cHat β 0 ^ L = 1, ‖lp.single 2 0 1‖ = 1 (lp.norm_single), and toy2D_vacuum_gap_one_unconditional supplies the bound with lam = 1. For the uniform gap, δ = -log cHat β 2 > 0 (cHat_pos, cHat_two_lt_one) and cHat β 2^L ≤ cHat β 2 for L ≥ 1. (a) Not in the tree: no HasRatio for toyS. This is a mechanical restatement, and it is correct."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y1-10",
+    "title": "A wrapped plane of the 4D lattice is the 2D lattice torus: its Wilson integral is YMCentre.Toy2D.torusZ (hence Migdal's sum)",
+    "kind": "join",
+    "joins": "StatementsV3.latticeHaar and plaquetteHolonomy (4D) and RH.CubeGlue.planeWord with YMCentre.Toy2D.torusZ and RH.MigdalJoin.migdal_torus (2D torus, Dec18).",
+    "uses": [
+     {
+      "name": "YMCentre.Toy2D.torusZ",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/Torus.lean:63",
+      "signature": "def torusZ (β : ℝ) (tw : ZMod 2) : ℝ := ∫ p, torusWeight m n β tw p ∂(torusHaar m n)"
+     },
+     {
+      "name": "RH.MigdalJoin.migdal_torus",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:61",
+      "signature": "theorem migdal_torus {β : ℝ} (hβ : 0 < β) (m n : ℕ) : YMCentre.Toy2D.torusZ m n β 0 / YMCentre.Toy2D.Zβ β ^ ((m + 1) * (n + 1)) = (wilsonWeights (β / 2) (half_pos hβ)).Z ((m + 1) * (n + 1))"
+     },
+     {
+      "name": "RH.CubeGlue.planeWord",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/LatticeCode.lean:424",
+      "signature": "def planeWord (R : Type) [CommRing R] (q : Pair) (y : LatticeSite L) : Face L → R := fun p => if p.2 = q ∧ ∀ i, i ≠ q.1.1 → i ≠ q.1.2 → p.1 i = y i then 1 else 0"
+     },
+     {
+      "name": "StatementsV3.plaquetteHolonomy",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:258",
+      "signature": "def plaquetteHolonomy {N L : ℕ} (U : LatticeConfig N L) (x : LatticeSite L) (μ ν : Fin 4) : SUN N := U x μ * U (latticeShift x μ) ν * (U (latticeShift x ν) μ)⁻¹ * (U x ν)⁻¹"
+     }
+    ],
+    "proposed_lean": "theorem plane_torus {L : ℕ} [NeZero L] (q : RH.CubeGlue.Pair) (y : LatticeSite L) {β : ℝ} (tw : ZMod 2) :\n    ∫ U, ∏ p ∈ Finset.univ.filter (fun p : Face L => RH.CubeGlue.planeWord ℤ q y p = 1),\n        plaqWeight β ((if p = (y, q) then negOne ^ tw.val else 1) * RH.CubeGlue.hol U p) ∂latticeHaar 2 L\n      = YMCentre.Toy2D.torusZ (L - 1) (L - 1) β tw",
+    "imports": [
+     "Vendor.Whole.Dec23.CubeGlue.LatticeCode",
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin"
+    ],
+    "imports_built": true,
+    "proof_plan": "The integrand depends only on the 2L² links in directions q.1, q.2 at sites of the plane. Integrate out the other links: the marginal of the product Haar measure on a subset of coordinates is the product Haar measure (Measure.pi marginal, as in integral_fintype_prod_eq_prod usage). Map the plane's links to TorusConfig (L−1)(L−1) = CylConfig × Slice by reindexing (cylinder slices and closing row) and check that plaq/closePlaq match plaquetteHolonomy and that twistAt sits at one face. Then migdal_torus follows.",
+    "size": "substantial",
+    "already_searched": "grep 'torusZ|torusConfig|TorusConfig' outside Seth/YMCentre/Toy2D and MigdalJoin: none in Dec23/CubeGlue or TransferOperator. planeWord is used only inside LatticeCode.",
+    "value": "Embeds the record's 2D torus theory (Migdal's expansion, lattice_torus_P_le) in the 4D Wilson lattice as its wrapped planes, the same planes LatticeCode's faceCode is generated by. No new mathematics, but about 250 lines of reindexing."
+   },
+   "check": {
+    "id": "Y1-10",
+    "verdict": "keep",
+    "reason": "Plausibly true and not proved: torusZ/TorusConfig appear only in Toy2D, MigdalJoin and Dec22 YangMillsTheta. The integrand reads only the 2L² links of the plane, the other links integrate to 1, and the plane is the periodic L×L lattice. Toy2D's plaquette s_x u_{x+1} s'_x⁻¹ u_x⁻¹ (Cylinder.lean:152) is a plaquetteHolonomy up to orientation. plaqWeight is conjugation- and inverse-invariant, and with −1 central so is the twisted weight. Moving the twist from face (y,q) to the closing plaquette 'last' is a change of variables. As the reviewer says, this is substantial: CylConfig is defined by recursion on n (Cylinder.lean:72), so the reindexing is an induction. TorusConfig (L−1)(L−1) needs L = l+1 obtained first. The L = 1 and L = 2 cases (plaquettes wrapping onto themselves) were not checked against Cylinder's conventions; add hL : 2 ≤ L if they disagree. Do not open RH.TransferOperator here (sliceHaar and plaq clash)."
+   },
+   "slice": "Y1-4d-lattice"
+  }
+ ],
+ "checker_missed_notes": {
+  "Y2-2d-surfaces": "1) The Ell2 toy and the genuine operator are never joined. j ↦ χ_{2j}∘hol is an isometry Ell2 → L²(Slice L) that intertwines toyS L hβ with Z_β^{-L}·kerOp(sliceKer L β) on the centre-even sector (Toy2D/L2Model.lean diag/vacuum, Gap.lean:91). Y2-02's prose says this but no candidate states it. 2) There is no genus-g SO(3) sector: (genusZ β g n 0 + genusZ β g n 1)/2 and its limit (ymGenus g + ymGenusTwisted g)/2, the genus-g analogue of Y2-15. GenusGlue has tendsto_genus and tendsto_genus_twisted, and HartnollAdelic/SO3Torus covers only the torus. 3) The Hecke angle-law torus WilsonTorus.heckeWeights (SO(3)-like, even j, q = 1/(3q)) is not compared with edgeWeights (Y2-11), with ymTorusSO3, or with any continuum limit. 4) Lee–Yang through Y2-06 is not stated: once the SU(2) chain on ZMod T is the sphere, su2_leeYang gives a zero-location theorem for the sphere partition function with a link field. 5) Seth's unbuilt intake/raw/plans_2026-12-18/seth_wilson_notes/ym_branch_a85548f47b/lean/src/YMCentre/Toy2D/CentreDecay.lean has two-sided torus flux-sector bounds (torusZe_flux_bounds, torusZ_twist_decay at rate -log cHat β 1). It imports the missing YMCentre.Toy2D.CentreStrict; it bears on Y2-07 and Y2-15, and the 2D analogue of OneBox's fluxFrac/boxDefect is not stated. 6) Name collisions if all candidates go in one RH.Stitch2D module that opens both namespaces: sliceHaar and plaq (RH.TransferOperator vs YMCentre.Toy2D), sliceAt (RH.RotorLeeYang vs Toy2D), negOne (RH.OneBox vs YMIRBasin, needed by genusZ and chiK_negOne_mul). 7) The 2D analogue of MigdalJoin.lattice_torus_P_le / TorusTwoD.P, the time defect, is not stated against OneBox's boxDefect form. 8) Y2-16 could reuse WilsonLoops.tension k β := -log decayRatio k β (WilsonLoops.lean:242), which has no limit theorem in the tree."
+ }
+}

@@ -1,0 +1,96 @@
+{
+ "unit": "rh_window_tower",
+ "folder": "WindowTowerCorrection",
+ "module_dir": "Vendor/Whole/Dec24/WindowTowerCorrection",
+ "intake_dir": "intake/raw/plans_2026-12-24/rh_window_tower",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "R1-21",
+    "title": "Correction: the open stub Theorems/Thm_RH_NaturalHodgeWiring_windowRealisation_tower.lean ('by sorry') is false; the tree proves its negation",
+    "kind": "correction",
+    "joins": "The natural-Hodge route's open input with its refutation, RH.RealisationNoGo.windowRealisation_tower_false (Fricke visibility). The tree also has RH.Connections.WindowTower.not_windowRealisation_tower (Vendor/Whole/Nov08/WindowTowerRefuted.lean:240).",
+    "uses": [
+     {
+      "name": "RH.NaturalHodgeWiring.windowRealisation_tower",
+      "path_line": "Theorems/Thm_RH_NaturalHodgeWiring_windowRealisation_tower.lean:17",
+      "signature": "theorem windowRealisation_tower : windowRealisation_tower_statement := by sorry"
+     },
+     {
+      "name": "RH.RealisationNoGo.windowRealisation_tower_false",
+      "path_line": "Vendor/Whole/Nov07/RealisationNoGo.lean:489",
+      "signature": "theorem windowRealisation_tower_false : ¬ windowRealisation_tower_statement"
+     },
+     {
+      "name": "RH.NaturalHodgeWiring.windowRealisation_tower_statement",
+      "path_line": "Definitions/Def_RH_NaturalHodgeWiring.lean:446",
+      "signature": "def windowRealisation_tower_statement : Prop := Nonempty WindowRealisationTower"
+     }
+    ],
+    "proposed_lean": "-- replace the stub's statement by its negation, closed by the refutation:\ntheorem RH.NaturalHodgeWiring.windowRealisation_tower : ¬ windowRealisation_tower_statement := by\n  p2m_exact_reverting @P2MW.S_RH_NaturalHodgeWiring_windowRealisation_tower.solution\n-- Solutions/S_RH_NaturalHodgeWiring_windowRealisation_tower.lean: `theorem solution : ¬ RH.NaturalHodgeWiring.windowRealisation_tower_statement := RH.RealisationNoGo.windowRealisation_tower_false`\n-- (or move the node to Refutations/ and delete the sorry stub)",
+    "imports": [
+     "Vendor.Whole.Nov07.RealisationNoGo",
+     "Definitions.Def_RH_NaturalHodgeWiring"
+    ],
+    "imports_built": true,
+    "proof_plan": "Change the stub's statement to its negation (or move it to Refutations/), add the one-line Solution, and add a dag/transfer.yaml row. TieOut.lean:241 imports the stub but never uses the constant (grep finds no reference in the body). This needs Tom's word, since Prove2me nodes are filed only on his word.",
+    "size": "mechanical",
+    "already_searched": "grep -l real 'sorry' (non-comment) in Theorems/*.lean: 6 files (cusp_bound_all only in its docstring), 5 open. grep 'windowRealisation_tower' over Vendor, Theorems, Definitions and Solutions: the refutations above and the door riemannHypothesis_of_windowRealisation_tower. Refutations/ holds only README.md.",
+    "value": "Removes a false open statement from the DAG. It is one of only 5 real sorry stubs left in Theorems."
+   },
+   "check": {
+    "id": "R1-21",
+    "verdict": "keep",
+    "reason": "Confirmed. Theorems/Thm_RH_NaturalHodgeWiring_windowRealisation_tower.lean:17 is `by sorry` on windowRealisation_tower_statement. The same Prop is refuted twice: RH.RealisationNoGo.windowRealisation_tower_false (Vendor/Whole/Nov07/RealisationNoGo.lean:489, through frickeVisible) and RH.Connections.WindowTower.not_windowRealisation_tower (Vendor/Whole/Nov08/WindowTowerRefuted.lean:240). No built theorem uses the sorry constant; TieOut.lean:241 only imports it. The correction is right. It changes a Prove2me node statement and its Solution, with a transfer.yaml row, so it needs Tom's word, as the candidate says."
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R2-12",
+    "title": "Correction: the false open statement windowRealisation_tower restated as its refutation",
+    "kind": "correction",
+    "joins": "The open statement RH.NaturalHodgeWiring.windowRealisation_tower (sorry, Theorems/) with the built refutation RH.RealisationNoGo.windowRealisation_tower_false (Vendor/Whole/Nov07).",
+    "uses": [
+     {
+      "name": "RH.NaturalHodgeWiring.windowRealisation_tower (open, false)",
+      "path_line": "Theorems/Thm_RH_NaturalHodgeWiring_windowRealisation_tower.lean:17",
+      "signature": "theorem windowRealisation_tower : windowRealisation_tower_statement := by sorry"
+     },
+     {
+      "name": "RH.NaturalHodgeWiring.windowRealisation_tower_statement",
+      "path_line": "Definitions/Def_RH_NaturalHodgeWiring.lean:446",
+      "signature": "def windowRealisation_tower_statement : Prop := Nonempty WindowRealisationTower"
+     },
+     {
+      "name": "RH.RealisationNoGo.windowRealisation_tower_false",
+      "path_line": "Vendor/Whole/Nov07/RealisationNoGo.lean:489",
+      "signature": "theorem windowRealisation_tower_false : ¬ windowRealisation_tower_statement := not_windowRealisation_tower frickeVisible"
+     },
+     {
+      "name": "RH.NaturalHodgeWiring.riemannHypothesis_of_windowRealisation_tower",
+      "path_line": "Theorems/Thm_RH_NaturalHodgeWiring_riemannHypothesis_of_windowRealisation_tower.lean:20",
+      "signature": "theorem riemannHypothesis_of_windowRealisation_tower (h : windowRealisation_tower_statement) : …"
+     }
+    ],
+    "proposed_lean": "-- Theorems/Thm_RH_NaturalHodgeWiring_windowRealisation_tower.lean, corrected statement:\nnamespace RH.NaturalHodgeWiring\n/-- No window realisation on a tower of Brandt levels exists: the Hecke and Fricke conditions together force the Weil\nform to vanish on the Fricke defect `heckeW_p g − g`, which it sees. Proof path: the natural Hodge route; its open\ninput is false, so the route's door `riemannHypothesis_of_windowRealisation_tower` is vacuous. -/\ntheorem windowRealisation_tower : ¬ windowRealisation_tower_statement := by\n  p2m_exact_reverting @P2MW.S_RH_NaturalHodgeWiring_windowRealisation_tower.solution\nend RH.NaturalHodgeWiring\n-- Solutions/S_RH_NaturalHodgeWiring_windowRealisation_tower.lean (unit-17 form, pointing at the Vendor theorem):\n-- theorem P2MW.S_RH_NaturalHodgeWiring_windowRealisation_tower.solution : ¬ RH.NaturalHodgeWiring.windowRealisation_tower_statement :=\n--   RH.RealisationNoGo.windowRealisation_tower_false",
+    "imports": [
+     "Vendor.Whole.Nov07.RealisationNoGo",
+     "Definitions.Def_RH_NaturalHodgeWiring"
+    ],
+    "imports_built": true,
+    "proof_plan": "Change the statement to its negation and point the generated Solution at the Vendor theorem. Add the dag/transfer.yaml row, regenerate ROUTES to 4 open statements, and update STATE §6. Refutations/ is not a lake lib (lakefile has no Refutations target, and adding one needs Tom's yes), so the correction goes in Theorems/. Nothing uses the theorem name: Theorems.lean and Vendor/Dec13/TieOut.lean only import the module.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'windowRealisation_tower_statement' over every .lean: the definition, the sorry statement, the door, the two built refutations (RealisationNoGo.lean:104/489; Vendor/Whole/Nov08/WindowTowerRefuted.lean not_windowRealisation_tower) and intake copies. grep in Vendor/Dec13/TieOut.lean for the theorem name: imported only, not used.",
+    "value": "Removes a false statement from the 5 open statements. The record then says, in Lean, that the natural Hodge route's input is refuted, which dag/STATE.md §6 now only says in prose."
+   },
+   "check": {
+    "id": "R2-12",
+    "verdict": "keep",
+    "reason": "windowRealisation_tower_false : ¬ windowRealisation_tower_statement is at RealisationNoGo.lean:489, namespace RH.RealisationNoGo. The file has no sorry and its olean is built. RealisationNoGo imports Definitions.Def_RH_NaturalHodgeWiring and other Theorems nodes, but not this node, so the Theorems → Solution → Vendor import adds no cycle. Vendor/Dec13/TieOut.lean:241 only imports the module. No declaration uses the theorem name. dag/STATE.md §6 (lines 491-493) already says it is false. Refutations/ is not a lake_lib (lakefile has P2M, Certificates, Vendor, Definitions, GrhCompact, OAIPort, AlpogeZeros*, OpenaiYmPort, Theorems, Solutions). Refutations/README.md's 'a refuted node stays in Theorems/ (frozen)' predates CLAUDE.md's no-freezing rule, which wins here. Give the new Solution its dag/transfer.yaml row."
+   },
+   "slice": "R2-open-statements"
+  }
+ ],
+ "checker_missed_notes": {}
+}

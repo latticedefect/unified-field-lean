@@ -1,0 +1,361 @@
+{
+ "unit": "x_icosian",
+ "folder": "IcosianStitch",
+ "module_dir": "Vendor/Whole/Dec24/IcosianStitch",
+ "intake_dir": "intake/raw/plans_2026-12-24/x_icosian",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "X1-15",
+    "title": "The generic icosian level at 31, 41, 61 is the computed one: IcoLevel.family ≅ fam31/fam41/fam61 up to the mass scale, so L.family.Ramanujan holds there",
+    "kind": "discharge",
+    "joins": "QueensKerr IcosianLevels (IcoLevel R, the operator at 3 on unimodular vectors of R² for any ring; its gap takes L.family.Ramanujan as a named input) ↔ QueensKerr IcosianHecke (lv31/lv41/lv61 kernel-checked on P¹(𝔽_p), fam31/41/61 with ramanujan31/41/61). The QueensKerr NOTES list this as 'Not done: That the generic family at 31, 41, 61 is fam31, fam41, fam61'.",
+    "uses": [
+     {
+      "name": "RH.QueensKerr.IcoLevel / levels_computed / exists_fieldLevel",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean:283,468,424",
+      "signature": "structure IcoLevel (R : Type) [CommRing R] where r : R; hr : r * r = r + 1; two : IsUnit (2 : R); three : IsUnit (3 : R); split : QuaternionAlgebra.Basis (Matrix (Fin 2) (Fin 2) R) (-1 : R) 0 (-1); theorem levels_computed : (∃ L : IcoLevel (ZMod 31), L.r = 13) ∧ (∃ L : IcoLevel (ZMod 41), L.r = 7) ∧ ∃ L : IcoLevel (ZMod 61), L.r = 18"
+     },
+     {
+      "name": "RH.QueensKerr.fam31 / ramanujan31 / lv31_orbits / lv31_counts",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianHecke.lean:151,223,137,142",
+      "signature": "def fam31 : HalfStepFamily (Fin 2) where ...; theorem ramanujan31 : fam31.Ramanujan; theorem lv31_counts : lv31.countsAgree [[7, 3], [5, 5]] = true := by decide +kernel"
+     },
+     {
+      "name": "YangMills.HalfStepFamily.Ramanujan",
+      "path_line": "Definitions/Def_U64_LatticeClasses.lean:209",
+      "signature": "def Ramanujan : Prop := ∀ u : ι → ℝ, (∑ i, F.mass i * u i = 0) → ∑ i, F.mass i * (∑ j, (F.count i j : ℝ) * u j) ^ 2 ≤ 4 * (F.q : ℝ) * ∑ i, F.mass i * u i ^ 2"
+     }
+    ],
+    "proposed_lean": "namespace RH.QueensKerr\n\ntheorem ramanujan_congr {ι κ : Type} [Fintype ι] [Fintype κ] (F : HalfStepFamily ι) (G : HalfStepFamily κ) (e : ι ≃ κ)\n    (hq : F.q = G.q) (hc : ∀ i j, F.count i j = G.count (e i) (e j)) {c : ℝ} (hc0 : 0 < c)\n    (hm : ∀ i, F.mass i = c * G.mass (e i)) : G.Ramanujan → F.Ramanujan\n\ntheorem level31 : ∃ L : IcoLevel (ZMod 31), L.r = 13 ∧ ∃ e : L.steps.Cls ≃ Fin 2,\n    (∀ i j, L.family.count i j = fam31.count (e i) (e j)) ∧ ∀ i, L.family.mass i = 30 * fam31.mass (e i)\ntheorem ramanujan_level31 : ∃ L : IcoLevel (ZMod 31), L.r = 13 ∧ L.family.Ramanujan\n-- and the same at 41 (r = 7) and 61 (r = 18)\nend RH.QueensKerr",
+    "imports": [
+     "Vendor.Whole.Dec23.QueensKerr.IcosianLevels"
+    ],
+    "imports_built": true,
+    "proof_plan": "ramanujan_congr: reindex the sums by e (Fintype.sum_equiv); both sides scale by c. level31: take the level from exists_fieldLevel at ZMod 31 with the splitting j = [[a,b],[b,−a]] and a² + b² = −1. Choose a = 4, b = 13, matching lv31's (ja, jb) = (4, 13), so that red agrees with IcosianHecke.Level.red. Map Uni(ZMod 31) to P¹(𝔽_31), the vector up to scalars. The scalars sU c lie in the generated subgroup (HalfSteps.S contains them), so Cls is the quotient of P¹ by the 120 units, and that is lv31.cls (lv31_orbits: invariant and transitive). Counts: cnt on vectors equals the P¹ counts of lv31_counts, because the neighbour action commutes with scalars. Sizes: each P¹ point has |(ZMod 31)^×| = 30 vectors. The decidable checks can be done by decide +kernel on 32 points, not on 960 vectors.",
+    "size": "substantial",
+    "already_searched": "grep fam31|ramanujan31 across the tree: used only in IcosianHecke (gap31) and nowhere with IcoLevel. IcoLevel.family.Ramanujan is proved at no level; it is the named input of IcoLevel.gap, gap_of_curve and ramanujan_of_curve (IcosianCurve). QueensKerr NOTES 'Not done' list.",
+    "value": "Discharges the named input of the every-level icosian gap at three levels. The generic Dec23 construction then specialises to the kernel-checked tables. X1-01, X1-07 and X1-12 become unconditional there, and the LMFDB matches of the NOTES table (2.2.5.1-31.1-a etc.) are attached to the generic family."
+   },
+   "check": {
+    "id": "X1-15",
+    "verdict": "keep",
+    "reason": "True, and not done: queens_kerr NOTES:318 lists it under 'Not done', and fam31/lv31 are used only in IcosianHecke. lv31 = ⟨31, 13, 4, 13, …⟩. Its Level.red is the same splitting as IcoLevel: i ↦ [[0,−1],[1,0]], j ↦ [[ja,jb],[jb,−ja]], k = ij = [[−b,a],[a,b]], entries identical, up to the scalar 2 that red's halving removes. Both act on columns: Uni's smul is M *ᵥ v, Level.act is Möbius on (k, 1). nbrAt/unitAt are nbr.getD/units.getD of the same lists. Cls holds the closure of the units and all scalars, so classes are full fibres over the P¹ orbits, of sizes 20·30 and 12·30, and HalfSteps.family.mass = size, so mass = 30·size31 = 30·fam31.mass. ramanujan_congr is right as stated. One correction to the plan: exists_fieldLevel picks (a, b) by `obtain … CharP.sq_add_sq` and cannot be pinned to (4, 13). Build the IcoLevel (ZMod 31) by hand with j = !![4, 13; 13, −4] (16 + 169 = 185 ≡ −1 mod 31) and r = 13. The ∃-form gives Ramanujan for that one level only; other splittings need Skolem–Noether conjugacy.",
+    "corrected_lean": "",
+    "corrected_imports": []
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "R2-16",
+    "title": "The generic icosian family at levels 31, 41, 61 is the computed family, so its Ramanujan bound and gap are proved there",
+    "kind": "join",
+    "joins": "QueensKerr's IcoLevel.family (every level, Uni R orbits, built today) with IcosianHecke's fam31, fam41 and fam61 (P¹ points, Ramanujan proved). The NOTES list 'That the generic family at 31, 41, 61 is fam31, fam41, fam61' as not done.",
+    "uses": [
+     {
+      "name": "RH.QueensKerr.IcoLevel.family",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean:397",
+      "signature": "noncomputable def family [Finite R] : HalfStepFamily L.steps.Cls := L.steps.family"
+     },
+     {
+      "name": "HalfSteps.family",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean:142",
+      "signature": "noncomputable def family [Fintype X] : HalfStepFamily D.Cls where q := q; count i j := D.cnt i.out j; mass i := D.size i; …"
+     },
+     {
+      "name": "fam31",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianHecke.lean:151",
+      "signature": "def fam31 : HalfStepFamily (Fin 2) where q := 9; count := T31; mass := size31; …"
+     },
+     {
+      "name": "ramanujan31",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianHecke.lean:223",
+      "signature": "theorem ramanujan31 : fam31.Ramanujan"
+     },
+     {
+      "name": "IcoLevel.gap",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean:406",
+      "signature": "theorem gap [Finite R] (hR : L.family.Ramanujan) {v : L.steps.Cls → ℝ} {lam : ℝ} (hv : ∀ i, ∑ j, (L.family.count i j : ℝ) * v j = lam * v i) (hperp : ∑ i, L.family.mass i * v i = 0) (hne : v ≠ 0) : (∃ θ : ℝ, lam = 6 * Real.cos θ) ∧ 2 * √(L.family.q : ℝ) * (Real.cosh (touch ((L.family.q : ℝ) + 1)) - 1) ≤ …"
+     },
+     {
+      "name": "YangMills.HalfStepFamily.Ramanujan",
+      "path_line": "Definitions/Def_U64_LatticeClasses.lean:209",
+      "signature": "def Ramanujan : Prop := ∀ u : ι → ℝ, (∑ i, F.mass i * u i = 0) → ∑ i, F.mass i * (∑ j, (F.count i j : ℝ) * u j) ^ 2 ≤ 4 * (F.q : ℝ) * ∑ i, F.mass i * u i ^ 2"
+     },
+     {
+      "name": "levels_computed",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean:468",
+      "signature": "theorem levels_computed : (∃ L : IcoLevel (ZMod 31), L.r = 13) ∧ (∃ L : IcoLevel (ZMod 41), L.r = 7) ∧ ∃ L : IcoLevel (ZMod 61), L.r = 18"
+     }
+    ],
+    "proposed_lean": "namespace RH.QueensKerr\n/-- Ramanujan transfers along a reindexing that keeps the counts and scales the masses. -/\ntheorem HalfStepFamily.ramanujan_of_equiv {ι κ : Type*} [Fintype ι] [Fintype κ] (F : YangMills.HalfStepFamily ι)\n    (G : YangMills.HalfStepFamily κ) (e : ι ≃ κ) (hq : F.q = G.q) (hc : ∀ i j, F.count i j = G.count (e i) (e j))\n    (c : ℝ) (hc0 : 0 < c) (hm : ∀ i, F.mass i = c * G.mass (e i)) (hG : G.Ramanujan) : F.Ramanujan := sorry\n\ntheorem ramanujan_level31 (L : IcoLevel (ZMod 31)) (hr : L.r = 13) : L.family.Ramanujan := sorry  -- and 41, 61\nend RH.QueensKerr",
+    "imports": [
+     "Vendor.Whole.Dec23.QueensKerr.IcosianLevels",
+     "Vendor.Whole.Dec23.QueensKerr.IcosianHecke"
+    ],
+    "imports_built": true,
+    "proof_plan": "1. ramanujan_of_equiv: substitute u = v ∘ e, Equiv.sum_comp, factor c. This step is short.\n2. For L over ZMod 31 with the splitting of levels_computed: build L.steps.Cls ≃ Fin 2 from the explicit orbit table lv31.cls (IcosianHecke.lean:131), lifted from P¹ points to unimodular vectors through the scalars. Compare cnt with T31 via lv31_counts, and size with |𝔽_31^×| · size31 (c = 30).\nThe obstacle is the Quotient of orbitRel (Subgroup.closure S): decidability of the class map has to be supplied through the explicit invariant `lv31.invariant` and transitivity witnesses. The splitting `L.split` must also match lv31's (ja, jb) = (4, 13), so the theorem may need to be stated for that specific L.",
+    "size": "substantial",
+    "already_searched": "grep -rn 'fam31\\|ramanujan31' over Vendor: only IcosianHecke.lean; grep 'IcoLevel.*family.*Ramanujan' and 'family.Ramanujan' in QueensKerr: only gap's hypothesis and IcosianCurve's ramanujan_of_curve (which needs Eichler–Shimura). No reindexing lemma for HalfStepFamily.Ramanujan in the tree (grep 'ramanujan_of_equiv\\|Ramanujan.*reindex').",
+    "value": "Joins today's every-level icosian Hecke operator to its kernel-checked levels. IcoLevel.gap then holds unconditionally at the three levels with matter, where the operator at 3 rotates the cell by arccos(1/3) and arccos(−2/3)."
+   },
+   "check": {
+    "id": "R2-16",
+    "verdict": "keep",
+    "reason": "True. The family's mass is the count of unimodular vectors, which is 30 times the P¹ orbit size over 𝔽_31, and the counts are the P¹ counts T31. ramanujan_of_equiv is a correct, short lemma: the constraint and both sides scale by c > 0 under reindexing. fam31/41/61 and ramanujan31/41/61 are in IcosianHecke.lean:151-223. IcoLevel.family/gap are at IcosianLevels.lean:397/406. No reindexing lemma exists. The statement for an arbitrary L : IcoLevel (ZMod 31) with L.r = 13 is still true, because any two splittings of (−1, −1) ⊗ 𝔽_31 are conjugate (Skolem–Noether) and conjugation carries classes to classes. But that needs a conjugation-invariance lemma for IcoLevel.steps, not just the lv31 tables. The fallback, stating it for one explicit L built from lv31's J = [[4, 13], [13, −4]], is weaker but provable by the tables. QueensKerr is committed and built."
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "X1-01",
+    "title": "Icosian operator at 3: Satake exponents on the line (PairWithin 9) and Ramanujan carried up the cyclotomic Z5-tower at the inert prime 3",
+    "kind": "join",
+    "joins": "QueensKerr IcoLevel.family (Dec23, every icosian level, q = 9) ↔ Nov21 RH.IcosianTower (Iwasawa tower: dk rungs, two_order/two_inert) ↔ RH.BoundGivesHeat.PairWithin / RH.PinnedReading.satake_on_line, the predicate rh_iff_pairsWithin puts on ζ's zeros. IcosianCurve's docstring says the family bound 'is PairWithin q on the family's Satake exponents'. No theorem in the tree says this; this would prove it.",
+    "uses": [
+     {
+      "name": "RH.QueensKerr.IcoLevel.gap",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean:406",
+      "signature": "theorem gap [Finite R] (hR : L.family.Ramanujan) {v : L.steps.Cls → ℝ} {lam : ℝ} (hv : ∀ i, ∑ j, (L.family.count i j : ℝ) * v j = lam * v i) (hperp : ∑ i, L.family.mass i * v i = 0) (hne : v ≠ 0) : (∃ θ : ℝ, lam = 6 * Real.cos θ) ∧ ... ∧ ... = 4"
+     },
+     {
+      "name": "RH.QueensKerr.IcoLevel.family_q",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean:399",
+      "signature": "theorem family_q [Finite R] : L.family.q = 9 := rfl"
+     },
+     {
+      "name": "RH.FLTRamanujan.Levels.lam_sq_le_of_ramanujan_vendored",
+      "path_line": "Vendor/Nov19/FLTRamanujanLevels.lean:294",
+      "signature": "theorem lam_sq_le_of_ramanujan_vendored {ι : Type*} [Fintype ι] (F : YangMills.HalfStepFamily ι) (hram : F.Ramanujan) (v : ι → ℝ) (lam : ℝ) (hv : ∀ a, ∑ b, (F.count a b : ℝ) * v b = lam * v a) (hperp : ∑ a, F.mass a * v a = 0) (hne : v ≠ 0) : lam ^ 2 ≤ 4 * F.q"
+     },
+     {
+      "name": "RH.IcosianTower.dk_sq_le",
+      "path_line": "Vendor/Whole/Nov21/IcosianTower/IcosianTower.lean:274",
+      "signature": "theorem dk_sq_le (lam q : ℝ) (hq : 0 < q) (h : lam ^ 2 ≤ 4 * q) (x : ℕ) : dk lam q x ^ 2 ≤ 4 * q ^ x"
+     },
+     {
+      "name": "RH.IcosianTower.two_order / two_inert / v5_sixteen / v5_four",
+      "path_line": "Vendor/Whole/Nov21/IcosianTower/IcosianTower.lean:132,163,92,100",
+      "signature": "theorem two_order (n : ℕ) : orderOf (2 : ZMod (5 ^ (n + 1))) = 4 * 5 ^ n; theorem two_inert (n k : ℕ) (hk : 0 < k) (hk' : k < 2 * 5 ^ n) : (2 : ZMod (5 ^ (n + 1))) ^ k ≠ 1 ∧ (2 : ZMod (5 ^ (n + 1))) ^ k ≠ -1"
+     },
+     {
+      "name": "RH.BoundGivesHeat.heckePair / PairWithin",
+      "path_line": "Vendor/Whole/Nov19/BoundGivesHeat.lean:521,579",
+      "signature": "def heckePair (q : ℕ) (ρ : ℂ) : ℂ := (q : ℂ) ^ ρ + (q : ℂ) ^ (1 - ρ); def PairWithin (q : ℕ) (ρ : ℂ) : Prop := Complex.normSq (heckePair q ρ) ≤ 4 * q"
+     },
+     {
+      "name": "RH.PinnedReading.satake_on_line",
+      "path_line": "Vendor/Whole/Nov19/PinnedReading.lean:318",
+      "signature": "theorem satake_on_line {q : ℕ} (hq : q.Prime) (ρ : ℂ) (μ : ℝ) (hμ : |μ| ≤ 2 * Real.sqrt q) (h : RH.BoundGivesHeat.heckePair q ρ = μ) : ρ.re = 1 / 2"
+     },
+     {
+      "name": "RH.TowerDilation.heckePair_layer",
+      "path_line": "Vendor/Whole/Nov21/IcosianTower/TowerDilation.lean:55",
+      "signature": "theorem heckePair_layer (ρ : ℂ) (n : ℕ) : heckePair (layerNorm n) ρ = RH.IcosianTower.dk (heckePair 2 ρ) (2 : ℂ) (2 * 5 ^ n)"
+     }
+    ],
+    "proposed_lean": "namespace RH.IcosianSatake\nopen RH.QueensKerr\n\ntheorem lam_sq_le {R : Type} [CommRing R] [Finite R] (L : IcoLevel R) (hR : L.family.Ramanujan)\n    {v : L.steps.Cls → ℝ} {lam : ℝ} (hv : ∀ i, ∑ j, (L.family.count i j : ℝ) * v j = lam * v i)\n    (hperp : ∑ i, L.family.mass i * v i = 0) (hne : v ≠ 0) : lam ^ 2 ≤ 36\n\n/-- satake_on_line with `1 < q` in place of `q.Prime` (its proof uses only `0 < log q`). -/\ntheorem satake_on_line' {q : ℕ} (hq : 1 < q) (ρ : ℂ) (μ : ℝ) (hμ : |μ| ≤ 2 * Real.sqrt q)\n    (h : RH.BoundGivesHeat.heckePair q ρ = μ) : ρ.re = 1 / 2\n\ntheorem icosian_satake {R : Type} [CommRing R] [Finite R] (L : IcoLevel R) (hR : L.family.Ramanujan)\n    {v lam} (hv) (hperp) (hne) {ρ : ℂ} (hρ : RH.BoundGivesHeat.heckePair 9 ρ = lam) :\n    RH.BoundGivesHeat.PairWithin 9 ρ ∧ ρ.re = 1 / 2\n\ntheorem three_order (n : ℕ) : orderOf (3 : ZMod (5 ^ (n + 1))) = 4 * 5 ^ n\ntheorem three_inert (n k : ℕ) (hk : 0 < k) (hk' : k < 2 * 5 ^ n) :\n    (3 : ZMod (5 ^ (n + 1))) ^ k ≠ 1 ∧ (3 : ZMod (5 ^ (n + 1))) ^ k ≠ -1\n\n/-- Ramanujan at the prime above 3 of every layer (norm 9^(5^n)) for the icosian eigenvalue. -/\ntheorem icosian_tower_three {R : Type} [CommRing R] [Finite R] (L : IcoLevel R) (hR : L.family.Ramanujan)\n    {v lam} (hv) (hperp) (hne) (n : ℕ) :\n    RH.IcosianTower.dk lam 9 (5 ^ n) ^ 2 ≤ 4 * 9 ^ (5 ^ n)\nend RH.IcosianSatake",
+    "imports": [
+     "Vendor.Whole.Dec23.QueensKerr.IcosianLevels",
+     "Vendor.Whole.Nov21.IcosianTower.IcosianTower",
+     "Vendor.Whole.Nov21.IcosianTower.TowerDilation",
+     "Vendor.Nov19.FLTRamanujanLevels",
+     "Vendor.Whole.Nov19.PinnedReading",
+     "Vendor.Whole.Nov19.BoundGivesHeat"
+    ],
+    "imports_built": true,
+    "proof_plan": "lam_sq_le: lam_sq_le_of_ramanujan_vendored L.family hR v lam hv hperp hne, then rw [family_q] and norm_num. satake_on_line': copy the body of PinnedReading.satake_on_line with hq0 := by omega and hL := Real.log_pos (by exact_mod_cast hq). It also uses PinnedReading.im_heckePair and BoundGivesHeat.normSq_heckePair, which take 0 < q. icosian_satake: PairWithin is normSq (lam : ℂ) = lam^2 ≤ 36 = 4*9 by Complex.normSq_ofReal; Re ρ = 1/2 from satake_on_line' with |lam| ≤ 6 = 2√9, by Real.abs_le_sqrt from lam_sq_le. three_order and three_inert: the proofs of two_order and two_inert with 3 for 2. The valuations are v5(81^(5^n) - 1) = n+1 (padicValNat.pow_sub_pow; 81 - 1 = 80 = 5*16) and v5(9^(5^n) + 1) = n+1 (padicValNat.pow_add_pow; 9 + 1 = 10). icosian_tower_three: dk_sq_le lam 9 (by norm_num) (by linarith [lam_sq_le ...]) (5 ^ n).",
+    "size": "short",
+    "already_searched": "grep -rln over every *.lean for IcosianTower intersected with IcoLevel|QueensKerr: none. satake_on_line intersected with IcoLevel|HalfStepFamily|fam31: none. PairWithin|heckePair outside BoundGivesHeat: only TowerDilation, PinnedReading and KerrOfRH (ζ zeros), none on a family. tower_of_family / tower_of_family_at exist only in intake/raw/ym_gap_wick_2026-12-14/YMGap/IcosianTower.lean (not built; prime ℓ of ℚ, q = 2 or ℓ), not for the icosian q = 9.",
+    "value": "Joins two sessions' icosian work. Dec23's operator at 3 at every level becomes the base of Nov21's ℤ5-tower at the inert prime 3; until now the built tree has only the rung at 2. Its Satake exponents lie on PairWithin 9, the same predicate rh_iff_pairsWithin puts on ζ's zeros. This turns a docstring claim in IcosianCurve into Lean."
+   },
+   "check": {
+    "id": "X1-01",
+    "verdict": "fix",
+    "reason": "Not in the tree. Searched IcosianTower/TowerDilation/PinnedReading/BoundGivesHeat and every *.lean for three_order/three_inert/orderOf (3 : ZMod (5^…)); the only hit is a different three_inert in intake/raw/thesis_lean_framework/Framework/Substrate/CrystallizationPrimes.lean:77, a ℕ fact about 3 % 5. The names and signatures check out: lam_sq_le_of_ramanujan_vendored (FLTRamanujanLevels:294) with ι := L.steps.Cls (Fintype from HalfSteps' Fintype.ofFinite), family_q := rfl, dk_sq_le, two_order/two_inert/v5_*, BoundGivesHeat.heckePair/PairWithin (namespace RH.BoundGivesHeat), RH.PinnedReading.satake_on_line, which needs q.Prime but whose body only uses 0 < q and log q > 0, so the 1 < q version is right. The maths is true: 3 has order 4 mod 5 and 3^4 = 81 ≢ 1 mod 25, so 3 is a primitive root mod every 5^(n+1); v5(81^(5^n) − 1) = n + 1 and v5(9^(5^n) + 1) = n + 1. So 3 is inert in layer n, with norm 3^(2·5^n) = 9^(5^n), and dk lam 9 (5^n) is the right rung. One thing to fix: the proposed Lean has untyped binders {v lam} (hv) (hperp) (hne), which is not valid Lean. Note also that icosian_tower_three is just dk_sq_le and never uses three_order/three_inert; those only justify the norm 9^(5^n). PairWithin 9 ρ follows more simply from pairWithin_onLine (by norm_num) once Re ρ = ½ is known.",
+    "corrected_lean": "namespace RH.IcosianSatake\nopen RH.QueensKerr\n\ntheorem lam_sq_le {R : Type} [CommRing R] [Finite R] (L : IcoLevel R) (hR : L.family.Ramanujan)\n    {v : L.steps.Cls → ℝ} {lam : ℝ} (hv : ∀ i, ∑ j, (L.family.count i j : ℝ) * v j = lam * v i)\n    (hperp : ∑ i, L.family.mass i * v i = 0) (hne : v ≠ 0) : lam ^ 2 ≤ 36\n\ntheorem satake_on_line' {q : ℕ} (hq : 1 < q) (ρ : ℂ) (μ : ℝ) (hμ : |μ| ≤ 2 * Real.sqrt q)\n    (h : RH.BoundGivesHeat.heckePair q ρ = μ) : ρ.re = 1 / 2\n\ntheorem icosian_satake {R : Type} [CommRing R] [Finite R] (L : IcoLevel R) (hR : L.family.Ramanujan)\n    {v : L.steps.Cls → ℝ} {lam : ℝ} (hv : ∀ i, ∑ j, (L.family.count i j : ℝ) * v j = lam * v i)\n    (hperp : ∑ i, L.family.mass i * v i = 0) (hne : v ≠ 0) {ρ : ℂ}\n    (hρ : RH.BoundGivesHeat.heckePair 9 ρ = lam) :\n    RH.BoundGivesHeat.PairWithin 9 ρ ∧ ρ.re = 1 / 2\n\ntheorem three_order (n : ℕ) : orderOf (3 : ZMod (5 ^ (n + 1))) = 4 * 5 ^ n\n\ntheorem three_inert (n k : ℕ) (hk : 0 < k) (hk' : k < 2 * 5 ^ n) :\n    (3 : ZMod (5 ^ (n + 1))) ^ k ≠ 1 ∧ (3 : ZMod (5 ^ (n + 1))) ^ k ≠ -1\n\ntheorem icosian_tower_three {R : Type} [CommRing R] [Finite R] (L : IcoLevel R) (hR : L.family.Ramanujan)\n    {v : L.steps.Cls → ℝ} {lam : ℝ} (hv : ∀ i, ∑ j, (L.family.count i j : ℝ) * v j = lam * v i)\n    (hperp : ∑ i, L.family.mass i * v i = 0) (hne : v ≠ 0) (n : ℕ) :\n    RH.IcosianTower.dk lam 9 (5 ^ n) ^ 2 ≤ 4 * 9 ^ (5 ^ n)\n\nend RH.IcosianSatake",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.QueensKerr.IcosianLevels",
+     "Vendor.Whole.Nov21.IcosianTower.IcosianTower",
+     "Vendor.Whole.Nov21.IcosianTower.TowerDilation",
+     "Vendor.Nov19.FLTRamanujanLevels",
+     "Vendor.Whole.Nov19.PinnedReading",
+     "Vendor.Whole.Nov19.BoundGivesHeat"
+    ]
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "X1-07",
+    "title": "Rotor Lee–Yang and one decay rate for every half-step family: the icosian levels and every Brandt family",
+    "kind": "join",
+    "joins": "RotorLeeYang (leeYangRotors, rotorDecay: D ≥ 2 component rotors, any finite set) ↔ YangMills.HalfStepFamily (Def_U64_LatticeClasses), in particular QueensKerr IcoLevel.family at every level (q = 9 always), fam31/41/61, and the Brandt families of LatticeClasses/HYLevel. RotorLeeYang's own Hecke corollaries take (w, B) on Fin n and need w ≤ 1; they are not stated on HalfStepFamily or IcoLevel.",
+    "uses": [
+     {
+      "name": "RH.RotorLeeYang.LeeYangRotors / leeYangRotors",
+      "path_line": "Vendor/Whole/Dec23/RotorLeeYang/HeckeRotor.lean:76; RotorProof.lean:409",
+      "signature": "def LeeYangRotors : Prop := ∀ (m : ℕ) (V : Type) [Fintype V] [DecidableEq V] (J : V → V → ℝ), (∀ x y, J x y = J y x) → (∀ x y, 0 ≤ J x y) → ∀ c : V → ℝ, (∀ x, 0 ≤ c x) → ∀ e : EuclideanSpace ℝ (Fin (m + 2)), ‖e‖ = 1 → ∀ z : ℂ, rotorZ J (fun x j => z * c x * ((e j : ℝ) : ℂ)) = 0 → z.re = 0; theorem leeYangRotors : LeeYangRotors"
+     },
+     {
+      "name": "RH.RotorLeeYang.RotorDecay / rotorDecay",
+      "path_line": "Vendor/Whole/Dec23/RotorLeeYang/HeckeRotor.lean:85; RotorDecayProof.lean:149",
+      "signature": "def RotorDecay : Prop := ∀ (m : ℕ) (K : ℝ) (C : Set ℂ), IsCompact C → C ⊆ {z | 0 < z.re} → ∃ A μ : ℝ, 0 < A ∧ 0 < μ ∧ ∀ (V : Type) [Fintype V] [DecidableEq V] (J : V → V → ℝ), (∀ x y, J x y = J y x) → (∀ x y, 0 ≤ J x y) → (∀ x, ∑ y ∈ Finset.univ.erase x, J x y ≤ K) → ∀ z ∈ C, ∀ (x y : V) (i j : Fin (m + 2)) (d : ℕ), (d : ℕ∞) ≤ (SimpleGraph.fromRel fun x y => 0 < J x y).edist x y → ‖ddlogZ J (fun _ k => if k = 0 then z else 0) x i y j‖ ≤ A * Real.exp (-μ * d); theorem rotorDecay : RotorDecay"
+     },
+     {
+      "name": "YangMills.HalfStepFamily",
+      "path_line": "Definitions/Def_U64_LatticeClasses.lean:170",
+      "signature": "structure HalfStepFamily (ι : Type*) [Fintype ι] where q : ℕ; count : ι → ι → ℕ; mass : ι → ℝ; mass_pos : ∀ i, 0 < mass i; ward : ∀ i, ∑ j, count i j = q + 1; balance : ∀ i j, mass i * (count i j : ℝ) = mass j * (count j i : ℝ)"
+     },
+     {
+      "name": "RH.QueensKerr.IcoLevel.family",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianLevels.lean:397",
+      "signature": "noncomputable def family [Finite R] : HalfStepFamily L.steps.Cls := L.steps.family"
+     }
+    ],
+    "proposed_lean": "namespace RH.FamilyRotors\nopen RH.RotorLeeYang\n\ntheorem family_rotor_zeros {ι : Type} [Fintype ι] [DecidableEq ι] (F : YangMills.HalfStepFamily ι) {β : ℝ} (hβ : 0 ≤ β)\n    (m : ℕ) (e : EuclideanSpace ℝ (Fin (m + 2))) (he : ‖e‖ = 1) (z : ℂ)\n    (h0 : rotorZ (fun i j => β * (F.mass i * F.count i j)) (fun _ k => z * ((e k : ℝ) : ℂ)) = 0) : z.re = 0\n\n/-- one rate for every family of degree q + 1, whatever its classes: every icosian level at once (q = 9) -/\ntheorem family_rotor_decay (m : ℕ) {β : ℝ} (hβ : 0 ≤ β) (q : ℕ) {z : ℂ} (hz : 0 < z.re) :\n    ∃ A μ : ℝ, 0 < A ∧ 0 < μ ∧ ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (F : YangMills.HalfStepFamily ι), F.q = q →\n      ∀ M : ℝ, (∀ i, F.mass i ≤ M) → ∀ (x y : ι) (i j : Fin (m + 2)) (d : ℕ),\n        (d : ℕ∞) ≤ (SimpleGraph.fromRel fun a b => 0 < β * (F.mass a / M * F.count a b)).edist x y →\n          ‖ddlogZ (fun a b => β * (F.mass a / M * F.count a b)) (fun _ k => if k = 0 then z else 0) x i y j‖ ≤\n            A * Real.exp (-μ * d)\n\ntheorem icosian_rotor_zeros {R : Type} [CommRing R] [Finite R] (L : RH.QueensKerr.IcoLevel R) ... := by classical exact family_rotor_zeros L.family ...\nend RH.FamilyRotors",
+    "imports": [
+     "Vendor.Whole.Dec23.RotorLeeYang.RotorProof",
+     "Vendor.Whole.Dec23.RotorLeeYang.RotorDecayProof",
+     "Vendor.Whole.Dec23.QueensKerr.IcosianLevels"
+    ],
+    "imports_built": true,
+    "proof_plan": "Zeros: leeYangRotors m ι J. Symmetry of J is F.balance; J ≥ 0 from mass_pos and Nat.cast_nonneg. Take c := fun _ => 1 and close with simpa using h0. Decay: rotorDecay m (β * (q + 1)) {z} isCompact_singleton (by simpa using hz) gives A, μ. For each F, M > 0 since M ≥ mass i > 0. Symmetry is balance divided by M. Row sums: Σ_{b≠a} β (mass a/M) count a b ≤ β · 1 · Σ_b count a b = β (q+1), by F.ward as in RotorLeeYang.flux_row_le. For L.steps.Cls use classical DecidableEq; the universe is Type since R : Type.",
+    "size": "short",
+    "already_searched": "Files mentioning leeYangRotors|rotorDecay|hecke_rotor intersected with HalfStepFamily|IcoLevel: none. hecke_rotor_zeros' and hecke_rotor_decay' (RotorProof:424, RotorDecayProof:186) are on Fin n with HeckeLeeYang.flux, and the decay one needs w ≤ 1. Their users: SU2Rotor and RotorGap/TorusGap (off limits).",
+    "value": "Joins the rotor Lee–Yang theorem (D'Ambrosio's statement, proved in this tree) to the number-theory families. Rotors on the icosian classes of any level, or on any Brandt family, have Lee–Yang zeros on the imaginary axis and truncated correlations with one rate for every level of a given degree. Ramanujan is not needed."
+   },
+   "check": {
+    "id": "X1-07",
+    "verdict": "fix",
+    "reason": "leeYangRotors (RotorProof:409) and rotorDecay (RotorDecayProof:149) are proved, and both quantify over V : Type with [Fintype V] [DecidableEq V]. family_rotor_zeros is correct: J = β·mass i·count i j is symmetric by F.balance and ≥ 0, and c := 1. family_rotor_decay is correct: A, μ come from rotorDecay m (β(q+1)) {z} before ι, F, M are chosen; the row sum Σ_{b≠a} β (mass a/M) count a b ≤ β(q+1) by ward and mass ≤ M; and M > 0 whenever ι is nonempty. Not in the tree: hecke_rotor_zeros'/hecke_rotor_decay' are on Fin n with flux w B, and they are used only by SU2Rotor and RotorGap/TorusGap. RotorLeeYang itself is not off limits; RotorGap is, but this does not import it. One thing to fix: icosian_rotor_zeros is elided. L.steps.Cls has the noncomputable DecidableEq and Fintype instances of HalfSteps, and lives in Type.",
+    "corrected_lean": "namespace RH.FamilyRotors\nopen RH.RotorLeeYang\n\ntheorem family_rotor_zeros {ι : Type} [Fintype ι] [DecidableEq ι] (F : YangMills.HalfStepFamily ι) {β : ℝ} (hβ : 0 ≤ β)\n    (m : ℕ) (e : EuclideanSpace ℝ (Fin (m + 2))) (he : ‖e‖ = 1) (z : ℂ)\n    (h0 : rotorZ (fun i j => β * (F.mass i * F.count i j)) (fun _ k => z * ((e k : ℝ) : ℂ)) = 0) : z.re = 0\n\ntheorem family_rotor_decay (m : ℕ) {β : ℝ} (hβ : 0 ≤ β) (q : ℕ) {z : ℂ} (hz : 0 < z.re) :\n    ∃ A μ : ℝ, 0 < A ∧ 0 < μ ∧ ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (F : YangMills.HalfStepFamily ι), F.q = q →\n      ∀ M : ℝ, (∀ i, F.mass i ≤ M) → ∀ (x y : ι) (i j : Fin (m + 2)) (d : ℕ),\n        (d : ℕ∞) ≤ (SimpleGraph.fromRel fun a b => 0 < β * (F.mass a / M * F.count a b)).edist x y →\n          ‖ddlogZ (fun a b => β * (F.mass a / M * F.count a b)) (fun _ k => if k = 0 then z else 0) x i y j‖ ≤\n            A * Real.exp (-μ * d)\n\ntheorem icosian_rotor_zeros {R : Type} [CommRing R] [Finite R] (L : RH.QueensKerr.IcoLevel R) {β : ℝ} (hβ : 0 ≤ β)\n    (m : ℕ) (e : EuclideanSpace ℝ (Fin (m + 2))) (he : ‖e‖ = 1) (z : ℂ)\n    (h0 : rotorZ (fun i j => β * (L.family.mass i * L.family.count i j)) (fun _ k => z * ((e k : ℝ) : ℂ)) = 0) :\n    z.re = 0 :=\n  family_rotor_zeros L.family hβ m e he z h0\n\nend RH.FamilyRotors",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.RotorLeeYang.RotorProof",
+     "Vendor.Whole.Dec23.RotorLeeYang.RotorDecayProof",
+     "Vendor.Whole.Dec23.QueensKerr.IcosianLevels"
+    ]
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "X1-12",
+    "title": "The icosian levels read by the other folders: Wilson weight at the matched coupling, imaginary chemical potential, Hartnoll–Yang's factor below the photon, Kerr matter ergosurfaces",
+    "kind": "join",
+    "joins": "QueensKerr IcoLevel.gap (matter eigenvalue λ = 6 cos θ at every level under Ramanujan) ↔ YangMillsTheta HeckeLimit.hecke_ratio_le_weight ↔ ChemicalPotential ChargedGas.ramanujan_iff_imaginary ↔ HartnollAdelic HYLevel.hy_cusp_lt_photon ↔ QueensKerr.matter_ergosurfaces_meet_iff",
+    "uses": [
+     {
+      "name": "RH.YangMillsTheta.hecke_ratio_le_weight",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/HeckeLimit.lean:48",
+      "signature": "theorem hecke_ratio_le_weight {q lam : ℝ} (hq : 1 < q) (h : |lam| ≤ 2 * √q) : |lam| / (q + 1) ≤ weight 1 (matchedCoupling q)"
+     },
+     {
+      "name": "RH.ChemicalPotential.ramanujan_iff_imaginary",
+      "path_line": "Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean:209",
+      "signature": "theorem ramanujan_iff_imaginary {q : ℝ} (hq : 0 < q) (lam : ℝ) : |lam| ≤ 2 * √q ↔ ∃ θ : ℝ, (lam : ℂ) = 2 * √q * Complex.cosh (θ * Complex.I)"
+     },
+     {
+      "name": "RH.BilliardBound.hy_cusp_lt_photon",
+      "path_line": "Vendor/Whole/Dec22/HartnollAdelic/HYLevel.lean:67",
+      "signature": "theorem hy_cusp_lt_photon {q : ℕ} (hq : 2 ≤ q) {lam x : ℝ} (hl : |lam| ≤ 2 * Real.sqrt q) (hx0 : 0 < x) (hx1 : (q : ℝ) * x < 1) : 0 < hyFactor q lam x ∧ hyFactor q lam x < hyFactor q ((q : ℝ) + 1) x"
+     },
+     {
+      "name": "RH.QueensKerr.matter_ergosurfaces_meet_iff",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/QueensKerr.lean:293",
+      "signature": "theorem matter_ergosurfaces_meet_iff {q : ℝ} (hq : 0 < q) (θ c : ℝ) : (2 * √q * Real.cos θ / 4) ^ 2 - (√q / 2) ^ 2 * c ^ 2 = 0 ↔ c ^ 2 = Real.cos θ ^ 2"
+     },
+     {
+      "name": "RH.HeckeTouch.cusp_abs_le_vendored",
+      "path_line": "Vendor/Nov22/HeckeTouch.lean:84",
+      "signature": "theorem cusp_abs_le_vendored (hram : F.Ramanujan) (v : ι → ℝ) (lam : ℝ) (hv : ∀ i, ∑ j, (F.count i j : ℝ) * v j = lam * v i) (hperp : ∑ i, F.mass i * v i = 0) (hne : v ≠ 0) : |lam| ≤ 2 * Real.sqrt F.q"
+     }
+    ],
+    "proposed_lean": "namespace RH.IcosianReadings\nopen RH.QueensKerr\nvariable {R : Type} [CommRing R] [Finite R] (L : IcoLevel R) (hR : L.family.Ramanujan)\n  {v : L.steps.Cls → ℝ} {lam : ℝ} (hv : ∀ i, ∑ j, (L.family.count i j : ℝ) * v j = lam * v i)\n  (hperp : ∑ i, L.family.mass i * v i = 0) (hne : v ≠ 0)\n\ntheorem abs_le_six : |lam| ≤ 6\ntheorem icosian_weight : |lam| / (9 + 1) ≤ RH.YangMillsTheta.weight 1 (RH.YangMillsTheta.matchedCoupling 9)\ntheorem icosian_imaginary : ∃ θ : ℝ, (lam : ℂ) = 2 * √9 * Complex.cosh (θ * Complex.I)\ntheorem icosian_hy {x : ℝ} (hx0 : 0 < x) (hx1 : 9 * x < 1) :\n    0 < RH.BilliardBound.hyFactor 9 lam x ∧ RH.BilliardBound.hyFactor 9 lam x < RH.BilliardBound.hyFactor 9 (9 + 1) x\ntheorem icosian_ergo : ∃ θ : ℝ, lam = 2 * √9 * Real.cos θ ∧ ∀ c : ℝ, ((lam / 4) ^ 2 - (√9 / 2) ^ 2 * c ^ 2 = 0 ↔ c ^ 2 = Real.cos θ ^ 2)\nend RH.IcosianReadings",
+    "imports": [
+     "Vendor.Whole.Dec23.QueensKerr.IcosianLevels",
+     "Vendor.Whole.Dec23.QueensKerr.QueensKerr",
+     "Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit",
+     "Vendor.Whole.Dec23.ChemicalPotential.ChargedGas",
+     "Vendor.Whole.Dec22.HartnollAdelic.HYLevel"
+    ],
+    "imports_built": true,
+    "proof_plan": "abs_le_six: cusp_abs_le_vendored L.family hR v lam hv hperp hne, then family_q and √9 = 3 (sqrt_family_q). Each of the rest applies one theorem with q = 9 and the bound 2√9 = 6: hecke_ratio_le_weight (by norm_num), ramanujan_iff_imaginary (.1), hy_cusp_lt_photon (q := 9) (by norm_num), and IcoLevel.gap's angle with matter_ergosurfaces_meet_iff.",
+    "size": "mechanical",
+    "already_searched": "Files mentioning matchedCoupling|hecke_ratio_le_weight intersected with IcoLevel|fam31|HalfStepFamily: none. IcoLevel is used only inside QueensKerr (IcosianLevels, IcosianCurve). ramanujan_iff_imaginary and hy_cusp_lt_photon are stated for real λ and have no family-level users.",
+    "value": "These are restatements, each one applying one theorem of one folder to the icosian spectrum of another. They put the Dec23 icosian levels into the gauge reading (their matter decays faster than the fundamental Wilson weight at the matched coupling), the chemical-potential reading (an imaginary potential), Hartnoll–Yang's thermodynamics (each local factor below the photon's) and the Kerr reading. Worth one small file."
+   },
+   "check": {
+    "id": "X1-12",
+    "verdict": "fix",
+    "reason": "Every cited theorem checks out: hecke_ratio_le_weight (RH.YangMillsTheta, HeckeLimit:48), ramanujan_iff_imaginary (RH.ChemicalPotential), hy_cusp_lt_photon (RH.BilliardBound, q : ℕ, 2 ≤ q, (q : ℝ) * x < 1), matter_ergosurfaces_meet_iff (RH.QueensKerr), and cusp_abs_le_vendored. All are true at q = 9 with 2√9 = 6. Not in the tree: IcoLevel is used only inside QueensKerr. One thing to fix: as written, the hypotheses hR, hv, hperp, hne appear only in proofs, so Lean 4 does not include them from `variable`, and abs_le_six would be unprovable. Add `include hR hv hperp hne`. hy_cusp_lt_photon's (q : ℕ) casts need push_cast against the real 9.",
+    "corrected_lean": "namespace RH.IcosianReadings\nopen RH.QueensKerr\n\nsection\nvariable {R : Type} [CommRing R] [Finite R] (L : IcoLevel R) (hR : L.family.Ramanujan)\n  {v : L.steps.Cls → ℝ} {lam : ℝ} (hv : ∀ i, ∑ j, (L.family.count i j : ℝ) * v j = lam * v i)\n  (hperp : ∑ i, L.family.mass i * v i = 0) (hne : v ≠ 0)\ninclude hR hv hperp hne\n\ntheorem abs_le_six : |lam| ≤ 6\ntheorem icosian_weight : |lam| / (9 + 1) ≤ RH.YangMillsTheta.weight 1 (RH.YangMillsTheta.matchedCoupling 9)\ntheorem icosian_imaginary : ∃ θ : ℝ, (lam : ℂ) = 2 * √(9 : ℝ) * Complex.cosh (θ * Complex.I)\ntheorem icosian_hy {x : ℝ} (hx0 : 0 < x) (hx1 : ((9 : ℕ) : ℝ) * x < 1) :\n    0 < RH.BilliardBound.hyFactor 9 lam x ∧ RH.BilliardBound.hyFactor 9 lam x < RH.BilliardBound.hyFactor 9 (((9 : ℕ) : ℝ) + 1) x\ntheorem icosian_ergo : ∃ θ : ℝ, lam = 2 * √(9 : ℝ) * Real.cos θ ∧\n    ∀ c : ℝ, ((lam / 4) ^ 2 - (√(9 : ℝ) / 2) ^ 2 * c ^ 2 = 0 ↔ c ^ 2 = Real.cos θ ^ 2)\nend\n\nend RH.IcosianReadings",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.QueensKerr.IcosianLevels",
+     "Vendor.Whole.Dec23.QueensKerr.QueensKerr",
+     "Vendor.Whole.Dec22.YangMillsTheta.HeckeLimit",
+     "Vendor.Whole.Dec23.ChemicalPotential.ChargedGas",
+     "Vendor.Whole.Dec22.HartnollAdelic.HYLevel"
+    ]
+   },
+   "slice": "X1-cross-joins"
+  },
+  {
+   "candidate": {
+    "id": "R1-05",
+    "title": "Icosian half-step families (QueensKerr, Dec23) into the YM gap theorems stated for any HalfStepFamily",
+    "kind": "join",
+    "joins": "QueensKerr's icosian Hecke families at q = 9 (fam31, fam41, fam61 with Ramanujan proved, Dec23) with the Yang–Mills gap theorems of YmGapNewer (phase_stiffness, hecke_form_le, two_place_form_ge) and HconvIwasawa.localized_moment_nonneg. These take (h : F.Ramanujan) for an arbitrary family and are instantiated in the tree only at level 167 (PolyakovClasses.lean:165–176, ClassField.lean:321–335).",
+    "uses": [
+     {
+      "name": "RH.QueensKerr.ramanujan31",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianHecke.lean:223",
+      "signature": "theorem ramanujan31 : fam31.Ramanujan"
+     },
+     {
+      "name": "RH.QueensKerr.ramanujan41 / ramanujan61",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/IcosianHecke.lean:230,237",
+      "signature": "theorem ramanujan41 : fam41.Ramanujan ; theorem ramanujan61 : fam61.Ramanujan"
+     },
+     {
+      "name": "YangMills.HalfStepFamily.phase_stiffness",
+      "path_line": "Vendor/Whole/Nov17/YmGapNewer/PolyakovClasses.lean:154",
+      "signature": "theorem phase_stiffness [Nonempty ι] (h : F.Ramanujan) (χ : ι → ℝ) (hsmall : ∀ i j, |χ i - χ j| ≤ 1) : (Real.sqrt F.q - 1) ^ 2 / ((F.q : ℝ) + 1) * F.walk.var χ - 5 / 96 * ∑ i, ∑ j, F.walk.c i j * (χ i - χ j) ^ 4 ≤ F.walk.phaseEnergy χ + F.walk.total"
+     },
+     {
+      "name": "YangMills.HalfStepFamily.hecke_form_le",
+      "path_line": "Vendor/Whole/Nov17/YmGapNewer/TwoPlaces.lean:71",
+      "signature": "theorem hecke_form_le (h : F.Ramanujan) (u : ι → ℝ) (hu : F.walk.wsum u = 0) : ((F.q : ℝ) + 1) * F.walk.ip u (F.walk.step u) ≤ 2 * Real.sqrt F.q * F.walk.ip u u"
+     },
+     {
+      "name": "RH.IwasawaHconv.localized_moment_nonneg",
+      "path_line": "Vendor/Whole/Nov21/Hconv/HconvIwasawa.lean:228",
+      "signature": "theorem localized_moment_nonneg {ι : Type*} [Fintype ι] (F : YangMills.HalfStepFamily ι) (hram : F.Ramanujan) ..."
+     }
+    ],
+    "proposed_lean": "namespace RH.QueensKerr\ntheorem phase_stiffness31 (χ : Fin 2 → ℝ) (hsmall : ∀ i j, |χ i - χ j| ≤ 1) :\n    (Real.sqrt fam31.q - 1) ^ 2 / ((fam31.q : ℝ) + 1) * fam31.walk.var χ - 5 / 96 * ∑ i, ∑ j, fam31.walk.c i j * (χ i - χ j) ^ 4\n      ≤ fam31.walk.phaseEnergy χ + fam31.walk.total :=\n  fam31.phase_stiffness ramanujan31 χ hsmall\ntheorem hecke_form_le31 (u : Fin 2 → ℝ) (hu : fam31.walk.wsum u = 0) :\n    ((fam31.q : ℝ) + 1) * fam31.walk.ip u (fam31.walk.step u) ≤ 2 * Real.sqrt fam31.q * fam31.walk.ip u u :=\n  fam31.hecke_form_le ramanujan31 u hu\n-- the same for fam41 / ramanujan41 and fam61 / ramanujan61, and localized_moment_nonneg for each\nend RH.QueensKerr",
+    "imports": [
+     "Vendor.Whole.Dec23.QueensKerr.IcosianHecke",
+     "Vendor.Whole.Nov17.YmGapNewer.PolyakovClasses",
+     "Vendor.Whole.Nov17.YmGapNewer.TwoPlaces",
+     "Vendor.Whole.Nov21.Hconv.HconvIwasawa"
+    ],
+    "imports_built": true,
+    "proof_plan": "Each theorem applies the general theorem to the Dec23 family and its Ramanujan proof (one term each). Also check classProfile_contracts (ClassField.lean:259), which needs a class structure A, for the icosian families.",
+    "size": "mechanical",
+    "already_searched": "grep 'ramanujan31\\|ramanujan41\\|ramanujan61\\|fam31\\|fam41\\|fam61' over Vendor: used only inside IcosianHecke.lean (with HeckeTouch for gap31 etc.). grep 'phase_stiffness\\|hecke_form_le\\|two_place_form_ge\\|classProfile_contracts' finds only level-167 instances.",
+    "value": "Puts the new icosian (ℚ(√5) quaternion) families into the YM gap statements, so those statements no longer rest on level 167 alone."
+   },
+   "check": {
+    "id": "R1-05",
+    "verdict": "keep",
+    "reason": "There is one HalfStepFamily, YangMills.HalfStepFamily (Definitions/Def_U64_LatticeClasses.lean:170), and fam31, fam41 and fam61 are of that type (IcosianHecke opens YangMills). phase_stiffness (PolyakovClasses.lean:154, F explicit, [Nonempty ι] satisfied by Fin 2 and Fin 3) and hecke_form_le (TwoPlaces.lean:71) apply by dot notation, as the level-167 instances do. localized_moment_nonneg (HconvIwasawa.lean:228) takes (F) (hram) (u) (hu) (K) (c). The ramanujan31/41/61 names are used only inside IcosianHecke (gap31 etc. via HeckeTouch), so these instances are new. They are mechanical and true. Note that q = 9 is a prime power (the norm of the inert 3 in ℚ(√5)), not a prime; the general theorems do not need q prime."
+   },
+   "slice": "R1-proved-hypotheses"
+  }
+ ],
+ "checker_missed_notes": {
+  "X1-cross-joins": "1. X1-01 is missing the 3-adic copy of TowerDilation. Analogues of layerNorm/heckePair_layer/rh_iff_tower_pairsWithin would show heckePair (9^(5^n)) ρ = dk (heckePair 9 ρ) 9 (5^n) and RiemannHypothesis ↔ ∀ ξ-zero, ∀ n, PairWithin (9^(5^n)) ρ. They follow from not_pairWithin_of_band and pairWithin_onLine with 1 < 9^(5^n). Without them, the rung at 3 is tied to ζ's zeros only through the base q = 9, not up the tower as the rung at 2 is.\n2. X1-04: RH.JitterbugStates.triSpectrum_eq (Vendor/Whole/Nov18/JitterbugStates.lean:1584) already proves that the hexagonal-lattice LSeries Σ #{a² − ab + b² = n} n^{−s} equals 6 Leta0. That is hasSum_lattice up to b ↦ −b and regrouping by fibres. The reviewer dismissed it as a different object.\n3. X1-10: the ζ part is already proved, as RH.Hub.Leaf via RH.AlpoClose.leaf_of_everyCharacter RH.generalized_riemann_hypothesis or RH.TieOut.Hub.leaf_iff_mathlibRH_vendored RH.riemann_hypothesis. GRH also discharges the Prop-valued inputs of three doors RootFill skipped because they conclude RH: RH.EisChain.riemannHypothesis_of_Leta0_ne_zero, RH.Plans.DedekindGaussian.riemannHypothesis_of_dedekindGaussian_ne_zero and TwelveFold.riemannHypothesis_of_Z12_ne_zero. With EisensteinCount.dedekindZeta_eq_leta0 and ShtukaRH.dedekindZeta_eq_gaussLFun it gives ζ_{ℚ(ζ3)} and ζ_{ℚ(i)} zero-free right of ½ as Dedekind zetas.\n4. X1-02: the Schwarzschild half of DeuringBridge is not proposed. RH.OggShtuka.schwarzschild_quaternion_algClosed, the (−1,−p) structure at p % 4 = 3 (EpochSupersingular:218), should get the same inert-in-ℚ(i) reading via gauss_splitting as the flux one.\n5. X1-11: two more rational Hurwitz orders are not identified: Vendor/Whole/Nov03/check_feeds.lean:124 HurΛ (Submodule ℤ ℍ[ℚ]) and DesertOctavian's IsHurwitz. The latter is literally the carrier of both CdBalance.hurwitzOrder and QuaternionRung.hurwitzQ, so the whole identification is definitional.\n6. X1-05: only N = 2 shares conventions with the matched coupling. Any general-N reading is substitution.\n7. X1-12 and X1-01 as written would not elaborate: hypotheses used only in proofs need `include` or explicit binders in Lean 4.\n8. X1-15: exists_fieldLevel's (a, b) is chosen non-constructively, so it cannot produce the (4, 13) splitting of lv31.\n9. X1-14 (FltInputs) and the untracked Vendor/FLT/Definitions/* files in git status are another session's live work. Nothing in this slice besides X1-14 depends on them, but X1-02's EpochSupersingular imports Vendor/FLT through DeuringFrobenius."
+ }
+}

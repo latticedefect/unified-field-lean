@@ -1,0 +1,329 @@
+{
+ "unit": "ym_centre",
+ "folder": "CentreFlux",
+ "module_dir": "Vendor/Whole/Dec24/CentreFlux",
+ "intake_dir": "intake/raw/plans_2026-12-24/ym_centre",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "Y1-11",
+    "title": "The Z₂ flux split of BoxFlux and FluxThree is empty for odd N (central z with z² = 1 is 1 in SU(N), N odd)",
+    "kind": "correction",
+    "joins": "RH.ColourGlue.quark_irr (Schur's lemma for SU(N), CubeGlue session) with RH.OneBox.BoxFlux.",
+    "uses": [
+     {
+      "name": "RH.ColourGlue.quark_irr",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:280",
+      "signature": "theorem quark_irr [NeZero N] (M : Matrix (Fin N) (Fin N) ℂ) (hM : ∀ U : SUN N, (U : Matrix (Fin N) (Fin N) ℂ) * M = M * U) : ∃ c : ℂ, M = c • (1 : Matrix (Fin N) (Fin N) ℂ)"
+     },
+     {
+      "name": "RH.OneBox.fluxFrac",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:212",
+      "signature": "noncomputable def fluxFrac (N : ℕ) {z : SUN N} (hz : ∀ g, z * g = g * z) (hz2 : z * z = 1) (β : ℝ) (L₀ : ℕ) : ℝ := fluxZ N hz hz2 β L₀ (2 * L₀) (2 * L₀) (2 * L₀) / boxZ N β L₀ (2 * L₀) (2 * L₀) (2 * L₀)"
+     },
+     {
+      "name": "RH.OneBox.flip",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:137",
+      "signature": "def flip {N : ℕ} (z : SUN N) (a b c : ℕ) : Fin a × Fin b × Fin c → Fin 3 → SUN N := fun q k => if k = 0 ∧ (q.1 : ℕ) = 0 then z else 1"
+     },
+     {
+      "name": "RH.OneBox.boxZ_eq_sec",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:178",
+      "signature": "theorem boxZ_eq_sec (n a b c : ℕ) [NeZero n] : boxZ N β n a b c = noFluxZ N hz hz2 β n a b c + fluxZ N hz hz2 β n a b c"
+     },
+     {
+      "name": "RH.OneBox.Twist.sec_eq",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:135",
+      "signature": "theorem sec_eq {s : ℝ} (hs : s * s = 1) (n : ℕ) : τ.sec s n = (trZ μ K n + s * τ.tw n) / 2"
+     }
+    ],
+    "proposed_lean": "theorem central_sq_eq_one {N : ℕ} [NeZero N] (hN : Odd N) {z : SUN N} (hz : ∀ g, z * g = g * z) (hz2 : z * z = 1) : z = 1\ntheorem fluxFrac_odd {N : ℕ} [NeZero N] (hN : Odd N) {z : SUN N} (hz : ∀ g, z * g = g * z) (hz2 : z * z = 1) (β : ℝ) (L₀ : ℕ) :\n    RH.OneBox.fluxFrac N hz hz2 β L₀ = 0\ntheorem noFluxDefect_odd {N : ℕ} [NeZero N] (hN : Odd N) {z : SUN N} (hz : ∀ g, z * g = g * z) (hz2 : z * z = 1) (β : ℝ) {L₀ : ℕ} (hL₀ : 1 ≤ L₀) :\n    RH.OneBox.noFluxDefect N hz hz2 β L₀ = RH.OneBox.boxDefect N β L₀",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec23.CubeGlue.Colour"
+    ],
+    "imports_built": true,
+    "proof_plan": "Apply quark_irr to M = (z : Matrix), with hM from (hz U).symm coerced; this gives z = c•1. det z = c^N = 1 (Matrix.det_smul, Fintype.card_fin). z*z = 1 gives c² = 1, so c = ±1. c = −1 is impossible because (−1)^N = −1 for N odd. So z = 1 (Subtype.ext). After subst, flip 1 a b c = 1 pointwise and twistLinks is the identity, so (boxTwist …).κ = id and tw n = trZ n. Then sec (−1) n = 0 by sec_eq, so fluxZ = 0, so fluxFrac = 0. With boxZ_eq_sec, noFluxZ = boxZ, so noFluxDefect = boxDefect. Same for FluxThree's flipAt.",
+    "size": "short",
+    "already_searched": "grep 'quark_irr|ColourGlue|centre ' in Vendor/Whole/Dec23/OneBox/*.lean: only a docstring in Flux.lean. No theorem says which z meet hz and hz2. one_box NOTES describe the split for 'every SU(N)'.",
+    "value": "Shows from ColourGlue's Schur lemma that boxDefect_le, smallBox_of_sectors and the three-direction split carry no content for SU(3) or any odd N. The flux there is Z₃ and has to come through ColourGlue.centre (Y1-12). Without this, a reader could take the split as covering SU(3)."
+   },
+   "check": {
+    "id": "Y1-11",
+    "verdict": "keep",
+    "reason": "True and not proved: nothing in OneBox says which z satisfy hz and hz2. quark_irr (Colour.lean:280) with hM U := (hz U).symm coerced gives z = c•1. Then c² = 1 and c^N = det z = 1, and for odd N (−1)^N = −1, so c = 1. After subst, flip 1 = 1 pointwise, so κ = id after funext and one_mul (it is not rfl), tw n = trZ n for every n, sec(−1) = 0, fluxZ = 0 and fluxFrac = 0. noFluxZ = trZ, and boxZ = trZ needs NeZero L₀ and NeZero 2L₀, which hL₀ : 1 ≤ L₀ supplies (at L₀ = 0, boxZ ≠ trZ). FluxThree's fluxFrac3 vanishes the same way and could be added. This is the first OneBox+CubeGlue joint import (see Y1-06)."
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y1-12",
+    "title": "Z_N electric flux sectors of the box with ColourGlue.centre: the neutral sector bounds the box defect for every SU(N)",
+    "kind": "join",
+    "joins": "RH.OneBox.Flux and BoxFlux (Twist, sectors, double_le) with RH.ColourGlue.centre, centre_comm, centre_pow and Nality (the Z_N centre).",
+    "uses": [
+     {
+      "name": "RH.ColourGlue.centre",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:195",
+      "signature": "def centre (N : ℕ) [NeZero N] : SUN N := ⟨root N • 1, …⟩"
+     },
+     {
+      "name": "RH.ColourGlue.centre_comm",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:203",
+      "signature": "theorem centre_comm (U : SUN N) : centre N * U = U * centre N"
+     },
+     {
+      "name": "RH.ColourGlue.centre_pow",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:205",
+      "signature": "theorem centre_pow : centre N ^ N = 1"
+     },
+     {
+      "name": "RH.OneBox.Twist",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:37",
+      "signature": "structure Twist (K : C(X × X, ℝ)) where κ : X ≃ᵐ X; cont : Continuous κ; invol : ∀ x, κ (κ x) = x; mp : MeasurePreserving κ μ μ; inv : ∀ x y, K (κ x, κ y) = K (x, y)"
+     },
+     {
+      "name": "RH.OneBox.CentreTwist",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:55",
+      "signature": "structure CentreTwist : Prop where central : ∀ q k g, c q k * g = g * c q k; sq : ∀ q k, c q k * c q k = 1; shift : ∀ p i j, j ≠ i → c (sh j p) i = c p i"
+     },
+     {
+      "name": "RH.OneBox.Twist.double_le",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:283",
+      "signature": "theorem double_le (hK : ∀ x y, K (x, y) = K (y, x)) (hpos : ∀ f : L2 μ, 0 ≤ inner ℝ f (kerOp μ K f)) {n : ℕ} …"
+     }
+    ],
+    "proposed_lean": "structure TwistN (μ : Measure X) (K : C(X × X, ℝ)) (n : ℕ) where\n  κ : X ≃ᵐ X\n  cont : Continuous κ\n  order : ∀ x, κ^[n] x = x\n  mp : MeasurePreserving κ μ μ\n  inv : ∀ x y, K (κ x, κ y) = K (x, y)\nnoncomputable def TwistN.neutral (τ : TwistN μ K n) (m : ℕ) : ℝ := (n : ℝ)⁻¹ * ∑ j : Fin n, ∫ x, iter μ K (m - 1) (x, τ.κ^[j] x) ∂μ\ntheorem TwistN.spectral_neutral … : RH.OneBox.Spectral fun m => τ.neutral m\ntheorem TwistN.double_le … : trZ μ K (2 * m) ≤ τ.neutral m * trZ μ K m\ndef centreFlip (N : ℕ) [NeZero N] (a b c : ℕ) : Fin a × Fin b × Fin c → Fin 3 → SUN N :=\n  fun q k => if k = 0 ∧ (q.1 : ℕ) = 0 then RH.ColourGlue.centre N else 1\ntheorem chargedFrac_le_boxDefect (N : ℕ) [NeZero N] {β : ℝ} (hβ : 0 ≤ β) {L₀ : ℕ} (hL₀ : 2 ≤ L₀) :\n    1 - neutralZ N β L₀ (2 * L₀) (2 * L₀) (2 * L₀) / boxZ N β L₀ (2 * L₀) (2 * L₀) (2 * L₀) ≤ RH.OneBox.boxDefect N β L₀",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec23.CubeGlue.Colour"
+    ],
+    "imports_built": true,
+    "proof_plan": "centreFlip satisfies CentreTwist's central and shift fields (centre_comm; same shift proof as centreTwist_flip), with centre_pow in place of sq. So twistLinks is a Z_N action commuting with the kernel (sAct_twist and tAct_twist hold without sq). The neutral projector P₀ = N⁻¹ Σ_j J^j is a real symmetric idempotent commuting with T, because J^{−1} = J^T. Its kernel N⁻¹ Σ_j K(x, κ^j y) is continuous, symmetric and positive, so Spectral holds via hasSum_eigenvalues. For double_le one needs all N sectors, s_k = N⁻¹ Σ_j ω^{−jk} tw_j: complex sector kernels, or real pairs (k, −k), each a sum of λ^m ≥ 0, with s_k ≤ s_0 because tw_j > 0 (twAt_pos, FluxThree.lean:51). Then Z(2m) = Σ_k s_k(2m) ≤ Σ_k s_k(m)² ≤ s_0(m) Z(m), and the lower bound on the defect follows as in fluxFrac_le_boxDefect.",
+    "size": "substantial",
+    "already_searched": "grep 'centre N|ColourGlue' in OneBox: none. FluxThree's Twist3 handles three commuting involutions, not a Z_N action. 'TwistN|ZMod N.*Twist': none.",
+    "value": "The electric flux of SU(N) modulo N, triality for SU(3), as sectors of the 4D transfer on a box. The one-box input SmallBox then has a confinement half for every SU(N), not only for SU(2). This joins the two sessions' notions of the centre."
+   },
+   "check": {
+    "id": "Y1-12",
+    "verdict": "fix",
+    "reason": "The maths is right. centreFlip with centre N satisfies CentreTwist.central and .shift, and sPlaq_twist and tPlaq_twist use only those, not sq. κ^N = id by centre_pow. The neutral kernel N⁻¹Σ_j K(x,κ^j y) is symmetric and positive. Z(2m) = Σ_k s_k(2m) ≤ Σ s_k(m)² ≤ s_0(m)Z(m), because |s_k| ≤ N⁻¹Σ tw_j = s_0 when tw_j > 0. Exists elsewhere, not in the tree: the abstract Z_q content (sector kernels, sum_flux, flux_nonneg, double_le_noFlux for a ZMod q action) is intake/raw/ym_gap_wick_2026-12-14/YMGap/FluxSectors.lean and FluxCost.lean:310. It is on OpenAI's kernel type, through YM.TimeKernel.closed and NNKernel, so porting it needs the off-limits port, and it has to be redone in this tree's trZ/iter language. As typed, the proposal does not elaborate: `TwistN.spectral_neutral …` and `TwistN.double_le …` are elided, neutralZ is never defined, and kernelTwist/boxTwist require CentreTwist.sq, which fails for N ≥ 3, so a new box twist is needed.",
+    "corrected_lean": "namespace RH.OneBox\nopen MeasureTheory StatementsV3 RH.TransferOperator\n\nvariable {X : Type} [TopologicalSpace X] [CompactSpace X] [SecondCountableTopology X] [MeasurableSpace X]\n  [BorelSpace X] (μ : Measure X) [IsProbabilityMeasure μ]\n\n/-- A measure-preserving symmetry of the kernel whose `n`-th power is the identity. -/\nstructure TwistN (K : C(X × X, ℝ)) (n : ℕ) where\n  κ : X ≃ᵐ X\n  cont : Continuous κ\n  order : ∀ x, (⇑κ)^[n] x = x\n  mp : MeasurePreserving κ μ μ\n  inv : ∀ x y, K (κ x, κ y) = K (x, y)\n\nnamespace TwistN\nvariable {μ} {K : C(X × X, ℝ)} {n : ℕ} (τ : TwistN μ K n)\n\n/-- The trace of `T^m` on the functions fixed by `κ`. -/\nnoncomputable def neutral (m : ℕ) : ℝ :=\n  (n : ℝ)⁻¹ * ∑ j : Fin n, ∫ x, iter μ K (m - 1) (x, (⇑τ.κ)^[j] x) ∂μ\n\ntheorem spectral_neutral (hn : 0 < n) (hK : ∀ x y, K (x, y) = K (y, x))\n    (hpos : ∀ f : L2 μ, 0 ≤ inner ℝ f (kerOp μ K f)) : Spectral fun m => τ.neutral m\n\ntheorem double_le (hn : 0 < n) (hK : ∀ x y, K (x, y) = K (y, x))\n    (hpos : ∀ f : L2 μ, 0 ≤ inner ℝ f (kerOp μ K f)) (hKpos : ∀ p, 0 < K p) {m : ℕ} (hm : 2 ≤ m) :\n    trZ μ K (2 * m) ≤ τ.neutral m * trZ μ K m\nend TwistN\n\n/-- `e^{2πi/N}` on the links in the first direction that start on the plane `x₁ = 0`. -/\ndef centreFlip (N : ℕ) [NeZero N] (a b c : ℕ) : Fin a × Fin b × Fin c → Fin 3 → SUN N :=\n  fun q k => if k = 0 ∧ (q.1 : ℕ) = 0 then RH.ColourGlue.centre N else 1\n\nnoncomputable def boxTwistN (N : ℕ) [NeZero N] (β : ℝ) (a b c : ℕ) :\n    TwistN (linkHaar N (Fin a × Fin b × Fin c)) (siteKernel N (sliceSh a b c) β) N\n\n/-- The box partition function restricted to `N`-ality-neutral electric flux through the plane. -/\nnoncomputable def neutralZ (N : ℕ) [NeZero N] (β : ℝ) (m a b c : ℕ) : ℝ := (boxTwistN N β a b c).neutral m\n\ntheorem chargedFrac_le_boxDefect (N : ℕ) [NeZero N] {β : ℝ} (hβ : 0 ≤ β) {L₀ : ℕ} (hL₀ : 2 ≤ L₀) :\n    1 - neutralZ N β L₀ (2 * L₀) (2 * L₀) (2 * L₀) / boxZ N β L₀ (2 * L₀) (2 * L₀) (2 * L₀) ≤ boxDefect N β L₀\n\nend RH.OneBox",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec23.CubeGlue.Colour"
+    ]
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y1-13",
+    "title": "Gauss's law for the operator and a centre-even vacuum: eigenvectors of transfer are gauge-invariant and JΩ = Ω",
+    "kind": "join",
+    "joins": "RH.TransferOperator (transferKernel_gauge_left, int_abs_sq_le, transfer_hasRatio) with RH.OneBox's Twist/J and kernelTwist on the cubic slice (siteKernel_cube).",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.transferKernel_gauge_left",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:280",
+      "signature": "theorem transferKernel_gauge_left (β : ℝ) (g : SliceGauge N L) (U V : SliceConfig N L) : transferKernel N L β (sliceRotate g U, V) = transferKernel N L β (U, V)"
+     },
+     {
+      "name": "RH.TransferOperator.exists_continuous_eigen",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:62",
+      "signature": "theorem exists_continuous_eigen (K : C(X × X, ℝ)) {e : L2 μ} {κ : ℝ} (hκ : κ ≠ 0) (he : kerOp μ K e = κ • e) : ∃ f : C(X, ℝ), cls μ f = e ∧ act μ K f = κ • f"
+     },
+     {
+      "name": "RH.TransferOperator.int_abs_sq_le",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelGap.lean:45",
+      "signature": "theorem int_abs_sq_le {K : C(X × X, ℝ)} {c Λ : ℝ} (hc : 0 < c) (hKc : ∀ p, c ≤ K p) (hΛ : ∀ g : L2 μ, inner ℝ g (kerOp μ K g) ≤ Λ * ‖g‖ ^ 2) {u : L2 μ} (hu : inner ℝ u (kerOp μ K u) = Λ * ‖u‖ ^ 2) : (∫ x, |u x| ∂μ) ^ 2 ≤ (∫ x, u x ∂μ) ^ 2"
+     },
+     {
+      "name": "RH.OneBox.kernelTwist",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:118",
+      "signature": "noncomputable def kernelTwist (hc : CentreTwist sh c) (β : ℝ) : Twist (linkHaar N S) (siteKernel N sh β)"
+     },
+     {
+      "name": "RH.OneBox.siteKernel_cube",
+      "path_line": "Vendor/Whole/Dec23/OneBox/SiteKernel.lean:344",
+      "signature": "theorem siteKernel_cube (N L : ℕ) [NeZero L] (β : ℝ) : siteKernel N (fun i (x : SliceSite L) => sliceShift x i) β = transferKernel N L β := rfl"
+     },
+     {
+      "name": "RH.OneBox.Twist.J_kerOp",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:188",
+      "signature": "theorem J_kerOp (f : L2 μ) : τ.J (kerOp μ K f) = kerOp μ K (τ.J f)"
+     }
+    ],
+    "proposed_lean": "theorem transfer_gauge (N L : ℕ) [NeZero L] (β : ℝ) {e : L2 (sliceHaar N L)} {κ : ℝ} (hκ : κ ≠ 0)\n    (he : transfer N L β e = κ • e) :\n    ∃ f : C(SliceConfig N L, ℝ), cls _ f = e ∧ ∀ (g : SliceGauge N L) (U : SliceConfig N L), f (sliceRotate g U) = f U\ndef cubeFlip {N L : ℕ} (z : SUN N) : SliceSite L → Fin 3 → SUN N := fun x k => if k = 0 ∧ x 0 = 0 then z else 1\ntheorem vacuum_centre_even (N L : ℕ) [NeZero L] {β : ℝ} (hβ : 0 ≤ β) {z : SUN N} (hz : ∀ g, z * g = g * z) (hz2 : z * z = 1) :\n    ∃ (lam : ℝ) (ω : C(SliceConfig N L, ℝ)), 0 < lam ∧ act _ (transferKernel N L β) ω = lam • ω ∧\n      ∫ U, ω U * ω U ∂sliceHaar N L = 1 ∧ ∀ U, ω (RH.OneBox.twistLinks cubeFlip U) = ω U",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ],
+    "imports_built": true,
+    "proof_plan": "(1) Take f from exists_continuous_eigen. f = κ⁻¹·(x ↦ ∫ K(x,V) e V), and transferKernel_gauge_left makes this pointwise invariant. (2) CentreTwist (fun i x => sliceShift x i) cubeFlip: central and sq as in centreTwist_flip; for shift, (sliceShift p j) 0 = p 0 for j ≠ 0. kernelTwist is then a Twist of transferKernel by siteKernel_cube (rfl; linkHaar N (SliceSite L) is sliceHaar N L by definition). J commutes with transfer (J_kerOp) and is an isometry. JΩ is a top unit eigenvector, so JΩ = ±Ω by the simplicity in transfer_hasRatio. Ω has constant sign (int_abs_sq_le with c = min K > 0), so ∫Ω ≠ 0. J preserves ∫ (mp), so JΩ = Ω.",
+    "size": "short",
+    "already_searched": "grep 'theorem [a-zA-Z_]*(gauge|Gauss|invariant)' in TransferOperator/ and OneBox/: only kernel-level and Haar lemmas (SliceKernel.lean:129-280), nothing at operator level. transfer_operator NOTES: 'not stated as a theorem about the operator'.",
+    "value": "States as operator theorems the two facts the physical Hilbert space needs: the states that survive a step are gauge invariant (WightmanMassGapQFT's 'gauge-invariant states'), and the vacuum has no electric flux. It joins OneBox's Twist with TransferOperator's simplicity argument."
+   },
+   "check": {
+    "id": "Y1-13",
+    "verdict": "fix",
+    "reason": "transfer_gauge is true as typed: f = κ⁻¹∫K(·,V)e(V) and transferKernel_gauge_left. It is not already proved; only kernel-level lemmas exist. vacuum_centre_even has three defects. (1) `twistLinks cubeFlip U` omits z, given the proposal's own `cubeFlip {N L} (z : SUN N)`; it must be `twistLinks (cubeFlip z) U`. (2) `act _ (transferKernel N L β) ω`: act's measure appears in no type, so `_` cannot be inferred; write sliceHaar N L. (3) As typed the statement is near-vacuous: it says only that some positive eigenvalue has a twist-even unit eigenfunction, which holds without any vacuum content, since the even sector of a nonzero positive compact operator has one. It needs lam to be the top, e.g. ∀ f, ‖transfer f‖ ≤ lam‖f‖. With that the proof plan works. The top eigenspace is one-dimensional (transfer_hasRatio, r < 1), so JΩ = ±Ω. int_abs_sq_le, with hΛ from norm_le_of_ratio, gives ∫Ω ≠ 0, and J preserves ∫, so JΩ = Ω. CentreTwist for the cubic shifts holds because (sliceShift p j) 0 = p 0 for j ≠ 0. linkHaar N (SliceSite L) unfolds to sliceHaar N L.",
+    "corrected_lean": "open MeasureTheory StatementsV3 RH.TransferOperator in\ntheorem transfer_gauge (N L : ℕ) [NeZero L] (β : ℝ) {e : L2 (sliceHaar N L)} {κ : ℝ} (hκ : κ ≠ 0)\n    (he : transfer N L β e = κ • e) :\n    ∃ f : C(SliceConfig N L, ℝ), cls (sliceHaar N L) f = e ∧\n      ∀ (g : SliceGauge N L) (U : SliceConfig N L), f (sliceRotate g U) = f U\n\nopen StatementsV3 RH.TransferOperator in\n/-- `z` on the links in slice direction `0` that start on the plane `x 0 = 0`. -/\ndef cubeFlip {N L : ℕ} (z : SUN N) : SliceSite L → Fin 3 → SUN N :=\n  fun x k => if k = 0 ∧ x 0 = 0 then z else 1\n\nopen MeasureTheory StatementsV3 RH.TransferOperator in\ntheorem vacuum_centre_even (N L : ℕ) [NeZero L] {β : ℝ} (hβ : 0 ≤ β) {z : SUN N}\n    (hz : ∀ g, z * g = g * z) (hz2 : z * z = 1) :\n    ∃ (lam : ℝ) (ω : C(SliceConfig N L, ℝ)), 0 < lam ∧\n      (∀ f : L2 (sliceHaar N L), ‖transfer N L β f‖ ≤ lam * ‖f‖) ∧\n      act (sliceHaar N L) (transferKernel N L β) ω = lam • ω ∧\n      ∫ U, ω U * ω U ∂sliceHaar N L = 1 ∧ ∀ U, ω (RH.OneBox.twistLinks (cubeFlip z) U) = ω U",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ]
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y1-06",
+    "title": "Electric flux sector of a box = weight of odd 't Hooft wrapped flux in the character expansion (electric/magnetic duality on L⁴)",
+    "kind": "join",
+    "joins": "RH.OneBox.BoxFlux (fluxZ, Twist.tw: the operator picture, electric flux through the plane x₁ = 0) with RH.CubeGlue.LatticeCode (wrap, flux_codeword) and FluxSum (flux_sum): the magnetic flux of a pattern.",
+    "uses": [
+     {
+      "name": "RH.OneBox.fluxZ",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:172",
+      "signature": "noncomputable def fluxZ (n a b c : ℕ) : ℝ := (boxTwist N hz hz2 β a b c).sec (-1) n"
+     },
+     {
+      "name": "RH.OneBox.Twist.sec_eq",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:135",
+      "signature": "theorem sec_eq {s : ℝ} (hs : s * s = 1) (n : ℕ) : τ.sec s n = (trZ μ K n + s * τ.tw n) / 2"
+     },
+     {
+      "name": "RH.OneBox.Twist.tw",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:70",
+      "signature": "noncomputable def tw (n : ℕ) : ℝ := ∫ x, iter μ K (n - 1) (x, τ.κ x) ∂μ"
+     },
+     {
+      "name": "RH.CubeGlue.wrap",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/LatticeCode.lean:446",
+      "signature": "def wrap (q : Pair) : (Face L → R) →ₗ[R] R := ∑ x : LatticeSite L, (if x q.1.1 = 0 ∧ x q.1.2 = 0 then (1 : R) else 0) • LinearMap.proj (x, q)"
+     },
+     {
+      "name": "RH.CubeGlue.flux_codeword",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/LatticeCode.lean:613",
+      "signature": "theorem flux_codeword {k : Face L → ℕ} (h : fluxAmp k ≠ 0) : (fun p => (k p : ZMod 2)) ∈ faceCode (ZMod 2) L"
+     },
+     {
+      "name": "RH.CubeGlue.codeword_decomp",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/LatticeCode.lean:525",
+      "signature": "theorem codeword_decomp {c : Face L → R} (hc : c ∈ faceCode R L) : c - ∑ q : Pair, wrap q c • planeWord R q 0 ∈ cubes R L"
+     },
+     {
+      "name": "RH.CubeGlue.flux_sum",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/FluxSum.lean:127",
+      "signature": "theorem flux_sum {β : ℝ} (hβ : 0 < β) : HasSum (fun k : Face L → ℕ => (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * fluxAmp k) (wilsonPartitionFunction 2 L β / (Real.exp (-β) * Zβ β) ^ Fintype.card (Face L))"
+     },
+     {
+      "name": "RH.OneBox.central_plaq",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:32",
+      "signature": "theorem central_plaq {G : Type*} [Group G] {c₁ c₂ : G} (h₁ : ∀ g, c₁ * g = g * c₁) (h₂ : ∀ g, c₂ * g = g * c₂) (A B C D : G) : (c₁ * A) * (c₂ * B) * (c₁ * C)⁻¹ * (c₂ * D)⁻¹ = A * B * C⁻¹ * D⁻¹"
+     }
+    ],
+    "proposed_lean": "theorem fluxZ_eq_oddWrap (L : ℕ) [NeZero L] (hL : 2 ≤ L) {β : ℝ} (hβ : 0 < β) :\n    RH.OneBox.fluxZ 2 RH.OneBox.negOne_central RH.OneBox.negOne_sq β L L L L / RH.OneBox.boxZ 2 β L L L L =\n      (∑' k : Face L → ℕ, if RH.CubeGlue.wrap ⟨(0, 1), by decide⟩ (fun p => (k p : ZMod 2)) = 1 then\n          (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * fluxAmp k else 0) /\n      (∑' k : Face L → ℕ, (∏ p, ((k p : ℝ) + 1) * kappa β (k p)) * fluxAmp k)",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec23.CubeGlue.LatticeCode"
+    ],
+    "imports_built": true,
+    "proof_plan": "fluxZ L = (trZ L − tw L)/2 by sec_eq with s = −1. tw L is the box integral with the slice at the seam replaced by its flip. Redo siteZ_time (BoxTorus.lean) with κ at the seam. By central_plaq, the only plaquettes that change are the time plaquettes between slices L−1 and 0 in slice direction 0 starting on x₁ = 0, and each is multiplied by −1. This is a stack of L² faces of pair (0,1). Twisted wilson_weight plus the flux_sum argument plus chiK_negOne_pow_mul gives Z_tw/c = Σ_k (−1)^{Σ_{p∈P} k_p} w(k). For contributing k (flux_codeword), Σ_{p∈P} k_p ≡ wrap (0,1) mod 2. The reason: P is the wrap set translated in x₀, and translated wrap vanishes on cubes (adapt wrap_cube, LatticeCode.lean:463) and agrees on the six planes. Then (Z − Z_tw)/(2Z) is the odd-wrap weight over the total. Move the L⁴ box between Fin and ZMod with cubeSites (BoxTorus.lean).",
+    "size": "substantial",
+    "already_searched": "grep 'wrap|planeWord|faceCode' in Vendor/Whole/Dec23/OneBox/*.lean: none. grep 'fluxFrac|fluxZ|Twist|\\.tw ' in Vendor/Whole/Dec23/CubeGlue/*.lean: none. No module imports both OneBox and CubeGlue. one_box NOTES state φ = (1 − Z_twisted/Z)/2 in prose only.",
+    "value": "Joins the two sessions' notions of flux. The electric flux weight φ of OneBox's SmallBox split becomes the weight of patterns with odd 't Hooft wrapped magnetic flux in CubeGlue's character expansion. The confinement half of SmallBox then reads as a statement about the code faceCode."
+   },
+   "check": {
+    "id": "Y1-06",
+    "verdict": "keep",
+    "reason": "True as typed. The boxZ↔lattice identification runs through partition_eq_cyclic (time is coordinate 0, Fin.cons t x, slice direction i is i.succ) and boxZ_cube (cubeSites is the identity on coordinates). So `flip`'s links (k = 0, q.1 = 0) are 4D direction 1 at x₁ = 0. tw L twists only the seam: tPlaq(U,W,κV)(p,0) = −tPlaq, the L² faces of pair (0,1) at x₀ = L−1, x₁ = 0. For codewords the sum through any plane parallel to wrap's plane equals wrap: the rule at the direction-1 links telescopes in x₂, x₃. Then fluxZ/boxZ = (1 − tw/trZ)/2, which is the odd-wrap weight over the total, using sec_eq at s = −1, boxZ_eq_trZ and flux_codeword. Not already proved: the one_box NOTES state φ = (1 − Z_tw/Z)/2 in prose only. Notes for the builder: qualify kappa, fluxAmp and Face (YMCentre.Toy2D, RH.CubeGlue). This is the first module importing both OneBox and CubeGlue: Vendor.olean (Dec 23 14:45) predates the CubeGlue oleans (20:14), so the joint import is untested. Two negOne's will be in scope (RH.OneBox.negOne, YMIRBasin.ConcreteHaar.negOne); they are rfl-equal."
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y1-07",
+    "title": "SmallBox from the transfer's small-coupling rate: boxDefect ≤ 2 Σ_{i≠0}(λ_i/λ)^{L₀}, and SmallBox N β for β ≤ 1/20000",
+    "kind": "join",
+    "joins": "RH.OneBox.SmallBox and boxDefect (one session) with RH.TransferOperator.transfer_hasRatio_rate and hasSum_eigenvalues (the other session). It answers whether the rate gives SmallBox beyond smallBox_strong's 1/245760: yes, about 12× further (1/20000 at L₀ = 3; about 1/6000 at L₀ = 4 with a sharper exp bound). It cannot reach 1/160 because of the volume factor e^{24β(2L₀)³}.",
+    "uses": [
+     {
+      "name": "RH.OneBox.boxDefect",
+      "path_line": "Vendor/Whole/Dec23/OneBox/OneBox.lean:52",
+      "signature": "noncomputable def boxDefect (N : ℕ) (β : ℝ) (L₀ : ℕ) : ℝ := 1 - boxZ N β (2 * L₀) (2 * L₀) (2 * L₀) (2 * L₀) / boxZ N β L₀ (2 * L₀) (2 * L₀) (2 * L₀) ^ 2"
+     },
+     {
+      "name": "RH.OneBox.SmallBox",
+      "path_line": "Vendor/Whole/Dec23/OneBox/OneBox.lean:104",
+      "signature": "def SmallBox (N : ℕ) (β : ℝ) : Prop := ∃ L₀ : ℕ, 2 ≤ L₀ ∧ boxDefect N β L₀ < 1 / 80"
+     },
+     {
+      "name": "RH.OneBox.smallBox_strong",
+      "path_line": "Vendor/Whole/Dec23/OneBox/OneBox.lean:153",
+      "signature": "theorem smallBox_strong (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (hβ1 : β < 1 / 245760) : SmallBox N β"
+     },
+     {
+      "name": "RH.TransferOperator.transfer_hasRatio_rate",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SmallCoupling.lean:232",
+      "signature": "theorem transfer_hasRatio_rate (N L : ℕ) [NeZero L] {β : ℝ} (hβ : 0 ≤ β) : HasRatio (transfer N L β) (rate β)"
+     },
+     {
+      "name": "RH.TransferOperator.rate",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SmallCoupling.lean:157",
+      "signature": "noncomputable def rate (β : ℝ) : ℝ := 40 * (1 - Real.exp (-(4 * β)))"
+     },
+     {
+      "name": "RH.TransferOperator.hasSum_eigenvalues",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelTrace.lean:233",
+      "signature": "theorem hasSum_eigenvalues {K : C(X × X, ℝ)} (hK : ∀ x y, K (x, y) = K (y, x)) : ∃ (ι : Type u) (_ : Countable ι) (e : HilbertBasis ι ℝ (L2 μ)) (lam : ι → ℝ), (∀ i, kerOp μ K (e i) = lam i • e i) ∧ ∀ n : ℕ, HasSum (fun i => lam i ^ (n + 2)) (cyclic μ K (n + 2))"
+     },
+     {
+      "name": "RH.OneBox.boxZ_cube",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxTorus.lean:311",
+      "signature": "theorem boxZ_cube (N L : ℕ) [NeZero L] (β : ℝ) (n : ℕ) [NeZero n] : cyclic (sliceHaar N L) (transferKernel N L β) n = boxZ N β n L L L"
+     },
+     {
+      "name": "RH.TransferOperator.norm_le_of_ratio",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:173",
+      "signature": "theorem norm_le_of_ratio {T : H →L[ℝ] H} (hs : (T : H →ₗ[ℝ] H).IsSymmetric) {lam r : ℝ} {Ω : H} (hl : 0 < lam) (hr : r ≤ 1) (hΩ : ‖Ω‖ = 1) (hT : T Ω = lam • Ω) (hf : ∀ f, inner ℝ Ω f = 0 → ‖T f‖ ≤ r * lam * ‖f‖) (g : H) : ‖T g‖ ≤ lam * ‖g‖"
+     },
+     {
+      "name": "RH.TransferOperator.plaq_le_two",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SlabWeight.lean:202",
+      "signature": "theorem plaq_le_two (N : ℕ) (g : SUN N) : plaq N g ≤ 2"
+     },
+     {
+      "name": "RH.TransferOperator.transferKernel_le_one",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:262",
+      "signature": "theorem transferKernel_le_one {β : ℝ} (hβ : 0 ≤ β) (U V : SliceConfig N L) : transferKernel N L β (U, V) ≤ 1"
+     }
+    ],
+    "proposed_lean": "theorem boxDefect_le_spectral {N : ℕ} {β : ℝ} (hβ : 0 ≤ β) {L₀ : ℕ} (hL₀ : 2 ≤ L₀) {r : ℝ} (hr0 : 0 ≤ r) (hr : r < 1)\n    (h : HasRatio (transfer N (2 * L₀) β) r) :\n    ∃ lam : ℝ, Real.exp (-(12 * β * ((2 * L₀ : ℕ) : ℝ) ^ 3)) ≤ lam ∧\n      boxDefect N β L₀ ≤ 2 * r ^ (L₀ - 2) * ((1 - lam ^ 2) / lam ^ 2)\ntheorem smallBox_rate (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 20000) : RH.OneBox.SmallBox N β",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.OneBox",
+     "Vendor.Whole.Dec23.TransferOperator.SmallCoupling"
+    ],
+    "imports_built": true,
+    "proof_plan": "Take the eigenbasis from hasSum_eigenvalues at side 2L₀. Z(m) = Σλ_i^m = boxZ m (2L₀)³ by boxZ_cube. λ_i ≥ 0 by transfer_nonneg. Exactly one i₀ has λ_{i₀} = lam, and the others have λ_i ≤ r·lam: this is the argument inside KernelChain.hasRatio_of_eigen, with r < 1 making the eigenspace one-dimensional. With x_i = (λ_i/lam)^{L₀}, the purity (1+Σx²)/(1+Σx)² ≥ 1 − 2Σx, so defect ≤ 2S_{L₀}. S_{L₀} ≤ r^{L₀−2}S_2. S_2·lam² ≤ Z(2) − lam², and Z(2) = ∫∫K² ≤ 1 by transferKernel_le_one. lam ≥ ⟪1, T1⟫ ≥ min K ≥ e^{−12β|S|} (norm_le_of_ratio; sliceAction ≤ 6|S| and timeAction ≤ 6|S| by plaq_le_two). For L₀ = 3, |S| = 216: rate β ≤ 160β (1 − e^{−x} ≤ x) and e^{5184β} < 1/(1 − 5184β) (Real.exp_bound_div_one_sub_of_interval'). So 2·160β·(e^{5184β} − 1) ≤ 0.006 < 1/80 for β ≤ 1/20000.",
+    "size": "short",
+    "already_searched": "grep 'SmallBox|transfer_hasRatio_rate' outside OneBox/*.lean, SmallCoupling.lean and Axioms files: only RH.RotorGap.SmallBox (Vendor/Whole/Dec23/RotorGap/SmallBox.lean:100), a different object (rotor spins on the square lattice). one_box NOTES call smallBox_strong 'the only statement that a box is small'.",
+    "value": "The first use of the TransferOperator session's rate to verify the OneBox session's one-box input. It gives the general bound defect ≤ 2·(thermal weight off the vacuum) and a 12× larger verified range. It also shows exactly why this route stops near β ≈ 2·10⁻⁴: the e^{24β(2L₀)³} factor."
+   },
+   "check": {
+    "id": "Y1-07",
+    "verdict": "fix",
+    "reason": "The maths is right. With exactly one top i₀ (since r < 1) and x_i = (λ_i/lam)^{L₀}, defect = (2S + S² − Q)/(1+S)² ≤ 2S. S ≤ r^{L₀−2}S₂ and S₂·lam² ≤ Z(2) − lam² ≤ 1 − lam² (transferKernel_le_one). sliceAction ≤ 6|S| and timeAction ≤ 6|S| give K ≥ e^{−12β|S|}, so lam ≥ e^{−12β(2L₀)³}. Numbers at L₀ = 3, β = 1/20000: 2·0.008·(e^{0.2592} − 1) ≈ 0.0047 < 1/80. Defect as typed: `transfer N (2 * L₀) β` needs [NeZero (2 * L₀)], and nothing supplies it because L₀ is a bare variable, so the statement does not elaborate. Adding [NeZero L₀] makes NeZero.mul fire. Exists elsewhere, not in the tree: the purity step 1 − purity ≤ 2·(excited weight) is intake/raw/ym_gap_wick_2026-12-14/YMGap/ThermalPurity.lean `one_sub_purity_le_s`, on finite spectra. Value: UniformGap itself is already proved for β ≤ 1/160 (SmallCoupling.uniformGap_small), so this gains only for SmallBox and its flux halves. Both RH.OneBox.plaq_le_two and RH.TransferOperator.plaq_le_two are in scope with these imports: qualify them.",
+    "corrected_lean": "open MeasureTheory StatementsV3 RH.TransferOperator in\ntheorem boxDefect_le_spectral {N : ℕ} {β : ℝ} (hβ : 0 ≤ β) {L₀ : ℕ} [NeZero L₀] (hL₀ : 2 ≤ L₀) {r : ℝ}\n    (hr0 : 0 ≤ r) (hr : r < 1) (h : HasRatio (transfer N (2 * L₀) β) r) :\n    ∃ lam : ℝ, Real.exp (-(12 * β * ((2 * L₀ : ℕ) : ℝ) ^ 3)) ≤ lam ∧\n      RH.OneBox.boxDefect N β L₀ ≤ 2 * r ^ (L₀ - 2) * ((1 - lam ^ 2) / lam ^ 2)\n\ntheorem smallBox_rate (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 20000) : RH.OneBox.SmallBox N β",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.OneBox.OneBox",
+     "Vendor.Whole.Dec23.TransferOperator.SmallCoupling"
+    ]
+   },
+   "slice": "Y1-4d-lattice"
+  }
+ ],
+ "checker_missed_notes": {}
+}

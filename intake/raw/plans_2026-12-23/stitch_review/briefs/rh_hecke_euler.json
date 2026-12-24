@@ -1,0 +1,317 @@
+{
+ "unit": "rh_hecke_euler",
+ "folder": "HeckeEulerStitch",
+ "module_dir": "Vendor/Whole/Dec24/HeckeEulerStitch",
+ "intake_dir": "intake/raw/plans_2026-12-24/rh_hecke_euler",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "R3-08",
+    "title": "grh-compact's Hecke Euler data are OpenAI's: locIdele = ideleSingle, CharUnramifiedAt = IsUnramifiedAt, heckeCoeff gives HasHeckeEulerFactors",
+    "kind": "identification",
+    "joins": "grh-compact's Hecke-L layer (Lib.ClassField.HeckeL.EulerProduct: locIdele, uniformizer, CharUnramifiedAt, heckeCoeff on Mathlib's FiniteAdeleRing) with OpenAI's (ideleSingle, IsUnramifiedAt, HasHeckeEulerFactors on Mathlib's AdeleRing). Both index places by HeightOneSpectrum (𝓞 K) and complete by v.adicCompletion K, so the types already agree",
+    "uses": [
+     {
+      "name": "locIdele",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/EulerProduct.lean:27",
+      "signature": "def locIdele : (LocField v)ˣ →* (𝔸f K)ˣ := unitsMapNonUnital (singleAdele v)"
+     },
+     {
+      "name": "unitsMapNonUnital",
+      "path_line": "Ports/GrhCompact/Lib/PadicHodge/Crystalline/NonUnitalUnits.lean:38",
+      "signature": "def unitsMapNonUnital {K R} [Ring K] [Ring R] (f : K →ₙ+* R) := Units.map ⟨⟨fun x ↦ 1 + f (x - 1), by simp⟩, ...⟩"
+     },
+     {
+      "name": "uniformizer / v_uniformizer",
+      "path_line": "Ports/GrhCompact/Lib/Adelic/Adeles/CoprimeValuation.lean:74",
+      "signature": "def uniformizer := Units.mk0 (w.valuedAdicCompletion_surjective E (exp (-1))).choose (by grind [exp_pos]); @[simp] lemma v_uniformizer : v (uniformizer w).1 = exp (-1)"
+     },
+     {
+      "name": "CharUnramifiedAt",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/EulerProduct.lean:116",
+      "signature": "def CharUnramifiedAt v := ∀ u, Valued.v u.1 = 1 → ψ (locIdele v u) = 1"
+     },
+     {
+      "name": "heckeCoeff",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/EulerProduct.lean:120",
+      "signature": "def heckeCoeff S := indicator Sᶜ fun v ↦ (ψ (locIdele v (uniformizer v))).1"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.ideleSingle",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/EulerFactors.lean:81",
+      "signature": "def ideleSingle (v : FinitePrime K) : (v.adicCompletion K)ˣ →* Ideles K := Units.map { toFun := fun x => (1, RestrictedProduct.mulSingle (HeightOneSpectrum.adicCompletionIntegers K) v x), ... }"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.IsUnramifiedAt",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/EulerFactors.lean:89",
+      "signature": "def IsUnramifiedAt (χ : HeckeCharacter K) (v : FinitePrime K) : Prop := ∀ x : (v.adicCompletion K)ˣ, Valued.v x.val = 1 → χ.character (ideleSingle v x) = 1"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.HasHeckeEulerFactors",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/EulerFactors.lean:95",
+      "signature": "structure HasHeckeEulerFactors (χ : HeckeCharacter K) (D : FinitePrime K → ℂ → ℂ) : Prop where exists_uniformizer (v) : ∃ x : (v.adicCompletion K)ˣ, Valued.v x.val = WithZero.exp (-1 : ℤ); formula (v x h s) : D v s = if IsUnramifiedAt χ v then 1 - χ.character (ideleSingle v x) * (v.asIdeal.absNorm : ℂ) ^ (-s) else 1"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/HeckeEulerJoin/HeckeEulerJoin.lean, namespace RH.HeckeEulerJoin\nvariable {K : Type} [Field K] [NumberField K]\n\n/-- finite idèles into Mathlib's idèles, y ↦ (1, y) -/\nnoncomputable def finIncl : (FiniteAdeleRing (𝓞 K) K)ˣ →* (AdeleRing (𝓞 K) K)ˣ :=\n  Units.map (MonoidHom.inr (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K))\n\ntheorem ideleSingle_eq (v : FinPlace K) (x : (v.adicCompletion K)ˣ) :\n    RH.OpenAIERH.ideleSingle v x = finIncl (locIdele v x)\n\nnoncomputable def finPart (χ : RH.OpenAIERH.HeckeCharacter K) : (𝔸f K)ˣ →* ℂˣ :=\n  (χ.character.toMonoidHom.comp finIncl).toHomUnits\n\ntheorem isUnramifiedAt_iff (χ : RH.OpenAIERH.HeckeCharacter K) (v : FinPlace K) :\n    RH.OpenAIERH.IsUnramifiedAt χ v ↔ CharUnramifiedAt (finPart χ) v\n\ntheorem exists_uniformizer_grh (v : FinPlace K) :\n    ∃ x : (v.adicCompletion K)ˣ, Valued.v x.val = WithZero.exp (-1 : ℤ) := ⟨uniformizer v, v_uniformizer v⟩\n\ntheorem eulerFactor_eq_heckeCoeff (χ : RH.OpenAIERH.HeckeCharacter K) {D}\n    (hD : RH.OpenAIERH.HasHeckeEulerFactors χ D) (v : FinPlace K) (s : ℂ) :\n    D v s = if RH.OpenAIERH.IsUnramifiedAt χ v then 1 - heckeCoeff (finPart χ) ∅ v * (v.q : ℂ) ^ (-s) else 1 := by\n  rw [hD.formula v (uniformizer v) (v_uniformizer v) s]; simp [heckeCoeff, finPart, ideleSingle_eq]",
+    "imports": [
+     "Lib.ClassField.HeckeL.HeckeContinuation",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHDefs",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.GeneralSeat"
+    ],
+    "imports_built": true,
+    "proof_plan": "ideleSingle_eq: Units.ext, Prod.ext. The first components are 1 = 1. The second is RestrictedProduct.mulSingle v x = 1 + singleAdele v (x − 1), checked at every place: x at v (singleAdele_same) and 1 elsewhere (singleAdele_of_ne). isUnramifiedAt_iff: rewrite with ideleSingle_eq, then Units.ext_iff and the toHomUnits coercion. eulerFactor_eq_heckeCoeff: the formula field applied to grh-compact's uniformizer (v_uniformizer is the OpenAI uniformizer condition; WithZero.exp is opened in CoprimeValuation), and heckeCoeff at S = ∅ is the indicator of univ.",
+    "size": "short",
+    "already_searched": "grep -rn --include='*.lean' --exclude-dir=.lake 'heckeCoeff\\|CharUnramifiedAt\\|locIdele' outside Ports/GrhCompact (none); grep 'ideleSingle' in Vendor (ERHDefs abbrev, DirichletHecke/HeckeDirichlet, GeneralSeat.hecke_factor, all on OpenAI's side only); DirichletHecke.ideleEquiv joins OpenAI's place-indexed Idele to Mathlib's adèle units, not to grh-compact's 𝔸f.",
+    "value": "The dictionary between the two proofs' Hecke L-functions. It is the base for R3-09 and R3-10, and it shows that OpenAI's existential Euler denominators are grh-compact's heckeCoeff."
+   },
+   "check": {
+    "id": "R3-08",
+    "verdict": "fix",
+    "reason": "The identification is correct. grh-compact's FinPlace is HeightOneSpectrum (𝓞 E) (CoprimeValuation.lean:32), its LocField w is w.adicCompletion E, and FinPlace.q is w.1.absNorm, so the place types and norms agree with OpenAI's. locIdele v x = 1 + singleAdele v (x − 1) is RestrictedProduct.mulSingle v x at every place. v_uniformizer is Valued.v (uniformizer w).1 = WithZero.exp (-1), which is exactly OpenAI's uniformizer condition. grh-compact's own 𝔸 is (InfinitePlace → ℂ) × 𝔸f, not Mathlib's AdeleRing, so the new finIncl into AdeleRing is needed; AdeleRing is a `def` deriving CommRing from the product, so Units.map of MonoidHom.inr typechecks by defeq. Lib.ClassField.HeckeL.* lies in New.Main's import closure, which ShtukaRH already imports together with OAI, so the root-level names do not clash. One fix is needed: eulerFactor_eq_heckeCoeff uses `if IsUnramifiedAt χ v` on a non-decidable Prop. It needs `open scoped Classical` (OpenAI's EulerFactors.lean opens it), so that the instance is Classical.propDecidable and rewriting with hD.formula matches.",
+    "corrected_lean": "-- Vendor/Whole/Dec23/HeckeEulerJoin/HeckeEulerJoin.lean, namespace RH.HeckeEulerJoin\nopen NumberField IsDedekindDomain\nopen scoped Classical\nvariable {K : Type} [Field K] [NumberField K]\n\nnoncomputable def finIncl : (FiniteAdeleRing (𝓞 K) K)ˣ →* (AdeleRing (𝓞 K) K)ˣ :=\n  Units.map (MonoidHom.inr (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K))\n\ntheorem ideleSingle_eq (v : FinPlace K) (x : (v.adicCompletion K)ˣ) :\n    RH.OpenAIERH.ideleSingle v x = finIncl (locIdele v x)\n\nnoncomputable def finPart (χ : RH.OpenAIERH.HeckeCharacter K) : (𝔸f K)ˣ →* ℂˣ :=\n  (χ.character.toMonoidHom.comp finIncl).toHomUnits\n\ntheorem isUnramifiedAt_iff (χ : RH.OpenAIERH.HeckeCharacter K) (v : FinPlace K) :\n    RH.OpenAIERH.IsUnramifiedAt χ v ↔ CharUnramifiedAt (finPart χ) v\n\ntheorem exists_uniformizer_grh (v : FinPlace K) :\n    ∃ x : (v.adicCompletion K)ˣ, Valued.v x.val = WithZero.exp (-1 : ℤ) := ⟨uniformizer v, v_uniformizer v⟩\n\ntheorem eulerFactor_eq_heckeCoeff (χ : RH.OpenAIERH.HeckeCharacter K) {D : RH.OpenAIERH.FinitePrime K → ℂ → ℂ}\n    (hD : RH.OpenAIERH.HasHeckeEulerFactors χ D) (v : FinPlace K) (s : ℂ) :\n    D v s = if RH.OpenAIERH.IsUnramifiedAt χ v then 1 - heckeCoeff (finPart χ) ∅ v * (v.q : ℂ) ^ (-s) else 1",
+    "corrected_imports": [
+     "Lib.ClassField.HeckeL.HeckeContinuation",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHDefs",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.GeneralSeat"
+    ]
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-09",
+    "title": "OpenAI's Hecke L-function at real s > 1 is grh-compact's eulerProd",
+    "kind": "join",
+    "joins": "OpenAI's IsLFunction D S L (complex continuation, Euler product on Re s > 1) with grh-compact's eulerProd (real-variable Euler product used in Hecke's theorem at s = 1)",
+    "uses": [
+     {
+      "name": "hasProd_eulerProd",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/EulerProduct.lean:189",
+      "signature": "lemma hasProd_eulerProd (hs : 1 < s) : HasProd (fun v ↦ (1 - a v * v.q ^ (-s : ℂ))⁻¹) (eulerProd a s)   [include ha : ∀ v, ‖a v‖ ≤ 1]"
+     },
+     {
+      "name": "eulerProd",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/EulerProduct.lean:124",
+      "signature": "def eulerProd := extendFrom (.Ioi 1) fun s : ℝ ↦ (-∑' v, (1 + -(a v * v.q ^ (-s : ℂ))).log).exp"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.IsLFunction.euler",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/EulerFactors.lean:53",
+      "signature": "euler (s : ℂ) (hs : 1 < s.re) : HasProd (fun v => if v ∈ S then 1 else (D v s)⁻¹) (L s)"
+     },
+     {
+      "name": "hecke_unit",
+      "path_line": "Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralSeat.lean:152",
+      "signature": "theorem hecke_unit (χ : HeckeCharacter K) (x : Ideles K) : ‖χ.character x‖ = 1"
+     },
+     {
+      "name": "RH.HeckeEulerJoin.eulerFactor_eq_heckeCoeff (R3-08)",
+      "path_line": "new (R3-08)",
+      "signature": "theorem eulerFactor_eq_heckeCoeff (χ) {D} (hD : HasHeckeEulerFactors χ D) (v) (s : ℂ) : D v s = if IsUnramifiedAt χ v then 1 - heckeCoeff (finPart χ) ∅ v * (v.q : ℂ) ^ (-s) else 1"
+     }
+    ],
+    "proposed_lean": "theorem isLFunction_eq_eulerProd (χ : RH.OpenAIERH.HeckeCharacter K) {D}\n    (hD : RH.OpenAIERH.HasHeckeEulerFactors χ D) {S : Finset (FinPlace K)} {L : ℂ → ℂ}\n    (hL : RH.OpenAIERH.IsLFunction D S L) {s : ℝ} (hs : 1 < s) :\n    L s = eulerProd (fun v => if v ∈ S ∨ ¬ RH.OpenAIERH.IsUnramifiedAt χ v then 0\n      else heckeCoeff (finPart χ) ∅ v) s :=\n  (hL.euler s (by simpa using hs)).unique (by\n    convert hasProd_eulerProd (a := _) (fun v => ?_) hs using 2 <;> ...)",
+    "imports": [
+     "Vendor.Whole.Dec23.HeckeEulerJoin.HeckeEulerJoin (R3-08)",
+     "Lib.ClassField.HeckeL.HeckeContinuation"
+    ],
+    "imports_built": false,
+    "proof_plan": "The factors agree pointwise by eulerFactor_eq_heckeCoeff: when v ∈ S or v is ramified both factors are (1 − 0)⁻¹ = 1, and otherwise they are equal. ‖a v‖ ≤ 1 from hecke_unit via ideleSingle_eq. Then HasProd.unique. imports_built is false only because R3-08 is new; its own imports are built.",
+    "size": "short",
+    "already_searched": "grep 'eulerProd' outside Ports/GrhCompact (none); no theorem evaluates an OpenAI IsLFunction at real points against another Euler product.",
+    "value": "Puts one Hecke L-function under both proofs' names. Every grh-compact statement about eulerProd at real s then becomes a statement about OpenAI's L."
+   },
+   "check": {
+    "id": "R3-09",
+    "verdict": "fix",
+    "reason": "True and new: eulerProd is used nowhere outside Ports/GrhCompact. hasProd_eulerProd takes ha : ∀ v, ‖a v‖ ≤ 1 explicitly as its first argument and then hs (EulerProduct.lean:153, 189). The factors agree at every v: for v ∈ S both are 1; for a ramified v ∉ S, D v s = 1 and a v = 0; otherwise they are equal by R3-08. The statement's `if v ∈ S ∨ ¬ IsUnramifiedAt χ v` is not decidable without `open scoped Classical`, so the statement needs it. It depends on R3-08's module.",
+    "corrected_lean": "open scoped Classical in\ntheorem isLFunction_eq_eulerProd (χ : RH.OpenAIERH.HeckeCharacter K) {D : RH.OpenAIERH.FinitePrime K → ℂ → ℂ}\n    (hD : RH.OpenAIERH.HasHeckeEulerFactors χ D) {S : Finset (FinPlace K)} {L : ℂ → ℂ}\n    (hL : RH.OpenAIERH.IsLFunction D S L) {s : ℝ} (hs : 1 < s) :\n    L s = eulerProd (fun v => if v ∈ S ∨ ¬ RH.OpenAIERH.IsUnramifiedAt χ v then 0\n      else heckeCoeff (finPart χ) ∅ v) s :=\n  (hL.euler s (by simpa using hs)).unique (hasProd_eulerProd (fun v => ?_) hs |>.congr ?_)\n-- ‖a v‖ ≤ 1 from RH.GeneralSeat.hecke_unit and ideleSingle_eq; factorwise equality from eulerFactor_eq_heckeCoeff",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.HeckeEulerJoin.HeckeEulerJoin",
+     "Lib.ClassField.HeckeL.HeckeContinuation"
+    ]
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-10",
+    "title": "grh-compact's Hecke theorem at s = 1 for OpenAI's L: for finite-order χ trivial at infinity with χ² ≠ 1, OpenAI's Hecke L is analytic and nonzero at 1",
+    "kind": "join",
+    "joins": "grh-compact's exists_analyticAt_one_eulerProd / eulerProd_ne_zero (IsHeckeOfType) with OpenAI's HeckeCharacter and its IsLFunction continuation, a point (Re s = 1) that OpenAI's statements do not cover",
+    "uses": [
+     {
+      "name": "IsHeckeOfType",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/EulerProduct.lean:111",
+      "signature": "def IsHeckeOfType [PlaceEmbedding K] := ψ.ker.IsOpen ∧ ∀ x, ψ (principalIdele x) * ∏ w, (Φ w x.1 / ‖Φ w x‖) ^ n w = 1"
+     },
+     {
+      "name": "IsHeckeOfType.exists_analyticAt_one_eulerProd",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/HeckeContinuation.lean:108",
+      "signature": "lemma exists_analyticAt_one_eulerProd (h0 : ψ ≠ 1) : ∃ F, AnalyticAt ℝ F 1 ∧ ∀ᶠ s in nhds 1, 1 < s → F s = eulerProd (heckeCoeff ψ S) s   [variable (h : IsHeckeOfType ψ n) (hS : Set.Finite S)]"
+     },
+     {
+      "name": "IsHeckeOfType.eulerProd_ne_zero",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/HeckeContinuation.lean:185",
+      "signature": "lemma eulerProd_ne_zero (h2 : ψ ^ 2 ≠ 1) {s} (hs : 1 ≤ s) : eulerProd (heckeCoeff ψ S) s ≠ 0"
+     },
+     {
+      "name": "IsHeckeOfType.exists_hasPrimeDensity",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/HeckeContinuation.lean:168",
+      "signature": "lemma exists_hasPrimeDensity (h0 : ψ ≠ 1) : ContinuousOn (eulerProd (heckeCoeff ψ S)) (.Ici 1) ∧ ..."
+     },
+     {
+      "name": "eventually_unramified",
+      "path_line": "Ports/GrhCompact/Lib/ClassField/HeckeL/EulerProduct.lean:99",
+      "signature": "lemma eventually_unramified {C} [CommGroup C] (ψ : (𝔸f K)ˣ →* C) (h : ψ.ker.IsOpen) : ∀ᶠ v in .cofinite, ∀ x, Valued.v x.1 = 1 → ψ (locIdele v x) = 1"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.asChar (open kernel of a finite-order character)",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Hecke.lean:193",
+      "signature": "def asChar : CFT.Char (Ideles K) where toMonoidHom := χ.character.toMonoidHom.codRestrict qbar (mem_qbar χ); isOpen_ker := ..."
+     }
+    ],
+    "proposed_lean": "theorem isLFunction_analyticAt_one_ne_zero [PlaceEmbedding K] (χ : RH.OpenAIERH.HeckeCharacter K)\n    (h∞ : ∀ x : Kˣ, finPart χ (principalIdele x) = 1) (h2 : finPart χ ^ 2 ≠ 1) {D}\n    (hD : RH.OpenAIERH.HasHeckeEulerFactors χ D) {S : Finset (FinPlace K)} {L : ℂ → ℂ}\n    (hL : RH.OpenAIERH.IsLFunction D S L) :\n    AnalyticAt ℂ L 1 ∧ L 1 ≠ 0",
+    "imports": [
+     "Vendor.Whole.Dec23.HeckeEulerJoin.HeckeEulerJoin (R3-08, R3-09)",
+     "Lib.ClassField.HeckeL.HeckeContinuation",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.Hecke"
+    ],
+    "imports_built": false,
+    "proof_plan": "First IsHeckeOfType (finPart χ) 0. The kernel is open: it is the preimage under the continuous finIncl of the open kernel of asChar χ, so finite order gives open kernel (asChar.isOpen_ker). The principal condition is h∞, since ∏ (·)^0 = 1. The ramified set R is finite (eventually_unramified), so take S' := ↑S ∪ R. R3-09 gives L s = eulerProd (heckeCoeff (finPart χ) S') s for real s > 1, since the indicator functions agree. exists_analyticAt_one_eulerProd gives F analytic at 1 that agrees on (1, 1+ε). ContinuousOn at Ici 1 with eulerProd_ne_zero gives F 1 = eulerProd 1 ≠ 0. L is meromorphic in normal form at 1 (hL.nf) and bounded along s ↓ 1, so its order at 1 is ≥ 0; then L is analytic at 1 with L 1 = lim F = F 1 ≠ 0.",
+    "size": "substantial",
+    "already_searched": "grep 'exists_analyticAt_one_eulerProd\\|eulerProd_ne_zero\\|IsHeckeOfType' outside Ports/GrhCompact (none); OpenAI's IsLFunction.ne covers only Re s > 1 and RegularOffCriticalLine only 0 < Re s < 1; DedekindLine covers Dedekind ζ at Re s ≥ 1 only (trivial character).",
+    "value": "Transfers a theorem of Alpöge's proof (Hecke L(1, ψ) ≠ 0) onto OpenAI's Hecke L-functions at the boundary point OpenAI's statements leave out. This makes it a one-side-proves-the-other's-object stitch."
+   },
+   "check": {
+    "id": "R3-10",
+    "verdict": "fix",
+    "reason": "The statement is true and non-vacuous. h∞ (finPart χ trivial on Kˣ) holds exactly when χ_∞ = 1, for example for even Dirichlet characters of order ≥ 3, and finPart χ ^ 2 ≠ 1 implies ψ ≠ 1. Normal form at 1, plus L = eulerProd → F(1) ≠ 0 along real s ↓ 1, forces order 0 at 1. The signatures match: exists_analyticAt_one_eulerProd and eulerProd_ne_zero take (h : IsHeckeOfType ψ n) (hS : Set.Finite S) with [PlaceEmbedding K] (HeckeContinuation.lean:31, 108, 185). The plan does not work as written: the open kernel is taken from OAI's asChar.isOpen_ker, but asChar sits in LFunction/Hecke.lean, a `module` file that exports only heckeCriticalStrip_of_nonvanishing. The finite-order argument (values in the finite set nthRoots n 1) must be restated, as HeckeDirichlet.lean already does for ideleMap. The [PlaceEmbedding K] binder is harmless, since a low-priority default instance exists. It depends on R3-08 and R3-09.",
+    "corrected_lean": "theorem isOpen_ker_character (χ : RH.OpenAIERH.HeckeCharacter K) :\n    IsOpen ((χ.character.toMonoidHom.ker : Subgroup (RH.OpenAIERH.Ideles K)) : Set (RH.OpenAIERH.Ideles K))\n-- restated from OAI's private asChar.isOpen_ker (Hecke.lean:196-203): χ lands in (Polynomial.nthRoots n 1).toFinset, a discrete set\n\ntheorem isHeckeOfType_finPart [PlaceEmbedding K] (χ : RH.OpenAIERH.HeckeCharacter K)\n    (h∞ : ∀ x : Kˣ, finPart χ (principalIdele x) = 1) : IsHeckeOfType (finPart χ) 0\n\ntheorem isLFunction_analyticAt_one_ne_zero [PlaceEmbedding K] (χ : RH.OpenAIERH.HeckeCharacter K)\n    (h∞ : ∀ x : Kˣ, finPart χ (principalIdele x) = 1) (h2 : finPart χ ^ 2 ≠ 1) {D : RH.OpenAIERH.FinitePrime K → ℂ → ℂ}\n    (hD : RH.OpenAIERH.HasHeckeEulerFactors χ D) {S : Finset (FinPlace K)} {L : ℂ → ℂ}\n    (hL : RH.OpenAIERH.IsLFunction D S L) :\n    AnalyticAt ℂ L 1 ∧ L 1 ≠ 0",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.HeckeEulerJoin.HeckeEulerJoin",
+     "Lib.ClassField.HeckeL.HeckeContinuation",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.GeneralSeat"
+    ]
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-11",
+    "title": "grh-compact's GRH gives OpenAI's HeckeCriticalStrip over ℚ, for every finite-order idèle-class character of ℚ",
+    "kind": "join",
+    "joins": "grh-compact's DirichletLNonvanishingRightOfHalf (via DirichletCriticalLine) and our dirichlet_of_hecke (Hecke ℚ → Dirichlet) with OpenAI's Hecke statement at K = ℚ (HasHeckeEulerFactors, IsLFunction, RegularOffCriticalLine). Together with the existing dirichletCriticalLine_of_heckeCriticalStrip (which uses only hH ℚ) this makes OpenAI's Hecke statement over ℚ equivalent to Dirichlet GRH",
+    "uses": [
+     {
+      "name": "RH.BilliardBound.HeckeDirichlet.dirichlet_of_hecke",
+      "path_line": "Vendor/Whole/Dec22/HartnollAdelic/HeckeDirichlet.lean:493",
+      "signature": "theorem dirichlet_of_hecke (ψ : HeckeCharacter ℚ) : ∃ (N : ℕ) (_ : NeZero N) (χ : DirichletCharacter ℂ N), ∀ v : FinitePrime ℚ, IsUnit ((Ideal.absNorm v.asIdeal : ℕ) : ZMod N) → IsUnramifiedAt ψ v ∧ ∀ x : (v.adicCompletion ℚ)ˣ, Valued.v x.val = WithZero.exp (-1 : ℤ) → ψ.character (ideleSingle v x) = χ ((Ideal.absNorm v.asIdeal : ℕ) : ZMod N)"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.euler_asHecke",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Hecke.lean:223",
+      "signature": "theorem euler_asHecke : HasHeckeEulerFactors χ (asHecke χ).eulerDen"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.IsLFunction",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/EulerFactors.lean:50",
+      "signature": "structure IsLFunction (D : FinitePrime K → ℂ → ℂ) (S : Finset (FinitePrime K)) (L : ℂ → ℂ) : Prop where nf : MeromorphicNFOn L Set.univ; euler (s : ℂ) (hs : 1 < s.re) : HasProd (fun v => if v ∈ S then 1 else (D v s)⁻¹) (L s); ne (s : ℂ) (hs : 1 < s.re) : L s ≠ 0"
+     },
+     {
+      "name": "RH.ProofStitch.dirichletCriticalLine_of_alpoge",
+      "path_line": "Vendor/Whole/Dec14/ProofStitch/ProofStitch.lean:45",
+      "signature": "theorem dirichletCriticalLine_of_alpoge : RH.OpenAIERH.DirichletCriticalLine"
+     },
+     {
+      "name": "RH.TurokCmHartnollMp-GeneralSeat hecke_unit",
+      "path_line": "Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralSeat.lean:152",
+      "signature": "theorem hecke_unit (χ : HeckeCharacter K) (x : Ideles K) : ‖χ.character x‖ = 1"
+     },
+     {
+      "name": "DirichletCharacter.LSeries_eulerProduct_hasProd",
+      "path_line": ".lake/packages/mathlib/Mathlib/NumberTheory/EulerProduct/DirichletLSeries.lean:112",
+      "signature": "theorem DirichletCharacter.LSeries_eulerProduct_hasProd {N : ℕ} (χ : DirichletCharacter ℂ N) (hs : 1 < s.re) : HasProd (fun p : Primes ↦ (1 - χ p * (p : ℂ) ^ (-s))⁻¹) (L ↗χ s)"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/HeckeRat/HeckeRat.lean, namespace RH.HeckeRat\ntheorem heckeCriticalStrip_rat_of_dirichletCriticalLine (h : RH.OpenAIERH.DirichletCriticalLine)\n    (ψ : RH.OpenAIERH.HeckeCharacter ℚ) :\n    ∃ D, RH.OpenAIERH.HasHeckeEulerFactors ψ D ∧ ∀ S, ∃ L, RH.OpenAIERH.IsLFunction D S L ∧\n      (∀ s : ℂ, 0 < s.re → s.re < 1 → AnalyticAt ℂ L s) ∧ RH.OpenAIERH.RegularOffCriticalLine L\n\ntheorem heckeCriticalStrip_rat_grhCompact (ψ : RH.OpenAIERH.HeckeCharacter ℚ) :\n    ∃ D, RH.OpenAIERH.HasHeckeEulerFactors ψ D ∧ ∀ S, ∃ L, RH.OpenAIERH.IsLFunction D S L ∧\n      (∀ s : ℂ, 0 < s.re → s.re < 1 → AnalyticAt ℂ L s) ∧ RH.OpenAIERH.RegularOffCriticalLine L :=\n  heckeCriticalStrip_rat_of_dirichletCriticalLine RH.ProofStitch.dirichletCriticalLine_of_alpoge ψ",
+    "imports": [
+     "Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet",
+     "Vendor.Whole.Dec14.ProofStitch.ProofStitch",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.GeneralSeat",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.Hecke"
+    ],
+    "imports_built": true,
+    "proof_plan": "D := (asHecke ψ).eulerDen with euler_asHecke. χ mod N from dirichlet_of_hecke ψ. For each finite S put T := S ∪ {v | N(v) ∣ N}. The function L₀(s) := L(χ,s) · ∏_{v ∈ T} c_v(s) uses the finite corrections: (1 − χ(p)p^{−s}) at v ∈ S with p ∤ N, and (1 − ψ(ϖ_v)p^{−s})^{−1} at p ∣ N where ψ is unramified and v ∉ S. Each correction has |coefficient| ≤ 1 (hecke_unit), so it is analytic and nonzero on Re s > 0. Take L := toMeromorphicNFOn L₀ univ (Mathlib), which changes L₀ only at the pole s = 1 of the trivial character and on Re s = 0. Euler product: LSeries_eulerProduct_hasProd, reindexed by RH.OpenAIERH.primeEquiv, times the finite corrections; the factors agree with D at every prime by dirichlet_of_hecke for p ∤ N and by D's definition at p ∣ N. ne from HasProd of nonzero factors. Analytic in the strip: L(χ,·) is differentiable off 1 (DirichletCharacter.differentiableAt_LFunction). RegularOffCriticalLine: an off-line strip zero of L is a zero of L(χ,·), against h.",
+    "size": "substantial",
+    "already_searched": "grep -rn 'heckeCriticalStrip\\|HeckeCriticalStrip' Vendor (only ERHDefs abbrev, ERHNodes, ShtukaWire.strips_*, GeneralSeat.hecke restating OpenAI's theorem); grep 'dirichlet_of_hecke' (used only in HeckeDirichlet for HeckeWave.no_hecke_character); no theorem derives any HeckeCriticalStrip instance from New.grh.",
+    "value": "A cross-proof transfer in the direction that is missing: Alpöge's GRH proves OpenAI's Hecke theorem over ℚ. The equivalence of OpenAI's Hecke layer at ℚ and Dirichlet GRH would then be complete in both directions."
+   },
+   "check": {
+    "id": "R3-11",
+    "verdict": "fix",
+    "reason": "The statement is true and the route is new. Its conclusion is not new: RH.OpenAIERH.exists_heckeLFunction ℚ ψ (ERHNodes.lean) already proves it from OpenAI's theorem, so only the DirichletCriticalLine route is added. The proof plan does not work as written. It uses OAI's asHecke and euler_asHecke from LFunction/Hecke.lean, which is a `module` file whose only public declaration is heckeCriticalStrip_of_nonvanishing (line 273). Those names are not exported; hartnoll_adelic/NOTES.md:437 says so, and that is why HeckeDirichlet.lean restates ideleMap word for word. D must be built directly instead. Two names are also wrong: the lemma at HeckeDirichlet.lean:493 is RH.BilliardBound.dirichlet_of_hecke (not ...HeckeDirichlet.dirichlet_of_hecke), and the norm lemma is RH.GeneralSeat.hecke_unit. A literal iff at ℚ would also need a version of dirichletCriticalLine_of_heckeCriticalStrip that takes only the K = ℚ instance; it now takes HeckeCriticalStrip for every K.",
+    "corrected_lean": "-- Vendor/Whole/Dec23/HeckeRat/HeckeRat.lean, namespace RH.HeckeRat\nopen NumberField IsDedekindDomain\nopen scoped Classical\n\n/-- a uniformizer of ℚ_v (Mathlib's surjectivity of the valuation) -/\nnoncomputable def unif (v : RH.OpenAIERH.FinitePrime ℚ) : (v.adicCompletion ℚ)ˣ :=\n  Units.mk0 (v.valuedAdicCompletion_surjective ℚ (WithZero.exp (-1 : ℤ))).choose (by\n    intro h; have := (v.valuedAdicCompletion_surjective ℚ (WithZero.exp (-1 : ℤ))).choose_spec; simp_all)\n\nnoncomputable def heckeDen (ψ : RH.OpenAIERH.HeckeCharacter ℚ) (v : RH.OpenAIERH.FinitePrime ℚ) (s : ℂ) : ℂ :=\n  if RH.OpenAIERH.IsUnramifiedAt ψ v then\n    1 - ψ.character (RH.OpenAIERH.ideleSingle v (unif v)) * (v.asIdeal.absNorm : ℂ) ^ (-s) else 1\n\ntheorem hasHeckeEulerFactors_heckeDen (ψ : RH.OpenAIERH.HeckeCharacter ℚ) :\n    RH.OpenAIERH.HasHeckeEulerFactors ψ (heckeDen ψ)\n\ntheorem heckeCriticalStrip_rat_of_dirichletCriticalLine (h : RH.OpenAIERH.DirichletCriticalLine)\n    (ψ : RH.OpenAIERH.HeckeCharacter ℚ) :\n    ∃ D, RH.OpenAIERH.HasHeckeEulerFactors ψ D ∧ ∀ S, ∃ L, RH.OpenAIERH.IsLFunction D S L ∧\n      (∀ s : ℂ, 0 < s.re → s.re < 1 → AnalyticAt ℂ L s) ∧ RH.OpenAIERH.RegularOffCriticalLine L\n\ntheorem heckeCriticalStrip_rat_grhCompact (ψ : RH.OpenAIERH.HeckeCharacter ℚ) :\n    ∃ D, RH.OpenAIERH.HasHeckeEulerFactors ψ D ∧ ∀ S, ∃ L, RH.OpenAIERH.IsLFunction D S L ∧\n      (∀ s : ℂ, 0 < s.re → s.re < 1 → AnalyticAt ℂ L s) ∧ RH.OpenAIERH.RegularOffCriticalLine L :=\n  heckeCriticalStrip_rat_of_dirichletCriticalLine RH.ProofStitch.dirichletCriticalLine_of_alpoge ψ\n-- proof of the first: D := heckeDen ψ; χ from RH.BilliardBound.dirichlet_of_hecke ψ; |ψ| = 1 from RH.GeneralSeat.hecke_unit;\n-- formula at any uniformizer x: x = unif v · (x · (unif v)⁻¹) with valuation 1 on the second factor, so IsUnramifiedAt gives equal values.",
+    "corrected_imports": [
+     "Vendor.Whole.Dec22.HartnollAdelic.HeckeDirichlet",
+     "Vendor.Whole.Dec14.ProofStitch.ProofStitch",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.GeneralSeat"
+    ]
+   },
+   "slice": "R3-two-proofs-stitched"
+  },
+  {
+   "candidate": {
+    "id": "R3-18",
+    "title": "OpenAI's finite-order Hecke characters trivial at infinity are grh-compact's algebraic Hecke characters of infinity type 0",
+    "kind": "identification",
+    "joins": "OpenAI's HeckeCharacter K (idèlic, finite order, on Mathlib's AdeleRing) with grh-compact's AlgHeckeChar K (pairs (θ, n) on the finite idèles, used by its Artin map and class field theory, Lib.General.Groups.ArtinDefs). It is the entry to comparing the two formal class field theories in the tree (grh-compact Lib.ClassField.Global vs OpenAI Transcendence.Arith.CFT)",
+    "uses": [
+     {
+      "name": "algHeckeChars / AlgHeckeChar",
+      "path_line": "Ports/GrhCompact/Lib/General/Groups/ArtinDefs.lean:87",
+      "signature": "noncomputable def algHeckeChars : Subgroup (((𝔸f K)ˣ →* ℂˣ) × Multiplicative ((K →+* ℂ) → ℤ)) := .ofDiv {θ | IsOpen (SetLike.coe _) ∧ ∀ x, θ.1 (principalIdele x) = ∏ σ, σ x ^ (-θ.2.toAdd σ)} ...; abbrev AlgHeckeChar := ↥(algHeckeChars K)"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.HeckeCharacter",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/EulerFactors.lean:74",
+      "signature": "structure HeckeCharacter (K : Type) [Field K] [NumberField K] where character : Ideles K →ₜ* ℂ; principal (x : Kˣ) : character (Units.map (algebraMap K (AdeleRing (𝓞 K) K)).toMonoidHom x) = 1; finite_order : ∃ n : ℕ, 0 < n ∧ ∀ x, character x ^ n = 1"
+     },
+     {
+      "name": "OAI.NumberTheory.ExtendedRiemannHypothesis.asChar",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/ExtendedRiemannHypothesis/LFunction/Hecke.lean:193",
+      "signature": "def asChar : CFT.Char (Ideles K) where toMonoidHom := χ.character.toMonoidHom.codRestrict qbar (mem_qbar χ); isOpen_ker := ..."
+     },
+     {
+      "name": "RH.HeckeEulerJoin.finPart (R3-08)",
+      "path_line": "new (R3-08)",
+      "signature": "noncomputable def finPart (χ : RH.OpenAIERH.HeckeCharacter K) : (𝔸f K)ˣ →* ℂˣ"
+     }
+    ],
+    "proposed_lean": "noncomputable def toAlgHeckeChar (χ : RH.OpenAIERH.HeckeCharacter K)\n    (h∞ : ∀ y : (InfiniteAdeleRing K)ˣ, χ.character (Units.map (MonoidHom.inl _ _) y) = 1) : AlgHeckeChar K :=\n  ⟨(finPart χ, 1), isOpen_ker_finPart χ, fun x => by simpa using principal_finPart χ h∞ x⟩\n\ntheorem toAlgHeckeChar_unramified_iff (χ) (h∞) (v : FinPlace K) :\n    RH.OpenAIERH.IsUnramifiedAt χ v ↔ CharUnramifiedAt (toAlgHeckeChar χ h∞).1.1 v",
+    "imports": [
+     "Vendor.Whole.Dec23.HeckeEulerJoin.HeckeEulerJoin (R3-08)",
+     "Lib.General.Groups.ArtinDefs",
+     "OAI.NumberTheory.ExtendedRiemannHypothesis.LFunction.Hecke"
+    ],
+    "imports_built": false,
+    "proof_plan": "Open kernel: the preimage of asChar χ's open kernel under the continuous finIncl. Principal: χ(diag x) = 1 = χ(x_∞, 1)·χ(1, x_f), and the infinite factor is 1 by h∞, so θ(principal x) = 1 = ∏ σ(x)^0. For totally complex K, h∞ follows from finite order and connectedness of (ℂˣ)^{r₂}, which can be a separate lemma. Unramified iff: R3-08's isUnramifiedAt_iff.",
+    "size": "substantial",
+    "already_searched": "grep -rn 'AlgHeckeChar\\|algHeckeChars\\|HeckeChar\\b' outside Ports/GrhCompact (none); the record's Dirichlet–Hecke joins (DirichletHecke, HeckeDirichlet, ideleEquiv) go between OpenAI's place-indexed Idele, Mathlib adèles and Dirichlet characters only.",
+    "value": "Opens the comparison of the two independent class field theories in the tree at the level of their characters. It is the object both proofs' Hecke and Artin steps run on."
+   },
+   "check": {
+    "id": "R3-18",
+    "verdict": "fix",
+    "reason": "The map is correct and nothing in the tree compares AlgHeckeChar with OpenAI's characters. With θ.2 = 1 the condition becomes θ.1(principalIdele x) = ∏ σ x^0 = 1. A trivial infinite part implies this, through diag x = inl(x_∞)·inr(x_f), and for K = ℚ it excludes odd characters, so it is not vacuous. The fixes are: (1) the open kernel must not come from OAI's asChar, which sits in Hecke.lean (a module) and is not exported; restate the finite-order argument, which can be shared with R3-10. (2) Give MonoidHom.inl's arguments explicitly, since AdeleRing is a `def` over the product. (3) The title says 'are' (an identification), but only a one-way map and an unramified-iff are proposed. It depends on R3-08.",
+    "corrected_lean": "theorem isOpen_ker_finPart (χ : RH.OpenAIERH.HeckeCharacter K) : IsOpen ((finPart χ).ker : Set (𝔸f K)ˣ)\n-- preimage under the continuous finIncl of the open kernel of χ.character (finite order: values in nthRoots n 1), restated, not OAI's asChar\n\ntheorem principal_finPart (χ : RH.OpenAIERH.HeckeCharacter K)\n    (h∞ : ∀ y : (InfiniteAdeleRing K)ˣ,\n      χ.character (Units.map (MonoidHom.inl (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K)) y) = 1)\n    (x : Kˣ) : finPart χ (principalIdele x) = 1\n\nnoncomputable def toAlgHeckeChar (χ : RH.OpenAIERH.HeckeCharacter K)\n    (h∞ : ∀ y : (InfiniteAdeleRing K)ˣ,\n      χ.character (Units.map (MonoidHom.inl (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K)) y) = 1) :\n    AlgHeckeChar K :=\n  ⟨(finPart χ, 1), isOpen_ker_finPart χ, fun x => by simpa using principal_finPart χ h∞ x⟩\n\ntheorem toAlgHeckeChar_unramified_iff (χ : RH.OpenAIERH.HeckeCharacter K) (h∞) (v : FinPlace K) :\n    RH.OpenAIERH.IsUnramifiedAt χ v ↔ CharUnramifiedAt (toAlgHeckeChar χ h∞).1.1 v",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.HeckeEulerJoin.HeckeEulerJoin",
+     "Lib.General.Groups.ArtinDefs"
+    ]
+   },
+   "slice": "R3-two-proofs-stitched"
+  }
+ ],
+ "checker_missed_notes": {}
+}

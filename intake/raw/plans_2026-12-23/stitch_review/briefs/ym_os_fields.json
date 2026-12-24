@@ -1,0 +1,205 @@
+{
+ "unit": "ym_os_fields",
+ "folder": "OSFields",
+ "module_dir": "Vendor/Whole/Dec24/OSFields",
+ "intake_dir": "intake/raw/plans_2026-12-24/ym_os_fields",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "Y1-19",
+    "title": "In WightmanMassGapQFT, hamiltonian_mass_gap and Δ_pos follow from the other fields",
+    "kind": "correction",
+    "joins": "StatementsV3.WightmanMassGapQFT with itself: semigroup_mass_gap + T_zero + H_generates_T imply hamiltonian_mass_gap, and Δ_eq_os + osData.massGap_pos imply Δ_pos.",
+    "uses": [
+     {
+      "name": "StatementsV3.WightmanMassGapQFT.semigroup_mass_gap",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:792",
+      "signature": "semigroup_mass_gap : ∀ (t : ℝ) (ψ : HilbertState), 0 ≤ t → inner ℝ vacuum ψ = 0 → ‖T t ψ‖ ≤ Real.exp (-Δ * t) * ‖ψ‖"
+     },
+     {
+      "name": "StatementsV3.WightmanMassGapQFT.H_generates_T",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:807",
+      "signature": "H_generates_T : ∀ (ψ : core), HasDerivWithinAt (fun t : ℝ => T t ψ.1) (-(H ψ)) (Set.Ici 0) 0"
+     },
+     {
+      "name": "StatementsV3.WightmanMassGapQFT.hamiltonian_mass_gap",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:819",
+      "signature": "hamiltonian_mass_gap : ∀ (ψ : core), inner ℝ vacuum ψ.1 = 0 → Δ * ‖ψ.1‖ ^ 2 ≤ inner ℝ ψ.1 (H ψ)"
+     },
+     {
+      "name": "StatementsV3.WightmanMassGapQFT.T_zero",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:738",
+      "signature": "T_zero : T 0 = ContinuousLinearMap.id ℝ HilbertState"
+     },
+     {
+      "name": "StatementsV3.WightmanMassGapQFT.Δ_pos",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:790",
+      "signature": "Δ_pos : 0 < Δ   (with Δ_eq_os : Δ = osData.massGap, :789, and EuclideanOSPackage.massGap_pos : 0 < massGap, :637)"
+     }
+    ],
+    "proposed_lean": "theorem hamiltonian_gap_of_semigroup {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (T : ℝ → E →L[ℝ] E) (Ω ψ Hψ : E) (Δ : ℝ)\n    (hT0 : T 0 = ContinuousLinearMap.id ℝ E) (hgap : ∀ t, 0 ≤ t → ‖T t ψ‖ ≤ Real.exp (-Δ * t) * ‖ψ‖)\n    (hgen : HasDerivWithinAt (fun t : ℝ => T t ψ) (-Hψ) (Set.Ici 0) 0) : Δ * ‖ψ‖ ^ 2 ≤ inner ℝ ψ Hψ\ntheorem StatementsV3.WightmanMassGapQFT.hamiltonian_mass_gap_of {N : ℕ} (Q : WightmanMassGapQFT N) (ψ : Q.core) (hψ : inner ℝ Q.vacuum ψ.1 = 0) :\n    Q.Δ * ‖ψ.1‖ ^ 2 ≤ inner ℝ ψ.1 (Q.H ψ) :=\n  hamiltonian_gap_of_semigroup Q.T Q.vacuum ψ.1 (Q.H ψ) Q.Δ Q.T_zero (fun t ht => Q.semigroup_mass_gap t ψ.1 ht hψ) (Q.H_generates_T ψ)\ntheorem StatementsV3.WightmanMassGapQFT.Δ_pos_of {N : ℕ} (Q : WightmanMassGapQFT N) : 0 < Q.Δ := Q.Δ_eq_os ▸ Q.osData.massGap_pos",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.Statements"
+    ],
+    "imports_built": true,
+    "proof_plan": "Let f t = ⟪ψ, T t ψ⟫. HasDerivWithinAt f ⟪ψ, −Hψ⟫ (Ici 0) 0 by HasDerivWithinAt.inner with a constant. f 0 = ‖ψ‖² by T_zero. f t ≤ ‖ψ‖‖T t ψ‖ ≤ e^{−Δt}‖ψ‖² (real_inner_le_norm). Let g t = e^{−Δt}‖ψ‖², with derivative −Δ‖ψ‖² at 0 and g 0 = f 0. For t > 0 the slopes satisfy (f t − f 0)/t ≤ (g t − g 0)/t. Take limits along 𝓝[>] 0 (hasDerivWithinAt_iff_tendsto_slope restricted to Ioi, le_of_tendsto_of_tendsto). This gives −⟪ψ,Hψ⟫ ≤ −Δ‖ψ‖².",
+    "size": "short",
+    "already_searched": "grep 'hamiltonian_mass_gap|semigroup_mass_gap' outside Statements.lean: none. No instance of WightmanMassGapQFT exists in Vendor (YM_MAP §8.6 says the same).",
+    "value": "Sharpens the target spec. The gap content of WightmanMassGapQFT is semigroup_mass_gap alone, and its lattice counterpart at integer times is exactly UniformGap (Y1-16). A constructor would not need to prove hamiltonian_mass_gap or Δ_pos."
+   },
+   "check": {
+    "id": "Y1-19",
+    "verdict": "keep",
+    "reason": "True. The field names and types match Statements.lean: T_zero at :738, semigroup_mass_gap at :792 (with 0 ≤ t and ⟪vacuum,ψ⟫ = 0), H_generates_T at :807 (HasDerivWithinAt … (−(H ψ)) (Ici 0) 0), hamiltonian_mass_gap at :819, Δ_eq_os and Δ_pos at :789–790, massGap_pos at :637. Proof check: f(t) = ⟪ψ,T tψ⟫ ≤ e^{−Δt}‖ψ‖² = g(t) with f(0) = g(0). Comparing slopes along 𝓝[>]0 (Ici 0 \\ {0} = Ioi 0) gives −⟪ψ,Hψ⟫ ≤ −Δ‖ψ‖². Nothing outside Statements mentions these fields. Nit: the abstract lemma's argument Ω is unused (a linter warning only); it can be dropped."
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y1-20",
+    "title": "The canonical actionObs realisation satisfies the lattice fields of EuclideanOSPackage: locality at stencil radius 1 (with continuity, gauge invariance, translation covariance)",
+    "kind": "discharge",
+    "joins": "StatementsV3.localWilsonDensity with the latObs_* fields of StatementsV3.EuclideanOSPackage, for latObs k actionObs = localWilsonDensity (z_k = 1, c_k = 0).",
+    "uses": [
+     {
+      "name": "StatementsV3.EuclideanOSPackage.latObs_local",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:573",
+      "signature": "latObs_local : ∀ (k : ℕ) (O : Obs) (y : LatticeSite (L_k k)) (U U' : LatticeConfig N (L_k k)), (∀ (z : LatticeSite (L_k k)) (μ : Fin 4), WithinLatticeStencil (stencilRadius k O) y z → U z μ = U' z μ) → latObs k O y U = latObs k O y U'"
+     },
+     {
+      "name": "StatementsV3.WithinLatticeStencil",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:468",
+      "signature": "def WithinLatticeStencil {L : ℕ} (R : ℕ) (y z : LatticeSite L) : Prop := ∃ (δ : Fin 4 → ℤ), (∀ μ : Fin 4, |δ μ| ≤ (R : ℤ)) ∧ z = y + fun μ => (δ μ : ZMod L)"
+     },
+     {
+      "name": "StatementsV3.localWilsonDensity",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:264",
+      "signature": "def localWilsonDensity (N L : ℕ) (U : LatticeConfig N L) (y : LatticeSite L) : ℝ := ∑ μ : Fin 4, ∑ ν ∈ Finset.univ.filter (fun ν : Fin 4 => μ < ν), (1 - (Matrix.trace (plaquetteHolonomy U y μ ν : Matrix (Fin N) (Fin N) ℂ)).re / (N : ℝ))"
+     },
+     {
+      "name": "StatementsV3.localWilsonDensity_gaugeTransform",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:357",
+      "signature": "theorem localWilsonDensity_gaugeTransform (N L : ℕ) (g : LatticeSite L → SUN N) (U : LatticeConfig N L) (y : LatticeSite L) : localWilsonDensity N L (gaugeTransform g U) y = localWilsonDensity N L U y"
+     },
+     {
+      "name": "StatementsV3.localWilsonDensity_configShift",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:363",
+      "signature": "theorem localWilsonDensity_configShift (N L : ℕ) (U : LatticeConfig N L) (y z : LatticeSite L) : localWilsonDensity N L U (y + z) = localWilsonDensity N L (configShift z U) y"
+     },
+     {
+      "name": "StatementsV3.localWilsonDensity_continuous",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:305",
+      "signature": "theorem localWilsonDensity_continuous (N L : ℕ) (y : LatticeSite L) : Continuous (fun U : LatticeConfig N L => localWilsonDensity N L U y)"
+     }
+    ],
+    "proposed_lean": "theorem localWilsonDensity_local (N L : ℕ) (U U' : LatticeConfig N L) (y : LatticeSite L)\n    (h : ∀ (z : LatticeSite L) (μ : Fin 4), WithinLatticeStencil 1 y z → U z μ = U' z μ) :\n    localWilsonDensity N L U y = localWilsonDensity N L U' y\ntheorem actionObs_lattice_fields (N L : ℕ) :\n    (∀ y, Continuous fun U : LatticeConfig N L => localWilsonDensity N L U y) ∧\n    (∀ y (g : LatticeSite L → SUN N) U, localWilsonDensity N L (gaugeTransform g U) y = localWilsonDensity N L U y) ∧\n    (∀ y z U, localWilsonDensity N L U (y + z) = localWilsonDensity N L (configShift z U) y) ∧\n    (∀ y U U', (∀ z μ, WithinLatticeStencil 1 y z → U z μ = U' z μ) → localWilsonDensity N L U y = localWilsonDensity N L U' y)",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.Statements"
+    ],
+    "imports_built": true,
+    "proof_plan": "Each plaquette at y uses links at y, latticeShift y μ and latticeShift y ν. y is in the stencil with δ = 0. latticeShift y μ = y + Pi.single μ 1 is in it with δ = Pi.single μ (1 : ℤ), since ((Pi.single μ (1:ℤ)) ν : ZMod L) = Pi.single μ 1 ν by Pi.single_apply, Int.cast_one and Int.cast_zero, and |δ| ≤ 1. Rewrite the four links in plaquetteHolonomy and congr. The other three clauses are the existing Statements lemmas.",
+    "size": "mechanical",
+    "already_searched": "grep 'WithinLatticeStencil|stencilRadius' over every .lean: only Statements (OpenAI's submission has an unrelated stencilRadius in YM/Push).",
+    "value": "Discharges, for the distinguished observable, the four lattice fields (latObs_continuous, latObs_gauge_invariant, latObs_trans_covariant, latObs_local with stencilRadius 1, so stencil_phys_zero follows from a_k → 0). What is left of EuclideanOSPackage is then its continuum part only."
+   },
+   "check": {
+    "id": "Y1-20",
+    "verdict": "keep",
+    "reason": "True and not proved: WithinLatticeStencil and stencilRadius occur only in Statements. The plaquettes at y read links at y, latticeShift y μ = y + Pi.single μ 1, and latticeShift y ν. The witnesses are δ = 0 and δ = Pi.single μ (1:ℤ), with Int.cast pointwise (Pi.single_apply, Int.cast_one, Int.cast_zero), and |δ| ≤ 1. The other three conjuncts are the existing lemmas at Statements :305, :357 and :363."
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y1-21",
+    "title": "Lattice symmetries of wilsonExpectation: translations (configShift) and axis permutations",
+    "kind": "discharge",
+    "joins": "StatementsV3 (configShift, localWilsonDensity_configShift) with RH.OneBox.siteZ_congr's relabelling argument. This gives the lattice counterpart of os1 for expectations, not only for Z.",
+    "uses": [
+     {
+      "name": "StatementsV3.configShift",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:249",
+      "signature": "def configShift {N L : ℕ} (z : LatticeSite L) (U : LatticeConfig N L) : LatticeConfig N L := fun x μ => U (x + z) μ"
+     },
+     {
+      "name": "StatementsV3.localWilsonDensity_configShift",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:363",
+      "signature": "theorem localWilsonDensity_configShift (N L : ℕ) (U : LatticeConfig N L) (y z : LatticeSite L) : localWilsonDensity N L U (y + z) = localWilsonDensity N L (configShift z U) y"
+     },
+     {
+      "name": "RH.OneBox.siteZ_congr",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxTorus.lean:89",
+      "signature": "theorem siteZ_congr {Y : Type} [Fintype Y] (shY : Fin 4 → Y → Y) (e : X ≃ Y) (σ : Equiv.Perm (Fin 4)) (h : ∀ μ x, e (sh μ x) = shY (σ μ) (e x)) (β : ℝ) : siteZ N sh β = siteZ N shY β"
+     },
+     {
+      "name": "StatementsV3.wilsonExpectation_gaugeTransform",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:413",
+      "signature": "theorem wilsonExpectation_gaugeTransform (N L : ℕ) [NeZero L] (β : ℝ) (g : LatticeSite L → SUN N) (F : LatticeConfig N L → ℝ) : wilsonExpectation N L β (fun U => F (gaugeTransform g U)) = wilsonExpectation N L β F"
+     }
+    ],
+    "proposed_lean": "theorem wilsonAction_configShift (N L : ℕ) [NeZero L] (β : ℝ) (z : LatticeSite L) (U : LatticeConfig N L) :\n    wilsonAction N L β (configShift z U) = wilsonAction N L β U\ntheorem measurePreserving_configShift (N L : ℕ) [NeZero L] (z : LatticeSite L) :\n    MeasurePreserving (configShift (N := N) z) (latticeHaar N L) (latticeHaar N L)\ntheorem wilsonExpectation_configShift (N L : ℕ) [NeZero L] (β : ℝ) (z : LatticeSite L) (F : LatticeConfig N L → ℝ) :\n    wilsonExpectation N L β (fun U => F (configShift z U)) = wilsonExpectation N L β F\ntheorem wilsonExpectation_perm (N L : ℕ) [NeZero L] (β : ℝ) (σ : Equiv.Perm (Fin 4)) (F : LatticeConfig N L → ℝ) :\n    wilsonExpectation N L β (fun U => F (fun x μ => U (fun ν => x (σ.symm ν)) (σ μ))) = wilsonExpectation N L β F",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.Statements",
+     "Vendor.Whole.Dec23.OneBox.BoxTorus"
+    ],
+    "imports_built": true,
+    "proof_plan": "configShift z is MeasurableEquiv.piCongrLeft along Equiv.addRight z, which is measure preserving (measurePreserving_piCongrLeft). The action: Σ_y LWD(configShift z U) y = Σ_y LWD U (y + z) = Σ_y LWD U y (localWilsonDensity_configShift, Equiv.sum_comp). Then MeasurePreserving.integral_comp' in the numerator and in Z, as wilsonExpectation_gaugeTransform does. Permutations: carry F through the proof of siteZ_congr, using planes_perm and plaq4_swap.",
+    "size": "short",
+    "already_searched": "grep 'configShift|gaugeTransform' outside Statements: none (only Axioms). No translation or permutation invariance of wilsonAction or latticeHaar is proved anywhere.",
+    "value": "The translation and hypercubic covariance of the Wilson measure, the lattice form of os1. Y1-17 and Y1-18 need it to move slice observables to time 0. Small on its own."
+   },
+   "check": {
+    "id": "Y1-21",
+    "verdict": "keep",
+    "reason": "True and not proved: configShift is used only in Statements and Axioms. Σ_y LWD(configShift z U) y = Σ_y LWD U (y+z) = Σ LWD U, by localWilsonDensity_configShift and Equiv.addRight. configShift z is piCongrLeft along +z, which is measure-preserving, and integral_comp' then needs no integrability. For permutations, P_{U'}(x,μ,ν) = P_U(σ·x, σμ, σν) because σ·(x + e_μ) = σ·x + e_{σμ}. Orientation flips are handled by plaq(g⁻¹) = plaq(g) (planes_perm, plaq4_swap), and the map is a coordinate permutation of identical Haar factors, so it is measure-preserving."
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y2-25",
+    "title": "Correction: prove ¬ LatticePolyakovGap1 (its docstring cites a refutation that is not in the repository)",
+    "kind": "correction",
+    "joins": "Seth's Compactified.GGLondonModel statement with its own claimed status",
+    "uses": [
+     {
+      "name": "YMCentre.Compactified.LatticePolyakovGap1",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Compactified/GGLondonModel.lean:214",
+      "signature": "def LatticePolyakovGap1 : Prop := ∃ b₀ c : ℝ, 0 < b₀ ∧ 0 < c ∧ ∀ b : ℝ, b₀ ≤ b → ∀ F G : LocalGaugeInvObs, ∃ K : ℝ, 0 ≤ K ∧ ∀ (L : ℕ) (hL : 4 ≤ L), ∀ z : Site3 L, letI : NeZero L := ⟨by omega⟩; |ggConn L b (F.eval L) (shiftObs z G)| ≤ K * Real.exp (-Real.exp (-c * b) * torusDist3 L 0 z)"
+     },
+     {
+      "name": "YMCentre.Compactified.LocalGaugeInvObs",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Compactified/GGLondonModel.lean:198",
+      "signature": "structure LocalGaugeInvObs where radius : ℕ; bound : ℝ; bound_nonneg : 0 ≤ bound; eval : ∀ L : ℕ, GGConfig L → ℝ; abs_le : ∀ (L : ℕ) (cfg : GGConfig L), |eval L cfg| ≤ bound; gauge_inv : ∀ (L : ℕ) (g : Site3 L → SUN 2) (cfg : GGConfig L), eval L (ggGaugeAct g cfg) = eval L cfg"
+     },
+     {
+      "name": "YMCentre.Compactified.ggConn",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Compactified/GGLondonModel.lean:192",
+      "signature": "def ggConn (L : ℕ) [NeZero L] (b : ℝ) (F G : GGConfig L → ℝ) : ℝ := ggExpect L b (fun cfg => F cfg * G cfg) - ggExpect L b F * ggExpect L b G"
+     },
+     {
+      "name": "YMCentre.Compactified.shiftObs",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Compactified/GGLondonModel.lean:208",
+      "signature": "def shiftObs {L : ℕ} (z : Site3 L) (F : LocalGaugeInvObs) (cfg : GGConfig L) : ℝ := F.eval L (shiftGGConfig z cfg)"
+     }
+    ],
+    "proposed_lean": "theorem not_latticePolyakovGap1 : ¬ YMCentre.Compactified.LatticePolyakovGap1",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.Compactified.MeasurePos"
+    ],
+    "imports_built": true,
+    "proof_plan": "Given b₀, c, take b = b₀. Per L let F.eval L = sign(halfReTr(a spatial plaquette at 0) − m_L), m_L a median of its law under the GG measure (atomless: the measure has a positive continuous density against product Haar and the plaquette holonomy is Haar-distributed with Weyl density), so F² = 1 and the GG mean is 0, giving variance 1; let G.eval L := F.eval L ∘ shiftGGConfig (−z_L), z_L antipodal (radius is decorative, so G is admissible and gauge invariant). Then ggConn L b (F.eval L) (shiftObs z_L G) = 1 for every L ≥ 4 while K·e^{−e^{−cb}·torusDist3 L 0 z_L} → 0.",
+    "size": "substantial",
+    "already_searched": "grep -rln 'PolyakovHonesty|not_latticePolyakovGap1|StrictLatticePolyakovGap1|antipodalPartner' over the whole repository excluding .lake: only GGLondonModel.lean's own docstring; LatticePolyakovGap1 is used as a hypothesis nowhere.",
+    "value": "The docstring of LatticePolyakovGap1 says it is refuted by PolyakovHonesty.not_latticePolyakovGap1 and superseded by StrictLocalObs.StrictLatticePolyakovGap1; neither exists in the repository. Proving the negation makes the record's claim true. The other option is to correct the docstring."
+   },
+   "check": {
+    "id": "Y2-25",
+    "verdict": "keep",
+    "reason": "(a) PolyakovHonesty, not_latticePolyakovGap1, StrictLocalObs, StrictLatticePolyakovGap1 and antipodalPartner occur nowhere in the repository, outside .lake included; the only hits are GGLondonModel's own docstrings (lines 19-22, 195, 211). (c) The negation is true. LocalGaugeInvObs.eval may depend on L arbitrarily, and radius is unconstrained. Take F.eval L = sign(halfReTr(P_0) - m_L), with m_L a median of an atomless law. The law is atomless because the plaquette holonomy is Haar under the base measure, halfReTr has the Weyl density, and the GG density is positive and bounded. Then F² = 1 and the mean is 0. Take G.eval L = F.eval L ∘ shiftGGConfig(-z_L) with z_L antipodal; this is gauge invariant because shifts commute with ggGaugeAct. Then ggConn = 1, while K·exp(-ε·torusDist3) → 0. The atomlessness step likely needs an extra import of Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.Toy2D.WeylClass. The cheaper alternative is to correct the docstrings."
+   },
+   "slice": "Y2-2d-surfaces"
+  }
+ ],
+ "checker_missed_notes": {}
+}

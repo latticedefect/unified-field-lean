@@ -1,0 +1,619 @@
+{
+ "unit": "rh_tieout_fill",
+ "folder": "TieOutFill",
+ "module_dir": "Vendor/Whole/Dec24/TieOutFill",
+ "intake_dir": "intake/raw/plans_2026-12-24/rh_tieout_fill",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "R1-07",
+    "title": "TieOutFill: every TieOut statement read off the proved roots (347 conditional, 0 unconditional today)",
+    "kind": "discharge",
+    "joins": "The tie-out of 2026-12-13 (every statement the record proves equivalent to RH or GRH, every door input that follows) with RH.riemann_hypothesis and RH.generalized_riemann_hypothesis. Examples, with RH supplied: the Kerr slit zeros in the gap, the BW/Leech locks on the line, Li coefficients ≥ 0, SelfAdjointFace, StabilityHypothesis, WardSpectral spectral positivity, Lax–Phillips resonances on Re = 1/4, N₀ T = N T (all zeros up to T on the line), the Hawking-page prime traces, the Connes–Green covariance bounds, the real Hecke angles at 2 and 3, and OAIZeroFree.",
+    "uses": [
+     {
+      "name": "RH.RootFill fill_root",
+      "path_line": "Vendor/Whole/Dec23/RootFill/RootFill.lean:65",
+      "signature": "syntax (name := fillRoot) \"fill_root \" ident : command  -- roots (RootFill.lean:68): (``RiemannHypothesis, ``RH.riemann_hypothesis), (``RH.AlpoClose.EveryCharacter, ``RH.generalized_riemann_hypothesis)"
+     },
+     {
+      "name": "RH.TieOut.Bootstrap.Kerr.rh_iff_zeros_in_gap",
+      "path_line": "Vendor/Dec13/TieOut.lean:587",
+      "signature": "theorem RH.TieOut.Bootstrap.Kerr.rh_iff_zeros_in_gap (h : RiemannHypothesis) : ∀ (ρ : ℂ), RH.Thesis.IsNontrivialZero ρ → (RH.Bootstrap.Kerr.slitVar ρ).im = 0 ∧ Real.exp (-(2 * Real.arsinh 1)) ≤ (RH.Bootstrap.Kerr.slitVar ρ).re ∧ (RH.Bootstrap.Kerr.slitVar ρ).re ≤ Real.exp (2 * Real.arsinh 1)"
+     },
+     {
+      "name": "RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg_vendored",
+      "path_line": "Vendor/Dec13/TieOut.lean:683",
+      "signature": "theorem ... (h : RiemannHypothesis) : ∀ (n : ℕ), 0 ≤ RH.DoorDeBruijn.LiXi.liCoeff n"
+     },
+     {
+      "name": "RH.TieOut.Hub.leaf_iff_selfAdjoint_vendored",
+      "path_line": "Vendor/Dec13/TieOut.lean:926",
+      "signature": "theorem ... (h : RiemannHypothesis) : RH.Hub.SelfAdjointFace"
+     },
+     {
+      "name": "RH.TieOut.Hub.leaf_iff_stability_vendored",
+      "path_line": "Vendor/Dec13/TieOut.lean:931",
+      "signature": "theorem ... (h : RiemannHypothesis) : RH.Thesis.StabilityHypothesis"
+     },
+     {
+      "name": "RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter_vendored",
+      "path_line": "Vendor/Dec13/TieOut.lean:1060",
+      "signature": "theorem ... (h : RiemannHypothesis) : ∀ (s : ℂ), 0 < s.re → s.re < 1 / 2 → RH.Paths.Scattering.IsPole RH.Paths.Scattering.phi s → s.re = 1 / 4"
+     },
+     {
+      "name": "RH.TieOut.LineCount.riemannHypothesis_iff_count_vendored",
+      "path_line": "Vendor/Dec13/TieOut.lean:1012",
+      "signature": "theorem ... (h : RiemannHypothesis) : ∀ (T : ℝ), RH.LineCount.N₀ T = RH.LineCount.N T"
+     },
+     {
+      "name": "RH.TieOut.Door.WiringAuto.door_501.in0_vendored",
+      "path_line": "Vendor/Dec13/TieOut.lean:2519",
+      "signature": "theorem ... (h : RiemannHypothesis) : OAIZeroFree"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/TieOutFill/TieOutFill.lean\nimport Vendor.Whole.Dec23.RootFill.RootFill\nimport Vendor.Dec13.TieOut\nattribute [local instance high] instDecidableEqFin\nfill_root RH.TieOut.Bootstrap.Kerr.rh_iff_zeros_in_gap            -- RH.RootFill.TieOut.Bootstrap.Kerr.rh_iff_zeros_in_gap\nfill_root RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg_vendored\nfill_root RH.TieOut.Hub.leaf_iff_selfAdjoint_vendored\nfill_root RH.TieOut.Hub.leaf_iff_stability_vendored\nfill_root RH.TieOut.WardSpectral.spectral_iff_rh_vendored\nfill_root RH.TieOut.LeechLock.riemannHypothesis_iff_bwLock\nfill_root RH.TieOut.LineCount.riemannHypothesis_iff_count_vendored\nfill_root RH.TieOut.Paths.Scattering.rh_iff_resonances_quarter_vendored\nfill_root RH.TieOut.HawkingPage.rh_iff_primeTrace_le_oneLoop\nfill_root RH.TieOut.P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds\nfill_root RH.TieOut.WalkAngle.TwoPrimes.riemannHypothesis_iff_real_hecke_two_three_vendored\n-- ... one line per distinct statement (generate from `grep -n '^theorem RH.TieOut' Vendor/Dec13/TieOut.lean`)",
+    "imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Vendor.Dec13.TieOut"
+    ],
+    "imports_built": true,
+    "proof_plan": "fill_root already handles both roots and later binders. Drop the 6 TieOut entries that conclude RiemannHypothesis, the 2 that conclude EveryCharacter (Door.AlpoClose.*.in0) and TieOutWiden's widen_core_ge_three (RootFill covers it). The conclusion profile shows heavy repetition (26, 23 and 23 copies of three PFLevel door inputs), so about 200 distinct lines remain. Each line is checked by the kernel.",
+    "size": "mechanical",
+    "already_searched": "grep -rln 'RH\\.TieOut\\.' --include='*.lean' (all repo, .lake excluded): only Vendor/Dec13/TieOut*.lean, Theorems/Thm_RH_TieOut_* and Solutions/S_RH_TieOut_*. grep 'import Vendor.Dec13.TieOut' outside Vendor/Dec13: only Solutions files (which restate, they do not apply a root). RootFill's 45 fill_root lines name no RH.TieOut constant.",
+    "value": "Turns the record's whole list of RH-equivalent statements (physics pictures, lattice locks, positivity criteria, zero counts) and the 237 door inputs into theorems, with one import."
+   },
+   "check": {
+    "id": "R1-07",
+    "verdict": "keep",
+    "reason": "Confirmed. TieOut.lean has 347 `theorem RH.TieOut.*`, all with (h : RiemannHypothesis) or EveryCharacter. Its 280 Solutions are type_of% restatements of the _vendored theorems, and nothing applies a root to them. Every cited name and signature matches (TieOut.lean:587, 683, 926, 931, 1221, 954, 1012, 1060, 873, 1038, 1214, 2519). fill_root matches `t == mkConst ``RiemannHypothesis`, which is the binder TieOut uses. Its syntax is global, so a new file importing RootFill and TieOut can use it, and the targets RH.RootFill.TieOut.* do not collide with RootFill's names. Several of the other candidates' conclusions are already TieOut entries, so this subsumes them: RamanujanAt (TieOut:604), DilationRamanujan (:1018), FillM3M7.CompanionUnitary (:1112), SelfAdjointFace, StabilityHypothesis, SpectralPositivity, Li, Connes RZ Weil positivity (:1038), reflect-fixed zeros (GhostParity, :831), HeightHalf at 0 (:849), the Casimir floor (:1043), and Nonempty Hodge/WeilRR/BornHeight (:899, :1134, :1170)."
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R1-08",
+    "title": "IffFill: the ~40 RH iffs moved into the tree after Dec 13 that TieOut never tied (QueensKerr horizon curvature, YM Weil-kernel positivity, Lax–Phillips decay, XiHub, Selberg, ModeClock, SpiralTime, ConnesRZ Weil positivity …)",
+    "kind": "discharge",
+    "joins": "Each iff joins a construction (Kerr horizon metric, YM Gram/NNKernel, Lax–Phillips semigroup, Ξ on the line, light-cone threads, mode clocks, spiral transport, icosian tower dilation, theta lifts, golden boosts, Connes RZ Weil distribution, Prove2me's ConnesGreen quartets) to RH. Supplying the root gives the construction's own statement unconditionally.",
+    "uses": [
+     {
+      "name": "RH.QueensKerr.rh_iff_horizonPoleCurvature",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/QueensKerr.lean:218",
+      "signature": "theorem rh_iff_horizonPoleCurvature : RiemannHypothesis ↔ ∀ D : ℝ, 2 < D → horizonPoleCurvature (D / 4) (√(D - 1) / 2) ≤ 0 → RH.FoldOrbits.RungDefinite D"
+     },
+     {
+      "name": "RH.QueensKerr.rh_iff_horizon_curvature",
+      "path_line": "Vendor/Whole/Dec23/QueensKerr/HorizonMetric.lean:103",
+      "signature": "theorem rh_iff_horizon_curvature : RiemannHypothesis ↔ ∀ D : ℝ, 2 < D → ∀ K : ℝ, Tendsto (gaussK (horE (D / 4) (√(D - 1) / 2)) (horG (D / 4) (√(D - 1) / 2))) (𝓝[>] 0) (𝓝 K) → K ≤ 0 → RH.FoldOrbits.RungDefinite D"
+     },
+     {
+      "name": "RH.YMPositivity.rh_iff_weilKernel",
+      "path_line": "Vendor/Whole/Nov11/YmPositivity/WeilKernel.lean:135",
+      "signature": "theorem rh_iff_weilKernel : _root_.RiemannHypothesis ↔ ∀ x : ℝ, 1 < x → YM.Analysis.NNKernel (weilKernel x)   (also :183 rh_iff_weilKernel_gt_seven_halves, :230 rh_iff_gram_gt_seven_halves)"
+     },
+     {
+      "name": "RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay_vendored",
+      "path_line": "Vendor/Nov01/Scattering.lean:1158",
+      "signature": "theorem rh_iff_LP_decay_vendored (hL : L.ModularSpectrum) : RiemannHypothesis ↔ ∀ (μ : ℂ) (x : H), x ∈ L.K → x ≠ 0 → (∀ t : ℝ, 0 ≤ t → L.Z t x = Complex.exp (μ * t) • x) → ∀ t : ℝ, 0 ≤ t → ‖L.Z t x‖ ≤ Real.exp (-t / 4) * ‖x‖   (also :1144 rh_iff_LP_vertical_vendored: ∀ μ, L.IsEigen μ → μ.re = -1 / 4)"
+     },
+     {
+      "name": "RH.ConnectLeeYang.XiHub.riemannHypothesis_iff_xiLine_real_zeros",
+      "path_line": "Vendor/Whole/Nov01/ConnectLeeyang/XiHub.lean:179",
+      "signature": "theorem riemannHypothesis_iff_xiLine_real_zeros : _root_.RiemannHypothesis ↔ ∀ t : ℂ, xiLine t = 0 → t.im = 0   (also :124, :133, :161 Leaf-forms, :203 zeroFree_xi_limit_iff)"
+     },
+     {
+      "name": "RH.SelbergHalf.rh_iff_selberg_zeros",
+      "path_line": "Vendor/Whole/Dec18/TurokCmHartnollMp/SelbergHalf.lean:238",
+      "signature": "theorem rh_iff_selberg_zeros : RH.Thesis.RiemannHypothesis ↔ ∀ s : ℂ, RH.Thesis.IsNontrivialZero s → (lap 2 s).im = 0 ∧ spinAxis 2 ^ 2 ≤ (lap 2 s).re"
+     },
+     {
+      "name": "ConnesRZFrontier.weilPositive_iff_mathlib_RH",
+      "path_line": "Vendor/P2M/Theorems/Thm_ConnesRZFrontier_weilPositive_iff_mathlib_RH.lean:8",
+      "signature": "theorem ConnesRZFrontier.weilPositive_iff_mathlib_RH : (∀ g : ℝ → ℂ, ConnesRZ.IsTest g → 0 ≤ (ConnesRZ.weilDistribution (ConnesRZ.conv g (ConnesRZ.starInv g))).re) ↔ RiemannHypothesis"
+     },
+     {
+      "name": "RH.ModeClock.rh_iff_zeros_clocks",
+      "path_line": "Vendor/Whole/Nov21/ModeClock/ModeClock.lean:136",
+      "signature": "theorem rh_iff_zeros_clocks : _root_.RiemannHypothesis ↔ ∀ ρ : ℂ, RH.Thesis.IsNontrivialZero ρ → ∃ T : ℝ, T ≠ 0 ∧ Function.Periodic (flow ρ) T"
+     },
+     {
+      "name": "RH.SpiralTime.spiralTransport_iff_rh",
+      "path_line": "Vendor/Whole/Nov21/SpiralTime/SpiralTime.lean:82",
+      "signature": "theorem spiralTransport_iff_rh : SpiralTransport ↔ _root_.RiemannHypothesis   (also :159 halfStepTransport_iff_rh)"
+     },
+     {
+      "name": "RH.CrossThread.rh_iff_two_threads",
+      "path_line": "Vendor/Whole/Nov21/CrossThread/CrossThread.lean:231",
+      "signature": "theorem rh_iff_two_threads : _root_.RiemannHypothesis ↔ ∀ ρ : ℂ, RH.Thesis.IsNontrivialZero ρ → ((RH.LightCone.lam 2 ρ).im = 0 ∧ (RH.LightCone.lam 3 ρ).im = 0)"
+     },
+     {
+      "name": "RH.HconvLevels.tower_door_says_nothing",
+      "path_line": "Vendor/Whole/Nov21/Hconv/HconvLevels.lean:95",
+      "signature": "theorem tower_door_says_nothing {q : ℕ} (hq : q.Prime) (T : Tower q) (hpos : …) : (∃ Φ …) ↔ _root_.RiemannHypothesis"
+     }
+    ],
+    "proposed_lean": "-- Vendor/Whole/Dec23/IffFill/IffFill.lean\nopen Lean Meta Elab Command\nnamespace RH.IffFill\ntheorem thesisRH : RH.Thesis.RiemannHypothesis := RH.Hub.mathlibRH_imp_thesisRH RH.riemann_hypothesis\ntheorem leaf : RH.Hub.Leaf := RH.zeta_ne_zero_of_half_lt_re\ndef roots : List (Name × Name) := [(``RiemannHypothesis, ``RH.riemann_hypothesis),\n  (``RH.Thesis.RiemannHypothesis, ``thesisRH), (``RH.Hub.Leaf, ``leaf),\n  (``RH.AlpoClose.EveryCharacter, ``RH.generalized_riemann_hypothesis)]\nsyntax (name := fillIff) \"fill_iff \" ident \" as \" ident : command\n@[command_elab fillIff] def elabFillIff : CommandElab\n  | `(fill_iff $src as $tgt) => do\n    let srcName ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo src\n    let tgtName := (← getCurrNamespace) ++ tgt.getId\n    liftTermElabM do\n      let ci ← getConstInfo srcName\n      let us := ci.levelParams.map mkLevelParam\n      let (type, value) ← forallTelescope ci.type fun xs body => do\n        let some (a, b) := body.consumeMData.iff? | throwError \"{srcName} is not an iff\"\n        let root (e : Expr) := roots.find? fun (P, _) => e.consumeMData == mkConst P\n        let h := mkAppN (mkConst srcName us) xs\n        match root a, root b with\n        | some (_, K), _ => return (← mkForallFVars xs b, ← mkLambdaFVars xs (mkApp4 (mkConst ``Iff.mp) a b h (mkConst K)))\n        | none, some (_, K) => return (← mkForallFVars xs a, ← mkLambdaFVars xs (mkApp4 (mkConst ``Iff.mpr) a b h (mkConst K)))\n        | none, none => throwError \"{srcName}: neither side is a root\"\n      addDecl <| .thmDecl { name := tgtName, levelParams := ci.levelParams, type := type, value := value }\n  | _ => throwUnsupportedSyntax\nfill_iff RH.QueensKerr.rh_iff_horizonPoleCurvature as QueensKerr.horizonPoleCurvature\nfill_iff RH.QueensKerr.rh_iff_horizon_curvature as QueensKerr.horizon_curvature\nfill_iff RH.YMPositivity.rh_iff_weilKernel as YMPositivity.weilKernel_nnKernel\nfill_iff RH.YMPositivity.rh_iff_gram_gt_seven_halves as YMPositivity.gram_gt_seven_halves\nfill_iff RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay_vendored as LaxPhillips.LP_decay\nfill_iff RH.Paths.Scattering.LaxPhillips.rh_iff_LP_vertical_vendored as LaxPhillips.LP_vertical\nfill_iff RH.ConnectLeeYang.XiHub.riemannHypothesis_iff_xiLine_real_zeros as XiHub.xiLine_real_zeros\nfill_iff RH.ConnectLeeYang.XiHub.leaf_iff_xi_zeroFree as XiHub.xi_zeroFree\nfill_iff RH.ConnectLeeYang.XiHub.zeroFree_xi_limit_iff as XiHub.zeroFree_xi_limit\nfill_iff RH.SelbergHalf.rh_iff_selberg_zeros as SelbergHalf.selberg_zeros\nfill_iff RH.Thesis.Reflection.rh_iff_reflect_fixed_vendored as Reflection.reflect_fixed\nfill_iff RH.LineCount.riemannHypothesis_iff_poisson_vendored as LineCount.poisson\nfill_iff RH.CrossThread.rh_iff_two_threads as CrossThread.two_threads\nfill_iff RH.ModeClock.rh_iff_zeros_clocks as ModeClock.zeros_clocks\nfill_iff RH.SpiralTime.spiralTransport_iff_rh as SpiralTime.spiralTransport\nfill_iff RH.SpiralTime.halfStepTransport_iff_rh as SpiralTime.halfStepTransport\nfill_iff RH.ThetaLifts.rh_iff_exponent_in_half_lattice as ThetaLifts.exponent_in_half_lattice\nfill_iff RH.TowerDilation.rh_iff_tower_pairsWithin as TowerDilation.tower_pairsWithin\nfill_iff RH.TowerDilation.rh_iff_secondDiff_layer as TowerDilation.secondDiff_layer\nfill_iff RH.TouchStep.rh_iff_touch_step as TouchStep.touch_step\nfill_iff RH.BoundGivesHeat.rh_iff_pairsWithin as BoundGivesHeat.pairsWithin\nfill_iff RH.HeatRamanujan.rh_iff_ramanujan_pairs as HeatRamanujan.ramanujan_pairs\nfill_iff RH.GoldenRungs.riemannHypothesis_iff_quantised_boost_at as GoldenRungs.quantised_boost_at\nfill_iff RH.KerrComplexTime.rh_iff_corner as KerrComplexTime.corner\nfill_iff RH.HawkingPage.rh_iff_strictly_confined_rungs as HawkingPage.strictly_confined_rungs\nfill_iff RH.HconvLevels.tower_door_says_nothing as HconvLevels.tower_door_input\nfill_iff ConnesRZFrontier.weilPositive_iff_mathlib_RH as ConnesRZ.weilPositive\nfill_iff ConnesGreen.mathlib_RH_iff_cofinal_quartet_half_windows as ConnesGreen.cofinal_quartet_half_windows\nfill_iff RH.Helicity.rh_iff_stripZero_re as Helicity.stripZero_re\nfill_iff RH.Thesis.GraphCasimir.rh_iff_casimir_real_vendored as GraphCasimir.casimir_real\nfill_iff RH.GrossKeatingHeight.heightHalf_zero_iff_rh as GrossKeatingHeight.heightHalf_zero\nfill_iff RH.Connections.windowPositivity_iff_rh as Connections.windowPositivity\nend RH.IffFill",
+    "imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH",
+     "Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re",
+     "Vendor.Whole.Dec23.QueensKerr.QueensKerr",
+     "Vendor.Whole.Dec23.QueensKerr.HorizonMetric",
+     "Vendor.Whole.Nov11.YmPositivity.WeilKernel",
+     "Vendor.Nov01.Scattering",
+     "Vendor.Whole.Nov01.ConnectLeeyang.XiHub",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf",
+     "Vendor.Nov01.Reflection",
+     "Vendor.Nov05.Wire",
+     "Vendor.Whole.Nov21.CrossThread.CrossThread",
+     "Vendor.Whole.Nov21.ModeClock.ModeClock",
+     "Vendor.Whole.Nov21.SpiralTime.SpiralTime",
+     "Vendor.Whole.Nov21.ThetaLifts.ThetaLifts",
+     "Vendor.Whole.Nov21.IcosianTower.TowerDilation",
+     "Vendor.Whole.Nov16.TouchStep",
+     "Vendor.Whole.Nov19.BoundGivesHeat",
+     "Vendor.Whole.Nov19.HeatRamanujan",
+     "Vendor.Whole.Nov20.GoldenRungs.GoldenRungs",
+     "Vendor.Whole.Nov07.KerrComplexTime",
+     "Vendor.Whole.Nov16.HawkingPage",
+     "Vendor.Whole.Nov21.Hconv.HconvLevels",
+     "Vendor.P2M.Theorems.Thm_ConnesRZFrontier_weilPositive_iff_mathlib_RH",
+     "Vendor.P2M.Theorems.Thm_ConnesGreen_mathlib_RH_iff_cofinal_quartet_half_windows",
+     "Vendor.Nov08.ConnesQuadHelicity",
+     "Vendor.Nov01.GraphCasimir",
+     "Vendor.Whole.Nov17.GrossKeatingHeight",
+     "Vendor.Nov08.Connections"
+    ],
+    "imports_built": true,
+    "proof_plan": "A 30-line elaborator in RootFill's style: telescope the binders, take the side that is a root, apply Iff.mp or Iff.mpr with the root's proof. Its two auxiliary roots are one line each. The listed sources are the 'NOT tied' entries of the scan. Restatements (Counting.D.rh_iff_strip, FoldOrbits.rh_iff_strip, FoldStepChase.rh_iff_abscissa, P2M riemannHypothesis_iff_zeros_in_strip_on_line, Connections.rungMap_all/rungDefinite_all, Stitches.e8Lines_iff_leaf, FillM13.chain_ends_at_rh) are left out because TieOut or RootFill already has their content. YangMillsTheta (riemannHypothesis_iff_ymTorus / _genus) is left out: LatticeZeta.lean:44 and GenusZeta.lean:193 already apply the root. HeckeTau.riemannHypothesis_iff_leechLock_unconditional is left out: RootFill.LeechLock.leechLock covers it.",
+    "size": "short",
+    "already_searched": "An awk scan of all Vendor and Theorems *.lean (TieOut and WiringAuto excluded) for theorem statements containing ↔ and a root gave 154. Each was matched against TieOut by short name: 75 untied. For each untied name, grep '<name>(_vendored)?….(1|2|mp|mpr) RH.riemann_hypothesis' and '<name>.*riemann_hypothesis' found none. grep -c in TieOut by keyword (xiLine, reflect, LaxPhillips, Selberg, QueensKerr, weilKernel, ModeClock, SpiralTime, ThetaLifts, TowerDilation, pairsWithin, ConnesRZFrontier, cofinal_quartet): 0 each.",
+    "value": "These are the newest statements on the record (Dec18–Dec23 QueensKerr and Selberg, Nov21 moves). Each gets its construction's side as a theorem: the Kerr horizon bound on rungs, YM Weil-kernel positivity at every level, Lax–Phillips decay e^{−t/4}, Ξ with real zeros only, Connes's Weil positivity on RZ test functions."
+   },
+   "check": {
+    "id": "R1-08",
+    "verdict": "fix",
+    "reason": "All 32 source names exist at the cited files. A grep of `tie_out <name>` finds none of them in TieOut. The elaborator is sound in outline: Expr.iff? is core, Iff.mp and Iff.mpr take 4 arguments, and it uses addDecl .thmDecl as RootFill does. But five lines conclude what TieOut already concludes, so R1-07 makes them duplicates. (1) ConnesRZFrontier.weilPositive_iff_mathlib_RH has the conclusion of TieOut P2M.ConnesGreen.weilPositive_iff_all_full_covariance_bounds (TieOut.lean:1038). (2) Thesis.Reflection.rh_iff_reflect_fixed's side, ∀ nontrivial s, reflect s = s, is TieOut GhostParity.rh_iff_ghost_free_vendored (:831). (3) GrossKeatingHeight.heightHalf_zero_iff_rh's side, HeightHalf (fun _ _ => 0), is TieOut GrossKeatingHeight.heightHalf_zero_iff (:849). (4) GraphCasimir.rh_iff_casimir_real is contained in TieOut Paths.Casimir.rh_iff_casimir_floor_vendored (:1043). (5) Connections.windowPositivity_iff_rh's side is literally StabilityHypothesis (Def_RH_Thesis_WeilForm.lean:84), which is TieOut Hub.leaf_iff_stability_vendored. Remove those five. Caveat on the Lax–Phillips lines: Def_RH_Triangle_Scattering.lean's header says laxPhillips_modular_exists was cut, so no L with ModularSpectrum is known to exist. The filled LP_decay and LP_vertical may be vacuous. File them as door statements, not as Lax–Phillips results.",
+    "corrected_lean": "-- the elaborator, thesisRH, leaf and roots exactly as proposed; the fill list without the five TieOut duplicates:\nfill_iff RH.QueensKerr.rh_iff_horizonPoleCurvature as QueensKerr.horizonPoleCurvature\nfill_iff RH.QueensKerr.rh_iff_horizon_curvature as QueensKerr.horizon_curvature\nfill_iff RH.YMPositivity.rh_iff_weilKernel as YMPositivity.weilKernel_nnKernel\nfill_iff RH.YMPositivity.rh_iff_gram_gt_seven_halves as YMPositivity.gram_gt_seven_halves\nfill_iff RH.Paths.Scattering.LaxPhillips.rh_iff_LP_decay_vendored as LaxPhillips.LP_decay\nfill_iff RH.Paths.Scattering.LaxPhillips.rh_iff_LP_vertical_vendored as LaxPhillips.LP_vertical\nfill_iff RH.ConnectLeeYang.XiHub.riemannHypothesis_iff_xiLine_real_zeros as XiHub.xiLine_real_zeros\nfill_iff RH.ConnectLeeYang.XiHub.leaf_iff_xi_zeroFree as XiHub.xi_zeroFree\nfill_iff RH.ConnectLeeYang.XiHub.zeroFree_xi_limit_iff as XiHub.zeroFree_xi_limit\nfill_iff RH.SelbergHalf.rh_iff_selberg_zeros as SelbergHalf.selberg_zeros\nfill_iff RH.LineCount.riemannHypothesis_iff_poisson_vendored as LineCount.poisson\nfill_iff RH.CrossThread.rh_iff_two_threads as CrossThread.two_threads\nfill_iff RH.ModeClock.rh_iff_zeros_clocks as ModeClock.zeros_clocks\nfill_iff RH.SpiralTime.spiralTransport_iff_rh as SpiralTime.spiralTransport\nfill_iff RH.SpiralTime.halfStepTransport_iff_rh as SpiralTime.halfStepTransport\nfill_iff RH.ThetaLifts.rh_iff_exponent_in_half_lattice as ThetaLifts.exponent_in_half_lattice\nfill_iff RH.TowerDilation.rh_iff_tower_pairsWithin as TowerDilation.tower_pairsWithin\nfill_iff RH.TowerDilation.rh_iff_secondDiff_layer as TowerDilation.secondDiff_layer\nfill_iff RH.TouchStep.rh_iff_touch_step as TouchStep.touch_step\nfill_iff RH.BoundGivesHeat.rh_iff_pairsWithin as BoundGivesHeat.pairsWithin\nfill_iff RH.HeatRamanujan.rh_iff_ramanujan_pairs as HeatRamanujan.ramanujan_pairs\nfill_iff RH.GoldenRungs.riemannHypothesis_iff_quantised_boost_at as GoldenRungs.quantised_boost_at\nfill_iff RH.KerrComplexTime.rh_iff_corner as KerrComplexTime.corner\nfill_iff RH.HawkingPage.rh_iff_strictly_confined_rungs as HawkingPage.strictly_confined_rungs\nfill_iff RH.HconvLevels.tower_door_says_nothing as HconvLevels.tower_door_input\nfill_iff ConnesGreen.mathlib_RH_iff_cofinal_quartet_half_windows as ConnesGreen.cofinal_quartet_half_windows\nfill_iff RH.Helicity.rh_iff_stripZero_re as Helicity.stripZero_re",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH",
+     "Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re",
+     "Vendor.Whole.Dec23.QueensKerr.QueensKerr",
+     "Vendor.Whole.Dec23.QueensKerr.HorizonMetric",
+     "Vendor.Whole.Nov11.YmPositivity.WeilKernel",
+     "Vendor.Nov01.Scattering",
+     "Vendor.Whole.Nov01.ConnectLeeyang.XiHub",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf",
+     "Vendor.Nov05.Wire",
+     "Vendor.Whole.Nov21.CrossThread.CrossThread",
+     "Vendor.Whole.Nov21.ModeClock.ModeClock",
+     "Vendor.Whole.Nov21.SpiralTime.SpiralTime",
+     "Vendor.Whole.Nov21.ThetaLifts.ThetaLifts",
+     "Vendor.Whole.Nov21.IcosianTower.TowerDilation",
+     "Vendor.Whole.Nov16.TouchStep",
+     "Vendor.Whole.Nov19.BoundGivesHeat",
+     "Vendor.Whole.Nov19.HeatRamanujan",
+     "Vendor.Whole.Nov20.GoldenRungs.GoldenRungs",
+     "Vendor.Whole.Nov07.KerrComplexTime",
+     "Vendor.Whole.Nov16.HawkingPage",
+     "Vendor.Whole.Nov21.Hconv.HconvLevels",
+     "Vendor.P2M.Theorems.Thm_ConnesGreen_mathlib_RH_iff_cofinal_quartet_half_windows",
+     "Vendor.Nov08.ConnesQuadHelicity"
+    ]
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R1-09",
+    "title": "Hypotheses of type RH.Thesis.RiemannHypothesis (RootFill cannot fill them): Li λₙ ≥ 0, spectral positivity, Casimir Hankel cone, window positivity, Selberg time reversal, and stability by the explicit formula",
+    "kind": "discharge",
+    "joins": "The thesis's own RH (RH.Thesis.RiemannHypothesis) with the proved Mathlib root through RH.Hub.mathlibRH_imp_thesisRH, feeding the Li/de Bruijn door, the Ward/Kerr spectral door, Casimir moments, windows, SelbergHalf (Dec18), and EFBridge's explicit-formula stability, a route to StabilityHypothesis other than the hub's.",
+    "uses": [
+     {
+      "name": "RH.Hub.mathlibRH_imp_thesisRH",
+      "path_line": "Theorems/Thm_RH_Hub_mathlibRH_imp_thesisRH.lean:14",
+      "signature": "theorem mathlibRH_imp_thesisRH : RiemannHypothesis → RH.Thesis.RiemannHypothesis"
+     },
+     {
+      "name": "RH.DoorDeBruijn.LiXi.liCoeff_nonneg_of_thesisRH",
+      "path_line": "Theorems/Thm_RH_DoorDeBruijn_LiXi_liCoeff_nonneg_of_thesisRH.lean:24",
+      "signature": "theorem liCoeff_nonneg_of_thesisRH (h : RH.Thesis.RiemannHypothesis) (n : ℕ) : 0 ≤ liCoeff n"
+     },
+     {
+      "name": "RH.WardSpectral.spectral_of_rh",
+      "path_line": "Theorems/Thm_RH_WardSpectral_spectral_of_rh.lean:21",
+      "signature": "theorem spectral_of_rh (h : RH.Thesis.RiemannHypothesis) : SpectralPositivity"
+     },
+     {
+      "name": "RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh",
+      "path_line": "Theorems/Thm_RH_Thesis_CasimirMoments_det_hankel_mem_cone_of_rh.lean:26",
+      "signature": "theorem det_hankel_mem_cone_of_rh (hRH : RH.Thesis.RiemannHypothesis) (C₀ : ℝ) (hC : C₀ < 0) (h : ℕ) : (hankel (moment C₀) h).det ∈ cone"
+     },
+     {
+      "name": "RH.Thesis.CasimirMoments.atom_mem_cone_of_rh",
+      "path_line": "Vendor/Nov01/CasimirMoments.lean:210",
+      "signature": "theorem atom_mem_cone_of_rh (hRH : RH.Thesis.RiemannHypothesis) (C₀ : ℝ) (hC : C₀ < 0) (u : XiZeros) : (atom C₀ u).im = 0 ∧ 0 < (atom C₀ u).re"
+     },
+     {
+      "name": "RH.Window.windowPositivity_of_rh",
+      "path_line": "Theorems/Thm_RH_Window_windowPositivity_of_rh.lean:16",
+      "signature": "theorem windowPositivity_of_rh (h : RH.Thesis.RiemannHypothesis) : ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, RH.Thesis.IsWindow x g → 0 ≤ RH.Thesis.weilForm x g"
+     },
+     {
+      "name": "RH.SelbergHalf.zeros_time_reversal",
+      "path_line": "Vendor/Whole/Dec18/TurokCmHartnollMp/SelbergHalf.lean:247",
+      "signature": "theorem zeros_time_reversal (hRH : RH.Thesis.RiemannHypothesis) {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : (lap 2 ρ).im = 0 ∧ (lap 2 ρ).re = 1 / 4 + ρ.im ^ 2 ∧ ((2 - 1 : ℝ) : ℂ) - ρ = (starRingEnd ℂ) ρ"
+     },
+     {
+      "name": "RH.Thesis.TheSwing.stability_of_rh",
+      "path_line": "Theorems/Thm_RH_Thesis_TheSwing_stability_of_rh.lean:23",
+      "signature": "theorem stability_of_rh (h : RiemannHypothesis) : StabilityHypothesis  -- inside namespace RH.Thesis.TheSwing, so `RiemannHypothesis` resolves to RH.Thesis.RiemannHypothesis"
+     },
+     {
+      "name": "RH.EFBridge.stability_of_rh_copy",
+      "path_line": "Vendor/Whole/Nov05/EFBridge.lean:9842",
+      "signature": "theorem _root_.RH.EFBridge.stability_of_rh_copy (h : RiemannHypothesis) : StabilityHypothesis  -- in namespace RH.Thesis.TheSwing; via Assembly.explicit_formula_windows_weighted"
+     }
+    ],
+    "proposed_lean": "-- in IffFill.lean (R1-08), with its `thesisRH`:\nnamespace RH.IffFill\ntheorem liCoeff_nonneg (n : ℕ) : 0 ≤ RH.DoorDeBruijn.LiXi.liCoeff n := RH.DoorDeBruijn.LiXi.liCoeff_nonneg_of_thesisRH thesisRH n\ntheorem spectralPositivity : RH.WardSpectral.SpectralPositivity := RH.WardSpectral.spectral_of_rh thesisRH\ntheorem det_hankel_mem_cone (C₀ : ℝ) (hC : C₀ < 0) (h : ℕ) := RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh thesisRH C₀ hC h\ntheorem atom_mem_cone (C₀ : ℝ) (hC : C₀ < 0) (u) := RH.Thesis.CasimirMoments.atom_mem_cone_of_rh thesisRH C₀ hC u\ntheorem windowPositivity := RH.Window.windowPositivity_of_rh thesisRH\ntheorem zeros_time_reversal {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) := RH.SelbergHalf.zeros_time_reversal thesisRH hρ\n/-- Stability through the explicit formula (EFBridge), a route other than the hub's. -/\ntheorem stability_explicit_formula : RH.Thesis.StabilityHypothesis := RH.EFBridge.stability_of_rh_copy thesisRH\nend RH.IffFill\n-- or: a `fill_root` copy whose roots list adds (``RH.Thesis.RiemannHypothesis, ``RH.IffFill.thesisRH), then one line per source",
+    "imports": [
+     "Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH",
+     "Theorems.Thm_RH_DoorDeBruijn_LiXi_liCoeff_nonneg_of_thesisRH",
+     "Theorems.Thm_RH_WardSpectral_spectral_of_rh",
+     "Theorems.Thm_RH_Thesis_CasimirMoments_det_hankel_mem_cone_of_rh",
+     "Vendor.Nov01.CasimirMoments",
+     "Theorems.Thm_RH_Window_windowPositivity_of_rh",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf",
+     "Vendor.Whole.Nov05.EFBridge",
+     "Vendor.Nov08.KerrWardSpectral"
+    ],
+    "imports_built": true,
+    "proof_plan": "Apply each source to thesisRH. The theorems with `:=` and no type are to be written with their types copied from the sources, or as `: type_of% (…)` as ProofStitch.innerHorizon does. Li and SelfAdjointFace also come out of TieOutFill (R1-07); these versions keep the thesis statements' own names. RH.Thesis.RiemannHypothesis itself has no unconditional theorem anywhere: grep '^(theorem|lemma) … : RH.Thesis.RiemannHypothesis :=' finds none.",
+    "size": "mechanical",
+    "already_searched": "grep '\\([A-Za-z0-9_]+ : (RH\\.Thesis\\.RiemannHypothesis)\\)' over Vendor and Theorems gave 10 hits (8 distinct theorems plus vendored twins). grep for an unconditional ': RH.Thesis.RiemannHypothesis :=', ': StabilityHypothesis :=' and ': SelfAdjointFace :=': only the LeeYang Composites, which have section variables. RootFill.lean:68 roots list: no Thesis RH.",
+    "value": "Fills the hypothesis class RootFill's design leaves out. It makes the explicit-formula proof of Weil stability (EFBridge) unconditional, independently of the hub."
+   },
+   "check": {
+    "id": "R1-09",
+    "verdict": "fix",
+    "reason": "The signatures match. EFBridge.stability_of_rh_copy's `RiemannHypothesis` resolves to RH.Thesis.RiemannHypothesis, because it is declared inside namespace RH.Thesis.TheSwing. There are three defects. (1) Five theorems have no type, which Lean rejects; the fix uses type_of% on applications that leave no trailing implicit binder. (2) liCoeff_nonneg and spectralPositivity conclude exactly TieOut's Connections.Wire.widen_core_iff_li_nonneg_vendored and WardSpectral.spectral_iff_rh_vendored, which R1-07 fills. (3) windowPositivity_of_rh's conclusion is, word for word, RH.Thesis.StabilityHypothesis (Def_RH_Thesis_WeilForm.lean:84), already given by RH.Hub.leaf_iff_stability.1 applied to the leaf. Keep the Casimir cone, the atoms, Selberg time reversal, and the explicit-formula stability. The last is the same statement as the hub's but a different proof route (Assembly.explicit_formula_windows_weighted). RH.Thesis.RiemannHypothesis is one application of mathlibRH_imp_thesisRH; there is also TieOut's Connections.Wire.widen_core_iff_thesisRH_vendored (:699).",
+    "corrected_lean": "namespace RH.ThesisFill\n\ntheorem thesisRH : RH.Thesis.RiemannHypothesis := RH.Hub.mathlibRH_imp_thesisRH RH.riemann_hypothesis\n\ntheorem det_hankel_mem_cone : type_of% (RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh thesisRH) :=\n  RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh thesisRH\n\ntheorem atom_mem_cone : type_of% (RH.Thesis.CasimirMoments.atom_mem_cone_of_rh thesisRH) :=\n  RH.Thesis.CasimirMoments.atom_mem_cone_of_rh thesisRH\n\ntheorem zeros_time_reversal {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) :\n    type_of% (RH.SelbergHalf.zeros_time_reversal thesisRH hρ) :=\n  RH.SelbergHalf.zeros_time_reversal thesisRH hρ\n\n/-- Weil stability through the explicit formula on windows, not through the hub. -/\ntheorem stability_explicit_formula : RH.Thesis.StabilityHypothesis :=\n  RH.EFBridge.stability_of_rh_copy thesisRH\n\nend RH.ThesisFill",
+    "corrected_imports": [
+     "Theorems.Thm_RH_riemann_hypothesis",
+     "Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH",
+     "Theorems.Thm_RH_Thesis_CasimirMoments_det_hankel_mem_cone_of_rh",
+     "Vendor.Nov01.CasimirMoments",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf",
+     "Vendor.Whole.Nov05.EFBridge"
+    ]
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R2-13",
+    "title": "Thesis-RH fill: Li's coefficients, window positivity, Hankel cone, spectral positivity and the zeros' time reversal, read off the RH root",
+    "kind": "tieout",
+    "joins": "RH.riemann_hypothesis (Mathlib RiemannHypothesis) through RH.TieOut/Connections' thesisRH_iff_rh_vendored to the seven statements that take RH in the thesis's form. RootFill NOTES list 'RH in the thesis's form, RH.Thesis.RiemannHypothesis' as 'not asked for here'.",
+    "uses": [
+     {
+      "name": "RH.riemann_hypothesis",
+      "path_line": "Theorems/Thm_RH_riemann_hypothesis.lean:10",
+      "signature": "theorem RH.riemann_hypothesis : RiemannHypothesis"
+     },
+     {
+      "name": "thesisRH_iff_rh_vendored",
+      "path_line": "Vendor/Nov08/Connections.lean:39",
+      "signature": "theorem thesisRH_iff_rh_vendored : RH.Thesis.RiemannHypothesis ↔ RiemannHypothesis := RH.Hub.leaf_iff_thesisRH.symm.trans RH.Hub.leaf_iff_mathlibRH"
+     },
+     {
+      "name": "RH.DoorDeBruijn.LiXi.liCoeff_nonneg_of_thesisRH",
+      "path_line": "Theorems/Thm_RH_DoorDeBruijn_LiXi_liCoeff_nonneg_of_thesisRH.lean:24",
+      "signature": "theorem liCoeff_nonneg_of_thesisRH (h : RH.Thesis.RiemannHypothesis) (n : ℕ) : 0 ≤ liCoeff n"
+     },
+     {
+      "name": "RH.Window.windowPositivity_of_rh",
+      "path_line": "Theorems/Thm_RH_Window_windowPositivity_of_rh.lean:16",
+      "signature": "theorem windowPositivity_of_rh (h : RH.Thesis.RiemannHypothesis) : ∀ x : ℝ, 1 < x → ∀ g : ℝ → ℝ, RH.Thesis.IsWindow x g → 0 ≤ RH.Thesis.weilForm x g"
+     },
+     {
+      "name": "RH.WardSpectral.spectral_of_rh",
+      "path_line": "Theorems/Thm_RH_WardSpectral_spectral_of_rh.lean:21",
+      "signature": "theorem spectral_of_rh (h : RH.Thesis.RiemannHypothesis) : SpectralPositivity"
+     },
+     {
+      "name": "RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh",
+      "path_line": "Theorems/Thm_RH_Thesis_CasimirMoments_det_hankel_mem_cone_of_rh.lean:26",
+      "signature": "theorem det_hankel_mem_cone_of_rh (hRH : RH.Thesis.RiemannHypothesis) (C₀ : ℝ) (hC : C₀ < 0) (h : ℕ) : (hankel (moment C₀) h).det ∈ cone"
+     },
+     {
+      "name": "atom_mem_cone_of_rh",
+      "path_line": "Vendor/Nov01/CasimirMoments.lean:210",
+      "signature": "theorem atom_mem_cone_of_rh (hRH : RH.Thesis.RiemannHypothesis) (C₀ : ℝ) (hC : C₀ < 0) (u : XiZeros) : (atom C₀ u).im = 0 ∧ 0 < (atom C₀ u).re"
+     },
+     {
+      "name": "zeros_time_reversal",
+      "path_line": "Vendor/Whole/Dec18/TurokCmHartnollMp/SelbergHalf.lean:247",
+      "signature": "theorem zeros_time_reversal (hRH : RH.Thesis.RiemannHypothesis) {ρ : ℂ} (hρ : RH.Thesis.IsNontrivialZero ρ) : (lap 2 ρ).im = 0 ∧ (lap 2 ρ).re = 1 / 4 + ρ.im ^ 2 ∧ ((2 - 1 : ℝ) : ℂ) - ρ = (starRingEnd ℂ) ρ"
+     }
+    ],
+    "proposed_lean": "namespace RH.RootFill\ntheorem thesisRH : RH.Thesis.RiemannHypothesis := thesisRH_iff_rh_vendored.mpr RH.riemann_hypothesis\n-- fill_root extended with the pair (RH.Thesis.RiemannHypothesis, thesisRH), then:\nfill_root RH.DoorDeBruijn.LiXi.liCoeff_nonneg_of_thesisRH   -- ∀ n, 0 ≤ liCoeff n\nfill_root RH.Window.windowPositivity_of_rh                   -- Weil positivity on every window\nfill_root RH.WardSpectral.spectral_of_rh                     -- SpectralPositivity\nfill_root RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh\nfill_root RH.Thesis.CasimirMoments.atom_mem_cone_of_rh\nfill_root RH.SelbergHalf.zeros_time_reversal                 -- (namespace as in SelbergHalf.lean)\nend RH.RootFill",
+    "imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Vendor.Nov08.Connections",
+     "Theorems.Thm_RH_DoorDeBruijn_LiXi_liCoeff_nonneg_of_thesisRH",
+     "Theorems.Thm_RH_Window_windowPositivity_of_rh",
+     "Theorems.Thm_RH_WardSpectral_spectral_of_rh",
+     "Theorems.Thm_RH_Thesis_CasimirMoments_det_hankel_mem_cone_of_rh",
+     "Vendor.Nov01.CasimirMoments",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf"
+    ],
+    "imports_built": true,
+    "proof_plan": "RootFill's fill_root checks each binder of type RiemannHypothesis or EveryCharacter by isDefEq against the root's type. Add RH.Thesis.RiemannHypothesis with the proof thesisRH_iff_rh_vendored.mpr RH.riemann_hypothesis. Leave out leaf_of_thesisRH (a door: its conclusion is ζ ≠ 0 right of ½).",
+    "size": "mechanical",
+    "already_searched": "grep -rn '(h[A-Za-z]* : RH.Thesis.RiemannHypothesis)' over Vendor/Theorems: 10 hits (the seven above plus their _vendored twins and the door leaf_of_thesisRH). grep for 'liCoeff_nonneg', 'windowPositivity', 'SpectralPositivity' with no hypothesis: none. Connections.lean:80 li_nonneg_iff_rh_vendored is an iff, not applied to the root anywhere.",
+    "value": "Li's criterion holds outright (every Li coefficient ≥ 0), and so do window positivity of the Weil form, the Hankel and Casimir cone membership, Ward's spectral positivity and the time reversal of zeros on Hartnoll–Yang's Laplacian. All of them become theorems of the tree, not doors."
+   },
+   "check": {
+    "id": "R2-13",
+    "verdict": "fix",
+    "reason": "thesisRH_iff_rh_vendored is declared in namespace RH.Connections (Vendor/Nov08/Connections.lean:36-39). Written unqualified inside namespace RH.RootFill it does not resolve. The Theorems node RH.Connections.thesisRH_iff_rh (Theorems/Thm_RH_Connections_thesisRH_iff_rh.lean:20) is the better reference. fill_root's roots is a fixed def keyed by name, and its targetName does not strip _of_thesisRH. So the thesis root needs its own command (or roots edited after thesisRH is declared). All target namespaces check out: RH.DoorDeBruijn.LiXi, RH.Window, RH.WardSpectral, RH.Thesis.CasimirMoments (both), RH.SelbergHalf. All imports have oleans. RootFill NOTES list the thesis form as 'not asked for here', so this is new. Simpler route found: Vendor/Dec13/TieOut.lean (built, in Vendor.lean) already has RH.TieOut.Connections.Wire.widen_core_iff_li_nonneg_vendored (h : RiemannHypothesis) : ∀ n, 0 ≤ liCoeff n. fill_root on it gives Li's positivity with no thesis root.",
+    "corrected_lean": "open Lean Meta Elab Command\n\nnamespace RH.RootFill\n\n/-- RH in the thesis's form: every nontrivial zero of `ζ` has real part `½`, from `RH.riemann_hypothesis` through\n`RH.Connections.thesisRH_iff_rh`. On the proof path: the root read in the thesis's statement, for the statements that take\nit as a hypothesis. -/\ntheorem thesisRH : RH.Thesis.RiemannHypothesis := RH.Connections.thesisRH_iff_rh.mpr RH.riemann_hypothesis\n\n/-- `fill_thesis src` adds `RH.RootFill.<src>` (leading `RH.` and a last `_of_thesisRH` or `_of_rh` dropped): `src` with\nits hypothesis `RH.Thesis.RiemannHypothesis` supplied by `thesisRH`. -/\nsyntax (name := fillThesis) \"fill_thesis \" ident : command\n\ndef thesisIndex (type : Expr) : MetaM (Option Nat) :=\n  forallTelescope type fun xs _ => do\n    for j in [0:xs.size] do\n      if (← instantiateMVars (← inferType xs[j]!)).consumeMData == mkConst ``RH.Thesis.RiemannHypothesis then\n        return some j\n    return none\n\ndef thesisTarget (src : Name) : Name :=\n  let cs := src.components\n  let cs := if cs.head? == some `RH then cs.tail else cs\n  let last := (cs.getLast?.getD `x).toString\n  let sufs := [\"_of_thesisRH\", \"_of_rh\"]\n  let last := match sufs.find? (fun s => last.endsWith s && last.length > s.length) with\n    | some s => (last.dropEnd s.length).toString\n    | none => last\n  (cs.dropLast ++ [Name.mkSimple last]).foldl (fun n c => n ++ c) `RH.RootFill\n\n@[command_elab fillThesis] def elabFillThesis : CommandElab\n  | `(fill_thesis $src) => do\n    let srcName ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo src\n    let tgtName := thesisTarget srcName\n    liftTermElabM do\n      let ci ← getConstInfo srcName\n      let us := ci.levelParams.map mkLevelParam\n      let K := mkConst ``RH.RootFill.thesisRH\n      let some i ← thesisIndex ci.type | throwError \"{srcName} has no hypothesis RH.Thesis.RiemannHypothesis\"\n      let (type, value) ← forallBoundedTelescope ci.type (some i) fun pre rest => do\n        let .forallE _ _ R _ := rest.consumeMData | throwError \"unexpected binder in {srcName}\"\n        let R' := R.instantiate1 K\n        let v ← forallTelescope R' fun post _ =>\n          mkLambdaFVars post (mkAppN (mkConst srcName us) (pre ++ #[K] ++ post))\n        return (← mkForallFVars pre R', ← mkLambdaFVars pre v)\n      addDecl <| .thmDecl { name := tgtName, levelParams := ci.levelParams, type := type, value := value }\n  | _ => throwUnsupportedSyntax\n\nfill_thesis RH.DoorDeBruijn.LiXi.liCoeff_nonneg_of_thesisRH\nfill_thesis RH.Window.windowPositivity_of_rh\nfill_thesis RH.WardSpectral.spectral_of_rh\nfill_thesis RH.Thesis.CasimirMoments.det_hankel_mem_cone_of_rh\nfill_thesis RH.Thesis.CasimirMoments.atom_mem_cone_of_rh\nfill_thesis RH.SelbergHalf.zeros_time_reversal\n\nend RH.RootFill",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Theorems.Thm_RH_Connections_thesisRH_iff_rh",
+     "Theorems.Thm_RH_DoorDeBruijn_LiXi_liCoeff_nonneg_of_thesisRH",
+     "Theorems.Thm_RH_Window_windowPositivity_of_rh",
+     "Theorems.Thm_RH_WardSpectral_spectral_of_rh",
+     "Theorems.Thm_RH_Thesis_CasimirMoments_det_hankel_mem_cone_of_rh",
+     "Vendor.Nov01.CasimirMoments",
+     "Vendor.Whole.Dec18.TurokCmHartnollMp.SelbergHalf"
+    ]
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "R2-14",
+    "title": "Second-order root fill: consumers of the propositions RootFill now proves (PhotonFreePositivity, StabilityHypothesis, FoldStep, RamanujanBound)",
+    "kind": "tieout",
+    "joins": "RH.RootFill.GrossKeatingHeight.photonFree, RH.RootFill.FoldDoor.foldStep and RH.RootFill.HeatRamanujan.ramanujanBound (theorems since today), plus stability_iff_rh, into the statements that take those propositions as hypotheses. CompanionUnitary, WeilTriangle, FoldStepPointwise, nnKernel and weil_conv_nonneg then become unconditional.",
+    "uses": [
+     {
+      "name": "RH.GrossKeatingHeight.photonFree_of_rh (filled as RH.RootFill.GrossKeatingHeight.photonFree)",
+      "path_line": "Vendor/Whole/Nov17/GrossKeatingHeight.lean:116; Vendor/Whole/Dec23/RootFill/RootFill.lean:148",
+      "signature": "theorem photonFree_of_rh (h : _root_.RiemannHypothesis) : RH.Thesis.PhotonFree.PhotonFreePositivity"
+     },
+     {
+      "name": "RH.HeatRamanujan.ramanujanBound_of_rh (filled)",
+      "path_line": "Vendor/Whole/Nov19/HeatRamanujan.lean:121; RootFill.lean:163",
+      "signature": "theorem ramanujanBound_of_rh (hRH : _root_.RiemannHypothesis) : RH.Companion.RamanujanBound"
+     },
+     {
+      "name": "RH.FoldDoor.foldStep_of_rh (filled)",
+      "path_line": "Vendor/Whole/Nov03/FoldDoor/FoldDoor.lean:294; RootFill.lean:169",
+      "signature": "theorem foldStep_of_rh (hRH : RiemannHypothesis) : FoldStep"
+     },
+     {
+      "name": "RH.Thesis.TheSwing.stability_iff_rh",
+      "path_line": "Theorems/Thm_RH_Thesis_TheSwing_stability_iff_rh.lean:23",
+      "signature": "theorem stability_iff_rh : StabilityHypothesis ↔ RiemannHypothesis"
+     },
+     {
+      "name": "weilTriangle_of_pf",
+      "path_line": "Vendor/Whole/Nov03/Stitches.lean:267",
+      "signature": "theorem weilTriangle_of_pf (hPF : RH.Thesis.PhotonFree.PhotonFreePositivity) : WeilTriangle"
+     },
+     {
+      "name": "companionUnitary_of_pf",
+      "path_line": "Vendor/Whole/Nov03/FillM3M7.lean:1038",
+      "signature": "theorem companionUnitary_of_pf (hPF : RH.Thesis.PhotonFree.PhotonFreePositivity) : CompanionUnitary"
+     },
+     {
+      "name": "companionUnitary_iff_mathlibRH",
+      "path_line": "Vendor/Whole/Nov03/FillM3M7.lean:1047",
+      "signature": "theorem companionUnitary_iff_mathlibRH : CompanionUnitary ↔ _root_.RiemannHypothesis"
+     },
+     {
+      "name": "foldStepPointwise_of_foldStep",
+      "path_line": "Vendor/Whole/Nov03/FoldDoor/FoldDoor.lean:300",
+      "signature": "theorem foldStepPointwise_of_foldStep (hF : FoldStep) : FoldStepPointwise"
+     },
+     {
+      "name": "nnKernel_of_stability",
+      "path_line": "Vendor/Whole/Nov11/YmPositivity/WeilKernel.lean:129",
+      "signature": "theorem nnKernel_of_stability (h : StabilityHypothesis) {x : ℝ} (hx : 1 < x) : YM.Analysis.NNKernel (weilKernel x)"
+     },
+     {
+      "name": "weil_conv_nonneg_of_stability",
+      "path_line": "Vendor/Nov01/WeilBridge.lean:321",
+      "signature": "theorem weil_conv_nonneg_of_stability (hS : RH.Thesis.StabilityHypothesis) (hx : 1 < x) (hg : RH.Thesis.IsWindow x g) : 0 ≤ RH.WeilParity.weil (RH.WeilParity.conv g g)"
+     },
+     {
+      "name": "neg_weilSB_le_of_photonFree",
+      "path_line": "Vendor/Whole/Nov15/PhotonFreeDoor.lean:82",
+      "signature": "theorem neg_weilSB_le_of_photonFree (hpos : PhotonFreePositivity) {a : ℝ} {φ : ℝ → ℝ} (hφ : IsBump 0 a φ) (ha : 0 < a) {S : ℝ} (hS : a < S) : -weilSB (fun w => polePiece φ (a - w)) (shift S (polePiece φ)) ≤ …"
+     }
+    ],
+    "proposed_lean": "namespace RH.RootFill\ntheorem stability : RH.Thesis.StabilityHypothesis := RH.Thesis.TheSwing.stability_iff_rh.mpr RH.riemann_hypothesis\n-- fill_root extended with (PhotonFreePositivity, GrossKeatingHeight.photonFree), (StabilityHypothesis, stability),\n-- (FoldStep, FoldDoor.foldStep), (RH.Companion.RamanujanBound, HeatRamanujan.ramanujanBound):\nfill_root RH.Stitches.weilTriangle_of_pf            -- WeilTriangle\nfill_root RH.Plans.FillM3M7.companionUnitary_of_pf   -- CompanionUnitary (also companionUnitary_iff_mathlibRH.mpr)\nfill_root RH.FoldDoor.foldStepPointwise_of_foldStep -- FoldStepPointwise\nfill_root RH.YMPositivity.nnKernel_of_stability     -- every Weil kernel nonnegative, x > 1\nfill_root RH.WeilBridge.weil_conv_nonneg_of_stability\nfill_root RH.PhotonFreeDoor.neg_weilSB_le_of_photonFree\nend RH.RootFill",
+    "imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh",
+     "Vendor.Whole.Nov03.Stitches",
+     "Vendor.Whole.Nov03.FillM3M7",
+     "Vendor.Whole.Nov03.FoldDoor.FoldDoor",
+     "Vendor.Whole.Nov11.YmPositivity.WeilKernel",
+     "Vendor.Nov01.WeilBridge",
+     "Vendor.Whole.Nov15.PhotonFreeDoor"
+    ],
+    "imports_built": true,
+    "proof_plan": "Same elaborator as RootFill with four more (Prop, proof) pairs. The namespaces in the fill lines are written from the file paths and must be checked against each file's `namespace` line (FillM3M7 and Stitches each have a companionUnitary_of_pf_ramanujan; keep one per filled type). Leave out the doors concluding RH or ζ ≠ 0 (rh_of_foldStep, riemannHypothesis_of_photonFreePos, zeta_ne_zero_of_photonFree*, rh_of_spectral, rh_of_curveTowerLimit).",
+    "size": "mechanical",
+    "already_searched": "Extracted every 'theorem X : P ↔ RiemannHypothesis' with P a constant (16 found: CurveTowerLimit, FoldStep, KerrPicture, Leaf, LineShift, PhotonFreePositivity, BW/LeechLockSum, SpectralPositivity, StabilityHypothesis, thesis RH). Counted binders of each: PhotonFreePositivity 12, StabilityHypothesis 3, SpectralPositivity 2, FoldStep 6, CurveTowerLimit 2, others 0. grep for unconditional 'theorem … : WeilTriangle|CompanionUnitary|FoldStepPointwise': none (only the iff at FillM3M7.lean:1047).",
+    "value": "Closes the second ring of the RH root: the Hecke-companion unitarity, the Weil triangle, fold-step pointwise and nonnegativity of the Yang–Mills Weil kernels become theorems. The YM positivity kernel is the bridge to the physics side."
+   },
+   "check": {
+    "id": "R2-14",
+    "verdict": "fix",
+    "reason": "Three errors. (1) RH.Thesis.TheSwing.stability_iff_rh is StabilityHypothesis ↔ RH.Thesis.RiemannHypothesis, not Mathlib's RH. Inside namespace RH.Thesis.TheSwing, RiemannHypothesis resolves to RH.Thesis.RiemannHypothesis (lean_hover_info at line 23 col 54 confirms). So stability_iff_rh.mpr RH.riemann_hypothesis does not typecheck; go through thesisRH from R2-13. RH.TieOut.Hub.leaf_iff_stability_vendored RH.riemann_hypothesis (Vendor/Dec13/TieOut.lean:931) also works. (2) Three namespaces are wrong. weilTriangle_of_pf is RH.Plans.Stitches.weilTriangle_of_pf (Stitches.lean namespace at :50). weil_conv_nonneg_of_stability is RH.ConnectLeeYang.weil_conv_nonneg_of_stability (WeilBridge.lean namespace at :48). neg_weilSB_le_of_photonFree is RH.OneSided.neg_weilSB_le_of_photonFree (PhotonFreeDoor.lean namespace at :19). (3) CompanionUnitary needs no fill: RH.Plans.FillM3M7.companionUnitary_iff_mathlibRH.mpr RH.riemann_hypothesis. CompanionUnitary, RamanujanBound and WeilTriangle are each defined three times (RH.Companion in Definitions, RH.Plans.Stitches, RH.Plans.FillM3M7), so matching has to be on the exact constant. The binder types are verified: nnKernel's StabilityHypothesis is RH.Thesis.StabilityHypothesis, neg_weilSB's PhotonFreePositivity is RH.Thesis.PhotonFree.PhotonFreePositivity, foldStepPointwise_of_foldStep takes RH.FoldDoor.FoldStep. All imports have oleans.",
+    "corrected_lean": "open Lean Meta Elab Command\n\nnamespace RH.RootFill\n\n/-- The stability hypothesis: Weil's form is nonnegative on every window of every level `x > 1`, from the thesis's RH\n(`thesisRH`) through `RH.Thesis.TheSwing.stability_iff_rh`. On the proof path: the root read as Weil positivity. -/\ntheorem stability : RH.Thesis.StabilityHypothesis := RH.Thesis.TheSwing.stability_iff_rh.mpr thesisRH\n\n/-- The Hecke companion is unitary, from the root through `companionUnitary_iff_mathlibRH`. -/\ntheorem Plans.FillM3M7.companionUnitary : RH.Plans.FillM3M7.CompanionUnitary :=\n  RH.Plans.FillM3M7.companionUnitary_iff_mathlibRH.mpr RH.riemann_hypothesis\n\n/-- Fold-step pointwise, from the filled fold step. -/\ntheorem FoldDoor.foldStepPointwise : RH.FoldDoor.FoldStepPointwise :=\n  RH.FoldDoor.foldStepPointwise_of_foldStep RH.RootFill.FoldDoor.foldStep\n\n/-- The second ring: each proposition with the theorem that proves it. -/\ndef roots₂ : List (Name × Name) :=\n  [(``RH.Thesis.PhotonFree.PhotonFreePositivity, ``RH.RootFill.GrossKeatingHeight.photonFree),\n   (``RH.Thesis.StabilityHypothesis, ``RH.RootFill.stability),\n   (``RH.FoldDoor.FoldStep, ``RH.RootFill.FoldDoor.foldStep)]\n\ndef firstRoot₂ (type : Expr) : MetaM (Option (Nat × Name × Name)) :=\n  forallTelescope type fun xs _ => do\n    for j in [0:xs.size] do\n      let t := (← instantiateMVars (← inferType xs[j]!)).consumeMData\n      for (P, K) in roots₂ do\n        if t == mkConst P then return some (j, P, K)\n    return none\n\nsyntax (name := fillSecond) \"fill_second \" ident \" as \" ident : command\n\n@[command_elab fillSecond] def elabFillSecond : CommandElab\n  | `(fill_second $src as $tgt) => do\n    let srcName ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo src\n    let tgtName := (← getCurrNamespace) ++ tgt.getId\n    liftTermElabM do\n      let ci ← getConstInfo srcName\n      let us := ci.levelParams.map mkLevelParam\n      let mut type := ci.type\n      let mut value := mkConst srcName us\n      let mut n := 0\n      for _ in [0:8] do\n        let some (i, _, K) ← firstRoot₂ type | break\n        let Kc := mkConst K\n        let v := value\n        let (t', v') ← forallBoundedTelescope type (some i) fun pre rest => do\n          let .forallE _ _ R _ := rest.consumeMData | throwError \"unexpected binder in {srcName}\"\n          let R' := R.instantiate1 Kc\n          let w ← forallTelescope R' fun post _ => mkLambdaFVars post (mkAppN v (pre ++ #[Kc] ++ post))\n          return (← mkForallFVars pre R', ← mkLambdaFVars pre w)\n        type := t'; value := v'; n := n + 1\n      if n == 0 then throwError \"{srcName} takes none of the second-ring propositions\"\n      addDecl <| .thmDecl { name := tgtName, levelParams := ci.levelParams, type := type, value := value }\n  | _ => throwUnsupportedSyntax\n\nfill_second RH.Plans.Stitches.weilTriangle_of_pf as Plans.Stitches.weilTriangle\nfill_second RH.YMPositivity.nnKernel_of_stability as YMPositivity.nnKernel\nfill_second RH.ConnectLeeYang.weil_conv_nonneg_of_stability as ConnectLeeYang.weil_conv_nonneg\nfill_second RH.OneSided.neg_weilSB_le_of_photonFree as OneSided.neg_weilSB_le\n\nend RH.RootFill",
+    "corrected_imports": [
+     "<the module of R2-13 (RH.RootFill.thesisRH)>",
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Theorems.Thm_RH_Thesis_TheSwing_stability_iff_rh",
+     "Vendor.Whole.Nov03.Stitches",
+     "Vendor.Whole.Nov03.FillM3M7",
+     "Vendor.Whole.Nov03.FoldDoor.FoldDoor",
+     "Vendor.Whole.Nov11.YmPositivity.WeilKernel",
+     "Vendor.Nov01.WeilBridge",
+     "Vendor.Whole.Nov15.PhotonFreeDoor"
+    ]
+   },
+   "slice": "R2-open-statements"
+  },
+  {
+   "candidate": {
+    "id": "R1-10",
+    "title": "Photon-free positivity and stability supplied: WeilTriangle (Minkowski for √W), CompanionUnitary, the far-pairing bound, Weil-parity convolution positivity, and YM NNKernel by stability",
+    "kind": "discharge",
+    "joins": "RootFill.GrossKeatingHeight.photonFree (PhotonFreePositivity) and RootFill.HeatRamanujan.ramanujanBound / TieOut stability with the companion/Stitches triangle (Plans.Stitches, Plans.FillM3M7, RH.Companion), the one-sided far-pairing door (OneSided.neg_weilSB_le_of_photonFree), the WeilParity bridge (ConnectLeeYang.weil_conv_nonneg_of_stability) and YMPositivity.nnKernel_of_stability.",
+    "uses": [
+     {
+      "name": "RH.Plans.Stitches.weilTriangle_of_pf",
+      "path_line": "Vendor/Whole/Nov03/Stitches.lean:267",
+      "signature": "theorem weilTriangle_of_pf (hPF : RH.Thesis.PhotonFree.PhotonFreePositivity) : WeilTriangle"
+     },
+     {
+      "name": "RH.Plans.Stitches.companionUnitary_of_pf_ramanujan",
+      "path_line": "Vendor/Whole/Nov03/Stitches.lean:334",
+      "signature": "theorem companionUnitary_of_pf_ramanujan (hPF : RH.Thesis.PhotonFree.PhotonFreePositivity) (hR : RamanujanBound) : CompanionUnitary"
+     },
+     {
+      "name": "RH.Companion.companionUnitary_of",
+      "path_line": "Theorems/Thm_RH_Companion_companionUnitary_of.lean:20",
+      "signature": "theorem companionUnitary_of (hPF : RH.Thesis.PhotonFree.PhotonFreePositivity) (hR : RamanujanBound) (hT : WeilTriangle) : CompanionUnitary"
+     },
+     {
+      "name": "RH.OneSided.neg_weilSB_le_of_photonFree",
+      "path_line": "Vendor/Whole/Nov15/PhotonFreeDoor.lean:82",
+      "signature": "theorem neg_weilSB_le_of_photonFree (hpos : PhotonFreePositivity) {a : ℝ} {φ : ℝ → ℝ} (hφ : IsBump 0 a φ) (ha : 0 < a) {S : ℝ} (hS : a < S) : -weilSB (fun w => polePiece φ (a - w)) (shift S (polePiece φ)) ≤ (weilS (fun w => polePiece φ (a - w)) + weilS (polePiece φ)) / 2"
+     },
+     {
+      "name": "RH.ConnectLeeYang.weil_conv_nonneg_of_stability",
+      "path_line": "Vendor/Nov01/WeilBridge.lean:321",
+      "signature": "theorem weil_conv_nonneg_of_stability (hS : RH.Thesis.StabilityHypothesis) (hx : 1 < x) (hg : RH.Thesis.IsWindow x g) : 0 ≤ RH.WeilParity.weil (RH.WeilParity.conv g g)"
+     },
+     {
+      "name": "RH.HeatRamanujan.ramanujanBound_of_rh (filled as RH.RootFill.HeatRamanujan.ramanujanBound)",
+      "path_line": "Vendor/Whole/Nov19/HeatRamanujan.lean:121",
+      "signature": "theorem ramanujanBound_of_rh (hRH : _root_.RiemannHypothesis) : RH.Companion.RamanujanBound"
+     },
+     {
+      "name": "RH.GrossKeatingHeight.photonFree_of_rh (filled as RH.RootFill.GrossKeatingHeight.photonFree)",
+      "path_line": "Vendor/Whole/Nov17/GrossKeatingHeight.lean:116",
+      "signature": "theorem photonFree_of_rh (h : _root_.RiemannHypothesis) : RH.Thesis.PhotonFree.PhotonFreePositivity"
+     }
+    ],
+    "proposed_lean": "namespace RH.PhotonFill\nopen RH.RootFill\ntheorem weilTriangle : RH.Plans.Stitches.WeilTriangle := RH.Plans.Stitches.weilTriangle_of_pf GrossKeatingHeight.photonFree\ntheorem companionUnitary : RH.Companion.CompanionUnitary :=\n  RH.Companion.companionUnitary_of GrossKeatingHeight.photonFree HeatRamanujan.ramanujanBound weilTriangle  -- Stitches copies are defeq to Companion's\ntheorem companionUnitary_stitches : RH.Plans.Stitches.CompanionUnitary :=\n  RH.Plans.Stitches.companionUnitary_of_pf_ramanujan GrossKeatingHeight.photonFree HeatRamanujan.ramanujanBound\ntheorem far_pairing {a : ℝ} {φ : ℝ → ℝ} (hφ : RH.OneSided.IsBump 0 a φ) (ha : 0 < a) {S : ℝ} (hS : a < S) :=\n  RH.OneSided.neg_weilSB_le_of_photonFree GrossKeatingHeight.photonFree hφ ha hS\ntheorem weil_conv_nonneg {x : ℝ} {g : ℝ → ℝ} (hx : 1 < x) (hg : RH.Thesis.IsWindow x g) :=\n  RH.ConnectLeeYang.weil_conv_nonneg_of_stability (RH.Hub.leaf_iff_stability.1 RH.zeta_ne_zero_of_half_lt_re) hx hg\nend RH.PhotonFill",
+    "imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Vendor.Whole.Nov03.Stitches",
+     "Theorems.Thm_RH_Companion_companionUnitary_of",
+     "Vendor.Whole.Nov15.PhotonFreeDoor",
+     "Vendor.Nov01.WeilBridge",
+     "Theorems.Thm_RH_Hub_leaf_iff_stability",
+     "Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re"
+    ],
+    "imports_built": true,
+    "proof_plan": "One application each. RH.Plans.Stitches.RamanujanBound (Stitches.lean:216) and WeilTriangle are textual copies of RH.Companion's definitions (Def_RH_Triangle_Companion.lean:301), so the terms check by defeq. Types are to be written out from the sources. TieOutFill covers FillM3M7's CompanionUnitary but not WeilTriangle.",
+    "size": "mechanical",
+    "already_searched": "grep -c 'WeilTriangle\\|weilTriangle' in TieOut.lean: 0. grep 'weilTriangle_of_pf' uses: only inside its own file. grep 'CompanionUnitary :=' for an unconditional theorem: none. grep '\\(h… : PhotonFreePositivity\\)' gave 12 non-door consumers; none applied to RootFill.GrossKeatingHeight.photonFree.",
+    "value": "States the Weil-form Minkowski inequality and companion unitarity unconditionally, and ties photon-free positivity to the far-pairing and Weil-parity forms."
+   },
+   "check": {
+    "id": "R1-10",
+    "verdict": "fix",
+    "reason": "The applications are right. Stitches' CompanionQ, CompanionUnitary, RamanujanBound and WeilTriangle (Vendor/Whole/Nov03/Stitches.lean:206–223) are textual copies of RH.Companion's (Definitions/Def_RH_Triangle_Companion.lean:269–319): both use RH.NaturalHodge.heckeW and RH.Thesis.weilForm, so they are defeq by delta. RootFill.HeatRamanujan.ramanujanBound has type RH.Companion.RamanujanBound. Nothing states WeilTriangle unconditionally; TieOut covers only FillM3M7's CompanionUnitary copy (:1112). There are two defects. (1) far_pairing and weil_conv_nonneg have no type. (2) In the binder `RH.OneSided.IsBump`, IsBump is actually RH.LevinsonStep.IsBump (Definitions/Def_U63_LevinsonStep.lean:114). Fully qualified RootFill names avoid matching RH.GrossKeatingHeight/RH.HeatRamanujan from the ancestor namespace RH.",
+    "corrected_lean": "namespace RH.PhotonFill\n\ntheorem weilTriangle : RH.Plans.Stitches.WeilTriangle :=\n  RH.Plans.Stitches.weilTriangle_of_pf RH.RootFill.GrossKeatingHeight.photonFree\n\ntheorem companionUnitary : RH.Companion.CompanionUnitary :=\n  RH.Companion.companionUnitary_of RH.RootFill.GrossKeatingHeight.photonFree\n    RH.RootFill.HeatRamanujan.ramanujanBound weilTriangle\n\ntheorem companionUnitary_stitches : RH.Plans.Stitches.CompanionUnitary :=\n  RH.Plans.Stitches.companionUnitary_of_pf_ramanujan RH.RootFill.GrossKeatingHeight.photonFree\n    RH.RootFill.HeatRamanujan.ramanujanBound\n\ntheorem far_pairing {a : ℝ} {φ : ℝ → ℝ} (hφ : RH.LevinsonStep.IsBump 0 a φ) (ha : 0 < a) {S : ℝ} (hS : a < S) :\n    type_of% (RH.OneSided.neg_weilSB_le_of_photonFree RH.RootFill.GrossKeatingHeight.photonFree hφ ha hS) :=\n  RH.OneSided.neg_weilSB_le_of_photonFree RH.RootFill.GrossKeatingHeight.photonFree hφ ha hS\n\ntheorem weil_conv_nonneg {x : ℝ} {g : ℝ → ℝ} (hx : 1 < x) (hg : RH.Thesis.IsWindow x g) :\n    0 ≤ RH.WeilParity.weil (RH.WeilParity.conv g g) :=\n  RH.ConnectLeeYang.weil_conv_nonneg_of_stability\n    (RH.Hub.leaf_iff_stability.1 RH.zeta_ne_zero_of_half_lt_re) hx hg\n\nend RH.PhotonFill",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.RootFill.RootFill",
+     "Vendor.Whole.Nov03.Stitches",
+     "Theorems.Thm_RH_Companion_companionUnitary_of",
+     "Vendor.Whole.Nov15.PhotonFreeDoor",
+     "Vendor.Nov01.WeilBridge",
+     "Theorems.Thm_RH_Hub_leaf_iff_stability",
+     "Theorems.Thm_RH_zeta_ne_zero_of_half_lt_re"
+    ]
+   },
+   "slice": "R1-proved-hypotheses"
+  },
+  {
+   "candidate": {
+    "id": "R1-11",
+    "title": "RamanujanAt and DilationRamanujan supplied in their non-door consumers: pair bounds, the second difference, the tower door's hypotheses, the dilation Weil bound",
+    "kind": "discharge",
+    "joins": "RH.CoinPays.ramanujanAt (RamanujanAt q at every prime) and RootFill.OneSided.dilationRamanujan with the heat/pair estimates of BoundGivesHeat, the Iwasawa tower door's hypotheses (HconvLevels) and the dilation door (RamanujanDoor).",
+    "uses": [
+     {
+      "name": "RH.CoinPays.ramanujanAt",
+      "path_line": "Vendor/Whole/Nov20/CoinLatch/CoinPays.lean:26",
+      "signature": "theorem ramanujanAt {q : ℕ} (hq : q.Prime) : RamanujanAt q"
+     },
+     {
+      "name": "RH.BoundGivesHeat.pairAt_secondDiff_le",
+      "path_line": "Vendor/Whole/Nov19/BoundGivesHeat.lean:172",
+      "signature": "theorem pairAt_secondDiff_le {q : ℕ} (hq : q.Prime) (h : RamanujanAt q) {a : ℝ} {φ : ℝ → ℝ} (hφ : IsBump 0 a φ) (ha : 0 < a) (hsym : ∀ w, φ (a - w) = φ w) (S : ℝ) : pairAt (cen a φ) (S + 2 * Real.log q) + pairAt (cen a φ) (S - 2 * Real.log q) - 2 * pairAt (cen a φ) S ≤ 2 * (pairAt (cen a φ) 0 - pairAt (cen a φ) (2 * Real.log q))"
+     },
+     {
+      "name": "RH.BoundGivesHeat.pairAt_le_rpow",
+      "path_line": "Vendor/Whole/Nov19/BoundGivesHeat.lean:383",
+      "signature": "theorem pairAt_le_rpow {q : ℕ} (hq : q.Prime) (h : RamanujanAt q) {a : ℝ} {φ : ℝ → ℝ} (hφ : IsBump 0 a φ) (ha : 0 < a) (hsym : ∀ w, φ (a - w) = φ w) {e : ℝ} (he : 0 < e) : ∃ C : ℝ, ∀ x : ℝ, 1 ≤ x → pairAt (cen a φ) (Real.log x + (a + 1 / 8)) ≤ C * x ^ e   (also :323 pairAt_le_sq)"
+     },
+     {
+      "name": "RH.HconvLevels.tower_hypotheses_of_ramanujanAt",
+      "path_line": "Vendor/Whole/Nov21/Hconv/HconvLevels.lean:70",
+      "signature": "theorem tower_hypotheses_of_ramanujanAt {q : ℕ} (T : Tower q) (hR : RamanujanAt q) (hpos : ∀ n, ∃ u : T.ι n → ℝ, (∑ i, (T.page n).mass i * u i = 0) ∧ 0 < familyPencil (T.page n) u) : ∃ Φ : ∀ n, ℝ → (ℝ → ℝ) → T.ι n → ℝ, …"
+     },
+     {
+      "name": "RH.OneSided.weilSB_le_of_dilationRamanujan",
+      "path_line": "Vendor/Whole/Nov18/RamanujanDoor.lean:166",
+      "signature": "theorem weilSB_le_of_dilationRamanujan (h : DilationRamanujan) {a : ℝ} {φ : ℝ → ℝ} (hφ : IsBump 0 a φ) (ha : 0 < a) (hsym : ∀ w, φ (a - w) = φ w) {S : ℝ} (hS : a < S) : weilSB (fun w => polePiece φ (a - w)) (shift S (polePiece φ)) ≤ (weilS (fun w => polePiece φ (a - w)) + weilS (polePiece φ)) / 2"
+     }
+    ],
+    "proposed_lean": "namespace RH.RamanujanFill\ntheorem pairAt_secondDiff_le {q : ℕ} (hq : q.Prime) {a : ℝ} {φ : ℝ → ℝ} (hφ : RH.OneSided.IsBump 0 a φ) (ha : 0 < a) (hsym : ∀ w, φ (a - w) = φ w) (S : ℝ) :=\n  RH.BoundGivesHeat.pairAt_secondDiff_le hq (RH.CoinPays.ramanujanAt hq) hφ ha hsym S\ntheorem pairAt_le_rpow {q : ℕ} (hq : q.Prime) … := RH.BoundGivesHeat.pairAt_le_rpow hq (RH.CoinPays.ramanujanAt hq) …\ntheorem tower_hypotheses {q : ℕ} (hq : q.Prime) (T : RH.HconvLevels.Tower q) (hpos : …) :=\n  RH.HconvLevels.tower_hypotheses_of_ramanujanAt T (RH.CoinPays.ramanujanAt hq) hpos\ntheorem weilSB_le … := RH.OneSided.weilSB_le_of_dilationRamanujan RH.RootFill.OneSided.dilationRamanujan …\nend RH.RamanujanFill",
+    "imports": [
+     "Vendor.Whole.Nov20.CoinLatch.CoinPays",
+     "Vendor.Whole.Nov19.BoundGivesHeat",
+     "Vendor.Whole.Nov21.Hconv.HconvLevels",
+     "Vendor.Whole.Nov18.RamanujanDoor",
+     "Vendor.Whole.Dec23.RootFill.RootFill"
+    ],
+    "imports_built": true,
+    "proof_plan": "Apply each source; types copied from the sources. The BoundGivesHeat RamanujanAt and the HconvLevels one must be the same constant: HconvLevels opens RH.BoundGivesHeat (its tower_door_says_nothing uses rh_iff_ramanujanAt hq), so it is. Leave out paysHeat_of_ramanujanBound and secondDiff_of_ramanujanAt, which RootFill already covers (HeatStep.paysHeat, SecondDiffDoor.secondDiff).",
+    "size": "mechanical",
+    "already_searched": "grep '\\(h… : [^()]*(RamanujanBound|RamanujanAt|DilationRamanujan)…\\)' over Vendor and Theorems: 18 hits. Of the non-door ones, none is applied to CoinPays.ramanujanAt or to RootFill's dilationRamanujan (grep of each name for uses).",
+    "value": "Turns the heat-step pair estimates and the Iwasawa tower door's input into theorems at every prime."
+   },
+   "check": {
+    "id": "R1-11",
+    "verdict": "fix",
+    "reason": "CoinPays.ramanujanAt (Vendor/Whole/Nov20/CoinLatch/CoinPays.lean:26) opens RH.BoundGivesHeat, so its RamanujanAt is BoundGivesHeat.RamanujanAt (:42). HconvLevels opens RH.BoundGivesHeat too, so the constants agree. The sources' signatures match. The proposal has '…' placeholders and the wrong namespace RH.OneSided.IsBump; it is RH.LevinsonStep.IsBump. The fix writes the binders out and takes the conclusions by type_of% on full applications. tower_hypotheses is a partial application whose remaining binder (hpos) is explicit. Its content is weak by HconvLevels' own tower_door_says_nothing (the maps are free), but it is true.",
+    "corrected_lean": "namespace RH.RamanujanFill\n\ntheorem pairAt_secondDiff_le {q : ℕ} (hq : q.Prime) {a : ℝ} {φ : ℝ → ℝ} (hφ : RH.LevinsonStep.IsBump 0 a φ)\n    (ha : 0 < a) (hsym : ∀ w, φ (a - w) = φ w) (S : ℝ) :\n    type_of% (RH.BoundGivesHeat.pairAt_secondDiff_le hq (RH.CoinPays.ramanujanAt hq) hφ ha hsym S) :=\n  RH.BoundGivesHeat.pairAt_secondDiff_le hq (RH.CoinPays.ramanujanAt hq) hφ ha hsym S\n\ntheorem pairAt_le_rpow {q : ℕ} (hq : q.Prime) {a : ℝ} {φ : ℝ → ℝ} (hφ : RH.LevinsonStep.IsBump 0 a φ)\n    (ha : 0 < a) (hsym : ∀ w, φ (a - w) = φ w) {e : ℝ} (he : 0 < e) :\n    type_of% (RH.BoundGivesHeat.pairAt_le_rpow hq (RH.CoinPays.ramanujanAt hq) hφ ha hsym he) :=\n  RH.BoundGivesHeat.pairAt_le_rpow hq (RH.CoinPays.ramanujanAt hq) hφ ha hsym he\n\ntheorem tower_hypotheses {q : ℕ} (hq : q.Prime) (T : RH.HconvLevels.Tower q) :\n    type_of% (RH.HconvLevels.tower_hypotheses_of_ramanujanAt T (RH.CoinPays.ramanujanAt hq)) :=\n  RH.HconvLevels.tower_hypotheses_of_ramanujanAt T (RH.CoinPays.ramanujanAt hq)\n\ntheorem weilSB_le {a : ℝ} {φ : ℝ → ℝ} (hφ : RH.LevinsonStep.IsBump 0 a φ) (ha : 0 < a)\n    (hsym : ∀ w, φ (a - w) = φ w) {S : ℝ} (hS : a < S) :\n    type_of% (RH.OneSided.weilSB_le_of_dilationRamanujan RH.RootFill.OneSided.dilationRamanujan hφ ha hsym hS) :=\n  RH.OneSided.weilSB_le_of_dilationRamanujan RH.RootFill.OneSided.dilationRamanujan hφ ha hsym hS\n\nend RH.RamanujanFill",
+    "corrected_imports": [
+     "Vendor.Whole.Nov20.CoinLatch.CoinPays",
+     "Vendor.Whole.Nov19.BoundGivesHeat",
+     "Vendor.Whole.Nov21.Hconv.HconvLevels",
+     "Vendor.Whole.Nov18.RamanujanDoor",
+     "Vendor.Whole.Dec23.RootFill.RootFill"
+    ]
+   },
+   "slice": "R1-proved-hypotheses"
+  }
+ ],
+ "checker_missed_notes": {
+  "R2-open-statements": "1. Vendor/Dec13/TieOut.lean is built and imported by Vendor.lean. It has 344 theorems with a binder (h : RiemannHypothesis), and RootFill fills none of them (grep TieOut in RootFill.lean: none). Among them: widen_core_iff_li_nonneg_vendored (∀ n, 0 ≤ liCoeff n), Hub.leaf_iff_stability_vendored (StabilityHypothesis), Hub.leaf_iff_photonFree_vendored, Hub.leaf_iff_selfAdjoint_vendored, Hub.leaf_iff_mathlibRH_vendored (Leaf), Plans.FillM3M7.companionUnitary_iff_mathlibRH (CompanionUnitary), the LambdaT ≤ 0 and RungDefinite sides, the Li lower bounds and the casimir equivalences. There is also a Theorems twin family (Theorems/Thm_RH_TieOut_*). Running fill_root over them gives most of R2-13 and R2-14 directly, with no thesis root.\n2. The flt_inputs session is live (writing at 23:50). It has written untracked ports of the Fermat inputs into Vendor/FLT and is building them. Already built: ModularCurve.ssPlaces_nonempty (supersedes R2-15; supplies FLTLevelInputs.nonempty), ModularCurve.ssPlaces_finite (supplies hfin in deuringEnd_of_flt, deuringFrobenius_every_prime, oggRings_of_flt and R2-04) and the smulCommClass JZero input. Queued: the CD matching theorem (order.txt:1128; it makes hCD a theorem), the level-one dual-pair count (:985; R2-01 waits on it), exists_variableChange_of_comp_eq_id (:713), and WeierstrassCurve_exists_supersingular_rationalEndSubring_range_eq_of_isMaximalOrder, which is DeuringEvery itself. Once those are committed, R2-04 makes OggRings ↔ OggCurves with no Fermat hypothesis. Every candidate that cites these Props should be re-read then, and R2-01, R2-02 and R2-11 depend on that session's untracked files.\n3. Three orbit-map and ramification Sol files failed to build in that port (build_log.tsv: S_WeierstrassCurve_natCard_fibre_dvd_jWidth_of_variableChange_orbitMap, S_ModularCurve_placeRamificationJ_dvd_jWidthChar_two/three_of_mem_ssPlaces). These are the pieces R2-11's plan leans on.\n4. R2-01's step 1 needs a refactor of RH.CdData.exists_ssPlace_of_moduliPlace_one: an evalAt lemma with no hss. Without it, E's supersingularity cannot be read off x ∈ ssPlaces.\n5. R2-02 needs Submodule.conjByFiniteIdele Λ 1 = Λ and 1 ∈ finiteAdeleBox Λ. Neither is in the tree; RH.Thesis.Ricci.FLTAtkinLehner.tmul_one_mem_finiteAdeleBox(_iff) are the tools.\n6. Any new file that applies a Vendor/FLT theorem whose file has attribute [-instance] lines must copy those lines, as OggFrobCD.lean does. This affects R2-01, R2-02, R2-03 and R2-05.\n7. CompanionUnitary, RamanujanBound and WeilTriangle each exist in three namespaces (RH.Companion, RH.Plans.Stitches, RH.Plans.FillM3M7). Proposition-keyed fills must match the exact constant.\n8. R2-06 through R2-09 all import Vendor/Whole/Dec23/FltInputs, which is on the off-limits list. It is committed and built, and nothing proposed edits it, but its owning session is active, so build those only when it is not compiling."
+ }
+}

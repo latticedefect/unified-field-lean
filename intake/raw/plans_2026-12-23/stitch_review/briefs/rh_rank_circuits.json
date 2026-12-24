@@ -1,0 +1,82 @@
+{
+ "unit": "rh_rank_circuits",
+ "folder": "RankCircuitsRH",
+ "module_dir": "Vendor/Whole/Dec24/RankCircuitsRH",
+ "intake_dir": "intake/raw/plans_2026-12-24/rh_rank_circuits",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "R1-03",
+    "title": "OpenAI's RankCircuits RH ℚ (zeros of their Tate-style ξ) from the proved root, which gives their effective PNT and closes von Koch's converse, VonKoch.PsiBound / LcmBound",
+    "kind": "join",
+    "joins": "OpenAI's RankCircuits analytic tree (Ports/OpenaiErh/OAI/NumberTheory/RankCircuits, built) with Mathlib's ζ (RH.riemann_hypothesis) or OpenAI's ERH (dedekindZeta_criticalLine), and with the record's von Koch door (Vendor/Whole/Dec12/VonKoch). The VonKoch docstring says 'RH-equivalent (von Koch), the converse is not built', but RankCircuits already proves it conditionally on its own RH ℚ.",
+    "uses": [
+     {
+      "name": "OAI.NumberTheory.RankCircuits.Zeta.RH",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Modulus.lean:19",
+      "signature": "def RH (K : Type*) [Field K] [NumberField K] := ∀ w : Spectrum K, w.z.re = 1/2"
+     },
+     {
+      "name": "OAI.NumberTheory.RankCircuits.Zeta.Spectrum / normxi",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Peel.lean:23,25",
+      "signature": "def normxi (s : ℂ) := xi K s / pole K ; abbrev Spectrum := Σ z : ℂ, Fin (analyticOrderNatAt (normxi K) z)"
+     },
+     {
+      "name": "OAI.NumberTheory.RankCircuits.Zeta.effective",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/PNT.lean:103",
+      "signature": "theorem effective (rh : RH ℚ) : PNT.Effective"
+     },
+     {
+      "name": "OAI.NumberTheory.RankCircuits.PNT.Effective",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/PNT.lean:26",
+      "signature": "def Effective : Prop := ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, 0 ≤ x → |W x - exp x| ≤ C * exp (x / 2) * (1 + x) ^ 2"
+     },
+     {
+      "name": "OAI.NumberTheory.RankCircuits.Zeta.psi_effective",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Psi.lean:142",
+      "signature": "lemma psi_effective (rh : RH K) : ∃ C : ℝ, 0 < C ∧ ∀ t : ℝ, 0 ≤ t → |psi K t - exp t| ≤ C * exp (t/2) * (1+t)^2"
+     },
+     {
+      "name": "OAI.NumberTheory.RankCircuits.Zeta.formula",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Formula.lean:121",
+      "signature": "lemma formula (hs : 1 < s.re) : xi K s = form K s   -- form K s = regular K s * (s - 1) * exp (logits K s)"
+     },
+     {
+      "name": "OAI.NumberTheory.RankCircuits.Zeta.moment_mellin",
+      "path_line": "Ports/OpenaiErh/OAI/NumberTheory/RankCircuits/Analytic/Zeta/Mellin.lean:153",
+      "signature": "lemma moment_mellin {s : ℝ} (hs : 0 < s) : moment K s = ENNReal.ofReal (infFactor K s) * ∑' I : II K, ep (-s * log (Ideal.absNorm I.val))"
+     },
+     {
+      "name": "RH.VonKoch.PsiBound",
+      "path_line": "Vendor/Whole/Dec12/VonKoch/VonKoch.lean:28",
+      "signature": "def PsiBound : Prop := ∃ C X₀ : ℝ, ∀ x : ℝ, X₀ ≤ x → |Chebyshev.psi x - x| ≤ C * Real.sqrt x * Real.log x ^ 2"
+     },
+     {
+      "name": "RH.VonKoch.lcmBound_iff_psiBound",
+      "path_line": "Vendor/Whole/Dec12/VonKoch/VonKoch.lean:38",
+      "signature": "theorem lcmBound_iff_psiBound : LcmBound ↔ PsiBound"
+     }
+    ],
+    "proposed_lean": "namespace RH.RankCircuitsJoin\nopen OAI.NumberTheory.RankCircuits\nattribute [local instance] Zeta.ratGal\n/-- The zeros of OpenAI's ξ_ℚ (normxi ℚ) are the nontrivial zeros of ζ, so they are on the line. -/\ntheorem rh_rat : Zeta.RH ℚ := by\n  -- (1) for Re s > 1: xi ℚ s = regular ℚ s * (s-1) * exp (logits ℚ s) (Zeta.formula) and exp (logits ℚ s) = riemannZeta s (Euler product: Zeta.Euler, coeff_rat, ERHDoors.dedekindZeta_rat)\n  -- (2) both sides entire, so by the identity theorem xi ℚ s = regular ℚ s * (s-1) * riemannZeta s off the poles; regular ℚ has no zero in the strip (Γ factor)\n  -- (3) a zero of normxi ℚ: outside 0 ≤ Re ≤ 1 none (Euler product and xi_symm); in the strip it is a nontrivial zero of ζ, so Re = 1/2 by RH.riemann_hypothesis\n  sorry\ntheorem pnt_effective : PNT.Effective := Zeta.effective rh_rat\n/-- von Koch: |ψ(x) - x| ≤ C √x log² x. -/\ntheorem psiBound : RH.VonKoch.PsiBound := by\n  -- Zeta.psi ℚ (log x) = Chebyshev.psi x (von ℚ = Λ, coeff_rat), then psi_effective ℚ rh_rat at t = log x, with (1 + log x)^2 ≤ 4 (log x)^2 for x ≥ e\n  sorry\ntheorem lcmBound : RH.VonKoch.LcmBound := RH.VonKoch.lcmBound_iff_psiBound.2 psiBound\nend RH.RankCircuitsJoin",
+    "imports": [
+     "OAI.NumberTheory.RankCircuits.Analytic.Zeta.PNT",
+     "Theorems.Thm_RH_riemann_hypothesis",
+     "Vendor.Whole.Dec12.OpenaiErh.ERHDoors",
+     "Vendor.Whole.Dec12.VonKoch.VonKoch"
+    ],
+    "imports_built": true,
+    "proof_plan": "The content is the identity xi ℚ = regular·(s−1)·ζ. Formula.lean already gives the Euler-product form for Re > 1 (form = regular·(s−1)·exp logits), and Mellin.moment_mellin ties moment to Σ N(I)^{-s}. Identify exp (logits ℚ s) with riemannZeta s for Re > 1, then continue analytically: both sides are entire (xi_entire, Mathlib's completedRiemannZeta). Zeros outside the strip are excluded by the Euler product and xi_symm. Then RH ℚ, PNT.Effective (one line), and PsiBound via psi ℚ = Chebyshev.psi ∘ exp. For general Galois K the same with dedekindZeta_criticalLine gives RH K and OpenAI's psi_effective K (prime ideal theorem with √x error), and with it the record's NFVonKoch.PsiBoundK.",
+    "size": "substantial",
+    "already_searched": "grep 'normxi\\|RankCircuits.Zeta.RH\\|PNT.Effective\\|Zeta.PNT' over Vendor, Theorems and intake/raw/*/*/*.lean: no use outside the port. grep 'dedekindZeta\\|riemannZeta\\|completedRiemannZeta' in Ports/OpenaiErh/OAI/NumberTheory/RankCircuits: none, so RankCircuits is never tied to Mathlib's ζ. grep 'PsiBound\\b\\|LcmBound\\b\\|psiBound_of' outside Dec12/VonKoch: none.",
+    "value": "Joins a second, independent OpenAI analytic construction (Tate-style ξ_K built from Haar measure on ideles) to Mathlib's ζ and the proved root. It turns OpenAI's conditional effective PNT into a theorem and builds von Koch's converse, which the record lists as not built."
+   },
+   "check": {
+    "id": "R1-03",
+    "verdict": "keep",
+    "reason": "Confirmed. RankCircuits' Zeta.RH, Spectrum, normxi, effective, psi_effective and formula are at the cited places, and the oleans are built. Nothing in Vendor, Theorems or intake ties normxi or xi to Mathlib's ζ, and PsiBound/LcmBound are proved nowhere. SelbergZerosFull's Perron.short_intervals gives only a short-interval θ bound. The plan is mathematically sound. formula gives xi K s = regular K s · (s−1) · exp(logits K s) on Re > 1, with regular K s = s·e^{Cs}·(Γ(s/k)/2)^copies, so for ℚ it is ξ up to Γ and exp factors that are nonzero in the strip. zeros_strip puts every Spectrum point in 0 < Re < 1, so Zeta.RH ℚ follows from Mathlib RH once xi ℚ = regular·(s−1)·ζ is continued. For ℚ, Zeta.psi is the prime-power sum with coeff_rat = 1, so psi ℚ (log x) = Chebyshev.psi x, and PNT.Effective (W = θ) follows in one line. Write the RankCircuits names fully qualified (OAI.NumberTheory.RankCircuits.Zeta.RH), so that `Zeta.RH` cannot resolve against an RH.* namespace. ratGal is a lemma; use `attribute [local instance]`, as PNT.lean does."
+   },
+   "slice": "R1-proved-hypotheses"
+  }
+ ],
+ "checker_missed_notes": {}
+}

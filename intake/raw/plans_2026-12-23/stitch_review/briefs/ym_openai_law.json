@@ -1,0 +1,786 @@
+{
+ "unit": "ym_openai_law",
+ "folder": "OpenaiLawBridge",
+ "module_dir": "Vendor/Whole/Dec24/OpenaiLawBridge",
+ "intake_dir": "intake/raw/plans_2026-12-24/ym_openai_law",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "Y3-01",
+    "title": "SU(n+1) of Statements is ym_gap's suGauge n, and sunHaar maps to the submission's probHaar",
+    "kind": "join",
+    "joins": "Seth's StatementsV3.SUN / sunHaar (the group and Haar measure under every 4D tree object) with OpenAI's YM.Gauge and its probHaar, through ym_gap's YangMills.SpecialUnitary.suGauge (built, YmGapWick). Every other bridge below rests on this.",
+    "uses": [
+     {
+      "name": "StatementsV3.SUN",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:108",
+      "signature": "abbrev SUN (N : ℕ) : Type := Matrix.specialUnitaryGroup (Fin N) ℂ"
+     },
+     {
+      "name": "StatementsV3.sunHaar",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:165",
+      "signature": "def sunHaar (N : ℕ) : Measure (SUN N) := Measure.haarMeasure (⊤ : TopologicalSpace.PositiveCompacts (SUN N))"
+     },
+     {
+      "name": "YangMills.SpecialUnitary.suGauge",
+      "path_line": "Ports/OpenaiYm/YmGapWick/SpecialUnitary.lean:87",
+      "signature": "def suGauge (n : ℕ) : Gauge where n := n; imageGroup := suSubgroup n; closed_imageGroup := isClosed_suSubgroup n"
+     },
+     {
+      "name": "YangMills.SpecialUnitary.mem_suSubgroup",
+      "path_line": "Ports/OpenaiYm/YmGapWick/SpecialUnitary.lean:72",
+      "signature": "lemma mem_suSubgroup (n : ℕ) (U : GaugeU n) : U ∈ suSubgroup n ↔ (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ).det = 1"
+     },
+     {
+      "name": "YM.Gauge.probHaar",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:187",
+      "signature": "def probHaar : Measure G.El := Measure.haarMeasure G.allElements"
+     },
+     {
+      "name": "YM.Gauge.price",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:112",
+      "signature": "def price (u : G.El) : ℝ := 1 - (G.mat u).trace.re / G.repDim"
+     },
+     {
+      "name": "MeasureTheory.Measure.isHaarMeasure_eq_of_isProbabilityMeasure",
+      "path_line": ".lake/packages/mathlib/Mathlib/MeasureTheory/Measure/Haar/Unique.lean:699",
+      "signature": "lemma isHaarMeasure_eq_of_isProbabilityMeasure [LocallyCompactSpace G] (μ' μ : Measure G) [IsProbabilityMeasure μ] [IsProbabilityMeasure μ'] [IsHaarMeasure μ] [IsHaarMeasure μ'] : μ' = μ"
+     },
+     {
+      "name": "ContinuousMulEquiv.isHaarMeasure_map",
+      "path_line": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Measure.lean:888",
+      "signature": "instance _root_.ContinuousMulEquiv.isHaarMeasure_map [BorelSpace G] [IsTopologicalGroup G] {H : Type*} [Group H] [TopologicalSpace H] [MeasurableSpace H] [BorelSpace H] [IsTopologicalGroup H] (e : G ≃ₜ* H) : (μ.map e).IsHaarMeasure"
+     }
+    ],
+    "proposed_lean": "namespace RH.OpenaiLattice\nopen MeasureTheory StatementsV3 YangMills.SpecialUnitary\n\nnoncomputable def suEquiv (n : ℕ) : SUN (n + 1) ≃ₜ* (suGauge n).El\n\ntheorem suEquiv_mat (n : ℕ) (U : SUN (n + 1)) :\n    (suGauge n).mat (suEquiv n U) = (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)\n\ntheorem map_sunHaar (n : ℕ) : Measure.map (suEquiv n) (sunHaar (n + 1)) = (suGauge n).probHaar\n\ntheorem measurePreserving_suEquiv (n : ℕ) :\n    MeasurePreserving (suEquiv n) (sunHaar (n + 1)) (suGauge n).probHaar\n\ntheorem price_suEquiv (n : ℕ) (U : SUN (n + 1)) :\n    (suGauge n).price (suEquiv n U) =\n      1 - (Matrix.trace (U : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)).re / ((n + 1 : ℕ) : ℝ)",
+    "imports": [
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.Statements",
+     "YmGapWick.SpecialUnitary"
+    ],
+    "imports_built": true,
+    "proof_plan": "- suEquiv toFun: U ↦ ⟨⟨U.1, (Matrix.mem_specialUnitaryGroup_iff.1 U.2).1⟩, (mem_suSubgroup n _).2 (Matrix.mem_specialUnitaryGroup_iff.1 U.2).2⟩.\n- invFun: g ↦ ⟨g.1.1, Matrix.mem_specialUnitaryGroup_iff.2 ⟨g.1.2, (mem_suSubgroup n g.1).1 g.2⟩⟩. map_mul' is rfl.\n- Continuity both ways by Continuous.subtype_mk / continuous_subtype_val. Both sides carry the subspace topology of the matrices, and both measurable spaces are borel (Statements:159, MatrixGroup elMeasurableSpace).\n- suEquiv_mat is rfl.\n- map_sunHaar: the map is a probability measure (isProbabilityMeasure_map) and Haar by ContinuousMulEquiv.isHaarMeasure_map; conclude with isHaarMeasure_eq_of_isProbabilityMeasure. This is the same pattern as sunHaar_map_mul_right (Statements:179).\n- price_suEquiv: unfold price, repDim = n+1.\nAbout 80 lines.",
+    "size": "short",
+    "already_searched": "- `grep -rln --include='*.lean' -E 'suGauge|GaugeU|probHaar|YM\\.Gauge' Vendor Definitions Theorems Solutions`: only HurwitzWilson.lean:163 (a docstring).\n- `grep -rln --include='*.lean' --exclude-dir=.lake 'StatementsV3' .`: no file also imports OpenaiYm or YmGapWick.\n- `grep -rln --include='*.lean' -E 'specialUnitaryGroup' intake/raw/plans_2026-12-2*`: no hits.\n- OpenAI's own SU(2) (YM/Next/FOUNDATIONS/SU2.lean:36, SUtwo) has no olean and its import is heavy (YM.Work.A05.Read), so this uses suGauge instead.",
+    "value": "This is the base of the 4D bridge. After it, Seth's SU(N) with its Haar measure and the submission's gauge group with its probability Haar are one group with one measure."
+   },
+   "check": {
+    "id": "Y3-01",
+    "verdict": "keep",
+    "reason": "(a) Not in the tree or intake: no file outside the two sources names both SUN/specialUnitaryGroup and suGauge/probHaar. Checked Vendor, Definitions, Theorems, Solutions, intake/raw (including the review's checks/), .lake/ym_gap and intake/raw/ym_gap_wick_2026-12-14. (b) Every cited name matches its source line. suSubgroup n is a subgroup of GaugeU n = unitaryGroup (Fin (n+1)) ℂ, and mem_suSubgroup is `det = 1` (SpecialUnitary.lean:72). Matrix.mem_specialUnitaryGroup_iff is in Mathlib (UnitaryGroup.lean:262). sunHaar is haarMeasure ⊤ with the Borel instance (Statements.lean:159,165). probHaar is haarMeasure allElements with the Borel elMeasurableSpace (MatrixGroup.lean:177-187). Both instances are in the given Mathlib: ContinuousMulEquiv.isHaarMeasure_map (Group/Measure.lean:888) and isHaarMeasure_eq_of_isProbabilityMeasure (Haar/Unique.lean:699; it needs only LocallyCompactSpace on the target, which compactness gives). The repDim of suGauge n is n+1 by delta, so the matrix types in suEquiv_mat and price_suEquiv unify. (c) It is the same group with the same topology (the subspace topology of the matrices, twice induced on the El side) and the same normalisation: price = 1 - Re tr/(n+1), Seth's 1 - Re tr/N at N = n+1. (d) The oleans of Statements and YmGapWick.SpecialUnitary exist and are newer than their sources (22:30). The import is read-only from Ports/OpenaiYm, which is off limits for edits only."
+   },
+   "slice": "Y3-ym-outside"
+  },
+  {
+   "candidate": {
+    "id": "Y3-02",
+    "title": "The tree's 4D Wilson lattice is OpenAI's YM.Wilson: product Haar, action, partition function, expectation",
+    "kind": "join",
+    "joins": "StatementsV3 (latticeHaar, wilsonAction, wilsonPartitionFunction, wilsonExpectation; the objects under TransferOperator, OneBox and CubeGlue) with OpenAI's YM.Wilson (prior, energy, partition, law, moment) for G = SU(n+1). This is the bridge YM_MAP §8.8 ends on.",
+    "uses": [
+     {
+      "name": "StatementsV3.wilsonPartitionFunction",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:284",
+      "signature": "def wilsonPartitionFunction (N L : ℕ) [NeZero L] (β : ℝ) : ℝ := ∫ U, Real.exp (-wilsonAction N L β U) ∂(latticeHaar N L)"
+     },
+     {
+      "name": "StatementsV3.wilsonAction",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:270",
+      "signature": "def wilsonAction (N L : ℕ) [NeZero L] (β : ℝ) (U : LatticeConfig N L) : ℝ := β * ∑ x : LatticeSite L, localWilsonDensity N L U x"
+     },
+     {
+      "name": "StatementsV3.latticeHaar",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:274",
+      "signature": "def latticeHaar (N L : ℕ) [NeZero L] : Measure (LatticeConfig N L) := Measure.pi (fun _ : LatticeSite L => Measure.pi (fun _ : Fin 4 => sunHaar N))"
+     },
+     {
+      "name": "StatementsV3.plaquetteHolonomy",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:258",
+      "signature": "def plaquetteHolonomy {N L : ℕ} (U : LatticeConfig N L) (x : LatticeSite L) (μ ν : Fin 4) : SUN N := U x μ * U (latticeShift x μ) ν * (U (latticeShift x ν) μ)⁻¹ * (U x ν)⁻¹"
+     },
+     {
+      "name": "StatementsV3.wilsonExpectation",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:288",
+      "signature": "def wilsonExpectation (N L : ℕ) [NeZero L] (β : ℝ) (F : LatticeConfig N L → ℝ) : ℝ := (∫ U, F U * Real.exp (-wilsonAction N L β U) ∂(latticeHaar N L)) / wilsonPartitionFunction N L β"
+     },
+     {
+      "name": "YM.Wilson.energy",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Wilson/Law.lean:29",
+      "signature": "def energy (U : Config G n) : ℝ := ∑ p : Face (Per n), G.price (faceValue U p)"
+     },
+     {
+      "name": "YM.Wilson.prior",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Wilson/Law.lean:55",
+      "signature": "def prior (G : Gauge) (n : Side) : Measure (Config G n) := Measure.pi (fun _ => G.probHaar)"
+     },
+     {
+      "name": "YM.Wilson.partition",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Wilson/Law.lean:74",
+      "signature": "def partition (G : Gauge) (n : Side) (β : ℝ) := ∫ U, bare β U ∂(prior G n)"
+     },
+     {
+      "name": "YM.Wilson.moment_formula",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Wilson/Law.lean:110",
+      "signature": "theorem moment_formula (β : ℝ) (F : Config G n → ℂ) (_ : Integrable F (law G n β)) : moment β F = (partition G n β : ℂ)⁻¹ * ∫ U, (bare β U : ℂ) * F U ∂(prior G n)"
+     },
+     {
+      "name": "YM.Slice.square_val",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Hamilton.lean:31",
+      "signature": "lemma square_val (U : Config G n) (x : Site n) (i j : Axis) : travel U x (square i j) = U (x,i) * U (x+step i,j) * (U (x+step j,i))⁻¹ * (U (x,j))⁻¹"
+     },
+     {
+      "name": "RH.TransferOperator.measurePreserving_curry",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SlabWeight.lean:269",
+      "signature": "theorem measurePreserving_curry {ι κ α : Type*} [Fintype ι] [Fintype κ] [MeasurableSpace α] (ν : Measure α) [IsProbabilityMeasure ν] : MeasurePreserving (MeasurableEquiv.curry ι κ α) (Measure.pi fun _ : ι × κ => ν) (Measure.pi fun _ : ι => Measure.pi fun _ : κ => ν)"
+     }
+    ],
+    "proposed_lean": "namespace RH.OpenaiLattice\nopen MeasureTheory StatementsV3 YangMills.SpecialUnitary\n\ndef side (L : ℕ) [NeZero L] : ℕ+ := ⟨L, Nat.pos_of_neZero L⟩\n\nnoncomputable def configEquiv (n L : ℕ) [NeZero L] :\n    LatticeConfig (n + 1) L ≃ᵐ YM.Wilson.Config (suGauge n) (side L)\n\ntheorem configEquiv_apply (n L : ℕ) [NeZero L] (U : LatticeConfig (n + 1) L) (x : LatticeSite L) (μ : Fin 4) :\n    configEquiv n L U (x, μ) = suEquiv n (U x μ)\n\ntheorem measurePreserving_configEquiv (n L : ℕ) [NeZero L] :\n    MeasurePreserving (configEquiv n L) (latticeHaar (n + 1) L) (YM.Wilson.prior (suGauge n) (side L))\n\ntheorem energy_configEquiv (n L : ℕ) [NeZero L] (U : LatticeConfig (n + 1) L) :\n    YM.Wilson.energy (configEquiv n L U) = ∑ x, localWilsonDensity (n + 1) L U x\n\ntheorem wilsonAction_eq (n L : ℕ) [NeZero L] (β : ℝ) (U : LatticeConfig (n + 1) L) :\n    wilsonAction (n + 1) L β U = β * YM.Wilson.energy (configEquiv n L U)\n\ntheorem wilsonPartitionFunction_eq (n L : ℕ) [NeZero L] (β : ℝ) :\n    wilsonPartitionFunction (n + 1) L β = YM.Wilson.partition (suGauge n) (side L) β\n\ntheorem wilsonExpectation_eq (n L : ℕ) [NeZero L] (β : ℝ) {F : LatticeConfig (n + 1) L → ℝ} (hF : Continuous F) :\n    (wilsonExpectation (n + 1) L β F : ℂ) =\n      YM.Wilson.moment β (fun V => ((F ((configEquiv n L).symm V) : ℝ) : ℂ))",
+    "imports": [
+     "Vendor.Whole.Dec23.TransferOperator.SlabWeight",
+     "OpenaiYm.YM.Wilson.Law",
+     "OpenaiYm.YM.Slice.Hamilton",
+     "YmGapWick.SpecialUnitary"
+    ],
+    "imports_built": true,
+    "proof_plan": "- configEquiv := (MeasurableEquiv.curry (LatticeSite L) (Fin 4) (SUN (n+1))).symm.trans (MeasurableEquiv.piCongrRight fun _ => (suEquiv n).toHomeomorph.toMeasurableEquiv). The types match: YM.Lattice.Site (side L) = Four (ZMod L) = Fin 4 → ZMod L, and Config = Edge (Four (Per n)) → El.\n- Measure: (measurePreserving_curry (sunHaar _)).symm, composed with measurePreserving_pi of measurePreserving_suEquiv (Y3-01).\n- Energy:\n  - Face (Per (side L)) is literally CubeGlue's Face L = LatticeSite L × {p : Fin 4 × Fin 4 // p.1 < p.2}.\n  - Reindex the site sum with Fintype.sum_prod_type and Finset.sum_subtype, as CubeGlue.wilson_weight's h1 does (FluxSum.lean:110).\n  - faceValue = plaquetteHolonomy via square_val; YM step i = Pi.single i 1 = latticeShift.\n  - Then price_suEquiv.\n- Partition: (measurePreserving_configEquiv).integral_comp with wilsonAction_eq (neg_mul).\n- Expectation: moment_formula (with integrability from YM.Wilson.continuous_integrable), integral_ofReal, measure preserving.\nAbout 150 lines.",
+    "size": "short",
+    "already_searched": "- `grep -rn --include='*.lean' --exclude-dir=.lake -E 'YM\\.Wilson\\.(law|partition|energy|prior)|wilsonEnergy|wilsonLaw' .` minus the OpenAI and ym_gap sources. Only intake/raw/yangmills_ym/.../checks/LGTWilsonBridge.lean matches (OpenAI ↔ LGT ymMeasure, not built), plus RH.WilsonLoops.wilsonLaw (a one-link ClassLaw, a different object).\n- ym_gap's YMGap/LatticeBridge.lean joins OpenAI's public lattice to OpenAI's internal one only.\n- `grep -rn --include='*.lean' -E 'UniformGap|HasRatio' Vendor` outside OneBox/TransferOperator: no hits.\n- intake/raw/plans_2026-12-23/one_box/NOTES.md:66,161,179 and transfer_operator/NOTES.md:65,83 say the bridge is missing.",
+    "value": "After this, every number the tree computes on the 4D torus is a number of OpenAI's lattice law:\n- the trace formula partition_eq_cyclic\n- UniformGap and SmallBox\n- flux_sum and colour_sum\nThis is the step YM_MAP §8.8 says a result here needs to reach their theorem. It also makes boxZ_wilson and OpenAI's partition_seen (Calendar.lean:34) two proofs of one identity."
+   },
+   "check": {
+    "id": "Y3-02",
+    "verdict": "fix",
+    "reason": "The Lean is right; the import list is not. (a) New: the only OpenAI-to-lattice bridge is the review's checks/LGTWilsonBridge.lean, which goes to LGT ymMeasure, not to StatementsV3. It is in intake and not built. (b) The types line up. Config (suGauge n) s = Edge (Four (Per s)) → El = (Fin 4 → ZMod s.val) × Fin 4 → El. With s = ⟨L,_⟩ this is LatticeSite L × Fin 4 → El, so curry and then piCongrRight is right. NeZero is a Prop, so the Fintype instances on ZMod (side L).val and ZMod L agree by proof irrelevance. square_val (Hamilton.lean:31) gives faceValue = U(x,i)U(x+e_i,j)U(x+e_j,i)⁻¹U(x,j)⁻¹, which is Seth's plaquetteHolonomy with latticeShift = x + Pi.single μ 1 = x + step μ. (c) The normalisations match: localWilsonDensity sums 1 - Re tr/N over μ<ν, OpenAI's energy sums price over PlaqAxes {i<j}, and bare β = exp(-β·energy), so wilsonAction = β·energy holds with no factor of N (the LGT bridge's β·(n+1) does not apply here). measurePreserving_curry (SlabWeight.lean:269) is for one measure ν, which is enough here. Fixes: (1) the imports must include the Y3-01 module, which defines suEquiv and measurePreserving_suEquiv; the listed imports do not provide them. (2) The plan for wilsonExpectation_eq calls YM.Wilson.continuous_integrable on F ∘ (configEquiv).symm. A ≃ᵐ carries no continuity, so either prove that (curry and suEquiv.symm are continuous) or move integrability with MeasurePreserving.integrable_comp_emb. (3) Make side reducible with a simp lemma for its val. (d) The oleans of Law, Hamilton and SlabWeight exist.",
+    "corrected_lean": "namespace RH.OpenaiLattice\nopen MeasureTheory StatementsV3 YangMills.SpecialUnitary\n\nabbrev side (L : ℕ) [NeZero L] : ℕ+ := ⟨L, Nat.pos_of_neZero L⟩\n@[simp] theorem side_val (L : ℕ) [NeZero L] : (side L : ℕ) = L := rfl\n\nnoncomputable def configEquiv (n L : ℕ) [NeZero L] :\n    LatticeConfig (n + 1) L ≃ᵐ YM.Wilson.Config (suGauge n) (side L)\n\ntheorem configEquiv_apply (n L : ℕ) [NeZero L] (U : LatticeConfig (n + 1) L) (x : LatticeSite L) (μ : Fin 4) :\n    configEquiv n L U (x, μ) = suEquiv n (U x μ)\n\ntheorem measurePreserving_configEquiv (n L : ℕ) [NeZero L] :\n    MeasurePreserving (configEquiv n L) (latticeHaar (n + 1) L) (YM.Wilson.prior (suGauge n) (side L))\n\ntheorem energy_configEquiv (n L : ℕ) [NeZero L] (U : LatticeConfig (n + 1) L) :\n    YM.Wilson.energy (configEquiv n L U) = ∑ x, localWilsonDensity (n + 1) L U x\n\ntheorem wilsonAction_eq (n L : ℕ) [NeZero L] (β : ℝ) (U : LatticeConfig (n + 1) L) :\n    wilsonAction (n + 1) L β U = β * YM.Wilson.energy (configEquiv n L U)\n\ntheorem wilsonPartitionFunction_eq (n L : ℕ) [NeZero L] (β : ℝ) :\n    wilsonPartitionFunction (n + 1) L β = YM.Wilson.partition (suGauge n) (side L) β\n\ntheorem wilsonExpectation_eq (n L : ℕ) [NeZero L] (β : ℝ) {F : LatticeConfig (n + 1) L → ℝ} (hF : Continuous F) :\n    (wilsonExpectation (n + 1) L β F : ℂ) =\n      YM.Wilson.moment β (fun V => ((F ((configEquiv n L).symm V) : ℝ) : ℂ))",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.OpenaiLattice.Group",
+     "Vendor.Whole.Dec23.TransferOperator.SlabWeight",
+     "OpenaiYm.YM.Wilson.Law",
+     "OpenaiYm.YM.Slice.Hamilton",
+     "YmGapWick.SpecialUnitary"
+    ]
+   },
+   "slice": "Y3-ym-outside"
+  },
+  {
+   "candidate": {
+    "id": "Y3-03",
+    "title": "The tree's lattice law is the public specification's YangMills.wilsonLaw at SU(n+1)",
+    "kind": "join",
+    "joins": "StatementsV3's Gibbs weight with the public challenge's YangMills.wilsonLaw / wilsonEnergy (OpenaiYm.PublicWilson, built). That is the measure in WilsonFamily.finiteMoment, which JointExistence and ym_gap's JointExistenceWithGap quantify over. It closes the triangle with the review's YMLGTBridge.law_preserving (LGT ymMeasure ↔ wilsonLaw; checks/, intake only).",
+    "uses": [
+     {
+      "name": "YangMills.wilsonLaw",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/PublicWilson.lean:29",
+      "signature": "def wilsonLaw (g : GaugeGroup) (l : ℕ+) (β : ℝ) (haar : Measure g.image) : Measure (Configuration g l) := let prior := Measure.pi fun _ => haar; let density := fun U => Real.exp (-β * wilsonEnergy U); prior.withDensity fun U => ENNReal.ofReal (density U / ∫ V, density V ∂prior)"
+     },
+     {
+      "name": "YangMills.wilsonEnergy",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/PublicWilson.lean:25",
+      "signature": "def wilsonEnergy {g : GaugeGroup} {l : ℕ+} (U : Configuration g l) : ℝ := ∑ p : Site l × Directions, (1 - ((plaquette U p.1 p.2.val.1 p.2.val.2).val.val.trace).re / ((g.n+1 : ℕ) : ℝ))"
+     },
+     {
+      "name": "YangMills.GaugeGroup",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/PublicTheory.lean:25",
+      "signature": "structure GaugeGroup where n : ℕ; image : Subgroup (UnitaryRepresentation n); imageClosed : IsClosed (image : Set _); lieAlgebra : Submodule ℝ (Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ); generates : ∀ X, X ∈ lieAlgebra ↔ ∀ t : ℝ, NormedSpace.exp (t • X) ∈ Set.range (fun u : image ↦ (u.1 : Matrix _ _ ℂ))"
+     },
+     {
+      "name": "YM.Gauge.lie",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Gauge/Lie.lean:128",
+      "signature": "def lie : Submodule ℝ G.Mat where carrier := G.Generates ... (Generates X := ∀ t : ℝ, exp (t • X) ∈ range G.mat, :26)"
+     },
+     {
+      "name": "YangMills.su2 (pattern)",
+      "path_line": "intake/raw/yangmills_ym/submissions/openai-20261028/submission/ConcreteSU2.lean:8",
+      "signature": "def su2 : GaugeGroup := let G := YM.Next.Foundations.SUtwo; ⟨G.n,G.imageGroup,G.closed_imageGroup,G.lie,fun _ => Iff.rfl⟩"
+     },
+     {
+      "name": "YMLGTBridge.law_preserving (review, intake only)",
+      "path_line": "intake/raw/yangmills_ym/submissions/openai-20261028/checks/LGTWilsonBridge.lean:108",
+      "signature": "theorem law_preserving (β : ℝ) : MeasurePreserving (configEquiv g l) (ymMeasure g.image (g.n+1) 4 l.val β Finset.univ) (YangMills.wilsonLaw g l (β * (g.n+1 : ℕ)) g.core.probHaar)"
+     }
+    ],
+    "proposed_lean": "namespace RH.OpenaiLattice\n\ndef suGroup (n : ℕ) : YangMills.GaugeGroup :=\n  ⟨n, suSubgroup n, isClosed_suSubgroup n, (suGauge n).lie, fun _ => Iff.rfl⟩\n\nnoncomputable def gibbs (N L : ℕ) [NeZero L] (β : ℝ) : Measure (LatticeConfig N L) :=\n  (latticeHaar N L).withDensity fun U =>\n    ENNReal.ofReal (Real.exp (-wilsonAction N L β U) / wilsonPartitionFunction N L β)\n\ntheorem wilsonEnergy_configEquiv (n L : ℕ) [NeZero L] (U : LatticeConfig (n + 1) L) :\n    YangMills.wilsonEnergy (g := suGroup n) (configEquiv n L U) = ∑ x, localWilsonDensity (n + 1) L U x\n\ntheorem gibbs_preserving (n L : ℕ) [NeZero L] (β : ℝ) :\n    MeasurePreserving (configEquiv n L) (gibbs (n + 1) L β)\n      (YangMills.wilsonLaw (suGroup n) (side L) β (suGauge n).probHaar)\n\ntheorem wilsonExpectation_eq_public (n L : ℕ) [NeZero L] (β : ℝ) {F : LatticeConfig (n + 1) L → ℝ} (hF : Continuous F) :\n    wilsonExpectation (n + 1) L β F = ∫ V, F ((configEquiv n L).symm V) ∂YangMills.wilsonLaw (suGroup n) (side L) β (suGauge n).probHaar",
+    "imports": [
+     "Vendor.Whole.Dec23.OpenaiLattice.Lattice (Y3-02, new)",
+     "OpenaiYm.PublicWilson",
+     "OpenaiYm.YM.Gauge.Lie"
+    ],
+    "imports_built": true,
+    "proof_plan": "- suGroup: generates is Iff.rfl exactly as in ConcreteSU2. Configuration (suGroup n) l and YM.Wilson.Config (suGauge n) l are the same type, and both measurable structures are borel.\n- wilsonEnergy_configEquiv: plaquette (PublicWilson:20) is faceValue up to mul_assoc, then the computation of Y3-02.\n- gibbs_preserving: follow the review's law_preserving. withDensity_apply, Measure.map_apply, measurePreserving_configEquiv.restrict_preimage_emb / lintegral_comp_emb, then density equality via wilsonEnergy_configEquiv and Y3-02's partition equality.\n- WilsonBridge.law_eq is not used (OpenaiYm.WilsonBridge has no olean: it imports YM.Extraction.Limits).\nAbout 70 lines.",
+    "size": "short",
+    "already_searched": "- grep for wilsonLaw over *.lean, excluding the sources: only the review's checks (AcceptanceSpec.lean:42, CombinedAcceptance.lean:17, LGTWilsonBridge.lean) and RH.WilsonLoops.wilsonLaw (a one-link class law).\n- `grep -rn 'GaugeGroup' Vendor`: no hits.",
+    "value": "The tree's wilsonExpectation at (L, β) is the integral against the exact measure in the public challenge's finiteMoment. After it there is one law in three Lean libraries: Seth's spec, OpenAI's public spec, and the review's LGT ymMeasure, whose β is the public β/N. The review side stays in intake."
+   },
+   "check": {
+    "id": "Y3-03",
+    "verdict": "keep",
+    "reason": "(a) New. wilsonLaw is used only in the review's checks (intake) and in the unrelated one-link RH.WilsonLoops.wilsonLaw. No GaugeGroup appears in Vendor, and StatementsV3 has no Gibbs measure. (b) The objects match. Configuration (suGroup n) l = (Site l × Axis) → ↥(suSubgroup n) is the same type as YM.Wilson.Config (suGauge n) l. Both measurable spaces are `borel _` of the same subspace topology (PublicWilson.lean:16, MatrixGroup.lean:177), so passing (suGauge n).probHaar as `haar` works by unfolding, as the review's LGT bridge does with g.core.probHaar. YM.Gauge.lie's carrier is Generates X := ∀ t, NormedSpace.exp (t • X) ∈ range G.mat (Lie.lean:26, with NormedSpace open), so `generates := fun _ => Iff.rfl` is the ConcreteSU2 pattern. Pass `(l := side L)` explicitly in wilsonEnergy_configEquiv rather than leave it to unification. (c) The public wilsonEnergy is Σ (1 - Re tr/(n+1)) over Site × {i<j}, plaquette up to mul_assoc. With wilsonAction = β·energy (Y3-02), the public law at β is the tree's Gibbs law at β, with no factor of N. The review's ymMeasure at β corresponds to public β·(n+1), as the value text says. Continuity is not needed for wilsonExpectation_eq_public, since integral_withDensity_eq_integral_toReal_smul needs no integrability, but it does no harm. (d) The oleans of PublicWilson and Gauge.Lie exist. WilsonBridge (no olean) is avoided, as planned. Note: OpenaiYm.PublicWilson imports PublicTheory, which starts with `import Mathlib`, so this module's closure is all of Mathlib."
+   },
+   "slice": "Y3-ym-outside"
+  },
+  {
+   "candidate": {
+    "id": "Y1-01",
+    "title": "The bridge: StatementsV3's SU(N) Wilson lattice is OpenAI's YM.Wilson.law at suGauge",
+    "kind": "identification",
+    "joins": "StatementsV3 (Seth, Dec18) with OpenAI's submission port (YM.Wilson, YM.Gauge) and ym_gap's suGauge. This is the bridge that dag/YM_MAP.md §8.8 and both NOTES (transfer_operator, one_box) name as missing.",
+    "uses": [
+     {
+      "name": "StatementsV3.wilsonPartitionFunction",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:284",
+      "signature": "def wilsonPartitionFunction (N L : ℕ) [NeZero L] (β : ℝ) : ℝ := ∫ U, Real.exp (-wilsonAction N L β U) ∂(latticeHaar N L)"
+     },
+     {
+      "name": "StatementsV3.wilsonExpectation",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:288",
+      "signature": "def wilsonExpectation (N L : ℕ) [NeZero L] (β : ℝ) (F : LatticeConfig N L → ℝ) : ℝ := (∫ U, F U * Real.exp (-wilsonAction N L β U) ∂(latticeHaar N L)) / wilsonPartitionFunction N L β"
+     },
+     {
+      "name": "StatementsV3.latticeHaar",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:274",
+      "signature": "def latticeHaar (N L : ℕ) [NeZero L] : Measure (LatticeConfig N L) := Measure.pi (fun _ : LatticeSite L => Measure.pi (fun _ : Fin 4 => sunHaar N))"
+     },
+     {
+      "name": "StatementsV3.sunHaar",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:165",
+      "signature": "def sunHaar (N : ℕ) : Measure (SUN N) := Measure.haarMeasure (⊤ : TopologicalSpace.PositiveCompacts (SUN N))"
+     },
+     {
+      "name": "YM.Wilson.partition",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Wilson/Law.lean:74",
+      "signature": "def partition (G : Gauge) (n : Side) (β : ℝ) := ∫ U, bare β U ∂(prior G n)"
+     },
+     {
+      "name": "YM.Wilson.energy",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Wilson/Law.lean:29",
+      "signature": "def energy (U : Config G n) : ℝ := ∑ p : Face (Per n), G.price (faceValue U p)"
+     },
+     {
+      "name": "YM.Wilson.moment_formula",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Wilson/Law.lean:110",
+      "signature": "theorem moment_formula (β : ℝ) (F : Config G n → ℂ) (_ : Integrable F (law G n β)) : moment β F = (partition G n β : ℂ)⁻¹ * ∫ U, (bare β U : ℂ) * F U ∂(prior G n)"
+     },
+     {
+      "name": "YM.Gauge.price",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:112",
+      "signature": "def price (u : G.El) : ℝ := 1 - (G.mat u).trace.re / G.repDim"
+     },
+     {
+      "name": "YM.Gauge.probHaar",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:187",
+      "signature": "def probHaar : Measure G.El := Measure.haarMeasure G.allElements"
+     },
+     {
+      "name": "YangMills.SpecialUnitary.suGauge",
+      "path_line": "Ports/OpenaiYm/YmGapWick/SpecialUnitary.lean:87",
+      "signature": "def suGauge (n : ℕ) : Gauge where n := n; imageGroup := suSubgroup n; closed_imageGroup := isClosed_suSubgroup n"
+     },
+     {
+      "name": "MulEquiv.isHaarMeasure_map",
+      "path_line": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Measure.lean:876",
+      "signature": "nonrec theorem _root_.MulEquiv.isHaarMeasure_map [BorelSpace G] [ContinuousMul G] {H : Type*} [Group H] [TopologicalSpace H] [MeasurableSpace H] [BorelSpace H] [IsTopologicalGroup H] (e : G ≃* H) (he : Continuous e) (hesymm : Continuous e.symm) : IsHaarMeasure (Measure.map e μ)"
+     },
+     {
+      "name": "RH.TransferOperator.measurePreserving_curry",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SlabWeight.lean:269",
+      "signature": "theorem measurePreserving_curry {ι κ α : Type*} [Fintype ι] [Fintype κ] [MeasurableSpace α] (ν : Measure α) [IsProbabilityMeasure ν] : MeasurePreserving (MeasurableEquiv.curry ι κ α) (Measure.pi fun _ : ι × κ => ν) (Measure.pi fun _ : ι => Measure.pi fun _ : κ => ν)"
+     },
+     {
+      "name": "YangMills.energy_eq (template, unbuilt)",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/WilsonBridge.lean:32",
+      "signature": "theorem energy_eq {l : ℕ+} (U : Configuration g l) : wilsonEnergy U = YM.Wilson.energy (G := g.core) U"
+     }
+    ],
+    "proposed_lean": "namespace RH.WilsonLawBridge\nopen StatementsV3 MeasureTheory\nabbrev G (n : ℕ) := YangMills.SpecialUnitary.suGauge n\ninstance (m : ℕ+) : NeZero m.val := ⟨m.ne_zero⟩\n/-- `SU(n+1)` of Statements is the element type of `suGauge n`. -/\ndef suEquiv (n : ℕ) : SUN (n + 1) ≃* (G n).El\ntheorem continuous_suEquiv (n : ℕ) : Continuous (suEquiv n)\ntheorem continuous_suEquiv_symm (n : ℕ) : Continuous (suEquiv n).symm\ntheorem map_sunHaar (n : ℕ) : Measure.map (suEquiv n) (sunHaar (n + 1)) = (G n).probHaar\ntheorem price_suEquiv (n : ℕ) (g : SUN (n + 1)) : (G n).price (suEquiv n g) = RH.TransferOperator.plaq (n + 1) g\ndef toConfig (n : ℕ) (m : ℕ+) : LatticeConfig (n + 1) m.val ≃ᵐ YM.Wilson.Config (G n) m\ntheorem measurePreserving_toConfig (n : ℕ) (m : ℕ+) : MeasurePreserving (toConfig n m) (latticeHaar (n + 1) m.val) (YM.Wilson.prior (G n) m)\ntheorem energy_toConfig (n : ℕ) (m : ℕ+) (β : ℝ) (U : LatticeConfig (n + 1) m.val) : β * YM.Wilson.energy (toConfig n m U) = wilsonAction (n + 1) m.val β U\ntheorem partition_eq (n : ℕ) (m : ℕ+) (β : ℝ) : YM.Wilson.partition (G n) m β = wilsonPartitionFunction (n + 1) m.val β\ntheorem moment_eq (n : ℕ) (m : ℕ+) (β : ℝ) (F : LatticeConfig (n + 1) m.val → ℝ) (hF : Continuous F) :\n    YM.Wilson.moment (G := G n) (n := m) β (fun U => (F ((toConfig n m).symm U) : ℂ)) = (wilsonExpectation (n + 1) m.val β F : ℂ)\nend RH.WilsonLawBridge",
+    "imports": [
+     "OpenaiYm.YM.Wilson.Law",
+     "YmGapWick.SpecialUnitary",
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.Statements",
+     "Vendor.Whole.Dec23.TransferOperator.SlabWeight"
+    ],
+    "imports_built": true,
+    "proof_plan": "suEquiv: g ↦ ⟨⟨g.1, (Matrix.mem_specialUnitaryGroup_iff.1 g.2).1⟩, (mem_suSubgroup n _).2 (…).2⟩, with the inverse defined the same way. map_mul and map_one are rfl. Continuity goes through Subtype.val on both sides (check that the El topology induced in MatrixGroup.lean is the subtype topology of Matrix). map_sunHaar: MulEquiv.isHaarMeasure_map, then isProbabilityMeasure_map, then Measure.isHaarMeasure_eq_of_isProbabilityMeasure, the same pattern as Statements' sunHaar_map_mul_right (:179). toConfig is (MeasurableEquiv.curry _ _ _).symm composed with piCongrRight of suEquiv.toHomeomorph.toMeasurableEquiv. measurePreserving_toConfig is measurePreserving_curry.symm composed with measurePreserving_pi using map_sunHaar. energy_toConfig: unfold faceValue/square/travel exactly as WilsonBridge.energy_eq does (simp only [faceValue, square, travel, Step.pos_read, Step.neg_read, …]; congr; abel_nf for x + e_i + e_j − e_i = x + e_j), map_mul/map_inv of suEquiv, price_suEquiv, then turn the Face sum into ∑_x localWilsonDensity as in RH.ColourGlue.wilson_lines' step h1 (ColourSum.lean:65; Fintype.sum_prod_type and Finset.sum_subtype over {p // p.1 < p.2}). partition_eq: MeasurePreserving.integral_comp'. moment_eq: moment_formula (integrable since continuous on a compact space), integral_comp', integral_complex_ofReal. YmGapWick.SpecialUnitary imports all of Mathlib. To avoid that, restate suSubgroup (5 lines, a copy of SpecialUnitary.lean:69); the restated one is rfl-equal to ym_gap's.",
+    "size": "substantial",
+    "already_searched": "grep -rln --include='*.lean' --exclude-dir=.lake -E 'YM\\.Wilson\\.|OpenaiYm\\.YM\\.Wilson|YM\\.Gauge' over Vendor, Definitions, Theorems, Solutions, ForMathlib, intake/raw/plans_2026-12-*: none. 'StatementsV3' in Ports/ and intake/raw/ym_gap_wick_2026-12-14: none. 'Wilson\\.law|Wilson\\.partition|wilsonLaw' outside the port and submission: only ym_gap intake files (on OpenAI's lattice) and RH.MigdalJoin.wilsonLaw_eq_haar, which is the one-link class law, not this. Ports/OpenaiYm/OpenaiYm/WilsonBridge.lean bridges PublicWilson.wilsonLaw to YM.Wilson.law, not to Statements, and it has no olean. OpenAI's checks/LGTWilsonBridge.lean (intake) bridges to an LGT library, not to this tree.",
+    "value": "Nothing in this tree currently connects RH.TransferOperator, RH.OneBox, RH.CubeGlue and RH.ColourGlue to OpenAI's law. With this bridge every one of their theorems (partition_eq_cyclic, transfer_hasRatio_rate, uniformGap_of_box, flux_sum, colour_sum) becomes a theorem about YM.Wilson.law at SU(N). It also lets OpenAI's proved slice theorems act on this tree's measure (Y1-02, Y1-03). Size: about 250 lines of reindexing with no new mathematics."
+   },
+   "check": {
+    "id": "Y1-01",
+    "verdict": "drop",
+    "reason": "BLOCKED, not false. Every import except Statements and SlabWeight is in Ports/OpenaiYm (OpenaiYm.YM.Wilson.Law, YmGapWick.SpecialUnitary), which is off limits: the openai_ym_port session is rebuilding it right now (its build_log.tsv is modified, and new build_errors/*.txt and build_run.out files exist). Building a module that imports it would also make lake rebuild port modules under that session. On the record, the maths checks out. Config G m is Edge(Four (ZMod m.val)) → El, so it is LatticeConfig uncurried. faceValue U (x,(i,j)) = travel along [pos i, pos j, neg i, neg j], which is plaquetteHolonomy U x i j times 1. price = 1 − Re tr/repDim with repDim = n+1, which is plaq (n+1). energy sums over the faces (x, i<j), as localWilsonDensity does. bare β = exp(−β·energy). So partition_eq and moment_eq are true. Fixes to make when it is revived: (1) `instance (m : ℕ+) : NeZero m.val` duplicates Mathlib's NeZero.pnat. (2) `abbrev G n := suGauge n` needs the YmGapWick.SpecialUnitary import (import Mathlib plus UnitaryCommutant), which contradicts the plan's 'restate suSubgroup to avoid it'; pick one. Revive once the port session closes.",
+    "corrected_imports": []
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y3-04",
+    "title": "The tree's transfer kernel is OpenAI's slice heat kernel at every axis (and linkKernel is ym_gap's kin)",
+    "kind": "join",
+    "joins": "RH.TransferOperator's time transfer kernel with OpenAI's YM.Slice.heat (Positive.lean), which underlies OpenAI's chessboard and transfer bounds. It also joins the tree's linkKernel with ym_gap's YangMills.PlaquetteLetter.kin (built), and the tree's sliceAction and timeAction with OpenAI's potential and transition.",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.transferKernel",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:249",
+      "signature": "noncomputable def transferKernel (N L : ℕ) [NeZero L] (β : ℝ) : C(SliceConfig N L × SliceConfig N L, ℝ) := ⟨fun p => Real.exp (-(β / 2 * sliceAction p.1)) * linkKernel β p.1 p.2 * Real.exp (-(β / 2 * sliceAction p.2)), _⟩"
+     },
+     {
+      "name": "RH.TransferOperator.linkKernel",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:170",
+      "signature": "noncomputable def linkKernel (β : ℝ) (U V : SliceConfig N L) : ℝ := ∫ W, Real.exp (-(β * timeAction U W V)) ∂gaugeHaar N L"
+     },
+     {
+      "name": "RH.TransferOperator.timePlaquette",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:83",
+      "signature": "def timePlaquette (U : SliceConfig N L) (W : SliceGauge N L) (V : SliceConfig N L) (x : SliceSite L) (i : Fin 3) : SUN N := W x * V x i * (W (sliceShift x i))⁻¹ * (U x i)⁻¹"
+     },
+     {
+      "name": "RH.TransferOperator.slicePlaquette",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:79",
+      "signature": "def slicePlaquette (U : SliceConfig N L) (x : SliceSite L) (i j : Fin 3) : SUN N := U x i * U (sliceShift x i) j * (U (sliceShift x j) i)⁻¹ * (U x j)⁻¹"
+     },
+     {
+      "name": "YM.Slice.heat",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Positive.lean:54",
+      "signature": "def heat (β : ℝ) (X Y : Leaf G a n) : ℂ := ∫ u, ((weight a β X Y u : ℝ) : ℂ) ∂(threads n G a)"
+     },
+     {
+      "name": "YM.Slice.weight",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Hamilton.lean:109",
+      "signature": "def weight (β : ℝ) (X Y : Leaf G a n) (u : Thread G a n) := evenPart a β X * Real.exp (-β * transition a X Y u) * evenPart a β Y"
+     },
+     {
+      "name": "YM.Slice.connect",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Hamilton.lean:24",
+      "signature": "def connect (X Y : Leaf G a n) (U : Thread G a n) (p : Tile a n) := X p * U (forward a p.1 p.2) * (Y p)⁻¹ * (U p.1)⁻¹"
+     },
+     {
+      "name": "YM.Slice.potential / transition",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Hamilton.lean:97",
+      "signature": "def potential (X : Leaf G a n) := ∑ i, G.price (smallLoop a X i); def transition (X Y : Leaf G a n) (u : Thread G a n) := ∑ v, G.price (connect a X Y u v)"
+     },
+     {
+      "name": "YM.Slice.Leaf / trans / threads",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Levels.lean:24",
+      "signature": "abbrev Leaf (G : Gauge) (a : Axis) (n : Side) := Tile a n → G.El; def trans := Measure.pi fun _ : Tile a n => G.probHaar (:88); def threads := Measure.pi fun _ : Row a n => G.probHaar (:90)"
+     },
+     {
+      "name": "YangMills.PlaquetteLetter.kin",
+      "path_line": "Ports/OpenaiYm/YmGapWick/PlaquetteLetter.lean:325",
+      "signature": "def kin (β : ℝ) (X Y : Leaf G a n) : ℂ := ∫ u, (Real.exp (-β * transition a X Y u) : ℂ) ∂(threads n G a)"
+     },
+     {
+      "name": "YM.Gauge.price_inv",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:157",
+      "signature": "@[simp] theorem price_inv (u : G.El) : G.price u⁻¹ = G.price u"
+     },
+     {
+      "name": "finSuccAboveOrderIso",
+      "path_line": ".lake/packages/mathlib/Mathlib/Order/Fin/Tuple.lean:213",
+      "signature": "def finSuccAboveOrderIso (p : Fin (n + 1)) : Fin n ≃o { x : Fin (n + 1) // x ≠ p }"
+     }
+    ],
+    "proposed_lean": "namespace RH.OpenaiLattice\nopen MeasureTheory StatementsV3 RH.TransferOperator YangMills.SpecialUnitary\nvariable (n L : ℕ) [NeZero L] (a : YM.Axis)\n\nnoncomputable def leafEquiv : SliceConfig (n + 1) L ≃ᵐ YM.Slice.Leaf (suGauge n) a (side L)\n-- leafEquiv U (v, b) = suEquiv n (U (v ∘ e) (e.symm b)), e := finSuccAboveOrderIso a\nnoncomputable def threadEquiv : SliceGauge (n + 1) L ≃ᵐ YM.Slice.Thread (suGauge n) a (side L)\n\ntheorem measurePreserving_leafEquiv :\n    MeasurePreserving (leafEquiv n L a) (sliceHaar (n + 1) L) (YM.Slice.trans (side L) (suGauge n) a)\ntheorem measurePreserving_threadEquiv :\n    MeasurePreserving (threadEquiv n L a) (gaugeHaar (n + 1) L) (YM.Slice.threads (side L) (suGauge n) a)\n\ntheorem potential_leafEquiv (U : SliceConfig (n + 1) L) :\n    YM.Slice.potential a (leafEquiv n L a U) = sliceAction U\ntheorem transition_leafEquiv (U V : SliceConfig (n + 1) L) (W : SliceGauge (n + 1) L) :\n    YM.Slice.transition a (leafEquiv n L a U) (leafEquiv n L a V) (threadEquiv n L a W) = timeAction U W V\n\ntheorem heat_leafEquiv (β : ℝ) (U V : SliceConfig (n + 1) L) :\n    YM.Slice.heat a β (leafEquiv n L a U) (leafEquiv n L a V) = (transferKernel (n + 1) L β (U, V) : ℂ)\ntheorem kin_leafEquiv (β : ℝ) (U V : SliceConfig (n + 1) L) :\n    YangMills.PlaquetteLetter.kin (suGauge n) a β (leafEquiv n L a U) (leafEquiv n L a V) = (linkKernel β U V : ℂ)",
+    "imports": [
+     "Vendor.Whole.Dec23.TransferOperator.SliceKernel",
+     "OpenaiYm.YM.Slice.Positive",
+     "YmGapWick.PlaquetteLetter"
+    ],
+    "imports_built": true,
+    "proof_plan": "- Set e := finSuccAboveOrderIso a (order-preserving Fin 3 ≃ Flat a).\n- Key lemma: (forward a v p) ∘ e = sliceShift (v ∘ e) (e.symm p). Proof: Pi.single_apply and injectivity of e.\n- Measures: curry and piCongrLeft over (Row ≃ SliceSite) × (Flat ≃ Fin 3), then measurePreserving_pi with measurePreserving_suEquiv.\n- potential: SmallFace a n = Row × Pair a, and Pair a ↔ {i < j} because e is strictly monotone. smallLoop (leafEquiv U) f = suEquiv (slicePlaquette U x i j), then price_suEquiv. The tree's plaq has the same normalisation.\n- transition: connect (φU) (φV) (ψW) (x,i) = U_xi W_{x+i} V_xi⁻¹ W_x⁻¹ = (timePlaquette U W V x i)⁻¹, then price_inv.\n- heat: unfold weight and evenPart; -β*p/2 = -(β/2*p) by ring; integral_ofReal; (measurePreserving_threadEquiv).integral_comp; integral_mul_left/right.\n- kin: the same without the evenPart factors.\nAbout 150 lines.",
+    "size": "short",
+    "already_searched": "- `grep -rln --include='*.lean' -E 'YM\\.Slice|heat|Leaf G' Vendor`: none on Slice objects.\n- In ym_gap, YMGap/SliceGaussLaw.lean:136 defines transfer from heat on OpenAI's side only.\n- The tree's transferKernel (SliceKernel.lean:249) has no mention of OpenAI.\n- `grep -rn 'kin_leafEquiv\\|heat_.*transferKernel'` over *.lean: no hits.",
+    "value": "The tree's operator and OpenAI's transfer step become one kernel. Then:\n- ym_gap's slice statements (SliceRatio, SlicePoincare, kinStep letters) and OpenAI's positivity (step_positive, reflected_positive) talk about RH.TransferOperator.transfer.\n- The tree's theorems (transfer_nonneg, HasRatio, UniformGap) talk about OpenAI's heat.\nIt holds at every axis a, so it covers ym_gap's YM.timeAxis = 3 as well as the tree's time axis 0."
+   },
+   "check": {
+    "id": "Y3-04",
+    "verdict": "fix",
+    "reason": "The statements are right; the import list misses the modules that define suEquiv and side. (a) New: no tree file names YM.Slice, and no intake or ym_gap file names transferKernel, linkKernel or sliceHaar outside the TransferOperator Axioms. (b) Argument orders are right. trans takes n, G, a (`variable (G n) in`, Levels.lean:87); heat, potential and transition take the explicit axis first; kin is `kin G a β X Y` (PlaquetteLetter.lean:62,215,325). finSuccAboveOrderIso is in Mathlib (Order/Fin/Tuple.lean:213), and Flat a = {i : Fin 4 // i ≠ a} is its codomain. (c) The identities are true. Since e is strictly monotone, Pair a ↔ {i<j}. smallLoop(φU)(v,⟨(b,c),_⟩) = suEquiv(slicePlaquette U (v∘e) (e⁻¹b) (e⁻¹c)). connect(φU,φV,ψW)(v,b) = U W⁺ V⁻¹ W⁻¹ is exactly (timePlaquette U W V x i)⁻¹, so price_inv gives transition = timeAction with the same U-before-V orientation as recurring (Hamilton.lean:44). For heat: evenPart = exp(-β·potential/2) = exp(-(β/2·sliceAction)), and weight puts the two halves on either side of exp(-β·transition), which is transferKernel (SliceKernel.lean:249) after the threads change of variables. kin is the same without the evenPart factors, so kin = linkKernel. Fix: add the Y3-02 module (which brings Y3-01) to the imports. (d) The oleans of Positive, PlaquetteLetter and SliceKernel exist.",
+    "corrected_lean": "namespace RH.OpenaiLattice\nopen MeasureTheory StatementsV3 RH.TransferOperator YangMills.SpecialUnitary\nvariable (n L : ℕ) [NeZero L] (a : YM.Axis)\n\nnoncomputable def leafEquiv : SliceConfig (n + 1) L ≃ᵐ YM.Slice.Leaf (suGauge n) a (side L)\nnoncomputable def threadEquiv : SliceGauge (n + 1) L ≃ᵐ YM.Slice.Thread (suGauge n) a (side L)\n\ntheorem measurePreserving_leafEquiv :\n    MeasurePreserving (leafEquiv n L a) (sliceHaar (n + 1) L) (YM.Slice.trans (side L) (suGauge n) a)\ntheorem measurePreserving_threadEquiv :\n    MeasurePreserving (threadEquiv n L a) (gaugeHaar (n + 1) L) (YM.Slice.threads (side L) (suGauge n) a)\ntheorem potential_leafEquiv (U : SliceConfig (n + 1) L) :\n    YM.Slice.potential a (leafEquiv n L a U) = sliceAction U\ntheorem transition_leafEquiv (U V : SliceConfig (n + 1) L) (W : SliceGauge (n + 1) L) :\n    YM.Slice.transition a (leafEquiv n L a U) (leafEquiv n L a V) (threadEquiv n L a W) = timeAction U W V\ntheorem heat_leafEquiv (β : ℝ) (U V : SliceConfig (n + 1) L) :\n    YM.Slice.heat a β (leafEquiv n L a U) (leafEquiv n L a V) = (transferKernel (n + 1) L β (U, V) : ℂ)\ntheorem kin_leafEquiv (β : ℝ) (U V : SliceConfig (n + 1) L) :\n    YangMills.PlaquetteLetter.kin (suGauge n) a β (leafEquiv n L a U) (leafEquiv n L a V) = (linkKernel β U V : ℂ)",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.OpenaiLattice.Lattice",
+     "Vendor.Whole.Dec23.TransferOperator.SliceKernel",
+     "OpenaiYm.YM.Slice.Positive",
+     "YmGapWick.PlaquetteLetter"
+    ]
+   },
+   "slice": "Y3-ym-outside"
+  },
+  {
+   "candidate": {
+    "id": "Y3-06",
+    "title": "The tree's transfer kernel is an OpenAI NNKernel at every β ≥ 0",
+    "kind": "join",
+    "joins": "OpenAI's positivity of the actual temporal kernel (YM.Slice.step_positive, in the NNKernel language) with the tree's operator. NNKernel is the tree's Vendor.Whole.Nov11.YangmillsYm.Nonnegative, the same module RH.YMPositivity and RH.HurwitzWilson use. It puts the YM_MAP §4 OS-3 row ('positivity at the cutoff') on the tree's 4D operator.",
+    "uses": [
+     {
+      "name": "YM.Slice.step_positive",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Positive.lean:81",
+      "signature": "theorem step_positive {β : ℝ} (h : 0 ≤ β) : NNKernel (heat a (G := G) (n := n) β)"
+     },
+     {
+      "name": "YM.Analysis.NNKernel",
+      "path_line": "Vendor/Whole/Nov11/YangmillsYm/Nonnegative.lean:19",
+      "signature": "def NNKernel (K : X → X → ℂ) : Prop := ∀ m : ℕ, ∀ f : Fin m → X, (Matrix.of fun i j => K (f i) (f j)).PosSemidef"
+     },
+     {
+      "name": "YM.Analysis.NNKernel.titled",
+      "path_line": "Vendor/Whole/Nov11/YangmillsYm/Nonnegative.lean:55",
+      "signature": "lemma titled {M : Type*} (H : NNKernel K) (f : M → X) : NNKernel fun x y => K (f x) (f y)"
+     },
+     {
+      "name": "RH.TransferOperator.transfer_nonneg",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean:204",
+      "signature": "theorem transfer_nonneg (N L : ℕ) [NeZero L] {β : ℝ} (hβ : 0 ≤ β) (f : L2 (sliceHaar N L)) : 0 ≤ inner ℝ f (transfer N L β f)"
+     }
+    ],
+    "proposed_lean": "namespace RH.OpenaiLattice\n\ntheorem transferKernel_nnKernel (n L : ℕ) [NeZero L] {β : ℝ} (hβ : 0 ≤ β) :\n    YM.Analysis.NNKernel fun U V : SliceConfig (n + 1) L => (transferKernel (n + 1) L β (U, V) : ℂ)",
+    "imports": [
+     "Vendor.Whole.Dec23.OpenaiLattice.Slice (Y3-04, new)",
+     "OpenaiYm.YM.Slice.Positive"
+    ],
+    "imports_built": true,
+    "proof_plan": "(YM.Slice.step_positive (a := 0) hβ).titled (leafEquiv n L 0), then funext with heat_leafEquiv. About 10 lines.",
+    "size": "mechanical",
+    "already_searched": "- `grep -rn 'NNKernel' Vendor`: YmPositivity (Weil kernel) and HurwitzWilson (crossing weight) only.\n- The tree's positivity of transfer is the L² form (transfer_nonneg), not pointwise PSD.\n- Getting pointwise PSD from L² positivity would need a Mercer-type argument; no 'mercer' in Vendor, Mathlib or Ports/OpenaiYm (grep -rli).",
+    "value": "Pointwise reflection positivity of the tree's 4D transfer kernel, in the language the record already uses for the Weil kernel (RH.YMPositivity.gram_nnKernel) and the Hurwitz crossing weight. It updates YM_MAP §4's OS-3 row and §5 item 5's ℤ⁴ half."
+   },
+   "check": {
+    "id": "Y3-06",
+    "verdict": "keep",
+    "reason": "(a) New: NNKernel appears in the tree only on the Weil kernel (YMPositivity) and the Hurwitz crossing weight. The tree's positivity of the operator is in the L² form (transfer_nonneg, LatticeGap.lean:204; OneBox.siteKernel_nonneg, SiteKernel.lean:322), not pointwise PSD. (b) The signatures match: step_positive takes the axis explicitly and G, n implicitly (Positive.lean:81), and NNKernel.titled is at Nonnegative.lean:55. Positive's NNKernel is the tree's Vendor.Whole.Nov11.YangmillsYm.Nonnegative: the port rewrote the import (Quadrature.lean:1). (c) It is true and not vacuous: pointwise PSD of the actual transfer kernel, by heat_leafEquiv. (d) The olean of Slice.Positive exists. It depends on Y3-04."
+   },
+   "slice": "Y3-ym-outside"
+  },
+  {
+   "candidate": {
+    "id": "Y3-05",
+    "title": "OpenAI's closed trace of N heat steps is the tree's cyclic integral, i.e. ym_gap's periodZ is OneBox.boxZ N L L L",
+    "kind": "join",
+    "joins": "OpenAI's YM.TimeKernel.closed and ym_gap's SliceGaussLaw.periodZ (whose body is closed (trans n G a) (List.replicate N (heat a β)), not built) with the tree's KernelTrace.cyclic and RH.OneBox.boxZ. These are the partition functions with time period N on spatial side L, on both sides.",
+    "uses": [
+     {
+      "name": "YM.TimeKernel.closed",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/TimeKernel/Trace.lean:76",
+      "signature": "def closed (k : List (K X)) := ∫ x, cycle k.get x ∂(Measure.pi fun _ => μ)"
+     },
+     {
+      "name": "YM.TimeKernel.cycle",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/TimeKernel/Trace.lean:24",
+      "signature": "def cycle (k : Fin n → K X) (p : Fin n → X) := ∏ i, k i (p i) (p (finRotate n i))"
+     },
+     {
+      "name": "RH.TransferOperator.cyclic",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelTrace.lean:97",
+      "signature": "noncomputable def cyclic (K : C(X × X, ℝ)) (T : ℕ) [NeZero T] : ℝ := ∫ u, ∏ t : ZMod T, K (u t, u (t + 1)) ∂(Measure.pi fun _ : ZMod T => μ)"
+     },
+     {
+      "name": "RH.OneBox.boxZ_cube",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxTorus.lean:311",
+      "signature": "theorem boxZ_cube (N L : ℕ) [NeZero L] (β : ℝ) (n : ℕ) [NeZero n] : cyclic (sliceHaar N L) (transferKernel N L β) n = boxZ N β n L L L"
+     },
+     {
+      "name": "YM.Slice.Time.partition_seen",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Calendar.lean:34",
+      "signature": "lemma partition_seen (β : ℝ) : closed (trans n G a) (List.replicate n.val (heat (G := G) (n := n) a β)) = (partition G n β:ℂ)"
+     },
+     {
+      "name": "YangMills.SliceGaussLaw.periodZ (ym_gap, not built)",
+      "path_line": ".lake/ym_gap/YMGap/SliceGaussLaw.lean:333",
+      "signature": "def periodZ (β : ℝ) (N : ℕ) : ℂ := closed (trans n G a) (List.replicate N (heat (G := G) (n := n) a β))"
+     },
+     {
+      "name": "finRotate_succ_apply",
+      "path_line": ".lake/packages/mathlib/Mathlib/Logic/Equiv/Fin/Rotate.lean:80",
+      "signature": "theorem finRotate_succ_apply (i : Fin (n + 1)) : finRotate (n + 1) i = i + 1"
+     }
+    ],
+    "proposed_lean": "namespace RH.OpenaiLattice\n\n/-- ym_gap's `SliceGaussLaw.periodZ`, on the submission's built `closed` and `heat`. -/\nnoncomputable def periodZ (G : YM.Gauge) (s : YM.Lattice.Side) (a : YM.Axis) (β : ℝ) (T : ℕ) : ℂ :=\n  YM.TimeKernel.closed (YM.Slice.trans s G a) (List.replicate T (YM.Slice.heat a β))\n\ntheorem periodZ_eq_cyclic (n L : ℕ) [NeZero L] (a : YM.Axis) (β : ℝ) (T : ℕ) [NeZero T] :\n    periodZ (suGauge n) (side L) a β T = (cyclic (sliceHaar (n + 1) L) (transferKernel (n + 1) L β) T : ℂ)\n\ntheorem periodZ_eq_boxZ (n L : ℕ) [NeZero L] (a : YM.Axis) (β : ℝ) (T : ℕ) [NeZero T] :\n    periodZ (suGauge n) (side L) a β T = (RH.OneBox.boxZ (n + 1) β T L L L : ℂ)\n\n-- the consistency check with Y3-02 and OpenAI's own lemma\ntheorem boxZ_wilson_openai (n L : ℕ) [NeZero L] (β : ℝ) :\n    (RH.OneBox.boxZ (n + 1) β L L L L : ℂ) = (YM.Wilson.partition (suGauge n) (side L) β : ℂ)",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxTorus",
+     "OpenaiYm.YM.TimeKernel.Trace",
+     "OpenaiYm.YM.Slice.Calendar",
+     "Vendor.Whole.Dec23.OpenaiLattice.Slice (Y3-04, new)"
+    ],
+    "imports_built": true,
+    "proof_plan": "- Write T = m+1.\n- Reindex Fin (List.replicate T h).length ≃ Fin T by List.length_replicate (MeasurableEquiv.piCongrLeft with finCongr, measurePreserving_piCongrLeft), and List.get_replicate.\n- ZMod (m+1) = Fin (m+1), and t+1 = finRotate by finRotate_succ_apply.\n- Then heat_leafEquiv inside the product, Complex.ofReal_prod, integral_ofReal, and measurePreserving_pi of measurePreserving_leafEquiv.\n- periodZ_eq_boxZ: add boxZ_cube.\n- boxZ_wilson_openai: partition_seen at T = L, or Y3-02 with boxZ_wilson; the two routes must agree.\nAbout 80 lines.",
+    "size": "short",
+    "already_searched": "- `grep -rn 'closed .*replicate' .lake/ym_gap/YMGap` finds only ym_gap's own uses (FluxSectors.twTrace_id:186, FluxCost.closed_eq_sum_flux:301), all on OpenAI's side.\n- `grep -rn 'periodZ\\|boxZ' Vendor` gives OneBox only.\n- No tree file mentions YM.TimeKernel.",
+    "value": "This makes ym_gap's time-doubling defects and the tree's OneBox purities the same numbers:\n- ym_gap: SliceDoubling.defect, Ph, the doors' periodZ\n- tree: boxDefect, purity_cube, Box.scales\nIt is the dictionary for Y3-09, Y3-10 and Y3-14."
+   },
+   "check": {
+    "id": "Y3-05",
+    "verdict": "keep",
+    "reason": "(a) New. ym_gap's periodZ is in .lake/ym_gap/YMGap/SliceGaussLaw.lean:333 and in the same file under intake/raw/ym_gap_wick_2026-12-14 (identical, not built), and it is defined on OpenAI's objects only. ym_gap's periodZ_side (:337) is partition_seen, again on OpenAI's side. (b) The calls match their sources: closed μ k = ∫ cycle k.get over Measure.pi μ (Trace.lean:76); cycle uses finRotate (:24); cyclic takes μ explicitly (KernelTrace.lean:97); boxZ_cube is `cyclic (sliceHaar N L) (transferKernel N L β) n = boxZ N β n L L L` (BoxTorus.lean:311); boxZ_wilson is at :323; partition_seen takes period n.val = L at side L (Calendar.lean:34). (c) The statement is true at every T ≥ 1, including T = 1, where both sides are ∫K(u,u). The length of the replicated list is T only propositionally, so the finCongr reindexing in the plan is needed. The two routes in boxZ_wilson_openai (partition_seen, and Y3-02 with boxZ_wilson) agree. (d) The oleans of Trace, Calendar and BoxTorus exist; Calendar's olean (23:18) postdates the repair of Slice.Sequence."
+   },
+   "slice": "Y3-ym-outside"
+  },
+  {
+   "candidate": {
+    "id": "Y3-08",
+    "title": "Spatial plaquette traces are eigenfunctions of the tree's link kernel, with eigenvalue linkZ^{3L³}·letter⁴",
+    "kind": "join",
+    "joins": "ym_gap's kinetic-letter theorem (SpecialUnitary.kin_plaquette_su, built, on OpenAI's slice) with the tree's linkKernel, the time-link-integrated factor of transferKernel. For SU(2) the eigenvalue is r1(β/2)⁴ by Y3-07.",
+    "uses": [
+     {
+      "name": "YangMills.SpecialUnitary.kin_plaquette_su",
+      "path_line": "Ports/OpenaiYm/YmGapWick/SpecialUnitary.lean:118",
+      "signature": "theorem kin_plaquette_su (d : ℕ) {n : Side} (a : Axis) {β : ℝ} (hβ : 0 ≤ β) (hn : 1 < n.val) (X : Leaf (suGauge d) a n) (f : SmallFace a n) : ∫ Y, kin (suGauge d) a β X Y * ((suGauge d).mat (smallLoop a Y f)).trace ∂(trans n (suGauge d) a) = (linkZ (suGauge d) β : ℂ) ^ Fintype.card (Tile a n) * (letter (suGauge d) β : ℂ) ^ 4 * ((suGauge d).mat (smallLoop a X f)).trace"
+     },
+     {
+      "name": "YangMills.LetterCoupling.relPlaq_eq",
+      "path_line": "Ports/OpenaiYm/YmGapWick/LetterCoupling.lean:420",
+      "signature": "theorem relPlaq_eq (hirr : ScalarCommutant G) {β : ℝ} (hβ : 0 ≤ β) (a : Axis) {n : Side} (hn : 1 < n.val) (f : SmallFace a n) (X : Leaf G a n) (k : ℕ) : relPlaq a β f X k = (letter G β : ℂ) ^ (4 * k) * plaq G a f X"
+     },
+     {
+      "name": "RH.TransferOperator.linkKernel",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:170",
+      "signature": "noncomputable def linkKernel (β : ℝ) (U V : SliceConfig N L) : ℝ := ∫ W, Real.exp (-(β * timeAction U W V)) ∂gaugeHaar N L"
+     }
+    ],
+    "proposed_lean": "namespace RH.OpenaiLattice\n\ntheorem linkKernel_plaquette (n L : ℕ) [NeZero L] (hL : 2 ≤ L) {β : ℝ} (hβ : 0 ≤ β)\n    (U : SliceConfig (n + 1) L) (x : SliceSite L) {i j : Fin 3} (hij : i < j) :\n    ∫ V, (linkKernel β U V : ℂ) *\n        Matrix.trace ((slicePlaquette V x i j : SUN (n + 1)) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)\n          ∂sliceHaar (n + 1) L =\n      (YangMills.LatticeLetter.linkZ (suGauge n) β : ℂ) ^ (3 * L ^ 3) *\n        (YangMills.LatticeLetter.letter (suGauge n) β : ℂ) ^ 4 *\n          Matrix.trace ((slicePlaquette U x i j : SUN (n + 1)) : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)",
+    "imports": [
+     "Vendor.Whole.Dec23.OpenaiLattice.Slice (Y3-04, new)",
+     "YmGapWick.SpecialUnitary"
+    ],
+    "imports_built": true,
+    "proof_plan": "- Apply kin_plaquette_su n a hβ (hn from hL) at X = leafEquiv U and f = (row of x, ⟨(e i, e j), _⟩).\n- Rewrite kin with kin_leafEquiv and smallLoop ∘ leafEquiv = suEquiv ∘ slicePlaquette (Y3-04), using suEquiv_mat.\n- (measurePreserving_leafEquiv).integral_comp.\n- Fintype.card (Tile a (side L)) = L^3 * 3.\nAbout 40 lines.",
+    "size": "short",
+    "already_searched": "- `grep -rn 'linkKernel' Vendor`: only TransferOperator (positivity and bounds); no eigenfunction statement.\n- `grep -rn 'kin_plaquette' Vendor`: no hits.",
+    "value": "The tree's transfer kernel gets its first explicit eigenfunctions (gauge-invariant spatial plaquettes) for the kinetic factor, from ym_gap, at every SU(N). With Y3-07, for SU(2) the eigenvalue is the record's Wilson ratio to the fourth power."
+   },
+   "check": {
+    "id": "Y3-08",
+    "verdict": "keep",
+    "reason": "(a) New: linkKernel is used only inside TransferOperator, and no tree file names kin_plaquette. (b) kin_plaquette_su d a hβ hn X f (SpecialUnitary.lean:118) gives linkZ^{card Tile}·letter^4·tr. Here card (Tile a (side L)) = card(Row × Flat) = L³·3, matching 3·L^3, and hn : 1 < (side L).val comes from hL : 2 ≤ L. The face (row of x, ⟨(e i, e j), _⟩) is in Pair a because e is strictly monotone and Pair compares Axis values. (c) The statement is true and not vacuous by kin_leafEquiv, smallLoop∘φ = suEquiv∘slicePlaquette and the change of variables over sliceHaar. The snippet relies on Y3-04's opens (StatementsV3, RH.TransferOperator, YangMills.SpecialUnitary) for SliceConfig, slicePlaquette and suGauge. (d) The oleans exist. It depends on Y3-04."
+   },
+   "slice": "Y3-ym-outside"
+  },
+  {
+   "candidate": {
+    "id": "Y1-02",
+    "title": "transferKernel is OpenAI's YM.Slice.heat at axis 0, so it is a positive-definite kernel pointwise",
+    "kind": "identification",
+    "joins": "RH.TransferOperator.SliceKernel (Dec23) with OpenAI's YM.Slice.{Levels, Hamilton, Positive}: two constructions of the 4D time transfer kernel.",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.transferKernel",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:249",
+      "signature": "noncomputable def transferKernel (N L : ℕ) [NeZero L] (β : ℝ) : C(SliceConfig N L × SliceConfig N L, ℝ) := ⟨fun p => Real.exp (-(β / 2 * sliceAction p.1)) * linkKernel β p.1 p.2 * Real.exp (-(β / 2 * sliceAction p.2)), …⟩"
+     },
+     {
+      "name": "RH.TransferOperator.timePlaquette",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:83",
+      "signature": "def timePlaquette (U : SliceConfig N L) (W : SliceGauge N L) (V : SliceConfig N L) (x : SliceSite L) (i : Fin 3) : SUN N := W x * V x i * (W (sliceShift x i))⁻¹ * (U x i)⁻¹"
+     },
+     {
+      "name": "YM.Slice.heat",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Positive.lean:54",
+      "signature": "def heat (β : ℝ) (X Y : Leaf G a n) : ℂ := ∫ u, ((weight a β X Y u : ℝ) : ℂ) ∂(threads n G a)"
+     },
+     {
+      "name": "YM.Slice.weight",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Hamilton.lean:109",
+      "signature": "def weight (β : ℝ) (X Y : Leaf G a n) (u : Thread G a n) := evenPart a β X * Real.exp (-β * transition a X Y u) * evenPart a β Y"
+     },
+     {
+      "name": "YM.Slice.connect",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Hamilton.lean:24",
+      "signature": "def connect (X Y : Leaf G a n) (U : Thread G a n) (p : Tile a n) := X p * U (forward a p.1 p.2) * (Y p)⁻¹ * (U p.1)⁻¹"
+     },
+     {
+      "name": "YM.Slice.step_positive",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Positive.lean:81",
+      "signature": "theorem step_positive {β : ℝ} (h : 0 ≤ β) : NNKernel (heat a (G := G) (n := n) β)"
+     },
+     {
+      "name": "YM.Analysis.NNKernel",
+      "path_line": "Vendor/Whole/Nov11/YangmillsYm/Nonnegative.lean:19",
+      "signature": "def NNKernel (K : X → X → ℂ) : Prop := ∀ m : ℕ, ∀ f : Fin m → X, (Matrix.of fun i j => K (f i) (f j)).PosSemidef"
+     },
+     {
+      "name": "YM.Gauge.price_inv",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Gauge/MatrixGroup.lean:157",
+      "signature": "@[simp] theorem price_inv (u : G.El) : G.price u⁻¹ = G.price u"
+     },
+     {
+      "name": "finSuccAboveEquiv",
+      "path_line": ".lake/packages/mathlib/Mathlib/Logic/Equiv/Fin/Basic.lean:170",
+      "signature": "def finSuccAboveEquiv (p : Fin (n + 1)) : Fin n ≃ { x : Fin (n + 1) // x ≠ p }"
+     }
+    ],
+    "proposed_lean": "open RH.WilsonLawBridge in\ndef toLeaf (n : ℕ) (m : ℕ+) : RH.TransferOperator.SliceConfig (n + 1) m.val ≃ᵐ YM.Slice.Leaf (G n) 0 m\ntheorem transferKernel_eq_heat (n : ℕ) (m : ℕ+) (β : ℝ) (U V : RH.TransferOperator.SliceConfig (n + 1) m.val) :\n    ((RH.TransferOperator.transferKernel (n + 1) m.val β (U, V) : ℝ) : ℂ) = YM.Slice.heat 0 β (toLeaf n m U) (toLeaf n m V)\ntheorem transferKernel_nnKernel (n : ℕ) (m : ℕ+) {β : ℝ} (hβ : 0 ≤ β) :\n    YM.Analysis.NNKernel fun U V : RH.TransferOperator.SliceConfig (n + 1) m.val =>\n      ((RH.TransferOperator.transferKernel (n + 1) m.val β (U, V) : ℝ) : ℂ)",
+    "imports": [
+     "OpenaiYm.YM.Slice.Positive",
+     "(the Y1-01 module)",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeTrace"
+    ],
+    "imports_built": true,
+    "proof_plan": "Leaf (G n) 0 m = (Row × Flat 0) → El, with Flat 0 = {i : Fin 4 // i ≠ 0} ≃ Fin 3 by finSuccAboveEquiv 0. It is order-preserving, so the pairs b < c of SmallFace match i < j. toLeaf U (v, b) := suEquiv (U (v ∘ finSuccAboveEquiv 0) ((finSuccAboveEquiv 0).symm b)). potential (Hamilton.lean:97) matches sliceAction because smallLoop = slicePlaquette under toLeaf (price_suEquiv). transition matches timeAction because connect X Y u p = (timePlaquette U W V x i)⁻¹ with X = slice t, Y = slice t+1, u = W, and then price_inv. threads matches gaugeHaar by map_sunHaar (Y1-01) and measurePreserving_pi. So heat = ∫ weight dthreads = transferKernel. NNKernel transports along a map: if K is NNKernel then (U, V) ↦ K (f U) (f V) is NNKernel (immediate from the definition at Nonnegative.lean:19). Then apply step_positive.",
+    "size": "short",
+    "already_searched": "grep 'YM\\.Slice|step_positive|heat' outside Ports: only a docstring at Vendor/Whole/Nov11/HurwitzWilson/HurwitzWilson.lean:163. This tree's positivity of the kernel is the L² form only: transfer_nonneg (LatticeGap.lean:204), siteKernel_nonneg (SiteKernel.lean). No pointwise positive-definite statement exists.",
+    "value": "Two sessions' independent constructions of the transfer kernel are proved to be the same function. The result is pointwise positive-definiteness, which is stronger than transfer_nonneg, and it opens OpenAI's slice and TimeKernel machinery (Gate, TimeKernel.passage, which needs NNKernel T) to RH.TransferOperator.transfer. About 150 lines once Y1-01 exists."
+   },
+   "check": {
+    "id": "Y1-02",
+    "verdict": "drop",
+    "reason": "BLOCKED: YM.Slice.heat and step_positive are in Ports/OpenaiYm (off limits, being rebuilt), and the candidate also needs Y1-01. On the record, the identification is right. Hamilton.lean has connect X Y U p = X p·U(p+e_b)·(Y p)⁻¹·(U p)⁻¹, which is (timePlaquette X U Y p b)⁻¹, and price_inv covers the inverse. evenPart = exp(−β·potential/2) matches exp(−(β/2)·sliceAction). Note that the substantive output, pointwise positive-definiteness of transferKernel, can be proved in the tree without the port; see missed.",
+    "corrected_imports": []
+   },
+   "slice": "Y1-4d-lattice"
+  },
+  {
+   "candidate": {
+    "id": "Y3-07",
+    "title": "ym_gap's SU(2) lattice letter is the tree's Wilson class ratio r1(β/2), which closes ym_gap's missing uniqueness of the flip coupling",
+    "kind": "join",
+    "joins": "ym_gap's YangMills.LatticeLetter.letter (on OpenAI's gauge type, built) with the record's Wilson/Hecke class law: RH.ClassGaugeBridge.r1, Toy2D.kappa, WilsonBessel.mR, couplingStar and rapidity. Through BrandtLoops.brandt167_cusp it also reaches the Brandt B₂(167) cusp spectrum. It discharges the gap ym_gap's LetterCoupling lists as 'What is not here: Uniqueness of β_q', at SU(2).",
+    "uses": [
+     {
+      "name": "YangMills.LatticeLetter.letter",
+      "path_line": "Ports/OpenaiYm/YmGapWick/LatticeLetter.lean:142",
+      "signature": "def letter (β : ℝ) : ℝ := (∫ g, ret G g * linkWeight G β g ∂G.probHaar) / linkZ G β"
+     },
+     {
+      "name": "YangMills.LatticeLetter.linkWeight / ret",
+      "path_line": "Ports/OpenaiYm/YmGapWick/LatticeLetter.lean:64",
+      "signature": "def linkWeight (β : ℝ) (g : G.El) : ℝ := Real.exp (-β * G.price g); def ret (g : G.El) : ℝ := 1 - G.price g (:126)"
+     },
+     {
+      "name": "YangMills.LetterCoupling.exists_letter_su",
+      "path_line": "Ports/OpenaiYm/YmGapWick/LetterCoupling.lean:376",
+      "signature": "theorem exists_letter_su (n : ℕ) (hn : 1 ≤ n) {q : ℝ} (hq : 1 < q) : ∃ β, 0 ≤ β ∧ letter (suGauge n) β ^ 4 = q⁻¹"
+     },
+     {
+      "name": "YangMills.LetterCoupling.letter_zero_su",
+      "path_line": "Ports/OpenaiYm/YmGapWick/LetterCoupling.lean:347",
+      "signature": "theorem letter_zero_su (n : ℕ) (hn : 1 ≤ n) : letter (suGauge n) 0 = 0"
+     },
+     {
+      "name": "RH.MigdalJoin.wilsonLaw_eq_haar",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:129",
+      "signature": "theorem wilsonLaw_eq_haar (β : ℝ) (f : ℝ → ℝ) (hf : Continuous f) : (wilsonLaw β).E (fun θ => f (Real.cos θ)) = (∫ U, f (halfReTr U) * YMCentre.Toy2D.plaqWeight (2 * β) U ∂(sunHaar 2)) / YMCentre.Toy2D.Zβ (2 * β)"
+     },
+     {
+      "name": "RH.WilsonLoops.wilsonLaw_ratio",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/WilsonLoops.lean:232",
+      "signature": "theorem wilsonLaw_ratio (β : ℝ) (k : ℕ) : (wilsonLaw β).ratio k = decayRatio k β"
+     },
+     {
+      "name": "RH.ClassGaugeBridge.r1_strictMono",
+      "path_line": "Vendor/Whole/Dec13/ClassGaugeBridge/ClassGaugeBridge.lean:402",
+      "signature": "theorem r1_strictMono : StrictMono r1"
+     },
+     {
+      "name": "RH.ClassGaugeBridge.couplingStar_spec",
+      "path_line": "Vendor/Whole/Dec13/ClassGaugeBridge/ClassGaugeBridge.lean:431",
+      "signature": "theorem couplingStar_spec {q : ℝ} (hq : 1 < q) : 0 ≤ couplingStar q ∧ r1 (couplingStar q) = 1 / cosh (rapidity q)"
+     },
+     {
+      "name": "RH.MigdalJoin.kappa_eq_decayRatio",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean:54",
+      "signature": "theorem kappa_eq_decayRatio {β : ℝ} (hβ : 0 < β) (k : ℕ) : YMCentre.Toy2D.kappa β k = decayRatio k (β / 2)"
+     },
+     {
+      "name": "RH.WilsonBessel.r1_eq_mR",
+      "path_line": "Vendor/Whole/Dec16/WilsonBessel/WilsonBessel.lean:335",
+      "signature": "theorem r1_eq_mR {β : ℝ} (hβ : 0 < β) : r1 β = mR (2 * β)"
+     },
+     {
+      "name": "RH.BrandtLoops.brandt167_cusp",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/BrandtLoops.lean:273",
+      "signature": "theorem brandt167_cusp (v : Fin 15 → ℝ) (lam : ℝ) (hv : v ≠ 0) (hperp : RH.EsTower.L167data.m ⬝ᵥ v = 0) (hev : RH.EsTower.L167data.B 2 *ᵥ v = lam • v) {k : ℕ} (hk : 2 ≤ k) : heckeMat (2 : ℝ) (RH.EsTower.L167data.B 2) k *ᵥ v = heckeSeq (2 : ℝ) lam k • v ∧ |heckeSeq (2 : ℝ) lam k| / heckeSeq (2 : ℝ) 3 k < decayRatio 1 (couplingStar 2) ^ k"
+     }
+    ],
+    "proposed_lean": "namespace RH.OpenaiLattice\nopen YangMills.LatticeLetter RH.ClassGaugeBridge\n\ntheorem letter_su2 (β : ℝ) : letter (suGauge 1) β = r1 (β / 2)\ntheorem letter_su2_eq_kappa (β : ℝ) : letter (suGauge 1) β = YMCentre.Toy2D.kappa β 1\ntheorem letter_su2_eq_mR {β : ℝ} (hβ : 0 < β) : letter (suGauge 1) β = RH.WilsonBessel.mR β\ntheorem letter_su2_strictMono : StrictMono (letter (suGauge 1))\n\n/-- ym_gap's flip coupling is unique for SU(2). -/\ntheorem existsUnique_letter_su2 {q : ℝ} (hq : 1 < q) :\n    ∃! β : ℝ, 0 ≤ β ∧ letter (suGauge 1) β ^ 4 = q⁻¹\n\ntheorem letter_su2_couplingStar {q : ℝ} (hq : 1 < q) :\n    letter (suGauge 1) (2 * couplingStar q) = 1 / Real.cosh (rapidity q)\n\n/-- B₂(167)'s cusp Hecke weights are below powers of the submission's SU(2) kinetic letter. -/\ntheorem brandt167_cusp_letter (v : Fin 15 → ℝ) (lam : ℝ) (hv : v ≠ 0)\n    (hperp : RH.EsTower.L167data.m ⬝ᵥ v = 0) (hev : RH.EsTower.L167data.B 2 *ᵥ v = lam • v) {k : ℕ} (hk : 2 ≤ k) :\n    |heckeSeq (2 : ℝ) lam k| / heckeSeq (2 : ℝ) 3 k < letter (suGauge 1) (2 * couplingStar 2) ^ k",
+    "imports": [
+     "Vendor.Whole.Dec23.OpenaiLattice.Group (Y3-01, new)",
+     "YmGapWick.LetterCoupling",
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin",
+     "Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops",
+     "Vendor.Whole.Dec16.WilsonBessel.WilsonBessel"
+    ],
+    "imports_built": true,
+    "proof_plan": "- Change variables with measurePreserving_suEquiv 1 (Y3-01).\n- ret ∘ suEquiv = halfReTr (price_suEquiv, repDim 2).\n- linkWeight β ∘ suEquiv = e^{-β} · Toy2D.plaqWeight β (HaarJunction.lean:35); cancel e^{-β} between numerator and linkZ.\n- This gives (∫ halfReTr·plaqWeight β)/Zβ β.\n- wilsonLaw_eq_haar at β/2 with f = id (no sign hypothesis) and wilsonLaw_ratio at k = 1. ClassLaw.ratio 1 = E[cu 1 (cos θ)]/2 = E[cos θ] by E_smul and cu_one. So letter = decayRatio 1 (β/2) = r1 (β/2).\n- kappa form: chiK 1 = 2·halfReTr (Chebyshev U 1).\n- mR: r1_eq_mR.\n- Strict mono: r1_strictMono ∘ (·/2).\n- Unique: existence from exists_letter_su 1 le_rfl hq. Uniqueness: letter ≥ 0 on [0,∞) (letter_zero_su and monotone), x ↦ x^4 injective on nonnegatives, and strict mono.\n- couplingStar: couplingStar_spec.\n- brandt: brandt167_cusp with letter_su2.\nAbout 100 lines.",
+    "size": "short",
+    "already_searched": "- `grep -rn --include='*.lean' -E 'letter|linkZ' Vendor`: no use of ym_gap's letter.\n- `grep -rn 'r1_strictMono'` users are only Dec13/Dec14/WilsonEdgeODE (all class-law internal).\n- ym_gap's LetterCoupling header (lines 1-60) states 'Uniqueness of β_q. The letter is shown monotone, not strictly monotone' as not done.\n- No ym_gap file mentions decayRatio, mR or couplingStar.",
+    "value": "ym_gap's kinetic letter on OpenAI's lattice becomes explicit for SU(2): the Bessel ratio I₂(β)/I₁(β). Its flip coupling (letter⁴ = 1/q) is unique. At the record's Hecke-matched coupling it equals 1/cosh(rapidity q) = 2√q/(q+1). This joins ym_gap's PlaquetteDecay/relPlaq_eq (letter^{4k} per kinetic step) and plaqLoss_su to the record's Brandt/Hecke rapidity and to the level-167 cusp spectrum. That is a direct OpenAI-lattice ↔ Brandt-graph statement, with no class model needed."
+   },
+   "check": {
+    "id": "Y3-07",
+    "verdict": "fix",
+    "reason": "The mathematics is right; the snippet does not elaborate as written because it lacks two opens. (a) New. ym_gap's only SU(2) letter facts are SevenNonzero.integral_ret_su2 and selfValue_su2, with no Bessel form. Its LetterCoupling header lists 'Uniqueness of β_q' as not done (LetterCoupling.lean:50). (b) The definitions and conventions check out. letter = ∫ ret·linkWeight / linkZ, with ret = 1 - price and linkWeight = exp(-β·price) (LatticeLetter.lean:64,126,142). For SU(2), ret∘suEquiv = halfReTr and linkWeight β∘suEquiv = e^{-β}·plaqWeight β (HaarJunction.lean:35), so letter β = ∫halfReTr·plaqWeight β / Zβ β. wilsonLaw_eq_haar at β/2 with f = id gives E_{wilsonLaw(β/2)}[cos], and ClassLaw.ratio 1 = E[cu 1 cos]/2 = E[cos] (WilsonLoops.lean:167). So letter β = decayRatio 1 (β/2) = r1 (β/2) (ClassGaugeBridge.lean:82) for every β. kappa β 1 = ∫plaqWeight·chiK 1/(2Zβ), with chiK 1 = 2·halfReTr, so letter_su2_eq_kappa needs no sign hypothesis. r1_strictMono holds on all of ℝ, and r1_eq_mR at β/2 needs 0 < β. existsUnique holds: existence from exists_letter_su 1 le_rfl hq, uniqueness from strict monotonicity, letter 0 = 0 and x^4 injective on x ≥ 0. couplingStar_spec and brandt167_cusp then follow as planned. Fix: heckeSeq and heckeMat are RH.GapSurvival names (GapSurvival.lean:705,736; BrandtLoops opens RH.GapSurvival at line 39), and ⬝ᵥ and *ᵥ need `open Matrix`. (d) The oleans of LetterCoupling, MigdalJoin, BrandtLoops and WilsonBessel exist.",
+    "corrected_lean": "namespace RH.OpenaiLattice\nopen Matrix YangMills.LatticeLetter RH.ClassGaugeBridge RH.GapSurvival\n\ntheorem letter_su2 (β : ℝ) : letter (suGauge 1) β = r1 (β / 2)\ntheorem letter_su2_eq_kappa (β : ℝ) : letter (suGauge 1) β = YMCentre.Toy2D.kappa β 1\ntheorem letter_su2_eq_mR {β : ℝ} (hβ : 0 < β) : letter (suGauge 1) β = RH.WilsonBessel.mR β\ntheorem letter_su2_strictMono : StrictMono (letter (suGauge 1))\ntheorem existsUnique_letter_su2 {q : ℝ} (hq : 1 < q) :\n    ∃! β : ℝ, 0 ≤ β ∧ letter (suGauge 1) β ^ 4 = q⁻¹\ntheorem letter_su2_couplingStar {q : ℝ} (hq : 1 < q) :\n    letter (suGauge 1) (2 * couplingStar q) = 1 / Real.cosh (rapidity q)\ntheorem brandt167_cusp_letter (v : Fin 15 → ℝ) (lam : ℝ) (hv : v ≠ 0)\n    (hperp : RH.EsTower.L167data.m ⬝ᵥ v = 0) (hev : RH.EsTower.L167data.B 2 *ᵥ v = lam • v) {k : ℕ} (hk : 2 ≤ k) :\n    |heckeSeq (2 : ℝ) lam k| / heckeSeq (2 : ℝ) 3 k < letter (suGauge 1) (2 * couplingStar 2) ^ k",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.OpenaiLattice.Group",
+     "YmGapWick.LetterCoupling",
+     "Vendor.Whole.Dec18.SethWilsonNotes.MigdalJoin",
+     "Vendor.Whole.Dec18.SethWilsonNotes.BrandtLoops",
+     "Vendor.Whole.Dec16.WilsonBessel.WilsonBessel"
+    ]
+   },
+   "slice": "Y3-ym-outside"
+  },
+  {
+   "candidate": {
+    "id": "Y1-03",
+    "title": "Lattice reflection positivity of wilsonExpectation from OpenAI's YM.Slice.reflected_positive",
+    "kind": "discharge",
+    "joins": "OpenAI's proved seam reflection positivity (YM.Slice.Reflection) with StatementsV3.wilsonExpectation. It supplies the lattice counterpart of EuclideanOSPackage.os2_reflection_positivity on this tree's measure.",
+    "uses": [
+     {
+      "name": "YM.Slice.reflected_positive",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Slice/Reflection.lean:98",
+      "signature": "theorem reflected_positive (hβ : 0 ≤ β) : Positive G β C   -- variables {n : Side} {G : Gauge} (C : Cut n) (β : ℝ)"
+     },
+     {
+      "name": "YM.Cells.Positive",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Cells/Cut.lean:116",
+      "signature": "def Positive (G : Gauge) {n : Side} (β : ℝ) (C : Cut n) : Prop := ∀ F : Config G n → ℂ, Interior C.sector F → 0 ≤ moment β (fun U => F U * star (F (C.pullC G U)))"
+     },
+     {
+      "name": "YM.Cells.Interior",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Cells/Cut.lean:109",
+      "signature": "structure Interior (K : Set (Site n)) (F : Config G n → ℂ) : Prop where gauge : GaugeInvariant F; borel : Measurable F; localSites : LocalOn K F; cost : ∃ c : ℝ, ∀ U, ‖F U‖ ≤ c"
+     },
+     {
+      "name": "YM.Cells.Cut",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Cells/Cut.lean:40",
+      "signature": "structure Cut (n : Side) where half : Side; even : n.val = 2 * half.val; kind : Kind; pos : Axis; baseLine : Per n"
+     },
+     {
+      "name": "YM.Cells.Cut.pullC",
+      "path_line": "Ports/OpenaiYm/OpenaiYm/YM/Cells/Cut.lean:72",
+      "signature": "def pullC (G : Gauge) := pull (K := G.El) C.flip C.slide"
+     },
+     {
+      "name": "StatementsV3.EuclideanOSPackage.os2_reflection_positivity",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:612",
+      "signature": "os2_reflection_positivity : ∀ (m : ℕ) (c : Fin m → ℝ) (len : Fin m → ℕ) (ops …) (xs …), (∀ a, Function.Injective (xs a)) → (∀ a i, 0 < xs a i 0) → 0 ≤ ∑ a, ∑ b, c a * c b * schwingerN (len a + len b) (Fin.append (obsReflect ∘ ops a) (ops b)) (Fin.append (timeReflect ∘ xs a) (xs b))"
+     }
+    ],
+    "proposed_lean": "open RH.WilsonLawBridge in\ntheorem wilson_reflection_positive (n : ℕ) (m : ℕ+) (C : YM.Cells.Cut m) {β : ℝ} (hβ : 0 ≤ β)\n    (F : LatticeConfig (n + 1) m.val → ℝ) (hF : Continuous F)\n    (hI : YM.Cells.Interior C.sector (fun U => (F ((toConfig n m).symm U) : ℂ))) :\n    0 ≤ wilsonExpectation (n + 1) m.val β (fun U => F U * F ((toConfig n m).symm (C.pullC (G n) (toConfig n m U))))\n-- plus `interior_of`: Interior C.sector (F ∘ toConfig.symm) from (i) F invariant under StatementsV3.gaugeTransform, (ii) F depending only on links at sites of C.sector, (iii) continuity",
+    "imports": [
+     "OpenaiYm.YM.Slice.Reflection",
+     "(the Y1-01 module)"
+    ],
+    "imports_built": true,
+    "proof_plan": "Apply reflected_positive hβ to F' := (F ∘ toConfig.symm : ℂ). The function F'·star(F'∘pullC) is continuous because pull is continuous (continuous_pull, used in Reflection.lean). moment_eq (Y1-01) turns moment β (…) into ((wilsonExpectation … : ℝ) : ℂ). star of a real cast is itself. Complex.zero_le_real finishes. interior_of: GaugeInvariant transports through suEquiv. YM.Lattice.gauge t (toConfig U) = toConfig (gaugeTransform (suEquiv.symm ∘ t) U) holds by the same simp as OpenAI's LGTWilsonBridge.gauge_eq. LocalOn transports through the curry equivalence. The cost bound comes from compactness.",
+    "size": "short",
+    "already_searched": "grep -rn 'reflect' over Vendor/**/*.lean for a lattice reflection-positivity theorem on Statements: only StatementsV3.timeReflect (a point of ℝ⁴, :101). 'reflected_positive' outside the port: only a docstring in HurwitzWilson.lean:163. os2_reflection_positivity is a structure field with no lattice instance.",
+    "value": "OpenAI's proved theorem supplies an open field. Reflection positivity of the tree's Wilson measure for every β ≥ 0, at link and site cuts, on even tori. Today the tree has only the transfer's L² positivity. Short once Y1-01 exists."
+   },
+   "check": {
+    "id": "Y1-03",
+    "verdict": "drop",
+    "reason": "BLOCKED: YM.Slice.reflected_positive, YM.Cells.Cut and YM.Cells.Interior are in Ports/OpenaiYm (off limits), and the candidate depends on Y1-01. On the record: with F real, star(F'∘pullC) = F'∘pullC, and moment_eq would turn Positive into 0 ≤ wilsonExpectation. Cut needs n.val = 2·half, so only even sides are covered. `interior_of` is described in a comment and not stated. Y1-18 gives a slice-observable form of reflection positivity in the tree with no port.",
+    "corrected_imports": []
+   },
+   "slice": "Y1-4d-lattice"
+  }
+ ],
+ "checker_missed_notes": {
+  "Y3-ym-outside": "1. Vendor would depend on OpenaiYmPort. Every new module in Y3-01..14 would be the first Vendor module to import OpenaiYmPort (Ports/OpenaiYm). No Vendor, Definitions, Theorems or Solutions file imports OpenaiYm or YmGapWick today. Once mk_roots.sh lists them in Vendor.lean, every `lake build Vendor` pulls in their cone: Gauge, Wilson.Law, Slice.*, TimeKernel.Trace and YmGapWick.*, plus all of Mathlib through PublicTheory for Y3-03. Another session is still repairing that cone by hand (commits b76fcfa5a and 036047959), so any upstream repair forces a rebuild of the Vendor root. Say this before the first one goes in, or keep these modules out of Vendor.lean until the port settles. The current oleans are newer than their sources (Calendar 23:18, Sequence 23:17).\n2. Missing opens. Except where given, the snippets lack the `open` lines they rely on: StatementsV3, RH.TransferOperator and YangMills.SpecialUnitary for SliceConfig, cyclic, sliceHaar and suGauge; Matrix and RH.GapSurvival for ⬝ᵥ, *ᵥ and heckeSeq.\n3. Filing work the reviewer did not list. A new namespace RH.OpenaiLattice needs its area in scripts/viewer.py (AREA_OF_PREFIX). It also needs an intake folder with NOTES.md, Axioms.lean and backlog rows, and the convention places it at Vendor/Whole/<MonDD>/OpenaiLattice.\n4. Non-vacuity of SliceRatio. In the tree, SliceRatio is vacuous without a spectral family. ym_gap's SliceGaussLaw.slice_spectrum is at intake/raw/ym_gap_wick_2026-12-14/YMGap/SliceGaussLaw.lean:368. Its cone is SliceGaussLaw, TraceConcentration and TraceDoubling, plus Mathlib and the built YM.Slice.Calendar. That cone is small enough to move with Y3-09.\n5. ym_gap already has a defect-to-ratio route. Its StrongSlice proof goes through CubicRoute.sliceRatio_of_defect (a time defect at period M gives a ratio). With Y3-14's timeDefect_eq, the tree's OneBox.exists_top plays the same role, so ym_gap's time-defect bounds become HasRatio statements on the tree's operator without Mercer.\n6. A third copy of the Lucas recursion. RH.ExponentEveryLevel.dk is a third copy, unrelated to the other two (Y3-13).\n7. Unused OpenAI positivity. Nobody compared OpenAI's YM.Slice.reflected_positive or its chessboard bounds with the tree's OneBox.siteKernel_nonneg and its Box.spec Cauchy–Schwarz (Spectral.sq_le). After Y3-04 these are statements about one kernel.\n8. Gauge-invariance link. YM.Wilson.energy_gauge and Seth's gaugeTransform are joined by configEquiv in one line each. That would let the tree's Gauss-law facts (transferKernel_gauge_left/right) read as OpenAI's bare_gauge.",
+  "Y1-4d-lattice": "1. Y1-14's plaq_two already exists as RH.RotorLeeYang.plaq_eq (Vendor/Whole/Dec23/RotorLeeYang/SU2Rotor.lean:246). RotorLeeYang also already joins this slice's objects, and the reviewer listed none of these joins:\n   - SU2Rotor imports TransferOperator.SliceKernel. Its timeAction_eq rewrites timeAction with time links equal to one as a ferromagnet of SU(2) spins (su2Pair).\n   - SU2Wilson.wilson_oneDir rewrites StatementsV3.wilsonAction 2 L β, with one link direction free, as a pair energy. wilson_dir_leeYang and wilson_dir_decay follow from it.\n\n2. Counterparts that exist in intake but not in the tree, all in intake/raw/ym_gap_wick_2026-12-14/YMGap/ on OpenAI's lattice and kernel types (not ported; porting needs the off-limits Ports/OpenaiYm):\n   - FluxSectors.lean (Twists, sum_flux, flux_nonneg) and FluxCost.lean:310 double_le_noFlux: the Z_q sector decomposition and doubling inequality that are Y1-12's abstract core.\n   - ThermalPurity.one_sub_purity_le_s: 1 − purity ≤ 2·(excited weight), the key step of Y1-07.\n   - SliceDoubling.defect_pow_two_le: a small-β doubling-defect bound, relevant to Y1-07.\n   - CenterSymmetry.lean: centre twist of the law, Polyakov loop expectation zero.\n   - TorusExtension.torus_positivity: positivity in every direction, cf. Y1-03 and Y1-18.\n   - Clustering.covariance_bound: strong-coupling clustering, a different form from Y1-16/17.\n   - LatticeBridge.lean: twisted partition function as a trace.\n\n3. Y1-02's real content (pointwise positive-definiteness of transferKernel) can be proved in the tree without the off-limits port. Use KernelGap.exp_form_nonneg (KernelGap.lean:216) with a finite sum of Dirac measures, together with LatticeGap.exp_timeAction_eq and integral_rotKernel_links (the rotation of the first slice drops out). A real symmetric PSD matrix is complex PosSemidef, which gives NNKernel.\n\n4. Y1-07's gain applies only to SmallBox and its flux halves. UniformGap itself is already proved for β ≤ 1/160 (SmallCoupling.uniformGap_small, via transfer_hasRatio_rate), a wider range than 1/20000.\n\n5. Name ambiguities the builders must qualify:\n   - YMCentre.Toy2D.sliceHaar and plaq (Cylinder.lean:63, 152) against RH.TransferOperator.sliceHaar and plaq (Y1-04, Y1-15, and Y1-10 if TransferOperator is opened).\n   - RH.OneBox.plaq_le_two against RH.TransferOperator.plaq_le_two (Y1-07 imports both).\n   - RH.OneBox.negOne against YMIRBasin.ConcreteHaar.negOne (Y1-06, Y1-11, Y1-14).\n\n6. Vendor.olean (Dec 23 14:45) predates the CubeGlue oleans (20:14). No built module imports OneBox and CubeGlue together, so Y1-06, Y1-11, Y1-12 and Y1-14 are the first joint imports. I found no shared full names, but anonymous instance names were not compared exhaustively.\n\n7. Y1-11 could also state fluxFrac3 = 0 (FluxThree) for odd N.\n\n8. Not covered by any candidate:\n   - CubeGlue.Tetracode and TetracodeRoots, which import Nov01.E8Theta: the SU(3) tetracode tied to E8.\n   - ChemicalPotential.FluxColour and ColourCharge, which import CubeGlue. ChemicalPotential/RicciStep is off limits.\n\n9. On the OpenAI-dependent candidates (Y1-01 to 03, Y1-09): Ports/OpenaiYm/OpenaiYm/WilsonBridge.lean has no olean. intake YMGap/LatticeBridge.lean records that bridge (PublicWilson.wilsonLaw to YM.Wilson.law) on the submission's side. Neither touches Statements, which confirms Y1-01's gap, but Y1-01 is blocked for this run."
+ }
+}

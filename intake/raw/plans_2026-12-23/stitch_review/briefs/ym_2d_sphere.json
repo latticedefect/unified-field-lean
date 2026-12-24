@@ -1,0 +1,438 @@
+{
+ "unit": "ym_2d_sphere",
+ "folder": "OneLinkSphere",
+ "module_dir": "Vendor/Whole/Dec24/OneLinkSphere",
+ "intake_dir": "intake/raw/plans_2026-12-24/ym_2d_sphere",
+ "candidates": [
+  {
+   "candidate": {
+    "id": "Y2-05",
+    "title": "SU(2) one-link transfer operator: the sphere partition function is its trace; characters are eigenvectors; positivity; gap",
+    "kind": "identification",
+    "joins": "Dec23 RH.TransferOperator (iter, cyclic, hasSum_eigenvalues, exp_form_nonneg, exists_hasRatio) with Dec22 RH.YangMillsTheta.GenusGlue (disc, surface_glue, genusZ at g = 0) and Toy2D step_eigen",
+    "uses": [
+     {
+      "name": "RH.YangMillsTheta.disc",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:167",
+      "signature": "def disc (β : ℝ) : ℕ → SUN 2 → ℝ | 0 => plaqWeight β | n + 1 => fun W => ∫ U, disc β n U * plaqWeight β (U⁻¹ * W) ∂sunHaar 2"
+     },
+     {
+      "name": "RH.YangMillsTheta.genusZ",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:177",
+      "signature": "def genusZ (β : ℝ) (g n : ℕ) (tw : ZMod 2) : ℝ := surface β g n (negOne ^ tw.val)"
+     },
+     {
+      "name": "RH.YangMillsTheta.surface_glue",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:212",
+      "signature": "theorem surface_glue (hβ : 0 < β) (g h n m : ℕ) (W : SUN 2) : ∫ U, surface β g n U * surface β h m (U⁻¹ * W) ∂sunHaar 2 = surface β (g + h) (n + m + 1) W"
+     },
+     {
+      "name": "RH.YangMillsTheta.genusZ_hasSum",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:231",
+      "signature": "theorem genusZ_hasSum (hβ : 0 < β) (g n : ℕ) (tw : ZMod 2) : HasSum (fun k : ℕ => (-1) ^ (k * tw.val) * ((k : ℝ) + 1) ^ (2 - 2 * (g : ℤ)) * kappa β k ^ (n + 1)) (genusZ β g n tw / Zβ β ^ (n + 1))"
+     },
+     {
+      "name": "YMCentre.Toy2D.step_eigen",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharStatements.lean:137",
+      "signature": "theorem step_eigen (β : ℝ) (k : ℕ) (Q : SUN 2) : ∫ Z, plaqWeight β Z * chiK k (Z * Q) ∂(sunHaar 2) = kappa β k * Zβ β * chiK k Q (section variable H : OpenSU2CharacterStatements)"
+     },
+     {
+      "name": "RH.TransferOperator.re_trace_mul_inv",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean:62",
+      "signature": "theorem re_trace_mul_inv (g h : SUN N) : (Matrix.trace ((h * g⁻¹ : SUN N) : Matrix (Fin N) (Fin N) ℂ)).re = ∑ a, ∑ b, (((g : Matrix (Fin N) (Fin N) ℂ) a b).re * ((h : Matrix (Fin N) (Fin N) ℂ) a b).re + ((g : Matrix (Fin N) (Fin N) ℂ) a b).im * ((h : Matrix (Fin N) (Fin N) ℂ) a b).im)"
+     },
+     {
+      "name": "RH.TransferOperator.exp_form_nonneg",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelGap.lean:216",
+      "signature": "theorem exp_form_nonneg {Y : Type*} [MeasurableSpace Y] (ν : Measure Y) [IsFiniteMeasure ν] {J : Type*} [Fintype J] (φ : J → Y → ℝ) (hφ : ∀ j, Measurable (φ j)) {C : ℝ} (hC : ∀ j y, |φ j y| ≤ C) {f : Y → ℝ} (hf : Integrable f ν) : 0 ≤ ∫ p, Real.exp (∑ j, φ j p.1 * φ j p.2) * (f p.1 * f p.2) ∂(ν.prod ν)"
+     },
+     {
+      "name": "RH.TransferOperator.exists_hasRatio",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelGap.lean:84",
+      "signature": "theorem exists_hasRatio [NeZero μ] {K : C(X × X, ℝ)} (hK : ∀ x y, K (x, y) = K (y, x)) {c : ℝ} (hc : 0 < c) (hKc : ∀ p, c ≤ K p) (hpos : ∀ f : L2 μ, 0 ≤ inner ℝ f (kerOp μ K f)) : ∃ r, 0 ≤ r ∧ r < 1 ∧ HasRatio (kerOp μ K) r"
+     },
+     {
+      "name": "RH.TransferOperator.hasSum_eigenvalues",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelTrace.lean:233",
+      "signature": "(as in Y2-03)"
+     },
+     {
+      "name": "StatementsV3.instIsInvInvariantSunHaar",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/Statements.lean:198",
+      "signature": "instance instIsInvInvariantSunHaar (N : ℕ) : Measure.IsInvInvariant (sunHaar N)"
+     },
+     {
+      "name": "MeasureTheory.integral_inv_eq_self / integral_mul_right_eq_self",
+      "path_line": ".lake/packages/mathlib/Mathlib/MeasureTheory/Group/Integral.lean:41,102",
+      "signature": "theorem integral_inv_eq_self (f : G → E) (μ : Measure G) [IsInvInvariant μ] : ...; theorem integral_mul_right_eq_self [IsMulRightInvariant μ] (f : G → E) (g : G) : ..."
+     }
+    ],
+    "proposed_lean": "noncomputable def linkKer (β : ℝ) : C(SUN 2 × SUN 2, ℝ) :=\n  ⟨fun p => plaqWeight β (p.1 * p.2⁻¹), (continuous_plaqWeight β).comp (continuous_fst.mul continuous_snd.inv)⟩\n\ntheorem iter_linkKer {β : ℝ} (hβ : 0 < β) (n : ℕ) (x y : SUN 2) :\n    RH.TransferOperator.iter (sunHaar 2) (linkKer β) n (x, y) = RH.YangMillsTheta.disc β n (x * y⁻¹)\n\ntheorem cyclic_linkKer {β : ℝ} (hβ : 0 < β) (n : ℕ) :\n    RH.TransferOperator.cyclic (sunHaar 2) (linkKer β) (n + 1) = RH.YangMillsTheta.genusZ β 0 n 0\n\ntheorem act_linkKer_chiK (β : ℝ) (k : ℕ) :\n    RH.TransferOperator.act (sunHaar 2) (linkKer β) ⟨chiK k, continuous_chiK k⟩ =\n      (kappa β k * Zβ β) • ⟨chiK k, continuous_chiK k⟩\n\ntheorem linkKer_nonneg {β : ℝ} (hβ : 0 ≤ β) (f : RH.TransferOperator.L2 (sunHaar 2)) :\n    0 ≤ inner ℝ f (RH.TransferOperator.kerOp (sunHaar 2) (linkKer β) f)\n\ntheorem linkKer_hasRatio {β : ℝ} (hβ : 0 ≤ β) :\n    ∃ r, 0 ≤ r ∧ r < 1 ∧ RH.TransferOperator.HasRatio (RH.TransferOperator.kerOp (sunHaar 2) (linkKer β)) r\n\ntheorem sphere_spectrum {β : ℝ} (hβ : 0 < β) : ∃ (ι : Type) (_ : Countable ι)\n    (e : HilbertBasis ι ℝ (RH.TransferOperator.L2 (sunHaar 2))) (lam : ι → ℝ),\n    (∀ i, RH.TransferOperator.kerOp (sunHaar 2) (linkKer β) (e i) = lam i • e i) ∧\n      ∀ n : ℕ, HasSum (fun i => lam i ^ (n + 2)) (RH.YangMillsTheta.genusZ β 0 (n + 1) 0)",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusGlue",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ],
+    "imports_built": true,
+    "proof_plan": "iter: induction; step ∫ z, w(x z⁻¹)·disc n (z y⁻¹); substitute z = U⁻¹ x (integral_inv_eq_self, then integral_mul_right_eq_self) to get ∫ U, plaqWeight β U * disc β n (U⁻¹ * (x * y⁻¹)), which is surface_glue hβ 0 0 0 n (x * y⁻¹) (surface β 0 0 = disc β 0 = plaqWeight β by rfl; 0 + n + 1 = n + 1). cyclic: cyclic_eq_iter, x * x⁻¹ = 1, genusZ β 0 n 0 = disc β n (negOne ^ 0) = disc β n 1. act: act_apply, invert and translate as above, chiK_inv + chiK_mul_comm, step_eigen openSU2CharacterStatements β k x⁻¹, chiK_inv. Positivity: plaqWeight β (x * y⁻¹) = exp(Σ_{a,b,Re/Im} φ x · φ y) with φ = √(β/2)·Re/Im of entries (re_trace_mul_inv y x, halfReTr = Re tr / 2), |φ| ≤ √(β/2) by entry_norm_bound_of_unitary; exp_form_nonneg + inner_kerOp (template LatticeGap.rotForm_nonneg). Gap: kernel minimum on the compact space (template LatticeGap.transfer_hasRatio:239), symmetry from plaqWeight_inv. Spectrum: hasSum_eigenvalues + cyclic_linkKer.",
+    "size": "short",
+    "already_searched": "grep -rn 'C(SUN 2 × SUN 2|linkKer|kerOp (sunHaar' over all *.lean: none; grep 'genusZ' outside YangMillsTheta: none; grep 'disc β' outside GenusGlue: none.",
+    "value": "The SU(2) sphere with n+1 plaquettes is the trace of the (n+1)-th power of the one-link transfer operator, so Σ_i λ_i^T = Z_β^T Σ_k (k+1)² κ_k^T: the Peter–Weyl multiplicities appear as a theorem about the TransferOperator spectrum. The one-link gap is the 2D analog of transfer_hasRatio. Base of Y2-06, Y2-07, Y2-19."
+   },
+   "check": {
+    "id": "Y2-05",
+    "verdict": "keep",
+    "reason": "(a) Not in the tree: no kernel on SUN 2 × SUN 2 exists, and genusZ/disc are used only inside GenusGlue. (b) disc β 0 = plaqWeight β and surface β 0 n = disc β n hold by rfl. surface_glue hβ 0 0 0 n gives ∫ plaqWeight(U)·disc β n(U⁻¹W) = disc β (0+n+1) W. genusZ uses YMIRBasin negOne and (0 : ZMod 2).val = 0. (c) It is true. Substituting z = U⁻¹x turns the iterate step into the disc recursion. act_linkKer_chiK holds for every β (step_eigen, plaqWeight_inv, Haar inversion). Positivity: Re tr(x y⁻¹) = Σ (Re·Re + Im·Im) of the entries (re_trace_mul_inv y x), so the kernel is exp of a Gram form with φ = √(β/2)·entries, bounded by unitarity, and exp_form_nonneg applies. exists_hasRatio has its [NeZero μ] from the probability measure. sphere_spectrum uses ι : Type, since SUN 2 : Type."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-06",
+    "title": "RotorLeeYang's SU(2) spin chain on the T-cycle is the SU(2) sphere: su2Z (cycle β) 0 E = genusZ β 0 (T-1) 0",
+    "kind": "identification",
+    "joins": "Dec23 RotorLeeYang (su2Z, su2Pair; where su2_leeYang and su2_decay live) with GenusGlue's sphere through the one-link transfer trace of Y2-05",
+    "uses": [
+     {
+      "name": "RH.RotorLeeYang.su2Z",
+      "path_line": "Vendor/Whole/Dec23/RotorLeeYang/SU2Rotor.lean:38",
+      "signature": "noncomputable def su2Z (J : V → V → ℝ) (h : V → ℂ) (E : SUN 2) : ℂ := ∫ U, Complex.exp (su2Pair J U + ∑ x, h x * halfReTr (U x * E⁻¹)) ∂su2Haar V"
+     },
+     {
+      "name": "RH.RotorLeeYang.su2Pair",
+      "path_line": "Vendor/Whole/Dec23/RotorLeeYang/SU2Rotor.lean:35",
+      "signature": "noncomputable def su2Pair (J : V → V → ℝ) (U : V → SUN 2) : ℝ := ∑ x, ∑ y, if x = y then 0 else J x y / 2 * halfReTr (U x * (U y)⁻¹)"
+     },
+     {
+      "name": "RH.RotorLeeYang.su2Haar",
+      "path_line": "Vendor/Whole/Dec23/RotorLeeYang/SU2Haar.lean:134",
+      "signature": "noncomputable abbrev su2Haar (V : Type) [Fintype V] : Measure (V → SUN 2) := Measure.pi fun _ => sunHaar 2"
+     },
+     {
+      "name": "YMCentre.Toy2D.halfReTr_inv",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/HaarJunction.lean:62",
+      "signature": "theorem halfReTr_inv (U : SUN 2) : halfReTr U⁻¹ = halfReTr U"
+     },
+     {
+      "name": "RH.Stitch2D.cyclic_linkKer",
+      "path_line": "(Y2-05, proposed)",
+      "signature": "RH.TransferOperator.cyclic (sunHaar 2) (linkKer β) (n + 1) = RH.YangMillsTheta.genusZ β 0 n 0"
+     }
+    ],
+    "proposed_lean": "theorem su2Z_cycle {β : ℝ} (hβ : 0 < β) (T : ℕ) [NeZero T] (hT : 3 ≤ T) (E : SUN 2) :\n    RH.RotorLeeYang.su2Z (V := ZMod T) (fun x y => if y = x + 1 ∨ x = y + 1 then β else 0) (fun _ => 0) E =\n      ((RH.YangMillsTheta.genusZ β 0 (T - 1) 0 : ℝ) : ℂ)",
+    "imports": [
+     "Vendor.Whole.Dec23.RotorLeeYang.SU2Rotor",
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusGlue",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap"
+    ],
+    "imports_built": true,
+    "proof_plan": "Field 0 removes the second sum. For T ≥ 3, for each x the y with J x y ≠ 0 are x + 1 and x − 1, distinct and ≠ x; reindex the x − 1 half by t ↦ t + 1 and use halfReTr_inv, so su2Pair = Σ_t β·halfReTr (U t * (U (t+1))⁻¹). Complex.exp of a real = ofReal of Real.exp, Real.exp_sum gives ∏_t plaqWeight β (U t * (U (t+1))⁻¹) = ∏_t linkKer β (U t, U (t+1)); integral_ofReal; su2Haar (ZMod T) is the measure of cyclic; cyclic_linkKer with T = (T − 1) + 1.",
+    "size": "short",
+    "already_searched": "grep -rn 'genusZ|disc β|YangMillsTheta' over Vendor/Whole/Dec23/RotorLeeYang and RotorGap: none; grep 'cycle' in RotorLeeYang: none; RotorLeeYang.plaquette_real (SU2Rotor.lean:226) is its only tie to Toy2D (Zβ).",
+    "value": "Three constructions as one number: the SU(2) rotor chain of RotorLeeYang (Lee–Yang zeros, exponential decay, Hecke couplings), the trace of the one-link transfer operator, and SU(2) Yang–Mills on the sphere. The rotor theorems then speak about 2D Yang–Mills on S² with a field on the links."
+   },
+   "check": {
+    "id": "Y2-06",
+    "verdict": "keep",
+    "reason": "(c) It is true for T ≥ 3: x+1 ≠ x-1 and both differ from x, so su2Pair = Σ_x β/2 [hRT(U_x U_{x+1}⁻¹) + hRT(U_x U_{x-1}⁻¹)]. Reindexing and halfReTr_inv give Σ_t β·hRT(U_t U_{t+1}⁻¹). Then exp of that is ∏ plaqWeight β = ∏ linkKer. su2Haar (ZMod T) is definitionally the measure of cyclic, and integral_ofReal closes the real-to-complex step. For T = 2 the 'or' coupling counts the bond once while cyclic counts it twice, so hT : 3 ≤ T is needed and is present. (b) su2Z needs [Fintype V] [DecidableEq V]; ZMod T has both under [NeZero T]. (a) RotorLeeYang has no ZMod T chain and no GenusGlue tie (plaquette_real is its only Toy2D link). (d) SU2Rotor does not import RotorGap."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-07",
+    "title": "OneBox flux sectors in 2D: Twist instances for the one-link and slice kernels; the twisted trace is the 't Hooft-twisted sphere/torus",
+    "kind": "join",
+    "joins": "Dec23 OneBox.Flux (Twist, tw, sec, spectral_sec; built for the 4D box defect) with Toy2D's twisted torus (torusZ … 1) and GenusGlue's twisted sphere (genusZ … 1)",
+    "uses": [
+     {
+      "name": "RH.OneBox.Twist",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:37",
+      "signature": "structure Twist (K : C(X × X, ℝ)) where κ : X ≃ᵐ X; cont : Continuous κ; invol : ∀ x, κ (κ x) = x; mp : MeasurePreserving κ μ μ; inv : ∀ x y, K (κ x, κ y) = K (x, y)"
+     },
+     {
+      "name": "RH.OneBox.Twist.tw",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:70",
+      "signature": "noncomputable def tw (n : ℕ) : ℝ := ∫ x, iter μ K (n - 1) (x, τ.κ x) ∂μ"
+     },
+     {
+      "name": "RH.OneBox.Twist.sec_eq",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:135",
+      "signature": "theorem sec_eq {s : ℝ} (hs : s * s = 1) (n : ℕ) : τ.sec s n = (trZ μ K n + s * τ.tw n) / 2"
+     },
+     {
+      "name": "RH.OneBox.Twist.spectral_sec",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:234",
+      "signature": "theorem spectral_sec (hK : ∀ x y, K (x, y) = K (y, x)) (hpos : ∀ f : L2 μ, 0 ≤ inner ℝ f (kerOp μ K f)) {s : ℝ} (hs : s * s = 1) : Spectral (τ.sec s)"
+     },
+     {
+      "name": "RH.OneBox.trZ_eq_cyclic",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Flux.lean:50",
+      "signature": "theorem trZ_eq_cyclic (K : C(X × X, ℝ)) (n : ℕ) [NeZero n] : trZ μ K n = cyclic μ K n"
+     },
+     {
+      "name": "YMCentre.Toy2D.chiK_negOne_mul",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharExpansion.lean:82",
+      "signature": "theorem chiK_negOne_mul (k : ℕ) (U : SUN 2) : chiK k (negOne * U) = (-1) ^ k * chiK k U"
+     },
+     {
+      "name": "YMIRBasin.ConcreteHaar.negOne",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMIRBasin/ConcreteHaarSU2.lean:58",
+      "signature": "def negOne : SUN 2 := ⟨-1, neg_one_mem⟩"
+     }
+    ],
+    "proposed_lean": "noncomputable def linkTwist (β : ℝ) : RH.OneBox.Twist (sunHaar 2) (linkKer β) -- κ := MeasurableEquiv.mulLeft negOne\n\ntheorem linkTwist_tw {β : ℝ} (hβ : 0 < β) (n : ℕ) :\n    (linkTwist β).tw (n + 1) = RH.YangMillsTheta.genusZ β 0 n 1\n\ntheorem sphere_sectors_spectral {β : ℝ} (hβ : 0 < β) {s : ℝ} (hs : s * s = 1) :\n    RH.OneBox.Spectral ((linkTwist β).sec s)\n\nnoncomputable def sliceTwist (m : ℕ) (β : ℝ) : RH.OneBox.Twist (sliceHaar (m + 1)) (sliceKer (m + 1) β)\n  -- κ multiplies the link at Fin.last m by negOne\n\ntheorem sliceTwist_tw {β : ℝ} (hβ : 0 < β) (m n : ℕ) : (sliceTwist m β).tw (n + 1) = torusZ m n β 1\n\ntheorem torus_sec_eq {β : ℝ} (hβ : 0 < β) (m n : ℕ) {s : ℝ} (hs : s * s = 1) :\n    (sliceTwist m β).sec s (n + 1) = (torusZ m n β 0 + s * torusZ m n β 1) / 2",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.Flux",
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusGlue",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap"
+    ],
+    "imports_built": true,
+    "proof_plan": "linkKer (−x, −y) = plaqWeight β (x * y⁻¹) (negOne central, negOne * negOne = 1); measurePreserving_mul_left; tw (n+1) = ∫ iter n (x, −x) = disc β n (x * (−x)⁻¹) = disc β n negOne = genusZ β 0 n 1 by iter_linkKer (Y2-05). Slice: holonomy of the flipped slice is negOne * holonomy (centrality), so iter_sliceKer (Y2-03) and chiK_negOne_mul give Σ_k (−1)^k (κ_k Z_β)^A = torusZ m n β 1 (torusZ_hasSum with tw = 1). torus_sec_eq: sec_eq + trZ_eq_cyclic + torusZ_eq_cyclic. spectral_sec with sliceKer_symm / plaqWeight_inv and positivity (series of Y2-01, or linkKer_nonneg).",
+    "size": "short",
+    "already_searched": "grep -rn 'Twist' in Vendor: only OneBox (BoxFlux.kernelTwist/boxTwist, FluxThree); no 2D instance; grep 'genusZ β 0' none.",
+    "value": "OneBox's electric-flux sectors, built to bound the 4D box defect, are exact in 2D: the no-flux sector of the torus is (Z[0] + Z[1])/2 (the SO(3) torus, Y2-15) and the flux sector (Z[0] − Z[1])/2; OneBox.double_le and sec_double_le can be checked against closed forms, and the twisted sphere enters the same machinery."
+   },
+   "check": {
+    "id": "Y2-07",
+    "verdict": "keep",
+    "reason": "(b) Twist is `Twist μ K` with μ explicit (Flux.lean:37, X : Type, probability measure); tw n integrates iter (n-1), so tw (n+1) integrates iter n. κ must be the YMIRBasin negOne used by genusZ and chiK_negOne_mul, not RH.OneBox.negOne (see Y2-21). (c) It is true. linkKer is invariant under left multiplication of both arguments by negOne (central, its own inverse), and tw(n+1) = disc β n negOne⁻¹ = genusZ β 0 n 1. For the slice, flipping the last link of both s and s' leaves every plaquette unchanged (negOne central) and sends hol to negOne·hol, so tw = Σ(-1)^k(κZ)^A = torusZ m n β 1 by torusZ_hasSum at tw = 1. torus_sec_eq then follows from sec_eq, trZ_eq_cyclic and Y2-03. The proposed defs have no bodies yet: κ := MeasurableEquiv.mulLeft YMIRBasin.ConcreteHaar.negOne, mp := measurePreserving_mul_left. (a) Seth's unbuilt intake CentreDecay.lean (intake/raw/plans_2026-12-18/seth_wilson_notes/ym_branch_a85548f47b/lean/src/YMCentre/Toy2D/CentreDecay.lean) has torus electric-flux sector bounds (torusZe). It imports the missing YMCentre.Toy2D.CentreStrict and is not in the tree."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-19",
+    "title": "Power sums identify the spectrum; the exact ratio cHat β 1 of the SU(2) one-link operator on all of L²(SU(2)) from the sphere trace (Peter–Weyl multiplicities without Peter–Weyl)",
+    "kind": "join",
+    "joins": "Y2-05's trace identity (TransferOperator.hasSum_eigenvalues + GenusGlue.genusZ_hasSum at g = 0) with KernelChain.hasRatio_of_eigen",
+    "uses": [
+     {
+      "name": "RH.TransferOperator.hasRatio_of_eigen",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/KernelChain.lean:195",
+      "signature": "theorem hasRatio_of_eigen {T : H →L[ℝ] H} (hc : IsCompactOperator T) (hs : (T : H →ₗ[ℝ] H).IsSymmetric) (hpos : ∀ f, 0 ≤ inner ℝ f (T f)) {lam r₀ r : ℝ} {Ω : H} (hl : 0 < lam) (hr₀ : r₀ < 1) (hr : 0 ≤ r) (hΩ : ‖Ω‖ = 1) (hT : T Ω = lam • Ω) (hf : ∀ f, inner ℝ Ω f = 0 → ‖T f‖ ≤ r₀ * lam * ‖f‖) (h : ∀ (κ : ℝ) (η : H), 0 < κ → ‖η‖ = 1 → T η = κ • η → inner ℝ Ω η = 0 → κ ≤ r * lam) : HasRatio T r"
+     },
+     {
+      "name": "RH.YangMillsTheta.genusZ_hasSum",
+      "path_line": "Vendor/Whole/Dec22/YangMillsTheta/GenusGlue.lean:231",
+      "signature": "(as in Y2-05)"
+     },
+     {
+      "name": "RH.OneBox.exists_top (pattern)",
+      "path_line": "Vendor/Whole/Dec23/OneBox/Doubling.lean:74",
+      "signature": "theorem exists_top {lam : ι → ℝ} (h0 : ∀ i, 0 ≤ lam i) {n : ℕ} (hn : n ≠ 0) {A B u : ℝ} (hA : HasSum (fun i => lam i ^ n) A) (hB : HasSum (fun i => lam i ^ (2 * n)) B) (hpos : 0 < A) (hu : u < 1 / 2) (hP : 1 - u ≤ B / A ^ 2) : ∃ i₀, 0 < lam i₀ ∧ ∀ i, i ≠ i₀ → lam i ^ n ≤ u / (1 - u) * lam i₀ ^ n"
+     },
+     {
+      "name": "RH.Stitch2D.sphere_spectrum",
+      "path_line": "(Y2-05, proposed)",
+      "signature": "∃ ι e lam, (∀ i, kerOp (sunHaar 2) (linkKer β) (e i) = lam i • e i) ∧ ∀ n, HasSum (fun i => lam i ^ (n + 2)) (genusZ β 0 (n + 1) 0)"
+     }
+    ],
+    "proposed_lean": "theorem card_eq_of_powerSum {ι κ : Type*} {lam : ι → ℝ} {mu : κ → ℝ} (hl : ∀ i, 0 ≤ lam i) (hm : ∀ k, 0 ≤ mu k)\n    (h : ∀ T : ℕ, 2 ≤ T → ∃ S, HasSum (fun i => lam i ^ T) S ∧ HasSum (fun k => mu k ^ T) S) {c : ℝ} (hc : 0 < c) :\n    Nat.card {i // lam i = c} = Nat.card {k // mu k = c}\n\ntheorem linkKer_hasRatio_exact {β : ℝ} (hβ : 0 < β) :\n    RH.TransferOperator.HasRatio (RH.TransferOperator.kerOp (sunHaar 2) (linkKer β)) (YMCentre.Toy2D.cHat β 1)",
+    "imports": [
+     "Vendor.Whole.Dec22.YangMillsTheta.GenusGlue",
+     "Vendor.Whole.Dec23.TransferOperator.LatticeGap",
+     "Vendor.Whole.Dec23.TransferOperator.KernelChain"
+    ],
+    "imports_built": true,
+    "proof_plan": "Largest value first: c_max = lim_T (Σ λ^T)^{1/T}, its multiplicity = lim_T Σ λ^T / c_max^T (finite by summability); remove it from both families and recurse over the finitely many values above any ε. Apply with mu on Σ k, Fin ((k+1)^2) taking κ_k Z_β (genusZ_hasSum at g = 0 times Z_β^T), using sphere_spectrum and linkKer_nonneg (eigenvalues ≥ 0): the top Z_β is simple and every other eigenvalue is ≤ κ_1 Z_β (κ_k ≤ κ_1 as in Y2-02). Conclude with hasRatio_of_eigen (kerOp_compact, kerOp_symm, Ω = cls 1, r₀ from linkKer_hasRatio).",
+    "size": "substantial",
+    "already_searched": "grep -rln 'Peter.Weyl|PeterWeyl' over all *.lean: only Toy2D/CharComplete docstring and ym_gap's RepLetter/ClassHolonomy (Ports/OpenaiYm/YmGapWick), both saying completeness is not proved; no power-sum uniqueness lemma found (grep 'powerSum|power_sum' none in Vendor).",
+    "value": "The exact spectrum of the one-link SU(2) transfer operator on all of L²(SU(2)) from the sphere's trace, the statement ym_gap's RepLetter.lean says needs Peter–Weyl. The same lemma on Y2-03 gives the full 2D slice spectrum independently of Y2-02."
+   },
+   "check": {
+    "id": "Y2-19",
+    "verdict": "keep",
+    "reason": "(c) Both statements are true. Power sums for all T ≥ 2 determine the finite multiplicity of every positive value c, which is finite by summability; c > 0 is required and is present. The one-link spectrum is κ_kZ_β with multiplicity (k+1)². This matches genusZ_hasSum at g = 0, since Σ_k (k+1)²(κ_kZ)^{n+1} = genusZ β 0 n 0, against sphere_spectrum at n+2. Z_β is simple because κ_k < 1 for k ≥ 1, and the rest are ≤ κ_1Z_β, so HasRatio … (cHat β 1) holds. Proof gap: hasRatio_of_eigen needs hf for the same Ω, but exists_hasRatio's Ω is not shown to be cls 1. Derive hf directly, or show the top eigenvector is ±cls 1. (a) There is no power-sum uniqueness lemma in the tree."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-21",
+    "title": "Three definitions of −1 ∈ SU(2) are one: RH.OneBox.negOne = YMIRBasin.ConcreteHaar.negOne = RH.ColourGlue.centre 2",
+    "kind": "identification",
+    "joins": "OneBox flux sectors (BoxFlux.negOne, boxDefect_two), Toy2D/GenusGlue/FluxSum 't Hooft flux (YMIRBasin negOne), CubeGlue.Colour N-ality (centre)",
+    "uses": [
+     {
+      "name": "RH.OneBox.negOne",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:292",
+      "signature": "def negOne : SUN 2 := ⟨-1, Matrix.mem_specialUnitaryGroup_iff.2 ⟨Matrix.mem_unitaryGroup_iff.2 (by simp), by rw [Matrix.det_neg]; simp⟩⟩"
+     },
+     {
+      "name": "YMIRBasin.ConcreteHaar.negOne",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMIRBasin/ConcreteHaarSU2.lean:58",
+      "signature": "def negOne : SUN 2 := ⟨-1, neg_one_mem⟩"
+     },
+     {
+      "name": "RH.ColourGlue.centre",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:195",
+      "signature": "def centre (N : ℕ) [NeZero N] : SUN N := ⟨root N • 1, ...⟩"
+     },
+     {
+      "name": "RH.ColourGlue.root",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:188",
+      "signature": "def root (N : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / N)"
+     }
+    ],
+    "proposed_lean": "theorem oneBox_negOne : RH.OneBox.negOne = YMIRBasin.ConcreteHaar.negOne := Subtype.ext rfl\n\ntheorem centre_two : RH.ColourGlue.centre 2 = YMIRBasin.ConcreteHaar.negOne",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec23.CubeGlue.Colour"
+    ],
+    "imports_built": true,
+    "proof_plan": "Both negOne are ⟨-1, _⟩ (Subtype.ext; rfl or ext/simp on the matrix). centre_two: root 2 = exp(πi) = −1 (Complex.exp_pi_mul_I after 2π i/2 = π i), (−1) • 1 = −1, Subtype.ext.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'def negOne' over Vendor and Ports: BoxFlux.lean:292, ConcreteHaarSU2.lean:58, and unrelated FLT ones; no equality between them; CubeGlue/FluxSum opens YMIRBasin negOne, OneBox uses its own.",
+    "value": "Lets the 4D OneBox flux sector (boxDefect_two, fluxFrac) and the 2D 't Hooft-twisted torus/sphere (Y2-07, Y2-15) and the colour centre be stated with one element; a prerequisite for comparing the 2D and 4D flux sectors."
+   },
+   "check": {
+    "id": "Y2-21",
+    "verdict": "keep",
+    "reason": "(c) It is true. Both negOne have underlying matrix -1, so Subtype.ext rfl (or rfl) works. root 2 = exp(2πi/2) = exp(πi) = -1, so centre 2 = ⟨(-1)•1, _⟩ = negOne. (b) YMIRBasin.ConcreteHaar.negOne is in scope through Colour → CubeFlux → GenusGlue → Toy2D. (a) There is no equality between them anywhere (grep 'centre 2', OneBox.negOne)."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y2-22",
+    "title": "CubeGlue's quark flux for N = 2 is Toy2D's spin-½ character: (quark 2).char U = chiK 1 U",
+    "kind": "identification",
+    "joins": "CubeGlue.Colour (SU(N) colour flux) with Toy2D (SU(2) characters chiK)",
+    "uses": [
+     {
+      "name": "RH.ColourGlue.quark",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:309",
+      "signature": "def quark (N : ℕ) [NeZero N] : Flux N where dim := N; rep := (Matrix.specialUnitaryGroup (Fin N) ℂ).subtype ..."
+     },
+     {
+      "name": "RH.ColourGlue.char_quark",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:324",
+      "signature": "theorem char_quark [NeZero N] (U : SUN N) : (quark N).char U = (U : Matrix (Fin N) (Fin N) ℂ).trace"
+     },
+     {
+      "name": "YMCentre.Toy2D.exists_conj_cartan",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/SU2Diag.lean:73",
+      "signature": "theorem exists_conj_cartan (A : SUN 2) : ∃ (P : SUN 2) (θ : ℝ), A = P * cartan θ * P⁻¹"
+     },
+     {
+      "name": "YMCentre.Toy2D.halfReTr_cartan",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/SU2Diag.lean:52",
+      "signature": "theorem halfReTr_cartan (θ : ℝ) : halfReTr (cartan θ) = Real.cos θ"
+     },
+     {
+      "name": "YMCentre.Toy2D.chiK",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/HaarJunction.lean:32",
+      "signature": "def chiK (k : ℕ) (U : SUN 2) : ℝ := (Polynomial.Chebyshev.U ℝ (k : ℤ)).eval (halfReTr U)"
+     }
+    ],
+    "proposed_lean": "theorem char_quark_two (U : SUN 2) :\n    (RH.ColourGlue.quark 2).char U = ((YMCentre.Toy2D.chiK 1 U : ℝ) : ℂ)",
+    "imports": [
+     "Vendor.Whole.Dec23.CubeGlue.Colour",
+     "Vendor.Whole.Dec18.SethWilsonNotes.Seth.YMCentre.Toy2D.SU2Diag"
+    ],
+    "imports_built": true,
+    "proof_plan": "char_quark; trace is conjugation invariant (Matrix.trace_mul_comm) and trace (cartan θ) = e^{iθ} + e^{−iθ} = 2 cos θ (exists_conj_cartan); chiK 1 U = U_1(halfReTr U) = 2 halfReTr U = 2 cos θ (halfReTr_cartan, halfReTr_conj).",
+    "size": "short",
+    "already_searched": "grep -rn 'chiK' in Dec23/CubeGlue/Colour*.lean: none; Colour and Toy2D share no theorem.",
+    "value": "The SU(N) and SU(2) gluing calculi agree at N = 2 (glue_same for quark 2 is chiK_glue at k = 1), so the colour results (meson, no_diquark, baryon at N = 3) and the SU(2) flux results (cube_flux, genusZ) sit in one framework."
+   },
+   "check": {
+    "id": "Y2-22",
+    "verdict": "keep",
+    "reason": "(c) It is true. char_quark gives trace U. For U ∈ SU(2), tr U = a + ā is real, and chiK 1 U = U_1(halfReTr U) = 2·halfReTr U = Re tr U. The proof can use the explicit form or exists_conj_cartan with halfReTr_cartan. (a) No theorem relates RH.ColourGlue chars to chiK (CubeFlux, FluxSum and ColourSum use chiK only for SU(2) lattice faces). (d) The olean exists; [NeZero 2] is an instance."
+   },
+   "slice": "Y2-2d-surfaces"
+  },
+  {
+   "candidate": {
+    "id": "Y1-14",
+    "title": "Dictionary of duplicate definitions: −1 ∈ SU(2) three times, ω = e^{2πi/3} twice, plaq 2 against halfReTr and plaqWeight, quark 2 against chiK 1",
+    "kind": "identification",
+    "joins": "RH.OneBox.negOne, YMIRBasin.ConcreteHaar.negOne and RH.ColourGlue.centre 2. RH.ColourGlue.root 3 and RH.HeckeGauge.centreSU3. RH.TransferOperator.plaq 2 with YMCentre.Compactified.halfReTr and YMCentre.Toy2D.plaqWeight. RH.ColourGlue.quark 2 with YMCentre.Toy2D.chiK 1.",
+    "uses": [
+     {
+      "name": "RH.OneBox.negOne",
+      "path_line": "Vendor/Whole/Dec23/OneBox/BoxFlux.lean:292",
+      "signature": "def negOne : SUN 2 := ⟨-1, Matrix.mem_specialUnitaryGroup_iff.2 ⟨Matrix.mem_unitaryGroup_iff.2 (by simp), by rw [Matrix.det_neg]; simp⟩⟩"
+     },
+     {
+      "name": "YMIRBasin.ConcreteHaar.negOne",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMIRBasin/ConcreteHaarSU2.lean:58",
+      "signature": "def negOne : SUN 2 := ⟨-1, neg_one_mem⟩"
+     },
+     {
+      "name": "RH.ColourGlue.root",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:188",
+      "signature": "def root (N : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / N)"
+     },
+     {
+      "name": "RH.HeckeGauge.centreSU3",
+      "path_line": "Vendor/Whole/Dec14/HeckeGauge/HeckeGauge.lean:799",
+      "signature": "noncomputable def centreSU3 : ℂ := Complex.exp (2 * π * Complex.I / 3)"
+     },
+     {
+      "name": "RH.TransferOperator.plaq",
+      "path_line": "Vendor/Whole/Dec23/TransferOperator/SliceKernel.lean:51",
+      "signature": "noncomputable def plaq (N : ℕ) (g : SUN N) : ℝ := 1 - (Matrix.trace (g : Matrix (Fin N) (Fin N) ℂ)).re / (N : ℝ)"
+     },
+     {
+      "name": "YMCentre.Compactified.halfReTr",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Compactified/Basic.lean:27",
+      "signature": "def halfReTr (U : SUN 2) : ℝ := (Matrix.trace (U : Matrix (Fin 2) (Fin 2) ℂ)).re / 2"
+     },
+     {
+      "name": "YMCentre.Toy2D.plaqWeight",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/HaarJunction.lean:35",
+      "signature": "def plaqWeight (β : ℝ) (U : SUN 2) : ℝ := Real.exp (β * halfReTr U)"
+     },
+     {
+      "name": "RH.ColourGlue.char_quark",
+      "path_line": "Vendor/Whole/Dec23/CubeGlue/Colour.lean:324",
+      "signature": "theorem char_quark [NeZero N] (U : SUN N) : (quark N).char U = (U : Matrix (Fin N) (Fin N) ℂ).trace := rfl"
+     },
+     {
+      "name": "YMIRBasin.ConcreteHaar.im_trace",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMIRBasin/ConcreteHaarSU2.lean:135",
+      "signature": "theorem im_trace (U : SUN 2) : (Matrix.trace (U : Matrix (Fin 2) (Fin 2) ℂ)).im = 0"
+     },
+     {
+      "name": "YMCentre.Toy2D.two_halfReTr_mul_chiK_zero",
+      "path_line": "Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/CharExpansion.lean:103",
+      "signature": "theorem two_halfReTr_mul_chiK_zero (U : SUN 2) : 2 * halfReTr U * chiK 0 U = chiK 1 U"
+     },
+     {
+      "name": "RH.HeckeGauge.zero_triality",
+      "path_line": "Vendor/Whole/Dec14/HeckeGauge/HeckeGauge.lean:823",
+      "signature": "theorem zero_triality {α : Type*} [MeasurableSpace α] {μ : Measure α} (T : α ≃ᵐ α) (hT : MeasurePreserving T μ μ) {w χ : α → ℂ} {t : ℕ} (ht : ¬ 3 ∣ t) (hw : ∀ x, w (T x) = w x) (hχ : ∀ x, χ (T x) = centreSU3 ^ t * χ x) : ∫ x, χ x * w x ∂μ = 0"
+     }
+    ],
+    "proposed_lean": "theorem negOne_eq : RH.OneBox.negOne = YMIRBasin.ConcreteHaar.negOne := rfl\ntheorem centre_two : RH.ColourGlue.centre 2 = RH.OneBox.negOne\ntheorem root_three : RH.ColourGlue.root 3 = RH.HeckeGauge.centreSU3\ntheorem plaq_two (g : SUN 2) : RH.TransferOperator.plaq 2 g = 1 - YMCentre.Compactified.halfReTr g\ntheorem exp_neg_plaq_two (β : ℝ) (g : SUN 2) : Real.exp (-(β * RH.TransferOperator.plaq 2 g)) = Real.exp (-β) * YMCentre.Toy2D.plaqWeight β g\ntheorem quark_two_char (U : SUN 2) : (RH.ColourGlue.quark 2).char U = (YMCentre.Toy2D.chiK 1 U : ℂ)\ntheorem quark_two_bar (U : SUN 2) : (RH.ColourGlue.quark 2).bar.char U = (RH.ColourGlue.quark 2).char U",
+    "imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec23.CubeGlue.Tetracode",
+     "Vendor.Whole.Dec23.CubeGlue.FluxSum",
+     "Vendor.Whole.Dec23.TransferOperator.SliceKernel"
+    ],
+    "imports_built": true,
+    "proof_plan": "negOne_eq: rfl by proof irrelevance (both ⟨-1, _⟩). centre_two: Subtype.ext, root 2 = exp(πI) = −1 (rewrite 2πI/2 = πI, Complex.exp_pi_mul_I), neg_one_smul. root_three: unfold, then norm_num [Nat.cast_ofNat]. plaq_two: unfold plaq halfReTr and norm_num. exp_neg_plaq_two: plaqWeight, plaq_two, ← Real.exp_add, ring_nf. quark_two_char: char_quark, Complex.ext with im_trace, and chiK 1 = 2·halfReTr (two_halfReTr_mul_chiK_zero with chiK 0 = 1). quark_two_bar: char_bar (Colour.lean:75), trace_inv (ColourSum.lean:51), conj of a real trace. Use fully qualified names: RH.OneBox.plaq_le_two and RH.TransferOperator.plaq_le_two both exist.",
+    "size": "mechanical",
+    "already_searched": "grep -rn 'centreSU3.*root|root 3.*centreSU3|centre 2|centre_two|root_three' over Vendor/**/*.lean: only unrelated GoldenResidue.root_three. FluxSum uses ConcreteHaar.negOne and BoxFlux defines its own; no lemma relates them. No lemma relates plaq to halfReTr or plaqWeight, or quark 2 to chiK.",
+    "value": "Bookkeeping that lets the SU(2) theorems of the three sessions (OneBox flux split, CubeGlue flux sum, Toy2D characters, HeckeGauge triality) rewrite into each other. It also gives HeckeGauge.zero_triality as a second proof route to ColourGlue.neutral at N = 3."
+   },
+   "check": {
+    "id": "Y1-14",
+    "verdict": "fix",
+    "reason": "Part of it is already proved, and the imports are wrong. plaq_two exists as RH.RotorLeeYang.plaq_eq : plaq 2 g = 1 − halfReTr g (Vendor/Whole/Dec23/RotorLeeYang/SU2Rotor.lean:246); the reviewer's grep missed it. The rest is true and new. negOne_eq is rfl, since both are ⟨-1, _⟩. root 2 = exp(πI) = −1. root 3 = centreSU3 by Nat.cast_ofNat. chiK 1 = 2·halfReTr = Re tr, and im_trace gives the rest. bar.char U = char U⁻¹ = conj(tr U), which is real. Import defects: root_three needs Vendor.Whole.Dec14.HeckeGauge.HeckeGauge, which is not listed. trace_inv (ColourSum.lean:48) is not reached by Tetracode or FluxSum. Tetracode itself is not needed. SliceKernel comes through BoxFlux.",
+    "corrected_lean": "theorem negOne_eq : RH.OneBox.negOne = YMIRBasin.ConcreteHaar.negOne\ntheorem centre_two : RH.ColourGlue.centre 2 = RH.OneBox.negOne\ntheorem root_three : RH.ColourGlue.root 3 = RH.HeckeGauge.centreSU3\n-- `RH.TransferOperator.plaq 2 g = 1 - halfReTr g` is already `RH.RotorLeeYang.plaq_eq` (SU2Rotor.lean:246): not restated\ntheorem exp_neg_plaq_two (β : ℝ) (g : StatementsV3.SUN 2) :\n    Real.exp (-(β * RH.TransferOperator.plaq 2 g)) = Real.exp (-β) * YMCentre.Toy2D.plaqWeight β g\ntheorem quark_two_char (U : StatementsV3.SUN 2) : (RH.ColourGlue.quark 2).char U = (YMCentre.Toy2D.chiK 1 U : ℂ)\ntheorem quark_two_bar (U : StatementsV3.SUN 2) : (RH.ColourGlue.quark 2).bar.char U = (RH.ColourGlue.quark 2).char U",
+    "corrected_imports": [
+     "Vendor.Whole.Dec23.OneBox.BoxFlux",
+     "Vendor.Whole.Dec23.CubeGlue.ColourSum",
+     "Vendor.Whole.Dec14.HeckeGauge.HeckeGauge"
+    ]
+   },
+   "slice": "Y1-4d-lattice"
+  }
+ ],
+ "checker_missed_notes": {}
+}
