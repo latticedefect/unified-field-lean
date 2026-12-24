@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec23.CubeGlue.ColourSum
+import Vendor.Whole.Dec23.CubeGlue.LatticeCode
 
 -- CubeFlux
 #print axioms RH.CubeGlue.setLink_self
@@ -134,3 +134,59 @@ import Vendor.Whole.Dec23.CubeGlue.ColourSum
 #print axioms RH.ColourGlue.line_turn
 #print axioms RH.ColourGlue.prod_zpow_sum
 #print axioms RH.ColourGlue.colour_conserved
+
+-- LatticeCode
+#print axioms RH.CubeGlue.shift_eq_iff
+#print axioms RH.CubeGlue.back_self
+#print axioms RH.CubeGlue.back_ne
+#print axioms RH.CubeGlue.back_shift
+#print axioms RH.CubeGlue.alt_of_lt
+#print axioms RH.CubeGlue.alt_self
+#print axioms RH.CubeGlue.alt_swap
+#print axioms RH.CubeGlue.rule_apply
+#print axioms RH.CubeGlue.mem_faceCode
+#print axioms RH.CubeGlue.sum_face
+#print axioms RH.CubeGlue.rule_eq
+#print axioms RH.CubeGlue.mem_faceCode_iff
+#print axioms RH.CubeGlue.sum_turn_one
+#print axioms RH.CubeGlue.cubeWord_mem
+#print axioms RH.CubeGlue.cubes_le
+#print axioms RH.CubeGlue.val_sub_one
+#print axioms RH.CubeGlue.val_neg_one
+#print axioms RH.CubeGlue.val_add_one
+#print axioms RH.CubeGlue.update_back
+#print axioms RH.CubeGlue.back_update_self
+#print axioms RH.CubeGlue.back_update_ne
+#print axioms RH.CubeGlue.later_apply
+#print axioms RH.CubeGlue.later_step
+#print axioms RH.CubeGlue.later_diff
+#print axioms RH.CubeGlue.later_back
+#print axioms RH.CubeGlue.later_neg_swap
+#print axioms RH.CubeGlue.lift3_swap
+#print axioms RH.CubeGlue.lift3_swap'
+#print axioms RH.CubeGlue.lift3_rep
+#print axioms RH.CubeGlue.slide_swap
+#print axioms RH.CubeGlue.div_lift3_left
+#print axioms RH.CubeGlue.div_lift3
+#print axioms RH.CubeGlue.fill_mem
+#print axioms RH.CubeGlue.slideWord_sub_mem
+#print axioms RH.CubeGlue.slideWord_mem
+#print axioms RH.CubeGlue.slideWord_apply
+#print axioms RH.CubeGlue.flat_slideWord
+#print axioms RH.CubeGlue.Flat.slideWord
+#print axioms RH.CubeGlue.planeWord_mem
+#print axioms RH.CubeGlue.wrap_apply
+#print axioms RH.CubeGlue.wrap_one
+#print axioms RH.CubeGlue.wrap_cube
+#print axioms RH.CubeGlue.wrap_cubes
+#print axioms RH.CubeGlue.wrap_plane
+#print axioms RH.CubeGlue.flat_eq
+#print axioms RH.CubeGlue.codeword_decomp
+#print axioms RH.CubeGlue.planes_free
+#print axioms RH.CubeGlue.faceCode_eq
+#print axioms RH.CubeGlue.card_pair
+#print axioms RH.CubeGlue.mem_cubes_iff
+#print axioms RH.CubeGlue.cubeWord_weight
+#print axioms RH.CubeGlue.colour_codeword
+#print axioms RH.CubeGlue.flux_codeword
+#print axioms RH.CubeGlue.colour_pattern

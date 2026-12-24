@@ -1,0 +1,4 @@
+L=2 mod 2: faces 96, words 3L^4+3 = 51, cubes obey the rule True, spanned by cubes 45, left over 6, cube weight {6}, plane weight 4
+L=2 mod 3: faces 96, words 3L^4+3 = 51, cubes obey the rule True, spanned by cubes 45, left over 6, cube weight {6}, plane weight 4
+L=3 mod 2: faces 486, words 3L^4+3 = 246, cubes obey the rule True, spanned by cubes 240, left over 6, cube weight {6}, plane weight 9
+L=3 mod 3: faces 486, words 3L^4+3 = 246, cubes obey the rule True, spanned by cubes 240, left over 6, cube weight {6}, plane weight 9
