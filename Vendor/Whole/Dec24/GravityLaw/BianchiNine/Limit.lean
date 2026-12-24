@@ -30,7 +30,8 @@ open scoped BigOperators Topology
 
 /-! ## 1. Billiards -/
 
-/-- A billiard path in the cone `Bᵢ ≥ 0` with null velocities, reflected in the three curvature walls. -/
+/-- A path in the cone `Bᵢ ≥ 0` that moves with null velocity where all `Bᵢ > 0` and is reflected where exactly one vanishes. The velocity
+may be `0`, and nothing is said where two `Bᵢ` vanish; `ConeBilliard` is the path in volume time, for which both are determined. -/
 structure IsBilliard (B : Fin 3 → ℝ → ℝ) : Prop where
   nonneg : ∀ τ, 0 ≤ τ → ∀ i, 0 ≤ B i τ
   lipschitz : ∃ K, ∀ s, 0 ≤ s → ∀ t, 0 ≤ t → ∀ i, |B i t - B i s| ≤ K * |t - s|

@@ -13,7 +13,7 @@ import Mathlib.Topology.Sequences
 * `flow_approach`: along every sequence of times tending to the singularity, a subsequence of the rescaled solutions converges, uniformly on
   bounded intervals, to a billiard.
 
-On the proof path: it is the statement that vacuum Bianchi IX follows the billiard of its curvature walls.
+On the proof path: these are the compactness and the time of the equations behind the limits in volume time (`Flow.coneBilliard`).
 -/
 
 set_option autoImplicit false

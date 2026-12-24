@@ -9,9 +9,10 @@ import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Shift
   does not depend on the eigenbasis used to define it.
 * `latK_vacuum`: the correlations are the same for every normalised state of lowest energy.
 * `latK_translation`: they are invariant under the translation of the circle by the lattice spacing.
-* `latK_clustering`: `|K(w, e_t w') − K(w, 1) K(1, w')| ≤ e^{−t c (λ_1 − λ_0)} · (bounds of the words)`: at every number of
+* `latK_clustering`: `|K(w, e_t w') − K(w, 1) K(1, w')| ≤ e^{−t c (λ_1 − λ_0)}`: at every number of
   points correlations factorise at large times, at the rate of the energy gap. `latK_clusters`: the limit statement.
-* `latK_time_continuous`: the evolution is continuous at time `0`.
+* `latK_time_continuous`: the evolution is continuous at time `0`. `latK_field_sub_le`: the smeared fields are continuous in the
+  test function.
 
 On the proof path: what the lattice theory with a unique vacuum satisfies exactly, before the limit.
 -/
@@ -142,14 +143,13 @@ theorem heat_shift (c t : ℝ≥0) (F : HN N) :
         rw [e2, e1, map_smul]⟩, map_smul])
   exact congrArg (fun S : HN N →L[ℂ] HN N => S F) h
 
-theorem fieldOp_shift (i : Fin N) (f : ℍ →ᵇ ℝ) (F : HN N) :
-    fieldOp (finRotate N i) f (RN (finRotate N) F) = RN (finRotate N) (fieldOp i f F) := by
+theorem phaseOp_shift {s t : C(Fin N → ℍ, ℝ)} (h : ∀ z, t z = s (z ∘ finRotate N)) (F : HN N) :
+    phaseOp t (RN (finRotate N) F) = RN (finRotate N) (phaseOp s F) := by
   refine Lp.ext ?_
-  have h2 := (mp_perm (finRotate N)).quasiMeasurePreserving.ae (fieldOp_ae i f F)
-  filter_upwards [fieldOp_ae (finRotate N i) f (RN (finRotate N) F), RN_ae (finRotate N) F,
-    RN_ae (finRotate N) (fieldOp i f F), h2] with z a b c d
-  rw [a, b, c, d]
-  rfl
+  have h2 := (mp_perm (finRotate N)).quasiMeasurePreserving.ae (phaseOp_ae s F)
+  filter_upwards [phaseOp_ae t (RN (finRotate N) F), RN_ae (finRotate N) F, RN_ae (finRotate N) (phaseOp s F), h2]
+    with z a b c d
+  rw [a, b, c, d, h]
 
 theorem RN_vac : ∃ c : ℂ, ‖c‖ = 1 ∧ RN (finRotate N) (vac T N hε) = c • vac T N hε := by
   refine vac_unique T N hε ((isGround_iff_ham T N hε _).2 ?_) (by rw [LinearIsometry.norm_map, norm_vac])
@@ -161,72 +161,72 @@ end heat
 
 /-! ## 2. The correlations -/
 
+/-- A letter moved along the circle by `a`. -/
+def Letter.shift {L : ℝ} (a : ℝ) : Letter L → Letter L
+  | Letter.evolve t => Letter.evolve t
+  | Letter.weyl v h => Letter.weyl v (Test.shift a h)
+
 section lattice
 
-variable {κ : Type*} (T : WaveSystem κ) (L : ℝ) (g : ℕ → ℝ)
+variable {κ : Type*} (T : WaveSystem κ) (L : ℝ) (g : ℕ → ℝ) (A : ℕ → ℕ → Obs)
 
 /-- A word applied to any state of the lattice theory. -/
-def wordOn (n : ℕ) (x : HN (n + 1)) : List Letter → HN (n + 1)
+def wordOn (n : ℕ) (x : HN (n + 1)) : List (Letter L) → HN (n + 1)
   | [] => x
   | Letter.evolve t :: w => heat T (n + 1) (epsL_nonneg g n) (scaleL L g n) t (wordOn n x w)
-  | Letter.field y f :: w => fieldOp (site n L y) f.1 (wordOn n x w)
+  | Letter.weyl v h :: w => phaseOp (smear L A n v h) (wordOn n x w)
 
-theorem wordOn_vac (n : ℕ) (w : List Letter) : wordOn T L g n (vac T (n + 1) (epsL_nonneg g n)) w = word T L g n w := by
+theorem wordOn_vac (n : ℕ) (w : List (Letter L)) :
+    wordOn T L g A n (vac T (n + 1) (epsL_nonneg g n)) w = word T L g A n w := by
   induction w with
   | nil => rfl
   | cons a w ih => cases a <;> simp only [wordOn, word, ih]
 
-theorem wordOn_smul (n : ℕ) (c : ℂ) (x : HN (n + 1)) (w : List Letter) :
-    wordOn T L g n (c • x) w = c • wordOn T L g n x w := by
+theorem wordOn_smul (n : ℕ) (c : ℂ) (x : HN (n + 1)) (w : List (Letter L)) :
+    wordOn T L g A n (c • x) w = c • wordOn T L g A n x w := by
   induction w with
   | nil => rfl
   | cons a w ih => cases a <;> simp only [wordOn, ih, map_smul]
 
 /-- **The correlations do not depend on the choice of the vacuum**: they are those of every normalised state of lowest
 energy. -/
-theorem latK_vacuum (n : ℕ) {x : HN (n + 1)} (hx : IsGround T (n + 1) (epsL g n) x) (h1 : ‖x‖ = 1) (w w' : List Letter) :
-    ⟪wordOn T L g n x w, wordOn T L g n x w'⟫_ℂ = latK T L g n w w' := by
+theorem latK_vacuum (n : ℕ) {x : HN (n + 1)} (hx : IsGround T (n + 1) (epsL g n) x) (h1 : ‖x‖ = 1)
+    (w w' : List (Letter L)) : ⟪wordOn T L g A n x w, wordOn T L g A n x w'⟫_ℂ = latK T L g A n w w' := by
   obtain ⟨c, hc, rfl⟩ := vac_unique T (n + 1) (epsL_nonneg g n) hx h1
   rw [wordOn_smul, wordOn_smul, wordOn_vac, wordOn_vac, inner_smul_left, inner_smul_right, ← mul_assoc,
     Complex.conj_mul', hc]
   simp [latK]
 
-/-- A letter moved along the circle by `a`. -/
-def Letter.shift (a : ℝ) : Letter → Letter
-  | Letter.evolve t => Letter.evolve t
-  | Letter.field x f => Letter.field (x + a) f
-
 variable {L}
 
-/-- The next lattice point carries the point of the circle moved by the lattice spacing. -/
-theorem site_shift (n : ℕ) (hL : L ≠ 0) (x : ℝ) : site n L (x + L / (n + 1)) = finRotate (n + 1) (site n L x) := by
+/-- Moving the test function by the lattice spacing is moving the points by one step. -/
+theorem smear_shift (n v : ℕ) (h : Test L) (z : Fin (n + 1) → ℍ) :
+    smear L A n v (Test.shift (L / (n + 1)) h) z = smear L A n v h (z ∘ finRotate (n + 1)) := by
   have hn : ((n : ℝ) + 1) ≠ 0 := by positivity
-  have h : ((n : ℝ) + 1) * (x + L / (n + 1)) / L = ((n : ℝ) + 1) * x / L + 1 := by field_simp
-  have h1 : (site n L (x + L / (n + 1)) : ℕ) = ((⌊((n : ℝ) + 1) * x / L⌋ + 1) % ((n : ℤ) + 1)).toNat := by
-    show (⌊((n : ℝ) + 1) * (x + L / (n + 1)) / L⌋ % ((n : ℤ) + 1)).toNat = _
-    rw [h, Int.floor_add_one]
-  set m := ⌊((n : ℝ) + 1) * x / L⌋ with hm
-  have hs : (site n L x : ℕ) = (m % ((n : ℤ) + 1)).toNat := rfl
-  have r0 := Int.emod_nonneg m (show ((n : ℤ) + 1) ≠ 0 by omega)
-  have r1 := Int.emod_lt_of_pos m (show 0 < ((n : ℤ) + 1) by omega)
-  have r2 : (m + 1) % ((n : ℤ) + 1) = (m % ((n : ℤ) + 1) + 1) % ((n : ℤ) + 1) := by rw [Int.emod_add_emod]
-  rw [Fin.ext_iff, h1, coe_finRotate, r2]
-  by_cases hl : site n L x = Fin.last n
-  · have h2 : m % ((n : ℤ) + 1) = n := by
-      have h3 := congrArg Fin.val hl
-      rw [hs, Fin.val_last] at h3
-      omega
-    rw [if_pos hl, h2, Int.emod_self]; rfl
-  · have h2 : m % ((n : ℤ) + 1) ≠ n := fun h3 => hl (Fin.ext (by rw [hs, h3, Fin.val_last]; omega))
-    rw [if_neg hl, Int.emod_eq_of_lt (by omega) (by omega), hs]
-    omega
+  rw [smear_apply, smear_apply]
+  refine (Equiv.sum_comp (finRotate (n + 1)) _).symm.trans (Finset.sum_congr rfl fun i _ => ?_)
+  have e : (Test.shift (L / (n + 1)) h).1 ((finRotate (n + 1) i : ℕ) * (L / (n + 1))) = h.1 (i * (L / (n + 1))) := by
+    show h.1 _ = _
+    rw [coe_finRotate]
+    by_cases hl : i = Fin.last n
+    · rw [if_pos hl, hl, Fin.val_last]
+      have := h.2.2 (((0 : ℕ) : ℝ) * (L / (n + 1)) - L / (n + 1))
+      rw [← this]
+      push_cast
+      field_simp
+      ring_nf
+    · rw [if_neg hl]
+      push_cast
+      ring_nf
+  rw [e]
+  rfl
 
 /-- **The correlations are invariant under the translation of the circle by the lattice spacing.** -/
-theorem latK_translation (hL : L ≠ 0) (n : ℕ) (w w' : List Letter) :
-    latK T L g n (w.map (Letter.shift (L / (n + 1)))) (w'.map (Letter.shift (L / (n + 1)))) = latK T L g n w w' := by
+theorem latK_translation (n : ℕ) (w w' : List (Letter L)) :
+    latK T L g A n (w.map (Letter.shift (L / (n + 1)))) (w'.map (Letter.shift (L / (n + 1)))) = latK T L g A n w w' := by
   obtain ⟨c, hc, hv⟩ := RN_vac T (n + 1) (epsL_nonneg g n)
-  have key : ∀ w : List Letter, c • word T L g n (w.map (Letter.shift (L / (n + 1)))) =
-      RN (finRotate (n + 1)) (word T L g n w) := by
+  have key : ∀ w : List (Letter L), c • word T L g A n (w.map (Letter.shift (L / (n + 1)))) =
+      RN (finRotate (n + 1)) (word T L g A n w) := by
     intro w
     induction w with
     | nil => exact hv.symm
@@ -235,53 +235,68 @@ theorem latK_translation (hL : L ≠ 0) (n : ℕ) (w w' : List Letter) :
       | evolve t =>
         simp only [List.map_cons, Letter.shift, word]
         rw [← heat_shift, ← ih, map_smul]
-      | field x f =>
+      | weyl v h =>
         simp only [List.map_cons, Letter.shift, word]
-        rw [← fieldOp_shift, ← ih, map_smul, site_shift n hL]
-  have h : ⟪c • word T L g n (w.map (Letter.shift (L / (n + 1)))), c • word T L g n (w'.map (Letter.shift (L / (n + 1))))⟫_ℂ =
-      latK T L g n w w' := by rw [key, key, LinearIsometry.inner_map_map]; rfl
+        rw [← phaseOp_shift (N := n + 1) (smear_shift A n v h), ← ih, map_smul]
+  have h : ⟪c • word T L g A n (w.map (Letter.shift (L / (n + 1)))), c • word T L g A n (w'.map (Letter.shift (L / (n + 1))))⟫_ℂ =
+      latK T L g A n w w' := by rw [key, key, LinearIsometry.inner_map_map]; rfl
   rw [← h, inner_smul_left, inner_smul_right, ← mul_assoc, Complex.conj_mul', hc]
   simp [latK]
 
 /-- **Correlations factorise at large times at the rate of the energy gap**, at every number of points. -/
-theorem latK_clustering (n : ℕ) (t : ℝ≥0) (w w' : List Letter) :
-    ‖latK T L g n w (Letter.evolve t :: w') - latK T L g n w [] * latK T L g n [] w'‖ ≤
-      Real.exp (-(t * scaleL L g n * (lamN T (n + 1) 1 (epsL g n) - lamN T (n + 1) 0 (epsL g n)))) *
-        (wbound w * wbound w') := by
-  have h1 : latK T L g n w (Letter.evolve t :: w') - latK T L g n w [] * latK T L g n [] w' =
-      ⟪word T L g n w, heat T (n + 1) (epsL_nonneg g n) (scaleL L g n) t (word T L g n w') -
-        ⟪vac T (n + 1) (epsL_nonneg g n), word T L g n w'⟫_ℂ • vac T (n + 1) (epsL_nonneg g n)⟫_ℂ := by
+theorem latK_clustering (n : ℕ) (t : ℝ≥0) (w w' : List (Letter L)) :
+    ‖latK T L g A n w (Letter.evolve t :: w') - latK T L g A n w [] * latK T L g A n [] w'‖ ≤
+      Real.exp (-(t * scaleL L g n * (lamN T (n + 1) 1 (epsL g n) - lamN T (n + 1) 0 (epsL g n)))) := by
+  have h1 : latK T L g A n w (Letter.evolve t :: w') - latK T L g A n w [] * latK T L g A n [] w' =
+      ⟪word T L g A n w, heat T (n + 1) (epsL_nonneg g n) (scaleL L g n) t (word T L g A n w') -
+        ⟪vac T (n + 1) (epsL_nonneg g n), word T L g A n w'⟫_ℂ • vac T (n + 1) (epsL_nonneg g n)⟫_ℂ := by
     rw [inner_sub_right, inner_smul_right, mul_comm]; rfl
   rw [h1]
   refine (norm_inner_le_norm _ _).trans ?_
-  have h2 := heat_gap T (n + 1) (epsL_nonneg g n) (scaleL L g n) t (word T L g n w')
-  have h3 := norm_word_le T L g n w
-  have h4 := norm_word_le T L g n w'
+  have h2 := heat_gap T (n + 1) (epsL_nonneg g n) (scaleL L g n) t (word T L g A n w')
+  have h3 := norm_word_le T L g A n w
+  have h4 := norm_word_le T L g A n w'
   have h5 := Real.exp_pos (-(t * scaleL L g n * (lamN T (n + 1) 1 (epsL g n) - lamN T (n + 1) 0 (epsL g n))))
-  calc _ ≤ wbound w * (Real.exp (-(t * scaleL L g n * (lamN T (n + 1) 1 (epsL g n) - lamN T (n + 1) 0 (epsL g n)))) *
-        wbound w') := mul_le_mul h3 (h2.trans (mul_le_mul_of_nonneg_left h4 h5.le)) (norm_nonneg _)
-          ((norm_nonneg _).trans h3)
+  calc _ ≤ 1 * (Real.exp (-(t * scaleL L g n * (lamN T (n + 1) 1 (epsL g n) - lamN T (n + 1) 0 (epsL g n)))) * 1) :=
+        mul_le_mul h3 (h2.trans (mul_le_mul_of_nonneg_left h4 h5.le)) (norm_nonneg _) zero_le_one
     _ = _ := by ring
 
 /-- **The lattice theory has a unique vacuum**: its correlations factorise at large times. -/
-theorem latK_clusters (hL : 0 < L) (n : ℕ) (hg : 0 < g n) (w w' : List Letter) :
-    Tendsto (fun t : ℝ≥0 => latK T L g n w (Letter.evolve t :: w')) atTop (𝓝 (latK T L g n w [] * latK T L g n [] w')) := by
+theorem latK_clusters (hL : 0 < L) (n : ℕ) (hg : 0 < g n) (w w' : List (Letter L)) :
+    Tendsto (fun t : ℝ≥0 => latK T L g A n w (Letter.evolve t :: w')) atTop
+      (𝓝 (latK T L g A n w [] * latK T L g A n [] w')) := by
   rw [tendsto_iff_norm_sub_tendsto_zero]
-  refine squeeze_zero (fun _ => norm_nonneg _) (fun t => latK_clustering T g n t w w') ?_
+  refine squeeze_zero (fun _ => norm_nonneg _) (fun t => latK_clustering T g A n t w w') ?_
   have hs : (0 : ℝ) < scaleL L g n := by
     rw [scaleL, Real.coe_toNNReal _ (by positivity)]; positivity
   have hgap := sub_pos.2 (lamN_gap (N := n + 1) T (epsL_nonneg g n))
   have h1 : Tendsto (fun t : ℝ≥0 => (t : ℝ) * (scaleL L g n * (lamN T (n + 1) 1 (epsL g n) - lamN T (n + 1) 0 (epsL g n))))
       atTop atTop := (NNReal.tendsto_coe_atTop.2 tendsto_id).atTop_mul_const (mul_pos hs hgap)
-  have h2 := (Real.tendsto_exp_neg_atTop_nhds_zero.comp h1).mul_const (wbound w * wbound w')
-  rw [zero_mul] at h2
-  refine h2.congr fun t => ?_
+  refine (Real.tendsto_exp_neg_atTop_nhds_zero.comp h1).congr fun t => ?_
   rw [Function.comp_apply, mul_assoc (t : ℝ)]
 
 /-- The Euclidean evolution of the lattice theory is continuous at time `0`. -/
-theorem latK_time_continuous (n : ℕ) (w w' : List Letter) :
-    Tendsto (fun t : ℝ≥0 => latK T L g n w (Letter.evolve t :: w')) (𝓝 0) (𝓝 (latK T L g n w w')) :=
-  heat_tendsto_zero T (n + 1) (epsL_nonneg g n) (scaleL L g n) (word T L g n w') (word T L g n w)
+theorem latK_time_continuous (n : ℕ) (w w' : List (Letter L)) :
+    Tendsto (fun t : ℝ≥0 => latK T L g A n w (Letter.evolve t :: w')) (𝓝 0) (𝓝 (latK T L g A n w w')) :=
+  heat_tendsto_zero T (n + 1) (epsL_nonneg g n) (scaleL L g n) (word T L g A n w') (word T L g A n w)
+
+/-- **The exponential of a field smeared with a small test function is close to the identity**, with a bound in which the
+number of points enters only through the size of the insertion. -/
+theorem latK_field_sub_le (hL : 0 ≤ L) (n v : ℕ) (h : Test L) {δ : ℝ} (hδ : ∀ x, |h.1 x| ≤ δ) (w w' : List (Letter L)) :
+    ‖latK T L g A n w (Letter.weyl v h :: w') - latK T L g A n w w'‖ ≤ L * δ * ‖(A n v).1‖ := by
+  have hδ0 : 0 ≤ δ := (abs_nonneg _).trans (hδ 0)
+  have h1 : latK T L g A n w (Letter.weyl v h :: w') - latK T L g A n w w' =
+      ⟪word T L g A n w, phaseOp (smear L A n v h) (word T L g A n w') - word T L g A n w'⟫_ℂ := by
+    rw [inner_sub_right]; rfl
+  rw [h1]
+  refine (norm_inner_le_norm _ _).trans ?_
+  have h2 := norm_phaseOp_sub_le (smear L A n v h) (abs_smear_le hL A n v h hδ) (word T L g A n w')
+  have h3 := norm_word_le T L g A n w
+  have h4 := norm_word_le T L g A n w'
+  have h5 : 0 ≤ L * δ * ‖(A n v).1‖ := by positivity
+  calc _ ≤ 1 * (L * δ * ‖(A n v).1‖ * 1) :=
+        mul_le_mul h3 (h2.trans (mul_le_mul_of_nonneg_left h4 h5)) (norm_nonneg _) zero_le_one
+    _ = _ := by ring
 
 end lattice
 

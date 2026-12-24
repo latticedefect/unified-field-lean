@@ -1,54 +1,53 @@
-# BianchiNine: verification
+# BianchiNine: verification (second pass)
 
-All paths below are under `Vendor/Whole/Dec24/GravityLaw/`. Read in full: `BianchiNine.lean`, the 14 files of `BianchiNine/`, `Axioms/BianchiNine.lean`, `notes/BianchiNine.md`, `Defs.lean`.
+Paths are under `Vendor/Whole/Dec24/GravityLaw/`. Read: `Defs.lean`, `BianchiNine.lean`, the 20 files of `BianchiNine/`, `Axioms/BianchiNine.lean`, `notes/BianchiNine.md`.
 
 ## Compile, axioms, scan
 
-- `check.sh Vendor.Whole.Dec24.GravityLaw.BianchiNine`: `Build completed successfully (10961 jobs).`, exit 0.
-- `check.sh …/Axioms/BianchiNine.lean`: exit 0; 48 lines, all `[propext, Classical.choice, Quot.sound]`. Output of both: `scratch/BianchiNine/verify/check.out`.
-- `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `#eval`, `admit`, `extern`, `partial def`: no hit in the module's files.
+- `check.sh Vendor.Whole.Dec24.GravityLaw.BianchiNine`: `Build completed successfully (10967 jobs).`, exit 0.
+- `check.sh …/Axioms/BianchiNine.lean`: exit 0; 77 `#print axioms`, 77 lines `[propext, Classical.choice, Quot.sound]`, no other.
+- `sorry, axiom, native_decide, unsafe, implemented_by, #eval, admit, extern, partial def`: no hit.
 
 ## Targets
 
 | target | Lean | verdict |
 |---|---|---|
-| 1 metric and equations | `bianchiNine_gauge_isVacuum_iff` (`Vacuum.lean:242`) | ok |
-| 2 table | `table_of_bianchiNine` (`BianchiNine.lean:48`) | ok |
-| 3 approach of one solution | `approach` (`BianchiNine.lean:122`) | weakened |
-| 3 the bounce is BianchiTwo's | `bounce_is_bianchiTwo` (`HalfPlane.lean:481`) | ok |
-| 3 non-vacuity (the fill agent's 3c) | `every_start` (`BianchiNine.lean:142`) | ok as stated; it is about sequences of solutions |
-| 3 one solution has a limit inside the cone (the fill agent's 3d) | none | missing |
+| 1 | `bianchiNine_gauge_isVacuum_iff` (`BianchiNine/Vacuum.lean`) | ok |
+| 2 | `table_of_bianchiNine` (`BianchiNine.lean:52`), `configuration_space` (`:69`) | ok |
+| 3 | `approach` (`:188`), `approach_inside_iff` (`:243`), `approach_equal` (`:271`), `attractor` (`:284`), `bounce_is_bianchiTwo` | ok, with the gap below |
 
-**1.** The Ricci tensor is `RH.GravityLaw.ricci` of `bianchiNine`; the hypotheses are `I` open and `b` of class C². The chart is `sin θ ≠ 0` and is not empty (`mem_eulerSlab`).
-The forms are tied to SU(2) by `euler_mem`, `euler_maurerCartan`, `euler_left`. The potential is the target's. `check.py`: `wallForce = −½ G⁻¹∇V` holds to the printed digits at a random point.
-Solutions exist (`exists_vacuum`), so the equivalence is not between two false statements.
+**1.** `ricci` is that of `Defs.lean`; hypotheses: `I` open, `b` of class C². The chart is not empty (`mem_eulerSlab`), solutions exist (`exists_vacuum`). Potential and constraint are the target's.
 
-**2.** The joins are to `RH.Vesica.β₁ β₂ β₃` (`betaVec`), `wall3 0`, `W`, `tile`, `isFundamentalDomain_tile`. `check.py`: `β(wallRefl i z) = reflect3 (curvWall i) β(z)` to 1e-15 for i = 0, 1, 2.
-The uniqueness is off the lines `βᵢ = βⱼ`; on them no statement is made (null set).
+**2.** The joins to `RH.Vesica.β₁ β₂ β₃`, `wall3 0`, `W`, `tile`, `isFundamentalDomain_tile` are stated. `configuration_space` is a quotient by a common positive factor as well as by relabelling,
+which is right for the half-plane.
 
-**3.** What `approach` gives for one solution: subsequential limits of rescaled solutions. Less than the target in these respects:
+**3.** Hypotheses of `approach`: C², vacuum, `0 < ∑ b'(t₁)`. The last is a range condition: `singular_iff_expanding` proves it equivalent to zero volume at `t → −∞`. It is not the open Prop
+`Recollapse`, which only `singular_of_recollapse` uses. `exists_unequal` gives a solution that meets the hypotheses of `approach_inside_iff` and `attractor`. The two objections of the first pass to
+`IsBilliard` (paths at rest, any motion at a corner) do not apply to `ConeBilliard` (`∑ X = l`, `slope`, `corner`).
 
-- The half-plane part (geodesics, reflections, convergence of the points) is under `dewitt (fun i => B i 0) < 0`, a condition on the limit (`BianchiNine.lean:128`). No theorem gives one solution and one sequence `T n → −∞` for which it holds.
-- Without that condition the conclusion is `IsBilliard B` and `∑ B(0) = 1`. `IsBilliard` (`Limit.lean:34`) is weak on the cone and for paths at rest. Proved in `scratch/BianchiNine/verify/Probe.lean` (exit 0, standard axioms):
-  - `corner_any`: `(0, 0, f)` is an `IsBilliard` for **every** Lipschitz `f ≥ 0`;
-  - `still`: every constant path with all `Bᵢ > 0` is an `IsBilliard`.
-- `check.py` integrates two solutions into the past to t = −6000 (output `check_py.out`):
-  - two equal scale factors: rescaled point `(0.00006, 0.00006, 0.99988)`, `dewitt` −0.00024 and still going to 0. The limit is at the corner, where the half-plane part does not apply and `corner_any` shows the rest says nothing about the motion;
-  - three different scale factors: `dewitt` between −0.58 and −0.08 at the seven times printed. That is consistent with the missing statement and does not prove it.
-- The point that converges is that of `−b + ½ log ∑b'` (`rescale`, `Approach.lean:161`), not that of `−b`.
-- `0 < ∑ b'(t₁)` at one time is assumed (`BianchiNine.lean:123`); the other case is not treated and not excluded.
-- The limit is in the ideal triangle `bigTable`. No theorem folds it into `RH.BilliardBound.tile` as a billiard of the record's table.
-- Ringström's theorem is not stated.
+The gap. The target has no fixed form ("the strongest form you can reach"), and Ringström's statement, which it names, is proved; so the verdict is ok. What the Lean does not say:
+along a sequence `ℓ n` for which the direction of `−b` tends to a corner, the limit is `X = l eₖ` and neither `free` nor `bounce` of `ConeBilliard` applies. The walls met during such excursions are
+covered by `attractor` only through `nᵢnⱼ → 0`; no theorem says that the velocity is reflected there. The ideal billiard makes such excursions of any depth (last lines of `follow.out`).
 
-The fill agent's report and `notes/BianchiNine.md` disclose all of these except the two probes and the missing fold into the tile.
+## Numerical test
 
-`every_start`: `b` depends on `n`, and only `T n < 0` is stated, not `T n → −∞`. It shows that `PlaneBilliard` is inhabited by limits of vacuum metrics; it does not show that the condition in `approach` is ever met.
+`scratch/BianchiNine/verify/follow.py`, output `follow.out`: three solutions in volume time, against the `ConeBilliard` from the same point and velocity on `l ∈ [1, 4]`. The largest difference falls from up
+to 0.41 at `L ≤ 256` to 0.0004–0.026 at `L = 1024, 2048`; `sup nᵢnⱼ` goes from 1e-6 to below 1e-200. The constraint is imposed after each step of 2 in the volume time; without that the integration broke down.
+Ideal billiards, 20000 bounces each from four directions: least `−dewitt` at `∑ X = 1` between 6e-8 and 4e-6. Nothing contradicts the statements.
 
-## Docstrings that say more than the Lean
+## Defects
 
-- `BianchiNine.lean:19`: "the start of such a limit" refers to limits of one solution along times to the singularity; `every_start` has another metric for each `n` and no `T n → −∞`.
-- `BianchiNine.lean:21`: "the record's billiard … is the limit of Einstein's equations at a singularity": the limit is subsequential, conditional on `dewitt (B 0) < 0`, and in `bigTable`, not in the tile.
-- `BianchiNine.lean:113`, `Approach.lean:16`: "follows the billiard": subsequential limits of rescaled solutions.
-- `BianchiNine/Realise.lean:11`: "the billiards inside the cone … all occur as limits": the theorem gives one billiard for each start with all `B₀ᵢ > 0`; that the start determines the billiard is not proved.
-- `BianchiNine/Existence.lean:410`: "Every initial datum is a vacuum spacetime": the text omits the hypotheses `dewitt v₀ + wallPot b₀ = 0` and `0 < ∑ v₀` (lines 412). `Existence.lean:14` "through every initial datum" likewise.
-- `BianchiNine/Walls.lean:388`: "the record's table is the configuration space of Bianchi IX modulo relabelling": the statement is about points of `bigTable` off the symmetry lines; `b` and the metric do not occur in it.
+See the list returned by the checker; with file and line:
+
+- `BianchiNine.lean:188`: the cusp gap above.
+- `BianchiNine/Cone.lean:43`: `bounce` allows `v i = 0` (a path along the wall), `bounce_is_bianchiTwo` needs `v i < 0`; the join to `BianchiTwo` is a separate theorem, not a clause of `approach`.
+- `BianchiNine.lean:338`: `Recollapse` is not proved.
+- `BianchiNine.lean:69`: item 4 says that relabelling keeps vacuum metrics vacuum, not that the relabelled metric is isometric to the first.
+
+Docstrings that say more than the Lean:
+
+- `BianchiNine.lean:21`: leaves out the hypothesis that the volume grows at one time.
+- `BianchiNine.lean:175`: "approaches the billiard": limits of subsequences, as its own list then says.
+- `BianchiNine.lean:283`: that the solutions of `nᵢnⱼ = 0` are types I and II is not in the statement.
+- `BianchiNine/Equal.lean:12`: "the configuration space of vacuum Bianchi IX modulo relabelling": it is the directions `−b ≥ 0` inside the cone, up to a common factor.
+- `BianchiNine/Approach.lean:11`: names `flow_rescaled`, `rescale_lower`; the theorems are `Flow.rescaled`, `Flow.rescale_lower`.

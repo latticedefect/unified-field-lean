@@ -1,0 +1,6 @@
+identity 1.0 1.0 0.9929326602062417 0.9929326518994357
+identity 3.0 0.5 4.8812171581596475 4.881217163346344
+identity 0.2 2.0 0.1294650266865997 0.1294650151762821
+alpha 0.0 commutator at (x,tau)=(1,.5),(2,1),(1,2): [np.float64(0.0), np.float64(0.0), np.float64(1.5708)] norm^2 at cutoffs [np.float64(7.49), np.float64(9.79), np.float64(12.09), np.float64(13.48)]
+alpha 0.25 commutator at (x,tau)=(1,.5),(2,1),(1,2): [np.float64(0.09539), np.float64(0.00715), np.float64(1.57133)] norm^2 at cutoffs [np.float64(3.88), np.float64(4.2), np.float64(4.37), np.float64(4.44)]
+alpha 0.5 commutator at (x,tau)=(1,.5),(2,1),(1,2): [np.float64(0.17563), np.float64(0.01752), np.float64(1.56808)] norm^2 at cutoffs [np.float64(2.55), np.float64(2.59), np.float64(2.61), np.float64(2.61)]

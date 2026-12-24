@@ -42,7 +42,7 @@ include h
 theorem Flow.strictMono : StrictMonoOn (sumB b) (Iio t₀) := by
   refine strictMonoOn_of_deriv_pos (convex_Iio t₀) (fun t ht => (h.hasDerivAt_sumB ht).continuousAt.continuousWithinAt)
     fun t ht => ?_
-  have ht' : t < t₀ := interior_subset ht
+  have ht' : t ∈ Iio t₀ := interior_subset ht
   rw [(h.hasDerivAt_sumB ht').deriv]; exact h.pos t ht'
 
 theorem Flow.volTime_eq {t : ℝ} (ht : t < t₀) : volTime b t₀ (-sumB b t) = t := by
@@ -78,7 +78,7 @@ theorem Flow.lip_volTime {s s' : ℝ} (hs : -sumB b (t₀ - 1) ≤ s) (hs' : -su
   · have h2 := h.lip_vol h1 c1 hlt i
     have h3 := h.sumB_mono h1 (c1.trans_lt hlt)
     rw [a2, c2] at h2 h3
-    rw [abs_sub_comm s' s, abs_of_nonneg (by linarith)]
+    rw [abs_sub_comm s' s, abs_of_nonneg (by linarith : 0 ≤ s - s')]
     exact h2.trans_eq (by ring)
   · have h2 := h.lip_vol h1 a1 hlt i
     have h3 := h.sumB_mono h1 (a1.trans_lt hlt)
@@ -112,6 +112,7 @@ theorem Flow.slope_le {ε : ℝ} (hε : 0 < ε) : ∀ᶠ T in atBot, T < t₀ �
       have a2 := pot_ge b r
       rw [h.exp_lu hr0] at a2
       have a3 := mul_le_mul_of_nonneg_right ((Real.exp_le_exp.2 (h.lu_mono hrT hT)).trans hlu) (sq_nonneg (expan v r))
+      have a6 := mul_nonneg hε.le (sq_nonneg (expan v r))
       have a4 : v k r ^ 2 ≤ ((1 + ε) * expan v r) ^ 2 := by
         have a5 : v k r ^ 2 ≤ (1 + ε) * expan v r ^ 2 := by
           fin_cases k <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
@@ -312,6 +313,7 @@ theorem Flow.restart {l₁ : ℝ} (hl₁ : 0 < l₁) : ∃ (u w : ℕ → Fin 3 
       1 / 2 * (log (expan v (T (φ n))) / ℓ' (φ n)) := fun n i => by
     have a1 := (hpos (φ n)).ne'
     have a2 := (hLpos (φ n)).ne'
+    simp only [ht]
     rw [rescale]; field_simp; ring
   have hlim : ∀ i, Tendsto (fun n => -b i (t n) / ℓ' (φ n)) atTop (𝓝 (l₁ * B i τ)) := fun i => by
     have h1 := ((hLℓ.comp hφt).mul (hB i τ hτ)).sub ((hlog.comp hφt).const_mul (1 / 2))
@@ -353,8 +355,8 @@ theorem Rescaled.speed_start {u w : ℕ → Fin 3 → ℝ → ℝ} {L : ℕ → 
     (hst : s ≤ t) (ht : t ≤ m / (2 * (K + 1))) :
     1 / 4 * (t - s) ≤ (B 0 t + B 1 t + B 2 t) - (B 0 s + B 1 s + B 2 s) := by
   have hK := h.K_nonneg
-  obtain ⟨σ, s1, s2⟩ : ∃ σ : Equiv.Perm (Fin 3), σ 1 = i ∧ σ 2 = j := by
-    revert i j; decide
+  have hperm : ∀ i j : Fin 3, i ≠ j → ∃ σ : Equiv.Perm (Fin 3), σ 1 = i ∧ σ 2 = j := by decide
+  obtain ⟨σ, s1, s2⟩ := hperm i j hij
   have hε0 : 0 < m / (2 * (K + 1)) := by positivity
   have hKε : K * (m / (2 * (K + 1)) - 0) ≤ m / 2 := by
     have h1 : (K + 1) * (m / (2 * (K + 1))) = m / 2 := by field_simp

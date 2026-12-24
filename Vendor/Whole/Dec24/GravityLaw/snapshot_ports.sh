@@ -18,11 +18,11 @@ snap() {
   N=$(git diff --cached --name-only "$OLD" | wc -l | tr -d ' ')
   GONE=$(git diff --cached --name-only --diff-filter=D "$OLD")
   TREE=$(git write-tree)
-  NEW=$(printf '%s\n\n%s\n' "Rescued files into the build, as the porting agents stand: $N paths changed (Seth's lattice files to Vendor/Whole/Dec18/SethWilsonNotes/Seth, the Lee-Yang library to Vendor/Whole/Dec23/RotorLeeYang, removals from intake/raw/scratch_rescue_2026-12-24 as it is emptied; checked and reported when the run ends)" "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" | git commit-tree "$TREE" -p "$OLD")
+  NEW=$(printf '%s\n\n%s\n' "Rescued files into the build, as the porting agents stand: $N paths changed (the files of the joint project ym-2026-11 (Tom Blackburn and Seth Schultz) to Vendor/Whole/Dec18/SethWilsonNotes/Seth, the Lee-Yang library to Vendor/Whole/Dec23/RotorLeeYang, removals from intake/raw/scratch_rescue_2026-12-24 as it is emptied; checked and reported when the run ends)" "Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>" | git commit-tree "$TREE" -p "$OLD")
   if git update-ref refs/heads/main "$NEW" "$OLD"; then
     unset GIT_INDEX_FILE
     for D in $DIRS; do git ls-tree -r "$NEW" -- "$D" | git update-index --index-info; done
-    printf '%s\n' "$GONE" | while IFS= read -r f; do [ -n "$f" ] && git update-index --force-remove -- "$f"; done
+    for D in $DIRS; do git ls-files -- "$D" | while IFS= read -r f; do [ -e "$f" ] || printf '%s\n' "$f"; done; done | git update-index --force-remove --stdin
     echo "ports snapshot $NEW: $N paths"
   else
     unset GIT_INDEX_FILE

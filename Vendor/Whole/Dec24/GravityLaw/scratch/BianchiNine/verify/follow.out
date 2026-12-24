@@ -1,0 +1,22 @@
+case 0
+  L=   16 dewitt start  -0.58881 sup|X-B| on [1,4] 0.0939  sup n_i n_j on [L,2L] 8.95e-06  constraint -3.0e-05
+  L=   64 dewitt start  -0.48478 sup|X-B| on [1,4] 0.1700  sup n_i n_j on [L,2L] 2.37e-12  constraint -1.6e-09
+  L=  256 dewitt start  -0.22974 sup|X-B| on [1,4] 0.0907  sup n_i n_j on [L,2L] 1.08e-26  constraint 3.5e-26
+  L= 1024 dewitt start  -0.51800 sup|X-B| on [1,4] 0.0004  sup n_i n_j on [L,2L] 1.30e-315  constraint 2.2e-16
+  L= 2048 dewitt start  -0.35655 sup|X-B| on [1,4] 0.0040  sup n_i n_j on [L,2L] 1.38e-321  constraint -2.2e-16
+case 1
+  L=   16 dewitt start  -0.60092 sup|X-B| on [1,4] 0.1682  sup n_i n_j on [L,2L] 5.52e-07  constraint -2.2e-07
+  L=   64 dewitt start  -0.53063 sup|X-B| on [1,4] 0.0761  sup n_i n_j on [L,2L] 1.82e-20  constraint 2.2e-16
+  L=  256 dewitt start  -0.60833 sup|X-B| on [1,4] 0.0245  sup n_i n_j on [L,2L] 1.13e-120  constraint 7.1e-58
+  L= 1024 dewitt start  -0.42062 sup|X-B| on [1,4] 0.0258  sup n_i n_j on [L,2L] 1.01e-232  constraint 5.0e-145
+  L= 2048 dewitt start  -0.32506 sup|X-B| on [1,4] 0.0155  sup n_i n_j on [L,2L] 0.00e+00  constraint 2.2e-16
+case 2
+  L=   16 dewitt start  -0.64929 sup|X-B| on [1,4] 0.0037  sup n_i n_j on [L,2L] 7.31e-07  constraint -8.1e-09
+  L=   64 dewitt start  -0.42607 sup|X-B| on [1,4] 0.1256  sup n_i n_j on [L,2L] 9.84e-10  constraint -6.2e-10
+  L=  256 dewitt start  -0.14827 sup|X-B| on [1,4] 0.4056  sup n_i n_j on [L,2L] 1.33e-12  constraint -1.5e-15
+  L= 1024 dewitt start  -0.30327 sup|X-B| on [1,4] 0.0110  sup n_i n_j on [L,2L] 0.00e+00  constraint 2.2e-16
+  L= 2048 dewitt start  -0.47854 sup|X-B| on [1,4] 0.0040  sup n_i n_j on [L,2L] 0.00e+00  constraint 1.1e-243
+billiard 0 20000 bounces: least -dewitt at sum 1 = 1.79e-07 ; bounces with -dewitt<0.01: 16291
+billiard 1 20000 bounces: least -dewitt at sum 1 = 4.08e-06 ; bounces with -dewitt<0.01: 11120
+billiard 2 20000 bounces: least -dewitt at sum 1 = 2.13e-06 ; bounces with -dewitt<0.01: 11444
+billiard 3 20000 bounces: least -dewitt at sum 1 = 5.90e-08 ; bounces with -dewitt<0.01: 13021

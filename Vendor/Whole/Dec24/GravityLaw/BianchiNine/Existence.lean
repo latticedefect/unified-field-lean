@@ -4,14 +4,14 @@ import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 
 /-!
-# Every initial datum evolves back to the singularity
+# Every initial datum with growing volume evolves back to the singularity
 
 * `global_backward`: an ordinary differential equation with a `C¹` field, whose solutions from `y₀` are bounded on bounded intervals of the
   past, has a solution for all `t < 0`.
 * `exists_mixmaster`: for every `(b⁰, v⁰)` on the constraint surface with `∑ v⁰ > 0` there is a mixmaster solution of class `C²` for all
   `t < 0`, with growing volume, that takes these values at `t = 0`.
 
-On the proof path: it shows that the solutions whose approach to the singularity is described exist, through every initial datum.
+On the proof path: it shows that the solutions whose approach to the singularity is described exist, through every initial datum with growing volume.
 -/
 
 set_option autoImplicit false
@@ -334,7 +334,7 @@ theorem mixField_bound {b₀ v₀ : Fin 3 → ℝ} (hc : dewitt v₀ + wallPot b
   · refine (pi_norm_le_iff_of_nonneg (by linarith)).2 fun i => ?_
     exact (hvel' t ht i).trans (by linarith)
 
-/-- **Every initial datum evolves back to the singularity.** For `(b₀, v₀)` with `dewitt v₀ + wallPot b₀ = 0` and `∑ v₀ > 0` there is a
+/-- **Every initial datum with growing volume evolves back to the singularity.** For `(b₀, v₀)` with `dewitt v₀ + wallPot b₀ = 0` and `∑ v₀ > 0` there is a
 mixmaster solution of class `C²` on `t < 0` with growing volume, whose values and velocities tend to `b₀, v₀` as `t → 0`. -/
 theorem exists_mixmaster {b₀ v₀ : Fin 3 → ℝ} (hc : dewitt v₀ + wallPot b₀ = 0) (hs : 0 < ∑ i, v₀ i) :
     ∃ b : Fin 3 → ℝ → ℝ, (∀ i, ContDiffOn ℝ 2 (b i) (Iio 0)) ∧ IsMixmaster b (Iio 0) ∧
@@ -407,8 +407,8 @@ theorem exists_mixmaster {b₀ v₀ : Fin 3 → ℝ} (hc : dewitt v₀ + wallPot
   · refine (tv i).congr' ?_
     filter_upwards [self_mem_nhdsWithin] with t ht using (e1 i t ht).symm
 
-/-- **Every initial datum is a vacuum spacetime**: on `t < 0` there is a Bianchi IX metric that solves Einstein's vacuum equations and takes
-the values `b₀` and velocities `v₀` as `t → 0`. -/
+/-- **Every initial datum with growing volume is a vacuum spacetime**: for `(b₀, v₀)` with `dewitt v₀ + wallPot b₀ = 0` and `∑ v₀ > 0` there
+is on `t < 0` a Bianchi IX metric that solves Einstein's vacuum equations and takes the values `b₀` and velocities `v₀` as `t → 0`. -/
 theorem exists_vacuum {b₀ v₀ : Fin 3 → ℝ} (hc : dewitt v₀ + wallPot b₀ = 0) (hs : 0 < ∑ i, v₀ i) :
     ∃ b : Fin 3 → ℝ → ℝ, (∀ i, ContDiffOn ℝ 2 (b i) (Iio 0)) ∧ IsVacuum (mixmasterMetric b) (eulerSlab (Iio 0)) ∧
       (∀ t < 0, 0 < ∑ i, deriv (b i) t) ∧ (∀ i, Tendsto (b i) (𝓝[<] 0) (𝓝 (b₀ i))) ∧

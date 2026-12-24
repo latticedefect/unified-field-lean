@@ -107,6 +107,7 @@ theorem Flow.pot_le_pair {t : ℝ} (ht : t < t₀) (k : Fin 3) :
   · nlinarith [sq_nonneg (v 0 t - v 2 t)]
   · nlinarith [sq_nonneg (v 0 t - v 1 t)]
 
+set_option maxHeartbeats 1600000 in
 /-- **`log P` falls slowly**: while `|S|` grows by the factor `1 + δ`, it falls by at most `ε |S|`. -/
 theorem Flow.log_drop {t₁ : ℝ} (ht₁ : t₁ < t₀) : ∃ δ, 0 < δ ∧ δ ≤ 1 ∧ ∀ ε > 0, ∀ᶠ T in atBot, ∀ t ≤ T,
     -sumB b t ≤ (1 + δ) * -sumB b T → log (expan v T) - log (expan v t) ≤ ε * -sumB b T := by
@@ -347,7 +348,10 @@ theorem Flow.log_drop {t₁ : ℝ} (ht₁ : t₁ < t₀) : ∃ δ, 0 < δ ∧ δ
     by_contra h5
     push Not at h5
     have h6 : 8 / 3 * expan v t' < A t' := by linarith
-    nlinarith [mul_pos hPp (sub_pos.2 h6), mul_pos (hPp.trans (by linarith : expan v t' < A t')) (sub_pos.2 h6)]
+    have h7 : 8 / 3 * expan v t' * (2 * expan v t') ≤ A t' * (3 / 2 * A t' - 2 * expan v t') :=
+      mul_le_mul h6.le (by linarith) (by positivity) (by linarith)
+    have h8 := pow_pos hPp 2
+    linarith
   have h9 : A t' * ℓ ≤ 8 / 3 * P0 * (ℓ * exp (-(ε * ℓ))) := by
     refine (mul_le_mul_of_nonneg_right hAP hℓ0.le).trans_eq ?_
     rw [hP1]; ring

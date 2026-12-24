@@ -1,0 +1,6 @@
+expanding data: 300; expansion reached 0 in 300; largest time 75.7
+t = -0: n0n1 = 5.365e-02, n1n2 = 9.826e-04, n2n0 = 7.260e-03, constraint -2.2e-17
+t = -10: n0n1 = 1.936e-09, n1n2 = 2.802e-06, n2n0 = 2.818e-07, constraint 1.1e-10
+t = -100: n0n1 = 6.781e-11, n1n2 = 3.321e-37, n2n0 = 1.031e-39, constraint 3.3e-10
+t = -1000: n0n1 = 2.739e-28, n1n2 = 2.116e-143, n2n0 = 6.703e-126, constraint 4.8e-09
+t = -3000: n0n1 = 9.809e-69, n1n2 = 1.705e-163, n2n0 = 3.694e-175, constraint 4.1e-08

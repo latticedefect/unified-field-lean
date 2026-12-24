@@ -8,8 +8,8 @@ import Vendor.Whole.Dec24.GravityLaw.BianchiNine.Existence
 * `realise`: for every point `B₀` with all `B₀ᵢ > 0`, `∑ B₀ = 1`, and every null velocity `v₀` with `∑ v₀ = 1`, there are vacuum Bianchi IX
   metrics whose rescaled scale factors converge, uniformly on bounded intervals, to a billiard that starts from `B₀` with velocity `v₀`.
 
-On the proof path: the billiards inside the cone, with their geodesics and reflections, all occur as limits of solutions of Einstein's
-equations.
+On the proof path: every point inside the walls, with every null direction, is the start of a billiard that is a limit of a sequence of
+solutions of Einstein's equations.
 -/
 
 set_option autoImplicit false
