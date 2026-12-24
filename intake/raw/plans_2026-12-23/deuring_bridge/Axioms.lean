@@ -2,6 +2,7 @@ import Vendor.Whole.Dec23.DeuringBridge.DeuringEnd
 import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 import Vendor.Whole.Dec23.DeuringBridge.EpochSupersingular
 import Vendor.Whole.Dec23.DeuringBridge.PizerRamified
+import Vendor.Whole.Dec23.DeuringBridge.CMReduction
 
 #print axioms RH.OggShtuka.baseGen_comb
 #print axioms RH.OggShtuka.mem_baseOrder
@@ -76,3 +77,27 @@ import Vendor.Whole.Dec23.DeuringBridge.PizerRamified
 #print axioms RH.OggShtuka.deuringFrobenius_one_mod_four
 #print axioms RH.OggShtuka.deuringFrobenius_every_prime
 #print axioms RH.OggShtuka.deuringEnd_every_prime
+#print axioms RH.OggShtuka.noTorsion_of_frobenius_conj
+#print axioms RH.OggShtuka.noTorsion_of_isogeny
+#print axioms RH.OggShtuka.noTorsion_of_j_eq
+#print axioms RH.OggShtuka.frobPt_injective
+#print axioms RH.OggShtuka.frobPt_some
+#print axioms RH.OggShtuka.cm8_Δ
+#print axioms RH.OggShtuka.cm12_Δ
+#print axioms RH.OggShtuka.cm16_Δ
+#print axioms RH.OggShtuka.two_ne_zero_of_charP
+#print axioms RH.OggShtuka.three_ne_zero_of_charP
+#print axioms RH.OggShtuka.cm8_isElliptic
+#print axioms RH.OggShtuka.cm12_isElliptic
+#print axioms RH.OggShtuka.cm16_isElliptic
+#print axioms RH.OggShtuka.cm8_j
+#print axioms RH.OggShtuka.cm12_j
+#print axioms RH.OggShtuka.cm16_j
+#print axioms RH.OggShtuka.not_dvd_two_int
+#print axioms RH.OggShtuka.not_dvd_four_int
+#print axioms RH.OggShtuka.cm16_supersingular
+#print axioms RH.OggShtuka.cm12_supersingular
+#print axioms RH.OggShtuka.frobenius_sqrt_neg_two
+#print axioms RH.OggShtuka.cm8_supersingular
+#print axioms RH.OggShtuka.cmEpoch_supersingular
+#print axioms RH.OggShtuka.cmEpoch_end

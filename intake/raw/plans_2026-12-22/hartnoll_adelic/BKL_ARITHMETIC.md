@@ -210,9 +210,15 @@ Tom, 2026-12-23: "can we spectulalte and extend hartnolds ideas and prove some o
    - These are the relations of `i`, `j` in the record's `(−3, −p)` (`RH.CdData.isDefiniteRamifiedExactlyAt_neg_three_family`).
    - So the record's two algebra families `(−1, −p)` and `(−3, −p)` are the endomorphism algebras of BKL's two special
      epochs, Schwarzschild and the flux corner, at their supersingular primes.
-6. **[guess] The other CM epochs.** `j = 8000, 54000, 287496, 16581375` at their inert primes would carry the algebras
-   `(−2, −p)`, `(−3, −p)`, `(−1, −p)`, `(−7, −p)` with their CM orders inside. This needs Deuring's reduction criterion,
-   which is not in the tree.
+6. **[Lean] + open: the other CM epochs** (Tom: "CM reduction criterion").
+   - `j = 8000, 54000, 287496` are supersingular at their inert primes (`p ≡ 5, 7 mod 8`, `p ≡ 2 mod 3`, `p ≡ 3 mod 4`),
+     so with the FLT inputs each is a point of Hartnoll–Yang's model at level `p`: its endomorphism ring is a maximal order
+     of a definite algebra ramified exactly at `p` (`RH.OggShtuka.cmEpoch_supersingular`, `cmEpoch_end`).
+   - The mechanism: Frobenius carries the CM endomorphism `α` to `β ≠ α` (at `j = 8000`, `π α = −α π` since `(√−2)ᵖ = −√−2`),
+     and `α − β` cannot kill a point of order `p`. The other two come from `y² = x³ − x` and `y² = x³ + 1` along a
+     2-isogeny.
+   - **[guess]** The algebras are `(−2, −p)`, `(−3, −p)`, `(−1, −p)` with the CM orders inside; not built.
+   - Open: `j = 16581375` (discriminant `−28`), and the split direction.
 7. **[Lean] Pizer reaches every prime** (Tom: "Pizer ramification").
    - Hartnoll–Yang cite Pizer for the Jacquet–Langlands step. The record has Pizer's maximal order at every `p ≡ 1 mod 4`
      (`RH.PizerOrder.isMaximalOrder_O2`, `exists_data`).

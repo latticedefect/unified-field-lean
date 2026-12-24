@@ -5,7 +5,8 @@ Tom, 2026-12-23: "Start item 9, the Deuring bridge" (item 9 of `dag/plans/2026-1
 Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axioms.out`):
 `Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems), `DeuringFrobenius.lean` (43 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas",
 "Build the flux corner as (−3, −p)") `EpochSupersingular.lean` (13 theorems, Tom: "Prove supersingularity over the
-algebraic closure") and `PizerRamified.lean` (8 theorems, Tom: "Pizer ramification").
+algebraic closure"), `PizerRamified.lean` (8 theorems, Tom: "Pizer ramification") and `CMReduction.lean` (24 theorems,
+Tom: "CM reduction criterion").
 
 ## What it proves
 
@@ -105,13 +106,48 @@ there (`(−1, −1)` at `2`, `(−1, −p)` at `p ≡ 3 mod 4`, Pizer's at `p �
 `deuringFrobenius_one_mod_four`, `deuringFrobenius_every_prime` and `deuringEnd_every_prime` (every supersingular curve
 over `κ` algebraic over `𝔽_p` has endomorphism ring a maximal order of a definite algebra ramified exactly at `p`).
 
+## Deuring's reduction criterion at the inert primes (Tom: "CM reduction criterion")
+
+`CMReduction.lean`. The mechanism (`noTorsion_of_frobenius_conj`): over a field of characteristic `p`, the `p`-torsion
+is cyclic (the Fermat tree's `WeierstrassCurve.exists_forall_mem_zmultiples_of_char_nsmul_eq_zero`), so every endomorphism
+acts on it by a scalar. If Frobenius `π` (injective) carries `α` to `β`, `π α = β π`, then `c(a − b) ≡ 0` with `c ≢ 0`,
+so `α − β` kills the `p`-torsion; if some `γ` has `γ(α − β) = [n]`, `p ∤ n`, there is none. Applied:
+- `j = 8000`, `y² = x³ + 4x² + 2x` (`cm8_supersingular`, `p ≡ 5, 7 mod 8`, any algebraically closed `κ`): the Fermat
+  tree's 2-isogeny at `(0, 0)` (`exists_coe_eq_veluPointMap2_and_mem_rationalHomSet_and_comp_eq_two_smul`, with its dual,
+  composite `[2]`) lands on `y² = x³ + 4x² − 8x − 32`; `x ↦ u⁻²(x + 4)`, `y ↦ u⁻³y`, `u² = −2`, carries it back, so
+  `α` is an endomorphism of degree 2. Vélu's formulas have coefficients in `𝔽_p`, so Frobenius passes through them, and
+  `uᵖ = −u` (`frobenius_sqrt_neg_two`, Euler's criterion: `−2` is not a square) gives `π α = −α π`; `γ = dual ∘ (twist)⁻¹`
+  has `γ(2α) = [4]`.
+- `j = 287496`, `y² = x³ − 11x + 14` (`cm16_supersingular`, `p ≡ 3 mod 4`) and `j = 54000`, `y² = x³ − 15x + 22`
+  (`cm12_supersingular`, `p ≡ 2 mod 3`): the 2-isogeny at `(2, 0)` lands on `y² = x³ − 16x` and `y² = x³ + 64`, which `u = 2`
+  carries to `y² = x³ − x` and `y² = x³ + 1`; supersingularity comes back along the isogeny (`noTorsion_of_isogeny`) from
+  `schCurve_supersingular`, `fluxE_supersingular`.
+- `cmEpoch_supersingular`: every curve with one of those `j` at its inert primes, through `exists_rational_iso_of_j_eq`
+  (`noTorsion_of_j_eq`); `cmEpoch_end`: with the FLT inputs, its endomorphism ring is a maximal order of a definite algebra
+  ramified exactly at `p` (`deuringEnd_every_prime`).
+
+What the sweep found before this was built (every `.lean` in the repository outside `.lake/packages`, the Alpöge download
+`.lake/alpoge_dl`, the thesis framework, and the notes, for CM / complex multiplication / supersingular / inert / twist /
+isogeny / Deuring / the four `j`): no proof of the inert direction. `Ports/GrhCompact/Lib/CM/FormalGroup/FormalHeight.lean`
+proves the other direction for CM lattices over `ℂ_p` of prime discriminant `≡ 7 mod 8` (`one_le_norm_coeff_translatedWp_nonsplit`:
+a vanishing Hasse invariant forces a non-split prime). `intake/raw/plans_2026-11-21/closed_polynomial/ClosedPolynomial.lean`
+states the criterion for `j = 8000` and `j = −3375` over `𝔽_q` as Hasse invariants, `hasse_8000` and `hasse_3375`, with
+`sorry` (kernel-checked at the 58 levels). `Vendor/Oct31/PendantDisc.lean` lists the discriminants of a degree-2
+endomorphism; `Vendor/Oct31/BornHeight.lean` cites the inert case in prose.
+
+Not built: `j = 16581375` (discriminant `−28`; its 2-isogenous neighbour `j = −3375` has its degree-2 endomorphism with
+kernel a 2-torsion point that Frobenius moves at the inert primes, so `π α = β π` holds with `β` the endomorphism of the
+other kernel, and the mechanism needs `α − β` identified); the split direction (ordinary at split primes); and
+`RH.ClosedPolynomial.hasse_8000`'s inert side, which needs "no `p`-torsion over the closure ⇒ Hasse invariant zero" (not in
+the tree).
+
 ## What item 9 still needs
 
 - `RH.OggShtuka.DeuringFrobenius` as stated quantifies over every algebraically closed `κ` of characteristic `p`; the
   theorem here takes `κ` algebraic over `𝔽_p` (where `DeuringEnd` and the matching live). The Ogg doors use it at
   `AlgebraicClosure (ZMod p)`.
-- Deuring's reduction criterion for CM curves (a curve with CM by `K` is supersingular at `p` exactly when `p` does not
-  split in `K`), which the four CM epochs of `CMEpochs` need (priorities item 7), is not this theorem and is not built.
+- Deuring's reduction criterion beyond the inert side of `j = 8000, 54000, 287496` (`CMReduction.lean`): `j = 16581375`,
+  the split direction, and the Hasse-invariant form of `RH.ClosedPolynomial.hasse_8000` / `hasse_3375`.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.
 
 No route of its own: `deuringEnd_of_flt` feeds `RH.OggShtuka.oggRings_of_deuring`.
