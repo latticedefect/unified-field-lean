@@ -1,0 +1,275 @@
+⚠ [8708/8784] Replayed AlpogeZeros.P.M49428
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M49428.lean:107:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M49428.0.w357961.w919496.v113546`:
+  [w919496 L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [w919496 L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8718/8784] Replayed AlpogeZeros.P.M81603
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M81603.lean:144:19: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_le.2 ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M81603.lean:157:19: This simp argument is unused:
+  lt_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [not_lt.2 ht.le, lt_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8723/8784] Replayed AlpogeZeros.P.M20270
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M20270.lean:120:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M20270.0.w357961.w560912.w575358.w998379`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8727/8784] Replayed AlpogeZeros.P.M80258
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80258.lean:20:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M80258.lean:23:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8746/8784] Replayed AlpogeZeros.P.M96164
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M96164.lean:14:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M96164.0.w357961.v767560.w449347.w187252`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8756/8784] Replayed AlpogeZeros.P.M10674
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M10674.lean:122:0: automatically included section variable(s) unused in theorem `w357961.w903466.w520121`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8764/8784] Replayed AlpogeZeros.P.M19375
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19375.lean:19:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M19375.0.w357961.w903466.w575409`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19375.lean:41:0: automatically included section variable(s) unused in theorem `w357961.w903466.w478944.symm`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19375.lean:43:0: automatically included section variable(s) unused in theorem `w357961.w903466.w858241`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M19375.lean:58:0: automatically included section variable(s) unused in theorem `w357961.w903466.w064423`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8776/8784] Replayed AlpogeZeros.P.M82246
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M82246.lean:48:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M82246.0.w357961.w960171.w370292`:
+  [IsFiniteMeasure ρ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure ρ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8783/8784] Replayed AlpogeZeros.P.M46146
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46146.lean:158:0: automatically included section variable(s) unused in theorem `w357961.w972188.v121055`:
+  [IsFiniteMeasure ν]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure ν] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M46146.lean:161:0: automatically included section variable(s) unused in theorem `w357961.w972188.pow`:
+  [IsFiniteMeasure ν]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsFiniteMeasure ν] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [8784/8784] Building AlpogeZeros.P.M25147 (2.0s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M25147.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M25147.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M25147.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M25147.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M25147.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M25147.lean:79:50: Invalid argument name `s` for function `tendsto_measure_iUnion_accumulate`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `α`: s̵α̲
+  • `ι`: s̵ι̲
+  • `f`: s̵f̲
+  • `U`: s̵U̲
+error: Ports/AlpogeZeros/AlpogeZeros/P/M25147.lean:67:45: unsolved goals
+Ω : Type u_1
+inst✝¹ : MeasurableSpace Ω
+L : Type u_2
+inst✝ : w694147 L
+C : w420018 Ω L
+E : ℕ → Set Ω
+hE : ∀ (n : ℕ), MeasurableSet (E n)
+hU : MeasurableSet (⋃ b, E b)
+step : ∀ (k : ℕ), C.cell (Set.accumulate E k) ≤ ⨆ n, C.cell (E n)
+⊢ C.ν.real (⋃ b, E b) ≤ val (⨆ n, C.cell (E n))
+error: Ports/AlpogeZeros/AlpogeZeros/P/M25147.lean:140:64: Type mismatch
+  le_trans (le_of_lt ?m.91) ?m.92
+has type
+  ?m.89 ≤ ?m.86
+but is expected to have type
+  ω ∈ {ω | b ≤ g ω}
+error: Ports/AlpogeZeros/AlpogeZeros/P/M25147.lean:299:46: `grind` failed
+case grind.1.1.1.1
+Ω : Type u_1
+inst : MeasurableSpace Ω
+L : Type u_2
+inst_1 : w694147 L
+C : w420018 Ω L
+S : L
+h : C.w911999 S
+f : ↥(Lp ℝ 2 C.ν)
+f' : Ω → ℝ
+hf' : Measurable f'
+w160708 : ↑↑f =ᵐ[C.ν] f'
+en : ↑↑(-f) =ᵐ[C.ν] fun ω => -f' ω
+a : ℝ
+ha : (C.w499190 f).v008408 {a} = 0
+hE : MeasurableSet {ω | a ≤ f' ω}
+h0 : C.ν (f' ⁻¹' {a}) = 0
+ω : Ω
+hω : ¬f' ω = a
+h_1 : {ω | f' ω ≤ a} ω = ¬{ω | a ≤ f' ω}ᶜ ω
+val : Ω →ₘ[C.ν] ℝ
+property : val ∈ Lp ℝ 2 C.ν
+h_2 : ⟨val, ⋯⟩ = f
+left : {ω | f' ω ≤ a} ω
+right : ¬{ω | a ≤ f' ω}ᶜ ω
+h_4 : (fun _x => True) = fun ω => a ≤ f' ω
+h_5 : (fun _a => False) = fun ω => a ≤ f' ω
+h_6 : (fun ω => f' ω ≤ a) = fun ω => a ≤ f' ω
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] C.w911999 S
+    [prop] Measurable f'
+    [prop] ↑↑f =ᵐ[C.ν] f'
+    [prop] ↑↑(-f) =ᵐ[C.ν] fun ω => -f' ω
+    [prop] (C.w499190 f).v008408 {a} = 0
+    [prop] MeasurableSet {ω | a ≤ f' ω}
+    [prop] C.ν (f' ⁻¹' {a}) = 0
+    [prop] ¬f' ω = a
+    [prop] {ω | f' ω ≤ a} ω = ¬{ω | a ≤ f' ω}ᶜ ω
+    [prop] ↑Zero.zero ∈ Lp ℝ 2 C.ν
+    [prop] ↑(-f) ∈ Lp ℝ 2 C.ν
+    [prop] ↑f ∈ Lp ℝ 2 C.ν
+    [prop] {_x | True} = Set.univ
+    [prop] {_a | False} = ∅
+    [prop] val ∈ Lp ℝ 2 C.ν
+    [prop] ⟨val, ⋯⟩ = f
+    [prop] {ω | f' ω ≤ a} ω
+    [prop] ¬{ω | a ≤ f' ω}ᶜ ω
+    [prop] (fun _x => True) = fun ω => a ≤ f' ω
+    [prop] (fun _a => False) = fun ω => a ≤ f' ω
+    [prop] (fun ω => f' ω ≤ a) = fun ω => a ≤ f' ω
+  [eqc] True propositions
+    [prop] ¬{ω | a ≤ f' ω}ᶜ ω
+    [prop] {ω | f' ω ≤ a} ω = ¬{ω | a ≤ f' ω}ᶜ ω
+    [prop] (fun ω => f' ω ≤ a) = fun ω => a ≤ f' ω
+    [prop] MeasurableSet {ω | a ≤ f' ω}
+    [prop] OuterMeasureClass (Measure Ω) Ω
+    [prop] {ω | f' ω ≤ a} ω
+    [prop] ↑↑f =ᵐ[C.ν] f'
+    [prop] ↑↑(-f) =ᵐ[C.ν] fun ω => -f' ω
+    [prop] Measurable f'
+    [prop] val ∈ Lp ℝ 2 C.ν
+    [prop] ↑f ∈ Lp ℝ 2 C.ν
+    [prop] ↑Zero.zero ∈ Lp ℝ 2 C.ν
+    [prop] ↑(-f) ∈ Lp ℝ 2 C.ν
+    [prop] C.w911999 S
+    [prop] (fun _a => False) = fun _x => True
+    [prop] (fun _a => False) = fun ω => a ≤ f' ω
+    [prop] (fun _a => False) = fun ω => f' ω ≤ a
+    [prop] (fun _x => True) = fun ω => a ≤ f' ω
+    [prop] (fun _x => True) = fun ω => f' ω ≤ a
+  [eqc] False propositions
+    [prop] f' ω = a
+    [prop] {ω | a ≤ f' ω}ᶜ ω
+  [eqc] Equivalence classes
+    [eqc] {f, ⟨val, ⋯⟩, ⟨↑f, ⋯⟩}
+    [eqc] {val, ↑f}
+      [eqc] {↑⟨↑f, ⋯⟩}
+    [eqc] {Eq fun ω => f' ω ≤ a, Eq fun _a => False, Eq fun _x => True}
+    [eqc] {{ω | a ≤ f' ω}, {ω | f' ω ≤ a}, Set.univ, ∅, {_a | False}, {_x | True}}
+    [eqc] {Zero.zero, ⟨↑Zero.zero, ⋯⟩}
+    [eqc] {-f, ⟨↑(-f), ⋯⟩}
+    [eqc] {0, (C.w499190 f).v008408 {a}, C.ν (f' ⁻¹' {a})}
+    [eqc] {fun ω => a ≤ f' ω, fun ω => f' ω ≤ a, fun _a => False, fun _x => True}
+    [eqc] others
+      [eqc] {↑Zero.zero, ↑⟨↑Zero.zero, ⋯⟩}
+      [eqc] {↑(-f), ↑⟨↑(-f), ⋯⟩}
+  [cases] Case analyses
+    [cases] [1/1]: f
+      [cases] source: Initial goal
+    [cases] [1/2]: {ω | f' ω ≤ a} ω = ¬{ω | a ≤ f' ω}ᶜ ω
+      [cases] source: Initial goal
+    [cases] [1/2]: (fun _x => True) = fun ω => a ≤ f' ω
+      [cases] source: E-matching `Set.ofPred_true`
+    [cases] [1/2]: (fun _a => False) = fun ω => a ≤ f' ω
+      [cases] source: E-matching `Set.ofPred_false`
+    [cases] [1/2]: (fun ω => f' ω ≤ a) = fun ω => a ≤ f' ω
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] Multiset.notMem_zero: [@Membership.mem #1 _ _ (@OfNat.ofNat _ `[0] _) #0]
+    [thm] Set.Icc.mk_zero: [@Subtype.mk #4 _ (@OfNat.ofNat _ `[0] _) #0]
+    [thm] Set.Icc.mk_one: [@Subtype.mk #4 _ (@OfNat.ofNat _ `[1] _) #0]
+    [thm] Set.Ico.mk_zero: [@Subtype.mk #5 _ (@OfNat.ofNat _ `[0] _) #0]
+    [thm] Set.Ioc.mk_one: [@Subtype.mk #4 _ (@OfNat.ofNat _ `[1] _) #0]
+    [thm] Subtype.property: [@Subtype.val #2 #1 #0]
+    [thm] natCast_apply: [@DFunLike.coe #7 #6 _ #5 (@NatCast.natCast _ #4 #1) #0]
+    [thm] neg_apply: [@DFunLike.coe #8 #7 _ #5 (@Neg.neg _ #3 #1) #0]
+    [thm] one_apply_eq_self: [@DFunLike.coe #5 #4 _ #3 (@OfNat.ofNat _ `[1] _) #0]
+    [thm] zero_apply: [@DFunLike.coe #7 #6 _ #4 (@OfNat.ofNat _ `[0] _) #0]
+    [thm] one_apply: [@DFunLike.coe #7 #6 _ #4 (@OfNat.ofNat _ `[1] _) #0]
+    [thm] map_neg: [@DFunLike.coe #6 #8 _ #5 #1 (@Neg.neg _ _ #0)]
+    [thm] map_zero: [@DFunLike.coe #5 #7 _ #2 #0 (@OfNat.ofNat _ `[0] _)]
+    [thm] map_one: [@DFunLike.coe #5 #7 _ #2 #0 (@OfNat.ofNat _ `[1] _)]
+    [thm] Set.mem_singleton_iff: [@Membership.mem #2 _ _ (@singleton _ _ _ #0) #1]
+    [thm] Set.mem_ofPred_eq: [@Membership.mem #2 _ _ (@Set.ofPred _ #0) #1]
+    [thm] Set.ofPred_true: [@Set.ofPred #0 _]
+    [thm] Set.ofPred_false: [@Set.ofPred #0 _]
+    [thm] Set.mem_preimage: [@Membership.mem #4 _ _ (@Set.preimage _ #3 #2 #1) #0]
+    [thm] Set.mem_compl_iff: [@Membership.mem #2 _ _ (@compl _ _ #1) #0]
+    [thm] Bool.compl_singleton: [@compl `[Set
+           Bool] `[Set.instCompl] (@singleton `[Bool] `[Set Bool] `[Set.instSingletonSet] #0)]
+    [thm] Set.mem_univ: [@Membership.mem #1 _ _ (@Set.univ _) #0]
+    [thm] Set.mem_empty_iff_false: [@Membership.mem #1 _ _ (@EmptyCollection.emptyCollection _ _) #0]
+  [linarith] Linarith
+    [linarith] Linarith assignment for `Subtype (Membership.mem (Lp ℝ 2 C.ν))`
+      [assign] f := 1
+      [assign] ⟨val, ⋯⟩ := 1
+      [assign] ⟨↑f, ⋯⟩ := 1
+      [assign] ⟨↑Zero.zero, ⋯⟩ := 0
+      [assign] ⟨↑(-f), ⋯⟩ := 2
+    [linarith] Linarith assignment for `Subtype (Membership.mem (Lp ℝ 2 C.ν))`
+      [assign] f := 0
+      [assign] ⟨val, ⋯⟩ := 0
+      [assign] ⟨↑f, ⋯⟩ := 0
+      [assign] ⟨↑Zero.zero, ⋯⟩ := 1
+      [assign] ⟨↑(-f), ⋯⟩ := 2
+[grind] Diagnostics
+  [thm] E-Matching instances
+    [thm] Subtype.property ↦ 3
+    [thm] Set.ofPred_false ↦ 1
+    [thm] Set.ofPred_true ↦ 1
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeZeros.P.M25147
+error: build failed
+guard: lowest available 20953 MB, 6 s, done

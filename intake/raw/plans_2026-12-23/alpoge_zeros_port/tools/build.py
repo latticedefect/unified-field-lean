@@ -35,6 +35,14 @@ order = ['AlpogeZeros.' + m for m in open(os.path.join(HERE, 'cone.txt')).read()
 def path(m):
     return os.path.join(SRC, *m.split('.')) + '.lean'
 
+SHARED = [os.path.join(SRC, 'AlpogeZeros', 'PortShim.lean')]
+
+def stamp(m):
+    # a set-aside module is retried when its file changes, or the shim or a backport does
+    files = [path(m)] + SHARED + [os.path.join(dp, f) for dp, _, fs in os.walk(os.path.join(SRC, 'AlpogeZeros', 'Backport'))
+                                  for f in fs if f.endswith('.lean')]
+    return max(os.path.getmtime(f) for f in files)
+
 def deps_of(m):
     return [g.group(1) for g in map(imp.match, open(path(m), encoding='utf-8')) if g]
 
@@ -63,7 +71,7 @@ while rnd < ROUNDS:
     for m in order:
         if m in built:
             continue
-        if m in aside and os.path.getmtime(path(m)) <= aside[m]:
+        if m in aside and stamp(m) <= aside[m]:
             continue
         if all(d in built for d in deps_of(m)):
             ready.append(m)
@@ -92,7 +100,7 @@ while rnd < ROUNDS:
             aside.pop(m, None)
             log(m, 'built', secs, rnd)
         else:
-            aside[m] = os.path.getmtime(path(m))
+            aside[m] = stamp(m)
             with open(os.path.join(ERR, m + '.txt'), 'w') as f:
                 f.write(out)
             log(m, 'failed', secs, rnd)

@@ -44,7 +44,8 @@ theorem w627219 :
   bot_mem ι _ := ⟨M.bot_mem ι, fun {_} => h.bot ι⟩
   inf_mem := fun ⟨ha, w085660⟩ ⟨hb, w231710⟩ => ⟨M.inf_mem ha hb, fun {_} => h.inf w085660 w231710⟩
   sup_mem := fun ⟨ha, w085660⟩ ⟨hb, w231710⟩ =>
-    ⟨M.sup_mem ha hb, fun {_} => by convert h.sup w085660 w231710⟩
+    -- PORT: elaborate `h.sup …` first, then check against the goal; our `convert` stops at an `↔`, and unifying with the goal first times out at `whnf`
+    ⟨M.sup_mem ha hb, fun {_} => (h.sup w085660 w231710 :)⟩
   map_mem t := fun ⟨ha, w085660⟩ => ⟨M.map_mem t ha, fun {_} => h.map t w085660⟩
   w570603 := by
     rintro ι κ i₁ _ t B ⟨hb, w231710⟩

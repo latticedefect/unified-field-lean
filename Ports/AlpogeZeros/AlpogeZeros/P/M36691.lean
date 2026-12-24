@@ -143,7 +143,8 @@ theorem w204363 (x : w560912 L) :
     ∫⁻ t in Ioi 0, ENNReal.ofReal (t * val (x.step t)) ≤ ENNReal.ofReal (w225675 x ^ 2) := by
   refine le_of_eq_of_le (setLIntegral_congr_fun measurableSet_Ioi fun t ht => ?_)
     (w788938 x (by fun_prop) (fun a => le_max_right a 0) fun a => ?_)
-  · rw [← w212221, show {a : ℝ | t ≤ max a 0} = Ici t by ext a; simp [le_max_iff, not_le.2 ht]]
+  -- PORT: our pin does not read `∈ Ioi` as the inequality here
+  · rw [← w212221, show {a : ℝ | t ≤ max a 0} = Ici t by ext a; simp [le_max_iff, not_le.2 (Set.mem_Ioi.mp ht)]]
   · rw [Real.rpow_two]; rcases le_total a 0 with h | h <;> simp [h, sq_nonneg]
 
 theorem w836956 (x : w560912 L) :

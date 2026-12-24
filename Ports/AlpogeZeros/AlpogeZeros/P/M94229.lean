@@ -77,6 +77,8 @@ theorem w247468 (hA : ∀ a, MeasurableSet (A a)) (anti : ∀ a b, a ≤ b → A
     have : ∀ᵐ p ∂P, ∀ q : {q : ℚ // (q : ℝ) < a}, p ∈ A a → p ∈ A q :=
       ae_all_iff.2 fun q => anti q a q.2.le
     filter_upwards [this, hfin] with p hp hf hpa
+    -- PORT: our `filter_upwards` leaves the set applied to `p`; state it as the inequality
+    show a ≤ (top A p).toReal
     rw [← EReal.coe_le_coe_iff, ← hf]
     by_contra hlt
     obtain ⟨q, w094685, w423175⟩ := EReal.exists_rat_btwn_of_lt (not_le.1 hlt)
