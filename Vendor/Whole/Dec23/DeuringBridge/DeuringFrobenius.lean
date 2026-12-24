@@ -43,8 +43,14 @@ a rational `β` with `β² + q = tβ`, `p ∣ q`, `p ∤ t` has a point of order
   variables of `DeuringEvery`'s curve with endomorphism ring the Hurwitz order; `i + j` there squares to `−2`, and
   conjugation along a rational isomorphism keeps the endomorphism ring (`conj_mem_rationalEndSubring`).
 
+* **Frobenius after any isomorphism** (`frob_iso_char`, `frob_iso_sq`): for every rational `μ : X^{(p)} ≅ X`, `μ ∘ Frob`
+  has norm `p` in the order, and at `p ≥ 5` it squares to `−p`;
+* **the Schwarzschild epoch at an inert prime** (`schwarzschild_quaternion`, `schwarzschild_quaternion_of_flt`): on
+  `y² = x³ − x` at `p ≡ 3 mod 4`, `p ≥ 7`, supersingular over `κ`, the quarter turn `ι : (x, y) ↦ (−x, iy)` and Frobenius
+  `π` have `ι² = −1`, `π² = −p`, `πι = −ιπ`, the relations of `i`, `j` in the record's algebra `(−1, −p)`.
+
 Not here: the primes `p ≡ 1 mod 12` other than those with an algebra in the record, which need a definite algebra
-ramified exactly at `p`.
+ramified exactly at `p`; supersingularity of `y² = x³ − x` over `κ` itself (the record has it over `𝔽_p`).
 -/
 
 set_option autoImplicit false
@@ -269,14 +275,23 @@ section Forward
 
 variable {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] {p : ℕ} [Fact p.Prime] [CharP κ p]
 
-/-- **`j^p = j` gives a square root of `−p` in the endomorphism ring, at odd `p`.** For a supersingular `X` whose
-endomorphism ring is matched by `θ` with a maximal order `Λ` of the definite algebra ramified exactly at `p`. -/
-theorem sqrtNeg_of_j_frob (hp2 : p ≠ 2) {a b : ℚ} (hdef : IsDefiniteRamifiedExactlyAt a b p)
+/-- **Frobenius after an isomorphism, in the quaternion order.** For `μ : X^{(p)} ≅ X` rational with rational inverse
+and `φ = μ ∘ Frob`, the image of `φ` has norm `p` and trace `p s` with `s² ≤ 1`, `s ≠ 0` only at `p = 3`, and
+`φ² − p s φ + p = 0`. On the proof path: the forward direction of `DeuringFrobenius` reads it off. -/
+theorem frob_iso_char (hp2 : p ≠ 2) {a b : ℚ} (hdef : IsDefiniteRamifiedExactlyAt a b p)
     (X : WeierstrassCurve κ) [X.IsElliptic] (hss : ∀ P : X.toAffine.Point, p • P = 0 → P = 0)
     (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsMaximalOrder Λ)
     (θ : ↥(WeierstrassCurve.rationalEndSubring κ X) →+* ℍ[ℚ, a, b])
     (hθ : Function.Injective θ) (hθΛ : Set.range θ = (Λ : Set ℍ[ℚ, a, b]))
-    (hj : X.j ^ p = X.j) : EndHasSqrtNeg κ X p := by
+    (μ : (X.map (frobenius κ p)).toAffine.Point ≃+ X.toAffine.Point)
+    (hμ : μ.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ (X.map (frobenius κ p)) X)
+    (hμs : μ.symm.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ X (X.map (frobenius κ p)))
+    (φ : ↥(WeierstrassCurve.rationalEndSubring κ X))
+    (hφ : (φ : AddMonoid.End (X.baseChange κ).toAffine.Point) =
+      μ.toAddMonoidHom.comp (WeierstrassCurve.ratPointHom (frobenius κ p) (W₀ := X))) :
+    ∃ s : ℤ, s ^ 2 ≤ 1 ∧ (s ≠ 0 → p = 3) ∧
+      φ * φ - ((p : ℤ) * s) • φ + (p : ↥(WeierstrassCurve.rationalEndSubring κ X)) = 0 ∧
+      2 * (θ φ).re = (((p : ℤ) * s : ℤ) : ℚ) ∧ nrd (θ φ) = p := by
   classical
   have hp : p.Prime := Fact.out
   have ha := hdef.neg_left
@@ -284,16 +299,11 @@ theorem sqrtNeg_of_j_frob (hp2 : p ≠ 2) {a b : ℚ} (hdef : IsDefiniteRamified
   -- Frobenius, the twist, and the isomorphism `μ : X^{(p)} ≅ X`
   have hπ := frob_mem_rationalHomSet p X
   have hπW := frob_mem_rationalHomSet p (X.map (frobenius κ p))
-  have hjW : (X.map (frobenius κ p)).j = X.j := by rw [j_frobeniusTwist κ p X, hj]
-  obtain ⟨μ, hμ, hμs⟩ := exists_rational_iso_of_j_eq (X.map (frobenius κ p)) X hjW
   obtain ⟨ε, ε', hε, hε', -, -, hpε, -⟩ :=
     WeierstrassCurve.exists_ratPointHom_frobenius_comp_ratPointHom_frobenius_eq_comp_nsmul_of_forall_nsmul_eq_zero
       p X hss
   -- `φ = μ ∘ Frob` and `ψ = ε ∘ Frob ∘ μ⁻¹`, with `ψ φ = p`
   have hφ₀ := WeierstrassCurve.comp_mem_rationalHomSet κ X _ X hπ hμ
-  obtain ⟨φ, hφ⟩ : ∃ φ : ↥(WeierstrassCurve.rationalEndSubring κ X),
-      (φ : AddMonoid.End (X.baseChange κ).toAffine.Point) = μ.toAddMonoidHom.comp (WeierstrassCurve.ratPointHom (frobenius κ p) (W₀ := X)) :=
-    ⟨⟨_, Subring.subset_closure hφ₀⟩, rfl⟩
   have hψ₀ := WeierstrassCurve.comp_mem_rationalHomSet κ X _ X
     (WeierstrassCurve.comp_mem_rationalHomSet κ X _ _ hμs hπW) hε
   obtain ⟨ψ, hψ⟩ : ∃ ψ : ↥(WeierstrassCurve.rationalEndSubring κ X),
@@ -448,6 +458,31 @@ theorem sqrtNeg_of_j_frob (hp2 : p ≠ 2) {a b : ℚ} (hdef : IsDefiniteRamified
   have hs : s ^ 2 ≤ 1 := by
     have hp0 : (0 : ℤ) < p := by exact_mod_cast hp.pos
     nlinarith
+  refine ⟨s, hs, fun hs0 => ?_, hcharE, ht, by rw [hn, hnp]; push_cast; ring⟩
+  have hs1 : s ^ 2 = 1 := by
+    have h1 : -1 ≤ s := by nlinarith
+    have h2 : s ≤ 1 := by nlinarith
+    rcases (show s = -1 ∨ s = 1 by omega) with h | h <;> subst h <;> norm_num
+  have : (p : ℤ) * 1 < 4 := by nlinarith
+  omega
+
+/-- **`j^p = j` gives a square root of `−p` in the endomorphism ring, at odd `p`.** For a supersingular `X` whose
+endomorphism ring is matched by `θ` with a maximal order `Λ` of the definite algebra ramified exactly at `p`. -/
+theorem sqrtNeg_of_j_frob (hp2 : p ≠ 2) {a b : ℚ} (hdef : IsDefiniteRamifiedExactlyAt a b p)
+    (X : WeierstrassCurve κ) [X.IsElliptic] (hss : ∀ P : X.toAffine.Point, p • P = 0 → P = 0)
+    (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsMaximalOrder Λ)
+    (θ : ↥(WeierstrassCurve.rationalEndSubring κ X) →+* ℍ[ℚ, a, b])
+    (hθ : Function.Injective θ) (hθΛ : Set.range θ = (Λ : Set ℍ[ℚ, a, b]))
+    (hj : X.j ^ p = X.j) : EndHasSqrtNeg κ X p := by
+  classical
+  have hπ := frob_mem_rationalHomSet p X
+  have hjW : (X.map (frobenius κ p)).j = X.j := by rw [j_frobeniusTwist κ p X, hj]
+  obtain ⟨μ, hμ, hμs⟩ := exists_rational_iso_of_j_eq (X.map (frobenius κ p)) X hjW
+  have hφ₀ := WeierstrassCurve.comp_mem_rationalHomSet κ X _ X hπ hμ
+  obtain ⟨φ, hφ⟩ : ∃ φ : ↥(WeierstrassCurve.rationalEndSubring κ X),
+      (φ : AddMonoid.End (X.baseChange κ).toAffine.Point) = μ.toAddMonoidHom.comp (WeierstrassCurve.ratPointHom (frobenius κ p) (W₀ := X)) :=
+    ⟨⟨_, Subring.subset_closure hφ₀⟩, rfl⟩
+  obtain ⟨s, hs, hs3, hcharE, ht, hnrd⟩ := frob_iso_char hp2 hdef X hss Λ hΛ θ hθ hθΛ μ hμ hμs φ hφ
   -- `t = 0`: `φ² = −p`
   by_cases hs0 : s = 0
   · subst hs0
@@ -459,9 +494,7 @@ theorem sqrtNeg_of_j_frob (hp2 : p ≠ 2) {a b : ℚ} (hdef : IsDefiniteRamified
       have h1 : -1 ≤ s := by nlinarith
       have h2 : s ≤ 1 := by nlinarith
       rcases (show s = -1 ∨ s = 1 by omega) with h | h <;> subst h <;> norm_num
-    have hp3' : p = 3 := by
-      have : (p : ℤ) * 1 < 4 := by nlinarith
-      omega
+    have hp3' : p = 3 := hs3 hs0
     subst hp3'
     set δ : ↥(WeierstrassCurve.rationalEndSubring κ X) := (2 : ℤ) • φ - ((3 * s : ℤ) : ↥(WeierstrassCurve.rationalEndSubring κ X)) with hδ
     refine ⟨δ, hθ ?_⟩
@@ -470,7 +503,7 @@ theorem sqrtNeg_of_j_frob (hp2 : p ≠ 2) {a b : ℚ} (hdef : IsDefiniteRamified
       norm_num
     have ht' : 2 * (θ φ).re = (((3 * s : ℤ) : ℚ)) := by rw [ht]; push_cast; ring
     have hre : (θ δ).re = 0 := by rw [hθδ, re_two_smul_sub, ht', sub_self]
-    have hn' : nrd (θ φ) = 3 := by rw [hn, hnp]; norm_num
+    have hn' : nrd (θ φ) = 3 := by rw [hnrd]; norm_num
     have hnrdδ : nrd (θ δ) = 3 := by
       rw [hθδ, nrd_two_smul_sub, ← ht', sub_self, hn']
       have hs1' : (s : ℚ) ^ 2 = 1 := by exact_mod_cast hs1
@@ -480,6 +513,34 @@ theorem sqrtNeg_of_j_frob (hp2 : p ≠ 2) {a b : ℚ} (hdef : IsDefiniteRamified
       rw [hre2, hs1']; norm_num
     rw [map_mul, sq_of_re_eq_zero _ hre, hnrdδ, map_neg, map_natCast]
     ext <;> simp
+
+/-- **Frobenius after any isomorphism squares to `−p`, at `p ≥ 5`.** For a supersingular `X` and a rational
+isomorphism `μ : X^{(p)} ≅ X` with rational inverse, `φ = μ ∘ Frob` has `φ² = −p`: its trace is `0`. -/
+theorem frob_iso_sq (hp5 : 5 ≤ p) {a b : ℚ} (hdef : IsDefiniteRamifiedExactlyAt a b p)
+    (X : WeierstrassCurve κ) [X.IsElliptic] (hss : ∀ P : X.toAffine.Point, p • P = 0 → P = 0)
+    (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsMaximalOrder Λ)
+    (θ : ↥(WeierstrassCurve.rationalEndSubring κ X) →+* ℍ[ℚ, a, b])
+    (hθ : Function.Injective θ) (hθΛ : Set.range θ = (Λ : Set ℍ[ℚ, a, b]))
+    (μ : (X.map (frobenius κ p)).toAffine.Point ≃+ X.toAffine.Point)
+    (hμ : μ.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ (X.map (frobenius κ p)) X)
+    (hμs : μ.symm.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ X (X.map (frobenius κ p))) :
+    ∃ φ : ↥(WeierstrassCurve.rationalEndSubring κ X), (φ : AddMonoid.End (X.baseChange κ).toAffine.Point) =
+      μ.toAddMonoidHom.comp (WeierstrassCurve.ratPointHom (frobenius κ p) (W₀ := X)) ∧
+      φ * φ = -(p : ↥(WeierstrassCurve.rationalEndSubring κ X)) := by
+  have hπ := frob_mem_rationalHomSet p X
+  have hφ₀ := WeierstrassCurve.comp_mem_rationalHomSet κ X _ X hπ hμ
+  obtain ⟨φ, hφ⟩ : ∃ φ : ↥(WeierstrassCurve.rationalEndSubring κ X),
+      (φ : AddMonoid.End (X.baseChange κ).toAffine.Point) = μ.toAddMonoidHom.comp (WeierstrassCurve.ratPointHom (frobenius κ p) (W₀ := X)) :=
+    ⟨⟨_, Subring.subset_closure hφ₀⟩, rfl⟩
+  obtain ⟨s, -, hs3, hcharE, -, -⟩ := frob_iso_char (by omega) hdef X hss Λ hΛ θ hθ hθΛ μ hμ hμs φ hφ
+  have hs0 : s = 0 := by
+    by_contra h
+    have := hs3 h
+    omega
+  subst hs0
+  refine ⟨φ, hφ, ?_⟩
+  rw [mul_zero, zero_smul, sub_zero] at hcharE
+  exact eq_neg_of_add_eq_zero_left hcharE
 
 end Forward
 
@@ -804,5 +865,171 @@ theorem deuringFrobenius_two (hD : DeuringEvery)
     j_frob_of_sqrtNeg hD hCD hfin RH.CdData.isDefiniteRamifiedExactlyAt_two X hss⟩
 
 end Two
+
+/-! ## 9. The Schwarzschild epoch at an inert prime is the quaternion algebra `(−1, −p)` -/
+
+section Schwarzschild
+
+variable {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] {p : ℕ} [Fact p.Prime] [CharP κ p]
+
+/-- The Schwarzschild epoch's curve `y² = x³ − x` (BKL's `u = 1`, `j = 1728`). -/
+def schCurve (κ : Type) [Field κ] : WeierstrassCurve κ := ⟨0, 0, 0, -1, 0⟩
+
+omit [IsAlgClosed κ] [DecidableEq κ] [Fact p.Prime] in
+theorem schCurve_isElliptic (hp2 : p ≠ 2) : (schCurve κ).IsElliptic := by
+  rw [WeierstrassCurve.isElliptic_iff]
+  have h2 : (2 : κ) ≠ 0 := Ring.two_ne_zero (by rw [ringChar.eq κ p]; exact hp2)
+  have hΔ : (schCurve κ).Δ = 2 ^ 6 := by
+    simp [schCurve, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
+      WeierstrassCurve.b₈]
+    norm_num
+  rw [hΔ]
+  exact isUnit_iff_ne_zero.mpr (pow_ne_zero _ h2)
+
+omit [IsAlgClosed κ] [DecidableEq κ] in
+/-- Frobenius fixes the Schwarzschild curve: its coefficients are `0` and `−1`. -/
+theorem schCurve_map_frobenius : (schCurve κ).map (frobenius κ p) = schCurve κ := by
+  ext <;> simp [schCurve]
+
+omit [IsAlgClosed κ] in
+/-- **The quarter turn `ι : (x, y) ↦ (−x, i y)`**, `i² = −1`, a change of variables fixing the curve. -/
+theorem exists_sch_iota (i : κ) (hi : i ^ 2 = -1) :
+    ∃ ι : (schCurve κ).toAffine.Point ≃+ (schCurve κ).toAffine.Point,
+      ∀ (x y : κ) (h : (schCurve κ).toAffine.Nonsingular x y),
+        ∃ h' : (schCurve κ).toAffine.Nonsingular (-x) (i * y), ι (.some x y h) = .some _ _ h' := by
+  have hi0 : i ≠ 0 := by
+    intro h0; rw [h0] at hi; norm_num at hi
+  set C : WeierstrassCurve.VariableChange κ := ⟨Units.mk0 i hi0, 0, 0, 0⟩ with hCdef
+  have hu : ((C.u⁻¹ : κˣ) : κ) = -i := by
+    rw [hCdef]
+    simp only [Units.val_inv_eq_inv_val, Units.val_mk0]
+    field_simp
+    linear_combination hi
+  have hC : C • schCurve κ = schCurve κ := by
+    ext
+    · rw [WeierstrassCurve.variableChange_a₁]; simp [schCurve, hCdef]
+    · rw [WeierstrassCurve.variableChange_a₂]; simp [schCurve, hCdef]
+    · rw [WeierstrassCurve.variableChange_a₃]; simp [schCurve, hCdef]
+    · rw [WeierstrassCurve.variableChange_a₄, hu]
+      simp only [schCurve, hCdef]
+      linear_combination (1 - i ^ 2) * hi
+    · rw [WeierstrassCurve.variableChange_a₆]; simp [schCurve, hCdef]
+  obtain ⟨e, he⟩ := WeierstrassCurve.exists_addEquiv_point_variableChange (schCurve κ) C
+  refine ⟨e.trans (pointAddEquivOfEq hC), fun x y h => ?_⟩
+  obtain ⟨h', he'⟩ := he x y h
+  have ex : ((C.u⁻¹ : κˣ) : κ) ^ 2 * (x - C.r) = -x := by
+    rw [hu]; simp only [hCdef]; linear_combination x * hi
+  have ey : ((C.u⁻¹ : κˣ) : κ) ^ 3 * (y - C.s * x + (C.s * C.r - C.t)) = i * y := by
+    rw [hu]; simp only [hCdef]; linear_combination (-(i * y)) * hi
+  have h'' : (schCurve κ).toAffine.Nonsingular (-x) (i * y) := by
+    rw [← ex, ← ey]; exact hC ▸ h'
+  refine ⟨h'', ?_⟩
+  rw [AddEquiv.trans_apply, he', pointAddEquivOfEq_some]
+  exact Affine.Point.some_congr ex ey _ _
+
+omit [IsAlgClosed κ] in
+theorem pointAddEquivOfEq_rational {W₁ W₂ : WeierstrassCurve κ} (h : W₁ = W₂) :
+    (pointAddEquivOfEq h).toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ W₁ W₂ ∧
+      (pointAddEquivOfEq h).symm.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ W₂ W₁ := by
+  subst h
+  exact ⟨WeierstrassCurve.id_mem_rationalHomSet κ W₁, WeierstrassCurve.id_mem_rationalHomSet κ W₁⟩
+
+/-- **The Schwarzschild epoch at an inert prime is a quaternion.** At `p ≡ 3 mod 4`, `p ≥ 7`, if `y² = x³ − x` is
+supersingular over `κ`, its endomorphism ring contains the quarter turn `ι` and Frobenius `π` with `ι² = −1`, `π² = −p`
+and `πι = −ιπ`: the relations of `i`, `j` in the record's algebra `(−1, −p)`. On the proof path: BKL's Schwarzschild bounce
+read as a point of Hartnoll–Yang's quaternion model at level `p`. -/
+theorem schwarzschild_quaternion (hp4 : p % 4 = 3) (hp5 : 5 ≤ p) {a b : ℚ} (hdef : IsDefiniteRamifiedExactlyAt a b p)
+    (hss : ∀ P : (schCurve κ).toAffine.Point, p • P = 0 → P = 0)
+    (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsMaximalOrder Λ)
+    (θ : ↥(WeierstrassCurve.rationalEndSubring κ (schCurve κ)) →+* ℍ[ℚ, a, b])
+    (hθ : Function.Injective θ) (hθΛ : Set.range θ = (Λ : Set ℍ[ℚ, a, b])) :
+    ∃ ι π : ↥(WeierstrassCurve.rationalEndSubring κ (schCurve κ)),
+      ι * ι = -1 ∧ π * π = -(p : ↥(WeierstrassCurve.rationalEndSubring κ (schCurve κ))) ∧ π * ι = -(ι * π) := by
+  classical
+  have hp : p.Prime := Fact.out
+  have : (schCurve κ).IsElliptic := schCurve_isElliptic (by omega)
+  obtain ⟨i, hi⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : κ) two_pos
+  obtain ⟨ι, hι⟩ := exists_sch_iota i hi
+  have hιr : ι.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ (schCurve κ) (schCurve κ) :=
+    rational_of_formula _ _ _ (-1) 0 i 0 0 fun x y h => by
+      obtain ⟨h', he⟩ := hι x y h
+      have ex : -x = -1 * x + 0 := by ring
+      have ey : i * y = i * y + 0 * x + 0 := by ring
+      exact ⟨by rw [← ex, ← ey]; exact h', he.trans (Affine.Point.some_congr ex ey _ _)⟩
+  obtain ⟨hr, hrs⟩ := pointAddEquivOfEq_rational (schCurve_map_frobenius (κ := κ) (p := p))
+  obtain ⟨π, hπ, hππ⟩ := frob_iso_sq hp5 hdef (schCurve κ) hss Λ hΛ θ hθ hθΛ
+    (pointAddEquivOfEq (schCurve_map_frobenius (κ := κ) (p := p))) hr hrs
+  have hπP : ∀ (x y : κ) (h : (schCurve κ).toAffine.Nonsingular x y),
+      (π : AddMonoid.End ((schCurve κ).baseChange κ).toAffine.Point) (.some x y h) =
+        .some (x ^ p) (y ^ p) ((schCurve_map_frobenius (κ := κ) (p := p)) ▸
+          ((schCurve κ).toAffine.map_nonsingular (frobenius κ p).injective x y).mpr h) := by
+    intro x y h
+    rw [hπ]
+    show pointAddEquivOfEq _ (WeierstrassCurve.ratPointMap (frobenius κ p) (.some x y h)) = _
+    rw [WeierstrassCurve.ratPointMap_some, pointAddEquivOfEq_some]
+    rfl
+  let ιE : ↥(WeierstrassCurve.rationalEndSubring κ (schCurve κ)) := ⟨ι.toAddMonoidHom, Subring.subset_closure hιr⟩
+  have hip : i ^ p = -i := by
+    obtain ⟨k, hk⟩ : ∃ k, p = 4 * k + 3 := ⟨p / 4, by omega⟩
+    rw [hk, pow_add, pow_mul, show i ^ 4 = (i ^ 2) ^ 2 by ring, hi]
+    norm_num
+    linear_combination i * hi
+  have hodd : Odd p := hp.odd_of_ne_two (by omega)
+  let ιb : ((schCurve κ).baseChange κ).toAffine.Point ≃+ ((schCurve κ).baseChange κ).toAffine.Point := ι
+  have hιb : ∀ (x y : κ) (h : ((schCurve κ).baseChange κ).toAffine.Nonsingular x y),
+      ∃ h' : ((schCurve κ).baseChange κ).toAffine.Nonsingular (-x) (i * y), ιb (.some x y h) = .some _ _ h' :=
+    fun x y h => hι x y h
+  let πb := (π : AddMonoid.End ((schCurve κ).baseChange κ).toAffine.Point)
+  have hπb : ∀ (x y : κ) (h : ((schCurve κ).baseChange κ).toAffine.Nonsingular x y),
+      ∃ h' : ((schCurve κ).baseChange κ).toAffine.Nonsingular (x ^ p) (y ^ p), πb (.some x y h) = .some _ _ h' :=
+    fun x y h => ⟨_, hπP x y h⟩
+  have hneg : ∀ (x y : κ) (h : ((schCurve κ).baseChange κ).toAffine.Nonsingular x y),
+      ∃ h' : ((schCurve κ).baseChange κ).toAffine.Nonsingular x (-y), -(Affine.Point.some x y h) = .some _ _ h' := by
+    intro x y h
+    rw [Affine.Point.neg_some]
+    have ey : ((schCurve κ).baseChange κ).toAffine.negY x y = -y := by
+      simp [Affine.negY, WeierstrassCurve.baseChange, schCurve]
+    exact ⟨by rw [← ey]; exact (Affine.nonsingular_neg _ _).mpr h, Affine.Point.some_congr rfl ey _ _⟩
+  refine ⟨ιE, π, end_ext _ fun P => ?_, hππ, end_ext _ fun P => ?_⟩
+  · -- `ι² = −1`
+    show ιb (ιb P) = -P
+    rcases P with _ | ⟨x, y, h⟩
+    · show ιb (ιb 0) = -0
+      rw [map_zero, map_zero, neg_zero]
+    · obtain ⟨h₁, e₁⟩ := hιb x y h
+      obtain ⟨h₂, e₂⟩ := hιb _ _ h₁
+      obtain ⟨h₃, e₃⟩ := hneg x y h
+      rw [e₁, e₂, e₃]
+      exact Affine.Point.some_congr (by ring) (by linear_combination y * hi) _ _
+  · -- `πι = −ιπ`
+    show πb (ιb P) = -(ιb (πb P))
+    rcases P with _ | ⟨x, y, h⟩
+    · show πb (ιb 0) = -(ιb (πb 0))
+      rw [map_zero, map_zero, map_zero, neg_zero]
+    · obtain ⟨h₁, e₁⟩ := hιb x y h
+      obtain ⟨h₂, e₂⟩ := hπb _ _ h₁
+      obtain ⟨h₃, e₃⟩ := hπb x y h
+      obtain ⟨h₄, e₄⟩ := hιb _ _ h₃
+      obtain ⟨h₅, e₅⟩ := hneg _ _ h₄
+      rw [e₁, e₂, e₃, e₄, e₅]
+      exact Affine.Point.some_congr (by rw [hodd.neg_pow]) (by rw [mul_pow, hip]; ring) _ _
+
+end Schwarzschild
+
+/-- **The Schwarzschild epoch at an inert prime, from the Fermat tree's statements.** At `p ≡ 3 mod 4`, `p ≥ 7`, over a
+field algebraic over `𝔽_p`, a supersingular `y² = x³ − x` has in its endomorphism ring `ι`, `π` with `ι² = −1`, `π² = −p`,
+`πι = −ιπ`, through the record's algebra `(−1, −p)` and `DeuringEnd`. -/
+theorem schwarzschild_quaternion_of_flt (hD : DeuringEvery)
+    (hCD : RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring)
+    (hfin : RHIntake.FLTInputs.ModularCurve_ssPlaces_finite.{0})
+    (p : ℕ) [Fact p.Prime] (hp4 : p % 4 = 3) (hp5 : 5 ≤ p)
+    (κ : Type) [Field κ] [IsAlgClosed κ] [DecidableEq κ] [CharP κ p] [Algebra (ZMod p) κ]
+    [Algebra.IsAlgebraic (ZMod p) κ] (hss : ∀ P : (schCurve κ).toAffine.Point, p • P = 0 → P = 0) :
+    ∃ ι π : ↥(WeierstrassCurve.rationalEndSubring κ (schCurve κ)),
+      ι * ι = -1 ∧ π * π = -(p : ↥(WeierstrassCurve.rationalEndSubring κ (schCurve κ))) ∧ π * ι = -(ι * π) := by
+  have : (schCurve κ).IsElliptic := schCurve_isElliptic (p := p) (by omega)
+  have hdef := RH.CdData.isDefiniteRamifiedExactlyAt_neg_one_family p Fact.out hp4
+  obtain ⟨Λ, θ, hΛ, hθ, hθΛ⟩ := deuringEnd_of_flt hD hCD hfin p κ _ _ hdef (schCurve κ) hss
+  exact schwarzschild_quaternion hp4 hp5 hdef hss Λ hΛ θ hθ hθΛ
 
 end RH.OggShtuka

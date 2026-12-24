@@ -172,6 +172,53 @@ Kneser operator and a mass gap.
      on the Hurwitz lattice, that `SU(2)` would act through Hartnoll–Yang's gauge group.
    - **[guess]** `j = 0` is where `kasner`'s denominator `1 + u + u²` vanishes. No real epoch sits there.
 
+## 5. After Deuring: the epochs as quaternions, and time reversal at the prime
+
+Tom, 2026-12-23: "can we spectulalte and extend hartnolds ideas and prove some of them". The Lean is
+`Vendor/Whole/Dec23/DeuringBridge/` (`plans_2026-12-23/deuring_bridge/NOTES.md`).
+
+1. **[Lean] Hartnoll–Yang's states at a prime level are supersingular curves.** Their gauged model at level `p` lives on the
+   class set of the quaternion algebra ramified at `{p, ∞}`. Every maximal order there is the endomorphism ring of a
+   supersingular curve (`RH.OggShtuka.DeuringEvery`, the Fermat tree's statement), and every supersingular curve's ring is a
+   maximal order (`RH.OggShtuka.deuringEnd_of_flt`). The Čerednik–Drinfeld matching makes the class set the supersingular
+   places.
+2. **[Lean] Time reversal at the prime fixes exactly the states with `√−p`.** Frobenius `j ↦ j^p` is an involution of those
+   states (`RH.OggShtuka.frob_involution_of_cerednikDrinfeld`). It fixes a curve exactly when its ring contains `√−p`
+   (`RH.OggShtuka.deuringFrobenius_of_flt`, `deuringFrobenius_two`), at `2`, at every `p ≡ 3 mod 4` and every odd
+   `p ≡ 2 mod 3`.
+   - **[known]** The number of such states is a class number of `ℚ(√−p)` (Deuring, Gross). Not in Lean.
+   - **[guess]** In their thermodynamic limit, the time-reversal-invariant states are the ones a CP-even observable sees.
+3. **[Lean] Frobenius is a quarter turn.** On every supersingular curve, Frobenius composed with any isomorphism
+   `X^{(p)} ≅ X` squares to `−p` at `p ≥ 5` (`RH.OggShtuka.frob_iso_sq`). Its trace is `0`.
+   - This is the endomorphism form of the record's "ergosurface at the equator" (`schwarzschild_ergo_equator`,
+     `flux_ergo_equator`): `a_ℓ = 0` puts the ergosurface at `2M`.
+   - **[guess]** In Hartnoll–Zhiboedov's language, the bounce at the prime has phase `i`: `π/√p` is an order-4 rotation.
+4. **[Lean] The Schwarzschild epoch at an inert prime is the quaternion algebra `(−1, −p)`.**
+   - On `y² = x³ − x` (BKL's `u = 1`) at `p ≡ 3 mod 4`, `p ≥ 7`, the quarter turn `ι : (x, y) ↦ (−x, iy)` and Frobenius `π`
+     have `ι² = −1`, `π² = −p`, `πι = −ιπ` (`RH.OggShtuka.schwarzschild_quaternion_of_flt`). These are the relations of `i`
+     and `j` in the record's algebra `(−1, −p)` (`RH.CdData.isDefiniteRamifiedExactlyAt_neg_one_family`).
+   - Hypothesis: the curve is supersingular over the algebraically closed field. The record proves it over `𝔽_p`
+     (`schwarzschild_noTorsion`), not over the closure.
+   - So the Schwarzschild bounce is, at each inert prime, a point of Hartnoll–Yang's model at level `p`. `ι` is the shear `i`
+     of `RH.FluxQuaternion`, and `π` is the bounce at the prime.
+   - **[known]** It is Gross's CM point for `ℚ(i)` at level `p`. **[guess]** By Gross's formula its overlap with a Brandt
+     eigenstate is `L(f, 1) L(f ⊗ χ₋₄, 1)`, so a curve of positive rank is invisible to the Schwarzschild state.
+5. **[guess] The flux corner at `p ≡ 2 mod 3` is `(−3, −p)`.**
+   - On `y² = x³ + 1` the order-3 turn `ρ : (x, y) ↦ (ζx, y)` and Frobenius have `πρ = ρ²π`, since `ζ^p = ζ²`. The proof has
+     the same shape as item 4; not built.
+   - Then the record's two algebra families `(−1, −p)` and `(−3, −p)` are exactly the endomorphism algebras of BKL's two
+     special epochs.
+6. **[guess] The other CM epochs.** `j = 8000, 54000, 287496, 16581375` at their inert primes would carry the algebras
+   `(−2, −p)`, `(−3, −p)`, `(−1, −p)`, `(−7, −p)` with their CM orders inside. This needs Deuring's reduction criterion,
+   which is not in the tree.
+7. **[Lean] + open: Pizer reaches every prime.**
+   - Hartnoll–Yang cite Pizer for the Jacquet–Langlands step. The record has Pizer's maximal order at every `p ≡ 1 mod 4`
+     (`RH.PizerOrder.isMaximalOrder_O2`, `exists_data`).
+   - Its algebra `(−p, −q)` being ramified exactly at `p` is not proved. **[known]** It is (Hilbert symbols at `p`, at the
+     primes of `q` and at `2`).
+   - The record's door for it is `RH.CdData.isDefiniteRamifiedExactlyAt_of_aniso_iff`. With that, `DeuringEnd` and
+     `DeuringFrobenius` hold at every prime.
+
 ## What "we have it" covers
 
 **Held** (Lean, or tested to many digits):

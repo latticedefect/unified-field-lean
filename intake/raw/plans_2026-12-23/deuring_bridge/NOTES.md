@@ -3,7 +3,7 @@
 Tom, 2026-12-23: "Start item 9, the Deuring bridge" (item 9 of `dag/plans/2026-12-23_priorities.md`).
 
 Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axioms.out`):
-`Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems) and `DeuringFrobenius.lean` (29 theorems, Tom: "Build it", "Build p = 2").
+`Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems) and `DeuringFrobenius.lean` (37 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas").
 
 ## What it proves
 
@@ -53,12 +53,26 @@ At `2` (`sqrtNeg_two`, `deuringFrobenius_two`): the Hurwitz order of `(−1, −
 (`iAddJ_mem_sq`), and conjugating it along the change of variables `X ≅ X₀` (`conj_mem_rationalEndSubring`) gives `√−2`
 in `End(X)`. So the criterion holds at `2`, both sides true.
 
+## Frobenius as a quarter turn, and the Schwarzschild epoch (Tom: "can we spectulalte and extend hartnolds ideas")
+
+- `frob_iso_char`, `frob_iso_sq`: for any rational `μ : X^{(p)} ≅ X` with rational inverse, `μ ∘ Frob` has norm `p` and
+  trace `p s`, `s² ≤ 1`, `s ≠ 0` only at `p = 3`; so at `p ≥ 5` it squares to `−p`. The forward direction above is now read
+  off this lemma.
+- `schwarzschild_quaternion`, `schwarzschild_quaternion_of_flt`: on `y² = x³ − x` (`schCurve`) at `p ≡ 3 mod 4`, `p ≥ 7`,
+  supersingular over `κ`, the quarter turn `ι : (x, y) ↦ (−x, iy)` (a change of variables, `exists_sch_iota`) and Frobenius
+  `π` (an endomorphism, since the coefficients are in `𝔽_p`, `schCurve_map_frobenius`) have `ι² = −1`, `π² = −p`,
+  `πι = −ιπ`: the relations of `i`, `j` in the record's `(−1, −p)`. Hypothesis: supersingular over `κ` (the record has it
+  over `𝔽_p`, `RH.BilliardBound.schwarzschild_noTorsion`).
+- The speculative reading against Hartnoll's papers is §5 of `plans_2026-12-22/hartnoll_adelic/BKL_ARITHMETIC.md`.
+
 ## What item 9 still needs
 
 - `RH.OggShtuka.DeuringFrobenius` as stated quantifies over every algebraically closed `κ` of characteristic `p`; the
   theorem here takes `κ` algebraic over `𝔽_p` (where `DeuringEnd` and the matching live). The Ogg doors use it at
   `AlgebraicClosure (ZMod p)`.
-- A definite algebra ramified exactly at `p` for the primes `p ≡ 1 mod 12` not covered by the record's algebras.
+- A definite algebra ramified exactly at `p` for the primes `p ≡ 1 mod 12` not covered by the record's algebras: the record
+  has Pizer's maximal order there (`RH.PizerOrder`), not its algebra's ramification.
+- Supersingularity of `y² = x³ − x` over the algebraic closure at `p ≡ 3 mod 4`; the flux corner's `(−3, −p)` analogue.
 - Deuring's reduction criterion for CM curves (a curve with CM by `K` is supersingular at `p` exactly when `p` does not
   split in `K`), which the four CM epochs of `CMEpochs` need (priorities item 7), is not this theorem and is not built.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.

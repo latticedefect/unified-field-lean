@@ -39,3 +39,11 @@ import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 #print axioms RH.OggShtuka.iAddJ_mem_sq
 #print axioms RH.OggShtuka.sqrtNeg_two
 #print axioms RH.OggShtuka.deuringFrobenius_two
+#print axioms RH.OggShtuka.frob_iso_char
+#print axioms RH.OggShtuka.frob_iso_sq
+#print axioms RH.OggShtuka.schCurve_isElliptic
+#print axioms RH.OggShtuka.schCurve_map_frobenius
+#print axioms RH.OggShtuka.exists_sch_iota
+#print axioms RH.OggShtuka.pointAddEquivOfEq_rational
+#print axioms RH.OggShtuka.schwarzschild_quaternion
+#print axioms RH.OggShtuka.schwarzschild_quaternion_of_flt
