@@ -1,0 +1,47 @@
+# cube_glue: how the flux through the cubes of the 4D lattice is tied (2026-12-23)
+
+Tom, 2026-12-23: "we have the geometry and the glueing of the flux", "Build the cube gluing in 4D".
+
+The Lean is in the tree: `Vendor/Whole/Dec23/CubeGlue/{CubeFlux, FluxSum}.lean`, namespace `RH.CubeGlue`, 56 theorems, imported by
+`Vendor.lean`. `Axioms.lean` prints the axioms of each into `axioms.out`: all `[propext, Classical.choice, Quot.sound]` or fewer. No theorem has an
+open input. It is on the tree's own 4D lattice: `StatementsV3.plaquetteHolonomy`, `latticeHaar 2 L`, `wilsonAction 2 L β`, `wilsonPartitionFunction 2 L β`,
+and on the characters of `YMCentre.Toy2D`.
+
+`χ_k` of the holonomy of a face is read as `k` units of flux through it.
+
+## What is proved
+
+| Theorem | Statement |
+|---|---|
+| `link_average`, `merge` | one link may be integrated first; two faces that share it then carry one flux and become one face, over `k + 1` |
+| **`cap_up`, `cap_down`** | on a cube, integrating the four links round one face glues that face and the four sides onto the opposite one: one flux `a` on all five, and `χ_a` of the opposite face over `(a + 1)⁴`. The word closes by the cube's Bianchi identity |
+| **`cube_flux`** | the six faces of a cube carry one flux: the integral is `1/(a + 1)⁴` if all six are `a`, zero otherwise (`L ≥ 2`) |
+| **`four_cubes`** | four cubes meet at a face in four dimensions (`±ρ`, `±σ`): with fluxes `a₁, …, a₄` on them and any `f` on the face, `∏ 1/(a_i + 1)⁴ · ∫ χ_{a₁} χ_{a₂} χ_{a₃} χ_{a₄} f` over the group (`L ≥ 3`) |
+| `chi_mul`, `triple` | Clebsch and Gordan's rule, and three fluxes at a face: one way if the sum is even and each is at most the sum of the other two, none otherwise |
+| `two_cubes` | two cubes at right angles on one face, in closed form |
+| **`flux_sum`** | for every `β > 0` and `L`, `Z/(e^{−β} Z_β)^{6L⁴}` is the absolutely convergent sum over all `k : Face L → ℕ` of `∏_p (k_p + 1) κ_{k_p}(β) · fluxAmp k` |
+| **`flux_even`** | `fluxAmp k ≠ 0` only if the fluxes of the faces at each link have an even sum |
+| `fluxAmp_cube` | on assignments supported on one cube, `fluxAmp` is the value of `cube_flux` |
+
+## Against two dimensions
+
+In 2D two faces meet at a link, so the flux is one number on a connected surface, and the partition function is one sum over it
+(`RH.YangMillsTheta.genusZ_hasSum`), with `Γ(s) ζ(2s + 2g − 2)` as its area transform. In 4D six faces meet at a link and four cubes at a face. The flux is
+equal around a cube, but where cubes meet it combines by Clebsch and Gordan's rule, so the partition function is a sum over one number for each face.
+
+## What it does not say
+
+- For a general assignment `fluxAmp` is an integral, not a product over cubes: where cubes share edges as well as faces the recoupling (6j) symbols
+  enter, and they are not here.
+- `flux_even` is the parity part of flux conservation at a link. The inequality (each flux at most the sum of the others at that link) is proved at a
+  shared face only (`triple`), not at a link.
+- No transform to `ζ`, no statement on zeros, and no bound on the gap follows.
+
+## Checks
+
+`scratch/cube_check.py`, `.out`: quick test, not a receipt. Haar links sampled (10⁶): one cube with flux 1 and 2, one cube with a changed face, two cubes
+at right angles, and the group integrals at a face, all against the values above.
+
+Searched before starting: `bianchi`, `character expansion`, `spin foam`, `intertwin`, `6j`, `clebsch`, `fusion` over `*.lean` in `Vendor/` and `intake/raw/`
+and over the notes, `STATE.md`, `YM_MAP.md`, `docs/`, and theorem names with `cube`. Found: `RH.ClassGaugeBridge.clebschGordan` (the rule for one factor
+`χ₁`), Schultz's 2D character expansion; no cube of `SU(2)` faces.

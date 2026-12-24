@@ -1,0 +1,61 @@
+import Vendor.Whole.Dec23.CubeGlue.FluxSum
+
+-- CubeFlux
+#print axioms RH.CubeGlue.setLink_self
+#print axioms RH.CubeGlue.setLink_ne
+#print axioms RH.CubeGlue.Free.link
+#print axioms RH.CubeGlue.Free.mul
+#print axioms RH.CubeGlue.Free.inv
+#print axioms RH.CubeGlue.Free.comp
+#print axioms RH.CubeGlue.continuous_link
+#print axioms RH.CubeGlue.continuous_setLink
+#print axioms RH.CubeGlue.integral_mulLink
+#print axioms RH.CubeGlue.link_average
+#print axioms RH.CubeGlue.glue_link
+#print axioms RH.CubeGlue.merge
+#print axioms RH.CubeGlue.cap
+#print axioms RH.CubeGlue.shift_apply
+#print axioms RH.CubeGlue.shift_of_ne
+#print axioms RH.CubeGlue.shift_self
+#print axioms RH.CubeGlue.shift_comm
+#print axioms RH.CubeGlue.one_ne
+#print axioms RH.CubeGlue.shift_ne
+#print axioms RH.CubeGlue.LevelFree.mul
+#print axioms RH.CubeGlue.LevelFree.inv
+#print axioms RH.CubeGlue.LevelFree.comp
+#print axioms RH.CubeGlue.levelFree_vert
+#print axioms RH.CubeGlue.levelFree_low
+#print axioms RH.CubeGlue.levelFree_perp
+#print axioms RH.CubeGlue.levelFree_side
+#print axioms RH.CubeGlue.continuous_hol
+#print axioms RH.CubeGlue.cap_up
+#print axioms RH.CubeGlue.cap_down
+#print axioms RH.CubeGlue.face_haar
+#print axioms RH.CubeGlue.cube_flux
+#print axioms RH.CubeGlue.continuous_tentUp
+#print axioms RH.CubeGlue.continuous_tentDown
+#print axioms RH.CubeGlue.tentUp_glue
+#print axioms RH.CubeGlue.tentDown_glue
+#print axioms RH.CubeGlue.levelFree_tentUp
+#print axioms RH.CubeGlue.levelFree_tentDown
+#print axioms RH.CubeGlue.levelFree_tentDown_self
+#print axioms RH.CubeGlue.four_cubes
+#print axioms RH.CubeGlue.chi_mul
+#print axioms RH.CubeGlue.triple_of_le
+#print axioms RH.CubeGlue.triple
+#print axioms RH.CubeGlue.two_cubes
+
+-- FluxSum
+#print axioms RH.CubeGlue.prodSeries_equiv
+#print axioms RH.CubeGlue.prodSeries_empty
+#print axioms RH.CubeGlue.prod_two
+#print axioms RH.CubeGlue.prodSeries_option
+#print axioms RH.CubeGlue.prodSeries
+#print axioms RH.CubeGlue.continuous_face
+#print axioms RH.CubeGlue.wilson_weight
+#print axioms RH.CubeGlue.flux_sum
+#print axioms RH.CubeGlue.negOne_comm
+#print axioms RH.CubeGlue.negOne_pow_inv
+#print axioms RH.CubeGlue.hol_flip
+#print axioms RH.CubeGlue.flux_even
+#print axioms RH.CubeGlue.fluxAmp_cube

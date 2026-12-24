@@ -92,7 +92,7 @@ b = 10, 100, 1000, 10000; the lattice sum at t = 0.3 is 1.509012 at b = 2000 aga
 `scratch/genus_check.py`, `.out`: quick test, not a receipt. The lattice integral of `genusZ` sampled from Haar measure against the sum of 3, in eight
 cases with `g = 0, …, 3`: all within 1.1 standard errors.
 
-Not covered: four dimensions, where the fluxes through the faces of each cube are tied; SU(3).
+Not covered: SU(3). Four dimensions, where the fluxes through the faces of each cube are tied, is `RH.CubeGlue` (`plans_2026-12-23/cube_glue/`).
 
 ## SU(3) (`SU3Torus.lean`; Tom, 2026-12-22: "Try SU(3)")
 

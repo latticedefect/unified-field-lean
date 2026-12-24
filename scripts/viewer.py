@@ -305,6 +305,7 @@ AREA_OF_PREFIX = {
     'RH.EisensteinCount': 4,
     'RH.TransferOperator': 4,
     'RH.OneBox': 4,
+    'RH.CubeGlue': 4,
     'RH.RotorLeeYang': 2,
     'RH.KroneckerFill': 5,
     'RH.RootFill': 10,

@@ -220,6 +220,8 @@ inputs as "hypothesis". The connected-group forms are live; groups with several 
 |---|---|---|
 | 2D, SU(2), every `β > 0` | a gap of the transfer on the cylinder of circumference `L`, at least `L·(4/β)(1 − 2/β)` | **in this tree**: `YMCentre.Toy2D.toy2D_vacuum_gap_unconditional`, `toy2D_mass_lower` (`#print axioms` of the first on 2026-12-23: standard) |
 | 2D torus, SU(2) | the lattice integral, its continuum limit, its transform `Γ(s)ζ(2s)` | **in this tree**: `RH.MigdalJoin.migdal_torus`, `RH.YangMillsTheta` |
+| 2D closed surfaces of genus `g`, SU(2) | the lattice sum, its continuum limit, its transform `Γ(s)ζ(2s + 2g − 2)` | **in this tree**: `RH.YangMillsTheta.genusZ_hasSum`, `tendsto_genus`, `mellin_ymGenus` |
+| 4D torus, SU(2), every `β > 0` | the partition function as a sum over fluxes through the faces; one flux round each cube; Clebsch–Gordan where cubes meet at a face. No gap | **in this tree**: `RH.CubeGlue.flux_sum`, `cube_flux`, `four_cubes` |
 | 4D, strong coupling | the infinite-volume gap and clustering for `\|β\| < log(64/63)/4 ≈ 0.0039` | `ym_gap`: `LimitGap.limit_has_gap`, `TimeClustering` |
 | 4D, strong coupling | a gap of the transfer spectra with one rate on every large torus, for `18 tanh β < 1` (`β < 0.0556`) | `ym_gap`: `StrongSlice.sliceRatio_strong` |
 | 4D, strong coupling | the area law for Wilson loops, for groups with a scalar centre element of prime order, while `121²(e^{2β} − 1) ≤ 1/2` (`β ≤ 1.7·10⁻⁵`) | `ym_gap`: `StrongAnimals.wilson_rect_area_law` |
