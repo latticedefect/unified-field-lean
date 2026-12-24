@@ -1182,6 +1182,7 @@ Vendor.Whole.Dec23.QueensKerr.SurfaceCurvature	Vendor/Whole/Dec23/QueensKerr/Sur
 Vendor.Whole.Dec23.QueensKerr.ErgoMetric	Vendor/Whole/Dec23/QueensKerr/ErgoMetric.lean		.			
 Vendor.Whole.Dec23.QueensKerr.HorizonMetric	Vendor/Whole/Dec23/QueensKerr/HorizonMetric.lean		.			
 Vendor.Whole.Dec23.ErhFill.ErhFill	Vendor/Whole/Dec23/ErhFill/ErhFill.lean		.			
+Vendor.Whole.Dec23.FltInputs.Applied	Vendor/Whole/Dec23/FltInputs/Applied.lean		.			
 Vendor.Whole.Dec23.FltInputs.CorrespondenceSingle	Vendor/Whole/Dec23/FltInputs/CorrespondenceSingle.lean		.			
 Vendor.Whole.Dec23.FltInputs.DegeneracyIntegral	Vendor/Whole/Dec23/FltInputs/DegeneracyIntegral.lean		.			
 Vendor.Whole.Dec23.FltInputs.EveryLevel	Vendor/Whole/Dec23/FltInputs/EveryLevel.lean		.			

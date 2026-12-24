@@ -5,6 +5,7 @@ import Vendor.Whole.Dec23.FltInputs.DegeneracyIntegral
 import Vendor.Whole.Dec23.FltInputs.PrincipalRoof
 import Vendor.Whole.Dec23.FltInputs.FromFlt
 import Vendor.Whole.Dec23.FltInputs.EveryLevel
+import Vendor.Whole.Dec23.FltInputs.Applied
 
 #print axioms RH.FltInputs.valuationSubring_isAlgClosed_residueField_of_isAlgClosed
 #print axioms RH.FltInputs.valuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat
@@ -34,6 +35,51 @@ import Vendor.Whole.Dec23.FltInputs.EveryLevel
 #print axioms RH.FltInputs.modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
 #print axioms RH.FltInputs.modularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC
 #print axioms RH.FltInputs.ramanujan_every_level
+#print axioms RH.FltInputs.fltLevelInputs
+#print axioms RH.FltInputs.BrandtRamanujan.brandt_ramanujan_of_flt
+#print axioms RH.FltInputs.BrandtRamanujan.weil_jZero_of_flt
+#print axioms RH.FltInputs.CdBalance.cd_ss_shtuka_ramanujan
+#print axioms RH.FltInputs.CdBalance.cd_ss_shtuka_ramanujan_maximal
+#print axioms RH.FltInputs.CdData.brandt_ramanujan_of_flt_of_definite
+#print axioms RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_five
+#print axioms RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_seven
+#print axioms RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_thirteen
+#print axioms RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_three
+#print axioms RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_two
+#print axioms RH.FltInputs.DeepEveryLevel.deepRH_every_level
+#print axioms RH.FltInputs.EisensteinTorus.flux_quaternion_of_inert
+#print axioms RH.FltInputs.EisensteinTorus.schwarzschild_quaternion_of_inert
+#print axioms RH.FltInputs.ExponentEveryLevel.rung_every_level
+#print axioms RH.FltInputs.GluedGenus.balancedAt_ssGenus
+#print axioms RH.FltInputs.GluedGenus.ramanujan_ssGenus
+#print axioms RH.FltInputs.HeckeMatchLevelOne.oggRings_iff_oggCurves
+#print axioms RH.FltInputs.Levels.fltBrandtFacts
+#print axioms RH.FltInputs.Levels.fltPencil_nonneg
+#print axioms RH.FltInputs.Levels.flt_site_sq_le_four
+#print axioms RH.FltInputs.Levels.rh_of_flt_banach
+#print axioms RH.FltInputs.Levels.rh_of_flt_banach_heckeClip
+#print axioms RH.FltInputs.Levels.rh_of_flt_deficit_limit
+#print axioms RH.FltInputs.Levels.rh_of_flt_sites
+#print axioms RH.FltInputs.Levels.rh_of_flt_sites_vitali
+#print axioms RH.FltInputs.Levels.ssHeckeMatrixC_apply
+#print axioms RH.FltInputs.Levels.ssHeckeMatrixC_balance
+#print axioms RH.FltInputs.Levels.ssHeckeMatrixC_col_sum
+#print axioms RH.FltInputs.OggShtuka.cm28Epoch_end
+#print axioms RH.FltInputs.OggShtuka.cmEpoch_end
+#print axioms RH.FltInputs.OggShtuka.deuringEnd_every_prime
+#print axioms RH.FltInputs.OggShtuka.deuringEnd_of_flt
+#print axioms RH.FltInputs.OggShtuka.deuringFrobenius_every_prime
+#print axioms RH.FltInputs.OggShtuka.deuringFrobenius_of_flt
+#print axioms RH.FltInputs.OggShtuka.deuringFrobenius_one_mod_four
+#print axioms RH.FltInputs.OggShtuka.deuringFrobenius_three_mod_four
+#print axioms RH.FltInputs.OggShtuka.deuringFrobenius_two_mod_three
+#print axioms RH.FltInputs.OggShtuka.deuring_both_ways
+#print axioms RH.FltInputs.OggShtuka.flux_quaternion_algClosed
+#print axioms RH.FltInputs.OggShtuka.flux_quaternion_of_flt
+#print axioms RH.FltInputs.OggShtuka.schwarzschild_quaternion_algClosed
+#print axioms RH.FltInputs.OggShtuka.schwarzschild_quaternion_of_flt
+#print axioms RH.FltInputs.ShtukaRungs.shtuka_rungs
+#print axioms RH.FltInputs.ThetaLifts.theta_bound_every_level
 
 -- each theorem's type is exactly its input
 example : RHIntake.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0} :=

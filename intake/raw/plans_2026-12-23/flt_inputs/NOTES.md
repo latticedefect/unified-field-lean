@@ -11,6 +11,20 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
   `ringHom_isIntegral_of_adjoin`.
 - `PrincipalRoof.lean`: principal divisors on the degeneracy curve, through `Vendor/FLT`'s separability of `j(q^m)` and
   `Vendor/P2M`'s `hasPrincipalDivisors_of_transcendental_of_isSeparable`.
+- `Applied.lean` (Tom: "Apply them"): the theorems of the tree that take FLT inputs as their first hypotheses, with those
+  hypotheses supplied: 44 of them, each `RH.FltInputs.<namespace>.<name> : type_of% (@T p₁ … p_k) := @T p₁ … p_k`, so its
+  statement is exactly `T`'s with the k inputs removed, and `fltLevelInputs`, the eleven-field bundle
+  `RH.FLTRamanujan.Levels.FLTLevelInputs`. Among them: `Levels.rh_of_flt_sites`, `Levels.rh_of_flt_sites_vitali`,
+  `Levels.rh_of_flt_banach`, `Levels.flt_site_sq_le_four`, `BrandtRamanujan.brandt_ramanujan_of_flt`,
+  `GluedGenus.ramanujan_ssGenus`, `ShtukaRungs.shtuka_rungs`, `CdBalance.cd_ss_shtuka_ramanujan`, the `CdData` instances at
+  levels 2, 3, 5, 7, 13, `DeepEveryLevel.deepRH_every_level`, `ExponentEveryLevel.rung_every_level`,
+  `ThetaLifts.theta_bound_every_level`, and the Deuring theorems of `RH.OggShtuka` (`deuring_both_ways`, `deuringEnd_every_prime`,
+  `deuringFrobenius_every_prime`, …). The list came from Lean: every theorem whose type mentions an `RHIntake.FLTInputs`
+  proposition, `RH.OggShtuka.DeuringEvery` or `FLTLevelInputs`, with the position of each such binder. Not written: the
+  `RH.KroneckerFill` and `Theorems/` copies of the same theorems, the two `RH.MixedEichlerShimura` routes to Eichler–Shimura
+  through `SpecialFibreData`, and 15 theorems whose input binders are not first (the Ogg statements with other hypotheses
+  before them, four `CdData` doors); a first version stated those 15 from Lean's printed types, and its build ran the machine
+  out of memory. Built with `scripts/memguard.sh` (floor 5 GB, at most 12 GB for one Lean process): 88 s, 9.1 GB at most.
 - `EveryLevel.lean`: `RH.FltInputs.ramanujan_every_level`, which is `RH.FLTRamanujan.Levels.ramanujan_every_level_vendored`
   with its nineteen FLT inputs supplied by the theorems here: for every prime `p`, a place `A` of `ℚ̄` over `p` and a prime
   `ℓ ≠ p` with both degeneracy maps of level 1 integral, a half-step family on the supersingular places of level 1 with the

@@ -58,6 +58,53 @@
  Classical.choice,
  Quot.sound]
 'RH.FltInputs.ramanujan_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.fltLevelInputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.BrandtRamanujan.brandt_ramanujan_of_flt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.BrandtRamanujan.weil_jZero_of_flt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.CdBalance.cd_ss_shtuka_ramanujan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.CdBalance.cd_ss_shtuka_ramanujan_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.CdData.brandt_ramanujan_of_flt_of_definite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.DeepEveryLevel.deepRH_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.EisensteinTorus.flux_quaternion_of_inert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.EisensteinTorus.schwarzschild_quaternion_of_inert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.FltInputs.ExponentEveryLevel.rung_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.GluedGenus.balancedAt_ssGenus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.GluedGenus.ramanujan_ssGenus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.HeckeMatchLevelOne.oggRings_iff_oggCurves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.fltBrandtFacts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.fltPencil_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.flt_site_sq_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.rh_of_flt_banach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.rh_of_flt_banach_heckeClip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.rh_of_flt_deficit_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.rh_of_flt_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.rh_of_flt_sites_vitali' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.ssHeckeMatrixC_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.ssHeckeMatrixC_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.Levels.ssHeckeMatrixC_col_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.cm28Epoch_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.cmEpoch_end' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.deuringEnd_every_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.deuringEnd_of_flt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.deuringFrobenius_every_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.deuringFrobenius_of_flt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.deuringFrobenius_one_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.deuringFrobenius_three_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.deuringFrobenius_two_mod_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.deuring_both_ways' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.flux_quaternion_algClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.flux_quaternion_of_flt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.schwarzschild_quaternion_algClosed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.OggShtuka.schwarzschild_quaternion_of_flt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.ShtukaRungs.shtuka_rungs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.ThetaLifts.theta_bound_every_level' depends on axioms: [propext, Classical.choice, Quot.sound]
 RH.FltInputs.ramanujan_every_level : ∀ (p : ℕ),
   Nat.Prime p →
     ∀ (A : ValuationSubring (AlgebraicClosure ℚ)),
@@ -75,4 +122,4 @@ RH.FltInputs.ramanujan_every_level : ∀ (p : ℕ),
                     (∀ (i : ↑(ModularCurve.ssPlaces p 1 (IsLocalRing.ResidueField ↥A))),
                         F.mass i = 1 / ↑(ModularCurve.placeWidthChar p 1 ↑i)) ∧
                       F.Ramanujan
-guard: lowest available 7849 MB, 124 s, done
+memguard: lowest available 8467 MB, largest Lean process 8576 MB, 67 s, done
