@@ -94,7 +94,7 @@ theorem principal_isGeodesicAt {ε θ₀ : ℝ} (hε : ε ^ 2 = 1) {γ : ℝ →
       · exact (dr s).differentiableAt
       · exact (dθ s).differentiableAt
       · exact h0.angle.differentiableAt
-    · have e : (fun u => vel γ u i) =ᶠ[𝓝 s] fun u => principal M a (ε * u) ε i := hv.mono fun u hu => by rw [hu]
+    · have e : (fun u => vel γ u i) =ᶠ[𝓝 s] fun u => principal M a (ε * u) ε i := hv.mono fun u hu => congrFun hu i
       refine DifferentiableAt.congr_of_eventuallyEq ?_ e
       fin_cases i
       · exact (((dεs.pow 2).add_const (a ^ 2)).div dD hD).differentiableAt
@@ -111,10 +111,9 @@ theorem principal_isGeodesicAt {ε θ₀ : ℝ} (hε : ε ^ 2 = 1) {γ : ℝ →
       fin_cases i <;> simp [principal] <;> field_simp
     have hme : ∀ l, (fun u => mom (kerrBL M a) γ u l) =ᶠ[𝓝 s]
         fun u => (![-1, Sig a (ε * u) θ₀ / Del M a (ε * u) * ε, 0, a * sin θ₀ ^ 2] : Coord 4) l :=
-      fun l => hm.mono fun u hu => by rw [hu]
+      fun l => hm.mono fun u hu => congrFun hu l
     have eW := fW_principal (M := M) (a := a) hD θ₀ ε
     have eX := fX_principal M a (ε * s) ε
-    have hε0 : ε * ε = 1 := by linarith
     intro l
     refine HasDerivAt.congr_of_eventuallyEq ?_ (hme l)
     fin_cases l
@@ -127,7 +126,7 @@ theorem principal_isGeodesicAt {ε θ₀ : ℝ} (hε : ε ^ 2 = 1) {γ : ℝ →
       generalize Sig a (ε * s) θ₀ = S at *
       generalize Del M a (ε * s) = Δ at *
       field_simp
-      linear_combination (2 * ε * s * Δ - S * 2 * (ε * s - M)) * hε0 + 0 * hε
+      linear_combination (ε * s * Δ - ε * s * S + S * M) * hε
     · refine (hasDerivAt_const s (0 : ℝ)).congr_deriv ?_
       simp only [Fin.reduceFinMk]
       rw [force_BL_θ hdom, hv0, h1, h2, fBθ, eW, eX]
@@ -136,7 +135,7 @@ theorem principal_isGeodesicAt {ε θ₀ : ℝ} (hε : ε ^ 2 = 1) {γ : ℝ →
       generalize Sig a (ε * s) θ₀ = S at *
       generalize Del M a (ε * s) = Δ at *
       field_simp
-      linear_combination 0 * hε
+      linear_combination -(2 * a ^ 2 * sin θ₀ * cos θ₀) * hε
     · exact (hasDerivAt_const s (a * sin θ₀ ^ 2)).congr_deriv (by simp only [Fin.reduceFinMk]; rw [force_BL_φ, mul_zero])
   · rw [quad_kerrBL, hv0, h1, h2]
     exact kerr_principal_null hε hS hD
@@ -233,6 +232,12 @@ theorem ingoingRay_isGeodesic (M : ℝ) (ha : a ≠ 0) (v₀ φ₀ : ℝ) {θ₀
   · have := quad_In (M := M) (hS s) (vel γ s)
     refine this.trans ?_
     rw [hv]; simp [fB, fW, fX]
+
+/-- The ingoing ray is the ray `t = t₀ − r*(r)`, `φ = φ₀ − r♯(r)` of `principalRay` in ingoing coordinates: there `v = t + r*` and
+`φ̃ = φ + r♯` are constant along it. -/
+theorem toIngoing_principalRay (M a t₀ θ₀ φ₀ s : ℝ) :
+    toIngoing M a (principalRay M a (-1) t₀ θ₀ φ₀ s) = ![t₀, -s, θ₀, φ₀] := by
+  ext i; fin_cases i <;> simp [toIngoing, principalRay]
 
 /-- **With `a² > M²`, where `Δ` has no zero, the principal curves are null geodesics on all of `ℝ`** in Boyer–Lindquist coordinates, and
 they exist. -/

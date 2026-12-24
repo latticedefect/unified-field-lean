@@ -256,7 +256,7 @@ theorem kerr_mode {M a : ℝ} (ha : 0 ≤ a) (h : a < M) {p : Coord 4} (hp : p �
   generalize Complex.exp (-(Complex.I * om * p 0)) = E at *
   generalize Complex.exp (Complex.I * m * p 3) = G at *
   generalize ((√(p 1 ^ 2 + a ^ 2) : ℝ) : ℂ)⁻¹ = W at *
-  linear_combination (E * S0 * G) * R + (E * u0 * W * G) * hs + (E * u0 * W * S0 * G) * sc' -
+  linear_combination (E * S0 * G) * R + (E * u0 * W * G) * hs + (E * u0 * W * S0 * G) * sc' +
     (E * u0 * W * S0 * G) * pt' +
     (4 * M * a * p 1 / (Del M a (p 1) : ℂ) * om * m * E * u0 * W * S0 * G) * Complex.I_sq
 
@@ -320,7 +320,7 @@ theorem schwarzschild_mode {M : ℝ} (hM : 0 < M) {p : Coord 4} (hp : p ∈ kerr
   simp only [Complex.ofReal_mul, Complex.ofReal_add] at pt' g2'
   rw [Complex.ofReal_zero]
   linear_combination (χ (p 0) (tort M 0 (p 1)) * ((p 1)⁻¹ : ℝ)) * hs -
-    (deriv (deriv fun t => χ t (tort M 0 (p 1))) (p 0) * Y (p 2) (p 3)) * g2' -
+    (deriv (deriv fun t => χ t (tort M 0 (p 1))) (p 0) * Y (p 2) (p 3)) * g2' +
     (χ (p 0) (tort M 0 (p 1)) * Y (p 2) (p 3)) * pt'
 
 /-! ## At the horizon -/
@@ -354,35 +354,36 @@ theorem outProfile_deriv (p : ℝ) : deriv (outProfile p) = fun x => Complex.I *
     simpa using (Complex.ofRealCLM.hasDerivAt (x := x)).const_mul (Complex.I * p)
   unfold outProfile; rw [h1.cexp.deriv]; ring
 
+theorem outProfile_residual (p q x : ℝ) :
+    deriv (deriv (outProfile p)) x + (q : ℂ) * outProfile p x = ((q - p ^ 2 : ℝ) : ℂ) * outProfile p x := by
+  rw [outProfile_deriv, deriv_const_mul_field, outProfile_deriv]
+  push_cast
+  linear_combination (p ^ 2 * outProfile p x) * Complex.I_sq
+
+theorem norm_outProfile (p x : ℝ) : ‖outProfile p x‖ = 1 := by
+  rw [outProfile, Complex.norm_exp]; simp
+
 /-- **Near the horizon the outgoing mode is `e^{−ip(t − r*)}` with `p = ω − mΩ₊`**: on it the radial operator of `kerr_mode` tends to
 zero at `r₊`, for every `ω`, `m` and eigenvalue `lam`; `Ω₊` is the tree's `RH.KerrComplexTime.omp`. -/
 theorem horizon_outgoing {M a : ℝ} (ha : 0 ≤ a) (h : a < M) (om m lam : ℝ) :
     Tendsto (fun r => deriv (deriv (outProfile (om - m * omp M a))) (tort M a r) +
         (((om - m * a / (r ^ 2 + a ^ 2)) ^ 2 - pot M a lam r : ℝ) : ℂ) * outProfile (om - m * omp M a) (tort M a r))
       (𝓝[>] rp M a) (𝓝 0) := by
-  set p := om - m * omp M a with hpdef
   have hp0 := rp_pos' ha h
   have hne : rp M a ^ 2 + a ^ 2 ≠ 0 := by positivity
-  have e : ∀ r, deriv (deriv (outProfile p)) (tort M a r) +
-      (((om - m * a / (r ^ 2 + a ^ 2)) ^ 2 - pot M a lam r : ℝ) : ℂ) * outProfile p (tort M a r) =
-      (((om - m * a / (r ^ 2 + a ^ 2)) ^ 2 - p ^ 2 - pot M a lam r : ℝ) : ℂ) * outProfile p (tort M a r) := by
-    intro r
-    rw [outProfile_deriv, deriv_const_mul_field, outProfile_deriv]
-    push_cast
-    linear_combination (p ^ 2 * outProfile p (tort M a r)) * Complex.I_sq
-  simp only [e]
+  simp only [outProfile_residual]
   rw [tendsto_zero_iff_norm_tendsto_zero]
-  have hn : ∀ x, ‖outProfile p x‖ = 1 := fun x => by
-    rw [outProfile, Complex.norm_exp]; simp
-  simp only [norm_mul, hn, mul_one, Complex.norm_real]
-  have c1 : ContinuousAt (fun r : ℝ => (om - m * a / (r ^ 2 + a ^ 2)) ^ 2 - p ^ 2) (rp M a) :=
-    ((continuousAt_const.sub (continuousAt_const.div (by fun_prop) hne)).pow 2).sub continuousAt_const
-  have c2 : (om - m * a / (rp M a ^ 2 + a ^ 2)) ^ 2 - p ^ 2 = 0 := by
-    rw [hpdef, RH.KerrComplexTime.omp]; ring
+  simp only [norm_mul, norm_outProfile, mul_one, Complex.norm_real]
+  have c0 : ContinuousAt (fun r : ℝ => r ^ 2 + a ^ 2) (rp M a) := by fun_prop
+  have c1 : ContinuousAt (fun r : ℝ => (om - m * a / (r ^ 2 + a ^ 2)) ^ 2) (rp M a) := by
+    have c3 : ContinuousAt (fun r : ℝ => m * a / (r ^ 2 + a ^ 2)) (rp M a) := continuousAt_const.div c0 hne
+    exact (continuousAt_const.sub c3).pow 2
+  have c2 : om - m * a / (rp M a ^ 2 + a ^ 2) = om - m * omp M a :=
+    congrArg (om - ·) (mul_div_assoc m a (rp M a ^ 2 + a ^ 2))
   have h1 := c1.tendsto
   simp only [c2] at h1
-  have h2 := (h1.mono_left nhdsWithin_le_nhds).sub (pot_horizon ha h lam)
-  rw [sub_zero] at h2
+  have h2 := ((h1.mono_left nhdsWithin_le_nhds).sub (pot_horizon ha h lam)).sub_const ((om - m * omp M a) ^ 2)
+  rw [sub_zero, sub_self] at h2
   simpa using h2.norm
 
 /-- The mode of `kerr_mode` with the outgoing profile is `outMode p (t − r*)` in the co-rotating angle `φ − Ω₊t`. -/

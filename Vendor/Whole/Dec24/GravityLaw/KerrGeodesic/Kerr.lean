@@ -115,6 +115,14 @@ theorem differentiableAt_Sig (a : ℝ) (p : Coord 4) : DifferentiableAt ℝ (fun
 theorem differentiableAt_Del (M a : ℝ) (p : Coord 4) : DifferentiableAt ℝ (fun q : Coord 4 => Del M a (q 1)) p := by
   unfold Del; fun_prop
 
+theorem differentiableAt_div {f d : Coord 4 → ℝ} {p : Coord 4} (hf : DifferentiableAt ℝ f p) (h : DifferentiableAt ℝ d p)
+    (hd : d p ≠ 0) : DifferentiableAt ℝ (fun q => f q / d q) p := by
+  simp only [div_eq_mul_inv]; exact hf.fun_mul (h.fun_inv hd)
+
+theorem differentiableAt_div_Sig {f : Coord 4 → ℝ} {p : Coord 4} (hf : DifferentiableAt ℝ f p) (hS : Sig a (p 1) (p 2) ≠ 0) :
+    DifferentiableAt ℝ (fun q => f q / Sig a (q 1) (q 2)) p :=
+  differentiableAt_div (d := fun q : Coord 4 => Sig a (q 1) (q 2)) hf (differentiableAt_Sig a p) hS
+
 theorem regular_BL {p : Coord 4} (hp : p ∈ kerrDomain M a) : RegularAt (kerrBL M a) p where
   symm := kerrBL_isSymm M a
   det := det_kerrBL_ne_zero hp
@@ -122,20 +130,19 @@ theorem regular_BL {p : Coord 4} (hp : p ∈ kerrDomain M a) : RegularAt (kerrBL
     obtain ⟨hS, hD, -⟩ := hp
     have h1 := differentiableAt_Sig a p
     have h2 := differentiableAt_Del M a p
-    have hS' : (fun q : Coord 4 => Sig a (q 1) (q 2)) p ≠ 0 := hS
-    have hD' : (fun q : Coord 4 => Del M a (q 1)) p ≠ 0 := hD
     have h00 : DifferentiableAt ℝ (fun q : Coord 4 => -(1 - 2 * M * q 1 / Sig a (q 1) (q 2))) p := by
       have k : DifferentiableAt ℝ (fun q : Coord 4 => 2 * M * q 1 / Sig a (q 1) (q 2)) p :=
-        (show DifferentiableAt ℝ (fun q : Coord 4 => 2 * M * q 1) p by fun_prop).fun_div h1 hS'
+        differentiableAt_div_Sig (show DifferentiableAt ℝ (fun q : Coord 4 => 2 * M * q 1) p by fun_prop) hS
       exact ((differentiableAt_const _).fun_sub k).fun_neg
     have h03 : DifferentiableAt ℝ (fun q : Coord 4 => -(2 * M * q 1 * a * sin (q 2) ^ 2 / Sig a (q 1) (q 2))) p :=
-      ((show DifferentiableAt ℝ (fun q : Coord 4 => 2 * M * q 1 * a * sin (q 2) ^ 2) p by fun_prop).fun_div h1 hS').fun_neg
-    have h11 : DifferentiableAt ℝ (fun q : Coord 4 => Sig a (q 1) (q 2) / Del M a (q 1)) p := h1.fun_div h2 hD'
+      (differentiableAt_div_Sig (show DifferentiableAt ℝ (fun q : Coord 4 => 2 * M * q 1 * a * sin (q 2) ^ 2) p by fun_prop) hS).fun_neg
+    have h11 : DifferentiableAt ℝ (fun q : Coord 4 => Sig a (q 1) (q 2) / Del M a (q 1)) p := 
+      differentiableAt_div (f := fun q : Coord 4 => Sig a (q 1) (q 2)) (d := fun q : Coord 4 => Del M a (q 1)) h1 h2 hD
     have h33 : DifferentiableAt ℝ (fun q : Coord 4 =>
         sin (q 2) ^ 2 * (q 1 ^ 2 + a ^ 2 + 2 * M * q 1 * a ^ 2 * sin (q 2) ^ 2 / Sig a (q 1) (q 2))) p :=
       (show DifferentiableAt ℝ (fun q : Coord 4 => sin (q 2) ^ 2) p by fun_prop).fun_mul
         ((show DifferentiableAt ℝ (fun q : Coord 4 => q 1 ^ 2 + a ^ 2) p by fun_prop).fun_add
-          ((show DifferentiableAt ℝ (fun q : Coord 4 => 2 * M * q 1 * a ^ 2 * sin (q 2) ^ 2) p by fun_prop).fun_div h1 hS'))
+          (differentiableAt_div_Sig (show DifferentiableAt ℝ (fun q : Coord 4 => 2 * M * q 1 * a ^ 2 * sin (q 2) ^ 2) p by fun_prop) hS))
     have h0 : DifferentiableAt ℝ (fun _ : Coord 4 => (0 : ℝ)) p := differentiableAt_const _
     intro i j
     fin_cases i <;> fin_cases j <;> first | exact h0 | exact h00 | exact h03 | exact h11 | exact h1 | exact h33

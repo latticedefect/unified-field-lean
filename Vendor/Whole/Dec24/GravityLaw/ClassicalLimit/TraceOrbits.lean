@@ -131,32 +131,37 @@ theorem Det_neg_mayerOp {s : ℂ} (hs : 1 < s.re) :
   rw [h3]
   simp_rw [h1]
 
+/-- Adding a series to its alternating version leaves twice the even terms. -/
+theorem even_terms {t : ℕ → ℂ} (ht : Summable fun n : ℕ => ‖t (n + 1)‖ / (n + 1)) :
+    ∑' n : ℕ, t (n + 1) / (n + 1) + ∑' n : ℕ, (-1) ^ (n + 1) * t (n + 1) / (n + 1) = ∑' j : ℕ, t (2 * (j + 1)) / (j + 1) := by
+  have hn : ∀ n : ℕ, ‖(n : ℂ) + 1‖ = n + 1 := fun n => by exact_mod_cast Complex.norm_natCast (n + 1)
+  have h1 : Summable fun n : ℕ => t (n + 1) / (n + 1) := Summable.of_norm (ht.congr fun n => by rw [norm_div, hn])
+  have h2 : Summable fun n : ℕ => (-1) ^ (n + 1) * t (n + 1) / (n + 1) :=
+    Summable.of_norm (ht.congr fun n => by rw [norm_div, hn, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul])
+  obtain ⟨F, hF⟩ : ∃ F : ℕ → ℂ, ∀ n, F n = t (n + 1) / (n + 1) + (-1) ^ (n + 1) * t (n + 1) / (n + 1) :=
+    ⟨_, fun _ => rfl⟩
+  have h3 : Summable F := (h1.add h2).congr fun n => (hF n).symm
+  have h4 : ∑' n, F n = ∑' n : ℕ, t (n + 1) / (n + 1) + ∑' n : ℕ, (-1) ^ (n + 1) * t (n + 1) / (n + 1) := by
+    rw [← h1.tsum_add h2]
+    exact tsum_congr hF
+  have e1 : ∀ k : ℕ, F (2 * k) = 0 := fun k => by
+    rw [hF, pow_succ, pow_mul]; ring
+  have e2 : ∀ k : ℕ, F (2 * k + 1) = t (2 * (k + 1)) / (k + 1) := fun k => by
+    have h4 : ((k : ℂ) + 1) ≠ 0 := by exact_mod_cast k.succ_ne_zero
+    have h5 : ((2 * k + 1 : ℕ) : ℂ) + 1 = 2 * (k + 1) := by push_cast; ring
+    rw [hF, h5, show 2 * k + 1 + 1 = 2 * (k + 1) by ring, pow_mul]
+    field_simp
+    norm_num
+  have h5 := tsum_even_add_odd (f := F) (h3.comp_injective fun a b h => by simpa using h)
+    (h3.comp_injective fun a b h => by simpa using h)
+  rw [← h4, ← h5, tsum_congr e1, tsum_zero, zero_add]
+  exact tsum_congr e2
+
 /-- **The product of the two determinants sees only the even periods.** -/
 theorem det_mul_det {s : ℂ} (hs : 1 < s.re) :
     Det (mayerOp s) * Det (-mayerOp s) = Complex.exp (-∑' j : ℕ, Tr (mayerOp s ^ (2 * (j + 1))) / (j + 1)) := by
-  have hn : ∀ n : ℕ, ‖(n : ℂ) + 1‖ = n + 1 := fun n => by exact_mod_cast Complex.norm_natCast (n + 1)
-  have h1 : Summable fun n : ℕ => Tr (mayerOp s ^ (n + 1)) / (n + 1) :=
-    Summable.of_norm ((summable_Tr_pow hs).congr fun n => by rw [norm_div, hn])
-  have h2 : Summable fun n : ℕ => (-1) ^ (n + 1) * Tr (mayerOp s ^ (n + 1)) / (n + 1) :=
-    Summable.of_norm ((summable_Tr_pow hs).congr fun n => by
-      rw [norm_div, hn, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul])
-  rw [Det_mayerOp hs, Det_neg_mayerOp hs, ← Complex.exp_add, ← neg_add, ← h1.tsum_add h2]
+  rw [Det_mayerOp hs, Det_neg_mayerOp hs, ← Complex.exp_add, ← neg_add]
   congr 2
-  have h3 := h1.add h2
-  rw [← tsum_even_add_odd (h3.comp_injective fun a b h => by simpa using h)
-    (h3.comp_injective fun a b h => by simpa using h)]
-  have e1 : ∀ k : ℕ, Tr (mayerOp s ^ (2 * k + 1)) / ((2 * k : ℕ) + 1 : ℂ) +
-      (-1) ^ (2 * k + 1) * Tr (mayerOp s ^ (2 * k + 1)) / ((2 * k : ℕ) + 1 : ℂ) = 0 := fun k => by
-    rw [pow_succ, pow_mul]; ring
-  have e2 : ∀ k : ℕ, Tr (mayerOp s ^ (2 * k + 1 + 1)) / ((2 * k + 1 : ℕ) + 1 : ℂ) +
-      (-1) ^ (2 * k + 1 + 1) * Tr (mayerOp s ^ (2 * k + 1 + 1)) / ((2 * k + 1 : ℕ) + 1 : ℂ) =
-      Tr (mayerOp s ^ (2 * (k + 1))) / (k + 1) := fun k => by
-    have h4 : ((k : ℂ) + 1) ≠ 0 := by exact_mod_cast k.succ_ne_zero
-    have h5 : ((2 * k + 1 : ℕ) + 1 : ℂ) = 2 * (k + 1) := by push_cast; ring
-    rw [show 2 * k + 1 + 1 = 2 * (k + 1) by ring, h5, pow_mul]
-    field_simp
-    norm_num
-  rw [tsum_congr e1, tsum_zero, zero_add]
-  exact tsum_congr e2
+  exact even_terms (t := fun n => Tr (mayerOp s ^ n)) (summable_Tr_pow hs)
 
 end RH.GravityLaw.ClassicalLimit

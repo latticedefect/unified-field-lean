@@ -150,12 +150,12 @@ theorem photon_equations {r Ω : ℝ} (hr : r ≠ 0) :
   rw [mul_eq_zero, or_iff_right h3, sub_eq_zero]
   refine and_congr_right fun H => ?_
   have e : 2 * M / r * (1 - a * Ω) ^ 2 = 2 * r ^ 2 * Ω ^ 2 := by
-    field_simp; linear_combination -2 * H
+    field_simp; linear_combination -H
   rw [e]
   constructor <;> intro h <;> linear_combination h
 
 /-- **The algebra of the photon orbit**: the two equations have a common solution `Ω` exactly on the tree's `PhotonOrbit`. -/
-theorem photon_exists_iff (hM : 0 < M) {r : ℝ} (hr : r ≠ 0) :
+theorem photon_exists_iff {r : ℝ} (hr : r ≠ 0) :
     (∃ Ω, r ^ 3 * Ω ^ 2 = M * (1 - a * Ω) ^ 2 ∧ (3 * r ^ 2 + a ^ 2) * Ω ^ 2 = 1) ↔ PhotonOrbit M (a ^ 2) r := by
   unfold PhotonOrbit
   have hq : 0 < 3 * r ^ 2 + a ^ 2 := by positivity
@@ -167,7 +167,6 @@ theorem photon_exists_iff (hM : 0 < M) {r : ℝ} (hr : r ≠ 0) :
       linear_combination M * h2 - h1
     have h4 : (3 * M * r ^ 2 + 2 * a ^ 2 * M - r ^ 3) ^ 2 = 4 * a ^ 2 * M ^ 2 * (3 * r ^ 2 + a ^ 2) := by
       have := congrArg (fun x => (3 * r ^ 2 + a ^ 2) * x ^ 2) h3
-      simp only at this
       linear_combination this - (3 * M * r ^ 2 + 2 * a ^ 2 * M - r ^ 3) ^ 2 * h2
     apply mul_left_cancel₀ (pow_ne_zero 3 hr)
     linear_combination h4
@@ -210,14 +209,14 @@ theorem nullOrbit_In_iff {r₀ Ω : ℝ} (hr : r₀ ≠ 0) :
 
 /-- **The photon orbits of Kerr, Boyer–Lindquist coordinates**: off the horizons, the circle `s ↦ (s, r₀, π/2, Ω s)` is a null geodesic
 for some `Ω` exactly when `r₀ (r₀ − 3M)² = 4 a² M`. -/
-theorem photonOrbit_iff_BL (hM : 0 < M) {r₀ : ℝ} (hr : r₀ ≠ 0) (hD : Del M a r₀ ≠ 0) :
+theorem photonOrbit_iff_BL {r₀ : ℝ} (hr : r₀ ≠ 0) (hD : Del M a r₀ ≠ 0) :
     (∃ Ω, IsNullGeodesic (kerrBL M a) fun s => ![s, r₀, π / 2, Ω * s]) ↔ PhotonOrbit M (a ^ 2) r₀ := by
-  rw [← photon_exists_iff hM hr]; exact exists_congr fun Ω => nullOrbit_BL_iff hr hD
+  rw [← photon_exists_iff hr]; exact exists_congr fun Ω => nullOrbit_BL_iff hr hD
 
 /-- **The photon orbits of Kerr, ingoing coordinates**: at every radius `r₀ ≠ 0`, horizons included. -/
-theorem photonOrbit_iff_In (hM : 0 < M) {r₀ : ℝ} (hr : r₀ ≠ 0) :
+theorem photonOrbit_iff_In {r₀ : ℝ} (hr : r₀ ≠ 0) :
     (∃ Ω, IsNullGeodesic (kerrIn M a) fun s => ![s, r₀, π / 2, Ω * s]) ↔ PhotonOrbit M (a ^ 2) r₀ := by
-  rw [← photon_exists_iff hM hr]; exact exists_congr fun Ω => nullOrbit_In_iff hr
+  rw [← photon_exists_iff hr]; exact exists_congr fun Ω => nullOrbit_In_iff hr
 
 /-- **At a horizon the Boyer–Lindquist matrix is singular and Lean's inverse of it is `0`**, so there every circle satisfies the
 equation `IsGeodesic` as written: this is why `photonOrbit_iff_BL` excludes `Δ = 0` and the horizon is treated in `kerrIn`. -/
@@ -234,31 +233,46 @@ theorem orbit_BL_horizon {t₀ r₀ φ₀ α β : ℝ} (hD : Del M a r₀ = 0) :
   rw [h2]
   simp [christoffel, hi]
 
+/-- **Without the condition `Δ ≠ 0` the equivalence for `kerrBL` is false**: at `a = 0`, `r₀ = 2M` the circle at rest satisfies the
+equation and is null, and `r₀ (r₀ − 3M)² = 4a²M` fails. -/
+theorem photonOrbit_iff_BL_false_at_horizon :
+    ¬ ∀ M a r₀ : ℝ, 0 < M → 0 < r₀ →
+      ((∃ Ω, IsNullGeodesic (kerrBL M a) fun s => ![s, r₀, π / 2, Ω * s]) ↔ PhotonOrbit M (a ^ 2) r₀) := by
+  intro H
+  have h := (H 1 0 2 one_pos two_pos).1 ⟨0, ?_⟩
+  · unfold PhotonOrbit at h; norm_num at h
+  · have e : (fun s : ℝ => ![s, 2, π / 2, 0 * s]) = orbit 0 2 0 1 0 := by funext s; simp [orbit]
+    rw [e]
+    refine ⟨orbit_BL_horizon (by unfold Del; norm_num), fun s => ?_⟩
+    rw [quad_orbit_BL two_ne_zero, (ring_eq two_ne_zero 1 0).2]; norm_num
+
 /-! ## The statements of `YangMills.KerrOrbits` as statements about geodesics -/
 
 /-- `photonOrbit_of_angle`: if `a² = M² cos² 3φ`, `cos φ ≠ 0`, a photon circles at `r = 4M cos² φ`. -/
 theorem geodesic_of_angle (hM : 0 < M) {φ : ℝ} (h : cos (3 * φ) ^ 2 = a ^ 2 / M ^ 2) (hc : cos φ ≠ 0) :
     ∃ Ω, IsNullGeodesic (kerrIn M a) fun s => ![s, 4 * M * cos φ ^ 2, π / 2, Ω * s] :=
-  (photonOrbit_iff_In hM (by positivity)).2 (photonOrbit_of_angle hM.ne' h)
+  (photonOrbit_iff_In (by positivity)).2 (photonOrbit_of_angle hM.ne' h)
 
 /-- **Every circular photon orbit of a hole with `a² ≤ M²` is at `r = 4M cos² φ` with `cos² 3φ = a²/M²`.** -/
 theorem angle_of_geodesic (hM : 0 < M) (ha : a ^ 2 ≤ M ^ 2) {r₀ : ℝ} (hr : r₀ ≠ 0)
     (h : ∃ Ω, IsNullGeodesic (kerrIn M a) fun s => ![s, r₀, π / 2, Ω * s]) :
     ∃ φ, r₀ = 4 * M * cos φ ^ 2 ∧ cos (3 * φ) ^ 2 = a ^ 2 / M ^ 2 := by
-  have h1 := (photonOrbit_iff_In hM hr).1 h
+  have h1 := (photonOrbit_iff_In hr).1 h
   unfold PhotonOrbit at h1
   have h2 : 0 ≤ r₀ := by
     by_contra hn
     push Not at hn
-    have h3 : 0 < (r₀ - 3 * M) ^ 2 := by have : r₀ - 3 * M < 0 := by linarith
-                                         positivity
+    have h3 : 0 < (r₀ - 3 * M) ^ 2 := by
+      have : r₀ - 3 * M ≠ 0 := by intro h'; linarith
+      positivity
     nlinarith [mul_neg_of_neg_of_pos hn h3, mul_nonneg (sq_nonneg a) hM.le]
   have h4 : r₀ ≤ 4 * M := by
     by_contra hn
     push Not at hn
     have h5 : (r₀ - 4 * M) * (r₀ - M) ^ 2 ≤ 0 := by nlinarith [mul_le_mul_of_nonneg_right ha hM.le]
-    have h6 : 0 < (r₀ - 4 * M) * (r₀ - M) ^ 2 := mul_pos (by linarith) (by have : 0 < r₀ - M := by linarith
-                                                                           positivity)
+    have h6 : 0 < (r₀ - 4 * M) * (r₀ - M) ^ 2 := mul_pos (by linarith) (by
+      have : 0 < r₀ - M := by linarith
+      positivity)
     linarith
   have h7 : 0 ≤ r₀ / (4 * M) := by positivity
   have h8 : r₀ / (4 * M) ≤ 1 := by rw [div_le_one (by positivity)]; exact h4
@@ -279,7 +293,7 @@ theorem geodesic_of_param {g : ℝ} (hg : 0 < g) (τ φ : ℝ) (h : cos (3 * φ)
     ∃ Ω, IsNullGeodesic (kerrIn (mass (g * exp τ) (g * exp (-τ))) a)
       fun s => ![s, 4 * mass (g * exp τ) (g * exp (-τ)) * cos φ ^ 2, π / 2, Ω * s] := by
   have hM : 0 < mass (g * exp τ) (g * exp (-τ)) := by unfold mass; positivity
-  refine (photonOrbit_iff_In hM (by positivity)).2 ?_
+  refine (photonOrbit_iff_In (by positivity)).2 ?_
   rw [ha]; exact orbit_param hg τ φ h
 
 /-- `extremal_meet`: at `a = M` the horizon generator at `r = M` is itself a circular null geodesic, in ingoing coordinates; its angular
@@ -292,7 +306,9 @@ theorem geodesic_extremal_meet (hM : 0 < M) :
 it runs against the hole and its coordinate period over `2π` is `7M`. -/
 theorem geodesic_extremal_retrograde (hM : 0 < M) (Ω : ℝ) :
     IsNullGeodesic (kerrBL M M) (fun s => ![s, 4 * M, π / 2, Ω * s]) ↔ Ω = -(1 / (7 * M)) := by
-  have hD : Del M M (4 * M) ≠ 0 := by unfold Del; ring_nf; positivity
+  have hD : Del M M (4 * M) ≠ 0 := by
+    have : Del M M (4 * M) = 9 * M ^ 2 := by unfold Del; ring
+    rw [this]; positivity
   rw [nullOrbit_BL_iff (by positivity) hD]
   constructor
   · rintro ⟨h1, h2⟩
@@ -305,9 +321,9 @@ theorem geodesic_extremal_retrograde (hM : 0 < M) (Ω : ℝ) :
     constructor <;> field_simp <;> ring
 
 /-- `schwarzschild_orbit`: at zero spin a photon circles at `r₀` exactly for `r₀ = 3M`. -/
-theorem schwarzschild_photon_iff (hM : 0 < M) {r₀ : ℝ} (hr : r₀ ≠ 0) :
+theorem schwarzschild_photon_iff {r₀ : ℝ} (hr : r₀ ≠ 0) :
     (∃ Ω, IsNullGeodesic (kerrIn M 0) fun s => ![s, r₀, π / 2, Ω * s]) ↔ r₀ = 3 * M := by
-  rw [photonOrbit_iff_In hM hr]
+  rw [photonOrbit_iff_In hr]
   constructor
   · intro h
     unfold PhotonOrbit at h
@@ -319,11 +335,11 @@ theorem schwarzschild_photon_iff (hM : 0 < M) {r₀ : ℝ} (hr : r₀ ≠ 0) :
     simpa using this
 
 /-- The same in Boyer–Lindquist coordinates, away from `r₀ = 2M`. -/
-theorem schwarzschild_photon_iff_BL (hM : 0 < M) {r₀ : ℝ} (hr : r₀ ≠ 0) (h2 : r₀ ≠ 2 * M) :
+theorem schwarzschild_photon_iff_BL {r₀ : ℝ} (hr : r₀ ≠ 0) (h2 : r₀ ≠ 2 * M) :
     (∃ Ω, IsNullGeodesic (kerrBL M 0) fun s => ![s, r₀, π / 2, Ω * s]) ↔ r₀ = 3 * M := by
   have hD : Del M 0 r₀ ≠ 0 := by
     have : Del M 0 r₀ = r₀ * (r₀ - 2 * M) := by unfold Del; ring
     rw [this]; exact mul_ne_zero hr (sub_ne_zero.2 h2)
-  rw [photonOrbit_iff_BL hM hr hD, ← photonOrbit_iff_In hM hr, schwarzschild_photon_iff hM hr]
+  rw [photonOrbit_iff_BL hr hD, ← photonOrbit_iff_In hr, schwarzschild_photon_iff hr]
 
 end RH.GravityLaw.KerrGeodesic

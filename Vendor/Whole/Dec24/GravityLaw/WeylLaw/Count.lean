@@ -91,14 +91,16 @@ theorem quad1_le {ρ : ℝ} (hρ : 0 < ρ) : ((quad1 ρ).card : ℝ) ≤ π / 4 
     have h3 := pow_le_pow_left₀ h1.le hp.1.2.le 2
     have h4 := pow_le_pow_left₀ h2.le hp.2.2.le 2
     exact ⟨h1, h2, by linarith⟩
-  have hm := measure_mono (μ := volume) hsub
-  rw [measure_biUnion_finset (fun q _ q' _ hne => ?_) fun q _ => measurableSet_Ioo.prod measurableSet_Ioo, volume_qd hρ] at hm
-  · simp only [hU, Finset.sum_const, nsmul_eq_mul, mul_one] at hm
-    rw [← ENNReal.ofReal_natCast, ENNReal.ofReal_le_ofReal_iff (by positivity)] at hm
-    exact hm
-  · refine Set.disjoint_left.2 fun p hp hp' => hne ?_
+  have hdis : ((quad1 ρ : Finset (ℕ × ℕ)) : Set (ℕ × ℕ)).PairwiseDisjoint U := by
+    refine fun q _ q' _ hne => Set.disjoint_left.2 fun p hp hp' => hne ?_
     have hs : ∀ q, U q ⊆ usq q := fun q => prod_mono Ioo_subset_Ico_self Ioo_subset_Ico_self
     rw [mem_usq (hs _ hp), mem_usq (hs _ hp')]
+  have hsum : volume (⋃ q ∈ quad1 ρ, U q) = ∑ q ∈ quad1 ρ, volume (U q) :=
+    measure_biUnion_finset hdis fun q _ => measurableSet_Ioo.prod measurableSet_Ioo
+  have hm := measure_mono (μ := volume) hsub
+  rw [hsum, volume_qd hρ, Finset.sum_congr rfl fun q _ => hU q, Finset.sum_const, nsmul_eq_mul, mul_one,
+    ← ENNReal.ofReal_natCast, ENNReal.ofReal_le_ofReal_iff (by positivity)] at hm
+  exact hm
 
 theorem le_quad0 {ρ : ℝ} (hρ : 0 < ρ) : π / 4 * ρ ≤ (quad0 ρ).card := by
   have hsub : qd ρ ⊆ ⋃ q ∈ quad0 ρ, usq q := by
@@ -108,7 +110,6 @@ theorem le_quad0 {ρ : ℝ} (hρ : 0 < ρ) : π / 4 * ρ ≤ (quad0 ρ).card := 
     refine mem_iUnion₂.2 ⟨(⌊p.1⌋₊, ⌊p.2⌋₊), mem_quad0.2 ?_, ⟨f1, Nat.lt_floor_add_one _⟩, f2, Nat.lt_floor_add_one _⟩
     have h4 := pow_le_pow_left₀ (Nat.cast_nonneg _) f1 2
     have h5 := pow_le_pow_left₀ (Nat.cast_nonneg _) f2 2
-    simp only
     linarith
   have hm := (measure_mono (μ := volume) hsub).trans (measure_biUnion_finset_le _ _)
   simp only [volume_usq, Finset.sum_const, nsmul_eq_mul, mul_one, volume_qd hρ] at hm
@@ -278,7 +279,8 @@ theorem up_main {M : ℕ} (hM : 0 < M) (J : ℕ) : ∑ b ∈ upBoxes M J, 1 / (b
     have h1 : 0 < g - 3 / 2 := by linarith
     have hgp : 0 < g := by linarith
     calc 1 / ((⌊g⌋₊ : ℝ) - 1 / 2) ≤ 1 / (g - 3 / 2) := one_div_le_one_div_of_le h1 (by linarith)
-      _ = 1 / g + (3 / 2) / (g * (g - 3 / 2)) := by field_simp; ring
+      _ = 1 / g + (3 / 2) / (g * (g - 3 / 2)) := by
+        rw [div_add_div _ _ hgp.ne' (by positivity), div_eq_div_iff h1.ne' (by positivity)]; ring
       _ ≤ 1 / g + 4 / M ^ 2 := by
         gcongr 1 / g + ?_
         rw [div_le_div_iff₀ (by positivity) (by positivity)]

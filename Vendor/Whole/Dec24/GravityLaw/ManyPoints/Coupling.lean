@@ -90,10 +90,8 @@ theorem coupling_core (F : Core N) (i : Fin N) :
     congr 1
     field_simp
     norm_num
-  rw [h7, mul_assoc, mul_add]
-  gcongr
-  · exact h3 i
-  · exact h3 _
+  rw [h7, mul_assoc, mul_add (ENNReal.ofReal _)]
+  exact mul_le_mul' le_rfl (add_le_add (h3 i) (h3 _))
 
 /-- **The coupling of two neighbours is bounded by the energy**, on the form domain. -/
 theorem coupling_bound (u : QN N) (i : Fin N) :
@@ -251,7 +249,7 @@ theorem inner_coupOp (u v : QN N) :
     ring
   rw [inner_coupOp_sum]
   simp only [h1]
-  rw [← integral_finset_sum _ fun i _ => h2 i]
+  rw [← integral_finsetSum _ fun i _ => h2 i]
   refine integral_congr_ae (ae_of_all _ fun z => ?_)
   simp only [coupling]
   rw [← Finset.sum_mul]

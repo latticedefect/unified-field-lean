@@ -16,8 +16,8 @@ tree's temperatures `RH.KerrCFT.tL`, `tR`: `cms1`, `cms0`, `cmsm` with `2πT_R` 
   `(r² + 2M(r + 2M)) w² + a²w² − 2amw`. The near region drops `(r² + 2M(r + 2M)) w²`; the rest is constant and goes into the
   separation constant.
 
-On the proof path: it derives the temperatures `tL`, `tR`, definitions in `RH.KerrCFT`, from the wave equation of the metric: they are
-the numbers with which its near-region operator is a Casimir.
+On the proof path: with the tree's temperatures `tL`, `tR` the near-region part of the wave operator of the metric is a Casimir;
+`Temperature` proves that the operator determines them.
 -/
 
 set_option autoImplicit false
@@ -80,7 +80,7 @@ theorem D_pos : 0 < D M a := Real.sqrt_pos.2 (by linarith [h.sub])
 theorem D_sq : D M a ^ 2 = M ^ 2 - a ^ 2 := Real.sq_sqrt (by linarith [h.sub])
 
 theorem Del_factor (r : ℝ) : Del M a r = (r - rm M a) * (r - rp M a) := by
-  unfold Del rp rm; linear_combination -h.D_sq
+  unfold Del rp rm; linear_combination h.D_sq
 
 theorem Del_pos {r : ℝ} (hr : rp M a < r) : 0 < Del M a r := by
   rw [h.Del_factor]
@@ -117,26 +117,26 @@ theorem cms1_eq (M a : ℝ) : cms1 M a = fam M a 0 (2 * Real.pi * tR M a) (2 * M
   funext p k
   have e : -1 * (0 * p 0 + 2 * Real.pi * tR M a * p 2) = -(2 * Real.pi * tR M a * p 2) := by ring
   simp only [cms1, fam, e]
-  fin_cases k <;> simp <;> ring_nf <;> simp
+  fin_cases k <;> simp <;> ring_nf
 
 theorem cmsm_eq (M a : ℝ) : cmsm M a = fam M a 0 (2 * Real.pi * tR M a) (2 * M * (tL M a / tR M a)) (1 / (2 * Real.pi * tR M a))
     (-(2 * a ^ 2 * (tL M a / tR M a))) (-(M * (1 / (2 * Real.pi * tR M a)))) (-1) := by
   funext p k
   have e : -(-1) * (0 * p 0 + 2 * Real.pi * tR M a * p 2) = 2 * Real.pi * tR M a * p 2 := by ring
   simp only [cmsm, fam, e]
-  fin_cases k <;> simp <;> ring_nf <;> simp
+  fin_cases k <;> simp <;> ring_nf
 
 theorem cmsBar1_eq (M a : ℝ) : cmsBar1 M a = fam M a (-(1 / (2 * M))) (2 * Real.pi * tL M a) (-(2 * M)) 0 0 (-a) 1 := by
   funext p k
   have e : -1 * (-(1 / (2 * M)) * p 0 + 2 * Real.pi * tL M a * p 2) = -(2 * Real.pi * tL M a * p 2) + p 0 / (2 * M) := by ring
   simp only [cmsBar1, fam, e]
-  fin_cases k <;> simp <;> ring_nf <;> simp
+  fin_cases k <;> simp <;> ring_nf
 
 theorem cmsBarm_eq (M a : ℝ) : cmsBarm M a = fam M a (-(1 / (2 * M))) (2 * Real.pi * tL M a) (-(2 * M)) 0 0 (-a) (-1) := by
   funext p k
   have e : -(-1) * (-(1 / (2 * M)) * p 0 + 2 * Real.pi * tL M a * p 2) = 2 * Real.pi * tL M a * p 2 - p 0 / (2 * M) := by ring
   simp only [cmsBarm, fam, e]
-  fin_cases k <;> simp <;> ring_nf <;> simp
+  fin_cases k <;> simp <;> ring_nf
 
 theorem SubExtremal.cond (h : SubExtremal M a) :
     (0 * (2 * M * (tL M a / tR M a)) + 2 * Real.pi * tR M a * (1 / (2 * Real.pi * tR M a)) = 1 ∧
@@ -270,13 +270,13 @@ theorem lieBr_cms_cmsBar (h : SubExtremal M a) (hp : p ∈ outside M a) :
     intro ε ε' hε hε'
     have hDel : Del M a (p 1) = p 1 ^ 2 - 2 * M * p 1 + a ^ 2 := rfl
     refine lieBr_fam_cross (c := -D M a) hD hε hε' ?_ ?_ ?_ ?_ ?_ ?_ <;>
-      simp only [e1, h.ratio, h.two_pi_tR, h.two_pi_tL, hDel] <;> generalize D M a = d at * <;> field_simp
+      simp only [h.ratio, h.two_pi_tR, h.two_pi_tL, hDel] <;> generalize D M a = d at * <;> field_simp
     · ring
-    · linear_combination (-1 : ℝ) * hsq
+    · linear_combination hsq
     · ring
     · ring
     · linear_combination (2 * M * p 1) * hsq
-    · linear_combination (-1 : ℝ) * hsq
+    · linear_combination a * hsq
   have z1 : ∀ ε : ℝ, lieBr (famZero (2 * M * (tL M a / tR M a)) (1 / (2 * Real.pi * tR M a)))
       (fam M a (-(1 / (2 * M))) (2 * Real.pi * tL M a) (-(2 * M)) 0 0 (-a) ε) p = 0 := fun ε => by
     refine lieBr_zero_fam hD ?_
@@ -336,7 +336,8 @@ theorem act_horizonV (ρ : ℝ) (hΦ : ContDiffAt ℝ 2 Φ p) : act (horizonV M 
   have hd : DiffAt (horizonV M a ρ) p := fun _ => differentiableAt_const _
   have hz : ∀ i k, coordPartial i (fun q => horizonV M a ρ q k) p = 0 := fun i k => coordPartial_const _ _ _
   rw [act_act hd hΦ]
-  simp only [hz, Fin.sum_univ_three, horizonV, cons_val_zero, cons_val_one, cons_val]
+  simp only [hz, Fin.sum_univ_three]
+  simp only [horizonV, cons_val_zero, cons_val_one, cons_val]
   rw [coordPartial_comm hΦ 2 0]
   push_cast
   ring

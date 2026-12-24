@@ -48,7 +48,7 @@ theorem ft_eq_fourier (g : ℝ → ℂ) (k : ℝ) : ft g k = 𝓕 g (-(k / (2 * 
   field_simp
 
 theorem fourier_eq_ft (g : ℝ → ℂ) (w : ℝ) : 𝓕 g w = ft g (-(2 * Real.pi * w)) := by
-  rw [ft_eq_fourier]; congr 1; field_simp
+  rw [ft_eq_fourier]; field_simp
 
 /-- The amplitudes of a smooth compactly supported function are continuous and `O(1/(1 + k²)²)`. -/
 theorem ft_decay {g : ℝ → ℂ} (hg : ContDiff ℝ ∞ g) (hc : HasCompactSupport g) :

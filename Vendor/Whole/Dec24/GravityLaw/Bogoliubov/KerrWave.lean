@@ -20,7 +20,7 @@ namespace RH.GravityLaw.Bogoliubov
 open Filter Topology Function RH.GravityLaw.Calculus
 open RH.GravityLaw.Horizon (kerrBL Sig Del kerrDomain kerrExterior)
 
-/-- `(r² + a²)² /Δ − a² sin²θ` and the other coefficients, as the block of `kerrBL`. -/
+/-- `kerrBL M a` is a metric of the form `blockMetric`, so `block_wave` applies to it. -/
 theorem kerrBL_block (M a : ℝ) : kerrBL M a = blockMetric
     (fun p => -(1 - 2 * M * p 1 / Sig a (p 1) (p 2))) (fun p => -(2 * M * p 1 * a * Real.sin (p 2) ^ 2 / Sig a (p 1) (p 2)))
     (fun p => Real.sin (p 2) ^ 2 * (p 1 ^ 2 + a ^ 2 + 2 * M * p 1 * a ^ 2 * Real.sin (p 2) ^ 2 / Sig a (p 1) (p 2)))

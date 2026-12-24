@@ -132,9 +132,13 @@ theorem coordPartial_expo (hd : DifferentiableAt ℝ a (p 0)) (ha : a (p 0) ≠ 
   by_cases h : i = 0
   · simp only [h, if_true, sub_zero]
     rw [← h3]
+    congr 1
+    funext q
     simp [expo]
   · simp only [h, if_false]
     rw [← h3, ← h4, ← coordPartial_sub h1 (hw1.log hw)]
+    congr 1
+    funext q
     simp [expo, h]
 
 theorem coordPartial_coordPartial_expo (hd : ContDiffAt ℝ 2 a (p 0)) (ha : a (p 0) ≠ 0) (hw : chart K p ≠ 0)
@@ -163,8 +167,10 @@ theorem coordPartial_coordPartial_expo (hd : ContDiffAt ℝ 2 a (p 0)) (ha : a (
   by_cases hl : l = 0
   · subst hl
     simp only [if_true, zero_div, ite_self, sub_zero]
-    rw [coordPartial_coord_fun (fun t => deriv a t / a t) m 0 p,
-      (hdd.hasDerivAt.div hd1.hasDerivAt ha).deriv]
+    have hq : deriv (fun t => deriv a t / a t) (p 0) =
+        (deriv (deriv a) (p 0) * a (p 0) - deriv a (p 0) * deriv a (p 0)) / a (p 0) ^ 2 :=
+      (hdd.hasDerivAt.div hd1.hasDerivAt ha).deriv
+    rw [coordPartial_coord_fun (fun t => deriv a t / a t) m 0 p, hq]
     simp only [sq]
   · simp only [hl, if_false, zero_sub]
     rw [coordPartial_neg]
@@ -179,8 +185,13 @@ theorem ratio_expo (hw : chart K p ≠ 0) (l j : Fin 4) :
       sgn l * sgn j * ((if l = 0 then 1 else chart K p ^ 2) / (if j = 0 then 1 else chart K p ^ 2)) := by
   unfold ratio expo
   congr 1
-  by_cases hl : l = 0 <;> by_cases hj : j = 0 <;>
-    simp [hl, hj, mul_sub, Real.exp_sub, exp_two_log hw, Real.exp_ne_zero, div_div_eq_mul_div]
+  have h1 : ∀ i : Fin 4, Real.exp (2 * if i = 0 then 0 else Real.log (chart K p)) =
+      if i = 0 then 1 else chart K p ^ 2 := by
+    intro i
+    by_cases hi : i = 0 <;> simp [hi, exp_two_log hw]
+  rw [← h1, ← h1, ← Real.exp_sub]
+  congr 1
+  ring
 
 /-! ## The Ricci tensor -/
 
@@ -211,8 +222,10 @@ theorem inverseMetric_flrw (ha : a (p 0) ≠ 0) (hw : chart K p ≠ 0) (i j : Fi
   refine h.trans ?_
   by_cases hij : i = j
   · by_cases hi : i = 0
-    · subst hij; subst hi; simp [neg_inv]
-    · subst hij; simp [hi]
+    · subst hij
+      rw [if_pos rfl, if_pos rfl, if_pos hi, if_pos hi, inv_neg, one_div]
+    · subst hij
+      rw [if_pos rfl, if_pos rfl, if_neg hi, if_neg hi, inv_div]
   · simp [hij]
 
 theorem flrw_apply (i j : Fin 4) :

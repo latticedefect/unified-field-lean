@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "/Users/tomblackburn/Developer/rh-lean/Vendor/Whole/Dec24/GravityLaw/scratch/DeWittWave/verify/check.py", line 2, in <module>
+    from mpmath import mp, mpf, mpc, diff, sqrt, exp, log, sin, cos, pi, fabs
+ModuleNotFoundError: No module named 'mpmath'. Did you mean: 'cmath'?
+max |polar_form lhs-rhs|, signs/constants -1/2,+1/2:
+  8.6096e-42  size 0.14576
+   round trip ['0.0', '0.0', '0.0']
+  1.4349e-42  size 0.11888
+   round trip ['0.0', '-5.74e-42', '0.0']
+  7.3468e-40  size 37.844
+   round trip ['9.18e-41', '-1.15e-41', '3.44e-41']
+separated solutions: |box| for (R,psi), psi=y^s0, sin(2 pi x) sqrt(y)K_{i gamma}(2 pi y)
+  y^s0 s^-s0 6.3844e-54
+  y^s0 s^(s0-1) 0.0
+  y^s0 WRONG s^s0 5.649
+  sinK s^-s0 6.3303e-16
+  sinK s^(s0-1) 6.3303e-16
+  sinK WRONG s^s0 5.649
+ s0=1/2, (2+3 log s) s^-1/2 sqrt y: 2.2959e-41
+time_factor diff 4.5668e-17   opposite sign diff 1.4428
+gamma^2 vs 4pi^2-1/4: 90.891345 39.228418
+ null ray 0.1 2.8436e-8
+ null ray 0.01 1.1628e-18
+ null ray 0.001 2.3459e-55
+nappe/chamber counterexamples in 20000 random points: 0

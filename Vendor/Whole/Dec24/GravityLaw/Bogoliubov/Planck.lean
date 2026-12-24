@@ -139,7 +139,7 @@ theorem density_bound {κ : ℝ} (hκ : 0 < κ) {σ : ℝ} (hσ : |σ| = 1) (w :
   linarith
 
 /-- The mean number of particles in the packet `f`, normalised by its Klein–Gordon form: the weight `|β|²` of its negative
-Kruskal frequencies. `Bogoliubov.Fock.mean_number` is the statement that this is `⟨b†b⟩` in the Kruskal vacuum. -/
+Kruskal frequencies over that form. `mean_number` and `occupation_eq` (in `Fock`) say that this is `⟨b†b⟩` in the Kruskal vacuum. -/
 def meanNumber (κ : ℝ) (f : ℝ → ℂ) : ℝ := negPart (toU κ f) / (kgForm f f).re
 
 /-- **Hawking's radiation, derived.** For `κ > 0`, a frequency `om > 0` and any profile `φ`, as the packet `φ(δu) e^{−i om u}`

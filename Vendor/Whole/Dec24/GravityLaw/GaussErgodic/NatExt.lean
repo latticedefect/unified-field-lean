@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec24.GravityLaw.GaussErgodic.PairMeasure
+import Vendor.Whole.Dec24.GravityLaw.GaussErgodic.Eras
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.Topology.UniformSpace.HeineCantor
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
@@ -45,7 +46,11 @@ def eb (m : ℕ) (z : ℝ × ℝ) : ℝ × ℝ := ((z.1 - (m + 1))⁻¹, (z.2 - 
 
 theorem eb_mp (m : ℕ) : MeasurePreserving (eb m) pm pm := by
   have h := pm_inv.comp (pm_add (-(m + 1 : ℝ)))
-  convert h using 1
+  have e : eb m = (fun z : ℝ × ℝ => (z.1⁻¹, z.2⁻¹)) ∘ fun z : ℝ × ℝ => (z.1 + -(m + 1 : ℝ), z.2 + -(m + 1 : ℝ)) := by
+    funext z
+    simp only [eb, Function.comp, sub_eq_add_neg]
+  rw [e]
+  exact h
 
 /-- The image of the branch. -/
 def er (m : ℕ) : Set (ℝ × ℝ) := Ioo (-((m : ℝ) + 1)⁻¹) (-((m : ℝ) + 2)⁻¹) ×ˢ Ioi 1
@@ -177,7 +182,8 @@ theorem pm_eraDom_lt_top : pm eraDom < ∞ := by
   refine h1.trans_lt ?_
   rw [eraDom, Measure.volume_eq_prod, ← Measure.prod_restrict]
   have hm : Measurable fun b : ℝ => ENNReal.ofReal (b ^ (-2 : ℝ)) := by fun_prop
-  rw [lintegral_prod _ (hm.comp measurable_snd).aemeasurable]
+  have hm2 : Measurable fun z : ℝ × ℝ => ENNReal.ofReal (z.2 ^ (-2 : ℝ)) := hm.comp measurable_snd
+  rw [lintegral_prod _ hm2.aemeasurable]
   simp only [lintegral_const, Measure.restrict_apply MeasurableSet.univ, univ_inter, Real.volume_Ioo]
   refine ENNReal.mul_lt_top ?_ ENNReal.ofReal_lt_top
   have := (integrableOn_Ioi_rpow_of_lt (a := -2) (by norm_num) (c := 1) one_pos)
@@ -247,7 +253,14 @@ theorem eraTwo_contract (n : ℕ) : ∀ {a a' b : ℝ}, a ∈ Icc (-1 : ℝ) 0 �
     have p2 : 0 < l * (k - a') + 1 := by linarith
     have e2 : -((k - a) / (l * (k - a) + 1)) - -((k - a') / (l * (k - a') + 1)) =
         (a - a') / ((l * (k - a) + 1) * (l * (k - a') + 1)) := by
-      field_simp
+      have gen : ∀ A B : ℝ, l * A + 1 ≠ 0 → l * B + 1 ≠ 0 →
+          -(A / (l * A + 1)) - -(B / (l * B + 1)) = (B - A) / ((l * A + 1) * (l * B + 1)) := by
+        intro A B hA hB
+        rw [neg_sub_neg, div_sub_div _ _ hB hA, mul_comm (l * B + 1) (l * A + 1)]
+        congr 1
+        ring
+      rw [gen _ _ p1.ne' p2.ne']
+      congr 1
       ring
     rw [e2, abs_div, abs_of_pos (mul_pos p1 p2), div_le_iff₀ (mul_pos p1 p2)]
     have : 4 ≤ (l * (k - a) + 1) * (l * (k - a') + 1) := by nlinarith
@@ -266,14 +279,17 @@ theorem eraTwo_future {E : Set (ℝ × ℝ)} (hE : MeasurableSet E) (hinv : eraT
     have h1 : eraTwo^[n] ⁻¹' E = E := Function.IsFixedPt.preimage_iterate hinv n
     funext z
     have h2 : eraTwo^[n] z ∈ E ↔ z ∈ E := Set.ext_iff.1 h1 z
-    simp only [hH, Function.comp, indicator, h2]
+    by_cases hz : z ∈ E
+    · simp [hH, Function.comp, indicator, h2.2 hz, hz]
+    · have h3 : eraTwo^[n] z ∉ E := fun h => hz (h2.1 h)
+      simp [hH, Function.comp, indicator, h3, hz]
   have key : ∀ j : ℕ, ∃ h : ℝ → ℝ, Measurable h ∧
       eLpNorm (H - fun z => h z.2) 1 M ≤ ENNReal.ofReal (1 / ((j : ℝ) + 1)) * (1 + M univ) := by
     intro j
     have hε : (0 : ℝ) < 1 / ((j : ℝ) + 1) := by positivity
     obtain ⟨g, hgs, hg1, hgc, hgm⟩ := hHm.exists_hasCompactSupport_eLpNorm_sub_le (by norm_num)
       (ε := ENNReal.ofReal (1 / ((j : ℝ) + 1))) (ENNReal.ofReal_pos.2 hε).ne'
-    have huc := Metric.uniformContinuous_iff.1 (hgc.uniformContinuous_of_hasCompactSupport hgs) _ hε
+    have huc := Metric.uniformContinuous_iff.1 (hgs.uniformContinuous_of_continuous hgc) _ hε
     obtain ⟨δ, hδ, hu⟩ := huc
     obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hδ (show (1 / 4 : ℝ) < 1 by norm_num)
     have hTm : MeasurePreserving (eraTwo^[2 * n]) M M := eraTwo_mp.iterate _
@@ -320,7 +336,7 @@ theorem eraTwo_future {E : Set (ℝ × ℝ)} (hE : MeasurableSet E) (hinv : eraT
       have h3 := ENNReal.Tendsto.mul_const h2
         (Or.inr (ENNReal.add_ne_top.2 ⟨ENNReal.one_ne_top, measure_ne_top M univ⟩) : _ ∨ (1 + M univ) ≠ ∞)
       simpa using h3
-    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h1 (fun _ => zero_le _) fun j => ?_
+    refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds h1 (fun _ => bot_le) fun j => ?_
     show eLpNorm ((fun z : ℝ × ℝ => h j z.2) - H) 1 M ≤ _
     rw [← eLpNorm_neg, neg_sub]
     exact hh j
@@ -346,11 +362,12 @@ theorem ae_snd_of_ae {P : ℝ → Prop} (h : ∀ᵐ z ∂(pm.restrict eraDom), P
   have h3 := Measure.ae_ae_of_ae_prod h2
   have h4 : ∃ a : ℝ, a ∈ Ioo (-1 : ℝ) 0 ∧ ∀ᵐ b : ℝ, (a, b) ∈ eraDom → P b := by
     by_contra hcon
-    push Not at hcon
     have : ∀ᵐ a : ℝ, a ∉ Ioo (-1 : ℝ) 0 := by
       filter_upwards [h3] with a ha hmem
-      exact hcon a hmem ha
-    have h0 : volume (Ioo (-1 : ℝ) 0) = 0 := by simpa [ae_iff] using this
+      exact hcon ⟨a, hmem, ha⟩
+    rw [ae_iff] at this
+    simp only [not_not] at this
+    have h0 : volume (Ioo (-1 : ℝ) 0) = 0 := this
     simp at h0
   obtain ⟨a, ha, hb⟩ := h4
   filter_upwards [hb] with b hb h1
@@ -367,12 +384,12 @@ theorem ae_of_ae_snd {P : ℝ → Prop} (h : ∀ᵐ b : ℝ, 1 < b → P b) : �
 theorem eraTwo_ergodic : Ergodic eraTwo (pm.restrict eraDom) := by
   refine ⟨eraTwo_mp, ⟨fun E hE hinv => ?_⟩⟩
   obtain ⟨K, hK, hKE⟩ := eraTwo_future hE hinv
-  have h1 : ∀ᵐ z ∂(pm.restrict eraDom), (z.2 ∈ K ↔ (z.2 - ⌊z.2⌋)⁻¹ ∈ K) := by
+  have h1 : ∀ᵐ z ∂(pm.restrict eraDom), (z.2 ∈ K ↔ (z.2 - ((⌊z.2⌋ : ℤ) : ℝ))⁻¹ ∈ K) := by
     filter_upwards [hKE, eraTwo_mp.quasiMeasurePreserving.ae hKE] with z h1 h2
     have h3 : eraTwo z ∈ E ↔ z ∈ E := Set.ext_iff.1 hinv z
     rw [← h1, ← h3, h2]
     rfl
-  have h2 := ae_snd_of_ae h1
+  have h2 := ae_snd_of_ae (P := fun b => b ∈ K ↔ (b - ((⌊b⌋ : ℤ) : ℝ))⁻¹ ∈ K) h1
   -- the set of `x = 1/b`
   set K' : Set ℝ := (fun x : ℝ => x⁻¹) ⁻¹' K with hK'
   have hK'm : MeasurableSet K' := measurable_inv hK

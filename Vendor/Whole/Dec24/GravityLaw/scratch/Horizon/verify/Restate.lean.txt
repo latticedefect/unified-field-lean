@@ -1,0 +1,33 @@
+import Vendor.Whole.Dec24.GravityLaw.Horizon
+import Vendor.Whole.Dec24.GravityLaw.KerrVacuum.BoyerLindquist
+open RH.GravityLaw RH.GravityLaw.Horizon RH.KerrComplexTime RH.QueensKerr Real Filter Topology
+
+-- independent restatements of the targets, with the definitions written out
+example (M a : ℝ) (p v : Coord 4) : v ⬝ᵥ (kerrBL M a p).mulVec v = kerr M a (p 1) (p 2) (v 0) (v 1) (v 2) (v 3) :=
+  quad_kerrBL M a p v
+example (M a : ℝ) : RH.GravityLaw.KerrVacuum.kerrBL M a = Horizon.kerrBL M a := rfl
+example {M a : ℝ} (ha : 0 ≤ a) (h : a < M) (t φ θ : ℝ) :
+    quad (kerrBL M a) ![t, rp M a, θ, φ] ![1, 0, 0, a / (rp M a ^ 2 + a ^ 2)] = 0 ∧
+    (∀ᶠ r in 𝓝[>] rp M a, quad (kerrBL M a) ![t, r, θ, φ] ![1, 0, 0, a / (rp M a ^ 2 + a ^ 2)] < 0) :=
+  ⟨quad_chi_horizon ha h rfl, (eventually_generator_timelike ha h).mono fun _ k => k t θ φ⟩
+example {M a : ℝ} (ha : 0 ≤ a) (h : a < M) (t φ : ℝ) {θ : ℝ} (hs : sin θ ≠ 0) :
+    Tendsto (fun r => ((kerrBL M a ![t, r, θ, φ])⁻¹) 1 1 *
+      (fderiv ℝ (fun q => -quad (kerrBL M a) q ![1, 0, 0, a / (rp M a ^ 2 + a ^ 2)]) ![t, r, θ, φ] (Pi.single 1 1)) ^ 2 /
+      (4 * -quad (kerrBL M a) ![t, r, θ, φ] ![1, 0, 0, a / (rp M a ^ 2 + a ^ 2)])) (𝓝[>] rp M a) (𝓝 (kp M a ^ 2)) :=
+  tendsto_surfaceGravity ha h t φ hs
+example {M J : ℝ} (hM : 0 < M) (h : |J| < M ^ 2) :
+    HasFDerivAt (fun y : ℝ × ℝ => RH.FabricEntropy.area y.1 (y.2 / y.1))
+      ((8 * π / kp M (J / M)) • ContinuousLinearMap.fst ℝ ℝ ℝ
+        - (8 * π * omp M (J / M) / kp M (J / M)) • ContinuousLinearMap.snd ℝ ℝ ℝ) (M, J) := first_law (x := (M, J)) ⟨hM, h⟩
+example {M a : ℝ} (ha : 0 ≤ a) (h : a < M) {p : Coord 4} (h1 : rp M a < p 1) (h2 : sin (p 2) ≠ 0) :
+    pullback (toIngoing M a) (kerrIn M a) p = kerrBL M a p := pullback_kerrIn_exterior ha h ⟨h1, h2⟩
+#print axioms kerrIn_isSymm
+#print axioms inverseMetric_kerrIn
+#print axioms gradient_root
+#print axioms quad_kerrIn_chi
+#print axioms quad_chiInner_horizon
+#print axioms metricArea_eq
+#print axioms jacobian_toIngoing
+#print axioms tendsto_surfaceGravity_root
+#print axioms mem_subExtremal_iff
+#print axioms area_spin

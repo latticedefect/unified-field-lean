@@ -16,11 +16,13 @@ namespace RH.GravityLaw.KerrVacuum
 
 variable {a r c S D v h : ℝ}
 
+set_option maxHeartbeats 1000000 in
 theorem alg_R13 (R : Rel a r c S D v h) (h1 h2 : ℝ) : ∀ l k : Fin 4,
     RmF a r c S D v h h1 h2 1 3 l k = R13 a r c S D v h h1 h2 l k := by
   refine all4 ?_ ?_ ?_ ?_ <;> refine all4 ?_ ?_ ?_ ?_ <;>
     simp only [RmF, dGm, kerr_tab] <;> entries <;> kfin R
 
+set_option maxHeartbeats 1000000 in
 theorem alg_R23 (R : Rel a r c S D v h) (h1 h2 : ℝ) : ∀ l k : Fin 4,
     RmF a r c S D v h h1 h2 2 3 l k = R23 a r c S D v h h1 h2 l k := by
   refine all4 ?_ ?_ ?_ ?_ <;> refine all4 ?_ ?_ ?_ ?_ <;>
