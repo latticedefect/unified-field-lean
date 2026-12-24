@@ -12,9 +12,7 @@
 # The 124 `QiChunk_*` modules that `Cover` imports are built by plans_2026-11-11/qi_level_four/build_chunks.sh.
 module	source	search	root	aliases	imports	spans
 Vendor.Whole.Nov11.QiLevelFour.LevelFour	Vendor/Whole/Nov11/QiLevelFour/LevelFour.lean		.			
-Vendor.Whole.Nov11.QiLevelFour.CheckComp	Vendor/Whole/Nov11/QiLevelFour/CheckComp.lean		.			
 Vendor.Whole.Nov11.VitaliLeeyang.VitaliLeeYang	Vendor/Whole/Nov11/VitaliLeeyang/VitaliLeeYang.lean		.			
-Vendor.Whole.Nov11.BornFloor.BornFloor	Vendor/Whole/Nov11/BornFloor/BornFloor.lean		.			
 Vendor.Whole.Nov11.IharaKm.IharaKM	Vendor/Whole/Nov11/IharaKm/IharaKM.lean		.			
 Vendor.Whole.Nov11.YangmillsYm.Nonnegative	Vendor/Whole/Nov11/YangmillsYm/Nonnegative.lean		.			
 Vendor.Whole.Nov11.YangmillsYm.Kolmogorov	Vendor/Whole/Nov11/YangmillsYm/Kolmogorov.lean		.			
@@ -24,15 +22,10 @@ Vendor.Whole.Nov08.ConnesQuadratic.Prop41	Vendor/Whole/Nov08/ConnesQuadratic/Pro
 ArchLevy	intake/raw/plans_2026-11-08/connes_quadratic/ArchLevy.lean			ConnesQuadArchLevy	Prop41	1-39,50-71,107-599
 Vendor.Whole.Nov08.ConnesQuadratic.Gaps	Vendor/Whole/Nov08/ConnesQuadratic/Gaps.lean		.			
 Vendor.Whole.Nov08.ConnesQuadratic.Helicity	Vendor/Whole/Nov08/ConnesQuadratic/Helicity.lean		.			
-Vendor.Whole.Nov08.GoldenResidue.GoldenResidue	Vendor/Whole/Nov08/GoldenResidue/GoldenResidue.lean		.			
 Vendor.Whole.Nov08.NullWindow.NullWindow	Vendor/Whole/Nov08/NullWindow/NullWindow.lean		.			
 Vendor.Whole.Nov07.FoldRungs.EisensteinPoint	Vendor/Whole/Nov07/FoldRungs/EisensteinPoint.lean		.			
 Vendor.Whole.Nov07.FoldRungs.RungMap	Vendor/Whole/Nov07/FoldRungs/RungMap.lean		.			
-Vendor.Whole.Nov07.NaturalHodge.RealisationNoGo	Vendor/Whole/Nov07/NaturalHodge/RealisationNoGo.lean		.			
 Vendor.Whole.Nov07.NaturalHodge.TowerLimit	Vendor/Whole/Nov07/NaturalHodge/TowerLimit.lean		.			
-Vendor.Whole.Nov07.RungTwo.RungTwo	Vendor/Whole/Nov07/RungTwo/RungTwo.lean		.			
-Vendor.Whole.Nov07.WeilPositivity.HasseEllipticIntake	Vendor/Whole/Nov07/WeilPositivity/HasseEllipticIntake.lean		.			
-Vendor.Whole.Nov07.WeilPositivity.WeilStatementIntake	Vendor/Whole/Nov07/WeilPositivity/WeilStatementIntake.lean		.			
 Vendor.Whole.Nov07.WeilPositivity.WeilStepEnd	Vendor/Whole/Nov07/WeilPositivity/WeilStepEnd.lean		.			
 Vendor.Whole.Nov07.ZqSwitch.RungMagic	Vendor/Whole/Nov07/ZqSwitch/RungMagic.lean		.			
 Vendor.Whole.Nov07.AxiommathStacks.PositiveExponentialSums	Vendor/Whole/Nov07/AxiommathStacks/PositiveExponentialSums.lean		.			
@@ -43,7 +36,6 @@ Vendor.Whole.Nov07.WeilDeligne.ESWeilFromWeilKummer	Vendor/Whole/Nov07/WeilDelig
 Vendor.Whole.Nov10.PhotonDoors.PhotonDoors	Vendor/Whole/Nov10/PhotonDoors/PhotonDoors.lean		.			
 Vendor.Whole.Nov10.WireWeil.WireWeil	Vendor/Whole/Nov10/WireWeil/WireWeil.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.LevelFive	Vendor/Whole/Nov12/QiLevelFive/LevelFive.lean		.			
-Vendor.Whole.Nov12.QiLevelFive.CheckComp5	Vendor/Whole/Nov12/QiLevelFive/CheckComp5.lean		.			
 Vendor.Whole.Nov12.QiLevelFive.Cover5	Vendor/Whole/Nov12/QiLevelFive/Cover5.lean		.			
 Vendor.Whole.Nov12.OddPrimeTwo.OddPrimeTwo	Vendor/Whole/Nov12/OddPrimeTwo/OddPrimeTwo.lean		.			
 Vendor.Whole.Nov12.WeilCriterionK.ChiZeroFamily	Vendor/Whole/Nov12/WeilCriterionK/ChiZeroFamily.lean		.			
@@ -53,62 +45,19 @@ Vendor.Whole.Nov13.LevinsonStep.LevinsonStep	Vendor/Whole/Nov13/LevinsonStep/Lev
 Vendor.Whole.Nov13.LevinsonStep.LevinsonEquiv	Vendor/Whole/Nov13/LevinsonStep/LevinsonEquiv.lean		.			
 Vendor.Whole.Nov15.WilsonCycles.WilsonCycles	Vendor/Whole/Nov15/WilsonCycles/WilsonCycles.lean		.			
 Vendor.Whole.Nov15.WilsonCycles.NewtonBridge	Vendor/Whole/Nov15/WilsonCycles/NewtonBridge.lean		.			
-Vendor.Whole.Nov15.YmKreinPencil.WilsonPencilIntake	Vendor/Whole/Nov15/YmKreinPencil/WilsonPencilIntake.lean		.			
 Vendor.Whole.Nov15.YmKreinPencil.TraceDoubling	Vendor/Whole/Nov15/YmKreinPencil/TraceDoubling.lean		.			
 Vendor.Whole.Nov15.YmKreinPencil.TraceConcentration	Vendor/Whole/Nov15/YmKreinPencil/TraceConcentration.lean		.			
-Vendor.Whole.Nov15.HeckeBlocking.HeckeBlockingIntake	Vendor/Whole/Nov15/HeckeBlocking/HeckeBlockingIntake.lean		.			
-Vendor.Whole.Oct30.Plans20261030.ZetaPoleDoor	Vendor/Whole/Oct30/Plans20261030/ZetaPoleDoor.lean		.			
-Vendor.Whole.Oct30.WindowDoors.Lucas	Vendor/Whole/Oct30/WindowDoors/Lucas.lean		.			
 Main	intake/raw/plans_2026-10-31/connes_consani/Main.lean				Definitions.Def_RH_Thesis_CC,Theorems.Thm_RH_Thesis_CC_archKernel_ge_partial,Theorems.Thm_RH_Thesis_CC_archKernel_zero_ge,Theorems.Thm_RH_Thesis_CC_archKernel_zero_gt2,Theorems.Thm_RH_Thesis_CC_cosTransform_Q,Theorems.Thm_RH_Thesis_CC_cosTransform_abs,Theorems.Thm_RH_Thesis_CC_cumulative_bathtub,Theorems.Thm_RH_Thesis_CC_deriv_contDiff,Theorems.Thm_RH_Thesis_CC_exists_Qpre,Theorems.Thm_RH_Thesis_CC_fourier_sq_window,Theorems.Thm_RH_Thesis_CC_fourier_window,Theorems.Thm_RH_Thesis_CC_hasSum_arch,Theorems.Thm_RH_Thesis_CC_hasSum_t0,Theorems.Thm_RH_Thesis_CC_hasSum_termK,Theorems.Thm_RH_Thesis_CC_integrable_cosTransform_sq,Theorems.Thm_RH_Thesis_CC_integrable_mul_cont,Theorems.Thm_RH_Thesis_CC_integral_sin_window,Theorems.Thm_RH_Thesis_CC_photonFree_le_seven_fifths,Theorems.Thm_RH_Thesis_CC_photonFree_upto_1_4,Theorems.Thm_RH_Thesis_CC_plancherel_window,Theorems.Thm_RH_Thesis_CC_poleMoment_Q,Theorems.Thm_RH_Thesis_CC_primeComb_eq_zero_of_lt_two,Theorems.Thm_RH_Thesis_CC_re_inv_tail,Theorems.Thm_RH_Thesis_CC_step_bathtub,Theorems.Thm_RH_Thesis_CC_sum_t0_ge,Theorems.Thm_RH_Thesis_CC_t0_ge,Theorems.Thm_RH_Thesis_CC_termK_nonneg,Theorems.Thm_RH_Thesis_CC_window_hasCompactSupport	1-42,46-46,52-52,61-61,78-79,96-96,102-108,111-111,122-122,147-148,159-159,175-207,292-299,308-308,312-312,320-513,516-566,585-588,600-600,646-650,659-659,676-676,682-682,694-694,708-708,724-922,927-937,956-966,971-1008,1019-1025,1123-1272
 Vendor.Whole.Oct31.ConnesConsani.Open	Vendor/Whole/Oct31/ConnesConsani/Open.lean		.			
-Vendor.Whole.Oct31.ConnesVansuijlekom.Finite	Vendor/Whole/Oct31/ConnesVansuijlekom/Finite.lean		.			
-Vendor.Whole.Oct31.SonnetGrind.FourthMoment	Vendor/Whole/Oct31/SonnetGrind/FourthMoment.lean		.			
-Vendor.Whole.Oct31.SonnetGrind.Stitch	Vendor/Whole/Oct31/SonnetGrind/Stitch.lean		.			
-Vendor.Whole.Nov01.Bostconnes.BCGNS	Vendor/Whole/Nov01/Bostconnes/BCGNS.lean		.			
-Vendor.Whole.Nov01.Bostconnes.BCPartition	Vendor/Whole/Nov01/Bostconnes/BCPartition.lean		.			
-Vendor.Whole.Nov01.Bostconnes.BCSpec	Vendor/Whole/Nov01/Bostconnes/BCSpec.lean		.			
 Vendor.Whole.Nov01.ConnectLeeyang.XiHub	Vendor/Whole/Nov01/ConnectLeeyang/XiHub.lean		.			
-Vendor.Whole.Nov01.Debruijn.Connect	Vendor/Whole/Nov01/Debruijn/Connect.lean		.			
 Vendor.Whole.Nov01.Doors.Door1.Door1	Vendor/Whole/Nov01/Doors/Door1/Door1.lean		.			
 Vendor.Whole.Nov01.Doors.Door2.Door2	Vendor/Whole/Nov01/Doors/Door2/Door2.lean		.			
 Vendor.Whole.Nov01.Doors.Door3.Door3	Vendor/Whole/Nov01/Doors/Door3/Door3.lean		.			
-Vendor.Whole.Nov01.Doors.Door3.Gas_scratch	Vendor/Whole/Nov01/Doors/Door3/Gas_scratch.lean		.			
 Vendor.Whole.Nov01.Doors.Door4.Door4	Vendor/Whole/Nov01/Doors/Door4/Door4.lean		.			
 Vendor.Whole.Nov01.Doors.Ghost.Ghost	Vendor/Whole/Nov01/Doors/Ghost/Ghost.lean		.			
-Vendor.Whole.Nov01.Paths.KreinGuptaBleuler	Vendor/Whole/Nov01/Paths/KreinGuptaBleuler.lean		.			
-Vendor.Whole.Nov01.Paths.SpecZCohomology	Vendor/Whole/Nov01/Paths/SpecZCohomology.lean		.			
-Vendor.Whole.Nov03.DoorWiden.DoorWiden	Vendor/Whole/Nov03/DoorWiden/DoorWiden.lean		.			
-Vendor.Whole.Nov03.Fill.FillM3M7	Vendor/Whole/Nov03/Fill/FillM3M7.lean		.			
-Vendor.Whole.Nov03.WidenPrime.WidenPrime	Vendor/Whole/Nov03/WidenPrime/WidenPrime.lean		.			
 CollapseBridge	intake/raw/plans_2026-11-05/dimension_collapse/CollapseBridge.lean				Definitions.Def_RH_Tower_DimensionCollapse,Theorems.Thm_RH_DimensionCollapse_d2Lines_iff,Theorems.Thm_RH_DimensionCollapse_d2Lines_imp_higher,Theorems.Thm_RH_DimensionCollapse_e8Lines_iff_d4Lines,Theorems.Thm_RH_DimensionCollapse_rh_iff_d4Lines,Theorems.Thm_RH_DimensionCollapse_rh_iff_e8Lines,Theorems.Thm_RH_DimensionCollapse_rh_of_strip,Vendor.Whole.Nov05.EFBridge	1-9842,9849-9869,9890-9890,9908-9910,9938-9938,9948-9948,9953-9953,9959-9959,9962-9962,9966-9966,10160-10160,10169-10169,10356-10356,10363-10372,10375-10375,10380-10380,10384-10384,10439-10439,10446-10446,10457-10457,10461-10461,10487-10487,10501-10501,10515-10515,10521-10530,10535-10535,10540-10540,10567-10567,10594-10594,10600-10600,10607-10607,10617-10617,10647-10647,10657-10664,10668-10668,10672-10672,10676-10676,10685-10685,10690-10690,10695-10695,10698-10698,10702-10702,10711-10711,10715-10744
-Vendor.Whole.Nov05.DimensionCollapse.DimCascade	Vendor/Whole/Nov05/DimensionCollapse/DimCascade.lean		.			
 Vendor.Whole.Nov05.Hammer.WidenCoreHammer	Vendor/Whole/Nov05/Hammer/WidenCoreHammer.lean		.			
-Vendor.Whole.Other.OpenaiKnp.Dictionary	Vendor/Whole/Other/OpenaiKnp/Dictionary.lean		.			
-Vendor.Whole.Nov08.FlipTemperature.FlipTemperature	Vendor/Whole/Nov08/FlipTemperature/FlipTemperature.lean		.			
-Vendor.Whole.Nov08.Doubling.Doubling	Vendor/Whole/Nov08/Doubling/Doubling.lean		.			
-Vendor.Whole.Other.LatticeCollabPin.V265AtPin	Vendor/Whole/Other/LatticeCollabPin/V265AtPin.lean		.			
-Vendor.Whole.Other.LatticeCollabPin.SethWindow	Vendor/Whole/Other/LatticeCollabPin/SethWindow.lean		.			
-Vendor.Whole.Other.LatticeCollabPin.SethWindowArch	Vendor/Whole/Other/LatticeCollabPin/SethWindowArch.lean		.			
-Vendor.Whole.Nov08.LevelThree.Cutoff	Vendor/Whole/Nov08/LevelThree/Cutoff.lean		.			
-Vendor.Whole.Nov08.LevelThree.ZeroSquares	Vendor/Whole/Nov08/LevelThree/ZeroSquares.lean		.			
-Vendor.Whole.Nov08.JacobianSpecZ.Divisors	Vendor/Whole/Nov08/JacobianSpecZ/Divisors.lean		.			
-Vendor.Whole.Nov08.JacobianSpecZ.Orbits	Vendor/Whole/Nov08/JacobianSpecZ/Orbits.lean		.			
-Vendor.Whole.Nov08.JacobianSpecZ.ThetaOrbits	Vendor/Whole/Nov08/JacobianSpecZ/ThetaOrbits.lean		.			
-Vendor.Whole.Nov12.P2Theta.PrimonGasLeeYang	Vendor/Whole/Nov12/P2Theta/PrimonGasLeeYang.lean		.			
-Vendor.Whole.Nov12.P2Theta.Oscillator	Vendor/Whole/Nov12/P2Theta/Oscillator.lean		.			
-Vendor.Whole.Other.LatticeCollabPin.V319ShellCount	Vendor/Whole/Other/LatticeCollabPin/V319ShellCount.lean		.			
-Vendor.Whole.Other.LatticeCollabPin.V319AtPin	Vendor/Whole/Other/LatticeCollabPin/V319AtPin.lean		.			
-Vendor.Whole.Nov15.WiringPass.WiringPass	Vendor/Whole/Nov15/WiringPass/WiringPass.lean		.			
-Vendor.Whole.Nov15.WiringPass.WiringPass2	Vendor/Whole/Nov15/WiringPass/WiringPass2.lean		.			
-Vendor.Whole.Nov15.WiringPass.WiringPass3	Vendor/Whole/Nov15/WiringPass/WiringPass3.lean		.			
-Vendor.Whole.Nov15.WiringPass.WiringPass4	Vendor/Whole/Nov15/WiringPass/WiringPass4.lean		.			
-Vendor.Whole.Nov15.WiringPass.WiringPass5	Vendor/Whole/Nov15/WiringPass/WiringPass5.lean		.			
-Vendor.Whole.Nov15.WiringPass.WiringAuto	Vendor/Whole/Nov15/WiringPass/WiringAuto.lean		.			
-Vendor.Whole.Nov16.QiCriterion.ChiL	Vendor/Whole/Nov16/QiCriterion/ChiL.lean		.			
 Vendor.Whole.Nov16.QiCriterion.QiLevelSix	Vendor/Whole/Nov16/QiCriterion/QiLevelSix.lean		.			
-Vendor.Whole.Nov16.EisensteinCriterion.ChiGen	Vendor/Whole/Nov16/EisensteinCriterion/ChiGen.lean		.			
-Vendor.Whole.Nov16.EisensteinCriterion.ChiNeg3	Vendor/Whole/Nov16/EisensteinCriterion/ChiNeg3.lean		.			
-Vendor.Whole.Nov16.OddSectorThree.KValues	Vendor/Whole/Nov16/OddSectorThree/KValues.lean		.			
 Vendor.Whole.Nov16.BlowupReader.WardBase	Vendor/Whole/Nov16/BlowupReader/WardBase.lean		.			
 # thesis_final_2026-11-17 (NOTES.md): the 15 sphere-packing port modules of the E₂ closure that RHClose.EisensteinFricke imports, then the folder's modules that compile (not BrandtAsAutomorphicForm, ContinuumBridge, AxiomCheck)
 Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.BigO	Vendor/Whole/Nov02/SpherePackingMathinc/SpherePacking/ModularForms/BigO.lean		.			
