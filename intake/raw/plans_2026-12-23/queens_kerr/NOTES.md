@@ -235,8 +235,8 @@ in `scratch/icosian_levels.out` and tables in `scratch/icosian_levels_tables.jso
   - `levels_computed`: `φ ↦ 13, 7, 18` modulo `31, 41, 61` are levels.
 - **The gap at every level** (`IcoLevel.gap`). Under `L.family.Ramanujan`, every matter eigenvalue is `6 cos θ` and stays `4` below
   the vacuum's touch.
-  - The bound is the named input at every level: Blasius for parallel weight 2 over `ℚ(√5)`, carried to the Brandt module by
-    Jacquet–Langlands. It is not in Lean.
+  - The bound is the named input at every level. It is the Riemann hypothesis for the level's curve over `𝔽₉`, through
+    Eichler–Shimura (below), in place of Blasius.
   - It is proved at 31, 41 and 61 (`IcosianHecke`).
   - The record's every-level bound, `RH.FLTRamanujan.Levels.ramanujan_every_level`, is the one over `ℚ` (supersingular places), not
     this one.
@@ -252,11 +252,23 @@ in `scratch/icosian_levels.out` and tables in `scratch/icosian_levels_tables.jso
       definite groups and Stepanov's count of zeros. It has no bound on the size of Frobenius or Hecke eigenvalues. Searched
       `Ports/GrhCompact` for Ramanujan, Deligne, Petersson, purity, tempered, and Weil or Hasse bound: they appear only in
       citations, the one `√q` norm is a Gauss sum's, and `IsWeilPair` is Weil-group bookkeeping.
-    - The door for families is `RH.FLTRamanujan.ramanujan_of_weil` and `ramanujan_of_eichlerShimura_weil`: Ramanujan for any
-      `HalfStepFamily` from a monic polynomial with roots of norm `√q` that kills the count on the mass-zero vectors, with
-      Eichler–Shimura. It applies to `IcoLevel.family` as it stands. Its input at `q = 9` is Weil's bound for the curve at `3`.
-      The nearest bound proved in the tree is OpenAI's Hasse bound `OAI.NumberTheory.RankCircuits.EC.Model.Good.hasse`,
-      `tr² ≤ 4p`, for elliptic curves over `ℤ` at prime fields (`Ports/OpenaiErh`, built).
+    - **The same statement.** `HalfStepFamily.Ramanujan` at `q` is `PairWithin q` (`|q^ρ + q^{1−ρ}|² ≤ 4q`,
+      `RH.BoundGivesHeat`) on the family's Satake exponents, `λ = q^ρ + q^{1−ρ}`. `rh_iff_pairsWithin` puts the same predicate on
+      ζ's zeros. The exponents of the forms at `3` are the Frobenius eigenvalues of the level's curve over `𝔽₉`, so the family's
+      bound is the Riemann hypothesis for that curve's zeta function.
+    - **That RH is proved in the tree**, on the standard axioms (printed 2026-12-23):
+      - `WeilConjectures.weil_conjectures_curves` (`Vendor/P2M`): for every smooth projective geometrically irreducible curve over
+        a finite field `k`, the zeta function is rational and `‖α‖ = |k|^{1/2}`;
+      - `WeilConjectures.hasse_elliptic_curve`: the same for every elliptic curve, over every finite field, `𝔽₉` included.
+    - **The door**: `RH.FLTRamanujan.ramanujan_of_eichlerShimura_weil` gives `Ramanujan` for any `HalfStepFamily`, so for
+      `IcoLevel.family`. It takes three inputs:
+      - Frobenius `σ` with `σ² − Tσ + q = 0` (Eichler–Shimura);
+      - `P(σ) = 0` for a `P` with roots of norm `√q` (Weil, the theorem above);
+      - the transfer of `T`'s polynomial relations to the family's counts.
+    - **Open between them** is Eichler–Shimura at `3` for a Shimura curve over `ℚ(√5)` whose Jacobian carries the level's forms,
+      with the icosian classes of the level carried into it (Čerednik–Drinfeld at a second prime `𝔭 ∤ 3𝔫`, Ribet). The cell's
+      algebra `(φ − 3, 3φ)` exchanges at `3` itself, which is bad reduction at the Hecke prime. The `ℚ` version of the same chain
+      stops at the same place: `X₀(q)` mod `ℓ` as a scheme, `EichlerShimuraPointCountLe`, `JZeroReduction`.
 - **Not done:**
   - Prime-power levels `𝔭ⁿ`. A level over `O/𝔭ⁿ` needs the splitting lifted (Hensel); the generic family applies once one is given.
   - Levels divisible by 2 or 3. There the operator at 3 is not this one.

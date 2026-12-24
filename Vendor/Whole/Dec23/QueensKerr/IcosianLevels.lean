@@ -22,9 +22,9 @@ import Mathlib.Tactic.ComputeDegree
   (`inv_check`). Every neighbour times a unit is a unit times a neighbour, permuting the ten for each unit (`perm_check`,
   1200 products). Every neighbour squared is three times a unit, `(1 + u)² = 3u` (`back_check`).
 * **The family at every level** (`IcoLevel.family`): a half-step family at `q = 9` on the classes of every level.
-  Under the bound of Ramanujan at that level (Blasius for Hilbert modular forms of parallel weight 2 over `ℚ(√5)`, carried
-  to the icosians by Jacquet–Langlands, cited), every matter eigenvalue is `6 cos θ` and stays `(√9 − 1)² = 4` below the
-  vacuum's touch (`IcoLevel.gap`).
+  Under the bound of Ramanujan at that level, every matter eigenvalue is `6 cos θ` and stays `(√9 − 1)² = 4` below the vacuum's
+  touch (`IcoLevel.gap`). The bound is the Riemann hypothesis for the level's curve over `𝔽₉`
+  (`WeilConjectures.weil_conjectures_curves`), carried by Eichler–Shimura (`RH.FLTRamanujan.ramanujan_of_eichlerShimura_weil`).
 * **Every prime level exists** (`exists_fieldLevel`, `exists_level`): every finite field of characteristic other than 2,
   3 with a root of `x² = x + 1` is a level. The splitting `j ↦ [[a, b], [b, −a]]` uses `a² + b² = −1`. Every prime
   `p ≠ 2, 3` has one, the splitting field of `x² − x − 1` over `𝔽_p`. Levels multiply (`IcoLevel.prod`), so by the
