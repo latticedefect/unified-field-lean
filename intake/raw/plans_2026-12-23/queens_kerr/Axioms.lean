@@ -11,6 +11,7 @@ import Vendor.Whole.Dec23.QueensKerr.HoleTriple
 import Vendor.Whole.Dec23.QueensKerr.HorizonMap
 import Vendor.Whole.Dec23.QueensKerr.CellRotations
 import Vendor.Whole.Dec23.QueensKerr.IcosianHecke
+import Vendor.Whole.Dec23.QueensKerr.IcosianLevels
 
 #print axioms RH.QueensKerr.sqrt_one_sub_sq
 #print axioms RH.QueensKerr.ergoCurvature_kappa
@@ -229,3 +230,53 @@ import Vendor.Whole.Dec23.QueensKerr.IcosianHecke
 #print axioms RH.QueensKerr.gap31
 #print axioms RH.QueensKerr.gap41
 #print axioms RH.QueensKerr.gap61
+#print axioms RH.QueensKerr.HalfSteps.cls_smul
+#print axioms RH.QueensKerr.HalfSteps.cnt_smul
+#print axioms RH.QueensKerr.HalfSteps.cnt_eq
+#print axioms RH.QueensKerr.HalfSteps.cnt_sum
+#print axioms RH.QueensKerr.HalfSteps.size_mul_cnt
+#print axioms RH.QueensKerr.HalfSteps.flip_injective
+#print axioms RH.QueensKerr.HalfSteps.pairs_comm
+#print axioms RH.QueensKerr.HalfSteps.family
+#print axioms RH.QueensKerr.inv_check
+#print axioms RH.QueensKerr.perm_check
+#print axioms RH.QueensKerr.back_check
+#print axioms RH.QueensKerr.unit_inv
+#print axioms RH.QueensKerr.nbr_inv
+#print axioms RH.QueensKerr.nbr_perm
+#print axioms RH.QueensKerr.sig_inj
+#print axioms RH.QueensKerr.nbr_back
+#print axioms RH.QueensKerr.sU_val
+#print axioms RH.QueensKerr.mkU
+#print axioms RH.QueensKerr.IcoLevel.zr_add
+#print axioms RH.QueensKerr.IcoLevel.zr_sub
+#print axioms RH.QueensKerr.IcoLevel.zr_cm
+#print axioms RH.QueensKerr.IcoLevel.qr_mulRaw
+#print axioms RH.QueensKerr.IcoLevel.red_mulRaw
+#print axioms RH.QueensKerr.IcoLevel.qr_sc
+#print axioms RH.QueensKerr.IcoLevel.qr_e1
+#print axioms RH.QueensKerr.IcoLevel.red_sc
+#print axioms RH.QueensKerr.IcoLevel.red_sc_e1
+#print axioms RH.QueensKerr.IcoLevel.four_val
+#print axioms RH.QueensKerr.IcoLevel.twelve_val
+#print axioms RH.QueensKerr.IcoLevel.six_val
+#print axioms RH.QueensKerr.IcoLevel.uU
+#print axioms RH.QueensKerr.IcoLevel.nU
+#print axioms RH.QueensKerr.IcoLevel.steps
+#print axioms RH.QueensKerr.IcoLevel.family
+#print axioms RH.QueensKerr.IcoLevel.family_q
+#print axioms RH.QueensKerr.IcoLevel.sqrt_family_q
+#print axioms RH.QueensKerr.IcoLevel.gap
+#print axioms RH.QueensKerr.exists_fieldLevel
+#print axioms RH.QueensKerr.exists_level
+#print axioms RH.QueensKerr.prime31
+#print axioms RH.QueensKerr.prime41
+#print axioms RH.QueensKerr.prime61
+#print axioms RH.QueensKerr.levels_computed
+#print axioms RH.QueensKerr.pairM_mul
+#print axioms RH.QueensKerr.pairM_add
+#print axioms RH.QueensKerr.pairM_sub
+#print axioms RH.QueensKerr.pairM_smul
+#print axioms RH.QueensKerr.one_eq_pairM
+#print axioms RH.QueensKerr.IcoLevel.prod
+#print axioms RH.QueensKerr.IcoLevel.one

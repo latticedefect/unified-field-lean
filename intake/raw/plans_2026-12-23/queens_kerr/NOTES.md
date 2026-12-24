@@ -22,6 +22,8 @@ The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `
 - `CellRotations.lean` (Tom: "Build the rotations", "the rotations are really important that is sort of the mass gap mechanism"): the
   triangle's rotations as explicit quaternions, and their lags in `RH.BoostRotation`.
 - `IcosianHecke.lean` (Tom: "Build it"): the Hecke operator at 3 on the icosians, levels 31, 41, 61, with Ramanujan and the gap.
+- `IcosianLevels.lean` (Tom: "Build the Hecke operator at every level"): the operator at 3 built at every level at once, with the gap
+  under the bound of Ramanujan at that level.
 
 In `ErgoMetric` and `HorizonMetric` the metric is the four-dimensional one, and `D` is the rung, which sets the mass `D/4` and spin
 `√(D − 1)/2` of a four-dimensional hole; it is not a spacetime dimension.
@@ -193,8 +195,57 @@ where `3` is unramified with residue field `𝔽₉`, so the operator at `3` has
 - **The gap.** Each level is a `YangMills.HalfStepFamily` at `q = 9` with Ramanujan's bound proved (`ramanujan31`, `41`, `61`), so through
   `RH.HeckeTouch` every matter eigenvalue is `6 cos θ` at a real angle and stays at least `(√9 − 1)² = 4` below the vacuum's touch
   (`gap31`, `gap41`, `gap61`). The level-31 matter turns by `arccos(1/3)`, the level-41 by `arccos(−2/3)`.
-- **Open:** the bound for every level at once. That is Ramanujan for Hilbert modular forms of parallel weight 2 over `ℚ(√5)` (Blasius),
-  the input `RH.TowerDoors` takes as cited; here it is proved level by level.
+- **The bound for every level at once** is Ramanujan for Hilbert modular forms of parallel weight 2 over `ℚ(√5)` (Blasius), the input
+  `RH.TowerDoors` takes as cited. Here it is proved level by level; at every level it is the named input of `IcoLevel.gap` (next section).
+
+## The Hecke operator at 3 at every level
+
+`IcosianLevels.lean` (Tom: "Build the Hecke operator at every level"). The witnesses come from `scratch/icosian_levels.py`, with output
+in `scratch/icosian_levels.out` and tables in `scratch/icosian_levels_tables.json`.
+
+- **A level, for any ring.** `IcoLevel R` is:
+  - a finite commutative ring `R` in which `2` and `3` are units;
+  - an `r` with `r² = r + 1`;
+  - a splitting of Hamilton's quaternions into `M₂(R)` (a `QuaternionAlgebra.Basis`).
+
+  The icosians' doubled coordinates `a + bφ ↦ a + b r` reduce to matrices, multiplicatively at every level (`red_mulRaw`, one ring
+  identity using `r² = r + 1`). The classes are the orbits of the 120 units and the scalars on the unimodular vectors of `R²`, the
+  cone over `P¹(R)`. A class's mass is its number of vectors: `|R^×|` times its number of points of `P¹`.
+- **What the kernel checks once, for all levels.** No level's numbers enter.
+  - The units and the neighbours are invertible (`inv_check`).
+  - Every neighbour times a unit is a unit times a neighbour, and for each unit this permutes the ten (`perm_check`: 1200 products,
+    witnesses `sigTab` and `vuTab`).
+  - Every neighbour squared is three times a unit: `(1 + u)² = 3u`, since `u² = u − 1` (`back_check`). So each neighbour is its own
+    reverse step, and `τ` is the identity.
+- **The family.** `HalfSteps.family` is abstract: it holds for any group acting on a finite set with generators and `q + 1` elements
+  satisfying those three facts.
+  - The count into a class is the same from every point of a class (`cnt_eq`, by closure induction over the generators).
+  - There are `q + 1` from each point (`cnt_sum`).
+  - `size i · T_ij = size j · T_ji` (`pairs_comm`): `(x, a) ↦ (A a • x, τ a)` is a bijection from the pairs from `i` into `j` onto
+    the pairs from `j` into `i`.
+
+  `IcoLevel.family` is a `YangMills.HalfStepFamily` at `q = 9` for every level.
+- **Which levels.**
+  - `exists_fieldLevel`: every finite field of characteristic not 2 or 3 with a root of `x² = x + 1`. The splitting uses
+    `a² + b² = −1`, from Mathlib's `CharP.sq_add_sq`.
+  - `exists_level`: every prime `p ≠ 2, 3` has one, the splitting field of `x² − x − 1` over `𝔽_p`.
+  - `IcoLevel.prod`: two levels give a level over the product ring. With the Chinese remainder theorem (cited), that covers every
+    squarefree level prime to 6.
+  - `IcoLevel.one`: the level 1.
+  - `levels_computed`: `φ ↦ 13, 7, 18` modulo `31, 41, 61` are levels.
+- **The gap at every level** (`IcoLevel.gap`). Under `L.family.Ramanujan`, every matter eigenvalue is `6 cos θ` and stays `4` below
+  the vacuum's touch.
+  - The bound is the named input at every level: Blasius for parallel weight 2 over `ℚ(√5)`, carried to the Brandt module by
+    Jacquet–Langlands. It is not in Lean.
+  - It is proved at 31, 41 and 61 (`IcosianHecke`).
+  - The record's every-level bound, `RH.FLTRamanujan.Levels.ramanujan_every_level`, is the one over `ℚ` (supersingular places), not
+    this one.
+- **Not done:**
+  - Prime-power levels `𝔭ⁿ`. A level over `O/𝔭ⁿ` needs the splitting lifted (Hensel); the generic family applies once one is given.
+  - Levels divisible by 2 or 3. There the operator at 3 is not this one.
+  - That the generic family at 31, 41, 61 is `fam31`, `fam41`, `fam61`: the same orbits, counted on vectors instead of points.
+  - That the classes are the Eichler classes and the family is the Brandt matrix (`RH.LevelJoin`, cited).
+  - `RH.TowerDoors`' icosian Iwasawa tower built from these levels. It needs the prime powers and the degeneracy maps.
 
 ## Matches
 

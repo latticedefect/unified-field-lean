@@ -3756,6 +3756,7 @@ import Vendor.Whole.Dec23.QueensKerr.HoleTriple
 import Vendor.Whole.Dec23.QueensKerr.HorizonMap
 import Vendor.Whole.Dec23.QueensKerr.HorizonMetric
 import Vendor.Whole.Dec23.QueensKerr.IcosianHecke
+import Vendor.Whole.Dec23.QueensKerr.IcosianLevels
 import Vendor.Whole.Dec23.QueensKerr.MyersPerry
 import Vendor.Whole.Dec23.QueensKerr.MyersPerryErgo
 import Vendor.Whole.Dec23.QueensKerr.OblateSurface

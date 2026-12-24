@@ -1,0 +1,4 @@
+units closed under conj-inverse: ok; neighbours norm 3: ok
+F1 unique witnesses for all 1200 (a, k); each sig(., k) a permutation
+F2 tau = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] w = [8, 9, 10, 11, 58, 59, 66, 64, 50, 48]
+sig fixed by unit 0 (identity)? True
