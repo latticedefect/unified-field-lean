@@ -160,7 +160,7 @@ derivative in the field, and uses explicit bounds on oscillations instead of the
   (`RH.ConnectLeeYang.rh_iff_realRooted_approximants`, `RH.ConnectRuelle.XiIsLeeYangLimit`) are open at the convergence to
   `ξ`, and the paper says nothing about it.
 - **The 4D gap.** Its zeros are in an external field; the inputs of `ym_gap` are the ratios of the transfer
-  (`FoldTrajectory.RatioBaseAt`) and zeros in the complex coupling (`VitaliDoor.StripBoundAt`). Its decay needs a nonzero field.
+  (`FoldTrajectory.RatioBaseAt`) and zeros in the complex coupling (`VitaliDoor.StripBoundAt`). Its decay needs a nonzero field; at zero field in two dimensions, `D ≥ 3`, every `β`, the decay is `RH.RotorGap.rotorGap2D` (`plans_2026-12-23/rotor_gap/`).
 - **Its method on a plaquette.** The proof integrates out one spin at a time and needs each factor zero-free on the tube
   `Re s₁ > |Im s_⊥|` of the complex sphere. For `D = 4` a point of the sphere is `g ∈ SL₂(ℂ)` and the tube is `g + g* > 0`
   (`g + g* = 2(Re s₁ − Im s_⊥ · σ)`), the condition `Matrix.IsAccretive` of `Ports/GrhCompact`. The pair factor

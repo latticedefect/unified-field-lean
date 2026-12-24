@@ -309,6 +309,7 @@ AREA_OF_PREFIX = {
     'RH.ColourGlue': 4,
     'RH.ChemicalPotential': 4,
     'RH.RotorLeeYang': 2,
+    'RH.RotorGap': 2,
     'RH.KroneckerFill': 5,
     'RH.FltInputs': 5,
     'RH.RootFill': 10,
