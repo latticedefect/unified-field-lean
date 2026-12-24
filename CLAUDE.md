@@ -1,7 +1,7 @@
 # CLAUDE.md — rh-lean
 
-The goal (Tom 2026-12-21): a unified field theory for both number theory and physics, in kernel-checked Lean 4. Layout and
-flow: `docs/ARCHITECTURE.md`. `SKILL.md` and `references/` are the Prove2me platform's own docs.
+The goal (Tom 2026-12-21): a unified field theory for both number theory and physics, in kernel-checked Lean 4. `SKILL.md`
+and `references/` are the Prove2me platform's own docs.
 
 ## What is proved in Lean
 - **RH.** `RH.riemann_hypothesis` (Mathlib's `RiemannHypothesis`) through OpenAI's ERH port; `RH.generalized_riemann_hypothesis`
@@ -17,10 +17,16 @@ Lean `v4.33.1` / Mathlib `0df444a360eaa60ab8c11dca51a86af692955474`. `lake build
 one module; `lake build FinalCheck` prints the roots' axioms. Proved means `#print axioms` shows only `propext`,
 `Classical.choice`, `Quot.sound`.
 
-## Where things are
-`Theorems/` statements · `Solutions/` their proofs · `Definitions/` · `Vendor/` the Lean of the work (new Lean goes in
-`Vendor/Whole/<MonDD>/<Folder>/`, its notes in `intake/raw/plans_<date>/<folder>/NOTES.md`; `sh scripts/mk_roots.sh` puts
-modules into `Vendor.lean`) · `Ports/` outside proofs ported whole (GrhCompact, OpenaiErh, AlpogeZeros, OpenaiYm) · `intake/`
-material not yet in the tree · `dag/STATE.md`, `dag/ROUTES.md`, `dag/YM_MAP.md` the maps · `compute/` Sage and receipts.
+## One tree
+Everything on disk in this folder is the tree (Tom 2026-12-24: "everything you see is the tree", "ALL OF IT IS IN THE TREE").
+That is every folder: `Theorems/`, `Solutions/`, `Definitions/`, `Vendor/`, `Ports/`, `intake/`, `.lake/alpo`, `.lake/ym_gap`,
+`.lake/alpoge_dl`, `.lake/flt_fetch`, `docs/`, `paper/`, `compute/`, the Sage, the Python and the notes. The folder a file is
+in says nothing about whether it counts. Never call any of it "outside", "intake only", "not in the built tree" or "not in the
+tree", and never report work by which folder holds it.
 
-Search the whole repository (every `*.lean`, intake included, and the notes) before saying something is not there (Tom 2026-12-22).
+Search all of it before saying something is not there, with no directory left out:
+`rg --no-ignore --hidden -i -e '<every name of the idea>' .` over the Lean, and again over the notes, Sage and Python. Read
+the files that match. Not searched is "not searched yet", never "not there".
+
+New Lean is written to `Vendor/Whole/<MonDD>/<Folder>/` so that `lake build` compiles it (`sh scripts/mk_roots.sh` lists it in
+`Vendor.lean`). The maps are `dag/STATE.md`, `dag/ROUTES.md`, `dag/YM_MAP.md`.
