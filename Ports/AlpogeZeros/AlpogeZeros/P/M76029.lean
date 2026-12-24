@@ -80,7 +80,8 @@ theorem w230811 {s : w911996 w656522 ρ κ} {s' : w911996 w656522 ρ' κ'} (p : 
     rw [sum_comm]
     exact sum_congr rfl fun _ _ => sum_congr rfl fun _ _ => by ring
   · rintro ⟨r', m', ω'⟩ ⟨⟨r, i, ω⟩, m⟩ hk
-    simp only [ne_eq, ite_eq_right_iff, not_imp] at hk
+    -- PORT: `not_imp` is ambiguous at our pin (another namespace opened here has it too)
+    simp only [ne_eq, ite_eq_right_iff, _root_.not_imp] at hk
     obtain ⟨⟨rfl, rfl⟩, hk⟩ := hk
     obtain ⟨hx, hb⟩ := hq i _ (right_ne_zero_of_mul hk)
     simpa [w297075, w691570, w219733, w315550, hx] using hb

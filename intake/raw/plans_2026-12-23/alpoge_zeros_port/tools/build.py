@@ -98,7 +98,9 @@ while rnd < ROUNDS:
     for m in ready:
         # Lake prints nothing for a module already up to date, so a module is built unless Lake reports it failed; a
         # failure with no module named (a configuration error, say) counts against the whole round
-        if m in ok or (m not in bad and (p.returncode == 0 or bad)):
+        # built only if Lake says so or the whole round succeeded (a failed import outside the cone, e.g. a Mathlib
+        # module missing at our pin, is reported for that import, not for m)
+        if m in ok or p.returncode == 0:
             built.add(m)
             aside.pop(m, None)
             log(m, 'built', secs, rnd)
