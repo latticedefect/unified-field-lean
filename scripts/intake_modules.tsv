@@ -1636,6 +1636,7 @@ Vendor.Whole.Dec23.ErhFill.ErhFill	Vendor/Whole/Dec23/ErhFill/ErhFill.lean		.
 Vendor.Whole.Dec23.FltInputs.CorrespondenceSingle	Vendor/Whole/Dec23/FltInputs/CorrespondenceSingle.lean		.			
 Vendor.Whole.Dec23.FltInputs.DegeneracyIntegral	Vendor/Whole/Dec23/FltInputs/DegeneracyIntegral.lean		.			
 Vendor.Whole.Dec23.FltInputs.FrobeniusPlace	Vendor/Whole/Dec23/FltInputs/FrobeniusPlace.lean		.			
+Vendor.Whole.Dec23.FltInputs.FromFlt	Vendor/Whole/Dec23/FltInputs/FromFlt.lean		.			
 Vendor.Whole.Dec23.FltInputs.PrincipalRoof	Vendor/Whole/Dec23/FltInputs/PrincipalRoof.lean		.			
 Vendor.Whole.Dec23.FltInputs.ResidueFields	Vendor/Whole/Dec23/FltInputs/ResidueFields.lean		.			
 Vendor.Whole.Dec23.QueensKerr.OblateSurface	Vendor/Whole/Dec23/QueensKerr/OblateSurface.lean		.			

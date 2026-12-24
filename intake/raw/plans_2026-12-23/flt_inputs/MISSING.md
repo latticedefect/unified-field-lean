@@ -14,7 +14,7 @@ disk, so their import lines were unknown; they are now fetched (last section), a
   input in its depth-first walk (new nodes below the input), or names that share its stem. None of them is established
   as an import of the input.
 
-## Proved here: 8 of 24, each a theorem with exactly the input's type and no hypothesis
+## Proved here: 12 of 24, each a theorem with exactly the input's type and no hypothesis
 
 Axioms are in `axioms.out` (`lake env lean Axioms.lean`). Each line reads `[propext, Classical.choice, Quot.sound]`.
 Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
@@ -28,9 +28,15 @@ Each module was built with `lake build Vendor.Whole.Dec23.FltInputs.<Name>`.
 | `ModularCurve_heckeAlphaCIntegral_unconditional` | `RH.FltInputs.modularCurve_heckeAlphaCIntegral_unconditional` | `.../DegeneracyIntegral.lean` | `Vendor/FLT` `nonempty_modularPolynomialData`, `ModularPolynomialData.eval_jqNModC_mul_eq_zero` |
 | `ModularCurve_heckeBetaCIntegral_unconditional` | `RH.FltInputs.modularCurve_heckeBetaCIntegral_unconditional` | same | the same, with `transcendental_jqModC` and `transcendental_jqNModC` |
 | `ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof` | `RH.FltInputs.modularCurve_hasPrincipalDivisors_charLDegeneracyRoof` | `.../PrincipalRoof.lean` | `Vendor/FLT` `isSeparable_jqNModC_of_natCast_ne_zero`; `Vendor/P2M` `hasPrincipalDivisors_of_transcendental_of_isSeparable` |
+| `ModularCurve_ssPlaces_finite` | `RH.FltInputs.modularCurve_ssPlaces_finite` | `.../FromFlt.lean` | the Fermat tree's `ModularCurve.ssPlaces_finite`, built in `Vendor/FLT` (last section) |
+| `ModularCurve_ssPlaces_nonempty` | `RH.FltInputs.modularCurve_ssPlaces_nonempty` | same | its `ModularCurve.ssPlaces_nonempty` |
+| `ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces` | `RH.FltInputs.modularCurve_one_le_placeWidthChar_of_mem_ssPlaces` | same | its `ModularCurve.one_le_placeWidthChar_of_mem_ssPlaces` |
+| `ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar` | `RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar` | same | its `ModularCurve.smulCommClass_JZero_of_heckeOperatorsCommuteBar` |
 | `ModularCurve_kroneckerCongruence` (already in the tree) | `RH.KroneckerVanishing.modularCurve_kroneckerCongruence` | `Vendor/Whole/Dec18/TurokCmHartnollMp/KroneckerDoors.lean:21` | the tree |
 
-## Open: 16 inputs
+## Open: 12 inputs
+
+Numbered as when 16 were open; 3, 4, 5 and 9 are now proved (table above). The lists are kept for the 12.
 
 ### Deuring and Čerednik–Drinfeld
 
@@ -63,32 +69,11 @@ of the definite algebra ramified at `q` is `End` of a supersingular curve).
 
 ### Supersingular places and widths
 
-**3. `ModularCurve_ssPlaces_finite`**.
-- Missing: the upstream proof.
-- (C), from the crawl right after it: `ModularCurve.ssJSet_finite`,
-  `WeierstrassCurve.j_pow_q_sq_eq_j_of_forall_q_zsmul_eq_zero` (no `q`-torsion ⇒ `j^{q²} = j`),
-  `hasPrincipalDivisors_modularFunctionFieldC_of_perfectField`; `WeierstrassCurve.Psi2Sq_ne_zero_of_isElliptic` is held.
-- The tree has the converse half only: Hasse invariant `0` ⇒ no `q`-torsion over finite fields
-  (`Vendor/Whole/Dec14/FreyStitch/Deuring.lean`: `noTorsion_of_hasse_eq_zero`, `ssJSetHasse_subset_ssJSet`).
-- `DeuringFrobenius.lean` derives `j^p = j` statements from `DeuringEvery` plus this input, so it is not a source.
-- Established need: finiteness of `ssJSet q K`, which is supersingular ⇒ `j ∈ 𝔽_{q²}`; and finitely many places over each
-  `j`-value. For the second, the integrality of `j(q^N)` over `k(j)` is the `α` argument of `DegeneracyIntegral.lean`; the step to
-  finitely many places is not written (inference, not Lean).
+**3. `ModularCurve_ssPlaces_finite`**: proved, `RH.FltInputs.modularCurve_ssPlaces_finite` (`FromFlt.lean`), from the Fermat tree's own proof built in `Vendor/FLT`.
 
-**4. `ModularCurve_ssPlaces_nonempty`** (a `def … : Prop` only).
-- (C): `ModularCurve.ssJSet_nonempty`, `ValuationSubring.eq_bot_of_isPrime_of_ne_maximalIdeal_of_liesOverPrime`.
-- The tree has supersingular curves at `q ≡ 3 mod 4` and `q ≡ 2 mod 3` (`EpochSupersingular.lean`), and a supersingular
-  `j` gives a level-1 place (`CdData` `exists_ssPlace_of_moduliPlace_one`).
-- Missing: a supersingular `j` for `q ≡ 1 mod 12`, for example a root of the Legendre Hasse polynomial carried through
-  "Hasse `= 0` ⇒ no torsion over `K`". The tree has that implication only over finite fields and for curves over `ZMod p`
-  (`noTorsion_of_finiteSubfields`). Also missing: a rational affine place of `K(j, j(q^N))` over it at level `N`.
+**4. `ModularCurve_ssPlaces_nonempty`**: proved, `RH.FltInputs.modularCurve_ssPlaces_nonempty` (`FromFlt.lean`), from the Fermat tree's own proof built in `Vendor/FLT`.
 
-**5. `ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces`**.
-- `placeRamificationJ N w ≥ 1` should follow from `ord_sub_evalAt_pos_of_isRational` (`Vendor/FLT` Dictionary) at a
-  rational affine place. Read, not compiled here.
-- What remains is `placeRamificationJ ∣ jWidthChar`, the ramification of `X₀(N) → X(1)` at `j = 0, 1728`.
-- (C) missing: `ModularCurve.placeRamificationJ_dvd_jWidth_of_mem_ssPlaces`,
-  `placeRamificationJ_dvd_jWidthChar_two_of_mem_ssPlaces`, `placeRamificationJ_dvd_jWidthChar_three_of_mem_ssPlaces`.
+**5. `ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces`**: proved, `RH.FltInputs.modularCurve_one_le_placeWidthChar_of_mem_ssPlaces` (`FromFlt.lean`), from the Fermat tree's own proof built in `Vendor/FLT`.
 
 **6. `ModularCurve_placeWidthChar_mul_correspondence_heckeAlphaC_heckeBetaC_single_comm_of_prime`** and
 **7. `…heckeBetaC_heckeAlphaC_single_apply_eq_of_prime`** (the width balance).
@@ -110,18 +95,7 @@ of the definite algebra ramified at `q` is `End` of a supersingular curve).
   `exists_ringHom_heckeAlgebra_heckeOperatorBar`. Nothing in the tree, OpenAI's ports or grh-compact
   (search: `heckeOperatorBar`, `HeckeOperatorsCommute`, `commute`).
 
-**9. `ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar`**.
-- (S) `heckeModuleBar N` is `Module.compHom` of `heckeEvalBar`, a polynomial in the `heckeOperatorBar N ℓ`, and
-  `heckeOperatorAlong` is `0` when `HeckeInputsAlong` fails. So it reduces to: `arithmeticGalois σ` commutes with
-  `heckePic0Bar`.
-- (C), from the crawl right after it: `ModularCurve.heckePic0Bar_smul`, `heckeAlg_smul_comm_of_forall_gen`,
-  `degeneracyPushforwardPair_heckeOperatorBar_of_not_dvd`.
-- By stem: `AlgebraicCurve.SemilinearAut.{restrict_smul, pullback_smul, pullbackAlong_smul, pushforward_smul,
-  pushforwardAlong_smul, correspondence_smul, pic0_correspondence_smul}`, `ModularCurve.galois_smul_genOpH_comm`,
-  `exists_semilinearAut_intertwinesAlong_heckeAlphaC_heckeBetaC_coeffSemilinearAut`. All missing.
-- Held, built: `SemilinearAut.inertiaDeg_smul`, `ramificationIndex_smul`, `ord_algebraMap_smul`.
-- OpenAI's `XL/Analytic/Actions.lean:63` (`SMulCommClass GQ GA (Sect (V p))`) is the same idea in another formalism and
-  is not compiled here.
+**9. `ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar`**: proved, `RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar` (`FromFlt.lean`), from the Fermat tree's own proof built in `Vendor/FLT`.
 
 **10. `ModularCurve_frobeniusQuadratic_JZero`** (Eichler–Shimura).
 - (T) `RH.MixedEichlerShimura.frobeniusQuadratic_JZero_of_specialFibreData`
@@ -216,7 +190,32 @@ Definitions in `Vendor/P2M`, were not fetched; their import lines were read from
   `import Lean` is `P2M/Util.lean`, the same bytes as the tree's `P2M/Util.lean`. No file outside `Definitions/`, `Theorems/`, `P2M/`.
 - 1,156 of the fetched proofs have a file of the same name in `intake/raw/prove2me_fetch`; none has the same body once import,
   namespace, `open` and `set_option` lines are removed, so the copy of the one pinned revision is the one used.
-- Not read end to end yet, not built, nothing moved into `Vendor/`.
+- Scanned by machine only, as above; the files have not been read end to end. What is relied on is the kernel: a theorem
+  taken from them is used only after `#print axioms` (`axioms.out`) shows it on the standard axioms.
+
+**Laid out in `Vendor/FLT` and built (Tom: "Build them").** `tools/layout.py` writes each fetched file to `Vendor/FLT/<same path>`
+(7,104 files; nothing existing is overwritten), with `scripts/pipeline/vendor_flt.py`'s header and instance-name rules. An upstream
+import resolves to the copy already in `Vendor/FLT`, a unit-17 bundle in `Definitions/`, the unit-64 module, a copy in
+`Vendor/P2M` (by file name, or a `P2M.Dup` statement filed there as `Thm_P2M_Dup_<X>`), `P2M.Util`, or the fetched file.
+`tools/build.py` builds an input's closure four modules at a time under the memory guard (`build/build_log.tsv`). The
+repairs, each recorded in `flt_ports.json` with a `-- PORT:` comment in the file:
+
+- `Algebra.norm_prod` is renamed `Algebra.norm_prod_ring` in `Theorems/Thm_Algebra_norm_prod.lean` and its two users: the
+  name is Stoll's lemma (`Vendor/Whole/Dec19/MordellWeil/Stoll/Mathlib/Polynomial.lean`, commutative rings only).
+- An instance that Vendor/P2M's `Def_AlgebraicCurve_RatFuncPlaceInfty` states as the theorem
+  `nontrivial_valueGroup_inftyValuation` is taken out of 1,376 `attribute [-instance]` lines (`tools/drop_inst.py`).
+- Files using the fifteen `jWidthChar` / `placeWidthChar` lemmas import `Theorems.Thm_ModularCurve_<lemma>`, where unit 64
+  files each lemma (`tools/width_imports.py`, 15 files).
+- `negAut_smul_point` gives the proof argument in its `change` (`negVC_smul W`), so that `rw [autPt_some]` matches at the
+  rewrite's transparency (4 files).
+- Two statements declared as `P2M.Dup.AlgebraicCurve.RationalFunctionField.{eq_ofHeightOneSpectrum_or_eq_placeInfty,
+  placeInfty_ne_ofHeightOneSpectrum}` and their proofs are Vendor/P2M's `Thm_P2M_Dup_*` / `S_P2M_Dup_*` (the same statements);
+  the laid-out copies are removed and their 19 importers changed (`tools/p2m_dup.py`).
+
+A scan of declared names (`scratch/decls.py` over `Vendor`, `Definitions`, `Theorems`, `Solutions`, `P2M`) finds no other public
+name declared both in a laid-out file and elsewhere. Built so far: 191 modules, the closures of `ssPlaces_finite`,
+`ssPlaces_nonempty`, `one_le_placeWidthChar_of_mem_ssPlaces` and `smulCommClass_JZero_of_heckeOperatorsCommuteBar`; these are in
+`Vendor.lean`. The other 6,913 laid-out files are not built yet and not committed.
 
 | input | closure | in the tree | fetched |
 |---|---|---|---|

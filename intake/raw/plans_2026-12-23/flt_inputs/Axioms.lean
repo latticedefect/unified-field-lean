@@ -3,6 +3,7 @@ import Vendor.Whole.Dec23.FltInputs.FrobeniusPlace
 import Vendor.Whole.Dec23.FltInputs.CorrespondenceSingle
 import Vendor.Whole.Dec23.FltInputs.DegeneracyIntegral
 import Vendor.Whole.Dec23.FltInputs.PrincipalRoof
+import Vendor.Whole.Dec23.FltInputs.FromFlt
 
 #print axioms RH.FltInputs.valuationSubring_isAlgClosed_residueField_of_isAlgClosed
 #print axioms RH.FltInputs.valuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat
@@ -15,6 +16,10 @@ import Vendor.Whole.Dec23.FltInputs.PrincipalRoof
 #print axioms RH.FltInputs.modularCurve_heckeBetaCIntegral_unconditional
 #print axioms RH.FltInputs.hasPrincipalDivisors_charLDegeneracyRoof
 #print axioms RH.FltInputs.modularCurve_hasPrincipalDivisors_charLDegeneracyRoof
+#print axioms RH.FltInputs.modularCurve_ssPlaces_finite
+#print axioms RH.FltInputs.modularCurve_ssPlaces_nonempty
+#print axioms RH.FltInputs.modularCurve_one_le_placeWidthChar_of_mem_ssPlaces
+#print axioms RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar
 
 -- each theorem's type is exactly its input
 example : RHIntake.FLTInputs.ValuationSubring_isAlgClosed_residueField_of_isAlgClosed.{0} :=
@@ -31,3 +36,11 @@ example : RHIntake.FLTInputs.ModularCurve_heckeBetaCIntegral_unconditional.{0} :
   RH.FltInputs.modularCurve_heckeBetaCIntegral_unconditional
 example : RHIntake.FLTInputs.ModularCurve_hasPrincipalDivisors_charLDegeneracyRoof.{0} :=
   RH.FltInputs.modularCurve_hasPrincipalDivisors_charLDegeneracyRoof
+example : RHIntake.FLTInputs.ModularCurve_ssPlaces_finite.{0} :=
+  RH.FltInputs.modularCurve_ssPlaces_finite
+example : RHIntake.FLTInputs.ModularCurve_ssPlaces_nonempty.{0} :=
+  RH.FltInputs.modularCurve_ssPlaces_nonempty
+example : RHIntake.FLTInputs.ModularCurve_one_le_placeWidthChar_of_mem_ssPlaces.{0} :=
+  RH.FltInputs.modularCurve_one_le_placeWidthChar_of_mem_ssPlaces
+example : RHIntake.FLTInputs.ModularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar :=
+  RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar

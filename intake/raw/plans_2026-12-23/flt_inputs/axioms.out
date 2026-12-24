@@ -17,4 +17,12 @@
 'RH.FltInputs.modularCurve_hasPrincipalDivisors_charLDegeneracyRoof' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-exit 0 35s peak 6528 MB
+'RH.FltInputs.modularCurve_ssPlaces_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.modularCurve_ssPlaces_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FltInputs.modularCurve_one_le_placeWidthChar_of_mem_ssPlaces' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.FltInputs.modularCurve_smulCommClass_JZero_of_heckeOperatorsCommuteBar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+guard: lowest available 11903 MB, 29 s, done

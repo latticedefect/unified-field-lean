@@ -11,16 +11,21 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
   `ringHom_isIntegral_of_adjoin`.
 - `PrincipalRoof.lean`: principal divisors on the degeneracy curve, through `Vendor/FLT`'s separability of `j(q^m)` and
   `Vendor/P2M`'s `hasPrincipalDivisors_of_transcendental_of_isSeparable`.
+- `FromFlt.lean`: supersingular places finite and nonempty, their widths at least 1, and Galois commuting with Hecke on
+  `J₀(N)`, each the Fermat tree's own theorem, built in `Vendor/FLT` from the fetched closure.
 
 `Axioms.lean` prints the axioms of each theorem and checks that each has exactly its input's type; the output is in
 `axioms.out`. The modules are in `Vendor.lean`.
 
-**Which doors these feed.** Each of the 7 inputs is a hypothesis of the same theorems as before (`dag/plans/2026-12-23_missing_joins.md` §1);
+**Which doors these feed.** Each of the 11 inputs is a hypothesis of the same theorems as before (`dag/plans/2026-12-23_missing_joins.md` §1);
 those theorems are not restated here.
 
 **What is open.** `MISSING.md`, per input.
 
 **The proofs of the 16 open inputs, fetched** (Tom: "Fetch them"): 7,419 files of their closure, from the pinned Fermat repository,
 in `.lake/flt_fetch/src/`, with the 1,192 already in `Vendor/FLT` and `Vendor/P2M` not fetched again (`MISSING.md`, last section).
+They are laid out in `Vendor/FLT` by `tools/layout.py` and built input by input by `tools/build.py` (Tom: "Build them"); the
+repairs are in `flt_ports.json` and listed in `MISSING.md`, last section. The files were scanned by machine, not read end to end;
+a theorem from them is used only once `#print axioms` shows it on the standard axioms.
 
 `scratch/t1.lean`–`t5.lean` are the probes the modules were written from. They compile, with no `sorry`.
