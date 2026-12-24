@@ -1,0 +1,83 @@
+'RH.HeckeEulerStitch.continuous_finIncl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.continuous_finProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.infIncl_infProj_mul_finIncl_finProj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.finProj_finIncl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.finProj_infIncl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.diag_eq_infIncl_mul_finIncl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.ideleSingle_eq_finIncl_locIdele' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.coe_finPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.norm_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isUnramifiedAt_iff_charUnramifiedAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isOpen_ker_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isOpen_ker_finPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.finite_ramifiedPlaces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.character_eq_finPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.finPart_principalIdele' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.heckeCoeff_finPart_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.heckeCoeff_of_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.heckeCoeff_union_of_notMem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.norm_heckeCoeff_finPart_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.character_ideleSingle_eq_of_unramified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.hasHeckeEulerFactors_heckeEulerDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.hasHeckeEulerFactors_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.eulerFactor_eq_heckeCoeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isLFunction_ofReal_eq_eulerProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.heckeCharacter_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.toAlgHeckeChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.toAlgHeckeChar_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isUnramifiedAt_iff_toAlgHeckeChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isOpen_ker_finPullback' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.ofAlgHeckeChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.ofAlgHeckeChar_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.trivialAtInfinity_ofAlgHeckeChar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.algHeckeCharEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isHeckeOfType_finPart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.finPart_sq_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.analyticAt_ne_zero_of_tendsto_ofReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isLFunction_analyticAt_one_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.heckeCriticalStripRat_of_heckeCriticalStrip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeEulerStitch.dirichletCriticalLine_of_heckeCriticalStripRat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeEulerStitch.one_sub_mul_cpow_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.analyticAt_one_sub_mul_cpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.meromorphicAt_LFunction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.heckeCriticalStripRat_of_dirichletCriticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeEulerStitch.heckeCriticalStripRat_iff_dirichletCriticalLine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeEulerStitch.heckeCriticalStripRat_grhCompact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isLFunction_analyticAt_one_ne_zero_of_isHeckeOfType' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeEulerStitch.isLFunction_analyticAt_one_ne_zero_of_finPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeEulerStitch.coe_infAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.prod_infSingle_infAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.infPart_eq_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.localInf_pow_eq_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.localInf_eq_one_of_isComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.localInf_eq_one_of_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.localInf_eq_signAt_of_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.signAt_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.signAt_eq_one_of_isComplex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.signAt_eq_neg_one_of_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.trivialAtInfinity_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.placeEmbedding_eq_embedding_of_isReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.extensionEmbeddingOfIsReal_infAt_algebraMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.HeckeEulerStitch.localInf_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.infPart_algebraMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isHeckeOfType_finPart_infinityType' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.infPart_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.character_sq_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.finPart_sq_ne_one_of_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeEulerStitch.isLFunction_analyticAt_one_ne_zero_of_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

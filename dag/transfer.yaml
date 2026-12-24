@@ -21,6 +21,10 @@ transfers:
     node: RH_Golden_goldenRH
     stage: verified
     note: "the golden target closed from the two roots (Tom 2026-12-22: 'Do both'): goldenRH_iff applied to the leaf RH.zeta_ne_zero_of_half_lt_re and to RH.generalized_riemann_hypothesis at modulus 5 (chi5_ne_one); not generated from a source; standard axioms"
+  - source: (none — DAG composition) :: P2MW.S_RH_NaturalHodgeWiring_windowRealisation_tower.solution
+    node: RH_NaturalHodgeWiring_windowRealisation_tower
+    stage: verified
+    note: "the natural Hodge route's open input corrected to its negation (Tom 2026-12-24: 'review the Riemann and Yang-Mills lean ... just go fix it'): the source statement windowRealisation_tower_statement is refuted in the tree (RH.RealisationNoGo.windowRealisation_tower_false by Fricke visibility, RH.Connections.WindowTower.not_windowRealisation_tower by the level-2 rank count), so the node states ¬ windowRealisation_tower_statement; the solution is the term RH.RealisationNoGo.windowRealisation_tower_false (Vendor.Whole.Nov07.RealisationNoGo); not generated from a source; standard axioms (intake/raw/plans_2026-12-24/rh_window_tower/axioms.out); lake build ok"
   - source: new-physics/brandt_bridge@677706748/BrandtBridge/Target.lean :: BrandtBridge.Target
     node: def:Def_RH_Target
     stage: verified

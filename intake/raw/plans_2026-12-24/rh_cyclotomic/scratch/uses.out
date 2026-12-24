@@ -1,0 +1,18 @@
+admit: 13 GB available, started after 40 s
+RH.CyclotomicStitch.fc_cyclotomic_grhCompact uses OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine: false
+RH.CyclotomicStitch.fc_cyclotomic_grhCompact uses OAI.NumberTheory.Transcendence.Artin.Dedekind.euler: true
+RH.CyclotomicStitch.fc_cyclotomic_grhCompact uses New.grh: true
+RH.CyclotomicStitch.fc_cyclotomic_grhCompact uses OAI.NumberTheory.ExtendedRiemannHypothesis.heckeCriticalStrip_of_criticalLine: false
+RH.CyclotomicStitch.fc_cyclotomic_grhCompact uses OAI.NumberTheory.ExtendedRiemannHypothesis.artinCriticalStrip_of_criticalLine: false
+RH.CyclotomicStitch.dirichletCriticalLine_dedekind_openai uses OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine: true
+RH.CyclotomicStitch.dirichletCriticalLine_dedekind_openai uses OAI.NumberTheory.Transcendence.Artin.Dedekind.euler: true
+RH.CyclotomicStitch.dirichletCriticalLine_dedekind_openai uses New.grh: false
+RH.CyclotomicStitch.dirichletCriticalLine_dedekind_openai uses OAI.NumberTheory.ExtendedRiemannHypothesis.heckeCriticalStrip_of_criticalLine: false
+RH.CyclotomicStitch.dirichletCriticalLine_dedekind_openai uses OAI.NumberTheory.ExtendedRiemannHypothesis.artinCriticalStrip_of_criticalLine: false
+RH.CyclotomicStitch.Artin.dirichletCriticalLine_artin uses OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine: true
+RH.CyclotomicStitch.Artin.dirichletCriticalLine_artin uses OAI.NumberTheory.Transcendence.Artin.Dedekind.euler: true
+RH.CyclotomicStitch.Artin.dirichletCriticalLine_artin uses New.grh: false
+RH.CyclotomicStitch.Artin.dirichletCriticalLine_artin uses OAI.NumberTheory.ExtendedRiemannHypothesis.heckeCriticalStrip_of_criticalLine: false
+RH.CyclotomicStitch.Artin.dirichletCriticalLine_artin uses OAI.NumberTheory.ExtendedRiemannHypothesis.artinCriticalStrip_of_criticalLine: true
+guard: peak 9821 MB, 649 s, done
+EXIT 0

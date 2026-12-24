@@ -1,0 +1,115 @@
+-- Axioms of every theorem in Vendor/Whole/Dec24/CentreFlux, run as lake env lean on this file.
+import Vendor.Whole.Dec24.CentreFlux.GaussVacuum
+import Vendor.Whole.Dec24.CentreFlux.CentreSectors
+import Vendor.Whole.Dec24.CentreFlux.SpectralBox
+import Vendor.Whole.Dec24.CentreFlux.FluxDuality
+
+-- GaussVacuum
+#print axioms RH.CentreFlux.compOp_ae
+#print axioms RH.CentreFlux.comp_ae
+#print axioms RH.CentreFlux.inner_compOp
+#print axioms RH.CentreFlux.integral_compOp
+#print axioms RH.CentreFlux.compOp_kerOp
+#print axioms RH.CentreFlux.integral_smul_L2
+#print axioms RH.CentreFlux.integral_top_ne_zero
+#print axioms RH.CentreFlux.eq_smul_top
+#print axioms RH.CentreFlux.compOp_top
+#print axioms RH.CentreFlux.transfer_gauge
+#print axioms RH.CentreFlux.sliceShift_zero
+#print axioms RH.CentreFlux.centreTwist_cubeFlip
+#print axioms RH.CentreFlux.vacuum_centre_even
+-- CentreSectors
+#print axioms RH.CentreFlux.central_sq_eq_one
+#print axioms RH.CentreFlux.twistLinks_of_one
+#print axioms RH.CentreFlux.flip_one
+#print axioms RH.CentreFlux.flipAt_one
+#print axioms RH.CentreFlux.fluxZ_odd
+#print axioms RH.CentreFlux.noFluxZ_odd
+#print axioms RH.CentreFlux.fluxFrac_odd
+#print axioms RH.CentreFlux.noFluxDefect_odd
+#print axioms RH.CentreFlux.twAt_of_id
+#print axioms RH.CentreFlux.noFlux3Z_odd
+#print axioms RH.CentreFlux.fluxFrac3_odd
+#print axioms RH.CentreFlux.noFlux3Defect_odd
+#print axioms RH.CentreFlux.sum_range_shift
+#print axioms RH.CentreFlux.sum_range_add
+#print axioms RH.CentreFlux.sum_range_sub
+#print axioms RH.CentreFlux.TwistN.iterate_succ''
+#print axioms RH.CentreFlux.TwistN.iterate_cont
+#print axioms RH.CentreFlux.TwistN.iterate_period
+#print axioms RH.CentreFlux.TwistN.iterate_sub
+#print axioms RH.CentreFlux.TwistN.iterate_sub'
+#print axioms RH.CentreFlux.TwistN.inv_iterate
+#print axioms RH.CentreFlux.TwistN.integral_iterate
+#print axioms RH.CentreFlux.TwistN.iter_κ
+#print axioms RH.CentreFlux.TwistN.nker_apply
+#print axioms RH.CentreFlux.TwistN.nker_symm
+#print axioms RH.CentreFlux.TwistN.integral_nker_mul
+#print axioms RH.CentreFlux.TwistN.iter_nker
+#print axioms RH.CentreFlux.TwistN.trZ_nker
+#print axioms RH.CentreFlux.TwistN.J_pow_ae
+#print axioms RH.CentreFlux.TwistN.J_pow_n
+#print axioms RH.CentreFlux.TwistN.J_pow_period
+#print axioms RH.CentreFlux.TwistN.inner_J_pow
+#print axioms RH.CentreFlux.TwistN.J_comm
+#print axioms RH.CentreFlux.TwistN.proj_apply
+#print axioms RH.CentreFlux.TwistN.J_pow_mul_sum
+#print axioms RH.CentreFlux.TwistN.proj_mul_proj
+#print axioms RH.CentreFlux.TwistN.proj_comm
+#print axioms RH.CentreFlux.TwistN.inner_proj
+#print axioms RH.CentreFlux.TwistN.kerOp_nker
+#print axioms RH.CentreFlux.TwistN.nker_nonneg
+#print axioms RH.CentreFlux.TwistN.spectral_neutral
+#print axioms RH.CentreFlux.TwistN.double_le
+#print axioms RH.CentreFlux.sPlaq_twist'
+#print axioms RH.CentreFlux.tPlaq_twist'
+#print axioms RH.CentreFlux.siteKernel_twist'
+#print axioms RH.CentreFlux.twistLinks_iterate
+#print axioms RH.CentreFlux.centreFlip_central
+#print axioms RH.CentreFlux.centreFlip_shift
+#print axioms RH.CentreFlux.centreFlip_pow
+#print axioms RH.CentreFlux.boxZ_double_le_neutral
+#print axioms RH.CentreFlux.spectral_neutralZ
+#print axioms RH.CentreFlux.chargedFrac_le_boxDefect
+-- SpectralBox
+#print axioms RH.CentreFlux.card_sliceSite
+#print axioms RH.CentreFlux.sliceAction_le
+#print axioms RH.CentreFlux.timeAction_le
+#print axioms RH.CentreFlux.transferKernel_ge
+#print axioms RH.CentreFlux.exp_le_top
+#print axioms RH.CentreFlux.boxDefect_le_spectral
+#print axioms RH.CentreFlux.smallBox_rate
+-- FluxDuality
+#print axioms RH.CentreFlux.relabelLinks_apply
+#print axioms RH.CentreFlux.measurePreserving_relabelLinks
+#print axioms RH.CentreFlux.sAct_relabel
+#print axioms RH.CentreFlux.tAct_relabel
+#print axioms RH.CentreFlux.stepKernel_relabel
+#print axioms RH.CentreFlux.siteKernel_relabel
+#print axioms RH.CentreFlux.iter_conj
+#print axioms RH.CentreFlux.integral_iter_conj
+#print axioms RH.CentreFlux.prod_twisted
+#print axioms RH.CentreFlux.twisted_eq_iter
+#print axioms RH.CentreFlux.cubeFlip_central
+#print axioms RH.CentreFlux.timePlaquette_twist
+#print axioms RH.CentreFlux.succ_eq_one_iff
+#print axioms RH.CentreFlux.seamDensity_slices
+#print axioms RH.CentreFlux.seamAction_slices
+#print axioms RH.CentreFlux.continuous_seamTw
+#print axioms RH.CentreFlux.sliceAction_seamTw
+#print axioms RH.CentreFlux.seamZ_eq
+#print axioms RH.CentreFlux.flip_cubeFlip
+#print axioms RH.CentreFlux.tw_box_eq
+#print axioms RH.CentreFlux.negOne_eq
+#print axioms RH.CentreFlux.chiK_seamSig
+#print axioms RH.CentreFlux.seam_weight
+#print axioms RH.CentreFlux.flux_sum_gen
+#print axioms RH.CentreFlux.twisted_flux_sum
+#print axioms RH.CentreFlux.seamQ_apply
+#print axioms RH.CentreFlux.seamQ_one
+#print axioms RH.CentreFlux.seamQ_cube
+#print axioms RH.CentreFlux.seamQ_cubes
+#print axioms RH.CentreFlux.seamQ_plane
+#print axioms RH.CentreFlux.seamQ_eq_wrap
+#print axioms RH.CentreFlux.seamSign_eq
+#print axioms RH.CentreFlux.fluxZ_eq_oddWrap

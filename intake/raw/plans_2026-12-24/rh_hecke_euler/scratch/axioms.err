@@ -1,0 +1,2 @@
+guard: lowest available 10996 MB, 20 s, done
+sh intake/raw/plans_2026-12-23/alpoge_zeros_port/tools/sysguard.sh 2500 900    3.13s user 10.58s system 66% cpu 20.480 total

@@ -1,0 +1,11 @@
+admit: 16 GB available, started after 180 s
+Vendor/Whole/Dec24/CyclotomicStitch/PrimeWindows.lean:55:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+guard: peak 7563 MB, 14 s, done
+EXIT 0

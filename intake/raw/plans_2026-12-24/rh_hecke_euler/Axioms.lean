@@ -1,0 +1,73 @@
+import Vendor.Whole.Dec24.HeckeEulerStitch.EulerDictionary
+import Vendor.Whole.Dec24.HeckeEulerStitch.AlgebraicCharacters
+import Vendor.Whole.Dec24.HeckeEulerStitch.HeckeAtOne
+import Vendor.Whole.Dec24.HeckeEulerStitch.HeckeRat
+import Vendor.Whole.Dec24.HeckeEulerStitch.InfinityType
+
+#print axioms RH.HeckeEulerStitch.continuous_finIncl
+#print axioms RH.HeckeEulerStitch.continuous_finProj
+#print axioms RH.HeckeEulerStitch.infIncl_infProj_mul_finIncl_finProj
+#print axioms RH.HeckeEulerStitch.finProj_finIncl
+#print axioms RH.HeckeEulerStitch.finProj_infIncl
+#print axioms RH.HeckeEulerStitch.diag_eq_infIncl_mul_finIncl
+#print axioms RH.HeckeEulerStitch.ideleSingle_eq_finIncl_locIdele
+#print axioms RH.HeckeEulerStitch.coe_finPart
+#print axioms RH.HeckeEulerStitch.norm_character
+#print axioms RH.HeckeEulerStitch.isUnramifiedAt_iff_charUnramifiedAt
+#print axioms RH.HeckeEulerStitch.isOpen_ker_character
+#print axioms RH.HeckeEulerStitch.isOpen_ker_finPart
+#print axioms RH.HeckeEulerStitch.finite_ramifiedPlaces
+#print axioms RH.HeckeEulerStitch.character_eq_finPart
+#print axioms RH.HeckeEulerStitch.finPart_principalIdele
+#print axioms RH.HeckeEulerStitch.heckeCoeff_finPart_of_notMem
+#print axioms RH.HeckeEulerStitch.heckeCoeff_of_mem
+#print axioms RH.HeckeEulerStitch.heckeCoeff_union_of_notMem
+#print axioms RH.HeckeEulerStitch.norm_heckeCoeff_finPart_le
+#print axioms RH.HeckeEulerStitch.character_ideleSingle_eq_of_unramified
+#print axioms RH.HeckeEulerStitch.hasHeckeEulerFactors_heckeEulerDen
+#print axioms RH.HeckeEulerStitch.hasHeckeEulerFactors_iff
+#print axioms RH.HeckeEulerStitch.eulerFactor_eq_heckeCoeff
+#print axioms RH.HeckeEulerStitch.isLFunction_ofReal_eq_eulerProd
+#print axioms RH.HeckeEulerStitch.heckeCharacter_ext
+#print axioms RH.HeckeEulerStitch.toAlgHeckeChar
+#print axioms RH.HeckeEulerStitch.toAlgHeckeChar_fst
+#print axioms RH.HeckeEulerStitch.isUnramifiedAt_iff_toAlgHeckeChar
+#print axioms RH.HeckeEulerStitch.isOpen_ker_finPullback
+#print axioms RH.HeckeEulerStitch.ofAlgHeckeChar
+#print axioms RH.HeckeEulerStitch.ofAlgHeckeChar_apply
+#print axioms RH.HeckeEulerStitch.trivialAtInfinity_ofAlgHeckeChar
+#print axioms RH.HeckeEulerStitch.algHeckeCharEquiv
+#print axioms RH.HeckeEulerStitch.isHeckeOfType_finPart
+#print axioms RH.HeckeEulerStitch.finPart_sq_ne_one
+#print axioms RH.HeckeEulerStitch.analyticAt_ne_zero_of_tendsto_ofReal
+#print axioms RH.HeckeEulerStitch.isLFunction_analyticAt_one_ne_zero
+#print axioms RH.HeckeEulerStitch.heckeCriticalStripRat_of_heckeCriticalStrip
+#print axioms RH.HeckeEulerStitch.dirichletCriticalLine_of_heckeCriticalStripRat
+#print axioms RH.HeckeEulerStitch.one_sub_mul_cpow_ne_zero
+#print axioms RH.HeckeEulerStitch.analyticAt_one_sub_mul_cpow
+#print axioms RH.HeckeEulerStitch.meromorphicAt_LFunction
+#print axioms RH.HeckeEulerStitch.heckeCriticalStripRat_of_dirichletCriticalLine
+#print axioms RH.HeckeEulerStitch.heckeCriticalStripRat_iff_dirichletCriticalLine
+#print axioms RH.HeckeEulerStitch.heckeCriticalStripRat_grhCompact
+#print axioms RH.HeckeEulerStitch.isLFunction_analyticAt_one_ne_zero_of_isHeckeOfType
+#print axioms RH.HeckeEulerStitch.isLFunction_analyticAt_one_ne_zero_of_finPart
+#print axioms RH.HeckeEulerStitch.coe_infAt
+#print axioms RH.HeckeEulerStitch.prod_infSingle_infAt
+#print axioms RH.HeckeEulerStitch.infPart_eq_prod
+#print axioms RH.HeckeEulerStitch.localInf_pow_eq_one
+#print axioms RH.HeckeEulerStitch.localInf_eq_one_of_isComplex
+#print axioms RH.HeckeEulerStitch.localInf_eq_one_of_pos
+#print axioms RH.HeckeEulerStitch.localInf_eq_signAt_of_neg
+#print axioms RH.HeckeEulerStitch.signAt_sq
+#print axioms RH.HeckeEulerStitch.signAt_eq_one_of_isComplex
+#print axioms RH.HeckeEulerStitch.signAt_eq_neg_one_of_ne_one
+#print axioms RH.HeckeEulerStitch.trivialAtInfinity_iff
+#print axioms RH.HeckeEulerStitch.placeEmbedding_eq_embedding_of_isReal
+#print axioms RH.HeckeEulerStitch.extensionEmbeddingOfIsReal_infAt_algebraMap
+#print axioms RH.HeckeEulerStitch.localInf_algebraMap
+#print axioms RH.HeckeEulerStitch.infPart_algebraMap
+#print axioms RH.HeckeEulerStitch.isHeckeOfType_finPart_infinityType
+#print axioms RH.HeckeEulerStitch.infPart_sq
+#print axioms RH.HeckeEulerStitch.character_sq_eq
+#print axioms RH.HeckeEulerStitch.finPart_sq_ne_one_of_sq
+#print axioms RH.HeckeEulerStitch.isLFunction_analyticAt_one_ne_zero_of_sq

@@ -1,0 +1,74 @@
+import Vendor.Whole.Dec24.TorusContinuum.HeatTorus
+import Vendor.Whole.Dec24.TorusContinuum.EdgeTorus
+import Vendor.Whole.Dec24.TorusContinuum.SpectralTorus
+import Vendor.Whole.Dec24.TorusContinuum.SO3Lattice
+import Vendor.Whole.Dec24.TorusContinuum.Restate
+
+#print axioms RH.TorusContinuum.heat_Z
+#print axioms RH.TorusContinuum.heat_s
+#print axioms RH.TorusContinuum.ymTorus_P_le
+#print axioms RH.TorusContinuum.wilsonWeights_Z
+#print axioms RH.TorusContinuum.tendsto_wilsonWeights
+#print axioms RH.TorusContinuum.tendsto_wilsonWeights_heat
+#print axioms RH.TorusContinuum.heckeEdge_zero
+#print axioms RH.TorusContinuum.heckeEdge_one
+#print axioms RH.TorusContinuum.sech_le_one
+#print axioms RH.TorusContinuum.sech_lt_one
+#print axioms RH.TorusContinuum.edgeWeights_Z
+#print axioms RH.TorusContinuum.wilson_le_edge
+#print axioms RH.TorusContinuum.wilson_Z_le_edge
+#print axioms RH.TorusContinuum.r1_matched_half
+#print axioms RH.TorusContinuum.lattice_le_edge
+#print axioms RH.TorusContinuum.heckeSquare_le_edge
+#print axioms RH.TorusContinuum.cusp_Z_le_edge
+#print axioms RH.TorusContinuum.tendsto_cosh_sub_one
+#print axioms RH.TorusContinuum.tendsto_cosh_mul_sub_one
+#print axioms RH.TorusContinuum.sum_sq_sub_two_mul
+#print axioms RH.TorusContinuum.boostChar_sub
+#print axioms RH.TorusContinuum.continuous_boostChar
+#print axioms RH.TorusContinuum.boostChar_at_zero
+#print axioms RH.TorusContinuum.tendsto_boostChar_sub
+#print axioms RH.TorusContinuum.tendsto_one_sub_heckeEdge'
+#print axioms RH.TorusContinuum.tendsto_one_sub_heckeEdge
+#print axioms RH.TorusContinuum.tendsto_pow_of_rate
+#print axioms RH.TorusContinuum.tendsto_heckeEdge_pow
+#print axioms RH.TorusContinuum.tendsto_edge_torus'
+#print axioms RH.TorusContinuum.tendsto_edge_torus
+#print axioms RH.TorusContinuum.tendsto_edge_torus_hecke
+#print axioms RH.TorusContinuum.hecke_edge_squeeze
+#print axioms RH.TorusContinuum.weights_spectral
+#print axioms RH.TorusContinuum.weights_double
+#print axioms RH.TorusContinuum.weights_log_le
+#print axioms RH.TorusContinuum.torusZ_spectral
+#print axioms RH.TorusContinuum.latticeZ_spectral
+#print axioms RH.TorusContinuum.torusZ_swap
+#print axioms RH.TorusContinuum.latticeZ_swap
+#print axioms RH.TorusContinuum.spectral_sq_succ_le
+#print axioms RH.TorusContinuum.spectral_ratio_le
+#print axioms RH.TorusContinuum.box_ratio_le
+#print axioms RH.TorusContinuum.weights_sq_succ_le
+#print axioms RH.TorusContinuum.latticeZ_sq_succ_le
+#print axioms RH.TorusContinuum.hasSum_latticeSO3
+#print axioms RH.TorusContinuum.tendsto_latticeSO3
+#print axioms RH.TorusContinuum.tendsto_hecke_torus_twisted
+#print axioms RH.TorusContinuum.tendsto_hecke_SO3
+#print axioms RH.TorusContinuum.summable_genus_twisted
+#print axioms RH.TorusContinuum.hasSum_ymGenusSO3
+#print axioms RH.TorusContinuum.hasSum_genusLatticeSO3
+#print axioms RH.TorusContinuum.tendsto_genusSO3
+#print axioms RH.TorusContinuum.mellin_genusHeatSO3
+#print axioms RH.TorusContinuum.ymGenusSO3_one
+#print axioms RH.TorusContinuum.genusHeatSO3_one
+#print axioms RH.TorusContinuum.genusHeatSO3_eq
+#print axioms RH.TorusContinuum.genusHeat_one
+#print axioms RH.TorusContinuum.genusHeatTwisted_one
+#print axioms RH.TorusContinuum.genusXi_one
+#print axioms RH.TorusContinuum.squareLattice_eq
+#print axioms RH.TorusContinuum.heckeSquare_eq
+#print axioms RH.TorusContinuum.cylConnGram_eq'
+#print axioms RH.TorusContinuum.tendsto_coupling
+#print axioms RH.TorusContinuum.area_const
+#print axioms RH.TorusContinuum.tendsto_genusLattice
+#print axioms RH.TorusContinuum.tendsto_genusLatticeSO3
+#print axioms RH.TorusContinuum.lattice_genus_zeta
+#print axioms RH.TorusContinuum.lattice_genusSO3_zeta
