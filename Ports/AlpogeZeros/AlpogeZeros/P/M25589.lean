@@ -124,7 +124,8 @@ theorem w155085 (p : v515806 E e) (h : ∫ h in (0 : ℝ)..E, w994507 e h * w994
     by_contra! w713276
     refine (ENNReal.ofReal_pos.2 (sub_pos.2 hcd)).ne' ((Real.volume_Ioc (a := c) (b := d)).symm.trans <|
       measure_mono_null (fun x hx => ?_) (ae_iff.1 h))
-    simp only [mem_ofPred_eq, Pi.zero_apply, mul_self_eq_zero, not_imp]
+    -- PORT: `not_imp` is ambiguous at our pin (another namespace opened here has it too)
+    simp only [mem_ofPred_eq, Pi.zero_apply, mul_self_eq_zero, _root_.not_imp]
     exact ⟨⟨hc.trans_lt hx.1, hx.2.trans hd⟩, w713276 x hx⟩
   refine ⟨fun t ht => ?_, fun t ht => ?_⟩
   · by_contra w713276

@@ -1,0 +1,100 @@
+⚠ [8720/8747] Replayed AlpogeZeros.P.M49428
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M49428.lean:107:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M49428.0.w357961.w919496.v113546`:
+  [w919496 L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [w919496 L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8726/8747] Replayed AlpogeZeros.P.M13674
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M13674.lean:97:21: This simp argument is unused:
+  lt_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ht.not_gt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M13674.lean:112:21: This simp argument is unused:
+  le_max_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ht.not_ge]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8731/8747] Replayed AlpogeZeros.P.M39226
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M39226.lean:55:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8732/8747] Replayed AlpogeZeros.P.M14348
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:29:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:53:40: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:73:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14348.lean:78:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [8734/8747] Replayed AlpogeZeros.P.M22506
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M22506.lean:210:55: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [8743/8747] Building AlpogeZeros.P.M10533 (4.0s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M10533.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M10533.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M10533.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M10533.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M10533.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M10533.lean:34:4: `ring_nf` made no progress on the goal
+error: Ports/AlpogeZeros/AlpogeZeros/P/M10533.lean:27:43: unsolved goals
+case e'_8
+u : ℝ
+h :
+  HasDerivAt ((((fun y => 4 * id y) - fun y => 3 * y ^ 2) + fun y => 4 / 3 * y ^ 3) - fun x => x ^ 4 / 4)
+    (4 * 1 - 3 * (↑2 * u ^ (2 - 1)) + 4 / 3 * (↑3 * u ^ (3 - 1)) - ↑4 * u ^ (4 - 1) / 4) u
+⊢ (fun u => 4 * u - 3 * u ^ 2 + 4 / 3 * u ^ 3 - u ^ 4 / 4) =
+    (((fun y => 4 * id y) - fun y => 3 * y ^ 2) + fun y => 4 / 3 * y ^ 3) - fun x => x ^ 4 / 4
+
+case e'_9
+u : ℝ
+h :
+  HasDerivAt ((((fun y => 4 * id y) - fun y => 3 * y ^ 2) + fun y => 4 / 3 * y ^ 3) - fun x => x ^ 4 / 4)
+    (4 * 1 - 3 * (↑2 * u ^ (2 - 1)) + 4 / 3 * (↑3 * u ^ (3 - 1)) - ↑4 * u ^ (4 - 1) / 4) u
+⊢ 4 - 6 * u + 4 * u ^ 2 - u ^ 3 = 4 * 1 - 3 * (↑2 * u ^ (2 - 1)) + 4 / 3 * (↑3 * u ^ (3 - 1)) - ↑4 * u ^ (4 - 1) / 4
+error: Lean exited with code 1
+✔ [8744/8747] Built AlpogeZeros.P.M09709 (4.1s)
+✖ [8745/8747] Building AlpogeZeros.P.M01807 (4.2s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M01807.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M01807.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M01807.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M01807.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M01807.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M01807.lean:112:25: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map P μ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeZeros/AlpogeZeros/P/M01807.lean:112:9: Tactic `rcases` failed: `x✝ : ?m.298` is not an inductive datatype
+error: Lean exited with code 1
+✔ [8746/8747] Built AlpogeZeros.P.M18389 (4.4s)
+✔ [8747/8747] Built AlpogeZeros.P.M81099 (5.0s)
+Some required targets logged failures:
+- AlpogeZeros.P.M10533
+- AlpogeZeros.P.M01807
+error: build failed
+guard: lowest available 17492 MB, 9 s, done

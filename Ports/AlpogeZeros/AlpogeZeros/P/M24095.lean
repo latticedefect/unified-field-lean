@@ -166,6 +166,8 @@ theorem w785026 {f : ℝ → ℝ} {F : ℂ → ℂ} {σ₀ σ₁ σ₂ t₀ : �
       (((∫ t in Ioi (0 : ℝ), (r * t) ^ n / (n ! : ℝ) * (f t * rexp (-a * t))) : ℝ) : ℂ))
       (F ((a - r : ℝ) : ℂ)) := by
     convert hT using 1
+    -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+    all_goals try with_reducible_and_instances rfl
     funext n
     exact (w220495 n).symm
   have w987705 := Complex.summable_ofReal.1 w600187.summable

@@ -24,7 +24,8 @@ def v929462 (e : v879065 κ) : ℤ × ℤ :=
     if e.1 = 0 then (if e.2.1 then κ else 0 : ℕ) - (e.2.2 : ℕ) - 1
     else (e.2.2 : ℕ) - (if e.2.1 then κ else 0 : ℕ))
 
-def v205952 (κ : ℕ) : Finset (ℤ × ℤ) := Icc (-(2 * κ), -(2 * κ)) (2 * κ, 2 * κ)
+-- PORT: our `Int.instConditionallyCompleteLinearOrder` is noncomputable
+noncomputable def v205952 (κ : ℕ) : Finset (ℤ × ℤ) := Icc (-(2 * κ), -(2 * κ)) (2 * κ, 2 * κ)
 
 theorem v185704 {p : ℤ × ℤ} :
     p ∈ v205952 κ ↔ (-(2 * κ) ≤ p.1 ∧ -(2 * κ) ≤ p.2) ∧ p.1 ≤ 2 * κ ∧ p.2 ≤ 2 * κ :=

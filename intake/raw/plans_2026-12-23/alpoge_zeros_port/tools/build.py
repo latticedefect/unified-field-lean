@@ -7,7 +7,9 @@ Lean processes run, and the round runs under sysguard.sh, which stops it if the 
 LIMIT_MB.
 
 A module that fails is set aside until its source file changes: a repair made while the driver runs is picked up in the
-next round, and the modules that import it wait for it. The driver stops when no module is ready, or after ROUNDS rounds.
+next round, and the modules that import it wait for it. After a round with a failure the driver runs repair.py, which
+applies the repairs of known patterns. When no module is ready but some are set aside, it waits for one of their files to
+change; it stops after IDLE seconds of that (default three hours), when nothing is left, or after ROUNDS rounds.
 
 State is in build_log.tsv (module, status, seconds, round): `built`, `failed` (Lake's output of that round is in
 build_errors/<module>.txt) or `blocked` (an import of it is not built). A rerun skips the built modules and retries the
@@ -18,7 +20,9 @@ import os, re, subprocess, sys, time
 K = int(sys.argv[1]) if len(sys.argv) > 1 else 6
 LIMIT = sys.argv[2] if len(sys.argv) > 2 else '5000'
 ROUNDS = int(sys.argv[3]) if len(sys.argv) > 3 else 10 ** 9
+IDLE = int(sys.argv[4]) if len(sys.argv) > 4 else 3 * 3600
 HERE = 'intake/raw/plans_2026-12-23/alpoge_zeros_port'
+REPAIR = os.path.join(HERE, 'tools', 'repair.py')
 SRC = 'Ports/AlpogeZeros'
 GUARD = os.path.join(HERE, 'tools', 'sysguard.sh')
 LOG = os.path.join(HERE, 'build_log.tsv')
@@ -51,6 +55,7 @@ done_re = re.compile(r'[✔⚠] \[\d+/\d+\] Built (\S+)')
 fail_re = re.compile(r'✖ \[\d+/\d+\] Building (\S+)')
 
 aside = {}                          # module -> mtime of its source when it failed in this run
+idle_since = time.time()
 rnd = 0
 t_all = time.time()
 while rnd < ROUNDS:
@@ -65,7 +70,11 @@ while rnd < ROUNDS:
             if len(ready) == K:
                 break
     if not ready:
-        break
+        if not aside or time.time() - idle_since > IDLE:
+            break
+        time.sleep(20)
+        continue
+    idle_since = time.time()
     rnd += 1
     t0 = time.time()
     p = subprocess.run(['sh', GUARD, LIMIT, '3600', 'lake', 'build'] + ready, capture_output=True, text=True)
@@ -87,6 +96,11 @@ while rnd < ROUNDS:
             with open(os.path.join(ERR, m + '.txt'), 'w') as f:
                 f.write(out)
             log(m, 'failed', secs, rnd)
+    if any(m not in built for m in ready):
+        r = subprocess.run(['/usr/bin/python3', '-I', REPAIR], capture_output=True, text=True)
+        for line in (r.stdout + r.stderr).splitlines():
+            if not line.startswith('0 files'):
+                print('  repair:', line, flush=True)
     pk = re.search(r'guard: lowest available (\d+) MB', out)
     print(f'round {rnd}: {len(ready)} tried, {sum(m in built for m in ready)} built, {len(built)}/{len(order)} built, '
           f'{len(aside)} set aside, {secs:.0f} s, lowest available {pk.group(1) if pk else "?"} MB, '

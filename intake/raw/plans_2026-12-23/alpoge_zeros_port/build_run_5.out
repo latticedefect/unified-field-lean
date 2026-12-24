@@ -1,0 +1,18 @@
+round 1: 6 tried, 6 built, 689/6408 built, 0 set aside, 14 s, lowest available 19319 MB, 14 s total
+round 2: 6 tried, 5 built, 694/6408 built, 1 set aside, 27 s, lowest available 17727 MB, 41 s total
+round 3: 6 tried, 6 built, 700/6408 built, 1 set aside, 30 s, lowest available 17390 MB, 71 s total
+round 4: 6 tried, 6 built, 706/6408 built, 1 set aside, 28 s, lowest available 16393 MB, 99 s total
+round 5: 6 tried, 6 built, 712/6408 built, 1 set aside, 16 s, lowest available 17071 MB, 116 s total
+round 6: 6 tried, 6 built, 718/6408 built, 1 set aside, 19 s, lowest available 17172 MB, 135 s total
+round 7: 6 tried, 5 built, 723/6408 built, 2 set aside, 18 s, lowest available 17528 MB, 153 s total
+round 8: 6 tried, 6 built, 729/6408 built, 2 set aside, 15 s, lowest available 18671 MB, 168 s total
+round 9: 6 tried, 5 built, 734/6408 built, 3 set aside, 14 s, lowest available 17776 MB, 182 s total
+round 10: 6 tried, 4 built, 738/6408 built, 5 set aside, 10 s, lowest available 17417 MB, 192 s total
+round 11: 6 tried, 6 built, 744/6408 built, 5 set aside, 6 s, lowest available 20001 MB, 198 s total
+round 12: 6 tried, 4 built, 748/6408 built, 7 set aside, 10 s, lowest available 17492 MB, 208 s total
+round 13: 6 tried, 4 built, 752/6408 built, 9 set aside, 9 s, lowest available 18258 MB, 217 s total
+round 14: 6 tried, 4 built, 756/6408 built, 11 set aside, 6 s, lowest available 19166 MB, 223 s total
+round 15: 6 tried, 6 built, 762/6408 built, 11 set aside, 8 s, lowest available 18623 MB, 232 s total
+round 16: 6 tried, 3 built, 765/6408 built, 14 set aside, 11 s, lowest available 17151 MB, 243 s total
+round 17: 2 tried, 2 built, 767/6408 built, 14 set aside, 9 s, lowest available 19016 MB, 252 s total
+done: 767 built, 14 failed, 5627 blocked, 252 s

@@ -144,6 +144,8 @@ theorem v478720.w127724 (D : v478720 sh) (w800729 : w883580.w909312 sh) (σ : G)
     simp only [v478720.w327473, logDeriv_apply]
   simp_rw [w167635] at hS
   convert hS.mul_left (1 / (2 * (Real.pi : ℂ))) using 1
+  -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+  all_goals try with_reducible_and_instances rfl
   funext pj
   exact (w484680.w508602 hξ hh σ pj).symm
 

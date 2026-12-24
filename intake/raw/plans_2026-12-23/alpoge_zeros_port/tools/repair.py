@@ -18,7 +18,7 @@ SHIM_NAMES = [
     # from AlpogeZeros.PortShim
     'dite_eq_left_of_eq_true', 'dite_eq_right_of_eq_false', 'ite_eq_left_of_eq_true', 'ite_eq_right_of_eq_false',
     'mem_inertia', 'of_eval', 'isMaximal_of_isIntegral_of_isMaximal_under', 'eq_bot_of_under_eq_bot',
-    'logDeriv_prod_pi',
+    'logDeriv_prod_pi', 'zorn_ge_nonempty₀',
 ]
 MARK = '-- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)'
 
@@ -156,7 +156,8 @@ for mod, st in sorted(last.items()):
     me = 'error: ' + os.path.join('Ports/AlpogeZeros/AlpogeZeros', rel) + ':'
     blocks = text.split('\nerror: ')
     hits = sorted({int(b.split(':')[1]) for b in ('\n' + text).split('\nerror: ')[1:]
-                   if b.startswith(me[len('error: '):]) and any(g in b for g in INSTANCE_GOALS)}, reverse=True)
+                   if b.startswith(me[len('error: '):])
+                   and (any(g in b for g in INSTANCE_GOALS) or re.search(r"\ncase e'_\d+", b))}, reverse=True)
     if not hits:
         continue
     lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
@@ -231,3 +232,69 @@ for mod, st in sorted(last.items()):
     if done:
         open(p, 'w', encoding='utf-8').write(''.join(lines))
         print('interval fix', rel, done)
+
+
+# 5. An ambiguous name (our pin has, say, both `_root_.not_imp` and `Classical.not_imp` under `open Classical`) takes the
+# `_root_` reading at the error's position.
+amb = re.compile(r'(\d+):(\d+): Ambiguous term\n\s+([\w.\'₀-₉]+)\nPossible interpretations:(?:\n.*)*?\n\s+_root_\.\3 :')
+for mod, st in sorted(last.items()):
+    if st != 'failed' or mod.split('.')[-1] in SKIP:
+        continue
+    rel = os.path.join(*mod.split('.')[1:]) + '.lean'
+    p, e = os.path.join(ROOT, rel), os.path.join(HERE, 'build_errors', mod + '.txt')
+    if not os.path.exists(e) or os.path.getmtime(e) < os.path.getmtime(p):
+        continue
+    me = os.path.join('Ports/AlpogeZeros/AlpogeZeros', rel) + ':'
+    text = re.sub(re.escape(me) + r'(\d+):(\d+): error: ', lambda g: 'error: ' + me + g.group(1) + ':' + g.group(2) + ': ',
+                  open(e, encoding='utf-8').read())
+    sites = []
+    for chunk in text.split('error: ' + me)[1:]:
+        g = amb.match(chunk)
+        if g:
+            sites.append((int(g.group(1)), int(g.group(2)), g.group(3)))
+    lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
+    done = []
+    for ln, col, name in sorted(set(sites), reverse=True):
+        line = lines[ln - 1]
+        if line[col:col + len(name)] != name:
+            continue
+        lines[ln - 1] = line[:col] + '_root_.' + name + line[col + len(name):]
+        ind = re.match(r'\s*', line).group(0)
+        lines[ln - 1:ln - 1] = [f'{ind}-- PORT: `{name}` is ambiguous at our pin (another namespace opened here has it too)\n']
+        done.append(ln)
+    if done:
+        open(p, 'w', encoding='utf-8').write(''.join(lines))
+        print('ambiguity fix', rel, done)
+
+
+# 6. A definition our pin cannot compile because an instance it uses is noncomputable here (`Int.instConditionally…`)
+# gets `noncomputable`, where Lean says so.
+nonc = re.compile(r"(\d+):(\d+): failed to compile definition, consider marking it as 'noncomputable' because it depends on '([^']+)'")
+for mod, st in sorted(last.items()):
+    if st != 'failed' or mod.split('.')[-1] in SKIP:
+        continue
+    rel = os.path.join(*mod.split('.')[1:]) + '.lean'
+    p, e = os.path.join(ROOT, rel), os.path.join(HERE, 'build_errors', mod + '.txt')
+    if not os.path.exists(e) or os.path.getmtime(e) < os.path.getmtime(p):
+        continue
+    me = os.path.join('Ports/AlpogeZeros/AlpogeZeros', rel) + ':'
+    text = re.sub(re.escape(me) + r'(\d+):(\d+): error: ', lambda g: 'error: ' + me + g.group(1) + ':' + g.group(2) + ': ',
+                  open(e, encoding='utf-8').read())
+    sites = sorted({(int(g.group(1)), g.group(3)) for chunk in text.split('error: ' + me)[1:]
+                    for g in [nonc.match(chunk)] if g}, reverse=True)
+    lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
+    done = []
+    for ln, dep in sites:
+        i = ln - 1
+        while i >= 0 and not re.match(r'\s*(?:@\[[^]]*\]\s*)?(?:private\s+|protected\s+)?(?:def|instance|abbrev)\b', lines[i]):
+            i -= 1
+        if i < 0 or 'noncomputable' in lines[i]:
+            continue
+        g = re.match(r'(\s*(?:@\[[^]]*\]\s*)?)', lines[i])
+        lines[i] = g.group(1) + 'noncomputable ' + lines[i][g.end():]
+        ind = re.match(r'\s*', lines[i]).group(0)
+        lines[i:i] = [ind + f'-- PORT: our `{dep}` is noncomputable\n']
+        done.append(ln)
+    if done:
+        open(p, 'w', encoding='utf-8').write(''.join(lines))
+        print('noncomputable fix', rel, done)
