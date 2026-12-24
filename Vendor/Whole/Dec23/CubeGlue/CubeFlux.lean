@@ -28,7 +28,7 @@ namespace RH.CubeGlue
 
 open MeasureTheory StatementsV3 YMCentre.Toy2D RH.YangMillsTheta
 
-variable {L : ℕ}
+variable {N L : ℕ}
 
 /-! ## One link at a time -/
 
@@ -36,30 +36,30 @@ variable {L : ℕ}
 abbrev Link (L : ℕ) : Type := LatticeSite L × Fin 4
 
 /-- The configuration with the link `l` set to `g`. -/
-def setLink (U : LatticeConfig 2 L) (l : Link L) (g : SUN 2) : LatticeConfig 2 L := fun y ν => if (y, ν) = l then g else U y ν
+def setLink (U : LatticeConfig N L) (l : Link L) (g : SUN N) : LatticeConfig N L := fun y ν => if (y, ν) = l then g else U y ν
 
-theorem setLink_self (U : LatticeConfig 2 L) (l : Link L) (g : SUN 2) : setLink U l g l.1 l.2 = g := if_pos rfl
+theorem setLink_self (U : LatticeConfig N L) (l : Link L) (g : SUN N) : setLink U l g l.1 l.2 = g := if_pos rfl
 
-theorem setLink_ne (U : LatticeConfig 2 L) {l : Link L} (g : SUN 2) {y : LatticeSite L} {ν : Fin 4} (h : (y, ν) ≠ l) :
+theorem setLink_ne (U : LatticeConfig N L) {l : Link L} (g : SUN N) {y : LatticeSite L} {ν : Fin 4} (h : (y, ν) ≠ l) :
     setLink U l g y ν = U y ν := if_neg h
 
 /-- `F` does not depend on the link `l`. -/
-def Free {α : Type*} (l : Link L) (F : LatticeConfig 2 L → α) : Prop := ∀ U g, F (setLink U l g) = F U
+def Free {α : Type*} (l : Link L) (F : LatticeConfig N L → α) : Prop := ∀ U g, F (setLink U l g) = F U
 
-theorem Free.link {l : Link L} {y : LatticeSite L} {ν : Fin 4} (h : (y, ν) ≠ l) : Free l fun U => U y ν := fun U g => setLink_ne U g h
+theorem Free.link {l : Link L} {y : LatticeSite L} {ν : Fin 4} (h : (y, ν) ≠ l) : Free l fun U : LatticeConfig N L => U y ν := fun U g => setLink_ne U g h
 
-theorem Free.mul {α : Type*} [Mul α] {l : Link L} {F G : LatticeConfig 2 L → α} (hF : Free l F) (hG : Free l G) : Free l fun U => F U * G U :=
+theorem Free.mul {α : Type*} [Mul α] {l : Link L} {F G : LatticeConfig N L → α} (hF : Free l F) (hG : Free l G) : Free l fun U => F U * G U :=
   fun U g => by simp only [hF U g, hG U g]
 
-theorem Free.inv {l : Link L} {F : LatticeConfig 2 L → SUN 2} (hF : Free l F) : Free l fun U => (F U)⁻¹ := fun U g => by simp only [hF U g]
+theorem Free.inv {l : Link L} {F : LatticeConfig N L → SUN N} (hF : Free l F) : Free l fun U => (F U)⁻¹ := fun U g => by simp only [hF U g]
 
-theorem Free.comp {α γ : Type*} {l : Link L} {F : LatticeConfig 2 L → α} (hF : Free l F) (f : α → γ) : Free l fun U => f (F U) :=
+theorem Free.comp {α γ : Type*} {l : Link L} {F : LatticeConfig N L → α} (hF : Free l F) (f : α → γ) : Free l fun U => f (F U) :=
   fun U g => by simp only [hF U g]
 
-theorem continuous_link (y : LatticeSite L) (ν : Fin 4) : Continuous fun U : LatticeConfig 2 L => U y ν :=
+theorem continuous_link (y : LatticeSite L) (ν : Fin 4) : Continuous fun U : LatticeConfig N L => U y ν :=
   (continuous_apply ν).comp (continuous_apply y)
 
-theorem continuous_setLink (l : Link L) : Continuous fun p : LatticeConfig 2 L × SUN 2 => setLink p.1 l p.2 := by
+theorem continuous_setLink (l : Link L) : Continuous fun p : LatticeConfig N L × SUN N => setLink p.1 l p.2 := by
   refine continuous_pi fun y => continuous_pi fun ν => ?_
   by_cases h : (y, ν) = l
   · simp only [setLink, if_pos h]; exact continuous_snd
@@ -68,11 +68,11 @@ theorem continuous_setLink (l : Link L) : Continuous fun p : LatticeConfig 2 L �
 variable [NeZero L]
 
 /-- Haar measure does not see one link multiplied by a fixed group element. -/
-theorem integral_mulLink (l : Link L) {F : LatticeConfig 2 L → ℝ} (hF : Continuous F) (g : SUN 2) :
-    ∫ U, F (setLink U l (g * U l.1 l.2)) ∂latticeHaar 2 L = ∫ U, F U ∂latticeHaar 2 L := by
-  have hmp : MeasurePreserving (fun (U : LatticeConfig 2 L) y ν => (if (y, ν) = l then g else 1) * U y ν) (latticeHaar 2 L) (latticeHaar 2 L) :=
-    measurePreserving_pi _ _ fun y => measurePreserving_pi _ _ fun ν => measurePreserving_mul_left (sunHaar 2) _
-  have e : ∀ U : LatticeConfig 2 L, setLink U l (g * U l.1 l.2) = fun y ν => (if (y, ν) = l then g else 1) * U y ν := fun U => by
+theorem integral_mulLink {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (l : Link L) {F : LatticeConfig N L → E} (hF : Continuous F) (g : SUN N) :
+    ∫ U, F (setLink U l (g * U l.1 l.2)) ∂latticeHaar N L = ∫ U, F U ∂latticeHaar N L := by
+  have hmp : MeasurePreserving (fun (U : LatticeConfig N L) y ν => (if (y, ν) = l then g else 1) * U y ν) (latticeHaar N L) (latticeHaar N L) :=
+    measurePreserving_pi _ _ fun y => measurePreserving_pi _ _ fun ν => measurePreserving_mul_left (sunHaar N) _
+  have e : ∀ U : LatticeConfig N L, setLink U l (g * U l.1 l.2) = fun y ν => (if (y, ν) = l then g else 1) * U y ν := fun U => by
     funext y ν
     by_cases h : (y, ν) = l
     · subst h; simp [setLink]
@@ -81,16 +81,16 @@ theorem integral_mulLink (l : Link L) {F : LatticeConfig 2 L → ℝ} (hF : Cont
   rw [← hmp.map_eq, integral_map hmp.measurable.aemeasurable hF.aestronglyMeasurable, hmp.map_eq]
 
 /-- **One link may be integrated first**: the average over the link `l` does not change the integral. -/
-theorem link_average (l : Link L) {F : LatticeConfig 2 L → ℝ} (hF : Continuous F) :
-    ∫ U, F U ∂latticeHaar 2 L = ∫ U, ∫ g, F (setLink U l g) ∂sunHaar 2 ∂latticeHaar 2 L := by
+theorem link_average {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (l : Link L) {F : LatticeConfig N L → E} (hF : Continuous F) :
+    ∫ U, F U ∂latticeHaar N L = ∫ U, ∫ g, F (setLink U l g) ∂sunHaar N ∂latticeHaar N L := by
   have h1 := integral_mulLink l hF
-  have hc : Continuous fun p : SUN 2 × LatticeConfig 2 L => F (setLink p.2 l (p.1 * p.2 l.1 l.2)) :=
+  have hc : Continuous fun p : SUN N × LatticeConfig N L => F (setLink p.2 l (p.1 * p.2 l.1 l.2)) :=
     hF.comp ((continuous_setLink l).comp (continuous_snd.prodMk (continuous_fst.mul ((continuous_link l.1 l.2).comp continuous_snd))))
-  calc ∫ U, F U ∂latticeHaar 2 L = ∫ g, ∫ U, F (setLink U l (g * U l.1 l.2)) ∂latticeHaar 2 L ∂sunHaar 2 := by
+  calc ∫ U, F U ∂latticeHaar N L = ∫ g, ∫ U, F (setLink U l (g * U l.1 l.2)) ∂latticeHaar N L ∂sunHaar N := by
         simp only [h1, integral_const, probReal_univ, one_smul]
-    _ = ∫ U, ∫ g, F (setLink U l (g * U l.1 l.2)) ∂sunHaar 2 ∂latticeHaar 2 L :=
-        integral_integral_swap (integrable_of_continuous_of_compact _ hc)
-    _ = _ := integral_congr_ae (ae_of_all _ fun U => integral_mul_right_eq_self (μ := sunHaar 2) (fun g => F (setLink U l g)) (U l.1 l.2))
+    _ = ∫ U, ∫ g, F (setLink U l (g * U l.1 l.2)) ∂sunHaar N ∂latticeHaar N L :=
+        integral_integral_swap (hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _))
+    _ = _ := integral_congr_ae (ae_of_all _ fun U => integral_mul_right_eq_self (μ := sunHaar N) (fun g => F (setLink U l g)) (U l.1 l.2))
 
 /-- Two characters that share a link. -/
 theorem glue_link (j k : ℕ) (A B : SUN 2) :
@@ -105,7 +105,7 @@ theorem merge (l : Link L) {A B : LatticeConfig 2 L → SUN 2} {R : LatticeConfi
     (fA : Free l A) (fB : Free l B) (fR : Free l R) (j k : ℕ) :
     ∫ U, chiK j (U l.1 l.2 * A U) * chiK k ((U l.1 l.2)⁻¹ * B U) * R U ∂latticeHaar 2 L
       = if j = k then (∫ U, chiK k (B U * A U) * R U ∂latticeHaar 2 L) / ((k : ℝ) + 1) else 0 := by
-  have hl := continuous_link (L := L) l.1 l.2
+  have hl := continuous_link (N := 2) (L := L) l.1 l.2
   rw [link_average l (F := fun U => chiK j (U l.1 l.2 * A U) * chiK k ((U l.1 l.2)⁻¹ * B U) * R U)
     ((((continuous_chiK j).comp (hl.mul hA)).mul ((continuous_chiK k).comp (hl.inv.mul hB))).mul hR)]
   simp only [setLink_self, fA _ _, fB _ _, fR _ _, integral_mul_const, glue_link]
@@ -125,10 +125,10 @@ theorem cap {t₁ t₂ t₃ t₄ : Link L} (h12 : t₁ ≠ t₂) (h13 : t₁ ≠
   obtain ⟨f21, f22, f23, f24, f2G⟩ := f t₂ (by simp)
   obtain ⟨f31, f32, f33, f34, f3G⟩ := f t₃ (by simp)
   obtain ⟨f41, f42, f43, f44, f4G⟩ := f t₄ (by simp)
-  have l1 := continuous_link (L := L) t₁.1 t₁.2
-  have l2 := continuous_link (L := L) t₂.1 t₂.2
-  have l3 := continuous_link (L := L) t₃.1 t₃.2
-  have l4 := continuous_link (L := L) t₄.1 t₄.2
+  have l1 := continuous_link (N := 2) (L := L) t₁.1 t₁.2
+  have l2 := continuous_link (N := 2) (L := L) t₂.1 t₂.2
+  have l3 := continuous_link (N := 2) (L := L) t₃.1 t₃.2
+  have l4 := continuous_link (N := 2) (L := L) t₄.1 t₄.2
   have fr : ∀ {s t : Link L}, s ≠ t → Free t fun U : LatticeConfig 2 L => U s.1 s.2 := fun h => Free.link h
   have s4 : Continuous fun U : LatticeConfig 2 L => chiK a₄ ((U t₄.1 t₄.2)⁻¹ * X₄ U) * G U := ((continuous_chiK a₄).comp (l4.inv.mul c₄)).mul cG
   have s3 : Continuous fun U : LatticeConfig 2 L => chiK a₃ ((U t₃.1 t₃.2)⁻¹ * X₃ U) * (chiK a₄ ((U t₄.1 t₄.2)⁻¹ * X₄ U) * G U) :=
@@ -224,34 +224,34 @@ theorem shift_ne (hL : 2 ≤ L) (x : LatticeSite L) (μ : Fin 4) : latticeShift 
   exact one_ne hL (by simpa using this)
 
 /-- `F` does not depend on the links at height `h` in the direction `ρ` that are perpendicular to `ρ`. -/
-def LevelFree {α : Type*} (ρ : Fin 4) (h : ZMod L) (F : LatticeConfig 2 L → α) : Prop := ∀ l : Link L, l.1 ρ = h → l.2 ≠ ρ → Free l F
+def LevelFree {α : Type*} (ρ : Fin 4) (h : ZMod L) (F : LatticeConfig N L → α) : Prop := ∀ l : Link L, l.1 ρ = h → l.2 ≠ ρ → Free l F
 
 variable {ρ : Fin 4} {h : ZMod L}
 
-theorem LevelFree.mul {α : Type*} [Mul α] {F G : LatticeConfig 2 L → α} (hF : LevelFree ρ h F) (hG : LevelFree ρ h G) :
+theorem LevelFree.mul {α : Type*} [Mul α] {F G : LatticeConfig N L → α} (hF : LevelFree ρ h F) (hG : LevelFree ρ h G) :
     LevelFree ρ h fun U => F U * G U := fun l h1 h2 => (hF l h1 h2).mul (hG l h1 h2)
 
-theorem LevelFree.inv {F : LatticeConfig 2 L → SUN 2} (hF : LevelFree ρ h F) : LevelFree ρ h fun U => (F U)⁻¹ := fun l h1 h2 => (hF l h1 h2).inv
+theorem LevelFree.inv {F : LatticeConfig N L → SUN N} (hF : LevelFree ρ h F) : LevelFree ρ h fun U => (F U)⁻¹ := fun l h1 h2 => (hF l h1 h2).inv
 
-theorem LevelFree.comp {α γ : Type*} {F : LatticeConfig 2 L → α} (hF : LevelFree ρ h F) (f : α → γ) : LevelFree ρ h fun U => f (F U) :=
+theorem LevelFree.comp {α γ : Type*} {F : LatticeConfig N L → α} (hF : LevelFree ρ h F) (f : α → γ) : LevelFree ρ h fun U => f (F U) :=
   fun l h1 h2 => (hF l h1 h2).comp f
 
-theorem levelFree_vert (y : LatticeSite L) : LevelFree ρ h fun U => U y ρ := fun l _ h2 => Free.link fun e => h2 (by rw [← e])
+theorem levelFree_vert (y : LatticeSite L) : LevelFree ρ h fun U : LatticeConfig N L => U y ρ := fun l _ h2 => Free.link fun e => h2 (by rw [← e])
 
-theorem levelFree_low {y : LatticeSite L} (ν : Fin 4) (hy : y ρ ≠ h) : LevelFree ρ h fun U => U y ν :=
+theorem levelFree_low {y : LatticeSite L} (ν : Fin 4) (hy : y ρ ≠ h) : LevelFree ρ h fun U : LatticeConfig N L => U y ν :=
   fun l h1 _ => Free.link fun e => hy (by rw [← h1, ← e])
 
 /-- A face perpendicular to `ρ` at another height. -/
-theorem levelFree_perp {y : LatticeSite L} {α γ : Fin 4} (hα : α ≠ ρ) (hγ : γ ≠ ρ) (hy : y ρ ≠ h) : LevelFree ρ h fun U => plaquetteHolonomy U y α γ :=
+theorem levelFree_perp {y : LatticeSite L} {α γ : Fin 4} (hα : α ≠ ρ) (hγ : γ ≠ ρ) (hy : y ρ ≠ h) : LevelFree ρ h fun U : LatticeConfig N L => plaquetteHolonomy U y α γ :=
   (((levelFree_low α hy).mul (levelFree_low γ (by rwa [shift_of_ne _ hα.symm]))).mul (levelFree_low α (by rwa [shift_of_ne _ hγ.symm])).inv).mul
     (levelFree_low γ hy).inv
 
 /-- A face along `ρ` between two other heights. -/
 theorem levelFree_side {y : LatticeSite L} {α : Fin 4} (hα : α ≠ ρ) (hy : y ρ ≠ h) (hy' : y ρ + 1 ≠ h) :
-    LevelFree ρ h fun U => plaquetteHolonomy U y α ρ :=
+    LevelFree ρ h fun U : LatticeConfig N L => plaquetteHolonomy U y α ρ :=
   (((levelFree_low α hy).mul (levelFree_vert _)).mul (levelFree_low α (by rwa [shift_self])).inv).mul (levelFree_vert y).inv
 
-theorem continuous_hol (y : LatticeSite L) (α γ : Fin 4) : Continuous fun U : LatticeConfig 2 L => plaquetteHolonomy U y α γ :=
+theorem continuous_hol (y : LatticeSite L) (α γ : Fin 4) : Continuous fun U : LatticeConfig N L => plaquetteHolonomy U y α γ :=
   plaquetteHolonomy_continuous y α γ
 
 end Faces
@@ -273,15 +273,15 @@ theorem cap_up (hL : 2 ≤ L) (hμν : μ ≠ ν) (hμ : μ ≠ ρ) (hν : ν �
   have hxμ : latticeShift x μ ρ = x ρ := shift_of_ne x hμ.symm
   have hxν : latticeShift x ν ρ = x ρ := shift_of_ne x hν.symm
   have hu := shift_self x ρ
-  have L1 : LevelFree (L := L) ρ (x ρ + 1) fun U => (U x ρ)⁻¹ * U x μ * U (latticeShift x μ) ρ :=
+  have L1 : LevelFree (N := 2) (L := L) ρ (x ρ + 1) fun U => (U x ρ)⁻¹ * U x μ * U (latticeShift x μ) ρ :=
     ((levelFree_vert x).inv.mul (levelFree_low μ h1)).mul (levelFree_vert _)
-  have L2 : LevelFree (L := L) ρ (x ρ + 1) fun U => (U (latticeShift x μ) ρ)⁻¹ * U (latticeShift x μ) ν * U (latticeShift (latticeShift x μ) ν) ρ :=
+  have L2 : LevelFree (N := 2) (L := L) ρ (x ρ + 1) fun U => (U (latticeShift x μ) ρ)⁻¹ * U (latticeShift x μ) ν * U (latticeShift (latticeShift x μ) ν) ρ :=
     ((levelFree_vert _).inv.mul (levelFree_low ν (by rwa [hxμ]))).mul (levelFree_vert _)
-  have L3 : LevelFree (L := L) ρ (x ρ + 1) fun U => (U (latticeShift x ν) ρ)⁻¹ * U (latticeShift x ν) μ * U (latticeShift (latticeShift x ν) μ) ρ :=
+  have L3 : LevelFree (N := 2) (L := L) ρ (x ρ + 1) fun U => (U (latticeShift x ν) ρ)⁻¹ * U (latticeShift x ν) μ * U (latticeShift (latticeShift x ν) μ) ρ :=
     ((levelFree_vert _).inv.mul (levelFree_low μ (by rwa [hxν]))).mul (levelFree_vert _)
-  have L4 : LevelFree (L := L) ρ (x ρ + 1) fun U => (U x ρ)⁻¹ * U x ν * U (latticeShift x ν) ρ :=
+  have L4 : LevelFree (N := 2) (L := L) ρ (x ρ + 1) fun U => (U x ρ)⁻¹ * U x ν * U (latticeShift x ν) ρ :=
     ((levelFree_vert x).inv.mul (levelFree_low ν h1)).mul (levelFree_vert _)
-  have cl := continuous_link (L := L)
+  have cl := continuous_link (N := 2) (L := L)
   have key := cap (t₁ := (latticeShift x ρ, μ)) (t₂ := (latticeShift (latticeShift x ρ) μ, ν)) (t₃ := (latticeShift (latticeShift x ρ) ν, μ))
     (t₄ := (latticeShift x ρ, ν)) (X₁ := fun U => (U x ρ)⁻¹ * U x μ * U (latticeShift x μ) ρ)
     (X₂ := fun U => (U (latticeShift x μ) ρ)⁻¹ * U (latticeShift x μ) ν * U (latticeShift (latticeShift x μ) ν) ρ)
@@ -320,15 +320,15 @@ theorem cap_down (hL : 2 ≤ L) (hμν : μ ≠ ν) (hμ : μ ≠ ρ) (hν : ν 
   have hxμ : latticeShift x μ ρ = x ρ := shift_of_ne x hμ.symm
   have hxν : latticeShift x ν ρ = x ρ := shift_of_ne x hν.symm
   have hu := shift_self x ρ
-  have L1 : LevelFree (L := L) ρ (x ρ) fun U => U x ρ * U (latticeShift x ρ) μ * (U (latticeShift x μ) ρ)⁻¹ :=
+  have L1 : LevelFree (N := 2) (L := L) ρ (x ρ) fun U => U x ρ * U (latticeShift x ρ) μ * (U (latticeShift x μ) ρ)⁻¹ :=
     ((levelFree_vert x).mul (levelFree_low μ (by rwa [hu]))).mul (levelFree_vert _).inv
-  have L2 : LevelFree (L := L) ρ (x ρ) fun U => U (latticeShift x μ) ρ * U (latticeShift (latticeShift x μ) ρ) ν * (U (latticeShift (latticeShift x μ) ν) ρ)⁻¹ :=
+  have L2 : LevelFree (N := 2) (L := L) ρ (x ρ) fun U => U (latticeShift x μ) ρ * U (latticeShift (latticeShift x μ) ρ) ν * (U (latticeShift (latticeShift x μ) ν) ρ)⁻¹ :=
     ((levelFree_vert _).mul (levelFree_low ν (by rwa [shift_self, hxμ]))).mul (levelFree_vert _).inv
-  have L3 : LevelFree (L := L) ρ (x ρ) fun U => U (latticeShift x ν) ρ * U (latticeShift (latticeShift x ν) ρ) μ * (U (latticeShift (latticeShift x ν) μ) ρ)⁻¹ :=
+  have L3 : LevelFree (N := 2) (L := L) ρ (x ρ) fun U => U (latticeShift x ν) ρ * U (latticeShift (latticeShift x ν) ρ) μ * (U (latticeShift (latticeShift x ν) μ) ρ)⁻¹ :=
     ((levelFree_vert _).mul (levelFree_low μ (by rwa [shift_self, hxν]))).mul (levelFree_vert _).inv
-  have L4 : LevelFree (L := L) ρ (x ρ) fun U => U x ρ * U (latticeShift x ρ) ν * (U (latticeShift x ν) ρ)⁻¹ :=
+  have L4 : LevelFree (N := 2) (L := L) ρ (x ρ) fun U => U x ρ * U (latticeShift x ρ) ν * (U (latticeShift x ν) ρ)⁻¹ :=
     ((levelFree_vert x).mul (levelFree_low ν (by rwa [hu]))).mul (levelFree_vert _).inv
-  have cl := continuous_link (L := L)
+  have cl := continuous_link (N := 2) (L := L)
   have key := cap (t₁ := (x, μ)) (t₂ := (latticeShift x μ, ν)) (t₃ := (latticeShift x ν, μ)) (t₄ := (x, ν))
     (X₁ := fun U => U x ρ * U (latticeShift x ρ) μ * (U (latticeShift x μ) ρ)⁻¹)
     (X₂ := fun U => U (latticeShift x μ) ρ * U (latticeShift (latticeShift x μ) ρ) ν * (U (latticeShift (latticeShift x μ) ν) ρ)⁻¹)
@@ -401,12 +401,12 @@ def tentDown (a : ℕ) (y : LatticeSite L) (μ ν ρ : Fin 4) (U : LatticeConfig
 
 omit [NeZero L] in
 theorem continuous_tentUp (a : ℕ) (x : LatticeSite L) (μ ν ρ : Fin 4) : Continuous (tentUp a x μ ν ρ) := by
-  have c := fun y α γ => (continuous_chiK a).comp (continuous_hol (L := L) y α γ)
+  have c := fun y α γ => (continuous_chiK a).comp (continuous_hol (N := 2) (L := L) y α γ)
   exact (c _ _ _).mul ((c _ _ _).mul ((c _ _ _).mul ((c _ _ _).mul (c _ _ _))))
 
 omit [NeZero L] in
 theorem continuous_tentDown (a : ℕ) (x : LatticeSite L) (μ ν ρ : Fin 4) : Continuous (tentDown a x μ ν ρ) := by
-  have c := fun y α γ => (continuous_chiK a).comp (continuous_hol (L := L) y α γ)
+  have c := fun y α γ => (continuous_chiK a).comp (continuous_hol (N := 2) (L := L) y α γ)
   exact (c _ _ _).mul ((c _ _ _).mul ((c _ _ _).mul ((c _ _ _).mul (c _ _ _))))
 
 theorem tentUp_glue (hL : 2 ≤ L) (hμν : μ ≠ ν) (hμ : μ ≠ ρ) (hν : ν ≠ ρ) (x : LatticeSite L) {G : LatticeConfig 2 L → ℝ} (cG : Continuous G)
@@ -488,8 +488,8 @@ theorem four_cubes (hL : 3 ≤ L) {σ : Fin 4} (hμν : μ ≠ ν) (hμρ : μ �
       * (chiK a₁ (plaquetteHolonomy U x μ ν) * f (plaquetteHolonomy U x μ ν)))) = tentDown a₃ y μ ν ρ U * (tentDown a₄ w μ ν σ U
       * (chiK a₁ (plaquetteHolonomy U x μ ν) * chiK a₂ (plaquetteHolonomy U x μ ν) * f (plaquetteHolonomy U x μ ν))) := fun U => by ring
   simp only [e2]
-  have pρ : LevelFree (L := L) ρ (y ρ) fun U => plaquetteHolonomy U x μ ν := levelFree_perp hμρ hνρ (by rw [hyρ]; exact (up _).symm)
-  have pσ : LevelFree (L := L) σ (w σ) fun U => plaquetteHolonomy U x μ ν := levelFree_perp hμσ hνσ (by rw [hwσ]; exact (up _).symm)
+  have pρ : LevelFree (N := 2) (L := L) ρ (y ρ) fun U => plaquetteHolonomy U x μ ν := levelFree_perp hμρ hνρ (by rw [hyρ]; exact (up _).symm)
+  have pσ : LevelFree (N := 2) (L := L) σ (w σ) fun U => plaquetteHolonomy U x μ ν := levelFree_perp hμσ hνσ (by rw [hwσ]; exact (up _).symm)
   rw [tentDown_glue hL2 hμν hμρ hνρ y (G := fun U => tentDown a₄ w μ ν σ U * (chiK a₁ (plaquetteHolonomy U x μ ν) * chiK a₂ (plaquetteHolonomy U x μ ν)
       * f (plaquetteHolonomy U x μ ν))) ((cd _ _ _).mul (((cc _).mul (cc _)).mul cf))
     ((levelFree_tentDown hμρ hνρ hρσ.symm a₄ (by rw [hwρ, hyρ]; exact (up _).symm)).mul (((pρ.comp (chiK a₁)).mul (pρ.comp (chiK a₂))).mul (pρ.comp f))) a₃, hy]

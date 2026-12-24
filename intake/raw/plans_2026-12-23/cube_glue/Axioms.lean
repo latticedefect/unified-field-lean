@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec23.CubeGlue.FluxSum
+import Vendor.Whole.Dec23.CubeGlue.ColourSum
 
 -- CubeFlux
 #print axioms RH.CubeGlue.setLink_self
@@ -59,3 +59,78 @@ import Vendor.Whole.Dec23.CubeGlue.FluxSum
 #print axioms RH.CubeGlue.hol_flip
 #print axioms RH.CubeGlue.flux_even
 #print axioms RH.CubeGlue.fluxAmp_cube
+
+-- Colour
+#print axioms RH.ColourGlue.Flux.continuous_char
+#print axioms RH.ColourGlue.Flux.char_one
+#print axioms RH.ColourGlue.Flux.char_mul_comm
+#print axioms RH.ColourGlue.Flux.char_conj
+#print axioms RH.ColourGlue.Flux.dim_ne
+#print axioms RH.ColourGlue.Flux.continuous_entry
+#print axioms RH.ColourGlue.Flux.char_bar
+#print axioms RH.ColourGlue.integrable_haar
+#print axioms RH.ColourGlue.continuous_pair
+#print axioms RH.ColourGlue.avg_intertwines
+#print axioms RH.ColourGlue.entry_same
+#print axioms RH.ColourGlue.entry_apart
+#print axioms RH.ColourGlue.char_mul_entries
+#print axioms RH.ColourGlue.char_mul_char
+#print axioms RH.ColourGlue.integral_char_mul_char
+#print axioms RH.ColourGlue.glue_same
+#print axioms RH.ColourGlue.glue_apart
+#print axioms RH.ColourGlue.root_primitive
+#print axioms RH.ColourGlue.root_ne_zero
+#print axioms RH.ColourGlue.centre_comm
+#print axioms RH.ColourGlue.centre_pow
+#print axioms RH.ColourGlue.exists_nality
+#print axioms RH.ColourGlue.char_centre
+#print axioms RH.ColourGlue.apart_of_nality
+#print axioms RH.ColourGlue.neutral
+#print axioms RH.ColourGlue.nality_bar
+#print axioms RH.ColourGlue.exists_su
+#print axioms RH.ColourGlue.quark_irr
+#print axioms RH.ColourGlue.char_quark
+#print axioms RH.ColourGlue.char_vacuum
+#print axioms RH.ColourGlue.nality_quark
+#print axioms RH.ColourGlue.nality_vacuum
+#print axioms RH.ColourGlue.nality_colours
+#print axioms RH.ColourGlue.colours_apart
+#print axioms RH.ColourGlue.meson
+#print axioms RH.ColourGlue.no_diquark
+#print axioms RH.ColourGlue.baryon
+
+-- ColourCube
+#print axioms RH.ColourGlue.glue_link
+#print axioms RH.ColourGlue.merge
+#print axioms RH.ColourGlue.cap
+#print axioms RH.ColourGlue.cap_up
+#print axioms RH.ColourGlue.cap_down
+#print axioms RH.ColourGlue.face_haar
+#print axioms RH.ColourGlue.orthogonal
+#print axioms RH.ColourGlue.cube_colour
+#print axioms RH.ColourGlue.colour_cube
+#print axioms RH.ColourGlue.continuous_tentUp
+#print axioms RH.ColourGlue.continuous_tentDown
+#print axioms RH.ColourGlue.tentUp_glue
+#print axioms RH.ColourGlue.tentDown_glue
+#print axioms RH.ColourGlue.levelFree_tentUp
+#print axioms RH.ColourGlue.levelFree_tentDown
+#print axioms RH.ColourGlue.levelFree_tentDown_self
+#print axioms RH.ColourGlue.four_cubes
+#print axioms RH.ColourGlue.three_cubes_baryon
+
+-- ColourSum
+#print axioms RH.ColourGlue.continuous_trace_coe
+#print axioms RH.ColourGlue.continuous_line
+#print axioms RH.ColourGlue.trace_inv
+#print axioms RH.ColourGlue.norm_trace_le
+#print axioms RH.ColourGlue.norm_line_le
+#print axioms RH.ColourGlue.wilson_lines
+#print axioms RH.ColourGlue.colour_sum
+#print axioms RH.ColourGlue.centre_zpow_comm
+#print axioms RH.ColourGlue.trace_centre_pow
+#print axioms RH.ColourGlue.trace_centre_zpow
+#print axioms RH.ColourGlue.hol_turn
+#print axioms RH.ColourGlue.line_turn
+#print axioms RH.ColourGlue.prod_zpow_sum
+#print axioms RH.ColourGlue.colour_conserved

@@ -29,35 +29,37 @@ open YMCentre.Compactified (halfReTr)
 /-! ## Products of series -/
 
 /-- A finite product of absolutely convergent series over `ι` is a series over the choices of one term from each. -/
-def ProdSeries (ι : Type) [Fintype ι] : Prop := ∀ f : ι → ℕ → ℝ, (∀ i, Summable fun k => |f i k|) →
-  (Summable fun k : ι → ℕ => ∏ i, |f i (k i)|) ∧ HasSum (fun k : ι → ℕ => ∏ i, f i (k i)) (∏ i, ∑' k, f i k)
+def ProdSeries (𝕜 : Type) [RCLike 𝕜] (ι : Type) [Fintype ι] : Prop := ∀ f : ι → ℕ → 𝕜, (∀ i, Summable fun k => ‖f i k‖) →
+  (Summable fun k : ι → ℕ => ∏ i, ‖f i (k i)‖) ∧ HasSum (fun k : ι → ℕ => ∏ i, f i (k i)) (∏ i, ∑' k, f i k)
 
-theorem prodSeries_equiv (α γ : Type) [Fintype γ] (e : α ≃ γ) (ih : @ProdSeries α (Fintype.ofEquiv γ e.symm)) : ProdSeries γ := by
+variable {𝕜 : Type} [RCLike 𝕜]
+
+theorem prodSeries_equiv (α γ : Type) [Fintype γ] (e : α ≃ γ) (ih : @ProdSeries 𝕜 _ α (Fintype.ofEquiv γ e.symm)) : ProdSeries 𝕜 γ := by
   intro f hf
   letI := Fintype.ofEquiv γ e.symm
   obtain ⟨h1, h2⟩ := ih (fun a => f (e a)) fun a => hf (e a)
   let E : (γ → ℕ) ≃ (α → ℕ) := e.symm.arrowCongr (Equiv.refl ℕ)
   have hE : ∀ (k : γ → ℕ) (a : α), E k a = k (e a) := fun k a => rfl
-  have e1 : ∀ (F : γ → ℕ → ℝ) (k : γ → ℕ), ∏ a, F (e a) (E k a) = ∏ b, F b (k b) := fun F k => by
-    simp only [hE]; exact Equiv.prod_comp e fun b => F b (k b)
   constructor
-  · exact ((E.summable_iff (f := fun k : α → ℕ => ∏ a, |f (e a) (k a)|)).2 h1).congr fun k => e1 (fun b n => |f b n|) k
+  · refine ((E.summable_iff (f := fun k : α → ℕ => ∏ a, ‖f (e a) (k a)‖)).2 h1).congr fun k => ?_
+    simp only [Function.comp_apply, hE]; exact Equiv.prod_comp e fun b => ‖f b (k b)‖
   · have h := (E.hasSum_iff (f := fun k : α → ℕ => ∏ a, f (e a) (k a))).2 h2
     rw [Equiv.prod_comp e fun b => ∑' k, f b k] at h
-    exact h.congr_fun fun k => (e1 f k).symm
+    refine h.congr_fun fun k => ?_
+    simp only [Function.comp_apply, hE]; exact (Equiv.prod_comp e fun b => f b (k b)).symm
 
-theorem prodSeries_empty : ProdSeries PEmpty := by
+theorem prodSeries_empty : ProdSeries 𝕜 PEmpty := by
   intro f _
   refine ⟨(hasSum_fintype _).summable, ?_⟩
   convert hasSum_fintype (fun k : PEmpty → ℕ => ∏ i, f i (k i)) using 1
   simp
 
-theorem prod_two {γ : Type} {u : ℕ → ℝ} {v : γ → ℝ} {s : ℝ} (hu : Summable fun n => |u n|) (hv : Summable fun k => |v k|) (h : HasSum v s) :
-    (Summable fun x : ℕ × γ => |u x.1| * |v x.2|) ∧ HasSum (fun x : ℕ × γ => u x.1 * v x.2) ((∑' n, u n) * s) := by
-  have hp : Summable fun x : ℕ × γ => |u x.1| * |v x.2| :=
-    Summable.mul_of_nonneg (f := fun n => |u n|) (g := fun k => |v k|) hu hv (fun n => abs_nonneg (u n)) fun k => abs_nonneg (v k)
-  have hq : Summable fun x : ℕ × γ => u x.1 * v x.2 := Summable.of_norm (hp.congr fun x => by rw [Real.norm_eq_abs, abs_mul])
-  have h0 : HasSum u (∑' n, u n) := (Summable.of_abs hu).hasSum
+theorem prod_two {γ : Type} {u : ℕ → 𝕜} {v : γ → 𝕜} {s : 𝕜} (hu : Summable fun n => ‖u n‖) (hv : Summable fun k => ‖v k‖) (h : HasSum v s) :
+    (Summable fun x : ℕ × γ => ‖u x.1‖ * ‖v x.2‖) ∧ HasSum (fun x : ℕ × γ => u x.1 * v x.2) ((∑' n, u n) * s) := by
+  have hp : Summable fun x : ℕ × γ => ‖u x.1‖ * ‖v x.2‖ :=
+    Summable.mul_of_nonneg (f := fun n => ‖u n‖) (g := fun k => ‖v k‖) hu hv (fun n => norm_nonneg (u n)) fun k => norm_nonneg (v k)
+  have hq : Summable fun x : ℕ × γ => u x.1 * v x.2 := Summable.of_norm (hp.congr fun x => (norm_mul _ _).symm)
+  have h0 : HasSum u (∑' n, u n) := (Summable.of_norm hu).hasSum
   exact ⟨hp, HasSum.mul h0 h hq⟩
 
 /-- A choice for each element of `Option α` is a choice for `none` and one for each element of `α`. -/
@@ -67,15 +69,15 @@ def optChoice (α : Type) : (Option α → ℕ) ≃ ℕ × (α → ℕ) where
   left_inv k := by funext o; cases o <;> rfl
   right_inv x := rfl
 
-theorem prodSeries_option (α : Type) [Fintype α] (ih : ProdSeries α) : ProdSeries (Option α) := by
+theorem prodSeries_option (α : Type) [Fintype α] (ih : ProdSeries 𝕜 α) : ProdSeries 𝕜 (Option α) := by
   intro f hf
   obtain ⟨h1, h2⟩ := ih (fun a => f (some a)) fun a => hf (some a)
-  have h1' : Summable fun k : α → ℕ => |∏ a, f (some a) (k a)| := h1.congr fun k => (Finset.abs_prod _ _).symm
+  have h1' : Summable fun k : α → ℕ => ‖∏ a, f (some a) (k a)‖ := h1.congr fun k => (norm_prod _ _).symm
   have h3 := prod_two (u := f none) (v := fun k : α → ℕ => ∏ a, f (some a) (k a)) (hf none) h1' h2
-  have e1 : (fun k : Option α → ℕ => ∏ i, |f i (k i)|)
-      = (fun x : ℕ × (α → ℕ) => |f none x.1| * |∏ a, f (some a) (x.2 a)|) ∘ optChoice α := by
+  have e1 : (fun k : Option α → ℕ => ∏ i, ‖f i (k i)‖)
+      = (fun x : ℕ × (α → ℕ) => ‖f none x.1‖ * ‖∏ a, f (some a) (x.2 a)‖) ∘ optChoice α := by
     funext k
-    rw [Fintype.prod_option, Function.comp_apply, Finset.abs_prod]; rfl
+    rw [Fintype.prod_option, Function.comp_apply, norm_prod]; rfl
   have e2 : (fun k : Option α → ℕ => ∏ i, f i (k i)) = (fun x : ℕ × (α → ℕ) => f none x.1 * ∏ a, f (some a) (x.2 a)) ∘ optChoice α := by
     funext k
     rw [Fintype.prod_option]; rfl
@@ -83,20 +85,20 @@ theorem prodSeries_option (α : Type) [Fintype α] (ih : ProdSeries α) : ProdSe
   · rw [e1]; exact (Equiv.summable_iff (optChoice α)).2 h3.1
   · rw [e2, Fintype.prod_option]; exact (Equiv.hasSum_iff (optChoice α)).2 h3.2
 
-theorem prodSeries (ι : Type) [Fintype ι] : ProdSeries ι :=
-  Fintype.induction_empty_option (P := fun α _ => ProdSeries α) prodSeries_equiv prodSeries_empty prodSeries_option ι
+theorem prodSeries (ι : Type) [Fintype ι] : ProdSeries 𝕜 ι :=
+  Fintype.induction_empty_option (P := fun α _ => ProdSeries 𝕜 α) prodSeries_equiv prodSeries_empty prodSeries_option ι
 
 /-! ## The sum over fluxes -/
 
-variable {L : ℕ}
+variable {N L : ℕ}
 
 /-- A face of the lattice: a site and two directions in order. -/
 abbrev Face (L : ℕ) : Type := LatticeSite L × {p : Fin 4 × Fin 4 // p.1 < p.2}
 
 /-- The holonomy of a face. -/
-def hol (U : LatticeConfig 2 L) (p : Face L) : SUN 2 := plaquetteHolonomy U p.1 p.2.1.1 p.2.1.2
+def hol (U : LatticeConfig N L) (p : Face L) : SUN N := plaquetteHolonomy U p.1 p.2.1.1 p.2.1.2
 
-theorem continuous_face (p : Face L) : Continuous fun U : LatticeConfig 2 L => hol U p := continuous_hol p.1 p.2.1.1 p.2.1.2
+theorem continuous_face (p : Face L) : Continuous fun U : LatticeConfig N L => hol U p := continuous_hol p.1 p.2.1.1 p.2.1.2
 
 variable [NeZero L]
 
@@ -127,20 +129,20 @@ theorem flux_sum {β : ℝ} (hβ : 0 < β) :
       (wilsonPartitionFunction 2 L β / (Real.exp (-β) * Zβ β) ^ Fintype.card (Face L)) := by
   have hc : ∀ k : Face L → ℕ, Continuous fun U : LatticeConfig 2 L => ∏ p, aW β (k p) * chiK (k p) (hol U p) := fun k =>
     continuous_finsetProd _ fun p _ => continuous_const.mul ((continuous_chiK _).comp (continuous_face p))
-  have hb : ∀ (k : Face L → ℕ) (U : LatticeConfig 2 L), ‖∏ p, aW β (k p) * chiK (k p) (hol U p)‖ ≤ ∏ p, |aW β (k p) * 3 ^ k p| := fun k U => by
-    rw [Real.norm_eq_abs, Finset.abs_prod]
-    refine Finset.prod_le_prod (fun _ _ => abs_nonneg _) fun p _ => ?_
-    rw [abs_mul (aW β (k p)) (3 ^ k p), abs_of_nonneg (show (0 : ℝ) ≤ 3 ^ k p by positivity)]
+  have hb : ∀ (k : Face L → ℕ) (U : LatticeConfig 2 L), ‖∏ p, aW β (k p) * chiK (k p) (hol U p)‖ ≤ ∏ p, ‖aW β (k p) * 3 ^ k p‖ := fun k U => by
+    rw [norm_prod]
+    refine Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun p _ => ?_
+    rw [Real.norm_eq_abs (aW β (k p) * 3 ^ k p), abs_mul (aW β (k p)) (3 ^ k p), abs_of_nonneg (show (0 : ℝ) ≤ 3 ^ k p by positivity)]
     exact norm_aW_chiK_le (k p) _
   have hs := (prodSeries (Face L) (fun _ k => aW β k * 3 ^ k) fun _ => (summable_aW hβ).congr fun k => by
-    rw [abs_mul, abs_of_nonneg (show (0 : ℝ) ≤ 3 ^ k by positivity)]).1
+    rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (show (0 : ℝ) ≤ 3 ^ k by positivity)]).1
   have h := hasSum_integral_of_summable_integral_norm (μ := latticeHaar 2 L)
     (F := fun (k : Face L → ℕ) (U : LatticeConfig 2 L) => ∏ p, aW β (k p) * chiK (k p) (hol U p))
     (fun k => integrable_of_continuous_of_compact _ (hc k))
     (Summable.of_nonneg_of_le (fun k => integral_nonneg fun U => norm_nonneg _) (fun k => integral_norm_le_of_le _ (hb k)) hs)
   have e1 : ∀ U : LatticeConfig 2 L, ∑' k : Face L → ℕ, ∏ p, aW β (k p) * chiK (k p) (hol U p) = ∏ p, plaqWeight β (hol U p) := fun U => by
     have := (prodSeries (Face L) (fun p k => aW β k * chiK k (hol U p)) fun p =>
-      Summable.of_nonneg_of_le (fun _ => abs_nonneg _) (fun k => norm_aW_chiK_le k _) (summable_aW hβ)).2.tsum_eq
+      Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun k => norm_aW_chiK_le k _) (summable_aW hβ)).2.tsum_eq
     rw [this]
     exact Finset.prod_congr rfl fun p _ => (hasSum_plaqWeight hβ _).tsum_eq
   simp only [e1] at h

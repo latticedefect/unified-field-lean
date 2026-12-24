@@ -1,15 +1,16 @@
 # cube_glue: how the flux through the cubes of the 4D lattice is tied (2026-12-23)
 
-Tom, 2026-12-23: "we have the geometry and the glueing of the flux", "Build the cube gluing in 4D".
+Tom, 2026-12-23: "we have the geometry and the glueing of the flux", "Build the cube gluing in 4D",
+"push this to be in colour charge  gauge".
 
-The Lean is in the tree: `Vendor/Whole/Dec23/CubeGlue/{CubeFlux, FluxSum}.lean`, namespace `RH.CubeGlue`, 56 theorems, imported by
-`Vendor.lean`. `Axioms.lean` prints the axioms of each into `axioms.out`: all `[propext, Classical.choice, Quot.sound]` or fewer. No theorem has an
+The Lean is in the tree: `Vendor/Whole/Dec23/CubeGlue/{CubeFlux, FluxSum}.lean`, namespace `RH.CubeGlue`, 56 theorems (`SU(2)`), and
+`{Colour, ColourCube, ColourSum}.lean`, namespace `RH.ColourGlue`, 69 theorems (`SU(N)`, colour `SU(3)`), imported by `Vendor.lean`. `Axioms.lean` prints the axioms of each into `axioms.out`: all `[propext, Classical.choice, Quot.sound]` or fewer. No theorem has an
 open input. It is on the tree's own 4D lattice: `StatementsV3.plaquetteHolonomy`, `latticeHaar 2 L`, `wilsonAction 2 L β`, `wilsonPartitionFunction 2 L β`,
 and on the characters of `YMCentre.Toy2D`.
 
 `χ_k` of the holonomy of a face is read as `k` units of flux through it.
 
-## What is proved
+## What is proved for `SU(2)`
 
 | Theorem | Statement |
 |---|---|
@@ -29,6 +30,29 @@ In 2D two faces meet at a link, so the flux is one number on a connected surface
 (`RH.YangMillsTheta.genusZ_hasSum`), with `Γ(s) ζ(2s + 2g − 2)` as its area transform. In 4D six faces meet at a link and four cubes at a face. The flux is
 equal around a cube, but where cubes meet it combines by Clebsch and Gordan's rule, so the partition function is a sum over one number for each face.
 
+## The colour group (`Colour`, `ColourCube`, `ColourSum`)
+
+A flux is an irreducible continuous representation of `SU(N)` (`Flux N`: only the scalars commute with it). `SU(2)` fluxes are their own opposites; in `SU(3)`
+a face read the other way round carries the opposite colour (`Flux.bar`, `char_bar`), so the faces of the cube are read outwards all round.
+
+| Theorem | Statement |
+|---|---|
+| `glue_same`, `glue_apart` | Schur's orthogonality for `SU(N)` with `sunHaar N`: one flux across a shared link, over its dimension; inequivalent fluxes integrate to zero |
+| `quark_irr`, `colours_apart` | only scalars commute with `SU(N)`; the fluxes `1, 3, 3̄` of `SU(3)` are irreducible and pairwise inequivalent |
+| `exists_nality`, `neutral` | every flux has a charge modulo `N` under the centre (triality for `N = 3`); fluxes combine to nothing at a face only if the charges add to a multiple of `N` |
+| `meson`, `no_diquark`, **`baryon`** | in `SU(3)`: `3` and `3̄` combine to nothing in one way, `3` and `3` in none, and three `3`s in one, `∫ (tr U)³ dU = 1` |
+| **`cube_colour`** | for any family of pairwise inequivalent fluxes of `SU(N)`: the six faces of a cube of the 4D lattice carry one flux, with weight `1/(dim)⁴`, and any other six integrate to zero |
+| **`colour_cube`** | for `SU(3)` with `1, 3, 3̄`: `1`, `1/81`, `1/81`, and zero when the faces do not agree |
+| `four_cubes`, **`three_cubes_baryon`** | the four cubes at a face, for any four fluxes; three cubes with one unit of colour each can end on a common face that carries nothing, with weight `1/81³` |
+| **`colour_sum`** | for every real `β`, `N ≥ 1` and `L`, `Z/e^{−6βL⁴}` for `wilsonAction N L β` is the absolutely convergent sum over the numbers of lines of colour and anticolour through each face, with weights `(β/2N)^k/k!` |
+| **`colour_conserved`** | a choice of lines contributes only if the net colour that turns round each link is a multiple of `N` |
+
+`colour_sum` counts lines (powers of `tr U` and `tr U⁻¹`), not irreducible fluxes: the expansion in all irreducible fluxes of `SU(N)` needs their
+classification or Peter–Weyl, which is not here. The octet (`8`, the colour of the gluon) is not among the fluxes proved irreducible.
+
+`Colour.quark_irr` is `YangMills.SpecialUnitary.scalarCommutant_suGauge` of `ym_gap` (`intake/raw/ym_gap_wick_2026-12-14/YMGap/`) by the same argument, on
+`StatementsV3.SUN N`.
+
 ## What it does not say
 
 - For a general assignment `fluxAmp` is an integral, not a product over cubes: where cubes share edges as well as faces the recoupling (6j) symbols
@@ -40,8 +64,11 @@ equal around a cube, but where cubes meet it combines by Clebsch and Gordan's ru
 ## Checks
 
 `scratch/cube_check.py`, `.out`: quick test, not a receipt. Haar links sampled (10⁶): one cube with flux 1 and 2, one cube with a changed face, two cubes
-at right angles, and the group integrals at a face, all against the values above.
+at right angles, and the group integrals at a face, all against the values above. `scratch/colour_check.py`, `.out`: the same for `SU(3)` (3·10⁵): the cube with
+colour outwards, with one face reversed, and the three integrals at a face.
 
 Searched before starting: `bianchi`, `character expansion`, `spin foam`, `intertwin`, `6j`, `clebsch`, `fusion` over `*.lean` in `Vendor/` and `intake/raw/`
-and over the notes, `STATE.md`, `YM_MAP.md`, `docs/`, and theorem names with `cube`. Found: `RH.ClassGaugeBridge.clebschGordan` (the rule for one factor
+and over the notes, `STATE.md`, `YM_MAP.md`, `docs/`, and theorem names with `cube`. For colour: `SU(3)`, `su3`, `colour`, `color`, `triality`, `baryon`, `quark`, `gluon`,
+`schur`, `peter-weyl`, `irrep`, `commutant` over the same places. Found: `scalarCommutant_suGauge` (above), the centre `centreSU3` of `RH.HeckeGauge`, the
+clock and shift of `RH.WallFlux`, the `SU(3)` torus of `RH.SU3Torus`; no Schur orthogonality or cube of `SU(3)`. For `SU(2)`: `RH.ClassGaugeBridge.clebschGordan` (the rule for one factor
 `χ₁`), Schultz's 2D character expansion; no cube of `SU(2)` faces.
