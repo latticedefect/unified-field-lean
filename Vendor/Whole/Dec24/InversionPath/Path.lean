@@ -3,6 +3,8 @@ import Vendor.Whole.Dec24.InversionPath.SheetStep
 import Vendor.Whole.Dec24.InversionPath.CodeJoin
 import Vendor.Whole.Dec24.InversionPath.TwistJoin
 import Vendor.Whole.Dec24.InversionPath.ArithJoin
+import Vendor.Whole.Dec24.InversionPath.EveryLevel
+import Vendor.Whole.Dec24.InversionPath.Degree25
 import Theorems.Thm_RH_PhaseIndependence_phi_rpow_e_of_schanuel
 
 /-!
@@ -21,7 +23,9 @@ counts the points of a curve over `𝔽₈`, within Hasse's bound. Then the arit
 inversion exchanges; abc, which is Szpiro's inequality for Frey curves, is fixed by the swap of the modulus; Beal's
 theorem empties Szpiro's line of perfect powers and bounds the dimension in which the cold hole's three numbers are
 exponents of a coprime solution; and the phases the inversion negates, `½ log p` and the Frobenius angles, are the
-logarithms OpenAI's transcendence statements make independent.
+logarithms OpenAI's transcendence statements make independent. At every odd prime the sheet swap is a step of the
+supersingular graph and the supersingular cells are Frey curves; and the local factor of the degree-25 function in the
+Selberg class, read on the modulus, carries the golden rung.
 
 On the proof path: it is the statement that one involution, read in turn on the universe, the hole, the bit and the
 field with eight elements, carries the sheet swap to the codes, and read on the modulus carries it to abc, Beal and the
@@ -72,7 +76,11 @@ are exponents of a coprime solution exactly up to dimension 8; the touch of the 
 inversion negates it; under OpenAI's statement on `π` and the prime logarithms the touches and `π` are algebraically
 independent; the Frobenius angles of one Frey curve at distinct good ordinary primes are linearly independent with `π`,
 and algebraically independent under OpenAI's logarithm statement; and under Schanuel's conjecture `log φ`, `e`, `φ^e`,
-`π` are algebraically independent. Each conjunct is a theorem of the tree, stated on the same hole, the same code, the
+`π` are algebraically independent; in every characteristic `q ≠ 2` the time torus is supersingular exactly when its
+sheet-swap quotient is, the Frey curve exactly when its time torus is, and the supersingular `j`-invariants are those of
+the Frey curves `E_{1,−t}` at the roots of Deuring's polynomial; Turok's `x` at the modulus `e^{2πi/n}` is `ladderS n`;
+and the degree-25 local factor carries the golden quadratics, whose traces satisfy the quadratic of the golden plane at
+167, at 25 and at every multiple of five. Each conjunct is a theorem of the tree, stated on the same hole, the same code, the
 same modulus and the same inversion. -/
 theorem inversion_path :
     (∀ m : ℝ, m ≠ 0 →
@@ -93,7 +101,9 @@ theorem inversion_path :
     type_of% (@cold_kerr_fixed_point) ∧ type_of% (@RH.QueensKerr.triple_solution_iff) ∧
     type_of% (prime_touch_inversion) ∧ type_of% (RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs) ∧
     type_of% (@frey_angles_linearIndependent.{0}) ∧ type_of% (@frey_angles_of_logIndependence) ∧
-    type_of% (RH.PhaseIndependence.phi_rpow_e_of_schanuel) :=
+    type_of% (RH.PhaseIndependence.phi_rpow_e_of_schanuel) ∧
+    type_of% (@sheet_swap_ss_iff.{0}) ∧ type_of% (@frey_ss_iff_time_torus.{0}) ∧ type_of% (@ss_cells_are_frey.{0}) ∧
+    type_of% (turokX_root_of_unity) ∧ type_of% (degree25_golden) :=
   ⟨fun _ hm => turok_hecke hm, @turok_swap_is_inversion, @turok_rung, @sheet_swap_brandt_step, sheet_step_1728,
     sheet_step_zero, fun M a => ⟨kerrRp_eq_rp M a, kerrRm_eq_rm M a⟩, @rung_horizons_kerrDelta,
     @hole_is_inversion_character, @codeMat_eq_tpow, @walsh_walsh_frob, @frob_inversion_doubles,
@@ -103,6 +113,7 @@ theorem inversion_path :
     RH.FreyStitch.abc_iff_freySzpiro, RH.FreyStitch.freySzpiro, RH.BealBridge.beal_on_shtuka,
     @cold_kerr_fixed_point, @RH.QueensKerr.triple_solution_iff, prime_touch_inversion,
     RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs, @frey_angles_linearIndependent.{0},
-    @frey_angles_of_logIndependence, RH.PhaseIndependence.phi_rpow_e_of_schanuel⟩
+    @frey_angles_of_logIndependence, RH.PhaseIndependence.phi_rpow_e_of_schanuel,
+    @sheet_swap_ss_iff.{0}, @frey_ss_iff_time_torus.{0}, @ss_cells_are_frey.{0}, turokX_root_of_unity, degree25_golden⟩
 
 end RH.InversionPath

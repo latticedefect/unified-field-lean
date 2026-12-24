@@ -87,9 +87,9 @@ LINKS = [
      ['RH.AbcRow.abc_iff_height_rat', 'RH.FreyStitch.abc_iff_freySzpiro', 'RH.BealBridge.beal_on_shtuka', 'RH.MordellWeil.fg_and_canon_pos']),
     ('shtuka', 'quad', 'Lee–Yang circle', 'Every Hecke gluing with reciprocity is a Lee–Yang Ising model: its zeros lie on the unit circle.',
      ['RH.HeckeLeeYang.leeYang_circle']),
-    ('cosmos', 'inv', 'sheet swap m ↔ 1/m', 'Turok\'s two sheets are exchanged by m ↦ 1/m: the two roots of a Hecke quadratic, the two horizons of a hole, and over 𝔽₁₆₇² one step of the Brandt graph.',
+    ('cosmos', 'inv', 'sheet swap m ↔ 1/m', 'Turok\'s two sheets are exchanged by m ↦ 1/m: the two roots of a Hecke quadratic, the two horizons of a hole, and in every odd characteristic one step of the supersingular graph (at 167 an edge of the Brandt matrix).',
      ['RH.SheetSwap.turok_hecke', 'RH.SheetSwap.sheet_quotient_isogenous', 'RH.InversionPath.turok_swap_is_inversion',
-      'RH.InversionPath.sheet_swap_brandt_step', 'RH.InversionPath.turok_rung']),
+      'RH.InversionPath.sheet_swap_ss_iff', 'RH.InversionPath.sheet_swap_brandt_step', 'RH.InversionPath.turok_rung']),
     ('inv', 'holes', 'r ↦ a²/r', 'The inversion exchanges the two horizons of every hole; the code chain\'s hole and the Kerr module\'s hole are one.',
      ['RH.OpenAIERH.Tensor.rung_inversion', 'RH.InversionPath.kerr_inversion', 'RH.InversionPath.kerrRp_eq_rp',
       'RH.InversionPath.rung_horizons_kerrDelta']),
@@ -101,8 +101,9 @@ LINKS = [
      ['RH.SheetSwap.odd_iff_golden', 'RH.OpenAIERH.Tensor.frob_inversion_doubles', 'RH.OpenAIERH.Tensor.rung_frobenius']),
     ('quad', 'inv', 'the two roots swap', 'The inversion exchanges the two roots of X² − λX + q; on s it is s ↦ 1 − s, which is time reversal exactly on Re s = ½. The path theorem states the chain as one conjunction.',
      ['RH.SpinHalf.reflect_eq_conj_iff', 'RH.GeneralSeat.seat_iff', 'RH.InversionPath.inversion_path']),
-    ('arith', 'inv', 'Frey = sheet quotient', 'The sheet-swap quotient at the modulus −B/A is the Frey curve of A + B = C, and the swap exchanges A and B; at a good prime the curve is a hole with complex horizons the inversion exchanges; abc is fixed by the swap; Beal empties Szpiro\'s line of perfect powers, and the cold hole is the inversion\'s fixed point.',
+    ('arith', 'inv', 'Frey = sheet quotient', 'The sheet-swap quotient at the modulus −B/A is the Frey curve of A + B = C, and the swap exchanges A and B; in every odd characteristic the Frey curve is supersingular exactly when its time torus is, and the supersingular cells are the Frey curves at the roots of Deuring\'s polynomial; at a good prime the curve is a hole with complex horizons the inversion exchanges; abc is fixed by the swap; Beal empties Szpiro\'s line of perfect powers, and the cold hole is the inversion\'s fixed point.',
      ['RH.SheetSwap.curves_isogenous', 'RH.FreyStitch.legendreCurve_eq_freyAB', 'RH.InversionPath.frey_is_sheet_quotient',
+      'RH.InversionPath.frey_ss_iff_time_torus', 'RH.InversionPath.ss_cells_are_frey',
       'RH.InversionPath.abc_triple_step_167', 'RH.FreyStitch.freyAB_matter', 'RH.InversionPath.frey_hole_inversion',
       'RH.InversionPath.abc_height_inv', 'RH.FreyStitch.abc_iff_freySzpiro', 'RH.BealBridge.beal_on_shtuka',
       'RH.InversionPath.cold_kerr_fixed_point', 'RH.QueensKerr.triple_solution_iff']),
@@ -113,6 +114,12 @@ LINKS = [
     ('arith', 'rapidity', 'Frey angles', 'The Frobenius angles of one Frey curve at distinct good ordinary primes are linearly independent with π over ℚ, and algebraically independent under OpenAI\'s logarithm statement: the transcendence statements read on the curve of a + b = c.',
      ['RH.PhaseIndependence.heckeAngles_linearIndependent', 'RH.InversionPath.frey_angles_linearIndependent',
       'RH.InversionPath.frey_angles_of_logIndependence']),
+    ('zeta', 'inv', 'degree 25: X ↦ 1/X', 'The local factors of the degree-25 function in the Selberg class with zeros off the line are fixed up to sign by X ↦ 1/X. The generic one, 1 − X²⁵, carries the fifth roots of unity: two Hecke quadratics at q = 1 whose traces −φ and 1/φ satisfy λ² + λ − 1, the quadratic of T₂ on the golden plane at 167 and of the E₈ fold C⁶ + C⁻⁶ (the Elser–Sloane quasicrystal); C⁶ is a root of the local factor; the golden quadratics divide 1 − X^d exactly when 5 divides d. The paper\'s own inequalities also hold at degrees 27, 29, 31: the fold is in the factor, it is not what moves the zeros. On Turok\'s modulus the root of unity e^{2πi/n} is the ladder value 4cos²(π/n), φ² at n = 5.',
+     ['SelbergZeros.Paper.degree25_counterexample', 'SelbergZeros.P_reciprocal', 'RH.InversionPath.selberg_generic_factor',
+      'RH.Connect.BrandtGolden.brandt_golden_poly_gold1', 'RH.Connect.E8Arithmetic.goldE8_golden_conceptual',
+      'RH.Connect.E8Arithmetic.golden_of_cyclotomic_five', 'RH.InversionPath.fold_of_golden_root',
+      'RH.InversionPath.e8_fold_in_local_factor', 'RH.InversionPath.golden_divides_iff',
+      'RH.InversionPath.turokX_root_of_unity', 'RH.InversionPath.turokX_fifth', 'RH.InversionPath.degree25_golden']),
 ]
 
 # statements built in the tree after the last regeneration of dag/graph.jsonl: name -> module. Each is checked in its
@@ -125,11 +132,14 @@ SINCE_GRAPH = {n: 'Vendor.Whole.Dec24.InversionPath.' + m for m, ns in {
     'Path': ['turok_rung', 'inversion_path'],
     'ArithJoin': ['frey_is_sheet_quotient', 'abc_triple_step_167', 'frey_hole_inversion', 'abc_height_inv', 'cold_kerr_fixed_point',
                   'prime_touch_inversion', 'golden_inversion', 'frey_angles_linearIndependent', 'frey_angles_of_logIndependence'],
+    'EveryLevel': ['sheet_swap_ss_iff', 'frey_ss_iff_time_torus', 'ss_cells_are_frey'],
+    'Degree25': ['selberg_generic_factor', 'golden_divides_iff', 'turokX_root_of_unity', 'turokX_fifth', 'degree25_golden',
+                 'fold_of_golden_root', 'e8_fold_in_local_factor'],
 }.items() for n in ('RH.InversionPath.' + x for x in ns)}
 SINCE_GRAPH['RH.QueensKerr.triple_solution_iff'] = 'Vendor.Whole.Dec23.QueensKerr.HoleTriple'
 
 LABEL_T = {('codes', 'quad'): 0.2, ('cosmos', 'zeta'): 0.3, ('cosmos', 'inv'): 0.3, ('inv', 'holes'): 0.75, ('inv', 'shtuka'): 0.7,
-           ('arith', 'inv'): 0.12, ('arith', 'rapidity'): 0.25}   # where along a link its label sits, when the middle is taken
+           ('arith', 'inv'): 0.12, ('arith', 'rapidity'): 0.25, ('zeta', 'inv'): 0.2}   # where along a link its label sits, when the middle is taken
 
 HUBS = {'quad': ('The Hecke quadratic', 'X² − λX + q'), 'rapidity': ('The rapidity', 'η = ½ log q'), 'table': ('The table', 'PGL₂(ℤ)\\ℍ'),
         'inv': ('The inversion', 'u ↦ u⁻¹')}
@@ -230,7 +240,8 @@ code{font-family:var(--mono);font-size:12px} .ok{color:#2f7d4f} .bad{color:var(-
   orbit. <b>The table</b> <span class="mono">PGL₂(ℤ)\ℍ</span>: the billiard near a singularity, where the Hecke wave lives and where every hole
   sits as a torus. <b>The inversion</b> <span class="mono">u ↦ u⁻¹</span>: Turok's sheet swap, the exchange of a hole's two horizons, the
   Frobenius swap, the bit of the codes and the twist that makes Golay; its links are the path from the sheet swap to the codes,
-  and, on the modulus, to the Frey curve of a + b = c, abc, Beal and the phases the transcendence statements are about.
+  and, on the modulus, to the Frey curve of a + b = c, abc, Beal, the phases the transcendence statements are about and the
+  local factor of the degree-25 function in the Selberg class.
   ζ and its L-functions are where the lines land. Hover a link for the Lean statements that make it; click an area to open
   its page.</p>
   <svg id="map-svg" viewBox="0 0 1000 670"></svg>

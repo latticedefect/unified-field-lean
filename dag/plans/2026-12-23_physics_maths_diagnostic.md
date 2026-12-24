@@ -182,9 +182,24 @@ there: `RH.SheetSwap.curves_isogenous` makes the sheet-swap quotient Legendre's 
 `inversion_path` now has these as conjuncts, with `abc_iff_freySzpiro`, `freySzpiro`, `beal_on_shtuka`,
 `triple_solution_iff`, `prime_touches_real_of_piPrimeLogs` and `phi_rpow_e_of_schanuel`.
 
-**Still lacking.** The Frey curve as a cell at a general supersingular prime (the step is proved at 167 only); OpenAI's
-Schanuel as a theorem here, which would remove the hypothesis from every door above; a statement of Beal on the modulus
-beyond the tree's `beal_on_shtuka`; and J7 to J11.
+**Every level** (Tom: "I thought we had the frey curve 167 is just one level"). The tree had it, in the FLT tree's
+theorems, which are not statements of `dag/graph.jsonl`: a root of the modular polynomial's fibre at a supersingular `j`
+is supersingular, at every characteristic, and at level 2 that polynomial is the explicit one. Joined in
+`EveryLevel.lean`: `sheet_swap_ss_iff` (J3 with no level), `frey_ss_iff_time_torus`, `ss_cells_are_frey` (the
+supersingular cells of every odd prime are Frey curves at the roots of Deuring's polynomial). My earlier line here, that
+the step was proved at 167 only, was wrong.
+
+**Degree 25** (Tom: "there is something werid with degree 25 and every 5 after", "this is the e8 quasicrstyal the
+noding"). `Degree25.lean`: the generic local factor `1 − X²⁵` of the Selberg-class counterexample carries the fifth roots
+of unity, two Hecke quadratics at `q = 1` whose traces `−φ`, `1/φ` are the roots of `λ² + λ − 1`; that is the quadratic of
+the `E8` fold `G = C⁶ + C²⁴` (the Elser–Sloane quasicrystal's fivefold symmetry) and of `T₂` on the golden plane at 167,
+and `C⁶` is itself a root of the local factor. The golden quadratics divide `1 − X^d` exactly when `5 ∣ d`. Checked, and
+negative: the paper's own five is not forced by this; its inequalities hold at degrees 27, 29, 31
+(`intake/raw/plans_2026-12-24/inversion_path/NOTES.md`).
+
+**Still lacking.** The multiplicity of the sheet step and the Frobenius swap at a general level; the paper's nodes
+against a cut-and-project set; OpenAI's Schanuel as a theorem here, which would remove the hypothesis from every door
+above; a statement of Beal on the modulus beyond the tree's `beal_on_shtuka`; and J7 to J11.
 
 ## 1. What the dag is, as one object
 

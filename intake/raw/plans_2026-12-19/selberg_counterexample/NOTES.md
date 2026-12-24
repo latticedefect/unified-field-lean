@@ -145,6 +145,35 @@ axioms. This is §3's first claim only.
 By hand, the exponents of Proposition 5.2 at `σ = 11/20`: `25 − 50σ = −5/2`, `10 − 25σ = −15/4`, `43 − 84σ = −16/5`; and
 `9 − 16s = ±1/5` at the two sides. They are as printed.
 
+## The fives, and the local factor on the inversion path (2026-12-24)
+
+Tom, 2026-12-24: "there is something werid with degree 25 and every 5 after.. might be linked here" (the link again, in
+the inversion-path session). Quick test `scratch/fives.py`, `fives.out` (not a receipt), my reading of the paper's
+inequalities with its numbers as functions of the degree `d`, the interval exponent `1 − 1/k` and the weight `w`:
+
+- `k = 5` is the first `k` with `1 − 1/k > ¾`, and `¾` is what Lemma 6.1's second difference needs once the line is moved
+  to any `σ > ½` (`2θ > 1 + σ`);
+- Lemma 2.1 is uniform in the radius at `w = 3d/5` and converges for `d > 15`;
+- with `w` an integer the degrees are 20, 25, 30, 35, …; with `d` odd 25, 35, 45, …; with the block `N⁹` primes above
+  `N¹⁶` (`16 < d < 32`) only 25.
+
+This corrects the earlier line above ("the weight `w` must satisfy `(d+3)/2 < w < d`, so `d > 3`"): with the paper's
+uniform weight the bound is `d > 3k`, `15` at `k = 5`; `d > 3` is the limit `k → ∞`.
+
+In Lean, `Vendor/Whole/Dec24/InversionPath/Degree25.lean` (`RH.InversionPath`): `selberg_generic_factor` (`P 0 X` is
+`(1 − X)` times the two golden quadratics `X² + φX + 1`, `X² − φ⁻¹X + 1` times `X²⁰ + X¹⁵ + X¹⁰ + X⁵ + 1`),
+`golden_trace_poly` (their traces are the roots of `λ² + λ − 1`, the quadratic `brandt167` satisfies on the golden plane),
+`golden_divides_iff` (they divide `1 − X^d` exactly when `5 ∣ d`), `turokX_root_of_unity` (a root of unity `e^{2πi/n}`,
+as Turok's modulus, has `x = ladderS n`), `fold_of_golden_root` and `e8_fold_in_local_factor` (the order-5 part `C⁶` of
+the `E8` Coxeter element is a root of `P 0` and folds to the same `λ² + λ − 1`, by the tree's
+`golden_of_cyclotomic_five`), `degree25_golden`. Notes: `../../plans_2026-12-24/inversion_path/NOTES.md`.
+
+Checked the same day (Tom: "can you fucking check?"): is the paper's five forced by that fold? No. `fives.py`, second
+part, evaluates every exponent inequality of the paper at `(d, w)`: all hold at `(25, 15)`, `(26, 15)`, `(27, 16)`,
+`(29, 17)`, `(30, 18)`, `(31, 18)`, and `1 − X^d` has a fifth root of unity only at 25 and 30. The Lean in the tree
+names no root of unity, cyclotomic polynomial or `√5` (grep count 0). Below 25 the only failure is the printed constant
+`2⁻¹³`.
+
 ## Not read, not checked
 
 - The proof part of their Lean, line by line (the kernel has; I have not), and the other three Zenodo files.

@@ -1655,4 +1655,6 @@ Vendor.Whole.Dec24.InversionPath.SheetStep	Vendor/Whole/Dec24/InversionPath/Shee
 Vendor.Whole.Dec24.InversionPath.CodeJoin	Vendor/Whole/Dec24/InversionPath/CodeJoin.lean		.			
 Vendor.Whole.Dec24.InversionPath.TwistJoin	Vendor/Whole/Dec24/InversionPath/TwistJoin.lean		.			
 Vendor.Whole.Dec24.InversionPath.ArithJoin	Vendor/Whole/Dec24/InversionPath/ArithJoin.lean		.			
+Vendor.Whole.Dec24.InversionPath.EveryLevel	Vendor/Whole/Dec24/InversionPath/EveryLevel.lean		.			
+Vendor.Whole.Dec24.InversionPath.Degree25	Vendor/Whole/Dec24/InversionPath/Degree25.lean		.			
 Vendor.Whole.Dec24.InversionPath.Path	Vendor/Whole/Dec24/InversionPath/Path.lean		.			

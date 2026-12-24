@@ -1,0 +1,36 @@
+C3: theta = 1 - 1/k > 3/4 first holds at k = 5 (k = 4 gives exactly 3/4)
+
+k   theta  w/d    degrees d <= 60 with C0-C2 (some block a/b existing), then with E1, then with E1 and E2
+4   3/4    5/8    d > 12: 13..60 | [16, 24, 32, 40, 48, 56] | []   (fails C3)
+5   4/5    3/5    d > 15: 16..60 | [20, 25, 30, 35, 40, 45, 50, 55, 60] | [25, 35, 45, 55]
+6   5/6    7/12    d > 18: 19..60 | [24, 36, 48, 60] | []
+7   6/7    4/7    d > 21: 22..60 | [28, 35, 42, 49, 56] | [35, 49]
+8   7/8    9/16    d > 24: 25..60 | [32, 48] | []
+
+the paper's block a, b = 9, 16 at k = 5: C4 1/2 < 9/16 < 3/5: True ; C5, C6 16 < d < 32; a < b theta: True
+degrees with 16 < d < 32, w = 3d/5 an integer, C1: [20, 25, 30] ; odd among them: [25]
+
+the paper's exponents as functions of d at k = 5, at d = 25, 30, 35:
+  d = 25: w = 15, n^(-w/d) = n^(-3/5), Lemma 2.1 norm N^(-(2w - d)) = N^(-5), (d - 2) w/d = 69/5 (the weight of p^(d-1) over p), sum_p p^(-15), gamma factor Gamma(25/2 s)
+  d = 30: w = 18, n^(-w/d) = n^(-3/5), Lemma 2.1 norm N^(-(2w - d)) = N^(-6), (d - 2) w/d = 84/5 (the weight of p^(d-1) over p), sum_p p^(-18), gamma factor Gamma(15 s)
+  d = 35: w = 21, n^(-w/d) = n^(-3/5), Lemma 2.1 norm N^(-(2w - d)) = N^(-7), (d - 2) w/d = 99/5 (the weight of p^(d-1) over p), sum_p p^(-21), gamma factor Gamma(35/2 s)
+
+every exponent inequality at k = 5, block 9/16, box [11/20, 23/40]:
+  d    w      5|d   w integer  d odd   result
+  25   15     True  True       True    all hold
+  27   16     False True       True    all hold
+  29   17     False True       True    all hold
+  31   18     False True       True    all hold
+  23   69/5   False False      True    fails: S3 p^(d-1) weight
+  21   63/5   False False      True    fails: S3 p^(d-1) weight
+  17   51/5   False False      True    fails: S3 p^(d-1) weight
+  24   14     False True       False   fails: S3 p^(d-1) weight
+  26   15     False True       False   all hold
+  28   16     False True       False   fails: L5.1 d*sigma < w
+  30   18     True  True       False   all hold
+  20   12     True  True       False   fails: S3 p^(d-1) weight
+  35   21     True  True       True    fails: P5.2 pq > Y
+  16   9      False True       False   fails: L2.1 integral, r>=R; S3 ||v|| -> 0; S3 p^(d-1) weight; L5.1 d*sigma < w; P5.2 block below Y; P5.2 tails
+  15   9      True  True       True    fails: L2.1 integral, r>=R; S3 p^(d-1) weight; P5.2 block below Y; P5.2 tails
+
+sanity, the paper's printed exponents at d = 25, w = 15: 25 - 50*(11/20) = -5/2 ; 10 - 25*(11/20) = -15/4 ; 43 - 84*(11/20) = -16/5

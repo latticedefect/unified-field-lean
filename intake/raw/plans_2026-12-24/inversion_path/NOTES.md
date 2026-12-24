@@ -2,7 +2,9 @@
 
 Tom, 2026-12-24: "Write joins and hub / J1 to J6, the path theorem, then the inversion hub on the overview page". Then,
 on seeing the hub: "why isn;t beal, and abc schenel intergrated into any of this we did a ton of work on that", "please
-don't tell me its in temp and have been lost".
+don't tell me its in temp and have been lost". Then: "I thought we had the frey curve 167 is just one level its nice because
+we see the naked sqrt5 frobieus, also you should check this out.. there is something werid with degree 25 and every 5
+after.. might be linked here", with the link `https://hexagonmath.org/2612.03876v1`.
 
 The joins J1 to J11 are the ones listed in `dag/plans/2026-12-23_physics_maths_diagnostic.md` §0.1. This folder writes J1
 to J6, the theorem that states the path, and the joins that put the abc, Frey, Beal and Schanuel work on the same path.
@@ -18,12 +20,15 @@ to J6, the theorem that states the path, and the joins that put the abc, Frey, B
 | `CodeJoin.lean` | 2 | J5 |
 | `TwistJoin.lean` | 22, 3 defs | J6 |
 | `ArithJoin.lean` | 18, 2 defs, 1 instance | Frey, abc, Beal, the phases |
+| `EveryLevel.lean` | 6 | the sheet swap and the Frey curve at every odd prime |
+| `Degree25.lean` | 21 | the degree-25 local factor, the fifth roots of unity, the `E8` fold, the golden plane at 167 |
 | `Path.lean` | 2 | `turok_rung`, `inversion_path` |
 
 Each built with `lake build Vendor.Whole.Dec24.InversionPath.<File>` under the memory guard
-(`intake/raw/plans_2026-12-23/alpoge_zeros_port/tools/sysguard.sh`, lowest available memory 10.9 GB). `Axioms.lean` here
-prints 43 of the 61 theorems (`axioms.out`): 41 on `[propext, Classical.choice, Quot.sound]`, `toF8_bijective` on
-`[propext]`, `frey_swap` on `[propext, Quot.sound]`. No `sorry`, no `native_decide`; the finite checks are
+(`intake/raw/plans_2026-12-23/alpoge_zeros_port/tools/sysguard.sh`, lowest available memory 10.0 GB; the rules' `admit.sh`
+is not at the path they give). `Axioms.lean` here prints 70 of the 88 theorems (`axioms.out`): 65 on
+`[propext, Classical.choice, Quot.sound]`, `toF8_bijective` on `[propext]`, and `frey_swap`, `phi2_symm`,
+`weight_integral_dvd`, `degree25_unique` on `[propext, Quot.sound]`. No `sorry`, no `native_decide`; the finite checks are
 `decide +kernel`.
 
 ## J1 to J6
@@ -105,9 +110,108 @@ modulus, and `RH.FreyStitch.legendreCurve_eq_freyAB` says Legendre's curve at `t
   algebraically independent under `OAILogIndependence`. `RH.FreyStitch.apOfModel_freyAB_dvd_iff` says `p ∣ a_p` exactly
   at the zeros of Deuring's polynomial, so the excluded primes are the supersingular ones.
 
+## Every level (`EveryLevel.lean`)
+
+Tom: "I thought we had the frey curve 167 is just one level". The tree had it; the two halves were not joined. In the
+FLT tree: `ModularCurve.mem_ssJSet_of_mem_roots_fibrePoly` (algebraically closed `κ` of characteristic `q`, a prime
+`ℓ ≠ q`, any `ModularPolynomialData ℓ`: a root of the fibre at a supersingular `j` is supersingular),
+`ModularPolynomialData.phi_eq_phiTwo` (at `ℓ = 2` the polynomial is the explicit `phiTwo`),
+`exists_modularPolynomialData_evalSymm`, `ssJSet_eq_ssJSetHasse`, `ssJSetHasse_eq_image_legendreJ`. None of them is in
+`dag/graph.jsonl` (the FLT tree's theorems are not statements of the graph), which is how I missed them when I wrote
+that the step was proved at 167 only.
+
+- `fibrePoly_phiTwo_eval`: `(fibrePoly phiTwo j).eval y = RH.SheetSwap.phi2 j y`. The two forms of `Φ₂` in the tree are one.
+- `ss_of_phi2`, `sheet_swap_ss_iff`: in characteristic `q ≠ 2`, `jSn x ∈ ssJSet q K ↔ jTurok x ∈ ssJSet q K` for `x ≠ 4`.
+  This is J3 with no level.
+- `frey_ss_iff_time_torus`: the Frey curve of `A, B` is supersingular exactly when the time torus at `−B/A` is.
+- `ss_cells_are_frey`: `ssJSet q K` is the set of `c₄³/Δ` of the Frey curves `E_{1,−t}` at the roots `t` of
+  `Polynomial.deuringPolynomial q`. Every cell of every level is a Frey curve.
+
+167 is then one level, the one where the tree also has the fifteen cells, the Brandt matrix, the Frobenius swap and the
+golden plane listed (`RH.SupersingularJ`, `RH.Connect.BrandtGolden`).
+
+## Degree 25 and the fives (`Degree25.lean`)
+
+The paper is the one the record read on 2026-12-19 (`../../plans_2026-12-19/selberg_counterexample/NOTES.md`): A.
+Henriksson, hexagon:2612.03876v1, a degree-25 function in the Selberg class with zeros off the line; its Lean is in the
+tree (`Vendor.Whole.Dec19.SelbergCounterexample.SelbergZerosFull`, namespace `SelbergZeros`). Read again here, the PDF
+end to end. The paper gives no reason for 25 and has no `√5`.
+
+Where its fives come from (my reading of its inequalities; quick test
+`../../plans_2026-12-19/selberg_counterexample/scratch/fives.py`, `fives.out`, not a receipt):
+
+- Lemma 6.1 proves primes in `(x, x + x^θ]` when `ζ` has no zero right of `½`, by a second difference `h²/4` against an
+  error `x^{1+σ}` with `σ > ½`. So `θ > ¾`, and the first `1 − 1/k` past `¾` is `4/5`: `k = 5`.
+- Lemma 2.1's bound is uniform in the radius when the weight is `w = d(1 + 1/k)/2 = 3d/5`; it converges when
+  `w > (d + 3)/2`, that is `d > 15`. Every other five (`n^{−3/5}`, `r^{−15}`, `N^{−5}`, `p^{−69/5}`, `N^{64/5}`) is `k` or `w`.
+- With `w` an integer the degrees are the multiples of 5 above 15: 20, 25, 30, 35, …; with odd dimension, where the
+  sphere's Fourier transform has a polynomial amplitude, 25, 35, 45, …; with the paper's block (`N⁹` primes above `N¹⁶`,
+  which needs `16 < d < 32`), 25 alone. That is "degree 25 and every 5 after" as the paper's own bookkeeping gives it.
+
+What is proved here, on the local factor (`SelbergZeros.P t X = 1 − tX − X²⁴(X − t)`):
+
+- `selberg_generic_factor`: `P 0 X = (1 − X)(X² + φX + 1)(X² − φ⁻¹X + 1)(X²⁰ + X¹⁵ + X¹⁰ + X⁵ + 1)` (`phi5_golden`). The
+  generic local factor carries the fifth roots of unity, two Hecke quadratics `X² − λX + 1` with `λ = −φ` and `λ = φ⁻¹`.
+- `golden_trace_poly`: both `λ` are roots of `λ² + λ − 1`. `RH.Connect.BrandtGolden.brandt_golden_poly_gold1_vendored`,
+  `…gold2_vendored`: `brandt167² + brandt167 − 1` kills both golden vectors. The same quadratic, at `q = 1` in the local
+  factor and as the Hecke operator `T₂` on the golden plane at 167.
+- `golden_root_pow`, `golden_divides_iff`: the two golden quadratics divide `1 − X^d` exactly when `5 ∣ d`.
+- `turokX_exp`, `turokX_root_of_unity`, `turokX_fifth`: Turok's `x` at the modulus `e^{2iθ}` is `4cos²θ`; at `e^{2πi/n}` it
+  is `RH.HornWick.Cusp.ladderS n`; at a fifth root of unity it is `φ²`. So the roots of the degree-25 local factor, read
+  as moduli of the two-sheeted universe, are finite-order points of the ladder, and its fifth roots of unity are the
+  golden rung.
+- `SelbergZeros.P_reciprocal` (theirs): `X²⁵ P t (1/X) = −P t X`. Every local factor's roots are closed under the inversion.
+- `golden_frobenius_family`: `(X² + φX + q)(X² − φ⁻¹X + q) = X⁴ + X³ + (2q − 1)X² + qX + q²`: the fifth cyclotomic
+  polynomial at `q = 1`, the golden plane's two Hecke quadratics at `q = 2`.
+- `degree25_golden`: the conjunction.
+
+**The `E8` quasicrystal** (Tom: "this is the e8 quasicrstyal the noding"). The tree has the fold: `Vendor/Nov01/E8Fold.lean`
+(Tom there: "so order 5 is when the e8 nodes bunch together"), `Vendor/Nov01/E8Arithmetic.lean`,
+`Vendor/Whole/Nov18/H4Fold/H4Fold.lean`. With `C` the Coxeter element of `E8`, of order 30: `C⁶` has order 5 and
+`1 + C⁶ + C¹² + C¹⁸ + C²⁴ = 0`; `G = C⁶ + C²⁴` has `G² + G − 1 = 0`; its `1/φ` and `−φ` eigenspaces are the two 4-spaces of
+the Elser–Sloane cut-and-project; the roots fall into 48 pentagons; `C = C²⁵ · C⁶`, the order-6 part times the order-5
+part. Joined here:
+
+- `fold_of_golden_root`: a root `X` of `X⁴ + X³ + X² + X + 1` is a root of `P 0`, and `λ = X + X⁴` has `λ² + λ − 1 = 0` and
+  `X² − λX + 1 = 0`. The middle statement is `RH.Connect.E8Arithmetic.golden_of_cyclotomic_five_vendored`, the lemma
+  that folds the Coxeter element, applied to `X`.
+- `e8_fold_in_local_factor`: `1 − (C⁶)²⁵ = 0` (the order-5 part of the Coxeter element is a root of the degree-25 local
+  factor), `C = C²⁵ · C⁶`, `Φ₅(C⁶) = 0`, `G = C⁶ + C²⁴`, `G² + G − 1 = 0`.
+
+So the same order-5 object, `Φ₅` folded to `λ² + λ − 1`, is in three places as proved statements: the `E8` Coxeter
+element (the quasicrystal's fivefold symmetry), the generic local factor of the degree-25 function, and `T₂` on the
+golden plane at 167.
+
+**Is the paper's five forced by it? Checked: no.**
+
+- Their Lean has no root of unity, cyclotomic polynomial, `√5` or golden ratio: `grep -ciE
+  'rootsOfUnity|IsPrimitiveRoot|cyclotomic|goldenRatio|sqrt 5|√5'` on `SelbergZerosFull.lean` gives 0. The proof uses of
+  the local factor only that its roots have modulus one and that the `X`-coefficient of `1/P_t` is `t`.
+- `fives.py`, second part: every exponent inequality of the paper as a function of `(d, w)`, at its `k = 5`, block and
+  box. All hold at `(25, 15)`, `(26, 15)`, `(27, 16)`, `(29, 17)`, `(30, 18)`, `(31, 18)`. Below 25 the only failure is
+  the printed constant `δ = 2⁻¹³` (`(d − 2)w/d ≥ 13`), which has slack; `28` fails `dσ < w` at the right edge of the box;
+  from 32 the block `N¹⁶` fails `pq > Y`. The paper's printed exponents `−5/2`, `−15/4`, `−16/5` are reproduced at
+  `(25, 15)`.
+- So by the paper's own inequalities the construction runs at degrees 27, 29, 31, whose generic local factor `1 − X^d`
+  has no fifth root of unity (`golden_divides_iff`). The fold is in the degree-25 factor; it is not what makes the zeros
+  leave the line.
+- In Lean, the arithmetic: `first_exponent` (`3/4 < 1 − 1/k ⟺ 5 ≤ k`), `weight_window` (`w = d(k+1)/(2k)` exceeds
+  `(d+3)/2` iff `d > 3k`), `weight_integral_dvd` and `integral_weight_carries_roots` (an integer uniform weight forces
+  `k ∣ d`, and then the primitive `k`-th roots of unity are roots of `1 − X^d`), `degree25_least` (25 is the least odd
+  degree with an integer weight in `((d+3)/2, 3d/5]`), `degree25_unique`. These are statements about the numbers; that
+  they are the paper's numbers is my reading of its Lemmas 2.1, 2.2, 5.1, 6.1 and Proposition 5.2.
+
+What this says for the record: a function can carry the quasicrystal's golden local factor at almost every prime, with
+unit-circle roots and a functional equation, and have zeros off the line. The golden plane at 167 has the same quadratic
+with the Hecke algebra around it. No statement here derives the degree-25 function from level 167 or from `E8`.
+
+Not done: the paper's measure (radial on `ℝ²⁵`, equal to its Fourier transform, nodes `n^{1/25}/N²`) compared with the
+tree's `E8` shells or with a cut-and-project set. Its nodes below `Y` are the radii `k/N²` and `p^{1/25}k/N²`; no golden
+number occurs among them, and I have no statement that they are a model set.
+
 ## The path theorem
 
-`RH.InversionPath.inversion_path` (`Path.lean`) is one conjunction of 33 statements, each the type of a theorem of the
+`RH.InversionPath.inversion_path` (`Path.lean`) is one conjunction of 38 statements, each the type of a theorem of the
 tree (`type_of%`), in the order of the path: `turok_hecke` over `ℝ`; J2; `turok_rung` (the rung `D` is Turok's universe
 `(λ, κ, r) = (1, D/3, D − 1)` with turning points `1` and `D − 1`); J3 and its two instances; J1; J4; J5;
 `walsh_walsh_frob`; `frob_inversion_doubles`; `RH.CodeDescent.units_tower`, `latDet_eq_one_iff`;
@@ -116,7 +220,8 @@ tree (`type_of%`), in the order of the path: `turok_hecke` over `ℝ`; J2; `turo
 `RH.FreyStitch.abc_iff_freySzpiro`, `freySzpiro`, `RH.BealBridge.beal_on_shtuka`, `cold_kerr_fixed_point`,
 `RH.QueensKerr.triple_solution_iff`, `prime_touch_inversion`,
 `RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs`, `frey_angles_linearIndependent`,
-`frey_angles_of_logIndependence`, `RH.PhaseIndependence.phi_rpow_e_of_schanuel`. Three of the conjuncts are implications
+`frey_angles_of_logIndependence`, `RH.PhaseIndependence.phi_rpow_e_of_schanuel`, `sheet_swap_ss_iff`,
+`frey_ss_iff_time_torus`, `ss_cells_are_frey`, `turokX_root_of_unity`, `degree25_golden` (itself ten statements). Three of the conjuncts are implications
 from OpenAI's statements (`OAIPiPrimeLogs`, `OAILogIndependence`, `OAISchanuel`); the theorem assumes none of them.
 
 It is a conjunction: it places the statements on shared objects (one hole, one code, one modulus, one inversion) and
@@ -124,11 +229,11 @@ does not derive one from the next. The joins themselves are the theorems that co
 
 ## The overview page
 
-`scripts/overviewview.py`, `dag/viewer/overview.html`: a fourth hub, the inversion `u ↦ u⁻¹`, with eight links (the
-billiard, the holes, the codes, the Brandt graphs, the Hecke quadratic, the rapidity, the arithmetic box, and the
-arithmetic box to the rapidity). `RH.PhaseIndependence` is now in the rapidity's area. Statements built after the last
+`scripts/overviewview.py`, `dag/viewer/overview.html`: a fourth hub, the inversion `u ↦ u⁻¹`, with nine links (the
+billiard, the holes, the codes, the Brandt graphs, the Hecke quadratic, the rapidity, the arithmetic box, ζ through the
+degree-25 local factor, and the arithmetic box to the rapidity). `RH.PhaseIndependence` is now in the rapidity's area. Statements built after the last
 regeneration of `dag/graph.jsonl` are listed in `SINCE_GRAPH` and checked in their module's source; the page marks them
-"built after the statement graph". 30 links on 95 statements. `dag/viewer/index.html` and the statement graph carry the
+"built after the statement graph". 31 links on 106 statements. `dag/viewer/index.html` and the statement graph carry the
 new theorems at the next regeneration of `dag/graph.jsonl`.
 
 ## Not done
@@ -136,8 +241,11 @@ new theorems at the next regeneration of `dag/graph.jsonl`.
 - J7 (Hasse for the twist at every `n` from `WeilConjectures.hasse_elliptic_curve`), J8 (the theta map as functions),
   J9 (the rootless rank-24 lattice as the tree's Leech lattice), J10 (the code tensor inside OpenAI's comparison), J11 (a
   model of Turok's field on the fifteen cells).
-- The Frey curve of a general triple as a cell at a general supersingular prime: `frey_is_sheet_quotient` is over any
-  field, `sheet_swap_brandt_step` is at 167 only (the general statement needs the supersingular `j`'s of the level).
+- The multiplicity of the step at a general level: `sheet_swap_ss_iff` says the quotient is a cell, `sheet_swap_brandt_step`
+  at 167 also gives the entry of the Brandt matrix. The FLT tree's `ssJSet` is over an algebraically closed field, so the
+  cells over `𝔽_{q²}` and the Frobenius swap on them are not in this statement.
+- For an integer triple, `q ∣ deuring` (`RH.FreyStitch.freyAB_hasse_eq_zero_iff`, over `𝔽_q`) joined to
+  `(freyAB A B).j ∈ ssJSet q K` over the closure: it needs the Hasse invariant under base change.
 - The other four of the six anharmonic substitutions of the modulus, and the triple `3 + 125 = 128` at 167.
 - OpenAI's Schanuel as a theorem of the tree: it would turn `frey_angles_of_logIndependence`, `prime_touches_*` and
   `phi_rpow_e_of_schanuel` from doors into statements with no hypothesis.
