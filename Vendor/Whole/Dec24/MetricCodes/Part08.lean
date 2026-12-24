@@ -5827,13 +5827,21 @@ theorem weightedExteriorActionCoboundary_degreeZero_active_coe
               PolynomialSpace r n) := by
   classical
   rw [weightedExteriorActionCoboundary_apply_erase_coe]
-  simp only [activeAdmissibleRootWedge_val, Finset.mem_singleton]
-  simp only [Finset.sum_dite_eq', Finset.mem_univ, if_true]
+  -- PORT: at this pin the source's two steps `simp only [activeAdmissibleRootWedge_val, Finset.mem_singleton]`,
+  -- `simp only [Finset.sum_dite_eq', Finset.mem_univ, if_true]` leave the membership as `α_1 ∈ {↑α}` and then make no
+  -- progress; the sum is reduced to its one term by `Finset.sum_eq_single` and `dif_pos` instead.
+  rw [Finset.sum_eq_single (α.val)
+    (fun b _ hb => dif_neg (by simpa [activeAdmissibleRootWedge_val] using hb))
+    (fun h => absurd (Finset.mem_univ _) h)]
+  rw [dif_pos (show α.val ∈ (activeAdmissibleRootWedge lam α).val.val from Finset.mem_singleton_self _)]
   have hadm : ∀ i, 0 ≤ signedRootWeight lam
       (({α.val} : Finset (PositiveRoot r)).erase α.val) i := by
     intro i
     simp [signedRootWeight]
-  simp only [dif_pos hadm]
+  -- PORT: `simp only [dif_pos hadm]` of the source, with the condition written as the goal has it at this pin.
+  rw [dif_pos (show ∀ i, 0 ≤ signedRootWeight lam
+      (((activeAdmissibleRootWedge lam α).val.val).erase α.val) i from hadm)]
+  simp only [activeAdmissibleRootWedge_val]
   have hsign : realExteriorRootSign ({α.val} : Finset (PositiveRoot r))
       α.val = 1 := degreeZero_realExteriorRootSign_singleton_metriccodes2_89cbd172 α.val
   rw [hsign, one_smul]
@@ -6200,6 +6208,9 @@ theorem reversedWeylPolynomial_eq_sum (r : ℕ) :
           (Equiv.Perm.sign σ : ℤ) := by
   classical
   unfold reversedWeylPolynomial
+  -- PORT: at this pin `rw` does not see a function as a matrix; the next line names it with `Matrix.of`.
+  change Matrix.det (Matrix.of fun i j : Fin (r + 1) =>
+    (MvPolynomial.X i : MvPolynomial (Fin (r + 1)) ℤ) ^ (r - (j : ℕ))) = _
   rw [← Matrix.det_transpose, Matrix.det_apply']
   apply Finset.sum_congr rfl
   intro σ _
@@ -6415,6 +6426,17 @@ theorem coeff_ambientBinomialPolynomial_mul_det_separable
         orthogonalCompleteSymmetricCoefficient n
           ((m i : ℤ) - (b i j : ℤ))) := by
   classical
+  -- PORT: at this pin `rw` does not see a function as a matrix; the next lines name the two with `Matrix.of`.
+  change MvPolynomial.coeff m
+      (ambientBinomialPolynomial (r := r) n B *
+        Matrix.det (Matrix.of fun i j : Fin (r + 1) =>
+          (MvPolynomial.X i : MvPolynomial (Fin (r + 1)) ℤ) ^ a i j -
+            (MvPolynomial.X i : MvPolynomial (Fin (r + 1)) ℤ) ^ b i j)) =
+    Matrix.det (Matrix.of fun i j : Fin (r + 1) =>
+      orthogonalCompleteSymmetricCoefficient n
+        ((m i : ℤ) - (a i j : ℤ)) -
+      orthogonalCompleteSymmetricCoefficient n
+        ((m i : ℤ) - (b i j : ℤ)))
   rw [← Matrix.det_transpose, Matrix.det_apply',
     Finset.mul_sum, MvPolynomial.coeff_sum,
     ← Matrix.det_transpose, Matrix.det_apply']
