@@ -8,6 +8,12 @@ namespace w638770
 section
 open NumberField IntermediateField
 
+-- PORT: our synthesis takes `Algebra ℚ (AlgebraicClosure ℚ)` from `DivisionRing.toRatAlgebra`, where Mathlib's instances below are not found; restated at it.
+local instance w_port_isAlg : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
+local instance w_port_isAlgClosure : IsAlgClosure ℚ (AlgebraicClosure ℚ) :=
+  ⟨AlgebraicClosure.isAlgClosed ℚ, w_port_isAlg⟩
+local instance w_port_normal : Normal ℚ (AlgebraicClosure ℚ) := IsAlgClosure.normal ℚ (AlgebraicClosure ℚ)
+
 theorem w145054 {A B : Type} [Field A] [NumberField A] [Field B] [NumberField B] (e : A ≃+* B) (s : ℂ) :
     dedekindZeta A s = dedekindZeta B s := by
   let f : 𝓞 A ≃+* 𝓞 B := RingOfIntegers.mapRingEquiv e
