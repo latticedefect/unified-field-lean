@@ -24,6 +24,8 @@ The hole of a Hecke eigenvalue `λ` at `q`: `M = λ/4`, `a = √q/2`. The rung `
 - `IcosianHecke.lean` (Tom: "Build it"): the Hecke operator at 3 on the icosians, levels 31, 41, 61, with Ramanujan and the gap.
 - `IcosianLevels.lean` (Tom: "Build the Hecke operator at every level"): the operator at 3 built at every level at once, with the gap
   under the bound of Ramanujan at that level.
+- `IcosianCurve.lean` (Tom: "it should be the same thing", "Build the door"): the bound of Ramanujan at every level from a curve
+  over `𝔽₉`, with Weil's theorem from the tree.
 
 In `ErgoMetric` and `HorizonMetric` the metric is the four-dimensional one, and `D` is the rung, which sets the mass `D/4` and spin
 `√(D − 1)/2` of a four-dimensional hole; it is not a spacetime dimension.
@@ -265,6 +267,15 @@ in `scratch/icosian_levels.out` and tables in `scratch/icosian_levels_tables.jso
       - Frobenius `σ` with `σ² − Tσ + q = 0` (Eichler–Shimura);
       - `P(σ) = 0` for a `P` with roots of norm `√q` (Weil, the theorem above);
       - the transfer of `T`'s polynomial relations to the family's counts.
+    - **The door is built** (`IcosianCurve.lean`). `exists_weilPoly` turns `weil_conjectures_curves` into a polynomial for
+      Frobenius: the zeta numerator `Q` (`IsLPoly`) has a monic reverse with roots of norm `√|k|`.
+      `IcoLevel.ramanujan_of_curve` and `IcoLevel.gap_of_curve` then give, at every level, the bound and the gap from a curve
+      over a field of nine elements, with three inputs on an abelian group with `σ` onto and `T`:
+      - `hfrob`: the reverse of the curve's zeta numerator kills `σ`;
+      - `hES`: `σ² − Tσ + 9 = 0`;
+      - `htransfer`: `T`'s integer polynomial relations hold for the level's counts on the mass-zero vectors.
+
+      All on the standard axioms.
     - **Open between them** is Eichler–Shimura at `3` for a Shimura curve over `ℚ(√5)` whose Jacobian carries the level's forms,
       with the icosian classes of the level carried into it (Čerednik–Drinfeld at a second prime `𝔭 ∤ 3𝔫`, Ribet). The cell's
       algebra `(φ − 3, 3φ)` exchanges at `3` itself, which is bad reduction at the Hecke prime. The `ℚ` version of the same chain

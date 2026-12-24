@@ -253,3 +253,7 @@
 'RH.QueensKerr.one_eq_pairM' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.QueensKerr.IcoLevel.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.QueensKerr.IcoLevel.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueensKerr.exists_weilPoly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueensKerr.prime_three_fact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueensKerr.IcoLevel.ramanujan_of_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QueensKerr.IcoLevel.gap_of_curve' depends on axioms: [propext, Classical.choice, Quot.sound]

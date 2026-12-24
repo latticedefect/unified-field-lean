@@ -12,6 +12,7 @@ import Vendor.Whole.Dec23.QueensKerr.HorizonMap
 import Vendor.Whole.Dec23.QueensKerr.CellRotations
 import Vendor.Whole.Dec23.QueensKerr.IcosianHecke
 import Vendor.Whole.Dec23.QueensKerr.IcosianLevels
+import Vendor.Whole.Dec23.QueensKerr.IcosianCurve
 
 #print axioms RH.QueensKerr.sqrt_one_sub_sq
 #print axioms RH.QueensKerr.ergoCurvature_kappa
@@ -280,3 +281,7 @@ import Vendor.Whole.Dec23.QueensKerr.IcosianLevels
 #print axioms RH.QueensKerr.one_eq_pairM
 #print axioms RH.QueensKerr.IcoLevel.prod
 #print axioms RH.QueensKerr.IcoLevel.one
+#print axioms RH.QueensKerr.exists_weilPoly
+#print axioms RH.QueensKerr.prime_three_fact
+#print axioms RH.QueensKerr.IcoLevel.ramanujan_of_curve
+#print axioms RH.QueensKerr.IcoLevel.gap_of_curve
