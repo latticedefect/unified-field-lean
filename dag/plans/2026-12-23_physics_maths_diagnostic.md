@@ -9,7 +9,8 @@ The first version (commit `c276150da`) counted names with regular expressions an
 wording. Tom, 2026-12-24: "why don;t you look closer pleae". This third pass opened the Lean behind each statement the
 diagnosis rests on. What it changed is marked **(Lean)** below: `hconv_iff_rh` has no level in it (§2.1); the half-line is
 derived, not assumed, for the billiard's wave (§2.2); the Kerr reading is stated exactly (§2.3); and the digits of `α` were
-tested against the measured values (§2.4).
+tested against the measured values (§2.4). A fourth pass, after "read and think and look", read the Turok, thesis and
+code material and added §0; it also found that the record had already tested the `α` digits (§2.4).
 
 **Read.** `dag/STATE.md` §0–§10, every line (530 KB). `dag/YM_MAP.md`, every line. `dag/ROUTES.md` §1 and the head of §2.
 `dag/plans/2026-12-23_missing_joins.md` and `2026-12-23_priorities.md`, every line. Lean opened: `KerrOfRH.lean` (the
@@ -22,6 +23,68 @@ invariants, `rhs`, the corner functionals, `route_two`).
 **Not read:** the list at the end.
 
 The section-by-section notes of the reading are the appendix. The diagnosis below cites STATE's own words where it has them.
+
+## 0. How the physics gets here: one inversion, followed link by link
+
+Tom, 2026-12-24: "turoks can you how the fuck did I get here based on the phsyics and its right the codes". Read for this
+section, all in this repository: the letter to Turok and `turok_the_ask.md` (`intake/raw/thesis_other/notes/`),
+`TUROK_READING.md` and `CH4_READING.md` (`plans_2026-12-18/turok_cm_hartnoll_mp/`),
+`hartnoll_turok_packing_bridge_2026-09-06.md`, `plans_2026-12-12/openai_erh/NOTES.md` (the sections on the code chain, the
+doubling and what is under OpenAI's theorem), `plans_2026-12-14/tensor_physics/NOTES.md`, and the headers and statements of
+`CodeTensor`, `DoublingChain`, `FrobTorus`, `CodeDescent`, `Turyn`, `TwistLadder`, `TwoSheets`. The chain below is my
+reconstruction of the path from those; every name is a theorem of the tree unless marked a reading.
+
+The physics starts from one operation, Turok's mirror: `a(−τ) = −a(τ)`, two sheets exchanged, `m ↔ 1/m`. Each step below is
+that same inversion in the next object.
+
+1. **The mirror is one step of the Hecke operator at 2.** `RH.SheetSwap.turok_hecke`: Turok's `m` and `1/m` are the two roots
+   of `X² − (x − 2)X + 1`. `sheet_quotient_isogenous`: the quotient of his time torus by the sheet swap is 2-isogenous to the
+   torus, an edge of `T₂`. His close-to-flat, Einstein static and far-from-flat universes are the over-extremal, extremal
+   and sub-extremal holes (`close_to_flat_iff`, `einstein_static_iff`, `far_from_flat_iff`).
+2. **All the 2-isogenies at once is the one matrix.** `RH.SupersingularJ`: `brandt167` is `T₂` on the fifteen supersingular
+   `j` mod 167, and `frob167` is `j ↦ j¹⁶⁷`. The letter's physics is read off it: the row sum 3 is a Ward identity and the
+   constant vector its massless mode; the energy form has inertia `(8, 7)` with an exact parity
+   (`RH.TurokLetter.inertia_eight_seven`); the Frobenius swap's odd part is exactly the golden plane (`odd_iff_golden`).
+3. **At each prime the same quadratic is a hole, and the mirror is the exchange of its horizons.**
+   `DoublingChain.rung_frobenius`: the doubled horizons of rung `D = p + 1` are the Frobenius pair `{1, p}`;
+   `rung_inversion`: `r ↦ a²/r` exchanges them. `single_hole`: at `D = 2` the hole is extremal, both horizons at `½`.
+4. **One hole is one bit, and holes tensor.** `CodeTensor.hole (a, x) = (−1)^{ax}` is the character table of `ℤ/2`.
+   `code_eq_tpow`: `m` holes are OpenAI's `tpow` of the hole, the code tensor, whose rows are `RM(1, m)`.
+   `walsh_walsh_frob`: at `D = 2^m` the code transform applied twice is multiplication by `1 + p`, the Frobenius trace of
+   that rung. `FrobTorus.frob_inversion_doubles`: in `PSL(2, 𝔽_q)`, `q = 2^m − 1`, the inversion doubles the nonsplit torus
+   to exactly `2^m` elements.
+5. **The bits are the lattices.** `CodeDescent.units_tower`, `latDet_eq_one_iff`: Construction A of `0, 1, 2, 3` holes is
+   `ℤ, ℤ², D₄, E8` with `2, 4, 24, 240` minimal vectors, unimodular exactly at three holes. `TwoSheets.qr7_eq_cube`: at `E8`
+   the quadratic-residue code on `P¹(𝔽₇)`, the Frobenius side, is the cube code, the doubling side. `rung_on_family`: `k`
+   blocks are rung `k` of the shtuka family.
+6. **The inversion, used once more as a twist, makes Golay and Leech.** `Turyn.golay_from_tensor`: Golay is three copies
+   of the rung-3 tensor glued with one copy relabelled by `x ↦ x⁻¹` on `𝔽₈`; without the twist the glue is Hamming³ with 42
+   words of weight 4 (`turyn0_wcount_four`). `leech_from_three_E8`: the same glue on three `E8` is even, unimodular, rank
+   24, with no roots. `TwoSheets.golay_swap`: the second sheet of the Golay pair is the rootless one.
+7. **The twist is where the square root first appears, and there it is a theorem.** `TwistLadder.walsh_eq_kloosterman`,
+   `curve_count`: the twist's code transform is a Kloosterman sum, and `#E_a(𝔽_q) = q + K(a)`, so each coefficient is a
+   Frobenius trace. `weil_3_to_8`: `(W − 1)² ≤ 4q` for `n = 3, …, 8`. What removes the roots is square-root cancellation,
+   and for these curves that is Hasse's bound.
+8. **What the code carries beyond the round part is `Δ`.** `CodeDescent.theta_map`: `W₈ ↦ E₄`, `φ₂₄ ↦ 16Δ`, Golay
+   `↦ E₄³ − 672Δ` (to `q¹¹`). `RH.LisiTriality.e8_defect_eq_tau_all`: the degree-8 defect of every `E8` shell is
+   `−(3/2)τ(n)`. `RH.E8Harmonic.thetaU_eq_discriminant`: `Δ` is a harmonic theta series of `E8`.
+9. **Each prime's hole is a Bose mode, and that is the object OpenAI's proof computes with.**
+   `TensorPhysics.potential_primon`: their Bose potential at energy `log q` and temperature `1/s` is `−log(1 − q^{−s})`.
+   `band_eq_horizon_ratio`: their fundamental band for `q` has the log-length of the horizon ratio of rung `q + 1`.
+   `RH.HolePlacement.holeBand_fundamental`: the radii between the two horizons are that band. Their proof of ERH, from its
+   statement layer: tensor powers priced at every place, a pressure integrated against a Bose measure, Frobenius at a
+   digit prime.
+
+**"It's right, the codes."** Steps 4 to 8 are theorems with no hypothesis, and step 4's tensor is literally OpenAI's
+`tpow`. A picture that began as "a black hole is one bit, and gluing doubles" lands on Hamming, `E8`, Golay and Leech with
+the Frobenius inversion as the one twist, and on the tensor geometry an independent proof of ERH runs on. That is the
+evidence that the physical starting point was the right one, and it is the part of the record that does not rest on any
+identification.
+
+What the same files mark as still a reading: that Turok's two sheets are the two Frobenius-swapped cells and his odd scale
+factor the golden plane (`TUROK_READING.md`); the Cayley–Dickson names for `Λ₂`, `Λ₃` (only `Λ₁ ≅ ℤ[i]` is proved) and
+"this is the shtuka" (`CodeDescent`'s header). Past `E8` the two sides separate: `RM(2, 5)` and `QR(31)` are different
+codes with non-isometric rank-32 lattices (`rank32_codes_differ`, `rank32_lattices_not_isometric`), both even unimodular.
 
 ## 1. What the dag is, as one object
 
@@ -178,32 +241,17 @@ that are now connected only through the quadratic. (My proposal; not searched fo
   `δ = Σ c_k/240^k`, `c = (1, −2, 16, −8, −97, 113, 35, −26)`, has one fixed point for `β > 3`, in a kernel-checked window
   of width `10⁻²¹` at `137.035999083999997850…`. The file and its notes say "No floating point, no fitted number": `c` is
   the unique solution of `A c = rhs`, and by `route_two` each digit is also a walk-count expression.
-  **Quick test (2026-12-24, not a receipt;** `intake/raw/plans_2026-12-14/alpha_digits/scratch/base240_codata.py`, `.out`**).**
-  - From `B₂(167)` with no choice: `137 = 144 − 7` and the resolvent, `0.0318660`. Without `δ` the fixed point is
-    `137.0318670`.
-  - One unit of digit `k` is `240^{−k}`. The measured uncertainty `2.1·10⁻⁸` is `0.29` units of digit 3, `70` units of digit
-    4 and `1.7·10⁴` units of digit 5. So measurement tests digits 1 to 3 and cannot see digit 4 or beyond.
-  - With digits 1 to 3 only, `137.0359990865`: `+0.12σ` from CODATA 2018, `+0.29σ` from 2010, `−1.7σ` from 2014,
-    `−4.3σ` from 2022.
-  - The `δ` that makes each CODATA central value, read as an exact decimal, the fixed point, in balanced base 240:
-
-    | | digits |
-    |---|---|
-    | 2010, `137.035999074(44)` | `1, −2, 16, −42, 99, −38, −29, −64` |
-    | 2014, `137.035999139(31)` | `1, −2, 17, −66, 29, −12, −51, −28` |
-    | 2018, `137.035999084(21)` | `1, −2, 16, −8, −97, 114, −106, −114` |
-    | 2022, `137.035999177(21)` | `1, −2, 17, 60, 55, −108, 39, 119` |
-    | the file | `1, −2, 16, −8, −97, 113, 35, −26` |
-
-  - **The file's digits 1 to 5 are the base-240 digits of the 2018 central value.** Digits 4 and 5 (`−8`, `−97`) lie below
-    what any measurement resolves, so an independent derivation would match them by chance about once in 40,000 (digit 4 has a Gaussian spread of `70`
-    units about the true value, digit 5 is uniform on 240). That
-    is why the fixed point sits `10⁻⁷σ` from the 2018 value. Digits 6 to 8 differ from the 2018 expansion; the three linear
-    conditions `g(1) = 2⁵`, `g′(1) = 3⁵`, `g′(−1) = −5⁴` determine them once digits 1 to 5 are given.
-  - My inference, which the test cannot prove: digits 4 and 5 came from the 2018 number, and the `rhs` entries and
-    `route_two`'s expressions (eight different shapes) name them afterwards. What the Lean proves is unaffected: the fixed
-    point of this map is that number. What is tested by experiment is `137 + Tr[B(β − B)⁻¹] + 1/240 − 2/240² + 16/240³`, and
-    CODATA 2022 would need `17` where it has `16 = σ₁²`.
+  **The record already tested this, and I had not searched for it.**
+  `intake/raw/thesis_other/review_checks_2026-10-18/alpha_rhs_test.md` (pre-registered, 2026-10-18): "α⁻¹ is calibrated,
+  not predicted under this rule": 4,203 right-hand sides of the same named kind land within one σ of CODATA 2018 and 7,466
+  within one σ of CODATA 2022; the thesis value is `−1.0×10⁻⁷σ` from CODATA 2018 "(the calibration point)", `−4.43σ` from
+  CODATA 2022, `+1.41σ` from Parker 2018, `−11.09σ` from Morel 2020. `null_model_harness/findings.md` of the same review:
+  "The engine's digits are the target's expansion", and the naming of right-hand sides "does not distinguish physics from
+  random targets at any naming level that is not circular"; "The one surviving lead is the muon at p = 0.033".
+  My quick test of 2026-12-24 (`intake/raw/plans_2026-12-14/alpha_digits/scratch/base240_codata.py`) repeats a small part
+  of that: the file's digits 1 to 5 are the balanced base-240 digits of the CODATA 2018 central value, and measurement
+  resolves digits 1 to 3 only. It adds nothing to the review. What stands from `B₂(167)` with no choice is `137 = 144 − 7`
+  and the resolvent `0.0318660`.
 - **`sin²θ_W`** (`RH.ExchangeCoupling`): "range contains its running, no prime matches" (receipt).
 - The thesis framework's mixing angles and masses (`intake/raw/thesis_lean_framework`) are integer identities with the
   reading in comments; `missing_joins` §6 says the same. None is in the built tree.
@@ -250,7 +298,7 @@ In the order the gluing table gives, each with what it would make unconditional:
 4. **The wave**: `SymTrivial` at each `k` (`ramanujan_iff_symTrivial`); `k = 2` needs Gelbart–Jacquet.
 5. **Kerr from its wave equation** (§2.3): the near-region Casimir from `RH.QueensKerr.kerr`, and the vacuum equations for
    `kerr`.
-6. **`α`**: digits 4 to 8 derived without the measured number, or dropped; and digit 3 against CODATA 2022 (§2.4).
+6. **`α`**: as the review of 2026-10-18 left it: the digit-free muon as the one lead, the tau and the 95.6 GeV scalar as its two tests.
 7. **4D**: `SmallBox`, and the class model (`ClassDefect`), the one place a Brandt object could meet the `ℤ⁴` lattice.
 8. **The map**: `STATE.md` §4, §8, §10 corrected to the closed roots; a physics axis in the viewer.
 
