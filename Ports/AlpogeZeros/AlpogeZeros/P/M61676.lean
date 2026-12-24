@@ -214,6 +214,15 @@ theorem w212643.w558811 {Z Z' : σ → w453644} (h : R.w212643 Z) (l : ∀ α i,
   refine w945152 ((IsBigO.comp_tendsto hl.symm R.w887457).add h) (fun _ => w859181 _ _) ?_
   filter_upwards [w877641] with p hp
   have := w772196 (u := (p.2 : ℤ) ^ R.n) (one_le_pow₀ (by exact_mod_cast hp.one_lt.le))
+  -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+  have : IsProbabilityMeasure (w682678.map fun ω α => Z α p.1 ω) :=
+    Measure.isProbabilityMeasure_map (w208564 (w080701.Loc.v361912 (l · p.1))).aemeasurable
+  have : IsProbabilityMeasure (w682678.map fun ω α => Z' α p.1 ω % (p.2 : ℤ) ^ R.n) :=
+    Measure.isProbabilityMeasure_map
+      (w208564 (w080701.Loc.v361912 fun α => (l' α p.1).comp (· % (p.2 : ℤ) ^ R.n))).aemeasurable
+  have : IsProbabilityMeasure (w682678.map fun ω α => (fun α => Z α p.1 ω) α % (p.2 : ℤ) ^ R.n) :=
+    Measure.isProbabilityMeasure_map
+      (w208564 (w080701.Loc.v361912 fun α => (l α p.1).comp (· % (p.2 : ℤ) ^ R.n))).aemeasurable
   have h' := w512642 (w080701.Loc.v361912 (l' · p.1)) (fun x α => x α % (p.2 : ℤ) ^ R.n)
     (w682678.map fun ω α => Z α p.1 ω)
   rw [v891182 (w080701.Loc.v361912 (l · p.1))] at h'

@@ -73,7 +73,8 @@ theorem w717044 {x c c₂ C : ℕ} (h1 : 2 ≤ c) (h2 : c ^ 8 ≤ x) (h3 : c₂ 
   have w847921 : 2 ^ (T / 2 + C) * 2 ^ (k + 2 * C + 5) * (x ^ L * w) ≤ v := by
     calc 2 ^ (T / 2 + C) * 2 ^ (k + 2 * C + 5) * (x ^ L * w) = 2 ^ (T / 2 + (3 * C + 5)) * 2 ^ k * (x ^ L * w) := by
           rw [← pow_add, ← pow_add]; congr 2; omega
-      _ ≤ 2 ^ (T / 2 + C') * 2 ^ k * (x ^ L * w) := by gcongr; omega
+      -- PORT: our `gcongr` leaves the side goal `1 ≤ 2`
+      _ ≤ 2 ^ (T / 2 + C') * 2 ^ k * (x ^ L * w) := by gcongr <;> omega
       _ ≤ v := w573381
   have hy : v ≤ K * v * w553964 (x ^ L * w) := by
     rw [mul_comm K, mul_assoc]; exact Nat.le_mul_of_pos_right _ (Nat.mul_pos hK (w714973.w742563 _))
@@ -136,7 +137,8 @@ theorem w425586 {x C C' : ℕ} (h1 : 2 ≤ x) (H : w739545 x C C') : ∃ C'', w3
       _ ≤ 49152 * v := Nat.mul_le_mul_left _ w435227
   have w920957 : 2 ^ (T / 2 + C') * 2 ^ k * (x ^ l * w) ≤ 49152 * v :=
     calc 2 ^ (T / 2 + C') * 2 ^ k * (x ^ l * w) ≤ 2 ^ (T / 2 + C') * 2 ^ (T / 4 + 4) * (2 * u) := by
-          gcongr
+          -- PORT: our `gcongr` leaves the side goal `1 ≤ 2`
+          gcongr <;> norm_num
       _ = 2 ^ (T / 2 + C' + (T / 4 + 4) + 1) * u := by simp only [pow_succ, pow_add]; ring
       _ ≤ v := p2 _ (by omega)
       _ ≤ 49152 * v := Nat.le_mul_of_pos_left _ (by norm_num)

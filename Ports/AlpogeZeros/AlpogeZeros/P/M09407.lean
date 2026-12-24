@@ -48,7 +48,8 @@ theorem w679839 (hf : v354363 w142571.v887503 (w445076 m.F) f) {w150348 : ℝ} (
   refine ⟨∑ j, s.β (c j), w445076 m.F (up w150348 I s), fun ϱ w041845 => ?_⟩
   have w107972 : (up ϱ I s).v225906 w142571.v887503 := ⟨h.chain ϱ w041845, fun j => ⟨c j, hc j⟩⟩
   exact ⟨hf.w727006.w699726 _ c w107972 hc, (hf.le _ w107972).trans
-    (w224142 m h (fun j => ⟨c j, hc j⟩) le_rfl w041845 w041845)⟩
+    -- PORT: our elaborator does not read `w150348 ∈ Set.Ici w150348` as `≤`
+    (w224142 m h (fun j => ⟨c j, hc j⟩) (Set.mem_Ici.2 le_rfl) w041845 w041845)⟩
 
 theorem w537292 (m : w915910 N) :
     w843786 atTop (w445076 m.F) (w861497 atTop (w445076 m.F)) := by
@@ -57,7 +58,8 @@ theorem w537292 (m : w915910 N) :
   obtain ⟨a, _, hab⟩ := w679839 m.w218559.v586620 h hs.2
   let g := fun ϱ => w445076 m.F (up (max ϱ w150348) I s)
   refine ⟨_, (tendsto_atTop_ciInf (f := g) (fun a b hab' => w224142 m h hs.2
-    (le_max_right _ _) (le_max_right _ _) (max_le_max hab' le_rfl))
+    -- PORT: our elaborator does not read `max _ w150348 ∈ Set.Ici w150348` as `≤`
+    (Set.mem_Ici.2 (le_max_right _ _)) (Set.mem_Ici.2 (le_max_right _ _)) (max_le_max hab' le_rfl))
     ⟨a, Set.forall_mem_range.2 fun _ => (hab _ (le_max_right _ _)).1⟩).congr' ?_⟩
   filter_upwards [eventually_ge_atTop w150348] with ϱ w041845
   simp [g, max_eq_left w041845]
