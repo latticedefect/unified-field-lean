@@ -90,7 +90,9 @@ theorem w462883 {K : Type} [Field K] [NumberField K] [Algebra K M] [IsGalois K M
     then (h.choose, Nat.log (Ideal.absNorm h.choose.asIdeal) (Ideal.absNorm w685206.1.asIdeal ^ (w685206.2 + 1)) - 1)
     else (p0, 0)
   have key := ht.tsum_fiberwise π
+  -- PORT: our `convert` leaves the instance goal `Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid`
   convert key using 1
+  case e'_3 => rfl
   funext c
   obtain ⟨p, n⟩ := c
   dsimp only

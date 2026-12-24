@@ -1,0 +1,179 @@
+⚠ [2687/2747] Replayed AlpogeZeros.P.M01200
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M01200.lean:14:0: automatically included section variable(s) unused in theorem `w920300.w124839.w094157.w946826`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M01200.lean:20:0: automatically included section variable(s) unused in theorem `w920300.w124839.w094157.w625860`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M01200.lean:25:0: automatically included section variable(s) unused in theorem `w920300.w124839.w094157.v652722`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M01200.lean:123:0: automatically included section variable(s) unused in theorem `w920300.w124839.w094157.w392565`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M01200.lean:142:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M01200.lean:147:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M01200.lean:129:0: automatically included section variable(s) unused in theorem `w920300.w124839.w094157.w645755`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M01200.lean:156:0: automatically included section variable(s) unused in theorem `w920300.w124839.w094157.w051053`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2726/2747] Replayed AlpogeZeros.P.M48968
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M48968.lean:30:44: Variable name `w333829` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w333829
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M48968.lean:30:62: Variable name `w291315` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w291315
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M48968.lean:31:5: Variable name `hΔ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΔ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M48968.lean:31:18: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2727/2747] Replayed AlpogeZeros.P.M05336
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M05336.lean:11:62: Variable name `w291315` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w291315
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M05336.lean:12:5: Variable name `hΔ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΔ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2740/2747] Replayed AlpogeZeros.P.M30337
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M30337.lean:77:66: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M30337.lean:116:0: automatically included section variable(s) unused in theorem `w920300.w124839.w244093`:
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M30337.lean:125:0: automatically included section variable(s) unused in theorem `w920300.w124839.w159767`:
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [2742/2747] Built AlpogeZeros.P.M43218 (3.1s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M43218.lean:13:0: automatically included section variable(s) unused in theorem `w920300.w124839.w484911`:
+  [Group G]
+  [Fintype G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [Fintype G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [2743/2747] Built AlpogeZeros.P.M04624 (3.4s)
+✔ [2744/2747] Built AlpogeZeros.P.M85071 (3.5s)
+✖ [2745/2747] Building AlpogeZeros.P.M08832 (3.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M08832.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M08832.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M08832.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M08832.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean:53:51: Type mismatch
+  LE.le.trans (h0 u) (hfg u)
+has type
+  @LE.le ℝ Real.instPreorder.toLE 0 (g u)
+but is expected to have type
+  @LE.le ((fun a => ?m.229) u) ((fun i => PartialOrder.toPreorder.toLE) u) (0 u) (?m.239 u)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean:86:44: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean:88:5: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean:88:40: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: Lean exited with code 1
+⚠ [2746/2747] Built AlpogeZeros.P.M47311 (3.7s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M47311.lean:14:0: automatically included section variable(s) unused in theorem `w920300.w124839.w657871`:
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M47311.lean:15:72: Variable name `w116073` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w116073
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M47311.lean:16:5: Variable name `hRT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hRT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [2747/2747] Built AlpogeZeros.P.M53280 (14s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M53280.lean:23:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+Some required targets logged failures:
+- AlpogeZeros.P.M08832
+error: build failed
+guard: peak 8061 MB, 14 s, done

@@ -50,4 +50,9 @@ theorem Ideal.isMaximal_of_isIntegral_of_isMaximal_under {R S : Type*} [CommRing
     [Algebra.IsIntegral R S] (I : Ideal S) [I.IsPrime] (hI : (I.under R).IsMaximal) : I.IsMaximal :=
   Ideal.isMaximal_of_isIntegral_of_isMaximal_comap I hI
 
+-- PORT: their `Ideal.eq_bot_of_under_eq_bot`, our `Ideal.eq_bot_of_comap_eq_bot` (`under` is `comap`).
+theorem Ideal.eq_bot_of_under_eq_bot {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Nontrivial R] [IsDomain S]
+    [Algebra.IsIntegral R S] {I : Ideal S} (hI : I.under R = ⊥) : I = ⊥ :=
+  Ideal.eq_bot_of_comap_eq_bot hI
+
 end

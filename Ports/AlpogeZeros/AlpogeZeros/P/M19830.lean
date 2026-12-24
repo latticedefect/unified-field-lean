@@ -18,7 +18,8 @@ theorem w070653 (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L]
   haveI : Normal ℚ A := IsAlgClosure.normal ℚ A
   let M := normalClosure ℚ L A
   haveI hfin : FiniteDimensional ℚ M := inferInstance
-  haveI hnorm : Normal ℚ M := inferInstance
+  -- PORT: instance search at our pin does not see through `let M := normalClosure ℚ L A`
+  haveI hnorm : Normal ℚ M := normalClosure.normal ℚ L A
   haveI w779677 : IsGalois ℚ M := ⟨⟩
   letI w053979 : Algebra K M := ((algebraMap L M).comp (algebraMap K L)).toAlgebra
   haveI tow : IsScalarTower K L M := IsScalarTower.of_algebraMap_eq (fun _ => rfl)

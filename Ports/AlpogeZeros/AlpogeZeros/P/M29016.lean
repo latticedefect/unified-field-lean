@@ -29,7 +29,8 @@ theorem w601922 (v : HeightOneSpectrum (𝓞 K)) (j : ℕ) :
 theorem w370557 [IsGalois K L] :
     Algebra.IsInvariant (𝓞 K) (𝓞 L) Gal(L/K) := by
   refine ⟨fun b hb => ?_⟩
-  have w779677 := ((IsGalois.tfae (F := K) (E := L)).out 1 2).mp ‹IsGalois K L›
+  -- PORT: our `IsGalois.tfae` begins with `IsGalois F E` (index 0); theirs has one more statement before it
+  have w779677 := ((IsGalois.tfae (F := K) (E := L)).out 0 1).mp ‹IsGalois K L›
   have hfix : (b : L) ∈ IntermediateField.fixedField (⊤ : Subgroup Gal(L/K)) := by
     rintro ⟨g, -⟩
     exact congrArg ((↑) : 𝓞 L → L) (hb g)

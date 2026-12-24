@@ -25,7 +25,8 @@ theorem w928891 [IsGalois K L] [IsGalois K M] :
       rw [AlgEquiv.restrictNormal_commutes, AlgEquiv.restrictScalars_apply, AlgEquiv.commutes]
     have h := congrArg (fun c : 𝓞 M => (c : M)) (hb ⟨_, w441061⟩)
     exact h
-  have hbot := ((IsGalois.tfae (F := L) (E := M)).out 1 2).mp hG
+  -- PORT: our `IsGalois.tfae` begins with `IsGalois F E` (index 0); theirs has one more statement before it
+  have hbot := ((IsGalois.tfae (F := L) (E := M)).out 0 1).mp hG
   rw [hbot, IntermediateField.mem_bot] at hfix
   obtain ⟨k, hk⟩ := hfix
   have hint : IsIntegral ℤ k := by

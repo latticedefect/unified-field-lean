@@ -71,7 +71,8 @@ theorem w450265 {p : ℕ} (hp : p.Prime) {Q : Ideal (𝓞 M)}
 
 theorem w038943 : Algebra.IsInvariant ℤ (𝓞 M) Gal(M/ℚ) := by
   refine ⟨fun b hb => ?_⟩
-  have w779677 := ((IsGalois.tfae (F := ℚ) (E := M)).out 1 2).mp (inferInstance : IsGalois ℚ M)
+  -- PORT: our `IsGalois.tfae` begins with `IsGalois F E` (index 0); theirs has one more statement before it
+  have w779677 := ((IsGalois.tfae (F := ℚ) (E := M)).out 0 1).mp (inferInstance : IsGalois ℚ M)
   have hfix : (b : M) ∈ IntermediateField.fixedField (⊤ : Subgroup Gal(M/ℚ)) := by
     rintro ⟨g, -⟩
     exact congrArg ((↑) : 𝓞 M → M) (hb g)

@@ -1,47 +1,12 @@
-round 1: 8 tried, 5 built, 17/6408 built in all, 10 s, peak 8515 MB, 10 s total
-round 2: 8 tried, 5 built, 22/6408 built in all, 13 s, peak 8613 MB, 23 s total
-round 3: 8 tried, 3 built, 25/6408 built in all, 10 s, peak 9786 MB, 33 s total
-round 4: 8 tried, 3 built, 28/6408 built in all, 11 s, peak 9088 MB, 44 s total
-round 5: 8 tried, 3 built, 31/6408 built in all, 11 s, peak 9288 MB, 55 s total
-round 6: 8 tried, 3 built, 34/6408 built in all, 10 s, peak 10400 MB, 65 s total
-round 7: 8 tried, 4 built, 38/6408 built in all, 11 s, peak 17065 MB, 76 s total
-round 8: 8 tried, 3 built, 41/6408 built in all, 12 s, peak 17161 MB, 88 s total
-round 9: 8 tried, 3 built, 44/6408 built in all, 11 s, peak 17068 MB, 99 s total
-round 10: 8 tried, 2 built, 46/6408 built in all, 10 s, peak 17029 MB, 109 s total
-round 11: 8 tried, 1 built, 47/6408 built in all, 12 s, peak 17198 MB, 121 s total
-round 12: 8 tried, 1 built, 48/6408 built in all, 11 s, peak 17222 MB, 131 s total
-round 13: 8 tried, 0 built, 48/6408 built in all, 11 s, peak 14233 MB, 143 s total
-round 14: 8 tried, 0 built, 48/6408 built in all, 11 s, peak 13955 MB, 154 s total
-round 15: 8 tried, 0 built, 48/6408 built in all, 11 s, peak 13974 MB, 165 s total
-round 16: 8 tried, 0 built, 48/6408 built in all, 9 s, peak 14153 MB, 174 s total
-round 17: 8 tried, 0 built, 48/6408 built in all, 8 s, peak 14484 MB, 182 s total
-round 18: 8 tried, 0 built, 48/6408 built in all, 9 s, peak 14358 MB, 191 s total
-round 19: 8 tried, 0 built, 48/6408 built in all, 9 s, peak 14419 MB, 201 s total
-round 20: 8 tried, 0 built, 48/6408 built in all, 9 s, peak 14322 MB, 210 s total
-round 21: 8 tried, 0 built, 48/6408 built in all, 8 s, peak 14458 MB, 218 s total
-round 22: 8 tried, 0 built, 48/6408 built in all, 9 s, peak 14322 MB, 227 s total
-round 23: 8 tried, 0 built, 48/6408 built in all, 10 s, peak 14215 MB, 237 s total
-round 24: 8 tried, 0 built, 48/6408 built in all, 8 s, peak 14372 MB, 245 s total
-round 25: 8 tried, 0 built, 48/6408 built in all, 10 s, peak 14373 MB, 255 s total
-round 26: 8 tried, 0 built, 48/6408 built in all, 9 s, peak 13729 MB, 264 s total
-round 27: 8 tried, 0 built, 48/6408 built in all, 9 s, peak 13982 MB, 273 s total
-round 28: 8 tried, 0 built, 48/6408 built in all, 10 s, peak 14374 MB, 284 s total
-round 29: 8 tried, 0 built, 48/6408 built in all, 9 s, peak 14472 MB, 293 s total
-round 30: 8 tried, 0 built, 48/6408 built in all, 9 s, peak 14370 MB, 302 s total
-round 31: 8 tried, 0 built, 48/6408 built in all, 8 s, peak 14339 MB, 310 s total
-round 32: 8 tried, 0 built, 48/6408 built in all, 10 s, peak 13725 MB, 320 s total
-round 33: 8 tried, 2 built, 50/6408 built in all, 10 s, peak 14000 MB, 330 s total
-round 34: 8 tried, 2 built, 52/6408 built in all, 9 s, peak 19423 MB, 339 s total
-round 35: 8 tried, 2 built, 54/6408 built in all, 10 s, peak 19666 MB, 349 s total
-round 36: 8 tried, 1 built, 55/6408 built in all, 10 s, peak 19696 MB, 359 s total
-round 37: 8 tried, 1 built, 56/6408 built in all, 11 s, peak 19297 MB, 370 s total
-round 38: 8 tried, 0 built, 56/6408 built in all, 11 s, peak 19761 MB, 381 s total
-round 39: 8 tried, 0 built, 56/6408 built in all, 10 s, peak 19675 MB, 391 s total
-round 40: 8 tried, 0 built, 56/6408 built in all, 12 s, peak 19763 MB, 403 s total
-round 41: 8 tried, 0 built, 56/6408 built in all, 12 s, peak 19940 MB, 415 s total
-round 42: 8 tried, 0 built, 56/6408 built in all, 11 s, peak 19753 MB, 426 s total
-round 43: 8 tried, 0 built, 56/6408 built in all, 10 s, peak 19252 MB, 436 s total
-round 44: 8 tried, 0 built, 56/6408 built in all, 10 s, peak 19418 MB, 447 s total
-round 45: 8 tried, 0 built, 56/6408 built in all, 11 s, peak 19883 MB, 458 s total
-round 46: 8 tried, 3 built, 59/6408 built in all, 13 s, peak 19272 MB, 470 s total
-round 47: 8 tried, 2 built, 61/6408 built in all, 11 s, peak 18695 MB, 481 s total
+round 1: 6 tried, 0 built, 71/6408 built, 6 set aside, 12 s, peak 16976 MB, 12 s total
+round 2: 6 tried, 4 built, 75/6408 built, 8 set aside, 10 s, peak 9057 MB, 21 s total
+round 3: 6 tried, 5 built, 80/6408 built, 9 set aside, 9 s, peak 9327 MB, 31 s total
+round 4: 6 tried, 6 built, 86/6408 built, 9 set aside, 7 s, peak 8183 MB, 38 s total
+round 5: 6 tried, 6 built, 92/6408 built, 9 set aside, 13 s, peak 8364 MB, 50 s total
+round 6: 6 tried, 5 built, 97/6408 built, 10 set aside, 17 s, peak 8061 MB, 67 s total
+round 7: 6 tried, 6 built, 103/6408 built, 10 set aside, 15 s, peak 7790 MB, 82 s total
+round 8: 6 tried, 5 built, 108/6408 built, 11 set aside, 5 s, peak 8455 MB, 87 s total
+round 9: 6 tried, 6 built, 114/6408 built, 11 set aside, 6 s, peak 8652 MB, 93 s total
+round 10: 6 tried, 6 built, 120/6408 built, 11 set aside, 9 s, peak 8791 MB, 102 s total
+round 11: 6 tried, 6 built, 126/6408 built, 11 set aside, 14 s, peak 11707 MB, 116 s total
+round 12: stopped by the memory guard; batch ['AlpogeZeros.P.M00242', 'AlpogeZeros.P.M09678', 'AlpogeZeros.P.M32110', 'AlpogeZeros.P.M21635', 'AlpogeZeros.P.M51098', 'AlpogeZeros.P.M81140']

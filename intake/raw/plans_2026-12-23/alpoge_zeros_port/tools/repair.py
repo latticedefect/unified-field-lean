@@ -17,7 +17,7 @@ SHIM_NAMES = [
     'finprod_le_finprod₀', 'logDeriv_fun_mul', 'logDeriv_fun_prod',
     # from AlpogeZeros.PortShim
     'dite_eq_left_of_eq_true', 'dite_eq_right_of_eq_false', 'ite_eq_left_of_eq_true', 'ite_eq_right_of_eq_false',
-    'mem_inertia', 'of_eval', 'isMaximal_of_isIntegral_of_isMaximal_under',
+    'mem_inertia', 'of_eval', 'isMaximal_of_isIntegral_of_isMaximal_under', 'eq_bot_of_under_eq_bot',
 ]
 MARK = '-- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)'
 
@@ -25,6 +25,13 @@ MARK = '-- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)'
 EDITS = [
     ('P/M76478.lean', 'MeromorphicOn.fun_sum fun k _ =>', 'MeromorphicOn.fun_sum fun k =>',
      'our `MeromorphicOn.fun_sum` takes `∀ σ, MeromorphicOn (f σ) U`, theirs `∀ σ ∈ s, …`'),
+] + [(f'P/{m}.lean', '.out 1 2).mp', '.out 0 1).mp',
+      'our `IsGalois.tfae` begins with `IsGalois F E` (index 0); theirs has one more statement before it')
+     for m in ('M45137', 'M29016', 'M30947', 'M42707')] + [
+    ('P/M19830.lean', 'haveI hnorm : Normal ℚ M := inferInstance', 'haveI hnorm : Normal ℚ M := normalClosure.normal ℚ L A',
+     'instance search at our pin does not see through `let M := normalClosure ℚ L A`'),
+    ('P/M21374.lean', 'convert key using 1\n  funext c', 'convert key using 1\n  case e\'_3 => rfl\n  funext c',
+     'our `convert` leaves the instance goal `Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid`'),
 ]
 
 word = re.compile(r'(?<![\w.₀-₉\'])(?:[\w.]*\.)?(' + '|'.join(map(re.escape, SHIM_NAMES)) + r')(?![\w\'₀-₉])')

@@ -8,6 +8,7 @@ public import Mathlib.NumberTheory.RamificationInertia.Inertia
 public import Mathlib.RingTheory.Ideal.GoingUp
 public import Mathlib.FieldTheory.Finite.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
+public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
 
 @[expose] public section
 
