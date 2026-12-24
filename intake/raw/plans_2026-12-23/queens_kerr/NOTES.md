@@ -296,6 +296,17 @@ in `scratch/icosian_levels.out` and tables in `scratch/icosian_levels_tables.jso
           (`sphericalCompat_std`, standard axioms, printed 2026-12-23), but no bound on Frobenius's eigenvalues (no purity).
 
         The icosians' norm-one group is `SU(2)` of the standard definite hermitian form over `ℚ(√5, i)`, which is even rank.
+      - *The base-change route, built 2026-11-21* (Tom: "I thought I did this a couple days ago"; missed by the search above, which
+        had no "base change" pattern). It is `YangMills.IcosianBaseChange` in
+        `intake/raw/ym_gap_wick_2026-12-14/YMGap/IcosianBaseChange.lean`, not in the built tree. Only `IcosianTower` was moved,
+        to `Vendor/Whole/Nov21/IcosianTower`.
+        - Its idea: at an inert prime level `(p)` the icosian operator on a form that is a base change from `ℚ` is `B(p)² − 2ℓ`,
+          with its bound from the `ℚ` family's.
+        - Proved there: `rung_two` (Ramanujan at `q` gives `‖(B² − 2q)u‖² ≤ 4q²‖u‖²`) and `icosian_rung_of_weil`.
+        - Its curve is `X₀(p)` over `ℚ`. Its `WeilEveryLevel` is the `ℚ` bound (`ramanujan_every_level`, FLT inputs).
+        - Open there: that the icosian operator of level `(p)` on the base change is `B(p)² − 2ℓ` (base change with
+          Jacquet–Langlands).
+        - It does not reach forms that are not base changes, which include those of the split-prime levels `31`, `41`, `61`.
         `RH.GluedGenus.transfer_rank8` does the same kind of transfer for ℤ-lattice genera over imaginary quadratic fields.
     - **Open between them** is Eichler–Shimura at `3` for a Shimura curve over `ℚ(√5)` whose Jacobian carries the level's forms,
       with the icosian classes of the level carried into it (Čerednik–Drinfeld at a second prime `𝔭 ∤ 3𝔫`, Ribet). The cell's
