@@ -17,7 +17,7 @@ where it and a generated file differ, the generated file wins. Checked on 2026-1
 | `intake/raw/plans_<date>/<folder>/NOTES.md` | the working notes of each intake folder (listed with their folders in `dag/INVENTORY.md` §2) | each as of its last edit; read the Lean beside it |
 | `dag/plans/2026-11-10_wire_routes.md` | the build plan for the routes in intake (order of building) | yes; its route table is merged into §4 here |
 | `dag/plans/` (the other 45) | dated plans of the units, 2026-10-25 to 11-09 | history |
-| `LIVE_PROOF.md` | §1: where it stands (what is proved, the standing facts, what is open); §2: the register of negatives, tests and corrections by date (the rule: a negative verdict goes there the same day). Rewritten 2026-12-24 (Tom: "retire the older stuff", "get rid of the cruft"); the file before, with the map inherited from `new-physics/brandt_bridge` and the snapshots of 2026-10-24 to 10-31, is `git show 71320df8a:LIVE_PROOF.md` | yes (2026-12-24) |
+| `LIVE_PROOF.md` | the live proof of the two targets (Tom 2026-12-24: "its physics and qunatum gravity we are proving maybe YM gap"): §1 quantum gravity at one point of space (Root I, Hartnoll–Yang as a theorem), §2 the Yang–Mills mass gap, §3 Root II and where the two meet, each as its chain of links proved or open; §4 the proved inputs (RH, GRH, ERH, the shtuka line) and what each feeds; §5 the register of negatives, tests and corrections by date (a negative verdict goes there the same day). The RH-era file is `git show 71320df8a:LIVE_PROOF.md` | yes (2026-12-24) |
 | `dag/YM_MAP.md` | Yang–Mills: §8 is where the 4D mass gap stands; §§1–6 are the comparison written 2026-11-11 | §§7–8 yes (2026-12-23); §§1–6 not re-checked against Lean (Tom: built on stale docstrings and notes), so use §4 here for what is in Lean |
 | `dag/backlog.tsv` | the filing list of intake files (generated 2026-11-06 for 2026-10-30 … 11-06, appended since) | partial; `dag/INVENTORY.md` is the complete list |
 | `intake/MANIFEST.md` | every copy into `intake/`, from where and at which commit | yes |
@@ -514,7 +514,7 @@ the gap with one ratio for every volume; it is proved for `0 ≤ β ≤ 1/160` w
 (`uniformGap_small`), and at any `β ≥ 0` it follows from one inequality on one finite box (`RH.OneBox.uniformGap_of_box`). Open: a gap at one weak coupling (theirs is above `650000`)
 that does not close as the volume grows, and its transport along their levels. The full account is `dag/YM_MAP.md` §8.
 
-## 7. Negatives that bound the attack (`LIVE_PROOF.md` §1.2 and §2; receipts by name)
+## 7. Negatives that bound the attack (`LIVE_PROOF.md` §4 and §5; receipts by name)
 
 - The step is not a pointwise kernel comparison: `RH.Hammer.WidenKernelNoGo.widen_step_kernel_fails`, `RH.Hammer.WidenEps.kernel_ineq_fails_at_zero`.
 - No candidate inequality implying the step survived: `2026-11-01_widen_budget`.
