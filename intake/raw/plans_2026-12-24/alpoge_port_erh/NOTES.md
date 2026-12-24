@@ -61,7 +61,7 @@ change took 6,303 s.
 
 ## Not done here
 
-- project-zeros' other three targets on the tree's statements: Artin holomorphy against `Alpoge.ArtinHolomorphy.Statement`,
-  and the Dedekind quotient and compositum against `Alpoge.DedekindConjecture`.
+- project-zeros' other three targets (Artin holomorphy, the Dedekind quotient and compositum) are joined in
+  `../alpoge_port_targets/`.
 - `RH.ErhFill`'s list of proved inputs still names `RH.DedekindLine.alpoge_erh` for Alpöge's statement. Both proofs prove
   the one proposition, so nothing it fills changes.

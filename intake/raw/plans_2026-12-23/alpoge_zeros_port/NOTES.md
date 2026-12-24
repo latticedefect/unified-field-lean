@@ -59,4 +59,5 @@ expect:
     `Vendor.Whole.Dec19.MordellWeil.MathlibPolynomialDiv`.
 - No other declaration name is shared with any other module built in the repository. A scan of the built `.olean` files
   found none apart from auto-generated `eq_n` and `congr_simp` lemmas, which Lean allows in several modules.
-- The ERH target on the tree's statements: `../../plans_2026-12-24/alpoge_port_erh/`.
+- The ERH target on the tree's statements: `../../plans_2026-12-24/alpoge_port_erh/`. The Artin and Dedekind targets:
+  `../../plans_2026-12-24/alpoge_port_targets/`.

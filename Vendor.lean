@@ -4248,6 +4248,7 @@ import Vendor.Whole.Dec23.TransferOperator.SliceKernel
 import Vendor.Whole.Dec23.TransferOperator.SmallCoupling
 import Vendor.Whole.Dec23.TransferOperator.SwapExpansion
 import Vendor.Whole.Dec24.AlpogePortErh.PortErh
+import Vendor.Whole.Dec24.AlpogePortTargets.ArtinDedekind
 import Vendor.Whole.Dec24.ColourLattice.Centre
 import Vendor.Whole.Dec24.ColourLattice.E8Models
 import Vendor.Whole.Dec24.ColourLattice.Eisenstein
