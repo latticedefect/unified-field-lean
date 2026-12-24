@@ -1,9 +1,8 @@
 -- rh-lean's own. RH gives stationary positivity at every length, so the Levinson door's hypotheses are RH and no more.
--- The odd sector comes from the thesis's explicit formula on windows, `RiemannHypothesis.Assembly.explicit_formula_windows_weighted`
--- (the thesis layout `plans_2026-11-12/thesis_unit11_layout/`, whose definitions equal the sealed `RH.Thesis` ones by `rfl`),
--- applied to three even windows. This file cannot be imported together with `OddSectorTwo` or `CrossPairing`: they import the
--- level-three vendor modules, which declare thesis names again.
-import RiemannHypothesis.Assembly
+-- The odd sector comes from the explicit formula on windows as `RH.EFBridge` states it in the tree: under RH the Weil
+-- form of a window is `(1/π) ∫ ĝ² dμ₀` for the boundary measure `μ₀` of the zeros (`weilForm_eq_onLine_add_offLine`,
+-- `offLine_zero_of_rh`, `integral_boundaryMeasure`), applied to three even windows.
+import Vendor.Whole.Nov05.EFBridge
 import Vendor.Whole.Nov13.LevinsonStep.LevinsonStep
 import Theorems.Thm_RH_Thesis_TheSwing_stability_of_rh
 import Theorems.Thm_RH_Hub_mathlibRH_imp_thesisRH
@@ -98,50 +97,33 @@ theorem weilS_odd_eq (hx : 1 < x) (hg : IsOddWindow x g) :
 
 /-! ### RH gives the odd sector -/
 
-lemma toThesis {f : ℝ → ℝ} (hf : IsWindow x f) : _root_.RiemannHypothesis.IsWindow x f :=
-  ⟨hf.smooth, hf.even, hf.support⟩
-
-/-- On the critical line a window's zero transform is the square of its cosine transform. -/
-lemma zeroTransform_re_onLine (hRH : _root_.RiemannHypothesis.RiemannHypothesis)
-    (ρ : _root_.RiemannHypothesis.Xi.XiZeros) {f : ℝ → ℝ} (hf : IsWindow x f) :
-    (_root_.RiemannHypothesis.ExplicitFormulaWindows.zeroTransform f ρ.val).re = cosTransform f ρ.val.im ^ 2 := by
-  have hnz : _root_.RiemannHypothesis.IsNontrivialZero ρ.val :=
-    (_root_.RiemannHypothesis.Xi.xi_zero_iff ρ.val).mp ρ.property
-  have hre : ρ.val.re = 1 / 2 := hRH ρ.val hnz
-  have hρ : ρ.val = 1 / 2 + (ρ.val.im : ℂ) * Complex.I := by
-    rw [show (1 / 2 : ℂ) + (ρ.val.im : ℂ) * Complex.I
-        = (ρ.val.re : ℂ) + (ρ.val.im : ℂ) * Complex.I from by rw [hre]; norm_num]
-    exact (Complex.re_add_im ρ.val).symm
-  have hm := _root_.RiemannHypothesis.ExplicitFormulaWindows.mellinWindow_critical x f (toThesis hf) ρ.val.im
-  rw [← hρ] at hm
-  rw [_root_.RiemannHypothesis.ExplicitFormulaWindows.zeroTransform_sq x f (toThesis hf), hm]
-  rw [show ((_root_.RiemannHypothesis.cosTransform f ρ.val.im : ℝ) : ℂ) ^ 2
-      = (((_root_.RiemannHypothesis.cosTransform f ρ.val.im) ^ 2 : ℝ) : ℂ) from by push_cast; ring,
-    Complex.ofReal_re]
-  rfl
+/-- Under RH the Weil form of a window of level `x > 1` is `(1/π) ∫ ĝ² dμ₀`, `μ₀` the boundary measure of the zeros. -/
+lemma weilForm_eq_boundary_of_rh (hRH : _root_.RiemannHypothesis) (hx : 1 < x) {f : ℝ → ℝ} (hf : IsWindow x f) :
+    weilForm x f = (1 / Real.pi) * ∫ τ, cosTransform f τ ^ 2 ∂(RH.EFBridge.boundaryMeasure) := by
+  rw [RH.EFBridge.integral_boundaryMeasure hf, RH.EFBridge.weilForm_eq_onLine_add_offLine hx hf,
+    RH.EFBridge.offLine_zero_of_rh hRH, add_zero, ← tsum_mul_left]
+  refine tsum_congr fun u => ?_
+  unfold RH.EFBridge.wt; split_ifs
+  · field_simp
+  · simp
 
 /-- **RH gives the odd sector at every level.** Proof path: the Levinson door's hypotheses are RH and no more. -/
 theorem oddPos_of_rh (hRH : _root_.RiemannHypothesis) (hx : 1 < x) : OddPos x := by
   intro g hg
-  have hT : _root_.RiemannHypothesis.RiemannHypothesis := RH.Hub.mathlibRH_imp_thesisRH hRH
   have hh : IsWindow x (anti x g) := isWindow_anti hg
   have h2 := isWindow_deriv2 hh
   have hs := isWindow_add hh h2
-  obtain ⟨s1, e1⟩ := _root_.RiemannHypothesis.Assembly.explicit_formula_windows_weighted x hx _ (toThesis hh)
-  obtain ⟨s2, e2⟩ := _root_.RiemannHypothesis.Assembly.explicit_formula_windows_weighted x hx _ (toThesis h2)
-  obtain ⟨s3, e3⟩ := _root_.RiemannHypothesis.Assembly.explicit_formula_windows_weighted x hx _ (toThesis hs)
-  have e1' : weilForm x (anti x g) = _ := e1
-  have e2' : weilForm x (deriv (deriv (anti x g))) = _ := e2
-  have e3' : weilForm x (fun w => anti x g w + deriv (deriv (anti x g)) w) = _ := e3
-  rw [weilS_odd_eq hx hg, e1', e2', e3', ← Summable.tsum_add s1 s2, ← Summable.tsum_sub (s1.add s2) s3]
-  refine div_nonneg (tsum_nonneg fun ρ => ?_) (by norm_num)
-  rw [zeroTransform_re_onLine hT ρ hh, zeroTransform_re_onLine hT ρ h2, zeroTransform_re_onLine hT ρ hs]
-  have ht := tau_sq_mul_sq hh ρ.val.im
-  have hm := _root_.RiemannHypothesis.Xi.xiDivisor_nonneg ρ.val
-  have hpos : 0 ≤ (_root_.RiemannHypothesis.Xi.xiDivisor ρ.val : ℝ)
-      * (2 * (ρ.val.im ^ 2 * cosTransform (anti x g) ρ.val.im ^ 2)) := mul_nonneg hm (by positivity)
-  rw [ht] at hpos
-  nlinarith [hpos]
+  have i1 := RH.EFBridge.integrable_boundaryMeasure hh
+  have i2 := RH.EFBridge.integrable_boundaryMeasure h2
+  have i3 := RH.EFBridge.integrable_boundaryMeasure hs
+  have i12 : Integrable (fun τ => cosTransform (anti x g) τ ^ 2 + cosTransform (deriv (deriv (anti x g))) τ ^ 2)
+      RH.EFBridge.boundaryMeasure := i1.add i2
+  rw [weilS_odd_eq hx hg, weilForm_eq_boundary_of_rh hRH hx hh, weilForm_eq_boundary_of_rh hRH hx h2,
+    weilForm_eq_boundary_of_rh hRH hx hs, ← mul_add, ← mul_sub, ← integral_add i1 i2, ← integral_sub i12 i3]
+  refine div_nonneg (mul_nonneg (by positivity) (integral_nonneg fun τ => ?_)) (by norm_num)
+  show (0 : ℝ) ≤ _
+  have ht := tau_sq_mul_sq hh τ
+  nlinarith [sq_nonneg (τ * cosTransform (anti x g) τ)]
 
 /-! ### The door is an equivalence -/
 

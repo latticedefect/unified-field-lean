@@ -1,5 +1,5 @@
 module
-public import SpherePacking.ModularForms.SummableLemmas.G2
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.G2
 
 /-!
 # Summability lemmas for `q`-expansions

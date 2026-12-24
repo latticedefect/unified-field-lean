@@ -2,9 +2,9 @@ module
 public import Mathlib.Analysis.Normed.Group.Tannery
 public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
-public import SpherePacking.ModularForms.Cauchylems
-public import SpherePacking.ModularForms.LimUnderLemmas
-public import SpherePacking.ModularForms.TendsToLemmas
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.Cauchylems
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.LimUnderLemmas
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.TendsToLemmas
 import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.Basic
 import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.Cotangent
 import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.G2

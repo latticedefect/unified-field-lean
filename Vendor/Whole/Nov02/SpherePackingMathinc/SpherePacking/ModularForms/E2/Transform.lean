@@ -1,5 +1,5 @@
 module
-public import SpherePacking.ModularForms.E2.Basic
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.E2.Basic
 import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SlashActionAuxil
 import Mathlib.NumberTheory.TsumDivisorsAntidiagonal
 

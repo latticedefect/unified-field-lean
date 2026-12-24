@@ -1,10 +1,10 @@
 module
 public import Mathlib.NumberTheory.LSeries.RiemannZeta
-public import SpherePacking.ModularForms.SummableLemmas.Basic
-public import SpherePacking.ModularForms.SummableLemmas.Cotangent
-public import SpherePacking.ModularForms.SummableLemmas.G2
-public import SpherePacking.ModularForms.SummableLemmas.QExpansion
-public import SpherePacking.ModularForms.SummableLemmas.IntPNat
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.Basic
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.Cotangent
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.G2
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.QExpansion
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.IntPNat
 public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable
 import Mathlib.Algebra.BigOperators.Group.Finset.Interval

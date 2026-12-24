@@ -1,5 +1,5 @@
 module
-public import SpherePacking.ModularForms.SummableLemmas.Cotangent
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.Cotangent
 
 /-!
 # Rewriting `ℤ` sums in terms of `ℕ+`

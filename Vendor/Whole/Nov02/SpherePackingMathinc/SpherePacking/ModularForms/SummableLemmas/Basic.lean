@@ -17,9 +17,9 @@ public import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import Mathlib.Topology.EMetricSpace.Paracompact
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent
-public import SpherePacking.ModularForms.BigO
-public import SpherePacking.ModularForms.Equivs
-public import SpherePacking.ModularForms.TSumDerivWithin
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.BigO
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.Equivs
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.TSumDerivWithin
 
 
 /-!

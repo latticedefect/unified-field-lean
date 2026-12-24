@@ -1,5 +1,5 @@
 module
-public import SpherePacking.ModularForms.SummableLemmas.Basic
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.Basic
 
 /-!
 # Cotangent and Eisenstein series summability lemmas

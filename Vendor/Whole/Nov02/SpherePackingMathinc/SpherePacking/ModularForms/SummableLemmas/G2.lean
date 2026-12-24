@@ -1,5 +1,5 @@
 module
-public import SpherePacking.ModularForms.SummableLemmas.Cotangent
+public import Vendor.Whole.Nov02.SpherePackingMathinc.SpherePacking.ModularForms.SummableLemmas.Cotangent
 
 /-!
 # Summability lemmas for `G_2` with correction term
