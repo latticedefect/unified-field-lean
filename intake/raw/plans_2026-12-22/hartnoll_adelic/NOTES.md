@@ -59,8 +59,8 @@ hartnolds work".
     fewer. `y² = x³ + 1` is supersingular over `𝔽_ℓ` exactly when `ℓ ≡ 2 mod 3`; a root of the flux equation `w² = w − 1`
     gives the curve's order-6 symmetry and does not exist in `𝔽_ℓ` there; `a_ℓ = 0` and the ergosurface at `2M`. Joins
     `RH.FluxQuaternion.flux_corner` to `RH.FreyStitch` and `RH.ErgoTemp`; no route. The four other CM epochs need Deuring
-    (quick test `scratch/cm_epochs_inert.out`); three of them, `j = 8000, 54000, 287496`, are supersingular at their
-    inert primes (`RH.OggShtuka.cmEpoch_supersingular`, `plans_2026-12-23/deuring_bridge/CMReduction.lean`).
+    (quick test `scratch/cm_epochs_inert.out`); all four, `j = 8000, 54000, 287496, 16581375`, are supersingular at their
+    inert primes (`RH.OggShtuka.cmEpoch_supersingular`, `cm28Epoch_supersingular`, `plans_2026-12-23/deuring_bridge/`).
   - Tier 2 item 8 in Lean (Tom: "start the Gaussian and Hurwitz one-class data"): `ShtukaOneClass.lean`, 33 theorems,
     standard axioms. Ideals: `ℤ[i]` and the Hurwitz order are (left) principal, by Mathlib's Euclidean `ℤ[i]` and
     `RH.DLadder.Four.exists_divide`. Lattices: every unimodular positive binary form is `x² + y²` (Gauss's reduction), and

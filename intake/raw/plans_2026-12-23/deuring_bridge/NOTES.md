@@ -5,8 +5,8 @@ Tom, 2026-12-23: "Start item 9, the Deuring bridge" (item 9 of `dag/plans/2026-1
 Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axioms.out`):
 `Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems), `DeuringFrobenius.lean` (43 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas",
 "Build the flux corner as (−3, −p)") `EpochSupersingular.lean` (13 theorems, Tom: "Prove supersingularity over the
-algebraic closure"), `PizerRamified.lean` (8 theorems, Tom: "Pizer ramification") and `CMReduction.lean` (24 theorems,
-Tom: "CM reduction criterion").
+algebraic closure"), `PizerRamified.lean` (8 theorems, Tom: "Pizer ramification"), `CMReduction.lean` (24 theorems,
+Tom: "CM reduction criterion") and `CMReductionSeven.lean` (35 theorems, Tom: "Build j = 16581375").
 
 ## What it proves
 
@@ -135,19 +135,41 @@ states the criterion for `j = 8000` and `j = −3375` over `𝔽_q` as Hasse inv
 `sorry` (kernel-checked at the 58 levels). `Vendor/Oct31/PendantDisc.lean` lists the discriminants of a degree-2
 endomorphism; `Vendor/Oct31/BornHeight.lean` cites the inert case in prose.
 
-Not built: `j = 16581375` (discriminant `−28`; its 2-isogenous neighbour `j = −3375` has its degree-2 endomorphism with
-kernel a 2-torsion point that Frobenius moves at the inert primes, so `π α = β π` holds with `β` the endomorphism of the
-other kernel, and the mechanism needs `α − β` identified); the split direction (ordinary at split primes); and
-`RH.ClosedPolynomial.hasse_8000`'s inert side, which needs "no `p`-torsion over the closure ⇒ Hasse invariant zero" (not in
-the tree).
+### `j = −3375` and `j = 16581375` (Tom: "Build j = 16581375"; `CMReductionSeven.lean`)
+
+The degree-2 endomorphism of `j = −3375` has its kernel at a 2-torsion point that Frobenius moves at the inert primes, so
+the 2-isogeny route would need `α − β` identified (the Fermat tree's `DualEndData` gives every rational endomorphism an
+integer trace and norm, but nothing fixes them for this one, and it has no theorem that the endomorphism ring is a domain
+or that duals add). Instead, `√−7` itself: on `y² = x³ − 35x − 98` (`cm7`) Vélu's 7-isogeny with a Frobenius-stable kernel
+lands on the twist by `−7`, as at `j = 8000`.
+- The kernel (`seven_*`; quick tests `scratch/cm28_kernel.sage`, `cm7_certs.sage`, certificates `cm7_subst_certs.sage`):
+  `t` a root of `h = x³ + 7x² − 21x − 91` (Sage's kernel polynomial), `y² = t³ − 35t − 98`, `Q = (t, y)`;
+  `2Q = ((−t² − 6t + 7)/4, y(t² + 2t − 47)/16)`, `3Q = ((t² + 2t − 35)/4, y(t² + 4t − 29)/8)`, `6Q = −Q`, so `Q` has
+  order 7 (Mathlib's group law; each coordinate identity a `linear_combination` certificate, multipliers powers of 2 and
+  nonzero coordinates; the resultants and discriminant are `±2^a 7^b`, so everything holds for `p ≠ 2, 7`).
+- Vélu (the Fermat tree's `exists_veluPointHom_oddOrderSummingSet_of_isAlgClosed`, kernel `⟨Q⟩`): the sums over
+  `{Q, 2Q, 3Q}` are `336` and `−4816`, so the quotient is `y² = x³ − 1715x + 33614`, the twist of `cm7` by `−7`; the maps
+  are `N(x)/h(x)²` and `y M(x)/h(x)³` with `N, M ∈ ℤ[x]` (`seven_veluX_num`, `seven_veluY_num`, `frac3_x`, `frac3_y`), so
+  Frobenius passes through them; `⟨Q⟩` is the set of points with `h(x) = 0`, which Frobenius preserves.
+- `u² = −7`, `uᵖ = −u` when `−7` is not a square (`frobenius_sqrt_of_not_isSquare`), so the endomorphism
+  `α = (u-twist) ∘ φ` has `π α = −α π`, and its kernel is `⟨Q⟩`, of order 7 (`noTorsion_of_frobenius_anticomm`, the kernel
+  form of the mechanism): `cm7_supersingular`, over any algebraically closed `κ`, at every `p` with `−7` not a square.
+- `cm28_supersingular`: `y² = x³ − 595x + 5586`'s 2-isogeny at `(14, 0)` lands on `y² = x³ − 560x + 6272`, which `u² = −4`
+  carries to `cm7`. `jNeg3375_supersingular`, `cm28Epoch_supersingular`, `cm28Epoch_end` (maximal order, FLT inputs).
+- Lean cost: the module compiles in about a minute at about 9.7 GB (the two Vélu certificates are the largest).
+
+Not built: the split direction (ordinary at split primes); and the Hasse-invariant forms
+`RH.ClosedPolynomial.hasse_8000` / `hasse_3375`, whose inert sides need "no `p`-torsion over the closure ⇒ Hasse invariant
+zero" (not in the tree).
 
 ## What item 9 still needs
 
 - `RH.OggShtuka.DeuringFrobenius` as stated quantifies over every algebraically closed `κ` of characteristic `p`; the
   theorem here takes `κ` algebraic over `𝔽_p` (where `DeuringEnd` and the matching live). The Ogg doors use it at
   `AlgebraicClosure (ZMod p)`.
-- Deuring's reduction criterion beyond the inert side of `j = 8000, 54000, 287496` (`CMReduction.lean`): `j = 16581375`,
-  the split direction, and the Hasse-invariant form of `RH.ClosedPolynomial.hasse_8000` / `hasse_3375`.
+- Deuring's reduction criterion beyond its inert side for the four CM epochs and `j = −3375` (`CMReduction.lean`,
+  `CMReductionSeven.lean`): the split direction, and the Hasse-invariant form of `RH.ClosedPolynomial.hasse_8000` /
+  `hasse_3375`.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.
 
 No route of its own: `deuringEnd_of_flt` feeds `RH.OggShtuka.oggRings_of_deuring`.

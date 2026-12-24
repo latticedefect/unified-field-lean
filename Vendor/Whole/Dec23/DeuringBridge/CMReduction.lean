@@ -24,9 +24,7 @@ import Vendor.FLT.Theorems.Thm_WeierstrassCurve_exists_coe_eq_veluPointMap2_and_
   algebra ramified exactly at `p`, from the FLT inputs.
 
 Why it is here: it is the inert direction of Deuring's criterion for three of BKL's four other CM epochs, the input that
-puts them in Hartnoll–Yang's quaternion model at their inert primes through `deuringEnd_every_prime`. `j = 16581375`
-(discriminant `−28`) is not here: its 2-isogenous neighbour `j = −3375` has its degree-2 endomorphism with kernel a
-2-torsion point that Frobenius moves.
+puts them in Hartnoll–Yang's quaternion model at their inert primes through `deuringEnd_every_prime`.
 -/
 
 set_option autoImplicit false

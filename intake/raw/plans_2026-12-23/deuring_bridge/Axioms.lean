@@ -3,6 +3,7 @@ import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 import Vendor.Whole.Dec23.DeuringBridge.EpochSupersingular
 import Vendor.Whole.Dec23.DeuringBridge.PizerRamified
 import Vendor.Whole.Dec23.DeuringBridge.CMReduction
+import Vendor.Whole.Dec23.DeuringBridge.CMReductionSeven
 
 #print axioms RH.OggShtuka.baseGen_comb
 #print axioms RH.OggShtuka.mem_baseOrder
@@ -101,3 +102,38 @@ import Vendor.Whole.Dec23.DeuringBridge.CMReduction
 #print axioms RH.OggShtuka.cm8_supersingular
 #print axioms RH.OggShtuka.cmEpoch_supersingular
 #print axioms RH.OggShtuka.cmEpoch_end
+#print axioms RH.OggShtuka.noTorsion_of_frobenius_anticomm
+#print axioms RH.OggShtuka.frobenius_sqrt_of_not_isSquare
+#print axioms RH.OggShtuka.cm7_Δ
+#print axioms RH.OggShtuka.cm28_Δ
+#print axioms RH.OggShtuka.seven_ne_zero_of_charP
+#print axioms RH.OggShtuka.cm7_isElliptic
+#print axioms RH.OggShtuka.cm28_isElliptic
+#print axioms RH.OggShtuka.cm7_j
+#print axioms RH.OggShtuka.cm28_j
+#print axioms RH.OggShtuka.cancel_left
+#print axioms RH.OggShtuka.seven_y_ne
+#print axioms RH.OggShtuka.seven_X2_ne
+#print axioms RH.OggShtuka.seven_X3_ne
+#print axioms RH.OggShtuka.seven_X3_ne_X2
+#print axioms RH.OggShtuka.seven_Y3_ne
+#print axioms RH.OggShtuka.seven_eq2
+#print axioms RH.OggShtuka.seven_eq3
+#print axioms RH.OggShtuka.seven_dbl_x
+#print axioms RH.OggShtuka.seven_dbl_y
+#print axioms RH.OggShtuka.seven_add_x
+#print axioms RH.OggShtuka.seven_add_y
+#print axioms RH.OggShtuka.seven_dbl3_x
+#print axioms RH.OggShtuka.seven_dbl3_y
+#print axioms RH.OggShtuka.seven_tsum
+#print axioms RH.OggShtuka.seven_wsum
+#print axioms RH.OggShtuka.seven_factor
+#print axioms RH.OggShtuka.seven_veluX_num
+#print axioms RH.OggShtuka.seven_veluY_num
+#print axioms RH.OggShtuka.frac3_x
+#print axioms RH.OggShtuka.frac3_y
+#print axioms RH.OggShtuka.cm7_supersingular
+#print axioms RH.OggShtuka.cm28_supersingular
+#print axioms RH.OggShtuka.jNeg3375_supersingular
+#print axioms RH.OggShtuka.cm28Epoch_supersingular
+#print axioms RH.OggShtuka.cm28Epoch_end

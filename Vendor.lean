@@ -3746,6 +3746,7 @@ import Vendor.Whole.Dec23.CubeGlue.LatticeCode
 import Vendor.Whole.Dec23.CubeGlue.Tetracode
 import Vendor.Whole.Dec23.CubeGlue.TetracodeRoots
 import Vendor.Whole.Dec23.DeuringBridge.CMReduction
+import Vendor.Whole.Dec23.DeuringBridge.CMReductionSeven
 import Vendor.Whole.Dec23.DeuringBridge.DeuringEnd
 import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 import Vendor.Whole.Dec23.DeuringBridge.EpochSupersingular

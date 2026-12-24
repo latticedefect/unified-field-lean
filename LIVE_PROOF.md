@@ -5075,8 +5075,8 @@ along the ladder); limits of eigenvalues on a line need not land on a given line
   every cusp form of the 58 certified levels and `ζ`'s zeros on their one line (`dag/viewer/new.html`).
 - PROVED + COND (2026-11-21, intake `RH.ClosedPolynomial`, `ClosedCerts.lean`): `Φ₂(X, X) = −(X − 8000)(X − 1728)(X + 3375)²` and
   `Φ₄(X, X)` by `ring`; the Hasse criterion of `j = 1728` at every prime `≥ 5`; those of `j = 8000`, `−3375` are `sorry` for all
-  primes (each needs Deuring's criterion; the inert side of `j = 8000`, as no point of order `q` over the closure, is
-  `RH.OggShtuka.cm8_supersingular`) and kernel-checked at the 58 certified levels, as are the coin formulas of rungs 1 to 3.
+  primes (each needs Deuring's criterion; the inert sides of `j = 8000` and `−3375`, as no point of order `q` over the
+  closure, are `RH.OggShtuka.cm8_supersingular` and `cm7_supersingular`) and kernel-checked at the 58 certified levels, as are the coin formulas of rungs 1 to 3.
 - PROVED (2026-11-21, intake `RH.HodgeKernel`, `plans_2026-11-21/hodge_kernel/`; no `sorry`, standard axioms): the Weil form is the
   pole-free form with the kernel of `ξ` removed (`weilForm_eq_H0`, `H0_kernel_self = −½`); its open inputs `HodgeIndex` and
   `RelPositive` are each equivalent to Weil positivity (`hodgeIndex_iff_stability`).
