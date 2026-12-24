@@ -76,7 +76,8 @@ theorem w644102 {E : ℕ → Set Ω} (hE : ∀ n, MeasurableSet (E n)) :
   refine (w756499 (iSup_le fun n => C.w927027 (hE n) hU (Set.subset_iUnion E n)) ?_).symm
   rw [C.w950659 _ hU]
   have t := (ENNReal.tendsto_toReal (measure_ne_top C.ν _)).comp
-    (tendsto_measure_iUnion_accumulate (μ := C.ν) (s := E))
+    -- PORT: our `tendsto_measure_iUnion_accumulate` calls the family `f`
+    (tendsto_measure_iUnion_accumulate (μ := C.ν) (f := E))
   exact le_of_tendsto' t fun k => (C.w950659 _ (w790917 hE k)).symm.trans_le
     (w919496.strict.monotone (step k))
 

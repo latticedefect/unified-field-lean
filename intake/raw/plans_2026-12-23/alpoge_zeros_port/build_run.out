@@ -80,3 +80,12 @@ round 78: 1 tried, 1 built, 944/6408 built, 3 set aside, 6 s, lowest available 1
 round 79: 1 tried, 1 built, 945/6408 built, 3 set aside, 5 s, lowest available 18296 MB, 1455 s total
 round 80: 6 tried, 6 built, 951/6408 built, 2 set aside, 11 s, lowest available 17056 MB, 1465 s total
 round 81: 1 tried, 0 built, 951/6408 built, 3 set aside, 6 s, lowest available 20953 MB, 1483 s total
+round 82: 3 tried, 1 built, 952/6408 built, 2 set aside, 9 s, lowest available 21120 MB, 1645 s total
+  repair: convert fix P/M23182.lean [68]
+round 83: 1 tried, 0 built, 952/6408 built, 2 set aside, 6 s, lowest available 19285 MB, 1682 s total
+round 84: 1 tried, 0 built, 952/6408 built, 2 set aside, 6 s, lowest available 19962 MB, 1698 s total
+  repair: convert fix P/M23182.lean [68]
+round 85: 1 tried, 0 built, 952/6408 built, 2 set aside, 7 s, lowest available 19090 MB, 1716 s total
+  repair: convert fix P/M23182.lean [82]
+round 86: 1 tried, 0 built, 952/6408 built, 2 set aside, 7 s, lowest available 20777 MB, 1733 s total
+round 87: 1 tried, 1 built, 953/6408 built, 1 set aside, 8 s, lowest available 19275 MB, 1741 s total

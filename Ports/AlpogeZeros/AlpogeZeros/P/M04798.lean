@@ -23,7 +23,8 @@ theorem w704282 (x y : M.F) :
 
 theorem w187806 (x : M.F) : (w860461 ι x).v008408 = (Fintype.card ι : ℝ≥0) • x.v008408 := by
   simp only [w560912.v008408, w704282]
-  exact Measure.map_smul _ measurable_fst.aemeasurable
+  -- PORT: our `Measure.map_smul` takes `c μ f` and no measurability
+  exact Measure.map_smul _ _ _
 
 private theorem w556185 (x : M.F) : (w860461 ι x).v463997 = Fintype.card ι * x.v463997 := by
   simp only [w560912.v463997, w187806, integral_smul_nnreal_measure, NNReal.smul_def, smul_eq_mul,

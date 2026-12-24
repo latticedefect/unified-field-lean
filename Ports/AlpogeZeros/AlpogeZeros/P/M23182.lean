@@ -84,6 +84,8 @@ theorem w624217 {μ ν : Measure (ℝ × ℝ)} [IsFiniteMeasure μ] [IsFiniteMea
       (C := fun n : ℕ => Ici (c - 1 / ((n : ℝ) + 1)) ×ˢ Ici (c' - 1 / ((n : ℝ) + 1)))
       (fun m n hmn => prod_mono (sh c hmn) (sh c' hmn)) (fun n => measurableSet_Ici.prod measurableSet_Ici)
       fun n => (measureReal_mono (prod_mono (low c n) (low c' n))).trans (hi _ _) using 2
+    -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+    all_goals try with_reducible_and_instances rfl
     ext p
     simp_rw [mem_iInter, mem_prod, mem_Ici, forall_and, sub_le_iff_le_add, ← sub_le_iff_le_add',
       w758572, sub_nonpos]

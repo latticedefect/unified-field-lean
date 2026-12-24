@@ -43,6 +43,10 @@ EDITS = [
      "our `TensorProduct` induction has a `zero` case"),
     ('P/M91757.lean', 'norm_num [v599770, A, Fin.sum_univ_three]', 'norm_num [v599770, A, Fin.sum_univ_three, Matrix.cons_val_two]',
      "our `norm_num` does not reduce `![…] 2` without `Matrix.cons_val_two`"),
+    ('P/M25147.lean', '(tendsto_measure_iUnion_accumulate (μ := C.ν) (s := E))',
+     '(tendsto_measure_iUnion_accumulate (μ := C.ν) (f := E))', "our `tendsto_measure_iUnion_accumulate` calls the family `f`"),
+    ('P/M04798.lean', 'exact Measure.map_smul _ measurable_fst.aemeasurable', 'exact Measure.map_smul _ _ _',
+     "our `Measure.map_smul` takes `c μ f` and no measurability"),
 ]
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
