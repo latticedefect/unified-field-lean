@@ -4,6 +4,7 @@ public import AlpogeZeros.P.M93467
 public import AlpogeZeros.P.M69799
 public import AlpogeZeros.P.M02695
 public import AlpogeZeros.P.M43925
+public import AlpogeZeros.Backport.NumberFieldHouse  -- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/NumberFieldHouse.lean)
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 public import AlpogeZeros.P.M57794
 public import AlpogeZeros.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeZeros/Backport/Convert.lean)
+public import AlpogeZeros.Backport.NumberFieldHouse  -- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/NumberFieldHouse.lean)
 
 @[expose] public section
 

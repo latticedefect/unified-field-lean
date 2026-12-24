@@ -100,6 +100,10 @@ SHIMS = [
      '-- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/IdealPointwise.lean)'),
     (['add_divByMonic', 'smul_divByMonic', 'divByMonicHom', 'divByMonicHom_apply'], 'AlpogeZeros.Backport.PolynomialDivByMonic',
      '-- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/PolynomialDivByMonic.lean)'),
+    (['house_pow'], 'AlpogeZeros.Backport.NumberFieldHouse',
+     '-- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/NumberFieldHouse.lean)'),
+    (['prod_mono_of_subset_of_le_one₀', 'prod_le_prod_of_subset_of_le_one₀'], 'AlpogeZeros.Backport.FinsetProdLeOne',
+     '-- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/FinsetProdLeOne.lean)'),
 ]
 top_import = re.compile(r'^(?:public\s+)?(?:meta\s+)?import\s')
 for names, module, mark in SHIMS:

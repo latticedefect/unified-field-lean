@@ -3,6 +3,7 @@ module
 public import AlpogeZeros.P.M72910
 import AlpogeZeros.P.M12669
 public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (AlpogeZeros/PortShim.lean)
+public import AlpogeZeros.Backport.FinsetProdLeOne  -- PORT: a lemma of Mathlib newer than our pin (AlpogeZeros/Backport/FinsetProdLeOne.lean)
 
 @[expose] public section
 

@@ -69,7 +69,9 @@ private theorem w727381 {K : Set v297605} (w713276 : K.Nonempty) : ∃ (S : Set 
   obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.1 (mem_interior_iff_mem_nhds.1 hy)
   have hKA : K ⊆ affineSpan ℝ (convexHull ℝ S) := by
     rw [affineSpan_convexHull, w477261]; exact subset_affineSpan ℝ K
-  refine ⟨S, y, r, (finiteDimensional_iff_setFinite ℝ hind).1 inferInstance, hSK,
+  -- PORT: their `finiteDimensional_iff_setFinite` (2026-09) replaced our `finite_set_of_fin_dim_affineIndependent`, which
+  -- asks the ambient space to be finite-dimensional
+  refine ⟨S, y, r, finite_set_of_fin_dim_affineIndependent ℝ hind, hSK,
     by have := interior_subset hy; exact this, hr, fun p hp q hq t ht => ?_⟩
   exact hball (a := ⟨_, AffineSubspace.smul_vsub_vadd_mem _ t (hKA hp) (hKA hq) y.2⟩)
     (by simpa [Subtype.dist_eq, dist_eq_norm] using ht)

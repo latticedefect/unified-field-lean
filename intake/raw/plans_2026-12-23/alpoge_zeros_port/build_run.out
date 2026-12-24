@@ -343,3 +343,7 @@ round 294: 1 tried, 1 built, 2362/6408 built, 7 set aside, 10 s, lowest availabl
 round 295: 1 tried, 1 built, 2363/6408 built, 7 set aside, 9 s, lowest available 22170 MB, 5326 s total
 round 296: 1 tried, 1 built, 2364/6408 built, 7 set aside, 12 s, lowest available 20945 MB, 5339 s total
 round 297: 1 tried, 1 built, 2365/6408 built, 7 set aside, 7 s, lowest available 19024 MB, 5346 s total
+round 298: 6 tried, 0 built, 2365/6408 built, 7 set aside, 20 s, lowest available 18468 MB, 5653 s total
+round 299: 6 tried, 0 built, 2365/6408 built, 7 set aside, 12 s, lowest available 18466 MB, 5686 s total
+  repair: 7 files given AlpogeZeros.Backport.NumberFieldHouse
+round 300: 1 tried, 0 built, 2365/6408 built, 7 set aside, 8 s, lowest available 18823 MB, 5720 s total
