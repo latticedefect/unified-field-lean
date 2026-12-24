@@ -85,7 +85,10 @@ private theorem w797361 (hx : Q x) : w023178 (L := r.M.Sub Unit) fun b => r.ρ (
   · have hr := R.w696797 hQ h.w727006 h.pair hx a
     rw [map_measureReal_apply hm measurableSet_Ici]
     exact (r.w640717 _ hr.1.1 hr.1.2.1).trans hr.2
-  · exact r.mass.trans probReal_univ.symm
+  -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an
+  -- instance for every `f`; ours needs `f` measurable (`hm`)
+  · have := Measure.isProbabilityMeasure_map (μ := ProbabilityTheory.gaussianReal 0 1) hm.aemeasurable
+    exact r.mass.trans probReal_univ.symm
 
 end w733841
 

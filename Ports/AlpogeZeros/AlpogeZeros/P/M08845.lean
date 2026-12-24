@@ -101,7 +101,8 @@ lemma w579383 (h3 : w143642 w859874 γ) (h : Bool) (κ : w227138 x) (v : w071100
   by_cases hκ : κ.1 = h
   · rw [if_pos hκ]
     exact (h3 κ.2 (w292559 c fun j => m j (.inr κ)) v α).w876644 (w020741 := v632250 c h)
-      (fun p => .inr (p.1, (κ.1, ⟨κ.2, p.2⟩))) fun p => by simp [v632250, w292559, hκ]
+      -- PORT: our `simp` leaves `decide P = decide P` at two `Decidable` instances
+      (fun p => .inr (p.1, (κ.1, ⟨κ.2, p.2⟩))) fun p => by simp [v632250, w292559, hκ] <;> congr 1
   · rw [if_neg hκ]
     exact v468098.v807956 false fun y y' hy => by
       simp only [v159054, fun p : J × w433119 κ.2 w => hy (.inr (p.1, κ.1, ⟨κ.2, p.2⟩)) (by simp [v632250, hκ])]

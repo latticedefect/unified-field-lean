@@ -63,7 +63,9 @@ def w230929 (A : v746865) : Type 1 := {r : (v463352 A →₀ ℤ) × ℝ // w916
 instance : SMul (w354531 v642603) (w230929 A) := ⟨fun g r => ⟨(move g r.1.1, r.1.2), r.2.move g⟩⟩
 
 theorem w194015 (c : v463352 A →₀ ℤ) : move 1 c = c := by
+  -- PORT: our `simp` leaves `Finsupp.mapDomain (fun x => x) c = c`
   simp [move]
+  exact Finsupp.mapDomain_id
 
 theorem move_mul (g h : w354531 v642603) (c : v463352 A →₀ ℤ) : move (g * h) c = move g (move h c) := by
   simp only [move, Finsupp.mapDomain.addMonoidHom_apply, ← Finsupp.mapDomain_comp, mul_smul]

@@ -154,7 +154,8 @@ theorem w039973.w883009 (C : w039973) (x : w048932 v297605) {ε : ℝ} (hε : 0 
       simp only [t, Set.setOf_forall]
       exact isClosed_iInter fun l => isClosed_iInter fun _ =>
         isClosed_le (Flat.v959279 l) continuous_const)
-    (Set.disjoint_left.2 fun G ⟨hG, w860779⟩ w264725 => by
+    -- PORT: our `IsCompact.elim_directed_family_closed` takes and gives `s ∩ _ = ∅` where theirs has `Disjoint s _`
+    (Set.disjoint_iff_inter_eq_empty.1 <| Set.disjoint_left.2 fun G ⟨hG, w860779⟩ w264725 => by
       have w848406 : G.val x ≤ C.F.val x - ε := w860779
       rw [Set.mem_iInter] at w264725
       rw [C.minimal G hG (w392974 (C.w475112 _ C.mem) (C.w475112 _ hG) fun l hl =>
@@ -166,6 +167,6 @@ theorem w039973.w883009 (C : w039973) (x : w048932 v297605) {ε : ℝ} (hε : 0 
       fun G hG l hl => (hG l (List.mem_append_left _ hl)).trans (by simp),
       fun G hG l hl => (hG l (List.mem_append_right _ hl)).trans (by simp)⟩
   exact ⟨i.1.1, i.1.2, i.2.1, i.2.2, fun G hG h => not_lt.1 fun hlt =>
-    Set.disjoint_left.1 hi ⟨hG, hlt.le⟩ h⟩
+    Set.disjoint_left.1 (Set.disjoint_iff_inter_eq_empty.2 hi) ⟨hG, hlt.le⟩ h⟩
 
 end w357961

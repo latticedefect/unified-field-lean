@@ -256,7 +256,8 @@ theorem w362801 (hp : 3 ≤ p) {I : Set ℝ} (hI : MeasurableSet I) :
   have w260099 := w810512 hp (c • ν)
     (by simp [hsupp])
     (by rw [w688553, huniv]; field_simp)
-    (by rw [Measure.map_smul, w836948]; exact (w119225 (p := p) _).aemeasurable)
+    -- PORT: our `rw` already closes this goal
+    (by rw [Measure.map_smul, w836948] <;> exact (w119225 (p := p) _).aemeasurable)
   rw [← w260099, w688553]
   field_simp
 
