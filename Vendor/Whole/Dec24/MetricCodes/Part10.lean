@@ -2504,7 +2504,8 @@ theorem normalizedNegativeSector_canonicalAxis_inner_eq_zero
     (normalizedGTTransverseNegativeSector
       lam mu kappa row hnu hnuGram hfinite hraise).toLinearMap q]
   unfold normalizedGTTransverseNegativeSector
-  rw [normalizedChannelIsometry_adjoint_apply,
+  -- PORT: `rw` of the source is `erw`: at this pin the first pattern is found only up to unfolding instances.
+  erw [normalizedChannelIsometry_adjoint_apply,
     gtTransverseNegativeSector_adjoint_canonicalAxis_eq_zero
       lam mu row hnu hnuGram hmu hmuGram p,
     smul_zero, inner_zero_left]
@@ -2529,7 +2530,8 @@ theorem normalizedPositiveSector_canonicalAxis_inner_eq_zero
     (normalizedGTTransversePositiveSector
       lam mu nu row hmunu hmu hnu hnuGram).toLinearMap q]
   unfold normalizedGTTransversePositiveSector
-  rw [normalizedChannelIsometry_adjoint_apply,
+  -- PORT: `rw` of the source is `erw`: at this pin the first pattern is found only up to unfolding instances.
+  erw [normalizedChannelIsometry_adjoint_apply,
     gtTransversePositiveSector_adjoint_canonicalAxis_eq_zero
       lam mu nu row hmunu hnu hnuGram hmu hmuGram p,
     smul_zero, inner_zero_left]

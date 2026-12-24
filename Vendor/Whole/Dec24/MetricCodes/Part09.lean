@@ -1631,6 +1631,10 @@ theorem isotropicMatrix_det_ne_zero
     Matrix.det (fun a p : Fin (r + 1) => isotropicVariable h a p) ≠ 0 := by
   intro hzero
   have heval := congrArg (MvPolynomial.eval diagonalEvaluation) hzero
+  -- PORT: at this pin `rw` does not see a function as a matrix; the matrix is named with `Matrix.of` first.
+  replace heval : MvPolynomial.eval diagonalEvaluation
+      (Matrix.det (Matrix.of fun a p : Fin (r + 1) => isotropicVariable h a p)) =
+        MvPolynomial.eval diagonalEvaluation 0 := heval
   rw [(MvPolynomial.eval diagonalEvaluation).map_det, map_zero] at heval
   have hmatrix :
       (fun a p : Fin (r + 1) =>
@@ -1652,7 +1656,10 @@ theorem isotropicMatrix_transpose_mulVec_injective
     v = 0 := by
   by_contra hne
   have hdet := (Matrix.exists_mulVec_eq_zero_iff).mp ⟨v, hne, hv⟩
-  rw [Matrix.det_transpose] at hdet
+  -- PORT: `rw [Matrix.det_transpose] at hdet` of the source; at this pin `rw` does not see a function as a matrix, so
+  -- `Matrix.det_transpose` is applied to the matrix named with `Matrix.of`.
+  replace hdet : Matrix.det (Matrix.of fun a p : Fin (r + 1) => isotropicVariable h a p) = 0 :=
+    (Matrix.det_transpose _).symm.trans hdet
   exact isotropicMatrix_det_ne_zero h hdet
 
 theorem isotropicMatrix_unusedDerivative_eq_zero_of_shortRoot
@@ -9885,10 +9892,12 @@ theorem orthogonalJacobiTrudiMatrix_raiseWeight_eq_updateRow
           (((lam i : ℤ) - (i.val : ℤ)) + 1) (j.val : ℤ)) := by
   ext k j
   by_cases hk : k = i
+  -- PORT: in this proof and the next `Matrix.updateRow` in the `simp` sets of the source is `Matrix.updateRow_apply`:
+  -- at this pin unfolding `Matrix.updateRow` leaves a `Function.update` of a matrix that `simp` does not evaluate.
   · subst k
-    simp [Matrix.updateRow,
+    simp [Matrix.updateRow_apply,
       orthogonalTensorPieriCoefficient_raise_row, raiseWeight]
-  · simp [Matrix.updateRow, hk, raiseWeight,
+  · simp [Matrix.updateRow_apply, hk, raiseWeight,
       orthogonalTensorPieriCoefficient_update_row_ne n lam k i j
         (lam i + 1) hk]
 
@@ -9902,10 +9911,10 @@ theorem orthogonalJacobiTrudiMatrix_lowered_eq_updateRow
   ext k j
   by_cases hk : k = i
   · subst k
-    simp [Matrix.updateRow,
+    simp [Matrix.updateRow_apply,
       orthogonalTensorPieriCoefficient_lower_row n lam i j hi,
       loweredInternalYoungWeight]
-  · simp [Matrix.updateRow, hk, loweredInternalYoungWeight,
+  · simp [Matrix.updateRow_apply, hk, loweredInternalYoungWeight,
       orthogonalTensorPieriCoefficient_update_row_ne n lam k i j
         (lam i - 1) hk]
 
@@ -11504,7 +11513,8 @@ theorem paddedPieriSource_retained_eq_appendZero
       raiseWeight (appendZeroWeight lam) row.val =
           raiseWeight (appendZeroWeight lam)
             (row.val.castPred hrow).castSucc := by
-              rw [Fin.castSucc_castPred]
+              -- PORT: `rw [Fin.castSucc_castPred]` of the source, which does not find its pattern at this pin.
+              exact congrArg (raiseWeight (appendZeroWeight lam)) (Fin.castSucc_castPred _ _).symm
       _ = _ := raiseWeight_appendZeroWeight_castSucc lam _
   · change loweredInternalYoungWeight (appendZeroWeight lam) row.val =
       appendZeroWeight (loweredInternalYoungWeight lam
@@ -12882,8 +12892,10 @@ theorem selectedSignedEigenspace_le_youngClebschLower_range
   have hpadInter : Interlaces padded (appendZeroWeight mu) := by
     have h := fullBranchSignature_interlaces_appendZeroWeight low
       (fullBranchOfInterlaces mu hfinite.2)
-    simpa only [padded, fullBranchOfInterlaces_signature_eq_appendZeroWeight]
-      using h
+    -- PORT: `simpa only [padded, fullBranchOfInterlaces_signature_eq_appendZeroWeight] using h` of the source, which does
+    -- not rewrite at this pin; the equation is applied directly.
+    exact Eq.mp (congrArg (Interlaces padded)
+      (fullBranchOfInterlaces_signature_eq_appendZeroWeight mu hfinite.2)) h
   have hpadFinite : FiniteInterlacing (n + 1) padded
       (appendZeroWeight mu) := ⟨hn, hpadInter⟩
   let F := physicalPaddedPieriChannel hn low hpadded
@@ -17274,7 +17286,8 @@ theorem normalizedGTTransverseWallSector_axis_inner_eq_zero
   rw [← LinearMap.adjoint_inner_right
     (normalizedGTTransverseWallSector lam mu h hn hlast).toLinearMap p]
   unfold normalizedGTTransverseWallSector
-  rw [normalizedChannelIsometry_adjoint_apply]
+  -- PORT: `rw` of the source is `erw`: at this pin the pattern is found only up to unfolding instances.
+  erw [normalizedChannelIsometry_adjoint_apply]
   have hraw :
       (gtTransverseWallSector lam mu h hn hlast).adjoint
         (canonicalGelfandTsetlinAxisTensor lam mu h hgram q) = 0 := by
