@@ -1,9 +1,0 @@
-import YMCentre.Unrestricted.MidSlicePurity4D
-import YMCentre.Unrestricted.WeakCouplingSeamAndPosControl
-#print axioms YMCentre.IR.CoupledPurityDoubling4D.CoupledBoxData.uniform_gap_4D
-#print axioms YMCentre.Unrestricted.wilsonCoupledBox4D_unrestricted
-#print axioms YMCentre.Unrestricted.wilsonCoupledBox4D_unrestricted_diag
-#print axioms YMCentre.Unrestricted.wilson_conditional_physical_rate_unrestricted
-#print axioms YMCentre.Unrestricted.wilson_periodic_twoSlice_cov_le_unrestricted
-#print axioms YMCentre.Unrestricted.wilson_purity_deficit_equiv_hellinger
-#print axioms YMCentre.Unrestricted.wilson_physical_rate_and_cov_of_midSlice_hellinger
