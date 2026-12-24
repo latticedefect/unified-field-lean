@@ -94,6 +94,16 @@ cases with `g = 0, …, 3`: all within 1.1 standard errors.
 
 Not covered: SU(3). Four dimensions, where the fluxes through the faces of each cube are tied, is `RH.CubeGlue` (`plans_2026-12-23/cube_glue/`).
 
+## What the record had before genus `g`
+
+Searched after building, over the same places as in `plans_2026-12-23/rotor_lee_yang/NOTES.md`: Migdal, Witten zeta, 2D Yang–Mills, heat kernel with gauge or surface, genus with gauge or
+moduli, `2g − 2`, pair of pants, flat connections, closed surface, commutator with Haar or character, handle, `a b a⁻¹ b⁻¹`, `ζ(2s ± …)`, `ζ(2g − 2)`.
+
+- Genus one is the record's: Schultz's `torusZ`, `RH.MigdalJoin.migdal_torus`, and 1–12 above. Genus `g` was only in this file, as the next step with its weights and `ζ(2g − 2)`.
+- `chiK_glue` and `chiK_handle` rest on Schultz's `schur_junction_native` and `char_orthonormal`; gluing one plaquette on is his `absorb` (`TorusRing.lean`).
+- Fusing links of a closed surface, for any gauge group with scalar commutant in the defining representation, is `SphereFusion.integral_fuse` and `SphereRun.Chain.value` of `ym_gap`.
+- Not found: a surface of genus `g ≥ 2` or `g = 0`, `surface_glue`, `genusZ_hasSum`, `mellin_ymGenus`, `genus_zeros_on_line`, `tendsto_zero_area`.
+
 ## SU(3) (`SU3Torus.lean`; Tom, 2026-12-22: "Try SU(3)")
 
 `Vendor/Whole/Dec22/YangMillsTheta/SU3Torus.lean`, namespace `RH.SU3Torus`, 23 theorems; in `Axioms.lean` / `axioms.out` with the

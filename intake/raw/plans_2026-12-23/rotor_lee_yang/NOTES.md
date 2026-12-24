@@ -18,6 +18,22 @@ AI-generated, no part checked and understood by a human. Its Lean is at
 its written proof was the map, and the definitions and proofs in this folder are written for this tree. Of its Lean only the
 statement file and the check file were read.
 
+## What the record had before this folder
+
+Tom, 2026-12-23: "Check the rotor and genus g work too". Searched after building, over every `*.lean`, `*.md` and `*.tex` in `Vendor`, `Ports`, `Theorems`, `Definitions`,
+`intake/raw` (the submissions and the thesis included), `.lake/ym_gap/YMGap`, `dag`, `docs`, `paper`, `literature`: Lee–Yang, rotor, n-vector, O(N), multicomponent, Dunlop, Lieb–Sokal,
+XY, Heisenberg, ferromagnet; Grace, Walsh, Szegő, apolar, Asano, Lie ball, stable polynomial; exponential decay, clustering, Dobrushin, correlation, three lines, Harnack; `S³` or unit
+quaternions with Haar measure.
+
+| Here | Before |
+|---|---|
+| spins with `D ≥ 2` components | not found; Lee–Yang was there for Ising spins, `D = 1`: `RH.Ruelle.NSpinFull`, `RH.HeckeLeeYang.leeYang_circle` |
+| a Hecke operator as a ferromagnet, with Lee–Yang for it | `RH.HeckeLeeYang` (Ising), and the thesis's remark that `B₂(p)` is one (`intake/raw/thesis_rh/RH_PROOF_PATH_2026-09-11.md`, row 1); the step to rotors is what this folder adds |
+| `rotorDecay` | not found; other decay theorems are for the Wilson action at small coupling and no field: `ym_gap`'s `TimeClustering`, `PlaquetteWeightClustering` |
+| `map_sphereMap`, `integral_isometry` (the sphere's measure is invariant under rotations) | the same fact in `Ports/OpenaiErh/OAI/Probability/Perceptron/Sphere/SphereIsometryMap.lean` (`sphereIsometryMap_preserving`) and `intake/raw/lattice_collab/src/formal/modern/SphereMeasure.lean` (`sphereRotation_measurePreserving`) |
+| `map_toSU` (Haar measure of `SU(2)` is the uniform measure of `S³`) | in Hopf coordinates, in the tree: `hopfIntegral_eq_integral_sunHaar` (`Seth/YMCentre/Compactified/HopfHaarUniqueness.lean`) |
+| `grace`, the heat flow, `su2_leeYang`, `wilson_oneDir` | not found |
+
 ## What is proved
 
 | Theorem | Statement |
