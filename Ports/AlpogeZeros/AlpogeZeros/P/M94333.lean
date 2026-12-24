@@ -37,7 +37,7 @@ theorem w580673 [DecidableEq ρ] {s : w911996 v642603 ρ κ} (hs : s.v225906 w14
     refine le_of_tendsto' (integral_tendsto_of_tendsto_of_monotone
       (fun n : ℕ => (hB.2 (n + 1) 1 (by positivity) one_pos).1) hB.1
       (.of_forall fun r n m hnm => sub_le_sub_right (w743819 (hm r).1 (hm r).2
-        (Nat.cast_add_one_pos n) (Nat.cast_add_one_pos m) (by simpa)) _)
+        (Set.mem_Ioi.2 (Nat.cast_add_one_pos n)) (Set.mem_Ioi.2 (Nat.cast_add_one_pos m)) (by simpa)) _)
       (.of_forall fun r => ((v556251.w253585 (hm r).1 (hm r).2).2.2.comp
         (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)).sub_const _)) fun n =>
       w677707 fun ξ hξ => (hB.2 _ ξ (by positivity) hξ).2.1.trans

@@ -435,3 +435,7 @@ round 17: 6 tried, 6 built, 2758/6408 built, 2 set aside, 11 s, lowest available
 round 18: 5 tried, 5 built, 2763/6408 built, 2 set aside, 11 s, lowest available 19453 MB, 411 s total
 round 19: 2 tried, 2 built, 2765/6408 built, 2 set aside, 13 s, lowest available 21307 MB, 425 s total
 round 20: 3 tried, 2 built, 2767/6408 built, 1 set aside, 8 s, lowest available 20391 MB, 467 s total
+round 21: 7 tried, 6 built, 2773/6408 built, 1 set aside, 22 s, lowest available 17763 MB, 524 s total
+round 22: 4 tried, 4 built, 2777/6408 built, 1 set aside, 18 s, lowest available 18383 MB, 542 s total
+round 23: 4 tried, 3 built, 2780/6408 built, 1 set aside, 15 s, lowest available 21270 MB, 601 s total
+round 24: 4 tried, 4 built, 2784/6408 built, 1 set aside, 53 s, lowest available 17930 MB, 655 s total
