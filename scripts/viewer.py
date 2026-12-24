@@ -317,6 +317,7 @@ AREA_OF_PREFIX = {
     'RH.ErhFill': 10,
     'RH.AlpogePortErh': 10, 'w493061': 0,
     'RH.AlpogePortTargets': 10, 'w897157': 0, 'w257247': 0, 'w638770': 0,
+    'RH.WavePrimeDoor': 10,
     'RH.QueensKerr': 4,
     'RH.MigdalJoin': 4, 'YMCentre': 4, 'YMIRBasin': 4, 'StatementsV3': 4,
     'RH.HeckeTau': 5,

@@ -11465,6 +11465,9 @@ import Vendor.Whole.Dec24.TwoDTransfer.PlaneTorus
 import Vendor.Whole.Dec24.TwoDTransfer.RowDisc
 import Vendor.Whole.Dec24.TwoDTransfer.SeriesKernel
 import Vendor.Whole.Dec24.TwoDTransfer.WilsonSlice
+import Vendor.Whole.Dec24.WavePrimeDoor.Continuation
+import Vendor.Whole.Dec24.WavePrimeDoor.Door
+import Vendor.Whole.Dec24.WavePrimeDoor.Satake
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition
