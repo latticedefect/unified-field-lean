@@ -47,10 +47,14 @@ a rational `β` with `β² + q = tβ`, `p ∣ q`, `p ∤ t` has a point of order
   has norm `p` in the order, and at `p ≥ 5` it squares to `−p`;
 * **the Schwarzschild epoch at an inert prime** (`schwarzschild_quaternion`, `schwarzschild_quaternion_of_flt`): on
   `y² = x³ − x` at `p ≡ 3 mod 4`, `p ≥ 7`, supersingular over `κ`, the quarter turn `ι : (x, y) ↦ (−x, iy)` and Frobenius
-  `π` have `ι² = −1`, `π² = −p`, `πι = −ιπ`, the relations of `i`, `j` in the record's algebra `(−1, −p)`.
+  `π` have `ι² = −1`, `π² = −p`, `πι = −ιπ`, the relations of `i`, `j` in the record's algebra `(−1, −p)`;
+* **the flux corner at `p ≡ 2 mod 3`** (`flux_quaternion`, `flux_quaternion_of_flt`): on `y² = x³ + 1` at `p ≥ 5`,
+  supersingular over `κ`, the third turn `ρ : (x, y) ↦ (ζx, y)` and Frobenius have `ρ³ = 1`, `πρ = ρ²π`, `π² = −p`;
+  `ρ ≠ 1` and the order has no zero divisors, so `ρ² + ρ + 1 = 0`, and `I = 2ρ + 1` has `I² = −3`, `πI = −Iπ`: the
+  relations of `(−3, −p)`.
 
 Not here: the primes `p ≡ 1 mod 12` other than those with an algebra in the record, which need a definite algebra
-ramified exactly at `p`; supersingularity of `y² = x³ − x` over `κ` itself (the record has it over `𝔽_p`).
+ramified exactly at `p`; supersingularity of `y² = x³ − x` and `y² = x³ + 1` over `κ` itself (the record has it over `𝔽_p`).
 -/
 
 set_option autoImplicit false
@@ -1031,5 +1035,233 @@ theorem schwarzschild_quaternion_of_flt (hD : DeuringEvery)
   have hdef := RH.CdData.isDefiniteRamifiedExactlyAt_neg_one_family p Fact.out hp4
   obtain ⟨Λ, θ, hΛ, hθ, hθΛ⟩ := deuringEnd_of_flt hD hCD hfin p κ _ _ hdef (schCurve κ) hss
   exact schwarzschild_quaternion hp4 hp5 hdef hss Λ hΛ θ hθ hθΛ
+
+/-! ## 10. The flux corner at `p ≡ 2 mod 3` is the quaternion algebra `(−3, −p)` -/
+
+section Flux
+
+variable {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ] {p : ℕ} [Fact p.Prime] [CharP κ p]
+
+/-- The flux corner's curve `y² = x³ + 1` (`j = 0`, the curve of `RH.BilliardBound.fluxCurve`). -/
+def fluxE (κ : Type) [Field κ] : WeierstrassCurve κ := ⟨0, 0, 0, 0, 1⟩
+
+omit [IsAlgClosed κ] [DecidableEq κ] in
+theorem fluxE_isElliptic (hp2 : p ≠ 2) (hp3 : p ≠ 3) : (fluxE κ).IsElliptic := by
+  rw [WeierstrassCurve.isElliptic_iff]
+  have h2 : (2 : κ) ≠ 0 := Ring.two_ne_zero (by rw [ringChar.eq κ p]; exact hp2)
+  have h3 : (3 : κ) ≠ 0 := by
+    intro h
+    have := (CharP.cast_eq_zero_iff κ p 3).1 (by exact_mod_cast h)
+    have hp : p.Prime := Fact.out
+    rcases (Nat.dvd_prime Nat.prime_three).1 this with h1 | h1
+    · exact hp.one_lt.ne' h1
+    · exact hp3 h1
+  have hΔ : (fluxE κ).Δ = -(2 ^ 4 * 3 ^ 3) := by
+    simp [fluxE, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
+      WeierstrassCurve.b₈]
+    norm_num
+  rw [hΔ]
+  exact isUnit_iff_ne_zero.mpr (neg_ne_zero.mpr (mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)))
+
+omit [IsAlgClosed κ] [DecidableEq κ] in
+theorem fluxE_map_frobenius : (fluxE κ).map (frobenius κ p) = fluxE κ := by
+  ext <;> simp [fluxE]
+
+omit [IsAlgClosed κ] in
+/-- **The third turn `ρ : (x, y) ↦ (ζ x, y)`**, `ζ² + ζ + 1 = 0`, a change of variables fixing the curve. -/
+theorem exists_flux_rho (ζ : κ) (hζ : ζ ^ 2 + ζ + 1 = 0) :
+    ∃ ρ : (fluxE κ).toAffine.Point ≃+ (fluxE κ).toAffine.Point,
+      ∀ (x y : κ) (h : (fluxE κ).toAffine.Nonsingular x y),
+        ∃ h' : (fluxE κ).toAffine.Nonsingular (ζ * x) y, ρ (.some x y h) = .some _ _ h' := by
+  have hζ3 : ζ ^ 3 = 1 := by linear_combination (ζ - 1) * hζ
+  have hζ0 : ζ ≠ 0 := by
+    intro h0; rw [h0] at hζ3; norm_num at hζ3
+  set C : WeierstrassCurve.VariableChange κ := ⟨Units.mk0 ζ hζ0, 0, 0, 0⟩ with hCdef
+  have hu : ((C.u⁻¹ : κˣ) : κ) = ζ ^ 2 := by
+    rw [hCdef]
+    simp only [Units.val_inv_eq_inv_val, Units.val_mk0]
+    field_simp
+    linear_combination -hζ3
+  have hC : C • fluxE κ = fluxE κ := by
+    ext
+    · rw [WeierstrassCurve.variableChange_a₁]; simp [fluxE, hCdef]
+    · rw [WeierstrassCurve.variableChange_a₂]; simp [fluxE, hCdef]
+    · rw [WeierstrassCurve.variableChange_a₃]; simp [fluxE, hCdef]
+    · rw [WeierstrassCurve.variableChange_a₄]; simp [fluxE, hCdef]
+    · rw [WeierstrassCurve.variableChange_a₆, hu]
+      simp only [fluxE, hCdef]
+      linear_combination (ζ ^ 9 + ζ ^ 6 + ζ ^ 3 + 1) * hζ3
+  obtain ⟨e, he⟩ := WeierstrassCurve.exists_addEquiv_point_variableChange (fluxE κ) C
+  refine ⟨e.trans (pointAddEquivOfEq hC), fun x y h => ?_⟩
+  obtain ⟨h', he'⟩ := he x y h
+  have ex : ((C.u⁻¹ : κˣ) : κ) ^ 2 * (x - C.r) = ζ * x := by
+    rw [hu]; simp only [hCdef]; linear_combination (ζ * x) * hζ3
+  have ey : ((C.u⁻¹ : κˣ) : κ) ^ 3 * (y - C.s * x + (C.s * C.r - C.t)) = y := by
+    rw [hu]; simp only [hCdef]; linear_combination (y * (ζ ^ 3 + 1)) * hζ3
+  have h'' : (fluxE κ).toAffine.Nonsingular (ζ * x) y := by
+    rw [← ex, ← ey]; exact hC ▸ h'
+  refine ⟨h'', ?_⟩
+  rw [AddEquiv.trans_apply, he', pointAddEquivOfEq_some]
+  exact Affine.Point.some_congr ex ey _ _
+
+/-- A definite algebra has no zero divisors. -/
+theorem eq_zero_or_eq_zero_of_mul {a b : ℚ} (ha : a < 0) (hb : b < 0) {x y : ℍ[ℚ, a, b]} (h : x * y = 0) :
+    x = 0 ∨ y = 0 := by
+  have h1 := congrArg nrd h
+  rw [RH.CdBalance.nrd_mul, nrd_zero] at h1
+  rcases mul_eq_zero.1 h1 with h2 | h2
+  · exact Or.inl ((nrd_eq_zero_iff ha hb x).1 h2)
+  · exact Or.inr ((nrd_eq_zero_iff ha hb y).1 h2)
+
+/-- **The flux corner at `p ≡ 2 mod 3` is a quaternion.** At `p ≡ 2 mod 3`, `p ≥ 5`, if `y² = x³ + 1` is supersingular
+over `κ`, its endomorphism ring contains the third turn `ρ` and Frobenius `π` with `ρ³ = 1`, `ρ² + ρ + 1 = 0`, `π² = −p`
+and `πρ = ρ²π`; so `I = 2ρ + 1` has `I² = −3` and `πI = −Iπ`: the relations of `i`, `j` in the record's algebra
+`(−3, −p)`. On the proof path: the flux corner of the eight M-theory fluxes read as a point of Hartnoll–Yang's quaternion
+model at level `p`. -/
+theorem flux_quaternion (hp3 : p % 3 = 2) (hp5 : 5 ≤ p) {a b : ℚ} (hdef : IsDefiniteRamifiedExactlyAt a b p)
+    (hss : ∀ P : (fluxE κ).toAffine.Point, p • P = 0 → P = 0)
+    (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsMaximalOrder Λ)
+    (θ : ↥(WeierstrassCurve.rationalEndSubring κ (fluxE κ)) →+* ℍ[ℚ, a, b])
+    (hθ : Function.Injective θ) (hθΛ : Set.range θ = (Λ : Set ℍ[ℚ, a, b])) :
+    ∃ ρ π : ↥(WeierstrassCurve.rationalEndSubring κ (fluxE κ)),
+      ρ * ρ * ρ = 1 ∧ ρ * ρ + ρ + 1 = 0 ∧ π * π = -(p : ↥(WeierstrassCurve.rationalEndSubring κ (fluxE κ))) ∧
+        π * ρ = ρ * ρ * π ∧ (2 * ρ + 1) * (2 * ρ + 1) = -3 ∧ π * (2 * ρ + 1) = -((2 * ρ + 1) * π) := by
+  classical
+  have hp : p.Prime := Fact.out
+  have ha := hdef.neg_left
+  have hb := hdef.neg_right
+  have : (fluxE κ).IsElliptic := fluxE_isElliptic (p := p) (by omega) (by omega)
+  have h2 : (2 : κ) ≠ 0 := Ring.two_ne_zero (by rw [ringChar.eq κ p]; omega)
+  have h3 : (3 : κ) ≠ 0 := by
+    intro h
+    have := (CharP.cast_eq_zero_iff κ p 3).1 (by exact_mod_cast h)
+    rcases (Nat.dvd_prime Nat.prime_three).1 this with h1 | h1 <;> omega
+  -- a primitive cube root of unity
+  obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (-3 : κ) two_pos
+  set ζ : κ := (-1 + r) / 2 with hζdef
+  have hζ : ζ ^ 2 + ζ + 1 = 0 := by
+    rw [hζdef]; field_simp; linear_combination hr
+  have hζ3 : ζ ^ 3 = 1 := by linear_combination (ζ - 1) * hζ
+  have hζ1 : ζ ≠ 1 := by
+    intro h1; rw [h1] at hζ; norm_num at hζ; exact h3 hζ
+  have hζp : ζ ^ p = ζ ^ 2 := by
+    obtain ⟨k, hk⟩ : ∃ k, p = 3 * k + 2 := ⟨p / 3, by omega⟩
+    rw [hk, pow_add, pow_mul, hζ3, one_pow, one_mul]
+  -- the third turn and Frobenius
+  obtain ⟨ρ, hρ⟩ := exists_flux_rho ζ hζ
+  have hρr : ρ.toAddMonoidHom ∈ WeierstrassCurve.rationalHomSet κ (fluxE κ) (fluxE κ) :=
+    rational_of_formula _ _ _ ζ 0 1 0 0 fun x y h => by
+      obtain ⟨h', he⟩ := hρ x y h
+      have ex : ζ * x = ζ * x + 0 := by ring
+      have ey : y = 1 * y + 0 * x + 0 := by ring
+      exact ⟨by rw [← ex, ← ey]; exact h', he.trans (Affine.Point.some_congr ex ey _ _)⟩
+  obtain ⟨hr₁, hrs₁⟩ := pointAddEquivOfEq_rational (fluxE_map_frobenius (κ := κ) (p := p))
+  obtain ⟨π, hπ, hππ⟩ := frob_iso_sq hp5 hdef (fluxE κ) hss Λ hΛ θ hθ hθΛ
+    (pointAddEquivOfEq (fluxE_map_frobenius (κ := κ) (p := p))) hr₁ hrs₁
+  have hπP : ∀ (x y : κ) (h : (fluxE κ).toAffine.Nonsingular x y),
+      (π : AddMonoid.End ((fluxE κ).baseChange κ).toAffine.Point) (.some x y h) =
+        .some (x ^ p) (y ^ p) ((fluxE_map_frobenius (κ := κ) (p := p)) ▸
+          ((fluxE κ).toAffine.map_nonsingular (frobenius κ p).injective x y).mpr h) := by
+    intro x y h
+    rw [hπ]
+    show pointAddEquivOfEq _ (WeierstrassCurve.ratPointMap (frobenius κ p) (.some x y h)) = _
+    rw [WeierstrassCurve.ratPointMap_some, pointAddEquivOfEq_some]
+    rfl
+  let ρE : ↥(WeierstrassCurve.rationalEndSubring κ (fluxE κ)) := ⟨ρ.toAddMonoidHom, Subring.subset_closure hρr⟩
+  let ρb : ((fluxE κ).baseChange κ).toAffine.Point ≃+ ((fluxE κ).baseChange κ).toAffine.Point := ρ
+  have hρb : ∀ (x y : κ) (h : ((fluxE κ).baseChange κ).toAffine.Nonsingular x y),
+      ∃ h' : ((fluxE κ).baseChange κ).toAffine.Nonsingular (ζ * x) y, ρb (.some x y h) = .some _ _ h' :=
+    fun x y h => hρ x y h
+  let πb := (π : AddMonoid.End ((fluxE κ).baseChange κ).toAffine.Point)
+  have hπb : ∀ (x y : κ) (h : ((fluxE κ).baseChange κ).toAffine.Nonsingular x y),
+      ∃ h' : ((fluxE κ).baseChange κ).toAffine.Nonsingular (x ^ p) (y ^ p), πb (.some x y h) = .some _ _ h' :=
+    fun x y h => ⟨_, hπP x y h⟩
+  -- `ρ³ = 1`
+  have hρ3 : ρE * ρE * ρE = 1 := by
+    refine end_ext _ fun P => ?_
+    show ρb (ρb (ρb P)) = P
+    rcases P with _ | ⟨x, y, h⟩
+    · show ρb (ρb (ρb 0)) = 0
+      rw [map_zero, map_zero, map_zero]
+    · obtain ⟨h₁, e₁⟩ := hρb x y h
+      obtain ⟨h₂, e₂⟩ := hρb _ _ h₁
+      obtain ⟨h₃, e₃⟩ := hρb _ _ h₂
+      rw [e₁, e₂, e₃]
+      exact Affine.Point.some_congr (by linear_combination x * hζ3) rfl _ _
+  -- `πρ = ρ²π`
+  have hπρ : π * ρE = ρE * ρE * π := by
+    refine end_ext _ fun P => ?_
+    show πb (ρb P) = ρb (ρb (πb P))
+    rcases P with _ | ⟨x, y, h⟩
+    · show πb (ρb 0) = ρb (ρb (πb 0))
+      rw [map_zero, map_zero, map_zero, map_zero]
+    · obtain ⟨h₁, e₁⟩ := hρb x y h
+      obtain ⟨h₂, e₂⟩ := hπb _ _ h₁
+      obtain ⟨h₃, e₃⟩ := hπb x y h
+      obtain ⟨h₄, e₄⟩ := hρb _ _ h₃
+      obtain ⟨h₅, e₅⟩ := hρb _ _ h₄
+      rw [e₁, e₂, e₃, e₄, e₅]
+      exact Affine.Point.some_congr (by rw [mul_pow, hζp]; ring) rfl _ _
+  -- `ρ ≠ 1`: it moves `(2, 3)`
+  have hρ1 : ρE ≠ 1 := by
+    intro h1
+    have hP₀ : ((fluxE κ).baseChange κ).toAffine.Nonsingular 2 3 := by
+      show (fluxE κ).toAffine.Nonsingular 2 3
+      rw [Affine.nonsingular_iff']
+      refine ⟨by rw [Affine.equation_iff']; simp [fluxE]; norm_num, Or.inr ?_⟩
+      simp [fluxE]
+      exact ⟨h2, h3⟩
+    obtain ⟨h₁, e₁⟩ := hρb 2 3 hP₀
+    have := congrArg (fun f : ↥(WeierstrassCurve.rationalEndSubring κ (fluxE κ)) =>
+      (f : AddMonoid.End ((fluxE κ).baseChange κ).toAffine.Point) (.some 2 3 hP₀)) h1
+    change ρb (.some 2 3 hP₀) = .some 2 3 hP₀ at this
+    rw [e₁, Affine.Point.some.injEq] at this
+    apply hζ1
+    have h22 : ζ * 2 = 1 * 2 := by rw [this.1, one_mul]
+    exact mul_right_cancel₀ h2 h22
+  -- `ρ² + ρ + 1 = 0`: `(ρ − 1)(ρ² + ρ + 1) = 0` in a domain
+  have hq : ρE * ρE + ρE + 1 = 0 := by
+    have hfac : (ρE - 1) * (ρE * ρE + ρE + 1) = 0 := by
+      rw [show (ρE - 1) * (ρE * ρE + ρE + 1) = ρE * ρE * ρE - 1 by noncomm_ring, hρ3, sub_self]
+    have h0 := congrArg θ hfac
+    rw [map_mul, map_zero] at h0
+    rcases eq_zero_or_eq_zero_of_mul ha hb h0 with h | h
+    · exfalso
+      apply hρ1
+      have : ρE - 1 = 0 := hθ (by rw [h, map_zero])
+      exact sub_eq_zero.1 this
+    · exact hθ (by rw [h, map_zero])
+  refine ⟨ρE, π, hρ3, hq, hππ, hπρ, ?_, ?_⟩
+  · have key : (ρE + ρE + 1) * (ρE + ρE + 1) + (1 + 1 + 1) =
+        (ρE * ρE + ρE + 1) + (ρE * ρE + ρE + 1) + (ρE * ρE + ρE + 1) + (ρE * ρE + ρE + 1) := by
+      noncomm_ring
+    rw [hq, add_zero, add_zero, add_zero] at key
+    rw [two_mul, show (3 : ↥(WeierstrassCurve.rationalEndSubring κ (fluxE κ))) = 1 + 1 + 1 by norm_num]
+    exact eq_neg_of_add_eq_zero_left key
+  · have hsum : π * (ρE + ρE + 1) + (ρE + ρE + 1) * π = (ρE * ρE + ρE + 1) * π + (ρE * ρE + ρE + 1) * π := by
+      rw [show π * (ρE + ρE + 1) = π * ρE + π * ρE + π by noncomm_ring, hπρ]
+      noncomm_ring
+    rw [hq, zero_mul, add_zero] at hsum
+    rw [two_mul]
+    exact eq_neg_of_add_eq_zero_left hsum
+
+end Flux
+
+/-- **The flux corner at `p ≡ 2 mod 3`, from the Fermat tree's statements.** At `p ≡ 2 mod 3`, `p ≥ 5`, over a field
+algebraic over `𝔽_p`, a supersingular `y² = x³ + 1` has `ρ`, `π` in its endomorphism ring with the relations of
+`flux_quaternion`, through the record's algebra `(−3, −p)` and `DeuringEnd`. -/
+theorem flux_quaternion_of_flt (hD : DeuringEvery)
+    (hCD : RHIntake.FLTInputs.CerednikDrinfeld_exists_classSet_equiv_ssPlaces_one_kernelIdealSet_of_rationalEndSubring)
+    (hfin : RHIntake.FLTInputs.ModularCurve_ssPlaces_finite.{0})
+    (p : ℕ) [Fact p.Prime] (hp3 : p % 3 = 2) (hp5 : 5 ≤ p)
+    (κ : Type) [Field κ] [IsAlgClosed κ] [DecidableEq κ] [CharP κ p] [Algebra (ZMod p) κ]
+    [Algebra.IsAlgebraic (ZMod p) κ] (hss : ∀ P : (fluxE κ).toAffine.Point, p • P = 0 → P = 0) :
+    ∃ ρ π : ↥(WeierstrassCurve.rationalEndSubring κ (fluxE κ)),
+      ρ * ρ * ρ = 1 ∧ ρ * ρ + ρ + 1 = 0 ∧ π * π = -(p : ↥(WeierstrassCurve.rationalEndSubring κ (fluxE κ))) ∧
+        π * ρ = ρ * ρ * π ∧ (2 * ρ + 1) * (2 * ρ + 1) = -3 ∧ π * (2 * ρ + 1) = -((2 * ρ + 1) * π) := by
+  have : (fluxE κ).IsElliptic := fluxE_isElliptic (p := p) (by omega) (by omega)
+  have hdef := RH.CdData.isDefiniteRamifiedExactlyAt_neg_three_family p Fact.out hp3 (by omega)
+  obtain ⟨Λ, θ, hΛ, hθ, hθΛ⟩ := deuringEnd_of_flt hD hCD hfin p κ _ _ hdef (fluxE κ) hss
+  exact flux_quaternion hp3 hp5 hdef hss Λ hΛ θ hθ hθΛ
 
 end RH.OggShtuka

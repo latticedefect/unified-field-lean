@@ -3,7 +3,8 @@
 Tom, 2026-12-23: "Start item 9, the Deuring bridge" (item 9 of `dag/plans/2026-12-23_priorities.md`).
 
 Lean in the tree, namespace `RH.OggShtuka`, standard axioms (`Axioms.lean`, `axioms.out`):
-`Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems) and `DeuringFrobenius.lean` (37 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas").
+`Vendor/Whole/Dec23/DeuringBridge/DeuringEnd.lean` (9 theorems) and `DeuringFrobenius.lean` (43 theorems, Tom: "Build it", "Build p = 2", "speculate and extend hartnolds ideas",
+"Build the flux corner as (−3, −p)").
 
 ## What it proves
 
@@ -63,6 +64,10 @@ in `End(X)`. So the criterion holds at `2`, both sides true.
   `π` (an endomorphism, since the coefficients are in `𝔽_p`, `schCurve_map_frobenius`) have `ι² = −1`, `π² = −p`,
   `πι = −ιπ`: the relations of `i`, `j` in the record's `(−1, −p)`. Hypothesis: supersingular over `κ` (the record has it
   over `𝔽_p`, `RH.BilliardBound.schwarzschild_noTorsion`).
+- `flux_quaternion`, `flux_quaternion_of_flt`: on `y² = x³ + 1` (`fluxE`) at `p ≡ 2 mod 3`, `p ≥ 5`, supersingular over
+  `κ`, the third turn `ρ : (x, y) ↦ (ζx, y)` (`exists_flux_rho`) and Frobenius have `ρ³ = 1`, `πρ = ρ²π`, `π² = −p`; `ρ ≠ 1`
+  (it moves `(2, 3)`) and a definite order has no zero divisors (`eq_zero_or_eq_zero_of_mul`), so `ρ² + ρ + 1 = 0`, and
+  `I = 2ρ + 1` has `I² = −3`, `πI = −Iπ`: the relations of the record's `(−3, −p)`.
 - The speculative reading against Hartnoll's papers is §5 of `plans_2026-12-22/hartnoll_adelic/BKL_ARITHMETIC.md`.
 
 ## What item 9 still needs
@@ -72,7 +77,7 @@ in `End(X)`. So the criterion holds at `2`, both sides true.
   `AlgebraicClosure (ZMod p)`.
 - A definite algebra ramified exactly at `p` for the primes `p ≡ 1 mod 12` not covered by the record's algebras: the record
   has Pizer's maximal order there (`RH.PizerOrder`), not its algebra's ramification.
-- Supersingularity of `y² = x³ − x` over the algebraic closure at `p ≡ 3 mod 4`; the flux corner's `(−3, −p)` analogue.
+- Supersingularity of `y² = x³ − x` (at `p ≡ 3 mod 4`) and of `y² = x³ + 1` (at `p ≡ 2 mod 3`) over the algebraic closure.
 - Deuring's reduction criterion for CM curves (a curve with CM by `K` is supersingular at `p` exactly when `p` does not
   split in `K`), which the four CM epochs of `CMEpochs` need (priorities item 7), is not this theorem and is not built.
 - Eichler–Shimura and Jacquet–Langlands at level `N` (Hartnoll–Yang at level `N`, Gross's CM states) are not touched.

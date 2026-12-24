@@ -47,3 +47,9 @@ import Vendor.Whole.Dec23.DeuringBridge.DeuringFrobenius
 #print axioms RH.OggShtuka.pointAddEquivOfEq_rational
 #print axioms RH.OggShtuka.schwarzschild_quaternion
 #print axioms RH.OggShtuka.schwarzschild_quaternion_of_flt
+#print axioms RH.OggShtuka.fluxE_isElliptic
+#print axioms RH.OggShtuka.fluxE_map_frobenius
+#print axioms RH.OggShtuka.exists_flux_rho
+#print axioms RH.OggShtuka.eq_zero_or_eq_zero_of_mul
+#print axioms RH.OggShtuka.flux_quaternion
+#print axioms RH.OggShtuka.flux_quaternion_of_flt

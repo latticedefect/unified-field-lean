@@ -203,11 +203,13 @@ Tom, 2026-12-23: "can we spectulalte and extend hartnolds ideas and prove some o
      of `RH.FluxQuaternion`, and `π` is the bounce at the prime.
    - **[known]** It is Gross's CM point for `ℚ(i)` at level `p`. **[guess]** By Gross's formula its overlap with a Brandt
      eigenstate is `L(f, 1) L(f ⊗ χ₋₄, 1)`, so a curve of positive rank is invisible to the Schwarzschild state.
-5. **[guess] The flux corner at `p ≡ 2 mod 3` is `(−3, −p)`.**
-   - On `y² = x³ + 1` the order-3 turn `ρ : (x, y) ↦ (ζx, y)` and Frobenius have `πρ = ρ²π`, since `ζ^p = ζ²`. The proof has
-     the same shape as item 4; not built.
-   - Then the record's two algebra families `(−1, −p)` and `(−3, −p)` are exactly the endomorphism algebras of BKL's two
-     special epochs.
+5. **[Lean] The flux corner at `p ≡ 2 mod 3` is `(−3, −p)`** (Tom: "Build the flux corner as (−3, −p)").
+   - On `y² = x³ + 1` at `p ≥ 5`, supersingular over the closure, the third turn `ρ : (x, y) ↦ (ζx, y)` and Frobenius have
+     `ρ³ = 1`, `πρ = ρ²π` (since `ζ^p = ζ²`) and `π² = −p`. `ρ` moves `(2, 3)` and the order has no zero divisors, so
+     `ρ² + ρ + 1 = 0`. Then `I = 2ρ + 1` has `I² = −3` and `πI = −Iπ` (`RH.OggShtuka.flux_quaternion_of_flt`).
+   - These are the relations of `i`, `j` in the record's `(−3, −p)` (`RH.CdData.isDefiniteRamifiedExactlyAt_neg_three_family`).
+   - So the record's two algebra families `(−1, −p)` and `(−3, −p)` are the endomorphism algebras of BKL's two special
+     epochs, Schwarzschild and the flux corner, at their supersingular primes.
 6. **[guess] The other CM epochs.** `j = 8000, 54000, 287496, 16581375` at their inert primes would carry the algebras
    `(−2, −p)`, `(−3, −p)`, `(−1, −p)`, `(−7, −p)` with their CM orders inside. This needs Deuring's reduction criterion,
    which is not in the tree.
