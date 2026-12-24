@@ -1,98 +1,109 @@
 # Root: notes
 
-Files: `Root.lean` (`root`), `Root/{Path, Kerr, OpenInputs, Theory, Wave, Lattice, Circle, Complete}.lean`, `Axioms/Root.lean`, `scratch/Root/squeeze.py` with
-`squeeze.out`. Namespace `RH.GravityLaw.Root`.
+Files: `Root.lean` (`root`), `Root/{Path, Kerr, OpenInputs, Theory, Wave, Lattice, Circle, Complete, Waves}.lean`, `Axioms/Root.lean`,
+`scratch/Root/squeeze.py` with `squeeze.out`, `scratch/Root/axioms.out`. Namespace `RH.GravityLaw.Root`.
 
 | File | What it holds |
 |---|---|
-| `Path` | `RootI`, 40 conjuncts, each the statement (`type_of%`) of a theorem of a module |
+| `Path` | `RootI`, 40 conjuncts, each the statement (`type_of%`) of a theorem of a module or of `Root` |
 | `Kerr` | `horizon_radius`; `KerrPath`, 35 conjuncts |
 | `OpenInputs` | `WaveEdge`, `OpenInputs` (9 fields), `rootI_conditional`, `OpenInputs.waveLimits` |
-| `Theory` | `CircleExistence`, `GowdyExistence`, `RootII`; what follows from them |
-| `Wave` | definitions of the quantised Gowdy wave map: `IsLatticeFlow`, `BareGowdy`, `GowdyField`, `GowdyField.Clauses`, `ClassicalLimit` |
-| `Lattice` | the couplings of the Gowdy metric, the frozen evolution, observables that distinguish the points of the table |
+| `Theory` | `CircleExistence`, `GowdyExistence`, `RootII`; what follows from them; `total_flux_zero`, `const_vacuum` |
+| `Wave` | definitions of the quantised Gowdy wave map: `IsLatticeFlow`, `gRen`, `Renormalised`, `GowdyField` (with the propagator `U`), `GowdyField.IsLimit`, `GowdyField.Clauses`, `ClassicalLimit` |
+| `Lattice` | the couplings of the Gowdy metric (`gowdy_eps`, `gowdy_rate`, `gRen_eps`, `gRen_decouples`, `gRen_one`, `renormalised_one`), the frozen evolution, observables that distinguish the points of the table |
 | `Circle` | `CircleTheory`: Hilbert space and unitary evolution for a kernel of correlations; the lattice theories have it |
-| `Complete` | the evolution of the module `Evolution` on all of `L²` of the table |
+| `Complete` | one evolution of the module `Evolution` on all of `L²` of the table, with all the properties of `wheelerDeWitt_evolution` |
+| `Waves` | `eigen_waves`, `wdw_waves`: every solution with the wall condition is made of Hecke waves |
 
 ## Read and searched
 
-Read: the notes and `*.verify.md` of the modules that `Path`, `Kerr` and `OpenInputs` use; of the others (`AdsHole`, `Calculus`, `Covariance`, `Friedmann`, `Identities`, `Linearised`,
-`MyersPerryVacuum`) the targets sections, some with long lines cut, and a search of the notes for named propositions left open, which found none; the Lean of the main files and of the definitions used (`ManyPoints/{Lattice, Clauses, Continuum, Compactness}`,
-parts of `Gowdy`, `Evolution`, `WaveBasis`, `Horizon`, `Bogoliubov`, `KerrWave`, `WaveRamanujan`, `ClassicalLimit`), `Dec24/InversionPath/Path.lean`,
-`Ports/OpenaiYm/OpenaiYm/ChallengeSpec.lean`. The proofs in the modules were not read again.
+Read: `notes/Root.md`, `notes/Root.verify.md`, the checker's report, the eight files of `Root/` as they stood, and for the repairs the Lean of
+`ManyPoints/{Lattice,Clauses,Continuum}.lean`, `Gowdy/{Ricci,Solution,Null,Metric}.lean` (`FieldEquations`, `LambdaEquations`, `flux`,
+`gowdy_isVacuum_iff`, `IsGowdySolution`, `hasDerivAt_theta`), `WaveBasis.lean`, `WaveBasis/{Laplacian,Basis}.lean` (`IsTableFn`,
+`lap_coeff`, `finite_im_le`, `wave_spectral_theorem`), `DeWittWave/Separation.lean` (`separation`, `RadialEq`), `DeWittWave.lean`
+(`exists_wdw_solutions`), `Evolution.lean` (`wheelerDeWitt_evolution`, `energy_spectrum`), `Bogoliubov.lean`, `Bogoliubov/{Modes,Planck}.lean`,
+`WaveRamanujan/{Zeros,Erh}.lean` (`DedekindFactor`), `BianchiNine.lean` (`Recollapse`) and `notes/BianchiNine.md`.
 
-`rg --no-ignore --hidden -i` over `*.lean *.md *.sage *.py *.tex` of the whole folder, `.lake/packages` left out, file names only: `gns|gelfand.?naimark|reconstruct(ion|s)` (2777
-files, too wide to be of use), `time.?dependent|propagator|time.?ordered|dyson` (203), `coherent state|classical limit|egorov|semiclassical|ehrenfest` (86), `gowdy|asymptotic.?velocity`
-(outside this folder one: `LIVE_PROOF.md:99`), `JointExistence|Hierarchy` (1462), `corichi|mena.?marug|pierri|unitar(y|ily) implement` (2, loop-gravity reading notes). The first 25 names of each
-were listed and, but for the lines of `LIVE_PROOF.md`, the matches were not opened. This is not a claim that nothing related is on disk.
+Searches, `rg --no-ignore --hidden -i -l` over `*.lean *.md *.sage *.py *.tex` of the whole folder (`.lake/packages` left out of the listing):
+`unitary.?(propagator|implementab)` (only the files of this module), `momentum constraint|total.?flux` (`docs/DERIVATION_CHAIN_CLEAN.md`,
+`READ_BILLIARD.md`, a de Sitter reading note, Yang–Mills and `CentreFlux` Lean about other fluxes; none states the Gowdy constraint),
+`eigen_waves|wdw_waves|every.*eigenfunction.*hecke` (`dag/STATE.md`, `Dec22/QuaternionRung/HeckeOperator.lean`, about a quaternion algebra,
+and this module), `recollapse|lin.?wald` (`BianchiNine`, `Friedmann` and their notes, `scratch/BianchiNine/recollapse.py`, one FLT file
+where the word is a coincidence). Earlier searches of the module are those of its first notes: `gns|gelfand.?naimark|reconstruct`,
+`time.?dependent|propagator|dyson`, `coherent state|classical limit|egorov`, `gowdy|asymptotic.?velocity`, `JointExistence`,
+`corichi|mena.?marug|pierri`.
 
-Reused by import: every module of the folder named in `Path`, `Kerr`, `OpenInputs`; `Dec21/BilliardBound` (`tile`, `W`, `eq_one_of_mem_tile`).
+Reused by import: every module of the folder named in `Path`, `Kerr`, `OpenInputs`; `Dec21/BilliardBound` (`tile`, `W`, `upper`, `H`).
 
 ## Targets
 
 | # | Lean | Status |
 |---|---|---|
 | 1 | `RootI` | proved, no hypothesis |
-| 1, conditional clauses | `rootI_conditional` | proved under `RamanujanPetersson`, `WaveZerosOnLine`, `WaveEdge`, `LimitsAreArea`, `NoEscape`, `Recollapse`, `∀ T, ContinuumCore T` |
-| 2 | `OpenInputs` | the structure is stated; its fields are open |
-| 3 | `RootII` | stated as a `Prop`, not proved. Corrected in one point, below |
+| 1, conditional clauses | `rootI_conditional` | proved under `RamanujanPetersson`, `WaveZerosOnLine`, `WaveEdge`, `LimitsAreArea`, `NoEscape`, `Recollapse`, `∀ T, ContinuumCore T`; these seven not closed |
+| 2 | `OpenInputs` | stated; its nine fields are not closed |
+| 3 | `RootII` | stated as a `Prop`, not proved; restated to the full target (below) |
 | 4 | `KerrPath` | proved, no hypothesis |
 
-**1.** Added here for it: `exists_complete_family`, `evolution_complete`. The module `Evolution` evolves the closed span of one sequence of waves and does not claim it is the whole
-space; the basis of `WaveBasis` makes it all of `L²(tile)`. The wave operator of the DeWitt metric is the quantisation of the constraint by the choice of that operator (no ordering
-term); no theorem derives the choice.
+## What was repaired
 
-**2.** Fields: the seven inputs of `rootI_conditional`, `SymSqEntire` (no theorem of the folder uses it), and `RootII`. `WaveEdge` is defined here: the hypothesis `hedge` of
-`zeros_on_line_of_edge`, for every wave. Not fields: `WaveLimitsExist` (follows, `OpenInputs.waveLimits`) and `DedekindFactor` (a property of one wave, sufficient for
-`WaveZerosOnLine`, needed by nothing). The other modules' notes report no named Prop (`Linearised.newton_of_isGeodesic` has a hypothesis, a family of geodesics, whose existence is not proved; no statement here uses it).
+| checker's defect | repair |
+|---|---|
+| no conjunct says every Wheeler–DeWitt solution with the wall condition is made of Hecke waves | `eigen_waves` (an eigenfunction of the Laplacian with `IsTableFn` is, in any Hilbert basis of Hecke waves, a finite combination of the waves of its eigenvalue: finitely many `j`, the other coefficients `0`, the class equal to the finite sum) and `wdw_waves` (a separated solution `R(s)ψ(z)` on the nappe with `ψ` `IsTableFn`: `R` solves the radial equation of some `μ` and `ψ` is that finite combination); both conjuncts of `RootI` |
+| `evolution_complete` and `wheelerDeWitt_evolution` are two families | `evolution_complete` now states, for the one family with `F.space = ⊤`, every clause of `wheelerDeWitt_evolution` (gap, spectrum, Wheeler–DeWitt, Klein–Gordon conservation and positivity, Born); `wheelerDeWitt_evolution` and `energy_spectrum` are no longer separate conjuncts |
+| the unitary evolution and the classical limit are in different theories | `GowdyField` has a propagator `U τ σ`; `IsLimit.evolution`: its matrix elements are limits of those of the lattice evolutions `V`; `Clauses`: `U τ τ = 1`, `U τ σ U σ ρ = U τ ρ`, strong continuity, `heisenberg : W τ v h = U 0 τ * W 0 v h * U τ 0`. `GowdyExistence` asks one `Q ħ` to have these and the classical limit |
+| `LambdaEquations` and the periodic flux missing | `ClassicalLimit` quantifies over Gowdy metrics `gowdy P P' λ` with `IsVacuum` on `base⁻¹' late T0`, `P`, `P'` `C³`, `λ` `C²`, all three `L`-periodic: all of Einstein's equations of the metric. `total_flux_zero`: for such a metric `∫₀ᴸ flux dθ = 0` at every time. `ClassicalLimit.of_fieldEquations`: the field equations with a periodic `λ` solving the `λ` equations give the hypothesis. `const_vacuum`: constant `P`, `Q`, `λ` give a vacuum metric with all the hypotheses |
+| only solutions inside the open table | the tile hypothesis is gone: the point `z = (P', e^(−P))` is anywhere in the half-plane; `f v : Obs` is invariant under the reflection group, so `f_v(z)` is its value at the folded point, and solutions that meet the walls are included |
+| decoupling not a clause | `Clauses.decoupling` is a clause (fields with supports at distance `d > 0` commute after some time); `Clauses.decoupling_of_causal` shows it follows from `causal`. At each number of points `gRen_decouples`: for every renormalisation `Z > 0` the eigenvalues tend to those of independent billiards |
+| couplings and insertions free at `ħ > 0` | `BareGowdy` is replaced by `gRen Z ħ n τ = √(ħ Z ħ n) e^(τ/2)`, lapse exactly `cCl = e^(−τ)`, insertions not depending on the time, and `Renormalised Z A f`: `Z > 0`, `Z → 1` and `A ħ n v → f v` as `ħ → 0`, uniformly in `n` (and `v`, the point). `gRen_eps`: the coupling of neighbours is `e^(−2τ)/(ħZ)²`. `renormalised_one`, `gRen_one`: `Z = 1`, `A = f` meet the clause and give the classical coupling |
+| `DedekindFactor` not a field while `Root.lean` says "all" | `Root.lean` and the docstring of `OpenInputs` now say: the statements the folder's theorems take as a hypothesis about every wave, metric or theory. `DedekindFactor ψ` is a property of one wave; `waveZerosOnLine_of_dedekindFactor` takes it for every wave, which is not made a field (for every wave it would say that the `L`-function of every Hecke wave of the table divides a Dedekind zeta function) |
+| docstrings `Path:20,32,43,54-55`, `Root.lean:6`, `Theory:6,19,67`, `Kerr:14,48` | rewritten: the quantum part takes the DeWitt wave operator with the walls as the quantisation of the constraint; "inside the light cone of the DeWitt form (`dewitt < 0`)"; one evolution; `CircleExistence.continuum`; "the Gowdy metric", with `λ` fixed by `P`, `Q`; `KerrPath` covers the quantities it lists; the Planck law is for packets in the retarded time, which are not shown to solve the wave equation of `kerrBL` |
 
-**4.** Added here: `horizon_radius`, `g^{rr} = 0` in ingoing coordinates exactly at the tree's `rp`, `rm`; the module `Horizon` took `rp` as the root of `Δ`. The near-region symmetry is
-local, as `notes/KerrWave.md` says, `temperature_right`, `temperature_left` give `β²` inside a family of triples, and the Planck law is that of the packets at the horizon, without the passage to infinity.
+## What `RootII` says now
 
-## What `RootII` says
+For every Hilbert basis `T` of Hecke waves: `CircleExistence T` (unchanged) and `GowdyExistence T`: on every circle there are observables `f`
+that distinguish the points of the table, a renormalisation `Z` and insertions `A` with `Renormalised Z A f`, and lattice evolutions `V ħ n`
+with `IsLatticeFlow` for the couplings `gRen Z ħ`, `cCl ħ` (the Hamiltonian of the Gowdy wave map at each time); for every sequence of lattices
+a family `Q ħ` such that for every `ħ > 0` along a further subsequence the correlations of all products of insertions and the matrix
+elements of `V` converge to those of `Q ħ` (`IsLimit`), and `Q ħ` has `Clauses` (dense states, continuity, the propagator and the Heisenberg
+relation, rotations, the light cones `|e^(−τ) − e^(−σ)|`, no smaller cone, decoupling); and `ClassicalLimit L f Q` over all vacuum Gowdy
+metrics periodic on the circle.
 
-For every Hilbert basis `T` of Hecke waves:
+`RootII.gowdy` derives from it the continuum theory of `ManyPoints` and, for each `Q ħ`, its clauses and `weyl_add`.
 
-- `CircleExistence T`: `ContinuumExistence T` of `ManyPoints` with, for the limit kernel, a Hilbert space with a cyclic vacuum, a Euclidean evolution, and a strongly continuous
-  one-parameter unitary group that is its continuation to imaginary time. `lat_reconstructs`: every lattice theory has this (cyclicity of the vacuum is not claimed for the lattice).
-- `GowdyExistence T`: for every `L > 0`, observables `f v` that distinguish the points of the table; for every `ħ > 0` couplings, insertions, and unitary evolutions `V` of the lattice
-  theories that solve the Schrödinger equation with the time-dependent Hamiltonian; along every sequence of lattices a subsequence of all correlations, at all times, converges to those of a
-  field with `GowdyField.Clauses` (dense states, continuity, rotations, commutation outside the light cones `|e^(−τ) − e^(−σ)|`, no smaller cone); and `ClassicalLimit`.
-- The Hamiltonian comes from the source metric of `Gowdy.isWaveMap_halfPlane_iff`: `½∫(|π|² + e^(−2τ)|∂_θ z|²)`. `gowdy_eps`, `gowdy_rate`: with `g² = ħe^τ`, `c = e^(−τ)` it is
-  `(ħ(n+1)/2L)(ham(e^(−2τ)/ħ²) − λ_0)`, so the coupling `e^(−2τ)` of `ManyPoints.lamN_decoupling` is derived and not chosen (`gowdy_decouples`).
-- Decoupling at the singularity: it is a consequence of the light cones, `GowdyField.Clauses.decoupling`; at each number of points it is proved (`gowdy_decouples`).
-- Classical limit: for each solution of the Gowdy field equations in the table on `[τ₀, τ₁]` there are states in which every `e^{iΦ_v(τ,h)}` has the expectation of the solution as `ħ → 0`.
-  `ClassicalLimit.of_vacuum` states it for a metric with `IsVacuum`; `exists_wavy_in_table` gives a solution that depends on `θ`, so it is not empty.
-- From the statement: `RootII.gowdy`.
+**On the Heisenberg clause.** The first notes left out a unitary evolution of the limit, from the free field `φ_ττ = e^(−2τ) φ_θθ`: with the
+modes `H_0^(2)(k e^(−τ))` `∑(r_k − 1)²` diverges (`squeeze.out`), so the laws of that field at two times are mutually singular. The checker found that for the field
+times `e^(−τ/2)` the same sum settles (`0.03225`). The fields here are bounded functions `f_v(z)` of the point of the table, smeared
+along the circle, not the linear field, and no rescaling of them is in the statement. The clause asks that the evolution of the limit
+be unitary as the target asks; whether it holds is part of `RootII`. Nothing here proves or refutes it.
 
-**The correction.** The task asks for the limit "with its unitary evolution". For the Gowdy part no unitary operator on the Hilbert space of the limit is asked to carry the fields at
-one time to those at another. Quick test, the free field `φ_ττ = e^(−2τ) φ_θθ` in the vacuum of the modes `H_0^{(2)}(k e^(−τ))` (`squeeze.out`):
+**Not checked.** No model of all the clauses of `GowdyExistence` together is constructed, in Lean or on paper. `const_vacuum` gives a metric for
+`ClassicalLimit` that does not depend on `θ`; a vacuum metric that depends on `θ` needs `λ` for `exists_wavy_in_table`'s `P = −τ + f(τ) cos θ`,
+`Q = ¼`: by hand `λ = −2f cos θ − f f′ sin²θ + ∫₀^τ (1 + f′²)`, using `f″ = −e^(−2τ) f`; not in Lean.
 
-```
-10000 variance ratio tau=1 / tau=0: 2.71828180675  e = 2.71828182846
-sum_{k<=2000} (r_k-1)^2 = 5900.949
-```
+## Open, the exact statements
 
-The sum of `(r_k − 1)²` diverges, so by the criterion of Kakutani and Feldman–Hájek the laws of the field at the two times are mutually singular, and a unitary that carries one into the other does not
-exist. (Paper argument, for the free field; that unitarity needs a rescaled field is the subject of work of Corichi, Cortez and Mena Marugán on Gowdy models, cited from memory, not looked up.)
-So the field is in the Heisenberg picture: one Hilbert space, unitary exponentials at every time, limits of lattice theories whose evolution is unitary. The part with a unitary group in
-the limit is `CircleExistence`, where the Hamiltonian does not depend on the time.
+The fields of `OpenInputs`, each with its module:
 
-**Choices.** The couplings `g ħ n τ`, `c ħ n τ` may depend on the number of points and the time, and must tend to those of the wave map as `ħ → 0` (`BareGowdy`): a limit `n → ∞` may need it. The reference state is the
-state of lowest energy at the time `0`. The Schrödinger equation is asked in the weak sense on the core; `frozen_flow` proves it for couplings that do not depend on the time. For
-couplings that do, the existence of `V` is part of the statement and is not proved.
+- `WaveRamanujan.RamanujanPetersson`, `WaveRamanujan.WaveZerosOnLine`, `Root.WaveEdge` (`∀ ψ s lam, HeckeWave ψ s lam → ∀ w, w.re = 3/2 →
+  mellin (gx ψ) w ≠ 0`), `WaveRamanujan.SymSqEntire`;
+- `ClassicalLimit.LimitsAreArea`, `ClassicalLimit.NoEscape`;
+- `BianchiNine.Recollapse` (`∀ b t₀, (∀ i, ContDiffOn ℝ 2 (b i) (Iio t₀)) → IsVacuum (mixmasterMetric b) (eulerSlab (Iio t₀)) →
+  ∃ t₁ < t₀, 0 < ∑ i, deriv (b i) t₁`);
+- `ManyPoints.ContinuumCore T` for every `T`;
+- `Root.RootII`.
 
-**Not checked.** No model of all the clauses of `GowdyExistence` together is constructed, in Lean or on paper.
+None of them was proved in this run.
 
 ## Next step
 
-1. The existence of the lattice evolution `V` for the couplings `gCl`, `cCl` (`IsLatticeFlow`): the first clause of `GowdyExistence` that speaks of a finite system only.
-2. `UniformTime` from the energy bound written out in `notes/ManyPoints.verify.md`, 5a.
-3. `Vendor.lean` does not list the modules of this folder, but for `Defs` and `OpenaiTwo`; `sh scripts/mk_roots.sh` adds them. Not one of this module's files.
+1. `Recollapse`, by the argument written in `notes/BianchiNine.md` (next step there).
+2. In Lean, `λ` for the wavy solution, so that `ClassicalLimit` is shown to speak of a vacuum metric that depends on `θ`.
+3. The existence of the lattice evolution `V` for the couplings `gRen Z`, `cCl` (`IsLatticeFlow` with a time-dependent Hamiltonian).
 
 ## Build and axioms
 
-`check.sh Vendor.Whole.Dec24.GravityLaw.Root`: `Build completed successfully (16871 jobs).` The other modules named in the folder were built first, each `Build completed successfully`.
+`check.sh Vendor.Whole.Dec24.GravityLaw.Root`: `Build completed successfully (16872 jobs).`
 `check.sh Vendor/Whole/Dec24/GravityLaw/Axioms/Root.lean`:
 
 ```
@@ -103,20 +114,27 @@ couplings that do, the existence of `V` is part of the statement and is not prov
 'RH.GravityLaw.Root.OpenInputs.waveLimits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.exists_complete_family' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.evolution_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.eigen_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.wdw_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.horizon_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.RootII' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.RootII.gowdy' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.CircleExistence.continuum' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GravityLaw.Root.ClassicalLimit.of_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.ClassicalLimit.of_fieldEquations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.total_flux_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.const_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.exists_wavy_in_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.GowdyField.weyl_add' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GravityLaw.Root.GowdyField.Clauses.decoupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.GowdyField.Clauses.decoupling_of_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.CircleTheory.Reconstructs.realTime' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.lat_reconstructs' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.frozen_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.gowdy_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.gowdy_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.gowdy_decouples' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.GravityLaw.Root.bareGowdy_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.gRen_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.renormalised_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.gRen_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.gRen_decouples' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.exists_separating' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```

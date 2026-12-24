@@ -6,8 +6,9 @@ import Vendor.Whole.Dec24.GravityLaw.Root.Wave
 * `gowdy_eps`, `gowdy_rate`: with the couplings `g = √ħ e^(τ/2)`, `c = e^(−τ)` of the classical wave map the Hamiltonian at the time `τ`,
   divided by `ħ`, is `(ħ(n+1)/2L) (ham(e^(−2τ)/ħ²) − λ_0)`: the coupling of neighbouring points is that of `lamN_decoupling`, derived from
   the source metric of the wave map.
-* `gowdy_decouples`: its eigenvalues tend, as `τ → ∞`, to those of `n + 1` uncoupled billiards.
-* `bareGowdy_classical`: these couplings satisfy `BareGowdy`.
+* `gowdy_decouples`: its eigenvalues tend, as `τ → ∞`, to those of `n + 1` uncoupled billiards; `gRen_eps`, `gRen_decouples`: the same
+  with any renormalisation `Z > 0`.
+* `gRen_one`, `renormalised_one`: these are the couplings `gRen` with no renormalisation, which satisfies `Renormalised`.
 * `frozen_flow`: with couplings that do not depend on the time the evolution of `RH.GravityLaw.ManyPoints` satisfies `IsLatticeFlow`.
 * `exists_separating`: there are observables that distinguish the points of the table.
 
@@ -63,17 +64,46 @@ theorem gowdy_decouples {κ : Type*} (T : WaveSystem κ) {ħ : ℝ} (h : 0 < ħ)
   rw [zero_div] at h1
   exact h1.congr fun τ => (gowdy_eps h n τ).symm
 
-/-- The couplings of the classical wave map satisfy `BareGowdy`. -/
-theorem bareGowdy_classical : BareGowdy gCl cCl where
-  g_pos ħ h n τ := mul_pos (Real.sqrt_pos.2 h) (Real.exp_pos _)
-  c_pos ħ _ n τ := Real.exp_pos _
-  g_cont ħ _ n := by unfold gCl; fun_prop
-  c_cont ħ _ n := by unfold cCl; fun_prop
-  g_classical n τ := by
-    refine tendsto_const_nhds.congr' ?_
-    filter_upwards [self_mem_nhdsWithin] with ħ h
-    rw [gCl_sq h, mul_div_cancel_left₀ _ (ne_of_gt h)]
-  c_classical n τ := tendsto_const_nhds
+theorem gRen_sq {Z : ℝ → ℕ → ℝ} {ħ : ℝ} (n : ℕ) (hn : 0 ≤ ħ * Z ħ n) (τ : ℝ) :
+    gRen Z ħ n τ ^ 2 = ħ * Z ħ n * Real.exp τ := by
+  rw [gRen, mul_pow, Real.sq_sqrt hn, ← Real.exp_nat_mul]
+  congr 2
+  push_cast
+  ring
+
+/-- **With a renormalisation the coupling of neighbouring points is `e^(−2τ)/(ħZ)²`.** -/
+theorem gRen_eps {Z : ℝ → ℕ → ℝ} {ħ : ℝ} (n : ℕ) (hn : 0 ≤ ħ * Z ħ n) (τ : ℝ) :
+    eps (gRen Z ħ) n τ = Real.exp (-2 * τ) / (ħ * Z ħ n) ^ 2 := by
+  have e : gRen Z ħ n τ ^ 4 = (ħ * Z ħ n * Real.exp τ) ^ 2 := by
+    rw [show gRen Z ħ n τ ^ 4 = (gRen Z ħ n τ ^ 2) ^ 2 by ring, gRen, mul_pow, Real.sq_sqrt hn, ← Real.exp_nat_mul]
+    congr 3
+    push_cast
+    ring
+  rw [eps, epsL, e, mul_pow, ← Real.exp_nat_mul, mul_inv, ← Real.exp_neg, div_eq_mul_inv, mul_comm]
+  congr 2
+  push_cast
+  ring
+
+/-- **Decoupling at the singularity, for every renormalisation.** With `ħ > 0` and `Z ħ n > 0` the eigenvalues of the Hamiltonian on
+`n + 1` points tend, as `τ → ∞`, to those of `n + 1` independent billiards. -/
+theorem gRen_decouples {κ : Type*} (T : WaveSystem κ) {Z : ℝ → ℕ → ℝ} {ħ : ℝ} (n k : ℕ) (hn : 0 < ħ * Z ħ n) :
+    Tendsto (fun τ => lamN T (n + 1) k (eps (gRen Z ħ) n τ)) atTop (𝓝 (lamN T (n + 1) k 0)) := by
+  refine (lamN_tendsto_zero T (n + 1) k).comp (tendsto_nhdsWithin_iff.2 ⟨?_, Eventually.of_forall fun τ => eps_nonneg _ _ _⟩)
+  have h1 : Tendsto (fun τ : ℝ => Real.exp (-2 * τ) / (ħ * Z ħ n) ^ 2) atTop (𝓝 (0 / (ħ * Z ħ n) ^ 2)) :=
+    (Real.tendsto_exp_atBot.comp (tendsto_id.const_mul_atTop_of_neg (by norm_num : (-2 : ℝ) < 0))).div_const _
+  rw [zero_div] at h1
+  exact h1.congr fun τ => (gRen_eps n hn.le τ).symm
+
+/-- With no renormalisation the coupling `gRen` is that of the classical wave map. -/
+theorem gRen_one : gRen (fun _ _ => 1) = gCl := by
+  funext ħ n τ
+  simp [gRen, gCl]
+
+/-- No renormalisation, `Z = 1` and `A = f`, satisfies `Renormalised`: the clause can be met. -/
+theorem renormalised_one (f : ℕ → Obs) : Renormalised (fun _ _ => 1) (fun _ _ => f) f where
+  Z_pos _ _ _ := one_pos
+  Z_classical ε hε := ⟨1, one_pos, fun _ _ _ _ => by simpa using hε⟩
+  A_classical ε hε := ⟨1, one_pos, fun _ _ _ _ _ _ => by simpa using hε⟩
 
 /-! ## 2. The evolution with frozen couplings -/
 

@@ -11,7 +11,8 @@ import Vendor.Whole.Dec24.GravityLaw.Bogoliubov
 `g^{rr} = 0`, exactly at the tree's `rp` and `rm`. `KerrPath` states the path as one conjunction on the one metric field
 `RH.GravityLaw.Horizon.kerrBL` and its ingoing form `kerrIn`.
 
-On the proof path: every quantity of the record's hole is a consequence of the metric, and the metric of Einstein's equations.
+On the proof path: the horizon, surface gravity, area, angular velocity, photon orbits, near-region temperatures and Hawking's
+temperature of the record's hole, each as listed in `KerrPath`, are consequences of the metric, and the metric of Einstein's equations.
 -/
 
 set_option autoImplicit false
@@ -45,8 +46,11 @@ theorem horizon_radius {M a : ℝ} (ha : 0 ≤ a) (h : a ≤ M) {p : Coord 4} (h
 * the wave operator separates; it is the Casimir of `sl(2, ℝ)` plus the Laplacian of the sphere and a term in `∂_t²`; the near-region
   operator determines the squares of the tree's temperatures `tR`, `tL` within the family of triples; `tR = κ₊/(2πΩ₊)` and
   `tL (A₊ − A₋) = tR (A₊ + A₋)`; and the eigenvalue of the Casimir is `−s(1 − s)`;
-* the outgoing modes of the wave equation at the horizon, read in the Kruskal coordinate, have the mean number `1/(e^{(ω − mΩ₊)/T} − 1)` with
-  `T = κ₊/2π`, for the `Ω`, `κ` read off the metric, and at the rung `D` the tree's temperature `hawkT D`.
+* the wave operator of `kerrBL` on a separated mode is the radial operator, and on the outgoing profile `e^{iq r*}`, `q = ω − mΩ₊`, that
+  operator tends to `0` at the horizon; the outgoing mode is a power of the Kruskal coordinate `U`; for wave packets `φ(δu) e^{−iqu}` of
+  that mode in the retarded time `u` (functions of one variable, not shown here to solve the wave equation of `kerrBL`) the mean number of
+  particles with respect to `U` tends, as `δ → 0`, to `1/(e^{q/T} − 1)` with `T = κ₊/2π`, for the `Ω`, `κ` read off the metric, and at
+  the rung `D` with the tree's temperature `hawkT D`.
 
 Each conjunct is the statement of the theorem of the same name. -/
 theorem KerrPath :

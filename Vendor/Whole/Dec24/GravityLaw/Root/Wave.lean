@@ -17,13 +17,17 @@ that is `e^(−τ)` times the lattice Hamiltonian of `RH.GravityLaw.ManyPoints.L
 
 * `IsLatticeFlow`: the unitary operators `V τ σ` of the lattice theory solve the Schrödinger equation of a Hamiltonian that depends on
   the time through the couplings `g n τ`, `c n τ`.
-* `BareGowdy`: these couplings tend to `√ħ e^(τ/2)`, `e^(−τ)` as `ħ → 0` at each number of points; at `ħ > 0` they are free, since a
-  continuum limit may ask for couplings that depend on the number of points and on the time.
-* `GowdyField`: a Hilbert space with a vector and, at every time `τ`, the unitary exponentials `W τ v h = e^{iΦ_v(τ, h)}` of the
-  fields smeared along the circle: the fields are in the Heisenberg picture. `GowdyField.IsLimit`: its correlations are limits of those of the lattice theories.
-* `GowdyField.Clauses`: density of the states, continuity, rotations, and the light cones of the Gowdy metric.
-* `ClassicalLimit`: for every solution of the Gowdy field equations that stays in the table on a time interval there are states in which,
-  as `ħ → 0`, every smeared field at every time of the interval has the value of the solution.
+* `gRen`, `Renormalised`: the couplings are `g² = ħ Z e^τ` and the lapse `e^(−τ)`, with the time dependence of the wave map; the
+  renormalisation `Z ħ n` of the coupling and the insertions `A ħ n v` may depend on the number of points, and tend to `1` and to the
+  observables `f v` as `ħ → 0`, uniformly in the number of points.
+* `GowdyField`: a Hilbert space with a vector, a unitary propagator `U τ σ` and, at every time `τ`, the unitary exponentials
+  `W τ v h = e^{iΦ_v(τ, h)}` of the fields smeared along the circle, in the Heisenberg picture. `GowdyField.IsLimit`: its correlations
+  and the matrix elements of its propagator are limits of those of the lattice theories.
+* `GowdyField.Clauses`: density of the states, continuity, the propagator and the Heisenberg relation `W(τ) = U(0,τ) W(0) U(τ,0)`,
+  rotations, the light cones of the Gowdy metric, and the decoupling of the points at late times.
+* `ClassicalLimit`: for every Gowdy metric that solves Einstein's vacuum equations, `P`, `Q`, `λ` periodic on the circle, and every
+  interval of times, there are states in which, as `ħ → 0`, every smeared field at every time of the interval has the value of the
+  solution, folded into the table.
 
 On the proof path: the vocabulary of `RH.GravityLaw.Root.RootII`.
 -/
@@ -82,15 +86,17 @@ def latState (A : ℝ → ℕ → ℕ → Obs) (V : ℝ → ℝ → HN (n + 1) �
 
 end lattice
 
-/-- **The couplings are those of the Gowdy wave map in the classical limit**: positive and continuous in the time, and at each number of
-points `g² / ħ → e^τ`, `c → e^(−τ)` as `ħ → 0`. -/
-structure BareGowdy (g c : ℝ → ℕ → ℝ → ℝ) : Prop where
-  g_pos : ∀ ħ, 0 < ħ → ∀ n τ, 0 < g ħ n τ
-  c_pos : ∀ ħ, 0 < ħ → ∀ n τ, 0 < c ħ n τ
-  g_cont : ∀ ħ, 0 < ħ → ∀ n, Continuous (g ħ n)
-  c_cont : ∀ ħ, 0 < ħ → ∀ n, Continuous (c ħ n)
-  g_classical : ∀ n τ, Tendsto (fun ħ => g ħ n τ ^ 2 / ħ) (𝓝[>] 0) (𝓝 (Real.exp τ))
-  c_classical : ∀ n τ, Tendsto (fun ħ => c ħ n τ) (𝓝[>] 0) (𝓝 (Real.exp (-τ)))
+/-- **The coupling of the Gowdy wave map with a renormalisation** `Z ħ n`: `g² = ħ Z e^τ`. The time dependence `e^τ` is that of the
+source metric of the wave map (`gowdy_eps`); `Z = 1` is the classical coupling. -/
+def gRen (Z : ℝ → ℕ → ℝ) (ħ : ℝ) (n : ℕ) (τ : ℝ) : ℝ := √(ħ * Z ħ n) * Real.exp (τ / 2)
+
+/-- **The renormalisation vanishes in the classical limit, uniformly in the number of points.** The factors `Z ħ n` of the
+coupling are positive and tend to `1`, and the insertions `A ħ n v` tend to the observables `f v`, both uniformly in `n` (and in
+`v` and the point) as `ħ → 0`. -/
+structure Renormalised (Z : ℝ → ℕ → ℝ) (A : ℝ → ℕ → ℕ → Obs) (f : ℕ → Obs) : Prop where
+  Z_pos : ∀ ħ, 0 < ħ → ∀ n, 0 < Z ħ n
+  Z_classical : ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ ħ, 0 < ħ → ħ < δ → ∀ n, |Z ħ n - 1| < ε
+  A_classical : ∀ ε : ℝ, 0 < ε → ∃ δ : ℝ, 0 < δ ∧ ∀ ħ, 0 < ħ → ħ < δ → ∀ n v (z : ℍ), |(A ħ n v).1 z - (f v).1 z| < ε
 
 /-! ## 2. The field on the circle -/
 
@@ -105,6 +111,8 @@ structure GowdyField (L : ℝ) where
   vacuum : H
   /-- the exponential `e^{iΦ_v(τ, h)}` of the field number `v` at the time `τ`, smeared with `h` -/
   W : ℝ → ℕ → Test L → H ≃ₗᵢ[ℂ] H
+  /-- the evolution `U τ σ`, which carries states at the time `σ` to states at the time `τ` -/
+  U : ℝ → ℝ → H ≃ₗᵢ[ℂ] H
   /-- the rotations of the circle -/
   R : ℝ → H ≃ₗᵢ[ℂ] H
 
@@ -119,12 +127,15 @@ def state : List (Insertion L) → Q.H
   | [] => Q.vacuum
   | a :: w => Q.W a.1 a.2.1 a.2.2 (state w)
 
-/-- **The field is a limit of the lattice theories**: along the lattices `r 0, r 1, …` the correlations of all products of insertions,
-at all times, converge to those of `Q`. -/
-def IsLimit {κ : Type*} (T : WaveSystem κ) (g : ℕ → ℝ → ℝ) (A : ℝ → ℕ → ℕ → Obs)
-    (V : ∀ n, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)) (r : ℕ → ℕ) : Prop :=
-  ∀ w w' : List (Insertion L), Tendsto (fun n => ⟪latState T L g (r n) A (V (r n)) w, latState T L g (r n) A (V (r n)) w'⟫_ℂ) atTop
-    (𝓝 ⟪Q.state w, Q.state w'⟫_ℂ)
+/-- **The field and its evolution are limits of the lattice theories**: along the lattices `r 0, r 1, …` the correlations of all
+products of insertions, at all times, converge to those of `Q`, and so do the matrix elements of the lattice evolutions between
+these states. -/
+structure IsLimit {κ : Type*} (T : WaveSystem κ) (g : ℕ → ℝ → ℝ) (A : ℝ → ℕ → ℕ → Obs)
+    (V : ∀ n, ℝ → ℝ → HN (n + 1) ≃ₗᵢ[ℂ] HN (n + 1)) (r : ℕ → ℕ) : Prop where
+  fields : ∀ w w' : List (Insertion L), Tendsto (fun n => ⟪latState T L g (r n) A (V (r n)) w,
+    latState T L g (r n) A (V (r n)) w'⟫_ℂ) atTop (𝓝 ⟪Q.state w, Q.state w'⟫_ℂ)
+  evolution : ∀ (w w' : List (Insertion L)) (τ σ : ℝ), Tendsto (fun n => ⟪latState T L g (r n) A (V (r n)) w,
+    V (r n) τ σ (latState T L g (r n) A (V (r n)) w')⟫_ℂ) atTop (𝓝 ⟪Q.state w, Q.U τ σ (Q.state w')⟫_ℂ)
 
 /-- The coordinate length `|e^(−τ) − e^(−σ)|` that a null curve of the Gowdy metric travels along the circle between the times `σ`
 and `τ`. -/
@@ -133,14 +144,22 @@ def cone (τ σ : ℝ) : ℝ := |Real.exp (-τ) - Real.exp (-σ)|
 /-- **The clauses of the field.**
 * `cyclic`: the products of insertions applied to the reference state span a dense subspace;
 * `time_continuous`, `field_continuous`: the exponentials are strongly continuous in the time, and in the test function at `0`;
+* `evolution_*`: the evolution is a strongly continuous unitary propagator, `U τ τ = 1`, `U τ σ U σ ρ = U τ ρ`;
+* `heisenberg`: it carries the fields at the time `0` to those at the time `τ`, `W(τ) = U(0, τ) W(0) U(τ, 0)`;
 * `rotation_*`: the circle acts by a continuous unitary group that fixes the reference state and moves the test functions;
 * `causal`: two exponentials commute when their supports are farther apart than the light cones of the Gowdy metric reach;
-* `signal`: no smaller cone will do. -/
+* `signal`: no smaller cone will do;
+* `decoupling`: two fields whose supports are at a positive distance commute at all times after some time: the points of the circle
+  decouple at the singularity `τ → ∞`. -/
 structure Clauses : Prop where
   cyclic : Dense (Submodule.span ℂ (range Q.state) : Set Q.H)
   time_continuous : ∀ v h x, Continuous fun τ => Q.W τ v h x
   field_continuous : ∀ (τ : ℝ) (v : ℕ) (x : Q.H) (η : ℝ), 0 < η → ∃ (r : ℕ) (δ : ℝ), 0 < δ ∧
     ∀ h : Test L, Test.Small r δ h → ‖Q.W τ v h x - x‖ ≤ η
+  evolution_refl : ∀ τ, Q.U τ τ = 1
+  evolution_comp : ∀ ρ σ τ, Q.U τ σ * Q.U σ ρ = Q.U τ ρ
+  evolution_continuous : ∀ σ x, Continuous fun τ => Q.U τ σ x
+  heisenberg : ∀ τ v h, Q.W τ v h = Q.U 0 τ * Q.W 0 v h * Q.U τ 0
   rotation_group : ∀ a b, Q.R (a + b) = Q.R a * Q.R b
   rotation_continuous : ∀ x, Continuous fun a => Q.R a x
   rotation_vacuum : ∀ a, Q.R a Q.vacuum = Q.vacuum
@@ -148,6 +167,8 @@ structure Clauses : Prop where
   causal : ∀ (v u : ℕ) (h k : Test L) (τ σ : ℝ), Apart h k (cone τ σ) → Commute (Q.W τ v h) (Q.W σ u k)
   signal : ∀ q : ℝ, 0 < q → q < 1 → ∃ (v u : ℕ) (h k : Test L) (τ σ : ℝ), Apart h k (q * cone τ σ) ∧
     ¬ Commute (Q.W τ v h) (Q.W σ u k)
+  decoupling : ∀ (v u : ℕ) (h k : Test L) (d : ℝ), 0 < d → Apart h k d →
+    ∃ T0 : ℝ, ∀ τ σ, T0 ≤ τ → T0 ≤ σ → Commute (Q.W τ v h) (Q.W σ u k)
 
 end GowdyField
 
@@ -163,15 +184,20 @@ theorem toCoord_gowdyPt (P Q : Coord 2 → ℝ) (p : Coord 3) :
 /-- The observables `f v` distinguish the points of the table. -/
 def Separating (f : ℕ → Obs) : Prop := ∀ z ∈ tile, ∀ w ∈ tile, z ≠ w → ∃ v, (f v).1 z ≠ (f v).1 w
 
-/-- **The classical limit is the Gowdy field.** `Q ħ` is a family of quantum fields and `f v` the observable of a point of the half-plane
-that the field number `v` stands for. For every solution `(P, P')` of the Gowdy field equations on `{τ > T0}`, `L`-periodic in `θ`, whose
-point `(P', e^(−P))` lies in the table for `τ₀ ≤ τ ≤ τ₁`, `T0 < τ₀`, there are unit vectors `x ħ` such that for every time in
-`[τ₀, τ₁]`, every field and every test function the expectation of `e^{iΦ_v(τ, h)}` in `x ħ` tends, as `ħ → 0`, to
-`e^{i ∫ h(θ) f_v(z(τ, θ)) dθ}`. As `h` may be multiplied by any real number, this says that the law of `Φ_v(τ, h)` in the state `x ħ`
-tends to the point mass at the value of the solution. -/
+/-- **The classical limit is Einstein's equations for the Gowdy metric.** `Q ħ` is a family of quantum fields and `f v` the observable
+of a point of the half-plane that the field number `v` stands for. For every Gowdy metric `gowdy P P' λ` that solves the vacuum equations
+on `{τ > T0}`, with `P`, `P'` of class `C³` and `λ` of class `C²` there, all three `L`-periodic in `θ`, and every interval of times
+`[τ₀, τ₁]` after `T0`, there are unit vectors `x ħ` such that for every time in `[τ₀, τ₁]`, every field and every test function the
+expectation of `e^{iΦ_v(τ, h)}` in `x ħ` tends, as `ħ → 0`, to `e^{i ∫ h(θ) f_v(z(τ, θ)) dθ}`, `z = (P', e^(−P))`. The point `z` is anywhere in
+the half-plane; as `f v` is invariant under the reflections in the walls, `f_v(z)` is its value at the point of the table that `z` folds
+to, so solutions that meet the walls are included. As `h` may be multiplied by any real number, this says that the law of `Φ_v(τ, h)` in
+the state `x ħ` tends to the point mass at the value of the solution. -/
 def ClassicalLimit (L : ℝ) (f : ℕ → Obs) (Q : ℝ → GowdyField L) : Prop :=
-  ∀ (P P' : Coord 2 → ℝ) (T0 τ₀ τ₁ : ℝ), IsGowdySolution P P' T0 L → T0 < τ₀ →
-    (∀ τ ∈ Icc τ₀ τ₁, ∀ θ, gowdyPt P P' (pt τ θ) ∈ tile) →
+  ∀ (P P' lam : Coord 2 → ℝ) (T0 τ₀ τ₁ : ℝ),
+    (∀ r ∈ late T0, ContDiffAt ℝ 3 P r) → (∀ r ∈ late T0, ContDiffAt ℝ 3 P' r) → (∀ r ∈ late T0, ContDiffAt ℝ 2 lam r) →
+    (∀ t x, T0 < t → P (pt t (x + L)) = P (pt t x)) → (∀ t x, T0 < t → P' (pt t (x + L)) = P' (pt t x)) →
+    (∀ t x, T0 < t → lam (pt t (x + L)) = lam (pt t x)) →
+    IsVacuum (Gowdy.gowdy P P' lam) (Gowdy.base ⁻¹' late T0) → T0 < τ₀ →
     ∃ x : ∀ ħ, (Q ħ).H, (∀ ħ, 0 < ħ → ‖x ħ‖ = 1) ∧ ∀ τ ∈ Icc τ₀ τ₁, ∀ (v : ℕ) (h : Test L),
       Tendsto (fun ħ => ⟪x ħ, (Q ħ).W τ v h (x ħ)⟫_ℂ) (𝓝[>] 0)
         (𝓝 (Complex.exp (((∫ θ in (0 : ℝ)..L, h.1 θ * (f v).1 (gowdyPt P P' (pt τ θ)) : ℝ) : ℂ) * Complex.I)))

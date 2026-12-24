@@ -33,7 +33,8 @@ open scoped Topology
 /-- The completed `L`-function `Λ` of every odd Hecke wave has no zero on the edge `Re w = 3/2` of its strip. -/
 def WaveEdge : Prop := ∀ (ψ : ℂ → ℂ) (s : ℂ) (lam : ℕ → ℂ), HeckeWave ψ s lam → ∀ w : ℂ, w.re = 3 / 2 → mellin (gx ψ) w ≠ 0
 
-/-- **The open inputs**, one field for each statement left open in the folder. -/
+/-- **The open inputs**: one field for each statement that the folder leaves open and that its theorems take as a hypothesis about every
+wave, every metric or every theory. -/
 structure OpenInputs : Prop where
   /-- Module `WaveRamanujan`, target 2: `(Re λ_p)² ≤ 4p` for every odd Hecke wave and every prime. -/
   ramanujan : RamanujanPetersson
@@ -53,8 +54,9 @@ structure OpenInputs : Prop where
   /-- Module `ManyPoints`, target 5: couplings and insertions of the circle of tables with two uniform bounds, every limit of which has
   signals of speed one, a spectrum that is not that of finitely many free fields, and a unique vacuum. -/
   continuum_core : ∀ T : WaveSystem ℕ, ContinuumCore T
-  /-- Module `Root`, target 3: the circle of tables with its Hilbert space and unitary evolution, and the quantised Gowdy wave map,
-  exist in the continuum. -/
+  /-- Module `Root`, target 3: the circle of tables with its Hilbert space and unitary evolution exists in the continuum, and so does the
+  quantised Gowdy wave map, one field for each `ħ > 0` with a unitary propagator, the light cones of the Gowdy metric and the decoupling
+  at late times, whose classical limit is every vacuum Gowdy metric. -/
   whole_metric : RootII
 
 /-- The convergence of the wave densities, the third proposition of the module `ClassicalLimit`, follows from two of the inputs. -/
