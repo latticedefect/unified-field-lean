@@ -6,6 +6,7 @@ import Vendor.Whole.Dec23.FltInputs.PrincipalRoof
 import Vendor.Whole.Dec23.FltInputs.FromFlt
 import Vendor.Whole.Dec23.FltInputs.EveryLevel
 import Vendor.Whole.Dec23.FltInputs.Applied
+import Vendor.Whole.Dec23.FltInputs.AppliedInner
 
 #print axioms RH.FltInputs.valuationSubring_isAlgClosed_residueField_of_isAlgClosed
 #print axioms RH.FltInputs.valuationSubring_algebra_isAlgebraic_zmod_residueField_of_isAlgebraic_rat
@@ -35,6 +36,21 @@ import Vendor.Whole.Dec23.FltInputs.Applied
 #print axioms RH.FltInputs.modularCurve_exists_monic_aeval_qExpFrobeniusPushforwardModL_torsion_eq_zero_norm_root_eq_sqrt
 #print axioms RH.FltInputs.modularCurve_exists_cartierAnchor_toricMonodromyPart_ssHeckeFamilyC
 #print axioms RH.FltInputs.ramanujan_every_level
+#print axioms RH.FltInputs.HeckeMatchLevelOne.flipTrivial_iff_rings_of_curves
+#print axioms RH.FltInputs.HeckeMatchLevelOne.flipTrivial_iff_rings_of_flt
+#print axioms RH.FltInputs.HeckeMatchLevelOne.forall_j_frob_iff_forall_containsSqrtNeg
+#print axioms RH.FltInputs.HeckeMatchLevelOne.oggCurves_of_oggRings
+#print axioms RH.FltInputs.HeckeMatchLevelOne.oggRings_of_curves
+#print axioms RH.FltInputs.OggShtuka.containsSqrtNeg_of_monster
+#print axioms RH.FltInputs.OggShtuka.deuringFrobenius_two
+#print axioms RH.FltInputs.OggShtuka.j_frob_of_sqrtNeg
+#print axioms RH.FltInputs.OggShtuka.oggRings_of_deuring
+#print axioms RH.FltInputs.OggShtuka.oggRings_of_flt
+#print axioms RH.FltInputs.OggShtuka.sqrtNeg_two
+#print axioms RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_of_deuring
+#print axioms RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_of_deuring_definite
+#print axioms RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_of_matching
+#print axioms RH.FltInputs.CdData.cd_ss_shtuka_ramanujan_of_matching_definite
 #print axioms RH.FltInputs.fltLevelInputs
 #print axioms RH.FltInputs.BrandtRamanujan.brandt_ramanujan_of_flt
 #print axioms RH.FltInputs.BrandtRamanujan.weil_jZero_of_flt

@@ -8,7 +8,7 @@
 # available memory and the largest Lean process seen. Exit status: the command's, or 124 when stopped.
 # Usage: sh scripts/memguard.sh 8000 12000 3600 lake build Some.Module
 floor=$1; cap=$2; secs=$3; shift 3
-"$@" & pid=$!
+"$@" <&0 & pid=$!
 low=999999; big=0; t=0; stopped=""
 avail() { vm_stat | awk '/page size of/ {ps=$8} /Pages free|Pages inactive|Pages speculative|Pages purgeable/ {gsub("\\.","",$NF); s+=$NF} END {print int(s*ps/1048576)}'; }
 desc() { for c in $(pgrep -P "$1"); do echo "$c"; desc "$c"; done; }

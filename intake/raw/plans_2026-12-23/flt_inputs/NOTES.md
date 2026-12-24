@@ -22,9 +22,14 @@ Task: turn the propositions `RHIntake.FLTInputs.<Stem>` into theorems from what 
   `deuringFrobenius_every_prime`, …). The list came from Lean: every theorem whose type mentions an `RHIntake.FLTInputs`
   proposition, `RH.OggShtuka.DeuringEvery` or `FLTLevelInputs`, with the position of each such binder. Not written: the
   `RH.KroneckerFill` and `Theorems/` copies of the same theorems, the two `RH.MixedEichlerShimura` routes to Eichler–Shimura
-  through `SpecialFibreData`, and 15 theorems whose input binders are not first (the Ogg statements with other hypotheses
-  before them, four `CdData` doors); a first version stated those 15 from Lean's printed types, and its build ran the machine
-  out of memory. Built with `scripts/memguard.sh` (floor 5 GB, at most 12 GB for one Lean process): 88 s, 9.1 GB at most.
+  through `SpecialFibreData`, and the 15 whose input binders are not first, which are in `AppliedInner.lean`. Built with
+  `scripts/memguard.sh` (floor 5 GB, at most 12 GB for one Lean process): 88 s, 9.1 GB at most.
+- `AppliedInner.lean`: the 15 theorems whose FLT inputs come after other hypotheses (the Ogg and `HeckeMatchLevelOne`
+  statements, with `OggCurves`, `DeuringFrobenius` or the field `κ` first; the `CdData` doors `cd_ss_shtuka_ramanujan_of_matching`,
+  `…_of_matching_definite`, `…_of_deuring`, `…_of_deuring_definite`, whose Čerednik–Drinfeld or Deuring input comes after the
+  curve and the order). Each restates only the hypotheses before its last input, as Lean prints them, and takes the rest of
+  its statement from `type_of% (@T …)`. A first version restated the whole statements and its build ran the machine out of
+  memory; this one built in 36 s, 8.8 GB at most.
 - `EveryLevel.lean`: `RH.FltInputs.ramanujan_every_level`, which is `RH.FLTRamanujan.Levels.ramanujan_every_level_vendored`
   with its nineteen FLT inputs supplied by the theorems here: for every prime `p`, a place `A` of `ℚ̄` over `p` and a prime
   `ℓ ≠ p` with both degeneracy maps of level 1 integral, a half-step family on the supersingular places of level 1 with the
