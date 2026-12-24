@@ -1,13 +1,13 @@
 #!/bin/sh
 # Queues Lean compiles so the machine is not exhausted. Two separate pools, so one job never waits on another:
-#   targets of Vendor/Whole/Dec24/GravityLaw use the pool "g" (5 at a time); every other target uses the pool "p" (3 at a time).
+#   targets of Vendor/Whole/Dec24/GravityLaw use the pool "g" (2 at a time); every other target uses the pool "p" (2 at a time).
 #   sh scripts/lean_queue.sh path/to/File.lean   -> lake env lean on the file
 #   sh scripts/lean_queue.sh Module.Name         -> lake build of the module
 # Exit status and output are Lean's.
 cd "$(dirname "$0")/.." || exit 2
 case "$1" in
-  *Vendor/Whole/Dec24/GravityLaw*|*Vendor.Whole.Dec24.GravityLaw*) POOL=g; SLOTS=${SLOTS:-5} ;;
-  *) POOL=p; SLOTS=${SLOTS:-3} ;;
+  *Vendor/Whole/Dec24/GravityLaw*|*Vendor.Whole.Dec24.GravityLaw*) POOL=g; SLOTS=${SLOTS:-2} ;;
+  *) POOL=p; SLOTS=${SLOTS:-2} ;;
 esac
 DIR=.lake/lean_queue
 mkdir -p "$DIR"
