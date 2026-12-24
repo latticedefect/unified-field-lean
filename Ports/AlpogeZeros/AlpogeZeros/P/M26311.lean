@@ -169,7 +169,8 @@ theorem v395425 {c₁ : ℕ} (hM : w390633 c₁) : ∃ c, ∀ (T B π q b : ℕ)
     generalize (T + 1) ^ 4 = Y at w456038 w475049 w303567 ⊢
     generalize (T + 1) ^ 3 = Z at w456038 w475049 w303567 ⊢
     generalize q ^ 2 = Q at w456038 w475049 w303567 ⊢
-    nlinarith [Nat.zero_le (X * Y)]
+    -- PORT: our `nlinarith` runs out of heartbeats here; the goal is linear in the products, given `Q * (X * Y) ≥ 0`
+    linarith [Nat.zero_le (Q * (X * Y))]
 
 end
 end w357961.v810778.w877358

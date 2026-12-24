@@ -18,7 +18,8 @@ theorem w401992 {X : w131897 → ZMod q} {V : w131897 → ℤ} (hX : w369767 X) 
   classical
   refine (w950119 hX hi (fun (v : ℤ) (x : ZMod q) => ((x + v).val : ℤ) ≠ x.val + v)
     fun ω => ?_).trans_eq (by rw [ZMod.card])
-  convert (w043525 q (V ω)).trans (hb ω)
+  -- PORT: our `convert` leaves the instance goal `Real.instLE = Real.instPreorder.toLE`
+  convert (w043525 q (V ω)).trans (hb ω) <;> try with_reducible_and_instances rfl
 
 theorem w832242 {X : w131897 → ZMod q} {Z : w131897 → Δ} (hX : w369767 X) (hi : Indep X Z) (c : ℤ)
     (P : Δ → ℤ → Prop) : v780494 (fun ω => P (Z ω) ((X ω).val + c)) =

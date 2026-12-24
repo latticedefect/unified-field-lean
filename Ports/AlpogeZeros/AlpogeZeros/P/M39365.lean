@@ -268,7 +268,8 @@ theorem w957648 : ∃ C : w420018 ℝ (M.Sub Unit), C.ν = n.up.v008408 ∧
     (w560912.w556583 n.up fun a => by rw [← (cell () a).1]; exact (C.w950659 _
                                        measurableSet_Ici).symm).symm
   have mem : MemLp (fun a : ℝ => a) 2 C.ν := by rw [law]; exact w560912.w292617 n.up
-  refine ⟨C, law, fun a => ⟨(cell () a).1, (congrArg C₀.cell (Set.ext fun _ => le_neg.symm)).trans
+  -- PORT: our elaborator leaves the order of `le_neg` open here and cannot then match it to `Set.Iic`; it is `ℝ`'s
+  refine ⟨C, law, fun a => ⟨(cell () a).1, (congrArg C₀.cell (Set.ext fun _ => (le_neg (α := ℝ)).symm)).trans
       (cell () a).2⟩,
     fun S => ⟨fun h => ?_, fun h E hE => w990904 S (fun _ => h) _ (measurable_pi_apply () hE)⟩⟩
   have k := (C.w023243 S).1 h (mem.toLp _)
@@ -423,7 +424,8 @@ private theorem w379764 (a : ℝ) : (w094551 hh).w807418.step a = C.cell {x | a 
 theorem w668163 {f : ℝ → K} (hf : w481656 f) : (w094551 hh).v688623 f = w571012 C (f ∘ h) := by
   refine w573352 (AlgHom.id K (v879065 M)) hh.w766448 (fun E hE => (w312334 hE).trans <| (w094551 hh).w905591
     (C := C.v663963 h hh.w766448) (fun a => (w199735 hh a).symm) (fun a => ?_) hE) hf
-  exact (congrArg C.cell (Set.ext fun _ => neg_le_neg_iff.symm)).trans (w379764 hh (-a)).symm
+  -- PORT: our elaborator leaves the order of `neg_le_neg_iff` open here and cannot then match it to `Set.Iic`; it is `ℝ`'s
+  exact (congrArg C.cell (Set.ext fun _ => (neg_le_neg_iff (α := ℝ)).symm)).trans (w379764 hh (-a)).symm
 theorem w631184 {n : w816164 M} (h₁ : ∀ a, C.cell {x | a ≤ h x} = n.up.step a)
     (h₂ : ∀ a, C.cell {x | a ≤ -h x} = n.w807418.step a) : w094551 hh = n := by
   exact w816164.ext (w560912.ext (funext fun a => (w199735 hh a).trans (h₁ a)))

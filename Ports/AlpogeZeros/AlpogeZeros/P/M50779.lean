@@ -234,6 +234,8 @@ theorem w525198 {q : ℤ} (hq : q ≠ 0) (t : Matrix κ ι ℤ) (S : A.M.Sub ι)
   have hs : HasSum (fun ℓ : Nat.Primes => Real.log ℓ * (padicValInt ℓ q * w322504.w553964 (w373349 t S)))
       (w322504.w553964 (w373349 t S) * Real.log |(q : ℝ)|) := by
     convert (w000981 q).mul_right (w322504.w553964 (w373349 t S)) using 1
+    -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+    all_goals try with_reducible_and_instances rfl
     · funext ℓ
       ring
     · ring

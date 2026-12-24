@@ -152,6 +152,8 @@ private theorem w845449 (hδ : 0 < δ) (w971534 : A.w152852 y) (w001209 : A.w152
           ℓ).toReal) := by
   convert (hasSum_sum (s := Finset.Ioc (-(2 * ⌊R / δ⌋₊ : ℤ)) (2 * ⌊R / δ⌋₊)) fun i _ =>
     ((w516065 d δ R w971534 w001209 i).fin.v261534 hw).hasSum).mul_left δ using 1
+  -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
+  all_goals try with_reducible_and_instances rfl
   funext ℓ
   simp only [w602675 ℓ hδ hy hz, Finset.mul_sum]
   exact Finset.sum_congr rfl fun i _ => by ring

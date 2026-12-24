@@ -178,6 +178,9 @@ theorem w274642 {α : Type} [MeasurableSpace α] [DiscreteMeasurableSpace α] {f
     (h' : Loc f') : ∃ g : w354531, w682678.real {ω | w205776 g f ω ≠ f' ω} ≤ w514042 (w682678.map f) (w682678.map f') := by
   obtain ⟨I, hI, hI'⟩ := w357961.w080701.w063112.w334028 h h'
   obtain ⟨g, -, hg⟩ := w357961.w080701.w872715 hI hI' fun A => by
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w208564 h).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w208564 h').aemeasurable
     have := w432948 (w682678.map f) (w682678.map f') A
     rw [map_measureReal_apply (w208564 h) .of_discrete,
       map_measureReal_apply (w208564 h') .of_discrete] at this
@@ -313,11 +316,18 @@ theorem w000552 {Z : σ → w453644} (l : ∀ α i, Loc (Z α i)) (g : w675311) 
 
 theorem v490046.w558811 {Z Z' : σ → w453644} {z} (h : R.v490046 Z z) (l' : ∀ α i, Loc (Z' α i))
     (hl : R.w294322 Z Z') : R.v490046 Z' z :=
-  ⟨l', h.2.1, (w045432.add hl.symm h.2.2).mono (fun i => w859181 _ _) fun i => w460993 _ _ _⟩
+  ⟨l', h.2.1, (w045432.add hl.symm h.2.2).mono (fun i => w859181 _ _) fun i => by
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w628370 (l' · i)).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w628370 (h.1 · i)).aemeasurable
+    exact w460993 _ _ _⟩
 theorem v490046.w456177 {Z Z' : σ → w453644} {z} (h : R.v490046 Z z)
     (h' : R.v490046 Z' z) : R.w294322 Z Z' :=
-  (w045432.add h.2.2 h'.2.2).mono (fun i => w859181 _ _) fun i =>
-    (w460993 _ (Measure.pi fun α => w631431 (z α i)) _).trans (by rw [w215416 (Measure.pi _)])
+  (w045432.add h.2.2 h'.2.2).mono (fun i => w859181 _ _) fun i => by
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w628370 (h.1 · i)).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w628370 (h'.1 · i)).aemeasurable
+    exact (w460993 _ (Measure.pi fun α => w631431 (z α i)) _).trans (by rw [w215416 (Measure.pi _)])
 theorem v490046.smul {Z : σ → w453644} {z} (h : R.v490046 Z z) (g : w675311) : R.v490046
     (fun α => g • Z α) z :=
   h.w558811 (fun α i => (h.1 α i).w205776 (g i)) (w000552 h.1 g).symm
@@ -329,9 +339,13 @@ theorem v490046.w542664 {Z : σ → w453644} {z} (h : R.v490046 Z z) {β : Type}
     have e : w682678.map (fun ω => F i fun α => Z α i ω) = (w682678.map fun ω α => Z α i ω).map (F i) :=
       (Measure.map_map .of_discrete (w628370 (h.1 · i))).symm
     rw [e]
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w628370 (h.1 · i)).aemeasurable
     exact w095889 _ _ _
 theorem v490046.comp {Z : σ → w453644} {z} (h : R.v490046 Z z) (e : τ ↪ σ) : R.v490046 (Z ∘ e) (z ∘ e) :=
   ⟨fun β => h.1 (e β), fun β => h.2.1 (e β), h.2.2.mono (fun i => w859181 _ _) fun i => by
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w628370 (h.1 · i)).aemeasurable
     have := w095889 (w682678.map fun ω α => Z α i ω) (Measure.pi fun α => w631431 (z α i)) fun x b => x
         (e b)
     rwa [w594725.w141586, Measure.map_map .of_discrete (w628370
@@ -341,6 +355,8 @@ theorem v490046.w905906 {Z : σ → w453644} {z} (h : R.v490046 Z z) (α : σ) :
 theorem v322820.w477081 {Z z} (h : R.v322820 Z z) : R.w045432 fun i => w514042 (w682678.map (Z i)) (w631431
     (z i)) :=
   h.2.2.mono (fun i => w859181 _ _) fun i => by
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w628370 (Z := fun _ : Unit => Z i) fun _ => h.1 () i).aemeasurable
     have := w095889 (w682678.map fun ω (_ : Unit) => Z i ω) (Measure.pi fun _ : Unit => w631431
         (z i)) fun x => x ()
     rwa [w594725.w184178, Measure.map_map .of_discrete (w628370
@@ -348,10 +364,14 @@ theorem v322820.w477081 {Z z} (h : R.v322820 Z z) : R.w045432 fun i => w514042 (
 theorem w866993 {Z : w453644} {z} (l : ∀ i, Loc (Z i)) (hz : R.w300071 z)
     (h : R.w045432 fun i => w514042 (w682678.map (Z i)) (w631431 (z i))) : R.v322820 Z z :=
   ⟨fun _ => l, fun _ => hz, h.mono (fun i => w859181 _ _) fun i => by
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w208564 (l i)).aemeasurable
     have := w095889 (w682678.map (Z i)) (w631431 (z i)) fun x (_ : Unit) => x
     rwa [Measure.map_map .of_discrete (w208564 (l i)), w594725.w969044] at this⟩
 theorem v322820.v746011 {Z z} (h : R.v322820 Z z) : R.w098372 Z fun i => Real.exp (z i) :=
   h.w477081.mono (fun i => measureReal_nonneg) fun i => by
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w208564 (h.1 () i)).aemeasurable
     have := (le_abs_self _).trans (w432948 (w682678.map (Z i)) (w631431 (z i)) {x | Real.exp
         (z i) < |(x : ℝ)|})
     rwa [map_measureReal_apply (w208564 (h.1 () i)) .of_discrete, measureReal_def (w631431 _),
@@ -362,6 +382,12 @@ theorem v490046.w393140 {Z : σ → w453644} {z} (h : R.v490046 Z z) (α : σ) (
   (((h.w542664 fun _ x => (x α, fun b => x (e b))).add (h.w542664 fun _ x => x α)).add
     (h.w542664 fun _ x b => x (e b))).mono (fun i => w859181 _ _) fun i => by
     simp only [w594725.w865550 _ α e he]
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) ((w208564 (h.1 α i)).prodMk (w628370 (Z := fun β => (Z ∘ e) β i) fun β => h.1 (e β) i)).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w208564 (h.1 α i)).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w628370 (Z := fun β => (Z ∘ e) β i) fun β => h.1 (e β) i).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := Measure.pi fun α => w631431 (z α i)) (measurable_pi_apply α).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := Measure.pi fun α => w631431 (z α i)) (measurable_pi_lambda _ fun b => measurable_pi_apply (e b)).aemeasurable
     exact (w460993 _ (((Measure.pi fun α => w631431 (z α i)).map fun x => x α).prod
       ((Measure.pi fun α => w631431 (z α i)).map fun x b => x (e b))) _).trans ((add_le_add_right
       ((w030967 _ _ _ _).trans_eq (congrArg₂ (· + ·) (w215416 _ _) (w215416 _ _))) _).trans_eq
@@ -371,6 +397,10 @@ theorem w172008.comp {Z : w453644} {V : σ → w453644} (l : ∀ i, Loc (Z i)) (
     (f : τ → ℕ → (σ → ℤ) → ℤ) : R.w172008 Z fun β i ω => f β i fun α => V α i ω :=
   h.mono (fun i => w859181 _ _) fun i => by
     have w575652 := w628370 (l' · i)
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) ((w208564 (l i)).prodMk w575652).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w208564 (l i)).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w575652).aemeasurable
     have := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω))
       ((w682678.map (Z i)).prod (w682678.map fun ω α => V α i ω)) (Prod.map id fun v β => f β i v)
     rwa [Measure.map_map .of_discrete ((w208564 (l i)).prodMk w575652),
@@ -387,6 +417,10 @@ theorem v490046.option {V : σ → w453644} {v} (h : R.v490046 V v) {Z z} (w5128
   ⟨fun o => o.rec (w512847.1 ()) h.1, fun o => o.rec (w512847.2.1 ()) h.2.1,
     ((w045432.add hi w512847.w477081).add h.2.2).mono (fun i => w859181 _ _) fun i => by
     have mp := (w208564 (w512847.1 () i)).prodMk (w628370 (h.1 · i))
+    -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (mp).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w208564 (w512847.1 () i)).aemeasurable
+    have := Measure.isProbabilityMeasure_map (μ := w682678) (w628370 (h.1 · i)).aemeasurable
     have := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω))
       ((w631431 (z i)).prod (Measure.pi fun α => w631431 (v α i))) fun c
           (o : Option σ) => o.elim c.1 c.2
@@ -429,6 +463,10 @@ theorem w069119 {Z : σ → w453644} (h : ∀ α i, Loc (Z α i)) {w : τ → �
   have mF : Measurable fun (v : σ → ℤ) γ => f γ i v := .of_discrete
   have w117776 : Measurable fun ω γ => f γ i fun α => Z α i ω := mF.comp (w628370 (h · i))
   have w487940 := w628370 (hW.1 · i)
+  -- PORT: their `Measure.map` of a non-measurable map is a Dirac measure, so `IsProbabilityMeasure (μ.map f)` is an instance for every `f`; ours needs `f` measurable
+  have := Measure.isProbabilityMeasure_map (μ := w682678) (w117776.prodMk w487940).aemeasurable
+  have := Measure.isProbabilityMeasure_map (μ := w682678) (w117776).aemeasurable
+  have := Measure.isProbabilityMeasure_map (μ := w682678) (w487940).aemeasurable
   have := w095889 (w682678.map fun ω => (fun γ => f γ i fun α => Z α i ω, fun β => W β i ω))
     ((Measure.pi fun γ => w631431 (y γ i)).prod (Measure.pi fun β => w631431
         (w β i))) fun c x => Sum.elim c.1 c.2 x

@@ -268,7 +268,8 @@ theorem w222408 {Y D} (h : Spec K Y D) {x y : ℝ} (x0 : 0 ≤ x) (w253539 : 0 �
       (f p) (f p') (f q) (f q')
     unfold w165290 at this ⊢
     refine le_of_mul_le_mul_right ?_ (pow_pos t0 2)
-    convert this using 1 <;> field_simp <;> ring
+    -- PORT: our `convert` leaves the instance goal `Real.instPreorder.toLE = Real.instLE`
+    convert this using 1 <;> (try with_reducible_and_instances rfl) <;> field_simp <;> ring
   have hc : IsClosed {z : ℝ × ℝ | w165290 D z.1 z.2 1 a b c e p p' q q'} := by
     unfold w165290; exact isClosed_le (by fun_prop) (by fun_prop)
   exact hc.mem_of_tendsto ((tendsto_nat_floor_mul_div_atTop x0).prodMk_nhds
