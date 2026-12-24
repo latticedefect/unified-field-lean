@@ -3735,6 +3735,8 @@ import Vendor.Whole.Dec23.ChemicalPotential.ChargedGas
 import Vendor.Whole.Dec23.ChemicalPotential.ColourCharge
 import Vendor.Whole.Dec23.ChemicalPotential.FluxColour
 import Vendor.Whole.Dec23.ChemicalPotential.HartnollLevel
+import Vendor.Whole.Dec23.ChemicalPotential.HawkingPotential
+import Vendor.Whole.Dec23.ChemicalPotential.RicciStep
 import Vendor.Whole.Dec23.CubeGlue.Colour
 import Vendor.Whole.Dec23.CubeGlue.ColourCube
 import Vendor.Whole.Dec23.CubeGlue.ColourSum

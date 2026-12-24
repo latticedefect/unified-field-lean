@@ -2,6 +2,8 @@ import Vendor.Whole.Dec23.ChemicalPotential.ChargedGas
 import Vendor.Whole.Dec23.ChemicalPotential.ColourCharge
 import Vendor.Whole.Dec23.ChemicalPotential.HartnollLevel
 import Vendor.Whole.Dec23.ChemicalPotential.FluxColour
+import Vendor.Whole.Dec23.ChemicalPotential.RicciStep
+import Vendor.Whole.Dec23.ChemicalPotential.HawkingPotential
 
 #print axioms RH.ChemicalPotential.exp_potential
 #print axioms RH.ChemicalPotential.pair_hasSum
@@ -63,3 +65,70 @@ import Vendor.Whole.Dec23.ChemicalPotential.FluxColour
 #print axioms RH.ChemicalPotential.flux_neutral
 #print axioms RH.ChemicalPotential.vacuum_three
 #print axioms RH.ChemicalPotential.vacuum_four
+#print axioms RH.ChemicalPotential.relEnt_eq
+#print axioms RH.ChemicalPotential.relEnt_nonneg
+#print axioms RH.ChemicalPotential.relEnt_eq_zero_iff
+#print axioms RH.ChemicalPotential.step_mass
+#print axioms RH.ChemicalPotential.step_mass_pos
+#print axioms RH.ChemicalPotential.lawStep_isLaw
+#print axioms RH.ChemicalPotential.lawStep_eq_zero_iff
+#print axioms RH.ChemicalPotential.step_decomp
+#print axioms RH.ChemicalPotential.stepAction_lawStep
+#print axioms RH.ChemicalPotential.lawStep_unique_min
+#print axioms RH.ChemicalPotential.lawStep_smul
+#print axioms RH.ChemicalPotential.curvature_le_stepCost
+#print axioms RH.ChemicalPotential.tendsto_stepCost
+#print axioms RH.ChemicalPotential.mean_drop
+#print axioms RH.ChemicalPotential.variance_nonneg
+#print axioms RH.ChemicalPotential.mean_le
+#print axioms RH.ChemicalPotential.hasDerivAt_stepAction
+#print axioms RH.ChemicalPotential.potential_lawStep
+#print axioms RH.ChemicalPotential.equilibrium_step_iff
+#print axioms RH.ChemicalPotential.lawStep_fixed_iff
+#print axioms RH.ChemicalPotential.exists_plan
+#print axioms RH.ChemicalPotential.W1_nonneg
+#print axioms RH.ChemicalPotential.W1_symm
+#print axioms RH.ChemicalPotential.ollivier_symm
+#print axioms RH.ChemicalPotential.ollivier_le_one
+#print axioms RH.ChemicalPotential.one_sub_pos
+#print axioms RH.ChemicalPotential.ricciWalk_c
+#print axioms RH.ChemicalPotential.ricciWalk_row_min
+#print axioms RH.ChemicalPotential.sum_c
+#print axioms RH.ChemicalPotential.edgeLaw_ricciWalk
+#print axioms RH.ChemicalPotential.ricciWalk_edge_min
+#print axioms RH.ChemicalPotential.ricciFlow_min
+#print axioms RH.ChemicalPotential.family_ricci_min
+#print axioms RH.ChemicalPotential.form_step_gap
+#print axioms RH.ChemicalPotential.level_heat_min
+#print axioms RH.ChemicalPotential.hecke_heat_min
+#print axioms RH.ChemicalPotential.wip_self_eq_zero
+#print axioms RH.ChemicalPotential.graph_heat_min
+#print axioms RH.ChemicalPotential.clip_heat_min
+#print axioms RH.ChemicalPotential.walk_heat_tendsto
+#print axioms RH.ChemicalPotential.stepped_heat_tendsto
+#print axioms RH.ChemicalPotential.kap_pos
+#print axioms RH.ChemicalPotential.hawkT_pos
+#print axioms RH.ChemicalPotential.omg_pos
+#print axioms RH.ChemicalPotential.div_hawkT
+#print axioms RH.ChemicalPotential.hawking_number
+#print axioms RH.ChemicalPotential.hawking_charge
+#print axioms RH.ChemicalPotential.superradiance_threshold
+#print axioms RH.ChemicalPotential.cold_empty
+#print axioms RH.ChemicalPotential.cold_dichotomy
+#print axioms RH.ChemicalPotential.bps_number
+#print axioms RH.ChemicalPotential.golden_number
+#print axioms RH.ChemicalPotential.potential_over_temperature
+#print axioms RH.ChemicalPotential.kap_tanh
+#print axioms RH.ChemicalPotential.rung_charge
+#print axioms RH.ChemicalPotential.one_sub_boltzCurv
+#print axioms RH.ChemicalPotential.boltz_eq_lawStep
+#print axioms RH.ChemicalPotential.stepCost_boltzCurv
+#print axioms RH.ChemicalPotential.lawStep_eq_boltz
+#print axioms RH.ChemicalPotential.boltz_unique_min
+#print axioms RH.ChemicalPotential.boltzCurv_sign
+#print axioms RH.ChemicalPotential.stepCost_neg_iff
+#print axioms RH.ChemicalPotential.ricciWalk_row_boltz
+#print axioms RH.ChemicalPotential.hawkingLaw_apply
+#print axioms RH.ChemicalPotential.hawking_eq_ricci
+#print axioms RH.ChemicalPotential.hawking_unique_min
+#print axioms RH.ChemicalPotential.superradiant_curvature

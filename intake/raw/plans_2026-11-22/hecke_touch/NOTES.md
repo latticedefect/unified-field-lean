@@ -1221,7 +1221,8 @@ Reading (not in Lean).
 ## `φ` as the compressed external field, down to `1D` and `0D` (`HawkingRungs.lean`; Tom: "assume phi is the external feild that has been compressed", "it does down further", "1 dimeions of 0 dimensions")
 
 Reading taken: in Hawking's factor `e^{2π(ω − mΩ)/κ}`, the horizon's rotation `Ω` is the external field (the chemical
-potential of the charge `m`). Compressing it is the Hawking–Page paper's near-BPS limit (69): `T → 0`, `Ω → 1`, `T/(1 − Ω)`
+potential of the charge `m`; since 2026-12-23 in Lean as that, on the charged gas and as a minimiser,
+`RH.ChemicalPotential.superradiance_threshold`, `hawking_unique_min`). Compressing it is the Hawking–Page paper's near-BPS limit (69): `T → 0`, `Ω → 1`, `T/(1 − Ω)`
 fixed. The golden decoupled sectors of its table 3 sit at the compressed fugacity `x̃_H = φ⁻²`. 7 more theorems, 43 in all, on
 the standard axioms:
 - `compressed_ratio`: for `D > 2`, `κ/(1 − Ω) = (t + 1)/(t(t² + t + 2))` with `t = √(D − 1)`.

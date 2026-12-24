@@ -1603,6 +1603,8 @@ Vendor.Whole.Dec23.ChemicalPotential.ChargedGas	Vendor/Whole/Dec23/ChemicalPoten
 Vendor.Whole.Dec23.ChemicalPotential.ColourCharge	Vendor/Whole/Dec23/ChemicalPotential/ColourCharge.lean		.			
 Vendor.Whole.Dec23.ChemicalPotential.FluxColour	Vendor/Whole/Dec23/ChemicalPotential/FluxColour.lean		.			
 Vendor.Whole.Dec23.ChemicalPotential.HartnollLevel	Vendor/Whole/Dec23/ChemicalPotential/HartnollLevel.lean		.			
+Vendor.Whole.Dec23.ChemicalPotential.HawkingPotential	Vendor/Whole/Dec23/ChemicalPotential/HawkingPotential.lean		.			
+Vendor.Whole.Dec23.ChemicalPotential.RicciStep	Vendor/Whole/Dec23/ChemicalPotential/RicciStep.lean		.			
 Vendor.Whole.Dec23.CubeGlue.CubeFlux	Vendor/Whole/Dec23/CubeGlue/CubeFlux.lean		.			
 Vendor.Whole.Dec23.CubeGlue.FluxSum	Vendor/Whole/Dec23/CubeGlue/FluxSum.lean		.			
 Vendor.Whole.Dec23.CubeGlue.Colour	Vendor/Whole/Dec23/CubeGlue/Colour.lean		.			
