@@ -60,8 +60,7 @@ theorem w649879 {ι : Type} (s : Finset ι) (a b : ι → ℝ) (w055743 : ∀ i 
     have ih' := ih (fun i hi => w055743 i (Finset.mem_insert_of_mem hi)) (fun i hi => hb1 i (Finset.mem_insert_of_mem hi))
       (fun i hi => hab i (Finset.mem_insert_of_mem hi))
     have hP1 : ∏ i ∈ s, b i ≤ 1 :=
-      -- PORT: their `Finset.prod_le_one₀` is our `Finset.prod_le_one`
-      Finset.prod_le_one (fun i hi => w055743 i (Finset.mem_insert_of_mem hi)) (fun i hi => hb1 i (Finset.mem_insert_of_mem hi))
+      Finset.prod_le_one₀ (fun i hi => w055743 i (Finset.mem_insert_of_mem hi)) (fun i hi => hb1 i (Finset.mem_insert_of_mem hi))
     have hbj := hab j (Finset.mem_insert_self j s)
     have w469597 := hb1 j (Finset.mem_insert_self j s)
     have hc := mul_le_mul_of_nonneg_left hP1 (sub_nonneg.mpr w469597)

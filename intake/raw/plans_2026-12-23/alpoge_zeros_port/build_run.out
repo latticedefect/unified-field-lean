@@ -347,3 +347,10 @@ round 298: 6 tried, 0 built, 2365/6408 built, 7 set aside, 20 s, lowest availabl
 round 299: 6 tried, 0 built, 2365/6408 built, 7 set aside, 12 s, lowest available 18466 MB, 5686 s total
   repair: 7 files given AlpogeZeros.Backport.NumberFieldHouse
 round 300: 1 tried, 0 built, 2365/6408 built, 7 set aside, 8 s, lowest available 18823 MB, 5720 s total
+  repair: pattern edit P/M91343.lean
+  repair: pattern edit P/M06293.lean
+  repair: pattern edit P/M68041.lean
+  repair: pattern edit P/M17171.lean
+  repair: pattern edit P/M19922.lean
+round 301: 6 tried, 0 built, 2365/6408 built, 7 set aside, 19 s, lowest available 17687 MB, 5936 s total
+round 302: 1 tried, 0 built, 2365/6408 built, 7 set aside, 10 s, lowest available 18417 MB, 5985 s total

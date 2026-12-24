@@ -58,8 +58,7 @@ theorem w671881 (hθ : ∀ q a, θ q a = 0 ∨ θ q a = 1) (G : (V → Fin (m + 
   refine (abs_sum_le_sum_abs _ _).trans (sum_le_sum fun z _ => ?_)
   simp only [Rat.cast_mul, Rat.cast_prod, abs_mul, Finset.abs_prod]
   refine mul_le_of_le_one_left (Finset.prod_nonneg fun _ _ => abs_nonneg _)
-    -- PORT: their `Finset.prod_le_one₀` is our `Finset.prod_le_one`
-    (Finset.prod_le_one (fun _ _ => abs_nonneg _) fun q _ => ?_)
+    (Finset.prod_le_one₀ (fun _ _ => abs_nonneg _) fun q _ => ?_)
   rcases hθ q (z q) with h | h <;> simp [h]
 
 theorem w477492 (hθ : ∀ q a, θ q a = 0 ∨ θ q a = 1) {G : (V → Fin (m + 1)) → (∀ v, Ξ v) → ℚ}

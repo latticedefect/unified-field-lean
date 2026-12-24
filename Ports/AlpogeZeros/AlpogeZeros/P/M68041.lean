@@ -140,8 +140,7 @@ theorem w908485 (K : w446630 w c₂ cF sc g w465045 σ p κ) {c : ℕ} (hc : c �
     rw [Fintype.card_pi]
     push_cast
     calc (∏ γ : w130799 x y, (Fintype.card (w778835 w.D (w340002 γ.1)) : ℝ)) ≤ ∏ w472892 : w130799 x y, Real.exp w465045 :=
-          -- PORT: their `Finset.prod_le_prod₀` is our `Finset.prod_le_prod`
-          Finset.prod_le_prod (fun _ _ => Nat.cast_nonneg _) (fun γ _ => w515253 (hK.2 γ.1).2.2)
+          Finset.prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) (fun γ _ => w515253 (hK.2 γ.1).2.2)
       _ = Real.exp (Fintype.card (w130799 x y) * w465045) := by
           rw [Finset.prod_const, Finset.card_univ, ← Real.exp_nat_mul]
       _ ≤ Real.exp sc.T := by
