@@ -222,6 +222,8 @@ theorem v891008 (h : v265048 L e b) (g k j A A' : ℕ) (θ : ℝ) :
   have h2 := mul_le_mul w663229 hD (abs_nonneg _) zero_le_one
   rw [← abs_mul] at h1 h2
   convert (abs_add_le _ _).trans (add_le_add h1 h2) using 2
+  -- PORT: our `convert` leaves instance goals (`Real.instLE = …`, `Real.lattice = …`)
+  all_goals try with_reducible_and_instances rfl
   have hc : (t : ℝ) / 2 ^ A * 2 ^ A = t := div_mul_cancel₀ _ (by positivity)
   all_goals first | ring1 |
     linear_combination (θ - t / 2 ^ A) * (hι x).1 + t / 2 ^ A * hP' + n x * hc

@@ -57,8 +57,6 @@ lemma trans (H : w623087 s h k r A B) (H' : w623087 s h k' r' B C) : w623087 s h
     push_cast
     linarith
   · convert (c1 x y).trans ((c2 x y).v815015 (D1 x y)) using 1
-    -- PORT: our `convert` leaves an instance goal theirs closes (a shortcut instance of our Mathlib)
-    all_goals try with_reducible_and_instances rfl
     all_goals first | (rw [Matrix.add_apply]; ring) | (push_cast; ring)
 end w623087
 
@@ -590,6 +588,8 @@ theorem v791119 (H : v162585 p k f w501155 V) {A U B : Type} [Fintype A] [Fintyp
   · simp only [hV, ← w763400, prod_mul_distrib, mul_sum, Fintype.sum_prod_type,
       Fintype.prod_prod_type,
       mul_assoc]
+  -- PORT: our `convert` leaves `p.i₀ + (k + 1) = p.i₀ + k + 1`, which holds by unfolding `Nat.add`
+  · rfl
   · simp only [Fintype.sum_prod_type, hS, hO, mul_sum]
     refine sum_congr rfl fun x _ => sum_congr rfl fun κ _ => ?_
     rw [sum_comm]
