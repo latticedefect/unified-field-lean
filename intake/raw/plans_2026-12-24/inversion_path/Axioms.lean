@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec24.InversionPath.Path
+import Vendor.Whole.Dec24.InversionPath.FourCorners
 
 open RH.InversionPath
 
@@ -113,3 +114,51 @@ open RH.InversionPath
 #print axioms gluedN_min
 #print axioms four_copies_fivefold
 #print axioms turyn_map_det
+#print axioms four_iff_doubled
+#print axioms four_min
+#print axioms Rung.iter_m
+#print axioms Rung.iter_min
+#print axioms mem_rmCode_iff
+#print axioms mem_cA_iff
+#print axioms e8_cube_faces
+#print axioms had_mulVec
+#print axioms mem_latA_iff
+#print axioms mem_twice_top
+#print axioms mem_twice_evenPlane
+#print axioms cA_plane
+#print axioms latA_plane
+#print axioms dec_of_cert
+#print axioms gluedN_four
+#print axioms decF
+#print axioms decB
+#print axioms gluedN_four_KF
+#print axioms gluedN_four_KB
+#print axioms twist_drops_out
+#print axioms four_plaquettes
+#print axioms four_e8_min
+#print axioms TB_gram
+#print axioms G4_inv
+#print axioms T4_eq
+#print axioms T4_mem
+#print axioms T4_surj
+#print axioms T4_inj
+#print axioms T4_gram
+#print axioms G32_inv
+#print axioms four_e8_lattice
+#print axioms four_not_constrA
+#print axioms levels
+#print axioms e8_tower_min
+#print axioms four_flux_even
+#print axioms flux_word_iff
+#print axioms four_cubes_glue
+#print axioms plaquette_of_plaquettes
+#print axioms mem_twice
+#print axioms twice_mono
+#print axioms mem_four
+#print axioms mem_evenPlane
+#print axioms pairs_sum
+#print axioms pairs_coord
+#print axioms latA_le_cA
+#print axioms twice_cA_le
+#print axioms vecMul_KA_inj
+#print axioms vecMul_dot

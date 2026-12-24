@@ -1,0 +1,24 @@
+1. A = had(E8) in coordinates
+  ok   A = {y : all coordinates of one parity, 4 | sum}
+  ok   KA * KA = 2
+2. E8 and A are the first level over the plane (pairs {2k, 2k+1})
+  ok   cA = four(Z^2, M2)
+  ok   A  = four(M2, 2Z^2)
+3. four copies of E8: the twist drops out
+  ok   gluedN 4 (fivefold turn) = four(E8, A)
+  ok   gluedN 4 (the tree's twist) = four(E8, A)
+  ok   rank 32
+4. the plaquette rule on the cell 2^5 (index 8 i + p, i the copy, p the point of the cell 2^3)
+  ok   reduction mod 2 has dimension 6 and lies in RM(1,5)
+  ok   the four corners of every plaquette of the cell 2^5 sum to an even number, for every vector
+  ok   four(E8, A) = RM(1,5) + 2 RM(3,5) + 4 Z^32
+5. determinants and evenness
+  ok   level 2: 4 | u.u'
+  ok   level 2: det of (1/4) u.u' is 1 (got 1)
+  ok   level 2: even
+  ok   level 2: the next M is four(A, 2E8), rank 32
+  ok   level 3: 8 | u.u'
+  ok   level 3 (rank 128): det of (1/8) u.u' is 1 (got 1)
+  ok   level 3: even
+
+ALL OK

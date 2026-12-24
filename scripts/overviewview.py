@@ -93,13 +93,15 @@ LINKS = [
     ('inv', 'holes', 'r ↦ a²/r', 'The inversion exchanges the two horizons of every hole; the code chain\'s hole and the Kerr module\'s hole are one.',
      ['RH.OpenAIERH.Tensor.rung_inversion', 'RH.InversionPath.kerr_inversion', 'RH.InversionPath.kerrRp_eq_rp',
       'RH.InversionPath.rung_horizons_kerrDelta']),
-    ('codes', 'inv', 'bit, twist', 'The hole is the character table of the inversion and holes tensor to the codes; the inversion of 𝔽₈, as a twist, makes Golay, and its transform counts the points of a curve within Hasse\'s bound. The fivefold turn of E₈ is also a Turyn twist: three copies of E₈ glued by it are even, unimodular, rank 24 and rootless; the order-3 and order-6 parts of E₈\'s rotation are not. The same gluing takes any number of copies: four give an even rootless lattice of rank 32.',
+    ('codes', 'inv', 'bit, twist', 'The hole is the character table of the inversion and holes tensor to the codes; the inversion of 𝔽₈, as a twist, makes Golay, and its transform counts the points of a curve within Hasse\'s bound. The fivefold turn of E₈ is also a Turyn twist: three copies of E₈ glued by it are even, unimodular, rank 24 and rootless; the order-3 and order-6 parts of E₈\'s rotation are not. The same gluing takes any number of copies: four give an even rootless lattice of rank 32, and there the twist drops out. Four copies are a plaquette of plaquettes: E₈ is four planes on the corners of a plaquette, differences in the doubled copy and corner sum even; four E₈ on the corners by the same rule are the rank-32 lattice, of determinant ±1; the rule repeats at every level, and it is the parity rule of four SU(2) fluxes meeting at a face.',
      ['RH.OpenAIERH.Tensor.code_eq_tpow', 'RH.Turyn.golay_from_tensor', 'RH.TwistLadder.curve_count',
       'RH.InversionPath.hole_is_inversion_character', 'RH.InversionPath.codeMat_eq_tpow', 'RH.InversionPath.twist_is_kloosterman',
       'RH.InversionPath.golay_twist_counts_points', 'RH.InversionPath.golay_twist_hasse', 'RH.Turyn.leech_from_three_E8',
       'RH.InversionPath.fiveTurn_isTurynTwist', 'RH.InversionPath.leech_from_fivefold_turn',
       'RH.InversionPath.order_three_not_turynTwist', 'RH.InversionPath.order_six_not_turynTwist',
-      'RH.InversionPath.gluedN_min', 'RH.InversionPath.four_copies_fivefold']),
+      'RH.InversionPath.gluedN_min', 'RH.InversionPath.four_copies_fivefold', 'RH.InversionPath.cA_plane',
+      'RH.InversionPath.twist_drops_out', 'RH.InversionPath.four_e8_lattice', 'RH.InversionPath.e8_tower_min',
+      'RH.InversionPath.four_cubes_glue', 'RH.InversionPath.plaquette_of_plaquettes']),
     ('inv', 'shtuka', 'Frobenius α ↦ q/α', 'On the Brandt cells the swap is Frobenius, odd exactly on the golden plane; in PSL(2, 𝔽_q) the inversion doubles the torus to the rung.',
      ['RH.SheetSwap.odd_iff_golden', 'RH.OpenAIERH.Tensor.frob_inversion_doubles', 'RH.OpenAIERH.Tensor.rung_frobenius']),
     ('quad', 'inv', 'the two roots swap', 'The inversion exchanges the two roots of X² − λX + q; on s it is s ↦ 1 − s, which is time reversal exactly on Re s = ½. The path theorem states the chain as one conjunction.',
@@ -146,6 +148,7 @@ SINCE_GRAPH = {n: 'Vendor.Whole.Dec24.InversionPath.' + m for m, ns in {
     'Tower': ['layer_factor', 'golden_pair_every_layer', 'frobenius_two_order', 'fractal_tower'],
     'Gluings': ['fiveTurn_isTurynTwist', 'leech_from_fivefold_turn', 'order_three_not_turynTwist', 'order_six_not_turynTwist'],
     'Copies': ['gluedN_min', 'four_copies_fivefold'],
+    'FourCorners': ['cA_plane', 'twist_drops_out', 'four_e8_lattice', 'e8_tower_min', 'four_cubes_glue', 'plaquette_of_plaquettes'],
 }.items() for n in ('RH.InversionPath.' + x for x in ns)}
 SINCE_GRAPH['RH.QueensKerr.triple_solution_iff'] = 'Vendor.Whole.Dec23.QueensKerr.HoleTriple'
 

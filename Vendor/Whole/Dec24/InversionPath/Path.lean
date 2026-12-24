@@ -9,6 +9,7 @@ import Vendor.Whole.Dec24.InversionPath.Nodes
 import Vendor.Whole.Dec24.InversionPath.Tower
 import Vendor.Whole.Dec24.InversionPath.Gluings
 import Vendor.Whole.Dec24.InversionPath.Copies
+import Vendor.Whole.Dec24.InversionPath.FourCorners
 import Theorems.Thm_RH_PhaseIndependence_phi_rpow_e_of_schanuel
 
 /-!
@@ -90,8 +91,11 @@ of the companion of the fifth cyclotomic polynomial; and the degree-25 local fac
 `5, 25, 125, …`, each level the one below glued to five copies of itself, with the golden pair at the bottom of every
 level; and the fivefold turn of `E8` is a Turyn twist, three copies of `E8` glued by it forming an even unimodular
 lattice of rank 24 without roots, while the order-3 and order-6 parts of the Coxeter element are not; and the same gluing with `n ≥ 3` copies has no
-roots, in particular four copies at rank 32. Each conjunct is a theorem of the tree, stated on the same hole, the same code, the
-same modulus and the same inversion. -/
+roots, in particular four copies at rank 32; and four copies of `E8` are a plaquette of plaquettes: `E8` is four planes
+on the corners of a plaquette, four copies of `E8` are glued by the same corner rule whatever the twist, the result is
+even of determinant `±1` without roots, the rule repeats at every level, and the fluxes of four cubes at a face obey it.
+Each conjunct is a theorem of the tree, stated on the same hole, the same code, the same modulus and the same
+inversion. -/
 theorem inversion_path :
     (∀ m : ℝ, m ≠ 0 →
       m ^ 2 - (turokX m - 2) * m + 1 = 0 ∧ (1 / m) ^ 2 - (turokX m - 2) * (1 / m) + 1 = 0) ∧
@@ -115,7 +119,7 @@ theorem inversion_path :
     type_of% (@sheet_swap_ss_iff.{0}) ∧ type_of% (@frey_ss_iff_time_torus.{0}) ∧ type_of% (@ss_cells_are_frey.{0}) ∧
     type_of% (turokX_root_of_unity) ∧ type_of% (degree25_golden) ∧ type_of% (nodes_compared) ∧
     type_of% (fractal_tower) ∧ type_of% (gluings_compared) ∧ type_of% (@gluedN_min) ∧
-    type_of% (four_copies_fivefold) :=
+    type_of% (four_copies_fivefold) ∧ type_of% (plaquette_of_plaquettes) :=
   ⟨fun _ hm => turok_hecke hm, @turok_swap_is_inversion, @turok_rung, @sheet_swap_brandt_step, sheet_step_1728,
     sheet_step_zero, fun M a => ⟨kerrRp_eq_rp M a, kerrRm_eq_rm M a⟩, @rung_horizons_kerrDelta,
     @hole_is_inversion_character, @codeMat_eq_tpow, @walsh_walsh_frob, @frob_inversion_doubles,
@@ -127,6 +131,6 @@ theorem inversion_path :
     RH.PhaseIndependence.prime_touches_real_of_piPrimeLogs, @frey_angles_linearIndependent.{0},
     @frey_angles_of_logIndependence, RH.PhaseIndependence.phi_rpow_e_of_schanuel,
     @sheet_swap_ss_iff.{0}, @frey_ss_iff_time_torus.{0}, @ss_cells_are_frey.{0}, turokX_root_of_unity, degree25_golden,
-    nodes_compared, fractal_tower, gluings_compared, @gluedN_min, four_copies_fivefold⟩
+    nodes_compared, fractal_tower, gluings_compared, @gluedN_min, four_copies_fivefold, plaquette_of_plaquettes⟩
 
 end RH.InversionPath
