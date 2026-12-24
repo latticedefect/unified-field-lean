@@ -1,7 +1,7 @@
 import json,collections,re
 rows=json.load(open('rows1.json'))
 def clean(s): return re.sub(r'[\t\n\r]+',' ',str(s)).strip()
-with open('/Users/tomblackburn/Developer/rh-lean/dag/triage/B6_triangle_horn.tsv','w') as f:
+with open('/Users/tomblackburn/Developer/unified-field-lean/dag/triage/B6_triangle_horn.tsv','w') as f:
     f.write('file\ttheorem\tverdict\tmatch\troute\trole\tevidence\n')
     for r in sorted(rows,key=lambda r:(r['file'],r['line'] or 0)):
         f.write('\t'.join(clean(r[k]) for k in ('file','theorem','verdict','match','route','role','evidence'))+'\n')

@@ -1,6 +1,6 @@
 import os, sys, json, re
 sys.path.insert(0,'/private/tmp/claude-501/s/824713970963/scratchpad/intake/work')
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 W='/private/tmp/claude-501/s/824713970963/scratchpad/intake/work/'
 OUT='/private/tmp/claude-501/s/824713970963/scratchpad/intake/'
 import describe

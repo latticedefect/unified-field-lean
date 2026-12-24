@@ -1,7 +1,7 @@
 # unmove.py <module> "<reason>" : delete the moved file and any moved file importing it (cascade), record skips
 import os, sys, json
 sys.path.insert(0,'/private/tmp/claude-501/s/824713970963/scratchpad/intake/work')
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 W='/private/tmp/claude-501/s/824713970963/scratchpad/intake/work/'
 from closure import imports
 plans=json.load(open(W+'plans.json')); mv=json.load(open(W+'moved_map.json'))

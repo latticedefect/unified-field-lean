@@ -42,7 +42,7 @@ B+'balance_constant':r"Pure algebra with $\log(4\pi)=2\log2+\log\pi$.",
 B+'balance_residue_gt':r"$\gamma>0.5615$ and $\log\pi<1.1448$ give $2+\gamma-2\log2-\log\pi>0.03$.",
 B+'balance_residue_pos':r"Weakening of \texttt{balance\_residue\_gt}. The margin is a harmonic-number fact: Mathlib's $\gamma>\tfrac12$ is too weak (the gap is $\log4\pi-2\approx0.53$ against $\gamma\approx0.5772$).",
 }
-C=json.load(open('/Users/tomblackburn/Developer/rh-lean/scripts/pipeline/units/unit27.json'))
+C=json.load(open('/Users/tomblackburn/Developer/unified-field-lean/scripts/pipeline/units/unit27.json'))
 labels=json.load(open('labels.json'))
 assert set(S)=={n['rh'] for n in C['nodes']}==set(K), (set(S)^set(K))
 intro={
@@ -62,4 +62,4 @@ for m,ns in bymod.items():
     for rh in ns:
         lab=labels[[n['rh'] for n in C['nodes']].index(rh)]
         out+=[r"\inputleannode{"+lab+"}",r"\begin{quote}",r"\textbf{In words.} "+S[rh],r"\par \textbf{Sketch.} "+K[rh],r"\end{quote}",""]
-open('/Users/tomblackburn/Developer/rh-lean/blueprint/src/chapters/c28_unit27_digamma.tex','w').write('\n'.join(out))
+open('/Users/tomblackburn/Developer/unified-field-lean/blueprint/src/chapters/c28_unit27_digamma.tex','w').write('\n'.join(out))

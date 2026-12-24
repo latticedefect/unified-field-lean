@@ -4,7 +4,7 @@ mathlib rev, author) or the search hits when the exact name is not found. Never 
 import json, sys, time, urllib.request, urllib.parse, urllib.error, os
 
 BASE = "https://prove2.me/api/v1"
-CRED = "/Users/tomblackburn/Developer/rh-lean/credentials.json"
+CRED = "/Users/tomblackburn/Developer/unified-field-lean/credentials.json"
 _tok = {"t": None}
 
 

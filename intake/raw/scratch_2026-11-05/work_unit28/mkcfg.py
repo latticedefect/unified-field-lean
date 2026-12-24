@@ -23,5 +23,5 @@ nodes={'BandHM':('RH.BandHM.','hM_of_minorant sum_blockF_eq sum_blockF_mono ldl_
 'ArchEnclosure':('RH.ArchEnclosure.','continuous_archKernel tail_enclosure archKernel_enclosure_aux archKernel_enclosure continuous_lowerK continuous_upperK archKernel_mono Band.ell_enclosure Band.hle_band Band.continuous_ell Exact.table_check step_enclosure')}
 for short,(ns,names) in nodes.items():
     for n in names.split(): cfg['nodes'].append({'module':'Plans.Nov02.'+short,'src':ns+n,'rh':ns+n})
-json.dump(cfg,open('/Users/tomblackburn/Developer/rh-lean/scripts/pipeline/units/unit28.json','w'),indent=1,ensure_ascii=False)
+json.dump(cfg,open('/Users/tomblackburn/Developer/unified-field-lean/scripts/pipeline/units/unit28.json','w'),indent=1,ensure_ascii=False)
 print(len(cfg['nodes']))

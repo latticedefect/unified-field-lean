@@ -42,7 +42,7 @@ TARGETED = {"85": "85.6993484853776", "114": "114.16334273075698"}        # span
 HF = [("85.69935", "3.8", "4.7", "10"), ("114.16334", "4.5", "5.4", "10")]  # hf_bracket.py: omega_c, L1, L2, number of scan points (dh_control's beta instrument)
 PRECISION = "sweeps mpmath 80 digits (120 at 66 L), arch integral Gauss-Legendre 240 nodes; targeted spans float64 closed forms; hf_bracket float64 (dh_control's code)"
 ZEROS = "zeta: 2000 zeros, first 400 mpmath zetazero, rest lcalc (to 2515); L(eta) = zeta_{Q(cbrt 2)}/zeta: 700 PARI lfunzeros (to 400); DH: dh_control/zeros_DH.json"
-ABS_INPUTS = ["/Users/tomblackburn/Developer/rh-lean/compute/receipts/2026-10-25_dh_control/zeros_DH.json  (in this repo; read by gate_ef.py)"]
+ABS_INPUTS = ["/Users/tomblackburn/Developer/unified-field-lean/compute/receipts/2026-10-25_dh_control/zeros_DH.json  (in this repo; read by gate_ef.py)"]
 # ---------------------------------------------------------------------------------------------------------
 import os, sys, time, json, subprocess, datetime, platform, shutil, tempfile
 

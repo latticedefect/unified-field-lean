@@ -1,6 +1,6 @@
 import re, os, sys
-SRC = "/Users/tomblackburn/Developer/rh-lean/intake/raw/thesis_rh/lean_rh_final"
-DST = "/Users/tomblackburn/Developer/rh-lean/Vendor/Whole/Dec14/LeechLattice/SP"
+SRC = "/Users/tomblackburn/Developer/unified-field-lean/intake/raw/thesis_rh/lean_rh_final"
+DST = "/Users/tomblackburn/Developer/unified-field-lean/Vendor/Whole/Dec14/LeechLattice/SP"
 PREFIX = "Vendor.Whole.Dec14.LeechLattice.SP"
 mods = sys.argv[1:]
 KW = r"(def|theorem|lemma|instance|noncomputable|structure|abbrev|inductive|class|opaque|section|import|meta|private|protected|partial|unsafe|nonrec)"

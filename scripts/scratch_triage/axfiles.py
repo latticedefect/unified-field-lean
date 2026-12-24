@@ -2,7 +2,7 @@ import os,sys,collections
 sys.path.insert(0,'/private/tmp/claude-501/s/824713970963/scratchpad/intake/scr')
 from cands import C
 from leanparse import decls
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 moved=sys.argv[1:]   # basenames that were placed
 groups=collections.defaultdict(list)
 for src,tdir,imap in C:

@@ -22,8 +22,8 @@ A+'Band.continuous_ell':r"$\ell$ is \texttt{lowerK} plus a continuous function o
 A+'Exact.table_check':r"A computation: by \texttt{decide +kernel} the kernel evaluates $\mathrm{lowerQ}(i)$, $\mathrm{upperQ}(i)$ (rational sums of 1000 terms) at $i=0,\dots,45$ and compares them with the table. Not \texttt{native\_decide}; the table is data produced by \texttt{gen\_table.py} (receipt \texttt{compute/receipts/2026-11-02\_arch\_enclosure}).",
 A+'step_enclosure':r"The rational \texttt{lowerQ}, \texttt{upperQ} equal \texttt{lowerK}, \texttt{upperK} at integer arguments (cast lemmas); \texttt{table\_check} compares them with the table; $k$ is increasing (\texttt{archKernel\_mono}) so the values at $i$ and $i+1$ enclose $k$ on $[i,i+1]$.",
 }
-C=json.load(open('/Users/tomblackburn/Developer/rh-lean/scripts/pipeline/units/unit28.json'))
-labels=[re.search(r'@\[blueprint "([^"]+)"',open('/Users/tomblackburn/Developer/rh-lean/Theorems/Thm_'+n['rh'].replace('.','_')+'.lean',encoding='utf-8').read()).group(1) for n in C['nodes']]
+C=json.load(open('/Users/tomblackburn/Developer/unified-field-lean/scripts/pipeline/units/unit28.json'))
+labels=[re.search(r'@\[blueprint "([^"]+)"',open('/Users/tomblackburn/Developer/unified-field-lean/Theorems/Thm_'+n['rh'].replace('.','_')+'.lean',encoding='utf-8').read()).group(1) for n in C['nodes']]
 assert set(S)=={n['rh'] for n in C['nodes']}==set(K), (set(S)^set(K))
 intro={
 'BandHM':(r"Part 1: the band base's $h_M$ (intake/raw/plans\_2026-11-02/band\_hM, \texttt{BandHM.lean}, namespace \texttt{RH.BandHM}). $h_M$ is the $45\times45$ matrix inequality $\lambda\,G\le M$ at $x_0=2.99$, $T_0=45$, $\lambda=2.437\cdot10^{-8}$. The pencil is the quadratic form of the even polynomial $p=\sum c_jw^{2j}$; any continuous pointwise minorant $\ell\le m-\mu$ of the multiplier suffices, so the digamma enters through one-sided function bounds only. At $x_0=2.99$ the comb is the single prime $2$. $h_M$ itself is \emph{not} proved here: it needs the piecewise-polynomial minorant, about $1035$ exact pencil entries and the $45\times45$ rational $LDL^\top$ (the receipt \texttt{compute/receipts/2026-11-02\_band\_hM} gives the margin $\lambda_{\min}=2.486863\cdot10^{-8}$ against $\lambda=2.437\cdot10^{-8}$, slack $4.99\cdot10^{-10}$, double precision)."),
@@ -39,5 +39,5 @@ for m,ns in bymod.items():
     for rh in ns:
         lab=labels[[n['rh'] for n in C['nodes']].index(rh)]
         out+=[r"\inputleannode{"+lab+"}",r"\begin{quote}",r"\textbf{In words.} "+S[rh],r"\par \textbf{Sketch.} "+K[rh],r"\end{quote}",""]
-open('/Users/tomblackburn/Developer/rh-lean/blueprint/src/chapters/c29_unit28_band_enclosure.tex','w').write('\n'.join(out))
+open('/Users/tomblackburn/Developer/unified-field-lean/blueprint/src/chapters/c29_unit28_band_enclosure.tex','w').write('\n'.join(out))
 print('chapter written',len(labels))

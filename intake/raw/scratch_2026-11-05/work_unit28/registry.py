@@ -1,7 +1,7 @@
 import json,os,re,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from stmts import S
-REPO='/Users/tomblackburn/Developer/rh-lean'; C=json.load(open(REPO+'/scripts/pipeline/units/unit28.json'))
+REPO='/Users/tomblackburn/Developer/unified-field-lean'; C=json.load(open(REPO+'/scripts/pipeline/units/unit28.json'))
 MOD={m['module']:m for m in C['modules']}
 TOM='Tom 2026-11-02: \"I think we should move to importing and sealing\"'
 def q(s): return s.replace('\\','\\\\').replace('"','\\"')

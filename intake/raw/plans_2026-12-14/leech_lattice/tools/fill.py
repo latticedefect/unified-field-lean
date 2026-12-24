@@ -1,5 +1,5 @@
 import sys
-lit=open('/Users/tomblackburn/Developer/rh-lean/compute/receipts/2026-12-14_leech_lattice/lean_literals.txt').read()
+lit=open('/Users/tomblackburn/Developer/unified-field-lean/compute/receipts/2026-12-14_leech_lattice/lean_literals.txt').read()
 def block(name, key):
     i = lit.index(key)
     j = lit.index('!![', i); k = lit.index(']', j)

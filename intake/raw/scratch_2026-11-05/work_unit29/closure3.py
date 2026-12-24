@@ -1,6 +1,6 @@
 # full closure with Stage 1 deps AND Stage 2 syntactic references (rfl-simp lemmas, instance-less text uses)
 import json,os,sys,collections,bisect
-REPO='/Users/tomblackburn/Developer/rh-lean'; W=os.path.dirname(os.path.abspath(__file__))+'/w'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'; W=os.path.dirname(os.path.abspath(__file__))+'/w'
 C=json.load(open(REPO+'/scripts/pipeline/units/unit29.json'))
 R={}; FACT={}; REF={}
 for c in C['modules']:

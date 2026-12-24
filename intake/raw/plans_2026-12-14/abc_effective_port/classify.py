@@ -1,5 +1,5 @@
 import os, hashlib, sys
-RH = '/Users/tomblackburn/Developer/rh-lean'
+RH = '/Users/tomblackburn/Developer/unified-field-lean'
 SRC = '/private/tmp/claude-501/s/824713970963/scratchpad/dl-openai-math-d8a83e9/repo/lean'
 PORT = os.path.join(RH, 'Ports/OpenaiErh')
 man = {}

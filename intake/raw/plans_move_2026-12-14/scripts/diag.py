@@ -1,5 +1,5 @@
 import os, sys, subprocess, re, time
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 W='/private/tmp/claude-501/s/824713970963/scratchpad/intake/work/'
 def built(m): return os.path.exists('.lake/build/lib/lean/'+m.replace('.','/')+'.olean')
 def nlean():

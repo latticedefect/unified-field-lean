@@ -1,5 +1,5 @@
 import json,collections
-REPO='/Users/tomblackburn/Developer/rh-lean'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'
 P=json.load(open('/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/cfgparts.json'))
 C=json.load(open(REPO+'/scripts/pipeline/units/unit29.json'))
 K={'CS':'CastelnuovoSeveri','E8H':'E8Hodge','HR':'HodgeRealisation','NH':'NaturalHodge','E8A':'E8Absorption','DL':'DLadder','DLL':'DLadderLow','DL4':'DLadderFour','CB':'CascadeBridge','H167':'Hum167'}

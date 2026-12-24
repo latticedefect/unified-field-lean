@@ -1,6 +1,6 @@
 # Writes intake/raw/plans_2026-12-24/x_icosian/Axioms.lean: imports the IcosianStitch modules, one #print axioms per theorem.
 import re, sys
-root = '/Users/tomblackburn/Developer/rh-lean/'
+root = '/Users/tomblackburn/Developer/unified-field-lean/'
 files = sys.argv[1:]
 out = []
 names = []

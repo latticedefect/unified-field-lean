@@ -2,7 +2,7 @@ import os,sys,re,json
 sys.path.insert(0,'/private/tmp/claude-501/s/824713970963/scratchpad/intake/scr')
 from cands import C
 from leanparse import decls
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 SHA=sys.argv[1]; mode=sys.argv[2]  # try | place
 only=sys.argv[3:] 
 I=json.load(open('/private/tmp/claude-501/s/824713970963/scratchpad/intake/scr/index.json'))

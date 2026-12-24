@@ -1,6 +1,6 @@
 #!/bin/sh
 # compiles the three intake modules at the pin into work_kappa/out (own folder only)
-cd /Users/tomblackburn/Developer/rh-lean
+cd /Users/tomblackburn/Developer/unified-field-lean
 for M in ArgumentPrinciple VisibleZeros KappaRH; do
   mkdir -p work_kappa/out/bridge_port
   LEAN_PATH_EXTRA=$PWD/work_kappa/out

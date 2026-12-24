@@ -1,5 +1,5 @@
 import os, re, json, sys, collections
-R='/Users/tomblackburn/Developer/rh-lean'
+R='/Users/tomblackburn/Developer/unified-field-lean'
 os.chdir(R)
 W='/private/tmp/claude-501/s/824713970963/scratchpad/intake/work/'
 M=json.load(open(W+'mapping.json'))

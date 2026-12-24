@@ -1,4 +1,4 @@
-# CLAUDE.md — rh-lean
+# CLAUDE.md — unified-field-lean
 
 The goal (Tom 2026-12-21): a unified field theory for both number theory and physics, in kernel-checked Lean 4. `SKILL.md`
 and `references/` are the Prove2me platform's own docs.

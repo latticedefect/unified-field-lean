@@ -1,6 +1,6 @@
 # axioms.py <plan folder key e.g. plans_2026-12-12/von_koch> : writes scratch Lean, runs it, writes MOVED_axioms.out, prints verdict
 import os, sys, json, re, subprocess, time
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 W='/private/tmp/claude-501/s/824713970963/scratchpad/intake/work/'
 plans=json.load(open(W+'plans.json'))
 key=sys.argv[1]

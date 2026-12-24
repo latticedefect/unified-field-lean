@@ -1,5 +1,5 @@
 import json,collections,os,sys
-os.chdir('/Users/tomblackburn/Developer/rh-lean')
+os.chdir('/Users/tomblackburn/Developer/unified-field-lean')
 r=json.load(open('/private/tmp/claude-501/s/824713970963/scratchpad/intake/work/imports.json'))
 def built(m): return os.path.exists('.lake/build/lib/lean/'+m.replace('.','/')+'.olean')
 folders=collections.defaultdict(list)

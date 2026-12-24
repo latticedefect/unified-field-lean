@@ -1,6 +1,6 @@
 # unit 32: the config (one module, Hardy.lean whole); nodes = every theorem/lemma of the file; bundle filled after Stage 1
 import json,re,sys
-REPO='/Users/tomblackburn/Developer/rh-lean'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'
 SR='intake/raw/plans_2026-11-05'
 src=open(REPO+'/'+SR+'/hardy/Hardy.lean',encoding='utf-8').read()
 names=re.findall(r'^(?:theorem|lemma) (\S+)',src,re.M)

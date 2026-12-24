@@ -1,6 +1,6 @@
 #!/bin/sh
 # sphere packing port: compile modules at the pin; oleans to work_spl/build. From the repo root.
-R=/Users/tomblackburn/Developer/rh-lean
+R=/Users/tomblackburn/Developer/unified-field-lean
 W=$R/work_spl; SRC=$R/intake/raw/plans_2026-11-02/sphere_packing/port
 LEAN=$(lake env which lean); BASE=$(lake env printenv LEAN_PATH)
 for m in ${@:-$(cat $W/order.txt)}; do

@@ -11,7 +11,7 @@ Restartable: a module whose .olean in .lake/build/lib/lean is newer than its sou
 """
 import os, re, subprocess, sys, time
 HERE = '/private/tmp/claude-501/s/824713970963/scratchpad/abceff_tools'
-ROOT = '/Users/tomblackburn/Developer/rh-lean'
+ROOT = '/Users/tomblackburn/Developer/unified-field-lean'
 src_dir, tag, batch = sys.argv[1], sys.argv[2], int(sys.argv[3])
 roots = sys.argv[4:]
 SRC = os.path.join(ROOT, src_dir)

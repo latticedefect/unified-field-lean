@@ -1,6 +1,6 @@
 # modules part of the unit-30 config: lay-out of each intake file (spans omit the pasted duplicate chunks; one patch opens the owner namespaces)
 import json,subprocess
-REPO='/Users/tomblackburn/Developer/rh-lean'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'
 SR='intake/raw/plans_2026-11-02'
 D=json.load(open(REPO+'/work_unit30/dedup.json'))
 # key, module, file, top namespace, what

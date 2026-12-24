@@ -32,7 +32,7 @@ WINFIT_STARTS = {167: 40, 1013: 40, 5003: 150}            # winfit.py second arg
 SEED = 20261026               # numpy default_rng in hg_run.py
 ZEROS = "PARI lfunzeros to height 60, 38 digits: L(eta) = zeta_{Q(cbrt 2)}/zeta (69 zeros), zeta (13), L(chi_-3) (22)"
 PRECISION = "fits, commutators, projections float64 (numpy/scipy); Toeplitz minors and moments mpmath 60 digits; Brandt matrices exact"
-ABS_INPUTS = ["/Users/tomblackburn/Developer/rh-lean/intake/raw/research/sage_2026-10-24/pontryagin_index/mp_window.py  (in this repo; imported read-only by hg_common.lambdas, Lambda tables)"]
+ABS_INPUTS = ["/Users/tomblackburn/Developer/unified-field-lean/intake/raw/research/sage_2026-10-24/pontryagin_index/mp_window.py  (in this repo; imported read-only by hg_common.lambdas, Lambda tables)"]
 # hg_common.py hard-codes that absolute path (copied unchanged); a rerun on another machine edits the temporary copy, not this line.
 # ---------------------------------------------------------------------------------------------------------
 import os, sys, time, json, subprocess, datetime, platform, shutil, tempfile

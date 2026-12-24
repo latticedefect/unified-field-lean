@@ -1,7 +1,7 @@
 # fixup.py: for moved modules (not qi5 chunks/Cover5/QiLevelSix) without olean: diag; expand+rebuild once; unmove on failure
 import os, sys, json, subprocess, re, time
 sys.path.insert(0,'/private/tmp/claude-501/s/824713970963/scratchpad/intake/work')
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 W='/private/tmp/claude-501/s/824713970963/scratchpad/intake/work/'
 def built(m): return os.path.exists('.lake/build/lib/lean/'+m.replace('.','/')+'.olean')
 EXCL=('Vendor.Whole.Nov12.QiLevelFive.','Vendor.Whole.Nov16.QiCriterion.')

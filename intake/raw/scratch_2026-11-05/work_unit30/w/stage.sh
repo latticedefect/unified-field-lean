@@ -1,6 +1,6 @@
 #!/bin/sh
 # unit 30: Stage 1 (decl graph), used-modules pass, Stage 2 for one laid-out module; project = modules Plans.* (unit 11's stage script, prefix edited).
-R=$(pwd); SC=/Users/tomblackburn/Developer/rh-lean/work_unit30/w; m=$1; d=$SC/run/$m; mkdir -p $d
+R=$(pwd); SC=/Users/tomblackburn/Developer/unified-field-lean/work_unit30/w; m=$1; d=$SC/run/$m; mkdir -p $d
 p=$(echo $m | tr . /)
 sed -e "s/^import SumSquares\$/import $m/" -e 's/let projPrefix := `SumSquares/let projPrefix := `Plans/' $R/scripts/extract_decl_graph.lean > $d/stage1.lean
 grep -q 'projPrefix := `Plans' $d/stage1.lean || { echo "$m: prefix edit did not apply"; exit 1; }

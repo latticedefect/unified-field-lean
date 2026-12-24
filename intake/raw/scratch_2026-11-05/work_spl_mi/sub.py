@@ -1,6 +1,6 @@
 import sys
 # usage: sub.py relfile old new [count]   (relfile relative to port/SpherePacking/)
-P='/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/'
+P='/Users/tomblackburn/Developer/unified-field-lean/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/'
 f=P+sys.argv[1]; a=sys.argv[2]; b=sys.argv[3]
 s=open(f).read()
 n=s.count(a)

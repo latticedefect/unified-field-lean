@@ -1,5 +1,5 @@
 #!/bin/sh
-cd /Users/tomblackburn/Developer/rh-lean
+cd /Users/tomblackburn/Developer/unified-field-lean
 LP=$PWD/work_scan/build:$(lake env printenv LEAN_PATH)
 LEAN=$(lake env which lean)
 i=$1

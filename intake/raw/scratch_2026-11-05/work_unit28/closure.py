@@ -1,6 +1,6 @@
 # for each node: the project declarations its statement needs (typeDeps, closed under type+value deps of non-theorems)
 import json,os
-REPO='/Users/tomblackburn/Developer/rh-lean'; W=os.path.dirname(os.path.abspath(__file__))+'/w'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'; W=os.path.dirname(os.path.abspath(__file__))+'/w'
 C=json.load(open(REPO+'/scripts/pipeline/units/unit28.json'))
 R={}
 for c in C['modules']:

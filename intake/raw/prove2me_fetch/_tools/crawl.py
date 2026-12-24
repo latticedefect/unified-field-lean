@@ -1,6 +1,6 @@
 import json, os, re, sys, time, urllib.request, urllib.parse
 BASE="https://prove2.me/api/v1"
-CRED="/Users/tomblackburn/Developer/rh-lean/credentials.json"
+CRED="/Users/tomblackburn/Developer/unified-field-lean/credentials.json"
 S="/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad"
 STATE=os.environ.get("P2M_STATE",S+"/crawl/state.json")
 _tok={"t":None,"at":0}

@@ -1,6 +1,6 @@
 # usage: pool.py LOG mod1 mod2 ...   builds each module with its own `lake build`, P at a time, respecting the lean count
 import os, sys, subprocess, time
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 P=int(os.environ.get('P','4')); LIMIT=int(os.environ.get('LIMIT','6'))
 log=open(sys.argv[1],'a',buffering=1)
 mods=sys.argv[2:]

@@ -100,5 +100,5 @@ run_meta do
     -- elimination). Never detect instances by searching source text.
     let isInst ← Lean.Meta.isInstance n
     lines := lines.push s!"\{\"name\":\"{n}\",\"module\":\"{m}\",\"kind\":\"{kind}\",\"isPrivate\":{isPriv},\"isInstance\":{isInst},\"userName\":\"{userName}\",\"startLine\":{sl},\"endLine\":{el},\"typeDeps\":[{tstr}],\"valueDeps\":[{vstr}]}"
-  IO.FS.writeFile "/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-11-08/level_three/closure/band_decl_graph.jsonl" (String.intercalate "\n" lines.toList)
+  IO.FS.writeFile "/Users/tomblackburn/Developer/unified-field-lean/intake/raw/plans_2026-11-08/level_three/closure/band_decl_graph.jsonl" (String.intercalate "\n" lines.toList)
   logInfo s!"wrote {lines.size} declarations"

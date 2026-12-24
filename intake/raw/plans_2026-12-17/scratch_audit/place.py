@@ -1,5 +1,5 @@
 import os, shutil, sys
-REPO = '/Users/tomblackburn/Developer/rh-lean'
+REPO = '/Users/tomblackburn/Developer/unified-field-lean'
 S1 = '/private/tmp/claude-501/s/824713970963/scratchpad'
 S2 = '/private/tmp/claude-501/s/849481793763/scratchpad'
 S3 = '/private/tmp/claude-501/s/882523829114/scratchpad'

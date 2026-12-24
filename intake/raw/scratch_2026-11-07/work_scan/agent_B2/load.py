@@ -1,7 +1,7 @@
 import csv,json,re,sys
-sys.path.insert(0,'/Users/tomblackburn/Developer/rh-lean/work_scan/agent_B2')
+sys.path.insert(0,'/Users/tomblackburn/Developer/unified-field-lean/work_scan/agent_B2')
 from ext import decls
-R='/Users/tomblackburn/Developer/rh-lean/'
+R='/Users/tomblackburn/Developer/unified-field-lean/'
 B=json.load(open(R+'dag/triage/batches.json'))['B2_jensen_debruijn']
 ds={}
 for f in B:

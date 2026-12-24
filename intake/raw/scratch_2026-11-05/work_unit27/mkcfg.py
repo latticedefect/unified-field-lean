@@ -19,5 +19,5 @@ for short,f,c,ns,sec in mods:
     cfg['modules'].append({'module':'Plans.Nov02.'+short,'file':f,'plan':SR+'/'+f,'plan_commit':c,'section':sec,'preamble':''})
     for n in nodes[short].split():
         cfg['nodes'].append({'module':'Plans.Nov02.'+short,'src':ns+'.'+n,'rh':ns+'.'+n})
-json.dump(cfg,open('/Users/tomblackburn/Developer/rh-lean/scripts/pipeline/units/unit27.json','w'),indent=1,ensure_ascii=False)
+json.dump(cfg,open('/Users/tomblackburn/Developer/unified-field-lean/scripts/pipeline/units/unit27.json','w'),indent=1,ensure_ascii=False)
 print(len(cfg['nodes']))

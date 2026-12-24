@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 REV = '6e837e753555'
 URL = 'https://raw.githubusercontent.com/anthropics/fermats-last-theorem/' + REV + '/'
-ROOT = '/Users/tomblackburn/Developer/rh-lean'
+ROOT = '/Users/tomblackburn/Developer/unified-field-lean'
 cache, outdir = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
 stems = sys.argv[3:]
 os.makedirs(cache, exist_ok=True)

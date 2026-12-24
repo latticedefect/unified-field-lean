@@ -1,5 +1,5 @@
 import json,re,collections
-ROOT='/Users/tomblackburn/Developer/rh-lean/'
+ROOT='/Users/tomblackburn/Developer/unified-field-lean/'
 names=json.load(open(ROOT+'work_scan/agent_B5/names.json'))
 SKIP={'lift','farT','farS','far','meas','int','split','K_contr','ext','ext_iff'}  # structure projections / generated
 DIR={ 'A4S4.lean':'cfsg','GoldenSplit.lean':'golden_icosian','IcosianData.lean':'golden_icosian','IcosianGroup.lean':'golden_icosian',

@@ -1,6 +1,6 @@
 # unit 33: the config (four whole files of flt_laws/); nodes = every theorem/lemma of each file; bundle filled after Stage 1
 import json,os,re,sys
-REPO='/Users/tomblackburn/Developer/rh-lean'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'
 SR='intake/raw/plans_2026-11-06'
 FILES=[('CosetConditions','8d421c36',"FLT's Hecke incidence under the forgetful map ClassSet U' -> ClassSet U at l not dividing the level: the coset conditions hsub, hsep, hsurj and heckeIncidence_forget_eichler"),
        ('FibreMass','8d421c36',"fibre masses: the sum over a fibre of 1/|Gamma cap U'^g| is [U:U']/|Gamma cap U^x|"),

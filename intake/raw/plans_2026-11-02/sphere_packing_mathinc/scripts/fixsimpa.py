@@ -1,7 +1,7 @@
 import re,sys
-P='/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/'
+P='/Users/tomblackburn/Developer/unified-field-lean/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/'
 def fix(m):
-    log=open(f'/Users/tomblackburn/Developer/rh-lean/work_spl_mi/log/{m}.txt').read()
+    log=open(f'/Users/tomblackburn/Developer/unified-field-lean/work_spl_mi/log/{m}.txt').read()
     errs=re.findall(r'port/(SpherePacking/\S+?\.lean):(\d+):(\d+): error: Type mismatch: After simplification',log)
     byfile={}
     for f,l,c in errs: byfile.setdefault(f,[]).append((int(l),int(c)))

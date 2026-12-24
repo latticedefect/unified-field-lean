@@ -1,7 +1,7 @@
 import json,re,sys,os
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from stmts import S,K
-REPO='/Users/tomblackburn/Developer/rh-lean'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'
 C=json.load(open(REPO+'/scripts/pipeline/units/unit33.json'))
 lab={n['rh']:re.search(r'@\[blueprint "([^"]+)"',open(REPO+'/Theorems/Thm_'+n['rh'].replace('.','_')+'.lean',encoding='utf-8').read()).group(1) for n in C['nodes']}
 SEC=[("FLT's Hecke incidence under the forgetful map","For orders $\\Lambda'\\le R$ with $NR\\subseteq\\Lambda'$ and $\\ell\\nmid N$, FLT's $T_\\ell$ incidence counts at level $R$ are fibre sums of those at level $\\Lambda'$ (\\texttt{CosetConditions.lean}).",'Plans.Nov06.CosetConditions'),

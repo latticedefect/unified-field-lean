@@ -377,4 +377,4 @@ for s0 in (1.3 + 0.7j, 2.0 + 0j, 1.1 - 3j):
     rhs = digamma_c(s0 - 0.5) - digamma_c(s0) - 2 * sum(LAM[n] * (n - 1) * n ** (-2 * s0) for n in range(2, 400001))
     P("   s=%-12s phi'/phi = %.9f%+.9fi    formula = %.9f%+.9fi   |diff| = %.1e" % (str(s0), ld.real, ld.imag, rhs.real, rhs.imag, abs(ld - rhs)))
 
-open("/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-11-02/lp_margin/numerics_output.txt", "w").write("\n".join(out) + "\n")
+open("/Users/tomblackburn/Developer/unified-field-lean/intake/raw/plans_2026-11-02/lp_margin/numerics_output.txt", "w").write("\n".join(out) + "\n")

@@ -1,7 +1,7 @@
 # modules part of the unit-29 config: lay-out of each intake file (spans omit the pasted duplicate chunks; one patch opens the owner namespaces)
 import json,subprocess
 P=json.load(open('/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad/cfgparts.json'))
-REPO='/Users/tomblackburn/Developer/rh-lean'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'
 SR='intake/raw/plans_2026-11-02'
 M=[ # key, module, file, top namespace, owners (imports), what
 ('CS','CastelnuovoSeveri','weil_cs/CastelnuovoSeveri.lean','RH.Plans.WeilCS','Castelnuovo-Severi and the Weil bound from the Hodge hypothesis alone; the one owner of HodgeHyp'),

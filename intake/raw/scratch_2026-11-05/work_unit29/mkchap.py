@@ -1,7 +1,7 @@
 import json,re,sys
 sys.path.insert(0,'.')
 from stmts import S,K
-REPO='/Users/tomblackburn/Developer/rh-lean'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'
 C=json.load(open(REPO+'/scripts/pipeline/units/unit29.json'))
 labels={n['rh']:re.search(r'@\[blueprint "([^"]+)"',open(REPO+'/Theorems/Thm_'+n['rh'].replace('.','_')+'.lean',encoding='utf-8').read()).group(1) for n in C['nodes']}
 assert set(S)==set(K)==set(labels)

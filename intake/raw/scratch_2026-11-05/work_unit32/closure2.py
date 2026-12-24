@@ -1,6 +1,6 @@
 # full closure: node statements' type deps, then for every absorbed declaration its type deps AND value deps (theorems included)
 import json,os,sys,collections
-REPO='/Users/tomblackburn/Developer/rh-lean'; W=os.path.dirname(os.path.abspath(__file__))+'/w'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'; W=os.path.dirname(os.path.abspath(__file__))+'/w'
 C=json.load(open(REPO+'/scripts/pipeline/units/unit32.json'))
 R={}
 for c in C['modules']:

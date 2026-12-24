@@ -2,7 +2,7 @@ import os, re, json, sys, collections
 sys.path.insert(0,'/private/tmp/claude-501/s/824713970963/scratchpad/intake/work')
 import resolve as RS
 from decls import decls
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 W='/private/tmp/claude-501/s/824713970963/scratchpad/intake/work/'
 SHA='b75b7a677'
 TREEDECLS=json.load(open(W+'treedecls.json'))

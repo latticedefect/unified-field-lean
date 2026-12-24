@@ -1,5 +1,5 @@
 import os, re, json, sys
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 def clean(s):
     s=re.sub(r'\s+',' ',s).strip().strip('|').strip()
     s=s.replace('\t',' ')

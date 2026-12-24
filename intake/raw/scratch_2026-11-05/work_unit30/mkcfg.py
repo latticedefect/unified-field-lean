@@ -1,7 +1,7 @@
 import json,sys,subprocess
-sys.path.insert(0,'/Users/tomblackburn/Developer/rh-lean/work_unit30')
+sys.path.insert(0,'/Users/tomblackburn/Developer/unified-field-lean/work_unit30')
 from nodelist import NODES
-REPO='/Users/tomblackburn/Developer/rh-lean'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'
 SR='intake/raw/plans_2026-11-02'
 mods=json.load(open(REPO+'/work_unit30/modules.json'))
 REN={'RH.Plans.BerryKeating':'RH.BerryKeating','RH.Plans.LaxMilgram':'RH.LaxMilgram','RH.Plans.LPMargin':'RH.LPMargin'}

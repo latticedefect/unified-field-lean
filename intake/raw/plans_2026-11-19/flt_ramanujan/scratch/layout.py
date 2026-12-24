@@ -91,7 +91,7 @@ def header_end(t):
 def imports(t): return re.findall(r"^import (\S+)", t, re.M)
 
 # the platform's Def_P2M_Util must carry exactly the command Vendor/P2M/Util.lean holds
-REPO = "/Users/tomblackburn/Developer/rh-lean"
+REPO = "/Users/tomblackburn/Developer/unified-field-lean"
 ut = get_def("P2M_Util")["code"]; i = ut.index("open Lean Elab Command in\n/-- Tolerant attribute erasure")
 vu = open(os.path.join(REPO, "Vendor/P2M/Util.lean")).read()
 assert ut[i:].rstrip("\n") in vu, "platform Def_P2M_Util command differs from Vendor/P2M/Util.lean"

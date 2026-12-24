@@ -1,6 +1,6 @@
 import json,os,re,sys
 S="/private/tmp/claude-501/-Users-tomblackburn-Developer-rh-lean/2508b358-1889-4c9f-96ac-75d5c781ca21/scratchpad"
-DST="/Users/tomblackburn/Developer/rh-lean/intake/raw/prove2me_fetch"
+DST="/Users/tomblackburn/Developer/unified-field-lean/intake/raw/prove2me_fetch"
 thm={};dfn={};miss=[]
 for f in sys.argv[1:]:
     st=json.load(open(f))

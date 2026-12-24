@@ -1,5 +1,5 @@
 import re,subprocess,sys,os
-R='/Users/tomblackburn/Developer/rh-lean'
+R='/Users/tomblackburn/Developer/unified-field-lean'
 W=R+'/work_spl'; SRC=R+'/intake/raw/plans_2026-11-02/sphere_packing/port'
 order=open(W+'/order.txt').read().split()
 status={}

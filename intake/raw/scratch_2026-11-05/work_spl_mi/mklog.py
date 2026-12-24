@@ -1,5 +1,5 @@
 import re,os,sys,json
-R='/Users/tomblackburn/Developer/rh-lean'
+R='/Users/tomblackburn/Developer/unified-field-lean'
 W=R+'/work_spl_mi'
 D=R+'/intake/raw/plans_2026-11-02/sphere_packing_mathinc'
 order=open(W+'/order_closure.txt').read().split()

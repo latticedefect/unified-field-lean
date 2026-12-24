@@ -1,4 +1,4 @@
-cd /Users/tomblackburn/Developer/rh-lean
+cd /Users/tomblackburn/Developer/unified-field-lean
 export LP=$PWD/work_scan/build:$(lake env printenv LEAN_PATH); LEAN=$(lake env which lean); cd work_scan/agent_B6
 body=$(cat dump.lean | sed 1d)
 while IFS=$'\t' read -r mod name f; do

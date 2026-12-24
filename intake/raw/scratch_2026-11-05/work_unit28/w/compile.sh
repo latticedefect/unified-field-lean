@@ -1,6 +1,6 @@
 #!/bin/sh
-# unit 28: compile the laid-out modules at the pin (rh-lean's built modules on the path), oleans to /Users/tomblackburn/Developer/rh-lean/work_unit28/w/build. From the repo root.
-W=/Users/tomblackburn/Developer/rh-lean/work_unit28/w
+# unit 28: compile the laid-out modules at the pin (rh-lean's built modules on the path), oleans to /Users/tomblackburn/Developer/unified-field-lean/work_unit28/w/build. From the repo root.
+W=/Users/tomblackburn/Developer/unified-field-lean/work_unit28/w
 LEAN=$(lake env which lean); BASE=$(lake env printenv LEAN_PATH)
 for m in ${@:-$(cat $W/order.txt)}; do
   p=$(echo $m | tr . /); mkdir -p $W/build/$(dirname $p)

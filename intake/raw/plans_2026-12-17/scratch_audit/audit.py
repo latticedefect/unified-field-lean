@@ -1,5 +1,5 @@
 import os, re, sys, collections
-REPO = '/Users/tomblackburn/Developer/rh-lean'
+REPO = '/Users/tomblackburn/Developer/unified-field-lean'
 DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)?(?:private\s+|protected\s+|noncomputable\s+)*(theorem|lemma|def|abbrev|structure|class|instance|inductive)\s+([^\s:({\[]+)', re.M)
 SKIP = {'.lake', '.git', 'oaimath', 'src_grh', 'p2mout', 'p2mout2', 'wire', 'node_modules'}
 def walk(root):

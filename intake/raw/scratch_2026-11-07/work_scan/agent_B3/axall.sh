@@ -1,6 +1,6 @@
 #!/bin/sh
 # usage: axall.sh Module.Name   -> theorems of that module depending on non-standard axioms (incl sorryAx)
-cd /Users/tomblackburn/Developer/rh-lean
+cd /Users/tomblackburn/Developer/unified-field-lean
 M=$1
 cat > work_scan/agent_B3/ax_$M.lean <<EOF
 import Lean

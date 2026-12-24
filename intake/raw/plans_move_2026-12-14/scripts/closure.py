@@ -1,5 +1,5 @@
 import os, re, sys
-R='/Users/tomblackburn/Developer/rh-lean'
+R='/Users/tomblackburn/Developer/unified-field-lean'
 os.chdir(R)
 B='.lake/build/lib/lean/'
 def path(m): return m.replace('.','/')+'.lean'

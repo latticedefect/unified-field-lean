@@ -1,7 +1,7 @@
 import os, sys, subprocess, time
 sys.path.insert(0,'/private/tmp/claude-501/s/824713970963/scratchpad/intake/work')
 from closure import imports, path, B
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 STD=('Mathlib','Lean','Std','Init','Batteries','Aesop','Qq','Plausible','ProofWidgets','LeanSearchClient','ImportGraph','Architect','LeanArchitect','Checkdecls')
 def isbuilt(m): return os.path.exists(B+m.replace('.','/')+'.olean')
 def unbuilt_graph(targets):

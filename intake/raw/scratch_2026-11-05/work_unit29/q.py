@@ -1,5 +1,5 @@
 import json,sys,os
-W='/Users/tomblackburn/Developer/rh-lean/work_unit29/w/run/'
+W='/Users/tomblackburn/Developer/unified-field-lean/work_unit29/w/run/'
 def rows(m):
     out={}
     for l in open(W+'Plans.Nov02.'+m+'/decl_graph.jsonl'):

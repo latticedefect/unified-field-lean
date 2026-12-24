@@ -1,5 +1,5 @@
 import re,subprocess,sys,os
-R='/Users/tomblackburn/Developer/rh-lean'
+R='/Users/tomblackburn/Developer/unified-field-lean'
 W=R+'/work_spl_mi'
 sys.path.insert(0,W)
 import graph, fixsimpa

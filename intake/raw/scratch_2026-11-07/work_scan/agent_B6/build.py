@@ -1,5 +1,5 @@
 import json,re,collections,glob
-R='/Users/tomblackburn/Developer/rh-lean/'
+R='/Users/tomblackburn/Developer/unified-field-lean/'
 b=json.load(open(R+'dag/triage/batches.json'))['B6_triangle_horn']
 st=json.load(open(R+'work_scan/status.json'))
 dup={}

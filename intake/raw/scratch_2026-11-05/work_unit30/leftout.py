@@ -1,5 +1,5 @@
 import json,collections
-REPO='/Users/tomblackburn/Developer/rh-lean'
+REPO='/Users/tomblackburn/Developer/unified-field-lean'
 D=json.load(open(REPO+'/work_unit30/dedup.json'))
 C=json.load(open(REPO+'/scripts/pipeline/units/unit30.json'))
 K={'BK':'BerryKeating','OP':'BKOperator','TH':'BKTheta','PL':'BKPlancherel','DE':'BKDensity','BD':'BKBoundary','MO':'BKModular','HE':'BKHeisenberg','LM':'LaxMilgram','LP':'LPMargin'}

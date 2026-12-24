@@ -1,5 +1,5 @@
 import re,os
-R='/Users/tomblackburn/Developer/rh-lean'
+R='/Users/tomblackburn/Developer/unified-field-lean'
 rows=[]
 for l in open(R+'/work_spl/drive.out'):
     m=re.match(r'(\S+) exit (\d+) errors (\d+) warnings (\d+)',l)

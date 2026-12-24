@@ -1,7 +1,7 @@
 import os,sys,json,hashlib,re,collections,subprocess
 sys.path.insert(0,os.path.dirname(__file__))
 from leanparse import *
-R='/Users/tomblackburn/Developer/rh-lean'; os.chdir(R)
+R='/Users/tomblackburn/Developer/unified-field-lean'; os.chdir(R)
 S='/private/tmp/claude-501/s/824713970963/scratchpad/intake/'
 I=json.load(open(S+'scr/index.json'))
 scratch=[l.strip() for l in open(S+'scratch_all.txt') if l.strip()]

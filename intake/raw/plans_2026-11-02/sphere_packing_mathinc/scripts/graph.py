@@ -1,5 +1,5 @@
 import re,os,sys,json
-R='/Users/tomblackburn/Developer/rh-lean'
+R='/Users/tomblackburn/Developer/unified-field-lean'
 SRC=R+'/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port'
 mods={}
 for dp,_,fs in os.walk(SRC+'/SpherePacking'):

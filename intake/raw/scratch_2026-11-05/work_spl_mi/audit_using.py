@@ -1,5 +1,5 @@
 import os,re
-P='/Users/tomblackburn/Developer/rh-lean/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/'
+P='/Users/tomblackburn/Developer/unified-field-lean/intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/'
 bad=[]
 tot=0
 for dp,_,fs in os.walk(P):
