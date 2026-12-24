@@ -1605,6 +1605,8 @@ Vendor.Whole.Dec23.CubeGlue.Colour	Vendor/Whole/Dec23/CubeGlue/Colour.lean		.
 Vendor.Whole.Dec23.CubeGlue.ColourCube	Vendor/Whole/Dec23/CubeGlue/ColourCube.lean		.			
 Vendor.Whole.Dec23.CubeGlue.ColourSum	Vendor/Whole/Dec23/CubeGlue/ColourSum.lean		.			
 Vendor.Whole.Dec23.CubeGlue.LatticeCode	Vendor/Whole/Dec23/CubeGlue/LatticeCode.lean		.			
+Vendor.Whole.Dec23.CubeGlue.Tetracode	Vendor/Whole/Dec23/CubeGlue/Tetracode.lean		.			
+Vendor.Whole.Dec23.CubeGlue.TetracodeRoots	Vendor/Whole/Dec23/CubeGlue/TetracodeRoots.lean		.			
 Vendor.Whole.Dec23.KroneckerFill.KroneckerFill	Vendor/Whole/Dec23/KroneckerFill/KroneckerFill.lean		.			
 Vendor.Whole.Dec23.QueensKerr.QueensKerr	Vendor/Whole/Dec23/QueensKerr/QueensKerr.lean		.			
 Vendor.Whole.Dec23.RootFill.RootFill	Vendor/Whole/Dec23/RootFill/RootFill.lean		.			

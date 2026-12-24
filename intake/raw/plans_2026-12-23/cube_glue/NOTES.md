@@ -1,11 +1,12 @@
 # cube_glue: how the flux through the cubes of the 4D lattice is tied (2026-12-23)
 
 Tom, 2026-12-23: "we have the geometry and the glueing of the flux", "Build the cube gluing in 4D",
-"push this to be in colour charge  gauge", "adn teh codes ?", "Build the lattice code".
+"push this to be in colour charge  gauge", "adn teh codes ?", "Build the lattice code", "Build the tetracode".
 
 The Lean is in the tree: `Vendor/Whole/Dec23/CubeGlue/{CubeFlux, FluxSum}.lean`, namespace `RH.CubeGlue`, 56 theorems (`SU(2)`), and
 `{Colour, ColourCube, ColourSum}.lean`, namespace `RH.ColourGlue`, 69 theorems (`SU(N)`, colour `SU(3)`), and
-`LatticeCode.lean`, namespace `RH.CubeGlue`, 54 theorems (the code), imported by `Vendor.lean`. `Axioms.lean` prints the axioms of each into `axioms.out`: all `[propext, Classical.choice, Quot.sound]` or fewer. No theorem has an
+`LatticeCode.lean`, namespace `RH.CubeGlue`, 54 theorems (the code), and `{Tetracode, TetracodeRoots}.lean`, namespace
+`RH.ColourGlue`, 35 theorems (four colours into `E₈`), imported by `Vendor.lean`. `Axioms.lean` prints the axioms of each into `axioms.out`: all `[propext, Classical.choice, Quot.sound]` or fewer. No theorem has an
 open input. It is on the tree's own 4D lattice: `StatementsV3.plaquetteHolonomy`, `latticeHaar 2 L`, `wilsonAction 2 L β`, `wilsonPartitionFunction 2 L β`,
 and on the characters of `YMCentre.Toy2D`.
 
@@ -78,8 +79,28 @@ and the others are gathered at one height. After the four directions only the si
 dimensions are not in Lean. As a code with six wrapped classes on the faces of the 4D torus it is, as far as known here, the 4D toric code of the literature; that
 was not looked up.
 
-Against the record's codes: the Hamming and Golay codes are doubly even and a cube has weight six, so this code is in neither. The tetracode, which glues four `A₂` into
-`E₈` with one of `1, 3, 3̄` in each place, is in `intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/SpinlessBootstrap.lean` and not in the built tree.
+Against the record's codes: the Hamming and Golay codes are doubly even and a cube has weight six, so this code is in neither.
+
+## The tetracode (`Tetracode`, `TetracodeRoots`)
+
+The thesis has the code's weight and self-orthogonality and the count `4·6 + 8·27 = 240` as an identity
+(`intake/raw/thesis_final_2026-11-17/lean/Framework/Substrate/SpinlessBootstrap.lean`, `tetracode`, `gluing_counts_three_ways`). Here the code is glued to the record's `E₈`
+(`RH.GluedGenus.InE8Dbl`, doubled coordinates) and its slots are the colour fluxes above.
+
+| Theorem | Statement |
+|---|---|
+| `card_tetracode`, `tetracode_weight`, **`tetracode_dual`** | the words `(a, b, a + b, a + 2b)` over `ℤ/3`: nine, every one but zero of weight three, and the code is its own dual |
+| `colourRoot_gram` | four copies of `A₂` in `E₈`, orthogonal to one another; the first is the one of `RH.WallFlux` (`slot_zero`: the charge is minus its class) |
+| **`e8_glue`** | a rational vector is in `E₈` exactly when it pairs to integers with the four copies and its four charges are a word of the tetracode |
+| `slots_zero_iff` | the vectors of `E₈` with no charge are the four copies of `A₂` |
+| **`roots_states`** | the roots with charges `w ≠ 0` are, one for one, the choices of a state of the flux `w i` (one of `1`, three of `3`, three of `3̄`) in each slot |
+| **`card_rootsOf`**, `roots_dim`, **`card_rootsOf_zero`** | so 27 of the 240 roots for each of the eight words other than zero, the product of the dimensions of the four fluxes, and 24 for zero |
+| **`centre_invisible`** | a central element of `SU(3)⁴` acts trivially on the colour fluxes of all nine words exactly when it is a word of the tetracode |
+
+It is about the lattice, its roots and the centre: the Lie group `E₈` and its subgroup `SU(3)⁴` are not built. It is a different code from the lattice code above: that one
+is on the faces of the 4D lattice, this one on four copies of the colour group.
+
+`scratch/tetracode_check.py`, `.out`: quick test, not a receipt. The 240 roots listed and sorted by their charges.
 
 ## What it does not say
 

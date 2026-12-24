@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec23.CubeGlue.LatticeCode
+import Vendor.Whole.Dec23.CubeGlue.TetracodeRoots
 
 -- CubeFlux
 #print axioms RH.CubeGlue.setLink_self
@@ -190,3 +191,42 @@ import Vendor.Whole.Dec23.CubeGlue.LatticeCode
 #print axioms RH.CubeGlue.colour_codeword
 #print axioms RH.CubeGlue.flux_codeword
 #print axioms RH.CubeGlue.colour_pattern
+
+-- Tetracode
+#print axioms RH.ColourGlue.mem_tetracode
+#print axioms RH.ColourGlue.word_mem
+#print axioms RH.ColourGlue.eq_word
+#print axioms RH.ColourGlue.card_tetracode
+#print axioms RH.ColourGlue.tetracode_weight
+#print axioms RH.ColourGlue.tetracode_dual
+#print axioms RH.ColourGlue.colourRoot_mem
+#print axioms RH.ColourGlue.colourRoot_gram
+#print axioms RH.ColourGlue.slot_eq
+#print axioms RH.ColourGlue.slot_zero
+#print axioms RH.ColourGlue.slots_mem
+#print axioms RH.ColourGlue.pair_dvd
+#print axioms RH.ColourGlue.slot_of_pair
+#print axioms RH.ColourGlue.e8_glue
+#print axioms RH.ColourGlue.slots_zero_iff
+#print axioms RH.ColourGlue.dim_colours
+#print axioms RH.ColourGlue.char_centre_pow
+#print axioms RH.ColourGlue.centre_invisible
+
+-- TetracodeRoots
+#print axioms RH.ColourGlue.mem_e8RootsDbl
+#print axioms RH.ColourGlue.card_states
+#print axioms RH.ColourGlue.quad_nonneg
+#print axioms RH.ColourGlue.quad_eq_zero
+#print axioms RH.ColourGlue.mem_states_of_quad
+#print axioms RH.ColourGlue.quad_of_mem
+#print axioms RH.ColourGlue.pairing_spec
+#print axioms RH.ColourGlue.pairing_slot
+#print axioms RH.ColourGlue.norm_pairing
+#print axioms RH.ColourGlue.mem_rootsOf
+#print axioms RH.ColourGlue.sum_occupied
+#print axioms RH.ColourGlue.roots_states
+#print axioms RH.ColourGlue.card_rootsOf
+#print axioms RH.ColourGlue.card_by_word
+#print axioms RH.ColourGlue.card_rootsOf_zero
+#print axioms RH.ColourGlue.card_states_eq_dim
+#print axioms RH.ColourGlue.roots_dim
