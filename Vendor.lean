@@ -11577,6 +11577,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.Calculus
 import Vendor.Whole.Dec24.GravityLaw.Axioms.ClassicalLimit
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Covariance
 import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverAll
+import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverCompose
 import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverEuler
 import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverGowdy
 import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverMul
@@ -11694,6 +11695,7 @@ import Vendor.Whole.Dec24.GravityLaw.Covariance.Calculus
 import Vendor.Whole.Dec24.GravityLaw.Covariance.Curvature
 import Vendor.Whole.Dec24.GravityLaw.Covariance.Fields
 import Vendor.Whole.Dec24.GravityLaw.CoverAll
+import Vendor.Whole.Dec24.GravityLaw.CoverCompose
 import Vendor.Whole.Dec24.GravityLaw.CoverEuler
 import Vendor.Whole.Dec24.GravityLaw.CoverGowdy
 import Vendor.Whole.Dec24.GravityLaw.CoverJoins
