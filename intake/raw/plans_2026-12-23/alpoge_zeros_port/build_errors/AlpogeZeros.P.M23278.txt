@@ -1,4 +1,42 @@
-⚠ [8724/8732] Replayed AlpogeZeros.P.M24973
+⚠ [8711/8738] Replayed AlpogeZeros.P.M48968
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M48968.lean:30:44: Variable name `w333829` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w333829
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M48968.lean:30:62: Variable name `w291315` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w291315
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M48968.lean:31:5: Variable name `hΔ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΔ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M48968.lean:31:18: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8712/8738] Replayed AlpogeZeros.P.M05336
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M05336.lean:11:62: Variable name `w291315` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w291315
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M05336.lean:12:5: Variable name `hΔ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hΔ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8727/8738] Replayed AlpogeZeros.P.M24973
 warning: Ports/AlpogeZeros/AlpogeZeros/P/M24973.lean:70:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
 If you'd rather continue using `push_neg` in your project, you can implement it as follows:
 ```
@@ -6,7 +44,71 @@ open Lean.Parser.Tactic in
 macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
   `(tactic| push $cfg:optConfig Not $[$loc]?)
 ```
-✖ [8727/8732] Building AlpogeZeros.P.M23278 (3.1s)
+⚠ [8729/8738] Replayed AlpogeZeros.P.M96366
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M96366.lean:40:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M96366.lean:42:51: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M96366.lean:75:9: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+⚠ [8731/8738] Replayed AlpogeZeros.P.M14115
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14115.lean:51:8: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+✖ [8735/8738] Building AlpogeZeros.P.M14865 (2.3s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M14865.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M14865.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M14865.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M14865.setup.json --json
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:24:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:26:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:30:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:35:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:74:45: `Subgroup.closureCommGroupOfComm` has been deprecated: Use `Subgroup.isMulCommutative_closure` instead
+
+Note: The updated constant has a different type:
+  ∀ {G : Type u_1} [inst : Group G] {k : Set G},
+    (∀ x ∈ k, ∀ y ∈ k, x * y = y * x) → IsMulCommutative ↥(Subgroup.closure k)
+instead of
+  {G : Type u_1} → [inst : Group G] → {k : Set G} → (∀ x ∈ k, ∀ y ∈ k, x * y = y * x) → CommGroup ↥(Subgroup.closure k)
+error: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:75:6: Application type mismatch: The argument
+  fun x hx x' hx' x_1 => hS x hx x' hx'
+has type
+  ∀ (x : H) (hx : x ∈ S) (x' : H) (hx' : x' ∈ S) (x_1 : ?m.782 x hx x' hx'), x * x' = x' * x
+but is expected to have type
+  ∀ x ∈ S, ∀ y ∈ S, x * y = y * x
+in the application
+  Subgroup.closureCommGroupOfComm ⋯
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M14865.lean:74:4: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+error: Lean exited with code 1
+✖ [8736/8738] Building AlpogeZeros.P.M23278 (2.6s)
 trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M23278.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M23278.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M23278.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M23278.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M23278.setup.json --json
 error: Ports/AlpogeZeros/AlpogeZeros/P/M23278.lean:63:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
   logDeriv (fun z => (z - ρ) ^ m * g z) z
@@ -55,80 +157,163 @@ hloc : D.fn k =ᶠ[nhds z] fun w => (w - ρ) ^ m * g w
 w101753 : D.fn k z = (z - ρ) ^ m • g z ∧ AnalyticAt ℂ g z ∧ g z ≠ 0
 ⊢ logDeriv ((fun w => (w - ρ) ^ m) * g) z = ↑m / (z - ρ) + logDeriv g z
 error: Lean exited with code 1
-⚠ [8728/8732] Built AlpogeZeros.P.M71923 (3.7s)
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M71923.lean:85:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-⚠ [8729/8732] Built AlpogeZeros.P.M03918 (3.7s)
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M03918.lean:13:72: Variable name `hδr` is not explicitly referenced.
+✖ [8737/8738] Building AlpogeZeros.P.M08832 (2.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M08832.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M08832.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M08832.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M08832.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean:53:51: Type mismatch
+  LE.le.trans (h0 u) (hfg u)
+has type
+  @LE.le ℝ Real.instPreorder.toLE 0 (g u)
+but is expected to have type
+  @LE.le ((fun a => ?m.229) u) ((fun i => PartialOrder.toPreorder.toLE) u) (0 u) (?m.239 u)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean:86:44: Variable name `ha` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hδr
+  [apply] _ha
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✖ [8730/8732] Building AlpogeZeros.P.M30947 (4.8s)
-trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M30947.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M30947.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M30947.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M30947.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M30947.setup.json --json
-error: Ports/AlpogeZeros/AlpogeZeros/P/M30947.lean:21:21: could not synthesize default value for parameter 'h₁' using tactics
-error: Ports/AlpogeZeros/AlpogeZeros/P/M30947.lean:21:21: Tactic `rfl` failed: The left-hand side
-  [IsGalois K L, IntermediateField.fixedField ⊤ = ⊥, Nat.card Gal(L/K) = Module.finrank K L,
-      ∃ p, p.Separable ∧ Polynomial.IsSplittingField K L p][1]?
-is not definitionally equal to the right-hand side
-  some (IsGalois K L)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean:88:5: Variable name `hs` is not explicitly referenced.
 
-K L : Type
-inst✝⁸ : Field K
-inst✝⁷ : NumberField K
-inst✝⁶ : Field L
-inst✝⁵ : NumberField L
-inst✝⁴ : Algebra K L
-inst✝³ : IsGalois K L
-V : Type
-inst✝² : AddCommGroup V
-inst✝¹ : Module ℂ V
-inst✝ : FiniteDimensional ℂ V
-ρ : Representation ℂ Gal(L/K) V
-v : HeightOneSpectrum (𝓞 K)
-b : 𝓞 L
-hb : ∀ (g : Gal(L/K)), g • b = b
-⊢ [IsGalois K L, IntermediateField.fixedField ⊤ = ⊥, Nat.card Gal(L/K) = Module.finrank K L,
-        ∃ p, p.Separable ∧ Polynomial.IsSplittingField K L p][1]? =
-    some (IsGalois K L)
-error: Ports/AlpogeZeros/AlpogeZeros/P/M30947.lean:25:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
-  Nat.card Gal(L/K)
-in the target expression
-  ↑b ∈ IntermediateField.fixedField ⊤
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
 
-K L : Type
-inst✝⁸ : Field K
-inst✝⁷ : NumberField K
-inst✝⁶ : Field L
-inst✝⁵ : NumberField L
-inst✝⁴ : Algebra K L
-inst✝³ : IsGalois K L
-V : Type
-inst✝² : AddCommGroup V
-inst✝¹ : Module ℂ V
-inst✝ : FiniteDimensional ℂ V
-ρ : Representation ℂ Gal(L/K) V
-v : HeightOneSpectrum (𝓞 K)
-b : 𝓞 L
-hb : ∀ (g : Gal(L/K)), g • b = b
-w779677 : Nat.card Gal(L/K) = Module.finrank K L
-hfix : ↑b ∈ IntermediateField.fixedField ⊤
-⊢ ∃ a, (algebraMap (𝓞 K) (𝓞 L)) a = b
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M08832.lean:88:40: Variable name `hT` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hT
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
 error: Lean exited with code 1
-⚠ [8731/8732] Built AlpogeZeros.P.M14115 (4.9s)
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M14115.lean:51:8: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
-⚠ [8732/8732] Built AlpogeZeros.P.M96366 (5.1s)
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M96366.lean:40:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M96366.lean:42:51: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
-warning: Ports/AlpogeZeros/AlpogeZeros/P/M96366.lean:75:9: `continuous_finset_sum` has been deprecated: Use `continuous_finsetSum` instead
+✖ [8738/8738] Building AlpogeZeros.P.M83333 (3.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M83333.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M83333.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M83333.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M83333.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M83333.setup.json --json
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M83333.lean:73:10: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M83333.lean:79:13: `MeasureTheory.integrable_finset_sum` has been deprecated: Use `MeasureTheory.integrable_finsetSum` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M83333.lean:84:14: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M83333.lean:100:8: `MeasureTheory.integral_finset_sum` has been deprecated: Use `MeasureTheory.integral_finsetSum` instead
+error: Ports/AlpogeZeros/AlpogeZeros/P/M83333.lean:120:4: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  instAddCommMonoid = instNonUnitalCommRing.toNonUnitalNonAssocCommRing.toNonUnitalNonAssocSemiring.toAddCommMonoid
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.1111} {β : α → Sort ?u.1110} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_3
+G : Type u_1
+inst✝¹ : Group G
+inst✝ : Fintype G
+sh : G → ℕ → ℝ
+D : v478720 sh
+w800729 : w883580.w909312 sh
+T δ : ℝ
+hT : 0 < T
+F : G → ℝ → ℝ
+hF : w553128 T F
+c : ℝ := 2 - (1 / 2 + δ)
+hc : c = 2 - (1 / 2 + δ)
+hz : ∀ (t : ℝ), 2 - (1 / 2 + ↑δ) + ↑t * I = ↑c + ↑t * I
+w759487 :
+  ∀ (σ : G) (pj : ℕ × ℕ) (t : ℝ),
+    w150584 sh σ (1 / 2 + ↑δ) pj * cexp (-((↑c + ↑t * I) * ↑(↑pj.2 * Real.log ↑pj.1))) = w150584 sh σ (2 + ↑t * I) pj
+w903072 : ∀ (σ : G), Integrable (fun t => w996487 T F σ (↑c + ↑t * I)) volume
+hnorm : ∀ (σ : G) (pj : ℕ × ℕ) (t : ℝ), ‖w150584 sh σ (2 + ↑t * I) pj‖ = ‖w150584 sh σ (2 + ↑0 * I) pj‖
+w : G → ℕ × ℕ → ℝ
+w381514 : w = fun σ pj => ‖w150584 sh σ (2 + ↑0 * I) pj‖
+hw : ∀ (σ : G), Summable (w σ)
+w955362 : ∀ (σ : G) (pj : ℕ × ℕ), AEStronglyMeasurable (fun t => w150584 sh σ (2 + ↑t * I) pj) volume
+w522375 :
+  ∀ (σ : G) (pj : ℕ × ℕ), Integrable (fun t => w996487 T F σ (↑c + ↑t * I) * w150584 sh σ (2 + ↑t * I) pj) volume
+w523590 : ℕ × ℕ → ℝ → ℂ
+hFn : w523590 = fun pj t => ∑ σ, w996487 T F σ (↑c + ↑t * I) * w150584 sh σ (2 + ↑t * I) pj
+w216346 : ∀ (pj : ℕ × ℕ), Integrable (w523590 pj) volume
+hbound : ∀ (pj : ℕ × ℕ), ∫ (t : ℝ), ‖w523590 pj t‖ ≤ ∑ σ, (∫ (t : ℝ), ‖w996487 T F σ (↑c + ↑t * I)‖) * w σ pj
+hsum : Summable fun pj => ∫ (t : ℝ), ‖w523590 pj t‖
+w158879 : HasSum (fun x => ∫ (a : ℝ), w523590 x a ∂volume) (∫ (a : ℝ), ∑' (i : ℕ × ℕ), w523590 i a ∂volume)
+w939748 :
+  ∀ (t : ℝ),
+    ∑' (pj : ℕ × ℕ), w523590 pj t =
+      ∑ σ,
+        w996487 T F σ (↑c + ↑t * I) *
+          (1 / (↑(Fintype.card G) * (2 + ↑t * I - 1)) -
+            ∑ k, D.coef σ k * (deriv (D.fn k) (2 + ↑t * I) / D.fn k (2 + ↑t * I)))
+w220495 :
+  ∀ (pj : ℕ × ℕ),
+    ∑ σ, w150584 sh σ (1 / 2 + ↑δ) pj * ↑(w061942 T F σ (↑pj.2 * Real.log ↑pj.1)) =
+      1 / (2 * ↑Real.pi) * ∫ (t : ℝ), w523590 pj t
+hfin :
+  HasSum (fun i => 1 / (2 * ↑Real.pi) * ∫ (a : ℝ), w523590 i a ∂volume)
+    (1 / (2 * ↑Real.pi) * ∫ (a : ℝ), ∑' (i : ℕ × ℕ), w523590 i a ∂volume)
+⊢ instAddCommMonoid = instNonUnitalCommRing.toNonUnitalNonAssocCommRing.toNonUnitalNonAssocSemiring.toAddCommMonoid
+error: Ports/AlpogeZeros/AlpogeZeros/P/M83333.lean:123:4: Type mismatch
+  integral_congr_ae (Eventually.of_forall fun t => Eq.symm (w939748 t))
+has type
+  ∫ (a : ℝ),
+      ∑ σ,
+        w996487 T F σ (↑c + ↑a * I) *
+          (1 / (↑(Fintype.card G) * (2 + ↑a * I - 1)) -
+            ∑ k, D.coef σ k * (deriv (D.fn k) (2 + ↑a * I) / D.fn k (2 + ↑a * I))) ∂?m.2052 =
+    ∫ (a : ℝ), ∑' (pj : ℕ × ℕ), w523590 pj a ∂?m.2052
+but is expected to have type
+  (fun pj => ∑ σ, w150584 sh σ (1 / 2 + ↑δ) pj * ↑(w061942 T F σ (↑pj.2 * Real.log ↑pj.1))) = fun i =>
+    1 / (2 * ↑Real.pi) * ∫ (a : ℝ), w523590 i a ∂volume
+error: Ports/AlpogeZeros/AlpogeZeros/P/M83333.lean:20:83: unsolved goals
+case e'_6
+G : Type u_1
+inst✝¹ : Group G
+inst✝ : Fintype G
+sh : G → ℕ → ℝ
+D : v478720 sh
+w800729 : w883580.w909312 sh
+T δ : ℝ
+hT : 0 < T
+F : G → ℝ → ℝ
+hF : w553128 T F
+c : ℝ := 2 - (1 / 2 + δ)
+hc : c = 2 - (1 / 2 + δ)
+hz : ∀ (t : ℝ), 2 - (1 / 2 + ↑δ) + ↑t * I = ↑c + ↑t * I
+w759487 :
+  ∀ (σ : G) (pj : ℕ × ℕ) (t : ℝ),
+    w150584 sh σ (1 / 2 + ↑δ) pj * cexp (-((↑c + ↑t * I) * ↑(↑pj.2 * Real.log ↑pj.1))) = w150584 sh σ (2 + ↑t * I) pj
+w903072 : ∀ (σ : G), Integrable (fun t => w996487 T F σ (↑c + ↑t * I)) volume
+hnorm : ∀ (σ : G) (pj : ℕ × ℕ) (t : ℝ), ‖w150584 sh σ (2 + ↑t * I) pj‖ = ‖w150584 sh σ (2 + ↑0 * I) pj‖
+w : G → ℕ × ℕ → ℝ
+w381514 : w = fun σ pj => ‖w150584 sh σ (2 + ↑0 * I) pj‖
+hw : ∀ (σ : G), Summable (w σ)
+w955362 : ∀ (σ : G) (pj : ℕ × ℕ), AEStronglyMeasurable (fun t => w150584 sh σ (2 + ↑t * I) pj) volume
+w522375 :
+  ∀ (σ : G) (pj : ℕ × ℕ), Integrable (fun t => w996487 T F σ (↑c + ↑t * I) * w150584 sh σ (2 + ↑t * I) pj) volume
+w523590 : ℕ × ℕ → ℝ → ℂ
+hFn : w523590 = fun pj t => ∑ σ, w996487 T F σ (↑c + ↑t * I) * w150584 sh σ (2 + ↑t * I) pj
+w216346 : ∀ (pj : ℕ × ℕ), Integrable (w523590 pj) volume
+hbound : ∀ (pj : ℕ × ℕ), ∫ (t : ℝ), ‖w523590 pj t‖ ≤ ∑ σ, (∫ (t : ℝ), ‖w996487 T F σ (↑c + ↑t * I)‖) * w σ pj
+hsum : Summable fun pj => ∫ (t : ℝ), ‖w523590 pj t‖
+w158879 : HasSum (fun x => ∫ (a : ℝ), w523590 x a ∂volume) (∫ (a : ℝ), ∑' (i : ℕ × ℕ), w523590 i a ∂volume)
+w939748 :
+  ∀ (t : ℝ),
+    ∑' (pj : ℕ × ℕ), w523590 pj t =
+      ∑ σ,
+        w996487 T F σ (↑c + ↑t * I) *
+          (1 / (↑(Fintype.card G) * (2 + ↑t * I - 1)) -
+            ∑ k, D.coef σ k * (deriv (D.fn k) (2 + ↑t * I) / D.fn k (2 + ↑t * I)))
+w220495 :
+  ∀ (pj : ℕ × ℕ),
+    ∑ σ, w150584 sh σ (1 / 2 + ↑δ) pj * ↑(w061942 T F σ (↑pj.2 * Real.log ↑pj.1)) =
+      1 / (2 * ↑Real.pi) * ∫ (t : ℝ), w523590 pj t
+hfin :
+  HasSum (fun i => 1 / (2 * ↑Real.pi) * ∫ (a : ℝ), w523590 i a ∂volume)
+    (1 / (2 * ↑Real.pi) * ∫ (a : ℝ), ∑' (i : ℕ × ℕ), w523590 i a ∂volume)
+⊢ 1 / (2 * ↑Real.pi) *
+      ∫ (t : ℝ),
+        ∑ x,
+          w996487 T F x (↑c + ↑t * I) *
+            (1 / (↑(Fintype.card G) * (2 + ↑t * I - 1)) -
+              ∑ k, D.coef x k * (deriv (D.fn k) (2 + ↑t * I) / D.fn k (2 + ↑t * I))) =
+    1 / (2 * ↑Real.pi) * ∫ (a : ℝ), ∑' (i : ℕ × ℕ), w523590 i a ∂volume
+error: Lean exited with code 1
 Some required targets logged failures:
+- AlpogeZeros.P.M14865
 - AlpogeZeros.P.M23278
-- AlpogeZeros.P.M30947
+- AlpogeZeros.P.M08832
+- AlpogeZeros.P.M83333
 error: build failed
-guard: peak 9057 MB, 8 s, done
+guard: lowest available 20808 MB, 8 s, done

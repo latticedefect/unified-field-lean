@@ -28,7 +28,8 @@ theorem w499763 [IsGalois K L] {V : Type} [AddCommGroup V] [Module ℂ V]
     have hki : IsIntegral ℤ k := by
       have hb' : IsIntegral ℤ (b : L) := b.2
       rw [← hk] at hb'
-      exact isIntegral_algebraMap_iff.mp hb'
+      -- PORT: our `isIntegral_algebraMap_iff` takes the injectivity of `algebraMap A B` explicitly
+      exact (isIntegral_algebraMap_iff (algebraMap _ _).injective).mp hb'
     refine ⟨⟨k, hki⟩, RingOfIntegers.ext ?_⟩
     rw [← hk]
     rfl

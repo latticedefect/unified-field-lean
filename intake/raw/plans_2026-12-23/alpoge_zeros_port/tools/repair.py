@@ -34,27 +34,68 @@ EDITS = [
      'our `convert` leaves the instance goal `Complex.instAddCommMonoid = Complex.addCommGroup.toAddCommMonoid`'),
 ]
 
-word = re.compile(r'(?<![\w.₀-₉\'])(?:[\w.]*\.)?(' + '|'.join(map(re.escape, SHIM_NAMES)) + r')(?![\w\'₀-₉])')
+# (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
+REGEX_EDITS = [
+    (r'(?<![\w.(])isIntegral_algebraMap_iff\.mp\b', '(isIntegral_algebraMap_iff (algebraMap _ _).injective).mp',
+     'our `isIntegral_algebraMap_iff` takes the injectivity of `algebraMap A B` explicitly'),
+    (r'isIntegral_algebraMap_iff \(R := ℤ\) \(A := L\) \(B := M\)(?! \(algebraMap)',
+     'isIntegral_algebraMap_iff (R := ℤ) (A := L) (B := M) (algebraMap L M).injective',
+     'our `isIntegral_algebraMap_iff` takes the injectivity of `algebraMap A B` explicitly'),
+]
+
+# (names, module, mark): every file (not under Backport/, not the module itself) using one of the names as a whole word
+# gets the module's import after its last top-level import line
+SHIMS = [
+    (SHIM_NAMES, 'AlpogeZeros.PortShim', MARK),
+    (['map_inertia_of_surjective', 'map_stabilizer_of_surjective', 'stabilizer_quotient', 'inertia_quotient'],
+     'AlpogeZeros.Backport.InvariantBasic',
+     '-- PORT: a section of Mathlib newer than our pin (AlpogeZeros/Backport/InvariantBasic.lean)'),
+]
 top_import = re.compile(r'^(?:public\s+)?(?:meta\s+)?import\s')
-changed = 0
-for dirpath, _, files in os.walk(ROOT):
-    for fn in files:
-        if not fn.endswith('.lean') or fn == 'PortShim.lean' and dirpath == ROOT:
+for names, module, mark in SHIMS:
+    word = re.compile(r'(?<![\w.₀-₉\'])(?:[\w.]*\.)?(' + '|'.join(map(re.escape, names)) + r')(?![\w\'₀-₉])')
+    own = os.path.join(ROOT, *module.split('.')[1:]) + '.lean'
+    changed = 0
+    for dirpath, _, files in os.walk(ROOT):
+        if os.path.relpath(dirpath, ROOT).startswith('Backport'):
             continue
-        p = os.path.join(dirpath, fn)
-        lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
-        if any(MARK in l for l in lines):
-            continue
-        body = ''.join(l for l in lines if not top_import.match(l))
-        if not word.search(body):
-            continue
-        is_module = lines and lines[0].strip() == 'module'
-        last = max((i for i, l in enumerate(lines) if top_import.match(l)), default=0 if is_module else -1)
-        kw = 'public import' if is_module else 'import'
-        lines.insert(last + 1, f'{kw} AlpogeZeros.PortShim  {MARK}\n')
-        open(p, 'w', encoding='utf-8').write(''.join(lines))
-        changed += 1
-print(changed, 'files given the shim import')
+        for fn in files:
+            p = os.path.join(dirpath, fn)
+            if not fn.endswith('.lean') or os.path.samefile(p, own) or fn == 'PortShim.lean' and dirpath == ROOT:
+                continue
+            lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
+            if any(mark in l for l in lines):
+                continue
+            body = ''.join(l for l in lines if not top_import.match(l))
+            if not word.search(body):
+                continue
+            is_module = lines and lines[0].strip() == 'module'
+            last = max((i for i, l in enumerate(lines) if top_import.match(l)), default=0 if is_module else -1)
+            kw = 'public import' if is_module else 'import'
+            lines.insert(last + 1, f'{kw} {module}  {mark}\n')
+            open(p, 'w', encoding='utf-8').write(''.join(lines))
+            changed += 1
+    print(changed, 'files given', module)
+
+for pat, new, why in REGEX_EDITS:
+    rx = re.compile(pat)
+    for dirpath, _, files in os.walk(ROOT):
+        for fn in files:
+            if not fn.endswith('.lean'):
+                continue
+            p = os.path.join(dirpath, fn)
+            lines = open(p, encoding='utf-8').read().splitlines(keepends=True)
+            out, hit = [], False
+            for line in lines:
+                if rx.search(line):
+                    indent = re.match(r'\s*', line).group(0)
+                    out.append(f'{indent}-- PORT: {why}\n')
+                    line = rx.sub(new, line)
+                    hit = True
+                out.append(line)
+            if hit:
+                open(p, 'w', encoding='utf-8').write(''.join(out))
+                print('pattern edit', os.path.relpath(p, ROOT))
 
 for rel, old, new, why in EDITS:
     p = os.path.join(ROOT, rel)

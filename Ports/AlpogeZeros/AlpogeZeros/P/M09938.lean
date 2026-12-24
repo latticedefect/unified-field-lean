@@ -4,6 +4,7 @@ import AlpogeZeros.P.M96595
 import AlpogeZeros.P.M86658
 import AlpogeZeros.P.M10642
 import AlpogeZeros.P.M90195
+import AlpogeZeros.Backport.InvariantBasic  -- PORT: a section of Mathlib newer than our pin (AlpogeZeros/Backport/InvariantBasic.lean)
 
 namespace v648205
 

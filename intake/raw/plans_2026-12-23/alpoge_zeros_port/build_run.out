@@ -1,12 +1,29 @@
-round 1: 6 tried, 0 built, 71/6408 built, 6 set aside, 12 s, peak 16976 MB, 12 s total
-round 2: 6 tried, 4 built, 75/6408 built, 8 set aside, 10 s, peak 9057 MB, 21 s total
-round 3: 6 tried, 5 built, 80/6408 built, 9 set aside, 9 s, peak 9327 MB, 31 s total
-round 4: 6 tried, 6 built, 86/6408 built, 9 set aside, 7 s, peak 8183 MB, 38 s total
-round 5: 6 tried, 6 built, 92/6408 built, 9 set aside, 13 s, peak 8364 MB, 50 s total
-round 6: 6 tried, 5 built, 97/6408 built, 10 set aside, 17 s, peak 8061 MB, 67 s total
-round 7: 6 tried, 6 built, 103/6408 built, 10 set aside, 15 s, peak 7790 MB, 82 s total
-round 8: 6 tried, 5 built, 108/6408 built, 11 set aside, 5 s, peak 8455 MB, 87 s total
-round 9: 6 tried, 6 built, 114/6408 built, 11 set aside, 6 s, peak 8652 MB, 93 s total
-round 10: 6 tried, 6 built, 120/6408 built, 11 set aside, 9 s, peak 8791 MB, 102 s total
-round 11: 6 tried, 6 built, 126/6408 built, 11 set aside, 14 s, peak 11707 MB, 116 s total
-round 12: stopped by the memory guard; batch ['AlpogeZeros.P.M00242', 'AlpogeZeros.P.M09678', 'AlpogeZeros.P.M32110', 'AlpogeZeros.P.M21635', 'AlpogeZeros.P.M51098', 'AlpogeZeros.P.M81140']
+round 1: 6 tried, 2 built, 128/6408 built, 4 set aside, 19 s, lowest available 17790 MB, 19 s total
+round 2: 6 tried, 0 built, 128/6408 built, 10 set aside, 8 s, lowest available 20808 MB, 27 s total
+round 3: 6 tried, 6 built, 134/6408 built, 10 set aside, 22 s, lowest available 19698 MB, 49 s total
+round 4: 6 tried, 6 built, 140/6408 built, 10 set aside, 25 s, lowest available 17385 MB, 74 s total
+round 5: 6 tried, 5 built, 145/6408 built, 11 set aside, 16 s, lowest available 16980 MB, 90 s total
+round 6: 6 tried, 5 built, 150/6408 built, 12 set aside, 17 s, lowest available 17279 MB, 107 s total
+round 7: 6 tried, 5 built, 155/6408 built, 13 set aside, 14 s, lowest available 17228 MB, 121 s total
+round 8: 6 tried, 5 built, 160/6408 built, 14 set aside, 15 s, lowest available 17270 MB, 137 s total
+round 9: 6 tried, 6 built, 166/6408 built, 14 set aside, 13 s, lowest available 17332 MB, 150 s total
+round 10: 6 tried, 6 built, 172/6408 built, 14 set aside, 19 s, lowest available 16802 MB, 169 s total
+round 11: 6 tried, 6 built, 178/6408 built, 14 set aside, 30 s, lowest available 16674 MB, 199 s total
+round 12: 6 tried, 6 built, 184/6408 built, 14 set aside, 15 s, lowest available 17359 MB, 214 s total
+round 13: 6 tried, 6 built, 190/6408 built, 14 set aside, 12 s, lowest available 16982 MB, 226 s total
+round 14: 6 tried, 5 built, 195/6408 built, 15 set aside, 15 s, lowest available 16702 MB, 241 s total
+round 15: 6 tried, 6 built, 201/6408 built, 15 set aside, 12 s, lowest available 16521 MB, 254 s total
+round 16: 6 tried, 6 built, 207/6408 built, 15 set aside, 12 s, lowest available 16783 MB, 266 s total
+round 17: 6 tried, 6 built, 213/6408 built, 15 set aside, 12 s, lowest available 16998 MB, 278 s total
+round 18: 6 tried, 2 built, 215/6408 built, 15 set aside, 15 s, lowest available 17050 MB, 293 s total
+round 19: 6 tried, 6 built, 221/6408 built, 15 set aside, 21 s, lowest available 17568 MB, 315 s total
+round 20: 6 tried, 6 built, 227/6408 built, 15 set aside, 13 s, lowest available 17732 MB, 328 s total
+round 21: 6 tried, 6 built, 233/6408 built, 15 set aside, 13 s, lowest available 17390 MB, 341 s total
+round 22: 6 tried, 6 built, 239/6408 built, 15 set aside, 14 s, lowest available 17141 MB, 355 s total
+round 23: 6 tried, 6 built, 245/6408 built, 15 set aside, 17 s, lowest available 17087 MB, 373 s total
+round 24: 6 tried, 6 built, 251/6408 built, 15 set aside, 11 s, lowest available 19017 MB, 384 s total
+round 25: 6 tried, 5 built, 256/6408 built, 16 set aside, 12 s, lowest available 17912 MB, 396 s total
+round 26: 6 tried, 6 built, 262/6408 built, 16 set aside, 11 s, lowest available 18278 MB, 406 s total
+round 27: 6 tried, 6 built, 268/6408 built, 16 set aside, 11 s, lowest available 18121 MB, 418 s total
+round 28: 6 tried, 4 built, 272/6408 built, 18 set aside, 12 s, lowest available 17685 MB, 430 s total
+round 29: 6 tried, 4 built, 276/6408 built, 20 set aside, 13 s, lowest available 18183 MB, 443 s total

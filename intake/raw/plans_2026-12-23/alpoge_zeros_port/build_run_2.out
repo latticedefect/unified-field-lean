@@ -1,0 +1,12 @@
+round 1: 6 tried, 0 built, 71/6408 built, 6 set aside, 12 s, peak 16976 MB, 12 s total
+round 2: 6 tried, 4 built, 75/6408 built, 8 set aside, 10 s, peak 9057 MB, 21 s total
+round 3: 6 tried, 5 built, 80/6408 built, 9 set aside, 9 s, peak 9327 MB, 31 s total
+round 4: 6 tried, 6 built, 86/6408 built, 9 set aside, 7 s, peak 8183 MB, 38 s total
+round 5: 6 tried, 6 built, 92/6408 built, 9 set aside, 13 s, peak 8364 MB, 50 s total
+round 6: 6 tried, 5 built, 97/6408 built, 10 set aside, 17 s, peak 8061 MB, 67 s total
+round 7: 6 tried, 6 built, 103/6408 built, 10 set aside, 15 s, peak 7790 MB, 82 s total
+round 8: 6 tried, 5 built, 108/6408 built, 11 set aside, 5 s, peak 8455 MB, 87 s total
+round 9: 6 tried, 6 built, 114/6408 built, 11 set aside, 6 s, peak 8652 MB, 93 s total
+round 10: 6 tried, 6 built, 120/6408 built, 11 set aside, 9 s, peak 8791 MB, 102 s total
+round 11: 6 tried, 6 built, 126/6408 built, 11 set aside, 14 s, peak 11707 MB, 116 s total
+round 12: stopped by the memory guard; batch ['AlpogeZeros.P.M00242', 'AlpogeZeros.P.M09678', 'AlpogeZeros.P.M32110', 'AlpogeZeros.P.M21635', 'AlpogeZeros.P.M51098', 'AlpogeZeros.P.M81140']

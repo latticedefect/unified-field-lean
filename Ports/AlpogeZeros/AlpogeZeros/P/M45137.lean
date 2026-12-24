@@ -81,7 +81,8 @@ theorem w038943 : Algebra.IsInvariant ℤ (𝓞 M) Gal(M/ℚ) := by
   have w751579 : IsIntegral ℤ q := by
     have hb' : IsIntegral ℤ (b : M) := b.2
     rw [← hq] at hb'
-    exact isIntegral_algebraMap_iff.mp hb'
+    -- PORT: our `isIntegral_algebraMap_iff` takes the injectivity of `algebraMap A B` explicitly
+    exact (isIntegral_algebraMap_iff (algebraMap _ _).injective).mp hb'
   obtain ⟨n, hn⟩ := IsIntegrallyClosed.isIntegral_iff.mp w751579
   refine ⟨n, RingOfIntegers.ext ?_⟩
   rw [← hq, ← hn]

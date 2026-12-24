@@ -1,0 +1,91 @@
+⚠ [8708/8719] Replayed AlpogeZeros.P.M51015
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:16:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w509951`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:20:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w930419.mul`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:35:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w347216`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:75:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w530772`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:82:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w272714`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:86:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w067565`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:91:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w901511`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8714/8719] Built AlpogeZeros.P.M35599 (8.9s)
+✔ [8715/8719] Built AlpogeZeros.P.M85065 (9.3s)
+⚠ [8716/8719] Built AlpogeZeros.P.M23285 (9.4s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M23285.lean:35:17: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Equiv.sigmaFiberEquiv_apply, c.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8717/8719] Built AlpogeZeros.P.M68151 (9.5s)
+✖ [8718/8719] Building AlpogeZeros.P.M20614 (9.5s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M20614.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M20614.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M20614.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M20614.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M20614.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M20614.lean:69:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  LSeries (LSeries.logMul f) z
+in the target expression
+  addCommGroup = instCommCStarAlgebraComplex.toCStarAlgebra.toAddCommGroup
+
+case e'_4
+f g : ℕ → ℂ
+hf1 : f 1 = 1
+hf : ∀ (s : ℂ), 1 < s.re → LSeriesSummable f s
+hg : ∀ (s : ℂ), 1 < s.re → LSeriesSummable g s
+hconv : ∀ (n : ℕ), ∑ d ∈ n.divisors, g d * f (n / d) = f n * ↑(Real.log ↑n)
+s : ℂ
+hs : 1 < s.re
+h : ℕ → ℂ := fun n => g n / ↑(Real.log ↑n)
+hh : h = fun n => g n / ↑(Real.log ↑n)
+hg1 : g 1 = 0
+w203211 : 0 < Real.log 2
+w800729 : ∀ (z : ℂ), 1 < z.re → LSeriesSummable h z
+habs :
+  ∀ {F : ℕ → ℂ}, (∀ (z : ℂ), 1 < z.re → LSeriesSummable F z) → ∀ (z : ℂ), 1 < z.re → LSeries.abscissaOfAbsConv F < ↑z.re
+hlm : ∀ (z : ℂ), 1 < z.re → LSeries (LSeries.logMul f) z = LSeries g z * LSeries f z
+hlh : ∀ (z : ℂ), LSeries (LSeries.logMul h) z = LSeries g z
+U : Set ℂ := {z | 1 < z.re}
+hU : U = {z | 1 < z.re}
+z : ℂ
+hz : z ∈ U
+h1 : HasDerivAt (LSeries f) (-LSeries (LSeries.logMul f) z) z
+h2 : HasDerivAt (fun x => cexp ((-LSeries h) x)) (cexp ((-LSeries h) z) * - -LSeries (LSeries.logMul h) z) z
+⊢ addCommGroup = instCommCStarAlgebraComplex.toCStarAlgebra.toAddCommGroup
+error: Lean exited with code 1
+✔ [8719/8719] Built AlpogeZeros.P.M88879 (9.6s)
+Some required targets logged failures:
+- AlpogeZeros.P.M20614
+error: build failed
+guard: lowest available 17228 MB, 14 s, done

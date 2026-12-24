@@ -1,0 +1,173 @@
+⚠ [8710/8735] Replayed AlpogeZeros.P.M45720
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M45720.lean:17:0: automatically included section variable(s) unused in theorem `v648205.w507089.w836705.w306059`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M45720.lean:48:0: automatically included section variable(s) unused in theorem `v648205.w507089.w836705.w036480`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M45720.lean:55:0: automatically included section variable(s) unused in theorem `v648205.w507089.w836705.w825554`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8712/8735] Replayed AlpogeZeros.P.M60543
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M60543.lean:61:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M60543.0.v648205.w507089.w836705.w864533`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8713/8735] Replayed AlpogeZeros.P.M51015
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:16:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w509951`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:20:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w930419.mul`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:35:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w347216`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:75:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w530772`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:82:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w272714`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:86:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w067565`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M51015.lean:91:0: automatically included section variable(s) unused in theorem `v648205.w507089.v043024.w901511`:
+  [NumberField K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8715/8735] Replayed AlpogeZeros.P.M93924
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M93924.lean:121:0: automatically included section variable(s) unused in theorem `v648205.w507089.w836705.w036755`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8721/8735] Replayed AlpogeZeros.P.M28464
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M28464.lean:16:0: automatically included section variable(s) unused in theorem `v648205.w636409.w471841`:
+  [NumberField K]
+  [NumberField L]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [NumberField L] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8724/8735] Replayed AlpogeZeros.P.M47029
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M47029.lean:16:0: automatically included section variable(s) unused in theorem `v648205.w507089.w836705.w925137`:
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [8730/8735] Built AlpogeZeros.P.M49573 (9.2s)
+✖ [8731/8735] Building AlpogeZeros.P.M57215 (9.5s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M57215.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M57215.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M57215.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M57215.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M57215.setup.json --json
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M57215.lean:29:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M57215.0.v648205.w507089.w836705.v502187.w641733`:
+  [NumberField M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M57215.lean:33:8: automatically included section variable(s) unused in theorem `_private.AlpogeZeros.P.M57215.0.v648205.w507089.w836705.v502187.w323213`:
+  [NumberField M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M57215.lean:61:0: automatically included section variable(s) unused in theorem `v648205.w507089.w836705.v502187.w058525`:
+  [NumberField K]
+  [IsGalois K M]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NumberField K] [IsGalois K M] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M57215.lean:85:4: Unused tactic linter: `change _ = algebraMap (𝓞 M) M (∏ σ : Gal(M/K), galRestrict (𝓞 K) K M (𝓞 M) σ c)` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+error: Ports/AlpogeZeros/AlpogeZeros/P/M57215.lean:109:64: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Ideal.comap (algebraMap (𝓞 K) (𝓞 M)) Q₀
+in the target expression
+  Ideal.under (𝓞 K) Q₀ ∉ S
+
+K M : Type
+inst✝⁵ : Field K
+inst✝⁴ : NumberField K
+inst✝³ : Field M
+inst✝² : NumberField M
+inst✝¹ : Algebra K M
+inst✝ : IsGalois K M
+S : Finset (Ideal (𝓞 K))
+x : Mˣ
+hx : ∀ (i : Ideal (𝓞 M)), i.IsMaximal ∧ Ideal.under (𝓞 K) i ∉ S → x ∈ w186004 M i 0
+q : Ideal (𝓞 K)
+hqm : q.IsMaximal
+w569101 : q ∉ S
+this✝ : q.IsPrime
+w441061 : RingHom.ker (algebraMap (𝓞 K) (𝓞 M)) ≤ q
+Q₀ : Ideal (𝓞 M)
+w236377 : Q₀.IsMaximal
+w636459 : Ideal.comap (algebraMap (𝓞 K) (𝓞 M)) Q₀ = q
+f : Gal(M/K) → Ideal (𝓞 M) := fun σ => Ideal.comap ((galRestrict (𝓞 K) K M (𝓞 M)) σ) Q₀
+hf : f = fun σ => Ideal.comap ((galRestrict (𝓞 K) K M (𝓞 M)) σ) Q₀
+hfm : ∀ (σ : Gal(M/K)), (f σ).IsMaximal
+σ : Gal(M/K)
+this : (f σ).IsPrime
+⊢ Ideal.under (𝓞 K) Q₀ ∉ S
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M57215.lean:145:28: This simp argument is unused:
+  MonoidHom.coe_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Units.coe_map, RingOfIntegers.coe_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+✔ [8732/8735] Built AlpogeZeros.P.M46498 (9.5s)
+✔ [8733/8735] Built AlpogeZeros.P.M20016 (9.7s)
+⚠ [8734/8735] Built AlpogeZeros.P.M18300 (10s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M18300.lean:258:5: Variable name `hA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M18300.lean:258:46: Variable name `hC` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8735/8735] Built AlpogeZeros.P.M88299 (11s)
+Some required targets logged failures:
+- AlpogeZeros.P.M57215
+error: build failed
+guard: lowest available 16702 MB, 15 s, done

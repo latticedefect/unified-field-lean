@@ -1,0 +1,33 @@
+⚠ [8711/8720] Replayed AlpogeZeros.P.M23285
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M23285.lean:35:17: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Equiv.sigmaFiberEquiv_apply, c.2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8715/8720] Built AlpogeZeros.P.M51919 (10s)
+⚠ [8716/8720] Built AlpogeZeros.P.M79085 (10s)
+warning: Ports/AlpogeZeros/AlpogeZeros/P/M79085.lean:38:10: This simp argument is unused:
+  Set.indicator_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hS, hT, w573381]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [8717/8720] Built AlpogeZeros.P.M05048 (10s)
+✔ [8718/8720] Built AlpogeZeros.P.M13335 (10s)
+✖ [8719/8720] Building AlpogeZeros.P.M20776 (10s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/rh-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/rh-lean/Ports/AlpogeZeros/AlpogeZeros/P/M20776.lean -o /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M20776.olean -i /Users/tomblackburn/Developer/rh-lean/.lake/build/lib/lean/AlpogeZeros/P/M20776.ilean -c /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M20776.c --setup /Users/tomblackburn/Developer/rh-lean/.lake/build/ir/AlpogeZeros/P/M20776.setup.json --json
+error: Ports/AlpogeZeros/AlpogeZeros/P/M20776.lean:67:11: typeclass instance problem is stuck
+  PosMulMono ?m.195
+
+Note: Lean will not try to resolve this typeclass instance problem because the first, second, third, and fourth type arguments to `PosMulMono` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: Lean exited with code 1
+✔ [8720/8720] Built AlpogeZeros.P.M68835 (10s)
+Some required targets logged failures:
+- AlpogeZeros.P.M20776
+error: build failed
+guard: lowest available 17270 MB, 15 s, done

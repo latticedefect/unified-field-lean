@@ -1,6 +1,7 @@
 module
 
 public import AlpogeZeros.P.M45387
+public import AlpogeZeros.Backport.InvariantBasic  -- PORT: a section of Mathlib newer than our pin (AlpogeZeros/Backport/InvariantBasic.lean)
 
 @[expose] public section
 
@@ -30,7 +31,8 @@ theorem w928891 [IsGalois K L] [IsGalois K M] :
   rw [hbot, IntermediateField.mem_bot] at hfix
   obtain ⟨k, hk⟩ := hfix
   have hint : IsIntegral ℤ k := by
-    rw [← isIntegral_algebraMap_iff (R := ℤ) (A := L) (B := M), hk]
+    -- PORT: our `isIntegral_algebraMap_iff` takes the injectivity of `algebraMap A B` explicitly
+    rw [← isIntegral_algebraMap_iff (R := ℤ) (A := L) (B := M) (algebraMap L M).injective, hk]
     exact b.isIntegral_coe
   refine ⟨⟨k, hint⟩, ?_⟩
   apply RingOfIntegers.ext

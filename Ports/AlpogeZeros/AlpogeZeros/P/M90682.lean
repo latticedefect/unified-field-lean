@@ -37,7 +37,8 @@ theorem w752037 (p : v921748 L) :
     have hint : IsIntegral ℤ q := by
       have hb' : IsIntegral ℤ (b : L) := b.2
       rw [← hq] at hb'
-      exact isIntegral_algebraMap_iff.mp hb'
+      -- PORT: our `isIntegral_algebraMap_iff` takes the injectivity of `algebraMap A B` explicitly
+      exact (isIntegral_algebraMap_iff (algebraMap _ _).injective).mp hb'
     obtain ⟨n, rfl⟩ := IsIntegrallyClosed.algebraMap_eq_of_integral hint
     refine ⟨n, ?_⟩
     apply NumberField.RingOfIntegers.coe_injective

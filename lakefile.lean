@@ -66,7 +66,8 @@ project-zeros' lakefile's: `P` and `Statements` here, `Q` in `AlpogeZerosQ`. Not
 intake/raw/plans_2026-12-23/alpoge_zeros_port/NOTES.md. -/
 lean_lib «AlpogeZerosPort» where
   srcDir := "Ports/AlpogeZeros"
-  globs := #[.one `AlpogeZeros.PortShim, .submodules `AlpogeZeros.P, .submodules `AlpogeZeros.Statements]
+  globs := #[.one `AlpogeZeros.PortShim, .submodules `AlpogeZeros.Backport, .submodules `AlpogeZeros.P,
+    .submodules `AlpogeZeros.Statements]
   leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`maxSynthPendingDepth, (3 : Nat)⟩]
 
 /-- project-zeros' `Q` library, with its own options (`autoImplicit` and `relaxedAutoImplicit` on). -/
