@@ -12,6 +12,10 @@ Express them in terms of calls. Part of the moment comparison argument.
 -/
 
 noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Moment
 
 open OAI.NumberTheory.HeckeWeil.AR MeasureTheory Set Real Filter
@@ -103,7 +107,7 @@ private lemma deriv (J s t : ℝ) :
     apply HasDerivWithinAt.congr _ eq (eq t h)
     rw [kernel, max_eq_left (sub_nonneg.mpr h)]
     convert k.hasDerivWithinAt using 1
-    ring
+    all_goals first | rfl | ring  -- PORT: their `ring`; our `convert` also leaves the function equality, closed by `rfl`
   have right (h : s ≤ t) : HasDerivWithinAt (prim J s) (kernel J s t) (Ici s) t := by
     have eq (u : ℝ) (hu : s ≤ u) : prim J s u = exp (s/J) := by
       rw [prim, min_eq_left hu, max_eq_right (sub_nonpos.mpr hu), mul_zero, add_zero]

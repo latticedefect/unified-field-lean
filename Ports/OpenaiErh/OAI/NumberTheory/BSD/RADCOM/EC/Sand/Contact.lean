@@ -152,7 +152,7 @@ lemma total_order_le {ι : Type*} {s : Finset ι} {x : ι → Path E}
   rw [e]
   have e' : secOrd (a.z*u) ≠ secOrd (b.z*v) := by
     rwa [secOrd_mul, secOrd_mul, secOrd_unit hu', secOrd_unit hv', add_zero, add_zero]
-  simpa [order_mul, order_zero_of_isUnit hu', order_zero_of_isUnit hv',
+  simpa [order_mul, order_zero_of_unit hu', order_zero_of_unit hv',  -- PORT: their `order_zero_of_isUnit`
     secOrd_mul, secOrd_unit hu', secOrd_unit hv'] using ord_add e'
 
 variable [JetDivision] {L : Line (E.X KB)} {s : (E.X KB).Fn} {m : ℕ}
@@ -172,7 +172,7 @@ lemma Speed.read (h : Speed x p b d) (hs : s ∈ L.sects)
   obtain ⟨t,ht,rfl⟩ := hv.divide hs
   rw [van_zAt_pow_mul_iff, van_one_iff_eval _ ht, ←h.center] at hn
   have hu := readPath_unit ht hn
-  rw [map_mul, map_pow, readPath_zAt, order_mul, order_zero_of_isUnit hu,
+  rw [map_mul, map_pow, readPath_zAt, order_mul, order_zero_of_unit hu,  -- PORT: their `order_zero_of_isUnit`
     secOrd_mul, secOrd_unit hu, order_pow, secOrd_pow, h.order, h.sec]
   simp [nsmul_eq_mul]
 

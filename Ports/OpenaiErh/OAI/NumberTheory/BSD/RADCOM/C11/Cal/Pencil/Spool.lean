@@ -8,6 +8,10 @@ import OAI.NumberTheory.BSD.RADCOM.C05.EI.FormPos
 
 @[expose] public section
 noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.C11.CAL
 
 open Sheet C11EC OAI.NumberTheory.HeckeWeil.AR

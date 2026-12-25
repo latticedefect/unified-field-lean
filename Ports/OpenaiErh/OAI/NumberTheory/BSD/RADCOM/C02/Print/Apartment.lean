@@ -22,6 +22,10 @@ chart joins to identify all moments with the displacement law.
 -/
 
 noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Print.Rot
 
 open Filter MeasureTheory
@@ -61,7 +65,7 @@ lemma empirical_limit (u : Ultrafilter I) (x : Levels A) (B : ℝ)
   let z i j : C := Set.projIcc _ _ hb (x i j)
   let μ := (u.map fun i => empirical (z i)).lim
   have hm : Tendsto (fun i => empirical (z i)) u (𝓝 μ) := Ultrafilter.le_nhds_lim ..
-  let ν := μ.map (Subtype.val : C → ℝ)
+  let ν := μ.map (f := (Subtype.val : C → ℝ)) measurable_subtype_coe.aemeasurable  -- PORT: their `μ.map (Subtype.val : C → ℝ)`; our `ProbabilityMeasure.map` takes the measurability
   refine ⟨ν, inferInstance, ?_, fun f hf => ?_⟩
   · rw [ProbabilityMeasure.toMeasure_map, integrable_map_measure
       (by fun_prop) (by fun_prop)]

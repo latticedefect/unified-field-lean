@@ -5,6 +5,10 @@ public import OAI.NumberTheory.BSD.RADCOM.C11.Moment.Chamber.Algebra
 noncomputable section
 
 set_option autoImplicit false
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Moment.Chamber
 open Matrix MeasureTheory Filter Energy
 open scoped Matrix.Norms.Frobenius Topology ENNReal
@@ -41,7 +45,7 @@ lemma memLp_trial {p} {E : Type} [NormedAddCommGroup E]
 omit hg in
 lemma aux {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {p}
     {f k : α → E} (hf : MemLp f p μ) (hk : MemLp k ∞ μ) (hv : MemLp v p μ) :
-    MemLp (fun x ↦ f x + v x • k x) p μ := hf.add (hv.smul hk)
+    MemLp (fun x ↦ f x + v x • k x) p μ := hf.add (hk.smul hv)  -- PORT: their `hv.smul hk`; our `MemLp.smul` takes the vector first
 
 lemma memLp_S {p} (hp : p ≤ 2) (hv : MemLp v p μ) :
     MemLp (fun x ↦ c.S (g x) (v x)) p μ := by
@@ -117,7 +121,8 @@ variable {E : β.Euler (Fin 2)}
 lemma v_L2 (ho : (T).Outcome E) : MemLp v 2 μ := by
   let k := (c.A β).dot.comp (symmetrize β)
   have hz := (ho.l2.mono_measure (le_ν hok)).sub (hg.linear_g_memLp k)
-  have hp := hz.fun_mul (r := 2) (hg.memLp_map_t (fun t ↦ (k (c.h t))⁻¹) ∞)
+  -- PORT: their `a.fun_mul b` (`fun x => a x * b x`) is our `b.mul' a`; same exponents
+  have hp := (hg.memLp_map_t (fun t ↦ (k (c.h t))⁻¹) ∞).mul' (r := 2) hz
   refine (memLp_congr_ae ?_).mp hp
   filter_upwards [hok] with x hx
   change (k ((g x).g + v x • c.h (g x).t) - _) * _ = v x

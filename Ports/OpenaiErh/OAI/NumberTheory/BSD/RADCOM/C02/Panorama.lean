@@ -13,6 +13,10 @@ import OAI.NumberTheory.BSD.RADCOM.C02.Panorama.Rates
 
 noncomputable section
 
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Rostrum.Bureau
 
 open OAI.NumberTheory.RankCircuits DeskTheory Spectrum Sharp Real NumberField Fan
@@ -186,13 +190,12 @@ private lemma errors (B : Box) {C G : ℝ} (hC : 1 ≤ C) (hG : 1 ≤ G)
   refine ⟨δ,h0,hδ,fun i => ⟨?_, ?_⟩⟩
   · rw [← div_le_iff₀' (show 0 < N i from n_pos_real _)]
     convert (h i).1 using 1
-    ring
+    all_goals first | rfl | ring  -- PORT: their `ring`; our `convert` also leaves an `LE` instance goal, closed by `rfl`
   · rw [← div_le_iff₀' (show 0 < N i ^ 2 from pow_pos (n_pos_real _) _),
       ← sub_le_iff_le_add']
     convert (h i).2 (1+3*(a i).eps) ⟨by have := (a i).eps_pos; positivity,
       by linarith [(a i).eps_le]⟩ using 1
-    unfold ceiling target N
-    ring
+    all_goals first | rfl | (unfold ceiling target N; ring)  -- PORT: their `unfold ceiling target N; ring`; our `convert` also leaves an `LE` instance goal
 
 public theorem panorama
     [PrismAPI] [WAPI] [DigitAPI] [BranchAPI] [BoxCopyAPI] [Density]

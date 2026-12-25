@@ -254,8 +254,48 @@ the paper's argument varies and this moduli does not see.
   word for word, `of_bounds` proved, the rest named `sorry` nodes (`tendsto_mul_logDeriv`, `rankBound_of_radial`,
   `completionExistence`, `radial`, `ellipticRH`, `lower`, `upper_of_nodes`). It compiles.
 
+## The whole cone compiled, and `WeakBSD` proved here (2026-12-24 to 25; Tom: "now do WeakBSD", "Keep building")
+
+- **Compiled.** Every module of `OAI.NumberTheory.BSD.WeakBSD`'s import cone, 14,697 of 14,697, in `lean_lib OAIPort`. The cone of
+  `Transcendence.Modularity.GalEC.EulerProof` (98) was built first, then the modularity cone of `RankCircuits.LT.Coda` and
+  `XL.Modularity` (1,369), then the rest. `WeierstrassCurve.Affine.Rat.weakBSD` and `OAI.NumberTheory.BSD.RADCOM.main` depend on axioms
+  `[propext, Classical.choice, Quot.sound]` (`Vendor/Whole/Dec24/DensityFunctional/Axioms/WeakBSDProof.lean`). The join to the tree
+  is `Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean`: `RH.DensityFunctional.weakBSD_rat : RH.BsdRank.WeakBSD E.toAffine` for
+  every elliptic curve over `ℚ` (the definitions match word for word), and the rank theorems without it.
+- **Tools.** `scripts/oai_cone.py` builds a cone through `scripts/lean_queue.sh` (pool `o`), at most 2 modules per lake call, each
+  inside `scripts/memguard.sh` (a call it stops is retried, not failed). At 4 per call, with other sessions building, the Mac ran out
+  of memory on 2026-12-25 at 8,300 modules; the run resumed from there. A file importing the whole cone (`WeakBSDProof.lean`) needs
+  about 15 GB in one Lean process: build it with `MEMCAP=26000`. `scripts/oai_transparency.py` adds the option below to named files;
+  `scripts/oai_autorepair.py` read the build log and applied it to a failing file of `BSD.RADCOM` (or any file whose error carries the
+  note "not type-correct under the `implicit` transparency level"), passing every other failure on.
+- **Repairs.** 377 files changed under `Ports/OpenaiErh` since `481ec884f`, with 449 `-- PORT:` lines; no statement or definition was
+  edited (one instance body, `Win/Defs` `WellFoundedLT`, is a `Prop`).
+  - 305 files: `set_option backward.isDefEq.respectTransparency false`. At their pin `simp` discharges side goals such as
+    `(X.incl U).src = X.sub U` by `rfl` lemmas, and `rw` accepts motives that are type-correct only up to unfolding; at ours both check
+    at instance transparency. This was the cause of most failures in `BSD/RADCOM` (the `Cat` layer's `comp_id`, `id_comp`,
+    `comap_full`, `id_apply_apply` all carry such side goals).
+  - Names their pin has and ours spells otherwise: `Measurable.of_eval` → `measurable_pi_lambda _` (14 module files, whose plain
+    `import OAI.PortShim2` the module system refuses, was removed); `Filter.EventuallyEqSet.*` → `Filter.EventuallyEq.*`,
+    `eventuallyEqSet_univ`/`_iff` → `eventuallyEq_univ`/`eventuallyEq_set`; `.lipschitzWith` → `.lipschitz` (21 lines);
+    `isTopologicalGroup` → `topologicalGroup`; `Completion.isometry_mapRingHom` → `Isometry.isometry_mapRingHom`;
+    `order_zero_of_isUnit` → `order_zero_of_unit`; `Set.equivOfEq` → `Equiv.setCongr`; `WellFoundedLT.min_le` →
+    `wellFounded_lt.min_le`; `Ideal.eq_bot_of_under_eq_bot` → `eq_bot_of_comap_eq_bot`; `exists_sq_mul_squarefree` →
+    `Nat.sq_mul_squarefree`; `apply_eq_iff_eq_symm` → `apply_eq_iff_eq_symm_apply`; `prod_le_prod_of_subset_of_one_le₀` → unprimed;
+    `Finset.one_le_prod`/`prod_le_prod` (ordered monoid) → primed; `MemLp.fun_mul` → `MemLp.mul'` and `MemLp.smul` with the factors
+    swapped; `AddMonoidAlgebra.coeff_add` → `MvPolynomial.coeff_add`; ambiguous `sum_apply`, `coeff_add`, `coeff_zero`, `slope` qualified.
+  - Signatures: `PowerSeries.derivative` takes the ring; `serreDerivative_add`/`_smul` take the functions; `isIntegral_algebraMap_iff`
+    takes the injectivity; `tendstoInMeasure_of_tendsto_eLpNorm` and `ProbabilityMeasure.map` take measurability; `Measure.map_smul`
+    takes none and leaves no goal; `mgf_gaussianReal` takes the law's `map_eq`; `eLpNorm_one_eq_lintegral_enorm` takes no argument;
+    `Algebra.isMulCommutative_adjoin` has no `≠` hypothesis; `local_hom_TFAE` counts from 0; `HasGaussianLaw` has no `aemeasurable`
+    field; `WellFoundedLT` is a structure; a pushed-forward probability measure needs measurability (`ST/QGroup`, `C04/Search/Plane`).
+  - Tactic drift: our `filter_upwards` leaves `{ω | …} ω` (`Tiles`, `TileScore`, `SumCut`: a `change` or `replace`); our `convert`
+    leaves an `LE` instance or a function-equality goal (`Panorama`, `Truncated`, `Sep/Stack`: `rfl`); our `simp` does not use
+    `iSup_of_empty` unasked (`Clouds`) or prove `‖(z : Circle)‖ = 1` (`Paint`, `MCurveTorsion`); our `dsimp` reduces `bif` (`Sep/Stack`);
+    `positivity` hits the recursion limit after `rw` on a `let` (`Sampler`); dependent types meet only up to unfolding (`Calib/Proof`:
+    `erw`).
+
 ## Open
 
-- `WeakBSD` itself, in this tree. OpenAI reports it proved in Lean; it is a hypothesis here until their proof
+- (Done 2026-12-25, see the section above: `RH.DensityFunctional.weakBSD_rat`.) `WeakBSD` itself, in this tree. OpenAI reports it proved in Lean; it is a hypothesis here until their proof
   compiles here. That is a port of tens of thousands of files and was not started.
 - The same join for a general Weierstrass equation over `ℚ` (here only `y² = x³ + Ax + B`, where `canon` lives).

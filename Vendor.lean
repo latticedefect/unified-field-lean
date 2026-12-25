@@ -12346,6 +12346,7 @@ import Vendor.Whole.Dec24.DensityFunctional.Axioms.HohenbergKohn
 import Vendor.Whole.Dec24.DensityFunctional.Axioms.Legendre
 import Vendor.Whole.Dec24.DensityFunctional.Axioms.Rank
 import Vendor.Whole.Dec24.DensityFunctional.Axioms.RankJoins
+import Vendor.Whole.Dec24.DensityFunctional.Axioms.WeakBSDProof
 import Vendor.Whole.Dec24.DensityFunctional.EllipticPresentation
 import Vendor.Whole.Dec24.DensityFunctional.EntireL
 import Vendor.Whole.Dec24.DensityFunctional.EulerLSeries
@@ -12353,6 +12354,7 @@ import Vendor.Whole.Dec24.DensityFunctional.HohenbergKohn
 import Vendor.Whole.Dec24.DensityFunctional.Legendre
 import Vendor.Whole.Dec24.DensityFunctional.Rank
 import Vendor.Whole.Dec24.DensityFunctional.RankJoins
+import Vendor.Whole.Dec24.DensityFunctional.WeakBSDProof
 import Vendor.Whole.Dec24.EisensteinTorus.InertCorners
 import Vendor.Whole.Dec24.EisensteinTorus.RhoLattice
 import Vendor.Whole.Dec24.EisensteinTorus.RhoZeros

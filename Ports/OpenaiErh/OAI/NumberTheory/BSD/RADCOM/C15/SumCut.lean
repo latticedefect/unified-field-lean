@@ -8,6 +8,10 @@ Dual to the upper bound in ShaFiniteness.Flags.CutAdd.
 -/
 
 public section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM
 open OAI.NumberTheory.ShaFiniteness OAI.NumberTheory.HeckeWeil.AR Filter MeasureTheory
 
@@ -33,6 +37,7 @@ lemma iInf_le_cut_cadd (x y : X) (t : ℝ) :
   filter_upwards [hr, h.ae_cadd hx hy] with ω hr e
   intro hv
   by_contra! hlt
+  replace hlt : ω (cadd x y) < t := not_le.mp hlt  -- PORT: added; our `filter_upwards` leaves `{ω | …} ω`
   obtain ⟨a, ha, hb⟩ := exists_rat_btwn (show ω x < t - ω y by linarith)
   rcases hr a hv with h|h <;> linarith
 

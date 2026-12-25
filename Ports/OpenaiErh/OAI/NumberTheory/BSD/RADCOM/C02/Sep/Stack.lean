@@ -94,8 +94,7 @@ lemma w_pile_blocks [Finite E] [Nonempty (Σ i, A i)]
       map_smul' := by intros; ext; simp [Finset.mul_sum] }
   refine f.w_pass (full_pile hx) fold (le_of_columns fun c => ?_)
   convert ((blocks x).pass fold).column c using 1
-  funext a e
-  by_cases h : a.1 = c.1 <;> simp [pass, pile, blocks, fold, h]
+  all_goals first | rfl | (funext a e; by_cases h : a.1 = c.1 <;> simp [pass, pile, blocks, fold, h])  -- PORT: their `funext a e; by_cases …`; our `convert` also leaves `(pile x).s c = …`
 
 variable [WidthRules] [VolAPI]
 
@@ -186,8 +185,7 @@ lemma w_plus {B G : Type} [Finite B] [Nonempty B] [Finite E] [Finite G]
   apply mul_left_cancel₀ (mul_pos (by norm_num : (0:ℝ)<2) hp).ne'
   rw [h]
   dsimp [pair]
-  rw [show rcard (bif true then B else B) = rcard B from rfl,
-    show rcard (bif false then B else B) = rcard B from rfl]
+  -- PORT: their `rw [show rcard (bif true then B else B) = rcard B from rfl, …]` dropped; our `dsimp` already reduces `bif`
   ring
 
 end Sep.Fare

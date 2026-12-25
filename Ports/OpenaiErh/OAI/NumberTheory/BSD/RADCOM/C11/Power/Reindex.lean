@@ -5,6 +5,10 @@ public import OAI.NumberTheory.BSD.RADCOM.C11.Graded.Chain
 /-! Reindexing the grades of a filtration, and chainability. -/
 
 @[expose] public noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Fil
 
 variable {C : Sheet} {α β γ : Type} [Finite α] [Finite β] [Finite γ]

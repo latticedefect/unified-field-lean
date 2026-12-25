@@ -75,7 +75,7 @@ variable {x : Bell P A} {y : A} {f : PL Site}
 
 lemma ge (good : b.Good) (y : A) : 1 ≤ b.packet P y := by
   rw [packet_prod]
-  exact Finset.one_le_prod fun i _ => (good i).ge _
+  exact Finset.one_le_prod' fun i _ => (good i).ge _  -- PORT: their `Finset.one_le_prod` (ordered monoid), our primed name
 
 lemma read (good : b.Good) (h : x.Read y f) :
     (x * b.packet P y).Read y (b.raise f) := by

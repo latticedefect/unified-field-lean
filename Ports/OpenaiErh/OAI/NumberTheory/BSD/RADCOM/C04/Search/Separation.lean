@@ -6,6 +6,10 @@ public import OAI.NumberTheory.HeckeWeil.M.Game
 @[expose] public section
 noncomputable section
 
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Find.Search
 
 open OAI.NumberTheory.HeckeWeil.AR OAI.NumberTheory.HeckeWeil.M OAI.NumberTheory.HeckeWeil.M.Gauss Set MeasureTheory
@@ -101,7 +105,7 @@ lemma hunt_gets (W V : Plane G) {U N U' : Obj Y} {a b c}
   intro h ok
   dsimp only
   rw [V.agree W hv hw ((History.meas ok).inter m),
-    measureReal_congr (Filter.EventuallyEqSet.inter (Filter.EventuallyEq.refl _ _) decode),
+    measureReal_congr (Filter.EventuallyEq.inter (Filter.EventuallyEq.refl _ _) decode),  -- PORT: their `EventuallyEqSet.`, our `EventuallyEq.`
     ← playCut_mass W win h (fun q hq => hw (ok q hq)),
     ← playCut_mass V loss h (fun q hq => hv (ok q hq)),
     sub_sub_sub_cancel_right]

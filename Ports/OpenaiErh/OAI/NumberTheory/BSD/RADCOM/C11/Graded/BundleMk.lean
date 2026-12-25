@@ -12,6 +12,10 @@ Existence of compatible direct sums and column amplifications via
 
 public section
 noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Sheet.Fil
 
 variable {C : Sheet} {γ : Type} [Finite γ] {ι : Type*} [Finite ι]

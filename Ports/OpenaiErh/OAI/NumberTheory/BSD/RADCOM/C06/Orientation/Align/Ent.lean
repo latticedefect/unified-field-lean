@@ -13,6 +13,10 @@ spectator to the cube, placing the active copies in slots 01,12,02.
 -/
 
 @[expose] public noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.SF.Frame
 open Sheet Arr
 open Equiv (Perm swap)

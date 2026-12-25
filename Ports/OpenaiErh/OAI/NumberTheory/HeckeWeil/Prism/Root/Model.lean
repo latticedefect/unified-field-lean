@@ -91,7 +91,7 @@ def pipe (P : Price Site T) (a : I → Pair Site) (y : I → A) :=
   ∏ i, tap P (y i) (a i)
 
 lemma pipe_ge (a : I → Pair Site) (y : I → A) : 1 ≤ pipe P a y :=
-  Finset.one_le_prod (fun _ _ => Has.tap_ge _ _)
+  Finset.one_le_prod' (fun _ _ => Has.tap_ge _ _)  -- PORT: their `Finset.one_le_prod` (ordered monoid), our primed name
 
 lemma pipe_send (a : I → Pair Site) (y : I → A) (f : A →ₐ[K] B) :
     (pipe P a y).send f = pipe P a (fun i => f (y i)) := by

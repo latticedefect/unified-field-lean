@@ -90,9 +90,9 @@ lemma len_triangle (hw : B.mass ≤ w) {i j : ι} (hne : i ≠ j)
       p.scale C * B.mass *
         ((Fintype.card κ * d) * (Fintype.card μ * d) / (2 * p.span i * p.span j)) := by
   obtain _|_ := isEmpty_or_nonempty κ
-  · simp
+  · simp [iSup_of_empty]  -- PORT: their `simp`; ours does not use `iSup_of_empty` unasked
   obtain _|_ := isEmpty_or_nonempty μ
-  · simp
+  · simp [iSup_of_empty]  -- PORT: as above
 
   let x k l := p.pureCut w B C (P k l) (Pi.single i 1 + Pi.single j 1) d
   have f (k : κ) : iSupIndep (x k) := by

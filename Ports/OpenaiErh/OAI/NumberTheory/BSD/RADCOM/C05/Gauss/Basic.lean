@@ -12,6 +12,10 @@ noncomputable section
 open MeasureTheory ProbabilityTheory
 open scoped BigOperators ENNReal NNReal RealInnerProductSpace
 
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Gauss
 public section
 
@@ -64,8 +68,8 @@ instance (μ : ι → Measure E) [∀ i, Centered (μ i)] : Centered (Measure.pi
   have : ∀ i, IsGaussian (μ i) := fun i ↦ Centered.isGaussian
   have : IsGaussian (Measure.pi μ) := by
     have hev (i : ι) : HasGaussianLaw (Function.eval i) (Measure.pi μ) :=
-      { aemeasurable := (measurePreserving_eval μ i).measurable.aemeasurable
-        isGaussian_map := by rw [(measurePreserving_eval μ i).map_eq]; infer_instance }
+      -- PORT: their structure also set `aemeasurable := (measurePreserving_eval μ i).measurable.aemeasurable`; our `HasGaussianLaw` has no such field
+      { isGaussian_map := by rw [(measurePreserving_eval μ i).map_eq]; infer_instance }
     have hid : HasGaussianLaw id (Measure.pi μ) :=
       iIndepFun.hasGaussianLaw hev
         (iIndepFun_pi (μ := μ) (X := fun _ ↦ id) (fun _ ↦ aemeasurable_id))

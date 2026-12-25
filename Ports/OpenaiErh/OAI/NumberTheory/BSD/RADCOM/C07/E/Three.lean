@@ -34,12 +34,12 @@ lemma strip_sum {I : Band} {ι : Type} [Fintype ι] {J : ι → Band} (part : I.
     ∑ i, ∫ z in U ∩ (J i).strip, f z ∂kappa G =
       ∫ z in U ∩ I.strip, f z ∂kappa G := by
   have hae : (⋃ i, (J i).strip) =ᵐ[kappa G] I.strip := by
-    refine (Filter.EventuallyEqSet.iUnion fun i => strip_ae (J i)).trans ?_
+    refine (Filter.EventuallyEq.iUnion fun i => strip_ae (J i)).trans ?_  -- PORT: their `EventuallyEqSet.`, our `EventuallyEq.`
     rw [← preimage_iUnion, part.union_oc]
     exact (strip_ae I).symm
   rw [← integral_iUnion_fintype (fun _ => hU.inter (Band.measurableSet_strip _)) _ _,
     ← inter_iUnion]
-  · exact setIntegral_congr_set (Filter.EventuallyEqSet.inter (.refl _ _) hae)
+  · exact setIntegral_congr_set (Filter.EventuallyEq.inter (.refl _ _) hae)  -- PORT: their `EventuallyEqSet.`, our `EventuallyEq.`
   · exact fun _ _ h => (part.disj h).disjoint_strip.mono inter_subset_right inter_subset_right
   · exact fun _ => (on_strip _ hf).mono_set inter_subset_right
 

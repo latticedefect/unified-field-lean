@@ -10,6 +10,10 @@ import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Map
 public import OAI.PortGCongr  -- PORT: their pin tags `Nat.pow_le_pow_right` for `gcongr`
 
 noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.C10.Calib
 
 open C09 Filter Topology
@@ -224,7 +228,7 @@ theorem wave_col (i j : A.Leaf (n+1)) (h : i ≠ j) :
 
 theorem anchor_fee (i : A.Leaf (n+1)) (hi : level A n i = 0) :
     Tendsto (fun w => (A.waves (ix n w)).fee i) NW.f (𝓝 0) := by
-  simp only [Edges.fee_eq_comass]
+  erw [funext fun w => Edges.fee_eq_comass (A.waves (ix n w)) i]  -- PORT: their `simp only [Edges.fee_eq_comass]`; `i : A.Leaf (n+1)` meets `A.Leaf (ix n w).n` only up to unfolding
   simpa only [Finset.sum_const_zero] using! tendsto_finsetSum Finset.univ
     (fun j _ => wave_comass A n i j (by rw [hi]; exact Nat.zero_le _))
 

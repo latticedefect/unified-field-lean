@@ -71,7 +71,7 @@ lemma roll_coeff (p : MvPolynomial Y A) (i : Y) (z : A) (d : Y →₀ ℕ) :
     (step_fin q d i).subset fun n hn e => hn (by dsimp; rw [e, zero_mul, mul_zero])
   induction p using induction_on' with
   | add p q hp hq =>
-    simp only [map_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp, hq, add_mul, mul_add]
+    simp only [map_add, MvPolynomial.coeff_add, hp, hq, add_mul, mul_add]  -- PORT: their `AddMonoidAlgebra.coeff_add, Finsupp.add_apply`; at our pin the goal is in `MvPolynomial.coeff`
     -- add distributes through
     exact (finsum_add_distrib (h p) (h q)).symm
   | monomial e a =>

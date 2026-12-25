@@ -144,7 +144,7 @@ lemma mass_clock (m : MeasurableSet M) {A} (ha : A ≤ c.box) :
   rw [← h.label_law.measureReal_preimage
     ((measurable_fst m).inter (base_cont.measurable (measurable_rect _))).nullMeasurableSet]
   exact (h.mass_mask m (clock A)).trans
-    (measureReal_congr (EventuallyEqSet.inter (.refl ..) (h.laws.coord_ae ha).symm))
+    (measureReal_congr (EventuallyEq.inter (.refl ..) (h.laws.coord_ae ha).symm))  -- PORT: their `EventuallyEqSet.`, our `EventuallyEq.`
 
 omit h in
 private lemma int_dot {μ : Measure Ω} {f : Ω → ℍ} (i : Integrable f μ) (q : ℍ) :

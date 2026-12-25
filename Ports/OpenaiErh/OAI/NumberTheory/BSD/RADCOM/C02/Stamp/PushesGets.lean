@@ -14,6 +14,10 @@ contextualized comparison `Gets`, one may even deal with one matrix
 entry at a time, since summation has no cost.
 -/
 
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.HeckeWeil.T.Gen
 
 open scoped Classical

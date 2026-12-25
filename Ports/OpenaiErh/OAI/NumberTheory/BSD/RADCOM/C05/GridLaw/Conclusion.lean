@@ -21,6 +21,10 @@ open scoped ENNReal
 open OAI.NumberTheory.BSD.RADCOM.HMat
 open scoped Quaternion
 
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.C05.GridLaw
 
 variable {k : Kinds} {p : Pairs} {n : ℕ} {M : ℕ → ℝ} {β : ℝ} {s : Finset ℕ} {C : HMat ℕ}
@@ -136,7 +140,7 @@ theorem subseq {f : ℕ → X → ℝ} (hi : ∀ i, Integrable (f i) μ) (hn : �
     (h : Tendsto (fun i ↦ avg μ (f i)) atTop (𝓝 0)) :
     ∃ u : ℕ → ℕ, StrictMono u ∧ ∀ᵐ x ∂μ, Tendsto (fun i ↦ f (u i) x) atTop (𝓝 0) := by
   apply TendstoInMeasure.exists_seq_tendsto_ae (g := 0)
-  refine tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero ?_
+  refine tendstoInMeasure_of_tendsto_eLpNorm one_ne_zero (fun i ↦ (hi i).aestronglyMeasurable) aestronglyMeasurable_zero ?_  -- PORT: their `… one_ne_zero ?_`; ours takes the measurability of `f n` and `g`
   rw [← ENNReal.ofReal_zero]
   refine (ENNReal.tendsto_ofReal h).congr fun i ↦ ?_
   rw [avg_eq (hi i), ofReal_integral_eq_lintegral_ofReal (hi i) (Eventually.of_forall (hn i)),

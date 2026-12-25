@@ -12,6 +12,10 @@ events; on invariant cuts this respects all required operations. Their mixed rec
 cell law follows from conditioning on a padded pair.
 -/
 
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Split
 open Sheet Ob Cut Arr Coh Label Filter TopologicalSpace
 open scoped Topology

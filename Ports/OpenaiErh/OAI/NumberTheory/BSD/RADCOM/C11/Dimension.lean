@@ -162,7 +162,8 @@ private theorem fourthMix (v : α → ℝ) (i j k l m n o p : Fin 2) :
   have c := h.entry_r_memLp m n
   have d := h.entry_r_memLp o p
   simp only [Delta, GVal.add_r, Matrix.add_apply]
-  have ab := a.fun_mul (r := 1) b
+  -- PORT: their `a.fun_mul b` (`fun x => a x * b x`) is our `b.mul' a`; same exponents
+  have ab := b.mul' (r := 1) a
   exact fourth (h.mean_entry_g i j) (h.mean_entry_g k l)
     (h.mean_entry_r m n) (h.mean_entry_r o p)
     ⟨a.integrable_mul b, rfl⟩ ⟨(c 2).integrable_mul (d 2), rfl⟩
@@ -170,8 +171,8 @@ private theorem fourthMix (v : α → ℝ) (i j k l m n o p : Fin 2) :
     (h.mean_entry_mixed i j o p) (h.mean_entry_mixed k l m n)
     (ab.integrable_mul (c ∞))
     (ab.integrable_mul (d ∞))
-    ((a.fun_mul (r := 2) (c ∞)).integrable_mul (d 2))
-    ((b.fun_mul (r := 2) (c ∞)).integrable_mul (d 2))
+    (((c ∞).mul' (r := 2) a).integrable_mul (d 2))  -- PORT: their `a.fun_mul (r := 2) (c ∞)`
+    (((c ∞).mul' (r := 2) b).integrable_mul (d 2))  -- PORT: their `b.fun_mul (r := 2) (c ∞)`
 
 private theorem final_term (v : α → ℝ) (β : ℝ) :
     Delta μ g v (fun x _ => x.r.det * GVal.q β x.g) ((2+β)*u^2) := by

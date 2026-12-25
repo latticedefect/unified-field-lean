@@ -16,6 +16,10 @@ spectator of required size to normalize the chosen grade to unit rank.
 -/
 
 noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.C11.Choose
 open Sheet Ob Cut Arr MRP C10 OAI.NumberTheory.HeckeWeil.AR
 

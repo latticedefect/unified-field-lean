@@ -150,7 +150,7 @@ private lemma term_ord (hx : Spins x S p D) {j} (hj : stamp v p j ≠ 0) :
       secOrd (term v p x j) = ↑(∑ i, skip (p i) (j i) * digit D i) := by
   have hu := (isUnit_iff_ne_zero.mpr hj).map (algebraMap KB AR)
   have h (i) := (hx i).read (bit_mem _ (j i)) (van_skip ..) (not_van_skip _ _)
-  rw [term, order_mul, order_zero_of_isUnit hu, secOrd_mul, secOrd_unit hu,
+  rw [term, order_mul, order_zero_of_unit hu, secOrd_mul, secOrd_unit hu,  -- PORT: their `order_zero_of_isUnit`
     zero_add, zero_add, order_prod, secOrd_prod]
   constructor
   · simp [(h _).1, mul_ite, mass]

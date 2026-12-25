@@ -11,6 +11,10 @@ the auxiliary room, a single sample by the sign of the excesses.
 -/
 
 @[expose] public noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.C02.Sync
 
 open OAI.NumberTheory.HeckeWeil AR G Filter
@@ -171,7 +175,7 @@ private lemma single (s : Finset (Check S)) {ε : ℝ} (he : 0 < ε) :
   let δ := ε / (1 + 2 * s.card : ℝ)
   have pd : 0 < δ := by unfold δ; positivity
   have eq : ε = δ + s.card * (δ+δ) := by unfold δ; field_simp; ring
-  have ed : δ ≤ ε := by rw [eq]; exact le_add_of_nonneg_right (by positivity)
+  have ed : δ ≤ ε := by rw [eq]; exact le_add_of_nonneg_right (mul_nonneg (Nat.cast_nonneg _) (add_nonneg pd.le pd.le))  -- PORT: their `(by positivity)`; ours hits the recursion limit on the `let` after `rw`
   have e : ∀ᶠ i in atTop, ∀ b ∈ s,
       (∀ v j, -δ ≤ error r (medium R) b ⟨i, v, j⟩) ∧ R.avg i (error r (medium R) b) ≤ δ :=
     s.eventually_all.mpr (fun b _ =>

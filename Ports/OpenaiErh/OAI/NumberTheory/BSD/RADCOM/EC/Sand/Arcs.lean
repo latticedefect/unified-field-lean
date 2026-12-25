@@ -28,7 +28,7 @@ lemma secOrd_def (x : AR) : secOrd x = order (coeff x.order.toNat x) := by
   rw [secOrd, constantCoeff_divXPowOrder]
 
 lemma secOrd_unit (h : IsUnit x) : secOrd x = 0 := by
-  simpa [secOrd_def, order_zero_of_isUnit h] using order_zero_of_isUnit (h.map constantCoeff)
+  simpa [secOrd_def, order_zero_of_unit h] using order_zero_of_unit (h.map constantCoeff)  -- PORT: their `order_zero_of_isUnit`
 
 lemma secOrd_mul (x y : AR) : secOrd (x*y) = secOrd x + secOrd y := by
   rw [secOrd, divXPowOrder_mul, map_mul, order_mul]; rfl
@@ -41,7 +41,7 @@ lemma secOrd_prod {ι : Type*} (x : ι → AR) (s : Finset ι) :
   rw [secOrd, divXPowOrder_prod, map_prod, order_prod]; rfl
 
 lemma ord_assoc (h : Associated x y) : x.order = y.order := by
-  obtain ⟨u, rfl⟩ := h; rw [order_mul, order_zero_of_isUnit u.isUnit, add_zero]
+  obtain ⟨u, rfl⟩ := h; rw [order_mul, order_zero_of_unit u.isUnit, add_zero]  -- PORT: their `order_zero_of_isUnit`
 
 lemma sec_assoc (h : Associated x y) : secOrd x = secOrd y := by
   obtain ⟨u, rfl⟩ := h; rw [secOrd_mul, secOrd_unit u.isUnit, add_zero]
@@ -187,7 +187,7 @@ lemma assoc (h : Low x r) (e : Associated x y) : Low y r :=
 
 lemma nat {n : ℕ} (h : x.order ≤ n) : Low x n := ⟨_,h,le_rfl⟩
 
-lemma unit (h : IsUnit x) : Low x 0 := ⟨0, by simp [order_zero_of_isUnit h], by simp⟩
+lemma unit (h : IsUnit x) : Low x 0 := ⟨0, by simp [order_zero_of_unit h], by simp⟩  -- PORT: their `order_zero_of_isUnit`
 
 lemma mul (h : Low x r) (h' : Low y s) : Low (x*y) (r+s) := by
   obtain ⟨i,hi,h⟩ := h

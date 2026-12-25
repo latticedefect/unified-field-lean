@@ -6,6 +6,10 @@ public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 @[expose] public section
 noncomputable section
 
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.C11
 
 open MeasureTheory
@@ -129,9 +133,10 @@ theorem quad_mean_r (v) : ∫ x, quadM (f x).r v ∂μ = 0 :=
 
 
 theorem cash_memLp (β) : MemLp (fun x => (f x).cash β) 2 μ :=
-  (((h.entry_g_memLp 0 0).fun_mul (r := 2) (h.entry_r_memLp 0 0 ∞)).add
-    ((h.entry_g_memLp 1 1).fun_mul (h.entry_r_memLp 1 1 ∞))).add
-    (((h.entry_g_memLp 0 1).const_mul (2*β)).fun_mul (h.entry_r_memLp 0 1 ∞))
+  -- PORT: their `a.fun_mul b` (`fun x => a x * b x`) is our `b.mul' a`; same exponents
+  (((h.entry_r_memLp 0 0 ∞).mul' (r := 2) (h.entry_g_memLp 0 0)).add
+    ((h.entry_r_memLp 1 1 ∞).mul' (h.entry_g_memLp 1 1))).add
+    ((h.entry_r_memLp 0 1 ∞).mul' ((h.entry_g_memLp 0 1).const_mul (2*β)))
 
 theorem integrable_q (β) : Integrable (fun x => GVal.q β (f x).g) μ := by
   simp only [GVal.q, sq]

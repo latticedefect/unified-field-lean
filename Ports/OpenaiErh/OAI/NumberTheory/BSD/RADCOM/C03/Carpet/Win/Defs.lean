@@ -3,6 +3,10 @@ public import OAI.NumberTheory.BSD.RADCOM.C03.Carpet.Embedding
 
 @[expose] public section
 noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Carpet
 
 open OAI.NumberTheory.HeckeWeil.AR
@@ -108,8 +112,8 @@ open Classical in
 instance : LinearOrder (Ticket P) := depthOrder depth
 
 instance : WellFoundedLT (Ticket P) :=
-  (wellFounded_lt.prod_lex WellOrderingRel.isWellOrder.wf).onFun
-    (f := fun i : Ticket P => (i.depth, i))
+  ⟨(wellFounded_lt.prod_lex WellOrderingRel.isWellOrder.wf).onFun
+    (f := fun i : Ticket P => (i.depth, i))⟩  -- PORT: their term without `⟨…⟩`; our `WellFoundedLT` is a structure
 
 lemma lt_of_depth_lt {i j : Ticket P} (h : i.depth < j.depth) : i < j :=
   Prod.Lex.left _ _ h

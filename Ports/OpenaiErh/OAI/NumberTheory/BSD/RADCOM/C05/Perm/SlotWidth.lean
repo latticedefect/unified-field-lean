@@ -11,6 +11,10 @@ public import OAI.PortGCongr  -- PORT: their pin tags `Nat.pow_le_pow_right` for
 
 @[expose] public section
 noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Permutations
 open scoped BigOperators
 open Real PermCharge
@@ -167,7 +171,7 @@ theorem slot_scale :
   apply sum_congr rfl
   intro p _
   ext i
-  simp only [sum_apply, Pi.smul_apply, smul_eq_mul, slot]
+  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, slot]  -- PORT: their `sum_apply`; ambiguous at our pin with a root-level `sum_apply`
   rw [mul_div_cancel₀ _ (by positivity)]
   rfl
 
@@ -259,7 +263,7 @@ def term (s : Select g h) (z : Fin n → Signs I) (i : Fin D) (k : I) : ℝ :=
 
 theorem fullCharge_eq (s z i) :
     fullCharge L s z i = ∑ k, term L s z i k := by
-  unfold fullCharge pooled single slope term
+  unfold fullCharge pooled single PermCharge.slope term  -- PORT: their `slope`; ambiguous at our pin with Mathlib's `_root_.slope`
   simp only [Positions, Fintype.card_fin, div_eq_mul_inv, ← sum_mul]
   rw [sum_comm, mul_assoc, mul_inv]
 
@@ -285,7 +289,7 @@ theorem charge_toggle (s) (z : Fin n → Signs I) :
       ← Equiv.sum_comp sides, Fintype.sum_sum_type]
   simp_rw [term_toggle]
   simp only [Sum.elim_inl, Sum.elim_inr, signVal_one, neg_one_mul, add_neg_cancel, sum_const_zero,
-    add_zero, Pi.smul_apply, smul_eq_mul, sum_apply]
+    add_zero, Pi.smul_apply, smul_eq_mul, Finset.sum_apply]  -- PORT: their `sum_apply`; ambiguous at our pin
   rw [mul_sum]
   conv_rhs =>
     rw [show selected s = univ.filter (· ∈ selected s) by ext; simp, sum_filter]
