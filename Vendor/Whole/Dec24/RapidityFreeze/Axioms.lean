@@ -86,3 +86,8 @@ import Vendor.Whole.Dec24.RapidityFreeze.RapidityFreeze
 #print axioms RH.RapidityFreeze.core_radius
 #print axioms RH.RapidityFreeze.taub_boost
 #print axioms RH.RapidityFreeze.taub_below_light
+#print axioms RH.RapidityFreeze.glue_step_iff
+#print axioms RH.RapidityFreeze.rapidity_sq
+#print axioms RH.RapidityFreeze.glue_velocity
+#print axioms RH.RapidityFreeze.glue_friedmann
+#print axioms RH.RapidityFreeze.glue_density_two_three

@@ -10,6 +10,7 @@ import Vendor.Whole.Dec23.QueensKerr.QueensKerr
 import Vendor.Whole.Dec23.QueensKerr.CellRotations
 import Vendor.Whole.Dec24.GravityLaw.Kasner
 import Vendor.Whole.Dec24.GravityLaw.BianchiTwo.Taub
+import Vendor.Whole.Dec24.D16Rung.Rank18
 
 /-!
 # "Rapidity Gravity" against the record: the cell that boosts, the frozen Friedmann equation, the bound `32/27`
@@ -96,6 +97,19 @@ end, `r² = Δ/(1 − (1 − b)²)`.
 (`RH.GravityLaw.BianchiTwo.taub`, the vacuum equations of Bianchi II) the velocity of the wall direction is `−k tanh(2k(t − s))`
 (`deriv_hit`), the velocity of a rapidity that grows linearly with the time, and the wall term `e^(4 b₀)` is `4k²(1 − β²)`, the
 response (`exp_four_hit`). `taub_below_light`: that velocity stays below the Kasner velocity `k` at every time.
+
+**11. The glue step of the lattices is Lemma 1 at the rapidity `log p`** (the author, 2026-12-25: "when you glue two of them
+together, can you derive the rule in my note, that the rapidity between neighbouring slices is k√Δ?"). `RH.D16Rung.map_nbrIso`
+proves that the step from an even lattice to its Kneser neighbour at `p` is, on the lattice plus one hyperbolic plane, a shear,
+the Lorentz boost `boostU p`, and a shear, and `boost_rapidity` gives that boost the rapidity `log p`; `boostU_iterate`
+(`PlaneJoins/IsogenyBoost.lean`) adds the rapidities of repeated steps. **`glue_step_iff`**: the frame of Lemma 1 across a cell of
+length `ℓ` at normal curvature `k` is that boost exactly when `k ℓ = log p`. `rapidity_sq`, `glue_velocity`: the velocity is then
+`(p² − 1)/(p² + 1)`, the sine of the Wick angle of the rung `p²`. **`glue_friedmann`**: with cells of size `√Δ` glued at `p`,
+that is `√Δ k = log p`, the frozen Friedmann constraint gives `ρ/ρ* = ((p² − 1)/(p² + 1))²` and the factor
+`(4p²/(p² + 1)²)²`; `glue_density_two_three`: `9/25` at `p = 2` and `16/25` at `p = 3`. What this derives and what it does not:
+that neighbouring lattices differ by a Lorentz boost of a definite rapidity is a theorem; that the plane of that boost is the
+plane of the normal and the tangent of a spatial slice, so that `log p` is `k√Δ` for the extrinsic curvature `k`, is the
+hypothesis `k ℓ = log p` of these statements and is not derived.
 
 What is not here. (G) is a postulate, and nothing here derives it. Taken from the note and not derived: `{k, V} = 4πG`, that the
 rates are minus `8πG` times the derivatives of (8), the reduced field equations (12), (13) of the hole, that the collapse reaches
@@ -901,5 +915,53 @@ theorem taub_boost {k : ℝ} (hk : 0 < k) (s t : ℝ) :
 theorem taub_below_light {k : ℝ} (hk : 0 < k) (s t : ℝ) : |deriv (RH.GravityLaw.BianchiTwo.hit k s) t| < k := by
   rw [(taub_boost hk s t).1, abs_mul, abs_neg, abs_of_pos hk]
   exact mul_lt_of_lt_one_right hk (abs_tanh_lt_one _)
+
+/-! ## 11. The glue step of the lattices is Lemma 1 at the rapidity `log p` -/
+
+/-- **The frame of Lemma 1 across a cell is the boost of a neighbour step exactly when `k ℓ = log p`.** The step from a lattice
+to its Kneser neighbour at `p` is a shear, the boost `RH.D16Rung.boostU p` of the added plane, and a shear
+(`RH.D16Rung.map_nbrIso`), and that boost has `cosh = (p + 1/p)/2`, `sinh = (p − 1/p)/2` (`boostU_lorentz`, `boost_rapidity`).
+The frame of the note's Lemma 1 after the length `ℓ` at normal curvature `k` has `cosh (k ℓ)`, `sinh (k ℓ)` (`frame_deriv`). -/
+theorem glue_step_iff {p k l : ℝ} (hp : 0 < p) :
+    (cosh (k * l) = (p + p⁻¹) / 2 ∧ sinh (k * l) = (p - p⁻¹) / 2) ↔ k * l = log p := by
+  constructor
+  · rintro ⟨hc, hs⟩
+    have h : exp (k * l) = p := by
+      rw [← cosh_add_sinh, hc, hs]
+      ring
+    rw [← h, log_exp]
+  · intro h
+    rw [h]
+    exact RH.D16Rung.boost_rapidity hp
+
+/-- The rapidity `log p` of a neighbour step at `p` is the record's rapidity of the rung `q = p²`. -/
+theorem rapidity_sq (p : ℝ) : rapidity (p ^ 2) = log p := by
+  unfold rapidity
+  rw [log_pow]
+  push_cast
+  ring
+
+/-- The velocity across a glue at `p`: `(p² − 1)/(p² + 1)`, the sine of the Wick angle of the rung `p²`. -/
+theorem glue_velocity {p k l : ℝ} (hp : 0 < p) (h : k * l = log p) :
+    tanh (k * l) = (p ^ 2 - 1) / (p ^ 2 + 1) ∧ tanh (k * l) = sin (WickAngle.wickAngle (p ^ 2)) := by
+  have hq : (0 : ℝ) < p ^ 2 := by positivity
+  rw [h, ← rapidity_sq p]
+  exact ⟨tanh_rapidity hq, velocity_eq_sin_wickAngle hq⟩
+
+/-- **The frozen Friedmann equation on cells of size `√Δ` glued at `p`**, `√Δ k = log p`: the density is
+`ρ/ρ* = ((p² − 1)/(p² + 1))²` and the factor is `(4p²/(p² + 1)²)²`. -/
+theorem glue_friedmann {G Δ ρ p k : ℝ} (hG : 0 < G) (hΔ : 0 < Δ) (hp : 0 < p) (hglue : √Δ * k = log p)
+    (hC : -(rhoStar G Δ) * tanh (√Δ * k) ^ 2 + ρ = 0) :
+    ρ / rhoStar G Δ = ((p ^ 2 - 1) / (p ^ 2 + 1)) ^ 2 ∧
+      hubble Δ (tanh (√Δ * k)) (1 - tanh (√Δ * k) ^ 2) ^ 2 =
+        8 * π * G / 3 * ρ * (4 * p ^ 2 / (p ^ 2 + 1) ^ 2) ^ 2 := by
+  have hq : (0 : ℝ) < p ^ 2 := by positivity
+  rw [hglue, ← rapidity_sq p] at hC ⊢
+  exact frozen_friedmann_rung hG hΔ hq hC
+
+/-- The densities of the first two glues: `9/25` of `ρ*` at `p = 2` and `16/25` at `p = 3`. -/
+theorem glue_density_two_three :
+    (((2 : ℝ) ^ 2 - 1) / (2 ^ 2 + 1)) ^ 2 = 9 / 25 ∧ (((3 : ℝ) ^ 2 - 1) / (3 ^ 2 + 1)) ^ 2 = 16 / 25 := by
+  constructor <;> norm_num
 
 end RH.RapidityFreeze
