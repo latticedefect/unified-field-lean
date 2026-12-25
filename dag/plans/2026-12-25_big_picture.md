@@ -2720,3 +2720,34 @@ are one form, at rank 8 in Lean.
   centred exactly when `Re ρ = ½` and coincide at `D = 2`: bookkeeping, by the file.
 * **`HornWick`.** Tom's mechanism (the jitterbug, the shedding of the photon, the horn) as one door with one open
   statement, `ShedIsWeil`; the identifications are marked as readings in the file.
+
+### 10.45 The afternoon's Yang–Mills commit and the geometric shift
+
+Read 2026-12-25, minutes after they were committed by other sessions (commit messages and heads of the module texts;
+names checked in the committed tree): `Dec25/SpectralWeight/{WilsonInfluence, DoublingDefect, PlaquetteDecay,
+SmallBoxTwo}`, `Dec25/FixedBox/{DefectLimit, SideGrowth}`, `Dec25/WeakCoupling/{BlockFlow, BlockGap, BondMove,
+SpaceDecimation, OneStep, BlockCheck}`, `Dec25/BareCoupling/GeometricShift.lean`.
+
+* **The proved range.** `wilson_infl` (the influence of Wilson's plaquette is about `β/2`, from the second and fourth
+  moments), `uniformGap_two_eighth`, `uniformGap_fourteenth`, `cross_ratio`, `trace_doubling`
+  (`(Tr Tⁿ)² ≤ e^θ Tr T^{2n}` with `θ` a polynomial in the side over `sⁿ`), `smallBox_fourteenth`,
+  `smallBox_two_eighth`, `plaquette_decay`.
+* **The fixed box.** `one_sub_boxDefect_le` (`1 − boxDefect ≤ exp(1000 L₀⁵) β^{−3/2}`), `tendsto_boxDefect`,
+  `log_le_of_small`. With 10.38's `fixed_box_fails` this is now a rate: the box of link 5 must grow at least like a
+  power of `log β`.
+* **The block flow.** `peak_wilson`, `peak_conv` (in four dimensions the two halves of a step cancel and what is left is
+  a gain), `mk_reaches`, `mk_infl`, `mk_uniformGapW`; `bondMove_le` (a geometric mean against an arithmetic mean, no
+  reflection positivity), `decimation`, `partW_le_mkStep`. The files' own headings: "this is the 4D lattice theory with
+  the blocked weight, not Wilson's theory at the coupling `β`"; "the one-sided bound of the Migdal–Kadanoff recursion,
+  on a partition function. It is not a bound of a gap."
+* **What is left.** `OneStepAbove β₀` (a hypothesis), `blockRateAbove_of_oneStep`, `uniformGap_weak_of_oneStep`;
+  `oneStep_vacuous` (it asks nothing for `β ≤ 1/14`); `not_oneStepAll_of_finiteMass` (asked at every step it is false
+  where the theory has a finite mass, itself a hypothesis `FiniteMass`).
+  *Reading.* Link 5 has moved from "one box" to "one doubling": a ratio on the side `L/2` with the blocked weight gives
+  a ratio on the side `L` before the step, with corrections whose product stays positive. That is the shape of the
+  step of this picture, a boost by a fixed factor of scale, and of `Motion.word_contraction` (10.42).
+* **The geometric shift.** `exp_neg_two_tension`, `em_nine_eighths`, `strong_four_thirds`, `casimir_eq_iff`,
+  `heatShift_eq`, `em_at_Z_shifted`. The commit's own account: with two loops, outside Lean, `1/α(0) = 136.3` against
+  `137.04` and `α_s(M_Z) = 0.111` against `0.118`; neither is within the measured error, the weak force has no prime,
+  the shift was found after the first comparison, and the step from Wilson's weight to the heat kernel was derived by
+  hand with no published value found for it.

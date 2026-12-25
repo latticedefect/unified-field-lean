@@ -492,6 +492,18 @@ this project proves is that they, gravity and gauge theory are statements about 
   (`uniformGap_iff_no_negPlane`, `hasRatio_iff_foldHorizon`). Nine separate inputs of the Yang–Mills gap programme are
   one statement about the Wilson theory with no lattice classes in it (`class_inputs_tfae`), and the open part of the
   chain is one statement that gives OpenAI's existence with a gap (`jointExistenceWithGap_of_chainOpen`).
+- **The four-dimensional gap on an explicit range, and the weak-coupling gap as one doubling of scale.** For every
+  SU(N) at `0 ≤ β ≤ 1/14`, and for SU(2) up to `1/8`, Wilson's lattice theory in four dimensions has a mass gap
+  uniform in the volume, the one-box inequality holds, and the correlation of two plaquettes decays at one rate at
+  every side (`uniformGap_fourteenth`, `uniformGap_two_eighth`, `smallBox_fourteenth`, `plaquette_decay`). On a fixed
+  box the defect tends to 1 as the coupling weakens, and a box that meets the criterion has `log β ≤ 1000 L₀⁵`
+  (`tendsto_boxDefect`, `log_le_of_small`). The block step of Migdal and Kadanoff is exact in one direction: moving
+  bonds does not lower the partition function, the decimation is an identity, so the fine lattice's partition function
+  is at most the coarse lattice's with the blocked weight (`bondMove_le`, `decimation`, `partW_le_mkStep`). From
+  Wilson's weight at every coupling the flow reaches the range where the gap is proved, so the blocked theory has a
+  uniform gap with no hypothesis (`mk_reaches`, `mk_uniformGapW`). What is left for Wilson's theory at weak coupling
+  is one statement about one doubling of scale, `OneStepAbove`, from which the gap follows
+  (`uniformGap_weak_of_oneStep`). It is not proved.
 - **Mass is the turning of the charged part round the Higgs value.** For SU(2) with a Higgs value at the angle `a` of
   the torus, the part of the field along the Higgs direction, the light, is unchanged, and the part across it, the
   `W`, turns by `2a` and has squared mass `4 sin² a` (`ad_cartan`, `massSq_eq`). The `W` is massless exactly at the
@@ -746,9 +758,14 @@ These are claims and conjectures. Each says what is already a theorem and what i
     down one loop from the Planck length with the Standard Model's coefficients these give `129 < 1/α(M_Z) < 130.1`
     and `0.100 < α_s(M_Z) < 0.110` (`em_at_Z`, `strong_at_Z`); and no increasing rule on the numbers of closed walks at
     one length can give the two couplings (`no_walk_rule`). It does not fit: the measured values are 127.95 and 0.118,
-    outside both intervals, and the weak force is given by no prime. Claim, with that misfit on the table: the forces
-    sit at the first primes, and the corrections that the January 2026 derivation read as vacuum loops are the
-    running from the lattice down.
+    outside both intervals, and the weak force is given by no prime. The two numbers are the origin document's own:
+    at the prime 2 the share of a wave that crosses the step is `8/9`, so `1/α = 4π / log(9/8)`, its impedance
+    mismatch, and at the prime 3 it is `3/4`, where `(N + 1)²/(4N)` equals the Casimir of the quark exactly at `N = 3`
+    (`exp_neg_two_tension`, `em_nine_eighths`, `strong_four_thirds`, `casimir_eq_iff`). With the shift that the curved
+    group SU(2) puts on the photon, `125.7 < 1/α(M_Z) < 126.9` (`heatShift_eq`, `em_at_Z_shifted`): still outside the
+    measured value, on the other side, and the shift was found after the first comparison. Claim, with that misfit
+    on the table: the forces sit at the first primes, and the corrections that the January 2026 derivation read as
+    vacuum loops are the running from the lattice down.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.
@@ -1017,7 +1034,9 @@ Further results, by subject:
 
 Each is a named Lean statement, not yet a theorem.
 
-- The mass gap of four-dimensional Yang–Mills at weak coupling (`RH.OneBox.SmallBox` at OpenAI's coupling).
+- The mass gap of four-dimensional Yang–Mills at weak coupling (`RH.OneBox.SmallBox` at OpenAI's coupling). It is
+  proved for `β ≤ 1/14`; beyond that it follows from one named statement about one doubling of scale along the block
+  flow, `OneStepAbove`.
 - The same gap from the gauge theory's side: that the cost of a centre vortex falls with the area of its cross-section
   (`VortexArea`), which gives the area law for Wilson loops, and with the no-flux half (`NoFluxDecay`) the gap. At
   strong coupling the area law is now a theorem for every SU(N) (`vortexArea_box`, `wilson_area_strong_su`); weak
