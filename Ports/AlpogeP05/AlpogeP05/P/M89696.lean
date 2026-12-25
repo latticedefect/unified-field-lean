@@ -8,6 +8,7 @@ public import AlpogeP05.P.M99404  -- PORT: their `P.M99404`
 public import AlpogeP05.P.M53872  -- PORT: their `P.M53872`
 public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (Ports/AlpogeZeros/AlpogeZeros/PortShim.lean, imported, not copied)
 public import AlpogeP05.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeP05/Backport/Convert.lean)
+public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
 
 @[expose] public section
 

@@ -157,6 +157,10 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   (`decimation_sign`), and a wrapped plane goes to a wrapped plane, so at every `β ≥ 0` Wilson's `wordZ` on the side `2^k m` is at most the blocked theory's
   with the same plane on the side `m` (`wordZ_le_mkIter`). An upper bound with the plane beside the one without it (`wilson_le_mkIter`); the flux is a ratio, so
   no area law follows from the two.
+- The blocked theory confines from every coupling (2026-12-25, `WeakCoupling/{BlockedArea, BlockedCharges}.lean`): for every `β ≥ 0` and `0 < y < 1`, after enough
+  block steps, on every side `L` the flux through a wrapped plane costs `y^{L²}` (`blocked_flux_area`) and two static charges a distance `R` apart average to at
+  most `y^{min(R, L−R)·L}` (`blocked_charges`). This is the theory with the blocked weight; the comparison with Wilson's theory at `β` is the open step, as for the
+  gap (`mk_uniformGapW`).
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 

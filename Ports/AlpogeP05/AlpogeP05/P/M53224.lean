@@ -8,6 +8,7 @@ public import AlpogeP05.P.M84580  -- PORT: their `P.M84580`
 public import AlpogeP05.P.M40987  -- PORT: their `P.M40987`
 import AlpogeP05.P.M19805  -- PORT: their `P.M19805`
 public import AlpogeP05.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeP05/Backport/Convert.lean)
+public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
 
 @[expose] public section
 

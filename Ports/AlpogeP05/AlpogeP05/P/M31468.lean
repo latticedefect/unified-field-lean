@@ -6,6 +6,7 @@ module
 public import AlpogeP05.P.M15260  -- PORT: their `P.M15260`
 public import Mathlib.NumberTheory.NumberField.Discriminant.Basic
 public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (Ports/AlpogeZeros/AlpogeZeros/PortShim.lean, imported, not copied)
+public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
 
 @[expose] public section
 

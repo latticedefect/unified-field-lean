@@ -6,6 +6,7 @@ import AlpogeP05.P.M99558  -- PORT: their `P.M99558`
 import AlpogeP05.P.M61670  -- PORT: their `P.M61670`
 import AlpogeP05.P.M07370  -- PORT: their `P.M07370`
 import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (Ports/AlpogeZeros/AlpogeZeros/PortShim.lean, imported, not copied)
+import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
 
 namespace AlpogeP05  -- PORT: every name of this file is under `AlpogeP05` (the release codes are Ports/AlpogeZeros's too)
 

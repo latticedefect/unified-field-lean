@@ -6,6 +6,7 @@ module
 
 public import AlpogeP05.P.M85615  -- PORT: their `P.M85615`
 public import AlpogeP05.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeP05/Backport/Convert.lean)
+public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
 
 @[expose] public section
 
@@ -43,7 +44,8 @@ theorem w017784 {ι : Type} (𝒰 : Ultrafilter ι) {L : Set v297605} (hL : IsCo
     (by rw [Ultrafilter.coe_map, le_principal_iff, Filter.mem_map]; exact Eventually.of_forall fun i => (h i).2.2.2)
   have w752278 : ∀ δ > 0, ∀ᶠ i in (𝒰 : Filter ι), w623087 δ K (w881715 i) ∧ w623087 δ (w881715 i) K := fun δ hδ => by
     filter_upwards [Metric.tendsto_nhds.1 (show Tendsto C 𝒰 (𝓝 K) from hlim) δ hδ] with i hi
-    rw [NonemptyCompacts.dist_eq] at hi
+    -- PORT: their `TopologicalSpace.NonemptyCompacts.dist_eq` is our `Metric.NonemptyCompacts.dist_eq`
+    rw [Metric.NonemptyCompacts.dist_eq] at hi
     have hfin := Metric.hausdorffEDist_ne_top_of_nonempty_of_bounded (C i).nonempty K.nonempty
       (C i).isCompact.isBounded K.isCompact.isBounded
     refine ⟨fun p hp => ?_, fun p hp => ?_⟩
@@ -70,7 +72,8 @@ private theorem w727381 {K : Set v297605} (w713276 : K.Nonempty) : ∃ (S : Set 
     S.Finite ∧ S ⊆ K ∧ c ∈ convexHull ℝ S ∧ 0 < r ∧
       ∀ p ∈ K, ∀ q ∈ K, ∀ t : ℝ, ‖t • (p - q)‖ < r → t • (p - q) + c ∈ convexHull ℝ S := by
   obtain ⟨S, hSK, w477261, hind⟩ := exists_affineIndependent ℝ v297605 K
-  have hfin : S.Finite := (finiteDimensional_iff_setFinite ℝ hind).1 inferInstance
+  -- PORT: their `finiteDimensional_iff_setFinite` (2026-09) is newer than our pin; ours is `finite_set_of_fin_dim_affineIndependent`
+  have hfin : S.Finite := finite_set_of_fin_dim_affineIndependent ℝ hind
   have hS : S.Nonempty := by
     rw [← affineSpan_nonempty ℝ, w477261, affineSpan_nonempty]
     exact w713276

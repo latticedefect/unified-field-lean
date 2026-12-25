@@ -6,6 +6,7 @@ module
 
 public import AlpogeP05.P.M37323  -- PORT: their `P.M37323`
 import AlpogeP05.P.M88747  -- PORT: their `P.M88747`
+public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
 
 @[expose] public section
 

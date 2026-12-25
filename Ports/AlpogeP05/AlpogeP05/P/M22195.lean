@@ -9,6 +9,7 @@ import AlpogeP05.P.M69696  -- PORT: their `P.M69696`
 import AlpogeP05.P.M11041  -- PORT: their `P.M11041`
 import AlpogeP05.P.M07773  -- PORT: their `P.M07773`
 import AlpogeP05.P.M08401  -- PORT: their `P.M08401`
+public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
 
 @[expose] public section
 

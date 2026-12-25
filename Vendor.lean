@@ -13467,6 +13467,7 @@ import Vendor.Whole.Dec25.MagneticPath.MagneticGap
 import Vendor.Whole.Dec25.MagneticPath.RatioPath
 import Vendor.Whole.Dec25.MagneticPath.SplitStep
 import Vendor.Whole.Dec25.MagneticPath.WeightedSwap
+import Vendor.Whole.Dec25.BoostCyclotomic.BoostCyclotomic
 import Vendor.Whole.Dec25.PatchGap.PatchCriterion
 import Vendor.Whole.Dec25.PatchGap.HeatL2
 import Vendor.Whole.Dec25.PatchGap.PatchDecay
@@ -13694,6 +13695,7 @@ import Vendor.Whole.Dec25.ToricCode.SheetRoot
 import Vendor.Whole.Dec25.ToricCode.SheetTension
 import Vendor.Whole.Dec25.ToricCode.SlabDoubling
 import Vendor.Whole.Dec25.ToricCode.SlabFlux
+import Vendor.Whole.Dec25.ToricCode.SpanSheets
 import Vendor.Whole.Dec25.ToricCode.TensorPlanes
 import Vendor.Whole.Dec25.ToricCode.TensorSquare
 import Vendor.Whole.Dec25.ToricCode.TwistArea
@@ -13739,6 +13741,8 @@ import Vendor.Whole.Dec25.WaveEdge.RealPoint
 import Vendor.Whole.Dec25.WeakCoupling.BlockCheck
 import Vendor.Whole.Dec25.WeakCoupling.BlockFlow
 import Vendor.Whole.Dec25.WeakCoupling.BlockGap
+import Vendor.Whole.Dec25.WeakCoupling.BlockedArea
+import Vendor.Whole.Dec25.WeakCoupling.BlockedCharges
 import Vendor.Whole.Dec25.WeakCoupling.BondMove
 import Vendor.Whole.Dec25.WeakCoupling.FiniteSize
 import Vendor.Whole.Dec25.WeakCoupling.GeomMean

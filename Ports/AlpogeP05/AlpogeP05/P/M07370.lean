@@ -12,6 +12,7 @@ public import AlpogeP05.P.M07202  -- PORT: their `P.M07202`
 public import AlpogeP05.P.M46456  -- PORT: their `P.M46456`
 public import AlpogeP05.P.M93477  -- PORT: their `P.M93477`
 public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (Ports/AlpogeZeros/AlpogeZeros/PortShim.lean, imported, not copied)
+public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
 
 @[expose] public section
 

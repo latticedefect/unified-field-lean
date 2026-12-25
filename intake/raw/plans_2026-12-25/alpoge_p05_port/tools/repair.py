@@ -40,6 +40,11 @@ SHIMS = [
     (['of_tendsto_charFun', 'tendstoInDistribution_iff_tendsto_charFun', 'tendsto_charFun'],
      'AlpogeP05.Backport.LevyConvergence',
      '-- PORT: lemmas of Mathlib newer than our pin (AlpogeP05/Backport/LevyConvergence.lean)'),
+    # their pin's `attribute [gcongr high] Nat.pow_le_pow_right` (Mathlib/Tactic/GCongr.lean at d13f23b7): without it our
+    # `gcongr` leaves `1 ≤ 2` beside `2 ^ m ≤ 2 ^ n` in `ℕ` (P.M76094, M44042, M29154, M60497, M92213, M92676, M44782;
+    # tested on P.M60497, whose two such sites it closes with no other change)
+    (['gcongr'], 'AlpogeP05.Backport.GCongr',
+     "-- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)"),
 ]
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
@@ -349,6 +354,10 @@ EDITS += [
      'the image of a probability measure is not found by instance search at our pin (as in P/M78890)'),
     ('P/M44782.lean', '(by gcongr; exact hκ κ)', '(by gcongr <;> first | exact hκ κ | norm_num)',
      'our `gcongr` leaves the side goal `1 ≤ 2` (first) beside the main goal'),
+    ('P/M41162.lean', 'rw [NonemptyCompacts.dist_eq] at hi', 'rw [Metric.NonemptyCompacts.dist_eq] at hi',
+     'their `TopologicalSpace.NonemptyCompacts.dist_eq` is our `Metric.NonemptyCompacts.dist_eq`'),
+    ('P/M41162.lean', '(finiteDimensional_iff_setFinite ℝ hind).1 inferInstance', 'finite_set_of_fin_dim_affineIndependent ℝ hind',
+     'their `finiteDimensional_iff_setFinite` (2026-09) is newer than our pin; ours is `finite_set_of_fin_dim_affineIndependent`'),
 ]
 
 
