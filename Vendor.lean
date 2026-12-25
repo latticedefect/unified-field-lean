@@ -13311,7 +13311,9 @@ import Vendor.Whole.Dec25.AmplituhedronABL.MasterAssembly
 import Vendor.Whole.Dec25.AmplituhedronABL.PluckerRelation
 import Vendor.Whole.Dec25.AmplituhedronABL.WhatItStates
 import Vendor.Whole.Dec25.BareCoupling.BareCoupling
+import Vendor.Whole.Dec25.BareCoupling.ColourExchange
 import Vendor.Whole.Dec25.BareCoupling.GeometricShift
+import Vendor.Whole.Dec25.BareCoupling.JitterStep
 import Vendor.Whole.Dec25.BareCoupling.WalkCounts
 import Vendor.Whole.Dec25.CircleBox.CircleTrace
 import Vendor.Whole.Dec25.CircleBox.LinkReflection
