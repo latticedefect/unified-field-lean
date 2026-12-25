@@ -28,8 +28,10 @@ What is proved here.
 * `order_curveL_eq_rank`, **`rank_density_curve_entire`**: under `RH.BsdRank.WeakBSD`, the order of `curveL E` at `1` is the rank of
   `E(ℚ)`, and the residue is `−rank E(ℚ)`.
 
-What is not here. `WeakBSD` is still a hypothesis of the last two: it is the rest of OpenAI's rank proof (`OAI.NumberTheory.BSD.WeakBSD`),
-whose cone is being compiled.
+`WeakBSD` is proved (2026-12-25): OpenAI's `OAI.NumberTheory.BSD.WeakBSD`, its whole cone of 14,697 modules compiled, is
+`RH.DensityFunctional.weakBSD_rat` in `WeakBSDProof.lean`. It is a hypothesis of the last two only because this file comes first in the
+imports; `order_curveL_eq_finrank` and `rank_density_curve_unconditional` there are the two without it, and `WeakBSDApplied.lean` has
+what follows (`L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite, the Riemann hypothesis for `L(E, s)`, the parity of the rank).
 -/
 
 set_option autoImplicit false

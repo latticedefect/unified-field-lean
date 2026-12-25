@@ -32,10 +32,10 @@ infinity, and the primes whose factor is not of this shape.
   angle − 1)`.
 
 What is a reading and what is not. The light cone at every prime is a hypothesis of the wave theorems, as in `HohenbergKohn.lean`.
-`WeakBSD` is a hypothesis of the elliptic curve theorems; it is proved in OpenAI's Lean, not in this tree. Not here: a `Presentation` for an
-elliptic curve. It asks for Hasse's bound at the good primes and for the product of Mathlib's `WeierstrassCurve.LSeries` over the primes as an
-analytic statement, with the bad primes in `G`; I did not find either in the tree (searched `LSeries` and `eulerProduct` in
-`Vendor/Whole/Dec20/BsdRank`, `Vendor/Whole/Dec19/MordellWeil` and `Ports/OpenaiErh/OAI/NumberTheory/BSD`). Not here either: that the order of a
+`WeakBSD` is a hypothesis of the elliptic curve theorems here. It is proved in this tree since 2026-12-25 (`RH.DensityFunctional.weakBSD_rat`,
+`WeakBSDProof.lean`), and `rank_eq_residue_unconditional`, `rank_density_unconditional` (`WeakBSDApplied.lean`) are the two without it. A
+`Presentation` for an elliptic curve, written after this file, is `exists_presentation` in `EllipticPresentation.lean`, with Mathlib's
+`L`-series as the product of the local factors in `EulerLSeries.lean`. Not here either: that the order of a
 wave at the centre is odd, and Tom's measured law with the first moment alone, whose residue differs by the pole of the squares.
 -/
 

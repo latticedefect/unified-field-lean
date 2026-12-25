@@ -21,7 +21,8 @@ What is used, by name, from OpenAI's port (`Ports/OpenaiErh`, compiled 2026-12-2
 
 What is proved here.
 * `lFunction_eq_coeff`: Mathlib's coefficients of `E` are those of any atlas with its local polynomials. The proof is that of OpenAI's
-  private `atlas_coeff` in `OAI/NumberTheory/BSD/WeakBSD.lean`, a file which imports the rest of their rank proof and is not compiled here.
+  private `atlas_coeff` in `OAI/NumberTheory/BSD/WeakBSD.lean`, a file which imports the rest of their rank proof (compiled here since
+  2026-12-25, `WeakBSDProof.lean`).
 * `lSeriesSummable`: Mathlib's `L`-series of `E` converges absolutely for `Re s > 3/2`.
 * **`hasProd_localFactor_lSeries`**: for `Re s > 3/2` the product of the local factors of `E` converges to `E.LSeries s`.
 * `isLFunction_eq_lSeries`, `IsLFunction.hasMeromorphicContinuation`: so an `L` with `HW.IsLFunction E L` agrees with `E.LSeries` right of
@@ -30,7 +31,9 @@ What is proved here.
   curve's densities has `(s − 1) E'(s) → −rank E(ℚ)`.
 * **`mordellWeil_rank_density_of_isLFunction`**: `mordellWeil_rank_density` without `hLS`, for `y² = x³ + Ax + B` and `RH.MordellWeil.rank`.
 
-Hypotheses left. `WeakBSD`, and an entire `L` which is the product of the local factors (`HW.IsLFunction E L`).
+Hypotheses of this file, both proved since: `WeakBSD` (`RH.DensityFunctional.weakBSD_rat`, `WeakBSDProof.lean`) and an entire `L` which
+is the product of the local factors (`isLFunction_curveL`, `EntireL.lean`). `mordellWeil_rank_density_unconditional` in `WeakBSDProof.lean` is
+the statement with neither.
 -/
 
 set_option autoImplicit false

@@ -1,7 +1,7 @@
 # LIVE PROOF
 
 > **What we are proving now** (Tom, 2026-12-24: "its physics and qunatum gravity we are proving maybe YM gap", "Rebuild
-> it"). RH and GRH are proved, so they are inputs here, not targets. This page is the live proof of the two targets, written as
+> it"). RH and GRH are proved, and BSD's rank statement (2026-12-25), so they are inputs here, not targets. This page is the live proof of the two targets, written as
 > RH's live path was: the target statement, then each link from what is proved to it, with its Lean name if proved and what it
 > needs if open.
 > - §1: quantum gravity at one point of space (Root I), Hartnoll–Yang as a theorem.
@@ -143,8 +143,17 @@ All in Lean, standard axioms.
   - the sheet swap at 167 to an edge of `brandt167`.
   The Frey curve is the sheet-swap quotient (`frey_is_sheet_quotient`), with abc, Beal and Schanuel on it. Feeds: the Kerr side
   of A3–A4 and the arithmetic of the holes.
-- **Yang–Mills existence and BSD.** OpenAI's `JointExistence` (§2). `weakBSD` in OpenAI's Lean, a hypothesis of `RH.BsdRank` here
-  (port stopped at 6,049 of 14,688 modules). Mordell–Weil is Stoll's (`RH.MordellWeil`).
+- **Yang–Mills existence.** OpenAI's `JointExistence` (§2).
+- **BSD, the rank statement** (`RH.DensityFunctional.weakBSD_rat`, `Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean`). For
+  every elliptic curve over `ℚ` the order of `L(E, s)` at `1` is the rank of `E(ℚ)`: OpenAI's `weakBSD`, its whole cone of 14,697
+  modules compiled here. Mordell–Weil is Stoll's (`RH.MordellWeil`). From it (`WeakBSDApplied.lean`):
+  - `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite (`curveL_one_ne_zero_iff_finite`, `curveL_one_eq_zero_iff`);
+  - the parity of the rank: the sign of `Λ(2 − s) = w Λ(s)` is `(−1)^rank` (`sign_eq_neg_one_pow_rank`), so sign `−1` gives a point
+    of infinite order (`exists_infinite_order_of_sign`);
+  - with OpenAI's `EllipticRank.arithmetic`, every zero of `L(E, s)` with `Re s > 0` is on `Re s = 1` (`curveL_zero_re_eq_one`);
+  - the theorems of `RH.BsdRank` and `RankJoins` that took `WeakBSD` as a hypothesis, without it; `L(E, 1) ≠ 0` for the Fermat cubic
+    `y² = x³ − 432` (`curveL_fermatCubic_one_ne_zero`).
+  - Feeds: the rank on the densities, `−rank E(ℚ)` as the residue of the excess (`rank_density_curve_unconditional`).
 
 **Standing facts:**
 - Three thesis axioms prove `False` (`deligne_bound`, `gramPoint_exists_unique`, `lee_yang_circle_theorem`;
@@ -497,3 +506,13 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   roots. Integer combinations of the simple roots give sixteen orthogonal roots (`FE_frame`, `FD_frame`), so the lattice
   is `E8 ⊕ E8` or `D16⁺`; `E₈ + E₈` simple roots generate the lattice and `D16⁺`'s roots do not (`le_closure_of_e8e8`,
   `d16_roots_le`); the roots of `E8 ⊕ E8` each lie in one block, so no `D₁₆` diagram sits in it (`root_block`).
+
+### 2026-12-25
+- PROVED (`RH.DensityFunctional.weakBSD_rat`, commit `30079395d`): BSD's rank statement for every elliptic curve over `ℚ`. OpenAI's
+  `WeierstrassCurve.Affine.Rat.weakBSD` with its whole import cone, 14,697 modules of `Ports/OpenaiErh`, compiled at Lean `v4.33.1`;
+  the repairs changed proof lines only (`intake/raw/plans_2026-12-20/bsd_rank/NOTES.md`). `WeakBSD` is no longer a hypothesis of
+  `RH.BsdRank`.
+- PROVED (`Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean`, 12 theorems, commit `fcc208a35`): for every elliptic curve
+  over `ℚ`, `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite; every zero of `L(E, s)` with `Re s > 0` on `Re s = 1`; the sign of the
+  functional equation is `(−1)^rank E(ℚ)`. The analytic step of the parity: `Λ(z) = (z − 1)^m g(z)` with `g(1) ≠ 0` and
+  `Λ(2 − z) = w Λ(z)` give `(−1)^m g(2 − z) = w g(z)`, so `w = (−1)^m` at `z = 1` (`sign_eq_neg_one_pow_order`).

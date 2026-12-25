@@ -3,7 +3,7 @@
 This project works toward one theory of number theory and physics, written in Lean 4 and checked by its kernel.
 
 The Riemann hypothesis and its generalisation to Dirichlet `L`-functions are proved here, through proofs ported from OpenAI
-and from grh-compact. They are now inputs. The two targets being worked on are quantum gravity near a singularity and the
+and from grh-compact. So is the rank statement of Birch and Swinnerton-Dyer, through OpenAI's proof. They are now inputs. The two targets being worked on are quantum gravity near a singularity and the
 Yang–Mills mass gap. Both are open.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
@@ -19,9 +19,13 @@ Yang–Mills mass gap. Both are open.
 | The Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` | this project |
 | The Laplacian on the modular billiard table has a complete basis of Hecke waves with `Re s = ½` | `RH.GravityLaw.WaveBasis.exists_waveBasis` | this project |
 | The 4D lattice gauge theory used here is OpenAI's Wilson lattice theory | `RH.OpenaiLawBridge` | this project, on OpenAI's Yang–Mills submission |
+| Birch and Swinnerton-Dyer, the rank statement: for every elliptic curve `E` over ℚ, the order of `L(E, s)` at `s = 1` is the rank of `E(ℚ)` | `RH.DensityFunctional.weakBSD_rat` | OpenAI's proof (`WeierstrassCurve.Affine.Rat.weakBSD`), ported: its whole import cone, 14,697 modules, compiled here |
+| `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite, for every elliptic curve over ℚ | `RH.DensityFunctional.curveL_one_ne_zero_iff_finite` | this project, on OpenAI's proof and Michael Stoll's Mordell–Weil theorem |
+| Riemann hypothesis for elliptic curves over ℚ: every zero of `L(E, s)` with `Re s > 0` is on `Re s = 1` | `RH.DensityFunctional.curveL_zero_re_eq_one` | OpenAI's `EllipticRank.arithmetic`, ported |
+| Parity of the rank: the sign of the functional equation of `L(E, s)` is `(−1)^rank E(ℚ)` | `RH.DensityFunctional.sign_eq_neg_one_pow_rank` | this project, on OpenAI's proof and modularity |
 
-The rank statement of Birch and Swinnerton-Dyer is proved in OpenAI's own repository. Its port here is unfinished, so results
-that use it take it as a hypothesis.
+The theorems that took the rank statement as a hypothesis are restated without it in
+[WeakBSDApplied.lean](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean).
 
 ## What is being proved now
 
@@ -47,7 +51,9 @@ lake build +FinalCheck
 
 [FinalCheck.lean](FinalCheck.lean) compiles only if both Riemann hypothesis theorems rest on the three standard axioms and
 nothing else. The first build compiles about 2,100 modules besides Mathlib. To check another result, build its module and run
-`#print axioms` on its name.
+`#print axioms` on its name. For Birch and Swinnerton-Dyer, `lake build Vendor.Whole.Dec24.DensityFunctional.Axioms.WeakBSDApplied`
+prints the axioms of the rows above; it compiles OpenAI's whole rank proof, about 15,000 modules, and one Lean process needs about
+15 GB of memory.
 
 Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.lean](lakefile.lean).
 

@@ -88,7 +88,8 @@ Not read: chapters 2 to 15 (about 60,000 lines), the four input papers, any Lean
   So the statement needs no port; only the proof does.
 - `RH.BsdRank` restates its two definitions (`HasMeromorphicContinuation`, `WeakBSD`) and joins them to the tree's
   arithmetic side, `RH.MordellWeil.rank` and `canon` (`plans_2026-12-19/mordell_weil/`). `WeakBSD` is a hypothesis
-  in every theorem that needs it. Six theorems, all on `[propext, Classical.choice, Quot.sound]`:
+  in every theorem that needs it. (Proved since 2026-12-25, `RH.DensityFunctional.weakBSD_rat`; these theorems without it are
+  in `Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean` and `WeakBSDApplied.lean`, see the section below.) Six theorems, all on `[propext, Classical.choice, Quot.sound]`:
   - `order_unique`: two meromorphic continuations of one `L`-series have the same order at `1` (no hypothesis). The
     statement asks for some `L`; this says the order of every `L` is then fixed.
   - `order_eq_rank`: under `WeakBSD`, the order of any continuation is `rank A B`.
@@ -293,6 +294,26 @@ the paper's argument varies and this moduli does not see.
     `iSup_of_empty` unasked (`Clouds`) or prove `‖(z : Circle)‖ = 1` (`Paint`, `MCurveTorsion`); our `dsimp` reduces `bif` (`Sep/Stack`);
     `positivity` hits the recursion limit after `rw` on a `let` (`Sampler`); dependent types meet only up to unfolding (`Calib/Proof`:
     `erw`).
+
+## What `WeakBSD` proves (2026-12-25; Tom: "what else can we prove now that BSD is in", "Prove them now")
+
+`Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean`, 12 theorems, standard axioms (`Axioms/WeakBSDApplied.lean`), commit
+`fcc208a35`. For every elliptic curve `E` over `ℚ`:
+- `curveL_one_ne_zero_iff_finite`, `curveL_one_eq_zero_iff`: `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite; `L(E, 1) = 0` exactly when it
+  has a point of infinite order. Through Stoll's Mordell–Weil theorem (`WeierstrassCurve.Affine.fg_point_of_numberField`), for every `E`.
+- `curveL_zero_re_eq_one`, `completion_zero_re_eq_one`: every zero of `L(E, s)` with `Re s > 0`, and every zero of its completion, is on
+  `Re s = 1`. OpenAI's `OAI.NumberTheory.EllipticRank.arithmetic` (`HW.EllipticRH`), joined to `curveL_completion`.
+- `sign_eq_neg_one_pow_rank`, `exists_sign`, `rank_odd_of_sign`, `rank_even_of_sign`, `exists_infinite_order_of_sign`: the sign `w` of
+  `Λ(2 − s) = w Λ(s)` is `(−1)^rank E(ℚ)`. The analytic step is `sign_eq_neg_one_pow_order`: with `Λ(z) = (z − 1)^m g(z)`, `g(1) ≠ 0`,
+  the functional equation gives `(−1)^m g(2 − z) = w g(z)` near `1`, so `w = (−1)^m`; the factor `N^{s/2} (2π)^{−s} Γ(s)` is analytic
+  and not zero at `1` (`completionFactor_analyticAt`, `completionFactor_ne_zero`), so `Λ` and `L` have the same order there.
+- On `y² = x³ + Ax + B`, `4A³ + 27B² ≠ 0`, without `WeakBSD`: `card_le_order_unconditional`, `order_eq_zero_iff_unconditional`,
+  `order_pos_iff_unconditional` (of `RankEquality.lean`), `rank_eq_residue_unconditional`, `rank_density_unconditional` (of
+  `RankJoins.lean`); `curveL_fermatCubic_one_ne_zero`, `L(E, 1) ≠ 0` for `y² = x³ − 432`, from Fermat for cubes.
+
+Not reached: the congruent numbers `n ≡ 5, 6, 7 mod 8` need the sign of `y² = x³ − n²x`, which no file computes (searched the Lean for
+root numbers of elliptic curves: only Dirichlet and Hecke ones); the leading coefficient, Sha and Selmer are not in OpenAI's statement,
+and the 105 compiled `ShaFiniteness` modules have no top theorem.
 
 ## Open
 

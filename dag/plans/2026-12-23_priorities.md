@@ -100,8 +100,8 @@ The counts are Lean folders / notes that name the idea.
     - the Fourier expansion of `E(z, s)`;
     - Selberg's trace formula, now `TraceData` hypotheses;
     - Fredholm determinants for Mayer's identity `det(1 − L_s²) = Z(s)`.
-12. **Finish the `WeakBSD` port.** It stopped at 6,049 of 14,688 modules. Finishing it moves BSD's rank statement from hypothesis to
-    theorem in the tree; the build is large.
+12. **Finish the `WeakBSD` port.** Done 2026-12-25: all 14,697 modules built, and BSD's rank statement is a theorem in the tree
+    (`RH.DensityFunctional.weakBSD_rat`, `Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean`).
 13. **The Gauss–Kuzmin contraction of `L₁`**, the bounce chain's mass gap. Find a constant with a short proof in the literature
     before starting.
 14. **The CM multipliers as fundamental units** (Mathlib's `Pell.IsFundamental`). Small, but of low value.

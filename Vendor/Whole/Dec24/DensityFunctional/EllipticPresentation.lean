@@ -35,7 +35,9 @@ What is proved here.
 What is not here. That Mathlib's `WeierstrassCurve.LSeries` is the product of its local factors right of `3/2`, which
 `mordellWeil_rank_density` takes as the hypothesis `hLS`: it is proved in `EulerLSeries.lean` (`hasProd_localFactor_lSeries`), where the
 theorem is restated without `hLS` (`mordellWeil_rank_density_of_isLFunction`). An `L` with `IsLFunction E L` is the continuation of the
-Euler product; its existence is OpenAI's `BSD.RADCOM.main`, not compiled here, so it is a hypothesis throughout.
+Euler product; it exists, `isLFunction_curveL` (`EntireL.lean`, from OpenAI's modularity), and `WeakBSD` is proved
+(`RH.DensityFunctional.weakBSD_rat`, `WeakBSDProof.lean`), so `mordellWeil_rank_density_unconditional` there is the statement with no
+hypothesis.
 -/
 
 set_option autoImplicit false
