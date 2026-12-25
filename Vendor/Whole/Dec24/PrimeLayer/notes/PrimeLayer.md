@@ -1,14 +1,15 @@
 # PrimeLayer: notes
 
 Files: `PrimeLayer.lean`, `TwoClocks.lean`, `DecayCone.lean`, `WaveClocks.lean`, `DeepLayers.lean`, `LayerLadder.lean`, `WaveSeam.lean`,
-`SeamSign.lean`, `SeamAsymp.lean`, `Axioms/{PrimeLayer, TwoClocks, DecayCone, WaveClocks, DeepLayers, LayerLadder, WaveSeam, SeamSign,
-SeamAsymp}.lean`. Namespace `RH.PrimeLayer`. 225 theorems, every one on `[propext, Classical.choice, Quot.sound]`, no `sorry`, written by hand on 2026-12-24.
+`SeamSign.lean`, `SeamAsymp.lean`, `SatoTate.lean`, `Axioms/{PrimeLayer, TwoClocks, DecayCone, WaveClocks, DeepLayers, LayerLadder, WaveSeam,
+SeamSign, SeamAsymp, SatoTate}.lean`. Namespace `RH.PrimeLayer`. 268 theorems, every one on `[propext, Classical.choice, Quot.sound]`, no `sorry`, written by hand on 2026-12-24.
 
 Tom, 2026-12-24: "if tis a phi box and the layers are kumanto drilling then yes", "my shit is primes blackhokles, geometric tesnors and
 codes", "Prove the two log p clocks are one, building on CoverClock without editing it", "mayb ethe decay", "or the light cone stuff",
 "with a zero's boost (Re ρ − ½) log x", "go for it all fo it shoot for the star", "don't we have hartnofl balckholes end of time or
 turok", "keep chasing the zeros at sigma below 1", "its going to depend on the dimension the frobius is it breathing", "and the layers
-create holomophoric", "and you go up and glue up the ladder", "now do the wave's mirror and its seam", "now prove the matching lower bound at the seam".
+create holomophoric", "and you go up and glue up the ladder", "now do the wave's mirror and its seam", "now prove the matching lower bound at the seam", "now do the other moments, the Sato–Tate law", "just make sure you serach what esle in
+ther and wired up".
 
 ## In plain words
 
@@ -108,6 +109,20 @@ the square root of the inner horizon over the outer, `1/√p` (`shrink`).
    * **The vacuum's deep layers are `−½ log(2σ − 1)` plus a bounded amount**: their factor blows up like the inverse square root.
    * **The two cancel:** the wave's deep layers plus the vacuum's stay bounded at the seam.
 
+14. **The Sato–Tate law.** Each prime has an angle `θ_p` in `[0, π]` with `λ_p/√p = 2 cos θ_p`. The law says the angles are spread over
+   `[0, π]` like `(2/π) sin²θ`: every continuous observable `g` has mean `∫ g(θ) (2/π) sin²θ dθ` over the primes, weighted by `p^{−σ}` as
+   `σ → 1⁺`.
+   * **The characters are the wave's own coefficients.** `χ_k(θ_p)`, the trace of the `k`-th symmetric power, is the wave's coefficient at
+     `p^k`: Hecke's recursion is the characters' recursion.
+   * **The law is its moments.** It is the same statement as: for every `k ≥ 1` the mean of `χ_k(θ_p)` is `0`. One way is Weyl's
+     orthogonality (in the tree); the other is Weierstrass, since polynomials in `cos θ` are combinations of the `χ_k`.
+   * **Moments 0 and 2 are proved**, so the law holds for every observable of the form `a + b cos 2θ`.
+   * **The first moment is the edge.** The wave's first layer `Σ_p (λ_p/√p) p^{−u}` stays bounded as `u → 1⁺` exactly when the wave does not
+     vanish at the real point `w = 3/2` of the edge of its strip; if it vanishes there the first layer runs off to `−∞`. So if
+     `Λ(3/2) ≠ 0` the mean of `cos θ_p` is `0`.
+   * **Under the law the second layer is the only one with a mean:** the mean of `2 cos kθ_p`, the trace of layer `k`, is `−1` for `k = 2`
+     and `0` for every other `k`.
+
 ## The theorems
 
 | File | What it proves |
@@ -121,6 +136,7 @@ the square root of the inner horizon over the outer, `1/√p` (`shrink`).
 | `WaveSeam` | `ConeRoots`, `cone_roots`; `waveDeep`, `differentiableAt_waveTerm`, `waveDeep_differentiable`, `waveFirst_summable`, `wave_L_layers`, `wave_layers`; `firstWave`, `firstWave_zero_iff`, `firstWave_eq`, `firstWave_differentiable`; `wave_live_right`, `wave_live_left`, `waveMirrorDeep_differentiable`, `wave_centre`; door: `tpow_roots`, `norm_satakeVM_cone`, `satakeVM_sum_split`, `WaveFirstLayerSum`, `wavePrimeSum_of_firstLayer`, `wave_zeros_on_seam_of_firstLayer`; capstone `wave_seam` |
 | `SeamSign` | `exp_le_inv_one_sub`, `rankinFactor`, `rankin_den_pos`, `exp_le_rankin_factor`, `one_le_rankin_factor`, `inv_one_sub_le_exp`, `prod_le_of_hasProd_real`, `hasProd_le_real`; `cpow_prime_real`, `rpow_prime_le_half`, `sq_rpow_prime_le`, `primeSq`, `primeCube`; `vacuum_deep_tendsto_atTop`; `rankin_first_layer_le`, `log_zeta_le`, `tendsto_sub_mul_norm_zeta`; `coneCoeff`, `coneCoeff_sq_le`, `wave_second_layer_tendsto`; `roots_sq`, `norm_log_cubic`, `norm_wave_term_sub`, `norm_waveDeep_sub_le`, `waveDeep_re_le`, `waveDeep_tendsto_atBot`, `norm_exp_waveDeep_tendsto`; capstone `seam_sign` |
 | `SeamAsymp` | `inv_one_sub_le_exp_four`, `rankin_factor_le_exp`; `zeta_hasProd_real`, `sum_le_log_zeta`, `rankin_hasProd_real`; `log_rankin_le`, `wave_second_layer_two_sided`; `tendsto_div_of_sub_bounded`, `tendsto_log_sub_one`, `tendsto_two_mul_half`; `wave_second_layer_bounded`, `wave_second_layer_ratio`, `prime_first_layer_bounded`, `prime_first_layer_ratio`, `mean_cos_two_theta`, `mean_coeff_sq`; `waveDeep_re_ge`, `waveDeep_bounded`, `waveDeep_ratio`, `norm_exp_waveDeep_sqrt`, `deepR_sub_le`, `vacuum_deep_bounded`, `seam_cancel`; capstone `seam_asymp` |
+| `SatoTate` | `satakeAngle`, `coneCoeff_eq_two_cos`, `hecke_pow_eq_su2Char`, `wave_coeff_pow`, `su2Char_two_angle`; `angleMean`, `abs_angleMean_le`, `angleMean_add`, `angleMean_sub`, `angleMean_const_mul`; `SatoTateLaw`, `SatoTateMoments`, `STGood`, `stGood_zero`, `stGood_su2Char`, `stSpan`, `cos_mul_mem`, `cos_pow_mem`, `poly_cos_mem`, `stGood_of_mem`, `stGood_of_approx`, `satoTate_of_moments`, `satoTate_iff_moments`; `stMoment_two`, `stGood_two`, `satoTate_zero_two`, `satoTate_layers`; `cone_sum_eq`, `wave_first_re`, `norm_lambda_eq`, `first_layer_bounded_iff`, `first_layer_tendsto_atBot`, `primeSum_tendsto_atTop`, `stMoment_one_of_edge`; capstone `sato_tate` |
 
 Built on, used by name: `RH.OpenAIERH.Tensor.{rung_horizons, code_eq_tpow}`, `YangMills.GoldenTree.tree_fold`, `RH.Bootstrap.Kerr.kerr_poisson`,
 `RH.CodeDescent.{units_tower, latDet_eq_one_iff}`, `RH.HeckeAngleLaw.integral_inv_letter`, `RH.InversionPath.{kerrRp_eq_rp, kerrRm_eq_rm}`,
@@ -139,7 +155,10 @@ For the wave's mirror and seam: `RH.BilliardBound.HeckeWave.{fe, lambda_one, eul
 `RH.WavePrimeDoor.{tpow, satakeVM, WavePrimeSum, zeros_on_line_of_primeSum}`, `RH.BilliardBound.HeckeRec.sq_hasProd_of_summable`,
 Mathlib's `Chebyshev.psi_sub_theta_le`, `Chebyshev.psi_sub_theta_eq_sum_not_prime`, `riemannZeta_residue_one`,
 `Complex.norm_log_sub_logTaylor_le`, `HasProd.norm`, `HasSum.rexp`. For the lower bound: `RH.BilliardBound.HeckeRec.im_eq_zero` (the
-coefficients are real), Mathlib's `Real.abs_log_sub_add_sum_range_le`.
+coefficients are real), Mathlib's `Real.abs_log_sub_add_sum_range_le`. For the Sato–Tate law: `RH.BoostRotation.{su2Char, su2Char_zero,
+su2Char_one, su2Char_succ_succ}`, `RH.HeckeAngleLaw.{haar, integral_su2Char_haar, su2Char_add_two_sub}`,
+`RH.BilliardBound.HeckeRec.pow_two_step`, `RH.WavePrimeDoor.factor_diff_ne`, `RH.GravityLaw.WaveRamanujan.wave_L_inputs`, Mathlib's
+`exists_polynomial_near_of_continuousOn`.
 
 ## Searched first
 
@@ -160,6 +179,13 @@ The wave's mirror: its completed `L`-function, functional equation and central z
 Rankin–Selberg Euler product (`WaveSymSq.lean`) and pole (`RankinPole.lean`). None of them speaks of layers; that is what `WaveSeam` and
 `SeamSign` add.
 
+The Sato–Tate law: the measure was in the tree as Haar's class density `RH.HeckeAngleLaw.haar`, with Weyl's orthogonality and the law of
+one prime at finite `p` (`law`, `plancherel`; Serre's theorem for it is cited there, the other direction: many forms at one prime). The
+characters `su2Char` and the symmetric-power traces `symTrace`, `towerC_rotation` (`SymPowerDoor`, `UnterbergerTower`) are the same `χ_k`.
+The tree has the wave's `Sym²` only (`SymSqCompleted`, `symSq_extend`, with `SymSqEntire` open). `RH.GravityLaw.Root.WaveEdge`, no zero of
+`Λ` on `Re w = 3/2`, is an open input there. Deligne's mechanism for `τ` (`RankinPower`, `TowerCancellation`, `LefschetzTau`) uses the same
+traces along the tower over one prime. No statement of the law for one wave over all primes was in the tree.
+
 ## What is a reading and what is open
 
 * A reading, not a theorem: that the phases of a prime's kernel are physical oscillators, and that the Kuramoto time and the area time of the
@@ -172,6 +198,9 @@ Rankin–Selberg Euler product (`WaveSymSq.lean`) and pole (`RankinPole.lean`). 
 * The mean of `cos 2θ_p` is proved in the weighted sense (`p^{−σ}` as `σ → 1⁺`, the Dirichlet density), not as the natural density of
   primes up to `x`; and it is the one moment `cos 2θ`, not the Sato–Tate law. `SeamSign` now has 26 theorems: `norm_waveDeep_sub_le` was
   split out of `waveDeep_re_le` so that both sides use it.
+* The Sato–Tate law is not proved. Proved: it is equivalent to its moments; the moments `0` and `2`; the first moment if `Λ(3/2) ≠ 0`.
+  Not proved: `Λ(3/2) ≠ 0` (the real point of the tree's open `WaveEdge`); the moments `k ≥ 3`, which are statements about `Sym^k` of the
+  wave at `1`.
 * Open: `RamanujanPetersson` itself; that the first layer converges past `σ = 1` (the deep RH); for a Big Bang wave, the bound
   `WaveFirstLayerSum` on its first layer's prime sum, which is the Riemann hypothesis for that wave; the flow on the quantum lattice theory
   of `RH.GravityLaw.CoverPlanck`.

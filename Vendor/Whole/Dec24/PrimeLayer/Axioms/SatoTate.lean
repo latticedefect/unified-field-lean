@@ -1,0 +1,53 @@
+import Vendor.Whole.Dec24.PrimeLayer.SatoTate
+
+/-! Axioms of every declaration of `SatoTate`. -/
+
+#print axioms RH.PrimeLayer.satakeAngle
+#print axioms RH.PrimeLayer.satakeAngle_mem
+#print axioms RH.PrimeLayer.coneCoeff_eq_two_cos
+#print axioms RH.PrimeLayer.hecke_pow_eq_su2Char
+#print axioms RH.PrimeLayer.wave_coeff_pow
+#print axioms RH.PrimeLayer.continuous_su2Char
+#print axioms RH.PrimeLayer.su2Char_two_angle
+#print axioms RH.PrimeLayer.angleMean
+#print axioms RH.PrimeLayer.primeSum_pos
+#print axioms RH.PrimeLayer.angle_summable
+#print axioms RH.PrimeLayer.abs_angleMean_le
+#print axioms RH.PrimeLayer.angleMean_add
+#print axioms RH.PrimeLayer.angleMean_sub
+#print axioms RH.PrimeLayer.angleMean_const_mul
+#print axioms RH.PrimeLayer.bdd_on_angles
+#print axioms RH.PrimeLayer.continuous_haar
+#print axioms RH.PrimeLayer.intervalIntegrable_mul_haar
+#print axioms RH.PrimeLayer.SatoTateLaw
+#print axioms RH.PrimeLayer.SatoTateMoments
+#print axioms RH.PrimeLayer.STGood
+#print axioms RH.PrimeLayer.STGood.add
+#print axioms RH.PrimeLayer.STGood.const_mul
+#print axioms RH.PrimeLayer.stGood_zero_fun
+#print axioms RH.PrimeLayer.stGood_zero
+#print axioms RH.PrimeLayer.stGood_su2Char
+#print axioms RH.PrimeLayer.stSpan
+#print axioms RH.PrimeLayer.su2Char_mem
+#print axioms RH.PrimeLayer.cos_mul_mem
+#print axioms RH.PrimeLayer.cos_pow_mem
+#print axioms RH.PrimeLayer.poly_cos_mem
+#print axioms RH.PrimeLayer.stGood_of_mem
+#print axioms RH.PrimeLayer.stGood_of_approx
+#print axioms RH.PrimeLayer.satoTate_of_moments
+#print axioms RH.PrimeLayer.satoTate_iff_moments
+#print axioms RH.PrimeLayer.stMoment_two
+#print axioms RH.PrimeLayer.stGood_two
+#print axioms RH.PrimeLayer.satoTate_zero_two
+#print axioms RH.PrimeLayer.satoTate_layers
+#print axioms RH.PrimeLayer.cone_sum_eq
+#print axioms RH.PrimeLayer.wave_first_re
+#print axioms RH.PrimeLayer.norm_lambda_eq
+#print axioms RH.PrimeLayer.tendsto_ofReal_one
+#print axioms RH.PrimeLayer.tendsto_norm_lambda_edge
+#print axioms RH.PrimeLayer.tendsto_waveDeep_edge
+#print axioms RH.PrimeLayer.first_layer_bounded_iff
+#print axioms RH.PrimeLayer.first_layer_tendsto_atBot
+#print axioms RH.PrimeLayer.primeSum_tendsto_atTop
+#print axioms RH.PrimeLayer.stMoment_one_of_edge
+#print axioms RH.PrimeLayer.sato_tate
