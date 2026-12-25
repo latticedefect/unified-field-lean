@@ -141,7 +141,7 @@ lemma isLinearCode_eraseCode (S : Finset (Fin 24)) (C : Code 24) (hlin : IsLinea
     rcases hx with ⟨x', hx', rfl⟩
     rcases hy with ⟨y', hy', rfl⟩
     refine ⟨x' + y', hlin.2 x' y' hx' hy', ?_⟩
-    simpa using (eraseCoords_add (S := S) x' y')
+    simpa using! (eraseCoords_add (S := S) x' y')  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma even_weight_eraseCoords_of_sharp
     (C : Code 24) (hC : IsSharpBS81GolayInput C) {u c : BinWord 24}
@@ -217,7 +217,7 @@ lemma weight_add_le_four_of_support_subset  -- PORT: dropped `public`
     (hu : weight u = 12) (hx : 8 ≤ weight x) :
     weight (u + x) ≤ 4 := by
   have hsupp' : support (u + x) = support u \ support x := by
-    simpa [Pi.add_apply] using (support_add_eq_sdiff_of_support_subset u x hsupp)
+    simpa [Pi.add_apply] using! (support_add_eq_sdiff_of_support_subset u x hsupp)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hwt : weight (u + x) = (support u \ support x).card := by
     simp [GolayBounds.weight_eq_card_support, hsupp']
   have hu_card : (support u).card = 12 := by
@@ -268,12 +268,12 @@ theorem ncard_eraseCode_support_of_sharp
         have hywt_le4 : weight y ≤ 4 := by
           have : weight (u + (x : BinWord 24)) ≤ 4 :=
             weight_add_le_four_of_support_subset u (x : BinWord 24) hsupp hwt hxwt_ge
-          simpa [y, Pi.add_apply] using this
+          simpa [y, Pi.add_apply] using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         by_cases hy0 : y = 0
         · -- then `x = u`
           have hx_eq_u : (x : BinWord 24) = u := by
             have : u + (x : BinWord 24) = 0 := by
-              simpa [y, Pi.add_apply] using hy0
+              simpa [y, Pi.add_apply] using! hy0  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
             exact ((binWord_add_eq_zero_iff_eq (u := u) (v := (x : BinWord 24))).1 this).symm
           exact Subtype.ext hx_eq_u
         · -- contradiction with `minDist ≥ 8`
@@ -447,14 +447,14 @@ theorem ncard_evenWeightCode_of_card12 (S : Finset (Fin 24)) (hS : S.card = 12) 
     refine ⟨htoggle_zeroOn hxE.1, ?_⟩
     have : dot (n := 24) (toggle x) onesWord =
         dot (n := 24) x onesWord + dot (n := 24) basis onesWord := by
-      simpa [toggle] using (dot_add_left (n := 24) (x₁ := x) (x₂ := basis) (y := onesWord))
+      simpa [toggle] using! (dot_add_left (n := 24) (x₁ := x) (x₂ := basis) (y := onesWord))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     simp [this, hxE.2, hbasis_dot]
   have htoggle_maps_OE : toggle '' O ⊆ E := by
     rintro w ⟨x, hxO, rfl⟩
     refine ⟨htoggle_zeroOn hxO.1, ?_⟩
     have : dot (n := 24) (toggle x) onesWord =
         dot (n := 24) x onesWord + dot (n := 24) basis onesWord := by
-      simpa [toggle] using (dot_add_left (n := 24) (x₁ := x) (x₂ := basis) (y := onesWord))
+      simpa [toggle] using! (dot_add_left (n := 24) (x₁ := x) (x₂ := basis) (y := onesWord))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     simp [this, hxO.2, hbasis_dot]
   have hEcard_eq : E.ncard = O.ncard := by
     have hE_le : E.ncard ≤ O.ncard := by
@@ -544,7 +544,7 @@ theorem pinnedHyperplane_eraseCoords_isEquiv_of_sharp
     have hd0 : f d.1 = 0 := by
       -- `g` is a `codRestrict` of `f` so we can compare values in `BinWord 24`.
       have := congrArg (fun z : V => (z : BinWord 24)) hd
-      simpa [g, f] using this
+      exact this  -- PORT: was `simpa [g, f] using this` (then `using!`); simp now folds `this` back to `g d = 0`, and `this` is `f d.1 = 0` by definition
     have hdz0 : eraseCoords S d.1 = 0 := by
       simpa [f, PunctureEven.eraseLinear] using hd0
     have hsupp : support d.1 ⊆ support u := by

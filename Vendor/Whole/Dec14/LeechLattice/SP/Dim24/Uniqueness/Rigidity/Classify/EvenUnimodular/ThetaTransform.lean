@@ -43,7 +43,7 @@ lemma thetaProfile_contDiff (τ : ℂ) : ContDiff ℝ (⊤ : ℕ∞) (thetaProfi
   have hlin :
       ContDiff ℝ (⊤ : ℕ∞) (fun r : ℝ => ((Real.pi : ℂ) * Complex.I * τ) * (r : ℂ)) := by
     simpa using (contDiff_const.mul (Complex.ofRealCLM.contDiff))
-  simpa [thetaProfile] using hlin.cexp
+  simpa [thetaProfile] using! hlin.cexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma thetaProfile_iteratedDeriv (τ : ℂ) (n : ℕ) (r : ℝ) :
     iteratedDeriv n (thetaProfile τ) r =

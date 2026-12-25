@@ -18,7 +18,8 @@ The second layer of a prime is `(α_p² + β_p²) p^{−2u}/2`. For the vacuum (
 * `log_zeta_le`: `log ζ(σ) ≤ Σ_p p^{−σ} + 2 Σ_p p^{−2}`. `tendsto_sub_mul_norm_zeta`: `(σ − 1) ζ(σ) → 1` (Mathlib's residue).
 * **`wave_second_layer_tendsto`**: so `Σ_p (c_p² − 2) p^{−σ} → −∞` as `σ → 1⁺`. The pole of the Rankin–Selberg series is simple and the pole of
   `ζ²` is double: `Σ c_p² p^{−σ}` grows like one `log 1/(σ − 1)` and `2 Σ p^{−σ}` like two.
-* `norm_wave_term_sub`: a prime's deep layers differ from its second layer by at most `4 p^{−3u}`. `waveDeep_re_le`.
+* `norm_wave_term_sub`: a prime's deep layers differ from its second layer by at most `4 p^{−3u}`. `norm_waveDeep_sub_le`,
+  `waveDeep_re_le`: so the wave's deep layers are half its second layer at twice the time, up to `4 Σ_p p^{−3/2}`.
 * **`waveDeep_tendsto_atBot`**: the wave's deep layers, `Re waveDeep u`, tend to `−∞` as `u → ½⁺`.
 * `norm_exp_waveDeep_tendsto`: so their factor `|exp(waveDeep u)|` tends to `0` at the seam.
 
@@ -373,10 +374,10 @@ theorem norm_wave_term_sub {α β : ℂ} (hα : ‖α‖ = 1) (hβ : ‖β‖ = 
   rw [norm_neg]
   linarith
 
-/-- **The wave's deep layers are at most half its second layer at twice the time, plus a constant.** -/
-theorem waveDeep_re_le (h : HeckeWave ψ s lam) {α β : Nat.Primes → ℂ} (hR : ConeRoots lam α β) {u : ℝ} (hu : 1 / 2 < u) :
-    (waveDeep α β u).re ≤
-      1 / 2 * (∑' p : Nat.Primes, (coneCoeff lam p ^ 2 - 2) * ((p : ℕ) : ℝ) ^ (-(2 * u))) + 4 * primeCube := by
+/-- **The wave's deep layers are half its second layer at twice the time, up to `4 Σ_p p^{−3/2}`.** -/
+theorem norm_waveDeep_sub_le (h : HeckeWave ψ s lam) {α β : Nat.Primes → ℂ} (hR : ConeRoots lam α β) {u : ℝ} (hu : 1 / 2 < u) :
+    ‖waveDeep α β u -
+        ((1 / 2 * (∑' p : Nat.Primes, (coneCoeff lam p ^ 2 - 2) * ((p : ℕ) : ℝ) ^ (-(2 * u))) : ℝ) : ℂ)‖ ≤ 4 * primeCube := by
   have hα := hR.2.2.1
   have hβ := hR.2.2.2
   have hc4 : ∀ p : Nat.Primes, |coneCoeff lam p ^ 2 - 2| ≤ 2 := fun p => by
@@ -427,13 +428,19 @@ theorem waveDeep_re_le (h : HeckeWave ψ s lam) {α β : Nat.Primes → ℂ} (hR
         ‖(rootLag (α p) (β p) (((p : ℕ) : ℂ) ^ (-(u : ℂ))) - (α p + β p) * ((p : ℕ) : ℂ) ^ (-(u : ℂ))) - ((m p : ℝ) : ℂ)‖ :=
       Summable.of_nonneg_of_le (fun p => norm_nonneg _) hterm (summable_primeCube.mul_left 4)
     exact (norm_tsum_le_tsum_norm hsn).trans (hsn.tsum_le_tsum hterm (summable_primeCube.mul_left 4))
-  have hre : (waveDeep α β u).re = (∑' p : Nat.Primes, m p) + (waveDeep α β u - ((∑' p : Nat.Primes, m p : ℝ) : ℂ)).re := by
-    simp
-  have hle := (Complex.re_le_norm (waveDeep α β u - ((∑' p : Nat.Primes, m p : ℝ) : ℂ))).trans hbd
   have hmsum : ∑' p : Nat.Primes, m p = 1 / 2 * ∑' p : Nat.Primes, (coneCoeff lam p ^ 2 - 2) * ((p : ℕ) : ℝ) ^ (-(2 * u)) := by
     rw [← tsum_mul_left]
     exact tsum_congr fun p => by rw [hm]; ring
-  rw [hre]
+  rw [← hmsum]
+  exact hbd
+
+/-- **The wave's deep layers are at most half its second layer at twice the time, plus a constant.** -/
+theorem waveDeep_re_le (h : HeckeWave ψ s lam) {α β : Nat.Primes → ℂ} (hR : ConeRoots lam α β) {u : ℝ} (hu : 1 / 2 < u) :
+    (waveDeep α β u).re ≤
+      1 / 2 * (∑' p : Nat.Primes, (coneCoeff lam p ^ 2 - 2) * ((p : ℕ) : ℝ) ^ (-(2 * u))) + 4 * primeCube := by
+  have hbd := norm_waveDeep_sub_le h hR hu
+  have hle := (Complex.re_le_norm _).trans hbd
+  rw [Complex.sub_re, Complex.ofReal_re] at hle
   linarith
 
 /-- **The wave's deep layers tend to `−∞` as `u → ½⁺`.** -/

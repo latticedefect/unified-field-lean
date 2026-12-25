@@ -42,7 +42,7 @@ theorem weight8Words_card_eq_759_of_isExtendedBinaryGolayCode_step  -- PORT: dro
       ⟨w, hwC, hw8, hTsub⟩
     have hwS : w ∈ S.toFinset := by
       refine (Set.mem_toFinset).2 ?_
-      simpa [S] using And.intro hwC hw8
+      simpa [S] using! And.intro hwC hw8  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hTcard : T.card = 5 := (Finset.mem_powersetCard.1 hT).2
     have hTmem : T ∈ f w :=
       Finset.mem_powersetCard.2 ⟨hTsub, hTcard⟩

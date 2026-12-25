@@ -1,9 +1,13 @@
 -- PORT: ym_gap `WilsonBridge.lean` (latticedefect/ym_gap; on disk as `.lake/ym_gap/WilsonBridge.lean`), brought into the build
 -- beside `LadderGap` on 2026-12-24 by `scripts/ymgap_port/bring_in.py`. The import lines are rewritten to this repository's
--- modules. Nothing else is changed.
+-- modules; the two options of ym_gap's lakefile are set after the imports. Nothing else is changed.
 
 import OpenaiYm.PublicWilson
 import OpenaiYm.YM.Extraction.Limits
+
+-- PORT: the two options of ym_gap's lakefile, which this library does not set.
+set_option maxHeartbeats 0
+set_option maxRecDepth 4096
 
 set_option autoImplicit false
 noncomputable section

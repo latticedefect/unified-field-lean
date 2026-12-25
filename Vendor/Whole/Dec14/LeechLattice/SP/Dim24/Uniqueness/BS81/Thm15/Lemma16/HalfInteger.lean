@@ -92,7 +92,7 @@ theorem inner_mem_values_of_norm_sq_two  -- PORT: dropped `public`
     have hm_leNeg3R : (m : ℝ) ≤ (-3 : ℝ) := by exact_mod_cast hm_leNeg3
     have h9 : (9 : ℝ) ≤ (m : ℝ) ^ 2 := by nlinarith [hm_leNeg3R]
     nlinarith [hm_sq, h9]
-  interval_cases m using hm_geNeg2, hm_le2 <;> grind
+  interval_cases m using hm_geNeg2, hm_le2 <;> (rw [hm]; norm_num)  -- PORT: `grind` no longer closes the five cases (it leaves `-2 * 2⁻¹` unevaluated): rewrite by `hm` and decide with `norm_num`
 
 end
 

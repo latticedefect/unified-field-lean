@@ -154,7 +154,7 @@ private theorem covolume_dualLattice_eq_inv (L : Submodule ℤ ℝ²⁴)
   -- Reduce to the coordinate space `Fin 24 → ℝ` via `toLp`.
   let e : (Fin 24 → ℝ) ≃L[ℝ] ℝ²⁴ := (EuclideanSpace.equiv (Fin 24) ℝ).symm
   have he : MeasurePreserving e volume volume := by
-    simpa [e, EuclideanSpace.equiv] using (PiLp.volume_preserving_toLp (ι := Fin 24))
+    simpa [e, EuclideanSpace.equiv] using! (PiLp.volume_preserving_toLp (ι := Fin 24))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   let L0 : Submodule ℤ (Fin 24 → ℝ) := ZLattice.comap ℝ L e.toLinearMap
   have hcov_comap :
       ZLattice.covolume L0 volume = ZLattice.covolume L volume := by

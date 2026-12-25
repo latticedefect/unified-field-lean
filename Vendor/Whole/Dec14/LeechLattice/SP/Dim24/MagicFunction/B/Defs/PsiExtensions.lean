@@ -88,7 +88,7 @@ lemma differentiableOn_ψT_ofComplex :
       DifferentiableOn ℂ
         (fun z : ℂ => ψI (UpperHalfPlane.ofComplex (z + 1)))
         UpperHalfPlane.upperHalfPlaneSet := by
-    simpa [Function.comp] using (hψI.comp hadd hmaps)
+    simpa [Function.comp] using! (hψI.comp hadd hmaps)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   refine hcomp.congr ?_
   intro z hz
   have hz' : 0 < z.im := by simpa [UpperHalfPlane.upperHalfPlaneSet] using hz
@@ -455,16 +455,16 @@ lemma continuous_ψS : Continuous ψS := by  -- PORT: dropped `public`
       Continuous fun z : ℍ =>
         -((256 : ℂ) ^ (2 : ℕ)) *
           (7 * (H₂ z) * (H₄ z) ^ 2 + 7 * (H₂ z) ^ 2 * (H₄ z) + 2 * (H₂ z) ^ 3) := by
-    fun_prop [hH2, hH3, hH4]
+    fun_prop  -- PORT: `fun_prop [hH2, hH3, hH4]` -> `fun_prop`: the list now takes only global constants to unfold; `fun_prop` reads the local `hH2 hH3 hH4` itself
   have hden : Continuous fun z : ℍ => (H₃ z) ^ (4 : ℕ) * (H₄ z) ^ (4 : ℕ) := by
-    fun_prop [hH2, hH3, hH4]
+    fun_prop  -- PORT: `fun_prop [hH2, hH3, hH4]` -> `fun_prop`: the list now takes only global constants to unfold; `fun_prop` reads the local `hH2 hH3 hH4` itself
   exact hnum.div hden hden0
 
 private def φAddI : ℝ → ℍ :=
   fun t => UpperHalfPlane.mk ((t : ℂ) + Complex.I) (by simp)
 
 private lemma continuous_φAddI : Continuous φAddI := by
-  simpa [φAddI] using
+  simpa [φAddI] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (Continuous.upperHalfPlaneMk (f := fun t : ℝ => (t : ℂ) + Complex.I) (by fun_prop)
       (by intro _; simp))
 
@@ -473,21 +473,21 @@ lemma continuous_ψS'_add_I : Continuous (fun t : ℝ => ψS' ((t : ℂ) + Compl
   have hEq : (fun t : ℝ => ψS' ((t : ℂ) + Complex.I)) = fun t : ℝ => ψS (φAddI t) := by
     funext t
     simp [ψS', φAddI]
-  simpa [hEq] using (continuous_ψS.comp continuous_φAddI)
+  simpa [hEq] using! (continuous_ψS.comp continuous_φAddI)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- Continuity of the shifted total extension `t ↦ ψI' (t + i)` on `ℝ`. -/
 lemma continuous_ψI'_add_I : Continuous (fun t : ℝ => ψI' ((t : ℂ) + Complex.I)) := by  -- PORT: dropped `public`
   have hEq : (fun t : ℝ => ψI' ((t : ℂ) + Complex.I)) = fun t : ℝ => ψI (φAddI t) := by
     funext t
     simp [ψI', φAddI]
-  simpa [hEq] using ((SpherePacking.Dim24.continuous_ψI).comp continuous_φAddI)
+  simpa [hEq] using! ((SpherePacking.Dim24.continuous_ψI).comp continuous_φAddI)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- Continuity of the shifted total extension `t ↦ ψT' (t + i)` on `ℝ`. -/
 lemma continuous_ψT'_add_I : Continuous (fun t : ℝ => ψT' ((t : ℂ) + Complex.I)) := by  -- PORT: dropped `public`
   have hEq : (fun t : ℝ => ψT' ((t : ℂ) + Complex.I)) = fun t : ℝ => ψT (φAddI t) := by
     funext t
     simp [ψT', φAddI]
-  simpa [hEq] using ((SpherePacking.Dim24.continuous_ψT).comp continuous_φAddI)
+  simpa [hEq] using! ((SpherePacking.Dim24.continuous_ψT).comp continuous_φAddI)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 end PsiRewrites
 

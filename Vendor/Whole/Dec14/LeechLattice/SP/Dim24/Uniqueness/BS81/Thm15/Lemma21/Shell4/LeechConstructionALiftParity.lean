@@ -121,7 +121,7 @@ theorem exists_even_leechVec_of_mem_leechParityCode  -- PORT: dropped `public`
     · -- `halfWord` matches the basis word.
       simpa [Shell4IsometryLeechParityCode.leechParityBasisVec,
         Shell4IsometryLeechParityCode.leechParityBasisIdx]
-        using (halfWord_liftRowInt i)
+        using! (halfWord_liftRowInt i)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     · -- mod-8 sum condition
       simpa using sum_liftRowInt_dvd8 i
   · -- zero vector

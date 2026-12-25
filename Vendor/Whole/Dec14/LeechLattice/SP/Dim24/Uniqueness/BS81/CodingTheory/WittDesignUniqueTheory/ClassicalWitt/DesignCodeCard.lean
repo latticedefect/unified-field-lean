@@ -96,13 +96,13 @@ lemma dot_eq_zero_of_mem_blockSubmodule  -- PORT: dropped `public`
     calc
       dot (n := 24) (fun i => x₁ i + x₂ i) y
           = dot (n := 24) x₁ y + dot (n := 24) x₂ y := by
-              simpa using (dot_add_left (n := 24) x₁ x₂ y)
+              simpa using! (dot_add_left (n := 24) x₁ x₂ y)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       _ = 0 := by simp [ih₁, ih₂]
   · intro x y₁ y₂ _ _ _ ih₁ ih₂
     calc
       dot (n := 24) x (fun i => y₁ i + y₂ i)
           = dot (n := 24) x y₁ + dot (n := 24) x y₂ := by
-              simpa using (dot_add_right (n := 24) x y₁ y₂)
+              simpa using! (dot_add_right (n := 24) x y₁ y₂)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       _ = 0 := by simp [ih₁, ih₂]
   · intro r x y _ _ ih
     calc
@@ -127,7 +127,7 @@ lemma blockSubmodule_le_orthogonal
   have hxy : dot (n := 24) x y = 0 := dot_eq_zero_of_mem_blockSubmodule (S := S) hx hy
   -- use symmetry to flip arguments
   have hyx : dot (n := 24) y x = 0 := by simpa [DotBilin.dot_comm] using hxy
-  simpa [LinearMap.BilinForm.IsOrtho, DotBilin.dotBilinForm_apply] using hyx
+  simpa [LinearMap.BilinForm.IsOrtho, DotBilin.dotBilinForm_apply] using! hyx  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 def OrthoBlocks (S : SteinerSystem 24 8 5) (w : Word) : Prop :=
   ∀ B : Finset (Fin 24), B ∈ S.blocks → dot (n := 24) (wordOfFinset (n := 24) B) w = 0
@@ -143,7 +143,7 @@ lemma orthoBlocks_of_mem_orthogonal
     (LinearMap.BilinForm.mem_orthogonal_iff (B := Bdot) (N := blockSubmodule S.blocks) (m := w)).1
       hw
   have : LinearMap.BilinForm.IsOrtho Bdot (wordOfFinset (n := 24) B) w := hw' _ hgen
-  simpa [LinearMap.BilinForm.IsOrtho, DotBilin.dotBilinForm_apply] using this
+  simpa [LinearMap.BilinForm.IsOrtho, DotBilin.dotBilinForm_apply] using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- A `4`-set meets some block in exactly `3` points. -/
 lemma exists_block_inter_card_eq_three  -- PORT: dropped `public`
@@ -255,7 +255,7 @@ lemma orthoBlocks_add_blockWord
         =
           dot (n := 24) (wordOfFinset (n := 24) B') w +
           dot (n := 24) (wordOfFinset (n := 24) B') (wordOfFinset (n := 24) B) := by
-            simpa using
+            simpa using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
               (dot_add_right (n := 24) (wordOfFinset (n := 24) B') w
                 (wordOfFinset (n := 24) B))
       _ = 0 := by
@@ -414,7 +414,7 @@ lemma mem_blockSubmodule_of_orthoBlocks
       have hsupp' : support w' = A ∆ B := by
         simpa [w', A, support_wordOfFinset] using
           (by
-            simpa [Pi.add_apply] using
+            simpa [Pi.add_apply] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
               (GolayBounds.support_add_eq_symmDiff (w₁ := w) (w₂ := wordOfFinset (n := 24) B)))
       have hwt' : weight w' = (A ∆ B).card := by
         simp [GolayBounds.weight_eq_card_support, hsupp']
@@ -463,7 +463,7 @@ theorem codeFromSteinerSystem_ncard_eq_two_pow_12 (S : SteinerSystem 24 8 5) :  
   have hWfin : Module.finrank (ZMod 2) W = 12 := by
     have horth :=
       LinearMap.BilinForm.finrank_orthogonal (B := Bdot) (K := ZMod 2) (V := Word)
-        hBnondeg hBref W
+        hBnondeg W  -- PORT: was `hBnondeg hBref W`; Mathlib's `finrank_orthogonal` no longer takes the `IsRefl` hypothesis
     have hle0 : Module.finrank (ZMod 2) W ≤ Module.finrank (ZMod 2) Word :=
       Submodule.finrank_le (s := W)
     have hle : Module.finrank (ZMod 2) W ≤ 24 := by simpa [hV] using hle0

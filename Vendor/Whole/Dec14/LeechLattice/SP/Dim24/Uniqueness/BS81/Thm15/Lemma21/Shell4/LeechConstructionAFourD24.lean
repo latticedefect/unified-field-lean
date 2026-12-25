@@ -84,7 +84,7 @@ lemma exists_row0_zDiff_decomp
       calc
         (∑ i : Fin 24, (c i) • Shell4IsometryLeechD24.zDiff i) 0 =
             ∑ i : Fin 24, c i * Shell4IsometryLeechD24.zDiff i 0 := by
-              simp [sum_apply, zsmul_eq_mul]
+              simp [Finset.sum_apply, zsmul_eq_mul]  -- PORT: `sum_apply` is now ambiguous (`_root_.sum_apply` and `Finset.sum_apply` are both open): named `Finset.sum_apply`
         _ = c 0 * Shell4IsometryLeechD24.zDiff 0 0 +
               ∑ i ∈ sSet, c i * Shell4IsometryLeechD24.zDiff i 0 := hsplit
         _ = ∑ i ∈ sSet, c i * Shell4IsometryLeechD24.zDiff i 0 := by simp [hc0]
@@ -120,7 +120,7 @@ lemma exists_row0_zDiff_decomp
       calc
         (∑ i : Fin 24, (c i) • Shell4IsometryLeechD24.zDiff i) k =
             ∑ i : Fin 24, c i * Shell4IsometryLeechD24.zDiff i k := by
-              simp [sum_apply, zsmul_eq_mul]
+              simp [Finset.sum_apply, zsmul_eq_mul]  -- PORT: `sum_apply` is now ambiguous (`_root_.sum_apply` and `Finset.sum_apply` are both open): named `Finset.sum_apply`
         _ = c k * Shell4IsometryLeechD24.zDiff k k := hsingle
         _ = c k * 4 := by simp [Shell4IsometryLeechD24.zDiff, hk0']
         _ = 4 * c k := by ring

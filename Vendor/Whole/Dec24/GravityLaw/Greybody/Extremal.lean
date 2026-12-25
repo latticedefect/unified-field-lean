@@ -230,11 +230,9 @@ theorem gapMJ_hole {a : ℝ} (h : a ≤ M) (hM : 0 < M) :
 theorem fderiv_gapMJ (y v : ℝ × ℝ) : fderiv ℝ gapMJ y v = 2 * y.1 * v.1 - v.2 := by
   have hf : HasFDerivAt (fun y : ℝ × ℝ => y.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) y := hasFDerivAt_fst
   have hs : HasFDerivAt (fun y : ℝ × ℝ => y.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) y := hasFDerivAt_snd
-  have h := (hf.pow 2).sub hs
-  have e : gapMJ = fun y : ℝ × ℝ => y.1 ^ 2 - y.2 := rfl
-  rw [e, h.fderiv]
+  have h : HasFDerivAt gapMJ _ y := (hf.pow 2).sub hs
+  rw [h.fderiv]
   simp
-  ring
 
 /-- **What a scattered wave does to the extremal hole**: along what the hole takes from a wave of unit incident energy,
 `δ(M² − J) = (2M/ω²)(ω − m/(2M))² |T|²`. For `M > 0`, `ω ≠ 0` and a scattering solution. -/
@@ -248,7 +246,6 @@ theorem extremal_gap_change (hM : 0 < M) (hom : om ≠ 0) (hs : IsExtremalScatte
   simp only [absorbed]
   rw [hΓ]
   field_simp
-  ring
 
 /-- **The extremal hole is never overspun by a scattered wave**: `δ(M² − J) ≥ 0`. -/
 theorem extremal_gap_nonneg (hM : 0 < M) (hom : om ≠ 0) (hs : IsExtremalScattering M om m lam R T u u') :

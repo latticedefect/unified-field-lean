@@ -196,7 +196,6 @@ lemma ineq2_trunc_geOne_coeffs_expected_getD (n : ℕ) (hn : n < N) :  -- PORT: 
     exact List.getElem_ofFn hnlen
   exact hgetD.trans hgetElem
 
-set_option diagnostics true in  -- PORT: TEMPORARY diagnostic, to be removed
 lemma ineq2_trunc_geOne_coeffs_eq_expected_get_0_24 (n : ℕ)
     (hn1 : n < AppendixA.ineq2_trunc_geOne_coeffs.length)
     (hn2 : n < ineq2_trunc_geOne_coeffs_expected.length) (hn : n < 25) :
@@ -214,7 +213,7 @@ lemma ineq2_trunc_geOne_coeffs_eq_expected_get_0_24 (n : ℕ)
       piUpper10Q,
       N,
       AppendixA.varphi_trunc_geOne_coeffs,
-      List.get_ofFn
+      List.get_ofFn, List.get_eq_getElem, List.getElem_ofFn  -- PORT: added `List.get_eq_getElem`, `List.getElem_ofFn`: in the case `n = 0` `norm_num` turned the index `⟨0, _⟩` into `0 : Fin (List.ofFn _).length` and unrolled the 100-term `List.ofFn` (heartbeat timeout); now the index is a numeral before `norm_num`
     ]
     norm_num
 

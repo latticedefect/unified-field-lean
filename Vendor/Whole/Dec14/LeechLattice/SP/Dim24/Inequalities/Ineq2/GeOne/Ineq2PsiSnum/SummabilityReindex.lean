@@ -142,7 +142,7 @@ private lemma rseries_theta01_eq_tsum_squares (t : ℝ) (ht : 1 ≤ t) :
     have h0 : theta01CoeffFun n = 0 := AppendixA.theta01CoeffFun_eq_zero_of_not_square (n := n) hn
     simp [f, h0]
   have hsquare_inj : Function.Injective square := by
-    simpa [square] using (Nat.pow_left_injective (n := 2) (Nat.succ_ne_zero 1))
+    simpa [square] using! (Nat.pow_left_injective (n := 2) (Nat.succ_ne_zero 1))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hreindex :
       (∑' n : ℕ, f n) = ∑' k : ℕ, f (square k) :=
     AppendixA.tsum_eq_tsum_comp_of_eq_zero_off_range (f := f) hs (g := square) hsquare_inj hzero

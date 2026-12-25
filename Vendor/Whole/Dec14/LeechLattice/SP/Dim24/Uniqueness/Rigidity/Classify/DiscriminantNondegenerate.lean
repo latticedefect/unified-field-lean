@@ -104,7 +104,7 @@ theorem discPair_eq_zero_forall_iff (L : Submodule ℤ ℝ²⁴)  -- PORT: dropp
         discPair (L := L) (Zero.zero : DiscriminantGroup L) =
           (Zero.zero : DiscriminantGroup L →ₗ[ℤ] 𝕋) :=
       (discPair (L := L)).map_zero
-    simpa using congrArg (fun f => f b) h0
+    simpa using! congrArg (fun f => f b) h0  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 end
 

@@ -25,7 +25,9 @@ SRC_REL = "intake/raw/thesis_rh/lean_clean/ClassicalRH/Vendored"
 DST = mv.DST
 NOV02 = mv.NOV02
 RENAME = {"SpherePacking.Basic.PeriodicPacking.Aux": "SpherePacking.Basic.PeriodicPacking.Auxiliary",
-          "SpherePacking.ModularForms.DimGenCongLevels.Aux": "SpherePacking.ModularForms.DimGenCongLevels.AuxLemmas"}
+          "SpherePacking.ModularForms.DimGenCongLevels.Aux": "SpherePacking.ModularForms.DimGenCongLevels.AuxLemmas",
+          "SpherePacking.Dim24.Uniqueness.BS81.CodingTheory.WittDesignUniqueTheory.Step4.Aux":
+              "SpherePacking.Dim24.Uniqueness.BS81.CodingTheory.WittDesignUniqueTheory.Step4.AuxLemmas"}
 SEED = "SpherePacking.Dim24.MainTheorem"
 MARK = "from the lean_clean thesis copy (Lean v4.31)"
 

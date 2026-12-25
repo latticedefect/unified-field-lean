@@ -66,18 +66,18 @@ lemma E₂_eq_qseries (z : ℍ) :  -- PORT: dropped `public`
       (coeffE2 n : ℂ) = if n = 0 then (1 : ℂ) else (-24 : ℂ) * (σ 1 n : ℂ) := by
     by_cases hn : n = 0 <;> simp [coeffE2, hn]
   -- Use the `ℕ`-indexed `q`-expansion of `E₂` and match coefficients termwise.
-  simpa [qterm, hcoeff] using (_root_.E₂_eq_qexp z)
+  simpa [qterm, hcoeff] using (_root_.SPPort.E₂_eq_qexp z)  -- PORT: `_root_.E₂_eq_qexp` -> `_root_.SPPort.E₂_eq_qexp` (the port's own lemma is under `SPPort`)
 
 /-- Rewrite `E₄` as a `qseries` whose coefficients are given by `coeffE4`. -/
 lemma E₄_eq_qseries (z : ℍ) :  -- PORT: dropped `public`
     E₄ z = qseries (fun n : ℕ => (coeffE4 n : ℂ)) z := by
   have hper : (1 : ℝ) ∈ ((Γ(1) : Subgroup (GL (Fin 2) ℝ))).strictPeriods := by simp
   have hsum :=
-    ModularFormClass.hasSum_qExpansion (f := E₄) (h := (1 : ℝ)) (by positivity) hper z
+    ModularForm.hasSum_qExpansion (f := E₄) (h := (1 : ℝ)) (by positivity) hper z  -- PORT: `ModularFormClass.hasSum_qExpansion` is now `ModularForm.hasSum_qExpansion`
   have hsum' :
       HasSum (fun n : ℕ => (coeffE4 n : ℂ) * qterm z n) (E₄ z) := by
     refine HasSum.congr_fun hsum (fun n => ?_)
-    have hcoeff : (ModularFormClass.qExpansion (1 : ℝ) E₄).coeff n = (coeffE4 n : ℂ) := by
+    have hcoeff : (UpperHalfPlane.qExpansion (1 : ℝ) E₄).coeff n = (coeffE4 n : ℂ) := by  -- PORT: `qExpansion` moved from `ModularFormClass` to `UpperHalfPlane`
       by_cases hn : n = 0
       · subst hn
         simpa [coeffE4] using congr_fun E4_q_exp 0
@@ -90,11 +90,11 @@ lemma E₆_eq_qseries (z : ℍ) :  -- PORT: dropped `public`
     E₆ z = qseries (fun n : ℕ => (coeffE6 n : ℂ)) z := by
   have hper : (1 : ℝ) ∈ ((Γ(1) : Subgroup (GL (Fin 2) ℝ))).strictPeriods := by simp
   have hsum :=
-    ModularFormClass.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper z
+    ModularForm.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper z  -- PORT: `ModularFormClass.hasSum_qExpansion` is now `ModularForm.hasSum_qExpansion`
   have hsum' :
       HasSum (fun n : ℕ => (coeffE6 n : ℂ) * qterm z n) (E₆ z) := by
     refine HasSum.congr_fun hsum (fun n => ?_)
-    have hcoeff : (ModularFormClass.qExpansion (1 : ℝ) E₆).coeff n = (coeffE6 n : ℂ) := by
+    have hcoeff : (UpperHalfPlane.qExpansion (1 : ℝ) E₆).coeff n = (coeffE6 n : ℂ) := by  -- PORT: `qExpansion` moved from `ModularFormClass` to `UpperHalfPlane`
       by_cases hn : n = 0
       · subst hn
         simpa [coeffE6] using congr_fun E6_q_exp 0
@@ -163,9 +163,9 @@ lemma abs_conv_le (a b : ℕ → ℚ) (Ca Cb : ℝ) (ka kb : ℕ)  -- PORT: drop
         |(a p.1 : ℝ) * (b p.2 : ℝ)| ≤ (Ca * Cb) * (((n + 1 : ℕ) : ℝ) ^ (ka + kb)) := by
     intro p hp
     have hp1 : ((p.1 + 1 : ℕ) : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by
-      exact_mod_cast Nat.succ_le_succ (Finset.antidiagonal.fst_le hp)
+      exact_mod_cast Nat.succ_le_succ (Nat.le.intro (Finset.mem_antidiagonal.1 hp))  -- PORT: `Finset.antidiagonal.fst_le hp` no longer resolves (it is read as `Finset.HasAntidiagonal.antidiagonal.fst_le`): proved from `mem_antidiagonal`
     have hp2 : ((p.2 + 1 : ℕ) : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by
-      exact_mod_cast Nat.succ_le_succ (Finset.antidiagonal.snd_le hp)
+      exact_mod_cast Nat.succ_le_succ (Nat.le.intro ((add_comm _ _).trans (Finset.mem_antidiagonal.1 hp)))  -- PORT: `Finset.antidiagonal.snd_le hp` no longer resolves (it is read as `Finset.HasAntidiagonal.antidiagonal.snd_le`): proved from `mem_antidiagonal`
     have hpow1 : (((p.1 + 1 : ℕ) : ℝ) ^ ka) ≤ (((n + 1 : ℕ) : ℝ) ^ ka) :=
       pow_le_pow_left₀ (by positivity) hp1 _
     have hpow2 : (((p.2 + 1 : ℕ) : ℝ) ^ kb) ≤ (((n + 1 : ℕ) : ℝ) ^ kb) :=

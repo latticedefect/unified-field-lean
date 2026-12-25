@@ -108,7 +108,13 @@ theorem sum_indPoly_mul_indPoly_eq_commonNeighbors_card  -- PORT: dropped `publi
             · have hwv : v = w := (inner_eq_one_iff_of_norm_eq_one hv1 hw1).1 hvEq1
               simp_all
             -- exclude `t = 1/2` using `hvHalf`, then pick the remaining support value
-            grind
+            rcases hvRest with h | h | h | h | h | h  -- PORT: was `grind` (it reaches the norm by two instance paths); an explicit case split instead
+            · exact Or.inl h  -- PORT: `t = -1` (replaces `grind`)
+            · exact absurd h hvHalf  -- PORT: `t = 1/2` is excluded (replaces `grind`)
+            · exact Or.inr (Or.inl h)  -- PORT: `t = -1/2` (replaces `grind`)
+            · exact Or.inr (Or.inr (Or.inr (Or.inr h)))  -- PORT: `t = 1/4` (replaces `grind`)
+            · exact Or.inr (Or.inr (Or.inl h))  -- PORT: `t = -1/4` (replaces `grind`)
+            · exact Or.inr (Or.inr (Or.inr (Or.inl h)))  -- PORT: `t = 0` (replaces `grind`)
           simp [hPu, hPv0]
         · by_cases huEq1 : (⟪u, w⟫ : ℝ) = (1 : ℝ)
           · have huw : u = w := (inner_eq_one_iff_of_norm_eq_one hu1 hw1).1 huEq1
@@ -121,7 +127,14 @@ theorem sum_indPoly_mul_indPoly_eq_commonNeighbors_card  -- PORT: dropped `publi
           · have hPu0 : indPoly (⟪u, w⟫ : ℝ) = 0 := by
               refine indPoly_eq_zero_of_inner_eq_support (t := (⟪u, w⟫ : ℝ)) ?_
               -- exclude `t = 1/2` and `t = 1`, then use the remaining support value
-              grind
+              rcases hUsupp with h | h | h | h | h | h | h  -- PORT: was `grind` (it reaches the norm by two instance paths); an explicit case split instead
+              · exact absurd h huEq1  -- PORT: `t = 1` is excluded (replaces `grind`)
+              · exact Or.inl h  -- PORT: `t = -1` (replaces `grind`)
+              · exact absurd h huHalf  -- PORT: `t = 1/2` is excluded (replaces `grind`)
+              · exact Or.inr (Or.inl h)  -- PORT: `t = -1/2` (replaces `grind`)
+              · exact Or.inr (Or.inr (Or.inr (Or.inr h)))  -- PORT: `t = 1/4` (replaces `grind`)
+              · exact Or.inr (Or.inr (Or.inl h))  -- PORT: `t = -1/4` (replaces `grind`)
+              · exact Or.inr (Or.inr (Or.inr (Or.inl h)))  -- PORT: `t = 0` (replaces `grind`)
             simp [hPu0]
       simpa [hQ] using hprod0
   have hsum_rewrite :

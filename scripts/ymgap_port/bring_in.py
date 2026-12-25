@@ -207,7 +207,7 @@ FILES = {
     'FluxSectors': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'TomboulisYaffe': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'ReflectionSchwarz': dict(drop=[], extra=[], cuts=[], repairs=[]),
-    'WilsonBridge': dict(src='.lake/ym_gap/WilsonBridge.lean', drop=[], extra=[], cuts=[], repairs=[]),
+    'WilsonBridge': dict(src='.lake/ym_gap/WilsonBridge.lean', drop=[], extra=[], cuts=[], repairs=[], lakeopts=True),
     'WilsonDoubling': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'VortexMerge': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'VortexChain': dict(drop=[], extra=[], cuts=[], repairs=[]),
@@ -261,6 +261,9 @@ def bring(name):
                     imports.append(e)
             out += ['import ' + x for x in dict.fromkeys(imports)]
             out.append('')
+            if spec.get('lakeopts'):
+                out += ['-- PORT: the two options of ym_gap\'s lakefile, which this library does not set.',
+                        'set_option maxHeartbeats 0', 'set_option maxRecDepth 4096', '']
         if i in cut_at:
             b, note = cut_at[i]
             out += wrap('-- PORT (unified-field-lean, 2026-12-24): ', f'{note} Source lines {i} to {b}.')
@@ -283,7 +286,8 @@ def bring(name):
                 f"dropped" if dropped else '') + (f"; {len(spec['cuts'])} ranges ({ncut} of {n} lines) that need ym_gap's or "
                 f"OpenAI's Yang-Mills library beyond the modules of `Ports/OpenaiYm` are cut, each marked `-- PORT` where it "
                 f"stood" if spec['cuts'] else '') + (f"; {len(spec['repairs'])} lines are repaired for "
-                f"this pin, each marked `-- PORT`" if spec['repairs'] else '') + ". Nothing else is changed.")
+                f"this pin, each marked `-- PORT`" if spec['repairs'] else '') + ("; the two options of ym_gap's lakefile are set after "
+                f"the imports" if spec.get('lakeopts') else '') + ". Nothing else is changed.")
     os.makedirs(DST, exist_ok=True)
     open(os.path.join(DST, name + '.lean'), 'w').write('\n'.join(head) + '\n' + text)
     print(f'{name}: {n} source lines, {ncut} cut, {len(spec["repairs"])} repairs -> {DST}/{name}.lean')
