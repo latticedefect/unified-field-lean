@@ -1266,6 +1266,7 @@ Vendor.Whole.Dec24.OggTheorem.DeuringEichlerTwo	Vendor/Whole/Dec24/OggTheorem/De
 Vendor.Whole.Dec24.OggTheorem.DeuringEichlerType1	Vendor/Whole/Dec24/OggTheorem/DeuringEichlerType1.lean		.			
 Vendor.Whole.Dec24.OggTheorem.OggJoins	Vendor/Whole/Dec24/OggTheorem/OggJoins.lean		.			
 Vendor.Whole.Dec24.OggTheorem.OggApplied	Vendor/Whole/Dec24/OggTheorem/OggApplied.lean		.			
+Vendor.Whole.Dec24.OggTheorem.OggMonsterOrder	Vendor/Whole/Dec24/OggTheorem/OggMonsterOrder.lean		.			
 Vendor.Whole.Dec24.DeBruijnStrip.EvenHadamard	Vendor/Whole/Dec24/DeBruijnStrip/EvenHadamard.lean		.			
 Vendor.Whole.Dec24.DeBruijnStrip.Filled	Vendor/Whole/Dec24/DeBruijnStrip/Filled.lean		.			
 Vendor.Whole.Dec24.DeBruijnStrip.StripTheorem	Vendor/Whole/Dec24/DeBruijnStrip/StripTheorem.lean		.			
