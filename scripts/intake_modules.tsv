@@ -1235,6 +1235,7 @@ Vendor.Whole.Dec24.PackingJoins.DesignsGegenbauer	Vendor/Whole/Dec24/PackingJoin
 Vendor.Whole.Dec24.PackingJoins.LeechCertificate	Vendor/Whole/Dec24/PackingJoins/LeechCertificate.lean		.			
 Vendor.Whole.Dec24.PackingJoins.LeechKissing	Vendor/Whole/Dec24/PackingJoins/LeechKissing.lean		.			
 Vendor.Whole.Dec24.PackingJoins.KissingTwentyFour	Vendor/Whole/Dec24/PackingJoins/KissingTwentyFour.lean		.			
+Vendor.Whole.Dec24.PackingJoins.ColourKissing	Vendor/Whole/Dec24/PackingJoins/ColourKissing.lean		.			
 Vendor.Whole.Dec24.OggTheorem.OggCount	Vendor/Whole/Dec24/OggTheorem/OggCount.lean		.			
 Vendor.Whole.Dec24.OggTheorem.OggMonster	Vendor/Whole/Dec24/OggTheorem/OggMonster.lean		.			
 Vendor.Whole.Dec24.OggTheorem.ClassNumberBound	Vendor/Whole/Dec24/OggTheorem/ClassNumberBound.lean		.			

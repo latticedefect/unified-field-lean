@@ -12003,6 +12003,7 @@ import Vendor.Whole.Dec24.OpenaiLawBridge.Lattice
 import Vendor.Whole.Dec24.OpenaiLawBridge.Letter
 import Vendor.Whole.Dec24.OpenaiLawBridge.Slice
 import Vendor.Whole.Dec24.PackingJoins.CodeCertificate
+import Vendor.Whole.Dec24.PackingJoins.ColourKissing
 import Vendor.Whole.Dec24.PackingJoins.DesignsGegenbauer
 import Vendor.Whole.Dec24.PackingJoins.E8Kissing
 import Vendor.Whole.Dec24.PackingJoins.KissingEight
