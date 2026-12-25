@@ -246,3 +246,26 @@ of all 113,344 Lean files on disk outside `.lake/packages` (`intake`, `Ports`, `
 **Proved, with users to restate once `OggTheorem` is settled:** `RH.OggShtuka.OggCurves` (15 users; `RH.OggTheorem.oggCurves`
 is another session's work in progress), and through it `RH.OggShtuka.OggRings` (7) and `RH.OggShtuka.Ogg` (7, on the shtuka's
 places, by `RH.HeckeMatchLevelOne.flipTrivial_one_iff_j_frob`).
+
+## 10. Eichler's link at the Hurwitz order, 2026-12-25
+
+Tom, 2026-12-25: "Prove the link for every p and n, starting from what's already in the tree".
+
+ym_gap's `HalfStepLetters` (not in the build) finds, by the kernel, that the characters of `SU(2)` summed over the Hurwitz
+quaternions of norm `p` are `24` times the Hecke eigenvalues of level 2 and weight `n + 2`, for `p = 1, 2, 3` and `n ≤ 14`
+(`1, −8, 12` at spin 3; `1, 16, −156` at spin 4), with the eigenvalues read from LMFDB. Now proved for every `n` and every `m`,
+in three parts:
+- `Vendor/Whole/Dec25/EichlerHurwitz/`: the sums as Brandt operators `B n m`, their Hecke relations, `invDim n` unit-invariant
+  forms.
+- `Vendor/Whole/Dec25/EichlerTheta/`: the theta series with a harmonic weight of degree `n` is a cusp form of weight `n + 2` on
+  `Γ₀(2)`, so every matrix coefficient of `B n m` and the trace `heckeTr n m` are the coefficients of one.
+- `Vendor/Whole/Dec25/EichlerLink/`: **`RH.EichlerLink.eichler_link`**, `invDim n` normalized Hecke eigenforms `g_i` of weight
+  `n + 2` and level 2 with `heckeTr n m = 24 Σ_i a_{g_i}(m)` for every `m ≥ 1`; at spin 3, `eichler_link_six`: `a(2) = −8`,
+  `a(3) = 12`, by the kernel, the newform `2.8.a.a`.
+
+113 theorems, standard axioms. The content is the theta side: the sums are coefficients of genuine cusp forms on `Γ₀(2)`; the
+eigenforms are linear algebra on top.
+
+**Left:** that the `g_i` are distinct and are all the newforms of level 2, i.e. Jacquet–Langlands at the Hurwitz order. Its first
+step, `invDim n = dim S_{n+2}^new(Γ₀(2))`, agrees with the dimension formula for every `n < 400` (computed, not in Lean); with it
+and multiplicity one the `g_i` are LMFDB's newforms by label.

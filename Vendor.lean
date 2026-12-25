@@ -13313,6 +13313,10 @@ import Vendor.Whole.Dec25.EichlerHurwitz.Hecke
 import Vendor.Whole.Dec25.EichlerHurwitz.HurwitzRep
 import Vendor.Whole.Dec25.EichlerHurwitz.SymPower
 import Vendor.Whole.Dec25.EichlerHurwitz.UnitInvariants
+import Vendor.Whole.Dec25.EichlerLink.Check
+import Vendor.Whole.Dec25.EichlerLink.Eigenbasis
+import Vendor.Whole.Dec25.EichlerLink.Eigenform
+import Vendor.Whole.Dec25.EichlerLink.Link
 import Vendor.Whole.Dec25.EichlerTheta.GammaZeroTwo
 import Vendor.Whole.Dec25.EichlerTheta.HurwitzLattice
 import Vendor.Whole.Dec25.EichlerTheta.IsoFourier

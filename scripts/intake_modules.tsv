@@ -1293,3 +1293,17 @@ Vendor.Whole.Dec24.SorryFill.RootFills	Vendor/Whole/Dec24/SorryFill/RootFills.le
 Vendor.Whole.Dec24.LeechIsometry.Isometry	Vendor/Whole/Dec24/LeechIsometry/Isometry.lean		.			
 Vendor.Whole.Dec24.LeechIsometry.Neighbour	Vendor/Whole/Dec24/LeechIsometry/Neighbour.lean		.			
 Vendor.Whole.Dec24.LeechIsometry.Shells	Vendor/Whole/Dec24/LeechIsometry/Shells.lean		.			
+Vendor.Whole.Dec25.EichlerHurwitz.Hecke	Vendor/Whole/Dec25/EichlerHurwitz/Hecke.lean		.			
+Vendor.Whole.Dec25.EichlerHurwitz.HurwitzRep	Vendor/Whole/Dec25/EichlerHurwitz/HurwitzRep.lean		.			
+Vendor.Whole.Dec25.EichlerHurwitz.SymPower	Vendor/Whole/Dec25/EichlerHurwitz/SymPower.lean		.			
+Vendor.Whole.Dec25.EichlerHurwitz.UnitInvariants	Vendor/Whole/Dec25/EichlerHurwitz/UnitInvariants.lean		.			
+Vendor.Whole.Dec25.EichlerTheta.GammaZeroTwo	Vendor/Whole/Dec25/EichlerTheta/GammaZeroTwo.lean		.			
+Vendor.Whole.Dec25.EichlerTheta.HurwitzLattice	Vendor/Whole/Dec25/EichlerTheta/HurwitzLattice.lean		.			
+Vendor.Whole.Dec25.EichlerTheta.IsoFourier	Vendor/Whole/Dec25/EichlerTheta/IsoFourier.lean		.			
+Vendor.Whole.Dec25.EichlerTheta.Join	Vendor/Whole/Dec25/EichlerTheta/Join.lean		.			
+Vendor.Whole.Dec25.EichlerTheta.PolyTheta	Vendor/Whole/Dec25/EichlerTheta/PolyTheta.lean		.			
+Vendor.Whole.Dec25.EichlerTheta.ThetaForm	Vendor/Whole/Dec25/EichlerTheta/ThetaForm.lean		.			
+Vendor.Whole.Dec25.EichlerLink.Check	Vendor/Whole/Dec25/EichlerLink/Check.lean		.			
+Vendor.Whole.Dec25.EichlerLink.Eigenbasis	Vendor/Whole/Dec25/EichlerLink/Eigenbasis.lean		.			
+Vendor.Whole.Dec25.EichlerLink.Eigenform	Vendor/Whole/Dec25/EichlerLink/Eigenform.lean		.			
+Vendor.Whole.Dec25.EichlerLink.Link	Vendor/Whole/Dec25/EichlerLink/Link.lean		.			
