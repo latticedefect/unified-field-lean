@@ -1,0 +1,733 @@
+#!/usr/bin/env python3
+"""scripts/dec25view.py — write dag/viewer/dec25.html: the Lean of 25 December as pictures.
+
+The 4D SU(2) gap up to β = 2/5 (PatchGap), the blocked theory that confines from every coupling (WeakCoupling, ToricCode), the
+magnetic path (MagneticPath), the running in Root II (RootIILimit/Run*), the zeta function of an elliptic curve (CurveZeta),
+congruent numbers through Tunnell's genus (CongruentNumbers), the boost and the rotation as cyclotomic products
+(BoostCyclotomic), the glue codes and the kissing number (PackingJoins/NiemeierGlue), and abc over imaginary quadratic fields
+(NumberFieldAbc).
+
+Read on every run: the theorems and their docstrings from the Lean files in FILES; every number the page takes from a statement
+(the losses 1395/10000 and 18/100, the budget 2δt + 4δs < 1, sheetBase = 576, the threshold 13/15 of `Entered`, the code counts
+A₄ and A₈), and the generator stops if one is missing; each status from dag/viewer/dec25.axioms.out, which
+`--axioms` rewrites by running `#print axioms` on every listed theorem (one Lean process, under scripts/memguard.sh). The zeros of
+ζ and of four L(E, s), the a_p and the point counts are computed by Sage on every run (/usr/local/bin/sage). The congruent-number
+grid, the block flow and the cyclotomic factors are computed in the browser from the definitions: pictures, not receipts.
+No library, no network. Run from the repo root with /usr/bin/python3."""
+import html, json, os, re, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+OUT = P('dag', 'viewer', 'dec25.html')
+AXF = P('dag', 'viewer', 'dec25.axioms.out')
+SAGE = '/usr/local/bin/sage'
+STD = {'propext', 'Classical.choice', 'Quot.sound'}
+
+D25 = 'Vendor/Whole/Dec25/'
+FILES = [D25 + f + '.lean' for f in [
+    'PatchGap/PatchCriterion', 'PatchGap/FourLinks', 'PatchGap/PatchRatio', 'PatchGap/SlabSU2', 'PatchGap/LastDoubling',
+    'SpectralWeight/SlabRatio', 'SpectralWeight/WilsonInfluence', 'SpectralWeight/DoublingDefect', 'SpectralWeight/SmallBoxTwo',
+    'WeakCoupling/BlockFlow', 'WeakCoupling/BlockGap', 'WeakCoupling/TorusBlock', 'WeakCoupling/SignedBlock',
+    'WeakCoupling/SignedTorus', 'WeakCoupling/BlockedArea', 'WeakCoupling/BlockedCharges', 'ToricCode/SpanSheets',
+    'ToricCode/SlabFlux', 'MagneticPath/SplitStep', 'MagneticPath/MagneticGap', 'MagneticPath/BondPath',
+    'YmChainJoins/BlockedLength', 'RootIILimit/RunGap', 'RootIILimit/RunPhysical', 'RootIILimit/RunCover', 'RootIILimit/RunTests',
+    'CurveZeta/PointCounts', 'CurveZeta/LocalZeta', 'CurveZeta/HasseWeil',
+    'CongruentNumbers/Tunnell', 'CongruentNumbers/TunnellClasses', 'CongruentNumbers/TunnellGenus',
+    'CongruentNumbers/TunnellGenusCount', 'CongruentNumbers/TunnellOrders', 'CongruentNumbers/TunnellPrimeCount',
+    'CongruentNumbers/TernaryEichler', 'CongruentNumbers/SixModEight', 'CongruentNumbers/Genocchi',
+    'CongruentNumbers/Triangle', 'CongruentNumbers/Two', 'CongruentNumbers/Three', 'CongruentNumbers/Ten',
+    'BoostCyclotomic/BoostCyclotomic',
+    'NumberFieldAbc/QuadraticNorm', 'NumberFieldAbc/TripleNF', 'NumberFieldAbc/IdealFactors', 'NumberFieldAbc/QuadCoords',
+    'NumberFieldAbc/ArchNF', 'NumberFieldAbc/SavingIdeal', 'NumberFieldAbc/ReplacementNF', 'NumberFieldAbc/DimensionsNF',
+]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean']
+
+# every theorem a section of the page names, by its last component; the generator stops if one is missing or not proved
+CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_time', 'uniformGapW_of_slabLoss', 'four_links',
+         'last_doubling', 'uniformGap_fourteenth', 'uniformGap_two_eighth', 'smallBox_fourteenth', 'smallBox_two_eighth',
+         'mk_reaches', 'mk_uniformGapW', 'wilson_le_mkIter', 'decimation_sign', 'wordZ_le_mkIter', 'blocked_flux_area',
+         'blocked_charges', 'torusS_deficit_area', 'chargePair_area', 'exists_span', 'area_le_card', 'sum_spanSheets_le',
+         'obs_deletion', 'flux_slab_of_smallBox', 'wilsonSplit_hasRatio', 'uniformGap_of_magnetic', 'doubled_gap',
+         'blocked_length_unbounded', 'gap_le_scale', 'rate_gap_bounded', 'Z_zero_normalised', 'renWindow_iff_of_limits',
+         'not_hasFields_scaled', 'covariant_iff_one', 'count_eq', 'localZeta_eq', 'hasProd_zetaFactor', 'zeros_on_lines',
+         'poles_on_line', 'pole_one', 'pole_two', 'isCongruent_iff_curveL_eq_zero', 'isCongruent_of_mod_eight',
+         'not_isCongruent_one', 'not_isCongruent_two', 'not_isCongruent_three', 'not_isCongruent_ten', 'not_isCongruent_prime',
+         'not_isCongruent_two_mul_prime', 'not_isCongruent_mul_primes', 'isCongruent_iff_tunnellCondition_of_mod_eight',
+         'isCongruent_iff_tunnellCondition_of_prime', 'tunnellVanishing_iff', 'tunnellVanishing_iff_classes',
+         'two_mul_coeff_tunnellSeries_genus', 'sum_nbrCount', 'isCongruent_iff_tunnellCondition_of_genusRatio',
+         'cChar_cyclotomic', 'boostChar_rapidity_cyclotomic', 'su2Char_cyclotomic', 'su2Char_eq_zero_iff',
+         'kissingNumber_eq_code', 'octads_add_four_tetrads', 'codeG_tetrads', 'codeG_octads', 'golay_tetrads', 'golay_octads',
+         'abs_discr_add_trace_sq_le', 'exists_triple_small', 'exists_factors_ideal', 'exists_frame', 'place_S_le',
+         'saves_of_idealDivisors', 'exists_replacement', 'frame_fits']
+
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import viewer_nav   # the one list of pages, and the menus of the other pages
+
+
+def src(f):
+    with open(P(f), encoding='utf-8') as h:
+        return h.read()
+
+
+def need(f, *pieces):
+    s = re.sub(r'\s+', ' ', src(f))
+    for x in pieces:
+        if re.sub(r'\s+', ' ', x) not in s:
+            sys.exit(f'dec25: {f} no longer states {x!r}; the page draws it, so check the page before regenerating')
+
+
+def theorems():
+    """Every `theorem` of FILES with its full name (namespaces and sections tracked line by line) and its docstring.
+    Block comments that are not docstrings are blanked first, keeping the line count."""
+    out = []
+    for f in FILES:
+        s = re.sub(r'/-(?!-)(?:.|\n)*?-/', lambda m: '\n' * m.group(0).count('\n'), src(f))
+        lines = s.split('\n')
+        stack, doc, i = [], None, 0
+        while i < len(lines):
+            ln = lines[i]
+            st = ln.strip()
+            top = not ln.startswith((' ', '\t'))
+            m = re.match(r'(namespace|section|noncomputable section)(?:\s+(\S+))?\s*$', st)
+            if m and top:
+                stack.append(('ns' if m.group(1) == 'namespace' else 'sec', m.group(2) or ''))
+                doc = None
+            elif top and re.match(r'end(\s|$)', st):
+                if stack:
+                    stack.pop()
+                doc = None
+            elif top and st.startswith('/--'):
+                acc, j = st[3:], i
+                while '-/' not in acc:
+                    j += 1
+                    acc += ' ' + lines[j]
+                doc = re.sub(r'\s+', ' ', acc[:acc.index('-/')]).strip()
+                i = j
+            elif top and re.match(r'(protected |private )?theorem ', st):
+                if not st.startswith('private'):
+                    name = re.match(r"(?:protected )?theorem ([^\s({\[:]+)", st).group(1)
+                    ns = '.'.join(n for k, n in stack if k == 'ns' and n)
+                    out.append({'n': (ns + '.' if ns else '') + name, 's': name.split('.')[-1], 'f': f,
+                                'm': f[:-len('.lean')].replace('/', '.'), 'd': doc or ''})
+                doc = None
+            elif top and st and not st.startswith(('@[', '--')) and not (st.startswith('open ') and st.endswith(' in')):
+                doc = None
+            i += 1
+    return out
+
+
+def run_axioms(thms):
+    imports = '\n'.join('import ' + f[:-len('.lean')].replace('/', '.') for f in FILES)
+    body = '\n'.join('#print axioms ' + t['n'] for t in thms)
+    cmd = ['sh', P('scripts', 'memguard.sh'), '1500', '0', '1800', 'lake', 'env', 'lean', '--stdin']
+    r = subprocess.run(cmd, input=imports + '\n' + body + '\n', capture_output=True, text=True, cwd=ROOT)
+    with open(AXF, 'w', encoding='utf-8') as h:
+        h.write(r.stdout + r.stderr)
+    print(f'dec25: #print axioms on {len(thms)} theorems, exit {r.returncode}; wrote {os.path.relpath(AXF, ROOT)}')
+
+
+def read_axioms():
+    if not os.path.exists(AXF):
+        sys.exit('dec25: no dag/viewer/dec25.axioms.out; run with --axioms first')
+    ax = {}
+    for m in re.finditer(r"'(\S+)' depends on axioms: \[([^\]]*)\]", open(AXF, encoding='utf-8').read(), re.S):
+        ax[m.group(1)] = sorted(a.strip() for a in m.group(2).replace('\n', ' ').split(',') if a.strip())
+    for m in re.finditer(r"'(\S+)' does not depend on any axioms", open(AXF, encoding='utf-8').read()):
+        ax[m.group(1)] = []
+    return ax
+
+
+SAGE_SRC = r'''
+import json
+out = {'zeta': [float(x) for x in pari('lfunzeros(1, 30)')], 'curves': []}
+for lab in ['11a1', '37a1', '389a1', '5077a1']:
+    E = EllipticCurve(lab)
+    a = E.a_invariants()
+    out['curves'].append({'label': lab, 'a': [int(x) for x in a], 'N': int(E.conductor()), 'rank': int(E.rank()),
+        'zeros': [float(x) for x in pari(E).lfuncreate().lfunzeros(30)],
+        'ap': {int(p): int(E.ap(p)) for p in primes(60)},
+        'cnt': {int(p): [int(E.reduction(p).change_ring(GF(p ** n, 'a')).cardinality()) for n in range(1, 6)]
+                for p in primes(20) if E.conductor() % p}})
+print('SAGEJSON' + json.dumps(out))
+'''
+
+
+def sage_data():
+    r = subprocess.run([SAGE, '-c', SAGE_SRC], capture_output=True, text=True, timeout=600)
+    m = re.search(r'SAGEJSON(.*)', r.stdout)
+    if not m:
+        sys.exit('dec25: Sage gave no data:\n' + r.stderr[-2000:])
+    d = json.loads(m.group(1))
+    for c in d['curves']:   # the point counts are Weil's formula, the statement of count_eq: check before drawing it
+        for p, cs in c['cnt'].items():
+            ap = c['ap'][p]
+            p = int(p)
+            pw = [2, ap]
+            for n in range(2, 6):
+                pw.append(ap * pw[-1] - p * pw[-2])
+            for n in range(1, 6):
+                if cs[n - 1] != p ** n + 1 - pw[n]:
+                    sys.exit(f"dec25: Sage's count for {c['label']} at {p}^{n} is not p^n + 1 - (α^n + β^n)")
+    return d
+
+
+def congruent_check(N=1000):
+    """Each n that a Lean theorem decides must agree with Tunnell's count: a check of the page's two encodings."""
+    def rep(t, c, m):
+        k = 0
+        for x in range(-int(m ** .5) - 1, int(m ** .5) + 2):
+            for y in range(-int((m / t) ** .5) - 1, int((m / t) ** .5) + 2):
+                r = m - x * x - t * y * y
+                if r < 0 or r % c:
+                    continue
+                z2 = r // c
+                z = int(round(z2 ** .5))
+                if z * z == z2:
+                    k += 1 if z == 0 else 2
+        return k
+    bad = []
+    for n in range(1, N + 1):
+        st = cstatus(n)
+        if st is None or st == 'open':
+            continue
+        tun = rep(2, 8, n) == 2 * rep(2, 32, n) if n % 2 else rep(4, 8, n // 2) == 2 * rep(4, 32, n // 2)
+        if tun != (st == 'yes'):
+            bad.append(n)
+    if bad:
+        sys.exit(f'dec25: Lean status and Tunnell count disagree at {bad[:10]}')
+
+
+def isprime(n):
+    return n > 1 and all(n % d for d in range(2, int(n ** .5) + 1))
+
+
+def cstatus(n):
+    """What the Lean says of a squarefree n: 'yes' (congruent), 'no' (not), 'open'; None if n is not squarefree."""
+    if any(n % (d * d) == 0 for d in range(2, int(n ** .5) + 1)):
+        return None
+    if n % 8 in (5, 6, 7):
+        return 'yes'
+    if n in (1, 2, 3, 10) or isprime(n) and n % 8 == 3:
+        return 'no'
+    if n % 2 == 0 and isprime(n // 2) and (n // 2) % 8 == 5:
+        return 'no'
+    for p in range(3, int(n ** .5) + 1):
+        if n % p == 0 and isprime(p) and isprime(n // p) and p != n // p and p % 8 == 3 and (n // p) % 8 == 3:
+            return 'no'
+    return 'open'
+
+
+def main():
+    thms = theorems()
+    if '--axioms' in sys.argv:
+        run_axioms(thms)
+    ax = read_axioms()
+    for t in thms:
+        t['ax'] = ax.get(t['n'])
+    by = {}
+    for t in thms:
+        by.setdefault(t['s'], []).append(t)
+    for c in CITED:
+        if c not in by:
+            sys.exit(f'dec25: no theorem {c} in FILES')
+        if not any(t['ax'] is not None and set(t['ax']) <= STD for t in by[c]):
+            sys.exit(f'dec25: {c} has no standard axiom line in {os.path.relpath(AXF, ROOT)}; run with --axioms')
+    # the numbers the page draws, as the Lean states them
+    need(D25 + 'PatchGap/SlabSU2.lean', 'SlabLoss (wilson 2 hβ) L (1395 / 10000) (18 / 100)', 'theorem uniformGap_two_fifths {β : ℝ} (hβ : 0 ≤ β) (hβ2 : β ≤ 2 / 5)')
+    need(D25 + 'PatchGap/PatchRatio.lean', '(h1 : 2 * δt + 4 * δs < 1)', 'def patchR (δt δs : ℝ) : ℝ := Real.sqrt ((24 : ℕ) ^ 2 / ((24 : ℕ) ^ 2 + (1 - (2 * δt + 4 * δs))))')
+    need(D25 + 'PatchGap/LastDoubling.lean', '1 / 14 ≤ β → β ≤ 2 / 5 → Doubles (wilson 2 hβ) (mkStep (wilson 2 hβ)) f 4')
+    need(D25 + 'SpectralWeight/SlabRatio.lean', 'theorem uniformGap_fourteenth (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 14) : UniformGap N β')
+    need(D25 + 'SpectralWeight/WilsonInfluence.lean', 'theorem uniformGap_two_eighth {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 8) : UniformGap 2 β')
+    need(D25 + 'SpectralWeight/DoublingDefect.lean', 'theorem smallBox_fourteenth (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 14)')
+    need(D25 + 'SpectralWeight/SmallBoxTwo.lean', 'theorem smallBox_two_eighth {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 8)')
+    need(D25 + 'MagneticPath/SplitStep.lean', '(h : 512 * s ≤ Real.exp (-(4 * β)))', 'HasRatio (wilsonSplit N L hs hβ) (1 - Real.exp (-(4 * β)) / 2)')
+    need(D25 + 'ToricCode/OddSheets.lean', 'def sheetBase : ℕ := 576')
+    need(D25 + 'WeakCoupling/BlockGap.lean', 'def Entered (ω : PlaqWeight 2) : Prop := 14 * ((1 - (renorm ω).c) / (1 + (renorm ω).c)) < 1')
+    need(D25 + 'WeakCoupling/BlockFlow.lean', 'def mkStep (ω : PlaqWeight 2) : PlaqWeight 2 := convW (convW (powW ω))', 'w g := ω.w g ^ 4',
+         'w x := ∫ g, ω.w g * ω.w (g⁻¹ * x) ∂sunHaar 2')
+    need(D25 + 'WeakCoupling/BlockedArea.lean', 'torusW (mkIter k (wilson 2 hβ)) L * x ^ (L ^ 2)')
+    need(D25 + 'WeakCoupling/BlockedCharges.lean', 'torusW (mkIter k (wilson 2 hβ)) L * y ^ (min R (L - R) * L)')
+    need(D25 + 'CongruentNumbers/TunnellCounts.lean', 'if n % 2 = 1 then repCount 2 8 n = 2 * repCount 2 32 n else repCount 4 8 (n / 2) = 2 * repCount 4 32 (n / 2)')
+    glue = src('Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean')
+    a4 = [int(x) for x in re.search(r'theorem codeG_tetrads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
+    a8 = [int(x) for x in re.search(r'theorem codeG_octads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
+    need('Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', '((2256 + 1024 * RH.CodeLadder.wcount gen 4 + 256 * RH.CodeLadder.wcount gen 8 : ℕ) : ℕ∞)',
+         'theorem golay_tetrads : RH.CodeLadder.wcount RH.LeechLattice.golayLeech 4 = 0', 'theorem golay_octads : RH.CodeLadder.wcount RH.LeechLattice.golayLeech 8 = 759')
+    for x, y in zip(a4, a8):
+        if 2256 + 1024 * x + 256 * y != 196560:
+            sys.exit('dec25: a code of NiemeierGlue does not sum to 196560')
+    congruent_check()
+    sage = sage_data()
+    data = {'thms': thms, 'cited': CITED, 'a4': a4 + [0], 'a8': a8 + [759],
+            'codes': ['D₂₄', 'D₁₆E₈', 'E₈³', 'D₁₂²', 'D₁₀E₇²', 'D₈³', 'D₆⁴', 'D₄⁶', 'A₁²⁴ (Golay)'], 'sage': sage}
+    nav = viewer_nav.nav_for('dec25.html')
+    css = src('scripts/towerview.py')
+    css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
+    blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    page = HTML.replace('__CSS__', css).replace('__NAV__', nav).replace('__DATA__', blob)
+    with open(OUT, 'w', encoding='utf-8') as h:
+        h.write(page)
+    ok = sum(1 for t in thms if t['ax'] is not None and set(t['ax']) <= STD)
+    noax = [t['n'] for t in thms if t['ax'] is None]
+    other = [t['n'] for t in thms if t['ax'] is not None and not set(t['ax']) <= STD]
+    print(f'dec25: {len(thms)} theorems in {len(FILES)} files; {ok} on the standard axioms, {len(other)} on others {other[:5]}, '
+          f'{len(noax)} with no axiom line; {len(CITED)} cited, all standard; wrote dag/viewer/dec25.html ({os.path.getsize(OUT) // 1024} KB)')
+    viewer_nav.main()
+
+
+HTML = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New in Lean: 25 December</title>
+__CSS__
+<style>
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--surf:#ffffff;--on1:#ffffff;--on2:#ffffff}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s3:#00a888;--surf:#1d2024}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888;--surf:#1d2024}
+#tip{position:fixed;z-index:20;display:none;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:8px;
+  padding:8px 10px;font-size:13px;box-shadow:0 6px 24px rgba(0,0,0,.18);pointer-events:none}
+code{font-family:var(--mono);font-size:12.5px}
+.ok{color:#2f7d4f} .bad{color:var(--hi)} .opn{color:var(--muted)}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:13px}
+input[type=range]{width:180px} input[type=number]{width:70px;font:13px var(--mono)}
+.ax line,.ax path{stroke:var(--grid)} .ax text,.tk{fill:var(--muted);font:11px var(--sans)}
+.lab{fill:var(--ink);font:12.5px var(--sans)} .lab2{fill:var(--muted);font:11.5px var(--sans)}
+.ref{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:6 4;fill:none}
+.cell{cursor:default} .cell:hover rect{stroke:var(--ink);stroke-width:1.5}
+.st td,.st th{text-align:left;vertical-align:top} .st td:last-child{white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;padding:6px 0 6px 34px;position:relative;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:22px;height:22px;border-radius:11px;background:var(--soft);
+  text-align:center;font:12px/22px var(--sans)}
+.big{font-size:16px} .lede{font-size:15.5px}
+h3{font-size:15px;margin:0 0 6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>New in Lean: 25 December</h1>
+  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#running">The running</a><a href="#statements">Statements</a></nav>
+  <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
+</header>
+<div id="tip"></div>
+<main>
+<section id="summary"><h2>What the day's Lean says</h2>
+<div class="card lede">
+<p style="margin-top:0"><b>On the gauge side, both open targets wait for one comparison.</b> Wilson's SU(2) lattice theory in four dimensions now has
+a gap uniform in the volume up to <span class="mono">β = 2/5</span>, where this morning it stopped at <span class="mono">1/8</span>, because each
+plaquette is charged as one unit (<a href="#range">below</a>). From <i>every</i> coupling, doubling the spacing often enough gives a coarse theory that has the gap, an area law for
+the electric flux and an area law between two static charges (<a href="#block">blocking</a>, <a href="#charges">two charges</a>). What is missing is
+the way back: the tree bounds both of Wilson's partition functions, with the flux and without it, by the coarse ones, and the flux is
+their ratio.</p>
+<p><b>On the arithmetic side, three proofs land on three lines, and one hard problem becomes a difference of two lattices.</b> The zeta
+function of an elliptic curve, built from its point counts, has its zeros on <span class="mono">Re s = ½</span> and <span class="mono">3/2</span>
+(Alpöge's Riemann hypothesis, twice) and its poles on <span class="mono">Re s = 1</span> (OpenAI's), the pole at <span class="mono">s = 1</span> of
+order rank + 1. Whether <i>n</i> is the area of a rational right triangle is <span class="mono">L(E_n, 1) = 0</span>, a theorem, and Tunnell's
+count reads it off two lattices of one genus, as the gap at rank 16 is read off <span class="mono">E₈ ⊕ E₈</span> and <span class="mono">D₁₆⁺</span>.</p>
+<p style="margin-bottom:0"><b>And the boost and the rotation are one product.</b> The photon's count
+<span class="mono">1 + q + … + q^k</span> and the spin-<i>k</i>/2 character of a Hecke angle are the same product of cyclotomic polynomials,
+at <span class="mono">q</span> and on the unit circle: light can never vanish, matter vanishes exactly at roots of unity.</p>
+</div></section>
+
+<section id="range"><h2>The gap's range</h2>
+<div class="card">
+<p style="margin-top:0">Each bar is a theorem: the couplings at which it holds. Blue bars are Wilson's own theory; amber bars are a theory beside it
+(two couplings, or the blocked weight), proved at every <span class="mono">β</span>. Hover a bar for its statement.</p>
+<svg id="rangesvg" viewBox="0 0 1000 330"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>Wilson's theory</span><span><i class="sw" style="background:var(--s2)"></i>a theory beside it, every β</span><span>dashed: where the link-by-link method stopped, β = 1/8</span></div>
+</div>
+<div class="row" style="margin-top:14px">
+<div class="card grow"><h3>Why <span class="mono">2/5</span>: the budget of one site</h3>
+<svg id="budgetsvg" viewBox="0 0 600 150"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>2 time plaquettes × 0.1395</span><span><i class="sw" style="background:var(--s2)"></i>4 space plaquettes × 0.18</span></div>
+</div>
+<div class="card grow"><p class="note" style="margin-top:0">A plaquette's four links pull on one another with no fixed sign. Charged link by link, through the
+influence of each single link, the method stopped at <span class="mono">β = 1/8</span>. Averaged over the other links of the plaquette first, a spatial plaquette loses
+<span class="mono">0.18</span> and a time plaquette <span class="mono">0.1395</span> (<code>loss_space</code>, <code>loss_time</code>), and the
+gap needs only <span class="mono">2 δt + 4 δs &lt; 1</span> (<code>uniformGapW_of_slabLoss</code>). At <span class="mono">β = 2/5</span> the sum is
+<span class="mono">0.999</span>: the ratio of the transfer operator is <span class="mono">√(576/576.001)</span>, the same at every side
+(<code>two_fifths_hasRatio</code>). The margin is one thousandth, and that is where the theorem stops. The idea, average a term with no sign before the
+diffusion absorbs it, is from Alpöge and Buckmaster's Navier–Stokes paper; none of their code is used.</p></div>
+</div></section>
+
+<section id="block"><h2>Blocking: from every coupling the coarse theory is strong</h2>
+<div class="row">
+<div class="card grow" style="min-width:420px">
+<svg id="flowsvg" viewBox="0 0 640 330"></svg>
+<div class="ctl"><label>Wilson coupling β <input id="beta" type="range" min="0.2" max="6" step="0.1" value="2.5"></label><span class="mono" id="betaout"></span>
+<label>area-law base y <input id="yy" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></label><span class="mono" id="yout"></span></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>least over largest value of the blocked weight, after k doublings</span><span>dashed: the two thresholds</span></div>
+</div>
+<div class="card grow"><div class="kv" id="flowkv"></div>
+<p class="note">One block step doubles the spacing: the weight to the fourth power, then two convolutions with itself
+(<code>mkStep = convW ∘ convW ∘ powW</code>). It flattens the weight. The gap's criterion asks its floor to be above <span class="mono">13/15</span> of its peak
+(<code>Entered</code>; then a gap uniform in the volume, <code>mk_uniformGapW</code>); once the least value is above <span class="mono">1 − y/1152</span>
+a wrapped plane of flux costs <span class="mono">y^{L²}</span> on every side (<code>blocked_flux_area</code>, with <span class="mono">sheetBase = 576</span>).
+Lean proves that both happen from every <span class="mono">β</span> (<code>mk_reaches</code>); its own count of the steps is exponential in
+<span class="mono">β</span>. The curve here is computed in your browser from the definition, by the character expansion of <span class="mono">SU(2)</span>
+on 400 angles and 60 spins: an illustration, not a receipt. It needs about <span class="mono">4β</span> doublings, which is
+<span class="mono">32β/C</span> with <span class="mono">C = 8</span>, the count <code>blocked_length_unbounded</code> compares with asymptotic freedom: there
+<span class="mono">a · 2^{32β/C} → ∞</span>, so a comparison that loses a bounded amount over these doublings gives a gap of the lattice at each
+coupling and still not the gap of the continuum.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>The way back to Wilson's theory</h3>
+<p class="note" style="margin:0">Proved: the signs of the centre pass through a block step exactly (<code>decimation_sign</code>); Wilson's partition function on the
+side <span class="mono">2^k m</span> is at most the blocked one on the side <span class="mono">m</span>, with a wrapped plane of flux
+(<code>wordZ_le_mkIter</code>) and without (<code>wilson_le_mkIter</code>). Open: a bound on their ratio, which is the flux. For the spectrum
+the same gap is one inequality per doubling, that moving the bonds back costs a state at the threshold at least what it costs the vacuum, less a
+set margin (<code>MoveBound</code>, open; with it <code>doubled_gap</code>). Beside it, for every SU(N) and every <span class="mono">β</span>,
+the step with a small magnetic coupling <span class="mono">512 s ≤ e^{−4β}</span> has the ratio <span class="mono">1 − e^{−4β}/2</span>
+(<code>wilsonSplit_hasRatio</code>), and the path up to <span class="mono">s = β</span> keeps the gap if no state at the threshold has
+magnetic energy below the vacuum's by more than a set margin (<code>uniformGap_of_magnetic</code>; the inequality is open).</p></div>
+</section>
+
+<section id="charges"><h2>Two static charges and the sheet between them</h2>
+<div class="row">
+<div class="card grow"><svg id="chargesvg" viewBox="0 0 420 420"></svg>
+<div class="ctl"><label>side L <input id="cl" type="range" min="4" max="24" step="1" value="12"></label><label>distance R <input id="cr" type="range" min="1" max="11" step="1" value="4"></label>
+<label>y <input id="cy" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></label></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>the two lines of the charges</span><span><i class="sw" style="background:var(--s3);opacity:.35"></i>a sheet that spans them</span></div></div>
+<div class="card grow"><div class="kv" id="chargekv"></div>
+<p class="note">The plane of the two directions of one face of the 4D torus: the charges are lines round the torus in the second direction, a distance
+<span class="mono">R</span> apart in the first. Near a flat weight the pair averages to zero unless the marked faces contain a sheet whose boundary is the
+two lines. Such a sheet exists by the duality of the lattice's code (<code>exists_span</code>), it has at least
+<span class="mono">min(R, L − R) · L</span> faces (<code>area_le_card</code>), and there are few of them (<code>sum_spanSheets_le</code>), so the pair averages
+to at most <span class="mono">y^{min(R, L−R) L}</span> in the blocked theory (<code>blocked_charges</code>). The energy of the pair grows at least like
+<span class="mono">−log y</span> per unit of distance: confinement, for the coarse theory, from every coupling.</p></div>
+</div></section>
+
+<section id="curve"><h2>The zeta function of an elliptic curve</h2>
+<div class="row">
+<div class="card grow" style="min-width:420px">
+<div class="ctl"><label>curve <select id="curvesel"></select></label><span class="mono" id="curveeq"></span></div>
+<svg id="curvesvg" viewBox="0 0 640 440"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s1);border-radius:6px"></i>zero</span><span><i class="sw" style="background:var(--s2)"></i>pole (×)</span><span>the lower half plane is the mirror image</span></div>
+</div>
+<div class="card grow"><p class="note" style="margin-top:0"><span class="mono">Z(E, s) = ζ(s) ζ(s − 1) / L(E, s)</span>, the Euler product of the
+point counts over every <span class="mono">𝔽_{pⁿ}</span> (<code>hasProd_zetaFactor</code>). Its three factors are the curve's
+<span class="mono">H⁰</span>, <span class="mono">H²</span> and <span class="mono">H¹</span>, and each line is placed by a different proof: Alpöge's Riemann
+hypothesis puts the zeros of <span class="mono">ζ(s)</span> on <span class="mono">½</span> and, shifted by one, those of <span class="mono">ζ(s − 1)</span> on
+<span class="mono">3/2</span> (<code>zeros_on_lines</code>); OpenAI's puts the poles on <span class="mono">1</span> (<code>poles_on_line</code>). The rank
+statement makes the pole at <span class="mono">s = 1</span> of order rank + 1 (<code>pole_one</code>), and <span class="mono">s = 2</span> is a simple pole
+(<code>pole_two</code>). The zeros and the rank drawn here are Sage's numbers for four curves of rank 0 to 3; the theorems hold for every
+elliptic curve over <span class="mono">ℚ</span>.</p>
+<h3 style="margin-top:10px">The counts, from one Frobenius</h3>
+<div style="overflow-x:auto"><table class="st" id="counttab"></table></div>
+<p class="note">Sage's counts of <span class="mono">E(𝔽_{pⁿ})</span> against <span class="mono">pⁿ + 1 − αⁿ − βⁿ</span>, with
+<span class="mono">α + β = a_p</span>, <span class="mono">αβ = p</span>, computed here from <span class="mono">a_p</span> alone: Weil's formula,
+<code>count_eq</code>, proved on the Fermat tree's Tate module.</p></div>
+</div></section>
+
+<section id="congruent"><h2>Congruent numbers</h2>
+<div class="card">
+<p style="margin-top:0">Each square is a squarefree <span class="mono">n</span>. <span class="mono">n</span> is the area of a right triangle with rational
+sides exactly when <span class="mono">L(y² = x³ − n²x, 1) = 0</span> (<code>isCongruent_iff_curveL_eq_zero</code>). Filled squares are decided by a
+theorem; outlined squares are open in Lean, and their dot is Tunnell's count, computed in your browser: for odd <span class="mono">n</span>,
+whether <span class="mono">x² + 2y² + 8z² = n</span> has exactly twice as many solutions as <span class="mono">x² + 2y² + 32z² = n</span>. That count
+decides every <span class="mono">n</span> once the vanishing half of Tunnell's formula is proved (<code>tunnellVanishing_iff</code>).</p>
+<div class="ctl"><label>up to <select id="cmax"><option>200</option><option selected>400</option><option>800</option></select></label><span class="muted" id="csum"></span></div>
+<svg id="cgrid" viewBox="0 0 1000 400"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>congruent, a theorem</span><span><i class="sw" style="background:var(--s2)"></i>not congruent, a theorem</span>
+<span><i class="sw" style="border:1.5px solid var(--edge);background:none"></i>open in Lean; dot: Tunnell's count says congruent (blue) or not (orange)</span></div>
+<div style="overflow-x:auto;margin-top:10px"><table class="st" id="ctab"></table></div>
+<p class="note">The theorems: <span class="mono">n ≡ 5, 6, 7 mod 8</span> is congruent (<code>isCongruent_of_mod_eight</code>, from the rank statement, modularity
+and the sign of the functional equation); <span class="mono">1, 2, 3, 10</span>, every prime <span class="mono">p ≡ 3 mod 8</span>, every
+<span class="mono">2p</span> with <span class="mono">p ≡ 5 mod 8</span> and every <span class="mono">pq</span> with <span class="mono">p ≠ q ≡ 3 mod 8</span>
+are not (Fermat's and Genocchi's descents). Tunnell's coefficient is half the difference of the counts of the two classes of the genus of
+<span class="mono">x² + 2y² + 32z²</span> (<code>two_mul_coeff_tunnellSeries_genus</code>), and Kneser's step on such a lattice is Hecke's operator at
+half-integral weight (<code>sum_nbrCount</code>). The generator checks, for every <span class="mono">n ≤ 1000</span>, that each theorem agrees with
+Tunnell's count.</p>
+</div></section>
+
+<section id="cyclo"><h2>The boost and the rotation are one product</h2>
+<div class="row">
+<div class="card grow" style="min-width:420px"><svg id="cyclosvg" viewBox="0 0 640 300"></svg>
+<div class="ctl"><label>spin k/2, k = <input id="ck" type="range" min="1" max="30" step="1" value="11"></label><span class="mono" id="ckout"></span>
+<label>q <input id="cq" type="number" min="2" max="997" value="5"></label></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>the rotation: su2Char k θ = Σ cos((k − 2j)θ)</span><span>dots: its zeros, at e^{2iθ} a primitive d-th root of unity</span></div></div>
+<div class="card grow"><div id="cyclokv" class="mono" style="font-size:13px;line-height:1.7"></div>
+<p class="note">For every complex <span class="mono">z</span>, <span class="mono">e^{kz} Σ_j cosh((k − 2j)z) = ∏ Φ_d(e^{2z})</span> over the divisors
+<span class="mono">d ≠ 1</span> of <span class="mono">k + 1</span> (<code>cChar_cyclotomic</code>). At the rapidity <span class="mono">z = ½ log q</span> it is
+the photon's count, the top line, never zero (<code>boostChar_rapidity_cyclotomic</code>). At <span class="mono">z = iθ</span> it is the rotation drawn
+at left, which vanishes exactly at those roots of unity (<code>su2Char_eq_zero_iff</code>). Values computed here exactly, in integers.</p></div>
+</div></section>
+
+<section id="codes"><h2>Every code reaches 196560</h2>
+<div class="card"><svg id="codesvg" viewBox="0 0 1000 340"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--edge)"></i>the frame, 2256</span><span><i class="sw" style="background:var(--s1)"></i>1024 per word of weight 4</span><span><i class="sw" style="background:var(--s2)"></i>256 per word of weight 8</span></div>
+<p class="note">The nine Niemeier lattices built from a binary code, Construction A. For every doubly-even self-dual code of length 24 the kissing
+number of dimension 24 is <span class="mono">2256 + 1024 A₄ + 256 A₈</span> (<code>kissingNumber_eq_code</code>), so <span class="mono">A₈ + 4A₄ = 759</span>
+(<code>octads_add_four_tetrads</code>); Golay's 759 octads are the code with no word of weight 4 (<code>golay_octads</code>). The counts are read from
+<code>codeG_tetrads</code> and <code>codeG_octads</code>, which take them from the contact numbers of the lattices.</p></div></section>
+
+<section id="abc"><h2>abc over imaginary quadratic fields</h2>
+<div class="row">
+<div class="card grow"><ol class="steps" id="abcsteps"></ol>
+<p class="note">Assembled, these give <code>NFProbesOnePlace 201</code>, and with it abc uniformly over the imaginary quadratic fields, with the
+discriminant to the power 201 in the bound (<code>relativeAbc_imagQuadratic_pow_of_probes</code>). The assembly is open.</p></div>
+<div class="card grow"><h3>Why the power is above 200</h3>
+<p class="note" style="margin-top:0">One size fact, now a theorem: an integer <span class="mono">β</span> of the field outside <span class="mono">ℤ</span> has
+<span class="mono">|disc F| + Tr(β)² ≤ 4 N(β)</span>, so it is never smaller than <span class="mono">√|disc F|/2</span>
+(<code>abs_discr_add_trace_sq_le</code>). Every cheap replacement of a label keeps such a factor, and OpenAI's multipliers then cost a power of the
+discriminant above 200; that last step is an argument on paper. Over <span class="mono">ℚ</span> the same construction is OpenAI's own and closes. A power
+of 1 would need probes other than OpenAI's forms.</p></div>
+</div></section>
+
+<section id="running"><h2>The running of the coupling in Root II</h2>
+<div class="card"><p style="margin-top:0" class="note">For the quantised metric the coupling runs to zero at every time. If the lattices have limit fields and the
+insertions are as steep as the window allows, the gap of the evolution is bounded in the number of points (<code>gap_le_scale</code>,
+<code>rate_gap_bounded</code>), and <span class="mono">Z → 0</span> follows from the rest of the statement (<code>Z_zero_normalised</code>,
+<code>renWindow_iff_of_limits</code>). The price: an observable bounded below by a positive constant, scaled that way, leaves no limit field
+(<code>not_hasFields_scaled</code>), so the part of the field that is constant round the circle has to be treated apart from the waves. A
+renormalisation of <span class="mono">(ħ, n)</span> alone that tends to 1 in the classical limit and serves a cover is 1 (<code>covariant_iff_one</code>).
+All of these are necessary conditions; no limit field is known.</p></div></section>
+
+<section id="statements"><h2>Statements</h2>
+<div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">
+<label><input type="checkbox" id="stcited" checked> only the theorems named on this page</label></div>
+<p class="note" id="stnote"></p>
+<div style="overflow-x:auto"><table class="st" id="sttab"></table></div></div></section>
+<footer class="note" style="margin:20px 0">Generated by <code>scripts/dec25view.py</code> from the Lean source, its <code>#print axioms</code> output
+(<code>dag/viewer/dec25.axioms.out</code>) and Sage. Numbers drawn in the browser are computed from the definitions: pictures, not receipts.</footer>
+</main>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const code = s => esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/`([^`]+)`/g, '<code>$1</code>');
+const STD = ['propext', 'Classical.choice', 'Quot.sound'];
+const BY = {}; D.thms.forEach(t => (BY[t.s] = BY[t.s] || []).push(t));
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, at, parent) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (parent) parent.appendChild(e); return e; }
+function txt(parent, x, y, s, cls, anchor) { const t = el('text', {x, y, class: cls || 'lab', 'text-anchor': anchor || 'start'}, parent); t.textContent = s; return t; }
+const tip = $('tip');
+function hover(node, html) {
+  node.addEventListener('mousemove', e => { tip.innerHTML = typeof html === 'function' ? html() : html; tip.style.display = 'block';
+    const w = tip.offsetWidth, h = tip.offsetHeight; let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + w > innerWidth - 8) x = e.clientX - w - 14; if (y + h > innerHeight - 8) y = e.clientY - h - 14; tip.style.left = x + 'px'; tip.style.top = y + 'px'; });
+  node.addEventListener('mouseleave', () => tip.style.display = 'none');
+}
+function stat(t) {
+  if (!t) return '<span class="bad">not found</span>';
+  if (!t.ax) return '<span class="bad">no axiom line</span>';
+  return t.ax.every(a => STD.includes(a)) ? '<span class="ok">✓ standard axioms</span>' : '<span class="bad">' + esc(t.ax.join(', ')) + '</span>';
+}
+function thm(s) { const t = (BY[s] || [])[0]; return t ? `<code>${esc(t.n)}</code> ${stat(t)}` + (t.d ? '<br>' + code(t.d) : '') : '<code>' + esc(s) + '</code>'; }
+
+/* ---------- the gap's range ---------- */
+(function () {
+  const sv = $('rangesvg'), X0 = 330, X1 = 960, BMAX = 0.5, X = b => X0 + (X1 - X0) * Math.min(b, BMAX) / BMAX;
+  const rows = [
+    {t: 'SU(2): one ratio at every side', a: 0, b: 2 / 5, c: 1, L: ['uniformGap_two_fifths', 'two_fifths_hasRatio'], tag: '2/5'},
+    {t: 'SU(2): the last doubling', a: 1 / 14, b: 2 / 5, c: 1, L: ['last_doubling'], tag: '1/14 to 2/5'},
+    {t: 'SU(N): one ratio at every side', a: 0, b: 1 / 14, c: 1, L: ['uniformGap_fourteenth'], tag: '1/14'},
+    {t: 'SU(2): the one-box inequality', a: 0, b: 1 / 8, c: 1, L: ['smallBox_two_eighth'], tag: '1/8'},
+    {t: 'SU(N): the one-box inequality', a: 0, b: 1 / 14, c: 1, L: ['smallBox_fourteenth'], tag: '1/14'},
+    {t: 'SU(N), magnetic coupling ≤ e^{−4β}/512', a: 0, b: 9, c: 2, L: ['wilsonSplit_hasRatio'], tag: 'every β'},
+    {t: 'SU(2), blocked weight: gap, area laws', a: 0, b: 9, c: 2, L: ['mk_uniformGapW', 'blocked_flux_area', 'blocked_charges'], tag: 'every β'},
+  ];
+  const ax = el('g', {class: 'ax'}, sv);
+  [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(b => { el('line', {x1: X(b), x2: X(b), y1: 20, y2: 300}, ax); txt(ax, X(b), 318, b.toFixed(1), 'tk', 'middle'); });
+  txt(sv, X1, 14, 'β →', 'lab2', 'end');
+  el('line', {x1: X(1 / 8), x2: X(1 / 8), y1: 20, y2: 300, class: 'ref'}, sv);
+  txt(sv, X(1 / 8) + 4, 32, 'link by link: 1/8', 'lab2');
+  rows.forEach((r, i) => {
+    const y = 46 + i * 38, g = el('g', {class: 'cell'}, sv);
+    txt(g, X0 - 12, y + 15, r.t, 'lab', 'end');
+    const x1 = X(r.a), x2 = r.b > BMAX ? X1 : X(r.b), w = Math.max(x2 - x1, 3);
+    el('rect', {x: x1, y: y + 2, width: w, height: 20, rx: 4, fill: r.c === 1 ? 'var(--s1)' : 'var(--s2)'}, g);
+    el('rect', {x: X0 - 320, y: y - 4, width: X1 - X0 + 330, height: 32, fill: 'transparent'}, g);
+    if (r.b > BMAX) txt(g, x2 - 8, y + 16, '→ every β', 'lab', 'end').setAttribute('style', 'fill:#fff');
+    else txt(g, x2 + 6, y + 16, r.tag, 'lab2');
+    hover(g, () => '<b>' + esc(r.t) + '</b><br>' + r.L.map(thm).join('<br><br>'));
+  });
+})();
+(function () {
+  const sv = $('budgetsvg'), X0 = 40, X1 = 560, X = v => X0 + (X1 - X0) * v, dt = 0.1395, ds = 0.18;
+  const ax = el('g', {class: 'ax'}, sv);
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => { el('line', {x1: X(v), x2: X(v), y1: 30, y2: 100}, ax); txt(ax, X(v), 118, v, 'tk', 'middle'); });
+  const a = 2 * dt, b = 4 * ds;
+  const g1 = el('g', {class: 'cell'}, sv), g2 = el('g', {class: 'cell'}, sv);
+  el('rect', {x: X(0), y: 44, width: X(a) - X(0) - 1, height: 24, rx: 4, fill: 'var(--s1)'}, g1);
+  el('rect', {x: X(a) + 1, y: 44, width: X(a + b) - X(a) - 1, height: 24, rx: 4, fill: 'var(--s2)'}, g2);
+  txt(g1, (X(0) + X(a)) / 2, 61, '0.279', 'lab', 'middle').setAttribute('style', 'fill:#fff');
+  txt(g2, (X(a) + X(a + b)) / 2, 61, '0.720', 'lab', 'middle').setAttribute('style', 'fill:#fff');
+  hover(g1, () => '<b>2 δt = 2 × 0.1395 = 0.279</b><br>' + thm('loss_time'));
+  hover(g2, () => '<b>4 δs = 4 × 0.18 = 0.72</b><br>' + thm('loss_space'));
+  el('line', {x1: X(1), x2: X(1), y1: 30, y2: 100, class: 'ref'}, sv);
+  txt(sv, X(1), 24, 'budget 1: sum 0.999', 'lab2', 'end');
+  txt(sv, X0, 142, 'one site: its 2 time and 4 space plaquettes, each charged as a unit (uniformGapW_of_slabLoss)', 'lab2');
+})();
+
+/* ---------- the block flow, computed from the definition ---------- */
+const M = 400, J = 60, TH = Array.from({length: M + 1}, (_, i) => Math.PI * i / M);
+function chi(j, i) { const t = TH[i]; return i === 0 ? j + 1 : i === M ? (j % 2 ? -(j + 1) : j + 1) : Math.sin((j + 1) * t) / Math.sin(t); }
+function blockFlow(beta, K) {
+  let w = TH.map(t => Math.exp(-beta * (1 - Math.cos(t)))); const out = [];
+  for (let k = 0; k <= K; k++) {
+    const mx = Math.max(...w), mn = Math.min(...w); out.push(mn / mx);
+    const w4 = w.map(x => Math.pow(x / mx, 4)), cf = [];
+    for (let j = 0; j < J; j++) { let s = 0; for (let i = 0; i <= M; i++) s += (i === 0 || i === M ? 0.5 : 1) * w4[i] * Math.sin((j + 1) * TH[i]) * Math.sin(TH[i]); cf.push(s * 2 / M / (j + 1)); }
+    const a = cf.map((c, j) => (j + 1) * Math.pow(c / cf[0], 4));
+    w = TH.map((_, i) => { let s = 0; for (let j = 0; j < J; j++) s += a[j] * chi(j, i); return Math.max(s, 1e-300); });
+  }
+  return out;
+}
+function drawFlow() {
+  const beta = +$('beta').value, y = +$('yy').value; $('betaout').textContent = beta.toFixed(1); $('yout').textContent = y.toFixed(2);
+  const K = Math.ceil(4 * beta) + 4, r = blockFlow(beta, K), sv = $('flowsvg'); sv.innerHTML = '';
+  const X0 = 56, X1 = 620, Y0 = 290, Y1 = 20, X = k => X0 + (X1 - X0) * k / K, Y = v => Y0 - (Y0 - Y1) * v;
+  const ax = el('g', {class: 'ax'}, sv);
+  [0, 0.25, 0.5, 0.75, 1].forEach(v => { el('line', {x1: X0, x2: X1, y1: Y(v), y2: Y(v)}, ax); txt(ax, X0 - 8, Y(v) + 4, v, 'tk', 'end'); });
+  for (let k = 0; k <= K; k += Math.max(1, Math.round(K / 10))) txt(ax, X(k), Y0 + 18, k, 'tk', 'middle');
+  txt(sv, (X0 + X1) / 2, Y0 + 36, 'doublings k', 'lab2', 'middle');
+  const tEnt = 13 / 15, tArea = 1 - y / 1152;
+  [[tEnt, 'criterion of the gap: 13/15'], [tArea, 'area law y^{L²}: 1 − y/1152']].forEach(([v, s], i) => {
+    el('line', {x1: X0, x2: X1, y1: Y(v), y2: Y(v), class: 'ref'}, sv); txt(sv, X0 + 6, Y(v) + (i ? -6 : 14), s, 'lab2'); });
+  el('path', {d: r.map((v, k) => (k ? 'L' : 'M') + X(k) + ' ' + Y(v)).join(''), stroke: 'var(--s1)', 'stroke-width': 2, fill: 'none', 'stroke-linejoin': 'round'}, sv);
+  r.forEach((v, k) => { const g = el('g', {}, sv); el('circle', {cx: X(k), cy: Y(v), r: 4, fill: 'var(--s1)', stroke: 'var(--panel)', 'stroke-width': 2}, g);
+    el('circle', {cx: X(k), cy: Y(v), r: 10, fill: 'transparent'}, g); hover(g, `after ${k} doubling${k === 1 ? '' : 's'}: least/largest = <b>${v.toPrecision(5)}</b>`); });
+  const kE = r.findIndex(v => v > tEnt), kA = r.findIndex(v => v >= tArea);
+  $('flowkv').innerHTML = `<span>gap of the coarse theory from</span><b>${kE < 0 ? '—' : kE + ' doublings'}</b><span>area law with y = ${y.toFixed(2)} from</span><b>${kA < 0 ? '—' : kA + ' doublings'}</b><span>4β − 1</span><b>${(4 * beta - 1).toFixed(1)}</b><span>the spacing grows by</span><b>2^${kA < 0 ? '?' : kA}</b>`;
+}
+['beta', 'yy'].forEach(id => $(id).addEventListener('input', drawFlow));
+
+/* ---------- two charges ---------- */
+function drawCharges() {
+  const L = +$('cl').value; const cr = $('cr'); cr.max = L - 1; if (+cr.value > L - 1) cr.value = L - 1; const R = +cr.value, y = +$('cy').value;
+  const sv = $('chargesvg'); sv.innerHTML = ''; const S = 380 / L, O = 20, A = Math.min(R, L - R) * L;
+  for (let i = 0; i <= L; i++) { el('line', {x1: O + i * S, x2: O + i * S, y1: O, y2: O + L * S, stroke: 'var(--grid)'}, sv); el('line', {y1: O + i * S, y2: O + i * S, x1: O, x2: O + L * S, stroke: 'var(--grid)'}, sv); }
+  const x1 = Math.floor(L / 4), x2 = (x1 + R) % L;
+  if (R <= L - R) el('rect', {x: O + x1 * S, y: O, width: R * S, height: L * S, fill: 'var(--s3)', 'fill-opacity': 0.3}, sv);
+  else { el('rect', {x: O + x2 * S, y: O, width: (L - x2) * S, height: L * S, fill: 'var(--s3)', 'fill-opacity': 0.3}, sv); el('rect', {x: O, y: O, width: x1 * S, height: L * S, fill: 'var(--s3)', 'fill-opacity': 0.3}, sv); }
+  [x1, x2].forEach(x => el('line', {x1: O + x * S, x2: O + x * S, y1: O, y2: O + L * S, stroke: 'var(--s1)', 'stroke-width': 3}, sv));
+  el('rect', {x: O, y: O, width: L * S, height: L * S, fill: 'none', stroke: 'var(--line)'}, sv);
+  $('chargekv').innerHTML = `<span>side L, distance R</span><b>${L}, ${R}</b><span>least area of a spanning sheet</span><b>min(R, L − R) · L = ${A}</b><span>bound on the pair's average</span><b>y^${A} = ${Math.pow(y, A).toExponential(3)}</b><span>energy per unit of distance, at least</span><b>−log y = ${(-Math.log(y)).toFixed(3)}</b>`;
+}
+['cl', 'cr', 'cy'].forEach(id => $(id).addEventListener('input', drawCharges));
+
+/* ---------- a curve's zeta ---------- */
+function weier(a) { const [a1, a2, a3, a4, a6] = a, t = (c, s) => c === 0 ? '' : (c > 0 ? ' + ' : ' − ') + (Math.abs(c) === 1 && s ? '' : Math.abs(c)) + s;
+  return 'y²' + t(a1, 'xy') + t(a3, 'y') + ' = x³' + t(a2, 'x²') + t(a4, 'x') + t(a6, ''); }
+const sel = $('curvesel'); D.sage.curves.forEach((c, i) => { const o = document.createElement('option'); o.value = i; o.textContent = `${c.label}, rank ${c.rank}`; sel.appendChild(o); });
+function drawCurve() {
+  const c = D.sage.curves[+sel.value]; $('curveeq').textContent = `${weier(c.a)}, conductor ${c.N}`;
+  const sv = $('curvesvg'); sv.innerHTML = ''; const X0 = 50, X1 = 620, Y0 = 400, Y1 = 16, X = x => X0 + (X1 - X0) * x / 2.5, Y = t => Y0 - (Y0 - Y1) * t / 30;
+  const ax = el('g', {class: 'ax'}, sv);
+  [0, 10, 20, 30].forEach(t => { el('line', {x1: X0, x2: X1, y1: Y(t), y2: Y(t)}, ax); txt(ax, X0 - 8, Y(t) + 4, t, 'tk', 'end'); });
+  [0, 0.5, 1, 1.5, 2, 2.5].forEach(x => txt(ax, X(x), Y0 + 18, x, 'tk', 'middle'));
+  txt(sv, X1, Y0 + 30, 'Re s', 'lab2', 'end'); txt(sv, X0 + 4, Y1 + 12, 'Im s', 'lab2');
+  [[0.5, 'H⁰: ζ(s)'], [1, 'H¹: L(E, s)'], [1.5, 'H²: ζ(s − 1)']].forEach(([x, s]) => { el('line', {x1: X(x), x2: X(x), y1: Y0, y2: Y1, class: 'ref'}, sv); txt(sv, X(x) + 4, Y1 + 28, s, 'lab2'); });
+  const rk = c.zeros.filter(t => Math.abs(t) < 1e-6).length;
+  const zero = (x, t, why) => { const g = el('g', {}, sv); el('circle', {cx: X(x), cy: Y(t), r: 5, fill: 'var(--s1)', stroke: 'var(--panel)', 'stroke-width': 2}, g); el('circle', {cx: X(x), cy: Y(t), r: 11, fill: 'transparent'}, g); hover(g, why); };
+  const pole = (x, t, ord, why) => { const g = el('g', {}, sv), s = 6; el('path', {d: `M${X(x) - s} ${Y(t) - s}L${X(x) + s} ${Y(t) + s}M${X(x) - s} ${Y(t) + s}L${X(x) + s} ${Y(t) - s}`, stroke: 'var(--s2)', 'stroke-width': 2.5, 'stroke-linecap': 'round'}, g);
+    if (ord > 1) txt(g, X(x) + 9, Y(t) - 6, 'order ' + ord, 'lab'); el('circle', {cx: X(x), cy: Y(t), r: 12, fill: 'transparent'}, g); hover(g, why); };
+  D.sage.zeta.forEach(t => { zero(0.5, t, `zero at ½ + ${t.toFixed(4)}i: a zero of ζ(s)<br>${thm('zeros_on_lines')}`); zero(1.5, t, `zero at 3/2 + ${t.toFixed(4)}i: a zero of ζ(s − 1)<br>${thm('zeros_on_lines')}`); });
+  c.zeros.filter(t => t > 1e-6).forEach(t => pole(1, t, 1, `pole at 1 + ${t.toFixed(4)}i: a zero of L(E, s)<br>${thm('poles_on_line')}`));
+  pole(1, 0, rk + 1, `pole at s = 1 of order ${rk} + 1: the pole of ζ(s) and the zeros of L(E, s); Sage's rank ${c.rank}<br>${thm('pole_one')}`);
+  pole(2, 0, 1, `simple pole at s = 2, the pole of ζ(s − 1)<br>${thm('pole_two')}`);
+  const rows = ['<tr><th>p</th><th>a_p</th>' + ['', '²', '³', '⁴', '⁵'].map(e => `<th>#E(𝔽<sub>p${e}</sub>)</th>`).join('') + '<th></th></tr>'];
+  Object.keys(c.cnt).forEach(p => { const P = +p, ap = c.ap[p]; const pw = [2, ap]; for (let n = 2; n <= 5; n++) pw.push(ap * pw[n - 1] - P * pw[n - 2]);
+    let ok = true; const cells = c.cnt[p].map((v, i) => { const f = Math.pow(P, i + 1) + 1 - pw[i + 1]; if (f !== v) ok = false; return `<td class="mono">${v}</td>`; });
+    rows.push(`<tr><td>${P}</td><td>${ap}</td>${cells.join('')}<td>${ok ? '<span class="ok" title="every count is pⁿ + 1 − αⁿ − βⁿ">✓</span>' : '<span class="bad">differs</span>'}</td></tr>`); });
+  $('counttab').innerHTML = rows.join('');
+}
+sel.addEventListener('change', drawCurve);
+
+/* ---------- congruent numbers ---------- */
+function isprime(n) { if (n < 2) return false; for (let d = 2; d * d <= n; d++) if (n % d === 0) return false; return true; }
+function sqfree(n) { for (let d = 2; d * d <= n; d++) if (n % (d * d) === 0) return false; return true; }
+function cstatus(n) {
+  if (n % 8 === 5 || n % 8 === 6 || n % 8 === 7) return ['yes', 'n ≡ ' + n % 8 + ' mod 8', 'isCongruent_of_mod_eight'];
+  if (n === 1) return ['no', 'Fermat', 'not_isCongruent_one']; if (n === 2) return ['no', '2', 'not_isCongruent_two'];
+  if (n === 3) return ['no', '3', 'not_isCongruent_three']; if (n === 10) return ['no', '10', 'not_isCongruent_ten'];
+  if (isprime(n) && n % 8 === 3) return ['no', 'a prime ≡ 3 mod 8', 'not_isCongruent_prime'];
+  if (n % 2 === 0 && isprime(n / 2) && (n / 2) % 8 === 5) return ['no', '2p, p ≡ 5 mod 8', 'not_isCongruent_two_mul_prime'];
+  for (let p = 3; p * p <= n; p++) if (n % p === 0 && isprime(p) && isprime(n / p) && p !== n / p && p % 8 === 3 && (n / p) % 8 === 3) return ['no', 'pq, p, q ≡ 3 mod 8', 'not_isCongruent_mul_primes'];
+  return ['open', '', 'tunnellVanishing_iff_classes'];
+}
+function rep(t, c, m) { let k = 0; const B = Math.floor(Math.sqrt(m)); for (let x = -B; x <= B; x++) { const r0 = m - x * x; if (r0 < 0) continue; const By = Math.floor(Math.sqrt(r0 / t));
+  for (let y = -By; y <= By; y++) { const r = r0 - t * y * y; if (r < 0) continue; if (r % c) continue; const z2 = r / c, z = Math.round(Math.sqrt(z2)); if (z * z === z2) k += z === 0 ? 1 : 2; } } return k; }
+function tunnell(n) { if (n % 2) { const a = rep(2, 8, n), b = rep(2, 32, n); return [a === 2 * b, `x² + 2y² + 8z² = ${n}: ${a}; x² + 2y² + 32z² = ${n}: ${b}`]; }
+  const m = n / 2, a = rep(4, 8, m), b = rep(4, 32, m); return [a === 2 * b, `x² + 4y² + 8z² = ${m}: ${a}; x² + 4y² + 32z² = ${m}: ${b}`]; }
+function drawCongruent() {
+  const N = +$('cmax').value, ns = []; for (let n = 1; n <= N; n++) if (sqfree(n)) ns.push(n);
+  const cols = 25, S = 38, rowsN = Math.ceil(ns.length / cols), sv = $('cgrid'); sv.setAttribute('viewBox', `0 0 ${cols * S + 4} ${rowsN * S + 4}`); sv.innerHTML = '';
+  const tally = {}; for (let r = 1; r < 8; r++) tally[r] = {yes: 0, no: 0, oy: 0, on: 0};
+  ns.forEach((n, i) => { const [st, why, th] = cstatus(n), [tc, cnt] = tunnell(n), x = (i % cols) * S + 2, y = Math.floor(i / cols) * S + 2, g = el('g', {class: 'cell'}, sv);
+    const T = tally[n % 8]; if (st === 'yes') T.yes++; else if (st === 'no') T.no++; else if (tc) T.oy++; else T.on++;
+    if (st === 'open') { el('rect', {x: x + 1, y: y + 1, width: S - 4, height: S - 4, rx: 4, fill: 'none', stroke: 'var(--edge)', 'stroke-width': 1.5}, g);
+      el('circle', {cx: x + S - 9, cy: y + 8, r: 4, fill: tc ? 'var(--s1)' : 'var(--s2)'}, g); txt(g, x + S / 2 - 1, y + S / 2 + 5, n, 'lab', 'middle'); }
+    else { el('rect', {x: x + 1, y: y + 1, width: S - 4, height: S - 4, rx: 4, fill: st === 'yes' ? 'var(--s1)' : 'var(--s2)'}, g);
+      txt(g, x + S / 2 - 1, y + S / 2 + 5, n, 'lab', 'middle').setAttribute('style', 'fill:#fff'); }
+    hover(g, () => `<b>n = ${n}</b>, ${n % 8} mod 8<br>${st === 'yes' ? 'congruent, a theorem (' + why + ')' : st === 'no' ? 'not congruent, a theorem (' + why + ')' : 'open in Lean'}<br><span class="mono">${cnt}</span><br>Tunnell's count: ${tc ? 'congruent' : 'not congruent'}<br><br>${thm(th)}`); });
+  const rows = ['<tr><th>n mod 8</th><th>congruent, a theorem</th><th>not congruent, a theorem</th><th>open: Tunnell says congruent</th><th>open: Tunnell says not</th></tr>'];
+  [1, 2, 3, 5, 6, 7].forEach(r => { const T = tally[r]; rows.push(`<tr><td>${r}</td><td>${T.yes}</td><td>${T.no}</td><td>${T.oy}</td><td>${T.on}</td></tr>`); });
+  $('ctab').innerHTML = rows.join('');
+  const dec = ns.filter(n => cstatus(n)[0] !== 'open').length; $('csum').textContent = `${ns.length} squarefree n; ${dec} decided by a theorem, ${ns.length - dec} open`;
+}
+$('cmax').addEventListener('change', drawCongruent);
+
+/* ---------- cyclotomic ---------- */
+function gcd(a, b) { while (b) [a, b] = [b, a % b]; return a; }
+const PHI = {}; function phi(d, q) { const key = d + ',' + q; if (PHI[key] !== undefined) return PHI[key]; let v = BigInt(q) ** BigInt(d) - 1n;
+  for (let e = 1; e < d; e++) if (d % e === 0) v /= phi(e, q); return PHI[key] = v; }
+function drawCyclo() {
+  const k = +$('ck').value, q = Math.max(2, Math.min(997, Math.round(+$('cq').value || 2))); $('ckout').textContent = k + '/2';
+  const sv = $('cyclosvg'); sv.innerHTML = ''; const X0 = 50, X1 = 620, Y0 = 270, Y1 = 14, X = t => X0 + (X1 - X0) * t / Math.PI, Y = v => (Y0 + Y1) / 2 - (Y0 - Y1) / 2 * v / (k + 1);
+  const ax = el('g', {class: 'ax'}, sv); el('line', {x1: X0, x2: X1, y1: Y(0), y2: Y(0)}, ax); el('line', {x1: X0, x2: X0, y1: Y1, y2: Y0}, ax);
+  txt(ax, X0 - 6, Y(k + 1) + 4, k + 1, 'tk', 'end'); txt(ax, X0 - 6, Y(-(k + 1)) + 4, -(k + 1), 'tk', 'end'); txt(ax, X0 - 6, Y(0) + 4, 0, 'tk', 'end');
+  [[0, '0'], [Math.PI / 2, 'π/2'], [Math.PI, 'π']].forEach(([t, s]) => txt(ax, X(t), Y0 + 18, s, 'tk', 'middle')); txt(sv, X1 - 24, Y0 + 18, 'θ', 'lab2', 'end');
+  const pts = []; for (let i = 0; i <= 600; i++) { const t = Math.PI * i / 600; let s = 0; for (let j = 0; j <= k; j++) s += Math.cos((k - 2 * j) * t); pts.push([X(t), Y(s)]); }
+  el('path', {d: pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(''), stroke: 'var(--s1)', 'stroke-width': 2, fill: 'none'}, sv);
+  for (let m = 1; m <= k; m++) { const t = Math.PI * m / (k + 1), d = (k + 1) / gcd(m, k + 1), g = el('g', {}, sv);
+    el('circle', {cx: X(t), cy: Y(0), r: 4, fill: 'var(--s1)', stroke: 'var(--panel)', 'stroke-width': 2}, g); el('circle', {cx: X(t), cy: Y(0), r: 10, fill: 'transparent'}, g);
+    if (k <= 12) txt(g, X(t), Y(0) - 10, 'd=' + d, 'lab2', 'middle');
+    hover(g, `θ = ${m}π/${k + 1}: e^{2iθ} is a primitive ${d}-th root of unity, and Φ_${d} vanishes there<br>${thm('su2Char_eq_zero_iff')}`); }
+  const ds = []; for (let d = 2; d <= k + 1; d++) if ((k + 1) % d === 0) ds.push(d);
+  let tot = 0n; for (let j = 0; j <= k; j++) tot += BigInt(q) ** BigInt(j); let prod = 1n; ds.forEach(d => prod *= phi(d, q));
+  $('cyclokv').innerHTML = `1 + ${q} + … + ${q}^${k} = ${tot}<br>= ${ds.map(d => `Φ_${d}(${q})`).join(' · ')}<br>= ${ds.map(d => phi(d, q).toString()).join(' · ')}` + (prod === tot ? ' <span class="ok">✓</span>' : ' <span class="bad">≠</span>') +
+    `<br><span class="muted">√${q}^${k} · boostChar(${k}, ½ log ${q}) is this number; su2Char(${k}, θ) has the ${k} zeros drawn.</span>`;
+}
+['ck', 'cq'].forEach(id => $(id).addEventListener('input', drawCyclo));
+
+/* ---------- codes ---------- */
+(function () {
+  const sv = $('codesvg'), X0 = 150, X1 = 900, T = 196560, X = v => X0 + (X1 - X0) * v / T, ax = el('g', {class: 'ax'}, sv);
+  [0, 50000, 100000, 150000, T].forEach(v => { el('line', {x1: X(v), x2: X(v), y1: 10, y2: 318}, ax); txt(ax, X(v), 334, v === T ? '196560' : (v / 1000) + 'K', 'tk', 'middle'); });
+  D.codes.forEach((nm, i) => { const y = 14 + i * 34, a4 = D.a4[i], a8 = D.a8[i], segs = [[2256, 'var(--edge)', 'frame ±2eᵢ and the code: 2256'], [1024 * a4, 'var(--s1)', `1024 × A₄ = 1024 × ${a4} = ${1024 * a4}`], [256 * a8, 'var(--s2)', `256 × A₈ = 256 × ${a8} = ${256 * a8}`]];
+    txt(sv, X0 - 10, y + 15, nm, 'lab', 'end'); let x = 0;
+    segs.forEach(([v, c, s]) => { if (!v) return; const g = el('g', {class: 'cell'}, sv); el('rect', {x: X(x) + (x ? 1 : 0), y, width: Math.max(X(x + v) - X(x) - (x ? 2 : 1), 1), height: 22, rx: 3, fill: c}, g);
+      hover(g, `<b>${esc(nm)}</b>: A₄ = ${a4}, A₈ = ${a8}<br>${s}<br>2256 + 1024 A₄ + 256 A₈ = ${2256 + 1024 * a4 + 256 * a8}<br><br>${thm('kissingNumber_eq_code')}`); x += v; });
+    txt(sv, X(T) + 8, y + 15, `A₄ ${a4}, A₈ ${a8}`, 'lab2'); });
+  el('line', {x1: X(T), x2: X(T), y1: 6, y2: 318, class: 'ref'}, sv);
+})();
+
+/* ---------- abc steps ---------- */
+(function () {
+  const S = [['the triple, with its ideals', 'exists_triple_small'], ['the factors, OpenAI\u2019s group_powers on ideals', 'exists_factors_ideal'],
+    ['coordinates in an integral basis 1, ω', 'exists_frame'], ['the bounds at the one infinite place', 'place_S_le'],
+    ['the saving, with ideals in place of elements', 'saves_of_idealDivisors'], ['the cheap replacements', 'exists_replacement'], ['the dimensions', 'frame_fits']];
+  $('abcsteps').innerHTML = S.map(([w, s]) => { const t = (BY[s] || [])[0]; return `<li>${esc(w)}<br><code>${esc(t ? t.n : s)}</code> ${stat(t)}</li>`; }).join('');
+})();
+
+/* ---------- statements ---------- */
+function drawStatements() {
+  const q = $('stq').value.toLowerCase(), only = $('stcited').checked, C = new Set(D.cited); let mod = '', n = 0; const rows = ['<tr><th>statement</th><th>what it says</th><th>status</th></tr>'];
+  D.thms.forEach(t => { if (only && !C.has(t.s)) return; if (q && !(t.n.toLowerCase().includes(q) || t.d.toLowerCase().includes(q))) return; n++;
+    if (t.m !== mod) { mod = t.m; rows.push(`<tr><td colspan="3" class="muted" style="padding-top:12px"><a href="../../${esc(t.f)}">${esc(t.m)}</a></td></tr>`); }
+    rows.push(`<tr><td><code>${esc(t.n)}</code></td><td>${code(t.d)}</td><td>${stat(t)}</td></tr>`); });
+  $('sttab').innerHTML = rows.join('');
+  const ok = D.thms.filter(t => t.ax && t.ax.every(a => STD.includes(a))).length;
+  $('stnote').textContent = `${n} shown. ${D.thms.length} theorems in ${new Set(D.thms.map(t => t.m)).size} modules; ${ok} print only the three standard axioms, read from #print axioms.`;
+}
+$('stq').addEventListener('input', drawStatements); $('stcited').addEventListener('change', drawStatements);
+drawFlow(); drawCharges(); drawCurve(); drawCongruent(); drawCyclo(); drawStatements();
+</script>
+</body>
+</html>
+"""
+
+if __name__ == '__main__':
+    main()

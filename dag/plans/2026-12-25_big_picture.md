@@ -3027,5 +3027,57 @@ Read 2026-12-25 night, from the statements (`Thermo*`, `ActionHeat*`, `Planck*`,
 **On disk, not committed, another session's** (`Vendor/Whole/Dec25/PatchGap/`, five modules, headers read): a gap from
 patches charged as units. `patch_hasRatio`: if every time plaquette has patch loss `δt` and every spatial one `δs` with
 `2δt + 4δs < 1`, the 4D transfer operator has the ratio `√(576/(577 − 2δt − 4δs))` at every side `L ≥ 3`, the number
-of sites not entering. It is a new form of the open input of group 1; not cited in the README until it is committed
-and checked.
+of sites not entering. It is a new form of the open input of group 1. (Committed since, with 13 modules, and read in 10.52:
+it gives `UniformGap 2 β` up to `β = 2/5`.)
+
+### 10.52 The commits of the evening, read in source: the gap to 2/5, the coarse theory that confines, a curve's zeta, Tunnell's genus
+
+Read 2026-12-25 evening, statements and docstrings, every theorem named here printed on the three standard axioms
+(`#print axioms`, the record is `dag/viewer/dec25.axioms.out`). Commits `39ce554ad` to `1f3fce6c9`. The README has them.
+
+1. *The gap reaches `β = 2/5` for SU(2), and the reason is one change of bookkeeping* (`PatchGap/`, 13 modules).
+   `uniformGap_two_fifths`: Wilson's 4D SU(2) theory has one ratio at every side `L ≥ 3` for `0 ≤ β ≤ 2/5`
+   (`two_fifths_hasRatio`, ratio `√(576/576.001)`); before, `1/8` (`uniformGap_two_eighth`) and `1/14` for every SU(N)
+   (`uniformGap_fourteenth`). The criterion is `uniformGapW_of_slabLoss`: if each time plaquette loses `δt` and each spatial
+   one `δs` *as a unit* and `2δt + 4δs < 1`, there is a gap, for every SU(N) and every plaquette weight. For Wilson's SU(2) weight at
+   `β ≤ 2/5`: `δs = 0.18`, `δt = 0.1395` (`loss_space`, `loss_time`), sum `0.999`. A plaquette's links pull on each other with no
+   sign; charged pair by pair the correlation `c` enters as `3c`, averaged first it enters as `c²` (`four_links`). This is the
+   Navier–Stokes move (Alpöge–Buckmaster's `stretch_mean_bound`: average the term with no sign, then let diffusion absorb it), and
+   it is the first import from that body into the gauge side. `last_doubling`: one doubling with one factor on `1/14 ≤ β ≤ 2/5`.
+   The margin at `2/5` is one thousandth; above it the weight before the last doubling is `mkIter`, whose losses are not bounded.
+2. *From every coupling the blocked theory has everything the fine one is asked for* (`WeakCoupling/Blocked*`,
+   `ToricCode/SpanSheets`). After enough doublings: the gap (`mk_uniformGapW`), a wrapped plane of flux costing `y^{L²}` on every side
+   (`blocked_flux_area`), two static charges averaging to `y^{min(R, L−R) L}` (`blocked_charges`). The geometry: near a flat weight the
+   pair averages to zero unless the marked faces contain a sheet spanning the two lines; it exists by the code's duality
+   (`exists_span`), has area `≥ min(R, L−R) L` (`area_le_card`), and the sheets are few (`sum_spanSheets_le`). This is hub 2 (the
+   rapidity, here the spacing) meeting the lattice code of 10.4. The way back: signs pass through a block step exactly
+   (`decimation_sign`), and both of Wilson's partition functions, with and without the plane, are bounded above by the blocked ones
+   (`wordZ_le_mkIter`, `wilson_le_mkIter`). The flux is their ratio, so no area law for Wilson's theory follows. The spectral form
+   of the same missing comparison is `MoveBound` (`doubled_gap`), and beside it `MagneticBound` (`uniformGap_of_magnetic`, from the
+   proved `wilsonSplit_hasRatio` at a small magnetic coupling). `blocked_length_unbounded`: along OpenAI's running,
+   `a · 2^{32β/C} → ∞`, so a comparison losing a bounded amount over the doublings is a lattice gap at each `β` and not the
+   continuum's.
+3. *Root II: the coupling runs to zero, and the circle's average has to be treated apart* (`RootIILimit/Run*`). Necessary
+   conditions from the limit fields themselves: `gap_le_scale`, `rate_gap_bounded`, `Z_zero_normalised`, `renWindow_iff_of_limits`;
+   `not_hasFields_scaled` (no limit field for an observable bounded below, scaled by the window); `covariant_iff_one`. The two
+   targets meet here as in 10.49: both stop at how the coupling runs with the scale, and today's Lean on each side is about that.
+4. *A curve's zeta function: three proofs on three lines* (`CurveZeta/`). `count_eq` (Weil's counts from the Fermat tree's Tate
+   module, `rep_frobN` new), `localZeta_eq`, `hasProd_zetaFactor`, `zeros_on_lines` (Alpöge twice: `H⁰`, `H²`), `poles_on_line`
+   (OpenAI: `H¹`), `pole_one` (order rank + 1, the rank statement), `pole_two`. The three cohomology groups are the three bodies of
+   proof; none knows the others.
+5. *Congruent numbers are a genus with two classes* (`CongruentNumbers/Tunnell*`, `TernaryEichler`). `isCongruent_iff_curveL_eq_zero`
+   with no hypothesis; Tunnell's criterion a theorem for `n ≡ 5, 6, 7` and primes `≡ 3 mod 8`, equivalent for all `n` to its
+   vanishing half (`tunnellVanishing_iff`, `tunnellVanishing_iff_classes`); `2 a(n) = R(Λ) − R(Λ′)` for the two classes
+   (`two_mul_coeff_tunnellSeries_genus`); Eichler's commutation relation, Kneser's step as Hecke at weight `3/2` (`sum_nbrCount`).
+   Same shape as rank 16 (`691 t(p)` between the two classes): the arithmetic is the difference of two classes of one genus, and the
+   step acts on it. Open: `GenusHeckeEigen` (checked by computation), `GenusRatioFormula`.
+6. *The boost and the rotation are one cyclotomic product* (`BoostCyclotomic`, `cChar_cyclotomic`, `boostChar_rapidity_cyclotomic`,
+   `su2Char_eq_zero_iff`): hub 1 read through hub 2. The photon's count `[k+1]_q` is `∏ Φ_d(q)`, never zero; the rotation is
+   the same product on the unit circle, zero exactly at roots of unity.
+7. *Every code reaches 196560* (`PackingJoins/NiemeierGlue`, `kissingNumber_eq_code`, `octads_add_four_tetrads`): the kissing
+   number is linear in the weight enumerator, `2256 + 1024 A₄ + 256 A₈`, so Golay's 759 is the code with no tetrad.
+8. *abc over imaginary quadratic fields, seven steps compiled* (`NumberFieldAbc/`, `exists_triple_small`, `exists_factors_ideal`,
+   `exists_frame`, `FormR.place_S_le`, `saves_of_idealDivisors`, `exists_replacement`, `frame_fits`), with the size fact
+   `abs_discr_add_trace_sq_le` that sets the power 201. The assembly, `NFProbesOnePlace 201`, is open.
+
+The picture page for this section is `dag/viewer/dec25.html` (`scripts/dec25view.py`).
