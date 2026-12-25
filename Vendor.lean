@@ -11853,6 +11853,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.Linearised
 import Vendor.Whole.Dec24.GravityLaw.Axioms.ManyPoints
 import Vendor.Whole.Dec24.GravityLaw.Axioms.MyersPerryVacuum
 import Vendor.Whole.Dec24.GravityLaw.Axioms.QuantumWalls
+import Vendor.Whole.Dec24.GravityLaw.Axioms.RelabelDistance
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Root
 import Vendor.Whole.Dec24.GravityLaw.Axioms.TwoDim
 import Vendor.Whole.Dec24.GravityLaw.Axioms.WallCrossing
@@ -12133,6 +12134,7 @@ import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Potential
 import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.Slices
 import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.TestFn
 import Vendor.Whole.Dec24.GravityLaw.QuantumWalls.WeakGreen
+import Vendor.Whole.Dec24.GravityLaw.RelabelDistance
 import Vendor.Whole.Dec24.GravityLaw.Root
 import Vendor.Whole.Dec24.GravityLaw.Root.Circle
 import Vendor.Whole.Dec24.GravityLaw.Root.Complete
