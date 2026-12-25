@@ -4,6 +4,8 @@ import Vendor.Whole.Dec24.InversionPath.ArithJoin
 import Vendor.Whole.Dec14.AbcRow.AbcWire
 import Vendor.Whole.Dec14.BealBridge.BealBridge
 import Vendor.Whole.Dec20.BsdRank.RankEquality
+import Vendor.Whole.Dec19.MordellWeil.AbcStatementQualitativeNaturalAbc
+import Vendor.Whole.Dec19.MordellWeil.HaffineLogLogHdisc
 
 /-!
 # FourRows: Schanuel, Beal, abc and BSD joined
@@ -28,12 +30,14 @@ BSD work and serach over all the existing lean for connections", "Write joins 1�
   (`order_fermatCubic`).
 * **abc → Szpiro → Lang → BSD's heights.** The tree's `RH.MordellWeil.canon` is Alpöge's `filterLimUnder` on the same
   `ShortWeierstrassPoint A B`. His abc input is proved here from OpenAI's (`qualitativeNaturalAbc`). His implications
-  abc ⇒ Szpiro (`QualitativeNaturalAbcCondition_31`), Szpiro ⇒ Lang (`CorollariesCondition_98`) and Szpiro with a
-  Siegel-type bound ⇒ the count of integral points (`CorollariesCondition_386`, `LogMaxCondition_2`) are named
-  hypotheses; their proofs are in Alpöge's project 10, which is not on disk beyond its statement files. Given them: Szpiro
-  and Hall (`szpiro_of_abc`, `hall_of_abc`), Lang's bound `c log H(E) ≤ canon P` (`lang_of_abc`), under `WeakBSD`
-  `L(E, 1) = 0` exactly when some point has `canon P ≥ c log H(E)` (`order_pos_iff_canon_ge`), and at most `C^(1 + r)`
-  integral points with `r` the order of `L(E, s)` at `1` (`integralPoints_le_order`).
+  abc ⇒ Szpiro, abc ⇒ Hall, Szpiro ⇒ Lang and Szpiro with a Hall–Lang bound ⇒ the count of integral points are his
+  project-10 proofs, ported (`oneBound_152`, `oneBoundAddPos`, `hpropHdetHsubDepth`, `rangeFilter_36`; Tom: "Port all 48").
+  With no hypothesis: Szpiro and Hall (`szpiro_of_abc`, `hall_of_abc`, `szpiro_minimal_of_abc`), Lang's bound
+  `c log H(E) ≤ canon P` and its form with `log |Δ|` (`lang_of_abc`, `lang_discr_of_abc`), one bound for the order and
+  for the number of torsion points of every curve (`torsion_order_bounded`, `torsion_card_bounded`), and under `WeakBSD`
+  `L(E, 1) = 0` exactly when some point has `canon P ≥ c log H(E)` (`order_pos_iff_canon_ge`). With his Hall–Lang bound
+  `LogMaxCondition_2` (not in project 10): at most `C^(1 + r)` integral points with `r` the order of `L(E, s)` at `1`
+  (`integralPoints_le_order`).
 -/
 
 set_option autoImplicit false
@@ -242,7 +246,12 @@ theorem order_fermatCubic (h : WeakBSD (shortWeierstrass 0 (-432)).toAffine) {L 
 
 end FermatCubic
 
-/-! ## 4. abc → Szpiro → Lang → BSD's heights, on Alpöge's named conditions -/
+/-! ## 4. abc → Szpiro → Lang → BSD's heights, Alpöge's implications proved
+
+His project-10 proofs, ported (`Vendor/Whole/Dec19/MordellWeil/`, Fifth pass of
+`intake/raw/plans_2026-12-19/mordell_weil/NOTES.md`): `oneBound_152` (abc ⇒ Szpiro), `oneBoundAddPos` (abc ⇒ Hall),
+`oneBound_96`, `hpropHdetHsubDepth` (Szpiro ⇒ Lang), `rangeFilter_36` (integral points). Tom: "Port all 48", "Port both
+pairs, one build at a time, then drop FourRows' Alpöge hypotheses". -/
 
 section Szpiro
 
@@ -253,25 +262,42 @@ of his corollaries in project 10. -/
 theorem qualitativeNaturalAbc : QualitativeNaturalAbc :=
   fun _ hε => RH.AbcRow.naturalInequalityAt_exists hε
 
-/-- **Szpiro**, from abc and Alpöge's implication: for every `δ > 0`, `max(|x|³, y², |x³ − y²|) ≤ C N^{6+δ}` on
-scaling-minimal pairs, `N` the conductor-type radical `natAbsPrimeFactors x (x³ − y²)`. -/
-theorem szpiro_of_abc (h31 : QualitativeNaturalAbcCondition_31) : PrimeConditionMaxCondition_2 :=
-  h31 qualitativeNaturalAbc
+/-- **Szpiro**, from OpenAI's abc and Alpöge's proof (`oneBound_152`): for every `δ > 0`,
+`max(|x|³, y², |x³ − y²|) ≤ C N^{6+δ}` on scaling-minimal pairs, `N` the conductor-type radical
+`natAbsPrimeFactors x (x³ − y²)`. -/
+theorem szpiro_of_abc : PrimeConditionMaxCondition_2 :=
+  oneBound_152 qualitativeNaturalAbc
 
-/-- **Hall's conjecture**, from abc and Alpöge's implication: `|x| ≤ C |x³ − y²|^{2+δ}` when `x³ ≠ y²`. -/
-theorem hall_of_abc (h17 : QualitativeNaturalAbcCondition_17) : CorollariesCondition_502 :=
-  h17 qualitativeNaturalAbc
+/-- **Hall's conjecture**, from OpenAI's abc and Alpöge's proof (`oneBoundAddPos`): `|x| ≤ C |x³ − y²|^{2+δ}` when
+`x³ ≠ y²`. -/
+theorem hall_of_abc : CorollariesCondition_502 :=
+  oneBoundAddPos qualitativeNaturalAbc
 
-/-- **Szpiro for every globally minimal curve over `ℤ`**, from abc and Alpöge's implication. -/
-theorem szpiro_minimal_of_abc (h : QualitativeNaturalAbcCondition) : WeierstrassCurveIsGloballyMinimal_3 :=
-  h qualitativeNaturalAbc
+/-- **Szpiro for every globally minimal curve over `ℤ`**, from OpenAI's abc and Alpöge's proof (`oneBound_96`). -/
+theorem szpiro_minimal_of_abc : WeierstrassCurveIsGloballyMinimal_3 :=
+  oneBound_96 qualitativeNaturalAbc
 
-/-- **Lang's lower bound on the tree's canonical height**, from abc and Alpöge's two implications: a point of infinite
-order on a scaling-minimal `y² = x³ + Ax + B` has `canon P ≥ c log H(E)`, `H(E) = max(|A|³, B², 2)`. -/
-theorem lang_of_abc (h31 : QualitativeNaturalAbcCondition_31) (h98 : CorollariesCondition_98) :
+/-- **Lang's lower bound on the tree's canonical height**, from OpenAI's abc and Alpöge's proofs (`hpropHdetHsubDepth`):
+a point of infinite order on a scaling-minimal `y² = x³ + Ax + B` has `canon P ≥ c log H(E)`, `H(E) = max(|A|³, B², 2)`,
+one `c` for every curve. -/
+theorem lang_of_abc :
     ∃ c : ℝ, 0 < c ∧ ∀ A B : ℤ, negCubicDiscr A B ≠ 0 → IsScalingMinimal A B →
       ∀ P : ShortWeierstrassPoint A B, ¬ IsOfFinAddOrder P → c * logCurveHeight A B ≤ canon P :=
-  h98 (szpiro_of_abc h31)
+  hpropHdetHsubDepth szpiro_of_abc
+
+/-- **Lang with the discriminant**: `canon P ≥ c log |Δ|` off torsion, one `c` for every scaling-minimal curve. -/
+theorem lang_discr_of_abc : PrimeConditionIsOfFinAddOrder_9 :=
+  corollariesInProof_527 szpiro_of_abc
+
+/-- **One bound for the order of every torsion point of every curve** `y² = x³ + Ax + B` over `ℚ`, from OpenAI's abc
+and Alpöge's proof (`hpropHdetHsubDepth_2`). -/
+theorem torsion_order_bounded : IsOfFinAddOrderAddOrderOfCondition_2 :=
+  hpropHdetHsubDepth_2 szpiro_of_abc
+
+/-- **One bound for the number of torsion points of every curve**, from OpenAI's abc and Alpöge's proof
+(`rangeFilter_35`). -/
+theorem torsion_card_bounded : IsOfFinAddOrderCardCondition_2 :=
+  rangeFilter_35 szpiro_of_abc
 
 /-- The logarithmic height of the curve is positive. -/
 theorem logCurveHeight_pos (A B : ℤ) : 0 < logCurveHeight A B :=
@@ -279,11 +305,11 @@ theorem logCurveHeight_pos (A B : ℤ) : 0 < logCurveHeight A B :=
 
 /-- **BSD with Lang.** Under `WeakBSD`, the `L`-series of a scaling-minimal `y² = x³ + Ax + B` vanishes at `1` exactly
 when some rational point has canonical height at least `c log H(E)`, with one `c` for every curve. -/
-theorem order_pos_iff_canon_ge (h31 : QualitativeNaturalAbcCondition_31) (h98 : CorollariesCondition_98) :
+theorem order_pos_iff_canon_ge :
     ∃ c : ℝ, 0 < c ∧ ∀ A B : ℤ, negCubicDiscr A B ≠ 0 → IsScalingMinimal A B →
       WeakBSD (shortWeierstrass A B).toAffine → ∀ {L : ℂ → ℂ}, HasMeromorphicContinuation (shortWeierstrass A B) L →
       (0 < meromorphicOrderAt L 1 ↔ ∃ P : ShortWeierstrassPoint A B, c * logCurveHeight A B ≤ canon P) := by
-  obtain ⟨c, hc, hLang⟩ := lang_of_abc h31 h98
+  obtain ⟨c, hc, hLang⟩ := lang_of_abc
   refine ⟨c, hc, fun A B hd hm hB L hL => ?_⟩
   rw [order_pos_iff_exists_canon_pos hd hB hL]
   constructor
@@ -292,29 +318,29 @@ theorem order_pos_iff_canon_ge (h31 : QualitativeNaturalAbcCondition_31) (h98 : 
   · rintro ⟨P, hP⟩
     exact ⟨P, lt_of_lt_of_le (mul_pos hc (logCurveHeight_pos A B)) hP⟩
 
-/-- **Integral points and the rank**, from abc and Alpöge's implications: a scaling-minimal `y² = x³ + Ax + B` has at
-most `C^(1 + rank)` integral points, one `C` for every curve. The subgroup is the whole group, finitely generated by the
-tree's Mordell–Weil theorem. -/
-theorem integralPoints_le_of_abc (h31 : QualitativeNaturalAbcCondition_31) (h386 : CorollariesCondition_386)
-    (hLM : LogMaxCondition_2) :
+/-- **Integral points and the rank**, from OpenAI's abc and Alpöge's proof (`rangeFilter_36`), with his Hall–Lang bound
+`LogMaxCondition_2` (not proved in his project 10; it rests on `UniformImpl`, project 05): a scaling-minimal
+`y² = x³ + Ax + B` has at most `C^(1 + rank)` integral points, one `C` for every curve. The subgroup is the whole group,
+finitely generated by the tree's Mordell–Weil theorem. -/
+theorem integralPoints_le_of_abc (hLM : LogMaxCondition_2) :
     ∃ C : ℕ, ∀ A B : ℤ, negCubicDiscr A B ≠ 0 → IsScalingMinimal A B →
       ∀ s : Finset (ShortWeierstrassPoint A B), (∀ P ∈ s, IsIntegralPoint P) → s.card ≤ C ^ (1 + rank A B) := by
-  obtain ⟨C, hC⟩ := h386 (szpiro_of_abc h31) hLM
+  obtain ⟨C, hC⟩ := rangeFilter_36 szpiro_of_abc hLM
   refine ⟨C, fun A B hd hm s hs => ?_⟩
   have h := hC A B hd hm ⊤ (fg_shortWeierstrass hd).out s fun P hP => ⟨AddSubgroup.mem_top P, hs P hP⟩
   have hr : Module.finrank ℤ (⊤ : AddSubgroup (ShortWeierstrassPoint A B)) = rank A B :=
     LinearEquiv.finrank_eq AddSubgroup.topEquiv.toIntLinearEquiv
   rwa [hr] at h
 
-/-- **Integral points and the order of `L(E, s)` at `1`.** Under `WeakBSD`, with Alpöge's implications from abc: the
-number of integral points of a scaling-minimal `y² = x³ + Ax + B` is at most `C^(1 + r)`, `r` the order at `1`. -/
-theorem integralPoints_le_order (h31 : QualitativeNaturalAbcCondition_31) (h386 : CorollariesCondition_386)
-    (hLM : LogMaxCondition_2) :
+/-- **Integral points and the order of `L(E, s)` at `1`.** Under `WeakBSD`, with Alpöge's proofs and his Hall–Lang
+bound: the number of integral points of a scaling-minimal `y² = x³ + Ax + B` is at most `C^(1 + r)`, `r` the order at
+`1`. -/
+theorem integralPoints_le_order (hLM : LogMaxCondition_2) :
     ∃ C : ℕ, ∀ A B : ℤ, negCubicDiscr A B ≠ 0 → IsScalingMinimal A B →
       WeakBSD (shortWeierstrass A B).toAffine → ∀ {L : ℂ → ℂ}, HasMeromorphicContinuation (shortWeierstrass A B) L →
       ∀ s : Finset (ShortWeierstrassPoint A B), (∀ P ∈ s, IsIntegralPoint P) →
         ∃ r : ℕ, meromorphicOrderAt L 1 = (r : ℤ) ∧ s.card ≤ C ^ (1 + r) := by
-  obtain ⟨C, hC⟩ := integralPoints_le_of_abc h31 h386 hLM
+  obtain ⟨C, hC⟩ := integralPoints_le_of_abc hLM
   exact ⟨C, fun A B hd hm hB L hL s hs => ⟨rank A B, order_eq_rank hB hL, hC A B hd hm s hs⟩⟩
 
 end Szpiro

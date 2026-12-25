@@ -5,7 +5,8 @@ Two sources, both byte-identical under upstream/:
   our pin 0df444a. Four tree modules `Mathlib*.lean` carry, verbatim, the declarations of those files that our pin lacks
   and that the canonical height needs. Each block is cut by anchor lines, never retyped.
 * upstream/sutherland/        AndrewVSutherland/alpoge-anon-claude @91ea0fd9, project 10: the closure of
-  `Corollaries.powIdentityAddIdentity` (7 files). Each copy is the upstream text with these changes, each marked `-- PORT:`:
+  `Corollaries.powIdentityAddIdentity` (7 files, Third pass) and of Alpöge's four implications (`oneBound_152`,
+  `oneBoundAddPos`, `hpropHdetHsubDepth`, `rangeFilter_36`; 55 files with those 7, Fifth pass). Each copy is the upstream text with these changes, each marked `-- PORT:`:
   1. `public import P.<...>.<File>` becomes the tree module of that file;
   2. the declarations are wrapped in `namespace Alpoge` after the `public section` line, as in
      intake/raw/plans_2026-12-13/alpoge_statements/prepare.py, so every name is `Alpoge.<...>`;
@@ -37,7 +38,11 @@ def cut(ls, first, stop, start=0):
     return ls[a:b]
 
 def write(name, text):
-    open(os.path.join(OUT, name + '.lean'), 'w', encoding='utf-8').write(text.rstrip('\n') + '\n')
+    path = os.path.join(OUT, name + '.lean')
+    text = text.rstrip('\n') + '\n'
+    if os.path.exists(path) and open(path, encoding='utf-8').read() == text:
+        return  # unchanged: keep the file's time, so its build stays fresh
+    open(path, 'w', encoding='utf-8').write(text)
 
 COPY = '''/-
 Copyright (c) 2026 Michael Stoll. All rights reserved.
@@ -101,14 +106,104 @@ write('MathlibNaiveHeight', '\n'.join([
     '-- out: at our pin that name is the theorem of `Mathlib.NumberTheory.Height.EllipticCurve` itself.', ''] + doc + body))
 
 # ---- the Sutherland edition, project 10 ----
-FILES = ['P/AbcPolynomialMethod/NumberFieldAbcTriples/CoprimeRadicalCondition.lean',
-         'P/AbcPolynomialMethod/AbcStatements/NaturalAndRelativeAbc.lean',
-         'P/AbcPolynomialMethod/AbcStatements/SharpInequalityAt.lean',
-         'P/DiophantineApplications/SuperellipticHeights/Superelliptic.lean',
-         'P/SzpiroConjecture/MinimalDiscriminants/WeierstrassCurveHeightOneSpectrum.lean',
-         'P/SzpiroConjecture/CanonicalHeightBounds/NegCubicDiscr.lean',
-         'P/SzpiroConjecture/CanonicalHeightBounds/PowIdentityAddIdentity.lean']
-EDITS = []
+FILES = [  # import order; the closure of `oneBound_152`, `oneBoundAddPos` and `hpropHdetHsubDepth`, `rangeFilter_36` (Fifth pass)
+    'P/AbcPolynomialMethod/NumberFieldAbcTriples/CoprimeRadicalCondition.lean',
+    'P/AbcPolynomialMethod/AbcStatements/NaturalAndRelativeAbc.lean',
+    'P/AbcPolynomialMethod/AbcStatements/SharpInequalityAt.lean',
+    'P/DiophantineApplications/SuperellipticHeights/Superelliptic.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/WeierstrassCurveHeightOneSpectrum.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/NegCubicDiscr.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/CorollariesCondition.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/AddEquivOfBijective.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/CastRingHomMvPolynomial.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/Corollaries.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/Corollaries3.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/Corollaries4.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/CorollariesCondition2.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/GcdDvdLeftGcdDvdRight.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/GcdGcdDvdLeft.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/HDPowIdentity.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/XRepConditionCondition.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/PrimeConditionCondition.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/HEHaffine.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/HaffineLog.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/HzeroWeierstrassCurve.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/LogMaxHstep.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/PowIdentityAddIdentity.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/NormPosIffEqOrNe.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/OneNeZeroXRep.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/NotIsCoprimeZeroZero.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/PowDivisibilityPowLePowRight.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/PrimePadicValInt.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/HpropHdet.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/MaxLogMax.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/LogLogMax.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/SubmoduleExtSublatticeSub.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/LogMaxSubset.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/OnePosLog.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/PrimePadicValuation.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/TotalWeightLog.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/HsubDepth.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/SubEqAddNeg.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/PushNot.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/LogHdisc.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/RangeFilter.lean',
+    'P/SzpiroConjecture/CanonicalHeightBounds/HaffineLogLogHdisc.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/QualitativeNaturalAbc.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/GcdGcdPosOfNeZeroLeft.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/SubNeZeroMax.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/AddPos.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/SubNeZeroOneLeIffNeZero.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/DivLtIffMax.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/CRelationKey.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/OnePosFindGreatest.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/DivPosDivLtIff.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/LeTransMax.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/OnePosFiniteIcc.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/OnePosFinrank.lean',
+    'P/SzpiroConjecture/MinimalDiscriminants/AbcStatementQualitativeNaturalAbc.lean',
+]
+SEC = re.compile(r'^\s*(?:@\[expose\]\s+)?(?:public\s+)?(?:noncomputable\s+)?section(?:\s+(\S+))?\s*$')
+END = re.compile(r'^\s*end(?:\s+(\S+))?\s*(?:--.*)?$')
+NS = re.compile(r'^\s*namespace\s+(\S+)')
+def close_open_sections(t):
+    """Sections their file leaves open (Lean closes them at the end of a file) would stand inside `namespace Alpoge`
+    at our `end Alpoge`; close them first."""
+    ls = t.split('\n')
+    stack = []
+    for i, l in enumerate(ls):
+        if l.startswith('end Alpoge  -- PORT'):
+            closes = []
+            while stack and stack[-1] != 'Alpoge':
+                stack.pop()
+                closes.append('end  -- PORT: closes a section their file leaves open, before `end Alpoge`')
+            return '\n'.join(ls[:i] + closes + ([''] if closes else []) + ls[i:])
+        m = NS.match(l)
+        if m:
+            stack.extend(m.group(1).split('.')) if m.group(1) == 'Alpoge' else stack.append(m.group(1)); continue
+        m = SEC.match(l)
+        if m:
+            stack.append(m.group(1)); continue
+        m = END.match(l)
+        if m and stack:
+            stack.pop()
+    return t
+
+RENAMES = [  # (their name, ours, why): a Mathlib lemma renamed between d13f23b and our pin, same statement
+    ('Finset.prod_le_prod₀', 'Finset.prod_le_prod', 'GroupWithZero/Finset; same hypotheses `0 ≤ f i`, `f i ≤ g i`'),
+    ('Finset.prod_le_prod', "Finset.prod_le_prod'", 'their ordered-monoid lemma, one hypothesis `f i ≤ g i`'),
+    ('Finset.prod_le_prod_of_subset_of_one_le', "Finset.prod_le_prod_of_subset_of_one_le'",
+     'their ordered-monoid lemma; ours unprimed asks `0 ≤ f i` as well'),
+    ('ite_eq_left', 'if_pos', 'their core `ite_eq_left (h : c) : ite c t e = t`; ours has only `if_pos`'),
+    ('ite_eq_right', 'if_neg', 'their core `ite_eq_right (h : ¬c) : ite c t e = e`; ours has only `if_neg`'),
+]
+
+EDITS = [  # (file, upstream text, ours): repairs for the difference between their Mathlib (d13f23b) and ours (0df444a)
+    ('Corollaries4', 'rw [smul_zero] at h',
+     'rw [zsmul_zero] at h  -- PORT: their `smul_zero`; at our pin `ℤ • 0` on points is `ZSMul`, not `SMulZeroClass`'),
+    ('OneNeZeroXRep', '    rw [smul_zero, Affine.Point.xRep_zero]',
+     '    rw [nsmul_zero, Affine.Point.xRep_zero]  -- PORT: their `smul_zero`; at our pin `ℕ • 0` on points needs `nsmul_zero`'),
+]
 bases = [os.path.basename(x)[:-5] for x in FILES]
 assert len(set(bases)) == len(bases)
 for rel in FILES:
@@ -124,13 +219,36 @@ for rel in FILES:
     if name == 'CoprimeRadicalCondition':
         k = idx(ls, 'public import Mathlib')
         ls.insert(k + 1, f'public import {MOD}.MathlibNaiveHeight  -- PORT: at their pin `Mathlib` has the naive height')
-    k = next(i for i, l in enumerate(ls) if l in ('@[expose] public section', 'public section'))
-    ls.insert(k + 1, '\nnamespace Alpoge  -- PORT: every name of this file is under `Alpoge`')
+    sec = [i for i, l in enumerate(ls) if l in ('@[expose] public section', 'public section')]
+    if sec:
+        ls.insert(sec[0] + 1, '\nnamespace Alpoge  -- PORT: every name of this file is under `Alpoge`')
+    else:  # six files have no section line and mark each declaration `public`
+        k = next(i for i, l in enumerate(ls) if l.startswith('namespace '))
+        ls.insert(k, 'namespace Alpoge  -- PORT: every name of this file is under `Alpoge`\n')
     t = (f'-- PORT: AndrewVSutherland/alpoge-anon-claude @91ea0fd9, projects/10-szpiro-over-rationals/src/{rel}\n'
          '-- (Apache-2.0; Lean proofs attributed to Levent Alpöge, an anonymous collaborator and Claude). Written by\n'
          '-- intake/raw/plans_2026-12-19/mordell_weil/prepare.py; the lines marked `-- PORT:` are the only changes.\n')
     # the comment block must come after `module`
-    t = ls[0] + '\n' + t + '\n'.join(ls[1:]).rstrip('\n') + '\n\nend Alpoge  -- PORT: see the namespace line\n'
+    body = '\n'.join(ls[1:]).rstrip('\n')
+    if body.split('\n')[-1] == 'end':  # a bare `end` closes their `public section`: `Alpoge` closes inside it
+        body = body[:-len('end')].rstrip('\n') + '\n\nend Alpoge  -- PORT: see the namespace line\n\nend'
+        t = ls[0] + '\n' + t + body + '\n'
+    else:
+        t = ls[0] + '\n' + t + body + '\n\nend Alpoge  -- PORT: see the namespace line\n'
+    t = close_open_sections(t)
+    # one pass over all names at once, so that a name renamed into another is not renamed again
+    names = sorted(RENAMES, key=lambda r: -len(r[0]))
+    pat = r"(?<![\w.'])(" + '|'.join(re.escape(x) for x, _, _ in names) + r")(?![\w'₀₁₂₃₄₅₆₇₈₉])"
+    ren = {x: (y, why) for x, y, why in RENAMES}
+    found = []
+    def sub(m):
+        found.append(m.group(1))
+        return ren[m.group(1)][0]
+    body, _, notes = t.partition('\n-- PORT: `')  # never rename inside the notes this loop writes
+    body = re.sub(pat, sub, body)
+    t = body + ('\n-- PORT: `' + notes if notes else '')
+    for x in dict.fromkeys(found):
+        t = t.rstrip('\n') + f'\n-- PORT: `{x}` is `{ren[x][0]}` at our pin ({ren[x][1]}); replaced throughout this file\n'
     for (ef, x, y) in EDITS:
         if ef == name:
             assert t.count(x) == 1, (name, x)

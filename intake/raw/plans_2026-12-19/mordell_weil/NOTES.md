@@ -371,3 +371,25 @@ Not checked yet: which Mathlib declarations at `d13f23b7` these 48 use that our 
 that shows only in a build. The port would follow the Third pass: the readable edition's text, `namespace Alpoge`, imports
 renamed to `Vendor.Whole.Dec19.MordellWeil.*`, `-- PORT:` lines only. With it, every row of `FourRows` §4 loses its
 Alpöge hypotheses, on OpenAI's abc.
+
+### Fifth pass, done: the 48 files ported and FourRows' Alpöge hypotheses dropped (2026-12-25)
+
+Tom: "Port all 48", "Port both pairs, one build at a time, then drop FourRows' Alpöge hypotheses", "fix it and keep going".
+- `upstream/sutherland/…/src/`: the 47 files fetched as they are at @91ea0fd9 (GitHub API, raw); `Corollaries4.lean` was
+  fetched in the Third pass. `prepare.py` writes all 55 into `Vendor/Whole/Dec19/MordellWeil/` in import order, and now
+  leaves a file alone when its text is unchanged (the seven of the Third pass are byte-identical).
+- Built one module at a time (`lake build` per module, memguard floor 8000, the next build waiting for 12 GB free; after
+  the OOM of 2026-12-25). Repairs, each marked `-- PORT:` in the file and listed in `prepare.py` (`EDITS`, `RENAMES`):
+  - `ℤ • 0` and `ℕ • 0` on points: their `smul_zero` is our `zsmul_zero` (Corollaries4) and `nsmul_zero` (OneNeZeroXRep);
+  - their `Finset.prod_le_prod₀`, `Finset.prod_le_prod`, `Finset.prod_le_prod_of_subset_of_one_le` are our
+    `Finset.prod_le_prod`, `Finset.prod_le_prod'`, `Finset.prod_le_prod_of_subset_of_one_le'` (renamed in one pass);
+  - their core `ite_eq_left`, `ite_eq_right` are our `if_pos`, `if_neg` (the shims of `OAI.PortShim` and
+    `Lib.PortShimIte` are root names and are not imported, so that the two copies never meet);
+  - the `namespace Alpoge` wrapper: six files have no section line (it goes before their first `namespace`), two close
+    their section with a bare `end`, three leave a section open (closed before `end Alpoge`).
+  No statement and no proof step changed.
+- `RH.FourRows` (29 theorems, standard axioms, `Vendor/Whole/Dec24/FourRows/Axioms/FourRows.lean`): `szpiro_of_abc`,
+  `hall_of_abc`, `szpiro_minimal_of_abc`, `lang_of_abc`, `order_pos_iff_canon_ge` with no hypothesis; new
+  `lang_discr_of_abc`, `torsion_order_bounded`, `torsion_card_bounded`; `integralPoints_le_of_abc`,
+  `integralPoints_le_order` keep `LogMaxCondition_2` (his Hall–Lang bound, not proved in project 10:
+  `UniformCondition_11 : UniformImpl → LogMaxCondition_2`, with `UniformImpl` in project 05, `Range3.lean`).

@@ -28,3 +28,6 @@ import Vendor.Whole.Dec24.FourRows.FourRows
 #print axioms RH.FourRows.integralPoints_le_of_abc
 #print axioms RH.FourRows.integralPoints_le_order
 #print axioms RH.FourRows.four_rows
+#print axioms RH.FourRows.lang_discr_of_abc
+#print axioms RH.FourRows.torsion_order_bounded
+#print axioms RH.FourRows.torsion_card_bounded
