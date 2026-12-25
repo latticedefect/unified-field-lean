@@ -31,7 +31,8 @@ statement `OggCertAbove 10000`.
 
 On the proof path: `OggCurves` carries `OggRings` and its doors (`RH.HeckeMatchLevelOne.oggRings_of_curves`,
 `RH.FltInputs.OggShtuka.oggRings_of_flt_of_curves`); the door from the rings to the Monster list,
-`RH.OggShtuka.monster_of_containsSqrtNeg`, uses only the `→` direction proved here.
+`RH.OggShtuka.monster_of_containsSqrtNeg`, uses only the `→` direction (`monster_of_containsSqrtNeg_of_le`,
+`monster_of_containsSqrtNeg_of_certAbove`).
 -/
 
 set_option autoImplicit false
