@@ -2591,5 +2591,8 @@ themselves constrain where the zeros are. Tom's reading, recorded in `DLadder.le
   `ae3_in_star`) and `E₈ ⊕ U` is the eleven-dimensional one (`e8_walls`). The rank-4 member, `D₄ ⊕ U`, is the lattice
   of `hurwitz_step`. So the cosmological billiard of 10.8, the M-theory walls of 10.19 and the Hurwitz walk of 10.39
   are rungs 1, 8 and 4 of this ladder.
-* One Lean statement with the three counts in one formula, `units · (1 + χ(p) p^{D/2 − 1})`, is not in the tree; the
-  three are separate theorems.
+* The three counts in one Lean statement: `RH.PictureJoins.ladder_hecke` and `ladder_units`
+  (`Vendor/Whole/Dec25/PictureJoins/LadderHecke.lean`, written 2026-12-25 after Tom's sentence; built as a module,
+  8729 jobs, standard axioms): at an odd prime the elements of norm `p` are the elements of norm 1 times `1 + χ₄(p)`,
+  `1 + p`, `1 + p³`. Triviality, as the file says: it is the three counts read at a prime, side by side; the content is
+  in the three files.
