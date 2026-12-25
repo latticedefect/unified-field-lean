@@ -13358,12 +13358,19 @@ import Vendor.Whole.Dec25.ToricCode.EdgeCode
 import Vendor.Whole.Dec25.ToricCode.EdgeDual
 import Vendor.Whole.Dec25.ToricCode.FaceDistance
 import Vendor.Whole.Dec25.ToricCode.FluxArea
+import Vendor.Whole.Dec25.ToricCode.OddSheets
 import Vendor.Whole.Dec25.ToricCode.PlaneAmplitude
 import Vendor.Whole.Dec25.ToricCode.PlaneWitness
+import Vendor.Whole.Dec25.ToricCode.SeamWord
+import Vendor.Whole.Dec25.ToricCode.SeamWordQ
+import Vendor.Whole.Dec25.ToricCode.SheetBridge
 import Vendor.Whole.Dec25.ToricCode.SheetTension
 import Vendor.Whole.Dec25.ToricCode.TensorPlanes
 import Vendor.Whole.Dec25.ToricCode.TensorSquare
+import Vendor.Whole.Dec25.ToricCode.TwistArea
+import Vendor.Whole.Dec25.ToricCode.TwistDeletion
 import Vendor.Whole.Dec25.ToricCode.WalshDual
+import Vendor.Whole.Dec25.ToricCode.WilsonArea
 import Vendor.Whole.Dec25.WaveEdge.Axioms.RealPoint
 import Vendor.Whole.Dec25.WaveEdge.Axioms.WaveEdge
 import Vendor.Whole.Dec25.WaveEdge.Continuation
@@ -14136,6 +14143,7 @@ import Vendor.Whole.Nov17.YmGapNewer.WilsonDoubling
 import Vendor.Whole.Nov17.YmGapNewer.WilsonLaw
 import Vendor.Whole.Nov17.YmGapNewer.WilsonLoop
 import Vendor.Whole.Nov17.YmGapNewer.WindingCopies
+import Vendor.Whole.Nov17.YmGapNewer.Z2Animals
 import Vendor.Whole.Nov17.YmGapNewer.ZeroPair
 import Vendor.Whole.Nov17.ZeroModel
 import Vendor.Whole.Nov17.ZeroSidePolar

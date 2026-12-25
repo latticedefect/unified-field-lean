@@ -232,6 +232,8 @@ FILES = {
          "        ← hcz m (show g.core.El from U (x, i))]\n      simp only [mul_assoc]\n"
          "      exact congrArg _ (mul_assoc _ _ _) -- PORT: at this pin the `simp only` leaves one reassociation.\n"),
     ]),
+    # The count of connected sets (lattice animals), for `Vendor/Whole/Dec25/ToricCode/OddSheets`. It imports Mathlib only.
+    'Z2Animals': dict(drop=[], extra=[], cuts=[], repairs=[]),
 }
 
 

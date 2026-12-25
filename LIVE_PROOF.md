@@ -129,8 +129,15 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
 - The stiffness is the electric flux of one unit and is nonnegative (`stiffness_eq_flux`, `sheet_stiffness_nonneg`), below `½`
   (`stiffness_lt_half`), and at most `(1 − e^{−β · fieldEnergy})/2` (`stiffness_le_start`).
 - In two dimensions it falls with the area: `0 ≤ pairStiff ≤ W₁(β/2)^{A−1} s(1)` (`torus_stiffness_le`).
-- Open: on the four-dimensional lattice a bound that falls with the cross-section, `pairStiff ≤ K e^{−ρn²}` (ym_gap's
-  `VortexDecay.VortexArea`).
+- On the four-dimensional lattice the stiffness falls with the cross-section **at strong coupling** (`RH.ToricCode`,
+  2026-12-25): for `SU(2)`, `β ≥ 0` and `576 (1 − e^{−2β}) ≤ ½` (about `β ≤ 1/2304`), `pairStiff ≤ ½ (1152 (1 − e^{−2β}))^{n²}`
+  (`pairStiff_sheet_le`), so `|⟨W(R × T)⟩| ≤ 3 (1152 (1 − e^{−2β}))^{RT}` on the lattice of OpenAI's statement
+  (`wilson_area_strong`) and on the tree's own (`wilsonExpectation_area_strong`). On the box: `fluxZ/boxZ ≤ ½ e^{−log 2 · L²}` for
+  every `0 ≤ β ≤ 1/4608` and every side (`vortexArea_box`). From a deletion bound with only nonnegative terms
+  (`word_deficit_le`), the lattice code's duality and distance `L²`, a count of connected sheets (`oddSheetsOf`), and the
+  identification `pairStiff = (Z − wordZ)/(2Z)` through `RH.OpenaiLawBridge` (`pairStiff_sheet`).
+- Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
+  `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 
 **What is proved at the ends** (YM_MAP §8.4):
 - 2D SU(2): a gap at every `β` (`YMCentre.Toy2D.toy2D_vacuum_gap_unconditional`); in the transfer operator's terms, one `δ > 0` for
