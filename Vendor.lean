@@ -11595,6 +11595,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.GaussErgodic
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Gowdy
 import Vendor.Whole.Dec24.GravityLaw.Axioms.HoleCover
 import Vendor.Whole.Dec24.GravityLaw.Axioms.HoleLattice
+import Vendor.Whole.Dec24.GravityLaw.Axioms.HoleTable
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Horizon
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Identities
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Kasner
@@ -11761,6 +11762,7 @@ import Vendor.Whole.Dec24.GravityLaw.Gowdy.WaveMap
 import Vendor.Whole.Dec24.GravityLaw.GowdyArea
 import Vendor.Whole.Dec24.GravityLaw.HoleCover
 import Vendor.Whole.Dec24.GravityLaw.HoleLattice
+import Vendor.Whole.Dec24.GravityLaw.HoleTable
 import Vendor.Whole.Dec24.GravityLaw.Horizon
 import Vendor.Whole.Dec24.GravityLaw.Horizon.AreaLaw
 import Vendor.Whole.Dec24.GravityLaw.Horizon.Basic
