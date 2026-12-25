@@ -29,6 +29,15 @@ light, the part every step leaves alone, has its Galois representation at every 
 - its balance of degree at infinity is a covolume: the product formula (`degChangeInf_eq_log_covolume`), and the
   Čerednik–Drinfeld shift is balanced exactly at the half twist `q^{−1/2}` (`cdMod_balancedInf_iff`);
 - Siegel's mass formula divides its gaps: 691 at rank 16 (`RH.ShtukaMassLaw.mass_dvd_cuspDet`);
+- written as a space-time with a torus of symmetries, the kind of metric the last open target quantises, its surface
+  gravity, angular velocity, area, angular momentum and mass are readings of its fields at the horizon, and the energy
+  of that metric is `2√(M² − a²) = 4TS`, the difference of its two horizons; the mass is `2TS + 2ΩJ` and the free
+  energy is half the mass (`outer_reading_iff`, `hole_gowdy_first_law`, `hole_ledger`). That energy is not the mass
+  (`energy_is_not_the_mass`), and in the extremal limit, the Ramanujan edge `λ = 2√q`, it is zero with the temperature
+  (`extremal_limit`);
+- its entropy, a quarter of its area, is the limit, for many points and a long circle, of the thermal entropy of `12J`
+  fields of the linear lattice at its two temperatures (`hole_entropy`; the number of fields and the temperatures are
+  put in), and the mean number of a mode at its temperature is Hawking's number (`thermal_eq_hawking`);
 - **it is cold exactly on the critical line**, and a zero `½ + iγ` of the zeta function is the cold hole spun past
   extremal by `γ` (`RH.HawkingRungs.cold_rung_wired`, `zero_rest_hole`).
 
@@ -435,8 +444,10 @@ this project proves is that they, gravity and gauge theory are statements about 
   `ℓ`, up to units, are in bijection with the `ℓ + 1` points of the projective line over `𝔽_ℓ`, which index the
   `ℓ + 1` covers of degree `ℓ` of the symmetry torus of a universe (`hurwitz_covers`). The sums written over that
   bijection (`quaternion_wave`, `three_hecke_sums`) are relabellings: the independent check found that any 24-to-one
-  labelling gives the same identities. That the covers are matched to the Brandt neighbours by a map that carries the
-  Hecke action is not yet proved. The Yang–Mills programme's step on the classes
+  labelling gives the same identities. The first statements that are not: the period lattice of the cover of a
+  quaternion of norm `ℓ` is the kernel of that quaternion modulo `ℓ`, and its left ideal is the annihilator of its
+  line (`kernel_lattice`, `leftIdeal_eq_ann`). That the covers are matched to the Brandt neighbours by a map that
+  carries the Hecke action is not yet proved. The Yang–Mills programme's step on the classes
   is, letter for letter, the Hecke operator of the theta lifts, and the bound it assumed at every prime level is
   supplied (`hecke_eq_step`, `icosian_every_level`).
 - **The torus of a universe carries the Eisenstein lattice, and a prime's hole is a closed orbit of the table.** In a
@@ -445,7 +456,8 @@ this project proves is that they, gravity and gauge theory are statements about 
   holds inside the rotating hole (`quad_torus`, `torusEpstein_gowdy`, `hole_torus`); at the corner `ρ` the torus is the
   hexagonal lattice (`corner_rho`). The closed path of the hole of a prime is a closed orbit of the modular table, with
   its own term in the trace formula of the odd waves, and distinct primes have distinct periods; the cycle of the hole
-  of 3 is not primitive (`hole_orbit`, `hole_trace_term`, `period_injective`, `not_primitive_three`).
+  of 3 is not primitive (`hole_orbit`, `hole_trace_term`, `period_injective`, `not_primitive_three`). At every prime
+  the orbit turns once, twice or four times, decided by a Pell equation over `ℚ(√p)` (`hole_turns`).
 - **Objects the tree had written twice.** A scan found pairs of definitions in bodies of work that never cited each
   other, and proved them equal: the 't Hooft form of two twists and the cup square of a twist class (`kappa_eq_q`),
   with the theorem that a flat twisted field exists on `L⁴` exactly when the form is even and that an odd twist costs
@@ -552,7 +564,12 @@ this project proves is that they, gravity and gauge theory are statements about 
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
-  like `1/n` (`gap_closes`), and with the fluctuations suppressed the limit stands still (`still_weak`). A gap uniform
+  like `1/n` (`gap_closes`), and with the fluctuations suppressed the limit stands still (`still_weak`). For insertions
+  of bounded slope this is a window: the renormalisation has to tend to zero, so the unrenormalised lattice is
+  excluded, and it cannot fall faster than `1/n²` (`core_Z_zero`, `no_core_one`, `core_window`). A field with light
+  cones needs heat that is not bounded in the number of points, because a bound would make every state made by
+  insertions the same state: a universe with nothing in it (`heat_unbounded_of_field`,
+  `collapse_of_uniformEnergy`). A gap uniform
   in lattice units and a continuum limit with something in it exclude each other at a fixed coupling, for the circle
   of tables and for the Yang–Mills lattice alike (`ym_uniformTime_trivial`). In the picture's words: the rapidity of
   the step has to depend on the scale.
@@ -561,8 +578,11 @@ this project proves is that they, gravity and gauge theory are statements about 
   rate `−2(⟨V⟩ − ⟨V⟩_lowest)` times the coupling: a first law, with the lowest state's share as work
   (`gowdy_first_law`). A state in the lowest level has flipped within every later interval (`flips_at_once`). The
   circle of tables has a transfer operator in the space direction at every coupling, so its partition function on `N`
-  tables is the trace of an `N`-th power (`spaceSpectral`). Energy on the quantised lattice moves no faster than light
-  in the metric, by one identity of the table, `|∇ d²| = 2d` (`eikonal`).
+  tables is the trace of an `N`-th power (`spaceSpectral`). The energy is the metric: the lattice's mean `λ` obeys the
+  law of the classical `λ` in expectation, and in the direction in which the torus of symmetry grows the circle grows
+  at the rate `(energy density − 1)/2` (`lattice_lambda_law`, `circle_expands`). Energy on the quantised lattice
+  moves no faster than light in the metric, by one identity of the table, `|∇ d²| = 2d`: the weighted energy of the
+  uncut lattice grows by at most the factor of the classical wave map (`eikonal`, `gowdy_energy_le`).
 - **Heat, entropy, the gap and the area law are one inequality.** On the lattice, for every number of points and
   every state, the entropy of the flips is at most the heat over the temperature plus the logarithm of the partition
   function, and that partition function is the one the gap is read from (`flipEntropy_le`, `thermZ_eq`). Equality holds
@@ -571,9 +591,14 @@ this project proves is that they, gravity and gauge theory are statements about 
   (`hole_pair`). What the two share is the Legendre relation, and the bodies are proved not to be the same one
   (`hole_not_thermal`). The temperature is the Euclidean time of the box. Refining the lattice does not make more flips, it makes each one cost more: on the free
   lattice the number of flips, their entropy and the probability that nothing has flipped are bounded for every number
-  of points, and the heat grows like `log n` (`flips_not_heat`). The rate of the flips is the surface gravity by a
-  theorem: the length of the horizon's generator changes in proper time at the rate `κ`
-  (`HoleEnd.generator_proper_rate`).
+  of points, and the heat grows like `log n` (`flips_not_heat`). There the flip of a mode is Bogoliubov's number, its
+  heat is its frequency times that number, and `dQ = Σ T dS + Σ B dW` holds at every time (`modes_first_law`). At a
+  temperature the lattice's heat and entropy are bounded for every number of points, with the densities `(π/6)T²` and
+  `(π/3)T` over the speed on a long circle (`thermal_uniform`, `thermal_density`). So three energies of one lattice behave
+  differently as it is refined: the zero-point energy grows like `n`, the heat of the evolved lowest state like
+  `log n`, the thermal heat not at all. The rate of the flips is the surface gravity by a theorem: the height of the
+  hole's shape, a point of the table, goes like `e^{κ₊ r*}` in the tortoise coordinate, and `κ₊` is the only rate for
+  which that holds (`flip_rate_outer`, `tortoise_rate_is_gravity`).
 - **Mass is the turning of the charged part round the Higgs value.** For SU(2) with a Higgs value at the angle `a` of
   the torus, the part of the field along the Higgs direction, the light, is unchanged, and the part across it, the
   `W`, turns by `2a` and has squared mass `4 sin² a` (`ad_cartan`, `massSq_eq`). The `W` is massless exactly at the
@@ -585,7 +610,9 @@ this project proves is that they, gravity and gauge theory are statements about 
   on the size of the coefficients is used, so it does not wait for Ramanujan's conjecture. The rate is weaker than the
   published `(1 + log Y)/√Y` and says nothing below `Y = 2¹²⁸`; the limit is what is needed. With it the classical limit of the waves
   follows from Lindenstrauss's theorem as published, and from nothing else (`limitsAreArea_of_vague`,
-  `que_of_limitsAreArea`).
+  `que_of_limitsAreArea`); that statement is equivalent, with nothing assumed, to quantum unique ergodicity and to the
+  bare existence of the limits (`limitsAreArea_equivalents`). The arithmetic half of no escape also holds, with one
+  constant, for every eigenform of Eichler's link at every spin (`link_mass_ratio`).
 - **The limit of the lattices of the whole metric exists.** For the quantised Gowdy metric, the evolution of the
   lattice with a time-dependent coupling is unique and commutes with the translations of the circle (`flow_unique`,
   `flow_translation`). Under one uniform bound, along every sequence of lattices a subsequence of all the correlations
@@ -608,7 +635,9 @@ this project proves is that they, gravity and gauge theory are statements about 
   computed (`recip_lattices`, `aut_ratio`). Siegel's mass formula holds for the actual lattices with no analysis:
   `1/|Aut(E8 ⊕ E8)| + 1/|Aut(D16⁺)| = 691/277667181515243520000` (`mass_formula_rank16_value`). The one input left at
   rank 16, `CountCL`, is exactly the statement that this gap is `(1 + p + p² + p³)(1 + p¹¹ − τ(p))`, and under it
-  Ramanujan's `τ(p)` is read off one count of lattices (`countCL_iff_gap`, `tau_of_count`).
+  Ramanujan's `τ(p)` is read off one count of lattices (`countCL_iff_gap`, `tau_of_count`). At `p = 3` the count is
+  made from the lattices themselves: `E8 ⊕ E8` has 4147200 neighbours in the class of `D16⁺`, which is what Chenevier
+  and Lannes's formula `405 (1 + 3 + 9 + 27)(1 + 3¹¹ − τ(3))/691` gives (`genusNbr_three`).
 - **At rank 24 Leech is the one state with no roots, and it is the densest.** From Leech a step at 2 leaves to the Golay
   lattice in 8292375 ways, and the Golay lattice returns in `2²⁴/2¹² = 4096` ways, one for each pattern of signs modulo
   the Golay code; Kneser's reciprocity `8292375 |Aut N(A₁²⁴)| = 4096 |Co₀|` has both counts from the lattices
@@ -1004,8 +1033,10 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
 - Hardy's theorem: infinitely many zeros of `ζ` on the critical line (`RH.Hardy.hardy_zeta`); Jacobi's count of the
   sums of four squares, through the Hurwitz order (`RH.DLadder.Four.jacobi_four_squares`); the classification of the
   connected positive definite simply-laced diagrams for every number of nodes (`RH.WittRoots.classifyConnected`);
-  Soundararajan's bound on the mass of a Hecke wave in the cusp (`noEscape`). Mathlib at this pin has none of them
-  (for four squares, existence only).
+  Soundararajan's bound on the mass of a Hecke wave in the cusp (`noEscape`); Gauss's sign of the quadratic Gauss sum
+  at every odd prime (`gaussSign`); the completed symmetric-square `L`-function of a Maass wave of level one is entire,
+  by Shimura's integral (`symSqEntire`, for the odd waves). Mathlib at this pin has none of them (for four squares,
+  existence only; for the Gauss sum, its square only).
 - The classification of the even unimodular lattices of rank 8, 16 and 24, by Mordell, Witt and Niemeier
   (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier`).
 - The Leech lattice has 196560 shortest vectors, classified into its three shapes (`leechMin_ncard` in
@@ -1091,7 +1122,10 @@ what each proves and what each leaves open.
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap at strong coupling, uniform in the volume
   (`RH.TransferOperator.uniformGap_small`), and at every coupling in two dimensions. Open: the gap at weak coupling, where
   OpenAI's theory lives.
-- **Quantum gravity for the whole metric.** A Lean statement (`RH.GravityLaw.Root.RootII`), not yet proved.
+- **Quantum gravity for the whole metric.** A Lean statement (`RH.GravityLaw.Root.RootII`), not yet proved. Proved:
+  what it forces. The renormalisation runs in a window, the gap closes like `1/n`, the heat is unbounded
+  (`core_window`); the lattice has a first law, and its temperature, entropy and heat satisfy Gibbs's inequality with
+  the partition function of the gap (`gowdy_first_law`, `flipEntropy_le`).
 
 [LIVE_PROOF.md](LIVE_PROOF.md) lists every link of the gravity and Yang–Mills chains, with its Lean name if it is proved and
 what it needs if it is open.
@@ -1107,6 +1141,8 @@ what it needs if it is open.
 | The Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` | this project |
 | The Laplacian on the modular billiard table has a complete basis of Hecke waves with `Re s = ½` | `RH.GravityLaw.WaveBasis.exists_waveBasis` | this project |
 | The 4D lattice gauge theory used here is OpenAI's Wilson lattice theory | `RH.OpenaiLawBridge` | this project, on OpenAI's Yang–Mills submission |
+| The completed symmetric-square `L`-function of every odd Hecke wave of the modular table is entire | `RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire` | this project, on OpenAI's ERH port and Alpöge's Dedekind functional equation |
+| Gibbs's inequality for the quantised lattice at every number of points, with the partition function the gap is read from | `flipEntropy_le`, `thermZ_eq` | this project |
 | The other side of each of the tree's 86 equivalents of the Riemann hypothesis: Ramanujan's bound for the zeros, Weil's form a Hodge form, the zeros of the lattices' spectra on their lines at ranks 2, 4, 8, 24 and 32 | `RH.RootFill`, `RH.TieOutFill` | this project, on the two proofs |
 | Birch and Swinnerton-Dyer, the rank statement: for every elliptic curve `E` over ℚ, the order of `L(E, s)` at `s = 1` is the rank of `E(ℚ)` | `RH.DensityFunctional.weakBSD_rat` | OpenAI's proof (`WeierstrassCurve.Affine.Rat.weakBSD`), ported: its whole import cone, 14,697 modules, compiled here |
 | `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite, for every elliptic curve over ℚ | `RH.DensityFunctional.curveL_one_ne_zero_iff_finite` | this project, on OpenAI's proof and Michael Stoll's Mordell–Weil theorem |
@@ -1176,9 +1212,11 @@ large `η`.
   (`VortexArea`), with the no-flux half (`NoFluxDecay`). At strong coupling it is a theorem for every SU(N).
 - **The quantised whole metric** (`RH.GravityLaw.Root.RootII`). The limit of the lattices exists along subsequences
   under one uniform bound (`UniformTimes`). A limit field forces the lattice's gap to close like `1/n`, so the
-  renormalisation has to run with the number of points; the statement that allows it (`RootIIRen`) is not known to be
-  satisfiable. Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`), the decoupling for the fields
-  (`UniformDecoupling`). At one time: `ManyPoints.ContinuumCore`.
+  renormalisation has to run with the number of points: to zero, and no faster than `1/n²` (`core_window`). No field
+  is proved or refuted inside that window, and the statement that allows it (`RootIIRen`) is not known to be
+  satisfiable. Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`; the energy half is proved,
+  `gowdy_energy_le`, and the commutators do not follow from it), the decoupling for the fields (`UniformDecoupling`).
+  At one time: `ManyPoints.ContinuumCore`.
 
 **2. The waves.**
 

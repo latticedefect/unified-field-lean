@@ -2992,3 +2992,40 @@ not written as `theorem`.
 **Still unread from the review**: the bodies of `ColourLattice`, `CentreFlux`, `CyclotomicStitch`, `EisensteinTorus`
 beyond what 10.x already cites, `HeckeMatchLevelOne` (Ogg read three ways and the level-one fibre count; headers
 read), `TransferCluster/SlicePair`. From tonight's commit: `Window*`, `Planck*`, `ActionHeat*` beyond their headers.
+
+### 10.51 The rest of commit `3d8283ed8`, read against the README: the hole as a Gowdy metric, the window, the torus joins
+
+Read 2026-12-25 night, from the statements (`Thermo*`, `ActionHeat*`, `Planck*`, `Heat*`, `Flip*`, `Seed*`, `Window*`,
+`Cone*` in `RootIILimit/`; `TorusJoins/{Orbit*, Brandt*}`; `NoEscape/Level*`; `LimitsAreArea/After*`;
+`Rank16Joins/CountThree`). The README had none of these names; it has them now.
+
+1. *The hole of the announcement and the lattice of Root II are the same kind of metric.* The rotating hole written
+   as a Gowdy metric has `κ`, `Ω`, `A`, `J`, `M` as readings of its fields at the horizon and no others
+   (`outer_reading_iff`), with the first law in those readings (`hole_gowdy_first_law`) and the ledger
+   `M = 2TS + 2ΩJ`, free energy `M/2`, energy of the metric `E = ∫λ_τ = 2√(M² − a²) = 4TS` (`hole_ledger`). `E` is the
+   difference of the two horizons, half the difference of the two Frobenius roots; it is not the mass
+   (`energy_is_not_the_mass`) and it vanishes at the Ramanujan edge (`extremal_limit`). `hole_entropy` is stated for
+   the hole of mass `λ/4` and spin `√q/2` with `4q ≤ λ²`: its `A/4` is the limit of the thermal entropy of `12J`
+   fields of the linear lattice at `T_L`, `T_R`. The number of fields and the temperatures are inputs, so this places
+   the hole's entropy on the lattice; it does not derive it.
+2. *The flip rate is `κ₊` by a theorem.* The height of the hole's shape on the table goes like `e^{κ₊ r*}`, and `κ₊`
+   is the only such rate in any tortoise coordinate (`flip_rate_outer`, `tortoise_rate_is_gravity`). This is hub 3
+   (the table) meeting hub 2 (the rapidity) on the hole itself. `thermal_eq_hawking`: the Boltzmann mean at the flip
+   temperature is the number of the tree's Hawking packets. Two computations that agree.
+3. *The energy is the metric* (`lattice_lambda_law`, `circle_expands`): Tom's sentence of the 25th, "the metric
+   expands when energy is pumped into the lattice", as two theorems.
+4. *The window* (`core_Z_zero`, `no_core_one`, `core_window`, `heat_unbounded_of_field`,
+   `collapse_of_uniformEnergy`): for insertions of bounded slope the renormalisation tends to 0, no faster than
+   `1/n²`; the unrenormalised lattice is excluded; a bound on the energy would leave one state. No field is proved
+   inside the window. With item 6 of 10.50 the target for a uniform statement is the flips and their entropy.
+5. *Torus joins*: `hole_turns` (1, 2 or 4 turns by Pell's equation), `kernel_lattice`, `leftIdeal_eq_ann`: the first
+   statements about covers that are not invariant under relabelling the lines. The match to Brandt neighbours with the
+   Hecke action is still open.
+6. *Smaller*: `link_mass_ratio` (no escape, arithmetic half, for Eichler's link at every spin, one constant),
+   `limitsAreArea_equivalents`, `genusNbr_three` (4147200, from the lattices; `τ(3)` is not derived from it).
+
+**On disk, not committed, another session's** (`Vendor/Whole/Dec25/PatchGap/`, five modules, headers read): a gap from
+patches charged as units. `patch_hasRatio`: if every time plaquette has patch loss `δt` and every spatial one `δs` with
+`2δt + 4δs < 1`, the 4D transfer operator has the ratio `√(576/(577 − 2δt − 4δs))` at every side `L ≥ 3`, the number
+of sites not entering. It is a new form of the open input of group 1; not cited in the README until it is committed
+and checked.
