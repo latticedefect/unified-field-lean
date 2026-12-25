@@ -747,7 +747,14 @@ this project proves is that they, gravity and gauge theory are statements about 
   (`certificatesR`); for every number field there are infinitely many primes `p` with a map of its integers to
   `ℤ/pˢ` under which a given finite set stays invertible (`witt_lift_primes`); and OpenAI's criterion rules out the
   example (`exampleOfData`). At `ℚ` the construction is OpenAI's own and the whole chain closes (`rat_probes`,
-  `relativeAbc_rat`).
+  `relativeAbc_rat`). For an imaginary quadratic field, the one other kind with a single infinite place, OpenAI's
+  construction is being rebuilt over the field's integers, with the discriminant to the power 201 in the bound
+  (`NFProbesOnePlace 201`). Its seven steps compile: the triple with its ideals, the factors, coordinates in an integral
+  basis, the bounds at the infinite place, the saving with ideals in place of elements, the cheap replacements, and the
+  dimensions (`exists_triple_small`, `exists_frame`, `exists_replacement`, `frame_fits`); putting them together is open. The power is set by one size fact, now a
+  theorem: an integer `β` of the field outside `ℤ` has `|disc F| + Tr(β)² ≤ 4 N(β)`, so it is never smaller than
+  `√|disc F|/2` (`abs_discr_add_trace_sq_le`). Every replacement keeps such a factor, and that is why OpenAI's forms
+  need a power above 200; that last step is an argument on paper.
 - **Over the rationals every prime is its own clock, and the angles are independent of the circle.** Over a finite
   field every norm is a power of one `q`; over `ℚ` no finite set of lengths carries the logarithms of the primes
   (`no_finite_frobenius`), and `iπ` with the logarithms of the primes is linearly independent over `ℚ`
@@ -1368,8 +1375,9 @@ large `η`.
 
 - OpenAI's price and Alpöge's price as one structure, and their two product formulas as one statement.
 - abc over every number field, uniform in the discriminant: the one step `RH.NumberFieldAbc.NFProbes`. For fields with
-  one infinite place there is a version with the discriminant to a power `θ` (`NFProbesOnePlace`); whether `θ = 1` can
-  be reached through OpenAI's criterion is not settled in Lean.
+  one infinite place there is a version with the discriminant to a power `θ` (`NFProbesOnePlace`). At `θ = 201` the seven
+  steps of OpenAI's construction compile and their assembly is open; `θ = 1` would need probes other than
+  OpenAI's forms.
 - Three of Alpöge's proofs whose Lean is not built at this pin, so that what rests on them carries a named hypothesis:
   Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
   (`freyAB_full` takes `SerreUniformityRatAbove`), and Szpiro over the rationals (`szpiro_freyAB` takes
