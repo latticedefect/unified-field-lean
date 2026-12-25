@@ -35,7 +35,7 @@ folded back: a wall crossing is a reflection of `W` (sign `−1`, a swap), and t
   and the period `ℓ(p)` of the closed path, with irrational ratio.
 * **Swap and cycle.** **`swaps`**: `z ↦ −z̄`, `z ↦ 1 − z̄`, `z ↦ 1/z̄` are elements of `W` of sign `−1`, and each fixes exactly the points of its
   wall. **`swap_of_fixed`**: every element of `W` of sign `−1` with a fixed point in `ℍ` is conjugate in `W` to the first or the second
-  (`ClassicalLimit.cd_ref`; the third is conjugate to the second); `swap_fixes_wall`: its fixed points are a `W`-translate of a wall.
+  (`ClassicalLimit.cd_ref`); `swapUnit_conj`: the third is conjugate to the second; `swap_fixes_wall`: its fixed points are a `W`-translate of a wall.
   `cycle_no_fixed_point`: the cycle fixes no point of `ℍ`.
 
 What is not here: the order in which the path crosses the walls, and the cycle written as a word in the three swaps; whether `cycle hp`
@@ -815,6 +815,23 @@ theorem swap_of_fixed {g : W} (hg : chi g = -1) {z : ℍ} (hz : g • z = z) :
       rw [Matrix.mul_fin_two]
       norm_num
     rw [← e]; exact hv
+
+/-- The reflection in the circle `|z| = 1` is conjugate in `W` to the reflection in `Re z = 1/2`, by `z ↦ z/(z + 1)`. -/
+theorem swapUnit_conj : ∃ h : W, chi h = 1 ∧ swapUnit = h⁻¹ * swapHalf * h := by
+  refine ⟨ClassicalLimit.wr ClassicalLimit.L1, ?_, ?_⟩
+  · have hd : ClassicalLimit.L1.val.det = 1 := (Matrix.det_fin_two_of _ _ _ _).trans (by norm_num)
+    rw [ClassicalLimit.chi_wr, hd]; norm_num
+  · rw [mul_assoc, eq_inv_mul_iff_mul_eq]
+    refine Subtype.ext ?_
+    show rho ClassicalLimit.L1 * rho (BianchiNine.glZ ModularGroup.S * JZ) =
+      rho (BianchiNine.glZ ModularGroup.T * JZ) * rho ClassicalLimit.L1
+    rw [← map_mul, ← map_mul, ← rho_neg]
+    refine congrArg rho (Units.ext ?_)
+    show -((!![1, 0; 1, 1] : Matrix (Fin 2) (Fin 2) ℤ) * (!![0, -1; 1, 0] * !![-1, 0; 0, 1])) =
+      !![1, 1; 0, 1] * !![-1, 0; 0, 1] * !![1, 0; 1, 1]
+    simp only [Matrix.mul_fin_two]
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp
 
 /-- So its fixed points are a `W`-translate of a wall. -/
 theorem swap_fixes_wall {g : W} (hg : chi g = -1) {z : ℍ} (hz : g • z = z) :

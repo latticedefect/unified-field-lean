@@ -11597,6 +11597,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.Friedmann
 import Vendor.Whole.Dec24.GravityLaw.Axioms.GaussErgodic
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Gowdy
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Greybody
+import Vendor.Whole.Dec24.GravityLaw.Axioms.HoleBilliard
 import Vendor.Whole.Dec24.GravityLaw.Axioms.HoleCover
 import Vendor.Whole.Dec24.GravityLaw.Axioms.HoleLattice
 import Vendor.Whole.Dec24.GravityLaw.Axioms.HoleLimit
@@ -11772,6 +11773,7 @@ import Vendor.Whole.Dec24.GravityLaw.Greybody.Line
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Potential
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Tortoise
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Wronskian
+import Vendor.Whole.Dec24.GravityLaw.HoleBilliard
 import Vendor.Whole.Dec24.GravityLaw.HoleCover
 import Vendor.Whole.Dec24.GravityLaw.HoleLattice
 import Vendor.Whole.Dec24.GravityLaw.HoleLimit

@@ -60,3 +60,4 @@ import Vendor.Whole.Dec24.GravityLaw.HoleBilliard
 #print axioms RH.GravityLaw.HoleBilliard.swap_of_fixed
 #print axioms RH.GravityLaw.HoleBilliard.swap_fixes_wall
 #print axioms RH.GravityLaw.HoleBilliard.cycle_no_fixed_point
+#print axioms RH.GravityLaw.HoleBilliard.swapUnit_conj
