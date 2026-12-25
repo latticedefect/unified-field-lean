@@ -26,7 +26,9 @@ A join between Root II's space-time and Root I's waves (`dag/plans/2026-12-25_bi
 * **`torusTheta_gowdy`**: the theta series of the torus's own period lattice is `latTheta z (e^(−τ) t)`.
 * **`torusEpstein_gowdy`**: its completed Epstein zeta function, `Σ_{p ≠ 0} Γ(s) (π g(p, p))^(−s)`, is `2 e^(sτ) E*(z, s)` for
   `Re s > 1`; `torusEpstein_continues`: so it continues to `ℂ ∖ {0, 1}` with `s ↔ 1 − s` (the factor `e^(sτ)` aside).
-* **`hole_torus`**: the same for the interior of the Kerr hole, with `z` the hole's path `holeShape`, at every bulk point; with
+* **`hole_torus`**: the same for the Kerr hole on the wedge of `KerrInterior` (`M < r < r₊`, `|cos θ| < (r − M)/k`, where the
+  torus area is a time; not the whole interior), with `z` the hole's path `holeShape`; the torus is the one with unit periods in
+  `σ = φ` and `δ = t`, an identification put in by `torusVec`; with
   `hole_torus_degenerates`, along the path the torus's shape runs to `−Ω₊` and its height to `0`.
 * The corners: **`corner_rho`**, the constant Gowdy field of shape `ρ` is a vacuum space-time whose torus is the hexagonal lattice,
   `g = e^(−τ)(2/√3)(m² + mn + n²)`, its Epstein zeta is `L(η₀)` and the SU(3) Yang–Mills torus's transform is that Epstein zeta
@@ -132,7 +134,8 @@ theorem torusEpstein_gowdy (P Q lam : Coord 2 → ℝ) (x : Coord 4) {s : ℂ} (
 def torusEpstein (P Q : Coord 2 → ℝ) (x : Coord 4) (s : ℂ) : ℂ :=
   2 * ((Real.exp (x 0) : ℝ) : ℂ) ^ s * eisStar (gowdyPt P Q (base x)) s
 
-/-- **It continues to `ℂ ∖ {0, 1}`**, with `e^{−sτ} Z(s)` invariant under `s ↦ 1 − s`, simple poles at `1` and `0`. -/
+/-- **It continues to `ℂ ∖ {0, 1}`**, with `e^{−sτ} Z(s)` invariant under `s ↦ 1 − s`. The residue clause is the residue of
+`eisStar` at `s = 1`; the pole at `0` (`eisStar_residue_zero` in the tree) is not part of this statement. -/
 theorem torusEpstein_continues (P Q : Coord 2 → ℝ) (x : Coord 4) :
     (∀ s : ℂ, s ≠ 0 → s ≠ 1 → DifferentiableAt ℂ (torusEpstein P Q x) s) ∧
     (∀ s : ℂ, ((Real.exp (x 0) : ℝ) : ℂ) ^ (-(1 - s)) * torusEpstein P Q x (1 - s) =
@@ -160,8 +163,9 @@ theorem torusEpstein_continues (P Q : Coord 2 → ℝ) (x : Coord 4) :
 /-! ## 2. The hole -/
 
 open RH.GravityLaw.KerrInterior RH.GravityLaw.HoleTable in
-/-- **The symmetry torus of the rotating hole.** Between the horizons the Kerr metric is the Gowdy metric of `kerrP`, `kerrQ`,
-`kerrLam`, a vacuum space-time; at every point its torus is `e^(−τ)` times the lattice of the hole's path `z = holeShape`, its theta
+/-- **The symmetry torus of the rotating hole.** On the wedge of `KerrInterior` (`M < r < r₊`, `|cos θ| < (r − M)/k`) the Kerr
+metric is the Gowdy metric of `kerrP`, `kerrQ`, `kerrLam`, a vacuum space-time; the three lattice clauses hold at every point
+`x` (they are `quad_torus` and its corollaries for these fields); the torus with unit periods is `e^(−τ)` times the lattice of the hole's path `z = holeShape`, its theta
 series is `latTheta z (e^(−τ) t)` and its completed Epstein zeta is `2 e^{sτ} E*(z, s)`. -/
 theorem hole_torus {M a k : ℝ} (hM : 0 < M) (hk : 0 < k) (hkM : k ^ 2 = M ^ 2 - a ^ 2) :
     IsVacuum (gowdy (kerrP M a k) (kerrQ M a k) (kerrLam M a k)) (base ⁻¹' wedge k) ∧
@@ -267,7 +271,9 @@ theorem rsF_torus (ψ : ℂ → ℂ) (t : ℝ) :
     latTheta_eq_ofReal, Complex.ofReal_re]
 
 open RH.BilliardBound in
-/-- **The wave's Rankin–Selberg `L`-function from the torus average.** With `F(t)` the table average of `|ψ|²` against the theta
+/-- **The wave's Rankin–Selberg `L`-function from the torus average.** (The clause of `HeckeWave.rankin_continuation` saying
+that `C n` are the wave's Fourier coefficients is not carried over: here `C` is only some sequence. Cite `rankin_continuation`
+for the wave's own series.) With `F(t)` the table average of `|ψ|²` against the theta
 series of the symmetry torus (`rsF_torus`), `R = Λ(F, F)/2` is holomorphic off `0, 1`, `R(1 − w) = R(w)`, `(w − 1) R(w) → ‖ψ‖²/2`,
 and for real `σ > 1`, `R(σ) = Λ(2σ) ½ (2π)^{−σ} (∫ t^{σ−1}|K|²) Σ |C_n|² |n|^{−σ}` (`HeckeWave.rankin_continuation`). -/
 theorem rankin_torus {ψ : ℂ → ℂ} {s : ℂ} {lam : ℕ → ℂ} (h : HeckeWave ψ s lam) :

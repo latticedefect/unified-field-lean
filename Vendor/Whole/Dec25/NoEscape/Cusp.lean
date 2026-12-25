@@ -86,17 +86,21 @@ theorem lintegral_above (h : HeckeWave ψ s lam) {Y : ℝ} (hY : 0 ≤ Y) :
   have hset : MeasurableSet {z : ℍ | Y < z.im} := measurableSet_lt measurable_const UpperHalfPlane.continuous_im.measurable
   have hGz : (fun z : ℍ => G z) = {z : ℍ | Y < z.im}.indicator (fun z : ℍ => ‖ψ z‖ₑ ^ 2) := by
     funext z
-    simp only [hG, indicator, mem_setOf_eq, UpperHalfPlane.coe_im]
+    by_cases hz : Y < z.im
+    · rw [indicator_of_mem (show z ∈ {z : ℍ | Y < z.im} from hz), hG,
+        indicator_of_mem (show (z : ℂ) ∈ {w : ℂ | Y < w.im} from hz)]
+    · rw [indicator_of_notMem (show z ∉ {z : ℍ | Y < z.im} from hz), hG,
+        indicator_of_notMem (show (z : ℂ) ∉ {w : ℂ | Y < w.im} from hz)]
   have hGm : Measurable fun z : ℍ => G z := by
     rw [hGz]
     exact (((ENNReal.continuous_pow 2).comp (continuous_enorm.comp h.continuous_upper)).measurable).indicator hset
   have e1 : ∫⁻ z in halfStrip ∩ {z : ℍ | Y < z.im}, ‖ψ z‖ₑ ^ 2 = ∫⁻ z in halfStrip, G z := by
-    rw [hGz, setLIntegral_indicator hset, inter_comm]
+    rw [hGz, setLIntegral_indicator hset, Set.inter_comm]
   rw [e1, lintegral_halfStrip_coord hGm]
   have hpt : ∀ p : ℝ × ℝ, G ((p.1 : ℂ) + (p.2 : ℂ) * Complex.I) =
       {q : ℝ × ℝ | Y < q.2}.indicator (fun q => ‖ψ ((q.1 : ℂ) + (q.2 : ℂ) * Complex.I)‖ₑ ^ 2) p := by
     intro p
-    simp only [hG, indicator, mem_setOf_eq]
+    simp only [hG, indicator, mem_ofPred_eq]
     simp
   simp_rw [hpt]
   have hcont : ContinuousOn (fun q : ℝ × ℝ => ‖ψ ((q.1 : ℂ) + (q.2 : ℂ) * Complex.I)‖ₑ ^ 2) halfStripR := by
@@ -150,8 +154,8 @@ theorem lintegral_line (h : HeckeWave ψ s lam) {y : ℝ} (hy : 0 < y) :
     rw [this, Nat.cast_succ]
   have : (2 : ℝ≥0∞) * ∫⁻ x in Ioo (0 : ℝ) (1 / 2), ‖ψ ((x : ℂ) + (y : ℂ) * Complex.I)‖ₑ ^ 2 =
       2 * ∑' n : ℕ, c n := by
-    rw [two_mul (∑' n : ℕ, c n), ← hshift, ← hsplit]
-    exact hpar
+    calc _ = ∑' n : ℤ, c n := hpar
+      _ = _ := by rw [hsplit, hshift, two_mul]
   exact (ENNReal.mul_right_inj two_ne_zero ENNReal.ofNat_ne_top).1 this
 
 /-- `|a_n(y)|² = |b n|² n⁻¹ |a_1(ny)|²`. -/
@@ -174,9 +178,8 @@ theorem coeff_sq {C₁ : ℂ} {b : ℕ → ℂ} (hco : ∀ n : ℕ, 0 < n → �
       abs_of_nonneg (Real.sqrt_nonneg _)]
     have h1 : √y ^ 2 = y := Real.sq_sqrt hy.le
     have h2 : √(n * y) ^ 2 = n * y := Real.sq_sqrt (by positivity)
+    simp only [mul_pow, h1, h2]
     field_simp
-    rw [mul_pow, mul_pow, mul_pow, mul_pow, h1, h2]
-    ring
   rw [← ofReal_norm, ← ofReal_norm, ← ofReal_norm, ← ENNReal.ofReal_pow (norm_nonneg _),
     ← ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.ofReal_pow (norm_nonneg _), ← ENNReal.ofReal_mul (by positivity),
     ← ENNReal.ofReal_mul (by positivity), hreal]
@@ -199,7 +202,7 @@ theorem mass_eq (h : HeckeWave ψ s lam) {C₁ : ℂ} {b : ℕ → ℂ}
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · have := wave_coeff_odd h.smooth h.inv h.odd hy0 0
       rw [neg_zero] at this
-      have hz : coeffLine ψ (0 : ℕ) y = 0 := by push_cast; linear_combination this / 2
+      have hz : coeffLine ψ 0 y = 0 := by linear_combination this / 2
       simp [hβ, hz]
     · have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
       rw [coeff_sq hco hb1 hn hy0, hβ]
@@ -219,10 +222,11 @@ theorem mass_eq (h : HeckeWave ψ s lam) {C₁ : ℂ} {b : ℕ → ℂ}
     rcases Nat.eq_zero_or_pos n with rfl | hn
     · simp [hβ]
     · have hn0 : (0 : ℝ) < n := by exact_mod_cast hn
-      refine (aemeasurable_const.mul (aemeasurable_const.mul ?_))
+      refine AEMeasurable.const_mul (AEMeasurable.const_mul ?_ _) _
       have hc : ContinuousOn (fun y : ℝ => coeffLine ψ 1 (n * y)) (Ioi Y) :=
         (continuousOn_coeffLine h 1).comp (by fun_prop : Continuous fun y : ℝ => (n : ℝ) * y).continuousOn
           fun y hy => mul_pos hn0 (lt_trans hY hy)
+      show AEMeasurable (fun y : ℝ => ENNReal.ofReal (((n : ℝ) * y) ^ 2)⁻¹ * ‖coeffLine ψ 1 (n * y)‖ₑ ^ 2) _
       exact (ENNReal.measurable_ofReal.comp (((measurable_const.mul measurable_id).pow_const 2).inv)).aemeasurable.mul
         (((ENNReal.continuous_pow 2).comp_continuousOn (continuous_enorm.comp_continuousOn hc)).aemeasurable
           measurableSet_Ioi)
@@ -255,14 +259,14 @@ theorem mass_eq (h : HeckeWave ψ s lam) {C₁ : ℂ} {b : ℕ → ℂ}
   · intro n
     refine AEMeasurable.mul ?_ (aemeasurable_Hk h)
     refine Measurable.aemeasurable (Measurable.ite ?_ measurable_const measurable_const)
-    exact (measurableSet_const _).inter (measurableSet_lt measurable_const (measurable_id.div_const Y))
+    exact (MeasurableSet.const _).inter (measurableSet_lt measurable_const (measurable_id.div_const Y))
 
 /-! ## 3. The arithmetic theorem at strict sums -/
 
 theorem Wsum_eq (b : ℕ → ℂ) {u : ℝ} : Wsum b u = ENNReal.ofReal (A b ((⌈u⌉₊ - 1 : ℕ) : ℝ)) := by
-  have hbox : box ((⌈u⌉₊ - 1 : ℕ) : ℝ) = (range ⌈u⌉₊).filter (fun n => 1 ≤ n ∧ (n : ℝ) < u) := by
+  have hbox : box ((⌈u⌉₊ - 1 : ℕ) : ℝ) = (range ⌈u⌉₊).filter (fun n : ℕ => 1 ≤ n ∧ (n : ℝ) < u) := by
     ext n
-    rw [mem_box, mem_filter, mem_range]
+    rw [mem_box, mem_filter, Finset.mem_range]
     constructor
     · rintro ⟨h1, h2⟩
       have h3 : n ≤ ⌈u⌉₊ - 1 := by exact_mod_cast h2
@@ -277,7 +281,7 @@ theorem Wsum_eq (b : ℕ → ℂ) {u : ℝ} : Wsum b u = ENNReal.ofReal (A b ((�
     · rw [← ofReal_norm, ENNReal.ofReal_pow (norm_nonneg _)]
     · simp
   · intro n hn
-    rw [mem_range, not_lt] at hn
+    rw [Finset.mem_range, not_lt] at hn
     rw [if_neg]
     rintro ⟨-, h⟩
     exact absurd (Nat.lt_ceil.2 h) (not_lt.2 hn)
@@ -298,7 +302,7 @@ theorem Wsum_le {b : ℕ → ℂ} (hb : HeckeRec b) {Y : ℝ} (hY : 1 ≤ Y) (t 
     have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn.1
     have hm1 : 1 ≤ m := by
       by_contra h0
-      push_neg at h0
+      push Not at h0
       have h00 : m = 0 := by omega
       have := hn.2
       rw [h00] at this
@@ -324,7 +328,7 @@ theorem Wsum_le {b : ℕ → ℂ} (hb : HeckeRec b) {Y : ℝ} (hY : 1 ≤ Y) (t 
 
 theorem tile_inter_eq {Y : ℝ} (hY : 1 ≤ Y) : tile ∩ {z : ℍ | Y < z.im} = halfStrip ∩ {z : ℍ | Y < z.im} := by
   ext z
-  simp only [mem_inter_iff, mem_setOf_eq, tile, halfStrip]
+  simp only [mem_inter_iff, mem_ofPred_eq, tile, halfStrip]
   constructor
   · rintro ⟨⟨h1, h2, -⟩, h4⟩; exact ⟨⟨h1, h2⟩, h4⟩
   · rintro ⟨⟨h1, h2⟩, h4⟩
@@ -352,10 +356,11 @@ theorem cusp_le (h : HeckeWave ψ s lam) {Y : ℝ} (hY : 1 ≤ Y) :
       ≤ ∫⁻ t in Ioi 0, ENNReal.ofReal (2 ^ 32 * Y ^ (-(1 / 4 : ℝ))) * (Wsum b t * Hk ψ t) := by
         refine lintegral_mono fun t => ?_
         rw [← mul_assoc]
-        exact mul_le_mul_right' (Wsum_le hHR hY t) _
+        gcongr
+        exact Wsum_le hHR hY t
     _ = ENNReal.ofReal (2 ^ 32 * Y ^ (-(1 / 4 : ℝ))) * ∫⁻ t in Ioi 0, Wsum b t * Hk ψ t :=
         lintegral_const_mul' _ _ ENNReal.ofReal_ne_top
-    _ ≤ _ := mul_le_mul_left' h1 _
+    _ ≤ _ := by gcongr
 
 end RH.GravityLaw.NoEscapeProof
 

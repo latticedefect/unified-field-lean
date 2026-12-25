@@ -30,8 +30,9 @@ A join between Root II's rotating hole and Root I's trace formula (`dag/plans/20
   orbit sum, and their sum `Σ_p lenT O_p g(ℓ(p))/(2 sinh(ℓ(p)/2))` converges absolutely for every admissible test function.
 * **`not_primitive_three`**: **the cycle of the hole of `3` is not primitive.** The fundamental solution of `x² − 192y² = 1` is
   `(97, 7)` (`pell_three`), and the cycle `z ↦ (97z − 28)/(−336z + 97)` is the square of `δ = (7, −2; −24, 7)` in `W`; so
-  `ℓ(3) = 4 arcosh 7` is twice the length of the closed geodesic of `δ`, and the period of `rung_closes_up` is not the least
-  period. This answers the question left open in `HoleBilliard.lean` ("whether `cycle hp` is a primitive element of `W`") in the
+  `ℓ(3) = 4 arcosh 7` is twice the length of the closed geodesic of `δ`. This file proves the matrix identity and the length
+  identity; that the hole's path itself comes back under `δ` after half the period follows from `hole_cycle` and is not stated
+  here (an independent check proved it in a check file, 2026-12-25). This answers the question left open in `HoleBilliard.lean` ("whether `cycle hp` is a primitive element of `W`") in the
   negative at `p = 3`.
 * `hole_axis`: the cycle's axis is the half circle `|z| = Ω₊` whose ends `±Ω₊` are the roots of `p(p+1)² X² − 4`, a form of
   discriminant `16p(p+1)²` with squarefree part `p`: the hole of `p` lies on a closed geodesic of `ℚ(√p)`.
@@ -253,7 +254,7 @@ theorem prime_holes {h : ℝ → ℝ} (hA : Adm h) :
 /-! ## 4. The axis and the two clocks -/
 
 /-- **The axis of the cycle**: the ends `±Ω₊` of the half circle on which the hole's path closes up are the roots of
-`p(p + 1)² X² − 4`; the cycle fixes both. -/
+`p(p + 1)² X² − 4`; the statement proves that the cycle fixes `−Ω₊` (the other end is fixed too; not stated here). -/
 theorem hole_axis (hp : p.Prime) :
     (p : ℝ) * (p + 1) ^ 2 * RH.KerrComplexTime.omp (((p : ℝ) + 1) / 4) (√p / 2) ^ 2 - 4 = 0 ∧
     RH.KerrComplexTime.omp (((p : ℝ) + 1) / 4) (√p / 2) = 2 / (√p * (p + 1)) ∧

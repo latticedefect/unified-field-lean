@@ -29,8 +29,10 @@ A join between the Hurwitz order of the gauge side and the covers of Root II's t
 * **`hurwitz_covers`**: the statement with `σ, τ` and the map chosen, for every odd prime.
 
 **Triviality check.** The counts `#S(ℓ) = 24(ℓ + 1)` and `#ℙ¹(𝔽_ℓ) = ℓ + 1` were both in the tree; what is new is the bijection, by
-the kernel modulo `ℓ`, and the identity of the two sums `quaternion_cover_sum`, which uses the bijection (a mere equality of counts
-would not give it for every `F`). The map depends on the choice of `σ, τ` (another choice changes it by an automorphism of
+the kernel modulo `ℓ`, whose fibres are the left unit orbits. The identity of the two sums `quaternion_cover_sum` does not need
+it: any 24-to-1 labelling of the quaternions of norm `ℓ` by `ℙ¹(𝔽_ℓ)` gives the same identity for every `F` (an independent check
+compiled that on 2026-12-25), so the sum is `wave_coverOp` over a relabelled index set and not a new formula for the Hecke
+operator. The map depends on the choice of `σ, τ` (another choice changes it by an automorphism of
 `ℙ¹(𝔽_ℓ)`); it is canonical once the splitting `ℌ/ℓ ≅ M₂(𝔽_ℓ)` is fixed.
 -/
 

@@ -31,7 +31,8 @@ is about a *group* `G` (the closure of the Frobenius classes), its moment is a H
 `RankinBound` is an average over log-windows `log p ∈ (n, n+1)` with integer traces. The tree's mean is a Dirichlet mean
 `σ → 1⁺` of real numbers. Neither theorem's hypothesis is supplied by the other's conclusion: the tree has no closed group of
 the wave's Satake angles, and no windowed mean; OpenAI's has no Dirichlet mean. Stated as `def`s below:
-`WaveAngleGroup` (the missing object) is not constructed here. No statement is weakened.
+`WaveAngleGroup` is not constructed here, and it is weaker than the missing object: it asks only that the wave's mean of
+`cos²` tend to `moment G`, with no containment of the wave's Satake angles in `G` (found by an independent check, 2026-12-25).
 -/
 
 set_option autoImplicit false
@@ -78,14 +79,16 @@ theorem wave_moment_re_sq' (h : HeckeWave ψ s lam) (hcone : ∀ p : ℕ, p.Prim
   have h2 := ((stMoment_two h hcone).add_const 1).div_const 4
   simpa using h2
 
-/-- The missing object of the join, named: a closed subgroup of the unit quaternions containing a lift of every Satake angle
-of the wave, whose Haar second moment of `re g` is the limit of the wave's prime means. Not constructed in the tree. -/
+/-- A stand-in for the missing object of the join: a group whose Haar second moment of `re g` is the limit of the wave's prime
+means. It does **not** ask that `G` contain a lift of the wave's Satake angles, so under the cone hypothesis it says exactly
+`moment G = 1/4`, whatever the wave. Not a Sato–Tate group of the wave; not constructed in the tree. -/
 def WaveAngleGroup (lam : ℕ → ℂ) (G : OAI.NumberTheory.BSD.RADCOM.QGroup) : Prop :=
   Tendsto (angleMean lam fun θ => cos θ ^ 2) (𝓝[>] 1) (𝓝 (OAI.NumberTheory.BSD.RADCOM.QGroup.moment G))
 
 /-- **The second moments side by side.** For every wave under the cone hypothesis: (i) the mean of `(re g)² = cos²θ_p` over
 the primes tends to `1/4`; (ii) that is the Sato–Tate Haar value; (iii) OpenAI: every infinite closed subgroup of `SU(2)` whose Haar
-second moment is at most `1/4` is full; (iv) so any `WaveAngleGroup` of the wave is full. -/
+second moment is at most `1/4` is full; (iv) so any `WaveAngleGroup` of the wave is full, which is (iii) at equality
+through uniqueness of limits and joins nothing more. -/
 theorem second_moment_join (h : HeckeWave ψ s lam) (hcone : ∀ p : ℕ, p.Prime → (lam p).re ^ 2 ≤ 4 * p) :
     Tendsto (angleMean lam fun θ => cos θ ^ 2) (𝓝[>] 1) (𝓝 (1 / 4)) ∧
     (∫ θ in (0 : ℝ)..π, cos θ ^ 2 * haar θ) = 1 / 4 ∧

@@ -486,3 +486,167 @@ open.
   renormalisation; the one to aim at; does not give `RootII`). Neither is known to be satisfiable, and `U = 1` is still allowed.
 - Next: `UniformTimes` for the actual insertions; a finite speed bound uniform in the number of points (`LatticeCausal`);
   whether `EvolutionClause` can be met (the overlaps of the lowest states of different times in the limit).
+
+**Inputs proved in the ports, wired** (`Vendor/Whole/Dec25/InputJoins/`, 141 theorems; one builder and one checker per join).
+- Done with nothing assumed: D1 (the Dedekind functional equation and Weil positivity at every level, for every number field),
+  D4 (`SemistableModularity`; every elliptic curve over `ℚ` modular in the Fermat tree's sense), E5 (Alpöge's six-field bundle),
+  D9 (OpenAI's Chebotarev for every Galois field), the non-CM of the Frey curve (CM forces an integral `j`), D3, D11, D10, D2 in
+  part, E2.
+- Stopped at a cone not at this pin: effective Chebotarev under GRH (Zilber–Pink), Serre uniformity (project 07), Szpiro
+  (project 10). At a missing map: a Weierstrass curve as one of Alpöge's `AbelianVariety`s (E6, E3). Not done: D5, D8.
+- Next: `MazurRibet` (level lowering; OpenAI's port has material, `XL/Fiber/Glacier/Spring.lean`); the three cones; the map.
+
+**`ClassicalLimit.LimitsAreArea`** (`Vendor/Whole/Dec25/LimitsAreArea/`, 33 theorems; checked, confirmed with caveats). Not
+proved. Reduced to the published theorem in vague form, or to three named Props (Weyl density on the even side, the Eisenstein
+part, the cusp part). The Eisenstein part is unfolded to the wave's coefficients with nothing assumed.
+
+## 16. `NoEscape` proved; the wave doors and the torus joins, checked, 2026-12-25
+
+Three more results of the round of section 15, each entered after its independent checkers reported.
+
+**`ClassicalLimit.NoEscape`: proved, nothing assumed** (`Vendor/Whole/Dec25/NoEscape/`, 26 theorems; three checkers,
+soundness, meaning and claims: confirmed, each with its own compiled restatement). `RH.GravityLaw.NoEscapeProof.noEscape`
+is the tree's own Prop and fills the field `no_escape` of `Root.OpenInputs`. Six of the eight fields are left.
+- The arithmetic theorem needs only `b(1) = 1` and Hecke's recursion at primes: `A(x/y) ≤ 2³² y^{−1/4} A(x)` for
+  `A(X) = Σ_{n ≤ X} |b(n)|²` (`mass_ratio`). No bound on the size of `b` enters, so it does not wait for
+  `RamanujanPetersson`.
+- The wave half is Parseval on horizontal lines and the substitution `t = ny` (`mass_eq`); no Bessel estimate.
+- What it teaches: the cusp is closed by the Hecke relations alone. The part of the classical limit that is arithmetic is
+  done; what is left, `LimitsAreArea`, is the part that is dynamics (Lindenstrauss). `QuantumUniqueErgodicity` now rests on
+  it alone (`que_of_limitsAreArea`).
+- Limits: rate `2³² Y^{−1/4}`, empty below `Y = 2¹²⁸`, weaker than the published `(1 + log Y)/√Y`; the odd waves on the
+  half table, as the tree defines `NoEscape`.
+- Next: `LimitsAreArea ↔ VagueLimitsAreArea ↔ QuantumUniqueErgodicity` with nothing assumed, now that `NoEscape` is a
+  theorem; `mass_ratio` for Hecke recursions with a level, for the eigenforms of Eichler's link at every spin.
+
+**`RamanujanPetersson`, `WaveZerosOnLine`: not moved** (`Vendor/Whole/Dec25/WaveDoors/`, 50 theorems; two checkers: the Lean
+is sound, nothing counts as progress on either input). The folder is restatements: the wave bound and the Hurwitz walk's
+`RamanujanAtTwo` in one form `Band l q := l² ≤ 4q`, and that form written as horizons, bulk time, the critical line,
+Frobenius roots, local zeros and the matched gauge weight; `both_inputs_iff_*` hold the two open statements side by side.
+The facts proved with nothing assumed are about other objects (Artin Euler factors, divisors of a Dedekind zeta by ERH,
+the products `ζ(w−½±it)` by RH). `WaveAngleGroup` is weaker than its docstring (no containment of the Satake angles) and
+must not be cited as a Sato–Tate object for the waves.
+- What it teaches: the two wave inputs have no door left in the tree that is not a rewording. Every form found so far is
+  the bound itself. A proof has to bring in an object the tree does not yet tie to a wave: a Dedekind factor for a wave
+  (`DedekindFactor`), a functorial lift (`Sym²`, where `SymSqEntire` is the first step), or a group containing the wave's
+  angles with equidistribution in it.
+
+**The hole's torus, covers and closed orbits** (`Vendor/Whole/Dec25/TorusJoins/`, 29 theorems; two checkers, confirmed with
+caveats).
+- C4 stands with content: the cycle of the hole of `p` is one of the closed orbits the odd trace formula sums over
+  (`hole_orbit`, `hole_trace_term`), with length `ℓ(p)`; distinct primes give distinct terms; at `p = 3` the cycle is a
+  square (`not_primitive_three`). By computation, not in Lean: a square also at `p = 11, 19, 31`, primitive at
+  `p = 2, 5, 7, 13, 17, 23, 29`. The hole's factor of the Selberg product is not done.
+- C1 stands as an identity of two independently defined objects: the Gowdy metric on the symmetry torus is
+  `e^{−τ} · latQ z` (`quad_torus`), its Epstein zeta is `2e^{sτ}E*(z, s)`. For the hole it holds on one wedge of the
+  interior, and the unit periods are put in by definition.
+- C3: the bijection of Hurwitz quaternions of norm `ℓ` modulo left units with `P¹(F_ℓ)` is real. The sums built on it are
+  relabellings (any 24-to-1 labelling gives the same identity), and the `ℓ + 1` covers are not matched with the `ℓ + 1`
+  Brandt neighbours. The plan's C3 is still to do.
+- Next: the path of the hole of 3 closes up at half the period (a checker proved it in a check file; into the folder);
+  which primes give a square cycle; the covers matched to the Brandt neighbours by a map that carries the Hecke action;
+  the Selberg factor; the docstrings the check found stronger than the statements.
+
+## 17. A 4D loop that returns Hecke eigenvalues; the rate of the growing box, 2026-12-25
+
+Two follow-ups of section 15, each built by one agent and checked by another (both: confirmed with caveats).
+
+**C7** (`Vendor/Whole/Dec25/HurwitzGauge/Obs*.lean`, 8 modules, 37 theorems). C7 stays open; its Hecke half has a first
+proved instance.
+- In the 4D `SU(2)` theory with the density of `k` Hurwitz steps of norm `p` on every face of `(ℤ/L)⁴`, the Wilson loop of
+  spin `n/2` round a `T × 1` rectangle is `κ_n(p)^{kT}` up to an explicit error independent of `L` (`hurwitz_loop_fourD`).
+  At spins with `M² < |κ_n(p)|` the tension is `−k log|κ_n(p)|` to leading order in `k` (`hurwitz_tension`). The condition
+  holds for some even `n` at every odd prime, and at `p = 3` for `n = 6, 8`: tensions `k log 63` and `k log(243/13)`.
+- For an even number `≥ 8` of steps the transfer operator is positive (`transferW_dens_nonneg`): the gap of the earlier
+  round is the gap of a Hamiltonian.
+- What it teaches: the eigenvalue can be read off a 4D measurement, but only because it was put into the weight; the loop
+  theorem holds for any nearly constant class weight and any non-central element (`one_point_tension`). The arithmetic is
+  the value `κ_n(p)` alone, a sum over the `invDim n` eigenforms of Eichler's link. Width one means the energy of two
+  sources one lattice step apart, not a confining tension; at integer spin the large loops are expected to follow a
+  perimeter law (argued by the builder from screening, not proved).
+- Corrections from the check, made in the records: the eigenforms are those of the link, not all level-2 forms; the
+  vanishing at odd `n` is the symmetry `x ↦ −x`, not arithmetic; at `n = 10` there is no newform (there are old forms);
+  `hurwitz_tension_ramanujan` bounds the number `−log|κ_n(p)|`, the loop's tension only under the spin condition.
+- Next: rectangles of width two; the torus partition function as a trace of the transfer operator for this weight.
+
+**Link 5** (`Vendor/Whole/Dec25/YmChainJoins/Rate*.lean`, 5 modules, 29 theorems). Link 5 stays open.
+- A box meeting the one-box criterion at `β ≥ 1` has side `L₀ > (β/(80(2 log β + 58)))^{1/4}` for `SU(2)`, and
+  `L₀ > (β/(200N⁶(2 log β + 58)))^{1/4}` for `SU(N)`, `2 ≤ N ≤ 12`, odd `N` included (`side_ge_two`, `side_ge_N`).
+- For every `N ≥ 2` the defect of a fixed box is at least `2q(1−q) − ε` at large `β`, `q = (N−1)/N³`; this passes `1/80`
+  only for `N ≤ 12`, a limit of the method.
+- The missing input is one inequality, `SmallExcess N c`: at each large `β` a torus of side `L ≤ exp(cβ)` with
+  `log Z(L⁴) − L⁴f(β) < 1/1280`. Sufficient, and necessary up to a factor 2. For `N = 2` it is the other session's
+  `WeakExcess` with a bound on the side.
+- What it teaches: the proof weighs the classical action of a twist against an entropy of order `L₀⁴ log β`, so it sees a
+  power of `β`. The physical scale `exp(cβ)` needs the running of the coupling, which nothing in the tree's link 5 uses yet.
+- Corrections from the check: the other session's `RH.FixedBox.tendsto_boxDefect` already proves the defect of a fixed
+  `SU(2)` box tends to `1` (the builder called it a hand estimate) and `log_le_of_small` gave an earlier, weaker rate.
+- Next: an upper bound on the defect of a large box from the stiffness bound or the Tomboulis–Yaffe chain (asked for, not
+  developed); `SmallExcess` itself.
+
+## 18. Root II's first two inputs: where each one stops, 2026-12-25
+
+`UniformTimes` and `LatticeCausal`, the first two open pieces of Root II's limit (section 15), each built by one agent and
+checked by another (both: confirmed with caveats). Neither is proved for the Gowdy lattices.
+
+**`UniformTimes`** (`RootIILimit/Times*.lean`, 16 theorems).
+- Proved when the neighbour coupling does not depend on the time (`uniformTimes_static`); the Gowdy lattice frozen at one
+  time has a limit field with the nine clauses (`frozen_gowdy_limit`).
+- What it teaches: the feared divergence is not there. The zero-point kinetic energy, which grows with the number of points,
+  drops out because an insertion is unitary, and the smearing weight `L/(n+1)` exactly pays for the rate `ħZ(n+1)/(2L)`. An
+  insertion is uniform in `n` at every coupling. The whole difficulty is the time dependence of the coupling `e^{−2τ}`: the
+  metric's own expansion pumps energy into the lattice, at a rate with no uniform bound found.
+- The energy above the lowest one grows like `log n` in a free analogue (floating point, 16 to 4096 points; not a proof), while
+  the velocity of the lowest smeared mode stays bounded. So the target is `UniformSpeed` (matrix elements of `[H, e^{iΦ}]`), not
+  `UniformEnergy`.
+- The `log n` is the same growth the check of the circle analogue found for the unrenormalised field
+  (`notes/Root.verify.md` item 2): the place where `RootIIRen`'s renormalised insertions should enter.
+
+**`LatticeCausal`** (`RootIILimit/Causal*.lean`, 27 theorems).
+- Proved for the coupling cut at a distance `κ`: a Lieb–Robinson bound uniform in the number of points, cone
+  `(3κ²/ζ)|e^{−2τ} − e^{−2σ}|` (`gowdyCut_cone`). The bond strength `(n+1)e^{−2τ}/(2LħZ)` grows like `n` in lattice steps,
+  so the speed along the circle does not depend on `n`.
+- What it teaches: the obstruction is the cusp. `d(z_j, z_{j+1})²` has no bound on the table, and the Lieb–Robinson speed is
+  proportional to the bound on one bond, so the cone widens as `κ²` and is lost when the cut is removed. The linear lattice
+  gets the Gowdy cone from an energy estimate that uses gradients and not the size of the coupling (`linear_causal`,
+  one-sided); carrying that estimate to the table needs the second derivatives of `d²` along the evolved state.
+- The builder's remark, not proved: at fixed `ħ` the lattice may change the speed of signals, so the exact cone may need the
+  lapse renormalised, and the tree's statement renormalises only `Z` and the insertions.
+- Next: an energy-type speed bound on the table (gradients of `d²`, not its size); `CutRemovable` with the cut family fixed in
+  the statement.
+
+## 19. `SpaceSpectral` proved; Shimura's integral designed; how the lattice's energy is to be read, 2026-12-25
+
+**`SpaceSpectral T ε`, every `ε ≥ 0`: proved** (`CircleBox/Space*.lean`, 10 modules, 38 theorems; one independent checker:
+confirmed). It was the named input of the one-box method on the circle of tables (section 15). `ContinuumCore T` is not
+proved; one of its inputs is gone.
+- The statement: one list of real numbers `a_i` with `Σ a_i^N = Z(t, N)` for every number `N ≥ 2` of tables.
+- What it teaches: the circle of tables has a transfer operator in the space direction, on the closed paths of one table,
+  for the interacting theory and not only at coupling `0`. The partition function on `N` tables is the trace of its `N`-th
+  power. Time and space are exchanged exactly as in the Yang–Mills one-box method, so that method now runs on the circle
+  with nothing assumed: a small box gives the gap.
+- How the hard points went (the builder): no Trotter formula in trace norm was needed, Jensen's inequality from both sides
+  with explicit errors does it; the risk was mass escaping at `N = 2`, excluded by a mixed integral bounded below uniformly.
+- Still open for the core: `CircleSmallBox` at the couplings the core needs (they leave the window where the gap is proved),
+  `UniformTime`, `SpeedOne`, `Interacting`.
+
+**`SymSqEntire`: the design** (`SymSqEntire/Shimura/Interface.lean`, compiles). Shimura's integral over `Γ₀(4)` with the theta
+function `θ(z) = ϑ(2z)`, unfolded with the theta automorphy factor, the Eisenstein series continued from its expansion at
+infinity alone. Six Props and a join; seven builders started. The designer's choices and risks are in the module's
+docstring; the Props believed true by numerics are marked there. Absent from the tree and Mathlib and needed:
+the theta multiplier, the half-integral weight Eisenstein series, `ξ(½) ≠ 0`.
+
+**The energy of the lattice** (Tom: "the metric expands when energy is pumped into the lattice", "the flipping is energy",
+"that's why we have all the thermo derived"). Section 18 called the energy that the changing coupling puts into the lattice
+"the whole difficulty". It is the content. Found in the tree and to be joined by name:
+- classical: `LambdaEquations` (`Gowdy/Ricci.lean`): `λ_τ` is the energy density of `(P, Q)`, and
+  `λ_ττ − e^{−2τ}λ_θθ = −2e^{−2τ}(P_θ² + e^{2P}Q_θ²)`. Energy in, the metric's third function grows.
+- lattice: the energy above the lowest state changes at the rate `−2(⟨V⟩ − ⟨V⟩_lowest)` (found by the `UniformTimes` builder;
+  not yet a theorem), the same law; `lowest_not_followed`: the state leaves the lowest one. That leaving is the flip.
+- thermodynamics: `RH.FlipTemperature` (the flip rate is the temperature), `RH.HeatStep` (heat per step),
+  `RH.HorizonHecke.photon_cost` (cost per flip), `RH.FabricEntropy`, `ThermoHalf`, `Horizon.first_law_mass`.
+- Two jobs: the lattice's first law with the flip as the heat and the lattice's `λ` obeying the classical law in expectation
+  (`RootIILimit/Flip*.lean`); the horizon's first law as the energy balance of the hole's Gowdy metric, and the flip's
+  temperature along the Gowdy time (`RootIILimit/Thermo*.lean`).
+- My reading, to be tested by those jobs: the `log n` growth seen in the free analogue is the heat of the flips, so the
+  uniform statement is the balance and not a bound on that energy.

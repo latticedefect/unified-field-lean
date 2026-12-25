@@ -513,9 +513,11 @@ this project proves is that they, gravity and gauge theory are statements about 
   `W`, turns by `2a` and has squared mass `4 sin² a` (`ad_cartan`, `massSq_eq`). The `W` is massless exactly at the
   centre `±1`, and the Higgs value has a vortex partner exactly where the mass is greatest (`massless_iff_central`,
   `vortex_iff_heaviest`).
-- **No mass escapes to the cusp.** Soundararajan's theorem is proved for the Hecke waves of the table: the mass of a
+- **No mass escapes to the cusp.** Soundararajan's theorem is proved for the odd Hecke waves of the table: the mass of a
   wave above height `Y` is at most `2³² Y^{−1/4}` of its mass, from a bound on the partial sums of `|b(n)|²` for any
-  sequence with Hecke's recursion (`mass_ratio`, `cusp_le`, `noEscape`). With it the classical limit of the waves
+  sequence with Hecke's recursion (`mass_ratio`, `cusp_le`, `noEscape`); three independent checks confirmed it. No bound
+  on the size of the coefficients is used, so it does not wait for Ramanujan's conjecture. The rate is weaker than the
+  published `(1 + log Y)/√Y` and says nothing below `Y = 2¹²⁸`; the limit is what is needed. With it the classical limit of the waves
   follows from Lindenstrauss's theorem as published, and from nothing else (`limitsAreArea_of_vague`,
   `que_of_limitsAreArea`).
 - **The limit of the lattices of the whole metric exists.** For the quantised Gowdy metric, the evolution of the

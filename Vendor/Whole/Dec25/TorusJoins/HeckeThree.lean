@@ -4,11 +4,13 @@ import Vendor.Whole.Dec25.IcosianEveryLevel.IcosianEveryLevel
 import Vendor.Whole.Dec24.GravityLaw.CoverPlanck
 
 /-!
-# Three Hecke sums at a prime, side by side, over one index set
+# Three Hecke sums at a prime, side by side
 
 The second half of C3 (`dag/plans/2026-12-25_big_picture.md` §5): with the bijection of `CoverQuaternion.lean` between the Hurwitz
-quaternions of norm `ℓ` up to units and the `ℓ + 1` covers of degree `ℓ`, the three Hecke sums of the tree at an odd prime `ℓ` run over
-one set.
+quaternions of norm `ℓ` up to units and the `ℓ + 1` covers of degree `ℓ`, the three Hecke sums of the tree at an odd prime `ℓ` are placed
+side by side. Only (a) and the split in (b) mention the index set, and the split in (b) holds for any map `cls`. Clause (c) does
+not mention `cls`, `ℙ¹(𝔽_ℓ)` or the quaternions: it shares only the number `ℓ + 1`. The `ℓ + 1` covers are **not** matched with the
+`ℓ + 1` Brandt neighbours here (found by an independent check, 2026-12-25); that join is still to make.
 
 **Used by name.** `RH.TorusJoins.hurwitz_covers`, `coverPt` (`CoverQuaternion.lean`); `RH.GravityLaw.HoleLattice.wave_coverOp`
 (`Vendor/Whole/Dec24/GravityLaw/CoverSum.lean`); `RH.EichlerHurwitz.heckeTr`, `htr` (`Vendor/Whole/Dec25/EichlerHurwitz/HurwitzRep.lean`)
@@ -27,11 +29,12 @@ and `RH.EichlerLink.eichler_link_prime` (`Vendor/Whole/Dec25/EichlerLink/Link.le
 * **`quaternion_planck`** (speculative reading, proved as stated): each Hurwitz quaternion `x` of norm `ℓ` names a cover `(a, b, d)`,
   `ad = ℓ`, of the symmetry torus of every Gowdy space-time, whose shape is `coverPt ℓ (cls x)` of the shape `log ℓ` later; and the
   quantised Gowdy theory on that cover, `(ℓ L, ℓ ħ)`, evolves as the original `(L, ħ)` read `log ℓ` later (`flow_degree` at
-  `N = N x`). So a quaternion of norm `ℓ` acts on the quantised theory by multiplying Planck's constant and the circle by its norm.
+  `N = N x`). The `ħ` clause depends on `x` only through its norm and does not involve the cover that `x` names; no action of
+  the quaternions (nothing about products) is stated.
 
 **Triviality check.** (a) is `quaternion_cover_sum` with `wave_coverOp`; (b)'s split is the fibre decomposition of a finite sum
-over the bijection, and its value is Eichler's link; (c) is `mass_hecke` restated. The content of this file is that the three sums
-are over one index set, not a new estimate. `quaternion_planck` is the conjunction of `gowdyPt_deg` and `flow_degree` along the
+over the bijection, and its value is Eichler's link; (c) is `mass_hecke` restated. The content of this file is three existing theorems
+side by side, not a new estimate and not one index set for all three. `quaternion_planck` is the conjunction of `gowdyPt_deg` and `flow_degree` along the
 bijection; the reading "a quaternion multiplies `ħ` by its norm" is an interpretation, the Lean statement is only that conjunction.
 -/
 
@@ -95,7 +98,7 @@ theorem quaternion_planck {ℓ : ℕ} [hℓf : Fact ℓ.Prime] (hℓ2 : ℓ ≠ 
     | some j =>
       refine ⟨1, ℓ, (j.val : ℝ), one_pos, hl0, one_mul ℓ, fun P Q r => ?_⟩
       rw [gowdyPt_deg P Q one_pos hl0 _ r]
-      simp [coverPt]
+      simp only [coverPt, Nat.cast_one, one_mul, Complex.ofReal_natCast]
   · exact RH.GravityLaw.CoverPlanck.flow_degree hħ hL (by rw [mem_S.1 hx]; exact hℓ.pos) hV
 
 end RH.TorusJoins
