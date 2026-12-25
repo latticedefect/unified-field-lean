@@ -186,8 +186,9 @@ All in Lean, standard axioms.
     from the table at 2 (`RH.D16Rung.recip_lattices`, `nbCount_balanced`); with Witt's classification (`WittRank16`, cited)
     it gives `WardBalanced16 genusNbr` and the gap `691 t(p)` at every prime (`wardBalanced16_lattices`,
     `massGap_lattices_691`). Witt holds for every lattice with a frame of sixteen orthogonal roots, by 2-neighbour steps
-    from `E8 ⊕ E8` (`RH.D16Rung.inG_of_rootFrame`), so `WittRank16` reduces to `FrameRank16`. Open: `FrameRank16` (the
-    root-system input), and `CountCL` at odd `p`.
+    from `E8 ⊕ E8` (`RH.D16Rung.inG_of_rootFrame`). Witt's classification is proved (`RH.WittSixteen.wittRank16`), so
+    reciprocity at every odd `p` and `WardBalanced16 genusNbr` hold with no hypothesis; the root side's identifications
+    have a second proof from frames (`RH.D16Rung.identifyE8E8_frames`, `identifyD16_frames`). Open: `CountCL` at odd `p`.
 - Other open nodes: `Ogg`, `OggCurves`, `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
   `ClassSetHeckeLaws`. Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
@@ -492,3 +493,7 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   2-neighbour steps (`FrameLat.inG_of_inG`), so Construction A of every doubly-even self-dual code of length 16 is one of
   the two (`FrameLat.inG`); sixteen orthogonal roots make a lattice Construction A (`exists_frameLat_of_rootFrame`). So
   `FrameRank16 → WittRank16 → WardBalanced16 genusNbr` (`wittRank16_of_frames`, `wardBalanced16_of_frames`).
+- PROVED (`RH.D16Rung.IdentifyFrames`, 18 theorems): the root side's `IdentifyE8E8` and `IdentifyD16` from frames of
+  roots. Integer combinations of the simple roots give sixteen orthogonal roots (`FE_frame`, `FD_frame`), so the lattice
+  is `E8 ⊕ E8` or `D16⁺`; `E₈ + E₈` simple roots generate the lattice and `D16⁺`'s roots do not (`le_closure_of_e8e8`,
+  `d16_roots_le`); the roots of `E8 ⊕ E8` each lie in one block, so no `D₁₆` diagram sits in it (`root_block`).
