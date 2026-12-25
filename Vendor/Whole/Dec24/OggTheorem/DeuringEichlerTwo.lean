@@ -63,7 +63,7 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
   have h20 : (2 : F) ≠ 0 := by
     intro h
     apply hG2
-    rw [h, inv_zero, zero_smul]
+    rw [h, _root_.inv_zero, zero_smul]
     exact fun _ _ => zero_mem _
   set d := G.det with hd
   have hdGi : d * Gi.det = 1 := by rw [hd, ← Matrix.det_mul, hGG, Matrix.det_one]
@@ -90,9 +90,10 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
     have hd4 : d / 2 / 2 ∈ O := hdiv _ hinv hlt
     have hdet : ((2 : F) • Gi).det ∈ O := det_mem_of_isIntMat O h2G
     have hdet' : ((2 : F) • Gi).det * (d / 2 / 2) = 1 := by
-      rw [Matrix.det_smul, Fintype.card_fin]
-      field_simp
-      linear_combination 4 * hdGi
+      rw [Matrix.det_smul, Fintype.card_fin, div_div, ← hdGi]
+      have h4 : (2 : F) * 2 ≠ 0 := mul_ne_zero h20 h20
+      calc (2 : F) ^ 2 * Gi.det * (d / (2 * 2)) = ((2 * 2) / (2 * 2)) * (d * Gi.det) := by ring
+        _ = d * Gi.det := by rw [div_self h4, one_mul]
     have hunit : O.valuation ((2 : F) • Gi).det = 1 := by
       have hv := congrArg O.valuation hdet'
       rw [map_mul, map_one] at hv
@@ -112,7 +113,8 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
   -- `x ∈ 𝔪` gives `x / d ∈ O`
   have hdivd : ∀ x ∈ O, O.valuation x < 1 → d⁻¹ * x ∈ O := by
     intro x hx hxm
-    have : d⁻¹ * x = (x / 2) * (2 / d) := by field_simp
+    have : d⁻¹ * x = (x / 2) * (2 / d) := by
+      rw [div_mul_div_comm, mul_comm x 2, mul_div_mul_left x d h20, div_eq_inv_mul]
     rw [this]
     exact mul_mem (hdiv x hx hxm) h2d
   -- the entries of `G`
@@ -129,7 +131,7 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
     rintro ⟨h0, h1, h3, h4⟩
     apply hG2
     intro i j
-    rw [smul_apply, smul_eq_mul, ← div_eq_inv_mul]
+    rw [Matrix.smul_apply, smul_eq_mul, ← div_eq_inv_mul]
     fin_cases i <;> fin_cases j
     · exact hdiv _ hαO h0
     · exact hdiv _ hβO h1
@@ -139,16 +141,13 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
   have hadj : ∀ A : Matrix (Fin 2) (Fin 2) F, ∀ j : Fin 2,
       (G.adjugate * A) 0 j = δ * A 0 j - β * A 1 j ∧ (G.adjugate * A) 1 j = -γ * A 0 j + α * A 1 j := by
     intro A j
-    rw [Matrix.adjugate_fin_two]
-    simp only [Matrix.mul_apply, Fin.sum_univ_two]
-    simp [hα, hβ, hγ, hδ]
-    constructor <;> ring
+    refine ⟨?_, ?_⟩ <;> simp [Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, hα, hβ, hγ, hδ] <;> ring
   -- the `⟸` direction from integral entries of `adj G · A` in `𝔪`
   have hback : ∀ A : Matrix (Fin 2) (Fin 2) F,
       (∀ j : Fin 2, O.valuation (δ * A 0 j - β * A 1 j) < 1 ∧ O.valuation (-γ * A 0 j + α * A 1 j) < 1) →
       IsIntMat O (Gi * A) := by
     intro A hA i j
-    rw [hGi_eq, Matrix.smul_mul, smul_apply, smul_eq_mul]
+    rw [hGi_eq, Matrix.smul_mul, Matrix.smul_apply, smul_eq_mul]
     obtain ⟨e0, e1⟩ := hadj A j
     have hi : i = 0 ∨ i = 1 := by fin_cases i <;> simp
     rcases hi with rfl | rfl

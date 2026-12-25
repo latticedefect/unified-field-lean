@@ -101,7 +101,7 @@ lemma varphi'_neg_inv_mul_pow10 (z : ℂ) (hz : 0 < z.im) :
     _ =
         z ^ (2 : ℕ) * varphi (zH : UpperHalfPlane) + z * varphi₁ (zH : UpperHalfPlane) +
           varphi₂ (zH : UpperHalfPlane) := by
-          simpa [zH] using hmain
+          simpa [zH] using! hmain  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     _ = z ^ (2 : ℕ) * varphi' z + z * varphi₁' z + varphi₂' z := by
           simp [hvarphi, hvarphi₁, hvarphi₂]
  

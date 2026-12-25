@@ -60,6 +60,7 @@ lemma continuousOn_varphi₁' : ContinuousOn varphi₁' {z : ℂ | 0 < z.im} := 
   have hz : 0 < (z : ℂ).im := z.property
   simp [varphi₁', hz, h]
 
+set_option maxHeartbeats 1000000 in  -- PORT: the default 200000 runs out in v4.33.1
 lemma differentiableOn_varphi₁OfComplex :  -- PORT: dropped `public`
     DifferentiableOn ℂ (fun z : ℂ => varphi₁ (UpperHalfPlane.ofComplex z))
       {z : ℂ | 0 < z.im} := by
@@ -72,7 +73,7 @@ lemma differentiableOn_varphi₁OfComplex :  -- PORT: dropped `public`
   have hE6 : DifferentiableOn ℂ ((E₆ : ℍ → ℂ) ∘ UpperHalfPlane.ofComplex) s :=
     (UpperHalfPlane.mdifferentiable_iff.mp E₆.holo')
   have hΔ : DifferentiableOn ℂ (Δ ∘ UpperHalfPlane.ofComplex) s := by
-    simpa [Delta_apply] using
+    simpa [Delta_apply] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (UpperHalfPlane.mdifferentiable_iff.mp
         (Delta.holo' : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun z : ℍ => Delta z)))
   -- Abbreviations.
@@ -110,20 +111,20 @@ lemma differentiableOn_varphi₁OfComplex :  -- PORT: dropped `public`
   have hdiv1 :
       DifferentiableOn ℂ
         (fun z : ℂ => ((E6c z) * (E4c z) ^ (2 : ℕ)) / (Δc z) ^ (2 : ℕ)) s := by
-    simpa [div_eq_mul_inv] using (hnum1.mul (hΔ2.inv hΔ2_ne))
+    simpa [div_eq_mul_inv] using! (hnum1.mul (hΔ2.inv hΔ2_ne))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hdiv2 :
       DifferentiableOn ℂ
         (fun z : ℂ =>
           (E2c z * ((-49 : ℂ) * (E4c z) ^ (3 : ℕ) + (25 : ℂ) * (E6c z) ^ (2 : ℕ))) /
             (Δc z) ^ (2 : ℕ)) s := by
-    simpa [div_eq_mul_inv] using (hnum2.mul (hΔ2.inv hΔ2_ne))
+    simpa [div_eq_mul_inv] using! (hnum2.mul (hΔ2.inv hΔ2_ne))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hterm1 :
       DifferentiableOn ℂ
         (fun z : ℂ =>
           ((- (6 * Complex.I) / π) * (48 : ℂ)) *
             (((E6c z) * (E4c z) ^ (2 : ℕ)) / (Δc z) ^ (2 : ℕ))) s := by
     -- Scalar multiplication preserves differentiability.
-    simpa [mul_assoc, mul_left_comm, mul_comm] using
+    exact  -- PORT: was `simpa [mul_assoc, mul_left_comm, mul_comm] using`, out of heartbeats in v4.33.1; the type is exact
       (hdiv1.const_mul ((- (6 * Complex.I) / π) * (48 : ℂ)))
   have hterm2 :
       DifferentiableOn ℂ
@@ -131,7 +132,7 @@ lemma differentiableOn_varphi₁OfComplex :  -- PORT: dropped `public`
           ((12 * Complex.I) / π) *
               ((E2c z * ((-49 : ℂ) * (E4c z) ^ (3 : ℕ) + (25 : ℂ) * (E6c z) ^ (2 : ℕ))) /
                 (Δc z) ^ (2 : ℕ))) s := by
-    simpa [mul_assoc, mul_left_comm, mul_comm] using
+    exact  -- PORT: was `simpa [mul_assoc, mul_left_comm, mul_comm] using`, as for `hterm1`
       (hdiv2.const_mul ((12 * Complex.I) / π))
   -- Assemble `varphi₁` (in a factorized form matching `hterm1/hterm2`).
   have hcomb :
@@ -187,7 +188,7 @@ lemma strip_identity_varphi₁_mul_expU (u : ℝ) (hu : expU u 1 = 1) (m : ℝ) 
         have : z.im ∈ Set.Icc (1 : ℝ) m := by simpa [Set.uIcc_of_le hm] using hzIm
         exact this.1
       exact lt_of_lt_of_le (by norm_num) hzIm1
-    simpa [g] using hvarOn.mul hexpOn
+    simpa [g] using! hvarOn.mul hexpOn  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hD : DifferentiableOn ℂ g (Set.Ioo (0 : ℝ) 1 ×ℂ Set.Ioo (1 : ℝ) m) := by
     have hvar : DifferentiableOn ℂ varphi₁' {z : ℂ | 0 < z.im} := differentiableOn_varphi₁'
     have hexp : Differentiable ℂ (fun z : ℂ => expU u z) := by
@@ -203,7 +204,7 @@ lemma strip_identity_varphi₁_mul_expU (u : ℝ) (hu : expU u 1 = 1) (m : ℝ) 
       intro z hz
       have hzIm : z.im ∈ Set.Ioo (1 : ℝ) m := (mem_reProdIm.1 hz).2
       exact lt_trans (by norm_num) hzIm.1
-    simpa [g] using hvarOn.mul hexpOn
+    simpa [g] using! hvarOn.mul hexpOn  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hrect :
       (∫ x : ℝ in (0 : ℝ)..1, g (x + (1 : ℝ) * Complex.I)) -
           (∫ x : ℝ in (0 : ℝ)..1, g (x + m * Complex.I)) +

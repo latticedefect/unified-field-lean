@@ -68,7 +68,8 @@ theorem box_sup (U U' V V' : C.Cut) :
 
 @[simp] theorem box_bot_bot : X.box Y ⊥ ⊥ = ⊥ := by simp [box]
 
-@[simp] theorem box_full_full : X.box Y X.full Y.full = (X ⊞ Y).full := by simp [box_eq]
+@[simp] theorem box_full_full : X.box Y X.full Y.full = (X ⊞ Y).full := by
+  rw [box_eq, comap_full (by rfl), comap_full (by rfl)]; simp  -- PORT: their `simp [box_eq]`; our simp does not discharge `comap_full`'s `f.tgt = X`
 
 theorem box_bot_right (U : C.Cut) : X.box Y U ⊥ = (X.inl Y).map U := by simp [box]
 theorem box_bot_left (V : C.Cut) : X.box Y ⊥ V = (X.inr Y).map V := by simp [box]
@@ -359,7 +360,7 @@ theorem ker_via_graph (f : C.Arr) : f.ker = (f.src.inl f.tgt).comap f.graph := b
 theorem graph_eq_ker (f : C.Arr) : f.graph = (f.copair (-f.tgt.id)).ker := by
   ext z
   rw [mem_graph, mem_ker, copair_apply]
-  · simp [← sub_eq_add_neg, sub_eq_zero]
+  · simp [← sub_eq_add_neg, sub_eq_zero]; intro _; rw [id_apply_apply (by rfl)]  -- PORT: their `simp [← sub_eq_add_neg, sub_eq_zero]`; our simp does not discharge `id_apply_apply`'s `f.tgt = X`
   · rfl
 
 end Arr

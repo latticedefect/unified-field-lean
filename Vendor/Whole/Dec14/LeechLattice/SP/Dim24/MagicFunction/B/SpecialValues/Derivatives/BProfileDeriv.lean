@@ -187,7 +187,7 @@ lemma bProfile_hasDerivAt_four :  -- PORT: dropped `public`
     hab''.congr_of_eventuallyEq hEq
   have hbprof :
       HasDerivAt (fun u : ℝ => f135 u + f246 u) (-(2 * (Real.pi : ℂ) * Complex.I)) (4 : ℝ) :=
-    by simpa using h135.add h246
+    by simpa using! h135.add h246  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hbprof' : HasDerivAt bProfile (-(2 * (Real.pi : ℂ) * Complex.I)) (4 : ℝ) := by
     simpa [hb] using hbprof
   simpa [mul_assoc] using hbprof'
@@ -242,7 +242,7 @@ lemma bProfile_hasDerivAt_two :  -- PORT: dropped `public`
     hab''.congr_of_eventuallyEq hEq
   have hbprof :
       HasDerivAt (fun u : ℝ => f135 u + f246 u) ((464 : ℂ) * (Real.pi : ℂ) * Complex.I) (2 : ℝ) :=
-    by simpa using h135.add h246
+    by simpa using! h135.add h246  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hbprof' : HasDerivAt bProfile ((464 : ℂ) * (Real.pi : ℂ) * Complex.I) (2 : ℝ) := by
     simpa [hb] using hbprof
   -- Match the file's normalization.

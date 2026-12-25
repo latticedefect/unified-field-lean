@@ -284,7 +284,7 @@ lemma integral_iff (x : QL p) : IsIntegral ℤ_[p] x ↔ ‖x‖ ≤ 1 := by
   rw [← aeval_map_algebraMap ℚ_[p], he, minpoly.aeval]
 
 instance : Algebra.IsIntegral ℤ_[p] (OL p) :=
-  ⟨fun x => (isIntegral_algebraMap_iff).mp ((integral_iff p _).mpr x.bound)⟩
+  ⟨fun x => (isIntegral_algebraMap_iff (FaithfulSMul.algebraMap_injective _ _)).mp ((integral_iff p _).mpr x.bound)⟩  -- PORT: our lemma takes the injectivity
 
 instance : IsAlgClosed (kL p) := by
   refine IsAlgClosed.of_exists_root _ ?_

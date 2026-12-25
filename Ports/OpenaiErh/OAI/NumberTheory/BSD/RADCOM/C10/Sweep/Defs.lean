@@ -162,7 +162,7 @@ lemma prod_length_le (hn : 0 < n) (r : ℝ) (S : Finset (Fin n)) :
   · rw [max_eq_left h, one_pow]
     exact prod_le_one₀ (fun i _ => (length_pos a r i).le) (fun i _ => length_le_one a h i)
   · rw [max_eq_right h, ← prod_length a hn (zero_lt_one.trans_le h)]
-    exact prod_le_prod_of_subset_of_one_le₀ (subset_univ S)
+    exact prod_le_prod_of_subset_of_one_le (subset_univ S)  -- PORT: their `prod_le_prod_of_subset_of_one_le₀`
       (fun i _ => (length_pos a r i).le) (fun i _ _ => one_le_length a h i)
 
 end OAI.NumberTheory.BSD.RADCOM.C10.Sweep

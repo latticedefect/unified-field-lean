@@ -87,7 +87,7 @@ lemma measurable_varphi_resToImagAxis : Measurable (varphi.resToImagAxis : ℝ �
     ((VarphiExpBounds.continuous_varphi).comp hcont_mk).measurable
   have hg : Measurable fun _t : (sᶜ : Set ℝ) => (0 : ℂ) := measurable_const
   -- `resToImagAxis` is definitionaly `ResToImagAxis`.
-  simpa [Function.resToImagAxis, Function.resToImagAxis_eq_resToImagAxis, ResToImagAxis, s] using
+  simpa [Function.resToImagAxis, Function.resToImagAxis_eq_resToImagAxis, ResToImagAxis, s] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (Measurable.dite (s := s) hf hg hs)
 
 /-- Exponential bound for `‖exp (-(π : ℂ) * u * (t : ℂ))‖` when `u` stays in a ball around `u0`. -/
@@ -136,7 +136,7 @@ lemma hasDerivAt_const_mul_exp_neg_pi_mul (c u : ℂ) (t : ℝ) :  -- PORT: drop
   have hexp :
       HasDerivAt (fun z : ℂ => Complex.exp (z * (-(π : ℂ) * (t : ℂ))))
         (Complex.exp (u * (-(π : ℂ) * (t : ℂ))) * (-(π : ℂ) * (t : ℂ))) u := by
-    simpa using (Complex.hasDerivAt_exp (u * (-(π : ℂ) * (t : ℂ)))).comp u hlin
+    simpa using! (Complex.hasDerivAt_exp (u * (-(π : ℂ) * (t : ℂ)))).comp u hlin  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have h := hexp.const_mul c
   have hderiv :
       c * (Complex.exp (u * (-(π : ℂ) * (t : ℂ))) * (-(π : ℂ) * (t : ℂ))) =
@@ -469,7 +469,7 @@ lemma differentiableAt_aTailIntegralC {u0 : ℂ} (hu0 : u0 ∈ SpherePacking.rig
     have hpiF : AEStronglyMeasurable (fun t : ℝ => (π : ℂ) * F u0 t) μ :=
       aestronglyMeasurable_const.mul hFmeas
     have hmul : AEStronglyMeasurable (fun t : ℝ => (t : ℂ) * ((π : ℂ) * F u0 t)) μ := ht.mul hpiF
-    simpa [F'] using hmul.neg
+    simpa [F'] using! hmul.neg  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hbound :
       ∀ᵐ t ∂μ, ∀ u ∈ Metric.ball u0 ε, ‖F' u t‖ ≤ bound t := by
     -- Reuse the packaged tail estimate.
@@ -521,7 +521,7 @@ namespace ProfileComplex.A
 lemma differentiableAt_aPrimeC {u0 : ℂ} (hu0 : u0 ∈ SpherePacking.rightHalfPlane) :
     DifferentiableAt ℂ aPrimeC u0 := by
   -- Expand into the sum of the six pieces and use the established differentiability of each.
-  simpa [aPrimeC] using
+  simpa [aPrimeC] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (((((differentiableAt_I₁' u0).add (differentiableAt_I₂' u0)).add (differentiableAt_I₃' u0)).add
           (differentiableAt_I₄' u0)).add (differentiableAt_I₅' u0)).add
       (differentiableAt_I₆' (u0 := u0) hu0)

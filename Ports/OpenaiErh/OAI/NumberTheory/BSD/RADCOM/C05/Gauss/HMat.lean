@@ -34,7 +34,7 @@ namespace QMat
 
 @[fun_prop] theorem pleasant_adj :
     Pleasant (fun A : QMat ι κ ↦ A.adj) :=
-  Pleasant.of_lipschitz adjₗᵢ.isometry.lipschitzWith
+  Pleasant.of_lipschitz adjₗᵢ.isometry.lipschitz  -- PORT: their `.lipschitzWith`
 
 @[fun_prop] theorem pleasant_mul :
     Pleasant (fun p : QMat ι κ × QMat κ γ ↦ p.1 * p.2) :=

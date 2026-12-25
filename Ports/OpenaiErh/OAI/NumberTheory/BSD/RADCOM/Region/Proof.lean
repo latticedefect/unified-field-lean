@@ -20,11 +20,11 @@ theorem lipschitz_capacity {ι : Type} {I C : HMat ι} (h : I.IsCost C)
     ∃ K, LipschitzOnWith K (I.capacity C) s := by
   obtain ⟨Y, hy, hys⟩ := getT h
   rw [show I.capacity C = _ from funext fun W => formula' h W hy hys]
-  have hl := (pullL Y).lipschitzWith
+  have hl := (pullL Y).lipschitz  -- PORT: their `.lipschitzWith`
   obtain ⟨R, hR⟩ := (hl.isBounded_image hs).exists_norm_le
   have hm : Set.MapsTo (pullL Y) s (Set.Iic (R • 1)) := fun X hX =>
     (le_norm_smul_one _).trans (smul_le_smul_of_nonneg_right (hR _ ⟨X, hX, rfl⟩) posDef_one.nonneg)
-  exact ⟨_, (ContinuousLinearMap.mul ℝ ℝ (factor I C Y)).lipschitzWith.comp_lipschitzOnWith
+  exact ⟨_, (ContinuousLinearMap.mul ℝ ℝ (factor I C Y)).lipschitz.comp_lipschitzOnWith  -- PORT: their `.lipschitzWith`
     ((lipschitzOnWith_detP _).comp hl.lipschitzOnWith hm)⟩
 
 theorem capacity_growth {ι : Type} {I C : HMat ι} (h : I.IsCost C) :

@@ -101,7 +101,7 @@ theorem sale [Fintype A] [Fintype I] {c : X → C} {k : I → ℕ}
   · convert mem_cards (fun j => φ ∘ rolled a t j) (.inl ()) using 1
     funext; simp [rolled]
   · rw [Fintype.prod_prod_type,Fintype.prod_sigma]
-    refine mul_le_mul' (Finset.prod_le_prod (fun i _ => ?_)) le_rfl
+    refine mul_le_mul' (Finset.prod_le_prod' (fun i _ => ?_)) le_rfl  -- PORT: their `Finset.prod_le_prod` (ordered monoid), our primed name
     simpa [stack,keys] using share_keys (φ:=φ) (lt i) (d i)
 
 theorem pays_merge [Fintype A] [Fintype B] [Fintype I] {c : X → C}

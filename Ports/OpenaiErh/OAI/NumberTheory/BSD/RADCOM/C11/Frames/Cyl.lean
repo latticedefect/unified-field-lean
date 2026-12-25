@@ -13,7 +13,7 @@ import OAI.NumberTheory.BSD.RADCOM.C06.Label.Restrict
 import OAI.NumberTheory.BSD.RADCOM.C06.Label.Tensor
 import OAI.NumberTheory.BSD.RADCOM.C06.Label.Tail
 import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.UnivLaws
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 /-!
 # Gram labels are cylindrical
@@ -61,7 +61,7 @@ private theorem ext_scores {X : C.Ob} {I : Type} [Fintype I]
       simpa only [neg_smul, one_smul, neg_le_neg_iff] using!
         ((hm.hi hd (-t)).symm.trans (hl.hi hd (-t))).le
   let f (H : HMat I) (n : ℕ) := H.quad (TopologicalSpace.denseSeq (QCol I) n)
-  have mf : Measurable f := Measurable.of_eval (fun _ => measurable_quad _)
+  have mf : Measurable f := measurable_pi_lambda _ (fun _ => measurable_quad _)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
   have cont (H : HMat I) : Continuous H.quad := by
     simpa only [Function.comp_def, id_eq] using
       HMat.continuous_quad.comp ((continuous_const (y := H)).prodMk (continuous_id (X := QCol I)))

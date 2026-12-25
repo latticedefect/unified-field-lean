@@ -42,7 +42,7 @@ lemma measurable_ψT' : Measurable (ψT' : ℂ → ℂ) := by
   have hf : Measurable fun z : s => ψT (⟨(z : ℂ), z.property⟩ : ℍ) :=
     ((SpherePacking.Dim24.continuous_ψT).comp hcont_mk).measurable
   have hg : Measurable fun _z : (sᶜ : Set ℂ) => (0 : ℂ) := measurable_const
-  simpa [ψT', s] using (Measurable.dite (s := s) hf hg hs)
+  simpa [ψT', s] using! (Measurable.dite (s := s) hf hg hs)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma measurable_ψI' : Measurable (ψI' : ℂ → ℂ) := by
   let s : Set ℂ := {z : ℂ | 0 < z.im}
@@ -57,7 +57,7 @@ lemma measurable_ψI' : Measurable (ψI' : ℂ → ℂ) := by
   have hf : Measurable fun z : s => ψI (⟨(z : ℂ), z.property⟩ : ℍ) := by
     exact ((SpherePacking.Dim24.continuous_ψI).comp hcont_mk).measurable
   have hg : Measurable fun _z : (sᶜ : Set ℂ) => (0 : ℂ) := measurable_const
-  simpa [ψI', s] using (Measurable.dite (s := s) hf hg hs)
+  simpa [ψI', s] using! (Measurable.dite (s := s) hf hg hs)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 namespace B
 
@@ -146,7 +146,7 @@ lemma exists_bound_norm_ψI'_add_I :
     have hz : 0 < ((((t : ℝ) : ℂ) + Complex.I).im) := by simp
     simp [ψI', φ]
   have hcont : Continuous fun t : s => ψI' (((t : ℝ) : ℂ) + Complex.I) := by
-    simpa [hEq] using (SpherePacking.Dim24.continuous_ψI).comp hφ
+    simpa [hEq] using! (SpherePacking.Dim24.continuous_ψI).comp hφ  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcont_norm : Continuous fun t : s => ‖ψI' (((t : ℝ) : ℂ) + Complex.I)‖ := hcont.norm
   have hcontOn :
       ContinuousOn (fun t : ℝ => ‖ψI' ((t : ℂ) + Complex.I)‖) s := by
@@ -194,7 +194,7 @@ lemma bound_base_J₄' :
         rfl
       simp [ψT', hz, hsub]
     have hψ : Continuous fun t : Set.Icc (0 : ℝ) 1 => ψT' (z₄' (t : ℝ)) := by
-      simpa [hEq] using (SpherePacking.Dim24.continuous_ψT).comp hφ
+      simpa [hEq] using! (SpherePacking.Dim24.continuous_ψT).comp hφ  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     -- Convert to `ContinuousOn` on `Icc` and take norms.
     simpa [f] using (continuousOn_iff_continuous_restrict.2 hψ.norm)
   have hs : IsCompact (Set.Icc (0 : ℝ) 1) := isCompact_Icc
@@ -216,7 +216,7 @@ lemma differentiableAt_J₁' (u0 : ℂ) : DifferentiableAt ℂ J₁' u0 := by
     fun_prop [MagicFunction.Parametrisations.z₁', MagicFunction.Parametrisations.z₁]
   have hbase : Measurable base := by
     have hψ : Measurable fun t : ℝ => ψT' (z t) := measurable_ψT'.comp hz.measurable
-    simpa [base, mul_assoc] using measurable_const.mul hψ
+    simpa [base, mul_assoc] using! measurable_const.mul hψ  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases bound_base_J₁' with ⟨Cbase, hCbase⟩
   have hz_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖z t‖ ≤ (2 : ℝ) := fun t _ => A.norm_z₁'_le t
   have hbase_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖base t‖ ≤ Cbase := by
@@ -233,7 +233,7 @@ lemma differentiableAt_J₂' (u0 : ℂ) : DifferentiableAt ℂ J₂' u0 := by
   have hz : Continuous z := by
     fun_prop [MagicFunction.Parametrisations.z₂', MagicFunction.Parametrisations.z₂]
   have hbase : Measurable base := by
-    simpa [base] using measurable_ψT'.comp hz.measurable
+    simpa [base] using! measurable_ψT'.comp hz.measurable  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases bound_base_J₂' with ⟨Cbase, hCbase⟩
   have hz_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖z t‖ ≤ (2 : ℝ) := fun t _ => A.norm_z₂'_le t
   have hbase_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖base t‖ ≤ Cbase := by
@@ -251,7 +251,7 @@ lemma differentiableAt_J₃' (u0 : ℂ) : DifferentiableAt ℂ J₃' u0 := by
     fun_prop [MagicFunction.Parametrisations.z₃', MagicFunction.Parametrisations.z₃]
   have hbase : Measurable base := by
     have hψ : Measurable fun t : ℝ => ψT' (z t) := measurable_ψT'.comp hz.measurable
-    simpa [base, mul_assoc] using measurable_const.mul hψ
+    simpa [base, mul_assoc] using! measurable_const.mul hψ  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases bound_base_J₃' with ⟨Cbase, hCbase⟩
   have hz_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖z t‖ ≤ (2 : ℝ) := A.norm_z₃'_le
   have hbase_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖base t‖ ≤ Cbase := by
@@ -288,7 +288,7 @@ lemma differentiableAt_J₅' (u0 : ℂ) : DifferentiableAt ℂ J₅' u0 := by
     fun_prop [MagicFunction.Parametrisations.z₅', MagicFunction.Parametrisations.z₅]
   have hbase : Measurable base := by
     have hψ : Measurable fun t : ℝ => ψI' (z t) := measurable_ψI'.comp hz.measurable
-    simpa [base, mul_assoc] using measurable_const.mul hψ
+    simpa [base, mul_assoc] using! measurable_const.mul hψ  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases bound_base_J₅_inner with ⟨Cbase0, hCbase0⟩
   have hz_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖z t‖ ≤ (1 : ℝ) := fun t _ => A.norm_z₅'_le t
   have hbase_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖base t‖ ≤ Cbase0 := by
@@ -346,7 +346,7 @@ lemma measurable_ψS_resToImagAxis : Measurable (ψS.resToImagAxis : ℝ → ℂ
       simpa [Complex.mul_im] using ht⟩ : ℍ) :=
     ((SpherePacking.Dim24.PsiRewrites.continuous_ψS).comp hcont_mk).measurable
   have hg : Measurable fun _t : (sᶜ : Set ℝ) => (0 : ℂ) := measurable_const
-  simpa [Function.resToImagAxis, Function.resToImagAxis_eq_resToImagAxis, ResToImagAxis, s] using
+  simpa [Function.resToImagAxis, Function.resToImagAxis_eq_resToImagAxis, ResToImagAxis, s] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (Measurable.dite (s := s) hf hg hs)
 
 /-! ### Tail integral as a Laplace transform and differentiability -/
@@ -637,7 +637,7 @@ lemma differentiableAt_bTailIntegralCoreC {u0 : ℂ} (hu0 : u0 ∈ SpherePacking
     have hpiF : AEStronglyMeasurable (fun t : ℝ => (π : ℂ) * F u0 t) μ :=
       aestronglyMeasurable_const.mul hFmeas
     have hmul : AEStronglyMeasurable (fun t : ℝ => (t : ℂ) * ((π : ℂ) * F u0 t)) μ := ht.mul hpiF
-    simpa [F'] using hmul.neg
+    simpa [F'] using! hmul.neg  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hbound :
       ∀ᵐ t ∂μ, ∀ u ∈ Metric.ball u0 ε, ‖F' u t‖ ≤ bound t := by
     simpa [F, F', bound, ε, r, μ, mul_assoc, mul_left_comm, mul_comm] using
@@ -688,7 +688,7 @@ noncomputable section
 namespace ProfileComplex.B
 lemma differentiableAt_bPrimeC {u0 : ℂ} (hu0 : u0 ∈ SpherePacking.rightHalfPlane) :
     DifferentiableAt ℂ bPrimeC u0 := by
-  simpa [bPrimeC] using
+  simpa [bPrimeC] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (((((differentiableAt_J₁' u0).add (differentiableAt_J₂' u0)).add (differentiableAt_J₃' u0)).add
             (differentiableAt_J₄' u0)).add (differentiableAt_J₅' u0)).add
       (differentiableAt_J₆' (u0 := u0) hu0)

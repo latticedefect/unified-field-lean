@@ -327,7 +327,7 @@ lemma integrable_permJ1Kernel_slice (w : ℝ²⁴) (t : ℝ) (ht : t ∈ Ioc (0 
         Continuous fun x : ℝ²⁴ =>
           (↑(((-2 * π) * (⟪x, w⟫ : ℝ))) : ℂ) * Complex.I :=
       hofReal.mul continuous_const
-    simpa [mul_assoc, mul_left_comm, mul_comm] using
+    simpa [mul_assoc, mul_left_comm, mul_comm] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (Complex.continuous_exp.comp harg) |>.aestronglyMeasurable
   have hbound :
       (∀ᵐ x : ℝ²⁴ ∂(volume : Measure ℝ²⁴),

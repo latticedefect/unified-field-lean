@@ -139,12 +139,12 @@ lemma invPiSqLower_le_inv_pi_sq : invPiSqLower ≤ (1 / Real.pi) ^ (2 : ℕ) := 
       norm_num
     have : (0 : ℝ) ≤ (invPiLowerQ : ℝ) := by exact_mod_cast this
     simpa [invPiLower] using this
-  simpa [invPiSqLower, invPiSqLowerQ] using (pow_le_pow_left₀ h0 invPiLower_le_inv_pi 2)
+  simpa [invPiSqLower, invPiSqLowerQ] using! (pow_le_pow_left₀ h0 invPiLower_le_inv_pi 2)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- The true value `(1 / Real.pi)^2` is below `invPiSqUpper`. -/
 lemma inv_pi_sq_le_invPiSqUpper : (1 / Real.pi) ^ (2 : ℕ) ≤ invPiSqUpper := by  -- PORT: dropped `public`
   have h0 : 0 ≤ (1 / Real.pi : ℝ) := (one_div_pos.2 Real.pi_pos).le
-  simpa [invPiSqUpper, invPiSqUpperQ] using (pow_le_pow_left₀ h0 inv_pi_le_invPiUpper 2)
+  simpa [invPiSqUpper, invPiSqUpperQ] using! (pow_le_pow_left₀ h0 inv_pi_le_invPiUpper 2)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma exp_84_div_25_gt_28 : (28 : ℝ) < Real.exp (84 / 25 : ℝ) := by
   have hx : 0 ≤ (84 / 25 : ℝ) := by norm_num
@@ -244,7 +244,7 @@ lemma exp_17_div_5_lt_30 : Real.exp (17 / 5 : ℝ) < (30 : ℝ) := by
   have htail_le :
       (∑' m : ℕ, f (m + 8)) ≤ (∑' m : ℕ, f 8 * ρ ^ m) := by
     have hsTail : Summable (fun m : ℕ => f (m + 8)) := by
-      simpa using (hf_summable.comp_injective (fun a b h => Nat.add_right_cancel h))
+      simpa using! (hf_summable.comp_injective (fun a b h => Nat.add_right_cancel h))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hsGeom : Summable (fun m : ℕ => f 8 * ρ ^ m) :=
       (summable_geometric_of_lt_one hρ0 hρ_lt).mul_left (f 8)
     exact hsTail.tsum_le_tsum (fun m => htail_bound m) hsGeom

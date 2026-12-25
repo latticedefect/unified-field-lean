@@ -96,7 +96,7 @@ lemma integrableOn_gψ_Ioi_one (u : ℝ) (hu : 4 < u) :  -- PORT: dropped `publi
             ψS' ((t : ℂ) * Complex.I) * (Real.exp (-Real.pi * u * t) : ℂ) +
               ψT' ((t : ℂ) * Complex.I) * (Real.exp (-Real.pi * u * t) : ℂ))
           (Set.Ioi (1 : ℝ)) volume := by
-    simpa [MeasureTheory.IntegrableOn] using (hIntS.add hIntT)
+    simpa [MeasureTheory.IntegrableOn] using! (hIntS.add hIntT)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   exact (hIntSum.congr hEq.symm)
 
 /-- Integrability of `gψ u` on `t > 0` in the convergent range `u > 4`. -/

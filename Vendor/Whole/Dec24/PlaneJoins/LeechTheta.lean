@@ -1,6 +1,44 @@
 import Mathlib
 import Vendor.Whole.Dec24.PlaneJoins.ThetaPair
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.Rigidity.Classify.Niemeier.RootlessCase.ThetaMF
+import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.Rigidity.Classify.Niemeier.FullRank.UnimodularIsZLattice
+
+/-!
+# The theta function of the Leech lattice, and of every even unimodular lattice of `ℝ²⁴`
+
+Tom, 2026-12-24: "yea you have a list deploy an agent for each to serach everything in the tree" (item 6, continued: the
+functions behind the counts of `RH.PlaneJoins.theta_contrast`).
+
+**Any two lattices.** For `L ⊂ ℝ²⁴` even and unimodular (the Sphere-Packing corpus's `EvenNormSq`, `Unimodular`; discreteness
+and full rank follow: `discrete_of_even`, `isZLattice_of_unimodular_work`), `rR L m` counts the vectors with `‖v‖² = 2m`.
+* `hasSum_theta_real`, `latMF`, `latMF_coeff`: the corpus's `thetaSeriesUHP L` is a modular form of weight 12
+  (`thetaSeries_is_modularForm_weight12`, used by name) whose coefficients are the counts.
+* **`lattice_theta`**: `Θ_L = Θ_Λ + r_L(1) Δ`, with `Θ_Λ = RH.LeechLock.ThetaLeech`.
+* **`lattice_theta_sub`**, **`lattice_theta_isCuspForm`**: the difference of two such theta series is `(r_L(1) − r_L'(1)) Δ`, a
+  cusp form. `lattice_count`, `lattice_count_of_roots`: the number of roots decides every shell.
+* **`lattice_shell_two`**: `r(2) + 24 r(1) = 196560`.
+
+**The rank-24 table.** `theta24_first`: the first coefficient of each of the 24 classes of `RH.ShtukaThree.theta24` is its root
+count, `24 h` (`RH.Rank24Ladder.niemeier_roots`). **`theta24_iff_roots`**: the entries of class `i` below 12 count the vectors of
+`L` exactly when `L` has `24 hᵢ` roots. **`ten_classes`**: ten of the 24 root counts (`D24`, `D16E8`, `E8³`, `D12²`, `D10E7²`, `D8³`,
+`D6⁴`, `D4⁶`, `A1²⁴`, Leech) on lattices: Construction A of nine Type II codes, eight of them written here with kernel checks
+(`typeII_codeG`, `codeG_roots`), and `leechQ`.
+
+**One Leech lattice.** `toR24`: `q ↦ q/√2`. **`mem_leech_iff`**, **`leech_identification`**: it carries `leechQ` onto `RH.LeechLattice.Λ`,
+which is the port's `LeechLattice`, and `½ x · y` to the inner product; no other isometry is needed.
+
+**Its theta function.** **`theta_leechQ`**: `Σ_{x ∈ leechQ} e^{πiτ (½ x · x)} = ThetaLeech(τ) = E₄(τ)³ − 720 Δ(τ)`.
+**`leechQ_shell`**, `leechQ_shell_sigma`: in every shell the count is the coefficient, `(65520/691)(σ₁₁(m) − τ(m))`.
+**`leech_theta_contrast`**: `Λ` and `N(A₁²⁴)` are one lattice at rank 26, not isometric at rank 24, and their theta functions
+differ by `48 Δ` at every point of the upper half plane.
+
+Why it is here: `RH.LeechLattice` cites as not proved that `E₁₂ − (65520/691) Δ` is the theta series of its `Λ`, and
+`RH.ShtukaThree` that `θ_L = Θ_Λ + r_L Δ`; these are those statements.
+
+Not here: the other fourteen root counts of the table on lattices (they are not Construction A of a doubly-even binary code
+in this file's list); that an even unimodular lattice of `ℝ²⁴` must have one of the 24 root counts (Niemeier); that the ten
+lattices are the Niemeier lattices of those names, which is a statement about their root systems, not their counts.
+-/
 
 set_option autoImplicit false
 
@@ -41,14 +79,14 @@ theorem rR_eq_thetaCoeff (L : Submodule ℤ ℝ²⁴) [DiscreteTopology L] (m : 
   Set.ncard_eq_toFinset_card _ (finite_thetaShell (L := L) m)
 
 theorem rR_zero {L : Submodule ℤ ℝ²⁴} (hE : EvenNormSq L) : rR L 0 = 1 := by
-  haveI := discrete_of_even hE
+  have := discrete_of_even hE
   rw [rR_eq_thetaCoeff, thetaCoeff_zero]
 
 /-- **The `q`-expansion of the corpus's theta series is the series of shell counts**, for every even lattice that spans. -/
 theorem hasSum_theta_real {L : Submodule ℤ ℝ²⁴} (hE : EvenNormSq L) (hU : Unimodular L) (τ : UpperHalfPlane) :
     HasSum (fun m : ℕ => (rR L m : ℂ) • Function.Periodic.qParam 1 (τ : ℂ) ^ m) (thetaSeriesUHP L τ) := by
-  haveI := discrete_of_even hE
-  haveI : IsZLattice ℝ L := IsZLatticeOfUnimodular.isZLattice_of_unimodular_work (L := L) hU
+  have := discrete_of_even hE
+  have : IsZLattice ℝ L := IsZLatticeOfUnimodular.isZLattice_of_unimodular_work (L := L) hU
   choose f hf using fun x : L => hE x x.2
   have h := (summable_thetaTerm (L := L) τ.im_pos).hasSum
   have h' : HasSum (fun x : L => (fun m : ℕ => Function.Periodic.qParam 1 (τ : ℂ) ^ m) (f x)) (thetaSeriesUHP L τ) := by
@@ -73,8 +111,8 @@ theorem hasSum_theta_real {L : Submodule ℤ ℝ²⁴} (hE : EvenNormSq L) (hU :
 /-- The corpus's modularity (`thetaSeries_is_modularForm_weight12`), on `𝒮ℒ` and with no instance hypotheses. -/
 theorem exists_thetaForm {L : Submodule ℤ ℝ²⁴} (hE : EvenNormSq L) (hU : Unimodular L) :
     ∃ F : ModularForm 𝒮ℒ 12, ∀ τ : UpperHalfPlane, F τ = thetaSeriesUHP L τ := by
-  haveI := discrete_of_even hE
-  haveI : IsZLattice ℝ L := IsZLatticeOfUnimodular.isZLattice_of_unimodular_work (L := L) hU
+  have := discrete_of_even hE
+  have : IsZLattice ℝ L := IsZLatticeOfUnimodular.isZLattice_of_unimodular_work (L := L) hU
   have h := NiemeierRootless.thetaSeries_is_modularForm_weight12 (L := L) hE hU
   rwa [CongruenceSubgroup.Gamma_one_coe_eq_SL] at h
 
@@ -192,7 +230,7 @@ theorem inner_toR24 (q q' : Fin 24 → ℚ) : inner ℝ (toR24 q) (toR24 q') = (
     halfDot_apply]
   simp only [star_trivial, dotProduct]
   push_cast
-  rw [Finset.mul_sum, Finset.mul_sum]
+  rw [Finset.mul_sum, Finset.sum_div]
   exact Finset.sum_congr rfl fun i _ => by ring
 
 theorem norm_sq_toR24 (q : Fin 24 → ℚ) : ‖toR24 q‖ ^ 2 = ((halfDot 24 q q : ℚ) : ℝ) := by
@@ -277,7 +315,7 @@ theorem rR_leech_one : rR Λ 1 = 0 := by rw [← rL_leechQ_eq, leechQ_shell_one]
 
 /-- The theta function of a lattice in `ℚⁿ` for `½ x · y`; on `latA gen` it is `thetaA gen`. -/
 noncomputable def thetaL {n : ℕ} (L : AddSubgroup (Fin n → ℚ)) (τ : ℂ) : ℂ :=
-  ∑' x : L, cexp (π * I * τ * ((halfDot n x x : ℚ) : ℂ))
+  ∑' x : L, cexp (π * Complex.I * τ * ((halfDot n x x : ℚ) : ℂ))
 
 theorem thetaL_latA {n k : ℕ} (gen : Matrix (Fin k) (Fin n) (ZMod 2)) (τ : ℂ) : thetaL (latA gen) τ = thetaA gen τ :=
   rfl
@@ -411,6 +449,9 @@ theorem ten_classes (i : Fin 24) (hi : i ∈ ({0, 1, 2, 4, 6, 8, 13, 18, 22, 23}
     ∃ L : AddSubgroup (Fin 24 → ℚ), IsIntegral (halfDot 24) L ∧ IsEven (halfDot 24) L ∧
       rL L 1 = 24 * (RH.Rank24Ladder.niemeier.get i).coxeter ∧
       ∀ m < 12, RH.ShtukaThree.theta24 i m = rL L m := by
+  have hcases : (∃ c, i = codeIdx c) ∨ i = 22 ∨ i = 23 := by
+    revert i
+    decide
   have key : ∀ L : AddSubgroup (Fin 24 → ℚ), IsIntegral (halfDot 24) L ∧ IsEven (halfDot 24) L →
       (∀ m < 12, RH.ShtukaThree.theta24 i m = rL L m) → ∃ L : AddSubgroup (Fin 24 → ℚ),
       IsIntegral (halfDot 24) L ∧ IsEven (halfDot 24) L ∧
@@ -421,9 +462,6 @@ theorem ten_classes (i : Fin 24) (hi : i ∈ ({0, 1, 2, 4, 6, 8, 13, 18, 22, 23}
     ⟨latA_integral h.orth, latA_even fun _ hy => constrA_even_of_doublyEven _ h.dbl hy⟩
   have hc : ∀ c : Fin 8, i = codeIdx c → _ := fun c h =>
     key (latA (codeG c)) (hcode (typeII_codeG c)) fun m hm => by rw [h]; exact theta24_codeG c hm
-  have hcases : (∃ c, i = codeIdx c) ∨ i = 22 ∨ i = 23 := by
-    revert i
-    decide
   rcases hcases with ⟨c, h⟩ | h | h
   · exact hc c h
   · exact key (latA golayLeech) (hcode typeII_golay) fun m hm => by rw [h]; exact (theta24_real hm).2

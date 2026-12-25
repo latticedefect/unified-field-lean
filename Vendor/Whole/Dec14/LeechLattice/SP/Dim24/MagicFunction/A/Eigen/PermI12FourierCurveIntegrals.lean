@@ -74,7 +74,7 @@ lemma fourier_I₁_eq_curveIntegral (w : ℝ²⁴) :  -- PORT: dropped `public`
   have hint : Integrable (Function.uncurry f) ((volume : Measure ℝ²⁴).prod μIoc01) := by
     have hint' : Integrable (permI1Kernel w) ((volume : Measure ℝ²⁴).prod μIoc01) :=
       integrable_permI1Kernel (w := w)
-    simpa [f, Function.uncurry] using hint'
+    simpa [f, Function.uncurry] using! hint'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hswapEq :
       (∫ x : ℝ²⁴, ∫ t : ℝ, f x t ∂μIoc01) = ∫ t : ℝ, g t ∂μIoc01 := by
     refine
@@ -147,7 +147,7 @@ lemma fourier_I₂_eq_curveIntegral (w : ℝ²⁴) :  -- PORT: dropped `public`
   have hint : Integrable (Function.uncurry f) ((volume : Measure ℝ²⁴).prod μIoc01) := by
     have hint' : Integrable (permI2Kernel w) ((volume : Measure ℝ²⁴).prod μIoc01) :=
       integrable_permI2Kernel (w := w)
-    simpa [f, Function.uncurry] using hint'
+    simpa [f, Function.uncurry] using! hint'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hswapEq :
       (∫ x : ℝ²⁴, ∫ t : ℝ, f x t ∂μIoc01) = ∫ t : ℝ, g t ∂μIoc01 := by
     refine

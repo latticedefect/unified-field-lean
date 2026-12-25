@@ -224,7 +224,7 @@ lemma integrable_permJ2Kernel (w : ℝ²⁴) :
             Continuous fun p : ℝ²⁴ × ℝ =>
               (↑(((-2 * π) * (⟪p.1, w⟫ : ℝ))) : ℂ) * (Complex.I : ℂ) := by
           exact (Complex.continuous_ofReal.comp hreal).mul continuous_const
-        simpa [mul_assoc] using (Complex.continuous_exp.comp harg)
+        simpa [mul_assoc] using! (Complex.continuous_exp.comp harg)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hψ :
           ContinuousOn (fun p : ℝ²⁴ × ℝ => ψT' (z₂line p.2)) sProd := by
         have hcont : Continuous fun p : ℝ²⁴ × ℝ => ψT' (z₂line p.2) :=
@@ -244,7 +244,7 @@ lemma integrable_permJ2Kernel (w : ℝ²⁴) :
           exact
             (continuous_const.mul continuous_const).mul
               ((Complex.continuous_ofReal.comp hnormsq).mul hz)
-        simpa [mul_assoc] using (Complex.continuous_exp.comp harg')
+        simpa [mul_assoc] using! (Complex.continuous_exp.comp harg')  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hmul :
           ContinuousOn
             (fun p : ℝ²⁴ × ℝ =>

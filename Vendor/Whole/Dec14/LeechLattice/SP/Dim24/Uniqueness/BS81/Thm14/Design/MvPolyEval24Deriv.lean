@@ -161,7 +161,7 @@ theorem hasFDerivAt_evalPoly24 (p : MvPolynomial (Fin 24) ℝ) (x : ℝ²⁴) : 
     simpa [evalPoly24, fderivEvalPoly24_C (r := r) (x := x)] using (hasFDerivAt_const x (c := r))
   · intro p q hp hq
     -- addition
-    simpa [evalPoly24, fderivEvalPoly24_add (p := p) (q := q) (x := x)] using hp.add hq
+    simpa [evalPoly24, fderivEvalPoly24_add (p := p) (q := q) (x := x)] using! hp.add hq  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   · intro p i hp
     -- multiplication by `X i`
     have hcoord :
@@ -171,7 +171,7 @@ theorem hasFDerivAt_evalPoly24 (p : MvPolynomial (Fin 24) ℝ) (x : ℝ²⁴) : 
     have hmul := hp.mul hcoord
     -- Rewrite `evalPoly24 (p * X i)` and the target derivative.
     simpa [evalPoly24, fderivEvalPoly24_mul_X (p := p) (i := i) (x := x), mul_assoc, mul_comm,
-      mul_left_comm, add_comm, add_left_comm, add_assoc] using hmul
+      mul_left_comm, add_comm, add_left_comm, add_assoc] using! hmul  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- Evaluating the derivative of `evalPoly24` on the basis vector `e24 i` gives `pderiv i p`. -/
 theorem fderiv_evalPoly24_apply_e24 (p : MvPolynomial (Fin 24) ℝ) (x : ℝ²⁴) (i : Fin 24) :  -- PORT: dropped `public`

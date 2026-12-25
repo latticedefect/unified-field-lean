@@ -424,7 +424,8 @@ lemma abs_Bleading_exact_trunc_le (t : ℝ) (ht : 1 ≤ t) :  -- PORT: dropped `
       simpa [S, rt4, constA, constB, constC, mul_assoc, add_assoc] using hfinal
     exact le_trans this (le_of_eq hrewrite)
   -- Combine.
-  lia
+  rw [hsum_eq]  -- PORT: was `lia` (v4.33.1 `grind` fails)
+  exact htri.trans hsum  -- PORT: as above
 
 end
 

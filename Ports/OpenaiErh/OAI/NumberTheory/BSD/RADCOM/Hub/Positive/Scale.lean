@@ -233,7 +233,7 @@ lemma extend_rich [Nonempty Y] (hy : #Y ≤ μ)
   obtain ⟨b⟩ := hy.trans (S.large i)
   let f := b.trans (Function.Embedding.subtype _)
   have hs (j) (y) : f y ∈ S.s j :=
-    S.mono (show i ≤ j from WellFoundedLT.min_le (mem_univ j)) (b y).2
+    S.mono (show i ≤ j from wellFounded_lt.min_le (mem_univ j)) (b y).2  -- PORT: their `WellFoundedLT.min_le`
   have h : T.Consistent (L.map f '' D) := by
     obtain ⟨g,hg⟩ := f.injective.hasLeftInverse
     refine T.maps g ?_ hd

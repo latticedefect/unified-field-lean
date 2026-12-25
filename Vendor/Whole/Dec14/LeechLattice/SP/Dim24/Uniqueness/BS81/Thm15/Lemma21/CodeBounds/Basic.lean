@@ -56,7 +56,7 @@ def scaledCoordAddHom (e : Fin 24 → ℝ²⁴) (i : Fin 24) : ℝ²⁴ →+ ℝ
 lemma scaledCoord_zsmul (e : Fin 24 → ℝ²⁴) (i : Fin 24) (n : ℤ) (x : ℝ²⁴) :
     scaledCoord e i (n • x) = (n : ℝ) * scaledCoord e i x := by
   have h' : scaledCoord e i (n • x) = n • scaledCoord e i x := by
-    simpa [scaledCoordAddHom] using (scaledCoordAddHom e i).map_zsmul x n
+    exact (scaledCoordAddHom e i).map_zsmul n x  -- PORT: `map_zsmul` takes the integer first (Mathlib 0df444a); `exact`, since `simp` turns the term into `True`
   refine h'.trans ?_
   simp [zsmul_eq_mul]
 
@@ -157,7 +157,7 @@ theorem exists_lattice_vector_scaledCoord_eq_four_mul  -- PORT: dropped `public`
           scaledCoord hDn.e k y =
             scaledCoord hDn.e k (t • vSum) +
               scaledCoord hDn.e k (∑ i ∈ (Finset.univ.erase 0), (b i) • vDiff i) := by
-        simpa [y, scaledCoordAddHom] using
+        exact  -- PORT: was `simpa [y, scaledCoordAddHom] using`, whose `simp` turns the term into `True` (v4.33.1)
           (scaledCoordAddHom hDn.e k).map_add (t • vSum)
             (∑ i ∈ (Finset.univ.erase 0), (b i) • vDiff i)
       have hsmul : scaledCoord hDn.e k (t • vSum) = (t : ℝ) * scaledCoord hDn.e k vSum := by

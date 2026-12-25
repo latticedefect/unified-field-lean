@@ -1079,10 +1079,10 @@ lemma exists_orthonormalBasis_uv {u v : ℝ²⁴} (hu1 : ‖u‖ = (1 : ℝ)) (h
     rintro ⟨i, hi⟩ ⟨j, hj⟩
     have hi' : i = (0 : Fin 24) ∨ i = (1 : Fin 24) := by
       simpa (config := { contextual := false })
-        [s, Set.mem_insert_iff, Set.mem_singleton_iff] using hi
+        [s, Set.mem_insert_iff, Set.mem_singleton_iff] using! hi  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hj' : j = (0 : Fin 24) ∨ j = (1 : Fin 24) := by
       simpa (config := { contextual := false })
-        [s, Set.mem_insert_iff, Set.mem_singleton_iff] using hj
+        [s, Set.mem_insert_iff, Set.mem_singleton_iff] using! hj  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     rcases hi' with rfl | rfl <;> rcases hj' with rfl | rfl
     · simp [Set.restrict, vf, hu1]
     · simp [Set.restrict, vf, huv]

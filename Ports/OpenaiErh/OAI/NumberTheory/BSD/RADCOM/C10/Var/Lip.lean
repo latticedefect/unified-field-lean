@@ -112,7 +112,7 @@ lemma _root_.ContDiffAt.lipAt {p : E → F} {x : E} (h : ContDiffAt ℝ 1 p x) :
   hp.lipAt hs
 
 lemma _root_.ContinuousLinearMap.lipAt (L : E →L[ℝ] F) {x : E} : LipAt L x :=
-  L.lipschitzWith.lipAt
+  L.lipschitz.lipAt  -- PORT: their `.lipschitzWith`
 
 lemma smul {c : X → ℝ} (hc : LipAt c x) (hp : LipAt p x) : LipAt (fun y => c y • p y) x :=
   (show ContDiffAt ℝ 1 (fun z : ℝ × E => z.1 • z.2) (c x, p x) by fun_prop).lipAt.comp_of_eq

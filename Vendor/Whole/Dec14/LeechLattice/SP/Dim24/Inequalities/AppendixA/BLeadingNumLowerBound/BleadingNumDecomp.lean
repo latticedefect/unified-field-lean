@@ -279,7 +279,7 @@ private lemma BleadingNum_eq_headS_add_remainder (t : ℝ) (ht : 1 ≤ t) :
               [leadingScale, sub_eq_add_neg, mul_assoc, mul_left_comm, mul_comm,
                 mul_add, add_mul, add_comm]
       _ = (leadingScale t) * qseries (fun n : ℕ => coeffDeltaSqShift n) z := by
-            simpa [z] using congrArg (fun w => (leadingScale t) * w) hshift
+            simpa [z] using! congrArg (fun w => (leadingScale t) * w) hshift  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hlead :
       -((BleadingLeadingTerm t : ℂ) * (Δ z) ^ (2 : ℕ))
           = (leadingScale t) * qseries (fun n : ℕ => coeffDeltaSqShift n) z := by

@@ -38,7 +38,7 @@ open scoped UpperHalfPlane _root_.UpperHalfPlane  -- PORT: also opens the root n
 
 lemma continuous_zI : Continuous zI := by
   -- `zI x = x + i`.
-  simpa [zI] using (Complex.continuous_ofReal.add continuous_const)
+  simpa [zI] using! (Complex.continuous_ofReal.add continuous_const)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 private lemma continuous_expU_comp (u : ℝ) {g : ℝ → ℂ} (hg : Continuous g) :
     Continuous fun x : ℝ => expU u (g x) := by
@@ -82,11 +82,11 @@ def zHSubOne (x : ℝ) : UpperHalfPlane :=
 
 lemma continuous_zH : Continuous zH := by
   -- `x ↦ ⟨zI x, _⟩` is continuous as a subtype map.
-  simpa [zH] using continuous_zI.upperHalfPlaneMk zI_im_pos
+  simpa [zH] using! continuous_zI.upperHalfPlaneMk zI_im_pos  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma continuous_zHSubOne : Continuous zHSubOne := by
   have hbase : Continuous fun x : ℝ => zI x - 1 := continuous_zI.sub continuous_const
-  simpa [zHSubOne] using
+  simpa [zHSubOne] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     hbase.upperHalfPlaneMk (fun x => by simp [zI, sub_eq_add_neg, add_im])
 
 def zHS (x : ℝ) : UpperHalfPlane :=
@@ -211,7 +211,7 @@ lemma continuous_varphi₁ : Continuous (varphi₁ : UpperHalfPlane → ℂ) := 
       continuous_const.mul (hE4.pow 3)
     have h2 : Continuous (fun z : UpperHalfPlane => ((25 : ℂ) * (E₆ z) ^ (2 : ℕ))) :=
       continuous_const.mul (hE6.pow 2)
-    simpa [add_assoc] using h1.add h2
+    simpa [add_assoc] using! h1.add h2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hnum2 :
       Continuous (fun z : UpperHalfPlane =>
         (E₂ z) * (((-49 : ℂ) * (E₄ z) ^ (3 : ℕ) + (25 : ℂ) * (E₆ z) ^ (2 : ℕ)))) :=

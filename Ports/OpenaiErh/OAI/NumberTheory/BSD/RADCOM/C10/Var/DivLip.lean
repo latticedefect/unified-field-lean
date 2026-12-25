@@ -63,7 +63,7 @@ lemma of_ae (hF : LocallyLipschitzOn Ω F) (hc : ContinuousOn c Ω)
   let p i := (b.coord i).toContinuousLinearMap
   let g i x := fderiv ℝ φ x (b i) * p i (G x) + φ x * lineDeriv ℝ (p i ∘ G) x (b i)
   have hg i : Integrable (g i) μ ∧ ∫ x, g i x ∂μ = 0 :=
-    hφ.line ((p i).lipschitzWith.comp hG) (b i) μ
+    hφ.line ((p i).lipschitz.comp hG) (b i) μ  -- PORT: their `.lipschitzWith`
   have heq : ∫ x, ∑ i, g i x ∂μ = 0 := by
     rw [integral_finsetSum _ (fun i _ => (hg i).1)]
     exact Finset.sum_eq_zero (fun i _ => (hg i).2)

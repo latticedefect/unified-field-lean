@@ -132,7 +132,7 @@ lemma halfWord_sub_mem_leechParityCode_of_coords
         permuteCode (n := 24) σ (CodeFromLattice.codeFromLattice (C := Cset) hDn) :=
       ⟨_, hw, rfl⟩
     simpa [hσ] using this
-  simpa [Shell4IsometryLeechConstructionA.halfWord, permuteWord] using hwperm
+  simpa [Shell4IsometryLeechConstructionA.halfWord, permuteWord] using! hwperm  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-!
 ### Reducing the Pattern-III residue condition to a basepoint existence
@@ -219,7 +219,7 @@ lemma halfWord_zσ_sub_rowLast_mem_leechParityCode_of_basepoint
       (Cset := Cset) (hDn := hDn) (σ := σ) (hσ := hσ)
       (x := x) (y := y) hxL hyL zx zy hzx hzy hEven
   -- rewrite the produced difference `zx(σ i) - zy(σ i)` as `zx(σ i) - rowInt last i`
-  simpa [zy, Pi.sub_apply] using hmem
+  simpa [zy, Pi.sub_apply] using! hmem  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-!
 ### Using integrality to derive the mod-8 sum constraints
@@ -268,7 +268,7 @@ lemma eight_mul_inner_eq_sum_scaledCoord_mul_scaledCoord
       have hterm :
           (8 : ℝ) * ((coord e i x) * (coord e i y)) =
             ((Real.sqrt 8 : ℝ) * (coord e i x)) * ((Real.sqrt 8 : ℝ) * (coord e i y)) :=
-        CancelDenoms.mul_subst rfl rfl hsqrt8_sq
+        Mathlib.Tactic.CancelDenoms.mul_subst rfl rfl hsqrt8_sq  -- PORT: `CancelDenoms.*` -> `Mathlib.Tactic.CancelDenoms.*` (inside `SPPort` the short name does not resolve)
       simpa [scaledCoord, mul_assoc, mul_left_comm, mul_comm] using hterm
 
 -- We keep the divisibility conversion local to `ContainsDn` coordinates.

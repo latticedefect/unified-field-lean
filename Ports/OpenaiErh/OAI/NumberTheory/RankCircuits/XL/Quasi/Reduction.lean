@@ -73,7 +73,7 @@ private lemma residue (l : ℕ) [Fact l.Prime] :
   rw [← map_natCast (Ideal.Quotient.mk q), Ideal.Quotient.eq_zero_iff_mem,
     ← map_natCast (algebraMap ℤ (integralClosure ℤ ℂ)),
     ← Ideal.mem_comap]
-  change (n : ℤ) ∈ q.under ℤ ↔ l ∣ n
+  change (n : ℤ) ∈ q.comap (algebraMap ℤ (integralClosure ℤ ℂ)) ↔ l ∣ n  -- PORT: their `q.under ℤ`; our lemma states `comap`
   rw [e]
   change (Int.castRingHom (ZMod l)) _ = 0 ↔ _
   simp [CharP.cast_eq_zero_iff _ l]

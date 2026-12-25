@@ -283,7 +283,7 @@ lemma ResToImagAxis.Real.pow {F : ℍ → ℂ} (hF : ResToImagAxis.Real F) :
   | n + 1 => by
       have hn : ResToImagAxis.Real (fun z : ℍ ↦ (F z) ^ n) := ResToImagAxis.Real.pow hF n
       have hmul := ResToImagAxis.Real.mul hn hF
-      simpa [pow_succ] using hmul
+      simpa [pow_succ] using! hmul  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma Complex.im_inv_of_im_eq_zero {z : ℂ} (hz : z.im = 0) : (z⁻¹).im = 0 := by
   -- Use the explicit formula for the imaginary part of the inverse.
@@ -302,9 +302,9 @@ lemma varphi_imag_axis_real : ResToImagAxis.Real varphi := by
   -- Build this from real-valuedness of `E₂,E₄,E₆,Δ` on the imaginary axis.
   have hE2 : ResToImagAxis.Real E₂ := E₂_imag_axis_real
   have hE4 : ResToImagAxis.Real (fun z : ℍ ↦ E₄ z) := by
-    simpa using (E₄_imag_axis_real : ResToImagAxis.Real E₄.toFun)
+    simpa using! (E₄_imag_axis_real : ResToImagAxis.Real E₄.toFun)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hE6 : ResToImagAxis.Real (fun z : ℍ ↦ E₆ z) := by
-    simpa using (E₆_imag_axis_real : ResToImagAxis.Real E₆.toFun)
+    simpa using! (E₆_imag_axis_real : ResToImagAxis.Real E₆.toFun)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hΔ : ResToImagAxis.Real Δ := Delta_imag_axis_real
   have hE4_2 : ResToImagAxis.Real (fun z : ℍ ↦ (E₄ z) ^ 2) := ResToImagAxis.Real.pow hE4 2
   have hE4_3 : ResToImagAxis.Real (fun z : ℍ ↦ (E₄ z) ^ 3) := ResToImagAxis.Real.pow hE4 3
@@ -321,7 +321,7 @@ lemma varphi_imag_axis_real : ResToImagAxis.Real varphi := by
       (ResToImagAxis.Real.mul (ResToImagAxis.Real.const (49 : ℂ) (by simp)) hE6_2) hE4
   have hnum12 :
       ResToImagAxis.Real (fun z : ℍ ↦ (25 : ℂ) * (E₄ z) ^ 4 - (49 : ℂ) * (E₆ z) ^ 2 * E₄ z) := by
-    simpa [sub_eq_add_neg, mul_assoc] using
+    simpa [sub_eq_add_neg, mul_assoc] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       ResToImagAxis.Real.add hnum1 (ResToImagAxis.Real.neg hnum2)
   have hnum3 :
       ResToImagAxis.Real (fun z : ℍ ↦ (48 : ℂ) * E₆ z * (E₄ z) ^ 2 * E₂ z) :=
@@ -360,7 +360,7 @@ lemma varphi_imag_axis_real : ResToImagAxis.Real varphi := by
   -- `varphi = num / (Δ^2)` as `num * (Δ^2)⁻¹`.
   have hden_inv : ResToImagAxis.Real (fun z : ℍ ↦ ((Δ z) ^ 2)⁻¹) := ResToImagAxis.Real.inv hΔ_2
   have hmul : ResToImagAxis.Real (fun z : ℍ ↦ num z * ((Δ z) ^ 2)⁻¹) := by
-    simpa [num, mul_assoc] using ResToImagAxis.Real.mul hnum hden_inv
+    simpa [num, mul_assoc] using! ResToImagAxis.Real.mul hnum hden_inv  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- Avoid brittle associativity/commutativity matching: rewrite by pointwise equality.
   have hEq : (fun z : ℍ ↦ num z * ((Δ z) ^ 2)⁻¹) = varphi := by
     funext z
@@ -589,7 +589,7 @@ theorem a_mapsTo_pureImag : ∀ x : ℝ²⁴, (a x).re = 0 := by  -- PORT: dropp
     have h' : (aProfile (‖x‖ ^ 2)).re = -(aProfile (‖x‖ ^ 2)).re := by
       have : (conj (aProfile (‖x‖ ^ 2))).re = (-aProfile (‖x‖ ^ 2)).re := by
         simp [hconj]
-      simpa only [Complex.conj_re] using this
+      simpa only [Complex.conj_re] using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     linarith
   simp [ha, hre]
 

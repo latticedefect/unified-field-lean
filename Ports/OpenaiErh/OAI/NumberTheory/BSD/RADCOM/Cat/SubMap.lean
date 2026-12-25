@@ -55,7 +55,7 @@ theorem subMap_comp (mid : f.tgt = g.src) (hf : f.map U ≤ V) (hg : g.map V ≤
       comp_assoc,← mid,incl_subMap hf,comp_assoc]
 
 @[simp] theorem subMap_id (X : C.Ob) (U : C.Cut) : X.id.subMap U U = (X.sub U).id := by
-  apply subMap_eq (by simp); simp
+  apply subMap_eq (by simp); simp [comp_id (src_incl ..)]  -- PORT: their `simp`; our simp does not discharge `comp_id`'s side goal by the `rfl` lemma `src_incl`
 
 theorem ker_subMap (h : f.map U ≤ V) :
     (f.subMap U V).ker = (f.src.incl U).comap f.ker := by
@@ -123,7 +123,7 @@ theorem quotMap_comp (mid : f.tgt = g.src) (hf : f.map U ≤ V) (hg : g.map V �
 
 @[simp] theorem quotMap_id (X : C.Ob) (U : C.Cut) :
     X.id.quotMap U U = (X.quot U).id := by
-  apply quotMap_eq (by simp); simp
+  apply quotMap_eq (by simp); simp [id_comp (tgt_proj ..)]  -- PORT: their `simp`; our simp does not discharge `id_comp`'s side goal by the `rfl` lemma `tgt_proj`
 
 theorem im_quotMap (h : f.map U ≤ V) :
     (f.quotMap U V).im = (f.tgt.proj V).map f.im := by

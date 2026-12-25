@@ -35,13 +35,13 @@ lemma continuous_iOverT_pos :  -- PORT: dropped `public`
     Continuous fun p : {t : ℝ // 0 < t} => (iOverT p.1 p.2 : ℍ) := by
   -- `iOverT t = it (1/t)`.
   have hcont_inv : Continuous fun p : {t : ℝ // 0 < t} => (1 / (p.1 : ℝ)) := by
-    simpa [one_div] using (continuous_subtype_val.inv₀ fun p => ne_of_gt p.2)
+    simpa [one_div] using! (continuous_subtype_val.inv₀ fun p => ne_of_gt p.2)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hbase :
       Continuous fun p : {t : ℝ // 0 < t} =>
         (Complex.I : ℂ) * ((1 / (p.1 : ℝ) : ℝ) : ℂ) := by
     have hcast : Continuous fun p : {t : ℝ // 0 < t} => ((1 / (p.1 : ℝ) : ℝ) : ℂ) :=
       Complex.continuous_ofReal.comp hcont_inv
-    simpa [mul_assoc] using (continuous_const.mul hcast)
+    simpa [mul_assoc] using! (continuous_const.mul hcast)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   simpa [iOverT, it] using
     Continuous.upperHalfPlaneMk hbase (fun p => by
       have : 0 < (1 / (p.1 : ℝ) : ℝ) := one_div_pos.2 p.2; simpa [Complex.mul_im] using this)
@@ -79,7 +79,7 @@ theorem aestronglyMeasurable_avaluesRemainderIntegrand (u : ℝ) :  -- PORT: dro
   have hf_cont : Continuous f := by
     have hvarphi : Continuous (varphi : ℍ → ℂ) := varphi_holo'.continuous
     have hio : Continuous fun p : s => (iOverT p.1 (by exact p.2) : ℍ) := by
-      simpa using (continuous_iOverT_pos :
+      simpa using! (continuous_iOverT_pos :  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         Continuous fun p : {t : ℝ // 0 < t} => (iOverT p.1 p.2 : ℍ))
     have ht10 : Continuous fun p : s => ((p.1 : ℝ) : ℂ) ^ (10 : ℕ) := by
       fun_prop
@@ -88,10 +88,10 @@ theorem aestronglyMeasurable_avaluesRemainderIntegrand (u : ℝ) :  -- PORT: dro
       fun_prop
     have hterm : Continuous fun p : s =>
         ((p.1 : ℝ) : ℂ) ^ (10 : ℕ) * varphi (iOverT p.1 (by exact p.2)) := by
-      simpa [mul_assoc] using ht10.mul (hvarphi.comp hio)
+      simpa [mul_assoc] using! ht10.mul (hvarphi.comp hio)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hsub : Continuous fun p : s =>
         ((p.1 : ℝ) : ℂ) ^ (10 : ℕ) * varphi (iOverT p.1 (by exact p.2)) - pPaper p.1 := by
-      simpa [sub_eq_add_neg] using hterm.add (continuous_neg.comp hpp)
+      simpa [sub_eq_add_neg] using! hterm.add (continuous_neg.comp hpp)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     exact Continuous.fun_mul hsub hexp
   have hf : Measurable f := hf_cont.measurable
   have hg : Measurable (fun _t : (sᶜ : Set ℝ) => (0 : ℂ)) := measurable_const
@@ -105,7 +105,7 @@ theorem aestronglyMeasurable_avaluesRemainderIntegrand (u : ℝ) :  -- PORT: dro
       MeasureTheory.AEStronglyMeasurable (fun t : ℝ => if ht : t ∈ s then f ⟨t, ht⟩ else (0 : ℂ))
         (MeasureTheory.volume.restrict s) :=
     hmeas.aestronglyMeasurable
-  simpa [hEq, s] using hAES
+  simpa [hEq, s] using! hAES  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 theorem integrable_norm_bound_avaluesRemainderIntegrand :
     ∃ bound : ℝ → ℝ,
@@ -131,7 +131,7 @@ theorem tendsto_avaluesRemainderIntegrand_two (t : ℝ) :
       continuousAt_const
     -- The integrand is a constant factor times the exponential kernel.
     simpa [avaluesRemainderIntegrand, avaluesRemainderIntegrandFull, ht, mul_assoc, mul_left_comm,
-      mul_comm] using
+      mul_comm] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (hconst.mul hexp).tendsto
   · -- If `t ≤ 0`, the integrand is identically `0` as a function of `u`.
     simp [avaluesRemainderIntegrand, avaluesRemainderIntegrandFull, ht]

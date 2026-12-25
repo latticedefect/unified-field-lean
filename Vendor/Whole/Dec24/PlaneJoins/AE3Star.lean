@@ -30,6 +30,9 @@ noncomputable section
 
 namespace RH.PlaneJoins
 
+-- an imported port makes the classical instances global; `decide` needs the computable ones
+attribute [-instance] Classical.decEq Classical.propDecidable
+
 /-! ## 1. The third wall -/
 
 /-- **The third wall of the billiard is the reflection in `−(e + f)`.** -/
@@ -129,10 +132,10 @@ theorem coxAE3_isometry : coxAE3ᵀ * cartanAE3Z * coxAE3 = cartanAE3Z := by dec
 `φ⁻²`. -/
 theorem coxAE3_golden : (coxAE3 + 1) * (coxAE3 ^ 2 - 3 * coxAE3 + 1) = 0 := by decide +kernel
 
-/-- One wall has order 2, and the first two walls are a shear: `(s₀ s₁ − 1)² = 0` with `s₀ s₁ ≠ 1`
-(`two_walls_shear`). -/
+/-- One wall has order 2, and the first two walls are a shear of the plane (`two_walls_shear`): `(s₀ s₁ − 1)³ = 0` with
+`(s₀ s₁ − 1)² ≠ 0`, as for `shearE` (the vector moves `f`, and `f` moves `e`). -/
 theorem walls_one_two :
-    (∀ i, reflAE3 i * reflAE3 i = 1) ∧ (reflAE3 0 * reflAE3 1 - 1) ^ 2 = 0 ∧ reflAE3 0 * reflAE3 1 ≠ 1 := by
+    (∀ i, reflAE3 i * reflAE3 i = 1) ∧ (reflAE3 0 * reflAE3 1 - 1) ^ 3 = 0 ∧ (reflAE3 0 * reflAE3 1 - 1) ^ 2 ≠ 0 := by
   decide +kernel
 
 /-- **The Coxeter element of the billiard has the eigenvalue `φ²`**, with eigenvector `(2φ², φ² + 1, 1)`: the factor of
@@ -145,10 +148,8 @@ theorem coxAE3_eigen :
   funext i
   fin_cases i
   · simp [mulVec, dotProduct, Fin.sum_univ_three]
-    rw [h]
     linear_combination (-2 : ℝ) * h
   · simp [mulVec, dotProduct, Fin.sum_univ_three]
-    rw [h]
     linear_combination (-1 : ℝ) * h
   · simp [mulVec, dotProduct, Fin.sum_univ_three]
 
@@ -157,12 +158,15 @@ theorem coxAE3_rapidity :
     cosh (2 * log goldenRatio) = (goldenRatio ^ 2 + (goldenRatio ^ 2)⁻¹) / 2 ∧
       goldenRatio ^ 2 + (goldenRatio ^ 2)⁻¹ = 3 := by
   have hφ := goldenRatio_pos
-  refine ⟨by rw [← log_pow, cosh_log (by positivity)], ?_⟩
   have h := goldenRatio_sq
-  have hne : goldenRatio ^ 2 ≠ 0 := by positivity
-  field_simp
-  rw [h]
-  linear_combination (goldenRatio - 1) * h
+  have hlog : (2 : ℝ) * log goldenRatio = log (goldenRatio ^ 2) := by
+    rw [log_pow]
+    norm_num
+  refine ⟨by rw [hlog, cosh_log (by positivity)], ?_⟩
+  have h2 : goldenRatio ^ 2 * (3 - goldenRatio ^ 2) = 1 := by
+    linear_combination (-(goldenRatio ^ 2 + goldenRatio - 1)) * h
+  rw [← eq_inv_of_mul_eq_one_right h2]
+  ring
 
 /-- **Three walls: infinite order.** -/
 theorem coxAE3_infinite_order (n : ℕ) (hn : n ≠ 0) : coxAE3 ^ n ≠ 1 := by
@@ -174,14 +178,16 @@ theorem coxAE3_infinite_order (n : ℕ) (hn : n ≠ 0) : coxAE3 ^ n ≠ 1 := by
     intro k
     induction k with
     | zero => simp
-    | succ k ih => rw [pow_succ', ← Matrix.mulVec_mulVec, ih, Matrix.mulVec_smul, hMv, smul_smul, pow_succ]
+    | succ k ih =>
+      rw [pow_succ', ← Matrix.mulVec_mulVec, ih, Matrix.mulVec_smul, hMv, smul_smul, ← pow_succ]
   have hn1 : M ^ n = 1 := by
     have : M = (Int.castRingHom ℝ).mapMatrix coxAE3 := rfl
     rw [this, ← map_pow, h1, map_one]
   have h2 := hpow n
   rw [hn1, Matrix.one_mulVec] at h2
+  have hv2 : v 2 = 1 := by simp [hv]
   have h3 := congrFun h2 2
-  simp [hv] at h3
+  rw [Pi.smul_apply, smul_eq_mul, hv2, mul_one] at h3
   have hφ : (1 : ℝ) < goldenRatio ^ 2 := by
     have := one_lt_goldenRatio
     nlinarith
@@ -204,28 +210,28 @@ theorem pair_cosh {p : ℝ} (hp : 0 < p) (m k : ℕ) (hk : k ≤ m) :
     omega
   rw [h1, h2]
   field_simp
+  ring
 
 /-- **The neighbour counts at ranks 16, 24 and 32 are sums of traces of boosts** of rapidity `j log p`. -/
 theorem count_boosts (p : ℕ) (hp : 0 < p) :
-    (RH.GluedGenus.photonCount 16 p : ℝ) = (p : ℝ) ^ 7 * ∑ j ∈ Finset.range 8, 2 * cosh (j * log p) ∧
-      (RH.GluedGenus.photonCount 24 p : ℝ) = (p : ℝ) ^ 11 * ∑ j ∈ Finset.range 12, 2 * cosh (j * log p) ∧
-      (RH.GluedGenus.photonCount 32 p : ℝ) = (p : ℝ) ^ 15 * ∑ j ∈ Finset.range 16, 2 * cosh (j * log p) := by
+    (RH.ShtukaFamily.photonCount 16 p : ℝ) = (p : ℝ) ^ 7 * ∑ j ∈ Finset.range 8, 2 * cosh (j * log p) ∧
+      (RH.ShtukaFamily.photonCount 24 p : ℝ) = (p : ℝ) ^ 11 * ∑ j ∈ Finset.range 12, 2 * cosh (j * log p) ∧
+      (RH.ShtukaFamily.photonCount 32 p : ℝ) = (p : ℝ) ^ 15 * ∑ j ∈ Finset.range 16, 2 * cosh (j * log p) := by
   have h : (0 : ℝ) < p := by exact_mod_cast hp
   obtain ⟨h16, h24, h32⟩ := RH.LadderHoles.photonCount_pairs p
   have key : ∀ m : ℕ, ∑ k ∈ Finset.range m, ((p : ℝ) ^ k + (p : ℝ) ^ (2 * m - k)) + ((p : ℝ) ^ m + (p : ℝ) ^ m) =
       (p : ℝ) ^ m * ∑ j ∈ Finset.range (m + 1), 2 * cosh (j * log p) := by
     intro m
     have h0 : (p : ℝ) ^ m + (p : ℝ) ^ m = (p : ℝ) ^ m * (2 * cosh (((0 : ℕ) : ℝ) * log p)) := by
-      simp
+      rw [Nat.cast_zero, zero_mul, cosh_zero]
       ring
     have hs : ∑ k ∈ Finset.range m, ((p : ℝ) ^ k + (p : ℝ) ^ (2 * m - k)) =
         (p : ℝ) ^ m * ∑ j ∈ Finset.range m, 2 * cosh (((j + 1 : ℕ) : ℝ) * log p) := by
       rw [Finset.mul_sum, ← Finset.sum_range_reflect]
       refine Finset.sum_congr rfl fun j hj => ?_
       have hj' := Finset.mem_range.1 hj
-      rw [pair_cosh h m (m - 1 - j) (by omega)]
-      congr 4
-      omega
+      have e : m - (m - 1 - j) = j + 1 := by omega
+      rw [pair_cosh h m (m - 1 - j) (by omega), e]
     rw [hs, h0, Finset.sum_range_succ' (fun j => 2 * cosh ((j : ℝ) * log p)), mul_add]
   refine ⟨?_, ?_, ?_⟩
   · rw [h16]

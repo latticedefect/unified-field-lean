@@ -65,7 +65,7 @@ lemma exists_bound_norm_Δ_inv_mul_exp_two_pi :  -- PORT: dropped `public`
   rcases hBigO with ⟨c, hcpos, hEvent⟩
   have hSet :
       {z : ℍ | c * ‖Real.exp (-2 * Real.pi * z.im)‖ ≤ ‖Delta z‖} ∈ atImInfty := by
-    simpa using hEvent
+    simpa using! hEvent  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases (UpperHalfPlane.atImInfty_mem _).1 hSet with ⟨A, hA⟩
   refine ⟨c⁻¹, A, inv_pos.2 hcpos, ?_⟩
   intro z hz
@@ -234,7 +234,7 @@ lemma exists_bound_norm_varphi₁_mul_exp_neg_four_pi :
       ‖(- (6 * (Complex.I : ℂ)) / (π : ℂ) * 48 * ((E₆ z) * (E₄ z) ^ (2 : ℕ)) / (Δ z) ^ (2 : ℕ))‖
           = ‖((- (6 * (Complex.I : ℂ)) / (π : ℂ)) * 48 : ℂ)‖ *
               ‖(E₆ z) * (E₄ z) ^ (2 : ℕ)‖ * ‖((Δ z) ^ (2 : ℕ))⁻¹‖ := by
-              simp [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
+              rw [div_eq_mul_inv _ ((Δ z) ^ (2 : ℕ)), norm_mul, norm_mul]  -- PORT: was `simp [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]`, which runs out of heartbeats in v4.33.1
       _ ≤ (‖((- (6 * (Complex.I : ℂ)) / (π : ℂ)) * 48 : ℂ)‖ * ((2 : ℝ) ^ (3 : ℕ))) *
               ((CΔ ^ 2) * Real.exp (4 * Real.pi * z.im)) := by
               gcongr
@@ -252,7 +252,7 @@ lemma exists_bound_norm_varphi₁_mul_exp_neg_four_pi :
           = ‖((12 : ℂ) * Complex.I / (π : ℂ) : ℂ)‖ *
               ‖E₂ z * ((-49) * (E₄ z) ^ (3 : ℕ) + 25 * (E₆ z) ^ (2 : ℕ))‖ *
                 ‖((Δ z) ^ (2 : ℕ))⁻¹‖ := by
-              simp [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]
+              rw [div_eq_mul_inv _ ((Δ z) ^ (2 : ℕ)), norm_mul, norm_mul]  -- PORT: was `simp [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm]`, which runs out of heartbeats in v4.33.1
       _ ≤ (‖((12 : ℂ) * Complex.I / (π : ℂ) : ℂ)‖ *
               (2 * (‖(-49 : ℂ)‖ * ((2 : ℝ) ^ (3 : ℕ)) + ‖(25 : ℂ)‖ * ((2 : ℝ) ^ (2 : ℕ))))) *
             ((CΔ ^ 2) * Real.exp (4 * Real.pi * z.im)) := by
@@ -376,7 +376,7 @@ lemma exists_bound_norm_varphi_mul_exp_neg_two_pi :
   rcases hBigO with ⟨c, hcpos, hEvent⟩
   have hSet :
       {z : ℍ | c * ‖varphi z‖ ≤ ‖Real.exp (-(2 * Real.pi) * z.im)‖} ∈ atImInfty := by
-    simpa using hEvent
+    simpa using! hEvent  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases (UpperHalfPlane.atImInfty_mem _).1 hSet with ⟨A, hA⟩
   refine ⟨c⁻¹, A, inv_pos.2 hcpos, ?_⟩
   intro z hz

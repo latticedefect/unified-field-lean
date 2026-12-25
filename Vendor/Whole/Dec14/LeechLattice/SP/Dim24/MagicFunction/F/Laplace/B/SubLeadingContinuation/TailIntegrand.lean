@@ -148,7 +148,7 @@ lemma aestronglyMeasurable_tailIntegrand_Ioi_one (u : ℂ) :  -- PORT: dropped `
       have hval : Continuous fun p : S => (p.1 : ℂ) :=
         (Complex.continuous_ofReal.comp continuous_subtype_val)
       have hbase : Continuous fun p : S => (Complex.I : ℂ) * (p.1 : ℂ) := by
-        simpa using (continuous_const.mul hval)
+        simpa using! (continuous_const.mul hval)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       simpa [Dim24.it] using
         Continuous.upperHalfPlaneMk hbase (fun p => by
           have : 0 < p.1 := hp0 p
@@ -157,11 +157,11 @@ lemma aestronglyMeasurable_tailIntegrand_Ioi_one (u : ℂ) :  -- PORT: dropped `
       have hinv : Continuous fun p : S => (1 / p.1 : ℝ) := by
         have hval : Continuous fun p : S => (p.1 : ℝ) := continuous_subtype_val
         have hne : ∀ p : S, (p.1 : ℝ) ≠ 0 := fun p => ne_of_gt (hp0 p)
-        simpa [one_div] using (hval.inv₀ hne)
+        simpa [one_div] using! (hval.inv₀ hne)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hbase : Continuous fun p : S => (Complex.I : ℂ) * ((1 / p.1 : ℝ) : ℂ) := by
         have hcast : Continuous fun p : S => ((1 / p.1 : ℝ) : ℂ) :=
           Complex.continuous_ofReal.comp hinv
-        simpa using (continuous_const.mul hcast)
+        simpa using! (continuous_const.mul hcast)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       simpa [Dim24.iOverT, Dim24.it] using
         Continuous.upperHalfPlaneMk hbase (fun p => by
           have : 0 < (1 / p.1 : ℝ) := one_div_pos.2 (hp0 p)
@@ -172,16 +172,16 @@ lemma aestronglyMeasurable_tailIntegrand_Ioi_one (u : ℂ) :  -- PORT: dropped `
       have ht10 : Continuous fun p : S => (p.1 : ℂ) ^ (10 : ℕ) := by
         have hval : Continuous fun p : S => (p.1 : ℂ) :=
           Complex.continuous_ofReal.comp continuous_subtype_val
-        simpa using hval.pow 10
+        simpa using! hval.pow 10  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hterm1 : Continuous fun p : S =>
           ((π : ℂ) / (28304640 : ℂ)) * (p.1 : ℂ) ^ (10 : ℕ) * varphi (iOverT p.1 (hp0 p)) := by
-        simpa [BKernel, mul_assoc] using
+        simpa [BKernel, mul_assoc] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
           (continuous_const.mul (ht10.mul (hvarphi.comp h_iOverT)))
       have hterm2 : Continuous fun p : S =>
           (1 / ((65520 : ℂ) * π)) * ψI (it p.1 (hp0 p)) := by
         have hc2 : Continuous fun _ : S => (1 / ((65520 : ℂ) * π) : ℂ) := continuous_const
         exact hc2.mul (hψ.comp h_it)
-      simpa [BKernel, add_assoc, mul_assoc] using hterm1.add hterm2
+      simpa [BKernel, add_assoc, mul_assoc] using! hterm1.add hterm2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hLead : Continuous fun p : S => (BleadingTermR p.1 : ℂ) := by
       have ht : Continuous fun p : S => p.1 := continuous_subtype_val
       have hlin : Continuous fun p : S => (2 * Real.pi) * p.1 := continuous_const.mul ht
@@ -189,20 +189,20 @@ lemma aestronglyMeasurable_tailIntegrand_Ioi_one (u : ℂ) :  -- PORT: dropped `
         Real.continuous_exp.comp hlin
       have hterm1 : Continuous fun p : S => (1 / 39 : ℝ) * p.1 * Real.exp ((2 * Real.pi) * p.1)
         := by
-        simpa [mul_assoc] using (continuous_const.mul (ht.mul hexp))
+        simpa [mul_assoc] using! (continuous_const.mul (ht.mul hexp))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hterm2 : Continuous fun p : S =>
           (10 / (117 * Real.pi) : ℝ) * Real.exp ((2 * Real.pi) * p.1) := by
-        simpa [mul_assoc] using (continuous_const.mul hexp)
+        simpa [mul_assoc] using! (continuous_const.mul hexp)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hreal : Continuous fun p : S => BleadingTermR p.1 := by
         dsimp [BleadingTermR]
-        simpa [mul_assoc] using hterm1.sub hterm2
-      simpa using (Complex.continuous_ofReal.comp hreal)
+        simpa [mul_assoc] using! hterm1.sub hterm2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
+      simpa using! (Complex.continuous_ofReal.comp hreal)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hExp : Continuous fun p : S => Complex.exp (-(π : ℂ) * u * (p.1 : ℂ)) := by
       have hval : Continuous fun p : S => (p.1 : ℂ) :=
         Complex.continuous_ofReal.comp continuous_subtype_val
       have hlin : Continuous fun p : S => (-(π : ℂ) * u) * (p.1 : ℂ) := continuous_const.mul hval
       have hexp : Continuous Complex.exp := by fun_prop
-      simpa [mul_assoc] using (hexp.comp hlin)
+      simpa [mul_assoc] using! (hexp.comp hlin)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hEq :
         (fun p : S => tailIntegrand u p.1) =
           fun p : S =>
@@ -215,7 +215,7 @@ lemma aestronglyMeasurable_tailIntegrand_Ioi_one (u : ℂ) :  -- PORT: dropped `
         Continuous fun p : S =>
           (BKernel p.1 (hp0 p) - (BleadingTermR p.1 : ℂ)) *
             Complex.exp (-(π : ℂ) * u * (p.1 : ℂ)) := by
-      simpa [mul_assoc, sub_eq_add_neg, add_assoc] using
+      simpa [mul_assoc, sub_eq_add_neg, add_assoc] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         ((hBK.sub hLead).mul hExp)
     have hcont : Continuous fun p : S => tailIntegrand u p.1 :=
       by
@@ -235,7 +235,7 @@ lemma aestronglyMeasurable_tailIntegrandDeriv_Ioi_one (u : ℂ) :  -- PORT: drop
       have hval : Continuous fun p : S => (p.1 : ℂ) :=
         (Complex.continuous_ofReal.comp continuous_subtype_val)
       have hbase : Continuous fun p : S => (Complex.I : ℂ) * (p.1 : ℂ) := by
-        simpa using (continuous_const.mul hval)
+        simpa using! (continuous_const.mul hval)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       simpa [Dim24.it] using
         Continuous.upperHalfPlaneMk hbase (fun p => by
           have : 0 < p.1 := hp0 p
@@ -244,11 +244,11 @@ lemma aestronglyMeasurable_tailIntegrandDeriv_Ioi_one (u : ℂ) :  -- PORT: drop
       have hinv : Continuous fun p : S => (1 / p.1 : ℝ) := by
         have hval : Continuous fun p : S => (p.1 : ℝ) := continuous_subtype_val
         have hne : ∀ p : S, (p.1 : ℝ) ≠ 0 := fun p => ne_of_gt (hp0 p)
-        simpa [one_div] using (hval.inv₀ hne)
+        simpa [one_div] using! (hval.inv₀ hne)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hbase : Continuous fun p : S => (Complex.I : ℂ) * ((1 / p.1 : ℝ) : ℂ) := by
         have hcast : Continuous fun p : S => ((1 / p.1 : ℝ) : ℂ) :=
           Complex.continuous_ofReal.comp hinv
-        simpa using (continuous_const.mul hcast)
+        simpa using! (continuous_const.mul hcast)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       simpa [Dim24.iOverT, Dim24.it] using
         Continuous.upperHalfPlaneMk hbase (fun p => by
           have : 0 < (1 / p.1 : ℝ) := one_div_pos.2 (hp0 p)
@@ -259,16 +259,16 @@ lemma aestronglyMeasurable_tailIntegrandDeriv_Ioi_one (u : ℂ) :  -- PORT: drop
       have ht10 : Continuous fun p : S => (p.1 : ℂ) ^ (10 : ℕ) := by
         have hval : Continuous fun p : S => (p.1 : ℂ) :=
           Complex.continuous_ofReal.comp continuous_subtype_val
-        simpa using hval.pow 10
+        simpa using! hval.pow 10  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hterm1 : Continuous fun p : S =>
           ((π : ℂ) / (28304640 : ℂ)) * (p.1 : ℂ) ^ (10 : ℕ) * varphi (iOverT p.1 (hp0 p)) := by
-        simpa [BKernel, mul_assoc] using
+        simpa [BKernel, mul_assoc] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
           (continuous_const.mul (ht10.mul (hvarphi.comp h_iOverT)))
       have hterm2 : Continuous fun p : S =>
           (1 / ((65520 : ℂ) * π)) * ψI (it p.1 (hp0 p)) := by
         have hc2 : Continuous fun _ : S => (1 / ((65520 : ℂ) * π) : ℂ) := continuous_const
         exact hc2.mul (hψ.comp h_it)
-      simpa [BKernel, add_assoc, mul_assoc] using hterm1.add hterm2
+      simpa [BKernel, add_assoc, mul_assoc] using! hterm1.add hterm2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hLead : Continuous fun p : S => (BleadingTermR p.1 : ℂ) := by
       have ht : Continuous fun p : S => p.1 := continuous_subtype_val
       have hlin : Continuous fun p : S => (2 * Real.pi) * p.1 := continuous_const.mul ht
@@ -276,14 +276,14 @@ lemma aestronglyMeasurable_tailIntegrandDeriv_Ioi_one (u : ℂ) :  -- PORT: drop
         Real.continuous_exp.comp hlin
       have hterm1 : Continuous fun p : S => (1 / 39 : ℝ) * p.1 * Real.exp ((2 * Real.pi) * p.1)
         := by
-        simpa [mul_assoc] using (continuous_const.mul (ht.mul hexp))
+        simpa [mul_assoc] using! (continuous_const.mul (ht.mul hexp))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hterm2 : Continuous fun p : S =>
           (10 / (117 * Real.pi) : ℝ) * Real.exp ((2 * Real.pi) * p.1) := by
-        simpa [mul_assoc] using (continuous_const.mul hexp)
+        simpa [mul_assoc] using! (continuous_const.mul hexp)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hreal : Continuous fun p : S => BleadingTermR p.1 := by
         dsimp [BleadingTermR]
-        simpa [mul_assoc] using hterm1.sub hterm2
-      simpa using (Complex.continuous_ofReal.comp hreal)
+        simpa [mul_assoc] using! hterm1.sub hterm2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
+      simpa using! (Complex.continuous_ofReal.comp hreal)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hFactor : Continuous fun p : S => (-(π : ℂ) * (p.1 : ℂ)) := by
       have hval : Continuous fun p : S => (p.1 : ℂ) :=
         Complex.continuous_ofReal.comp continuous_subtype_val
@@ -293,7 +293,7 @@ lemma aestronglyMeasurable_tailIntegrandDeriv_Ioi_one (u : ℂ) :  -- PORT: drop
         Complex.continuous_ofReal.comp continuous_subtype_val
       have hlin : Continuous fun p : S => (-(π : ℂ) * u) * (p.1 : ℂ) := continuous_const.mul hval
       have hexp : Continuous Complex.exp := by fun_prop
-      simpa [mul_assoc] using (hexp.comp hlin)
+      simpa [mul_assoc] using! (hexp.comp hlin)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hEq :
         (fun p : S => tailIntegrandDeriv u p.1) =
           fun p : S =>
@@ -355,7 +355,7 @@ lemma integrable_polyBound_mul_exp_Ioi_one (uMin : ℝ) (huMin : 0 < uMin) :  --
                 (sB / (cΔ ^ 2)) * (t * Real.exp (-b * t)) +
                   ((sC * (1 / Real.pi) + eps) / (cΔ ^ 2)) * Real.exp (-b * t))
           (Set.Ioi (1 : ℝ)) volume := by
-    simpa [add_assoc] using (h2'.add (h1'.add h0'))
+    simpa [add_assoc] using! (h2'.add (h1'.add h0'))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- `polyBound t = (sA*pi*t^2 + sB*t + sC*(1/pi) + eps) / cΔ^2`.
   have hEq :
       (fun t : ℝ => polyBound t * Real.exp (-Real.pi * uMin * t)) =
@@ -422,7 +422,7 @@ lemma integrable_polyBoundDeriv_mul_exp_Ioi_one (uMin : ℝ) (huMin : 0 < uMin) 
                 (Real.pi * sB / (cΔ ^ 2)) * (t ^ (2 : ℕ) * Real.exp (-b * t)) +
                   (Real.pi * (sC * (1 / Real.pi) + eps) / (cΔ ^ 2)) * (t * Real.exp (-b * t)))
           (Set.Ioi (1 : ℝ)) volume := by
-    simpa [add_assoc] using (h3'.add (h2'.add h1'))
+    simpa [add_assoc] using! (h3'.add (h2'.add h1'))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hEq :
       (fun t : ℝ => (Real.pi * t) * (polyBound t) * Real.exp (-Real.pi * uMin * t)) =
         fun t : ℝ =>

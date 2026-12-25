@@ -89,7 +89,7 @@ lemma integral_cexp_neg_two_pi_mul_I :
     have hmul : HasDerivAt (fun z : ℂ => c * z) c (x : ℂ) := by
       simpa using (hasDerivAt_const_mul (x := (x : ℂ)) c)
     have hexp : HasDerivAt (fun z : ℂ => cexp (c * z)) (cexp (c * (x : ℂ)) * c) (x : ℂ) := by
-      simpa using (Complex.hasDerivAt_exp (c * (x : ℂ))).comp (x : ℂ) hmul
+      simpa using! (Complex.hasDerivAt_exp (c * (x : ℂ))).comp (x : ℂ) hmul  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hexpR : HasDerivAt (fun t : ℝ => cexp (c * (t : ℂ))) (cexp (c * (x : ℂ)) * c) x :=
       hexp.comp_ofReal
     simpa [div_eq_mul_inv, mul_assoc, hc] using hexpR.mul_const (c⁻¹)
@@ -187,7 +187,9 @@ lemma tendsto_top_varphi₁'_zero :
   have hBall :
       {z : ℍ | ‖Dim24.varphi₁ z - c₁ / SpecialValuesVarphi₁Limits.q (z : ℂ) - c₀‖ < ε / 2} ∈
         atImInfty :=
-    (SpecialValuesVarphi₁Limits.tendsto_varphi₁_sub_const_div_q (Metric.ball_mem_nhds _ hε2))
+    Filter.mem_of_superset  -- PORT: `Metric.ball` is no longer unfolded to the norm form by `exact` (Mathlib 0df444a)
+      (SpecialValuesVarphi₁Limits.tendsto_varphi₁_sub_const_div_q (Metric.ball_mem_nhds c₀ hε2))
+      (fun z hz => by simpa [Metric.mem_ball, dist_eq_norm, c₁, c₀] using hz)  -- PORT: as above
   rcases (UpperHalfPlane.atImInfty_mem _).1 hBall with ⟨A, hA⟩
   refine ⟨max A 1, ?_⟩
   intro m hm
@@ -346,8 +348,10 @@ lemma tendsto_top_varphi₁'_mul_expU_two :
   have hBall :
       {z : ℍ | ‖Dim24.varphi₁ z * SpecialValuesVarphi₁Limits.q (z : ℂ)
             - ((725760 : ℂ) * Complex.I / (π : ℂ))‖ < ε / 2} ∈ atImInfty :=
-    (SpecialValuesVarphi₁Limits.tendsto_varphi₁_mul_q
-      (Metric.ball_mem_nhds _ hε2))
+    Filter.mem_of_superset  -- PORT: `Metric.ball` is no longer unfolded to the norm form by `exact` (Mathlib 0df444a)
+      (SpecialValuesVarphi₁Limits.tendsto_varphi₁_mul_q
+        (Metric.ball_mem_nhds ((725760 : ℂ) * Complex.I / (π : ℂ)) hε2))
+      (fun z hz => by simpa [Metric.mem_ball, dist_eq_norm] using hz)  -- PORT: as above
   rcases (UpperHalfPlane.atImInfty_mem _).1 hBall with ⟨A, hA⟩
   refine ⟨max A 1, ?_⟩
   intro m hm
@@ -375,7 +379,8 @@ lemma tendsto_top_varphi₁'_mul_expU_two :
           Dim24.varphi₁ zH * SpecialValuesVarphi₁Limits.q (zH : ℂ) := by
       simp [SpecialValuesAux.varphi₁', SpecialValuesAux.expU, SpecialValuesVarphi₁Limits.q, zH, hm0,
         mul_assoc, mul_left_comm, mul_comm]
-    lia
+    rw [hEq]  -- PORT: was `lia` (v4.33.1 `grind` fails)
+    exact hmem.le  -- PORT: as above
   -- Rewrite the difference of integrals as the integral of the difference.
   have hInt :
       IntervalIntegrable
@@ -429,6 +434,7 @@ lemma tendsto_top_varphi₁'_mul_expU_two :
                 SpecialValuesAux.expU (2 : ℝ) ((x : ℂ) + m * Complex.I)) -
             ((725760 : ℂ) * Complex.I / (π : ℂ))‖ ≤ ε / 2 := by
       simpa [hsub] using hnorm'
+    rw [dist_eq_norm]  -- PORT: the goal is now stated with `dist` (Mathlib 0df444a)
     exact lt_of_le_of_lt this (half_lt_self hε)
   simpa [Metric.ball, dist_eq_norm] using hdist
 

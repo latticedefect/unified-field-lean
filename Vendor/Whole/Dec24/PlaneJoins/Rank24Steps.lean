@@ -2,6 +2,7 @@ import Mathlib
 import Vendor.Whole.Dec24.PlaneJoins.GenusSteps
 import Vendor.Whole.Dec24.PlaneJoins.LeechPlane
 import Vendor.Whole.Dec14.ShtukaThree.ShtukaThree
+import Vendor.Whole.Dec24.PlaneJoins.ThetaPair
 
 /-!
 # The rank-24 table and Kneser steps: the Leech row on lattices
@@ -29,6 +30,16 @@ two of the 24 classes as lattices of `ℚ²⁴` with `½ x · y`: `N(A₁²⁴) 
   a step from the lattices with that class pair and its map `nbrIso`.
 * **`absShtuka24`**, **`leech_absShtukas`**: the absolute shtuka of each of these steps with the rank-24 table as moduli,
   given the Frobenius equation `GlobalHolonomy (rank24 nbrOdd)`, with `nbrIso` carrying `L' ⊕ U` onto `L ⊕ U`.
+
+* **`exists_pair_one`**, **`step_of_norm4`**: in every even unimodular lattice a vector of norm `4` pairs to `1` with a
+  lattice vector, so it is the `a` of a 2-step `a + 2w` back to the lattice's class (`RH.HurwitzShtuka.kneserOfIsotropic`).
+* **`leechN_gram`**, **`leechQ_dual`**: `leechQ` is its own dual for `½ x · y` (`Nᵀ N = 8 G⁻¹`).
+* **`leech_norm4_steps`**: each of the `196560` vectors of norm `4` of `Λ` (`leechQ_shell_two`) gives a 2-step from `Λ`
+  whose neighbour is a reflection of `Λ`, in class `23`, with its map.
+* **`nbr_pos_symm`**, **`connected_of_transpose`**, **`connected_of_matching`**, **`counted_of_transpose`**: positivity
+  and `RH.ShtukaFamily.Connected` move along a bijection of classes that matches two tables, transposed or not; the form
+  in which `RH.GluedGenus.hecke_eq_heckeAt_brandtGenus` matches the supersingular genus `ssGenus` (which reads
+  `ssHeckeFamilyC` transposed) with the quaternion genus `brandtGenus`.
 
 Why it is here: `GenusSteps` read the rank-16 table as a count of steps. At rank 24 the table is cited; this puts the
 Leech row's entries on steps built from the lattices, and gives the reflection lemma that makes every norm-4 class of
@@ -77,7 +88,7 @@ theorem refl4_isometry (hB : ∀ x y, B x y = B y x) {a : V} (ha : B a a = 4) (x
 
 /-- It is an involution. -/
 theorem refl4_refl4 {a : V} (ha : B a a = 4) (x : V) : refl4 B a (refl4 B a x) = x := by
-  simp only [refl4_apply, map_sub, map_smul, LinearMap.sub_apply, LinearMap.smul_apply, smul_eq_mul, ha]
+  simp only [refl4_apply, map_sub, map_smul, ha]
   module
 
 variable {B}
@@ -276,7 +287,7 @@ theorem golayStep_L' : golayStep.L' = leechQ := leechQ_eq_neighbour.symm
 
 theorem leechQ_integral : IsIntegral (halfDot 24) leechQ := golayStep_L' ▸ golayStep.integral_L'
 
-theorem leechQ_even : IsEven (halfDot 24) leechQ := golayStep_L' ▸ golayStep.even_L'
+theorem leechQ_even24 : IsEven (halfDot 24) leechQ := golayStep_L' ▸ golayStep.even_L'
 
 /-- **The step `Λ → N(A₁²⁴)`**: the reverse of `golayStep`. -/
 noncomputable def leechA1Step : KneserData (halfDot 24) := kneserReverse golayStep
@@ -324,7 +335,7 @@ noncomputable def leechSelfStep : KneserData (halfDot 24) where
   hvv := ⟨2, by rw [hq, halfDot_leechQ, xv_xv]; norm_num⟩
   symm := halfDot_symm 24
   integral := leechQ_integral
-  even := leechQ_even
+  even := leechQ_even24
 
 theorem hq_v : hq xv = hq xa + (2 : ℚ) • hq (leechM 23) := by
   funext i
@@ -431,6 +442,211 @@ theorem leech_absShtukas (nbrOdd : ℕ → Fin 24 → Fin 24 → ℕ) (hG : Glob
   · exact key _ rfl (by rw [b1, b2]; decide +kernel)
   · exact key _ rfl (by rw [c1, c2]; decide +kernel)
 
+
+/-! ## 8. Every norm-4 vector of the Leech lattice is a step back to the Leech lattice -/
+
+section Dual
+
+variable {V : Type*} [AddCommGroup V] [Module ℚ V] {B : LinearMap.BilinForm ℚ V}
+
+/-- **A vector of norm `4` in an even unimodular lattice pairs to `1` with a lattice vector.** -/
+theorem exists_pair_one {L : AddSubgroup V} (hint : IsIntegral B L) (hev : IsEven B L)
+    (hdual : ∀ q : V, (∀ x ∈ L, ∃ z : ℤ, B x q = z) → q ∈ L) {a : V} (ha : a ∈ L) (haa : B a a = 4) :
+    ∃ y ∈ L, B y a = 1 := by
+  let H : AddSubgroup ℤ :=
+    { carrier := {t | ∃ x ∈ L, B x a = t}
+      add_mem' := by
+        rintro _ _ ⟨x, hx, hxt⟩ ⟨y, hy, hyt⟩
+        exact ⟨x + y, L.add_mem hx hy, by rw [map_add, LinearMap.add_apply, hxt, hyt]; push_cast; ring⟩
+      zero_mem' := ⟨0, L.zero_mem, by simp⟩
+      neg_mem' := by
+        rintro _ ⟨x, hx, hxt⟩
+        exact ⟨-x, L.neg_mem hx, by rw [map_neg, LinearMap.neg_apply, hxt]; push_cast; ring⟩ }
+  have hmemH : ∀ t, t ∈ H ↔ ∃ x ∈ L, B x a = t := fun _ => Iff.rfl
+  obtain ⟨d, hd⟩ := Int.subgroup_cyclic H
+  rw [← AddSubgroup.zmultiples_eq_closure] at hd
+  have hdH : ∀ t, t ∈ H ↔ ∃ k : ℤ, k * d = t := fun t => by
+    rw [hd, AddSubgroup.mem_zmultiples_iff]
+    simp only [smul_eq_mul]
+  obtain ⟨k4, hk4⟩ := (hdH 4).1 ((hmemH 4).2 ⟨a, ha, by rw [haa]; norm_num⟩)
+  have hd0 : d ≠ 0 := by rintro rfl; simp at hk4
+  have hdq : (d : ℚ) ≠ 0 := by exact_mod_cast hd0
+  have had : (d : ℚ)⁻¹ • a ∈ L := hdual _ fun x hx => by
+    obtain ⟨t, ht⟩ := hint x hx a ha
+    obtain ⟨k, hk⟩ := (hdH t).1 ((hmemH t).2 ⟨x, hx, ht⟩)
+    refine ⟨k, ?_⟩
+    rw [map_smul, smul_eq_mul, ht, ← hk]
+    push_cast
+    field_simp
+  obtain ⟨e, he⟩ := hev _ had
+  simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, haa] at he
+  have hed : e * (d * d) = 2 := by
+    have h : ((e * (d * d) : ℤ) : ℚ) = 2 := by
+      push_cast
+      field_simp at he
+      linarith
+    exact_mod_cast h
+  have hle : d * d ≤ 2 := Int.le_of_dvd (by norm_num) ⟨e, by rw [← hed]; ring⟩
+  have h1 : d = 1 ∨ d = -1 := by
+    have : -1 ≤ d ∧ d ≤ 1 := ⟨by nlinarith, by nlinarith⟩
+    omega
+  have hdmem : d ∈ H := (hdH d).2 ⟨1, one_mul d⟩
+  rcases h1 with rfl | rfl
+  · obtain ⟨y, hy, hya⟩ := (hmemH 1).1 hdmem
+    exact ⟨y, hy, by rw [hya]; norm_num⟩
+  · obtain ⟨y, hy, hya⟩ := (hmemH _).1 hdmem
+    exact ⟨-y, L.neg_mem hy, by rw [map_neg, LinearMap.neg_apply, hya]; norm_num⟩
+
+/-- **Every vector of norm `4` in an even unimodular lattice gives a Kneser step at `2` back to the lattice**: the step
+along `a + 2w`, whose neighbour is the reflection of `L` in `a`. -/
+theorem step_of_norm4 (hB : ∀ x y, B x y = B y x) {L : AddSubgroup V} (hint : IsIntegral B L) (hev : IsEven B L)
+    (hdual : ∀ q : V, (∀ x ∈ L, ∃ z : ℤ, B x q = z) → q ∈ L) {a : V} (ha : a ∈ L) (haa : B a a = 4) :
+    ∃ K : KneserData B, K.L = L ∧ K.p = 2 ∧ (∃ w ∈ L, K.v = a + (2 : ℚ) • w) ∧
+      K.L' = L.map (refl4 B a).toAddMonoidHom := by
+  obtain ⟨y, hy, hya⟩ := exists_pair_one hint hev hdual ha haa
+  let K : KneserData B := RH.HurwitzShtuka.kneserOfIsotropic L 2 Nat.prime_two a y ha hy hya 1
+    (by rw [haa]; norm_num) hB hint hev
+  have hKv : K.v = a + (2 : ℚ) • (-y) := by
+    show a - (((2 : ℕ) : ℤ) * 1) • y = _
+    rw [← Int.cast_smul_eq_zsmul ℚ]
+    push_cast
+    module
+  exact ⟨K, rfl, rfl, ⟨-y, L.neg_mem hy, hKv⟩, kneser_two_refl K rfl ha (L.neg_mem hy) haa hKv⟩
+
+end Dual
+
+/-- `Nᵀ N = 8 G⁻¹` for the Leech matrices. -/
+theorem leechN_gram : leechNᵀ * leechN = (8 : ℤ) • leechGramInv := by decide +kernel
+
+theorem leechM_row_mem (i : Fin 24) : leechM i ∈ leechInt :=
+  mem_leechInt.2 ⟨Pi.single i 1, by funext j; simp [vecMul, dotProduct, Pi.single_apply]⟩
+
+/-- **The Leech lattice `leechQ` is its own dual** for `½ x · y`. -/
+theorem leechQ_dual (q : Fin 24 → ℚ) (hqd : ∀ x ∈ leechQ, ∃ z : ℤ, halfDot 24 x q = z) : q ∈ leechQ := by
+  have hk : ∀ i, ∃ k : ℤ, (leechM.map (Int.cast : ℤ → ℚ) *ᵥ q) i = 4 * k := fun i => by
+    obtain ⟨k, hk⟩ := hqd _ (hq_mem (leechM_row_mem i))
+    refine ⟨k, ?_⟩
+    rw [hq, halfDot_apply, smul_dotProduct, smul_eq_mul] at hk
+    have e : (leechM.map (Int.cast : ℤ → ℚ) *ᵥ q) i = toQ 24 (leechM i) ⬝ᵥ q := by
+      simp [mulVec, dotProduct, toQ_apply]
+    rw [e]
+    linarith
+  choose k hk using hk
+  have hNM : leechN.map (Int.cast : ℤ → ℚ) * leechM.map (Int.cast : ℤ → ℚ) = (8 : ℚ) • 1 := by
+    ext i j
+    have h := congrFun (congrFun leechN_mul_M i) j
+    simp only [Matrix.mul_apply, Matrix.map_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul] at h ⊢
+    by_cases hij : i = j <;> simp only [hij, if_true, if_false, mul_one, mul_zero] at h ⊢ <;> exact_mod_cast h
+  have hMq : leechM.map (Int.cast : ℤ → ℚ) *ᵥ q = (4 : ℚ) • toQ 24 k := by
+    funext i
+    rw [hk i, Pi.smul_apply, toQ_apply, smul_eq_mul]
+  have hq8 : (8 : ℚ) • q = (4 : ℚ) • (leechN.map (Int.cast : ℤ → ℚ) *ᵥ toQ 24 k) := by
+    rw [← Matrix.mulVec_smul, ← hMq, Matrix.mulVec_mulVec, hNM, Matrix.smul_mulVec, Matrix.one_mulVec]
+  have hNk : leechN.map (Int.cast : ℤ → ℚ) *ᵥ toQ 24 k = toQ 24 (leechN *ᵥ k) := by
+    funext i
+    simp [mulVec, dotProduct, toQ_apply]
+  have hxmem : leechN *ᵥ k ∈ leechInt := by
+    rw [mem_leechInt_iff]
+    intro j
+    have h : (leechN *ᵥ k) ᵥ* leechN = (8 : ℤ) • (k ᵥ* leechGramInv) := by
+      rw [← Matrix.vecMul_transpose, Matrix.vecMul_vecMul, leechN_gram, Matrix.vecMul_smul]
+    rw [h]
+    exact ⟨(k ᵥ* leechGramInv) j, by simp⟩
+  refine mem_leechQ.2 ⟨_, hxmem, ?_⟩
+  rw [← hNk]
+  have h2 : q = (2 : ℚ)⁻¹ • (leechN.map (Int.cast : ℤ → ℚ) *ᵥ toQ 24 k) := by
+    have := congrArg (fun x => (8 : ℚ)⁻¹ • x) hq8
+    simp only [smul_smul] at this
+    norm_num at this
+    rw [this, one_div]
+  exact h2.symm
+
+/-- **Each of the `196560` vectors of norm `4` of the Leech lattice gives a 2-step from `Λ` back to its class**, with its
+map: the neighbour is the reflection of `Λ` in the vector, in class `23` of the table, and `nbrIso` carries it plus the
+plane onto `Λ ⊕ U`. The number of such vectors is `RH.PlaneJoins.leechQ_shell_two`. -/
+theorem leech_norm4_steps :
+    (∀ a ∈ leechQ, halfDot 24 a a = 4 →
+      ∃ K : KneserData (halfDot 24), K.L = leechQ ∧ K.p = 2 ∧ (∃ w ∈ leechQ, K.v = a + (2 : ℚ) • w) ∧
+        IsIsom leechQ K.L' ∧ cls24 K.L' = 23 ∧
+        (plusU K.L').map (nbrIso (halfDot 24) 2 K.v K.y).toAddMonoidHom = plusU leechQ) ∧
+    rL leechQ 2 = 196560 := by
+  refine ⟨fun a ha haa => ?_, leechQ_shell_two⟩
+  obtain ⟨K, hL, hp, ⟨w, hw, hv⟩, -⟩ := step_of_norm4 (halfDot_symm 24) leechQ_integral leechQ_even24
+    (fun q hq => leechQ_dual q hq) ha haa
+  have hiso : IsIsom leechQ K.L' := hL ▸ isIsom_of_two_refl K hp (hL ▸ ha) (hL ▸ hw) haa hv
+  have h1 := (kneser_plane K).1
+  rw [hL, hp] at h1
+  exact ⟨K, hL, hp, ⟨w, hw, hv⟩, hiso, by rw [← cls24_of_isIsom hiso, cls24_leech], h1⟩
+
+/-! ## 9. Tables matched along a bijection of classes: the supersingular genus and the quaternion genus -/
+
+section Matching
+
+open RH.ShtukaFamily (Connected)
+
+/-- A reciprocal table has a positive entry `i → j` exactly when it has one `j → i`. -/
+theorem nbr_pos_symm {G : GluedGenus} {p : ℕ} (hb : BalancedAt G p) {i j : G.ι} (h : 0 < G.nbr p i j) :
+    0 < G.nbr p j i := by
+  have h1 := hb i j
+  have hj := G.aut_pos j
+  have hi := G.aut_pos i
+  by_contra h0
+  push Not at h0
+  have : G.nbr p j i = 0 := by omega
+  rw [this, zero_mul] at h1
+  exact (Nat.mul_ne_zero h.ne' hj.ne') h1
+
+/-- **Connectivity moves along a matching of tables, transposed or not.** If `G'.nbr p (e i) (e j)` is
+`G.nbr p j i` (the supersingular genus `RH.GluedGenus.ssGenus` reads the Brandt matrix transposed,
+`RH.GluedGenus.hecke_eq_heckeAt_brandtGenus`) and `G` is reciprocal at `p`, then a connected `G` gives a connected `G'`. -/
+theorem connected_of_transpose {G G' : GluedGenus} {p : ℕ} (e : G.ι ≃ G'.ι)
+    (h : ∀ i j, G'.nbr p (e i) (e j) = G.nbr p j i) (hb : BalancedAt G p) (hc : Connected G p) :
+    Connected G' p := by
+  classical
+  intro s hs hne
+  have hs' : (s.preimage e e.injective.injOn).Nonempty := by
+    obtain ⟨x, hx⟩ := hs
+    exact ⟨e.symm x, by simp [hx]⟩
+  have hne' : s.preimage e e.injective.injOn ≠ Finset.univ := by
+    intro hu
+    apply hne
+    ext x
+    have := Finset.mem_univ (e.symm x)
+    rw [← hu, Finset.mem_preimage, Equiv.apply_symm_apply] at this
+    simp [this]
+  obtain ⟨i, hi, j, hj, hij⟩ := hc _ hs' hne'
+  rw [Finset.mem_preimage] at hi hj
+  exact ⟨e i, hi, e j, hj, by rw [h]; exact nbr_pos_symm hb hij⟩
+
+/-- The same without transposition. -/
+theorem connected_of_matching {G G' : GluedGenus} {p : ℕ} (e : G.ι ≃ G'.ι)
+    (h : ∀ i j, G'.nbr p (e i) (e j) = G.nbr p i j) (hc : Connected G p) : Connected G' p := by
+  classical
+  intro s hs hne
+  have hs' : (s.preimage e e.injective.injOn).Nonempty := by
+    obtain ⟨x, hx⟩ := hs
+    exact ⟨e.symm x, by simp [hx]⟩
+  have hne' : s.preimage e e.injective.injOn ≠ Finset.univ := by
+    intro hu
+    apply hne
+    ext x
+    have := Finset.mem_univ (e.symm x)
+    rw [← hu, Finset.mem_preimage, Equiv.apply_symm_apply] at this
+    simp [this]
+  obtain ⟨i, hi, j, hj, hij⟩ := hc _ hs' hne'
+  rw [Finset.mem_preimage] at hi hj
+  exact ⟨e i, hi, e j, hj, by rw [h]; exact hij⟩
+
+/-- **A counted step moves along a transposed matching**: a positive entry `i → j` of a reciprocal `G` is a positive entry
+`e i → e j` of `G'`, so the leg of an absolute shtuka counted in one table is counted in the other. -/
+theorem counted_of_transpose {G G' : GluedGenus} {p : ℕ} (e : G.ι ≃ G'.ι)
+    (h : ∀ i j, G'.nbr p (e i) (e j) = G.nbr p j i) (hb : BalancedAt G p) {i j : G.ι} (hij : 0 < G.nbr p i j) :
+    0 < G'.nbr p (e i) (e j) := by
+  rw [h]
+  exact nbr_pos_symm hb hij
+
+end Matching
+
 end RH.PlaneJoins
 
 #print axioms RH.PlaneJoins.refl4_isometry
@@ -451,3 +667,12 @@ end RH.PlaneJoins
 #print axioms RH.PlaneJoins.leech_row_steps
 #print axioms RH.PlaneJoins.absShtuka24
 #print axioms RH.PlaneJoins.leech_absShtukas
+#print axioms RH.PlaneJoins.exists_pair_one
+#print axioms RH.PlaneJoins.step_of_norm4
+#print axioms RH.PlaneJoins.leechN_gram
+#print axioms RH.PlaneJoins.leechQ_dual
+#print axioms RH.PlaneJoins.leech_norm4_steps
+#print axioms RH.PlaneJoins.nbr_pos_symm
+#print axioms RH.PlaneJoins.connected_of_transpose
+#print axioms RH.PlaneJoins.connected_of_matching
+#print axioms RH.PlaneJoins.counted_of_transpose

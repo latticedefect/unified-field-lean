@@ -9,8 +9,9 @@
 #   (1 at a time); every other target uses the pool "p" (2 at a time).
 #   sh scripts/lean_queue.sh path/to/File.lean   -> lake env lean on the file
 #   sh scripts/lean_queue.sh Module.Name         -> lake build of the module
-#   BATCH=1 sh scripts/lean_queue.sh M1 M2 M3   -> one lake build of all the modules named (lake starts once; as many Lean
-#                                                  processes as modules, so name at most 4)
+#   BATCH=1 sh scripts/lean_queue.sh M1 M2      -> one lake build of all the modules named (lake starts once; as many Lean
+#                                                  processes as modules, so name at most 2), inside scripts/memguard.sh
+#                                                  (MEMFLOOR MB free, MEMCAP MB per Lean process; exit 124 when it stops)
 # Exit status and output are Lean's.
 # The braces make sh read the whole script before it runs, so editing this file does not break the jobs already waiting in it.
 {
@@ -25,6 +26,7 @@ case "$1" in
   *Vendor/Whole/Dec14/LeechLattice/SP/*|*Vendor.Whole.Dec14.LeechLattice.SP.*) POOL=v; SLOTS=${SLOTS:-3} ;;
   *Vendor/Whole/Dec24/LehmerClasses*|*Vendor.Whole.Dec24.LehmerClasses*) POOL=l; SLOTS=${SLOTS:-1} ;;
   *Ports/OpenaiErh/*|OAI.*|*Vendor/Whole/Dec24/DensityFunctional*|*Vendor.Whole.Dec24.DensityFunctional*) POOL=o; SLOTS=${SLOTS:-2} ;;
+  *Vendor/Whole/Dec25/ToricCode*|*Vendor.Whole.Dec25.ToricCode*) POOL=t; SLOTS=${SLOTS:-2} ;;
   *) POOL=p; SLOTS=${SLOTS:-2} ;;
 esac
 DIR=.lake/lean_queue
@@ -49,7 +51,7 @@ trap 'rm -rf "$slot"' EXIT INT TERM
 while [ "$(free_gb)" -lt 5 ] && [ "$waited" -lt 1200 ]; do sleep 15; waited=$((waited + 15)); done
 status=0
 if [ -n "$BATCH" ]; then
-  perl -e 'alarm shift; exec @ARGV' 3600 lake build "$@"
+  sh scripts/memguard.sh "${MEMFLOOR:-7000}" "${MEMCAP:-14000}" 3600 lake build "$@"
   exit $?
 fi
 for target in "$@"; do

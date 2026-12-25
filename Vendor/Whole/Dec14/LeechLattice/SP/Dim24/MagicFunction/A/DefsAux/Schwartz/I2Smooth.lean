@@ -105,7 +105,7 @@ private lemma continuous_h_explicit :
         exact varphi'_def ((fun t => im_neg_one_div_add_one_z₂'_pos t) t))
   have hpow : Continuous fun t : ℝ => (z₂' t + 1) ^ (10 : ℕ) :=
     (continuous_z₂'.add continuous_const).pow 10
-  simpa using hvarphi'.mul hpow
+  simpa using! hvarphi'.mul hpow  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 private lemma continuous_coeff : Continuous coeff :=
   continuous_const.mul continuous_z₂'
@@ -113,7 +113,7 @@ private lemma continuous_coeff : Continuous coeff :=
 /-- Smoothness of `I₂'`. -/
 theorem contDiff_I₂' : ContDiff ℝ (⊤ : ℕ∞) RealIntegrals.I₂' := by  -- PORT: dropped `public`
   have hContinuous : Continuous h := by
-    simpa [h] using continuous_h_explicit
+    simpa [h] using! continuous_h_explicit  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hexists_bound_norm_h :
       ∃ M, ∀ t ∈ (Ι (0 : ℝ) 1), ‖h t‖ ≤ M := by
     simpa using
@@ -129,7 +129,7 @@ theorem contDiff_I₂' : ContDiff ℝ (⊤ : ℕ∞) RealIntegrals.I₂' := by  
 theorem decay_I₂' :  -- PORT: dropped `public`
     ∀ (k n : ℕ), ∃ C, ∀ x : ℝ, 0 ≤ x → ‖x‖ ^ k * ‖iteratedFDeriv ℝ n RealIntegrals.I₂' x‖ ≤ C := by
   have hContinuous : Continuous h := by
-    simpa [h] using continuous_h_explicit
+    simpa [h] using! continuous_h_explicit  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hexists_bound_norm_h :
       ∃ M, ∀ t ∈ (Ι (0 : ℝ) 1), ‖h t‖ ≤ M := by
     simpa using

@@ -599,7 +599,7 @@ lemma otherBlock_map_pointPerm_eq_union
       have hu0 : (Aux4Iso.complEquivUPoint B0 ⟨p, hp0⟩) ∈ Step3.outsideU (B0 := B0) Bxy :=
         (Step4.Aux4.mem_outsideU_iff_mem_block (B0 := B0)
             (u := Aux4Iso.complEquivUPoint B0 ⟨p, hp0⟩) (B := Bxy)).2
-          (by simpa using hp)
+          (by simpa using! hp)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hmemTriple : eU0 B0 e ⟨p, hp0⟩ ∈ Step4.Aux4.tripleOfBlock (B0 := B0) e Bxy :=
         Finset.mem_map.2 ⟨Aux4Iso.complEquivUPoint B0 ⟨p, hp0⟩, hu0, rfl⟩
       refine Finset.mem_union.2 (Or.inr ?_)

@@ -50,7 +50,7 @@ uniqueness-distance-spectrum reduction.
 theorem PeriodicSpherePacking.separation_le_norm_sub {d : ℕ} (S : PeriodicSpherePacking d)  -- PORT: dropped `public`
     {x y : S.centers} (hxy : x ≠ y) :
     S.separation ≤ ‖(x : EuclideanSpace ℝ (Fin d)) - (y : EuclideanSpace ℝ (Fin d))‖ := by
-  simpa [dist_eq_norm] using (S.centers_dist hxy)
+  simpa [dist_eq_norm] using! (S.centers_dist hxy)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- If `S.separation = 2`, then any two distinct centers are at distance at least `2`. -/
 theorem PeriodicSpherePacking.two_le_norm_sub_of_separation_eq_two  -- PORT: dropped `public`

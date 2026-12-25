@@ -142,12 +142,12 @@ lemma directed_contains {X : Type*} [TopologicalSpace X] [CompactSpace X]
     ∃ i, s i ⊆ U := by
   obtain ⟨i,hi⟩ := isOpen_interior (s := U) |>.isClosed_compl.isCompact
     |>.elim_directed_family_closed s sc (by
-      apply Set.disjoint_left.mpr
+      refine Set.disjoint_iff_inter_eq_empty.mp (Set.disjoint_left.mpr ?_)  -- PORT: our lemma states `∩ = ∅`
       intro x hn hx
       exact hn (mem_interior_iff_mem_nhds.mpr (h x (Set.mem_iInter.mp hx)))) sd
   refine ⟨i, fun x hx => interior_subset ?_⟩
   by_contra hn
-  exact (Set.disjoint_left.mp hi hn) hx
+  exact (Set.disjoint_left.mp (Set.disjoint_iff_inter_eq_empty.mpr hi) hn) hx  -- PORT: as above
 
 lemma full_basis_ka :
     (𝓝 (1 : KA)).HasBasis (fun N => N ≠ 0) (fun N => ((full N).ka : Set KA)) := by

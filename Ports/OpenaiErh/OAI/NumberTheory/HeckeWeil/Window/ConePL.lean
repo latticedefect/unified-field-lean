@@ -87,7 +87,7 @@ lemma lipschitz (hf : ConePL f) : ∃ L, LipschitzOnWith L f (cone cell) := by
     }
   obtain ⟨_, a, b⟩ := hf
   obtain ⟨_, h⟩ := a.exists_lipschitz
-  exact ⟨_, fun x hx y hy => by rw [b x hx, b y hy]; exact h.comp i.lipschitzWith x y⟩
+  exact ⟨_, fun x hx y hy => by rw [b x hx, b y hy]; exact h.comp i.lipschitz x y⟩  -- PORT: their `.lipschitzWith`
 
 lemma continuousOn (hf : ConePL f) : ContinuousOn f (cone cell) :=
   hf.lipschitz.choose_spec.continuousOn

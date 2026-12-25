@@ -344,7 +344,7 @@ lemma tendsto_B_div_q :  -- PORT: dropped `public`
       have hdiv :
           cexp (2 * π * Complex.I * (z : ℂ) * ((n + 1 : ℕ) : ℂ)) / q (z : ℂ) =
             cexp (2 * π * Complex.I * (z : ℂ) * (n : ℂ)) :=
-        Eq.symm (CancelDenoms.cancel_factors_eq_div (id (Eq.symm hexp)) hz)
+        Eq.symm (Mathlib.Tactic.CancelDenoms.cancel_factors_eq_div (id (Eq.symm hexp)) hz)  -- PORT: `CancelDenoms.*` -> `Mathlib.Tactic.CancelDenoms.*` (inside `SPPort` the short name does not resolve)
       have hmul :
           ((((n + 1 : ℕ) : ℂ) * (σ 5 (n + 1) : ℂ)) *
                 cexp (2 * π * Complex.I * (z : ℂ) * ((n + 1 : ℕ) : ℂ))) / q (z : ℂ) =

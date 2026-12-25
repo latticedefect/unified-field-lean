@@ -150,7 +150,7 @@ private lemma rect_vol (r : Rect g) (ok : r.Ok s.n) :
       {a | a.x ∈ Set.Ioc (x+s.step*r.x.lo) (x+s.step*r.x.hi) ∧
         a.u ∈ Set.Ioc (s.step*(r.u 0).lo) (s.step*(r.u 0).hi) ∧
         ∀ i : Fin g, a.y i ∈ Set.Ioc (s.R*(r.u i.succ).lo) (s.R*(r.u i.succ).hi)} := by
-    rw [Filter.eventuallyEqSet_iff]
+    rw [Filter.eventuallyEq_set]  -- PORT: their `Filter.eventuallyEqSet_iff`
     refine h.ae_expand x fun a => ?_
     rw [(h.expand_inj x).mem_set_image]
     simp [Rect.event,Seg.set,Fin.forall_fin_succ, expand,Age.x,Age.u,Age.y,

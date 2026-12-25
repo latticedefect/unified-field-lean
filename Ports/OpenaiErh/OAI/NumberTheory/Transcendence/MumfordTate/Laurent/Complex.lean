@@ -464,7 +464,7 @@ lemma coeff_derivative_complex (s : ℂ⸨X⸩) (n : ℤ) :
   simp [derivative_apply, hasseDeriv_coeff, zsmul_eq_mul]
 
 lemma derivative_complex_coe (p : ℂ⟦X⟧) :
-    derivative ℂ (p : ℂ⸨X⸩) = PowerSeries.derivative p := by
+    derivative ℂ (p : ℂ⸨X⸩) = PowerSeries.derivative ℂ p := by  -- PORT: our `derivative` takes the ring
   ext n
   rw [coeff_derivative_complex]
   rcases le_or_gt 0 n with h | h

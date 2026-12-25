@@ -49,7 +49,7 @@ lemma memLp_S {p} (hp : p ≤ 2) (hv : MemLp v p μ) :
   exact aux (hg.g_memLp.mono_exponent hp) (hg.memLp_map_t c.h ∞) hv
 
 lemma memLp_s {p} (hp : p ≤ 2) (hv : MemLp v p μ) : MemLp (T).s p μ :=
-  (symmetrize β).toContinuousLinearMap.lipschitzWith.comp_memLp
+  (symmetrize β).toContinuousLinearMap.lipschitz.comp_memLp  -- PORT: their `.lipschitzWith`
     (map_zero _) (memLp_S (c := c) hg hp hv)
 
 variable (hok : ∀ᵐ x ∂μ, c.Good β (g x).t)
@@ -148,7 +148,7 @@ omit hok
 
 lemma entries (hv : MemLp v 2 μ) (i j) :
     MemLp (fun x ↦ c.S (g x) (v x) i j) 2 μ :=
-  (Matrix.entryLinearMap ℝ ℝ i j).toContinuousLinearMap.lipschitzWith.comp_memLp
+  (Matrix.entryLinearMap ℝ ℝ i j).toContinuousLinearMap.lipschitz.comp_memLp  -- PORT: their `.lipschitzWith`
     (map_zero _) (memLp_S hg le_rfl hv)
 
 lemma int_z (hv : MemLp v 2 μ) : Integrable (fun x ↦ c.z (g x) (v x)) μ :=

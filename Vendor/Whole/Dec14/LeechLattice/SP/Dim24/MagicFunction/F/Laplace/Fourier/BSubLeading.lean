@@ -89,7 +89,7 @@ theorem fourier_f_eq_laplace_B_subtract_leading (y : ℝ²⁴)  -- PORT: dropped
   have huDom : (u : ℂ) ∈ LaplaceDomains.domainPosNeTwo := by
     refine ⟨?_, ?_⟩
     · have : 0 < u := by simpa [u] using pow_pos hy0 2
-      simpa using this
+      simpa using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     · have : (u : ℂ) ≠ (2 : ℂ) := by
         intro hEq
         have : u = (2 : ℝ) := by exact_mod_cast hEq

@@ -56,7 +56,7 @@ theorem locallyLipschitzOn_W (hp : p.Nonneg) :
       (fun v => S.W v.1 v.2.1 p v.2.2) :=
   S.ll_avg_cov (g := fun v : QCol D × ℝ => (S.B * v.1, v.2))
     (Kit.locallyLipschitzOn_W hp)
-    ((((QMat.mulL S.B).lipschitzWith.comp .prod_fst).prodMk .prod_snd).locallyLipschitz)
+    ((((QMat.mulL S.B).lipschitz.comp .prod_fst).prodMk .prod_snd).locallyLipschitz)  -- PORT: their `.lipschitzWith`
 
 theorem continuousAt_W (hp : p.Nonneg) {v : HMat D × QCol D × ℝ} (h : v.1 ∈ S.dom) :
     ContinuousAt (fun w => S.W w.1 w.2.1 p w.2.2) v :=
@@ -112,7 +112,7 @@ theorem locallyLipschitzOn_F (U : S.Tpl) (ht : 0 ≤ t) (hr : 0 ≤ r) :
     LocallyLipschitzOn {v : HMat D × QCol D | v.1 ∈ S.dom}
       (fun v => S.F v.1 v.2 U t r) :=
   S.ll_avg_cov (g := fun x : QCol D => S.B * x)
-    (U.locallyLipschitzOn_F ht hr) (QMat.mulL S.B).lipschitzWith.locallyLipschitz
+    (U.locallyLipschitzOn_F ht hr) (QMat.mulL S.B).lipschitz.locallyLipschitz  -- PORT: their `.lipschitzWith`
 
 theorem continuousAt_F (U : S.Tpl) (ht : 0 ≤ t) (hr : 0 ≤ r)
     {v : HMat D × QCol D} (h : v.1 ∈ S.dom) :

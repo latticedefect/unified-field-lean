@@ -34,7 +34,7 @@ section PermJ12
 /-- Holomorphy of `Ψ₁' r` on the upper half-plane. -/
 lemma differentiableOn_Ψ₁'_upper (r : ℝ) :  -- PORT: dropped `public`
     DifferentiableOn ℂ (Ψ₁' r) UpperHalfPlane.upperHalfPlaneSet := by
-  simpa [Ψ₁'] using
+  simpa [Ψ₁'] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (SpherePacking.Contour.differentiableOn_mul_cexp_pi_I_mul_real
       (s := UpperHalfPlane.upperHalfPlaneSet) (ψ := ψT')
       (hψ := SpherePacking.Dim24.differentiableOn_ψT'_upper) (r := r))
@@ -71,7 +71,7 @@ lemma tendsto_Ψ₁'_one_within_closure_wedgeSet (r : ℝ) :  -- PORT: dropped `
       g =
         ⟨!![-1, 0; 1, -1], by
           norm_num [Matrix.det_fin_two_of]⟩ := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [g, ModularGroup.S, ModularGroup.T]
+    ext i j; fin_cases i <;> fin_cases j <;> rfl  -- PORT: was `simp [g, ModularGroup.S, ModularGroup.T]`, which no longer multiplies the matrices (v4.33.1)
   have hψT' :
       ∀ {z : ℂ} (hz : 0 < z.im),
         ψT' z =
@@ -83,7 +83,7 @@ lemma tendsto_Ψ₁'_one_within_closure_wedgeSet (r : ℝ) :  -- PORT: dropped `
       simpa [g] using hrel0
     have hdenom : UpperHalfPlane.denom g zH = (z : ℂ) - 1 := by
       have hcalc : UpperHalfPlane.denom g zH = (z : ℂ) + (-1 : ℂ) := by
-        simp [UpperHalfPlane.denom, hg, zH]
+        rw [ModularGroup.denom_apply, hg]; simp [zH]  -- PORT: was `simp [UpperHalfPlane.denom, hg, zH]` (the `SpecialLinearGroup.map` coercion no longer simplifies)
       simpa [sub_eq_add_neg] using hcalc
     have h1 :
         ψS (gAct zH) * UpperHalfPlane.denom g zH ^ (10 : ℤ) = -ψT zH := by
@@ -105,11 +105,11 @@ lemma tendsto_Ψ₁'_one_within_closure_wedgeSet (r : ℝ) :  -- PORT: dropped `
     let zH : ℍ := ⟨z, hz⟩
     have hdenom : UpperHalfPlane.denom g zH = (z : ℂ) - 1 := by
       have hcalc : UpperHalfPlane.denom g zH = (z : ℂ) + (-1 : ℂ) := by
-        simp [UpperHalfPlane.denom, hg, zH]
+        rw [ModularGroup.denom_apply, hg]; simp [zH]  -- PORT: was `simp [UpperHalfPlane.denom, hg, zH]` (the `SpecialLinearGroup.map` coercion no longer simplifies)
       simpa [sub_eq_add_neg] using hcalc
     have him :
         (gAct zH).im = z.im / Complex.normSq (UpperHalfPlane.denom g zH) := by
-      simpa [gAct] using (ModularGroup.im_smul_eq_div_normSq (g := g) (z := zH))
+      simpa [gAct] using! (ModularGroup.im_smul_eq_div_normSq (g := g) (z := zH))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     simpa [hdenom] using him
   simpa using
     (SpherePacking.Contour.tendsto_Ψ₁'_one_within_closure_wedgeSet_of

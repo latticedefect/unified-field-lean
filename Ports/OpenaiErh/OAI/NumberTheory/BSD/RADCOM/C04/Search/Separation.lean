@@ -1,7 +1,7 @@
 module
 public import OAI.NumberTheory.BSD.RADCOM.C04.Search.Plane
 public import OAI.NumberTheory.HeckeWeil.M.Game
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 @[expose] public section
 noncomputable section
@@ -238,7 +238,7 @@ lemma measurable_translate (Q : Set K) (c : Sample K) :
   rintro _ ⟨s, m, rfl⟩
   let := fields Q
   have g : Measurable[fields Q] (fun ω (i : Q) => ω i.val + c i.val) :=
-    Measurable.of_eval (fun i => (fields_eval i.property).add measurable_const)
+    measurable_pi_lambda _ (fun i => (fields_eval i.property).add measurable_const)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
   exact g m
 
 lemma Separates.translate (h : Separates keys a) (c : Sample K) :

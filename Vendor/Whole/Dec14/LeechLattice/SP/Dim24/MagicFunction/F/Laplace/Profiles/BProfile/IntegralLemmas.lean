@@ -45,7 +45,7 @@ lemma integral_Ioi_psiI'_expU_eq_interval_add_Ioi_one (u : ℝ) (hu0 : 0 ≤ u) 
   have hcontExpU : Continuous fun z : ℂ => expU u z := by
     simpa using (continuous_expU (u := u))
   have hcontγ : Continuous fun t : ℝ => (t : ℂ) * Complex.I := by
-    simpa using (continuous_ofReal.mul continuous_const)
+    simpa using! (continuous_ofReal.mul continuous_const)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hV0set : V0 = ∫ t in Set.Ioc (0 : ℝ) 1, fI t := by
     exact Eq.symm (Integration.integral_restrict_Ioc01_eq_intervalIntegral fI)
   have hIntIoi1 : Integrable (fun t : ℝ => fI t) (volume.restrict (Set.Ioi (1 : ℝ))) := by
@@ -61,7 +61,7 @@ lemma integral_Ioi_psiI'_expU_eq_interval_add_Ioi_one (u : ℝ) (hu0 : 0 ≤ u) 
           ℝ)))
             := by
         have : Continuous fun t : ℝ => expU u (t * Complex.I) := by
-          simpa [mul_assoc, mul_left_comm, mul_comm] using hcontExpU.comp hcontγ
+          simpa [mul_assoc, mul_left_comm, mul_comm] using! hcontExpU.comp hcontγ  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         exact this.aestronglyMeasurable
       have hbound :
           ∀ᵐ t : ℝ ∂(volume.restrict (Set.Ioi (1 : ℝ))), ‖expU u (t * Complex.I)‖ ≤ 1 := by
@@ -122,7 +122,7 @@ lemma integral_Ioi_psiI'_expU_eq_interval_add_Ioi_one (u : ℝ) (hu0 : 0 ≤ u) 
           simpa [mul_assoc, mul_left_comm, mul_comm] using (z₅'_eq_of_mem (t := t) htIcc)
         simp [hz5, mul_comm]
       have hcontExp : Continuous fun t : ℝ => expU u ((t : ℂ) * Complex.I) := by
-        simpa [mul_assoc, mul_left_comm, mul_comm] using hcontExpU.comp hcontγ
+        simpa [mul_assoc, mul_left_comm, mul_comm] using! hcontExpU.comp hcontγ  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hψ :
           AEStronglyMeasurable (fun t : ℝ => ψI' ((t : ℂ) * Complex.I))
             (volume.restrict (Set.Ioo (0 : ℝ) 1)) :=
@@ -131,7 +131,7 @@ lemma integral_Ioi_psiI'_expU_eq_interval_add_Ioi_one (u : ℝ) (hu0 : 0 ≤ u) 
           AEStronglyMeasurable (fun t : ℝ => expU u ((t : ℂ) * Complex.I))
             (volume.restrict (Set.Ioo (0 : ℝ) 1)) :=
         hcontExp.aestronglyMeasurable
-      simpa [fI, mul_assoc] using hψ.mul hexp
+      simpa [fI, mul_assoc] using! hψ.mul hexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hfinite_oo : HasFiniteIntegral fI (volume.restrict (Set.Ioo (0 : ℝ) 1)) := by
       have hbound_oo :
           ∀ᵐ t ∂(volume.restrict (Set.Ioo (0 : ℝ) 1)), ‖fI t‖ ≤ M := by

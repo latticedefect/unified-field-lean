@@ -35,7 +35,7 @@ private lemma cut {a b : ℕ} (ha : IsSquare a) (ne : a ≠ 0)
 
 private lemma pair {a b : ℕ} (pa : 0 < a) (h : IsSquare (a*b)) :
     ∃ c u w : ℕ, Squarefree c ∧ a = c*u^2 ∧ b = c*w^2 := by
-  obtain ⟨u,c,rfl,hc⟩ := exists_sq_mul_squarefree a
+  obtain ⟨c,u,rfl,hc⟩ := Nat.sq_mul_squarefree a  -- PORT: their `exists_sq_mul_squarefree`
   rw [mul_assoc] at h
   obtain ⟨z,hz⟩ := cut (self_sq u) (left_ne_zero_of_mul pa.ne') h
   obtain ⟨w,rfl⟩ := hc.isRadical 2 z (by rw [sq,← hz]; exact dvd_mul_right ..)

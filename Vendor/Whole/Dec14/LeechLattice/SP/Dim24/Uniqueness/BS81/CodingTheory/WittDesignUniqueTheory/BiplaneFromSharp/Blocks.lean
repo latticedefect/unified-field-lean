@@ -243,7 +243,7 @@ theorem K_card_eq_six_of_sharp  -- PORT: dropped `public`
         have : (support u ∆ support (v i)).card =
             ((support u) \ support (v i)).card + ((support (v i)) \ (support u)).card := by
           -- `(s ∆ t)` is definitionally `s \\ t ∪ t \\ s`
-          simpa using (Finset.card_union_of_disjoint hdisj :
+          simpa using! (Finset.card_union_of_disjoint hdisj :  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
             (((support u) \ support (v i)) ∪ ((support (v i)) \ (support u))).card =
               ((support u) \ support (v i)).card + ((support (v i)) \ (support u)).card)
         omega
@@ -359,7 +359,7 @@ theorem K_inter_card_eq_three_of_sharp  -- PORT: dropped `public`
     have hmem : u + v i + v j ∈ C := by
       -- close under addition twice
       have h1 : u + v i ∈ C := hC.linear.2 u (v i) huC (hvC i)
-      simpa [add_assoc] using hC.linear.2 (u + v i) (v j) h1 (hvC j)
+      simpa [add_assoc] using! hC.linear.2 (u + v i) (v j) h1 (hvC j)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hneq : u + v i + v j ≠ 0 := by
       -- it has a `1` at `t i`
       intro h0

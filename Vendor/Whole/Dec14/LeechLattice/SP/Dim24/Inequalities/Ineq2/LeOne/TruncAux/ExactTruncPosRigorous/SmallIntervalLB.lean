@@ -171,7 +171,7 @@ lemma eval₂_polyOfCoeffs_ge_intervalLB (l : List ℚ) (a b : ℚ) (K : ℕ) {x
     have hbound :
         (headLB l a b K : ℝ) = ∑ n ∈ Finset.range K, bound n := by
       -- Push the cast inside the finite sum and simplify `powQ`.
-      simp [headLB, bound, powQ, List.getD]
+      unfold headLB; push_cast; rfl  -- PORT: was `simp [headLB, bound, powQ, List.getD]`, which stops at two equal sums (v4.33.1)
     rw [hbound]
     refine Finset.sum_le_sum ?_
     intro n hn

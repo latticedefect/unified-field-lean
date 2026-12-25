@@ -70,7 +70,7 @@ theorem f_cohnElkies₁ : ∀ x : ℝ²⁴, ‖x‖ ≥ 2 → (f x).re ≤ 0 := 
           have hgre :
               (g t).re = (AKernel0 t).re * Real.exp (-Real.pi * (‖x‖ ^ 2) * t) := by
             dsimp [g]
-            simp
+            exact Complex.re_mul_ofReal _ _  -- PORT: was `simp`, which now pushes the cast into `cexp` first (v4.33.1)
           -- `re (a * r) = re a * r` for real `r`.
           rw [hgre]
           exact mul_nonpos_of_nonpos_of_nonneg hA0 hexp
@@ -283,7 +283,7 @@ private theorem fourier_f_nonneg_of_norm_lt_sqrtTwo :
 theorem f_cohnElkies₂ : ∀ y : ℝ²⁴, (FT f y).re ≥ 0 := by  -- PORT: dropped `public`
   let g : ℝ²⁴ → ℝ := fun y => (FT f y).re
   have hgcont : Continuous g := by
-    simpa [g] using (Continuous.comp Complex.continuous_re (FT f).continuous)
+    simpa [g] using! (Continuous.comp Complex.continuous_re (FT f).continuous)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hgt : ∀ y : ℝ²⁴, Real.sqrt 2 < ‖y‖ → 0 ≤ g y := by
     intro y hy
     simpa [g] using (fourier_f_nonneg_of_sqrtTwo_lt_norm (y := y) hy)
@@ -325,7 +325,7 @@ theorem f_cohnElkies₂ : ∀ y : ℝ²⁴, (FT f y).re ≥ 0 := by  -- PORT: dr
     have hclosed : IsClosed (Set.Ici (0 : ℝ)) := isClosed_Ici
     have hmem : g 0 ∈ Set.Ici (0 : ℝ) :=
       hclosed.mem_of_tendsto hlim (Eventually.of_forall hseq)
-    simpa [Set.mem_Ici] using hmem
+    simpa [Set.mem_Ici] using! hmem  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   · have hypos : 0 < ‖y‖ := lt_of_le_of_ne (norm_nonneg y) (Ne.symm hy0)
     by_cases hylt : ‖y‖ < Real.sqrt 2
     · exact hlt y hypos hylt
@@ -341,7 +341,7 @@ theorem f_cohnElkies₂ : ∀ y : ℝ²⁴, (FT f y).re ≥ 0 := by  -- PORT: dr
             have hlt1 : (1 / 2 : ℝ) < 1 := by norm_num
             exact tendsto_pow_atTop_nhds_zero_of_lt_one hnonneg hlt1
           have hpow' : Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ (n + 1)) atTop (𝓝 (0 : ℝ)) := by
-            simpa using hpow.comp (tendsto_add_atTop_nat 1)
+            simpa using! hpow.comp (tendsto_add_atTop_nat 1)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
           have hc1' :
               Tendsto (fun n : ℕ => (1 : ℝ) - (1 / 2 : ℝ) ^ (n + 1)) atTop (𝓝 (1 : ℝ)) := by
             simpa only [sub_zero] using (tendsto_const_nhds.sub hpow')
@@ -382,7 +382,7 @@ theorem f_cohnElkies₂ : ∀ y : ℝ²⁴, (FT f y).re ≥ 0 := by  -- PORT: dr
           have hmem' : g ((1 : ℝ) • y) ∈ Set.Ici (0 : ℝ) :=
             hclosed.mem_of_tendsto hlim (Eventually.of_forall hseq)
           simpa [Set.mem_Ici] using hmem'
-        simpa [one_smul] using hmem
+        simpa [one_smul] using! hmem  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 end SpherePacking.Dim24
 

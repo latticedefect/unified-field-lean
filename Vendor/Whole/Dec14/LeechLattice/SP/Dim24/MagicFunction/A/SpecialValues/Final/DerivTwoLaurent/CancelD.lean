@@ -77,7 +77,7 @@ theorem continuousAt_sincCorr_two :  -- PORT: dropped `public`
           (fun u : ℝ =>
             (invSq (Real.sinc ((Real.pi / 2) * (u - 2))) - 1) / (u - 2) ^ (2 : ℕ))
           (𝓝[≠] (2 : ℝ)) (𝓝 ((Real.pi / 2) ^ (2 : ℕ) / 3)) := by
-      simpa [Function.comp] using (hreal.comp hsub)
+      simpa [Function.comp] using! (hreal.comp hsub)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hcast :
         Tendsto
           (fun u : ℝ =>

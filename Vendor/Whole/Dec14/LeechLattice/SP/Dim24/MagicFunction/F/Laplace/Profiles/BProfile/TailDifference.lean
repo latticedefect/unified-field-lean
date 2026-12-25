@@ -65,14 +65,14 @@ lemma ψT_rect_integral_eq_I_mul_tail_diff (u : ℝ) (hu : 4 < u) :  -- PORT: dr
     intro z hz
     have hzIm : z ∈ UpperHalfPlane.upperHalfPlaneSet := by
       have hzIm1 : (1 : ℝ) < z.im := by
-        simpa using (mem_reProdIm.1 (by simpa using hz)).2
+        simpa using! (mem_reProdIm.1 (by simpa using! hz)).2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       exact lt_of_lt_of_le (by norm_num) (le_of_lt hzIm1)
     have hψ : DifferentiableAt ℂ ψT' z :=
       (SpherePacking.Dim24.differentiableOn_ψT'_upper z
       hzIm).differentiableAt (UpperHalfPlane.isOpen_upperHalfPlaneSet.mem_nhds hzIm)
     have hE : DifferentiableAt ℂ (fun w : ℂ => expU u w) z := by
       simpa using (differentiableAt_expU (u := u) (z := z))
-    simpa [fU] using hψ.mul hE
+    simpa [fU] using! hψ.mul hE  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- Vertical integrability: on each vertical line (`Re z = 0` and `Re z = 1`), the growth bound
   -- `‖ψT z‖ ≤ C * exp(4π Im z)` and the identity `‖expU u (a + tI)‖ = exp(-π u t)` give the
   -- dominating integrable bound `C * exp(-π (u-4) t)` since `u > 4`.
@@ -85,7 +85,7 @@ lemma ψT_rect_integral_eq_I_mul_tail_diff (u : ℝ) (hu : 4 < u) :  -- PORT: dr
     let γ : ℝ → ℂ := fun t : ℝ => (a : ℂ) + (t : ℂ) * Complex.I
     have hγcont : Continuous γ := by
       have : Continuous fun t : ℝ => (t : ℂ) := Complex.continuous_ofReal
-      simpa [γ] using (continuous_const.add (this.mul continuous_const))
+      simpa [γ] using! (continuous_const.add (this.mul continuous_const))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hmapIcc : Set.MapsTo γ (Set.Icc (1 : ℝ) A) (Set.uIcc (0 : ℝ) 1 ×ℂ Set.Ici (1 : ℝ)) := by
       intro t ht
       have ht1 : (1 : ℝ) ≤ t := ht.1
@@ -108,7 +108,7 @@ lemma ψT_rect_integral_eq_I_mul_tail_diff (u : ℝ) (hu : 4 < u) :  -- PORT: dr
     have hg : IntegrableOn (fun t : ℝ => g t) (Set.Ioi A) volume := by
       have hexp : IntegrableOn (fun t : ℝ => Real.exp (-b * t)) (Set.Ioi A) volume :=
         exp_neg_integrableOn_Ioi A hb
-      simpa [g, mul_assoc] using (hexp.const_mul Cψ)
+      simpa [g, mul_assoc] using! (hexp.const_mul Cψ)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hf_meas : AEStronglyMeasurable (fun t : ℝ => fU (γ t)) (volume.restrict (Set.Ioi A)) := by
       have hmapIoi : Set.MapsTo γ (Set.Ioi A) (Set.uIcc (0 : ℝ) 1 ×ℂ Set.Ici (1 : ℝ)) := by
         intro t ht
@@ -262,7 +262,7 @@ lemma ψT_rect_integral_eq_I_mul_tail_diff (u : ℝ) (hu : 4 < u) :  -- PORT: dr
               IntervalIntegrable (fun _x : ℝ => (Cψ : ℝ) * Real.exp (-(Real.pi * (u - 4)) *
               m)) volume 0
                 1 :=
-            IntervalIntegrable.symm intervalIntegral.intervalIntegrable_const
+            IntervalIntegrable.symm intervalIntegrable_const  -- PORT: `intervalIntegral.intervalIntegrable_const` -> `intervalIntegrable_const` (root namespace in Mathlib 0df444a)
           exact intervalIntegral.integral_mono_on h01 hfI hgI fun x a => hboundx x
         have : ‖∫ x in (0 : ℝ)..1, fU ((x : ℂ) + (m : ℂ) * Complex.I)‖ ≤
             ∫ x in (0 : ℝ)..1, (Cψ : ℝ) * Real.exp (-(Real.pi * (u - 4)) * m) :=

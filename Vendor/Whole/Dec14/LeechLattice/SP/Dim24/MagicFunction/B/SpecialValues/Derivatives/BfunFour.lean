@@ -105,14 +105,14 @@ lemma Bfun_four : Bfun (4 : ℝ) = (2 : ℂ) := by  -- PORT: dropped `public`
                 ext
                 rfl
               simpa [hxmk] using (ψI'_eq_of_im_pos (z := (x : ℂ) + (T : ℂ) * Complex.I) hxIm)
-            simpa [hEq] using (continuous_ψI.comp hφ)
+            simpa [hEq] using! (continuous_ψI.comp hφ)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
           have hE : Continuous fun x : ℝ => expU (4 : ℝ) ((x : ℂ) + (T : ℂ) * Complex.I) := by
             have :
                 Continuous fun x : ℝ =>
                   Real.pi * Complex.I * ((4 : ℝ) : ℂ) * ((x : ℂ) + (T : ℂ) * Complex.I) := by
               fun_prop
             simpa [expU, mul_assoc, mul_left_comm, mul_comm] using this.cexp
-          simpa [fT] using hψ.mul hE
+          simpa [fT] using! hψ.mul hE  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         exact (hcont.intervalIntegrable (μ := MeasureTheory.volume) (a := (0 : ℝ)) (b := (1 : ℝ)))
       have hIntC : IntervalIntegrable (fun _ : ℝ => (2 : ℂ)) MeasureTheory.volume (0 : ℝ) 1 := by
         simp

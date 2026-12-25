@@ -54,7 +54,7 @@ lemma measurable_imag_axis_Φ₅' (u : ℝ) :
   -- Everything is measurable by composition of measurable operations,
   -- using measurability of `varphi'`.
   have hz : Measurable fun t : ℝ => ((t : ℂ) * Complex.I) := by
-    simpa using ((Complex.continuous_ofReal.mul continuous_const).measurable)
+    simpa using! ((Complex.continuous_ofReal.mul continuous_const).measurable)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hvar :
       Measurable fun t : ℝ => varphi' ((-1 : ℂ) / ((t : ℂ) * Complex.I)) :=
     measurable_varphi'.comp (measurable_const.div hz)
@@ -65,7 +65,7 @@ lemma measurable_imag_axis_Φ₅' (u : ℝ) :
   have hexp : Measurable fun t : ℝ => Complex.exp (c * ((t : ℂ) * Complex.I)) :=
     (Complex.continuous_exp.measurable.comp harg)
   -- Unfold `Φ₅'` and assemble.
-  simpa [RealIntegrals.ComplexIntegrands.Φ₅', c, mul_assoc] using (hvar.mul hpow).mul hexp
+  simpa [RealIntegrals.ComplexIntegrands.Φ₅', c, mul_assoc] using! (hvar.mul hpow).mul hexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-!
 ### Imaginary-axis rewriting for `Φ₅'`
@@ -223,7 +223,8 @@ theorem W_eq_neg_integral_pow_ten_varphi (u : ℝ) (hu : 4 < u) :
         have hCnonneg : 0 ≤ C := by simp [C]
         have hle : C * Real.exp (-(2 * Real.pi) * (t⁻¹)) ≤ C := by
           simpa [mul_one] using (mul_le_mul_of_nonneg_left hexp_le_one hCnonneg)
-        lia
+        rw [← hres']  -- PORT: was `lia` (v4.33.1 `grind` fails)
+        exact hres.trans hle  -- PORT: as above
       have hpow : ‖(t : ℂ) ^ (10 : ℕ)‖ ≤ 1 := by
         have htabs : ‖(t : ℂ)‖ = |t| := by simp
         have htabs' : |t| ≤ 1 := by
@@ -469,7 +470,7 @@ theorem integral_pow_ten_varphi_eq_pTildeIntegral_add_avaluesRemainderIntegral  
     have h5_int : Integrable h5 μ := by
       fun_prop
     have hsum_int : Integrable (fun t : ℝ => h1 t + h2 t + h3 t + h4 t + h5 t) μ := by
-      simpa [add_assoc] using (((h1_int.add h2_int).add h3_int).add h4_int).add h5_int
+      simpa [add_assoc] using! (((h1_int.add h2_int).add h3_int).add h4_int).add h5_int  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     exact hsum_int.congr hf1_decomp.symm
   have hf2 : Integrable f2 μ := by
     -- `f2` is the remainder integrand; it is integrable for fixed `u > 4` by splitting at `t=1`.

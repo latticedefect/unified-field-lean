@@ -140,7 +140,7 @@ theorem optimality_sep_one_forces_scaledF_slack_vanishing (S : PeriodicSpherePac
       simpa using
         congrArg (fun g : ℝ²⁴ → ℂ => g x) (SchwartzMap.fourier_coe (f := scaledF))
     have hcoeF : (𝓕 (fun y : ℝ²⁴ => f y) y0) = (𝓕 f y0) := by
-      simpa using congrArg (fun g : ℝ²⁴ → ℂ => g y0) (SchwartzMap.fourier_coe (f := f))
+      simpa using! congrArg (fun g : ℝ²⁴ → ℂ => g y0) (SchwartzMap.fourier_coe (f := f))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hscaled : (fun y : ℝ²⁴ => scaledF y) = fun y : ℝ²⁴ => f (A y) := by
       funext y
       simp [scaledF, A]
@@ -202,7 +202,17 @@ theorem optimality_sep_one_forces_scaledF_slack_vanishing (S : PeriodicSpherePac
   have hTight :
       (S.numReps' hd hD_isBounded : ℝ) * (scaledF 0).re =
         (S.numReps' hd hD_isBounded : ℝ) ^ 2 * (𝓕 (scaledF : 𝓢(ℝ²⁴, ℂ)) 0).re / cov := by
-    grind only
+    -- PORT: was `grind only` (fails in v4.33.1); the same algebra from the two ratios, written out
+    have hb : (𝓕 (scaledF : 𝓢(ℝ²⁴, ℂ)) 0).re ≠ 0 := by  -- PORT: as above
+      intro h0  -- PORT: as above
+      rw [h0, div_zero] at hRatio_scaledF  -- PORT: as above
+      norm_num at hRatio_scaledF  -- PORT: as above
+    have ha : (scaledF 0).re = 2 ^ 24 * (𝓕 (scaledF : 𝓢(ℝ²⁴, ℂ)) 0).re :=  -- PORT: as above
+      (div_eq_iff hb).1 hRatio_scaledF  -- PORT: as above
+    have hN : (S.numReps' hd hD_isBounded : ℝ) = 2 ^ 24 * cov :=  -- PORT: as above
+      (div_eq_iff hcov_pos.ne').1 hNumReps_ratio_real  -- PORT: as above
+    rw [eq_div_iff hcov_pos.ne', ha, hN]  -- PORT: as above
+    ring  -- PORT: as above
   have hCohnElkies₂' : ∀ z : ℝ²⁴, (𝓕 (scaledF : 𝓢(ℝ²⁴, ℂ)) z).re ≥ 0 := by
     intro z
     simpa using (scaledF_cohnElkies₂ (y := z))

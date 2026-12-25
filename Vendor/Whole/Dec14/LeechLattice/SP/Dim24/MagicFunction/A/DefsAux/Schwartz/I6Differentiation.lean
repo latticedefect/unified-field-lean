@@ -48,21 +48,21 @@ lemma g_continuousOn (x : ℝ) : ContinuousOn (g x) (Set.Ici (1 : ℝ)) := by  -
   have hvarphi : ContinuousOn varphi.resToImagAxis (Set.Ici (1 : ℝ)) :=
     VarphiExpBounds.continuousOn_varphi_resToImagAxis_Ici_one
   have hcoeff : Continuous fun t : ℝ => coeff t := by
-    simpa [coeff, SpherePacking.Integration.SmoothIntegralIciOne.coeff] using
-      (continuous_const.mul Complex.continuous_ofReal).neg
+    exact continuous_const.mul Complex.continuous_ofReal  -- PORT: was `simpa [coeff, ...] using
+      -- PORT: (continuous_const.mul Complex.continuous_ofReal).neg`; `coeff t` is `-π * t` by definition
   have hexp : ContinuousOn (fun t : ℝ => Complex.exp ((x : ℂ) * coeff t)) (Set.Ici (1 : ℝ)) :=
     (Complex.continuous_exp.comp (continuous_const.mul hcoeff)).continuousOn
-  simpa [g, SpherePacking.Integration.SmoothIntegralIciOne.g] using
+  simpa [g, SpherePacking.Integration.SmoothIntegralIciOne.g] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (continuousOn_const.mul (hvarphi.mul hexp))
 
 lemma gN_measurable (n : ℕ) (x : ℝ) : AEStronglyMeasurable (gN n x) μIciOne := by
   have hcoeff0 : Continuous fun t : ℝ => coeff t := by
-    simpa [coeff, SpherePacking.Integration.SmoothIntegralIciOne.coeff] using
-      (continuous_const.mul Complex.continuous_ofReal).neg
+    exact continuous_const.mul Complex.continuous_ofReal  -- PORT: was `simpa [coeff, ...] using
+      -- PORT: (continuous_const.mul Complex.continuous_ofReal).neg`; `coeff t` is `-π * t` by definition
   have hcoeff : ContinuousOn (fun t : ℝ => (coeff t) ^ n) (Set.Ici (1 : ℝ)) :=
     (hcoeff0.pow n).continuousOn
   have hg : ContinuousOn (g x) (Set.Ici (1 : ℝ)) := g_continuousOn x
-  have hcont : ContinuousOn (gN n x) (Set.Ici (1 : ℝ)) := by simpa [gN] using hcoeff.mul hg
+  have hcont : ContinuousOn (gN n x) (Set.Ici (1 : ℝ)) := by simpa [gN] using! hcoeff.mul hg  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   simpa [μIciOne] using
     (ContinuousOn.aestronglyMeasurable (μ := (volume : Measure ℝ)) hcont measurableSet_Ici)
 
@@ -149,8 +149,8 @@ lemma hasDerivAt_F (n : ℕ) (x : ℝ) (hx : x ∈ s) :  -- PORT: dropped `publi
     (Integration.SmoothIntegralIciOne.hasDerivAt_integral_gN
       (hf := varphi.resToImagAxis) (shift := (2 : ℝ)) (hshift := (by norm_num))
       (exists_bound_norm_hf := exists_bound)
-      (gN_measurable := fun n x => by simpa [gN] using (gN_measurable (n := n) (x := x)))
-      (n := n) (x := x) hx' (hF_int := by simpa [gN] using hInt))
+      (gN_measurable := fun n x => by simpa [gN] using! (gN_measurable (n := n) (x := x)))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
+      (n := n) (x := x) hx' (hF_int := by simpa [gN] using! hInt))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma deriv_F (n : ℕ) (x : ℝ) (hx : x ∈ s) :
     deriv (F n) x = F (n + 1) x := by

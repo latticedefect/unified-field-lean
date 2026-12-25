@@ -137,7 +137,7 @@ theorem kappa_unique [θ.IsMulLeftInvariant] (hθ : MeasurePreserving Z.t θ vol
     calc
       _ = θ.map Z.t := hθ.map_eq.symm
       _ = (c • kappa G).map Z.t := by rw [← h]
-      _ = _ := by rw [Measure.map_smul _ Z.measurable_t.aemeasurable, kappa_time.map_eq]
+      _ = _ := by rw [Measure.map_smul, kappa_time.map_eq]  -- PORT: their `Measure.map_smul _ Z.measurable_t.aemeasurable`; ours takes no measurability
   have hc : (1 : ℝ≥0∞) = c := by
     simpa using congrArg (fun μ : Measure ℝ => μ (Ico 0 1)) hscale
   have hc' : 1 = c := by exact_mod_cast hc

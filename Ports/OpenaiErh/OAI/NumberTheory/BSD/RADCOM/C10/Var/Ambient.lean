@@ -46,7 +46,7 @@ private lemma sum {ι : Type*} {s : Finset ι} {f : ι → α → X → E} {g : 
 private lemma smul [NormedSpace ℝ E] {f : α → X → ℝ} {g : X → ℝ}
     (h : TendstoUniformly f g l) (v : E) :
     TendstoUniformly (fun n x => f n x • v) (fun x => g x • v) l :=
-  ((ContinuousLinearMap.id ℝ ℝ).smulRight v).lipschitzWith.uniformContinuous
+  ((ContinuousLinearMap.id ℝ ℝ).smulRight v).lipschitz.uniformContinuous  -- PORT: their `.lipschitzWith`
     |>.comp_tendstoUniformly h
 
 private lemma mul (c : ℝ) {f : α → X → ℝ} {g : X → ℝ} (h : TendstoUniformly f g l) :

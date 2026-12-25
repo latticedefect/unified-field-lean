@@ -39,7 +39,7 @@ lemma integrable_evalPk24 (k : ℕ)  -- PORT: dropped `public`
     have hofLp : Continuous (fun y : ℝ²⁴ => (fun i : Fin 24 => y.ofLp i)) := by
       simpa using (PiLp.continuous_ofLp (p := (2 : ENNReal)) (β := fun _ : Fin 24 => ℝ))
     -- `MvPolynomial.eval` is continuous in the assignment.
-    simpa [evalPk24, evalPoly24] using
+    simpa [evalPk24, evalPoly24] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (MvPolynomial.continuous_eval (p := (p.1 : MvPolynomial (Fin 24) ℝ))).comp hofLp
   have hcont : Continuous fun x : S23 => evalPk24 (k := k) (y := x.1) p :=
     hcont₁.comp continuous_subtype_val

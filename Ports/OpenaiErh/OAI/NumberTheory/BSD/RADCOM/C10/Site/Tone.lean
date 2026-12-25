@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.BSD.RADCOM.C10.Site.Noise
 import Mathlib.MeasureTheory.Integral.Prod
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 public import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-!
@@ -119,7 +119,7 @@ private theorem resample (Ω : Samples) :
   let ν := (Ω.power C).μ
   let f (p : Ω.carrier × (Ω.power C)) := update p.2 i p.1
   have hf : Measurable f := by
-    apply Measurable.of_eval
+    apply measurable_pi_lambda  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
     intro j
     by_cases h : j = i <;> simp [f, h] <;> fun_prop
   let g := Prod.map (fun ω : Ω.power C => ω i) (id : (Ω.power C) → _)

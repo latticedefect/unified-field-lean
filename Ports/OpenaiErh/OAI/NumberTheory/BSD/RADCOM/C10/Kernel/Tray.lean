@@ -117,7 +117,7 @@ lemma prod_lengths {D : Type} [Fintype D] {n : ℕ} (hn : 0 < n)
       Finset.prod_le_prod₀ (fun _ _ => (Sweep.length_pos ..).le)
         (fun _ _ => Sweep.length_mono a hp (le_max_right ..) _)
     _ ≤ ∏ k : D × Fin n, Sweep.length a (max 1 p) k.2 :=
-      Finset.prod_le_prod_of_subset_of_one_le₀ (Finset.subset_univ _)
+      Finset.prod_le_prod_of_subset_of_one_le (Finset.subset_univ _)  -- PORT: their `prod_le_prod_of_subset_of_one_le₀`
         (fun _ _ => (Sweep.length_pos ..).le) (fun _ _ _ => Sweep.one_le_length a (le_max_left ..) _)
     _ = _ := by
       rw [Fintype.prod_prod_type]

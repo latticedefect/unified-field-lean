@@ -56,7 +56,7 @@ noncomputable def gaussWeight (x : ℝ²⁴) : ℝ :=
 
 lemma continuous_gaussWeight : Continuous (gaussWeight : ℝ²⁴ → ℝ) := by
   -- continuity of `x ↦ exp (-‖x‖²)`
-  simpa [gaussWeight] using (Real.continuous_exp.comp (continuous_norm.pow 2).neg)
+  simpa [gaussWeight] using! (Real.continuous_exp.comp (continuous_norm.pow 2).neg)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 @[simp] lemma gaussWeight_pos (x : ℝ²⁴) : 0 < gaussWeight x := by
   simp [gaussWeight, Real.exp_pos]
@@ -69,9 +69,9 @@ lemma hasFDerivAt_gaussWeight (x : ℝ²⁴) :
   -- `gaussWeight = exp (fun x => -‖x‖²)`, then use chain rule.
   have hneg : HasFDerivAt (fun x : ℝ²⁴ => -(‖x‖ ^ 2))
       (- (2 : ℝ) • innerSL ℝ x) x := by
-    simpa [neg_mul, one_mul, gaussWeight, two_smul, smul_smul] using
+    simpa [neg_mul, one_mul, gaussWeight, two_smul, smul_smul] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       ((hasStrictFDerivAt_norm_sq (x := x)).hasFDerivAt.neg)
-  simpa [gaussWeight, smul_smul] using hneg.exp
+  simpa [gaussWeight, smul_smul] using! hneg.exp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma fderiv_gaussWeight_apply_e24 (x : ℝ²⁴) (i : Var) :
     fderiv ℝ gaussWeight x (e24 i) = (-2 : ℝ) * (x i) * gaussWeight x := by
@@ -145,6 +145,7 @@ lemma integrable_norm_pow_mul_gaussWeight (k : ℕ) :
     have hp : y ^ ((23 + k : ℕ) : ℝ) = y ^ (23 + k) := by
       simpa using (Real.rpow_natCast y (23 + k))
     -- Avoid rewriting `((23 + k : ℕ) : ℝ)` to `23 + (k : ℝ)` before applying `hp`.
+    dsimp only  -- PORT: the goal is now a beta-redex `(fun x => ...) y`; reduce it so that `rw [hp]` finds `y ^ ↑(23 + k)`
     rw [hp]
     simp
   -- Apply the polar-coordinates integrability criterion.
@@ -174,7 +175,7 @@ lemma continuous_evalPoly24 (p : Poly) :
   have hcoords : Continuous (fun x : ℝ²⁴ => (fun i : Var => x i)) := by
     -- All coordinate projections are continuous.
     fun_prop
-  simpa [evalPoly24] using (MvPolynomial.continuous_eval (p := p)).comp hcoords
+  simpa [evalPoly24] using! (MvPolynomial.continuous_eval (p := p)).comp hcoords  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma aestronglyMeasurable_evalPoly24 (p : Poly) :
     AEStronglyMeasurable (fun x : ℝ²⁴ => evalPoly24 (y := x) p) volume :=
@@ -411,8 +412,8 @@ lemma ibp_gaussWeight_evalPoly24_pderiv
     (integral_mul_fderiv_eq_neg_fderiv_mul_of_integrable (μ := (volume : Measure ℝ²⁴))
       (f := fun x : ℝ²⁴ => evalPoly24 (y := x) (MvPolynomial.pderiv i p))
       (g := gaussWeight) (v := e24 i) hf'g hfg' hfg
-      (differentiable_evalPoly24 (p := MvPolynomial.pderiv i p))
-      differentiable_gaussWeight)
+      (fun x _ => (differentiable_evalPoly24 (p := MvPolynomial.pderiv i p)).differentiableAt)  -- PORT: Mathlib 0df444a asks
+      (fun x _ => differentiable_gaussWeight.differentiableAt))  -- PORT: for differentiability on the `tsupport` only
 
 lemma gaussIntegral_evalPoly24_eq_zero_of_isHomogeneous_of_harmonic
     {k : ℕ} (hk : 1 ≤ k) {p : Poly} (hp : p.IsHomogeneous k)
@@ -730,7 +731,7 @@ lemma radialIntegral_pos (k : ℕ) :
         (MeasureTheory.integrableOn_iff_comap_subtypeVal (μ := (volume : Measure ℝ))
           (f := fun y : ℝ => (y ^ (23 + k)) * Real.exp (-(y ^ (2 : ℕ))))
           (s := Set.Ioi (0 : ℝ)) (hs := measurableSet_Ioi)).1 hIoi
-      simpa [μ, Function.comp] using this
+      simpa [μ, Function.comp] using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hweighted :
         Integrable (fun r : Set.Ioi (0 : ℝ) =>
           (ENNReal.ofReal (r.1 ^ (23 : ℕ))).toReal •
@@ -795,7 +796,7 @@ lemma laplacian_eq_zero_of_mem_Harm {k : ℕ} (h : Harmonic.Harm k) :
   have hharmVal : ((Harmonic.laplacianPk k h.1 : Fischer.Pk (k - 2)) : Poly) = 0 :=
     congrArg (fun q : Fischer.Pk (k - 2) => (q : Poly)) hharmPk
   dsimp [Harmonic.laplacianPk] at hharmVal
-  simpa [LinearMap.comp_apply] using hharmVal
+  exact hharmVal  -- PORT: was `simpa [LinearMap.comp_apply] using hharmVal`; `simp` no longer unfolds `codRestrict` (v4.33.1)
 
 lemma isHomogeneous_of_mem_Pk {k : ℕ} (p : Fischer.Pk k) :
     (p.1 : Poly).IsHomogeneous k := by

@@ -1,6 +1,6 @@
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Label.Basic
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 /-!
 # Event induction on generators; uniqueness of joint labels
@@ -268,7 +268,7 @@ lemma pi_eq {M : ∀ i, Label R (X i)}
 lemma pi_map (L : Label R α) {f : ∀ i, α → X i}
     (hf : ∀ i, Measurable (f i)) :
     (pi fun i ↦ L.map (f i)) = L.map (fun x i ↦ f i x) :=
-  pi_eq fun i ↦ L.map_map (measurable_pi_apply i) (Measurable.of_eval hf)
+  pi_eq fun i ↦ L.map_map (measurable_pi_apply i) (measurable_pi_lambda _ hf)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
 
 end Pi
 

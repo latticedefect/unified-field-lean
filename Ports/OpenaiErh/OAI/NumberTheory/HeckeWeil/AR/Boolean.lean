@@ -2,7 +2,7 @@ module
 
 public import Mathlib.MeasureTheory.Integral.DominatedConvergence
 public import OAI.NumberTheory.HeckeWeil.AR.TileScore
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 /-!
 # Boolean subfield
@@ -129,7 +129,7 @@ variable [LawTheory X] [StrikeAPI] [CutTheory X]
 taking increasing limits of superlevel events of the opposite) representable
 complements. -/
 lemma boolean_le : booleanEvents (supported D) ≤ h.σ := by
-  refine measurable_iff_comap_le.mp (@Measurable.of_eval _ _ _ h.σ _ _ fun x => ?_)
+  refine measurable_iff_comap_le.mp (@measurable_pi_lambda _ _ _ h.σ _ _ fun x => ?_)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
   rcases x with ⟨x, hx, y, hy, e⟩
   apply measurable_of_Ici
   intro t

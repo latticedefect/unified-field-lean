@@ -60,7 +60,7 @@ theorem exists_laurent_coeffConstTerm_two :
   -- at `u=2`.
   let K : ℂ := (-(725760 : ℂ) / ((π : ℂ) ^ (3 : ℕ)))
   refine ⟨fun u : ℝ => K * sincCorr u, ?_, ?_⟩
-  · simpa only [K] using (continuousAt_const.mul continuousAt_sincCorr_two)
+  · simpa only [K] using! (continuousAt_const.mul continuousAt_sincCorr_two)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   · -- The identity only needs to hold on a right-neighborhood of `2`, where `u ≠ 2` and hence
     -- `sincCorr u` simplifies to its core quotient.
     refine

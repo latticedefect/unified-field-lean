@@ -62,7 +62,7 @@ def equivProd : Z G ≃ᵢ ℝ × G where
 @[simp] lemma equivProd_symm_apply (p : ℝ × G) : equivProd.symm p = mk p.1 p.2 := rfl
 
 instance : ProperSpace (Z G) := LipschitzWith.properSpace
-  (f := equivProd) equivProd.toHomeomorph.isProperMap equivProd.isometry.lipschitzWith
+  (f := equivProd) equivProd.toHomeomorph.isProperMap equivProd.isometry.lipschitz  -- PORT: their `.lipschitzWith`
 
 instance : IsIsometricSMul (Z G) (Z G) := by
   constructor

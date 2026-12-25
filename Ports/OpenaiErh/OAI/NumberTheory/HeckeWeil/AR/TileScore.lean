@@ -103,6 +103,7 @@ lemma ae_ind {U} (hu : U ∈ D) :
 
     have : ω ∉ seen (⊥ : Obj X) := (Iff.of_eq hb).not.mpr id
     have : ω ∈ seen (⊤ : Obj X) := (Iff.of_eq ht).mpr trivial
+    change (ω ∈ seen _) = (t ≤ if ω ∈ seen U then 1 else 0)  -- PORT: added; our `filter_upwards` leaves `{ω | …} ω`
     split_ifs <;> grind
   filter_upwards [k] with ω hw
   split_ifs at hw <;> simp [hw]

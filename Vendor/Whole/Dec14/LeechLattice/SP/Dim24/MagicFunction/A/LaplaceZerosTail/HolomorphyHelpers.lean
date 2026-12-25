@@ -136,7 +136,7 @@ lemma differentiableAt_Φ₄' (u : ℝ) {z : ℂ} (hz : z ∈ upperHalfPlaneSet)
           (differentiableAt_neg_one_div_add_real (a := -1) (z := z) hz)
     have him : ((-1 : ℂ) / (z - 1)) ∈ upperHalfPlaneSet :=
       by
-        simpa [sub_eq_add_neg] using (im_neg_one_div_add_real_pos (a := -1) (z := z) hz)
+        simpa [sub_eq_add_neg] using! (im_neg_one_div_add_real_pos (a := -1) (z := z) hz)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hφ : DifferentiableAt ℂ varphi' ((-1 : ℂ) / (z - 1)) :=
       differentiableAt_varphi' (z := (-1 : ℂ) / (z - 1)) him
     exact hφ.comp z hg

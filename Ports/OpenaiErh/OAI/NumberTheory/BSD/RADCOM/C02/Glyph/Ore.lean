@@ -104,7 +104,7 @@ private lemma descending {h g : ℝ} (a : Ore F A) (p : PaysFee A h) (l : h < g)
   filter_upwards [a.based.eventually_mem, whole_entries.mp a.whole,
     Pays.uniform p a.based (sub_pos.mpr l)] with D b w u i j
   let x : F := ⟨A D i j, b (entry_mem A i j)⟩
-  refine ⟨x, ⟨isIntegral_algebraMap_iff.mp (w i j), ?_⟩, rfl⟩
+  refine ⟨x, ⟨(isIntegral_algebraMap_iff (FaithfulSMul.algebraMap_injective _ _)).mp (w i j), ?_⟩, rfl⟩  -- PORT: our `isIntegral_algebraMap_iff` takes the injectivity
   intro σ
   obtain ⟨τ, e⟩ := Emb.restr_surjective (r := none) F σ
   rw [← e]

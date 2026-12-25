@@ -82,7 +82,7 @@ lemma tendsto_Φ₃'_one_within_closure_wedgeSet (r : ℝ) :
   have hpow0 : Tendsto (fun z : ℂ => (dist z (1 : ℂ)) ^ (10 : ℕ)) (𝓝 (1 : ℂ)) (𝓝 (0 : ℝ)) := by
     have hcont : ContinuousAt (fun t : ℝ => t ^ (10 : ℕ)) (0 : ℝ) := by
       fun_prop
-    simpa using (hcont.tendsto.comp hdist0)
+    simpa using! (hcont.tendsto.comp hdist0)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hpowM :
       Tendsto (fun z : ℂ => (dist z (1 : ℂ)) ^ (10 : ℕ) * M) (𝓝 (1 : ℂ)) (𝓝 (0 : ℝ)) := by
     simpa using (hpow0.mul_const M)
@@ -138,7 +138,7 @@ lemma tendsto_Φ₃'_one_within_closure_wedgeSet (r : ℝ) :
       (lt_div_iff₀ (show (0 : ℝ) < 2 by norm_num)).2 h2A
     have hdiv : (1 / dist z (1 : ℂ)) / 2 = 1 / (2 * dist z (1 : ℂ)) := by
       field_simp [ne_of_gt hpos]
-    simpa [hdiv] using hA'
+    simpa [hdiv] using! hA'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hw_im_le_dist : w.im ≤ dist z (1 : ℂ) := by
     have habs : |w.im| ≤ ‖w‖ := by simpa using Complex.abs_im_le_norm w
     have : w.im ≤ ‖w‖ := by
@@ -253,7 +253,7 @@ lemma differentiableOn_Φ₃'_upper (r : ℝ) :
     have hz' : 0 < (z - 1).im := by simpa using hz_im
     have him : 0 < ((-1 : ℂ) / (z - 1)).im := by
       simpa [mobiusInv, div_eq_mul_inv] using (mobiusInv_im_pos (z := z - 1) hz')
-    simpa [UpperHalfPlane.upperHalfPlaneSet] using him
+    simpa [UpperHalfPlane.upperHalfPlaneSet] using! him  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hvarphi : DifferentiableOn ℂ (fun z : ℂ => varphi' ((-1 : ℂ) / (z - 1))) s :=
     (differentiableOn_varphi'_upper.comp hmob hmap)
   have hpow : DifferentiableOn ℂ (fun z : ℂ => (z - 1) ^ (10 : ℕ)) s := by

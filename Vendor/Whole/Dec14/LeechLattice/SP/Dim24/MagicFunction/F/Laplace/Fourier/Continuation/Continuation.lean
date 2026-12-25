@@ -88,7 +88,7 @@ lemma analyticOnNhd_rhsB_domainTwo :
   have hs : AnalyticOnNhd ℂ sinSqC LaplaceDomains.domainTwo := analyticOnNhd_sinSqC_domainTwo
   have hl : AnalyticOnNhd ℂ laplaceBKernelC LaplaceDomains.domainTwo := by
     simpa using LaplaceBKernelAnalytic.analyticOnNhd_laplaceBKernelC_domainTwo
-  simpa [rhsB] using hs.mul hl
+  simpa [rhsB] using! hs.mul hl  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma analyticOnNhd_fhatProfileC_domainTwo :
     AnalyticOnNhd ℂ fhatProfileC LaplaceDomains.domainTwo := by

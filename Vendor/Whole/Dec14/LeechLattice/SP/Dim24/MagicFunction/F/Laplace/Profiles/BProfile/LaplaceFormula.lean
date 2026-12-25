@@ -43,7 +43,7 @@ theorem bProfile_eq_laplace_psiI (u : ℝ) (hu : 4 < u) :  -- PORT: dropped `pub
   have hcontExpU : Continuous fun z : ℂ => expU u z := by
     simpa using (continuous_expU (u := u))
   have hcontγ : Continuous fun t : ℝ => (t : ℂ) * Complex.I := by
-    simpa using (continuous_ofReal.mul continuous_const)
+    simpa using! (continuous_ofReal.mul continuous_const)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- The `135` block gives the imaginary-axis segment (`0<t<1`) with the `exp(±πiu)` coefficient.
   have h135 := LaplaceB.J₁'_add_J₃'_add_J₅'_eq_imag_axis (u := u)
   -- Rewrite the `246` block using the `ψS` rectangle identity and the `ψT` rectangle identity.
@@ -143,7 +143,7 @@ theorem bProfile_eq_laplace_psiI (u : ℝ) (hu : 4 < u) :  -- PORT: dropped `pub
           ℝ)))
             := by
         have : Continuous fun t : ℝ => expU u (t * Complex.I) := by
-          simpa [mul_assoc, mul_left_comm, mul_comm] using hcontExpU.comp hcontγ
+          simpa [mul_assoc, mul_left_comm, mul_comm] using! hcontExpU.comp hcontγ  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         exact this.aestronglyMeasurable
       have hbound :
           ∀ᵐ t : ℝ ∂(volume.restrict (Set.Ioi (1 : ℝ))), ‖expU u (t * Complex.I)‖ ≤ 1 := by

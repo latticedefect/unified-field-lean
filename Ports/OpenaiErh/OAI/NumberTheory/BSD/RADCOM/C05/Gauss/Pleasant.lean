@@ -286,7 +286,7 @@ theorem of_mul_bound {g : E × F → Y} (hg : Continuous g)
 variable [NormedSpace ℝ E] [NormedSpace ℝ F]
 
 @[fun_prop] theorem clm (L : E →L[ℝ] F) : Pleasant (fun x ↦ L x) :=
-  of_lipschitz L.lipschitzWith
+  of_lipschitz L.lipschitz  -- PORT: their `.lipschitzWith`
 
 @[fun_prop] theorem clm_apply {g : X → E →L[ℝ] F} (hg : Pleasant g) (hu : Pleasant u) :
     Pleasant (fun x ↦ g x (u x)) := by

@@ -41,7 +41,7 @@ instance [T2Space R] : T2Space (GL2 R) :=
   homeomorph.symm.t2Space
 
 instance [IsTopologicalRing R] : IsTopologicalGroup (GL2 R) :=
-  inducing_toGL.isTopologicalGroup toGL
+  inducing_toGL.topologicalGroup toGL  -- PORT: their `isTopologicalGroup`
 
 instance [IsTopologicalRing R] [T1Space R] [CompactSpace R] :
     CompactSpace (GL2 R) := by

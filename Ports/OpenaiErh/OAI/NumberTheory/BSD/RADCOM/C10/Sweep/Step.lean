@@ -137,7 +137,7 @@ lemma center_trim_congr (D : HMat K) (t : ℝ) {e : I → K} {e' : J → K}
   rw [← select_trim D t he, ← select_trim D t he', h]
   let u := Equiv.ofInjective e he
   let v := Equiv.ofInjective e' he'
-  let g := (u.trans (Set.equivOfEq hr)).trans v.symm
+  let g := (u.trans (Equiv.setCongr hr)).trans v.symm  -- PORT: their `Set.equivOfEq`
   have hg (i : I) : e' (g i) = e i := by
     change (v (v.symm _)).val = _
     rw [v.apply_symm_apply]; rfl

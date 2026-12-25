@@ -63,13 +63,13 @@ lemma process (X : J → RV ι) : IsGaussianProcess (fun j => (X j : Sample ι �
   refine ⟨fun I => ?_⟩
   let f (ω : Sample ι) (j : I) := X j ω
   have m : Measurable f := by unfold f; fun_prop
-  refine ⟨m.aemeasurable, ⟨fun L => ?_⟩⟩
+  refine ⟨⟨fun L => ?_⟩⟩  -- PORT: their `⟨m.aemeasurable, ⟨fun L => ?_⟩⟩`; our `HasGaussianLaw` has no measurability field
   obtain ⟨a, ha⟩ := coeffs L
   have h : HasGaussianLaw L (S.P.map f) := by
     have e : L ∘ f = (∑ j : I, a j • X j) := by
       funext ω
       simp [ha, f]
-    refine ⟨L.continuous.measurable.aemeasurable, ?_⟩
+    refine ⟨?_⟩  -- PORT: their `⟨L.continuous.measurable.aemeasurable, ?_⟩`; as above
     rw [Measure.map_map L.continuous.measurable m, e]
     exact (S.normal _).gaussian.isGaussian_map
   exact h.map_eq_gaussianReal

@@ -203,7 +203,7 @@ private theorem map_linearMap_addHaar_pi_eq_smul_addHaar {ι : Type} [Finite ι]
   cases nonempty_fintype ι
   rw [isAddLeftInvariant_eq_smul μ volume, Measure.map_smul,
     map_linearMap_volume_pi_eq_smul_volume_pi hf, smul_comm]
-  exact f.continuous_on_pi.measurable.aemeasurable
+  -- PORT: their next line `exact f.continuous_on_pi.measurable.aemeasurable`; our `Measure.map_smul` leaves no goal
 
 end port
 
@@ -234,7 +234,7 @@ instance (p : ℕ) [Fact p.Prime] : JacGround ℚ_[p] where
     ext x; simp only [id, Function.comp_apply, LinearEquiv.symm_apply_apply]
   rw [map_linearMap_addHaar_pi_eq_smul_addHaar hf (map e μ), Measure.map_smul,
     map_map Cesymm.measurable Ce.measurable, ecomp, Measure.map_id]
-  exact Cesymm.measurable.aemeasurable
+  -- PORT: their next line `exact Cesymm.measurable.aemeasurable`; our `Measure.map_smul` leaves no goal
 
 theorem JacGround.image_det {𝕜 : Type} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
     [JacGround 𝕜]

@@ -132,13 +132,15 @@ lemma eq_haar (μ : Measure G) [μ.IsMulLeftInvariant] [IsProbabilityMeasure μ]
   ((Measure.haarMeasure_eq_iff _ μ).mpr (measure_univ (μ := μ))).symm
 
 instance : G.haar.IsMulRightInvariant where
-  map_mul_right_eq_self _ :=
+  map_mul_right_eq_self g :=
+    -- PORT: their `map_mul_right_eq_self _ := eq_haar _ _`; ours needs measurability for the pushed-forward probability measure
+    have := Measure.isProbabilityMeasure_map (μ := G.haar) (measurable_mul_const g).aemeasurable
     eq_haar _ _
 
 instance : G.haar.IsInvInvariant where
   inv_eq_self :=
     have : IsProbabilityMeasure G.haar.inv :=
-      inferInstanceAs (IsProbabilityMeasure (G.haar.map Inv.inv))
+      Measure.isProbabilityMeasure_map measurable_inv.aemeasurable  -- PORT: their `inferInstanceAs (IsProbabilityMeasure (G.haar.map Inv.inv))`; ours needs measurability
     eq_haar _ G.haar.inv
 
 end QGroup

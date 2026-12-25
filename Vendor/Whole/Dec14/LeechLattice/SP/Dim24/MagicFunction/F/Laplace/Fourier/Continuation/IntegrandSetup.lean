@@ -176,7 +176,7 @@ lemma integrableOn_BKernel0_Ioc_zero_one :  -- PORT: dropped `public`
             ((π : ℂ) / (28304640 : ℂ)) * LaplaceEqA.gV 0 t +
               (1 / ((65520 : ℂ) * π)) * LaplaceEqA.gψ 0 t)
           (Set.Ioc (0 : ℝ) 1) volume := by
-    simpa using hV'.add hψ'
+    simpa using! hV'.add hψ'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- identify the integrand with `BKernel0` on the restricted measure
   have hEq :
       (fun t : ℝ =>
@@ -255,8 +255,9 @@ lemma exists_bound_norm_resToImagAxis_Ici_one {F : ℍ → ℂ} {l : ℂ}
     ∃ C : ℝ, ∀ t : ℝ, 1 ≤ t → ‖F.resToImagAxis t‖ ≤ C := by
   have hAxis : Tendsto F.resToImagAxis atTop (𝓝 l) :=
     Function.tendsto_resToImagAxis_atImInfty (F := F) (l := l) hF
-  have hEv : ∀ᶠ t : ℝ in atTop, ‖F.resToImagAxis t - l‖ < 1 :=
-    hAxis.eventually (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1))
+  have hEv : ∀ᶠ t : ℝ in atTop, ‖F.resToImagAxis t - l‖ < 1 := by
+    simpa [dist_eq_norm] using  -- PORT: `Metric.ball` is no longer unfolded to the norm form by `exact` (Mathlib 0df444a)
+      hAxis.eventually (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1))
   rcases (eventually_atTop.1 hEv) with ⟨A0, hA0⟩
   let A : ℝ := max A0 1
   have hA1 : 1 ≤ A := le_max_right _ _
@@ -322,7 +323,7 @@ noncomputable def Cφ1q : ℝ :=  -- PORT: dropped `public`
       (hF := by
         simpa using (SpecialValuesVarphi₁Limits.tendsto_varphi₁_mul_q))
       (hcont := by
-        simpa using (SpecialValuesAux.continuous_varphi₁.mul continuous_qH)))
+        simpa using! (SpecialValuesAux.continuous_varphi₁.mul continuous_qH)))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- The bound defining `Cφ1q`, written as a lemma. -/
 lemma hCφ1q (t : ℝ) (ht : 1 ≤ t) :  -- PORT: dropped `public`
@@ -332,7 +333,7 @@ lemma hCφ1q (t : ℝ) (ht : 1 ≤ t) :  -- PORT: dropped `public`
       (F := fun z : ℍ => Dim24.varphi₁ z * q (z : ℂ))
       (l := (725760 : ℂ) * Complex.I / (π : ℂ))
       (hF := by simpa using (SpecialValuesVarphi₁Limits.tendsto_varphi₁_mul_q))
-      (hcont := by simpa using (SpecialValuesAux.continuous_varphi₁.mul continuous_qH)))) t ht
+      (hcont := by simpa using! (SpecialValuesAux.continuous_varphi₁.mul continuous_qH)))) t ht  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma continuous_varphi₂ : Continuous (Dim24.varphi₂ : ℍ → ℂ) := by
   -- This is a rational combination of holomorphic modular forms; denominators are nonzero on `ℍ`.
@@ -358,7 +359,7 @@ lemma continuous_varphi₂ : Continuous (Dim24.varphi₂ : ℍ → ℂ) := by
         continuous_const.mul (hE4.pow 3)
       have h2 : Continuous fun z : ℍ => (25 : ℂ) * (E₆ z) ^ (2 : ℕ) :=
         continuous_const.mul (hE6.pow 2)
-      simpa [add_assoc] using h1.add h2
+      simpa [add_assoc] using! h1.add h2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hnum : Continuous fun z : ℍ =>
         (-36 : ℂ) * ((-49 : ℂ) * (E₄ z) ^ (3 : ℕ) + (25 : ℂ) * (E₆ z) ^ (2 : ℕ)) :=
       continuous_const.mul hpoly
@@ -369,7 +370,7 @@ lemma continuous_D : Continuous D := by
   have hψ : Continuous (ψI : ℍ → ℂ) :=
     SpherePacking.Dim24.continuous_ψI
   -- linear combination
-  simpa [D, mul_assoc] using
+  simpa [D, mul_assoc] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (continuous_const.mul continuous_varphi₂).add (continuous_const.mul (continuous_const.mul hψ))
 
 /-- A uniform bound for `‖D z * q z‖` on the imaginary axis `t ≥ 1`. -/
@@ -379,7 +380,7 @@ noncomputable def CDq : ℝ :=  -- PORT: dropped `public`
       (F := fun z : ℍ => D z * q (z : ℂ))
       (l := (-((10 : ℂ) / ((117 : ℂ) * π))))
       (hF := by simpa using tendsto_D_mul_q)
-      (hcont := by simpa using (continuous_D.mul continuous_qH)))
+      (hcont := by simpa using! (continuous_D.mul continuous_qH)))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- The bound defining `CDq`, written as a lemma. -/
 lemma hCDq (t : ℝ) (ht : 1 ≤ t) :  -- PORT: dropped `public`
@@ -389,7 +390,7 @@ lemma hCDq (t : ℝ) (ht : 1 ≤ t) :  -- PORT: dropped `public`
       (F := fun z : ℍ => D z * q (z : ℂ))
       (l := (-((10 : ℂ) / ((117 : ℂ) * π))))
       (hF := by simpa using tendsto_D_mul_q)
-      (hcont := by simpa using (continuous_D.mul continuous_qH)))) t ht
+      (hcont := by simpa using! (continuous_D.mul continuous_qH)))) t ht  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- Norm of the modular parameter `q` on the imaginary-axis point `it t`. -/
 lemma norm_q_it (t : ℝ) (ht0 : 0 < t) :  -- PORT: dropped `public`
@@ -401,7 +402,7 @@ lemma norm_q_it (t : ℝ) (ht0 : 0 < t) :  -- PORT: dropped `public`
 lemma norm_varphi_it_le (t : ℝ) (ht : 1 ≤ t) :  -- PORT: dropped `public`
     ‖varphi (it t (lt_of_lt_of_le (by norm_num) ht))‖ ≤ Cφ * Real.exp (-(2 * Real.pi) * t) := by
   have ht0 : 0 < t := lt_of_lt_of_le (by norm_num) ht
-  simpa [Function.resToImagAxis, ResToImagAxis, ht0] using hCφ t ht
+  simpa [Function.resToImagAxis, ResToImagAxis, ht0] using! hCφ t ht  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- Growth bound for `varphi₁ (it t)` for `t ≥ 1`. -/
 lemma norm_varphi₁_it_le (t : ℝ) (ht : 1 ≤ t) :  -- PORT: dropped `public`

@@ -111,7 +111,7 @@ theorem ineq2_lowerBound_of_num {t : ℝ} (ht0 : 0 < t) {L : ℝ}  -- PORT: drop
       mul_le_mul_of_nonneg_right hnum (by positivity)
     have hL' : L ≤ L * (1 / ((Δ (it t ht0)).re ^ (2 : ℕ))) := by
       simpa [mul_one] using (mul_le_mul_of_nonneg_left hinv_ge_one hL)
-    lia
+    exact hL'.trans (hscale.trans_eq (mul_one_div _ _))  -- PORT: was `lia`, which fails (v4.33.1 `grind`)
   simpa [hdiff] using hmul
 
 end SpherePacking.Dim24.Ineq2LeOneTruncAux

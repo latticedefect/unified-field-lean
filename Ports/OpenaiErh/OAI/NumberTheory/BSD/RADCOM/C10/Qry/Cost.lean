@@ -154,7 +154,7 @@ theorem locallyLipschitzOn_F [s.PPLL] (U : Term s P Y)
     simp [Prod.edist_eq]
   rw [locallyLipschitzOn_iff_restrict]
   have h := U.locallyLipschitzOn_rk.restrict.comp hf.locallyLipschitz
-  exact ((t • ContinuousLinearMap.id ℝ ℝ).lipschitzWith.locallyLipschitz.comp h).sub
+  exact ((t • ContinuousLinearMap.id ℝ ℝ).lipschitz.locallyLipschitz.comp h).sub  -- PORT: their `.lipschitzWith`
     ((locallyLipschitzOn_W (pn U ht hr)).restrict.comp hg.locallyLipschitz)
 
 end Term

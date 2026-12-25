@@ -3,7 +3,7 @@ module
 public import OAI.NumberTheory.BSD.RADCOM.Selector.Defs
 public import OAI.NumberTheory.BSD.RADCOM.C11.GVal.Grade
 public import OAI.NumberTheory.BSD.RADCOM.C11.Score.Power
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 /-!
 # T pieces selector
@@ -54,7 +54,7 @@ theorem bin_measurable : Measurable (bin S) :=
 
 @[fun_prop]
 theorem bins_measurable {I : Type} : Measurable (bins (I := I) S) :=
-  Measurable.of_eval fun i => (bin_measurable S).comp (measurable_pi_apply i)
+  measurable_pi_lambda _ fun i => (bin_measurable S).comp (measurable_pi_apply i)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
 
 theorem bin_val {x : GVal} (h : x.t ∈ S) : (x.bin S).val = x.t :=
   TBin.clamp_val _ h

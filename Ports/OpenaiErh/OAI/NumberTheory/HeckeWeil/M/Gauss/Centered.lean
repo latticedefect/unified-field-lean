@@ -38,7 +38,7 @@ lemma Centered.congr (h : Centered P X) (e : X =ᵐ[P] Y) :
 
 lemma Centered.mgf_eq (h : Centered P X) (t : ℝ) :
     mgf X P t = exp (Var[X; P] * t ^ 2 / 2) := by
-  rw [mgf_gaussianReal h.law, zero_mul, zero_add,
+  rw [mgf_gaussianReal h.law.map_eq, zero_mul, zero_add,  -- PORT: their `mgf_gaussianReal h.law`; ours takes the equality of laws
     coe_toNNReal _ (variance_nonneg ..)]
 
 lemma Centered.exp_int (h : Centered P X) (t : ℝ) :

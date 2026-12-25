@@ -195,7 +195,7 @@ lemma permI1Kernel_measurable (w : ℝ²⁴) :  -- PORT: dropped `public`
               cexp ((π : ℂ) * I * ((‖p.1‖ ^ 2 : ℝ) : ℂ) * (z₁line p.2 : ℂ)))
           (univ ×ˢ Ioc (0 : ℝ) 1) :=
       (hvarphi.mul hpow).mul hexp
-    simpa [Φ₁', mul_assoc] using (continuousOn_const.mul hcore)
+    simpa [Φ₁', mul_assoc] using! (continuousOn_const.mul hcore)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hkernel : ContinuousOn (permI1Kernel w) (univ ×ˢ Ioc (0 : ℝ) 1) := by
     -- normalize the definition of `permI1Kernel`
     refine (hphase.mul hΦ).congr ?_

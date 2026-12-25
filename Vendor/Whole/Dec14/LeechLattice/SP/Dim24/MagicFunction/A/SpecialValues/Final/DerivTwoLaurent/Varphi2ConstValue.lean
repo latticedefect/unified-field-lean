@@ -71,18 +71,18 @@ lemma tendsto_C_sub_const_div_q_coeff_two :
     Tendsto (fun z : ℍ => C2 z) atImInfty (𝓝 (-(3265920 : ℂ))) := by
   have hq : Tendsto (fun z : ℍ => q (z : ℂ)) atImInfty (𝓝 (0 : ℂ)) := tendsto_q_atImInfty
   have hA4 : Tendsto A4 atImInfty (𝓝 (240 : ℂ)) := by
-    simpa [A4] using
+    simpa [A4] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (tendsto_E₄_sub_one_div_q :
         Tendsto (fun z : ℍ => (E₄ z - (1 : ℂ)) / q (z : ℂ)) atImInfty (𝓝 (240 : ℂ)))
   have hA6 : Tendsto A6 atImInfty (𝓝 (-(504 : ℂ))) := by
-    simpa [A6] using
+    simpa [A6] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (tendsto_E₆_sub_one_div_q :
         Tendsto (fun z : ℍ => (E₆ z - (1 : ℂ)) / q (z : ℂ)) atImInfty (𝓝 (-(504 : ℂ))))
   have hB4 : Tendsto B4 atImInfty (𝓝 (2160 : ℂ)) := by
-    simpa [B4] using (SpecialValuesVarphi₁Limits.tendsto_E₄_coeff_two :
+    simpa [B4] using! (SpecialValuesVarphi₁Limits.tendsto_E₄_coeff_two :  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       Tendsto (fun z : ℍ => ((E₄ z - (1 : ℂ)) / q (z : ℂ) - (240 : ℂ)) / q (z : ℂ)) atImInfty _)
   have hB6 : Tendsto B6 atImInfty (𝓝 (-(16632 : ℂ))) := by
-    simpa [B6] using (SpecialValuesVarphi₁Limits.tendsto_E₆_coeff_two :
+    simpa [B6] using! (SpecialValuesVarphi₁Limits.tendsto_E₆_coeff_two :  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       Tendsto (fun z : ℍ => ((E₆ z - (1 : ℂ)) / q (z : ℂ) - (-(504 : ℂ))) / q (z : ℂ)) atImInfty _)
   have hlim0 :
       Tendsto
@@ -144,11 +144,11 @@ lemma tendsto_C_sub_const_div_q' :
   have hq2 : Tendsto (fun z : ℍ => (q (z : ℂ)) ^ (2 : ℕ)) atImInfty (𝓝 ((0 : ℂ) ^ (2 : ℕ))) :=
     hq.pow 2
   have hA4 : Tendsto A4 atImInfty (𝓝 (240 : ℂ)) := by
-    simpa [A4] using
+    simpa [A4] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (tendsto_E₄_sub_one_div_q :
         Tendsto (fun z : ℍ => (E₄ z - (1 : ℂ)) / q (z : ℂ)) atImInfty (𝓝 (240 : ℂ)))
   have hA6 : Tendsto A6 atImInfty (𝓝 (-(504 : ℂ))) := by
-    simpa [A6] using
+    simpa [A6] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (tendsto_E₆_sub_one_div_q :
         Tendsto (fun z : ℍ => (E₆ z - (1 : ℂ)) / q (z : ℂ)) atImInfty (𝓝 (-(504 : ℂ))))
   have hlim0 :
@@ -344,7 +344,7 @@ lemma tendsto_varphi₂_sub_c864_div_q_sq_sub_l_div_q :  -- PORT: dropped `publi
   have hC1 : Tendsto C1 atImInfty (𝓝 (-(60480 : ℂ))) := by
     simpa using (tendsto_C_sub_const_div_q' : Tendsto (fun z : ℍ => C1 z) atImInfty _)
   have hZ1 : Tendsto Z1 atImInfty (𝓝 (48 : ℂ)) := by
-    simpa [Z1, Zfun] using (SpecialValuesVarphi₁Limits.tendsto_q_div_Delta_sq_sub_one_div_q :
+    simpa [Z1, Zfun] using! (SpecialValuesVarphi₁Limits.tendsto_q_div_Delta_sq_sub_one_div_q :  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       Tendsto (fun z : ℍ => ((q (z : ℂ) / Δ z) ^ (2 : ℕ) - (1 : ℂ)) / q (z : ℂ)) atImInfty _)
   have hC2 : Tendsto C2 atImInfty (𝓝 (-(3265920 : ℂ))) := tendsto_C_sub_const_div_q_coeff_two
   have hZ2 : Tendsto Z2 atImInfty (𝓝 (1224 : ℂ)) :=

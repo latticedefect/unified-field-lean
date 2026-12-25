@@ -156,7 +156,7 @@ lemma mem_span_v_of_mem_of_p0  -- PORT: dropped `public`
   have hdiff_p0 : (c - x) E.p = 0 := by
     simp [hcp0, hxp0]
   have hdiffC : c - x ∈ C := by
-    simpa [sub_eq_add_neg] using hC.linear.2 c x hcC hxC
+    simpa [sub_eq_add_neg] using! hC.linear.2 c x hcC hxC  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hdiff0 : c - x = 0 := by
     simpa [S] using eraseCoords_eq_zero_of_mem_of_p0 E hdiffC hdiff_p0 hdiff_erase
   have : c = x := sub_eq_zero.mp hdiff0

@@ -56,7 +56,7 @@ lemma continuous_Delta_div_q : Continuous fun z : ℍ => (Δ z) / q (z : ℂ) :=
   have hq_ne : ∀ z : ℍ, q (z : ℂ) ≠ 0 := by
     intro z
     simp [q]
-  simpa [div_eq_mul_inv] using hΔ.mul (Continuous.inv₀ hq hq_ne)
+  simpa [div_eq_mul_inv] using! hΔ.mul (Continuous.inv₀ hq hq_ne)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- There is a uniform `c > 0` such that `c ≤ ‖(Δ/q)(i t)‖` for all `t ≥ 1`. -/
 lemma exists_lower_bound_norm_resToImagAxis_Ici_one :  -- PORT: dropped `public`
@@ -67,8 +67,9 @@ lemma exists_lower_bound_norm_resToImagAxis_Ici_one :  -- PORT: dropped `public`
   have hAxis : Tendsto F.resToImagAxis atTop (𝓝 (1 : ℂ)) :=
     Function.tendsto_resToImagAxis_atImInfty (F := F) (l := (1 : ℂ)) hF
   have hEv :
-      ∀ᶠ t : ℝ in atTop, ‖F.resToImagAxis t - (1 : ℂ)‖ < (1 / 2 : ℝ) :=
-    hAxis.eventually (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < (1 / 2 : ℝ)))
+      ∀ᶠ t : ℝ in atTop, ‖F.resToImagAxis t - (1 : ℂ)‖ < (1 / 2 : ℝ) := by
+    simpa [dist_eq_norm] using  -- PORT: `Metric.ball` is no longer unfolded to the norm form by `exact` (Mathlib 0df444a)
+      hAxis.eventually (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < (1 / 2 : ℝ)))
   rcases (eventually_atTop.1 hEv) with ⟨A0, hA0⟩
   let A : ℝ := max A0 1
   -- Lower bound on `[1,A]` via bounding the inverse norm on the compact interval.
@@ -79,14 +80,14 @@ lemma exists_lower_bound_norm_resToImagAxis_Ici_one :  -- PORT: dropped `public`
     have hcont_on : ContinuousOn F.resToImagAxis (Set.Icc (1 : ℝ) A) :=
       (Function.continuousOn_resToImagAxis_Ici_one_of (F := F) continuous_Delta_div_q).mono
         fun _ ht => ht.1
-    simpa [continuousOn_iff_continuous_restrict] using hcont_on
+    simpa [continuousOn_iff_continuous_restrict] using! hcont_on  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hnonzero : ∀ x : Set.Icc (1 : ℝ) A, F.resToImagAxis (x : ℝ) ≠ 0 := by
     intro x
     have hx0 : (0 : ℝ) < (x : ℝ) := lt_of_lt_of_le (by norm_num) x.property.1
     exact Function.resToImagAxis_ne_zero_of_pos (F := F) hF0 hx0
   let G : Set.Icc (1 : ℝ) A → ℂ := fun x => (F.resToImagAxis (x : ℝ))⁻¹
   have hcont_G : Continuous G := by
-    simpa [G] using (Continuous.inv₀ hcont_comp hnonzero)
+    simpa [G] using! (Continuous.inv₀ hcont_comp hnonzero)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcomp : IsCompact (Set.range G) := isCompact_range hcont_G
   have hbound : Bornology.IsBounded (Set.range G) := hcomp.isBounded
   rcases hbound.subset_closedBall (c := (0 : ℂ)) with ⟨M, hM⟩

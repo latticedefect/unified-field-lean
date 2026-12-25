@@ -107,7 +107,7 @@ lemma dist_anchor (s t : ℝ) :
 lemma lipschitz_shift :
     LipschitzWith (1 + ⟨_, Real.sqrt_nonneg (rate X)⟩)
       (fun p : X × ℝ => shift p.1 p.2) := by
-  refine LipschitzWith.uncurry (f := shift) (fun s => (shift_isometry s).lipschitzWith) ?_
+  refine LipschitzWith.uncurry (f := shift) (fun s => (shift_isometry s).lipschitz) ?_  -- PORT: their `.lipschitzWith`
   exact fun x => .of_dist_le_mul fun s t => by rw [dist_shift_self, Real.dist_eq]; exact le_rfl
 
 @[fun_prop] lemma continuous_shift :

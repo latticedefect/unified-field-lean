@@ -62,7 +62,7 @@ theorem inner_Φ_eq_evalPk24 (k : ℕ) (y : ℝ²⁴) (h : Harmonic.Harm k) :
     ⟪Φ k y, h⟫ = evalPk24 (k := k) (y := y) (h : Fischer.Pk k) := by
   -- This is just `ZonalKernel.inner_Φ_eq_eval`, rewriting the (private) `evalPk` as our public
   -- `evalPk24`.
-  simpa [evalPk24, evalPoly24] using
+  simpa [evalPk24, evalPoly24] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (Uniqueness.BS81.LP.Gegenbauer24.PSD.ZonalKernel.inner_Φ_eq_eval
       (k := k) (y := y) (h := h))
 

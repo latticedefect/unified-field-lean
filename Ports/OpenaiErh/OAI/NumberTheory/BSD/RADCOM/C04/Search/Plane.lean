@@ -73,7 +73,7 @@ lemma Plane.exists_eq [CutAPI.{u}] [ScoreAPI.{u}] (one : total (Obj Y) = 1)
       change _ =ᵐ[μ] {ω | t ≤ ω (G (p x))}
       rw [fix x hx]; exact L.seen_cut (ac hx) _
   let P := μ.map r
-  have : IsProbabilityMeasure P := inferInstanceAs (IsProbabilityMeasure (Measure.map _ _))
+  have : IsProbabilityMeasure P := Measure.isProbabilityMeasure_map mr.aemeasurable  -- PORT: their `inferInstanceAs (IsProbabilityMeasure (Measure.map _ _))`; ours needs measurability
   have mass : ∀ {U s}, Reads G q U s → len U = P.real s := by
     intro U s h
     have a := L.measure_seen (read h).1

@@ -85,7 +85,7 @@ private lemma ineq2_trunc_geOne_eval₂_eq_sum_expected (t : ℝ) :
   have hlen : AppendixA.ineq2_trunc_geOne_coeffs.length = Ineq2GeOneCoeffs.N := by
     decide
   simpa [ineq2_trunc_geOne, AppendixA.ineq2_trunc_geOne, hlen,
-    Ineq2GeOneCoeffs.ineq2_trunc_geOne_coeffs_eq_expected] using
+    Ineq2GeOneCoeffs.ineq2_trunc_geOne_coeffs_eq_expected] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (AppendixA.eval₂_polyOfCoeffs_eq_sum_range_getD
       (l := AppendixA.ineq2_trunc_geOne_coeffs) (x := r t))
 

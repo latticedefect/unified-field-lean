@@ -108,7 +108,7 @@ lemma differentiableAt_intervalIntegral_mul_expU
   have hcontExpU (u : ℂ) : Continuous fun w : ℂ => expU u w := by
     have hlin : Continuous fun w : ℂ => ((Real.pi : ℂ) * Complex.I * u) * w :=
       continuous_const.mul continuous_id
-    simpa [expU, mul_assoc, mul_left_comm, mul_comm] using Complex.continuous_exp.comp hlin
+    simpa [expU, mul_assoc, mul_left_comm, mul_comm] using! Complex.continuous_exp.comp hlin  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- `IntervalIntegrable (F u0)` on `0..1`.
   have hF_int : IntervalIntegrable (F u0) volume (0 : ℝ) 1 := by
     -- Reduce to `IntegrableOn` on `Ioc 0 1` (since `0 ≤ 1`).
@@ -123,7 +123,7 @@ lemma differentiableAt_intervalIntegral_mul_expU
           AEStronglyMeasurable (fun t : ℝ => expU u0 (z t))
             (volume.restrict (Set.Ioc (0 : ℝ) 1)) :=
         (hcontExpU u0).comp_aestronglyMeasurable hz'
-      simpa [F] using hbase'.mul hexp
+      simpa [F] using! hbase'.mul hexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hbound :
         ∀ᵐ t ∂(volume.restrict (Set.Ioc (0 : ℝ) 1)),
           ‖F u0 t‖ ≤ Cbase * Real.exp (Real.pi * (‖u0‖ * Cz)) := by
@@ -153,24 +153,24 @@ lemma differentiableAt_intervalIntegral_mul_expU
     have hexp :
         AEStronglyMeasurable (fun t : ℝ => expU u (z t)) (volume.restrict (Ι (0 : ℝ) 1)) :=
       (hcontExpU u).comp_aestronglyMeasurable hz_meas
-    simpa [F] using hbase_meas.mul hexp
+    simpa [F] using! hbase_meas.mul hexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hF'_meas : AEStronglyMeasurable (F' u0) (volume.restrict (Ι (0 : ℝ) 1)) := by
     have hexp :
         AEStronglyMeasurable (fun t : ℝ => expU u0 (z t)) (volume.restrict (Ι (0 : ℝ) 1)) :=
       (hcontExpU u0).comp_aestronglyMeasurable hz_meas
     have hfac : AEStronglyMeasurable (fun t : ℝ => (Real.pi * Complex.I * z t : ℂ))
         (volume.restrict (Ι (0 : ℝ) 1)) := by
-      simpa [mul_assoc] using
+      simpa [mul_assoc] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         (aestronglyMeasurable_const.mul (aestronglyMeasurable_const.mul hz_meas))
     have hmul1 :
         AEStronglyMeasurable (fun t : ℝ => (Real.pi * Complex.I * z t : ℂ) * expU u0 (z t))
           (volume.restrict (Ι (0 : ℝ) 1)) := hfac.mul hexp
-    simpa [F', mul_assoc] using hbase_meas.mul hmul1
+    simpa [F', mul_assoc] using! hbase_meas.mul hmul1  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- Dominating bound for `F'` on a neighborhood: a constant works on a finite interval.
   let bound : ℝ → ℝ :=
     fun _t => Cbase * (Real.pi * Cz) * Real.exp (Real.pi * ((‖u0‖ + 1) * Cz))
   have bound_int : IntervalIntegrable bound volume (0 : ℝ) 1 :=
-    IntervalIntegrable.symm intervalIntegral.intervalIntegrable_const
+    IntervalIntegrable.symm intervalIntegrable_const  -- PORT: `intervalIntegral.intervalIntegrable_const` -> `intervalIntegrable_const` (root namespace in Mathlib 0df444a)
   have h_bound :
       ∀ᵐ t ∂volume, t ∈ Ι (0 : ℝ) 1 →
         ∀ u ∈ Metric.ball u0 (1 : ℝ), ‖F' u t‖ ≤ bound t := by

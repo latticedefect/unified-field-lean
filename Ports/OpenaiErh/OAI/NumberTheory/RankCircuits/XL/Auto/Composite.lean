@@ -31,8 +31,7 @@ def alg : Subalgebra ℤ (Module.End ℤ X) :=
 instance : IsMulCommutative (alg X) := by
   unfold alg
   apply Algebra.isMulCommutative_adjoin
-  rintro _ ⟨p,rfl⟩ _ ⟨q,rfl⟩
-  intro _
+  rintro _ ⟨p,rfl⟩ _ ⟨q,rfl⟩  -- PORT: their `intro _` follows; our lemma has no `≠` hypothesis
   show (HecL p ℤ : Module.End ℤ X) * HecL q ℤ = HecL q ℤ * HecL p ℤ
   apply LinearMap.ext
   intro x

@@ -156,7 +156,7 @@ private lemma wiggle_fix {x : Path E} (h : shade x = 0) : wiggle x = x := by
   have hr : red x = 0 := by
     by_contra ne
     have hh := shade_eq_zero.mp h
-    rw [PowerSeries.order_zero_of_isUnit (red_ne_zero.mp ne)] at hh
+    rw [PowerSeries.order_zero_of_unit (red_ne_zero.mp ne)] at hh  -- PORT: their `order_zero_of_isUnit`
     simp at hh
   simp [wiggle_def, hr]
 

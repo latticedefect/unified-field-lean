@@ -764,35 +764,14 @@ lemma gPoly_recurrence (n : ℕ) :
           simpa using (Finset.sum_range_succ (f := fun j => f j) (n := m))
         grind only
       -- Use `hrecB` to replace the combined `recB` boundary+sum, keeping the rest fixed.
-      let A : ℝ := t ^ 2 * t ^ (m * 2) * recA (m * 2) * gCoeff (1 + m * 2) 0
-      let SA : ℝ :=
-        ∑ x ∈ range m, t ^ (2 + m * 2 - (2 + x * 2)) * recA (m * 2) * gCoeff (1 + m * 2) (1 + x)
-      let B0 : ℝ := recB (m * 2) * gCoeff (m * 2) m
-      let SB : ℝ :=
-        ∑ x ∈ range m, t ^ (2 + m * 2 - (2 + x * 2)) * recB (m * 2) * gCoeff (m * 2) x
-      let B0' : ℝ := t ^ (m * 2) * recB (m * 2) * gCoeff (m * 2) 0
-      let SB' : ℝ :=
-        ∑ x ∈ range m, t ^ (m * 2 - (2 + x * 2)) * recB (m * 2) * gCoeff (m * 2) (1 + x)
-      let common : ℝ := A + SA
-      have hlhs : A - B0 + (SA - SB) = common - (B0 + SB) := by
-        dsimp [common, A, SA, B0, SB]
-        ring_nf
-      have hrhs : A - B0' + (SA - SB') = common - (B0' + SB') := by
-        dsimp [common, A, SA, B0', SB']
-        ring_nf
-      have hmid : common - (B0 + SB) = common - (B0' + SB') := by
-        simpa [B0, SB, B0', SB'] using congrArg (fun z : ℝ => common - z) hrecB
-      calc
-        A - B0 + (SA - SB) = common - (B0 + SB) := hlhs
-        _ = common - (B0' + SB') := hmid
-        _ = A - B0' + (SA - SB') := by
-          simpa [common] using hrhs.symm
+      linear_combination -hrecB  -- PORT: `ring_nf` (v4.33.1) leaves `A - B0 + SA - SB`, not `A - B0 + (SA - SB)`, so the
+        -- PORT: `let`/`calc` steps of the original no longer match the goal; the same step is `-hrecB` in `linear_combination`
   | inr hn =>
       rcases hn with ⟨m, rfl⟩
       simpa using (gPoly_recurrence_odd_eval (m := m) (t := t))
 
 theorem gPoly_eq_gegenbauer (k : ℕ) : gPoly k = gegenbauer lam k := by
-  refine Nat.twoStepInduction (P := fun n => gPoly n = gegenbauer lam n) ?_ ?_ ?_ k
+  refine Nat.twoStepInduction (motive := fun n => gPoly n = gegenbauer lam n) ?_ ?_ ?_ k  -- PORT: `P` -> `motive` (Mathlib rename)
   · simp [gPoly_zero, gegenbauer]
   · simp [gPoly_one, gegenbauer, lam, mul_assoc]
   · intro n hn hn1

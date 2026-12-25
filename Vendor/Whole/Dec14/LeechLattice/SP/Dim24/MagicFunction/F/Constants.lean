@@ -76,7 +76,7 @@ theorem scaledF_ratio_toNNReal :  -- PORT: dropped `public`
         𝓕 (⇑scaledF) (0 : ℝ²⁴) =
           (abs (LinearMap.det (A : ℝ²⁴ →ₗ[ℝ] ℝ²⁴)))⁻¹ • 𝓕 (⇑f) (0 : ℝ²⁴) := by
       simpa [hscaledFunA] using (by
-        simpa using h)
+        simpa using! h)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     -- Now use `𝓕 f 0 = 1` and compute the determinant.
     calc
       𝓕 (⇑scaledF) (0 : ℝ²⁴) =

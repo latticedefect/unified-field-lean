@@ -55,8 +55,8 @@ theorem ineq2_lowerBound_of_num {t : ℝ} (ht0 : 0 < t) {L : ℝ}  -- PORT: drop
         (varphi_num (it t ht0) - (432 / (Real.pi ^ 2) : ℂ) * psiS_num (it t ht0)).re / d := by
     simpa [d] using (ineq2_num_it_re_eq (t := t) (ht0 := ht0))
   have : L ≤
-      (varphi_num (it t ht0) - (432 / (Real.pi ^ 2) : ℂ) * psiS_num (it t ht0)).re / d := by
-    lia
+      (varphi_num (it t ht0) - (432 / (Real.pi ^ 2) : ℂ) * psiS_num (it t ht0)).re / d :=
+    hL'.trans (hnum'.trans_eq (mul_one_div _ _))  -- PORT: was `by lia`, which fails (v4.33.1 `grind`)
   simpa [hdiv] using this
 
 end SpherePacking.Dim24

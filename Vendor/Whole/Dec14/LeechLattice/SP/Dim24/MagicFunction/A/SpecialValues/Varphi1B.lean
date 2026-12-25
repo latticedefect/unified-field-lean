@@ -363,7 +363,7 @@ lemma hasDerivAt_tprod_one_sub_pow_succ_pow_24_zero :
     hasDerivAt_tprod_one_sub_pow_succ_zero
   have hf0 : (∏' n : ℕ, (1 - (0 : ℂ) ^ (n + 1))) = (1 : ℂ) := by simp
   -- Differentiate `y ↦ f(y)^24`.
-  simpa [hf0, mul_assoc] using (hf.pow 24)
+  simpa [hf0, mul_assoc] using! (hf.pow 24)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- First coefficient of `Δ / q`: `((Δ/q - 1)/q) → -24` as `z → i∞`. -/
 lemma tendsto_Delta_div_q_sub_one_div_q :  -- PORT: dropped `public`

@@ -120,7 +120,7 @@ lemma coeffDeltaHatSqZ_eq_getD (n : ℕ) (hn : n < BleadingCoeffs.QN) :
           simp [hdeltaHat j hjlt, hdeltaHat (n - j) hsublt]))
       simpa [coeffDeltaHatSqZ, mulFunZ] using this
     -- Convert `coeffZV` to `getD` and fold back the `let`-definitions.
-    simpa [coeffZV, deltaHatSqCoeffsZ_computed, e4, e6, e4Sq, e4Cube, e6Sq, deltaHat] using hmul'
+    simpa [coeffZV, deltaHatSqCoeffsZ_computed, e4, e6, e4Sq, e4Cube, e6Sq, deltaHat] using! hmul'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   simpa using hcomp.symm.trans htab
 
 lemma coeffDeltaHatSqZ_eq_getD_fin (i : Fin BleadingCoeffs.QN) :

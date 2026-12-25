@@ -145,7 +145,7 @@ lemma integrableOn_ψT'_vertical_left_mul_expU (u : ℝ) (hu : 4 < u) :  -- PORT
   -- Finite part `(1, A]` by continuity on `[1, A]`.
   let γ : ℝ → ℂ := fun t : ℝ => (t : ℂ) * Complex.I
   have hγcont : Continuous γ := by
-    simpa [γ] using (Complex.continuous_ofReal.mul continuous_const)
+    simpa [γ] using! (Complex.continuous_ofReal.mul continuous_const)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hmapIcc : Set.MapsTo γ (Set.Icc (1 : ℝ) A) (Set.uIcc (0 : ℝ) 1 ×ℂ Set.Ici (1 : ℝ)) := by
     intro t ht
     have ht1 : (1 : ℝ) ≤ t := ht.1
@@ -181,7 +181,7 @@ lemma integrableOn_ψT'_vertical_left_mul_expU (u : ℝ) (hu : 4 < u) :  -- PORT
   have hg : IntegrableOn (fun t : ℝ => g t) (Set.Ioi A) volume := by
     have hexp : IntegrableOn (fun t : ℝ => Real.exp (-b * t)) (Set.Ioi A) volume :=
       exp_neg_integrableOn_Ioi A hb
-    simpa [g, mul_assoc] using (hexp.const_mul Cψ)
+    simpa [g, mul_assoc] using! (hexp.const_mul Cψ)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hf_meas :
       AEStronglyMeasurable
         (fun t : ℝ => ψT' (γ t) * expU u (γ t))

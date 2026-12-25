@@ -208,7 +208,7 @@ lemma domainTwoMinusFour_isPreconnected : IsPreconnected domainTwoMinusFour := b
   have hpre : IsPreconnected LaplaceDomains.domainPosNeTwo :=
     LaplaceDomains.domainPosNeTwo_isPreconnected
   have hcont : Continuous fun z : ℂ => z + (2 : ℂ) := by
-    simpa using (continuous_id.add continuous_const)
+    simpa using! (continuous_id.add continuous_const)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have himage :
       (fun z : ℂ => z + (2 : ℂ)) '' LaplaceDomains.domainPosNeTwo = domainTwoMinusFour := by
     ext z
@@ -216,7 +216,7 @@ lemma domainTwoMinusFour_isPreconnected : IsPreconnected domainTwoMinusFour := b
     · rintro ⟨w, hw, rfl⟩
       refine ⟨?_, ?_⟩
       · -- `2 < (w+2).re`.
-        have hwRe : 0 < w.re := by simpa [LaplaceDomains.domainPosNeTwo] using hw.1
+        have hwRe : 0 < w.re := by simpa [LaplaceDomains.domainPosNeTwo] using! hw.1  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         have : 2 < (w + (2 : ℂ)).re := by
           -- `w.re + 2 > 2` since `w.re > 0`.
           simpa [Complex.add_re] using (lt_add_of_pos_left 2 hwRe)
@@ -322,7 +322,7 @@ lemma aestronglyMeasurable_avaluesRemainderIntegrandC (u : ℂ) :
     have hvarphi : Continuous (varphi : ℍ → ℂ) := varphi_holo'.continuous
     have hio : Continuous fun p : s => (iOverT p.1 ( p.2) : ℍ) := by
       -- This is `continuous_iOverT_pos` with a definitional identification of the domain.
-      simpa [s] using (continuous_iOverT_pos :
+      simpa [s] using! (continuous_iOverT_pos :  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         Continuous fun p : {t : ℝ // 0 < t} => (iOverT p.1 p.2 : ℍ))
     have ht10 : Continuous fun p : s => ((p.1 : ℝ) : ℂ) ^ (10 : ℕ) := by fun_prop
     have hpp : Continuous fun p : s => pPaper (p.1 : ℝ) := hpPaper.comp continuous_subtype_val
@@ -331,10 +331,10 @@ lemma aestronglyMeasurable_avaluesRemainderIntegrandC (u : ℂ) :
       fun_prop
     have hterm : Continuous fun p : s =>
         ((p.1 : ℝ) : ℂ) ^ (10 : ℕ) * varphi (iOverT p.1 ( p.2)) := by
-      simpa [mul_assoc] using ht10.mul (hvarphi.comp hio)
+      simpa [mul_assoc] using! ht10.mul (hvarphi.comp hio)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hsub : Continuous fun p : s =>
         ((p.1 : ℝ) : ℂ) ^ (10 : ℕ) * varphi (iOverT p.1 ( p.2)) - pPaper p.1 := by
-      simpa [sub_eq_add_neg] using hterm.add (continuous_neg.comp hpp)
+      simpa [sub_eq_add_neg] using! hterm.add (continuous_neg.comp hpp)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     exact Continuous.fun_mul hsub hexp
   have hf : Measurable f := hf_cont.measurable
   have hg : Measurable (fun _t : (sᶜ : Set ℝ) => (0 : ℂ)) := measurable_const
@@ -347,7 +347,7 @@ lemma aestronglyMeasurable_avaluesRemainderIntegrandC (u : ℂ) :
       MeasureTheory.AEStronglyMeasurable (fun t : ℝ => if ht : t ∈ s then f ⟨t, ht⟩ else (0 : ℂ))
         (MeasureTheory.volume.restrict s) :=
     hmeas.aestronglyMeasurable
-  simpa [hEq, s] using hAES
+  simpa [hEq, s] using! hAES  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma exists_bound_diff_Ioc_zero_one :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -445,7 +445,7 @@ lemma analyticOnNhd_avaluesRemainderIntegralC_domainTwo :
       grind only
     have hre_lower : ∀ u ∈ Metric.ball u0 ε, m < u.re := by
       intro u hu
-      have hnorm : ‖u - u0‖ < ε := by simpa [Metric.mem_ball] using hu
+      have hnorm : ‖u - u0‖ < ε := by simpa [Metric.mem_ball, dist_eq_norm] using hu  -- PORT: `dist_eq_norm` added (Mathlib 0df444a)
       have hle : |u.re - u0.re| ≤ ‖u - u0‖ := by
         simpa [Complex.sub_re] using (Complex.abs_re_le_norm (u - u0))
       have hlt : |u.re - u0.re| < ε := lt_of_le_of_lt hle hnorm
@@ -643,7 +643,7 @@ lemma analyticOnNhd_avaluesRemainderIntegralC_domainTwo :
         funext t
         dsimp [bound', diffBound]
         ring
-      have hbound'_int : Integrable bound' μ := by simpa [hEq] using h0.add h1
+      have hbound'_int : Integrable bound' μ := by simpa [hEq] using! h0.add h1  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       exact (hbound'_int.congr hboundEq.symm)
     have hbound :
         ∀ᵐ t : ℝ ∂μ, ∀ u ∈ Metric.ball u0 ε, ‖avaluesRemainderIntegrandCDeriv u t‖ ≤ bound t := by
@@ -689,7 +689,8 @@ lemma analyticOnNhd_avaluesRemainderIntegralC_domainTwo :
           -- `0 ≤ diffBound t * exp(...)`.
           exact mul_nonneg hdiffBound_nonneg (by positivity)
         -- Rearrange the RHS.
-        lia
+        rw [hnorm]  -- PORT: was `lia` (v4.33.1 `grind` fails)
+        exact hmul.trans_eq (mul_comm _ _)  -- PORT: as above
       have hbnd : Real.pi * |t| * (diffBound t * Real.exp (-Real.pi * m * t)) = bound t := by
         dsimp [bound]
         ring
@@ -742,7 +743,7 @@ lemma analyticOnNhd_coeffExpC : AnalyticOnNhd ℂ coeffExpC univ := by
     fun_prop
   -- `fun_prop` proves analyticity of each term; assemble them in the exact parenthesization
   -- matching `coeffExpC`.
-  simpa [coeffExpC] using ((h₁.add h₂).sub h₃)
+  simpa [coeffExpC] using! ((h₁.add h₂).sub h₃)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma analyticOnNhd_coeffExpC_domainTwoMinusFour :
     AnalyticOnNhd ℂ coeffExpC domainTwoMinusFour := by
@@ -821,7 +822,7 @@ lemma analyticOnNhd_pTildeProfileC_domainTwoMinusFour :
           + ((-223140096 : ℂ) / ((π : ℂ) ^ (3 : ℕ))) / u)
         domainTwoMinusFour :=
     ((((hterm1.add hterm2).add hterm3).add hterm4).add hterm5)
-  simpa [pTildeProfileC] using hsum
+  simpa [pTildeProfileC] using! hsum  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma analyticOnNhd_aProfileRhsC_domainTwoMinusFour :
     AnalyticOnNhd ℂ aProfileRhsC domainTwoMinusFour := by

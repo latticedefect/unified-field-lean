@@ -3,7 +3,7 @@ public import OAI.NumberTheory.BSD.RADCOM.C08.Split.Correct
 import OAI.NumberTheory.BSD.RADCOM.C08.Split.PairVenue
 import OAI.NumberTheory.BSD.RADCOM.C08.Split.Arena
 import OAI.NumberTheory.BSD.RADCOM.C08.Split.Good
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 /-!
 # Synchronization
@@ -65,7 +65,7 @@ private theorem coord_joint (ht : Test T) (i : ℕ × ℕ) :
 
 omit [MetricSpace K] [CompactSpace K] [BorelSpace K] in
 private theorem meas_shift (p q) : Measurable (shift (K := K) p q) :=
-  Measurable.of_eval fun _ => measurable_pi_apply _
+  measurable_pi_lambda _ fun _ => measurable_pi_apply _  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
 
 private theorem equiv (ht : Test T) (p q : Equiv.Perm ℕ) :
     (A.motion p q).RelLab (A.joint T) ((A.joint T).map (shift p q)) := by

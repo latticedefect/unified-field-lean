@@ -67,8 +67,8 @@ lemma coeffVarphiNum_first50 :
       simpa using (List.getElem_ofFn (f := fun i : Fin 50 => coeffVarphiNum i.1) (i := n) hn1)
     have hrhs :
         (List.map (fun z : ℤ => (z : ℚ)) coeffVarphiNumListZV)[n] =
-          ((coeffVarphiNumListZV[n]) : ℚ) := by
-      simp [List.getElem_map]
+          ((coeffVarphiNumListZV[n]) : ℚ) :=
+      List.getElem_map _  -- PORT: was `by simp [List.getElem_map]`; the goal's index proof is `hn`, so `simp` cannot rewrite
     have hcast : (coeffVarphiNum n) = (coeffVarphiNumZV n : ℚ) := coeffVarphiNum_eq_cast n
     have hZ : coeffVarphiNumZV n = coeffVarphiNumListZV[n] := by
       have hnlen : n < coeffVarphiNumListZV.length := by simpa [hlenL, NVarphi] using hn

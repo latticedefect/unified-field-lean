@@ -35,7 +35,7 @@ theorem mem_graph : z ∈ f.graph ↔ z ∈ (f.src ⊞ f.tgt).full ∧
   change (∃ x ∈ f.src.full, f.src.id.pair f x = z) ↔ _
   constructor
   · rintro ⟨x, _, rfl⟩
-    simp [pair_apply]
+    rw [pair_apply]; simp; rfl  -- PORT: their `simp [pair_apply]`; our simp leaves `f.src.id.src = f.src`, true by `rfl`
   · rintro ⟨hz, he⟩
     refine ⟨_, fst_mem _ f.tgt z, ?_⟩
     rw [pair_apply, he, tgt_id, zip_id_left, unzip hz]

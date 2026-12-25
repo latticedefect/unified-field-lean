@@ -2,7 +2,7 @@ module
 public import OAI.NumberTheory.HeckeWeil.T.Cloud.Support
 public import OAI.NumberTheory.HeckeWeil.T.Volume.Law
 public import OAI.NumberTheory.HeckeWeil.T.System
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 /-!
 # Linear laws from Radon measures
@@ -105,7 +105,7 @@ variable {C : Tariff K}
 lemma Price.Cyl.measurable {f : Price E C → ℝ} (h : Price.Cyl f) : Measurable f := by
   apply Measurable.mono h _ le_rfl
   have co : Continuous (Price.coords (E := E) (C := C)) := continuous_induced_dom
-  exact Measurable.comap_le (Measurable.of_eval
+  exact Measurable.comap_le (measurable_pi_lambda _  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
     (fun i => ((continuous_apply i).comp co).measurable))
 
 namespace Law

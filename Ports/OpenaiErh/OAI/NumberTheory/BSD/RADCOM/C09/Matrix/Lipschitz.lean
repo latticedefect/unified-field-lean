@@ -74,8 +74,8 @@ lemma locallyLipschitz_spreadVol (B : Edges K Packet) :
     rw [S.center_repeat B D f (by simp [f])]
     exact (inv_mul_cancel_left₀ (show c ≠ 0 by unfold c; positivity) _).symm
   rw [e]
-  exact scale.lipschitzWith.locallyLipschitz.comp
-    ((S.locallyLipschitz_center _).comp L.lipschitzWith.locallyLipschitz)
+  exact scale.lipschitz.locallyLipschitz.comp  -- PORT: their `.lipschitzWith`
+    ((S.locallyLipschitz_center _).comp L.lipschitz.locallyLipschitz)  -- PORT: their `.lipschitzWith`
 
 end Sky
 

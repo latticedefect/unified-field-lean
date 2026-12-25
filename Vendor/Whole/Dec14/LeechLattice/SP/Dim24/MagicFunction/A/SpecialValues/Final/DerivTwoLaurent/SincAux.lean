@@ -36,7 +36,7 @@ def sincSq (u : ℝ) : ℝ := (Real.sinc (sincArg u)) ^ (2 : ℕ)  -- PORT: drop
 
 /-- Continuity of `sincArg` at the expansion point `u = 2`. -/
 lemma continuousAt_sincArg_two : ContinuousAt sincArg (2 : ℝ) := by
-  simpa [sincArg] using
+  simpa [sincArg] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (by
       fun_prop : ContinuousAt (fun u : ℝ => Real.pi * (u - 2) / 2) (2 : ℝ))
 
@@ -46,7 +46,7 @@ lemma continuousAt_sincSq_two : ContinuousAt sincSq (2 : ℝ) := by
   have hsinc : ContinuousAt (fun u : ℝ => Real.sinc (sincArg u)) (2 : ℝ) := by
     unfold sincArg
     fun_prop
-  simpa using hsinc.pow 2
+  simpa using! hsinc.pow 2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-- Continuity of the inverse of `sincSq` at `u = 2`. -/
 lemma continuousAt_inv_sincSq_two : ContinuousAt (fun u : ℝ => (sincSq u)⁻¹) (2 : ℝ) := by

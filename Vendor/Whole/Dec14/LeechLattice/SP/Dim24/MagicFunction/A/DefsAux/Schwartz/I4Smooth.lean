@@ -107,7 +107,8 @@ private lemma continuous_h_explicit : Continuous h := by
           -(varphi' ((-1 : ℂ) / (z₄' t - 1)) * (z₄' t - 1) ^ (10 : ℕ))) = h := by
     funext t
     simp [h]
-  simpa [hEq] using (hvarphi'.mul hpow).neg
+  rw [← hEq]  -- PORT: was `simpa [hEq] using (hvarphi'.mul hpow).neg`; v4.33.1 `simp` rewrites the term to a product of functions
+  exact (hvarphi'.mul hpow).neg  -- PORT: as above
 
 private lemma continuous_coeff : Continuous coeff :=
   continuous_const.mul continuous_z₄'

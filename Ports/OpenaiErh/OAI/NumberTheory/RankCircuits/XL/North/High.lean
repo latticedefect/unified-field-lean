@@ -47,4 +47,4 @@ lemma climb_i (g : GLoc p) (x : QL p) : climb p g (i p x) = i p (g x) :=
   Completion.mapRingHom_coe (isom p g).continuous x
 
 lemma climb_isometry (g : GLoc p) : Isometry (climb p g) :=
-  Completion.isometry_mapRingHom (isom p g)
+  (isom p g).isometry_mapRingHom  -- PORT: their `Completion.isometry_mapRingHom (isom p g)`

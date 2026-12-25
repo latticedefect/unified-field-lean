@@ -1,7 +1,7 @@
 import Mathlib
 import Vendor.Whole.Dec24.PlaneJoins.PlaneForms
 import Vendor.Whole.Nov17.YmGapNewer.LadderGap
-import Vendor.Whole.Nov17.YmGapNewer.TraceConcentration
+import Vendor.Nov15.TraceConcentration
 import Vendor.Nov03.TriangleFamily
 import Vendor.Nov02.TriangleGroups
 import Vendor.Nov01.Octavians

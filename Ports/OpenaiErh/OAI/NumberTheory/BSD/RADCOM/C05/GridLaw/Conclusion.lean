@@ -140,7 +140,7 @@ theorem subseq {f : ℕ → X → ℝ} (hi : ∀ i, Integrable (f i) μ) (hn : �
   rw [← ENNReal.ofReal_zero]
   refine (ENNReal.tendsto_ofReal h).congr fun i ↦ ?_
   rw [avg_eq (hi i), ofReal_integral_eq_lintegral_ofReal (hi i) (Eventually.of_forall (hn i)),
-    sub_zero, eLpNorm_one_eq_lintegral_enorm (hi i).aestronglyMeasurable]
+    sub_zero, eLpNorm_one_eq_lintegral_enorm]  -- PORT: our `eLpNorm_one_eq_lintegral_enorm` takes no argument; theirs `(hi i).aestronglyMeasurable`
   simp only [← ofReal_norm, Real.norm_of_nonneg (hn i _)]
 
 theorem Comparison.cofinal (D : Comparison k s 0 μ ν g h δ)

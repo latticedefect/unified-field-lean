@@ -107,7 +107,7 @@ lemma U_lipschitz : ∃ K, LipschitzWith K (h.U x n).fd := by
   have eq := funext (fun P ↦ (he P).2)
   rw [eq]
   exact ⟨_, ((lip_pair (indic X)).comp c.embed_rep.toPush.lipschitz_pushF).sub
-    ((ContinuousLinearMap.lsmul ℝ ℝ (z : ℝ)).lipschitzWith.comp (lip_pair (indic ⊤)))⟩
+    ((ContinuousLinearMap.lsmul ℝ ℝ (z : ℝ)).lipschitz.comp (lip_pair (indic ⊤)))⟩  -- PORT: their `.lipschitzWith`
 
 include h
 

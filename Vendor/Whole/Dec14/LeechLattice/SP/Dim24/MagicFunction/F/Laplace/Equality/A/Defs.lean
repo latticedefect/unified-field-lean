@@ -147,7 +147,7 @@ lemma integrableOn_gV_Ioc (u : ℝ) (hu0 : 0 ≤ u) :  -- PORT: dropped `public`
       have hpow : Continuous fun t : ℝ => ((t : ℂ) ^ (10 : ℕ)) := by fun_prop
       have hexp : Continuous fun t : ℝ => (Real.exp (-Real.pi * u * t) : ℂ) := by fun_prop
       -- product of continuous-on factors
-      simpa [h1, mul_assoc] using (hpow.continuousOn.mul (hres.mul hexp.continuousOn))
+      simpa [h1, mul_assoc] using! (hpow.continuousOn.mul (hres.mul hexp.continuousOn))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     refine h1_cont.congr ?_
     intro t ht
     have ht0 : 0 < t := ht.1

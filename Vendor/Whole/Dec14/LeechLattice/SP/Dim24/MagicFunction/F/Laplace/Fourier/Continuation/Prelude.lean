@@ -151,7 +151,7 @@ lemma analyticOnNhd_fhatProfileC :  -- PORT: dropped `public`
         SpherePacking.rightHalfPlane :=
     analyticOnNhd_const
   -- Multiply by constants and add.
-  simpa [fhatProfileC, mul_assoc, add_assoc] using (hc1.mul ha).add (hc2.mul hb)
+  simpa [fhatProfileC, mul_assoc, add_assoc] using! (hc1.mul ha).add (hc2.mul hb)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-! #### Analyticity of the Laplace integral on `Re u > 2` -/
 

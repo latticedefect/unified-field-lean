@@ -111,7 +111,7 @@ abbrev qParamPowInvMulThetaTerm (n : ℕ) (z : L) : C(ℝ, ℂ) :=  -- PORT: dro
         hcont_pow.inv₀ hne_pow
       have hcont_theta : Continuous fun u : ℝ => thetaTerm L ((u : ℂ) + Complex.I) z :=
         continuous_thetaTerm_add_I (L := L) z
-      simpa [mul_assoc] using hcont_inv.mul hcont_theta)
+      simpa [mul_assoc] using! hcont_inv.mul hcont_theta)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 omit [DiscreteTopology L] [IsZLattice ℝ L] in
 /-- Evaluation lemma for `qParamPowInvMulThetaTerm`. -/
@@ -466,7 +466,7 @@ lemma qExpansion_coeff_one_thetaSeries_of_rootless  -- PORT: dropped `public`
 lemma qExpansion_coeff_one_smul_Delta (c : ℂ) :  -- PORT: dropped `public`
     (qExpansion 1 (c • Delta)).coeff 1 = c := by
   have hqs : qExpansion 1 (c • Delta) = c • qExpansion 1 Delta := by
-    simpa using qExpansion_smul (Γ := Γ(1)) (h := (1 : ℝ)) (k := (12 : ℤ))
+    simpa using ModularForm.qExpansion_smul (Γ := Γ(1)) (h := (1 : ℝ)) (k := (12 : ℤ))  -- PORT: the modular-form `qExpansion_*` moved to `ModularForm` (Mathlib 0df444a)
       (by norm_num) (by simp [CongruenceSubgroup.strictPeriods_Gamma]) c Delta
   have hqs1 := congrArg (fun F : PowerSeries ℂ => F.coeff 1) hqs
   simpa [Delta_q_one_term] using hqs1
@@ -492,12 +492,13 @@ lemma modularForm_eq_zero_of_qExpansion_coeff_zero_eq_zero_of_qExpansion_coeff_o
     (IsCuspForm_iff_coeffZero_eq_zero (k := (12 : ℤ)) g).2 hg0
   let gCF : CuspForm Γ(1) (12 : ℤ) := IsCuspForm_to_CuspForm Γ(1) (12 : ℤ) g hgCusp
   have hgCF_coe : (gCF : ℍ → ℂ) = g := by
-    simpa [gCF] using CuspForm_to_ModularForm_Fun_coe Γ(1) (12 : ℤ) g hgCusp
+    exact CuspForm_to_ModularForm_Fun_coe Γ(1) (12 : ℤ) g hgCusp  -- PORT: was `simpa [gCF] using ...`, whose `simp` turns the term into `True`
   have hr : Module.finrank ℂ (CuspForm Γ(1) (12 : ℤ)) = 1 := by
     have e := CuspForms_iso_Modforms (12 : ℤ)
     apply Module.finrank_eq_of_rank_eq
     rw [LinearEquiv.rank_eq e]
-    simpa using ModularForm.levelOne_weight_zero_rank_one
+    convert ModularForm.levelOne_weight_zero_rank_one using 4 <;>  -- PORT: was `simpa using ...`; Mathlib 0df444a states it
+      first | (norm_num; done) | rw [CongruenceSubgroup.Gamma_one_top, MonoidHom.range_eq_map]  -- PORT: for `(mapGL ℝ).range`
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' Delta Delta_ne_zero).1 hr gCF
   have hc0 : c = 0 := by
     have hqg : qExpansion 1 gCF = qExpansion 1 g := qExpansion_ext2 gCF g hgCF_coe

@@ -73,7 +73,7 @@ lemma exists_bound_norm_varphi'_comp_Icc
     simpa [s] using him
   have hw' : Continuous fun t : s => w (t : ℝ) := by
     -- `ContinuousOn` on `s` is equivalent to continuity of the restriction to the subtype.
-    simpa [s] using (continuousOn_iff_continuous_restrict.1 (by simpa [s] using hw))
+    simpa [s] using! (continuousOn_iff_continuous_restrict.1 (by simpa [s] using hw))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   let g : s → ℍ := fun t =>
     (⟨w (t : ℝ), him' (t : ℝ) t.property⟩ : ℍ)
   have hg : Continuous g := by
@@ -234,7 +234,7 @@ lemma differentiableAt_I₂' (u0 : ℂ) : DifferentiableAt ℂ I₂' u0 := by  -
       measurable_varphi'.comp (measurable_const.div (hz_meas.add measurable_const))
     have hpow : Measurable fun t : ℝ => (z t + 1) ^ (10 : ℕ) :=
       (hz_meas.add measurable_const).pow_const _
-    simpa [base, mul_assoc] using hvar.mul hpow
+    simpa [base, mul_assoc] using! hvar.mul hpow  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hz_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖z t‖ ≤ (2 : ℝ) := fun t _ => A.norm_z₂'_le t
   -- Bound `‖varphi' (-1/(z₂' t + 1))‖` on `Icc 0 1` by compactness.
   have hvarphi_bound :
@@ -254,7 +254,7 @@ lemma differentiableAt_I₂' (u0 : ℂ) : DifferentiableAt ℂ I₂' u0 := by  -
         simp at this
       have hnum : ContinuousOn (fun _t : ℝ => (-1 : ℂ)) (Set.Icc (0 : ℝ) 1) := continuousOn_const
       have hdenOn : ContinuousOn (fun t : ℝ => z₂' t + 1) (Set.Icc (0 : ℝ) 1) := hden.continuousOn
-      simpa [w] using hnum.div hdenOn hne
+      simpa [w] using! hnum.div hdenOn hne  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have him : ∀ t ∈ Set.Icc (0 : ℝ) 1, 0 < (w t).im := by
       intro t ht
       have hz2 : z₂' t + 1 = (t : ℂ) + Complex.I := by
@@ -372,7 +372,7 @@ lemma differentiableAt_I₄' (u0 : ℂ) : DifferentiableAt ℂ I₄' u0 := by  -
         simp at this
       have hnum : ContinuousOn (fun _t : ℝ => (-1 : ℂ)) (Set.Icc (0 : ℝ) 1) := continuousOn_const
       have hdenOn : ContinuousOn (fun t : ℝ => z₄' t - 1) (Set.Icc (0 : ℝ) 1) := hden.continuousOn
-      simpa [w] using hnum.div hdenOn hne
+      simpa [w] using! hnum.div hdenOn hne  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have him : ∀ t ∈ Set.Icc (0 : ℝ) 1, 0 < (w t).im := by
       intro t ht
       have hz4 : z₄' t - 1 = (-(t : ℂ)) + Complex.I := by
@@ -449,7 +449,7 @@ lemma differentiableAt_I₅' (u0 : ℂ) : DifferentiableAt ℂ I₅' u0 := by  -
       measurable_varphi'.comp (measurable_const.div hz_meas)
     have hpow : Measurable fun t : ℝ => (z t) ^ (10 : ℕ) := hz_meas.pow_const _
     have hmul : Measurable fun t : ℝ => varphi' (-1 / z t) * (z t) ^ (10 : ℕ) := hvar.mul hpow
-    simpa [base, mul_assoc] using measurable_const.mul hmul
+    simpa [base, mul_assoc] using! measurable_const.mul hmul  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases bound_base_I₅' with ⟨Cbase0, hCbase0⟩
   have hz_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖z t‖ ≤ (1 : ℝ) := fun t _ => A.norm_z₅'_le t
   have hbase_bound : ∀ t ∈ Ι (0 : ℝ) 1, ‖base t‖ ≤ Cbase0 := by

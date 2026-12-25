@@ -72,7 +72,7 @@ lemma continuousAt_Vseg (u0 : ℝ) : ContinuousAt Vseg u0 := by
     have hcont : Continuous (fun u : ℝ => RealIntegrals.I₅' u) :=
       Schwartz.I5Smooth.contDiff_I₅'.continuous
     exact hcont.continuousAt
-  simpa [hVsegEq] using
+  simpa [hVsegEq] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (show ContinuousAt ((fun _ : ℝ => c) * RealIntegrals.I₅') u0 from
       continuousAt_const.mul hI5cont)
 
@@ -126,19 +126,20 @@ lemma exists_bound_norm_varphi₁_mul_q_resToImagAxis_Ici_one :
   have hfAxis : Tendsto f.resToImagAxis atTop (nhds l) :=
     Function.tendsto_resToImagAxis_atImInfty (F := f) (l := l) hf
   have hEv :
-      ∀ᶠ t : ℝ in atTop, ‖f.resToImagAxis t - l‖ < 1 :=
-    hfAxis.eventually (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1))
+      ∀ᶠ t : ℝ in atTop, ‖f.resToImagAxis t - l‖ < 1 := by
+    simpa [dist_eq_norm] using  -- PORT: `Metric.ball` is no longer unfolded to the norm form by `exact` (Mathlib 0df444a)
+      hfAxis.eventually (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1))
   rcases (eventually_atTop.1 hEv) with ⟨A0, hA0⟩
   let A : ℝ := max A0 1
   have hA1 : 1 ≤ A := le_max_right _ _
   -- Bound on the compact interval `t ∈ [1,A]`.
   have hcont_f : Continuous f := by
     -- `q` is continuous and `varphi₁` is continuous on `ℍ`.
-    simpa [f] using (SpecialValuesAux.continuous_varphi₁.mul continuous_qH)
+    simpa [f] using! (SpecialValuesAux.continuous_varphi₁.mul continuous_qH)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcont_comp : Continuous fun x : Set.Icc (1 : ℝ) A => f.resToImagAxis (x : ℝ) := by
     have hcont_on : ContinuousOn f.resToImagAxis (Set.Icc (1 : ℝ) A) :=
       (Function.continuousOn_resToImagAxis_Ici_one_of (F := f) hcont_f).mono fun _ ht => ht.1
-    simpa [continuousOn_iff_continuous_restrict] using hcont_on
+    simpa [continuousOn_iff_continuous_restrict] using! hcont_on  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases exists_bound_norm_of_continuous (X := Set.Icc (1 : ℝ) A) hcont_comp with ⟨C0, hC0⟩
   refine ⟨max C0 (‖l‖ + 1), ?_⟩
   intro t ht1
@@ -164,13 +165,14 @@ lemma exists_bound_norm_varphi₂Residual_resToImagAxis_Ici_one :
   set l : ℂ := (2218752 : ℂ) / ((π : ℂ) ^ (2 : ℕ))
   have hf : Tendsto (varphi₂Residual) UpperHalfPlane.atImInfty (nhds l) := by
     -- This is exactly the `q`-expansion limit for the residual.
-    simpa [varphi₂Residual, c864, q, l, div_eq_mul_inv] using
+    simpa [varphi₂Residual, c864, q, l, div_eq_mul_inv] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (SpecialValuesVarphi₂Limits.tendsto_varphi₂_mul_q_sq_sub_const_div_q)
   have hfAxis : Tendsto (varphi₂Residual).resToImagAxis atTop (nhds l) :=
     Function.tendsto_resToImagAxis_atImInfty (F := varphi₂Residual) (l := l) hf
   have hEv :
-      ∀ᶠ t : ℝ in atTop, ‖(varphi₂Residual).resToImagAxis t - l‖ < 1 :=
-    hfAxis.eventually (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1))
+      ∀ᶠ t : ℝ in atTop, ‖(varphi₂Residual).resToImagAxis t - l‖ < 1 := by
+    simpa [dist_eq_norm] using  -- PORT: `Metric.ball` is no longer unfolded to the norm form by `exact` (Mathlib 0df444a)
+      hfAxis.eventually (Metric.ball_mem_nhds _ (by norm_num : (0 : ℝ) < 1))
   rcases (eventually_atTop.1 hEv) with ⟨A0, hA0⟩
   let A : ℝ := max A0 1
   have hA1 : 1 ≤ A := le_max_right _ _
@@ -180,7 +182,7 @@ lemma exists_bound_norm_varphi₂Residual_resToImagAxis_Ici_one :
     have hcont_on : ContinuousOn (varphi₂Residual).resToImagAxis (Set.Icc (1 : ℝ) A) :=
       (Function.continuousOn_resToImagAxis_Ici_one_of (F := varphi₂Residual)
           continuous_varphi₂Residual).mono fun _ ht => ht.1
-    simpa [continuousOn_iff_continuous_restrict] using hcont_on
+    simpa [continuousOn_iff_continuous_restrict] using! hcont_on  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases exists_bound_norm_of_continuous (X := Set.Icc (1 : ℝ) A) hcont_comp with ⟨C0, hC0⟩
   refine ⟨max C0 (‖l‖ + 1), ?_⟩
   intro t ht1

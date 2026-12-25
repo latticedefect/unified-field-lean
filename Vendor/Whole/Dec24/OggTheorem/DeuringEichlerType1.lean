@@ -35,18 +35,21 @@ variable {a b : ℚ}
 
 section Two
 
-/-- The place `2` of `ℚ`. -/
-noncomputable def placeTwo : HeightOneSpectrum (𝓞 ℚ) := primesEquiv.symm ⟨2, Nat.prime_two⟩
+theorem exists_resChar_two : ∃ w : HeightOneSpectrum (𝓞 ℚ), resChar w = 2 := by
+  obtain ⟨w, hw⟩ := (primesEquiv (R := 𝓞 ℚ)).surjective ⟨2, Nat.prime_two⟩
+  exact ⟨w, congrArg Subtype.val hw⟩
 
-theorem resChar_placeTwo : resChar placeTwo = 2 := by
-  simp [resChar, placeTwo]
+/-- The place `2` of `ℚ`. -/
+noncomputable def placeTwo : HeightOneSpectrum (𝓞 ℚ) := Classical.choose exists_resChar_two
+
+theorem resChar_placeTwo : resChar placeTwo = 2 := Classical.choose_spec exists_resChar_two
 
 theorem resChar_ne_two {w : HeightOneSpectrum (𝓞 ℚ)} (hw : w ≠ placeTwo) : resChar w ≠ 2 := by
   intro h
   apply hw
-  apply primesEquiv.injective
-  rw [placeTwo, Equiv.apply_symm_apply]
-  exact Subtype.ext h
+  apply (primesEquiv (R := 𝓞 ℚ)).injective
+  apply Subtype.ext
+  exact h.trans resChar_placeTwo.symm
 
 /-- Away from `2`, `1/2` is integral. -/
 theorem two_inv_mem_of_ne {w : HeightOneSpectrum (𝓞 ℚ)} (hw : w ≠ placeTwo) :
@@ -71,7 +74,7 @@ theorem coe_twoU_eq : ((twoU : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) = 2 := by
 
 /-- `2` is central among the units. -/
 theorem twoU_mul_comm (β : (ℍ[ℚ, a, b])ˣ) : twoU * β = β * twoU := by
-  ext
+  apply Units.ext
   rw [Units.val_mul, Units.val_mul, coe_twoU_eq, two_mul, mul_two]
 
 /-- The idele `2`. -/
@@ -110,7 +113,7 @@ theorem coe_inv_unitAt_twoIdele_mul (w : HeightOneSpectrum (𝓞 ℚ))
     (((unitAt w (twoIdele * y))⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) =
       (((unitAt w y)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) *
         ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (2 : w.adicCompletion ℚ)⁻¹) := by
-  rw [unitAt_mul, mul_inv_rev, Units.val_mul, coe_inv_unitAt_twoIdele]
+  rw [unitAt_mul, _root_.mul_inv_rev, Units.val_mul, coe_inv_unitAt_twoIdele]
 
 theorem one_tmul_mul_one_tmul (w : HeightOneSpectrum (𝓞 ℚ)) (c c' : w.adicCompletion ℚ) :
     ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c') = (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (c * c') := by
@@ -119,6 +122,8 @@ theorem one_tmul_mul_one_tmul (w : HeightOneSpectrum (𝓞 ℚ)) (c c' : w.adicC
 /-- `t (1 ⊗ 2) (1 ⊗ 2⁻¹) = t`. -/
 theorem mul_two_mul_two_inv (w : HeightOneSpectrum (𝓞 ℚ)) (t : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
     t * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (2 : w.adicCompletion ℚ)) * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (2 : w.adicCompletion ℚ)⁻¹) = t := by
+  haveI : CharZero (w.adicCompletion ℚ) :=
+    charZero_of_injective_algebraMap (algebraMap ℚ (w.adicCompletion ℚ)).injective
   have h2 : (2 : w.adicCompletion ℚ) ≠ 0 := two_ne_zero
   rw [mul_assoc, one_tmul_mul_one_tmul, mul_inv_cancel₀ h2, ← Algebra.TensorProduct.one_def, mul_one]
 
@@ -128,7 +133,7 @@ theorem unit_smul_le_iff (β : (ℍ[ℚ, a, b])ˣ) {L L' : Submodule ℤ ℍ[ℚ
   · intro h z hz
     obtain ⟨u, hu, hzu⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1
       (h (Submodule.smul_mem_pointwise_smul z β L hz))
-    rwa [← smul_left_cancel_iff.1 hzu]
+    rwa [← (smul_left_cancel_iff β).1 hzu]
   · intro h z hz
     obtain ⟨u, hu, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hz
     exact Submodule.smul_mem_pointwise_smul u β L' (h hu)
@@ -288,7 +293,7 @@ theorem ncard_twoNbrs_le (hp2 : p ≠ 2) (y : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAde
       intro e
       rw [hGi, ← map_mul, mul_assoc, hY, hYi, Units.mul_inv_cancel_left]
     ext e
-    simp only [SetLike.mem_coe, Lat, Set.mem_setOf_eq]
+    simp only [SetLike.mem_coe, Lat, Set.mem_ofPred_eq]
     rw [mem_ofFiniteIdele_iff_localBox hΛo z e, mem_ofFiniteIdele_iff_localBox hΛo y e]
     constructor
     · intro he
@@ -378,8 +383,8 @@ theorem exists_twoNbr (h3 : p % 4 = 3) (x : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdele
     rw [Submodule.ofFiniteIdele_diagonal_mul]
     intro t ht
     obtain ⟨i, hi, i', hi', rfl⟩ := hmemJ t ht
-    rw [Submodule.mem_smul_pointwise_iff_exists]
-    refine ⟨2 * i + (i' + R.root * i'), add_mem ?_ (hω1 i' hi'), ?_⟩
+    refine (Submodule.mem_smul_pointwise_iff_exists _ _ _).2
+      ⟨2 * i + (i' + R.root * i'), add_mem ?_ (hω1 i' hi'), ?_⟩
     · rw [two_mul]; exact add_mem hi hi
     · rw [halfU_smul, smul_add, ← R.two_mul_theta h3, ← smul_mul_assoc, ← smul_mul_assoc,
         show (1 / 2 : ℚ) • (2 : ℍ[ℚ, a, b]) = 1 by
@@ -395,8 +400,8 @@ theorem exists_twoNbr (h3 : p % 4 = 3) (x : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdele
   have hJfull : ∃ n : ℕ, n ≠ 0 ∧ ∀ z ∈ Submodule.ofFiniteIdele Λ
       (Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] halfU * x), (n : ℚ) • z ∈ J₀ := by
     refine ⟨2, two_ne_zero, fun z hz => ?_⟩
-    rw [Submodule.ofFiniteIdele_diagonal_mul, Submodule.mem_smul_pointwise_iff_exists] at hz
-    obtain ⟨s, hs, rfl⟩ := hz
+    rw [Submodule.ofFiniteIdele_diagonal_mul] at hz
+    obtain ⟨s, hs, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hz
     have h1 : ((2 : ℕ) : ℚ) * (1 / 2) = 1 := by norm_num
     rw [halfU_smul, smul_smul, h1, one_smul]
     exact Submodule.mem_sup_left hs
@@ -416,7 +421,7 @@ theorem exists_twoNbr (h3 : p % 4 = 3) (x : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdele
     refine add_mem (hthetaJ _ (add_mem hi hi')) (Submodule.mem_sup_left ?_)
     rw [show (-(qn p : ℚ)) = (((-(qn p : ℤ)) : ℤ) : ℚ) by push_cast; ring, Int.cast_smul_eq_zsmul]
     exact Submodule.smul_mem _ _ hi'
-  have h2J : Submodule.ofFiniteIdele Λ (twoIdele * y) = twoU • J₀ := by
+  have h2J : Submodule.ofFiniteIdele Λ (twoIdele * y) = (twoU : (ℍ[ℚ, a, b])ˣ) • J₀ := by
     rw [twoIdele, Submodule.ofFiniteIdele_diagonal_mul, ← hy]
   refine ⟨y, by rw [← hy]; exact hJs, x, rfl, by rw [← hy]; exact le_sup_left, ?_, ?_, ?_⟩
   · rw [h2J]
@@ -444,7 +449,7 @@ theorem ncard_type1Classes_le_stable (h3 : p % 4 = 3) :
   classical
   have hΛo := hΛ.isOrder
   have hp2 : p ≠ 2 := by omega
-  haveI : Finite (ClassSet (Submodule.finiteIdeleStabilizer Λ)) :=
+  have : Finite (ClassSet (Submodule.finiteIdeleStabilizer Λ)) :=
     RH.CdData.finite_classSet_of_isOrder hdef.neg_left hdef.neg_right Λ hΛo
   set U := Submodule.finiteIdeleStabilizer Λ with hU
   have hdata : ∀ c ∈ R.Type1Classes Λ, ∃ xy : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ ×

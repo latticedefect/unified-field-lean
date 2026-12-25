@@ -47,13 +47,13 @@ lemma E4_sq_q_exp_zero : (qExpansion 1 (E₄.mul E₄)).coeff 0 = 1 := by
   rw [← Nat.cast_one (R := ℝ), qExpansion_mul_coeff]
   -- constant coefficient of a product
   rw [PowerSeries.coeff_mul]
-  simp [Finset.antidiagonal_zero, E4_q_exp_zero]
+  simp [Finset.Nat.antidiagonal_zero, E4_q_exp_zero]  -- PORT: `Finset.antidiagonal_zero` -> `Finset.Nat.antidiagonal_zero`
 
 lemma E4_cubed_q_exp_zero :
     (qExpansion 1 (E₄.mul (E₄.mul E₄))).coeff 0 = 1 := by
   rw [← Nat.cast_one (R := ℝ), qExpansion_mul_coeff]
   rw [PowerSeries.coeff_mul]
-  simp [Finset.antidiagonal_zero, E4_q_exp_zero]
+  simp [Finset.Nat.antidiagonal_zero, E4_q_exp_zero]  -- PORT: `Finset.antidiagonal_zero` -> `Finset.Nat.antidiagonal_zero`
   -- the remaining constant-term is the one already computed for `E₄^2`
   simpa [PowerSeries.coeff_zero_eq_constantCoeff_apply] using
     (E4_sq_q_exp_zero : (qExpansion 1 (E₄.mul E₄)).coeff 0 = 1)
@@ -128,7 +128,7 @@ theorem qExpansion_coeff_two_thetaSeries_of_even_unimodular_rootless  -- PORT: d
         -- PORT: once, so the two steps through `cuspFunction` and `valueAtInfty` (`h0`, `hval`) are dropped
         have : (qExpansion (1 : ℝ) Delta).coeff 0 = (0 : ℂ) :=  -- PORT: was `by simp [..., hval]`
           CuspFormClass.qExpansion_coeff_zero (f := Delta) (h := (1 : ℝ)) hh hΓ  -- PORT: as above
-        simpa [DeltaMF] using this
+        simpa [DeltaMF] using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hsub : qExpansion 1 ext = qExpansion 1 E4cubed - qExpansion 1 ((720 : ℂ) • DeltaMF) := by
         simpa [ext, extremalWeight12, E4cubed, DeltaMF] using
           (qExpansion_sub1 (f := E4cubed) (g := (720 : ℂ) • DeltaMF))

@@ -97,7 +97,7 @@ theorem perm_J₅ : FT J₅ = -J₆ := by
     have hint' :
         Integrable (PermJ5.kernel w) ((volume : Measure ℝ²⁴).prod μs) := by
       simpa [μs, SpherePacking.Integration.μIciOne] using (PermJ5.integrable_kernel (w := w))
-    simpa [f, Function.uncurry] using hint'
+    simpa [f, Function.uncurry] using! hint'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hswap :=
     MeasureTheory.integral_integral_swap (μ := (volume : Measure ℝ²⁴)) (ν := μs) (f := f) hint
   -- Compute the inner integral using the Gaussian Fourier transform.
@@ -208,7 +208,7 @@ theorem perm_J₅ : FT J₅ = -J₆ := by
                   ∫ s in Ici (1 : ℝ), J5Change.g (‖x‖ ^ 2) s :=
               integral_const_mul (-2) fun a =>
                 cexp (↑(-2 * (π * ⟪a, w⟫)) * I) * ∫ (s : ℝ) in Ici 1, J5Change.g (‖a‖ ^ 2) s
-    lia
+    exact hpull.trans (congrArg (fun z => (-2 : ℂ) * z) (htoIter.trans (hswap'.trans hintEq)))  -- PORT: was `lia` (v4.33.1 `grind` fails)
   -- Compare the computed `s`-integral with the explicit representation of `J₆'`.
   rw [hmain]
   rw [J₆'_eq (r := ‖w‖ ^ 2)]

@@ -76,7 +76,7 @@ lemma harmKernelScalar24_ne_zero (k : ℕ) : harmKernelScalar24 k ≠ 0 := by  -
   have hscalar :
     harmKernelScalar24 k =
         (scale24 k)⁻¹ * (gegenbauer gegenbauer24Param k).eval (1 : ℝ) := by
-    simpa [harmKernelScalar24] using
+    simpa [harmKernelScalar24] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       harmPoly24Raw_eval_eq_inv_scale_mul_gegenbauer_eval (k := k) (t := (1 : ℝ))
   exact hscalar.symm ▸ mul_ne_zero (inv_ne_zero hs) hg
 
@@ -111,7 +111,7 @@ theorem harmKernel24_eq_harmPoly24_eval  -- PORT: dropped `public`
     -- The bridge identity at `t = 1`.
     have hbridge1 :=
       harmPoly24Raw_eval_eq_inv_scale_mul_gegenbauer_eval (k := k) (t := (1 : ℝ))
-    simpa [harmKernelScalar24, c] using hbridge1
+    simpa [harmKernelScalar24, c] using! hbridge1  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   calc
     PSD.ZonalKernel.harmKernel24 k u v =
         (harmPoly24Raw k).eval (⟪u, v⟫ : ℝ) :=

@@ -129,7 +129,7 @@ lemma integral_boundary_open_rect_ψS'_mul_expU_eq_zero (u : ℝ) (hu0 : 0 ≤ u
     have hψ : DifferentiableAt ℂ ψS' z := differentiableAt_ψS'_of_im_pos z hzIm
     have hE : DifferentiableAt ℂ (fun w : ℂ => expU u w) z := by
       simpa using (differentiableAt_expU (u := u) (z := z))
-    simpa [fU] using hψ.mul hE
+    simpa [fU] using! hψ.mul hE  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hint₁ :
       MeasureTheory.IntegrableOn (fun t : ℝ => fU ((0 : ℂ) + t * Complex.I)) (Ioi (1 : ℝ))
         MeasureTheory.volume := by

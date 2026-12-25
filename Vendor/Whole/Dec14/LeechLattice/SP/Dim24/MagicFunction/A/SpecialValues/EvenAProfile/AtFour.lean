@@ -148,6 +148,7 @@ lemma tendsto_top_varphi₁'_mul_expU_four :
               SpecialValuesAux.varphi₁' ((x : ℂ) + m * Complex.I) *
                 SpecialValuesAux.expU (4 : ℝ) ((x : ℂ) + m * Complex.I)) - (0 : ℂ)‖ ≤ ε / 2 := by
       simpa [hsub] using hnorm'
+    rw [dist_eq_norm]  -- PORT: the goal is now stated with `dist` (Mathlib 0df444a)
     exact lt_of_le_of_lt this (half_lt_self hε)
   simpa [Metric.ball, dist_eq_norm] using hdist
  

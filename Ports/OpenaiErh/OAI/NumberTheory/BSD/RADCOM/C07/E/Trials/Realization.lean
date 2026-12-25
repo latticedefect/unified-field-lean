@@ -3,7 +3,7 @@ module
 public import OAI.NumberTheory.BSD.RADCOM.C07.E.Trials.Decode
 import Mathlib.MeasureTheory.Measure.Prokhorov
 import OAI.NumberTheory.BSD.RADCOM.Cat.Length.Basic
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 /-!
 # Realization of trial-cell expression masses
@@ -165,7 +165,7 @@ public lemma exists_realization :
   have m : Measurable[borel Ω] (id : Ω → Ω) := by
     let : MeasurableSpace Ω := borel Ω
     let : BorelSpace Ω := ⟨rfl⟩
-    exact Measurable.of_eval (fun i => (continuous_apply i).measurable)
+    exact measurable_pi_lambda _ (fun i => (continuous_apply i).measurable)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
   refine ⟨@Measure.map _ _ (borel Ω) _ id μ, inferInstance, fun e => ?_⟩
   rw [Measure.real, Measure.map_apply m (measurableSet_event e)]
   exact hμ e

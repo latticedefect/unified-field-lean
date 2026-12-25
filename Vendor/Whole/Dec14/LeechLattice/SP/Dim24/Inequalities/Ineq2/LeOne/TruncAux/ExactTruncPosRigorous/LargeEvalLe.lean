@@ -165,12 +165,12 @@ lemma polyLarge_eval_le_exact_trunc (t : ℝ) (ht : 1 ≤ t) (ht0 : t0 ≤ t) :
     · have hcoeff : (Ci : ℝ) * invPiSqLower ≤ (Ci : ℝ) * (1 / Real.pi) ^ (2 : ℕ) := by
         have hCiR : 0 ≤ (Ci : ℝ) := by exact_mod_cast hCi
         exact mul_le_mul_of_nonneg_left hinvPiSq_bounds.1 hCiR
-      simpa [CinvBoundQ, Ci, hCi, mul_assoc, mul_left_comm, mul_comm] using
+      simpa [CinvBoundQ, Ci, hCi, mul_assoc, mul_left_comm, mul_comm] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         (mul_le_mul_of_nonneg_right hcoeff hxpow)
     · have hCi' : Ci < 0 := lt_of_not_ge hCi
       have hcoeff : (Ci : ℝ) * invPiSqUpper ≤ (Ci : ℝ) * (1 / Real.pi) ^ (2 : ℕ) := by
         simp_all
-      simpa [CinvBoundQ, Ci, hCi, mul_assoc, mul_left_comm, mul_comm] using
+      simpa [CinvBoundQ, Ci, hCi, mul_assoc, mul_left_comm, mul_comm] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         (mul_le_mul_of_nonneg_right hcoeff hxpow)
   have hA :
       (∑ i ∈ Finset.range N,

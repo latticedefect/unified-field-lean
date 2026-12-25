@@ -142,7 +142,7 @@ private theorem neg (hp : Cost p c) : Cost (-p) c := by
 private theorem add (hp : Cost p c) (hq : Cost q d) :
     Cost (p+q) (c+d) := by
   intro g k h m
-  rw [add_mul, add_mul, coeff_add]
+  rw [add_mul, add_mul, MvPolynomial.coeff_add]  -- PORT: their `coeff_add`, ambiguous at our pin
   exact (Int.natAbs_add_le ..).trans (Nat.add_le_add (hp h m) (hq h m))
 
 private theorem mul (hp : Cost p c) (hq : Cost q d) :
@@ -160,7 +160,7 @@ private theorem peel (hp : Cost p c) {B i : ℕ}
   obtain ⟨g,rfl⟩ := h
   suffices gz : g = 0 by rw [gz, mul_zero]
   ext m
-  rw [coeff_zero]
+  rw [MvPolynomial.coeff_zero]  -- PORT: their `coeff_zero`, ambiguous at our pin
   induction hm : (m i) using Nat.strong_induction_on generalizing m with
   | _ k ih =>
     have prev : (X i * g).coeff m = 0 := by

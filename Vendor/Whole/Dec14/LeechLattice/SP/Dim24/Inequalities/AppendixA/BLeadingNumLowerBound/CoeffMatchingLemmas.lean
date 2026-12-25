@@ -524,7 +524,7 @@ lemma coeffQ_powQ_zero (a : List ℚ) : ∀ k : ℕ,  -- PORT: dropped `public`
     BleadingCoeffs.coeffQ (BleadingCoeffs.powQ a k) 0 = (BleadingCoeffs.coeffQ a 0) ^ k
   | 0 => by
       -- `powQ a 0` is the constant series `1`.
-      simp [BleadingCoeffs.powQ, BleadingCoeffs.coeffQ]
+      simp [BleadingCoeffs.powQ, BleadingCoeffs.coeffQ, BleadingCoeffs.QN]  -- PORT: `BleadingCoeffs.QN` added (v4.33.1 `simp` leaves `if 0 < QN`)
   | Nat.succ k => by
       -- `powQ a (k+1) = mulQ a (powQ a k)`.
       simp [BleadingCoeffs.powQ, coeffQ_mulQ_zero, coeffQ_powQ_zero a k, pow_succ, mul_comm]

@@ -181,10 +181,10 @@ theorem lattice_isometric_leech_of_contactSet_is_leech
         have : eLin v ∈ (Submodule.map eZ M : Set ℝ²⁴) :=
           ⟨v, hv, rfl⟩
         simpa [hmapM] using this
-      simpa [ZLattice.coe_comap] using this
+      simpa [ZLattice.coe_comap] using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     · intro hv
       have : eLin v ∈ (LeechLattice : Set ℝ²⁴) := by
-        simpa [ZLattice.coe_comap] using hv
+        simpa [ZLattice.coe_comap] using! hv  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have : eLin v ∈ (Submodule.map eZ M : Set ℝ²⁴) := by
         simpa [hmapM] using this
       rcases this with ⟨w, hw, hwe⟩
@@ -233,7 +233,7 @@ theorem lattice_isometric_leech_of_contactSet_is_leech
       simpa [hratio] using this
     exact_mod_cast this
   have hLle : L' ≤ N := by
-    simpa using (AddSubgroup.relIndex_eq_one.mp hrelIndex_one)
+    simpa using! (AddSubgroup.relIndex_eq_one.mp hrelIndex_one)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hEq : (L' : Set ℝ²⁴) = (N : Set ℝ²⁴) := by
     ext v
     exact ⟨fun hv => hLle hv, fun hv => hNL hv⟩
@@ -321,7 +321,7 @@ theorem isometric_leechPacking_of_CE  -- PORT: dropped `public`
     -- Now apply the Leech-lattice identification and rewrite `LeechPacking.centers`.
     calc
       e '' (S.centers : Set ℝ²⁴) = eL '' (t '' (S.centers : Set ℝ²⁴)) := by
-        simp [e, Set.image_image]
+        rw [Set.image_image]; rfl  -- PORT: was `simp [e, Set.image_image]`, which stops at an equation true by definition (v4.33.1)
       _ = eL '' (L' : Set ℝ²⁴) := by simp [ht]
       _ = (LeechPacking.centers : Set ℝ²⁴) := by
         simpa [LeechPacking] using heL

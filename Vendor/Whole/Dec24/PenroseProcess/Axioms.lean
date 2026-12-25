@@ -1,8 +1,10 @@
-import Vendor.Whole.Dec24.PenroseProcess.WilsonStiffness
+import Vendor.Whole.Dec24.PenroseProcess.SheetBound
+import Vendor.Whole.Dec24.PenroseProcess.TorusSheet
 
 /-! The axioms of the theorems of `RH.PenroseProcess`, in `PenroseProcess.lean`, `MyersPerryProcess.lean`,
-`StiffnessAreaLaw.lean` and `WilsonStiffness.lean`, and of the ym_gap statements brought into the build that they use
-(`ErgoStiffness`, `HoloCoupling`, `StiffnessPair`, `TwistRatio`, and `KanazawaEndgame.tomboulis_yaffe`). -/
+`StiffnessAreaLaw.lean`, `WilsonStiffness.lean`, `SheetBound.lean` and `TorusSheet.lean`, and of the ym_gap statements brought
+into the build that they use (`ErgoStiffness`, `HoloCoupling`, `StiffnessPair`, `TwistRatio`, `KanazawaEndgame.tomboulis_yaffe`,
+`KanazawaTheorem2.re_integral_electric_nonneg`). -/
 
 #print axioms RH.PenroseProcess.cellZ_one_eq_wilsonZ
 #print axioms RH.PenroseProcess.integral_vortexObs
@@ -81,6 +83,18 @@ import Vendor.Whole.Dec24.PenroseProcess.WilsonStiffness
 #print axioms RH.PenroseProcess.shareC_re_half_iff
 #print axioms RH.PenroseProcess.share_line_iff
 #print axioms RH.PenroseProcess.share_attractor
+#print axioms RH.PenroseProcess.area_pos
+#print axioms RH.PenroseProcess.torus_flux_bounds
+#print axioms RH.PenroseProcess.torus_stiffness_le
+#print axioms RH.PenroseProcess.torus_stiffness_le_tension
+#print axioms RH.PenroseProcess.torus_stiffness_le_spin
+#print axioms RH.PenroseProcess.stiffness_eq_flux
+#print axioms RH.PenroseProcess.sheet_stiffness_nonneg
+#print axioms RH.PenroseProcess.sheet_pair_is_hole
+#print axioms RH.PenroseProcess.wilson_le_mined'
+#print axioms RH.PenroseProcess.stiffness_lt_half
+#print axioms RH.PenroseProcess.stiffness_le_start
+#print axioms RH.PenroseProcess.wilson_le_start
 #print axioms RH.PenroseProcess.rp_pair
 #print axioms RH.PenroseProcess.sqrt_mul_le_half
 #print axioms RH.PenroseProcess.irrShare_pair
@@ -141,5 +155,7 @@ import Vendor.Whole.Dec24.PenroseProcess.WilsonStiffness
 #print axioms YangMills.TwistRatio.cellZ_ge_of_involutive_le
 #print axioms YangMills.TwistRatio.cellZ_involutive_ge_start
 #print axioms YangMills.KanazawaEndgame.tomboulis_yaffe
+#print axioms YangMills.KanazawaTheorem2.re_integral_electric_nonneg
 #print axioms YangMills.PinnedStiffness.stiffness_le
 #print axioms YangMills.PinnedStiffness.cellZ_torus_scalar
+#print axioms RH.MigdalJoin.migdal_torus_twisted

@@ -231,7 +231,7 @@ lemma Bfun_two : Bfun (2 : ℝ) = (-464 : ℂ) := by  -- PORT: dropped `public`
         have hlin : Continuous fun z : ℍ => ((Real.pi : ℂ) * (z : ℂ)) := continuous_const.mul hcoe
         have hlin' : Continuous fun z : ℍ => ((Real.pi : ℂ) * (z : ℂ)) * Complex.I :=
           hlin.mul continuous_const
-        simpa [qHalf] using hlin'.cexp
+        simpa [qHalf] using! hlin'.cexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hqCont : Continuous fun x : ℝ => qHalf (zH x) := hqHalfCont.comp hzHcont
       have hq2Cont : Continuous fun x : ℝ => (qHalf (zH x)) ^ (2 : ℕ) := hqCont.pow 2
       have hq2Inv : Continuous fun x : ℝ => ((qHalf (zH x)) ^ (2 : ℕ))⁻¹ := by
@@ -251,14 +251,14 @@ lemma Bfun_two : Bfun (2 : ℝ) = (-464 : ℂ) := by  -- PORT: dropped `public`
             Continuous fun x : ℝ =>
               ψI (zH x) * cexp (4 * Real.pi * Complex.I * (zH x : ℂ)) - (2 : ℂ) :=
           (hψCont.mul hExpCont).sub continuous_const
-        simpa [hEq] using hnum.mul hq2Inv
+        simpa [hEq] using! hnum.mul hq2Inv  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hExtraCont : Continuous fun x : ℝ => (2 : ℂ) / (qHalf (zH x)) ^ (2 : ℕ) := by
         have hEq :
             (fun x : ℝ => (2 : ℂ) / (qHalf (zH x)) ^ (2 : ℕ)) =
               fun x : ℝ => (2 : ℂ) * ((qHalf (zH x)) ^ (2 : ℕ))⁻¹ := by
           funext x
           simp [div_eq_mul_inv]
-        simpa [hEq] using (continuous_const.mul hq2Inv)
+        simpa [hEq] using! (continuous_const.mul hq2Inv)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hIntH : IntervalIntegrable hTfun MeasureTheory.volume (0 : ℝ) 1 :=
         (hTfunCont.intervalIntegrable (μ := MeasureTheory.volume) (a := (0 : ℝ)) (b := (1 : ℝ)))
       have hIntExtra :
@@ -297,7 +297,7 @@ lemma Bfun_two : Bfun (2 : ℝ) = (-464 : ℂ) := by  -- PORT: dropped `public`
           have hlin : Continuous fun z : ℍ => ((Real.pi : ℂ) * (z : ℂ)) := continuous_const.mul hcoe
           have hlin' : Continuous fun z : ℍ => ((Real.pi : ℂ) * (z : ℂ)) * Complex.I :=
             hlin.mul continuous_const
-          simpa [qHalf] using hlin'.cexp
+          simpa [qHalf] using! hlin'.cexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         have hqCont : Continuous fun x : ℝ => qHalf (zH x) := hqHalfCont.comp hzHcont
         have hq2Cont : Continuous fun x : ℝ => (qHalf (zH x)) ^ (2 : ℕ) := hqCont.pow 2
         have hq2Inv : Continuous fun x : ℝ => ((qHalf (zH x)) ^ (2 : ℕ))⁻¹ := by
@@ -317,7 +317,7 @@ lemma Bfun_two : Bfun (2 : ℝ) = (-464 : ℂ) := by  -- PORT: dropped `public`
               Continuous fun x : ℝ =>
                 ψI (zH x) * cexp (4 * Real.pi * Complex.I * (zH x : ℂ)) - (2 : ℂ) :=
             (hψCont.mul hExpCont).sub continuous_const
-          simpa [hEq] using hnum.mul hq2Inv
+          simpa [hEq] using! hnum.mul hq2Inv  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         exact
           hTfunCont.intervalIntegrable (μ := MeasureTheory.volume) (a := (0 : ℝ)) (b := (1 : ℝ))
       have hsub :=

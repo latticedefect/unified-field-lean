@@ -423,7 +423,9 @@ lemma mapsTo_real_add_mul_I_upper (x : ℝ) :
     MapsTo (fun t : ℝ => (x : ℂ) + (t : ℂ) * Complex.I) (Set.Ici (1 : ℝ)) upperHalfPlaneSet := by
   intro t ht
   have ht0 : 0 < t := lt_of_lt_of_le (by norm_num) ht
-  simpa
+  show 0 < ((x : ℂ) + (t : ℂ) * Complex.I).im  -- PORT: was `simpa`, which no longer unfolds `upperHalfPlaneSet` (v4.33.1)
+  rw [im_real_add_mul_I]  -- PORT: as above
+  exact ht0  -- PORT: as above
 
 lemma continuousOn_real_add_mul_I (x : ℝ) :
     ContinuousOn (fun t : ℝ => (x : ℂ) + (t : ℂ) * Complex.I) (Set.Ici (1 : ℝ)) := by
@@ -435,14 +437,14 @@ lemma continuousOn_vertical_Φ₂' (u x : ℝ) :
   have hcomp :=
     (continuousOn_Φ₂' (u := u)).comp (continuousOn_real_add_mul_I (x := x))
       (mapsTo_real_add_mul_I_upper (x := x))
-  simpa [Function.comp] using hcomp
+  simpa [Function.comp] using! hcomp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma continuousOn_vertical_Φ₄' (u x : ℝ) :
     ContinuousOn (fun t : ℝ => Φ₄' u ((x : ℂ) + (t : ℂ) * Complex.I)) (Set.Ici (1 : ℝ)) := by
   have hcomp :=
     (continuousOn_Φ₄' (u := u)).comp (continuousOn_real_add_mul_I (x := x))
       (mapsTo_real_add_mul_I_upper (x := x))
-  simpa [Function.comp] using hcomp
+  simpa [Function.comp] using! hcomp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma integrableOn_vertical_Φ₂' (u x : ℝ) (hu : 4 < u) (hx : |x + 1| ≤ 1) :
     IntegrableOn (fun t : ℝ => Φ₂' u ((x : ℂ) + (t : ℂ) * Complex.I)) (Set.Ioi (1 : ℝ)) volume := by

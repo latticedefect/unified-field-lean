@@ -78,7 +78,7 @@ private theorem exists_lift_nc {R : Type*} [Semiring R] [Algebra ℝ R]
   have hc : IsMulCommutative S := by
     apply Algebra.isMulCommutative_adjoin
     rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩
-    exact fun _ => h x y
+    exact h x y  -- PORT: their `exact fun _ => h x y`; our lemma has no `≠` hypothesis
   let f' : X →ₗ[ℝ] S :=
     f.codRestrict S.toSubmodule fun x => Algebra.subset_adjoin ⟨x, rfl⟩
   refine ⟨S.val.comp (lift (R := ↥S) f'), fun x => ?_⟩

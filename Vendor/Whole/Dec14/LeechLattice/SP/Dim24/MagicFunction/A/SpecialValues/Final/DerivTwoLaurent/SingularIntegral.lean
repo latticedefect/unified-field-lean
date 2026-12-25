@@ -96,7 +96,7 @@ lemma tendsto_mul_singIntTwo_nhdsGT_two :
             Tendsto (fun _ : ℝ => (-Real.pi)) (𝓝[>] (2 : ℝ)) (𝓝 (-Real.pi))).mul hsub)
   have hExp :
       Tendsto (fun u : ℝ => Real.exp (-Real.pi * (u - 2))) (𝓝[>] (2 : ℝ)) (𝓝 (Real.exp 0)) := by
-    simpa [mul_assoc] using (Real.continuous_exp.tendsto _).comp hlin
+    simpa [mul_assoc] using! (Real.continuous_exp.tendsto _).comp hlin  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hExp' :
       Tendsto (fun u : ℝ => Real.exp (-Real.pi * (u - 2))) (𝓝[>] (2 : ℝ)) (𝓝 (1 : ℝ)) := by
     simpa using hExp

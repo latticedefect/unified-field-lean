@@ -89,12 +89,12 @@ def Space.jetLin (hV : Space V) (i : ℕ) : V →ₗ[ℂ] ℍ → ℂ where
     induction i with
     | zero => rfl
     | succ i ih =>
-        simp only [jet, ih, serreDerivative_add _ (hV.jet_diff f i) (hV.jet_diff g i)]
+        simp only [jet, ih, serreDerivative_add _ _ _ (hV.jet_diff f i) (hV.jet_diff g i)]  -- PORT: our lemma takes the functions
   map_smul' c f := by
     rw [RingHom.id_apply]
     induction i with
     | zero => rfl
-    | succ i ih => simp only [jet, ih, serreDerivative_smul _ _ (hV.jet_diff f i)]
+    | succ i ih => simp only [jet, ih, serreDerivative_smul _ _ _ (hV.jet_diff f i)]  -- PORT: our lemma takes the function
 
 def Space.evalJets (hV : Space V) (z : ℍ) (n : ℕ) : V →ₗ[ℂ] Fin n → ℂ :=
   LinearMap.pi fun i => (LinearMap.proj z).comp (hV.jetLin i)

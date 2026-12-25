@@ -300,7 +300,7 @@ lemma tendsto_coeffExp_div_sq_nhdsGT_four :  -- PORT: dropped `public`
       Tendsto (fun u : ℝ => Real.sinc (Real.pi * (u - 4) / 2)) (𝓝[>] (4 : ℝ)) (𝓝 (1 : ℝ)) := by
     have hsinc0 : Tendsto Real.sinc (𝓝 (0 : ℝ)) (𝓝 (Real.sinc (0 : ℝ))) :=
       (Real.continuous_sinc.continuousAt : ContinuousAt Real.sinc (0 : ℝ)).tendsto
-    simpa using hsinc0.comp hlin
+    simpa using! hsinc0.comp hlin  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hsinc2 :
       Tendsto (fun u : ℝ => (Real.sinc (Real.pi * (u - 4) / 2)) ^ (2 : ℕ)) (𝓝[>] (4 : ℝ))
         (𝓝 ((1 : ℝ) ^ (2 : ℕ))) := hsinc.pow 2
@@ -549,7 +549,7 @@ lemma continuous_varphi₂ : Continuous (Dim24.varphi₂ : UpperHalfPlane → �
         continuous_const.mul (hE4.pow 3)
       have h2 : Continuous fun z : UpperHalfPlane => (25 : ℂ) * (E₆ z) ^ (2 : ℕ) :=
         continuous_const.mul (hE6.pow 2)
-      simpa [add_assoc] using h1.add h2
+      simpa [add_assoc] using! h1.add h2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hnum : Continuous fun z : UpperHalfPlane =>
         (-36 : ℂ) * ((-49 : ℂ) * (E₄ z) ^ (3 : ℕ) + (25 : ℂ) * (E₆ z) ^ (2 : ℕ)) :=
       continuous_const.mul hpoly
@@ -574,7 +574,7 @@ lemma continuous_varphi₂Residual : Continuous (varphi₂Residual : UpperHalfPl
         (fun z : UpperHalfPlane =>
           ((Dim24.varphi₂ z * (q (z : ℂ)) ^ (2 : ℕ)) - c864) * (q (z : ℂ))⁻¹) :=
     hnum.mul hdenInv
-  simpa [varphi₂Residual, div_eq_mul_inv, mul_assoc] using hmain
+  simpa [varphi₂Residual, div_eq_mul_inv, mul_assoc] using! hmain  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 end SpecialValuesDeriv
 

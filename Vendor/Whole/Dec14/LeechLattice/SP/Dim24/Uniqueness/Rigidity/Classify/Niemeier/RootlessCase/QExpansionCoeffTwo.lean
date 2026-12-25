@@ -108,7 +108,7 @@ lemma qExpansion_coeff_two_thetaSeries_eq_thetaCoeff  -- PORT: dropped `public`
       ext z
       constructor
       · intro hz; exact ⟨z.property, hz⟩
-      · rintro ⟨-, hz⟩; simpa using hz
+      · rintro ⟨-, hz⟩; simpa using! hz  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     simpa [hpre] using (Set.Finite.preimage_embedding (f := f') (finite_thetaShell (L := L) 2))
   have hterm : ∀ z : L,
       (∫ u : ℝ in (0 : ℝ)..1,

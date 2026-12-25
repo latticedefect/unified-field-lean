@@ -1,7 +1,7 @@
 module
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.Fraction
 public import OAI.NumberTheory.BSD.RADCOM.C07.A.SyntaxBasic
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 public import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-!
@@ -36,7 +36,7 @@ theorem splice (s : Finset ℕ) :
   let f (uv : (ℕ → ℝ) × (ℕ → ℝ)) (i : ℕ) :=
     if i ∈ s then uv.1 i else uv.2 i
   have mf : Measurable f := by
-    apply Measurable.of_eval
+    apply measurable_pi_lambda  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
     intro i
     by_cases hi : i ∈ s
     · simp only [f, ite_eq_left hi]; fun_prop
@@ -72,7 +72,7 @@ theorem renew (i : ℕ) :
       (intervalLaw.prod noise) noise := by
   let upd (ru : ℝ × (ℕ → ℝ)) (j : ℕ) := if j = i then ru.1 else ru.2 j
   have m : Measurable upd := by
-    apply Measurable.of_eval
+    apply measurable_pi_lambda  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
     intro j
     by_cases h : j = i
     · simp only [upd, ite_eq_left h]; fun_prop

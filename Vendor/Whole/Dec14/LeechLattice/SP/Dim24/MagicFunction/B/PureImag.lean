@@ -123,7 +123,7 @@ lemma conj_ψS (z : ℍ) : conj (ψS z) = ψS (negConjH z) := by
     simp [zS, zS', negConjH_coe, inv_neg, map_neg]
   -- Now compute conjugation of the right-hand side.
   rw [hS, hS']
-  simp [map_mul, conj_ψI, hpow, hzSconj]
+  rw [map_mul, conj_ψI, hpow, hzSconj]  -- PORT: was `simp [map_mul, conj_ψI, hpow, hzSconj]`; v4.33.1 `simp` splits `conj (z ^ 10)` before `hpow` applies
 
 lemma conj_ψI' (z : ℂ) : conj (ψI' z) = ψI' (-(conj z)) := by
   by_cases hz : 0 < z.im

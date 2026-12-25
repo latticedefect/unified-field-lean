@@ -241,8 +241,7 @@ lemma AKernel0_eq_resToImagAxis (t : ℝ) (ht : 0 < t) :
     resToImagAxis_eq_it (F := varphi) (t := t⁻¹) htinv
   have hResPsi : ResToImagAxis ψI t = ψI (it t ht) :=
     resToImagAxis_eq_it (F := ψI) (t := t) ht
-  simp [hResVar, hResPsi]
-  ring_nf
+  simp [hResVar, hResPsi]  -- PORT: closes the goal in v4.33.1; the `ring_nf` that followed is dropped
 
 lemma continuousOn_AKernel0_Ioi :
     ContinuousOn AKernel0 (Set.Ioi (0 : ℝ)) := by
@@ -256,7 +255,7 @@ lemma continuousOn_AKernel0_Ioi :
     intro t ht
     simpa using (AKernel0_eq_resToImagAxis (t := t) ht)
   have hcont_pow : Continuous fun t : ℝ => (t : ℂ) ^ (10 : ℕ) := by
-    simpa using (Complex.continuous_ofReal.pow 10)
+    simpa using! (Complex.continuous_ofReal.pow 10)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcont_inv : ContinuousOn (fun t : ℝ => (1 / t : ℝ)) (Set.Ioi (0 : ℝ)) := by
     simpa [one_div] using (continuousOn_inv₀ : ContinuousOn (fun t : ℝ => (t : ℝ)⁻¹) ({0}ᶜ)).mono
       (by
@@ -282,13 +281,13 @@ lemma continuousOn_AKernel0_Ioi :
             (fun t : ℝ =>
               ((π : ℂ) / (28304640 : ℂ)) * (t : ℂ) ^ (10 : ℕ) * varphi.resToImagAxis (1 / t))
             (Set.Ioi (0 : ℝ)) := by
-      simpa [mul_assoc] using
+      simpa [mul_assoc] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         ((hconst1.continuousOn.mul hcont_pow.continuousOn).mul hcont_var)
     have hmul2 :
         ContinuousOn
             (fun t : ℝ => (1 / ((65520 : ℂ) * π)) * ψI.resToImagAxis t) (Set.Ioi (0 : ℝ)) := by
-      simpa using (hconst2.continuousOn.mul hcont_ψ)
-    simpa [sub_eq_add_neg] using hmul1.sub hmul2
+      simpa using! (hconst2.continuousOn.mul hcont_ψ)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
+    simpa [sub_eq_add_neg] using! hmul1.sub hmul2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   exact hcont.congr hEq
 
 lemma continuousOn_AKernel0_mul_exp_neg_pi_sq (r : ℝ) :
@@ -300,7 +299,7 @@ lemma continuousOn_AKernel0_mul_exp_neg_pi_sq (r : ℝ) :
   have hexp :
       ContinuousOn (fun t : ℝ => (Real.exp (-Real.pi * (r ^ 2) * t) : ℂ)) (Set.Ioi (0 : ℝ)) :=
     (Complex.continuous_ofReal.comp hexpR).continuousOn
-  simpa [mul_assoc] using (continuousOn_AKernel0_Ioi.mul hexp)
+  simpa [mul_assoc] using! (continuousOn_AKernel0_Ioi.mul hexp)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma integrableOn_AKernel0_mul_exp_neg_pi_sq_Ioc_zero_one (r : ℝ) :
     IntegrableOn (fun t : ℝ => AKernel0 t * Real.exp (-Real.pi * (r ^ 2) * t))
@@ -646,7 +645,7 @@ lemma integrableOn_AKernel0_mul_exp_neg_pi_sq_Ioi_one_of_two_lt (r : ℝ) (hr : 
     have hbase' :
         IntegrableOn (fun t : ℝ => C * ((t ^ (2 : ℕ) + t + 1) * Real.exp (-b * t)))
           (Set.Ioi (1 : ℝ)) volume := by
-      simpa [mul_assoc] using (hbase.const_mul C)
+      simpa [mul_assoc] using! (hbase.const_mul C)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hsub : Set.Ioi A ⊆ Set.Ioi (1 : ℝ) := by
       intro t ht
       exact lt_of_le_of_lt hA1 ht
@@ -731,7 +730,7 @@ lemma laplaceIntegral_re_neg_of_two_lt (r : ℝ) (hr : 2 < r) :
     have hre :
         (f t).re = (AKernel0 t).re * Real.exp (-Real.pi * (r ^ 2) * t) := by
       dsimp [f]
-      simp
+      exact Complex.re_mul_ofReal _ _  -- PORT: was `simp`, which now pushes the cast into `cexp` first (v4.33.1)
     have hft : (f t).re < 0 := by
       simpa [hre] using (mul_neg_of_neg_of_pos hA hExp)
     exact le_of_lt (by simpa [g] using (neg_pos.2 hft))
@@ -746,7 +745,7 @@ lemma laplaceIntegral_re_neg_of_two_lt (r : ℝ) (hr : 2 < r) :
       have hre :
           (f t).re = (AKernel0 t).re * Real.exp (-Real.pi * (r ^ 2) * t) := by
         dsimp [f]
-        simp
+        exact Complex.re_mul_ofReal _ _  -- PORT: was `simp`, which now pushes the cast into `cexp` first (v4.33.1)
       have hft : (f t).re < 0 := by
         simpa [hre] using (mul_neg_of_neg_of_pos hA hExp)
       have : g t ≠ 0 := by

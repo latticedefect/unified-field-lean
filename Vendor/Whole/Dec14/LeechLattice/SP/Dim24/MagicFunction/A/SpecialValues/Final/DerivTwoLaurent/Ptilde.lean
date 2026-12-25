@@ -76,7 +76,7 @@ theorem pTildeProfile_eq_principalPart_two :  -- PORT: dropped `public`
           (fun u : ℝ => ((-223140096 : ℂ) / ((π : ℂ) ^ (3 : ℕ))) / ((u : ℝ) : ℂ))
           (2 : ℝ) :=
       (continuousAt_const.div hu (by norm_num))
-    simpa [g, add_assoc] using (h1'.add (h2'.add h3'))
+    simpa [g, add_assoc] using! (h1'.add (h2'.add h3'))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   · -- The principal part + remainder identity is definitional.
     refine Filter.Eventually.of_forall ?_
     intro u

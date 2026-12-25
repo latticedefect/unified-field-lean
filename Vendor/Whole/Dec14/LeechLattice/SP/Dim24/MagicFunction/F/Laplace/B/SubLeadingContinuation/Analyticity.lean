@@ -194,13 +194,13 @@ lemma analyticAt_BleadingCorrectionC (u0 : ℂ) (hu0 : u0 ≠ (2 : ℂ)) :
     fun_prop
   -- Multiply.
   unfold BleadingCorrectionC
-  simpa [mul_assoc] using hpoly.mul hexp
+  simpa [mul_assoc] using! hpoly.mul hexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma differentiableAt_laplaceBKernelSubLeading (u0 : ℂ)
     (hu0 : u0 ∈ LaplaceDomains.domainPosNeTwo) :
     DifferentiableAt ℂ laplaceBKernelSubLeading u0 := by
   have hu0re : 0 < u0.re := by
-    simpa [LaplaceDomains.domainPosNeTwo] using hu0.1
+    simpa [LaplaceDomains.domainPosNeTwo] using! hu0.1  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hu0ne : u0 ≠ (2 : ℂ) := by
     have : u0 ∉ ({2} : Set ℂ) := hu0.2
     simpa [Set.mem_singleton_iff] using this
@@ -355,7 +355,7 @@ lemma analyticOnNhd_laplaceBKernelSubLeading :
     simpa [
       LaplaceDomains.domainPosNeTwo,
       Set.diff_eq
-    ] using h0.inter isClosed_singleton.isOpen_compl
+    ] using! h0.inter isClosed_singleton.isOpen_compl  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hd : DifferentiableOn ℂ laplaceBKernelSubLeading LaplaceDomains.domainPosNeTwo := by
     intro u hu
     exact (differentiableAt_laplaceBKernelSubLeading (u0 := u) hu).differentiableWithinAt
@@ -385,7 +385,7 @@ lemma analyticOnNhd_rhsBSubLeading :  -- PORT: dropped `public`
     analyticOnNhd_sinSqC_domainPosNeTwo
   have hl : AnalyticOnNhd ℂ laplaceBKernelSubLeading LaplaceDomains.domainPosNeTwo :=
     analyticOnNhd_laplaceBKernelSubLeading
-  simpa [rhsBSubLeading] using hs.mul hl
+  simpa [rhsBSubLeading] using! hs.mul hl  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 
 /-- Closed form for the tail integral of the explicit leading term, viewed as a complex integral. -/

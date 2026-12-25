@@ -2,7 +2,7 @@ module
 
 public import OAI.NumberTheory.HeckeWeil.AR.Panel
 public import OAI.NumberTheory.HeckeWeil.AR.PatchLaw
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 /-!
 # The primitive coupling
@@ -48,7 +48,7 @@ lemma measurable_high (x : X) : Measurable (fun w => high w x) := by
   exact isOpen_iUnion fun _ => (clopen _).2.inter isOpen_const
 
 lemma measurable_score : Measurable (score (X := X)) :=
-  Measurable.of_eval fun x => (measurable_high x).ereal_toReal
+  measurable_pi_lambda _ fun x => (measurable_high x).ereal_toReal  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
 
 lemma le_high {x : X} {t} {w} (hw : w ∈ holds (cut x t)) : (t : EReal) ≤ high w x :=
   le_iSup₂_of_le t hw le_rfl
@@ -108,6 +108,7 @@ lemma Model.iff_score (hx : x ∈ supported D) (t : ℝ) :
   refine (h.tail hx t).trans ?_
   filter_upwards [h.ae_gt_bot hx, h.ae_lt_top hx] with w bw tw
 
+  change ((t : EReal) ≤ high w x) = (t ≤ score w x)  -- PORT: added; our `filter_upwards` leaves `{w | …} w = {w | …} w`
   rw [score, ← EReal.coe_le_coe_iff, EReal.coe_toReal tw bw]
 
 omit [CutTheory X] in

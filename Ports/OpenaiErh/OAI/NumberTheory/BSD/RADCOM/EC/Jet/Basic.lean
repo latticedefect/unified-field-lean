@@ -14,6 +14,10 @@ natural under base change up to the line multiplier.
 @[expose] public noncomputable section
 open CategoryTheory PowerSeries
 
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM.Curve
 open AG AG.Space
 

@@ -112,7 +112,7 @@ theorem ineq2_num_trunc_bound_geOne (t : ℝ) (ht : 1 ≤ t) :
               ((16 : ℝ) ^ (8 : ℕ) * (∑' m : ℕ, AppendixA.powGeomTerm (r t) 27 (100 + m))) :=
       mul_le_mul_of_nonneg_right hc hnonneg
     have hpsiTail := psi_majorant_tail_bound_cPi27 (t := t) ht
-    lia
+    exact hscale.trans ((mul_assoc _ _ _).symm.le.trans hpsiTail)  -- PORT: was `lia`, which fails (v4.33.1 `grind`)
   -- Scale the `psiS_num` real-part bound.
   have hpsi_scaled :
       cPiLower10 * (psiS_num z).re ≤

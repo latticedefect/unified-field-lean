@@ -221,7 +221,7 @@ lemma J₁'_J₃'_J₅'_hasDerivAt_zero_of (u0 : ℝ) (hu : expU u0 1 = 1) :  --
     have := hg.mul hh
     -- The product-rule derivative simplifies using `h u0 = 0`.
     have : HasDerivAt (fun u : ℝ => g u * h u) ((deriv g u0) * (h u0) + (g u0) * 0) u0 := by
-      simpa using this
+      simpa using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     simpa [hh0] using this
   simpa [hfac] using hprod
 
@@ -247,10 +247,10 @@ lemma bProfile_hasDerivAt_of_expU_eq_one (u0 : ℝ) (hu : expU u0 1 = 1) (hu0 : 
     have h6 : DifferentiableAt ℝ RealIntegrals.J₆' u0 :=
       (Schwartz.J6Smooth.contDiffOn_J₆'_Ioi_neg1.contDiffAt (x := u0) hIoi).differentiableAt
         (by simp)
-    simpa [f246, add_assoc] using (h2.add (h4.add h6))
+    simpa [f246, add_assoc] using! (h2.add (h4.add h6))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have h246 : HasDerivAt f246 (deriv f246 u0) u0 := hf246_diff.hasDerivAt
   have hsum : HasDerivAt (fun u : ℝ => f135 u + f246 u) (deriv f246 u0) u0 := by
-    simpa using (h135.add h246)
+    simpa using! (h135.add h246)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   simpa [hb, f246] using hsum
 
 

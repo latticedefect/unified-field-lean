@@ -214,7 +214,7 @@ theorem codeFromLattice_reindex_eq_permuteCode
     refine ⟨x, hxL, (fun i => z (π i)), ?_, ?_, ?_⟩
     · intro i
       have : scaledCoord hDn.e (π i) x = (z (π i) : ℝ) := hzCoord (π i)
-      simpa [reindex] using this
+      simpa [reindex] using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     · intro i
       simpa using hzEven (π i)
     · intro i

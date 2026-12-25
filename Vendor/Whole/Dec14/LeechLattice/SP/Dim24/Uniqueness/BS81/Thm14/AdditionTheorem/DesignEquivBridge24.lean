@@ -80,7 +80,7 @@ theorem finsetAvg_eq_sphereAvg_of_isHarmonicDesign24
       finsetAvg C (fun x : ℝ²⁴ => evalPk24 (k := k) (y := x) pk) =
         sphereAvg24 (fun x : ℝ²⁴ => evalPk24 (k := k) (y := x) pk) :=
     Bridge24.finsetAvg_eq_sphereAvg_of_isHarmonicDesign24_Pk (t := t) (C := C) hC hH hCne k hk pk
-  simpa [Bridge24.mvPolyEval24_eq_evalPk24_of_memPk (p := pk)] using havg
+  simpa [Bridge24.mvPolyEval24_eq_evalPk24_of_memPk (p := pk)] using! havg  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 theorem isBS81SphericalDesign24_of_isHarmonicDesign24
     (t : ℕ) (C : Finset ℝ²⁴) (hC : ∀ u ∈ C, ‖u‖ = (1 : ℝ))

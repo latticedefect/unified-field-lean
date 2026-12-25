@@ -64,11 +64,11 @@ lemma psiS_eq_psiS_num_div_Delta_sq (z : ℍ) :  -- PORT: dropped `public`
 /-- On the imaginary axis, `varphi_num (it t)` has vanishing imaginary part. -/
 lemma varphi_num_it_im (t : ℝ) (ht0 : 0 < t) : (varphi_num (it t ht0)).im = 0 := by  -- PORT: dropped `public`
   have hE4 : (E₄ (it t ht0)).im = 0 := by
-    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using (E₄_imag_axis_real t ht0)
+    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using! (E₄_imag_axis_real t ht0)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hE6 : (E₆ (it t ht0)).im = 0 := by
-    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using (E₆_imag_axis_real t ht0)
+    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using! (E₆_imag_axis_real t ht0)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hE2 : (E₂ (it t ht0)).im = 0 := by
-    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using (E₂_imag_axis_real t ht0)
+    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using! (E₂_imag_axis_real t ht0)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hE4_2 : ((E₄ (it t ht0)) ^ 2).im = 0 := Complex.im_pow_eq_zero_of_im_eq_zero hE4 2
   have hE4_3 : ((E₄ (it t ht0)) ^ 3).im = 0 := Complex.im_pow_eq_zero_of_im_eq_zero hE4 3
   have hE4_4 : ((E₄ (it t ht0)) ^ 4).im = 0 := Complex.im_pow_eq_zero_of_im_eq_zero hE4 4
@@ -80,9 +80,9 @@ lemma varphi_num_it_im (t : ℝ) (ht0 : 0 < t) : (varphi_num (it t ht0)).im = 0 
 /-- On the imaginary axis, `psiS_num (it t)` has vanishing imaginary part. -/
 lemma psiS_num_it_im (t : ℝ) (ht0 : 0 < t) : (psiS_num (it t ht0)).im = 0 := by  -- PORT: dropped `public`
   have hH2 : (H₂ (it t ht0)).im = 0 := by
-    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using (H₂_imag_axis_real t ht0)
+    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using! (H₂_imag_axis_real t ht0)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hH4 : (H₄ (it t ht0)).im = 0 := by
-    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using (H₄_imag_axis_real t ht0)
+    simpa [Function.resToImagAxis, ResToImagAxis, ht0] using! (H₄_imag_axis_real t ht0)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hH2_5 : ((H₂ (it t ht0)) ^ 5).im = 0 := Complex.im_pow_eq_zero_of_im_eq_zero hH2 5
   have hH2_6 : ((H₂ (it t ht0)) ^ 6).im = 0 := Complex.im_pow_eq_zero_of_im_eq_zero hH2 6
   have hH2_7 : ((H₂ (it t ht0)) ^ 7).im = 0 := Complex.im_pow_eq_zero_of_im_eq_zero hH2 7

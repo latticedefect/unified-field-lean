@@ -129,7 +129,7 @@ lemma taylorSeries_pow (hf : AnalyticAt ℂ f x) (n : ℕ) :
   | succ n ih => rw [pow_succ, taylorSeries_mul (hf.pow n) hf, ih, pow_succ]
 
 lemma taylorSeries_deriv (x f) :
-    taylorSeries x (deriv f) = PowerSeries.derivative (taylorSeries x f) := by
+    taylorSeries x (deriv f) = PowerSeries.derivative ℂ (taylorSeries x f) := by  -- PORT: our `derivative` takes the ring
   ext n
   rw [coeff_taylorSeries, coeff_derivative, coeff_taylorSeries, iteratedDeriv_succ',
     Nat.factorial_succ, Nat.cast_mul, ← Nat.cast_succ]

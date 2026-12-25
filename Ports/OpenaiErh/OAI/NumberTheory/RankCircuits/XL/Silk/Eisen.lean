@@ -37,7 +37,7 @@ theorem Generates.root_iso [Nontrivial A]
       ⟨_,AdjoinRoot.lift_root root⟩
   have h : Function.Injective q := by
     rw [RingHom.injective_iff_ker_eq_bot]
-    refine Ideal.eq_bot_of_under_eq_bot (R := A) ?_
+    refine Ideal.eq_bot_of_comap_eq_bot (R := A) ?_  -- PORT: their `Ideal.eq_bot_of_under_eq_bot`
     unfold q
     change Ideal.comap (algebraMap A (AdjoinRoot f)) _ = ⊥
     rw [AdjoinRoot.algebraMap_eq,RingHom.comap_ker,AdjoinRoot.lift_comp_of]

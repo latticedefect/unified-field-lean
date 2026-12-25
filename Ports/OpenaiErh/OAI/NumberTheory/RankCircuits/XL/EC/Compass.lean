@@ -212,6 +212,8 @@ theorem compass (E : WeierstrassCurve ℚ) [E.IsShortNF] [E.IsElliptic] :
   refine ⟨A,B,a,b,?_⟩
   intro K _ _ _
   let := (Rat.castHom K).toAlgebra
+  -- PORT: added; the `Algebra ℚ` diamond hides this instance at our pin
+  have : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
   let f := (IsAlgClosed.lift : AlgebraicClosure ℚ →ₐ[ℚ] K).toRingHom
   rw [show Rat.castHom K = f.comp (Rat.castHom _) from Subsingleton.elim ..,
     ← map_map,← map_map]

@@ -1,7 +1,7 @@
 module
 public import OAI.NumberTheory.BSD.RADCOM.C06.Label.Extension
 public import Mathlib.MeasureTheory.Constructions.Polish.Basic
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 public import OAI.PortShim  -- PORT: names of their pin missing at ours
 
 /-!
@@ -14,6 +14,10 @@ will be characterized by action on simultaneous eigenspaces in the ring itself.
 
 @[expose] public section
 noncomputable section
+-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
+-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
+set_option backward.isDefEq.respectTransparency false
+
 namespace OAI.NumberTheory.BSD.RADCOM
 
 open Filter MeasureTheory Set
@@ -187,7 +191,7 @@ private lemma extract (hr : Nontrivial R) (L : Label R α)
     ∃ f, Measurable f ∧ B.map f = L := by
   choose i hi using h
   let g (x : ι → Bool) (n) := x (i n)
-  have hg : Measurable g := Measurable.of_eval fun n ↦ measurable_pi_apply _
+  have hg : Measurable g := measurable_pi_lambda _ fun n ↦ measurable_pi_apply _  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
   have he : MeasurableEmbedding (mapNatBool α) :=
     (measurable_mapNatBool _).measurableEmbedding (injective_mapNatBool _)
   have hB : B.map g = L.map (mapNatBool α) := by
@@ -213,7 +217,7 @@ lemma coord_pi {M : ∀ i, Label R (X i)} (h : Pairwise fun i j ↦ (M i).Commut
     (fun z ↦ (M z.1).event_idem _) (fun _ _ _ ↦ hc _ _ _ _)
   choose f hf e using (fun i ↦ extract hr (M i) B fun n ↦ ⟨_, hB (i,n)⟩)
   have h' : ∀ i, (B.map fun x i ↦ f i x).coord i = M i :=
-    fun i ↦ (B.map_map (measurable_pi_apply (X := X) i) (Measurable.of_eval hf)).trans (e i)
+    fun i ↦ (B.map_map (measurable_pi_apply (X := X) i) (measurable_pi_lambda _ hf)).trans (e i)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
   rw [pi_eq h']
   exact h' i
 

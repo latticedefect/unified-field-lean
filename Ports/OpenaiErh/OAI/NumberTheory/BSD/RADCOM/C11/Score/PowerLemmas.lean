@@ -9,7 +9,7 @@ import OAI.NumberTheory.BSD.RADCOM.C06.Label.Tensor
 import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.Univ
 public import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.GoodSplit
 import OAI.NumberTheory.BSD.RADCOM.Cat.Tensor.TenSheet
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 
 /-!
 # Power labels
@@ -53,20 +53,20 @@ variable [MeasurableSpace α]
 lemma measurable_unaryLabel : Measurable (unaryLabel α) := measurable_pi_apply ()
 
 lemma measurable_unaryLabel_symm : Measurable (unaryLabel α).symm :=
-  Measurable.of_eval (fun _ => measurable_id)
+  measurable_pi_lambda _ (fun _ => measurable_id)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
 
 lemma measurable_renameLabel (e : J ≃ I) : Measurable (renameLabel e α) :=
-  Measurable.of_eval fun j => measurable_pi_apply (e j)
+  measurable_pi_lambda _ fun j => measurable_pi_apply (e j)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
 
 lemma measurable_renameLabel_symm (e : J ≃ I) : Measurable (renameLabel e α).symm :=
   measurable_renameLabel α e.symm
 
 lemma measurable_splitLabel (e : J ⊕ K ≃ I) : Measurable (splitLabel e α) :=
-  (Measurable.of_eval fun j => measurable_pi_apply (e (.inl j))).prodMk
-    (Measurable.of_eval fun k => measurable_pi_apply (e (.inr k)))
+  (measurable_pi_lambda _ fun j => measurable_pi_apply (e (.inl j))).prodMk  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
+    (measurable_pi_lambda _ fun k => measurable_pi_apply (e (.inr k)))  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
 
 lemma measurable_splitLabel_symm (e : J ⊕ K ≃ I) : Measurable (splitLabel e α).symm := by
-  refine Measurable.of_eval fun i => ?_
+  refine measurable_pi_lambda _ fun i => ?_  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
   obtain ⟨j|k,rfl⟩ := e.surjective i
   · simpa [Function.comp_def] using
       (measurable_pi_apply j (X := fun _ => α)).comp (measurable_fst (β := K → α))
@@ -74,10 +74,10 @@ lemma measurable_splitLabel_symm (e : J ⊕ K ≃ I) : Measurable (splitLabel e 
       (measurable_pi_apply k (X := fun _ => α)).comp (measurable_snd (α := J → α))
 
 lemma measurable_groupLabel (e : J × K ≃ I) : Measurable (groupLabel e α) :=
-  Measurable.of_eval fun j => Measurable.of_eval fun k => measurable_pi_apply (e (j,k))
+  measurable_pi_lambda _ fun j => measurable_pi_lambda _ fun k => measurable_pi_apply (e (j,k))  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
 
 lemma measurable_groupLabel_symm (e : J × K ≃ I) : Measurable (groupLabel e α).symm :=
-  Measurable.of_eval fun i =>
+  measurable_pi_lambda _ fun i =>  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
     (measurable_pi_apply (X := fun _ => α) (e.symm i).2).comp (measurable_pi_apply (e.symm i).1)
 
 end C11.Word
@@ -131,7 +131,7 @@ private lemma exists_power (I : Type) [Fintype I] :
         M.proj (univ.pi E) = Finset.univ.ten (fun j => L.proj (E j)))
     (fun J _ _ => ?_) (fun I J K _ _ _ _ _ _ hj hk e he => ?_) I
   · let f (x : α) (_ : J) := x
-    have hf : Measurable f := Measurable.of_eval (fun _ => measurable_id)
+    have hf : Measurable f := measurable_pi_lambda _ (fun _ => measurable_id)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
     have ho : X.word J = X := Finset.ten_univ_unique _ default
     refine ⟨(L.map f).rehost _, fun E hE => ?_⟩
     have : f ⁻¹' (univ.pi E) = E default := by
@@ -191,7 +191,7 @@ lemma power_unique (I : Type) [Fintype I] [Unique I] :
   have eq : (fun x _ => x) ⁻¹' (univ.pi E) = E default := by
     ext; simp [Unique.forall_iff]
   rw [proj_power L hE, Finset.ten_univ_unique _ default,
-    proj_map _ (Measurable.of_eval (f := fun x _ => x) fun _ => measurable_id) (.univ_pi hE), eq]
+    proj_map _ (measurable_pi_lambda (fun x _ => x) fun _ => measurable_id) (.univ_pi hE), eq]  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
 
 lemma power_unary :
     (L.power Unit).Same (L.map (unaryLabel α).symm) :=
@@ -247,7 +247,7 @@ lemma map_power (I : Type) [Fintype I]
     {f : α → β} (hf : Measurable f) :
     (L.power I).map (fun y i => f (y i)) = (L.map f).power I := by
   have hg : Measurable (fun y : I → α => fun i => f (y i)) :=
-    Measurable.of_eval fun i => hf.comp (measurable_pi_apply i)
+    measurable_pi_lambda _ fun i => hf.comp (measurable_pi_apply i)  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
   refine Same.eq (Same.of_proj_pi fun E hE => ?_)
   have eq : (fun y i => f (y i)) ⁻¹' (univ.pi E) = univ.pi (fun i => f ⁻¹' E i) := rfl
   rw [proj_map _ hg (.univ_pi hE), eq, proj_power L (fun i => (hE i).preimage hf), proj_power _ hE]

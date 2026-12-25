@@ -80,7 +80,7 @@ theorem memLp_map_t {Y : Type*} [NormedAddCommGroup Y]
 theorem r_memLp (p) : MemLp (fun x => (f x).r) p μ := h.memLp_map_t realM p
 
 theorem linear_g_memLp (L : GBin →ₗ[ℝ] ℝ) : MemLp (fun x => L (f x).g) 2 μ :=
-  L.toContinuousLinearMap.lipschitzWith.comp_memLp (map_zero _) h.g_memLp
+  L.toContinuousLinearMap.lipschitz.comp_memLp (map_zero _) h.g_memLp  -- PORT: their `.lipschitzWith`
 
 theorem linear_r_memLp (L : GBin →ₗ[ℝ] ℝ) (p) : MemLp (fun x => L (f x).r) p μ :=
   h.memLp_map_t (fun T => L (realM T)) p

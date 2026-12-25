@@ -69,23 +69,23 @@ lemma C6_eq (z : ℍ) : B6 z = (-(16632 : ℂ)) + q (z : ℂ) * C6 z := by
     (sub_add_mul_div (X := B6 z) (c := (-(16632 : ℂ))) (y := q (z : ℂ)) hzq)
 
 lemma tendsto_A4 : Tendsto A4 atImInfty (𝓝 (240 : ℂ)) := by
-  simpa [A4] using
+  simpa [A4] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (tendsto_E₄_sub_one_div_q :
       Tendsto (fun z : ℍ => (E₄ z - (1 : ℂ)) / q (z : ℂ)) atImInfty (𝓝 (240 : ℂ)))
 
 lemma tendsto_B4 : Tendsto B4 atImInfty (𝓝 (2160 : ℂ)) := by
-  simpa [B4, A4] using (tendsto_E₄_coeff_two :
+  simpa [B4, A4] using! (tendsto_E₄_coeff_two :  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     Tendsto (fun z : ℍ => ((E₄ z - (1 : ℂ)) / q (z : ℂ) - (240 : ℂ)) / q (z : ℂ)) atImInfty
       (𝓝 (2160 : ℂ)))
 
 lemma tendsto_C4 : Tendsto C4 atImInfty (𝓝 (6720 : ℂ)) := by
-  simpa [C4, B4, A4] using (tendsto_E₄_coeff_three :
+  simpa [C4, B4, A4] using! (tendsto_E₄_coeff_three :  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     Tendsto (fun z : ℍ =>
       ((((E₄ z - (1 : ℂ)) / q (z : ℂ) - (240 : ℂ)) / q (z : ℂ)) - (2160 : ℂ)) / q (z : ℂ))
       atImInfty (𝓝 (6720 : ℂ)))
 
 lemma tendsto_A6 : Tendsto A6 atImInfty (𝓝 (-(504 : ℂ))) := by
-  simpa [A6] using (tendsto_E₆_sub_one_div_q :
+  simpa [A6] using! (tendsto_E₆_sub_one_div_q :  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     Tendsto (fun z : ℍ => (E₆ z - (1 : ℂ)) / q (z : ℂ)) atImInfty (𝓝 (-(504 : ℂ))))
 
 lemma tendsto_B6 : Tendsto B6 atImInfty (𝓝 (-(16632 : ℂ))) := by

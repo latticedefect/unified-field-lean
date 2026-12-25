@@ -83,7 +83,7 @@ lemma lip_M (h : EndpointIn S K T M) : LipAt M 0 := by
 lemma endpoint (h : EndpointIn S K T M) : EndpointOut S K T M := by
   have hl := lip_M h
   let df (Z) := innerSL ℝ (M Z)
-  have hld : LipAt df 0 := (innerSL ℝ).lipschitzWith.lipAt.comp hl
+  have hld : LipAt df 0 := (innerSL ℝ).lipschitz.lipAt.comp hl  -- PORT: their `.lipschitzWith`
   have hc : ∀ᶠ Z in 𝓝 (0 : HMat D), ContinuousAt (S.mass K T) Z :=
     (S.isOpen_dom.eventually_mem S.zero_mem_dom).mono fun _ hz =>
       (S.continuousAt_ρ hz T).sub (S.continuousAt_ρ hz K)

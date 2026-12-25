@@ -17,8 +17,9 @@ import Lib.DiscreteSeries.Bruhat.EichlerMaps
 Tom, 2026-12-24: "yea you have a list deploy an agent for each to serach everything in the tree"
 
 `RH.D16Rung.Rank18` states the plane `V ⊕ U`, its shears and its boost over `ℚ`, and `HalfSpacePlane` repeats the formulas
-over `ℝ`. The clock of the icosian fold multiplies by `φ²`, which is not in `ℚ`. Here the plane is over any field `K` with `2 ≠ 0`; the two files are the cases `K = ℚ` and `K = ℝ`, by `rfl`; and the clock is a boost,
-over `ℝ` and over the golden field `ℚ(ω)` itself.
+over `ℝ`. The clock of the icosian fold multiplies by `φ²`, which is not in `ℚ`. Here the plane
+is over any field `K` with `2 ≠ 0`; the two files are the cases `K = ℚ` and `K = ℝ`, by `rfl`; and the clock is a boost, over
+`ℝ` and over the golden field `ℚ(ω)` itself.
 
 **The plane over a field.**
 * `formK`, `shearEK`, `shearFK`, `boostK`, `stepK`, `stepKInv`: the form is `B` plus the tree's `RH.ZQSwitch.hypB`
@@ -41,8 +42,8 @@ over `ℝ` and over the golden field `ℚ(ω)` itself.
 * **`clock_wick`**: `wickAngle (φ²)` is the angle on the lengths and `wickAngle (φ⁴)` the angle on the squared lengths.
   Changed from the statement first asked for, which gave the boost of rapidity `2 log φ` the angle `wickAngle (φ²)`: that
   angle has rapidity `log φ`.
-* **`clock_golden_element`**, **`clock_hole`**: `[[2, 1], [1, 1]]`, the tree's `goldenClass`, is the clock on the integers `(B, A)` of the reduced norm
-  `A + Bφ`, the two readings diagonalise it to the boost, and its hole is `RH.ModularHole.golden_hole`, horizons `φ^{±2}/2`.
+* **`clock_golden_element`**, **`clock_hole`**: `[[2, 1], [1, 1]]`, the tree's `goldenClass`, is the clock on the integers
+  `(B, A)` of the reduced norm `A + Bφ`, the two readings diagonalise it to the boost, and its hole is `RH.ModularHole.golden_hole`, horizons `φ^{±2}/2`.
 * **`e8_norm_plane`**, `e8_norm_tick`: twice the `E8` norm is the pairing of `(par, perp)` with one fixed vector of the plane
   (`norm_eq_twisted_trace` read on the plane), and a tick moves that vector instead. **`roots_two_points`**: the 240 roots
   are the two points `(4, 4)` and its boost, one tick apart.
@@ -50,8 +51,8 @@ over `ℝ` and over the golden field `ℚ(ω)` itself.
 Why it is here: a Kneser step is a shear, a boost of rapidity `log p`, a shear. The clock of the fold is a boost of the same
 plane of rapidity `2 log φ`, and the golden element, the golden hole and the two 600-cells are that one boost.
 
-Not here: a Kneser step whose boost is the clock. The clock's boost acts on the two squared
-lengths, which are quadratic in the lattice vector; the clock itself changes the `E8` norm (`qi_clock_three_term`).
+Not here: a Kneser step whose boost is the clock. The clock's boost acts on the two squared lengths, which
+are quadratic in the lattice vector; the clock itself changes the `E8` norm (`qi_clock_three_term`).
 -/
 
 set_option autoImplicit false

@@ -270,7 +270,7 @@ lemma ae_prob : ae L.prob = ae L.law := by
 
 lemma prob_map {f : α → β} (hf : Measurable f) :
     (L.map f).prob = L.prob.map f := by
-  rw [prob, prob, law_univ, law_univ, L.law_map hf, Measure.map_smul _ hf.aemeasurable]
+  rw [prob, prob, law_univ, law_univ, L.law_map hf, Measure.map_smul]  -- PORT: their `Measure.map_smul _ hf.aemeasurable`; ours takes no measurability
 
 end Prob
 

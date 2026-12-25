@@ -4,7 +4,7 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import OAI.PortShim2  -- PORT: names of their pin our pin spells differently (OAI/PortShim2)
+-- PORT: `import OAI.PortShim2` removed: a `module` cannot import a plain file; its one name here, `Measurable.of_eval`, is our `measurable_pi_lambda`
 public import OAI.PortGCongr  -- PORT: their pin tags `Nat.pow_le_pow_right` for `gcongr`
 
 @[expose] public section
@@ -42,7 +42,7 @@ private lemma mp_resample [DecidableEq ι] (i : ι) :
       (law.prod (cube ι)) (cube ι) := by
   let f (p : ℝ × (ι → ℝ)) := Function.update p.2 i p.1
   have mf : Measurable f := by
-    refine Measurable.of_eval fun j => ?_
+    refine measurable_pi_lambda _ fun j => ?_  -- PORT: their `Measurable.of_eval`, our `measurable_pi_lambda` (function explicit)
     by_cases h : j = i
     · simpa only [f, h, Function.update_self] using measurable_fst
     · simpa only [f, Function.update_of_ne h] using! (measurable_pi_apply j).comp measurable_snd

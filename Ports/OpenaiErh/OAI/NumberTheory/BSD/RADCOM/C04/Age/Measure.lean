@@ -125,7 +125,7 @@ lemma map_div {a : ℝ} (ha : 0 ≤ a) :
 
 lemma map_div_uniform {a : ℝ} (ha : 0 < a) :
     (uniform a).map (fun t => t / a) = volume.restrict (Ioc 0 (1 : ℝ)) := by
-  rw [uniform, Measure.map_smul _ (by fun_prop), map_div ha.le, smul_smul,
+  rw [uniform, Measure.map_smul, map_div ha.le, smul_smul,  -- PORT: their `Measure.map_smul _ (by fun_prop)`; ours takes no measurability
     ← ENNReal.ofReal_mul (by positivity), inv_mul_cancel₀ ha.ne', ENNReal.ofReal_one, one_smul]
 
 /-- Normalize both kinds of age coordinates to the unit interval, forgetting the offset. -/
@@ -143,7 +143,7 @@ lemma map_normalize (B : Box) (ha : ∀ i, 0 < a i) :
         (Measure.pi fun _ => volume.restrict (Ioc 0 (1 : ℝ))) := by
   change Measure.map ((Prod.map (fun u => u / B.h) (fun (y : ι → ℝ) i => y i / a i)) ∘ Prod.snd) _ = _
   unfold law Band.oc
-  rw [← Measure.map_map (by fun_prop) measurable_snd, Measure.map_snd_prod, Measure.map_smul _ (by fun_prop),
+  rw [← Measure.map_map (by fun_prop) measurable_snd, Measure.map_snd_prod, Measure.map_smul,  -- PORT: their `Measure.map_smul _ (by fun_prop)`; ours takes no measurability
     ← Measure.map_prod_map _ _ (by fun_prop) (by fun_prop),
     Measure.restrict_apply_univ, Real.volume_Ioc,
     map_div B.h_nonneg, Measure.pi_map_pi (f := fun i t => t / a i) (by fun_prop)]
@@ -174,7 +174,7 @@ lemma map_unitCoords (B : Box) {a : Fin g → ℝ} (ha : ∀ i, 0 < a i) :
     (law B a).map (unitCoords B.h a) =
       ENNReal.ofReal B.mass • Measure.pi (fun _ => volume.restrict (Ioc 0 (1 : ℝ))) := by
   rw [unitCoords_eq, ← Measure.map_map (MeasurableEquiv.measurable _) (measurable_normalize ..),
-    map_normalize _ ha, Measure.map_smul _ (by fun_prop)]
+    map_normalize _ ha, Measure.map_smul]  -- PORT: their `Measure.map_smul _ (by fun_prop)`; ours takes no measurability
   congr 1
   exact (MeasurePreserving.symm _ (measurePreserving_piFinSuccAbove
     (fun _ => volume.restrict (Ioc 0 (1 : ℝ))) 0)).map_eq

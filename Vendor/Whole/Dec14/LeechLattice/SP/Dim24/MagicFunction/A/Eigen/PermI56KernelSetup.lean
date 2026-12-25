@@ -151,9 +151,9 @@ lemma measurable_permI5KernelMeas (w : ℝ²⁴) : Measurable (permI5KernelMeas 
           (-I : ℂ) * varphi' (I * (p.2 : ℂ)) * ((p.2 : ℂ) ^ (12 : ℕ))⁻¹ *
             cexp ((-π : ℂ) * ((‖p.1‖ ^ (2 : ℕ) : ℝ) : ℂ) / (p.2 : ℂ))) := by
     -- build in the same left-associative order as the definition.
-    simpa [mul_assoc] using (((measurable_const.mul h_varphiC).mul h_invPow).mul h_gauss)
+    simpa [mul_assoc] using! (((measurable_const.mul h_varphiC).mul h_invPow).mul h_gauss)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- This is exactly the product in `permI5KernelMeas`.
-  dsimp [permI5KernelMeas]
+  try dsimp [permI5KernelMeas]  -- PORT: `try`; `dsimp` makes no progress here in v4.33.1 (the goal is already unfolded)
   exact h_phase.mul h_rest
 
 lemma aestronglyMeasurable_permI5Kernel (w : ℝ²⁴) :
@@ -355,7 +355,7 @@ lemma integrable_integral_norm_permI5Kernel (w : ℝ²⁴) :
         simpa [mul_assoc, mul_left_comm, mul_comm] using
           (integrableOn_exp_mul_Ioi (a := (-(2 * Real.pi) : ℝ))
             (ha := by linarith [Real.pi_pos]) (c := (1 : ℝ)))
-      simpa [bound] using (h.const_mul Cφ)
+      simpa [bound] using! (h.const_mul Cφ)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     simpa [μIciOne_def, μvol_def, IntegrableOn] using this
   refine Integrable.mono' hmajor ?_ ?_
   · -- `s ↦ ∫ x, ‖permI5Kernel w (x, s)‖` is (ae-)strongly measurable, as it is the integral of a

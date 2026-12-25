@@ -252,7 +252,7 @@ lemma hasDerivAt_laplaceSplit (u0 : ℂ) (hu0 : 2 < u0.re) :  -- PORT: dropped `
         h2.const_mul (Real.pi * K * Cφ1q)
       have h1' : Integrable (fun t : ℝ => (Real.pi * CDq) * (t * Real.exp (-bPos * t))) μ1 :=
         h1.const_mul (Real.pi * CDq)
-      simpa [bound1, add_assoc] using (h3'.add (h2'.add h1'))
+      simpa [bound1, add_assoc] using! (h3'.add (h2'.add h1'))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have h_bound :
         ∀ᵐ t ∂μ1, ∀ u ∈ Metric.ball u0 r, ‖kernelIntegrandDeriv u t‖ ≤ bound1 t := by
       refine MeasureTheory.ae_restrict_of_forall_mem measurableSet_Ioi ?_
@@ -361,7 +361,7 @@ lemma hasDerivAt_laplaceSplit (u0 : ℂ) (hu0 : 2 < u0.re) :  -- PORT: dropped `
             simpa using (kernelIntegrand_hasDerivAt (u := u) (t := t))))
     exact h.2
   -- Combine the two pieces.
-  simpa [laplaceSplit] using hDeriv0.add hDeriv1
+  simpa [laplaceSplit] using! hDeriv0.add hDeriv1  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma differentiableAt_laplaceBKernelC (u0 : ℂ) (hu0 : 2 < u0.re) :
     DifferentiableAt ℂ laplaceBKernelC u0 := by

@@ -69,7 +69,7 @@ lemma Acoeff_nonneg_fin : ∀ i : Fin BleadingCoeffs.N, 0 ≤ Acoeff i.1 := by  
   intro i
   have hi_div : i.1 / 2 < BleadingCoeffs.QN := by
     have : i.1 < 2 * BleadingCoeffs.QN := by
-      simp [BleadingCoeffs.N, BleadingCoeffs.QN]
+      simpa [BleadingCoeffs.N, BleadingCoeffs.QN] using i.2  -- PORT: was `simp [...]`, which no longer uses `i.2` (v4.33.1)
     exact Nat.div_lt_of_lt_mul this
   by_cases hmod : i.1 % 2 = 0
   · have hcoeff :
@@ -259,7 +259,8 @@ attribute [-simp] Rat.num_nonneg Rat.num_neg
 
 macro "simp_varphi_coeff_goal" : tactic =>
   `(tactic|
-    (simp only [AppendixA.varphi_trunc_leOne_coeffs, truncCoeffsExpected,
+    (simp only [List.get_eq_getD0]  -- PORT: `.get ⟨n, h⟩` -> `.getD n 0` first, before the lists unfold (v4.33.1)
+      ; simp only [AppendixA.varphi_trunc_leOne_coeffs, truncCoeffsExpected,
         truncCoeffsExpected_getD_eq, List.get_eq_getD0, List.getD_map,
         -- rewrite `ℚ`-order tests/choices to numerator comparisons
         ← invPiForBNum_eq_invPiForB, ← invPiSqForCNum_eq_invPiSqForC,

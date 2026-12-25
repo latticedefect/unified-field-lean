@@ -11,6 +11,8 @@ import Vendor.FLT.Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_isDual
 import Vendor.Nov02.E8Hodge
 import Vendor.FLT.Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
 import Vendor.FLT.Theorems.Thm_WeierstrassCurve_Affine_IsogenyEndDatum_exists_dualEndData_dual_mem_and_norm_eq_finrankAlong
+import Vendor.FLT.Theorems.Thm_WeierstrassCurve_Affine_IsogenyEndDatum_exists_sq_lt_four_mul_and_forall_exists_finrankAlong_eq
+import Vendor.FLT.Theorems.Thm_WeierstrassCurve_Affine_natCard_ker_pointMapOfPushforward_eq_finrankAlong
 
 /-!
 # The isogeny step and the boost: heights scale by the degree, and the degree is the boost's
@@ -55,14 +57,37 @@ in the tree's Lean in any form; the abstract algebra of it is proved here, with 
   (`shioda_e8_vendored`: `T⊥ = E8(−1)`, positive definite, `240` sections of height `2`), every Kneser step of `E8` keeps
   `latB`, and so keeps the Shioda height of every section.
 
+Second pass (coordinator, 2026-12-24: "turn the named hypothesis into a theorem on the tree's canonical height"):
+
+* **`limit_scale`**, **`canon_scale`**, `canon_isog_of_bound`: if an additive `φ` between two curves satisfies
+  `|h(φP) − d h(P)| ≤ C` for the naive height, then `canon (φ P) = d · canon P` (from `canon_tendsto` on both curves and
+  `φ(2ᵐP) = 2ᵐ φ(P)`); with a dual of degree `n` the adjunction and the dual scaling follow on `canon`.
+* **`abs_logHeight_eval_sub_le`**, `naiveHeight_bound_of_forms`: a map given by homogeneous forms of degree `N` with
+  Nullstellensatz certificates (Mathlib's `logHeight_eval_le'`, `logHeight_eval_ge'`) changes heights by `N` up to a
+  constant, on vectors and on points.
+* `velu2Forms`, `velu2Cert` (+ `_hom`, `_spec`): the forms `[X² − aXZ + gZ² : XZ − aZ²]` of a 2-isogeny and their
+  certificates, `g ≠ 0`.
+* `velu2_disc`, `velu2_disc_ne`, `velu2_quotient`: for a rational root `a` of `x³ + Ax + B`, Vélu's quotient
+  (`WeierstrassCurve.veluQuotient2`, FLT vendor) is `y² = x³ + A'x + B'`, `A' = A − 5(3a² + A)`, `B' = B − 7a(3a² + A)`,
+  with `4A'³ + 27B'² = −16 (3a² + A)(3a² + 4A)²` against `4A³ + 27B² = (3a² + 4A)(3a² + A)²`.
+* `velu2Hom`, `velu2Hom_xRep`, `velu2Hom_forms`, **`velu2_canon`**: Vélu's point map, additive by
+  `WeierstrassCurve.exists_addMonoidHom_coe_eq_veluPointMap2`, as a map `E_{A,B}(ℚ) →+ E_{A',B'}(ℚ)`; its `x`-map is
+  `velu2Forms`, so `|h(φP) − 2h(P)| ≤ C`, and **`canon (φ P) = 2 · canon P`** and `⟨φP, φQ⟩ = 2⟨P, Q⟩` with no
+  hypothesis; `φ` kills `(a, 0) ≠ 0`.
+* **`endDatum_degree_adjoint`**: for an isogeny endomorphism `IsogenyEndDatum`, the dual pair of
+  `exists_dualEndData_dual_mem_and_norm_eq_finrankAlong` has `n = finrankAlong` (the degree), `n > 0`, `#ker = n`
+  (`natCard_ker_pointMapOfPushforward_eq_finrankAlong`), and the adjunction / trace bound / graph positivity hold with
+  that `n`.
+* `mw_lattice_signature`: the Kneser step keeps `latB`, of signature `(1, 9)` (`lattice_signature_1_9_vendored`).
+
 Why it is here: the BSD side of the neighbour step. The step at `p` is a boost of rapidity `log p`; the degree of the
 leg modification is measured in that rapidity; multiplication by `p` scales heights by the boost's eigenvalue `p²`; and
 for a general isogeny, scaling by its degree is the same statement as the adjunction `⟨φP, Q⟩ = ⟨P, φ̂Q⟩`.
 
-Not here: the geometric input `ĥ' ∘ φ = deg φ · ĥ` for a Néron–Tate height and a non-integer isogeny (the see-saw of
-`main.tex` 2626–2629). It is the named hypothesis of `isog_height_iff_adjoint`, `curve_isog_adjoint`, `endo_norm_form`.
-The `n` of the FLT dual pair is the `n` with `σ ∘ ρ = [n]`; its identification with `finrankAlong` is
-`IsogenyEndDatum.exists_dualEndData_dual_mem_and_norm_eq_finrankAlong` (not composed here).
+Not here: the naive-height bound for an arbitrary isogeny over `ℚ` (it is proved for the 2-isogenies `velu2Hom`; for
+others it is the hypothesis of `canon_scale`); the dual of `velu2Hom` as a map back to `E_{A,B}(ℚ)` (the FLT theorem
+`exists_variableChange_eq_veluQuotient2_veluQuotient2_comp_eq_two_smul_of_two_ne_zero` gives `φ̂ ∘ φ = [2]` up to a
+change of variables, not composed here); the curves over an algebraically closed field of (c) carry no `canon`.
 -/
 
 set_option autoImplicit false
@@ -372,6 +397,17 @@ theorem mw_lattice_step (K : KneserData cartanQ) :
   refine ⟨latB_nbrIso K, shioda_e8_vendored, e8_height_two_card_vendored, fun x => ?_⟩
   rw [latB_nbrIso, toIdx_zero_plane, latB_ι8, neg_neg]
 
+/-- **The step keeps a form of signature `(1, 9)`.** Every Kneser step of `E8` keeps `latB`
+(`latB_nbrIso`), whose signature on `ℝ¹⁰` is `(1, 9)` (`lattice_signature_1_9_vendored`). -/
+theorem mw_lattice_signature (K : KneserData cartanQ) :
+    (∀ X Y : (Fin 8 → ℚ) × ℚ × ℚ, latB (toIdx (nbrIso cartanQ K.p K.v K.y X)) (toIdx (nbrIso cartanQ K.p K.v K.y Y)) =
+      latB (toIdx X) (toIdx Y)) ∧
+    Module.finrank ℝ (Idx → ℝ) = 10 ∧
+    (∃ W : Submodule ℝ (Idx → ℝ), Module.finrank ℝ W = 9 ∧ ∀ w ∈ W, w ≠ 0 → latB w w < 0) ∧
+    (∀ W : Submodule ℝ (Idx → ℝ), (∀ w ∈ W, w ≠ 0 → 0 < latB w w) → Module.finrank ℝ W ≤ 1) ∧
+    (∃ W : Submodule ℝ (Idx → ℝ), (∀ w ∈ W, w ≠ 0 → 0 < latB w w) ∧ Module.finrank ℝ W = 1) :=
+  ⟨latB_nbrIso K, lattice_signature_1_9_vendored⟩
+
 end MWLattice
 
 /-! ## (e) From a naive-height bound to the canonical height -/
@@ -472,26 +508,27 @@ noncomputable def velu2Cert {K : Type*} [Field K] (a g : K) : Fin 2 × Fin 2 →
     ![C (1 / g) * X 1, C (-1 / g) * X 0]] ij.1 ij.2
 
 theorem velu2Forms_hom {K : Type*} [Field K] (a g : K) (j : Fin 2) : (velu2Forms a g j).IsHomogeneous 2 := by
-  have CXX : ∀ {i : Fin 2} {c : K}, (C c * X (R := K) i ^ 2).IsHomogeneous 2 := isHomogeneous_C_mul_X_pow ..
-  have CXY : ∀ {i k : Fin 2} {c : K}, (C c * X (R := K) i * X k).IsHomogeneous 2 :=
-    .mul (isHomogeneous_C_mul_X ..) (isHomogeneous_X ..)
+  have CXX : ∀ (i : Fin 2) (c : K), (C c * X (R := K) i ^ 2).IsHomogeneous 2 := fun i c =>
+    isHomogeneous_C_mul_X_pow c i 2
+  have CXY : ∀ (i k : Fin 2) (c : K), (C c * X (R := K) i * X k).IsHomogeneous 2 := fun i k c =>
+    (isHomogeneous_C_mul_X c i).mul (isHomogeneous_X K k)
   fin_cases j
-  · exact CXX.add CXY |>.add CXX
-  · exact CXY.add CXX
+  · exact ((CXX _ _).add (CXY _ _ _)).add (CXX _ _)
+  · exact (CXY _ _ _).add (CXX _ _)
 
 theorem velu2Cert_hom {K : Type*} [Field K] (a g : K) (ij : Fin 2 × Fin 2) : (velu2Cert a g ij).IsHomogeneous 1 := by
-  have CX : ∀ {i : Fin 2} {c : K}, (C c * X (R := K) i).IsHomogeneous 1 := isHomogeneous_C_mul_X ..
+  have CX : ∀ (i : Fin 2) (c : K), (C c * X (R := K) i).IsHomogeneous 1 := fun i c => isHomogeneous_C_mul_X c i
   obtain ⟨i, j⟩ := ij
   fin_cases i <;> fin_cases j
-  · exact CX.add CX
-  · exact CX.add CX
-  · exact CX
-  · exact CX
+  · exact (CX _ _).add (CX _ _)
+  · exact (CX _ _).add (CX _ _)
+  · exact CX _ _
+  · exact CX _ _
 
 theorem velu2Cert_spec {K : Type*} [Field K] {a g : K} (hg : g ≠ 0) (x : Fin 2 → K) (k : Fin 2) :
     ∑ j, (velu2Cert a g (k, j)).eval x * (velu2Forms a g j).eval x = x k ^ (1 + 2) := by
   fin_cases k <;>
-    simp [velu2Cert, velu2Forms, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [velu2Cert, velu2Forms, Fin.sum_univ_two] <;> (field_simp; ring)
 
 end FormBound
 
@@ -554,8 +591,7 @@ theorem velu2_quotient (A B a : ℤ) :
   have hgx := velu2_gx A B a
   ext <;> simp only [veluQuotient2_a₁, veluQuotient2_a₂, veluQuotient2_a₃, veluQuotient2_a₄, veluQuotient2_a₆,
     hgx] <;> simp [shortWeierstrass, velu2A, velu2B, b₂]
-  · ring
-  · ring
+  all_goals ring
 
 theorem velu2_Δ {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDiscr A B ≠ 0) :
     ((shortWeierstrass A B).veluQuotient2 (a : ℚ) 0).Δ ≠ 0 := by
@@ -574,7 +610,7 @@ noncomputable def velu2Hom {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCu
 theorem velu2Hom_xRep {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDiscr A B ≠ 0)
     (P : ShortWeierstrassPoint A B) :
     (velu2Hom h hd P).xRep = (veluPointMap2 two_ne_zero (velu2_equation h) (velu2_gy A B a) (velu2_Δ h hd) P).xRep := by
-  haveI := isElliptic_shortWeierstrass hd
+  have := isElliptic_shortWeierstrass hd
   have hs := Classical.choose_spec (exists_addMonoidHom_coe_eq_veluPointMap2
     (shortWeierstrass A B) two_ne_zero (velu2_equation h) (velu2_gy A B a) (velu2_Δ h hd))
   simp only [velu2Hom, AddMonoidHom.coe_comp, Function.comp_apply, xRep_ptCast]
@@ -589,13 +625,14 @@ theorem velu2Hom_forms {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicD
   cases P with
   | zero =>
     refine ⟨1, one_ne_zero, ?_⟩
-    funext j; fin_cases j <;> simp [velu2Forms]
+    funext j; fin_cases j <;> simp [velu2Forms, Point.xRep]
   | some x y hxy =>
     by_cases hx : x = (a : ℚ)
     · rw [veluPointMap2_some_of_eq _ _ _ _ hxy hx]
       refine ⟨((3 * a ^ 2 + A : ℤ) : ℚ), hg, ?_⟩
       subst hx
-      funext j; fin_cases j <;> simp [velu2Forms] <;> ring
+      funext j; fin_cases j <;> simp [velu2Forms, Point.xRep]
+      all_goals ring
     · rw [veluPointMap2_some_of_ne _ _ _ _ hxy hx]
       have hd0 : x - a ≠ 0 := sub_ne_zero.mpr hx
       refine ⟨x - a, hd0, ?_⟩
@@ -623,7 +660,7 @@ theorem velu2_canon {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDisc
   have hC' : ∀ P, |(velu2Hom h hd P).naiveHeight - (2 : ℝ) * P.naiveHeight| ≤ C := fun P => by
     simpa using hC P
   have hs : ∀ P, canon (velu2Hom h hd P) = 2 * canon P := canon_scale hd hd' _ 2 C hC'
-  haveI := isElliptic_shortWeierstrass hd
+  have := isElliptic_shortWeierstrass hd
   have hns : (shortWeierstrass A B).toAffine.Nonsingular (a : ℚ) 0 :=
     ((shortWeierstrass A B).toAffine.equation_iff_nonsingular).mp (velu2_equation h)
   refine ⟨hd', ⟨C, hC'⟩, hs, isog_pair_scale _ 2 hs, .some _ _ hns, by simp, rfl, ?_⟩
@@ -633,7 +670,8 @@ theorem velu2_canon {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDisc
   | zero => rfl
   | some x y hxy =>
     rw [hφ] at e
-    simp at e
+    have e1 := congrFun e 1
+    simp [Point.xRep] at e1
 
 end Velu2
 
@@ -654,7 +692,9 @@ theorem endDatum_degree_adjoint {F : Type*} [Field F] [DecidableEq F] [IsAlgClos
     (hNs : ∀ D : IsogenyEndDatum W, NormFormulaAlong F D.ι D.hfin) (D : IsogenyEndDatum W) :
     ∃ σ ∈ isogenyEndSubring W hNs, ∃ t : ℤ,
       AddMonoidHom.IsDualPair (D.pointEnd (hNs D)) σ (finrankAlong F D.ι : ℤ) ∧
-      (D.pointEnd (hNs D) : W.Point →+ W.Point) + σ = t • AddMonoidHom.id _ ∧ 0 < finrankAlong F D.ι ∧
+      ((D.pointEnd (hNs D) : W.Point →+ W.Point) + σ : W.Point →+ W.Point) =
+        (t • AddMonoidHom.id W.Point : W.Point →+ W.Point) ∧ 0 < finrankAlong F D.ι ∧
+      Nat.card (D.pointEnd (hNs D) : W.Point →+ W.Point).ker = finrankAlong F D.ι ∧
       ∀ H : W.Point → ℝ, (∀ P Q, H (P + Q) + H (P - Q) = 2 * H P + 2 * H Q) →
         ((∀ P, H (D.pointEnd (hNs D) P) = ((finrankAlong F D.ι : ℤ) : ℝ) * H P) ↔
           ∀ P Q, RH.MordellWeil.polar H (D.pointEnd (hNs D) P) Q = RH.MordellWeil.polar H P (σ Q)) ∧
@@ -664,17 +704,19 @@ theorem endDatum_degree_adjoint {F : Type*} [Field F] [DecidableEq F] [IsAlgClos
   obtain ⟨DD, hmem, hnorm⟩ := IsogenyEndDatum.exists_dualEndData_dual_mem_and_norm_eq_finrankAlong hNs D
   have hdp : AddMonoidHom.IsDualPair (D.pointEnd (hNs D)) DD.dual (finrankAlong F D.ι : ℤ) := by
     rw [← hnorm]; exact DD.isDualPair
-  have htr : (D.pointEnd (hNs D) : W.Point →+ W.Point) + DD.dual = DD.trace • AddMonoidHom.id _ := by
-    ext P
+  have htr : ((D.pointEnd (hNs D) : W.Point →+ W.Point) + DD.dual : W.Point →+ W.Point) =
+      (DD.trace • AddMonoidHom.id W.Point : W.Point →+ W.Point) := by
+    refine AddMonoidHom.ext fun P => ?_
     have := DFunLike.congr_fun DD.add_dual P
     rw [AddMonoid.End.intCast_apply] at this
-    simpa using this
+    exact this
   have hpos : 0 < finrankAlong F D.ι := by
-    letI := algebraAlong D.ι
-    haveI : Module.Finite W.FunctionField W.FunctionField := D.hfin
-    exact Module.finrank_pos
+    exact P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_sq_lt_four_mul_and_forall_exists_finrankAlong_eq.Ws13S7.finrankAlong_pos
+      D.ι D.hfin
   have hn : ((finrankAlong F D.ι : ℕ) : ℤ) ≠ 0 := by exact_mod_cast hpos.ne'
-  refine ⟨DD.dual, hmem, DD.trace, hdp, htr, hpos, fun H hH => ⟨isog_height_iff_adjoint hH hH hdp hn,
+  have hker : Nat.card (D.pointEnd (hNs D) : W.Point →+ W.Point).ker = finrankAlong F D.ι :=
+    natCard_ker_pointMapOfPushforward_eq_finrankAlong W W D.ι D.hι D.hfin (hNs D)
+  refine ⟨DD.dual, hmem, DD.trace, hdp, htr, hpos, hker, fun H hH => ⟨isog_height_iff_adjoint hH hH hdp hn,
     fun h0 hs ⟨P, hP⟩ => endo_graphPositive hH h0 hpos hdp htr hs hP⟩⟩
 
 end DegreeNorm
@@ -723,3 +765,4 @@ end RH.PlaneJoins
 #print axioms RH.PlaneJoins.velu2Hom_forms
 #print axioms RH.PlaneJoins.velu2_canon
 #print axioms RH.PlaneJoins.endDatum_degree_adjoint
+#print axioms RH.PlaneJoins.mw_lattice_signature

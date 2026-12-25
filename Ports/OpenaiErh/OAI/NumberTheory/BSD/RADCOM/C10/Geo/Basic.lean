@@ -48,7 +48,7 @@ theorem cov_legal (h : Z ∈ G.dom) (ω : Ω) : G.P.Legal (G.cov Z ω) :=
   legal_of_le h (le_add_of_nonneg_right (G.noise_nonneg ω))
 
 theorem base_lipschitz : ∃ K, LipschitzWith K G.base :=
-  ⟨_, (isometry_add_left G.X).lipschitzWith.comp (HMat.pushL G.B).lipschitzWith⟩
+  ⟨_, (isometry_add_left G.X).lipschitz.comp (HMat.pushL G.B).lipschitz⟩  -- PORT: their `.lipschitzWith`
 
 theorem continuous_base : Continuous G.base :=
   G.base_lipschitz.choose_spec.continuous

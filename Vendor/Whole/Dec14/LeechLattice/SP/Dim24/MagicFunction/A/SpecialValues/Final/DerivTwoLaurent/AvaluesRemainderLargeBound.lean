@@ -82,7 +82,7 @@ lemma tendsto_I_mul_coe_atTop_Iinf :
   have hEq : (Complex.im ∘ fun t : ℝ => (Complex.I : ℂ) * (t : ℂ)) = fun t : ℝ => t := by
     funext t
     simp [Function.comp, mul_comm]
-  simpa [hEq] using (tendsto_id : Tendsto (fun t : ℝ => t) atTop atTop)
+  simpa [hEq] using! (tendsto_id : Tendsto (fun t : ℝ => t) atTop atTop)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 instance : NeBot I∞ := by
   -- For any `t ∈ atTop`, pick a complex number with large enough imaginary part.
@@ -132,7 +132,7 @@ theorem exists_bound_varphi₁_sub_principal_Ici_one :
               Dim24.varphi₁ (UpperHalfPlane.ofComplex z) -
                 c1 / SpecialValuesVarphi₁Limits.q ((UpperHalfPlane.ofComplex z : ℍ) : ℂ))
             I∞ (𝓝 c0) := by
-      simpa [c1, c0] using
+      simpa [c1, c0] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         (SpecialValuesVarphi₁Limits.tendsto_varphi₁_sub_const_div_q.comp
           UpperHalfPlane.tendsto_comap_im_ofComplex)
     -- Replace `q ((ofComplex z : ℍ) : ℂ)` by `q z` (eventually, since `im z → ∞`).
@@ -171,7 +171,7 @@ theorem exists_bound_varphi₁_sub_principal_Ici_one :
       -- `q(z) = exp(2π i z)` is entire.
       have hlin : Differentiable ℂ (fun z : ℂ => (2 * (π : ℂ) * Complex.I) * z) :=
         (differentiable_id.const_mul (2 * (π : ℂ) * Complex.I))
-      simpa [mul_assoc] using (Complex.differentiable_exp.comp hlin)
+      simpa [mul_assoc] using! (Complex.differentiable_exp.comp hlin)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hq_ne : ∀ z : ℂ, SpecialValuesVarphi₁Limits.q z ≠ 0 := SpecialValuesVarphi₁Limits.q_ne_zero
     have hdivq : DifferentiableOn ℂ (fun z : ℂ => c1 / SpecialValuesVarphi₁Limits.q z) s := by
       have hinv : Differentiable ℂ (fun z : ℂ => (SpecialValuesVarphi₁Limits.q z)⁻¹) :=
@@ -245,12 +245,12 @@ theorem exists_bound_varphi₁_sub_principal_Ici_one :
   have hcont_varphi₁ : Continuous (Dim24.varphi₁ : ℍ → ℂ) := SpecialValuesAux.continuous_varphi₁
   have hcont_q : Continuous (fun z : ℂ => SpecialValuesVarphi₁Limits.q z) := by
     -- `SpecialValuesDeriv.q` is just an alias for `SpecialValuesVarphi₁Limits.q`.
-    simpa [SpecialValuesDeriv.q] using (SpecialValuesDeriv.continuous_q)
+    simpa [SpecialValuesDeriv.q] using! (SpecialValuesDeriv.continuous_q)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcont_c1divq : Continuous fun z : ℂ => c1 / SpecialValuesVarphi₁Limits.q z := by
     have hq_ne : ∀ z : ℂ, SpecialValuesVarphi₁Limits.q z ≠ 0 := SpecialValuesVarphi₁Limits.q_ne_zero
     have hq_inv : Continuous fun z : ℂ => (SpecialValuesVarphi₁Limits.q z)⁻¹ :=
       Continuous.inv₀ hcont_q hq_ne
-    simpa [div_eq_mul_inv, mul_assoc] using (continuous_const.mul hq_inv)
+    simpa [div_eq_mul_inv, mul_assoc] using! (continuous_const.mul hq_inv)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcont_it :
       Continuous fun x : Set.Icc (1 : ℝ) A' => (Complex.I : ℂ) * ((x : ℝ) : ℂ) := by
     fun_prop
@@ -263,12 +263,12 @@ theorem exists_bound_varphi₁_sub_principal_Ici_one :
       have hcont_on : ContinuousOn Dim24.varphi₁.resToImagAxis (Set.Icc (1 : ℝ) A') :=
         (Function.continuousOn_resToImagAxis_Ici_one_of (F := Dim24.varphi₁) hcont_varphi₁).mono
           fun _ ht => ht.1
-      simpa [continuousOn_iff_continuous_restrict] using hcont_on
+      simpa [continuousOn_iff_continuous_restrict] using! hcont_on  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have h2 :
         Continuous fun x : Set.Icc (1 : ℝ) A' =>
           c1 / SpecialValuesVarphi₁Limits.q ((Complex.I : ℂ) * ((x : ℝ) : ℂ)) :=
       hcont_c1divq.comp hcont_it
-    simpa [numFun] using (h1.sub h2).sub continuous_const
+    simpa [numFun] using! (h1.sub h2).sub continuous_const  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases (SpecialValuesDeriv.exists_bound_norm_of_continuous (f := numFun) hcont_num) with ⟨M, hM⟩
   let C1 : ℝ := max C (max (M / Real.exp (-(2 * Real.pi) * A')) 0)
   have hC1nonneg : 0 ≤ C1 :=
@@ -435,7 +435,7 @@ theorem exists_bound_varphi₂_sub_principal_Ici_one :
                         (2 : ℕ) -
                 c1 / SpecialValuesVarphi₁Limits.q ((UpperHalfPlane.ofComplex z : ℍ) : ℂ))
             I∞ (𝓝 c0) := by
-      simpa [c2, c1, c0] using
+      simpa [c2, c1, c0] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         (SpecialValuesVarphi₂Limits.tendsto_varphi₂_sub_c864_div_q_sq_sub_l_div_q.comp
           UpperHalfPlane.tendsto_comap_im_ofComplex)
     have hqEv :
@@ -478,7 +478,7 @@ theorem exists_bound_varphi₂_sub_principal_Ici_one :
     have hE6 : DifferentiableOn ℂ ((E₆ : ℍ → ℂ) ∘ UpperHalfPlane.ofComplex) s :=
       UpperHalfPlane.mdifferentiable_iff.mp E₆.holo'
     have hΔ : DifferentiableOn ℂ (Δ ∘ UpperHalfPlane.ofComplex) s := by
-      simpa [Delta_apply] using
+      simpa [Delta_apply] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         (UpperHalfPlane.mdifferentiable_iff.mp
           (Delta.holo' : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun z : ℍ => Delta z)))
     let E4c : ℂ → ℂ := fun z => E₄ (UpperHalfPlane.ofComplex z)
@@ -515,7 +515,7 @@ theorem exists_bound_varphi₂_sub_principal_Ici_one :
       unfold SpecialValuesVarphi₁Limits.q
       have hlin : Differentiable ℂ (fun z : ℂ => (2 * (π : ℂ) * Complex.I) * z) :=
         (differentiable_id.const_mul (2 * (π : ℂ) * Complex.I))
-      simpa [mul_assoc] using (Complex.differentiable_exp.comp hlin)
+      simpa [mul_assoc] using! (Complex.differentiable_exp.comp hlin)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hq_ne : ∀ z : ℂ, SpecialValuesVarphi₁Limits.q z ≠ 0 := SpecialValuesVarphi₁Limits.q_ne_zero
     have hq2 : Differentiable ℂ fun z : ℂ => (SpecialValuesVarphi₁Limits.q z) ^ (2 : ℕ) := hq.pow 2
     have hq2_ne : ∀ z : ℂ, (SpecialValuesVarphi₁Limits.q z) ^ (2 : ℕ) ≠ 0 := by
@@ -597,21 +597,21 @@ theorem exists_bound_varphi₂_sub_principal_Ici_one :
   have hA' : 1 ≤ A' := le_max_right _ _
   have hcont_varphi₂ : Continuous (Dim24.varphi₂ : ℍ → ℂ) := SpecialValuesDeriv.continuous_varphi₂
   have hcont_q : Continuous (fun z : ℂ => SpecialValuesVarphi₁Limits.q z) := by
-    simpa [SpecialValuesDeriv.q] using (SpecialValuesDeriv.continuous_q)
+    simpa [SpecialValuesDeriv.q] using! (SpecialValuesDeriv.continuous_q)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcont_q2 : Continuous fun z : ℂ => (SpecialValuesVarphi₁Limits.q z) ^ (2 : ℕ) :=
     hcont_q.pow 2
   have hcont_c1divq : Continuous fun z : ℂ => c1 / SpecialValuesVarphi₁Limits.q z := by
     have hq_ne : ∀ z : ℂ, SpecialValuesVarphi₁Limits.q z ≠ 0 := SpecialValuesVarphi₁Limits.q_ne_zero
     have hq_inv : Continuous fun z : ℂ => (SpecialValuesVarphi₁Limits.q z)⁻¹ :=
       Continuous.inv₀ hcont_q hq_ne
-    simpa [div_eq_mul_inv, mul_assoc] using (continuous_const.mul hq_inv)
+    simpa [div_eq_mul_inv, mul_assoc] using! (continuous_const.mul hq_inv)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcont_c2divq2 : Continuous fun z : ℂ => c2 / (SpecialValuesVarphi₁Limits.q z) ^ (2 : ℕ) := by
     have hq2_ne : ∀ z : ℂ, (SpecialValuesVarphi₁Limits.q z) ^ (2 : ℕ) ≠ 0 := by
       intro z
       exact pow_ne_zero 2 (SpecialValuesVarphi₁Limits.q_ne_zero z)
     have hq2_inv : Continuous fun z : ℂ => ((SpecialValuesVarphi₁Limits.q z) ^ (2 : ℕ))⁻¹ :=
       Continuous.inv₀ hcont_q2 hq2_ne
-    simpa [div_eq_mul_inv, mul_assoc] using (continuous_const.mul hq2_inv)
+    simpa [div_eq_mul_inv, mul_assoc] using! (continuous_const.mul hq2_inv)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   let numFun : Set.Icc (1 : ℝ) A' → ℂ :=
     fun x =>
       Dim24.varphi₂.resToImagAxis (x : ℝ) -
@@ -625,7 +625,7 @@ theorem exists_bound_varphi₂_sub_principal_Ici_one :
       have hcont_on : ContinuousOn Dim24.varphi₂.resToImagAxis (Set.Icc (1 : ℝ) A') :=
         (Function.continuousOn_resToImagAxis_Ici_one_of (F := Dim24.varphi₂) hcont_varphi₂).mono
           fun _ ht => ht.1
-      simpa [continuousOn_iff_continuous_restrict] using hcont_on
+      simpa [continuousOn_iff_continuous_restrict] using! hcont_on  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have h2 : Continuous fun x : Set.Icc (1 : ℝ) A' =>
         c2 / (SpecialValuesVarphi₁Limits.q ((Complex.I : ℂ) * ((x : ℝ) : ℂ))) ^ (2 : ℕ) :=
       hcont_c2divq2.comp hcont_it
@@ -633,7 +633,7 @@ theorem exists_bound_varphi₂_sub_principal_Ici_one :
         Continuous fun x : Set.Icc (1 : ℝ) A' =>
           c1 / SpecialValuesVarphi₁Limits.q ((Complex.I : ℂ) * ((x : ℝ) : ℂ)) :=
       hcont_c1divq.comp hcont_it
-    simpa [numFun] using ((h1.sub h2).sub h3).sub continuous_const
+    simpa [numFun] using! ((h1.sub h2).sub h3).sub continuous_const  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   rcases (SpecialValuesDeriv.exists_bound_norm_of_continuous (f := numFun) hcont_num) with ⟨M, hM⟩
   let C2' : ℝ := max C (max (M / Real.exp (-(2 * Real.pi) * A')) 0)
   have hC2'nonneg : 0 ≤ C2' :=

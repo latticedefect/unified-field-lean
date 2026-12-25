@@ -112,7 +112,7 @@ theorem sharpGolay_unique_of_biplane  -- PORT: dropped `public`
           SharpGolayUniqueFromBiplaneAux.Transported.permuteWord_u E₁ E₂ τ hτ
         have hLu : L.toLinearMap E₁.u = E₂.u := by
           -- `permuteLinearEquiv` has `toFun = permuteWord`.
-          simpa [L, GolayUniquenessSteps.CodeFromOctads.permuteLinearEquiv] using hu
+          simpa [L, GolayUniquenessSteps.CodeFromOctads.permuteLinearEquiv] using! hu  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         -- `E₂.u ∈ C₂`
         have : E₂.u ∈ LinearCode.submodule (n := 24) C₂ h₂.linear := by
           simpa using E₂.huC
@@ -125,7 +125,7 @@ theorem sharpGolay_unique_of_biplane  -- PORT: dropped `public`
         have hLv :
             L.toLinearMap (E₁.v i) =
               E₂.v (π i) := by
-          simpa [L, GolayUniquenessSteps.CodeFromOctads.permuteLinearEquiv] using hv
+          simpa [L, GolayUniquenessSteps.CodeFromOctads.permuteLinearEquiv] using! hv  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         have :
             E₂.v (π i) ∈ LinearCode.submodule (n := 24) C₂ h₂.linear := by
           simpa [π] using E₂.hvC _

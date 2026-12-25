@@ -73,7 +73,7 @@ lemma f0_strip_cancel_I6 (u : ℝ) (hu : expU u 1 = 1) (hu0 : 0 ≤ u) :  -- POR
         ContinuousOn (fun z : ℂ => varphi' z * (((2 : ℂ) * z) - 1) * expU u z)
           (Set.uIcc (0 : ℝ) 1 ×ℂ (Set.Ici (1 : ℝ))) :=
       (hcont_varphi'.mul hpoly.continuousOn).mul hexp.continuousOn
-    simpa [f0] using hmul
+    simpa [f0] using! hmul  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcont :
       ContinuousOn fStrip (Set.uIcc (0 : ℝ) 1 ×ℂ (Set.Ici (1 : ℝ))) := by
     refine hcont_f0.congr ?_
@@ -87,7 +87,7 @@ lemma f0_strip_cancel_I6 (u : ℝ) (hu : expU u 1 = 1) (hu0 : 0 ≤ u) :  -- POR
         DifferentiableAt ℂ fStrip z := by
     intro z hz
     have hzIm1 : z.im ∈ Set.Ioi (1 : ℝ) := by
-      simpa [mem_reProdIm] using (mem_reProdIm.1 (by simpa using hz.1)).2
+      simpa [mem_reProdIm] using! (mem_reProdIm.1 (by simpa using! hz.1)).2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hzIm : 0 < z.im := lt_of_lt_of_le (by norm_num) (le_of_lt hzIm1)
     have hzRe : z.re ∈ Set.Ioo (0 : ℝ) 1 := by
       have hzRe' : z.re ∈ Set.Ioo (min (0 : ℝ) 1) (max (0 : ℝ) 1) :=
@@ -110,7 +110,7 @@ lemma f0_strip_cancel_I6 (u : ℝ) (hu : expU u 1 = 1) (hu0 : 0 ≤ u) :  -- POR
       unfold expU
       fun_prop
     have hAt_f0 : DifferentiableAt ℂ (f0 u) z := by
-      simpa [f0] using (hAtVarphi'.mul hpoly).mul hexp
+      simpa [f0] using! (hAtVarphi'.mul hpoly).mul hexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hEqStrip : (fun w : ℂ => fStrip w) =ᶠ[𝓝 z] fun w : ℂ => f0 u w := by
       have hnhdsRe : Set.Ioo (0 : ℝ) 1 ∈ 𝓝 z.re := isOpen_Ioo.mem_nhds hzRe
       have hnhds : {w : ℂ | w.re ∈ Set.Ioo (0 : ℝ) 1} ∈ 𝓝 z :=
@@ -180,11 +180,11 @@ lemma f0_strip_cancel_I6 (u : ℝ) (hu : expU u 1 = 1) (hu0 : 0 ≤ u) :  -- POR
       have h1' :
           IntegrableOn (fun t : ℝ => (Cφ : ℝ) * Real.exp (-(2 * Real.pi) * t))
             (Set.Ici (1 : ℝ)) volume := by
-        simpa [mul_assoc] using hI0.const_mul (Cφ : ℝ)
+        simpa [mul_assoc] using! hI0.const_mul (Cφ : ℝ)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have h2' :
           IntegrableOn (fun t : ℝ => (2 * (Cφ : ℝ)) * (t * Real.exp (-(2 * Real.pi) * t)))
             (Set.Ici (1 : ℝ)) volume := by
-        simpa [mul_assoc, mul_left_comm, mul_comm] using hI1.const_mul (2 * (Cφ : ℝ))
+        simpa [mul_assoc, mul_left_comm, mul_comm] using! hI1.const_mul (2 * (Cφ : ℝ))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hsum :
           IntegrableOn (fun t : ℝ =>
               (Cφ : ℝ) * Real.exp (-(2 * Real.pi) * t) +
@@ -327,7 +327,7 @@ lemma f0_strip_cancel_I6 (u : ℝ) (hu : expU u 1 = 1) (hu0 : 0 ≤ u) :  -- POR
       have hdomIci :
           IntegrableOn (fun t : ℝ => (‖(2 : ℂ)‖ * Cφ) * Real.exp (-(2 * Real.pi) * t))
             (Set.Ici (1 : ℝ)) volume := by
-        simpa [mul_assoc] using hI0.const_mul (‖(2 : ℂ)‖ * Cφ)
+        simpa [mul_assoc] using! hI0.const_mul (‖(2 : ℂ)‖ * Cφ)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hdom :
           IntegrableOn (fun t : ℝ => (‖(2 : ℂ)‖ * Cφ) * Real.exp (-(2 * Real.pi) * t))
             (Set.Ioi (1 : ℝ)) volume := hdomIci.mono_set (by
@@ -593,7 +593,7 @@ lemma f0_strip_cancel_I6 (u : ℝ) (hu : expU u 1 = 1) (hu0 : 0 ≤ u) :  -- POR
               ((Cφ * Real.exp (-(2 * Real.pi) * z.im)) * (5 * z.im)) * ‖expU u z‖ ≤
                 ((Cφ * Real.exp (-(2 * Real.pi) * z.im)) * (5 * z.im)) * 1 :=
             mul_le_mul_of_nonneg_left hexp_le hprod0
-          lia
+          exact (hace.trans hce).trans_eq (by ring)  -- PORT: was `lia` (v4.33.1 `grind` fails)
         simpa [this, f0, mul_assoc] using hgoal
       have hzImM0 : M0 ≤ z.im := le_trans (le_max_right _ _) hzIm
       have hsmall : (5 * Cφ) * (z.im * Real.exp (-(2 * Real.pi) * z.im)) < ε := by

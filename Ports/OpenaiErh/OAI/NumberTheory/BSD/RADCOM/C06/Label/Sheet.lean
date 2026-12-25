@@ -177,7 +177,7 @@ lemma cut_eq_bot (hs : MeasurableSet s) : L.cut s = ⊥ ↔ L.law s = 0 := by
   rw [← L.cut_empty, L.cut_eq_iff hs .empty, ae_eq_empty]
 
 lemma cut_eq_full (hs : MeasurableSet s) : L.cut s = X.full ↔ ∀ᵐ x ∂L.law, x ∈ s := by
-  rw [← L.cut_univ, L.cut_eq_iff hs .univ, eventuallyEqSet_univ]
+  rw [← L.cut_univ, L.cut_eq_iff hs .univ, eventuallyEq_univ]  -- PORT: their `eventuallyEqSet_univ`
   rfl
 
 open scoped symmDiff

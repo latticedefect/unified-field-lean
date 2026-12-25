@@ -52,7 +52,7 @@ def perm (g : G) : Equiv.Perm X := ⟨s g,s g⁻¹,s.inv_act g,s.act_inv g⟩
 lemma injective (g : G) : Function.Injective (s g) := (s.perm g).injective
 
 lemma eq (g : G) (x y : X) : s g x = y ↔ x = s g⁻¹ y :=
-  (s.perm g).apply_eq_iff_eq_symm
+  (s.perm g).apply_eq_iff_eq_symm_apply  -- PORT: their `apply_eq_iff_eq_symm`
 
 /-- A free orbit-point (no stabilizer in Q). -/
 def Free (Q : Subgroup G) (x : X) : Prop := ∀ g ∈ Q, s g x = x → g = 1

@@ -134,7 +134,7 @@ instance : TopologicalSpace (Duo χ) :=
 lemma inducing : Topology.IsInducing (fun x : Duo χ => (x.ga,x.base)) := ⟨rfl⟩
 
 instance [IsTopologicalGroup B] : IsTopologicalGroup (Duo χ) :=
-  inducing.isTopologicalGroup ((gaHom χ).prod (baseHom χ))
+  inducing.topologicalGroup ((gaHom χ).prod (baseHom χ))  -- PORT: their `isTopologicalGroup`
 
 lemma continuous_ga : Continuous (ga (χ := χ)) := inducing.continuous.fst
 

@@ -255,7 +255,7 @@ lemma differentiableOn_varphiOfComplex :  -- PORT: dropped `public`
   have hE6 : DifferentiableOn ℂ ((E₆ : ℍ → ℂ) ∘ UpperHalfPlane.ofComplex) s :=
     (UpperHalfPlane.mdifferentiable_iff.mp E₆.holo')
   have hΔ : DifferentiableOn ℂ (Δ ∘ UpperHalfPlane.ofComplex) s := by
-    simpa [Delta_apply] using
+    simpa [Delta_apply] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (UpperHalfPlane.mdifferentiable_iff.mp
         (Delta.holo' : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun z : ℍ => Delta z)))
   -- Convenience: pointwise versions.

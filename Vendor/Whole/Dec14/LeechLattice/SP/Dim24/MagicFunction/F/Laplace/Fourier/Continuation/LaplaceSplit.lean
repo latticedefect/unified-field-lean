@@ -55,7 +55,7 @@ lemma integrableOn_kernelIntegrand_Ioi_one {u : ℂ} (hu : 2 < u.re) :  -- PORT:
           have hval : Continuous fun p : s => ((p : ℝ) : ℂ) :=
             (Complex.continuous_ofReal.comp continuous_subtype_val)
           have hbase : Continuous fun p : s => (Complex.I : ℂ) * ((p : ℝ) : ℂ) := by
-            simpa using (continuous_const.mul hval)
+            simpa using! (continuous_const.mul hval)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
           simpa [Dim24.it] using
             Continuous.upperHalfPlaneMk hbase (fun p => by
               have : 0 < (p : ℝ) := hp0 p
@@ -66,11 +66,11 @@ lemma integrableOn_kernelIntegrand_Ioi_one {u : ℂ} (hu : 2 < u.re) :  -- PORT:
           have hinv : Continuous fun p : s => (1 / (p : ℝ) : ℝ) := by
             have hval : Continuous fun p : s => (p : ℝ) := continuous_subtype_val
             have hne : ∀ p : s, (p : ℝ) ≠ 0 := fun p => ne_of_gt (hp0 p)
-            simpa [one_div] using (hval.inv₀ hne)
+            simpa [one_div] using! (hval.inv₀ hne)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
           have hbase : Continuous fun p : s => (Complex.I : ℂ) * (((1 / (p : ℝ) : ℝ) : ℂ)) := by
             have hcast : Continuous fun p : s => ((1 / (p : ℝ) : ℝ) : ℂ) :=
               Complex.continuous_ofReal.comp hinv
-            simpa using (continuous_const.mul hcast)
+            simpa using! (continuous_const.mul hcast)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
           simpa [Dim24.iOverT, Dim24.it] using
             Continuous.upperHalfPlaneMk hbase (fun p => by
               have : 0 < (1 / (p : ℝ) : ℝ) := one_div_pos.2 (hp0 p)
@@ -84,13 +84,13 @@ lemma integrableOn_kernelIntegrand_Ioi_one {u : ℂ} (hu : 2 < u.re) :  -- PORT:
               ((π : ℂ) / (28304640 : ℂ)) * ((p : ℝ) : ℂ) ^ (10 : ℕ) * varphi (iOverT (p : ℝ) (hp0
               p))
                 := by
-            simpa [BKernel, mul_assoc] using
+            simpa [BKernel, mul_assoc] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
               (continuous_const.mul (ht10.mul (hvarphi.comp h_iOverT)))
           have hterm2 : Continuous fun p : s =>
               (1 / ((65520 : ℂ) * π)) * ψI (it (p : ℝ) (hp0 p)) := by
             have hc2 : Continuous fun _ : s => (1 / ((65520 : ℂ) * π) : ℂ) := continuous_const
             exact hc2.mul (hψ.comp h_it)
-          simpa [BKernel, add_assoc, mul_assoc] using hterm1.add hterm2
+          simpa [BKernel, add_assoc, mul_assoc] using! hterm1.add hterm2  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
         have hExp : Continuous fun p : s =>
             Complex.exp (-(π : ℂ) * u * ((p : ℝ) : ℂ)) := by
           fun_prop
@@ -101,7 +101,7 @@ lemma integrableOn_kernelIntegrand_Ioi_one {u : ℂ} (hu : 2 < u.re) :  -- PORT:
           funext p
           have hp0' : 0 < (p : ℝ) := hp0 p
           simp [kernelIntegrand, BKernel0, hp0', mul_assoc]
-        simpa [hEq] using (hBK.mul hExp)
+        simpa [hEq] using! (hBK.mul hExp)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       -- transport back to a `ContinuousOn` statement on `ℝ`.
       simpa [s] using (continuousOn_iff_continuous_restrict.2 hcont_restrict)
     simpa [μ] using (hcontOn.aestronglyMeasurable (μ := volume) measurableSet_Ioi)
@@ -147,7 +147,7 @@ lemma integrableOn_kernelIntegrand_Ioi_one {u : ℂ} (hu : 2 < u.re) :  -- PORT:
       h1.const_mul (K * Cφ1q)
     have h0' : Integrable (fun t : ℝ => CDq * Real.exp (-bPos * t)) μ :=
       h0.const_mul CDq
-    simpa [boundSum, add_assoc] using (h2'.add (h1'.add h0'))
+    simpa [boundSum, add_assoc] using! (h2'.add (h1'.add h0'))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hboundProd_int : Integrable boundProd μ := by
     have hEq : boundProd =ᵐ[μ] boundSum := by
       refine Filter.Eventually.of_forall ?_

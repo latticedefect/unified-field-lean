@@ -208,7 +208,7 @@ lemma lambert_formula (N : ℕ) [NeZero N] [Weighted] : ∃ L, LambertFormula N 
   obtain ⟨L, h⟩ := Weighted.lambert
   refine ⟨L, ?_⟩
   intro v hv z m A t u u'
-  have hA : ‖A‖ = 1 := by simp [A, ZMod.stdAddChar_apply]
+  have hA : ‖A‖ = 1 := Circle.norm_coe _  -- PORT: their `by simp [A, ZMod.stdAddChar_apply]`
   have ht : ‖t‖ < 1 := (q_mem _ z).2
   have he : ex z = t^N := by
     rw [q_pow]

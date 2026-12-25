@@ -56,7 +56,7 @@ private lemma I₁'_eq_integral_g_Ioo (x : ℝ) :
     integral_Ioc_eq_integral_Ioo]
 
 private lemma continuous_coeff : Continuous coeff := by
-  simpa [coeff] using (continuous_const.mul continuous_z₁')
+  simpa [coeff] using! (continuous_const.mul continuous_z₁')  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 private lemma continuousOn_varphi'_neg_one_div_z₁'_add_one :
     ContinuousOn (fun t : ℝ => varphi' (-1 / (z₁' t + 1))) (Ioo (0 : ℝ) 1) := by
@@ -74,33 +74,33 @@ private lemma continuousOn_varphi'_neg_one_div_z₁'_add_one :
     intro t ht
     exact one_le_one_div ht.1 (le_of_lt ht.2)
   have hcont : ContinuousOn (fun t : ℝ => varphi.resToImagAxis (1 / t)) (Ioo (0 : ℝ) 1) := by
-    simpa using
+    simpa using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (VarphiExpBounds.continuousOn_varphi_resToImagAxis_Ici_one.comp hdiv hdiv_maps)
   exact hcont.congr hEq
 
 private lemma continuousOn_h : ContinuousOn h (Ioo (0 : ℝ) 1) := by
   have hpow : ContinuousOn (fun t : ℝ => (z₁' t + 1) ^ (10 : ℕ)) (Ioo (0 : ℝ) 1) :=
     ((continuous_z₁'.add continuous_const).pow 10).continuousOn
-  simpa [h, mul_assoc] using
+  simpa [h, mul_assoc] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (continuousOn_const.mul (continuousOn_varphi'_neg_one_div_z₁'_add_one.mul hpow))
 
 private lemma continuous_g (x : ℝ) : Continuous fun t : ℝ => (x : ℂ) * coeff t :=
   continuous_const.mul (continuous_const.mul continuous_z₁')
 
 private lemma continuousOn_g (x : ℝ) : ContinuousOn (g x) (Ioo (0 : ℝ) 1) := by
-  simpa [g] using
+  simpa [g] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (SpherePacking.Integration.DifferentiationUnderIntegral.continuousOn_g_Ioo
       (coeff := coeff) (hf := h) continuousOn_h continuous_coeff x)
 
 private lemma continuousOn_gN (n : ℕ) (x : ℝ) : ContinuousOn (gN n x) (Ioo (0 : ℝ) 1) := by
   simpa [gN, g, SpherePacking.Integration.DifferentiationUnderIntegral.gN,
-    SpherePacking.Integration.DifferentiationUnderIntegral.g] using
+    SpherePacking.Integration.DifferentiationUnderIntegral.g] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (SpherePacking.Integration.DifferentiationUnderIntegral.continuousOn_gN_Ioo
       (coeff := coeff) (hf := h) continuousOn_h continuous_coeff n x)
 
 private lemma gN_integrable (n : ℕ) (x : ℝ) : Integrable (gN n x) μIoo01 := by
   simpa [μIoo01, gN, g, SpherePacking.Integration.DifferentiationUnderIntegral.gN,
-    SpherePacking.Integration.DifferentiationUnderIntegral.g] using
+    SpherePacking.Integration.DifferentiationUnderIntegral.g] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (SpherePacking.Integration.DifferentiationUnderIntegral.integrable_gN_Ioo
       (coeff := coeff) (hf := h) continuousOn_h continuous_coeff
       exists_bound_norm_h (fun t => coeff_norm_le t) n x)

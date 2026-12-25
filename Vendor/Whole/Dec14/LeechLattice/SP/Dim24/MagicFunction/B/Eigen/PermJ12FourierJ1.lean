@@ -64,7 +64,7 @@ lemma integrable_permJ1Kernel (w : ℝ²⁴) :
             Continuous fun p : ℝ²⁴ × ℝ =>
               (↑(((-2 : ℝ) * ((π : ℝ) * (⟪p.1, w⟫ : ℝ)))) : ℂ) * (Complex.I : ℂ) :=
           (Complex.continuous_ofReal.comp hreal).mul continuous_const
-        simpa [mul_assoc] using (Complex.continuous_exp.comp harg)
+        simpa [mul_assoc] using! (Complex.continuous_exp.comp harg)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hψ :
           ContinuousOn (fun p : ℝ²⁴ × ℝ => ψT' (z₁line p.2)) sProd := by
         refine continuousOn_ψT'_z₁line.comp continuousOn_snd ?_
@@ -76,7 +76,7 @@ lemma integrable_permJ1Kernel (w : ℝ²⁴) :
         have hnormsq : Continuous fun p : ℝ²⁴ × ℝ => (‖p.1‖ ^ 2 : ℝ) :=
           (continuous_fst.norm.pow 2)
         have hz₁line : Continuous z₁line := by
-          simpa [z₁line] using
+          simpa [z₁line] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
             (continuous_const.add (continuous_const.mul Complex.continuous_ofReal))
         have hz : Continuous fun p : ℝ²⁴ × ℝ => z₁line p.2 := hz₁line.comp continuous_snd
         have harg' :
@@ -84,7 +84,7 @@ lemma integrable_permJ1Kernel (w : ℝ²⁴) :
               (π : ℂ) * Complex.I * (((‖p.1‖ ^ 2 : ℝ) : ℂ) * (z₁line p.2)) :=
           (continuous_const.mul continuous_const).mul
             ((Complex.continuous_ofReal.comp hnormsq).mul hz)
-        simpa [mul_assoc] using (Complex.continuous_exp.comp harg')
+        simpa [mul_assoc] using! (Complex.continuous_exp.comp harg')  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       have hconst : ContinuousOn (fun _p : ℝ²⁴ × ℝ => (Complex.I : ℂ)) sProd :=
         continuousOn_const
       have hmul1 :

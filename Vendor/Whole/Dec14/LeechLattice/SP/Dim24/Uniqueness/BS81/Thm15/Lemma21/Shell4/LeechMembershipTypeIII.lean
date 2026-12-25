@@ -88,7 +88,7 @@ theorem mem_leechLattice_of_typeIII  -- PORT: dropped `public`
       Shell4IsometryLeechConstructionA.vecOfScaledStd] using heMemCA
   have hrowLast :
       vecOfScaledStd rowLast ∈ (LeechLattice : Set ℝ²⁴) := by
-    simpa [rowLast, vecOfScaledStd_leechGeneratorRows] using
+    simpa [rowLast, vecOfScaledStd_leechGeneratorRows] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (Submodule.subset_span ⟨Shell4IsometryLeechConstructionA.last, rfl⟩ :
         leechGeneratorRows Shell4IsometryLeechConstructionA.last ∈ (LeechLattice : Set ℝ²⁴))
   have hzEq : z = rowLast + e := by
