@@ -318,3 +318,56 @@ sets.
 
 Another session's file, `Vendor/Whole/Dec18/TurokCmHartnollMp/UnitaryBridge.lean:172`, held a `sorry` while this was
 written (reported by the post-command hook); not touched here.
+
+## Fifth pass: scope of Alpöge's four implications, nothing ported (2026-12-25)
+
+Tom: "Scope the port", "List the Sutherland project-10 files the four implications need; port nothing yet". The four are
+the hypotheses that keep `RH.FourRows`' Szpiro, Hall, Lang and integral-point rows conditional
+(`Vendor/Whole/Dec24/FourRows/FourRows.lean`): `QualitativeNaturalAbcCondition_31` (abc ⇒ Szpiro),
+`QualitativeNaturalAbcCondition_17` (abc ⇒ Hall), `CorollariesCondition_98` (Szpiro ⇒ Lang's `ĥ(P) ≥ c log H(E)`) and
+`CorollariesCondition_386` (Szpiro and Hall–Lang ⇒ at most `C^(1 + rank G)` integral points in `G`).
+
+Where they are proved (readable edition, `AndrewVSutherland/alpoge-anon-claude` @91ea0fd9,
+`projects/10-szpiro-over-rationals/src/`, read through the GitHub API, nothing saved):
+- `P/SzpiroConjecture/MinimalDiscriminants/AbcStatementQualitativeNaturalAbc.lean` (release module `P.M97005`):
+  `oneBound_152 : QualitativeNaturalAbcCondition_31`, `oneBoundAddPos : QualitativeNaturalAbcCondition_17`, and also
+  `oneBound_96 : QualitativeNaturalAbcCondition` (the hypothesis of `FourRows.szpiro_minimal_of_abc`). No hypotheses.
+- `P/SzpiroConjecture/CanonicalHeightBounds/HaffineLogLogHdisc.lean` (`P.M22159`):
+  `hpropHdetHsubDepth : PrimeConditionMaxCondition_2 → PrimeConditionIsOfFinAddOrder`, which is `CorollariesCondition_98`;
+  `rangeFilter_36 : PrimeConditionMaxCondition_2 → LogMaxCondition_2 → PrimeConditionAddSubgroupCondition_2`, which is
+  `CorollariesCondition_386`. In the same file, closed in the same way: `hpropHdetHsubDepth_2` (one bound for the order of
+  every torsion point, `CorollariesCondition_398`), `rangeFilter_35` (`_439`), `corollariesInProof_527` (Lang with
+  `log |Δ|`, `_463`), `haffineLogLogHdisc`. The hypothesis-heavy forms (`hEInProof_3`, `hEInProof_6` in `HEHaffine.lean`,
+  19 and 25 named conditions) are discharged inside this file's closure.
+
+The closure, walked from import lines in the release's own text (`.lake/alpoge_dl/tar/Arithmetic_part10of14.tar.gz`,
+project-10, read in memory; module paths through `names/final-modules.tsv`): **55 modules, 7,803 lines, 326 KB**; 17 for
+the abc pair, 42 for the corollary pair, 4 shared. Lean `v4.34.1`, Mathlib `d13f23b7` (as the seven files already ported).
+Mathlib imports: `Mathlib`, `NumberTheory.Height.Northcott`, `NumberTheory.Height.NumberField`, `NumberTheory.Padics.PadicNumbers`;
+all three named modules exist at our pin. All 55 are `module` files; no `sorry`, `axiom`, `native_decide`, `unsafe`,
+`implemented_by`, `elab` or `macro` in their code. None of the 55 is in `Ports/AlpogeZeros` (the release module numbers
+differ from project-zeros').
+
+Already in the tree (Third pass, `Vendor/Whole/Dec19/MordellWeil/`), 7 files, 963 lines: `NaturalAndRelativeAbc`,
+`SharpInequalityAt`, `CoprimeRadicalCondition`, `Superelliptic`, `NegCubicDiscr`, `PowIdentityAddIdentity`,
+`WeierstrassCurveHeightOneSpectrum`.
+
+To port, 48 files, 6,840 lines (readable paths under `P/SzpiroConjecture/`, lines in parentheses):
+- `MinimalDiscriminants/` (13): `AbcStatementQualitativeNaturalAbc` (35), `AddPos` (67), `CRelationKey` (63), `DivLtIffMax`
+  (48), `DivPosDivLtIff` (45), `GcdGcdPosOfNeZeroLeft` (57), `LeTransMax` (15), `OnePosFindGreatest` (110),
+  `OnePosFiniteIcc` (39), `OnePosFinrank` (49), `QualitativeNaturalAbc` (49), `SubNeZeroMax` (139),
+  `SubNeZeroOneLeIffNeZero` (270).
+- `CanonicalHeightBounds/` (35): `AddEquivOfBijective` (219), `CastRingHomMvPolynomial` (230), `Corollaries` (124),
+  `Corollaries3` (213), `Corollaries4` (216), `CorollariesCondition` (49), `CorollariesCondition2` (15),
+  `GcdDvdLeftGcdDvdRight` (99), `GcdGcdDvdLeft` (47), `HDPowIdentity` (27), `HEHaffine` (95), `HaffineLog` (109),
+  `HaffineLogLogHdisc` (76), `HpropHdet` (233), `HsubDepth` (537), `HzeroWeierstrassCurve` (331), `LogHdisc` (154),
+  `LogLogMax` (50), `LogMaxHstep` (198), `LogMaxSubset` (87), `MaxLogMax` (252), `NormPosIffEqOrNe` (433),
+  `NotIsCoprimeZeroZero` (355), `OneNeZeroXRep` (82), `OnePosLog` (277), `PowDivisibilityPowLePowRight` (357),
+  `PrimeConditionCondition` (41), `PrimePadicValInt` (182), `PrimePadicValuation` (123), `PushNot` (58), `RangeFilter`
+  (249), `SubEqAddNeg` (129), `SubmoduleExtSublatticeSub` (132), `TotalWeightLog` (34), `XRepConditionCondition` (41).
+
+Not checked yet: which Mathlib declarations at `d13f23b7` these 48 use that our pin lacks beyond those the four
+`Mathlib*` shims of the Third pass already give (`naiveHeight`, `approx_parallelogram_law`, Northcott, `finite_torsion`);
+that shows only in a build. The port would follow the Third pass: the readable edition's text, `namespace Alpoge`, imports
+renamed to `Vendor.Whole.Dec19.MordellWeil.*`, `-- PORT:` lines only. With it, every row of `FourRows` §4 loses its
+Alpöge hypotheses, on OpenAI's abc.
