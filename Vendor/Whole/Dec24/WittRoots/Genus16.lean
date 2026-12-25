@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec24.WittRoots.Genus16Defs
 import Vendor.Whole.Dec24.WittRoots.AutD16
+import Vendor.Whole.Dec24.WittRoots.AutE8
 import Vendor.Whole.Dec24.WittSixteen.WittRealAll
 
 /-!
@@ -16,7 +17,8 @@ isometry classes, and the genus's data are the lattices' own. Its clauses, by na
 * `theta`: `RH.WittSixteen.shells_real` (`480 σ₇(m)` vectors of norm `4m`, and the zero vector alone at `m = 0`);
 * `nbr`: `NbrClause16 cls16`, the other session's `RH.PlaneJoins.nbrClause16`.
 
-Here `autE8E8` and `NbrClause16 cls16` enter as hypotheses (`isGenusOfLattices_rank16_of`).
+Here `NbrClause16 cls16` enters as the one hypothesis (`isGenusOfLattices_rank16_of_nbr`; `isGenusOfLattices_rank16_of` takes
+`autE8E8` too).
 -/
 
 set_option autoImplicit false
@@ -149,9 +151,15 @@ theorem isGenusOfLattices_rank16_of (hE : AutE8E8) (hN : NbrClause16 cls16) :
       rw [this, Set.ncard_singleton]
     · rw [RH.WittSixteen.shells_real L hL m (Nat.one_le_iff_ne_zero.2 hm), ArithmeticFunction.sigma_apply]
 
+/-- **The rank-16 genus is the genus of the actual lattices**, on the neighbour clause alone (`autE8E8` is proved). -/
+theorem isGenusOfLattices_rank16_of_nbr (hN : NbrClause16 cls16) :
+    RH.GlobalShtuka.IsGenusOfLattices (RH.GluedGenus.rank16 RH.D16Rung.genusNbr) cls16 :=
+  isGenusOfLattices_rank16_of autE8E8 hN
+
 end RH.WittRoots
 
 #print axioms RH.WittRoots.evenUnimodR_e8e8R
 #print axioms RH.WittRoots.evenUnimodR_d16R
 #print axioms RH.WittRoots.cls16_iff
 #print axioms RH.WittRoots.isGenusOfLattices_rank16_of
+#print axioms RH.WittRoots.isGenusOfLattices_rank16_of_nbr
