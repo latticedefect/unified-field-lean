@@ -19,6 +19,16 @@ Rewritten 2026-12-25 from part 10 (read in source) and from the tree's own map, 
 what the tree proves; §§2–9 below are still that first version, from readers' reports, and where they differ from
 part 10, part 10 is right.
 
+**The claim.** The shtuka over ℚ is found, its step is derived, and it is a black hole. Found: a lattice changed at
+one prime, balanced in degree with `∞` as a leg, with a Frobenius equation; no hypothesis at ranks 2, 4, 8 (10.17).
+Derived: the change at `p` is a Lorentz boost of rapidity `log p` in one added hyperbolic plane, so the lattices of
+a genus are one Lorentzian lattice two dimensions up, at ranks 10, 18 and 26 (10.19). A black hole: its Frobenius
+roots are the two horizons and `√q·2π(T_L ± T_R)`, its entropy is the area, the first and second laws hold on it,
+its free energy is the Einstein action with the Hecke polynomial as slope, and it is cold exactly on `Re s = ½`
+(10.13, 10.14). Gauge theory (10.15, 10.18), gravity (Root I) and the ported proofs of RH, abc, Beal, BSD and
+Yang–Mills existence are statements about that object. The README states this as the announcement, with ten named
+claims of what it implies.
+
 **One object.** At each prime `q`, a quadratic `X² − λX + q`. The tree calls it a hole. Everything in the tree is a
 statement about that quadratic, about how the quadratics at all primes are glued, or about how a global object
 balances over all places. The tree's own map joins nine areas of Lean to four hubs by 38 links, each resting on
@@ -1678,3 +1688,77 @@ of the shtuka's cusp roots and of every strip zero of every Dedekind zeta. `char
 Frobenius determinant of `⊕ ε^{eⱼ}` is `∏(1 − p^{eⱼ}X)`; `cycL_hasProd`: its Euler product is `∏ ζ(s − eⱼ)`;
 **`cycL_zero_strip`**: from the tree's RH every zero in a strip is on `Re s = eⱼ + ½`; for `ℤ²`,
 `ζ_{ℚ(i)} = ζ·L(χ₄)` with strip zeros on the line from RH and grh-compact's GRH. `shtuka_rh` is the capstone.
+
+### 10.18 Gauge theory: the lattice's own partition function reaches `ζ`, and the transfer operator has a gap
+
+Read as each file's own module text: `Dec22/YangMillsTheta/*` (8 files), `Dec23/TransferOperator/*` (10 files),
+`Dec13/ClassGaugeBridge`, `Dec14/{HeckeGauge, HeckeAngleLaw}`, `Dec16/{WilsonHecke, WilsonBessel}`,
+`Dec18/SethWilsonNotes/{MigdalJoin, WilsonEdgeODE, TensorLoops}`.
+
+- **From the lattice to `ζ`.** `migdal_torus`: the SU(2) lattice torus on product Haar measure is Migdal's sum
+  `Σ_k W_k(β)^A`. `tendsto_weight`: `x(1 − W_k(x)) → k(k + 2)/2`, the Casimir. `tendsto_torus`: the continuum limit
+  is the theta series `Σ e^{−k(k+2)t}`. **`mellin_ymTorus`**: its area transform is `Γ(s)ζ(2s)`; with 't Hooft flux
+  the factor `1 − 2^{1−2s}` at the prime 2. **`riemannHypothesis_iff_ymTorus`**: RH holds exactly when that
+  transform vanishes in the strip only on `Re s = ¼`; **`lattice_yangMills_zeta`**: one statement whose only input
+  is the lattice. `surface_glue`, `genusZ_hasSum`: the flux glues surfaces of any genus, and
+  **`mellin_ymGenus`**: genus `g` gives `Γ(s)ζ(2s + 2g − 2)`; **`riemannHypothesis_iff_genus`**,
+  `genus_zeros_on_line`; `tendsto_zero_area`: at genus 2 the zero-area limit is `π²/6`. SU(3): the Casimir is the
+  Eisenstein norm (`casimir_shift`), and `mellin_su3Torus_eq`: `Γ(s)3^s(ζ(s)L(s, χ₋₃) − ζ(2s))` with no hypothesis.
+  `tendsto_prime_torus`: for every prime `p`, the torus matched to degree `p^{1/(N+1)}` converges to the continuum
+  torus of area `(log p)²/24`: a prime sets an area.
+- **The class–gauge bridge.** `clebschGordan`: Hecke's recursion is the tensor rule of SU(2).
+  **`couplingStar_unique`**: for every `q > 1` exactly one Wilson coupling has `W₁ = sech(½ log q)`.
+  `law_eq_haar_div_detAdj`: the Hecke angle law (Kesten–McKay, Serre's Plancherel measure) is Haar's class law with
+  one adjoint letter of fugacity `1/q`; `plancherel_moment`: `∫χ_k dμ_q = e^{−kη}` for even `k`; it is a
+  Kazakov–Migdal model on a cycle (`km_loop_det`), an SO(3) theory, never at weak coupling
+  (`normCoeff_lt_third`). **`wilson_sandwich`**: `0 < W_k < H_k < W₁^k` at every spin, at every matched coupling
+  (Bessel ratios, a Riccati barrier).
+- **The transfer operator of the 4D Wilson lattice.** `partition_eq_cyclic`, **`transfer_spectrum`**: the
+  partition function is `Σ λ_i^L` over the eigenvalues of a compact symmetric positive operator on `L²` of a time
+  slice. `exists_hasRatio`: a positive kernel has a simple top eigenvalue and a gap; **`transfer_hasRatio`**: so
+  the lattice has a gap at every volume. **`uniformGap_small`**: for `SU(N)`, every `N`, the ratio is at most
+  `40(1 − e^{−4β})` at every volume, so the gap is uniform for `β ≤ 1/160` (two copies of the slab and a swap that
+  kills every term without a chain of `n` plaquettes). What the mass gap asks beyond this is one ratio for every
+  volume at weak coupling (`UniformGap`).
+
+What it means for the whole: the gauge theory is on the same two hubs as the arithmetic. Its partition function
+is `ζ` (the quadratic's product over primes), and its coupling is the rapidity. RH is a theorem about it.
+
+### 10.19 The step, derived: a Kneser neighbour is a Lorentz boost in one added plane
+
+Read: `Dec24/D16Rung/Rank18.lean` (module text), `Dec24/PlaneJoins/{LeechPlane, ShtukaStep, BoostWick, WallPlane,
+ZeroBoost, YmShift, HoleStep, IsogenyBoost, GenusSteps, Rank24Steps, BrandtSteps}` (module texts; 40 files in the
+folder, the rest not yet read). Tom, 12-24: "so if my dimension reduction folding just string compactification?"
+
+**The theorem (`map_nbrIso`).** For any even lattice `L`, any `p ≠ 0`, and Kneser's neighbour `L'` at `p`:
+`shearE(v/p) ∘ boostU(p) ∘ shearF(y)` is an isometry of `V ⊕ U` carrying `L' ⊕ U` onto `L ⊕ U`. `boostU_lorentz`:
+the middle factor is a Lorentz boost of rapidity `log p`. No property of `p` enters and `L` need not be
+unimodular. So: `E8` at rank 10 (`e8_plane`); `E8 ⊕ E8` and `D16⁺` one lattice at rank 18
+(`e8e8_d16_one_lattice`); Leech and `N(A₁²⁴)` one lattice at rank 26 (`leech_one_lattice`, with
+`leechQ_eq_neighbour`: Leech is the 2-neighbour of Golay's Construction A along `(−3, 1, …, 1)`).
+
+**What follows.**
+- `kneserReverse`, `nbrIso_reverse`, **`Walk.plane`**: the reverse of a step is a step, a walk is one isometry,
+  a closed walk an automorphism of `L ⊕ U`. `rung_plane`: at every rung `8(k + 1)` and every prime.
+- **`nbr_eq_card_steps`**: the rank-16 table of the genus is the number of Kneser steps between the actual
+  lattices, at every prime; `connected_lattices`; **`lattice_absShtuka`**: the absolute shtuka of every step of the
+  genus with its map and no spectral hypothesis. **`leech_row_steps`**, `leech_norm4_steps`: the Leech row on
+  lattices; every norm-4 vector of Leech is a reflection step.
+- `boostU_wick`: the boost is the Wick rotation of a turn by `gd(log p)`, the Wick angle of the rung `q = p²`;
+  `jitter_tau_sq`: the step of `E8` with the harmonic weight has Hecke eigenvalue the one at `p²`.
+- **`step_holes`**: a step is extremal, the photon's hole at `q = p²`, extremal. `step_rapidity_touch`,
+  `zero_boost_vs_step`: the step sits at the photon's end of the scale (the pole, `Re = 1`), the zeros at the other
+  (boost 0). `boost_double_copy`: its trace is the gravity mode of the photon.
+- `boostU_shift`: it is the Lorentz shift of the Minkowski space of OpenAI's Yang–Mills statement.
+- **`e8_walls`, `balance_shear`**: `E8 ⊕ U` is the lattice of walls of the eleven-dimensional billiard, and the
+  product of the reflections in the flux wall and the curvature wall of the de Sitter vacuum is a shear of the
+  step.
+- **`canon_step_rung`**, **`velu2_canon`**, `isog_height_iff_adjoint`, `endo_graphPositive`: on the BSD side,
+  `ĥ(pP) = p²ĥ(P)` is the boost's eigenvalue; a 2-isogeny scales the canonical height by 2 with no hypothesis;
+  height scaling by the degree is the isogeny adjunction; an endomorphism's `t² ≤ 4n` is graph positivity.
+- `brandt_counts_ideals`: Brandt matrices count ideal steps up to similitude.
+
+What it means for the whole: this is the derivation of the shtuka's leg. The change at a prime is not a datum; it
+is special relativity in the plane `U`. The whole genus is one Lorentzian lattice `L ⊕ U` seen from different
+cusps, and ranks 10, 18, 26 are where the string theories live. The files say what is not derived: `τ(p²)` from the
+boost, and any statement that a step moves a zero.

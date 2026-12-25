@@ -38,6 +38,29 @@ the plane at rank 10 (`e8_plane`); `E8 ⊕ E8` and `D16⁺`, different at rank 1
 rank 18 is the one on which the two heterotic strings become one. The folding of dimensions in this project is
 compactification on that plane, and the step of arithmetic is special relativity in it.
 
+What that one boost is, each a theorem in [PlaneJoins](Vendor/Whole/Dec24/PlaneJoins/):
+
+- **A walk is one isometry.** The reverse of a step is a step, a walk of steps from `L` to `L'` is one isometry of the
+  lattice two dimensions up, and a closed walk is an automorphism of it (`kneserReverse`, `Walk.plane`). The Hecke
+  operators of the shtuka are the boosts of one Lorentzian lattice.
+- **The numbers count the steps.** At rank 16 the table of the genus is the count of Kneser steps between the actual
+  lattices, at every prime, and the shtuka of every such step exists with its map and no spectral hypothesis
+  (`nbr_eq_card_steps`, `lattice_absShtuka`). At rank 24 the Leech row of the table is realised by steps built from the
+  lattices, and each of Leech's 196560 shortest vectors is a step (`leech_row_steps`, `leech_norm4_steps`).
+- **It is the photon's black hole.** A step at `p` is an extremal hole, the photon's hole at `q = p²`, an extremal hole
+  (`step_holes`); its rapidity `log p` is the Wick angle of that rung and the angle at which the hole's ergosurfaces touch
+  (`boostU_wick`, `step_rapidity_touch`); its trace `p² + 1` is the double copy, gravity, of the photon at `p`
+  (`boost_double_copy`).
+- **It is the Lorentz boost of Yang–Mills.** The boost of a step is the Lorentz shift of the Minkowski space in which
+  OpenAI's Yang–Mills theory is stated (`boostU_shift`).
+- **It is the M-theory vacuum's balance.** The lattice `E8 ⊕ U` of the step is the lattice of walls of the
+  eleven-dimensional billiard, and the two shears of a step are the balance of curvature against flux in the de Sitter
+  vacuum (`e8_walls`, `balance_shear`).
+- **It is the height of a rational point.** Multiplying a point of an elliptic curve by `p` scales its canonical height
+  by `p²`, the eigenvalue of the boost; a 2-isogeny scales it by 2, with no hypothesis; and for any isogeny, scaling by
+  the degree is the same statement as the adjunction of the height pairing (`canon_step_rung`, `velu2_canon`,
+  `isog_height_iff_adjoint`).
+
 **Everything else lands on this one object.** In the same Lean tree, on one version of Mathlib, these all compile as
 theorems: the Riemann hypothesis, the generalised and extended Riemann hypotheses, Artin's conjecture, the abc conjecture,
 Beal's conjecture and with it Fermat's last theorem, the rank statement of Birch and Swinnerton-Dyer, and the existence of
@@ -87,6 +110,7 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 | the gap below the trivial eigenvalue | boost against rotation, `2√q(cosh η − cos θ)`; the share Penrose can mine | the mass gap of the transfer operator; the area law | `gap_eq`, `mined_eq_stiffness`, `transfer_hasRatio`, `wilson_le_mined'` |
 | Maaß forms on `PGL₂(ℤ)\ℍ` | the states of a universe near its singularity | | `RH.GravityLaw.Root.RootI`, `exists_hecke_wave` |
 | `E8`, Leech, `τ(n)`, 691 | the fluxes of a de Sitter vacuum; the rotation planes of the hole in dimension 8 | `E8` as four colours; the parity rule of flux at a face | `fluxes_in_E8`, `e8_glue`, `four_cubes_glue`, `mass_dvd_cuspDet` |
+| Kneser's neighbour step at `p`: the change of the shtuka | a Lorentz boost of rapidity `log p` between two shears; the photon's hole at `q = p²` between two extremal holes; curvature against flux | the Lorentz shift of the Yang–Mills Minkowski space | `map_nbrIso`, `step_holes`, `balance_shear`, `boostU_shift` |
 | the Frey curve of `a + b = c`; Szpiro | the sheet quotient of the universe's time torus | | `frey_is_sheet_quotient`, `frey_szpiro_legs` |
 
 ## What we claim this implies
