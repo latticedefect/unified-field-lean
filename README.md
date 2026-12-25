@@ -289,10 +289,11 @@ So an `L`-function is a partition function: the sum, over all the covers of one 
 are black holes, one per prime.
 
 **Everything else lands on this one object.** In the same Lean tree, on one version of Mathlib, these all compile as
-theorems: the Riemann hypothesis, the generalised and extended Riemann hypotheses, Artin's conjecture, the abc conjecture,
-Beal's conjecture and with it Fermat's last theorem, the rank statement of Birch and Swinnerton-Dyer, and the existence of
-four-dimensional Yang–Mills theory. Those proofs are by OpenAI and by Levent Alpöge, ported here and credited below. What
-this project proves is that they, gravity and gauge theory are statements about the same object:
+theorems: the Riemann hypothesis, the generalised and extended Riemann hypotheses, Artin's conjecture, the abc conjecture
+and abc over every number field, Beal's conjecture and with it Fermat's last theorem, the rank statement of Birch and
+Swinnerton-Dyer, and the existence of four-dimensional Yang–Mills theory. Those proofs are by OpenAI and by Levent Alpöge,
+ported here and credited below. What this project proves is that they, gravity and gauge theory are statements about the
+same object:
 
 - **Gravity.** Hecke operators are derived from Einstein's equations: the degree-`p` covers of the symmetry torus of a
   solution are again solutions, and summing over them is `T_p` (`coverOp_eq_heckeOp`). From the vacuum equations to the
@@ -572,6 +573,21 @@ this project proves is that they, gravity and gauge theory are statements about 
   range where the gap is proved, so the blocked theory has a uniform gap with no hypothesis (`mk_reaches`,
   `mk_uniformGapW`). What is left for Wilson's theory at weak coupling is one statement about one doubling of scale,
   `OneStepAbove`, from which the gap follows (`uniformGap_weak_of_oneStep`). It is not proved.
+- **The one doubling is no easier than the gap, and in two dimensions it is exact.** At one coupling, one doubling with
+  some factor at every step down to strong coupling holds exactly when Wilson's theory and every blocked theory on the
+  way have a gap uniform in the volume (`clauses_iff_gaps`, `one_coupling_iff_gaps`). So what `OneStepAbove` and its
+  forms `MoveRateAbove` and `MoveBoundAbove` add to the gap is only that one constant serves every coupling. Up to
+  `β = 2/5` they hold, with one step (`oneStep_upto_two_fifths`, `moveRate_upto_two_fifths`). Where the masses of the
+  blocked theories exist, `MoveRateAbove` is a law on them, `f μ_{i+1} ≤ 2 μ_i`, with factors shared by all couplings
+  (`moveRateAbove_iff_masses`); if the factors may depend on the coupling it is exactly a lower bound `c 2^{−K}` on
+  Wilson's mass, `K` the number of doublings (`ownLaw_iff`). In two dimensions every doubling is exact, with factor one
+  (`doubling2D_iff`, `chain2D_iff`): there the middle link of a coarse bond lies on two plaquettes, so integrating it
+  out convolves two weights. In four dimensions it lies on six, and that is the step bond moving has to restore. Two
+  tools that would close it are proved not to be enough by themselves: at the uniform end of the path the vacuum pays
+  nothing at first order (`sum_moveE_one`), and first order with convexity does not bound the ratio, already for
+  two-point kernels (`first_order_and_convexity_do_not_suffice`). `MoveBoundAbove` is the linear lower bound of the
+  rate at every point of every path (`moveBoundAbove_iff_pathRate`), and it gives `MoveRateAbove`
+  (`moveRateAbove_of_moveBound`).
 - **From every coupling the coarse theory confines, so the gap and the area law wait for one comparison.** Take
   Wilson's SU(2) weight at any `β` and double the spacing often enough. After some number of doublings the blocked
   theory has a gap uniform in the volume (`mk_uniformGapW`). From some number on, a wrapped plane of electric flux
@@ -616,6 +632,14 @@ this project proves is that they, gravity and gauge theory are statements about 
   of the block step, not in Lean, `32β/C` is the number of doublings down to strong coupling, `1.03` times what
   asymptotic freedom allows. So a comparison that loses a bounded amount over all its doublings gives a gap at each
   coupling and still not the gap of the continuum.
+- **Root II with the circle's average treated apart.** `RootIISplit` is that statement, written out: fields of bounded
+  slope against any test function carry the average and the classical limit, and steeper fields, up to `C/√(ħZ)`, are
+  tested only against functions of mean zero round the circle, so a constant test function never meets them
+  (`not_adm_constTest`). It is not known to be satisfiable. It still forces `Z → 0` and a gap of the evolution bounded
+  in the number of points (`split_Z_zero`, `split_root_gap_bound`), and it moves the difficulty to one quantity: the
+  fields of bounded slope can follow a solution that moves only if the heat of the made states grows at least like
+  `1/(ħZ)`; with less heat there are no data, whatever the steeper fields do (`split_no_small_heat`). So what binds
+  Root II is the size of the heat on the lattice.
 - **The flip is the energy.** On the lattice of the quantised metric the energy above the lowest state, the heat, is
   the sum over the levels of their height times the probability of having flipped into them, and it changes at the
   rate `−2(⟨V⟩ − ⟨V⟩_lowest)` times the coupling: a first law, with the lowest state's share as work
@@ -740,22 +764,28 @@ this project proves is that they, gravity and gauge theory are statements about 
   arithmetic is in the difference between two classes of one genus, as `691 t(p)` is at rank 16 between `E8 ⊕ E8` and
   `D16⁺`. Not proved: that the difference is an eigenvector of the step (`GenusHeckeEigen`, checked by computation),
   and the formula for the `L`-value (`GenusRatioFormula`), from which the full criterion follows
-  (`isCongruent_iff_tunnellCondition_of_genusRatio`).
-- **abc over number fields, down to one step.** abc for every number field, uniform in the discriminant, follows from
-  one named construction, `NFProbes` (`uniformImpl_of_probes`). Every other step is proved: a violation gives a target
-  case (`relativeInequality_of_noCase`); OpenAI's certificates carry to forms over a ring of integers
-  (`certificatesR`); for every number field there are infinitely many primes `p` with a map of its integers to `ℤ/pˢ`
-  under which a given finite set stays invertible (`witt_lift_primes`); and OpenAI's criterion rules out the example
-  (`exampleOfData`). At `ℚ` the construction is OpenAI's own and the whole chain closes (`rat_probes`,
-  `relativeAbc_rat`). For an imaginary quadratic field, the one other kind with a single infinite place, OpenAI's
-  construction is being rebuilt over the field's integers, with the discriminant to the power 201 in the bound
-  (`NFProbesOnePlace 201`). Its seven steps compile: the triple with its ideals, the factors, coordinates in an
-  integral basis, the bounds at the infinite place, the saving with ideals in place of elements, the cheap
-  replacements, and the dimensions (`exists_triple_small`, `exists_frame`, `exists_replacement`, `frame_fits`); putting
-  them together is open. The power is set by one size fact, now a theorem: an integer `β` of the field outside `ℤ` has
-  `|disc F| + Tr(β)² ≤ 4 N(β)`, so it is never smaller than `√|disc F|/2` (`abs_discr_add_trace_sq_le`). Every
-  replacement keeps such a factor, and that is why OpenAI's forms need a power above 200; that last step is an argument
-  on paper.
+  (`isCongruent_iff_tunnellCondition_of_genusRatio`). The curves' Frobenius sits on the first rung of the code tower:
+  over every finite field of odd order `q ≡ 1 mod 4` the trace of `y² = x³ − d²x` is `2 Re π` for a Gaussian integer
+  `π` of norm `q`, a vector of `ℤ²`, so `1 − aX + qX² = (1 − πX)(1 − π̄X)` (`exists_gaussian_frobenius`,
+  `frobenius_in_rung_one`); for `q ≡ 3 mod 4` it is `0`. Eight divides the number of points, and that fixes which leg
+  of `q = A² + B²` the trace is and with which sign (`eight_dvd_card`, `frobenius_pinned`): at `p = 13` it is 6
+  (`trace_thirteen`).
+- **abc over every number field, and two routes to it.** For every `ε > 0` and every degree `d` there is one `A` with
+  `ht x ≤ (1 + ε) · logarithmicRadical x + A (1 + log |disc F|)` for every `x ≠ 0, 1` in every number field `F` of
+  degree `d` (`RH.AlpogeP05Bridge.uniformImpl`). That is Alpöge's proof, his project 05, all 2,254 of its modules
+  compiled here; its statement is the tree's own `UniformImpl` by unfolding. It gives his Hall–Lang bound
+  (`logMaxCondition_2`), and so the integral points lose their last hypothesis: one `C` bounds the integral points of
+  every scaling-minimal `y² = x³ + Ax + B` by `C^{1 + rank}`, and with OpenAI's rank statement by `C^{1 + r}`, `r` the
+  order of `L(E, s)` at `s = 1` (`RH.FourRows.integralPoints_le_of_abc`,
+  `RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd`). OpenAI's proof gives a second route, from its finite
+  obstruction through its one-target criterion: abc over every number field follows from one named construction,
+  `NFProbes` (`uniformImpl_of_probes`), which is OpenAI's own at `ℚ`, where the chain closes (`rat_probes`,
+  `relativeAbc_rat`). At an imaginary quadratic field the construction is rebuilt over the field's integers with the
+  discriminant to the power 201 (`NFProbesOnePlace 201`); its seven steps compile (`exists_triple_small`,
+  `exists_frame`, `exists_replacement`, `frame_fits`), and the file that assembles them is not yet built. The power is
+  set by one size fact: an integer `β` of the field outside `ℤ` has `|disc F| + Tr(β)² ≤ 4 N(β)`, so it is never
+  smaller than `√|disc F|/2` (`abs_discr_add_trace_sq_le`). Alpöge's proof is linear in `log |disc F|` at every degree;
+  OpenAI's forms, by an argument on paper, need a power above 200.
 - **Over the rationals every prime is its own clock, and the angles are independent of the circle.** Over a finite
   field every norm is a power of one `q`; over `ℚ` no finite set of lengths carries the logarithms of the primes
   (`no_finite_frobenius`), and `iπ` with the logarithms of the primes is linearly independent over `ℚ`
@@ -1008,6 +1038,9 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   (`RH.CongruentNumber.isCongruent_iff_curveL_eq_zero`).
 - Szpiro's conjecture, Hall's conjecture and Lang's lower bound for the height, for elliptic curves over ℚ
   (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`, `lang_of_abc`), from abc and Alpöge's implications.
+- abc over every number field, uniform in the discriminant (`RH.AlpogeP05Bridge.uniformImpl`), Alpöge's proof; and with it
+  one bound `C^{1 + rank}` on the integral points of every scaling-minimal `y² = x³ + Ax + B` over ℚ
+  (`RH.FourRows.integralPoints_le_of_abc`).
 - `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite; the sign of the functional equation is `(−1)^rank`; and the rank is a residue
   of the curve's densities at the primes (`RH.DensityFunctional.curveL_one_ne_zero_iff_finite`,
   `sign_eq_neg_one_pow_rank`, `rank_density_curve_unconditional`).
@@ -1139,6 +1172,8 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   construction of the Golay code (`RH.Turyn.golay_from_tensor`); the Riemann hypothesis for the zeta functions of the
   Hamming and Golay codes.
 - Ramanujan's bound for the supersingular Hecke family at every prime level (`RH.FltInputs.ramanujan_every_level`).
+- A prime is a sum of two squares in one way, up to order and signs (`RH.GaussianFrobenius.two_sq_unique`); Mathlib at this
+  pin has the existence only.
 - Weil's theorem for an elliptic curve over `𝔽_p` in its point-count form, `#E(𝔽_{pⁿ}) = pⁿ + 1 − αⁿ − βⁿ` for every `n`
   (`RH.CurveZeta.count_eq`), and the local zeta function it gives, with no bound of Hasse's assumed
   (`RH.CurveZeta.localZeta_eq`). Mathlib at this pin has neither.
@@ -1269,6 +1304,8 @@ Further results, by subject:
 |---|---|---|
 | Artin's conjecture: every nontrivial irreducible Artin `L`-function is entire; and its zeros in the strip are on the line | `RH.AlpogePortTargets.artinHolomorphy`, `artinGRH` | Alpöge's proof, ported |
 | The abc conjecture | `RH.AbcRow.conjecture` | OpenAI's proof, ported |
+| abc over every number field, uniform in the discriminant: `ht x ≤ (1 + ε) logarithmicRadical x + A (1 + log |disc F|)` at every degree | `RH.AlpogeP05Bridge.uniformImpl` | Alpöge's proof (project 05), ported: all 2,254 modules |
+| One `C` with at most `C^{1 + rank}` integral points on every scaling-minimal `y² = x³ + Ax + B` over ℚ, and `C^{1 + r}` with `r` the order of `L(E, s)` at 1 | `RH.FourRows.integralPoints_le_of_abc`, `RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd` | this project, on Alpöge's projects 10 and 05, OpenAI's abc and OpenAI's rank statement |
 | Beal's conjecture, and with it Fermat's last theorem without modularity | `OAI.NumberTheory.Beal.conjecture`, `fermatLastTheorem` | OpenAI's proof, ported |
 | Szpiro's, Hall's and Lang's conjectures for elliptic curves over ℚ, from abc | `RH.FourRows.szpiro_of_abc`, `hall_of_abc`, `lang_of_abc` | this project, on OpenAI's abc and Alpöge's implications, ported |
 | Ogg's theorem: the supersingular `j`-invariants are all in `𝔽_p` exactly at the primes dividing the order of the Monster | `RH.OggTheorem.ogg` | this project |
@@ -1326,13 +1363,14 @@ large `η`.
   to the fine lattice: a bound on the ratio of the two partition functions, where there are bounds from above on each.
 - **The quantised whole metric** (`RH.GravityLaw.Root.RootII`). The limit of the lattices exists along subsequences
   under one uniform bound (`UniformTimes`). A limit field forces the lattice's gap to close like `1/n`, so the
-  renormalisation has to run with the number of points: to zero, and no faster than `1/n²` (`core_window`). The
-  average over the circle has to be subtracted or treated apart, because the normalisation of the window leaves no
-  limit field for an observable bounded below by a positive constant (`not_hasFields_scaled`). No field
-  is proved or refuted inside that window, and the statement that allows it (`RootIIRen`) is not known to be
-  satisfiable. Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`; the energy half is proved,
-  `gowdy_energy_le`, and the commutators do not follow from it), the decoupling for the fields (`UniformDecoupling`).
-  At one time: `ManyPoints.ContinuumCore`.
+  renormalisation has to run with the number of points: to zero, and no faster than `1/n²` (`core_window`). The average
+  over the circle has to be treated apart, because the normalisation of the window leaves no limit field for an
+  observable bounded below by a positive constant (`not_hasFields_scaled`); treated apart (`RootIISplit`), it leaves
+  one quantity open, a heat of the made states growing at least like `1/(ħZ)` (`split_no_small_heat`). No field is
+  proved or refuted inside that window, and the statement that allows it (`RootIIRen`) is not known to be satisfiable.
+  Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`; the energy half is proved, `gowdy_energy_le`,
+  and the commutators do not follow from it), the decoupling for the fields (`UniformDecoupling`). At one time:
+  `ManyPoints.ContinuumCore`.
 
 **2. The waves.**
 
@@ -1375,10 +1413,9 @@ large `η`.
 **5. Between the two sets of proofs.**
 
 - OpenAI's price and Alpöge's price as one structure, and their two product formulas as one statement.
-- abc over every number field, uniform in the discriminant: the one step `RH.NumberFieldAbc.NFProbes`. For fields with
-  one infinite place there is a version with the discriminant to a power `θ` (`NFProbesOnePlace`). At `θ = 201` the
-  seven steps of OpenAI's construction compile and their assembly is open; `θ = 1` would need probes other than
-  OpenAI's forms.
+- OpenAI's route to abc over number fields, now that Alpöge's proof is in the tree: its one step `NFProbes` at fields
+  with several infinite places; at one infinite place, the assembly of the seven steps at `θ = 201`. A power `θ = 1` by
+  that route would need probes other than OpenAI's forms.
 - Three of Alpöge's proofs whose Lean is not built at this pin, so that what rests on them carries a named hypothesis:
   Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
   (`freyAB_full` takes `SerreUniformityRatAbove`), and Szpiro over the rationals (`szpiro_freyAB` takes
