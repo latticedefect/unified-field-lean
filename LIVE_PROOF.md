@@ -139,6 +139,11 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   For every `SU(N)`, `N ≥ 2`, and any gauge group with a scalar centre element of prime order, in the same range of `β`:
   `|⟨W(R × T)⟩| ≤ (N² + 1) (1152 (1 − e^{−2β}))^{RT}` (`wilson_area_strong_su`, `wilson_area_strong_centre`), from the deletion
   bound on the public lattice (`twisted_deficit_le`) and the sheets modulo a prime (`oddSheetsQ`).
+  At the matched coupling of a Hecke degree `q ≥ 4·10⁸`: `|⟨W(R × T)⟩| ≤ 3 (9500 · 2√q/(q + 1))^{RT}`, base at most `19/20`
+  (`wilson_area_matched`, `matched_base_lt_one`; `r1_ge` is the linear lower bound on `r₁` it needed).
+- Under the one-box input of link 5, at any coupling: `SmallBox 2 β` gives `(Z − Z_seam)/(2Z) ≤ 512 e^{−2cL₀}` on the side `2L₀`
+  and `|⟨W(R × T)⟩| ≤ (4^t + 1)(512 e^{−2cL₀})^t` (`sheet_mined_of_smallBox`, `wilson_of_smallBox`, from
+  `seam_deficit_le_boxDefect`: doubling the period at most squares the flux weight). Decay in the side, not the area.
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 
@@ -260,7 +265,14 @@ factor, `hecke_horizon_of_einstein`).
   (`euler_pole_iff_horizon`).
 - **The stiffness.** The share of a hole's mass that can be mined is ym_gap's stiffness of the pair of horizons,
   `1 − irrShare = pairStiff` (`RH.PenroseProcess.mined_eq_stiffness`), and the Wilson loop on the lattice of OpenAI's statement is
-  bounded by that stiffness (`wilson_le_stiffness`, §2).
+  bounded by that stiffness (`wilson_le_stiffness`, §2). Since 2026-12-25 (`RH.ToricCode`, `SheetHole.lean`, `SheetRoot.lean`): the
+  time sheet's pair is the hole with `M = Z/2` whose outer and inner horizons are the weights of the states without and with
+  flux (`sheet_levels_flux`, `sheet_hole`); at strong coupling its mined share and its spin squared are at most
+  `const · (1152 (1 − e^{−2β}))^{m²}` (`sheet_mined_le`, `sheet_spin_sq_le`), and at the matched coupling of `q ≥ 4·10⁸` the base is
+  `9500 Ω₋` with `Ω₋ = 2√q/(q + 1)` the inner horizon's angular velocity of the prime's hole (`sheet_hole_at_prime`). Where the
+  one-box input holds the share falls exponentially in the side (`sheet_mined_of_smallBox`). The root's `RamanujanPetersson` is
+  the bound of every wave's Hecke ratio by that same `Ω₋` (`rp_iff_inner_omega`); the number is shared by the definition of the
+  matched coupling, and no statement bounds a 4D observable by a wave's eigenvalue.
 - **The class model.** The Brandt walks have a gap from Ramanujan. The step from the walks to the `ℤ⁴` lattice (`ClassDefect`)
   is open, and it is the one place a Brandt object could meet link 5 of §2. At a large Hecke degree the matched coupling is in the
   range where the 4D gap is proved (`RH.HeckeCoupling.matched_uniformGap`). Since 2026-12-25: ym_gap's class *block* models are

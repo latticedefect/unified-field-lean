@@ -2491,3 +2491,55 @@ covers of a universe and the supersingular step are one sum.
   `glued_hasRatio`, `rank16_hasRatio`, `rank8_hasRatio`, `countCL_iff_at`, `countCLAt_two`; `nbrOf_rootRefl` and the
   seven representative lines of `(E8 ⊕ E8)/3` with isometry certificates found with PARI and checked by the kernel
   (`ThreeCerts.lean`), for the count at `p = 3`.
+
+### 10.40 The twist costs area: the lattice's code proves confinement at strong coupling, for every `SU(N)`, and carries it to the hole
+
+Written on 2026-12-25 from the modules themselves: `Dec25/ToricCode/{SeamWord, TwistDeletion, OddSheets, TwistArea,
+SheetBridge, WilsonArea, SeamWordQ, PublicDeletion, OddSheetsQ, CentreBridge, CentreArea, MatchedArea, SheetHole,
+SheetRoot}` (424 theorems in the folder, standard axioms). It closes, at strong coupling, what §10.15 named as open.
+
+**The argument in one paragraph.** A face's weight is a floor plus a remainder; the remainder is at most
+`ε = 1 − e^{−2β}` of the weight. Multiply out: a sum over the sets `S` of faces that carry the remainder, every term
+nonnegative. If link signs undo the seam of the twist on `S`, the twisted and untwisted terms of `S` are equal (a change
+of variables in the Haar integral). If none do, `S` contains an odd sheet: a set of faces connected through links,
+closed modulo 2, crossing the seam an odd number of times. That last step is the code's duality (`perp_perp`,
+`exists_undoesW_iff`). An odd sheet is a codeword of `faceCode` that is not made of cubes, so it has at least `L²` faces
+(`sq_le_weight`), and at most `L² · 576^{n−1}` of them have `n` faces (ym_gap's `Z2Animals.card_conn_le`, rooted at the
+seam). Hence `Z − Z_seam ≤ Z · L² (576 ε)^{L²}` (`word_deficit_area`).
+
+**What follows.**
+- **The box.** `fluxZ/boxZ ≤ (L²/2)(576 ε)^{L²} ≤ ½ (2304 β)^{L²}`, and `≤ ½ e^{−log 2 · L²}` for every `β ≤ 1/4608` and
+  every side (`vortexArea_box`): `VortexArea`'s shape, uniform in the volume, at strong coupling.
+- **The stiffness.** On OpenAI's lattice `pairStiff = (Z − Z_seam)/(2Z)` (`pairStiff_sheet`, through
+  `RH.OpenaiLawBridge`), so `pairStiff ≤ ½ (1152 ε)^{m²}` (`pairStiff_sheet_le`).
+- **The Wilson loops.** Through ym_gap's `tomboulis_yaffe`: `|⟨W(R × T)⟩| ≤ 3 (1152 ε)^{RT}` for `SU(2)`
+  (`wilson_area_strong`), on OpenAI's lattice and on the tree's (`wilsonExpectation_area_strong`).
+- **Every `SU(N)`.** The same with words modulo a prime `q` dividing `N`: the deletion bound on the public lattice for
+  any group (`twisted_deficit_le`), the sheets modulo `q` by linear duality over `ℤ/q` (`oddSheetsQ`), and
+  `|⟨W(R × T)⟩| ≤ (N² + 1)(1152 ε)^{RT}` (`wilson_area_strong_su`). The sheets and their count do not depend on the
+  group, on the place of the seam, or on the power of the centre element (`oddSheetsQ_plane_eq`).
+- **The matched coupling.** With `r₁(β) ≥ (β/2) e^{−4β}` (`r1_ge`): for `q ≥ 4·10⁸`,
+  `|⟨W(R × T)⟩| ≤ 3 (9500 ρ)^{RT}`, `ρ = 2√q/(q + 1)`, base at most `19/20` (`wilson_area_matched`). One sheet gives
+  `ρ^{L²}`; all sheets at most `½ (9500 ρ)^{L²}` (`fluxZ_div_boxZ_matched`).
+- **The hole.** The time sheet's pair is the hole with `M = Z/2`, outer horizon the weight of the states with no flux,
+  inner horizon the weight of the states with flux (`sheet_levels_flux`, `sheet_hole`). At strong coupling its mined
+  share and spin squared are at most `const · (1152 ε)^{m²}`; at the matched coupling the base is `9500 Ω₋` of the
+  prime's hole (`sheet_hole_at_prime`). All six pairs of directions give the same hole
+  (`wordZ_planeSeam_eq_seamZ`).
+- **Link 5.** Doubling the period at most squares the flux weight: `(Z − Z_seam)/(2Z) ≤ D²/(1 − D)`, `D` the box defect
+  (`seam_deficit_le_boxDefect`). So where `SmallBox 2 β` holds the sheet's mined share is at most `512 e^{−2cL₀}` on the
+  side `2L₀` and the loops fall exponentially in the side (`sheet_mined_of_smallBox`, `wilson_of_smallBox`).
+
+**Reading.** Confinement at strong coupling is a statement about an error-correcting code. The flux patterns are the
+codewords of the 4D toric code `[[6L⁴, 6, L²]]`, the twist is a logical operator, `ε` is the weight of a marked face,
+and `576 ε < ½` is a threshold: the distance `L²` beats the entropy `log 576` per face. The gauge group supplies only
+a centre. The hole of the sheet has the flux as its inner horizon, and confinement is that horizon closing.
+
+**What it does not give.** Weak coupling: `ε → 1`, and the count `576` is not the obstacle, the weight per face is.
+`deletion_deficit_le` has no lattice in it: it asks only for weights that are a product of factors between `c` and `1`
+and for the change of variables on the sets that can be undone. A reading, not a theorem: weak coupling would need
+such a product on coarser cells with `576 (1 − c) < ½`, and none is known. No lower bound on the
+odd sector (the terms of the flux sum are not known to be nonnegative), so the tension is bounded below only. Under
+`SmallBox` the decay is in the side, not the area. The appearance of `ρ`, `Ω₋`, `κ₁` at the matched coupling is by the
+definition of that coupling; `RamanujanPetersson` is read as a bound by that number (`rp_iff_inner_omega`,
+`rp_iff_face_weight`) and is not used or proved; no 4D observable is bounded by a wave's eigenvalue, so C7 stays open.
