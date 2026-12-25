@@ -1,9 +1,11 @@
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralShtuka
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLegs
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralInversion
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralInfinity
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins
 
-/-! The axioms of the theorems of `RH.SpectralShtuka` in `SpectralShtuka.lean`, `SpectralLegs.lean` and
-`SpectralInversion.lean`. -/
+/-! The axioms of the theorems of `RH.SpectralShtuka` in `SpectralShtuka.lean`, `SpectralLegs.lean`,
+`SpectralInversion.lean`, `SpectralInfinity.lean` and `SpectralJoins.lean`. -/
 
 #print axioms RH.SpectralShtuka.det_eq
 #print axioms RH.SpectralShtuka.cross_int
@@ -101,3 +103,45 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralInversion
 #print axioms RH.SpectralShtuka.matter_ratio_inversion
 #print axioms RH.SpectralShtuka.matter_ratio_conj
 #print axioms RH.SpectralShtuka.matter_ratio_perm
+#print axioms RH.SpectralShtuka.cross_eq_dot
+#print axioms RH.SpectralShtuka.one_le_normSq_alpha
+#print axioms RH.SpectralShtuka.quad_inv
+#print axioms RH.SpectralShtuka.perpC_eq
+#print axioms RH.SpectralShtuka.fee_eq
+#print axioms RH.SpectralShtuka.fee_smul_one
+#print axioms RH.SpectralShtuka.Xi_eq
+#print axioms RH.SpectralShtuka.Xi_posDef
+#print axioms RH.SpectralShtuka.det_Xi_ne_zero
+#print axioms RH.SpectralShtuka.star_perpC
+#print axioms RH.SpectralShtuka.mulVec_perpC
+#print axioms RH.SpectralShtuka.perp_Xi_perp
+#print axioms RH.SpectralShtuka.one_le_quadXi
+#print axioms RH.SpectralShtuka.fee_Xi
+#print axioms RH.SpectralShtuka.cross_slot
+#print axioms RH.SpectralShtuka.fee_Xi_ge
+#print axioms RH.SpectralShtuka.S_ge
+#print axioms RH.SpectralShtuka.expect_log_eq
+#print axioms RH.SpectralShtuka.expect_log_ge
+#print axioms RH.SpectralShtuka.rpow_neg_div_log
+#print axioms RH.SpectralShtuka.fits_le_neg_log
+#print axioms RH.SpectralShtuka.weight_mul_c_le
+#print axioms RH.SpectralShtuka.level_le_rat
+#print axioms RH.SpectralShtuka.j_scalar
+#print axioms RH.SpectralShtuka.flagsInf_balancedInf_iff_j
+#print axioms RH.SpectralShtuka.conj_root_of_real
+#print axioms RH.SpectralShtuka.conj_eq_of_le
+#print axioms RH.SpectralShtuka.conj_inv_ratio_iff
+#print axioms RH.SpectralShtuka.heckePoly_eq_mul
+#print axioms RH.SpectralShtuka.normSq_cpow_iff
+#print axioms RH.SpectralShtuka.norm_cpow_of_zero
+#print axioms RH.SpectralShtuka.conj_inv_ratio_iff_local_rh
+#print axioms RH.SpectralShtuka.ihara_factor
+#print axioms RH.SpectralShtuka.freyVec_ne_zero
+#print axioms RH.SpectralShtuka.gcd_freyVec
+#print axioms RH.SpectralShtuka.freyMod_eq_gcdMod
+#print axioms RH.SpectralShtuka.sum_delta_frey
+#print axioms RH.SpectralShtuka.delta_frey_szpiro
+#print axioms RH.SpectralShtuka.delta_frey_beal
+#print axioms RH.SpectralShtuka.logHeight₁_eq_sub_delta
+#print axioms RH.SpectralShtuka.absoluteLogHeight_eq_sub_delta
+#print axioms RH.SpectralShtuka.naiveHeight_eq_sub_delta

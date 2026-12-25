@@ -11997,7 +11997,9 @@ import Vendor.Whole.Dec24.RankCircuitsRH.NFVonKochConverse
 import Vendor.Whole.Dec24.RankCircuitsRH.VonKochConverse
 import Vendor.Whole.Dec24.RankCircuitsRH.XiZeta
 import Vendor.Whole.Dec24.RungCount.RungCount
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralInfinity
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralInversion
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLegs
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralShtuka
 import Vendor.Whole.Dec24.TieOutFill.Fill
