@@ -11600,6 +11600,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrInterior
 import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrMirror
 import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrTorus
 import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrVacuum
+import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrVelocity
 import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrWave
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Linearised
 import Vendor.Whole.Dec24.GravityLaw.Axioms.ManyPoints
@@ -11797,6 +11798,7 @@ import Vendor.Whole.Dec24.GravityLaw.KerrVacuum.KretschmannChart
 import Vendor.Whole.Dec24.GravityLaw.KerrVacuum.Rel
 import Vendor.Whole.Dec24.GravityLaw.KerrVacuum.Tables
 import Vendor.Whole.Dec24.GravityLaw.KerrVacuum.Vacuum
+import Vendor.Whole.Dec24.GravityLaw.KerrVelocity
 import Vendor.Whole.Dec24.GravityLaw.KerrWave
 import Vendor.Whole.Dec24.GravityLaw.KerrWave.Contracted
 import Vendor.Whole.Dec24.GravityLaw.KerrWave.Fields
