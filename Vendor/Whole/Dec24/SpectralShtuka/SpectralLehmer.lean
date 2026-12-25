@@ -69,7 +69,7 @@ theorem zmod691_pow_eleven {x : ZMod 691} (hx : x ^ 11 = -1) : x = -1 := by
   · have hx1 : x = 1 := sub_eq_zero.1 h
     subst hx1
     have h2z : ((2 : ℕ) : ZMod 691) = 0 := by push_cast; linear_combination hx
-    exact zmod691_ne_zero (by norm_num) h2z
+    exact (zmod691_ne_zero (by norm_num) h2z).elim
   · exact eq_neg_of_add_eq_zero_left h
 
 /-- `−1` is not a square mod `691` (`691 ≡ 3 mod 4`). -/

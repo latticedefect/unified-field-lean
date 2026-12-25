@@ -16,6 +16,7 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralDeltaFifty
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralRungs
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralProof
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralLehmer
 
 /-! The axioms of the theorems of `RH.SpectralShtuka` in every file of `Vendor/Whole/Dec24/SpectralShtuka/`. -/
 
@@ -328,3 +329,30 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralProof
 #print axioms RH.SpectralShtuka.matterTouch_lt_fifty
 #print axioms RH.SpectralShtuka.shtuka_picture_below_fifty
 #print axioms RH.SpectralShtuka.delta_phases_algebraic_of_schanuel_lt_fifty
+#print axioms RH.SpectralShtuka.prime_691
+#print axioms RH.SpectralShtuka.zmod691_ne_zero
+#print axioms RH.SpectralShtuka.zmod691_self
+#print axioms RH.SpectralShtuka.zmod691_pow_eleven
+#print axioms RH.SpectralShtuka.zmod691_sq_ne_neg_one
+#print axioms RH.SpectralShtuka.tau_zmod691
+#print axioms RH.SpectralShtuka.dvd_tau_iff
+#print axioms RH.SpectralShtuka.tau_ne_zero_of_ne_neg_one
+#print axioms RH.SpectralShtuka.eq_690_of_neg_one
+#print axioms RH.SpectralShtuka.tau_ne_zero_lt_1381
+#print axioms RH.SpectralShtuka.prime_1381
+#print axioms RH.SpectralShtuka.dvd_tau_1381
+#print axioms RH.SpectralShtuka.lehmerTau_iff_class
+#print axioms RH.SpectralShtuka.delta_admissible_of_ne_neg_one
+#print axioms RH.SpectralShtuka.delta_admissible_lt_1381
+#print axioms RH.SpectralShtuka.lehmerTau_of_beal_class
+#print axioms RH.SpectralShtuka.shtuka_picture_of_beal_class
+#print axioms RH.SpectralShtuka.shtuka_picture_5040_of_beal_class
+#print axioms RH.SpectralShtuka.gap16_real
+#print axioms RH.SpectralShtuka.deligne_at_iff_window
+#print axioms RH.SpectralShtuka.deligneBound_iff_window
+#print axioms RH.SpectralShtuka.lehmer_at_iff_centre
+#print axioms RH.SpectralShtuka.ramanujan_of_countCL
+#print axioms RH.SpectralShtuka.nbr_eq_ramanujan
+#print axioms RH.SpectralShtuka.dvd_nbr
+#print axioms RH.SpectralShtuka.deligne_at_iff_count_window
+#print axioms RH.SpectralShtuka.lehmer_at_iff_count
