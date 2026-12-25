@@ -228,12 +228,15 @@ theorem scalePt_le (fr : Frame F) (x₀ : Fin E) (μ : Fin 3 → ℤ × ℤ) (y 
                 exact mul_le_mul (mul_le_mul_of_nonneg_right hn (abs_nonneg _)) hyT (abs_nonneg _)
                   (by positivity)
           _ ≤ (1 + fr.C) * (1 + U) * B := by
+              have hC1 : (1 : ℝ) ≤ fr.C := by linarith
               have h1 : |((μ i).1 : ℝ)| * B ≤ fr.C * |((μ i).1 : ℝ)| * B := by
-                have := abs_nonneg ((μ i).1 : ℝ)
-                nlinarith
-              have h2 : (|((μ i).1 : ℝ)| + |((μ i).2 : ℝ)|) * B ≤ U * B :=
-                mul_le_mul_of_nonneg_right hμ hB
-              have h3 : 0 ≤ (1 + U + fr.C) * B := by nlinarith [hU0 0]
+                have h := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hC1
+                  (abs_nonneg ((μ i).1 : ℝ))) hB
+                simpa using h
+              have h4 : fr.C * ((|((μ i).1 : ℝ)| + |((μ i).2 : ℝ)|) * B) ≤ fr.C * (U * B) :=
+                mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hμ hB) (by linarith)
+              have h6 : 0 ≤ (1 + U) * B := mul_nonneg (by linarith [hU0 0]) hB
+              have h7 : 0 ≤ U * B := mul_nonneg (hU0 0) hB
               nlinarith
       · simp only [if_true]
         push_cast
@@ -247,15 +250,11 @@ theorem scalePt_le (fr : Frame F) (x₀ : Fin E) (μ : Fin 3 → ℤ × ℤ) (y 
                   (by positivity)
                 rw [abs_mul]; exact mul_le_mul_of_nonneg_right ht (abs_nonneg _)
           _ ≤ (1 + fr.C) * (1 + U) * B := by
-              have h1 : |((μ i).2 : ℝ)| * B ≤ fr.C * |((μ i).2 : ℝ)| * B := by
-                have := abs_nonneg ((μ i).2 : ℝ)
-                nlinarith
-              have h1' : |((μ i).1 : ℝ)| * B ≤ fr.C * |((μ i).1 : ℝ)| * B := by
-                have := abs_nonneg ((μ i).1 : ℝ)
-                nlinarith
-              have h2 : (|((μ i).1 : ℝ)| + |((μ i).2 : ℝ)|) * B ≤ U * B :=
-                mul_le_mul_of_nonneg_right hμ hB
-              have h3 : 0 ≤ (1 + U) * B := by nlinarith [hU0 0]
+              have h4 : (1 + fr.C) * ((|((μ i).1 : ℝ)| + |((μ i).2 : ℝ)|) * B) ≤ (1 + fr.C) * (U * B) :=
+                mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right hμ hB) (by linarith)
+              have h5 : 0 ≤ fr.C * |((μ i).1 : ℝ)| * B :=
+                mul_nonneg (mul_nonneg (by linarith) (abs_nonneg _)) hB
+              have h6 : 0 ≤ (1 + fr.C) * B := mul_nonneg (by linarith) hB
               nlinarith
     · have : 1 ≤ (1 + fr.C) * (1 + U) := by nlinarith [hU0 0]
       nlinarith [hy (some (i, x, b, j))]
@@ -309,7 +308,7 @@ theorem natCast_pow_ne_one {p s : ℕ} (hp : p.Prime) (hs : 0 < s) (m : 𝓞 F) 
   obtain ⟨n, hn⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
   have hq : (p : ℚ) ^ s * n = 1 := by
     have : (n : ℚ) = 1 / (p : ℚ) ^ s := hn
-    rw [this]; field_simp
+    rw [this, mul_one_div, div_self (pow_ne_zero _ (by exact_mod_cast hp.ne_zero))]
   have hz : (p : ℤ) ^ s * n = 1 := by exact_mod_cast hq
   have h2 : (2 : ℤ) ≤ (p : ℤ) ^ s := by
     have : (2 : ℤ) ≤ p := by exact_mod_cast hp.two_le
@@ -498,7 +497,9 @@ theorem exists_replacement (hF : Fintype.card (InfinitePlace F) = 1) (fr : Frame
       fin_cases i
       · exact ha'
       · exact hb'
-      · simp only [vv, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons, map_zero, norm_zero]
+      · show ‖ψ0 (vv 2)‖ ≤ M * (1 + fr.C)
+        have : vv 2 = 0 := rfl
+        rw [this, map_zero, norm_zero]
         positivity
     have hmw : ∀ i, w₀ ((m i : 𝓞 F) : F) ≤ 6 * (1 + fr.C) * BA := by
       intro i

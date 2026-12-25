@@ -358,6 +358,8 @@ EDITS += [
      'their `TopologicalSpace.NonemptyCompacts.dist_eq` is our `Metric.NonemptyCompacts.dist_eq`'),
     ('P/M41162.lean', '(finiteDimensional_iff_setFinite ℝ hind).1 inferInstance', 'finite_set_of_fin_dim_affineIndependent ℝ hind',
      'their `finiteDimensional_iff_setFinite` (2026-09) is newer than our pin; ours is `finite_set_of_fin_dim_affineIndependent`'),
+    ('P/M70938.lean', 'hT.lt_of_le.linearOrder', 'hT.linearOrder',
+     'our `IsChain.linearOrder` takes the chain for `≤` (theirs for `<`)'),
 ]
 
 

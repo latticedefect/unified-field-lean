@@ -99,7 +99,8 @@ theorem w589340 {S : Set (v973332 w656522)} (hS : S.Finite) (hc : IsChain (· �
   have hT : IsChain (· ≤ ·) T :=
     (hc.insert fun _ _ _ => .inr le_top).insert fun Y hY _ => .inl (hon Y (.inr hY))
   have : Fintype T := ((hS.insert _).insert _).fintype
-  let : LinearOrder T := hT.lt_of_le.linearOrder
+  -- PORT: our `IsChain.linearOrder` takes the chain for `≤` (theirs for `<`)
+  let : LinearOrder T := hT.linearOrder
   obtain ⟨q, hq⟩ : ∃ q, Fintype.card T = q + 1 :=
     Nat.exists_eq_succ_of_ne_zero (Fintype.card_pos_iff.2 ⟨⟨_, .inl rfl⟩⟩).ne'
   let σ := monoEquivOfFin T hq
