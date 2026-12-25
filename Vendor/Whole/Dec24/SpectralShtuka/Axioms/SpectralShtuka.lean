@@ -3,9 +3,10 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralLegs
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralInversion
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralInfinity
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralLevels
 
 /-! The axioms of the theorems of `RH.SpectralShtuka` in `SpectralShtuka.lean`, `SpectralLegs.lean`,
-`SpectralInversion.lean`, `SpectralInfinity.lean` and `SpectralJoins.lean`. -/
+`SpectralInversion.lean`, `SpectralInfinity.lean`, `SpectralJoins.lean` and `SpectralLevels.lean`. -/
 
 #print axioms RH.SpectralShtuka.det_eq
 #print axioms RH.SpectralShtuka.cross_int
@@ -145,3 +146,22 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins
 #print axioms RH.SpectralShtuka.logHeight₁_eq_sub_delta
 #print axioms RH.SpectralShtuka.absoluteLogHeight_eq_sub_delta
 #print axioms RH.SpectralShtuka.naiveHeight_eq_sub_delta
+#print axioms RH.SpectralShtuka.exists_satake_complex
+#print axioms RH.SpectralShtuka.local_rh_iff_sq
+#print axioms RH.SpectralShtuka.tau_sq_ne
+#print axioms RH.SpectralShtuka.deligne_at_iff_sq
+#print axioms RH.SpectralShtuka.tau_norm_sq_iff
+#print axioms RH.SpectralShtuka.deligne_at_iff_local_rh
+#print axioms RH.SpectralShtuka.deligneBound_iff_local_rh
+#print axioms RH.SpectralShtuka.lehmer_at_iff_admissible
+#print axioms RH.SpectralShtuka.lehmerTau_iff_admissible
+#print axioms RH.SpectralShtuka.prime_of_mem_primesBelowTwenty
+#print axioms RH.SpectralShtuka.tau_sq_le_lt_twenty
+#print axioms RH.SpectralShtuka.tau_ne_zero_lt_twenty
+#print axioms RH.SpectralShtuka.delta_local_rh_lt_twenty
+#print axioms RH.SpectralShtuka.delta_admissible_lt_twenty
+#print axioms RH.SpectralShtuka.brandt_local_rh
+#print axioms RH.SpectralShtuka.brandt_line_of_ihara
+#print axioms RH.SpectralShtuka.frey_local_rh
+#print axioms RH.SpectralShtuka.conj_inv_iff_kerrDelta_nonneg
+#print axioms RH.SpectralShtuka.no_real_pole

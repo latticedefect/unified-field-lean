@@ -11559,6 +11559,7 @@ import Vendor.Whole.Dec24.FieldWeilLevels.Levels
 import Vendor.Whole.Dec24.FieldWeilLevels.WindowA
 import Vendor.Whole.Dec24.FieldWeilLevels.WindowB
 import Vendor.Whole.Dec24.FieldWeilLevels.ZeroSide
+import Vendor.Whole.Dec24.FlatConnections.FlatConnections
 import Vendor.Whole.Dec24.FluxSpectrum.CharProduct
 import Vendor.Whole.Dec24.FluxSpectrum.CubeSphere
 import Vendor.Whole.Dec24.FluxSpectrum.KernelFlux
@@ -12004,6 +12005,7 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralInfinity
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralInversion
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLegs
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralLevels
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralShtuka
 import Vendor.Whole.Dec24.TieOutFill.Fill
 import Vendor.Whole.Dec24.TieOutFill.FromTieOut
