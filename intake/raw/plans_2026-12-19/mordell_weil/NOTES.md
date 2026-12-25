@@ -393,3 +393,36 @@ Tom: "Port all 48", "Port both pairs, one build at a time, then drop FourRows' A
   `lang_discr_of_abc`, `torsion_order_bounded`, `torsion_card_bounded`; `integralPoints_le_of_abc`,
   `integralPoints_le_order` keep `LogMaxCondition_2` (his Hall–Lang bound, not proved in project 10:
   `UniformCondition_11 : UniformImpl → LogMaxCondition_2`, with `UniformImpl` in project 05, `Range3.lean`).
+
+## Sixth pass: scope of `LogMaxCondition_2` in project 05, nothing ported (2026-12-25)
+
+Tom: "Scope UniformImpl", "List the project-05 files LogMaxCondition_2 needs; port nothing". `LogMaxCondition_2` (integral
+points of `y² = x³ + Ax + B` have `log max(|x|, 1) ≤ c log max(H, 2)`) is the last hypothesis of `RH.FourRows`'
+integral-point bounds. Project 10 does not prove it; project 05 (`projects/05-szpiro-fueter-polya-faltings-cosets`) does:
+- `P/DiophantineApplications/SuperellipticHeights/Range3.lean` (`P.M19069`): `uniformCondition_12 : UniformCondition_11`,
+  that is `UniformImpl → LogMaxCondition_2`, no hypotheses.
+- `P/EffectiveVojtaInequality/RestrictionOfScalars/IocLeB.lean` (`P.M69823`): `iocLeB : AbcStatement.UniformImpl`, no
+  hypotheses. `UniformImpl` (in the tree: `NaturalAndRelativeAbc.lean:38`) is abc over number fields of every degree with
+  the discriminant: `ht x ≤ (1 + ε) · logarithmicRadical x + A (1 + log |disc F|)` for `[F : ℚ] = d`. OpenAI's abc
+  (`OAI.NumberTheory.ABC.abc`) is over `ℕ` only, so it does not give it; the tree proves no `RelativeInequalityAt`.
+So `LogMaxCondition_2 = uniformCondition_12 iocLeB`.
+
+The closure, walked from the release's import lines (`.lake/alpoge_dl/tar/Arithmetic_part{6,7}of14.tar.gz`, project-05,
+read in memory; paths through `names/final-modules.tsv`), every file listed in
+`upstream/sutherland/project05_logmax_closure.tsv` (release module, path, lines, which target needs it, in the tree,
+in `Ports/AlpogeZeros`):
+- `iocLeB`: **2,220 modules, 286,595 lines**; `uniformCondition_12`: 36 modules, 7,101 lines; union **2,254 modules,
+  293,642 lines, 15 MB** (2,192 `P`, 62 `Q`). Lean `v4.34.1`, Mathlib `d13f23b7`; 68 distinct Mathlib imports, all present
+  at our pin. No `sorry`, `axiom`, `native_decide`, `unsafe`, `implemented_by`; 9 files define macros, 1 syntax.
+- By directory: `P/Framework` 1,581, `P/AbcPolynomialMethod` 168, `P/ResidueGeometry` 153, `P/GaussianGeometryEstimates` 78,
+  `Q/WittVectorsAndTensors` 62, `P/GaussianGeometryMethod` 41, `P/DiophantineApplications` 34, `P/NumberFieldHouses` 28,
+  `P/LocalDegreesAtPrimes` 27, `P/EffectiveVojtaInequality` 23, and 16 smaller directories.
+- Already in the tree: 3 (the project-10 port's, identical release text). In `Ports/AlpogeZeros` with identical release text:
+  69; with the same release number but different text (the projects' editions differ): 1,775; absent: 410. So about
+  2,180 files are new.
+- The `uniformCondition_12` side alone (given `UniformImpl`): 33 new files, all in
+  `P/DiophantineApplications/SuperellipticHeights/` (`Range`, `Range2`–`Range5`, `LogBound`, `LogBound2`, `AdjoinSimple`, …).
+
+What it is: Alpöge's uniform abc over number fields, the polynomial method (`AbcPolynomialMethod`) on his framework, about
+40 times the size of the Fifth pass. A port of this size is the 6,500-file project-zeros port's kind (`Ports/AlpogeZeros`),
+not the Third/Fifth pass's.
