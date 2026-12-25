@@ -1762,3 +1762,37 @@ What it means for the whole: this is the derivation of the shtuka's leg. The cha
 is special relativity in the plane `U`. The whole genus is one Lorentzian lattice `L ⊕ U` seen from different
 cusps, and ranks 10, 18, 26 are where the string theories live. The files say what is not derived: `τ(p²)` from the
 boost, and any statement that a step moves a zero.
+
+### 10.20 The density functional, the Monster, Eichler's link and Beal on the shtuka
+
+Read as module texts: `Dec24/DensityFunctional/{HohenbergKohn, RankJoins}`, `Dec24/OggTheorem/{OggMonsterOrder,
+OggJoins, OggMonster}`, `Dec25/EichlerLink/Link`, `Dec24/SpectralShtuka/{SpectralShtuka, SpectralJoins,
+SpectralLevels, SpectralLehmer}`.
+
+- **Density functional (Tom, a chemist: "I sort of applied density function theorem what we use in chemistry to
+  this and it sort of worked").** The density of a prime is its Poisson (Kuramoto) kernel of radius `p^{−σ}` turned
+  to its Satake angle. `eigenvalue_of_density`: the eigenvalue is the first moment of the density.
+  **`hohenberg_kohn`**: two Hecke waves inside the cone with the same densities at every prime are the same wave
+  (multiplicity one, read on densities). **`wave_functional`**: `L(ψ, σ) = ζ(2σ)·∏_p ρ_p(0)`.
+  **`wave_rank_residue`**, **`rank_density_curve_unconditional`**: the central order of a wave, and the
+  Mordell–Weil rank of an elliptic curve over ℚ with no hypothesis, are minus the residue at the centre of
+  `Σ_p log p·(ρ_p(0) − 1)`. Not there: a minimum principle. On the map: this is the rapidity hub (the density is
+  the prime's kernel at its rapidity) read as chemistry's density.
+- **The Monster.** `ogg`, `oggCurves`, `oggRings`: Ogg's theorem on the shtuka, the curves and the quaternion
+  orders. `dvd_monsterOrder_iff_flipTrivial`: a prime divides the Monster's order exactly when Frobenius fixes
+  every level-one supersingular place of the shtuka. The `←` direction is kernel-checked factorisations of
+  Deuring's polynomial at the fifteen primes; the `→` direction is a class-number bound and the Deuring–Eichler
+  count. The Monster group itself is not in the tree, only its order.
+- **Eichler's link.** `eichler_link`: for every `n ≥ 1` and `m ≥ 1`, the sum over the Hurwitz quaternions of norm
+  `m` of the character of `Sym^n` is 24 times the sum of `a(m)` over `invDim n` normalised Hecke eigenforms of
+  weight `n + 2` on `Γ₀(2)`. This closes what `geometry.html` listed as "classical and not proved there": the
+  half-steps of the gauge group are modular forms, at every spin.
+- **Beal on the shtuka.** `flagMod_degChange`, `fits_mem`, `stable_summand`, `sum_delta_rat`: a flag of OpenAI's
+  spectral inequality is a one-leg modification of `ℤ²`, fitting is membership, stability is a slope deficit, and
+  the local height is the saturation's degree. **`conj_inv_ratio_iff_local_rh`**: Beal's conjugation branch is the
+  local RH. `deligneBound_iff_local_rh`, `lehmerTau_iff_admissible`; **`lehmerTau_iff_class`**: Lehmer is the one
+  class `p ≡ −1 mod 691`; `deligne_at_iff_window`: Deligne at `p` is the rank-16 gap in a window;
+  `ramanujan_of_countCL`: the count of lattices being a natural number gives Ramanujan's congruence.
+
+What it means for the whole: Beal, Deligne, Lehmer and the rank are each read on the shtuka's own data (legs,
+gaps, densities), so the open nodes of the rank-16 picture are statements about counts of lattices.

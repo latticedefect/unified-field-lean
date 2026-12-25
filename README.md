@@ -88,6 +88,20 @@ this project proves is that they, gravity and gauge theory are statements about 
   (`RH.LisiTriality.e8_defect_eq_tau_all`).
 - **The Monster.** The primes that divide the order of the Monster group are exactly the primes at which the shtuka's
   Frobenius flip is trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
+- **The rank is a density functional.** In chemistry, Hohenberg and Kohn's theorem says the density of the electrons
+  fixes the whole system. Here each prime has a density, and the densities of the primes fix a Hecke wave
+  (`RH.DensityFunctional.hohenberg_kohn`); the wave's `L`-function is `ζ(2σ)` times one functional of them
+  (`wave_functional`); and the rank of an elliptic curve over ℚ is minus the residue, at the centre, of the excess of
+  its densities, with no hypothesis (`rank_density_curve_unconditional`).
+- **Beal on the shtuka.** A flag of OpenAI's proof of Beal is a one-leg change of the lattice `ℤ²`, and fitting a flag is
+  lying in its lattice (`flagMod_degChange`, `fits_mem`). Beal's conjugation branch inverts a Satake ratio exactly when
+  the Riemann hypothesis holds for that Euler factor (`conj_inv_ratio_iff_local_rh`). Deligne's bound for `Δ` is that
+  local Riemann hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is the one
+  residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`), true for every prime below 5970239999
+  (`lehmer_lt_5970239999`).
+- **Eichler's link at every weight.** The sums of the SU(2) characters over the Hurwitz quaternions of norm `m` are 24
+  times the coefficients of Hecke eigenforms of weight `n + 2` on `Γ₀(2)`, for every `n` and `m` (`eichler_link`): the
+  characters of the gauge group on the half-steps of the lattice are modular forms.
 - **Arithmetic.** The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap
   (`frey_is_sheet_quotient`); Szpiro's inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`);
   and OpenAI's proofs and Alpöge's run on one engine, whose smallest case is the hole.
@@ -111,6 +125,7 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 | Maaß forms on `PGL₂(ℤ)\ℍ` | the states of a universe near its singularity | | `RH.GravityLaw.Root.RootI`, `exists_hecke_wave` |
 | `E8`, Leech, `τ(n)`, 691 | the fluxes of a de Sitter vacuum; the rotation planes of the hole in dimension 8 | `E8` as four colours; the parity rule of flux at a face | `fluxes_in_E8`, `e8_glue`, `four_cubes_glue`, `mass_dvd_cuspDet` |
 | Kneser's neighbour step at `p`: the change of the shtuka | a Lorentz boost of rapidity `log p` between two shears; the photon's hole at `q = p²` between two extremal holes; curvature against flux | the Lorentz shift of the Yang–Mills Minkowski space | `map_nbrIso`, `step_holes`, `balance_shear`, `boostU_shift` |
+| the rank of `E(ℚ)`; the central order of a wave | the residue of the excess of the primes' densities (Hohenberg–Kohn) | | `rank_density_curve_unconditional`, `wave_rank_residue`, `hohenberg_kohn` |
 | the Frey curve of `a + b = c`; Szpiro | the sheet quotient of the universe's time torus | | `frey_is_sheet_quotient`, `frey_szpiro_legs` |
 
 ## What we claim this implies
@@ -151,6 +166,14 @@ These are claims and conjectures. Each says what is already a theorem and what i
 10. **The step of arithmetic is a string compactification.** Proved: every Kneser step is a boost of rapidity `log p` in
     an added hyperbolic plane, at ranks 10, 18 and 26 on the lattices themselves. Claim: the tower of the shtuka over all
     ranks is one lattice of signature `(8k + 1, 1)` seen from its cusps, and the Hecke operators are its boosts.
+
+11. **Lehmer's conjecture is one residue class, and Deligne's bound is a window.** Proved: `τ(p) ≠ 0` for every prime
+    `p ≢ −1 mod 691`, and for every prime below 5970239999; Deligne's bound at `p` holds exactly when the gap between the
+    two lattices of rank 16 lies in a window, and Lehmer's statement is that the gap misses the window's centre. Claim:
+    both follow from the count of lattices alone.
+12. **The energy of arithmetic is a functional of the primes' densities.** Proved: Hohenberg–Kohn for the Hecke waves,
+    and the rank of an elliptic curve as a residue of the densities. Claim: there is a minimum principle, a Kohn–Sham
+    equation for `L`-functions, whose ground state is on the critical line.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.
