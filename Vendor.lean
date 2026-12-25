@@ -13298,6 +13298,7 @@ import Vendor.Whole.Dec25.AmplituhedronABL.WhatItStates
 import Vendor.Whole.Dec25.CongruentNumbers.Axioms.CongruentNumbers
 import Vendor.Whole.Dec25.CongruentNumbers.Character
 import Vendor.Whole.Dec25.CongruentNumbers.FiveModEight
+import Vendor.Whole.Dec25.CongruentNumbers.Genocchi
 import Vendor.Whole.Dec25.CongruentNumbers.Local
 import Vendor.Whole.Dec25.CongruentNumbers.PointCount
 import Vendor.Whole.Dec25.CongruentNumbers.SevenModEight

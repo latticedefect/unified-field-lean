@@ -278,7 +278,9 @@ All in Lean, standard axioms.
   - Feeds: the rank on the densities, `−rank E(ℚ)` as the residue of the excess (`rank_density_curve_unconditional`).
   - **Congruent numbers** (`Vendor/Whole/Dec25/CongruentNumbers/`): every squarefree `n ≡ 5`, `6` or `7 mod 8` is the area of
     a rational right triangle (`RH.CongruentNumber.isCongruent_of_mod_eight`, from `isCongruent_of_mod_eight_eq_five`,
-    `isCongruent_of_mod_eight_eq_six`, `isCongruent_of_mod_eight_eq_seven`).
+    `isCongruent_of_mod_eight_eq_six`, `isCongruent_of_mod_eight_eq_seven`). In each class `1, 2, 3 mod 8` an infinite family
+    is not congruent (`not_isCongruent_mul_primes`, `not_isCongruent_two_mul_prime`, `not_isCongruent_prime`). Open there:
+    Tunnell's criterion, which needs Waldspurger's formula for `L(y² = x³ − n²x, 1)`.
 - **The even unimodular lattices** (2026-12-25). Classified at rank 8 (`RH.WittEight.mordellRank8`, `mordellR8`: `E8` alone), at
   rank 16 (`RH.WittSixteen.wittRank16`: `E8 ⊕ E8` or `D16⁺`) and at rank 24 (`RH.NiemeierClasses.niemeier`, `niemeierR`: exactly one
   of the 24 classes). The rank is divisible by 8 (`RH.WittSixteen.rank_dvd_eight`). At every prime the number of Kneser neighbours
@@ -702,3 +704,11 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   `not_fermat_42`), so sign `+1`, and its level is `2^k`; `y² = x³ − 100x` has rank `0` (`10` is not congruent,
   `not_isCongruent_ten`, by descent on the hypotenuse), which makes `k` even. So the sign at `n` is `(−1/m)(2/m)^k = −1` for
   `m ≡ 3, 7 mod 8`, the rank is odd, and a point of infinite order gives the triangle.
+- PROVED (`Vendor/Whole/Dec25/CongruentNumbers/Genocchi.lean`, standard axioms): **Genocchi's families in the classes `1, 2, 3
+  mod 8`** (Tom: "Do n ≡ 1, 2, 3 mod 8"). There the sign is `+1` and parity decides nothing: some `n` are congruent (`34`,
+  `41`, `219`), some not. Not congruent, by descent on the hypotenuse with `−1` and `2` non-squares mod `p`: every prime
+  `p ≡ 3 mod 8` (`not_isCongruent_prime`), every `2p` with `p ≡ 5 mod 8` prime (`not_isCongruent_two_mul_prime`), every `pq`
+  with `p ≠ q` primes `≡ 3 mod 8` (`not_isCongruent_mul_primes`; mod `8` forces the parts of `m ± n` to agree, mod `p` kills
+  `p` in `m`, `m ± n`, and both primes in `n` is the descent). The full answer in these classes is Tunnell's criterion
+  (counts of `2x² + y² + 8z² = n` against `2x² + y² + 32z² = n`), which needs Waldspurger's formula for `L(E_n, 1)`; that
+  formula is not on disk in any form (only the numerical Gross–Waldspurger receipts at Brandt levels).

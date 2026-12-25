@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec25.CongruentNumbers.SevenModEight
 import Vendor.Whole.Dec25.CongruentNumbers.FiveModEight
 import Vendor.Whole.Dec25.CongruentNumbers.SixModEight
+import Vendor.Whole.Dec25.CongruentNumbers.Genocchi
 
 /-! The axioms of the theorems of `RH.CongruentNumber`: every squarefree `n ≡ 5`, `6` or `7 mod 8` is congruent, and the pieces it
 is built from (Fermat for `x⁴ − y⁴ = z²` and `x⁴ + y⁴ = z²`, `1, 2, 3, 10` not congruent, the `2`-adic minimality of
@@ -10,6 +11,9 @@ is built from (Fermat for `x⁴ − y⁴ = z²` and `x⁴ + y⁴ = z²`, `1, 2, 
 #print axioms RH.CongruentNumber.isCongruent_of_mod_eight_eq_seven
 #print axioms RH.CongruentNumber.isCongruent_of_mod_eight_eq_five
 #print axioms RH.CongruentNumber.isCongruent_of_mod_eight_eq_six
+#print axioms RH.CongruentNumber.not_isCongruent_prime
+#print axioms RH.CongruentNumber.not_isCongruent_two_mul_prime
+#print axioms RH.CongruentNumber.not_isCongruent_mul_primes
 #print axioms RH.CongruentNumber.not_isCongruent_two
 #print axioms RH.CongruentNumber.not_isCongruent_ten
 #print axioms RH.CongruentNumber.finrank_cn_two
