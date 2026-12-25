@@ -12833,6 +12833,16 @@ import Vendor.Whole.Dec24.JensenHyperbolic.RealRooted
 import Vendor.Whole.Dec24.LeechIsometry.Isometry
 import Vendor.Whole.Dec24.LeechIsometry.Neighbour
 import Vendor.Whole.Dec24.LeechIsometry.Shells
+import Vendor.Whole.Dec24.LehmerClasses.Axioms.LehmerClasses
+import Vendor.Whole.Dec24.LehmerClasses.Classes
+import Vendor.Whole.Dec24.LehmerClasses.ClassesFortyNine
+import Vendor.Whole.Dec24.LehmerClasses.ClassesTwoAdic
+import Vendor.Whole.Dec24.LehmerClasses.EisensteinTheta
+import Vendor.Whole.Dec24.LehmerClasses.EisensteinWeights
+import Vendor.Whole.Dec24.LehmerClasses.TauCongruences
+import Vendor.Whole.Dec24.LehmerClasses.TauFortyNine
+import Vendor.Whole.Dec24.LehmerClasses.TauTwoAdic
+import Vendor.Whole.Dec24.LehmerClasses.Theta
 import Vendor.Whole.Dec24.MetricCodes.CohnElkiesBridge
 import Vendor.Whole.Dec24.MetricCodes.Part01
 import Vendor.Whole.Dec24.MetricCodes.Part02
@@ -13007,6 +13017,7 @@ import Vendor.Whole.Dec24.TwoDTransfer.WilsonSlice
 import Vendor.Whole.Dec24.WavePrimeDoor.Continuation
 import Vendor.Whole.Dec24.WavePrimeDoor.Door
 import Vendor.Whole.Dec24.WavePrimeDoor.Satake
+import Vendor.Whole.Dec24.WittRoots.AutD16
 import Vendor.Whole.Dec24.WittRoots.Axioms.WittRoots
 import Vendor.Whole.Dec24.WittRoots.Classify
 import Vendor.Whole.Dec24.WittRoots.Identify
@@ -13020,7 +13031,10 @@ import Vendor.Whole.Dec24.WittRoots.SimpleRoots
 import Vendor.Whole.Dec24.WittRoots.WittReal
 import Vendor.Whole.Dec24.WittSixteen.HarmFourier
 import Vendor.Whole.Dec24.WittSixteen.HarmTheta
+import Vendor.Whole.Dec24.WittSixteen.RealRoots
+import Vendor.Whole.Dec24.WittSixteen.RealRootsGenus
 import Vendor.Whole.Dec24.WittSixteen.RootData
+import Vendor.Whole.Dec24.WittSixteen.RootData8
 import Vendor.Whole.Dec24.WittSixteen.SP16.Discrete
 import Vendor.Whole.Dec24.WittSixteen.SP16.Discriminant
 import Vendor.Whole.Dec24.WittSixteen.SP16.DualCovolume
@@ -13039,6 +13053,7 @@ import Vendor.Whole.Dec24.WittSixteen.SP16.ThetaUpperHalfPlane
 import Vendor.Whole.Dec24.WittSixteen.ThetaRoots
 import Vendor.Whole.Dec24.WittSixteen.ThetaSixteen
 import Vendor.Whole.Dec24.WittSixteen.Witt
+import Vendor.Whole.Dec24.WittSixteen.WittRealAll
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition
