@@ -1131,6 +1131,7 @@ Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.le
 | Path | What it holds |
 |---|---|
 | [dag/plans/2026-12-25_big_picture.md](dag/plans/2026-12-25_big_picture.md) | the big picture: every body of work and how they are one |
+| [docs/notes/](docs/notes/README.md) | five notes, each a place in the one picture, with the axioms of their theorems printed |
 | [LIVE_PROOF.md](LIVE_PROOF.md) | the two targets, link by link |
 | [dag/STATE.md](dag/STATE.md) | the state of the whole project |
 | [dag/YM_MAP.md](dag/YM_MAP.md), [dag/ROUTES.md](dag/ROUTES.md) | the Yang–Mills map; the routes to the Riemann hypothesis, read off Lean |
