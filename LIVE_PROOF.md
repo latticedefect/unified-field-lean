@@ -181,8 +181,11 @@ All in Lean, standard axioms.
     `14670` lines give `E8 ⊕ E8`, `18225` give `D16⁺` (`RH.D16Rung.count2_certH`), so `τ(2) = −24` from a count of lattices
     (`tau_two_of_lattice`). The second row is exact too: `12870` lines of `D16⁺/2` give `E8 ⊕ E8`, `20025` give `D16⁺`
     (`RH.D16Rung.count2_certD`), so the whole measured table is the lattices' own (`latNbr_two`) and `rank16 genusNbr` carries
-    the lattices' counts at every prime (`rank16_nbr_eq_latNbr`). Open: reciprocity at odd `p`, class `1` = `D16⁺` (Witt,
-    cited), and `CountCL` at odd `p`.
+    the lattices' counts at every prime (`rank16_nbr_eq_latNbr`). Reciprocity is proved at every prime for the lattices,
+    `N_p(E, D) |Aut D| = N_p(D, E) |Aut E|`, by double counting under the isometry group, with the Aut ratio `405 : 286`
+    from the table at 2 (`RH.D16Rung.recip_lattices`, `nbCount_balanced`); with Witt's classification (`WittRank16`, cited)
+    it gives `WardBalanced16 genusNbr` and the gap `691 t(p)` at every prime (`wardBalanced16_lattices`,
+    `massGap_lattices_691`). Open: `WittRank16`, and `CountCL` at odd `p`.
 - Other open nodes: `Ogg`, `OggCurves`, `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
   `ClassSetHeckeLaws`. Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
@@ -475,3 +478,10 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   singular types hold a vector of half-norm 4 (`rep4_ok`) and give `D16⁺`; the types `(a, 0, 7)`, `(a, 0, 8)` are one
   reflection orbit with a line whose 2-neighbour is Construction A of Hamming ⊕ Hamming (`nbr2_vH`). So `latNbr 2 = nbr16Two`
   (`latNbr_two`) and `(rank16 genusNbr).nbr p = latNbr p` at every `p` (`rank16_nbr_eq_latNbr`).
+- PROVED (`RH.D16Rung.Reciprocity`, 66 theorems): reciprocity for `E8 ⊕ E8` and `D16⁺` at every prime. Neighbours are
+  defined intrinsically in `ℚ¹⁶` (`nbV`), carried by isometries, symmetric (`symm_nbV`) and even unimodular (`goodLat_nbV`);
+  the automorphism groups are finite (`finite_stab`); the lines of `L/pL` and `L/2L` are the neighbours (`card_lines_odd`,
+  `card_lines_two`). Double counting the isometries `g` with `g(D16⁺)` a neighbour of `E8 ⊕ E8` gives
+  `N_p(E, D) |Aut D| = N_p(D, E) |Aut E|` (`recip_lattices`); at 2, `18225 |Aut D| = 12870 |Aut E|` (`aut_ratio`), so
+  `N_p(E, D) · 2¹⁵ 16! = N_p(D, E) · 2 · 696729600²` at every prime, unconditionally (`nbCount_balanced`). With
+  `WittRank16`: `BalancedAt (rank16 genusNbr) p` at odd `p`, `WardBalanced16 genusNbr`, gap `691 t(p)`.

@@ -5,6 +5,37 @@ import Vendor.Whole.Dec24.D16Rung.TwoTableD
 # Reciprocity of the rank-16 neighbour counts
 
 Tom, 2026-12-24: "keep going, prove reciprocity at odd p".
+
+Reciprocity is `N_p(E, D) |Aut D| = N_p(D, E) |Aut E|` (Kneser, Eichler), `N_p(L, X)` the number of `p`-neighbours of `L`
+isometric to `X`. It is proved here by double counting under the isometry group of `ℚ¹⁶`, with no automorphism group order
+computed: the ratio `|Aut E| : |Aut D|` comes out of the exact table at 2.
+
+* **Double counting** (`card_arrows`, `double_count`): for any group acting on a set with a neighbour relation carried to
+  itself, the `g` with `g M` a neighbour of `L` are the neighbours of `L` of the type of `M`, each `|Stab M|` times; if the
+  relation is symmetric between the two types, `g ↦ g⁻¹` gives `N(L, M) |Stab M| = N(M, L) |Stab L|`.
+* **Neighbours, intrinsically** (`GoodLat`, `subV`, `nbV`, `AdmV`, `NbV`): for an even unimodular `A ⊂ ℚ¹⁶` (form `½ x · y`)
+  and `v ∈ A` with `v/p ∉ A`, `v · v ∈ 4p²ℤ`, the `p`-neighbour `A_v + ℤ v/p`, at every prime `p` including 2. Isometries
+  carry neighbours to neighbours (`actL_mem_NbV`); **the relation is symmetric**, `A` being the neighbour of its neighbour
+  along `p a` for any `a ∈ A` off `A_v` (`symm_nbV`); and **the neighbour is again even unimodular** (`goodLat_nbV`).
+* **The two lattices** (`goodLat_E`, `goodLat_D`, `finite_stab`, `card_stab_pos`): both are even unimodular
+  (`RH.CodeLadder.hamPow_even_unimodular`, `d16_even_unimodular`), and an automorphism of a Construction A lattice permutes
+  its finitely many vectors of half-norm 2 and is fixed by its values on `2e₁, …, 2e₁₆`, so the groups are finite.
+* **Lines are neighbours** (`card_lines_odd`, `card_lines_two`): at an odd prime the lines of `L/pL` (`lineVecs`) map onto
+  the `p`-neighbours (`nbrOf_eq_nbV`, `lift_of_admV`) with fibres the `p − 1` nonzero multiples (`line_eq_of_nbV`, by
+  `prop_of_ker`); at 2 the lines of `L/2L` in the certified basis (`lines2`) map bijectively onto the 2-neighbours
+  (`nbr2_eq_nbV`, `lift2_of_admV`, `line_eq_of_nbV2`, through the Gram matrix mod 2 and its inverse).
+* **The table at 2, as lattices** (`classTo_Tr`, `classTo_D_of_S8`, `nbCount_two_ED`, `nbCount_two_DE`): the `135²` lines of
+  `(E8 ⊕ E8)/2` outside class `0` are one reflection orbit with the line of `nbr2_v2`, so all `18225` give `D16⁺` itself
+  up to isometry; `12870` lines of `D16⁺/2` give `E8 ⊕ E8` (`RH.D16Rung.count2_certD`).
+* **Reciprocity** (`recip_lattices`, `aut_ratio`, `nbCount_balanced`): at every prime `p`,
+  `N_p(E8 ⊕ E8, D16⁺) |Aut D16⁺| = N_p(D16⁺, E8 ⊕ E8) |Aut E8 ⊕ E8|`; at `p = 2` this is
+  `18225 |Aut D16⁺| = 12870 |Aut E8 ⊕ E8|`, so at every prime
+  `N_p(E8 ⊕ E8, D16⁺) · 2¹⁵ 16! = N_p(D16⁺, E8 ⊕ E8) · 2 · 696729600²`, unconditionally.
+* **The model's counts** (`genusNbr_one_zero`, `genusNbr_zero_one`, `balancedAt_lattices_odd`, `wardBalanced16_lattices`,
+  `massGap_lattices_691`): `genusNbr p 1 0` is `N_p(D16⁺, E8 ⊕ E8)`; `genusNbr p 0 1` counts the neighbours of `E8 ⊕ E8`
+  not isometric to it, which is `N_p(E8 ⊕ E8, D16⁺)` once every even unimodular lattice of `ℚ¹⁶` is `E8 ⊕ E8` or `D16⁺`
+  (`WittRank16`, Witt 1941, cited and named as a hypothesis). With it, `BalancedAt (rank16 genusNbr) p` at every odd `p`,
+  `WardBalanced16 genusNbr`, and the gap of the lattices' own walk is `691 t(p)` at every prime.
 -/
 
 set_option autoImplicit false
@@ -413,7 +444,7 @@ theorem goodLat_nbV : GoodLat (nbV A p v) := by
       refine ⟨t1 - j * t2 + i * s, ?_⟩
       rw [hyi, dotProduct_add, dotProduct_smul, hx'a, hx', sub_dotProduct, ht1, smul_dotProduct,
         dotProduct_comm ((p : ℚ)⁻¹ • v), ht2]
-      simp only [zsmul_eq_mul, smul_eq_mul]
+      simp only [zsmul_eq_mul]
       push_cast
       ring
     -- `x' · v ∈ 2pℤ`, so `x' ∈ A_v`
@@ -573,26 +604,27 @@ theorem prop_of_ker {K : Type*} [Field K] {n : ℕ} {u u' : Fin n → K} (hu : u
 section OddLines
 
 variable {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) {gen : Matrix (Fin 8) (Fin 16) (ZMod 2)} (C : Cert gen)
-include hp2 C
 
-omit C in
-theorem two_p_dvd {z : ℤ} (h2 : (2 : ℤ) ∣ z) (hpz : (p : ℤ) ∣ z) : ∃ t : ℤ, z = 2 * p * t := by
+omit [Fact p.Prime] in
+theorem two_p_dvd (hp : p.Prime) (hp2 : p ≠ 2) {z : ℤ} (h2 : (2 : ℤ) ∣ z) (hpz : (p : ℤ) ∣ z) :
+    ∃ t : ℤ, z = 2 * p * t := by
   obtain ⟨a, rfl⟩ := h2
-  have hpr : Prime (p : ℤ) := Nat.prime_iff_prime_int.1 Fact.out
+  have hpr : Prime (p : ℤ) := Nat.prime_iff_prime_int.1 hp
   rcases hpr.dvd_or_dvd hpz with h | ⟨t, rfl⟩
   · exfalso
     have h1 : (p : ℤ) ≤ 2 := Int.le_of_dvd (by norm_num) h
-    have h2 := (Fact.out : p.Prime).two_le
+    have h2 := hp.two_le
     omega
   · exact ⟨t, by ring⟩
 
+include hp2 C in
 theorem map_Lv_eq_subV {v : Fin 16 → ℤ} (hv : v ∈ constrA gen) :
     (Lv gen p v).map (toQ 16) = subV (latA gen) p (toQ 16 v) := by
   ext x
   rw [AddSubgroup.mem_map, mem_subV]
   constructor
   · rintro ⟨y, ⟨hy, hyv⟩, rfl⟩
-    obtain ⟨t, ht⟩ := two_p_dvd hp2 (C.ev hy hv) hyv
+    obtain ⟨t, ht⟩ := two_p_dvd Fact.out hp2 (C.ev hy hv) hyv
     exact ⟨mem_latA.2 ⟨y, hy, rfl⟩, t, by rw [toQ_dot, ht]; push_cast; ring⟩
   · rintro ⟨hx, t, ht⟩
     obtain ⟨y, hy, rfl⟩ := mem_latA.1 hx
@@ -602,9 +634,624 @@ theorem map_Lv_eq_subV {v : Fin 16 → ℤ} (hv : v ∈ constrA gen) :
     rw [this]
     ring
 
-theorem nbrOf_eq_nbV {v : Fin 16 → ℤ} (hv : v ∈ constrA gen) : nbrOf gen p v = nbV (latA gen) p (toQ 16 v) := by
-  rw [nbrOf, nbV, map_Lv_eq_subV hp2 C hv, map_zsmul_unit]
+include hp2 C in
+/-- **The neighbour of a line is the intrinsic `p`-neighbour.** -/
+theorem nbrOf_eq_nbV {v : Fin 16 → ℤ} (hv : v ∈ constrA gen) :
+    nbrOf gen p v = nbV (latA gen) p (toQ 16 v) := by
+  rw [nbrOf, nbV, map_Lv_eq_subV hp2 C hv]
+
+include hp2 C in
+theorem admV_of_lift {vb : Fin 16 → ZMod p} {v : Fin 16 → ℤ} (hvb : vb ≠ 0) (h : IsLift gen p vb v) :
+    AdmV (latA gen) p (toQ 16 v) := by
+  have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
+  obtain ⟨hv, ⟨a, ha, hav⟩, hvv⟩ := h
+  refine ⟨mem_latA.2 ⟨v, hv, rfl⟩, fun hm => ?_, ?_⟩
+  · obtain ⟨z, hz, hzv⟩ := mem_latA.1 hm
+    have hvz : v = (p : ℤ) • z := toQ_injective (by
+      rw [map_zsmul, hzv, ← Int.cast_smul_eq_zsmul ℚ, Int.cast_natCast, smul_inv_smul₀ hp0])
+    have h0 : redModP 16 p v = 0 := by
+      rw [hvz, map_zsmul, ← Int.cast_smul_eq_zsmul (ZMod p), Int.cast_natCast, ZMod.natCast_self, zero_smul]
+    rw [hav] at h0
+    exact hvb ((smul_eq_zero.1 h0).resolve_left ha)
+  · have hcop : IsCoprime ((2 : ℤ) ^ 2) ((p : ℤ) ^ 2) :=
+      (Nat.isCoprime_iff_coprime.2 ((Nat.coprime_primes Nat.prime_two Fact.out).2 (Ne.symm hp2))).pow
+    obtain ⟨t, ht⟩ := hcop.mul_dvd (by simpa using C.hdbl v hv) hvv
+    exact ⟨t, by rw [toQ_dot, ht]; push_cast; ring⟩
+
+include hp2 in
+theorem lift_of_admV {w : V16} (hw : AdmV (latA gen) p w) :
+    ∃ v : Fin 16 → ℤ, toQ 16 v = w ∧ redModP 16 p v ∈ lineVecs p ∧ IsLift gen p (redModP 16 p v) v := by
+  have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
+  obtain ⟨hwL, hwp, t, ht⟩ := hw
+  obtain ⟨v, hv, rfl⟩ := mem_latA.1 hwL
+  have hvv : v ⬝ᵥ v = 4 * p ^ 2 * t := by rw [toQ_dot] at ht; exact_mod_cast ht
+  refine ⟨v, rfl, ?_, hv, ⟨1, one_ne_zero, (one_smul _ _).symm⟩, ⟨4 * t, by rw [hvv]; ring⟩⟩
+  simp only [lineVecs, Finset.mem_filter, Finset.mem_univ, true_and]
+  refine ⟨fun h0 => hwp ?_, ?_⟩
+  · obtain ⟨z, hz, rfl⟩ := (redModP_eq_zero_iff hp2 gen hv).1 h0
+    refine mem_latA.2 ⟨z, hz, ?_⟩
+    rw [map_zsmul, ← Int.cast_smul_eq_zsmul ℚ, Int.cast_natCast, inv_smul_smul₀ hp0]
+  · rw [← redModP_dot, hvv]
+    push_cast
+    simp
+
+include hp2 C in
+theorem mem_subV_iff_Lv {v y : Fin 16 → ℤ} (hv : v ∈ constrA gen) :
+    toQ 16 y ∈ subV (latA gen) p (toQ 16 v) ↔ y ∈ Lv gen p v := by
+  rw [← map_Lv_eq_subV hp2 C hv, AddSubgroup.mem_map]
+  exact ⟨fun ⟨y', hy', h⟩ => toQ_injective h ▸ hy', fun h => ⟨y, h, rfl⟩⟩
+
+include hp2 C in
+/-- **Distinct lines give distinct neighbours.** -/
+theorem line_eq_of_nbV {vb vb' : Fin 16 → ZMod p} {v v' : Fin 16 → ℤ} (hvb : vb ≠ 0) (hvb' : vb' ≠ 0)
+    (h : IsLift gen p vb v) (h' : IsLift gen p vb' v')
+    (heq : nbV (latA gen) p (toQ 16 v) = nbV (latA gen) p (toQ 16 v')) : ∃ a : ZMod p, a ≠ 0 ∧ vb' = a • vb := by
+  have hA := admV_of_lift hp2 C hvb h
+  have hA' := admV_of_lift hp2 C hvb' h'
+  have hsub : ∀ x ∈ latA gen, x ∈ subV (latA gen) p (toQ 16 v) ↔ x ∈ subV (latA gen) p (toQ 16 v') := by
+    intro x hx
+    constructor
+    · intro hxs
+      have : x ∈ nbV (latA gen) p (toQ 16 v') := heq ▸ AddSubgroup.mem_sup_left hxs
+      exact ⟨hx, dot_of_mem_nbV Fact.out hA' this⟩
+    · intro hxs
+      have : x ∈ nbV (latA gen) p (toQ 16 v) := heq.symm ▸ AddSubgroup.mem_sup_left hxs
+      exact ⟨hx, dot_of_mem_nbV Fact.out hA this⟩
+  refine prop_of_ker hvb hvb' fun η => ?_
+  obtain ⟨y, hy, rfl⟩ := redModP_surjective hp2 gen η
+  have h1 := hsub (toQ 16 y) (mem_latA.2 ⟨y, hy, rfl⟩)
+  rw [mem_subV_iff_Lv hp2 C h.1, mem_subV_iff_Lv hp2 C h'.1, mem_Lv_of_lift h, mem_Lv_of_lift h'] at h1
+  exact ⟨fun h2 => (h1.1 ⟨hy, h2⟩).2, fun h2 => (h1.2 ⟨hy, h2⟩).2⟩
+
+/-- The neighbour of the line of `v̄`, along a chosen admissible lift. -/
+noncomputable def lineNbr (hp2 : p ≠ 2) (gen : Matrix (Fin 8) (Fin 16) (ZMod 2)) (vb : Fin 16 → ZMod p) :
+    AddSubgroup V16 :=
+  if h : vb ≠ 0 ∧ vb ⬝ᵥ vb = 0 then nbrOf gen p (Classical.choose (exists_lift (gen := gen) hp2 h.1 h.2)) else ⊥
+
+theorem lineNbr_eq {vb : Fin 16 → ZMod p} {v : Fin 16 → ℤ} (hvb : vb ∈ lineVecs p) (h : IsLift gen p vb v) :
+    lineNbr hp2 gen vb = nbrOf gen p v := by
+  simp only [lineVecs, Finset.mem_filter, Finset.mem_univ, true_and] at hvb
+  rw [lineNbr, dif_pos hvb]
+  exact nbrOf_eq_of_lift hp2 (Classical.choose_spec (exists_lift (gen := gen) hp2 hvb.1 hvb.2)) h
+
+/-- The `p`-neighbours of `L` isometric to `X`. -/
+noncomputable def nbCount (p : ℕ) (L X : AddSubgroup V16) : ℕ :=
+  Nat.card {B : AddSubgroup V16 // B ∈ NbV p L ∧ ∃ g : isoGroup, actL g X = B}
+
+include hp2 C in
+open Classical in
+/-- **At an odd prime, the lines of `L/pL` with neighbour isometric to `X` are `p − 1` times the neighbours
+isometric to `X`.** -/
+theorem card_lines_odd (X : AddSubgroup V16) :
+    ((lineVecs p).filter fun vb => ∃ v, IsLift gen p vb v ∧ IsIsom (nbrOf gen p v) X).card =
+      (p - 1) * nbCount p (latA gen) X := by
+  set F := (lineVecs p).filter fun vb => ∃ v, IsLift gen p vb v ∧ IsIsom (nbrOf gen p v) X with hF
+  have hmemF : ∀ vb, vb ∈ F ↔ vb ∈ lineVecs p ∧ ∃ v, IsLift gen p vb v ∧ IsIsom (nbrOf gen p v) X := by
+    intro vb
+    rw [hF, Finset.mem_filter]
+  have hlv : ∀ vb, vb ∈ lineVecs p ↔ vb ≠ 0 ∧ vb ⬝ᵥ vb = 0 := by
+    intro vb
+    simp [lineVecs]
+  refine card_eq_mul_of_fibres F (lineNbr hp2 gen) _ (p - 1) (fun B => ?_) (fun l hl => ?_)
+  · constructor
+    · rintro ⟨⟨w, hw, rfl⟩, g, hg⟩
+      obtain ⟨v, rfl, hvb, hlift⟩ := lift_of_admV hp2 hw
+      refine ⟨redModP 16 p v, (hmemF _).2 ⟨hvb, v, hlift, ?_⟩, ?_⟩
+      · rw [nbrOf_eq_nbV hp2 C hlift.1]
+        exact (isIsom_iff_act.2 ⟨g, hg⟩).symm'
+      · rw [lineNbr_eq hp2 hvb hlift, nbrOf_eq_nbV hp2 C hlift.1]
+    · rintro ⟨l, hl, rfl⟩
+      obtain ⟨hlv', v, hlift, hiso⟩ := (hmemF l).1 hl
+      rw [lineNbr_eq hp2 hlv' hlift]
+      refine ⟨⟨toQ 16 v, admV_of_lift hp2 C ((hlv l).1 hlv').1 hlift, nbrOf_eq_nbV hp2 C hlift.1⟩, ?_⟩
+      exact isIsom_iff_act.1 hiso.symm'
+  · obtain ⟨hlv', v, hlift, hiso⟩ := (hmemF l).1 hl
+    have hl0 := ((hlv l).1 hlv').1
+    have hfib : F.filter (fun m => lineNbr hp2 gen m = lineNbr hp2 gen l) =
+        ((univ : Finset (ZMod p)).filter (· ≠ 0)).image fun a => a • l := by
+      ext m
+      rw [Finset.mem_filter, Finset.mem_image]
+      constructor
+      · rintro ⟨hm, hml⟩
+        obtain ⟨hmv, v', hlift', -⟩ := (hmemF m).1 hm
+        rw [lineNbr_eq hp2 hmv hlift', lineNbr_eq hp2 hlv' hlift, nbrOf_eq_nbV hp2 C hlift'.1,
+          nbrOf_eq_nbV hp2 C hlift.1] at hml
+        obtain ⟨a, ha, rfl⟩ := line_eq_of_nbV hp2 C hl0 ((hlv m).1 hmv).1 hlift hlift' hml.symm
+        exact ⟨a, Finset.mem_filter.2 ⟨Finset.mem_univ _, ha⟩, rfl⟩
+      · rintro ⟨a, ha, rfl⟩
+        have ha' := (Finset.mem_filter.1 ha).2
+        have hl2 := (hlv l).1 hlv'
+        have hml : a • l ∈ lineVecs p := (hlv _).2 ⟨smul_ne_zero ha' hl0, by
+          rw [smul_dotProduct, dotProduct_smul, hl2.2, smul_zero, smul_zero]⟩
+        have hlift' : IsLift gen p (a • l) v := (isLift_smul_iff ha').2 hlift
+        refine ⟨(hmemF _).2 ⟨hml, v, hlift', hiso⟩, ?_⟩
+        rw [lineNbr_eq hp2 hml hlift', lineNbr_eq hp2 hlv' hlift]
+    rw [hfib, Finset.card_image_of_injective _ (smul_left_injective (ZMod p) hl0), Finset.filter_ne',
+      Finset.card_erase_of_mem (Finset.mem_univ _), Finset.card_univ, ZMod.card]
 
 end OddLines
 
+/-! ## 7. The lines of `L/2L` are the 2-neighbours -/
+
+section TwoLines
+
+variable {gen : Matrix (Fin 8) (Fin 16) (ZMod 2)} (C : Cert gen)
+
+omit C in
+theorem map_Lv2_eq_subV (v : Fin 16 → ℤ) : (Lv2 gen v).map (toQ 16) = subV (latA gen) 2 (toQ 16 v) := by
+  ext x
+  rw [AddSubgroup.mem_map, mem_subV]
+  constructor
+  · rintro ⟨y, ⟨hy, t, ht⟩, rfl⟩
+    exact ⟨mem_latA.2 ⟨y, hy, rfl⟩, t, by rw [toQ_dot, ht]; push_cast; ring⟩
+  · rintro ⟨hx, t, ht⟩
+    obtain ⟨y, hy, rfl⟩ := mem_latA.1 hx
+    refine ⟨y, ⟨hy, t, ?_⟩, rfl⟩
+    rw [toQ_dot] at ht
+    have : ((y ⬝ᵥ v : ℤ) : ℚ) = ((4 * t : ℤ) : ℚ) := by rw [ht]; push_cast; ring
+    exact_mod_cast this
+
+omit C in
+/-- **The 2-neighbour of a line is the intrinsic 2-neighbour.** -/
+theorem nbr2_eq_nbV (v : Fin 16 → ℤ) : nbr2 gen v = nbV (latA gen) 2 (toQ 16 v) := by
+  rw [nbr2, nbV, map_Lv2_eq_subV]
+  norm_num
+
+theorem Cert.vecMul_inj {x : Fin 16 → ℤ} (h : x ᵥ* C.B = 0) : x = 0 := by
+  have h1 : (2 : ℤ) • (x ᵥ* C.G) = (2 : ℤ) • 0 := by
+    rw [smul_zero, ← vecMul_smul, ← C.hgram, ← vecMul_vecMul, h, zero_vecMul]
+  have h2 := smul_right_injective (Fin 16 → ℤ) (two_ne_zero : (2 : ℤ) ≠ 0) h1
+  have hGGi : C.G * C.Gi = 1 := mul_eq_one_comm.1 C.hinv
+  calc x = x ᵥ* (C.G * C.Gi) := by rw [hGGi, vecMul_one]
+    _ = (x ᵥ* C.G) ᵥ* C.Gi := by rw [vecMul_vecMul]
+    _ = 0 := by rw [h2, zero_vecMul]
+
+theorem Cert.Gm_inv : C.Gi.map (Int.cast : ℤ → ZMod 2) * C.G.map (Int.cast : ℤ → ZMod 2) = 1 := by
+  have h := congrArg (fun M => M.map (Int.castRingHom (ZMod 2))) C.hinv
+  simp only [Matrix.map_mul] at h
+  rw [Matrix.map_one _ (map_zero _) (map_one _)] at h
+  exact h
+
+theorem admV_of_lift2 {c : Fin 16 → ZMod 2} (hc : c ∈ lines2 C.G) {v : Fin 16 → ℤ} (h : IsLift2 C c v) :
+    AdmV (latA gen) 2 (toQ 16 v) := by
+  have hvm := h.mem
+  obtain ⟨⟨z, hz, hvz⟩, ⟨t, ht⟩⟩ := h
+  refine ⟨mem_latA.2 ⟨v, hvm, rfl⟩, fun hm => ?_, t, by rw [toQ_dot, ht]; push_cast; ring⟩
+  obtain ⟨w, hw, hwv⟩ := mem_latA.1 hm
+  have hv2 : v = (2 : ℤ) • w := toQ_injective (by
+    rw [map_zsmul, hwv, ← Int.cast_smul_eq_zsmul ℚ]
+    push_cast
+    rw [smul_inv_smul₀ (two_ne_zero : (2 : ℚ) ≠ 0)])
+  obtain ⟨ζ, hζ⟩ := C.surj (sub_mem hw hz)
+  have h0 : (liftZ c - (2 : ℤ) • ζ) ᵥ* C.B = 0 := by
+    rw [sub_vecMul, smul_vecMul, hζ]
+    have : liftZ c ᵥ* C.B = (2 : ℤ) • w - (2 : ℤ) • z := by rw [← hv2, hvz]; abel
+    rw [this, smul_sub, sub_self]
+  have h1 := C.vecMul_inj h0
+  simp only [lines2, Finset.mem_filter, Finset.mem_univ, true_and] at hc
+  apply hc.1
+  funext i
+  have h2 : liftZ c i = 2 * ζ i := by
+    have := congrFun h1 i
+    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] at this
+    linarith
+  calc c i = ((liftZ c i : ℤ) : ZMod 2) := (congrFun (liftZ_mod c) i).symm
+    _ = ((2 * ζ i : ℤ) : ZMod 2) := by rw [h2]
+    _ = 0 := by push_cast; rw [show (2 : ZMod 2) = 0 from rfl, zero_mul]
+
+theorem lift2_of_admV {w : V16} (hw : AdmV (latA gen) 2 w) :
+    ∃ c ∈ lines2 C.G, ∃ v : Fin 16 → ℤ, toQ 16 v = w ∧ IsLift2 C c v := by
+  obtain ⟨hwL, hwp, t, ht⟩ := hw
+  obtain ⟨v, hv, rfl⟩ := mem_latA.1 hwL
+  have hvv : v ⬝ᵥ v = 16 * t := by
+    rw [toQ_dot] at ht
+    have : ((v ⬝ᵥ v : ℤ) : ℚ) = ((16 * t : ℤ) : ℚ) := by rw [ht]; push_cast; ring
+    exact_mod_cast this
+  obtain ⟨ζ, hζ⟩ := C.surj hv
+  obtain ⟨za, hza, hzaeq⟩ := C.lift_of_mod (α := ζ) (c := fun i => (ζ i : ZMod 2)) rfl
+  have hlift : IsLift2 C (fun i => (ζ i : ZMod 2)) v := ⟨⟨za, hza, by rw [← hζ, hzaeq]⟩, ⟨t, hvv⟩⟩
+  refine ⟨_, ?_, v, rfl, hlift⟩
+  simp only [lines2, Finset.mem_filter, Finset.mem_univ, true_and]
+  refine ⟨fun h0 => hwp ?_, ?_⟩
+  · have hl : liftZ (fun i => (ζ i : ZMod 2)) = 0 := by
+      rw [h0]
+      funext i
+      simp [liftZ]
+    refine mem_latA.2 ⟨za, hza, ?_⟩
+    rw [← hζ, hzaeq, hl, zero_vecMul, zero_add, map_zsmul, ← Int.cast_smul_eq_zsmul ℚ]
+    push_cast
+    rw [inv_smul_smul₀ (two_ne_zero : (2 : ℚ) ≠ 0)]
+  · rw [← C.qbar_cast]
+    have h1 : v ⬝ᵥ v = 2 * (2 * (ζ ⬝ᵥ (upZ C.G *ᵥ ζ))) := by rw [← hζ, C.dot, C.form_two]
+    have h2 : ζ ⬝ᵥ (upZ C.G *ᵥ ζ) = 2 * (2 * t) := by linarith
+    rw [h2]
+    push_cast
+    rw [show (2 : ZMod 2) = 0 from rfl, zero_mul]
+
+/-- The half pairing of a basis row with a lift is `(G c)ᵢ` mod 2. -/
+theorem coord_two {c : Fin 16 → ZMod 2} {v : Fin 16 → ℤ} (h : IsLift2 C c v) (i : Fin 16) :
+    (4 : ℤ) ∣ C.B i ⬝ᵥ v ↔ (C.G.map (Int.cast : ℤ → ZMod 2) *ᵥ c) i = 0 := by
+  obtain ⟨⟨z, hz, rfl⟩, -⟩ := h
+  obtain ⟨ζ, rfl⟩ := C.surj hz
+  have hrow : C.B i = Pi.single i 1 ᵥ* C.B := by
+    funext j
+    simp [vecMul, dotProduct, Pi.single_apply]
+  have hv : liftZ c ᵥ* C.B + (2 : ℤ) • (ζ ᵥ* C.B) = (liftZ c + (2 : ℤ) • ζ) ᵥ* C.B := by
+    rw [add_vecMul, smul_vecMul]
+  have hX : ((Pi.single i 1 ⬝ᵥ (C.G *ᵥ (liftZ c + (2 : ℤ) • ζ)) : ℤ) : ZMod 2) =
+      (C.G.map (Int.cast : ℤ → ZMod 2) *ᵥ c) i := by
+    rw [cast_dot_G]
+    have hc : (fun j => ((liftZ c + (2 : ℤ) • ζ) j : ZMod 2)) = c := by
+      funext j
+      simp [liftZ, show (2 : ZMod 2) = 0 from rfl]
+    have hs : (fun j => (((Pi.single i (1 : ℤ) : Fin 16 → ℤ) j : ℤ) : ZMod 2)) = Pi.single i 1 := by
+      funext j
+      by_cases hj : j = i
+      · subst hj
+        simp
+      · simp [hj]
+    rw [hc, hs, single_dotProduct, one_mul]
+  rw [hv, hrow, C.dot]
+  constructor
+  · rintro ⟨t, ht⟩
+    rw [← hX]
+    have : Pi.single i 1 ⬝ᵥ (C.G *ᵥ (liftZ c + (2 : ℤ) • ζ)) = 2 * t := by linarith
+    rw [this]
+    push_cast
+    rw [show (2 : ZMod 2) = 0 from rfl, zero_mul]
+  · intro h0
+    rw [← hX, ZMod.intCast_zmod_eq_zero_iff_dvd] at h0
+    obtain ⟨t, ht⟩ := h0
+    exact ⟨t, by rw [ht]; push_cast; ring⟩
+
+omit C in
+theorem mem_subV_iff_Lv2 {v y : Fin 16 → ℤ} :
+    toQ 16 y ∈ subV (latA gen) 2 (toQ 16 v) ↔ y ∈ constrA gen ∧ (4 : ℤ) ∣ y ⬝ᵥ v := by
+  rw [← map_Lv2_eq_subV, AddSubgroup.mem_map]
+  exact ⟨fun ⟨y', hy', h⟩ => toQ_injective h ▸ hy', fun h => ⟨y, h, rfl⟩⟩
+
+/-- **Distinct lines of `L/2L` give distinct 2-neighbours.** -/
+theorem line_eq_of_nbV2 {c c' : Fin 16 → ZMod 2} (hc : c ∈ lines2 C.G) (hc' : c' ∈ lines2 C.G)
+    {v v' : Fin 16 → ℤ} (h : IsLift2 C c v) (h' : IsLift2 C c' v')
+    (heq : nbV (latA gen) 2 (toQ 16 v) = nbV (latA gen) 2 (toQ 16 v')) : c = c' := by
+  have hA := admV_of_lift2 C hc h
+  have hA' := admV_of_lift2 C hc' h'
+  have hsub : ∀ x ∈ latA gen, x ∈ subV (latA gen) 2 (toQ 16 v) ↔ x ∈ subV (latA gen) 2 (toQ 16 v') := by
+    intro x hx
+    constructor
+    · intro hxs
+      have : x ∈ nbV (latA gen) 2 (toQ 16 v') := heq ▸ AddSubgroup.mem_sup_left hxs
+      exact ⟨hx, dot_of_mem_nbV Nat.prime_two hA' this⟩
+    · intro hxs
+      have : x ∈ nbV (latA gen) 2 (toQ 16 v) := heq.symm ▸ AddSubgroup.mem_sup_left hxs
+      exact ⟨hx, dot_of_mem_nbV Nat.prime_two hA this⟩
+  have hz : ∀ a b : ZMod 2, (a = 0 ↔ b = 0) → a = b := by decide
+  have hG : C.G.map (Int.cast : ℤ → ZMod 2) *ᵥ c = C.G.map (Int.cast : ℤ → ZMod 2) *ᵥ c' := by
+    funext i
+    have h1 := hsub (toQ 16 (C.B i)) (mem_latA.2 ⟨C.B i, C.row_mem i, rfl⟩)
+    rw [mem_subV_iff_Lv2, mem_subV_iff_Lv2] at h1
+    refine hz _ _ ?_
+    rw [← coord_two C h i, ← coord_two C h' i]
+    exact ⟨fun h2 => (h1.1 ⟨C.row_mem i, h2⟩).2, fun h2 => (h1.2 ⟨C.row_mem i, h2⟩).2⟩
+  calc c = (C.Gi.map (Int.cast : ℤ → ZMod 2) * C.G.map (Int.cast : ℤ → ZMod 2)) *ᵥ c := by
+        rw [C.Gm_inv, one_mulVec]
+    _ = C.Gi.map (Int.cast : ℤ → ZMod 2) *ᵥ (C.G.map (Int.cast : ℤ → ZMod 2) *ᵥ c) := by rw [mulVec_mulVec]
+    _ = C.Gi.map (Int.cast : ℤ → ZMod 2) *ᵥ (C.G.map (Int.cast : ℤ → ZMod 2) *ᵥ c') := by rw [hG]
+    _ = c' := by rw [mulVec_mulVec, C.Gm_inv, one_mulVec]
+
+/-- The 2-neighbour of a line, along a chosen admissible lift. -/
+noncomputable def lineNbr2 (c : Fin 16 → ZMod 2) : AddSubgroup V16 :=
+  if h : c ∈ lines2 C.G then nbr2 gen (Classical.choose (C.exists_lift2 h)) else ⊥
+
+theorem lineNbr2_eq {c : Fin 16 → ZMod 2} (hc : c ∈ lines2 C.G) {v : Fin 16 → ℤ} (h : IsLift2 C c v) :
+    lineNbr2 C c = nbr2 gen v := by
+  rw [lineNbr2, dif_pos hc]
+  exact nbr2_eq_of_lift (Classical.choose_spec (C.exists_lift2 hc)) h
+
+open Classical in
+/-- **At 2, the lines of `L/2L` with 2-neighbour isometric to `X` are the 2-neighbours isometric to `X`.** -/
+theorem card_lines_two (X : AddSubgroup V16) :
+    ((lines2 C.G).filter fun c => ∃ v, IsLift2 C c v ∧ IsIsom (nbr2 gen v) X).card = nbCount 2 (latA gen) X := by
+  set F := (lines2 C.G).filter fun c => ∃ v, IsLift2 C c v ∧ IsIsom (nbr2 gen v) X with hF
+  have hmemF : ∀ c, c ∈ F ↔ c ∈ lines2 C.G ∧ ∃ v, IsLift2 C c v ∧ IsIsom (nbr2 gen v) X := by
+    intro c
+    rw [hF, Finset.mem_filter]
+  have key := card_eq_mul_of_fibres F (lineNbr2 C) {B | B ∈ NbV 2 (latA gen) ∧ ∃ g : isoGroup, actL g X = B} 1
+    (fun B => ?_) (fun l hl => ?_)
+  · rw [one_mul] at key
+    exact key
+  · constructor
+    · rintro ⟨⟨w, hw, rfl⟩, g, hg⟩
+      obtain ⟨c, hc, v, rfl, hlift⟩ := lift2_of_admV C hw
+      refine ⟨c, (hmemF c).2 ⟨hc, v, hlift, ?_⟩, ?_⟩
+      · rw [nbr2_eq_nbV]
+        exact (isIsom_iff_act.2 ⟨g, hg⟩).symm'
+      · rw [lineNbr2_eq C hc hlift, nbr2_eq_nbV]
+    · rintro ⟨l, hl, rfl⟩
+      obtain ⟨hl2, v, hlift, hiso⟩ := (hmemF l).1 hl
+      rw [lineNbr2_eq C hl2 hlift]
+      refine ⟨⟨toQ 16 v, admV_of_lift2 C hl2 hlift, nbr2_eq_nbV v⟩, ?_⟩
+      exact isIsom_iff_act.1 hiso.symm'
+  · obtain ⟨hl2, v, hlift, -⟩ := (hmemF l).1 hl
+    rw [Finset.card_eq_one]
+    refine ⟨l, Finset.eq_singleton_iff_unique_mem.2 ⟨Finset.mem_filter.2 ⟨hl, rfl⟩, fun m hm => ?_⟩⟩
+    obtain ⟨hm, hml⟩ := Finset.mem_filter.1 hm
+    obtain ⟨hm2, v', hlift', -⟩ := (hmemF m).1 hm
+    rw [lineNbr2_eq C hm2 hlift', lineNbr2_eq C hl2 hlift, nbr2_eq_nbV, nbr2_eq_nbV] at hml
+    exact (line_eq_of_nbV2 C hl2 hm2 hlift hlift' hml.symm).symm
+
+end TwoLines
+
+/-! ## 8. At 2: the `18225` lines of `(E8 ⊕ E8)/2` outside class `0` give `D16⁺` -/
+
+/-- The 2-neighbour of the line `c` is isometric to `X`. -/
+def ClassTo {gen : Matrix (Fin 8) (Fin 16) (ZMod 2)} (C : Cert gen) (X : AddSubgroup V16) (c : Fin 16 → ZMod 2) :
+    Prop :=
+  ∃ v, IsLift2 C c v ∧ IsIsom (nbr2 gen v) X
+
+/-- **The class of a line towards any `X` is constant along reflections in roots.** -/
+theorem classTo_Tr {gen : Matrix (Fin 8) (Fin 16) (ZMod 2)} (C : Cert gen) (X : AddSubgroup V16)
+    {ρ : Fin 16 → ℤ} (hρ : ρ ⬝ᵥ (C.G *ᵥ ρ) = 2) (c : Fin 16 → ZMod 2) :
+    ClassTo C X (Tr C ρ c) ↔ ClassTo C X c := by
+  have hr : ρ ᵥ* C.B ∈ constrA gen := C.mem ρ
+  have hrr : (ρ ᵥ* C.B) ⬝ᵥ (ρ ᵥ* C.B) = 4 := by rw [C.dot, hρ]; norm_num
+  have h2 : (2 : ℚ) ≠ 0 := by norm_num
+  have hrq := toQ_dot_r_two hrr
+  have key : ∀ c', ClassTo C X c' → ClassTo C X (Tr C ρ c') := by
+    rintro c' ⟨v, hv, f, hf, hmap⟩
+    refine ⟨_, isLift2_rootRefl C hρ hv, f ∘ₗ refl (toQ 16 (ρ ᵥ* C.B)) 2, fun x y => by
+      rw [LinearMap.comp_apply, LinearMap.comp_apply, hf, refl_dot h2 hrq], ?_⟩
+    rw [nbr2_rootRefl C hr hrr hv.mem, AddSubgroup.map_map, ← hmap]
+    congr 1
+    ext x
+    simp only [AddMonoidHom.coe_comp, LinearMap.toAddMonoidHom_coe, Function.comp_apply, LinearMap.coe_comp]
+    rw [refl_refl h2 hrq]
+  exact ⟨fun h => Tr_Tr C hρ c ▸ key _ h, key c⟩
+
+theorem classTo_word_lo (X : AddSubgroup V16) (l : List (Fin 8 → ℤ)) (hl : ∀ ρ ∈ l, ρ ⬝ᵥ (G8 *ᵥ ρ) = 2)
+    (u w : Fin 8 → ZMod 2) :
+    ClassTo certH X (Fin.append (applyWord l u) w) ↔ ClassTo certH X (Fin.append u w) := by
+  induction l generalizing u with
+  | nil => rfl
+  | cons ρ l ih =>
+    have hρ := hl ρ (List.mem_cons_self ..)
+    rw [show applyWord (ρ :: l) u = applyWord l (T8 ρ u) from rfl,
+      ih (fun ρ' h => hl ρ' (List.mem_cons_of_mem _ h)), ← Tr_lo, classTo_Tr certH X (root_lo ρ hρ)]
+
+theorem classTo_word_hi (X : AddSubgroup V16) (l : List (Fin 8 → ℤ)) (hl : ∀ ρ ∈ l, ρ ⬝ᵥ (G8 *ᵥ ρ) = 2)
+    (u w : Fin 8 → ZMod 2) :
+    ClassTo certH X (Fin.append u (applyWord l w)) ↔ ClassTo certH X (Fin.append u w) := by
+  induction l generalizing w with
+  | nil => rfl
+  | cons ρ l ih =>
+    have hρ := hl ρ (List.mem_cons_self ..)
+    rw [show applyWord (ρ :: l) w = applyWord l (T8 ρ w) from rfl,
+      ih (fun ρ' h => hl ρ' (List.mem_cons_of_mem _ h)), ← Tr_hi, classTo_Tr certH X (root_hi ρ hρ)]
+
+/-- **The `135²` lines of `(E8 ⊕ E8)/2` with both halves singular have 2-neighbour `D16⁺`.** -/
+theorem classTo_D_of_S8 {u w : Fin 8 → ZMod 2} (hu : u ∈ S8) (hw : w ∈ S8) :
+    ClassTo certH (latA d16Gen) (Fin.append u w) := by
+  rw [← word_ok u hu, classTo_word_lo _ _ (wordOf_roots u), ← word_ok w hw, classTo_word_hi _ _ (wordOf_roots w),
+    ← c2_eq]
+  exact ⟨v2, lift_c2, by rw [nbr2_v2]; exact isIsom_refl _⟩
+
+/-- **`N₂(E8 ⊕ E8, D16⁺) = 18225`**, as lattices. -/
+theorem nbCount_two_ED : nbCount 2 (latA H2) (latA d16Gen) = 18225 := by
+  classical
+  rw [← card_lines_two certH, ← count2_certH_one]
+  unfold count2
+  congr 1
+  refine Finset.filter_congr fun c hc => ?_
+  simp only [InClass2, show (1 : Fin 2) ≠ 0 by decide, if_false]
+  constructor
+  · rintro ⟨v, hv, hD⟩ ⟨v', hv', hE⟩
+    rw [nbr2_eq_of_lift hv hv'] at hD
+    exact d16_not_e8e8 (hD.symm'.trans hE)
+  · intro hn
+    rw [class2_certH_iff hc, not_not] at hn
+    have := classTo_D_of_S8 hn.1 hn.2
+    rwa [append_lo_hi'] at this
+
+/-- **`N₂(D16⁺, E8 ⊕ E8) = 12870`**, as lattices. -/
+theorem nbCount_two_DE : nbCount 2 (latA d16Gen) (latA H2) = 12870 := by
+  classical
+  rw [← card_lines_two certD, ← count2_certD_zero]
+  unfold count2
+  congr 1
+
+/-! ## 9. Reciprocity -/
+
+/-- The order of the automorphism group of `L`. -/
+noncomputable def autCount (L : AddSubgroup V16) : ℕ := Nat.card {g : isoGroup // actL g L = L}
+
+/-- **Reciprocity for the lattices at every prime**: `N_p(E8 ⊕ E8, D16⁺) |Aut D16⁺| = N_p(D16⁺, E8 ⊕ E8) |Aut E8 ⊕ E8|`. -/
+theorem recip_lattices {p : ℕ} (hp : p.Prime) :
+    nbCount p (latA H2) (latA d16Gen) * autCount (latA d16Gen) =
+      nbCount p (latA d16Gen) (latA H2) * autCount (latA H2) :=
+  double_count actL actL_mul actL_one (NbV p) (fun g _ _ h => actL_mem_NbV g h) (latA H2) (latA d16Gen)
+    (fun _ h => by obtain ⟨v, hv, hB⟩ := h; rw [hB]; exact symm_nbV goodLat_E hp hv)
+    (fun _ h => by obtain ⟨v, hv, hB⟩ := h; rw [hB]; exact symm_nbV goodLat_D hp hv)
+
+/-- **The ratio of the automorphism groups, from the 2-neighbours**: `18225 |Aut D16⁺| = 12870 |Aut E8 ⊕ E8|`, so
+`|Aut E8 ⊕ E8| : |Aut D16⁺| = 405 : 286`, with no group order computed. -/
+theorem aut_ratio : 18225 * autCount (latA d16Gen) = 12870 * autCount (latA H2) := by
+  have h := recip_lattices Nat.prime_two
+  rwa [nbCount_two_ED, nbCount_two_DE] at h
+
+/-- **Reciprocity at every prime, with the model's automorphism orders**:
+`N_p(E8 ⊕ E8, D16⁺) · 2¹⁵ 16! = N_p(D16⁺, E8 ⊕ E8) · 2 · 696729600²`. -/
+theorem nbCount_balanced {p : ℕ} (hp : p.Prime) :
+    nbCount p (latA H2) (latA d16Gen) * (2 ^ 15 * Nat.factorial 16) =
+      nbCount p (latA d16Gen) (latA H2) * (2 * 696729600 ^ 2) := by
+  have h1 := recip_lattices hp
+  have h2 := aut_ratio
+  have h3 : 18225 * (2 ^ 15 * Nat.factorial 16) = 12870 * (2 * 696729600 ^ 2) := by
+    norm_num [Nat.factorial]
+  have hd := card_stab_pos d16Gen
+  set x := nbCount p (latA H2) (latA d16Gen)
+  set y := nbCount p (latA d16Gen) (latA H2)
+  set a := autCount (latA H2)
+  set d := autCount (latA d16Gen)
+  have key : (18225 * d) * (x * (2 ^ 15 * Nat.factorial 16)) = (18225 * d) * (y * (2 * 696729600 ^ 2)) := by
+    calc (18225 * d) * (x * (2 ^ 15 * Nat.factorial 16)) = (x * d) * (18225 * (2 ^ 15 * Nat.factorial 16)) := by
+          ring
+      _ = (y * a) * (12870 * (2 * 696729600 ^ 2)) := by rw [h1, h3]
+      _ = (y * (2 * 696729600 ^ 2)) * (12870 * a) := by ring
+      _ = (y * (2 * 696729600 ^ 2)) * (18225 * d) := by rw [h2]
+      _ = (18225 * d) * (y * (2 * 696729600 ^ 2)) := by ring
+  exact Nat.eq_of_mul_eq_mul_left (by positivity) key
+
+/-- **Witt's classification in rank 16** (Witt 1941; cited, not proved here): every even unimodular lattice of `ℚ¹⁶`
+is isometric to `E8 ⊕ E8` or to `D16⁺`. -/
+def WittRank16 : Prop := ∀ A : AddSubgroup V16, GoodLat A → IsIsom A (latA H2) ∨ IsIsom A (latA d16Gen)
+
+theorem classGen_zero : classGen 0 = H2 := rfl
+theorem classGen_one : classGen 1 = d16Gen := rfl
+
+/-- `genusNbr p 1 0` counts the `p`-neighbours of `D16⁺` isometric to `E8 ⊕ E8`. -/
+theorem genusNbr_one_zero {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
+    genusNbr p 1 0 = nbCount p (latA d16Gen) (latA H2) := by
+  classical
+  have hp1 : 0 < p - 1 := by have := (Fact.out : p.Prime).two_le; omega
+  have h : vecCount p d16Gen 0 = (p - 1) * nbCount p (latA d16Gen) (latA H2) := by
+    rw [← card_lines_odd hp2 certD (latA H2)]
+    unfold vecCount
+    congr 1
+  rw [genusNbr_eq, classGen_one, h, Nat.mul_div_cancel_left _ hp1]
+
+/-- **With Witt's classification**, `genusNbr p 0 1` counts the `p`-neighbours of `E8 ⊕ E8` isometric to `D16⁺`. -/
+theorem genusNbr_zero_one (hW : WittRank16) {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) :
+    genusNbr p 0 1 = nbCount p (latA H2) (latA d16Gen) := by
+  classical
+  have hp1 : 0 < p - 1 := by have := (Fact.out : p.Prime).two_le; omega
+  have h : vecCount p H2 1 = (p - 1) * nbCount p (latA H2) (latA d16Gen) := by
+    rw [← card_lines_odd hp2 certH (latA d16Gen)]
+    unfold vecCount
+    congr 1
+    refine Finset.filter_congr fun vb hvb => ?_
+    rw [InClass, if_neg (by decide)]
+    simp only [lineVecs, Finset.mem_filter, Finset.mem_univ, true_and] at hvb
+    obtain ⟨v0, h0⟩ := exists_lift (gen := H2) hp2 hvb.1 hvb.2
+    constructor
+    · intro hn
+      refine ⟨v0, h0, ?_⟩
+      have hgood : GoodLat (nbrOf H2 p v0) := by
+        rw [nbrOf_eq_nbV hp2 certH h0.1]
+        exact goodLat_nbV goodLat_E Fact.out (admV_of_lift hp2 certH hvb.1 h0)
+      rcases hW _ hgood with hE | hD
+      · exact absurd ⟨v0, h0, hE⟩ hn
+      · exact hD
+    · rintro ⟨v, hv, hD⟩ ⟨v', hv', hE⟩
+      rw [nbrOf_eq_of_lift hp2 hv hv'] at hD
+      exact d16_not_e8e8 (hD.symm'.trans hE)
+  rw [genusNbr_eq, classGen_zero, h, Nat.mul_div_cancel_left _ hp1]
+
+/-- **Reciprocity of the lattices' own counts at every odd prime**, from Witt's classification:
+`BalancedAt (rank16 genusNbr) p`. -/
+theorem balancedAt_lattices_odd (hW : WittRank16) {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :
+    BalancedAt (rank16 genusNbr) p := by
+  have : Fact p.Prime := ⟨hp⟩
+  have h01 := genusNbr_zero_one hW hp2
+  have h10 := genusNbr_one_zero hp2
+  have hrec := nbCount_balanced hp
+  intro i j
+  simp only [if_neg hp2]
+  fin_cases i <;> fin_cases j
+  · rfl
+  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
+    rw [h01, h10]
+    exact hrec
+  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.cons_val_one, Matrix.cons_val_zero]
+    rw [h01, h10]
+    exact hrec.symm
+  · rfl
+
+/-- **`WardBalanced16` for the lattices' own counts**, from Witt's classification: Kneser's row sums and reciprocity at
+every prime. -/
+theorem wardBalanced16_lattices (hW : WittRank16) : WardBalanced16 genusNbr := by
+  intro p hp
+  by_cases hp2 : p = 2
+  · subst hp2
+    refine ⟨fun i => ?_, balancedAt_rank16_two genusNbr⟩
+    simp only [rank16, Fin.sum_univ_two, d16Neighbours_two]
+    fin_cases i <;> rfl
+  · exact ⟨ward_rows_genusNbr p hp hp2, balancedAt_lattices_odd hW hp hp2⟩
+
+/-- **The gap of the lattices' own walk is `691 t(p)` at every prime**, from Witt's classification
+(`RH.D16Rung.massGap16_of_ward`). -/
+theorem massGap_lattices_691 (hW : WittRank16) {p : ℕ} (hp : p.Prime) :
+    (ham16 genusNbr p).mulVec ![1, 1] = 0 ∧
+    (∀ w, w ≠ 0 → ∀ E : ℚ, (ham16 genusNbr p).mulVec w = E • w → E = 0 ∨ E = 691 * (cuspT genusNbr p : ℚ)) ∧
+    (ham16 genusNbr p).mulVec ![405, -286] = (691 * (cuspT genusNbr p : ℚ)) • ![405, -286] ∧
+    (0 < 691 * (cuspT genusNbr p : ℚ) ↔ 0 < (rank16 genusNbr).nbr p 0 1) ∧
+    (0 < (rank16 genusNbr).nbr p 0 1 → ∀ w, (ham16 genusNbr p).mulVec w = 0 ↔ ∃ c : ℚ, w = c • ![1, 1]) :=
+  massGap16_of_ward genusNbr p (wardBalanced16_lattices hW p hp).1 (wardBalanced16_lattices hW p hp).2
+
 end RH.D16Rung
+
+#print axioms RH.D16Rung.card_arrows
+#print axioms RH.D16Rung.double_count
+#print axioms RH.D16Rung.mem_actL
+#print axioms RH.D16Rung.actL_mul
+#print axioms RH.D16Rung.actL_one
+#print axioms RH.D16Rung.dot_injective
+#print axioms RH.D16Rung.isIsom_iff_act
+#print axioms RH.D16Rung.IsIsom.symm'
+#print axioms RH.D16Rung.goodLat_actL
+#print axioms RH.D16Rung.mem_subV
+#print axioms RH.D16Rung.mem_nbV
+#print axioms RH.D16Rung.actL_subV
+#print axioms RH.D16Rung.actL_nbV
+#print axioms RH.D16Rung.actL_admV
+#print axioms RH.D16Rung.actL_mem_NbV
+#print axioms RH.D16Rung.dot_of_mem_nbV
+#print axioms RH.D16Rung.exists_off
+#print axioms RH.D16Rung.exists_shift
+#print axioms RH.D16Rung.symm_nbV
+#print axioms RH.D16Rung.goodLat_nbV
+#print axioms RH.D16Rung.goodLat_latA
+#print axioms RH.D16Rung.goodLat_E
+#print axioms RH.D16Rung.goodLat_D
+#print axioms RH.D16Rung.twoE16_mem
+#print axioms RH.D16Rung.twoE16_dot
+#print axioms RH.D16Rung.finite_norm4
+#print axioms RH.D16Rung.finite_stab
+#print axioms RH.D16Rung.card_stab_pos
+#print axioms RH.D16Rung.card_eq_mul_of_fibres
+#print axioms RH.D16Rung.prop_of_ker
+#print axioms RH.D16Rung.two_p_dvd
+#print axioms RH.D16Rung.map_Lv_eq_subV
+#print axioms RH.D16Rung.nbrOf_eq_nbV
+#print axioms RH.D16Rung.admV_of_lift
+#print axioms RH.D16Rung.lift_of_admV
+#print axioms RH.D16Rung.mem_subV_iff_Lv
+#print axioms RH.D16Rung.line_eq_of_nbV
+#print axioms RH.D16Rung.lineNbr_eq
+#print axioms RH.D16Rung.card_lines_odd
+#print axioms RH.D16Rung.map_Lv2_eq_subV
+#print axioms RH.D16Rung.nbr2_eq_nbV
+#print axioms RH.D16Rung.Cert.vecMul_inj
+#print axioms RH.D16Rung.Cert.Gm_inv
+#print axioms RH.D16Rung.admV_of_lift2
+#print axioms RH.D16Rung.lift2_of_admV
+#print axioms RH.D16Rung.coord_two
+#print axioms RH.D16Rung.mem_subV_iff_Lv2
+#print axioms RH.D16Rung.line_eq_of_nbV2
+#print axioms RH.D16Rung.lineNbr2_eq
+#print axioms RH.D16Rung.card_lines_two
+#print axioms RH.D16Rung.classTo_Tr
+#print axioms RH.D16Rung.classTo_word_lo
+#print axioms RH.D16Rung.classTo_word_hi
+#print axioms RH.D16Rung.classTo_D_of_S8
+#print axioms RH.D16Rung.nbCount_two_ED
+#print axioms RH.D16Rung.nbCount_two_DE
+#print axioms RH.D16Rung.recip_lattices
+#print axioms RH.D16Rung.aut_ratio
+#print axioms RH.D16Rung.nbCount_balanced
+#print axioms RH.D16Rung.classGen_zero
+#print axioms RH.D16Rung.classGen_one
+#print axioms RH.D16Rung.genusNbr_one_zero
+#print axioms RH.D16Rung.genusNbr_zero_one
+#print axioms RH.D16Rung.balancedAt_lattices_odd
+#print axioms RH.D16Rung.wardBalanced16_lattices
+#print axioms RH.D16Rung.massGap_lattices_691
