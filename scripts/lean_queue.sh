@@ -5,10 +5,15 @@
 #   Vendor/Whole/Dec24/SpectralShtuka the pool "s" (1 at a time), targets of Vendor/Whole/Dec24/WittRoots the pool "x"
 #   (2 at a time), targets of Vendor/Whole/Dec14/LeechLattice/SP (the
 #   Sphere-Packing port) the pool "v" (3 at a time), targets of Ports/OpenaiErh (modules OAI.*) and of
-#   Vendor/Whole/Dec24/DensityFunctional the pool "o" (2 at a time); every other target uses the pool "p" (2 at a time).
+#   Vendor/Whole/Dec24/DensityFunctional the pool "o" (2 at a time), targets of Vendor/Whole/Dec24/LehmerClasses the pool "l"
+#   (1 at a time); every other target uses the pool "p" (2 at a time).
 #   sh scripts/lean_queue.sh path/to/File.lean   -> lake env lean on the file
 #   sh scripts/lean_queue.sh Module.Name         -> lake build of the module
+#   BATCH=1 sh scripts/lean_queue.sh M1 M2 M3   -> one lake build of all the modules named (lake starts once; as many Lean
+#                                                  processes as modules, so name at most 4)
 # Exit status and output are Lean's.
+# The braces make sh read the whole script before it runs, so editing this file does not break the jobs already waiting in it.
+{
 cd "$(dirname "$0")/.." || exit 2
 case "$1" in
   *Vendor/Whole/Dec24/GravityLaw*|*Vendor.Whole.Dec24.GravityLaw*) POOL=g; SLOTS=${SLOTS:-2} ;;
@@ -18,6 +23,7 @@ case "$1" in
   *Vendor/Whole/Dec24/WittRoots*|*Vendor.Whole.Dec24.WittRoots*) POOL=x; SLOTS=${SLOTS:-2} ;;
   *Vendor/Whole/Dec24/DeBruijnStrip*|*Vendor.Whole.Dec24.DeBruijnStrip*|*Vendor/Whole/Dec24/GolayTheta*|*Vendor.Whole.Dec24.GolayTheta*|*Vendor/Whole/Dec24/SixteenEuler*|*Vendor.Whole.Dec24.SixteenEuler*|*Vendor/Whole/Dec24/TwistHasse*|*Vendor.Whole.Dec24.TwistHasse*|*Vendor/Whole/Dec24/PrimeErrors*|*Vendor.Whole.Dec24.PrimeErrors*|*Vendor/Whole/Dec24/SorryFill*|*Vendor.Whole.Dec24.SorryFill*|*Vendor/Whole/Dec24/LeechIsometry*|*Vendor.Whole.Dec24.LeechIsometry*) POOL=w; SLOTS=${SLOTS:-2} ;;
   *Vendor/Whole/Dec14/LeechLattice/SP/*|*Vendor.Whole.Dec14.LeechLattice.SP.*) POOL=v; SLOTS=${SLOTS:-3} ;;
+  *Vendor/Whole/Dec24/LehmerClasses*|*Vendor.Whole.Dec24.LehmerClasses*) POOL=l; SLOTS=${SLOTS:-1} ;;
   *Ports/OpenaiErh/*|OAI.*|*Vendor/Whole/Dec24/DensityFunctional*|*Vendor.Whole.Dec24.DensityFunctional*) POOL=o; SLOTS=${SLOTS:-2} ;;
   *) POOL=p; SLOTS=${SLOTS:-2} ;;
 esac
@@ -42,6 +48,10 @@ done
 trap 'rm -rf "$slot"' EXIT INT TERM
 while [ "$(free_gb)" -lt 5 ] && [ "$waited" -lt 1200 ]; do sleep 15; waited=$((waited + 15)); done
 status=0
+if [ -n "$BATCH" ]; then
+  perl -e 'alarm shift; exec @ARGV' 3600 lake build "$@"
+  exit $?
+fi
 for target in "$@"; do
   case "$target" in
     *.lean) perl -e 'alarm shift; exec @ARGV' 2400 lake env lean "$target" || status=$? ;;
@@ -49,3 +59,4 @@ for target in "$@"; do
   esac
 done
 exit $status
+}

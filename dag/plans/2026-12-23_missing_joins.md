@@ -195,3 +195,54 @@ Item 9 of `2026-12-23_priorities.md` (Deuring, Eichler, Jacquet–Langlands) is 
    (section 5).
 5. The Fermat tree's proofs of the 25 inputs (section 1). It reverses "Statements only" and is about 50 GB built, so it is
    Tom's decision.
+
+## 8. The scan of the whole tree, 2026-12-24
+
+Tom, 2026-12-24: "can we use it to find missing links and stuff", "does it cover intake", "lets find a bunch of shit to wire
+and fix and then deploy opeus agents with mcp tools to go nuts".
+
+**Method.** Sections 1 to 7 read the statement graph, which holds the frozen statements only. This pass read the source text
+of all 113,344 Lean files on disk outside `.lake/packages` (`intake`, `Ports`, `.lake/ym_gap`, `.lake/flt_fetch` and
+`.lake/alpoge_dl` included).
+- It took every named statement with no argument (4,391) and every theorem that assumes one or concludes one.
+- 1,039 are assumed by some theorem; 588 of those have a theorem that concludes them from proved statements only.
+- Of the rest, 186 are assumed in `Vendor`, `Theorems`, `Solutions`, `Definitions` or `Ports`; most of these are structures
+  inside OpenAI's own proofs.
+- It compares names in source text, so a hit is a lead: each one below was opened and read. A statement with a parameter
+  (`BsdRank.WeakBSD E`) is not in the count, and neither is a hypothesis written out in full.
+
+**Closed** (standard axioms, no `sorry`; folders under `Vendor/Whole/Dec24/`):
+
+| statement | was | now |
+|---|---|---|
+| `HadamardStripApprox`, `DeBruijnContraction`, `DeBruijnStrip` | assumed by nine theorems, "needs the Hadamard factorisation of `H t₀`" | `RH.DeBruijnStrip`; OpenAI's `HeckeWeil.E1` had it at our pin |
+| `RH.TwoSheets.GolayThetaModular` | cited input of the Golay lock | `RH.GolayTheta.golayThetaModular` |
+| `RH.LeechLock.F16EulerNonvanishing` | assumed by the Barnes–Wall lock | `RH.SixteenEuler`, at all six weights with one cusp form |
+| `RH.BlowupReader.Line.PNTError` | "a cited classical input" of five theorems | `RH.PrimeErrors.pntError`, from the von Koch bound |
+| `RH.Thesis.MoebiusDoor.MertensSqrt` | a door to RH; its converse a `sorry` | `RH.PrimeErrors.mertensSqrt`, `rh_iff_mertensSqrt` |
+| J7 (diagnostic §0.1) | kernel tables at `n = 3..8` | `RH.TwistHasse.weil_every_n` |
+| J9 (diagnostic §0.1) | "by Conway's theorem (cited)" | `RH.LeechIsometry.leechIso_dot`, `gluings_isometric` |
+| `RH.HeckeMatchLevelOne.DualPairCount` | a statement, its proof already in `Vendor/FLT` | `RH.SorryFill.geomFibreCount_one`, `sum_ssHeckeMatrixC_one_col` |
+| 16 statements left as `sorry` in October and November | | `RH.SorryFill`. Nine follow from RH. Two (`Knife.*`) assume a zero off the line, so they are vacuous. `Door4.rh_of_hankel_moment_posSemidef` is filled because its conclusion is the root; the moment argument itself is not formalised |
+
+**Left, of the 24 live `sorry`s the scan found (17 closed):**
+- `RH.ClosedPolynomial.hasse_3375`: the inert half is a theorem (`hasse_3375_inert`); the whole follows from
+  `RH.SorryFill.ClosedPolynomial.SqrtNegSevenEnd`, a rational endomorphism `γ` of `y² = x³ − 35x − 98` with `γ ∘ γ = [−7]`. The
+  map is built inside the proof of `RH.OggShtuka.cm7_supersingular`.
+- `HeckeMatch.geomFibreCount` and `HeckeMatch.ssHeckeMatrixC_apply_eq_classSetHeckeMatrix_primeHeckeSet` at level `N`: the
+  second follows from the first. Missing at level `N`: the swap of the two degeneracy maps on `charLDegeneracyRoof κ N ℓ`,
+  the orbit map's places as `resVS κ N E C`, and a form of `ssPlace_eq_of_evalAt_jGeomGen_eq` there.
+- `RH.Thesis.CC.Open.band_concentration`: twelve numerical bounds on the top eigenvalue of the sinc kernel.
+- `RH.Thesis.CC.Skel.sonin_trace_identity`, `eps_form_bound` (Connes–Consani, Theorems 7 and 11): not worked on in this pass.
+- `RH.OggTheorem.fib_two` (`DeuringEichlerLocal.lean`): used by nothing; another session's file.
+
+**Assumed, and no proof found by the scan, by number of users:** `RH.PhaseIndependence.OAISchanuel` (21),
+`RH.Rank16Holonomy.DeligneBound` (12), `RH.PhaseIndependence.LehmerTau` (9),
+`RH.GravityLaw.WaveRamanujan.RamanujanPetersson` (6), `RH.DRHDoors.DeepRHZeta` (4), `RH.FreyStitch.SemistableModularity` and
+`MazurRibet` (2 each; the Fermat tree's modularity theorems are not among its files here).
+`RH.D16Rung.WittRank16` (11 users) was on this list and is proved since, in `WittRoots` and `WittSixteen`:
+`RH.WittRoots.witt_of_rootData` with `rootData_of_goodLat`, composed in `WittRoots/Axioms/WittRoots.lean`.
+
+**Proved, with users to restate once `OggTheorem` is settled:** `RH.OggShtuka.OggCurves` (15 users; `RH.OggTheorem.oggCurves`
+is another session's work in progress), and through it `RH.OggShtuka.OggRings` (7) and `RH.OggShtuka.Ogg` (7, on the shtuka's
+places, by `RH.HeckeMatchLevelOne.flipTrivial_one_iff_j_frob`).

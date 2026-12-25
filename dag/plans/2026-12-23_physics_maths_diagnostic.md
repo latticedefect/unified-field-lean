@@ -119,7 +119,9 @@ neither.
 statement, with what it rests on. J1 to J6 are written since, in `Vendor/Whole/Dec24/InversionPath/` (`RH.InversionPath`):
 J1 `kerrRp_eq_rp`, `rung_horizons_kerrDelta`; J2 `turok_swap_is_inversion`; J3 `sheet_swap_brandt_step`; J4
 `hole_is_inversion_character`; J5 `codeMat_eq_tpow`; J6 `walshZ_inv8_eq_kloosterman`, `golay_twist_counts_points`,
-`golay_twist_hasse`. J7 to J11 are not written.
+`golay_twist_hasse`. J7 and J9 are written since, in `Vendor/Whole/Dec24/TwistHasse/` (`weil_every_n`, `kloosterman_hasse`,
+`kloosterman_extension_lucas`) and `Vendor/Whole/Dec24/LeechIsometry/` (`leechIso_dot`, `gluings_isometric`). J8, J10 and J11
+are not written.
 
 | # | joins | the missing statement | what it needs |
 |---|---|---|---|
@@ -214,8 +216,8 @@ is a Turyn twist, `A ∩ C⁶(A) = 2E8`, and three copies of `E8` glued by it ar
 roots, as with the tree's own twist; the order-3 and order-6 parts of the Coxeter element are not Turyn twists.
 
 **Still lacking.** The multiplicity of the sheet step and the Frobenius swap at a general level; the paper's nodes
-above its cutoff; an explicit isometry between the two glued lattices; OpenAI's Schanuel as a theorem here, which would remove the hypothesis from every door
-above; a statement of Beal on the modulus beyond the tree's `beal_on_shtuka`; and J7 to J11.
+above its cutoff; OpenAI's Schanuel as a theorem here, which would remove the hypothesis from every door
+above; a statement of Beal on the modulus beyond the tree's `beal_on_shtuka`; and J8, J10 and J11.
 
 ## 1. What the dag is, as one object
 
