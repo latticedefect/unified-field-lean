@@ -576,6 +576,16 @@ this project proves is that they, gravity and gauge theory are statements about 
   `ℤ/pˢ` under which a given finite set stays invertible (`witt_lift_primes`); and OpenAI's criterion rules out the
   example (`exampleOfData`). At `ℚ` the construction is OpenAI's own and the whole chain closes (`rat_probes`,
   `relativeAbc_rat`).
+- **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
+  equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
+  and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,
+  `rh_iff_nonempty_hodgeRealisation`). From that property alone, for any form and with no geometry, Castelnuovo and
+  Severi's inequality and Weil's bound `(N − q − 1)² ≤ 4g²q` for a curve follow (`castelnuovo_severi`, `weil_bound`).
+  The solved case is the lattice `U ⊕ E8(−1)` of a rational elliptic surface: it has the Hodge property, its signature
+  is `(1, 9)`, and its lattice of sections is `E8` with the height as its form (`lattice_hodgeHyp`,
+  `lattice_signature_1_9`, `shioda_e8`). That is the lattice of the step at rank 8, and every neighbour step keeps the
+  form (`latB_nbrIso`). The Hecke operator on the windows multiplies the photon by `p + 1`, and the photon of a level
+  carries `ζ(s) ζ(s − 1)(1 − q^{1−s})` (`poleMoment_heckeW`, `photon_carries_zeta`).
 - **The inputs of the two sets of proofs, joined.** OpenAI's modularity theorem gives the Fermat route's first input
   as a theorem, so that route rests on Mazur and Ribet's statement alone, and `X₀(11)` is an actual instance
   (`semistableModularity`, `no_freyPackage_of_mazurRibet`, `x011_modular`). The completed Dedekind zeta function of
@@ -604,6 +614,7 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 |---|---|---|---|
 | Hecke polynomial `X² − λX + q`, Frobenius roots `α, β` | horizon equation of the Kerr hole `M = λ/4`, `a = √q/2`, and of the anti-de Sitter hole in every dimension | Ihara factor `1 − λu + qu²` of the hopping operator | `kerrDelta_hole`, `horizon_is_hecke_factor`, `ihara_factor_hopping` |
 | trivial eigenvalue `q + 1` | Hawking–Page point; the two ergosurfaces close | the vacuum; critical hopping `1/(q + 1)` | `hawkingPage_is_vacuum_boost`, `ergo_photon`, `hopping_at_pole` |
+| the pole of `ζ`; the photon, with Hecke eigenvalue `p + 1` | the ample class: the one positive direction of a Hodge form; `U ⊕ E8(−1)` has signature `(1, 9)` | | `rh_iff_weilHodgeIndex`, `lattice_signature_1_9`, `poleMoment_heckeW` |
 | Ramanujan's bound `λ² ≤ 4q` | no real horizon; below the coldest hole; inside the light cone; positive vacuum energy | every cusp mode below the area law | `ergo_outside_iff_ramanujan`, `ramanujan_le_hecke`, `re_half_iff_confined`, `vacuum_regime`, `cusp_below_wilson` |
 | `λ = 2√q cosh m`; the Satake angle | `cosh m`, `sinh m` are the left and right temperatures; the rotation `Ω` is the potential of the charge | an imaginary chemical potential for the charge, exactly under Ramanujan's bound; colour triality | `ramanujan_iff_imaginary`, `potential_temps`, `hawking_unique_min`, `flux_triality` |
 | `Re s = ½` | the cold hole; the fixed point of the horizon swap | left temperature least | `cold_rung_wired`, `cold_kerr_fixed_point`, `twoPi_tL_rpow` |

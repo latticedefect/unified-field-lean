@@ -2683,3 +2683,40 @@ representation is the rung at `q = 1` (weight zero, no boost, a pure rotation), 
 same form as the rational one with `r₁ + r₂` and `r₂` copies of the two archimedean terms. `corner_order` puts Beal's
 two shapes at the two corners where the billiard's Kasner cubic had its corners (10.23) and where the SU(3) torus sat
 (10.37).
+
+### 10.44 Early November beside the ladder: the absorption spectra, the Hodge index, the cascade bridge
+
+Read 2026-12-25 (heads of the module texts and the statements quoted): `Vendor/Nov02/BKTheta.lean`,
+`E8Absorption.lean`, `E8Hodge.lean`, `CastelnuovoSeveri.lean`, `HodgeRealisation.lean`, `NaturalHodge.lean`,
+`CascadeBridge.lean`, `Hum167.lean`; `Vendor/Nov03/LadderRing.lean`, `HornWick.lean`; `Vendor/Nov05/DLadderMap.lean`.
+Their theorems are in `Theorems/` under `RH.WeilCS`, `RH.E8Hodge`, `RH.HodgeRealisation`, `RH.NaturalHodge`,
+`RH.CascadeBridge`, `RH.BerryKeating.Theta`, `RH.E8Absorption`, `RH.Hum167`. None was in the README.
+
+**What it means for the whole.** This is where the plane `U` first appears in the tree, seven weeks before the step
+was derived on `L ⊕ U`: as the hyperbolic plane of the Néron–Severi lattice `U ⊕ E8(−1)`, with the photon as the ample
+class `H = e + f`. The December files joined it (`latB_toIdx`, `latB_nbrIso`, `walls_hodge`, `hodge_hs`,
+`frob_boost`). So the Lorentzian form whose boost is the step and the Hodge form whose index is the Riemann hypothesis
+are one form, at rank 8 in Lean.
+
+* **The spectra.** `periodized_eq`, `completedRiemannZeta_eq_mellin_periodizedReg`,
+  `riemannZeta_eq_zero_iff_mellin_periodizedReg` (the integers' rung of 10.41); `hasMellin_P8reg`,
+  `mellin_P8reg_eq_zero_iff` (the same construction on `E8`). Tom's sentence in the file: "Hartnoll's absorption
+  spectrum is BKTheta".
+* **The Hodge index.** `castelnuovo_severi`, `weil_bound` (any symmetric form with the Hodge property; the intersection
+  numbers of `C × C` are hypotheses, the geometry is not there); `pfSpan_iff_hodgeHyp`, `rh_iff_weilHodgeIndex`;
+  `rh_of_hodgeRealisation`, `rh_iff_nonempty_hodgeRealisation`. The file's own note: a realisation exists exactly when
+  the Riemann hypothesis holds, so the content has to come from naturality; `NaturalHodge` then states what a natural
+  one must satisfy (`frickeW_eq_of_isWindow`, `isWindow_heckeW`, `poleMoment_heckeW`) and records that the natural
+  even-sector realisation is the open wall and that the finite model at level 167 is not an instance.
+* **The model.** `e8_posDef`, `e8_unimodular`, `e8_even`, `lattice_hodgeHyp`, `lattice_signature_1_9`, `shioda_e8`.
+* **The cascade bridge.** `photon_carries_zeta`, `brandtTower_photon_all`, `level167_window_rank_le_14`,
+  `rh_of_cascadeBridge`. The file states Tom's theory as his: the Myers–Perry cascade `d = 8k` matches
+  `E8, D16⁺, Leech, BW32` with spin counts `4k − 1 = 3, 7, 11, 15`, and `15 = dim B₂(167)`. Its note: the bridge from
+  the windows into the levels is the open input; `rh_of_cascadeBridge` takes it as a hypothesis.
+* **`Hum167`.** `cube_bijective_167`, `inert_omega_167`, `inert_i_167`, `inert_sqrt5_167`: 167 is inert in `ℚ(ω)`,
+  `ℚ(i)` and `ℚ(√5)`, so at 167 the cubic and sextic characters are absent.
+* **`LadderRing`.** `Δ = (Θ_{E8}³ − E₆²)/1728` on Mathlib's forms, and the coefficient sequences of `Δ` and `E₄³ − 720Δ`
+  for every `n`. **`DLadderMap`.** A zero `ρ` appears at rung `D` at `2ρ` and `2ρ + (D − 2)`; the two copies are
+  centred exactly when `Re ρ = ½` and coincide at `D = 2`: bookkeeping, by the file.
+* **`HornWick`.** Tom's mechanism (the jitterbug, the shedding of the photon, the horn) as one door with one open
+  statement, `ShedIsWeil`; the identifications are marked as readings in the file.
