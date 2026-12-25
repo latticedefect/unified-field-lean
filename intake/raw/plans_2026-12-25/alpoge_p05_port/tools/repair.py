@@ -89,6 +89,12 @@ EDITS = [
     ('P/M13674.lean', 'integral_nonneg (μ := μ) fun ω => sq_nonneg (|X ω| - m)',
      'integral_nonneg (μ := μ) (f := fun ω => (|X ω| - m) ^ 2) fun ω => sq_nonneg (|X ω| - m)',
      'our `integral_nonneg` is for any ordered codomain; name the function'),
+    ('P/M15178.lean', 'have hz : (fun _ => 0 : ι ⊕ Empty → ℝ) = Sum.elim (0 : ι → ℝ) (0 : Empty → ℝ) := Sum.elim_zero_zero.symm',
+     'have hz : (fun _ => 0 : ι ⊕ Empty → ℝ) = Sum.elim (0 : ι → ℝ) (0 : Empty → ℝ) := funext fun x => by cases x <;> rfl',
+     'our `Sum.elim_zero_zero` states `Sum.elim 0 0 = 0`, which does not unify with `fun _ => 0` here'),
+    ('P/M15178.lean', 'have hz : (fun _ => 0 : κ ⊕ Empty → ℝ) = Sum.elim (0 : κ → ℝ) (0 : Empty → ℝ) := Sum.elim_zero_zero.symm',
+     'have hz : (fun _ => 0 : κ ⊕ Empty → ℝ) = Sum.elim (0 : κ → ℝ) (0 : Empty → ℝ) := funext fun x => by cases x <;> rfl',
+     'our `Sum.elim_zero_zero` states `Sum.elim 0 0 = 0`, which does not unify with `fun _ => 0` here'),
 ]
 
 

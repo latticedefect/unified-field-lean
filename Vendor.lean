@@ -13475,6 +13475,7 @@ import Vendor.Whole.Dec25.NumberFieldAbc.Divisors
 import Vendor.Whole.Dec25.NumberFieldAbc.FormR
 import Vendor.Whole.Dec25.NumberFieldAbc.ImagQuadratic
 import Vendor.Whole.Dec25.NumberFieldAbc.NumberFieldAbc
+import Vendor.Whole.Dec25.NumberFieldAbc.QuadraticNorm
 import Vendor.Whole.Dec25.NumberFieldAbc.RationalCase
 import Vendor.Whole.Dec25.NumberFieldAbc.Saving
 import Vendor.Whole.Dec25.NumberFieldAbc.WittLift

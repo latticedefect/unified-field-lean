@@ -102,7 +102,8 @@ theorem v388986 {g : Matrix κ ι ℤ} (hg : Function.Injective g.mulVec)
 theorem flat (Q : A.M.Sub (ι ⊕ κ)) : A.v113175 (w550236 (flat Q) V) (Sum.elim 0 c) (w550236 Q V) (Sum.elim 0 c) 0 := by
   intro X y hc
   obtain ⟨X₀, h₀⟩ := w332342.w986273 (w550236 (w771921 Q) (⊥ : A.M.Sub Empty)) 0
-  have hz : (fun _ => 0 : ι ⊕ Empty → ℝ) = Sum.elim (0 : ι → ℝ) (0 : Empty → ℝ) := Sum.elim_zero_zero.symm
+  -- PORT: our `Sum.elim_zero_zero` states `Sum.elim 0 0 = 0`, which does not unify with `fun _ => 0` here
+  have hz : (fun _ => 0 : ι ⊕ Empty → ℝ) = Sum.elim (0 : ι → ℝ) (0 : Empty → ℝ) := funext fun x => by cases x <;> rfl
   rw [hz] at h₀
   obtain ⟨X', hX, hc'⟩ := hc.w688011 h₀
   refine ⟨X', _, (le_self_add.trans le_self_add).trans hX, by simp, hc'.v182645
@@ -114,7 +115,8 @@ theorem flat (Q : A.M.Sub (ι ⊕ κ)) : A.v113175 (w550236 (flat Q) V) (Sum.eli
 theorem w771921 (Q : A.M.Sub (ι ⊕ κ)) : A.v113175 (w550236 (w771921 Q) V) (Sum.elim 0 c) (w550236 Q V) (Sum.elim 0 c) 0 := by
   intro X y hc
   obtain ⟨X₀, h₀⟩ := w332342.w986273 (w550236 (v746865.flat Q) (⊥ : A.M.Sub Empty)) 0
-  have hz : (fun _ => 0 : κ ⊕ Empty → ℝ) = Sum.elim (0 : κ → ℝ) (0 : Empty → ℝ) := Sum.elim_zero_zero.symm
+  -- PORT: our `Sum.elim_zero_zero` states `Sum.elim 0 0 = 0`, which does not unify with `fun _ => 0` here
+  have hz : (fun _ => 0 : κ ⊕ Empty → ℝ) = Sum.elim (0 : κ → ℝ) (0 : Empty → ℝ) := funext fun x => by cases x <;> rfl
   rw [hz] at h₀
   obtain ⟨X', hX, hc'⟩ := h₀.w688011 hc
   refine ⟨X', _, le_add_self.trans hX, by simp, hc'.v182645

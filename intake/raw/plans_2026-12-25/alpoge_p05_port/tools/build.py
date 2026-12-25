@@ -9,8 +9,8 @@ Lean process per ready module. So each round names one module whose imports in t
 then runs exactly one Lean process (Mathlib and `AlpogeZeros.PortShim` are built). Since a `lake build` costs about 7 s
 before any Lean runs, a round may name a CHAIN of modules m1, …, mk (k ≤ MAXCHAIN) in which each m(i+1) imports m(i)
 directly and has all its other imports built or earlier in the chain: Lake cannot start m(i+1) before m(i) is done, so
-it still runs one Lean process at a time. Each round runs under `scripts/memguard.sh 8000 14000 1800` (stops it under 8 GB available, a Lean process over 14 GB, or
-after 30 min); a module memguard stops is rerun (set aside after 5 stops for its own size or time, never for the floor). Until 2026-12-25 afternoon the driver
+it still runs one Lean process at a time. Each round runs under `scripts/memguard.sh 1500 0 3600` (since the evening of 2026-12-25: two chains per round, so at
+most two Lean processes at once; stops it under 1500 MB available or after an hour); a module memguard stops is rerun (set aside after 5 stops for its own size or time, never for the floor). Until 2026-12-25 afternoon the driver
 also waited for 12 GB available before each round; Tom dropped that gate (it stalled the port).
 
 A module that fails is set aside until its source file changes (a repair made while the driver runs is picked up), and
@@ -98,42 +98,48 @@ while True:
     if os.path.exists(STOP):
         print('STOP file: exiting', flush=True)
         break
-    ready = None
-    for m in order:
-        if m in built:
-            continue
-        if m in aside and stamp(m) <= aside[m]:
-            continue
-        if all(d in built for d in deps_of(m)):
-            ready = m
-            break
-    chain = [ready] if ready else []
-    while ready and len(chain) < MAXCHAIN:
-        inb, nxt = set(chain), None
+    def pick(excl):
+        # a chain m1, ..., mk: m1 ready, each m(i+1) imports m(i) and has its other imports built or in the chain; none
+        # of it in excl or importing anything in excl, so two chains in one call run at most two Lean processes
+        head = None
         for m in order:
-            if m in built or m in inb or (m in aside and stamp(m) <= aside[m]):
+            if m in built or m in excl or (m in aside and stamp(m) <= aside[m]):
                 continue
-            ds = deps_of(m)
-            if chain[-1] in ds and all(d in built or d in inb for d in ds):
-                nxt = m
+            if all(d in built for d in deps_of(m)):
+                head = m
                 break
-        if nxt is None:
-            break
-        chain.append(nxt)
+        ch = [head] if head else []
+        while head and len(ch) < MAXCHAIN:
+            inb, nxt = set(ch), None
+            for m in order:
+                if m in built or m in inb or m in excl or (m in aside and stamp(m) <= aside[m]):
+                    continue
+                ds = deps_of(m)
+                if ch[-1] in ds and all(d in built or d in inb for d in ds):
+                    nxt = m
+                    break
+            if nxt is None:
+                break
+            ch.append(nxt)
+        return ch
+    chainA = pick(set())
+    chainB = pick(set(chainA)) if chainA else []
+    chains = [c for c in (chainA, chainB) if c]
+    chain = chainA + chainB
+    ready = chain[0] if chain else None
     if ready is None:
         if not aside or time.time() - idle_since > IDLE:
             break
         time.sleep(20)
         continue
     idle_since = time.time()
-    waited = 0  # no memory gate before a round (Tom, 2026-12-25: it stalled the port); memguard's floor and cap remain
+    waited = 0  # no memory gate before a round (Tom, 2026-12-25: it stalled the port); memguard's 1500 MB guard remains
     rnd += 1
     t0 = time.time()
-    # scripts/memguard.sh (as changed 2026-12-25) clamps the floor to 1500 MB and applies the per-process cap only when
-    # MEMGUARD_CAP is set: set it, so that one Lean process over 14 GB is still stopped
-    p = subprocess.run(['sh', 'scripts/memguard.sh', '8000', '14000', '1800', 'lake', 'build'] + chain,
-                       capture_output=True, text=True, stdin=subprocess.DEVNULL,
-                       env=dict(os.environ, MEMGUARD_CAP='14000'))
+    # 2026-12-25 evening: the guard Tom set (1500 MB, no cap per process, 3600 s); two chains per call, at most two Lean
+    # processes at once
+    p = subprocess.run(['sh', 'scripts/memguard.sh', '1500', '0', '3600', 'lake', 'build'] + chain,
+                       capture_output=True, text=True, stdin=subprocess.DEVNULL)
     secs = time.time() - t0
     out = p.stdout + p.stderr
     guard = re.search(r'memguard: .*', out)
@@ -142,33 +148,36 @@ while True:
     bad = {m for m in fail_re.findall(out) if m in CONE and ('error: ' + path(m)) in out.replace(path(m) + ':', 'error: ' + path(m) + ':')}
     stopped = p.returncode == 124 and guard and 'STOPPED' in guard.group(0)
     res = []
-    for i, m in enumerate(chain):
-        if m in ok or (p.returncode == 0 and not stopped):
-            built.add(m)
-            aside.pop(m, None)
-            log(m, 'built', secs / len(chain), rnd)
-            res.append('built')
-        elif stopped and all(c in built for c in chain[:i]):
-            # the module it was compiling when memguard stopped it: rerun it (Tom, 2026-12-25), set aside only after
-            # STOP_RETRIES stops in a row
-            stops[m] = stops.get(m, 0) + 1
-            with open(os.path.join(ERR, m + '.txt'), 'w') as f:
-                f.write(out)
-            log(m, 'stopped', secs, rnd)
-            # stopped by the machine's floor: always rerun; by its own size (cap) or the time limit: set aside after 5
-            if 'available memory' not in guard.group(0) and stops[m] >= STOP_RETRIES:
-                aside[m] = stamp(m)
-            res.append('STOPPED')
-            time.sleep(15)
-            break
-        elif m in bad:
-            aside[m] = stamp(m)
-            with open(os.path.join(ERR, m + '.txt'), 'w') as f:
-                f.write(out)
-            log(m, 'failed', secs, rnd)
-            res.append('FAILED')
-        else:
-            res.append('not reached')
+    for ch in chains:
+     n0 = len(res)
+     for i, m in enumerate(ch):
+         if m in ok or (p.returncode == 0 and not stopped):
+             built.add(m)
+             aside.pop(m, None)
+             log(m, 'built', secs / len(chain), rnd)
+             res.append('built')
+         elif stopped and all(c in built for c in ch[:i]):
+             # the module it was compiling when memguard stopped it: rerun it (Tom, 2026-12-25), set aside only after
+             # STOP_RETRIES stops in a row
+             stops[m] = stops.get(m, 0) + 1
+             with open(os.path.join(ERR, m + '.txt'), 'w') as f:
+                 f.write(out)
+             log(m, 'stopped', secs, rnd)
+             # stopped by the machine's floor: always rerun; by its own size (cap) or the time limit: set aside after 5
+             if 'available memory' not in guard.group(0) and stops[m] >= STOP_RETRIES:
+                 aside[m] = stamp(m)
+             res.append('STOPPED')
+             time.sleep(15)
+             break
+         elif m in bad:
+             aside[m] = stamp(m)
+             with open(os.path.join(ERR, m + '.txt'), 'w') as f:
+                 f.write(out)
+             log(m, 'failed', secs, rnd)
+             res.append('FAILED')
+         else:
+             res.append('not reached')
+     res.extend(['not reached'] * (n0 + len(ch) - len(res)))
     if any(r in ('FAILED', 'STOPPED') for r in res):
         r = subprocess.run(['/usr/bin/python3', '-I', REPAIR], capture_output=True, text=True)
         for line in (r.stdout + r.stderr).splitlines():
