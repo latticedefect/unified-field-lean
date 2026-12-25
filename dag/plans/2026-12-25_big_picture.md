@@ -1829,3 +1829,40 @@ BianchiNine}` (the folder has about 60 top-level modules and as many sub-folders
 What it means for the whole: the table hub is not an analogy with quantum cosmology, it is derived from the metric
 down to the Born rule, and the hole's thermodynamics (10.13) is derived from the same metric by Hawking's own
 calculation.
+
+### 10.22 Rotors, one box, and objects written twice
+
+Read as module texts: `Dec23/RotorLeeYang/{PaperStatements, RotorProof, HeckeRotor}` (first 60 lines each),
+`Dec23/RotorGap/{Annulus, Cells, Contraction, TorusGap, SimonLieb, SmallBox}`,
+`Dec23/OneBox/{OneBox, BoxFlux, BoxTorus, Doubling}`, `Dec25/TwinObjects/*` (11 files; on disk, another
+session's work, not yet committed when this was written, so not cited in the README). Checked: no `sorry`,
+`axiom` or `native_decide` in `RotorGap/` or `OneBox/`; nothing rebuilt.
+
+- **The gap of two-dimensional rotors.** **`rotorGap2D (k) : RotorGap2D (k + 1)`**: for three or more components,
+  every `β ≥ 0`, there are `A, μ > 0` independent of `L` with `|⟨s_x·s_y⟩| ≤ A e^{−μd}` on `(ℤ/L)²`;
+  `plane_decay` on every finite piece of `ℤ²`. The way: a fourth-order Ward identity (three components enter
+  here), the response of an annulus to a rotation of its inside is small (`ang_resp_le`), so the mean of a spin
+  given the outside is at most `ε^K` at radius `N₀2^K` (`mean_le_pow`), and Simon–Lieb turns that into exponential
+  decay (`simon_lieb`, `decay_of_smallBox`). Four components is SU(2). The record (`rotor_gap/NOTES.md`) names it
+  the two-dimensional principal chiral model.
+- **Lee–Yang for rotors.** `leeYangRotors`: for every number of components `D ≥ 2` the zeros in the field are
+  purely imaginary; `rotorDecay`: decay in a field with positive real part; `paper_1_1_b`, `paper_1_5_c`: these are
+  the two statements of D'Ambrosio's paper (arXiv:2612.05780) by `Iff.rfl`. `hecke_rotor`: the same for rotors on
+  the classes of a genus coupled by a Hecke operator.
+- **One box.** `Box.purity_cube`, **`uniformGap_of_box`**: if `boxDefect N β L₀ < 1/80` for one `L₀`, the 4D
+  Wilson lattice has `UniformGap N β`. `fluxFrac_le_boxDefect`, `boxDefect_le`: the defect is between the flux
+  weight `φ` and `u₊ + 2φ`: confinement plus a gap with no flux. `uniformGap_strong`: `β < 1/245760` by the box
+  `L₀ = 2`.
+- **Twin objects (the same thing defined twice, now one).** `orbit_iff`, `fccOrbitCount_eq`: a step ym_gap listed
+  as unproved. `exchange_fails`, **`flat_iff`**, `hard_floor`: a flat twisted SU(2) field exists on `(ℤ/L)⁴`
+  exactly when the 't Hooft form is even, and ym_gap's colour exchange fails at weak coupling.
+  `golay_hecke_located`, **`golay_not_curve`**: the Golay zeta has a curve's first three point counts (9, 9, 9)
+  and `165/13` at the fourth. **`e8_colour_series`**, `sigma_three_colour`: `E8`'s theta series is
+  `Θ₀⁴ + 8Θ₀Θ₁³` in the hexagonal thetas, on every shell. `hex_mean`: the mean number of points on hexagonal
+  shells is `2π/√3`. **`heckeTr_eq_angles`**, `area_mean`, `area_second`, **`area_third`**: plaquette areas over
+  the Hurwitz quaternions have Haar's first two moments and depart at the third by the weight-8 eigenform on
+  `Γ₀(2)`. `connes_hecke_step`: under Connes–van Suijlekom's hypotheses the ground state's zeros are tempered at
+  every prime.
+
+What it means for the whole: the gap side now has a proved asymptotically free model in two dimensions and a
+finite criterion in four; the open statement is one inequality on one box.

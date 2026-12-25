@@ -90,10 +90,15 @@ this project proves is that they, gravity and gauge theory are statements about 
   partition function, at every genus, and it is proved in that form** (`RH.YangMillsTheta.lattice_yangMills_zeta`,
   `riemannHypothesis_iff_genus`, `genus_zeros_on_line`). SU(3) gives the zeta function of `ℚ(√−3)`, and the flux of the
   centre `ℤ/N` acts at the prime `N` (`mellin_su3Torus_eq`).
-- **The mass gap.** The four-dimensional Wilson lattice has a transfer operator whose trace powers are the partition
-  function, with a gap at every volume, and a gap uniform in the volume at strong coupling
-  (`RH.TransferOperator.transfer_spectrum`, `transfer_hasRatio`, `uniformGap_small`). The shtuka's own step has a gap in
-  that same definition at every prime level (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`).
+- **The mass gap.** Proved: two-dimensional rotors with three or more components have a mass gap at every coupling, with
+  constants that do not depend on the volume (`RH.RotorGap.rotorGap2D`); four components is SU(2), the principal chiral
+  model. This is the two-dimensional model with the asymptotic freedom of Yang–Mills. With it, the Lee–Yang theorem for
+  rotors with any number of components (`RH.RotorLeeYang.leeYangRotors`). In four dimensions the Wilson lattice has a
+  transfer operator whose trace powers are the partition function, a gap at every volume, and a gap uniform in the volume
+  at strong coupling (`RH.TransferOperator.transfer_spectrum`, `transfer_hasRatio`, `uniformGap_small`); and the gap at
+  any coupling follows from one inequality between partition functions on one finite box (`RH.OneBox.uniformGap_of_box`),
+  the same criterion that closes the rotors. The shtuka's own step has a gap in that same definition at every prime level
+  (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`).
 - **Confinement is a bound on Penrose mining.** At every coupling, the Wilson loops of the four-dimensional lattice are
   bounded by a power of the share of a black hole's mass that the Penrose process can extract
   (`RH.PenroseProcess.wilson_le_mined'`).
@@ -151,10 +156,12 @@ These are claims and conjectures. Each says what is already a theorem and what i
    ranks 2, 4, 8; the leg at every rank and prime with its balance at infinity; the photon's Galois representation at
    every rank; the mass law. The object is assembled from named nodes (`RH.GlobalShtuka.globalShtuka_of_nodes`); at rank
    16 what remains is `CountCL` and `DeligneDelta`.
-2. **The Yang–Mills mass gap is a statement about black holes.** Proved: Wilson loops are bounded by the mined share of
-   each time sheet's hole, at every coupling; the sheet is a hole at every coupling; in two dimensions the share falls
-   with the area at the string tension; the gap is uniform at strong coupling. Conjecture: the share falls exponentially
-   with the area at weak coupling (`VortexArea`), which gives confinement, and with `NoFluxDecay` the mass gap.
+2. **The Yang–Mills mass gap is one inequality on one box, and a statement about black holes.** Proved: the gap at every
+   volume follows from one inequality between two partition functions on a finite box (`SmallBox`), which splits into the
+   suppression of electric flux and a gap with no flux (`fluxFrac_le_boxDefect`); the same criterion is carried through
+   for two-dimensional rotors at every coupling; Wilson loops are bounded by the mined share of each time sheet's hole,
+   at every coupling. Conjecture: the box inequality holds at the coupling of the continuum theory; equivalently the
+   mined share falls exponentially with the area (`VortexArea`), with `NoFluxDecay`.
 3. **Ramanujan's conjecture for Maaß forms is a balance.** Proved: it holds exactly when the covers of a universe never
    outgrow the universe's own decay `e^{−τ/2}` (`RH.PrimeLayer.rp_iff_balanced`). Conjecture: that balance holds; under
    it the project already has the second Sato–Tate moment.
