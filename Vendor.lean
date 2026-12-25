@@ -11587,6 +11587,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverCompose
 import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverEuler
 import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverGowdy
 import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverMul
+import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverPlanck
 import Vendor.Whole.Dec24.GravityLaw.Axioms.CoverSum
 import Vendor.Whole.Dec24.GravityLaw.Axioms.DeWittWave
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Evolution
@@ -11714,6 +11715,7 @@ import Vendor.Whole.Dec24.GravityLaw.CoverGowdy
 import Vendor.Whole.Dec24.GravityLaw.CoverJoins
 import Vendor.Whole.Dec24.GravityLaw.CoverL
 import Vendor.Whole.Dec24.GravityLaw.CoverMul
+import Vendor.Whole.Dec24.GravityLaw.CoverPlanck
 import Vendor.Whole.Dec24.GravityLaw.CoverSum
 import Vendor.Whole.Dec24.GravityLaw.DeWittWave
 import Vendor.Whole.Dec24.GravityLaw.DeWittWave.Geometry
