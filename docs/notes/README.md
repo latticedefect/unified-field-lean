@@ -68,3 +68,8 @@ Stated here once, and again in each note at the place it belongs.
   become evidence only where a result on one side is used on the other, as in notes 3 and 5.
 - Open, by name: the gap of Wilson's theory at weak coupling (`OneStepAbove`), Ramanujan's bound for the waves
   (`RamanujanPetersson`), the limit of the whole metric (`RootII`).
+- The first and third of these stop at one wall: the coupling has to run with the scale (`side_ge_two`,
+  `gap_closes`). For the second, the checks of the joins found that every form of the bound in the tree is the bound
+  itself reworded; a proof needs an object not yet tied to a wave, and the symmetric square is the first step.
+- These notes were written before I had read the joins record, `dag/plans/2026-12-23_missing_joins.md`, sections 9 to
+  23. They were corrected from it the same day; the record is the fuller account of what has been stitched.

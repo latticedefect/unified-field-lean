@@ -406,10 +406,12 @@ this project proves is that they, gravity and gauge theory are statements about 
   `eigenform_twelve`). The dimension of the cusp forms of every even weight `k` on `Γ₀(2)` is `⌊k/4⌋ − 1`, and it is
   the vectors fixed by the 24 units plus two copies of level 1 (`dimGammaZeroTwo`, `finrank_eq_new_add_old`); every
   form of the link has `a(2)² = 2ⁿ`, the mark of a new form at 2 (`eichler_link_atkinLehner`, `eichler_link_ops`).
-- **One sum, three ways, over one set.** At an odd prime `ℓ` the Hurwitz quaternions of norm `ℓ` up to units are the
-  `ℓ + 1` covers of degree `ℓ` of the symmetry torus of a universe, so the sum of a Hecke wave over the quaternions is
-  `24 λ_ℓ` times the wave (`hurwitz_covers`, `quaternion_wave`), and the cover sum, Eichler's character sum and the
-  supersingular step run over the same index set (`three_hecke_sums`). The Yang–Mills programme's step on the classes
+- **The quaternions of norm `ℓ` and the covers of degree `ℓ`.** At an odd prime `ℓ` the Hurwitz quaternions of norm
+  `ℓ`, up to units, are in bijection with the `ℓ + 1` points of the projective line over `𝔽_ℓ`, which index the
+  `ℓ + 1` covers of degree `ℓ` of the symmetry torus of a universe (`hurwitz_covers`). The sums written over that
+  bijection (`quaternion_wave`, `three_hecke_sums`) are relabellings: the independent check found that any 24-to-one
+  labelling gives the same identities. That the covers are matched to the Brandt neighbours by a map that carries the
+  Hecke action is not yet proved. The Yang–Mills programme's step on the classes
   is, letter for letter, the Hecke operator of the theta lifts, and the bound it assumed at every prime level is
   supplied (`hecke_eq_step`, `icosian_every_level`).
 - **The torus of a universe carries the Eisenstein lattice, and a prime's hole is a closed orbit of the table.** In a
@@ -481,9 +483,12 @@ this project proves is that they, gravity and gauge theory are statements about 
   `uniformGapW_of_coef`). This is the strong-coupling end, as the files say; Wilson's weight at weak coupling is the
   open case. What the four-dimensional gap does not use is the arithmetic: three independent checks found that the same
   theorem holds for the steps of any non-central element of SU(2), because it needs only a weight that is nearly
-  constant. The Hecke eigenvalues are the character coefficients of the weight and are in the two-dimensional loops and
-  torus; no four-dimensional observable carries them yet, and that the transfer operator is positive (so that the gap
-  is the gap of a Hamiltonian) is not proved for this weight.
+  constant. The Hecke eigenvalues are the character coefficients of the weight. They are in the two-dimensional loops
+  and torus, and in four dimensions in one family of loops: round a `T × 1` rectangle the Wilson loop of spin `n/2` is
+  `κ_n(p)^{kT}` up to an error that does not depend on the side (`hurwitz_loop_fourD`, `hurwitz_tension`). For an even
+  number of steps, at least 8, the transfer operator is positive, so the gap is the gap of a Hamiltonian
+  (`transferW_dens_nonneg`). The eigenvalue is read off because it was put into the weight; the same loop theorem
+  holds for any non-central element (`one_point_tension`).
 - **What the one-box inequality is.** For every SU(N) and every coupling the free energy for each site exists
   (`tendsto_freeEnergy`), and the one-box inequality holds exactly when the finite-size correction to it is below
   `1/1280` on one torus, exactly when that correction tends to zero; it is then exponentially small, and the couplings
@@ -508,6 +513,20 @@ this project proves is that they, gravity and gauge theory are statements about 
   uniform gap with no hypothesis (`mk_reaches`, `mk_uniformGapW`). What is left for Wilson's theory at weak coupling
   is one statement about one doubling of scale, `OneStepAbove`, from which the gap follows
   (`uniformGap_weak_of_oneStep`). It is not proved.
+- **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
+  one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
+  (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
+  like `1/n` (`gap_closes`), and with the fluctuations suppressed the limit stands still (`still_weak`). A gap uniform
+  in lattice units and a continuum limit with something in it exclude each other at a fixed coupling, for the circle
+  of tables and for the Yang–Mills lattice alike (`ym_uniformTime_trivial`). In the picture's words: the rapidity of
+  the step has to depend on the scale.
+- **The flip is the energy.** On the lattice of the quantised metric the energy above the lowest state, the heat, is
+  the sum over the levels of their height times the probability of having flipped into them, and it changes at the
+  rate `−2(⟨V⟩ − ⟨V⟩_lowest)` times the coupling: a first law, with the lowest state's share as work
+  (`gowdy_first_law`). A state in the lowest level has flipped within every later interval (`flips_at_once`). The
+  circle of tables has a transfer operator in the space direction at every coupling, so its partition function on `N`
+  tables is the trace of an `N`-th power (`spaceSpectral`). Energy on the quantised lattice moves no faster than light
+  in the metric, by one identity of the table, `|∇ d²| = 2d` (`eikonal`).
 - **Mass is the turning of the charged part round the Higgs value.** For SU(2) with a Higgs value at the angle `a` of
   the torus, the part of the field along the Higgs direction, the light, is unchanged, and the part across it, the
   `W`, turns by `2a` and has squared mass `4 sin² a` (`ad_cartan`, `massSq_eq`). The `W` is massless exactly at the
@@ -780,8 +799,9 @@ These are claims and conjectures. Each says what is already a theorem and what i
     the counts `4(1 + χ₄(p))`, `24(p + 1)`, `240(p³ + 1)` and the zeta functions `ζ(s)ζ(s − D/2 + 1)` at ranks 2, 4,
     8; the same Riemann hypothesis at every rung; the step as Hecke's cosets over the integers and over the Hurwitz
     order; for SU(2), whose 24 Hurwitz units sit inside it, a plaquette weight of Hurwitz steps whose two-dimensional
-    loops and torus carry the Hecke eigenvalues of level 2. Not proved: a four-dimensional observable that carries
-    those eigenvalues, and the Hecke operators of hyperbolic three-space and nine-space in Lean. Claim: the unit
+    loops and torus carry the Hecke eigenvalues of level 2, and whose four-dimensional loops of width one do too.
+    Not proved: such an observable in Wilson's theory, where the eigenvalue is not put in by hand, and the Hecke
+    operators of hyperbolic three-space and nine-space in Lean. Claim: the unit
     spheres `S⁰, S¹, S³, S⁷` of the four number systems are the gauge variables of dimensions 1, 2, 4 and 8 (the bit,
     U(1), SU(2), the sphere of the octonions), with 2, 4, 24 and 240 lattice units; the steps of norm `p` on each
     sphere are one Hecke operator, `1 + p^{D/2 − 1}`; and the ladder stops at 8 because at 16 the algebra is no longer

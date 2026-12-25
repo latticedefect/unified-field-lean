@@ -16,8 +16,9 @@ Four classical theorems. Each is one of the picture's fixed places made solid.
 - **Soundararajan.** The picture's waves are the Hecke waves on the table `PGL₂(ℤ)\ℍ`, the states of a universe near
   its singularity. Their classical limit needs two halves: that no mass leaks out of the cusp, and that every limit
   is the area. This is the first half, with nothing assumed. The second is Lindenstrauss's theorem, named and open in
-  the tree (`VagueLimitsAreArea`). It was one of the seven open inputs of the chain from Einstein's equations to the
-  waves, and it is now closed.
+  the tree (`VagueLimitsAreArea`). It was one of the open inputs of the chain from Einstein's equations to the
+  waves, and it is now closed. The same cusp arithmetic holds for the forms of the Hurwitz walk at every spin, with
+  one constant (`link_mass_ratio`): the table and rung four share it.
 - **Hardy.** The inversion `s ↦ 1 − s` exchanges the two roots and has the line `Re s = ½` as its fixed set. Hardy's
   theorem is the statement that this fixed set carries infinitely many zeros, proved through Pólya's kernel, which in
   the tree is the kernel of de Bruijn's heat flow (`PhiC_eq_Phi`).

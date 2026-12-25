@@ -2861,3 +2861,58 @@ Read 2026-12-25 (heads of the module texts, and the statements quoted): `Dec12/O
 function field: there, one clock `log q`; here, one for every prime, with no common period, and the angles inside
 them independent too. The shtuka over `ℚ` of the README's first line has to carry all those clocks at once, which is
 why its step is a boost with a rapidity `log p` for each prime and not a power of one Frobenius.
+
+### 10.49 The joins record, read late: what the stitching changes in the picture
+
+Tom, 2026-12-25: "did you read what has been stitched toghter". I had not. `dag/plans/2026-12-23_missing_joins.md`,
+sections 9 to 23, is the other sessions' record of every join made on 12-24 and 12-25, each built by one agent and
+checked by others. I had read the heads of many of the modules it reports and not the record, so sections 10.38 to
+10.48 of this picture, the README and the five notes carried four things that the record had already corrected or
+passed. Read in full now.
+
+**What it changes in the picture.**
+
+1. *The two open targets are one problem.* Link 5 of the Yang–Mills chain: a box meeting the one-box criterion has side
+   above `(β/(80(2 log β + 58)))^{1/4}` (`side_ge_two`, `side_ge_N` for `N ≤ 12`), and the missing input is one
+   inequality at a side `L ≤ exp(cβ)` (`SmallExcess`). Root II: a limit field forces the lattice's gap to close like
+   `1/n` (`gap_closes`), `Z = 1` is excluded and `Renormalised` as the tree states it is incompatible with a field
+   (`core_Z_zero`, `no_core_one`, on disk and not committed when read); with `ħZ(n+1)² → 0` the limit stands still
+   (`still_weak`, `not_clauses_weak`). The record's sentence: both targets are waiting for the running of the
+   coupling. In this picture: hub 2, the rapidity, cannot be a constant of the lattice; it has to depend on the scale,
+   and neither statement in the tree lets it yet.
+2. *The flip is the energy.* `lattice_first_law`, `gowdy_first_law`, `flips_at_once`; the heat is
+   `Σ_k (λ_k − λ₀)|⟨e_k, x⟩|²`. For the rotating hole the energy of the metric in the Gowdy sense is the heat content
+   `4TS = κA/2π`, not the mass (`Thermo*`, `lam_tau_closed`). The record's own limit: no identity yet between the tree's
+   temperature and entropy of 10.13 and the lattice's heat; the builder found only shared names. So the thermodynamic
+   paragraph of the README and this first law are two bodies not yet joined.
+3. *Energy moves at the speed of light, by the table's geometry.* `eikonal` (`|∇_z d(z, w)²| = 2d`), `zero_point`; the
+   weighted energy bound is on disk (`gowdy_energy_le`). What is missing is the passage from energy to commutators.
+4. *The circle of tables is a box.* `spaceSpectral`, every `ε ≥ 0`: a transfer operator in the space direction, so the
+   one-box method of Yang–Mills runs on the many-point lattice with nothing assumed.
+5. *A Hecke eigenvalue in a 4D loop.* `hurwitz_loop_fourD`, `hurwitz_tension`, `transferW_dens_nonneg`,
+   `one_point_tension`. Width one only, and the eigenvalue is there because it was put in the weight. My note 3 and
+   claim 20 said no 4D observable carried one; corrected.
+6. *A join made for one reason closed another.* The Dedekind functional equation for every number field, wired in the
+   morning for Weil positivity (10.43), gave Gauss's sign at every odd prime in the evening, the one classical fact
+   between the tree and Shimura's integral. The record's section 23: `SymSqEntire` compiles with nothing assumed
+   (`Shimura/Proved.lean`, on disk, not committed when read, three checkers of the whole chain still to report; the
+   proof page keeps it open until they do). If it stands, the open inputs for the waves are two:
+   `RamanujanPetersson` and `WaveZerosOnLine`.
+7. *For those two the tree has no door that is not a rewording* (the checkers of `WaveDoors`, section 16): every form
+   found is the bound itself. A proof has to bring an object not yet tied to a wave: a Dedekind factor for a wave, a
+   functorial lift (the symmetric square is its first step), or a group containing the wave's angles.
+
+**What I had wrong, corrected the same day.**
+- "One sum, three ways" (README, 10.39): the bijection of the quaternions of norm `ℓ` modulo units with the projective
+  line is real; the sums over it are relabellings (any 24-to-one labelling gives them), and the covers are not yet
+  matched to the Brandt neighbours. The record's first statement that fails for an arbitrary relabelling: the cover's
+  period lattice is the kernel of the quaternion mod `ℓ` (`TorusJoins/Brandt*`).
+- "No four-dimensional observable carries a Hecke eigenvalue" (note 3, claim 20): see 5.
+- `WaveAngleGroup` is weaker than its docstring and must not be cited as a Sato–Tate object for the waves (not cited
+  here).
+- The seven inputs of ym_gap that its own theorems refute (section 11) are not in the README as open, and stay out.
+
+**What the record shows about the method**, in its own words: one designer writes an interface of Props, one builder
+per Prop, one checker per builder; fourteen agents that never saw each other's work proved Shimura's integral in a
+day. The checkers' corrections are entered beside the results. This picture should be read with the record, not in
+place of it.

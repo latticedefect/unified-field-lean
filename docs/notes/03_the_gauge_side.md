@@ -71,8 +71,14 @@ This is not the Millennium problem. That is the gap at weak coupling, in the con
 - On a box of fixed size the one-box inequality fails for SU(2) at weak coupling; the box must grow with `β`
   (`fixed_box_fails`, `tendsto_boxDefect`).
 - The area-law argument stops where the weight of a marked face tends to one.
-- No four-dimensional observable yet carries a Hecke eigenvalue. The appearance of the step's ratio at the matched
-  coupling is by the definition of that coupling.
+- In Wilson's theory no observable yet carries a Hecke eigenvalue; the step's ratio at the matched coupling is there by
+  the definition of that coupling. In the theory whose plaquette weight is `k` Hurwitz steps one does: the Wilson loop
+  of spin `n/2` round a `T × 1` rectangle is `κ_n(p)^{kT}` up to an error independent of the side
+  (`hurwitz_loop_fourD`), and for an even number of steps, at least 8, the transfer operator is positive
+  (`transferW_dens_nonneg`). The eigenvalue is read off because it was put into the weight.
+- This target and the limit of the whole metric stop at the same wall, the running of the coupling: here a small box
+  has a side above `(β/(80(2 log β + 58)))^{1/4}` (`side_ge_two`); there the lattice's gap must close like `1/n`
+  (`gap_closes`). The joins record, `dag/plans/2026-12-23_missing_joins.md` sections 17 and 22, has both.
 
 ## Axioms
 
