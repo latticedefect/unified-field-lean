@@ -55,7 +55,10 @@ theorem mem_Harm_of_degree_one_step  -- PORT: dropped `public`
       simpa [MvPolynomial.homogeneousSubmodule_zero] using hmem0
     rcases (Submodule.mem_one.mp hmem1) with ⟨a, ha⟩
     simp [ha.symm, MvPolynomial.algebraMap_eq]
-  simp [hterm]
+  apply Subtype.ext  -- PORT: the first `simp` no longer unfolds `laplacianPk` (v4.33.1); unfolded by hand from here
+  change Harmonic.laplacian (p.1 : MvPolynomial (Fin 24) ℝ) = 0  -- PORT: as above
+  rw [Harmonic.laplacian_apply]  -- PORT: as above
+  exact Finset.sum_eq_zero fun i _ => hterm i  -- PORT: was `simp [hterm]`
 
 end
 

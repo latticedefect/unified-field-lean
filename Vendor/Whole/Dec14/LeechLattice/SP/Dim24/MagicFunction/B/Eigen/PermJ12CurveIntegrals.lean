@@ -110,13 +110,8 @@ open scoped Real ModularForm MatrixGroups _root_.ModularForm  -- PORT: also open
 lemma slashST' (z : ℍ) (F : ℍ → ℂ) :
     ((F) ∣[-10] (ModularGroup.S * ModularGroup.T)) z = F ((ModularGroup.S * ModularGroup.T) • z) *
       (z + 1 : ℂ) ^ (10 : ℕ) := by
-  rw [ModularForm.SL_slash_apply, ModularGroup.S_mul_T, UpperHalfPlane.denom]
-  simp only [Int.reduceNeg, Fin.isValue, SpecialLinearGroup.coe_GL_coe_matrix,
-    SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Int.coe_castRingHom, map_apply,
-    of_apply, cons_val', cons_val_zero, cons_val_fin_one, cons_val_one, Int.cast_one, ofReal_one,
-    one_mul]
-  -- `(-(-10)) = 10` and convert `zpow` to a natural power.
-  simp [zpow_ofNat]
+  rw [ModularForm.SL_slash_apply, ModularGroup.denom_apply]  -- PORT: the `simp only [... map_apply_coe ...]` chain no longer fires (v4.33.1); as `Dim8/MagicFunction/b/Psi.lean`'s `slashST'`
+  simp [ModularGroup.S_mul_T, zpow_ofNat]  -- PORT: as above
 
 /-- Modular rewrite of `ψT'` along the parametrized line segment `z₁line`. -/
 lemma ψT'_z₁line_eq (t : ℝ) (ht : t ∈ Ioc (0 : ℝ) 1) :  -- PORT: dropped `public`

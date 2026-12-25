@@ -168,7 +168,7 @@ theorem exists_integrable_bound_Ici_one :  -- PORT: dropped `public`
                     (C * (t ^ (2 : ℕ))) *
                       (Real.exp (-(2 * Real.pi) * t) * Real.exp (-Real.pi * (3 / 2) * t)) := by
                 simp [mul_assoc]
-              exact Eq.symm (CancelDenoms.derive_trans (id (Eq.symm hExpProd)) (id (Eq.symm this)))
+              exact Eq.symm (Mathlib.Tactic.CancelDenoms.derive_trans (id (Eq.symm hExpProd)) (id (Eq.symm this)))  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
 
 /-!
 ### Small-`t` bounds

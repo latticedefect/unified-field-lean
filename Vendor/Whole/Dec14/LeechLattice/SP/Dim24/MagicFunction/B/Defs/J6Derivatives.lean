@@ -79,7 +79,7 @@ lemma g_continuousOn (x : ℝ) : ContinuousOn (g x) (Ici (1 : ℝ)) := by
       ContinuousOn (fun t : ℝ ↦ ψS.resToImagAxis t * cexp ((x : ℂ) * coeff t)) (Ici (1 : ℝ)) :=
     hψ.mul hexp
   have hI : ContinuousOn (fun _t : ℝ ↦ (Complex.I : ℂ)) (Ici (1 : ℝ)) := continuousOn_const
-  simpa [g, mul_assoc] using hI.mul hψexp
+  simpa [g, mul_assoc] using! hI.mul hψexp  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma g_measurable (x : ℝ) :
     AEStronglyMeasurable (g x) μIciOne := by
@@ -105,7 +105,7 @@ lemma gN_measurable (n : ℕ) (x : ℝ) :  -- PORT: dropped `public`
   have hmeas :
       AEStronglyMeasurable (gN n x) ((volume : Measure ℝ).restrict (Ici (1 : ℝ))) := by
     refine ContinuousOn.aestronglyMeasurable (μ := (volume : Measure ℝ)) ?_ measurableSet_Ici
-    simpa [gN] using hcoeff_on.mul hg
+    simpa [gN] using! hcoeff_on.mul hg  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   simpa [μIciOne] using hmeas
 
 /-! ### Basic bounds -/
@@ -180,7 +180,7 @@ lemma hasDerivAt_F (n : ℕ) (x : ℝ) (hx : x ∈ s) :  -- PORT: dropped `publi
           SpherePacking.Integration.μIciOne,
           SpherePacking.Integration.SmoothIntegralIciOne.gN,
           SpherePacking.Integration.SmoothIntegralIciOne.g,
-          SpherePacking.Integration.SmoothIntegralIciOne.coeff] using
+          SpherePacking.Integration.SmoothIntegralIciOne.coeff] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
           (gN_measurable (n := n) (x := x)))
       (n := n) (x := x) hx' (hF_int := by
         assumption))

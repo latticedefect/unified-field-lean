@@ -52,6 +52,9 @@ namespace RH.PlaneJoins
 open Matrix RH.D16Rung RH.AbsoluteShtuka RH.OpenAIERH.Tensor RH.GluedGenus
 open RH.CodeLadder (d16Gen)
 
+-- an imported port makes the classical instances global; `decide` and the matrix lemmas need the computable ones
+attribute [-instance] Classical.decEq Classical.propDecidable
+
 /-! ## 1. Construction A in every length: lines are steps, at odd primes -/
 
 section ConstrA
@@ -234,6 +237,7 @@ def classCert : (i : Fin 2) → Cert (classGen i)
   | 0 => certH
   | 1 => certD
 
+/-- No column of the two codes is zero. -/
 theorem classGen_cov : ∀ i : Fin 2, ∀ x, ∃ r, classGen i r x ≠ 0 := by
   decide +kernel
 

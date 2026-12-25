@@ -49,17 +49,9 @@ for x in ['WickAngle', 'LadderGap', 'HalfBlock', 'E8Block', 'Level167Curves', 'R
 
 # OpenAI modules to copy into the port (module name in the submission -> same name under `OpenaiYm.`).
 OPENAI = ['YM.Space.Configurations', 'YM.Space.Orthogonal', 'YM.Mink.Geometry', 'YM.Mink.Lorentz', 'YM.Mink.Boost']
-# The 33 modules that the import cone of ym_gap's `KanazawaEndgame` (the Tomboulis-Yaffe bound on the Wilson loops) adds to the
-# port (Tom 2026-12-24: "wire the stiffness to the wilson area law").
-OPENAI += ('YM.Analysis.Nonnegative YM.Analysis.Symmetric YM.Euclid.Register YM.Euclid.Table YM.Euclid.Test '
-           'YM.Extraction.LatticeFamily YM.Extraction.Limits YM.Extraction.Orders YM.Extraction.Patch YM.Gauge.Casimir '
-           'YM.Gauge.Colors YM.Gauge.Curvature YM.Labels.Action YM.Labels.Basis YM.Labels.Grading YM.Labels.Jet '
-           'YM.Labels.Polynomial YM.Labels.Reference YM.Lattice.Scale YM.RG.Activities YM.RG.ActivityBounds YM.RG.Block '
-           'YM.RG.Bounded YM.RG.History YM.RG.Masks YM.RG.Measurable YM.RG.Patch YM.RG.PathActions YM.RG.Push '
-           'YM.Source.Construction YM.Source.Insertion YM.Source.Local YM.Source.Preservation').split()
 # Modules whose repair for this pin was made in the full port that was cut on 2026-12-24: taken from that commit as they stood
 # there (`-- PORT:` lines inside), not repaired a second time.
-REPAIRED = {'YM.Space.Orthogonal': 'b4d18c857', 'YM.Euclid.Table': '0c3c3f240', 'YM.Labels.Jet': '0c3c3f240'}
+REPAIRED = {'YM.Space.Orthogonal': 'b4d18c857'}
 
 # Per file: imports dropped (their declarations are in the cut ranges), extra imports, cuts, repairs.
 # A cut is (first line, last line, note); line numbers are those of the source file.
@@ -207,7 +199,19 @@ FILES = {
     'FluxSectors': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'TomboulisYaffe': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'ReflectionSchwarz': dict(drop=[], extra=[], cuts=[], repairs=[]),
-    'WilsonBridge': dict(src='.lake/ym_gap/WilsonBridge.lean', drop=[], extra=[], cuts=[], repairs=[], lakeopts=True),
+    'WilsonBridge': dict(
+        src='.lake/ym_gap/WilsonBridge.lean',
+        drop=['YM.Extraction.Limits'],
+        extra=['OpenaiYm.YM.Wilson.Law', 'OpenaiYm.YM.Gauge.Lie'],
+        cuts=[
+            (20, 30, "the source's `wilsonFamily` is cut here: it needs OpenAI's `YM.Family` (`YM.Extraction.Limits`, whose import "
+                     "cone is 33 modules that are not in `Ports/OpenaiYm`). The chain to `KanazawaEndgame` does not use it."),
+            (48, 67, "the source's `moment_eq`, `smear_eq` and `fromWilson` are cut here: they are statements about `wilsonFamily`. "
+                     "(With the 33 modules copied in, `smear_eq`'s closing `rfl` did not finish in ten minutes at this pin with "
+                     "ym_gap's `maxHeartbeats 0`, and timed out at this library's 200000.)"),
+        ],
+        repairs=[],
+    ),
     'WilsonDoubling': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'VortexMerge': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'VortexChain': dict(drop=[], extra=[], cuts=[], repairs=[]),
@@ -234,6 +238,8 @@ def bring(name):
     lines = open(src).read().split('\n')
     out, imports, dropped = [], [], []
     cut_at = {a: (b, note) for a, b, note in spec['cuts']}
+    erw_at = set(spec.get('erw', []))
+    srcmap = []
     i, n = 1, len(lines)
     in_imports = True
     while i <= n:
@@ -261,15 +267,26 @@ def bring(name):
                     imports.append(e)
             out += ['import ' + x for x in dict.fromkeys(imports)]
             out.append('')
+            srcmap = [None] * len(out)
             if spec.get('lakeopts'):
                 out += ['-- PORT: the two options of ym_gap\'s lakefile, which this library does not set.',
                         'set_option maxHeartbeats 0', 'set_option maxRecDepth 4096', '']
+        if i in erw_at:
+            if 'rw [' not in line:
+                raise SystemExit(f'{name}: no `rw [` on source line {i}')
+            ind = line[:len(line) - len(line.lstrip())]
+            out.append(ind + "-- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to "
+                       "`Configuration`.")
+            srcmap.append(None)
+            line = line.replace('rw [', 'erw [', 1)
         if i in cut_at:
             b, note = cut_at[i]
             out += wrap('-- PORT (unified-field-lean, 2026-12-24): ', f'{note} Source lines {i} to {b}.')
+            srcmap += [None] * (len(out) - len(srcmap))
             i = b + 1
             continue
         out.append(line)
+        srcmap.append(i)
         i += 1
     text = '\n'.join(out)
     for old, new in spec['repairs']:
@@ -290,6 +307,10 @@ def bring(name):
                 f"the imports" if spec.get('lakeopts') else '') + ". Nothing else is changed.")
     os.makedirs(DST, exist_ok=True)
     open(os.path.join(DST, name + '.lean'), 'w').write('\n'.join(head) + '\n' + text)
+    if os.environ.get('BRING_MAP') and not spec['repairs']:
+        # for the session that is finding the repairs: output line -> source line
+        import json
+        json.dump([None] * len(head) + srcmap, open(os.environ['BRING_MAP'], 'w'))
     print(f'{name}: {n} source lines, {ncut} cut, {len(spec["repairs"])} repairs -> {DST}/{name}.lean')
 
 

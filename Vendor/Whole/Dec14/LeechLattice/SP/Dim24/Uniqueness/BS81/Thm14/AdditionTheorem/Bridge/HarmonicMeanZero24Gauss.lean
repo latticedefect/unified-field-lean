@@ -579,7 +579,7 @@ lemma gaussIntegral_evalPoly24_eq_zero_of_isHomogeneous_of_harmonic
               simpa using hconst.symm
         _ = 0 := hsum0_neg
     -- Substitute the Euler-integral identity.
-    exact CancelDenoms.derive_trans (id (Eq.symm hlin)) hmul
+    exact Mathlib.Tactic.CancelDenoms.derive_trans (id (Eq.symm hlin)) hmul  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
   have hki : (k : ℝ) * (∫ x : ℝ²⁴, evalPoly24 (y := x) p * gaussWeight x ∂volume) = 0 :=
     (mul_eq_zero.mp hmain).resolve_left (by norm_num)
   exact (mul_eq_zero.mp hki).resolve_left hk0

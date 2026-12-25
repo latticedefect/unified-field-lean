@@ -6,7 +6,7 @@ import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.LeechLattice.Defs  -- PORT: was 
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.LatticeL  -- PORT: was `public import SpherePacking.Dim24.Uniqueness.BS81.LatticeL`
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.Thm14.Package  -- PORT: was `public import SpherePacking.Dim24.Uniqueness.BS81.Thm14.Package`
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.Thm15.Lemma20.Defs  -- PORT: was `public import SpherePacking.Dim24.Uniqueness.BS81.Thm15.Lemma20.Defs`
-import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.Aux  -- PORT: was `import SpherePacking.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.Aux`
+import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.AuxLemmas  -- PORT: was `import SpherePacking.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.Aux`  -- PORT: file renamed (`Aux` is a reserved module name at Lean 4.33)
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.GaugeFix  -- PORT: was `import SpherePacking.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.GaugeFix`
 
 namespace SPPort  -- PORT: every name of this file is under `SPPort` (no clash with OpenAI's sphere-packing file or the tree)

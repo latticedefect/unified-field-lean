@@ -72,7 +72,7 @@ lemma tendsto_E₄_sub_one_div_q :  -- PORT: dropped `public`
       simp [CongruenceSubgroup.strictPeriods_Gamma]
     have hF : HasSum (fun n : ℕ => f n) (E₄ z) := by
       have hsum :=
-        ModularFormClass.hasSum_qExpansion (f := E₄) (h := (1 : ℝ)) (by positivity) hper z
+        ModularForm.hasSum_qExpansion (f := E₄) (h := (1 : ℝ)) (by positivity) hper z  -- PORT: `ModularFormClass.hasSum_qExpansion` -> `ModularForm.hasSum_qExpansion` (Mathlib rename)
       refine HasSum.congr_fun hsum (fun n => ?_)
       have hcoeff : (qExpansion (1 : ℝ) E₄).coeff n = c n := by
         simpa [c] using congr_fun E4_q_exp n

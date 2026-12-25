@@ -39,13 +39,13 @@ lemma differentiableOn_ψS_ofComplex :  -- PORT: dropped `public`
   let H3c : ℂ → ℂ := fun z => H₃ (zH z)
   let H4c : ℂ → ℂ := fun z => H₄ (zH z)
   have hH2 : DifferentiableOn ℂ H2c U := by
-    simpa [H2c, zH, U] using
+    simpa [H2c, zH, U] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (UpperHalfPlane.mdifferentiable_iff (f := H₂)).1 mdifferentiable_H₂
   have hH3 : DifferentiableOn ℂ H3c U := by
-    simpa [H3c, zH, U] using
+    simpa [H3c, zH, U] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (UpperHalfPlane.mdifferentiable_iff (f := H₃)).1 mdifferentiable_H₃
   have hH4 : DifferentiableOn ℂ H4c U := by
-    simpa [H4c, zH, U] using
+    simpa [H4c, zH, U] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (UpperHalfPlane.mdifferentiable_iff (f := H₄)).1 mdifferentiable_H₄
   have hden : ∀ z : ℂ, z ∈ U → (H3c z) ^ (4 : ℕ) * (H4c z) ^ (4 : ℕ) ≠ 0 := by
     intro z _
@@ -67,7 +67,7 @@ lemma differentiableOn_ψS_ofComplex :  -- PORT: dropped `public`
         DifferentiableOn ℂ
           (fun z : ℂ => (2 : ℂ) * (H2c z) ^ 3) U := by
       simpa [mul_assoc] using (DifferentiableOn.const_mul (hH2.pow 3) (2 : ℂ))
-    simpa [mul_assoc, add_assoc] using (hterm1.add (hterm2.add hterm3))
+    simpa [mul_assoc, add_assoc] using! (hterm1.add (hterm2.add hterm3))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hdenFun :
       DifferentiableOn ℂ
         (fun z : ℂ => (H3c z) ^ 4 * (H4c z) ^ 4) U := (hH3.pow 4).mul (hH4.pow 4)

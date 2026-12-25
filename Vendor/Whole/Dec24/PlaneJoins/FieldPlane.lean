@@ -5,6 +5,7 @@ import Vendor.Whole.Dec24.PlaneJoins.HalfSpacePlane
 import Vendor.Whole.Dec24.PlaneJoins.HoleStep
 import Vendor.Whole.Nov18.H4Fold.H4FoldClock
 import Vendor.Whole.Nov08.GoldenResidue
+import Vendor.Whole.Nov17.YmGapNewer.GoldenTree
 import Vendor.Whole.Dec14.LucasDiophantine.LucasDiophantine
 import Vendor.Dec13.PhaseIndependence
 import Definitions.Def_RH_ZQSwitch_SwitchAlgebra
@@ -16,8 +17,7 @@ import Lib.DiscreteSeries.Bruhat.EichlerMaps
 Tom, 2026-12-24: "yea you have a list deploy an agent for each to serach everything in the tree"
 
 `RH.D16Rung.Rank18` states the plane `V ⊕ U`, its shears and its boost over `ℚ`, and `HalfSpacePlane` repeats the formulas
-over `ℝ`. The clock of the icosian fold multiplies by `φ²`, which is in neither `ℚ` nor a statement of either file. Here the
-plane is over any field `K` with `2 ≠ 0`; the two files are the cases `K = ℚ` and `K = ℝ`, by `rfl`; and the clock is a boost,
+over `ℝ`. The clock of the icosian fold multiplies by `φ²`, which is not in `ℚ`. Here the plane is over any field `K` with `2 ≠ 0`; the two files are the cases `K = ℚ` and `K = ℝ`, by `rfl`; and the clock is a boost,
 over `ℝ` and over the golden field `ℚ(ω)` itself.
 
 **The plane over a field.**
@@ -41,7 +41,7 @@ over `ℝ` and over the golden field `ℚ(ω)` itself.
 * **`clock_wick`**: `wickAngle (φ²)` is the angle on the lengths and `wickAngle (φ⁴)` the angle on the squared lengths.
   Changed from the statement first asked for, which gave the boost of rapidity `2 log φ` the angle `wickAngle (φ²)`: that
   angle has rapidity `log φ`.
-* **`clock_golden_element`**, **`clock_hole`**: `[[2, 1], [1, 1]]` is the clock on the integers `(B, A)` of the reduced norm
+* **`clock_golden_element`**, **`clock_hole`**: `[[2, 1], [1, 1]]`, the tree's `goldenClass`, is the clock on the integers `(B, A)` of the reduced norm
   `A + Bφ`, the two readings diagonalise it to the boost, and its hole is `RH.ModularHole.golden_hole`, horizons `φ^{±2}/2`.
 * **`e8_norm_plane`**, `e8_norm_tick`: twice the `E8` norm is the pairing of `(par, perp)` with one fixed vector of the plane
   (`norm_eq_twisted_trace` read on the plane), and a tick moves that vector instead. **`roots_two_points`**: the 240 roots
@@ -50,8 +50,8 @@ over `ℝ` and over the golden field `ℚ(ω)` itself.
 Why it is here: a Kneser step is a shear, a boost of rapidity `log p`, a shear. The clock of the fold is a boost of the same
 plane of rapidity `2 log φ`, and the golden element, the golden hole and the two 600-cells are that one boost.
 
-Not here: a Kneser step whose boost is the clock. `(par, perp)` is quadratic in the lattice vector, so the clock's boost acts
-on the two squared lengths and is not a linear isometry of `E8 ⊕ U`; `E8`'s own norm is not kept by it (`e8_norm_tick`).
+Not here: a Kneser step whose boost is the clock. The clock's boost acts on the two squared
+lengths, which are quadratic in the lattice vector; the clock itself changes the `E8` norm (`qi_clock_three_term`).
 -/
 
 set_option autoImplicit false
@@ -370,6 +370,10 @@ end Eichler
 
 section Clock
 
+-- grh-compact's `Lib` puts classical decidable equality ahead of the computing instances; this puts the one of `Fin n`
+-- first again, so that the matrices below are those of `H4FoldClock`, `HoleStep` and `GoldenTree`.
+attribute [local instance 10000] instDecidableEqFin
+
 open Real YangMills.E8Block RH.Connect.H4Fold
 
 theorem goldenConj_sq_eq : goldenConj ^ 2 = (goldenRatio ^ 2)⁻¹ := by
@@ -551,14 +555,14 @@ theorem clock_wick :
 /-- The matrix of the two readings of `A + Bω`, on the coordinates `(B, A)`: `(φB + A, ψB + A)`. -/
 noncomputable def readings : Matrix (Fin 2) (Fin 2) ℝ := !![goldenRatio, 1; goldenConj, 1]
 
-/-- **The golden element `[[2, 1], [1, 1]]` is the clock on the integers `(B, A)`** of the reduced norm `A + Bφ`, and the
+/-- **The golden element `[[2, 1], [1, 1]]` (`YangMills.GoldenTree.goldenClass`) is the clock on the integers `(B, A)`** of the reduced norm `A + Bφ`, and the
 matrix `readings` carries it to the boost `boostMat φ⁻²` on `(par, perp)`. -/
 theorem clock_golden_element (v : Fin 8 → ℤ) :
-    !![(2 : ℝ), 1; 1, 1] *ᵥ ![(Ico.B (icoOf v) : ℝ), (Ico.A (icoOf v) : ℝ)] =
+    YangMills.GoldenTree.goldenClass *ᵥ ![(Ico.B (icoOf v) : ℝ), (Ico.A (icoOf v) : ℝ)] =
         ![(Ico.B (icoOf (clock *ᵥ v)) : ℝ), (Ico.A (icoOf (clock *ᵥ v)) : ℝ)] ∧
       readings *ᵥ ![(Ico.B (icoOf v) : ℝ), (Ico.A (icoOf v) : ℝ)] =
         ![Ico.par (icoOf v), Ico.perp (icoOf v)] ∧
-      readings * !![(2 : ℝ), 1; 1, 1] =
+      readings * YangMills.GoldenTree.goldenClass =
         boostMat (goldenRatio ^ 2)⁻¹ * readings ∧
       readings.det = √5 := by
   have hφ := goldenRatio_sq
@@ -566,10 +570,10 @@ theorem clock_golden_element (v : Fin 8 → ℤ) :
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [icoOf_clock, Ico.A_up, Ico.B_up]
     ext i
-    fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
+    fin_cases i <;> simp [YangMills.GoldenTree.goldenClass, Matrix.mulVec, dotProduct, Fin.sum_univ_two] <;> ring
   · ext i
     fin_cases i <;> simp [Matrix.mulVec, dotProduct, Fin.sum_univ_two, readings, Ico.par, Ico.perp] <;> ring
-  · rw [readings, boostMat, inv_inv, ← goldenConj_sq_eq]
+  · rw [readings, YangMills.GoldenTree.goldenClass, boostMat, inv_inv, ← goldenConj_sq_eq]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
       first

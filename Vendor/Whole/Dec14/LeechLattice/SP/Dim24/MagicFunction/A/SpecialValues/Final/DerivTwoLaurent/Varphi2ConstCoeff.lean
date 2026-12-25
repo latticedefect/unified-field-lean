@@ -95,7 +95,7 @@ lemma tendsto_E₄_coeff_two :  -- PORT: dropped `public`
       simp [CongruenceSubgroup.strictPeriods_Gamma]
     have hF : HasSum (fun m : ℕ => f m) (E₄ z) := by
       have hsum :=
-        ModularFormClass.hasSum_qExpansion (f := E₄) (h := (1 : ℝ)) (by positivity) hper z
+        ModularForm.hasSum_qExpansion (f := E₄) (h := (1 : ℝ)) (by positivity) hper z  -- PORT: `ModularFormClass.hasSum_qExpansion` -> `ModularForm.hasSum_qExpansion` (Mathlib rename)
       refine HasSum.congr_fun hsum (fun m => ?_)
       have hcoeff : (qExpansion (1 : ℝ) E₄).coeff m = c m := by
         simpa [c] using congr_fun E4_q_exp m
@@ -210,7 +210,7 @@ lemma tendsto_E₆_coeff_two :  -- PORT: dropped `public`
       simp [CongruenceSubgroup.strictPeriods_Gamma]
     have hF : HasSum (fun m : ℕ => f m) (E₆ z) := by
       have hsum :=
-        ModularFormClass.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper z
+        ModularForm.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper z  -- PORT: `ModularFormClass.hasSum_qExpansion` -> `ModularForm.hasSum_qExpansion` (Mathlib rename)
       refine HasSum.congr_fun hsum (fun m => ?_)
       have hcoeff : (qExpansion (1 : ℝ) E₆).coeff m = c m := by
         simpa [c] using congr_fun E6_q_exp m
@@ -321,7 +321,7 @@ lemma tendsto_E₄_coeff_three :  -- PORT: dropped `public`
       simp [CongruenceSubgroup.strictPeriods_Gamma]
     have hF : HasSum (fun m : ℕ => f m) (E₄ z) := by
       have hsum :=
-        ModularFormClass.hasSum_qExpansion (f := E₄) (h := (1 : ℝ)) (by positivity) hper z
+        ModularForm.hasSum_qExpansion (f := E₄) (h := (1 : ℝ)) (by positivity) hper z  -- PORT: `ModularFormClass.hasSum_qExpansion` -> `ModularForm.hasSum_qExpansion` (Mathlib rename)
       refine HasSum.congr_fun hsum (fun m => ?_)
       have hcoeff : (qExpansion (1 : ℝ) E₄).coeff m = c m := by
         simpa [c] using congr_fun E4_q_exp m
@@ -438,7 +438,7 @@ lemma tendsto_E₆_coeff_three :  -- PORT: dropped `public`
       simp [CongruenceSubgroup.strictPeriods_Gamma]
     have hF : HasSum (fun m : ℕ => f m) (E₆ z) := by
       have hsum :=
-        ModularFormClass.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper z
+        ModularForm.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper z  -- PORT: `ModularFormClass.hasSum_qExpansion` -> `ModularForm.hasSum_qExpansion` (Mathlib rename)
       refine HasSum.congr_fun hsum (fun m => ?_)
       have hcoeff : (qExpansion (1 : ℝ) E₆).coeff m = c m := by
         simpa [c] using congr_fun E6_q_exp m

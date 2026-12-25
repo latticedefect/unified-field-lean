@@ -30,14 +30,14 @@ lemma convZ_congr_left_of_eq_on_le (a a' b : ℕ → ℤ) (n : ℕ)
     convZ a b n = convZ a' b n := by
   dsimp [convZ]
   refine Finset.sum_congr rfl (fun p hp => ?_)
-  simp [h _ (Finset.antidiagonal.fst_le hp)]
+  simp [h _ (Nat.le.intro (Finset.mem_antidiagonal.1 hp))]  -- PORT: `Finset.antidiagonal.fst_le` no longer resolves; proved from `mem_antidiagonal`
 
 lemma convZ_congr_right_of_eq_on_le (a b b' : ℕ → ℤ) (n : ℕ)
     (h : ∀ m ≤ n, b m = b' m) :
     convZ a b n = convZ a b' n := by
   dsimp [convZ]
   refine Finset.sum_congr rfl (fun p hp => ?_)
-  simp [h _ (Finset.antidiagonal.snd_le hp)]
+  simp [h _ (Nat.le.intro ((add_comm _ _).trans (Finset.mem_antidiagonal.1 hp)))]  -- PORT: `Finset.antidiagonal.snd_le` no longer resolves; proved from `mem_antidiagonal`
 
 lemma powConvZ_congr_of_eq_on_le (a a' : ℕ → ℤ) :
     ∀ k n : ℕ, (∀ m ≤ n, a m = a' m) → powConvZ a k n = powConvZ a' k n

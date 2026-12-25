@@ -730,7 +730,7 @@ theorem varphi_num_eq_qseries (z : ℍ) :
     -- `qseries a = 25 * qseries coeffE4Fourth = 25 * E₄^4`.
     have h1 : qseries a z = (25 : ℂ) * qseries (fun n : ℕ => (coeffE4Fourth n : ℂ)) z := by
       simpa [a, mul_assoc] using this
-    exact Eq.symm (CancelDenoms.derive_trans hE4Fourth (id (Eq.symm h1)))
+    exact Eq.symm (Mathlib.Tactic.CancelDenoms.derive_trans hE4Fourth (id (Eq.symm h1)))  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
   have hb_term : qseries b z = (-49 : ℂ) * ((E₆ z) ^ 2 * (E₄ z)) := by
     have hconv' :
         qseries (fun n : ℕ => (conv coeffE6Sq coeffE4 n : ℂ)) z = (E₆ z) ^ 2 * (E₄ z) := by
@@ -805,10 +805,10 @@ lemma coeffVarphiNum_two : coeffVarphiNum 2 = 0 := by
     simpa [pow_one] using (by simpa using h)
   have hsigma3 : (ArithmeticFunction.sigma 3 2 : ℕ) = 9 := by
     have h := ArithmeticFunction.sigma_apply_prime_pow (k := 3) (p := 2) (i := 1) Nat.prime_two
-    simpa [pow_one] using (by simpa using h)
+    simpa [pow_one] using (by simpa using! h)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hsigma5 : (ArithmeticFunction.sigma 5 2 : ℕ) = 33 := by
     have h := ArithmeticFunction.sigma_apply_prime_pow (k := 5) (p := 2) (i := 1) Nat.prime_two
-    simpa [pow_one] using (by simpa using h)
+    simpa [pow_one] using (by simpa using! h)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- Unfold `conv` using the explicit antidiagonal and evaluate `σ k 2`.
   simp [coeffVarphiNum, coeffE2Sq, coeffE4Sq, coeffE4Cube, coeffE4Fourth, coeffE6Sq, conv,
     coeffE2, coeffE4, coeffE6, hanti, hanti1, hsigma1, hsigma3, hsigma5]
@@ -1113,7 +1113,7 @@ theorem varphi_isBigO_exp_neg_two_pi :  -- PORT: dropped `public`
       varphi_num =O[atImInfty] fun z : ℍ => Real.exp (-(2 * Real.pi * (3 : ℝ)) * z.im) :=
     varphi_num_isBigO_exp_neg_six_pi
   have hΔθ : (fun z : ℍ => Δ z) =Θ[atImInfty] fun z : ℍ => Real.exp (-2 * Real.pi * z.im) := by
-    simpa [Delta_apply] using
+    simpa [Delta_apply] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (Delta_isTheta_rexp :
         Delta =Θ[atImInfty] fun τ => Real.exp (-2 * Real.pi * τ.im))
   have hΔ2θ :

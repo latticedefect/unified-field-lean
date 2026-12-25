@@ -123,7 +123,7 @@ lemma D_E₆_qexp (z : ℍ) :
   -- `F` sums to `E₆` (pointwise).
   have hF : ∀ w : ℍ, HasSum (fun n : ℕ => c n * cexp (2 * π * Complex.I * n * w)) (E₆ w) := by
     intro w
-    have hsum := ModularFormClass.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper w
+    have hsum := ModularForm.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper w  -- PORT: `ModularFormClass.hasSum_qExpansion` -> `ModularForm.hasSum_qExpansion` (Mathlib rename)
     refine HasSum.congr_fun hsum (fun n => ?_)
     have hcoeff : (qExpansion (1 : ℝ) E₆).coeff n = c n := by
       simpa [c] using congr_fun E6_q_exp n
@@ -351,7 +351,7 @@ lemma tendsto_B_div_q :  -- PORT: dropped `public`
             (((n + 1 : ℕ) : ℂ) * (σ 5 (n + 1) : ℂ)) *
               (cexp (2 * π * Complex.I * (z : ℂ) * ((n + 1 : ℕ) : ℂ)) / q (z : ℂ)) := by
         ring
-      exact Eq.symm (CancelDenoms.derive_trans (id (Eq.symm hdiv)) (id (Eq.symm hmul)))
+      exact Eq.symm (Mathlib.Tactic.CancelDenoms.derive_trans (id (Eq.symm hdiv)) (id (Eq.symm hmul)))  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
     calc
       ((E₂ z) * (E₆ z) - (E₄ z) * (E₄ z)) / q (z : ℂ)
           = (-(1008 : ℂ)) *
@@ -592,7 +592,7 @@ lemma tendsto_E₆_sub_one_div_q :  -- PORT: dropped `public`
       simp [CongruenceSubgroup.strictPeriods_Gamma]
     have hF : HasSum (fun n : ℕ => f n) (E₆ z) := by
       have hsum :=
-        ModularFormClass.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper z
+        ModularForm.hasSum_qExpansion (f := E₆) (h := (1 : ℝ)) (by positivity) hper z  -- PORT: `ModularFormClass.hasSum_qExpansion` -> `ModularForm.hasSum_qExpansion` (Mathlib rename)
       refine HasSum.congr_fun hsum (fun n => ?_)
       have hcoeff : (qExpansion (1 : ℝ) E₆).coeff n = c n := by
         simpa [c] using congr_fun E6_q_exp n

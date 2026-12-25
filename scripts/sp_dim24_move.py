@@ -27,7 +27,12 @@ NOV02 = mv.NOV02
 RENAME = {"SpherePacking.Basic.PeriodicPacking.Aux": "SpherePacking.Basic.PeriodicPacking.Auxiliary",
           "SpherePacking.ModularForms.DimGenCongLevels.Aux": "SpherePacking.ModularForms.DimGenCongLevels.AuxLemmas",
           "SpherePacking.Dim24.Uniqueness.BS81.CodingTheory.WittDesignUniqueTheory.Step4.Aux":
-              "SpherePacking.Dim24.Uniqueness.BS81.CodingTheory.WittDesignUniqueTheory.Step4.AuxLemmas"}
+              "SpherePacking.Dim24.Uniqueness.BS81.CodingTheory.WittDesignUniqueTheory.Step4.AuxLemmas",
+          "SpherePacking.Dim24.MagicFunction.F.Sign.Aux": "SpherePacking.Dim24.MagicFunction.F.Sign.AuxLemmas",
+          "SpherePacking.Dim24.Uniqueness.BS81.Thm14.CommonNeighbors44.Aux":
+              "SpherePacking.Dim24.Uniqueness.BS81.Thm14.CommonNeighbors44.AuxLemmas",
+          "SpherePacking.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.Aux":
+              "SpherePacking.Dim24.Uniqueness.BS81.Thm15.Lemma21.Shell4.AuxLemmas"}
 SEED = "SpherePacking.Dim24.MainTheorem"
 MARK = "from the lean_clean thesis copy (Lean v4.31)"
 

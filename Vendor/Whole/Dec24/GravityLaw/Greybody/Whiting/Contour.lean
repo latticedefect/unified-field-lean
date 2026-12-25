@@ -19,7 +19,7 @@ prove. No step of the proof is in this file.
 * `Gw M a om m Rc j x = ∫_0^∞ kern(x, r₊ + it) κ(t)^j Rc(t) i dt`, `κ = (2iω/d)(r₊ + it − r₋)`: the transform (`j = 0`) and its first
   two derivatives in `x` (`j = 1, 2`), as integrals.
 
-On the proof path: `Whiting/Horizon.lean` and `Whiting/Infinity.lean` produce a `ContourMode` from a mode on the line;
+On the proof path: `Whiting/HorizonEnd.lean` and `Whiting/InfinityEnd.lean` produce a `ContourMode` from a mode on the line;
 `Whiting/Transform.lean` and `Whiting/Ends.lean` consume it; `ModeStability.lean` joins them.
 -/
 

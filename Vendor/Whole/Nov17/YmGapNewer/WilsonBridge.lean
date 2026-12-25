@@ -1,13 +1,11 @@
 -- PORT: ym_gap `WilsonBridge.lean` (latticedefect/ym_gap; on disk as `.lake/ym_gap/WilsonBridge.lean`), brought into the build
 -- beside `LadderGap` on 2026-12-24 by `scripts/ymgap_port/bring_in.py`. The import lines are rewritten to this repository's
--- modules; the two options of ym_gap's lakefile are set after the imports. Nothing else is changed.
+-- modules; the imports `YM.Extraction.Limits` are dropped; 2 ranges (31 of 69 lines) that need ym_gap's or OpenAI's Yang-Mills
+-- library beyond the modules of `Ports/OpenaiYm` are cut, each marked `-- PORT` where it stood. Nothing else is changed.
 
 import OpenaiYm.PublicWilson
-import OpenaiYm.YM.Extraction.Limits
-
--- PORT: the two options of ym_gap's lakefile, which this library does not set.
-set_option maxHeartbeats 0
-set_option maxRecDepth 4096
+import OpenaiYm.YM.Wilson.Law
+import OpenaiYm.YM.Gauge.Lie
 
 set_option autoImplicit false
 noncomputable section
@@ -25,17 +23,9 @@ theorem GaugeGroup.coreSimple {g : GaugeGroup} (hg : g.IsSimple) : g.core.Simple
   exact hg
 
 variable {g : GaugeGroup}
-def wilsonFamily (C : YM.Family g.core) : WilsonFamily g where
-  period := C.S.period
-  denominator := C.S.denominator
-  periodStrict := C.S.period_strict
-  denominatorStrict := C.S.den_strict
-  beta := C.beta
-  haar := g.core.probHaar
-  probability := inferInstanceAs (IsProbabilityMeasure g.core.probHaar)
-  invariantHaar := inferInstanceAs g.core.probHaar.IsHaarMeasure
-  Token := C.book.Token
-  insertion N p v x := C.seen (N := N) (p := p) v x
+-- PORT (unified-field-lean, 2026-12-24): the source's `wilsonFamily` is cut here: it needs OpenAI's `YM.Family`
+-- (`YM.Extraction.Limits`, whose import cone is 33 modules that are not in `Ports/OpenaiYm`). The chain to `KanazawaEndgame`
+-- does not use it. Source lines 20 to 30.
 
 theorem energy_eq {l : ℕ+} (U : Configuration g l) :
     wilsonEnergy U = YM.Wilson.energy (G := g.core) U := by
@@ -53,25 +43,8 @@ theorem law_eq (l : ℕ+) (β : ℝ) :
   simp only [wilsonLaw, energy_eq]
   rfl
 
-variable (C : YM.Family g.core)
-theorem moment_eq (N p : ℕ) {n : ℕ} (v : Fin n → C.book.Token)
-    (x : Fin n → YM.Lattice.Site (C.side N p)) :
-    (wilsonFamily C).finiteMoment N p v x = C.numeric N p v x := by
-  unfold WilsonFamily.finiteMoment
-  change (∫ U, _ ∂wilsonLaw g _ _ g.core.probHaar) = _
-  rw [law_eq, C.num]
-  rfl
-
-theorem smear_eq (N p : ℕ) {n : ℕ} (v : Fin n → C.book.Token) (t : YM.Test n) :
-    (wilsonFamily C).smear N p v t = YM.Extraction.Order.smears C N p v t := by
-  simp only [WilsonFamily.smear, YM.Extraction.Order.smears, moment_eq]
-  rfl
-
-theorem fromWilson {S : YM.Table C.book} {s : YM.Extraction.Sequence}
-    (h : (YM.Extraction.Order.mk .full s).Ordered C S) :
-    (wilsonFamily C).Converges s (fun v x => S.read x v) := by
-  intro n v t
-  simp_rw [smear_eq]
-  exact h.reads n v t
+-- PORT (unified-field-lean, 2026-12-24): the source's `moment_eq`, `smear_eq` and `fromWilson` are cut here: they are
+-- statements about `wilsonFamily`. (With the 33 modules copied in, `smear_eq`'s closing `rfl` did not finish in ten minutes at
+-- this pin with ym_gap's `maxHeartbeats 0`, and timed out at this library's 200000.) Source lines 48 to 67.
 
 end YangMills

@@ -123,12 +123,11 @@ theorem qExpansion_coeff_two_thetaSeries_of_even_unimodular_rootless  -- PORT: d
         have hh : (0 : ℝ) < (1 : ℝ) := zero_lt_one_real
         have hΓ : (1 : ℝ) ∈ (Γ(1) : Subgroup (GL (Fin 2) ℝ)).strictPeriods :=
           one_mem_strictPeriods_Gamma1
-        have h0 : cuspFunction (1 : ℝ) Delta 0 = (0 : ℂ) :=
-          CuspFormClass.cuspFunction_apply_zero (f := Delta) (h := (1 : ℝ)) hh hΓ
-        have hval : UpperHalfPlane.valueAtInfty (Delta : ℍ → ℂ) = (0 : ℂ) :=
-          (ModularFormClass.cuspFunction_apply_zero (f := Delta) (h := (1 : ℝ)) hh hΓ).symm.trans h0
-        have : (qExpansion (1 : ℝ) Delta).coeff 0 = (0 : ℂ) := by
-          simp [ModularFormClass.qExpansion_coeff_zero (f := Delta) (h := (1 : ℝ)) hh hΓ, hval]
+        -- PORT: `ModularFormClass.cuspFunction_apply_zero` / `ModularFormClass.qExpansion_coeff_zero` are gone from
+        -- PORT: Mathlib 0df444a; the cusp-form lemma `CuspFormClass.qExpansion_coeff_zero` gives the constant term at
+        -- PORT: once, so the two steps through `cuspFunction` and `valueAtInfty` (`h0`, `hval`) are dropped
+        have : (qExpansion (1 : ℝ) Delta).coeff 0 = (0 : ℂ) :=  -- PORT: was `by simp [..., hval]`
+          CuspFormClass.qExpansion_coeff_zero (f := Delta) (h := (1 : ℝ)) hh hΓ  -- PORT: as above
         simpa [DeltaMF] using this
       have hsub : qExpansion 1 ext = qExpansion 1 E4cubed - qExpansion 1 ((720 : ℂ) • DeltaMF) := by
         simpa [ext, extremalWeight12, E4cubed, DeltaMF] using

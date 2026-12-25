@@ -1,6 +1,7 @@
 -- PORT: from the math.inc Sphere-Packing-Lean corpus, from the lean_clean thesis copy (Lean v4.31), `intake/raw/thesis_rh/lean_clean/ClassicalRH/Vendored/SpherePacking/Dim24/MagicFunction/F/Sign/Aux.lean`
 -- (Lean v4.31 there, v4.33.1 / Mathlib 0df444a here). Tom, 2026-12-24: "Move the dimension 24 proof in too".
 -- PORT: every `-- PORT:` line below marks a change from that file; nothing else differs.
+-- PORT: file renamed from `Aux.lean`: `Aux` is a reserved module name at Lean 4.33
 -- PORT: `module` dropped (the tree's Vendor files are not on the module system)
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.F.Defs  -- PORT: was `public import SpherePacking.Dim24.MagicFunction.F.Defs`
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Inequalities.Defs  -- PORT: was `public import SpherePacking.Dim24.Inequalities.Defs`

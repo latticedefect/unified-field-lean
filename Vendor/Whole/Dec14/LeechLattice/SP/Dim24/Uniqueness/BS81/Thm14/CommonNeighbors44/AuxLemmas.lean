@@ -1,6 +1,7 @@
 -- PORT: from the math.inc Sphere-Packing-Lean corpus, from the lean_clean thesis copy (Lean v4.31), `intake/raw/thesis_rh/lean_clean/ClassicalRH/Vendored/SpherePacking/Dim24/Uniqueness/BS81/Thm14/CommonNeighbors44/Aux.lean`
 -- (Lean v4.31 there, v4.33.1 / Mathlib 0df444a here). Tom, 2026-12-24: "Move the dimension 24 proof in too".
 -- PORT: every `-- PORT:` line below marks a change from that file; nothing else differs.
+-- PORT: file renamed from `Aux.lean`: `Aux` is a reserved module name at Lean 4.33
 -- PORT: `module` dropped (the tree's Vendor files are not on the module system)
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.Thm14.CommonNeighbors44.IndPoly  -- PORT: was `public import SpherePacking.Dim24.Uniqueness.BS81.Thm14.CommonNeighbors44.IndPoly`
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.Uniqueness.BS81.EqCase24Support  -- PORT: was `import SpherePacking.Dim24.Uniqueness.BS81.EqCase24Support`
@@ -80,13 +81,13 @@ lemma finsetAvg_indPolyTerm_eq_sphereAvg {C : Set ℝ²⁴} (h : EqCase24Pkg C) 
       finsetAvg h.code.finite.toFinset (indPolyTerm u v i j) =
         (indPolyCoeff i * indPolyCoeff j) *
           finsetAvg h.code.finite.toFinset (indPolyMon u v i j) := by
-    simpa [indPolyTerm] using
+    simpa [indPolyTerm] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (AdditionTheorem.Bridge24.finsetAvg_smul (C := h.code.finite.toFinset)
         (a := (indPolyCoeff i * indPolyCoeff j)) (f := indPolyMon u v i j))
   have hsphere :
       sphereAvg24 (indPolyTerm u v i j) =
         (indPolyCoeff i * indPolyCoeff j) * sphereAvg24 (indPolyMon u v i j) := by
-    simpa [indPolyTerm] using
+    simpa [indPolyTerm] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       (sphereAvg24_smul (a := (indPolyCoeff i * indPolyCoeff j)) (f := indPolyMon u v i j))
   calc
     finsetAvg h.code.finite.toFinset (indPolyTerm u v i j) =

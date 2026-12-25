@@ -5,15 +5,18 @@ each once its imports among the list are built.
 Reads the module list that `scripts/sp_dim8_move.py` prints (stdin), builds each through `scripts/lean_queue.sh` (pool "v",
 one compile at a time, so the machine is not run out of memory), skips a module whose imports among the list failed or
 were skipped, and prints one line per module: `ok`, `FAIL` (with the first error lines) or `skip` (with the failed import).
-Nothing is written to disk but the build outputs in .lake/build.
+Nothing is written to disk but the build outputs in .lake/build, except with --fix: a module that fails with
+`Type mismatch: After simplification` is then given to `scripts/sp_simpa_fix.py` (which edits it in place, `using` ->
+`using!`, each line marked `-- PORT:`) and built once more.
 
-Usage: python3 scripts/sp_dim8_move.py | python3 scripts/sp_dim8_build.py [--from MODULE]
+Usage: python3 scripts/sp_dim8_move.py | python3 scripts/sp_dim8_build.py [--from MODULE] [--fix]
 """
 import os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 mods = [l.strip() for l in sys.stdin if l.strip() and not l.startswith("#")]
 start = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else None
+FIX = "--fix" in sys.argv
 mset = set(mods)
 
 
@@ -40,15 +43,25 @@ running = {}
 import time, tempfile
 while todo or running:
     for m in list(running):
-        r, fh = running[m]
+        r, fh, stage = running[m]
         if r.poll() is not None:
             fh.seek(0)
             out = fh.read().decode(errors="replace")
             fh.close()
             del running[m]
+            if stage == "fix":  # the fixer has edited the file: build it once more
+                print(f"{num[m]:3} fix  {m}: {out.strip().split(': ', 1)[-1]}", flush=True)
+                fh = tempfile.TemporaryFile()
+                running[m] = (subprocess.Popen(["sh", "scripts/lean_queue.sh", m], cwd=ROOT, stdout=fh,
+                                               stderr=subprocess.STDOUT), fh, "rebuild")
+                continue
             if r.returncode == 0 and "error:" not in out:
                 done.add(m)
                 print(f"{num[m]:3} ok   {m}", flush=True)
+            elif FIX and stage == "build" and "After simplification" in out:
+                fh = tempfile.TemporaryFile()
+                running[m] = (subprocess.Popen([sys.executable, "scripts/sp_simpa_fix.py", m.replace(".", "/") + ".lean"],
+                                               cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT), fh, "fix")
             else:
                 bad[m] = "fail"
                 print(f"{num[m]:3} FAIL {m}", flush=True)
@@ -67,7 +80,7 @@ while todo or running:
             todo.remove(m)
             fh = tempfile.TemporaryFile()  # the build's output, unnamed and gone when closed
             running[m] = (subprocess.Popen(["sh", "scripts/lean_queue.sh", m], cwd=ROOT, stdout=fh,
-                                           stderr=subprocess.STDOUT), fh)
+                                           stderr=subprocess.STDOUT), fh, "build")
     time.sleep(2)
 print(f"# done: {sum(1 for v in bad.values() if v == 'fail')} failed, {sum(1 for v in bad.values() if v == 'skip')} skipped, "
       f"{len(done)} built", flush=True)

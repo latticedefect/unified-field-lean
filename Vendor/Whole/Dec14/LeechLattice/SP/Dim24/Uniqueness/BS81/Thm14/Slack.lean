@@ -161,7 +161,7 @@ theorem isGegenbauerDesign24_of_sharp_expansion  -- PORT: dropped `public`
     exact Finset.mem_range.mpr (Nat.succ_pos _)
   have hsum_erase0 : (s.erase 0).sum g = 0 := by
     have hs_eq : s.sum g = g 0 := by
-      exact Eq.symm (CancelDenoms.derive_trans hG0 hsharp')
+      exact Eq.symm (Mathlib.Tactic.CancelDenoms.derive_trans hG0 hsharp')  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
     have hsplit : g 0 + (s.erase 0).sum g = s.sum g :=
       Finset.add_sum_erase (s := s) (f := g) (a := (0 : ℕ)) hs0
     have hcancel : g 0 + (s.erase 0).sum g = g 0 := by

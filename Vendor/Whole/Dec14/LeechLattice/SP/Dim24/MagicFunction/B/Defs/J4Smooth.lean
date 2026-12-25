@@ -54,7 +54,7 @@ lemma continuous_ψT'_z₄' : Continuous fun t : ℝ => ψT' (z₄' t) := by
   simp [ψT', im_z₄'_pos]
 
 lemma continuous_coeff : Continuous coeff := by
-  simpa [coeff] using (continuous_const.mul continuous_z₄')
+  simpa [coeff] using! (continuous_const.mul continuous_z₄')  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma exists_bound_norm_ψT'_z₄' :
     ∃ M, ∀ t ∈ (Ι (0 : ℝ) 1), ‖ψT' (z₄' t)‖ ≤ M := by
@@ -65,7 +65,7 @@ lemma exists_bound_norm_ψT'_z₄' :
 /-- The contour-integral term `J₄'` is smooth on `ℝ`. -/
 theorem contDiff_J₄' : ContDiff ℝ (⊤ : ℕ∞) RealIntegrals.J₄' := by  -- PORT: dropped `public`
   have hhf : Continuous hf := by
-    simpa [hf] using (continuous_const.mul continuous_ψT'_z₄')
+    simpa [hf] using! (continuous_const.mul continuous_ψT'_z₄')  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hexists : ∃ M, ∀ t ∈ (Ι (0 : ℝ) 1), ‖hf t‖ ≤ M := by
     simpa [hf] using exists_bound_norm_ψT'_z₄'
   refine
@@ -82,7 +82,7 @@ theorem decay_J₄' :  -- PORT: dropped `public`
     ∀ (k n : ℕ), ∃ C, ∀ x : ℝ, 0 ≤ x →
       ‖x‖ ^ k * ‖iteratedFDeriv ℝ n RealIntegrals.J₄' x‖ ≤ C := by
   have hhf : Continuous hf := by
-    simpa [hf] using (continuous_const.mul continuous_ψT'_z₄')
+    simpa [hf] using! (continuous_const.mul continuous_ψT'_z₄')  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hexists : ∃ M, ∀ t ∈ (Ι (0 : ℝ) 1), ‖hf t‖ ≤ M := by
     simpa [hf] using exists_bound_norm_ψT'_z₄'
   refine

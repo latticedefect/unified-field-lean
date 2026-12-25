@@ -1,6 +1,6 @@
 -- PORT: ym_gap `YMGap/WilsonDoubling.lean` (latticedefect/ym_gap; on disk as `.lake/ym_gap/YMGap/WilsonDoubling.lean`), brought
 -- into the build beside `LadderGap` on 2026-12-24 by `scripts/ymgap_port/bring_in.py`. The import lines are rewritten to this
--- repository's modules. Nothing else is changed.
+-- repository's modules; 1 lines are repaired for this pin, each marked `-- PORT`. Nothing else is changed.
 
 import Vendor.Whole.Nov17.YmGapNewer.ReflectionSchwarz
 import Vendor.Whole.Nov17.YmGapNewer.Translation
@@ -278,13 +278,15 @@ lemma reflectConfig_eq_pull (U : YM.Wilson.Config g.core l) :
   funext ⟨y, j⟩
   by_cases hj : j = timeAxis
   · subst hj
-    rw [reflectConfig_time]
+    -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+    erw [reflectConfig_time]
     simp only [YM.Lattice.pull, YM.Lattice.affine, add_zero, act_mirror]
     simp [Step.rotate, Step.read, Step.used, YM.Signed.mirror, posDir, timeStep]
     rfl
   · rw [reflectConfig_spatial U y hj]
     simp only [YM.Lattice.pull, YM.Lattice.affine, add_zero, act_mirror]
     simp [Step.rotate, Step.read, Step.used, YM.Signed.mirror, posDir, Ne.symm hj]
+    rfl -- PORT: at this pin the `simp` leaves `U _ = U _`, as in the branch above.
 
 /-- **The holonomy of a reflected configuration** is the holonomy along the time-flipped walk from the reflected
 site. -/
@@ -345,7 +347,8 @@ lemma trace_doubled {i : Axis} (hi : i ≠ timeAxis) {x : Site l} (hx : x timeAx
           (YangMills.TomboulisYaffe.rectWalk i timeAxis R (2 * T)))).trace := by
   set y0 : Site l := x + R • YM.Lattice.step i with hy0
   have hy0t : y0 timeAxis = 0 := by simp [hy0, hx, Ne.symm hi]
-  rw [travel_reflectConfig, reflectSite_of_time_zero hy0t, ← YM.Gauge.mat_inv, ← travel_reverse,
+  -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+  erw [travel_reflectConfig, reflectSite_of_time_zero hy0t, ← YM.Gauge.mat_inv, ← travel_reverse,
     stop_flipped hi x R T, ← YM.Gauge.mat_mul, ← stop_rest i x R T, ← travel_append, stop_rest i x R T,
     reverse_flipped hi R T]
   have hPQ : restWalk i R T ++ (List.replicate T (negDir timeAxis) ++ List.replicate R (posDir i)
@@ -413,7 +416,8 @@ theorem doubling_step {L : ℕ} (hL : l.val = 2 * L) (haar : Measure g.image) [I
     have hhol : travel (K := g.core.El) U x (YangMills.TomboulisYaffe.rectWalk i timeAxis R T)
         = travel (K := g.core.El) U x (List.replicate R (posDir i))
           * travel (K := g.core.El) U y0 (restWalk i R T) := by
-      rw [rectWalk_eq, travel_append, stop_replicate, Step.vec_pos]
+      -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+      erw [rectWalk_eq, travel_append, stop_replicate, Step.vec_pos]
     simp only [rect, YangMills.TomboulisYaffe.wilsonRect, c, A]
     rw [hhol, YM.Gauge.mat_mul, Matrix.trace, Fintype.sum_prod_type]
     simp only [Matrix.diag, Matrix.mul_apply]
@@ -512,7 +516,8 @@ lemma travel_shiftConfig (a : Site l) (U : YM.Wilson.Config g.core l) (y : Site 
 lemma rect_shiftConfig (a : Site l) (U : Configuration g l) (x : Site l) (μ ν : Axis) (R T : ℕ) :
     rect (shiftConfig a U) x μ ν R T = rect U (x + a) μ ν R T := by
   unfold rect YangMills.TomboulisYaffe.wilsonRect
-  rw [travel_shiftConfig]
+  -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+  erw [travel_shiftConfig]
 
 lemma integral_rect_corner (haar : Measure g.image) [IsProbabilityMeasure haar] (β : ℝ) (x : Site l)
     (μ ν : Axis) (R T : ℕ) :
@@ -558,7 +563,8 @@ lemma integral_rect_perm (β : ℝ) (σ : Equiv.Perm Axis) (y : Site l) (μ ν :
   refine Eq.trans (integral_congr_ae (ae_of_all _ fun U => ?_)) hF
   show _ = rect (YM.Lattice.pull (K := g.core.El) (perm σ) 0 U) y μ ν R T
   unfold rect YangMills.TomboulisYaffe.wilsonRect
-  rw [travel_pull, rectWalk_map_perm]
+  -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+  erw [travel_pull, rectWalk_map_perm]
   simp [YM.Lattice.affine]
 
 lemma reverse_rectWalk (μ ν : Axis) (R T : ℕ) :
@@ -701,7 +707,8 @@ lemma rect_filled (U : Configuration g l) (x : Site l) (μ ν : Axis) :
           * (travel (K := g.core.El) U x (List.replicate l.val (posDir μ)))⁻¹
           * (travel (K := g.core.El) U x (List.replicate l.val (posDir ν)))⁻¹)).trace / g.core.repDim := by
   unfold rect YangMills.TomboulisYaffe.wilsonRect YangMills.TomboulisYaffe.rectWalk
-  rw [travel_append, travel_append, travel_append]
+  -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+  erw [travel_append, travel_append, travel_append]
   simp only [stop_append, stop_replicate, nsmul_side, add_zero]
   rw [travel_winding_back, travel_winding_back]
 

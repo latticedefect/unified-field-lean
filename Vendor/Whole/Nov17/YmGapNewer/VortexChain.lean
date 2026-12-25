@@ -163,7 +163,8 @@ lemma twistCost_pull_sheet {ω : ℂ} (hω : ‖ω‖ = 1) (i : Axis) (k : ℤ) 
     twistCost ω (k • sheet i b a)
         (YM.Lattice.pull (K := g.core.El) (perm (Equiv.swap i timeAxis)) (0 : Site l) U)
       = twistCost ω ((-k) • sheet i a b) U := by
-  rw [twistCost_eq, twistCost_eq]
+  -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+  erw [twistCost_eq, twistCost_eq]
   refine Fintype.sum_equiv ((YM.Signed.actEquiv (perm (Equiv.swap i timeAxis))).toEquiv.prodCongr
     (Equiv.refl _)) _ _ fun p => ?_
   obtain ⟨y, d⟩ := p
@@ -181,7 +182,8 @@ lemma twistCost_pull_sheet {ω : ℂ} (hω : ‖ω‖ = 1) (i : Axis) (k : ℤ) 
     have hW : wilsonLoop (g := g)
         (YM.Lattice.pull (K := g.core.El) (perm (Equiv.swap i timeAxis)) (0 : Site l) U) (square y d.val.1 d.val.2)
         = conj (wilsonLoop (g := g) U (square ((perm (Equiv.swap i timeAxis)).act y) d.val.1 d.val.2)) := by
-      rw [hd1, hd2, wilsonLoop_square, plaquette_pull, Equiv.swap_apply_left, Equiv.swap_apply_right,
+      -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+      erw [hd1, hd2, wilsonLoop_square, plaquette_pull, Equiv.swap_apply_left, Equiv.swap_apply_right,
         ← wilsonLoop_square, wilsonLoop_square_flip]
     have hs : sheet i b a (y, d) = sheet i a b ((perm (Equiv.swap i timeAxis)).act y, d) := by
       simp only [sheet, hd, true_and, hyi, hyt]
@@ -252,7 +254,8 @@ theorem vortexLoop_symm (β : ℝ) {z : g.image} {ω : ℂ} (hz : IsScalar z ω)
         ∘ YM.Lattice.pull (K := g.core.El) (perm (Equiv.swap i timeAxis)) (0 : Site l)) U
       = electricObs β ω q (sheet i a b) (-m) U * conj (rect U 0 i timeAxis T R) := fun U => by
     simp only [Function.comp_apply]
-    rw [electricObs_pull_sheet hω hω0 hωq β i, rect_pull, YM.Signed.act_zero, Equiv.swap_apply_left,
+    -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+    erw [electricObs_pull_sheet hω hω0 hωq β i, rect_pull, YM.Signed.act_zero, Equiv.swap_apply_left,
       Equiv.swap_apply_right, rect_reverse]
   have hmain : ∫ U, electricObs β ω q (sheet i b a) m U * rect U 0 i timeAxis R T ∂wilsonLaw g l β (coreHaar g)
       = ∫ U, electricObs β ω q (sheet i a b) (-m) U * conj (rect U 0 i timeAxis T R)

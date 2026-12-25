@@ -143,7 +143,7 @@ lemma thetaSeries_is_MDifferentiable [DiscreteTopology L] [IsZLattice ℝ L] :
   have hWithin :
       DifferentiableWithinAt ℂ (thetaSeries L) {w : ℂ | 0 < w.im} z := by
     -- `thetaSeries` is definitional the tsum.
-    simpa [thetaSeries] using (hAt.differentiableWithinAt)
+    simpa [thetaSeries] using! (hAt.differentiableWithinAt)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   -- Convert from `thetaSeries` to `thetaSeriesUHP ∘ ofComplex` on `{im>0}`.
   have hEq :
       ∀ w ∈ {w : ℂ | 0 < w.im},
@@ -215,7 +215,7 @@ theorem thetaSeries_is_modularForm_weight12 [DiscreteTopology L] [IsZLattice ℝ
       slashaction_generators_SL2Z θ 12 hS hT
     have θ_slash_eq (A' : SL(2, ℤ)) :
         θ ∣[(12 : ℤ)] (Matrix.SpecialLinearGroup.mapGL ℝ A') = θ := by
-      simpa [ModularForm.SL_slash] using θ_SL2Z_invariant A'
+      simpa [ModularForm.SL_slash] using! θ_SL2Z_invariant A'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     rw [θ_slash_eq A']
     exact hθbdd
   let θMF : ModularForm (CongruenceSubgroup.Gamma 1) (12 : ℤ) :=

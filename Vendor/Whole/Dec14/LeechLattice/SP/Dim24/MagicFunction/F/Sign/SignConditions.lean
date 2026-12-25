@@ -2,7 +2,7 @@
 -- (Lean v4.31 there, v4.33.1 / Mathlib 0df444a here). Tom, 2026-12-24: "Move the dimension 24 proof in too".
 -- PORT: every `-- PORT:` line below marks a change from that file; nothing else differs.
 -- PORT: `module` dropped (the tree's Vendor files are not on the module system)
-import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.F.Sign.Aux  -- PORT: was `public import SpherePacking.Dim24.MagicFunction.F.Sign.Aux`
+import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.F.Sign.AuxLemmas  -- PORT: was `public import SpherePacking.Dim24.MagicFunction.F.Sign.Aux`  -- PORT: file renamed (`Aux` is a reserved module name at Lean 4.33)
 
 namespace SPPort  -- PORT: every name of this file is under `SPPort` (no clash with OpenAI's sphere-packing file or the tree)
 

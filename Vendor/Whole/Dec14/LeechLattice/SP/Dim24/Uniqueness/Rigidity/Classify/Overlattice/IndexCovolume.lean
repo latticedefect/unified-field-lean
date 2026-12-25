@@ -57,7 +57,7 @@ theorem relIndex_preimageOverlattice_eq_card (L : Submodule ℤ ℝ²⁴)
   let inclAdd : DualLattice L →+ ℝ²⁴ := incl.toAddMonoidHom
   have hmap_incl :
       (P.map incl).toAddSubgroup = AddSubgroup.map inclAdd P.toAddSubgroup := by
-    simpa [inclAdd] using (Submodule.map_toAddSubgroup (f := incl) (p := P))
+    simpa [inclAdd] using! (Submodule.map_toAddSubgroup (f := incl) (p := P))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hcomap_incl :
       AddSubgroup.comap inclAdd L.toAddSubgroup = (latticeInDual L).toAddSubgroup := by
     ext x
@@ -67,7 +67,7 @@ theorem relIndex_preimageOverlattice_eq_card (L : Submodule ℤ ℝ²⁴)
   have hmap_mkQ : AddSubgroup.map mkQAdd P.toAddSubgroup = H.toAddSubgroup := by
     have hm : Submodule.map mkQ P = H := by
       simp [P, mkQ, map_mkQ_preimageSubmodule]
-    simpa [Submodule.map_toAddSubgroup, mkQAdd, mkQ] using congrArg Submodule.toAddSubgroup hm
+    simpa [Submodule.map_toAddSubgroup, mkQAdd, mkQ] using! congrArg Submodule.toAddSubgroup hm  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hker_mkQ : mkQAdd.ker = (latticeInDual L).toAddSubgroup := by
     ext x
     simp [mkQAdd, mkQ]
@@ -142,7 +142,7 @@ theorem covolume_eq_one_of_covolume_eq_numReps_and_subgroup_card  -- PORT: dropp
     have ha' : ∀ b : G, discPair (L := S.lattice) a b = 0 := by
       intro b
       simpa [pair, pairLin] using ha b
-    simpa using (Uniqueness.RigidityClassify.discPair_eq_zero_forall_iff (L := S.lattice) a).1 ha'
+    simpa using! (Uniqueness.RigidityClassify.discPair_eq_zero_forall_iff (L := S.lattice) a).1 ha'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hIso :
       ∀ a ∈ H.toAddSubgroup, ∀ b ∈ H.toAddSubgroup, pair a b = 0 := by
     intro a ha b hb

@@ -45,8 +45,9 @@ local instance (k : ℕ) : CompleteSpace (Pk k) :=
 lemma harmApproxPk_mem_Harm (k : ℕ) (y : ℝ²⁴) (hy : ‖y‖ = (1 : ℝ)) :  -- PORT: dropped `public`
     harmApproxPk k y ∈ (Harmonic.Harm k) := by
   refine (Harmonic.mem_Harm_iff (k := k) (p := harmApproxPk k y)).2 ?_
-  ext d
-  simp [Harmonic.laplacianPk, harmApproxPk, laplacian_harmApprox_eq_zero (k := k) (y := y) hy]
+  apply Subtype.ext  -- PORT: `simp` no longer unfolds `laplacianPk` through `codRestrict` (v4.33.1); was `ext d; simp [...]`
+  change PSD.Harmonic.laplacian (harmApprox k y) = 0  -- PORT: as above
+  exact laplacian_harmApprox_eq_zero (k := k) (y := y) hy  -- PORT: as above
 
 /-- `harmApprox` packaged as an element of the harmonic subspace (under `‖y‖=1`). -/
 noncomputable def harmApproxHarm (k : ℕ) (y : ℝ²⁴) (hy : ‖y‖ = (1 : ℝ)) :  -- PORT: dropped `@[expose]`, dropped `public`
@@ -204,7 +205,7 @@ lemma mulR2Pk_val (k : ℕ) (p : Pk k) :
     simpa [mul_assoc] using
       (Finset.sum_mul (s := (univ : Finset Var)) (f := fun i => (X i : Poly) ^ (2 : ℕ)) (a := p.1))
   -- Conclude by rewriting `r2`.
-  simpa [R2Laplacian.r2] using hdist.symm
+  simpa [R2Laplacian.r2] using! hdist.symm  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma ZscaledPk_sub_harmApproxPk_eq_mulR2_succ_succ (m : ℕ) (y : ℝ²⁴) :
     (PSD.ZonalKernel.ZscaledPk (m + 2) y : Pk (m + 2)) - harmApproxPk (m + 2) y =

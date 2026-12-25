@@ -314,7 +314,7 @@ lemma norm_Φ₂'_vadd_it_le (u a : ℝ) (ha : |a + 1| ≤ 1) :
                 (4 * K) * (t' ^ (2 : ℕ) + t' + 1) *
                   (Real.exp (4 * Real.pi * t') * Real.exp (-Real.pi * u * t')) := by
             simp [mul_assoc]
-          exact Eq.symm (CancelDenoms.derive_trans (id (Eq.symm hExp)) (id (Eq.symm this)))
+          exact Eq.symm (Mathlib.Tactic.CancelDenoms.derive_trans (id (Eq.symm hExp)) (id (Eq.symm this)))  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
 
 lemma norm_Φ₄'_vadd_it_le (u a : ℝ) (ha : |a - 1| ≤ 1) :
     ∃ C : ℝ, 0 < C ∧ ∀ᶠ t' : ℝ in atTop,
@@ -385,7 +385,7 @@ lemma norm_Φ₄'_vadd_it_le (u a : ℝ) (ha : |a - 1| ≤ 1) :
                 (4 * K) * (t' ^ (2 : ℕ) + t' + 1) *
                   (Real.exp (4 * Real.pi * t') * Real.exp (-Real.pi * u * t')) := by
             simp [mul_assoc]
-          exact Eq.symm (CancelDenoms.derive_trans (id (Eq.symm hExp)) (id (Eq.symm this)))
+          exact Eq.symm (Mathlib.Tactic.CancelDenoms.derive_trans (id (Eq.symm hExp)) (id (Eq.symm this)))  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
 
 /-!
 ### Deformation prerequisites (`u > 4`)
@@ -702,7 +702,7 @@ lemma tendsto_top_edge_I₂' (u : ℝ) (hu : 4 < u) :
                   C0 * (m ^ (2 : ℕ) + m + 1) *
                     (Real.exp (4 * Real.pi * m) * Real.exp (-Real.pi * u * m)) := by
               simp [mul_assoc]
-            exact Eq.symm (CancelDenoms.derive_trans (id (Eq.symm hExp)) (id (Eq.symm this)))
+            exact Eq.symm (Mathlib.Tactic.CancelDenoms.derive_trans (id (Eq.symm hExp)) (id (Eq.symm this)))  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
   -- Convert to a norm estimate on the interval integral.
   have hle :
       ∀ᶠ m : ℝ in atTop,
@@ -806,7 +806,7 @@ lemma tendsto_top_edge_I₄' (u : ℝ) (hu : 4 < u) :
                   C0 * (m ^ (2 : ℕ) + m + 1) *
                     (Real.exp (4 * Real.pi * m) * Real.exp (-Real.pi * u * m)) := by
               simp [mul_assoc]
-            exact Eq.symm (CancelDenoms.derive_trans (id (Eq.symm hExp)) (id (Eq.symm this)))
+            exact Eq.symm (Mathlib.Tactic.CancelDenoms.derive_trans (id (Eq.symm hExp)) (id (Eq.symm this)))  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
   have hle :
       ∀ᶠ m : ℝ in atTop,
         ‖∫ x in (1 : ℝ)..0, Φ₄' u ((x : ℂ) + (m : ℂ) * Complex.I)‖ ≤

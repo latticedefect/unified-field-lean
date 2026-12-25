@@ -74,7 +74,7 @@ open Real RH.D16Rung
 section Degree
 
 /-- `k` boosts by `c` are the boost by `cᵏ`. -/
-theorem boostU_iterate {V : Type*} [AddCommGroup V] [Module ℚ V] {c : ℚ} (hc : c ≠ 0) (k : ℕ) (X : V × ℚ × ℚ) :
+theorem boostU_iterate {V : Type*} [AddCommGroup V] [Module ℚ V] (c : ℚ) (k : ℕ) (X : V × ℚ × ℚ) :
     (boostU c)^[k] X = boostU (c ^ k) X := by
   induction k with
   | zero =>
@@ -145,7 +145,7 @@ variable {A B : ℤ}
 theorem canon_pair_zsmul (hd : negCubicDiscr A B ≠ 0) (n : ℤ) (P Q : ShortWeierstrassPoint A B) :
     pair (n • P) (n • Q) = (n : ℝ) ^ 2 * pair P Q := by
   simp only [pair, polar]
-  rw [← smul_add, canon_zsmul hd, canon_zsmul hd, canon_zsmul hd]
+  rw [← zsmul_add, canon_zsmul hd, canon_zsmul hd, canon_zsmul hd]
   ring
 
 /-- **Multiplication by `p` is the rung `q = p²` of the step.** `ĥ(pP) = p² ĥ(P) = exp(2 log p) ĥ(P)` and
@@ -327,15 +327,15 @@ theorem curve_endo_graphPositive {F : Type*} [Field F] (k : Type*) [Field k] [Al
       α + σ = t • AddMonoidHom.id _ ∧
       ∀ H : (W.baseChange k).toAffine.Point → ℝ, (∀ P Q, H (P + Q) + H (P - Q) = 2 * H P + 2 * H Q) →
         (∀ P, 0 ≤ H P) → (∀ P, H (α P) = n * H P) → (∃ P, 0 < H P) →
-        (t : ℝ) ^ 2 ≤ 4 * n ∧ RH.BsdRank.GraphPositive ((t : ℝ) / Real.sqrt (n.toNat : ℝ)) := by
+        (t : ℝ) ^ 2 ≤ 4 * n ∧ RH.BsdRank.GraphPositive ((t : ℝ) / Real.sqrt (n : ℝ)) := by
   obtain ⟨σ, hσ, t, n, hn, hd, htr⟩ := WeierstrassCurve.exists_mem_rationalHomSet_isDualPair_and_add_eq_smul_id k W hα hα0
   refine ⟨σ, hσ, t, n, hn, hd, htr, fun H hH hpos h ⟨P, hP⟩ => ?_⟩
   have hnn : ((n.toNat : ℕ) : ℤ) = n := Int.toNat_of_nonneg hn.le
   have hd' : AddMonoidHom.IsDualPair α σ ((n.toNat : ℕ) : ℤ) := by rw [hnn]; exact hd
   have h' : ∀ P, H (α P) = (((n.toNat : ℕ) : ℤ) : ℝ) * H P := by rw [hnn]; exact h
   have := endo_graphPositive hH hpos (by omega) hd' htr h' hP
-  rw [hnn] at this
-  push_cast at this
+  have hcast : ((n.toNat : ℕ) : ℝ) = (n : ℝ) := by exact_mod_cast hnn
+  rw [hcast] at this
   exact this
 
 end Isogeny

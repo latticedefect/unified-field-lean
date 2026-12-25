@@ -419,7 +419,7 @@ lemma psiS_num_it_eq_rseries_psiSnumCoeffFun (t : ℝ) (ht : 1 ≤ t) :  -- PORT
         rseries term3 t = (2 : ℂ) * (rseries H2CoeffFun t) ^ 7 := by
       have hsmul : rseries term3 t = (2 : ℂ) * rseries C t := by
         simpa [term3, C] using (rseries_smulFun (t := t) (c := 2) (a := C))
-      exact Eq.symm (CancelDenoms.derive_trans (hpowH2 7) (id (Eq.symm hsmul)))
+      exact Eq.symm (Mathlib.Tactic.CancelDenoms.derive_trans (hpowH2 7) (id (Eq.symm hsmul)))  -- PORT: `CancelDenoms.derive_trans` -> `Mathlib.Tactic.CancelDenoms.derive_trans` (inside `SPPort` the short name does not resolve)
     -- Put the pieces together.
     have hsum :
         rseries psiSnumCoeffFun t = -((rseries term1 t + rseries term2 t) + rseries term3 t) := by

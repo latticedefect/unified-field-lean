@@ -27,6 +27,7 @@ import Vendor.Whole.Dec24.PrimeLayer.SeamSign
 #print axioms RH.PrimeLayer.roots_sq
 #print axioms RH.PrimeLayer.norm_log_cubic
 #print axioms RH.PrimeLayer.norm_wave_term_sub
+#print axioms RH.PrimeLayer.norm_waveDeep_sub_le
 #print axioms RH.PrimeLayer.waveDeep_re_le
 #print axioms RH.PrimeLayer.waveDeep_tendsto_atBot
 #print axioms RH.PrimeLayer.norm_exp_waveDeep_tendsto

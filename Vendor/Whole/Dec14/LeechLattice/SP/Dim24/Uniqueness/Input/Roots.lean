@@ -19,7 +19,7 @@ import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.A.LaplaceZerosTail
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.B.Defs.Eigenfunction  -- PORT: was `import SpherePacking.Dim24.MagicFunction.B.Defs.Eigenfunction`
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.B.SpecialValues.Basic  -- PORT: was `import SpherePacking.Dim24.MagicFunction.B.SpecialValues.Basic`
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.B.SpecialValues.Derivatives.CuspAtInfinity  -- PORT: was `import SpherePacking.Dim24.MagicFunction.B.SpecialValues.Derivatives.CuspAtInfinity`
-import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.F.Sign.Aux  -- PORT: was `import SpherePacking.Dim24.MagicFunction.F.Sign.Aux`
+import Vendor.Whole.Dec14.LeechLattice.SP.Dim24.MagicFunction.F.Sign.AuxLemmas  -- PORT: was `import SpherePacking.Dim24.MagicFunction.F.Sign.Aux`  -- PORT: file renamed (`Aux` is a reserved module name at Lean 4.33)
 import Vendor.Whole.Dec14.LeechLattice.SP.Integration.Measure  -- PORT: was `import SpherePacking.Integration.Measure`
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics

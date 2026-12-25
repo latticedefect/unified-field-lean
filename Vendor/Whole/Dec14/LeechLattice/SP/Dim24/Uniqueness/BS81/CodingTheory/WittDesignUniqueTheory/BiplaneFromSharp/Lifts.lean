@@ -68,7 +68,7 @@ theorem exists_pinned_lifts_of_sharp  -- PORT: dropped `public`
     intro i
     by_cases hcp0 : (c i) p = 0
     · simpa [v, hcp0] using hc_mem i
-    · simpa [v, hcp0] using hC.linear.2 (c i) u (hc_mem i) huC
+    · simpa [v, hcp0] using! hC.linear.2 (c i) u (hc_mem i) huC  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hv_p0 : ∀ i : Fin 11, v i p = 0 := by
     intro i
     by_cases hcp0 : (c i) p = 0

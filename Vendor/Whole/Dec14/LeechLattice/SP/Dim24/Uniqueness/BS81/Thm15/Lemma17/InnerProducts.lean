@@ -119,7 +119,9 @@ theorem inner_mem_set_of_shell4  -- PORT: dropped `public`
       inner_ne_three_of_distinct_shell4 (C := C) h hu hv
     have hneN3 : (⟪u, v⟫ : ℝ) ≠ (-3 : ℝ) :=
       inner_ne_neg_three_of_distinct_shell4 (C := C) h hu hv
-    interval_cases m using hm_ge_z, hm_le_z <;> grind
+    interval_cases m using hm_ge_z, hm_le_z <;>  -- PORT: `grind` fails on the cast numerals; rewrite by `hm` and `norm_num`
+      (rw [hm] at hne3 hneN3 ⊢
+       first | (norm_num at hne3; done) | (norm_num at hneN3; done) | norm_num)
 
 end
 

@@ -123,7 +123,7 @@ lemma ψI_rect_integral_eq_top_sub_vertical (u : ℝ) (hu : expU u 1 = 1) {T : �
   let γ1 : ℝ → ℂ := fun t : ℝ => (1 : ℂ) + (t : ℂ) * Complex.I
   have hγ1 : ContinuousOn γ1 ([[ (1 : ℝ), T ]]) := by
     have : Continuous γ1 := by
-      simpa [γ1] using (continuous_const.add (Complex.continuous_ofReal.mul continuous_const))
+      simpa [γ1] using! (continuous_const.add (Complex.continuous_ofReal.mul continuous_const))  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     exact this.continuousOn
   have hmap1 : MapsTo γ1 ([[ (1 : ℝ), T ]]) {z : ℂ | 0 < z.im} := by
     intro t ht
@@ -136,7 +136,7 @@ lemma ψI_rect_integral_eq_top_sub_vertical (u : ℝ) (hu : expU u 1 = 1) {T : �
   let γ0 : ℝ → ℂ := fun t : ℝ => (0 : ℂ) + (t : ℂ) * Complex.I
   have hγ0 : ContinuousOn γ0 ([[ (1 : ℝ), T ]]) := by
     have : Continuous γ0 := by
-      simpa [γ0] using (Complex.continuous_ofReal.mul continuous_const)
+      simpa [γ0] using! (Complex.continuous_ofReal.mul continuous_const)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     exact this.continuousOn
   have hmap0 : MapsTo γ0 ([[ (1 : ℝ), T ]]) {z : ℂ | 0 < z.im} := by
     assumption

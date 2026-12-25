@@ -277,7 +277,7 @@ lemma designCode_minDist_eq (S : SteinerSystem 24 8 5) :  -- PORT: dropped `publ
     have hlin : IsLinearCode (designCode S) := designCode_linear (S := S)
     have hxy' : (fun i => x i + y i) ≠ 0 := by
       intro h0
-      have hxy0 : x + y = 0 := by simpa using h0
+      have hxy0 : x + y = 0 := by simpa using! h0  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       exact hxy ((GolayBounds.binWord_add_eq_zero_iff_eq (u := x) (v := y)).1 hxy0)
     have hsum_mem : (fun i => x i + y i) ∈ designCode S := hlin.2 x y hx hy
     have hdist_ge : 8 ≤ hammingDist x y := by

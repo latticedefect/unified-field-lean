@@ -1413,6 +1413,180 @@ theorem coxStar_walls (v : Fin 10 → ℚ) :
       rw [List.map_cons, List.prod_cons, hmul, ← Matrix.mulVec_mulVec, starRefl_walls, ih, List.foldr_cons]
   exact key _
 
+/-! ## 7. Eight, nine and ten walls: the record's `coxE8`, a shear of the plane, and Lehmer
+
+The eight walls of `E₈` in the star turn with order 30: on their coordinates the product of their reflections is the
+record's `coxE8`, whose characteristic polynomial is the 30th cyclotomic polynomial. With the ninth wall (`e − θ`) thirty
+turns are a shear of the plane, `shearE cartanQ` along a vector of norm 30: the first map of a Kneser step, and the map of
+`balance_shear` on the M-theory walls. With the tenth wall the element is conjugate to `coxStar`: Lehmer's polynomial. -/
+
+/-- The vertices of the `E₈` sub-star, in the order of `cartanE8` (`starG_substars`). -/
+def e8Verts : List (Fin 10) := [1, 0, 2, 9, 8, 7, 6, 5]
+
+/-- The product of the reflections in the eight walls of `E₈`. -/
+def coxSub : Matrix (Fin 10) (Fin 10) ℤ := (e8Verts.map starRefl).prod
+
+/-- **On the sub-star it is the record's Coxeter element `coxE8`** (`coxE8_charpoly_vendored`: the 30th cyclotomic
+polynomial; `e8Exponents_eq_units_vendored`: the exponents `1, 7, 11, 13, 17, 19, 23, 29`). -/
+theorem coxSub_coxE8 :
+    coxSub.submatrix ![1, 0, 2, 9, 8, 7, 6, 5] ![1, 0, 2, 9, 8, 7, 6, 5] = RH.Connect.E8Arithmetic.coxE8 := by
+  decide +kernel
+
+theorem coxSub_pow_thirty : coxSub ^ 30 = 1 := by decide +kernel
+
+/-- **Eight walls: order exactly 30**, on all ten coordinates of the star. -/
+theorem coxSub_orderOf : orderOf coxSub = 30 := by
+  refine orderOf_eq_of_pow_and_pow_div_prime (by norm_num) coxSub_pow_thirty ?_
+  intro p hp hdvd
+  have h30 : (30 : ℕ) = 2 * 3 * 5 := by norm_num
+  have : p = 2 ∨ p = 3 ∨ p = 5 := by
+    have hp' : p ∣ 2 * 3 * 5 := h30 ▸ hdvd
+    rcases (Nat.Prime.dvd_mul hp).1 hp' with h | h
+    · rcases (Nat.Prime.dvd_mul hp).1 h with h | h
+      · left; exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).1 h
+      · right; left; exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).1 h
+    · right; right; exact (Nat.prime_dvd_prime_iff_eq hp (by norm_num)).1 h
+  rcases this with rfl | rfl | rfl
+  · show coxSub ^ 15 ≠ 1; decide +kernel
+  · show coxSub ^ 10 ≠ 1; decide +kernel
+  · show coxSub ^ 6 ≠ 1; decide +kernel
+
+/-- The product of the reflections in the nine walls of the flat sub-star: those of `E₈`, then the vertex `4`, which is
+`e − θ` (`starVertex_ext`). -/
+def coxAff : Matrix (Fin 10) (Fin 10) ℤ := coxSub * starRefl 4
+
+/-- Thirty turns of the nine walls, as a matrix. -/
+def turn30 : Matrix (Fin 10) (Fin 10) ℤ :=
+  !![10, 6, 6, 54, -3, -3, -3, -3, -3, -3; 6, 5, 4, 37, -2, -2, -2, -2, -2, -2; 12, 8, 9, 72, -4, -4, -4, -4, -4, -4;
+    0, 0, 0, 1, 0, 0, 0, 0, 0, 0; 3, 2, 2, 15, 0, -1, -1, -1, -1, -1; 6, 4, 4, 31, -2, -1, -2, -2, -2, -2;
+    9, 6, 6, 48, -3, -3, -2, -3, -3, -3; 12, 8, 8, 66, -4, -4, -4, -3, -4, -4; 15, 10, 10, 85, -5, -5, -5, -5, -4, -5;
+    18, 12, 12, 105, -6, -6, -6, -6, -6, -5]
+
+theorem coxAff_pow_thirty : coxAff ^ 30 = turn30 := by decide +kernel
+
+/-- The vector of the shear, in the simple roots of `cartanE8`. -/
+def turnVec : Fin 8 → ℤ := ![-7, -9, -12, -15, -10, -6, -3, -1]
+
+/-- The Cartan form of `E₈` is symmetric. -/
+theorem cartanQ_comm (x y : Fin 8 → ℚ) : cartanQ x y = cartanQ y x := by
+  rw [cartanQ_apply, cartanQ_apply]
+  simp [dotProduct, mulVec, Fin.sum_univ_succ, cartanM, RH.Connect.Octavians.cartanE8]
+  ring
+
+/-- **Its norm is the Coxeter number 30.** -/
+theorem turnVec_norm : cartanQ (RH.D16Rung.toQ 8 turnVec) (RH.D16Rung.toQ 8 turnVec) = 30 := by
+  rw [cartanQ_apply]
+  simp [dotProduct, mulVec, Fin.sum_univ_succ, cartanM, RH.Connect.Octavians.cartanE8, turnVec, toQ_apply]
+  norm_num
+
+/-- The pairing with the vector of the shear. -/
+theorem cartanQ_turnVec (x : Fin 8 → ℚ) :
+    cartanQ x (RH.D16Rung.toQ 8 turnVec) = -(2 * x 0 + 3 * x 1 + 2 * x 2 - x 3 - x 4 - x 5 - x 6 - x 7) := by
+  rw [cartanQ_apply]
+  simp [dotProduct, mulVec, Fin.sum_univ_succ, cartanM, RH.Connect.Octavians.cartanE8, turnVec, toQ_apply]
+  ring
+
+set_option maxHeartbeats 1600000 in
+/-- **Thirty turns of the nine walls are a shear of the plane**: in the coordinates `ℚ⁸ ⊕ U` of the star,
+`(coxAff)³⁰` is `shearE cartanQ` along `turnVec`. -/
+theorem turn30_shear (X : (Fin 8 → ℚ) × ℚ × ℚ) :
+    turn30.map (Int.cast : ℤ → ℚ) *ᵥ starMapQ X = starMapQ (shearE cartanQ (RH.D16Rung.toQ 8 turnVec) X) := by
+  obtain ⟨x, a, b⟩ := X
+  rw [shearE_apply, cartanQ_turnVec, turnVec_norm, starMapQ_apply, starMapQ_apply]
+  funext i
+  fin_cases i <;>
+    simp [turn30, toStar, dotProduct, mulVec, Fin.sum_univ_succ, turnVec, toQ_apply] <;> ring
+
+/-- **Shears along `e` add**, for a symmetric form. -/
+theorem shearE_add {V : Type*} [AddCommGroup V] [Module ℚ V] (B : LinearMap.BilinForm ℚ V)
+    (hB : ∀ x y, B x y = B y x) (w w' : V) (X : V × ℚ × ℚ) :
+    shearE B w (shearE B w' X) = shearE B (w + w') X := by
+  obtain ⟨x, a, b⟩ := X
+  simp only [shearE_apply]
+  refine Prod.ext ?_ (Prod.ext ?_ rfl)
+  · show x + b • w' + b • w = x + b • (w + w')
+    module
+  · show a - B x w' - b * (B w' w' / 2) - B (x + b • w') w - b * (B w w / 2) =
+      a - B x (w + w') - b * (B (w + w') (w + w') / 2)
+    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul]
+    rw [hB w' w]
+    ring
+
+theorem shearE_zero {V : Type*} [AddCommGroup V] [Module ℚ V] (B : LinearMap.BilinForm ℚ V) (X : V × ℚ × ℚ) :
+    shearE B 0 X = X := by
+  obtain ⟨x, a, b⟩ := X
+  simp [shearE_apply]
+
+/-- **`30 n` turns of the nine walls are the shear along `n` times the vector.** -/
+theorem coxAff_turns (n : ℕ) (X : (Fin 8 → ℚ) × ℚ × ℚ) :
+    (coxAff ^ (30 * n)).map (Int.cast : ℤ → ℚ) *ᵥ starMapQ X =
+      starMapQ (shearE cartanQ ((n : ℚ) • RH.D16Rung.toQ 8 turnVec) X) := by
+  induction n generalizing X with
+  | zero =>
+    have h1 : (1 : Matrix (Fin 10) (Fin 10) ℤ).map (Int.cast : ℤ → ℚ) = 1 :=
+      Matrix.map_one _ Int.cast_zero Int.cast_one
+    simp [h1, shearE_zero]
+  | succ n ih =>
+    have hmul : (coxAff ^ 30 * coxAff ^ (30 * n)).map (Int.cast : ℤ → ℚ) =
+        (coxAff ^ 30).map (Int.cast : ℤ → ℚ) * (coxAff ^ (30 * n)).map (Int.cast : ℤ → ℚ) :=
+      Matrix.map_mul (f := Int.castRingHom ℚ)
+    rw [show 30 * (n + 1) = 30 + 30 * n by ring, pow_add, hmul, ← Matrix.mulVec_mulVec, ih, coxAff_pow_thirty,
+      turn30_shear, shearE_add cartanQ cartanQ_comm]
+    have hw : RH.D16Rung.toQ 8 turnVec + (n : ℚ) • RH.D16Rung.toQ 8 turnVec =
+        ((n + 1 : ℕ) : ℚ) • RH.D16Rung.toQ 8 turnVec := by
+      push_cast
+      module
+    rw [hw]
+
+/-- **Nine walls: infinite order.** No power of the element is the identity, because the shears do not come back. -/
+theorem coxAff_infinite_order (n : ℕ) (hn : n ≠ 0) : coxAff ^ n ≠ 1 := by
+  intro h1
+  have h30 : coxAff ^ (30 * n) = 1 := by rw [mul_comm, pow_mul, h1, one_pow]
+  have h := coxAff_turns n (0, 0, 1)
+  have hone : (1 : Matrix (Fin 10) (Fin 10) ℤ).map (Int.cast : ℤ → ℚ) = 1 :=
+    Matrix.map_one _ Int.cast_zero Int.cast_one
+  rw [h30, hone, Matrix.one_mulVec] at h
+  have h2 := starMapQ.injective h
+  rw [shearE_apply] at h2
+  have h3 := congrFun (congrArg Prod.fst h2) 7
+  simp [turnVec, toQ_apply] at h3
+  exact hn h3
+
+/-- The star's Coxeter element with the walls of `E₈` first: the nine walls, then the vertex `3`. -/
+def coxStar' : Matrix (Fin 10) (Fin 10) ℤ := coxAff * starRefl 3
+
+/-- A product of reflections that carries `coxStar` to `coxStar'`, and its inverse. -/
+def coxConj : Matrix (Fin 10) (Fin 10) ℤ :=
+  (([3, 4, 5, 6, 7, 8, 3, 4, 5, 6, 7, 3, 4, 5, 6, 3, 4, 5, 3, 4, 3] : List (Fin 10)).map starRefl).prod
+def coxConjInv : Matrix (Fin 10) (Fin 10) ℤ :=
+  (([3, 4, 3, 5, 4, 3, 6, 5, 4, 3, 7, 6, 5, 4, 3, 8, 7, 6, 5, 4, 3] : List (Fin 10)).map starRefl).prod
+
+/-- **The two Coxeter elements of the star are conjugate over `ℤ`**, by a product of wall reflections. -/
+theorem coxStar_conj :
+    coxConj * coxConjInv = 1 ∧ coxConjInv * coxConj = 1 ∧ coxConj * coxStar * coxConjInv = coxStar' := by
+  decide +kernel
+
+/-- **Ten walls, the walls of `E₈` first: Lehmer's polynomial.** -/
+theorem coxStar'_charpoly : coxStar'.charpoly = lehmerPoly := by
+  obtain ⟨-, h2, h3⟩ := coxStar_conj
+  rw [← h3, mul_assoc, Matrix.charpoly_mul_comm, mul_assoc, h2, mul_one, coxStar_charpoly]
+
+/-- **Eight, nine and ten walls.** The eight walls of `E₈` turn with order 30 and are the record's `coxE8` on their own
+coordinates; with the ninth wall no power is the identity and thirty turns are the shear of the plane along a vector of
+norm 30; with the tenth wall the element is `coxStar` up to conjugation, with Lehmer's polynomial and no power the
+identity. -/
+theorem walls_eight_nine_ten :
+    (orderOf coxSub = 30 ∧
+      coxSub.submatrix ![1, 0, 2, 9, 8, 7, 6, 5] ![1, 0, 2, 9, 8, 7, 6, 5] = RH.Connect.E8Arithmetic.coxE8) ∧
+    ((∀ n : ℕ, n ≠ 0 → coxAff ^ n ≠ 1) ∧
+      (∀ X, (coxAff ^ 30).map (Int.cast : ℤ → ℚ) *ᵥ starMapQ X =
+        starMapQ (shearE cartanQ (RH.D16Rung.toQ 8 turnVec) X)) ∧
+      cartanQ (RH.D16Rung.toQ 8 turnVec) (RH.D16Rung.toQ 8 turnVec) = 30) ∧
+    (coxStar'.charpoly = lehmerPoly ∧ ∀ n : ℕ, n ≠ 0 → coxStar ^ n ≠ 1) :=
+  ⟨⟨coxSub_orderOf, coxSub_coxE8⟩,
+    ⟨coxAff_infinite_order, fun X => by rw [coxAff_pow_thirty, turn30_shear], turnVec_norm⟩,
+    ⟨coxStar'_charpoly, coxStar_infinite_order⟩⟩
+
 end StarJoins
 
 end RH.PlaneJoins
@@ -1479,3 +1653,15 @@ end
 #print axioms RH.PlaneJoins.coxStar_infinite_order
 #print axioms RH.PlaneJoins.starRefl_walls
 #print axioms RH.PlaneJoins.coxStar_walls
+#print axioms RH.PlaneJoins.coxSub_coxE8
+#print axioms RH.PlaneJoins.coxSub_orderOf
+#print axioms RH.PlaneJoins.coxAff_pow_thirty
+#print axioms RH.PlaneJoins.turnVec_norm
+#print axioms RH.PlaneJoins.cartanQ_turnVec
+#print axioms RH.PlaneJoins.turn30_shear
+#print axioms RH.PlaneJoins.shearE_add
+#print axioms RH.PlaneJoins.coxAff_turns
+#print axioms RH.PlaneJoins.coxAff_infinite_order
+#print axioms RH.PlaneJoins.coxStar_conj
+#print axioms RH.PlaneJoins.coxStar'_charpoly
+#print axioms RH.PlaneJoins.walls_eight_nine_ten

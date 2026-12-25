@@ -53,7 +53,7 @@ lemma continuous_ψT'_z₂' : Continuous fun t : ℝ => ψT' (z₂' t) := by
   simp [ψT', im_z₂'_pos]
 
 lemma continuous_coeff : Continuous coeff := by
-  simpa [coeff] using (continuous_const.mul continuous_z₂')
+  simpa [coeff] using! (continuous_const.mul continuous_z₂')  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma exists_bound_norm_ψT'_z₂' :
     ∃ M, ∀ t ∈ (Ι (0 : ℝ) 1), ‖ψT' (z₂' t)‖ ≤ M := by
@@ -64,7 +64,7 @@ lemma exists_bound_norm_ψT'_z₂' :
 /-- The contour-integral term `J₂'` is smooth on `ℝ`. -/
 theorem contDiff_J₂' : ContDiff ℝ (⊤ : ℕ∞) RealIntegrals.J₂' := by  -- PORT: dropped `public`
   have hhf : Continuous hf := by
-    simpa [hf] using continuous_ψT'_z₂'
+    simpa [hf] using! continuous_ψT'_z₂'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hexists : ∃ M, ∀ t ∈ (Ι (0 : ℝ) 1), ‖hf t‖ ≤ M := by
     simpa [hf] using exists_bound_norm_ψT'_z₂'
   refine
@@ -81,7 +81,7 @@ theorem decay_J₂' :  -- PORT: dropped `public`
     ∀ (k n : ℕ), ∃ C, ∀ x : ℝ, 0 ≤ x →
       ‖x‖ ^ k * ‖iteratedFDeriv ℝ n RealIntegrals.J₂' x‖ ≤ C := by
   have hhf : Continuous hf := by
-    simpa [hf] using continuous_ψT'_z₂'
+    simpa [hf] using! continuous_ψT'_z₂'  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   have hexists : ∃ M, ∀ t ∈ (Ι (0 : ℝ) 1), ‖hf t‖ ≤ M := by
     simpa [hf] using exists_bound_norm_ψT'_z₂'
   refine

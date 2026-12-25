@@ -17,6 +17,7 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralDeltaFifty
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralRungs
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralProof
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLehmer
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralLattices
 
 /-! The axioms of the theorems of `RH.SpectralShtuka` in every file of `Vendor/Whole/Dec24/SpectralShtuka/`. -/
 
@@ -356,3 +357,12 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralLehmer
 #print axioms RH.SpectralShtuka.dvd_nbr
 #print axioms RH.SpectralShtuka.deligne_at_iff_count_window
 #print axioms RH.SpectralShtuka.lehmer_at_iff_count
+#print axioms RH.SpectralShtuka.shtuka_picture_lattices
+#print axioms RH.SpectralShtuka.shtuka_picture_5040_lattices
+#print axioms RH.SpectralShtuka.rank16_nbr_odd
+#print axioms RH.SpectralShtuka.rank16_nbr_eq_nbCount
+#print axioms RH.SpectralShtuka.nbCount_eq_ramanujan
+#print axioms RH.SpectralShtuka.dvd_nbCount
+#print axioms RH.SpectralShtuka.ramanujan_of_lattices
+#print axioms RH.SpectralShtuka.deligne_at_iff_lattice_window
+#print axioms RH.SpectralShtuka.lehmer_at_iff_lattice_count
