@@ -13066,6 +13066,7 @@ import Vendor.Whole.Dec24.PackingJoins.LeechKissing
 import Vendor.Whole.Dec24.PackingJoins.LeechOptimal
 import Vendor.Whole.Dec24.PackingJoins.NiemeierKissing
 import Vendor.Whole.Dec24.PackingJoins.NiemeierOptimal
+import Vendor.Whole.Dec24.PackingJoins.NiemeierTheta
 import Vendor.Whole.Dec24.PackingJoins.PackingConstant
 import Vendor.Whole.Dec24.PackingJoins.Viazovska
 import Vendor.Whole.Dec24.PenroseProcess.Axioms
