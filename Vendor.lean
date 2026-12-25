@@ -12016,6 +12016,8 @@ import Vendor.Whole.Dec24.RankCircuitsRH.GaloisRH
 import Vendor.Whole.Dec24.RankCircuitsRH.NFVonKochConverse
 import Vendor.Whole.Dec24.RankCircuitsRH.VonKochConverse
 import Vendor.Whole.Dec24.RankCircuitsRH.XiZeta
+import Vendor.Whole.Dec24.RapidityFreeze.Axioms
+import Vendor.Whole.Dec24.RapidityFreeze.RapidityFreeze
 import Vendor.Whole.Dec24.RungCount.RungCount
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralConstants
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralInfinity
