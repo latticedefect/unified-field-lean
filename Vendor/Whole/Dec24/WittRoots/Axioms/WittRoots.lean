@@ -1,4 +1,5 @@
 import Vendor.Whole.Dec24.WittRoots.RootSide
+import Vendor.Whole.Dec24.WittRoots.WittReal
 import Vendor.Whole.Dec24.WittSixteen.ThetaRoots
 
 /-! The axioms of the root side of Witt's classification in rank 16, and the check that the two halves compose into
@@ -12,6 +13,7 @@ import Vendor.Whole.Dec24.WittSixteen.ThetaRoots
 #print axioms RH.WittRoots.identify_d16
 #print axioms RH.WittRoots.witt_of_rootData_of
 #print axioms RH.WittRoots.witt_of_rootData
+#print axioms RH.WittRoots.wittR
 
 example : RH.D16Rung.WittRank16 := fun _ hA =>
   RH.WittRoots.witt_of_rootData hA (RH.WittSixteen.rootData_of_goodLat hA)
