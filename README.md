@@ -322,7 +322,8 @@ this project proves is that they, gravity and gauge theory are statements about 
   model. This is the two-dimensional model with the asymptotic freedom of Yang–Mills. With it, the Lee–Yang theorem for
   rotors with any number of components (`RH.RotorLeeYang.leeYangRotors`). In four dimensions the Wilson lattice has a
   transfer operator whose trace powers are the partition function, a gap at every volume, and a gap uniform in the volume
-  at strong coupling (`RH.TransferOperator.transfer_spectrum`, `transfer_hasRatio`, `uniformGap_small`); and the gap at
+  for SU(2) up to `β = 2/5` and for every SU(N) up to `β = 1/14` (`RH.TransferOperator.transfer_spectrum`,
+  `transfer_hasRatio`, `RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth`); and the gap at
   any coupling follows from one inequality between partition functions on one finite box (`RH.OneBox.uniformGap_of_box`),
   the same criterion that closes the rotors. The shtuka's own step has a gap in that same definition at every prime level
   (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`).
@@ -368,11 +369,14 @@ this project proves is that they, gravity and gauge theory are statements about 
   are one lattice at rank 26 and their theta functions differ by `48Δ` (`leech_theta_contrast`): adding the plane forgets
   the theta function.
 - **The numbers of the cascade are counts.** `196560, 4320, 240, 24, 12, 6, 2` are the shortest vectors of Leech,
-  Barnes–Wall, `E8`, `D₄`, the face-centred cubic lattice, the hexagonal lattice and `ℤ` (`laminated_ladder_counts`). The
-  Barnes–Wall lattice of rank 16 lies inside both `E8 ⊕ E8` and `D16⁺` (`rank16_rung`). `2160 = 16 · 135`, with 135 the
-  number of 2-neighbours of `E8` (`e8_second_shell`), and `196560 = 3 · 65520` with `3 = (1 + 2¹¹ − τ(2))/691`
-  (`leech_65520`). `8 + 2`, `16 + 2`, `24 + 2` are the lattice of the M-theory walls, the rank-18 lattice and the
-  rank-26 lattice (`three_rungs_plus_plane`).
+  Barnes–Wall, `E8`, `D₄`, the face-centred cubic lattice, the hexagonal lattice and `ℤ` (`laminated_ladder_counts`).
+  The Barnes–Wall lattice of rank 16 lies inside both `E8 ⊕ E8` and `D16⁺` (`rank16_rung`). `2160 = 16 · 135`, with 135
+  the number of 2-neighbours of `E8` (`e8_second_shell`), and `196560 = 3 · 65520` with `3 = (1 + 2¹¹ − τ(2))/691`
+  (`leech_65520`). The same number reads off any code: a doubly-even self-dual code of length 24 with `A₄` words of
+  weight 4 and `A₈` of weight 8 has `2256 + 1024 A₄ + 256 A₈ = 196560`, so `A₈ + 4 A₄ = 759`, and Golay's 759 octads
+  are the case with no word of weight 4 (`kissingNumber_eq_code`, `octads_add_four_tetrads`, `golay_octads`). `8 + 2`,
+  `16 + 2`, `24 + 2` are the lattice of the M-theory walls, the rank-18 lattice and the rank-26 lattice
+  (`three_rungs_plus_plane`).
 - **The Riemann hypothesis, zero by zero, is Ramanujan's bound at every prime.** The Hecke step at `q` multiplies a
   window's transform at a zero `ρ` by `q^ρ + q^{1−ρ}`; the Riemann hypothesis holds exactly when every zero is within
   Ramanujan's bound at every prime (`rh_iff_pairsWithin`), the bound at one prime on windows already gives it
@@ -473,14 +477,15 @@ this project proves is that they, gravity and gauge theory are statements about 
   four-dimensional lattice, at strong coupling, the Wilson loop of an `R × T` rectangle is at most
   `(N² + 1)(1152 ε)^{RT}`, `ε = 1 − e^{−2β}`: an area law (`wilson_area_strong_su`). The proof is the lattice's own
   code. A set of marked faces can either be undone by signs on the links, or it contains an odd sheet, a closed surface
-  that crosses the seam of the twist an odd number of times. Such a sheet has at least `L²` faces, and there are at most
-  576 choices for each face, so the weight of the states with flux is at most `½ (2304 β)^{L²}`, uniformly in the volume
-  (`sq_le_weight`, `word_deficit_area`, `vortexArea_box`). The gauge group supplies only its centre. At the coupling
-  matched to a prime the base is 9500 times the step's ratio `2√q/(q + 1)` (`wilson_area_matched`), and the two sectors,
-  with flux and without, are a hole whose inner horizon is the flux (`sheet_hole`). Where the one-box inequality holds
-  the loops fall exponentially in the side (`wilson_of_smallBox`), and slice observables cluster exponentially in time
-  on the periodic lattice, uniformly in the side (`torus_cluster`). Weak coupling is not reached: there the weight of a
-  marked face tends to one.
+  that crosses the seam of the twist an odd number of times. Such a sheet has at least `L²` faces, and there are at
+  most 576 choices for each face, so the weight of the states with flux is at most `½ (2304 β)^{L²}`, uniformly in the
+  volume (`sq_le_weight`, `word_deficit_area`, `vortexArea_box`). The gauge group supplies only its centre. At the
+  coupling matched to a prime the base is 9500 times the step's ratio `2√q/(q + 1)` (`wilson_area_matched`), and the
+  two sectors, with flux and without, are a hole whose inner horizon is the flux (`sheet_hole`). Where the one-box
+  inequality holds the loops fall exponentially in the side (`wilson_of_smallBox`), the electric flux of a central sign
+  falls with the area of the twist plane on slabs twice as thick as that box (`flux_slab_of_smallBox`), and slice
+  observables cluster exponentially in time on the periodic lattice, uniformly in the side (`torus_cluster`). Weak
+  coupling is not reached: there the weight of a marked face tends to one.
 - **The rapidity of the step is the lattice spacing.** At the coupling matched to Hecke degree `q` the fundamental
   Wilson weight is the step's ratio `2√q/(q + 1) = 1/cosh η`, `η = ½ log q`. As `q → ∞` the matched coupling tends to
   zero, and from some degree on it lies where the four-dimensional gap is proved (`tendsto_couplingStar`,
@@ -549,18 +554,44 @@ this project proves is that they, gravity and gauge theory are statements about 
   (`uniformGap_iff_no_negPlane`, `hasRatio_iff_foldHorizon`). Nine separate inputs of the Yang–Mills gap programme are
   one statement about the Wilson theory with no lattice classes in it (`class_inputs_tfae`), and the open part of the
   chain is one statement that gives OpenAI's existence with a gap (`jointExistenceWithGap_of_chainOpen`).
-- **The four-dimensional gap on an explicit range, and the weak-coupling gap as one doubling of scale.** For every
-  SU(N) at `0 ≤ β ≤ 1/14`, and for SU(2) up to `1/8`, Wilson's lattice theory in four dimensions has a mass gap
-  uniform in the volume, the one-box inequality holds, and the correlation of two plaquettes decays at one rate at
-  every side (`uniformGap_fourteenth`, `uniformGap_two_eighth`, `smallBox_fourteenth`, `plaquette_decay`). On a fixed
-  box the defect tends to 1 as the coupling weakens, and a box that meets the criterion has `log β ≤ 1000 L₀⁵`
-  (`tendsto_boxDefect`, `log_le_of_small`). The block step of Migdal and Kadanoff is exact in one direction: moving
-  bonds does not lower the partition function, the decimation is an identity, so the fine lattice's partition function
-  is at most the coarse lattice's with the blocked weight (`bondMove_le`, `decimation`, `partW_le_mkStep`). From
-  Wilson's weight at every coupling the flow reaches the range where the gap is proved, so the blocked theory has a
-  uniform gap with no hypothesis (`mk_reaches`, `mk_uniformGapW`). What is left for Wilson's theory at weak coupling
-  is one statement about one doubling of scale, `OneStepAbove`, from which the gap follows
-  (`uniformGap_weak_of_oneStep`). It is not proved.
+- **The four-dimensional gap on an explicit range, and the weak-coupling gap as one doubling of scale.** For SU(2) at
+  `0 ≤ β ≤ 2/5`, and for every SU(N) at `0 ≤ β ≤ 1/14`, Wilson's lattice theory in four dimensions has a mass gap
+  uniform in the volume, and the correlation of two plaquettes decays at one rate at every side
+  (`uniformGap_two_fifths`, `uniformGap_fourteenth`, `plaquette_decay_two_fifths`, `plaquette_decay`). The one-box
+  inequality holds up to `1/14`, and up to `1/8` for SU(2) (`smallBox_fourteenth`, `smallBox_two_eighth`). What took
+  SU(2) from `1/8` to `2/5` is charging a plaquette as one unit. Its four links pull on each other with no fixed sign.
+  Charged link by link, at the worst case of each, the method stopped at `1/8`. Averaged over the other links first, a
+  plaquette of space loses `0.18` and one of time `0.1395`, and the gap needs only `2 · 0.1395 + 4 · 0.18 < 1`
+  (`loss_space`, `loss_time`, `uniformGapW_of_slabLoss`). The idea, that a term with no sign is averaged before the
+  diffusion absorbs it, is taken from Alpöge and Buckmaster's Navier–Stokes paper, and none of their code is used. The
+  criterion holds for every SU(N) and every plaquette weight. On a fixed box the defect tends to 1 as the coupling
+  weakens, and a box that meets the criterion has `log β ≤ 1000 L₀⁵` (`tendsto_boxDefect`, `log_le_of_small`). The
+  block step of Migdal and Kadanoff is exact in one direction: moving bonds does not lower the partition function, the
+  decimation is an identity, so the fine lattice's partition function is at most the coarse lattice's with the blocked
+  weight (`bondMove_le`, `decimation`, `partW_le_mkStep`). From Wilson's weight at every coupling the flow reaches the
+  range where the gap is proved, so the blocked theory has a uniform gap with no hypothesis (`mk_reaches`,
+  `mk_uniformGapW`). What is left for Wilson's theory at weak coupling is one statement about one doubling of scale,
+  `OneStepAbove`, from which the gap follows (`uniformGap_weak_of_oneStep`). It is not proved.
+- **From every coupling the coarse theory confines, so the gap and the area law wait for one comparison.** Take
+  Wilson's SU(2) weight at any `β` and double the spacing often enough. After some number of doublings the blocked
+  theory has a gap uniform in the volume (`mk_uniformGapW`). From some number on, a wrapped plane of electric flux
+  costs `y^{L²}` on every side `L`, for any `y < 1` chosen beforehand (`blocked_flux_area`), and two static charges a
+  distance `R` apart average to at most `y^{RL}`, for `R` up to half the side, the area between their lines
+  (`blocked_charges`). The reason is geometry: blocking flattens the weight, and near a flat weight a pair of charges
+  averages to zero unless the marked faces contain a surface that spans the two lines. Such a surface exists by the
+  duality of the lattice's code, has at least that area, and there are few of them (`exists_span`, `area_le_card`,
+  `sum_spanSheets_le`). So this is the strong-coupling end, reached from every coupling, and **it is not Wilson's
+  theory at weak coupling**. Of the way back this much is known. The signs of the centre go through the block step
+  exactly (`decimation_sign`), and Wilson's partition function is at most the blocked one, with the flux and without it
+  (`wordZ_le_mkIter`, `wilson_le_mkIter`); but the weight of the flux is the ratio of the two, and two bounds from
+  above do not bound a ratio. The gap asks for the same thing in the spectrum: `doubled_gap` gives one gap on all the
+  sides `2^K m` at every `β` from one inequality at each doubling, that moving the bonds back costs a state at the
+  threshold at least what it costs the vacuum, less a set margin (`MoveBound`, open).
+- **At every electric coupling there is a gap, if the magnetic one is small.** Give the plaquettes between time slices
+  and those inside a slice two couplings, `β` and `s`. For every SU(N) and every `β ≥ 0` the four-dimensional step has
+  the ratio `1 − e^{−4β}/2` at every side whenever `512 s ≤ e^{−4β}` (`wilsonSplit_hasRatio`). Wilson's theory is
+  `s = β`. Along the path from one to the other the gap survives if no state at the threshold has magnetic energy below
+  the vacuum's by more than a set margin (`uniformGap_of_magnetic`). That inequality is open (`MagneticBound`).
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
@@ -573,6 +604,18 @@ this project proves is that they, gravity and gauge theory are statements about 
   in lattice units and a continuum limit with something in it exclude each other at a fixed coupling, for the circle
   of tables and for the Yang–Mills lattice alike (`ym_uniformTime_trivial`). In the picture's words: the rapidity of
   the step has to depend on the scale.
+- **What the running has to be, on both sides.** For the quantised metric it runs to zero, at every time. If the
+  lattices have limit fields, and the insertions are as steep as the window allows, then the gap of the evolution is
+  bounded in the number of points, and the coupling factor `Z → 0` follows from the rest of the statement instead of
+  being asked for (`gap_le_scale`, `rate_gap_bounded`, `Z_zero_normalised`, `renWindow_iff_of_limits`). That
+  normalisation has a price: put on an observable that stays above a positive constant, with nothing subtracted, it
+  leaves no limit field (`not_hasFields_scaled`), so the part of the field that is constant round the circle has to be
+  treated apart from the waves. These are necessary conditions, and no limit field is known. For Yang–Mills the
+  blocking and the running nearly cancel, and the difference matters. Along a family that runs as OpenAI's does,
+  `a · 2^{32β/C}` tends to infinity, `C` the Casimir of the adjoint (`blocked_length_unbounded`). By a hand expansion
+  of the block step, not in Lean, `32β/C` is the number of doublings down to strong coupling, `1.03` times what
+  asymptotic freedom allows. So a comparison that loses a bounded amount over all its doublings gives a gap at each
+  coupling and still not the gap of the continuum.
 - **The flip is the energy.** On the lattice of the quantised metric the energy above the lowest state, the heat, is
   the sum over the levels of their height times the probability of having flipped into them, and it changes at the
   rate `−2(⟨V⟩ − ⟨V⟩_lowest)` times the coupling: a first law, with the lowest state's share as work
@@ -682,6 +725,22 @@ this project proves is that they, gravity and gauge theory are statements about 
   `not_isCongruent_ten`). In the classes `1, 2, 3 mod 8` the sign is `+1` and descent decides: no prime `p ≡ 3 mod 8`
   is such an area (`not_isCongruent_prime`). In the dictionary's words the sign is the parity of the wave under the
   exchange of the two horizons: the triangle exists because the wave of its curve is odd under that exchange.
+- **The congruent number problem is a genus with two classes.** A positive integer `n` is the area of such a triangle
+  exactly when `L(y² = x³ − n²x, 1) = 0`, with no hypothesis (`isCongruent_iff_curveL_eq_zero`). Tunnell's criterion
+  replaces the `L`-value by a count: for odd squarefree `n`, that `x² + 2y² + 8z² = n` has exactly twice as many
+  solutions as `x² + 2y² + 32z² = n`, and a like count for even `n`. It is a theorem here for every squarefree
+  `n ≡ 5, 6, 7 mod 8`, where both sides are true, and at every prime `p ≡ 3 mod 8`, where both are false
+  (`isCongruent_iff_tunnellCondition_of_mod_eight`, `isCongruent_iff_tunnellCondition_of_prime`), and for all
+  squarefree `n` it is equivalent to one open statement, the vanishing half of Tunnell's formula, which is needed only
+  in the classes `1, 2, 3` (`tunnellVanishing_iff`, `tunnellVanishing_iff_classes`). Tunnell's coefficient is half the
+  difference between the counts of two lattices of rank 3 (`two_mul_coeff_tunnellSeries_genus`), and by a computation
+  in Sage those two are the whole genus. The step on such a lattice is Kneser's: summed over the neighbours at an odd
+  prime `p` that does not divide the form, the counts are `r(p²n) + χ(−abc·n) r(n) + p·r(n/p²)`, Eichler's relation,
+  which is Hecke's operator at half-integral weight (`sum_nbrCount`, each neighbour counted `p − 1` times). So the
+  arithmetic is in the difference between two classes of one genus, as `691 t(p)` is at rank 16 between `E8 ⊕ E8` and
+  `D16⁺`. Not proved: that the difference is an eigenvector of the step (`GenusHeckeEigen`, checked by computation),
+  and the formula for the `L`-value (`GenusRatioFormula`), from which the full criterion follows
+  (`isCongruent_iff_tunnellCondition_of_genusRatio`).
 - **abc over number fields, down to one step.** abc for every number field, uniform in the discriminant, follows from
   one named construction, `NFProbes` (`uniformImpl_of_probes`). Every other step is proved: a violation gives a target
   case (`relativeInequality_of_noCase`); OpenAI's certificates carry to forms over a ring of integers
@@ -937,6 +996,8 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
 
 - Every squarefree `n ≡ 5`, `6` or `7 mod 8` is a congruent number: the area of a right triangle with rational sides
   (`RH.CongruentNumber.isCongruent_of_mod_eight`). It follows from the rank statement, modularity and the parity of the rank.
+- A positive integer `n` is a congruent number exactly when `L(y² = x³ − n²x, 1) = 0`
+  (`RH.CongruentNumber.isCongruent_iff_curveL_eq_zero`).
 - Szpiro's conjecture, Hall's conjecture and Lang's lower bound for the height, for elliptic curves over ℚ
   (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`, `lang_of_abc`), from abc and Alpöge's implications.
 - `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite; the sign of the functional equation is `(−1)^rank`; and the rank is a residue
@@ -1014,6 +1075,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   contracts everything off its vacuum by `r` exactly when it contracts the area spanned by every pair of states by `r²`
   (`eigen_ratio_iff_area` in [GrassmannLevels](Vendor/Whole/Dec25/GrassmannLevels/)). The gap is a boost against a
   rotation: `(q + 1) − λ = 2√q (cosh η − cos θ)` (`RH.BoostRotation.gap_eq`).
+- **A mass gap in four dimensions on an explicit range, and a coarse theory that confines from every coupling.**
+  Wilson's SU(2) lattice theory has a gap uniform in the volume for `β ≤ 2/5`, by charging each plaquette as one unit
+  (`RH.PatchGap.uniformGap_two_fifths`). From any `β`, after enough doublings of the spacing, the blocked theory has
+  the gap, the area law for the flux and the area law between two static charges (`RH.WeakCoupling.mk_uniformGapW`,
+  `blocked_flux_area`, `blocked_charges`). Comparing it with Wilson's theory at weak coupling is open.
 - **The mass formula divides the gaps.** For any reciprocal gluing of a genus of lattices, the numerator of Siegel's mass
   divides the product of the gaps (`RH.ShtukaMassLaw.mass_dvd_cuspDet`). At rank 16 that numerator is 691, which gives
   Ramanujan's congruence `691 ∣ 1 + p¹¹ − τ(p)` from reciprocity alone (`rank16_ramanujan`).
@@ -1092,6 +1158,13 @@ rotation, `2√q cos θ`; the gap is the lag between them. The same `η` is the 
 to the prime, the string tension, and the angle at which the two ergosurfaces of the hole meet. On the gauge side it is
 the lattice spacing: one plaquette has area `η²/6`, and the continuum is `η → 0`.
 
+The boost and the rotation are one function. For every complex `z`, `e^{kz} Σ_j cosh((k − 2j)z)` is the product of the
+cyclotomic polynomials `Φ_d(e^{2z})` over the divisors `d ≠ 1` of `k + 1` (`RH.BoostCyclotomic.cChar_cyclotomic`). At `z = η`
+it is the photon's count `1 + q + … + q^k = ∏ Φ_d(q)`, which is never zero (`boostChar_rapidity_cyclotomic`). At `z = iθ` it
+is the spin-`k/2` character of a Hecke angle, which vanishes exactly when `e^{2iθ}` is a primitive `d`-th root of unity for
+one of those `d` (`su2Char_eq_zero_iff`). Light is that product at `q`, and matter within Ramanujan's bound is the same
+product on the unit circle, the only place where it can vanish.
+
 **One inversion.** `u ↦ 1/u` exchanges the two roots. It is the exchange of the two horizons, `s ↦ 1 − s`, the swap of
 the two sheets of the universe, the flip of a bit, and, on the modulus of an elliptic curve, the exchange of `A` and `B`
 in `A + B = C`. The lattices and codes above are what tensoring and gluing that one bit produce.
@@ -1142,13 +1215,16 @@ what each proves and what each leaves open.
 - **Quantum gravity at one point of space.** The chain from Einstein's equations to the Hecke waves is a theorem of 45
   clauses (`RH.GravityLaw.Root.RootI`). Left: Ramanujan's bound and the zeros for the waves, and, for the classical limit,
   Lindenstrauss's theorem (the escape of mass is a theorem, `noEscape`, and so is the symmetric square, `symSqEntire`).
-- **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap at strong coupling, uniform in the volume
-  (`RH.TransferOperator.uniformGap_small`), and at every coupling in two dimensions. Open: the gap at weak coupling, where
-  OpenAI's theory lives.
+- **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap uniform in the volume for SU(2) up to
+  `β = 2/5` and for every SU(N) up to `β = 1/14` (`RH.PatchGap.uniformGap_two_fifths`,
+  `RH.SpectralWeight.uniformGap_fourteenth`), a gap and an area law for the blocked theory from every coupling
+  (`mk_uniformGapW`, `blocked_flux_area`), and a gap at every coupling in two dimensions. Open: the gap at weak coupling,
+  where OpenAI's theory lives.
 - **Quantum gravity for the whole metric.** A Lean statement (`RH.GravityLaw.Root.RootII`), not yet proved. Proved:
   what it forces. The renormalisation runs in a window, the gap closes like `1/n`, the heat is unbounded
-  (`core_window`); the lattice has a first law, and its temperature, entropy and heat satisfy Gibbs's inequality with
-  the partition function of the gap (`gowdy_first_law`, `flipEntropy_le`).
+  (`core_window`); with insertions as steep as the window allows it still runs to zero at every time
+  (`Z_zero_normalised`); the lattice has a first law, and its temperature, entropy and heat satisfy Gibbs's inequality
+  with the partition function of the gap (`gowdy_first_law`, `flipEntropy_le`).
 
 [LIVE_PROOF.md](LIVE_PROOF.md) lists every link of the gravity and Yang–Mills chains, with its Lean name if it is proved and
 what it needs if it is open.
@@ -1174,6 +1250,7 @@ what it needs if it is open.
 | Parity of the rank: the sign of the functional equation of `L(E, s)` is `(−1)^rank E(ℚ)` | `RH.DensityFunctional.sign_eq_neg_one_pow_rank` | this project, on OpenAI's proof and modularity |
 | Every squarefree `n ≡ 5`, `6` or `7 mod 8` is a congruent number: the area of a right triangle with rational sides | `RH.CongruentNumber.isCongruent_of_mod_eight` (from `isCongruent_of_mod_eight_eq_five`, `_six`, `_seven`) | this project, on the rows above, OpenAI's modularity, and Fermat's and Genocchi's descents (`1`, `2`, `3` and `10` are not congruent) |
 | In each class `1, 2, 3 mod 8`, an infinite family is not congruent: every prime `p ≡ 3 mod 8`, every `2p` with `p ≡ 5 mod 8` prime, every `pq` with `p ≠ q` primes `≡ 3 mod 8` | `RH.CongruentNumber.not_isCongruent_prime`, `not_isCongruent_two_mul_prime`, `not_isCongruent_mul_primes` | this project, Genocchi's descents at every prime of the class |
+| A positive integer `n` is congruent exactly when `L(y² = x³ − n²x, 1) = 0`; Tunnell's criterion for squarefree `n ≡ 5, 6, 7 mod 8` and for primes `p ≡ 3 mod 8` | `RH.CongruentNumber.isCongruent_iff_curveL_eq_zero`, `isCongruent_iff_tunnellCondition_of_mod_eight`, `isCongruent_iff_tunnellCondition_of_prime` | this project, on the rank statement and the two rows above |
 
 The theorems that took the rank statement as a hypothesis are restated without it in
 [WeakBSDApplied.lean](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean).
@@ -1194,6 +1271,8 @@ Further results, by subject:
 | No zero of a Hecke wave's `L`-function on the edge of its strip | `RH.GravityLaw.Root.waveEdge` | this project |
 | Mode stability of the Kerr black hole for scalar waves at real frequency | `RH.GravityLaw.Greybody.hole_noMode_all` | this project |
 | A mass gap in two-dimensional lattice Yang–Mills at every coupling | `RH.TwoDTransfer.uniformGap2D` | this project |
+| A mass gap in four-dimensional lattice Yang–Mills with Wilson's weight, uniform in the volume: SU(2) for `β ≤ 2/5`, every SU(N) for `β ≤ 1/14` | `RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth` | this project |
+| The blocked four-dimensional SU(2) theory, from Wilson's weight at every coupling: a gap, an area law for the flux, and an area law between two static charges | `RH.WeakCoupling.mk_uniformGapW`, `blocked_flux_area`, `blocked_charges` | this project |
 | The supersingular Hecke step at every prime level has a gap, in the transfer operator's definition | `RH.PictureJoins.brandt_hasRatio_every_level_supplied` | this project, on the row for Ramanujan's bound above |
 | OpenAI's price and Alpöge's price charge the same width | `RH.PictureJoins.width_eq_w844658` | this project, on both ports |
 | On every shell of `E8`, the eighth-power sum less its round value is `−(3/2)τ(n)` | `RH.LisiTriality.e8_defect_eq_tau_all` | this project |
@@ -1224,19 +1303,24 @@ the joins, [dag/plans/2026-12-23_missing_joins.md](dag/plans/2026-12-23_missing_
 variable the scale is the rapidity `η = ½ log q` of the step: the continuum is `η → 0`, and the gap is proved for
 large `η`.
 
-- **Yang–Mills at weak coupling.** The gap is proved for `β ≤ 1/14`. Beyond that it is one of three equivalent-looking
-  statements, none proved: one box whose side grows with `β` (`RH.OneBox.SmallBox`; the side is at least
-  `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block flow (`OneStepAbove`), or the finite-size
-  correction to the free energy on a torus of side at most `exp(cβ)` (`SmallExcess`). After it, the transport of the
-  gap along the family of OpenAI's construction. Of the target's fields the gap asks for one, the decay of the
-  semigroup: the Hamiltonian's gap and the positivity of the mass follow from it (`hamiltonian_mass_gap_of`, `Δ_pos_of`),
-  and the lattice fields hold for the action density (`actionObs_lattice_fields`). One route is closed: the
-  Polyakov-gap statement of the compactified three-dimensional model is false as stated (`not_latticePolyakovGap1`).
+- **Yang–Mills at weak coupling.** The gap is proved for SU(2) up to `β = 2/5` and for every SU(N) up to `β = 1/14`.
+  Beyond that it is one of three equivalent-looking statements, none proved: one box whose side grows with `β`
+  (`RH.OneBox.SmallBox`; the side is at least `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block
+  flow (`OneStepAbove`), or the finite-size correction to the free energy on a torus of side at most `exp(cβ)`
+  (`SmallExcess`). After it, the transport of the gap along the family of OpenAI's construction. Of the target's fields
+  the gap asks for one, the decay of the semigroup: the Hamiltonian's gap and the positivity of the mass follow from it
+  (`hamiltonian_mass_gap_of`, `Δ_pos_of`), and the lattice fields hold for the action density
+  (`actionObs_lattice_fields`). One route is closed: the Polyakov-gap statement of the compactified three-dimensional
+  model is false as stated (`not_latticePolyakovGap1`).
 - **The area law at weak coupling**: that the cost of a centre vortex falls with the area of its cross-section
-  (`VortexArea`), with the no-flux half (`NoFluxDecay`). At strong coupling it is a theorem for every SU(N).
+  (`VortexArea`), with the no-flux half (`NoFluxDecay`). At strong coupling it is a theorem for every SU(N), and for the
+  blocked SU(2) theory it is a theorem from every coupling (`blocked_flux_area`). What is missing is the comparison back
+  to the fine lattice: a bound on the ratio of the two partition functions, where there are bounds from above on each.
 - **The quantised whole metric** (`RH.GravityLaw.Root.RootII`). The limit of the lattices exists along subsequences
   under one uniform bound (`UniformTimes`). A limit field forces the lattice's gap to close like `1/n`, so the
-  renormalisation has to run with the number of points: to zero, and no faster than `1/n²` (`core_window`). No field
+  renormalisation has to run with the number of points: to zero, and no faster than `1/n²` (`core_window`). The
+  average over the circle has to be subtracted or treated apart, because the normalisation of the window leaves no
+  limit field for an observable bounded below by a positive constant (`not_hasFields_scaled`). No field
   is proved or refuted inside that window, and the statement that allows it (`RootIIRen`) is not known to be
   satisfiable. Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`; the energy half is proved,
   `gowdy_energy_le`, and the commutators do not follow from it), the decoupling for the fields (`UniformDecoupling`).
@@ -1290,6 +1374,9 @@ large `η`.
   Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
   (`freyAB_full` takes `SerreUniformityRatAbove`), and Szpiro over the rationals (`szpiro_freyAB` takes
   `OverRationals`).
+- The special-value formula behind Tunnell's criterion (`GenusRatioFormula`): the central values of the twists of
+  `y² = x³ − x` as squares of the difference between two ternary lattices. With it, congruent numbers are decided by a
+  finite count.
 - Mazur and Ribet's statement (`MazurRibet`); the end of the Fermat route does not need it, since OpenAI's Beal proof
   gives it in the tree.
 - The zeta function of a curve beyond `H¹`. At the bad primes the factor is still the motive's, not the point counts
