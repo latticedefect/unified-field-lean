@@ -1,5 +1,12 @@
 import Vendor.Whole.Dec13.BoostRotation.BoostRotation
+import Vendor.Whole.Nov17.YmGapNewer.WickAngle
+import Vendor.Whole.Nov16.HawkingPage
+import Vendor.Whole.Dec14.KerrCFT.KerrCFT
+import Vendor.Whole.Dec14.FabricEntropy.FabricEntropy
+import Vendor.Whole.Dec23.QueensKerr.QueensKerr
+import Vendor.Whole.Dec23.QueensKerr.CellRotations
 import Vendor.Whole.Dec24.GravityLaw.Kasner
+import Vendor.Whole.Dec24.GravityLaw.BianchiTwo.Taub
 
 /-!
 # "Rapidity Gravity" against the record: the cell that boosts, the frozen Friedmann equation, the bound `32/27`
@@ -28,14 +35,22 @@ the note's table. `boost_rate_pos`, `rotation_rate_neg`: the boost's rate keeps 
 negative past a quarter turn. `boost_rate_le_exp`: the rate is at most `4 e^(−2x)`. `boost_rate_sq_le`: `H²Δ ≤ 4/27`, reached at
 `ρ = ρ*/3`.
 
-**4. The same in the record's variable `q = e^(2η)`.** `response_eq_kappa`: the response `1 − β²` at the rapidity of the rung `q` is
-ym_gap's contraction `κ = 4q/(q + 1)²` (`RH.BoostRotation.kappa_eq_sech_sq`). `rate_rung`: the rate is
+**4. The same in the record's variable `q = e^(2η)`, and on the photon hole.** `response_eq_kappa`: the response `1 − β²` at the
+rapidity of the rung `q` is ym_gap's contraction `κ = 4q/(q + 1)²` (`RH.BoostRotation.kappa_eq_sech_sq`). `rate_rung`: the rate is
 `(q − 1)/(q + 1) · 4q/(q + 1)²`. **`frozen_friedmann_rung`**: the factor `(1 − ρ/ρ*)²` of the frozen Friedmann equation is `κ²`.
+**`velocity_hole`**: the velocity of the cell at the rung `q` is, on the hole `M = (q + 1)/4`, `a = √q/2` of the record, the ratio
+`T_R/T_L` (`RH.KerrCFT.photon_velocity`), the ratio `S_R/S_L` (`RH.FabricEntropy.photon_right_left`) and the ergosurface's total
+curvature over `4π` (`RH.QueensKerr.ergoCurvature_photon`). `response_hole`: the response is `(1/(2πT_L))²`
+(`RH.KerrCFT.photon_left_inverse`). **`frozen_friedmann_hole`**: `ρ/ρ* = (T_R/T_L)²` and `H² = (8πG/3) ρ (1/(2πT_L))⁴`.
+`rate_inner_horizon`: on the rung `D` of `RH.HawkingPage`, at the rapidity `β_D/2`, the rate of the boost is `Ω₋ κ₋²`
+(`tanh_betaRung`, `sech_betaRung`).
 
-**5. The angle and the rapidity (Theorem 2).** `gudermann`: `sin θ = tanh x` with `cos θ > 0` gives `cos θ = 1/cosh x`.
-`gudermann_deriv`: `θ = arcsin(tanh x)` has slope `1/cosh x`, the note's freezing factor `χ = dθ/dx = cos θ`.
-`gudermann_decay`: on the record's side, at that angle the decay per step `2√q cos θ/(q + 1)` of
-`RH.BoostRotation.decay_ratio` is `κ`.
+**5. The angle and the rapidity (Theorem 2) are the record's Wick angle.** ym_gap's `WickAngle` (2026-11-23, in the build since
+today as `Vendor/Whole/Nov17/YmGapNewer/WickAngle.lean`) has the Gudermannian `gd u = arctan(sinh u)` with `sin_gd`, `cos_gd`.
+`holonomy_angle`: the note's holonomy angle of the rapidity `x` is `gd x`; `holonomy_angle_unique`. `gd_hasDerivAt`: its slope is
+`cos(gd x)`, the note's freezing factor `χ = dθ/dx = cos θ`. `velocity_eq_sin_wickAngle`, `response_eq_cos_sq`: at the rung `q`
+the velocity is `sin(wickAngle q)` and the response `cos²(wickAngle q)`. `wick_decay`: at that angle the decay per step
+`2√q cos θ/(q + 1)` of `RH.BoostRotation.decay_ratio` is `κ`.
 
 **6. The 3+1 theory is the record's DeWitt form on the velocities.** `kinetic_eq_dewitt`, `kinetic_eq_wallLattice`: the kinetic
 Hamiltonian (8) of the note is `RH.GravityLaw.DeWittWave.dewitt` of `β = tanh(√Δ k)` over `16πGΔ`, that is `−RH.WallLattice.dewitt β`
@@ -50,13 +65,27 @@ with `V' = K V`, `K ≥ −c`, is at least `V(0) e^(−ct)`.
 
 **8. The ends of the vacuum collapse are the two ends of the record's epochs.** `end_forced`: with two velocities at `−1` the
 DeWitt form vanishes exactly when the third is `½`. `kasnerEnd_null`, `kasnerEnd_rates`: `(−1, −1, ½)` is null with rates
-`(−¾, −¾, ¾)`. **`kasnerEnd_eq_epoch_one`**: it is `−3/2` times the exponents `kasner 1`, the epoch `u = 1` where the ordered
-range `[1, ∞)` of `RH.GravityLaw.Kasner.kasner_ordered_iff` starts. `kasnerEnd_velocity`: `½` is the velocity of the rung `q = 3`.
-`flatEnd_null`, `flatEnd_rates`, `flat_end_forced`, **`flatEnd_limit`**: the other end `(0, 0, −1)` is minus the limit of `kasner u`
-as `u → ∞`, the triple that is no epoch (`RH.GravityLaw.Kasner.end_not_epoch`).
+`(−¾, −¾, ¾)`. **`kasnerEnd_eq_epoch_one`**: it is `−3/2` times the exponents `kasner 1`, the Schwarzschild epoch of the record
+(`RH.BilliardBound.kasner_one`), where the ordered range `[1, ∞)` of `RH.GravityLaw.Kasner.kasner_ordered_iff` starts.
+`kasnerEnd_velocity`, `kasnerEnd_wick`: `½` is the velocity of the rung `q = 3`, the sine of its Wick angle `π/6`
+(`WickAngle.wickAngle_three`). `kasnerEnd_rate_cell`: the rate `¾` is the decay `cos(π/6)/cosh η₃` of the order-6 cell rotation
+(`RH.QueensKerr.h_gap`). `flatEnd_null`, `flatEnd_rates`, `flat_end_forced`, **`flatEnd_limit`**: the other end `(0, 0, −1)` is minus
+the limit of `kasner u` as `u → ∞`, the triple that is no epoch (`RH.GravityLaw.Kasner.end_not_epoch`).
+
+**8b. The frozen Friedmann equation is the cubic of the Kasner exponents.** The exponents of the epoch `u` are the roots of
+`X³ − X² + 256/j(−u)` (`RH.BilliardBound.kasner_cubic`, `j` Legendre's invariant). **`friedmann_kasner`**: for each exponent `p`,
+the density `y = 1 − p` has `y (1 − y)² = 256/j(−u)`. **`frozen_friedmann_epoch`**: at the density `ρ/ρ* = 1 − p` the boost's rate
+has `Δ H² = 256/j(−u)`. `kasner_mem_unit`: for `u ≥ 0` the second and third exponents are such densities. **`max_rate_schwarzschild`**:
+the largest rate `4/27` of `boost_rate_sq_le` is `256/1728`, the corner `j = 1728` of the Schwarzschild epoch
+(`RH.BilliardBound.schwarzschild_j`), the epoch at which the collapse also ends.
 
 **9. The core (Theorem 4 (c), (d)).** `core_gt_cell`: from the constraint (13) inside the horizon, `r² > Δ`. `core_radius`: at the
 end, `r² = Δ/(1 − (1 − b)²)`.
+
+**10. Einstein's equations at one wall already have this form.** `taub_boost`: in the Taub solution of the record
+(`RH.GravityLaw.BianchiTwo.taub`, the vacuum equations of Bianchi II) the velocity of the wall direction is `−k tanh(2k(t − s))`
+(`deriv_hit`), the velocity of a rapidity that grows linearly with the time, and the wall term `e^(4 b₀)` is `4k²(1 − β²)`, the
+response (`exp_four_hit`). `taub_below_light`: that velocity stays below the Kasner velocity `k` at every time.
 
 What is not here. (G) is a postulate, and nothing here derives it. Taken from the note and not derived: `{k, V} = 4πG`, that the
 rates are minus `8πG` times the derivatives of (8), the reduced field equations (12), (13) of the hole, that the collapse reaches
@@ -65,8 +94,31 @@ tables. The Kretschmann scalars `243/32Δ²` and `4/Δ²` are not computed from 
 power and the note's is `√Δ k` for any real `k`: the statements of 4, 7 and 8 at `q = 2` and `q = 3` are identities of `tanh`,
 true for every real `q > 0`, and no statement here says that the extrinsic curvature of a cell is the logarithm of a prime.
 
-On the proof path: the note's Planck cell is a second reading of `RH.BoostRotation`, and its 3+1 theory is
-`RH.GravityLaw.DeWittWave.dewitt` with the velocities in place of the rapidities; it joins the Friedmann and Kasner modules of
+Searched (2026-12-24, second pass, after Tom: "did you serach everywhere vendored and stuff"; the first version of this file was
+written on hit lists cut at 60 files and proved the Gudermann relation a second time). `rg --no-ignore --hidden -l -i` over the
+whole folder, `.git` and `.lake/build` left out, lists kept whole: `rapidit` 255 files, `tanh` 468, `gudermann` 12, `kasner` 101,
+`dewitt` 180, `friedmann|flrw` 104, `hubble` 41, `bounce` 189, `extrinsic` 25, `redshift|doppler` 36, time dilation 54, Planck cell
+or area gap 84, loop gravity names 14, mimetic and limiting curvature 35 (two thesis chapters; the rest are Chamseddine of the
+spectral action), the author 5 (none is this author); each key number alone (`32/27`, `64/27`, `243/32`, `4/27`, `(q − 1)/(q + 1)`,
+`4q/(q + 1)²`); and the lemmas proved here (`tanh`'s derivative, AM-GM for three, the exponential law, the volume bound). Read: the
+matching lines of each of the 47 Lean files of `Vendor` that matched `rapidit`, the theorem lines of the 70 built Lean files that
+name `tanh`, the two copies of `WickAngle.lean`, the statement lines on rapidity, velocity, `tanh` and boosts of all 69 Lean files
+under `.lake/ym_gap` and `intake` that matched `rapidit`, and in full the statements used below. Not opened: the notes, Sage and
+Python that matched, and the `friedmann`, `bounce`, `kasner` and `dewitt` lists outside the modules of
+`Vendor/Whole/Dec24/GravityLaw`, whose notes `Friedmann.md` and `Kasner.md` record their own searches.
+Found and now used by name: `WickAngle`, `RH.KerrCFT.photon_velocity`,
+`photon_left_inverse`, `RH.FabricEntropy.photon_right_left`, `RH.QueensKerr.ergoCurvature_photon`, `h_gap`,
+`RH.HawkingPage.sech_betaRung`, `tanh_betaRung`, `RH.BilliardBound.kasner_one`, `kasner_cubic`, `schwarzschild_j`,
+`RH.GravityLaw.BianchiTwo.deriv_hit`, `exp_four_hit`. Found and not
+used: the same velocity `(q − 1)/(q + 1)` in ym_gap's `SurfaceGravity.lean` (`fold_velocity_q`, `velocitySq_vacuum`), `ErgoHecke.lean`
+(`innerPhase`, `rung_eq_csc_sq`) and `BlockAndCurve.lean` (`cos_two_angle_of_diag`), which are in `.lake/ym_gap/YMGap` and in no
+built library; `ZeroPair.lean` (`velocity_pole`); `CodesLight.tanh_touch_eq_surface_gravity`; `RH.Jitterbug.cos_mirror_eq_tanh`; `HawkingPotential.kap_tanh`; `HeckeGauge.tanh_half_log`;
+`GoldenHorizonMirrorBoost.horizonShares_sub_eq_tanh` of the thesis's Lean. Not found anywhere: `32/27` or `243/32` in a
+statement about gravity, a derivative of `tanh` in Mathlib at this pin, the bound of 7.
+
+On the proof path: the note's Planck cell is a second reading of `RH.BoostRotation` and `WickAngle`, its velocity is the photon
+hole's `T_R/T_L`, its 3+1 theory is `RH.GravityLaw.DeWittWave.dewitt` with the velocities in place of the rapidities, and its
+Friedmann equation is the cubic of the Kasner exponents; it joins the Friedmann and Kasner modules of
 `Vendor/Whole/Dec24/GravityLaw` to the boost and rotation of the rungs.
 -/
 
@@ -306,30 +358,89 @@ theorem frozen_friedmann_rung {G Δ ρ q : ℝ} (hG : 0 < G) (hΔ : 0 < Δ) (hq 
   refine ⟨by rw [hr, tanh_rapidity hq], ?_⟩
   rw [frozen_friedmann hG hΔ hC, hr, response_eq_kappa hq]
 
-/-! ## 5. The angle and the rapidity -/
+/-- **The velocity of the cell at the rung `q` is read three ways on the photon hole** `M = (q + 1)/4`, `a = √q/2` of the record:
+the ratio of its right and left temperatures, of its right and left entropies, and its ergosurface's total curvature over `4π`. -/
+theorem velocity_hole {q : ℝ} (hq : 1 < q) :
+    tanh (rapidity q) = RH.KerrCFT.tR ((q + 1) / 4) (√q / 2) / RH.KerrCFT.tL ((q + 1) / 4) (√q / 2) ∧
+      tanh (rapidity q) =
+        RH.FabricEntropy.entropyR ((q + 1) / 4) (√q / 2) / RH.FabricEntropy.entropyL ((q + 1) / 4) (√q / 2) ∧
+      4 * π * tanh (rapidity q) = RH.QueensKerr.ergoCurvature ((q + 1) / 4) (√q / 2) := by
+  have h1 := RH.KerrCFT.photon_velocity hq
+  have h2 := RH.FabricEntropy.photon_right_left hq.le
+  have h3 := RH.QueensKerr.ergoCurvature_photon hq
+  refine ⟨h1.symm, h2.2.symm.trans h2.1.symm, ?_⟩
+  rw [h3.1, tanh_rapidity (by linarith)]
 
-/-- **The Gudermann relation of Theorem 2.** -/
-theorem gudermann {θ x : ℝ} (hθ : 0 < cos θ) (h : sin θ = tanh x) : cos θ = 1 / cosh x := by
-  have hc : 0 < 1 / cosh x := one_div_pos.2 (cosh_pos x)
-  have h1 : cos θ ^ 2 = (1 / cosh x) ^ 2 := by
-    rw [cos_sq', h, div_pow, one_pow, ← one_sub_tanh_sq]
-  nlinarith [sq_nonneg (cos θ - 1 / cosh x), sq_nonneg (cos θ + 1 / cosh x)]
+/-- **The response is the squared left-moving inverse temperature of that hole**: `1 − β² = (1/(2πT_L))²`. -/
+theorem response_hole {q : ℝ} (hq : 1 < q) :
+    1 - tanh (rapidity q) ^ 2 = (1 / (2 * π * RH.KerrCFT.tL ((q + 1) / 4) (√q / 2))) ^ 2 := by
+  have hq0 : 0 < q := by linarith
+  rw [RH.KerrCFT.photon_left_inverse hq, response_eq_kappa hq0, div_pow, mul_pow, sq_sqrt hq0.le]
+  norm_num
 
-/-- **The freezing factor.** The holonomy angle `θ = arcsin(tanh x)` as a function of the rapidity has slope `1/cosh x = cos θ`. -/
-theorem gudermann_deriv (x : ℝ) : HasDerivAt (fun x => arcsin (tanh x)) (1 / cosh x) x := by
-  have hc : 0 < cosh x := cosh_pos x
-  have h := (hasDerivAt_arcsin (neg_one_lt_tanh x).ne' (tanh_lt_one x).ne).comp x (tanh_hasDerivAt x)
-  refine h.congr_deriv ?_
-  have hs : √(1 - tanh x ^ 2) = 1 / cosh x := by
-    rw [one_sub_tanh_sq, ← one_div_pow, sqrt_sq (one_div_pos.2 hc).le]
-  rw [hs, one_sub_tanh_sq]
+/-- **The frozen Friedmann equation on the photon hole of `q`**: `ρ/ρ* = (T_R/T_L)²` and `H² = (8πG/3) ρ (1/(2πT_L))⁴`. -/
+theorem frozen_friedmann_hole {G Δ ρ q : ℝ} (hG : 0 < G) (hΔ : 0 < Δ) (hq : 1 < q)
+    (hC : -(rhoStar G Δ) * tanh (rapidity q) ^ 2 + ρ = 0) :
+    ρ / rhoStar G Δ = (RH.KerrCFT.tR ((q + 1) / 4) (√q / 2) / RH.KerrCFT.tL ((q + 1) / 4) (√q / 2)) ^ 2 ∧
+      hubble Δ (tanh (rapidity q)) (1 - tanh (rapidity q) ^ 2) ^ 2 =
+        8 * π * G / 3 * ρ * (1 / (2 * π * RH.KerrCFT.tL ((q + 1) / 4) (√q / 2))) ^ 4 := by
+  have hq0 : 0 < q := by linarith
+  obtain ⟨h1, h2⟩ := frozen_friedmann_rung hG hΔ hq0 hC
+  refine ⟨?_, ?_⟩
+  · rw [h1, ← tanh_rapidity hq0, (velocity_hole hq).1]
+  · rw [h2, ← response_eq_kappa hq0, response_hole hq]
+    ring
+
+/-- **On the rung `D` of `RH.HawkingPage`**, at the rapidity `β_D/2`, half the inverse temperature, the velocity of the cell is the
+inner horizon's angular velocity `Ω₋` and the freezing factor its surface gravity `κ₋`: the rate of the boost is `Ω₋ κ₋²`. -/
+theorem rate_inner_horizon {D : ℝ} (hD : 2 < D) :
+    tanh (RH.HawkingPage.betaRung D / 2) * (1 - tanh (RH.HawkingPage.betaRung D / 2) ^ 2) =
+      RH.KerrComplexTime.omm (D / 4) (√(D - 1) / 2) * RH.KerrComplexTime.km (D / 4) (√(D - 1) / 2) ^ 2 := by
+  rw [one_sub_tanh_sq, RH.HawkingPage.tanh_betaRung hD, ← RH.HawkingPage.sech_betaRung hD, inv_pow, one_div]
+
+/-! ## 5. The angle and the rapidity: the record's Wick angle -/
+
+/-- **Theorem 2's relation is the record's Gudermannian** (`WickAngle.gd`): the holonomy angle of the rapidity `x` is `θ = gd x`,
+with `sin θ = tanh x` the velocity and `cos θ = 1/cosh x` the freezing factor. -/
+theorem holonomy_angle (x : ℝ) : sin (WickAngle.gd x) = tanh x ∧ cos (WickAngle.gd x) = 1 / cosh x :=
+  ⟨WickAngle.sin_gd x, WickAngle.cos_gd x⟩
+
+/-- It is the only angle in `(−π/2, π/2)` whose sine is the velocity. -/
+theorem holonomy_angle_unique {θ x : ℝ} (hθ : θ ∈ Set.Ioo (-(π / 2)) (π / 2)) (h : sin θ = tanh x) :
+    θ = WickAngle.gd x := by
+  have hg := WickAngle.gd_mem x
+  exact injOn_sin ⟨hθ.1.le, hθ.2.le⟩ ⟨hg.1.le, hg.2.le⟩ (h.trans (WickAngle.sin_gd x).symm)
+
+/-- **The freezing factor**: the holonomy angle has slope `χ = dθ/dx = cos θ`. -/
+theorem gd_hasDerivAt (x : ℝ) : HasDerivAt WickAngle.gd (cos (WickAngle.gd x)) x := by
+  have hc : cosh x ≠ 0 := (cosh_pos x).ne'
+  have h : HasDerivAt (fun u => arctan (sinh u)) (1 / (1 + sinh x ^ 2) * cosh x) x :=
+    (hasDerivAt_arctan (sinh x)).comp x (hasDerivAt_sinh x)
+  rw [WickAngle.cos_gd]
+  refine HasDerivAt.congr_deriv (f := WickAngle.gd) h ?_
+  have e : 1 + sinh x ^ 2 = cosh x ^ 2 := by rw [cosh_sq]; ring
+  rw [e]
   field_simp
 
-/-- On the record's side: at the angle tied by the Gudermann relation to the rapidity of the rung `q`, the decay per step
-`2√q cos θ/(q + 1)` of `RH.BoostRotation.decay_ratio` is the contraction `κ = 4q/(q + 1)²`. -/
-theorem gudermann_decay {q θ : ℝ} (hq : 0 < q) (hθ : 0 < cos θ) (h : sin θ = tanh (rapidity q)) :
-    2 * √q * cos θ / (q + 1) = 4 * q / (q + 1) ^ 2 := by
-  rw [decay_ratio hq, gudermann hθ h, kappa_eq_sech_sq hq, div_div, ← sq]
+/-- At the rung `q` the holonomy angle is the Wick angle of the step. -/
+theorem wickAngle_eq_gd_rapidity (q : ℝ) : WickAngle.wickAngle q = WickAngle.gd (rapidity q) := rfl
+
+/-- **The velocity of the cell at the rung `q` is the sine of the Wick angle.** -/
+theorem velocity_eq_sin_wickAngle {q : ℝ} (hq : 0 < q) : tanh (rapidity q) = sin (WickAngle.wickAngle q) := by
+  rw [WickAngle.sin_wickAngle hq, tanh_rapidity hq]
+
+/-- **The response is the squared cosine of the Wick angle**, the squared contraction off the vacuum. -/
+theorem response_eq_cos_sq {q : ℝ} (hq : 0 < q) : 1 - tanh (rapidity q) ^ 2 = cos (WickAngle.wickAngle q) ^ 2 := by
+  rw [velocity_eq_sin_wickAngle hq, cos_sq']
+
+/-- At the Wick angle the decay per step `2√q cos θ/(q + 1)` of `RH.BoostRotation.decay_ratio` is `κ = 4q/(q + 1)²`. -/
+theorem wick_decay {q : ℝ} (hq : 0 < q) :
+    2 * √q * cos (WickAngle.wickAngle q) / (q + 1) = 4 * q / (q + 1) ^ 2 := by
+  have hs : √q ^ 2 = q := sq_sqrt hq.le
+  have hq1 : q + 1 ≠ 0 := by linarith
+  rw [WickAngle.cos_wickAngle hq]
+  field_simp
+  linear_combination 4 * hs
 
 /-! ## 6. The 3+1 theory is the DeWitt form on the velocities -/
 
@@ -540,6 +651,12 @@ theorem rates_attained : rates ![1, 1 / 3, 1 / 3] 0 = 32 / 27 ∧ ∑ i, rates !
 theorem attained_at_rung_two : (![1, 1 / 3, 1 / 3] : Fin 3 → ℝ) = ![1, tanh (rapidity 2), tanh (rapidity 2)] := by
   rw [tanh_rapidity_two]
 
+/-- The same point by the angle: `1/3` is the sine of the Wick angle of the step at `q = 2`, twice the magic angle less a right
+angle (`WickAngle.sin_wickAngle_two`, `wickAngle_two`). -/
+theorem attained_at_wickAngle_two :
+    (![1, 1 / 3, 1 / 3] : Fin 3 → ℝ) = ![1, sin (WickAngle.wickAngle 2), sin (WickAngle.wickAngle 2)] := by
+  rw [WickAngle.sin_wickAngle_two]
+
 /-- With one direction at the speed of light and two at the velocity of the rung `q`, the rate is `8q²/(q + 1)³`. -/
 theorem rung_rate {q : ℝ} (hq : 0 < q) : rates ![1, tanh (rapidity q), tanh (rapidity q)] 0 = 8 * q ^ 2 / (q + 1) ^ 3 := by
   have hq1 : q + 1 ≠ 0 := by linarith
@@ -601,11 +718,12 @@ theorem kasnerEnd_null : RH.WallLattice.dewitt kasnerEnd = 0 ∧ RH.GravityLaw.D
 theorem kasnerEnd_rates : rates kasnerEnd 0 = -3 / 4 ∧ rates kasnerEnd 1 = -3 / 4 ∧ rates kasnerEnd 2 = 3 / 4 := by
   refine ⟨?_, ?_, ?_⟩ <;> simp [rates, pairRate, kasnerEnd] <;> norm_num
 
-/-- **The end is the epoch `u = 1` of the record**: `−3/2` times the exponents `kasner 1 = (−⅓, ⅔, ⅔)`, the two contracting
-directions on the two equal exponents. -/
+/-- **The end is the Schwarzschild epoch `u = 1` of the record** (`RH.BilliardBound.kasner_one`): `−3/2` times the exponents
+`kasner 1 = (−⅓, ⅔, ⅔)`, the two contracting directions on the two equal exponents. -/
 theorem kasnerEnd_eq_epoch_one :
     kasnerEnd 0 = -(3 / 2) * kasner 1 1 ∧ kasnerEnd 1 = -(3 / 2) * kasner 1 2 ∧ kasnerEnd 2 = -(3 / 2) * kasner 1 0 := by
-  rw [kasner_apply_zero, kasner_apply_one, kasner_apply_two]
+  obtain ⟨h0, h1, h2⟩ := RH.BilliardBound.kasner_one
+  rw [h0, h1, h2]
   refine ⟨?_, ?_, ?_⟩ <;> simp [kasnerEnd] <;> norm_num
 
 /-- The third velocity `½` is that of the rung `q = 3`. -/
@@ -613,6 +731,16 @@ theorem kasnerEnd_velocity : kasnerEnd 2 = tanh (rapidity 3) := by
   rw [tanh_rapidity (by norm_num)]
   simp [kasnerEnd]
   norm_num
+
+/-- By the angle: `½` is the sine of the Wick angle of the step at `q = 3`, and that angle is `π/6`. -/
+theorem kasnerEnd_wick : kasnerEnd 2 = sin (WickAngle.wickAngle 3) ∧ WickAngle.wickAngle 3 = π / 6 := by
+  refine ⟨?_, WickAngle.wickAngle_three⟩
+  rw [← velocity_eq_sin_wickAngle (by norm_num), kasnerEnd_velocity]
+
+/-- **The rate `¾` of the end is the decay of the order-6 cell rotation**, matter at `q = 3` (`RH.QueensKerr.h_gap`):
+`cos(π/6)/cosh η₃`. -/
+theorem kasnerEnd_rate_cell : rates kasnerEnd 2 = cos (π / 6) / cosh (rapidity 3) := by
+  rw [kasnerEnd_rates.2.2, RH.QueensKerr.h_gap.2.2.2.2]
 
 /-- The end of the collapse with two equal largest `k`: the velocities `(0, 0, −1)`. -/
 def flatEnd : Fin 3 → ℝ := ![0, 0, -1]
@@ -648,6 +776,39 @@ theorem flatEnd_limit : Tendsto (fun u : ℝ => -kasner u) atTop (𝓝 flatEnd) 
   rw [e]
   exact tendsto_kasner_atTop.neg
 
+/-! ## 8b. The frozen Friedmann equation is the cubic of the Kasner exponents -/
+
+/-- **`y (1 − y)² = 256/j`.** For each exponent `p` of the epoch `u` of the record the density `y = 1 − p` satisfies the frozen
+Friedmann relation with the constant `256/j(−u)`, `j` Legendre's invariant: `RH.BilliardBound.kasner_cubic` at `X = p`. -/
+theorem friedmann_kasner {u : ℝ} (h1 : u ≠ -1) (i : Fin 3) :
+    (1 - kasner u i) * (1 - (1 - kasner u i)) ^ 2 = 256 / RH.CMCorners.jLegendre (-u) := by
+  have h := RH.BilliardBound.kasner_cubic h1 (kasner u i)
+  have h0 : (kasner u i - kasner u 0) * (kasner u i - kasner u 1) * (kasner u i - kasner u 2) = 0 := by
+    fin_cases i <;> simp
+  rw [h0] at h
+  linear_combination h
+
+/-- **At the density `ρ/ρ* = 1 − p` the boost's rate has `Δ H² = 256/j(−u)`.** -/
+theorem frozen_friedmann_epoch {Δ x u : ℝ} (hΔ : 0 < Δ) (h1 : u ≠ -1) (i : Fin 3) (hy : tanh x ^ 2 = 1 - kasner u i) :
+    Δ * hubble Δ (tanh x) (1 - tanh x ^ 2) ^ 2 = 256 / RH.CMCorners.jLegendre (-u) := by
+  have hs : √Δ ^ 2 = Δ := sq_sqrt hΔ.le
+  have hΔ' : Δ ≠ 0 := hΔ.ne'
+  rw [← friedmann_kasner h1 i, ← hy, hubble, div_pow, hs]
+  field_simp
+
+/-- For `u ≥ 0` the second and third exponents lie in `[0, 1]`: they are densities up to the frozen one. -/
+theorem kasner_mem_unit {u : ℝ} (hu : 0 ≤ u) :
+    (0 ≤ kasner u 1 ∧ kasner u 1 ≤ 1) ∧ (0 ≤ kasner u 2 ∧ kasner u 2 ≤ 1) := by
+  have hD := RH.BilliardBound.kasner_den_pos u
+  rw [kasner_apply_one, kasner_apply_two]
+  refine ⟨⟨by positivity, (div_le_one hD).2 (by nlinarith)⟩, ⟨by positivity, (div_le_one hD).2 (by nlinarith)⟩⟩
+
+/-- **The largest rate `4/27` is the corner `j = 1728` of the Schwarzschild epoch** (`RH.BilliardBound.schwarzschild_j`), the
+epoch `u = 1` at which the collapse also ends (`kasnerEnd_eq_epoch_one`). -/
+theorem max_rate_schwarzschild : (4 / 27 : ℝ) = 256 / RH.CMCorners.jLegendre (-1) := by
+  rw [RH.BilliardBound.schwarzschild_j.1]
+  norm_num
+
 /-! ## 9. The core -/
 
 /-- **Theorem 4 (c) of the note.** From the constraint (13) with the radial velocity `a` in `[0, 1)`, the angular velocity `−b`,
@@ -672,5 +833,22 @@ theorem core_radius {Δ r b : ℝ} (hr : 0 < r) (hb0 : 0 < b) (hb1 : b ≤ 1) (h
   have hΔ : Δ = (2 * b - b ^ 2) * r ^ 2 := (div_eq_iff (by positivity)).1 h
   rw [eq_div_iff hd.ne', hΔ]
   ring
+
+/-! ## 10. Einstein's equations at one wall already have this form -/
+
+/-- **At one curvature wall of Einstein's vacuum equations the rapidity adds and the velocity acts.** For the Taub solution of the
+record the velocity of the wall direction is `−k` times the velocity `tanh` of the rapidity `2k(t − s)`, which grows linearly with
+the time, and the wall term `e^(4 b₀)` is `4k²` times the response `1 − β²`. -/
+theorem taub_boost {k : ℝ} (hk : 0 < k) (s t : ℝ) :
+    deriv (RH.GravityLaw.BianchiTwo.hit k s) t = -k * tanh (2 * k * (t - s)) ∧
+      exp (4 * RH.GravityLaw.BianchiTwo.hit k s t) = 4 * k ^ 2 * (1 - tanh (2 * k * (t - s)) ^ 2) := by
+  refine ⟨by rw [RH.GravityLaw.BianchiTwo.deriv_hit hk], ?_⟩
+  rw [RH.GravityLaw.BianchiTwo.exp_four_hit hk, one_sub_tanh_sq, div_pow]
+  ring
+
+/-- The velocity of the wall direction stays below the Kasner velocity `k` at every time. -/
+theorem taub_below_light {k : ℝ} (hk : 0 < k) (s t : ℝ) : |deriv (RH.GravityLaw.BianchiTwo.hit k s) t| < k := by
+  rw [(taub_boost hk s t).1, abs_mul, abs_neg, abs_of_pos hk]
+  exact mul_lt_of_lt_one_right hk (abs_tanh_lt_one _)
 
 end RH.RapidityFreeze

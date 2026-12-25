@@ -12788,6 +12788,7 @@ import Vendor.Whole.Nov17.YmGapNewer.Ramanujan167b
 import Vendor.Whole.Nov17.YmGapNewer.Tables
 import Vendor.Whole.Nov17.YmGapNewer.TreeFoldDoor
 import Vendor.Whole.Nov17.YmGapNewer.TwoPlaces
+import Vendor.Whole.Nov17.YmGapNewer.WickAngle
 import Vendor.Whole.Nov17.YmGapNewer.WindingCopies
 import Vendor.Whole.Nov17.ZeroModel
 import Vendor.Whole.Nov17.ZeroSidePolar
