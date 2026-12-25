@@ -2054,3 +2054,28 @@ Read as module texts: `Dec20/BsdRank/{QuotientShtuka, RankEquality, FrobeniusGra
 
 What it means for the whole: the fourth of the big ported proofs is also read on the one object, as a balanced
 modification with `∞` as a leg whose Frobenius is the curve's.
+
+### 10.30 November: the heat, the two sheets, the fold, the closed polynomial, and the audit of the doors
+
+Read as module texts: `Nov22/HeckeTouch/FrontWave`, `Nov19/BoundGivesHeat`, `Nov18/{TwoSheets, H4Fold/H4Fold,
+BrandtPrimes/GoldenCodes}`, `Nov21/ClosedPolynomial/ClosedPolynomial`, `Nov22/VacuousDoors`; and the titles of the
+larger November modules (most are the Weil-form level routes and Landau doors of the earlier RH programme).
+
+- `BoundGivesHeat`: `lap_heckeW`; `pairWithin_iff`: `|q^ρ + q^{1−ρ}|² ≤ 4q` is
+  `sinh²((Re ρ − ½) log q) ≤ sin²(Im ρ·log q)`; `not_pairWithin_of_band`: the prime `q` clears the zeros with
+  `|Re ρ − ½| ≥ 1/log q`; `exists_offLine_pairWithin`; **`rh_iff_pairsWithin`**;
+  **`riemannHypothesis_of_ramanujanAt`**.
+- `FrontWave`: the de la Vallée Poussin smoothing of `Σ wⁿ/n` has a doubling step with no boundary term at the
+  front, at most `3/(m²|1 − w|²)`: the compression rides the light front without ringing.
+- `TwoSheets`: `sheetB_even_iff` (even exactly when `n/8` is odd), `golay_swap`, `golayShell_two` (196560),
+  **`riemannHypothesis_iff_golayLock`** (input `GolayThetaModular`, cited there; 10.28's `theta_leechQ` is the
+  later proof for `leechQ`).
+- `H4Fold`: `foldMat_sq`, **`fold_image`**, `norm_eq_twisted_trace`, **`mckay_eigen`**, `second_shell`.
+- `GoldenCodes`: the extended quadratic-residue codes at 167, 191, 199 are doubly even and self-dual by kernel
+  certificates; `x ↦ −1/x` maps each to itself; the odd sheet is even at 167 and 199 and not at 191.
+- `ClosedPolynomial`: `phi2_diag`, `ssRootsTwo_eq_coins`: Brandt traces as counts of supersingular roots of
+  `Φ_{2^k}(X, X)`, with the 58 certified levels.
+- `VacuousDoors`: every door whose hypothesis is false is refuted in Lean and marked in `dag/ROUTES.md`.
+
+What it means for the whole: the inversion and the quadratic were already the organising objects in November
+(`x ↦ −1/x` on the codes, `q^ρ + q^{1−ρ}` on the zeros); December made them one object.

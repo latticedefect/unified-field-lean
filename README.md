@@ -192,6 +192,18 @@ this project proves is that they, gravity and gauge theory are statements about 
   number of 2-neighbours of `E8` (`e8_second_shell`), and `196560 = 3 · 65520` with `3 = (1 + 2¹¹ − τ(2))/691`
   (`leech_65520`). `8 + 2`, `16 + 2`, `24 + 2` are the lattice of the M-theory walls, the rank-18 lattice and the
   rank-26 lattice (`three_rungs_plus_plane`).
+- **The Riemann hypothesis, zero by zero, is Ramanujan's bound at every prime.** The Hecke step at `q` multiplies a
+  window's transform at a zero `ρ` by `q^ρ + q^{1−ρ}`; the Riemann hypothesis holds exactly when every zero is within
+  Ramanujan's bound at every prime (`rh_iff_pairsWithin`), the bound at one prime on windows already gives it
+  (`riemannHypothesis_of_ramanujanAt`), and no single prime's bound on the zeros does (`exists_offLine_pairWithin`).
+- **The fold of `E8`, and McKay's correspondence.** Moxness's folding matrix sends the 240 roots of `E8` one to one onto
+  two copies of the 600-cell, scaled by 2 and by `2φ` (`fold_image`); the nine eigenvalues of the affine `E8` graph are
+  the nine values of `2 Re q` on the 600-cell (`mckay_eigen`); the second shell splits as `120 · (1, 5, 6, 5, 1)`
+  (`second_shell`). The swap of the two sheets under one code turns the Golay lattice into the Leech lattice, and the
+  Riemann hypothesis is a statement about its shells (`riemannHypothesis_iff_golayLock`).
+- **Supersingular curves from one polynomial.** The trace of the Brandt matrix `B_{2^k}` at a prime level is the number
+  of roots of the diagonal of the modular polynomial `Φ_{2^k}(X, X)` that are supersingular there, by Hasse invariants
+  of fixed curves with complex multiplication (`ssRootsTwo_eq_coins`).
 - **The Monster.** The primes that divide the order of the Monster group are exactly the primes at which the shtuka's
   Frobenius flip is trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
 - **The rank is a density functional.** In chemistry, Hohenberg and Kohn's theorem says the density of the electrons
