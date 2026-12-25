@@ -588,6 +588,16 @@ this project proves is that they, gravity and gauge theory are statements about 
   `ℤ/pˢ` under which a given finite set stays invertible (`witt_lift_primes`); and OpenAI's criterion rules out the
   example (`exampleOfData`). At `ℚ` the construction is OpenAI's own and the whole chain closes (`rat_probes`,
   `relativeAbc_rat`).
+- **The operator side: Berry and Keating's `H = ½(xp + px)`.** `H` generates the dilation flow, the Mellin transform
+  diagonalises it with the multiplier `e^{x(½ − s)}`, and that multiplier is unitary for every `x` exactly on the line
+  `Re s = ½` (`hasDerivAt_dilate`, `mellin_dilate`, `eigen_unitary_iff`). If a self-adjoint operator, bounded or not,
+  has every zero as an eigenvalue in that normalisation, the Riemann hypothesis follows
+  (`riemannHypothesis_of_berryKeating`). The quadratic form of Heisenberg's `ln|x| + ln|p|` on the Gaussian ground
+  state is the archimedean kernel of Weil's form averaged over the state's spectrum, and the overlap of the state with
+  its dilate by `x`, which is `1/√cosh x`, is the cosine transform of `|𝓜ξ(½ + it)|²` (`heis_xi`, `throat_spectral`).
+  Under the flip `u ↦ 1/u` the periodised state returns to itself up to the photon, `1/(2u) − ½` (`packet_flip`).
+  Hardy's theorem, that infinitely many zeros lie on the line, is proved through Pólya's kernel
+  (`RH.Hardy.hardy_zeta`).
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,
@@ -884,6 +894,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
 **Classical theorems that had no Lean proof.**
 
 - Ogg's theorem on the primes of the Monster (`RH.OggTheorem.ogg`).
+- Hardy's theorem: infinitely many zeros of `ζ` on the critical line (`RH.Hardy.hardy_zeta`); Jacobi's count of the
+  sums of four squares, through the Hurwitz order (`RH.DLadder.Four.jacobi_four_squares`); the classification of the
+  connected positive definite simply-laced diagrams for every number of nodes (`RH.WittRoots.classifyConnected`);
+  Soundararajan's bound on the mass of a Hecke wave in the cusp (`noEscape`). Mathlib at this pin has none of them
+  (for four squares, existence only).
 - The classification of the even unimodular lattices of rank 8, 16 and 24, by Mordell, Witt and Niemeier
   (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier`).
 - The Leech lattice has 196560 shortest vectors, classified into its three shapes (`leechMin_ncard` in

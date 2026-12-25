@@ -2751,3 +2751,37 @@ SpaceDecimation, OneStep, BlockCheck}`, `Dec25/BareCoupling/GeometricShift.lean`
   `137.04` and `α_s(M_Z) = 0.111` against `0.118`; neither is within the measured error, the weak force has no prime,
   the shift was found after the first comparison, and the step from Wilson's weight to the heat kernel was derived by
   hand with no published value found for it.
+
+### 10.46 The rest of early November: Berry–Keating, Hardy, de Bruijn, the doors and the triangle family
+
+Read 2026-12-25 (heads of thirty module texts, and the statements quoted): `Vendor/Nov02/{BerryKeating, BKOperator,
+BKBoundary, BKDensity, BKHeisenberg, BKModular, BKPlancherel, TriangleGroups, EsTower, LevyEnergy, PointCounts}`,
+`Vendor/Nov03/{FoldOrbits, DoorCascade, DoorDeBruijn, Rankin, Rung, Screw, SheetSwap, StepanovChase, TriangleFamily,
+Horn, FillM8}`, `Vendor/Nov05/{WLevel, WeilCohnElkies, Hardy, PacketFlip, GaussBoundary, DeBruijnWired}`.
+
+**What it means for the whole.** This is the operator side that the December work reads as gravity. The dilation
+flow `U_x` of the throat is the boost of the plane; its generator is Berry and Keating's `H`; the flip `u ↦ 1/u` is
+the dictionary's inversion; the photon is what the flip does not preserve. The overlap `1/√cosh x` of the ground state
+with its boost is the square root of the Wilson weight `sech η` of the rapidity row.
+
+* **Berry–Keating.** `hasDerivAt_dilate`, `bk_skew`, `mellin_dilate`, `eigen_unitary_iff`, `bk_count`, `bk_density`;
+  `eigenvalue_real_of_isSelfAdjoint`, `riemannHypothesis_of_berryKeating` (the operator is a hypothesis: none is
+  constructed); `archKernel_sub_log_tendsto` (the semiclassical density is Weil's archimedean kernel, the `2π` there
+  is Planck's cell); `heis_xi`, `archKernel_zero_le_heis_xi`; `fourier_psi_eq_specM`, `throat_spectral`,
+  `integral_specM_sq`; `BKBoundary` (Fricke's reflection, Neumann and Dirichlet at `u = 1`, the thesis's "Turok
+  structure"), `BKModular` (`S` of the modular group is the Fricke reflection).
+* **Hardy.** `PhiC_eq_Phi`, `PhiHat_eq_xiLine`, `hardy_xiLine`, `hardy_zeta`. Not the Riemann hypothesis: infinitely
+  many zeros on the line, not all.
+* **De Bruijn.** 131 theorems under `Hammer_DeBruijnWired`: the strip of the heat flow contracts by `δ² ↦ δ² − 2s`,
+  `realRooted_iff_stripAt_zero`, `deBruijnTransfer_of_strip` (with `DeBruijnStrip` as its hypothesis in that
+  statement).
+* **Others, one line each.** `Rankin`: power sums of size `C Mⁿ` force every `|αᵢ| ≤ M` (Deligne's closing step in
+  finite rank). `Rung`: `eis_multiplier_sign`, the Eisenstein multiplier of the rung `D = 8m` has the constant sign
+  `(−1)^m` on its line. `StepanovChase`: the one characteristic-`p` lemma of the curves' proof is false in
+  characteristic 0 (`hasseDeriv_X_pow_ne_zero_charZero`), and the Adams operations lift Frobenius at every prime.
+  `PointCounts`, `TriangleGroups`: Klein's quartic and Bolza's surface by kernel point counts, `|PSL₂(𝔽₇)| = 168`.
+  `EsTower`, `FillM8`: the Eichler–Shimura tower and Brandt data for the 58 primes `11 ≤ q ≤ 293`. `WLevel`: the `E8`
+  rung as a level of weight 4, photon eigenvalue `1 + p^{k−1}`. `WeilCohnElkies`: a Weil analogue of the magic function.
+  `PacketFlip`: `packet_flip`. `Screw`: Suzuki's screw function in the tree's normalisation; the identity with the
+  Weil form of a box is not a Lean theorem there. `SheetSwap`: one swap `√5 ↦ −√5` in four places. `Horn`,
+  `TriangleFamily`, `DoorCascade`: doors with named open statements (`HornLimit`, `ShedIsWeil`), nothing closed.
