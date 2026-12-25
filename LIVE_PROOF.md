@@ -136,6 +136,9 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   every `0 ≤ β ≤ 1/4608` and every side (`vortexArea_box`). From a deletion bound with only nonnegative terms
   (`word_deficit_le`), the lattice code's duality and distance `L²`, a count of connected sheets (`oddSheetsOf`), and the
   identification `pairStiff = (Z − wordZ)/(2Z)` through `RH.OpenaiLawBridge` (`pairStiff_sheet`).
+  For every `SU(N)`, `N ≥ 2`, and any gauge group with a scalar centre element of prime order, in the same range of `β`:
+  `|⟨W(R × T)⟩| ≤ (N² + 1) (1152 (1 − e^{−2β}))^{RT}` (`wilson_area_strong_su`, `wilson_area_strong_centre`), from the deletion
+  bound on the public lattice (`twisted_deficit_le`) and the sheets modulo a prime (`oddSheetsQ`).
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 
