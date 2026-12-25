@@ -1,25 +1,15 @@
-import Vendor.Whole.Dec24.PenroseProcess.StiffnessAreaLaw
+import Vendor.Whole.Dec24.PenroseProcess.WilsonStiffness
 
-/-! The axioms of the theorems of `RH.PenroseProcess`, in `PenroseProcess.lean`, `MyersPerryProcess.lean` and
-`StiffnessAreaLaw.lean`, and of the ym_gap modules brought into the build for them (`ErgoStiffness`, `HoloCoupling`,
-`StiffnessPair`, `TwistRatio`). -/
+/-! The axioms of the theorems of `RH.PenroseProcess`, in `PenroseProcess.lean`, `MyersPerryProcess.lean`,
+`StiffnessAreaLaw.lean` and `WilsonStiffness.lean`, and of the ym_gap statements brought into the build that they use
+(`ErgoStiffness`, `HoloCoupling`, `StiffnessPair`, `TwistRatio`, and `KanazawaEndgame.tomboulis_yaffe`). -/
 
-#print axioms RH.PenroseProcess.rp_pair
-#print axioms RH.PenroseProcess.sqrt_mul_le_half
-#print axioms RH.PenroseProcess.irrShare_pair
-#print axioms RH.PenroseProcess.spin_sq_eq
-#print axioms RH.PenroseProcess.double_ratio_share
-#print axioms RH.PenroseProcess.photon_spin
-#print axioms RH.PenroseProcess.wilson_factor_eq_spin
-#print axioms RH.PenroseProcess.wilson_area_law_share
-#print axioms RH.PenroseProcess.tension_share
-#print axioms RH.PenroseProcess.hecke_adjoint_area_law_areas
-#print axioms RH.PenroseProcess.hecke_adjoint_area_law_stiffness
-#print axioms RH.PenroseProcess.doorStiff_horizons
-#print axioms RH.PenroseProcess.vortex_ratio_eq_velocity
-#print axioms RH.PenroseProcess.vortex_deficit_eq_stiffness
-#print axioms RH.PenroseProcess.vortex_deficit_eq_mined
-#print axioms RH.PenroseProcess.vortex_deficit_le
+#print axioms RH.PenroseProcess.cellZ_one_eq_wilsonZ
+#print axioms RH.PenroseProcess.integral_vortexObs
+#print axioms RH.PenroseProcess.electricObs_two
+#print axioms RH.PenroseProcess.deficit_eq_stiffness
+#print axioms RH.PenroseProcess.wilson_le_stiffness
+#print axioms RH.PenroseProcess.wilson_le_mined
 #print axioms RH.PenroseProcess.mpAreaUnit_eq
 #print axioms RH.PenroseProcess.mpAreaUnit_kerr
 #print axioms RH.PenroseProcess.mpKappa_pos
@@ -91,6 +81,22 @@ import Vendor.Whole.Dec24.PenroseProcess.StiffnessAreaLaw
 #print axioms RH.PenroseProcess.shareC_re_half_iff
 #print axioms RH.PenroseProcess.share_line_iff
 #print axioms RH.PenroseProcess.share_attractor
+#print axioms RH.PenroseProcess.rp_pair
+#print axioms RH.PenroseProcess.sqrt_mul_le_half
+#print axioms RH.PenroseProcess.irrShare_pair
+#print axioms RH.PenroseProcess.spin_sq_eq
+#print axioms RH.PenroseProcess.double_ratio_share
+#print axioms RH.PenroseProcess.photon_spin
+#print axioms RH.PenroseProcess.wilson_factor_eq_spin
+#print axioms RH.PenroseProcess.wilson_area_law_share
+#print axioms RH.PenroseProcess.tension_share
+#print axioms RH.PenroseProcess.hecke_adjoint_area_law_areas
+#print axioms RH.PenroseProcess.hecke_adjoint_area_law_stiffness
+#print axioms RH.PenroseProcess.doorStiff_horizons
+#print axioms RH.PenroseProcess.vortex_ratio_eq_velocity
+#print axioms RH.PenroseProcess.vortex_deficit_eq_stiffness
+#print axioms RH.PenroseProcess.vortex_deficit_eq_mined
+#print axioms RH.PenroseProcess.vortex_deficit_le
 #print axioms YangMills.ErgoStiffness.hasDerivAt_twist
 #print axioms YangMills.ErgoStiffness.hasDerivAt_logTwist
 #print axioms YangMills.ErgoStiffness.hasDerivAt_slope
@@ -134,3 +140,6 @@ import Vendor.Whole.Dec24.PenroseProcess.StiffnessAreaLaw
 #print axioms YangMills.TwistRatio.cellZ_ge_of_stiffness_le
 #print axioms YangMills.TwistRatio.cellZ_ge_of_involutive_le
 #print axioms YangMills.TwistRatio.cellZ_involutive_ge_start
+#print axioms YangMills.KanazawaEndgame.tomboulis_yaffe
+#print axioms YangMills.PinnedStiffness.stiffness_le
+#print axioms YangMills.PinnedStiffness.cellZ_torus_scalar

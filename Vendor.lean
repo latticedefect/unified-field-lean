@@ -12874,6 +12874,7 @@ import Vendor.Whole.Dec24.PenroseProcess.Axioms
 import Vendor.Whole.Dec24.PenroseProcess.MyersPerryProcess
 import Vendor.Whole.Dec24.PenroseProcess.PenroseProcess
 import Vendor.Whole.Dec24.PenroseProcess.StiffnessAreaLaw
+import Vendor.Whole.Dec24.PenroseProcess.WilsonStiffness
 import Vendor.Whole.Dec24.PlaneJoins.AE3Plane
 import Vendor.Whole.Dec24.PlaneJoins.AE3Star
 import Vendor.Whole.Dec24.PlaneJoins.BoostWick
@@ -13717,8 +13718,6 @@ import Vendor.Whole.Nov17.YmGapNewer.SurfaceGravity
 import Vendor.Whole.Nov17.YmGapNewer.Tables
 import Vendor.Whole.Nov17.YmGapNewer.TimeReflection
 import Vendor.Whole.Nov17.YmGapNewer.TomboulisYaffe
-import Vendor.Whole.Nov17.YmGapNewer.TraceConcentration
-import Vendor.Whole.Nov17.YmGapNewer.TraceDoubling
 import Vendor.Whole.Nov17.YmGapNewer.Translation
 import Vendor.Whole.Nov17.YmGapNewer.TreeFoldDoor
 import Vendor.Whole.Nov17.YmGapNewer.TwistRatio

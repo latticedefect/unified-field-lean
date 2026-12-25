@@ -42,10 +42,16 @@ for x in ['WickAngle', 'LadderGap', 'HalfBlock', 'E8Block', 'Level167Curves', 'R
           'Flip167', 'HorizonFlip', 'SurfaceGravity', 'ErgoHecke', 'ZeroPair', 'BlockAndCurve', 'QuaternionLadder', 'NormTwo',
           'LadderBridge', 'PlaquetteCell', 'ErgoStiffness', 'HoloCoupling', 'WilsonLoop', 'WilsonLaw', 'LinkClasses',
           'TimeReflection', 'HalfEnergy', 'ReflectionSplit', 'ReflectionPositivity', 'Translation', 'CenterSymmetry',
-          'TwistedTrace', 'PinnedStiffness', 'TwistRatio', 'StiffnessPair', 'TraceDoubling', 'TraceConcentration',
+          'TwistedTrace', 'PinnedStiffness', 'TwistRatio', 'StiffnessPair',
           'SliceGaussLaw', 'FluxSectors', 'TomboulisYaffe', 'ReflectionSchwarz', 'WilsonDoubling', 'VortexMerge',
           'VortexChain', 'KanazawaTheorem2', 'KanazawaEndgame']:
     IMPORTS['YMGap.' + x] = [HERE + x]
+# ym_gap modules that the tree already has as unit 64's definitions and theorems: used from there, not copied a second time.
+import glob
+for x in ['TraceDoubling', 'TraceConcentration']:
+    IMPORTS['YMGap.' + x] = (['Definitions.Def_U64_' + x]
+                             + sorted(f[:-5].replace('/', '.') for f in glob.glob(f'Theorems/Thm_YangMills_{x}_*.lean')))
+IMPORTS['YMGap.TraceConcentration'] = IMPORTS['YMGap.TraceDoubling'] + IMPORTS['YMGap.TraceConcentration']
 
 # OpenAI modules to copy into the port (module name in the submission -> same name under `OpenaiYm.`).
 OPENAI = ['YM.Space.Configurations', 'YM.Space.Orthogonal', 'YM.Mink.Geometry', 'YM.Mink.Lorentz', 'YM.Mink.Boost']
@@ -193,8 +199,6 @@ FILES = {
         ],
     ),
     # The Tomboulis-Yaffe bound on the Wilson loops of the lattice, `KanazawaEndgame.tomboulis_yaffe`, and its import cone.
-    'TraceDoubling': dict(drop=[], extra=[], cuts=[], repairs=[]),
-    'TraceConcentration': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'SliceGaussLaw': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'FluxSectors': dict(drop=[], extra=[], cuts=[], repairs=[]),
     'TomboulisYaffe': dict(drop=[], extra=[], cuts=[], repairs=[]),
