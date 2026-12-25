@@ -51,7 +51,8 @@ include h in
 theorem w480638 {J : Type*} {g : Ω → J → ℝ} (hg : Measurable g)
     (up : ∀ i a, C.cell {ω | a ≤ g ω i} ∈ 𝒟) (w807418 : ∀ i a, C.cell {ω | a ≤ -g ω i} ∈ 𝒟) {F : Set (J → ℝ)}
     (hF : MeasurableSet F) : C.cell (g ⁻¹' F) ∈ 𝒟 := by
-  have w766448 : Measurable[h.w454229 C] g := @Measurable.of_eval _ _ _ (h.w454229 C) _ g fun i =>
+  -- PORT: their `Measurable.of_eval` is our `measurable_pi_lambda` (the same implicit arguments, then the function)
+  have w766448 : Measurable[h.w454229 C] g := @measurable_pi_lambda _ _ _ (h.w454229 C) _ g fun i =>
     h.w151324 C ((measurable_pi_apply i).comp hg) (up i) (w807418 i)
   exact (w766448 hF).2.1
 end w481926

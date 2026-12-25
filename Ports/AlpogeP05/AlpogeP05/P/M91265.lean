@@ -7,6 +7,7 @@ module
 public import AlpogeP05.P.M72910  -- PORT: their `P.M72910`
 import AlpogeP05.P.M12669  -- PORT: their `P.M12669`
 public import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (Ports/AlpogeZeros/AlpogeZeros/PortShim.lean, imported, not copied)
+public import AlpogeZeros.Backport.FinsetProdLeOne  -- PORT: lemmas of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/FinsetProdLeOne.lean, imported, not copied)
 
 @[expose] public section
 

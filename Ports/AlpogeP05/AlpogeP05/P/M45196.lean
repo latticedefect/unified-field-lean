@@ -37,7 +37,8 @@ private theorem w669268 (S : Finset (HeightOneSpectrum (𝓞 F))) :
 private noncomputable def v586620 (w : HeightOneSpectrum (𝓞 L)) : HeightOneSpectrum (𝓞 F) where
   asIdeal := w.asIdeal.comap (algebraMap (𝓞 F) (𝓞 L))
   isPrime := Ideal.comap_isPrime _ _
-  ne_bot := Ideal.IsIntegral.under_ne_bot (𝓞 F) w.ne_bot
+  -- PORT: their `Ideal.IsIntegral.under_ne_bot` is our `Ideal.under_ne_bot`
+  ne_bot := Ideal.under_ne_bot (𝓞 F) w.ne_bot
 
 private theorem w418721 (w : HeightOneSpectrum (𝓞 L)) (x : F) :
     w.valuation L (algebraMap F L x) =

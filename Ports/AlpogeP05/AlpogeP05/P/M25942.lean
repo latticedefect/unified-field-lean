@@ -143,7 +143,8 @@ theorem w050165 (β : w846893.v973332 dep) :
   have hK : S.X.v436134 S.P ≤ S.X.C.cell S.P.w207015ᶜ ⊔ S.X.C.cell T := by
     rw [← S.X.C.w816944 _ _ hV.compl hT]
     refine S.X.C.w872841 (S.P.w352401.diff S.P.w041753) (hV.compl.union hT)
-      (LE.le.eventuallySubset fun ω h => ?_)
+      -- PORT: their `LE.le.eventuallySubset` (`s ⊆ t → s ≤ᶠ[l] t`) is our `LE.le.eventuallyLE`
+      (LE.le.eventuallyLE fun ω h => ?_)
     by_contra hω
     simp only [Set.mem_union, Set.mem_compl_iff, not_or, not_not, T, Set.mem_ofPred_eq, not_exists, not_le] at hω
     exact h.2 ⟨hω.1, fun β' => ⟨(h.1 β').2, hω.2 β'⟩⟩
@@ -151,7 +152,8 @@ theorem w050165 (β : w846893.v973332 dep) :
     S.X.w402734 β _ {v | ∀ β', S.P.A ≤ v β' ∧ v β' < S.P.A + S.P.Δ} (by measurability)
   have w630835 : w553964 (E ⊓ (Y ⊓ S.X.M S.P ⊔ S.X.v436134 S.P)) ≤ w553964 (E ⊓ Y) + val (S.X.C.cell T) :=
     w103737 (S.X.C.w966704 hV) keep
-      (S.X.C.w872841 (S.w895583 _) hV (LE.le.eventuallySubset fun ω h => h.1.1))
+      -- PORT: their `LE.le.eventuallySubset` (`s ⊆ t → s ≤ᶠ[l] t`) is our `LE.le.eventuallyLE`
+      (S.X.C.w872841 (S.w895583 _) hV (LE.le.eventuallyLE fun ω h => h.1.1))
       (by rw [sup_assoc]; exact sup_le_sup inf_le_left hK)
   rw [S.X.C.w950659 T hT, S.X.law] at w630835
   rw [← S.m.w895121 Y, ← S.m.lift_inf _ _ le_sup_right]
@@ -184,7 +186,8 @@ private theorem w543982 (β : w846893.v973332 dep) (i : ℕ) {H H' : Set (w84689
 private theorem w893205 : S.m.a.G.v121055 {d | ∀ β', S.w726233 d β' ≤ 2 * S.w856897} ≤
     S.m.lift (S.X.C.cell (S.P.w682062 ∩ {ω | ∀ β', S.P.y ω β' ≤ 2 * S.w856897 + 2})) := by
   refine S.m.a.G.v796781 fun d hd => (S.m.w389415 d).trans (S.m.mono (S.X.C.w872841 ?_ (S.w895583 _)
-    (LE.le.eventuallySubset fun ω h => ⟨h.1, fun β' => ?_⟩)))
+    -- PORT: their `LE.le.eventuallySubset` (`s ⊆ t → s ≤ᶠ[l] t`) is our `LE.le.eventuallyLE`
+    (LE.le.eventuallyLE fun ω h => ⟨h.1, fun β' => ?_⟩)))
   · have := S.P.w880542 (B := w846893.v973332 dep)
     refine S.P.w041753.inter ?_
     measurability

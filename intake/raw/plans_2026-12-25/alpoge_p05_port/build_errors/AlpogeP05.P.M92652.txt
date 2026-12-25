@@ -1,0 +1,497 @@
+⚠ [8721/9051] Replayed AlpogeP05.Q.M96161
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:102:4: `Finsupp.mapDomain_notin_range` has been deprecated: Use `Finsupp.mapDomain_of_notMem_range` instead
+⚠ [8734/9051] Replayed AlpogeP05.Q.M76212
+warning: Ports/AlpogeP05/AlpogeP05/Q/M76212.lean:232:22: This simp argument is unused:
+  Set.mem_ofPred_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [w165290] at this ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8756/9420] Replayed AlpogeP05.P.M22577
+warning: Ports/AlpogeP05/AlpogeP05/P/M22577.lean:33:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w080086.w707953`:
+  [Fintype Q]
+  [DecidableEq Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Q] [DecidableEq Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M22577.lean:36:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w080086.w523517`:
+  [Fintype Q]
+  [DecidableEq Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Q] [DecidableEq Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M22577.lean:47:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w080086.w421486`:
+  [Fintype Q]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype Q] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M22577.lean:48:12: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8826/9420] Replayed AlpogeP05.P.M59042
+warning: Ports/AlpogeP05/AlpogeP05/P/M59042.lean:61:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [8866/9420] Replayed AlpogeP05.P.M03765
+warning: Ports/AlpogeP05/AlpogeP05/P/M03765.lean:75:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8890/9420] Replayed AlpogeP05.P.M10674
+warning: Ports/AlpogeP05/AlpogeP05/P/M10674.lean:105:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w520121`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8892/9420] Replayed AlpogeP05.P.M19375
+warning: Ports/AlpogeP05/AlpogeP05/P/M19375.lean:35:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w478944.symm`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M19375.lean:36:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w858241`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M19375.lean:48:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w064423`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8920/9420] Replayed AlpogeP05.P.M80258
+warning: Ports/AlpogeP05/AlpogeP05/P/M80258.lean:25:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M80258.lean:27:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8973/9420] Replayed AlpogeP05.P.M19394
+warning: Ports/AlpogeP05/AlpogeP05/P/M19394.lean:76:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.v747052.w442151`:
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M19394.lean:107:36: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8984/9420] Replayed AlpogeP05.P.M60539
+warning: Ports/AlpogeP05/AlpogeP05/P/M60539.lean:57:13: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M60539.lean:58:49: This simp argument is unused:
+  v695908
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.inf_insert, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M60539.lean:134:21: This simp argument is unused:
+  w237600
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9004/9420] Replayed AlpogeP05.P.M23373
+warning: Ports/AlpogeP05/AlpogeP05/P/M23373.lean:39:6: Variable name `ι` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ι
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9053/9420] Replayed AlpogeP05.Q.M18194
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:35:23: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:135:15: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:182:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:198:42: `MvPolynomial.mem_vars` has been deprecated: Use `MvPolynomial.mem_vars_iff_mem_support` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:201:28: `MvPolynomial.mem_vars` has been deprecated: Use `MvPolynomial.mem_vars_iff_mem_support` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:259:62: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:259:64: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:259:70: Variable name `P` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:267:57: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.weight_apply, Finsupp.sum, Nat.cast_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:309:72: `MvPolynomial.mem_vars` has been deprecated: Use `MvPolynomial.mem_vars_iff_mem_support` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:313:43: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.weight_apply, Finsupp.sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9054/9420] Replayed AlpogeP05.Q.M31110
+warning: Ports/AlpogeP05/AlpogeP05/Q/M31110.lean:172:14: Variable name `j` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _j
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9055/9420] Replayed AlpogeP05.Q.M97701
+warning: Ports/AlpogeP05/AlpogeP05/Q/M97701.lean:20:0: automatically included section variable(s) unused in theorem `AlpogeP05.w548559.w695311`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M97701.lean:53:0: automatically included section variable(s) unused in theorem `AlpogeP05.w548559.w323136`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9061/9420] Replayed AlpogeP05.P.M44118
+warning: Ports/AlpogeP05/AlpogeP05/P/M44118.lean:54:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w323136`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9062/9420] Replayed AlpogeP05.Q.M54411
+warning: Ports/AlpogeP05/AlpogeP05/Q/M54411.lean:122:0: automatically included section variable(s) unused in theorem `AlpogeP05.w548559.w265716.toR`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M54411.lean:127:0: automatically included section variable(s) unused in theorem `AlpogeP05.w548559.w790130.toI`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9063/9420] Replayed AlpogeP05.P.M28137
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:58:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w763942`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:97:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w606670`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:98:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w516864`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:99:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w910113`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:100:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w230301`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:101:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w423200`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:204:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w162881`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:209:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w290997`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:212:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w270185`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:293:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w278581`:
+  [Fact (Nat.Prime p)]
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:321:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w651624`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:352:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w566167`:
+  [Fact (Nat.Prime p)]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:376:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w073237`:
+  [Fact (Nat.Prime p)]
+  [Finite ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [Finite ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M28137.lean:378:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w125098`:
+  [Fact (Nat.Prime p)]
+  [Finite ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [Finite ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9065/9420] Replayed AlpogeP05.P.M19582
+warning: Ports/AlpogeP05/AlpogeP05/P/M19582.lean:127:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w037506`:
+  [Fact (Nat.Prime p)]
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fact (Nat.Prime p)] [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M19582.lean:145:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w213596`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9066/9420] Replayed AlpogeP05.P.M14023
+warning: Ports/AlpogeP05/AlpogeP05/P/M14023.lean:127:60: This simp argument is unused:
+  AddMonoidAlgebra.coeff_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq', Finsupp.zero_apply] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M14023.lean:127:89: This simp argument is unused:
+  Finsupp.zero_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [coeff_sum, coeff_monomial, Finset.sum_ite_eq', AddMonoidAlgebra.coeff_zero] at h1
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [9070/9420] Replayed AlpogeP05.P.M62172
+warning: Ports/AlpogeP05/AlpogeP05/P/M62172.lean:33:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w190906.w445809`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M62172.lean:45:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w190906.v692861`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M62172.lean:54:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w190906.w802741`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M62172.lean:64:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w710721.v796371`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M62172.lean:68:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w710721.v681293`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M62172.lean:98:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w160280`:
+  [Infinite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Infinite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M62172.lean:113:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w402816`:
+  [Infinite K]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Infinite K] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9077/9420] Replayed AlpogeP05.P.M17682
+warning: Ports/AlpogeP05/AlpogeP05/P/M17682.lean:139:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w103947`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M17682.lean:149:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w846893.w922275`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9124/9420] Replayed AlpogeP05.P.M53795
+warning: Ports/AlpogeP05/AlpogeP05/P/M53795.lean:32:87: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9240/9420] Replayed AlpogeP05.P.M17822
+warning: Ports/AlpogeP05/AlpogeP05/P/M17822.lean:74:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.v174784.w585881.w565240`:
+  [DecidableEq ρ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ρ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9285/9420] Replayed AlpogeP05.P.M16707
+warning: Ports/AlpogeP05/AlpogeP05/P/M16707.lean:112:42: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9286/9420] Replayed AlpogeP05.P.M24852
+warning: Ports/AlpogeP05/AlpogeP05/P/M24852.lean:19:0: Definition `AlpogeP05.w357961.v174784.w745815` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [9315/9420] Replayed AlpogeP05.P.M27840
+warning: Ports/AlpogeP05/AlpogeP05/P/M27840.lean:65:4: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [9350/9420] Replayed AlpogeP05.P.M98607
+warning: Ports/AlpogeP05/AlpogeP05/P/M98607.lean:39:63: Variable name `hj` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hj
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9382/9420] Replayed AlpogeP05.P.M74161
+warning: Ports/AlpogeP05/AlpogeP05/P/M74161.lean:22:89: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [9394/9420] Replayed AlpogeP05.P.M29448
+warning: Ports/AlpogeP05/AlpogeP05/P/M29448.lean:27:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w779380.w917798`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9397/9420] Replayed AlpogeP05.P.M33397
+warning: Ports/AlpogeP05/AlpogeP05/P/M33397.lean:27:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w779380.w642609`:
+  [Fintype B]
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M33397.lean:30:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w779380.w448273`:
+  [Fintype B]
+  [DecidableEq B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] [DecidableEq B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [9404/9420] Replayed AlpogeP05.P.M59107
+warning: Ports/AlpogeP05/AlpogeP05/P/M59107.lean:27:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w779380.w110173`:
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M59107.lean:51:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w560388.w779380.w478944.w880542`:
+  [Fintype B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [9411/9420] Built AlpogeP05.P.M27339 (3.1s)
+✔ [9412/9420] Built AlpogeP05.P.M06566 (5.1s)
+✔ [9413/9420] Built AlpogeP05.P.M51285 (2.7s)
+✔ [9414/9420] Built AlpogeP05.P.M19143 (3.6s)
+✔ [9415/9420] Built AlpogeP05.P.M30928 (3.2s)
+✔ [9416/9420] Built AlpogeP05.P.M69628 (3.0s)
+✖ [9417/9420] Building AlpogeP05.P.M92652 (3.8s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/P/M92652.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M92652.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M92652.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M92652.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M92652.setup.json --json
+error: Ports/AlpogeP05/AlpogeP05/P/M92652.lean:94:7: typeclass instance problem is stuck
+  LE ?m.321
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `LE` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: Ports/AlpogeP05/AlpogeP05/P/M92652.lean:117:7: typeclass instance problem is stuck
+  LE ?m.398
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `LE` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeP05.P.M92652
+error: build failed
+memguard: lowest available 12209 MB, largest Lean process 2854 MB, 17 s compiling, done

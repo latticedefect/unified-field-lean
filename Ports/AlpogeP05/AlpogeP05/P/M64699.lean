@@ -6,6 +6,7 @@ module
 
 public import AlpogeP05.P.M91480  -- PORT: their `P.M91480`
 public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
+public import AlpogeP05.Backport.Convert  -- PORT: their pin's `convert`, which closes instance equalities (AlpogeP05/Backport/Convert.lean)
 
 @[expose] public section
 
@@ -65,6 +66,12 @@ theorem w056912 {Z : σ → w453644} {z : σ → ℕ → ℝ} (h : R.v490046 Z z
   refine ((h.w542664 fun i v => (c i : ℤ) * v α + a i * v γ).add (w291607 (h.2.1 α) hc)).mono'
     (Eventually.of_forall fun _ => w859181 _ _) ?_
   filter_upwards [hac, hc] with i hac hc
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map ((w220534 c • Z α + w220534 a • Z γ) i)) :=
+    Measure.isProbabilityMeasure_map (w208564 (show Loc ((w220534 c • Z α + w220534 a • Z γ) i) from
+      ((h.1 α i).v908891 (h.1 γ i)).comp fun v => c i * v.1 + a i * v.2)).aemeasurable
+  haveI : IsProbabilityMeasure ((Measure.pi fun α => w631431 (z α i)).map fun v : σ → ℤ => (c i : ℤ) * v α + a i * v γ) :=
+    Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable
   refine (w460993 _ _ _).trans (add_le_add le_rfl ?_)
   have := w564441 (z α i) (z γ i) hc.1 hac
   rwa [← w311346 (fun α => w631431 (z α i)) w713276, Measure.map_map Measurable.of_discrete Measurable.of_discrete]
@@ -112,6 +119,17 @@ theorem w871138 {X Y : κ → w453644} {W : τ → w453644} {x y : ℕ → ℝ} 
   have w066773 := w396073 (fun s => w631431 (Sum.elim (fun _ => x) (Sum.elim (fun _ => y) w) s i))
     (fun s => w842384 (Q s i)) (φ i) (ψ i)
   simp only [Sum.elim_inl, Sum.elim_inr] at w066773
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map fun ω α =>
+      Sum.elim (fun k => w220534 u • X k + Y k) (Sum.elim X W) α i ω % (Q α i : ℤ)) := by
+    convert Measure.isProbabilityMeasure_map (μ := w682678) ((Measurable.of_discrete (f := fun v : κ ⊕ κ ⊕ τ → ℤ =>
+      v569708 (fun k => φ i k (v (.inl k), v (.inr (.inl k))), fun β => ψ i β (v (.inr (.inr β)))))).comp
+      (w628370 (h.1 · i))).aemeasurable using 2
+    funext ω s
+    rcases s with k | k | β <;> rfl
+  haveI := Measure.isProbabilityMeasure_map (μ := Measure.pi fun s => w631431 (Sum.elim (fun _ => x) (Sum.elim (fun _ => y) w) s i))
+    (f := fun v => v569708 (fun k => φ i k (v (.inl k), v (.inr (.inl k))), fun β => ψ i β (v (.inr (.inr β)))))
+    Measurable.of_discrete.aemeasurable
   refine (w460993 _ _ _).trans (add_le_add (le_of_eq ?_) w066773)
   refine congrArg (fun F => w514042 (w682678.map F) _) (funext fun ω => funext fun s => ?_)
   rcases s with k | k | β <;> rfl

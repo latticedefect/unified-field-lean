@@ -18,6 +18,12 @@ open scoped NNReal BigOperators ENNReal
 
 namespace w357961.w075803.w150153
 
+-- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)` (theirs does for every `f`); every map here starts from a discrete space, where it is sound: a local instance, as P/M74467 (the project-zeros port's P/M74467)
+private theorem w_port_isProbabilityMeasure_map {γ δ : Type*} [MeasurableSpace γ] [DiscreteMeasurableSpace γ]
+    [MeasurableSpace δ] {μ : Measure γ} [IsProbabilityMeasure μ] {f : γ → δ} : IsProbabilityMeasure (μ.map f) :=
+  Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable
+attribute [local instance] w_port_isProbabilityMeasure_map
+
 section w206673
 variable {α β γ : Type} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
   [DiscreteMeasurableSpace α] [DiscreteMeasurableSpace β] [DiscreteMeasurableSpace γ]

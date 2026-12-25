@@ -95,7 +95,8 @@ theorem w956748 : S.m.a.G.v121055 (w114254 S a) ≤
     S.m.lift (S.X.C.cell (S.P.w533395 (w778835 _ (a - 2) (a + S.P.Δ + 3)))) := by
   refine S.m.a.G.v796781 fun d hd => (S.m.w389415 d).trans (S.m.mono ?_)
   refine S.X.C.w872841 (S.P.w041753.inter ?_) (S.P.w809042 (w790866 _ _))
-    (LE.le.eventuallySubset fun ω hω => ⟨hω.1.1, w226348.2 fun β => ?_⟩)
+    -- PORT: their `LE.le.eventuallySubset` (`s ⊆ t → s ≤ᶠ[l] t`) is our `LE.le.eventuallyLE`
+    (LE.le.eventuallyLE fun ω hω => ⟨hω.1.1, w226348.2 fun β => ?_⟩)
   · rw [Set.ofPred_forall]
     exact .iInter fun β => measurableSet_le
       (((measurable_pi_apply β).comp S.P.w880542).sub_const _).abs measurable_const

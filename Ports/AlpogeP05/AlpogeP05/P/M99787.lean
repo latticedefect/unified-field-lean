@@ -4,6 +4,7 @@ module
 -- Apache-2.0; Lean proofs attributed to Levent Alpöge, an anonymous collaborator and Claude. Written by
 -- intake/raw/plans_2026-12-25/alpoge_p05_port/tools/stage.py; the lines marked `-- PORT:` are the only changes.
 public import AlpogeP05.P.M15260  -- PORT: their `P.M15260`
+public import AlpogeP05.Backport.WithZeroExp  -- PORT: lemmas of Mathlib newer than our pin (AlpogeP05/Backport/WithZeroExp.lean)
 
 @[expose] public section
 

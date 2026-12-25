@@ -98,7 +98,8 @@ lemma v205952 (h : w478944 k w824431 P) (L : v752461 k.a k.e k.K k.n₀) (X : w3
       fun p => by simp⟩ s1 (w040329 ▸ h.w774412) h.w883414 h.w300175
   have w624511 := w687376 (T := P.T) (Q := Fin P.W₀) s2 w247127 h.w744651 (by simp) h.w398654 (by simpa using h.w668428) h.w071046
     (by simpa [v037641.w949636] using h.w934026)
-  have w175595 : card (Fin P.W₀ × Fin (P.w730013 false) ⊕ Fin P.w103826 × Fin (P.w730013 true)) = P.w072758 := by simp [v037641.w072758, v037641.w730013]
+  -- PORT: our `simp` unfolds `P.w730013 b` inside `Fin _` but not in its `Fintype` instance, so `Fintype.card_fin` no longer matches; take the cardinalities first
+  have w175595 : card (Fin P.W₀ × Fin (P.w730013 false) ⊕ Fin P.w103826 × Fin (P.w730013 true)) = P.w072758 := by simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]; simp [v037641.w072758, v037641.w730013]
   have w886459 := w497969 (w196953 := P.w196953 k) (T := P.T) (W := P.W₃) (k := P.w219224)
     (J := Fin P.W₀ × Fin (P.w730013 false) ⊕ Fin P.w103826 × Fin (P.w730013 true))
     (c := P.c + (P.w743629 k + (P.p₂ k).S) * 2 ^ P.T) w187560 h.w109557 h.d1 h.d2

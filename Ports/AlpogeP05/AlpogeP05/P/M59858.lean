@@ -54,7 +54,10 @@ private theorem w083346 (w512847 : R.v490046 Z z) (w713276 : α ≠ γ)
   · have small : R.w098372 (fun i ω => u * Z γ i ω) fun i => |(u : ℝ)| * Real.exp (z α i) / R.J i := by
       refine (w512847.w905906 γ).v746011.mono' (.of_forall fun _ => measureReal_nonneg) ?_
       filter_upwards [hz, w913560.w508728.eventually_gt_atTop 0] with i hi w513829
-      refine measureReal_mono fun ω (hω : _ < _) => lt_of_le_of_lt (b := Real.exp (z α i) / R.J i) ?_ ?_
+      -- PORT: our unifier does not read `ω ∈ {ω | a < b}` as `_ < _` (binder and result); unfold the membership first
+      refine measureReal_mono fun ω hω => ?_
+      rw [Set.mem_ofPred_eq] at hω ⊢
+      refine lt_of_le_of_lt (b := Real.exp (z α i) / R.J i) ?_ ?_
       · rwa [le_div_iff₀ w513829, ← Real.exp_log w513829, ← Real.exp_add, Real.exp_le_exp]
       · rwa [Int.cast_mul, abs_mul, mul_div_assoc, mul_lt_mul_iff_right₀ (abs_pos.2 (Int.cast_ne_zero.2 hu))] at hω
     obtain ⟨w024166, law⟩ := w913560.w189246 w512847 α (fun _ x => u * x γ)

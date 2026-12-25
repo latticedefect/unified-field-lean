@@ -911,3 +911,119 @@ round 243: M60497 built, M57599 built, M90471 built, M61071 built, M71124 built,
 round 244: M37059 built, M04637 built, M95056 built, M72910 built, M91265 FAILED 15 s; 1881/2254 built, 2 set aside; memguard: lowest available 15422 MB, largest Lean process 2812 MB, 9 s compiling, done; 4423 s total
 round 245: M20205 built, M18624 built, M55487 built, M77803 built, M11587 built 23 s; 1886/2254 built, 2 set aside; memguard: lowest available 13971 MB, largest Lean process 3100 MB, 17 s compiling, done; 4447 s total
 round 246: M38830 built, M71162 built, M61378 built 23 s; 1889/2254 built, 2 set aside; memguard: lowest available 11392 MB, largest Lean process 3301 MB, 15 s compiling, done; 4469 s total
+round 247: M44470 built, M89301 FAILED, M22157 not reached, M91195 not reached, M70938 built, M15442 built, M81527 built, M69998 built, M71855 built 20 s; 1895/2254 built, 2 set aside; memguard: lowest available 13679 MB, largest Lean process 2805 MB, 12 s compiling, done; 4491 s total
+round 248: M83421 built, M06566 FAILED, M19143 not reached, M30928 not reached, M69628 not reached, M92652 not reached, M89801 not reached, M19465 not reached, M72677 built 13 s; 1897/2254 built, 3 set aside; memguard: lowest available 12244 MB, largest Lean process 2812 MB, 7 s compiling, done; 4506 s total
+  repair: membership fix P/M94311.lean [55]
+round 249: M94311 FAILED, M62154 not reached, M14511 built 8 s; 1898/2254 built, 4 set aside; memguard: lowest available 11791 MB, largest Lean process 2746 MB, 3 s compiling, done; 4516 s total
+round 250: M94311 FAILED, M39365 not reached, M98863 not reached, M95957 not reached, M44548 not reached, M28404 built, M06831 built 10 s; 1900/2254 built, 4 set aside; memguard: lowest available 11458 MB, largest Lean process 2745 MB, 5 s compiling, done; 4528 s total
+round 251: M38440 FAILED, M04207 built 10 s; 1901/2254 built, 5 set aside; memguard: lowest available 11366 MB, largest Lean process 2762 MB, 3 s compiling, done; 4539 s total
+round 252: M43550 built, M16723 built, M45267 built 13 s; 1904/2254 built, 5 set aside; memguard: lowest available 10114 MB, largest Lean process 2751 MB, 7 s compiling, done; 4553 s total
+round 253: M72738 built, M01316 built 10 s; 1906/2254 built, 5 set aside; memguard: lowest available 10370 MB, largest Lean process 2745 MB, 4 s compiling, done; 4563 s total
+round 254: M91265 built, M38209 built, M73519 built, M63383 built, M31534 built, M06566 FAILED, M19143 not reached, M30928 not reached, M69628 not reached, M92652 not reached, M89801 not reached, M19465 not reached, M38633 not reached 24 s; 1911/2254 built, 4 set aside; memguard: lowest available 9570 MB, largest Lean process 2802 MB, 14 s compiling, done; 4589 s total
+round 255: M94061 built, M44211 built, M07424 built, M75012 built, M30288 built, M79016 built, M73540 built, M76029 built, M63356 built, M29879 built 33 s; 1921/2254 built, 4 set aside; memguard: lowest available 9818 MB, largest Lean process 2785 MB, 23 s compiling, done; 4622 s total
+round 256: M46504 built, M13825 built, M79771 built 12 s; 1924/2254 built, 4 set aside; memguard: lowest available 12468 MB, largest Lean process 2790 MB, 6 s compiling, done; 4634 s total
+round 257: M17822 built, M13137 built, M96901 built, M67777 built, M04281 built 13 s; 1929/2254 built, 4 set aside; memguard: lowest available 13664 MB, largest Lean process 2806 MB, 8 s compiling, done; 4648 s total
+round 258: M58270 built, M10205 built, M76109 built, M77502 built 9 s; 1933/2254 built, 4 set aside; memguard: lowest available 13444 MB, largest Lean process 2756 MB, 6 s compiling, done; 4657 s total
+round 259: M27339 built, M51285 built, M06566 built, M19143 built, M30928 built, M69628 built, M92652 FAILED, M89801 not reached, M19465 not reached, M38633 not reached 25 s; 1939/2254 built, 4 set aside; memguard: lowest available 12209 MB, largest Lean process 2854 MB, 17 s compiling, done; 4685 s total
+round 260: M25942 built, M43370 built, M58451 built, M69968 built, M64188 built, M07581 FAILED, M04441 not reached 17 s; 1944/2254 built, 5 set aside; memguard: lowest available 12581 MB, largest Lean process 2872 MB, 11 s compiling, done; 4704 s total
+round 261: M61727 FAILED, M91480 FAILED, M64699 not reached, M40987 not reached, M93897 not reached 8 s; 1944/2254 built, 7 set aside; memguard: lowest available 12317 MB, largest Lean process 2756 MB, 3 s compiling, done; 4713 s total
+round 262: M94317 built, M13140 built 7 s; 1946/2254 built, 7 set aside; memguard: lowest available 13049 MB, largest Lean process 2739 MB, 2 s compiling, done; 4720 s total
+round 263: M43079 built, M96674 built, M00617 built, M22940 built, M97878 built, M68204 built 20 s; 1952/2254 built, 7 set aside; memguard: lowest available 12902 MB, largest Lean process 2786 MB, 13 s compiling, done; 4740 s total
+round 264: M89301 built, M22157 built, M91195 built, M14770 built, M38207 built, M96899 built, M08528 built, M08401 built 24 s; 1960/2254 built, 6 set aside; memguard: lowest available 12499 MB, largest Lean process 6205 MB, 18 s compiling, done; 4764 s total
+round 265: M87397 built, M35792 built, M42804 built 10 s; 1963/2254 built, 6 set aside; memguard: lowest available 12230 MB, largest Lean process 2785 MB, 5 s compiling, done; 4774 s total
+round 266: M45997 built, M92612 built, M21700 built, M78307 built 8 s; 1967/2254 built, 6 set aside; memguard: lowest available 12020 MB, largest Lean process 2767 MB, 4 s compiling, done; 4782 s total
+round 267: M05683 built, M87443 built 7 s; 1969/2254 built, 6 set aside; memguard: lowest available 16768 MB, largest Lean process 2765 MB, 3 s compiling, done; 4789 s total
+round 268: M59858 FAILED, M10585 built 9 s; 1970/2254 built, 7 set aside; memguard: lowest available 15840 MB, largest Lean process 2757 MB, 3 s compiling, done; 4801 s total
+round 269: M18668 built, M02445 built 7 s; 1972/2254 built, 7 set aside; memguard: lowest available 15039 MB, largest Lean process 2754 MB, 2 s compiling, done; 4808 s total
+round 270: M77111 built, M71135 built, M54745 built, M37323 built, M35848 built, M74502 built, M01521 built 27 s; 1979/2254 built, 7 set aside; memguard: lowest available 13273 MB, largest Lean process 2808 MB, 18 s compiling, done; 4834 s total
+round 271: M84723 built, M27851 built, M73236 built, M46114 built, M84940 built, M32500 built, M21092 built, M27901 built 28 s; 1987/2254 built, 7 set aside; memguard: lowest available 11688 MB, largest Lean process 2781 MB, 20 s compiling, done; 4862 s total
+round 272: M71062 built, M39996 built, M87873 built 11 s; 1990/2254 built, 7 set aside; memguard: lowest available 13515 MB, largest Lean process 2817 MB, 6 s compiling, done; 4873 s total
+round 273: M25011 built, M72762 built 14 s; 1992/2254 built, 7 set aside; memguard: lowest available 12285 MB, largest Lean process 6070 MB, 9 s compiling, done; 4887 s total
+round 274: M23734 built, M16726 built, M31573 built 14 s; 1995/2254 built, 7 set aside; memguard: lowest available 12726 MB, largest Lean process 5980 MB, 9 s compiling, done; 4901 s total
+round 275: M38318 built, M02278 built, M35376 built, M96158 built 13 s; 1999/2254 built, 7 set aside; memguard: lowest available 12845 MB, largest Lean process 5885 MB, 8 s compiling, done; 4913 s total
+round 276: M89925 built, M72764 built, M01112 built 11 s; 2002/2254 built, 7 set aside; memguard: lowest available 12799 MB, largest Lean process 5768 MB, 7 s compiling, done; 4925 s total
+round 277: M68726 built, M60053 built 13 s; 2004/2254 built, 7 set aside; memguard: lowest available 12854 MB, largest Lean process 5908 MB, 8 s compiling, done; 4937 s total
+round 278: M28478 built, M28248 built 7 s; 2006/2254 built, 7 set aside; memguard: lowest available 13142 MB, largest Lean process 2741 MB, 3 s compiling, done; 4945 s total
+round 279: M92652 built, M89801 built, M19465 built, M38633 built, M61225 built, M94311 built, M39365 FAILED, M61352 not reached, M71116 not reached 23 s; 2012/2254 built, 6 set aside; memguard: lowest available 12783 MB, largest Lean process 2831 MB, 17 s compiling, done; 4970 s total
+round 280: M38440 built, M62154 built 9 s; 2014/2254 built, 5 set aside; memguard: lowest available 14172 MB, largest Lean process 2792 MB, 3 s compiling, done; 4978 s total
+round 281: M07581 built, M04441 FAILED, M61727 built 13 s; 2016/2254 built, 4 set aside; memguard: lowest available 13467 MB, largest Lean process 2803 MB, 8 s compiling, done; 4993 s total
+round 282: M79394 built, M84580 built, M91480 built, M64699 FAILED, M40987 not reached, M93897 not reached 13 s; 2019/2254 built, 4 set aside; memguard: lowest available 14117 MB, largest Lean process 2798 MB, 8 s compiling, done; 5009 s total
+round 283: M59858 built, M90239 built, M70859 built, M16449 built, M68131 built, M11001 built 24 s; 2025/2254 built, 3 set aside; memguard: lowest available 13555 MB, largest Lean process 2810 MB, 17 s compiling, done; 5033 s total
+round 284: M94539 built, M01460 FAILED, M59450 not reached, M62512 built 10 s; 2027/2254 built, 4 set aside; memguard: lowest available 14709 MB, largest Lean process 2845 MB, 5 s compiling, done; 5045 s total
+round 285: M07981 built, M36501 built 7 s; 2029/2254 built, 4 set aside; memguard: lowest available 14501 MB, largest Lean process 2762 MB, 3 s compiling, done; 5052 s total
+round 286: M54146 built, M77866 built, M19258 built, M56470 FAILED 10 s; 2032/2254 built, 5 set aside; memguard: lowest available 13849 MB, largest Lean process 2755 MB, 5 s compiling, done; 5063 s total
+round 287: M90070 built, M34170 built 10 s; 2034/2254 built, 5 set aside; memguard: lowest available 13489 MB, largest Lean process 5910 MB, 6 s compiling, done; 5074 s total
+round 288: M21597 built, M37448 built 12 s; 2036/2254 built, 5 set aside; memguard: lowest available 13097 MB, largest Lean process 5938 MB, 7 s compiling, done; 5086 s total
+round 289: M29216 built, M35059 FAILED 9 s; 2037/2254 built, 6 set aside; memguard: lowest available 13110 MB, largest Lean process 6002 MB, 5 s compiling, done; 5097 s total
+round 290: M81211 built, M31250 built, M05968 built, M20729 built 19 s; 2041/2254 built, 6 set aside; memguard: lowest available 13104 MB, largest Lean process 6032 MB, 13 s compiling, done; 5116 s total
+round 291: M81492 built, M87969 built, M96923 built, M67784 built, M63528 built, M44421 built 24 s; 2047/2254 built, 6 set aside; memguard: lowest available 13286 MB, largest Lean process 5982 MB, 16 s compiling, done; 5139 s total
+round 292: M11191 built, M44652 built, M09399 built, M93498 built, M07721 built 17 s; 2052/2254 built, 6 set aside; memguard: lowest available 13104 MB, largest Lean process 5841 MB, 10 s compiling, done; 5156 s total
+round 293: M12133 built, M15300 built, M28980 built 10 s; 2055/2254 built, 6 set aside; memguard: lowest available 13676 MB, largest Lean process 2842 MB, 5 s compiling, done; 5166 s total
+round 294: M50428 built, M04713 built 8 s; 2057/2254 built, 6 set aside; memguard: lowest available 13746 MB, largest Lean process 2705 MB, 2 s compiling, done; 5174 s total
+round 295: M43809 built, M96583 built 7 s; 2059/2254 built, 6 set aside; memguard: lowest available 13767 MB, largest Lean process 2729 MB, 2 s compiling, done; 5180 s total
+round 296: M54797 built, M81298 built 10 s; 2061/2254 built, 6 set aside; memguard: lowest available 13633 MB, largest Lean process 2784 MB, 5 s compiling, done; 5190 s total
+round 297: M26455 built, M40973 FAILED 9 s; 2062/2254 built, 7 set aside; memguard: lowest available 13658 MB, largest Lean process 2815 MB, 3 s compiling, done; 5201 s total
+round 298: M48886 built, M62127 built 8 s; 2064/2254 built, 7 set aside; memguard: lowest available 14992 MB, largest Lean process 2748 MB, 3 s compiling, done; 5209 s total
+round 299: M54439 built, M92411 built 9 s; 2066/2254 built, 7 set aside; memguard: lowest available 15187 MB, largest Lean process 2767 MB, 3 s compiling, done; 5217 s total
+round 300: M89042 built, M05100 built 9 s; 2068/2254 built, 7 set aside; memguard: lowest available 15069 MB, largest Lean process 2777 MB, 3 s compiling, done; 5226 s total
+round 301: M37527 built, M43051 built 8 s; 2070/2254 built, 7 set aside; memguard: lowest available 14866 MB, largest Lean process 2868 MB, 4 s compiling, done; 5234 s total
+round 302: M62819 built, M85888 built, M83255 built, M07728 built 19 s; 2074/2254 built, 7 set aside; memguard: lowest available 14573 MB, largest Lean process 5923 MB, 13 s compiling, done; 5253 s total
+  repair: membership fix P/M39365.lean [282]
+round 303: M39365 FAILED, M61352 not reached, M73559 not reached, M16955 not reached, M66472 not reached, M64699 FAILED, M40987 not reached, M06444 not reached, M19805 not reached, M53224 not reached 9 s; 2074/2254 built, 7 set aside; memguard: lowest available 14502 MB, largest Lean process 2811 MB, 4 s compiling, done; 5265 s total
+  repair: Traceback (most recent call last):
+  repair:   File "/Users/tomblackburn/Developer/unified-field-lean/intake/raw/plans_2026-12-25/alpoge_p05_port/tools/repair.py", line 527, in <module>
+  repair:     assert s.count(old) == 1, (rel, old, s.count(old))
+  repair: AssertionError: ('P/M39365.lean', '(Set.ext fun b => neg_le)', 0)
+round 304: M39365 FAILED, M61352 not reached, M73559 not reached, M16955 not reached, M66472 not reached, M04441 built 10 s; 2075/2254 built, 6 set aside; memguard: lowest available 15096 MB, largest Lean process 2810 MB, 5 s compiling, done; 5276 s total
+round 305: M01460 built, M59450 built, M56470 built, M63624 built, M62093 built, M19792 built, M04901 built, M56307 built 34 s; 2083/2254 built, 4 set aside; memguard: lowest available 13402 MB, largest Lean process 5800 MB, 25 s compiling, done; 5310 s total
+round 306: M35059 built, M31552 built, M79082 built 15 s; 2086/2254 built, 3 set aside; memguard: lowest available 13863 MB, largest Lean process 5900 MB, 10 s compiling, done; 5326 s total
+round 307: M78817 built, M95937 built, M11848 built, M09941 built 16 s; 2090/2254 built, 3 set aside; memguard: lowest available 13855 MB, largest Lean process 6016 MB, 9 s compiling, done; 5342 s total
+round 308: M01568 built, M97386 built 13 s; 2092/2254 built, 3 set aside; memguard: lowest available 13723 MB, largest Lean process 5786 MB, 7 s compiling, done; 5355 s total
+round 309: M91635 built, M22165 built 14 s; 2094/2254 built, 3 set aside; memguard: lowest available 13653 MB, largest Lean process 5841 MB, 7 s compiling, done; 5369 s total
+  repair: Traceback (most recent call last):
+  repair:   File "/Users/tomblackburn/Developer/unified-field-lean/intake/raw/plans_2026-12-25/alpoge_p05_port/tools/repair.py", line 527, in <module>
+  repair:     assert s.count(old) == 1, (rel, old, s.count(old))
+  repair: AssertionError: ('P/M39365.lean', '(Set.ext fun b => neg_le)', 0)
+round 310: M82907 built, M17388 FAILED 17 s; 2095/2254 built, 4 set aside; memguard: lowest available 13648 MB, largest Lean process 5933 MB, 10 s compiling, done; 5387 s total
+round 311: M05682 built, M14514 built 16 s; 2097/2254 built, 4 set aside; memguard: lowest available 13457 MB, largest Lean process 5922 MB, 9 s compiling, done; 5403 s total
+round 312: M89463 built, M24503 built 14 s; 2099/2254 built, 4 set aside; memguard: lowest available 13337 MB, largest Lean process 5790 MB, 7 s compiling, done; 5417 s total
+  repair: Traceback (most recent call last):
+  repair:   File "/Users/tomblackburn/Developer/unified-field-lean/intake/raw/plans_2026-12-25/alpoge_p05_port/tools/repair.py", line 443, in <module>
+  repair:     f'      ext q; simp only [{MEMS}]; exact le_neg)'),
+  repair: NameError: name 'MEMS' is not defined
+round 313: M39365 FAILED, M61352 not reached, M73559 not reached, M16955 not reached, M66472 not reached, M30469 built 13 s; 2100/2254 built, 4 set aside; memguard: lowest available 13009 MB, largest Lean process 5954 MB, 6 s compiling, done; 5430 s total
+round 314: M75144 built, M79669 built 16 s; 2102/2254 built, 4 set aside; memguard: lowest available 12083 MB, largest Lean process 5932 MB, 9 s compiling, done; 5446 s total
+round 315: M50505 built, M12375 built 20 s; 2104/2254 built, 4 set aside; memguard: lowest available 9596 MB, largest Lean process 5858 MB, 11 s compiling, done; 5466 s total
+round 316: M39365 built, M61352 built, M73559 built, M16955 built, M66472 built, M77124 built 65 s; 2110/2254 built, 3 set aside; memguard: lowest available 8994 MB, largest Lean process 5745 MB, 40 s compiling, done; 5531 s total
+round 317: M98863 built, M95957 built, M44548 built, M92575 built, M83263 built, M24690 built, M54925 built 35 s; 2117/2254 built, 3 set aside; memguard: lowest available 9248 MB, largest Lean process 2764 MB, 23 s compiling, done; 5566 s total
+round 318: M87166 built, M18057 built, M75790 built 15 s; 2120/2254 built, 3 set aside; memguard: lowest available 10363 MB, largest Lean process 2771 MB, 7 s compiling, done; 5581 s total
+round 319: M11445 built, M82057 built, M62710 built 17 s; 2123/2254 built, 3 set aside; memguard: lowest available 10229 MB, largest Lean process 2781 MB, 9 s compiling, done; 5597 s total
+round 320: M35835 built, M39982 built, M73641 built, M36623 built 20 s; 2127/2254 built, 3 set aside; memguard: lowest available 10003 MB, largest Lean process 2825 MB, 12 s compiling, done; 5617 s total
+round 321: M01067 built, M28054 built, M68072 built, M30984 built, M80329 built, M11033 built, M89363 built 31 s; 2134/2254 built, 3 set aside; memguard: lowest available 11814 MB, largest Lean process 2819 MB, 22 s compiling, done; 5648 s total
+round 322: M22993 built, M99968 built, M61821 built, M62968 built, M71116 built 46 s; 2139/2254 built, 3 set aside; memguard: lowest available 12861 MB, largest Lean process 2825 MB, 32 s compiling, done; 5694 s total
+round 323: M90351 built, M64368 built, M13836 built 25 s; 2142/2254 built, 3 set aside; memguard: lowest available 12831 MB, largest Lean process 2810 MB, 15 s compiling, done; 5719 s total
+round 324: M25686 built, M50209 built, M83425 built, M21260 built, M60705 built, M04007 built, M64699 built, M40987 built, M06444 built, M19805 built, M53224 built 44 s; 2153/2254 built, 2 set aside; memguard: lowest available 12496 MB, largest Lean process 6018 MB, 34 s compiling, done; 5763 s total
+round 325: M93897 built, M24342 built, M25638 built, M87171 built, M03675 built, M66659 built, M75410 built, M69931 built, M36651 built 36 s; 2162/2254 built, 2 set aside; memguard: lowest available 12497 MB, largest Lean process 2771 MB, 25 s compiling, done; 5800 s total
+round 326: M80738 built, M01207 built, M16581 built, M17587 built, M67495 built, M27372 FAILED 23 s; 2167/2254 built, 3 set aside; memguard: lowest available 12287 MB, largest Lean process 5800 MB, 14 s compiling, done; 5824 s total
+round 327: M94884 built, M59742 built, M26283 built, M81763 built, M96906 built, M01155 built, M31496 built, M82282 built, M69696 built, M22195 built, M10802 built, M35449 built 33 s; 2179/2254 built, 3 set aside; memguard: lowest available 12176 MB, largest Lean process 2827 MB, 23 s compiling, done; 5858 s total
+round 328: M84128 built, M65033 built, M33434 built, M09881 built, M17323 built, M44660 built 21 s; 2185/2254 built, 3 set aside; memguard: lowest available 13407 MB, largest Lean process 2784 MB, 13 s compiling, done; 5879 s total
+round 329: M93477 built, M40973 built, M62478 built 11 s; 2188/2254 built, 2 set aside; memguard: lowest available 13376 MB, largest Lean process 2858 MB, 6 s compiling, done; 5891 s total
+round 330: M17388 built, M08242 built 15 s; 2190/2254 built, 1 set aside; memguard: lowest available 12924 MB, largest Lean process 6037 MB, 9 s compiling, done; 5906 s total
+round 331: M27372 built, M60476 built, M07202 built, M61670 built, M09342 built 18 s; 2195/2254 built, 0 set aside; memguard: lowest available 12655 MB, largest Lean process 5884 MB, 11 s compiling, done; 5924 s total
+round 332: M60367 built, M07370 built, M31174 built, M18306 built, M54125 built, M59609 built 22 s; 2201/2254 built, 0 set aside; memguard: lowest available 12870 MB, largest Lean process 6084 MB, 16 s compiling, done; 5946 s total
+round 333: M33352 built, M63488 built, M35531 built, M42316 built 15 s; 2205/2254 built, 0 set aside; memguard: lowest available 13205 MB, largest Lean process 5761 MB, 9 s compiling, done; 5960 s total
+round 334: M80970 built, M37946 built, M57411 built 13 s; 2208/2254 built, 0 set aside; memguard: lowest available 12751 MB, largest Lean process 5844 MB, 8 s compiling, done; 5974 s total
+round 335: M67647 built, M21405 built 10 s; 2210/2254 built, 0 set aside; memguard: lowest available 12484 MB, largest Lean process 5730 MB, 5 s compiling, done; 5984 s total
+round 336: M09696 built, M05060 built 12 s; 2212/2254 built, 0 set aside; memguard: lowest available 12769 MB, largest Lean process 5986 MB, 6 s compiling, done; 5996 s total
+round 337: M58091 built, M50418 built 13 s; 2214/2254 built, 0 set aside; memguard: lowest available 11648 MB, largest Lean process 5857 MB, 8 s compiling, done; 6009 s total
+round 338: M75735 built, M40448 built 14 s; 2216/2254 built, 0 set aside; memguard: lowest available 11683 MB, largest Lean process 6078 MB, 8 s compiling, done; 6023 s total
+round 339: M05198 built, M82742 built 12 s; 2218/2254 built, 0 set aside; memguard: lowest available 11127 MB, largest Lean process 5821 MB, 6 s compiling, done; 6034 s total
+round 340: M04267 built, M14841 built 9 s; 2220/2254 built, 0 set aside; memguard: lowest available 12052 MB, largest Lean process 5807 MB, 4 s compiling, done; 6044 s total
+round 341: M64894 built, M83757 built, M69823 built, M99787 FAILED, M30933 not reached, M45733 not reached 20 s; 2223/2254 built, 1 set aside; memguard: lowest available 11652 MB, largest Lean process 6168 MB, 12 s compiling, done; 6065 s total
+round 342: M33373 built, M31468 built 13 s; 2225/2254 built, 1 set aside; memguard: lowest available 12119 MB, largest Lean process 2806 MB, 7 s compiling, done; 6078 s total
+round 343: M54002 built 6 s; 2226/2254 built, 1 set aside; memguard: lowest available 13724 MB, largest Lean process 2665 MB, 2 s compiling, done; 6084 s total
+round 344: M99787 FAILED, M30933 not reached, M45733 not reached 54 s; 2226/2254 built, 1 set aside; memguard: lowest available 12153 MB, largest Lean process 2719 MB, 29 s compiling, done; 6284 s total
+round 345: M99787 built, M30933 built, M45733 built 34 s; 2229/2254 built, 0 set aside; memguard: lowest available 10627 MB, largest Lean process 2740 MB, 14 s compiling, done; 6418 s total
+round 346: M65979 built, M50559 FAILED, M45196 FAILED 15 s; 2230/2254 built, 2 set aside; memguard: lowest available 14424 MB, largest Lean process 2770 MB, 8 s compiling, done; 6435 s total
+round 347: M45908 built, M39508 built 8 s; 2232/2254 built, 2 set aside; memguard: lowest available 15108 MB, largest Lean process 2799 MB, 3 s compiling, done; 6443 s total
+round 348: M39433 built 10 s; 2233/2254 built, 2 set aside; memguard: lowest available 14178 MB, largest Lean process 2790 MB, 4 s compiling, done; 6453 s total

@@ -33,8 +33,8 @@
      `k × k` minors are nonnegative give a totally nonnegative `C * Z`, and positive ones give `C * Z` of
      rank `k`. (The amplituhedron asks less of `Z`: its maximal minors positive. Under that hypothesis the
      image is not totally nonnegative and this file says nothing.)
-  6. `commFieldOfField`: Henry's own field class `AmplituhedronABL.CommField` from a Mathlib field, so his
-     ten field identities hold over `ℚ`, `ℝ`, `ℂ` (`gluing_transition_complex`).
+
+  This file imports nothing of Henry's (Tom 2026-12-25: "Cut only the link").
 
   Not joined: his bounded affine permutations (`AmplituhedronABL.BAP`) have no counterpart in the tree. His
   `TNNPluckerData` takes a three-term relation and the basis exchange as a hypothesis (`exchange_plucker`);
@@ -46,7 +46,6 @@
 import OAI.NumberTheory.Transcendence.Shared.Compound
 import Theorems.Thm_RH_Sections_esym_diagonal
 import Theorems.Thm_RH_Sections_esym_primeDiag
-import Vendor.Whole.Dec25.AmplituhedronABL.BasisL050AndAlgebra
 import Vendor.Whole.Dec25.AmplituhedronABL.PluckerRelation
 import Mathlib.LinearAlgebra.Matrix.Trace
 import Mathlib.Analysis.SpecialFunctions.Pow.Complex
@@ -258,34 +257,9 @@ theorem pluckOrd_mul_pos (C : Matrix (Fin k) n ℝ) (Z : Matrix n q ℝ) (hC : �
 
 end TotallyNonnegative
 
-section Henry
-
-/-- Henry's field class from a Mathlib field. A definition, not an instance. -/
-@[reducible] def commFieldOfField (K : Type) [Field K] : AmplituhedronABL.CommField K where
-  inv := fun a => a⁻¹
-  add_assoc := add_assoc
-  add_comm := add_comm
-  zero_add := zero_add
-  add_neg := add_neg_cancel
-  sub_eq_add_neg := sub_eq_add_neg
-  mul_assoc := mul_assoc
-  mul_comm := mul_comm
-  one_mul := one_mul
-  left_distrib := mul_add
-  inv_mul_cancel := fun _ ha => inv_mul_cancel₀ ha
-  zero_ne_one := zero_ne_one
-
-/-- His gluing identity of Theorem 7.1 (`r₁ = 1`), over `ℂ`. -/
-theorem gluing_transition_complex (t c1 cj : ℂ) (ht : t ≠ 0) :
-    (0 - c1 * t⁻¹ * 1 = -t⁻¹ * c1) ∧ (c1 - c1 * t⁻¹ * t = 0) ∧ (cj - c1 * t⁻¹ * 0 = cj) :=
-  @AmplituhedronABL.thm_7_1_r1_gluing_transition ℂ (commFieldOfField ℂ) t c1 cj ht
-
-end Henry
-
 end RH.GrassmannJoin
 
 #print axioms RH.GrassmannJoin.trace_compound_primeDiag
 #print axioms RH.GrassmannJoin.det_gram_diagonal
 #print axioms RH.GrassmannJoin.cauchyBinet_ord
 #print axioms RH.GrassmannJoin.pluckOrd_mul_pos
-#print axioms RH.GrassmannJoin.gluing_transition_complex

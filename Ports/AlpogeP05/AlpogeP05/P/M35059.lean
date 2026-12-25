@@ -64,8 +64,9 @@ theorem w136027 : w624679 := by
   have w573381 : |((eval (fun m => (x m : ℤ)) F : ℤ) : ℝ)| ≤ ((k : ℝ) + 1) ^ k * ((B : ℝ) + 1) ^ k * Real.exp (J / Q) := by
     rw [eval_eq']
     push_cast
-    calc |∑ d ∈ F.support, (F.coeff d : ℝ) * ∏ i, ((x i : ℝ)) ^ d i|
-        ≤ ∑ d ∈ F.support, |(F.coeff d : ℝ) * ∏ i, ((x i : ℝ)) ^ d i| := Finset.abs_sum_le_sum_abs _ _
+    -- PORT: our elaborator takes `ℝ` for the coefficient ring of `(F.coeff d : ℝ)` (`F` has `ℤ` coefficients) instead of casting
+    calc |∑ d ∈ F.support, ((F.coeff d : ℤ) : ℝ) * ∏ i, ((x i : ℝ)) ^ d i|
+        ≤ ∑ d ∈ F.support, |((F.coeff d : ℤ) : ℝ) * ∏ i, ((x i : ℝ)) ^ d i| := Finset.abs_sum_le_sum_abs _ _
       _ ≤ ∑ d ∈ F.support, Real.exp (J / Q) * ((B : ℝ) + 1) ^ k := by
           apply Finset.sum_le_sum
           intro d hd

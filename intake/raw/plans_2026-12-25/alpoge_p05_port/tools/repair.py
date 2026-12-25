@@ -45,6 +45,29 @@ SHIMS = [
     # tested on P.M60497, whose two such sites it closes with no other change)
     (['gcongr'], 'AlpogeP05.Backport.GCongr',
      "-- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)"),
+    # the project-zeros port's backport (Mathlib d13f23b7 lines, root names `Finset.…`): imported, not copied (P.M91265)
+    (['prod_mono_of_subset_of_le_one₀', 'prod_le_prod_of_subset_of_le_one₀'], 'AlpogeZeros.Backport.FinsetProdLeOne',
+     '-- PORT: lemmas of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/FinsetProdLeOne.lean, imported, not copied)'),
+    # the project-zeros port's other backports of Mathlib d13f23b7 (its SHIMS, the same names), imported, not copied
+    # (P.M17388: `house_pow`)
+    (['house_pow'], 'AlpogeZeros.Backport.NumberFieldHouse',
+     '-- PORT: a lemma of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/NumberFieldHouse.lean, imported, not copied)'),
+    (['map_inertia_of_surjective', 'map_stabilizer_of_surjective', 'stabilizer_quotient', 'inertia_quotient'],
+     'AlpogeZeros.Backport.InvariantBasic',
+     '-- PORT: a section of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/InvariantBasic.lean, imported, not copied)'),
+    (['inertia_smul'], 'AlpogeZeros.Backport.IdealPointwise',
+     '-- PORT: a lemma of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/IdealPointwise.lean, imported, not copied)'),
+    (['add_divByMonic', 'smul_divByMonic', 'divByMonicHom', 'divByMonicHom_apply'], 'AlpogeZeros.Backport.PolynomialDivByMonic',
+     '-- PORT: lemmas of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/PolynomialDivByMonic.lean, imported, not copied)'),
+    (['adjoin_simple_add_algebraMap'], 'AlpogeZeros.Backport.AdjoinSimpleAdd',
+     '-- PORT: a lemma of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/AdjoinSimpleAdd.lean, imported, not copied)'),
+    (['ncard_Ico'], 'AlpogeZeros.Backport.SetCardIco',
+     '-- PORT: a lemma of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/SetCardIco.lean, imported, not copied)'),
+    # Mathlib d13f23b7's `WithZero.exp_le_one_iff` & co. (P.M99787, M00175, M39433)
+    (['exp_le_one_iff', 'exp_lt_one_iff', 'one_le_exp_iff', 'one_lt_exp_iff'], 'AlpogeP05.Backport.WithZeroExp',
+     '-- PORT: lemmas of Mathlib newer than our pin (AlpogeP05/Backport/WithZeroExp.lean)'),
+    (['sum_range_add_ediv', 'sum_floor_add_div'], 'AlpogeZeros.Backport.FloorBigOperators',
+     '-- PORT: a file of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/FloorBigOperators.lean, imported, not copied)'),
 ]
 
 # (pattern, replacement, why): applied in every file; a `-- PORT:` line goes above each line it changes
@@ -65,6 +88,13 @@ REGEX_EDITS = [
     # every use in the release takes the one argument `∀ i ∈ s, f i ≤ g i` (P.M23878, Q.M15210, Q.M56457)
     # the project-zeros port's REGEX_EDITS, verbatim (P.M60069)
     (r'(?<=\bgcongr); norm_num$', ' <;> norm_num', 'our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed'),
+    # their elaborator casts `(p.coeff e : ℝ)` from `ℤ`; ours takes `ℝ` for the coefficient ring and fails. The cast written
+    # out elaborates to the term theirs does (`Int.cast (coeff e p)`), statement and proof alike (P.M40973)
+    (r'\(\(w150869 f d\)\.coeff e : ℝ\)', '(((w150869 f d).coeff e : ℤ) : ℝ)',
+     'our elaborator takes `ℝ` for the coefficient ring of `(p.coeff e : ℝ)` (`p` has `ℤ` coefficients); the cast their '
+     'elaborator inserts, written out (the same term)'),
+    (r'(?<![\w.])LE\.le\.eventuallySubset\b', 'LE.le.eventuallyLE',
+     'their `LE.le.eventuallySubset` (`s ⊆ t → s ≤ᶠ[l] t`) is our `LE.le.eventuallyLE`'),
     # the same with `omega` (P.M92213, P.M92676: `1 ≤ 2` left beside the main goal)
     (r'(?<=\bgcongr); omega(?=\)|$)', ' <;> omega', 'our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed'),
     (r'(?<![\w.\'@])((?:Finset\.)?)prod_le_prod(?![\w\'₀-₉])', "\\1prod_le_prod'",
@@ -360,7 +390,114 @@ EDITS += [
      'their `finiteDimensional_iff_setFinite` (2026-09) is newer than our pin; ours is `finite_set_of_fin_dim_affineIndependent`'),
     ('P/M70938.lean', 'hT.lt_of_le.linearOrder', 'hT.linearOrder',
      'our `IsChain.linearOrder` takes the chain for `≤` (theirs for `<`)'),
-]
+    ('P/M06566.lean', '  exact sub_le_iff_le_add.2 (by linarith)', '  rw [Set.mem_ofPred_eq]; exact sub_le_iff_le_add.2 (by linarith)',
+     'our unifier does not read `d ∈ {d | a - b ≤ c}` as the inequality against `sub_le_iff_le_add` with open arguments'),
+    ('P/M89301.lean', '= P.w072758 := by simp [v037641.w072758, v037641.w730013]',
+     '= P.w072758 := by simp only [Fintype.card_sum, Fintype.card_prod, Fintype.card_fin]; simp [v037641.w072758, v037641.w730013]',
+     'our `simp` unfolds `P.w730013 b` inside `Fin _` but not in its `Fintype` instance, so `Fintype.card_fin` no longer '
+     'matches; take the cardinalities first'),
+    ('P/M38440.lean', '@Measurable.of_eval _ _ _ (h.w454229 C) _ g fun i =>', '@measurable_pi_lambda _ _ _ (h.w454229 C) _ g fun i =>',
+     'their `Measurable.of_eval` is our `measurable_pi_lambda` (the same implicit arguments, then the function)'),
+    ('P/M94311.lean', '(Set.mem_Iio.mpr lt_sub_iff_add_lt.1 hb)', '(Set.mem_Iio.mpr (lt_sub_iff_add_lt.1 (Set.mem_Iio.mp hb)))',
+     IIO.format('Iio', 'Iio') + ' (the automatic repair above wrapped the application without brackets)'),
+    ('P/M59858.lean',
+     '      refine measureReal_mono fun ω (hω : _ < _) => lt_of_le_of_lt (b := Real.exp (z α i) / R.J i) ?_ ?_',
+     '      refine measureReal_mono fun ω hω => ?_\n'
+     '      rw [Set.mem_ofPred_eq] at hω ⊢\n'
+     '      refine lt_of_le_of_lt (b := Real.exp (z α i) / R.J i) ?_ ?_',
+     'our unifier does not read `ω ∈ {ω | a < b}` as `_ < _` (binder and result); unfold the membership first'),
+    ('P/M92652.lean', '  show _ ≤ _\n  linarith\n', '  show (_ : ℝ) ≤ _\n  linarith\n',
+     'our elaborator does not postpone `LE ?_` in `show _ ≤ _`; name the type (as P/M16865)'),
+    ('P/M92652.lean', '  show _ ≤ _\n  simp only [w719327', '  show (_ : ℝ) ≤ _\n  simp only [w719327',
+     'our elaborator does not postpone `LE ?_` in `show _ ≤ _`; name the type (as P/M16865)'),
+    ('P/M07581.lean', '  have := w095889 (w682678.map fun ω => (Z i ω, Y i ω)) ((w682678.map (Z i)).prod (w682678.map (Y i)))',
+     f'  haveI : IsProbabilityMeasure (w682678.map (Z i)) := {IPM} (w208564 (w512847 i)).aemeasurable\n'
+     f'  haveI : IsProbabilityMeasure (w682678.map (Y i)) := {IPM} (w208564 (hY i)).aemeasurable\n'
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, Y i ω)) :=\n'
+     f'    {IPM} ((w208564 (w512847 i)).prodMk (w208564 (hY i))).aemeasurable\n'
+     '  have := w095889 (w682678.map fun ω => (Z i ω, Y i ω)) ((w682678.map (Z i)).prod (w682678.map (Y i)))', PM),
+    ('P/M61727.lean',
+     '  have := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω)) ((w682678.map (Z i)).prod (w682678.map fun ω α => V α i ω))',
+     f'  haveI : IsProbabilityMeasure (w682678.map (Z i)) := {IPM} (w208564 (l i)).aemeasurable\n'
+     f"  haveI : IsProbabilityMeasure (w682678.map fun ω α => V α i ω) := {IPM} (w628370 (l' · i)).aemeasurable\n"
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, fun α => V α i ω)) :=\n'
+     f"    {IPM} ((w208564 (l i)).prodMk (w628370 (l' · i))).aemeasurable\n"
+     '  have := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω)) ((w682678.map (Z i)).prod (w682678.map fun ω α => V α i ω))',
+     PM),
+    ('P/M91480.lean', 'section w206673\nvariable {α β γ : Type} [MeasurableSpace α]',
+     'private theorem w_port_isProbabilityMeasure_map {γ δ : Type*} [MeasurableSpace γ] [DiscreteMeasurableSpace γ]\n'
+     '    [MeasurableSpace δ] {μ : Measure γ} [IsProbabilityMeasure μ] {f : γ → δ} : IsProbabilityMeasure (μ.map f) :=\n'
+     '  Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable\n'
+     'attribute [local instance] w_port_isProbabilityMeasure_map\n\n'
+     'section w206673\nvariable {α β γ : Type} [MeasurableSpace α]',
+     'our instance search does not find `IsProbabilityMeasure (μ.map f)` (theirs does for every `f`); every map here starts '
+     'from a discrete space, where it is sound: a local instance, as P/M74467 (the project-zeros port\'s P/M74467)'),
+    ('P/M04441.lean', '  have := w095889 (w682678.map fun ω => (Z i ω, Y i ω)) ((w682678.map (Z i)).prod (w682678.map (Y i)))',
+     f'  haveI : IsProbabilityMeasure (w682678.map (Z i)) := {IPM} (w208564 (w512847 i)).aemeasurable\n'
+     f'  haveI : IsProbabilityMeasure (w682678.map (Y i)) := {IPM} (w208564 (hY i)).aemeasurable\n'
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, Y i ω)) :=\n'
+     f'    {IPM} ((w208564 (w512847 i)).prodMk (w208564 (hY i))).aemeasurable\n'
+     '  have := w095889 (w682678.map fun ω => (Z i ω, Y i ω)) ((w682678.map (Z i)).prod (w682678.map (Y i)))', PM),
+    ('P/M64699.lean', '  refine (w460993 _ _ _).trans (add_le_add le_rfl ?_)\n  have := w564441',
+     '  haveI : IsProbabilityMeasure (w682678.map ((w220534 c • Z α + w220534 a • Z γ) i)) :=\n'
+     f'    {IPM} (w208564 (show Loc ((w220534 c • Z α + w220534 a • Z γ) i) from\n'
+     '      ((h.1 α i).v908891 (h.1 γ i)).comp fun v => c i * v.1 + a i * v.2)).aemeasurable\n'
+     '  haveI : IsProbabilityMeasure ((Measure.pi fun α => w631431 (z α i)).map fun v : σ → ℤ => (c i : ℤ) * v α + a i * v γ) :=\n'
+     f'    {IPM} Measurable.of_discrete.aemeasurable\n'
+     '  refine (w460993 _ _ _).trans (add_le_add le_rfl ?_)\n  have := w564441', PM),
+    ('P/M45196.lean', 'Ideal.IsIntegral.under_ne_bot (𝓞 F) w.ne_bot', 'Ideal.under_ne_bot (𝓞 F) w.ne_bot',
+     'their `Ideal.IsIntegral.under_ne_bot` is our `Ideal.under_ne_bot`'),
+    ('P/M50559.lean', '  have : NumberField K := ⟨⟩\n',
+     '  have : NumberField K := ⟨⟩\n'
+     '  haveI : Normal ℚ (AlgebraicClosure L) := IsAlgClosure.normal ℚ (AlgebraicClosure L)\n'
+     '  haveI : Normal ℚ K := normalClosure.normal ℚ L (AlgebraicClosure L)\n',
+     'instance search at our pin does not see through `let K := normalClosure ℚ L _` (as the project-zeros port\'s P/M19830)'),
+    ('P/M27372.lean', '    have := w095889 (w682678.map fun ω => (Z i ω, Y i ω)) ((w682678.map (Z i)).prod (w682678.map (Y i)))',
+     f'    haveI : IsProbabilityMeasure (w682678.map (Z i)) := {IPM} (w208564 (w512847.1 () i)).aemeasurable\n'
+     f'    haveI : IsProbabilityMeasure (w682678.map (Y i)) := {IPM} (w208564 (hY i)).aemeasurable\n'
+     '    haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, Y i ω)) :=\n'
+     f'      {IPM} ((w208564 (w512847.1 () i)).prodMk (w208564 (hY i))).aemeasurable\n'
+     '    have := w095889 (w682678.map fun ω => (Z i ω, Y i ω)) ((w682678.map (Z i)).prod (w682678.map (Y i)))', PM),
+    ('P/M64699.lean', '  refine (w460993 _ _ _).trans (add_le_add (le_of_eq ?_) w066773)',
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω α =>\n'
+     '      Sum.elim (fun k => w220534 u • X k + Y k) (Sum.elim X W) α i ω % (Q α i : ℤ)) := by\n'
+     f'    convert {IPM} (μ := w682678) ((Measurable.of_discrete (f := fun v : κ ⊕ κ ⊕ τ → ℤ =>\n'
+     '      v569708 (fun k => φ i k (v (.inl k), v (.inr (.inl k))), fun β => ψ i β (v (.inr (.inr β)))))).comp\n'
+     '      (w628370 (h.1 · i))).aemeasurable using 2\n'
+     '    funext ω s\n'
+     '    rcases s with k | k | β <;> rfl\n'
+     f'  haveI := {IPM} (μ := Measure.pi fun s => w631431 (Sum.elim (fun _ => x) (Sum.elim (fun _ => y) w) s i))\n'
+     '    (f := fun v => v569708 (fun k => φ i k (v (.inl k), v (.inr (.inl k))), fun β => ψ i β (v (.inr (.inr β)))))\n'
+     '    Measurable.of_discrete.aemeasurable\n'
+     '  refine (w460993 _ _ _).trans (add_le_add (le_of_eq ?_) w066773)', PM),
+    ('P/M01460.lean',
+     '  obtain ⟨T, count, sub, dense⟩ := TopologicalSpace.exists_countable_dense_subset\n'
+     '    {w : σ × Fin R.n → ℝ≥0 | w004246 (fun j => w (α, j)) fun j => w (γ, j)}',
+     '  obtain ⟨T, sub, count, dense⟩ := (TopologicalSpace.IsSeparable.of_separableSpace\n'
+     '    {w : σ × Fin R.n → ℝ≥0 | w004246 (fun j => w (α, j)) fun j => w (γ, j)}).exists_countable_dense_subset',
+     'their `TopologicalSpace.exists_countable_dense_subset s` (`∃ t, t.Countable ∧ t ⊆ s ∧ s ⊆ closure t`) is ours '
+     '`IsSeparable.exists_countable_dense_subset` of `IsSeparable.of_separableSpace s` (`∃ t, t ⊆ s ∧ t.Countable ∧ …`)'),
+    ('P/M35059.lean',
+     '    calc |∑ d ∈ F.support, (F.coeff d : ℝ) * ∏ i, ((x i : ℝ)) ^ d i|\n'
+     '        ≤ ∑ d ∈ F.support, |(F.coeff d : ℝ) * ∏ i, ((x i : ℝ)) ^ d i|',
+     '    calc |∑ d ∈ F.support, ((F.coeff d : ℤ) : ℝ) * ∏ i, ((x i : ℝ)) ^ d i|\n'
+     '        ≤ ∑ d ∈ F.support, |((F.coeff d : ℤ) : ℝ) * ∏ i, ((x i : ℝ)) ^ d i|',
+     'our elaborator takes `ℝ` for the coefficient ring of `(F.coeff d : ℝ)` (`F` has `ℤ` coefficients) instead of casting'),
+    ('Q/M56470.lean', '    rw [monomial_pow, hmm, hfr]\n', '    rw [monomial_pow, hmm, hfr]; rfl\n',
+     'at our pin `MvPolynomial.coeff m F` is a definition over `AddMonoidAlgebra.coeff F m`, which `rw`\'s `rfl` does not unfold'),
+] + [('P/M39365.lean', old, new,
+      'our unifier does not read `x ∈ s` as the inequality in `Set.ext fun x => …`, nor find the sets from `.trans`; '
+      'state the sets, unfold the memberships')
+     for MEMS in ['Set.mem_preimage, Set.mem_Iic, Set.mem_Ici, Set.mem_ofPred_eq']
+     for old, new in (
+         ('(Set.ext fun q => le_neg)', f'(show (fun q : Unit → ℝ => q ()) ⁻¹\' Set.Iic (-a) = {{p | a ≤ -p ()}} by '
+          f'ext q; simp only [{MEMS}]; exact le_neg)'),
+         ('(Set.ext fun b => le_neg)', f'(show Neg.neg ⁻¹\' Set.Ici a = Set.Iic (-a) by '
+          f'ext b; simp only [{MEMS}]; exact le_neg)'),
+         ('(Set.ext fun b => neg_le)', f'(show Neg.neg ⁻¹\' Set.Iic a = Set.Ici (-a) by '
+          f'ext b; simp only [{MEMS}]; exact neg_le)'),
+         ('(Set.ext fun _ => neg_le_neg_iff.symm)', f'(show h ⁻¹\' Set.Iic a = {{x | -a ≤ -h x}} by '
+          f'ext; simp only [{MEMS}]; exact neg_le_neg_iff.symm)'))]
 
 
 def rel_of(mod):
@@ -632,6 +769,29 @@ blk = re.compile(r'(\d+):(\d+): (Application type mismatch: The argument|Type mi
 ctor = re.compile(r'(\d+):(\d+): Invalid ⟨...⟩ notation: The expected type\n\s+(.*?)\nis not an inductive type', re.S)
 
 
+TACTIC_WORD = (r'(?:exact|exacts|refine|apply|simp|simpa|rw|rwa|erw|linarith|nlinarith|omega|positivity|norm_num|by|show|'
+               r'have|calc|intro|intros|rintro|obtain|constructor|use|convert|gcongr|ext|congr|first|try|all_goals)\b')
+
+
+def bracket(tok):
+    """`tok` as one argument: bracketed unless it is a name or a single bracketed group."""
+    if ' ' not in tok.strip():
+        return tok
+    opens, closes = '([⟨{', ')]⟩}'
+    if tok[:1] in opens:
+        depth = 0
+        for k, c in enumerate(tok):
+            if c in opens:
+                depth += 1
+            elif c in closes:
+                depth -= 1
+                if depth == 0:
+                    if k == len(tok) - 1:
+                        return tok
+                    break
+    return f'({tok})'
+
+
 def term_end(line, col, whole):
     """End column of the term starting at `col`, or None when it runs past the line."""
     opens, closes = '([⟨{', ')]⟩}'
@@ -704,12 +864,14 @@ for mod, p, me, text in failures():
         ivs = []
         for col, whole, fn, iv, printed in sorted(byline[ln], reverse=True):
             end = term_end(line, col, whole)
-            if end is None or end <= col or line[col:end].startswith(fn):
+            # a tactic is no term to wrap (P.M39365: `exact neg_le` inside `by` was wrapped into `(Set.mem_Ici.mpr (exact …))`)
+            if end is None or end <= col or line[col:end].startswith(fn) or re.match(TACTIC_WORD, line[col:end]):
                 continue
             tok = line[col:end]
             if printed and not whole and tok.startswith(printed + '.') and re.fullmatch(r"[\w'₀-₉!?]+", printed):
                 end = col + len(printed)
-            line = line[:col] + f'({fn} {line[col:end]})' + line[end:]
+            # an application is bracketed before it is wrapped (P.M94311: `Set.mem_Iio.mpr lt_sub_iff_add_lt.1 hb`)
+            line = line[:col] + f'({fn} {bracket(line[col:end])})' + line[end:]
             ivs.append(fn)
         if not ivs:
             continue

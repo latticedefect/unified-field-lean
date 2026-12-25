@@ -146,7 +146,8 @@ theorem w221928 {d : ℕ} (φ : Fin d → Fin d) (e : Fin d →₀ ℕ) :
 
 theorem w117455 (f : Polynomial ℤ) (d : ℕ) (T : ℝ) (w404670 : 0 ≤ T)
     (hT : ∀ i j a, |(w651691 f d i j a : ℝ)| ≤ T) (e : Fin d →₀ ℕ) :
-    |((w150869 f d).coeff e : ℝ)| ≤ ((d.factorial * d ^ d : ℕ) : ℝ) * T ^ d := by
+    -- PORT: our elaborator takes `ℝ` for the coefficient ring of `(p.coeff e : ℝ)` (`p` has `ℤ` coefficients); the cast their elaborator inserts, written out (the same term)
+    |(((w150869 f d).coeff e : ℤ) : ℝ)| ≤ ((d.factorial * d ^ d : ℕ) : ℝ) * T ^ d := by
   have ha : ∀ σ : Equiv.Perm (Fin d), ∀ φ : Fin d → Fin d,
       |(((MvPolynomial.C (((Equiv.Perm.sign σ : ℤˣ) : ℤ) * ∏ i, w651691 f d (σ i) i (φ i)) *
         ∏ i, MvPolynomial.X (φ i) : MvPolynomial (Fin d) ℤ).coeff e : ℤ) : ℝ)| ≤ T ^ d := by
@@ -284,7 +285,8 @@ theorem w145181 (F : Type) [Field F] [NumberField F] (d : ℕ) {f : Polynomial �
           linarith
   have w823810 : 0 ≤ Real.log (1 + Real.exp ((w066321 d : ℝ) * w959740 F)) := Real.log_nonneg (by linarith)
   unfold v023688
-  calc Real.log (max 1 |((w150869 f d).coeff e : ℝ)|)
+  -- PORT: our elaborator takes `ℝ` for the coefficient ring of `(p.coeff e : ℝ)` (`p` has `ℤ` coefficients); the cast their elaborator inserts, written out (the same term)
+  calc Real.log (max 1 |(((w150869 f d).coeff e : ℤ) : ℝ)|)
       ≤ Real.log (((d.factorial * d ^ d : ℕ) : ℝ) * ((1 + Real.exp ((w066321 d : ℝ) * w959740 F)) ^ (d - 1)) ^ d) :=
         Real.log_le_log (by positivity) (max_le w040200 hc)
     _ = Real.log ((d.factorial * d ^ d : ℕ) : ℝ)

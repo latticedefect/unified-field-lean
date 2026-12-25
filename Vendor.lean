@@ -13468,6 +13468,8 @@ import Vendor.Whole.Dec25.MagneticPath.RatioPath
 import Vendor.Whole.Dec25.MagneticPath.SplitStep
 import Vendor.Whole.Dec25.MagneticPath.WeightedSwap
 import Vendor.Whole.Dec25.BoostCyclotomic.BoostCyclotomic
+import Vendor.Whole.Dec25.GaussianFrobenius.GaussianFrobenius
+import Vendor.Whole.Dec25.GaussianFrobenius.FrobeniusSign
 import Vendor.Whole.Dec25.PatchGap.PatchCriterion
 import Vendor.Whole.Dec25.PatchGap.HeatL2
 import Vendor.Whole.Dec25.PatchGap.PatchDecay
@@ -13746,6 +13748,7 @@ import Vendor.Whole.Dec25.WeakCoupling.BlockedCharges
 import Vendor.Whole.Dec25.WeakCoupling.BondMove
 import Vendor.Whole.Dec25.WeakCoupling.FiniteSize
 import Vendor.Whole.Dec25.WeakCoupling.GeomMean
+import Vendor.Whole.Dec25.WeakCoupling.MoveJoin
 import Vendor.Whole.Dec25.WeakCoupling.MoveRate
 import Vendor.Whole.Dec25.WeakCoupling.MovedSlice
 import Vendor.Whole.Dec25.WeakCoupling.OneStep

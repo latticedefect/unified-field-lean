@@ -91,7 +91,8 @@ theorem w014731 (h : S.v893965 t C₀) : w846893.w807993 S.p dep (w646443 S.p) 1
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at low
   have : (Fintype.card (w846893.v973332 dep) : ℝ) * (S.P.Δ + 2) ≤ Fintype.card (w846893.v973332 dep) * (2 * S.P.Δ) :=
     mul_le_mul_of_nonneg_left (by linarith [S.w360961]) (Nat.cast_nonneg _)
-  show _ ≤ _
+  -- PORT: our elaborator does not postpone `LE ?_` in `show _ ≤ _`; name the type (as P/M16865)
+  show (_ : ℝ) ≤ _
   linarith
 
 theorem w185997 {Z : S.Ω.Sub Unit} {v : w529675 S.p dep S.P.N → w646443 S.p}
@@ -114,7 +115,8 @@ theorem w595755 {f : S.m.N.tov747052.w775052} (hf : f ∈ w846893.w189907 S.p (w
   have : (Fintype.card (w846893.v973332 dep) : ℝ) * (S.P.Δ + 2) ≤ Fintype.card (w846893.v973332 dep) * (2 * S.P.Δ) :=
     mul_le_mul_of_nonneg_left (by linarith [S.w360961]) (Nat.cast_nonneg _)
   have nonneg : 0 ≤ ∑ β, S.w726233 d β := Finset.sum_nonneg fun β _ => w130278 S d β
-  show _ ≤ _
+  -- PORT: our elaborator does not postpone `LE ?_` in `show _ ≤ _`; name the type (as P/M16865)
+  show (_ : ℝ) ≤ _
   simp only [w719327, Finset.sum_add_distrib]
   linarith [w179288 S, S.cut, S.ok.w492416, S.w360961, S.w161285]
 
@@ -171,7 +173,8 @@ theorem w401075 (h : S.v893965 t C₀) (ω : ι → ℝ≥0) (γ : ℝ) :
     exact .iInter fun β => measurableSet_le (by fun_prop) measurable_const
   rw [S.X.w536150]
   refine S.X.C.w872841 (S.P.w041753.inter w766448) (w336172 _ _ _)
-    (LE.le.eventuallySubset ?_)
+    -- PORT: their `LE.le.eventuallySubset` (`s ⊆ t → s ≤ᶠ[l] t`) is our `LE.le.eventuallyLE`
+    (LE.le.eventuallyLE ?_)
   rintro x ⟨⟨box, -⟩, w305471⟩
   rw [← hs, w150651] at ha
   refine ha.trans (Finset.sum_le_sum fun β _ => ?_)

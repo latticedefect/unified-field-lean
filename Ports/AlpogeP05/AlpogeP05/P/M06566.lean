@@ -66,7 +66,8 @@ theorem w926815 : 0 < S.w818240 := Finset.prod_pos fun _ _ => pow_pos S.v544855 
 
 theorem w265151 : S.X.v436134 S.P ≤ S.X.v129527 S.P := by
   refine S.X.C.w872841 (S.P.w352401.diff S.P.w041753) S.P.w190127
-    (LE.le.eventuallySubset fun ω ⟨hM, hg⟩ => ⟨hM, ?_⟩)
+    -- PORT: their `LE.le.eventuallySubset` (`s ⊆ t → s ≤ᶠ[l] t`) is our `LE.le.eventuallyLE`
+    (LE.le.eventuallyLE fun ω ⟨hM, hg⟩ => ⟨hM, ?_⟩)
   by_contra hO
   simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_exists, not_le] at hO
   refine hg ⟨fun β => ⟨(hM β).1, hO.1 β⟩, fun β => ⟨(hM β).2, ?_⟩⟩
@@ -136,7 +137,8 @@ theorem w347542 : S.m.a.G.v121055 {d | S.P.N + Fintype.card (w846893.v973332 dep
     rw [Set.ofPred_forall]
     exact MeasurableSet.iInter fun β => measurableSet_le
       ((((measurable_pi_apply β).comp S.P.w880542).sub_const _).abs) measurable_const
-  refine S.X.C.w872841 (S.P.w041753.inter w766448) S.P.w190127 (LE.le.eventuallySubset ?_)
+  -- PORT: their `LE.le.eventuallySubset` (`s ⊆ t → s ≤ᶠ[l] t`) is our `LE.le.eventuallyLE`
+  refine S.X.C.w872841 (S.P.w041753.inter w766448) S.P.w190127 (LE.le.eventuallyLE ?_)
   rintro ω ⟨⟨w573381, hx⟩, hy⟩
   refine ⟨fun β => ⟨(w573381 β).1, (hx β).1⟩, .inr ?_⟩
   have one : ∀ β, S.w726233 d β ≤ (ω β).2 + (S.P.Δ + 2) := fun β => by
@@ -156,7 +158,8 @@ theorem w590059 : S.m.lift (S.X.v129527 S.P) ≤ S.m.a.G.v121055 {d | S.P.N - 2 
     linarith
   have all := Finset.sum_le_sum fun β (_ : β ∈ Finset.univ) => one β
   rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, nsmul_eq_mul] at all
-  exact sub_le_iff_le_add.2 (by linarith)
+  -- PORT: our unifier does not read `d ∈ {d | a - b ≤ c}` as the inequality against `sub_le_iff_le_add` with open arguments
+  rw [Set.mem_ofPred_eq]; exact sub_le_iff_le_add.2 (by linarith)
 
 variable {S}
 theorem w492574.mul {s s' : w846893.v973332 dep → ℕ} {f g} (h : S.w492574 s f) (h' : S.w492574 s' g) : S.w492574 (s + s') (f * g) :=

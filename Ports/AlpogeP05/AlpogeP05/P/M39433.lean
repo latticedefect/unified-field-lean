@@ -6,6 +6,7 @@ module
 public import AlpogeP05.P.M15260  -- PORT: their `P.M15260`
 public import AlpogeP05.P.M99787  -- PORT: their `P.M99787`
 public import AlpogeP05.P.M30933  -- PORT: their `P.M30933`
+public import AlpogeP05.Backport.WithZeroExp  -- PORT: lemmas of Mathlib newer than our pin (AlpogeP05/Backport/WithZeroExp.lean)
 
 @[expose] public section
 

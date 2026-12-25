@@ -90,8 +90,9 @@ theorem w948441 (hn : 0 < R.n) (w512847 : R.v490046 Z z) (w713276 : α ≠ γ) (
 
 theorem w922498 (hn : 0 < R.n) (w512847 : R.v490046 Z z) (w713276 : α ≠ γ) (w938749 : w551207 R (z α) (z γ)) :
     R.w597018 fun P => S.v319415.w408019 (.fin P) (w220534 P) Z α γ := by
-  obtain ⟨T, count, sub, dense⟩ := TopologicalSpace.exists_countable_dense_subset
-    {w : σ × Fin R.n → ℝ≥0 | w004246 (fun j => w (α, j)) fun j => w (γ, j)}
+  -- PORT: their `TopologicalSpace.exists_countable_dense_subset s` (`∃ t, t.Countable ∧ t ⊆ s ∧ s ⊆ closure t`) is ours `IsSeparable.exists_countable_dense_subset` of `IsSeparable.of_separableSpace s` (`∃ t, t ⊆ s ∧ t.Countable ∧ …`)
+  obtain ⟨T, sub, count, dense⟩ := (TopologicalSpace.IsSeparable.of_separableSpace
+    {w : σ × Fin R.n → ℝ≥0 | w004246 (fun j => w (α, j)) fun j => w (γ, j)}).exists_countable_dense_subset
   have w979313 := w913560.w597018.v142819 count fun w hw => w913560.w597018.all fun j : ℕ =>
     w948441 (S := S) hn w512847 w713276 w938749 (sub hw) (Nat.le_add_left 2 j) j
   refine (w979313.v873474 w913560.w163475).mono fun P ⟨h, w247121⟩ => ?_

@@ -52,7 +52,9 @@ theorem w592140 {f : L → L} (mono : Monotone f) (sup : ∀ A : ℝ → L, f (�
     f ((x ⊞₂ x').step a) ≤ (y ⊞₂ y').step (a - (c + c')) := by
   rw [w560912.w823686, w560912.w823686]
   refine le_iInf₂ fun b hb => ?_
-  have lt : b + (c + c') ∈ Set.Iio a := lt_sub_iff_add_lt.1 hb
+  -- PORT: our unifier does not read interval membership as the inequality here; go through `Set.mem_Iio.mpr`
+  -- PORT: our unifier does not read `x ∈ Set.Iio` as the inequality against a lemma with open arguments; go through `Set.mem_Iio` (the automatic repair above wrapped the application without brackets)
+  have lt : b + (c + c') ∈ Set.Iio a := (Set.mem_Iio.mpr (lt_sub_iff_add_lt.1 (Set.mem_Iio.mp hb)))
   refine (mono (iInf₂_le (b + (c + c')) lt)).trans ?_
   rw [sup]
   refine iSup_le fun t => le_iSup_of_le (t - c) ((mono.map_inf_le _ _).trans (inf_le_inf (h t) ?_))

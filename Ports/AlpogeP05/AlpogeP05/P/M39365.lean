@@ -242,7 +242,8 @@ theorem w957648 : ∃ C : w420018 ℝ (M.Sub Unit), C.ν = n.up.v008408 ∧
   let C := C₀.v663963 (fun q => q ()) (measurable_pi_apply ())
   have up : ∀ a, C.cell (Set.Ici a) = n.up.step a := fun a => (coord () a).1
   have w807418 : ∀ a, C.cell (Set.Iic (-a)) = n.w807418.step a := fun a =>
-    (congrArg C₀.cell (Set.ext fun q => le_neg)).trans (coord () a).2
+    -- PORT: our unifier does not read `x ∈ s` as the inequality in `Set.ext fun x => …`, nor find the sets from `.trans`; state the sets, unfold the memberships
+    (congrArg C₀.cell (show (fun q : Unit → ℝ => q ()) ⁻¹' Set.Iic (-a) = {p | a ≤ -p ()} by ext q; simp only [Set.mem_preimage, Set.mem_Iic, Set.mem_Ici, Set.mem_ofPred_eq]; exact le_neg)).trans (coord () a).2
   refine ⟨C, (w560912.w556583 _ fun a => ?_).symm, fun a => ⟨up a, w807418 a⟩, fun S => ⟨fun h => ?_, fun h E hE => ?_⟩⟩
   · rw [← up, C.w950659 _ measurableSet_Ici]
   · refine (n.w224517.w023243 S).2 fun a _ => le_antisymm ?_ (sup_le inf_le_left inf_le_left)
@@ -275,8 +276,10 @@ theorem w988799 (f : ℝ → K) : n.v480196.v688623 f = n.v688623 fun a => f (-a
   by_cases hf : w481656 f
   · refine w477990 measurable_neg (fun E hE => n.v480196.w905591 (C := n.v205952.v663963 _ measurable_neg)
       (fun a => ?_) (fun a => ?_) hE) hf
-    · exact (congrArg n.v205952.cell (Set.ext fun b => le_neg)).trans (n.w757835 a)
-    · exact (congrArg n.v205952.cell (Set.ext fun b => neg_le)).trans (n.w654965 (-a))
+    -- PORT: our unifier does not read `x ∈ s` as the inequality in `Set.ext fun x => …`, nor find the sets from `.trans`; state the sets, unfold the memberships
+    · exact (congrArg n.v205952.cell (show Neg.neg ⁻¹' Set.Ici a = Set.Iic (-a) by ext b; simp only [Set.mem_preimage, Set.mem_Iic, Set.mem_Ici, Set.mem_ofPred_eq]; exact le_neg)).trans (n.w757835 a)
+    -- PORT: our unifier does not read `x ∈ s` as the inequality in `Set.ext fun x => …`, nor find the sets from `.trans`; state the sets, unfold the memberships
+    · exact (congrArg n.v205952.cell (show Neg.neg ⁻¹' Set.Iic a = Set.Ici (-a) by ext b; simp only [Set.mem_preimage, Set.mem_Iic, Set.mem_Ici, Set.mem_ofPred_eq]; exact neg_le)).trans (n.w654965 (-a))
   · have hf' : ¬ w481656 fun a => f (-a) := fun h => hf (by simpa [Function.comp_def] using h.comp measurable_neg)
     rw [v688623, v688623, w481402 hf, w481402 hf']
 theorem w095933 (a : ℝ) : v825352 (n.v688623 ((Set.Ici a).indicator 1)) = n.up.step a :=
@@ -377,7 +380,8 @@ private theorem w379764 (a : ℝ) : (w094551 hh).w807418.step a = C.cell {x | a 
   C.w871590 _ hh.w766448.neg ((Lp.coeFn_neg _).trans hh.mem.coeFn_toLp.neg) a
 theorem w668163 {f : ℝ → K} (hf : w481656 f) : (w094551 hh).v688623 f = w571012 C (f ∘ h) :=
   w477990 hh.w766448 (fun _ => (w094551 hh).w905591 (C := C.v663963 h hh.w766448) (fun a => (w199735 hh a).symm)
-    fun a => (congrArg C.cell (Set.ext fun _ => neg_le_neg_iff.symm)).trans (w379764 hh (-a)).symm) hf
+    -- PORT: our unifier does not read `x ∈ s` as the inequality in `Set.ext fun x => …`, nor find the sets from `.trans`; state the sets, unfold the memberships
+    fun a => (congrArg C.cell (show h ⁻¹' Set.Iic a = {x | -a ≤ -h x} by ext; simp only [Set.mem_preimage, Set.mem_Iic, Set.mem_Ici, Set.mem_ofPred_eq]; exact neg_le_neg_iff.symm)).trans (w379764 hh (-a)).symm) hf
 theorem w631184 {n : w816164 M} (h₁ : ∀ a, C.cell {x | a ≤ h x} = n.up.step a)
     (h₂ : ∀ a, C.cell {x | a ≤ -h x} = n.w807418.step a) : w094551 hh = n :=
   w816164.ext (w560912.ext (funext fun a => (w199735 hh a).trans (h₁ a)))

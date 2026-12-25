@@ -176,7 +176,10 @@ private theorem w458617 {θ : L} (hθ : IsIntegral ℤ θ)
   have : IsAlgClosure ℚ (AlgebraicClosure L) :=
     ⟨AlgebraicClosure.isAlgClosed L, Algebra.IsAlgebraic.trans ℚ L (AlgebraicClosure L)⟩
   let K := IntermediateField.normalClosure ℚ L (AlgebraicClosure L)
+  -- PORT: instance search at our pin does not see through `let K := normalClosure ℚ L _` (as the project-zeros port's P/M19830)
   have : NumberField K := ⟨⟩
+  haveI : Normal ℚ (AlgebraicClosure L) := IsAlgClosure.normal ℚ (AlgebraicClosure L)
+  haveI : Normal ℚ K := normalClosure.normal ℚ L (AlgebraicClosure L)
   have w774704 := w964382 (K := K) ((minpoly.monic w826614).map (algebraMap F L)) hθ w432456 hdvd
   rw [w795580] at w774704
   calc Real.log (Ideal.absNorm (differentIdeal (𝓞 F) (𝓞 L)) : ℝ)

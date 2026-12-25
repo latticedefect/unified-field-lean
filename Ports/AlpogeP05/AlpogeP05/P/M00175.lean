@@ -10,6 +10,7 @@ public import AlpogeP05.P.M65979  -- PORT: their `P.M65979`
 public import AlpogeP05.P.M45196  -- PORT: their `P.M45196`
 public import AlpogeP05.P.M33373  -- PORT: their `P.M33373`
 public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
+public import AlpogeP05.Backport.WithZeroExp  -- PORT: lemmas of Mathlib newer than our pin (AlpogeP05/Backport/WithZeroExp.lean)
 
 @[expose] public section
 

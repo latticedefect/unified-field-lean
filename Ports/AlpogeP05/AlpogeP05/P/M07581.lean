@@ -166,6 +166,11 @@ private theorem w721423 {Z Y : w453644} (w512847 : ∀ i, Loc (Z i)) (hY : ∀ i
     (hi : R.w045432 fun i => w514042 (w682678.map fun ω => (Z i ω, Y i ω)) ((w682678.map (Z i)).prod (w682678.map (Y i)))) :
     R.w172008 Z fun _ : Unit => Y := by
   refine hi.mono (fun _ => w859181 _ _) fun i => ?_
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map (Z i)) := Measure.isProbabilityMeasure_map (w208564 (w512847 i)).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map (Y i)) := Measure.isProbabilityMeasure_map (w208564 (hY i)).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, Y i ω)) :=
+    Measure.isProbabilityMeasure_map ((w208564 (w512847 i)).prodMk (w208564 (hY i))).aemeasurable
   have := w095889 (w682678.map fun ω => (Z i ω, Y i ω)) ((w682678.map (Z i)).prod (w682678.map (Y i)))
     (Prod.map id fun y (_ : Unit) => y)
   rwa [Measure.map_map Measurable.of_discrete ((w208564 (w512847 i)).prodMk (w208564 (hY i))),

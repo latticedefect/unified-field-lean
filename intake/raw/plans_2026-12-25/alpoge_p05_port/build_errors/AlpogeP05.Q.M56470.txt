@@ -1,0 +1,100 @@
+⚠ [8709/8718] Replayed AlpogeP05.Q.M18194
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:35:23: `MvPolynomial.coeff_X'` has been deprecated: Use `MvPolynomial.coeff_X` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:135:15: `Polynomial.finset_sum_coeff` has been deprecated: Use `Polynomial.finsetSum_coeff` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:182:4: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:198:42: `MvPolynomial.mem_vars` has been deprecated: Use `MvPolynomial.mem_vars_iff_mem_support` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:201:28: `MvPolynomial.mem_vars` has been deprecated: Use `MvPolynomial.mem_vars_iff_mem_support` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:259:62: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:259:64: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:259:70: Variable name `P` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _P
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:267:57: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.weight_apply, Finsupp.sum, Nat.cast_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:309:72: `MvPolynomial.mem_vars` has been deprecated: Use `MvPolynomial.mem_vars_iff_mem_support` instead
+warning: Ports/AlpogeP05/AlpogeP05/Q/M18194.lean:313:43: This simp argument is unused:
+  nsmul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finsupp.weight_apply, Finsupp.sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8714/8718] Replayed AlpogeP05.Q.M28248
+warning: Ports/AlpogeP05/AlpogeP05/Q/M28248.lean:53:79: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M28248.lean:53:81: Variable name `y` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _y
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M28248.lean:53:87: Variable name `G` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _G
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M28248.lean:136:33: Variable name `v` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _v
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8715/8718] Built AlpogeP05.Q.M19258 (3.0s)
+✔ [8716/8718] Built AlpogeP05.Q.M54146 (3.3s)
+✔ [8717/8718] Built AlpogeP05.Q.M77866 (2.6s)
+✖ [8718/8718] Building AlpogeP05.Q.M56470 (3.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/Q/M56470.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/Q/M56470.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/Q/M56470.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/Q/M56470.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/Q/M56470.setup.json --json
+error: Ports/AlpogeP05/AlpogeP05/Q/M56470.lean:326:25: unsolved goals
+p : ℕ
+inst✝³ : Fact (Nat.Prime p)
+k : Type u_1
+inst✝² : Field k
+inst✝¹ : CharP k p
+σ : Type u_2
+inst✝ : PerfectRing k p
+F : MvPolynomial σ k
+h : ∀ (v : σ), (pderiv v) F = 0
+hdvd : ∀ m ∈ F.support, ∀ (v : σ), p ∣ m v
+G : MvPolynomial σ k :=
+  ∑ m ∈ F.support, (monomial (Finsupp.mapRange (fun x => x / p) ⋯ m)) ((frobeniusEquiv k p).symm (F.coeff m))
+w281082 :
+  G = ∑ m ∈ F.support, (monomial (Finsupp.mapRange (fun x => x / p) ⋯ m)) ((frobeniusEquiv k p).symm (F.coeff m))
+m : σ →₀ ℕ
+hm : m ∈ F.support
+hmm : p • Finsupp.mapRange (fun x => x / p) ⋯ m = m
+hfr : (frobeniusEquiv k p).symm (F.coeff m) ^ p = F.coeff m
+⊢ (monomial m) (F.coeff m) = (monomial m) (coeff m F)
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeP05.Q.M56470
+error: build failed
+memguard: lowest available 13849 MB, largest Lean process 2755 MB, 5 s compiling, done

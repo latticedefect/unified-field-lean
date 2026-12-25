@@ -331,7 +331,8 @@ theorem w386705 {σ : Type*} [PerfectRing k p] {F : MvPolynomial σ k}
       ext v; simp [Nat.mul_div_cancel' (hdvd m hm v)]
     have hfr := frobenius_apply_frobeniusEquiv_symm k p (AddMonoidAlgebra.coeff F m)
     rw [frobenius_def] at hfr
-    rw [monomial_pow, hmm, hfr]
+    -- PORT: at our pin `MvPolynomial.coeff m F` is a definition over `AddMonoidAlgebra.coeff F m`, which `rw`'s `rfl` does not unfold
+    rw [monomial_pow, hmm, hfr]; rfl
   intro hirr
   have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
   rw [← hG] at hirr

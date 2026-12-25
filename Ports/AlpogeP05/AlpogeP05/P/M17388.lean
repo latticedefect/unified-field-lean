@@ -5,6 +5,7 @@
 import AlpogeP05.P.M85888  -- PORT: their `P.M85888`
 import AlpogeZeros.PortShim  -- PORT: names of their pin missing at ours (Ports/AlpogeZeros/AlpogeZeros/PortShim.lean, imported, not copied)
 import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
+import AlpogeZeros.Backport.NumberFieldHouse  -- PORT: a lemma of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/NumberFieldHouse.lean, imported, not copied)
 
 noncomputable section
 
