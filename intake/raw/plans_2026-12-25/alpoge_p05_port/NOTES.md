@@ -80,4 +80,71 @@ Resume: `/usr/bin/python3 -I intake/raw/plans_2026-12-25/alpoge_p05_port/tools/b
 
 ## State
 
-(updated as the build goes)
+**2026-12-25 18:11: the whole cone compiles, 2,254 of 2,254 modules (2,192 `P`, 62 `Q`), none set aside, none blocked**
+(`build_run.out`: `done: 2254 built, 0 set aside, 0 blocked, 6927 s`, the run started 16:16 with about 600 left). Both
+targets have oleans: `.lake/build/lib/lean/AlpogeP05/P/M69823.olean` (`iocLeB`) and `…/P/M19069.olean`
+(`uniformCondition_12`). No `sorry`, `axiom` or `native_decide` in any repair. Every repair is in `tools/repair.py`
+(`SHIMS`, `REGEX_EDITS`, `EDITS`, each with its reason, written into the file as a `-- PORT:` line above the change).
+
+The repairs of the 16:16 run, by pattern (the modules named are the ones that failed; the global passes also changed
+the unbuilt files with the same text before they were reached):
+
+- **`IsProbabilityMeasure (μ.map f)`** (the largest family). Their pin finds it for every `f`; ours only from
+  `Measure.isProbabilityMeasure_map` and a measurability proof, which is no instance, and our `Measure.map` of a
+  non-measurable `f` is `0`, so no sound global instance or backport exists. Repaired at each site, as the project-zeros
+  port did: `haveI : IsProbabilityMeasure (w682678.map f) := Measure.isProbabilityMeasure_map (w208564 h).aemeasurable`
+  from the file's own `Loc` lemmas (`w208564 : Loc f → Measurable f`, `w628370 : (∀ α, Loc (Z α)) → Measurable fun ω α
+  => Z α ω`, `.prodMk` for pairs), and from a discrete source by `Measurable.of_discrete` (P.M60024 ten sites, M01807,
+  M43777, M61676, M48730, M27840, M07581, M61727, M04441, M27372, M64699). Where every map of a file starts from a
+  discrete space, one private local instance (`w_port_isProbabilityMeasure_map`, the zeros port's P/M74467): P.M74467,
+  M91480. P.M19073: the zeros port's repair of the same file (`w_port_map_discrete`, `w_port_map`, the instances at
+  each use, and in `w572891`, which has no `Loc` of `V`, the case split on `AEMeasurable V`: a non-measurable `V` maps
+  to `0`, where the bound is `0 ≤ _`).
+- **`gcongr` side goals `1 ≤ 2`.** Their `Mathlib/Tactic/GCongr.lean` sets `attribute [gcongr high] Nat.pow_le_pow_right`
+  (side goal `0 < a`, closed by `positivity`); ours does not, so `2 ^ m ≤ 2 ^ n` in `ℕ` goes through `pow_le_pow_right₀`
+  and leaves `1 ≤ 2`. `AlpogeP05/Backport/GCongr.lean` holds their three lines verbatim (read from
+  `.lake/alpoge_dl/mathlib_ref/Tactic_GCongr.lean`), imported by every unbuilt file using `gcongr` (96 files; tested on
+  P.M60497, whose two sites it closed with no other change). Before it: `gcongr; norm_num` / `gcongr; omega` →
+  `<;>` (the zeros port's regex, and its `omega` twin; P.M60069, M92213, M92676), and by hand P.M76094, M44042, M29154,
+  M44782.
+- **`MvPolynomial.coeff` vs `AddMonoidAlgebra.coeff`.** At their pin `MvPolynomial.coeff m p` is the term
+  `AddMonoidAlgebra.coeff p m`; at ours a definition over it, with the `MvPolynomial` lemmas stated for the definition.
+  Proofs only, statements kept: `← MvPolynomial.coeff.eq_1` (or `.eq_1` forward, or `rfl`) where a statement uses
+  `AddMonoidAlgebra.coeff`; Q.M96161's notation `cf%` stays in the statements (`v071449`, `w684421`), its proofs work
+  with `MvPolynomial.coeff`. P.M01690, Q.M96161, Q.M85062, Q.M56470.
+- **Our unifier and set membership** (Lean v4.33.1 does not read `x ∈ {x | p x}` / `x ∈ f ⁻¹' s` as `p x` against a
+  lemma with open arguments; theirs does): `rw [Set.mem_ofPred_eq]` first (P.M06566, M59858), explicit sets in
+  `Set.ext` (P.M39365, four sites), the type in `change`/`show (_ : ℝ) ≤ _` (P.M16865, M92652), `Set.mem_Iio.mp`
+  inside the automatic membership repair (P.M94311).
+- **Elaboration of `(p.coeff e : ℝ)` for `p` over `ℤ`**: their elaborator casts, ours takes `ℝ` for the coefficient
+  ring and fails; the cast written out, `((p.coeff e : ℤ) : ℝ)` (P.M35059; P.M40973, where one site is the statement of
+  `w117455`: the written cast is the term their elaborator produces, `Int.cast (coeff e p)`, so the statement is theirs).
+- **Instances our pin does not find through a `let` or an instance diamond**: `Normal ℚ (normalClosure ℚ L _)` (P.M50559,
+  as the zeros port's P/M19830); `Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ)`, because our synthesis takes
+  `Algebra ℚ (AlgebraicClosure ℚ)` from `DivisionRing.toRatAlgebra`: a private local instance restated at it (the zeros
+  port's DedekindConjectureProvedE), and `erw` where a lemma and a goal carry the two algebras (P.M42965, M80375, M77891,
+  M30142).
+- **Mathlib newer than our pin.** New backports, verbatim from Mathlib d13f23b7 with the source named in each:
+  `Backport/WithZeroExp.lean` (`WithZero.exp_le_one_iff`, `exp_lt_one_iff`, `one_le_exp_iff`, `one_lt_exp_iff`; P.M99787,
+  M00175, M39433), `Backport/RootSetMap.lean` (`Polynomial.rootSet_map`; P.M42965, M80375, M77891, M30142), both read
+  from `raw.githubusercontent.com/leanprover-community/mathlib4/d13f23b7…`. The zeros port's backports imported, not
+  copied (root names): `FinsetProdLeOne` (P.M91265), `NumberFieldHouse` (P.M17388), and as shims for the names they state
+  `InvariantBasic`, `IdealPointwise`, `PolynomialDivByMonic`, `AdjoinSimpleAdd`, `SetCardIco`, `FloorBigOperators`.
+- **Renames and changed signatures**: one-argument `Finset.prod_le_prod` → `prod_le_prod'` (regex; P.M23878, Q.M15210,
+  Q.M56457); `Measure.map_smul` without measurability (P.M60447); `rintro` one binder fewer for
+  `Algebra.isMulCommutative_adjoin` (P.M62172, M42264); `LE.le.eventuallySubset` → `LE.le.eventuallyLE` (regex);
+  `@Measurable.of_eval` → `@measurable_pi_lambda` (P.M38440); `TopologicalSpace.NonemptyCompacts.dist_eq` →
+  `Metric.…`, `finiteDimensional_iff_setFinite` → `finite_set_of_fin_dim_affineIndependent` (P.M41162);
+  `IsChain.linearOrder` on the `≤` chain (P.M70938); `IsCompact.elim_directed_family_closed` with `∩ = ∅` for `Disjoint`
+  (P.M51174); `TopologicalSpace.exists_countable_dense_subset` → `IsSeparable.exists_countable_dense_subset` of
+  `IsSeparable.of_separableSpace` (P.M01460); `Ideal.IsIntegral.under_ne_bot` → `Ideal.under_ne_bot` (P.M45196).
+- **`simp` differences**: `Fintype.card (Fin _)` left where `simp` rewrote the type but not its instance (P.M09361,
+  M89301: take the cardinalities first); `decide P = decide P` with two `Decidable` instances (P.M08845, `congr`).
+
+Fixes to the tools: the automatic interval-membership pass (9) brackets an application before wrapping it
+(`Set.mem_Iio.mpr (lt_sub_iff_add_lt.1 hb)`, not `… lt_sub_iff_add_lt.1 hb`), and no longer wraps tactic text (it had
+turned `by ext b; exact neg_le` into `(Set.mem_Ici.mpr (exact neg_le))` in P.M39365, restored from git).
+
+A driver race to know: a file edited while Lake compiles it fails with the old text, and `build.py` records the stamp
+taken after the build (the new mtime), so the module is never retried; `touch` the file to retry it (needed for
+P.M60497, M41162, M99787). Taking the stamp before the build would close it.

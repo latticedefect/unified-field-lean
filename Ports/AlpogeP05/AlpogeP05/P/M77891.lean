@@ -5,6 +5,7 @@ module
 -- intake/raw/plans_2026-12-25/alpoge_p05_port/tools/stage.py; the lines marked `-- PORT:` are the only changes.
 public import AlpogeP05.P.M11679  -- PORT: their `P.M11679`
 public import AlpogeP05.P.M42965  -- PORT: their `P.M42965`
+public import AlpogeP05.Backport.RootSetMap  -- PORT: a lemma of Mathlib newer than our pin (AlpogeP05/Backport/RootSetMap.lean)
 
 @[expose] public section
 
@@ -12,7 +13,10 @@ namespace AlpogeP05  -- PORT: every name of this file is under `AlpogeP05` (the 
 
 namespace w000636
 
+-- PORT: our synthesis takes `Algebra ℚ (AlgebraicClosure ℚ)` from `DivisionRing.toRatAlgebra`, where Mathlib's `AlgebraicClosure.isAlgebraic` is not found; restated at it (as the project-zeros port's DedekindConjectureProvedE)
 open w351061 w387988 Polynomial NumberField IsDedekindDomain Module
+private theorem w_port_isAlg : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
+attribute [local instance] w_port_isAlg
 
 private lemma w480405 (q : ℚ) : ht q = Height.logHeight₁ q := by
   simp [ht, Module.finrank_self]
@@ -142,7 +146,8 @@ theorem w997370 {c : ℕ → ℕ} (hc : ∀ n, 3 ≤ n → w344541 1 n 1 (c n)) 
     have w453817 : (0 : ℝ) < g := by exact_mod_cast hg0
     have key := hcc ℚ (Module.finrank_self ℚ) (f.map (Int.castRingHom ℚ))
       (by rwa [natDegree_map_eq_of_injective (RingHom.injective_int _)])
-      (by rw [w422486]; exact hroots)
+      -- PORT: the lemma and the goal carry two `Algebra ℚ (AlgebraicClosure ℚ)` instances our `rw` does not identify; `erw`
+      (by erw [w422486]; exact hroots)
       (fun i => by simpa [coeff_map] using isIntegral_algebraMap (R := ℤ) (A := ℚ) (x := f.coeff i))
       ∅ (m : ℚ) 1 (x : ℚ) (y : ℚ) (by exact_mod_cast hm) ⟨one_ne_zero, fun v _ => map_one _⟩
       (by exact_mod_cast hy) (w719828 _ x) (w719828 _ y)

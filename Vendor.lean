@@ -13302,6 +13302,7 @@ import Vendor.Whole.Dec24.WittSixteen.ThetaRoots
 import Vendor.Whole.Dec24.WittSixteen.ThetaSixteen
 import Vendor.Whole.Dec24.WittSixteen.Witt
 import Vendor.Whole.Dec24.WittSixteen.WittRealAll
+import Vendor.Whole.Dec25.AlpogeP05Bridge.LogMax
 import Vendor.Whole.Dec25.AmplituhedronABL.BasisL050AndAlgebra
 import Vendor.Whole.Dec25.AmplituhedronABL.BoundedAffinePerm
 import Vendor.Whole.Dec25.AmplituhedronABL.CellularHomotopy

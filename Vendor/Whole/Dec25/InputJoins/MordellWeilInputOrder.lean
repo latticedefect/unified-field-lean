@@ -14,8 +14,8 @@ What is used, by name:
   with Stoll's `WeierstrassCurve.Affine.fg_point_of_numberField` (`Vendor/Whole/Dec19/MordellWeil/Stoll/MordellWeil.lean:123`).
 * `RH.DensityFunctional.order_curveL_eq_finrank : analyticOrderNatAt (curveL E) 1 = Module.finrank ℤ E.toAffine.Point` and
   `RH.DensityFunctional.weakBSD_rat` (`Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean`), OpenAI's `weakBSD` by name.
-* `RH.FourRows.integralPoints_le_order` (`Vendor/Whole/Dec24/FourRows/FourRows.lean:338`), which took `WeakBSD` and
-  `LogMaxCondition_2` as hypotheses; `RH.MordellWeil.isElliptic_shortWeierstrass` (`Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean:157`).
+* `RH.FourRows.integralPoints_le_order` (`Vendor/Whole/Dec24/FourRows/FourRows.lean`), which takes `WeakBSD` as a
+  hypothesis (its `LogMaxCondition_2` is now supplied by project 05); `RH.MordellWeil.isElliptic_shortWeierstrass` (`Vendor/Whole/Dec19/MordellWeil/HeightDoor.lean:157`).
 * `HeightGap` is Alpöge's open claim (upstream leaves its proof out): a named hypothesis.
 
 The two sides do not meet in one type: `HeightGap` is about Alpöge's `AbelianVariety` over a `K : IntermediateField ℚ ℚ̄`,
@@ -33,10 +33,9 @@ What is new here:
 * `heightGap_order_of_weierstrassAbelian`: the same for every elliptic `E/ℚ` from the named construction.
 * **`integralPoints_le_order_bsd`**: `integralPoints_le_order` with `WeakBSD` supplied by OpenAI's proof: one `C` with at most
   `C^(1 + r)` integral points on every scaling-minimal `y² = x³ + Ax + B`, `r` the order at `1` of any meromorphic
-  continuation of its `L`-series. Its one remaining hypothesis `LogMaxCondition_2` is proved in
-  `Vendor/Whole/Dec25/AlpogeP05Bridge/LogMax.lean` (`RH.AlpogeP05Bridge.logMaxCondition_2`) from project 05, whose cone
-  (`AlpogeP05.P.M69823`, `AlpogeP05.P.M19069`) is not built yet (594 of 2,192 modules of `Ports/AlpogeP05` have `.olean`s),
-  so it is not imported here.
+  continuation of its `L`-series, **with no hypothesis**: `LogMaxCondition_2` is proved in
+  `Vendor/Whole/Dec25/AlpogeP05Bridge/LogMax.lean` (`RH.AlpogeP05Bridge.logMaxCondition_2`) from project 05 (all 2,254
+  modules of `Ports/AlpogeP05` compile), and `RH.FourRows.integralPoints_le_order` uses it.
 -/
 
 set_option autoImplicit false
@@ -108,15 +107,15 @@ section IntegralPoints
 open Alpoge.Corollaries Alpoge.AbcStatement RH.MordellWeil RH.BsdRank WeierstrassCurve
 
 /-- **Integral points against the order of vanishing, with `WeakBSD` supplied**: `RH.FourRows.integralPoints_le_order`
-with OpenAI's `weakBSD` (`RH.DensityFunctional.weakBSD_rat`) in place of its `WeakBSD` hypothesis. Under Alpöge's Hall–Lang
-bound `LogMaxCondition_2`, one `C` bounds the integral points of every scaling-minimal `y² = x³ + Ax + B` by `C^(1 + r)`, `r`
+with OpenAI's `weakBSD` (`RH.DensityFunctional.weakBSD_rat`) in place of its `WeakBSD` hypothesis, and Alpöge's Hall–Lang
+bound `LogMaxCondition_2` proved by his project 05 (`RH.AlpogeP05Bridge.logMaxCondition_2`): with no hypothesis, one `C` bounds the integral points of every scaling-minimal `y² = x³ + Ax + B` by `C^(1 + r)`, `r`
 the order at `1` of any meromorphic continuation of its `L`-series. -/
-theorem integralPoints_le_order_bsd (hLM : LogMaxCondition_2) :
+theorem integralPoints_le_order_bsd :
     ∃ C : ℕ, ∀ A B : ℤ, negCubicDiscr A B ≠ 0 → IsScalingMinimal A B →
       ∀ {L : ℂ → ℂ}, HasMeromorphicContinuation (shortWeierstrass A B) L →
       ∀ s : Finset (ShortWeierstrassPoint A B), (∀ P ∈ s, IsIntegralPoint P) →
         ∃ r : ℕ, meromorphicOrderAt L 1 = (r : ℤ) ∧ s.card ≤ C ^ (1 + r) := by
-  obtain ⟨C, hC⟩ := RH.FourRows.integralPoints_le_order hLM
+  obtain ⟨C, hC⟩ := RH.FourRows.integralPoints_le_order
   refine ⟨C, fun A B hd hm L hL s hs => ?_⟩
   have := isElliptic_shortWeierstrass hd
   exact hC A B hd hm (RH.DensityFunctional.weakBSD_rat _) hL s hs

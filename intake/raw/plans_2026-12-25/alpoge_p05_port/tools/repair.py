@@ -63,6 +63,9 @@ SHIMS = [
      '-- PORT: a lemma of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/AdjoinSimpleAdd.lean, imported, not copied)'),
     (['ncard_Ico'], 'AlpogeZeros.Backport.SetCardIco',
      '-- PORT: a lemma of Mathlib newer than our pin (Ports/AlpogeZeros/AlpogeZeros/Backport/SetCardIco.lean, imported, not copied)'),
+    # Mathlib d13f23b7's `Polynomial.rootSet_map` (P.M42965, M80375, M77891, M30142)
+    (['rootSet_map'], 'AlpogeP05.Backport.RootSetMap',
+     '-- PORT: a lemma of Mathlib newer than our pin (AlpogeP05/Backport/RootSetMap.lean)'),
     # Mathlib d13f23b7's `WithZero.exp_le_one_iff` & co. (P.M99787, M00175, M39433)
     (['exp_le_one_iff', 'exp_lt_one_iff', 'one_le_exp_iff', 'one_lt_exp_iff'], 'AlpogeP05.Backport.WithZeroExp',
      '-- PORT: lemmas of Mathlib newer than our pin (AlpogeP05/Backport/WithZeroExp.lean)'),
@@ -93,6 +96,10 @@ REGEX_EDITS = [
     (r'\(\(w150869 f d\)\.coeff e : ℝ\)', '(((w150869 f d).coeff e : ℤ) : ℝ)',
      'our elaborator takes `ℝ` for the coefficient ring of `(p.coeff e : ℝ)` (`p` has `ℤ` coefficients); the cast their '
      'elaborator inserts, written out (the same term)'),
+    # the two `Algebra ℚ (AlgebraicClosure ℚ)` (ours `DivisionRing.toRatAlgebra` in the lemma, `AlgebraicClosure.instAlgebra`
+    # in the goal) are not equal at `rw`'s instance transparency; `erw` matches them (P.M42965, M80375, M77891, M30142)
+    (r'\(by rw \[(w422486|w134291)\]; exact', r'(by erw [\1]; exact',
+     'the lemma and the goal carry two `Algebra ℚ (AlgebraicClosure ℚ)` instances our `rw` does not identify; `erw`'),
     (r'(?<![\w.])LE\.le\.eventuallySubset\b', 'LE.le.eventuallyLE',
      'their `LE.le.eventuallySubset` (`s ⊆ t → s ≤ᶠ[l] t`) is our `LE.le.eventuallyLE`'),
     # the same with `omega` (P.M92213, P.M92676: `1 ≤ 2` left beside the main goal)
@@ -445,6 +452,15 @@ EDITS += [
      '  haveI : IsProbabilityMeasure ((Measure.pi fun α => w631431 (z α i)).map fun v : σ → ℤ => (c i : ℤ) * v α + a i * v γ) :=\n'
      f'    {IPM} Measurable.of_discrete.aemeasurable\n'
      '  refine (w460993 _ _ _).trans (add_le_add le_rfl ?_)\n  have := w564441', PM),
+] + [(f, opn, opn +
+      'private theorem w_port_isAlg : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ\n'
+      'attribute [local instance] w_port_isAlg\n',
+      'our synthesis takes `Algebra ℚ (AlgebraicClosure ℚ)` from `DivisionRing.toRatAlgebra`, where Mathlib\'s '
+      '`AlgebraicClosure.isAlgebraic` is not found; restated at it (as the project-zeros port\'s DedekindConjectureProvedE)')
+     for f, opn in (('P/M42965.lean', 'open NumberField IsDedekindDomain Module Polynomial w351061\n'),
+                    ('P/M80375.lean', 'open NumberField IsDedekindDomain Module Polynomial w351061\n'),
+                    ('P/M77891.lean', 'open w351061 w387988 Polynomial NumberField IsDedekindDomain Module\n'),
+                    ('P/M30142.lean', 'open NumberField IsDedekindDomain Module w351061 w387988 Polynomial\n'))] + [
     ('P/M45196.lean', 'Ideal.IsIntegral.under_ne_bot (𝓞 F) w.ne_bot', 'Ideal.under_ne_bot (𝓞 F) w.ne_bot',
      'their `Ideal.IsIntegral.under_ne_bot` is our `Ideal.under_ne_bot`'),
     ('P/M50559.lean', '  have : NumberField K := ⟨⟩\n',

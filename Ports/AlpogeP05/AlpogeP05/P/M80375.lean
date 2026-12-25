@@ -10,6 +10,7 @@ public import AlpogeP05.P.M65979  -- PORT: their `P.M65979`
 public import AlpogeP05.P.M45196  -- PORT: their `P.M45196`
 public import AlpogeP05.P.M33373  -- PORT: their `P.M33373`
 public import AlpogeP05.Backport.GCongr  -- PORT: their pin's `gcongr` attribute on `Nat.pow_le_pow_right` (AlpogeP05/Backport/GCongr.lean)
+public import AlpogeP05.Backport.RootSetMap  -- PORT: a lemma of Mathlib newer than our pin (AlpogeP05/Backport/RootSetMap.lean)
 
 @[expose] public section
 
@@ -17,7 +18,10 @@ namespace AlpogeP05  -- PORT: every name of this file is under `AlpogeP05` (the 
 
 namespace w387988
 
+-- PORT: our synthesis takes `Algebra ℚ (AlgebraicClosure ℚ)` from `DivisionRing.toRatAlgebra`, where Mathlib's `AlgebraicClosure.isAlgebraic` is not found; restated at it (as the project-zeros port's DedekindConjectureProvedE)
 open NumberField IsDedekindDomain Module Polynomial w351061
+private theorem w_port_isAlg : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
+attribute [local instance] w_port_isAlg
 
 private lemma w848680 (v : HeightOneSpectrum (𝓞 ℚ)) (a : ℤ) :
     v.valuation ℚ (a : ℚ) ≤ 1 := by
@@ -152,7 +156,8 @@ theorem w303023 : w348170 := by
       push_cast at h
       simpa [coeff_map] using h
     have key := hc ℚ (finrank_self ℚ) (f.map (algebraMap ℤ ℚ)) (w795580.le.trans hfd)
-      (by rw [w134291]; exact w432456)
+      -- PORT: the lemma and the goal carry two `Algebra ℚ (AlgebraicClosure ℚ)` instances our `rw` does not identify; `erw`
+      (by erw [w134291]; exact w432456)
       (fun i => by rw [coeff_map, algebraMap_int_eq, eq_intCast]; exact isIntegral_algebraMap)
       (w241348 ((P : ℤ) : ℚ)) (m : ℚ) (u : ℚ) (x : ℚ) (y : ℚ) (Int.cast_ne_zero.2 hm) hw
       (Int.cast_ne_zero.2 hy) (fun v _ => w848680 v x)

@@ -1,0 +1,89 @@
+✖ [8720/8723] Building AlpogeP05.P.M80375 (4.4s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/P/M80375.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M80375.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M80375.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M80375.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M80375.setup.json --json
+error: Ports/AlpogeP05/AlpogeP05/P/M80375.lean:159:14: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  w081043 (AlgebraicClosure ℚ) ?n (map (algebraMap ℤ ℚ) ?f)
+in the target expression
+  3 ≤ w081043 (AlgebraicClosure ℚ) n (map (algebraMap ℤ ℚ) f)
+
+w171548 : ∀ (n : ℕ), 3 ≤ n → ∃ c, w344541 1 n 1 c
+n : ℕ
+hn : 3 ≤ n
+c : ℝ
+hc : w344541 1 n 1 c
+f : ℤ[X]
+hfd : f.natDegree ≤ n
+w432456 : 3 ≤ w081043 ℂ n f
+H : ℝ
+S : Finset ℕ
+hS : ∀ p ∈ S, Nat.Prime p
+m u x y : ℤ
+hH : ∀ (i : ℕ), |↑(f.coeff i)| ≤ H
+hm : m ≠ 0
+hu : u ≠ 0
+w625383 : ∀ p ∈ u.natAbs.primeFactors, p ∈ S
+hxy : IsCoprime x y
+heq : w009707 n f x y = m * u
+L : ℝ := Real.log (max (max H |↑m|) 2)
+w842274 : L = Real.log (max (max H |↑m|) 2)
+hL2 : Real.log 2 ≤ L
+w203211 : 1 / 2 < Real.log 2
+hsum : 0 ≤ ∑ p ∈ S, Real.log ↑p
+hc' : 0 ≤ 4 + |c| * (↑n + 3)
+hy : ¬y = 0
+P : ℕ := ∏ p ∈ S, p
+w799076 : P = ∏ p ∈ S, p
+hP0 : ↑↑P ≠ 0
+w795580 : (map (algebraMap ℤ ℚ) f).natDegree = f.natDegree
+hw : w514986 (w241348 ↑↑P) ↑u
+w365541 : w009707 n (map (algebraMap ℤ ℚ) f) ↑x ↑y = ↑m * ↑u
+⊢ 3 ≤ w081043 (AlgebraicClosure ℚ) n (map (algebraMap ℤ ℚ) f)
+error: Lean exited with code 1
+✖ [8722/8723] Building AlpogeP05.P.M42965 (5.2s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/P/M42965.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M42965.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M42965.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M42965.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M42965.setup.json --json
+error: Ports/AlpogeP05/AlpogeP05/P/M42965.lean:141:14: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  w081043 (AlgebraicClosure ℚ) ?n (map (Int.castRingHom ℚ) ?f)
+in the target expression
+  3 ≤ w081043 (AlgebraicClosure ℚ) n (map (Int.castRingHom ℚ) f)
+
+w171548 : ∀ (n : ℕ), 3 ≤ n → ∃ c, w344541 1 n 1 c
+n : ℕ
+hn : 3 ≤ n
+c : ℝ
+hc : w344541 1 n 1 c
+f : ℤ[X]
+w547617 : f.natDegree ≤ n
+hroots : 3 ≤ w081043 ℂ n f
+H : ℝ
+m x y : ℤ
+hH : ∀ (i : ℕ), |↑(f.coeff i)| ≤ H
+hm : m ≠ 0
+hxy : w009707 n f x y = m
+L : ℝ := Real.log (max (max H |↑m|) 2)
+hL : L = Real.log (max (max H |↑m|) 2)
+hL2 : Real.log 2 ≤ L
+w203211 : 1 / 2 < Real.log 2
+hm1 : 1 ≤ |↑m|
+w874352 : |↑m| ≤ max (max H |↑m|) 2
+w496657 : Real.log |↑m| ≤ L
+w143865 : n ≠ 0
+w621878 : 0 ≤ |c| * (↑n + 3)
+hy : ¬y = 0
+g : ℕ := x.gcd y
+hg : g = x.gcd y
+hg0 : 0 < g
+a : ℤ
+ha : x = ↑g * a
+b : ℤ
+hb : y = ↑g * b
+hab : a.gcd b = 1
+w055743 : b ≠ 0
+hdvd : ↑g ^ n ∣ m
+hgm : ↑g ≤ |↑m|
+w453817 : 0 < ↑g
+⊢ 3 ≤ w081043 (AlgebraicClosure ℚ) n (map (Int.castRingHom ℚ) f)
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeP05.P.M80375
+- AlpogeP05.P.M42965
+error: build failed
+memguard: lowest available 12968 MB, largest Lean process 2747 MB, 4 s compiling, done
