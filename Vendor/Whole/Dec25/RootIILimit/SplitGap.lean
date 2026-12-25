@@ -9,7 +9,7 @@ import Vendor.Whole.Dec25.RootIILimit.RunPhysical
 * `line_of_nearOn`, `commute_of_nearOn`, `not_signal_of_nearOn` (G1): for any predicate `P` on pairs (field number, test function): if every state made at one time `τ` by a word with `P` tends to a multiple
   of the lowest state of that time, then in a limit field with `EvolutionClauseOn P` the space of that time is one line, all unitary operators of the space of the time `0` commute, and
   `GowdyField.ClausesOn P` fails.
-* `HasFieldsOn P T L g A V`: every sequence of lattices has a further subsequence with a limit field that has `ClausesOn P` and `EvolutionClauseOn P`. `hasFieldsOn_true`: at `P = True` it is `HasFields`.
+* `HasFieldsOn P T g A V` (the length `L` is implicit): every sequence of lattices has a further subsequence with a limit field that has `ClausesOn P` and `EvolutionClauseOn P`. `hasFieldsOn_true`: at `P = True` it is `HasFields`.
   `gap_le_scaleOn`: `gap_le_scale` from it.
 * **`split_gap_le`** (G2): with the two slopes of `RenSplit` at one `ħ`, at every time `(n + 1) · gapN ≤ C · (1 + 1/(ħ Z))`, that is `C · (1 + 1/(ħ * Z ħ n))`.
 * **`split_Z_zero`** (G3): `Z ħ n → 0`. The field `window` of `RenSplit` is not used.
@@ -19,7 +19,8 @@ import Vendor.Whole.Dec25.RootIILimit.RunPhysical
 **In plain words.** Treating the average over the circle apart does not change what the limit fields force on the coupling: the same two conclusions as `root_gap_bound` (`RunPhysical.lean`). For data already in
 `RenSplit` the conclusion `Z → 0` is a hypothesis (`InWindow`), and only the bound on the gap is new; `split_Z_zero` says that this hypothesis is forced by the rest. The admissible pairs play no part in the
 argument: G1, `gap_le_scaleOn`, G2, G3 and G4 hold for every `P`, and use of the restricted clauses only a dense set of made states, their inner products at one time, and one pair of fields that do
-not commute. None of the conditions is known to be met by any data.
+not commute. None of the conditions is known to be met by any data. The even fields, whose slope is bounded, also keep the obstruction that fields of bounded slope have through the classical
+limit (`split_no_small_heat`, `SplitHeat.lean`).
 
 Used by name: `made_near_line_scaled`, `HasFields` (`RunGap.lean`), `Z_zero_of_floor` (`RunPhysical.lean`), `weakGap` (`FlipGap.lean`), `gapN`, `gapN_pos` (`SeedGap.lean`), `exists_subseq_atTop`
 (`SeedCollapse.lean`), `gRen_rate` (`Root/LatticeFlow.lean`), `gRen_eps` (`Root/Lattice.lean`), `Laws`, `laws_of_flow` (`Words.lean`), `latMade`, `latRef`, `made`, `norm_latMade`, `norm_latRef`, `norm_inner_self`,

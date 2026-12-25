@@ -12,6 +12,11 @@ observable that is at least `c > 0` and is scaled by `1/√Z` then has no limit 
 cannot carry the factor that the rest of the field may need. Here the insertions with the larger slope are tested only against test functions of mean zero, and the average is carried by the
 observables themselves.
 
+**What this does and does not repair** (found by the independent checker of this module, `SplitHeat.lean`). It removes that one argument. It does not remove the difficulty with the classical
+limit: that limit is asked of the even fields, whose slope is bounded, and such fields can carry the value of the average but not its motion unless the heat of the made states grows at least
+like `1/(ħ Z)`: where the heat is at most `ℓ n` with `ħ Z ℓ → 0` the even fields do not depend on the time and the last conjunct of `GowdyExistenceSplit` fails, whatever the odd insertions are
+(`split_no_small_heat`). The fields with the larger slope can supply `signal`; they cannot make the even fields follow a solution that moves.
+
 **The design.** Two families of fields, by the parity of the field number. The field `2k` stands for the observable `f k`, with a slope bounded in the number of points, smeared with any test
 function. The field `2k + 1` stands for the same observable with a slope up to `C/√(ħ Z)`, smeared only with test functions of mean zero. Every clause of `GowdyExistenceWith` (`Statement.lean`) is
 asked with its insertions restricted to these admissible pairs (`Adm`), and the classical limit is asked of the even fields only.
@@ -20,7 +25,8 @@ asked with its insertions restricted to these admissible pairs (`Adm`), and the 
 * `Adm`, `AdmWord`, `AdmMade`: the admissible pairs, and the words all of whose letters are admissible, for insertions at any times and for insertions at one time.
 * For any predicate `P` on pairs (field number, test function): `GowdyField.IsLimitOn P`, `GowdyField.ClausesOn P`, `EvolutionClauseOn P`, `DecouplesOn P`, copies of `GowdyField.IsLimit`,
   `GowdyField.Clauses`, `EvolutionClause`, `Decouples` with every field number, test function and word restricted to `P`; `ClassicalLimitEven`.
-* The copies are verbatim: at `P = True` each is the original (`isLimitOn_true`, `clausesOn_true`, `evolutionClauseOn_true`, `decouplesOn_true`); `classicalLimitEven_of_double` for the classical limit.
+* The copies are verbatim: at `P = True` each is the original (`isLimitOn_true`, `clausesOn_true`, `evolutionClauseOn_true`, `decouplesOn_true`); `classicalLimitEven_of_double` for the classical limit, and in `SplitHeat.lean` the exact statement:
+  `ClassicalLimitEven` is `ClassicalLimit` of the even part of the field, by `Iff.rfl` (`even_iff`).
 * Monotonicity. For `P → P'` the restriction to `P'` gives the restriction to `P` for `IsLimitOn`, `DecouplesOn`, the fields `matrix`, `mixed` of `EvolutionClauseOn`, and nine fields of `ClausesOn`:
   `evolution_refl`, `evolution_comp`, `time_continuous`, `field_continuous`, the four `rotation_*`, `causal` (`ClausesOn.mono`). **Not** for `cyclic` (of either structure), `time_slice` and
   `signal`, which go the other way (fewer words have to be dense, a pair has to be found among fewer; `dense_mono`, `signal_mono`), and not for `decoupling`, which goes neither way: the
@@ -34,7 +40,9 @@ asked with its insertions restricted to these admissible pairs (`Adm`), and the 
   `√(ħ Z)`; it does not demand them. The premise of that implication is not known to be satisfiable either.
 
 **What it is not.** `RootIISplit` is neither implied by nor implies `RootIIWindow`, `RootIIRen` or `RootII` by anything proved here: density over fewer words and a non-commuting pair that is
-admissible are stronger demands, the other clauses are weaker. No theorem of the tree takes it, or its last conjunct, as a hypothesis except the necessary conditions of `SplitGap.lean`.
+admissible are stronger demands, `decoupling` goes neither way, the other restricted clauses are weaker; and `RenSplit.classical` (the slope of the even insertions bounded in the number of
+points) is a demand that `RenWindow` does not make. For general data in `RenSplit` the even fields are not harmless by themselves: `classical` bounds the slope and not the sup norm, and
+`Renormalised'` lets an added constant grow with the number of points at a fixed `ħ`; for `splitObs` they are bounded. No theorem of the tree takes it, or its last conjunct, as a hypothesis except the necessary conditions of `SplitGap.lean`.
 
 **A remark on paper, not in Lean.** On the lattice a test function is summed over the points. For a smooth periodic function of mean zero that sum is smaller than every power of `1/(n + 1)`, so
 against a factor `1/√Z ≤ C (n + 1)` (the lower end of the window) the mean does not come back on the lattice.

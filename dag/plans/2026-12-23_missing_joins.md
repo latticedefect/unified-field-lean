@@ -978,3 +978,41 @@ worded, corrected); `RunTests` confirmed.
 **Open.** A window statement in which the average over the circle is treated apart (test functions of mean zero for the
 scaled insertions, or centred insertions): a choice about the statement. A lower bound on `rate · gapN`. The lower end of
 the window from the limit fields. `ExpGap`.
+
+## 28. The window statement with the average over the circle treated apart, and what it keeps, 2026-12-25 night
+
+Tom, on the question whether to write it: "yes write it, then commit and push". `RootIILimit/Split{Statement, Gap, Heat}.lean`,
+3 modules, standard axioms, no `sorry`, in `Vendor.lean`. One builder; two independent checkers (soundness: confirmed;
+meaning: confirmed with caveats, and it found the main thing below).
+
+**The statement** (`SplitStatement.lean`). `RootIISplit` is a named `Prop`, not known to be satisfiable; nothing proves or
+refutes it. Two families of fields by the parity of the field number: the field `2k` is the observable `f k` with a slope
+bounded in the number of points, smeared with any test function; the field `2k + 1` may have a slope up to `C/√(ħZ)` and is
+smeared only with test functions of mean zero (`Adm`). Every clause of `GowdyExistenceWith` is asked with its insertions
+restricted to these pairs (`IsLimitOn`, `ClausesOn`, `EvolutionClauseOn`, `DecouplesOn`), and the classical limit of the even
+fields only (`ClassicalLimitEven`). The restricted definitions are verbatim copies: at the predicate `True` each is proved
+equal to the original, both directions. `RenSplit` is not empty (`renSplit_zLog`). A constant test function against a field
+of the larger slope is not admissible (`not_adm_constTest`), so the argument of `not_hasFields_scaled` has nothing to act on.
+
+**What it still forces** (`SplitGap.lean`). The same two conclusions as `root_gap_bound`, from the restricted clauses:
+`Z ħ n → 0` (`split_Z_zero`, without using the clause that assumes it) and the gap of the evolution bounded in the number of
+points at every time (`split_rate_gap_bounded`, `split_root_gap_bound`). The admissible pairs play no part in the argument.
+
+**What it keeps, found by the checker** (`SplitHeat.lean`, its theorems with the proofs unchanged).
+- The classical limit is asked of the even fields, and their slope is bounded. If the even fields do not depend on the time
+  the classical limit fails (`static_no_classical`: the homogeneous vacuum solution whose point `1/4 + i e^τ` moves inside the
+  table). Where the heat of the made states is at most `ℓ n` with `ħ Z ℓ → 0`, the even fields do not depend on the time
+  (`even_static`), so the statement has no data there, whatever the odd insertions are (`split_no_small_heat`).
+- Conditional on the unproved `ExpGap` and a heat of the size `1 + log(n+1)`: no data at all (`split_empty_of_expGap`), the
+  same two hypotheses that empty the window for bounded slopes.
+- The statement permits the larger slope and does not demand it: `GowdyExistenceWith.split` shows it follows from the
+  bounded-slope window statement by numbering each field twice.
+
+**What it teaches.** The difficulty was not only the normalisation of the average. With `Z → 0` a field of bounded slope
+moves only if the heat of the states grows at least like `1/(ħZ)`: the motion of the classical solution has to be paid for
+in heat, and the fields of the larger slope cannot pay it for the others. That is `core_heat_floor` again (`ħZ ·` heat
+bounded below), now as the condition that the split statement cannot avoid. So the constraint that binds Root II is the
+heat floor, and the question that decides it is how large the heat of the made states is on the tree's own lattice.
+
+**Open, as choices about the statement.** Whether the odd fields should be tied to the even ones by the factor `1/√Z` (so
+that the statement demands the scaled fields). Which fields carry the classical limit. Neither is decided here.

@@ -278,6 +278,17 @@ not proved).
   insertions too (`zLog_excluded_of_expGap`). A factor `Z(ħ, n)` with `Z → 1` as `ħ → 0` that serves a cover is `1` and has no
   limit (`covariant_iff_one`, `no_fields_covariant`); a factor of `ħ/L` serves every cover (`family_covariant`). Open: a
   window statement in which the average over the circle is treated apart; a lower bound on the gap of the evolution.
+- The window statement with the average over the circle treated apart (`RootIILimit/Split*.lean`, 3 modules, checked).
+  `RootIISplit` is a statement, not known to be satisfiable: the field `2k` is the observable itself, with bounded slope and
+  any test function; the field `2k+1` may have slope up to `C/√(ħZ)` and takes only test functions of mean zero; every
+  clause is restricted to these pairs (the restricted definitions are proved equal to the originals when nothing is
+  restricted), and the classical limit is asked of the even fields. A constant test function no longer meets a field of the
+  larger slope (`not_adm_constTest`). It still forces `Z ħ n → 0` and a bounded gap of the evolution (`split_root_gap_bound`).
+  It keeps the tension with the classical limit: where the heat of the made states is at most `ℓ` with `ħZℓ → 0` the even
+  fields do not depend on the time and there are no data, whatever the odd fields are (`split_no_small_heat`); with `ExpGap`
+  and a heat of the size `log n`, none at all (`split_empty_of_expGap`, conditional on both). The larger slope is permitted,
+  not demanded (`GowdyExistenceWith.split`). So what binds Root II is the heat floor, `ħZ ·` heat bounded below
+  (`core_heat_floor`): the size of the heat of the made states on the lattice is the open quantity.
 - Open, in order: the fields of `CoreInputs'` for a renormalisation inside the window (`Z ħ n → 0`, no faster than
   `1/(n+1)²`), where none is yet proved or refuted except `tests`: `UniformSpeed` there; the commutators from the energy
   bound (`VelocityCone`); seeds, one folium, equal-time cyclicity; slice, signal, locality; the decoupling; a normalisation
