@@ -223,6 +223,14 @@ the paper's argument varies and this moduli does not see.
   `OAI.PortGCongr`); 37 modules failed on the way and 36 were repaired and built; the last, `RankCircuits.Spectral.Sale`,
   failed and was not looked at; `OAI.NumberTheory.BSD.WeakBSD` is not built. `BSD/RADCOM` (13,231 modules of its own)
   is mostly unbuilt.
+- **The Euler product part, compiled 2026-12-24.** Built with `scripts/oai_cone.py` (one module per call through
+  `scripts/lean_queue.sh`, pool `o`): the whole cone of `Transcendence.Modularity.GalEC.EulerProof` (98 modules, 94 new), of
+  `RankCircuits.XL.Reef.Pier` (92, 15 new) and of `RankCircuits.XL.Classic.Song` (6, 5 new). Two repairs, both proof lines:
+  `Geo/QC/BaseChange.lean` (the tensor zero case is `smul 0 0`, not `simp`) and `Modularity/EC/Rigidity.lean`
+  (`local_hom_TFAE`: their `.out 1 5` is our `.out 0 4`). So `EC.LFunction_eq`, `Pier.exists_atlas` and `Atlas.euler` are
+  theorems here, and `RH.DensityFunctional.hasProd_localFactor_lSeries`
+  (`Vendor/Whole/Dec24/DensityFunctional/EulerLSeries.lean`) is `lSeries_eq` of their `WeakBSD.lean` without
+  `RankCircuits.LT.modularity`: `exists_atlas` gives the same atlas from Hasse's bound at every prime.
 - **Repairs made during the build** (each `-- PORT:` with their text): `Measure.map_smul` without side goal;
   `TensorProduct.induction_on`; `LinearMapClass.linearMap` for `LinearMap.ofClass`; `MvPolynomial.coeff_*` for
   `AddMonoidAlgebra.coeff_*`; `IsNonarchimedean.apply_{nat,int}Cast_le_one`, `add_eq_*` and `apply_sum_eq_of_lt` without

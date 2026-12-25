@@ -32,11 +32,10 @@ What is proved here.
 * **`mordellWeil_rank_density`**: for `y² = x³ + Ax + B`, under `RH.BsdRank.WeakBSD`, if `L` with `IsLFunction` agrees with Mathlib's
   `L`-series right of `3/2`, every continuation of the excess has `(s − 1) E'(s) → −rank A B`.
 
-What is not here. That Mathlib's `WeierstrassCurve.LSeries` is the product of its local factors right of `3/2`: OpenAI proves it
-(`EC.LFunction_eq` in `OAI/NumberTheory/Transcendence/Modularity/GalEC/EulerProof.lean`, `lSeries_eq` in `OAI/NumberTheory/BSD/WeakBSD.lean`),
-in files of the port that are not compiled here (94 modules behind the first). So `mordellWeil_rank_density` takes that agreement as
-the hypothesis `hLS`. An `L` with `IsLFunction E L` is the continuation of the Euler product; its existence is OpenAI's
-`BSD.RADCOM.main`, also not compiled here, so it is a hypothesis throughout.
+What is not here. That Mathlib's `WeierstrassCurve.LSeries` is the product of its local factors right of `3/2`, which
+`mordellWeil_rank_density` takes as the hypothesis `hLS`: it is proved in `EulerLSeries.lean` (`hasProd_localFactor_lSeries`), where the
+theorem is restated without `hLS` (`mordellWeil_rank_density_of_isLFunction`). An `L` with `IsLFunction E L` is the continuation of the
+Euler product; its existence is OpenAI's `BSD.RADCOM.main`, not compiled here, so it is a hypothesis throughout.
 -/
 
 set_option autoImplicit false

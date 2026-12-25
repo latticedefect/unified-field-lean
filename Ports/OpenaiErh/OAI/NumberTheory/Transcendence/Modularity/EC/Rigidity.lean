@@ -172,7 +172,8 @@ lemma residual_open [IsLocalRing R] (U : Set E.scheme.X) (hU : IsOpen U)
   have es : (Sp.pt i).support = IsLocalRing.closedPoint R := by
     rw [← π_lift E i P,hP,Scheme.pt.support_pt,Scheme.pt.support_ptRes]
     exact e
-  have : IsLocalHom i := ((IsLocalRing.local_hom_TFAE i).out 1 5).mpr (by
+  -- PORT: their `.out 1 5`; on our pin `List.TFAE.out` counts from 0
+  have : IsLocalHom i := ((IsLocalRing.local_hom_TFAE i).out 0 4).mpr (by
     have q := Sp.support_asIdeal (Sp.pt i)
     rw [es,Sp.toRingHom_pt] at q
     exact q.symm)

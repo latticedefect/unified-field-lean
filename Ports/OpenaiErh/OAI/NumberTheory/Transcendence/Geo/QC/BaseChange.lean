@@ -114,7 +114,7 @@ theorem induction (h : IsBC σ f) (motive : N → Prop)
   have h' : IsBC (algebraMap R S) f := h
   obtain ⟨z, rfl⟩ := h'.equiv.surjective y
   induction z with
-  | zero => simp  -- PORT: our `TensorProduct.induction_on` has a zero case
+  | zero => simpa using smul 0 0  -- PORT: our `TensorProduct.induction_on` has a zero case
   | tmul s x => rw [equiv_tmul]; exact smul s x
   | add _ _ ih jh => rw [map_add]; exact add _ _ ih jh
 
