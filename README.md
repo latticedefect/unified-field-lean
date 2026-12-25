@@ -2,14 +2,17 @@
 
 This project works toward one theory of number theory and physics, written in Lean 4 and checked by its kernel.
 
-There is new mathematics here, checked by Lean's kernel. Some of it is theorems that were conjectures until their
-inputs were proved, and are derived here. Some is this project's own: Hecke operators derived from Einstein's equations, the
-black hole of a prime, a mass gap at every prime level, and the finding that two independent families of proofs run on one
-object. Some is classical theorems that had no Lean proof. It is built on Lean proofs by others of the Riemann hypothesis and
-its extensions, the abc conjecture, Beal's conjecture, the rank statement of Birch and Swinnerton-Dyer and the existence of
-four-dimensional Yang–Mills theory; these are ported here and their authors are named below.
+There is new mathematics here, checked by Lean's kernel. At each prime there is one quadratic, `X² − λX + q`, and the project
+proves that it is at once a Hecke factor, the horizon equation of a black hole, the slope of that hole's free energy, a
+factor of a code's zeta function and the potential of a vacuum of M-theory; that one inversion exchanges its two roots in
+every one of these readings; and that the lattices `ℤ`, `ℤ²`, `D₄`, `E8`, Leech and beyond are built from that inversion by
+tensoring and gluing. Around this sit theorems that were conjectures until their inputs were proved, and classical theorems
+that had no Lean proof. It is built on Lean proofs by others of the Riemann hypothesis and its extensions, the abc
+conjecture, Beal's conjecture, the rank statement of Birch and Swinnerton-Dyer and the existence of four-dimensional
+Yang–Mills theory; these are ported here and their authors are named below.
 
-"Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
+"Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
+theorem has a hypothesis, the hypothesis is named.
 
 ## What is new here
 
@@ -30,16 +33,94 @@ four-dimensional Yang–Mills theory; these are ported here and their authors ar
   operator at `p`. The sum over all covers is the wave times its `L`-function (`coverOp_eq_heckeOp`, `wave_cover_sum` in
   [GravityLaw](Vendor/Whole/Dec24/GravityLaw/)). The whole chain from the vacuum equations to the Hecke waves is one theorem
   of 45 clauses (`RH.GravityLaw.Root.RootI`).
-- **The black hole of a prime.** Between its horizons a Kerr black hole is such a space-time, and the shape of its torus
-  traces a path on the modular table (`RH.GravityLaw.KerrTorus.kerr_interior_torus`). For the hole whose horizons are in the
-  ratio `p`, the inner end of the path is the degree-`p` cover of the outer end (`inner_horizon_cover_rung`), and the path
-  closes up on a geodesic given by a Pell equation (`RH.GravityLaw.HoleBilliard.period_eq_arcosh`). Its inner horizon turns at
-  the Wilson factor of the gauge theory at the coupling matched to `p` (`RH.PictureJoins.inner_omega_eq_wilson`), and what can
-  be mined from it is the stiffness of the gauge lattice (`RH.PenroseProcess.mined_eq_stiffness`).
-- **A mass gap at every prime level.** The walk on the supersingular elliptic curves modulo `p` has a vacuum and a gap,
-  `2√ℓ/(ℓ+1) < 1`, in the definition the Yang–Mills transfer operator uses, for every prime `p` and every prime `ℓ ≠ p`
-  (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`). Between the two even unimodular lattices of rank 16 the gap is
-  `691·t(p)`, proved for the lattices themselves (`RH.D16Rung.massGap_lattices_every_prime`).
+- **The black hole of a prime, with its thermodynamics.** A Hecke value `λ` at `q` is the Kerr hole of mass `λ/4` and spin
+  `√q/2`. Its Cardy entropy is its horizon area (`RH.FabricEntropy.cardy_eq_area`, with the area taken from the metric in
+  `RH.GravityLaw.Horizon`), and the product of the two horizons' entropies is the Frobenius product `αβ = q`
+  (`entropy_product`). Its left and right temperatures are the `cosh` and `sinh` of the rapidity `½ log q`
+  (`RH.KerrCFT.photon_temps`). Hawking's first law holds along the family of holes indexed by dimension
+  (`RH.HawkingRungs.first_law_high`); that family is the family of black holes in five-dimensional anti-de Sitter space,
+  with the Hawking–Page point at dimension 4 (`kap_eq_ads`, `hawkingPage_photon_rung`); the hole is cold exactly where
+  `Re s = ½` (`cold_rung_wired`); and a zero `½ + iγ` is the cold hole spun past extremal by `γ` (`zero_rest_hole`). Between
+  its horizons the hole's torus traces a path on the modular table whose inner end is the degree-`p` cover of the outer
+  (`RH.GravityLaw.KerrTorus.kerr_interior_torus`, `inner_horizon_cover_rung`).
+- **The horizon equation is a Hecke factor in every dimension.** For the Schwarzschild hole of anti-de Sitter space in any
+  dimension the horizon equation is `1 − λρ + qρ² = 0` (`RH.HorizonHecke.horizon_is_hecke_factor`). The small and the large
+  hole at one temperature are exchanged by `s ↦ 1 − s`, the minimum temperature is Ramanujan's bound, and the Hawking–Page
+  point is the trivial eigenvalue `q + 1`. The slope of the hole's free energy is that factor
+  (`RH.HorizonFreeEnergy.hasDerivAt_offShell`), and the free energy is the Einstein action of the solution
+  (`tendsto_action_sub`, `entropy_of_action` in [AdsHole](Vendor/Whole/Dec24/GravityLaw/AdsHole/)).
+- **One inversion, from the universe to the codes to `a + b = c`.** `r ↦ a²/r` exchanges the two horizons of any hole. The
+  same map is the swap of the two sheets of Boyle and Turok's universe, the Frobenius swap `α ↦ q/α`, and the shift of a
+  bit: the rows of OpenAI's one-bit tensor are exactly the characters of that swap
+  (`RH.InversionPath.hole_is_inversion_character`). In the field with eight elements it is the twist that turns three
+  Hamming codes into the Golay code, its transform is a Kloosterman sum, and each value counts the points of a curve within
+  Hasse's bound (`golay_twist_counts_points`, `golay_twist_hasse`). On the modulus `−B/A` its quotient is the Frey curve of
+  `A + B = C`, and in every odd characteristic the supersingular curves are exactly Frey curves at the roots of Deuring's
+  polynomial (`frey_is_sheet_quotient`, `ss_cells_are_frey`). `RH.InversionPath.inversion_path` states the chain as one
+  theorem of 44 parts.
+- **The lattices from one bit.** Tensoring the bit `0, 1, 2, 3` times gives `ℤ`, `ℤ²`, `D₄`, `E8`, with `2, 4, 24, 240`
+  shortest vectors, and the determinant is one exactly at three (`RH.CodeDescent.units_tower`, `latDet_eq_one_iff`). Three
+  copies of `E8` glued by a twist form an even unimodular lattice of rank 24 with no roots, and the fivefold turn of `E8`
+  is such a twist while its threefold and sixfold turns are not (`RH.Turyn.leech_from_three_E8`,
+  `RH.InversionPath.fiveTurn_isTurynTwist`). Four copies on the corners of a square give an even lattice of rank 32,
+  determinant ±1, no roots; the twist drops out; the same step builds `E8` from four planes; it repeats to rank `8·4ⁿ` with
+  the shortest vector doubling each time; and its corner rule is the parity rule of four SU(2) fluxes meeting at a face of
+  the four-dimensional lattice (`twist_drops_out`, `cA_plane`, `e8_tower_min`, `four_cubes_glue`). For every prime
+  `p ≡ 7 mod 8` the quadratic residues give an even unimodular lattice of rank `p + 1`
+  (`RH.PrimeLadder.qr_evenUnimodular`).
+- **`E8` and Ramanujan's `τ`.** On every shell of `E8` the sum of `x₁⁸`, less its value for a round sphere, is `−(3/2)τ(n)`
+  (`RH.LisiTriality.e8_defect_eq_tau_all`): the first way `E8` fails to be round is the cusp form `Δ`. `Δ` is `E8`'s theta
+  series with a harmonic weight, and the Hecke operator `T(p²)` on it is the jitterbug motion between shells
+  (`harmCoeff_eq`, `jitter_eq` in [TurokCmHartnollMp](Vendor/Whole/Dec18/TurokCmHartnollMp/)).
+- **Waves on the modular table, and an answer to a question of Hartnoll and Yang.** Odd Maaß waves that are Hecke
+  eigenfunctions at every prime exist, proved from Mathlib's definitions with no trace formula
+  (`RH.BilliardBound.exists_hecke_wave`). The project has their Fourier coefficients, Hecke's recursion, the functional
+  equation, the Euler product and the Rankin–Selberg pole, and proves that no such wave's `L`-function is a product of
+  two shifted zeta functions (`RH.BilliardBound.HeckeWave.no_global_character`), the question of their equation (117).
+  Under Ramanujan's bound for the wave, the mean of `cos 2θ_p` over the primes is `−½`, the Sato–Tate value
+  (`RH.PrimeLayer.mean_cos_two_theta`).
+- **A de Sitter vacuum, certified.** An eleven-field potential of M-theory has a minimum with positive energy, located by
+  interval certificates (`exists_deSitter_minimum`). Its volume potential is the Hecke quadratic, and positive vacuum energy
+  is "no real horizon" is `Re s = ½` (`vacuum_regime`, `RH.HartnollTurokVacuum.vacuum_selberg`). Its eight fluxes
+  are the Hurwitz units `½(1 ± i ± j ± k)`, vectors of `E8`, and its fractional Chern–Simons period `−1/3` is the norm of a
+  glue vector of `E8`
+  (`RH.WallLattice.fluxes_in_E8`, `wall_period_eq_glue`).
+- **A mass gap at every prime level, and what a gap is.** The walk on the supersingular elliptic curves modulo `p` has a
+  vacuum and a gap, `2√ℓ/(ℓ+1) < 1`, in the definition the Yang–Mills transfer operator uses, for every prime `p` and
+  every prime `ℓ ≠ p` (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`). Between the two even unimodular lattices
+  of rank 16 the gap is `691·t(p)`, proved for the lattices themselves (`RH.D16Rung.massGap_lattices_every_prime`). A step
+  contracts everything off its vacuum by `r` exactly when it contracts the area spanned by every pair of states by `r²`
+  (`eigen_ratio_iff_area` in [GrassmannLevels](Vendor/Whole/Dec25/GrassmannLevels/)). The gap is a boost against a
+  rotation: `(q + 1) − λ = 2√q (cosh η − cos θ)` (`RH.BoostRotation.gap_eq`).
+- **The mass formula divides the gaps.** For any reciprocal gluing of a genus of lattices, the numerator of Siegel's mass
+  divides the product of the gaps (`RH.ShtukaMassLaw.mass_dvd_cuspDet`). At rank 16 that numerator is 691, which gives
+  Ramanujan's congruence `691 ∣ 1 + p¹¹ − τ(p)` from reciprocity alone (`rank16_ramanujan`).
+- **Entropy.** On every reversible walk the rate of the relative entropy is an explicit sum of squares, so the second law
+  is an identity, and a gap is a lower bound on entropy production (`YangMills.Walk.hasDerivAt_R`,
+  `loss_log_le_dissipation`).
+- **The area law, and the Penrose process.** The Wilson loops of a class law on SU(2) obey an area law
+  (`RH.WilsonLoops.wilson_area_law`), and at the coupling matched to a prime the string tension is
+  `log((q + 1)/(2√q))`, the trivial eigenvalue over Ramanujan's bound. In two dimensions the cost of a centre twist falls
+  with the area at that tension (`RH.PenroseProcess.torus_stiffness_le_tension`). In four dimensions, at every coupling,
+  every rectangular Wilson loop is bounded by a power of one number, the stiffness of a time sheet, and that number is the
+  share of a black hole's mass that the Penrose process can mine (`RH.PenroseProcess.wilson_le_mined'`, on the
+  Tomboulis–Yaffe inequality, proved here on the lattice of OpenAI's statement).
+- **The light cone of a prime.** `Re s = ½` holds exactly when `p^s + p^(1−s)` is real with square at most `4p`: the mode
+  is inside the light cone, with no boost (`RH.LightCone.re_half_iff_confined`). Inside the cone the sum of a wave over the
+  covers of a universe grows no faster than the wave decays (`RH.PrimeLayer.cone_iff_balanced`). The zeta function is its
+  first layer times deeper layers that are analytic down to the critical line, so a zero right of the line is a zero of
+  the first layer alone (`firstZeta_zero_iff`).
+- **A shtuka over ℚ.** A candidate definition: a lattice changed at one prime, balanced in degree with infinity as a
+  place, with a Frobenius equation. It holds with no hypothesis at ranks 2, 4 and 8 (`RH.HurwitzShtuka.doubling_run`,
+  `RH.AbsoluteShtuka.e8Shtuka`). The Frey curve's discriminant is the unbalanced case, and Szpiro's inequality is the
+  bound on its imbalance (`frey_szpiro_legs`).
+- **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
+  (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
+  Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`
+  positive-geometry conjecture for the amplituhedron, with a Lean library, was posted on 24 December 2026; the project
+  proves that the library's main theorem holds of any true statement (`RH.AmplituhedronCheck.exists_foundations_iff`),
+  that one relation displayed in the paper is not the Plücker relation (`henry_relation_fails`), and the lemma that
+  relation was for (`interior_zero_loop`).
 - **One engine under two families of proofs.** OpenAI's proofs and Alpöge's run on the same object, a price on tensors
   placed at points of the plane, and the two prices charge the same width (`RH.PictureJoins.width_eq_w844658`). More on this
   below.
@@ -49,17 +130,41 @@ four-dimensional Yang–Mills theory; these are ported here and their authors ar
 - Ogg's theorem on the primes of the Monster (`RH.OggTheorem.ogg`).
 - The classification of the even unimodular lattices of rank 8, 16 and 24, by Mordell, Witt and Niemeier
   (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier`).
+- The Leech lattice has 196560 shortest vectors, classified into its three shapes (`leechMin_ncard` in
+  [LeechLattice](Vendor/Whole/Dec14/LeechLattice/LeechLattice.lean)), on Math Inc's port.
+- Reed–Muller duality and minimum weight for every `r` and `m` (`RH.CodeDescent.rm_dual`, `rm_minWeight`); Turyn's
+  construction of the Golay code (`RH.Turyn.golay_from_tensor`); the Riemann hypothesis for the zeta functions of the
+  Hamming and Golay codes.
 - Ramanujan's bound for the supersingular Hecke family at every prime level (`RH.FltInputs.ramanujan_every_level`).
-- Mode stability of the Kerr black hole for scalar waves at real frequency (`RH.GravityLaw.Greybody.hole_noMode_all`), and
-  Weyl's law on the modular table (`RH.GravityLaw.WeylLaw.table_weyl_law`).
+- The first law and Smarr's formula from the Kerr metric (`RH.GravityLaw.Horizon.first_law_of_metric`); Christodoulou's
+  irreducible mass and the numbers of the Penrose process (`RH.PenroseProcess.christodoulou`); mode stability of the Kerr
+  black hole for scalar waves at real frequency (`RH.GravityLaw.Greybody.hole_noMode_all`); Weyl's law on the modular table
+  (`RH.GravityLaw.WeylLaw.table_weyl_law`).
+- The Tomboulis–Yaffe inequality for every gauge group with a scalar centre element (`tomboulis_yaffe` in
+  [KanazawaEndgame](Vendor/Whole/Nov17/YmGapNewer/KanazawaEndgame.lean)); the published closing step fails for the
+  quaternion group, and the proof here stops one doubling earlier.
+- The bound state of a defect on a regular tree exists exactly above the threshold `(q − 1)/√q`
+  (`RH.TreeTrapping.bound_state_iff`).
 
 ## The mathematics
 
-**One hole at each prime.** At a prime `q` take the quadratic `X² − λX + q`. Its two roots are read in several ways, and each
-reading is a theorem here. They are the two Frobenius roots at `q`. They are the two sides, `q^s` and `q^(1−s)`, of an Euler
-factor. And they are twice the two horizons of a rotating black hole of mass `λ/4` and spin `√q/2`. One map, `r ↦ (q/4)/r`,
-exchanges the horizons. The inequality `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound, "the hole has no real horizon" and
-"the zero lies on `Re s = ½`", all at once.
+**One quadratic at each prime.** At a prime `q` take `X² − λX + q`. Its two roots are read in several ways, and each reading
+is a theorem here: the two Frobenius roots at `q`; the two sides, `q^s` and `q^(1−s)`, of an Euler factor; twice the two
+horizons of a rotating black hole of mass `λ/4` and spin `√q/2`; the radii of the small and the large black hole of
+anti-de Sitter space at one temperature. The inequality `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound, "the hole has no real
+horizon", "the mode is inside the light cone", "the vacuum energy is positive" and "the zero lies on `Re s = ½`", all at
+once.
+
+**One rapidity.** `η = ½ log q`. The trivial eigenvalue is a boost, `q + 1 = 2√q cosh η`; every other eigenvalue is a
+rotation, `2√q cos θ`; the gap is the lag between them. The same `η` is the hole's temperature, the gauge coupling matched
+to the prime, the string tension, and the angle at which the two ergosurfaces of the hole meet.
+
+**One inversion.** `u ↦ 1/u` exchanges the two roots. It is the exchange of the two horizons, `s ↦ 1 − s`, the swap of
+the two sheets of the universe, the flip of a bit, and, on the modulus of an elliptic curve, the exchange of `A` and `B`
+in `A + B = C`. The lattices and codes above are what tensoring and gluing that one bit produce.
+
+**One table.** The modular table `PGL₂(ℤ)\ℍ` is the billiard a universe plays near a singularity. The Hecke waves live on
+it, on `Re s = ½`; every hole, glued with a rotation, is a torus whose shape is a point of it.
 
 **The glue.** The holes at the different primes are tied together in a finite set of classes: lattices of one kind, or
 supersingular elliptic curves modulo a prime. At each prime there is a step that sends a class to its neighbours. One state
@@ -68,16 +173,16 @@ the one number that matters is how much a step shrinks it. That number is Ramanu
 gap `691·t(p)` between the two even unimodular lattices of rank 16, the mass gap of a lattice gauge theory, and, for the zeta
 function itself, the zeros lying on the line.
 
-**The balance.** Each of the global theorems above is closed in the same way. An object is changed at finitely many primes,
-the change is measured at every prime and at infinity, and the measurements add up to zero or keep one sign. This is the
+**The balance.** Each of the global theorems is closed in the same way. An object is changed at finitely many primes, the
+change is measured at every prime and at infinity, and the measurements add up to zero or keep one sign. This is the
 product formula. Here its form is a lattice changed at finitely many places, infinity among them, whose total change of degree
 is zero.
 
 **Physics comes in by derivation.** Starting from Einstein's vacuum equations, written in Lean: near a singularity the
 universe moves as a billiard on the modular table. With a named choice of quantisation its states are the Hecke waves, all
 on `Re s = ½`. Between its horizons a Kerr black hole is such a universe. The torus of its two symmetries has covers of degree
-`p` that are again solutions, `log p` earlier in time, and summing a wave over them is the Hecke operator at `p`. For the hole
-of a prime the inner end of the torus is the degree-`p` cover of the outer end.
+`p` that are again solutions, `log p` earlier in time, and summing a wave over them is the Hecke operator at `p`. The area,
+the temperature and the first law of the hole are taken from the metric, and the free energy from the Einstein action.
 
 **One engine under two sets of proofs.** OpenAI's proofs (the extended Riemann hypothesis, abc, Beal, the rank statement)
 and Levent Alpöge's were written independently. Alpöge's are the extended Riemann hypothesis and Artin's conjecture, ported
@@ -88,8 +193,9 @@ positions, and obeys a product formula over all primes and infinity. In Lean so 
 the same cost for a shared tensor (`RH.PictureJoins.width_eq_w844658`, `w830936_shared_eq_label_cost`). The map between the
 two structures, and between their two product formulas, is being written.
 
-The full account, with every body of work, where each pair already meets in Lean, and the places where the same object is on
-disk twice with no Lean between, is [dag/plans/2026-12-25_big_picture.md](dag/plans/2026-12-25_big_picture.md).
+The full account is [dag/plans/2026-12-25_big_picture.md](dag/plans/2026-12-25_big_picture.md): its first section is the
+picture on one page, and its part 10 goes body by body through what was read in the Lean source, with the theorem names,
+what each proves and what each leaves open.
 
 ## What we are proving
 
@@ -149,14 +255,35 @@ Further results, by subject:
 | A mass gap in two-dimensional lattice Yang–Mills at every coupling | `RH.TwoDTransfer.uniformGap2D` | this project |
 | The supersingular Hecke step at every prime level has a gap, in the transfer operator's definition | `RH.PictureJoins.brandt_hasRatio_every_level_supplied` | this project, on the row for Ramanujan's bound above |
 | OpenAI's price and Alpöge's price charge the same width | `RH.PictureJoins.width_eq_w844658` | this project, on both ports |
+| On every shell of `E8`, the eighth-power sum less its round value is `−(3/2)τ(n)` | `RH.LisiTriality.e8_defect_eq_tau_all` | this project |
+| The path of one inversion: sheet swap, horizons, the bit, the codes, the Frey curve (44 parts) | `RH.InversionPath.inversion_path` | this project |
+| Three copies of `E8` glued by the fivefold turn: even, unimodular, rank 24, no roots; four copies: rank 32, and so on to rank `8·4ⁿ` | `RH.InversionPath.leech_from_fivefold_turn`, `four_e8_lattice`, `e8_tower_min` | this project |
+| An even unimodular lattice of rank `p + 1` for every prime `p ≡ 7 mod 8` | `RH.PrimeLadder.qr_evenUnimodular` | this project |
+| The Leech lattice has 196560 shortest vectors | `leechMin_ncard` | this project, on Math Inc's Leech lattice |
+| Odd Hecke–Maaß waves exist on the modular table | `RH.BilliardBound.exists_hecke_wave` | this project |
+| No Hecke wave's `L`-function is a product of two shifted zeta functions | `RH.BilliardBound.HeckeWave.no_global_character` | this project |
+| A de Sitter minimum of an eleven-field potential, by interval certificates | `exists_deSitter_minimum` | this project |
+| The horizon equation of the anti-de Sitter black hole is a Hecke factor, in every dimension | `RH.HorizonHecke.horizon_is_hecke_factor` | this project |
+| Cardy's entropy of a prime's hole is its horizon area | `RH.FabricEntropy.cardy_eq_area` | this project |
+| The first law of the Kerr horizon, every quantity taken from the metric | `RH.GravityLaw.Horizon.first_law_of_metric` | this project |
+| The second law on every reversible walk, as an identity | `YangMills.Walk.hasDerivAt_R` | this project |
+| The area law for Wilson loops of a class law on SU(2) | `RH.WilsonLoops.wilson_area_law` | this project |
+| Wilson loops of the 4D lattice bounded by the share the Penrose process can mine, at every coupling | `RH.PenroseProcess.wilson_le_mined'` | this project, on the Tomboulis–Yaffe inequality |
+| The numerator of Siegel's mass divides the product of the gaps of any reciprocal gluing | `RH.ShtukaMassLaw.mass_dvd_cuspDet` | this project |
+| `Re s = ½` exactly when the mode at `p` is inside the light cone | `RH.LightCone.re_half_iff_confined` | this project |
+| The Grassmann–Plücker relations for maximal minors, over any commutative ring | `RH.GrassmannJoin.grassmannPlucker` | this project |
 
 ## What is open
 
 Each is a named Lean statement, not yet a theorem.
 
 - The mass gap of four-dimensional Yang–Mills at weak coupling (`RH.OneBox.SmallBox` at OpenAI's coupling).
+- The same gap from the gauge theory's side: that the cost of a centre vortex falls with the area of its cross-section
+  (`VortexArea`), which gives the area law for Wilson loops, and with the no-flux half (`NoFluxDecay`) the gap.
 - For the Hecke waves: Ramanujan's bound, the zeros on the line, the symmetric square (`RamanujanPetersson`,
   `WaveZerosOnLine`, `SymSqEntire` in `RH.GravityLaw.Root.OpenInputs`), and the classical limit wave by wave.
+- The Sato–Tate law for one wave over all primes: the moments `k ≥ 3` (`SatoTateMoments`; the cases `k = 0, 2` are proved).
+- That the rank-`8·4ⁿ` tower above is the Barnes–Wall tower, and a definition of the amplituhedron in Lean.
 - Quantum gravity for the whole metric (`RH.GravityLaw.Root.RootII`).
 - The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate definition;
   two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture).

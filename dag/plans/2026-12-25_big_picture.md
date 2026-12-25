@@ -14,61 +14,129 @@ joins written in Lean since are in §5's last list. Short forms: `VW/` = `Vendor
 
 ## 1. The picture on one page
 
-Every body of work in the tree is about one of three things, or is a meeting of two of them.
+Rewritten 2026-12-25 from part 10 (read in source) and from the tree's own map, `scripts/overviewview.py`
+(`dag/viewer/overview.html`). The first version of this section named three recurring things and left out most of
+what the tree proves; §§2–9 below are still that first version, from readers' reports, and where they differ from
+part 10, part 10 is right.
 
-**1. One hole (local).** At each prime `q`, one quadratic `X² − λX + q`. Its two roots are the two horizons of a Kerr hole
-(`M = λ/4`, `a = √q/2`), the two Frobenius roots at `q`, and the two sides `q^s`, `q^(1−s)` of an Euler factor. One map,
-`r ↦ a²/r`, exchanges them. `λ² ≤ 4q` is at once: Ramanujan's bound, Hasse's bound, "no real horizon", "inside the light
-cone", and `Re s = ½`. This is proved in a dozen readings (diagnostic §1).
+**One object.** At each prime `q`, a quadratic `X² − λX + q`. The tree calls it a hole. Everything in the tree is a
+statement about that quadratic, about how the quadratics at all primes are glued, or about how a global object
+balances over all places. The tree's own map joins nine areas of Lean to four hubs by 38 links, each resting on
+named theorems. The four hubs, with what part 10 found at each:
 
-**2. The glue (global object).** The holes at all primes are tied into one object: a finite set of classes (lattices, or
-supersingular curves), each with a weight `1/|Aut|`, and at every prime a step operator that sends a class to its
-neighbours. The step has a vacuum, the constant vector, which Tom calls the photon. Everything else is matter. **The one
-number that matters is how much the step shrinks matter relative to the vacuum.** That number is Ramanujan's bound on a
-Brandt walk, the mass gap of a transfer operator, the gap `691·t(p)` between `E8 ⊕ E8` and `D16⁺`, and (for `ζ` itself)
-the zeros being on the line.
+**1. The Hecke quadratic `X² − λX + q`.** Its two roots are: the two horizons of a Kerr hole with `M = λ/4`,
+`a = √q/2` (`HeckeHoles.kerrDelta_hole`); the Frobenius pair at `q`; the two radii of the small and large
+Schwarzschild holes of `AdS_{d+1}` at one temperature, in every dimension (`HorizonHecke.horizon_is_hecke_factor`);
+the stationary points of the hole's free energy, which is the on-shell Einstein action
+(`HorizonFreeEnergy.hasDerivAt_offShell`, `AdsHole.tendsto_action_sub`); the potential of the M-theory vacuum
+(`DeSitterWell.pot_hecke`); a factor of a code's zeta function (`CodeZeta.hamming_hole`, `golay_holes`); the Euler
+factor of a rung. `λ² ≤ 4q` is at once Ramanujan, Hasse, "no real horizon", "the matter frequency sits in the
+ergoregion" (`ErgoTemp.ergo_outside_iff_ramanujan`), "inside the light cone" (`LightCone.re_half_iff_confined`),
+"the covers of a universe never outgrow its decay" (`PrimeLayer.cone_iff_balanced`), positive vacuum energy
+(`vacuum_regime`), Beal's admissible branch (`SpectralShtuka.conj_inv_ratio_iff_local_rh`), and `Re s = ½`. The
+hole is a thermodynamic object: its Cardy entropy is the area from the metric (`FabricEntropy.cardy_eq_area`,
+`GravityLaw.Horizon.area_eq_integral`), `S₊S₋ = (2πJ)²` is `αβ = q`, the first law holds along the rungs
+(`HawkingRungs.first_law_high`), the cold hole is the critical line (`ThermoHalf.cold_rung_wired`), and a zero
+`½ + iγ` is the rest rung's hole spun past extremal by `γ` (`HawkingRungs.zero_rest_hole`).
 
-**3. The balance (how global theorems close).** Each of the big global proofs on disk ends with the same move: an
-arithmetic object (a number, a tensor, a lattice) is changed at finitely many primes, the changes are measured at every
-place including `∞`, and the measurements add up to zero or to something of one sign. That is the product formula. The
-tree's own name for it is a lattice modification with legs, `∞` among them, whose total change of degree is zero: a shtuka.
+**2. The rapidity `η = ½ log q`.** The photon is the boost `q + 1 = 2√q cosh η`; matter is a rotation
+`2√q cos θ`; the gap is the lag between them, `2√q(cosh η − cos θ) ≥ (√q − 1)²` (`BoostRotation.gap_eq`); decay
+per step is at most the time dilation `sech η`, which is the contraction on every page of the icosian tower
+(`TowerTouch.tower_contraction`), the Wilson weight at the bridge coupling (`ClassGaugeBridge.couplingStar_spec`),
+the spin `a/M` of the prime's hole (`PenroseProcess.wilson_factor_eq_spin`), and `T_min/T_HP` of the AdS hole. The
+Kerr/CFT temperatures are `(cosh η, sinh η)`; the touch of a prime's ergosurfaces is `½ log p`; a zero's boost is
+`(Re ρ − ½) log x` (`DecayCone.rh_iff_boosts`); gravity is the step squared (`DoubleCopy.gravity_eq_hecke`); a
+defect on the tree binds exactly above `2 sinh η` (`TreeTrapping.bound_state_iff`); the harmonics are Lucas
+sequences and the boost invariant is a norm equation (`LucasDiophantine.lucas_norm`). The phases `½ log p` and
+the Frobenius angles are what OpenAI's four transcendence statements make independent.
 
-**The largest single fact the reading found.** OpenAI's proofs (ERH, abc, Beal, BSD rank) and Alpöge's proofs (ERH, Artin,
-and all 41 of his statements: abc, Szpiro, Vojta, Mordell, Bombieri–Lang, Zilber–Pink and the rest) were written
-independently, and they run on the same new object: **a price on tensors placed at points of the plane**. It adds under
-tensor product, can only drop under a local contraction, scales with the positions, and charges a shared tensor the mean
-width of its points times its number of bits. On both sides one product-formula inequality for that price, over all primes
-and `∞`, closes every theorem. On Alpöge's side one lemma, a lower bound for two crossing copies of the identity on the
-diagonals of a square, sits under all 56 of his target theorems. The tree's own objects are this object's smallest case:
-Tom's hole is its one-bit tensor (`code_eq_tpow`), and the balanced lattice with `∞` as a leg is the case of equality of
-its product formula. In Lean so far: the two prices charge the same width and the same cost for a shared tensor
-(`RH.PictureJoins.width_eq_w844658`, `w830936_shared_eq_label_cost`, written from this reading). No Lean map between the
-two structures, and no statement joining their two product formulas, yet (§3.3, §5 A).
+**3. The table `PGL₂(ℤ)\ℍ`.** The billiard near a cosmological singularity. Odd Maaß waves that are Hecke
+eigenfunctions at every prime exist on it (`BilliardBound.exists_hecke_wave`, from Mathlib's definitions). The
+tree has the wave's whole `L`-theory and the answer to Hartnoll–Yang's question (10.5). Every hole glued with
+rotation is a torus whose shape is a point of the table (`HoleRotation.shape_turn`). An eigenvalue above ¼ is
+`Re s = ½` (`SelbergHalf.selberg_iff`), and positive vacuum energy is that line (`vacuum_selberg`). From
+Einstein's equations to these waves is Root I.
+
+**4. The inversion `u ↦ u⁻¹`.** One involution, read in turn on: the hole (`r ↦ a²/r` exchanges the horizons,
+`kerr_inversion`); Turok's two-sheeted universe (`m ↔ 1/m`, `turok_swap_is_inversion`); Frobenius (`α ↦ q/α`);
+`s ↦ 1 − s`, which is time reversal exactly on `Re s = ½`; the bit (`hole_is_inversion_character`: OpenAI's `hole`
+is the character table of the horizon swap); the field with eight elements, where as a twist it makes Golay and
+its transform counts points of a curve within Hasse's bound; the modulus `−B/A`, where the sheet quotient is the
+Frey curve of `A + B = C` (`frey_is_sheet_quotient`) and the supersingular cells of every odd characteristic are
+Frey curves (`ss_cells_are_frey`). `inversion_path` states the chain as one theorem of 44 conjuncts.
+
+**The ladder that hangs from the inversion.** One bit, tensored: `ℤ, ℤ², D₄, E8` with `2, 4, 24, 240` minimal
+vectors, unimodular exactly at three holes (`CodeDescent.units_tower`, `latDet_eq_one_iff`). Glued: three `E8` by
+a twist give an even unimodular rootless lattice of rank 24, and the fivefold turn of `E8` is such a twist while
+its order-3 and order-6 parts are not (`leech_from_three_E8`, `fiveTurn_isTurynTwist`); four `E8` on the corners
+of a plaquette give rank 32, the twist drops out, the same step takes `ℤ²` to `E8`, and it repeats to rank `8·4ⁿ`
+with minimum `2ⁿ⁺¹` (`twist_drops_out`, `cA_plane`, `e8_tower_min`); the corner rule is the parity rule of four
+SU(2) fluxes at a face (`four_cubes_glue`). Three ladders of even unimodular lattices: blocks at every `8k`, holes
+at `2^{2r+1}`, primes at every `p + 1`, `p ≡ 7 mod 8` (`three_ladders`). Every 24 dimensions one more `Δ`
+(`DeltaStep.delta_step`). On `E8` itself: the first break of roundness on every shell is `−(3/2)τ(n)`
+(`e8_defect_eq_tau_all`), `Δ` is `E8`'s harmonic theta series, and the jitterbug is `T(p²)` (10.1, 10.6).
+
+**The glue.** The holes at all primes are tied into a finite set of classes with weights `1/|Aut|` and a step at
+every prime that has a vacuum. The tree's candidate definition of that object over `ℚ` is a lattice modification
+with legs, `∞` among them, balanced in degree, with the Frobenius equation (`AbsoluteShtuka`, `GlobalShtuka`); it
+holds with no hypothesis at ranks 2, 4, 8 (`doubling_run`, `e8Shtuka`). The one number that matters is how much
+the step contracts everything off the vacuum: `HasRatio T r`, equivalent to contracting every area by `r²`
+(`eigen_ratio_iff_area`). It is proved for the supersingular step at every prime level, for the 4D Wilson transfer
+operator at `β ≤ 1/160`, and for the rank-16 lattices at every prime with ratio `|N − 691·t(p)|/N` (10.11). The
+mass numerator divides the product of the gaps at every rank (`mass_dvd_cuspDet`): 691 at rank 16, the breaks of
+the ζ ladder at 24 and 32.
+
+**The balance.** Each global proof on disk closes the same way: an object is changed at finitely many primes, the
+changes are measured at every place including `∞`, and they add to zero or to one sign. OpenAI's proofs and
+Alpöge's run on one such object, a price on tensors placed at points of the plane (§3.3), and the tree's hole is
+its one-bit tensor. The Frey modification is the unbalanced case, and Szpiro is the bound on its imbalance
+(`frey_szpiro_legs`); Beal's flags are one-leg modifications (`flagMod_degChange`).
+
+**Gauge theory on the same objects.** SU(2) lattice torus → `Γ(s)ζ(2s)`; SU(3) → the Dedekind zeta of `ℚ(√−3)`,
+the flux of the centre `ℤ/N` acting at the prime `N`. In four dimensions the flux is a code (`faceCode_eq`), `E8`
+is four colours glued by the tetracode, the vacuum's fluxes are the Hurwitz units and its fractional flux is
+`E8`'s glue (10.2, 10.4). The area law is a theorem for class laws and in two dimensions; in four dimensions at
+every coupling the Wilson loops are bounded by one number, the stiffness of the time sheet, which is the share of
+a hole that the Penrose process can mine (`wilson_le_mined'`), and that number being exponentially small in the
+area is the open statement (10.15). The second law is an identity on every reversible walk and at every level of
+the renormalisation group (10.13).
+
+**What is open, by name.** The Yang–Mills gap at weak coupling (`UniformGap` for large `β`; equivalently
+`VortexArea` with `NoFluxDecay`, or `WordLossContraction`). `RamanujanPetersson` for the Maaß waves, which is the
+balance of decay and covers (`rp_iff_balanced`), and `WaveEdge`/`Λ(3/2) ≠ 0` where still used. The Sato–Tate
+moments `k ≥ 3` of a wave. The four transcendence statements' proofs (statements on disk). At rank 16 and up,
+the nodes named in `GlobalShtuka` (`CountCL`, `DeligneDelta`). Naming the plaquette tower as Barnes–Wall. A
+definition of the amplituhedron in Lean: the claimed proof of the `m = 4` positive-geometry conjecture that
+arrived on 12-24 does not prove it (10.11).
 
 Where each big result sits:
 
-| result | Lean | kind | how it closes |
+| result | Lean | hub | how it closes |
 |---|---|---|---|
-| RH, and ERH for every number field | `OAI…dedekindZeta_criticalLine`, `RH.riemann_hypothesis` | glue | balance: the product formula for priced tensors, `ColdPrice.exists_pf` |
-| ERH again; Artin holomorphy; Artin GRH; Dedekind's conjecture | Alpöge `w697485`, `w897157`, `w934547` (`RH.AlpogePortErh.erh`, `RH.AlpogePortTargets.*`) | glue | balance: product-formula inequality `w626813` on a lattice of subspaces with structure at every prime |
-| Alpöge's 41 statements: abc and Szpiro over number fields, Vojta, effective Mordell, Bombieri–Lang, torsion, Shafarevich, Roth, Zilber–Pink and the rest | 56 target theorems in `.lake/alpoge_dl`; statements in `VW/Dec13/AlpogeStatements/` | glue | the same balance and the same tensor bound as his ERH; Zilber–Pink takes ERH for Dedekind zetas as an input |
-| GRH for Dirichlet `L` | `New.grh` (`RH.generalized_riemann_hypothesis`) | glue | balance: covolume of a chain of theta lifts bounded both ways, closed by `HeightLe` over all `ℓ` |
-| abc, with an explicit constant | `OAI…ABC.abc`, `explicit_abc_bound` | glue | balance: the same priced-tensor product formula as RH |
-| Beal, hence Fermat | `OAI…Beal.conjecture`, `fermatLastTheorem` | glue | balance: `Spectral.inequality`, flags at the places of a CM field |
-| BSD rank over `ℚ`; modularity; RH for `L(E,s)` | `weakBSD`, `LT.modularity`, `RH.DensityFunctional.weakBSD_rat` | glue | balance: savings `k log p` of a common quotient mod `p^k`; Haar law of Frobenius rotations |
-| Yang–Mills exists in 4D, every compact simple group | OpenAI `JointExistence` | step with a vacuum | the gap of that step at their coupling is not in it |
-| Ramanujan at every prime level | `RH.FltInputs.ramanujan_every_level` | step with a vacuum | Eichler–Shimura and Weil, from the Fermat tree |
-| Ogg's theorem | `RH.OggTheorem.ogg`, `oggCurves`, `oggRings` | glue (its Frobenius) | Deuring both ways, class-number bound, certificates |
-| Even unimodular lattices at ranks 8, 16, 24 | `mordellRank8`, `wittRank16`, `niemeier` | glue made actual | theta series plus root systems |
-| Rank-16 gap `691·t(p)`; Lehmer below 5970239999 | `massGap_lattices_every_prime`, `RH.LehmerClasses` | step with a vacuum | Kneser's count, reciprocity |
-| `E8` and Leech are the densest packings | `spherePackingConstant_eight`, `_twentyFour` | the hole's packing | Math Inc's proofs, joined to the tree's lattices |
-| Einstein's equations to Hecke waves (Root I, 45 clauses) | `RH.GravityLaw.Root.RootI` | hole and step, from the metric | theorems, with named choices of quantisation |
-| Kerr: vacuum, mode stability, Penrose process | `kerr_isVacuum`, `hole_noMode_all`, `mined_eq_stiffness` | one hole | from the metric |
-| The four transcendence statements | `OAISchanuel` and three more | independence of the holes' clocks | statements only; their proofs are not on disk |
+| RH, and ERH for every number field | `OAI…dedekindZeta_criticalLine`, `RH.riemann_hypothesis` | glue | balance: the product formula for priced tensors |
+| ERH again; Artin holomorphy; Artin GRH; Alpöge's 41 statements | `.lake/alpoge_dl`, `RH.AlpogePortErh.erh`, `RH.AlpogePortTargets.*` | glue | the same balance on a lattice of subspaces |
+| GRH for Dirichlet `L` | `New.grh` | glue | covolume of a chain of theta lifts bounded both ways |
+| abc with an explicit constant; Beal, hence Fermat | `OAI…ABC.abc`, `OAI…Beal.conjecture` | inversion (on the modulus) | the same priced-tensor product formula; flags at the places of a CM field |
+| BSD rank over `ℚ`; modularity; RH for `L(E, s)`; congruent numbers | `weakBSD`, `RH.DensityFunctional.weakBSD_rat`, `RH.CongruentNumber.*` | glue | savings of a common quotient mod `p^k` |
+| Yang–Mills exists in 4D | OpenAI `JointExistence` | step with a vacuum | the gap is not in it |
+| Ramanujan at every prime level; the ratio at every level | `RH.FltInputs.ramanujan_every_level`, `brandt_hasRatio_every_level_supplied` | quadratic, rapidity | Eichler–Shimura and Weil, from the Fermat tree |
+| `E8`'s defect is `τ(n)` on every shell; `Δ` as `E8`'s harmonic theta; jitterbug `= T(p²)` | `e8_defect_eq_tau_all`, `harmCoeff_eq`, `jitter_eq` | ladder | six class sums, two relations from triality |
+| The ladder from the bit to rank `8·4ⁿ`; Leech from three `E8`; 196560 | `inversion_path`, `plaquette_of_plaquettes`, `leechMin_ncard` | inversion | tensor, twist, glue |
+| Even unimodular lattices at ranks 8, 16, 24; rank-16 gap `691·t(p)`; Lehmer below 5970239999 | `mordellRank8`, `wittRank16`, `niemeier`, `massGap_lattices_every_prime` | glue | theta series, root systems, Kneser's count |
+| The shtuka over `ℚ` at ranks 2, 4, 8 with no hypothesis; the mass law at every rank | `doubling_run`, `e8Shtuka`, `mass_dvd_cuspDet` | glue, balance | Kneser's step, covolume at `∞`, matrix-tree |
+| Odd Hecke–Maaß waves exist; their `L`-theory; no global character (Hartnoll–Yang eq. 117) | `exists_hecke_wave`, `HeckeWave.fe`, `no_global_character` | table | energy bound, compactness, Whittaker uniqueness |
+| A de Sitter minimum certified; fluxes are Hurwitz units; fractional flux is `E8`'s glue | `exists_deSitter_minimum`, `fluxes_in_E8`, `wall_period_eq_glue` | quadratic | interval certificates, lattice identities |
+| Einstein's equations to Hecke waves (Root I); Kerr: vacuum, first law from the metric, mode stability, Penrose | `RH.GravityLaw.Root.RootI`, `first_law_of_metric`, `hole_noMode_all`, `christodoulou` | quadratic, table | from the metric |
+| Entropy: Cardy `=` area; second law on every walk and RG level | `cardy_eq_area`, `hasDerivAt_R`, `levelR_descent` | quadratic | identities |
+| Area law: class laws, 2D; 4D reduced to the sheet's stiffness | `wilson_area_law`, `torus_stiffness_le_tension`, `tomboulis_yaffe`, `wilson_le_mined'` | rapidity | reflection positivity, chessboard |
+| Light cone, layers, seam; `mean cos 2θ = −½` for a wave | `cone_iff_balanced`, `firstZeta_zero_iff`, `mean_cos_two_theta` | rapidity | Rankin–Selberg pole against `ζ²` |
+| Grassmann–Plücker relations; Euler product as an alternating trace over Grassmann levels | `grassmannPlucker`, `eulerDet_eq_sum_trace_compound` | glue | Cauchy–Binet |
+| `E8` and Leech are the densest packings | `spherePackingConstant_eight`, `_twentyFour` | ladder | Math Inc's proofs, joined to the tree's lattices |
 
-What the tree is doing, in one sentence: it takes the global theorems of arithmetic that now have Lean proofs and the
-physics that can be derived in Lean from Einstein's equations, and shows they are statements about one object, a family
-of holes, one per prime, glued into a lattice whose changes balance over all places.
+What the tree is doing, in one sentence: it takes the global theorems of arithmetic that now have Lean proofs and
+the physics that can be derived in Lean from Einstein's equations and from the lattice gauge theory, and shows
+they are statements about one family of holes, one per prime, exchanged by one inversion, measured by one
+rapidity, glued into a lattice whose changes balance over all places.
 
 ---
 
@@ -518,3 +586,1095 @@ Listed so that the picture is not read as more than it is. Each is a named Prop 
   Roth, Ridout, the subspace theorem) come from the tree's notes and their top-level definitions, not a full read.
 - The origin document outside the ranges its reader lists (most of its 36,514 lines); thesis chapters other than 4.
 - `Vendor/P2M`; `intake/raw/thesis_lean_framework`; `~/Downloads/geometric-lepton-framework`.
+
+---
+
+## 10. Read in source, proofs included (started 2026-12-25, after Tom: "you're being lazy and skimming the triality and all the impactful proofs", "no reader, you do it and understand")
+
+§§1–9 were written from readers' reports of docstrings and statements. They passed over whole lines of work. This part is
+written only from files opened and read in full here, proofs included. It is filled in as the reading goes; a body is
+listed only once it has been read.
+
+### 10.1 Triality: the first break of roundness of `E8` is `τ(n)`, on every shell
+
+Read in full: `Vendor/Whole/Dec20/LisiTriality/{Triality, ShellClasses, DefectAll}.lean` (1,537 lines, 74 theorems), with
+`intake/raw/plans_2026-12-20/lisi_triality/{READING, NOTES}.md`.
+
+- **The theorem.** `RH.LisiTriality.e8_defect_eq_tau_all (n : ℕ)`: for the vectors of `E8` of norm `2n`,
+  `∑ x₁⁸ − |S_n|·n⁴/8 = −(3/2)·τ(n)`. In doubled coordinates, `moment_eq`: `∑_{S_n} y₀⁸ = 32·|S_n|·n⁴ − 384·τ(n)`. The term
+  `|S_n|·n⁴/8` is what a round sphere of that radius gives. So every shell of `E8` is round through degree 7, and at
+  degree 8 its departure from round is exactly Ramanujan's `τ(n)`. `RH.E8Anisotropy` had this for `n ≤ 3` by counting.
+- **The proof.** (i) `ShellClasses`: shell sums are unchanged by permuting coordinates (`sum_comp_perm`) and by negating
+  two of them (`sum_flip2`), so the shell sum of a degree-8 monomial is `0` for mixed parity (`msum_mixed`) and otherwise
+  one of six numbers (`msum_eq_classVal`): the sums of `y₀⁸`, `y₀⁶y₁²`, `y₀⁴y₁⁴`, `y₀⁴y₁²y₂²`, `y₀²y₁²y₂²y₃²`, `y₀⋯y₇`.
+  (ii) `Triality`: Lisi's order-3 matrix `t = diag(t₁, t₂)` of `±½` entries (arXiv:2609.12112, eq. 5.1) maps the lattice
+  to itself (`tri_inE8`), keeps the norm (`tri_normSq`), has `t³ = 1` (`tri_tri_tri`), so it permutes every shell and every
+  shell sum is invariant under it (`sum_e8ShellDbl_tri`). It is not a signed permutation: `(2,0,0,0,2,0,0,0) ↦
+  (1,1,1,1,−1,−1,−1,−1)` (`tri_glue`, `tri_leaves_D8`). (iii) `DefectAll`: four linear relations among the six numbers.
+  Two from the triality (`rel1`: `(y₀−y₁+y₂+y₃)⁸`; `rel2`: `(y₀−y₁+y₂+y₃)⁶(y₀−y₁−y₂−y₃)²`), one from `|y|⁸ = (8n)⁴`
+  (`relN`), one from the harmonic theta series `∑_{S_n}(y₀ + i y₁)⁸ = 30720·τ(n)` (`harm_shell`, on
+  `RH.E8Harmonic.harmCoeff_eq`; `relH`). The class coefficients of the four polynomials are computed by the kernel
+  (`P1_coefs = (4, 336, 420, 5040, 2520, 0)`, `P2_coefs = (4, 144, 100, 240, −360, 0)`, `PN_coefs = (8, 224, 168, 2016,
+  1680, 0)`, `PRe_coefs = (2, −56, 70, 0, 0, 0)`). One combination, `(5·relN − 8·relH − (7/3)·rel1 + 7·rel2)/640`, isolates
+  `∑ y₀⁸`. Neither the invariant theory of `W(D8)` nor harmonicity is used: two triality relations inside one block of
+  four coordinates are enough.
+- **The same element on forms.** `d8Form_tri_fixed_iff`: of the six `W(D8)`-invariant forms of degree 8
+  (`p₂⁴, p₂²p₄, p₂p₆, p₄², p₈, x₀⋯x₇`), those fixed by the triality are exactly `c₀·p₂⁴ + c₁·H₈`,
+  `H₈ = p₂²p₄ − (8/5)p₂p₆ − p₄² + (12/7)p₈ − 96·x₀⋯x₇`; and `P8 = (45/2)p₂⁴ − 210·H₈` (`P8_eq`, `P8_tri`). One direction
+  beyond the norm: the degree-8 invariant of `E8`, written out.
+- **The same element on octonions.** Conjugation by the unit octavian `t = −½(1 + e₁ + e₃ + e₅)`, `t³ = 1`, is an
+  automorphism of `𝕆` (`adQ_mul`) of order 3 that permutes the 240 unit octavians (`adOct_mem`, `adOct_cube`, kernel).
+  It fixes a 2-plane; Lisi's (5.1) fixes a 4-plane, so they are two different classes of order 3 in `W(E8)`.
+- **What it means on the picture.** Light is the round part and matter is what breaks it (§1). This is that sentence as
+  a theorem about the lattice: `E8` is as round as it can be, and the first thing that breaks it is `Δ`, shell by shell.
+  A shell is round at degree 8 exactly when `τ(n) = 0`, so Lehmer's question is whether any shell of `E8` is ever round
+  at degree 8; `RH.LehmerClasses` answers no below `5970239999`. That last join is not written in Lean (no file names both
+  `defect8` and the Lehmer bound; not yet searched beyond the two folders).
+- **Not in Lean, by the notes' own account.** That the six forms span the `W(D8)`-invariants of degree 8; harmonicity
+  (no Laplacian in the tree); `P8 = ∑_roots (r·x)⁸ − 30|x|⁸` (a Sage check); the Clifford and spinor machinery of the
+  paper's §§2–4; the real forms of §9; the three-generation assignment of §10.
+
+### 10.2 The flux: the fluxes of a de Sitter vacuum are the Hurwitz units, and its fractional flux is `E8`'s glue
+
+Read in full so far: `Vendor/Whole/Dec21/FrontierDeSitter/{FluxQuantumNumbers, FluxQuaternion, WallLattice, WallFlux}.lean`
+(1,483 lines), `Vendor/Whole/Dec23/ChemicalPotential/FluxColour.lean`, `Vendor/Whole/Dec24/ColourLattice/Centre.lean`.
+The subject is the M-theory compactification of De Luca–Silverstein–Torroba (arXiv:2612.30255).
+
+- **Energies are roots** (`WallLattice`). Each term of the vacuum's energy is a wall of the eleven-dimensional billiard
+  (`energies_are_walls`). Curvature and the four fluxes have norm 2 and are orthogonal, except that curvature and the
+  flux sourced by the five-planes pair to `−2` (`wall_gram`). Their sum `δ` is null and the five-planes' tension is `δ/2`
+  (`null_root`). The lattice of walls is `E₈ ⊕ U` with the tree's own Cartan matrix (`split_gram`, `split_span`), the four
+  fluxes are roots of that `E₈` (`fluxes_in_E8`), and on the 3-bit cube of directions they are words of weight 4 of the
+  code `RM(1,3)` (`flux_words`). The balance of curvature against sourced flux is parabolic, an extremal hole
+  (`balance_parabolic`).
+- **Fluxes are Hurwitz units** (`FluxQuaternion`). The paper's quotient keeps exactly eight four-forms (`kept_fluxes`). On
+  the four orthogonal walls `1, i, j, k` they are the eight units `½(1 ± i ± j ± k)` (`flux_units`); the three shears are
+  `i, j, k` (`shear_units`). Every flux satisfies `q² = q − 1`, the `j = 0` corner (`flux_corner`); every shear `q² = −1`,
+  the `j = 1728` corner (`shear_corner`). `δ^⊥/δ` is the lattice of octavians, by an isometry (`oct_basis`, `oct_lattice`,
+  `oct_kernel`, `oct_dot`), and the fluxes are the eight unit octavians of real part `½` on the Hurwitz line
+  (`flux_octavians`). The glides keep a wall exactly when its quaternion is Hurwitz (`glides_hurwitz`).
+- **One swap at the prime 2.** Exchanging the two members of every corner pair is `q ↦ q̄` (`swap_star`). The four-cycle
+  of directions `Y → F → V → W` is conjugation by `1 + i` (`cycle_conj`), Atkin–Lehner at the ramified prime. On every
+  Hurwitz quaternion both are Frobenius modulo `1 + i`: `q̄ ≡ q²` (`swap_frobenius`) and `(1+i)q(1+i)⁻¹ ≡ q²`
+  (`atkinLehner_frobenius`). The residue ring is `{0, 1, ω, ω²}` (`residues`, `residues_distinct`). The reflection that
+  exchanges curvature and sourced flux is Turok's duality `x ↦ 1/x` on the coefficients (`stiff_swap`,
+  `coefficient_swap`).
+- **Quantum numbers** (`FluxQuantumNumbers.quantum_numbers`). Each flux has three parities, a `ℤ₃` charge `Q` with
+  `u ≡ ω^Q mod (1 + i)`, `u + ū = 1`, `u·ū = 1`, `u³ = −1`; the swap sends `Q` to `3 − Q`. The vacuum is one charge
+  sector, picked by its curvature (`curvature_selects`): the four fluxes of the reference energy are the four of charge 1.
+- **The charge is colour.** `FluxColour.flux_triality`: give a flux the colour `3` or `3̄` by its charge; then its
+  triality is its charge, the corner swap is colour conjugation (`swap_conj`), fluxes have non-zero colour average only if
+  their charges add to a multiple of 3 (`flux_neutral`), three fluxes of the vacuum's sector are a baryon
+  (`vacuum_three`) and all four are not neutral (`vacuum_four`). The assignment of colour to charge is a definition.
+- **The fractional flux is `E8`'s glue** (`WallFlux`). The face identifications of the paper's flat `E6` connection on a
+  three-torus are the `3 × 3` clock and shift, which commute up to the centre `ζ` of `SU(3)` (`clock_shift`); a Wilson
+  line that commutes with the shift is discrete (`wilson_commute_iff`). The Chern–Simons integral of the transport
+  `U = e^{2πiσ/3}(1 − Π + e^{−2πiσ}Π)` is computed for every `C¹` profile: `−(1/8π²)∫ Tr(L_σ[L_u, L_v]) = −1/3`
+  (`wall_period`, through `trace_density`). Split the `A₂` of the first three coordinates off `E8`: the `A₂` parts of two
+  lattice vectors pair to `−tt′/3` modulo 1 and the complements to `+tt′/3` (`a2_pairing`, `complement_pairing`); the `A₂`
+  part of the root `½(1,1,−1,1,1,1,1,−1)` is `⅓(1,1,−2)`, of norm `2/3` (`a2Part_glueRoot`). **The period of the wall is
+  that norm modulo 1** (`wall_period_eq_glue`). The allowed fluxes are `p = 20/3 + 8m` (`flux_iff`), the residual flux
+  in the volume potential is `2/3 − 4m` (`residual_flux`), smallest at `m = 0`, where it is the norm of the same root
+  (`residual_flux_min`).
+- **The clock and shift are a 't Hooft pair of the colour group** (`ColourLattice/Centre`). The cube root of unity of the
+  colour fluxes, of the SU(3) torus and of the wall are one number (`root_three`, `su3Torus_omega`); the commutator of
+  clock and shift is the generator of the centre of `SU(3)` (`commutator_clock_shift`), and a colour flux of triality `n`
+  sees it as `ζⁿ` (`rep_commutator`); the flat Wilson lines are the three centre elements (`flat_wilson_iff`); the `−1` of
+  `SU(2)` in the four-dimensional box and in the twisted genus sector is the colour centre (`oneBox_negOne_eq_centre`,
+  `genusZ_eq_centre`).
+- **The thread.** The order 3 of 10.1 and the `ℤ₃` here are the same three: `E8` glued from `A₂` and `E₆`, the centre of
+  `SU(3)`, the residue field `𝔽₄^×` of the Hurwitz order at 2, the `j = 0` corner.
+
+### 10.3 The vacuum: positive vacuum energy is the line, and a de Sitter minimum is certified
+
+Read in full: `Vendor/Whole/Dec21/FrontierDeSitter/{HeckeWell, HartnollTurokVacuum, VacuumUniverse}.lean` (821 lines) and
+the general theorem and its proof in `RamifiedFrobenius.lean` (`star_frobenius`). Read as module text, main statement and
+proof outline: the certificate chain `Reference{Potential, Minimum, Chart, Casimir, Form, Centre, Gain}`, `WindingTail`,
+and the statements of `RamifiedFrobenius` and `PizerOrder`. Not read line by line: the arithmetic inside the certificate
+chain (about 3,000 lines of bounds), `ReferenceJet`, `ReferenceMoments`, `ReferenceLattice`, `MomentValues1/2`.
+
+- **The volume potential is a Hecke factor** (`RH.DeSitterWell`, file `HeckeWell`). De Luca–Silverstein–Torroba stabilise
+  the volume with `A/ρ¹⁸ − B/ρ²¹ + C/ρ²⁴`, which is `x⁶(A − Bx + Cx²)` at `x = ρ⁻³` (`radial_eq_pot`); its quadratic is
+  the tree's quadratic at `λ = B`, `q = AC` (`pot_hecke`). A well exists exactly when `B > 0` and
+  `4n(n+2)AC < ((n+1)B)²` (`exists_well_iff`, with `isLocalMin_iff`).
+- **The sign of the vacuum energy is the regime of the hole** (`vacuum_regime`, from `energy_sign`): at a well the energy
+  is positive exactly when the hole of `(B, AC)` has no real horizon, zero exactly when it is extremal, negative exactly
+  when it has two horizons. So **de Sitter is `B² < 4AC`, the side of the quadratic where Ramanujan's bound holds, and
+  anti-de Sitter is the photon's side**: `photon_antiDeSitter`, the trivial eigenvalue `q + 1` has a well of negative
+  energy at every `q > 1`.
+- **The same as Selberg's trichotomy** (`HartnollTurokVacuum.vacuum_selberg`): with `s(1 − s) = AC/B²`, the energy at a
+  well is positive exactly when `s = ½ + iε`, `ε ≠ 0`; zero exactly at `¼`; negative exactly when `s` is real and off the
+  line. A well of positive energy exists exactly when `¼ < AC/B² < ¼ + 1/(4n(n+2))` (`window_selberg`), the paper's
+  `¼ < AC/B² < 49/192` at `n = 6` (`paper_window`); as an angle of the Hecke eigenvalue, `sin θ < 1/(n+1)`
+  (`deSitter_angle`, `paper_angle`: `sin θ < 1/7`). The window lies below every wave on Hartnoll–Yang's table, whose
+  eigenvalues are at least `4π²` (`window_below_waves`).
+- **The paper's first balance is the edge** (`first_balance_extremal`): for every `A, B` it is `λ = 2√q`, an extremal
+  hole with zero energy; the tension of the five-planes is the cross term that completes the square
+  (`tension_completes_square`).
+- **At a finite field** `xⁿ(1 − ax + qx²)` is `xⁿ` times a curve's local factor: no elliptic curve has negative energy,
+  by Hasse (`curve_energy_nonneg`); a curve has a well of positive energy exactly when `a > 0`, `a² < 4q` and
+  `n(n+2)(4q − a²) < a²` (`curve_deSitter_iff`); the first prime with a trace in the paper's window is 43, `a = 13`
+  (`window_at_43`).
+- **Myers–Perry** (`pot_myersPerry`, `vacuum_myersPerry`): the quadratic is the horizon function of the five-dimensional
+  hole of mass `A + B + C` and spins `√A`, `√C`; the vacuum energy is positive exactly when that hole has no horizon. It is
+  Boyle–Turok's Friedmann polynomial with dark energy `C`, curvature `B/3`, radiation `A` (`pot_turning`).
+- **A certified de Sitter minimum** (`RH.ReferenceWell.exists_deSitter_minimum`): the paper's reference potential in all
+  eleven fields, with the full infinite winding sum over `(ℤ + ½)⁵`, has a local minimum within one per cent of the
+  paper's lengths, with `V_ref/M₄⁴` between `6.96·10⁻³⁵` and `7.04·10⁻³⁵`. The proof: a second-order lower bound whose
+  quadratic form is at least `(509/1000)|y|²` by diagonal dominance checked in the kernel (`form_ge`), the winding sum
+  replaced by a rational form with a proved error (`casimir_bound`) and a proved tail (`winding_tail`, by Poisson
+  summation), so the potential is larger on the boundary of a box than at its centre (`gain`), and a minimum on the
+  compact box is interior. The Casimir constant is `945/π⁶ = 1/ζ(6)` (`casimir_zeta`). The statement is about this
+  function; that the full theory realises it rests on the paper's matching assumptions (the file says so).
+- **Its universes** (`VacuumUniverse`, `HartnollTurokVacuum`): Hubble rate between `4.81·10⁻¹⁸` and `4.85·10⁻¹⁸`
+  (`hubble`); every close-to-flat universe with this vacuum energy is a point of the half plane, on the billiard table
+  exactly when `0 < 3κ < λ < r` (`vacuum_universe`); they are holes with no, one double, or two horizons
+  (`certified_holes`); for a Hecke wave on the table and every curvature there is a radiation whose universe has the
+  wave's eigenvalue (`certified_waves`); Boyle–Turok's black-mirror horizon is at `1/H`, about `2.07·10¹⁷`
+  (`certified_mirror`).
+- **The swap is Frobenius at every ramified prime** (`RH.RamifiedFrobenius.star_frobenius`): for any subring `O` of a
+  rational quaternion algebra with integral traces and norms and any ring map `ρ` to a field of characteristic `p` whose
+  kernel has traces in `pℤ`, `ρ(x̄) = ρ(x)^p`. The proof is three lines of mathematics: `ρ x` is a root of
+  `X² − tr·X + N`, Frobenius permutes the two roots (`frob_root`), and a root fixed by Frobenius is in the prime field
+  (`fixed_intCast`). Instances with Atkin–Lehner also Frobenius: the orders `Λ₁` at `p ≡ 3 mod 4` (`family_star`,
+  `family_atkinLehner`), `Λ₀` at odd `p ≡ 2 mod 3` (`family0_star`), Pizer's maximal order at `p ≡ 1 mod 4`
+  (`pizer_star`, `isMaximalOrder_O2`), the Hurwitz order at 2; at 167 it is the record's `frob167` on the fifteen
+  supersingular `j`-invariants (`frob167_frobenius`).
+
+### 10.4 Colour, the cube, the centre: how flux is tied in four dimensions
+
+Read in full: `Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean` (577 lines). Read as module text and statements, proofs
+not yet line by line: `ChemicalPotential/{HartnollLevel, HawkingPotential, ColourCharge, RicciStep}`,
+`CubeGlue/{Colour, ColourCube, ColourSum, CubeFlux, FluxSum, LatticeCode, Tetracode, TetracodeRoots}`,
+`CentreFlux/{CentreSectors, FluxDuality, SpectralBox, GaussVacuum}` (about 6,300 lines).
+
+- **Hartnoll's gas has a charge, and Ramanujan says its potential is imaginary** (`ChargedGas`). The gas at a prime `q`
+  is a charged pair of energy `(s − ½)·log q` (`gas_prime`), two of OpenAI's Bose modes (`pair_hasSum`), converging exactly
+  while the potential is below the energy (`pair_summable_iff`). The photon's potential is the rapidity `½ log q` and it
+  condenses exactly at `s = 1`, at every prime (`photon_condenses`). `|λ| ≤ 2√q` exactly when the charge's potential is
+  imaginary (`ramanujan_iff_imaginary`); above the bound it is real, and `cosh m`, `sinh m` are the hole's left and right
+  temperatures (`potential_temps`). A pole of the gas lies at distance `|Re m|/log q` from `Re s = ½` (`pole_re`). The
+  gas by its charge is `Σ_Q z^Q r^{|Q|}/(1 − r²)` (`charge_expansion`); the twist is the characteristic function of the
+  charge (`charge_law`), and at `r = a/r₊` it is Kerr's `κ₊/(1/(2r₊) − Ω₊ cos θ)` (`kerr_charge`). Every zero of a Hecke
+  Ising model is at an imaginary potential (`ising_zero_imaginary`). On a reversible walk the entropy is dissipated by
+  differences of the potential `−1/f` (`second_law`, `equilibrium_iff`).
+- **Hawking's emission is a minimiser** (`HawkingPotential`): Hawking's number is the temperature times OpenAI's Bose
+  occupation at `ω − mΩ` (`hawking_number`); the gas converges exactly when no charge is superradiant
+  (`superradiance_threshold`); Hawking's emission from a hole of rotation `Ω` and potential `Φ` is the only minimiser of
+  `⟨ω⟩ − Ω⟨m⟩ − Φ⟨e⟩ + T·(relative entropy)` (`hawking_unique_min`) and is a Ricci step (`hawking_eq_ricci`), with negative
+  curvature exactly on the superradiant modes (`superradiant_curvature`).
+- **One Ricci step is a chemical equilibrium** (`RicciStep`): the step from a law `p` is the only minimiser of cost plus
+  `1/h` times relative entropy (`lawStep_unique_min`); on a reversible walk and on a half-step family at every level
+  (`ricciWalk_row_min`, `family_ricci_min`).
+- **Colour** (`CubeGlue/Colour`, `ColourCharge`): a flux is an irreducible representation of `SU(N)`; two faces that share
+  a link carry the same flux once it is integrated (Schur: `glue_same`, `glue_apart`); the centre acts by the `N`-ality
+  (`nality`), and fluxes combine to nothing only if their `N`-alities add to a multiple of `N` (`neutral`); in `SU(3)`:
+  `meson`, `no_diquark`, `baryon`. A step `2π/N` of the imaginary potential is an element of the centre (`colour_twist`),
+  the charge `Q = N₊ − N₋` of Hartnoll's gas is the quark number (`word_charge`, `neutral_charge`), and with electric
+  charges `2/3`, `−1/3` (put in, not derived) a colour-neutral combination has integral electric charge
+  (`electric_integral`).
+- **The cube** (`CubeFlux`, `ColourCube`, `FluxSum`, `ColourSum`): in four dimensions the six faces of a cube carry one
+  flux, with weight `1/(a+1)⁴` for `SU(2)` and `1/(dim r)⁴` for `SU(N)` (`cube_flux`, `cube_colour`); four cubes meet at a
+  face and combine by Clebsch and Gordan's rule (`four_cubes`, `triple`); three cubes of `SU(3)` end on a face that
+  carries nothing (`three_cubes_baryon`). The 4D Wilson partition function is an absolutely convergent sum over fluxes
+  through the faces (`flux_sum`), the odd fluxes forming closed surfaces (`flux_even`); for `SU(N)` a sum over lines of
+  colour with colour conserved modulo `N` at every link (`colour_sum`, `colour_conserved`).
+- **The patterns are a code** (`LatticeCode`): the contributing patterns are codewords over `ℤ/N` (`colour_codeword`,
+  `flux_codeword`); every codeword is a combination of cubes plus its six wrapped fluxes times six planes
+  (`codeword_decomp`, `faceCode_eq`, `planes_free`); the wrapped flux is 't Hooft's.
+- **`E8` is four colours glued by the tetracode** (`Tetracode`, `TetracodeRoots`): a vector is in `E8` exactly when it
+  pairs to integers with four orthogonal copies of `A₂` and its four charges modulo 3 are a word `(a, b, a+b, a+2b)` of the
+  tetracode (`e8_glue`); a central element of `SU(3)⁴` is invisible to the colour fluxes of all nine words exactly when it
+  is itself a word (`centre_invisible`); the roots with a given non-zero word are the choices of one state of each flux,
+  27 for each of the eight words, and 24 with no charge: `240 = 4·6 + 8·27` (`roots_states`, `card_rootsOf`). The first
+  slot's charge is minus the class of the wall's fractional flux (`slot_zero`), which ties this to 10.2.
+- **The centre and the box** (`CentreFlux`): for odd `N` there is no `ℤ₂` flux sector (`central_sq_eq_one`), so the twist
+  is by the centre `ℤ_N`, and `1 − neutralZ/boxZ ≤ boxDefect N β L₀` for every `SU(N)` (`chargedFrac_le_boxDefect`). The
+  electric flux weight of a box is the weight of the patterns with odd 't Hooft flux in the character expansion
+  (`fluxZ_eq_oddWrap`): electric and magnetic flux are one count. Gauss's law for the transfer operator: an eigenvector
+  with non-zero eigenvalue is gauge invariant (`transfer_gauge`), and the vacuum is even under the centre flip
+  (`vacuum_centre_even`). From the spectral ratio, `SmallBox N β` holds for `β ≤ 1/20000` (`smallBox_rate`).
+
+### 10.5 Hartnoll: the answer to Hartnoll–Yang's open question, and the whole theory of the wave
+
+Read as module text and statements, every file but four small joins (`OneCharacter`, `ScatteringJoin`, `SymSqJoin`,
+`WaveSymSqJoin`): `Vendor/Whole/Dec22/HartnollAdelic/`, 45 of 49 files (14,400 of 14,654 lines by file). Proofs read line
+by line: none yet in this folder. This is a reading of what each file states and how its text says it is proved.
+
+- **Hartnoll–Yang's question of eq. 117 is answered** (`WaveNoGlue`, `WaveNoTwist`, `HeckeDirichlet`). They ask how the
+  local characters of a state combine into one global adelic character. For every odd Hecke wave on their table: a
+  `GL₁` glue at every prime would force the coefficients `2cos(ε log p)` of an Eisenstein series, the Euler product would
+  be `ζ(u − it)ζ(u + it)`, and the wave's completed `L`-function, which is entire, would have a pole
+  (`HeckeWave.no_eisenstein`, `no_global_character`). The same with any Dirichlet character of any level
+  (`no_twisted_eisenstein`, from the double pole of `twist_double_pole` against the simple pole of the wave's
+  Rankin–Selberg series), and for any finite-order idèle-class character of `ℚ` in OpenAI's sense
+  (`no_hecke_character`, with `dirichlet_of_hecke`). **The global object that glues the local factors is the wave itself,
+  through its Euler product, and not a character.**
+- **The wave's `L`-function, built from nothing** (`Whittaker`, `BesselUnique`, `HeckeCoeff`, `WaveL`, `WaveCoeff`,
+  `WaveEuler`, `WaveMellin`, `WaveLambda`, `WaveLOne`). Fourier series on each horizontal line; each coefficient solves the
+  Whittaker equation and the decaying solution is unique, so `a_n(y) = C_n √y K_{s−½}(2π|n|y)` (`whitSol_unique`,
+  `wave_coeff_numbers`); the Hecke relation on coefficient functions (`coeffLine_hecke`) becomes Hecke's recursion on the
+  numbers; `C₁ ≠ 0`; the `L`-series is an Euler product (`HeckeWave.euler`, on `Re w > 1` by `euler_one`); the Mellin
+  transform of `∂_x ψ` along `x = 0` is entire (`mellin_gx_differentiable`), equals `Γ`-factors times `L(w − ½)`
+  (`HeckeWave.lambda`), and satisfies `Λ(w) = −Λ(2 − w)`, so `Λ(1) = 0` (`HeckeWave.fe`, `lambda_one`).
+- **Rankin–Selberg for the wave** (`ShimuraIntegral`, `ShimuraMellin`, `EisensteinTheta`, `RankinAverage`, `RankinTheta`,
+  `RankinPole`, `WaveSymSq`, `SymSqCompleted`). Unfolding over the tile (`lintegral_tile_eisW`); the Eisenstein series
+  continued by Riemann's theta method with `E*(z, 1 − s) = E*(z, s)` and residue `3/π` at every point (`latTheta_inv`,
+  `eisStar_one_sub`, `eisensteinE_residue`); Ramanujan on average (`rankin_average`); the completed Rankin–Selberg series
+  continued to the plane with `w ↔ 1 − w` (`rsPair`, `rankin_continuation`); its simple pole at 1 with residue the wave's
+  mass on the table (`rankin_pole`); `∑ b(n)² n^{−w} = ζ(w)·L(Sym², w)/ζ(2w)` (`sq_eq_zeta`); and the integral is `ξ` times
+  the completed symmetric square (`rsR_eq_symSq`, `symSq_completed`).
+- **Ramanujan for the wave, named exactly** (`UnterbergerTower`, `TowerBound`, `SymPowerDoor`, `SymSquare`). Unterberger's
+  scheme `T = R + R⁻¹σ₁` (boost plus averaged down-step) put on the half plane: his weak Theorem 8.4 at one point is
+  equivalent to `λ² ≤ 4p` (`unterberger84_iff`). The wave's tower never outruns the vacuum's (`wave_tower_le_vacuum`,
+  from the sharp norm `‖T_p‖ ≤ p + 1`). `λ² ≤ 4p` exactly when the trivial bound holds on every symmetric power
+  (`ramanujan_iff_symTrivial`, Langlands' argument); the first is proved, the second gives exponent `¼`.
+- **The table carries infinitely many odd Hecke waves**, pairwise orthogonal (`exists_heckeWave_seq`).
+- **Hartnoll–Yang's gauged model at every level** (`HYLevel`): for real `s > 1` the free energy density of the `ℓ = 0`
+  sector is the photon's, with no phase transition, and every other state's share vanishes (`hy_level_photon`), given
+  Ramanujan for the half-step family, which `ramanujan_every_level` supplies at prime level. The gap is `(√q − 1)²`
+  (`hy_den_gap`).
+- **Hartnoll–Zhiboedov's interior** (`VeiledBilliard`, `CMEpochs`, `CycleDilation`, `GaussMeasure`, `LevyDilation`). The
+  Kasner exponents of an epoch `u` are the roots of `X³ − X² + 256/j(−u)`, `j` Legendre's (`kasner_cubic`): every epoch is
+  an elliptic curve. The epochs with `j = 1728, 8000, 54000, 287496, 16581375` (discriminants `−4, −8, −12, −16, −28`) are
+  periodic universes (`epoch8_periodic`, …), each a hyperbolic matrix of `SL₂(ℤ)` and a closed geodesic of length
+  `2 log μ` (`cycle_dilation`); `u = φ` is a fixed point with `j = 2048` (`golden_epoch`). The Gauss measure is invariant
+  under the era map (`gaussMap_measurePreserving`), Mayer's operator has `(L_s 1)(0) = ζ(2s)`, and Lévy's mean dilation of
+  the eras is `ζ(2)/log 2` (`levy_mean_zeta`).
+- **The two special epochs are supersingular at the inert primes** (`SchwarzschildSupersingular`,
+  `FluxCornerSupersingular`): the Schwarzschild epoch `y² = x³ − x` exactly at `ℓ ≡ 3 mod 4`, the flux corner `y² = x³ + 1`
+  exactly at `ℓ ≡ 2 mod 3`, with `a_ℓ = 0` there; and every epoch's curve is matter in every prime's ergoregion, by Hasse
+  (`epoch_in_ergoregion`).
+- **One Hecke operator on the rungs** (`BianchiHecke`, `Slices`, `HurwitzCount`, `AE3Walls`): `T_n` for `ℤ`, `ℤ[i]`, `ℤ[ω]`
+  inside the Hurwitz order; Hartnoll–Yang's `T_p` on `ℍ²` is the restriction of the quaternionic one on `ℍ⁵`
+  (`ints_hecke_eq_billiard`); `24(p + 1)` Hurwitz quaternions of norm `p` (`ncard_norm_prime`); their three walls are the
+  simple roots of `AE₃` in the pairing of the `E₁₀` walls (`ae3_gram`).
+- **Both directions of Dirichlet and Hecke over `ℚ`** (`DirichletHecke`, `HeckeDirichlet`): `heckeOfDirichlet` supplies
+  the one open input of OpenAI's own route to GRH for Dirichlet `L`, and `dirichlet_of_hecke` is its converse.
+- **One class** (`ShtukaOneClass`): Gauss's reduction for `ℤ²`; every left ideal of the Hurwitz order is principal; every
+  Kneser neighbour of the Hurwitz order and of `D₄`, at every prime, is its image under an isometry (`hurSandwich`,
+  `d4_kneser_one_class`).
+- **The half** (`ThermoHalf`, `HalfColdRung`, `TouchStrip`): `κ = Ω·sinh η`; the left temperature of the hole of
+  `q^s + q^{1−s}` is `cosh((s − ½) log q)`, least exactly at `s = ½`; zero temperature, meeting horizons and spin axis `½`
+  are one condition, `D = 2` (`half_cold_rung_iff`); the Gauss density sits at the touch, every wave at angle 0, every zero
+  of `ζ` at minus half the touch (`bounce_strip`).
+
+Still to read: `Vendor/Whole/Dec18/TurokCmHartnollMp/` (58 files, 15,670 lines), `Vendor/Whole/Dec21/BilliardBound/` (23
+files, 5,179 lines), the four join files above, and the proofs of this folder line by line.
+
+### 10.6 Turok, Hartnoll, Myers–Perry: `Δ` inside `E8`, and one quadratic for wave, universe and hole
+
+Read as module text and statements so far: 25 of the 58 files of `Vendor/Whole/Dec18/TurokCmHartnollMp/` (`E8HarmonicTheta`,
+`E8ThetaModular`, `E8Jitterbug`, `HeckeTau`, `JitterSplit`, `EtaExpansion`, `DeltaEuler`, `RamanujanBlock`, `LefschetzTau`,
+`RankinPower`, `TowerCancellation`, `HartnollTurok`, `FriedmannBilliard`, `TurokRecent`, `SheetSwap`, `HeckeHoles`,
+`ModularHole`, `SelbergHalf`, `SpinHalf`, `Glue`, `GlueAll`, `GeneralSeat`, `GeneralGLn`, `HalfLineFE`, `WeilOne`). Proofs
+not yet line by line.
+
+- **`Δ` is a harmonic theta series of `E8`** (`E8HarmonicTheta`). The Jacobi form of `E8` is a product of Jacobi's thetas
+  and transforms by Mathlib's functional equation (`jacobiE8_S`); along the isotropic direction `u = (1, i, 0, …)` its
+  Taylor coefficients are modular (`harmSum_S`); `Θ_u = ∑ (v₀ + iv₁)⁸ q^{|v|²/2}` has weight 12 and no constant term, so
+  it is a multiple of `Δ`, and its first coefficient is 120 by a kernel computation in `ℤ[i]`: `Θ_u = 120·Δ`
+  (`thetaU_eq_discriminant`), `∑_{|v|²=2n}(v₀ + iv₁)⁸ = 120·τ(n)` (`harmCoeff_eq`). This is the modular input of 10.1.
+  Beside it `θ_{E8} = ½(θ₂⁸ + θ₃⁸ + θ₄⁸) = E₄`, `240·σ₃(n)` vectors of norm `2n` (`E8ThetaModular.thetaE8_eq_E4`).
+- **The jitterbug on `E8` is the Hecke operator `T(p²)`** (`E8Jitterbug.jitter_eq`): for every Kneser step of `E8` at an
+  odd `p`, the weight `(w·u)⁸` summed over the roots of the neighbour is
+  `30720(p − 1)(1 + p + ⋯ + p⁵ + (τ(p²) − p⁸)/p⁸)`: old roots by a quadric count, new roots by the shell `2p²`. With
+  Hecke's `τ(p²) = τ(p)² − p¹¹` (`HeckeTau.tau_sq`) the value per line is `p⁵ + p⁴ + p² + p + τ(p)²/p⁸`, and Ramanujan at
+  `p` says the new-root part stays within `4p³`.
+- **Hecke's theory of `Δ` in Lean** (`HeckeTau`, `DeltaEuler`, `EtaExpansion`, `RamanujanBlock`, `HalfLineFE`): `T_p` on
+  level-one forms is modular (`heckeMF`); `τ(pn) + p¹¹τ(n/p) = τ(p)τ(n)` (`hecke_eigen`); `τ` is multiplicative
+  (`tau_mul_of_coprime`); `L(Δ, w)` is its Euler product and non-zero for `Re w > 7` (`hasProd_LDelta_holes`,
+  `LDelta_ne_zero`), which removes the hypothesis from the Leech lock (`riemannHypothesis_iff_leechLock_unconditional`);
+  Ramanujan's congruence `691 ∣ σ₁₁(n) − τ(n)` at every `n` (`ramanujan_691`) and the residual representation `1 ⊕ χ̄¹¹`
+  with its Frobenius traces (`rhoBar_frob`); `Λ(12 − s) = Λ(s)` and `Λ̃` real on the half line (`delta_real_on_line`).
+- **Deligne's mechanism, as far as it goes** (`LefschetzTau`, `TowerCancellation`, `RankinPower`, `WeilOne`): `τ(p)` as a
+  point count over the elliptic curves mod `p`, `∑_E h₁₀(a_E, p)/|Aut E| = −1 − τ(p)`, checked for `5 ≤ p ≤ 19`, with
+  Deuring's count and Eichler–Selberg; Ramanujan for `τ` is square-root cancellation along the tower `𝔽_{pⁿ}`
+  (`ramanujan_iff_cancellation`, given the tower node); the Rankin square, and the tensor-power trick as an equivalence
+  (`ramanujan_iff_uniformError`); the analytic core of Weil I's Main Lemma, positivity forces purity (`pointwise_purity`,
+  with the trace formula and the weight of `H²_c` as hypotheses).
+- **Wave, universe and hole on one quadratic** (`HartnollTurok`, `FriedmannBilliard`, `SheetSwap`, `HeckeHoles`,
+  `ModularHole`, `SelbergHalf`, `SpinHalf`, `TurokRecent`). Hartnoll–Yang's two conformal weights `s, 1 − s` and
+  Boyle–Turok's two turning points are the two roots; the modulus of a wave is `m = s/(1 − s)` and the sheet swap is
+  Turok's `m ↦ 1/m` (`cay_swap`); a universe is close to flat exactly when `s = ½ + iε` (`turok_eq6_wdw`); Boyle–Turok's
+  universe `(λ, κ, r)` is a point of Hartnoll–Yang's table, the table being `0 ≤ 3κ ≤ λ ≤ r`, with Turok's duality the
+  reflection in the unit circle (`billiard_pt`, `pt_duality`); the time torus and its quotient by the sheet swap are
+  2-isogenous for every modulus (`SheetSwap`, `Φ₂ = 0`); a matrix of determinant 1 is a hole, elliptic, parabolic,
+  hyperbolic being over-extremal, extremal, sub-extremal (`ModularHole`); on hyperbolic `D`-space the eigenvalue
+  `s(D − 1 − s)` is a hole with horizons `s` and `D − 1 − s`, Selberg's bound is the over-extremal case, and the two sheets
+  are time reverses exactly on the spin axis (`selberg_iff`, `sheet_time_iff`, `hilbertPolya_half`); the swap equals time
+  reversal exactly on `Re s = spinAxis k` at every weight (`reflect_eq_conj_iff`).
+- **What glues the places** (`Glue`, `GlueAll`, `GeneralSeat`, `GeneralGLn`): a `GL₁` character cannot glue a cusp form
+  (`gl1_glue`); one common eigenvector on the classes of a genus does, as a character of the whole Hecke algebra
+  (`eigen_unique`, `word_mulVec`); for `GL_n` the glue is a Galois representation, unique when irreducible, by
+  grh-compact's Chebotarev and Brauer–Nesbitt (`glue_unique`), with the swap of roots in every rank for a self-dual
+  Frobenius (`swap_roots`); and every strip zero of every Dedekind, Hecke, Artin and Dirichlet `L`-function has the seat:
+  swap is time reversal, the eigenvalue is `¼ + (Im s)²`, Turok's modulus is on the unit circle, the hole at every base
+  is over-extremal or extremal (`seat_iff`, `dedekind`, `hecke`, `artin`).
+
+Read as module text after that, same folder (12 more files: `DirichletCells`, `BrandtCells`, `GaloisBlocks`,
+`UnitaryBridge`, `PseudoDelta`, `LegendreLambda`, `DworkCoeff`, `TraceCoeff`, `CodeZeta`, `Weight24`, `Rank24Params`,
+`Rank24Holes`):
+
+- **Hartnoll's wall condition and Turok's odd sector are one condition** on the fifteen supersingular cells at 167
+  (`DirichletCells.boundary_conditions_coincide`): an eigenvector of `T₂` vanishes at some cell exactly when it is odd
+  under the Frobenius swap, exactly when it lies in the golden plane, and then `μ² + μ − 1 = 0`; an even eigenvector is
+  non-zero at every cell (`even_nowhere_zero`). The golden block's Frobenius polynomial at 2 is `X² + X + 2`, of
+  discriminant `−7` (`BrandtCells`).
+- **Galois representations of blocks** (`GaloisBlocks`): Kronecker products, sums and cyclotomic twists of continuous
+  `ℓ`-adic representations with the expected traces; if `π` has a representation then so does the block `π[d]`
+  (`hasGaloisRep_block`). `UnitaryBridge`: grh-compact's representations attached to definite unitary eigenforms, read in
+  the tree's Frobenius elements, with the trace equal to the Hecke trace in rank two (`bridge_rank_two`).
+  `PseudoDelta`: a continuous limit of traces is a trace (Procesi–Taylor, from grh-compact), so `ρ_Δ` follows from a
+  sequence of representations whose traces tend to `τ`; the first term is the Eisenstein block at 691.
+- **Codes have a Riemann hypothesis** (`CodeZeta`): Duursma's zeta polynomial of the Hamming code is `(1 + 2T + 2T²)/5`
+  and of the Golay code an explicit polynomial of degree 10; the functional equation is self-duality; every zero has
+  `|T|² = ½`, one hole at `q = 2` for Hamming (`hamming_rh`).
+- **Weight 24** (`Weight24`): the two normalised eigenforms of `S₂₄` have `a(2) = 540 ± 12√144169`, the Hecke field is
+  `ℚ(√144169)`, and both are over-extremal holes at `2²³` (`holes_two`).
+- **The 24 eigen-systems of the Niemeier genus as holes** (`Rank24Params`, `Rank24Holes`): Chenevier–Lannes's
+  parameters as sums of blocks, giving at `p = 2` the 24 eigenvalues of the 2-neighbour matrix; each mode's trace is a sum
+  of hole traces, a cusp form's holes over-extremal exactly under Ramanujan–Deligne for it.
+- `LegendreLambda`: `λ(i) = ½` and `λ(e^{iπ/3})` a root of `m² − m + 1`, so the Legendre modulus at the table's two
+  corners is Turok's two special cosmologies. `DworkCoeff`, `TraceCoeff`: the point sums of `Sym^m` of the Weierstrass
+  family along a tower are exponential sums once the fibre-power counts are, which Dwork's rationality theorem gives.
+
+Read as module text after that, same folder (19 more; only `KroneckerDoors` and `HeckeTauWire`, 90 lines, are left):
+
+- **Past the doublings** (`CayleyDickson`, `RootlessRungs`, `RootlessWords`, `RootlessCount`, `HoleToLine`): quaternions
+  associative and not commutative, octavians alternative and not associative, the next doubling not alternative and with
+  zero divisors (`sed_zero_divisor`), so 8 is the last composition rung; from there the change moves into the lattice:
+  the two rank-32 codes `RM(2,5)` and `QR(31)` glue into rootless even unimodular lattices, each with 146880 vectors of
+  norm 4 in three shells as Leech's 196560 are (`rm_shell_ncard`, `qr_shell_ncard`); one chain from `ℤ` up to the rank-32
+  rung and the Riemann hypothesis on its lock (`HoleToLine`).
+- **Holonomy as holes** (`GlobalHoles`, `LadderHoles`, `RungHoles`, `RungSeries`, `ArthurSeries`): the photon's Galois
+  representation at every rank is a diagonal of cyclotomic powers, and the involution `e ↦ (n − 2) − e` pairs its
+  Frobenius eigenvalues into `n/2` holes at `q = p^{n−2}`, with one extremal centre; each Hurwitz unit is a Kerr hole, 22
+  over-extremal and `±1` extremal; the Frobenius equation by blocks at the rungs 2, 4, 8, 16, 24, 32, with the uniform
+  node `ArthurBlocks` (Arthur's parameters) named for the infinite series.
+- **The corners** (`LadderSeam`, `CornerSeam`, `IcosianCorners`, `Vesica`, `ModularHole`, `ModularHoleZ`): every unit of
+  the ladder satisfies `U² = 2Re(U)·U − 1` and is a corner, `j = 1728` or `j = 0`; each corner of the billiard read in
+  every coordinate at once; the 120 unit icosians have orders `1, 2, 3, 5` modulo `±1`, a new corner of order 5; every
+  element of `SL₂(ℤ)` is a hole, elliptic exactly when over-extremal.
+- **The swap at 167 and in general** (`SupersingularJ`, `OddDirichlet`, `KroneckerVanishing`, `BerryPhase`): the tree's
+  Brandt matrix at 167 is `T₂` on the fifteen supersingular `j`-invariants by the modular polynomial `Φ₂`, and its swap
+  is `j ↦ j¹⁶⁷`; odd under an involution and zero on its fixed points, with the converse as a statement about an
+  operator; Kronecker's congruence `Φ_ℓ ≡ (X − Y^ℓ)(X^ℓ − Y)` mod `ℓ` from the Fermat tree; the Satake parameter as a
+  spin-½ Berry holonomy.
+
+### 10.8 The billiard: odd Maaß waves on the modular table exist, proved from nothing
+
+Read as module text and statements: all 23 files of `Vendor/Whole/Dec21/BilliardBound/` (5,179 lines). Proofs not yet
+line by line.
+
+- **The setting** (`Table`, `ReflectionGroup`): Hartnoll–Yang's table `0 ≤ x ≤ ½`, `x² + y² ≥ 1`; the group `W` of maps
+  induced by `GL₂(ℤ)` with the determinant as sign; the tile is a fundamental domain of `W` (`isFundamentalDomain_tile`).
+- **The gap at the bottom** (`Slice`, `EnergyBound`, `Green`, `WaveDoor`): on each horizontal slice a function that
+  vanishes at both ends has `(π/(b − a))²∫|f|² ≤ ∫|f′|²` (`slice_real`); the slice at height `y` has width at most `y/2`,
+  so `4π² · norm ≤ energy` on the table for every function that vanishes on the walls (`energy_bound`); Green's identity on
+  the table with no decay assumed at the cusp (`green`); so a finite-energy eigenfunction has a real eigenvalue at least
+  `4π²`, and **every wave on the table is on the half line**, `Re s = ½`, `(Im s)² ≥ 4π² − ¼` (`wave_on_half_line`).
+- **Existence** (`Kernel`, `KernelCalculus`, `Smoothing`, `Parts`, `Laplace`, `Fold`, `Operator`, `Gradient`, `Compact`,
+  `Existence`): a smoothing operator with a point-pair kernel on `L²(tile)`, bounded and symmetric (`Kop_symm`), commuting
+  with the Laplacian (`Lh_comm`), and compact because a function that vanishes on the walls is controlled high in the cusp
+  by its energy (`Pop_compact`, through `mass_bound`). So some eigenspace is non-zero and finite-dimensional and holds an
+  eigenfunction of the Laplacian: **a non-zero smooth function invariant under `SL₂(ℤ)`, odd under `z ↦ −z̄`, zero on the
+  three walls, of finite energy, with `−y²Δψ = s(1 − s)ψ`** (`exists_wave`).
+- **Hecke** (`Hecke`, `HeckeCoset`, `HeckeCount`, `HeckeReindex`, `HeckeOperator`, `HeckeSymm`, `HeckeWave`): `T_p` keeps
+  odd functions odd, the `T_p` commute, the `p + 1` cosets are the Hermite normal forms (`hnf_exists`, `hnf_unique`), `T_p`
+  is bounded and symmetric on `L²(tile)` (`heckeOp_symm`, by reindexing cosets at a point, `coset_sum`), and commutes with
+  the smoothing operator and the Laplacian. Commuting operators on a finite-dimensional space have a common eigenvector,
+  so **the wave can be taken to be a Hecke eigenfunction at every prime, with real eigenvalues** (`exists_hecke_wave`).
+
+This is the existence of odd Maaß cusp forms for the modular group, with their Hecke eigenvalues, from the definitions of
+Mathlib, with no trace formula: the odd sector has no Eisenstein series, so the operator is compact.
+
+### 10.7 What this reading changes in §§1–9
+
+- §1's table and the README's "What is new here" left out: `E8`'s degree-8 defect is `τ(n)` at every shell; `Δ` as a
+  harmonic theta series of `E8`; the jitterbug as `T(p²)`; the certified de Sitter minimum and "positive vacuum energy is
+  the line"; the fractional flux as `E8`'s glue; the swap as Frobenius at every ramified prime; the answer to
+  Hartnoll–Yang's eq. 117 and the whole `L`-function theory of the wave; the CM epochs as periodic universes; `E8` as four
+  colours glued by the tetracode; the flux patterns as a code; Hawking's emission as a minimiser; the codes' Riemann
+  hypothesis; Hecke's theory of `Δ` and Ramanujan's congruence at every `n`. These go in when the reading is done, not
+  before.
+- §9 "Not read" stands corrected by this part: the folders above are now read at the depths stated, and the list of what
+  is still unread in source is at the end of each subsection.
+- **Scale, so the reading is not mistaken for the whole.** `Vendor/Whole/` holds about 1.08 million lines in about 4,000
+  Lean files (by day, largest: Dec24 420k, Dec14 223k, Dec18 79k, Dec23 45k, Nov12 38k, Nov17 38k, Dec19 25k; these
+  include ports placed there). Read here proof by proof: about 6,500 lines (10.1, most of 10.2 and 10.3, `ChargedGas`).
+  Read as each file's own text and statements: about 50,000 lines (10.3–10.8). Everything else in `Vendor/Whole/`,
+  `Theorems/`, `Vendor/Oct31`–`Nov03`, `.lake/ym_gap` and the ports is still known here only through §§1–9, that is
+  through readers' summaries. The reading goes on by folder, and §1, §3 and the README are rewritten from part 10 only.
+
+Still to read in this body: `FluxSpectrum`, `FlatConnections`, `ColourLattice/{Eisenstein, E8Models, Orders}`,
+`HeckeGauge`, `E8Anisotropy`, `E8HarmonicTheta`, `YangMillsTheta`; and the proofs of the files listed above as "module
+text and statements".
+
+### 10.9 The views: the tree already draws its own map, and it has four hubs, not three
+
+Tom, 12-25: "don't we have the views the z2 gluing up to the e8, 2e8 3e8, the amplituhedron ... the light cones and
+contractions". The views are `scripts/*view*.py` (23 scripts, 18,486 lines), rendered into `dag/viewer/*.html` (28
+pages). §§1–9 were written without opening one of them. Read so far, as page text: `overview`, `shtuka`, `tower`,
+`geometry`, `levels`, `codes`, `unfold`, `kerr`, `torus`, `physics`, `flow`, `math`, `holes`, `dec13`, `frey3d`; and
+`scripts/overviewview.py` in full, which is the source of the map.
+
+**The map (`scripts/overviewview.py`, last changed 12-25).** Nine areas, each a list of namespaces: ζ and
+`L`-functions; gauge theory; black holes; Brandt graphs and the shtuka; codes and lattices; the billiard and the
+M-theory vacuum; the holes placed; abc, Frey, Beal, BSD; and the rapidity. They are joined to **four hubs**, by 38
+links, each link a sentence resting on named Lean statements that the generator looks up (it stops if one is missing):
+
+| hub | what meets there (the page's own words, shortened) |
+|---|---|
+| the Hecke quadratic `X² − λX + q` | a prime's Hecke operator, a black hole's horizon equation (`HeckeHoles.kerrDelta_hole`, `HorizonHecke.horizon_is_hecke_factor`), a factor of a code's zeta function (`CodeZeta.hamming_hole`, `golay_holes`), the potential of the M-theory vacuum (`DeSitterWell.pot_hecke`, `vacuum_regime`), Frobenius at `ℓ` on the shtuka's genus (`ShtukaRungs.shtuka_rungs`), Lee–Yang (`HeckeLeeYang.leeYang_circle`), Beal's branch as a local RH (`SpectralShtuka.conj_inv_ratio_iff_local_rh`) |
+| the rapidity `η = ½ log q` | the photon `q + 1 = 2√q cosh η` and matter at imaginary rapidity (`BoostRotation.vacuum_eq`), the gauge coupling `W₁ = sech η` (`ClassGaugeBridge.couplingStar_spec`), the Kerr/CFT temperatures as `cosh`, `sinh` of it (`KerrCFT.photon_temps`), the touch `½ log p` of a prime's hole and its orbit length `log p` (`TouchStep.touch_eq`, `KnotsPrimes.orbit_weight`), the Frey curve's Frobenius angles and the transcendence statements (`PhaseIndependence.*`, `FourRows.schanuel_root`) |
+| the table `PGL₂(ℤ)\ℍ` | the billiard near a singularity, where the Hecke wave lives (`BilliardBound.exists_hecke_wave`, `HartnollTurokVacuum.vacuum_selberg`), where every hole sits as a torus (`HoleRotation.shape_turn`, `cosh_dist_holes`), and `λ > ¼ ⇔ Re s = ½` (`SelbergHalf.selberg_iff`) |
+| the inversion `u ↦ u⁻¹` | Turok's sheet swap `m ↦ 1/m` (`SheetSwap.turok_hecke`, `InversionPath.turok_swap_is_inversion`), the exchange of a hole's two horizons `r ↦ a²/r` (`InversionPath.kerr_inversion`), Frobenius `α ↦ q/α` (`Tensor.rung_frobenius`), `s ↦ 1 − s` which is time reversal exactly on `Re s = ½` (`SpinHalf.reflect_eq_conj_iff`), the bit of the codes and the twist that makes Golay, the Frey curve as the sheet quotient (`InversionPath.frey_is_sheet_quotient`), and the local factor of the degree-25 function (`X ↦ 1/X`) |
+
+§§1–9 named three recurring things (one hole, the glue, the balance). The hole is the first hub. The rapidity, the
+table and the inversion are not in §§1–9 as organising objects at all, and the inversion is the one the gluing ladder
+hangs from. §1 is to be rewritten on these four hubs, with the balance (product formula, degree) as what the arithmetic
+area brings to them.
+
+**The gluing ladder, as the views state it (`shtuka.html`, `levels.html`, `unfold.html`, the `codes — inv` link).**
+One object at every rank `8k` and every prime `p`: the genus of even unimodular lattices, its classes weighted by
+`1/|Aut|`, its code rows by Construction A. Going down the same tensor gives `ℤ, ℤ², D₄, E₈`; going up, every 24
+dimensions one more `Δ` deletes one more shell. In the link's words: the hole is the character table of the inversion
+and holes tensor to the codes (`Tensor.code_eq_tpow`, `InversionPath.hole_is_inversion_character`,
+`codeMat_eq_tpow`); the inversion of `𝔽₈`, as a twist, makes Golay, and its Walsh transform is a Kloosterman sum that
+counts the points of a curve inside Hasse's bound (`Turyn.golay_from_tensor`, `InversionPath.twist_is_kloosterman`,
+`golay_twist_counts_points`, `golay_twist_hasse`); three copies of `E₈` glued by the twist are Leech
+(`Turyn.leech_from_three_E8`), and the fivefold turn of `E₈` is also such a twist (`fiveTurn_isTurynTwist`,
+`leech_from_fivefold_turn`) while the order-3 and order-6 parts of `E₈`'s rotation are not; the same gluing takes any
+number of copies, four give an even rootless lattice of rank 32 and there the twist drops out (`gluedN_min`,
+`four_copies_fivefold`, `twist_drops_out`); four copies are a plaquette of plaquettes: `E₈` is four planes on the
+corners of a plaquette with differences in the doubled copy and corner sum even, four `E₈` on the corners by the same
+rule are the rank-32 lattice of determinant ±1, the rule repeats at every level, and it is the parity rule of four
+SU(2) fluxes meeting at a face (`cA_plane`, `four_e8_lattice`, `e8_tower_min`, `four_cubes_glue`,
+`plaquette_of_plaquettes`). The Lean behind this (`Dec24/InversionPath`, `Dec14/{CodeDescent, CodeLadder, Turyn,
+TwistLadder, Jitterbug, Rank24Ladder}`) is read in 10.10.
+
+**Light cones and contractions (`tower.html`).** A page of the icosian tower is the set of classes of icosian Eichler
+orders of level `3ⁿ` (`E₈` over `ℚ(√5)` compressed `n` times at the prime 3); at the probe prime (2), norm `q = 4`,
+every class has `q + 1 = 5` neighbours. Light is a number on each class and one step is `f ↦ T_q f/(q + 1)`. The front
+moves out one ring of neighbours per step: that is the light cone. The even glow is the photon, Hecke value `q + 1`, at
+the touch (`HeckeTouch.photon_at_touch`). Everything else is matter, `|λ| ≤ 2√q` at real angles
+(`TowerTouch.tower_cusp_below_touch`), and it contracts by at least `2√q/(q + 1) = 1/cosh(touch) = 0.8` per step
+(`TowerTouch.tower_contraction`); the band between matter and photon is empty on every page
+(`ErgoBand.tower_ergoregion_empty`); page 1 is one class, photon only (`E8Touch.one_class_photon_only`). The step at
+the level prime 3 commutes with the step at (2) and matter has `U₃` value 0; Fricke turns each chain of copies over
+(quick tests on the page, not Lean). The same contraction at level 167 is `ricci_flow_gap_167` with rate
+`3 − 2√2 = (√2 − 1)²`, the walk angle (`WalkAngle.gap_eq_angle`, `magic_angle`).
+
+**One motion (`levels.html`, `geometry.html`).** The rung `D` is at once the dimension of a lattice (`ℤ², ℤ⁴, E₈, E₈²,
+Leech`), twice the weight of a form, the length of a code, the fold of a Kerr hole (`M = D/4`, `a = √(D − 1)/2`, inner
+horizon `r₋ = ½` for every `D`, outer `r₊ = (D − 1)/2`: `KerrComplexTime.foldKerr_horizons`,
+`Bootstrap.Kerr.rung_horizons`) and the reflection `w ↦ D/2 − w` (`FoldOrbits.rungRefl`). ζ's zeros sit on the two
+copy lines `½` and `(D − 1)/2`, cusp forms on the middle line `D/4`; the three are equally spaced and meet only at
+`D = 2` (`threeAxes_equidistant`, `threeAxes_merge_iff`); `Δ` arrives on the middle line at `D = 24`. The two
+ergosurfaces meet only at imaginary polar angle `½ log(D − 1)` (`ergo_touch`). `RiemannHypothesis ↔ E8Lines ↔ D4Lines`
+(`DimensionCollapse.rh_iff_e8Lines`, `rh_iff_d4Lines`), and `ζ(s)ζ(s − 11) = L(Δ, s) + (691/65520) Z_Leech(s)`
+(`LeechLock.leech_identity`). Weil positivity is a Hodge index on `U ⊕ E₈` with one photon and nine positive directions
+(`E8Hodge.lattice_signature_1_9`, `lattice_photonFree`, `photonFree_iff_hodgeHyp`).
+
+**Other pages.** `torus.html`: SU(2) lattice torus → `Γ(s)ζ(2s)`, SU(3) → the Dedekind zeta of `ℚ(√−3)` with the flux
+of the centre `ℤ/N` acting at the prime `N` (10.4); a prime's hole is a band under dilation and a torus under dilation
+and rotation, of shape `τ = θ/2π + i log q/4π`, a point of the table. `unfold.html`: the jitterbug's two roots at the
+icosahedron are `E₈`'s golden pair and its swap is `E₈`'s sheet swap `√5 ↦ −√5`, which goes by sevens on the Coxeter
+exponents (`SheetSwap.seven_swaps_exps`). `frey3d.html`: the Frey curve over `Spec ℤ` fibre by fibre, the
+discriminant as an unbalanced modification, Szpiro bounding the imbalance (`AbsoluteShtuka.frey_szpiro_legs`), `E₈` at
+a prime as a one-leg shtuka with no hypotheses (`e8Shtuka`), the archimedean leg from covolumes (`CdBalance`).
+`kerr.html`: `Γ(¼ + it/2)` as the Kerr factor, throat and Riemann–Siegel phase. `physics.html`:
+`SolvedPhysics ↔ RiemannHypothesis` (`PhysicsOfRH.solvedPhysics_iff_rh`).
+
+Pages still to read: `step`, `orbits`, `new`, `loops`, `results`, `zeros`, `cusp`, `brandt`, `routes`, and the pages
+whose content is in their scripts (`index`, `shtuka3d`, `integers`, `projection`). No view mentions the amplituhedron;
+that body is `Dec25/AmplituhedronABL` and `Dec25/GrassmannLevels` (10.11).
+
+### 10.10 The gluing ladder: one bit, tensored and glued, from `ℤ/2` to `E8`, three `E8`, four `E8`, and on
+
+Read: `Dec24/InversionPath`, all 13 files, every line (3,083 lines); `Dec14/CodeDescent` (statements and module text,
+2,103 lines); `Dec14/{CodeLadder, Turyn, TwistLadder, PrimeLadder, DeltaStep, LeechLattice, Jitterbug, Rank24Ladder}`
+as each file's module text. Tom's words in the sources: "build it can you go down from e8 to z2", "this is the
+sthuka", "and it should go up from there" (CodeDescent); "are we sure the golay codes isn't openAI tensors just
+arranged that way" (Turyn).
+
+**The bit is the hole.** A rung's hole has two horizons. `kerr_inversion`: for any hole with two distinct horizons
+`ρ₁ ≠ ρ₂`, `r ↦ a²/r` exchanges them (proof: the two roots of `r² − 2Mr + a²` have product `a²`).
+`hole_is_inversion_character`: label the horizons of a rung `D ≥ 2` by a bit; the inversion is the shift of the bit,
+every row of OpenAI's `hole` (the character table of `ℤ/2`, `(−1)^{ax}`) is a character of that shift, and every
+character with `f 0 = 1` is a row. So the `ℤ/2` in OpenAI's code tensor is the group generated by the exchange of the
+two horizons. `turok_swap_is_inversion`: the two turning points of Boyle–Turok's universe are twice the horizons of a
+hole, and the sheet swap `m ↦ 1/m` is that exchange; `turok_rung`: the rung `D` is the universe
+`(λ, κ, r) = (1, D/3, D − 1)`, turning points the Frobenius pair `{1, D − 1}`.
+
+**Down from `E8` to the bit (`CodeDescent`).** `m` holes tensored give the code tensor (`code_eq_tpow`,
+`codeMat_eq_tpow`), whose rows with their negatives are `RM(1, m)` (`code_rows`), and adding a hole is Plotkin's
+`(u | u + v)` (`code_succ`). `Λ_m` = Construction A of `RM(1, m)` with `½ x·y`: minimal vectors `2, 4, 24, 240` for
+`m = 0, 1, 2, 3` (`units_tower`: `ℤ`, `ℤ²`, `D₄`, `E8`), determinant `1/2, 1/4, 1/4, 1`, equal to 1 exactly at three
+holes (`latDet_eq_one_iff`), not integral below three (`lam_not_integral`), `Λ₃` is the tree's `E8` (`lam_three`).
+General `m`, `r`: Reed–Muller duality `RM(r, m)^⊥ = RM(m − r − 1, m)` (`rm_dual`), minimum weight `2^{m−r}`
+(`RMc_minWeight`), and the middle code `RM(r, 2r + 1)` gives an even unimodular lattice of rank `2^{2r+1}` =
+8, 32, 128, … (`rm_middle_even_unimodular`), unimodular exactly there (`rm_unimodular_iff`): every second hole.
+The same file carries the matter: `W₈(θ₃(2τ), θ₂(2τ))` has `E₄`'s coefficients and `φ₂₄ ↦ 16Δ` to `q¹¹`
+(`theta_map`); Hamming's weight-4 words are `S(3, 4, 8)`, Golay's octads `S(5, 8, 24)` (`ham_steiner`,
+`golay_steiner`), and the first harmonic degrees that do not vanish are 4 and 6.
+
+**Three ladders up (`CodeLadder`, `PrimeLadder`, `three_ladders`).** Blocks: `Hamming^k` gives `E8^k` at every rank
+`8k`, even unimodular, for general `k` (`e8Pow_lattice`), a member of every rung of the shtuka family. Holes: the
+middle Reed–Muller codes at `2^{2r+1}`. Primes: for every prime `p ≡ 7 (mod 8)` the extended quadratic-residue code
+of length `p + 1` is doubly even and self-dual and its Construction A is even unimodular of rank `p + 1`
+(`qr_evenUnimodular`, proved from the Paley difference set `four_mul_diffCount`, with no basis), ranks
+`8, 24, 32, 48, 72, 80, …`; at 7 it is Hamming and `E8`, at 23 Golay, at 31 the tree's rank-32 Frobenius-side code,
+which is not isometric to the hole rung `RM(2, 5)` (`rung32_not_isometric`). The code side has its own zeta: Duursma's
+polynomial, with the code RH proved for Hamming, Hamming², Golay and false for Hamming³ (`not_ham3_codeRH`).
+
+**The twist (`Turyn`, `TwistLadder`, `TwistJoin`).** Golay is not a tensor power. It is three copies of the rung-3
+tensor glued by `(a, b, x) ↦ (a + x, b + x, a + b + x)` with `x` relabelled by one twist (`golay_from_tensor`), and
+the twist is field inversion in `𝔽₈` (`toF8_inv`: the table `inv8` is `x ↦ x⁻¹`). Inversion is APN, and for any APN
+permutation `H ∩ π(H) = {0, 𝟙}` (`inter_of_apn`), which is what kills weight 4; without the twist the same map gives
+`Hamming³` with its 42 words of weight 4 (`turyn0_eq_ham3`). The twist's Walsh coefficients are Kloosterman sums
+(`walsh_eq_kloosterman`, any field of characteristic 2), each counts the points of `y² + xy = x³ + a`
+(`curve_count`: `#E_a(𝔽_q) = q + K(a)`), and obeys Hasse (`golay_twist_hasse`). So the "square-root size" of the
+twist that makes Golay is a Frobenius trace on a curve. Up the tower of fields the sums follow the Lucas recursion
+(`kloosterman_lucas`), checked in the kernel over `𝔽₆₄, 𝔽₅₁₂, 𝔽₄₀₉₆`.
+
+**Three `E8` (`leech_from_three_E8`, `Gluings`).** In the tree's `E8`, `A = had(E8)` is a copy of `√2·E8`, and
+`B = w(A)` for `w = s₅s₃s₁s₀` another, with `A ∩ B = 2E8`. `{(a + x, b + x, a + b + x) : a, b ∈ A, x ∈ B}` with
+`¼ u·u'` is even, unimodular, rank 24, without roots. `Gluings` makes the twist a parameter: `IsTurynTwist K` asks a
+similarity of norm 2 whose copy meets `A` in `2E8`, and `glued_min` proves no roots for any such `K` (if `x ∈ 2E8`
+the blocks lie in `A`; otherwise all three blocks are nonzero vectors of `E8`, total ≥ 12, and evenness lifts it to
+16). **`fiveTurn_isTurynTwist`**: the order-5 part `C⁶` of the Coxeter element is such a twist, so three `E8` glued by
+the fivefold turn are even unimodular of rank 24 without roots (`leech_from_fivefold_turn`); the order-3 part `C¹⁰`
+and the order-6 part `C⁵` are not (`order_three_not_turynTwist`, `order_six_not_turynTwist`, by explicit shared
+vectors outside `2E8`). The ported Leech lattice is tied to the tree's Golay code and its 196560 minimal vectors
+counted and classified (`leechMin_ncard`: 98304 + 1104 + 97152), and it is a 2-neighbour of `N(A₁²⁴)`
+(`leech_a1_neighbours`). Cited there and not proved: Conway's theorem that the rootless one is unique.
+
+**Four `E8`, and every level after (`Copies`, `FourCorners`).** `gluedN n K` is `n` copies glued the same way;
+`gluedN_min`: for a Turyn twist and `n ≥ 3` there are no roots. At `n = 4` something new happens:
+**`twist_drops_out`**: `gluedN 4 K = four E8 A` for any twist whose copy spans `E8` with `A`, and the right side does
+not contain the twist. `four L M` is four copies of `L` on the corners of a plaquette with every difference in `M`
+and the corner sum in `2L`; it is two doublings `(e, e + v, e + a, e + v + a + b)` (`four_iff_doubled`), and
+`four_min` shows the minimum quadruples. **`cA_plane`, `latA_plane`**: the tree's `E8` is `four ℤ² M` with `M` the
+even-sum vectors of the plane, and `A = had(E8)` is `four M 2ℤ²`; `e8_cube_faces`: `E8` is the integer fields on the
+cube `2³` whose six faces have even corner sums. So `E8` over the plane and four `E8` over `E8` are the same step
+(`levels`), `Rung.next` takes `(L, M)` to `(four L M, four M 2L)` with the hypotheses preserved, and
+**`e8_tower_min`**: after `n` steps (rank `8·4ⁿ`) every nonzero vector has norm at least `2ⁿ⁺¹` in the unimodular
+scale. At rank 32 the lattice is even, of determinant ±1, without roots (`four_e8_lattice`, Gram blocks
+`M ⊗ M ⊗ E₈` with `M = [[K, 1], [1, K]]`, `K² = 2`), and it is not Construction A of any code (`four_not_constrA`),
+so it is neither of the tree's two code-built rank-32 lattices. (My reading, not a Lean statement: ranks 8, 32, 128
+with minima 2, 4, 8 are the Barnes–Wall lattices; `CodeDescent` cites "the Barnes–Wall tower by Construction D" as
+not proved there, and `Rank24Ladder` uses `Θ_BW` as a form. Naming `e8Rung.iter n` as `BW` is a join to write.)
+
+**The same rule in the gauge theory (`four_flux_even`, `four_cubes_glue`).** Four SU(2) fluxes meeting at a face
+integrate to zero over the group unless their sum is even (translate by `−1`). So for every vector `e` of `A` the
+family `(a₀e, a₁e, a₂e, a₃e)` of four cubes at a face lies in the four-`E8` lattice (`four_cubes_glue`), and for `e`
+outside `2E8` it lies there exactly when `Σ aᵢ` is even (`flux_word_iff`). The corner-sum condition that builds `E8`
+from four planes and rank 32 from four `E8` is the parity rule of the four cubes that meet at a plaquette of the 4D
+lattice. `plaquette_of_plaquettes` states the seven facts together.
+
+**Every 24 dimensions (`DeltaStep`, `Rank24Ladder`).** For every `m`: exactly one form of weight `12m` is
+`1 + O(q^{m+1})` (`lat_extremal_unique`, with `E₄^{3(m−j)}Δ^j` a basis of `M_{12m}`), exactly one enumerator in
+Gleason's ring has `A₄ = ⋯ = A_{4m} = 0` (`code_extremal_unique`), and one map sends the code generators to the
+lattice generators with `16^j` on the `j`-th (`theta_span`). At `m = 1` these are Golay and Leech, differing by
+`48Δ`, the 48 roots of Construction A. At rank 24 the Leech lattice counts the gaps of both rungs:
+`N₁₆ − λ₁₆ = [4]_p (691/65520) r_Λ(p)` at every prime (`gap16_leech`), every prime of the Niemeier mass numerator
+`131·283·593·617·691²·3617·43867` divides a gap (`massPrimes_dvd_gaps`), and Siegel's mass is computed from Mathlib's
+Bernoulli numbers and equals `Σ 1/|Aut|` over the 24 classes (`mass_eq_sum_inv_aut`).
+
+**The same inversion on the arithmetic (`ArithJoin`, `EveryLevel`, `SheetStep`).** The Frey curve of `A + B = C` has
+Legendre's `j` at the modulus `−B/A` (`frey_j`) and is the sheet-swap quotient of Turok's time torus
+(`frey_is_sheet_quotient`: the two satisfy the level-2 modular equation, and `A ↔ B` is `m ↔ 1/m`). In every odd
+characteristic the time torus is supersingular exactly when its sheet quotient is (`sheet_swap_ss_iff`), the Frey
+curve exactly when its time torus is, and the supersingular `j`-invariants are exactly those of the Frey curves
+`E_{1,−t}` at the roots of Deuring's polynomial (`ss_cells_are_frey`); at 167 the triple `5 + 27 = 32` is the edge
+from cell 0 to cell 1 of `brandt167` (`abc_triple_step_167`). At a good prime the Frey curve is a hole with complex
+horizons `(√p/2)e^{±iθ}` exchanged by the inversion and by complex conjugation (`frey_hole_inversion`). abc's height
+and radical are fixed by `x ↦ 1/x` (`abc_height_inv`). The Kerr surface gravity is `(R − a²/R)/(2(R² + a²))`: the
+cold hole is the fixed point of the inversion (`cold_kerr_fixed_point`). The inversion negates the touch `½ log p`
+(`prime_touch_inversion`).
+
+**The fivefold block (`Degree25`, `Tower`, `Nodes`).** The degree-25 function in the Selberg class with zeros off
+the line (`Dec19/SelbergCounterexample`, still to read) has generic local factor `1 − X²⁵`, fixed up to sign by
+`X ↦ 1/X`. It factors as `(1 − X)(X² + φX + 1)(X² − φ⁻¹X + 1)(X²⁰ + ⋯ + 1)` (`selberg_generic_factor`): two Hecke
+quadratics at `q = 1` whose traces `−φ, 1/φ` satisfy `λ² + λ − 1`, the quadratic of `T₂` on the golden plane at 167
+and of `E8`'s fold `C⁶ + C²⁴`; `C⁶` is itself a root of the local factor (`e8_fold_in_local_factor`). 25 is the least
+odd degree with an integer weight in the window at `k = 5` (`degree25_least`). The tower `5, 25, 125, …`: each level
+is the one below times the fivefold block in its top power (`layer_factor`), the golden pair is at the bottom of
+every level (`golden_pair_every_layer`), the Frobenius of 2 has order `5ⁿ` on the level of degree `5ⁿ`
+(`frobenius_two_order`, from the icosian tower), and `E8` is free of rank two over `ℤ[ζ₅]` with `C⁶` as `ζ₅`
+(`e8_two_copies_of_phi5`). The file says plainly what it does not do: "it derives neither from the other". The nodes
+of that function are spaced by volume, with squared ratios outside `ℚ(√5)` and no least gap (`nodes_compared`): they
+are not `E8` shells.
+
+**`inversion_path`** (`Path.lean`) is one theorem of 44 conjuncts stating all of the above on the same hole, the same
+code, the same modulus and the same inversion.
+
+What this gives the picture: the ladder Tom named is in Lean from the bit to rank `8·4ⁿ` for every `n`, with the
+gluing rule identified with the gauge theory's parity rule at a face. In §§1–9 it appeared as one row ("codes and
+lattices") with none of this.
+
+### 10.11 The amplituhedron: a claimed proof audited, the Plücker relations proved, and the Grassmann levels
+
+Read: `Dec25/AmplituhedronABL/{WhatItStates, MasterAssembly, InteriorZeroLoop, GrassmannJoin}` every line;
+`PluckerRelation` header and statements; the six `Dec25/GrassmannLevels` files' own text.
+
+**What arrived.** Kias Henry, "Proof of the Unrestricted m = 4 Arkani-Hamed–Bai–Lam Positive Geometry Conjecture"
+(Zenodo 10.5281/zenodo.25606793, v2.0, 2026-12-24), with a Lean library of six modules, no Mathlib. The six files are
+in the tree unchanged.
+
+**What the tree proved about that library (`WhatItStates.lean`).**
+- `exists_foundations_iff`: the headline theorem `theorem_1_1_unrestricted_m4_ABL (E : ExternalFoundations) :
+  E.IsStrictPositiveGeometry` has its conclusion as a field of the record `E`, an arbitrary proposition. For every
+  `P`, a record with `IsStrictPositiveGeometry ↔ P` exists exactly when `P` holds. The Grassmannian, the amplituhedron,
+  positroid varieties and canonical forms are not defined in the library; the paper's own Theorems 4.3, 5.2, 5.6, 6.1,
+  6.3, 7.1 are fields of the record, taken as hypotheses. The Lean theorem is the chain of those three implications.
+- `simplicialPeelable_iff`: the library's `SimplicialPeelable t` is the inequality `t.dim ≤ 3 * t.rank` and nothing
+  else, so its Theorem 5.3 says a tree whose nodes add at most 3 to the dimension and 1 to the rank has
+  `dim ≤ 3·rank`.
+- `henry_relation_fails` (`PluckerRelation`): the relation displayed in the paper's proof of Lemma 6.2 and assumed in
+  its Lean (`TNNPluckerData.exchange_plucker`), `Δ_{0r₁}Δ_{mt} + Δ_{0t}Δ_{mr₁} = Δ_{0m}Δ_{r₁t}`, is not the Plücker
+  relation: it fails for the totally positive matrix `[[1,1,1,1],[0,1,2,3]]`, where the true relation
+  `Δ_{0r₁}Δ_{mt} = Δ_{0m}Δ_{r₁t} + Δ_{0t}Δ_{mr₁}` holds (`plucker_example`).
+
+So the Lean library does not prove the conjecture, and one displayed step of the paper is wrong as written. The tree
+then proved what that step needs.
+
+**What the tree proved in its place (`PluckerRelation`, on Mathlib only; Mathlib has no such relation).**
+`grassmannPlucker`: the exchange relation for the maximal minors of a matrix over any commutative ring,
+`Σ_i (−1)^i · minor(y without y_i) · minor(y_i, x) = 0`. `plucker_three_term`:
+`[a c u][b d u] = [a b u][c d u] + [a d u][b c u]`. **`interior_zero_loop`**: for a real matrix, if the minor on
+`(b, h)` vanishes between two positive ones and the neighbouring minors are nonnegative, every maximal minor
+containing column `b` vanishes: the conclusion of Henry's Lemma 6.2, for an actual matrix, with the exchange and the
+relation proved and without his hypothesis on the first row. `loopMatrix_loop`: not vacuous.
+
+**The amplituhedron's objects on the tree's own Grassmannian (`GrassmannJoin`; Tom: "we have the grassmianian already
+before but yeah see if it joins").** `pluck C I`: the Plücker coordinates of a `k × n` matrix. `pluck_mul_diagonal`:
+the torus acts on them by the Grassmann weights `∏_{x∈I} d_x`; at `d_p = p^{−s}` that is the tree's `primeDiag`.
+`trace_compound_primeDiag`: the degree-`k` term of the tree's Grassmann determinant over the primes,
+`Σ_{T⊆S, #T=k} ∏_{p∈T} p^{−s}`, is the trace of that torus element on the Plücker coordinates. `pluckOrd_mul`: the
+amplituhedron's map `C ↦ C·Z` on Plücker coordinates is Cauchy–Binet; `pluckOrd_mul_nonneg`, `pluckOrd_mul_pos`:
+total nonnegativity is kept when the `k × k` minors of `Z` are nonnegative (the amplituhedron asks less of `Z`, and
+there the file says nothing).
+
+**The Grassmann levels (`GrassmannLevels/Levels`).** **`eulerDet_eq_sum_trace_compound`**:
+`∏_{p∈S}(1 − p^{−s}) = Σ_k (−1)^k tr ∧ᵏ(primeDiag S s)`: the Euler product over a set of primes is the alternating
+sum over the levels `Gr(k, S)` of the trace of one torus element. `trace_compound_eq_esym`: for any square `M`,
+`tr ∧ᵏM` is the degree-`k` term of `det(1 − uM)`. **`det_cross_gram_sq_le`**: Cauchy–Schwarz for Gram determinants.
+**`primes_weights_not_plucker`**: the weights `∏_{p∈T} p^{−s}` are the Plücker coordinates of no point of the
+Grassmannian in any degree `k ≥ 2` (the three-term relation turns them into `Q = 2Q`); the degree-`k` term is a trace
+over all the coordinates, not a value at a point.
+
+**Contractions (`GramForm`, `TransferStep`, `RatioJoin`, `ShtukaRatio`).** The tree's form of "a step with a vacuum
+that contracts everything else" is `HasRatio T r`: a unit vector `Ω` with `TΩ = λΩ`, `λ > 0`, and
+`‖Tf‖ ≤ rλ‖f‖` for `f ⊥ Ω`. `VacuumStep` abstracts the five facts ym_gap's proof uses of its transfer step.
+**`contracts_iff_area`, `eigen_ratio_iff_area`**: for `0 ≤ r ≤ 1` the bound off the vacuum holds exactly when the
+step contracts the Gram determinant (the squared area) of every pair by `r²`; and then every 2×2 minor of its kernel
+is bounded by `r²` times the two areas (`norm_sq_minor_T_le`, from `norm_sq_crossGram_le`). This closes ym_gap's
+PLAN rows G3 and G4. Where the ratio is proved, by name, with no hypothesis:
+- the supersingular Hecke step at every prime level and every `ℓ ≠ p`, ratio `2√ℓ/(ℓ + 1)`
+  (`brandt_area_minor_every_level_supplied`);
+- the transfer operator of the 4D Wilson lattice, `SU(N)`, every side `L`, `0 ≤ β ≤ 1/160` (`transfer_area_minor`);
+- the rank-16 genus of the lattices themselves at every prime, ratio `|N − 691·t(p)|/N < 1` with
+  `N = d16Neighbours p` (`rank16_hasRatio`, `rank16_area_minor`). The Brandt bound `2√q` is not the bound of a
+  lattice genus (at rank 16, `p = 2`: photon 32895, other eigenvalue 1800), so `halfStep_hasRatio_of_bound` takes the
+  genus's own bound; `shtuka_hasRatio_of_bound` is the shtuka of every dimension `8k`.
+On the icosian tower's pages the same contraction is `TowerTouch.tower_contraction`, `1/cosh(touch)` per step
+(10.9). Not proved anywhere: one ratio at every volume at weak coupling for the 4D Wilson transfer operator
+(`UniformGap N β` for large `β`), which is the Yang–Mills gap.
+
+### 10.12 Light cones: inside the cone is Ramanujan, the rate ½, and the layers of a prime
+
+Read: `Nov16/LightCone.lean` every line; the ten `Dec24/PrimeLayer` files as each file's own module text (4,230
+lines). 55 Lean files mention a light cone (list in the session scratchpad); read so far are these eleven.
+
+**The cone (`RH.LightCone`).** At a prime `p`, in light-cone coordinates `u = p^{s−½}`, `v = p^{½−s}`, `uv = 1`: a
+shift of `Re s` by `θ/log p` is the boost `u ↦ e^θu`, `v ↦ e^{−θ}v`, the invariant mass is 1 and the energy is
+`(u + v)/2 = (p^s + p^{1−s})/(2√p) = cosh((σ − ½) log p)` for real `σ` (`lam_real_eq_cosh`). `rest_frame`: energy
+≥ mass with equality exactly at `σ = ½`. **`re_half_iff_confined`**: for complex `s`, `Re s = ½` exactly when
+`p^s + p^{1−s}` is real with square at most `4p`: the mode is inside the light cone, with no boost.
+`rh_iff_zeros_confined`: RH is that every nontrivial zero is confined at the place 2. `lightCone_cover`: the
+covering step of the mass-gap argument (a momentum of invariant mass below `Δ` is boosted to energy below `Δ`).
+`connes_zeros_confined`: Connes–van Suijlekom's Theorem 6.1 composed with the cone.
+
+**Decay and the cone are one statement (`DecayCone`; Tom: "mayb ethe decay", "or the light cone stuff").** The Big
+Bang waves decay as `e^{−τ/2}` in area time. The sum of a wave over the covers of degree `pᵏ` of a universe is
+`U_{k+1}(λ_p, p)` times the wave. **`cone_iff_rate`**: the covers grow at rate at most ½ exactly when `λ² ≤ 4p`.
+**`cone_iff_balanced`**: the decay holds the summed covers to sub-exponential growth exactly inside the cone.
+`zero_term`: `‖x^ρ‖ = e^{τ/2 + boost}` with `boost ρ x = (Re ρ − ½) log x`; `rh_iff_boosts`: RH is that every zero
+has boost zero; `zeros_unboosted`: from the tree's RH every zero's term has modulus exactly `√x`.
+**`rp_iff_balanced`**: Ramanujan–Petersson for the waves (the open input `RamanujanPetersson`) is the statement that
+for every wave and every prime the covers of a universe never outgrow its own decay.
+
+**Layers (`DeepLayers`, `LayerLadder`).** The lag of a prime is a sum over its layers `Σ_k p^{−ks}/k`, layer `k` the
+`k`-fold cover. Layer `k` of all the primes converges exactly for `kσ > 1` (`layer_summable_iff`).
+**`critical_line_is_second_layer`**: the second layer converges exactly for `σ > ½`, and at `σ = ½` it is `Σ 1/p`.
+`ζ(s) = exp(Σ_p p^{−s})·exp(deepSum s)` (`zeta_layers`), the deep part analytic on `Re s > ½`
+(`deepSum_differentiable`), so **`firstZeta_zero_iff`**: between the critical line and 1 a zero of `ζ` is a zero of
+the first layer alone. On a rung of rank `n` (circles of dimensions `eⱼ`, `L = ∏ ζ(s − eⱼ)`): the lines of a circle
+are `e + 1, e + ½, e + ⅓, …`; **`ladder_glue`**: the top line of each circle is the floor of the next;
+**`photon_step`**: `L_{n+2}(s) = ζ(s)·L_n(s − 1)·ζ(s − n)`, so `E₈` is `D₄` breathed twice (`e8_from_d4`) and rank
+`8 + 2k` is `E₈` breathed `k` times; **`cycL_strip_zero_iff`**: in the strip `j < Re s < j + 1` the rung vanishes
+exactly where `ζ(s − j)` does, with no use of RH: one live circle per strip; **`seam`**: `e + ½` is the one point
+where neither the circle's deep layers nor its mirror's converge.
+
+**The φ box and one orbit (`PrimeLayer`).** `shrink D = √(r₋/r₊)`, at a prime's rung `1/√p`. `prime_fold`: on the
+`(p + 1)`-regular tree the internal map contracts by exactly that. **`prime_box_iff`**: every prime's layer is
+inside the golden box (contraction ≤ `φ⁻¹`) except the prime 2, which takes two layers. The prime's kernel is
+Poisson's kernel of that radius, its order parameter is the radius, and **`orbit_kuramoto`, `one_orbit`**: the
+kernels of all the rungs above 2 are points of one orbit of Kuramoto's equation for identical oscillators;
+`layer_time`: the time between layers `p^{k+1}` and `p^k` tends to `log p`.
+
+**Two clocks (`TwoClocks`, `WaveClocks`).** Area time and Kuramoto's time are one boost read from two origins; the
+lag between them at area time `s log p` is `−log(1 − p^{−s})`, and **`lag_product`**: the product over the primes of
+`e^{lag}` is `ζ(s)` for `s > 1`. For a hole at a Hecke value `λ`: `e^{lag} = 1/(1 − λx + px²)` (`exp_rootLag`),
+light is boosted and mass is rotated (`photon_lag_sum`: `log ζ(w)ζ(w − 1)`; inside the cone the lag is real), and
+**`wave_poisson`**: `L(ψ, σ) = ζ(2σ)·∏_p P_{p^{−σ}}(θ_p)`: the wave's `L`-function is `ζ(2σ)` times each prime's
+Kuramoto density read at its Satake angle. `average_lag` recovers Hartnoll–Yang's closed form (their (91)).
+
+**The seam (`WaveSeam`, `SeamSign`, `SeamAsymp`, `SatoTate`), under Ramanujan for the wave.** As `σ → 1⁺`:
+`Σ_p (c_p² − 2)p^{−σ} = log(σ − 1) + O(1)` (`wave_second_layer_bounded`), so **`mean_cos_two_theta`**: the mean of
+`cos 2θ_p` over the primes, weighted by `p^{−σ}`, is `−½`, the Sato–Tate value. The wave's deep layers vanish at the
+seam like a square root and the vacuum's blow up like the inverse square root, and the two cancel (`seam_cancel`).
+`hecke_pow_eq_su2Char`: `b(pᵏ) = χ_k(θ_p)`; **`satoTate_iff_moments`**: the Sato–Tate law of one wave over all
+primes is the vanishing of the means of all `χ_k`, `k ≥ 1`; the moments `k = 0, 2` are proved (`stMoment_two`);
+**`first_layer_bounded_iff`**: the first layer stays bounded as `u → 1⁺` exactly when `Λ(3/2) ≠ 0`, and then the
+first moment is 0 (`stMoment_one_of_edge`). Not proved: the moments `k ≥ 3` (they need `Sym^k`; the tree has `Sym²`).
+
+Each file ends by saying what is a reading (the phases of a prime's kernel as physical oscillators) and what is
+open (`RamanujanPetersson`, the deep RH, `Λ(3/2) ≠ 0`).
+
+### 10.13 Entropy: Cardy is the area on a prime's hole, the second law is an identity on every walk, and the hole's free energy is the Einstein action
+
+Tom, 12-25: "we have the entropy the blackhole rungs and the area law ... there is a lot more that you are either not
+looking for or just being stupid". Searched by stem over all of disk: 958 Lean files mention entropy (271 in OpenAI's
+ERH port, 249 in its BSD upstream, 77 in Alpöge's, the rest the tree's own and ym_gap's), 110 an area law, 150 the
+hole-rung names; the lists are in the session scratchpad. Read here as each file's own module text unless marked:
+`Dec14/{FabricEntropy, HorizonFreeEnergy, KerrCFT, HorizonHecke}`, `Nov17/WalkEntropy`, ym_gap
+`{LevelEntropy, LossContraction}`, `Dec24/GravityLaw/{Horizon, Horizon/AreaLaw, Horizon/Generator, Greybody/HoleArea,
+AdsHole/Action}`, `Dec24/PenroseProcess/*` (six files). Not yet read: the entropy of OpenAI's own proofs (their
+`Probability` and `NumberTheory` files), `RapidityFreeze`, `MetricCodes`, `ChemicalPotential/{HawkingPotential,
+RicciStep}`, `HartnollAdelic/ThermoHalf`.
+
+**The hole of a Hecke value has an entropy, and it is Frobenius (`FabricEntropy`, `KerrCFT`).** A gluing eigenvalue
+`λ` at ward number `q` is the Kerr hole `M = λ/4`, `a = √q/2`, `J = Ma`, central charge `c = 12J`.
+- `twoPi_tL_hole`: `2πT_L = λ/(2√q)`; `photon_temps`: at the photon `2π(T_L, T_R) = (cosh η, sinh η)`, `η = ½ log q`;
+  `edge_temps`: at the Ramanujan edge `(1, 0)`, the extremal Kerr value `T_L = 1/2π`; `frobenius_of_temps`:
+  `√q·2π(T_L ± T_R)` are the two roots of `X² − λX + q`.
+- **`cardy_eq_area`**: Cardy's formula `(π²/3)(cT_L + cT_R)` equals `π(r₊² + a²) = A/4`. `cardy_frobenius`:
+  `S = 2πJ·α/√q` with `α` the larger Frobenius root; `cardy_cosh`: `S = 2πJ e^ξ`, the inner horizon's
+  `S₋ = 2πJ e^{−ξ}`; **`entropy_product`**: `S₊S₋ = (2πJ)²`, which is `αβ = q`.
+- At the photon: `S/(2πJ) = √q`, `S₊/S₋ = q`, `S_R/S_L = tanh η`. At the edge: `S = 2πJ`, `S_R = 0`.
+- `average_entropyL_ratio`: averaged over the Hecke angle law, `⟨S_L⟩/S_L(photon) = 1/(q + 1)`.
+- The one-prime charged primon gas `Σ α^m β^n ρ^{m+n} = 1/(1 − λρ + qρ²)` (`gas_frobenius`, Hartnoll–Yang's (78) at
+  one prime) converges exactly below the small hole (`gas_summable_iff`), at the photon exactly for `ρ < 1/q`, the
+  small hole at the Hawking–Page temperature.
+- **The CM/BPS attractor is the complex horizon.** `bpsV_critical_iff`: `V = (x² + y² − Ax + q)/y` has, for
+  `A² < 4q`, one critical point in the upper half plane, `z = (A + i√(4q − A²))/2`, with `z² − Az + q = 0`,
+  `|z|² = q`: the Frobenius `α`; `complex_horizon`: `z/2` solves the horizon equation of the over-extremal hole;
+  `circle_invariant`: the gradient flow keeps `|z|² = q`. `moore_real`, `moore_overExtremal`: `π√|D| = 2π√q·|2πT_R|`
+  with `D = A² − 4q` (that `π√|D|` is a BPS entropy is Moore's, cited). The file says which numbers are convention:
+  only the ratios are meaningful.
+
+**The horizon equation in every dimension is a Hecke factor, and the free energy's slope is that factor
+(`HorizonHecke`, `HorizonFreeEnergy`).** The Schwarzschild hole of `AdS_{d+1}` with `r₊ = ρR`: `q = d/(d − 2)`,
+`λ = 4πRT/(d − 2)`, and **`horizon_is_hecke_factor`**: `1 − λρ + qρ² = 0`. Small and large holes at one temperature
+are `ρ ↦ 1/(qρ)`, which is `s ↦ 1 − s` (`hecke_exchange`); the minimum temperature is the Ramanujan bound
+(`ramanujan_le_hecke`); the Hawking–Page point `ρ = 1` is the photon `λ = q + 1`
+(`hawkingPage_is_vacuum_boost`); `T_min/T_HP = sech η` is the one-link SU(2) ratio at the class–gauge coupling
+(`r1_couplingStar_eq_temp_ratio`); the degree is whole only for `AdS₅` (`q = 2`) and `AdS₄` (`q = 3`).
+**`hasDerivAt_offShell`**: the off-shell free energy `F(ρ; λ)` has `dF/dρ = ρ^{d−3}(1 − λρ + qρ²)`, so its
+stationary points are exactly the horizons; at the photon `F = ρ^{d−2}(1 − ρ)²/(d − 2)`, a perfect square with its
+double zero at Hawking–Page. The Wilson fermion's mass at `κ = 1/hecke d ρ` is `4πR(T − T_HP)/(2(d − 2))`
+(`wilsonMass_heat`), zero exactly at the two Hawking–Page holes. Five-dimensional two-spin Myers–Perry:
+`ramanujan_iff_extremal`: its "Ramanujan bound" is the extremality bound `μ ≥ (|a| + |b|)²`.
+**`tendsto_action_sub`, `entropy_of_action`** (`AdsHole/Action`): the Euclidean Einstein action of the hole less
+that of thermal AdS tends to `β·(ωLⁿ/16πG)·freeEnergy`, negative exactly when `r₊ > L`, and `βM − I = A/(4G)`. So
+the tree's free energy is the on-shell action of a solution of Einstein's equations.
+
+**The area, the first law and the temperature from the metric (`GravityLaw/Horizon*`).** `area_eq_integral`: the
+area element the Kerr metric induces on `r = r₀` integrates to `4π(r₀² + a²)`; **`first_law`**:
+`dA = (8π/κ₊)dM − (8πΩ₊/κ₊)dJ` in the two variables `(M, J)`; `smarr`: `M = κ₊A/(4π) + 2Ω₊J`;
+`first_law_of_metric`: the same with `κ`, `Ω` defined from the metric (the generator `∂_t + Ω∂_φ` null, its surface
+gravity), and those numbers are the record's `kp`, `Ω₊` (`horizon_data_iff`, `tendsto_surfaceGravity_root`).
+`T_R = κ₊/(2πΩ₊)`, `T_L = T_R(A₊ + A₋)/(A₊ − A₋)`. **`hole_area_change`**: under a scattered wave
+`(κ₊/8π)δA = ((ω − mΩ₊)/ω)²|T|²`, a square, so the area never decreases, on the superradiant band too
+(`hole_area_grows`), and there the wave is a Penrose step (`superradiance_is_penrose_step`).
+
+**The Penrose process, and ½ again (`PenroseProcess`, `MyersPerryProcess`).** `christodoulou`:
+`M² = M_irr² + J²/(4M_irr²)`; `irrShare = M_irr²/M² = r₊/(r₊ + r₋) = A₊/(A₊ + A₋)`, with `2·irrShare − 1 = T_R/T_L`,
+in `[½, 1]`, equal to ½ exactly at the extremal spin. `numbers`: 29.3%, 70.7%, 20.7%. On the hole of a Hecke value
+the share is `α/(α + β)` (`irrShare_hole`), at the photon `q/(q + 1)`, on the fold rung `1 − 1/D`.
+**`share_line_iff`**: with `α = q^s`, `β = q^{1−s}`, the share has real part ½ exactly when `Re s = ½`. In every
+even dimension `2k + 4` with equal spins: `mp_first_law`, `mpIrr_extremal`: `μ_irr/μ = 1/√(d − 2)` at the extremal
+spin, and **`planes_share`**: summed over the `k + 1` rotation planes the irreducible share is ½ exactly at
+extremality.
+
+**The second law is an identity (`WalkEntropy`, ym_gap `LevelEntropy`, `LossContraction`).** For every reversible
+walk with stationary weights `π` and conductances `c_ij = π_iP_ij`, the reverse relative entropy
+`R(f) = −Σπ_i log f_i` obeys **`hasDerivAt_R`, `sum_rate_eq_dissipation`**:
+`dR/dt = −½ Σ c_ij (f_i − f_j)²/(f_if_j)`; one step does not increase it (`R_step_le`); and
+**`loss_log_le_dissipation`**: entropy is dissipated at least as fast as the quadratic loss of `log f`, so a gap is
+a lower bound on entropy production. At every level of the renormalisation group of OpenAI's Yang–Mills
+construction the step down-and-up is such a walk with the level law as weights (`integral_mul_levelWalk`), and
+**`levelR_step`, `levelR_descent`**: the entropy lost in a step is at least the step's loss over `4M²`, through
+every level from the Wilson lattice to the reference level. In the limit theory the open statement of the gap is a
+contraction of the loss: `loss_sq_le` (`D_{k+1}² ≤ D_kD_{k+2}`, from the Born rule at two times),
+`wordLossContraction_iff_mixedWordDecay`, and in nats `mixedCompressionRate_iff`. Each file states what it lacks: a
+rate.
+
+### 10.14 The black-hole rungs: one family of holes from `D = 0` to rank 32, with Hawking's law on it
+
+Read: `Nov22/HeckeTouch/HawkingRungs.lean`, every statement with its docstring (857 lines); module texts of
+`RungsTouch`, `ErgoTemp`, `Nov16/HawkingPage`, `Nov20/KerrOfRH`, `Dec18/TurokCmHartnollMp/{RungHoles, LadderHoles,
+Rank24Holes, GlobalHoles}`. (`HeckeHoles`, `ModularHole`, `ModularHoleZ` were read for 10.6.)
+
+**The rung `D` is the Kerr hole `M = D/4`, `a = √(D − 1)/2`, horizons `(D − 1)/2` and `½`.** `kap_eq_kp`: its
+surface gravity is `κ(D) = (D − 2)/(D(D − 1)) = tanh(touch D)/(D − 1)`; `omg_eq_kerr`: `Ω(D) = 2/(D√(D − 1))`.
+- **`first_law_high`**: Hawking's first law `dM = (κ/8π)dA + ΩdJ` holds along the ladder, with `A = πD(D − 1)`,
+  `J = D√(D − 1)/8`. `first_law_low`: and below the rest rung with the horizons swapped (`low_horizons`).
+- `kap_dual`: `κ` is unchanged by `D − 2 ↦ 2/(D − 2)`; `kap_le`: the hottest rung is `D = 2 + √2`, `κ = (√2 − 1)²`,
+  the walk angle's number; `kap_three_four`: the rungs of the primes 2 and 3 have the same temperature `κ = 1/6`.
+- **`kap_eq_ads`, `ads_pair`, `ads_min`, `hawkingPage_photon_rung`**: `1/κ(D) = 3 + 2πT(r)` with `T` the temperature
+  of the `AdS₅` black hole of radius `r = (D − 2)/2`; the rung mirror is the pairing of small and large AdS holes;
+  the coldest AdS hole is the hottest rung; the Hawking–Page point `r = 1` is the photon rung `D = 4` and its small
+  partner the rung `D = 3`. **`confined_iff_small_bh`**: the free theory on `S³` is confined at the rung exactly
+  when the rung's AdS hole is no larger than the AdS radius; the confined rungs `2 < D < 4`, where
+  `rh_iff_confined_rungs` puts RH, are the small black holes.
+- **Hawking radiation on the rungs.** `hawking_continuation`: `x^{iγ}` continued to `−x` has size `e^{−πγ}`;
+  `planck_of_bogoliubov`, `fermi_of_bogoliubov`, `gamma_planck` (`|Γ(iy)|² = π/(y sinh πy)`); `zero_clock_continued`:
+  a zero clock continued Hawking's way is `√u·e^{−π Im ρ}`. `kap_cold`, **`planck_cold`**: going down to the rest
+  rung `D = 2` the hole goes cold and stops emitting; **`superradiance_survives`**: what survives is the
+  superradiant band `ω < m`. `zRung_cold`: on the Hawking–Page side the matter lets go and only the Haar repulsion
+  of the holonomy is left. `compressed_rest`: `κ/(1 − Ω) → ½`, the near-BPS limit. `born_ward`: with
+  `|α|² − |β|² = 1`, thermality needs `κ > 0`; on the band `1 < D < 2`, where `κ < 0`, only fermion-sign modes.
+- **Why ½.** `kerr_complex_horizons`: past extremality the horizons are `M ± iw`, real part pinned at `M`.
+  **`zero_rest_hole`**: `ρ = ½ + iγ` and `1 − ρ` are the two horizons of the rest rung's hole (`M = ½`) with spin
+  `a² = ¼ + γ²`: a zero's height is the spin beyond extremal. `mirror_cancel_half`: `x^ρ + x^{1−ρ} = 0` forces
+  `Re ρ = ½`. `horizon_speed`: the horizon turns at the speed of light only at the rest rung.
+- `golden_pair`: the rungs `D = 1 + φ^{±2}` have Polyakov masses `1/(2φ)` and `φ/2`; `below_one_eighthTurn`: below
+  `1D` the compressed field is the modular bootstrap's eighth-turn temperature, of modulus 1, and
+  `crossing_real_on_circle` is the reality condition that makes `ξ` real on the line.
+
+**The ergosphere (`ErgoTemp`).** `ergo_outside_iff_ramanujan`: the ergosurface at a Hecke value lies outside the
+horizon exactly when `λ² ≤ 4p`: Ramanujan is the matter frequency sitting in the ergoregion; at the photon the two
+ergosurfaces close. `RungsTouch.photon_touches_eq_gap`: the Eisenstein photon of rung `D` sits `D/2 − 1` touches
+out, the horizon gap `r₊ − r₋` (3, 7, 11, 15 touches at ranks 8, 16, 24, 32).
+
+**The global holonomy as holes (`GlobalHoles`, `LadderHoles`, `Rank24Holes`, `RungHoles`).** The rank-8 genus's
+Frobenius at `p` is `diag(p^e)`, `e ∈ {0,…,6, 3}`; the involution `e ↦ 6 − e` pairs the eigenvalues into four holes
+at `q = p⁶`: three sub-extremal and the extremal centre `2p³`, whose exponent 3 is the number of rotation planes of
+the `D = 8` Myers–Perry hole. At ranks 16, 24, 32 the photon is `n/2` holes at `q = p^{n−2}` with extremal centres
+at 7, 11, 15. At rank 16 the second eigen-system carries `τ(p)`, and the hole of `τ(p)p^i` is over-extremal exactly
+when `τ(p)² ≤ 4p¹¹` and never extremal (`4p¹¹` is not a square): Deligne's bound is "the τ-holes have no horizon".
+At rank 24 six explicit modes (`Δ₁₁[12]`, `Sym²Δ₁₁ ⊕ [21]`, the four Ikeda modes of weights 16 to 22) are sums of
+hole traces, each cusp hole over-extremal exactly under Ramanujan–Deligne for its form. `RungHoles`: on the Hurwitz
+rung the 22 non-real units are over-extremal Kerr holes and `±1` extremal; on the octavian rung with three equal
+spins the horizon function has the trichotomy at `a = √5 r₀`, `μ = 216 r₀⁵`.
+
+### 10.15 The area law: proved for class laws and in two dimensions, reduced to one number in four, and that number is what the Penrose process can mine
+
+Read as each file's own module text: ym_gap `YMGap/{WilsonAreaLaw, StrongConfinement, StrongArea, WilsonDoubling,
+KanazawaEndgame, TomboulisYaffe, VortexDecay, SheetStiffness}`; `Dec18/SethWilsonNotes/{WilsonLoops, BrandtLoops}`;
+`Dec24/PenroseProcess/{StiffnessAreaLaw, WilsonStiffness, SheetBound, TorusSheet}`; `Dec25/ToricCode/{EdgeCode,
+CodeTransform, FluxArea, SheetTension}`; `Dec22/HartnollAdelic/ThermoHalf`. 110 Lean files mention an area law;
+those not read yet are the rest of ym_gap's vortex files (`VortexBlock`, `VortexChain`, `VortexPlane`,
+`VortexSquare`, `KanazawaTheorem2`, `FluxTelescope`, `CentrelessGroup`, `G2Group`) and the Nov 17 copies.
+
+**Where the area law is a theorem.**
+- **Class laws on SU(2) (`WilsonLoops`).** The character product formula `conjAvg_cu` makes the spin-`k/2` ratio
+  multiplicative under composition, so **`wilson_area_law`**: a planar loop through `A` plaquettes has ratio
+  `W_k(β)^A`, tension `σ_k = −log W_k`. For the Hecke angle law (Kesten–McKay) the fundamental loops vanish and the
+  adjoint loops decay at `log(3q)` per plaquette (`hecke_adjoint_area_law`). At the bridge coupling `β*(q)` the
+  fundamental tension is `log((q + 1)/(2√q))`, the trivial eigenvalue over the Ramanujan bound
+  (`tension_one_couplingStar`), and the Hecke-edge tension lies strictly between `kσ₁` and `σ_k`
+  (`tension_between`).
+- **The Brandt graph against the Wilson string (`BrandtLoops`).** `T_{q^k}` acts on an eigenvector of Satake angle
+  `θ` by `q^{k/2}χ_k(θ)`, the same character the loops multiply. **`cusp_below_wilson`**: every Ramanujan cusp mode
+  is suppressed strictly below the fundamental area law, `|a_k(λ)|/a_k(q + 1) < W₁(β*)^k`, and the edge is strictly
+  above the spin-`k/2` loop; `ihara_cusp_le_wilson`: the same for the Ihara cycle weights; at level 167 both hold
+  for every cusp eigenvector (`brandt167_cusp`, `brandt167_ihara`).
+- **Two dimensions (`TorusSheet`).** On the SU(2) lattice torus with `A` plaquettes, by Migdal's expansion,
+  **`torus_stiffness_le_tension`**: the stiffness of the centre twist is at most `e^{−σ₁(A − 1)}·s(1)`: it falls
+  with the area at the string tension.
+- **Strong coupling in four dimensions (`StrongConfinement`, `StrongArea`).** `wilson_le_witness`:
+  `|⟨W(γ)⟩| ≤ Σ_{A∈𝒲}(e^{2β} − 1)^{|A|}` on every torus, every `β > 0`, every group with a scalar centre element
+  (Osterwalder–Seiler: plaquette expansion, deletion uniform in the volume, centre symmetry); `area_le_card`: every
+  connected witness of an `R × T` rectangle has at least `R·min(T, l − T)` plaquettes. Left there: the
+  lattice-animal count.
+
+**The reduction in four dimensions, at every coupling (`WilsonDoubling`, `KanazawaEndgame`, `WilsonAreaLaw`).**
+`doubling_step`, `chessboard`: by reflection positivity `|⟨W(R × T)⟩| ≤ |⟨W(n × n)⟩|^{RT/n²}`.
+**`tomboulis_yaffe`** (proved, on the lattice of OpenAI's statement, every gauge group with a scalar centre element
+of order `q ≥ 2`, every `β`): `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1)(1 − ⟨F⁰[V]⟩)^{RT/n²}`. The file records that
+Kanazawa's own closing at the filled plane is false for `Q8` and stops the chain one doubling early with the
+constant `d²` instead. **`familyWilsonArea_of_vortexArea`**: if the vortex deficit decays with the cross-section,
+`Φ ≤ Ke^{−ρL²}` (`VortexArea`, open), the Wilson loops obey an area law with string tension `ρ` along the family;
+`jointExistenceWithGap_and_wilsonArea`: with the no-flux half (`NoFluxDecay`, open) the same input gives the mass
+gap, which needs only linear decay. So confinement and the flux half of the gap are one input.
+
+**That one number is a hole's stiffness (`StiffnessAreaLaw`, `WilsonStiffness`, `SheetBound`).** A pair of levels
+`x ≥ y ≥ 0` is a hole with horizons `x, y`, and `irrShare = 1 − pairStiff x y` (`irrShare_pair`,
+`mined_eq_stiffness`): the stiffness is what the Penrose process mines. On the hole of the prime `q`:
+**`wilson_factor_eq_spin`**: the one-plaquette factor `W₁(β*(q))` is the spin `a/M`; `tension_share`: the string
+tension is `−½ log(4·irrShare·pairStiff)`; `hecke_adjoint_area_law_areas`: the Hecke law's adjoint loop decays by
+`A₋/(3A₊)` a plaquette. On the lattice, for the centre element `−1` of SU(2): **`deficit_eq_stiffness`**: the base
+of the Tomboulis–Yaffe bound is `pairStiff` of the torus's pair under the twist of the sheet;
+**`sheet_pair_is_hole`**: by reflection positivity of the fluxes that pair is a hole at every coupling; so
+**`wilson_le_mined'`**: `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1)(1 − irrShare)^{RT/n²}` with no hypothesis. In the file's
+words: confinement of the lattice's Wilson loops is a bound on the share of `M²` that can be mined from the hole
+of each time sheet. Open, and named: that this share is exponentially small in the area (`VortexArea`).
+
+**The toric code and the counting half (`ToricCode`).** `edgeCode` over any ring: every codeword is a boundary of
+faces plus its two windings times the two loops (`codeword_decomp`), homology `R²`, and a codeword that is not a
+boundary has at least `L` nonzero edges (`le_weight`). **`walshOn_stars`**: the tensor code's transform (OpenAI's
+tensor power of the hole, the Hadamard gate on every qubit) exchanges the two sides of the toric code.
+**`sq_le_card_odd`, `fluxZ_eq_oddWrap_area`**: in the 4D SU(2) electric flux sum every contributing pattern with
+wrapped flux has at least `L²` faces of odd flux: the counting half of an area law for the flux.
+**`planeFlux_term_eq_exp_tension`**: the flat sheet's term is `e^{−σ_a(β/2)L²}`, the same number as a planar Wilson
+loop of that area, and at the bridge coupling it is the spin of the prime's hole to the power of the area
+(`planeFlux_term_bridge`).
+
+**The thermodynamics of the half (`ThermoHalf`).** `kap_eq_omg_mul_tR`: Hawking's temperature is the angular
+velocity times the right temperature, `κ/2π = ΩT_R`; `twoPi_tL_rpow`: the left temperature of the hole of
+`q^s + q^{1−s}` is `cosh((s − ½) log q)`, least exactly at `s = ½`; `gas_half_line`: Hartnoll's one-prime gas
+converges exactly on `Re s > ½`; `turok_cold_iff`: Turok's universe has zero surface gravity exactly at the
+Einstein static universe; **`cold_rung_wired`**: zero temperature, zero right temperature, Myers–Perry ratio ½,
+meeting horizons and spin axis ½ are each the rung `D = 2`, where the Frobenius swap is time reversal on
+`Re s = ½`.
+
+**What 10.13–10.15 give the picture.** The hole is a thermodynamic object throughout: its entropy is Cardy's and is
+the area from the metric; its temperatures are the cosh and sinh of the rapidity; the first law holds along the
+rungs; the cold hole is the critical line; a zero is the rest rung spun past extremal; the free energy is the
+Einstein action and its slope is the Hecke factor; the string tension at the bridge coupling is the log of the
+photon over the Ramanujan bound; and the one open number of four-dimensional confinement is the share of a time
+sheet's hole that the Penrose process can mine. §§1–9 had none of this beyond the words "Kerr: vacuum, mode
+stability, Penrose process".
+
+### 10.16 The rapidity: the gap is a boost against a rotation, and what follows from that one reading
+
+Read as each file's own module text: `Dec13/{BoostRotation, ExchangeCoupling}`, `Dec14/{DoubleCopy, TreeTrapping,
+GapSurvival, LucasDiophantine, PrimonAverage, TensorPhysics}`, `Nov16/TouchStep`. This is the map's second hub.
+
+**Special relativity of a Hecke step (`BoostRotation`; Tom: "it can't outrun so the lag is the mas gap between the
+angles").** For a step of degree `q + 1` with Ramanujan off the vacuum, at rapidity `η = ½ log q`:
+`vacuum_eq`: `q + 1 = 2√q cosh η`, velocity `tanh η = (q − 1)/(q + 1)`; `angle_of_ramanujan`: every other
+eigenvalue is `2√q cos θ`; **`decay_ratio`**: decay per step is `cos θ/cosh η`, at most the time dilation `sech η`;
+`kappa_eq_sech_sq`: ym_gap's contraction is `sech²η`; **`gap_eq`**: the gap is `2√q(cosh η − cos θ) ≥ (√q − 1)²`.
+Gluing `k` times: matter gets `√q^k χ_k(θ)`, the spin-`k/2` character of SU(2), the vacuum the same harmonic of the
+boost (`heckePow_rotation`, `heckePow_vacuum`); `long_range_decay`: `≤ (k + 1)e^{−kη}`. Rapidities add across
+dimensions; going up eight dimensions is a boost of `4 log p`; velocities compose relativistically, stay below
+light and tend to it (`velocity_lt_light`, `velocity_tendsto_light`). At level 23, `q = 2`, the top matter
+eigenvalue is `φ`, decay `φ/3` (`level23_golden`).
+
+**Gravity is the step squared (`DoubleCopy`).** Doubling the rapidity is squaring the step:
+`gravity_eq_hecke`: `λ² − 2q = T_{q²} − q` on an eigenvector; on the vacuum `q² + 1 = 2q cosh 2η`, on matter
+`2q cos 2θ`; `gravity_decays_faster`: `sech 2η < sech η`. (That the classical double copy doubles the rapidity is
+cited, not checked.)
+
+**Trapping (`TreeTrapping`).** On the `(q + 1)`-regular tree with a defect `V` at the root:
+**`bound_state_iff`**: a normalisable radial eigenfunction above the band exists exactly when `V > 2 sinh η =
+(q − 1)/√q`; its energy is `2√q cosh(arsinh(V/2) − η)`; inside the band there is none
+(`no_bound_state_in_band`); at `V = 2 sinh 2η` the bound state sits at the vacuum `q + 1`; the threshold is
+`1/G(2√q)` of the root Green function. The reduction to the radial sector is cited.
+
+**Gap survival and the fixed point at 167 (`GapSurvival`).** `gap_survival_two`, `gap_survival_three`: every cusp
+eigenvalue of `B₂(167)` and of `B₃(167)` (a new kernel-checked `LDLᵀ` certificate, `ramanujan_three`) is below the
+time-dilation bound and colder than every `AdS₅`, `AdS₄` hole. `doublingDefect_eq`: the doubling defect
+`2 log Z(t) − log Z(2t)` is the collision entropy `−log Tr ρ_t²`, at most `2(H − 1)e^{−dt}`. `alpha_backbone_split`:
+`144 = 127 + 17` is `Tr p₆(B₂(167))`, vacuum plus cusp. **`alpha_fixed_point_167`**: the map
+`f(β) = 137 + Tr[B(β − B)⁻¹]` on `B₂(167)` is a contraction on `[135, 138]` with constant at most `5/1936`, and its
+unique fixed point lies in `[137.0315, 137.0322]`. (This is the thesis's `α` statement, kernel-checked as a
+statement about that matrix; that it is the fine-structure constant is the thesis's reading.)
+
+**The coupling (`ExchangeCoupling`; Tom: "Neighbour exchange is coupling").** For a two-class genus:
+`detailed_balance`; `coupling_eq`: the one-way exchange at equilibrium is `π_Eπ_D(1 − λ/N)`. At rank 16:
+**`piEpiD_eq_691`**: the geometric limit is exactly `115830/691²`, because the masses add to Siegel's
+`691/277667181515243520000`; `gap_dvd_691`: at every prime the exchange is divisible by 691; `coupling16_tendsto`:
+under Deligne the coupling tends to that limit, within `16π_Eπ_D/p⁴`. The file records the comparison with the weak
+mixing angle honestly: the range `0.2293–0.2426` contains its running and no prime matches at measured precision.
+
+**The harmonics are Lucas sequences (`LucasDiophantine`).** `heckePow_eq_lucasU`: `a_k = U_{k+1}(λ, q)`; Binet in
+boost and rotation form; **`lucas_norm`**: `V_k² − (P² − 4Q)U_k² = 4Q^k`, the norm of the `k`-th power of the
+Frobenius root, which is `cosh² − sinh² = 1` for a boost and `cos² + sin² = 1` for matter; the golden boost is
+Pell's `L_n² − 5F_n² = 4(−1)ⁿ`; `photonCount_factor`: the shtuka's photon count is `U_{m+1}V_m`; strong
+divisibility (`lucasU_gcd`); `ramanujan_nagell_five`: the five solutions of `x² + 7 = 2^m` from `U_n(1, 2) = ±1`
+(that they are all, Nagell, is cited).
+
+**Hartnoll–Yang's primon average (`PrimonAverage`).** `primonAverage_inside`: the Kesten–McKay average of
+`log(1 − λρ + qρ²)` is `−((q − 1)/2) log(1 − ρ²)` for `qρ² ≤ 1`, their (91) at one prime; `primonAverage_outside`
+by the reflection `ρ ↦ 1/(qρ)`; `kink_third`: the two closed forms agree to second order at `ρ₀ = 1/√q` and their
+third derivatives jump by `−8(q + 1)q^{5/2}/(q − 1)²`; the kink is the coldest black hole touching the top of the
+matter band; `primonAverage_lt_insideForm`: the inside formula is not the average at the Hawking–Page radius.
+
+**The touch (`TouchStep`).** The integer `n` enters the prime sum at `log n = 2·touch(n + 1)`;
+`rh_iff_touch_step`; the fugacity of `p` has size `exp(2·touch(p + 1)(½ − Re s))`, on the Lee–Yang circle exactly
+on the critical line; the shell of `E₈` at a prime holds `240·e^{3τ}·2cosh 3τ` vectors, 3 being the horizon gap of
+rung 8.
+
+### 10.17 The shtuka: a candidate definition over `ℚ`, hypothesis-free at ranks 2, 4, 8, with the mass law at every rank
+
+Read as each file's own module text: `Dec13/ShtukaRungs/{ShtukaFamily, ShtukaRungs}`,
+`Dec14/{AbsoluteShtuka, GaussianShtuka, ShtukaMassLaw, ShtukaThree}`, `Dec15/{GlobalShtuka, HurwitzShtuka}`,
+`Dec16/ShtukaRH` (first half). §§1–9 had these from a reader's summary.
+
+**The family (`ShtukaFamily`).** `Shtuka k` is a genus of rank `8k` in which every class has `photonCount (8k) p`
+neighbours at every prime. `isotropic_count`: over every finite field `photonCount n q` is the number of isotropic
+lines of the hyperbolic space. `photon_eigen`, **`hasGaloisRep_photon`**: at every rank, with no hypothesis beyond
+the count, the constant vector is an eigenvector and `R_n = ⊕_{j<n−1} εʲ ⊕ ε^{n/2−1}` is a continuous Galois
+representation with those Frobenius traces. `photon_compress_character`: `R_{n+8} = (R_n ⊗ ε⁴) ⊕ (four modes at
+each end)`: going up eight dimensions is the boost `ε⁴`. `abs_eigen_le`, `eigen_lt_of_connected`: the mass gap at
+every dimension on a connected graph; `gap16_ge_touch`: at rank 16 under the touch the gap is at least
+`(1 + p + p² + p³)(p^{11/2} − 1)²`.
+
+**The definition (`AbsoluteShtuka`).** No definition of a shtuka over `ℚ` is published; the file builds a
+candidate and says so. `LegModification`: lattices `L, L'` with `M = L ⊓ L'` of finite index in both and the primes
+of the indices in a finite set of legs; `degChange_eq_sum`: the change of degree is a sum of local terms over the
+legs; `log_covolume_sub`: at `∞` it is the drop in log covolume. `AbsShtuka`: one leg, degree balanced, a moduli in
+which `L'` is counted, and the Frobenius equation (every Hecke eigensystem is the Frobenius traces of a Galois
+representation). Instances: **Kneser's neighbour** (`kneser_shtuka`, general; at `E8` the data exist at every
+prime, `e8Kneser`, with Lagrange's four squares at odd `p`); the genus (`e8Shtuka p`, everything proved at rank 8);
+Čerednik–Drinfeld (`cd_frobenius`); and **Frey** (`frey_szpiro_legs`): the discriminant modification of the Frey
+curve has the primes of `ABC` as legs, is never balanced, and Szpiro bounds its change of degree by
+`(6 + ε)Σ_legs log p + log K`, with the leg weight Alpöge's logarithmic radical
+(`legWeight_eq_logarithmicRadical`).
+
+**No hypothesis at ranks 2, 4, 8 (`GaussianShtuka`, `HurwitzShtuka`).** `ℤ² = ℤ[i]`: at `p = a² + b²` the
+modification is the rotation by `π/π̄`, one leg, balanced; count `1 + χ₄(p)`; Frobenius equation `1 ⊕ χ₄`; and it
+exists exactly at the split primes (`split_iff`, `no_shtuka_inert`). `D₄`: `kneserOfIsotropic` builds Kneser data
+from any vector isotropic mod `p`; one leg at every odd prime, none at 2 (`no_d4Kneser_two`); count `(p + 1)²`;
+Frobenius equation `ε⁰ ⊕ ε¹ ⊕ ε² ⊕ ε¹`. **`doubling_run`**: `ℤ² → D₄ → E8` hypothesis-free end to end, on the
+tower `Λ₁ → Λ₂ → Λ₃` of 10.10.
+
+**One object over `Spec ℤ ∪ {∞}` (`GlobalShtuka`).** At every rung `k`, rank `8(k + 1)`: the bundle `E8^{k+1}`,
+at every prime Kneser's step in the first block glued with `k` copies, balanced with `∞` as a leg by covolume, and
+a moduli layer. `globalShtuka_of_nodes` builds it from exactly the open nodes; at rank 16 the count route needs
+only `WardBalanced16`, `CountCL`, `DeligneDelta` and the class map. `unconditional`: the rank-8 layer and member,
+the rank-2 member, the leg at every rung and prime with its balance at `∞`, the gluing between rungs, and the
+photon part of the Frobenius equation at every rank. The file states where it is weaker than the words:
+`GluedGenus` is data, and that the moduli is the genus of the actual lattices is open at every rank as a field
+(since 12-24/25 the lattices' own counts at rank 16 are proved elsewhere: `WittSixteen`, `SpectralWitt`).
+
+**The mass law (`ShtukaMassLaw`).** **`mass_dvd_cuspDet`**: for any integer gluing with constant row sums and a
+reciprocal weight, the sum of the weights divides the cusp determinant `Tr adj(N − B)` (the matrix-tree argument,
+no rank hypothesis). So the numerator of the mass divides the product of the cusp gaps, on every rung at every
+prime. Rank 16: the mass numerator is `405 + 286 = 691`, so every reciprocal gluing of `E₈ ⊕ E₈` and `D₁₆⁺` has
+its gap divisible by 691 from reciprocity alone, and **`rank16_ramanujan`**: with the matter eigenvalue the `Δ`
+block this gives Ramanujan's congruence `691 ∣ 1 + p¹¹ − τ(p)` for every `p ≢ −1 (mod 691)`. Rank 24:
+`131·283·593·617·691²·3617·43867` divides every cusp determinant; rank 32: `3617·N₁₂N₁₆⋯N₃₀`. The breaks of the
+ζ ladder divide the gaps.
+
+**Rank 24 (`ShtukaThree`).** The Niemeier genus with Chenevier–Lannes' 2-neighbour table as cited data, and the
+kernel checks on it: every row sums to `8390655`; reciprocity for all 576 pairs; **`nv_eigen`**: 24 integer
+eigenvectors with Nebe–Venkov's eigenvalues, hence the characteristic polynomial; the Leech row `98280` and
+`8292375` is the Leech shells `r_Λ(2)/2`, `r_Λ(4)/48`. **`massGap_two`**: the gap at 2 is `4197825 = 3⁵·5²·691 =
+(691/65520)·r_Λ(4)`, attained; the 2-neighbour graph is connected; `breaks_law`.
+
+**The rungs on the supersingular genus, and RH per rung (`ShtukaRungs`, `ShtukaRH`).** `cusp_on_spin_circle`:
+under Ramanujan a photon-free Hecke value has its roots on the circle of radius twice the rung's spin, exchanged
+by `x ↦ q/x`, `α = q^s` with `Re s = ½`; `half_on_both_sides`: the inner horizon ½ of every rung is the real part
+of the shtuka's cusp roots and of every strip zero of every Dedekind zeta. `charpolyRev_diagCyc_frob`: the
+Frobenius determinant of `⊕ ε^{eⱼ}` is `∏(1 − p^{eⱼ}X)`; `cycL_hasProd`: its Euler product is `∏ ζ(s − eⱼ)`;
+**`cycL_zero_strip`**: from the tree's RH every zero in a strip is on `Re s = eⱼ + ½`; for `ℤ²`,
+`ζ_{ℚ(i)} = ζ·L(χ₄)` with strip zeros on the line from RH and grh-compact's GRH. `shtuka_rh` is the capstone.
