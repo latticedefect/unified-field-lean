@@ -11602,6 +11602,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrTorus
 import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrVacuum
 import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrVelocity
 import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrWave
+import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrWhole
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Linearised
 import Vendor.Whole.Dec24.GravityLaw.Axioms.ManyPoints
 import Vendor.Whole.Dec24.GravityLaw.Axioms.MyersPerryVacuum
@@ -11752,6 +11753,7 @@ import Vendor.Whole.Dec24.GravityLaw.Gowdy.Solution
 import Vendor.Whole.Dec24.GravityLaw.Gowdy.Symbols
 import Vendor.Whole.Dec24.GravityLaw.Gowdy.Velocity
 import Vendor.Whole.Dec24.GravityLaw.Gowdy.WaveMap
+import Vendor.Whole.Dec24.GravityLaw.GowdyArea
 import Vendor.Whole.Dec24.GravityLaw.HoleCover
 import Vendor.Whole.Dec24.GravityLaw.HoleLattice
 import Vendor.Whole.Dec24.GravityLaw.Horizon
@@ -11807,6 +11809,7 @@ import Vendor.Whole.Dec24.GravityLaw.KerrWave.Join
 import Vendor.Whole.Dec24.GravityLaw.KerrWave.Separation
 import Vendor.Whole.Dec24.GravityLaw.KerrWave.Static
 import Vendor.Whole.Dec24.GravityLaw.KerrWave.Temperature
+import Vendor.Whole.Dec24.GravityLaw.KerrWhole
 import Vendor.Whole.Dec24.GravityLaw.Linearised
 import Vendor.Whole.Dec24.GravityLaw.Linearised.Frame
 import Vendor.Whole.Dec24.GravityLaw.Linearised.Gauge
