@@ -6,7 +6,11 @@
 #   (2 at a time), targets of Vendor/Whole/Dec14/LeechLattice/SP (the
 #   Sphere-Packing port) the pool "v" (3 at a time), targets of Ports/OpenaiErh (modules OAI.*) and of
 #   Vendor/Whole/Dec24/DensityFunctional the pool "o" (2 at a time), targets of Vendor/Whole/Dec24/LehmerClasses the pool "l"
-#   (1 at a time), targets of Vendor/Whole/Dec25/ToricCode the pool "t" (2 at a time); every other target uses the pool "p"
+#   (1 at a time), targets of Vendor/Whole/Dec25/ToricCode the pool "t" (2 at a time), targets of the stitching folders
+#   Vendor/Whole/Dec25/{HurwitzWalk, EichlerNew, SpinCharacters, TwinObjects, YmGapSupplied, RootIILimit, CircleBox,
+#   HurwitzGauge, TorusJoins, NoEscape, SymSqEntire, YmChainJoins, WaveDoors, Rank16Joins, InputJoins, LimitsAreArea} and their check
+#   files the pool "e" (6 at a time: measured 2026-12-25, three of its compiles leave about 13 GB available; the stitching
+#   agents share it, each compile inside scripts/memguard.sh); every other target uses the pool "p"
 #   (2 at a time).
 #   sh scripts/lean_queue.sh path/to/File.lean   -> lake env lean on the file
 #   sh scripts/lean_queue.sh Module.Name         -> lake build of the module
@@ -28,6 +32,7 @@ case "$1" in
   *Vendor/Whole/Dec24/LehmerClasses*|*Vendor.Whole.Dec24.LehmerClasses*) POOL=l; SLOTS=${SLOTS:-1} ;;
   *Ports/OpenaiErh/*|OAI.*|*Vendor/Whole/Dec24/DensityFunctional*|*Vendor.Whole.Dec24.DensityFunctional*) POOL=o; SLOTS=${SLOTS:-2} ;;
   *Vendor/Whole/Dec25/ToricCode*|*Vendor.Whole.Dec25.ToricCode*) POOL=t; SLOTS=${SLOTS:-2} ;;
+  *Vendor/Whole/Dec25/HurwitzWalk*|*Vendor.Whole.Dec25.HurwitzWalk*|*Vendor/Whole/Dec25/EichlerNew*|*Vendor.Whole.Dec25.EichlerNew*|*Vendor/Whole/Dec25/SpinCharacters*|*Vendor.Whole.Dec25.SpinCharacters*|*Vendor/Whole/Dec25/TwinObjects*|*Vendor.Whole.Dec25.TwinObjects*|*Vendor/Whole/Dec25/RootIILimit*|*Vendor.Whole.Dec25.RootIILimit*|*Vendor/Whole/Dec25/CircleBox*|*Vendor.Whole.Dec25.CircleBox*|*Vendor/Whole/Dec25/HurwitzGauge*|*Vendor.Whole.Dec25.HurwitzGauge*|*Vendor/Whole/Dec25/TorusJoins*|*Vendor.Whole.Dec25.TorusJoins*|*Vendor/Whole/Dec25/NoEscape*|*Vendor.Whole.Dec25.NoEscape*|*Vendor/Whole/Dec25/SymSqEntire*|*Vendor.Whole.Dec25.SymSqEntire*|*Vendor/Whole/Dec25/YmChainJoins*|*Vendor.Whole.Dec25.YmChainJoins*|*Vendor/Whole/Dec25/WaveDoors*|*Vendor.Whole.Dec25.WaveDoors*|*Vendor/Whole/Dec25/Rank16Joins*|*Vendor.Whole.Dec25.Rank16Joins*|*Vendor/Whole/Dec25/InputJoins*|*Vendor.Whole.Dec25.InputJoins*|*Vendor/Whole/Dec25/LimitsAreArea*|*Vendor.Whole.Dec25.LimitsAreArea*|*Vendor/Whole/Dec25/YmGapSupplied*|*Vendor.Whole.Dec25.YmGapSupplied*|*/scratchpad/stitch/*) POOL=e; SLOTS=${SLOTS:-6} ;;
   *) POOL=p; SLOTS=${SLOTS:-2} ;;
 esac
 DIR=.lake/lean_queue
@@ -49,10 +54,11 @@ while [ -z "$slot" ]; do
   [ -z "$slot" ] && sleep 7
 done
 trap 'rm -rf "$slot"' EXIT INT TERM
-while [ "$(free_gb)" -lt 5 ] && [ "$waited" -lt 1200 ]; do sleep 15; waited=$((waited + 15)); done
+# No wait for free memory here (Tom, 2026-12-25: "you're never going to have it"): a job that has its slot starts at once;
+# scripts/memguard.sh around the call stops a compile only when the machine is about to run out.
 status=0
 if [ -n "$BATCH" ]; then
-  sh scripts/memguard.sh "${MEMFLOOR:-7000}" "${MEMCAP:-14000}" 3600 lake build "$@"
+  sh scripts/memguard.sh "${MEMFLOOR:-1500}" 0 3600 lake build "$@"
   exit $?
 fi
 for target in "$@"; do

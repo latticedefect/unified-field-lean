@@ -73,10 +73,10 @@ each either takes it as a hypothesis or proves an equivalent form.
 | `WaveRamanujan.RamanujanPetersson` | `(Re λ_p)² ≤ 4p` for every odd Hecke wave and every prime | Hartnoll–Yang's glued factor is a pure phase on the half line, for every wave and every finite set of primes (`wave_adelic_rp`); `hy_level_waves`; the trivial bound on the symmetric square (`symTrivial_two_rp`) | six equivalent forms: Unterberger's weak Theorem 8.4 (`rp_iff_unterberger`); the trivial bound on every symmetric power (`rp_iff_symTrivial`); no wave's hole has two horizons at any prime (`HoleLattice.rp_iff_no_two_horizons`); every Hecke value is `p^ρ + p^(1−ρ)` at a point of the critical line (`rp_iff_line`); no wave's hole has a wedge of bulk time (`KerrChiral.rp_iff_no_bulk_time`); the decay `e^{−τ/2}` balances the covers (`RH.PrimeLayer`, `rp_iff_balanced`). Ramanujan is proved for the Brandt walks at every prime level (§4); no theorem carries it to the waves |
 | `WaveRamanujan.WaveZerosOnLine` | the zeros of `Λ` of every wave in `½ < Re w < 3/2` have `Re w = 1` | with `WaveEdge`, every zero of every wave's `L`-function is on its centre line (`zeros_on_line_of_edge`) | `zeros_in_strip` (the closed strip, a clause of `RootI`). It follows from a bound on prime sums, `WavePrimeSum`: `Σ_{n ≤ x} Λ_ψ(n) = O(x^{½+ε})` (`RH.WavePrimeDoor.waveZerosOnLine_of_primeSum`), and inside the cone from the first layer alone (`RH.PrimeLayer`, `wavePrimeSum_of_firstLayer`). It follows from `DedekindFactor` for every wave by the tree's ERH (`waveZerosOnLine_of_dedekindFactor`); `DedekindFactor` is supplied for no wave |
 | `Root.WaveEdge` | `Λ` of every wave has no zero on `Re w = 3/2` | the second hypothesis of `zeros_on_line_of_edge` | **proved** (2026-12-25, `Vendor/Whole/Dec25/WaveEdge/`): `waveEdge : WaveEdge`, no hypothesis. Off the real point (`lambda_ne_zero_edge_of_im_ne`): Hadamard's and de la Vallée Poussin's inequality with the Rankin–Selberg series in the place of `ζ`, `1 ≤ ‖ζ(2σ)² (∑ b(n)² n^{−σ})² L(σ + it)⁴ ζ(σ) ζ(σ + 2it)‖` for `σ > 1` (`edge_euler_ineq`), poles of order 3 against a zero of order 4. At the real point (`lambda_three_halves_ne_zero`): Landau's argument. The Dirichlet series `ζ · L² · ζ(2·) · ∑ b(n)² n^{−·}` has coefficients `≥ 0` (Newton's identity at each prime, `exists_landau_coeffs`); if `Λ(3/2) = 0` it is entire (`exists_landau_entire`), so positive at every real point, and it vanishes at `−2` with `ζ`. So with `WaveZerosOnLine` alone every zero of every wave's `Λ` is on `Re w = 1`, and the first Sato–Tate moment holds with no edge hypothesis left (`RH.PrimeLayer`, `stMoment_one_of_edge`) |
-| `WaveRamanujan.SymSqEntire` | the completed symmetric square of every wave agrees with an entire function | nothing yet: no theorem of the folder takes it as a hypothesis (it is target 4 of `WaveRamanujan`) | `symSq_extend`: the singularities at `0` and `1` are removable, so what is left is holomorphy at the zeros of `ξ` |
+| `WaveRamanujan.SymSqEntire` | the completed symmetric square of every wave agrees with an entire function | nothing yet: no theorem of the folder takes it as a hypothesis (it is target 4 of `WaveRamanujan`) | `symSq_extend`: the singularities at `0` and `1` are removable, so what is left is holomorphy at the zeros of `ξ`. Since 2026-12-25 (`Vendor/Whole/Dec25/SymSqEntire/`): equivalent, with nothing assumed, to `RankinDivisible` (the continued Rankin–Selberg integral vanishes at every zero of `ξ` to its order) and to `SymSqSeriesEntire` (the completed Euler product of `L(Sym²)` continues to an entire function), the form Shimura's integral gives; not proved |
 | `ClassicalLimit.LimitsAreArea` | every weak limit of the densities of a basis of waves is a multiple of the area (Lindenstrauss) | with `NoEscape`: `QuantumUniqueErgodicity` (`que_of_lindenstrauss_soundararajan`, by Prokhorov) | `que_iff_limits` (it is equivalent to the convergence of every `∫ f · ψ̄_j ψ_j`), `odd_trace_formula` |
 | `ClassicalLimit.NoEscape` | no mass of the waves escapes into the cusp (Soundararajan) | as above | as above |
-| `ManyPoints.ContinuumCore T`, every `T` | couplings and insertions of the circle of tables with two uniform bounds, every limit of which has signals of speed one, a spectrum that is not that of finitely many free fields, and a unique vacuum | `ContinuumExistence T` (`ManyPoints.continuumExistence_of_core`) | `many_points`, `many_points_vacuum`; the check (`notes/ManyPoints.verify.md`, third pass): the clause list is consistent (`clauses_consistent`), `UniformTime` is a hypothesis inside `ContinuumCore` that the finite theories give on paper, and `Interacting` only refuses finitely many free fields |
+| `ManyPoints.ContinuumCore T`, every `T` | couplings and insertions of the circle of tables with two uniform bounds, every limit of which has signals of speed one, a spectrum that is not that of finitely many free fields, and a unique vacuum | `ContinuumExistence T` (`ManyPoints.continuumExistence_of_core`) | `many_points`, `many_points_vacuum`; the check (`notes/ManyPoints.verify.md`, third pass): the clause list is consistent (`clauses_consistent`), `UniformTime` is a hypothesis inside `ContinuumCore` that the finite theories give on paper, and `Interacting` only refuses finitely many free fields. Since 2026-12-25 (`Vendor/Whole/Dec25/CircleBox/`): any coupling that satisfies the core has `g_n⁻⁴(n+1) > π²Δ/(2e₀)` for all large `n` and a bounded physical gap (`core_coupling`, `core_gap_bounded`, nothing assumed), so small coupling is excluded; the Yang–Mills one-box method runs on the circle with a two-way defect, conditional on `SpaceSpectral` (a symmetric transfer operator along the circle, proved at coupling `0` only), and gives the clause `Clustering` alone |
 | `Root.RootII` | §3 | §3 | §3 |
 
 **The chain.** Links are in `Vendor/Whole/Dec24/GravityLaw/` (namespace `RH.GravityLaw`). A link marked proved is a clause of `RootI`
@@ -118,7 +118,7 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
 | 2 | The tree's transfer kernel is OpenAI's slice heat kernel; reflection positivity | **proved** | `heat_leafEquiv`, `kin_leafEquiv`, `transferKernel_nnKernel`, `periodZ_eq_boxZ`, `wilsonExpectation_reflection_nonneg` (`OpenaiLawBridge/Slice.lean`) |
 | 3 | `UniformGap N β`: one spectral ratio `e^{−δ}` of the transfer operator for every side `L ≥ L₀` | **proved at strong coupling** | `RH.TransferOperator.uniformGap_small` (`0 ≤ β ≤ 1/160`, ratio `40(1 − e^{−4β})` at every side), `RH.OneBox.uniformGap_strong` (`β < 1/245760`); any `β` from one box: `uniformGap_of_smallBox`. At the matched coupling of a large Hecke degree: `RH.HeckeCoupling.matched_uniformGap` (`UniformGap 2 (matchedCoupling q)` for every `q ≥ q₀`, since `β*(q) → 0`) |
 | 4 | The gap's consequences on the lattice: exponential clustering in Euclidean time, uniform in the volume | **proved** (from 3) | `RH.TransferCluster.uniformGap_cluster`, `torus_cluster` (under `SmallBox`), `hasRatio_cluster` |
-| 5 | **`SmallBox N β` at weak coupling**: one box `L₀ ≥ 2` with `1 − Z(2L₀,…)/Z(L₀,2L₀,…)² < 1/80`. Equivalently, up to factors: electric flux confined on one box (`φ < 1/80` necessary) and a gap of the flux-free states (`φ < 1/320`, `u₊ < 1/160` suffice) | **open: the open input**. Proved at strong coupling only | `RH.OneBox.SmallBox`, `fluxFrac_le_boxDefect`, `boxDefect_le`, `smallBox_of_sectors`, `boxDefect_two_three`. From the transfer operator's rate: `RH.CentreFlux.boxDefect_le_spectral` (the defect of one box is at most `2 r^{L₀−2}(1 − λ²)/λ²` for a spectral ratio `r` on the side `2L₀`), so `smallBox_rate`: `SmallBox N β` for `0 ≤ β ≤ 1/20000` with the box `L₀ = 3`. For every `SU(N)`: the `Z_N` twist, `chargedFrac_le_boxDefect` (the charged weight is at most the defect); for odd `N` the `Z₂` flux sector is empty (`central_sq_eq_one`). The electric flux weight of a box is the weight of odd 't Hooft flux in the character expansion (`fluxZ_eq_oddWrap`), and for `SU(2)` that sum runs only over patterns with at least `L²` faces of odd flux (`RH.ToricCode.fluxZ_eq_oddWrap_area`, `sq_le_card_odd`, 2026-12-25): the counting half of an area law for the electric flux, with no bound on the weights and no count of the patterns |
+| 5 | **`SmallBox N β` at weak coupling**: one box `L₀ ≥ 2` with `1 − Z(2L₀,…)/Z(L₀,2L₀,…)² < 1/80`. Equivalently, up to factors: electric flux confined on one box (`φ < 1/80` necessary) and a gap of the flux-free states (`φ < 1/320`, `u₊ < 1/160` suffice) | **open: the open input**. Proved at strong coupling only | `RH.OneBox.SmallBox`, `fluxFrac_le_boxDefect`, `boxDefect_le`, `smallBox_of_sectors`, `boxDefect_two_three`. From the transfer operator's rate: `RH.CentreFlux.boxDefect_le_spectral` (the defect of one box is at most `2 r^{L₀−2}(1 − λ²)/λ²` for a spectral ratio `r` on the side `2L₀`), so `smallBox_rate`: `SmallBox N β` for `0 ≤ β ≤ 1/20000` with the box `L₀ = 3`. For every `SU(N)`: the `Z_N` twist, `chargedFrac_le_boxDefect` (the charged weight is at most the defect); for odd `N` the `Z₂` flux sector is empty (`central_sq_eq_one`). The electric flux weight of a box is the weight of odd 't Hooft flux in the character expansion (`fluxZ_eq_oddWrap`), and for `SU(2)` that sum runs only over patterns with at least `L²` faces of odd flux (`RH.ToricCode.fluxZ_eq_oddWrap_area`, `sq_le_card_odd`, 2026-12-25): the counting half of an area law for the electric flux, with no bound on the weights and no count of the patterns. Since 2026-12-25 (`Vendor/Whole/Dec25/YmChainJoins/`): for `SU(2)` no box of fixed side meets the criterion at all large `β`: `boxDefect 2 β L₀ > 1/80` eventually, for each `L₀ ≥ 2` (`fixed_box_fails`), because the electric flux weight of a fixed box is at least `1/8 − ε` at weak coupling (`fluxFrac_two_ge`, from `⟨(tr P/2)²⟩ ≥ 1/4` for the Polyakov loop, `loop_moment_ge`). So the box of link 5 must grow with `β`; the threshold and the rate are not computed, and `SmallBox 2 β` is neither proved nor refuted |
 | 6 | From the lattice gap to OpenAI's family: their family runs at couplings above 650000, so the gap is needed there, as `FoldTrajectory.RatioBaseAt` at their reference coupling, and then carried down their levels (`RatioCompressionAt`, `HalfTrajectoryCompressionAt`, `DoublingBoundAt`), giving the target at connected groups (`LeeYangBase.jointExistenceWithGapConnected_of_leeYangBase`); several components need `ComponentsTerminal` | **open** | ym_gap (`.lake/ym_gap`); these modules import OpenAI's whole construction and are not built at our pin; YM_MAP §8.5 |
 | 7 | OpenAI's Yang–Mills Lean and ym_gap at our pin, so that 1–6 and the target meet in one build | **done for links 1–2, the target's statement, and ym_gap's lattice lines** | `Ports/OpenaiYm`, library `OpenaiYmPort`: 43 modules, the import cone of `RH.OpenaiLawBridge` and `ChallengeSpec` (`intake/raw/plans_2026-12-23/openai_ym_port/NOTES.md`). ym_gap in the build (`Vendor/Whole/Nov17/YmGapNewer/`, 2026-12-24): `SurfaceGravity`, `ErgoHecke`, `BlockAndCurve`, `ZeroPair`, and 25 more by `scripts/ymgap_port/bring_in.py`: `ErgoStiffness`, `HoloCoupling`, the stiffness line (`WilsonLoop` … `StiffnessPair`) and the Tomboulis–Yaffe chain (`SliceGaussLaw` … `KanazawaEndgame`). `HasMassGap`, `JointExistenceWithGap` and link 6's modules are not in the build |
 
@@ -193,6 +193,22 @@ What its check found in the statement (`notes/Root.verify.md`, third pass; not r
 Next step in `notes/Root.md`: convergence along subsequences of the correlations of `latState` for the Gowdy couplings, uniformly in
 the number of points (the time-dependent analogue of `ManyPoints.Compactness`).
 
+**That step, 2026-12-25** (`Vendor/Whole/Dec25/RootIILimit/`, 47 theorems, checked by three independent agents; Root II is still
+not proved).
+- At each finite number of points the Gowdy lattice evolution is unique and commutes with the translation of the circle
+  (`gowdyFlow_unique`, `flow_translation`); the evolved lowest state is not the lowest state later (`lowest_not_followed`).
+- The convergence holds, along a subsequence of any sequence of lattices, under one named bound, `UniformTimes` (the insertions
+  are continuous in time uniformly in the number of points): a `GowdyField` with `IsLimit` and nine of the thirteen clauses
+  (`exists_isLimit_gowdy`). The four missing are `time_slice`, `causal`, `signal`, `decoupling`. `UniformTimes` is proved only
+  for constant observables.
+- The statement: `RootII'` adds a clause tying `U` to the lattice evolutions through reference states for each time, and a
+  decoupling clause; `RootII' → RootII`. `RootIIRen` also weakens `Renormalised` so that the insertion factor may grow with the
+  number of points; it is the version that addresses all three defects, and it does not give `RootII`. `U = 1` is still
+  allowed after the repair (the content is in the overlaps of the reference states), and neither statement is known to be
+  satisfiable.
+- Open, in order: `UniformTimes` for the actual insertions; a finite speed bound uniform in the number of points; whether
+  the evolution clause can be met.
+
 **The rotating hole inside this statement** (2026-12-24 evening and 2026-12-25; each module has its `Axioms/` file).
 - The interior of the hole is a Gowdy space-time. `KerrInterior`, `KerrMirror`: the two wedges where the area of the symmetry torus
   is a time. `KerrWhole`: the whole interior in one chart with the bulk time `u` (`kerr_whole_isVacuum`,
@@ -233,6 +249,12 @@ factor, `hecke_horizon_of_einstein`).
 **Where the targets meet.** Five places, each a link of both chains:
 - **Ramanujan.** The arithmetic built for the shtukas (§4) is `RamanujanPetersson` for the gravity waves (§1) and the spectral gap
   of the Brandt walks on the Yang–Mills side. For the walks it is proved at every prime level with no hypothesis (§4).
+  Since 2026-12-25 it has a third instance, on the gauge group itself: the walk on `SU(2)` by the Hurwitz quaternions of norm
+  `p` has, at spin `n/2`, the Hecke eigenvalues of weight `n + 2` and level 2 (`RH.EichlerLink.eichler_link`, every `n` and `m`),
+  and its Ramanujan bound `RH.HurwitzWalk.RamanujanAtTwo` has the same shapes as the waves' (`ramanujanAtTwo_iff_no_two_horizons`,
+  `_iff_local_rh`, `_iff_walk`: the walk's bound is `2√p/(p + 1)`, the Wilson factor at the bridge coupling and the inner
+  horizon's angular velocity). Proved by the kernel at `p = 3`, spins 3, 4, 7; in general it is Deligne's bound at level 2, not
+  in the tree for weight `≥ 3` (`deligne_at_two_gives_all` puts every consequence on that one hypothesis).
 - **The covers.** The Hecke operators are sums over the covers of the hole's symmetry torus, and the sum over all covers is the
   wave times its `L`-function (`wave_cover_sum`); the poles of each Euler factor are the horizons of the wave's hole
   (`euler_pole_iff_horizon`).
@@ -241,8 +263,16 @@ factor, `hecke_horizon_of_einstein`).
   bounded by that stiffness (`wilson_le_stiffness`, §2).
 - **The class model.** The Brandt walks have a gap from Ramanujan. The step from the walks to the `ℤ⁴` lattice (`ClassDefect`)
   is open, and it is the one place a Brandt object could meet link 5 of §2. At a large Hecke degree the matched coupling is in the
-  range where the 4D gap is proved (`RH.HeckeCoupling.matched_uniformGap`).
-- **C7.** Yang–Mills on a dynamical metric is the statement in which the two targets are one.
+  range where the 4D gap is proved (`RH.HeckeCoupling.matched_uniformGap`). Since 2026-12-25: ym_gap's class *block* models are
+  not that place. `ClassBlockInput` and its eight variants are each equivalent to the decay of the two descent terms, with no
+  class in it (`RH.YmGapSupplied.class_inputs_tfae`, `coarseClassInput_iff`), so Ramanujan cannot help with them; what is open on
+  that route is `DescentDecay`. Reading A (`ClassTimeModel`, an equation between the transfer step and the half-step) is untouched.
+- **C7.** Yang–Mills on a dynamical metric is the statement in which the two targets are one. Since 2026-12-25 (`Vendor/Whole/Dec25/HurwitzGauge/`) a
+  Hecke object is a gauge weight in Lean: the conjugation-averaged Hurwitz step on each plaquette. In two dimensions its
+  Wilson loops and torus partition function are given by the level-2 Hecke eigenvalues, with an area law and nothing assumed
+  (`hurwitz_loop_gap`, `hurwitz_torus`). In four dimensions `k ≥ k₀(p)` steps give a gap uniform in the volume
+  (`hurwitz_fourD_gap`), but only because the weight is then nearly constant: the same theorem holds for any non-central
+  element of `SU(2)`, and no 4D observable carries the eigenvalues. C7 stays open.
 
 ## 4. The proved inputs, and what each feeds
 
@@ -722,3 +752,51 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   `p` in `m`, `m ± n`, and both primes in `n` is the descent). The full answer in these classes is Tunnell's criterion
   (counts of `2x² + y² + 8z² = n` against `2x² + y² + 32z² = n`), which needs Waldspurger's formula for `L(E_n, 1)`; that
   formula is not on disk in any form (only the numerical Gross–Waldspurger receipts at Brandt levels).
+- PROVED (`Vendor/Whole/Dec25/{EichlerHurwitz, EichlerTheta, EichlerLink}/`, 14 modules, 113 theorems, standard axioms; commits
+  `1f7719e45`, `a29a1b621`, `cccd625a7`; Tom: "Prove the link for every p and n, starting from what's already in the tree"):
+  **Eichler's link at the Hurwitz order.** For every `n ≥ 1` there are `invDim n` normalized Hecke eigenforms `g_i` of weight
+  `n + 2` on `Γ₀(2)` with `Σ_{N x = m} tr Symⁿ(x) = 24 Σ_i a_{g_i}(m)` for every `m ≥ 1` (`RH.EichlerLink.eichler_link`). ym_gap's
+  `HalfStepLetters` had it by the kernel for `m ≤ 3`, `n ≤ 14`.
+- PROVED (`Vendor/Whole/Dec25/EichlerNew/`, 9 modules, checked here; not committed): `dim S_k(Γ₀(2)) = ⌊k/4⌋ − 1` for every even
+  `k` (`dimGammaZeroTwo`), so `dim S_{n+2}(Γ₀(2)) = invDim n + 2 dim S_{n+2}(SL₂ℤ)`; every form of the link has `a(2)² = 2ⁿ` and
+  `U₂² = 2ⁿ` on their span. That the `g_i` are exactly the forms new at 2 is conditional on `MultOne` and `EichlerBasisAt2`
+  (`eichler_jacquet_langlands_two'`); neither is proved.
+- PROVED (`Vendor/Whole/Dec25/{HurwitzWalk, SpinCharacters}/`, 14 modules, checked here; not committed): the link as the spectrum
+  of the walk on `SU(2)`; Hecke's bound from the quaternion side with nothing assumed; `RamanujanAtTwo` in seven shapes; spin 0 is
+  the photon; the first coefficients of the level-2 newforms of weights 8, 10, 14, 16 as theorems (they agree with LMFDB's
+  `2.8.a.a`, `2.10.a.a`, `2.14.a.a`, `2.14.a.b`, `2.16.a.a`). CONDITIONAL on Deligne's bound at level 2
+  (`RH.SpinCharacters.FormsRamanujan`): the Sato–Tate law of the Hurwitz angles and the equidistribution of the Hurwitz points.
+- PROVED (`Vendor/Whole/Dec25/YmGapSupplied/`, checked here; not committed): nine of ym_gap's class-model inputs are each
+  equivalent to `DescentDecay` (`class_inputs_tfae`); the lattice collaboration's `TwoWidthBound` and `ProjectedTwoWidthBound` hold
+  from the root (RH in another form). NEG, read in ym_gap's source and not compiled here: `FamilyBlockStart` and `FamilyBoxStart`
+  give `FamilyPeriodRate`, which ym_gap refutes (`PeriodRateRefuted.not_periodRate`); five more listed inputs are reported false by
+  the same kind of chain and were not confirmed here.
+- PROVED (`Vendor/Whole/Dec25/TwinObjects/`, checked here; not committed): on every `L⁴`, for `SU(2)`, a 't Hooft twist has a flat
+  twisted configuration exactly when `n₀n₅ + n₁n₄ + n₂n₃ = 0`; hard twists have `Z(n)/Z(0) → 0` as `β → ∞` (`flat_iff`,
+  `hard_ratio_tendsto`). The `β₀` depends on `L`, so this does not touch link 5.
+- STARTED (2026-12-25, ten agents, nothing reported yet; Tom: "you should be scouring and understanding the rootsII what needs to
+  close", "putting a bunch of agents to stitch all this stuff together"): Root II's compactness and the repair of its three
+  defects; `ContinuumCore` by the one-box method; `NoEscape`; `SymSqEntire`; the doors to `RamanujanPetersson` and
+  `WaveZerosOnLine`; the Hurwitz walk as a gauge theory's weight (C7); the hole's torus, covers and closed orbits (C1, C3, C4 of
+  the big picture); the Yang–Mills chain's joins at links 5 and 6; `CountCL` at odd primes; inputs proved in the ports, wired.
+- PROVED, with the open input still open (`Vendor/Whole/Dec25/CircleBox/`, 28 theorems, checked by two independent agents:
+  confirmed with caveats; not committed): `ContinuumCore T` is **not** proved. Necessary conditions on its coupling with
+  nothing assumed (`core_coupling`, `core_gap_bounded`); the one-box criterion on the circle of tables with the two-way defect,
+  conditional on the named input `SpaceSpectral`; `ym_slab` on the Yang–Mills side. NEG: the size defect `1 − Z(2n)/Z(n)²`
+  alone does not give a gap (shown for an abstract sequence, `space_defect_blind`); reflection through a link fails for one
+  link at very small steps (`link_weight_not_positive`).
+- PROVED, headline corrected by the check (`Vendor/Whole/Dec25/HurwitzGauge/`, 48 theorems; three independent checkers; not
+  committed): the Hurwitz step as a lattice gauge weight. 2D: loops `κ_n(p)^A`, an area law with nothing assumed, the torus over
+  the level-2 eigenforms. 4D: a uniform gap for `k ≥ k₀(p)` steps. NEG on the reading: the 4D gap uses only that the weight is
+  nearly constant (the same theorem compiles for one arbitrary non-central element), so it carries no Hecke structure into four
+  dimensions; positivity of that transfer operator is not proved.
+- RESTATED, not proved (`Vendor/Whole/Dec25/SymSqEntire/`, checked): `SymSqEntire ↔ RankinDivisible ↔ SymSqSeriesEntire`.
+- PROVED, a constraint on link 5 (`Vendor/Whole/Dec25/YmChainJoins/`, 32 theorems; three independent checkers, confirmed with
+  caveats; not committed): for `SU(2)`, `boxDefect 2 β L₀ > 1/80` for all large `β` at each fixed `L₀ ≥ 2` (`fixed_box_fails`).
+  The box of the one-box criterion must grow with `β`. Links 5 and 6 stay open. Also: `UniformGap` is ym_gap's `SliceRatio`
+  at every large side (`uniformGap_iff_sliceRatio`); `HasRatio` as "no negative plane" of the Krein pencil
+  (`hasRatio_iff_no_negPlane`). The `ChainOpen` theorems are bookkeeping.
+- PROVED, with Root II still open (`Vendor/Whole/Dec25/RootIILimit/`, 47 theorems; three independent checkers, confirmed with
+  caveats; not committed): uniqueness of the Gowdy lattice evolution; a limit field with nine of the thirteen clauses,
+  conditional on `UniformTimes`; the statement repaired as `RootII'` and `RootIIRen`. FIX to the builder's report: the
+  unconditional fixed-`n` continuity is `insertion_continuous`; `uniformTimes_all` assumes `UniformTimes`.

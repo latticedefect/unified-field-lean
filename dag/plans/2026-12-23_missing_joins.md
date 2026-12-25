@@ -243,9 +243,47 @@ of all 113,344 Lean files on disk outside `.lake/packages` (`intake`, `Ports`, `
 `RH.D16Rung.WittRank16` (11 users) was on this list and is proved since, in `WittRoots` and `WittSixteen`:
 `RH.WittRoots.witt_of_rootData` with `rootData_of_goodLat`, composed in `WittRoots/Axioms/WittRoots.lean`.
 
-**Proved, with users to restate once `OggTheorem` is settled:** `RH.OggShtuka.OggCurves` (15 users; `RH.OggTheorem.oggCurves`
-is another session's work in progress), and through it `RH.OggShtuka.OggRings` (7) and `RH.OggShtuka.Ogg` (7, on the shtuka's
-places, by `RH.HeckeMatchLevelOne.flipTrivial_one_iff_j_frob`).
+**Done since:** Ogg's theorem is proved and its 28 users restated (`Vendor/Whole/Dec24/OggTheorem/OggApplied.lean`, 2026-12-25).
+
+## 9. What the scan of section 8 could not see, 2026-12-25
+
+Tom, 2026-12-25: "what else are you missing dud".
+
+Section 8 matched named statements with no argument, and counted users only outside `.lake/ym_gap`. It missed three kinds of
+link.
+
+**1. A statement that takes a parameter.** 27 are proved for every argument and still assumed somewhere; most of those matches
+are one name used for two things. The real one is `ModularCurve.KroneckerCongruence p data`, proved at every prime by
+`ModularCurve.kroneckerCongruence_of_prime` and taken as a hypothesis by 50 theorems (56 with their vendored copies). Filled:
+`Vendor/Whole/Dec25/KroneckerSupplied/` (the command `fill_congruence`, 50 theorems, standard axioms). One input fewer each, not
+new mathematics; ten start from the forms of `RH.FltInputs` that already have their Fermat inputs.
+
+**2. A hypothesis written out in full instead of named.** 5,191 distinct ones; 62 are the statement of a theorem. The widely used
+ones are the window levels `PFLevel` in the doors to RH, which the root already gives. The rest are steps inside one proof.
+
+**3. One object defined twice.** 644 definitions are written twice in different folders, 104 of them under different names. Most
+are copies made on purpose (vendored, or restated to keep imports small). Pairs across subjects that no file names together:
+
+| object | one side | other side |
+|---|---|---|
+| the half-step on the classes, `Σ_j count i j · u_j` | `YangMills.IcosianBaseChange.step` (ym_gap) | `RH.ThetaLifts.hecke`. **Joined:** `RH.IcosianEveryLevel` |
+| `n₀n₅ + n₁n₄ + n₂n₃` on the six planes, over `ℤ/2` | `YangMills.TwistFano.kappa` (ym_gap) | `YMCentre.Twist.q` (the twisted torus) |
+| `Σ_{i ≤ k} αⁱ β^{k−i}`, the character of spin `k/2` | `YangMills.HalfStepLetters.hsum` (ym_gap) | `RH.RankinPower.symSum` (Deligne's mechanism for `τ`) |
+| the dot product of two quaternions | `YangMills.PlaquetteAngle.dot` (ym_gap) | `RH.HurwitzWilson.dotZ` |
+| the zeta polynomial of the Golay code | `RH.CodeZeta.golayPz`, `q13R` | `RH.CodeLadder.golayCoeffs`, `golayRreal` |
+| `m² + mn + n²` | `Thermo47.Nhex` (packing) | `RH.ColourGlue.quad`, `RH.EisensteinTorus.eisForm` (SU(3)) |
+
+**Joined: the first row.** ym_gap assumes `WeilEveryLevel`, the bound of Ramanujan and Deligne at every prime level. The shtuka
+side has it as `RH.FltInputs.ramanujan_every_level`. `Vendor/Whole/Dec25/IcosianEveryLevel/`: `icosian_every_level`
+(`‖(B² − 2ℓ)u‖² ≤ (2ℓ)²‖u‖²` on mass zero, at every prime level `p` and every prime `ℓ ≠ p`), `icosian_two_every_level` (`B² − 4`,
+the base change to `ℚ(√5)`), `tower_every_level` (the bound at every layer of the cyclotomic `ℤ₅`-tower). The eigenvalue bound was
+here before (`RH.FltInputs.ExponentEveryLevel.rung_every_level`); new are the operator inequality and the tower with no
+hypothesis. `WeilEveryLevel` as ym_gap states it, for every finite set of `j`-invariants closed under 2-isogeny, is not proved:
+that such a set is the supersingular one is missing.
+
+**Left, the next joins:**
+- ~~ym_gap's `HalfStepLetters`, Eichler's theorem at the Hurwitz order for every `p` and `n`~~ **Joined:** section 10.
+- ym_gap states about a hundred more named inputs that the scan finds no theorem for; most are its own family bounds for the 4D gap.
 
 ## 10. Eichler's link at the Hurwitz order, 2026-12-25
 
@@ -269,3 +307,182 @@ eigenforms are linear algebra on top.
 **Left:** that the `g_i` are distinct and are all the newforms of level 2, i.e. Jacquet–Langlands at the Hurwitz order. Its first
 step, `invDim n = dim S_{n+2}^new(Γ₀(2))`, agrees with the dimension formula for every `n < 400` (computed, not in Lean); with it
 and multiplicity one the `g_i` are LMFDB's newforms by label.
+
+**The open half, first pass** (`Vendor/Whole/Dec25/EichlerNew/`, 2026-12-25, 41 theorems). With no hypothesis: every `g_i` has
+`a(2)² = 2ⁿ` (the norm-4 quaternions are twice the units) and `U₂² = 2ⁿ` on their span, the size and the operator relation of a
+form new at 2; an old combination of `f(τ)`, `f(2τ)` with that size needs `a₂(f)² = 9·2ⁿ`; the number of distinct eigenvalue
+systems is at most `dim S_{n+2}(Γ₀(2))`, which is at most `invDim n + 2 dim S_{n+2}(SL₂ℤ) + 1` (Sturm, index 3); the arithmetic
+identity `invDim n + 2 d₁(n+2) = (n+2)/4 − 1` for every even `n ≥ 2`. What is left is now four named statements:
+
+| hypothesis | says | status |
+|---|---|---|
+| `DeligneAtTwo n t` | `‖t‖² ≤ 8·2ⁿ` for `t = a₂` of a level-1 eigenform of weight `n + 2` | Deligne; nowhere in the tree for weight `> 2` |
+| `MultOne n` | invariant eigenvectors agreeing at every prime are equal | proved when `invDim n ≤ 1` (`n = 6, 8, 14, 16`) |
+| `EichlerBasisAt2 n` | every normalized eigenform with `a(2)² = 2ⁿ` comes from an invariant eigenvector | Eichler's basis problem at level 2 |
+| `DimGammaZeroTwo k` | `dim S_k(Γ₀(2)) = k/4 − 1` | **proved** for every even `k` (`dimGammaZeroTwo`, same day): Sturm sharpened by one at the second cusp, and the forms `D·A^i·B^j` built from the link's weight-8 form, the Hurwitz theta series and `E₄` |
+
+Under `MultOne` and `EichlerBasisAt2` the forms new at 2 are exactly the `invDim n` forms of the link
+(`eichler_jacquet_langlands_two'`), and `dim S_{n+2}(Γ₀(2)) = invDim n + 2 dim S_{n+2}(SL₂ℤ)` holds with nothing assumed
+(`finrank_eq_new_add_old`). Three hypotheses are left: `DeligneAtTwo`, `MultOne`, `EichlerBasisAt2`.
+
+## 11. ym_gap's inputs with no theorem, sorted, 2026-12-25
+
+Tom, 2026-12-25: "can you deploy agents to do all the stiching more", "be aggresive and a little speculative we should see how
+things fits".
+
+The scan lists about a hundred named inputs of ym_gap (`def X : Prop`) that its theorems assume and no theorem concludes. The
+first 45 were read against the rest of the tree. Lean: `Vendor/Whole/Dec25/YmGapSupplied/` (13 theorems, standard axioms).
+
+**What came of it.**
+1. **The class-model inputs carry no number theory.** `ClassBlockModel` (`.lake/ym_gap/YMGap/ClassClock.lean:299`) bounds a
+   descent term by `K·|⟨f, S^{J(r)} h⟩|` with `f`, `h` chosen after the configuration and the clock `J` bounded below only. A
+   slow clock on any live family makes the right side larger than a given exponential, so the model exists exactly when both
+   descent terms decay (`exists_classBlockModel_of_decay`, `class_inputs_tfae`, `coarseClassInput_iff`). Nine inputs are one
+   statement, `DescentDecay`, about the Wilson theory alone. Supplying Ramanujan (section 9) cannot help with them. Reading A
+   (`ClassTimeModel`, whose `time` field is an equation) is not touched by this.
+2. **Two bounds of the lattice collaboration hold from the root:** `V265.TwoWidthBound`, `V298.ProjectedTwoWidthBound`
+   (`twoWidthBound`, `projectedTwoWidthBound`, `rh_iff_twoWidthBound`). RH in another form.
+3. **Seven listed inputs are false by ym_gap's own theorems.** Read in its source, not compiled in this tree (its pin is Lean
+   4.32). Confirmed in source: `familyPeriodRate_of_blockStart`, `familyPeriodRate_of_boxStart` (`PeriodRate.lean:67`,
+   `BoxDoor.lean:318`) against `not_periodRate` (`PeriodRateRefuted.lean:402`).
+
+| input (theorems assuming it) | class | what was found |
+|---|---|---|
+| `ConditionalInput` (17) | implied | by any class block input; with projected decay it is `DescentDecay` |
+| `FluxDefect.Sectors` (14) | proved here | `sectors_box`, `su2_flux_split` on `RH.OneBox` |
+| `PositiveEigenfunction.Doeblin` (13) | proved here | `exists_doeblin`, `siteKernel_doeblin`; the constant depends on the volume |
+| `V298.ProjectedTwoWidthBound` (13) | proved here | `projectedTwoWidthBound`, from RH |
+| `FamilyBlockStart` (11) | false | gives `FamilyPeriodRate`, refuted by `not_periodRate` |
+| `IcosianBaseChange.WeilEveryLevel` (9) | open | the supersingular form is done (section 9); open: a finite 2-isogeny-closed set of `j` is the supersingular set |
+| `CubicRoute.FamilyCubicStart` (9) | false (read) | gives `FamilyPeriodDefect`; its refutation is one step from `periodDefect₂_ge` |
+| `TimeDefectRoute.FamilyTimeDefect` (8) | open | a small, slowly growing time defect on a fixed box along the family |
+| `YMCentre.Literature.OpenLiteratureStatements` (7) | open | Osterwalder–Schrader reconstruction and the boost to the mass shell |
+| `TransferInput` (6), `ReconstructionInput` (4) | open | lattice clustering to Euclidean-time clustering |
+| `ClusteringInput` (5) | open | the mass gap, in clustering form |
+| `SheetDoor.FamilySheetPurityHalves` (5) | false (read) | chain to `FamilyOwnStart`, refuted by `TwoComponent.not_ownStart` |
+| `SectorProductQ.SOInput₂`, `ComponentsOffBlock` (5 each) | open | the terminal statement at groups with several components |
+| `ReferenceGap` (5) | implies | with `ProjectedInputRef`, `ConditionalInput` gives `ClassBlockInput` (`classBlock_of_reference`) |
+| `ProofPath.FamilyBelowHagedorn` (5) | implies (read) | with the slice gap input gives the false `FamilyPeriodDefect` |
+| `OpeningTrace.PairGrowth` (5) | open | transverse subadditivity of the defect |
+| `V265.TwoWidthBound` (5) | proved here | `twoWidthBound`, `rh_iff_twoWidthBound` |
+| `ThermalByDefect` (4) | open | excited-state weight bounded by the time defect |
+| `FamilyCentreStiffHalves` (4 + 4) | false (read) | `centreHalves_of_centreStiff`, then the chain to `not_ownStart` |
+| `FluxTelescope.FamilyAreaStartHalves` (4) | false (read) | `vortexArea_of_areaStart`, then the same chain |
+| `FamilyBoxStart` (4) | false | gives `FamilyPeriodRate`, refuted by `not_periodRate` |
+| `HalfTrajectory`, `TrajectoryClosure`, `FoldStar` (4 each) | open | compression down the levels with a base at `bar` |
+| `CoarseClassInput` (4) | equivalent | to `DescentDecay` (`coarseClassInput_iff`) |
+| `ClassTimeInputEveryLevel` (4) | open | reading A on some prime level |
+| Poincaré, resonance and ratio-compression inputs (3 each) | open | a uniform slice gap along the family in several forms |
+| `ThermalContraction.Chess` (3) | proved here | `box_chess` |
+| `StiffnessIteration.IterationByGroup` (3) and four more | false already | ym_gap's `not_iterationByGroup`, `not_familyScalarCentreHalves`, `not_rungsReferenceByGroup`, `not_levelCount`, `not_torusStartConst` |
+| flow, rung, holographic and slab inputs (3 each) | open | the base at `bar` and its transport |
+
+**Left:** compile the refutations (needs ym_gap's cone at this pin); instantiate `World` with OpenAI's `YM.Family`; the inputs past
+the 45th; `WeilEveryLevel` as stated, `MassEveryLevel`, `IcoTraceEveryLevel`, `IwasawaZero`. What is open on this side is
+`DescentDecay` and the Osterwalder–Schrader inputs, not the class models.
+
+## 12. The character of spin `n/2`, written eight times, 2026-12-25
+
+Section 9's table listed `YangMills.HalfStepLetters.hsum` against `RH.RankinPower.symSum`. There are eight copies, in bodies of
+work that do not cite one another: ym_gap's `hsum` and `symTr`, `RH.RankinPower.symSum` (Deligne's mechanism for `τ`),
+`RH.BilliardBound.symTrace`, `RH.LefschetzTau.symTrace` (by trace and norm), `RH.BoostRotation.heckePow` and `su2Char`,
+`RH.LucasDiophantine.lucasU`, `RH.BerryPhase.heckeTower`, and Mathlib's Chebyshev `U`. **Joined:**
+`Vendor/Whole/Dec25/SpinCharacters/` (`one_function`; 43 theorems, standard axioms).
+
+What the join gave that no side had:
+- ym_gap's kernel table of the Hurwitz sums is now a set of corollaries of `RH.EichlerLink.eichler_link`, and the eigenvalues it
+  read from LMFDB are theorems about cusp forms on `Γ₀(2)`: `a(2), a(3), a(5), a(7)` at weights 8, 10 and 16, and both forms of
+  weight 14 separated (`eigenform_twelve`). Compared with LMFDB's `2.8.a.a`, `2.10.a.a`, `2.14.a.a`, `2.14.a.b`, `2.16.a.a`: all
+  agree.
+- `a(pʳ) = symSum α β r` for every normalized eigenform of any weight and level (`qCoeff_prime_pow_eq_symSum`); the tree had it
+  only for single cases.
+- The link as an identity between two characters (`double_character`, `double_character_prime_pow`), and a Sato–Tate law for the
+  Hurwitz angles at one prime as `p → ∞`, conditional on Deligne's bound at level 2 (`hurwitz_satoTate`).
+
+**Left:** Deligne's bound for weight `≥ 3` is not in the tree; with it the law holds with nothing assumed. Section 9's other pairs
+(`TwistFano.kappa`, `PlaquetteAngle.dot`, `golayPz`, `Nhex`) are with the `TwinObjects` job.
+
+## 13. The Hurwitz walk on `SU(2)`, 2026-12-25
+
+Eichler's link read as a spectrum: the step by the Hurwitz quaternions of norm `p`, on the binary forms of degree `n`, has the
+Hecke eigenvalues of weight `n + 2` and level 2. Lean: `Vendor/Whole/Dec25/HurwitzWalk/` (61 theorems, standard axioms).
+
+- With nothing assumed: `‖a(p)‖ ≤ (p + 1)√pⁿ` for every form of the link (`eichler_link_bounded`); the eigenvalues are real.
+- `RamanujanAtTwo n p` in seven equivalent shapes: the forms' coefficients, the operator, the walk's bound `2√p/(p + 1)`, a real
+  angle, the roots' modulus, the local zeros on `Re s = ½`, no two real horizons at `q = p^{n+1}`. Proved by the kernel at
+  `p = 3` for spins 3, 4, 7.
+- Spin 0 is the photon, `p + 1`, and breaks every shape (`hurwitz_walk_photon_and_cusp`).
+- Equidistribution of the Hurwitz points of norm `p^k` under `RamanujanAtTwo`; with nothing assumed at spins 3, 4, 7 along `3^k`.
+- One hypothesis: Deligne's bound for the eigenforms on `Γ₀(2)` (`RH.SpinCharacters.FormsRamanujan`) gives all of it, with the
+  Sato–Tate law of section 12 (`deligne_at_two_gives_all`).
+
+**Left:** Deligne's bound for weight `≥ 3` at level 2 (not in the tree); the strict gap `WalkGap` for every `n ≥ 1` with nothing
+assumed (`walkGap_iff` says exactly what must be excluded). The bound `2√p/(p + 1)` is the Wilson factor at the bridge coupling
+of `p` and the inner horizon's angular velocity (`RH.PenroseProcess.wilson_factor_eq_spin`,
+`RH.PictureJoins.inner_omega_eq_wilson`); that join is with the `HurwitzGauge` job.
+
+## 14. Section 9's other pairs, joined, 2026-12-25
+
+`Vendor/Whole/Dec25/TwinObjects/` (11 modules, 89 theorems, standard axioms). The four pairs of section 9's table and eleven
+smaller ones from the scan's list.
+
+| pair | identification | what the join gave that neither side had |
+|---|---|---|
+| `TwistFano.kappa` / `YMCentre.Twist.q` | `kappa_eq_q` (`rfl`) | on every `L⁴`, `SU(2)`: flat twisted configurations exist iff `q n = 0` (`flat_iff`); hard twists have `Z(n)/Z(0) → 0`; ym_gap's exchange through the fourth axis fails at large `β` (`exchange_through_ell_fails`). `β₀` depends on `L` |
+| `PlaquetteAngle.dot` / `HurwitzWilson.dotZ` | `dot_eq_dotZ` (`rfl`) | the plaquette-area moments over the Hurwitz quaternions of norm `k`: `12k`, `160k²`, and the third carries the weight-8 eigenform of Eichler's link (`area_third_eigenform`) |
+| `CodeZeta.golayPz` / `CodeLadder.golayCoeffs` | `golayPz_eq` (`rfl`) | Duursma's two forms agree; the Golay zeta is no curve's (`golay_not_curve`) |
+| `Thermo47.Nhex` / `ColourGlue.quad` / `eisForm` | `rfl` | the shell count for every `n`; shells split by colour (`shell_quark`); `E₄` from hexagonal shells (`e8_colour_series`) |
+
+Left of the scan's list: the pairs that are one subject copied on purpose, the ones about `ζ` or a generic function (only a
+renaming), and those not examined one by one (the `Q2q`–`Q4q` enclosures, `ofVec`/`ofFn8`, `basis`/`ev`, the height functions).
+
+## 15. The proof path's open inputs, taken one by one, 2026-12-25
+
+Tom, 2026-12-25: "you should be scouring and understanding the rootsII what needs to close", "putting a bunch of agents to
+stitch all this stuff together". One job per open input of `LIVE_PROOF.md`; each result is checked by independent agents
+before it is entered here.
+
+**`ManyPoints.ContinuumCore T`** (`Vendor/Whole/Dec25/CircleBox/`, 28 theorems; two checkers, confirmed with caveats). Not
+proved. What is now known:
+- Any coupling that satisfies the core has `g_n⁻⁴ (n+1) > π²Δ/(2e₀)` for all large `n` and a bounded physical gap, with
+  nothing assumed (`core_coupling`, `core_gap_bounded`). The small-coupling comparison window holds none of them.
+- The one-box method runs on the circle with the two-way defect `1 − Z(2t,2N)/Z(t,N)⁴`, conditional on one named input,
+  `SpaceSpectral T ε` (a symmetric transfer operator along the circle), proved at `ε = 0` only.
+- The gap gives `Clustering` and nothing else of the core; `UniformTime`, `SpeedOne`, `Interacting` are untouched.
+- Next: `SpaceSpectral` for `ε > 0`; then the three untouched clauses for an actual coupling.
+
+**`WaveRamanujan.SymSqEntire`** (`Vendor/Whole/Dec25/SymSqEntire/`, 7 theorems; one checker, confirmed with caveats). Not
+proved. Equivalent with nothing assumed to `RankinDivisible` and to `SymSqSeriesEntire`, the form Shimura's integral gives.
+Toward the integral the tree has the theta function under `T²` and `S` (`RH.HeckeDimension.thetaFn_mem`), generators of
+`Γ₀(4)` (`Gamma0_four_le_H`), OpenAI's `unfold_tile`, and the weight-0 `eisStar` as a template. Missing: the theta multiplier,
+the half-integral weight Eisenstein series with its continuation, the unfolding against theta, the identity with
+`L(Sym²)/ζ(2s)`. Next: the design of the integral as one interface module, then one builder per piece (started).
+
+**C7, a Hecke object in a gauge theory** (`Vendor/Whole/Dec25/HurwitzGauge/`, 48 theorems; three checkers: Lean confirmed,
+headline corrected). C7 stays open.
+- In two dimensions the Hecke eigenvalues are in the observables: Wilson loops `κ_n(p)^A`, an area law with nothing assumed
+  (`hurwitz_loop_gap`), the torus partition function as a sum over the level-2 eigenforms (`hurwitz_torus`).
+- In four dimensions the theory with `k ≥ k₀(p)` conjugation-averaged Hurwitz steps on each plaquette has a gap uniform in the
+  volume (`hurwitz_fourD_gap`), but only because its weight is nearly constant: the same theorem holds for the steps of any
+  non-central element of `SU(2)` (compiled by a checker). No 4D observable carries the eigenvalues.
+- Next: a 4D observable that does (the Wilson loop of the 4D theory to leading order in the strong-coupling expansion is
+  `κ_n(p)^k` per plaquette), positivity of the transfer operator for even `k`, and the density statement as a module.
+
+**Yang–Mills links 5 and 6** (`Vendor/Whole/Dec25/YmChainJoins/`, 32 theorems; three checkers, confirmed with caveats). Both
+open.
+- Link 5: for `SU(2)` no box of fixed side meets the one-box criterion at all large `β` (`fixed_box_fails`); a small box, if
+  there is one, has a side that tends to infinity with `β`. No threshold, no rate, `SU(2)` only.
+- Link 6: `UniformGap` is ym_gap's `SliceRatio` at every large side (`uniformGap_iff_sliceRatio`), and one small box at the
+  reference coupling gives two of ym_gap's four inputs there. The families are a stand-in until OpenAI's are at this pin.
+- Next: the rate at which the box must grow (an upper bound on the defect of a box of side `L₀(β)`); the same lower bound for
+  `SU(N)`, `N > 2`; the per-group door of ym_gap as one compiled statement.
+
+**Root II** (`Vendor/Whole/Dec25/RootIILimit/`, 47 theorems; three checkers, confirmed with caveats). Not proved.
+- At each finite number of points: the Gowdy lattice evolution is unique and translation covariant; the lowest state is not
+  followed by the evolution (`lowest_not_followed`).
+- Compactness: a limit field with nine of the thirteen clauses, conditional on `UniformTimes` (equicontinuity in time uniform in
+  the number of points). Missing clauses: `time_slice`, `causal`, `signal`, `decoupling`.
+- The statement: `RootII'` (evolution and decoupling clauses added, `→ RootII` proved) and `RootIIRen` (also the weaker
+  renormalisation; the one to aim at; does not give `RootII`). Neither is known to be satisfiable, and `U = 1` is still allowed.
+- Next: `UniformTimes` for the actual insertions; a finite speed bound uniform in the number of points (`LatticeCausal`);
+  whether `EvolutionClause` can be met (the overlaps of the lowest states of different times in the limit).

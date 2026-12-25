@@ -295,7 +295,7 @@ code{font-family:var(--mono);font-size:12px} .ok{color:#2f7d4f} .bad{color:var(-
 <header>
   <h1>Overview</h1>
   <nav class="sec"><a href="#map">The map</a><a href="#links-sec">Every link</a><a href="#counts">Edges between areas</a></nav>
-  <details><summary>Pages ▾</summary><nav><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="index.html#/live">Statement graph</a></nav></details>
+  <details><summary>Pages ▾</summary><nav><a href="notebook.html">Notebook</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="shtuka.html">Shtuka</a><a href="codes.html">Codes</a><a href="kerr.html">Kerr</a><a href="loops.html">Loops</a><a href="zeros.html">Zeros</a><a href="routes.html">Routes</a><a href="index.html#/live">Statement graph</a></nav></details>
 </header>
 <div id="tip"></div>
 <main>

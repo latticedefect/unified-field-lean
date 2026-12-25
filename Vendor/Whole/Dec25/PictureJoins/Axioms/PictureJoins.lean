@@ -1,10 +1,12 @@
 import Vendor.Whole.Dec25.PictureJoins.InnerHorizon
 import Vendor.Whole.Dec25.PictureJoins.EpochCurve
 import Vendor.Whole.Dec25.PictureJoins.PlaneWidth
+import Vendor.Whole.Dec25.PictureJoins.PriceMap
 import Vendor.Whole.Dec25.PictureJoins.WalkRatio
 
 /-! Axioms of `Vendor/Whole/Dec25/PictureJoins`: the inner horizon and the Wilson factor; the epoch's curve; the width of
-OpenAI's price and of Alpöge's; the Brandt walk's gap in the transfer operator's definition. -/
+OpenAI's price and of Alpöge's; the Brandt walk's gap in the transfer operator's definition; the map from
+OpenAI's price to Alpöge's. -/
 
 #print axioms RH.PictureJoins.inner_omega_eq_mul_outer
 #print axioms RH.PictureJoins.inner_omega_eq_spin
@@ -30,3 +32,13 @@ OpenAI's price and of Alpöge's; the Brandt walk's gap in the transfer operator'
 #print axioms RH.PictureJoins.brandt_cluster_every_level
 #print axioms RH.PictureJoins.brandt_hasRatio_every_level_supplied
 #print axioms RH.PictureJoins.brandt_cluster_every_level_supplied
+#print axioms RH.PictureJoins.toV412880
+#print axioms RH.PictureJoins.toV412880_d
+#print axioms RH.PictureJoins.toFlat
+#print axioms RH.PictureJoins.toFlat_homogeneous
+#print axioms RH.PictureJoins.toFlat_val_shared
+#print axioms RH.PictureJoins.toFlat_val_shared_eq_w844658
+#print axioms RH.PictureJoins.toFlatOf_homogeneous
+#print axioms RH.PictureJoins.exists_flat_homogeneous_of_openai
+#print axioms RH.PictureJoins.exists_coldPrice_productFormula_toFlat_homogeneous
+#print axioms RH.PictureJoins.exists_flat_homogeneous_of_openai_over
