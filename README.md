@@ -160,6 +160,55 @@ What that one boost is, each a theorem in [PlaneJoins](Vendor/Whole/Dec24/PlaneJ
   by `p²`, the eigenvalue of the boost; a 2-isogeny scales it by 2, with no hypothesis; and for any isogeny, scaling by
   the degree is the same statement as the adjunction of the height pairing (`canon_step_rung`, `velu2_canon`,
   `isog_height_iff_adjoint`).
+- **An isogeny is half a step.** For every odd prime `p`, every curve `y² = x³ + Ax + B` over `ℚ` and every rational
+  point of order `p`, Vélu's isogeny with that kernel scales the height pairing by exactly `p`, with no hypothesis; the
+  2-isogeny and its dual are an exact dual pair, each scaling it by 2 (`canon_velu_odd`, `velu2_isDualPair`,
+  `velu2_canon_dual`). The step at `p` has rapidity `log p` and multiplication by `p` scales the height by `p²`; an
+  isogeny of degree `p` has rapidity `½ log p`, and the isogeny followed by its dual is the step
+  (`isogeny_boost_rung_odd`). So the lattice of rational points of an elliptic curve, with its height, moves under an
+  isogeny as the lattices of the tower move under a neighbour step.
+- **It has two legs, one at `p` and one at infinity.** Inside the unitary group of the proof of the generalised Riemann
+  hypothesis the step is a product of three of that proof's own elements, each a rational point: a unipotent of the
+  parabolic, the Levi element `(p, 1)`, a unipotent of the opposite parabolic (`spStep_moves`, `spBoost_levi`). Its
+  frame is integral at every finite place where `p` is a unit (`spStep_frame_int_at`). At `p` it is not: the entry
+  `1/p` is not integral (`spInv_not_mem_Ô`). At every infinite place it is not orthonormal: the boost stretches the plane
+  by `p` (`spStep_not_adapted_inf`). A modification that is an isomorphism away from two places is what a shtuka is, and
+  here the two places are `p` and `∞`. Every Kneser step at every rank is two splittings of one space in that proof's
+  sense; at ranks 10, 18 and 26 the two complements are `E8` and its neighbour, `E8 ⊕ E8` and `D16⁺`, Leech and the
+  Golay lattice, isometric over the field and not over `ℤ`, with equal theta functions at 18 and theta functions that
+  differ by `48Δ` at 26 (`spKneserPair`, `spRank10_aut`, `spRank18`, `spRank26`).
+- **Every neighbour is a line on a quadric, for every lattice.** For every even unimodular lattice `L` of every rank, at
+  every prime, `L/pL` is a quadric over `𝔽_p`; every isotropic line on it is a Kneser step, distinct lines give distinct
+  neighbours, and every neighbour is again even and unimodular (`kneser_of_line`, `line_of_nbrG_eq`,
+  `nbrG_unimodular`). Conversely any two even self-dual lattices that meet with index `p` in each are joined by a Kneser
+  step (`kneser_of_index`). At every odd prime, in every rank `2(k + 1)` divisible by 4, the number of neighbours is
+  `pᵏ Σ_{j ≤ k} 2 cosh(j log p)`, the traces of the boosts of rapidity `j log p` (`card_nbSet_odd`, `nbSet_boosts`),
+  from the number of points of every nondegenerate quadric of even rank over every finite field of odd characteristic
+  (`quadric_count`, `split_count`, `nonsplit_count`). With these the rank-16 table is the genus of the actual lattices
+  of `ℝ¹⁶` at every prime, `2` included, every clause a theorem (`RH.PlaneJoins.isGenusOfLattices_rank16`).
+- **From Leech, a step at 2 returns to Leech in 98280 ways and leaves in 8292375.** The classes of Leech modulo 2 are
+  counted from its shells: `1 + 196560/2 + 16773120/2 + 398034000/48 = 2²⁴`, so every class has a vector of norm at
+  most 8, and each class of norm 8 is a frame of exactly 48 vectors (`shell_counts`, `two_classes`). Every step at 2
+  from Leech goes along a class of norm 4 or of norm 8 (`step_class`). Along a class of norm 4 the neighbour is Leech
+  again; along a class of norm 8 it is a lattice with exactly 48 roots, the halves of the frame (`nu_iso_leech`,
+  `nu_roots`). Those two counts are the two nonzero entries of Leech's row of the Hecke operator at 2 on the 24 lattices
+  of rank 24, counted from the lattice and not read from a table (`leech_row_count`).
+- **Every quaternion order is a lattice with steps, and a Brandt matrix counts three things at once.** The trace form of
+  every order of a quaternion algebra over `ℚ` is even and integral, so every order and every Eichler order of every
+  level has neighbour steps and the plane (`trdForm_even`, `order_plane`, `eichler_plane`). At every prime `q`, the
+  classes of every maximal order of the algebra ramified at `q` are the supersingular curves in characteristic `q`, with
+  the same Hecke matrices, and every column of the matrix at `ℓ` sums to `ℓ + 1` (`classSet_ssPlaces`,
+  `classSetHecke_col_sum`). An entry of that matrix is the number of sub-ideals at `ℓ`, which is the number of subgroups
+  of order `ℓ` that are kernels of isogenies between the two curves, and one step of the rank proof's quotient at `ℓ`
+  changes the degree by `−log ℓ` (`three_counts`). The Hurwitz order has `24(p + 1)` elements of norm `p`, and no step at
+  2, where it ramifies (`hurwitz_step_count`, `no_hurwitz_step_two`).
+- **Three walls of the cosmological billiard are a reflection, a shear and a boost.** The three walls of Hartnoll and
+  Yang's billiard are reflections of `A₁ ⊕ U`, and they sit inside the `(2, 3, 7)` star of `E8 ⊕ U` as the highest root
+  and two of its vertices (`reflect3_2`, `ae3_in_star`). One wall has order 2. Two walls are a shear of the step
+  (`two_walls_shear`). Three walls are a boost: their product satisfies `(C + 1)(C² − 3C + 1) = 0`, has the eigenvalue
+  `φ²` and has infinite order (`coxAE3_golden`, `coxAE3_eigen`, `coxAE3_infinite_order`). On the billiard's half plane
+  the boost of a step is `z ↦ cz` and its shear is `z ↦ z + w`, the cosets of the Hecke operator (`boost_ptU`,
+  `shear_ptU`). The closed path of a hole and the step at `p` are two clocks with no common period (`period_ne`).
 
 **And its `L`-function is a sum over its covers.** A solution of Einstein's equations with a torus of symmetries has one
 cover for every sublattice of that torus, and each cover is again a solution, `log n` earlier in time for a cover of degree
@@ -334,6 +383,9 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 | Maaß forms on `PGL₂(ℤ)\ℍ` | the states of a universe near its singularity | | `RH.GravityLaw.Root.RootI`, `exists_hecke_wave` |
 | `E8`, Leech, `τ(n)`, 691 | the fluxes of a de Sitter vacuum; the rotation planes of the hole in dimension 8 | `E8` as four colours; the parity rule of flux at a face | `fluxes_in_E8`, `e8_glue`, `four_cubes_glue`, `mass_dvd_cuspDet` |
 | Kneser's neighbour step at `p`: the change of the shtuka | a Lorentz boost of rapidity `log p` between two shears; the photon's hole at `q = p²` between two extremal holes; curvature against flux | the Lorentz shift of the Yang–Mills Minkowski space | `map_nbrIso`, `step_holes`, `balance_shear`, `boostU_shift` |
+| the two legs of the shtuka, `p` and `∞` | the step is rational, integral away from `p`, and not unitary at infinity, where the boost stretches the plane by `p` | unipotent, Levi element `(p, 1)`, unipotent in the unitary group of the proof of GRH | `spStep_moves`, `spStep_frame_int_at`, `spStep_not_adapted_inf` |
+| the number of `p`-neighbours of an even unimodular lattice | `pᵏ Σ 2 cosh(j log p)`: the traces of the boosts of rapidity `j log p` | the lines on the quadric `L/pL` | `nbSet_boosts`, `kneser_of_line`, `quadric_count` |
+| an isogeny of degree `p` and its dual | half a step each: the height pairing scaled by `p`, rapidity `½ log p` | a Brandt entry: sub-ideals of norm `ℓ`, kernels of order `ℓ` | `canon_velu_odd`, `velu2_isDualPair`, `three_counts` |
 | the rank of `E(ℚ)`; the central order of a wave | the residue of the excess of the primes' densities (Hohenberg–Kohn) | | `rank_density_curve_unconditional`, `wave_rank_residue`, `hohenberg_kohn` |
 | the Frey curve of `a + b = c`; Szpiro | the sheet quotient of the universe's time torus | | `frey_is_sheet_quotient`, `frey_szpiro_legs` |
 
@@ -406,6 +458,22 @@ These are claims and conjectures. Each says what is already a theorem and what i
     `s = 1` at every prime; Ramanujan's bound is an imaginary potential for the charge; Hawking's emission is the unique
     minimiser of a free energy. Claim: the Riemann hypothesis is the statement that the gas of all the primes has no real
     potential for its charge, that is, no phase with a net charge.
+
+17. **The second leg of the shtuka is the place at infinity, and the theta lift crosses the step.** Proved: in the
+    unitary group of the proof of the generalised Riemann hypothesis the step is unipotent, Levi `(p, 1)`, unipotent;
+    it is a rational point, integral away from `p`, not unitary at infinity; every step is two splittings of one space
+    whose complements are isometric over the field. Not proved: that proof's exchange theorem applied across a step
+    (it asks for a frame adapted at every place, and the step's is adapted away from `p` and `∞` only), and its theta
+    integrals identified with the theta series of the lattices. Claim: the exchange across a step is the Hecke
+    eigenvalue equation, so the generalised Riemann hypothesis for Dirichlet characters and Ramanujan's bound for the
+    cusp forms of the lattices are one computation, read at the two legs.
+
+18. **An isogeny is the square root of a Hecke step, and the regulator is the volume of a lattice that takes steps.**
+    Proved: every isogeny of odd prime degree `p` from a rational point scales the height pairing by `p`; the 2-isogeny
+    and its dual are an exact dual pair; an isogeny followed by its dual is the step `[p]`; a Brandt entry counts
+    ideals, isogeny kernels and steps at once. Claim: the lattice of rational points with its height is a point of the
+    same moduli as the lattices of the tower, isogenous curves are its neighbours at half rapidity, and the invariance
+    of the Birch–Swinnerton-Dyer quotient under isogeny is the balance of the two half steps.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.

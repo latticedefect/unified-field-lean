@@ -2182,3 +2182,74 @@ Read as module texts: `Dec16/{DedekindLine, OctavianLift/{HurwitzLine, OctavianL
 
 What it means for the whole: the step at the ramified prime 2 is one map up the doubling ladder `ℂ, ℍ, 𝕆`, and
 the table hub has a next rung, `ℍ⁵`, with its Hecke operators already defined.
+
+### 10.35 The rest of `PlaneJoins`: the step has two legs, every neighbour is a line on a quadric, an isogeny is half a step
+
+Read in source 2026-12-25: `AE3Plane`, `AE3Star`, `BrandtSteps2`, `PlaneForms`, `IsogenyHeights` to `IsogenyHeights4`,
+`LeechClasses`, `NeighbourGenus16`, `NeighbourLines`, `OrderSteps`, `QuadricLines`, `SplittingPlane`, `SplittingSpace`,
+`SplittingPair`, `SplittingRanks` (module texts and the statements named below).
+
+**What it means for the whole.** Three things that the earlier sections had only at one rank or one prime are here at
+every rank and every prime, and one thing is new.
+
+1. *The step has two legs, `p` and `∞` (new).* `SplittingSpace` builds an actual space of grh-compact for every integral
+   symmetric unimodular positive definite form (`spSpace`; `spaceE8`, `spaceE8E8`, `spaceLeech`) and shows the step is a
+   product of that proof's group elements: `radicalElt` of the opposite parabolic, `levi (p, 1)`, `radicalElt`
+   (`spStep_moves`, `spBoost_levi`, `spShearE_radical`, `spShearF_radical`), each in `Γ` (`spStep_mem_Γ`). The frame of
+   the moved splitting is integral at every finite place where `p` is a unit (`spStep_frame_int_at`), not at `p`
+   (`spInv_not_mem_Ô`), and not orthonormal at any infinite place (`spStep_not_adapted_inf`: the `(f, f)` entry is `p`).
+   So the step is a modification of the lattice that is an isomorphism away from `p` and `∞`. That is the definition of
+   a shtuka's modification with two legs, and it is the first place the tree says where the second leg is. `spWitt_step`:
+   the element Witt's theorem gives between the two splittings is the step itself. `spStep_zeroTerm`: the zero term of
+   the moved splitting is in stages. `spKneserPair` (`SplittingRanks`): every Kneser step at every rank is two
+   splittings of one space, with a `ℤ`-basis of the neighbour built from Mathlib's `Submodule.basisOfPid`
+   (`spBasisNbr`). `spRank10_aut`, `spRank18`, `spRank26`: the three rungs. `spFramesJ_plane`: OpenAI's split form
+   `Frames.J` on `(x, x)`, `(x, −x)` is the plane form of `HalfSpacePlane`.
+   The files' own lists of what is not there: the exchange theorem across the step (needs `IsBaseAdapted`, which fails
+   at `p` and `∞`), `siegel_weil` (needs a complete splitting), and the theta integrals of grh-compact identified with
+   `thetaA`. These are the content of claim 17 of the README.
+
+2. *Every neighbour is a line on a quadric.* `NeighbourLines` works with a Gram matrix (`EvenGram`), so it covers every
+   even unimodular lattice of every rank: `kneser_of_line`, `line_of_nbrG_eq`, `nbrG_unimodular`, `card_nbSet_odd`,
+   `card_nbSet_lagrangian` (every prime, `2` included, when `L/pL` has a half-rank totally singular subspace),
+   `nbSet_boosts`, `photonCount_sum_cosh` (`photonCount (2(k + 1)) p = pᵏ Σ_{j ≤ k} 2 cosh(j log p)` at every rank;
+   `e8_count` and `count_boosts` of `AE3Plane`, `AE3Star` are `k = 3, 7, 11, 15`). `QuadricLines` is the finite-field
+   count behind it: `hyp_isotropic_card`, `lagrangian_photonCount`, `quadric_count` (a Jacobsthal sum, two coordinates
+   at a time), `split_count`, `nonsplit_count`, `det_one_split`. `NeighbourGenus16`: `kneser_of_index` (every
+   index-neighbour is a Kneser neighbour, any field of characteristic 0, any rank), `nbrClause16`, and
+   `RH.PlaneJoins.isGenusOfLattices_rank16`: `IsGenusOfLattices (rank16 genusNbr) cls16` with every clause a theorem.
+   The count `98280 + 8292375 = 8390655` of `LeechClasses` is `photonCount 24 2 = 2¹¹ Σ_{j<12} 2 cosh(j log 2)`.
+
+3. *The Leech row at 2 from the lattice.* `LeechClasses`: `class_le_eight`, `frame_le` (48 from linear independence in
+   `ℚ²⁴`), `shell_counts`, `two_classes`, `kneserL'_two_eq`, `step_class`, `nu_iso_leech`, `nu_roots`,
+   `leech_row_count`; and `ssGenus_connected`, `ssGenus_counted` carry connectivity and counts from the Brandt genus to
+   the supersingular genus at every level. Not there, by the file's own list: that the lattice with 48 roots is
+   `N(A₁²⁴)`, and the other 22 rows.
+
+4. *An isogeny is half a step.* `IsogenyHeights` to `IsogenyHeights4`: `exists_cert_of_resultant` (the certificate of
+   the height bound from Mathlib's resultant), `resultant_reflect`, `canon_of_binForms'`, `velu2Dual`,
+   `velu2Dual_comp`, `velu2_isDualPair`, `velu2_canon_dual`, `velu2_ker`, `isDualPair_linear`
+   (`IsDualPair (a + bα) (a + bσ) (a² + tab + nb²)` by algebra), `canon_velu3`, `veluOdd_coprime`, `short_model`,
+   `canon_velu_odd`, `isogeny_boost_rung`, `isogeny_boost_rung_odd`. The reading: on the Mordell–Weil form an isogeny of
+   degree `p` is the boost of rapidity `½ log p`, and `φ̂ ∘ φ = [p]` is the step of rapidity `log p`. This is the same
+   square root as `q = p²` for the photon's hole (10.19): the isogeny stands to the step as the photon at `p` stands to
+   its double copy. Claim 18 of the README is built on it.
+
+5. *Quaternion orders.* `OrderSteps`: `trdForm_integral`, `trdForm_even`, `orderKneser`, `order_plane`,
+   `eichlerKneser`, `eichler_plane`, `hurwitz_step`, `no_hurwitz_step_two` (corrected in the file from "at every
+   prime": `2` ramifies), `hurwitz_step_aut`, `hurwitz_step_count`, `brandtGenus_theta_trdForm`, `lam1_step_two`.
+   `BrandtSteps2`: `classSet_ssPlaces` (Deuring, then Čerednik–Drinfeld, from the FLT port, at every prime `q`),
+   `classSetHecke_col_sum`, `three_counts`, `step_tables`.
+   **A correction the tree makes to itself:** `not_bridge167`: the structure `RH.Thesis.Bridge167.Bridge167 S` has no
+   instance for any `S`. Its field `hT2` asks FLT's 2-Hecke matrix to equal `brandt167`, but every column of FLT's
+   matrix sums to 3 and column 0 of `brandt167` sums to 2 (`brandt167_col_zero`); `brandt167` is written by rows, and the
+   correct statement has the transpose. Anything in the maps that rests on a `Bridge167` instance rests on nothing; the
+   level-free statements above (`classSet_ssPlaces`, `three_counts`) replace it.
+
+6. *The billiard.* `AE3Plane`, `AE3Star`: `dewitt_beta3` (the DeWitt form is minus half the form of `A₁ ⊕ U`),
+   `reflect3_0`, `reflect3_1`, `reflect3_2`, `two_walls_shear`, `ae3_in_star`, `coxAE3_golden`, `coxAE3_eigen`,
+   `coxAE3_rapidity`, `coxAE3_infinite_order`, `walls_one_two`, `boost_ptU`, `shear_ptU`, `period_ne`. One wall, two
+   walls, three walls are a reflection, a shear, a boost: the same three kinds of move as the step, and the same pattern
+   as `walls_eight_nine_ten` for the M-theory walls. `PlaneForms`: `formU_hypB`, `formU_hyp`, `formU_qHyp` (the plane is
+   the tree's three other hyperbolic planes), `latB_toIdx`, `wall_latB`, `latB_nbrIso` (the step keeps the lattice of the
+   rational elliptic surface), `B16_toV16`, `coords2_e8e8`.
