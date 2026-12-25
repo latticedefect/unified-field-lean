@@ -1,0 +1,24 @@
+import Vendor.Whole.Dec25.CongruentNumbers.SevenModEight
+import Vendor.Whole.Dec25.CongruentNumbers.FiveModEight
+
+/-! The axioms of the theorems of `RH.CongruentNumber`: every squarefree `n ≡ 5` or `7 mod 8` is congruent, and the pieces it is
+built from (Fermat for `x⁴ − y⁴ = z²`, the twist of a cusp form and its Fricke sign, the local factors of `y² = x³ − d²x`). -/
+
+#print axioms RH.CongruentNumber.isCongruent_of_mod_eight_eq_seven
+#print axioms RH.CongruentNumber.isCongruent_of_mod_eight_eq_five
+#print axioms RH.CongruentNumber.not_isCongruent_three
+#print axioms RH.CongruentNumber.twist_completion
+#print axioms RH.CongruentNumber.fermat_minus
+#print axioms RH.CongruentNumber.not_isCongruent_one
+#print axioms RH.CongruentNumber.finrank_cn_one
+#print axioms RH.CongruentNumber.isCongruent_of_not_isOfFinAddOrder
+#print axioms RH.CongruentNumber.twistF_fricke
+#print axioms RH.CongruentNumber.score_twistF
+#print axioms RH.CongruentNumber.isCompletion_twist
+#print axioms RH.CongruentNumber.jacobiChar_isPrimitive
+#print axioms RH.CongruentNumber.gaussSum_ne_zero_of_isPrimitive
+#print axioms RH.CongruentNumber.trace_twist
+#print axioms RH.CongruentNumber.localPolynomial_cn_good
+#print axioms RH.CongruentNumber.localPolynomial_cn_bad
+#print axioms RH.CongruentNumber.twistAtlas_poly
+#print axioms RH.CongruentNumber.coeff_twist

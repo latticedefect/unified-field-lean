@@ -13295,6 +13295,16 @@ import Vendor.Whole.Dec25.AmplituhedronABL.InteriorZeroLoop
 import Vendor.Whole.Dec25.AmplituhedronABL.MasterAssembly
 import Vendor.Whole.Dec25.AmplituhedronABL.PluckerRelation
 import Vendor.Whole.Dec25.AmplituhedronABL.WhatItStates
+import Vendor.Whole.Dec25.CongruentNumbers.Axioms.CongruentNumbers
+import Vendor.Whole.Dec25.CongruentNumbers.Character
+import Vendor.Whole.Dec25.CongruentNumbers.FiveModEight
+import Vendor.Whole.Dec25.CongruentNumbers.Local
+import Vendor.Whole.Dec25.CongruentNumbers.PointCount
+import Vendor.Whole.Dec25.CongruentNumbers.SevenModEight
+import Vendor.Whole.Dec25.CongruentNumbers.Three
+import Vendor.Whole.Dec25.CongruentNumbers.Triangle
+import Vendor.Whole.Dec25.CongruentNumbers.Twist
+import Vendor.Whole.Dec25.CongruentNumbers.TwistAtlas
 import Vendor.Whole.Dec25.GrassmannLevels.AngularKernel
 import Vendor.Whole.Dec25.GrassmannLevels.GramForm
 import Vendor.Whole.Dec25.GrassmannLevels.Levels

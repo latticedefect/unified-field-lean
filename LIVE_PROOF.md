@@ -274,6 +274,9 @@ All in Lean, standard axioms.
   - the theorems of `RH.BsdRank` and `RankJoins` that took `WeakBSD` as a hypothesis, without it; `L(E, 1) ≠ 0` for the Fermat cubic
     `y² = x³ − 432` (`curveL_fermatCubic_one_ne_zero`).
   - Feeds: the rank on the densities, `−rank E(ℚ)` as the residue of the excess (`rank_density_curve_unconditional`).
+  - **Congruent numbers** (`Vendor/Whole/Dec25/CongruentNumbers/`): every squarefree `n ≡ 5` or `7 mod 8` is the area of a
+    rational right triangle (`RH.CongruentNumber.isCongruent_of_mod_eight_eq_five`, `isCongruent_of_mod_eight_eq_seven`).
+    Open: `n ≡ 6 mod 8`, which needs the local factor at `2` of `y² = x³ − 4x` (`v₂(Δ) = 12`).
 - **The even unimodular lattices** (2026-12-25). Classified at rank 8 (`RH.WittEight.mordellRank8`, `mordellR8`: `E8` alone), at
   rank 16 (`RH.WittSixteen.wittRank16`: `E8 ⊕ E8` or `D16⁺`) and at rank 24 (`RH.NiemeierClasses.niemeier`, `niemeierR`: exactly one
   of the 24 classes). The rank is divisible by 8 (`RH.WittSixteen.rank_dvd_eight`). At every prime the number of Kneser neighbours
@@ -679,3 +682,12 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
 - FIX (this page; Tom: "review where we are in the proof and update the proof path"): §1 said that no declaration states Root I and
   listed `BianchiNine` as unchecked; `RootI` had been a theorem since 2026-12-24 14:19. §§1–4 were read against the Lean and
   rewritten; the header's "Where it stands" is the result. The Yang–Mills chain is open at the same link, link 5.
+- PROVED (`Vendor/Whole/Dec25/CongruentNumbers/`, 10 modules, standard axioms): **every squarefree `n ≡ 5` or `7 mod 8` is a
+  congruent number** (Tom: "come on man are you looking at this math? We're solving this", "Do n ≡ 5 mod 8 first").
+  `y² = x³ − n²x` is the twist of `y² = x³ − x` by `χ = (· / n)`. The twist of a weight-two cusp form by a primitive quadratic
+  character has Fricke sign `−w χ(−N)` (`twistF_fricke`, from two matrix identities in `GL₂(ℚ)` and the Gauss sum), and its
+  Euler data match `y² = x³ − n²x` at every prime (`twistAtlas_poly`: point counts over `𝔽_p`, OpenAI's `IsModel` at good
+  primes, `Δ = p⁶·unit` at `p ∣ 2n`). `y² = x³ − x` has rank `0` (Fermat: `x⁴ − y⁴ = z²` has no solution, `fermat_minus`),
+  so sign `+1`, and its level is `2^k`. `y² = x³ − 9x` has rank `0` (`3` is not congruent, `not_isCongruent_three`, by
+  descent), which makes `k` odd. So the sign at `n` is `(−1/n)(2/n)^k = −1` for `n ≡ 5, 7 mod 8`, the rank is odd, and a
+  point of infinite order gives the triangle.
