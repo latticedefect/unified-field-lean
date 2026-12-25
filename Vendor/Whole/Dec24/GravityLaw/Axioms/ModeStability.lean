@@ -68,6 +68,8 @@ open RH.GravityLaw.Greybody RH.GravityLaw.Greybody.Whiting
 #print axioms asymp_neg
 #print axioms hole_noMode_all
 #print axioms hole_mode_eq_zero
+#print axioms hole_outgoing
+#print axioms hole_wronskian_ne_zero
 #print axioms exists_hole_scattering_all
 #print axioms hole_coeff_all
 #print axioms hole_coeff_unique_all

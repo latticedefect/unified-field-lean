@@ -13,7 +13,8 @@ contour `r₊ + i t`. `ũ = ut M a om (Gw 0)` is the transformed solution of `Wh
   growth, with a limit `ℓ` at `0⁺`: `μ^s ∫_0^∞ e^{−μt} t^{s−1} ψ(t) dt → Γ(s) ℓ` as `μ → +∞`. It does not use the hole.
 * `transform_asymp_horizon`: at `y → −∞`, `ũ ~ Ã e^{−i(dω/r₊)y}`, together with the derivative: one ingoing plane wave.
 * `transform_asymp_infinity`: at `y → +∞`, `ũ ~ c L e^{iθ(y)}` with `c ≠ 0`, together with the derivative: one outgoing wave.
-  The phase is `θ = ωx − 2Mω log(x − r₊) + 2(K₊/d) log((2ω/d)(x − M))`.
+  The statement is that some phase `θ` and some `c ≠ 0` exist; in the proof the phase is `Ends.farPhase`,
+  `θ = ωx − 2Mω log(x − r₊) + 2(K₊/d) log((2ω/d)(x − M))`.
 * `contourMode_eq_zero`: `L = 0`.
 
 The method. At the horizon the transform is continuous, and the factor `(x − r₊)^{−2iMω}` of `pref` is `e^{−i(dω/r₊)y}` times a function

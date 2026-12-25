@@ -4,15 +4,18 @@ import Vendor.Whole.Dec24.GravityLaw.Greybody.Whiting.Ends
 import Vendor.Whole.Dec24.GravityLaw.Greybody.HoleArea
 
 /-!
-# Mode stability of the Kerr hole on the real axis
+# Mode stability of the Kerr hole on the real axis, for the scalar wave
 
 `Line.lean` left one named hypothesis, `NoMode`, and `Greybody.lean` could discharge it only off the superradiant band, where the
 flux identity has a sign (`hole_noMode`). On the band `ω (ω − mΩ₊) < 0` the flux identity allows a solution that is ingoing at the
 horizon and outgoing at infinity. This file proves there is none, for every hole with `0 ≤ a < M` and every real `ω ≠ 0`,
-`ω ≠ mΩ₊`, real `m` and real `lam`:
+`ω ≠ mΩ₊`, real `m` and real `lam`. The equation is that of the scalar wave (spin 0), `Bogoliubov.kerr_mode`:
 
 * `hole_noMode_all`: `NoMode (Qx M a om m lam) om (om − m Ω₊)`.
 * `hole_mode_eq_zero`: such a solution is identically zero.
+* `hole_wronskian_ne_zero`: the same in its plainest form. A solution that is ingoing at the horizon and a solution that is outgoing
+  at infinity, each with unit amplitude, both exist (`hole_ingoing`, `hole_outgoing`) and their Wronskian is not zero at any point:
+  they are never proportional.
 
 The proof is Whiting's integral transformation, in the form of Andersson, Ma, Paganini and Whiting (arXiv:1607.02759), in the
 folder `Whiting/`:
@@ -23,12 +26,16 @@ folder `Whiting/`:
 2. `HolomorphicODE.lean`, `HorizonEnd.lean`: a solution on the line continues to a convex domain of the complex `r`-plane that
    contains the contour `r₊ + i t` (`exists_continued`), and at the horizon end of the contour it keeps the ingoing form, with an
    amplitude `L` that vanishes only if `T` does (`horizon_limits`).
-3. `InfinityEnd.lean`: if the solution is outgoing at infinity it decays like `e^{−ωt}` along the contour (`contour_decay`).
+3. `InfinityEnd.lean`: if the solution is outgoing at infinity it is bounded by `C t^N e^{−ωt}` along the contour (`contour_decay`).
 4. `Transform.lean`: the integral of the kernel against the mode on the contour converges, and in the tortoise coordinate it solves
    the transformed equation on the line (`transform_solves`).
 5. `Ends.lean`: the transformed solution is one ingoing plane wave at the horizon, of frequency `dω/r₊ > 0`, and one outgoing wave
    at infinity, with a logarithmic phase and amplitude a nonzero constant times `L`; the flux identity with a phase
    (`flux_identityP`) then has a sign and gives `L = 0` (`contourMode_eq_zero`).
+
+The structure `ContourMode` is the hypothesis of a proof by contradiction: every one has `L = 0` by `contourMode_eq_zero`, so the
+theorems that assume one are steps of the argument, not facts about a function that exists. Each half of the structure is met by a
+nonzero solution: `horizon_limits` by the ingoing one, `contour_decay` by the outgoing one.
 
 Here: the join (`exists_contourMode`, `hole_noMode_pos`), the case `ω < 0` by conjugation (`hole_noMode_all`), and what follows for
 the hole with no hypothesis left:
@@ -38,9 +45,11 @@ the hole with no hypothesis left:
 * `holeT_ne_zero`, `greybody_eq_all`.
 * `holeR_gt_one`: on the band `0 < ω < mΩ₊` the reflection coefficient of the hole has `|holeR| > 1`. `holeR_lt_one`: above the
   threshold `|holeR| < 1`. `greybody_neg_on_band`.
-* `hole_area_increases_all`: the area of the hole increases strictly under the scattering of any such mode.
+* `hole_area_increases_all`: the derivative of the area along `absorbed` (what the hole takes of a wave of unit incident energy, a
+  definition in `HoleArea.lean`), with the hole's own coefficient, is positive for any such mode.
 
-What is not here: complex frequencies (Whiting's original theorem, `Im ω > 0`); the extremal hole `a = M`, where `d = 0` and this
+What is not here: the Teukolsky equation for spin `±1`, `±2` (electromagnetic and gravitational waves); complex frequencies
+(Whiting's original theorem, `Im ω > 0`); the extremal hole `a = M`, where `d = 0` and this
 transformation does not apply (`Extremal.lean` keeps `NoModeP` as a hypothesis on its band); the threshold `ω = mΩ₊`; `ω = 0`.
 
 On the proof path: this removes the hypothesis `NoMode` from `Greybody.lean` for `a < M`.
@@ -55,6 +64,7 @@ namespace RH.GravityLaw.Greybody
 open Filter Topology Set Complex
 open scoped ComplexConjugate
 open RH.KerrComplexTime (omp kp)
+open RH.BilliardBound (wron)
 open RH.FabricEntropy (area angMom)
 open RH.GravityLaw.Horizon (spin)
 
@@ -96,8 +106,8 @@ theorem asymp_neg {l : Filter ℝ} {p : ℝ} {A B : ℂ} : Asymp l (-p) A B u u'
   unfold Asymp
   rw [e1, e2]
 
-/-- **Mode stability on the real axis.** For `0 ≤ a < M`, real `ω ≠ 0` with `ω ≠ mΩ₊`, real `m` and `lam`: a solution of the radial
-equation that is purely ingoing at the horizon and purely outgoing at infinity has ingoing amplitude zero. -/
+/-- **Mode stability on the real axis, for the scalar wave.** For `0 ≤ a < M`, real `ω ≠ 0` with `ω ≠ mΩ₊`, real `m` and `lam`: a
+solution of the radial equation that is purely ingoing at the horizon and purely outgoing at infinity has ingoing amplitude zero. -/
 theorem hole_noMode_all (ha : 0 ≤ a) (h : a < M) (hom : om ≠ 0) (hq : om - m * omp M a ≠ 0) (lam : ℝ) :
     NoMode (Qx M a om m lam) om (om - m * omp M a) := by
   rcases lt_or_gt_of_ne hom with hneg | hpos
@@ -124,6 +134,35 @@ theorem hole_mode_eq_zero (ha : 0 ≤ a) (h : a < M) (hom : om ≠ 0) (hq : om -
   rw [hT] at hm
   exact eq_zero_of_asymp_atBot (Qx_continuous ha h om m lam) (Qx_integrableOn_Iic ha h om m lam) hq hu hm x
 
+/-- **The solution that is purely outgoing at infinity exists**, with unit amplitude: `0 ≤ a < M`, `ω ≠ 0`. -/
+theorem hole_outgoing (ha : 0 ≤ a) (h : a < M) (m lam : ℝ) (hom : om ≠ 0) :
+    ∃ g g' : ℝ → ℂ, Solves (Qx M a om m lam) g g' ∧ Asymp atTop om 0 1 g g' :=
+  exists_jost_atTop (Qx_continuous ha h om m lam) hom (Qx_integrableOn_Ici ha h om m lam) 0 1
+
+/-- **The two distinguished solutions are never proportional.** For `0 ≤ a < M`, `ω ≠ 0`, `ω ≠ mΩ₊`: if `f` is ingoing at the horizon
+with unit amplitude and `g` is outgoing at infinity with unit amplitude, their Wronskian is not zero at any point. -/
+theorem hole_wronskian_ne_zero (ha : 0 ≤ a) (h : a < M) (hom : om ≠ 0) (hq : om - m * omp M a ≠ 0) {f f' g g' : ℝ → ℂ}
+    (hf : Solves (Qx M a om m lam) f f') (hfm : Asymp atBot (om - m * omp M a) 1 0 f f')
+    (hg : Solves (Qx M a om m lam) g g') (hgp : Asymp atTop om 0 1 g g') (x : ℝ) : wron f f' g g' x ≠ 0 := by
+  obtain ⟨f₀, f₀', A, B, hf₀, hm₀, hp₀, -⟩ := hole_ingoing ha h lam hom hq
+  have h0 : Asymp atBot (om - m * omp M a) 0 0 (fun y => f y - f₀ y) (fun y => f' y - f₀' y) := by
+    simpa using hfm.sub hm₀
+  have hz := eq_zero_of_asymp_atBot (Qx_continuous ha h om m lam) (Qx_integrableOn_Iic ha h om m lam) hq (hf.sub hf₀) h0 x
+  have h1 : f x = f₀ x := sub_eq_zero.1 hz.1
+  have h2 : f' x = f₀' x := sub_eq_zero.1 hz.2
+  have hA : A ≠ 0 := by
+    intro hA0
+    rw [hA0] at hp₀
+    exact one_ne_zero (hole_noMode_all ha h hom hq lam f₀ f₀' 1 B hf₀ hm₀ hp₀)
+  have hW : wron f₀ f₀' g g' x = 2 * I * om * A := by
+    have t := wron_tendsto hp₀ hgp
+    have c := tendsto_nhds_unique (t.congr fun y => wron_const hf₀ hg y x) tendsto_const_nhds
+    rw [← c]; ring
+  have e : wron f f' g g' x = wron f₀ f₀' g g' x := by
+    unfold wron; rw [h1, h2]
+  rw [e, hW]
+  simp [hom, hA]
+
 /-! ## The hole, with no hypothesis left -/
 
 /-- **Every mode has a scattering solution**: `0 ≤ a < M`, `ω ≠ 0`, `ω ≠ mΩ₊`. -/
@@ -141,7 +180,7 @@ theorem hole_coeff_unique_all (ha : 0 ≤ a) (h : a < M) (hom : om ≠ 0) (hq : 
     (hs : IsHoleScattering M a om m lam R T u u') : R = holeR M a om m lam ∧ T = holeT M a om m lam :=
   hole_coeff_unique hom (hole_noMode_all ha h hom hq lam) hs
 
-/-- The transmission coefficient of the hole is not zero. -/
+/-- The transmission coefficient of the hole is not zero, for `0 ≤ a < M`, `ω ≠ 0`, `ω ≠ mΩ₊`. -/
 theorem holeT_ne_zero (ha : 0 ≤ a) (h : a < M) (hom : om ≠ 0) (hq : om - m * omp M a ≠ 0) (lam : ℝ) :
     holeT M a om m lam ≠ 0 := by
   obtain ⟨v, v', hs⟩ := hole_coeff_all ha h hom hq lam
@@ -166,15 +205,16 @@ theorem holeR_lt_one (ha : 0 ≤ a) (h : a < M) (hom : 0 < om) (habove : m * omp
   obtain ⟨v, v', hs⟩ := hole_coeff_all ha h hom.ne' hq lam
   exact (hole_norm_R ha h hom hq hs).1.2 habove
 
-/-- On the band the greybody factor is negative: the hole gives energy to the wave. -/
+/-- On the band `0 < ω < mΩ₊` the greybody factor `1 − |holeR|²` is negative. Read through `absorbed`, the hole gives energy to the
+wave. -/
 theorem greybody_neg_on_band (ha : 0 ≤ a) (h : a < M) (hom : 0 < om) (hband : om < m * omp M a) (lam : ℝ) :
     greybody M a om m lam < 0 := by
   have h1 := holeR_gt_one ha h hom hband lam
   unfold greybody
   nlinarith [norm_nonneg (holeR M a om m lam)]
 
-/-- **The area of the hole increases strictly** under the scattering of any mode with `ω ≠ 0`, `ω ≠ mΩ₊`, with the hole's own
-coefficient. -/
+/-- **The area of the hole increases strictly** under the scattering of any mode with `ω ≠ 0`, `ω ≠ mΩ₊`: the derivative of the area
+along `absorbed`, taken with the hole's own coefficient `holeR`, is positive. -/
 theorem hole_area_increases_all (ha : 0 ≤ a) (h : a < M) (hom : om ≠ 0) (hq : om - m * omp M a ≠ 0) (lam : ℝ) :
     0 < fderiv ℝ (fun y : ℝ × ℝ => area y.1 (spin y)) (M, angMom M a) (absorbed om m (holeR M a om m lam)) := by
   obtain ⟨v, v', hs⟩ := hole_coeff_all ha h hom hq lam

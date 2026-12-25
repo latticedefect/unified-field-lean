@@ -80,7 +80,9 @@ phases and leaves `|R|`, `|T|` and every statement here unchanged (not stated as
 - **`NoMode` on the band.** For `ω(ω − mΩ₊) < 0` the existence and uniqueness of the normalised `R`, `T`
   (`exists_hole_scattering_of_noMode`, `hole_coeff`, `hole_coeff_unique`, `greybody_eq`) take `NoMode (Qx M a ω m lam) ω (ω − mΩ₊)` as a
   hypothesis: a solution that is ingoing at the horizon and outgoing at infinity has zero amplitude. For `ω(ω − mΩ₊) > 0` it is proved
-  (`noMode_of_pos`). On the band it is mode stability on the real axis and is not proved here. (Whiting 1989 excludes modes with
+  (`noMode_of_pos`). On the band it is mode stability on the real axis; it is not proved in this module, and it is proved since in
+  `Greybody/ModeStability.lean` (`hole_noMode_all`, `notes/ModeStability.md`), which restates these results with no hypothesis
+  (`hole_coeff_all`, `holeR_gt_one`). (Whiting 1989 excludes modes with
   `Im ω > 0`; the real-frequency statement is Shlapentokh-Rothman, arXiv:1302.6902. Both are known here from summaries, not read, and it is
   not checked whether they cover every real `lam`, as `NoMode` is stated per `lam`.) Without it the
   ingoing solution still exists on the band and has `|A| < |B|` (`hole_gain`); `NoMode` is only what gives `A ≠ 0`, so that one can divide.
@@ -111,9 +113,10 @@ phases and leaves `|R|`, `|T|` and every statement here unchanged (not stated as
 
 ## Next step
 
-- `NoMode` on the band for the Kerr coefficient (Whiting's transformation), or a bound that gives it.
+- `NoMode` on the band for the Kerr coefficient (Whiting's transformation), or a bound that gives it. Done: `Greybody/ModeStability.lean`.
 - The scattering solution at `q = 0` and at `a = M` (the extremal tortoise coordinate has a pole term `1/(r − M)`), so that the document's
-  extremal mirror is a statement about a solution and not only a threshold.
+  extremal mirror is a statement about a solution and not only a threshold. Done for `a = M`, `q ≠ 0`: `Greybody/Extremal.lean`
+  (`notes/Extremal.md`). At `q = 0` nothing is constructed.
 - The Wronskian as the flux of the Klein-Gordon current of `kerrBL` (`kgForm` at the horizon).
 - Whether the per-bounce weight `1/β` of `AlphaDigits.resolvent_hasSum` is a transmission of this kind.
 

@@ -15,7 +15,8 @@ prove. No step of the proof is in this file.
   `P′ = −((K² − lam Δ)/Δ) R` there, and on the real ray they are the pair `Rr`, `Pr` of the solution `u` on the line.
 * `ContourMode M a om m lam L Rc Pc`: what the transform needs of a mode on the contour: the system along the contour, the behaviour
   at the horizon end (`Rc/(it)^ξ → L`, and `Pc − ξ d Rc → 0`, which says that the other solution `(it)^{−ξ}` is absent), a bound near
-  that end and decay `≤ C t^N e^{−ω t}` at the far end.
+  that end and decay `≤ C t^N e^{−ω t}` at the far end. It is the hypothesis of a proof by contradiction: by
+  `contourMode_eq_zero` (`Ends.lean`) every `ContourMode` has `L = 0`.
 * `Gw M a om m Rc j x = ∫_0^∞ kern(x, r₊ + it) κ(t)^j Rc(t) i dt`, `κ = (2iω/d)(r₊ + it − r₋)`: the transform (`j = 0`) and its first
   two derivatives in `x` (`j = 1, 2`), as integrals.
 

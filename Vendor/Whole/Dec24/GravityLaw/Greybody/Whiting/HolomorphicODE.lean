@@ -22,7 +22,7 @@ Method. The Picard terms `D₀ = Y₀`, `D_{n+1}′ = A D_n`, `D_{n+1}(z₀) = 0
 a primitive (Mathlib's `Convex.exists_forall_hasDerivWithinAt`), and `‖D_n(z)‖ ≤ ‖Y₀‖ (L |z - z₀|)ⁿ / n!` on a convex set where
 `‖A‖ ≤ L`, so the series `∑ D_n` can be differentiated term by term. Uniqueness is Gronwall's estimate along the segment from `z₀`.
 
-On the proof path: `Whiting/Continuation.lean` applies this to the radial system `R′ = P/Δ`, `P′ = -((K² - lam Δ)/Δ) R` on the
+On the proof path: `Whiting/HorizonEnd.lean` applies this to the radial system `R′ = P/Δ`, `P′ = -((K² - lam Δ)/Δ) R` on the
 convex set `H` that contains the real ray and the contour `r₊ + i t`.
 -/
 
