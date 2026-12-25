@@ -2815,3 +2815,39 @@ an Eisenstein-type series is divisible by a prime power in `ℤ[[q]]`, that is, 
 to that order; a zero of `τ(p)` would need the photon's value `1 + p^k` to vanish to every such order at once, and
 each order removes all classes but `p ≡ −1`. The 691 is the one of these that comes from the gap of the rank-16 walk
 (10.37).
+
+### 10.48 The 12th and 13th of December: the count join, the phases, the fabric, rank 32, the pole argument
+
+Read 2026-12-25 (heads of the module texts, and the statements quoted): `Dec12/OpenaiErh` (22 files),
+`Dec13/PhaseIndependence` (6), `Dec13/RhoDelta` (2), `Dec13/TwinGoldFqt` (2), `Dec13/ExchangeCoupling`,
+`Dec13/Rank16Holonomy`, `Dec13/ClassGaugeBridge`, `Dec12/ScratchPoincareEm`. Earlier sections named `BoostRotation`,
+`ShtukaRungs` and `ClassGaugeBridge`; most of the rest was not in the picture.
+
+* **The count join** (`Dec12/OpenaiErh`). `primeWeight_eq_charSums`, `LevelJoin` (Alpöge's cyclic level is OpenAI's
+  Frobenius class in the fixed field of `ker χ`), `gm_cyc_eq`, `ExcessJoin`; `real_scalar`, `price_drop`,
+  `manySite_drop`, `manySite_drop_singleton` (LevelZ's collapse as a price; many sites cost `W(s) log n`);
+  `code_eq_tpow`, `code_pure`; `constrA_iso`, `ConstructionE8` (E8 from the rung-3 code); `rung_horizons`,
+  `rung_frobenius` (the rung `D` is the hole of mass `D/4` and spin `√(D − 1)/2`, with horizons `½` and `(D − 1)/2`,
+  doubled the Frobenius pair `{1, p}`); `FrobTorus` (Dickson's nonsplit torus with its inverting involution, from the
+  port of the classification); `ERHDefs`, `ERHNodes`, `ERHDoors`, `ERHUnder` (OpenAI's ERH read onto the two roots);
+  `GoldenDoor`.
+* **Rank 32** (`Rung32`, `Split32`, `Isometry32`). `fourthPoint_rm`, `not_fourthPoint_qr`, `rank32_codes_differ`,
+  `qr_no_weight4`, `rank32_lattices_not_isometric`. With 10.37's `rootless32` and `plane_forgets_theta32`: one theta
+  function, two lattices, and the plane joins each rootless one to its code lattice.
+* **The phases** (`Dec13/PhaseIndependence`). `heckeAngles_linearIndependent` (by embedding the Satake roots in the
+  algebraic closure of `ℚ_p` and comparing norms), `deltaAngles_linearIndependent_of`, `touch_prime`,
+  `log_primes_linearIndependent`, `pi_I_log_primes_linearIndependent`, `tanh_log_goldenRatio_eq_cos_theta5`
+  (`tanh(log φ) = cos θ₅ = 1/√5`), `golden_touch_eq_regulator`, `no_finite_frobenius`. Doors that take OpenAI's
+  transcendence statements as hypotheses (`OAILogIndependence`, `OAIPiPrimeLogs`) are named as such in the files.
+* **The fabric** (`Dec13/RhoDelta`). `horizons_sum`, `hole_frobenius`, `horizons_meet_iff`, `hole_cold_of_meet`: the
+  first rows of the dictionary, twelve days before they were a dictionary. `signedPerm_sq_add_add_one_ne_zero`: `D16⁺`
+  carries no `ℤ[ω]`-structure, so the rank-16 genus is not a genus of Hermitian lattices over the Eisenstein integers.
+* **`ExchangeCoupling`**: `detailed_balance` (at the mass weights the exchange between the two classes balances).
+  **`Rank16Holonomy`**: the spectrum `{0, gap16 p}` under the Chenevier–Lannes spectrum, later freed of it (10.37).
+* **The pole argument** (`Dec13/TwinGoldFqt`). `pole_argument`, `pole_argument_bound`, `pole_argument_exponent`:
+  Lichtman's step for twin primes and Goldbach over `𝔽_q[T]`, and its number-field coordinate with windows.
+
+*What it means for the whole.* `no_finite_frobenius` is the plainest statement in the tree of how `ℚ` differs from a
+function field: there, one clock `log q`; here, one for every prime, with no common period, and the angles inside
+them independent too. The shtuka over `ℚ` of the README's first line has to carry all those clocks at once, which is
+why its step is a boost with a rapidity `log p` for each prime and not a power of one Frobenius.

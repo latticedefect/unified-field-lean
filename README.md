@@ -592,6 +592,25 @@ this project proves is that they, gravity and gauge theory are statements about 
   `ℤ/pˢ` under which a given finite set stays invertible (`witt_lift_primes`); and OpenAI's criterion rules out the
   example (`exampleOfData`). At `ℚ` the construction is OpenAI's own and the whole chain closes (`rat_probes`,
   `relativeAbc_rat`).
+- **Over the rationals every prime is its own clock, and the angles are independent of the circle.** Over a finite
+  field every norm is a power of one `q`; over `ℚ` no finite set of lengths carries the logarithms of the primes
+  (`no_finite_frobenius`), and `iπ` with the logarithms of the primes is linearly independent over `ℚ`
+  (`pi_I_log_primes_linearIndependent`). The rapidity of the rung of a prime is `½ log p` (`touch_prime`), and at the
+  golden rung it is the regulator of `ℚ(√5)` (`golden_touch_eq_regulator`). The Hecke angles at distinct primes are
+  linearly independent over `ℚ` together with `π`, whenever Ramanujan's bound holds and `p^m ∤ t²` at each
+  (`heckeAngles_linearIndependent`, and for `Δ`, `deltaAngles_linearIndependent_of`): the boosts of different primes
+  and the rotations inside them share no period.
+- **The two sets of proofs count one thing.** On `ℚ(ζ_N)`, OpenAI's weight of the primes whose Frobenius is a given
+  element is Alpöge's sum over the Dirichlet characters (`primeWeight_eq_charSums`, `gm_cyc_eq`). A divisibility
+  `p^m ∣ Z` of Alpöge's proof is a drop of `m log p` in OpenAI's price of `Z`, at one site and at many
+  (`price_drop`, `manySite_drop`), and the code chain from one bit to the Hamming code is a pure tensor in that price
+  geometry (`code_eq_tpow`). A bound on power sums with any constant puts every eigenvalue in the disc, the pole
+  argument, one statement in the function-field and number-field coordinates (`pole_argument`,
+  `pole_argument_exponent`).
+- **At rank 32 the doubling and Frobenius split.** Construction A of the Reed–Muller code `RM(2, 5)` and of the
+  quadratic-residue code on the 32 points of the projective line over `𝔽₃₁` are even unimodular lattices of rank 32
+  with one theta function, and they are not isometric; the codes differ under every permutation of coordinates
+  (`rank32_lattices_not_isometric`, `rank32_codes_differ`).
 - **The operator side: Berry and Keating's `H = ½(xp + px)`.** `H` generates the dilation flow, the Mellin transform
   diagonalises it with the multiplier `e^{x(½ − s)}`, and that multiplier is unitary for every `x` exactly on the line
   `Re s = ½` (`hasDerivAt_dilate`, `mellin_dilate`, `eigen_unitary_iff`). If a self-adjoint operator, bounded or not,
