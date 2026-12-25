@@ -2785,3 +2785,33 @@ with its boost is the square root of the Wilson weight `sech η` of the rapidity
   `PacketFlip`: `packet_flip`. `Screw`: Suzuki's screw function in the tree's normalisation; the identity with the
   Weil form of a box is not a Lean theorem there. `SheetSwap`: one swap `√5 ↦ −√5` in four places. `Horn`,
   `TriangleFamily`, `DoorCascade`: doors with named open statements (`HornLimit`, `ShedIsWeil`), nothing closed.
+
+### 10.47 The Lehmer classes: Ramanujan's congruences at every `n`, and Lehmer below `1.1 × 10¹⁴` with no `τ` computed
+
+Read 2026-12-25 (module texts of the eleven head files; the 20 `TauThreeSeven*` files are the parts of one
+certificate): `Dec24/LehmerClasses`. The README had the first bound only, `5970239999`; the folder goes on.
+
+* **Ramanujan's equations in `ℤ[[q]]`.** `theta_e2Z`, `theta_e4Z`, `theta_e6Z` (from OpenAI's `diff_E2`, `diff_E4`,
+  `diff_E6` and the Fermat tree's statement that `D` is `q d/dq` on `q`-expansions), `e4Z_sq`, `e4Z_mul_e6Z`,
+  `deltaZ_spec`.
+* **The congruences, at every `n`.** `tauZ_mod27` (`τ(n) ≡ n²σ₇(n)`), `tauZ_mod25` (`n σ₉(n)`), `tauZ_mod7`
+  (`n σ₃(n)`), `tauZ_mod125` (`16nσ₉(n) − 15n⁵σ₁(n)`, a weight-12 form of Swinnerton-Dyer's congruence, found by solving
+  for the combination), and the files for `49`, `81`, `2⁷`, `2¹¹`, `3⁷`. Each is one polynomial identity checked by
+  `linear_combination` plus Fermat's little theorem divisor by divisor.
+* **The classes.** A zero of `τ` at a prime forces `p ≡ −1` modulo `2¹¹`, `3⁷`, `5³`, `691` and
+  `p ≡ 19, 31, 48 mod 49`: `tau_zero_mod2048`, `tau_zero_mod2187`, `tau_zero_mod125`, `tau_zero_mod49`,
+  `tau_zero_residual2187`. Bounds in order: `lehmer_lt_6529949`, `lehmer_lt_74627999`, `lehmer_lt_5970239999`,
+  `lehmer_lt_40299119999`, `lehmer_lt_1117628927999`, `lehmer_lt_113740236287999`; the last prime is certified by a
+  Lucas chain (`prime_113740236287999`) and the 17 smaller members of the classes are composite, each by a factor.
+  `lehmerTau_iff_residual2187`: Lehmer's statement is the statement on the three classes.
+* **Named and open.** `WiltonSplit` (the values of `a(p)` at the split primes of `ℚ(√−23)`), under which 33 classes
+  modulo `436004239104000` remain (`lehmerTau_iff_wilton2187`); `Kolberg705` (`τ(n) ≡ 705 σ₁₁(n) mod 2¹⁴` on
+  `n ≡ 7 mod 8`, checked numerically to 3000, not proved), under which `p ≡ −1 mod 2¹⁴`
+  (`tau_zero_mod16384_of_kolberg`).
+
+*What it means for the whole.* The bound is far below what computation of `τ` has reached outside Lean, and it is not
+offered as a record. What it shows is the mechanism of claim 11: every congruence of `τ` is a statement that `Δ` minus
+an Eisenstein-type series is divisible by a prime power in `ℤ[[q]]`, that is, that the cusp form and the photon agree
+to that order; a zero of `τ(p)` would need the photon's value `1 + p^k` to vanish to every such order at once, and
+each order removes all classes but `p ≡ −1`. The 691 is the one of these that comes from the gap of the rank-16 walk
+(10.37).

@@ -388,8 +388,12 @@ this project proves is that they, gravity and gauge theory are statements about 
   lying in its lattice (`flagMod_degChange`, `fits_mem`). Beal's conjugation branch inverts a Satake ratio exactly when
   the Riemann hypothesis holds for that Euler factor (`conj_inv_ratio_iff_local_rh`). Deligne's bound for `Δ` is that
   local Riemann hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is the one
-  residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`), true for every prime below 5970239999
-  (`lehmer_lt_5970239999`).
+  residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`). With Ramanujan's congruences for `τ` modulo powers of 2, 3,
+  5 and 7, each proved here at every `n` from his three differential equations in `ℤ[[q]]` (`theta_e2Z`,
+  `tauZ_mod27`, `tauZ_mod125`, `tau_zero_mod2048`, `tau_zero_mod2187`), a zero of `τ` at a prime is confined to three
+  residue classes modulo `18956706048000 = 2¹¹·3⁷·5³·7²·691` (`lehmerTau_iff_residual2187`), and those classes hold no
+  prime below `113740236287999`. So Lehmer's statement holds for every prime below `1.1 × 10¹⁴`, from the congruences
+  alone, with no value of `τ` computed (`lehmer_lt_113740236287999`).
 - **The Hurwitz walk on SU(2), and the forms of level 2 as theorems.** Each Hurwitz quaternion of norm `N` acts on the
   spin-`n/2` space as `√Nⁿ` times a unitary, so the Hecke operators of the link are sums of rotations
   (`ρU_conjTranspose_mul_self`, `inner_step_self`). Ramanujan's bound for the forms of level 2 is exactly the bound `2√p/(p + 1)` for this walk, a real
@@ -700,7 +704,8 @@ These are claims and conjectures. Each says what is already a theorem and what i
     ranks is one lattice of signature `(8k + 1, 1)` seen from its cusps, and the Hecke operators are its boosts.
 
 11. **Lehmer's conjecture is one residue class, and Deligne's bound is a window.** Proved: `τ(p) ≠ 0` for every prime
-    `p ≢ −1 mod 691`, and for every prime below 5970239999; Deligne's bound at `p` holds exactly when the gap between the
+    `p ≢ −1 mod 691`, outside three residue classes modulo `18956706048000`, and for every prime below
+    `113740236287999`; Deligne's bound at `p` holds exactly when the gap between the
     two lattices of rank 16 lies in a window, and Lehmer's statement is that the gap misses the window's centre. Claim:
     both follow from the count of lattices alone.
 12. **The energy of arithmetic is a functional of the primes' densities.** Proved: Hohenberg–Kohn for the Hecke waves,
