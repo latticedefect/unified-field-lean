@@ -2529,6 +2529,16 @@ seam). Hence `Z − Z_seam ≤ Z · L² (576 ε)^{L²}` (`word_deficit_area`).
 - **Link 5.** Doubling the period at most squares the flux weight: `(Z − Z_seam)/(2Z) ≤ D²/(1 − D)`, `D` the box defect
   (`seam_deficit_le_boxDefect`). So where `SmallBox 2 β` holds the sheet's mined share is at most `512 e^{−2cL₀}` on the
   side `2L₀` and the loops fall exponentially in the side (`sheet_mined_of_smallBox`, `wilson_of_smallBox`).
+- **The slab.** The flux sector is a sum of powers in the period, and the two sides of the twist plane may be exchanged
+  on a box with unequal sides (`fluxZ_swap`, through a `siteZ` with a sign on each face). So doubling both sides raises
+  the flux weight to the fourth power (`FluxBox.plane_step`), and one box `M × 2M × b × c` with doubling defect at most
+  `1/16` gives `φ ≤ (8/15)^{4^k}` after `k` doublings (`flux_slab_area`): an area law in the twist plane at fixed
+  transverse sides, at any coupling, with no smallness of the flux asked, because `φ < ½` always. Where the one-box
+  input holds this is `flux_slab_of_smallBox`. A transverse side is different: `1 − 2φ(2b)` is exactly the square of
+  `1 − 2φ(b)` times the ratio of the twisted purity to the untwisted one (`FluxBox.transverse_identity`). The flux
+  weight should only double there, as the places for the flux do, and that holds exactly when the twisted box is as
+  pure as the untwisted one to an error as small as the flux weight. So the four-dimensional area law is the twist
+  plane (proved from one box) and the transverse ratio of purities (open, and the same size as the conclusion).
 
 **Reading.** Confinement at strong coupling is a statement about an error-correcting code. The flux patterns are the
 codewords of the 4D toric code `[[6L⁴, 6, L²]]`, the twist is a logical operator, `ε` is the weight of a marked face,

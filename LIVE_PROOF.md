@@ -146,6 +146,12 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
 - Under the one-box input of link 5, at any coupling: `SmallBox 2 β` gives `(Z − Z_seam)/(2Z) ≤ 512 e^{−2cL₀}` on the side `2L₀`
   and `|⟨W(R × T)⟩| ≤ (4^t + 1)(512 e^{−2cL₀})^t` (`sheet_mined_of_smallBox`, `wilson_of_smallBox`, from
   `seam_deficit_le_boxDefect`: doubling the period at most squares the flux weight). Decay in the side, not the area.
+- The slab (`SlabDoubling.lean`, `FluxSwap.lean`, `SlabFlux.lean`): the flux sector is a sum of powers in both sides of the
+  twist plane (`fluxZ_swap`), so doubling both raises the flux weight to the fourth power. Where `SmallBox N β` holds, with
+  its box `L₀`: `fluxZ/boxZ ≤ (8/15)^{4^k}` on `2^k L₀ × 2^{k+1} L₀ × 2L₀ × 2L₀` (`flux_slab_of_smallBox`), an area law in the
+  twist plane at fixed thickness, for every `SU(N)` with a central `z² = 1`; no hypothesis for `β ≤ 1/20000`. A transverse side
+  is the exact identity `1 − 2φ(2b) = (twisted purity/untwisted purity)(1 − 2φ(b))²` (`FluxBox.transverse_identity`); that
+  ratio of purities is the missing input for the box whose four sides grow.
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 

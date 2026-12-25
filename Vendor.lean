@@ -13536,6 +13536,7 @@ import Vendor.Whole.Dec25.ToricCode.EdgeCode
 import Vendor.Whole.Dec25.ToricCode.EdgeDual
 import Vendor.Whole.Dec25.ToricCode.FaceDistance
 import Vendor.Whole.Dec25.ToricCode.FluxArea
+import Vendor.Whole.Dec25.ToricCode.FluxSwap
 import Vendor.Whole.Dec25.ToricCode.MatchedArea
 import Vendor.Whole.Dec25.ToricCode.OddSheets
 import Vendor.Whole.Dec25.ToricCode.OddSheetsQ
@@ -13548,6 +13549,8 @@ import Vendor.Whole.Dec25.ToricCode.SheetBridge
 import Vendor.Whole.Dec25.ToricCode.SheetHole
 import Vendor.Whole.Dec25.ToricCode.SheetRoot
 import Vendor.Whole.Dec25.ToricCode.SheetTension
+import Vendor.Whole.Dec25.ToricCode.SlabDoubling
+import Vendor.Whole.Dec25.ToricCode.SlabFlux
 import Vendor.Whole.Dec25.ToricCode.TensorPlanes
 import Vendor.Whole.Dec25.ToricCode.TensorSquare
 import Vendor.Whole.Dec25.ToricCode.TwistArea
