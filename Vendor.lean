@@ -13261,9 +13261,14 @@ import Vendor.Whole.Dec25.ToricCode.SheetTension
 import Vendor.Whole.Dec25.ToricCode.TensorPlanes
 import Vendor.Whole.Dec25.ToricCode.TensorSquare
 import Vendor.Whole.Dec25.ToricCode.WalshDual
+import Vendor.Whole.Dec25.WaveEdge.Axioms.RealPoint
 import Vendor.Whole.Dec25.WaveEdge.Axioms.WaveEdge
+import Vendor.Whole.Dec25.WaveEdge.Continuation
+import Vendor.Whole.Dec25.WaveEdge.Edge
 import Vendor.Whole.Dec25.WaveEdge.EdgeJoin
+import Vendor.Whole.Dec25.WaveEdge.LocalCoeffs
 import Vendor.Whole.Dec25.WaveEdge.OffReal
+import Vendor.Whole.Dec25.WaveEdge.RealPoint
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition

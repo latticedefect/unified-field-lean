@@ -11,8 +11,9 @@
 > - §5: the register of negatives, tests and corrections, by date.
 >
 > **Where it stands** (reviewed against the Lean on 2026-12-25; Tom: "review where we are in the proof and update the proof path").
-> - **Root I is a Lean theorem**, `RH.GravityLaw.Root.RootI`: 45 clauses, no hypothesis (§1). Left open are the eight fields of
->   `RH.GravityLaw.Root.OpenInputs`: four on the waves' arithmetic, two for the classical limit, two for many points.
+> - **Root I is a Lean theorem**, `RH.GravityLaw.Root.RootI`: 45 clauses, no hypothesis (§1). Of the eight fields of
+>   `RH.GravityLaw.Root.OpenInputs` one is now proved, `WaveEdge` (`RH.GravityLaw.Root.waveEdge`, 2026-12-25). Seven are left:
+>   three on the waves' arithmetic, two for the classical limit, two for many points.
 > - **Root II is a Lean statement**, `RH.GravityLaw.Root.RootII`, for the metrics with one direction of dependence. It is not proved,
 >   and its check found three defects in the statement (§3). Its finite-lattice parts are theorems.
 > - **The Yang–Mills gap is open at the same link**, `SmallBox N β` at weak coupling (§2, link 5). Around it, proved and now on this
@@ -60,7 +61,8 @@ folder is in `Vendor.lean`. The independent check is `notes/Root.verify.md` (thi
 3. That the high-energy states follow the classical bounces. That is `ClassicalLimit.QuantumUniqueErgodicity`, which follows from
    two of the open inputs.
 
-**The open inputs**: `RH.GravityLaw.Root.OpenInputs` (`Root/OpenInputs.lean:37`), eight fields, none proved. `rootI_conditional`
+**The open inputs**: `RH.GravityLaw.Root.OpenInputs` (`Root/OpenInputs.lean:37`), eight fields. One is proved, `edge`
+(`RH.GravityLaw.Root.waveEdge`, 2026-12-25); the other seven are not. `rootI_conditional`
 (same file) proves the clauses that need them from the first six. Every Lean file that names one of them was read on 2026-12-25:
 each either takes it as a hypothesis or proves an equivalent form.
 
@@ -68,7 +70,7 @@ each either takes it as a hypothesis or proves an equivalent form.
 |---|---|---|---|
 | `WaveRamanujan.RamanujanPetersson` | `(Re λ_p)² ≤ 4p` for every odd Hecke wave and every prime | Hartnoll–Yang's glued factor is a pure phase on the half line, for every wave and every finite set of primes (`wave_adelic_rp`); `hy_level_waves`; the trivial bound on the symmetric square (`symTrivial_two_rp`) | six equivalent forms: Unterberger's weak Theorem 8.4 (`rp_iff_unterberger`); the trivial bound on every symmetric power (`rp_iff_symTrivial`); no wave's hole has two horizons at any prime (`HoleLattice.rp_iff_no_two_horizons`); every Hecke value is `p^ρ + p^(1−ρ)` at a point of the critical line (`rp_iff_line`); no wave's hole has a wedge of bulk time (`KerrChiral.rp_iff_no_bulk_time`); the decay `e^{−τ/2}` balances the covers (`RH.PrimeLayer`, `rp_iff_balanced`). Ramanujan is proved for the Brandt walks at every prime level (§4); no theorem carries it to the waves |
 | `WaveRamanujan.WaveZerosOnLine` | the zeros of `Λ` of every wave in `½ < Re w < 3/2` have `Re w = 1` | with `WaveEdge`, every zero of every wave's `L`-function is on its centre line (`zeros_on_line_of_edge`) | `zeros_in_strip` (the closed strip, a clause of `RootI`). It follows from a bound on prime sums, `WavePrimeSum`: `Σ_{n ≤ x} Λ_ψ(n) = O(x^{½+ε})` (`RH.WavePrimeDoor.waveZerosOnLine_of_primeSum`), and inside the cone from the first layer alone (`RH.PrimeLayer`, `wavePrimeSum_of_firstLayer`). It follows from `DedekindFactor` for every wave by the tree's ERH (`waveZerosOnLine_of_dedekindFactor`); `DedekindFactor` is supplied for no wave |
-| `Root.WaveEdge` | `Λ` of every wave has no zero on `Re w = 3/2` | the second hypothesis of `zeros_on_line_of_edge` | **proved off the real point** (2026-12-25, `Vendor/Whole/Dec25/WaveEdge/`): `Λ(w) ≠ 0` for `Re w = 3/2`, `Im w ≠ 0` (`lambda_ne_zero_edge_of_im_ne`), by Hadamard's and de la Vallée Poussin's inequality with the Rankin–Selberg series in the place of `ζ`: `1 ≤ ‖ζ(2σ)² (∑ b(n)² n^{−σ})² L(σ + it)⁴ ζ(σ) ζ(σ + 2it)‖` for `σ > 1` (`edge_euler_ineq`), poles of order 3 against a zero of order 4. So the input is one number for each wave: `WaveEdge ↔ ∀ waves, Λ(3/2) ≠ 0` (`waveEdge_iff_real`). At the real point the orders are 4 and 4. `Λ(3/2) ≠ 0` is also the hypothesis of the first Sato–Tate moment (`RH.PrimeLayer`, `first_layer_bounded_iff`, `stMoment_one_of_edge`); moments 0 and 2 are proved (`stMoment_two`, `satoTate_zero_two`) |
+| `Root.WaveEdge` | `Λ` of every wave has no zero on `Re w = 3/2` | the second hypothesis of `zeros_on_line_of_edge` | **proved** (2026-12-25, `Vendor/Whole/Dec25/WaveEdge/`): `waveEdge : WaveEdge`, no hypothesis. Off the real point (`lambda_ne_zero_edge_of_im_ne`): Hadamard's and de la Vallée Poussin's inequality with the Rankin–Selberg series in the place of `ζ`, `1 ≤ ‖ζ(2σ)² (∑ b(n)² n^{−σ})² L(σ + it)⁴ ζ(σ) ζ(σ + 2it)‖` for `σ > 1` (`edge_euler_ineq`), poles of order 3 against a zero of order 4. At the real point (`lambda_three_halves_ne_zero`): Landau's argument. The Dirichlet series `ζ · L² · ζ(2·) · ∑ b(n)² n^{−·}` has coefficients `≥ 0` (Newton's identity at each prime, `exists_landau_coeffs`); if `Λ(3/2) = 0` it is entire (`exists_landau_entire`), so positive at every real point, and it vanishes at `−2` with `ζ`. So with `WaveZerosOnLine` alone every zero of every wave's `Λ` is on `Re w = 1`, and the first Sato–Tate moment holds with no edge hypothesis left (`RH.PrimeLayer`, `stMoment_one_of_edge`) |
 | `WaveRamanujan.SymSqEntire` | the completed symmetric square of every wave agrees with an entire function | nothing yet: no theorem of the folder takes it as a hypothesis (it is target 4 of `WaveRamanujan`) | `symSq_extend`: the singularities at `0` and `1` are removable, so what is left is holomorphy at the zeros of `ξ` |
 | `ClassicalLimit.LimitsAreArea` | every weak limit of the densities of a basis of waves is a multiple of the area (Lindenstrauss) | with `NoEscape`: `QuantumUniqueErgodicity` (`que_of_lindenstrauss_soundararajan`, by Prokhorov) | `que_iff_limits` (it is equivalent to the convergence of every `∫ f · ψ̄_j ψ_j`), `odd_trace_formula` |
 | `ClassicalLimit.NoEscape` | no mass of the waves escapes into the cusp (Soundararajan) | as above | as above |
@@ -88,12 +90,12 @@ or a theorem of a module with its own `Axioms/` file.
 | B4 | Completeness: the Dirichlet Laplacian on `L²(tile)` is self-adjoint, the Hecke waves are a complete basis, Weyl's law | **proved** | `HeckeWave.half`, `WaveBasis.waves_span`, `exists_waveBasis`, `wave_spectral_theorem`, `WeylLaw.table_weyl_law` (`lapOp_essentially_selfAdjoint`, `weyl_law`: `N(T)/T² → 1/24`, `weyl_remainder`). The even sector with Eisenstein series is not stated |
 | B5 | Evolution: a conserved positive inner product and a unitary evolution | **proved for every state of `L²` of the table** | `Root.exists_complete_family`, `evolution_complete` (`Root/Complete.lean`): a family of waves whose closed span is all of `L²` of the tile evolves in the time `log s` by a strongly continuous unitary group with a self-adjoint generator; `Evolution.waveOpC_eq`, `WaveFamily.field_solves`; `kg_const`, `kg_pos`. Left from the module's check: `generator² = hypLap − ¼` holds on finite combinations of waves, not as an operator identity |
 | B6 | The classical limit: equidistribution, or a trace formula over the closed orbits, or Mayer's determinant | **open on two inputs** | proved: `ClassicalLimit.odd_trace_formula` (a clause of `RootI`), `waves_and_cycles` (Mayer's operator is nuclear, the product of its two determinants is the Selberg zeta function, and the parameter of every odd wave is a zero of `det(1 + L_s)`), `determinants_not_entire`, `que_iff_limits`. Open: `LimitsAreArea`, `NoEscape`; with them `QuantumUniqueErgodicity` |
-| B7 | The waves' arithmetic | **in part** | proved: `WaveRamanujan.wave_L_inputs` (`Λ` entire, `Λ(w) = −Λ(2 − w)`, an Euler product of degree two), `zeros_in_strip`, `multiplicityOne`, `symTrivial_one_wave`, `unterberger84_iff_ramanujan`. The Hecke operators as sums over the covers of the symmetry torus: `wave_coverAll`, `wave_cover_sum` (`CoverL.lean`: the sum of a wave over all covers is the wave times its `L`-function), `euler_pole_iff_horizon` (`CoverEuler.lean`), Hecke's multiplication law on the covers (`CoverMul.lean`). Open: the four wave inputs of the table above |
+| B7 | The waves' arithmetic | **in part** | proved: `WaveRamanujan.wave_L_inputs` (`Λ` entire, `Λ(w) = −Λ(2 − w)`, an Euler product of degree two), `zeros_in_strip`, `multiplicityOne`, `symTrivial_one_wave`, `unterberger84_iff_ramanujan`. The Hecke operators as sums over the covers of the symmetry torus: `wave_coverAll`, `wave_cover_sum` (`CoverL.lean`: the sum of a wave over all covers is the wave times its `L`-function), `euler_pole_iff_horizon` (`CoverEuler.lean`), Hecke's multiplication law on the covers (`CoverMul.lean`). Open: three wave inputs of the table above (`RamanujanPetersson`, `WaveZerosOnLine`, `SymSqEntire`); the edge is proved |
 | B8 | The first step past one point: `N` coupled points | **proved at every finite `N`** | `ManyPoints.many_points`, `many_points_vacuum` (a self-adjoint Hamiltonian with discrete spectrum and a unique vacuum, decoupling as the coupling `e^{−2τ}` tends to `0`); with the couplings of the Gowdy metric, `Root.exists_gowdyFlow`, `freeFlow_waves`, `flow_decouples`; `Gowdy.gowdy_isVacuum_iff`, `points_decouple`. The continuum limit is §3 |
 
 **What stands between the tree and Root I with nothing left open:**
-1. The four wave inputs: `RamanujanPetersson`, `WaveZerosOnLine`, `WaveEdge`, `SymSqEntire`. The shortest stated doors are
-   `WavePrimeSum` for the zeros and the Rankin–Selberg step for the edge.
+1. Three wave inputs: `RamanujanPetersson`, `WaveZerosOnLine`, `SymSqEntire` (`WaveEdge` is proved). The shortest stated door for
+   the zeros is `WavePrimeSum`.
 2. The classical limit: `LimitsAreArea` and `NoEscape`.
 3. The quantisation link as a clause: `quantum_walls` joined into the statement, and the same for the evolution in `s`.
 4. `generator² = hypLap − ¼` as an operator identity.
@@ -671,6 +673,9 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   look and find the missing connections and solve"): no zero of a wave's `Λ` on `Re w = 3/2` off the real point, from the Euler
   products and the Rankin–Selberg pole already in the tree. `RH.GravityLaw.Root.waveEdge_iff_real`: the open input `WaveEdge` is
   `Λ(3/2) ≠ 0` for every wave.
+- PROVED (`RH.GravityLaw.Root.waveEdge`, `Vendor/Whole/Dec25/WaveEdge/{LocalCoeffs, Continuation, RealPoint, Edge}.lean`, written by one
+  Opus agent to a brief and checked here: built, 37 axioms lines standard, statements read): the open input `WaveEdge` of Root I, with
+  no hypothesis. Seven of the eight fields of `OpenInputs` are left.
 - FIX (this page; Tom: "review where we are in the proof and update the proof path"): §1 said that no declaration states Root I and
   listed `BianchiNine` as unchecked; `RootI` had been a theorem since 2026-12-24 14:19. §§1–4 were read against the Lean and
   rewritten; the header's "Where it stands" is the result. The Yang–Mills chain is open at the same link, link 5.
