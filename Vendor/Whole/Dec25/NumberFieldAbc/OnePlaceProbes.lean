@@ -342,7 +342,146 @@ theorem span_pair_eq_d {x : F} (t : NFTriple x) : span {t.a 0, t.a 1} = t.𝔡 :
   rw [span_insert, t.span_eq 0, t.span_eq 1, ← Ideal.mul_sup,
     Ideal.isCoprime_iff_sup_eq.mp (t.cop (by decide : (0 : Fin 3) ≠ 1)), Ideal.mul_top]
 
-set_option maxHeartbeats 4000000 in
+/-! ## Arithmetic of the scales -/
+
+theorem scale_H {k ε L H : ℝ} (hk : 40 ≤ k) (hεk : 40 ≤ ε * k) (hL : 0 ≤ L)
+    (h : Real.exp (k ^ 3) * (1 + L) ≤ H) :
+    3 * k ^ 4 * (1 + L) ≤ H ∧ 100 * k ^ 3 * (1 + L) ≤ ε * H := by
+  have hk0 : 0 ≤ k := by linarith
+  have hq := Real.quadratic_le_exp_of_nonneg (pow_nonneg hk0 3)
+  have hk2 : 6 ≤ k ^ 2 := by nlinarith only [hk]
+  have hk4 : 0 ≤ k ^ 4 := pow_nonneg hk0 4
+  have h6 : 3 * k ^ 4 ≤ (k ^ 3) ^ 2 / 2 := by
+    have e : (k ^ 3) ^ 2 = k ^ 2 * k ^ 4 := by ring
+    rw [e]; nlinarith only [hk2, hk4]
+  have hk6 : 3 * k ^ 4 ≤ Real.exp (k ^ 3) := by
+    have : 0 ≤ k ^ 3 := pow_nonneg hk0 3
+    linarith only [hq, h6, this]
+  have h1 : 3 * k ^ 4 * (1 + L) ≤ H := (mul_le_mul_of_nonneg_right hk6 (by linarith)).trans h
+  refine ⟨h1, ?_⟩
+  have hε0 : 0 < ε := by nlinarith only [hεk, hk]
+  have hX : 0 ≤ 3 * k ^ 3 * (1 + L) := by positivity
+  calc 100 * k ^ 3 * (1 + L) ≤ ε * k * (3 * k ^ 3 * (1 + L)) := by nlinarith only [hεk, hX]
+    _ = ε * (3 * k ^ 4 * (1 + L)) := by ring
+    _ ≤ ε * H := mul_le_mul_of_nonneg_left h1 hε0.le
+
+theorem scale_step {k L H : ℝ} (hk : 40 ≤ k) (hL : 0 ≤ L) (h1 : 3 * k ^ 4 * (1 + L) ≤ H) :
+    1 ≤ H / k ∧ 21 * (1 + L) ≤ H / k := by
+  have hk0 : 0 < k := by linarith
+  have hk3 : 7 ≤ k ^ 3 := by
+    have : (40 : ℝ) ^ 3 ≤ k ^ 3 := pow_le_pow_left₀ (by norm_num) hk 3
+    norm_num at this; linarith
+  have h2 : 21 * (1 + L) * k ≤ H := by
+    have : 21 * k ≤ 3 * k ^ 4 := by nlinarith only [hk3, hk]
+    nlinarith only [this, h1, hL]
+  have h3 : 21 * (1 + L) ≤ H / k := by rw [le_div_iff₀ hk0]; exact h2
+  exact ⟨le_trans (by nlinarith only [hL]) h3, h3⟩
+
+theorem scale_cost {k s ε L H C : ℝ} (hk : 40 ≤ k) (hs : 1 ≤ s) (hsk : s ≤ k)
+    (hhead : 100 * s ^ 2 ≤ ε * k) (hL : 0 ≤ L) (hM : 100 * k ^ 3 * (1 + L) ≤ ε * H) (hH : 0 ≤ H)
+    (hlog2C : Real.log (2 * C) ≤ 21 * (1 + L)) (hC0 : 0 ≤ Real.log (2 * C)) :
+    s ^ 2 * (Real.log (2 * C) + H / k) ≤ ε * H := by
+  have hk0 : 0 < k := by linarith
+  have hs2k : s ^ 2 ≤ k ^ 3 := by
+    have h1 : s ^ 2 ≤ k ^ 2 := pow_le_pow_left₀ (by linarith) hsk 2
+    have h2 : k ^ 2 ≤ k ^ 3 := pow_le_pow_right₀ (by linarith) (by norm_num)
+    linarith
+  have e1 : s ^ 2 * (H / k) ≤ ε * H / 100 := by
+    rw [mul_div_assoc', div_le_div_iff₀ hk0 (by norm_num)]
+    have := mul_le_mul_of_nonneg_right hhead hH
+    nlinarith only [this]
+  have e2 : s ^ 2 * Real.log (2 * C) ≤ 21 * (k ^ 3 * (1 + L)) := by
+    have h1 : s ^ 2 * Real.log (2 * C) ≤ s ^ 2 * (21 * (1 + L)) :=
+      mul_le_mul_of_nonneg_left hlog2C (by positivity)
+    have h2 : s ^ 2 * (21 * (1 + L)) ≤ k ^ 3 * (21 * (1 + L)) :=
+      mul_le_mul_of_nonneg_right hs2k (by positivity)
+    linarith only [h1, h2]
+  have hεH : 0 ≤ ε * H := le_trans (by positivity) hM
+  nlinarith only [e1, e2, hM, hεH]
+
+theorem scale_pay {k ε L H cF μ : ℝ} (hk : 40 ≤ k) (hεk : 40 ≤ ε * k) (hL : 0 ≤ L)
+    (hM : 100 * k ^ 3 * (1 + L) ≤ ε * H) (hcF : cF ≤ 22 * (1 + L)) (hcF0 : 0 ≤ cF) (hμ : 0 ≤ μ)
+    (hμk : μ + 2 ≤ k ^ 2) (hH : 0 ≤ H) :
+    2 * (H / k) ≤ ε * H ∧ (2 + cF) * (μ + 2) ≤ 2 * (ε * H) := by
+  have hk0 : 0 < k := by linarith
+  constructor
+  · rw [mul_div_assoc', div_le_iff₀ hk0]
+    have := mul_le_mul_of_nonneg_right hεk hH
+    nlinarith only [this, hH]
+  · have h1 : (2 + cF) * (μ + 2) ≤ 24 * (1 + L) * k ^ 2 :=
+      mul_le_mul (by linarith) hμk (by linarith) (by positivity)
+    have h2 : k ^ 2 ≤ k ^ 3 := pow_le_pow_right₀ (by linarith) (by norm_num)
+    have h3 : 24 * (1 + L) * k ^ 2 ≤ 24 * (1 + L) * k ^ 3 := mul_le_mul_of_nonneg_left h2 (by positivity)
+    have hεH : 0 ≤ ε * H := le_trans (by positivity) hM
+    nlinarith only [h1, h3, hM, hεH]
+
+theorem scale_Λ {k s ε L H lgl lgd : ℝ} (hk : 40 ≤ k) (hs : 1 ≤ s) (hsk : s ≤ k) (hL : 0 ≤ L)
+    (hM : 100 * k ^ 3 * (1 + L) ≤ ε * H) (hlam : lgl ≤ 3 / 2 * s ^ 2 * L) (h𝔡 : lgd ≤ L / 2) :
+    Real.log 2 + 3 * (lgl + lgd) ≤ 30 * ε * H := by
+  have hl2 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; norm_num at this; linarith
+  have hs2 : 1 ≤ s ^ 2 := one_le_pow₀ hs
+  have hs2k : s ^ 2 ≤ k ^ 3 := by
+    have h1 : s ^ 2 ≤ k ^ 2 := pow_le_pow_left₀ (by linarith) hsk 2
+    have h2 : k ^ 2 ≤ k ^ 3 := pow_le_pow_right₀ (by linarith) (by norm_num)
+    linarith
+  have hsL : L ≤ s ^ 2 * L := by nlinarith only [hs2, hL]
+  have h7 : 7 * s ^ 2 * (1 + L) ≤ 7 * k ^ 3 * (1 + L) := by nlinarith only [hs2k, hL]
+  have hεH : 0 ≤ ε * H := le_trans (by positivity) hM
+  nlinarith only [hl2, hs2, hsL, h7, hlam, h𝔡, hM, hεH]
+
+theorem scale_some {k s L X logM K cF logC : ℝ} (hk : 40 ≤ k) (hs : 1 ≤ s) (hsk : s ≤ k) (hkX : k ≤ X)
+    (hX : 200 ≤ X) (hL : 0 ≤ L) (hθ : 200 * k ^ 4 * (1 + L) ≤ X ^ 5) (hlogC : logC ≤ 20 * (1 + L))
+    (hcF : cF ≤ 22 * (1 + L)) (hcF0 : 0 ≤ cF) (hK0 : 0 ≤ K) (hKk : K + 2 ≤ k ^ 2) (hM0 : 0 ≤ logM)
+    (hM : logM ≤ 100 * s * X + 2 * s ^ 2 * (1 + L)) :
+    Real.log 32 + 3 * logC + (K + 2) * logM + cF * K ≤ X ^ 5 := by
+  have h32 : Real.log 32 ≤ 4 := by
+    rw [Real.log_le_iff_le_exp (by norm_num)]
+    have e1 := Real.exp_one_gt_d9
+    have e : Real.exp 4 = (Real.exp 1) ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
+    have : (2.7 : ℝ) ^ 4 ≤ (Real.exp 1) ^ 4 := pow_le_pow_left₀ (by norm_num) (by linarith) 4
+    norm_num at this; rw [e]; linarith
+  have hk0 : 0 ≤ k := by linarith
+  have t1 : (K + 2) * logM ≤ k ^ 2 * (100 * s * X + 2 * s ^ 2 * (1 + L)) :=
+    mul_le_mul hKk hM hM0 (by positivity)
+  have t2 : cF * K ≤ 22 * (1 + L) * k ^ 2 :=
+    mul_le_mul hcF (by linarith) hK0 (by positivity)
+  have hs2 : s ^ 2 ≤ k ^ 2 := pow_le_pow_left₀ (by linarith) hsk 2
+  have hk2 : 1 ≤ k ^ 2 := one_le_pow₀ (by linarith)
+  have h4 : k ^ 2 * k ^ 2 = k ^ 4 := by ring
+  have hA : k ^ 2 * (100 * s * X) ≤ X ^ 5 / 2 := by
+    have h1 : s * k ^ 2 ≤ X ^ 3 := by
+      have hx2 : k ^ 2 ≤ X ^ 2 := pow_le_pow_left₀ hk0 hkX 2
+      have : s ≤ X := hsk.trans hkX
+      calc s * k ^ 2 ≤ X * X ^ 2 := mul_le_mul this hx2 (by positivity) (by linarith)
+        _ = X ^ 3 := by ring
+    have h2 : 200 * X ^ 4 ≤ X ^ 5 := by
+      have := pow_nonneg (show (0 : ℝ) ≤ X by linarith) 4
+      nlinarith only [this, hX]
+    have : k ^ 2 * (100 * s * X) = 100 * (s * k ^ 2) * X := by ring
+    rw [this]
+    have h3 : 100 * (s * k ^ 2) * X ≤ 100 * X ^ 3 * X :=
+      mul_le_mul_of_nonneg_right (by linarith) (by linarith)
+    nlinarith only [h3, h2]
+  have hB : k ^ 2 * (2 * s ^ 2 * (1 + L)) ≤ 2 * k ^ 4 * (1 + L) := by
+    rw [← h4]; nlinarith only [mul_le_mul_of_nonneg_left hs2 (show (0:ℝ) ≤ k ^ 2 by positivity), hL]
+  have hk24 : k ^ 2 ≤ k ^ 4 := by rw [← h4]; nlinarith only [hk2]
+  have hC : 4 + 3 * (20 * (1 + L)) + 22 * (1 + L) * k ^ 2 ≤ 98 * k ^ 4 * (1 + L) := by
+    have h1 : 1 ≤ k ^ 4 := by nlinarith only [hk2, hk24]
+    nlinarith only [h1, hk24, hL]
+  nlinarith only [h32, hlogC, t1, t2, hA, hB, hC, hθ]
+
+theorem scale_some_probe {X cF μ T : ℝ} (hX : 200 ≤ X) (hcF : cF ≤ X ^ 5) (hcF0 : 0 ≤ cF) (hμ : 0 ≤ μ)
+    (hμX : μ + 2 ≤ X) (hT : 0 ≤ T) :
+    (X ^ 5 + 2 + cF) * (μ + 2) * T ≤ 3 * (T * X ^ 995) := by
+  have hX1 : 1 ≤ X := by linarith
+  have h2X : 2 ≤ X ^ 5 := le_trans (by norm_num) (le_trans hX (le_self_pow₀ hX1 (by norm_num)))
+  have h6 : X ^ 6 ≤ X ^ 995 := pow_le_pow_right₀ hX1 (by norm_num)
+  calc (X ^ 5 + 2 + cF) * (μ + 2) * T ≤ (3 * X ^ 5) * X * T :=
+        mul_le_mul_of_nonneg_right (mul_le_mul (by linarith) hμX (by linarith) (by positivity)) hT
+    _ = 3 * (T * X ^ 6) := by ring
+    _ ≤ 3 * (T * X ^ 995) := by gcongr
+
+set_option maxHeartbeats 2000000 in
 /-- **The one-target data at a bad point of a field with one infinite place.** -/
 theorem exists_dataI (hF : Fintype.card (InfinitePlace F) = 1) (P : Params) {ε : ℝ} {x : F}
     (hb : IsBad ε P.s P.k F x)
@@ -356,340 +495,293 @@ theorem exists_dataI (hF : Fintype.card (InfinitePlace F) = 1) (P : Params) {ε 
   classical
   haveI := subsingleton_of_card_eq_one hF
   have hall : ∀ w : InfinitePlace F, w = w₀ := fun w => Subsingleton.elim w w₀
-  set E := ⌈3 / ε⌉₊ with hEdef
+  let E : ℕ := ⌈3 / ε⌉₊
   have hεpos := hb.εpos
   have hεle := hb.εle
   have hE0 : 0 < E := Nat.ceil_pos.mpr (div_pos (by norm_num) hεpos)
-  -- OpenAI's `Param` at `ε, s, k`
   have hklim : (P.s : ℝ) ^ 10 ≤ P.k := (pow_le_pow_right₀ P.one_le_s (by norm_num)).trans P.s_pow
   let Pm : Param := ⟨ε, P.s, P.k, hεpos, hεle, hb.init, hklim⟩
   obtain ⟨fr⟩ := exists_frame hF
-  set L := Real.log |(discr F : ℝ)| with hLdef
-  have hL : 0 ≤ L := log_abs_discr_nonneg F
-  set lam := f.lam
-  set α' : Fin 3 → 𝓞 F := fun ℓ => (lam : 𝓞 F) * t.a ℓ with hα'def
-  set A : Fin 3 → ℝ := fun ℓ => Real.log (w₀ ((α' ℓ : 𝓞 F) : F)) with hAdef
+  have hL : 0 ≤ Real.log |(discr F : ℝ)| := log_abs_discr_nonneg F
   obtain ⟨hAH, hA1, hA2, hA0, hxH⟩ := entry_sizes hF t hsmall f.lam_pos w₀
   rw [← hH] at hAH hA1 hA2 hxH
-  set H := P.H with hHdef
-  set k : ℕ := P.k
-  set s : ℕ := P.s
-  have hk1 : (1 : ℝ) ≤ k := P.one_le_k
-  have hk40 : (40 : ℝ) ≤ k := ((by norm_num : (40 : ℝ) ≤ 10 ^ 10).trans P.s_lo).trans P.s_le_k
-  have hsk : (s : ℝ) ≤ k := P.s_le_k
-  have hs1 : (1 : ℝ) ≤ s := P.one_le_s
-  have hεk : 40 ≤ ε * k := by
+  simp only at hAH hA1 hA2 hA0
+  -- the scales
+  have hk40 : (40 : ℝ) ≤ P.k := ((by norm_num : (40 : ℝ) ≤ 10 ^ 10).trans P.s_lo).trans P.s_le_k
+  have hk1 : (1 : ℝ) ≤ P.k := P.one_le_k
+  have hsk : (P.s : ℝ) ≤ P.k := P.s_le_k
+  have hs1 : (1 : ℝ) ≤ P.s := P.one_le_s
+  have hεk : 40 ≤ ε * P.k := by
     have h1 := hb.init
-    have h2 : Real.log s ≤ s := Real.log_le_self (by positivity)
-    nlinarith
-  -- `100 k³ (1 + L) ≤ ε H`
-  have hdisc : Real.exp ((k : ℝ) ^ 3) * (1 + L) ≤ H := hb.disc.trans hxH
-  have hM1 : 100 * (k : ℝ) ^ 3 * (1 + L) ≤ ε * H := by
-    have hq := Real.quadratic_le_exp_of_nonneg (show (0 : ℝ) ≤ (k : ℝ) ^ 3 by positivity)
-    have hk6 : 3 * (k : ℝ) ^ 4 ≤ Real.exp ((k : ℝ) ^ 3) := by
-      have : 3 * (k : ℝ) ^ 4 ≤ ((k : ℝ) ^ 3) ^ 2 / 2 := by
-        have : (6 : ℝ) ≤ (k : ℝ) ^ 2 := by nlinarith
-        nlinarith [pow_nonneg (show (0 : ℝ) ≤ k by linarith) 4]
-      nlinarith [pow_nonneg (show (0 : ℝ) ≤ k by linarith) 3]
-    have h1 : 3 * (k : ℝ) ^ 4 * (1 + L) ≤ H := (mul_le_mul_of_nonneg_right hk6 (by linarith)).trans hdisc
-    have hεk' : 40 / (k : ℝ) ≤ ε := by rw [div_le_iff₀ (by linarith)]; linarith
-    have hH0 : 0 ≤ H := le_trans (by positivity) h1
-    calc 100 * (k : ℝ) ^ 3 * (1 + L) ≤ 40 / k * (3 * (k : ℝ) ^ 4 * (1 + L)) := by
-          rw [div_mul_eq_mul_div, le_div_iff₀ (by linarith)]
-          nlinarith [pow_nonneg (show (0 : ℝ) ≤ k by linarith) 3]
-      _ ≤ ε * H := mul_le_mul hεk' h1 (by positivity) (by linarith)
-  have hH1 : (k : ℝ) ≤ H := by nlinarith [pow_nonneg (show (0 : ℝ) ≤ k by linarith) 3]
-  have hHpos : 0 < H := by linarith
-  -- frame constants
+    have h2 : Real.log P.s ≤ P.s := Real.log_le_self (by positivity)
+    have h3 := mul_le_mul_of_nonneg_left h2 hεpos.le
+    have h4 := mul_le_mul_of_nonneg_left hsk hεpos.le
+    linarith only [h1, h3, h4]
+  have hdisc : Real.exp ((P.k : ℝ) ^ 3) * (1 + Real.log |(discr F : ℝ)|) ≤ P.H := hb.disc.trans hxH
+  obtain ⟨hH3, hM1⟩ := scale_H hk40 hεk hL hdisc
+  have hHpos : 0 < P.H := lt_of_lt_of_le (by positivity) hH3
+  obtain ⟨hh1, hh21⟩ := scale_step hk40 hL hH3
+  have hh0 : 0 < P.H / P.k := by linarith only [hh1]
+  -- the frame constants
   have hC := fr.two_le_C
   have hlogC := fr.log_C
-  set cF := 1 + Real.log (1 + fr.C) with hcFdef
   have hl2 : Real.log 2 ≤ 1 := by have := Real.log_two_lt_d9; norm_num at this; linarith
-  have hlog2C : Real.log (2 * fr.C) ≤ 21 * (1 + L) := by
-    rw [Real.log_mul (by norm_num) (by linarith)]; linarith
-  have hcF : cF ≤ 22 * (1 + L) := by
+  have hlog2C : Real.log (2 * fr.C) ≤ 21 * (1 + Real.log |(discr F : ℝ)|) := by
+    rw [Real.log_mul (by norm_num) (by linarith)]; linarith only [hl2, hlogC, hL]
+  have hlog2C0 : 0 ≤ Real.log (2 * fr.C) := Real.log_nonneg (by linarith)
+  have hcF : 1 + Real.log (1 + fr.C) ≤ 22 * (1 + Real.log |(discr F : ℝ)|) := by
     have : Real.log (1 + fr.C) ≤ Real.log (2 * fr.C) := Real.log_le_log (by linarith) (by linarith)
-    simp only [hcFdef]; linarith
-  have hcF0 : 0 ≤ cF := by
-    have := Real.log_nonneg (show (1 : ℝ) ≤ 1 + fr.C by linarith); simp only [hcFdef]; linarith
-  -- the step
-  set h := H / k with hhdef
-  have hh0 : 0 < h := div_pos hHpos (by linarith)
-  have hh1 : 1 ≤ h := by rw [hhdef, le_div_iff₀ (by linarith)]; linarith
+    linarith only [this, hlog2C, hL]
+  have hcF0 : 0 ≤ 1 + Real.log (1 + fr.C) := by
+    have := Real.log_nonneg (show (1 : ℝ) ≤ 1 + fr.C by linarith); linarith
   -- the record
   have hρne := f.ρ_ne
-  have hρle : ∀ ℓ y, Real.log (w₀ (f.ρ ℓ y : F)) ≤ H := by
+  have hρle : ∀ ℓ y, Real.log (w₀ (f.ρ ℓ y : F)) ≤ P.H := by
     intro ℓ y
     have h1 := factor_le_entry hF w₀ (f.ρ ℓ) (hρne ℓ) y
     rw [f.prod_ρ ℓ] at h1
     exact (Real.log_le_log (lt_of_lt_of_le one_pos (one_le_place hF w₀ (hρne ℓ y))) h1).trans (hAH ℓ)
-  have hsize : ∀ ℓ y (w : InfinitePlace F), Real.log (fr.C * w (f.ρ ℓ y : F) + 1) ≤ (k + 1) * h := by
+  have hsize : ∀ ℓ y (w : InfinitePlace F),
+      Real.log (fr.C * w (f.ρ ℓ y : F) + 1) ≤ (P.k + 1) * (P.H / P.k) := by
     intro ℓ y w
     rw [hall w]
     have hw1 := one_le_place hF w₀ (hρne ℓ y)
-    have h1 : Real.log (fr.C * w₀ (f.ρ ℓ y : F) + 1) ≤ Real.log (2 * fr.C) + Real.log (w₀ (f.ρ ℓ y : F)) := by
+    have h1 : Real.log (fr.C * w₀ (f.ρ ℓ y : F) + 1) ≤
+        Real.log (2 * fr.C) + Real.log (w₀ (f.ρ ℓ y : F)) := by
       rw [← Real.log_mul (by positivity) (by positivity)]
-      exact Real.log_le_log (by positivity) (by nlinarith)
-    have h2 : (k + 1 : ℝ) * h = H + H / k := by rw [hhdef]; field_simp
-    have h3 : 21 * (1 + L) ≤ H / k := by
-      rw [le_div_iff₀ (by linarith)]
-      nlinarith [pow_nonneg (show (0 : ℝ) ≤ k by linarith) 3, mul_nonneg (show (0:ℝ) ≤ k by linarith) hL]
-    linarith [hρle ℓ y]
-  obtain ⟨rec⟩ := exists_frameRecord (k := k) fr hF f.ρ hh0 hsize
+      have : 2 ≤ fr.C * w₀ (f.ρ ℓ y : F) := by nlinarith only [hC, hw1]
+      exact Real.log_le_log (by positivity) (by nlinarith only [this])
+    have h2 : (P.k + 1 : ℝ) * (P.H / P.k) = P.H + P.H / P.k := by field_simp
+    linarith only [h1, h2, hρle ℓ y, hlog2C, hh21]
+  obtain ⟨rec⟩ := exists_frameRecord (k := P.k) fr hF f.ρ hh0 hsize
   set c := rec.c
-  set G := frameForm fr c with hGdef
   set z₀ := rec.z
+  have hg : ∀ ℓ x, eval (fun i => (z₀ i : 𝓞 F)) ((frameForm fr c).g ℓ x) = f.ρ ℓ x := rec.eval_g
   -- the target label
-  have hval : ∀ ℓ, G.val z₀ ℓ = α' ℓ := by
+  have hval : ∀ ℓ, (frameForm fr c).val z₀ ℓ = (f.lam : 𝓞 F) * t.a ℓ := by
     intro ℓ
-    simp only [FormR.val, FormR.a, map_prod, map_pow]
-    simp_rw [rec.eval_g]
+    rw [FormR.val, FormR.a, map_prod]
+    simp only [map_pow, hg]
     exact f.prod_ρ ℓ
-  have hα'ne : ∀ ℓ, α' ℓ ≠ 0 := fun ℓ => mul_ne_zero (by exact_mod_cast f.lam_pos.ne') (t.ne ℓ)
-  have hlab : G.IsLabel z₀ := by
+  have hα'ne : ∀ ℓ, (f.lam : 𝓞 F) * t.a ℓ ≠ 0 := fun ℓ =>
+    mul_ne_zero (by exact_mod_cast f.lam_pos.ne') (t.ne ℓ)
+  have hlab : (frameForm fr c).IsLabel z₀ := by
     refine ⟨?_, fun ℓ => by rw [hval]; exact hα'ne ℓ⟩
-    rw [hval, hval, hval]
-    simp only [α', ← mul_add, t.add]
-  -- the integer `N` for the replacements
-  set N : ℕ := lam * absNorm t.𝔡 with hNdef
-  have hN0 : N ≠ 0 := Nat.mul_ne_zero f.lam_pos.ne' (absNorm_pos t.𝔡_ne).ne'
-  have hNmem : (N : 𝓞 F) ∈ span {G.val z₀ 0, G.val z₀ 1} := by
+    rw [hval, hval, hval, ← mul_add, t.add]
+  -- `N = λ N 𝔡`
+  have hN0 : f.lam * absNorm t.𝔡 ≠ 0 := Nat.mul_ne_zero f.lam_pos.ne' (absNorm_pos t.𝔡_ne).ne'
+  have hNmem : ((f.lam * absNorm t.𝔡 : ℕ) : 𝓞 F) ∈
+      span {(frameForm fr c).val z₀ 0, (frameForm fr c).val z₀ 1} := by
     rw [hval, hval]
     have hm : ((absNorm t.𝔡 : ℕ) : 𝓞 F) ∈ span {t.a 0, t.a 1} := by
       rw [span_pair_eq_d]; exact Ideal.absNorm_mem _
     obtain ⟨c₁, c₂, hc⟩ := Ideal.mem_span_pair.mp hm
     refine Ideal.mem_span_pair.mpr ⟨c₁, c₂, ?_⟩
-    simp only [α', hNdef]
     push_cast
     rw [← hc]; ring
-  have hs0 : 0 < s := NeZero.pos P.s
+  have hs0 : 0 < P.s := NeZero.pos P.s
   have hrep := fun ℓp : P.primes => exists_replacement hF fr c hE0 z₀ hlab hN0 hNmem (P.prime ℓp) hs0
   choose y' hy'lab hy'cong hy'size using hrep
-  let zz : P.Label → FAxis E k → ℤ := fun i => Option.elim i z₀ y'
-  -- the size of `N`
-  have hsumP : (∑ y : Fin E, (powIdx y : ℝ)) ≤ (s : ℝ) ^ 2 := by exact_mod_cast sum_powIdx Pm
-  have hsqrtD : Real.log √|(discr F : ℝ)| = L / 2 := by
+  let zz : P.Label → FAxis E P.k → ℤ := fun i => Option.elim i z₀ y'
+  -- the sizes of `λ` and `N 𝔡`
+  have hsumP : (∑ y : Fin E, (powIdx y : ℝ)) ≤ (P.s : ℝ) ^ 2 := by exact_mod_cast sum_powIdx Pm
+  have hsqrtD : Real.log √|(discr F : ℝ)| = Real.log |(discr F : ℝ)| / 2 := by
     rw [Real.log_sqrt (abs_nonneg _)]
-  have hloglam : Real.log (lam : ℝ) ≤ 3 / 2 * (s : ℝ) ^ 2 * L := by
-    have := f.log_lam_le
-    rw [hsqrtD] at this
-    nlinarith
-  have hlog𝔡 : Real.log (absNorm t.𝔡 : ℝ) ≤ L / 2 := by
+  have hloglam : Real.log (f.lam : ℝ) ≤ 3 / 2 * (P.s : ℝ) ^ 2 * Real.log |(discr F : ℝ)| := by
+    have h1 := f.log_lam_le
+    rw [hsqrtD] at h1
+    have h2 : (3 * ∑ y : Fin E, (powIdx y : ℝ)) * (Real.log |(discr F : ℝ)| / 2) ≤
+        (3 * (P.s : ℝ) ^ 2) * (Real.log |(discr F : ℝ)| / 2) :=
+      mul_le_mul_of_nonneg_right (by linarith only [hsumP]) (by linarith only [hL])
+    linarith only [h1, h2]
+  have hlog𝔡 : Real.log (absNorm t.𝔡 : ℝ) ≤ Real.log |(discr F : ℝ)| / 2 := by
     rw [← hsqrtD]
     exact Real.log_le_log (by exact_mod_cast absNorm_pos t.𝔡_ne) t.d_le
-  have hlam1 : (1 : ℝ) ≤ lam := by exact_mod_cast f.lam_pos
-  have hlogN : Real.log (N : ℝ) ≤ 2 * (s : ℝ) ^ 2 * (1 + L) := by
-    rw [hNdef, Nat.cast_mul, Real.log_mul (by linarith) (by exact_mod_cast (absNorm_pos t.𝔡_ne).ne')]
-    nlinarith
+  have hlam1 : (1 : ℝ) ≤ f.lam := by exact_mod_cast f.lam_pos
+  have hlogN : Real.log ((f.lam * absNorm t.𝔡 : ℕ) : ℝ) ≤ 2 * (P.s : ℝ) ^ 2 * (1 + Real.log |(discr F : ℝ)|) := by
+    rw [Nat.cast_mul, Real.log_mul (by linarith) (by exact_mod_cast (absNorm_pos t.𝔡_ne).ne')]
+    have hs2 : 1 ≤ (P.s : ℝ) ^ 2 := one_le_pow₀ hs1
+    have hsL : Real.log |(discr F : ℝ)| ≤ (P.s : ℝ) ^ 2 * Real.log |(discr F : ℝ)| := by
+      nlinarith only [hs2, hL]
+    nlinarith only [hloglam, hlog𝔡, hsL, hs2]
   -- the exponent `201`
   have hX1 : 1 ≤ P.X := P.one_le_X
-  have hkX : (k : ℝ) ≤ P.X := P.k_le_X
-  have hθ : 200 * (k : ℝ) ^ 4 * (1 + L) ≤ P.X ^ 5 := by
+  have hkX : (P.k : ℝ) ≤ P.X := P.k_le_X
+  have hθ : 200 * (P.k : ℝ) ^ 4 * (1 + Real.log |(discr F : ℝ)|) ≤ P.X ^ 5 := by
     refine theta_bound hk40 hX1 hL ?_
-    have h1 : (1 + L) ^ (201 : ℝ) = (1 + L) ^ (201 : ℕ) := by
+    have h1 : (1 + Real.log |(discr F : ℝ)|) ^ (201 : ℝ) = (1 + Real.log |(discr F : ℝ)|) ^ (201 : ℕ) := by
       rw [show (201 : ℝ) = ((201 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
     rw [← h1, ← P.H_eq]
     exact hd.trans hxH
   have hX200 : (200 : ℝ) ≤ P.X := le_trans (by norm_num) (P.s_lo.trans (P.s_le_k.trans hkX))
-  -- the costs of the record
-  have hcost : ∀ ℓ, (G.skel.k ℓ : ℝ) * h ≤ A ℓ + ε * H := by
+  -- the costs
+  have hcostE : (∑ y : Fin E, (powIdx y : ℝ)) * (Real.log (2 * fr.C) + P.H / P.k) ≤ ε * P.H := by
+    have h1 := scale_cost hk40 hs1 hsk (headroom Pm) hL hM1 hHpos.le hlog2C hlog2C0
+    have h0 : 0 ≤ Real.log (2 * fr.C) + P.H / P.k := by linarith only [hlog2C0, hh0]
+    exact (mul_le_mul_of_nonneg_right hsumP h0).trans h1
+  have hcost : ∀ ℓ, ((frameForm fr c).skel.k ℓ : ℝ) * (P.H / P.k) ≤
+      Real.log (w₀ ((((f.lam : 𝓞 F) * t.a ℓ) : 𝓞 F) : F)) + ε * P.H := by
     intro ℓ
     have h1 := record_cost hF fr hh0 rec hρne w₀ ℓ
     rw [f.prod_ρ ℓ] at h1
-    have h2 : (∑ y : Fin E, (powIdx y : ℝ)) * (Real.log (2 * fr.C) + h) ≤ ε * H := by
-      have hhead := headroom Pm
-      have e1 : (s : ℝ) ^ 2 * h ≤ ε * H / 2 := by
-        rw [hhdef, mul_div_assoc', div_le_div_iff₀ (by linarith) (by norm_num)]
-        have : 100 * (s : ℝ) ^ 2 ≤ ε * k := hhead
-        nlinarith
-      have e2 : (s : ℝ) ^ 2 * Real.log (2 * fr.C) ≤ ε * H / 2 := by
-        have : (s : ℝ) ^ 2 * (21 * (1 + L)) ≤ 50 * (k : ℝ) ^ 3 * (1 + L) := by
-          have : (s : ℝ) ^ 2 ≤ (k : ℝ) ^ 3 := by
-            have := pow_le_pow_left₀ (by linarith) hsk 2
-            nlinarith
-          nlinarith
-        have h0 : 0 ≤ Real.log (2 * fr.C) := Real.log_nonneg (by linarith)
-        nlinarith [mul_le_mul_of_nonneg_left hlog2C (show (0 : ℝ) ≤ (s : ℝ) ^ 2 by positivity)]
-      have h0 : 0 ≤ Real.log (2 * fr.C) + h := by
-        have := Real.log_nonneg (show (1 : ℝ) ≤ 2 * fr.C by linarith); linarith
-      calc (∑ y : Fin E, (powIdx y : ℝ)) * (Real.log (2 * fr.C) + h) ≤
-            (s : ℝ) ^ 2 * (Real.log (2 * fr.C) + h) := mul_le_mul_of_nonneg_right hsumP h0
-        _ ≤ ε * H := by linarith
-    linarith
-  have hK : (G.skel.K : ℝ) * h ≤ H + ε * H :=
-    frame_cost_global fr c (fun ℓ => (hcost ℓ).trans (by linarith [hAH ℓ]))
-  have hmu0 : G.skel.mu ε 0 * h ≤ (H + A 0) / 2 + 2 * ε * H :=
-    frame_cost_first G.skel hεpos.le (by linarith) hh0.le hK (hcost 0) hA0
+    linarith only [h1, hcostE]
+  have hK : ((frameForm fr c).skel.K : ℝ) * (P.H / P.k) ≤ P.H + ε * P.H :=
+    frame_cost_global fr c (fun ℓ => (hcost ℓ).trans (by linarith only [hAH ℓ]))
+  have hmu0 : (frameForm fr c).skel.mu ε 0 * (P.H / P.k) ≤
+      (P.H + Real.log (w₀ ((((f.lam : 𝓞 F) * t.a 0) : 𝓞 F) : F))) / 2 + 2 * ε * P.H :=
+    frame_cost_first (frameForm fr c).skel hεpos.le (by linarith only [hεle]) hh0.le hK (hcost 0) hA0
   have hKr := frame_K_rough (P := Pm) fr c
-  have hmuK : ∀ l, G.skel.mu ε l ≤ G.skel.K := fun l => mu_le G.skel (by linarith) l
-  have hmu0' : ∀ l, 0 ≤ G.skel.mu ε l := fun l =>
-    (Nat.cast_nonneg _).trans (k_le_mu G.skel hεpos.le l)
-  have hmuk : ∀ l, G.skel.mu ε l + 2 ≤ (k : ℝ) ^ 2 := by
-    intro l
-    have : ((G.skel.K + 3 : ℕ) : ℝ) ≤ ((k ^ 2 : ℕ) : ℝ) := by exact_mod_cast hKr
+  have hmuK : ∀ l, (frameForm fr c).skel.mu ε l ≤ (frameForm fr c).skel.K := fun l =>
+    mu_le (frameForm fr c).skel (by linarith only [hεle]) l
+  have hmu0' : ∀ l, 0 ≤ (frameForm fr c).skel.mu ε l := fun l =>
+    (Nat.cast_nonneg _).trans (k_le_mu (frameForm fr c).skel hεpos.le l)
+  have hKk : ((frameForm fr c).skel.K : ℝ) + 2 ≤ (P.k : ℝ) ^ 2 := by
+    have : (((frameForm fr c).skel.K + 3 : ℕ) : ℝ) ≤ ((P.k ^ 2 : ℕ) : ℝ) := by exact_mod_cast hKr
     push_cast at this
-    linarith [hmuK l]
-  have hpay : ∀ l, (h + 2 + cF) * (G.skel.mu ε l + 2) ≤ G.skel.mu ε l * h + 3 * (ε * H) := by
+    linarith only [this]
+  have hmuk : ∀ l, (frameForm fr c).skel.mu ε l + 2 ≤ (P.k : ℝ) ^ 2 := fun l => by
+    linarith only [hmuK l, hKk]
+  have hpay : ∀ l, (P.H / P.k + 2 + (1 + Real.log (1 + fr.C))) * ((frameForm fr c).skel.mu ε l + 2) ≤
+      (frameForm fr c).skel.mu ε l * (P.H / P.k) + 3 * (ε * P.H) := by
     intro l
-    refine frame_pay_errors ?_ ?_
-    · rw [hhdef, mul_div_assoc', div_le_iff₀ (by linarith)]
-      nlinarith
-    · have : (2 + cF) * (G.skel.mu ε l + 2) ≤ 24 * (1 + L) * (k : ℝ) ^ 2 :=
-        mul_le_mul (by linarith) (hmuk l) (by linarith [hmu0' l]) (by positivity)
-      nlinarith [pow_nonneg (show (0 : ℝ) ≤ k by linarith) 3, mul_nonneg (show (0:ℝ) ≤ k by linarith) hL]
+    obtain ⟨h1, h2⟩ := scale_pay hk40 hεk hL hM1 hcF hcF0 (hmu0' l) (hmuk l) hHpos.le
+    exact frame_pay_errors h1 h2
   -- the target probes
   have hT0 : 0 < P.T := NeZero.pos P.T
   have hTR : (0 : ℝ) < P.T := by exact_mod_cast hT0
-  have hupper_none : ∀ l (r : G.Row ε P.T (Jof P)) (cc : Mon (FAxis E k) (Jof P)),
-      w₀ ((G.S ε P.T (Jof P) z₀ l r cc : 𝓞 F) : F) ≤ exp ((h + 2 + cF) * (G.skel.mu ε l + 2) * P.T) :=
-    fun l r cc => FormR.place_S_le G w₀ hεpos.le hT0 hh0.le hcF0 rec.z_bound l
+  have hupper_none : ∀ l (r : (frameForm fr c).Row ε P.T (Jof P)) (cc : Mon (FAxis E P.k) (Jof P)),
+      w₀ (((frameForm fr c).S ε P.T (Jof P) z₀ l r cc : 𝓞 F) : F) ≤
+        exp ((P.H / P.k + 2 + (1 + Real.log (1 + fr.C))) * ((frameForm fr c).skel.mu ε l + 2) * P.T) :=
+    fun l r cc => FormR.place_S_le (frameForm fr c) w₀ hεpos.le hT0 hh0.le hcF0 rec.z_bound l
       (fun y => norm_map_fpoly fr c l y w₀) r cc
-  have hcoef : ∀ l, (h + 2 + cF) * (G.skel.mu ε l + 2) ≤ 3 * H := by
+  have hcoef : ∀ l, (P.H / P.k + 2 + (1 + Real.log (1 + fr.C))) * ((frameForm fr c).skel.mu ε l + 2) ≤
+      3 * P.H := by
     intro l
-    have h1 := hpay l
-    have h2 : G.skel.mu ε l * h ≤ G.skel.K * h := mul_le_mul_of_nonneg_right (hmuK l) hh0.le
-    nlinarith
+    have h2 : (frameForm fr c).skel.mu ε l * (P.H / P.k) ≤ (frameForm fr c).skel.K * (P.H / P.k) :=
+      mul_le_mul_of_nonneg_right (hmuK l) hh0.le
+    nlinarith only [hpay l, h2, hK, hεle, hεpos, hHpos]
   -- the replacement probes
   have hysize : ∀ ℓp j, |(y' ℓp j : ℝ)| ≤ exp (P.X ^ 5) := by
     intro ℓp j
     refine (hy'size ℓp j).trans ?_
-    set v := N.factorization ℓp.val
-    set M := ℓp.val ^ (s + v)
     have hp := P.prime ℓp
     have hp1 : (1 : ℝ) < ℓp.val := by exact_mod_cast hp.one_lt
-    have hMpos : (0 : ℝ) < (M : ℕ) := by positivity
     have hlogp : Real.log ℓp.val ≤ 100 * P.X := by
       have h1 := Real.log_le_log (by linarith) (P.prime_hi ℓp)
       rw [Real.log_pow] at h1
       push_cast at h1
-      linarith [P.log_H]
-    have hv : (v : ℝ) * Real.log ℓp.val ≤ Real.log N := by
+      linarith only [h1, P.log_H]
+    set v := (f.lam * absNorm t.𝔡).factorization ℓp.val with hvdef
+    have hv : (v : ℝ) * Real.log ℓp.val ≤ Real.log ((f.lam * absNorm t.𝔡 : ℕ) : ℝ) := by
       rw [← Real.log_pow]
-      apply Real.log_le_log (by positivity)
-      exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero hN0) (Nat.ordProj_dvd N ℓp.val)
-    have hlogM : Real.log (M : ℕ) ≤ 100 * s * P.X + 2 * (s : ℝ) ^ 2 * (1 + L) := by
-      rw [show ((M : ℕ) : ℝ) = (ℓp.val : ℝ) ^ (s + v) by push_cast; rfl, Real.log_pow]
+      apply Real.log_le_log (pow_pos (by linarith) _)
+      exact_mod_cast Nat.le_of_dvd (Nat.pos_of_ne_zero hN0) (Nat.ordProj_dvd _ ℓp.val)
+    have hM1' : (1 : ℝ) ≤ (((ℓp.val ^ (P.s + v) : ℕ)) : ℝ) := by
+      push_cast; exact one_le_pow₀ hp1.le
+    have hlogM0 : 0 ≤ Real.log ((ℓp.val ^ (P.s + v) : ℕ) : ℝ) := Real.log_nonneg hM1'
+    have hlogM : Real.log ((ℓp.val ^ (P.s + v) : ℕ) : ℝ) ≤
+        100 * P.s * P.X + 2 * (P.s : ℝ) ^ 2 * (1 + Real.log |(discr F : ℝ)|) := by
+      rw [Nat.cast_pow, Real.log_pow]
       push_cast
       have h0 : 0 ≤ Real.log (ℓp.val : ℝ) := Real.log_nonneg hp1.le
-      nlinarith
-    have hM1 : (1 : ℝ) ≤ ((M : ℕ) : ℝ) := by
-      have : 1 ≤ M := Nat.one_le_iff_ne_zero.mpr (by positivity)
-      exact_mod_cast this
-    have hlogM0 : 0 ≤ Real.log (M : ℕ) := Real.log_nonneg hM1
-    have hK2 : ((G.skel.K + 2 : ℕ) : ℝ) ≤ (k : ℝ) ^ 2 := by
-      have : ((G.skel.K + 3 : ℕ) : ℝ) ≤ ((k ^ 2 : ℕ) : ℝ) := by exact_mod_cast hKr
-      push_cast at this ⊢; linarith
-    rw [← Real.exp_log (show (0 : ℝ) < 32 * fr.C ^ 3 * ((M : ℕ) : ℝ) ^ (G.skel.K + 2) *
-      exp (cF * G.skel.K) by positivity), Real.exp_le_exp, Real.log_mul (by positivity) (by positivity),
-      Real.log_mul (by positivity) (by positivity), Real.log_mul (by norm_num) (by positivity),
-      Real.log_pow, Real.log_pow, Real.log_exp]
-    have h32 : Real.log 32 ≤ 4 := by
-      rw [Real.log_le_iff_le_exp (by norm_num)]
-      have e1 := Real.exp_one_gt_d9
-      have e : Real.exp 4 = (Real.exp 1) ^ 4 := by rw [← Real.exp_nat_mul]; norm_num
-      have : (2.7 : ℝ) ^ 4 ≤ (Real.exp 1) ^ 4 := pow_le_pow_left₀ (by norm_num) (by linarith) 4
-      norm_num at this; rw [e]; linarith
-    have hKk : (G.skel.K : ℝ) ≤ (k : ℝ) ^ 2 := by push_cast at hK2; linarith
-    have hlogC0 : 0 ≤ Real.log fr.C := Real.log_nonneg (by linarith)
-    have t1 : ((G.skel.K + 2 : ℕ) : ℝ) * Real.log (M : ℕ) ≤
-        (k : ℝ) ^ 2 * (100 * s * P.X + 2 * (s : ℝ) ^ 2 * (1 + L)) :=
-      mul_le_mul hK2 hlogM hlogM0 (by positivity)
-    have t2 : cF * G.skel.K ≤ 22 * (1 + L) * (k : ℝ) ^ 2 :=
-      mul_le_mul hcF hKk (Nat.cast_nonneg _) (by positivity)
-    have hk3X : 100 * (s : ℝ) * (k : ℝ) ^ 2 * P.X ≤ P.X ^ 5 / 2 := by
-      have h1 : (s : ℝ) * (k : ℝ) ^ 2 ≤ P.X ^ 3 := by
-        have := pow_le_pow_left₀ (by linarith) hkX 2
-        have := pow_le_pow_left₀ (by linarith) (hsk.trans hkX) 1
-        nlinarith [pow_nonneg (show (0:ℝ) ≤ P.X by linarith) 2]
-      have h2 : 200 * P.X ^ 4 ≤ P.X ^ 5 := by
-        have := pow_nonneg (show (0:ℝ) ≤ P.X by linarith) 4
-        nlinarith
-      nlinarith [pow_nonneg (show (0:ℝ) ≤ P.X by linarith) 3]
-    have hrest : 4 + 3 * (20 * (1 + L)) + (k : ℝ) ^ 2 * (2 * (s : ℝ) ^ 2 * (1 + L)) +
-        22 * (1 + L) * (k : ℝ) ^ 2 ≤ P.X ^ 5 / 2 := by
-      have hs2 : (s : ℝ) ^ 2 ≤ (k : ℝ) ^ 2 := pow_le_pow_left₀ (by linarith) hsk 2
-      have hk2 : (1 : ℝ) ≤ (k : ℝ) ^ 2 := one_le_pow₀ hk1
-      have hk4 : (k : ℝ) ^ 2 * (k : ℝ) ^ 2 = (k : ℝ) ^ 4 := by ring
-      have : 4 + 3 * (20 * (1 + L)) + (k : ℝ) ^ 2 * (2 * (s : ℝ) ^ 2 * (1 + L)) +
-          22 * (1 + L) * (k : ℝ) ^ 2 ≤ 100 * (k : ℝ) ^ 4 * (1 + L) := by
-        have h1 : (k : ℝ) ^ 2 * (2 * (s : ℝ) ^ 2 * (1 + L)) ≤ 2 * (k : ℝ) ^ 4 * (1 + L) := by
-          rw [← hk4]; nlinarith [mul_le_mul_of_nonneg_left hs2 (show (0:ℝ) ≤ (k:ℝ)^2 by positivity)]
-        have h2 : (k : ℝ) ^ 2 ≤ (k : ℝ) ^ 4 := by rw [← hk4]; nlinarith
-        nlinarith
-      linarith
-    nlinarith
-  have hupper_some : ∀ (ℓp : P.primes) l (r : G.Row ε P.T (Jof P)) (cc : Mon (FAxis E k) (Jof P)),
-      w₀ ((G.S ε P.T (Jof P) (y' ℓp) l r cc : 𝓞 F) : F) ≤ exp (3 * (P.T * P.X ^ 995)) := by
+      have h1 : (P.s : ℝ) * Real.log ℓp.val ≤ P.s * (100 * P.X) := mul_le_mul_of_nonneg_left hlogp (by positivity)
+      nlinarith only [h1, hv, hlogN]
+    rw [← Real.exp_log (show (0 : ℝ) < 32 * fr.C ^ 3 * (((ℓp.val ^ (P.s + v) : ℕ)) : ℝ) ^ ((frameForm fr c).skel.K + 2) *
+      exp ((1 + Real.log (1 + fr.C)) * (frameForm fr c).skel.K) by positivity), Real.exp_le_exp,
+      Real.log_mul (by positivity) (by positivity), Real.log_mul (by positivity) (by positivity),
+      Real.log_mul (by norm_num) (by positivity), Real.log_pow, Real.log_pow, Real.log_exp]
+    have := scale_some hk40 hs1 hsk hkX hX200 hL hθ hlogC hcF hcF0 (Nat.cast_nonneg _) hKk hlogM0 hlogM
+    push_cast at this ⊢
+    linarith only [this]
+  have hupper_some : ∀ (ℓp : P.primes) l (r : (frameForm fr c).Row ε P.T (Jof P))
+      (cc : Mon (FAxis E P.k) (Jof P)),
+      w₀ (((frameForm fr c).S ε P.T (Jof P) (y' ℓp) l r cc : 𝓞 F) : F) ≤ exp (3 * (P.T * P.X ^ 995)) := by
     intro ℓp l r cc
-    refine (FormR.place_S_le G w₀ hεpos.le hT0 (by positivity) hcF0
+    refine (FormR.place_S_le (frameForm fr c) w₀ hεpos.le hT0 (by positivity) hcF0
       (fun j => (hysize ℓp j).trans (le_add_of_nonneg_right zero_le_one)) l
       (fun y => norm_map_fpoly fr c l y w₀) r cc).trans (exp_le_exp.mpr ?_)
-    have hcFX : cF ≤ P.X ^ 5 := by nlinarith [pow_nonneg (show (0:ℝ) ≤ k by linarith) 4]
-    have h2X : (2 : ℝ) ≤ P.X ^ 5 := le_trans (by norm_num) (le_trans hX200 (le_self_pow₀ hX1 (by norm_num)))
-    have hmuX : G.skel.mu ε l + 2 ≤ P.X := (hmuk l).trans (by
-      have := P.k_pow_le
-      have : (k : ℝ) ^ 2 ≤ (k : ℝ) ^ 10000 := pow_le_pow_right₀ hk1 (by norm_num)
-      linarith)
-    have h6 : P.X ^ 6 ≤ P.X ^ 995 := pow_le_pow_right₀ hX1 (by norm_num)
-    calc (P.X ^ 5 + 2 + cF) * (G.skel.mu ε l + 2) * P.T ≤ (3 * P.X ^ 5) * P.X * P.T := by
-          gcongr
-          · linarith [hmu0' l]
-          · linarith
-      _ = 3 * (P.T * P.X ^ 6) := by ring
-      _ ≤ 3 * (P.T * P.X ^ 995) := by gcongr
+    have hcFX : 1 + Real.log (1 + fr.C) ≤ P.X ^ 5 := by
+      have : 22 * (1 + Real.log |(discr F : ℝ)|) ≤ 200 * (P.k : ℝ) ^ 4 * (1 + Real.log |(discr F : ℝ)|) := by
+        have : (22 : ℝ) ≤ 200 * (P.k : ℝ) ^ 4 := by nlinarith only [one_le_pow₀ (n := 4) hk1]
+        exact mul_le_mul_of_nonneg_right this (by linarith only [hL])
+      linarith only [hcF, this, hθ]
+    have hmuX : (frameForm fr c).skel.mu ε l + 2 ≤ P.X := (hmuk l).trans (by
+      have h1 := P.k_pow_le
+      have h2 : (P.k : ℝ) ^ 2 ≤ (P.k : ℝ) ^ 10000 := pow_le_pow_right₀ hk1 (by norm_num)
+      linarith only [h1, h2])
+    exact scale_some_probe hX200 hcFX hcF0 (hmu0' l) hmuX hTR.le
   -- the divisor ideals
   have hJt : 3 * ((Jof P : ℕ) : ℝ) + 1 ≤ ε * P.T := by
     have j : ((Jof P : ℕ) : ℝ) ≤ Pm.rho * P.T := Nat.floor_le (mul_nonneg Pm.rho_pos.le (by positivity))
+    have hkT : (P.k : ℝ) ≤ P.T := by
+      have h1 := k_cube_le_T P
+      have h2 : (P.k : ℝ) ≤ (P.k : ℝ) ^ 3 := le_self_pow₀ hk1 (by norm_num)
+      linarith only [h1, h2]
     have jt : 100 ≤ ε * P.T := by
-      have := hundred_le_eps_mul_k Pm
-      have hkT : (k : ℝ) ≤ P.T := by
-        have := k_cube_le_T P
-        have : (k : ℝ) ≤ (k : ℝ) ^ 3 := le_self_pow₀ hk1 (by norm_num)
-        linarith
-      nlinarith
-    have := mul_le_mul_of_nonneg_right Pm.rho_le (show (0 : ℝ) ≤ P.T by positivity)
-    change ((Jof P : ℕ) : ℝ) ≤ Pm.rho * P.T at j
-    linarith
-  have hmemJ : ∀ l (r : G.Row ε P.T (Jof P)) (cc : Mon (FAxis E k) (Jof P)),
-      G.S ε P.T (Jof P) z₀ l r cc ∈ f.J ε P.T (Jof P) l := by
+      have h1 := hundred_le_eps_mul_k Pm
+      have h2 := mul_le_mul_of_nonneg_left hkT hεpos.le
+      change 100 ≤ ε * P.k at h1
+      linarith only [h1, h2]
+    have h3 := mul_le_mul_of_nonneg_right Pm.rho_le (show (0 : ℝ) ≤ P.T by positivity)
+    change ε / 1000 * P.T ≥ Pm.rho * P.T at h3
+    linarith only [j, jt, h3]
+  have hmemJ : ∀ l (r : (frameForm fr c).Row ε P.T (Jof P)) (cc : Mon (FAxis E P.k) (Jof P)),
+      (frameForm fr c).S ε P.T (Jof P) z₀ l r cc ∈ f.J ε P.T (Jof P) l := by
     intro l r cc
-    have hdvd := FormR.prod_dvd_S G ε P.T (Jof P) z₀ l r cc
-    simp_rw [rec.eval_g] at hdvd
+    have hdvd := FormR.prod_dvd_S (frameForm fr c) ε P.T (Jof P) z₀ l r cc
+    simp only [hg] at hdvd
     obtain ⟨q, hq⟩ := hdvd
     have hle := f.span_prod_le_J hεpos.le P.T (Jof P) l
     rw [hq]
     exact hle (Ideal.mul_mem_right _ _ (mem_span_singleton_self _))
   -- the dimensions
-  have hkT2 : k ^ 2 ≤ P.T := by
-    have := k_cube_le_T P
-    have h1 : ((k ^ 2 : ℕ) : ℝ) ≤ P.T := by
+  have hkT2 : P.k ^ 2 ≤ P.T := by
+    have h1 := k_cube_le_T P
+    have h2 : ((P.k ^ 2 : ℕ) : ℝ) ≤ P.T := by
       push_cast
-      have : (k : ℝ) ^ 2 ≤ (k : ℝ) ^ 3 := pow_le_pow_right₀ hk1 (by norm_num)
-      linarith
-    exact_mod_cast h1
+      have : (P.k : ℝ) ^ 2 ≤ (P.k : ℝ) ^ 3 := pow_le_pow_right₀ hk1 (by norm_num)
+      linarith only [h1, this]
+    exact_mod_cast h2
   obtain ⟨hrow, hcol, hasp⟩ := frame_fits (P := Pm) fr c hkT2
   -- assemble
-  have hdiag : ∀ (i : P.Label) l (r : G.Row ε P.T (Jof P)) (cc : Mon (FAxis E k) (Jof P)),
-      (Matrix.diagonal (fun _ : G.Row ε P.T (Jof P) => (1 : 𝓞 F)) * G.S ε P.T (Jof P) (zz i) l) r cc =
-        G.S ε P.T (Jof P) (zz i) l r cc := by
+  have hdiag : ∀ (i : P.Label) l (r : (frameForm fr c).Row ε P.T (Jof P)) (cc : Mon (FAxis E P.k) (Jof P)),
+      (Matrix.diagonal (fun _ : (frameForm fr c).Row ε P.T (Jof P) => (1 : 𝓞 F)) *
+        (frameForm fr c).S ε P.T (Jof P) (zz i) l) r cc = (frameForm fr c).S ε P.T (Jof P) (zz i) l r cc := by
     intro i l r cc
     rw [diagonal_S_apply, one_mul]
-  set a0 : ℝ := (h + 2 + cF) * (G.skel.mu ε 0 + 2) * P.T with ha0def
-  refine ⟨{ σ := FAxis E k, E := E, G := G, rs := fun _ => 1, rs_ne := fun _ => one_ne_zero,
-    z := zz, label := ?_, axis_bound := ?_, z_none := ?_, z_some := ?_, z_congr := ?_,
-    row := ?_, col := ?_, aspect := ?_, upper_inf := ?_, J := f.J ε P.T (Jof P),
-    J_ne := fun l => f.J_ne ε P.T (Jof P) l, J_coprime := f.J_coprime ε P.T (Jof P),
-    J_mem := ?_, a := fun _ => a0, choice := fun _ => 0, arch := ?_, balance := ?_ }⟩
+  refine ⟨{
+    σ := FAxis E P.k
+    E := E
+    G := frameForm fr c
+    rs := fun _ => 1
+    rs_ne := fun _ => one_ne_zero
+    z := zz
+    label := ?_
+    axis_bound := ?_
+    z_none := ?_
+    z_some := ?_
+    z_congr := ?_
+    row := ?_
+    col := ?_
+    aspect := ?_
+    upper_inf := ?_
+    J := f.J ε P.T (Jof P)
+    J_ne := fun l => f.J_ne ε P.T (Jof P) l
+    J_coprime := f.J_coprime ε P.T (Jof P)
+    J_mem := ?_
+    a := fun _ => (P.H / P.k + 2 + (1 + Real.log (1 + fr.C))) * ((frameForm fr c).skel.mu ε 0 + 2) * P.T
+    choice := fun _ => 0
+    arch := ?_
+    balance := ?_ }⟩
   · rintro (_ | ℓp)
     · exact hlab
     · exact hy'lab ℓp
-  · exact (fcard_axis_le Pm).trans (Nat.pow_le_pow_right (NeZero.pos k) (by norm_num))
+  · exact (fcard_axis_le Pm).trans (Nat.pow_le_pow_right (NeZero.pos P.k) (by norm_num))
   · intro j
     refine (rec.z_bound j).trans ?_
-    have : Real.exp h + 1 ≤ Real.exp (2 * H / k) := by
-      rw [show 2 * H / k = h + h by rw [hhdef]; ring, Real.exp_add]
-      nlinarith [Real.add_one_le_exp h]
-    exact this
+    rw [show 2 * P.H / P.k = P.H / P.k + P.H / P.k by ring, Real.exp_add]
+    have := Real.add_one_le_exp (P.H / P.k)
+    nlinarith only [this, hh1]
   · intro ℓp j
     exact hysize ℓp j
   · intro ℓp j
@@ -697,14 +789,15 @@ theorem exists_dataI (hF : Fintype.card (InfinitePlace F) = 1) (P : Params) {ε 
   · exact params_log_dimension_bound P Fintype.card_pos hrow
   · exact params_log_dimension_bound P Fintype.card_pos hcol
   · refine hasp.trans (add_le_add ?_ le_rfl)
-    change (k : ℝ) ^ 5 ≤ (k ^ 6 : ℕ)
+    change (P.k : ℝ) ^ 5 ≤ (P.k ^ 6 : ℕ)
     push_cast
     exact pow_le_pow_right₀ hk1 (by norm_num)
   · rintro (_ | ℓp) l w r cc
     · rw [hdiag, hall w]
       refine (hupper_none l r cc).trans (exp_le_exp.mpr ?_)
-      change (h + 2 + cF) * (G.skel.mu ε l + 2) * P.T ≤ 3 * (P.T * H)
-      nlinarith [hcoef l]
+      change _ ≤ 3 * (P.T * P.H)
+      have := mul_le_mul_of_nonneg_right (hcoef l) hTR.le
+      linarith only [this]
     · rw [hdiag, hall w]
       exact hupper_some ℓp l r cc
   · intro l r cc
@@ -715,43 +808,71 @@ theorem exists_dataI (hF : Fintype.card (InfinitePlace F) = 1) (P : Params) {ε 
     exact hupper_none 0 r cc
   · -- the balance
     have hd0 : (0 : ℝ) < finrank ℚ F := by exact_mod_cast Module.finrank_pos
-    have hsum : ∑ w : InfinitePlace F, ((w.mult : ℝ) / finrank ℚ F) * a0 = a0 := by
+    have hsum : ∀ a0 : ℝ, ∑ w : InfinitePlace F, ((w.mult : ℝ) / finrank ℚ F) * a0 = a0 := by
+      intro a0
       rw [← Finset.sum_mul, ← Finset.sum_div]
       have := sum_mult_eq (K := F)
       rw [show (∑ w : InfinitePlace F, (w.mult : ℝ)) = (finrank ℚ F : ℝ) by exact_mod_cast this,
         div_self hd0.ne', one_mul]
     rw [hsum]
     have hQ := J_lb hF t f hεpos hεle (Nat.le_ceil _) hJt w₀
-    have hR : logarithmicRadical x ≤ (1 - 100 * ε) * H :=
-      hb.deficit.trans (mul_le_mul_of_nonneg_left hxH (by linarith))
-    have hΛ0 : 0 ≤ 3 * (Real.log lam + Real.log (absNorm t.𝔡 : ℝ)) := by
+    rw [Fin.sum_univ_three] at hQ
+    have hR : logarithmicRadical x ≤ (1 - 100 * ε) * P.H :=
+      hb.deficit.trans (mul_le_mul_of_nonneg_left hxH (by linarith only [hεle]))
+    have hΛ0 : 0 ≤ 3 * (Real.log f.lam + Real.log (absNorm t.𝔡 : ℝ)) := by
       have := Real.log_nonneg hlam1
       have := log_absNorm_nonneg t.𝔡
       positivity
-    have hΛ : Real.log 2 + 3 * (Real.log lam + Real.log (absNorm t.𝔡 : ℝ)) ≤ 30 * ε * H := by
-      have h1 : 3 * (Real.log lam + Real.log (absNorm t.𝔡 : ℝ)) ≤ 6 * (s : ℝ) ^ 2 * (1 + L) := by nlinarith
-      have h2 : 7 * (s : ℝ) ^ 2 * (1 + L) ≤ 30 * (ε * H) := by
-        have : (s : ℝ) ^ 2 ≤ (k : ℝ) ^ 3 := by
-          have := pow_le_pow_left₀ (by linarith) hsk 2
-          have : (k : ℝ) ^ 2 ≤ (k : ℝ) ^ 3 := pow_le_pow_right₀ hk1 (by norm_num)
-          linarith
-        nlinarith
-      have h3 : Real.log 2 ≤ (s : ℝ) ^ 2 * (1 + L) := by nlinarith [one_le_pow₀ (n := 2) hs1]
-      linarith
-    have hs' : 1 / (s : ℝ) ≤ ε := by
-      rw [div_le_iff₀ (by linarith)]
-      linarith [Pm.s_mul]
-    have ha : a0 ≤ P.T * ((H + A 0) / 2 + 5 * ε * H) := by
-      rw [ha0def]
-      have := hpay 0
-      calc (h + 2 + cF) * (G.skel.mu ε 0 + 2) * P.T ≤ (G.skel.mu ε 0 * h + 3 * (ε * H)) * P.T :=
-            mul_le_mul_of_nonneg_right this hTR.le
-        _ ≤ ((H + A 0) / 2 + 2 * ε * H + 3 * (ε * H)) * P.T := by gcongr
-        _ = P.T * ((H + A 0) / 2 + 5 * ε * H) := by ring
-    have hg := gain_balance hεpos hεle (by linarith : (0 : ℝ) < s) hs' hTR hA0 (hAH 0) hA1 hA2 hR hΛ0 hΛ
-      hQ ha
-    change a0 - (∑ l, Real.log (absNorm (f.J ε P.T (Jof P) l) : ℝ)) / finrank ℚ F ≤
-      -(1 / (s : ℝ)) * (P.T * H)
+    have hΛ := scale_Λ hk40 hs1 hsk hL hM1 hloglam hlog𝔡
+    have hs' : 1 / (P.s : ℝ) ≤ ε := by
+      rw [div_le_iff₀ (by linarith only [hs1])]
+      have := Pm.s_mul
+      change 10 ^ 6 ≤ ε * P.s at this
+      linarith only [this]
+    have ha : (P.H / P.k + 2 + (1 + Real.log (1 + fr.C))) * ((frameForm fr c).skel.mu ε 0 + 2) * P.T ≤
+        P.T * ((P.H + Real.log (w₀ ((((f.lam : 𝓞 F) * t.a 0) : 𝓞 F) : F))) / 2 + 5 * ε * P.H) := by
+      have h1 := mul_le_mul_of_nonneg_right (hpay 0) hTR.le
+      have h2 := mul_le_mul_of_nonneg_right hmu0 hTR.le
+      nlinarith only [h1, h2]
+    have hg := gain_balance hεpos hεle (by linarith only [hs1] : (0 : ℝ) < P.s) hs' hTR hA0 (hAH 0)
+      hA1 hA2 hR hΛ0 (by linarith only [hΛ]) hQ ha
+    change _ - _ ≤ -(1 / (P.s : ℝ)) * (P.T * P.H)
     exact hg
 
+/-! ## The open step and the inequality -/
+
+/-- **The open step at one infinite place, at exponent `201`.** -/
+theorem probesOnePlace_201 : NFProbesOnePlace 201 := by
+  intro ε s k F _ _ x hF hb hd
+  classical
+  haveI := subsingleton_of_card_eq_one hF
+  obtain ⟨w₀⟩ : Nonempty (InfinitePlace F) := inferInstance
+  obtain ⟨t, hsmall⟩ := exists_triple_small hF x hb.ne_zero hb.ne_one
+  have hE : 0 < ⌈3 / ε⌉₊ := Nat.ceil_pos.mpr (div_pos (by norm_num) hb.εpos)
+  obtain ⟨f⟩ := exists_factors hF t hE
+  refine ⟨Real.log (max (w₀ (((f.lam : 𝓞 F) * t.a 1 : 𝓞 F) : F))
+    (w₀ (((f.lam : 𝓞 F) * t.a 2 : 𝓞 F) : F))), ?_, fun P hs hk hH => ?_⟩
+  · exact (entry_sizes hF t hsmall f.lam_pos w₀).2.2.2.2
+  · subst hs hk
+    exact (exists_dataI hF P hb hd t hsmall f w₀ hH).map NFDataI.toNFData
+
+/-- **Alpöge's relative inequality over imaginary quadratic fields, with `(1 + log |disc F|)^201`**, through
+OpenAI's one-target obstruction. -/
+theorem relativeAbc_imagQuadratic_201 :
+    ∀ ε > 0, ∃ A : ℝ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = 2 → IsTotallyComplex F →
+      ∀ x : F, x ≠ 0 → x ≠ 1 →
+        ht x ≤ (1 + ε) * logarithmicRadical x + A * (1 + Real.log |(discr F : ℝ)|) ^ (201 : ℝ) :=
+  relativeAbc_imagQuadratic_pow_of_probes 201 (by norm_num) probesOnePlace_201
+
+/-- The same over every field with one infinite place (`ℚ` and the imaginary quadratic fields). -/
+theorem relativeAbc_onePlace_201 :
+    ∀ ε > 0, ∃ A : ℝ, ∀ (F : Type) [Field F] [NumberField F],
+      Fintype.card (InfinitePlace F) = 1 → ∀ x : F, x ≠ 0 → x ≠ 1 →
+        ht x ≤ (1 + ε) * logarithmicRadical x + A * (1 + Real.log |(discr F : ℝ)|) ^ (201 : ℝ) :=
+  relativeAbc_onePlace_pow_of_probes 201 (by norm_num) probesOnePlace_201
+
 end RH.NumberFieldAbc
+
+#print axioms RH.NumberFieldAbc.probesOnePlace_201
+#print axioms RH.NumberFieldAbc.relativeAbc_imagQuadratic_201
+#print axioms RH.NumberFieldAbc.relativeAbc_onePlace_201
