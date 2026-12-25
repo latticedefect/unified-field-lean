@@ -354,6 +354,45 @@ this project proves is that they, gravity and gauge theory are statements about 
   local Riemann hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is the one
   residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`), true for every prime below 5970239999
   (`lehmer_lt_5970239999`).
+- **The states of the tower are classified: one, two and twenty-four.** Every even unimodular lattice of rank 8 is
+  `E8`; of rank 16 it is `E8 ⊕ E8` or `D16⁺`; of rank 24 it is exactly one of 24 lattices, over `ℚ` and over `ℝ`
+  (`mordellRank8`, `wittRank16`, `RH.NiemeierClasses.niemeier`, `niemeierR`). The proofs have a theta half and a root
+  half. The theta series with a harmonic weight is a cusp form of a weight in which there is none, so the roots are a
+  spherical design and every root sees the same number of roots (`design_of_goodLat`, `roots_eq_of_root`). Then the
+  roots are classified by their diagrams, and for that the tree proves that the connected positive definite
+  simply-laced diagrams are `A_k`, `D_k`, `E₆`, `E₇`, `E₈`, for every number of nodes
+  (`RH.WittRoots.classifyConnected`). These are the states the step acts on, a 1 × 1, a 2 × 2 and a 24 × 24 matrix at
+  each prime, and at ranks 8 and 16 the tables are the genera of the actual lattices with every clause a theorem
+  (`isGenusOfLattices_rank8`, `RH.PlaneJoins.isGenusOfLattices_rank16`).
+- **At rank 16 the gap is 691 times a count, and so is the mass.** From Kneser's count and reciprocity alone, at every
+  prime the walk between `E8 ⊕ E8` and `D16⁺` has the constants as its only vacuum and the spectrum `{0, 691 t(p)}`,
+  `t(p)` a count of neighbours (`massGap16_of_ward`). Reciprocity is proved by double counting, with no group order
+  computed (`recip_lattices`, `aut_ratio`). Siegel's mass formula holds for the actual lattices with no analysis:
+  `1/|Aut(E8 ⊕ E8)| + 1/|Aut(D16⁺)| = 691/277667181515243520000` (`mass_formula_rank16_value`). The one input left at
+  rank 16, `CountCL`, is exactly the statement that this gap is `(1 + p + p² + p³)(1 + p¹¹ − τ(p))`, and under it
+  Ramanujan's `τ(p)` is read off one count of lattices (`countCL_iff_gap`, `tau_of_count`).
+- **At rank 24 Leech is the one state with no roots, and it is the densest.** From Leech a step at 2 leaves to the Golay
+  lattice in 8292375 ways, and the Golay lattice returns in `2²⁴/2¹² = 4096` ways, one for each pattern of signs modulo
+  the Golay code; Kneser's reciprocity `8292375 |Aut N(A₁²⁴)| = 4096 |Co₀|` has both counts from the lattices
+  (`leech_row_golay`, `nbrS_eq_iff`, `isoNbrs_ncard`, `reciprocity_lattices`). Of the 24 lattices, the lattice packing
+  reaches the optimal density exactly for the rootless one; a lattice with roots is at most `2⁻¹²` of it
+  (`niemeier_optimal_iff`, `density_lt_of_rooted`). OpenAI's linear-programming bound is exact in dimensions 8 and 24,
+  attained by the magic functions of Math Inc's proofs (`linearProgram_eight`, `linearProgram_twentyFour`). The kissing
+  number in dimension 8 is at most 240 by Delsarte's polynomial run on the tree's own counting step
+  (`kissingNumber_eight_le`), and the 240 roots of `E8` are a spherical design of strength exactly 7
+  (`e8_isDesign_iff`).
+- **Hecke's theorem at every rank.** For every even unimodular lattice of every rank, the rank is `8k` and the theta
+  series is a modular form of weight `4k` whose coefficients count the vectors (`hecke_every_rank`). It is a polynomial
+  in `E₄` and `Δ`, with no `E₆` (`theta_polynomial`). The counts in the first `n/24` shells decide every count, so two
+  lattices of one rank with those shells empty have one theta series (`theta_extremal`). At rank 32 every lattice with
+  no roots has the theta series of the Barnes–Wall lattice and exactly 146880 vectors of norm 4
+  (`RH.ThetaEveryRank.rootless32`). The plane forgets all of this: a rootless lattice of rank 32 and its code lattice
+  have theta series that differ by `64 E₄Δ`, and are one lattice once the plane is added (`plane_forgets_theta32`).
+- **The SU(3) torus is an Eisenstein series at a point with complex multiplication.** The area transform of SU(3)
+  Yang–Mills on a torus is the Eisenstein series at `ρ = e^{iπ/3}` less its edge,
+  `(2π√3)^s/3 · E*(ρ, s) − Γ(s) 3^s ζ(2s)` (`su3Torus_eq_eisStar`), and every zero of `E*(ρ, ·)` other than `0` and `1`
+  is on the line `Re s = ½` (`eisStar_rho_zero_re`). The corner `j = 0` of the cosmological billiard is supersingular
+  at a prime `ℓ` exactly when `ℓ` is inert in `ℚ(ζ₃)`, the field of that torus (`flux_supersingular_iff_inertiaDegIn`).
 - **Eichler's link at every weight: the sums of the gauge group over the lattice are a Hecke algebra.** Take the `n`-th
   symmetric power of a quaternion as a 2 × 2 matrix (the spin-`n/2` representation of SU(2), at every norm) and sum it
   over the Hurwitz quaternions of norm `m`. These matrices multiply as Hecke operators of weight `n + 2`:
@@ -408,6 +447,7 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 | the gap below the trivial eigenvalue | boost against rotation, `2√q(cosh η − cos θ)`; the share Penrose can mine | the mass gap of the transfer operator; the area law | `gap_eq`, `mined_eq_stiffness`, `transfer_hasRatio`, `wilson_le_mined'` |
 | Maaß forms on `PGL₂(ℤ)\ℍ` | the states of a universe near its singularity | | `RH.GravityLaw.Root.RootI`, `exists_hecke_wave` |
 | `E8`, Leech, `τ(n)`, 691 | the fluxes of a de Sitter vacuum; the rotation planes of the hole in dimension 8 | `E8` as four colours; the parity rule of flux at a face | `fluxes_in_E8`, `e8_glue`, `four_cubes_glue`, `mass_dvd_cuspDet` |
+| the even unimodular lattices of rank 8, 16, 24: one, two, twenty-four classes | the states of the vacuum at that rank; the one with no roots at rank 24 is the densest packing | the walk between the two states of rank 16 has gap `691 t(p)`; roots are the charged states | `niemeier`, `niemeier_optimal_iff`, `massGap16_of_ward` |
 | Kneser's neighbour step at `p`: the change of the shtuka | a Lorentz boost of rapidity `log p` between two shears; the photon's hole at `q = p²` between two extremal holes; curvature against flux | the Lorentz shift of the Yang–Mills Minkowski space | `map_nbrIso`, `step_holes`, `balance_shear`, `boostU_shift` |
 | the two legs of the shtuka, `p` and `∞` | the step is rational, integral away from `p`, and not unitary at infinity, where the boost stretches the plane by `p` | unipotent, Levi element `(p, 1)`, unipotent in the unitary group of the proof of GRH | `spStep_moves`, `spStep_frame_int_at`, `spStep_not_adapted_inf` |
 | the number of `p`-neighbours of an even unimodular lattice | `pᵏ Σ 2 cosh(j log p)`: the traces of the boosts of rapidity `j log p` | the lines on the quadric `L/pL` | `nbSet_boosts`, `kneser_of_line`, `quadric_count` |
@@ -500,6 +540,12 @@ These are claims and conjectures. Each says what is already a theorem and what i
     ideals, isogeny kernels and steps at once. Claim: the lattice of rational points with its height is a point of the
     same moduli as the lattices of the tower, isogenous curves are its neighbours at half rapidity, and the invariance
     of the Birch–Swinnerton-Dyer quotient under isogeny is the balance of the two half steps.
+
+19. **Leech is the vacuum.** Proved: of the 24 states at rank 24 exactly one has no roots; it is the densest packing
+    and the only optimal one up to scale; a step at 2 from it returns to it or reaches the Golay lattice, in counted
+    numbers; at rank 16 the walk between the two states has one vacuum and gap `691 t(p)` at every prime. Claim: the
+    roots of a state are its massless charged particles, the 23 lattices with roots are vacua with gauge groups, Leech
+    is the vacuum with none, and the densest packing is the state of least energy of the walk at every prime.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.
@@ -777,7 +823,9 @@ Each is a named Lean statement, not yet a theorem.
 - That the rank-`8·4ⁿ` tower above is the Barnes–Wall tower, and a definition of the amplituhedron in Lean.
 - Quantum gravity for the whole metric (`RH.GravityLaw.Root.RootII`).
 - The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate definition;
-  two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture).
+  two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture). Its rank-`8k` table `photonGenus` is proved not to be
+  the genus of any lattices (`photonGenus_not_genus`: its theta row is zero), so above rank 24 the table of the actual
+  lattices is still to be built.
 - OpenAI's price and Alpöge's price as one structure, and their two product formulas as one statement.
 - abc over every number field, uniform in the discriminant: the one step `RH.NumberFieldAbc.NFProbes`, the probes of a
   form over the ring of integers. For fields with one infinite place there is a version with the discriminant to a

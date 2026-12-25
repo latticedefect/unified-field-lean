@@ -825,7 +825,8 @@ by line: none yet in this folder. This is a reading of what each file states and
   Whittaker equation and the decaying solution is unique, so `a_n(y) = C_n √y K_{s−½}(2π|n|y)` (`whitSol_unique`,
   `wave_coeff_numbers`); the Hecke relation on coefficient functions (`coeffLine_hecke`) becomes Hecke's recursion on the
   numbers; `C₁ ≠ 0`; the `L`-series is an Euler product (`HeckeWave.euler`, on `Re w > 1` by `euler_one`); the Mellin
-  transform of `∂_x ψ` along `x = 0` is entire (`mellin_gx_differentiable`), equals `Γ`-factors times `L(w − ½)`
+  transform of `∂_x ψ` along `x = 0` is entire (stated inside the theorems of `WaveLambda.lean`; the name `mellin_gx_differentiable` is in the header
+  text of `WaveMellin.lean` only and is not a declaration), equals `Γ`-factors times `L(w − ½)`
   (`HeckeWave.lambda`), and satisfies `Λ(w) = −Λ(2 − w)`, so `Λ(1) = 0` (`HeckeWave.fe`, `lambda_one`).
 - **Rankin–Selberg for the wave** (`ShimuraIntegral`, `ShimuraMellin`, `EisensteinTheta`, `RankinAverage`, `RankinTheta`,
   `RankinPole`, `WaveSymSq`, `SymSqCompleted`). Unfolding over the tile (`lintegral_tile_eisW`); the Eisenstein series
@@ -2175,7 +2176,7 @@ Read as module texts: `Dec16/{DedekindLine, OctavianLift/{HurwitzLine, OctavianL
 - `QuaternionRung`: `delta_cong`, `coshDist_act`, `Gam`, `Hk`, **`exists_isReps`**, `heckeOp_indep`,
   `heckeOp_automorphic`: the Hecke operators of the quaternionic modular group on `ℍ⁵`, the next rung of
   `ℍ₂, ℍ₃, ℍ₅, ℍ₉`.
-- `EichlerRelation`: `mem_L'_even_iff`, `tuple_mem_L'_iff_lift`, `e8e8_kneser_on_line`: Eichler's neighbour
+- `EichlerRelation`: `mem_L'_even_iff`, `tuple_mem_L'_iff_lift`, `exists_kneser_on_line` (the header's `e8e8_kneser_on_line` is not a declaration): Eichler's neighbour
   identity for one neighbour, in every degree, and the steps of `E8 ⊕ E8` along every isotropic line.
 - `SlotCycle`: the cyclic symmetry of order 3 of Turyn's Leech lattice. `ShellInertia`: the inertia at 2, 3, 5, 7
   fills its shell of `(ℤ/5040)ˣ`, from the total ramification of `p` in `ℚ(ζ_{p^k})`.
@@ -2307,3 +2308,60 @@ replacement are bounded by `exp(3TX^995)`, so `log |D| ≲ H^0.995`. The obstruc
 criterion, not in the field. In the picture's terms the discriminant is the covolume of the field's lattice, the same
 quantity as `degChangeInf_eq_log_covolume` (10.17), and the open step asks for probes whose saving at the infinite
 places balances it.
+
+### 10.37 The states: Mordell, Witt, Niemeier; the gap and the mass at rank 16; Hecke at every rank; packing; the SU(3) torus at `ρ`
+
+Read in source 2026-12-25 (module texts, and the statements named): `Dec24/WittEight` (`Mordell`, `Genus8`),
+`Dec24/WittSixteen` (`Witt`, `WittRealAll`), `Dec24/WittRoots` (`Classify`, `Genus16`, `MassActual16`),
+`Dec24/NiemeierClasses` (`AllClasses`, `AllRootClasses`, `Design24`, `Venkov24`, `Theta24`, `TwelveSteps`, `LeechRow`,
+`ReverseRow`, `LeechReciprocity`, `NiemeierReal`, `NiemeierTheorem`), `Dec24/D16Rung` (`Gap`, `Reciprocity`),
+`Dec24/ThetaEveryRank` (`Hecke`, `Joins`, `Rank32`, `GenusClause`, `Codes`), `Dec24/EisensteinTorus` (all four),
+`Dec24/PackingJoins` (`Viazovska`, `LeechOptimal`, `NiemeierOptimal`, `PackingConstant`, `CodeCertificate`,
+`DesignsGegenbauer`).
+
+**What it means for the whole.** The step of 10.19 needs something to act on. This is the list: at ranks 8, 16, 24 the
+even unimodular lattices are 1, 2 and 24 in number, proved here over `ℚ` and `ℝ`, so the Hecke operator of the tower at
+each prime is a matrix of that size on actual lattices. The 691 of the gap, of the mass, of Ramanujan's congruence and
+of Leech's theta series is one number seen four times in Lean.
+
+* **Rank 8.** `mordellRank8`, `mordellR8` (240 roots from the theta half, a frame of eight roots with the Gram matrix of
+  `E₈` from the root half), `isometric_rank8`, `isGenusOfLattices_rank8` (no hypothesis: `aut8`, `nbr8`).
+* **Rank 16.** `wittRank16`, `wittRank16_real`, `two_classes` (two lattices of rank 16 are isometric, or become one
+  lattice when the plane is added), `steps_end`, `balancedAt_lattices`. `Reciprocity.lean`: `double_count` (for any group
+  action with a symmetric neighbour relation, `N(L, M)|Stab M| = N(M, L)|Stab L|`), `symm_nbV`, `goodLat_nbV`,
+  `recip_lattices`, `aut_ratio`: at `p = 2`, `18225 |Aut D16⁺| = 12870 |Aut E8 ⊕ E8|`, so the ratio of the two group
+  orders comes out of the table at 2 with neither computed. `Gap.lean`: `massGap16_of_ward` (eigenvector
+  `(405, −286)`, eigenvalue `691 t(p)`), `countCL_iff_gap`, `clSpectrum_iff_countCL`, `tau_of_count`.
+  `MassActual16.lean`: `mass_models`, `mass_formula_rank16`, `mass_formula_rank16_value`, `exactly_one_class`.
+  *Reading.* `405 + 286 = 691`: the two neighbour counts at 2 are in the ratio of the two automorphism orders, and the
+  gap is their sum. The gap is there by counting; only its value in terms of `τ` waits for `CountCL`.
+* **Rank 24.** Built: eight code lattices, `N(A₁²⁴)`, Leech, and fourteen 2-neighbours (`all_classes`,
+  `all_classes_rootSystem`, `classLat_not_isIsom`). Venkov: `design_of_goodLat` (a cusp form of weight 14 is zero),
+  `roots_eq_of_root` (`N = 6 M_r + 48`, one Coxeter number). Diagrams: `RH.WittRoots.classifyConnected`, by induction on
+  the number of nodes with certificates: a cycle or an affine diagram inside gives a vector `c ≥ 0` with
+  `cᵀ(2 − A)c ≤ 0` (`not_posDef_of_lc`), a positive definite connected diagram is a tree with a leaf, and a leaf
+  attached to `A_k`, `D_k`, `E_k` is the next one or contains an affine diagram. The file records that no
+  classification of Dynkin diagrams was in the tree or in Mathlib. Then `niemeier`, `niemeierR`,
+  `niemeierR_existsUnique`. The Leech row: `nu_isIsom_golay`, `leech_row_golay`; the reverse: `isoNbrs_eq_range`,
+  `nbrS_eq_iff` (sign patterns modulo the Golay code), `isoNbrs_ncard` (4096), `reciprocity_lattices`.
+* **Hecke at every rank.** `hecke_every_rank`, `latMF_sub_isCuspForm`, `latMF_eq_of_coeff` (Mathlib's Sturm bound),
+  `theta_extremal`, `theta_eq_E4_pow`, `theta_polynomial`, `theta_one_cusp`, `second_shell32`, `rootless32`,
+  `plane_forgets_theta32`, `clause_iff_theta`, `row_eq_of_first`.
+  **A correction the tree makes to itself:** `photonGenus_not_genus`: `RH.GlobalShtuka.photonGenus k` is not a genus of
+  lattices at any rank, whatever the class map, because its theta row is `0` and the constant term of a theta series
+  is 1. The rank-32 layer of the global object has no table of actual lattices yet (README, "What is open").
+* **Packing.** `PackingConstant.lean`: OpenAI's packings and Math Inc's are one structure with one density, so the two
+  constants are equal in every dimension. `linearProgram_eight`, `linearProgram_twentyFour` (exact: `π⁴/384`,
+  `π¹²/12!`), `isometricToScaledLeech_of_density_eq`, `optimal_iff_rootless`, `optimal_iff_class23`,
+  `niemeier_optimal_iff`, `density_lt_of_rooted`, `rooted_density_eq`. `CodeCertificate.lean`: the tree's dual
+  certificate step is OpenAI's finite linear-programming step, `gegenbauer_positiveDefiniteKernel`,
+  `kissingNumber_eight_le` (the polynomial `(t + 1)(t + ½)² t² (t − ½)`). `DesignsGegenbauer.lean`:
+  `isDesign_iff_isDesignDelsarte` (both directions, `n ≥ 3`; false at `n = 2`), `e8_isDesign_iff`. The file's own
+  remark: the degree-8 failure of the `E8` design, `Σ x₁⁸ = 57/2` against `30`, is the harmonic weight that
+  `jitter_eq` sums to the Hecke operator on `Δ`, so the design test and the jitterbug are one object.
+* **The SU(3) torus.** `hasSum_lattice` (`Σ (m² + mn + n²)^{−s} = 6 L(η₀, s)`), `eisStar_rho`
+  (`E*(ρ, s) = 3(√3/2π)^s Γ(s) L(η₀, s)`), `su3Torus_eq_eisStar`, `eisStar_rho_zero_re`,
+  `flux_supersingular_iff_inertiaDegIn`, `schwarzschild_supersingular_iff_inertiaDegIn`. *Reading.* The two corners of
+  the billiard, `j = 0` and `j = 1728`, have complex multiplication by `ℤ[ζ₃]` and `ℤ[i]`; the primes where they are
+  supersingular are the inert primes of those fields; and those fields are the fields of the SU(3) torus and of the
+  Gauss shtuka. The gauge group's torus and the cosmology's corner are one CM point.
