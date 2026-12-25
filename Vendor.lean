@@ -13048,6 +13048,11 @@ import Vendor.Whole.Dec24.WavePrimeDoor.Continuation
 import Vendor.Whole.Dec24.WavePrimeDoor.Door
 import Vendor.Whole.Dec24.WavePrimeDoor.Satake
 import Vendor.Whole.Dec24.WittRoots.AutD16
+import Vendor.Whole.Dec24.WittRoots.AutE8
+import Vendor.Whole.Dec24.WittRoots.AutE8Checks
+import Vendor.Whole.Dec24.WittRoots.AutE8Coords
+import Vendor.Whole.Dec24.WittRoots.AutE8Data
+import Vendor.Whole.Dec24.WittRoots.AutE8Group
 import Vendor.Whole.Dec24.WittRoots.Axioms.WittRoots
 import Vendor.Whole.Dec24.WittRoots.Classify
 import Vendor.Whole.Dec24.WittRoots.Genus16
