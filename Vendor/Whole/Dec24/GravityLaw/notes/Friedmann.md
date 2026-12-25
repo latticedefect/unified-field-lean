@@ -22,7 +22,7 @@ Files: `Friedmann.lean` (the joins to `RH.SheetSwap`), `Friedmann/Curvature.lean
 - `scale.?factor|constant.?curvature|stereographic|lapse` in `*.lean *.sage *.py`: first 60 file names only; none opened.
 
 Opened: `Vendor/Whole/Dec18/TurokCmHartnollMp/SheetSwap.lean`, the header of `FriedmannBilliard.lean` there, the `Calculus`
-files, and the matching lines of `intake/raw/plans_2026-12-24/quantum_gravity_needs/READ_BILLIARD.md`, which records that no
+files, and the matching lines of `Vendor/Whole/Dec24/GravityLaw/notes/needs/READ_BILLIARD.md`, which records that no
 scale factor `a(η)`, no `ȧ` and no differential equation occurs in a statement of those files.
 
 ## Reused
