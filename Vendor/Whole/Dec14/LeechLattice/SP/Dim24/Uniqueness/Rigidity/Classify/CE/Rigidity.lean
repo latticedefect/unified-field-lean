@@ -55,7 +55,7 @@ theorem isometricToScaledLeech_of_scale_isometric_leech (S : PeriodicSpherePacki
   · -- separation
     have hcne : c ≠ 0 := ne_of_gt hc
     have hSep' : c * S.separation = 2 := by
-      simpa [PeriodicSpherePacking.scale, SpherePacking.scale] using hSep
+      simpa [PeriodicSpherePacking.scale, SpherePacking.scale] using! hSep  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     calc
       S.separation = c⁻¹ * (c * S.separation) := by simp [hcne]
       _ = c⁻¹ * 2 := by simp [hSep']

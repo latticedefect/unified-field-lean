@@ -187,7 +187,7 @@ noncomputable def scaledFAdmissible : CohnElkies.Admissible 24 where
 theorem quotient_scaledFAdmissible : CohnElkies.quotient scaledFAdmissible = (2 : ℝ) ^ 24 := by
   show (SPPort.SpherePacking.Dim24.scaledF 0).re / ((𝓕 SPPort.SpherePacking.Dim24.scaledF) 0).re = (2 : ℝ) ^ 24
   rw [SchwartzMap.fourier_coe, fourier_scaledF_zero, scaledF_apply, smul_zero, SPPort.SpherePacking.Dim24.f_zero,
-    Complex.one_re, Complex.ofReal_re, one_div_inv]
+    Complex.one_re, Complex.ofReal_re, one_div, inv_inv]
 
 /-! ## OpenAI's linear program is exact in dimension 24 -/
 
@@ -258,7 +258,7 @@ theorem leechPacking_contact_points :
         dist v 0 = SPPort.SpherePacking.Dim24.LeechPacking.separation} =
       {v : ℝ²⁴ | v ∈ RH.LeechLattice.Λ ∧ ‖v‖ ^ 2 = 4} := by
   ext v
-  simp only [Set.mem_setOf_eq, dist_zero_right]
+  simp only [Set.mem_ofPred_eq, dist_zero_right]
   change v ∈ RH.LeechLattice.Λ ∧ ‖v‖ = 2 ↔ v ∈ RH.LeechLattice.Λ ∧ ‖v‖ ^ 2 = 4
   constructor
   · rintro ⟨hv, h2⟩
