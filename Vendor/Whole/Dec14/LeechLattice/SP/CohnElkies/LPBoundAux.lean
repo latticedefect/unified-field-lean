@@ -1,0 +1,105 @@
+-- PORT: from the math.inc Sphere-Packing-Lean corpus, as ported to this pin on 2026-11-02, `intake/raw/plans_2026-11-02/sphere_packing_mathinc/port/SpherePacking/CohnElkies/LPBoundAux.lean`
+-- (Lean v4.33.1 / Mathlib 0df444a there and here). Tom, 2026-12-24: "Viazovska packing", "Move it in".
+-- PORT: every `-- PORT:` line below marks a change from that file; nothing else differs.
+-- PORT: `module` dropped (the tree's Vendor files are not on the module system)
+import Mathlib.Algebra.Module.ZLattice.Summable  -- PORT: was `public import Mathlib.Algebra.Module.ZLattice.Summable`
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier  -- PORT: was `public import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier`
+import Mathlib.LinearAlgebra.BilinearForm.DualLattice  -- PORT: was `public import Mathlib.LinearAlgebra.BilinearForm.DualLattice`
+import Mathlib.Order.Filter.Cofinite  -- PORT: was `public import Mathlib.Order.Filter.Cofinite`
+
+namespace SPPort  -- PORT: every name of this file is under `SPPort` (no clash with OpenAI's sphere-packing file or the tree)
+
+
+/-!
+# Auxiliary summability for the LP bound
+
+The Cohn-Elkies linear programming bound involves lattice sums of Schwartz functions.
+This file isolates a basic input: if `f` is Schwartz and `a + Λ` is a translate of a discrete
+`ℤ`-lattice, then the family of norms `‖f (a + ℓ)‖` is summable over `ℓ : Λ`.
+
+This summability is used later to justify rearranging and commuting `tsum` expressions.
+-/
+
+open scoped SchwartzMap _root_.SchwartzMap  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
+open scoped FourierTransform
+
+open BigOperators
+
+namespace SpherePacking.CohnElkies
+variable {d : ℕ}
+
+namespace LPBoundAux
+
+section ZLatticeSummability
+
+variable (Λ : Submodule ℤ (EuclideanSpace ℝ (Fin d))) [DiscreteTopology Λ]
+
+/-- A Schwartz function has summable norms on any translate of a `ℤ`-lattice. -/
+lemma summable_norm_comp_add_zlattice (f : 𝓢(EuclideanSpace ℝ (Fin d), ℂ))  -- PORT: dropped `public`
+    (a : EuclideanSpace ℝ (Fin d)) :
+    Summable (fun ℓ : Λ => ‖f (a + (ℓ : EuclideanSpace ℝ (Fin d)))‖) := by
+  let k : ℕ := Module.finrank ℤ Λ + 2
+  obtain ⟨C, _hCpos, hC⟩ := f.decay k 0
+  have hC' : ∀ x : EuclideanSpace ℝ (Fin d), ‖x‖ ^ k * ‖f x‖ ≤ C := by
+    intro x
+    simpa [norm_iteratedFDeriv_zero] using hC x
+  set b : EuclideanSpace ℝ (Fin d) := -a
+  refine Summable.of_norm_bounded_eventually
+    (f := fun ℓ : Λ => ‖f (a + (ℓ : EuclideanSpace ℝ (Fin d)))‖)
+    (g := fun ℓ : Λ => (C + 1) * ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖⁻¹ ^ k) ?_ ?_
+  · have hk : Module.finrank ℤ Λ < k := by simp [k]
+    simpa [mul_assoc] using
+      (ZLattice.summable_norm_sub_inv_pow (L := Λ) (n := k) hk b).mul_left (C + 1)
+  · have hClosed :
+        IsClosed (X := EuclideanSpace ℝ (Fin d)) (Λ : Set (EuclideanSpace ℝ (Fin d))) := by
+      letI : DiscreteTopology Λ.toAddSubgroup := inferInstanceAs (DiscreteTopology Λ)
+      simpa [Submodule.coe_toAddSubgroup] using
+        (AddSubgroup.isClosed_of_discrete (H := Λ.toAddSubgroup))
+    have hFiniteBad :
+        ({ℓ : Λ | ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ ≤ (1 : ℝ)} : Set Λ).Finite := by
+      have hFiniteBall :
+          ((Metric.closedBall b (1 : ℝ)) ∩ (Λ : Set (EuclideanSpace ℝ (Fin d)))).Finite := by
+        refine Metric.finite_isBounded_inter_isClosed DiscreteTopology.isDiscrete
+          (Metric.isBounded_closedBall : Bornology.IsBounded (Metric.closedBall b (1 : ℝ))) hClosed
+      have hpre :
+          ((fun ℓ : Λ => (ℓ : EuclideanSpace ℝ (Fin d))) ⁻¹'
+              (Metric.closedBall b (1 : ℝ) ∩ (Λ : Set (EuclideanSpace ℝ (Fin d))))).Finite := by
+        simpa using
+          hFiniteBall.preimage_embedding
+            (f := (⟨Subtype.val, Subtype.coe_injective⟩ : Λ ↪ EuclideanSpace ℝ (Fin d)))
+      simpa [Set.preimage, Metric.mem_closedBall, dist_eq_norm, and_true] using hpre
+    refine hFiniteBad.subset ?_
+    intro ℓ hfail
+    by_contra hlarge
+    have hlarge' : (1 : ℝ) < ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ := lt_of_not_ge hlarge
+    have hpos : 0 < ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ ^ k := by
+      have : 0 < ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ := lt_of_lt_of_le one_pos hlarge'.le
+      exact pow_pos this _
+    have hdec :
+        ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ ^ k *
+          ‖f (a + (ℓ : EuclideanSpace ℝ (Fin d)))‖ ≤ C := by
+      have hnorm : ‖a + (ℓ : EuclideanSpace ℝ (Fin d))‖ = ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ := by
+        simp [b, sub_eq_add_neg, add_comm]
+      simpa [hnorm] using hC' (a + (ℓ : EuclideanSpace ℝ (Fin d)))
+    have hgood :
+        ‖(fun ℓ : Λ => ‖f (a + (ℓ : EuclideanSpace ℝ (Fin d)))‖) ℓ‖ ≤
+          (fun ℓ : Λ => (C + 1) * ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖⁻¹ ^ k) ℓ := by
+      have hle :
+          ‖f (a + (ℓ : EuclideanSpace ℝ (Fin d)))‖ ≤
+            C / ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ ^ k :=
+        (le_div_iff₀' hpos).2 hdec
+      have hmono :
+          C / ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ ^ k ≤
+            (C + 1) / ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ ^ k := by
+        have hC : C ≤ C + 1 := by linarith
+        have hnonneg : 0 ≤ (‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖ ^ k)⁻¹ := by positivity
+        simpa [div_eq_mul_inv, mul_assoc] using mul_le_mul_of_nonneg_right hC hnonneg
+      have : ‖f (a + (ℓ : EuclideanSpace ℝ (Fin d)))‖ ≤
+          (C + 1) * ‖(ℓ : EuclideanSpace ℝ (Fin d)) - b‖⁻¹ ^ k := by
+        simpa [div_eq_mul_inv, inv_pow] using (hle.trans (by simpa [div_eq_mul_inv, inv_pow] using hmono))
+      simpa using this
+    trivial
+
+end SpherePacking.CohnElkies.LPBoundAux.ZLatticeSummability
+
+end SPPort  -- PORT: see the namespace line
