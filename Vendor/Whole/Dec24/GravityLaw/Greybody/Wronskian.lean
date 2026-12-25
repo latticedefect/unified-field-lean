@@ -7,11 +7,11 @@ import Vendor.Whole.Dec22.HartnollAdelic.BesselUnique
 For `u″ + Q u = 0` on the line with `Q` real (`Solves`), the Wronskian of two solutions is constant (`wron_const`; the Wronskian is the
 tree's `RH.BilliardBound.wron`). A solution that behaves as `A e^{−ipx} + B e^{ipx}` along a filter, with its derivative (`Asymp`; the
 waves are the tree's `Bogoliubov.outProfile`), has the Wronskian `2ip (A D − B C)` there against a second such solution
-(`wron_tendsto`). Taking the conjugate solution at both ends:
+(`wron_tendsto`). Comparing the two ends:
 
-* `flux_identity`: if `u ~ C e^{−iqx} + D e^{iqx}` at `−∞` and `u ~ A e^{−iωx} + B e^{iωx}` at `+∞`, then
-  `ω (|A|² − |B|²) = q (|C|² − |D|²)`.
-* `reciprocity`: for two solutions, `ω (A₁ B₂ − B₁ A₂) = q (C₁ D₂ − D₁ C₂)`.
+* `reciprocity`: for any two solutions with wave behaviour at both ends, `ω (A₁ B₂ − B₁ A₂) = q (C₁ D₂ − D₁ C₂)`.
+* `flux_identity`: for a solution and its conjugate: if `u ~ C e^{−iqx} + D e^{iqx}` at `−∞` and `u ~ A e^{−iωx} + B e^{iωx}` at `+∞`,
+  then `ω (|A|² − |B|²) = q (|C|² − |D|²)`.
 
 Nothing is assumed about `Q` besides being real, and nothing about `ω`, `q`: the identity holds at `q = 0` too.
 
@@ -64,7 +64,8 @@ theorem wron_const {f f' g g' : ℝ → ℂ} (hf : Solves Q f f') (hg : Solves Q
     exact h.congr_deriv (by ring)
   exact is_const_of_deriv_eq_zero (fun t => (hd t).differentiableAt) (fun t => (hd t).deriv) x y
 
-/-- Two solutions whose Wronskians against an independent pair vanish at a point agree there, with their derivatives. -/
+/-- If the Wronskians of a pair `(h, h′)` against two pairs `(f, f′)`, `(g, g′)` vanish at a point where the Wronskian of those two
+is not zero, then `h` and `h′` vanish at that point. -/
 theorem eq_zero_of_wron_eq_zero {f f' g g' h h' : ℝ → ℂ} {x : ℝ} (hW : wron f f' g g' x ≠ 0)
     (h1 : wron h h' f f' x = 0) (h2 : wron h h' g g' x = 0) : h x = 0 ∧ h' x = 0 := by
   unfold wron at hW h1 h2

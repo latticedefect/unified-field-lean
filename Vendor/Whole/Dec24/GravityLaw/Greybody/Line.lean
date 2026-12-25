@@ -12,11 +12,17 @@ import Vendor.Whole.Dec24.GravityLaw.Greybody.Jost
   `ω (1 − |R|²) = q |T|²`, with no hypothesis on `Q`, `ω`, `q`.
 * `IsScattering.norm_R`: for `ω > 0` and `T ≠ 0`: `|R| < 1 ⟺ q > 0`, `|R| = 1 ⟺ q = 0`, `|R| > 1 ⟺ q < 0`.
   `IsScattering.T_ne_zero`: `T ≠ 0` whenever `q ≠ 0`, `ω ≠ 0`.
-* `NoMode Q ω q`: no nonzero solution is purely ingoing at `−∞` and purely outgoing at `+∞`. It holds when `ω q > 0`
+* `NoMode Q ω q`: a solution that is purely ingoing at `−∞` and purely outgoing at `+∞` has ingoing amplitude zero (so it is zero,
+  under `Coefficient` and `q ≠ 0`). It holds when `ω q > 0`
   (`noMode_of_pos`, from the flux). Under it the coefficients are unique (`IsScattering.unique`) and exist
   (`exists_scattering_of_noMode`); so they exist and are unique for `ω q > 0` (`exists_scattering`).
 * `reflCoeff`, `transCoeff`: the coefficients, with `flux_coeff`.
-* `eq_zero_of_asymp_atBot`: a solution with zero amplitudes at `−∞` is zero, so the amplitudes at `−∞` determine the solution.
+* `eq_zero_of_asymp_atBot`: for `q ≠ 0`, `Q` continuous and `Q − q²` integrable towards `−∞`, a solution with zero amplitudes at `−∞`
+  is zero; so there the amplitudes at `−∞` determine the solution.
+* `IsUpScattering`: the solution that leaves `−∞` as the unit wave `e^{iqx}`, with a returning wave `R′ e^{−iqx}` and the transmitted
+  wave `T′ e^{iωx}` at `+∞`. `IsScattering.exists_up`: it exists whenever a scattering solution with `T ≠ 0` does.
+  `IsScattering.trans_up`: `ω T′ = q T`. For `ω ≠ 0`, `q ≠ 0`: `IsScattering.up_fraction`, `(ω/q) |T′|² = 1 − |R|²`, the same
+  factor as for the wave coming from `+∞`, and `IsScattering.norm_up_refl`, `|R′| = |R|`.
 
 For `ω q < 0` (the superradiant band of a rotating hole) `NoMode` is not proved here: it is the statement that there is no mode of
 real frequency that is ingoing at the horizon and outgoing at infinity.
@@ -31,6 +37,7 @@ noncomputable section
 namespace RH.GravityLaw.Greybody
 
 open Filter Topology Set MeasureTheory Complex
+open scoped ComplexConjugate
 open RH.BilliardBound (wron)
 
 /-- The hypotheses on the coefficient: continuous, with integrable differences from `q²` towards `−∞` and from `ω²` towards `+∞`. -/
@@ -60,7 +67,8 @@ theorem amplitudes_zero {l : Filter ℝ} [l.NeBot] {p : ℝ} (hp : p ≠ 0) {A B
   · have : 2 * I * p * B = 0 := by linear_combination -e2
     exact (mul_eq_zero.1 this).resolve_left hI
 
-/-- **A solution with zero amplitudes at `−∞` vanishes identically.** -/
+/-- **A solution with zero amplitudes at `−∞` vanishes identically**, for `q ≠ 0`, `Q` continuous and `Q − q²` integrable on every
+`(−∞, x]`. -/
 theorem eq_zero_of_asymp_atBot (hc : Continuous Q) (hl : ∀ x, IntegrableOn (fun y => Q y - q ^ 2) (Iic x)) (hq : q ≠ 0)
     (hu : Solves Q u u') (h0 : Asymp atBot q 0 0 u u') (x : ℝ) : u x = 0 ∧ u' x = 0 := by
   obtain ⟨f, f', hf, hfa⟩ := exists_jost_atBot hc hq hl 1 0
@@ -183,9 +191,75 @@ theorem IsScattering.T_ne_zero (hQ : Coefficient Q ω q) (hω : ω ≠ 0) (hq : 
   rw [eu, eu'] at h3
   exact one_ne_zero (amplitudes_zero hω h3).1
 
+/-! ## The solution that leaves `−∞` -/
+
+/-- **The up solution**: at `−∞` the unit wave `e^{iqx}` travelling to the right and a returning wave `R′ e^{−iqx}`; at `+∞` only the
+transmitted wave `T′ e^{iωx}`. -/
+def IsUpScattering (Q : ℝ → ℝ) (ω q : ℝ) (R' T' : ℂ) (u u' : ℝ → ℂ) : Prop :=
+  Solves Q u u' ∧ Asymp atBot q R' 1 u u' ∧ Asymp atTop ω 0 T' u u'
+
+/-- Its flux identity: `ω |T′|² = q (1 − |R′|²)`. -/
+theorem IsUpScattering.flux (h : IsUpScattering Q ω q R' T' u u') : ω * ‖T'‖ ^ 2 = q * (1 - ‖R'‖ ^ 2) := by
+  have e := flux_identity h.1 h.2.1 h.2.2
+  rw [norm_zero, norm_one] at e
+  linear_combination -e
+
+/-- **Reciprocity of the two scattering solutions**: `ω T′ = q T`. -/
+theorem IsScattering.trans_up (h : IsScattering Q ω q R T u u') (h' : IsUpScattering Q ω q R' T' v v') :
+    (ω : ℂ) * T' = q * T := by
+  have e := reciprocity h.1 h'.1 h.2.1 h.2.2 h'.2.1 h'.2.2
+  linear_combination e
+
+/-- **The wave that leaves `−∞` reaches `+∞` with the same factor**: for `ω ≠ 0`, `q ≠ 0`, `(ω/q) |T′|² = 1 − |R|²`. -/
+theorem IsScattering.up_fraction (hω : ω ≠ 0) (hq : q ≠ 0) (h : IsScattering Q ω q R T u u')
+    (h' : IsUpScattering Q ω q R' T' v v') : ω / q * ‖T'‖ ^ 2 = 1 - ‖R‖ ^ 2 := by
+  have e := h.trans_up h'
+  have en : ω ^ 2 * ‖T'‖ ^ 2 = q ^ 2 * ‖T‖ ^ 2 := by
+    have := congrArg (fun z : ℂ => ‖z‖ ^ 2) e
+    simpa only [norm_mul, Complex.norm_real, Real.norm_eq_abs, mul_pow, sq_abs] using this
+  have f := h.flux
+  rw [div_mul_eq_mul_div, div_eq_iff hq]
+  apply mul_left_cancel₀ (pow_ne_zero 2 hω)
+  linear_combination ω * en - (q * ω) * f
+
+/-- The two reflection coefficients have the same modulus: for `ω ≠ 0`, `q ≠ 0`, `|R′| = |R|`. -/
+theorem IsScattering.norm_up_refl (hω : ω ≠ 0) (hq : q ≠ 0) (h : IsScattering Q ω q R T u u')
+    (h' : IsUpScattering Q ω q R' T' v v') : ‖R'‖ = ‖R‖ := by
+  have a := h'.flux
+  have b := h.up_fraction hω hq h'
+  rw [div_mul_eq_mul_div, div_eq_iff hq] at b
+  have c : q * (‖R'‖ ^ 2 - ‖R‖ ^ 2) = 0 := by linear_combination a - b
+  have d : ‖R'‖ ^ 2 = ‖R‖ ^ 2 := by linarith [(mul_eq_zero.1 c).resolve_left hq]
+  have hn : (‖R'‖ - ‖R‖) * (‖R'‖ + ‖R‖) = 0 := by linear_combination d
+  rcases mul_eq_zero.1 hn with h1 | h1
+  · linarith
+  · have := norm_nonneg R'; have := norm_nonneg R; linarith
+
+/-- **The up solution exists whenever a scattering solution with `T ≠ 0` does**: it is a combination of the scattering solution and its
+conjugate, with `R′ = −R̄ T/T̄` and `T′ = (1 − |R|²)/T̄`. -/
+theorem IsScattering.exists_up (hT : T ≠ 0) (h : IsScattering Q ω q R T u u') :
+    ∃ v v' : ℝ → ℂ, IsUpScattering Q ω q (-(conj R * T / conj T)) ((1 - (‖R‖ : ℂ) ^ 2) / conj T) v v' := by
+  have hc : conj T ≠ 0 := (map_ne_zero (starRingEnd ℂ)).2 hT
+  obtain ⟨α, hα⟩ : ∃ α : ℂ, α = -(conj R / conj T) := ⟨_, rfl⟩
+  obtain ⟨β, hβ⟩ : ∃ β : ℂ, β = 1 / conj T := ⟨_, rfl⟩
+  refine ⟨fun x => α * u x + β * conj (u x), fun x => α * u' x + β * conj (u' x),
+    (h.1.const_mul α).add (h.1.conj.const_mul β), ?_, ?_⟩
+  · have a := (h.2.1.const_mul α).add (h.2.1.conj.const_mul β)
+    have e1 : α * T + β * conj (0 : ℂ) = -(conj R * T / conj T) := by rw [hα, hβ, map_zero]; field_simp; ring
+    have e2 : α * 0 + β * conj T = 1 := by rw [hβ]; field_simp; ring
+    rw [e1, e2] at a
+    exact a
+  · have a := (h.2.2.const_mul α).add (h.2.2.conj.const_mul β)
+    have e1 : α * 1 + β * conj R = 0 := by rw [hα, hβ]; field_simp; ring
+    have e2 : α * R + β * conj (1 : ℂ) = (1 - (‖R‖ : ℂ) ^ 2) / conj T := by
+      rw [hα, hβ, map_one, ← Complex.conj_mul' R]; field_simp; ring
+    rw [e1, e2] at a
+    exact a
+
 /-! ## Existence and uniqueness -/
 
-/-- No nonzero solution is purely ingoing at `−∞` and purely outgoing at `+∞`. -/
+/-- A solution that is purely ingoing at `−∞` and purely outgoing at `+∞` has ingoing amplitude zero. Under `Coefficient Q ω q` and
+`q ≠ 0` it is then the zero solution (`eq_zero_of_asymp_atBot`): there is no mode. -/
 def NoMode (Q : ℝ → ℝ) (ω q : ℝ) : Prop :=
   ∀ (u u' : ℝ → ℂ) (T B : ℂ), Solves Q u u' → Asymp atBot q T 0 u u' → Asymp atTop ω 0 B u u' → T = 0
 

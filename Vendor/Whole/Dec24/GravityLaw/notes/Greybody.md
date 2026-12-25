@@ -2,7 +2,7 @@
 
 Lean: `Greybody.lean` (the hole and the joins) and `Greybody/`: `Wronskian`, `Jost`, `Line` (waves on the line), `Tortoise`, `Potential`
 (the radial coefficient of Kerr on the line). Namespace `RH.GravityLaw.Greybody`. One named Prop is a hypothesis, and only on the
-superradiant band: `NoMode` (below).
+superradiant band and only for the normalised solution: `NoMode` (below).
 
 Tom, 2026-12-24: "Build seed 1. Build the hole's reflection and transmission coefficients with the flux identity in GravityLaw". The seed is
 the spinning mirror of `docs/DERIVATION_CHAIN_CLEAN.md` §2.3.8 (line 5768): a node reflects light and can absorb only if `L = 2GME/c³`. It is
@@ -47,12 +47,15 @@ smooth on all of `ℝ`); `Definitions/Def_U63_KerrModeMap.lean` (`omega ρ = −
 | 2 solution with prescribed behaviour at an end | `Jost.op_contracting`, `Jost.exists_volterra`, `Jost.solves_of_system`, `exists_jost_atBot`, `exists_jost_atTop` | proved |
 | 3 the ingoing solution and its amplitudes | `exists_ingoing`, `eq_zero_of_asymp_atBot`, `amplitudes_zero` | proved |
 | 3 scattering solutions on the line | `IsScattering.flux`, `.norm_sq`, `.norm_R`, `.norm_R_eq_one`, `.T_ne_zero`, `.unique`, `exists_scattering`, `flux_coeff` | proved; existence for `ωq > 0` |
+| 3 the solution that leaves `−∞` | `IsUpScattering.flux`, `IsScattering.exists_up`, `.trans_up` (`ωT′ = qT`), `.up_fraction` (`(ω/q)\|T′\|² = 1 − \|R\|²`), `.norm_up_refl` | proved, from a scattering solution with `T ≠ 0` |
 | 4 the tortoise coordinate inverted | `tort_strictMonoOn`, `tort_atTop`, `tort_surjOn`, `rOf`, `tort_rOf`, `rOf_tort`, `rOf_continuous`, the two limits | proved |
 | 4 the radial coefficient on the line | `Qx_continuous`, `Qx_tendsto_atBot`, `Qx_tendsto_atTop`, `Qx_integrableOn_Iic`, `Qx_integrableOn_Ici`, rates `Qx_isBigO_atBot` (`e^{2κ₊x}`), `Qx_isBigO_atTop` (`x⁻²`) | proved |
-| 5 the hole: equation, flux | `kerr_coefficient`, `hole_wave`, `hole_flux`, `hole_norm_sq`, `hole_T_ne_zero` | proved |
-| 5 loss, mirror, gain | `hole_norm_R`, `hole_mirror`, `superradiant_iff`, `gain_iff_flux_neg` | proved |
+| 5 the hole: equation, flux | `kerr_coefficient`, `hole_wave`, `hole_wave_exterior`, `hole_flux`, `hole_norm_sq`, `hole_T_ne_zero` | proved |
+| 5 loss, mirror, gain | `hole_norm_R`, `hole_mirror`, `superradiant_iff`, `gain_iff_flux_neg` | proved, for a given scattering solution |
+| 5 superradiance with no hypothesis | `hole_ingoing` (exists for `ω ≠ 0`, `ω ≠ mΩ₊`; `ω(\|A\|² − \|B\|²) = ω − mΩ₊`), `hole_gain` (`\|A\| < \|B\|` on the band) | proved |
+| 5 the wave that leaves the horizon | `IsHoleUp`, `hole_up` (exists; reaches infinity with the factor `1 − \|R\|²`) | proved, from a scattering solution |
 | 5 existence and uniqueness of `R`, `T` | `exists_hole_scattering`, `hole_coeff_unique`, `holeR`, `holeT`, `greybody_eq`, `greybody_mem` | proved for `ω(ω − mΩ₊) > 0`; on the band from `NoMode` |
-| 6 Hawking's number at infinity | `emission`, `hawking_at_infinity`, `emission_pos` | proved (the limit above the threshold; positivity on both sides) |
+| 6 the product `Γ/(e^{q/T} − 1)` | `emission`, `hawking_at_infinity` (any real `Γ`), `hawking_greybody` (`Γ = greybody`, above the threshold), `emission_pos` (`Γ = 1 − \|R\|²`, both sides) | proved as statements about the product; that it counts particles at infinity is not a theorem |
 | 7 rungs, extremal threshold, hidden symmetry | `omp_rung`, `rung_gain_iff`, `omp_extremal`, `extremal_threshold`, `weight_threshold` | proved |
 
 **How 2 is made.** Write `u = a e^{−iqx} + b e^{iqx}`, `u′ = −iq a e^{−iqx} + iq b e^{iqx}`. Then `u″ + Qu = 0` is the first-order system
@@ -67,31 +70,43 @@ ODEs. The flux gives `ω(|A|² − |B|²) = q`, so `A ≠ 0` when `ωq > 0`, and
 **Conventions.** `outProfile p x = e^{ipx}` and the time factor of `kerr_mode` is `e^{−iωt}`; `wave p A B = A e^{−ipx} + B e^{ipx}`, so `A`
 multiplies the wave travelling towards `x = −∞` (the horizon) and `B` the one travelling towards `+∞`. `IsScattering Q ω q R T u u′`:
 `(T, 0)` at `−∞` and `(1, R)` at `+∞`. `Bogoliubov.horizon_outgoing` is about the other horizon wave, `e^{iqr*}` (`outProfile q`), the one
-Hawking's packets are made of; the greybody factor is read off the ingoing one, and `|T|²` is the same for both by `reciprocity`'s algebra
-(not stated as a theorem). `tort` fixes the additive constant of `r*`; another constant changes `R` and `T` by phases and leaves `|R|`, `|T|`
-and every statement here unchanged (not stated as a theorem).
+Hawking's packets are made of: its solution is `IsHoleUp`, `(R′, 1)` at `−∞` and `(0, T′)` at `+∞`. The two transmission coefficients are
+not equal: `ωT′ = qT` (`hole_up`, from `reciprocity`), so `|T′|² = (q/ω)²|T|²`. What agrees is the flux fraction,
+`(ω/q)|T′|² = (q/ω)|T|² = 1 − |R|²`, and `|R′| = |R|`. `tort` fixes the additive constant of `r*`; another constant changes `R` and `T` by
+phases and leaves `|R|`, `|T|` and every statement here unchanged (not stated as a theorem).
 
 ## What the theorems do not say
 
-- **`NoMode` on the band.** For `ω(ω − mΩ₊) < 0` the existence and uniqueness of `R`, `T` (`exists_hole_scattering_of_noMode`, `hole_coeff`,
-  `hole_coeff_unique`, `greybody_eq`) take `NoMode (Qx M a ω m lam) ω (ω − mΩ₊)` as a hypothesis: no nonzero solution is ingoing at the horizon
-  and outgoing at infinity. For `ω(ω − mΩ₊) > 0` it is proved (`noMode_of_pos`). On the band it is mode stability on the real axis (Whiting
-  1989 for Kerr) and is not proved here. `hole_flux`, `hole_norm_R`, `superradiant_iff`, `emission_pos` do not use it: they hold for every
-  scattering solution.
+- **`NoMode` on the band.** For `ω(ω − mΩ₊) < 0` the existence and uniqueness of the normalised `R`, `T`
+  (`exists_hole_scattering_of_noMode`, `hole_coeff`, `hole_coeff_unique`, `greybody_eq`) take `NoMode (Qx M a ω m lam) ω (ω − mΩ₊)` as a
+  hypothesis: a solution that is ingoing at the horizon and outgoing at infinity has zero amplitude. For `ω(ω − mΩ₊) > 0` it is proved
+  (`noMode_of_pos`). On the band it is mode stability on the real axis and is not proved here. (Whiting 1989 excludes modes with
+  `Im ω > 0`; the real-frequency statement is Shlapentokh-Rothman, arXiv:1302.6902. Both are known here from summaries, not read, and it is
+  not checked whether they cover every real `lam`, as `NoMode` is stated per `lam`.) Without it the
+  ingoing solution still exists on the band and has `|A| < |B|` (`hole_gain`); `NoMode` is only what gives `A ≠ 0`, so that one can divide.
+  `hole_flux`, `hole_norm_R`, `superradiant_iff`, `emission_pos` hold for every scattering solution that is given.
 - The values of `R` and `T` are not computed; nothing bounds `|R| − 1` on the band.
 - `hole_wave` takes the angular function `S` with its spheroidal equation at the point as a hypothesis, as `kerr_mode` does. No spheroidal
   eigenfunction is constructed and `lam` is any real number.
 - The threshold `ω = mΩ₊` (`q = 0`): `hole_mirror` says every scattering solution has `|R| = 1` there, where "scattering solution" means
-  `u → T`, `u′ → 0` at the horizon. No such solution is constructed at `q = 0`, and none at `ω = 0`.
+  `u → T`, `u′ → 0` at the horizon. No such solution is constructed at `q = 0`. At `ω = 0` the definition is degenerate: the zero function
+  is a scattering solution with `R = −1`, `T = 0`; the theorems that matter assume `ω ≠ 0`.
+- `holeR`, `holeT` are chosen values: they are the coefficients of a scattering solution where one exists (`hole_coeff`), and `0`
+  otherwise, so `greybody = 1` where none exists. `greybody_eq`, `greybody_mem`, `hawking_greybody` are stated where one exists.
 - The extremal hole `a = M`: only `omp_extremal` and `extremal_threshold`. At `a = M` the tree's `tort` is not the extremal tortoise
   coordinate (`kp M M = 0`), and nothing above is stated there. The document's nodes are extremal.
 - No map from the modes of the Weil form, Hecke eigenvalues or zeros to `(ω, m)` is built (`Superradiance.lean` header). `weight_threshold`
   says where the hidden-symmetry weights sit (at `q = 0`) and nothing about zeros.
 - The flux identity is the Wronskian of the radial equation. That it is the flux of the Klein-Gordon current of the field on `kerrBL` through
   the horizon and through a large sphere is not stated.
-- `hawking_at_infinity` multiplies the limit of `hawking_kerr` by a real number `Γ`; that the particles counted at the horizon reach infinity
-  with probability `Γ` is the physical reading, not a theorem. `emission` on the band is the product formula, not a limit of occupation numbers
-  (`hawking_kerr` assumes `ω − mΩ₊ > 0`).
+- `hawking_at_infinity` multiplies the limit of `hawking_kerr` by any real number `Γ`; `hawking_greybody` takes `Γ = greybody`. That the
+  particles counted at the horizon reach infinity with probability `greybody` is the physical reading, not a theorem (`hole_up` gives the
+  flux fraction of the outgoing horizon wave, for one sharp frequency, not for the packets). `emission` on the band is the product formula,
+  not a limit of occupation numbers (`hawking_kerr` assumes `ω − mΩ₊ > 0`).
+- `hole_wave` concludes at a point where the angular equation holds; `hole_wave_exterior` on the exterior when it holds at every angle off
+  the axis. Neither asks for regularity of `S` on the axis.
+- `weight_threshold`: the frequency and azimuthal number of the weights are complex unless `s` is imaginary; the theorems on `R`, `T` are for
+  real `ω`, `m`.
 - `α` as an escape probability per bounce, and the 137 windows, are not touched.
 
 ## Next step
@@ -104,16 +119,32 @@ and every statement here unchanged (not stated as a theorem).
 
 ## Build
 
-`sh scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Greybody Vendor.Whole.Dec24.GravityLaw.Axioms.Greybody`, last lines as printed:
+`sh scripts/lean_queue.sh Vendor.Whole.Dec24.GravityLaw.Axioms.Greybody`, last lines as printed (the build of the final sources, after
+the second check; `Wronskian`, `Jost`, `Tortoise`, `Potential` were built before and replayed):
 
 ```
-✔ [17164/17164] Built Vendor.Whole.Dec24.GravityLaw.Greybody (18s)
-ℹ [17165/17165] Built Vendor.Whole.Dec24.GravityLaw.Axioms.Greybody (7.0s)
+✔ [17163/17165] Built Vendor.Whole.Dec24.GravityLaw.Greybody.Line (12s)
+✔ [17164/17165] Built Vendor.Whole.Dec24.GravityLaw.Greybody (11s)
+ℹ [17165/17165] Built Vendor.Whole.Dec24.GravityLaw.Axioms.Greybody (10s)
 Build completed successfully (17165 jobs).
 ```
 
-`Axioms/Greybody.lean`: 49 theorems, each `[propext, Classical.choice, Quot.sound]`. No warning from the seven files. No `sorry`, `axiom`,
+`sh scripts/forbidden-scan.sh`: `forbidden-scan: clean`.
+
+`Axioms/Greybody.lean`: 59 theorems, each `[propext, Classical.choice, Quot.sound]`. No warning from the seven files. No `sorry`, `axiom`,
 `native_decide`, `unsafe`, `#eval`.
+
+## After the check
+
+`Greybody.verify.md` was written against the first version (49 theorems). It found no false Lean statement; it found one false sentence in
+this note (`|T|²` "the same for both" horizon waves: corrected above, and the true relation is now `hole_up`), docstrings that said more than
+the statements, and two statements the module could make and did not. Changed in response: the headers and docstrings of `Greybody.lean`,
+`Greybody/Line.lean`, `Greybody/Wronskian.lean` now name their hypotheses; added `IsUpScattering` with `IsScattering.exists_up`,
+`.trans_up`, `.up_fraction`, `.norm_up_refl`; `hole_ingoing`, `hole_gain` (gain on the band with no hypothesis); `IsHoleUp`, `hole_up`;
+`hole_wave_exterior`; `hawking_greybody`. The second check (`Greybody.verify.md`, as it now stands) found no false Lean statement in the
+59 theorems; it found one header sentence without its hypothesis `ω > 0` (`emission_pos`), header lines that left out `ω ≠ 0`,
+`ω ≠ mΩ₊`, integer `m`, the citation above, and stale build lines here. All are corrected; no Lean statement changed. Its numbers (12 modes, two holes) agree with the theorems: `|R| > 1` in the four band cases and
+in no others, e.g. `M = 1`, `a = 0.9`, `lam = 2`, on the band: `|R|² − 1 = 6.4·10⁻⁴`.
 
 Who wrote what: `Wronskian`, `Jost`, `Line`, `Greybody.lean` in the main session; `Tortoise`, `Potential` by one Opus agent to a brief with
 the target statements, read and rebuilt in the main session (all its target statements proved as worded). `Vendor.lean` lists the seven
