@@ -11990,6 +11990,7 @@ import Vendor.Whole.Dec24.OSFields.ActionLattice
 import Vendor.Whole.Dec24.OSFields.MassGapFields
 import Vendor.Whole.Dec24.OSFields.PolyakovRefutation
 import Vendor.Whole.Dec24.OSFields.WilsonSymmetry
+import Vendor.Whole.Dec24.OggTheorem.ClassNumberBound
 import Vendor.Whole.Dec24.OggTheorem.OggCount
 import Vendor.Whole.Dec24.OggTheorem.OggMonster
 import Vendor.Whole.Dec24.OneLinkSphere.FluxSectors
