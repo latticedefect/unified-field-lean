@@ -2596,3 +2596,52 @@ themselves constrain where the zeros are. Tom's reading, recorded in `DLadder.le
   8729 jobs, standard axioms): at an odd prime the elements of norm `p` are the elements of norm 1 times `1 + χ₄(p)`,
   `1 + p`, `1 + p³`. Triviality, as the file says: it is the three counts read at a prime, side by side; the content is
   in the three files.
+
+### 10.42 Today's newest folders: the pause, the bare coupling, the turned period, the index, the Niemeier theta functions
+
+Read 2026-12-25 (module texts; names checked in the committed tree): `Dec25/RapidityPause` (`RapidityPause`,
+`OwnClock`, `WordContraction`, `MilnorStep`), `Dec25/BareCoupling` (`BareCoupling`, `WalkCounts`), `Dec25/IndexFlow`
+(`InertiaFlow`, `Crossing`), `Dec25/HiggsTorus/TurnedPeriod.lean`, `Dec24/PackingJoins/NiemeierTheta.lean`. The toric
+code is section 10.40, written by the session that proved it; its README bullet was missing and is added with this
+section.
+
+* **The pause** (`RapidityPause`). A message of the author of the rapidity note, checked in Lean: `shortest_push`,
+  `middle_push`, `push_poly_pos` (the expression is `(z − (y − x))² + 4x(y − x)`), `longest_push_neg_iff`, `sliceR_gauss`,
+  `push_eq`, `push_pos`, `frozen_end`, `frozen_end_exists`, `Motion.hamilton`, `push_einstein`, `pause_forever`. Not
+  there, by the file: that every closed universe settles (the author's 8000 runs are numerical), and that a settling
+  solution exists for all times.
+  `OwnClock`: `ownTime_deriv`, `boost_is_rotation`, `ownTime_tendsto`, `Motion.own_time_finite`, `Motion.quarter_turn`,
+  `even_end_time` (`(π/2)√Δ`). A reading and not a theorem, by the file: that `τ` is the time one cell sees pass on its
+  neighbour.
+  `WordContraction`: `steady_contracts` (the factor is `4q/(q + 1)² = sech² η` at `q = e^{2κs}`), `shortest_floor`,
+  `Motion.word_contraction` (step `√Δ`, `κ = 9/10`), `marginal_ends`, `no_middle_floor`, `gap_iff_time` (a restatement
+  of the gap). Nothing here bounds the Yang–Mills theory.
+  `MilnorStep`: `milnor_step`, `step_eigen` (eigenvalue 1800 on `(405, −286)`, beside 32895 on the constants).
+  *What it means for the whole.* The contraction `4q/(q + 1)²` of the dictionary's rapidity row appears a third time:
+  as the Wilson weight squared, as the squared time dilation between cells, and as the loss of a word per step. The
+  pause is where it goes to zero. The floor on the shortest axis comes from a cell of fixed size, curvature `2/Δ`; at
+  weak coupling the gap per lattice step goes to zero as on the middle axis. That is the same obstruction as
+  `fixed_box_fails` of 10.38, seen from gravity.
+* **The bare coupling** (`BareCoupling`). `entries_le`, `walk_le`, `no_walk_rule`; `bareInv_spec`,
+  `stepTension_eq_tension`, `stepTension_eq_log_cosh`, `bareInv_strictAnti`, `em_bare`, `strong_bare`, `em_at_Z`,
+  `strong_at_Z`. The file's own account of the misfit, kept whole: neither value is within the measured error; with two
+  loops (not in Lean) `1/α(0) = 139.5` against `137.036` and `α_s(M_Z) = 0.111` against `0.118`; with Wilson's weight
+  `143.0` and `0.086`; `α_s` moves between `0.093` and `0.130` with the choice of spacing; a random pair lands this
+  close about once in a thousand; of the primes up to 13 only `(2, 3)` is within 5% on both; the weak force fails at
+  every prime. `bareInv` is a definition and its values are arithmetic of logarithms. README claim 21.
+* **The turned period** (`HiggsTorus/TurnedPeriod`). `turned_poincare`, `vortex_average`, `vortex_floor_all`,
+  `twisted_box_gap` (the header's `periodic_zero_mode` is not a declaration), `arms_iff_frameFreq` (the frequencies of Alpöge and Buckmaster's turned
+  flow), `fits_iff_euler_pole`, `massless_characters_eq_primes`, `quadratic_mass`. By the file: `turned_poincare` is a
+  telescoping sum and Cauchy–Schwarz; `twisted_box_gap` falls like `1/L²` and is not the mass gap.
+  *What it means for the whole.* It puts the Higgs mechanism of 10.38, the vortex of 10.40 and the Euler factor of
+  10.25 in one inequality: a pole of an Euler factor is a wave that fits a period with a turn, and a prime that
+  splits is a direction with no mass.
+* **The index** (`IndexFlow`). `not_hasNeg_and_hasPos`, `hasNeg_iff_of_path`, `pencil_index_of_path`,
+  `contracts_of_index_one`, `contracts_of_path`, `eigenvalue_ratio_of_path`; `not_hasNeg_right`,
+  `not_hasNeg_of_crossing`, `gap_of_stretch_bound`. The pencil `w² − T²` is the one of `uniformGap_iff_no_negPlane`
+  (10.38) and of the Pontryagin form of Weil's criterion in `LIVE_PROOF.md`: one negative square, conserved except at a
+  resonance. Finite-dimensional; the resonance condition is the gap again unless proved by other means.
+* **The Niemeier theta functions** (`PackingJoins/NiemeierTheta`). `thetaForm_eq`, `thetaForm_eq_contact`,
+  `thetaForm_twentyThree`, `thetaForm_coeff_contact`, `thetaForm_coeff_kissing`, `thetaForm_eq_leech_iff`,
+  `thetaForm_eq_leech_iff_optimal`. With 10.37: at rank 24 the theta function, the root count, the contact number and
+  the density are one number per class.

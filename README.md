@@ -424,6 +424,44 @@ this project proves is that they, gravity and gauge theory are statements about 
 - **The walk of a genus in the transfer operator's shape.** The gluing walk of any genus with Kneser's row sums has a
   spectral ratio in the same definition as the Yang–Mills transfer operator, and the walk between the two lattices of
   rank 16 has it at every prime with no hypothesis (`glued_hasRatio`, `rank16_hasRatio`).
+- **Confinement at strong coupling is a statement about an error-correcting code.** For every SU(N) on the
+  four-dimensional lattice, at strong coupling, the Wilson loop of an `R × T` rectangle is at most
+  `(N² + 1)(1152 ε)^{RT}`, `ε = 1 − e^{−2β}`: an area law (`wilson_area_strong_su`). The proof is the lattice's own
+  code. A set of marked faces can either be undone by signs on the links, or it contains an odd sheet, a closed surface
+  that crosses the seam of the twist an odd number of times. Such a sheet has at least `L²` faces, and there are at most
+  576 choices for each face, so the weight of the states with flux is at most `½ (2304 β)^{L²}`, uniformly in the volume
+  (`sq_le_weight`, `word_deficit_area`, `vortexArea_box`). The gauge group supplies only its centre. At the coupling
+  matched to a prime the base is 9500 times the step's ratio `2√q/(q + 1)` (`wilson_area_matched`), and the two sectors,
+  with flux and without, are a hole whose inner horizon is the flux (`sheet_hole`). Where the one-box inequality holds
+  the loops fall exponentially in the side (`wilson_of_smallBox`). Weak coupling is not reached: there the weight of a
+  marked face tends to one.
+- **A closed universe that pauses forever.** In the 3+1 theory in which rapidities take the place of velocities, for a
+  closed vacuum universe: on every solution whose three lengths settle, the curvature of space tends to `2/Δ`, one axis
+  is strictly the longest and its velocity tends to `−1`, and the other two tend to `+1` (`pause_forever`). An axis that
+  is not the longest is always pushed outward, and such an end exists for every `Δ` (`push_pos`, `frozen_end_exists`).
+  On the clock of a neighbouring cell the boost is a rotation, `tanh(κt) = sin(κτ)`, so a pause that lasts forever on
+  one clock is a quarter turn on the other (`boost_is_rotation`, `ownTime_tendsto`, `even_end_time`). On the shortest
+  axis the loss `1 − β²` contracts by one factor for every such universe, the shape of the contraction the Yang–Mills
+  programme asks of its words; on the middle axis there is no such floor (`Motion.word_contraction`,
+  `no_middle_floor`).
+- **What comes home turned has a mass.** A field that returns after `L` steps turned by an isometry `R` has
+  `Σ ‖RX − X‖² ≤ L² Σ ‖X(n + 1) − X(n)‖²` (`turned_poincare`). For a pair `AB = −BA` in SU(2), a vortex, this removes
+  the zero mode, light included (`vortex_floor_all`, `twisted_box_gap`). For Frobenius: with period `log p` and turn
+  `χ(p)⁻¹` a wave fits exactly when the Euler factor `1 − χ(p)p^{iω}` vanishes, and the characters with no mass at `p`
+  are as many as the primes over `p` in the cyclotomic field; for a quadratic character a split prime is massless and
+  an inert prime has the vortex's value (`fits_iff_euler_pole`, `massless_characters_eq_primes`, `quadratic_mass`).
+- **The gap as an index that changes only at a resonance.** Along a path of symmetric operators with no kernel the
+  number of negative squares is constant, so a step that starts with rank one and never has a level exactly at the
+  threshold ends with a gap (`hasNeg_iff_of_path`, `contracts_of_path`). It is enough that a level at the threshold
+  gains less from the coupling than the threshold does, the place vortex stretching has in the growth of enstrophy
+  (`not_hasNeg_of_crossing`, `gap_of_stretch_bound`). These are finite-dimensional, and the inequality at a resonance
+  is open for the transfer step.
+- **The spectrum of a space is blind to the step; the spectrum of the step is not.** `E8 ⊕ E8` and `D16⁺` have one theta
+  function, so their two tori have one spectrum, yet the step at 2 has the eigenvalue 1800 on a function that tells
+  them apart (`milnor_step`, `step_eigen`). At rank 24 every one of the 24 theta functions is Leech's plus the contact
+  number of the lattice's packing times `Δ`, the kissing number 196560 is `r(2) + 24 r(1)` in every class, and the
+  theta function is Leech's exactly when the packing is the densest (`thetaForm_eq_contact`,
+  `thetaForm_coeff_kissing`, `thetaForm_eq_leech_iff_optimal`).
 - **A gauge theory in four dimensions whose plaquette weight is a Hecke step, with a mass gap.** Take SU(2) on the
   four-dimensional lattice and, in place of Wilson's weight, let each plaquette take `k` steps of the Hurwitz
   quaternions of norm `p`, each averaged over its conjugacy class. In two dimensions the Wilson loop of spin `n/2`
@@ -672,6 +710,17 @@ These are claims and conjectures. Each says what is already a theorem and what i
     U(1), SU(2), the sphere of the octonions), with 2, 4, 24 and 240 lattice units; the steps of norm `p` on each
     sphere are one Hecke operator, `1 + p^{D/2 − 1}`; and the ladder stops at 8 because at 16 the algebra is no longer
     alternative and the photon is no longer alone.
+
+21. **The coupling of a prime is a bare coupling at the Planck length.** Proved: matching one plaquette of the
+    heat-kernel weight to the step's ratio `2√q/(q + 1)` gives an inverse coupling `2πC / log((q + 1)/(2√q))`, whose
+    denominator is the string tension of the step; it falls with the prime, it is between 106 and 107 for U(1) at the
+    prime 2 and between 58.0 and 58.6 for SU(3) at the prime 3 (`bareInv_strictAnti`, `em_bare`, `strong_bare`); run
+    down one loop from the Planck length with the Standard Model's coefficients these give `129 < 1/α(M_Z) < 130.1`
+    and `0.100 < α_s(M_Z) < 0.110` (`em_at_Z`, `strong_at_Z`); and no increasing rule on the numbers of closed walks at
+    one length can give the two couplings (`no_walk_rule`). It does not fit: the measured values are 127.95 and 0.118,
+    outside both intervals, and the weak force is given by no prime. Claim, with that misfit on the table: the forces
+    sit at the first primes, and the corrections that the January 2026 derivation read as vacuum loops are the
+    running from the lattice down.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.
@@ -942,7 +991,9 @@ Each is a named Lean statement, not yet a theorem.
 
 - The mass gap of four-dimensional Yang–Mills at weak coupling (`RH.OneBox.SmallBox` at OpenAI's coupling).
 - The same gap from the gauge theory's side: that the cost of a centre vortex falls with the area of its cross-section
-  (`VortexArea`), which gives the area law for Wilson loops, and with the no-flux half (`NoFluxDecay`) the gap.
+  (`VortexArea`), which gives the area law for Wilson loops, and with the no-flux half (`NoFluxDecay`) the gap. At
+  strong coupling the area law is now a theorem for every SU(N) (`vortexArea_box`, `wilson_area_strong_su`); weak
+  coupling is open.
 - For the Hecke waves: Ramanujan's bound, the zeros on the line, the symmetric square (`RamanujanPetersson`,
   `WaveZerosOnLine`, `SymSqEntire` in `RH.GravityLaw.Root.OpenInputs`). `SymSqEntire` is exactly the vanishing of the
   Rankin–Selberg integral at the zeros of `ξ` (`symSqEntire_iff_rankinDivisible`).
