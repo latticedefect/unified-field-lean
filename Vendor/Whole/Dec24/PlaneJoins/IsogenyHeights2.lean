@@ -89,7 +89,7 @@ theorem sylvester_reflect {K : Type*} [CommRing K] (N : ℕ) (f g : K[X]) :
 that of the two block reversals. -/
 theorem resultant_reflect {K : Type*} [CommRing K] (N : ℕ) (f g : K[X]) :
     ∃ ε : ℤˣ, resultant (f.reflect N) (g.reflect N) N N = ((ε : ℤ) : K) * resultant f g N N := by
-  letI : DecidableEq (Fin (N + N)) := instDecidableEqFin _
+  let _ : DecidableEq (Fin (N + N)) := instDecidableEqFin _
   refine ⟨Equiv.Perm.sign (Fin.revPerm : Equiv.Perm (Fin (N + N))) * Equiv.Perm.sign (blockRev N), ?_⟩
   rw [resultant, resultant, sylvester_reflect,
     show (sylvester f g N N).submatrix Fin.revPerm (blockRev N) =
@@ -226,7 +226,8 @@ noncomputable def C16 : VariableChange ℚ := ⟨Units.mk0 (1 / 2) (by norm_num)
 
 theorem C16_smul (A B : ℤ) : C16 • shortWeierstrass A B = shortWeierstrass (16 * A) (64 * B) := by
   ext <;> simp [C16, shortWeierstrass, variableChange_a₁, variableChange_a₂, variableChange_a₃,
-    variableChange_a₄, variableChange_a₆] <;> first | ring | simp
+    variableChange_a₄, variableChange_a₆]
+  all_goals norm_num [mul_comm]
 
 theorem C16_vcX (x : ℚ) : Affine.vcX C16 x = x / 4 := by simp [Affine.vcX, C16]; ring
 theorem C16_vcY (x y : ℚ) : Affine.vcY C16 x y = y / 8 := by simp [Affine.vcY, C16]; ring
@@ -368,21 +369,23 @@ theorem velu2Hom_equivariant {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : neg
       velu2Dual (velu2_root2 h) (velu2_disc_ne h hd).1 R := by
   simp only [velu2Dual, AddMonoidHom.coe_comp, Function.comp_apply]
   cases R with
-  | zero => show velu2Hom h hd (vcHom (C16_smul A B) (ptCast (velu2_e16 h) 0)) = vcHom (C16_smul (velu2A A a) (velu2B A B a))
-      (ptCast (velu2_e16 (velu2_root2 h)) (velu2Hom (velu2_root2 (velu2_root2 h)) _ 0)); simp
+  | zero =>
+    rw [show (Point.zero : ShortWeierstrassPoint (velu2A (velu2A A a) (-2 * a))
+      (velu2B (velu2A A a) (velu2B A B a) (-2 * a))) = 0 from rfl]
+    simp only [map_zero]
   | some x y hR =>
     obtain ⟨h3, e3⟩ := ptCast_some (velu2_e16 h) hR
     obtain ⟨h4, e4⟩ := vcHom_some (C16_smul A B) h3
     rw [e3, e4]
     have hc₂ : ((-2 * (-2 * a) : ℤ) : ℚ) = 4 * a := by push_cast; ring
     by_cases hx : x = ((-2 * (-2 * a) : ℤ) : ℚ)
-    · rw [velu2Hom_some_eq (velu2_root2 (velu2_root2 h)) _ hR hx, map_zero, map_zero]
+    · rw [velu2Hom_some_eq (velu2_root2 (velu2_root2 h)) (velu2_disc_ne (velu2_root2 h) (velu2_disc_ne h hd).1).1 hR hx, map_zero, map_zero]
       apply velu2Hom_some_eq
       rw [C16_vcX, hx, hc₂]; ring
     · have hx4 : Affine.vcX C16 x ≠ a := by
         rw [C16_vcX]; intro h0; apply hx; rw [hc₂]; linarith
       obtain ⟨h5, e5⟩ := velu2Hom_some_ne h hd h4 hx4
-      obtain ⟨h6, e6⟩ := velu2Hom_some_ne (velu2_root2 (velu2_root2 h)) (velu2_disc_ne _ (velu2_disc_ne h hd).1).1 hR hx
+      obtain ⟨h6, e6⟩ := velu2Hom_some_ne (velu2_root2 (velu2_root2 h)) (velu2_disc_ne (velu2_root2 h) (velu2_disc_ne h hd).1).1 hR hx
       rw [e5, e6]
       obtain ⟨h7, e7⟩ := ptCast_some (velu2_e16 (velu2_root2 h)) h6
       rw [e7]

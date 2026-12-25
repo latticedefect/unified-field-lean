@@ -14,7 +14,7 @@ all-ones word is a codeword, so `v = (−3, 1, …, 1)` (24 odd coordinates, `v 
 * `oddNbr c`: the neighbour; `oddNbr_goodLat`, `oddNbr_plane` (one lattice with `latA (codeG c)` at rank 26).
 * `oddNbr_roots`: its `r(1)` is the filtered list; `192` for `D₁₀E₇²` and `96` for `D₆⁴` (`oddNbr_count_4`, `_6`; in Sage
   the eight codes give `8 A₄` = `528, 336, 336, 240, 192, 144, 96, 48`).
-* **`class_A7A7D5D5`** (class 15, `24 · 8 = 192` roots, from `D₁₀E₇²`) and **`class_A3_8`** (class 20, `24 · 4 = 96`, from
+* **`class_A7A7D5D5`** (`OddClass15.lean`; class 15, `24 · 8 = 192` roots, from `D₁₀E₇²`) and **`class_A3_8`** (class 20, `24 · 4 = 96`, from
   `D₆⁴`), in the form of `RH.PlaneJoins.ten_classes`, with the step to the code class (`nbr24Two 6 15 = 653184`,
   `nbr24Two 13 20 = 160000`).
 
@@ -76,15 +76,14 @@ theorem codeW_masksIn (c : Fin 8) : MasksIn 12 (codeM c) (codeW c) := by
   obtain ⟨p, hp, rfl⟩ := List.mem_map.1 hm
   exact ⟨p.2, codeWC_span c p hp⟩
 
-theorem codeW_norm : ∀ c, ∀ m ∈ codeW c, ∀ s ∈ List.range 16, signVec m s ⬝ᵥ signVec m s = 4 := by decide +kernel
+/-- The dot product as a list sum, for the kernel. -/
+def ldot (x y : Fin 24 → ℤ) : ℤ := ((List.finRange 24).map fun i => x i * y i).sum
+
+theorem dot_eq_ldot (x y : Fin 24 → ℤ) : x ⬝ᵥ y = ldot x y := by
+  rw [dotProduct, Fin.sum_univ_def]
+  rfl
 
 theorem codeW_length : ∀ c, (codeW c).length = (![66, 42, 42, 30, 24, 18, 12, 6] : Fin 8 → ℕ) c := by decide +kernel
-
-theorem codeRoots_nodup_4 : (rootList (codeW 4)).Nodup :=
-  List.Nodup.of_map (fun y : Fin 24 → ℤ => List.ofFn y) (by decide +kernel)
-
-theorem codeRoots_nodup_6 : (rootList (codeW 6)).Nodup :=
-  List.Nodup.of_map (fun y : Fin 24 → ℤ => List.ofFn y) (by decide +kernel)
 
 theorem codeG_doublyEven (c : Fin 8) : ∀ w ∈ rowCode (codeG c), 4 ∣ wt w :=
   fun _ hw => doublyEven_of_rows _ (typeII_codeG c).orth (typeII_codeG c).rows hw
@@ -93,9 +92,10 @@ theorem codeG_wcount4 (c : Fin 8) : wcount (codeG c) 4 = (codeW c).length := by
   rw [codeG, wcount_maskGen, codeG_count, codeW_length]
 
 /-- **The roots of the eight code lattices**, as lists. -/
-theorem codeRoots_eq (c : Fin 8) (hnd : (rootList (codeW c)).Nodup) :
+theorem codeRoots_eq (c : Fin 8)
+    (hn : ∀ m ∈ codeW c, ∀ s ∈ List.range 16, signVec m s ⬝ᵥ signVec m s = 4) (hnd : (rootList (codeW c)).Nodup) :
     {y : Fin 24 → ℤ | y ∈ constrA (codeG c) ∧ y ⬝ᵥ y = 4} = {y | y ∈ rootList (codeW c)} :=
-  constrA_roots_eq (typeII_codeG c).inj (codeG_doublyEven c) _ (rootList_mem (codeW_masksIn c) (codeW_norm c))
+  constrA_roots_eq (typeII_codeG c).inj (codeG_doublyEven c) _ (rootList_mem (codeW_masksIn c) hn)
     hnd (by rw [length_rootList, codeG_wcount4])
 
 /-! ## The step along `(−3, 1, …, 1)` -/
@@ -103,14 +103,19 @@ theorem codeRoots_eq (c : Fin 8) (hnd : (rootList (codeW c)).Nodup) :
 /-- `(−3, 1, …, 1)`. -/
 def vOdd : Fin 24 → ℤ := fun i => if (i : ℕ) = 0 then -3 else 1
 
-theorem vOdd_red : ∀ c : Fin 8, redN 24 vOdd = maskWord 24 (spanMask 12 (codeM c) 4095) := by decide +kernel
+theorem vOdd_span : ∀ c : Fin 8, spanMask 12 (codeM c) 4095 = 2 ^ 24 - 1 := by decide +kernel
+
+theorem vOdd_red (c : Fin 8) : redN 24 vOdd = maskWord 24 (spanMask 12 (codeM c) 4095) := by
+  rw [vOdd_span c]
+  funext i
+  fin_cases i <;> decide +kernel
 
 theorem vOdd_mem (c : Fin 8) : vOdd ∈ constrA (codeG c) := by
   show redN 24 vOdd ∈ rowCode (maskGen 24 (codeM c))
   rw [vOdd_red c, maskWord_spanMask]
   exact LinearMap.mem_range.2 ⟨_, rfl⟩
 
-theorem vOdd_dot : ∃ t : ℤ, vOdd ⬝ᵥ vOdd = 16 * t := ⟨2, by decide +kernel⟩
+theorem vOdd_dot : ∃ t : ℤ, vOdd ⬝ᵥ vOdd = 16 * t := ⟨2, by rw [dot_eq_ldot]; decide +kernel⟩
 
 theorem vOdd_odd : 17 ≤ (Finset.univ.filter fun i => ¬ (2 : ℤ) ∣ vOdd i).card := by decide +kernel
 
@@ -127,30 +132,11 @@ theorem oddNbr_plane (c : Fin 8) :
         plusU (latA (codeG c)) ∧ IsIsomU (halfDot 24) (oddNbr c) (latA (codeG c)) :=
   nbr_plane (goodLatN_latA (typeII_codeG c)) (vOdd_mem c) vOdd_dot vOdd_zero
 
-theorem oddNbr_count_4 :
-    ((rootList (codeW 4)).filter fun y => decide ((4 : ℤ) ∣ y ⬝ᵥ vOdd)).length = 192 := by decide +kernel
-
-theorem oddNbr_count_6 :
-    ((rootList (codeW 6)).filter fun y => decide ((4 : ℤ) ∣ y ⬝ᵥ vOdd)).length = 96 := by decide +kernel
-
 /-- **`r(1)` of the neighbour**, from the filtered list of the code roots. -/
-theorem oddNbr_roots (c : Fin 8) (hnd : (rootList (codeW c)).Nodup) :
+theorem oddNbr_roots (c : Fin 8)
+    (hn : ∀ m ∈ codeW c, ∀ s ∈ List.range 16, signVec m s ⬝ᵥ signVec m s = 4) (hnd : (rootList (codeW c)).Nodup) :
     rL (oddNbr c) 1 = ((rootList (codeW c)).filter fun y => decide ((4 : ℤ) ∣ y ⬝ᵥ vOdd)).length := by
-  rw [oddNbr, nbr_roots (vOdd_mem c) vOdd_dot vOdd_odd _ hnd (codeRoots_eq c hnd)]
-
-/-- **Class 15, `A₇² D₅²`**: `192` roots, the neighbour of `D₁₀E₇²` (`codeG 4`). -/
-theorem class_A7A7D5D5 :
-    ∃ L : AddSubgroup (Fin 24 → ℚ), IsIntegral (halfDot 24) L ∧ IsEven (halfDot 24) L ∧
-      rL L 1 = 24 * (RH.Rank24Ladder.niemeier.get 15).coxeter ∧
-      ∀ m < 12, RH.ShtukaThree.theta24 15 m = rL L m :=
-  ⟨oddNbr 4, matches_of_roots (oddNbr_goodLat 4) 15 (by rw [oddNbr_roots 4 codeRoots_nodup_4, oddNbr_count_4]; decide)⟩
-
-/-- **Class 20, `A₃⁸`**: `96` roots, the neighbour of `D₆⁴` (`codeG 6`). -/
-theorem class_A3_8 :
-    ∃ L : AddSubgroup (Fin 24 → ℚ), IsIntegral (halfDot 24) L ∧ IsEven (halfDot 24) L ∧
-      rL L 1 = 24 * (RH.Rank24Ladder.niemeier.get 20).coxeter ∧
-      ∀ m < 12, RH.ShtukaThree.theta24 20 m = rL L m :=
-  ⟨oddNbr 6, matches_of_roots (oddNbr_goodLat 6) 20 (by rw [oddNbr_roots 6 codeRoots_nodup_6, oddNbr_count_6]; decide)⟩
+  rw [oddNbr, nbr_roots (vOdd_mem c) vOdd_dot vOdd_odd _ hnd (codeRoots_eq c hn hnd)]
 
 /-- The two steps are entries of the table: `nbr24Two 6 15 = 653184`, `nbr24Two 13 20 = 160000`. -/
 theorem oddNbr_table : RH.ShtukaThree.nbr24Two 6 15 = 653184 ∧ RH.ShtukaThree.nbr24Two 13 20 = 160000 := by
@@ -159,16 +145,10 @@ theorem oddNbr_table : RH.ShtukaThree.nbr24Two 6 15 = 653184 ∧ RH.ShtukaThree.
 end RH.NiemeierClasses
 
 #print axioms RH.NiemeierClasses.codeWC_span
-#print axioms RH.NiemeierClasses.codeW_norm
-#print axioms RH.NiemeierClasses.codeRoots_nodup_4
-#print axioms RH.NiemeierClasses.codeRoots_nodup_6
+#print axioms RH.NiemeierClasses.dot_eq_ldot
 #print axioms RH.NiemeierClasses.codeRoots_eq
 #print axioms RH.NiemeierClasses.vOdd_mem
 #print axioms RH.NiemeierClasses.oddNbr_goodLat
 #print axioms RH.NiemeierClasses.oddNbr_plane
-#print axioms RH.NiemeierClasses.oddNbr_count_4
-#print axioms RH.NiemeierClasses.oddNbr_count_6
 #print axioms RH.NiemeierClasses.oddNbr_roots
-#print axioms RH.NiemeierClasses.class_A7A7D5D5
-#print axioms RH.NiemeierClasses.class_A3_8
 #print axioms RH.NiemeierClasses.oddNbr_table

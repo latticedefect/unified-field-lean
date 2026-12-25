@@ -107,9 +107,78 @@ theorem roots_eq_of_root (hA : GoodLatN A) {r : V24} (hr : r ∈ rootsOf24 A) :
   push_cast at hd
   linarith
 
+/-- **The number of roots is `24 h`**: if `A` has a root, `24 ∣ N`. The `M_r` roots with `(s · r)² = 4` split into
+`s · r = 2` and `s · r = −2` (negation), and `s ↦ r − s` pairs off those with `s · r = 2` (a fixed point `2s = r` would
+have `s · r = 8`); so `M_r = 4 t` and `N = 24 (t + 2)`. -/
+theorem roots_24_dvd (hA : GoodLatN A) {r : V24} (hr : r ∈ rootsOf24 A) : 24 ∣ rL A 1 := by
+  classical
+  obtain ⟨hfin, hN⟩ := roots_eq_of_root hA hr
+  have hmem : ∀ s, s ∈ hfin.toFinset ↔ s ∈ rootsOf24 A := fun s => Set.Finite.mem_toFinset hfin
+  have hneg : ∀ s ∈ rootsOf24 A, -s ∈ rootsOf24 A := fun s hs =>
+    ⟨A.neg_mem hs.1, by rw [neg_dotProduct_neg]; exact hs.2⟩
+  set P := hfin.toFinset.filter fun s => s ⬝ᵥ r = 2 with hP
+  set Q := hfin.toFinset.filter fun s => s ⬝ᵥ r = -2 with hQ
+  have hsplit : hfin.toFinset.filter (fun s => (s ⬝ᵥ r) ^ 2 = 4) = P ∪ Q := by
+    ext s
+    simp only [Finset.mem_filter, Finset.mem_union, hP, hQ]
+    constructor
+    · rintro ⟨hs, h⟩
+      have : (s ⬝ᵥ r - 2) * (s ⬝ᵥ r + 2) = 0 := by linear_combination h
+      rcases mul_eq_zero.1 this with h1 | h1
+      · exact Or.inl ⟨hs, by linarith⟩
+      · exact Or.inr ⟨hs, by linarith⟩
+    · rintro (⟨hs, h⟩ | ⟨hs, h⟩) <;> exact ⟨hs, by rw [h]; norm_num⟩
+  have hdisj : Disjoint P Q := by
+    rw [Finset.disjoint_left]
+    intro s h1 h2
+    simp only [Finset.mem_filter, hP, hQ] at h1 h2
+    linarith [h1.2, h2.2]
+  have hPQ : Q.card = P.card := by
+    refine Finset.card_bij (fun s _ => -s) ?_ (fun a _ b _ h => neg_injective h) ?_
+    · intro s hs
+      simp only [Finset.mem_filter, hP, hQ] at hs ⊢
+      exact ⟨(hmem _).2 (hneg s ((hmem s).1 hs.1)), by rw [neg_dotProduct, hs.2]; norm_num⟩
+    · intro s hs
+      refine ⟨-s, ?_, neg_neg s⟩
+      simp only [Finset.mem_filter, hP, hQ] at hs ⊢
+      exact ⟨(hmem _).2 (hneg s ((hmem s).1 hs.1)), by rw [neg_dotProduct, hs.2]⟩
+  have hPeven : Even P.card := by
+    have h0 : ∑ s ∈ P, (1 : ZMod 2) = 0 := by
+      refine Finset.sum_involution (fun s _ => r - s) (fun s _ => by decide) ?_ ?_ ?_
+      · intro s hs _ heq
+        simp only [Finset.mem_filter, hP] at hs
+        have h2 : r = (2 : ℚ) • s := by
+          rw [two_smul]
+          nth_rewrite 1 [← heq]
+          abel
+        have h3 := hs.2
+        rw [h2, dotProduct_smul, ((hmem s).1 hs.1).2] at h3
+        norm_num at h3
+      · intro s hs
+        simp only [Finset.mem_filter, hP] at hs ⊢
+        have hs' := (hmem s).1 hs.1
+        refine ⟨(hmem _).2 ⟨A.sub_mem hr.1 hs'.1, ?_⟩, ?_⟩
+        · simp only [sub_dotProduct, dotProduct_sub, hr.2, hs'.2, dotProduct_comm r s, hs.2]
+          norm_num
+        · rw [sub_dotProduct, hr.2, hs.2]
+          norm_num
+      · intro s _
+        simp
+    rw [Finset.sum_const, nsmul_eq_mul, mul_one] at h0
+    exact ZMod.natCast_eq_zero_iff_even.1 h0
+  rw [hsplit, Finset.card_union_of_disjoint hdisj, hPQ] at hN
+  obtain ⟨t, ht⟩ := hPeven
+  refine ⟨t + 2, ?_⟩
+  have : (rL A 1 : ℚ) = ((24 * (t + 2) : ℕ) : ℚ) := by
+    rw [hN, ht]
+    push_cast
+    ring
+  exact_mod_cast this
+
 end RH.NiemeierClasses
 
 #print axioms RH.NiemeierClasses.dot_sq_le
 #print axioms RH.NiemeierClasses.eq_of_dot_four
 #print axioms RH.NiemeierClasses.dot_sq_cases
 #print axioms RH.NiemeierClasses.roots_eq_of_root
+#print axioms RH.NiemeierClasses.roots_24_dvd

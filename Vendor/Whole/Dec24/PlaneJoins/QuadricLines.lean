@@ -226,10 +226,10 @@ section OddChar
 variable {F : Type} [Field F] [Fintype F] [DecidableEq F]
 
 /-- `ν(0) = q − 1`, `ν(c) = −1` for `c ≠ 0`. -/
-def nu (c : F) : ℤ := if c = 0 then (Fintype.card F : ℤ) - 1 else -1
+def nuQ (c : F) : ℤ := if c = 0 then (Fintype.card F : ℤ) - 1 else -1
 
-theorem nu_eq (c : F) : nu c = (Fintype.card F : ℤ) * (if c = 0 then 1 else 0) - 1 := by
-  unfold nu
+theorem nuQ_eq (c : F) : nuQ c = (Fintype.card F : ℤ) * (if c = 0 then 1 else 0) - 1 := by
+  unfold nuQ
   split_ifs <;> ring
 
 variable (hF : ringChar F ≠ 2)
@@ -261,7 +261,7 @@ theorem sum_char_affine {u : F} (hu : u ≠ 0) (t : F) : ∑ s : F, quadraticCha
   exact quadraticChar_sum_zero hF
 
 /-- **The Jacobsthal sum**: `Σ_s χ(s (d − s)) = χ(−1) ν(d)`. -/
-theorem jacobsthal (d : F) : ∑ s : F, quadraticChar F (s * (d - s)) = quadraticChar F (-1) * nu d := by
+theorem jacobsthal (d : F) : ∑ s : F, quadraticChar F (s * (d - s)) = quadraticChar F (-1) * nuQ d := by
   by_cases hd : d = 0
   · subst hd
     have h : ∀ s : F, quadraticChar F (s * (0 - s)) =
@@ -272,7 +272,7 @@ theorem jacobsthal (d : F) : ∑ s : F, quadraticChar F (s * (d - s)) = quadrati
       · rw [if_neg hs, sub_zero, show s * (0 - s) = -1 * s ^ 2 by ring, map_mul, quadraticChar_sq_one' hs,
           mul_one]
     rw [Finset.sum_congr rfl fun s _ => h s, Finset.sum_sub_distrib, Finset.sum_const, Finset.sum_ite_eq',
-      if_pos (Finset.mem_univ _), Finset.card_univ, nu, if_pos rfl, nsmul_eq_mul]
+      if_pos (Finset.mem_univ _), Finset.card_univ, nuQ, if_pos rfl, nsmul_eq_mul]
     ring
   · have h : ∀ s : F, quadraticChar F (s * (d - s)) = if s = 0 then 0 else quadraticChar F (d * s⁻¹ - 1) := by
       intro s
@@ -293,7 +293,7 @@ theorem jacobsthal (d : F) : ∑ s : F, quadraticChar F (s * (d - s)) = quadrati
         (fun t => if t = 0 then 0 else quadraticChar F (t - 1)) fun s => by
           simp only [mul_eq_zero, hd, inv_eq_zero, false_or],
       Finset.sum_congr rfl fun t _ => h2 t, Finset.sum_sub_distrib, sum_char_affine hF one_ne_zero,
-      Finset.sum_ite_eq', if_pos (Finset.mem_univ _), nu, if_neg hd]
+      Finset.sum_ite_eq', if_pos (Finset.mem_univ _), nuQ, if_neg hd]
     ring
 
 /-- `Σ_y g(a y²) = Σ_s (1 + χ(a s)) g(s)`. -/
@@ -309,7 +309,7 @@ theorem sum_sq_comp {a : F} (ha : a ≠ 0) (g : F → ℤ) :
 /-- **The binary count**: `#{(y, z) : a y² + b z² = d} = q + χ(−ab) ν(d)`. -/
 theorem binCount {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) (d : F) :
     (∑ y : F, ∑ z : F, if a * y ^ 2 + b * z ^ 2 = d then (1 : ℤ) else 0) =
-      (Fintype.card F : ℤ) + quadraticChar F (-(a * b)) * nu d := by
+      (Fintype.card F : ℤ) + quadraticChar F (-(a * b)) * nuQ d := by
   have h1 : ∀ y : F, (∑ z : F, if a * y ^ 2 + b * z ^ 2 = d then (1 : ℤ) else 0) =
       1 + quadraticChar F (b * (d - a * y ^ 2)) := by
     intro y
@@ -344,14 +344,14 @@ def diagCount {n : ℕ} (w : Fin n → F) (c : F) : ℤ := ∑ y : Fin n → F, 
 /-- **The diagonal count in even rank**: `q · #{Σ wᵢ yᵢ² = c} = q^{2k} + ν(c) q^k χ((−1)^k Π wᵢ)`. -/
 theorem diagCount_mul (k : ℕ) {n : ℕ} (hn : n = 2 * k) (w : Fin n → F) (hw : ∀ i, w i ≠ 0) (c : F) :
     (Fintype.card F : ℤ) * diagCount w c =
-      (Fintype.card F : ℤ) ^ (2 * k) + nu c * (Fintype.card F : ℤ) ^ k *
+      (Fintype.card F : ℤ) ^ (2 * k) + nuQ c * (Fintype.card F : ℤ) ^ k *
         quadraticChar F ((-1) ^ k * ∏ i, w i) := by
   induction k generalizing n with
   | zero =>
     subst hn
     simp only [diagCount, Finset.univ_eq_empty, Finset.sum_empty, Finset.prod_empty, pow_zero, mul_one,
       map_one, Fintype.sum_unique]
-    unfold nu
+    unfold nuQ
     by_cases hc : c = 0
     · simp [hc]
     · simp [hc, Ne.symm hc]
@@ -368,7 +368,7 @@ theorem diagCount_mul (k : ℕ) {n : ℕ} (hn : n = 2 * k) (w : Fin n → F) (hw
       simp only [Fin.cons_zero, Fin.cons_succ, w']
       ring
     have hstep : diagCount w c = ∑ y' : Fin (2 * k) → F, (q + quadraticChar F (-(w 0 * w (Fin.succ 0))) *
-        nu (c - ∑ i, w' i * y' i ^ 2)) := by
+        nuQ (c - ∑ i, w' i * y' i ^ 2)) := by
       rw [diagCount, sum_fun_two]
       simp_rw [hsum]
       rw [Finset.sum_congr rfl fun a _ => Finset.sum_comm, Finset.sum_comm]
@@ -378,14 +378,14 @@ theorem diagCount_mul (k : ℕ) {n : ℕ} (hn : n = 2 * k) (w : Fin n → F) (hw
       by_cases h : w 0 * a ^ 2 + w (Fin.succ 0) * b ^ 2 + ∑ i, w' i * y' i ^ 2 = c
       · rw [if_pos h, if_pos (by rw [← h]; ring)]
       · rw [if_neg h, if_neg fun h' => h (by rw [h']; ring)]
-    have hnu : ∑ y' : Fin (2 * k) → F, nu (c - ∑ i, w' i * y' i ^ 2) = q * diagCount w' c - q ^ (2 * k) := by
+    have hnu : ∑ y' : Fin (2 * k) → F, nuQ (c - ∑ i, w' i * y' i ^ 2) = q * diagCount w' c - q ^ (2 * k) := by
       have hc : ∀ y' : Fin (2 * k) → F, (if c - ∑ i, w' i * y' i ^ 2 = 0 then (1 : ℤ) else 0) =
           if ∑ i, w' i * y' i ^ 2 = c then 1 else 0 := by
         intro y'
         by_cases h : ∑ i, w' i * y' i ^ 2 = c
         · rw [if_pos h, if_pos (sub_eq_zero.2 h.symm)]
         · rw [if_neg h, if_neg fun h' => h (sub_eq_zero.1 h').symm]
-      simp_rw [nu_eq]
+      simp_rw [nuQ_eq]
       rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_congr rfl fun y' _ => hc y', Finset.sum_const,
         Finset.card_univ, Fintype.card_fun, Fintype.card_fin, diagCount]
       push_cast
@@ -407,7 +407,7 @@ theorem diagCount_mul (k : ℕ) {n : ℕ} (hn : n = 2 * k) (w : Fin n → F) (hw
 theorem quadric_count (k : ℕ) {n : ℕ} (hn : n = 2 * k) (G : Matrix (Fin n) (Fin n) F) (hG : Gᵀ = G)
     (hdet : G.det ≠ 0) (c : F) :
     (Fintype.card F : ℤ) * (∑ x : Fin n → F, if x ⬝ᵥ (G *ᵥ x) = c then (1 : ℤ) else 0) =
-      (Fintype.card F : ℤ) ^ (2 * k) + nu c * (Fintype.card F : ℤ) ^ k *
+      (Fintype.card F : ℤ) ^ (2 * k) + nuQ c * (Fintype.card F : ℤ) ^ k *
         quadraticChar F ((-1) ^ k * G.det) := by
   letI : Invertible (2 : F) := invertibleOfNonzero (Ring.two_ne_zero hF)
   set B := Matrix.toBilin' G with hBdef
@@ -468,7 +468,7 @@ theorem split_count (k : ℕ) {n : ℕ} (hn : n = 2 * (k + 1)) (G : Matrix (Fin 
     ((((univ : Finset (Fin n → F)).filter fun x => x ⬝ᵥ (G *ᵥ x) = 0).card : ℕ) : ℤ) - 1 =
       ((Fintype.card F : ℤ) ^ (k + 1) - 1) * ((Fintype.card F : ℤ) ^ k + 1) := by
   have h := quadric_count hF (k + 1) hn G hG hdet 0
-  rw [Finset.sum_boole, hsq, nu, if_pos rfl] at h
+  rw [Finset.sum_boole, hsq, nuQ, if_pos rfl] at h
   have hq : (Fintype.card F : ℤ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   refine mul_left_cancel₀ hq ?_
   linear_combination h
@@ -479,7 +479,7 @@ theorem nonsplit_count (k : ℕ) {n : ℕ} (hn : n = 2 * (k + 1)) (G : Matrix (F
     ((((univ : Finset (Fin n → F)).filter fun x => x ⬝ᵥ (G *ᵥ x) = 0).card : ℕ) : ℤ) - 1 =
       ((Fintype.card F : ℤ) ^ (k + 1) + 1) * ((Fintype.card F : ℤ) ^ k - 1) := by
   have h := quadric_count hF (k + 1) hn G hG hdet 0
-  rw [Finset.sum_boole, hsq, nu, if_pos rfl] at h
+  rw [Finset.sum_boole, hsq, nuQ, if_pos rfl] at h
   have hq : (Fintype.card F : ℤ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   refine mul_left_cancel₀ hq ?_
   linear_combination h

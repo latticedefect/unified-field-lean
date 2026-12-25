@@ -31,7 +31,7 @@ even unimodular lattice of every rank is one (its Gram matrix in any basis), at 
 * **The neighbours are even unimodular** (`lat_unimodular`, `nbrG_unimodular`): `ℤⁿ` is its own dual for `B` when
   `det G = 1`, and so is every neighbour `nbrG v`; with `kneser_of_line` each member of `NbSet` is an even unimodular
   lattice `L'` with `[L : L ∩ L'] = [L' : L ∩ L'] = p`.
-* **Joins** (`det_cartanE8`, `e8_count`, `rank4_lines`, `photonCount_boosts`, `nbSet_boosts`): the `E8` Cartan matrix
+* **Joins** (`det_cartanE8`, `e8_nbSet_card`, `rank4_lines`, `photonCount_sum_cosh`, `nbSet_boosts`): the `E8` Cartan matrix
   `RH.Connect.Octavians.cartanE8` (`det = 1` from `RH.OctavianLift.cartan_mul_inv` and `rootMat_mul_transpose`):
   `e8Neighbours p` neighbours at every odd prime (`RH.HurwitzShtuka.e8Neighbours_eq`); in every rank `2(k + 1)`,
   `photonCount = p^k Σ_{j ≤ k} 2 cosh (j log p)` (`RH.PlaneJoins.count_boosts` is `k = 7, 11, 15`), so the neighbours of
@@ -627,7 +627,7 @@ theorem det_cartanE8 : RH.Connect.Octavians.cartanE8.det = 1 := by
 theorem det_e8Gram : e8Gram.G.det = 1 := det_cartanE8
 
 /-- **`E8` at every odd prime: `e8Neighbours p` neighbours**, from the Gram matrix, with no code and no hypothesis. -/
-theorem e8_count (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) :
+theorem e8_nbSet_card (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) :
     Nat.card (NbSet e8Gram p) = RH.GluedGenus.e8Neighbours p := by
   rw [RH.HurwitzShtuka.e8Neighbours_eq]
   exact card_nbSet_odd e8Gram p det_e8Gram hp2 3 ⟨2, rfl⟩ rfl
@@ -659,7 +659,7 @@ theorem rank4_lines (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (E : EvenGram 4)
 
 /-- **`photonCount (2(k + 1)) p = p^k Σ_{j ≤ k} 2 cosh (j log p)`, at every rank**: the sum of the traces of the boosts by
 `j log p` (the tree's `count_boosts` at ranks 16, 24, 32 and `e8_count` at rank 8 are `k = 7, 11, 15, 3`). -/
-theorem photonCount_boosts (p k : ℕ) (hp : 0 < p) :
+theorem photonCount_sum_cosh (p k : ℕ) (hp : 0 < p) :
     (photonCount (2 * (k + 1)) p : ℝ) = (p : ℝ) ^ k * ∑ j ∈ Finset.range (k + 1), 2 * Real.cosh (j * Real.log p) := by
   have hp' : (0 : ℝ) < p := by exact_mod_cast hp
   have e : ∀ j ∈ Finset.range (k + 1), (p : ℝ) ^ k * (2 * Real.cosh (j * Real.log p)) =
@@ -686,7 +686,7 @@ theorem photonCount_boosts (p k : ℕ) (hp : 0 < p) :
 theorem nbSet_boosts {n : ℕ} (E : EvenGram n) (hdet : E.G.det = 1) (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) (k : ℕ)
     (hk : Even (k + 1)) (hn : n = 2 * (k + 1)) :
     (Nat.card (NbSet E p) : ℝ) = (p : ℝ) ^ k * ∑ j ∈ Finset.range (k + 1), 2 * Real.cosh (j * Real.log p) := by
-  rw [card_nbSet_odd E p hdet hp2 k hk hn, photonCount_boosts p k (Fact.out : p.Prime).pos]
+  rw [card_nbSet_odd E p hdet hp2 k hk hn, photonCount_sum_cosh p k (Fact.out : p.Prime).pos]
 
 end Joins
 
@@ -817,11 +817,10 @@ theorem nbrG_unimodular {v : Fin n → ℤ} (hv : IsAdm E p v) {x : Fin n → �
     obtain ⟨t, ht⟩ := hv.2
     have hvv : v ⬝ᵥ (E.G *ᵥ v) = 2 * ((p : ℤ) ^ 2 * t) := by rw [← two_qz, ht]
     rw [hab, add_dotProduct, smul_dotProduct, smul_dotProduct, hvv, smul_eq_mul, smul_eq_mul] at hav
-    have h1 : (p : ℤ) * ((p : ℤ) * (b ⬝ᵥ (E.G *ᵥ v))) = (p : ℤ) * ((p : ℤ) * (z - 2 * j * t)) := by
+    have h1 : (p : ℤ) * (b ⬝ᵥ (E.G *ᵥ v)) = (p : ℤ) * ((p : ℤ) * (z - 2 * j * t)) := by
       linear_combination hav
-    have h2 := mul_left_cancel₀ (by exact_mod_cast (Fact.out : p.Prime).ne_zero : (p : ℤ) ≠ 0) h1
     obtain ⟨r, hr⟩ : (p : ℤ) ∣ b ⬝ᵥ (E.G *ᵥ v) :=
-      ⟨z - 2 * j * t, mul_left_cancel₀ (by exact_mod_cast (Fact.out : p.Prime).ne_zero : (p : ℤ) ≠ 0) h2⟩
+      ⟨z - 2 * j * t, mul_left_cancel₀ (by exact_mod_cast (Fact.out : p.Prime).ne_zero : (p : ℤ) ≠ 0) h1⟩
     exact ⟨r, by rw [bf_cast, hr]; push_cast; ring⟩
   have hx' : x = castVec n b + j • ((p : ℚ)⁻¹ • castVec n v) := by
     rw [hxa, hab, map_add, map_zsmul, map_zsmul, smul_add, smul_comm, ← Int.cast_smul_eq_zsmul ℚ (p : ℤ),
@@ -871,9 +870,9 @@ end RH.PlaneJoins
 #print axioms RH.PlaneJoins.e8Gram
 #print axioms RH.PlaneJoins.det_cartanE8
 #print axioms RH.PlaneJoins.det_e8Gram
-#print axioms RH.PlaneJoins.e8_count
+#print axioms RH.PlaneJoins.e8_nbSet_card
 #print axioms RH.PlaneJoins.rank4_lines
-#print axioms RH.PlaneJoins.photonCount_boosts
+#print axioms RH.PlaneJoins.photonCount_sum_cosh
 #print axioms RH.PlaneJoins.nbSet_boosts
 #print axioms RH.PlaneJoins.prop_of_ker_le
 #print axioms RH.PlaneJoins.lat_unimodular
