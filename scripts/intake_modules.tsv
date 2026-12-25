@@ -1241,6 +1241,7 @@ Vendor.Whole.Dec24.PackingJoins.LeechOptimal	Vendor/Whole/Dec24/PackingJoins/Lee
 Vendor.Whole.Dec24.PackingJoins.NiemeierOptimal	Vendor/Whole/Dec24/PackingJoins/NiemeierOptimal.lean		.			
 Vendor.Whole.Dec24.PackingJoins.NiemeierKissing	Vendor/Whole/Dec24/PackingJoins/NiemeierKissing.lean		.			
 Vendor.Whole.Dec24.PackingJoins.NiemeierTheta	Vendor/Whole/Dec24/PackingJoins/NiemeierTheta.lean		.			
+Vendor.Whole.Dec24.PackingJoins.NiemeierGlue	Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean		.			
 Vendor.Whole.Dec24.OggTheorem.OggCount	Vendor/Whole/Dec24/OggTheorem/OggCount.lean		.			
 Vendor.Whole.Dec24.OggTheorem.OggMonster	Vendor/Whole/Dec24/OggTheorem/OggMonster.lean		.			
 Vendor.Whole.Dec24.OggTheorem.ClassNumberBound	Vendor/Whole/Dec24/OggTheorem/ClassNumberBound.lean		.			
