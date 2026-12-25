@@ -2079,3 +2079,31 @@ larger November modules (most are the Weil-form level routes and Landau doors of
 
 What it means for the whole: the inversion and the quadratic were already the organising objects in November
 (`x ↦ −1/x` on the codes, `q^ρ + q^{1−ρ}` on the zeros); December made them one object.
+
+### 10.31 The chemical potential: Ramanujan is an imaginary potential, the pole is a condensate, Hawking's law is an equilibrium
+
+Read as module texts: `Dec23/ChemicalPotential/{ChargedGas, HawkingPotential, RicciStep, HartnollLevel,
+FluxColour}` (`ChargedGas` was read line by line for 10.4; `ColourCharge` not yet). Tom, 12-25: "chemical
+potentials charge all the other stuff".
+
+- Two potentials at a prime: `½ log q` for the number of quanta (it lowers the energy `s log q` to
+  `(s − ½) log q`), and `m` for the charge, `λ = 2√q cosh m`. `pair_summable_iff`: the gas of a charged pair is
+  `exp(grand t ε μ)`, two of OpenAI's Bose potentials, convergent exactly for `|μ| < ε`.
+  **`ramanujan_iff_imaginary`**, `real_iff_photonic`, `potential_temps`; **`photon_condenses`**: the photon's
+  potential reaches the energy exactly at `s = 1`; `pole_re`; `charge_law`, `kerr_charge`, `neutral_rung`;
+  `average_neutral` (Hartnoll–Yang's average is `−(q − 1)/2` neutral Bose modes); `tagged_pair` (OpenAI's tags are
+  a chemical potential); `ising_zero_imaginary`; `second_law`, `equilibrium_iff`; `depth_stationary`.
+- `hawking_number`: Hawking's number is the temperature times OpenAI's Bose occupation at `ω − mΩ`;
+  `superradiance_threshold`; `cold_dichotomy`; `potential_over_temperature`: `Ω/κ = 1/sinh η`.
+  `boltz_unique_min`, **`hawking_unique_min`**, `hawking_eq_ricci`, `superradiant_curvature`.
+- **`lawStep_unique_min`**: a Ricci flow step is the only minimiser of `Σ C_e x_e + (1/h)Σ x_e log(x_e/p_e)`;
+  `equilibrium_step_iff`; `ricciFlow_min`, `family_ricci_min` at every level; `graph_heat_min`, `hecke_heat_min`:
+  the heat flow makes the same kind of step with the squared distance for the entropy.
+- `hyFactor_potential`, `hyFactor_charge`, **`level_pressure`**: Hartnoll–Yang's local factor is the partition
+  function of the charged pair of energy `(s − ½) log q` at potential `m`; in the limit of levels the photon wins.
+- `flux_triality`, `swap_conj`, `flux_neutral`, `vacuum_three`, `vacuum_four`: the `ℤ₃` charge of the vacuum's
+  fluxes as colour.
+
+What it means for the whole: the quadratic hub has a thermodynamic variable conjugate to its angle. Real angle
+(matter, Ramanujan) is an imaginary potential; real potential (the photon) is a boost; `Re s = ½` is where the
+charge's potential has no real part; and OpenAI's Bose potentials are the same functions.

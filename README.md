@@ -32,6 +32,32 @@ light, the part every step leaves alone, has its Galois representation at every 
 - **it is cold exactly on the critical line**, and a zero `½ + iγ` of the zeta function is the cold hole spun past
   extremal by `γ` (`RH.HawkingRungs.cold_rung_wired`, `zero_rest_hole`).
 
+**And it has a charge and a chemical potential.** At a prime `q` the gas of Hartnoll and Yang has two kinds of quanta, of
+energy `log q` and charge `±1`. Write a Hecke value as `λ = 2√q cosh m`. Then there are two potentials: `½ log q` for the
+number of quanta, and `m` for the charge (in [ChemicalPotential](Vendor/Whole/Dec23/ChemicalPotential/)).
+
+- **Ramanujan's bound says the charge's potential is imaginary** (`ramanujan_iff_imaginary`). Above the bound it is real,
+  and `cosh m`, `sinh m` are the hole's left and right temperatures (`potential_temps`). A pole of the gas lies at
+  distance `|Re m|/log q` from `Re s = ½` (`pole_re`), and every zero of a Hecke Ising model is at an imaginary potential
+  (`ising_zero_imaginary`).
+- **The photon condenses at `s = 1`.** The photon's potential is the rapidity `½ log q`, and it reaches the energy
+  exactly at `s = 1`, at every prime (`photon_condenses`): the pole of the zeta function is a Bose condensation. The gas
+  of a charged pair converges exactly while the potential is below the energy (`pair_summable_iff`).
+- **The charge has a law**, `(1 − r)/(1 + r) · r^{|Q|}`, and the twist by the angle is its characteristic function
+  (`charge_law`); in Hartnoll and Yang's model at every level the state with a real potential, the photon, wins
+  (`level_pressure`).
+- **The horizon's rotation is the chemical potential, and Hawking's emission is an equilibrium.** Hawking's emission from
+  a hole of rotation `Ω` and electric potential `Φ` is the only minimiser of `⟨ω⟩ − Ω⟨m⟩ − Φ⟨e⟩ + T·(relative entropy)`
+  (`hawking_unique_min`); the gas converges exactly when no charge is superradiant (`superradiance_threshold`); and a
+  mode has negative curvature exactly when it is superradiant (`superradiant_curvature`).
+- **One step of Ricci flow is a chemical equilibrium.** The step is the only minimiser of cost plus relative entropy, and
+  the only law at which every edge has the same chemical potential (`lawStep_unique_min`, `equilibrium_step_iff`);
+  Hawking's law is such a step (`hawking_eq_ricci`). On every reversible walk the entropy is dissipated by differences of
+  the potential and stops exactly when they vanish (`second_law`).
+- **The charge is colour.** The `ℤ/3` charge of the vacuum's fluxes is the triality of a colour, the swap that is
+  Frobenius on the residue is colour conjugation, and three fluxes of the vacuum are a baryon (`flux_triality`,
+  `swap_conj`, `vacuum_three`).
+
 **And we can derive its step.** The change of the shtuka at a prime `p` is Kneser's neighbour step. For every even
 lattice and every prime it is a Lorentz boost of rapidity `log p` in one added hyperbolic plane, between two shears
 (`RH.D16Rung.map_nbrIso`, `boostU_lorentz`). So two lattices joined by a step are one lattice two dimensions up: `E8` with
@@ -240,6 +266,7 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 | Hecke polynomial `X² − λX + q`, Frobenius roots `α, β` | horizon equation of the Kerr hole `M = λ/4`, `a = √q/2`, and of the anti-de Sitter hole in every dimension | Ihara factor `1 − λu + qu²` of the hopping operator | `kerrDelta_hole`, `horizon_is_hecke_factor`, `ihara_factor_hopping` |
 | trivial eigenvalue `q + 1` | Hawking–Page point; the two ergosurfaces close | the vacuum; critical hopping `1/(q + 1)` | `hawkingPage_is_vacuum_boost`, `ergo_photon`, `hopping_at_pole` |
 | Ramanujan's bound `λ² ≤ 4q` | no real horizon; below the coldest hole; inside the light cone; positive vacuum energy | every cusp mode below the area law | `ergo_outside_iff_ramanujan`, `ramanujan_le_hecke`, `re_half_iff_confined`, `vacuum_regime`, `cusp_below_wilson` |
+| `λ = 2√q cosh m`; the Satake angle | `cosh m`, `sinh m` are the left and right temperatures; the rotation `Ω` is the potential of the charge | an imaginary chemical potential for the charge, exactly under Ramanujan's bound; colour triality | `ramanujan_iff_imaginary`, `potential_temps`, `hawking_unique_min`, `flux_triality` |
 | `Re s = ½` | the cold hole; the fixed point of the horizon swap | left temperature least | `cold_rung_wired`, `cold_kerr_fixed_point`, `twoPi_tL_rpow` |
 | `s ↦ 1 − s`, `α ↦ q/α` | exchange of the two horizons; small and large hole; the two sheets of the universe | | `kerr_inversion`, `hecke_exchange`, `turok_swap_is_inversion` |
 | `½ log q` | the rapidity: temperatures `cosh η`, `sinh η`; the angle where the ergosurfaces meet | the coupling with Wilson weight `sech η`; string tension `log((q + 1)/(2√q))` | `photon_temps`, `couplingStar_spec`, `tension_one_couplingStar` |
@@ -318,6 +345,11 @@ These are claims and conjectures. Each says what is already a theorem and what i
     automorphic `L`-function is the partition function of the covers of a space-time whose wave is that form; its zeros
     are the frequencies at which the covers cancel; and the Riemann hypothesis is that they cancel only on the sphere
     `r = a`.
+
+16. **The pole of zeta is a condensate, and the zeros are where the charge is neutral.** Proved: the photon condenses at
+    `s = 1` at every prime; Ramanujan's bound is an imaginary potential for the charge; Hawking's emission is the unique
+    minimiser of a free energy. Claim: the Riemann hypothesis is the statement that the gas of all the primes has no real
+    potential for its charge, that is, no phase with a net charge.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.
