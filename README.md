@@ -24,7 +24,10 @@ light, the part every step leaves alone, has its Galois representation at every 
   dimension (`RH.HorizonFreeEnergy.hasDerivAt_offShell`, `RH.HorizonHecke.horizon_is_hecke_factor`);
 - the second law is an identity on its Hecke step, and its gap is a lower bound on entropy production
   (`YangMills.Walk.hasDerivAt_R`, `loss_log_le_dissipation`);
-- its balance of degree at infinity is a covolume: the product formula (`degChangeInf_eq_log_covolume`);
+- the total curvature of its ergosurface is its ratio of temperatures, `4π T_R/T_L`, and the horizon detector of the
+  Kerr geometry vanishes exactly on Hecke's polynomial (`ergoCurvature_temps`, `detectH_hole_eq_zero_iff`);
+- its balance of degree at infinity is a covolume: the product formula (`degChangeInf_eq_log_covolume`), and the
+  Čerednik–Drinfeld shift is balanced exactly at the half twist `q^{−1/2}` (`cdMod_balancedInf_iff`);
 - Siegel's mass formula divides its gaps: 691 at rank 16 (`RH.ShtukaMassLaw.mass_dvd_cuspDet`);
 - **it is cold exactly on the critical line**, and a zero `½ + iγ` of the zeta function is the cold hole spun past
   extremal by `γ` (`RH.HawkingRungs.cold_rung_wired`, `zero_rest_hole`).
@@ -56,6 +59,12 @@ What that one boost is, each a theorem in [PlaneJoins](Vendor/Whole/Dec24/PlaneJ
 - **It is the M-theory vacuum's balance.** The lattice `E8 ⊕ U` of the step is the lattice of walls of the
   eleven-dimensional billiard, and the two shears of a step are the balance of curvature against flux in the de Sitter
   vacuum (`e8_walls`, `balance_shear`).
+- **It is the rapidity between neighbouring slices of space.** On the plane of the step the slices of constant curvature
+  `k` are hyperbolas, and the step slides each along itself by a length `ℓ` with `kℓ = log p`: the rapidity between the
+  normals at the two ends is the curvature times the length, with no hypothesis (`glue_slides`, `glue_rule`). The
+  Friedmann equation with that velocity in place of the rapidity, `H² = (8πG/3) ρ (1 − ρ/ρ*)²`, is the cubic of the
+  Kasner exponents, and its largest rate `4/27 = 256/1728` sits at the corner `j = 1728`, the Schwarzschild epoch
+  (`frozen_friedmann`, `friedmann_kasner`, `max_rate_schwarzschild`).
 - **It is the height of a rational point.** Multiplying a point of an elliptic curve by `p` scales its canonical height
   by `p²`, the eigenvalue of the boost; a 2-isogeny scales it by 2, with no hypothesis; and for any isogeny, scaling by
   the degree is the same statement as the adjunction of the height pairing (`canon_step_rung`, `velu2_canon`,
@@ -123,7 +132,8 @@ this project proves is that they, gravity and gauge theory are statements about 
   times the coefficients of Hecke eigenforms of weight `n + 2` on `Γ₀(2)`, for every `n` and `m` (`eichler_link`): the
   characters of the gauge group on the half-steps of the lattice are modular forms.
 - **Arithmetic.** The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap
-  (`frey_is_sheet_quotient`); Szpiro's inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`);
+  (`frey_is_sheet_quotient`); at a prime dividing `abc` it collapses to a node on which `P ↦ −P` is `u ↦ u⁻¹`
+  (`frey_switch`, `uOf_neg`); Szpiro's inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`);
   and OpenAI's proofs and Alpöge's run on one engine, whose smallest case is the hole.
 
 ## The dictionary
@@ -201,6 +211,11 @@ These are claims and conjectures. Each says what is already a theorem and what i
     two horizons, and Ramanujan's conjecture for the Maaß waves holds exactly when no wave's hole has one
     (`rp_iff_no_bulk_time`). Claim: the boundary at the horizon carries a chiral theory with the hole's left and right
     temperatures, and the waves are its states.
+
+14. **Space is cells glued by the step.** Proved: the rule that the rapidity between neighbouring slices is the curvature
+    times the cell's length, on the plane of the step; the frozen Friedmann equation as the Kasner cubic; the bound
+    `32/27` on the rates (`rates_abs_le`). Claim: the density of the universe over its maximum is the squared relative
+    velocity of neighbouring cells, so there is no singularity, and the collapse ends at the Schwarzschild epoch.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.

@@ -1866,3 +1866,34 @@ session's work, not yet committed when this was written, so not cited in the REA
 
 What it means for the whole: the gap side now has a proved asymptotically free model in two dimensions and a
 finite criterion in four; the open statement is one inequality on one box.
+
+### 10.23 The Frey node, the half twist, Kerr's surfaces, and the cell that boosts
+
+Read as module texts: `Dec14/{FreyCollapse, CdBalance, MixedEichlerShimura}`, `Dec23/QueensKerr/QueensKerr`,
+`Dec24/RapidityFreeze/RapidityFreeze` (the working-tree file; its §13–14, `energy_gap`, `frozen_constraint_energy`,
+`lattice_friedmann`, are another session's and not yet committed, so they are not cited in the README).
+
+- **`frey_switch`** (`FreyCollapse`): at an odd `p ∣ ABC` the Frey curve reduces to a node; its smooth points are
+  `𝔾_m` or the norm-one torus (`toUnits`, `torus_equiv`), the curve's `P ↦ −P` is `u ↦ u⁻¹` (`uOf_neg`), counting
+  gives `a_p = ε`, the conductor exponent is 1 (`frey_conductorExponent_bad`); at good primes the Frobenius pair is on
+  the spin circle; the split pair `(1, p)` is the vacuum. Tom: "frey curve on abc is like have the frobenius as
+  dimensional collapse ... so its like a inversion twist".
+- **`cdMod_balancedInf_iff`** (`CdBalance`): `[I : Iπ] = nrd(π)²`, the shift is never balanced at a fixed metric, and
+  with `∞` as a leg it is balanced exactly when lengths are scaled by `q^{−1/2}`: the half twist, the same ½ as the
+  spin circle `|α| = √q`.
+- `MixedEichlerShimura`: `Fr² − T_ℓFr + ℓ = 0` carried from characteristic `ℓ` to the `p`-power torsion of `J₀(N)`
+  in the Fermat tree's packaging, onto the shtuka's Ramanujan bound.
+- `QueensKerr`: `ergoCurvature_temps`: the ergosurface's total curvature is `4πT_R/T_L`, zero exactly at the
+  Ramanujan edge; `poleDeficit_photon`: the cone at each pole is `4π/(q + 1)`; `embeds_prime_iff`: the horizon
+  embeds in Euclidean 3-space from the photon rung `D = 4` on, so the prime 2 alone fails;
+  `rh_iff_horizonPoleCurvature`; `detectH_hole_eq_zero_iff`: the invariant horizon detector is Hecke's polynomial.
+- `RapidityFreeze` (on S. Sharma's note "Rapidity Gravity"): `frame_velocity`; **`frozen_friedmann`**:
+  `H² = (8πG/3)ρ(1 − ρ/ρ*)²`; `rates_abs_le`: the note's numerical bound `32/27` proved, attained at the rung
+  `q = 2`; `velocity_hole`: the cell's velocity is the photon hole's `T_R/T_L`; **`friedmann_kasner`**,
+  `max_rate_schwarzschild`: the frozen equation is the Kasner cubic `X³ − X² + 256/j`, the largest rate `4/27` is
+  `256/1728`; **`glue_slides`, `glue_rule`**: on the real plane of the step the slices of curvature `k` are
+  hyperbolas, the step slides each by `ℓ` with `kℓ = log p`, and the rapidity between the normals is `kℓ`, with no
+  hypothesis. Postulate (G) of the note is not derived.
+
+What it means for the whole: the inversion hub reaches the bad primes of `abc` (the node), and the rapidity hub
+reaches cosmology (the Friedmann equation with a velocity in it) through the same boost that is the shtuka's step.
