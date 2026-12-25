@@ -12982,6 +12982,7 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part3
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part4
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part5
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part6
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralWitt
 import Vendor.Whole.Dec24.TieOutFill.Fill
 import Vendor.Whole.Dec24.TieOutFill.FromTieOut
 import Vendor.Whole.Dec24.TieOutFill.Iffs
@@ -13035,6 +13036,7 @@ import Vendor.Whole.Dec24.WittSixteen.SP16.ThetaTransform
 import Vendor.Whole.Dec24.WittSixteen.SP16.ThetaUpperHalfPlane
 import Vendor.Whole.Dec24.WittSixteen.ThetaRoots
 import Vendor.Whole.Dec24.WittSixteen.ThetaSixteen
+import Vendor.Whole.Dec24.WittSixteen.Witt
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition

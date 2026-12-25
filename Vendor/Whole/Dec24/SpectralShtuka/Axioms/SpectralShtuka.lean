@@ -18,6 +18,7 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralRungs
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralProof
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLehmer
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLattices
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralWitt
 
 /-! The axioms of the theorems of `RH.SpectralShtuka` in every file of `Vendor/Whole/Dec24/SpectralShtuka/`. -/
 
@@ -366,3 +367,9 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralLattices
 #print axioms RH.SpectralShtuka.ramanujan_of_lattices
 #print axioms RH.SpectralShtuka.deligne_at_iff_lattice_window
 #print axioms RH.SpectralShtuka.lehmer_at_iff_lattice_count
+#print axioms RH.SpectralShtuka.shtuka_picture_genus
+#print axioms RH.SpectralShtuka.shtuka_picture_5040_genus
+#print axioms RH.SpectralShtuka.nbCount_eq_ramanujan_genus
+#print axioms RH.SpectralShtuka.dvd_nbCount_genus
+#print axioms RH.SpectralShtuka.deligne_at_iff_genus_window
+#print axioms RH.SpectralShtuka.lehmer_at_iff_genus_count

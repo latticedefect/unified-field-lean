@@ -146,11 +146,12 @@ LINKS = [
     ('arith', 'zeta', 'Beal, BSD, Γ_ℂ', 'Beal\'s constant is the completed Dedekind zeta\'s log-derivative at 1 per degree (θ is ½ Γ_ℂ\'/Γ_ℂ(1)); Beal and abc leave finitely many Fermat–Catalan triples, each with one square; Fermat for cubes gives the rank of y² = x³ − 432; Beal\'s heights give the abc and BSD heights.',
      ['RH.SpectralShtuka.theta_eq_gamma', 'RH.SpectralShtuka.beal_constant_eq_alpoge', 'RH.FourRows.fermat_catalan_beal',
       'RH.FourRows.order_fermatCubic', 'RH.SpectralShtuka.naiveHeight_eq_sub_delta', 'RH.SpectralShtuka.absoluteLogHeight_eq_sub_delta']),
-    ('arith', 'shtuka', 'Ramanujan\'s 691', 'Ramanujan\'s congruence makes 691 divide τ(p) only at p ≡ −1 (mod 691), so Lehmer and Beal\'s admissible branch hold at every other prime and below 1381, and the proof\'s Lehmer node is one residue class; Deligne is the Ramanujan window of the rank-16 gap, and the D16⁺ count\'s 691 is Ramanujan\'s, and on the lattices\' own counts the picture rests on Witt\'s classification.',
+    ('arith', 'shtuka', 'Ramanujan\'s 691', 'Ramanujan\'s congruence makes 691 divide τ(p) only at p ≡ −1 (mod 691), so Lehmer and Beal\'s admissible branch hold at every other prime and below 1381, and the proof\'s Lehmer node is one residue class; Deligne is the Ramanujan window of the rank-16 gap, and the D16⁺ count\'s 691 is Ramanujan\'s, and on the lattices\' own counts, with Witt\'s classification in rank 16 proved, the picture needs CountCL, Deligne\'s ρ_Δ and the one class.',
      ['RH.SpectralShtuka.tau_ne_zero_of_ne_neg_one', 'RH.SpectralShtuka.tau_ne_zero_lt_1381',
       'RH.SpectralShtuka.lehmerTau_iff_class', 'RH.SpectralShtuka.shtuka_picture_of_beal_class',
       'RH.SpectralShtuka.deligne_at_iff_window', 'RH.SpectralShtuka.ramanujan_of_countCL',
-      'RH.SpectralShtuka.shtuka_picture_lattices', 'RH.SpectralShtuka.deligne_at_iff_lattice_window']),
+      'RH.SpectralShtuka.shtuka_picture_lattices', 'RH.SpectralShtuka.deligne_at_iff_lattice_window',
+      'RH.SpectralShtuka.shtuka_picture_genus', 'RH.SpectralShtuka.nbCount_eq_ramanujan_genus']),
     ('shtuka', 'zeta', 'Beal on the proof', 'With Beal\'s two conditions on Δ in place of Deligne and Lehmer the proof\'s shtuka picture follows; below 50 its whole Δ side holds with no hypothesis, the rank-16 gap at least the Ramanujan touch.',
      ['RH.SpectralShtuka.shtuka_picture_of_beal', 'RH.SpectralShtuka.shtuka_picture_below_fifty',
       'RH.SpectralShtuka.massGap_rank16_lt_fifty', 'RH.SpectralShtuka.gap16_touch_of_beal']),
@@ -196,6 +197,7 @@ for _m, _ns in {
                                                          'lehmerTau_iff_class', 'shtuka_picture_of_beal_class',
                                                          'deligne_at_iff_window', 'ramanujan_of_countCL'],
     'Vendor.Whole.Dec24.SpectralShtuka.SpectralLattices': ['shtuka_picture_lattices', 'deligne_at_iff_lattice_window'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralWitt': ['shtuka_picture_genus', 'nbCount_eq_ramanujan_genus'],
 }.items():
     for _n in _ns:
         SINCE_GRAPH['RH.SpectralShtuka.' + _n] = _m
