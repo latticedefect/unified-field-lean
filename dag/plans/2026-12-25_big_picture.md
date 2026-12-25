@@ -2155,3 +2155,30 @@ Read as module texts: `Dec24/FlatConnections/FlatConnections`, `Dec24/PackingJoi
 
 What it means for the whole: the gauge side's `ζ` is a count of representations of a surface group, and the
 packing side's 240 is a count of colour states; both are the charge of 10.31–10.32 read on a different object.
+
+### 10.34 Mid-December: the Dedekind line, the lift to the octavians, the holes placed, the quaternionic Hecke operators
+
+Read as module texts: `Dec16/{DedekindLine, OctavianLift/{HurwitzLine, OctavianLift}}`, `Dec17/GaussianLadder`,
+`Dec22/HolePlacement/{HolePlacement, HoleRotation}`, `Dec22/QuaternionRung/{Cosets, HalfSpace, HeckeOperator}`,
+`Dec21/EichlerRelation/{NeighbourVectors, Rank16Neighbours}`, `Dec20/SlotCycle`, `Dec15/ShellInertia`.
+
+- `DedekindLine`: `norm_dedekindZeta_product_ge_one` (3-4-1), `ne_zero_of_re_eq_one`, `eq_residue`,
+  **`ne_zero_of_one_le_re`**, **`alpoge_erh`**; Mathlib's `dedekindZeta` is a junk value for `Re s ≤ 1`, so the
+  statements are about the continuation.
+- `OctavianLift`, `GaussianLadder`: `gMul` (left multiplication by `1 + i`, `gMatᵀgMat = 2`),
+  **`octInfMod_balancedInf`**, `octInfMod_restrict`, `gaussShtukaInfTwo`, **`cd_ladder_two`** (ranks 2, 4, 8,
+  `down = 2, 2², 2⁴`, scale ½), `weilFormK_eq`, `gaussVM_pow_frob`: the `ℚ(i)` Weil form's prime side is `log p`
+  times the trace of Frobenius powers of `1 ⊕ χ₄`.
+- `HolePlacement`, `HoleRotation`: **`holeBand_fundamental`**, `stackBand_fundamental`,
+  `short_band_two_primes`, `width_product`, `width_shared_bit`; `root_quadratic`, **`one_hole_torus`**,
+  `matter_shape`, `shape_turn`, `shape_swap`, `no_common_torus`, `cosh_dist_holes`.
+- `QuaternionRung`: `delta_cong`, `coshDist_act`, `Gam`, `Hk`, **`exists_isReps`**, `heckeOp_indep`,
+  `heckeOp_automorphic`: the Hecke operators of the quaternionic modular group on `ℍ⁵`, the next rung of
+  `ℍ₂, ℍ₃, ℍ₅, ℍ₉`.
+- `EichlerRelation`: `mem_L'_even_iff`, `tuple_mem_L'_iff_lift`, `e8e8_kneser_on_line`: Eichler's neighbour
+  identity for one neighbour, in every degree, and the steps of `E8 ⊕ E8` along every isotropic line.
+- `SlotCycle`: the cyclic symmetry of order 3 of Turyn's Leech lattice. `ShellInertia`: the inertia at 2, 3, 5, 7
+  fills its shell of `(ℤ/5040)ˣ`, from the total ramification of `p` in `ℚ(ζ_{p^k})`.
+
+What it means for the whole: the step at the ramified prime 2 is one map up the doubling ladder `ℂ, ℍ, 𝕆`, and
+the table hub has a next rung, `ℍ⁵`, with its Hecke operators already defined.

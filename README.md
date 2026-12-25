@@ -270,6 +270,22 @@ this project proves is that they, gravity and gauge theory are statements about 
 - **Supersingular curves from one polynomial.** The trace of the Brandt matrix `B_{2^k}` at a prime level is the number
   of roots of the diagonal of the modular polynomial `Φ_{2^k}(X, X)` that are supersingular there, by Hasse invariants
   of fixed curves with complex multiplication (`ssRootsTwo_eq_coins`).
+- **Every prime needs its own dimension.** In OpenAI's geometry of bands, the radii between the two horizons of a
+  prime's hole are a fundamental band for that prime, and holes stack (`holeBand_fundamental`, `stackBand_fundamental`).
+  Two distinct primes can share neither one line nor one torus (`short_band_two_primes`, `no_common_torus`). Glued with
+  its rotation, a hole is a torus whose shape is `τ = θ/2π + i·log q/4π`, the Satake angle as the twist, and two holes
+  are at a hyperbolic distance given by their angles and their primes (`one_hole_torus`, `matter_shape`,
+  `cosh_dist_holes`).
+- **One change at the prime 2, on the Gaussian integers, the Hurwitz quaternions and the octavians.** Multiplication by
+  `1 + i` is the same change of the lattice at ranks 2, 4 and 8, of index `2, 2², 2⁴`, balanced with infinity at the
+  scale `½`, and each is the restriction of the next (`cd_ladder_two`, `octInfMod_balancedInf`). The Weil form of `ℚ(i)`
+  is the explicit formula of the Gaussian shtuka (`weilFormK_eq`).
+- **Hecke operators on hyperbolic five-space.** For an order of Hamilton's quaternions with division with remainder, the
+  quaternionic modular group has finitely many cosets at every level, so its Hecke operators exist and send invariant
+  functions to invariant functions (`exists_isReps`, `heckeOp_automorphic`): the operators of the quaternionic billiard.
+- **The Dedekind zeta function on the line `Re s = 1`.** Every entire continuation of `(s − 1)ζ_K` is nonzero on
+  `Re s ≥ 1` (`ne_zero_of_one_le_re`), which with OpenAI's theorem in the strip gives Alpöge's statement of the extended
+  Riemann hypothesis (`alpoge_erh`).
 - **The Monster.** The primes that divide the order of the Monster group are exactly the primes at which the shtuka's
   Frobenius flip is trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
 - **The rank is a density functional.** In chemistry, Hohenberg and Kohn's theorem says the density of the electrons
