@@ -1969,3 +1969,37 @@ Read as module texts: `Dec12/VonKoch/{VonKoch, FFVonKoch, FFAllCurves, NFVonKoch
 
 What it means for the whole: the light cone of 10.12 is literally the Riemann hypothesis for curves, proved for
 every curve, and the density functional of 10.20 stands on Mathlib's own `L`-series.
+
+### 10.27 The plane of the step, over any field and any ring of integers
+
+Read as module texts: `Dec24/PlaneJoins/{HalfSpacePlane, FieldPlane, RingStep, GluePlane, SplittingPlane,
+EichlerPlane}` and the head of `IcosianStep`. Not yet read in the folder: `AE3Plane`, `AE3Star`, `BrandtSteps2`,
+`CascadeCounts`, `CascadeSpins`, `HurwitzHecke`, `IsogenyHeights*`, `LeechClasses`, `LeechTheta`,
+`NeighbourGenus16`, `NeighbourLines`, `OrderSteps`, `PlaneForms`, `QuadricLines`, `SplittingPair`,
+`SplittingRanks`, `SplittingSpace`, `ThetaPair`, `TriangleStar`.
+
+- `shE_hs`, `bo_hs`, `boost_dist`: on the half space over `V` the shear is the translation `x ↦ x + w` and the
+  boost the dilation, moving the base point a hyperbolic distance `log c`. **`hodge_hs`**, `cs`: minus the form of
+  `V ⊕ U` satisfies the Hodge hypothesis at every point, so Castelnuovo–Severi holds on every `V ⊕ U`.
+  **`frob_boost`**: the plane part `(1, q)` of the Frobenius graph class of Weil's bound is `√q` times the boost by
+  `√q` of the ample class. `coneC_beta`, `ae3_shear`: one rank down the DeWitt form of three scale factors is
+  `⟨2⟩ ⊕ U`. `boost_ym`: the boost is the Yang–Mills Lorentz boost in light-cone coordinates.
+- `formK_stepK`, `rat_case`, `real_case`, `shearEK_eichler`: the plane over any field with `2 ≠ 0`.
+  **`clock_eq_boost`**, `clock_rapidity`, `clock_hole`, `roots_two_points`: the golden clock of the `E8 → H4` fold
+  is the boost of rapidity `2 log φ` (`cosh = 3/2`), its hole has horizons `φ^{±2}/2`, and the 240 roots are two
+  points of the plane one tick apart.
+- **`map_nbrIso_of_ring`**, `nbr_ne_of_not_unit`, `unit_step_aut`, **`clock_and_kneser`**: the step over any ring
+  of integers; at a non-unit it reaches a new lattice, at a unit it is an automorphism; a Kneser step at `p` and
+  the golden clock are one step, at a non-unit and at the unit `φ⁻¹`. `icosian_step`: the step at 2 on the icosians
+  over `ℤ[φ]`. **`e8_trace_form`**. **`cox_clock`**: the Coxeter element of `AE₃` on a plane is the clock's golden
+  element, eigenvalue `φ²`.
+- **`glueQ_eq_neighbour`**, **`glue_plane`**: for every `n` with `16 ∣ n` and every self-dual doubly-even `A`, the
+  glued rootless lattice is Kneser's 2-neighbour of `A` along `𝟙` and is one lattice with it after the plane is
+  added; `rootless32_rm_plane`, `rootless32_qr_plane` at rank 34.
+- `shear_eichler`, **`spStep_U`**, `spStepSplitting`, `spWitt_splittings`: the shear is grh-compact's `eichlerMap`,
+  the step is an element of its unitary group `U` after base change to any CM field, and a second splitting of
+  `hypSum Unit V`. `photon_plane`: `photonCount (n + 2) p = 1 + pⁿ + p·photonCount n p`.
+
+What it means for the whole: the step is one map of one plane in every setting the tree has (ℚ, ℝ, any field,
+`ℤ[φ]`, CM fields), so the arithmetic step, the `E8` clock, Weil's Frobenius class and the unitary group of the GRH
+proof are the same boost. Ranks 10, 18, 26, 34 are joined by it.

@@ -65,6 +65,21 @@ What that one boost is, each a theorem in [PlaneJoins](Vendor/Whole/Dec24/PlaneJ
   Friedmann equation with that velocity in place of the rapidity, `H² = (8πG/3) ρ (1 − ρ/ρ*)²`, is the cubic of the
   Kasner exponents, and its largest rate `4/27 = 256/1728` sits at the corner `j = 1728`, the Schwarzschild epoch
   (`frozen_friedmann`, `friedmann_kasner`, `max_rate_schwarzschild`).
+- **It is the Frobenius of a curve.** On the half space of the lattice with the plane added, the shear is a translation
+  and the boost a dilation. The Frobenius class in Weil's proof of the Riemann hypothesis for curves is `√q` times the
+  boost by `√q` of the ample class, rapidity `½ log q`, and the Hodge index inequality holds on every such space
+  (`shE_hs`, `bo_hs`, `frob_boost`, `hodge_hs`).
+- **It is the golden clock of `E8`.** The same step exists over any ring of integers (`map_nbrIso_of_ring`). At a prime,
+  which is not a unit, it moves the lattice to a neighbour. At the unit `φ⁻¹` of `ℤ[φ]` it is an automorphism: the clock
+  of the fold of `E8` onto the icosians, a boost of rapidity `2 log φ` (`clock_and_kneser`, `clock_rapidity`), and the
+  Coxeter element of the cosmological billiard is that clock (`cox_clock`). The form of `E8` is the trace form of the
+  icosians (`e8_trace_form`).
+- **It is in the unitary group of the proof of GRH.** The shear is the Eichler map of the generalised Riemann hypothesis
+  proof, and the step is an element of that proof's unitary group, a second hyperbolic splitting of the same space
+  (`shear_eichler`, `spStep_U`).
+- **It joins every rootless lattice to its code lattice.** For every self-dual doubly-even lattice of rank divisible by
+  16, the glued rootless lattice and the code lattice are one lattice once the plane is added; at rank 32 that is rank 34
+  (`glue_plane`, `rootless32_rm_plane`).
 - **It is the height of a rational point.** Multiplying a point of an elliptic curve by `p` scales its canonical height
   by `p²`, the eigenvalue of the boost; a 2-isogeny scales it by 2, with no hypothesis; and for any isogeny, scaling by
   the degree is the same statement as the adjunction of the height pairing (`canon_step_rung`, `velu2_canon`,
