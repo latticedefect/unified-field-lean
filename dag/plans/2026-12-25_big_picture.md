@@ -2436,3 +2436,52 @@ repeats and does not soften.
 * **One band** (`WaveDoors/Band`). `Band λ q := λ² ≤ 4q` with `band_iff_abs`, `band_iff_angle`,
   `band_iff_no_two_horizons`, `band_iff_no_bulk_time`, `band_iff_line`: every shape of Ramanujan's bound in the tree
   proved once for one real `λ` and one `q`. This is the dictionary's third row as a single Lean object.
+
+### 10.39 The rest of today's folders: the Hurwitz walk, the spin characters, the new forms of level 2, the twin objects, the torus joins, the genus ratio
+
+Read 2026-12-25 (heads of the module texts, the listed results; names checked in the committed tree):
+`Dec25/HurwitzWalk`, `SpinCharacters`, `EichlerNew`, `IcosianEveryLevel`, `KroneckerSupplied`, `TwinObjects`,
+`TorusJoins`, `Rank16Joins`. Not read: `InputJoins` (21 files), `RapidityPause` (not committed).
+
+**What it means for the whole.** Eichler's link (10.36) was an identity of traces. Today it became a spectral object,
+the walk of Lubotzky, Phillips and Sarnak at level 2, and it was tied to Root II by an index set: the quaternions of
+norm `ℓ` up to units are the covers of degree `ℓ` of the torus. So the gauge group's lattice sum, the sum over the
+covers of a universe and the supersingular step are one sum.
+
+* **The walk** (`HurwitzWalk`). `ρU_conjTranspose_mul_self`, `inner_step_self` (the header's `norm_ρU_apply` is not a
+  declaration), `eichler_link_bounded`, `RamanujanAtTwo`, `ramanujanAtTwo_iff_coeff`,
+  `eichler_link_ramanujan`, `ramanujanAtTwo_iff_sq`, `ramanujanAtTwo_iff_angle`, `ramanujanAtTwo_iff_roots`,
+  `ramanujanAtTwo_iff_local_rh`, `eigenval_zero` (at spin 0 the eigenvalue is `p + 1`, the photon), `walkGap_iff`,
+  `norm_eigenval_prime_pow_le`, `equidistribution_six_three` and its two companions (no hypothesis, at the spins with
+  one form), `deligne_at_two_gives_all`. Deligne's bound at level 2 is the one hypothesis (`FormsRamanujan`); it is
+  not in the tree.
+* **The spin characters** (`SpinCharacters`). `OneFunction.lean`: the character `h_k = Σ αⁱβ^{k−i}` is defined in at
+  least eight places in the tree under eight names, joined there. `Table.lean`: ym_gap's table of Hurwitz sums proved
+  in the build, `eigenform_eight`, `eigenform_fourteen`. `Pairs.lean`: `eigenform_twelve`, `eigenform_five_seven`.
+  `TwoAngles.lean`: the quaternion's angle and the form's angle, `double_character`. `HurwitzMoments.lean`:
+  `hurwitzMean_su2Char` (the moments of the Hurwitz angles are the Hecke eigenvalues, no hypothesis),
+  `hurwitzMean_eq_zero`. `WeylCriterion.lean`: `law_of_moments`. `HurwitzLaw.lean`: `hurwitz_satoTate` (conditional).
+* **The new forms** (`EichlerNew`). `eichler_link_atkinLehner` (`a(2)² = 2ⁿ`; the sign `w` is named after the
+  classical relation, which is not proved there), `oldCombination_sq`, `not_old_of_deligne`,
+  `linearIndependent_of_joint`, `numSystems_le_finrank`, `invDim_add_two_d₁`, `eichler_link_ops` (`U₂² = 2ⁿ` on the
+  span), `cuspForm_eq_zero_of_coeff_lt` (a sharp Sturm bound for cusp forms on `Γ₀(2)`), `finrank_ge` (from the three
+  forms `D`, `A`, `B = E₄ − A²` of the tree), `dimGammaZeroTwo`, `finrank_eq_new_add_old`. Named and open:
+  `MultOne n`, `EichlerBasisAt2 n`. This closes the observation of 10.36 (`invDim n` is the dimension of the new space)
+  as a theorem about dimensions.
+* **`IcosianEveryLevel`**: `hecke_eq_step`, `rung_two`, `icosian_every_level`. **`KroneckerSupplied`**: a command
+  `fill_congruence` that removes the hypothesis of Kronecker's congruence from 50 theorems of the record by putting the
+  Fermat tree's proof in its place; the kernel checks each.
+* **The twin objects** (`TwinObjects`): pairs found by a scan for one object under two names. `kappa_eq_q`,
+  `eater_soft`, `exists_eater`, `flat_iff`, `hard_floor`, `twistedZ_hard_le`, `le_twistedZ_soft`, `exchange_fails`;
+  `norm3_eq_nrm`, `fccShell_eq_D3shell`, `letters_eq_cuboct`; `nhex_eq_quad`, `eisForm_eq_quad`,
+  `A2shell_one_eq_states`; `normForm_eq_normZ`; `lam_eq_heckePair`; `c_eq_idealCount`, `golden_mean`; `golayPz_eq`,
+  `pz_eq_zetaP`; `dot_eq_dotZ`; `Renamings.lean` (eight more, each a renaming by the file's own note).
+* **The torus joins** (`TorusJoins`, built from §5 of this picture, items C1, C3, C4). `quad_torus`,
+  `torusTheta_gowdy`, `torusEpstein_gowdy`, `hole_torus`, `corner_rho`, `rsF_torus`; `qline_eq_iff`, `qline_surj`,
+  `quaternion_cover_sum`, `quaternion_wave`, `hurwitz_covers`, `three_hecke_sums`, `quaternion_planck` (marked there a
+  speculative reading, proved as stated); `hole_orbit`, `hole_trace_term`, `period_injective`, `not_primitive_three`,
+  `hole_axis`, `hole_clock`.
+* **The genus ratio** (`Rank16Joins`). `hasRatio_of_secondBound`, `ramanujan_secondBound`, `two_class_secondBound`,
+  `glued_hasRatio`, `rank16_hasRatio`, `rank8_hasRatio`, `countCL_iff_at`, `countCLAt_two`; `nbrOf_rootRefl` and the
+  seven representative lines of `(E8 ⊕ E8)/3` with isometry certificates found with PARI and checked by the kernel
+  (`ThreeCerts.lean`), for the count at `p = 3`.

@@ -354,18 +354,58 @@ this project proves is that they, gravity and gauge theory are statements about 
   local Riemann hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is the one
   residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`), true for every prime below 5970239999
   (`lehmer_lt_5970239999`).
+- **The Hurwitz walk on SU(2), and the forms of level 2 as theorems.** Each Hurwitz quaternion of norm `N` acts on the
+  spin-`n/2` space as `√Nⁿ` times a unitary, so the Hecke operators of the link are sums of rotations
+  (`ρU_conjTranspose_mul_self`, `inner_step_self`). Ramanujan's bound for the forms of level 2 is exactly the bound `2√p/(p + 1)` for this walk, a real
+  angle, roots of one modulus, the local zeros on the line, and a hole with no two real horizons
+  (`eichler_link_ramanujan`, `ramanujanAtTwo_iff_angle`, `ramanujanAtTwo_iff_roots`, `ramanujanAtTwo_iff_local_rh`).
+  From Deligne's bound at level 2 alone the Hurwitz points equidistribute and their angles follow the Sato–Tate law
+  (`deligne_at_two_gives_all`, `hurwitz_satoTate`, `law_of_moments`). The numbers of the database of modular forms
+  become theorems about actual cusp forms: the forms of weights 10 and 16 with `a(2), a(3) = 16, −156` and
+  `−128, 6252`, and the two forms of weight 14 separated one from the other (`eigenform_eight`, `eigenform_fourteen`,
+  `eigenform_twelve`). The dimension of the cusp forms of every even weight `k` on `Γ₀(2)` is `⌊k/4⌋ − 1`, and it is
+  the vectors fixed by the 24 units plus two copies of level 1 (`dimGammaZeroTwo`, `finrank_eq_new_add_old`); every
+  form of the link has `a(2)² = 2ⁿ`, the mark of a new form at 2 (`eichler_link_atkinLehner`, `eichler_link_ops`).
+- **One sum, three ways, over one set.** At an odd prime `ℓ` the Hurwitz quaternions of norm `ℓ` up to units are the
+  `ℓ + 1` covers of degree `ℓ` of the symmetry torus of a universe, so the sum of a Hecke wave over the quaternions is
+  `24 λ_ℓ` times the wave (`hurwitz_covers`, `quaternion_wave`), and the cover sum, Eichler's character sum and the
+  supersingular step run over the same index set (`three_hecke_sums`). The Yang–Mills programme's step on the classes
+  is, letter for letter, the Hecke operator of the theta lifts, and the bound it assumed at every prime level is
+  supplied (`hecke_eq_step`, `icosian_every_level`).
+- **The torus of a universe carries the Eisenstein lattice, and a prime's hole is a closed orbit of the table.** In a
+  Gowdy space-time the length of the period `(m, n)` of the symmetry torus is `e^{−τ}` times the form `|mz + n|²/Im z`
+  at the shape `z` of the universe, so the Epstein zeta function of the torus is `2e^{sτ} E*(z, s)`, and the same
+  holds inside the rotating hole (`quad_torus`, `torusEpstein_gowdy`, `hole_torus`); at the corner `ρ` the torus is the
+  hexagonal lattice (`corner_rho`). The closed path of the hole of a prime is a closed orbit of the modular table, with
+  its own term in the trace formula of the odd waves, and distinct primes have distinct periods; the cycle of the hole
+  of 3 is not primitive (`hole_orbit`, `hole_trace_term`, `period_injective`, `not_primitive_three`).
+- **Objects the tree had written twice.** A scan found pairs of definitions in bodies of work that never cited each
+  other, and proved them equal: the 't Hooft form of two twists and the cup square of a twist class (`kappa_eq_q`),
+  with the theorem that a flat twisted field exists on `L⁴` exactly when the form is even and that an odd twist costs
+  a fixed action (`flat_iff`, `hard_floor`); the light cone's eigenvalue and the Hecke eigenvalue of a zero
+  (`lam_eq_heckePair`); the twelve plaquette letters of a time slice and the twelve contacts of the close packing
+  (`letters_eq_cuboct`); the six contacts of the hexagonal packing and the three quark and three antiquark states
+  (`A2shell_one_eq_states`). One inequality the Yang–Mills programme asked for is false for SU(2) at weak coupling on
+  every lattice (`exchange_fails`).
+- **The walk of a genus in the transfer operator's shape.** The gluing walk of any genus with Kneser's row sums has a
+  spectral ratio in the same definition as the Yang–Mills transfer operator, and the walk between the two lattices of
+  rank 16 has it at every prime with no hypothesis (`glued_hasRatio`, `rank16_hasRatio`).
 - **A gauge theory in four dimensions whose plaquette weight is a Hecke step, with a mass gap.** Take SU(2) on the
   four-dimensional lattice and, in place of Wilson's weight, let each plaquette take `k` steps of the Hurwitz
-  quaternions of norm `p`. The Wilson loop of spin `n/2` around `A` plaquettes is the `A`-th power of a Hecke
-  eigenvalue sum, the loops of half-integer spin vanish, and every loop obeys an area law at every odd prime
-  (`hurwitz_loop_odd`, `hurwitz_loop_gap`). The partition function of a torus is
+  quaternions of norm `p`, each averaged over its conjugacy class. In two dimensions the Wilson loop of spin `n/2`
+  around `A` plaquettes is the `A`-th power of a Hecke eigenvalue sum, the loops of half-integer spin vanish, and every
+  loop obeys an area law at every odd prime (`hurwitz_loop_odd`, `hurwitz_loop_gap`). The partition function of a torus is
   `1 + Σ_n (Σ_i a_i(p)/((p + 1)√pⁿ(n + 1)))^k`, the Hecke eigenvalues of level 2 with no hypothesis
   (`hurwitz_torus`). For every odd prime there is a number of steps from which the four-dimensional theory has a mass
   gap uniform in the volume, with no hypothesis, and under Ramanujan's bound ten steps serve every prime from 20000 on
   (`hurwitz_fourD_gap`, `hurwitz_fourD_gap_ramanujan`). The gap comes from the influence of one plaquette on its
   fourteen neighbours: a weight whose influence is below `1/14` has a uniform gap (`uniformGapW_of_infl`,
   `uniformGapW_of_coef`). This is the strong-coupling end, as the files say; Wilson's weight at weak coupling is the
-  open case.
+  open case. What the four-dimensional gap does not use is the arithmetic: three independent checks found that the same
+  theorem holds for the steps of any non-central element of SU(2), because it needs only a weight that is nearly
+  constant. The Hecke eigenvalues are the character coefficients of the weight and are in the two-dimensional loops and
+  torus; no four-dimensional observable carries them yet, and that the transfer operator is positive (so that the gap
+  is the gap of a Hamiltonian) is not proved for this weight.
 - **What the one-box inequality is.** For every SU(N) and every coupling the free energy for each site exists
   (`tendsto_freeEnergy`), and the one-box inequality holds exactly when the finite-size correction to it is below
   `1/1280` on one torus, exactly when that correction tends to zero; it is then exponentially small, and the couplings
