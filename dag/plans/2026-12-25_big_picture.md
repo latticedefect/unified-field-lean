@@ -1897,3 +1897,25 @@ Read as module texts: `Dec14/{FreyCollapse, CdBalance, MixedEichlerShimura}`, `D
 
 What it means for the whole: the inversion hub reaches the bad primes of `abc` (the node), and the rapidity hub
 reaches cosmology (the Friedmann equation with a velocity in it) through the same boost that is the shtuka's step.
+
+### 10.24 Field Weil levels, the two stitches, and the icosian tower at every level
+
+Read as module texts: `Dec24/FieldWeilLevels/{Levels, Doors}`, `Dec24/IcosianStitch/{ComputedLevels, Readings}`,
+`Dec24/CyclotomicStitch/{ArtinDirichlet, CyclotomicFE}`, `Dec25/IcosianEveryLevel`.
+
+- `pfLevelK`, `pfLevelE`, `pfLevelG`: Weil positivity at every level, with no condition on the pole moment, for
+  `ℚ(i)`, `ℚ(√−3)`, `ℚ(√5)`, from RH and GRH for `χ₋₄`, `χ₋₃`, `χ₅` through the explicit formula over the zeros
+  (`explicit_formula_chi4`, `explicitFormulaChi`). The three field doors of the November routes are now applied.
+- `artinEulerFactor_galRep`, `dirichletCriticalLine_artin`, **`artinL_entire_zeros_on_line`**: OpenAI's Artin
+  factors at `ℚ(ζ_N)/ℚ` are `1 − χ(p)p^{−s}`, and each of OpenAI's Artin Euler factors is an Alpöge `IsEulerFactor`.
+  `completedDedekind_one_sub`: Hecke's functional equation for `ℚ(ζ_p)` from those of the `L(χ, s)`, at `p = 3, 5`
+  with no hypothesis.
+- `level31`, `level41`, `level61`, `gap_level31`: the icosian levels are the computed families, with their gap and
+  no input; `Readings` applies each folder's statement about a Ramanujan eigenvalue to them (Wilson weight,
+  imaginary potential, Hartnoll–Yang's factor, the ergosurfaces).
+- `hecke_eq_step`, **`icosian_every_level`**, **`tower_every_level`**: ym_gap's half-step is the Hecke operator of
+  the theta lifts; with `ramanujan_every_level`, the operator inequality `‖(B² − 2q)u‖ ≤ 2q‖u‖` on mass zero at
+  every prime level, and every eigenvalue of `B(2)` inside the bound at every layer of the cyclotomic `ℤ₅`-tower.
+
+What it means for the whole: the places where OpenAI's objects and Alpöge's are literally the same Euler factors
+are now theorems at the cyclotomic fields, and the November "levels" programme is closed for the three fields.
