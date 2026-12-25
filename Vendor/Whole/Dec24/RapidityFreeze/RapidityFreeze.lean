@@ -12,6 +12,7 @@ import Vendor.Whole.Dec24.GravityLaw.Kasner
 import Vendor.Whole.Dec24.GravityLaw.BianchiTwo.Taub
 import Vendor.Whole.Dec24.D16Rung.Rank18
 import Vendor.Whole.Dec24.PlaneJoins.HalfSpacePlane
+import Vendor.Whole.Dec14.HeckeGauge.HeckeGauge
 
 /-!
 # "Rapidity Gravity" against the record: the cell that boosts, the frozen Friedmann equation, the bound `32/27`
@@ -121,8 +122,26 @@ hypothesis. **`glue_rule_cell`**: the step moves a point by exactly one cell of 
 `glue_surface_gravity`: the velocity `tanh (log p)` across the glue is the surface gravity of the step's hole times its
 diameter (`ErgoHecke.kappa_eq_tanh` at the rung `p²`, the photon's hole of `RH.PlaneJoins.boost_photon`). This is the setting
 of the note's Lemma 1 and of its Milne example: flat, one plane. The two shears of the step are translations of the half
-space (`RH.PlaneJoins.RealPlane.shE_hs`) and carry no rapidity. Not derived: that the constraint is built from the velocity
-(the `tanh` of (G)).
+space (`RH.PlaneJoins.RealPlane.shE_hs`) and carry no rapidity.
+
+**13. The step's hole has two sides, and the density is the right side's share** (Tom, 2026-12-25: "why woudln't you fucking look
+and think", "stop heding"). The hole of the step is the photon's hole of the rung `q`, with `2π(T_L, T_R) = (cosh η, sinh η)`
+(`RH.KerrCFT.photon_temps`) and entropies `(π²/3) c T` on each side (`RH.FabricEntropy.entropyL`, `entropyR`). `sideEnergy`,
+`sideEnergy_first_law`: the energy of a side is the function with `dE = T dS`, `E(0) = 0`, that is `(π²/6) c T²`.
+**`energy_gap`**: `E_L − E_R = c/24` at every rung. **`energy_ratio`**: `E_R/E_L = tanh² η`. `velocity_sq_saturates`:
+`tanh² η = E_R/(E_R + c/24)`, the note's original saturation `u/(1 + u)` in `u = 24 E_R/c`. **`frozen_constraint_energy`**: on
+the note's constraint, `ρ/ρ* = E_R/E_L` and `1 − ρ/ρ* = (c/24)/E_L`. **`density_zero_iff`**, `extremal_cell`: `ρ = 0` exactly at
+`q = 1`, the cell whose horizons meet and whose surface gravity is zero.
+
+**14. The constraint and equation (3) from the glue.** `friedmann_hubble_speed`: Friedmann's equation of general relativity for a
+flat universe, `ρ = (3/8πG) H²`, is `ρ/ρ* = (H√Δ)²`, the squared speed across one cell. `glueGamma`, `relVelSq`,
+**`glue_velocity_sq`**: between two cells glued by the step at `p` the Lorentz factor of the two normals is `cosh (log p)`, so the
+squared relative velocity is `tanh² (√Δ k)`: glued cells have no other speed. **`lattice_friedmann`**: if the cells of size `√Δ`
+are glued by the step, and the density over `ρ*` is the squared relative velocity of neighbouring cells, then the note's
+constraint (2) and its equation (3) hold. **`lattice_density_gap`**: then `ρ/ρ* = 1 − κ(p²)`, one minus ym_gap's contraction
+`RH.HeckeGauge.kappa`, the squared ratio of the Ramanujan bound to the degree. The one hypothesis that is not a theorem is the
+second: that on the lattice Friedmann's law keeps the form of `friedmann_hubble_speed` with the cells' relative velocity for the
+speed.
 
 What is not here. (G) is a postulate, and nothing here derives it. Taken from the note and not derived: `{k, V} = 4πG`, that the
 rates are minus `8πG` times the derivatives of (8), the reduced field equations (12), (13) of the hole, that the collapse reaches
@@ -1153,5 +1172,194 @@ theorem glue_surface_gravity {p : ℝ} (hp : 0 < p) :
   have hq : (0 : ℝ) < p ^ 2 := by positivity
   rw [← rapidity_sq p]
   exact (velocity_ergoHecke hq).1
+
+/-! ## 13. The step's hole has two sides, and the density is the right side's share -/
+
+/-- The energy of one side of the hole's conformal theory, whose entropy is `S = (π²/3) c T` (`RH.FabricEntropy.entropyL`,
+`entropyR`): the function of the temperature with `E(0) = 0` and `dE = T dS` (`sideEnergy_first_law`). -/
+def sideEnergy (c T : ℝ) : ℝ := π ^ 2 / 6 * c * T ^ 2
+
+/-- **The first law on one side**: `dE/dT = T · dS/dT` for `S = (π²/3) c T`, and `E(0) = 0`. -/
+theorem sideEnergy_first_law (c T : ℝ) :
+    HasDerivAt (fun T => π ^ 2 / 3 * (c * T)) (π ^ 2 / 3 * c) T ∧
+      HasDerivAt (fun T => sideEnergy c T) (T * (π ^ 2 / 3 * c)) T ∧ sideEnergy c 0 = 0 := by
+  refine ⟨?_, ?_, by simp [sideEnergy]⟩
+  · exact (((hasDerivAt_id T).const_mul c).const_mul (π ^ 2 / 3)).congr_deriv (by ring)
+  · exact ((hasDerivAt_pow 2 T).const_mul (π ^ 2 / 6 * c)).congr_deriv (by push_cast; ring)
+
+/-- The central charge `c = 12J` of the photon's hole of the rung `q`, `M = (q + 1)/4`, `a = √q/2`. -/
+abbrev cq (q : ℝ) : ℝ := RH.FabricEntropy.charge ((q + 1) / 4) (√q / 2)
+/-- Its left temperature. -/
+abbrev tLq (q : ℝ) : ℝ := RH.KerrCFT.tL ((q + 1) / 4) (√q / 2)
+/-- Its right temperature. -/
+abbrev tRq (q : ℝ) : ℝ := RH.KerrCFT.tR ((q + 1) / 4) (√q / 2)
+
+/-- The central charge is positive. -/
+theorem cq_pos {q : ℝ} (hq : 0 < q) : 0 < cq q := by
+  have hs : 0 < √q := sqrt_pos.2 hq
+  simp only [cq, RH.FabricEntropy.charge, RH.FabricEntropy.angMom]
+  positivity
+
+/-- The left temperature is positive. -/
+theorem tLq_pos {q : ℝ} (hq : 1 < q) : 0 < tLq q := by
+  have h := (RH.KerrCFT.photon_temps hq).1
+  have hc := cosh_pos (rapidity q)
+  have hπ := pi_pos
+  by_contra hn
+  have : 2 * π * tLq q ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) (not_lt.1 hn)
+  simp only [tLq] at this
+  linarith
+
+/-- **The left side carries `c/24` more than the right, at every rung**: `E_L − E_R = c/24`. -/
+theorem energy_gap {q : ℝ} (hq : 1 < q) : sideEnergy (cq q) (tLq q) - sideEnergy (cq q) (tRq q) = cq q / 24 := by
+  obtain ⟨hL, hR⟩ := RH.KerrCFT.photon_temps hq
+  have hπ : π ≠ 0 := pi_ne_zero
+  have h1 : (2 * π * tLq q) ^ 2 - (2 * π * tRq q) ^ 2 = 1 := by
+    simp only [tLq, tRq]
+    rw [hL, hR, cosh_sq]
+    ring
+  unfold sideEnergy
+  linear_combination (cq q / 24) * h1
+
+/-- **The ratio of the two energies is the squared velocity of the cell.** -/
+theorem energy_ratio {q : ℝ} (hq : 1 < q) :
+    sideEnergy (cq q) (tRq q) / sideEnergy (cq q) (tLq q) = tanh (rapidity q) ^ 2 := by
+  have hc := (cq_pos (by linarith : (0 : ℝ) < q)).ne'
+  have hT := (tLq_pos hq).ne'
+  have hπ : π ≠ 0 := pi_ne_zero
+  have hv : tRq q / tLq q = tanh (rapidity q) := RH.KerrCFT.photon_velocity hq
+  rw [← hv]
+  unfold sideEnergy
+  field_simp
+
+/-- **The saturating form**: `β² = E_R/(E_R + c/24)`. -/
+theorem velocity_sq_saturates {q : ℝ} (hq : 1 < q) :
+    tanh (rapidity q) ^ 2 = sideEnergy (cq q) (tRq q) / (sideEnergy (cq q) (tRq q) + cq q / 24) := by
+  rw [← energy_ratio hq, ← energy_gap hq]
+  congr 1
+  ring
+
+/-- **The frozen constraint on the hole's two sides**: `ρ/ρ* = E_R/E_L` and `1 − ρ/ρ* = (c/24)/E_L`. -/
+theorem frozen_constraint_energy {G Δ ρ q : ℝ} (hG : 0 < G) (hΔ : 0 < Δ) (hq : 1 < q)
+    (hC : -(rhoStar G Δ) * tanh (rapidity q) ^ 2 + ρ = 0) :
+    ρ / rhoStar G Δ = sideEnergy (cq q) (tRq q) / sideEnergy (cq q) (tLq q) ∧
+      1 - ρ / rhoStar G Δ = cq q / 24 / sideEnergy (cq q) (tLq q) := by
+  have hq0 : (0 : ℝ) < q := by linarith
+  have hE : sideEnergy (cq q) (tLq q) ≠ 0 := by
+    have := cq_pos hq0
+    have := tLq_pos hq
+    have := pi_pos
+    unfold sideEnergy
+    positivity
+  have h1 := (frozen_friedmann_rung hG hΔ hq0 hC).1
+  have h2 : ρ / rhoStar G Δ = sideEnergy (cq q) (tRq q) / sideEnergy (cq q) (tLq q) := by
+    rw [h1, energy_ratio hq, tanh_rapidity hq0]
+  refine ⟨h2, ?_⟩
+  rw [h2, ← energy_gap hq]
+  field_simp
+
+/-- **No density exactly at the extremal cell**: on the constraint, `ρ = 0` if and only if `q = 1`, the rung whose hole has
+meeting horizons and zero surface gravity (`ErgoHecke.extremal`). -/
+theorem density_zero_iff {G Δ ρ q : ℝ} (hG : 0 < G) (hΔ : 0 < Δ) (hq : 0 < q)
+    (hC : -(rhoStar G Δ) * tanh (rapidity q) ^ 2 + ρ = 0) :
+    ρ = 0 ↔ q = 1 := by
+  have hπ := pi_pos
+  have hρs : 0 < rhoStar G Δ := by unfold rhoStar; positivity
+  have hq1 : q + 1 ≠ 0 := by linarith
+  rw [tanh_rapidity hq] at hC
+  constructor
+  · intro h
+    rw [h, add_zero] at hC
+    have h2 : ((q - 1) / (q + 1)) ^ 2 = 0 := by
+      rcases mul_eq_zero.1 hC with h3 | h3
+      · exact absurd (neg_eq_zero.1 h3) hρs.ne'
+      · exact h3
+    have h3 : (q - 1) / (q + 1) = 0 := by simpa using h2
+    rcases div_eq_zero_iff.1 h3 with h4 | h4
+    · linarith
+    · exact absurd h4 hq1
+  · intro h
+    rw [h] at hC
+    simpa using hC
+
+/-- The cell at `q = 1`: its two horizons meet and its surface gravity is zero. -/
+theorem extremal_cell :
+    ErgoHecke.rPlus 1 = ErgoHecke.rMinus ∧ ErgoHecke.kappa 1 (ErgoHecke.rPlus 1) = 0 :=
+  ⟨ErgoHecke.extremal.1, ErgoHecke.extremal.2.1⟩
+
+/-! ## 14. The constraint and equation (3) from the glue -/
+
+section Lattice
+variable {V : Type*} [AddCommGroup V] [Module ℝ V] (B : LinearMap.BilinForm ℝ V)
+
+/-- The Lorentz factor between the unit normals at the two ends of the step at `p`. -/
+def glueGamma (k s p : ℝ) : ℝ := -formR B (sliceNor k s) (bo p (sliceNor k s))
+
+theorem glueGamma_eq {p : ℝ} (hp : 0 < p) (k s : ℝ) : glueGamma B k s p = cosh (log p) := by
+  unfold glueGamma
+  rw [glue_normals B hp]
+  ring
+
+/-- The squared relative velocity of two unit time-like vectors with Lorentz factor `γ`: `1 − 1/γ²`. -/
+def relVelSq (γ : ℝ) : ℝ := 1 - 1 / γ ^ 2
+
+theorem relVelSq_cosh (x : ℝ) : relVelSq (cosh x) = tanh x ^ 2 := by
+  unfold relVelSq
+  rw [← one_sub_tanh_sq]
+  ring
+
+/-- **Friedmann's equation of general relativity is a statement about the speed across one cell**: for a flat universe,
+`ρ = (3/8πG) H²` says `ρ/ρ*` is the square of the Hubble speed `H√Δ` of two points one cell apart. -/
+theorem friedmann_hubble_speed {G Δ ρ H : ℝ} (hG : 0 < G) (hΔ : 0 < Δ) :
+    ρ = 3 / (8 * π * G) * H ^ 2 ↔ ρ = rhoStar G Δ * (H * √Δ) ^ 2 := by
+  have hs : √Δ ^ 2 = Δ := sq_sqrt hΔ.le
+  have hπ := pi_pos
+  have e : rhoStar G Δ * (H * √Δ) ^ 2 = 3 / (8 * π * G) * H ^ 2 := by
+    unfold rhoStar
+    rw [mul_pow, hs]
+    field_simp
+  rw [e]
+
+/-- **Between two glued cells the only speed is `tanh`.** If the step at `p` moves a point of the slice of curvature `k` by one cell
+of size `√Δ`, the squared relative velocity of the two cells' normals is `tanh² (√Δ k)`. -/
+theorem glue_velocity_sq {Δ k p : ℝ} (hk : 0 < k) (hp : 0 < p) (s : ℝ)
+    (hcell : bo p (slicePt k s : V × ℝ × ℝ) = slicePt k (s + √Δ)) :
+    relVelSq (glueGamma B k s p) = tanh (√Δ * k) ^ 2 := by
+  have h : k * √Δ = log p := (glue_rule_cell hk hp s).1 hcell
+  rw [glueGamma_eq B hp, relVelSq_cosh, ← h, mul_comm]
+
+/-- **The note's constraint (2) and its equation (3), from the glue.** Hypotheses: the cells of size `√Δ` on the slice of curvature
+`k` are glued by the neighbour step at `p`; and Friedmann's law in the form of `friedmann_hubble_speed`, density over `ρ*` equal
+to the squared speed across one cell, with that speed read as the relative velocity of the two cells. -/
+theorem lattice_friedmann {G Δ ρ k p : ℝ} (hG : 0 < G) (hΔ : 0 < Δ) (hk : 0 < k) (hp : 0 < p) (s : ℝ)
+    (hcell : bo p (slicePt k s : V × ℝ × ℝ) = slicePt k (s + √Δ))
+    (hF : ρ = rhoStar G Δ * relVelSq (glueGamma B k s p)) :
+    -(rhoStar G Δ) * tanh (√Δ * k) ^ 2 + ρ = 0 ∧
+      hubble Δ (tanh (√Δ * k)) (1 - tanh (√Δ * k) ^ 2) ^ 2 =
+        8 * π * G / 3 * ρ * (1 - ρ / rhoStar G Δ) ^ 2 := by
+  have hv := glue_velocity_sq B hk hp s hcell
+  have hC : -(rhoStar G Δ) * tanh (√Δ * k) ^ 2 + ρ = 0 := by
+    rw [hF, hv]
+    ring
+  exact ⟨hC, frozen_friedmann hG hΔ hC⟩
+
+/-- **The density is the gap of the step.** Under the same hypotheses `ρ/ρ* = 1 − κ(p²)`, with `κ` ym_gap's contraction
+`RH.HeckeGauge.kappa`, the squared ratio of the Ramanujan bound `2√q` to the degree `q + 1` at `q = p²`. -/
+theorem lattice_density_gap {G Δ ρ k p : ℝ} (hG : 0 < G) (hΔ : 0 < Δ) (hk : 0 < k) (hp : 0 < p) (s : ℝ)
+    (hcell : bo p (slicePt k s : V × ℝ × ℝ) = slicePt k (s + √Δ))
+    (hF : ρ = rhoStar G Δ * relVelSq (glueGamma B k s p)) :
+    ρ / rhoStar G Δ = 1 - RH.HeckeGauge.kappa (p ^ 2) := by
+  have hπ := pi_pos
+  have hρs : rhoStar G Δ ≠ 0 := by unfold rhoStar; positivity
+  have hq : (0 : ℝ) < p ^ 2 := by positivity
+  have h : k * √Δ = log p := (glue_rule_cell hk hp s).1 hcell
+  have hv := glue_velocity_sq B hk hp s hcell
+  rw [hF, hv, mul_comm (√Δ) k, h, ← rapidity_sq p]
+  unfold RH.HeckeGauge.kappa
+  rw [← response_eq_kappa hq]
+  field_simp
+  ring
+
+end Lattice
 
 end RH.RapidityFreeze
