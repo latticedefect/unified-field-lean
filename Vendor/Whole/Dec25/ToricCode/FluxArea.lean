@@ -19,9 +19,9 @@ What it is and is not. It is the counting half of an area law for the electric f
 from a pattern that covers an area of at least `L²` faces with odd flux. It gives no bound on the weights `kappa` or
 `fluxAmp` of those patterns and no count of the patterns, so it is not a bound on `fluxZ / boxZ`.
 
-One thing not proved here or elsewhere in the tree: that some pattern with odd wrapped flux has nonzero amplitude. The
-identity holds either way (with no such pattern both sums in it would be zero); the expected pattern is the wrapped plane
-with flux `1` on each of its faces, whose amplitude is Migdal's 2D torus.
+That such a pattern exists is `RH.ToricCode.exists_contributing_odd_wrap` (`PlaneWitness`): the wrapped plane with flux
+`1` on each of its faces has amplitude `1/2^{L²}` (`fluxAmp_plane`, `PlaneAmplitude`), odd wrapped flux, and exactly `L²`
+faces of odd flux, so the bound here is attained.
 
 In ym_gap the same count for the closed pieces of a `ℤ/2` gauge field is `Z2Torus.piece_card_ge`, used there in a Peierls
 bound (`.lake/ym_gap/YMGap/Z2Peierls.lean`, not in this build).
