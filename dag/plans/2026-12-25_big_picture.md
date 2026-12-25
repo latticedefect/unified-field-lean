@@ -2389,6 +2389,12 @@ repeats and does not soften.
   The files' notes: the one-step weight is not of positive type (`κ_8 < 0` at `p = 3`); the weight does not see the
   centre, as for SO(3); it is the strong-coupling end and does not touch `SmallBox` at weak coupling.
   `ramanujan_iff_inner_horizon`, `ramanujan_iff_mined`: changes of name of one bound, by the file's own note.
+  **Corrected the same day by another session, in the README bullet:** the loops and the torus with the Hecke
+  eigenvalues in them are two-dimensional (`loop_eq` is for independent plaquettes); the four-dimensional gap does not
+  use the arithmetic, since the same theorem holds for the steps of any non-central element of SU(2) (it needs only a
+  weight that is nearly constant); no four-dimensional observable carries the Hecke eigenvalues yet; and positivity of
+  the transfer operator for this weight is not proved. My first wording of the bullet did not say the loops were
+  two-dimensional.
 * **The one-box inequality** (`WeakCoupling`, `YmChainJoins`, `YmGapSupplied`, `FixedBox`). `tendsto_freeEnergy`,
   `defect_le_excess`, `excess_exp`, `smallBox_iff_torusExcess`, `torusExcess_dichotomy`, `isOpen_smallBox`,
   `first_failure` (both headed "a restatement, not a step toward the gap"). `smallBox_iff_slow_hole` (a change of
