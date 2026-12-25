@@ -763,6 +763,21 @@ this project proves is that they, gravity and gauge theory are statements about 
   `weilFormField_gaussian`). The two statements of abc, OpenAI's and Alpöge's qualitative one, are one statement
   (`conjecture_iff_qualitative`). The analytic bundle of Alpöge's Zilber–Pink proof, six statements, holds with
   nothing assumed (`RH.InputJoins.ZilberPinkInput.bundle`).
+- **The zeta function of a curve: three proofs on three lines.** Build the zeta function of an elliptic curve `E` over ℚ
+  the way Weil and Serre do, from the number of points of `E` mod `p` over every finite field `𝔽_{pⁿ}`. Those counts are
+  `pⁿ + 1 − αⁿ − βⁿ` with `α + β = a_p`, `αβ = p`, for every `n` (`RH.CurveZeta.count_eq`): on the Fermat tree's Tate
+  module the Frobenius of `𝔽_{pⁿ}` is the `n`-th power of the Frobenius of `𝔽_p` (`rep_frobN`), and the counts follow
+  from its trace and determinant. So the Euler product of the counts is `ζ(s) ζ(s − 1) / L(E, s)`
+  (`hasProd_zetaFactor`; at the finitely many bad primes the factor is the motive's). Its three factors are the curve's
+  three cohomology groups `H⁰`, `H²`, `H¹`, and each line is placed by a different proof: Alpöge's Riemann hypothesis puts
+  the zeros of `ζ(s)` on `Re s = ½` and, the same theorem shifted by one, the zeros of `ζ(s − 1)` on `Re s = 3/2`;
+  OpenAI's Riemann hypothesis for `L(E, s)` puts the poles on `Re s = 1` (`zeros_on_lines`, `poles_on_line`). This is the
+  consequence John Baez draws from his first post-millennium problem, reciprocity with the Grand Riemann hypothesis
+  (25 December 2026), now a theorem for every elliptic curve over ℚ: for the curve's `H¹` both halves of his problem are
+  theorems here, reciprocity as OpenAI's modularity and the Grand Riemann hypothesis as their Riemann hypothesis for
+  `L(E, s)`. The rank statement of Birch and Swinnerton-Dyer then reads the rank off the zeta function of the curve: the
+  pole at `s = 1` has order `rank E(ℚ) + 1` (`pole_one`). One correction to the statement as Baez gives it: there is also
+  a simple pole at `s = 2`, at the edge of the strip of `H²`, as `s = 1` is the edge of the strip of `H⁰` (`pole_two`).
 - **Artin representations, the corners, and curves without complex multiplication.** The Euler factor of an Artin
   representation is a rung on the unit circle with no photon: Ramanujan's bound at weight zero, with nothing assumed
   (`artin_rung_two`). The two shapes of OpenAI's Beal proof, the square and the hexagon, are the quarter turn and the
@@ -927,6 +942,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
 - `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite; the sign of the functional equation is `(−1)^rank`; and the rank is a residue
   of the curve's densities at the primes (`RH.DensityFunctional.curveL_one_ne_zero_iff_finite`,
   `sign_eq_neg_one_pow_rank`, `rank_density_curve_unconditional`).
+- For every elliptic curve `E` over ℚ, the zeta function built from its point counts is `ζ(s) ζ(s − 1) / L(E, s)`, and
+  right of `0` its zeros are on `Re s = ½` and `Re s = 3/2` and its poles on `Re s = 1`, with a pole of order
+  `rank E(ℚ) + 1` at `s = 1` and a simple pole at `s = 2` (`RH.CurveZeta.zeros_on_lines`, `poles_on_line`, `pole_one`,
+  `pole_two`): the consequence of reciprocity and the Grand Riemann hypothesis that John Baez states for varieties, for
+  elliptic curves over ℚ.
 
 **This project's own.**
 
@@ -1045,6 +1065,9 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   construction of the Golay code (`RH.Turyn.golay_from_tensor`); the Riemann hypothesis for the zeta functions of the
   Hamming and Golay codes.
 - Ramanujan's bound for the supersingular Hecke family at every prime level (`RH.FltInputs.ramanujan_every_level`).
+- Weil's theorem for an elliptic curve over `𝔽_p` in its point-count form, `#E(𝔽_{pⁿ}) = pⁿ + 1 − αⁿ − βⁿ` for every `n`
+  (`RH.CurveZeta.count_eq`), and the local zeta function it gives, with no bound of Hasse's assumed
+  (`RH.CurveZeta.localZeta_eq`). Mathlib at this pin has neither.
 - The first law and Smarr's formula from the Kerr metric (`RH.GravityLaw.Horizon.first_law_of_metric`); Christodoulou's
   irreducible mass and the numbers of the Penrose process (`RH.PenroseProcess.christodoulou`); mode stability of the Kerr
   black hole for scalar waves at real frequency (`RH.GravityLaw.Greybody.hole_noMode_all`); Weyl's law on the modular table
@@ -1147,6 +1170,7 @@ what it needs if it is open.
 | Birch and Swinnerton-Dyer, the rank statement: for every elliptic curve `E` over ℚ, the order of `L(E, s)` at `s = 1` is the rank of `E(ℚ)` | `RH.DensityFunctional.weakBSD_rat` | OpenAI's proof (`WeierstrassCurve.Affine.Rat.weakBSD`), ported: its whole import cone, 14,697 modules, compiled here |
 | `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite, for every elliptic curve over ℚ | `RH.DensityFunctional.curveL_one_ne_zero_iff_finite` | this project, on OpenAI's proof and Michael Stoll's Mordell–Weil theorem |
 | Riemann hypothesis for elliptic curves over ℚ: every zero of `L(E, s)` with `Re s > 0` is on `Re s = 1` | `RH.DensityFunctional.curveL_zero_re_eq_one` | OpenAI's `EllipticRank.arithmetic`, ported |
+| The zeta function of every elliptic curve over ℚ, from its point counts over every `𝔽_{pⁿ}`, is `ζ(s) ζ(s − 1) / L(E, s)`; right of `0` its zeros are on `Re s = ½` and `3/2`, its poles on `Re s = 1` (of order `rank E(ℚ) + 1` at `s = 1`) and at `s = 2` | `RH.CurveZeta.hasProd_zetaFactor`, `zeros_on_lines`, `poles_on_line`, `pole_one`, `pole_two` | this project, on the Fermat tree's Tate module, Alpöge's Riemann hypothesis, and OpenAI's Riemann hypothesis for `L(E, s)` and rank statement |
 | Parity of the rank: the sign of the functional equation of `L(E, s)` is `(−1)^rank E(ℚ)` | `RH.DensityFunctional.sign_eq_neg_one_pow_rank` | this project, on OpenAI's proof and modularity |
 | Every squarefree `n ≡ 5`, `6` or `7 mod 8` is a congruent number: the area of a right triangle with rational sides | `RH.CongruentNumber.isCongruent_of_mod_eight` (from `isCongruent_of_mod_eight_eq_five`, `_six`, `_seven`) | this project, on the rows above, OpenAI's modularity, and Fermat's and Genocchi's descents (`1`, `2`, `3` and `10` are not congruent) |
 | In each class `1, 2, 3 mod 8`, an infinite family is not congruent: every prime `p ≡ 3 mod 8`, every `2p` with `p ≡ 5 mod 8` prime, every `pq` with `p ≠ q` primes `≡ 3 mod 8` | `RH.CongruentNumber.not_isCongruent_prime`, `not_isCongruent_two_mul_prime`, `not_isCongruent_mul_primes` | this project, Genocchi's descents at every prime of the class |
@@ -1268,6 +1292,11 @@ large `η`.
   `OverRationals`).
 - Mazur and Ribet's statement (`MazurRibet`); the end of the Fermat route does not need it, since OpenAI's Beal proof
   gives it in the tree.
+- The zeta function of a curve beyond `H¹`. At the bad primes the factor is still the motive's, not the point counts
+  (the nonsingular points of a singular cubic, `pⁿ − a_pⁿ` over `𝔽_{pⁿ}`, would add `∏_{p | N} (1 − p^{−s})`, zeros on
+  `Re s = 0` only). The symmetric powers of `L(E, s)`, whose Riemann hypothesis OpenAI claimed on 19 December without
+  Lean, are not stated; the tree has Langlands' argument that Ramanujan's bound is the trivial bound on every symmetric
+  power (`RH.BilliardBound.ramanujan_iff_symTrivial`).
 - Four statements of transcendence (Schanuel's conjecture and three consequences) are here as statements only.
 
 ## Check it yourself
