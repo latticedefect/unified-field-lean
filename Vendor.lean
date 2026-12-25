@@ -13445,6 +13445,7 @@ import Vendor.Whole.Dec25.LimitsAreArea.LimitsAreArea
 import Vendor.Whole.Dec25.LimitsAreArea.Lindenstrauss
 import Vendor.Whole.Dec25.LimitsAreArea.VagueLimits
 import Vendor.Whole.Dec25.LimitsAreArea.Weyl
+import Vendor.Whole.Dec25.MagneticPath.BondPath
 import Vendor.Whole.Dec25.MagneticPath.MagneticGap
 import Vendor.Whole.Dec25.MagneticPath.RatioPath
 import Vendor.Whole.Dec25.MagneticPath.SplitStep
