@@ -12420,6 +12420,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrWave
 import Vendor.Whole.Dec24.GravityLaw.Axioms.KerrWhole
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Linearised
 import Vendor.Whole.Dec24.GravityLaw.Axioms.ManyPoints
+import Vendor.Whole.Dec24.GravityLaw.Axioms.ModeStability
 import Vendor.Whole.Dec24.GravityLaw.Axioms.MyersPerryVacuum
 import Vendor.Whole.Dec24.GravityLaw.Axioms.QuantumWalls
 import Vendor.Whole.Dec24.GravityLaw.Axioms.RelabelDistance

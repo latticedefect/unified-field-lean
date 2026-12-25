@@ -31,7 +31,8 @@ coefficient of the hole for that mode.
   `((ω − mΩ₊)/ω) |holeT|²`, in `(0, 1]` for `ω > mΩ₊`, `ω > 0`.
 * On the band `ω (ω − mΩ₊) < 0` the normalised solution (`A ≠ 0`) and the uniqueness of `R`, `T` are proved from `NoMode`
   (`exists_hole_scattering_of_noMode`): a solution that is ingoing at the horizon and outgoing at infinity has zero amplitude. That
-  hypothesis is not proved here on the band.
+  hypothesis is not proved in this file on the band; it is proved in `Greybody/ModeStability.lean` (`hole_noMode_all`), which then
+  states the results below with no hypothesis (`hole_coeff_all`, `holeR_gt_one`).
 * `IsHoleUp`, **`hole_up`**: the solution that leaves the horizon as `e^{i(ω − mΩ₊)r*}` (the wave of `Bogoliubov.horizon_outgoing`)
   exists whenever a scattering solution with `ω ≠ 0`, `ω ≠ mΩ₊` does, and the ratio of its flux at infinity to its flux at the horizon
   is the same `1 − |R|²` (a signed ratio: negative on the band): `(ω/(ω − mΩ₊)) |T′|² = 1 − |R|²`.
@@ -46,8 +47,9 @@ coefficient of the hole for that mode.
   azimuthal number `−2πi(T_L + T_R)s` of the hidden-symmetry weights (`KerrWave.weight_eq_mode`; complex unless `s` is imaginary)
   satisfy `mΩ₊ = ω` for every `s`.
 
-What is not here: the values of `R` and `T`; `NoMode` on the band; the angular functions; a scattering solution at `ω = mΩ₊` or at
-`ω = 0`; anything about solutions for the extremal hole `a = M` (only its threshold is computed); that the Wronskian is the flux of the
+What is not here: the values of `R` and `T`; `NoMode` on the band (it is in `Greybody/ModeStability.lean`); the angular functions; a
+scattering solution at `ω = mΩ₊` or at `ω = 0`; anything about solutions for the extremal hole `a = M` (only its threshold is computed
+here; the solutions are in `Greybody/Extremal.lean`); that the Wronskian is the flux of the
 field on `kerrBL`; that the particles of `hawking_kerr` reach infinity with probability `greybody`; a map from the modes of the Weil form
 to `(ω, m)`.
 

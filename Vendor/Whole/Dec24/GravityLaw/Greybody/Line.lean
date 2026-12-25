@@ -25,7 +25,8 @@ import Vendor.Whole.Dec24.GravityLaw.Greybody.Jost
   factor as for the wave coming from `+∞`, and `IsScattering.norm_up_refl`, `|R′| = |R|`.
 
 For `ω q < 0` (the superradiant band of a rotating hole) `NoMode` is not proved here: it is the statement that there is no mode of
-real frequency that is ingoing at the horizon and outgoing at infinity.
+real frequency that is ingoing at the horizon and outgoing at infinity. For the Kerr hole with `a < M` it is `hole_noMode_all` in
+`ModeStability.lean`.
 
 On the proof path: `Greybody.lean` takes `Q` to be the coefficient of the radial equation of Kerr.
 -/

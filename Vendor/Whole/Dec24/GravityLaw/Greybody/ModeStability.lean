@@ -157,7 +157,7 @@ theorem holeR_gt_one (ha : 0 ≤ a) (h : a < M) (hom : 0 < om) (hband : om < m *
     1 < ‖holeR M a om m lam‖ := by
   have hq : om - m * omp M a ≠ 0 := (sub_neg.2 hband).ne
   obtain ⟨v, v', hs⟩ := hole_coeff_all ha h hom.ne' hq lam
-  exact (hole_norm_R ha h hom hq hs).2.1 hband
+  exact (hole_norm_R ha h hom hq hs).2.2 hband
 
 /-- Above the threshold, `mΩ₊ < ω` with `ω > 0`, it has modulus less than one. -/
 theorem holeR_lt_one (ha : 0 ≤ a) (h : a < M) (hom : 0 < om) (habove : m * omp M a < om) (lam : ℝ) :
