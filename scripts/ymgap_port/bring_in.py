@@ -34,17 +34,32 @@ IMPORTS = {
     'YMGap.WilsonPencil': ['Vendor.Whole.Nov15.YmKreinPencil.WilsonPencil'],
     'YMGap.PlaquetteLetter': ['YmGapWick.PlaquetteLetter'],
     'YMGap.KerrOrbits': ['Definitions.Def_U64_KerrOrbits'],
+    'ChallengeSpec': ['OpenaiYm.ChallengeSpec'],
+    'PublicWilson': ['OpenaiYm.PublicWilson'],
+    'WilsonBridge': [HERE + 'WilsonBridge'],
 }
 for x in ['WickAngle', 'LadderGap', 'HalfBlock', 'E8Block', 'Level167Curves', 'Ramanujan167a', 'Ramanujan167b', 'Level23',
           'Flip167', 'HorizonFlip', 'SurfaceGravity', 'ErgoHecke', 'ZeroPair', 'BlockAndCurve', 'QuaternionLadder', 'NormTwo',
-          'LadderBridge', 'PlaquetteCell', 'ErgoStiffness', 'HoloCoupling']:
+          'LadderBridge', 'PlaquetteCell', 'ErgoStiffness', 'HoloCoupling', 'WilsonLoop', 'WilsonLaw', 'LinkClasses',
+          'TimeReflection', 'HalfEnergy', 'ReflectionSplit', 'ReflectionPositivity', 'Translation', 'CenterSymmetry',
+          'TwistedTrace', 'PinnedStiffness', 'TwistRatio', 'StiffnessPair', 'TraceDoubling', 'TraceConcentration',
+          'SliceGaussLaw', 'FluxSectors', 'TomboulisYaffe', 'ReflectionSchwarz', 'WilsonDoubling', 'VortexMerge',
+          'VortexChain', 'KanazawaTheorem2', 'KanazawaEndgame']:
     IMPORTS['YMGap.' + x] = [HERE + x]
 
 # OpenAI modules to copy into the port (module name in the submission -> same name under `OpenaiYm.`).
 OPENAI = ['YM.Space.Configurations', 'YM.Space.Orthogonal', 'YM.Mink.Geometry', 'YM.Mink.Lorentz', 'YM.Mink.Boost']
+# The 33 modules that the import cone of ym_gap's `KanazawaEndgame` (the Tomboulis-Yaffe bound on the Wilson loops) adds to the
+# port (Tom 2026-12-24: "wire the stiffness to the wilson area law").
+OPENAI += ('YM.Analysis.Nonnegative YM.Analysis.Symmetric YM.Euclid.Register YM.Euclid.Table YM.Euclid.Test '
+           'YM.Extraction.LatticeFamily YM.Extraction.Limits YM.Extraction.Orders YM.Extraction.Patch YM.Gauge.Casimir '
+           'YM.Gauge.Colors YM.Gauge.Curvature YM.Labels.Action YM.Labels.Basis YM.Labels.Grading YM.Labels.Jet '
+           'YM.Labels.Polynomial YM.Labels.Reference YM.Lattice.Scale YM.RG.Activities YM.RG.ActivityBounds YM.RG.Block '
+           'YM.RG.Bounded YM.RG.History YM.RG.Masks YM.RG.Measurable YM.RG.Patch YM.RG.PathActions YM.RG.Push '
+           'YM.Source.Construction YM.Source.Insertion YM.Source.Local YM.Source.Preservation').split()
 # Modules whose repair for this pin was made in the full port that was cut on 2026-12-24: taken from that commit as they stood
 # there (`-- PORT:` lines inside), not repaired a second time.
-REPAIRED = {'YM.Space.Orthogonal': 'b4d18c857'}
+REPAIRED = {'YM.Space.Orthogonal': 'b4d18c857', 'YM.Euclid.Table': '0c3c3f240', 'YM.Labels.Jet': '0c3c3f240'}
 
 # Per file: imports dropped (their declarations are in the cut ranges), extra imports, cuts, repairs.
 # A cut is (first line, last line, note); line numbers are those of the source file.
@@ -151,6 +166,53 @@ FILES = {
              "below."),
         ],
     ),
+    # The lattice's own stiffness line (Tom 2026-12-24: "wire the stiffness to the wilson area law"): the Wilson law and its
+    # loops on the public lattice of `OpenaiYm.ChallengeSpec`, the twisted partition functions, the stiffness of a cell and
+    # its reading as a pair of levels. Their import cone is these twelve files and three files of `Ports/OpenaiYm`.
+    'WilsonLoop': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'WilsonLaw': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'TimeReflection': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'LinkClasses': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'ReflectionPositivity': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'ReflectionSplit': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'HalfEnergy': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'Translation': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'CenterSymmetry': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'TwistedTrace': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'PinnedStiffness': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'TwistRatio': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'StiffnessPair': dict(
+        drop=['YMGap.StiffnessDoor'],
+        extra=[HERE + 'PinnedStiffness'],
+        cuts=[
+            (167, 178, "the source's `stiffness_eq_ergo` is cut here: it needs `pairStiff_eq_ergo`, cut from `ErgoStiffness` "
+                       "in this build (`ergoOut` of ym_gap's `CubeA1gTouch`)."),
+            (203, 218, "the source's `stiffnessBound_iff_pair` is cut here: it needs `StiffnessBound` of ym_gap's "
+                       "`StiffnessDoor`, which imports OpenAI's whole construction through `BoxDoor`."),
+            (277, 309, "the source's section \"The rungs of `E₈` at the door\" (`neg_two_mul_le_log`, "
+                       "`doorStiffE_iterate_le`) is cut here: it needs `stiffE` and `stiffE_iterate_le`, cut from "
+                       "`ErgoStiffness` in this build."),
+        ],
+        repairs=[
+            ("open MeasureTheory PinnedStiffness StiffnessDoor ErgoStiffness SurfaceGravity\n"
+             "open E8Block CubeSkeleton PlaquetteLevels",
+             "open MeasureTheory PinnedStiffness ErgoStiffness SurfaceGravity -- PORT: the source also opened `StiffnessDoor`, "
+             "`E8Block`, `CubeSkeleton` and `PlaquetteLevels`, used only in the ranges cut below."),
+        ],
+    ),
+    # The Tomboulis-Yaffe bound on the Wilson loops of the lattice, `KanazawaEndgame.tomboulis_yaffe`, and its import cone.
+    'TraceDoubling': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'TraceConcentration': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'SliceGaussLaw': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'FluxSectors': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'TomboulisYaffe': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'ReflectionSchwarz': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'WilsonBridge': dict(src='.lake/ym_gap/WilsonBridge.lean', drop=[], extra=[], cuts=[], repairs=[]),
+    'WilsonDoubling': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'VortexMerge': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'VortexChain': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'KanazawaTheorem2': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'KanazawaEndgame': dict(drop=[], extra=[], cuts=[], repairs=[]),
 }
 
 
@@ -168,7 +230,7 @@ def wrap(prefix, text, width=128):
 
 def bring(name):
     spec = FILES[name]
-    src = os.path.join(SRC, name + '.lean')
+    src = spec.get('src', os.path.join(SRC, name + '.lean'))
     lines = open(src).read().split('\n')
     out, imports, dropped = [], [], []
     cut_at = {a: (b, note) for a, b, note in spec['cuts']}
@@ -182,9 +244,14 @@ def bring(name):
             if mod in spec['drop']:
                 dropped.append(mod)
             else:
-                if mod not in IMPORTS:
+                if mod in IMPORTS:
+                    imports += IMPORTS[mod]
+                elif mod.startswith('YM.'):
+                    imports.append('OpenaiYm.' + mod)
+                elif mod.startswith('Mathlib.'):
+                    imports.append(mod)
+                else:
                     raise SystemExit(f'{name}: no mapping for import {mod}')
-                imports += IMPORTS[mod]
             i += 1
             continue
         if in_imports and line.strip() and not m:
@@ -209,7 +276,8 @@ def bring(name):
     ncut = sum(b - a + 1 for a, b, _ in spec['cuts'])
     if lines and lines[-1] == '':
         n -= 1
-    head = wrap('-- PORT: ', f"ym_gap `YMGap/{name}.lean` (latticedefect/ym_gap; on disk as `.lake/ym_gap/YMGap/{name}.lean`), brought "
+    rel = os.path.relpath(src, '.lake/ym_gap')
+    head = wrap('-- PORT: ', f"ym_gap `{rel}` (latticedefect/ym_gap; on disk as `{src}`), brought "
                 f"into the build beside `LadderGap` on 2026-12-24 by `scripts/ymgap_port/bring_in.py`. The import lines are "
                 f"rewritten to this repository's modules" + (f"; the imports {', '.join('`' + d + '`' for d in dropped)} are "
                 f"dropped" if dropped else '') + (f"; {len(spec['cuts'])} ranges ({ncut} of {n} lines) that need ym_gap's or "

@@ -207,7 +207,8 @@ theorem idealAct_span_singleton (α : 𝓞 (qfield p)) {I : Submodule ℤ ℍ[�
 
 /-- **`(r, ℓ) · I = r I + ℓ I`** for an `𝒪_K`-lattice. -/
 theorem idealAct_span_pair (r : 𝓞 (qfield p)) (ℓ : ℕ) {I : Submodule ℤ ℍ[ℚ, a, b]} (hI : R.IsStable I) :
-    R.idealAct (Ideal.span {r, (ℓ : 𝓞 (qfield p))}) I = R.embO r • I ⊔ (ℓ : ℤ) • I := by
+    R.idealAct (Ideal.span {r, (ℓ : 𝓞 (qfield p))}) I = R.embO r • I ⊔ (ℓ : ℍ[ℚ, a, b]) • I := by
+  have hℓ : R.embO (ℓ : 𝓞 (qfield p)) = (ℓ : ℍ[ℚ, a, b]) := by simp [embO]
   apply le_antisymm
   · apply R.idealAct_le
     intro γ hγ y hy
@@ -216,24 +217,17 @@ theorem idealAct_span_pair (r : 𝓞 (qfield p)) (ℓ : ℕ) {I : Submodule ℤ 
     refine add_mem (Submodule.mem_sup_left ?_) (Submodule.mem_sup_right ?_)
     · rw [← mul_assoc, embO_comm, mul_assoc]
       exact Submodule.smul_mem_pointwise_smul (R.embO s * y) (R.embO r) I (hI s y hy)
-    · have hℓ : R.embO (ℓ : 𝓞 (qfield p)) = (ℓ : ℍ[ℚ, a, b]) := by
-        simp [embO]
-      rw [← mul_assoc, hℓ, ← Nat.cast_comm, mul_assoc]
-      have hz : (ℓ : ℍ[ℚ, a, b]) * (R.embO t * y) = ((ℓ : ℤ) : ℤ) • (R.embO t * y) := by
-        rw [zsmul_eq_mul]; push_cast; rfl
-      rw [hz]
-      exact Submodule.smul_mem_pointwise_smul _ _ _ (hI t y hy)
+    · rw [← mul_assoc, hℓ, ← Nat.cast_comm, mul_assoc]
+      exact Submodule.smul_mem_pointwise_smul (R.embO t * y) (ℓ : ℍ[ℚ, a, b]) I (hI t y hy)
   · apply sup_le
     · intro z hz
       obtain ⟨y, hy, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hz
       exact R.mul_mem_idealAct (Ideal.subset_span (Set.mem_insert r _)) hy
     · intro z hz
       obtain ⟨y, hy, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hz
-      have h1 : R.embO (ℓ : 𝓞 (qfield p)) * y = (ℓ : ℤ) • y := by
-        have hℓ : R.embO (ℓ : 𝓞 (qfield p)) = (ℓ : ℍ[ℚ, a, b]) := by simp [embO]
-        rw [hℓ, zsmul_eq_mul]; push_cast; rfl
-      rw [← h1]
-      exact R.mul_mem_idealAct (Ideal.subset_span (Set.mem_insert_of_mem r (Set.mem_singleton _))) hy
+      have := R.mul_mem_idealAct (𝔞 := Ideal.span {r, (ℓ : 𝓞 (qfield p))})
+        (Ideal.subset_span (Set.mem_insert_of_mem r (Set.mem_singleton _))) hy
+      rwa [hℓ] at this
 
 /-- Left multiplication by an element of `K` commutes with the action. -/
 theorem idealAct_smul (𝔞 : Ideal (𝓞 (qfield p))) (κ : qfield p) (I : Submodule ℤ ℍ[ℚ, a, b]) :

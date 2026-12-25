@@ -1,8 +1,25 @@
-import Vendor.Whole.Dec24.PenroseProcess.MyersPerryProcess
+import Vendor.Whole.Dec24.PenroseProcess.StiffnessAreaLaw
 
-/-! The axioms of the theorems of `RH.PenroseProcess`, in `PenroseProcess.lean` and `MyersPerryProcess.lean`, and of the two
-ym_gap modules brought into the build for them. -/
+/-! The axioms of the theorems of `RH.PenroseProcess`, in `PenroseProcess.lean`, `MyersPerryProcess.lean` and
+`StiffnessAreaLaw.lean`, and of the ym_gap modules brought into the build for them (`ErgoStiffness`, `HoloCoupling`,
+`StiffnessPair`, `TwistRatio`). -/
 
+#print axioms RH.PenroseProcess.rp_pair
+#print axioms RH.PenroseProcess.sqrt_mul_le_half
+#print axioms RH.PenroseProcess.irrShare_pair
+#print axioms RH.PenroseProcess.spin_sq_eq
+#print axioms RH.PenroseProcess.double_ratio_share
+#print axioms RH.PenroseProcess.photon_spin
+#print axioms RH.PenroseProcess.wilson_factor_eq_spin
+#print axioms RH.PenroseProcess.wilson_area_law_share
+#print axioms RH.PenroseProcess.tension_share
+#print axioms RH.PenroseProcess.hecke_adjoint_area_law_areas
+#print axioms RH.PenroseProcess.hecke_adjoint_area_law_stiffness
+#print axioms RH.PenroseProcess.doorStiff_horizons
+#print axioms RH.PenroseProcess.vortex_ratio_eq_velocity
+#print axioms RH.PenroseProcess.vortex_deficit_eq_stiffness
+#print axioms RH.PenroseProcess.vortex_deficit_eq_mined
+#print axioms RH.PenroseProcess.vortex_deficit_le
 #print axioms RH.PenroseProcess.mpAreaUnit_eq
 #print axioms RH.PenroseProcess.mpAreaUnit_kerr
 #print axioms RH.PenroseProcess.mpKappa_pos
@@ -88,3 +105,32 @@ ym_gap modules brought into the build for them. -/
 #print axioms YangMills.HoloCoupling.holo_eq
 #print axioms YangMills.HoloCoupling.pairStiff_eq_share
 #print axioms YangMills.HoloCoupling.holo_odds
+#print axioms YangMills.StiffnessPair.pairX_add_pairY
+#print axioms YangMills.StiffnessPair.pairX_sub_pairY
+#print axioms YangMills.StiffnessPair.pairY_le_pairX
+#print axioms YangMills.StiffnessPair.velocity_pair
+#print axioms YangMills.StiffnessPair.velocity_pair_pos
+#print axioms YangMills.StiffnessPair.secondDiff_eq_velocity
+#print axioms YangMills.StiffnessPair.one_sub_two_pairStiff
+#print axioms YangMills.StiffnessPair.cellX_add_cellY
+#print axioms YangMills.StiffnessPair.cell_velocity_pos
+#print axioms YangMills.StiffnessPair.stiffness_eq_velocity
+#print axioms YangMills.StiffnessPair.stiffness_eq_pairStiff
+#print axioms YangMills.StiffnessPair.stiffness_le_iff_velocity
+#print axioms YangMills.StiffnessPair.stiffness_le_iff_pairStiff
+#print axioms YangMills.StiffnessPair.pairStiff_cell_le
+#print axioms YangMills.StiffnessPair.doorStiff_pos
+#print axioms YangMills.StiffnessPair.doorStiff_double
+#print axioms YangMills.StiffnessPair.two_log_cosh_eq
+#print axioms YangMills.StiffnessPair.two_log_cosh_lt
+#print axioms YangMills.StiffnessPair.doorStiff_double_lt
+#print axioms YangMills.TwistRatio.cellZ_mul_inv
+#print axioms YangMills.TwistRatio.sqrt_cellZ_mul_inv
+#print axioms YangMills.TwistRatio.max_cellZ_ge
+#print axioms YangMills.TwistRatio.involutive_sheet
+#print axioms YangMills.TwistRatio.cellZ_of_involutive
+#print axioms YangMills.TwistRatio.vortexFreeEnergy_eq
+#print axioms YangMills.TwistRatio.cellZ_ge_of_le
+#print axioms YangMills.TwistRatio.cellZ_ge_of_stiffness_le
+#print axioms YangMills.TwistRatio.cellZ_ge_of_involutive_le
+#print axioms YangMills.TwistRatio.cellZ_involutive_ge_start
