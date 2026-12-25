@@ -207,6 +207,11 @@ theorem sig_diff (a : ℝ) (x : ℝ × ℝ) : DifferentiableAt ℝ (fun p : ℝ 
 theorem bigB_diff (m a : ℝ) (x : ℝ × ℝ) : DifferentiableAt ℝ (fun p : ℝ × ℝ => bigB m a p.1 p.2) x := by
   unfold bigB; fun_prop
 
+theorem div_diff {f g : ℝ × ℝ → ℝ} {x : ℝ × ℝ} (hf : DifferentiableAt ℝ f x) (hg : DifferentiableAt ℝ g x) (h : g x ≠ 0) :
+    DifferentiableAt ℝ (fun p => f p / g p) x := by
+  simp only [div_eq_mul_inv]
+  exact hf.fun_mul (hg.fun_inv h)
+
 theorem QQ_aux (E m a r B X Y S T : ℝ) :
     E * (-(2 * m * a * r) / B) * (2 * m * a * X / B ^ 2 * S + 2 * m * a * r * Y / B ^ 2 * T) =
       a ^ 2 * (-(E * (2 * m) ^ 2 * r) / B * ((X * S + r * Y * T) / B ^ 2)) := by ring
@@ -255,8 +260,7 @@ theorem HoleEnd.partial_kerrQ (h : HoleEnd m a k) (hq : q ∈ wedge k) (i : Fin 
   rw [e]
   refine (chart_chain (Φ := fun r c => -(2 * m * a * r) / bigB m a r c) m h.hk hq ?_ ?_ ?_).2 i
   · have hn : DifferentiableAt ℝ (fun p : ℝ × ℝ => -(2 * m * a * p.1)) (rK m k q, cK k q) := by fun_prop
-    refine hn.fun_div (bigB_diff m a _) ?_
-    exact hB.ne'
+    exact div_diff hn (bigB_diff m a _) hB.ne'
   · refine ((((hasDerivAt_id' _).const_mul (2 * m * a)).fun_neg).fun_div (bigB_dr m a _ _) hB.ne').congr_deriv ?_
     ring
   · refine ((hasDerivAt_const _ (-(2 * m * a * rK m k q))).fun_div (bigB_dc m a _ _) hB.ne').congr_deriv ?_
@@ -490,7 +494,7 @@ theorem HoleEnd.spin_potential (h : HoleEnd m a k) (hq : q ∈ wedge k) :
   · unfold spinPot
     have n1 : DifferentiableAt ℝ (fun p : ℝ × ℝ => 3 * p.2 - p.2 ^ 3) (rK m k q, cK k q) := by fun_prop
     have n2 : DifferentiableAt ℝ (fun p : ℝ × ℝ => a ^ 2 * (p.2 * (1 - p.2 ^ 2) ^ 2)) (rK m k q, cK k q) := by fun_prop
-    have n3 := n2.fun_div (sig_diff a (rK m k q, cK k q)) (by exact hS.ne')
+    have n3 := div_diff n2 (sig_diff a (rK m k q, cK k q)) hS.ne'
     exact (n1.fun_add n3).const_mul _
   · unfold spinPot
     refine ((((hasDerivAt_const _ (a ^ 2 * (cK k q * (1 - cK k q ^ 2) ^ 2))).fun_div (sig_dr a _ _) hS.ne').const_add _).const_mul _).congr_deriv ?_
@@ -545,7 +549,7 @@ theorem HoleEnd.mass_potential (h : HoleEnd m a k) (hq : q ∈ wedge k) :
     ring
   · unfold massPot
     have n1 : DifferentiableAt ℝ (fun p : ℝ × ℝ => 2 * m * (p.2 * (p.1 ^ 2 + a ^ 2))) (rK m k q, cK k q) := by fun_prop
-    exact n1.fun_div (sig_diff a (rK m k q, cK k q)) (by exact hS.ne')
+    exact div_diff n1 (sig_diff a (rK m k q, cK k q)) hS.ne'
   · unfold massPot
     have i := hasDerivAt_id' (rK m k q)
     refine (((((i.fun_pow 2).add_const (a ^ 2)).const_mul (cK k q)).const_mul (2 * m)).fun_div (sig_dr a _ _) hS.ne').congr_deriv ?_

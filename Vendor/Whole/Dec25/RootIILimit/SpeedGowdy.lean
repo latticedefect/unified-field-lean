@@ -14,7 +14,7 @@ import Vendor.Whole.Dec25.RootIILimit.Statement
   `W τ = W σ`; **`not_clauses_weak`**: then all its fields commute, the clause `signal` fails, and it is not a field for Root II. For `zWeak`, where `ħ Z (n+1)²` tends to `1`, no such statement
   is proved, and none that the field moves. At the other end, `Z` larger than `√n`, `SliceNumbers.numbers_gowdy` has the fields become numbers. **For `Z = 1` `UniformSpeed` stays open.**
 * `UniformEnergyUpTo ℓ` (a named proposition): the energy above the lowest one, times the rate, is at most a constant times `ℓ n`. `ℓ = 1` is `UniformEnergy`. **`uniformTimes_gowdy_of_upTo`**: if it holds
-  and `ħ Z ħ n · ℓ n` is bounded, `UniformTimes` follows. With `ℓ n = log (n + 2)`, the growth in the free analogue (`SpeedFree.sum_above_log` for the upper bound), it asks for
+  and `ħ Z ħ n · ℓ n` is bounded, `UniformTimes` follows. With `ℓ n = 1 + log (n + 1)` (the theorem needs `1 ≤ ℓ n` for every `n`, which `log (n + 2)` fails at `n = 0`), the growth in the free analogue (`SpeedFree.sum_above_log` for the upper bound), it asks for
   `Z` of the size `1/log n`. Conditional.
 
 Used by name: `uniformSpeed_of_size`, `uniformTimes_of_size`, `still_of_size`, `uniformSpeed_of_weighted` (`SpeedEnergy.lean`), `rateBound_gowdy`, `uniformTimes_gowdy_of_speed`,

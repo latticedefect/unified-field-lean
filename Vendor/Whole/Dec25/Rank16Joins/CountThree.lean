@@ -26,6 +26,8 @@ ratio are in `ThreeJoins.lean`.
 -/
 
 set_option autoImplicit false
+set_option maxRecDepth 20000
+set_option linter.constructorNameAsVariable false
 
 namespace RH.Rank16Joins
 
@@ -164,7 +166,7 @@ theorem vecCount_three : vecCount 3 H2 1 = 8294400 := by
   · intro vb _
     exact Fin.append_castAdd_natAdd
   · rintro ⟨u, w⟩ _
-    simp
+    exact Prod.ext (funext fun i => Fin.append_left u w i) (funext fun i => Fin.append_right u w i)
 
 /-- **`E8 ⊕ E8` has `4147200` 3-neighbours in the class of `D16⁺`**, from the lattices. -/
 theorem genusNbr_three : genusNbr 3 0 1 = 4147200 := by

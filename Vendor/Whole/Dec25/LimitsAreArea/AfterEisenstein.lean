@@ -34,8 +34,12 @@ New:
 What `arith_bound` gives and what it does not. `arith_bound` (`y · A(x/y)⁴ ≤ 2¹²⁸ A(x)⁴` for `A(X) = Σ_{n ≤ X} |b(n)|²`)
 bounds the coefficient sum at a smaller scale by the sum at a larger one. Through `mass_eq` this bounds the mass high in
 the cusp by the mass of the tile, which is `eis_coeff_le`: an upper bound, uniform in `j`, for profiles above height `1`.
-It gives no lower bound, and no upper bound for profiles reaching below height `1` from the arithmetic alone (below `1`
-the uniform bound comes from the geometry, `lintegral_above_lt_top` per wave, not uniformly). A lower bound for the mass in
+(An independent check, 2026-12-25, corrected two statements made here before. First, the same cusp bound does give a
+lower bound uniform in `j` for wide profiles: for `h ≥ 1` on `[½, Y]`, `Y ≥ 1`, the unfolded integral is at least
+`2(1 − 2³² Y^{−1/4})`, since the mass missing from the window is the mass above `Y`; compiled in the checker's file, not
+stated in this module. Second, for profiles reaching below height `1` there is a uniform upper bound from geometry alone:
+the incomplete Eisenstein series is bounded on the tile and each wave has mass `1`.) What the arithmetic does not give is
+a lower bound for a narrow window. A lower bound for the mass in
 a window `[Y₁, Y₂]` needs `A(x/Y) ≥ c A(x)`, the other direction, which is the Rankin–Selberg asymptotic `A(x) ∼ c_j x`
 with control of `c_j` — the residue of `rsR` at `1` with the size of `rsR` on `Re w = ½`, i.e. `SymSqLine`
 (`AfterSymSq.lean`). The Hecke recursion with `b(1) = 1` alone cannot give it: a large `b(p)` at one small prime puts a

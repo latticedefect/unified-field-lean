@@ -5,8 +5,8 @@ import Vendor.Whole.Dec25.RootIILimit.SeedCollapse
 
 The coupling of neighbouring points at the time `τ` is `ε = e^{−2τ}/(ħZ)²`, so at late times it is as small as one likes, uniformly in `n`, when `Z` is bounded below.
 
-* `WeakGap T` (a named proposition, **not proved**): for some `ε₀, γ > 0` the gap of the Hamiltonian of `n + 1` points is at least `γ` for all `n` and all `ε ≤ ε₀`. At `ε = 0` it is
-  `gap_zero`; for `ε ≤ c/(n + 1)` it is `gap_lower`. The range that is missing is `c/(n + 1) < ε ≤ ε₀`.
+* `WeakGap T` (a named proposition here; **proved** the same day as `weakGap` in `FlipGap.lean`, from `CircleBox.exists_uniform_gap`): for some `ε₀, γ > 0` the gap of the Hamiltonian of `n + 1` points is at least `γ` for all `n` and all `ε ≤ ε₀`. At `ε = 0` it is
+  `gap_zero`; for `ε ≤ c/(n + 1)` it is `gap_lower`. The range `c/(n + 1) < ε ≤ ε₀` is covered by `weakGap`.
 * **`no_field_of_weakGap`**: under `WeakGap`, with `Z ħ n ≥ z > 0` and insertions of a slope bounded in `n`, no field has both the clause on the evolution and `GowdyField.Clauses`.
 * **`renormalised_no_field`**: so with `Renormalised`, the condition of `RootII'`, there is `δ > 0` such that this holds for all `ħ < δ`.
 
@@ -29,7 +29,8 @@ open scoped Topology InnerProductSpace NNReal Real
 
 variable {κ : Type*} (T : WaveSystem κ) {L : ℝ}
 
-/-- **A gap uniform in the number of points at weak coupling of neighbours.** Not proved. -/
+/-- **A gap uniform in the number of points at weak coupling of neighbours.** A hypothesis in this file; a theorem of the tree
+(`weakGap`, `FlipGap.lean`). -/
 def WeakGap : Prop := ∃ ε₀ γ : ℝ, 0 < ε₀ ∧ 0 < γ ∧ ∀ (n : ℕ) (ε : ℝ), 0 ≤ ε → ε ≤ ε₀ → γ ≤ gapN T n ε
 
 variable {T}

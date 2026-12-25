@@ -133,6 +133,7 @@ theorem gowdy_first_law {σ : ℝ} {x : HN (n + 1)} (hx : ‖x‖ = 1) {q : ℝ 
   have e1 : rate L (gRen Z ħ) (cCl ħ) n = fun _ => ρ := funext (gRen_rate n hn hL)
   have e2 : ∀ t, eps (gRen Z ħ) n t = ε t := gRen_eps n hn.le
   have hρ : 0 < ρ := by positivity
+  generalize meanV (vac T (n + 1) (eps_nonneg (gRen Z ħ) n τ)) = m at h2 h3 ⊢
   simp only [e1, e2] at h1 h2 h3 h4
   exact ⟨h1.congr_deriv (by ring), h2.congr_deriv (by ring), h3.congr_deriv (by ring), mul_nonneg hρ.le h4⟩
 

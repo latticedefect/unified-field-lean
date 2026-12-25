@@ -11,7 +11,8 @@ import Vendor.Whole.Dec25.RootIILimit.SeedGap
   gives at every time `τ` a bound `(n + 1)(λ_1 − λ_0)(ε_n(τ)) ≤ C(τ)` for all `n`. The gap of the Hamiltonian in units of the lattice has to close like `1/n`.
 * **`renormalisation_small`**: and so `(ħ Z ħ n)²/(n + 1) → 0`: a renormalisation of the size `√n` or more is excluded.
 
-These are necessary conditions. Whether the gap closes for a bounded `Z` is not decided here.
+These are necessary conditions. For `Z` bounded below the gap does not close at late times (`weakGap`, `FlipGap.lean`), so `CoreInputs'` fails there:
+`core_Z_zero`, `no_core_one` (`SeedRun.lean`).
 
 Used by name: `insertion_near_line`, `gap_lower` (`SeedGap.lean`), `latMade`, `EvolutionClause` (`Statement.lean`), `exists_field_all`, `CoreInputs'` (`Existence.lean`),
 `flow_translation`, `gRen_data` (`FlowUnique.lean`). `RH.GravityLaw.CircleBox.ym_uniformTime_trivial` is the same exclusion for the Yang–Mills lattice (a uniform gap in lattice units

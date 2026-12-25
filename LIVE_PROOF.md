@@ -12,9 +12,10 @@
 >
 > **Where it stands** (reviewed against the Lean on 2026-12-25; Tom: "review where we are in the proof and update the proof path").
 > - **Root I is a Lean theorem**, `RH.GravityLaw.Root.RootI`: 45 clauses, no hypothesis (§1). Of the eight fields of
->   `RH.GravityLaw.Root.OpenInputs` two are now proved, both on 2026-12-25: `WaveEdge` (`RH.GravityLaw.Root.waveEdge`) and `NoEscape`
->   (`RH.GravityLaw.NoEscapeProof.noEscape`). Six are left: three on the waves' arithmetic, one for the classical limit
->   (`LimitsAreArea`), two for many points.
+>   `RH.GravityLaw.Root.OpenInputs` three are now proved, all on 2026-12-25: `WaveEdge` (`RH.GravityLaw.Root.waveEdge`), `NoEscape`
+>   (`RH.GravityLaw.NoEscapeProof.noEscape`) and `SymSqEntire` (`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`). Five are
+>   left: two on the waves' arithmetic (`RamanujanPetersson`, `WaveZerosOnLine`), one for the classical limit
+>   (`LimitsAreArea`), two for many points (`ContinuumCore T`, `RootII`).
 > - **Root II is a Lean statement**, `RH.GravityLaw.Root.RootII`, for the metrics with one direction of dependence. It is not proved,
 >   and its check found three defects in the statement (§3). Its finite-lattice parts are theorems.
 > - **The Yang–Mills gap is open at the same link**, `SmallBox N β` at weak coupling (§2, link 5). Around it, proved and now on this
@@ -64,9 +65,9 @@ folder is in `Vendor.lean`. The independent check is `notes/Root.verify.md` (thi
 3. That the high-energy states follow the classical bounces. That is `ClassicalLimit.QuantumUniqueErgodicity`, which follows from
    two of the open inputs.
 
-**The open inputs**: `RH.GravityLaw.Root.OpenInputs` (`Root/OpenInputs.lean:37`), eight fields. Two are proved: `edge`
-(`RH.GravityLaw.Root.waveEdge`, 2026-12-25) and `no_escape` (`RH.GravityLaw.NoEscapeProof.noEscape`, 2026-12-25); the other
-six are not. `rootI_conditional`
+**The open inputs**: `RH.GravityLaw.Root.OpenInputs` (`Root/OpenInputs.lean:37`), eight fields. Three are proved: `edge`
+(`RH.GravityLaw.Root.waveEdge`, 2026-12-25), `no_escape` (`RH.GravityLaw.NoEscapeProof.noEscape`, 2026-12-25) and `symSq_entire`
+(`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`, 2026-12-25); the other five are not. `rootI_conditional`
 (same file) proves the clauses that need them from the first six. Every Lean file that names one of them was read on 2026-12-25:
 each either takes it as a hypothesis or proves an equivalent form.
 
@@ -75,8 +76,8 @@ each either takes it as a hypothesis or proves an equivalent form.
 | `WaveRamanujan.RamanujanPetersson` | `(Re λ_p)² ≤ 4p` for every odd Hecke wave and every prime | Hartnoll–Yang's glued factor is a pure phase on the half line, for every wave and every finite set of primes (`wave_adelic_rp`); `hy_level_waves`; the trivial bound on the symmetric square (`symTrivial_two_rp`) | six equivalent forms: Unterberger's weak Theorem 8.4 (`rp_iff_unterberger`); the trivial bound on every symmetric power (`rp_iff_symTrivial`); no wave's hole has two horizons at any prime (`HoleLattice.rp_iff_no_two_horizons`); every Hecke value is `p^ρ + p^(1−ρ)` at a point of the critical line (`rp_iff_line`); no wave's hole has a wedge of bulk time (`KerrChiral.rp_iff_no_bulk_time`); the decay `e^{−τ/2}` balances the covers (`RH.PrimeLayer`, `rp_iff_balanced`). Ramanujan is proved for the Brandt walks at every prime level (§4); no theorem carries it to the waves |
 | `WaveRamanujan.WaveZerosOnLine` | the zeros of `Λ` of every wave in `½ < Re w < 3/2` have `Re w = 1` | with `WaveEdge`, every zero of every wave's `L`-function is on its centre line (`zeros_on_line_of_edge`) | `zeros_in_strip` (the closed strip, a clause of `RootI`). It follows from a bound on prime sums, `WavePrimeSum`: `Σ_{n ≤ x} Λ_ψ(n) = O(x^{½+ε})` (`RH.WavePrimeDoor.waveZerosOnLine_of_primeSum`), and inside the cone from the first layer alone (`RH.PrimeLayer`, `wavePrimeSum_of_firstLayer`). It follows from `DedekindFactor` for every wave by the tree's ERH (`waveZerosOnLine_of_dedekindFactor`); `DedekindFactor` is supplied for no wave |
 | `Root.WaveEdge` | `Λ` of every wave has no zero on `Re w = 3/2` | the second hypothesis of `zeros_on_line_of_edge` | **proved** (2026-12-25, `Vendor/Whole/Dec25/WaveEdge/`): `waveEdge : WaveEdge`, no hypothesis. Off the real point (`lambda_ne_zero_edge_of_im_ne`): Hadamard's and de la Vallée Poussin's inequality with the Rankin–Selberg series in the place of `ζ`, `1 ≤ ‖ζ(2σ)² (∑ b(n)² n^{−σ})² L(σ + it)⁴ ζ(σ) ζ(σ + 2it)‖` for `σ > 1` (`edge_euler_ineq`), poles of order 3 against a zero of order 4. At the real point (`lambda_three_halves_ne_zero`): Landau's argument. The Dirichlet series `ζ · L² · ζ(2·) · ∑ b(n)² n^{−·}` has coefficients `≥ 0` (Newton's identity at each prime, `exists_landau_coeffs`); if `Λ(3/2) = 0` it is entire (`exists_landau_entire`), so positive at every real point, and it vanishes at `−2` with `ζ`. So with `WaveZerosOnLine` alone every zero of every wave's `Λ` is on `Re w = 1`, and the first Sato–Tate moment holds with no edge hypothesis left (`RH.PrimeLayer`, `stMoment_one_of_edge`) |
-| `WaveRamanujan.SymSqEntire` | the completed symmetric square of every wave agrees with an entire function | nothing yet: no theorem of the folder takes it as a hypothesis (it is target 4 of `WaveRamanujan`) | `symSq_extend`: the singularities at `0` and `1` are removable, so what is left is holomorphy at the zeros of `ξ`. Since 2026-12-25 (`Vendor/Whole/Dec25/SymSqEntire/`): equivalent, with nothing assumed, to `RankinDivisible` (the continued Rankin–Selberg integral vanishes at every zero of `ξ` to its order) and to `SymSqSeriesEntire` (the completed Euler product of `L(Sym²)` continues to an entire function), the form Shimura's integral gives; not proved |
-| `ClassicalLimit.LimitsAreArea` | every weak limit of the densities of a basis of waves is a multiple of the area (Lindenstrauss) | with `NoEscape`: `QuantumUniqueErgodicity` (`que_of_lindenstrauss_soundararajan`, by Prokhorov) | `que_iff_limits` (it is equivalent to the convergence of every `∫ f · ψ̄_j ψ_j`), `odd_trace_formula`. Since 2026-12-25 (`Vendor/Whole/Dec25/LimitsAreArea/`): not proved; reduced to the published theorem in vague form (`limitsAreArea_of_vague`) or to three named Props (`limitsAreArea_of_weyl`), with the Eisenstein part unfolded to the wave's coefficients (`eisensteinPart_iff_coeff`) |
+| `WaveRamanujan.SymSqEntire` | the completed symmetric square of every wave agrees with an entire function | nothing yet: no theorem of the folder takes it as a hypothesis (it is target 4 of `WaveRamanujan`) | `symSq_extend`: the singularities at `0` and `1` are removable, so what is left is holomorphy at the zeros of `ξ`. Since 2026-12-25 (`Vendor/Whole/Dec25/SymSqEntire/`): equivalent, with nothing assumed, to `RankinDivisible` (the continued Rankin–Selberg integral vanishes at every zero of `ξ` to its order) and to `SymSqSeriesEntire` (the completed Euler product of `L(Sym²)` continues to an entire function), the form Shimura's integral gives. **Shimura's integral is in Lean except for one arithmetic piece** (2026-12-25, `Vendor/Whole/Dec25/SymSqEntire/Shimura/`, 21 modules; each piece built by one agent and confirmed by another): the theta multiplier on `Γ₀(4)` (`thetaMultiplier`), the unfolding over a fundamental domain of `Γ₁(4)` and the holomorphy of the folded integral (`unfolding`, `foldedHolomorphy`), the zero mode of `ψ(4z)·conj θ` (`zeroMode`), the Bessel integral with the Euler product of `Σ b(k²)k^{−w}` and `ξ(½) ≠ 0` (`localFactors`), the Fourier expansion and continuation of the half-integral weight Eisenstein series given its coefficients (`eisFourier`), and the join by the identity theorem (`join`). `Assembly.lean`: `symSqEntire_of_factor : EisArithZero → EisArithNonzero → SymSqEntire`. What is left is the arithmetic of the coefficients: `ζ(4u)·Z(0, u)` as `ζ(4u − 1)` times a 2-factor, and `ζ(4u)·Z(n, u)` as `L(2u, χ_n)` times a finite Dirichlet polynomial (twisted multiplicativity of the Gauss-type sums, their local values, which need Gauss's sign of the quadratic Gauss sum, and the Euler product). Both identities hold numerically for every `n` tested. **Proved the same night** (`Shimura/Proved.lean`: `symSqEntire : SymSqEntire`, nothing assumed, standard axioms; three independent checkers of the whole chain, soundness, meaning and claims: confirmed; a walk of the 141,289 constants of the proof found no other axiom, no `sorry` and no use of `OpenInputs` or of another open input). The arithmetic went to a second interface of seven statements (`GaussInterface.lean`): twisted multiplicativity of the Gauss-type sums, **Gauss's sign of the quadratic Gauss sum at every odd prime** (`gaussSign`, new to the tree and absent from Mathlib, from Hecke's functional equation for `ℚ(ζ_p)`), the local sums, the 2-part, the cases `n = 0` and `n ≠ 0`, the join. What it is: for every odd Hecke wave of the table (level one) the completed `Γ_ℝ(w)Γ_ℝ(w+2ν)Γ_ℝ(w−2ν)L(Sym², w)` continues to an entire function; by Shimura's integral, in the Maass case (Gelbart–Jacquet 1978 is the published source; the lift to `GL₃` is not proved). The entire function is not zero (its value at `1` is the wave's mass over `|C₁|²`). The Lean proof rests on two ports: Alpöge's, for Hecke's functional equation, and OpenAI's ERH port, from which `gaussSign` takes the continuation of the Dedekind zeta function. Not given: a bound, the zeros of `L(Sym²)`, the even waves, higher level; and no theorem of the folder takes `SymSqEntire` as a hypothesis, so closing it discharges a field of `OpenInputs` without strengthening `rootI_conditional` |
+| `ClassicalLimit.LimitsAreArea` | every weak limit of the densities of a basis of waves is a multiple of the area (Lindenstrauss) | with `NoEscape`: `QuantumUniqueErgodicity` (`que_of_lindenstrauss_soundararajan`, by Prokhorov) | `que_iff_limits` (it is equivalent to the convergence of every `∫ f · ψ̄_j ψ_j`), `odd_trace_formula`. Since 2026-12-25 (`Vendor/Whole/Dec25/LimitsAreArea/`): not proved; reduced to the published theorem in vague form (`limitsAreArea_of_vague`) or to three named Props (`limitsAreArea_of_weyl`), with the Eisenstein part unfolded to the wave's coefficients (`eisensteinPart_iff_coeff`). With `NoEscape` proved (`LimitsAreArea/After*.lean`, checked): equivalent, with nothing assumed, to `VagueLimitsAreArea`, `QuantumUniqueErgodicity`, `LimitsOnTest` and `WaveLimitsExist`, the bare existence of the limits (`limitsAreArea_equivalents`); `EisensteinPart ↔ EisensteinPartR ↔ EisensteinCoeff`; its main term is the pole of `rsR` (`residue_main_term`); conditional on five named Props, `limitsAreArea_of_line`. No Lean on `RamanujanPetersson → LimitsAreArea` or on Lindenstrauss's route |
 | `ClassicalLimit.NoEscape` | no mass of the waves escapes into the cusp (Soundararajan) | as above | **proved, nothing assumed** (2026-12-25, `RH.GravityLaw.NoEscapeProof.noEscape`, `Vendor/Whole/Dec25/NoEscape/`, 26 theorems; three independent checkers: confirmed). For every basis of odd Hecke waves of the table, each of mass 1, the mass above height `Y ≥ 1` is at most `2³² Y^{−1/4}`, uniformly in the wave (`cusp_integral_le`). The arithmetic heart takes only `b(1) = 1` and Hecke's recursion at primes, no bound on the size of `b`: `y · A(x/y)⁴ ≤ 2¹²⁸ · A(x)⁴` for `A(X) = Σ_{n ≤ X} |b(n)|²` (`mass_ratio`). No Ramanujan bound and no estimate on the Bessel function is used. The rate is weaker than the published `(1 + log Y)/√Y` and says nothing below `Y = 2¹²⁸`; the scope is the tree's `NoEscape`: the odd waves on the half table. `QuantumUniqueErgodicity` now rests on `LimitsAreArea` alone (`que_of_limitsAreArea`) |
 | `ManyPoints.ContinuumCore T`, every `T` | couplings and insertions of the circle of tables with two uniform bounds, every limit of which has signals of speed one, a spectrum that is not that of finitely many free fields, and a unique vacuum | `ContinuumExistence T` (`ManyPoints.continuumExistence_of_core`) | `many_points`, `many_points_vacuum`; the check (`notes/ManyPoints.verify.md`, third pass): the clause list is consistent (`clauses_consistent`), `UniformTime` is a hypothesis inside `ContinuumCore` that the finite theories give on paper, and `Interacting` only refuses finitely many free fields. Since 2026-12-25 (`Vendor/Whole/Dec25/CircleBox/`): any coupling that satisfies the core has `g_n⁻⁴(n+1) > π²Δ/(2e₀)` for all large `n` and a bounded physical gap (`core_coupling`, `core_gap_bounded`, nothing assumed), so small coupling is excluded; the Yang–Mills one-box method runs on the circle with a two-way defect and gives the clause `Clustering` alone. Its named input `SpaceSpectral` is **proved** for every coupling `ε ≥ 0` (2026-12-25, `CircleBox/Space*.lean`, `spaceSpectral`; an independent checker: confirmed): one list of real numbers `a_i` with `Σ a_i^N = Z(t, N)` for every number `N ≥ 2` of tables, from a transfer operator along the circle on the closed paths of one table, by a Trotter limit with explicit errors. So a small box gives the gap with nothing else assumed (`gap_of_box`, `uniformGap_of_smallBox`), and there is a gap at every number of tables for `0 ≤ ε ≤ ε₀` (`exists_uniform_gap`). Still open for the core: `CircleSmallBox` at the couplings the core needs (which leave the small-coupling window, `core_coupling_bounded`), `UniformTime`, `SpeedOne`, `Interacting` |
 | `Root.RootII` | §3 | §3 | §3 |
@@ -98,8 +99,8 @@ or a theorem of a module with its own `Axioms/` file.
 | B8 | The first step past one point: `N` coupled points | **proved at every finite `N`** | `ManyPoints.many_points`, `many_points_vacuum` (a self-adjoint Hamiltonian with discrete spectrum and a unique vacuum, decoupling as the coupling `e^{−2τ}` tends to `0`); with the couplings of the Gowdy metric, `Root.exists_gowdyFlow`, `freeFlow_waves`, `flow_decouples`; `Gowdy.gowdy_isVacuum_iff`, `points_decouple`. The continuum limit is §3 |
 
 **What stands between the tree and Root I with nothing left open:**
-1. Three wave inputs: `RamanujanPetersson`, `WaveZerosOnLine`, `SymSqEntire` (`WaveEdge` is proved). The shortest stated door for
-   the zeros is `WavePrimeSum`.
+1. Two wave inputs: `RamanujanPetersson`, `WaveZerosOnLine` (`WaveEdge` and `SymSqEntire` are proved). The shortest stated
+   door for the zeros is `WavePrimeSum`.
 2. The classical limit: `LimitsAreArea` (`NoEscape` is proved).
 3. The quantisation link as a clause: `quantum_walls` joined into the statement, and the same for the evolution in `s`.
 4. `generator² = hypLap − ¼` as an operator identity.
@@ -227,15 +228,28 @@ not proved).
   `lieb_robinson`); it is inside the Gowdy cone at late times (`gowdyCut_late`) and is lost as the cut is removed. The linear
   lattice `φ'' = e^{−2τ}φ_θθ` has no signal outside the Gowdy cone in the limit (`linear_causal`; one-sided). With
   `UniformTimes` and `LatticeCausal` the limit field has ten clauses (`exists_isLimit_gowdy_causal`).
+- `UniformSpeed` (`RootIILimit/Speed*.lean`, checked): proved for the Gowdy couplings only where `ħ Z (n+1)²` stays bounded,
+  and that end is degenerate: if `ħ Z (n+1)² → 0` every limit field with dense states stands still and `Clauses` fails
+  (`still_weak`, `not_clauses_weak`). With the fluctuations suppressed nothing moves. At `Z = 1` it is open. The speed of
+  an insertion is bounded by the root of the energy above the lowest state (`comm_le_root`).
+- The speed without the cut (`RootIILimit/Cone*.lean`, checked): the energy half is a theorem. Because the squared distance
+  has gradient of length twice the distance (`eikonal`), the energy current is bounded by the energy density with no bound
+  on the distance, and the weighted energy of the uncut quantised lattice spreads no faster than the Gowdy cone itself, with
+  `ħ` and `Z` cancelling and no renormalisation of the lapse (`current_le`, `gowdy_energy_le`). The commutators do not follow:
+  every state has energy at least `4π²` at every point (`zero_point`), so the far energy of a state is never small.
+  `LatticeCausal` stays open; `VelocityCone` restates it.
 - The statement: `RootII'` adds a clause tying `U` to the lattice evolutions through reference states for each time, and a
   decoupling clause; `RootII' → RootII`. `RootIIRen` also weakens `Renormalised` so that the insertion factor may grow with the
   number of points; it is the version that addresses all three defects, and it does not give `RootII`. `U = 1` is still
   allowed after the repair (the content is in the overlaps of the reference states), and neither statement is known to be
   satisfiable.
-- Open, in order: `UniformSpeed` for the Gowdy couplings (the transport of the energy above the lowest one while the
-  coupling changes); the speed bound without the cut, with the Gowdy cone (the table's cusp makes the bond unbounded); the
-  other fields of `CoreInputs'` (`Existence.lean`): the seeds of the evolution clause, the uniform tests, the time slice, the
-  signal, the decoupling into billiards, and the classical limit of the limits.
+- The window as a theorem (`RootIILimit/Window*.lean`, checked): `core_window` collects the necessary conditions (`Z → 0`,
+  `ħZ(n+1)²` bounded below, the gap closing like `1/n`, heat not bounded); `core_no_velocity`, `window_empty_of_expGap`
+  exclude more only under the unproved `BoundedVelocity` or `ExpGap`. No field is proved in the window.
+- Open, in order: the fields of `CoreInputs'` for a renormalisation inside the window (`Z ħ n → 0`, no faster than
+  `1/(n+1)²`), where none is yet proved or refuted except `tests`: `UniformSpeed` there; the commutators from the energy
+  bound (`VelocityCone`); seeds, one folium, equal-time cyclicity; slice, signal, locality; the decoupling; a normalisation
+  of the insertions that gives the classical limit. Whether the statement should be `RootIIRen` with that window written in.
 - **How the energy is to be read** (Tom, 2026-12-25: "the metric expands when energy is pumped into the lattice", "the flipping
   is energy", "that's why we have all the thermo derived"). The energy that goes into the lattice while the coupling `e^{−2τ}`
   changes is not a term to bound away. Classically it is the metric: the third function of the Gowdy metric has `λ_τ` equal to
@@ -246,9 +260,77 @@ not proved).
   thermodynamics is the statement of it: the flip rate is the temperature (`RH.FlipTemperature.flipRate_eq_temp`), heat per
   step (`RH.HeatStep`), the cost per flip (`RH.HorizonHecke.photon_cost`), the entropies of the hole
   (`RH.FabricEntropy`), `κ = Ω sinh η` (`ThermoHalf`), and the first law `dM = (κ/8π)dA + Ω dJ`
-  (`RH.GravityLaw.Horizon.first_law_mass`). Not yet joined in Lean: the lattice's first law (work by the coupling plus the
-  heat of the flips), the lattice's `λ` obeying the classical law in expectation, and the horizon's first law as the energy
-  balance of the hole's Gowdy metric. Two jobs are on it (`RootIILimit/Flip*.lean`, `Thermo*.lean`).
+  (`RH.GravityLaw.Horizon.first_law_mass`).
+- **The first law of the lattice** (`RootIILimit/Flip*.lean`, checked; nothing assumed beyond `ħZ > 0`, `L > 0` and a
+  normalised state of the form domain). `gowdy_first_law`: `dE/dτ = −2ρε⟨V⟩` for an evolved state, the same for the lowest
+  state (pure work), and for the heat `Q = E − E₀ ≥ 0`, `dQ/dτ = −2ρε(⟨V⟩ − ⟨V⟩_lowest)`. The flip is the energy: `Q` is the sum
+  over the excited levels of the height of the level times its probability (`heat_hasSum`), `gap × flipProb ≤ Q`
+  (`gap_flip_le_heat`), `Q = 0` exactly when the state has not flipped (`heat_eq_zero_iff`), and the lowest state of any time
+  has flipped within every later interval (`flips_at_once`). The energy is the metric: the lattice's mean `λ`, with `λ_τ` the
+  expected energy density, obeys the circle-integrated law of the classical `λ` in expectation (`lattice_lambda_law`,
+  `circle_lambda_law`), and the flips are the part of `λ` above the zero-point part (`heat_lambda`). The direction: it is
+  along `−τ`, in which the symmetry torus grows, that energy goes in and `log g_θθ` grows at `(energy density − 1)/2`
+  (`circle_expands`); along `τ` the total energy never increases (`gowdy_energy_antitone`).
+- **A field needs the heat** (`FlipGap.lean`): with `Z` bounded below, if a limit of the lattices has the clauses of a field
+  then the heat of the states made by insertions is not bounded uniformly in the number of points
+  (`heat_unbounded_of_field`). `UniformEnergy` there would make every state made by insertions the same state up to a phase
+  (`collapse_of_uniformEnergy`). So `UniformEnergy` is not a target; it is what a universe with nothing in it looks like.
+- **The hole's thermodynamics are readings of its Gowdy fields** (`RootIILimit/Thermo*.lean`, checked; classical, one family):
+  at the outer horizon `lim e^{(λ+τ−2P)/4} = κ₊`, `−lim Q = Ω₊`, `∫λ_τ = 2√(M² − a²) = κA/2π = 4TS`, the area, `J` and `M`
+  as integrals of the fields (`outer_reading_iff`), and the readings satisfy `dM = (κ/8π)dA + Ω dJ` with heat term
+  `(E/4)dA/A` (`hole_gowdy_first_law`: the tree's first law with each letter a reading, not a derivation from the Gowdy
+  equations). The energy of the hole's metric is four times temperature times entropy; it is not the mass, and its change is
+  not 'heat plus work' (`energy_is_not_the_mass`). The hole's path approaches the horizon at the flip rate `T₊` in the
+  tortoise time (`flip_rate_outer`), and `κ₊` is the only such rate in any tortoise coordinate of the interior
+  (`tortoise_rate_is_gravity`, `ThermoTort*.lean`, checked); the zeroth law (`HoleEnd.zeroth_law`); `M` and `J` as Komar
+  integrals over the outer horizon (`komar_mass`, `komar_spin`).
+- **Temperature, entropy and the lattice's heat, joined on the linear lattice** (`RootIILimit/Heat*.lean`, checked; Tom: "we
+  have to join the temperature and entropy and lattice heat"). On the mode equations of the linear Gowdy lattice: the flip of
+  a mode is Bogoliubov's number, `|α|² − |β|² = 1`, and its heat is the frequency times `|β|²` (`heat_eq_occ`), the mean
+  energy of an explicit wave function that starts in the lowest state (`psi_energy`); the probability that nothing has
+  flipped is `∏ 1/|α_k|` (`survival_prod`); the entropy is that of the count of quanta in a pair of modes (`pair_law`); the
+  temperature by detailed balance is the tree's Planck relation (`occ_planck`, with `planck_of_bogoliubov`). The first law:
+  `dQ = Σ T_k dS_k + Σ B_k dW_k` at every time (`modes_first_law`), with `T dS/dt` the kinetic less the potential energy. The
+  floating-point pattern is a theorem (`flips_not_heat`): the number of flips, their entropy and the probability that
+  nothing has flipped are bounded for every number of points, and the heat lies between two multiples of `log n`. Toward
+  the singularity the temperature of a fast mode tends to `1/2π`, which in the tortoise clock is `κ/2π`, the temperature of
+  the tree's Hawking packets (`late_temp`, `hole_temp`). To keep with it: `dQ = T dS + B dW` is the chain rule once `T` is the
+  conjugate of the entropy, its content being `Q = W|β|²` and `T dS/dt = K − V`; the two temperatures agree by two separate
+  computations and Hawking radiation is not derived from the lattice; the hole's `4TS` is not the heat of a gas of modes at
+  its `T` and `S` (that gas has an eighth of it, `hole_gas`). On the table the dynamics of the flips is not proved: a bound on
+  the entropy of the flips (`UniformFlipEntropy`, named) does not bound the heat (`entropy_not_heat`).
+- **Temperature, entropy and heat on the tree's own lattice** (`RootIILimit/Gibbs*.lean`, checked; every finite number of
+  points, nothing assumed). For every state of norm 1 in the form domain and every temperature, the entropy of the flips is
+  at most the heat over the temperature plus the logarithm of the partition function of the one-box method, with equality
+  exactly for the thermal weights (`flipEntropy_le`, `flipEntropy_eq_iff`, `thermZ_eq`). Along the thermal states
+  `dQ = T dS` (`thermal_dQ`); every positive heat has exactly one temperature, and the thermal weights have the most entropy
+  at that heat (`exists_temperature`). With the coupling of the Gowdy lattice running, `d(ρQ) = Θ dS − 2ρε(⟨V⟩ − ⟨V⟩_lowest)dτ`
+  for thermal states (`gowdy_thermal_first_law'`), the work term in the form of `gowdy_first_law`. The flips, the entropy and
+  the heat of any state: `h(flipProb) ≤ entropy ≤ heat/T + log Z` and `gap·flipProb ≤ heat` (`flip_heat_entropy`). This
+  entropy is that of a measurement of the level, not von Neumann's; nothing says the evolution thermalises; no bound on
+  `log Z` uniform in the number of points is proved.
+- **One pair of equations, three bodies** (`Gibbs*`, `ActionHeat*`, checked): the lattice's thermal states, the anti-de Sitter
+  hole (the tree's `entropy_of_action`) and the rotating hole (from its Gowdy readings) each satisfy
+  `S = βE − βΩJ + log Z` and `d log Z = −E dβ + J d(βΩ)` (`three_bodies`). For the rotating hole `log Z = −βM/2`, and the
+  energy of its metric is `E = 4TS = 4(M − ΩJ − G)` with the free energy `G = M/2` (`hole_ledger`); `E = S_R/(πM)`, so the
+  extremal hole has no energy and no right entropy (`extremal_limit`). The equations are the Legendre relation, which any
+  family with a first law satisfies; the bodies are not the same (`hole_not_thermal`, `rotating_not_thermal`), and the
+  rotating hole's Einstein action is not computed.
+- **The lattice's modes at a temperature** (`Planck*`, checked; linear lattice): the thermal heat and entropy are bounded for
+  every number of points (`thermal_uniform`), unlike the zero-point energy and the heat of the evolved lowest state; per unit
+  length of a long circle they are `(π/6)T²` and `(π/3)T` over the speed (`thermal_density`); the tree's Cardy formula is that
+  entropy for two directions of motion at `T_L`, `T_R` with `c = 1`, and with `c = 12J` and the hole's temperatures it is a
+  quarter of the area (`hole_entropy`; `c` and the temperatures are inputs). The mean number of a mode at the flip
+  temperature is the function of the tree's Hawking limit (`thermal_eq_hawking`).
+- **What the lattice inputs force on the statement** (`Seed*`, `SeedRun`, `Slice*`, `Billiard*`, `Speed*`, checked; all for
+  insertions of slope bounded in the number of points). `CoreInputs'` forces the gap of the lattice to close like `1/n`
+  (`gap_closes`), and the gap is bounded below at weak coupling (`weakGap`), so `Z ħ n → 0` as `n → ∞` (`core_Z_zero`) and
+  `Z = 1` is excluded (`no_core_one`). Under `Renormalised` no field has both the evolution clause and the field's clauses
+  at small `ħ` (`renormalised_no_field'`): the core of `RootII'` cannot be met with such insertions (`RootII'` itself is not
+  refuted; `Renormalised` does not bound slopes). If `ħ Z (n+1)² → 0` the limit stands still (`still_weak`); if `Z` grows
+  faster than `√n` every smeared field is a number and `signal` fails (`gowdy_all_but_signal`); a ceiling `ħZ = O(log² n)`
+  (`root_ceiling`). So for `RootIIRen` the renormalisation must run: `Z ħ n → 0`, no faster than `1/(n+1)²`. The clauses do
+  not force the classical limit (`BilliardClassical`): the insertions need a normalisation as `n → ∞`.
 
 **The rotating hole inside this statement** (2026-12-24 evening and 2026-12-25; each module has its `Axioms/` file).
 - The interior of the hole is a Gowdy space-time. `KerrInterior`, `KerrMirror`: the two wedges where the area of the symmetry torus
@@ -912,12 +994,93 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   confirmed with caveats): a speed bound uniform in the number of points for the cut coupling (`gowdyCut_cone`), no signal
   outside the Gowdy cone for the linear lattice (`linear_causal`). `LatticeCausal` itself is not proved. FIX to the builder's
   report, from the check: `linear_causal` is one-sided, not "exactly the Gowdy cone"; the docstrings are corrected.
+- PROVED, Root II still open (`Vendor/Whole/Dec25/RootIILimit/Speed*.lean`, 5 modules, 20 theorems; one independent checker,
+  confirmed with caveats): `UniformSpeed` and the limit field for the time-dependent Gowdy couplings when `ħ Z (n+1)²` is
+  bounded (`uniformSpeed_weak`, `exists_isLimit_weak`). NEG, proved: that limit stands still and fails `Clauses` when
+  `ħ Z (n+1)² → 0` (`still_weak`, `not_clauses_weak`). `Z = 1` is open. FIX to the builder's report, from the check:
+  `mode_velocity` gives twice the starting value, not the starting value; `log(n+2)` fails the hypothesis at `n = 0`.
+- PROVED, Root II still open (`Vendor/Whole/Dec25/RootIILimit/Cone*.lean`, 7 modules, 27 theorems; one independent checker,
+  confirmed with caveats): for the uncut quantised Gowdy lattice the weighted energy spreads no faster than the Gowdy cone
+  (`gowdy_energy_le`), from `|∇d²| = 2d` (`eikonal`). `LatticeCausal` is not proved (`zero_point` is why). FIX from the check:
+  `waveMap_causal` is about the kinetic energy.
 - PROVED (`Vendor/Whole/Dec25/CircleBox/Space*.lean`, 10 modules, 38 theorems; one independent checker: confirmed, no caveat on
   the Lean): **`SpaceSpectral T ε` for every `ε ≥ 0`** (`spaceSpectral`), the named input of the one-box method on the circle of
   tables. `ContinuumCore T` is **not** proved: this removes one of its inputs. Consequences with nothing else assumed: a gap
   uniform in the number of tables for `0 ≤ ε ≤ ε₀` (`exists_uniform_gap`); `gap_of_box`; `continuumCore_of_box'`.
 - DESIGNED (`Vendor/Whole/Dec25/SymSqEntire/Shimura/Interface.lean`, compiles): Shimura's integral for `SymSqEntire` as six
   pieces and a join, each a Prop on the tree's objects; `symSqEntire_of_pieces`. Seven builders started, one per piece.
+- PROVED, five pieces of six and the join (`Vendor/Whole/Dec25/SymSqEntire/Shimura/`, 21 modules, 51 theorems with `#print
+  axioms`; seven builders, seven independent checkers: six confirmed, one conditional as reported): `thetaMultiplier`,
+  `unfolding`, `foldedHolomorphy`, `zeroMode`, `localFactors`, `eisFourier`, `join`, each the Prop of the interface, imported
+  and unchanged. The sixth, `EisArith`, is reduced to `EisArithZero` and `EisArithNonzero` with all its analysis proved
+  (`eisArith_of_factor`). `Assembly.lean` (compiled here): `symSqEntire_of_factor`. **`SymSqEntire` is not proved**; it rests on
+  those two identities. FIX to the design, found by the builders: `ξ(½) ≠ 0` was in the tree (`RH.Shot.riemannZeta_ne_zero_of_real`);
+  the cusp decay of a wave was in the tree (`HeckeWave.cusp_decay`). A design-then-build job is on the two identities.
+- PROVED (`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`, `Vendor/Whole/Dec25/SymSqEntire/Shimura/`, 30 modules, 85 axiom
+  lines, all standard; two designers, fourteen builders, fourteen checkers of the pieces, then three independent checkers of
+  the whole chain, soundness, meaning and claims: confirmed, each with its own compiled restatement and numerics): **the open
+  input `SymSqEntire` of Root I, with no hypothesis.** Five of the eight fields of `OpenInputs` are left. The checkers derived
+  from it the classical form: for every odd Hecke wave an entire `G` with `G(1 − w) = G(w)`, `G(1) ≠ 0`, equal to the Gamma
+  factors times the Euler product of `L(Sym²)` for real `σ > 1`. Limits, from the check: odd level-one waves only; the Maass
+  case of Shimura's method (Gelbart–Jacquet 1978), not Shimura's 1975 theorem itself; the proof term contains OpenAI's ERH
+  port (through `gaussSign`) and Alpöge's Dedekind functional equation; no bound and nothing on the other five inputs; no
+  theorem yet takes `SymSqEntire` as a hypothesis. The entry below is how it stood before the check.
+- PROVED, the join on the tree's lattice (`Vendor/Whole/Dec25/RootIILimit/{Gibbs*, Planck*, ActionHeat*}.lean`, 16 modules,
+  three builders, three independent checkers, confirmed with caveats; Tom: "we have to join the temperature and entropy and
+  lattice heat"): Gibbs' inequality for the flips with the one-box partition function (`flipEntropy_le`), `dQ = T dS` along
+  thermal states and with the coupling running (`thermal_dQ`, `gowdy_thermal_first_law'`); the thermal lattice uniform in the
+  number of points and Cardy's formula (`thermal_uniform`, `hole_entropy`); one pair of Gibbs equations for the lattice, the
+  anti-de Sitter hole and the rotating hole (`three_bodies`), with `E = 4TS = 4(M − ΩJ − G)` (`hole_ledger`). FIX to the
+  briefs, found by the builders: the entropy of the flips is at least the two-outcome entropy of the flip probability
+  (`binEntropy_le_ent`), not the reverse; the thermal heat is not extensive at a fixed length (`not_extensive`); the right
+  entropy is not the heat (`heat_is_not_right_entropy`). Root II is not proved.
+- PROVED, the join on the linear lattice (`Vendor/Whole/Dec25/RootIILimit/Heat*.lean`, 9 modules, 48 theorems; one independent
+  checker, confirmed with caveats): the flip as Bogoliubov's number, the heat as frequency times it, the first law with
+  temperature times entropy (`modes_first_law`), and `flips_not_heat` (flips and entropy uniform in the number of points, heat
+  like `log n`); the late temperature `κ/2π` beside Hawking's (`hole_temp`). The table is open. Three more jobs are on Gibbs'
+  inequality for the tree's own lattice, Cardy's formula, and the hole's action.
+- PROVED, classical (`RootIILimit/ThermoTort*.lean`, 4 modules, 28 theorems; checked: confirmed): `κ₊` is the unique rate of the
+  hole's path in any tortoise coordinate; the zeroth law; `M`, `J` as Komar integrals at the outer horizon. FIX to an earlier
+  check: the interior derivative of the tortoise coordinate was already in the tree (`Horizon.hasDerivAt_rstar`).
+- CONSTRAINED, Root II still open (`RootIILimit/Window*.lean`, 4 modules, 28 theorems; checked, confirmed with caveats):
+  `core_window`. FIX to the builder's report, from the check: the bounded-slope window is not closed; its exclusion rests on
+  `ExpGap` or `BoundedVelocity`, neither proved.
+- COMPILED (`Vendor/Whole/Dec25/SymSqEntire/Shimura/Proved.lean`; 2026-12-25 night):
+  **`symSqEntire : SymSqEntire` with nothing assumed**, standard axioms. The arithmetic piece that was open is proved in
+  seven modules to a second interface (`GaussInterface.lean`), each confirmed by its own independent checker: `gaussTwist`,
+  `gaussSign` (Gauss's sign of the quadratic Gauss sum at every odd prime, new to the tree and absent from Mathlib, from
+  Hecke's functional equation for `ℚ(ζ_p)`), `oddLocal`, `twoPart`, `zeroSeries`, `coprimeSeries`, `gaussJoin`. Until three
+  checkers of the chain as a whole report, §1 above still counts `SymSqEntire` among the open inputs.
+- PROVED, the reading of the energy (`Vendor/Whole/Dec25/RootIILimit/Flip*.lean`, 6 modules, 33 theorems; one independent
+  checker, confirmed with caveats): the first law of the Gowdy lattice (`gowdy_first_law`), the heat as the sum over the
+  flips (`heat_hasSum`, `gap_flip_le_heat`, `heat_eq_zero_iff`), the lattice's `λ` obeying the classical law
+  (`lattice_lambda_law`), and `heat_unbounded_of_field`: a field with the clauses needs heat that is not bounded in the number
+  of points. Root II is not proved. Not done: the join of the tree's temperature and entropy to the lattice's heat.
+- PROVED, classical (`Vendor/Whole/Dec25/RootIILimit/Thermo*.lean`, 5 modules, 38 theorems; one independent checker,
+  confirmed with caveats): the rotating hole's `κ`, `Ω`, `A`, `J`, `M` and the energy `∫λ_τ = 4TS` as readings of its Gowdy
+  fields at each horizon (`outer_reading_iff`), satisfying the first law (`hole_gowdy_first_law`). NEG: that energy is not
+  the mass (`energy_is_not_the_mass`).
+- PROVED, constraints on Root II's statement (`RootIILimit/{Seed*, SeedRun, Slice*, Billiard*}.lean`, 17 modules, 81
+  theorems; three builders, three checkers, confirmed with caveats; `SeedRun` from a checker's file): `core_Z_zero`,
+  `no_core_one`, `renormalised_no_field'`, `gowdy_all_but_signal`, `root_ceiling`. None of the fields of `CoreInputs'` is
+  discharged for a renormalisation that can serve Root II, except `tests`. FIX to a builder's report, from the check:
+  `WeakGap` was reported as not proved; it is `CircleBox.exists_uniform_gap`.
+- PROVED, joins (`TorusJoins/{Orbit*, Brandt*}.lean`, 6 modules, 50 theorems; checked, confirmed with caveats): the number of
+  turns of the hole's orbit at every prime (`hole_turns`: 1, 2 or 4, by a Pell equation over `ℚ(√p)`), its factor of the
+  Selberg product; the cover's lattice as the kernel of the quaternion mod `ℓ` and the left ideals as annihilators of lines
+  (`kernel_lattice`, `leftIdeal_eq_ann`). The sums over lines are still invariant under any permutation of the lines.
+- PROVED (`NoEscape/Level*.lean`, 4 modules, 30 theorems; checked): the no-escape arithmetic for recursions that hold only
+  at primes above `2⁵⁹`, and for every eigenform of Eichler's link at every spin with one constant (`link_mass_ratio`). The
+  even waves: conditional on `EvenCoeffL2`.
+- REDUCED, not proved (`LimitsAreArea/After*.lean`, 4 modules, 26 theorems; checked): `LimitsAreArea` is equivalent with
+  nothing assumed to the vague form, to `QuantumUniqueErgodicity` and to the bare existence of the limits
+  (`limitsAreArea_equivalents`). FIX to the builder's report, from the check: `SymSqLine` has no vacuity defect; the cusp
+  bound does give a uniform lower bound for wide profiles.
+- NOTED (`InputJoins/MazurRibet.lean`, 14 theorems; checked): `MazurRibet` is open, split into `MazurIrreducible` and
+  `RibetLowering`; `IsEmpty FreyPackage` and Mathlib's `FermatLastTheorem` were already theorems with no hypothesis
+  (`RH.BealBridge`, from OpenAI's Beal, 2026-12-14), so the Frey route's end does not wait for it.
+- CHECKED (`Rank16Joins/`, two checkers, confirmed with caveats): `CountCL` at `p = 3` from the lattices, 4147200
+  (`genusNbr_three`), kernel-checked and independent of `τ`. FIX: `τ(3) = 252` is not derived from the count; the two agree.
 - STARTED (2026-12-25 evening, eight jobs, each one builder then one independent checker; nothing reported yet): `LimitsAreArea`
   after `NoEscape` (the equivalences with nothing assumed, the Eisenstein part, `RamanujanPetersson → LimitsAreArea`); Root II's
   `CoreInputs'`, field by field: the three inputs of the evolution clause, the uniform tests with the time slice and locality,

@@ -650,3 +650,211 @@ the theta multiplier, the half-integral weight Eisenstein series, `ξ(½) ≠ 0`
   temperature along the Gowdy time (`RootIILimit/Thermo*.lean`).
 - My reading, to be tested by those jobs: the `log n` growth seen in the free analogue is the heat of the flips, so the
   uniform statement is the balance and not a bound on that energy.
+
+## 20. Root II: the speed by the energy current, and the end where nothing moves, 2026-12-25
+
+The two follow-ups of section 18, each built by one agent and checked by another (both: confirmed with caveats).
+
+**The speed without the cut** (`RootIILimit/Cone*.lean`, 7 modules, 27 theorems). `LatticeCausal` is not proved; its energy
+half is.
+- `|∇_z d(z, w)²| = 2 d(z, w)` on the half plane, at `z = w` too (`eikonal`). So the energy current through a bond is bounded
+  by the energy density of the bond and its two points, with no bound on the distance: the cusp does not enter.
+- For the uncut quantised lattice, every evolution with `IsLatticeFlow`, every vector of the form domain: a weighted energy
+  grows by at most `exp(2((n+1)/L) S (e^{−σ} − e^{−t}))` (`gowdy_energy_le`). The cone is the Gowdy cone. `ħ` and `Z` cancel
+  in `rate · 2√eps = ((n+1)/L)e^{−t}`, so the doubt of section 18 is answered: the lapse needs no renormalisation.
+- What it teaches: energy on the quantised lattice moves no faster than light in the Gowdy metric, and the reason is geometry
+  of the table, the same identity that gives the classical wave map its speed. What is missing is the passage from energy to
+  commutators, and the obstacle is named exactly: the zero-point energy. Every state has energy at least `4π²` at every point
+  at every time (`zero_point`), so "no energy far away" is never true of one state; the statement has to be about the
+  difference of two evolutions.
+- Next: the energy inequality for the difference of two states (the heat of section 19, which does vanish far away, in
+  place of the total energy); it needs the second derivatives of `d²` along the evolved state.
+
+**`UniformSpeed`** (`RootIILimit/Speed*.lean`, 5 modules, 20 theorems). Open at `Z = 1`.
+- Proved for the time-dependent Gowdy couplings where `ħ Z (n+1)²` is bounded. Proved degenerate there: when
+  `ħ Z (n+1)² → 0` every limit field with dense states stands still and `Clauses` fails (`still_weak`, `not_clauses_weak`).
+- What it teaches, read with section 19: `ħZ` measures the quantum fluctuations. Suppress them and the limit exists
+  and does not move. The motion of the limit field and the energy above the lowest state are the same thing: no flips, no
+  dynamics. So the degenerate end is not a step toward the real statement; the real statement must keep the energy of the
+  flips, and the bound to prove is on how an insertion's speed depends on it: `comm_le_root` gives the square root.
+- The numbers: the proof closes when the energy above the lowest state times `ħZ` is bounded; the bound proved for that
+  energy is `(n+1)²` (it counts all the zero-point energy), the free analogue has `log n`.
+
+## 21. Shimura's integral in Lean: five pieces of six and the join, 2026-12-25
+
+`SymSqEntire` is not proved. It now rests on two arithmetic identities (`Shimura/Assembly.lean`:
+`symSqEntire_of_factor : EisArithZero → EisArithNonzero → SymSqEntire`, compiled, standard axioms).
+
+Seven builders, one per Prop of the interface of section 19, each followed by an independent checker.
+- Proved and confirmed, each the interface's Prop unchanged: `thetaMultiplier`, `unfolding`, `foldedHolomorphy`, `zeroMode`,
+  `localFactors`, `eisFourier` (`EisArith → EisContinuation`), `join`.
+- `EisArith`: conditional. All its analysis is proved; the arithmetic of the Gauss-type sums is the two named identities.
+- The design held: no constant, range or sign of the interface had to change. Two things the design called absent were in
+  the tree and were used by name: `ξ(½) ≠ 0` (`RH.Shot.riemannZeta_ne_zero_of_real`) and the cusp decay of a wave
+  (`HeckeWave.cusp_decay`). `ZeroMode` is proved from Rankin's summability, the crude bound `|b n| ≤ n³` not being enough.
+- What it teaches: the theta function `ϑ(2z)` and its multiplier on `Γ₀(4)`, a half-integral weight object the tree did not
+  have this morning, is now a theorem, and with it the whole analytic side of Shimura's method for the waves of the table.
+  The open part is purely about sums of Jacobi symbols: no wave, no integral, no continuation is left in it. The same
+  multiplier `κ(c, d)` that is proved for theta is the summand of those sums, so Gauss's sign may come out of
+  `thetaMultiplier` itself.
+- What is left, exactly: twisted multiplicativity of `K(n, c)` in `c` (Chinese remainder theorem); `K(n, 4p) = K(n, 4)(n/p)√p`
+  and `K(n, 4p^j) = 0` for `j ≥ 2` at odd `p ∤ n` (Gauss's sign; in the tree at `p = 3, 5` only); the finite tables at `p ∣ n`;
+  the 2-part; the case `n = 0`; the Euler product of `eisZ`. A design-then-build job is on it (`Shimura/GaussInterface.lean`).
+- A checker's remark, not compiled: Gauss's sign may also follow from Hecke's equation for `ℚ(ζ_p)`
+  (`RH.InputJoins.DedekindFE.completedDedekind_one_sub`) against `rootNumber_mul_rootNumber_inv` (`CyclotomicFE.lean`).
+
+## 22. The flip is the energy: the lattice's first law, the hole's readings, and what Root II's inputs force, 2026-12-25
+
+Ten jobs, each built by one agent and checked by another (all: confirmed with caveats), and one module from a checker's file.
+
+**The first law of the Gowdy lattice** (`RootIILimit/Flip*.lean`, 33 theorems). Tom: "the metric expands when energy is pumped
+into the lattice", "the flipping is energy", "that's why we have all the thermo derived".
+- `gowdy_first_law`: `dE/dτ = −2ρε⟨V⟩`; the lowest state the same (Hellmann–Feynman): that part is work. The heat `Q = E − E₀`
+  has `dQ/dτ = −2ρε(⟨V⟩ − ⟨V⟩_lowest)`.
+- The flip is the energy, as identities: `Q = Σ_k (λ_k − λ₀)|⟨e_k, x⟩|²`; `gap × flipProb ≤ Q`; `Q = 0 ↔` no flip; a state in
+  the lowest state has flipped within every later interval (`flips_at_once`).
+- The energy is the metric: the lattice's mean `λ` (its `τ`-derivative the expected energy density) obeys the classical law
+  `d/dτ ∫λ_τ = −2∫gradient` in expectation; the flips are the part of `λ` above the zero-point part.
+- The direction, corrected by the builder: energy goes in along `−τ`, the direction in which the symmetry torus grows, and
+  there `log g_θθ` grows at `(density − 1)/2`. Along `τ`, toward the singularity, the energy never increases.
+- **`heat_unbounded_of_field`**: with `Z` bounded below, a limit field with the clauses forces the heat of the insertion
+  states to be unbounded in the number of points. Bounded heat means one state: nothing there. This is the theorem behind
+  "it is the content, not the difficulty" of section 19.
+- What is not there: an identity between the tree's temperature or entropy and the lattice's heat. The builder read
+  `FlipTemperature`, `HeatStep`, `FabricEntropy`, `photon_cost`, `first_law` and found only shared names. The computation in
+  the free analogue has the number of flipped quanta, the entropy and the flip probability the same at every `n`, and the
+  heat growing like `log n`: heat per flip grows, entropy does not.
+
+**The hole** (`RootIILimit/Thermo*.lean`, 38 theorems). On the Gowdy metric of the rotating hole the six thermodynamic numbers
+are limits and integrals of `P`, `Q`, `λ` at a horizon, and `∫λ_τ = 4TS`.
+- What it teaches: for the one exact solution with a horizon, the energy of the metric in the Gowdy sense is not the mass; it
+  is the heat content `4TS = κA/2π`. Mass and spin are two other charges of the same fields. The first law is a relation
+  among readings of one metric.
+- Limits: the first law is the tree's, with letters identified; `E = κA/2π` is generic once the two limits are known; the
+  surface gravity in the flip rate comes through the tortoise coordinate, whose interior derivative is not in the tree.
+
+**What Root II's inputs force** (`Seed*`, `SeedRun`, `Slice*`, `Billiard*`, with `Speed*` of section 20; insertions of slope
+bounded in `n`).
+- The gap of the lattice must close like `1/n` (`gap_closes`); it does not at weak coupling (`weakGap`); so `Z ħ n → 0`
+  (`core_Z_zero`) and `Z = 1` is out (`no_core_one`). `Renormalised` is incompatible with a field (`renormalised_no_field'`).
+- Too small a `Z` and the limit stands still (`still_weak`, `ħZ(n+1)² → 0`); too large and every field is a number
+  (`gowdy_all_but_signal`, faster than `√n`; ceiling `ħZ = O(log² n)`).
+- What it teaches: the continuum limit exists only if the coupling runs with the number of points, toward the point where
+  the lattice's gap closes. This is the same demand as link 5 of the Yang–Mills chain, where a small box has to grow with
+  `β` (section 17). Both targets are waiting for the running of the coupling, and the tree's `Renormalised` forbids it.
+- Nothing is proved inside the window `1/(n+1)² ≲ Z ≪ 1` except `tests`.
+
+**Joins** (`TorusJoins/Orbit*`, `Brandt*`; `NoEscape/Level*`).
+- The hole's orbit turns 1, 2 or 4 times, by the units of `ℤ[√N]`, `N = p((p+1)/2)²`: a statement about `ℚ(√p)`.
+- The cover's period lattice is the kernel of the quaternion mod `ℓ`; left ideals of norm `ℓ` are the annihilators of the
+  `ℓ + 1` lines. This is the first statement of C3 that fails for an arbitrary relabelling.
+- `link_mass_ratio`: the cusp arithmetic of `NoEscape` holds for the forms of the Hurwitz walk at every spin, one constant.
+
+**`LimitsAreArea`** (`After*`): equivalent with nothing assumed to quantum unique ergodicity and to the bare existence of the
+limits. Still Lindenstrauss's theorem.
+
+**`MazurRibet`**: open, and not needed for the end of the Frey route, which OpenAI's Beal already gives in the tree.
+
+## 23. `SymSqEntire` compiles with nothing assumed, 2026-12-25 night
+
+`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire : RH.GravityLaw.WaveRamanujan.SymSqEntire` (`Shimura/Proved.lean`),
+standard axioms. Every one of the fourteen pieces was confirmed by its own checker; the chain as a whole is being checked by
+three more (soundness, meaning, claims), and until they report the proof page keeps the input in its open list.
+
+The last piece, the coefficients of the weight-½ Eisenstein series as quadratic `L`-values (section 21), went the same way
+as the integral: one designer, an interface of seven Props (`GaussInterface.lean`), seven builders in parallel, seven checkers.
+- The designer removed the division from the multiplicativity: with `oddG n m = ε_m⁻¹ Σ_y (y/m) e(ny/m)`,
+  `K(n, 2^a m) = K(n, 2^a)·oddG n m` exactly, all signs cancelling after one use of reciprocity.
+- **Gauss's sign** is now a theorem of the tree at every odd prime (`gaussSign`). The builder took Hecke's route, not the
+  theta limit: the functional equation of the Dedekind zeta function of `ℚ(ζ_p)`, which entered the tree this morning from
+  Alpöge's port (`InputJoins/DedekindFE.lean`, section 15), against the factorisation into Dirichlet `L`-functions, forces
+  the product of the root numbers to be 1.
+- What it teaches: a join made in the morning for another reason (Weil positivity for every number field) supplied the one
+  classical fact that stood between the tree and Shimura's theorem in the evening. The route from an open input of Root I to
+  a theorem took one day and three interfaces; the proofs were written by fourteen agents that never saw each other's work,
+  only the Props.
+- What it does not give: nothing on `RamanujanPetersson` or `WaveZerosOnLine`. The symmetric square being entire is the
+  first step of the functorial route to them (section 16), not a bound.
+
+**The whole-chain check, same night.** Three independent checkers (soundness, meaning, claims): confirmed, confirmed with
+caveats on wording, confirmed. `symSqEntire` is a closed theorem of the tree's own `SymSqEntire` and fills the field
+`symSq_entire` of `Root.OpenInputs`; a walk of the 141,289 constants of its proof finds the three standard axioms, no
+`sorry`, and no use of `OpenInputs` or of another open input. Not vacuous: waves exist; no integral or sum is `0` by default
+where its value is used; the folded and unfolded integrals are nonzero at some `u`; the entire function is nonzero at `1`.
+The checkers derived the classical form from it: an entire `G` with `G(1 − w) = G(w)`, `G(1) ≠ 0`, equal to the Gamma factors
+times the Euler product of `L(Sym²)` for real `σ > 1`. Root I has five open inputs.
+- To keep with the statement: odd waves of level one; the Maass case of Shimura's method (Gelbart–Jacquet 1978), with no
+  `GL₃` lift; the proof term contains OpenAI's ERH port (the continuation of the Dedekind zeta function, through `gaussSign`)
+  and Alpöge's Dedekind functional equation; no bound; no theorem takes `SymSqEntire` as a hypothesis yet, so
+  `rootI_conditional` is not strengthened by it.
+- A possible clean-up, from a checker: a continuation of `ζ_K` built from Hecke's equation alone would take the ERH port
+  out of the proof.
+
+## 24. Temperature, entropy and the lattice's heat, joined on the linear lattice, 2026-12-25 night
+
+Tom: "we have to join the temperature and entropy and lattice heat come on". Three results, each built by one agent and
+checked by another.
+
+**The join** (`RootIILimit/Heat*.lean`, 9 modules, 48 theorems; confirmed with caveats). On the mode equations of the linear
+Gowdy lattice, each mode started in its lowest state:
+- the flip is Bogoliubov's number `B = |β|²`, with `|α|² − |β|² = 1`; the heat is `W·B`, the mean energy of an explicit wave
+  function; nothing has flipped with probability `∏ 1/|α_k|`;
+- the entropy is `(1+B)log(1+B) − B log B`, the entropy of the count of quanta in one mode of a pair `k, −k`; the temperature
+  is its conjugate, which is detailed balance and the tree's Planck relation;
+- `dQ = Σ T_k dS_k + Σ B_k dW_k`: heat is temperature times entropy plus the work of the changing frequencies;
+- **`flips_not_heat`**: the number of flips, their entropy and the probability that nothing has flipped are bounded for every
+  number of points; the heat grows like `log n`, from both sides.
+- What it teaches: refining the lattice does not make more flips. It makes each flip cost more. The entropy is a property of
+  the universe at a time; the heat is a property of how finely it is cut. A uniform statement about the quantum Gowdy metric
+  should be about the flips and their entropy, and the heat should be allowed to grow.
+- Toward the singularity a fast mode's temperature tends to `1/2π`, and in the tortoise clock that is `κ/2π`: the flip rate,
+  and the temperature the tree's Hawking packets have. Two computations that agree; one is not derived from the other.
+- NEG: the hole's energy `4TS` is not the heat of a gas of modes at its temperature and entropy; that gas has `TS/2`.
+- Limits: the first law in this form is the chain rule once `T` is defined as the conjugate of the entropy; the summed entropy
+  counts each pair twice; the step from the wave function to the pair's amplitudes is not formalised; nothing is proved for
+  the table, where a bound on the entropy does not bound the heat (`entropy_not_heat`).
+
+**The hole's rate** (`ThermoTort*.lean`; confirmed). `κ₊` is the only rate at which the hole's path can approach the horizon
+in a tortoise coordinate, so the flip rate is the surface gravity by a theorem and not by a definition. `M` and `J` are Komar
+integrals of the Gowdy fields at the horizon.
+
+**The window** (`Window*.lean`; confirmed with caveats). `core_window` states the necessary conditions as one theorem. No
+field is proved inside. Two named statements would close it from above, `ExpGap` and `BoundedVelocity`; neither is proved.
+The gap of the lattice at strong coupling is not known from either side.
+
+Running: Gibbs' inequality on the tree's own lattice (entropy `≤` heat over temperature plus `log Z`, with `Z` the partition
+function of the one-box method), Planck and Cardy for the lattice's modes, the rotating hole's action.
+
+## 25. Temperature, entropy and heat on the tree's own lattice; one pair of equations for three bodies, 2026-12-25 night
+
+Three jobs on Tom's order to join the temperature, the entropy and the lattice's heat, each built by one agent and checked
+by another (all: confirmed with caveats).
+
+**On the tree's lattice** (`RootIILimit/Gibbs*.lean`, 6 modules). No linearisation, every finite number of points, nothing
+assumed.
+- Gibbs' inequality: for every state and every temperature `T`, `entropy of the flips ≤ heat/T + log Z(1/T)`, with `Z` the
+  partition function `circleZ` that the one-box method and `spaceSpectral` are about. Equality exactly at the thermal weights.
+- `dQ = T dS` along the thermal states, each heat with exactly one temperature, and the thermal state with the most entropy
+  at its heat. With the coupling `e^{−2τ}` running: `d(ρQ) = Θ dS − 2ρε(⟨V⟩ − ⟨V⟩_lowest)dτ`.
+- What it teaches: the three bodies of work that had only shared names are one relation. The heat of `heat_hasSum` (the
+  flips), the partition function of the one-box method (the gap), and the hole's `βM − I = A/4G` (the area law) are the two
+  sides and the equality case of one inequality. The temperature is the Euclidean time of the box.
+- What it does not say: that the evolved state is thermal; a bound uniform in the number of points; von Neumann's entropy.
+
+**Three bodies** (`ActionHeat*.lean`, 4 modules; with `GibbsHole.lean`). The lattice's thermal states, the anti-de Sitter hole
+and the rotating hole satisfy `S = βE − βΩJ + log Z`, `d log Z = −E dβ + J d(βΩ)`. For the rotating hole, from its Gowdy
+readings: `log Z = −βM/2`, never zero (no Hawking–Page point), and the energy of its metric is
+`E = 4TS = 4(M − ΩJ − G)` with `G = M/2`: four times what is left of `M − ΩJ` after the free energy. `E = S_R/(πM)`: the
+extremal hole has no energy and no right entropy, and `S_L = 2πM²` is the entropy of the extremal hole of the same mass.
+- Limits: the common equations are the Legendre relation; the bodies are proved not to be the same; the rotating hole's
+  action is a Legendre transform, not a computed Einstein action.
+
+**The thermal lattice** (`Planck*.lean`, 6 modules; linear lattice). Thermal heat and entropy are bounded for every number of
+points; the densities `(π/6)T²`, `(π/3)T` appear for a long circle; the tree's Cardy formula is that entropy with `c = 1`, and
+with `c = 12J` it is a quarter of the area. `c = 12J` and the two temperatures are inputs.
+- With section 24: three kinds of energy on the same lattice behave differently as it is refined. The zero-point energy grows
+  like `n`, the heat of the suddenly evolved lowest state like `log n`, the thermal heat not at all. Flips and entropy are
+  uniform in the last two.
+
+Corrections the builders made to the briefs: the entropy of the flips is bounded below, not above, by the two-outcome entropy
+of the flip probability; the thermal heat is not extensive at fixed length; the right entropy is not the heat.

@@ -204,7 +204,7 @@ theorem waveMap_energy_le (hL : 0 < L) (hw : IsLatticeWaveMap L n σ τ z a b) {
 
 end energy
 
-/-! ## 4. No energy outside the cone -/
+/-! ## 4. No kinetic energy outside the cone -/
 
 section causal
 
@@ -268,7 +268,7 @@ theorem farEnergy_le (hL : 0 < L) (hw : IsLatticeWaveMap L n σ τ z a b) {h k :
     have r3 : farEnergy L h a b t = 0 := Finset.sum_eq_zero fun j _ => by rw [r1]; simp
     rw [r3]; positivity
 
-/-- **The classical lattice wave map of the Gowdy metrics carries no energy outside the light cone of the Gowdy metric in the limit, whatever the size of the field.** The points start
+/-- **The classical lattice wave map of the Gowdy metrics carries no kinetic energy outside the light cone of the Gowdy metric in the limit, whatever the size of the field** (`farEnergy` is the kinetic part; the same with the bond energy added follows from `waveMap_energy_le` and was compiled by an independent check, not stated here). The points start
 together, with velocities bounded by `M` and supported in the support of `k`; if the supports of `h` and `k` are farther apart than some `d > GowdyField.cone t σ`, the energy per length on the support
 of `h` at the time `t` tends to `0`. -/
 theorem waveMap_causal (hL : 0 < L) {σ τ t : ℝ} (ht : t ∈ Icc σ τ) {h k : Test L} {d M : ℝ} (hA : Apart h k d) (hd : GowdyField.cone t σ < d)

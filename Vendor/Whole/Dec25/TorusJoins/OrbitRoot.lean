@@ -40,9 +40,9 @@ hole of `p`; `not_primitive_three` showed `r + 1 > 1` at `p = 3`. Here `r + 1` i
 
 **Computed, not proved (stdout, 2026-12-25, all primes below 500).** `r + 1 = 2` at `p = 3, 11, 19, 31, 43, 59, 67, 73, 107, 131,
 163, 179, 211, 227, 331, 337, 347, 379, 443, 467, 491, 499`; `r + 1 = 4` at `p = 191, 383` (`u₁` odd); `r + 1 = 1` at all other primes
-below 500. At `73` and `337` (`≡ 1 mod 8`) the root is a glide reflection (negative Pell solvable). No congruence on `p` alone
-separates the cases among `p ≡ 3 (mod 4)` (`3, 11, 19` give `2`, `83, 139, 251, 283` give `1`, all `≡ 3 mod 8` or not): the rule is
-the one above, in terms of `u₁ mod 4`.
+below 500. At `73` and `337` (`≡ 1 mod 8`) the root is a glide reflection (negative Pell solvable). No congruence modulo `8`
+separates the cases among `p ≡ 3 (mod 4)`: `3, 11, 19` give `2` and `83, 139, 251, 283` give `1`, all `≡ 3 (mod 8)`. The rule is
+the one above, in terms of `u₁ mod 4`; a rule in `p` alone is not found.
 
 **Triviality check.** `hole_root` is not true by construction: `r + 1` comes from `cov_hyp` (Gauss's reduction) and `holeK` from
 Mathlib's fundamental solution; the theorem equates them through the centraliser, which is computed (`commutes_form`) and is

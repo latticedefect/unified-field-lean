@@ -8,7 +8,7 @@ import Vendor.Whole.Dec24.GravityLaw.ManyPoints.Continuum
 
 * `sum_locE`: the local energies add to the tree's `energyN`.
 * **`current_le`**: on `N ≥ 3` points, for every function `F` of the core, `|⟪F, i[h_j, h_{j+1}] F⟫| ≤ 2√ε ⟪F, (h_j + h_{j+1}) F⟫`. The constant does not depend on the number of points, nor on any bound of the
-  distance, and there is no term of lower order. In the units of the Gowdy lattice `rate · 2√ε = N e^{−t}` steps per unit of time, `N = (n+1)/L` steps per unit of length: the speed `e^{−t}` of the metric.
+  distance, and there is no term of lower order. In the units of the Gowdy lattice `rate · 2√ε = N e^{−t}` steps per unit of time, `N = (n+1)/L` steps per unit of length: the speed `e^{−t}` of the metric. (Summed over the sites as stated, this inequality gives twice that speed, each `h_j` being counted for two bonds; the exact cone comes from the sharper estimate inside `current_sum_le` and `gowdy_energy_le`.)
 * `lap_commute`, `bond_commute`: the Laplacians of different points commute, and so do the bonds, as forms on the core.
 * **`zero_point`**: every state has an energy at least `4π² ‖u‖²` at **every** point. So the energy density of a state is never small in an arc, whatever happened in another arc: the inequality for the energy bounds how
   fast energy moves, but no weight makes the energy of a state outside a cone tend to `0`, unlike in the classical lattice (`waveMap_causal`).

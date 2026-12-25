@@ -35,11 +35,13 @@ Named Props (not proved here):
   with means `∫ y^{−2} g` within `ε` (mollification).
 * `SymSqLineSmooth`: `SymSqLine` for smooth profiles; `SymSqLine` gives it (`symSqLineSmooth_of_symSqLine`).
 
-A defect of `SymSqLine` as stated in `EisensteinPart.lean`: its profiles are only continuous, so `M h(−½ − it)` need not
-decay and the integrand (which grows polynomially in `t` through `R/Λ`) need not be integrable; Lean's Bochner integral of
-a non-integrable function is `0`, so for such `h` the clause of `SymSqLine` holds for a reason that has nothing to do with
-the waves. Here the line statement is used only for smooth profiles (`SymSqLineSmooth`), where the integrability is part of
-`MellinShift`, and the passage to continuous profiles is the wave-free `ProfileApprox`.
+`SymSqLine` in `EisensteinPart.lean` is stated for continuous profiles. An earlier version of this note called that a
+defect (a non-integrable integrand, so a clause true for no reason). An independent check (2026-12-25) found that claim
+wrong: for a fixed wave `R(½+it)/Λ(1+2it)` decays like `e^{−π|t|/2}`, through the archimedean factor, and does not grow.
+Here the line statement is used for smooth profiles (`SymSqLineSmooth`), where the integrability is part of `MellinShift`,
+and the passage to continuous profiles is the wave-free `ProfileApprox`. The same check proved, in its own file, that
+given `MellinShift` and `ProfileApprox` the statement `SymSqLineSmooth` is **equivalent** to `EisensteinPart`: the line
+statement is the Eisenstein part rewritten, not a weaker input.
 
 Triviality: `MellinShift` does not contain the conclusion: it is an identity for each single wave, true or false wave by wave,
 and says nothing about `j → ∞`; the limit comes only from `SymSqLineSmooth`. `residue_main_term` uses the tree's `rsR` and

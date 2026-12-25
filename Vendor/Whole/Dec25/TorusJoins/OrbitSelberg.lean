@@ -99,7 +99,7 @@ theorem holeSL_prim (hp : p.Prime) : IsPrimHyp (holeSL hp) := by
   have h3 := psi_zpow_inj hp h2
   have h4 := congrArg Int.natAbs h3
   rw [Int.natAbs_mul] at h4
-  exact (Nat.mul_eq_one.1 h4.symm).2
+  exact Nat.dvd_one.1 (Dvd.intro_left _ h4.symm)
 
 /-- **The `K`-th power of the primitive matrix is the hole's matrix.** -/
 theorem holeSL_pow (hp : p.Prime) :
@@ -182,13 +182,12 @@ theorem period_eq_K (hp : p.Prime) : period hp = holeK hp * len (holeOrb hp) := 
 /-- The factor at level `k` of the Selberg product has derivative `ℓ e^{−(s+k)ℓ}`. -/
 theorem factor_hasDerivAt (O : Orb) (k : ℕ) (s : ℂ) :
     HasDerivAt (fun z => factor z (O, k)) ((len O : ℂ) * Complex.exp (-((s + k) * (len O : ℝ)))) s := by
-  have h1 : HasDerivAt (fun z : ℂ => -((z + k) * (len O : ℝ))) (-(len O : ℂ)) s := by
-    simpa using (((hasDerivAt_id s).add_const (k : ℂ)).mul_const ((len O : ℝ) : ℂ)).neg
+  have h1 := (((hasDerivAt_id' s).add_const (k : ℂ)).mul_const ((len O : ℝ) : ℂ)).neg
+  rw [one_mul] at h1
   have h3 := h1.cexp.const_sub 1
-  have e : -(Complex.exp (-((s + k) * (len O : ℝ))) * -(len O : ℂ)) =
-      (len O : ℂ) * Complex.exp (-((s + k) * (len O : ℝ))) := by ring
-  rw [e] at h3
-  exact h3
+  convert h3 using 1
+  · funext z; simp [factor]
+  · simp only [Pi.neg_apply]; ring
 
 theorem norm_exp_lt_one (O : Orb) {w : ℂ} (hw : 0 < w.re) : ‖Complex.exp (-(w * (len O : ℝ)))‖ < 1 := by
   rw [Complex.norm_exp, Real.exp_lt_one_iff]
@@ -210,7 +209,7 @@ theorem logDeriv_factor (O : Orb) (k : ℕ) {s : ℂ} (hs : 0 < s.re) :
   rw [e]; ring
 
 /-- **The coefficient of the `n`-th multiple**, summed over the levels: `Σ_k ℓ e^{−n(s+k)ℓ} = ℓ e^{−nsℓ}/(1 − e^{−nℓ})`. -/
-theorem hasSum_levels (O : Orb) {s : ℂ} (hs : 0 < s.re) {n : ℕ} (hn : 0 < n) :
+theorem hasSum_levels (O : Orb) (s : ℂ) {n : ℕ} (hn : 0 < n) :
     HasSum (fun k : ℕ => (len O : ℂ) * Complex.exp (-(n * ((s + k) * (len O : ℝ)))))
       ((len O : ℂ) * Complex.exp (-(n * s * (len O : ℝ))) / (1 - Complex.exp (-(n * (len O : ℝ))))) := by
   set z := Complex.exp (-((n : ℂ) * (len O : ℝ)))
@@ -250,10 +249,9 @@ theorem hole_logDeriv_term (hp : p.Prime) (s : ℂ) :
     have : Real.exp (-L) < 1 := Real.exp_lt_one_iff.2 (by linarith)
     linarith
   have hc : lenT (holeIdx hp).1 / (2 * Real.sinh (L / 2)) = L / R * Real.exp (-(L / 2)) / (1 - Real.exp (-L)) := by
-    rw [two_sinh_eq, hlT]
-    have h1 : Real.exp (L / 2) * Real.exp (-(L / 2)) = 1 := by rw [← Real.exp_add]; simp
+    rw [two_sinh_eq, hlT, Real.exp_neg (L / 2)]
+    have h2 : Real.exp (L / 2) ≠ 0 := (Real.exp_pos _).ne'
     field_simp
-    linear_combination (L * (1 - Real.exp (-L))) * h1
   rw [hc]
   have hKc : ((holeK hp : ℂ)) * (len (holeOrb hp) : ℂ) = (L : ℂ) := by exact_mod_cast hKl
   have e1 : -((holeK hp : ℂ) * s * (len (holeOrb hp) : ℂ)) = -(s * L) := by rw [← hKc]; ring
@@ -268,7 +266,8 @@ theorem hole_logDeriv_term (hp : p.Prime) (s : ℂ) :
   have ee : Complex.exp (-(L / 2 : ℂ)) * Complex.exp (-(s - 1 / 2) * L) = Complex.exp (-(s * L)) := by
     rw [← Complex.exp_add]; congr 1; ring
   field_simp
-  rw [← ee]
+  rw [mul_assoc, ← Complex.exp_add]
+  congr 2
   ring
 
 /-- **The ratio is `1` or `2`, by the sign of the root.** -/
@@ -301,17 +300,17 @@ theorem holeOrb_injective : Function.Injective fun P : Nat.Primes => holeOrb P.2
   intro P Q h
   have hx := eq_of_len P.2 Q.2 (congrArg len h)
   have hx' : (eps P.2).x = (eps Q.2).x := by exact_mod_cast hx
-  have hP := (eps P.2).prop
-  have hQ := (eps Q.2).prop
+  have hP : (eps P.2).x ^ 2 - ((P.1 : ℤ) * axW P.1 ^ 2) * (eps P.2).y ^ 2 = 1 := by
+    rw [← axN_eq P.2]; exact (eps P.2).prop
+  have hQ : (eps Q.2).x ^ 2 - ((Q.1 : ℤ) * axW Q.1 ^ 2) * (eps Q.2).y ^ 2 = 1 := by
+    rw [← axN_eq Q.2]; exact (eps Q.2).prop
   rw [hx'] at hP
-  have hz : (P : ℤ) * (axW P * (eps P.2).y) ^ 2 = (Q : ℤ) * (axW Q * (eps Q.2).y) ^ 2 := by
-    have h1 : axN P * (eps P.2).y ^ 2 = axN Q * (eps Q.2).y ^ 2 := by linear_combination hQ - hP
-    rw [axN_eq P.2, axN_eq Q.2] at h1
-    linear_combination h1
+  have hz : (P.1 : ℤ) * (axW P.1 * (eps P.2).y) ^ 2 = (Q.1 : ℤ) * (axW Q.1 * (eps Q.2).y) ^ 2 := by
+    linear_combination hQ - hP
   have e : ∀ (r : ℕ) (y : ℤ), ((r * (y.natAbs) ^ 2 : ℕ) : ℤ) = (r : ℤ) * y ^ 2 := by
     intro r y; push_cast; rw [sq_abs]
-  have hN : (P : ℕ) * (axW P * (eps P.2).y).natAbs ^ 2 = (Q : ℕ) * (axW Q * (eps Q.2).y).natAbs ^ 2 := by
-    have := (e P _).trans (hz.trans (e Q _).symm)
+  have hN : P.1 * (axW P.1 * (eps P.2).y).natAbs ^ 2 = Q.1 * (axW Q.1 * (eps Q.2).y).natAbs ^ 2 := by
+    have := (e P.1 _).trans (hz.trans (e Q.1 _).symm)
     exact_mod_cast this
   have hwP := (ax_facts P.2).2.2.2.2.2
   have hwQ := (ax_facts Q.2).2.2.2.2.2
@@ -338,7 +337,7 @@ theorem hole_subproduct {s : ℂ} (hs : 1 < s.re) :
     rw [holeOrb_injective h1, h2, h3]
   have hsum : Summable fun x => term s (ι x) := ((summable_term hs).comp_injective hι).of_norm
   have h1 := hsum.hasSum.prod_fiberwise fun b => hasSum_log_factor hs (holeOrb b.1.2) b.2
-  refine ⟨_, Complex.exp_ne_zero _, ?_⟩
+  refine ⟨Complex.exp (-(∑' b, term s (ι b))), Complex.exp_ne_zero _, ?_⟩
   refine h1.neg.cexp.congr_fun fun x => ?_
   simp only [Function.comp, neg_neg]
   exact (Complex.exp_log (factor_ne_zero hs _)).symm

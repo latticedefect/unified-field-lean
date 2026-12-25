@@ -16,8 +16,8 @@ Serves the join C4 of `dag/plans/2026-12-25_big_picture.md` (§5 C): Root II's r
 * **`half_period_three`**: under `δ = (7, −2; −24, 7)`, the square root of the cycle of `3` (`not_primitive_three`), the path of
   the hole of `3` comes back after **half** the period: `dist (δ • z(t)) (z(t + ℓ(3)/2)) → 0` for every starting point `Z₀`.
   Two independent check files proved this on 2026-12-25 (`check-TorusJoins-soundness`, `check-TorusJoins-meaning`); it is brought
-  here, stated on the tree's `rungPath` and `period`. The general statement for every prime and every root of the cycle is
-  `OrbitRoot.root_closes_up`.
+  here, stated on the tree's `rungPath` and `period`. The number of turns of the cycle at every prime is `OrbitRoot.hole_turns`; a
+  closing-up statement for every prime and every root of the cycle is not in the tree.
 
 **Triviality check.** `half_period_three` is not `rung_cycle` restated: its group element is `δ`, not the cycle, and its shift is
 `ℓ(3)/2`; the shift is computed from `δ`'s own multiplier `7 + 4√3` at `−Ω₊`, with `(7 + 4√3)² = 97 + 56√3` the unit of `pell_three`.

@@ -15,7 +15,7 @@ about ordinary differential equations: the passage from the quantised field to t
   field, which is why this proof does not pass to the table.
 * **`sum_above_log`**: for `m` modes with `ω_k(0) ≥ c k` the sum is at most `e^τ (1 + log m)/(3c)`. For the lattice `ω_k(0) = 2n sin(πk/n) ≥ 4k`. This is the upper half of the growth `log n` that
   `TimesEnergy.lean` reports from a computation; that it does grow is computed and not proved.
-* `mode_velocity`: the mean square of the velocity of each mode is at most its value at `0`, so that of a smeared linear field has a bound with no number of points in it.
+* `mode_velocity`: the mean square of the velocity of each mode is at most twice its value at `0` (the statement gives `p² + q² ≤ ω`, the value at the start is `ω/2`; the sharp bound, the value at `0` itself, is true and was proved by an independent check, not in this file), so that of a smeared linear field has a bound with no number of points in it.
 
 New: all of it. Used: Mathlib only.
 -/

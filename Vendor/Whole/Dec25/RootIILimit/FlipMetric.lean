@@ -127,7 +127,8 @@ theorem circle_lambda_wave (hG : IsGowdySolution P Q T0 ℓ) (smL : ∀ r ∈ la
     have p1 := (Calculus.differentiableAt_coordPartial ((hG.smP _ (mem y)).of_le l23) 1).continuousAt
     have q1 := (Calculus.differentiableAt_coordPartial ((hG.smQ _ (mem y)).of_le l23) 1).continuousAt
     have p0 := (hG.smP _ (mem y)).continuousAt
-    have e : ContinuousAt (fun r : Coord 2 => Real.exp (-2 * r 0)) (pt t y) := by fun_prop
+    have e : ContinuousAt (fun r : Coord 2 => Real.exp (-2 * r 0)) (pt t y) :=
+      (Real.continuous_exp.comp (continuous_const.mul (continuous_apply 0))).continuousAt
     exact e.mul ((p1.pow 2).add ((Real.continuous_exp.continuousAt.comp (p0.const_mul 2)).mul (q1.pow 2)))
   simp only [h4]
   rw [intervalIntegral.integral_add ((c2.const_mul _).intervalIntegrable _ _) ((cg.const_mul _).intervalIntegrable _ _),

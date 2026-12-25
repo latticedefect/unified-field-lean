@@ -26,8 +26,12 @@ as the wave side.
   Brandt graph), the periods killed by `Φ(r_o)` are the lattice of the cover `coverPt ℓ o z` (up to `coverScale`); and over the
   same `ℓ + 1` points, `Σ_o F(coverPt ℓ o z) = coverOp ℓ F z` (for a Hecke wave, `λ_ℓ ψ(z)`) while `Σ_o P n ρ n (r o) = T n ℓ`.
 
-**Triviality check.** `T_prime_lines` is not a relabelling of `B`: it needs each fibre to be exactly a left unit orbit (a
-`24`-to-`1` map with other fibres gives a different matrix, since `Σ_{c} ρ(c x)` depends on `x` only through its orbit). The
+**Triviality check** (corrected after an independent check, 2026-12-25). `T_prime_lines` and the `coverOp` clause of the
+join stay true when the `ℓ + 1` lines are permuted arbitrarily: as sums they do not see which line is which. What carries
+structure is the kernel and annihilator clauses (`kernel_onLine`, `kernel_lattice`, `leftIdeal_eq_ann`): any labelling that
+satisfies them equals `qline`. The cover attached to a quaternion depends on the chosen splitting `σ, τ` (at `ℓ = 3` the
+quaternion `1 + i + j` lands on each of the four covers as the splitting varies). `brandt_wave` assumes a `HeckeWave`, whose
+`hecke` field is its conclusion reindexed. The
 join theorem's sums are the two Hecke operators over one index set; what ties the summands to each other is the lattice
 clause: the `o`-th term on the wave side is evaluated at the cover whose lattice is the kernel of the quaternion of the `o`-th
 term on the quaternion side. It does not prove an identity between `ψ` and `ρ`: that is the Jacquet–Langlands/Eichler step

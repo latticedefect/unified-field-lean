@@ -37,7 +37,7 @@ up to left units, but its sum `quaternion_cover_sum` holds for any `24`-to-`1` r
 * **Composition** (two odd primes `ℓ ≠ ℓ'`, `N x = ℓ`, `N y = ℓ'`, a splitting at each): **`ideal_mul`**: `ℌ (x y)` is the set of `w`
   with `Φ_{ℓ'}(w)` killing the line of `y` and `Φ_ℓ(w)` killing `Φ_ℓ(y)⁻¹ · (line of x)`; **`lattice_mul`**: the integer vectors
   killed by `x y` at `ℓ` and at `ℓ'` are those on the line of `y` at `ℓ'` whose image under `Φ_ℓ(y)` is on the line of `x` at `ℓ`.
-  The lattice of `x y` is the cover of `y` intersected with the cover of `x` pulled back by `y`: the chain of index `ℓ ℓ'`.
+  The lattice of `x y` is the cover of `y` intersected with the cover of `x` pulled back by `y` (that this intersection has index `ℓ ℓ'` is not proved here).
 
 **Triviality check.** None of these holds for a relabelling: replacing `qline x` by any other point `o'` in `kernel_lattice` makes
 it false, since `onLine_injective` gives a vector on one line and not the other. `cover_lattice` is the classical description of
@@ -117,7 +117,7 @@ theorem cover_lattice (o : Option (ZMod p)) (z : ℂ) :
         rw [ZMod.natCast_self, ZMod.natCast_zmod_val]
         ring
 
-/-- **A line of `𝔽_ℓ²` has `ℓ` points**: the sublattice of a line has index `ℓ` in `ℤ²`. -/
+/-- **A line of `𝔽_ℓ²` has `ℓ` points** (the count of residues; the index statement `[ℤ² : L_o] = ℓ` follows and is not stated). -/
 theorem line_card (o : Option (ZMod p)) :
     ((Finset.univ : Finset (ZMod p × ZMod p)).filter fun v => v.1 * lineVec o 1 = v.2 * lineVec o 0).card = p := by
   cases o with

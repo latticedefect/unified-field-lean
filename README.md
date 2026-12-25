@@ -1008,8 +1008,8 @@ what each proves and what each leaves open.
   the rank of an elliptic curve, and the central order of a Hecke wave that satisfies Ramanujan's bound, are the same residue
   of the densities at the primes (`RH.DensityFunctional.rank_residue`, `wave_rank_residue`).
 - **Quantum gravity at one point of space.** The chain from Einstein's equations to the Hecke waves is a theorem of 45
-  clauses (`RH.GravityLaw.Root.RootI`). Left: Ramanujan's bound and the zeros for the waves, the symmetric square, and,
-  for the classical limit, Lindenstrauss's theorem (the escape of mass is now a theorem, `noEscape`).
+  clauses (`RH.GravityLaw.Root.RootI`). Left: Ramanujan's bound and the zeros for the waves, and, for the classical limit,
+  Lindenstrauss's theorem (the escape of mass is a theorem, `noEscape`, and so is the symmetric square, `symSqEntire`).
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap at strong coupling, uniform in the volume
   (`RH.TransferOperator.uniformGap_small`), and at every coupling in two dimensions. Open: the gap at weak coupling, where
   OpenAI's theory lives.
@@ -1102,8 +1102,11 @@ the joins, [dag/plans/2026-12-23_missing_joins.md](dag/plans/2026-12-23_missing_
   found that every form of these two in the tree is the statement itself reworded. A proof needs an object not yet
   tied to a wave: a functorial lift, a Dedekind factor, or a group that contains the wave's angles.
 - **The symmetric square** (`SymSqEntire`), the first step of the first of those routes. It is exactly the vanishing
-  of the Rankin–Selberg integral at the zeros of `ξ` (`symSqEntire_iff_rankinDivisible`). A proof through Shimura's
-  integral was written today in another session and is being checked; it is not in the committed tree.
+  of the Rankin–Selberg integral at the zeros of `ξ` (`symSqEntire_iff_rankinDivisible`). It is **proved**
+  (2026-12-25, `RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`, `Vendor/Whole/Dec25/SymSqEntire/Shimura/`): the
+  completed symmetric-square `L`-function of every odd Hecke wave of the table is entire, by Shimura's integral in the
+  Maass case, with Gauss's sign of the quadratic Gauss sum at every odd prime proved on the way (`gaussSign`). Three
+  independent checks of the whole chain confirmed it. It gives no bound, and no theorem yet uses it.
 - **The classical limit**: Lindenstrauss's theorem, as the one statement `VagueLimitsAreArea`. Soundararajan's half is
   proved (`noEscape`).
 - **The Sato–Tate law** for one wave over all primes: the moments `k ≥ 3` (`SatoTateMoments`).
