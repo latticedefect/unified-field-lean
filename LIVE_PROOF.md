@@ -274,9 +274,9 @@ All in Lean, standard axioms.
   - the theorems of `RH.BsdRank` and `RankJoins` that took `WeakBSD` as a hypothesis, without it; `L(E, 1) ≠ 0` for the Fermat cubic
     `y² = x³ − 432` (`curveL_fermatCubic_one_ne_zero`).
   - Feeds: the rank on the densities, `−rank E(ℚ)` as the residue of the excess (`rank_density_curve_unconditional`).
-  - **Congruent numbers** (`Vendor/Whole/Dec25/CongruentNumbers/`): every squarefree `n ≡ 5` or `7 mod 8` is the area of a
-    rational right triangle (`RH.CongruentNumber.isCongruent_of_mod_eight_eq_five`, `isCongruent_of_mod_eight_eq_seven`).
-    Open: `n ≡ 6 mod 8`, which needs the local factor at `2` of `y² = x³ − 4x` (`v₂(Δ) = 12`).
+  - **Congruent numbers** (`Vendor/Whole/Dec25/CongruentNumbers/`): every squarefree `n ≡ 5`, `6` or `7 mod 8` is the area of
+    a rational right triangle (`RH.CongruentNumber.isCongruent_of_mod_eight`, from `isCongruent_of_mod_eight_eq_five`,
+    `isCongruent_of_mod_eight_eq_six`, `isCongruent_of_mod_eight_eq_seven`).
 - **The even unimodular lattices** (2026-12-25). Classified at rank 8 (`RH.WittEight.mordellRank8`, `mordellR8`: `E8` alone), at
   rank 16 (`RH.WittSixteen.wittRank16`: `E8 ⊕ E8` or `D16⁺`) and at rank 24 (`RH.NiemeierClasses.niemeier`, `niemeierR`: exactly one
   of the 24 classes). The rank is divisible by 8 (`RH.WittSixteen.rank_dvd_eight`). At every prime the number of Kneser neighbours
@@ -691,3 +691,12 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   so sign `+1`, and its level is `2^k`. `y² = x³ − 9x` has rank `0` (`3` is not congruent, `not_isCongruent_three`, by
   descent), which makes `k` odd. So the sign at `n` is `(−1/n)(2/n)^k = −1` for `n ≡ 5, 7 mod 8`, the rank is odd, and a
   point of infinite order gives the triangle.
+- PROVED (`Vendor/Whole/Dec25/CongruentNumbers/{Two, Ten, TwoAdic, SixModEight}.lean`, standard axioms): **every squarefree
+  `n ≡ 6 mod 8` is a congruent number** (`isCongruent_of_mod_eight_eq_six`; Tom: "Do even n"). `n = 2m`, and
+  `y² = x³ − n²x` is the twist of `y² = x³ − 4x` by `(· / m)`. `y² = x³ − 4d²x` (`d` odd) is economical at `2` although
+  `v₂(Δ) = 12` (`economical_cn_two`: an integral model with `u ∈ 2ℤ₂` gives `(4w²a₂ + (wa₁)²)² = 48w⁴a₄ + 12d² + 24w⁴a₁a₃`,
+  impossible mod `8`), so its local polynomial at `2` is `1` and the twisted Euler data match at every prime
+  (`twistAtlas_poly2`). `y² = x³ − 4x` has rank `0` (`2` is not congruent, `not_isCongruent_two`, from Mathlib's
+  `not_fermat_42`), so sign `+1`, and its level is `2^k`; `y² = x³ − 100x` has rank `0` (`10` is not congruent,
+  `not_isCongruent_ten`, by descent on the hypotenuse), which makes `k` even. So the sign at `n` is `(−1/m)(2/m)^k = −1` for
+  `m ≡ 3, 7 mod 8`, the rank is odd, and a point of infinite order gives the triangle.

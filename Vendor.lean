@@ -13301,10 +13301,14 @@ import Vendor.Whole.Dec25.CongruentNumbers.FiveModEight
 import Vendor.Whole.Dec25.CongruentNumbers.Local
 import Vendor.Whole.Dec25.CongruentNumbers.PointCount
 import Vendor.Whole.Dec25.CongruentNumbers.SevenModEight
+import Vendor.Whole.Dec25.CongruentNumbers.SixModEight
+import Vendor.Whole.Dec25.CongruentNumbers.Ten
 import Vendor.Whole.Dec25.CongruentNumbers.Three
 import Vendor.Whole.Dec25.CongruentNumbers.Triangle
 import Vendor.Whole.Dec25.CongruentNumbers.Twist
 import Vendor.Whole.Dec25.CongruentNumbers.TwistAtlas
+import Vendor.Whole.Dec25.CongruentNumbers.Two
+import Vendor.Whole.Dec25.CongruentNumbers.TwoAdic
 import Vendor.Whole.Dec25.GrassmannLevels.AngularKernel
 import Vendor.Whole.Dec25.GrassmannLevels.GramForm
 import Vendor.Whole.Dec25.GrassmannLevels.Levels
