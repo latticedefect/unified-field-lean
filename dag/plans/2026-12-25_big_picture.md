@@ -1950,3 +1950,22 @@ What it means for the whole: the quadratic hub and the table hub are joined by o
 `L`-function, the tower of covers of a solution of Einstein's equations at `p`, and the horizons of a Kerr hole are
 one object, and the Euler product is the independence of the towers at different primes. Not there: the quantum
 operator between the lattice theories at `τ` and `τ + log p`, and the zeros as cancellations of covers.
+
+### 10.26 Von Koch over every global field, and the elliptic `L`-series as a product of densities
+
+Read as module texts: `Dec12/VonKoch/{VonKoch, FFVonKoch, FFAllCurves, NFVonKoch}`,
+`Dec24/DensityFunctional/{EulerLSeries, EllipticPresentation, Rank}`.
+
+- `riemannHypothesis_of_psi_sub_le`, `lcmBound_iff_psiBound`: von Koch's bound, in the `ψ` form or the
+  `lcm(1, …, N)` form, one-sided and with any `ε`, gives RH. **`lcmBound_iff_lightCone`**: over a curve the `lcm`
+  of the effective divisors of degree `≤ n` has degree `Σ_{m≤n} #C(𝔽_{q^m})`, and its error is `O(q^{n/2})` exactly
+  when every Frobenius pair is on the light cone. **`lightCone`** (`FFAllCurves`): for every curve over every
+  finite field in the record's sense, from the two Bombieri bounds. `ne_zero_of_lcmBoundK`: over a number field.
+- `poissonK_sub_one`, `excess_tower`, **`hasDerivAt_logL`**, `logDeriv_density`, **`rank_residue`**: the lag of a
+  prime falls at the rate `log p` times the excess of its density; the order at the centre is minus the residue of
+  the excess. **`hasProd_localFactor_lSeries`**: Mathlib's `L`-series of an elliptic curve over ℚ is the product of
+  its local factors for `Re s > 3/2` (on OpenAI's atlas, Hasse at every prime, no modularity).
+  **`exists_presentation`**, `curve_rank_residue`.
+
+What it means for the whole: the light cone of 10.12 is literally the Riemann hypothesis for curves, proved for
+every curve, and the density functional of 10.20 stands on Mathlib's own `L`-series.

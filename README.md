@@ -143,6 +143,16 @@ this project proves is that they, gravity and gauge theory are statements about 
   exactly when there is no cusp form of weight `k`, which is `k = 2, 4, 6, 8, 10, 14`
   (`riemannZeta_inv_int_iff_no_cuspForm`); from weight 12 on the numerators, 691, 3617, 43867, …, are the primes that
   divide the gaps of the lattices.
+- **The Riemann hypothesis as a count, over every global field.** For every curve over every finite field the Frobenius
+  eigenvalues are on the light cone `|α| = √q` (`RH.FFAllCurves.lightCone`), and over a function field von Koch's bound
+  on the least common multiple of the divisors of degree at most `n` holds exactly when they are
+  (`lcmBound_iff_lightCone`). Over a number field the same bound on the least common multiple of the ideals of norm at
+  most `x` keeps the Dedekind zeta function free of zeros right of `½` (`ne_zero_of_lcmBoundK`), and over ℚ it is the
+  Riemann hypothesis (`lcmBound_iff_psiBound`, `riemannHypothesis_of_psi_sub_le`).
+- **The `L`-series of an elliptic curve, from its primes.** Mathlib's `L`-series of an elliptic curve over ℚ is the
+  product of its local factors (`hasProd_localFactor_lSeries`); every curve is presented by the densities of its primes
+  (`exists_presentation`); and the logarithmic derivative of the Euler product is minus the sum over the primes of
+  `log p` times the excess of each prime's density (`hasDerivAt_logL`, `logDeriv_density`).
 - **The Monster.** The primes that divide the order of the Monster group are exactly the primes at which the shtuka's
   Frobenius flip is trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
 - **The rank is a density functional.** In chemistry, Hohenberg and Kohn's theorem says the density of the electrons
