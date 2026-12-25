@@ -2003,3 +2003,33 @@ EichlerPlane}` and the head of `IcosianStep`. Not yet read in the folder: `AE3Pl
 What it means for the whole: the step is one map of one plane in every setting the tree has (ℚ, ℝ, any field,
 `ℤ[φ]`, CM fields), so the arithmetic step, the `E8` clock, Weil's Frobenius class and the unitary group of the GRH
 proof are the same boost. Ranks 10, 18, 26, 34 are joined by it.
+
+### 10.28 Theta functions of the pairs, the cascade's numbers, and the triangle star
+
+Read as module texts: `Dec24/PlaneJoins/{HurwitzHecke, ThetaPair, LeechTheta, CascadeCounts, CascadeSpins}` and
+the head of `TriangleStar`. Not yet read in the folder: `AE3Plane`, `AE3Star`, `BrandtSteps2`, `IsogenyHeights*`,
+`LeechClasses`, `NeighbourGenus16`, `NeighbourLines`, `OrderSteps`, `PlaneForms`, `QuadricLines`, `Splitting{Pair,
+Ranks, Space}`.
+
+- **`thetaA_eq_wEnum`**: `Θ_L(τ) = W_C(θ₃(2τ), θ₂(2τ))` for Construction A of any code; 10.10 had this as cited.
+  **`thetaMF`**: Type II codes of length `8l` give modular forms of weight `4l`; `thetaMF_sub_isCuspForm`.
+  **`theta_d16_eq_e8e8`**, `rA_sixteen` (`480σ₇(m)` in every shell), **`theta_pair`**: not isometric, same theta
+  function, one lattice at rank 18. **`lattice_theta`**: `Θ_L = Θ_Λ + r_L(1)Δ` for every even unimodular lattice of
+  `ℝ²⁴`; `lattice_shell_two`. **`theta_leechQ`**, `leechQ_shell`, `leech_identification`,
+  **`leech_theta_contrast`**: 10.10's "cited, not proved" for the Leech theta series is now proved.
+- **`laminated_ladder_counts`**, `bw16_min_ncard` (4320), **`rank16_rung`**, `three_rungs_plus_plane`,
+  `rootless_rootful_map`, `folding_cost_step` (the thesis's folding cost is the gap `(p − 1)²` of the step's boost),
+  `no_equivariant_fold`, `fold_step_boost`, `radius_and_fold`: the thesis's cascade 24 → 16 → 8 → 3+1 on the
+  tree's lattices; the string reading has a boost at `p` outside `E8`, the cut-and-project a boost at `φ²` inside.
+- **`photonCount_boosts`**, `boosts_that_move`, **`spin_vertex_planes`**, `spin_vertex_myersPerry`,
+  `spin_vertex_half`: spins `n/2 − 1` and vertices `n/2` are the rotation planes before and after the plane is
+  added, and the spin axis is the spin count plus ½. `e8_second_shell`, `bw16_eq_two_e8_shells`, `leech_65520`,
+  `leech_65520_average`; `origin_kissing_table`, `origin_twelve`, `origin_shells`: the origin document's numbers
+  that are counts here.
+- `herm_nbrIso`, **`stepM_mem_Hk`**: the step of the Hurwitz order as conjugation by an integral matrix of the
+  Hecke set of level `p²`. **`star_walls`**, `starWall_gram`, `kneser_star`, **`walls_hodge`**, `klein_star`: the
+  `(2, 3, 7)` star is `E8 ⊕ U`, the M-theory walls, with a Hodge index.
+
+What it means for the whole: the plane `U` is the one thing that separates what the tree calls the same and
+different: lattices that differ at rank `n` and agree at `n + 2` differ exactly by a cusp form in their theta
+functions (nothing at weight 8, `48Δ` at weight 12).

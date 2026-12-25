@@ -80,6 +80,16 @@ What that one boost is, each a theorem in [PlaneJoins](Vendor/Whole/Dec24/PlaneJ
 - **It joins every rootless lattice to its code lattice.** For every self-dual doubly-even lattice of rank divisible by
   16, the glued rootless lattice and the code lattice are one lattice once the plane is added; at rank 32 that is rank 34
   (`glue_plane`, `rootless32_rm_plane`).
+- **It counts the neighbours, and they are a hole's rotation planes.** At rank `2m + 2` the number of neighbours at `p`
+  is `pᵐ` times the sum of the traces of the boosts by `1, p, …, pᵐ` (`photonCount_boosts`). The number of those boosts
+  that move, `m`, is the number of rotation planes of a rotating vacuum black hole in that dimension, and `m + 1` is the
+  number after the plane is added; both holes solve Einstein's vacuum equations (`spin_vertex_planes`,
+  `spin_vertex_myersPerry`).
+- **It is a Hecke matrix on the quaternion half space, and it lives on the `(2, 3, 7)` triangle.** A step of the Hurwitz
+  order is one of the coset matrices of the Hecke operator of level `p²` (`stepM_mem_Hk`). The star of the `(2, 3, 7)`
+  triangle is `E8` with the plane, the lattice of the M-theory walls; every class of negative square on it is ample, so
+  the walls have a Hodge index; and Klein's 168 comes out of its weight at the centre (`star_walls`, `walls_hodge`,
+  `klein_star`).
 - **It is the height of a rational point.** Multiplying a point of an elliptic curve by `p` scales its canonical height
   by `p²`, the eigenvalue of the boost; a 2-isogeny scales it by 2, with no hypothesis; and for any isogeny, scaling by
   the degree is the same statement as the adjunction of the height pairing (`canon_step_rung`, `velu2_canon`,
@@ -168,6 +178,20 @@ this project proves is that they, gravity and gauge theory are statements about 
   product of its local factors (`hasProd_localFactor_lSeries`); every curve is presented by the densities of its primes
   (`exists_presentation`); and the logarithmic derivative of the Euler product is minus the sum over the primes of
   `log p` times the excess of each prime's density (`hasDerivAt_logL`, `logDeriv_density`).
+- **Theta functions, and what the plane forgets.** For every binary code the theta function of its lattice is the weight
+  enumerator at two Jacobi theta functions (`thetaA_eq_wEnum`, Broué and Enguehard's theorem), and for every doubly-even
+  self-dual code it is a modular form (`thetaMF`). `E8 ⊕ E8` and `D16⁺` are not isometric, have the same theta function
+  `E₄²`, and are one lattice at rank 18 (`theta_d16_eq_e8e8`, `theta_pair`). The theta function of the Leech lattice is
+  `E₄³ − 720Δ`, as a function, with `(65520/691)(σ₁₁(m) − τ(m))` vectors in every shell (`theta_leechQ`, `leechQ_shell`),
+  and every even unimodular lattice of rank 24 has `r(2) + 24·r(1) = 196560` (`lattice_shell_two`). Leech and `N(A₁²⁴)`
+  are one lattice at rank 26 and their theta functions differ by `48Δ` (`leech_theta_contrast`): adding the plane forgets
+  the theta function.
+- **The numbers of the cascade are counts.** `196560, 4320, 240, 24, 12, 6, 2` are the shortest vectors of Leech,
+  Barnes–Wall, `E8`, `D₄`, the face-centred cubic lattice, the hexagonal lattice and `ℤ` (`laminated_ladder_counts`). The
+  Barnes–Wall lattice of rank 16 lies inside both `E8 ⊕ E8` and `D16⁺` (`rank16_rung`). `2160 = 16 · 135`, with 135 the
+  number of 2-neighbours of `E8` (`e8_second_shell`), and `196560 = 3 · 65520` with `3 = (1 + 2¹¹ − τ(2))/691`
+  (`leech_65520`). `8 + 2`, `16 + 2`, `24 + 2` are the lattice of the M-theory walls, the rank-18 lattice and the
+  rank-26 lattice (`three_rungs_plus_plane`).
 - **The Monster.** The primes that divide the order of the Monster group are exactly the primes at which the shtuka's
   Frobenius flip is trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
 - **The rank is a density functional.** In chemistry, Hohenberg and Kohn's theorem says the density of the electrons
