@@ -354,9 +354,35 @@ this project proves is that they, gravity and gauge theory are statements about 
   local Riemann hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is the one
   residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`), true for every prime below 5970239999
   (`lehmer_lt_5970239999`).
-- **Eichler's link at every weight.** The sums of the SU(2) characters over the Hurwitz quaternions of norm `m` are 24
-  times the coefficients of Hecke eigenforms of weight `n + 2` on `Γ₀(2)`, for every `n` and `m` (`eichler_link`): the
-  characters of the gauge group on the half-steps of the lattice are modular forms.
+- **Eichler's link at every weight: the sums of the gauge group over the lattice are a Hecke algebra.** Take the `n`-th
+  symmetric power of a quaternion as a 2 × 2 matrix (the spin-`n/2` representation of SU(2), at every norm) and sum it
+  over the Hurwitz quaternions of norm `m`. These matrices multiply as Hecke operators of weight `n + 2`:
+  `T(m)T(m′) = T(mm′)` for coprime `m, m′`, and `T(p)T(p^{k+1}) = T(p^{k+2}) + p^{n+1}T(p^k)` at every odd prime; they
+  all commute and are self-adjoint (`T_mul_coprime`, `T_prime_pow`, `T_comm`, `commute_TU`). Every matrix entry, as a
+  series in `m`, is a cusp form of weight `n + 2` on `Γ₀(2)` (`eichler_matrixCoeff`, `eichler_theta`), by one Poisson
+  summation with a weight `ℓ_a(x)ⁿ`, `a` isotropic, in any dimension (`fourier_isoKer`, `iso_transform_S`). Their traces
+  are 24 times the sums of the coefficients of Hecke eigenforms, for every `n` and `m` (`eichler_link`). The spins the
+  lattice cannot see are exactly the odd `n` and `n = 2, 4, 10`: there the 24 units fix no vector, and every sum is zero
+  at every norm (`finrank_range_P`, `B_eq_zero`). The characters of the gauge group on the half-steps of the lattice are
+  modular forms.
+- **A right triangle of area `n`.** Every squarefree `n ≡ 5, 6` or `7 mod 8` is the area of a right triangle with
+  rational sides, with no hypothesis (`RH.CongruentNumber.isCongruent_of_mod_eight`). The proof is the dictionary run
+  forwards. The curve `y² = x³ − n²x` is the twist of `y² = x³ − x`, or of `y² = x³ − 4x`, by a quadratic character,
+  and the twist multiplies the sign of the functional equation by `χ(−N)` (`twistF_fricke`, `isCompletion_of_cusp`,
+  `twistAtlas_poly`). The sign is `(−1)` to the rank (`sign_eq_neg_one_pow_rank`). In those three classes the sign is
+  `−1`, so the rank is odd and there is a point of infinite order (`exists_infinite_order_of_sign`), and that point is
+  the triangle. The signs of the base curves are fixed by descent: Fermat's proof that 1 is not such an area, and the
+  same for 2, 3 and 10 (`not_isCongruent_one`, `not_isCongruent_two`, `not_isCongruent_three`,
+  `not_isCongruent_ten`). In the classes `1, 2, 3 mod 8` the sign is `+1` and descent decides: no prime `p ≡ 3 mod 8`
+  is such an area (`not_isCongruent_prime`). In the dictionary's words the sign is the parity of the wave under the
+  exchange of the two horizons: the triangle exists because the wave of its curve is odd under that exchange.
+- **abc over number fields, down to one step.** abc for every number field, uniform in the discriminant, follows from
+  one named construction, `NFProbes` (`uniformImpl_of_probes`). Every other step is proved: a violation gives a target
+  case (`relativeInequality_of_noCase`); OpenAI's certificates carry to forms over a ring of integers
+  (`certificatesR`); for every number field there are infinitely many primes `p` with a map of its integers to
+  `ℤ/pˢ` under which a given finite set stays invertible (`witt_lift_primes`); and OpenAI's criterion rules out the
+  example (`exampleOfData`). At `ℚ` the construction is OpenAI's own and the whole chain closes (`rat_probes`,
+  `relativeAbc_rat`).
 - **Arithmetic.** The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap
   (`frey_is_sheet_quotient`); at a prime dividing `abc` it collapses to a node on which `P ↦ −P` is `u ↦ u⁻¹`
   (`frey_switch`, `uOf_neg`); Szpiro's inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`);
@@ -752,6 +778,9 @@ Each is a named Lean statement, not yet a theorem.
 - The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate definition;
   two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture).
 - OpenAI's price and Alpöge's price as one structure, and their two product formulas as one statement.
+- abc over every number field, uniform in the discriminant: the one step `RH.NumberFieldAbc.NFProbes`, the probes of a
+  form over the ring of integers. For fields with one infinite place there is a version with the discriminant to a
+  power `θ` (`NFProbesOnePlace`); whether `θ = 1` can be reached through OpenAI's criterion is not settled in Lean.
 - Four statements of transcendence (Schanuel's conjecture and three consequences) are here as statements only; their proofs
   are not in the repository.
 

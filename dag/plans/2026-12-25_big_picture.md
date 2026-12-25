@@ -2253,3 +2253,57 @@ every rank and every prime, and one thing is new.
    as `walls_eight_nine_ten` for the M-theory walls. `PlaneForms`: `formU_hypB`, `formU_hyp`, `formU_qHyp` (the plane is
    the tree's three other hyperbolic planes), `latB_toIdx`, `wall_latB`, `latB_nbrIso` (the step keeps the lattice of the
    rational elliptic surface), `B16_toV16`, `coords2_e8e8`.
+
+### 10.36 Eichler's link in its parts, the congruent numbers, abc over number fields
+
+Read in source 2026-12-25: `Dec25/EichlerHurwitz` (`SymPower`, `HurwitzRep`, `UnitInvariants`, `Hecke`),
+`Dec25/EichlerTheta` (`IsoFourier`, `HurwitzLattice`, `PolyTheta`, `GammaZeroTwo`, `ThetaForm`, `Join`),
+`Dec25/EichlerLink/Link`, `Dec25/CongruentNumbers` (the committed files), `Dec25/NumberFieldAbc`.
+
+**Eichler's link.** The object is ym_gap's half-step sum: `B n m = Σ_{N x = m} Sym^n(x)` over the Hurwitz quaternions,
+`T n m = B n m / 24`. Part A (algebra, every `n`, every `m`): `symMat_mul`, `gram_mul_symMat_conjTranspose` (the Fock
+form makes `Sym^n(Mᴴ)` the adjoint), `exists_trace_symMat`, `trace_ρ`, `BU_isHermitian`, `P_mul_P`, `heckeTr_one`,
+`finrank_range_P`, `invDim_eq_zero_iff`, `B_eq_zero`, `heckeTr_eq_zero`, `T_mul_coprime`, `T_prime_pow`, `T_two_pow`,
+`T_comm`, `commute_TU`. Part B (analysis): `fourier_isoKer` (the Fourier transform of `ℓ_a(v)ⁿ` times a Gaussian, `a`
+isotropic, in every dimension: the derivative of `ℓ_aⁿ` along `a` vanishes because `Σ aᵢ² = 0`), `iso_transform_S`,
+`hurL`, `dual_hurL_integral`, `Gamma0_two_le_H₂`, `mem_Gamma0_two_or`, `tendsto_wSeries`, `eichler_theta`,
+`eichler_theta_weight_two`, and the join `eichler_matrixCoeff`, `eichler_trace`; then `eichler_link`,
+`eichler_link_all`.
+*What it means for the whole.* The gauge side's lattice sums and the number side's Hecke operators are one algebra,
+proved by multiplying quaternions, with the weight `n + 2` appearing as the power `p^{n+1}` in the recursion. The spins
+that vanish, odd `n` and `n = 2, 4, 10`, are ym_gap's `design`, `spin_five_zero`, `low_spins`, `odd_spins`, there checked
+at `m = 1, 2, 3` and here at every `m`. An observation, not a theorem of the committed tree: `invDim n` is
+`1, 0, 0, 1, 1, 0, 2, 1` at `n = 0, 2, …, 14`, and the new space of weight `n + 2` on `Γ₀(2)` has dimension
+`1, 1, 0, 2, 1` at weights `8, 10, 12, 14, 16`: the quaternion side sees the new forms only (Jacquet–Langlands at
+level 2). Another session's `Dec25/EichlerNew` is on this and is not committed.
+
+**Congruent numbers.** `IsCongruent`, `isCongruent_of_not_isOfFinAddOrder`, `fermat_minus`, `not_isCongruent_one`,
+`not_isCongruent_two`, `not_isCongruent_three`, `not_isCongruent_ten`, `card_shortCurve`, `trace_twist`,
+`jacobiSym_disc`, `twistF_fricke` (two matrix identities in `GL₂(ℚ)`), `isCompletion_of_cusp`, `twistAtlas_poly`,
+`twistAtlas_poly2`, `economical_cn_two`, `isCongruent_of_mod_eight_eq_five`, `_six`, `_seven`,
+`isCongruent_of_mod_eight`; `not_isCongruent_prime`, `not_isCongruent_two_mul_prime`, `not_isCongruent_mul_primes`.
+*What it means for the whole.* It is the first use of the rank statement to produce an object: a triangle. The chain
+is sign `→` parity of the rank `→` point `→` triangle, and the sign is computed by a twist, so the only arithmetic
+input per `n` is the Jacobi symbol `χ(−N)`. The level's exponent `k` in `N = 2^k` is never computed: its parity is
+read off a curve whose rank is known by descent (`3` for the class `5`, `10` for the class `6`). That is the density
+functional used as an instrument: a known rank calibrates the sign, and the sign then gives the rank elsewhere.
+The Tunnell files in the same folder are another session's, not committed.
+
+**abc over number fields.** `FormR` (OpenAI's factorised forms over a ring), `FormR.shadow`, `certificatesR`,
+`WittLiftPrimes`, `witt_lift_primes` (Schur, a Bézout constant, Hensel, `PadicInt.toZModPow`), `NFData`,
+`exampleOfData`, `saves_of_divisors` (at the finite places the divisors pay exactly what the product formula takes back
+at infinity), `relativeInequality_of_noCase`, `NFProbes` (open), `uniformImpl_of_probes`,
+`relativeAbc_le_six_of_probes`, `rat_probes`, `relativeAbc_rat`, `NFProbesOnePlace`,
+`relativeAbc_onePlace_pow_of_probes`.
+**A gap between a module text and its Lean.** `QuadraticNorm.lean` names `abs_discr_add_trace_sq_le` and
+`abs_discr_le_four_mul_sq` (`|disc F| ≤ 4|β|²` for an integer outside `ℤ` of an imaginary quadratic field) in its text,
+and declares neither: the file ends after four lemmas on the minimal polynomial (`sq_eq_of_minpoly`). The analysis of
+the exponent `θ` in `ImagQuadratic.lean` that rests on it is prose. Not cited in the README.
+
+*What it means for the whole.* It is the stitch of 10.20 run in the other direction: OpenAI's engine proving one of
+Alpöge's statements (`UniformImpl`). The file's own analysis of why the linear exponent fails for imaginary quadratic
+fields is, in prose, a statement about scales: an integer outside `ℤ` has absolute value at least `√|D|/2`, the probes of a cheap
+replacement are bounded by `exp(3TX^995)`, so `log |D| ≲ H^0.995`. The obstruction is in the parameters of the
+criterion, not in the field. In the picture's terms the discriminant is the covolume of the field's lattice, the same
+quantity as `degChangeInf_eq_log_covolume` (10.17), and the open step asks for probes whose saving at the infinite
+places balances it.
