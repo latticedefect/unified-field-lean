@@ -2107,3 +2107,28 @@ potentials charge all the other stuff".
 What it means for the whole: the quadratic hub has a thermodynamic variable conjugate to its angle. Real angle
 (matter, Ramanujan) is an imaginary potential; real potential (the photon) is a boost; `Re s = ½` is where the
 charge's potential has no real part; and OpenAI's Bose potentials are the same functions.
+
+### 10.32 Colour and flux in four dimensions, from the files' own texts
+
+Read as module texts: `Dec23/ChemicalPotential/ColourCharge`, `Dec23/CubeGlue/*` (8 files),
+`Dec24/CentreFlux/*` (4 files). 10.4 had these from a first pass; this is each file's own statement.
+
+- `Colour`: `glue_same`, `glue_apart` (Schur), `nality`, **`neutral`**, `meson`, `no_diquark`, `baryon`.
+  `ColourCube`: `cap_up`, **`cube_colour`** (weight `1/(dim r)⁴`, `1/81` for `3`, `3̄`), `four_cubes`,
+  **`three_cubes_baryon`**. `CubeFlux`: **`cube_flux`** (the word that closes is the Bianchi identity of the cube),
+  `four_cubes`, `triple` (Clebsch–Gordan).
+- `FluxSum`, `ColourSum`: **`flux_sum`**, `flux_even`, `fluxAmp_cube`; **`colour_sum`**, `colour_conserved`.
+  `LatticeCode`: `flux_codeword`, `colour_codeword`, `wrap`, **`codeword_decomp`**, **`faceCode_eq`**,
+  `planes_free`.
+- `Tetracode`, `TetracodeRoots`: `tetracode_dual`, **`e8_glue`**, `centre_invisible`, **`roots_states`**
+  (`240 = 4·6 + 8·27`).
+- `ColourCharge`: `colour_twist`, `quarkGas_period`, `neutral_charge`, `hadrons` (`1, 0, 1` at charges 0, 2, 3),
+  `centre_projection`, `electric_integral` (the charges `2/3`, `−1/3` are put in).
+- `CentreSectors`: `central_sq_eq_one` (for odd `N` there is no `ℤ₂` twist), `spectral_neutral`, `double_le`,
+  **`chargedFrac_le_boxDefect`** for every `SU(N)`. `FluxDuality`: `seamZ`, `twisted_flux_sum`,
+  **`fluxZ_eq_oddWrap`**. `GaussVacuum`: **`transfer_gauge`**, **`vacuum_centre_even`**. `SpectralBox`:
+  `boxDefect_le_spectral`, `smallBox_rate` (`β ≤ 1/20000`).
+
+What it means for the whole: the charge of 10.31 is carried into the four-dimensional lattice as flux through
+faces, conserved by a code whose generators are cubes and wrapped planes; `E8` is that code's colour version; and
+the confinement half of the one-box inequality is the weight of odd wrapped flux.
