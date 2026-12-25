@@ -2,8 +2,8 @@
   "mcpServers": {
     "lean-lsp": {
       "type": "stdio",
-      "command": "uvx",
-      "args": ["lean-lsp-mcp"],
+      "command": "uv",
+      "args": ["run", "--script", "${CLAUDE_PROJECT_DIR:-.}/scripts/lean_lsp_tree.py"],
       "env": {}
     }
   }
