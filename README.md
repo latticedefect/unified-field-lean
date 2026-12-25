@@ -115,6 +115,10 @@ this project proves is that they, gravity and gauge theory are statements about 
   hole's two horizons, by tensoring and gluing (`RH.InversionPath.inversion_path`), and the gluing rule is the parity rule
   of gauge flux at a face (`four_cubes_glue`). The first way `E8` fails to be round is Ramanujan's `τ(n)`
   (`RH.LisiTriality.e8_defect_eq_tau_all`).
+- **The two families of proofs meet on the same factors.** OpenAI's Artin `L`-functions over `ℚ(ζ_N)` are Dirichlet's,
+  and every Artin Euler factor of OpenAI's is one of Alpöge's, so a nontrivial irreducible Artin `L`-function is entire
+  with its zeros on the line in both languages at once (`artinEulerFactor_galRep`, `artinL_entire_zeros_on_line`). Weil's
+  positivity holds at every level for `ℚ(i)`, `ℚ(√−3)` and `ℚ(√5)` (`pfLevelK`, `pfLevelE`, `pfLevelG`).
 - **The Monster.** The primes that divide the order of the Monster group are exactly the primes at which the shtuka's
   Frobenius flip is trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
 - **The rank is a density functional.** In chemistry, Hohenberg and Kohn's theorem says the density of the electrons

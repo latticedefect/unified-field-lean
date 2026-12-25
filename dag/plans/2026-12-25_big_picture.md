@@ -1901,7 +1901,8 @@ reaches cosmology (the Friedmann equation with a velocity in it) through the sam
 ### 10.24 Field Weil levels, the two stitches, and the icosian tower at every level
 
 Read as module texts: `Dec24/FieldWeilLevels/{Levels, Doors}`, `Dec24/IcosianStitch/{ComputedLevels, Readings}`,
-`Dec24/CyclotomicStitch/{ArtinDirichlet, CyclotomicFE}`, `Dec25/IcosianEveryLevel`.
+`Dec24/CyclotomicStitch/{ArtinDirichlet, CyclotomicFE}`, `Dec25/IcosianEveryLevel` (on disk, another session's, not
+yet committed when this was written, so not cited in the README).
 
 - `pfLevelK`, `pfLevelE`, `pfLevelG`: Weil positivity at every level, with no condition on the pole moment, for
   `ℚ(i)`, `ℚ(√−3)`, `ℚ(√5)`, from RH and GRH for `χ₋₄`, `χ₋₃`, `χ₅` through the explicit formula over the zeros
