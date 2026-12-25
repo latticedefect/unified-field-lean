@@ -27,8 +27,7 @@ Defines Viazovska's magic function `g` and its normalization at `0`.
 
 local notation "ℝ⁸" => EuclideanSpace ℝ (Fin 8)
 
-open SchwartzMap Complex Real MagicFunction.FourierEigenfunctions MagicFunction.a.SpecialValues _root_.SchwartzMap _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  MagicFunction.b.SpecialValues
+open SchwartzMap Complex Real MagicFunction.FourierEigenfunctions MagicFunction.a.SpecialValues MagicFunction.b.SpecialValues _root_.SchwartzMap _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 noncomputable section
 

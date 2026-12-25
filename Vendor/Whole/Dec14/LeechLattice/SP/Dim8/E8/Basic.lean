@@ -77,7 +77,7 @@ def Submodule.evenLatticeInt (n : ℕ) : Submodule ℤ (Fin n → ℤ) where  --
   smul_mem' := by
     simp only [Set.mem_setOf_eq, zsmul_eq_mul, Pi.mul_apply, Pi.intCast_apply, Int.cast_eq]
     intro c a ha
-    simpa [Finset.mul_sum] using (ha.zsmul' (n := c))
+    simpa [Finset.mul_sum] using (AddCommGroup.ModEq.zsmul' (n := c) ha)  -- PORT: was `(ha.zsmul' (n := c))` (dot notation on a lemma of this file)
 
 open _root_.Submodule in  -- PORT: the body sees Mathlib's namespace, as it did outside `SPPort`
 /-- The `ℤ`-submodule of `Fin n → R` consisting of integer vectors with even coordinate sum. -/
@@ -175,7 +175,7 @@ noncomputable def Submodule.E8 (R : Type*) [Field R] [NeZero (2 : R)] :  -- PORT
           obtain ⟨j, hj, hj'⟩ := ha i
           refine ⟨c * j, ?_⟩
           simp [hc, hj, hj', mul_left_comm]
-    · simpa [zsmul_eq_mul, Finset.mul_sum] using (has.zsmul' (n := c))
+    · simpa [zsmul_eq_mul, Finset.mul_sum] using (AddCommGroup.ModEq.zsmul' (n := c) has)  -- PORT: was `(has.zsmul' (n := c))` (dot notation on a lemma of this file)
 
 open _root_.Submodule in  -- PORT: the body sees Mathlib's namespace, as it did outside `SPPort`
 lemma Submodule.mem_E8 {R : Type*} [Field R] [NeZero (2 : R)]
@@ -477,10 +477,6 @@ theorem E8_integral_self {R : Type*} [Field R] [CharZero R] (v : Fin 8 → R)  -
 end E8_basis
 
 end SPPort  -- PORT: see the namespace line
-
-namespace AddCommGroup.ModEq  -- PORT: aliases for dot notation on the port's extensions of `AddCommGroup.ModEq`
-export SPPort.AddCommGroup.ModEq (zsmul')
-end AddCommGroup.ModEq
 
 namespace LinearMap  -- PORT: aliases for dot notation on the port's extensions of `LinearMap`
 export SPPort.LinearMap (intCast)

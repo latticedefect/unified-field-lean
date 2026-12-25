@@ -21,7 +21,6 @@ open scoped MatrixGroups CongruenceSubgroup
 
 open UpperHalfPlane Complex _root_.UpperHalfPlane _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 
 noncomputable section
 
@@ -99,5 +98,6 @@ lemma IsCuspForm_weight_lt_eq_zero (k : ℤ) (hk : k < 12) (f : ModularForm Γ(1
   ext z
   simpa [hzero] using
     (congr_fun (CuspForm_to_ModularForm_Fun_coe (Γ := Γ(1)) (k := k) f hf) z).symm
+end  -- PORT: closes a section left open at the end of the source file, before `end SPPort`
 
 end SPPort  -- PORT: see the namespace line

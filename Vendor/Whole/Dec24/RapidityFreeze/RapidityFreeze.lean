@@ -1,5 +1,8 @@
 import Vendor.Whole.Dec13.BoostRotation.BoostRotation
 import Vendor.Whole.Nov17.YmGapNewer.WickAngle
+import Vendor.Whole.Nov17.YmGapNewer.ErgoHecke
+import Vendor.Whole.Nov17.YmGapNewer.ZeroPair
+import Vendor.Whole.Nov17.YmGapNewer.BlockAndCurve
 import Vendor.Whole.Nov16.HawkingPage
 import Vendor.Whole.Dec14.KerrCFT.KerrCFT
 import Vendor.Whole.Dec14.FabricEntropy.FabricEntropy
@@ -43,7 +46,14 @@ rapidity of the rung `q` is ym_gap's contraction `κ = 4q/(q + 1)²` (`RH.BoostR
 curvature over `4π` (`RH.QueensKerr.ergoCurvature_photon`). `response_hole`: the response is `(1/(2πT_L))²`
 (`RH.KerrCFT.photon_left_inverse`). **`frozen_friedmann_hole`**: `ρ/ρ* = (T_R/T_L)²` and `H² = (8πG/3) ρ (1/(2πT_L))⁴`.
 `rate_inner_horizon`: on the rung `D` of `RH.HawkingPage`, at the rapidity `β_D/2`, the rate of the boost is `Ω₋ κ₋²`
-(`tanh_betaRung`, `sech_betaRung`).
+(`tanh_betaRung`, `sech_betaRung`). In ym_gap's own files, in the build since 2026-12-24 (Tom: "bring SurfaceGravity ErgoHecke
+BlockAndCurve ZeroPair into the build"): **`velocity_ergoHecke`**: on the hole of `ErgoHecke` the velocity is `2 r₊ κ₊`, the
+freezing factor `2 r₊ Ω₊` and the response `(2 r₊ Ω₊)²` (`kappa_eq_tanh`, `outer_omega`, `classKappa_eq`).
+`velocity_surfaceGravity`: it is the velocity of the pair of horizons `(q/2, ½)` and of the pair `(q, 1)`, and `4π r₊ T`
+(`YangMills.SurfaceGravity.fold_velocity_q`, `YangMills.ZeroPair.velocity_pole`, `velocity_eq_hawking`). `response_spin`: the
+response is the squared spin `a²/M²` (`velocity_sq_add_spin_sq`). `velocity_quaternion`: for a half-step quaternion of trace `2`
+and norm `q + 1` the velocity is `−cos 2θ` and the ladder value of its square is `4β²`
+(`YangMills.BlockAndCurve.cos_two_angle_of_diag`, `ladderOf_sq_of_diag`).
 
 **5. The angle and the rapidity (Theorem 2) are the record's Wick angle.** ym_gap's `WickAngle` (2026-11-23, in the build since
 today as `Vendor/Whole/Nov17/YmGapNewer/WickAngle.lean`) has the Gudermannian `gd u = arctan(sinh u)` with `sin_gd`, `cos_gd`.
@@ -109,10 +119,9 @@ Python that matched, and the `friedmann`, `bounce`, `kasner` and `dewitt` lists 
 Found and now used by name: `WickAngle`, `RH.KerrCFT.photon_velocity`,
 `photon_left_inverse`, `RH.FabricEntropy.photon_right_left`, `RH.QueensKerr.ergoCurvature_photon`, `h_gap`,
 `RH.HawkingPage.sech_betaRung`, `tanh_betaRung`, `RH.BilliardBound.kasner_one`, `kasner_cubic`, `schwarzschild_j`,
-`RH.GravityLaw.BianchiTwo.deriv_hit`, `exp_four_hit`. Found and not
-used: the same velocity `(q − 1)/(q + 1)` in ym_gap's `SurfaceGravity.lean` (`fold_velocity_q`, `velocitySq_vacuum`), `ErgoHecke.lean`
-(`innerPhase`, `rung_eq_csc_sq`) and `BlockAndCurve.lean` (`cos_two_angle_of_diag`), which are in `.lake/ym_gap/YMGap` and in no
-built library; `ZeroPair.lean` (`velocity_pole`); `CodesLight.tanh_touch_eq_surface_gravity`; `RH.Jitterbug.cos_mirror_eq_tanh`; `HawkingPotential.kap_tanh`; `HeckeGauge.tanh_half_log`;
+`RH.GravityLaw.BianchiTwo.deriv_hit`, `exp_four_hit`, and ym_gap's `ErgoHecke`, `YangMills.SurfaceGravity`,
+`YangMills.ZeroPair`, `YangMills.BlockAndCurve`. Found and not
+used: `CodesLight.tanh_touch_eq_surface_gravity`; `RH.Jitterbug.cos_mirror_eq_tanh`; `HawkingPotential.kap_tanh`; `HeckeGauge.tanh_half_log`;
 `GoldenHorizonMirrorBoost.horizonShares_sub_eq_tanh` of the thesis's Lean. Not found anywhere: `32/27` or `243/32` in a
 statement about gravity, a derivative of `tanh` in Mathlib at this pin, the bound of 7.
 
@@ -397,6 +406,48 @@ theorem rate_inner_horizon {D : ℝ} (hD : 2 < D) :
     tanh (RH.HawkingPage.betaRung D / 2) * (1 - tanh (RH.HawkingPage.betaRung D / 2) ^ 2) =
       RH.KerrComplexTime.omm (D / 4) (√(D - 1) / 2) * RH.KerrComplexTime.km (D / 4) (√(D - 1) / 2) ^ 2 := by
   rw [one_sub_tanh_sq, RH.HawkingPage.tanh_betaRung hD, ← RH.HawkingPage.sech_betaRung hD, inv_pow, one_div]
+
+/-- **On ym_gap's hole of the rung** (`ErgoHecke`: `M = (q + 1)/4`, `a = √q/2`, horizons `q/2` and `½`) the velocity of the cell is
+the outer horizon's surface gravity times its diameter, the freezing factor its angular velocity times its diameter, and the
+response the square of that: `β = 2 r₊ κ₊`, `χ = 2 r₊ Ω₊`, `1 − β² = (2 r₊ Ω₊)²`. -/
+theorem velocity_ergoHecke {q : ℝ} (hq : 0 < q) :
+    tanh (rapidity q) = 2 * ErgoHecke.rPlus q * ErgoHecke.kappa q (ErgoHecke.rPlus q) ∧
+      cos (WickAngle.wickAngle q) = 2 * ErgoHecke.rPlus q * ErgoHecke.omega q (ErgoHecke.rPlus q) ∧
+      1 - tanh (rapidity q) ^ 2 = (2 * ErgoHecke.rPlus q * ErgoHecke.omega q (ErgoHecke.rPlus q)) ^ 2 := by
+  refine ⟨(ErgoHecke.kappa_eq_tanh hq).symm, (ErgoHecke.outer_omega hq).symm, ?_⟩
+  rw [ErgoHecke.classKappa_eq hq, response_eq_kappa hq]
+
+/-- **In ym_gap's surface gravity** the velocity of the cell at the rung `q` is the velocity `(x − y)/(x + y)` of the pair of
+horizons `(q/2, ½)` of the fold rung and of the pair `(q, 1)` of the pole and the vacuum, and it is `4π r₊ T` for the Hawking
+temperature `T` of the outer horizon. -/
+theorem velocity_surfaceGravity {q : ℝ} (hq : 0 < q) :
+    tanh (rapidity q) = YangMills.SurfaceGravity.velocity (q / 2) (1 / 2) ∧
+      tanh (rapidity q) = YangMills.SurfaceGravity.velocity q 1 ∧
+      tanh (rapidity q) = 4 * π * (q / 2) * YangMills.ZeroPair.hawking (q / 2) (1 / 2) := by
+  have hq1 : q + 1 ≠ 0 := by linarith
+  have h1 : tanh (rapidity q) = YangMills.SurfaceGravity.velocity (q / 2) (1 / 2) := by
+    rw [YangMills.SurfaceGravity.fold_velocity_q hq1, tanh_rapidity hq]
+  refine ⟨h1, (YangMills.ZeroPair.velocity_pole hq).symm, ?_⟩
+  rw [h1, YangMills.ZeroPair.velocity_eq_hawking (by positivity) (by norm_num)]
+
+/-- The response is the squared spin `a²/M²` of the hole of that pair. -/
+theorem response_spin {q : ℝ} (hq : 0 < q) :
+    1 - tanh (rapidity q) ^ 2 =
+      YangMills.KerrOrbits.spinSq (q / 2) (1 / 2) / YangMills.KerrOrbits.mass (q / 2) (1 / 2) ^ 2 := by
+  have h := YangMills.SurfaceGravity.velocity_sq_add_spin_sq (x := q / 2) (y := 1 / 2) (by positivity) (by norm_num)
+  rw [(velocity_surfaceGravity hq).1]
+  linarith
+
+/-- **On the quaternions**: for a half-step `x` of trace `2` and norm `q + 1` the velocity of the cell is `−cos 2θ`, `θ` the angle of
+`x`, and the ladder value of the square of `x` is `4β²`, four times `ρ/ρ*`. -/
+theorem velocity_quaternion (x : YangMills.HalfBlock.Q4) (ht : YangMills.QuaternionLadder.tr x = 2) {q : ℝ} (hq : 0 < q)
+    (hN : (YangMills.HalfBlock.normSq x : ℝ) = q + 1) :
+    tanh (rapidity q) = -Real.cos (2 * YangMills.QuaternionLadder.angle x) ∧
+      YangMills.QuaternionLadder.ladderOf (YangMills.HalfBlock.mul x x) = 4 * tanh (rapidity q) ^ 2 := by
+  have hq1 : 0 < q + 1 := by linarith
+  rw [tanh_rapidity hq, YangMills.BlockAndCurve.cos_two_angle_of_diag x ht hq1 hN,
+    YangMills.BlockAndCurve.ladderOf_sq_of_diag x ht hq1 hN]
+  exact ⟨by ring, rfl⟩
 
 /-! ## 5. The angle and the rapidity: the record's Wick angle -/
 

@@ -112,7 +112,6 @@ lemma differentiableOn_Ψ₁'_upper (r : ℝ) :  -- PORT: dropped `public`
 
 open UpperHalfPlane Complex ModularGroup MatrixGroups SlashAction Matrix _root_.UpperHalfPlane _root_.Complex _root_.ModularGroup _root_.Matrix  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 open scoped Real ModularForm MatrixGroups _root_.ModularForm  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 /-- `Ψ₁' r` tends to `0` at the cusp `1` when restricted to `closure wedgeSet`. -/

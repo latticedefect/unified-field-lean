@@ -30,6 +30,10 @@ import Vendor.Whole.Dec24.RapidityFreeze.RapidityFreeze
 #print axioms RH.RapidityFreeze.response_hole
 #print axioms RH.RapidityFreeze.frozen_friedmann_hole
 #print axioms RH.RapidityFreeze.rate_inner_horizon
+#print axioms RH.RapidityFreeze.velocity_ergoHecke
+#print axioms RH.RapidityFreeze.velocity_surfaceGravity
+#print axioms RH.RapidityFreeze.response_spin
+#print axioms RH.RapidityFreeze.velocity_quaternion
 #print axioms RH.RapidityFreeze.holonomy_angle
 #print axioms RH.RapidityFreeze.holonomy_angle_unique
 #print axioms RH.RapidityFreeze.gd_hasDerivAt

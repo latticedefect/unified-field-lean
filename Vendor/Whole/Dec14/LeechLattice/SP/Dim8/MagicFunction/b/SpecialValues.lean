@@ -41,7 +41,6 @@ open MagicFunction.b.RealIntegrals
 open MagicFunction.b.RadialFunctions
 open MagicFunction.Parametrisations
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 
 local notation "ℝ⁸" => EuclideanSpace ℝ (Fin 8)
 

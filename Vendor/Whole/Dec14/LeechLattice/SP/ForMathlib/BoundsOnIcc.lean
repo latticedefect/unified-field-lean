@@ -42,7 +42,6 @@ lemma exists_upper_bound_on_uIoc {g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b)  
   rcases exists_upper_bound_on_Icc (g := g) hab hg with ⟨C, hC⟩
   refine ⟨C, fun x hx => hC x (Ioc_subset_Icc_self (by simpa [uIoc_of_le hab] using hx))⟩
 
-open _root_.Continuous in  -- PORT: the body sees Mathlib's namespace, as it did outside `SPPort`
 /-- Variant of `exists_upper_bound_on_Icc` for a globally continuous function. -/
 lemma Continuous.exists_upper_bound_on_Icc {g : ℝ → ℝ} (hg : Continuous g) {a b : ℝ}  -- PORT: dropped `public`
     (hab : a ≤ b) : ∃ C, ∀ x ∈ Icc a b, g x ≤ C :=

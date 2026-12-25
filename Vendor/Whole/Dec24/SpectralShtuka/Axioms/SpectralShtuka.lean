@@ -14,6 +14,7 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part5
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part6
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralDeltaFifty
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralRungs
 
 /-! The axioms of the theorems of `RH.SpectralShtuka` in every file of `Vendor/Whole/Dec24/SpectralShtuka/`. -/
 
@@ -311,3 +312,13 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralDeltaFifty
 #print axioms RH.SpectralShtuka.delta_local_rh_lt_fifty
 #print axioms RH.SpectralShtuka.delta_admissible_lt_fifty
 #print axioms RH.SpectralShtuka.delta_phases_lt_fifty
+#print axioms RH.SpectralShtuka.delta_beal_iff_deligne
+#print axioms RH.SpectralShtuka.deligne_sqrt_form
+#print axioms RH.SpectralShtuka.gap16_touch_of_beal
+#print axioms RH.SpectralShtuka.delta_on_spin_circle_at
+#print axioms RH.SpectralShtuka.deligne_at_lt_fifty
+#print axioms RH.SpectralShtuka.gap16_touch_lt_fifty
+#print axioms RH.SpectralShtuka.gap16_pos_lt_fifty
+#print axioms RH.SpectralShtuka.massGap_rank16_lt_fifty
+#print axioms RH.SpectralShtuka.delta_on_spin_circle_lt_fifty
+#print axioms RH.SpectralShtuka.delta_on_inner_horizon_lt_fifty

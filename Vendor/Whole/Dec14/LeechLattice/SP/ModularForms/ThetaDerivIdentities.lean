@@ -24,9 +24,7 @@ and constructs level-1 invariants.
 open scoped MatrixGroups CongruenceSubgroup ModularForm Manifold Topology _root_.ModularForm  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 open _root_.UpperHalfPlane hiding I  -- PORT: was `open UpperHalfPlane hiding I`; Mathlib's `UpperHalfPlane` is `_root_.UpperHalfPlane` inside `SPPort`
-open UpperHalfPlane  -- PORT: and the port's own `UpperHalfPlane`
-open Complex Real Asymptotics Filter Topology Manifold SlashInvariantForm Matrix ModularGroup _root_.Complex _root_.Filter _root_.Matrix _root_.ModularGroup  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  ModularForm SlashAction MatrixGroups
+open Complex Real Asymptotics Filter Topology Manifold SlashInvariantForm Matrix ModularGroup ModularForm SlashAction MatrixGroups _root_.Complex _root_.Filter _root_.Matrix _root_.ModularGroup _root_.ModularForm  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 private lemma four_eq_two_add_two : (4 : ℤ) = 2 + 2 := rfl
 

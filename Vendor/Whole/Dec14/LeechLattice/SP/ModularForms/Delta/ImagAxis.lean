@@ -19,10 +19,8 @@ It also defines `Delta` as a `CuspForm` and the division map `CuspForm_div_Discr
 
 open scoped Interval Real NNReal ENNReal Topology BigOperators Nat _root_.ENNReal  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
-open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral _root_.UpperHalfPlane _root_.Set  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  Metric Filter Function Complex MatrixGroups
+open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral Metric Filter Function Complex MatrixGroups _root_.UpperHalfPlane _root_.Set _root_.Filter _root_.Function _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 
 noncomputable section Definitions
 
@@ -478,3 +476,7 @@ lemma Delta_imag_axis_pos : ResToImagAxis.Pos Δ := by  -- PORT: dropped `public
 end Definitions
 
 end SPPort  -- PORT: see the namespace line
+
+namespace Complex  -- PORT: aliases for dot notation on the port's extensions of `Complex`
+export SPPort.Complex (cexp_tsum_eq_tprod_func im_pow_eq_zero_of_im_eq_zero)
+end Complex

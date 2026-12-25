@@ -1,0 +1,419 @@
+import Mathlib
+
+/-!
+# Optimal embeddings at a split place: two-by-two matrices over a valuation ring
+
+Let `F` be a field, `O` a valuation subring of `F` (in use, `ℚ_ℓ` and `ℤ_ℓ`), and `H` a `2 × 2` matrix over `F` (in use,
+the image of an element `Θ` of a quaternion algebra with `Θ² = tΘ − n`). For a vector `w` and a matrix `M`, `colPair M w`
+is the matrix with columns `w` and `M w`.
+
+* `exists_eq_smul_add_smul_mul_mul`: if `X⁻¹ H X` and `Y⁻¹ H Y` are integral and vectors `w`, `w'` make
+  `det [w | X⁻¹ H X w]` and `det [w' | Y⁻¹ H Y w']` units, then `Y = (α + β H) X U` with `U ∈ GL₂(O)`. This is the
+  transitivity of `F[H]^×` on the optimal embeddings at a split place: the lattices `Y O²` and `X O²` differ by an element
+  of `F[H]`.
+* `mem_of_smul_add_smul_mem`: if `M` is integral, `det [w | M w]` is a unit and `w` has a coordinate `1`, then `s + t M`
+  integral forces `s, t ∈ O`: the order `O[H]` is the whole of `F[H]` inside the conjugate of `M₂(O)`.
+* `exists_colPair_of_disc`: for `M` integral with trace `t` and determinant `n`, if `t² − 4n` is a unit then one of the
+  vectors `e₁`, `e₂`, `e₁ + e₂` makes `det [w | M w]` a unit. `exists_colPair_two_of_one_mod_four` is the same at the place
+  `2` for `t = 0`, `n = p ≡ 1 mod 4`, and `exists_colPair_two_of_not_half` for `t = 0`, `n = p` odd when `(M + 1)/2` is not
+  integral.
+* `exists_unit_class_two`: at the place `2`, a unit `s + tΘ` of `O[Θ]`, `Θ² = Θ − n`, is `c (x + yΘ)` with `c ∈ {1, Θ,
+  1 − Θ}`, `y ∈ 2O` and `x + yΘ` a unit; only `c = 1` occurs when `n` is even.
+
+On the proof path: these are the local steps of the Deuring–Eichler count (`DeuringEichler.lean`) at the places where the
+quaternion algebra splits.
+-/
+
+set_option autoImplicit false
+
+open Matrix
+
+namespace RH.OggTheorem
+
+section LocalMatrix
+
+variable {F : Type*} [Field F] (O : ValuationSubring F)
+
+/-- The matrix with columns `w` and `M w`. On the proof path: `det [w | M w]` is a unit exactly when `w` generates
+`O²` over `O[M]`. -/
+def colPair (M : Matrix (Fin 2) (Fin 2) F) (w : Fin 2 → F) : Matrix (Fin 2) (Fin 2) F :=
+  !![w 0, (M *ᵥ w) 0; w 1, (M *ᵥ w) 1]
+
+/-- `det [x | y]` for two vectors of `F²`. On the proof path: Cramer's rule in `F²`. -/
+def det2 (x y : Fin 2 → F) : F := x 0 * y 1 - x 1 * y 0
+
+theorem det_colPair (M : Matrix (Fin 2) (Fin 2) F) (w : Fin 2 → F) :
+    (colPair M w).det = det2 w (M *ᵥ w) := by
+  simp only [colPair, det2, Matrix.det_fin_two_of]
+  ring
+
+theorem colPair_apply_zero (M : Matrix (Fin 2) (Fin 2) F) (w : Fin 2 → F) (i : Fin 2) :
+    colPair M w i 0 = w i := by
+  fin_cases i <;> rfl
+
+theorem colPair_apply_one (M : Matrix (Fin 2) (Fin 2) F) (w : Fin 2 → F) (i : Fin 2) :
+    colPair M w i 1 = (M *ᵥ w) i := by
+  fin_cases i <;> rfl
+
+/-- **Cramer's rule in `F²`.** On the proof path: the vector `Y w'` in the basis `X w`, `H X w`. -/
+theorem cramer (u v u' : Fin 2 → F) (hD : det2 u v ≠ 0) :
+    u' = (det2 u' v / det2 u v) • u + (det2 u u' / det2 u v) • v := by
+  have key : ∀ i, det2 u v * u' i = det2 u' v * u i + det2 u u' * v i := by
+    intro i
+    fin_cases i <;> simp [det2] <;> ring
+  funext i
+  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, eq_div_iff hD, ← key i]
+  ring
+
+theorem mul_colPair (A M : Matrix (Fin 2) (Fin 2) F) (w : Fin 2 → F) :
+    A * colPair M w = !![(A *ᵥ w) 0, (A *ᵥ (M *ᵥ w)) 0; (A *ᵥ w) 1, (A *ᵥ (M *ᵥ w)) 1] := by
+  ext i j
+  fin_cases i <;> fin_cases j <;>
+    simp [colPair, Matrix.mul_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+/-- A unit of `O`: valuation `1`. -/
+theorem mem_of_valuation_eq_one {x : F} (h : O.valuation x = 1) : x ∈ O :=
+  (O.valuation_le_one_iff x).1 h.le
+
+theorem inv_mem_of_valuation_eq_one {x : F} (h : O.valuation x = 1) : x⁻¹ ∈ O := by
+  apply (O.valuation_le_one_iff _).1
+  rw [map_inv₀, h, inv_one]
+
+theorem ne_zero_of_valuation_eq_one {x : F} (h : O.valuation x = 1) : x ≠ 0 := by
+  rintro rfl
+  simp at h
+
+/-- The inverse of `[w | M w]` when its determinant is a unit: `det⁻¹ • adj`. -/
+def colPairInv (M : Matrix (Fin 2) (Fin 2) F) (w : Fin 2 → F) : Matrix (Fin 2) (Fin 2) F :=
+  ((colPair M w).det)⁻¹ • (colPair M w).adjugate
+
+theorem colPair_mul_colPairInv (M : Matrix (Fin 2) (Fin 2) F) (w : Fin 2 → F) (h : (colPair M w).det ≠ 0) :
+    colPair M w * colPairInv M w = 1 := by
+  rw [colPairInv, Matrix.mul_smul, Matrix.mul_adjugate, smul_smul, inv_mul_cancel₀ h, one_smul]
+
+theorem colPairInv_mul_colPair (M : Matrix (Fin 2) (Fin 2) F) (w : Fin 2 → F) (h : (colPair M w).det ≠ 0) :
+    colPairInv M w * colPair M w = 1 := by
+  rw [colPairInv, Matrix.smul_mul, Matrix.adjugate_mul, smul_smul, inv_mul_cancel₀ h, one_smul]
+
+theorem mulVec_mem (M : Matrix (Fin 2) (Fin 2) F) (hM : ∀ i j, M i j ∈ O) (w : Fin 2 → F)
+    (hw : ∀ i, w i ∈ O) (i : Fin 2) : (M *ᵥ w) i ∈ O := by
+  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  exact add_mem (mul_mem (hM _ _) (hw _)) (mul_mem (hM _ _) (hw _))
+
+theorem colPair_integral (M : Matrix (Fin 2) (Fin 2) F) (hM : ∀ i j, M i j ∈ O) (w : Fin 2 → F)
+    (hw : ∀ i, w i ∈ O) : ∀ i j, colPair M w i j ∈ O := by
+  intro i j
+  match j with
+  | 0 => rw [colPair_apply_zero]; exact hw i
+  | 1 => rw [colPair_apply_one]; exact mulVec_mem O M hM w hw i
+
+theorem adjugate_integral (A : Matrix (Fin 2) (Fin 2) F) (hA : ∀ i j, A i j ∈ O) : ∀ i j, A.adjugate i j ∈ O := by
+  rw [Matrix.adjugate_fin_two]
+  intro i j
+  fin_cases i <;> fin_cases j <;> simp [hA]
+
+theorem colPairInv_integral (M : Matrix (Fin 2) (Fin 2) F) (hM : ∀ i j, M i j ∈ O) (w : Fin 2 → F)
+    (hw : ∀ i, w i ∈ O) (hδ : O.valuation (colPair M w).det = 1) : ∀ i j, colPairInv M w i j ∈ O := by
+  intro i j
+  rw [colPairInv, Matrix.smul_apply, smul_eq_mul]
+  exact mul_mem (inv_mem_of_valuation_eq_one O hδ) (adjugate_integral O _ (colPair_integral O M hM w hw) i j)
+
+/-- **Transitivity of `F[H]^×` at a split place.** If `X⁻¹ H X` and `Y⁻¹ H Y` are integral and `w`, `w'` make
+`det [w | X⁻¹ H X w]` and `det [w' | Y⁻¹ H Y w']` units, then `Y = (α + β H) X U` with `U` integral with integral inverse.
+On the proof path: two lattices of a split place both stable under `Θ`, with `O[Θ]` optimal in each, differ by an element
+of `F[Θ]^×`. -/
+theorem exists_eq_smul_add_smul_mul_mul (H X Xi Y Yi : Matrix (Fin 2) (Fin 2) F)
+    (hX : Xi * X = 1) (hX' : X * Xi = 1) (hY : Yi * Y = 1) (hY' : Y * Yi = 1)
+    (w w' : Fin 2 → F) (hw : ∀ i, w i ∈ O) (hw' : ∀ i, w' i ∈ O)
+    (hM : ∀ i j, (Xi * H * X) i j ∈ O) (hM' : ∀ i j, (Yi * H * Y) i j ∈ O)
+    (hδ : O.valuation (colPair (Xi * H * X) w).det = 1) (hδ' : O.valuation (colPair (Yi * H * Y) w').det = 1) :
+    ∃ α β : F, ∃ U Ui : Matrix (Fin 2) (Fin 2) F, (∀ i j, U i j ∈ O) ∧ (∀ i j, Ui i j ∈ O) ∧
+      U * Ui = 1 ∧ Ui * U = 1 ∧ Y = (α • (1 : Matrix (Fin 2) (Fin 2) F) + β • H) * X * U := by
+  set M := Xi * H * X with hMdef
+  set M' := Yi * H * Y with hM'def
+  have hXM : X * M = H * X := by rw [hMdef, ← mul_assoc, ← mul_assoc, hX', one_mul]
+  have hYM : Y * M' = H * Y := by rw [hM'def, ← mul_assoc, ← mul_assoc, hY', one_mul]
+  set u := X *ᵥ w with hu
+  set u' := Y *ᵥ w' with hu'
+  have hQ : X * colPair M w = colPair H u := by
+    rw [mul_colPair, Matrix.mulVec_mulVec, hXM, ← Matrix.mulVec_mulVec]
+    rfl
+  have hQ' : Y * colPair M' w' = colPair H u' := by
+    rw [mul_colPair, Matrix.mulVec_mulVec, hYM, ← Matrix.mulVec_mulVec]
+    rfl
+  clear_value u u'
+  have hdetX : X.det ≠ 0 := by
+    intro h0
+    have := congrArg Matrix.det hX'
+    rw [Matrix.det_mul, h0, zero_mul, Matrix.det_one] at this
+    exact zero_ne_one this
+  have hP0 : (colPair M w).det ≠ 0 := ne_zero_of_valuation_eq_one O hδ
+  have hP0' : (colPair M' w').det ≠ 0 := ne_zero_of_valuation_eq_one O hδ'
+  have hD : det2 u (H *ᵥ u) ≠ 0 := by
+    rw [← det_colPair, ← hQ, Matrix.det_mul]
+    exact mul_ne_zero hdetX hP0
+  set α := det2 u' (H *ᵥ u) / det2 u (H *ᵥ u)
+  set β := det2 u u' / det2 u (H *ᵥ u)
+  set K : Matrix (Fin 2) (Fin 2) F := α • (1 : Matrix (Fin 2) (Fin 2) F) + β • H with hK
+  have hKu : K *ᵥ u = u' := by
+    rw [hK, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec]
+    exact (cramer u (H *ᵥ u) u' hD).symm
+  have hKH : K * H = H * K := by
+    rw [hK, add_mul, mul_add, smul_mul_assoc, smul_mul_assoc, mul_smul_comm, mul_smul_comm, one_mul, mul_one]
+  have hKHu : K *ᵥ (H *ᵥ u) = H *ᵥ u' := by
+    rw [Matrix.mulVec_mulVec, hKH, ← Matrix.mulVec_mulVec, hKu]
+  have hKQ : K * colPair H u = colPair H u' := by
+    rw [mul_colPair, hKHu, hKu]
+    rfl
+  refine ⟨α, β, colPair M w * colPairInv M' w', colPair M' w' * colPairInv M w, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j
+    rw [Matrix.mul_apply, Fin.sum_univ_two]
+    exact add_mem (mul_mem (colPair_integral O M hM w hw _ _) (colPairInv_integral O M' hM' w' hw' hδ' _ _))
+      (mul_mem (colPair_integral O M hM w hw _ _) (colPairInv_integral O M' hM' w' hw' hδ' _ _))
+  · intro i j
+    rw [Matrix.mul_apply, Fin.sum_univ_two]
+    exact add_mem (mul_mem (colPair_integral O M' hM' w' hw' _ _) (colPairInv_integral O M hM w hw hδ _ _))
+      (mul_mem (colPair_integral O M' hM' w' hw' _ _) (colPairInv_integral O M hM w hw hδ _ _))
+  · rw [mul_assoc, ← mul_assoc (colPairInv M' w'), colPairInv_mul_colPair M' w' hP0', one_mul,
+      colPair_mul_colPairInv M w hP0]
+  · rw [mul_assoc, ← mul_assoc (colPairInv M w), colPairInv_mul_colPair M w hP0, one_mul,
+      colPair_mul_colPairInv M' w' hP0']
+  · calc Y = Y * colPair M' w' * colPairInv M' w' := by
+          rw [mul_assoc, colPair_mul_colPairInv M' w' hP0', mul_one]
+      _ = K * (X * colPair M w) * colPairInv M' w' := by rw [hQ', hQ, hKQ]
+      _ = K * X * (colPair M w * colPairInv M' w') := by simp only [mul_assoc]
+
+/-- **`O[M]` is optimal.** If `M` is integral, `det [w | M w]` is a unit and `w` has a coordinate equal to `1`, then
+`s + t M` integral forces `s, t ∈ O`. On the proof path: an element of `F[Θ]` that preserves the local lattice lies in
+`O[Θ]`. -/
+theorem mem_of_smul_add_smul_mem (M : Matrix (Fin 2) (Fin 2) F) (hM : ∀ i j, M i j ∈ O) (w : Fin 2 → F)
+    (hw : ∀ i, w i ∈ O) (hw1 : w 0 = 1 ∨ w 1 = 1) (hδ : O.valuation (colPair M w).det = 1) (s t : F)
+    (hst : ∀ i j, (s • (1 : Matrix (Fin 2) (Fin 2) F) + t • M) i j ∈ O) : s ∈ O ∧ t ∈ O := by
+  set N := s • (1 : Matrix (Fin 2) (Fin 2) F) + t • M with hN
+  have hdetN : (colPair N w).det = t * (colPair M w).det := by
+    rw [det_colPair, det_colPair, hN, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec,
+      Matrix.one_mulVec]
+    simp only [det2, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  have hNint := colPair_integral O N hst w hw
+  have hdetint : (colPair N w).det ∈ O := by
+    rw [Matrix.det_fin_two]
+    exact sub_mem (mul_mem (hNint _ _) (hNint _ _)) (mul_mem (hNint _ _) (hNint _ _))
+  have ht : t ∈ O := by
+    have : t = (colPair N w).det * ((colPair M w).det)⁻¹ := by
+      rw [hdetN, mul_assoc, mul_inv_cancel₀ (ne_zero_of_valuation_eq_one O hδ), mul_one]
+    rw [this]
+    exact mul_mem hdetint (inv_mem_of_valuation_eq_one O hδ)
+  refine ⟨?_, ht⟩
+  have hMw : ∀ i, (M *ᵥ w) i ∈ O := mulVec_mem O M hM w hw
+  have hNw : ∀ i, (N *ᵥ w) i ∈ O := mulVec_mem O N hst w hw
+  have hsw : ∀ i, s * w i = (N *ᵥ w) i - t * (M *ᵥ w) i := fun i => by
+    rw [hN, Matrix.add_mulVec, Matrix.smul_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec]
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  rcases hw1 with h | h
+  · have := hsw 0
+    rw [h, mul_one] at this
+    rw [this]
+    exact sub_mem (hNw 0) (mul_mem ht (hMw 0))
+  · have := hsw 1
+    rw [h, mul_one] at this
+    rw [this]
+    exact sub_mem (hNw 1) (mul_mem ht (hMw 1))
+
+/-- The three test vectors `e₁`, `e₂`, `e₁ + e₂` give the determinants `c`, `−b` and `c + d − a − b` of
+`M = [[a, b], [c, d]]`. -/
+theorem det_colPair_e1 (M : Matrix (Fin 2) (Fin 2) F) : (colPair M ![1, 0]).det = M 1 0 := by
+  simp [det_colPair, det2, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem det_colPair_e2 (M : Matrix (Fin 2) (Fin 2) F) : (colPair M ![0, 1]).det = -M 0 1 := by
+  simp [det_colPair, det2, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem det_colPair_e12 (M : Matrix (Fin 2) (Fin 2) F) :
+    (colPair M ![1, 1]).det = M 1 0 + M 1 1 - M 0 0 - M 0 1 := by
+  simp [det_colPair, det2, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+  ring
+
+/-- A test vector with a unit determinant, as the conclusion of the three lemmas below. -/
+def HasUnitColPair (M : Matrix (Fin 2) (Fin 2) F) : Prop :=
+  ∃ w : Fin 2 → F, (∀ i, w i ∈ O) ∧ (w 0 = 1 ∨ w 1 = 1) ∧ O.valuation (colPair M w).det = 1
+
+theorem hasUnitColPair_of (M : Matrix (Fin 2) (Fin 2) F)
+    (h : O.valuation (M 1 0) = 1 ∨ O.valuation (M 0 1) = 1 ∨ O.valuation (M 1 0 + M 1 1 - M 0 0 - M 0 1) = 1) :
+    HasUnitColPair O M := by
+  rcases h with h | h | h
+  · exact ⟨![1, 0], fun i => by fin_cases i <;> simp, Or.inl rfl, by rw [det_colPair_e1]; exact h⟩
+  · exact ⟨![0, 1], fun i => by fin_cases i <;> simp, Or.inr rfl, by rw [det_colPair_e2, Valuation.map_neg]; exact h⟩
+  · exact ⟨![1, 1], fun i => by fin_cases i <;> simp, Or.inl rfl, by rw [det_colPair_e12]; exact h⟩
+
+theorem valuation_lt_one_of_mem {x : F} (hx : x ∈ O) (h : O.valuation x ≠ 1) : O.valuation x < 1 :=
+  lt_of_le_of_ne ((O.valuation_le_one_iff x).2 hx) h
+
+/-- **A unit discriminant gives a unit test determinant.** For `M` integral with `tr M = t`, `det M = n` and `t² − 4n` a
+unit, one of `e₁`, `e₂`, `e₁ + e₂` makes `det [w | M w]` a unit: otherwise `c`, `b`, `d − a` are non-units and so is
+`(d − a)² + 4bc = t² − 4n`. On the proof path: every place that does not divide the discriminant of `ℤ[Θ]`. -/
+theorem hasUnitColPair_of_disc (t n : F) (hdisc : O.valuation (t ^ 2 - 4 * n) = 1)
+    (M : Matrix (Fin 2) (Fin 2) F) (hM : ∀ i j, M i j ∈ O) (htr : M 0 0 + M 1 1 = t)
+    (hdet : M 0 0 * M 1 1 - M 0 1 * M 1 0 = n) : HasUnitColPair O M := by
+  apply hasUnitColPair_of
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨hc, hb, hs⟩ := hcon
+  have hc' := valuation_lt_one_of_mem O (hM 1 0) hc
+  have hb' := valuation_lt_one_of_mem O (hM 0 1) hb
+  have hs' := valuation_lt_one_of_mem O (sub_mem (sub_mem (add_mem (hM 1 0) (hM 1 1)) (hM 0 0)) (hM 0 1)) hs
+  have hda : O.valuation (M 1 1 - M 0 0) < 1 := by
+    have : M 1 1 - M 0 0 = (M 1 0 + M 1 1 - M 0 0 - M 0 1) - M 1 0 + M 0 1 := by ring
+    rw [this]
+    refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ hb')
+    exact lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt hs' hc')
+  have hkey : t ^ 2 - 4 * n = (M 1 1 - M 0 0) ^ 2 + 4 * (M 0 1 * M 1 0) := by
+    rw [← htr, ← hdet]
+    ring
+  have h4mem : (4 : F) ∈ O := by simp
+  have hlt : O.valuation ((M 1 1 - M 0 0) ^ 2 + 4 * (M 0 1 * M 1 0)) < 1 := by
+    refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ ?_)
+    · rw [map_pow]
+      exact pow_lt_one₀ zero_le hda two_ne_zero
+    · have : O.valuation (4 * (M 0 1 * M 1 0)) ≤ O.valuation (M 0 1) := by
+        rw [show (4 : F) * (M 0 1 * M 1 0) = M 0 1 * (4 * M 1 0) by ring, map_mul]
+        exact mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 (mul_mem h4mem (hM 1 0)))
+      exact lt_of_le_of_lt this hb'
+  rw [← hkey, hdisc] at hlt
+  exact lt_irrefl _ hlt
+
+/-- `v(2x) ≤ v(2)` for `x ∈ O`. -/
+theorem valuation_two_mul_le {x : F} (hx : x ∈ O) : O.valuation (2 * x) ≤ O.valuation 2 := by
+  rw [map_mul]
+  exact mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 hx)
+
+/-- **The place `2` for `ℤ[√−p]`, `p ≡ 1 mod 4`.** Let `O` have residue field `𝔽₂` with `2O` its maximal ideal, `n` a unit
+with `(n + 1)/2` a unit. For `M` integral with `tr M = 0`, `det M = n`, one of `e₁`, `e₂` makes `det [w | M w]` a unit:
+otherwise `b, c ∈ 2O` and `−a² ≡ n mod 4`, which `a ∈ 2O` and `a ∈ 1 + 2O` both rule out. On the proof path: the place `2`
+when `p ≡ 1 mod 4`, where `ℤ[√−p]` is the ring of integers and `2` ramifies. -/
+theorem hasUnitColPair_two_of_one_mod_four (h20 : (2 : F) ≠ 0) (h2 : O.valuation (2 : F) < 1)
+    (hres : ∀ x ∈ O, O.valuation x < 1 ∨ O.valuation (x - 1) < 1)
+    (hdiv : ∀ x ∈ O, O.valuation x < 1 → x / 2 ∈ O) (n : F) (hn : O.valuation n = 1)
+    (hn1 : O.valuation ((n + 1) / 2) = 1)
+    (M : Matrix (Fin 2) (Fin 2) F) (hM : ∀ i j, M i j ∈ O) (htr : M 0 0 + M 1 1 = 0)
+    (hdet : M 0 0 * M 1 1 - M 0 1 * M 1 0 = n) : HasUnitColPair O M := by
+  apply hasUnitColPair_of
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨hc, hb, -⟩ := hcon
+  have hc' := hdiv _ (hM 1 0) (valuation_lt_one_of_mem O (hM 1 0) hc)
+  have hb' := hdiv _ (hM 0 1) (valuation_lt_one_of_mem O (hM 0 1) hb)
+  have hd : M 1 1 = -M 0 0 := by linear_combination htr
+  rcases hres _ (hM 0 0) with ha | ha
+  · have ha' := hdiv _ (hM 0 0) ha
+    have hnform : n = 2 * (-2 * (M 0 0 / 2) ^ 2 - 2 * (M 0 1 / 2) * (M 1 0 / 2)) := by
+      rw [← hdet, hd]; field_simp
+    have hmem : -2 * (M 0 0 / 2) ^ 2 - 2 * (M 0 1 / 2) * (M 1 0 / 2) ∈ O := by
+      have h2m : (2 : F) ∈ O := by simp
+      exact sub_mem (mul_mem (neg_mem h2m) (pow_mem ha' 2)) (mul_mem (mul_mem h2m hb') hc')
+    have := valuation_two_mul_le O hmem
+    rw [← hnform, hn] at this
+    exact absurd (lt_of_le_of_lt this h2) (lt_irrefl _)
+  · have ha' := hdiv _ (sub_mem (hM 0 0) O.one_mem) ha
+    have hnform : (n + 1) / 2 = 2 * (-((M 0 0 - 1) / 2) - ((M 0 0 - 1) / 2) ^ 2 - (M 0 1 / 2) * (M 1 0 / 2)) := by
+      rw [← hdet, hd]; field_simp; ring
+    have hmem : -((M 0 0 - 1) / 2) - ((M 0 0 - 1) / 2) ^ 2 - (M 0 1 / 2) * (M 1 0 / 2) ∈ O :=
+      sub_mem (sub_mem (neg_mem ha') (pow_mem ha' 2)) (mul_mem hb' hc')
+    have := valuation_two_mul_le O hmem
+    rw [← hnform, hn1] at this
+    exact absurd (lt_of_le_of_lt this h2) (lt_irrefl _)
+
+/-- **The place `2` for `ℤ[√−p]` when `(1 + √−p)/2` is not integral.** With `O` as above, `n` a unit, `M` integral with
+`tr M = 0`, `det M = n` and `(M + 1)/2` not integral, one of `e₁`, `e₂` makes `det [w | M w]` a unit: otherwise `b, c ∈ 2O`,
+`a ∉ 2O` (else `n ∈ 2O`), so `a ∈ 1 + 2O` and `(M + 1)/2` is integral. On the proof path: the lattices at `p ≡ 3 mod 4`
+whose ring at `2` is `ℤ₂[√−p]` and not the ring of integers. -/
+theorem hasUnitColPair_two_of_not_half (h20 : (2 : F) ≠ 0)
+    (hres : ∀ x ∈ O, O.valuation x < 1 ∨ O.valuation (x - 1) < 1)
+    (hdiv : ∀ x ∈ O, O.valuation x < 1 → x / 2 ∈ O) (n : F) (hn : O.valuation n = 1)
+    (M : Matrix (Fin 2) (Fin 2) F) (hM : ∀ i j, M i j ∈ O) (htr : M 0 0 + M 1 1 = 0)
+    (hdet : M 0 0 * M 1 1 - M 0 1 * M 1 0 = n)
+    (hnot : ¬ ∀ i j, (M + 1) i j / 2 ∈ O) : HasUnitColPair O M := by
+  apply hasUnitColPair_of
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨hc, hb, -⟩ := hcon
+  have hc1 := valuation_lt_one_of_mem O (hM 1 0) hc
+  have hb1 := valuation_lt_one_of_mem O (hM 0 1) hb
+  have hc' := hdiv _ (hM 1 0) hc1
+  have hb' := hdiv _ (hM 0 1) hb1
+  have hd : M 1 1 = -M 0 0 := by linear_combination htr
+  rcases hres _ (hM 0 0) with ha | ha
+  · have hnform : n = -(M 0 0) ^ 2 - M 0 1 * M 1 0 := by rw [← hdet, hd]; ring
+    have hlt : O.valuation (-(M 0 0) ^ 2 - M 0 1 * M 1 0) < 1 := by
+      refine lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt ?_ ?_)
+      · rw [Valuation.map_neg, map_pow]
+        exact pow_lt_one₀ zero_le ha two_ne_zero
+      · rw [map_mul]
+        exact lt_of_le_of_lt (mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 (hM 1 0))) hb1
+    rw [← hnform, hn] at hlt
+    exact lt_irrefl _ hlt
+  · have ha' := hdiv _ (sub_mem (hM 0 0) O.one_mem) ha
+    apply hnot
+    intro i j
+    fin_cases i <;> fin_cases j
+    · have : ((M + 1) 0 0) / 2 = (M 0 0 - 1) / 2 + 1 := by simp; field_simp; ring
+      simp only [Fin.zero_eta, Fin.isValue] at this ⊢
+      rw [this]; exact add_mem ha' O.one_mem
+    · have : ((M + 1) 0 1) / 2 = M 0 1 / 2 := by simp
+      simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one] at this ⊢
+      rw [this]; exact hb'
+    · have : ((M + 1) 1 0) / 2 = M 1 0 / 2 := by simp
+      simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one] at this ⊢
+      rw [this]; exact hc'
+    · have : ((M + 1) 1 1) / 2 = -((M 0 0 - 1) / 2) := by simp [hd]; field_simp; ring
+      simp only [Fin.isValue, Fin.mk_one] at this ⊢
+      rw [this]; exact neg_mem ha'
+
+/-- **Units of `O[Θ]` at the place `2`, `Θ² = Θ − n`.** For `s, t ∈ O` with `s² + st + nt²` a unit: either `t ∈ 2O`
+(`s + tΘ` already lies in `O + 2OΘ = O[2Θ − 1]`), or `n` is a unit and `s ∈ 2O` (`s + tΘ ∈ Θ · O[2Θ − 1]`), or `n` is a
+unit and `s + t ∈ 2O` (`s + tΘ ∈ (1 − Θ) · O[2Θ − 1]`). When `n ∈ 2O` only the first case occurs. On the proof path: the
+lattices over a fixed `𝒪_K`-lattice at `p ≡ 3 mod 4` are at most three, and one when `p ≡ 7 mod 8`. -/
+theorem unit_class_two (h2 : O.valuation (2 : F) < 1)
+    (hres : ∀ x ∈ O, O.valuation x < 1 ∨ O.valuation (x - 1) < 1) (n : F) (hnO : n ∈ O)
+    (s t : F) (hs : s ∈ O) (ht : t ∈ O) (hN : O.valuation (s ^ 2 + s * t + n * t ^ 2) = 1) :
+    O.valuation t < 1 ∨ (O.valuation n = 1 ∧ O.valuation s < 1) ∨ (O.valuation n = 1 ∧ O.valuation (s + t) < 1) := by
+  rcases hres t ht with ht0 | ht1
+  · exact Or.inl ht0
+  right
+  have hsle := (O.valuation_le_one_iff s).2 hs
+  have htle := (O.valuation_le_one_iff t).2 ht
+  rcases hres s hs with hs0 | hs1
+  · left
+    refine ⟨?_, hs0⟩
+    by_contra hn
+    have hn' := valuation_lt_one_of_mem O hnO hn
+    have : O.valuation (s ^ 2 + s * t + n * t ^ 2) < 1 := by
+      refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ ?_)
+      · refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ ?_)
+        · rw [map_pow]; exact pow_lt_one₀ zero_le hs0 two_ne_zero
+        · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_right' htle) hs0
+      · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_right' (by rw [map_pow]; exact pow_le_one₀ zero_le htle)) hn'
+    rw [hN] at this
+    exact lt_irrefl _ this
+  · right
+    have hst : O.valuation (s + t) < 1 := by
+      have : s + t = (s - 1) + (t - 1) + 2 := by ring
+      rw [this]
+      exact lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt (lt_of_le_of_lt (Valuation.map_add _ _ _)
+        (max_lt hs1 ht1)) h2)
+    refine ⟨?_, hst⟩
+    by_contra hn
+    have hn' := valuation_lt_one_of_mem O hnO hn
+    have : O.valuation (s ^ 2 + s * t + n * t ^ 2) < 1 := by
+      have heq : s ^ 2 + s * t + n * t ^ 2 = s * (s + t) + n * t ^ 2 := by ring
+      rw [heq]
+      refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ ?_)
+      · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' hsle) hst
+      · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_right' (by rw [map_pow]; exact pow_le_one₀ zero_le htle)) hn'
+    rw [hN] at this
+    exact lt_irrefl _ this
+
+end LocalMatrix
+
+end RH.OggTheorem

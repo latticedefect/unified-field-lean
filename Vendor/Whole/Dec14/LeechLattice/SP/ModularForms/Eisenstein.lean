@@ -31,7 +31,6 @@ open scoped MatrixGroups CongruenceSubgroup ModularForm _root_.ModularForm  -- P
 
 open EisensteinSeries UpperHalfPlane Complex ModularFormClass _root_.UpperHalfPlane _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 
 local notation "𝕢" => Function.Periodic.qParam
 

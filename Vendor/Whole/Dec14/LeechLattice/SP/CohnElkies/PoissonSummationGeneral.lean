@@ -385,3 +385,7 @@ theorem poissonSummation_lattice (f : SchwartzMap E ℂ) (v : E) :  -- PORT: dro
 end SchwartzMap.PoissonSummationLattices
 
 end SPPort  -- PORT: see the namespace line
+
+namespace SchwartzMap  -- PORT: aliases for dot notation on the port's extensions of `SchwartzMap`
+export SPPort.SchwartzMap (dualLattice zBasis rBasis stdBasis A A_apply_stdBasis map_standardLattice_eq volume_real_fundamentalDomain_stdBasis covolume_eq_abs_det_A Aₗ Bₗ Aadjₗ equivStandardLattice equivStandardLattice_apply Bₗ_comp_Aadjₗ Aadjₗ_comp_Bₗ adjointSymmEquiv map_standardLattice_adjointSymm_eq_dualSubmodule equivStandardLatticeToDual equivIntVecToDual equivStandardLatticeToDual_apply equivIntVecToDual_coe poissonSummation_lattice)
+end SchwartzMap

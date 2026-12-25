@@ -26,8 +26,7 @@ formulas for `logDeriv` of exponential expressions and a basic summability state
 
 open scoped Interval Real NNReal ENNReal Topology BigOperators Nat _root_.ENNReal  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
-open TopologicalSpace Set MeasureTheory intervalIntegral _root_.Set  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  Metric Filter Function Complex
+open TopologicalSpace Set MeasureTheory intervalIntegral Metric Filter Function Complex _root_.Set _root_.Filter _root_.Function _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 
 lemma logDeriv_one_sub_exp (r : ℂ) : logDeriv (fun z => 1 - r * cexp (z)) =

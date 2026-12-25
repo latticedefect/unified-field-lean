@@ -96,8 +96,7 @@ end MagicFunction.Parametrisations
 end Parametrisations
 section Integrands
 
-open MagicFunction.a.ComplexIntegrands MagicFunction.a.RealIntegrands
-  MagicFunction.Parametrisations
+open MagicFunction.a.ComplexIntegrands MagicFunction.a.RealIntegrands MagicFunction.Parametrisations
 
 variable {r : ℝ} (hr : r ≥ 0)
 

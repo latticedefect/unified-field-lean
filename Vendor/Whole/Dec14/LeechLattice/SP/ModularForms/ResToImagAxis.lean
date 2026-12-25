@@ -34,7 +34,6 @@ This file studies the restriction of functions `F : ℍ → ℂ` to the positive
 open scoped Real Topology Manifold ModularForm MatrixGroups _root_.ModularForm  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 open _root_.UpperHalfPlane hiding I  -- PORT: was `open UpperHalfPlane hiding I`; Mathlib's `UpperHalfPlane` is `_root_.UpperHalfPlane` inside `SPPort`
-open UpperHalfPlane  -- PORT: and the port's own `UpperHalfPlane`
 open Real Complex CongruenceSubgroup ModularGroup Filter Asymptotics _root_.Complex _root_.ModularGroup _root_.Filter  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 /--
@@ -44,8 +43,12 @@ If $t \le 0$, then `F (I * t)` is not defined, and we return `0` in that case.
 noncomputable def ResToImagAxis (F : ℍ → ℂ) : ℝ → ℂ :=  -- PORT: dropped `@[expose]`, dropped `public`
   fun t => if ht : 0 < t then F ⟨(I * t), by simp [ht]⟩ else 0
 
+end SPPort  -- PORT: the `Function` block below is Mathlib's root `Function`, so that dot notation on functions finds its declarations; it sees the port through `open SPPort`
+open SPPort
+open scoped Real Topology Manifold ModularForm MatrixGroups
+open UpperHalfPlane hiding I
+open Real Complex CongruenceSubgroup ModularGroup Filter Asymptotics
 namespace Function
-open _root_.Function  -- PORT: inside `SPPort.<name>` the root namespace's names and notation are not in scope; open them
 
 /-- Dot notation alias for `ResToImagAxis`. -/
 noncomputable def resToImagAxis (F : ℍ → ℂ) : ℝ → ℂ := ResToImagAxis F  -- PORT: dropped `@[expose]`, dropped `public`
@@ -132,6 +135,10 @@ lemma tendsto_resToImagAxis_atImInfty (F : ℍ → ℂ) (l : ℂ)  -- PORT: drop
   simp [ResToImagAxis, ht]
 
 end Function
+namespace SPPort  -- PORT: back under `SPPort` after the root block
+open scoped Real Topology Manifold ModularForm MatrixGroups _root_.ModularForm  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
+open _root_.UpperHalfPlane hiding I  -- PORT: was `open UpperHalfPlane hiding I`; Mathlib's `UpperHalfPlane` is `_root_.UpperHalfPlane` inside `SPPort`
+open Real Complex CongruenceSubgroup ModularGroup Filter Asymptotics _root_.Complex _root_.ModularGroup _root_.Filter  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 /--
 Function $F : \mathbb{H} \to \mathbb{C}$ whose restriction to the imaginary axis is real-valued,

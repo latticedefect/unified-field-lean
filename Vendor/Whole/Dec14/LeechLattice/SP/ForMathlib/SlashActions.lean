@@ -14,8 +14,7 @@ This file proves results such as `ModularForm.slash_neg_one`, `ModularForm.slash
 -/
 
 open UpperHalfPlane _root_.UpperHalfPlane  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
+open _root_.ModularForm  -- PORT: was `open ModularForm hiding E₄ E₆`; the hidden names are not imported by this file, and Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
 open scoped MatrixGroups
 
 open _root_.ModularForm in  -- PORT: the body sees Mathlib's namespace, as it did outside `SPPort`

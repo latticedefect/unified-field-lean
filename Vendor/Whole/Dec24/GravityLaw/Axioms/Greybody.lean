@@ -1,0 +1,53 @@
+import Vendor.Whole.Dec24.GravityLaw.Greybody
+
+/-! The axioms of the theorems of `RH.GravityLaw.Greybody`. -/
+
+#print axioms RH.GravityLaw.Greybody.wron_const
+#print axioms RH.GravityLaw.Greybody.wron_tendsto
+#print axioms RH.GravityLaw.Greybody.reciprocity
+#print axioms RH.GravityLaw.Greybody.flux_identity
+#print axioms RH.GravityLaw.Greybody.Jost.op_contracting
+#print axioms RH.GravityLaw.Greybody.Jost.exists_volterra
+#print axioms RH.GravityLaw.Greybody.Jost.solves_of_system
+#print axioms RH.GravityLaw.Greybody.exists_jost_atBot
+#print axioms RH.GravityLaw.Greybody.exists_jost_atTop
+#print axioms RH.GravityLaw.Greybody.eq_zero_of_asymp_atBot
+#print axioms RH.GravityLaw.Greybody.exists_ingoing
+#print axioms RH.GravityLaw.Greybody.IsScattering.flux
+#print axioms RH.GravityLaw.Greybody.IsScattering.norm_R
+#print axioms RH.GravityLaw.Greybody.IsScattering.norm_R_eq_one
+#print axioms RH.GravityLaw.Greybody.IsScattering.T_ne_zero
+#print axioms RH.GravityLaw.Greybody.noMode_of_pos
+#print axioms RH.GravityLaw.Greybody.IsScattering.unique
+#print axioms RH.GravityLaw.Greybody.exists_scattering_of_noMode
+#print axioms RH.GravityLaw.Greybody.exists_scattering
+#print axioms RH.GravityLaw.Greybody.flux_coeff
+#print axioms RH.GravityLaw.Greybody.tort_strictMonoOn
+#print axioms RH.GravityLaw.Greybody.tort_surjOn
+#print axioms RH.GravityLaw.Greybody.tort_rOf
+#print axioms RH.GravityLaw.Greybody.rOf_tort
+#print axioms RH.GravityLaw.Greybody.rOf_continuous
+#print axioms RH.GravityLaw.Greybody.Qx_continuous
+#print axioms RH.GravityLaw.Greybody.Qx_tendsto_atBot
+#print axioms RH.GravityLaw.Greybody.Qx_tendsto_atTop
+#print axioms RH.GravityLaw.Greybody.Qx_integrableOn_Iic
+#print axioms RH.GravityLaw.Greybody.Qx_integrableOn_Ici
+#print axioms RH.GravityLaw.Greybody.kerr_coefficient
+#print axioms RH.GravityLaw.Greybody.hole_wave
+#print axioms RH.GravityLaw.Greybody.hole_flux
+#print axioms RH.GravityLaw.Greybody.hole_T_ne_zero
+#print axioms RH.GravityLaw.Greybody.hole_norm_R
+#print axioms RH.GravityLaw.Greybody.hole_mirror
+#print axioms RH.GravityLaw.Greybody.superradiant_iff
+#print axioms RH.GravityLaw.Greybody.gain_iff_flux_neg
+#print axioms RH.GravityLaw.Greybody.exists_hole_scattering
+#print axioms RH.GravityLaw.Greybody.exists_hole_scattering_of_noMode
+#print axioms RH.GravityLaw.Greybody.hole_coeff
+#print axioms RH.GravityLaw.Greybody.hole_coeff_unique
+#print axioms RH.GravityLaw.Greybody.greybody_eq
+#print axioms RH.GravityLaw.Greybody.greybody_mem
+#print axioms RH.GravityLaw.Greybody.hawking_at_infinity
+#print axioms RH.GravityLaw.Greybody.emission_pos
+#print axioms RH.GravityLaw.Greybody.rung_gain_iff
+#print axioms RH.GravityLaw.Greybody.extremal_threshold
+#print axioms RH.GravityLaw.Greybody.weight_threshold

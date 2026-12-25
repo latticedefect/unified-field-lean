@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Build the modules of the dimension-8 sphere-packing move, one at a time, in import order.
+"""Build the modules of the dimension-8 sphere-packing move in import order, up to WORKERS (default 3) at a time,
+each once its imports among the list are built.
 
 Reads the module list that `scripts/sp_dim8_move.py` prints (stdin), builds each through `scripts/lean_queue.sh` (pool "v",
 one compile at a time, so the machine is not run out of memory), skips a module whose imports among the list failed or
@@ -22,26 +23,51 @@ def imports(m):
 
 
 bad = {}
+done = set()
 started = start is None
-for n, m in enumerate(mods, 1):
+todo = []
+for m in mods:
     if not started:
         started = m == start
         if not started:
+            done.add(m)  # before --from: built in an earlier run
             continue
-    dead = [i for i in imports(m) if i in bad]
-    if dead:
-        bad[m] = "skip"
-        print(f"{n:3} skip {m}  (imports {dead[0]})", flush=True)
-        continue
-    r = subprocess.run(["sh", "scripts/lean_queue.sh", m], cwd=ROOT, capture_output=True, text=True)
-    out = r.stdout + r.stderr
-    if r.returncode == 0 and "error:" not in out:
-        print(f"{n:3} ok   {m}", flush=True)
-    else:
-        bad[m] = "fail"
-        errs = [l for l in out.split("\n") if "error" in l][:6]
-        print(f"{n:3} FAIL {m}", flush=True)
-        for e in errs:
-            print("       " + e[:300], flush=True)
+    todo.append(m)
+num = {m: n for n, m in enumerate(mods, 1)}
+deps = {m: imports(m) for m in todo}
+WORKERS = int(os.environ.get("WORKERS", "3"))
+running = {}
+import time, tempfile
+while todo or running:
+    for m in list(running):
+        r, fh = running[m]
+        if r.poll() is not None:
+            fh.seek(0)
+            out = fh.read().decode(errors="replace")
+            fh.close()
+            del running[m]
+            if r.returncode == 0 and "error:" not in out:
+                done.add(m)
+                print(f"{num[m]:3} ok   {m}", flush=True)
+            else:
+                bad[m] = "fail"
+                print(f"{num[m]:3} FAIL {m}", flush=True)
+                for e in [l for l in out.split("\n") if "error" in l][:6]:
+                    print("       " + e[:300], flush=True)
+    for m in list(todo):
+        if len(running) >= WORKERS:
+            break
+        dead = [i for i in deps[m] if i in bad]
+        if dead:
+            bad[m] = "skip"
+            todo.remove(m)
+            print(f"{num[m]:3} skip {m}  (imports {dead[0]})", flush=True)
+            continue
+        if all(i in done for i in deps[m]):
+            todo.remove(m)
+            fh = tempfile.TemporaryFile()  # the build's output, unnamed and gone when closed
+            running[m] = (subprocess.Popen(["sh", "scripts/lean_queue.sh", m], cwd=ROOT, stdout=fh,
+                                           stderr=subprocess.STDOUT), fh)
+    time.sleep(2)
 print(f"# done: {sum(1 for v in bad.values() if v == 'fail')} failed, {sum(1 for v in bad.values() if v == 'skip')} skipped, "
-      f"{len(mods) - len(bad)} built", flush=True)
+      f"{len(done)} built", flush=True)

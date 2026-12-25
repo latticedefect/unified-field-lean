@@ -48,6 +48,7 @@ noncomputable def standardLattice (d : ℕ) :  -- PORT: dropped `@[expose]`, dro
   Submodule.span ℤ (Set.range ((EuclideanSpace.basisFun (Fin d) ℝ).toBasis))
 
 namespace standardLattice
+open _root_.SchwartzMap  -- PORT: inside `SPPort.<name>` the root namespace's names and notation are not in scope; open them
 
 /-- The standard lattice has the discrete topology. -/
 instance instDiscreteTopology : DiscreteTopology (standardLattice d) := by  -- PORT: dropped `public`
@@ -81,10 +82,12 @@ The proof follows the standard Fourier-series-on-the-torus argument:
 section PoissonSummation
 
 namespace PoissonSummation
+open _root_.SchwartzMap  -- PORT: inside `SPPort.<name>` the root namespace's names and notation are not in scope; open them
 
 /-! ### The standard lattice `ℤ^d` -/
 
 namespace Standard
+open _root_.SchwartzMap  -- PORT: inside `SPPort.<name>` the root namespace's names and notation are not in scope; open them
 
 /-- Embed an integer vector `k : ℤ^d` into `E = ℝ^d`. -/
 noncomputable def intVec (k : Fin d → ℤ) : E :=  -- PORT: dropped `@[expose]`, dropped `public`
@@ -134,6 +137,7 @@ variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 namespace PoissonSummation.Standard
+open _root_.SchwartzMap  -- PORT: inside `SPPort.<name>` the root namespace's names and notation are not in scope; open them
 open UnitAddTorus
 
 /-! #### The integer cube as a fundamental domain -/
@@ -252,6 +256,7 @@ variable {d : ℕ}
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 namespace PoissonSummation.Standard
+open _root_.SchwartzMap  -- PORT: inside `SPPort.<name>` the root namespace's names and notation are not in scope; open them
 open UnitAddTorus
 
 /-- The quotient map `E = ℝ^d → (ℝ/ℤ)^d`. -/
@@ -360,3 +365,7 @@ theorem integral_eq_integral_preimage_coeFunE (g : UnitAddTorus (Fin d) → ℂ)
 end SchwartzMap.PoissonSummation.Standard
 
 end SPPort  -- PORT: see the namespace line
+
+namespace SchwartzMap  -- PORT: aliases for dot notation on the port's extensions of `SchwartzMap`
+export SPPort.SchwartzMap (standardLattice)
+end SchwartzMap

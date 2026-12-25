@@ -26,7 +26,7 @@ separately on the real and imaginary parts.
 * `Mathlib.Tactic.NormNum.evalComplexEq`
 -/
 
-public meta section  -- PORT: dropped `@[expose]`, dropped `public`
+meta section  -- PORT: dropped `@[expose]` / `public` (module visibility)
 
 
 open Lean Meta Elab Qq Tactic Complex Mathlib.Tactic _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
@@ -228,6 +228,7 @@ elab "norm_numI_parse" : conv => do
 
 end NormNumI
 namespace NormNum
+open _root_.Mathlib _root_.Mathlib.Meta _root_.Mathlib.Meta.NormNum  -- PORT: inside `SPPort.<name>` the root namespace's names and notation are not in scope; open them
 
 /-- The `norm_num` extension which identifies expressions of the form `(z : ℂ) = (w : ℂ)`,
 such that `norm_num` successfully recognises both the real and imaginary parts of both `z` and `w`.
@@ -282,5 +283,10 @@ open Lean Elab Tactic in
   let z ← Mathlib.Meta.NormNumI.getComplexLhs
   let ⟨a, b, pf⟩ ← Mathlib.Meta.NormNumI.normalize z
   Conv.applySimpResult { expr := q(Complex.mk $a $b), proof? := some pf, cache := true }
+end  -- PORT: closes a section left open at the end of the source file, before `end SPPort`
 
 end SPPort  -- PORT: see the namespace line
+
+namespace Mathlib.Meta.NormNum  -- PORT: aliases for dot notation on the port's extensions of `Mathlib.Meta.NormNum`
+export SPPort.Mathlib.Meta.NormNum (evalComplexEq evalRe evalIm)
+end Mathlib.Meta.NormNum

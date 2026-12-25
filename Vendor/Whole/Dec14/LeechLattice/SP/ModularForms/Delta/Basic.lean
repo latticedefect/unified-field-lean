@@ -22,7 +22,6 @@ open scoped BigOperators Real Nat
 
 open UpperHalfPlane Complex MatrixGroups Function Set Filter _root_.UpperHalfPlane _root_.Complex _root_.Function _root_.Set _root_.Filter  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 
 noncomputable section Definitions
 
@@ -58,7 +57,7 @@ lemma Discriminant_T_invariant : (Δ ∣[(12 : ℤ)] ModularGroup.T) = Δ := by 
   ext z
   rw [ modular_slash_T_apply, Δ, Δ]
   simp only [coe_vadd, ofReal_one]
-  congr 1
+  refine congrArg₂ (· * ·) ?_ ?_  -- PORT: was `congr 1`, whose closing `rfl` attempts unfold the two products without end here
   · simpa using exp_periodo z 1
   · refine tprod_congr fun b => ?_
     simpa [Nat.cast_add, Nat.cast_one] using

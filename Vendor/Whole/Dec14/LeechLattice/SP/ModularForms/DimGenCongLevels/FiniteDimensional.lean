@@ -22,8 +22,7 @@ namespace SpherePacking.ModularForms
 
 open scoped MatrixGroups Topology BigOperators
 open UpperHalfPlane SlashInvariantFormClass ModularFormClass Filter _root_.UpperHalfPlane _root_.Filter  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
+open _root_.ModularForm  -- PORT: was `open ModularForm hiding E₄ E₆`; the hidden names are not imported by this file, and Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
 
 noncomputable section
 

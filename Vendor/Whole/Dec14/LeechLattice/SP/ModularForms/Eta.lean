@@ -30,10 +30,8 @@ open scoped Interval Real NNReal ENNReal Topology BigOperators Nat _root_.ENNRea
 open scoped ArithmeticFunction.sigma
 
 
-open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral _root_.UpperHalfPlane _root_.Set  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  Metric Filter Function Complex
+open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral Metric Filter Function Complex _root_.UpperHalfPlane _root_.Set _root_.Filter _root_.Function _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 
 /-- The Dedekind eta function on `ℂ`, defined by an exponential factor times an infinite product. -/
 noncomputable def ηMI (z : ℂ) :=  -- PORT: dropped `@[expose]`, dropped `public`
@@ -209,6 +207,7 @@ lemma eta_logDeriv (z : ℍ) : logDeriv ηMI z = (π * Complex.I / 12) * E₂ z 
   · apply eta_differentiableAt
 
 
+set_option maxHeartbeats 1000000 in  -- PORT: over the default limit here, where the module system's definitions all unfold
 lemma eta_logDeriv_eql (z : ℍ) : (logDeriv (ηMI ∘ (fun z : ℂ => -1/z))) z =
   (logDeriv ((csqrt) * ηMI)) z := by
   have h0 : (logDeriv (ηMI ∘ (fun z : ℂ => -1/z))) z =

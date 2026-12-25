@@ -3,10 +3,8 @@
 -- PORT: every `-- PORT:` line below marks a change from that file; nothing else differs.
 -- PORT: `module` dropped (the tree's Vendor files are not on the module system)
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.ImagAxis  -- PORT: was `public import SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.ImagAxis`
-public import
-  SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.LargeImagApprox
-public import
-  SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.Integrability
+import Vendor.Whole.Dec14.LeechLattice.SP.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.LargeImagApprox  -- PORT: was `public import SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.LargeImagApprox`
+import Vendor.Whole.Dec14.LeechLattice.SP.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.Integrability  -- PORT: was `public import SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.Integrability`
 import Vendor.Whole.Dec14.LeechLattice.SP.Basic.Domains.RightHalfPlane  -- PORT: was `public import SpherePacking.Basic.Domains.RightHalfPlane`
 import Vendor.Whole.Dec14.LeechLattice.SP.Dim8.MagicFunction.a.Integrability.ComplexIntegrands  -- PORT: was `import SpherePacking.Dim8.MagicFunction.a.Integrability.ComplexIntegrands`
 import Vendor.Whole.Dec14.LeechLattice.SP.Integration.Measure  -- PORT: was `import SpherePacking.Integration.Measure`

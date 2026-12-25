@@ -28,11 +28,9 @@ namespace SpherePacking.ModularForms
 open scoped MatrixGroups CongruenceSubgroup ModularForm Manifold Topology _root_.ModularForm  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 open _root_.UpperHalfPlane hiding I  -- PORT: was `open UpperHalfPlane hiding I`; Mathlib's `UpperHalfPlane` is `_root_.UpperHalfPlane` inside `SPPort`
-open UpperHalfPlane  -- PORT: and the port's own `UpperHalfPlane`
 open Complex Filter TopologicalSpace _root_.Complex _root_.Filter  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open ModularGroup SlashAction MatrixGroups _root_.ModularGroup  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 open SlashInvariantFormClass ModularFormClass
 
 local notation "Γ " n:100 => CongruenceSubgroup.Gamma n

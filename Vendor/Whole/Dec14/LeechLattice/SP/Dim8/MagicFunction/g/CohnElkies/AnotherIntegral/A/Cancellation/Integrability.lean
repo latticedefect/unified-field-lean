@@ -3,10 +3,9 @@
 -- PORT: every `-- PORT:` line below marks a change from that file; nothing else differs.
 -- PORT: `module` dropped (the tree's Vendor files are not on the module system)
 import Mathlib.Init  -- PORT: was `public import Mathlib.Init`
+import Vendor.Whole.Dec14.LeechLattice.SP.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.LargeImagApprox  -- PORT: was `public import SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.LargeImagApprox`
 
 namespace SPPort  -- PORT: every name of this file is under `SPPort` (no clash with OpenAI's sphere-packing file or the tree)
-public import
-SpherePacking.Dim8.MagicFunction.g.CohnElkies.AnotherIntegral.A.Cancellation.LargeImagApprox
 
 /-!
 # Integrability of the `AnotherIntegral.A` integrand
@@ -30,7 +29,6 @@ open ArithmeticFunction
 open MagicFunction.FourierEigenfunctions
 open UpperHalfPlane EisensteinSeries _root_.UpperHalfPlane  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 open SlashInvariantFormClass ModularFormClass
 
 noncomputable section

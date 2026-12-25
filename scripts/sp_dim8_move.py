@@ -21,6 +21,9 @@ resolves to `SPPort.N` only. The script restores what the files meant:
 Modules the Dec14 port already has are not copied (the Dec14 file is used). The 15 modular-forms modules that the
 2026-11-02 session moved to Vendor/Whole/Nov02/SpherePackingMathinc/ are imported from there, as they are.
 
+After the copy (2026-12-24) the remaining errors are fixed by hand in the moved files, each change marked `-- PORT:`;
+`--write` no longer overwrites a file that exists.
+
 Usage: python3 scripts/sp_dim8_move.py [--write]   (without --write: report only). Prints the build order of the new
 modules, one per line.
 """
@@ -38,8 +41,30 @@ DECL_LINE = re.compile(r"^(?:@\[[^\]]*\]\s*)?(?:(?:public|private|protected|nonc
                        r"(?:lemma|theorem|def|abbrev|instance|structure|class)\s+(" + NAME + r")")
 EXCLUDE = {
     "CohnElkies/PoissonSummationLattices/UnitAddTorus.lean": {"SchwartzMap"},
-    "Tactic/NormNumI.lean": {"NormNum"},
 }
+# Files whose `open ModularForm hiding E₄ E₆` names a constant they do not import (Mathlib's `ModularForm.E₄`): the
+# hiding is dropped there.
+NO_HIDING = {"ModularForms/QExpansionLemmas/LimitsAtInfinity.lean", "ForMathlib/SlashActions.lean",
+             "ModularForms/DimGenCongLevels/AuxLemmas.lean", "ModularForms/DimGenCongLevels/Basic.lean",
+             "ModularForms/IsCuspForm.lean", "ModularForms/QExpansionLemmas/QExpansionAlgebra.lean",
+             "ModularForms/DimGenCongLevels/FiniteDimensional.lean", "ModularForms/DimGenCongLevels/NormTransfer.lean"}
+# Dot notation on a lemma declared earlier in the same file: the root alias comes only at the end of the file, so the
+# use is written as an application. (file, old, new)
+PATCHES = [
+    ("CohnElkies/Prereqs.lean", "(hf₁.pos_iff_exists_nhd_pos x)", "(Continuous.pos_iff_exists_nhd_pos hf₁ x)"),
+    ("Dim8/E8/Basic.lean", "(ha.zsmul' (n := c))", "(AddCommGroup.ModEq.zsmul' (n := c) ha)"),
+    ("Dim8/E8/Basic.lean", "(has.zsmul' (n := c))", "(AddCommGroup.ModEq.zsmul' (n := c) has)"),
+    ("ModularForms/MultipliableLemmas.lean", "hg.hasProd.le_one_nonneg g h h0", "HasProd.le_one_nonneg g h h0 hg.hasProd"),
+]
+# Proofs over the default heartbeat limit outside the module system (where every definition unfolds): the limit is raised
+# for that declaration only. (file, declaration name)
+HEARTBEATS = [("ModularForms/Eta.lean", "eta_logDeriv_eql"), ("ModularForms/Delta/Basic.lean", "Discriminant_T_invariant")]
+# Same, by pattern: `<ident>.name` -> `(name <ident>)` for a definition whose first explicit argument is the dotted one.
+DOT_FIRST = {"Dim8/E8/Packing.lean": ["Matrix.myDet"]}
+# A top-level `namespace N` block kept at the root, outside `SPPort`: its declarations extend Mathlib's `N` and are used
+# by dot notation on functions (`F.resToImagAxis`), which needs a root declaration (an exported alias does not serve it).
+# Nothing else in the tree declares these names.
+ROOT_BLOCKS = {"ModularForms/ResToImagAxis.lean": "Function"}
 
 
 def rel(m):
@@ -85,7 +110,7 @@ def mathlib_namespaces():
 SP_NS, ML_NS = set(), set()
 
 
-def fix_open(l, excl):
+def fix_open(l, excl, no_hiding=False):
     """`open N` inside `SPPort` opens only `SPPort.N` when that exists; open the root `N` as well."""
     mo = re.match(r"^(\s*open\s+(?:scoped\s+)?)(.*?)(\s+in)?(\s*--.*)?$", l)
     if not mo:
@@ -95,9 +120,12 @@ def fix_open(l, excl):
     if mh:
         n = mh.group(1)
         if n in SP_NS and n in ML_NS and n not in excl:
+            if no_hiding:
+                return (mo.group(1) + f"_root_.{n}" + (mo.group(3) or "") + (mo.group(4) or "")
+                        + f"  -- PORT: was `open {n} {mh.group(2)}`; the hidden names are not imported by this file, and "
+                          f"Mathlib's `{n}` is `_root_.{n}` inside `SPPort`")
             return (mo.group(1) + f"_root_.{n} {mh.group(2)}" + (mo.group(3) or "") + (mo.group(4) or "")
-                    + f"  -- PORT: was `open {n} {mh.group(2)}`; Mathlib's `{n}` is `_root_.{n}` inside `SPPort`"
-                    + (f"\n{mo.group(1)}{n}{mo.group(3) or ''}  -- PORT: and the port's own `{n}`" if not mo.group(3) else ""))
+                    + f"  -- PORT: was `open {n} {mh.group(2)}`; Mathlib's `{n}` is `_root_.{n}` inside `SPPort`")
         return l
     if re.search(r"\(|\brenaming\b|→", body):
         return l
@@ -143,12 +171,47 @@ def transform(m, text):
         "-- (Lean v4.33.1 / Mathlib 0df444a there and here). Tom, 2026-12-24: \"Viazovska packing\", \"Move it in\".",
         "-- PORT: every `-- PORT:` line below marks a change from that file; nothing else differs.",
     ]
+    fname = rel(RENAME.get(m, m))
+    for f, old, new in PATCHES:
+        if f == fname:
+            assert old in text, (f, old)
+            text = "\n".join(l.replace(old, new) + "  -- PORT: was `" + old + "` (dot notation on a lemma of this file)"
+                             if old in l else l for l in text.split("\n"))
+    for fn in DOT_FIRST.get(fname, []):
+        name = fn.rsplit(".", 1)[-1]   # the field; `fn` is the function written in its place
+        text = re.sub(r"\(([^()]*)\)\." + re.escape(name) + r"\b", lambda mt: "(" + fn + " (" + mt.group(1) + "))", text)
+        text = re.sub(r"(?<![\w.])([A-Za-z_][\w']*)\." + re.escape(name) + r"\b",
+                      lambda mt: mt.group(0) if (mt.group(1) in ML_NS or mt.group(1) in SP_NS)
+                      else "(" + fn + " " + mt.group(1) + ")", text)
+    # an `open` whose namespaces continue on the following lines
+    ls = text.split("\n"); merged = []
+    for l in ls:
+        if merged and re.match(r"^\s*open\s", merged[-1]) and "--" not in merged[-1] and \
+                re.match(r"^\s+[A-Za-z_][\w.'₀-₉]*(\s+[A-Za-z_][\w.'₀-₉]*)*\s*$", l):
+            merged[-1] = merged[-1].rstrip() + " " + l.strip()
+        else:
+            merged.append(l)
+    text = "\n".join(merged)
+    # an `import` whose module name is on the next line
+    text = re.sub(r"^((?:public )?import)\s*\n\s*(\S+)", r"\1 \2", text, flags=re.M)
     lines = text.split("\n")
     last_import = max((i for i, l in enumerate(lines) if re.match(r"(public )?import ", l)), default=-1)
     marks = 0
-    depth = 0          # namespaces and sections opened inside SPPort
-    aliases = {}       # Mathlib namespace -> extension names declared at the top of SPPort (for `export`)
+    stack = []         # open scopes inside SPPort: ("ns", [components]) or ("sec", None)
+    aliases = {}       # Mathlib namespace -> the port's declarations in it (for `export` at the end)
+    in_comment = False
+    root_block = False
+    orig_opens, sp_opens = [], []   # the file's top-level `open`s, as written and as rewritten for `SPPort`
     for i, l in enumerate(lines):
+        if in_comment:
+            out.append(l)
+            if "-/" in l:
+                in_comment = False
+            continue
+        if i > last_import and re.match(r"^\s*/-", l) and "-/" not in l:
+            in_comment = True
+            out.append(l)
+            continue
         if l.strip() == "module":
             out.append("-- PORT: `module` dropped (the tree's Vendor files are not on the module system)")
             marks += 1
@@ -171,19 +234,49 @@ def transform(m, text):
             out.append(l)
             continue
         if re.match(r"^\s*open\s", l):
-            fixed = fix_open(l, excl)
+            fixed = l if root_block else fix_open(l, excl, fname in NO_HIDING)
             if fixed != l:
                 marks += 1
+            if not stack:
+                orig_opens.append(l)
+                sp_opens.append(fixed)
             out.append(fixed)
             continue
-        if re.match(r"^\s*(noncomputable\s+)?section\b", l):
-            depth += 1
-        elif re.match(r"^\s*end\b", l):
-            depth = max(depth - 1, 0)
+        msec = re.match(r"^(\s*)(@\[expose\]\s*)?(public\s+)?((?:meta\s+)?(?:noncomputable\s+)?section\b.*)$", l)
+        if msec:
+            stack.append(("sec", None))
+            if msec.group(2) or msec.group(3):
+                out.append(msec.group(1) + msec.group(4) + "  -- PORT: dropped `@[expose]` / `public` (module visibility)")
+                marks += 1
+                continue
+        me = re.match(r"^\s*end(?:\s+(\S+))?\s*(--.*)?$", l)
+        if me:
+            k = len(me.group(1).split(".")) if me.group(1) else 1
+            for _ in range(k):
+                if stack:
+                    stack.pop()
+            if root_block and not stack:
+                root_block = False
+                out.append(l)
+                out.append("namespace SPPort  -- PORT: back under `SPPort` after the root block")
+                out.extend(sp_opens)
+                marks += 1
+                continue
         mn = re.match(r"^(\s*)namespace\s+(\S+)", l)
+        if mn and not stack and ROOT_BLOCKS.get(fname) == mn.group(2):
+            out.append(f"end SPPort  -- PORT: the `{mn.group(2)}` block below is Mathlib's root `{mn.group(2)}`, so that dot "
+                       "notation on functions finds its declarations; it sees the port through `open SPPort`")
+            out.append("open SPPort")
+            out.extend(orig_opens)
+            out.append(l)
+            stack.extend(("rootns", [c]) for c in mn.group(2).split("."))
+            root_block = True
+            marks += 1
+            continue
         if mn:
-            depth += 1
-            roots = [p for p in prefixes(mn.group(2)) if p in ML_NS and p not in excl]
+            stack.extend(("ns", [c]) for c in mn.group(2).split("."))
+            cur = ".".join(c for kind, cs in stack if kind == "ns" for c in cs)
+            roots = [p for p in prefixes(cur) if p in ML_NS and p.split(".")[-1] not in excl and p not in excl]
             out.append(l)
             if roots:
                 out.append(mn.group(1) + "open " + " ".join("_root_." + p for p in roots)
@@ -205,19 +298,30 @@ def transform(m, text):
                 what.append("dropped `public`")
             new = new.rstrip() + "  -- PORT: " + ", ".join(what)
             marks += 1
-        md = DECL_LINE.match(new) if not new.startswith((" ", "\t")) else None
-        if md and "." in md.group(1):
-            p = md.group(1).rsplit(".", 1)[0]
-            roots = [q for q in prefixes(p) if q in ML_NS and q not in excl]
-            if roots:
-                out.insert(preamble_start(out), "open " + " ".join("_root_." + q for q in roots)
-                           + " in  -- PORT: the body sees Mathlib's namespace, as it did outside `SPPort`")
-                marks += 1
-                if depth == 0 and not re.search(r"\bprivate\b", new) and not new.lstrip().startswith(("instance",)):
-                    aliases.setdefault(p, []).append(md.group(1).rsplit(".", 1)[1])
+        md = DECL_LINE.match(new) if not new.startswith((" ", "\t")) and not root_block else None
+        if md and (fname, md.group(1)) in HEARTBEATS:
+            out.insert(preamble_start(out), "set_option maxHeartbeats 1000000 in  -- PORT: over the default limit here, "
+                       "where the module system's definitions all unfold")
+            marks += 1
+        if md and not re.search(r"\b(private|instance)\b", new.split(md.group(1))[0]):
+            cur = [c for kind, cs in stack if kind == "ns" for c in cs]
+            full = cur + md.group(1).split(".")
+            p = ".".join(full[:-1])
+            if "." in md.group(1):
+                roots = [q for q in prefixes(p) if q in ML_NS and q not in excl and q not in prefixes(".".join(cur))]
+                if roots:
+                    out.insert(preamble_start(out), "open " + " ".join("_root_." + q for q in roots)
+                               + " in  -- PORT: the body sees Mathlib's namespace, as it did outside `SPPort`")
+                    marks += 1
+            if p and p in ML_NS and not md.group(1).startswith("_root_"):
+                aliases.setdefault(p, []).append(full[-1])
         out.append(new)
     while out and out[-1] == "":
         out.pop()
+    open_secs = sum(1 for kind, _ in stack if kind == "sec") if all(k == "sec" for k, _ in stack) else 0
+    for _ in range(open_secs):
+        out.append("end  -- PORT: closes a section left open at the end of the source file, before `end SPPort`")
+        marks += 1
     out.append("")
     out.append("end SPPort  -- PORT: see the namespace line")
     for p, names in aliases.items():
@@ -254,6 +358,8 @@ def main():
         total_marks += marks
         new.append(t)
         if write:
+            if os.path.exists(dst):
+                continue  # copied already; from 2026-12-24 the remaining errors are fixed by hand in the file
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             open(dst, "w").write(text)
     print(f"# closure {len(order)}: new {len(new)}, already in the Dec14 port {len(reused)}, Vendor/Whole/Nov02 {len(nov02)}; "

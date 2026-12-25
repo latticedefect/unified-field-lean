@@ -22,13 +22,10 @@ This file proves identities for `Delta` in terms of `E₄`/`E₆` and derives ra
 for level-one modular forms.
 -/
 
-open scoped Interval Real NNReal ENNReal Topology BigOperators Nat _root_.ENNReal  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  Real MatrixGroups CongruenceSubgroup ArithmeticFunction.sigma
+open scoped Interval Real NNReal ENNReal Topology BigOperators Nat Real MatrixGroups CongruenceSubgroup ArithmeticFunction.sigma _root_.ENNReal  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
-open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral _root_.UpperHalfPlane _root_.Set  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  Metric Filter Function Complex MatrixGroups SlashInvariantFormClass ModularFormClass
+open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral Metric Filter Function Complex MatrixGroups SlashInvariantFormClass ModularFormClass _root_.UpperHalfPlane _root_.Set _root_.Filter _root_.Function _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 
 open SpherePacking.ModularForms.NormReduction
 
@@ -582,5 +579,10 @@ lemma dim_gen_cong_levels (k : ℤ) (Γ : Subgroup SL(2, ℤ)) (hΓ : Subgroup.i
         simpa [sub_eq_zero] using this
       haveI : FiniteDimensional ℂ (Fin N → ℂ) := by infer_instance
       simpa using (FiniteDimensional.of_injective trunc htrunc_inj)
+end  -- PORT: closes a section left open at the end of the source file, before `end SPPort`
 
 end SPPort  -- PORT: see the namespace line
+
+namespace ModularForm  -- PORT: aliases for dot notation on the port's extensions of `ModularForm`
+export SPPort.ModularForm (dimension_level_one levelOne_eq_zero_of_odd_weight)
+end ModularForm

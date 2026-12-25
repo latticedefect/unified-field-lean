@@ -20,7 +20,6 @@ namespace QExp
 open scoped Real
 
 open _root_.UpperHalfPlane hiding I  -- PORT: was `open UpperHalfPlane hiding I`; Mathlib's `UpperHalfPlane` is `_root_.UpperHalfPlane` inside `SPPort`
-open UpperHalfPlane  -- PORT: and the port's own `UpperHalfPlane`
 open Complex Asymptotics Topology Filter _root_.Complex _root_.Filter  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 private lemma norm_term_nat (a : ℕ → ℂ) (z : ℍ) (n : ℕ) :

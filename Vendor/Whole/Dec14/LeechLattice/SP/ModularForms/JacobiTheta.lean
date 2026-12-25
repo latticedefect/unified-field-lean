@@ -40,9 +40,7 @@ and Jacobi's identity relating `Delta` to the product `H₂ * H₃ * H₄`.
 
 open scoped Real MatrixGroups ModularForm _root_.ModularForm  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.UpperHalfPlane hiding I  -- PORT: was `open UpperHalfPlane hiding I`; Mathlib's `UpperHalfPlane` is `_root_.UpperHalfPlane` inside `SPPort`
-open UpperHalfPlane  -- PORT: and the port's own `UpperHalfPlane`
-open Complex Real Asymptotics Filter Topology Manifold SlashInvariantForm Matrix ModularGroup _root_.Complex _root_.Filter _root_.Matrix _root_.ModularGroup  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  ModularForm SlashAction MatrixGroups
+open Complex Real Asymptotics Filter Topology Manifold SlashInvariantForm Matrix ModularGroup ModularForm SlashAction MatrixGroups _root_.Complex _root_.Filter _root_.Matrix _root_.ModularGroup _root_.ModularForm  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 local notation "GL(" n ", " R ")" "⁺" => Matrix.GLPos (Fin n) R
 local notation "Γ " n:100 => CongruenceSubgroup.Gamma n
@@ -1152,7 +1150,7 @@ lemma Delta_eq_H₂_H₃_H₄ (τ : ℍ) :  -- PORT: dropped `public`
   have hprod_S : (thetaDelta_f ∣[(6 : ℤ)] S) = -thetaDelta_f := by
     rw [hslash3 S, H₂_S_action, H₃_S_action, H₄_S_action]
     ext z
-    simp [thetaDelta_f, mul_left_comm, mul_comm]
+    simp [thetaDelta_f, mul_left_comm, mul_comm, mul_assoc]  -- PORT: added `mul_assoc`; outside the module system `thetaDelta_f` unfolds and simp left `H₂ z * H₃ z * H₄ z = H₂ z * (H₃ z * H₄ z)`
   have hprod_T : (thetaDelta_f ∣[(6 : ℤ)] T) = -thetaDelta_f := by
     rw [hslash3 T, H₂_T_action, H₃_T_action, H₄_T_action]
     ext z
@@ -1229,7 +1227,7 @@ lemma Delta_eq_H₂_H₃_H₄ (τ : ℍ) :  -- PORT: dropped `public`
     have hcoe :=
       CuspForm_to_ModularForm_Fun_coe (Γ 1) 12 thetaDelta_MF thetaDelta_MF_IsCuspForm
     -- `thetaDelta_MF` is definitionally `thetaDeltaFun` as a function.
-    simpa [thetaDelta_MF, thetaDeltaFun] using! congrArg (fun f : ℍ → ℂ => f z) hcoe
+    exact congrArg (fun f : ℍ → ℂ => f z) hcoe  -- PORT: was `simpa [thetaDelta_MF, thetaDeltaFun] using! congrArg (fun f : ℍ → ℂ => f z) hcoe`; simp now rewrites `hcoe` to `True` by `CuspForm_to_ModularForm_Fun_coe`, while the goal holds by defeq of the coercions
   have hr : Module.finrank ℂ (CuspForm (Γ 1) 12) = 1 := by
     have e := CuspForms_iso_Modforms (12 : ℤ)
     apply Module.finrank_eq_of_rank_eq
@@ -1322,3 +1320,7 @@ lemma H₄_ne_zero (z : ℍ) : H₄ z ≠ 0 := by  -- PORT: dropped `public`
   simpa using (mul_ne_zero_iff.mp (H₂_mul_H₃_mul_H₄_ne_zero z)).2
 
 end SPPort  -- PORT: see the namespace line
+
+namespace Complex  -- PORT: aliases for dot notation on the port's extensions of `Complex`
+export SPPort.Complex (norm_exp_mul_I)
+end Complex

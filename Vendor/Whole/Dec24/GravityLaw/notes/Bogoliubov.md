@@ -65,6 +65,8 @@ bound for the limits there; `planck_average` uses its value.
 
 - The radial solution with `u ~ e^{iqr*}` at the horizon (a Volterra equation: `V` decays like `e^{2κ₊r*}` as `r* → −∞`), its flux, and
   so Hawking's `Γ/(e^{q/T} − 1)` at infinity.
+  Done on 2026-12-24 in `Greybody` (`notes/Greybody.md`): the solutions with prescribed behaviour at the horizon and at infinity, the
+  reflection and transmission coefficients, the flux identity `ω(1 − |R|²) = (ω − mΩ₊)|T|²`, and the modes with `ω − mΩ₊ < 0`.
 - The form on the polynomials that makes `cr` and `an` adjoint.
 
 ## Sage

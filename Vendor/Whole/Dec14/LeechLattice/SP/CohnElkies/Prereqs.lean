@@ -126,7 +126,7 @@ theorem Continuous.integral_zero_iff_zero_of_nonneg {f : E → ℝ} (hf₁ : Con
     funext x
     by_contra hx
     have hposatx : 0 < f x := lt_of_le_of_ne (hnn x) (Ne.symm hx)
-    obtain ⟨U, hU₁, hU₃⟩ := (hf₁.pos_iff_exists_nhd_pos x).1 hposatx
+    obtain ⟨U, hU₁, hU₃⟩ := (Continuous.pos_iff_exists_nhd_pos hf₁ x).1 hposatx  -- PORT: was `(hf₁.pos_iff_exists_nhd_pos x)` (dot notation on a lemma of this file)
     have hUpos : 0 < (volume : Measure E) U :=
       MeasureTheory.Measure.measure_pos_of_mem_nhds volume hU₁
     have hUsub : U ⊆ {y | f y ≠ 0} := by
@@ -181,3 +181,15 @@ end Misc
 end
 
 end SPPort  -- PORT: see the namespace line
+
+namespace SchwartzMap  -- PORT: aliases for dot notation on the port's extensions of `SchwartzMap`
+export SPPort.SchwartzMap (PoissonSummation_Lattices fourierInversion)
+end SchwartzMap
+
+namespace Continuous  -- PORT: aliases for dot notation on the port's extensions of `Continuous`
+export SPPort.Continuous (pos_iff_exists_nhd_pos integral_zero_iff_zero_of_nonneg)
+end Continuous
+
+namespace Complex  -- PORT: aliases for dot notation on the port's extensions of `Complex`
+export SPPort.Complex (exp_neg_real_I_eq_conj)
+end Complex

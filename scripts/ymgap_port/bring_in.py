@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Bring ym_gap modules into the build beside `LadderGap` (Tom 2026-12-24: "bring SurfaceGravity ErgoHecke BlockAndCurve
+ZeroPair into the build").
+
+Source: `.lake/ym_gap/YMGap/<X>.lean` (latticedefect/ym_gap; the copies under `intake/raw/ym_gap_wick_2026-12-14/YMGap/` are
+identical where they exist). Destination: `Vendor/Whole/Nov17/YmGapNewer/<X>.lean`.
+
+What it does to a file, and nothing else:
+  * rewrites the import lines to the modules of this repository (IMPORTS below, plus the per-file `extra` imports);
+  * replaces the line ranges listed in `cuts` by a `-- PORT:` note. A cut range holds declarations that need ym_gap's or
+    OpenAI's Yang-Mills library beyond the modules of `Ports/OpenaiYm` (the stack that was cut from this repository on
+    2026-12-24, `intake/raw/plans_2026-12-23/openai_ym_port/NOTES.md`); the note names them. This follows
+    `Vendor/Whole/Nov17/YmGapNewer/Level23.lean`, which cut its doors the same way on 2026-11-17;
+  * applies the line repairs listed in `repairs` (old text, new text), each new line carrying `-- PORT:`;
+  * puts a header in front that says all of this.
+
+Run from the repository root: `python3 scripts/ymgap_port/bring_in.py <X> [<X> ...]`, or with no argument for all of them.
+OpenAI's modules are copied by `OPENAI` below into `Ports/OpenaiYm/OpenaiYm/` with only their import lines changed, as the
+port's notes prescribe.
+"""
+import os, re, subprocess, sys
+
+SRC = '.lake/ym_gap/YMGap'
+DST = 'Vendor/Whole/Nov17/YmGapNewer'
+OPENAI_SRC = '.lake/ym_gap'
+OPENAI_DST = 'Ports/OpenaiYm/OpenaiYm'
+
+HERE = 'Vendor.Whole.Nov17.YmGapNewer.'
+IMPORTS = {
+    'Mathlib': ['Mathlib'],
+    'YM.Slice.Mirror': ['OpenaiYm.YM.Slice.Mirror'],
+    'YM.Slice.Hamilton': ['OpenaiYm.YM.Slice.Hamilton'],
+    'YM.Mink.Boost': ['OpenaiYm.YM.Mink.Boost'],
+    'YMGap.WilsonPencil': ['Vendor.Whole.Nov15.YmKreinPencil.WilsonPencil'],
+    'YMGap.PlaquetteLetter': ['YmGapWick.PlaquetteLetter'],
+    'YMGap.KerrOrbits': ['Definitions.Def_U64_KerrOrbits'],
+}
+for x in ['WickAngle', 'LadderGap', 'HalfBlock', 'E8Block', 'Level167Curves', 'Ramanujan167a', 'Ramanujan167b', 'Level23',
+          'Flip167', 'HorizonFlip', 'SurfaceGravity', 'ErgoHecke', 'ZeroPair', 'BlockAndCurve', 'QuaternionLadder', 'NormTwo',
+          'LadderBridge', 'PlaquetteCell']:
+    IMPORTS['YMGap.' + x] = [HERE + x]
+
+# OpenAI modules to copy into the port (module name in the submission -> same name under `OpenaiYm.`).
+OPENAI = ['YM.Space.Configurations', 'YM.Space.Orthogonal', 'YM.Mink.Geometry', 'YM.Mink.Lorentz', 'YM.Mink.Boost']
+# Modules whose repair for this pin was made in the full port that was cut on 2026-12-24: taken from that commit as they stood
+# there (`-- PORT:` lines inside), not repaired a second time.
+REPAIRED = {'YM.Space.Orthogonal': 'b4d18c857'}
+
+# Per file: imports dropped (their declarations are in the cut ranges), extra imports, cuts, repairs.
+# A cut is (first line, last line, note); line numbers are those of the source file.
+FILES = {
+    'HorizonFlip': dict(
+        drop=['YMGap.SecondDifference', 'YMGap.HeckeStep'],
+        extra=[],
+        cuts=[
+            (602, 623, "the source's section `Chamber` (`gapAbove_half_iff_horizon`) is cut here: it needs `GapAbove` and "
+                       "`YM.OS.Chamber` (ym_gap's `SecondDifference`, which imports OpenAI's whole construction)."),
+            (659, 702, "the source's section `ChamberLevels` (`gapAbove_iff_foldHorizon`, `heckeFactor_sq`, "
+                       "`gapAbove_of_heckeStep`) is cut here: it needs `GapAbove`, `heckeFactor` and `IsHeckeStep` (ym_gap's "
+                       "`SecondDifference` and `HeckeStep`, which import OpenAI's whole construction)."),
+        ],
+        repairs=[],
+    ),
+    'SurfaceGravity': dict(
+        drop=['YMGap.TimeDefectRoute'],
+        extra=[],
+        cuts=[
+            (628, 687, "the source's part 4, \"To the terminal\" (`SliceVelocity`, `sliceRatio_iff_sliceVelocity`, "
+                       "`FamilySurfaceGravity`, `familySliceGapInput_iff_velocity`, `jointExistenceWithGap_of_surfaceGravity`), is "
+                       "cut here: it needs ym_gap's `TimeDefectRoute` (`SliceRatio`, `FamilySliceGapInput`), which imports "
+                       "OpenAI's whole construction."),
+            (705, 706, "the two `#print axioms` lines of the declarations cut above."),
+        ],
+        repairs=[],
+    ),
+    'ErgoHecke': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'ZeroPair': dict(
+        drop=[],
+        extra=[],
+        cuts=[
+            (760, 840, "the source's part 4, \"To the terminal\" (`ClassTimeInputOnLine`, `classTimeInput_of_onLine`, "
+                       "`jointExistenceWithGap_of_classTime_onLine`, `ClassBlockInputOnLine`, `classBlockInput_of_onLine`, "
+                       "`jointExistenceWithGap_of_classBlock_onLine`, `ClassTimeInputHeat`, `classTimeInput_of_heat`, "
+                       "`jointExistenceWithGap_of_classTime_heat`, `ClassBlockInputHeat`, `classBlockInput_of_heat`, "
+                       "`jointExistenceWithGap_of_classBlock_heat`), is cut here: it needs ym_gap's `ClassClock` "
+                       "(`ClassTimeInput`, `ClassBlockInput`, `ProjectedInputRef`) and OpenAI's `JointExistenceWithGap`, "
+                       "which import OpenAI's whole construction."),
+            (855, 856, "the two `#print axioms` lines of declarations cut above."),
+            (865, 866, "the two `#print axioms` lines of declarations cut above."),
+        ],
+        repairs=[],
+    ),
+    # The four files that the first half of `BlockAndCurve` needs.
+    'PlaquetteCell': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'LadderBridge': dict(
+        drop=[],
+        extra=['Theorems.Thm_YangMills_KerrOrbits_cheb3_cos', 'Theorems.Thm_YangMills_KerrOrbits_prod_param',
+               'Theorems.Thm_YangMills_KerrOrbits_sum_param'],
+        cuts=[], repairs=[]),
+    'NormTwo': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'QuaternionLadder': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'BlockAndCurve': dict(
+        drop=['YMGap.CubicRoute'],
+        extra=[],
+        cuts=[
+            (206, 332, "the source's section `Wilson` (`wilsonOdd`, `wilsonLadder`, `tendsto_oddTr`, `wilsonOdd_nonneg`, "
+                       "`wilsonOdd_double_le`, `wilson_tick`, `wilsonLadder_eq_ladderOfDefect`, `defect_pos_of_odd`, "
+                       "`four_lt_wilsonLadder_iff`, `wilson_pole_double`) is cut here: it needs ym_gap's `CubicRoute` "
+                       "(`SliceGaussLaw`, `periodZ`, `Spectrum`), which imports OpenAI's whole construction."),
+        ],
+        repairs=[],
+    ),
+}
+
+
+def wrap(prefix, text, width=128):
+    words, lines, cur = text.split(), [], prefix
+    for w in words:
+        if len(cur) + 1 + len(w) > width and cur != prefix:
+            lines.append(cur)
+            cur = '-- ' + w
+        else:
+            cur = cur + (' ' if cur and not cur.endswith(' ') else '') + w
+    lines.append(cur)
+    return lines
+
+
+def bring(name):
+    spec = FILES[name]
+    src = os.path.join(SRC, name + '.lean')
+    lines = open(src).read().split('\n')
+    out, imports, dropped = [], [], []
+    cut_at = {a: (b, note) for a, b, note in spec['cuts']}
+    i, n = 1, len(lines)
+    in_imports = True
+    while i <= n:
+        line = lines[i - 1]
+        m = re.match(r'import\s+(\S+)\s*$', line)
+        if in_imports and m:
+            mod = m.group(1)
+            if mod in spec['drop']:
+                dropped.append(mod)
+            else:
+                if mod not in IMPORTS:
+                    raise SystemExit(f'{name}: no mapping for import {mod}')
+                imports += IMPORTS[mod]
+            i += 1
+            continue
+        if in_imports and line.strip() and not m:
+            in_imports = False
+            for e in spec['extra']:
+                if e not in imports:
+                    imports.append(e)
+            out += ['import ' + x for x in dict.fromkeys(imports)]
+            out.append('')
+        if i in cut_at:
+            b, note = cut_at[i]
+            out += wrap('-- PORT (unified-field-lean, 2026-12-24): ', f'{note} Source lines {i} to {b}.')
+            i = b + 1
+            continue
+        out.append(line)
+        i += 1
+    text = '\n'.join(out)
+    for old, new in spec['repairs']:
+        if text.count(old) != 1:
+            raise SystemExit(f'{name}: repair target occurs {text.count(old)} times: {old[:60]!r}')
+        text = text.replace(old, new)
+    ncut = sum(b - a + 1 for a, b, _ in spec['cuts'])
+    if lines and lines[-1] == '':
+        n -= 1
+    head = wrap('-- PORT: ', f"ym_gap `YMGap/{name}.lean` (latticedefect/ym_gap; on disk as `.lake/ym_gap/YMGap/{name}.lean`), brought "
+                f"into the build beside `LadderGap` on 2026-12-24 by `scripts/ymgap_port/bring_in.py`. The import lines are "
+                f"rewritten to this repository's modules" + (f"; the imports {', '.join('`' + d + '`' for d in dropped)} are "
+                f"dropped" if dropped else '') + (f"; {len(spec['cuts'])} ranges ({ncut} of {n} lines) that need ym_gap's or "
+                f"OpenAI's Yang-Mills library beyond the modules of `Ports/OpenaiYm` are cut, each marked `-- PORT` where it "
+                f"stood" if spec['cuts'] else '') + (f"; {len(spec['repairs'])} lines are repaired for "
+                f"this pin, each marked `-- PORT`" if spec['repairs'] else '') + ". Nothing else is changed.")
+    os.makedirs(DST, exist_ok=True)
+    open(os.path.join(DST, name + '.lean'), 'w').write('\n'.join(head) + '\n' + text)
+    print(f'{name}: {n} source lines, {ncut} cut, {len(spec["repairs"])} repairs -> {DST}/{name}.lean')
+
+
+def copy_openai():
+    for mod in OPENAI:
+        src = os.path.join(OPENAI_SRC, *mod.split('.')) + '.lean'
+        dst = os.path.join(OPENAI_DST, *mod.split('.')) + '.lean'
+        if mod in REPAIRED:
+            text = subprocess.run(['git', 'show', f'{REPAIRED[mod]}:{dst}'], capture_output=True, text=True, check=True).stdout
+            how = f'restored from {REPAIRED[mod]}'
+        else:
+            text = open(src).read()
+            text = re.sub(r'^((?:public )?import )(YM\.|PublicTheory|PublicWilson|ChallengeSpec)', r'\1OpenaiYm.\2', text, flags=re.M)
+            how = 'copied'
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        if not os.path.exists(dst) or open(dst).read() != text:
+            open(dst, 'w').write(text)
+            print(how, mod, '->', dst)
+
+
+if __name__ == '__main__':
+    copy_openai()
+    for name in (sys.argv[1:] or list(FILES)):
+        bring(name)

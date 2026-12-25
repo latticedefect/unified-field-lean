@@ -42,8 +42,7 @@ derivatives in the parameter `r`.
 namespace MagicFunction.a.IntegralEstimates.I₆
 
 open scoped Function UpperHalfPlane Topology Real Complex _root_.Function _root_.UpperHalfPlane _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-open MagicFunction.Parametrisations MagicFunction.a.RealIntegrals MagicFunction.a.RadialFunctions
-  MagicFunction.PolyFourierCoeffBound
+open MagicFunction.Parametrisations MagicFunction.a.RealIntegrals MagicFunction.a.RadialFunctions MagicFunction.PolyFourierCoeffBound
 open Complex Real Set MeasureTheory MeasureTheory.Measure Filter intervalIntegral _root_.Complex _root_.Set _root_.Filter  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 variable (r : ℝ)

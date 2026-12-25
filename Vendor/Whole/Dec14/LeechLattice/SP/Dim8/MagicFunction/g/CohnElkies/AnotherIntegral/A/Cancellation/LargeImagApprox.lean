@@ -28,7 +28,6 @@ open ArithmeticFunction
 open MagicFunction.FourierEigenfunctions
 open UpperHalfPlane EisensteinSeries _root_.UpperHalfPlane  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 open SlashInvariantFormClass ModularFormClass
 
 noncomputable section

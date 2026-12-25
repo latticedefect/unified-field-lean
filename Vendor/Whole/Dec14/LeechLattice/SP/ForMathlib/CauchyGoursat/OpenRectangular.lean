@@ -291,3 +291,7 @@ end Contour_Deformation_Tendsto_Top
 end Complex
 
 end SPPort  -- PORT: see the namespace line
+
+namespace Complex  -- PORT: aliases for dot notation on the port's extensions of `Complex`
+export SPPort.Complex (re_of_real_add_real_mul_I im_of_real_add_real_mul_I tendsto_integral_atTop_nhds_zero_of_tendsto_im_atTop_nhds_zero hzero integral_boundary_rect_eq_zero_eventually_atTop_of_differentiable_on_off_countable tendsto_integral_boundary_open_rect_one_side_atTop_nhds_sum_other_two_sides integral_boundary_open_rect_eq_zero_of_differentiable_on_off_countable integral_boundary_open_rect_eq_zero_of_differentiable_on_off_countable' rect_deform_of_tendsto_top)
+end Complex

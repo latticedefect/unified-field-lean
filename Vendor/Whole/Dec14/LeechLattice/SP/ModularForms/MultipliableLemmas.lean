@@ -108,7 +108,7 @@ theorem HasProd.le_one_nonneg (g : ℕ → ℝ) (h : ∀ i, g i ≤ 1) (h0 : ∀
 theorem one_le_tprod_nonneg (g : ℕ → ℝ) (h : ∀ i, g i ≤ 1) (h0 : ∀ i, 0 ≤ g i) :
     ∏' i, g i ≤ 1 := by
   by_cases hg : Multipliable g
-  · apply hg.hasProd.le_one_nonneg g h h0
+  · apply HasProd.le_one_nonneg g h h0 hg.hasProd  -- PORT: was `hg.hasProd.le_one_nonneg g h h0` (dot notation on a lemma of this file)
   · rw [tprod_eq_one_of_not_multipliable hg]
 
 end SPPort  -- PORT: see the namespace line

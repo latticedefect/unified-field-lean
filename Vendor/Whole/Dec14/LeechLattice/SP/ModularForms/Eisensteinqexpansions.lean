@@ -33,8 +33,7 @@ open scoped Interval Real NNReal ENNReal Topology BigOperators Nat _root_.ENNRea
 
 open scoped ArithmeticFunction.sigma
 
-open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral _root_.UpperHalfPlane _root_.Set  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  Metric Filter Function Complex
+open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral Metric Filter Function Complex _root_.UpperHalfPlane _root_.Set _root_.Filter _root_.Function _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 noncomputable section Definitions
 

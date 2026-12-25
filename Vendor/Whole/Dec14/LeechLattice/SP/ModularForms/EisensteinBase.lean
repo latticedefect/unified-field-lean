@@ -25,10 +25,8 @@ imaginary-axis lemmas needed later in the sphere packing argument.
 open scoped Interval Real NNReal ENNReal Topology BigOperators Nat _root_.ENNReal  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open scoped ArithmeticFunction.sigma
 
-open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral _root_.UpperHalfPlane _root_.Set  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
-  Metric Filter Function Complex Real MatrixGroups
+open EisensteinSeries UpperHalfPlane TopologicalSpace Set MeasureTheory intervalIntegral Metric Filter Function Complex Real MatrixGroups _root_.UpperHalfPlane _root_.Set _root_.Filter _root_.Function _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 
 noncomputable section
 
@@ -64,7 +62,6 @@ lemma E₄_periodic (z : ℍ) : E₄ ((1 : ℝ) +ᵥ z) = E₄ z :=  -- PORT: dr
 lemma E₆_periodic (z : ℍ) : E₆ ((1 : ℝ) +ᵥ z) = E₆ z :=  -- PORT: dropped `public`
   by simpa using SlashInvariantForm.vAdd_width_periodic 1 6 1 E₆.toSlashInvariantForm z
 
-open _root_.ModularForm in  -- PORT: the body sees Mathlib's namespace, as it did outside `SPPort`
 /-- E₄ transforms under S as: E₄(-1/z) = z⁴ · E₄(z) -/
 private lemma ModularForm.S_transform_of_level_one (m : ℕ)
     (F : ModularForm (CongruenceSubgroup.Gamma ↑1) (m : ℤ)) (z : ℍ) :
@@ -565,16 +562,14 @@ lemma Delta_cuspFuntion_eq : Set.EqOn (cuspFunction 1 Delta)
         have hyq : cexp (2 * ↑π * Complex.I * Periodic.invQParam 1 y) = y := by
           simpa [Periodic.qParam] using hq
         rw [hyq]
-        congr
-        ext n
-        congr
+        refine congrArg (y * ·) (tprod_congr fun n => ?_)  -- PORT: was `congr`; `congr` timed out unfolding the now-transparent definitions
+        refine congrArg (fun t : ℂ => (1 - t) ^ 24) ?_  -- PORT: was `ext n` / `congr`; explicit step instead of `congr`
         have hpow :
             cexp (2 * ↑π * Complex.I * (↑n + 1) * Periodic.invQParam 1 y) =
               (cexp (2 * ↑π * Complex.I * Periodic.invQParam 1 y)) ^ (n + 1) := by
           simpa [mul_assoc, mul_left_comm, mul_comm, Nat.cast_add_one] using
             (Complex.exp_nat_mul (2 * ↑π * Complex.I * Periodic.invQParam 1 y) (n + 1))
-        rw [hpow]
-        congr
+        exact hpow.trans (by rw [hyq])  -- PORT: was `rw [hpow]` / `congr`; the coercion of `⟨invQParam 1 y, hz⟩` is closed by defeq in `exact`
       · have hy' : ‖y‖ < (2⁻¹ : ℝ) := by
           simpa [mem_ball, dist_zero_right] using hy
         exact lt_trans hy' (by norm_num)
@@ -1006,3 +1001,11 @@ theorem tendsto_E₂_atImInfty : Tendsto E₂ atImInfty (𝓝 (1 : ℂ)) := by  
 end
 
 end SPPort  -- PORT: see the namespace line
+
+namespace Complex  -- PORT: aliases for dot notation on the port's extensions of `Complex`
+export SPPort.Complex (I_pow_six)
+end Complex
+
+namespace PowerSeries  -- PORT: aliases for dot notation on the port's extensions of `PowerSeries`
+export SPPort.PowerSeries (coeff_add)
+end PowerSeries

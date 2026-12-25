@@ -145,11 +145,10 @@ lemma E8_ℤBasis_apply_norm : ∀ i : Fin 8, ‖E8_ℤBasis i‖ ≤ 2 := by
 
 section Determinant
 
-open _root_.Matrix in  -- PORT: the body sees Mathlib's namespace, as it did outside `SPPort`
 private abbrev Matrix.myDet {n : Type*} [DecidableEq n] [Fintype n] {R : Type*} [CommRing R]
     (M : Matrix n n R) : R := M.det
 
-lemma E8Matrix_myDet_eq_one (R : Type*) [Field R] [NeZero (2 : R)] : (E8Matrix R).myDet = 1 :=
+lemma E8Matrix_myDet_eq_one (R : Type*) [Field R] [NeZero (2 : R)] : (Matrix.myDet (E8Matrix R)) = 1 :=
   E8Matrix_unimodular R
 
 open MeasureTheory ZSpan _root_.ZSpan  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
@@ -157,7 +156,7 @@ open MeasureTheory ZSpan _root_.ZSpan  -- PORT: also opens the root namespace (i
 open _root_.ZSpan in  -- PORT: the body sees Mathlib's namespace, as it did outside `SPPort`
 lemma ZSpan.volume_fundamentalDomain' {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Basis ι ℝ (ι → ℝ)) :
-    volume (fundamentalDomain b) = ENNReal.ofReal |(Matrix.of b).myDet| :=
+    volume (fundamentalDomain b) = ENNReal.ofReal |(Matrix.myDet (Matrix.of b))| :=
   volume_fundamentalDomain b
 
 lemma E8Basis_volume : volume (fundamentalDomain (E8Basis ℝ)) = 1 := by  -- PORT: dropped `public`
@@ -211,3 +210,7 @@ theorem E8Packing_density : E8Packing.density = ENNReal.ofReal π ^ 4 / 384 := b
 end Packing
 
 end SPPort  -- PORT: see the namespace line
+
+namespace ZSpan  -- PORT: aliases for dot notation on the port's extensions of `ZSpan`
+export SPPort.ZSpan (volume_fundamentalDomain')
+end ZSpan

@@ -54,7 +54,6 @@ open MagicFunction.b.RealIntegrals
 open MagicFunction.b.PsiBounds
 open Matrix ModularGroup _root_.Matrix _root_.ModularGroup  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 
 def μ : Measure ℝ := SpherePacking.Integration.μIoo01
 

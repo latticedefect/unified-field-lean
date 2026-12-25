@@ -25,10 +25,8 @@ for Eisenstein series.
 open scoped ModularForm MatrixGroups Manifold Topology BigOperators _root_.ModularForm  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
 open _root_.UpperHalfPlane hiding I  -- PORT: was `open UpperHalfPlane hiding I`; Mathlib's `UpperHalfPlane` is `_root_.UpperHalfPlane` inside `SPPort`
-open UpperHalfPlane  -- PORT: and the port's own `UpperHalfPlane`
 open Real Complex CongruenceSubgroup SlashAction SlashInvariantForm ContinuousMap _root_.Complex  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 open _root_.ModularForm hiding E₄ E₆  -- PORT: was `open ModularForm hiding E₄ E₆`; Mathlib's `ModularForm` is `_root_.ModularForm` inside `SPPort`
-open ModularForm  -- PORT: and the port's own `ModularForm`
 open ModularFormClass
 open Metric Filter Function _root_.Filter _root_.Function  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
@@ -471,7 +469,7 @@ lemma D_slash (k : ℤ) (F : ℍ → ℂ) (hF : MDiff F) (γ : SL(2, ℤ)) :  --
     rw [hcomp_eq, (hdiff_F_comp.hasDerivAt.comp (z : ℂ) hdiff_mobius.hasDerivAt).deriv]
   -- Substitute the micro-lemmas
   have hderiv_mob := deriv_moebius γ z
-  have hderiv_zpow := _root_.deriv_denom_zpow γ k z
+  have hderiv_zpow := _root_.SPPort.deriv_denom_zpow γ k z  -- PORT: was `_root_.deriv_denom_zpow`; the file's own lemma is `SPPort.deriv_denom_zpow` now
   rw [hchain, hderiv_mob, hderiv_zpow]
   have hmob_eq : ↑(γ • z) = num γ z / denom γ z :=
     UpperHalfPlane.coe_smul_of_det_pos hdet_pos z
@@ -680,6 +678,7 @@ theorem D_Delta_eq_E₂_mul_Delta : D Δ = E₂ * Δ := by  -- PORT: dropped `pu
             simp [logDeriv_pow]
       _ = (24 : ℂ) * logDeriv ηMI (z : ℂ) := by
             simp [logDeriv, div_eq_mul_inv, mul_assoc, mul_comm]
+            ring  -- PORT: added; our `simp` stops at `a * (24 * b) = 24 * (a * b)` here
       _ = (2 * π * I) * E₂ z := by
             rw [eta_logDeriv z]
             ring

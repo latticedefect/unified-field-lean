@@ -31,8 +31,7 @@ This file proves that the complex integrands used in the definition of the auxil
 
 open scoped Function Manifold _root_.Function  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
-open MagicFunction.Parametrisations MagicFunction.a.RealIntegrals MagicFunction.a.RadialFunctions
-  MagicFunction.a.ComplexIntegrands MagicFunction.a.RealIntegrands
+open MagicFunction.Parametrisations MagicFunction.a.RealIntegrals MagicFunction.a.RadialFunctions MagicFunction.a.ComplexIntegrands MagicFunction.a.RealIntegrands
 
 open Complex Real Set Filter intervalIntegral ContDiff UpperHalfPlane _root_.Complex _root_.Set _root_.Filter _root_.UpperHalfPlane  -- PORT: also opens the root namespace (inside `SPPort` a bare name opens only `SPPort.<name>`)
 
@@ -226,3 +225,7 @@ theorem Φ₆'_contDiffOn : ContDiffOn ℝ ∞ (Φ₆' r) ℍ₀ :=  -- PORT: dr
 end MagicFunction.a.ComplexIntegrands.ContDiffOn_Real
 
 end SPPort  -- PORT: see the namespace line
+
+namespace UpperHalfPlane  -- PORT: aliases for dot notation on the port's extensions of `UpperHalfPlane`
+export SPPort.UpperHalfPlane (range_upperHalfPlane_coe zero_not_mem_upperHalfPlaneSet)
+end UpperHalfPlane
