@@ -11,6 +11,7 @@ import Vendor.Whole.Dec23.QueensKerr.CellRotations
 import Vendor.Whole.Dec24.GravityLaw.Kasner
 import Vendor.Whole.Dec24.GravityLaw.BianchiTwo.Taub
 import Vendor.Whole.Dec24.D16Rung.Rank18
+import Vendor.Whole.Dec24.PlaneJoins.HalfSpacePlane
 
 /-!
 # "Rapidity Gravity" against the record: the cell that boosts, the frozen Friedmann equation, the bound `32/27`
@@ -106,10 +107,22 @@ the Lorentz boost `boostU p`, and a shear, and `boost_rapidity` gives that boost
 length `ℓ` at normal curvature `k` is that boost exactly when `k ℓ = log p`. `rapidity_sq`, `glue_velocity`: the velocity is then
 `(p² − 1)/(p² + 1)`, the sine of the Wick angle of the rung `p²`. **`glue_friedmann`**: with cells of size `√Δ` glued at `p`,
 that is `√Δ k = log p`, the frozen Friedmann constraint gives `ρ/ρ* = ((p² − 1)/(p² + 1))²` and the factor
-`(4p²/(p² + 1)²)²`; `glue_density_two_three`: `9/25` at `p = 2` and `16/25` at `p = 3`. What this derives and what it does not:
-that neighbouring lattices differ by a Lorentz boost of a definite rapidity is a theorem; that the plane of that boost is the
-plane of the normal and the tangent of a spatial slice, so that `log p` is `k√Δ` for the extrinsic curvature `k`, is the
-hypothesis `k ℓ = log p` of these statements and is not derived.
+`(4p²/(p² + 1)²)²`; `glue_density_two_three`: `9/25` at `p = 2` and `16/25` at `p = 3`. In these the relation `k ℓ = log p` is a hypothesis; 12 derives it.
+
+**12. The rule derived on the plane of the step.** The plane `U` of the step, over `ℝ` (`RH.PlaneJoins.RealPlane`), is a flat
+Lorentzian plane, and its slices of constant curvature are the hyperbolas `⟨X, X⟩ = −1/k²`. `slicePt k s` is the point at the
+proper length `s` on the slice of normal curvature `k`, `sliceTan`, `sliceNor` its unit tangent and normal (`slice_norm`,
+`sliceTan_norm`, `sliceNor_norm`, `sliceNor_tan`, `slicePt_deriv`). `sliceNor_deriv`, `sliceTan_deriv`: `n′ = k e`, `e′ = k n`,
+the two equations of the note's Lemma 1, so the slice has normal curvature `k`. **`glue_slides`**: the boost of the step at `p`
+slides every point of that slice along it by the proper length `log p / k`. `glue_normals`: the unit normals at the two ends
+differ by the boost of rapidity `log p`. **`glue_rule`**: so on every slice the step moves a proper length `ℓ` with
+`k ℓ = log p`, and the rapidity between the normals at its two ends is `k ℓ`, the curvature times the length, with no
+hypothesis. **`glue_rule_cell`**: the step moves a point by exactly one cell of size `√Δ` if and only if `k √Δ = log p`.
+`glue_surface_gravity`: the velocity `tanh (log p)` across the glue is the surface gravity of the step's hole times its
+diameter (`ErgoHecke.kappa_eq_tanh` at the rung `p²`, the photon's hole of `RH.PlaneJoins.boost_photon`). This is the setting
+of the note's Lemma 1 and of its Milne example: flat, one plane. The two shears of the step are translations of the half
+space (`RH.PlaneJoins.RealPlane.shE_hs`) and carry no rapidity. Not derived: that the constraint is built from the velocity
+(the `tanh` of (G)).
 
 What is not here. (G) is a postulate, and nothing here derives it. Taken from the note and not derived: `{k, V} = 4πG`, that the
 rates are minus `8πG` times the derivatives of (8), the reduced field equations (12), (13) of the hole, that the collapse reaches
@@ -156,6 +169,7 @@ open RH.BoostRotation (rapidity tanh_rapidity kappa_eq_sech_sq tanh_rapidity_two
 open RH.BilliardBound (kasner)
 open RH.GravityLaw.Kasner (kasner_apply_zero kasner_apply_one kasner_apply_two tendsto_kasner_atTop)
 open scoped BigOperators Topology Matrix
+open RH.PlaneJoins.RealPlane (formR bo)
 
 /-! ## 1. The cell -/
 
@@ -963,5 +977,181 @@ theorem glue_friedmann {G Δ ρ p k : ℝ} (hG : 0 < G) (hΔ : 0 < Δ) (hp : 0 <
 theorem glue_density_two_three :
     (((2 : ℝ) ^ 2 - 1) / (2 ^ 2 + 1)) ^ 2 = 9 / 25 ∧ (((3 : ℝ) ^ 2 - 1) / (3 ^ 2 + 1)) ^ 2 = 16 / 25 := by
   constructor <;> norm_num
+
+/-! ## 12. The rule derived on the plane of the step -/
+
+section Slice
+variable {V : Type*} [AddCommGroup V] [Module ℝ V] (B : LinearMap.BilinForm ℝ V)
+
+/-- The point at the proper length `s` on the slice of normal curvature `k` in the plane of the step: the hyperbola `⟨X, X⟩ = −1/k²` of
+`RH.PlaneJoins.RealPlane.formR`, in the null coordinates `(a, b)` of the plane. -/
+def slicePt (k s : ℝ) : V × ℝ × ℝ := (0, -(exp (-(k * s)) / (√2 * k)), exp (k * s) / (√2 * k))
+/-- Its unit tangent. -/
+def sliceTan (k s : ℝ) : V × ℝ × ℝ := (0, exp (-(k * s)) / √2, exp (k * s) / √2)
+/-- Its unit normal, `k` times the point. -/
+def sliceNor (k s : ℝ) : V × ℝ × ℝ := (0, -(exp (-(k * s)) / √2), exp (k * s) / √2)
+
+private theorem sqrt_two_mul_self : (√2 : ℝ) * √2 = 2 := mul_self_sqrt (by norm_num)
+private theorem exp_neg_mul_exp (x : ℝ) : exp (-x) * exp x = 1 := by rw [← exp_add]; simp
+
+/-- The slice: every point has `⟨X, X⟩ = −(1/k)²`. -/
+theorem slice_norm {k : ℝ} (hk : 0 < k) (s : ℝ) : formR B (slicePt k s) (slicePt k s) = -(1 / k) ^ 2 := by
+  have h2 := sqrt_two_mul_self
+  have he := exp_neg_mul_exp (k * s)
+  have hr : (√2 : ℝ) ≠ 0 := by positivity
+  simp only [formR, slicePt, map_zero]
+  field_simp
+  nlinarith [h2, he]
+
+/-- The tangent is a unit space-like vector: `s` is the proper length. -/
+theorem sliceTan_norm (k s : ℝ) : formR B (sliceTan k s) (sliceTan k s) = 1 := by
+  have h2 := sqrt_two_mul_self
+  have he := exp_neg_mul_exp (k * s)
+  have hr : (√2 : ℝ) ≠ 0 := by positivity
+  simp only [formR, sliceTan, map_zero]
+  field_simp
+  nlinarith [h2, he]
+
+/-- The normal is a unit time-like vector. -/
+theorem sliceNor_norm (k s : ℝ) : formR B (sliceNor k s) (sliceNor k s) = -1 := by
+  have h2 := sqrt_two_mul_self
+  have he := exp_neg_mul_exp (k * s)
+  have hr : (√2 : ℝ) ≠ 0 := by positivity
+  simp only [formR, sliceNor, map_zero]
+  field_simp
+  nlinarith [h2, he]
+
+/-- The normal is orthogonal to the tangent. -/
+theorem sliceNor_tan (k s : ℝ) : formR B (sliceNor k s) (sliceTan k s) = 0 := by
+  simp only [formR, sliceNor, sliceTan, map_zero]
+  ring
+
+/-- The normal is the position vector over the radius `1/k`. -/
+theorem sliceNor_eq {k : ℝ} (hk : 0 < k) (s : ℝ) : (sliceNor k s : V × ℝ × ℝ) = k • slicePt k s := by
+  have hr : (√2 : ℝ) ≠ 0 := by positivity
+  refine Prod.ext ?_ (Prod.ext ?_ ?_)
+  · simp [sliceNor, slicePt]
+  · simp only [sliceNor, slicePt, Prod.smul_snd, Prod.smul_fst, smul_eq_mul]; field_simp
+  · simp only [sliceNor, slicePt, Prod.smul_snd, smul_eq_mul]; field_simp
+
+omit [Module ℝ V] in
+/-- The tangent is the derivative of the point in `s`. -/
+theorem slicePt_deriv {k : ℝ} (hk : 0 < k) (s : ℝ) :
+    HasDerivAt (fun s => (slicePt k s : V × ℝ × ℝ).2.1) (sliceTan k s : V × ℝ × ℝ).2.1 s ∧
+      HasDerivAt (fun s => (slicePt k s : V × ℝ × ℝ).2.2) (sliceTan k s : V × ℝ × ℝ).2.2 s := by
+  have hr : (√2 : ℝ) ≠ 0 := by positivity
+  have hl : HasDerivAt (fun s : ℝ => k * s) k s := by simpa using (hasDerivAt_id s).const_mul k
+  have hn : HasDerivAt (fun s : ℝ => -(k * s)) (-k) s := hl.neg
+  refine ⟨?_, ?_⟩
+  · have h := ((hn.exp).div_const (√2 * k)).neg
+    simp only [slicePt, sliceTan]
+    exact h.congr_deriv (by field_simp)
+  · have h := (hl.exp).div_const (√2 * k)
+    simp only [slicePt, sliceTan]
+    exact h.congr_deriv (by field_simp)
+
+omit [Module ℝ V] in
+/-- **The slice has normal curvature `k`**: `n′ = k e`, the first equation of the note's Lemma 1. -/
+theorem sliceNor_deriv (k s : ℝ) :
+    HasDerivAt (fun s => (sliceNor k s : V × ℝ × ℝ).2.1) (k * (sliceTan k s : V × ℝ × ℝ).2.1) s ∧
+      HasDerivAt (fun s => (sliceNor k s : V × ℝ × ℝ).2.2) (k * (sliceTan k s : V × ℝ × ℝ).2.2) s := by
+  have hl : HasDerivAt (fun s : ℝ => k * s) k s := by simpa using (hasDerivAt_id s).const_mul k
+  have hn : HasDerivAt (fun s : ℝ => -(k * s)) (-k) s := hl.neg
+  refine ⟨?_, ?_⟩
+  · have h := ((hn.exp).div_const √2).neg
+    simp only [sliceNor, sliceTan]
+    exact h.congr_deriv (by ring)
+  · have h := (hl.exp).div_const √2
+    simp only [sliceNor, sliceTan]
+    exact h.congr_deriv (by ring)
+
+omit [Module ℝ V] in
+/-- `e′ = k n`, the second equation of Lemma 1. -/
+theorem sliceTan_deriv (k s : ℝ) :
+    HasDerivAt (fun s => (sliceTan k s : V × ℝ × ℝ).2.1) (k * (sliceNor k s : V × ℝ × ℝ).2.1) s ∧
+      HasDerivAt (fun s => (sliceTan k s : V × ℝ × ℝ).2.2) (k * (sliceNor k s : V × ℝ × ℝ).2.2) s := by
+  have hl : HasDerivAt (fun s : ℝ => k * s) k s := by simpa using (hasDerivAt_id s).const_mul k
+  have hn : HasDerivAt (fun s : ℝ => -(k * s)) (-k) s := hl.neg
+  refine ⟨?_, ?_⟩
+  · have h := (hn.exp).div_const √2
+    simp only [sliceNor, sliceTan]
+    exact h.congr_deriv (by ring)
+  · have h := (hl.exp).div_const √2
+    simp only [sliceNor, sliceTan]
+    exact h.congr_deriv (by ring)
+
+omit [Module ℝ V] in
+/-- **The boost of a neighbour step at `p` slides every point of the slice of curvature `k` along the slice by the proper length
+`log p / k`.** `bo p` is the boost `RH.D16Rung.boostU p` of the step over `ℝ` (`RH.PlaneJoins.nbrIso_real`). -/
+theorem glue_slides {k p : ℝ} (hk : 0 < k) (hp : 0 < p) (s : ℝ) :
+    bo p (slicePt k s : V × ℝ × ℝ) = slicePt k (s + log p / k) := by
+  have hr : (√2 : ℝ) ≠ 0 := by positivity
+  have e1 : k * (s + log p / k) = k * s + log p := by field_simp
+  have e2 : exp (k * s + log p) = exp (k * s) * p := by rw [exp_add, exp_log hp]
+  have e3 : exp (-(k * s + log p)) = exp (-(k * s)) / p := by
+    rw [neg_add, exp_add, exp_neg (log p), exp_log hp, div_eq_mul_inv]
+  refine Prod.ext rfl (Prod.ext ?_ ?_)
+  · show -(exp (-(k * s)) / (√2 * k)) / p = -(exp (-(k * (s + log p / k))) / (√2 * k))
+    rw [e1, e3]; field_simp
+  · show p * (exp (k * s) / (√2 * k)) = exp (k * (s + log p / k)) / (√2 * k)
+    rw [e1, e2]; field_simp
+
+/-- The unit normals at the two ends of the step pair to `−cosh (log p)`: they differ by a boost of rapidity `log p`
+(`RH.PlaneJoins.RealPlane.boost_dist` at the base point). -/
+theorem glue_normals {p : ℝ} (hp : 0 < p) (k s : ℝ) :
+    formR B (sliceNor k s) (bo p (sliceNor k s)) = -cosh (log p) := by
+  have h2 := sqrt_two_mul_self
+  have he := exp_neg_mul_exp (k * s)
+  have hr : (√2 : ℝ) ≠ 0 := by positivity
+  rw [cosh_log hp]
+  simp only [formR, sliceNor, bo, map_zero]
+  field_simp
+  nlinarith [h2, he]
+
+omit [Module ℝ V] in
+/-- Different proper lengths are different points. -/
+theorem slicePt_injective {k : ℝ} (hk : 0 < k) {s t : ℝ} (h : (slicePt k s : V × ℝ × ℝ) = slicePt k t) : s = t := by
+  have hr : (√2 : ℝ) ≠ 0 := by positivity
+  have h3 : exp (k * s) / (√2 * k) = exp (k * t) / (√2 * k) := congrArg (fun X : V × ℝ × ℝ => X.2.2) h
+  have h4 : exp (k * s) = exp (k * t) := by
+    have hd : (√2 * k) ≠ 0 := by positivity
+    field_simp at h3
+    linarith
+  have h5 := exp_injective h4
+  exact mul_left_cancel₀ hk.ne' h5
+
+/-- **The author's rule, derived on the plane of the step.** On the slice of normal curvature `k` the step at `p` moves each point a
+proper length `ℓ` along the slice with `k ℓ = log p`, and the unit normals at the two ends differ by the boost of rapidity `k ℓ`:
+the rapidity between the two ends is the curvature times the length. No hypothesis beyond `k > 0`, `p > 0`. -/
+theorem glue_rule {k p : ℝ} (hk : 0 < k) (hp : 0 < p) (s : ℝ) :
+    ∃ l : ℝ, bo p (slicePt k s : V × ℝ × ℝ) = slicePt k (s + l) ∧ k * l = log p ∧
+      formR B (sliceNor k s) (bo p (sliceNor k s)) = -cosh (k * l) := by
+  refine ⟨log p / k, glue_slides hk hp s, by field_simp, ?_⟩
+  rw [glue_normals B hp, show k * (log p / k) = log p by field_simp]
+
+omit [Module ℝ V] in
+/-- **With cells of size `√Δ`**: the step at `p` moves a point of the slice of curvature `k` by exactly one cell if and only if
+`k √Δ = log p`. -/
+theorem glue_rule_cell {Δ k p : ℝ} (hk : 0 < k) (hp : 0 < p) (s : ℝ) :
+    bo p (slicePt k s : V × ℝ × ℝ) = slicePt k (s + √Δ) ↔ k * √Δ = log p := by
+  rw [glue_slides hk hp s]
+  constructor
+  · intro h
+    have h1 := slicePt_injective hk h
+    have h2 : log p / k = √Δ := by linarith
+    rw [← h2]; field_simp
+  · intro h
+    have h2 : log p / k = √Δ := by rw [← h]; field_simp
+    rw [h2]
+
+end Slice
+
+/-- The velocity across the glue at `p` is the surface gravity of the step's hole, the photon's hole of the rung `p²`, times its
+diameter. -/
+theorem glue_surface_gravity {p : ℝ} (hp : 0 < p) :
+    tanh (log p) = 2 * ErgoHecke.rPlus (p ^ 2) * ErgoHecke.kappa (p ^ 2) (ErgoHecke.rPlus (p ^ 2)) := by
+  have hq : (0 : ℝ) < p ^ 2 := by positivity
+  rw [← rapidity_sq p]
+  exact (velocity_ergoHecke hq).1
 
 end RH.RapidityFreeze

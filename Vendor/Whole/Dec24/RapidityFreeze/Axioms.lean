@@ -91,3 +91,17 @@ import Vendor.Whole.Dec24.RapidityFreeze.RapidityFreeze
 #print axioms RH.RapidityFreeze.glue_velocity
 #print axioms RH.RapidityFreeze.glue_friedmann
 #print axioms RH.RapidityFreeze.glue_density_two_three
+#print axioms RH.RapidityFreeze.slice_norm
+#print axioms RH.RapidityFreeze.sliceTan_norm
+#print axioms RH.RapidityFreeze.sliceNor_norm
+#print axioms RH.RapidityFreeze.sliceNor_tan
+#print axioms RH.RapidityFreeze.sliceNor_eq
+#print axioms RH.RapidityFreeze.slicePt_deriv
+#print axioms RH.RapidityFreeze.sliceNor_deriv
+#print axioms RH.RapidityFreeze.sliceTan_deriv
+#print axioms RH.RapidityFreeze.glue_slides
+#print axioms RH.RapidityFreeze.glue_normals
+#print axioms RH.RapidityFreeze.slicePt_injective
+#print axioms RH.RapidityFreeze.glue_rule
+#print axioms RH.RapidityFreeze.glue_rule_cell
+#print axioms RH.RapidityFreeze.glue_surface_gravity
