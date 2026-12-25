@@ -179,7 +179,10 @@ All in Lean, standard axioms.
     singular lines in `L/2L`, and `D16⁺` is a 2-neighbour of `E8 ⊕ E8`; so the walk of the lattices' own counts has a positive
     gap and unique vacuum at every prime (`massGap_lattices_every_prime`). The first row at 2 is exact from the lattice:
     `14670` lines give `E8 ⊕ E8`, `18225` give `D16⁺` (`RH.D16Rung.count2_certH`), so `τ(2) = −24` from a count of lattices
-    (`tau_two_of_lattice`). Open: the second row at 2, reciprocity, class `1` = `D16⁺` (Witt, cited), and `CountCL` at odd `p`.
+    (`tau_two_of_lattice`). The second row is exact too: `12870` lines of `D16⁺/2` give `E8 ⊕ E8`, `20025` give `D16⁺`
+    (`RH.D16Rung.count2_certD`), so the whole measured table is the lattices' own (`latNbr_two`) and `rank16 genusNbr` carries
+    the lattices' counts at every prime (`rank16_nbr_eq_latNbr`). Open: reciprocity at odd `p`, class `1` = `D16⁺` (Witt,
+    cited), and `CountCL` at odd `p`.
 - Other open nodes: `Ogg`, `OggCurves`, `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
   `ClassSetHeckeLaws`. Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
@@ -466,3 +469,9 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   equal to the measured `nbr16Two 0`. Root reflections keep a line's class (`class2_Tr`); a norm-4 vector in the class makes the
   2-neighbour the reflected lattice (`nbr2_eq_refl4`); the `135²` lines with both halves singular are one orbit, that of the
   `D16⁺` line (`not_class2_of_S8`). `CountCL` at 2 and `τ(2) = −24` from the count (`countCL_two_lattice`, `tau_two_of_lattice`).
+- PROVED (`RH.D16Rung.TwoTableD`, 67 theorems): the second row of the 2-neighbour table from `D16⁺` itself, `(12870, 20025)`,
+  equal to the measured `nbr16Two 1`. In the frame basis `2f₀, s, f₀ + f₂, …, f₀ + f₁₅` the roots `fᵢ − fⱼ` swap tail
+  coordinates of `L/2L` (`Tr_swap`), so a line's class depends only on `(c₀, c₁, tail weight)` (`class2_congr`); 24 of the 28
+  singular types hold a vector of half-norm 4 (`rep4_ok`) and give `D16⁺`; the types `(a, 0, 7)`, `(a, 0, 8)` are one
+  reflection orbit with a line whose 2-neighbour is Construction A of Hamming ⊕ Hamming (`nbr2_vH`). So `latNbr 2 = nbr16Two`
+  (`latNbr_two`) and `(rank16 genusNbr).nbr p = latNbr p` at every `p` (`rank16_nbr_eq_latNbr`).

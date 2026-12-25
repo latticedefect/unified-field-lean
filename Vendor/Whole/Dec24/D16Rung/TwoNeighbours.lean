@@ -26,7 +26,8 @@ odd p"): the model `RH.GluedGenus.rank16` takes its table at `p = 2` from a meas
   at every odd prime (`RH.D16Rung.genusNbr`), the rank-16 walk has the constants as its only vacuum and a positive gap at
   every prime, with no hypothesis.
 
-Not here: the exact table at 2 (`14670, 18225, 12870, 20025` measured), which needs the class of every line; reciprocity.
+The exact table at 2, `14670, 18225, 12870, 20025`, is `RH.D16Rung.TwoTable` (first row) and `RH.D16Rung.TwoTableD`
+(second row, in the frame basis `certD` of `D16⁺`: rows `2f₀, s, f₀ + f₂, …, f₀ + f₁₅`). Not here: reciprocity.
 -/
 
 set_option autoImplicit false
