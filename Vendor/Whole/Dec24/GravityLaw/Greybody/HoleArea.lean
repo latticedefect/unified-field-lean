@@ -73,8 +73,8 @@ theorem hole_area_change (ha : 0 ≤ a) (h : a < M) (hom : om ≠ 0) (hs : IsHol
   rw [e, hΓ]
   ring
 
-/-- **The area of the hole does not decrease under a scattered wave**, on the superradiant band and off it. For `0 ≤ a < M`,
-`ω ≠ 0` and a scattering solution. -/
+/-- **The area of the hole does not decrease under a scattered wave**, on the superradiant band and off it: the derivative of the
+area along `absorbed` is `≥ 0`. For `0 ≤ a < M`, `ω ≠ 0` and a scattering solution. -/
 theorem hole_area_grows (ha : 0 ≤ a) (h : a < M) (hom : om ≠ 0) (hs : IsHoleScattering M a om m lam R T u u') :
     0 ≤ fderiv ℝ (fun y : ℝ × ℝ => area y.1 (spin y)) (M, angMom M a) (absorbed om m R) := by
   have hk : 0 < kp M a / (8 * π) := div_pos (kp_pos ha h) (by positivity)
@@ -96,15 +96,16 @@ theorem hole_area_increases (ha : 0 ≤ a) (h : a < M) (hom : om ≠ 0) (hq : om
   rw [← e] at h0
   exact pos_of_mul_pos_right h0 hk.le
 
-/-- **At the threshold `ω = mΩ₊` the hole is unchanged**: it takes nothing, since `|R| = 1`. -/
+/-- **At the threshold `ω = mΩ₊` the hole is unchanged**: for a scattering solution there (none is constructed), `absorbed` is zero,
+since `|R| = 1`. -/
 theorem hole_area_fixed (hom : om ≠ 0) (hq : om = m * omp M a) (hs : IsHoleScattering M a om m lam R T u u') :
     absorbed om m R = 0 := by
   have h1 := hole_mirror hom hq hs
   simp [absorbed, h1]
 
-/-- **Superradiant scattering is a Penrose step.** For `0 < a < M` and `0 < ω < mΩ₊`, a scattering solution takes mass from the hole
-(`1 − |R|² < 0`), takes angular momentum from it, and the energy that comes out is at most `Ω₊` times the angular momentum that
-comes out. -/
+/-- **Superradiant scattering is a Penrose step.** For `0 < a < M` and `0 < ω < mΩ₊`, for a scattering solution, the two components
+of `absorbed` are negative (the hole gives mass, `1 − |R|² < 0`, and angular momentum), and the energy that comes out is at most
+`Ω₊` times the angular momentum that comes out. -/
 theorem superradiance_is_penrose_step (ha : 0 < a) (h : a < M) (hom : 0 < om) (hband : om < m * omp M a)
     (hs : IsHoleScattering M a om m lam R T u u') :
     1 - ‖R‖ ^ 2 < 0 ∧ m / om * (1 - ‖R‖ ^ 2) < 0 ∧

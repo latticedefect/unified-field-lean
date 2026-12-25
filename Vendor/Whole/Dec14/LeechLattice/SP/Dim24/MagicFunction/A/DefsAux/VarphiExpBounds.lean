@@ -109,10 +109,10 @@ lemma exists_bound_norm_varphi_resToImagAxis_exp_Ici_one :  -- PORT: dropped `pu
     have :
         ‖varphi.resToImagAxis t‖ ≤ Cmid * Real.exp (-(2 * Real.pi) * t) := by
       -- Divide by `exp(2π t)` and rewrite as multiplication by `exp(-2π t)`.
-      have hdiv := (le_div_iff₀ hpos).2 (by
-        simpa [div_eq_mul_inv, mul_assoc, mul_left_comm, mul_comm] using hCmid')
+      have hdiv : ‖varphi.resToImagAxis t‖ ≤ Cmid / Real.exp (2 * Real.pi * t) :=  -- PORT: the type is given and
+        (le_div_iff₀ hpos).2 hCmid'  -- PORT: `hCmid'` is used as it is (was `(by simpa [...] using hCmid')`, whose goal had metavariables)
       -- `1 / exp(2π t) = exp(-2π t)`.
-      simpa [Real.exp_neg, one_div] using hdiv
+      simpa [Real.exp_neg, one_div, div_eq_mul_inv] using hdiv  -- PORT: `div_eq_mul_inv` added, for the typed `hdiv` above
     have hCmid_le : Cmid ≤ max C Cmid := le_max_right _ _
     exact this.trans (by
       have hnonneg : 0 ≤ Real.exp (-(2 * Real.pi) * t) := (Real.exp_pos _).le

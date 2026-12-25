@@ -174,7 +174,7 @@ lemma Delta_sq_it_eq_qseries (t : ℝ) (ht0 : 0 < t) (ht : 1 ≤ t) :  -- PORT: 
         qseries (fun n : ℕ => (conv coeffDelta coeffDelta n : ℂ)) (it t ht0) := by
     simpa [coeffDeltaSq] using
       (qseries_mul_cast (z := it t ht0) (a := coeffDelta) (b := coeffDelta) hsΔ hsΔ)
-  simpa [pow_two, hΔ] using hmul
+  simpa [pow_two, hΔ] using! hmul  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma phi2_core_it_eq_qseries (t : ℝ) (ht0 : 0 < t) (ht : 1 ≤ t) :
     ((-49 : ℂ) * (E₄ (it t ht0)) ^ (3 : ℕ) + (25 : ℂ) * (E₆ (it t ht0)) ^ (2 : ℕ)) =

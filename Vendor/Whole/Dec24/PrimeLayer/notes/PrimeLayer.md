@@ -1,14 +1,14 @@
 # PrimeLayer: notes
 
 Files: `PrimeLayer.lean`, `TwoClocks.lean`, `DecayCone.lean`, `WaveClocks.lean`, `DeepLayers.lean`, `LayerLadder.lean`, `WaveSeam.lean`,
-`SeamSign.lean`, `Axioms/{PrimeLayer, TwoClocks, DecayCone, WaveClocks, DeepLayers, LayerLadder, WaveSeam, SeamSign}.lean`.
-Namespace `RH.PrimeLayer`. 198 theorems, every one on `[propext, Classical.choice, Quot.sound]`, no `sorry`, written by hand on 2026-12-24.
+`SeamSign.lean`, `SeamAsymp.lean`, `Axioms/{PrimeLayer, TwoClocks, DecayCone, WaveClocks, DeepLayers, LayerLadder, WaveSeam, SeamSign,
+SeamAsymp}.lean`. Namespace `RH.PrimeLayer`. 225 theorems, every one on `[propext, Classical.choice, Quot.sound]`, no `sorry`, written by hand on 2026-12-24.
 
 Tom, 2026-12-24: "if tis a phi box and the layers are kumanto drilling then yes", "my shit is primes blackhokles, geometric tesnors and
 codes", "Prove the two log p clocks are one, building on CoverClock without editing it", "mayb ethe decay", "or the light cone stuff",
 "with a zero's boost (Re ρ − ½) log x", "go for it all fo it shoot for the star", "don't we have hartnofl balckholes end of time or
 turok", "keep chasing the zeros at sigma below 1", "its going to depend on the dimension the frobius is it breathing", "and the layers
-create holomophoric", "and you go up and glue up the ladder", "now do the wave's mirror and its seam".
+create holomophoric", "and you go up and glue up the ladder", "now do the wave's mirror and its seam", "now prove the matching lower bound at the seam".
 
 ## In plain words
 
@@ -98,6 +98,16 @@ the square root of the inner horizon over the outer, `1/√p` (`shrink`).
      Rankin–Selberg series of the wave has a simple pole at `1` (in the tree), so `Σ c_p² p^{−σ}` grows like one `log 1/(σ − 1)`, while
      `2 Σ p^{−σ}` grows like two.
 
+13. **Both sides at the seam.** The upper bound of 12 has its matching lower bound, so the sizes are known up to a constant.
+   * **The wave's second layer is `log(σ − 1)` plus a bounded amount** as `σ → 1⁺`. Each Rankin–Selberg Euler factor is between
+     `exp(c² x − 2x²)` and `exp(c² x + 26x²)`, and the wave's coefficients are real, so the series is the product itself.
+   * **The mean of `cos 2θ_p` over the primes is `−½`**, weighted by `p^{−σ}` as `σ → 1⁺`: `Σ_p (c_p² − 2) p^{−σ} / Σ_p p^{−σ} → −1`, and
+     `c_p² − 2 = 2 cos 2θ_p`. That is the value the Sato–Tate measure gives this one moment. The mean of `c_p² = λ_p²/p` is `1`.
+   * **The wave's deep layers are `½ log(2u − 1)` plus a bounded amount** as `u → ½⁺`, so their factor vanishes at the seam like a square
+     root: it is between two multiples of `√(2u − 1)`.
+   * **The vacuum's deep layers are `−½ log(2σ − 1)` plus a bounded amount**: their factor blows up like the inverse square root.
+   * **The two cancel:** the wave's deep layers plus the vacuum's stay bounded at the seam.
+
 ## The theorems
 
 | File | What it proves |
@@ -109,7 +119,8 @@ the square root of the inner horizon over the outer, `1/√p` (`shrink`).
 | `DeepLayers` | `layer_summable_iff`, `first_layer_iff`, `critical_line_is_second_layer`, `deep_layer_summable`; `deep`, `norm_deep_le`, `deep_summable`, `deepSum`, `deepSum_differentiable`; `deepR`, `deepR_bounds`, `deep_real_iff`; `zeta_layers`, `firstZeta`, `firstZeta_eq`, `firstZeta_differentiable`, `firstZeta_zero_iff`, `firstZeta_ne_zero`; waves: `norm_wave_deep_le`, `wave_deep_summable`, `wave_roots`; capstone `deep_layers` |
 | `LayerLadder` | `circleLayer`, `circle_layer_iff`, `ladder_glue`; `rungLag`, `exp_rungLag`, `exp_rungLag_eulerPoly`, `rungLag_series`, `photon_trace`, `photon_layers`, `photon_cover_count`; `cycL_glue`, `rungLag_glue`, `cycL_breathe`, `prod_photonExps`, `photon_step`, `photon_climb`, `e8_from_d4`, `rank_from_e8`, `photon_mirror`, `photon_centre`; `cycL_layers`, `rungDeep_differentiable`, `cycL_zero_iff_first`; `strip_below`, `strip_above`, `strip_other_ne_zero`, `cycL_strip_zero_iff`, `zeta_mirror`, `live_right`, `live_left`, `seam`, `mirrorDeep_differentiable`; `norm_root_deep_le`, `rank_deep_summable`, `wave_deep_summable_weight`; capstone `layer_ladder` |
 | `WaveSeam` | `ConeRoots`, `cone_roots`; `waveDeep`, `differentiableAt_waveTerm`, `waveDeep_differentiable`, `waveFirst_summable`, `wave_L_layers`, `wave_layers`; `firstWave`, `firstWave_zero_iff`, `firstWave_eq`, `firstWave_differentiable`; `wave_live_right`, `wave_live_left`, `waveMirrorDeep_differentiable`, `wave_centre`; door: `tpow_roots`, `norm_satakeVM_cone`, `satakeVM_sum_split`, `WaveFirstLayerSum`, `wavePrimeSum_of_firstLayer`, `wave_zeros_on_seam_of_firstLayer`; capstone `wave_seam` |
-| `SeamSign` | `exp_le_inv_one_sub`, `rankinFactor`, `rankin_den_pos`, `exp_le_rankin_factor`, `one_le_rankin_factor`, `inv_one_sub_le_exp`, `prod_le_of_hasProd_real`, `hasProd_le_real`; `cpow_prime_real`, `rpow_prime_le_half`, `sq_rpow_prime_le`, `primeSq`, `primeCube`; `vacuum_deep_tendsto_atTop`; `rankin_first_layer_le`, `log_zeta_le`, `tendsto_sub_mul_norm_zeta`; `coneCoeff`, `coneCoeff_sq_le`, `wave_second_layer_tendsto`; `roots_sq`, `norm_log_cubic`, `norm_wave_term_sub`, `waveDeep_re_le`, `waveDeep_tendsto_atBot`, `norm_exp_waveDeep_tendsto`; capstone `seam_sign` |
+| `SeamSign` | `exp_le_inv_one_sub`, `rankinFactor`, `rankin_den_pos`, `exp_le_rankin_factor`, `one_le_rankin_factor`, `inv_one_sub_le_exp`, `prod_le_of_hasProd_real`, `hasProd_le_real`; `cpow_prime_real`, `rpow_prime_le_half`, `sq_rpow_prime_le`, `primeSq`, `primeCube`; `vacuum_deep_tendsto_atTop`; `rankin_first_layer_le`, `log_zeta_le`, `tendsto_sub_mul_norm_zeta`; `coneCoeff`, `coneCoeff_sq_le`, `wave_second_layer_tendsto`; `roots_sq`, `norm_log_cubic`, `norm_wave_term_sub`, `norm_waveDeep_sub_le`, `waveDeep_re_le`, `waveDeep_tendsto_atBot`, `norm_exp_waveDeep_tendsto`; capstone `seam_sign` |
+| `SeamAsymp` | `inv_one_sub_le_exp_four`, `rankin_factor_le_exp`; `zeta_hasProd_real`, `sum_le_log_zeta`, `rankin_hasProd_real`; `log_rankin_le`, `wave_second_layer_two_sided`; `tendsto_div_of_sub_bounded`, `tendsto_log_sub_one`, `tendsto_two_mul_half`; `wave_second_layer_bounded`, `wave_second_layer_ratio`, `prime_first_layer_bounded`, `prime_first_layer_ratio`, `mean_cos_two_theta`, `mean_coeff_sq`; `waveDeep_re_ge`, `waveDeep_bounded`, `waveDeep_ratio`, `norm_exp_waveDeep_sqrt`, `deepR_sub_le`, `vacuum_deep_bounded`, `seam_cancel`; capstone `seam_asymp` |
 
 Built on, used by name: `RH.OpenAIERH.Tensor.{rung_horizons, code_eq_tpow}`, `YangMills.GoldenTree.tree_fold`, `RH.Bootstrap.Kerr.kerr_poisson`,
 `RH.CodeDescent.{units_tower, latDet_eq_one_iff}`, `RH.HeckeAngleLaw.integral_inv_letter`, `RH.InversionPath.{kerrRp_eq_rp, kerrRm_eq_rm}`,
@@ -127,7 +138,8 @@ For the wave's mirror and seam: `RH.BilliardBound.HeckeWave.{fe, lambda_one, eul
 `besselMellin`, `RH.GravityLaw.WaveRamanujan.{zero_iff_reflect, zeros_in_strip, wave_L_inputs}`,
 `RH.WavePrimeDoor.{tpow, satakeVM, WavePrimeSum, zeros_on_line_of_primeSum}`, `RH.BilliardBound.HeckeRec.sq_hasProd_of_summable`,
 Mathlib's `Chebyshev.psi_sub_theta_le`, `Chebyshev.psi_sub_theta_eq_sum_not_prime`, `riemannZeta_residue_one`,
-`Complex.norm_log_sub_logTaylor_le`, `HasProd.norm`, `HasSum.rexp`.
+`Complex.norm_log_sub_logTaylor_le`, `HasProd.norm`, `HasSum.rexp`. For the lower bound: `RH.BilliardBound.HeckeRec.im_eq_zero` (the
+coefficients are real), Mathlib's `Real.abs_log_sub_add_sum_range_le`.
 
 ## Searched first
 
@@ -157,8 +169,9 @@ Rankin–Selberg Euler product (`WaveSymSq.lean`) and pole (`RankinPole.lean`). 
 * The wave theorems take the light cone at every prime as a hypothesis (`RamanujanPetersson` for that wave); they do not prove it.
 * The layers place the seam; they do not prove the zeros are on it. That the live circle's first layer has no zero off the seam is the
   Riemann hypothesis, used from the tree (`RH.zeta_ne_zero_of_half_lt_re`, `RH.ShtukaRH.cycL_zero_strip`), not derived from the layers.
-* The sign at the seam is proved on one side: the wave's second layer is at most `−log 1/(σ − 1)` plus a constant. That it is asymptotic to
-  it (the Sato–Tate mean `−½` of `cos 2θ_p`) is not proved.
+* The mean of `cos 2θ_p` is proved in the weighted sense (`p^{−σ}` as `σ → 1⁺`, the Dirichlet density), not as the natural density of
+  primes up to `x`; and it is the one moment `cos 2θ`, not the Sato–Tate law. `SeamSign` now has 26 theorems: `norm_waveDeep_sub_le` was
+  split out of `waveDeep_re_le` so that both sides use it.
 * Open: `RamanujanPetersson` itself; that the first layer converges past `σ = 1` (the deep RH); for a Big Bang wave, the bound
   `WaveFirstLayerSum` on its first layer's prime sum, which is the Riemann hypothesis for that wave; the flow on the quantum lattice theory
   of `RH.GravityLaw.CoverPlanck`.

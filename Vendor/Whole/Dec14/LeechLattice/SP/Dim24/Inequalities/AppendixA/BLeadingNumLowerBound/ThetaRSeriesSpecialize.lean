@@ -172,7 +172,7 @@ lemma Theta4_it_eq_rseries_theta01CoeffFun (t : ℝ) (ht : 1 ≤ t) :  -- PORT: 
       · subst hk
         have hk0 : (0 : ℝ) ≤ ‖g 0‖ := norm_nonneg _
         have h12 : (1 : ℝ) ≤ 2 := by norm_num
-        simpa [one_mul] using (mul_le_mul_of_nonneg_right h12 hk0)
+        simpa [one_mul] using! (mul_le_mul_of_nonneg_right h12 hk0)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
       · simp [F, hk]
     have hsplit0 : (∑' k : ℕ, F k) = F 0 + ∑' k : ℕ, ite (k = 0) 0 (F k) := by
       simpa using (hsF.tsum_eq_add_tsum_ite 0)

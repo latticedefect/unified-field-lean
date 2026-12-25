@@ -212,11 +212,22 @@ FILES = {
         ],
         repairs=[],
     ),
-    'WilsonDoubling': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'WilsonDoubling': dict(drop=[], extra=[], cuts=[], erw=[277, 344, 412, 511, 557, 700], repairs=[
+        ("    simp [Step.rotate, Step.read, Step.used, YM.Signed.mirror, posDir, Ne.symm hj]\n",
+         "    simp [Step.rotate, Step.read, Step.used, YM.Signed.mirror, posDir, Ne.symm hj]\n"
+         "    rfl -- PORT: at this pin the `simp` leaves `U _ = U _`, as in the branch above.\n"),
+    ]),
     'VortexMerge': dict(drop=[], extra=[], cuts=[], repairs=[]),
-    'VortexChain': dict(drop=[], extra=[], cuts=[], repairs=[]),
-    'KanazawaTheorem2': dict(drop=[], extra=[], cuts=[], repairs=[]),
-    'KanazawaEndgame': dict(drop=[], extra=[], cuts=[], repairs=[]),
+    'VortexChain': dict(drop=[], extra=[], cuts=[], erw=[162, 180, 251], repairs=[]),
+    'KanazawaTheorem2': dict(drop=[], extra=[], cuts=[], erw=[284, 424, 543], repairs=[]),
+    'KanazawaEndgame': dict(drop=[], extra=[], cuts=[], erw=[195, 230, 248], repairs=[
+        ("  | [], x => ⟨0, by simp [YM.Lattice.travel]⟩\n",
+         "  | [], x => ⟨0, by simp [YM.Lattice.travel]; exact (zpow_zero _).symm⟩ -- PORT: at this pin the `simp` leaves "
+         "`1 = z ^ 0`.\n"),
+        ("        ← hcz m (show g.core.El from U (x, i))]\n      simp only [mul_assoc]\n",
+         "        ← hcz m (show g.core.El from U (x, i))]\n      simp only [mul_assoc]\n"
+         "      exact congrArg _ (mul_assoc _ _ _) -- PORT: at this pin the `simp only` leaves one reassociation.\n"),
+    ]),
 }
 
 
@@ -303,11 +314,12 @@ def bring(name):
                 f"dropped" if dropped else '') + (f"; {len(spec['cuts'])} ranges ({ncut} of {n} lines) that need ym_gap's or "
                 f"OpenAI's Yang-Mills library beyond the modules of `Ports/OpenaiYm` are cut, each marked `-- PORT` where it "
                 f"stood" if spec['cuts'] else '') + (f"; {len(spec['repairs'])} lines are repaired for "
-                f"this pin, each marked `-- PORT`" if spec['repairs'] else '') + ("; the two options of ym_gap's lakefile are set after "
+                f"this pin, each marked `-- PORT`" if spec['repairs'] else '') + (f"; {len(spec['erw'])} rewrites are `erw` for `rw` "
+                f"at this pin, each marked `-- PORT`" if spec.get('erw') else '') + ("; the two options of ym_gap's lakefile are set after "
                 f"the imports" if spec.get('lakeopts') else '') + ". Nothing else is changed.")
     os.makedirs(DST, exist_ok=True)
     open(os.path.join(DST, name + '.lean'), 'w').write('\n'.join(head) + '\n' + text)
-    if os.environ.get('BRING_MAP') and not spec['repairs']:
+    if os.environ.get('BRING_MAP'):
         # for the session that is finding the repairs: output line -> source line
         import json
         json.dump([None] * len(head) + srcmap, open(os.environ['BRING_MAP'], 'w'))

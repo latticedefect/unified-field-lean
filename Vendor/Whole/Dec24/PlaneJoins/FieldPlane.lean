@@ -580,7 +580,6 @@ theorem clock_golden_element (v : Fin 8 → ℤ) :
         | linear_combination (-goldenRatio - 1) * hφ
         | linear_combination (-goldenConj - 1) * hψ
         | linear_combination -hφ
-        | linear_combination -hψ
   · rw [readings, Matrix.det_fin_two_of]
     linear_combination goldenRatio_sub_goldenConj
 

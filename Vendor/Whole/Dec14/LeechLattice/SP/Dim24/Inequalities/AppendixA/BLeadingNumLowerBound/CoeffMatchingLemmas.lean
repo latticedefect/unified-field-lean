@@ -308,7 +308,7 @@ lemma coeffQ_E4CubeQ_lt (n : ℕ) (hn : n < BleadingCoeffs.QN) :
       exact hstart.trans (hbase_left.trans hbase_right)
     -- Commute the convolution to match `coeffE4Cube`.
     simpa [coeffE4Cube, coeffE4Sq] using (hpow'.trans (conv_comm coeffE4 (conv coeffE4 coeffE4) n))
-  simpa [coeffE4Cube, coeffE4Sq] using this
+  simpa [coeffE4Cube, coeffE4Sq] using! this  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma coeffQ_E4FourthQ_lt (n : ℕ) (hn : n < BleadingCoeffs.QN) :
     BleadingCoeffs.coeffQ BleadingCoeffs.E4FourthQ n = coeffE4Fourth n := by
@@ -405,7 +405,7 @@ lemma coeffQ_E4FourthQ_lt (n : ℕ) (hn : n < BleadingCoeffs.QN) :
       -- Apply this to `hsymm`.
       exact (hsymm.trans hconvAA)
     -- Conclude.
-    simpa [coeffE4Fourth, coeffE4Sq] using (hmain.trans hconv)
+    simpa [coeffE4Fourth, coeffE4Sq] using! (hmain.trans hconv)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
   exact this
 
 /-- Match `phi2CoreQ` list coefficients with `coeffPhi2Core` for `n < QN`. -/

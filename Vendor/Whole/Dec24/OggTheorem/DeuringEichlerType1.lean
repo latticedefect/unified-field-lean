@@ -164,9 +164,9 @@ theorem localBox_iff_of_ne (hΛ : IsOrder Λ) (y z : (ℍ[ℚ, a, b] ⊗[ℚ] Fi
   rw [coe_unitAt_twoIdele_mul] at h1
   have h3 := RH.FLTLaws.localBox_mul_mem (fun _ hx _ hy => hΛ.mul_mem hx hy) h1 ht
   have h4 := mul_one_tmul_mem_localBox Λ w h3 (two_inv_mem_of_ne hw)
-  convert h4 using 1
-  rw [mul_assoc _ _ (_ * t), Units.mul_inv_cancel_left, ← mul_assoc, ← one_tmul_comm, mul_assoc,
-    mul_two_mul_two_inv]
+  rwa [mul_assoc (((unitAt w z)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ),
+    mul_assoc ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (2 : w.adicCompletion ℚ)), Units.mul_inv_cancel_left, ← one_tmul_comm,
+    ← mul_assoc, mul_two_mul_two_inv] at h4
 
 /-- **Translating a neighbour**: if `L ∈ TwoNbrs y` then `βL ∈ TwoNbrs (β y u)` for `β ∈ B^×` and `u ∈ Λ̂^×`. -/
 theorem diag_mem_twoNbrs (hΛ : IsOrder Λ) (x y : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
@@ -244,30 +244,42 @@ theorem ncard_twoNbrs_le (hp2 : p ≠ 2) (y : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAde
       rw [hG, hGi, ← map_mul, mul_assoc, hZ, hZi, hY, hYi, Units.mul_inv_cancel_left, Units.inv_mul, map_one]
     have hGint : IsIntMat O G := (hφΛ _).1 (inv_mul_mem_localBox_of_le hΛo y z hle w)
     have h2G : IsIntMat O ((2 : F) • Gi) := by
-      have h := inv_mul_mem_localBox_of_le hΛo z (twoIdele * y) h2le w
-      rw [coe_unitAt_twoIdele_mul, ← one_tmul_comm, ← mul_assoc] at h
-      have h' := (hφΛ _).1 h
-      rwa [map_mul, hφc, Matrix.mul_smul, Matrix.mul_one] at h'
+      have h : Zi * (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (2 : F)) * Y) ∈ Submodule.localBox Λ w := by
+        have h0 := inv_mul_mem_localBox_of_le hΛo z (twoIdele * y) h2le w
+        rwa [coe_unitAt_twoIdele_mul] at h0
+      have h' : Zi * Y * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (2 : F)) ∈ Submodule.localBox Λ w := by
+        rwa [mul_assoc, one_tmul_comm]
+      have h'' := (hφΛ _).1 h'
+      rwa [map_mul, hφc, Matrix.mul_smul, Matrix.mul_one] at h''
+    -- away from `2` the inclusions `2J ⊆ L ⊆ J` give `z_w⁻¹ y_w ∈ Λ_w` and `(1/2) y_w⁻¹ z_w ∈ Λ_w`
+    have hoff : ∀ w' : HeightOneSpectrum (𝓞 ℚ), w' ≠ placeTwo →
+        (((unitAt w' z)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w'.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] w'.adicCompletion ℚ) *
+          ((unitAt w' y : (ℍ[ℚ, a, b] ⊗[ℚ] w'.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] w'.adicCompletion ℚ) ∈
+          Submodule.localBox Λ w' := by
+      intro w' hw2
+      have h1 := inv_mul_mem_localBox_of_le hΛo z (twoIdele * y) h2le w'
+      rw [coe_unitAt_twoIdele_mul, ← one_tmul_comm, ← mul_assoc] at h1
+      have h4 := mul_one_tmul_mem_localBox Λ w' h1 (two_inv_mem_of_ne hw2)
+      rwa [mul_two_mul_two_inv] at h4
     have hGin : ¬ IsIntMat O Gi := by
       intro hint
       obtain ⟨w', hw'⟩ := exists_place_of_lt hΛo y z hne hle
-      by_cases hw2 : w' = w
+      by_cases hw2 : w' = placeTwo
       · subst hw2
         exact hw' ((hφΛ _).2 hint)
-      · apply hw'
-        have h1 := inv_mul_mem_localBox_of_le hΛo z (twoIdele * y) h2le w'
-        rw [coe_unitAt_twoIdele_mul, ← one_tmul_comm, ← mul_assoc] at h1
-        have h4 := mul_one_tmul_mem_localBox Λ w' h1 (two_inv_mem_of_ne hw2)
-        rwa [mul_two_mul_two_inv] at h4
+      · exact hw' (hoff w' hw2)
     have hG2 : ¬ IsIntMat O ((2 : F)⁻¹ • G) := by
       intro hint
       obtain ⟨w', hw'⟩ := exists_place_of_lt hΛo z (twoIdele * y) (Ne.symm hne2) h2le
       rw [coe_inv_unitAt_twoIdele_mul, mul_assoc, ← one_tmul_comm, ← mul_assoc] at hw'
-      by_cases hw2 : w' = w
+      by_cases hw2 : w' = placeTwo
       · subst hw2
         apply hw'
         apply (hφΛ _).2
-        rwa [map_mul, hφc, Matrix.mul_smul, Matrix.mul_one]
+        have : φ (Yi * Z * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (2 : F)⁻¹)) = (2 : F)⁻¹ • G := by
+          rw [map_mul, hφc, Matrix.mul_smul, Matrix.mul_one]
+        have hint' : IsIntMat O (φ (Yi * Z * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (2 : F)⁻¹))) := by rw [this]; exact hint
+        exact hint'
       · apply hw'
         exact mul_one_tmul_mem_localBox Λ w' (inv_mul_mem_localBox_of_le hΛo y z hle w') (two_inv_mem_of_ne hw2)
     obtain ⟨c₀, c₁, hc, hcl⟩ := classify_two O h2 hres hdiv G Gi hGG hGG' hGint h2G hGin hG2
@@ -281,20 +293,19 @@ theorem ncard_twoNbrs_le (hp2 : p ≠ 2) (y : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAde
     constructor
     · intro he
       refine ⟨fun w' => localBox_mono' w' hle (he w'), ?_⟩
-      have h := he w
-      rw [mem_localBox_ofFiniteIdele hΛo] at h
+      have h : Zi * (e ⊗ₜ[ℚ] (1 : F)) ∈ Submodule.localBox Λ w :=
+        (mem_localBox_ofFiniteIdele hΛo z w _).1 (he w)
       have h' := (hφΛ _).1 h
       rw [hφe] at h'
       exact ((hcl _).1 h').2
     · rintro ⟨he, hrow⟩ w'
-      by_cases hw2 : w' = w
+      by_cases hw2 : w' = placeTwo
       · subst hw2
-        rw [mem_localBox_ofFiniteIdele hΛo]
-        apply (hφΛ _).2
-        rw [hφe]
-        refine (hcl _).2 ⟨(hφΛ _).1 ?_, hrow⟩
-        rw [← mem_localBox_ofFiniteIdele hΛo]
-        exact he w'
+        have hJ2 : Yi * (e ⊗ₜ[ℚ] (1 : F)) ∈ Submodule.localBox Λ w :=
+          (mem_localBox_ofFiniteIdele hΛo y w _).1 (he w)
+        have hint := (hcl _).2 ⟨(hφΛ _).1 hJ2, hrow⟩
+        rw [← hφe] at hint
+        exact (mem_localBox_ofFiniteIdele hΛo z w _).2 ((hφΛ _).2 hint)
       · exact (localBox_iff_of_ne hΛo y z hle h2le hw2 _).2 (he w')
   have hsub : (SetLike.coe '' TwoNbrs Λ y) ⊆ ({Lat 0 1, Lat 1 0, Lat 1 (-1)} : Set (Set ℍ[ℚ, a, b])) := by
     rintro _ ⟨L, hL, rfl⟩
@@ -309,8 +320,9 @@ theorem ncard_twoNbrs_le (hp2 : p ≠ 2) (y : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAde
     _ ≤ ({Lat 0 1, Lat 1 0, Lat 1 (-1)} : Set (Set ℍ[ℚ, a, b])).ncard := Set.ncard_le_ncard hsub (Set.toFinite _)
     _ ≤ 3 := by
       refine (Set.ncard_insert_le _ _).trans ?_
-      refine Nat.succ_le_succ ((Set.ncard_insert_le _ _).trans ?_)
-      rw [Set.ncard_singleton]
+      have := Set.ncard_insert_le (Lat 1 0) {Lat 1 (-1)}
+      rw [Set.ncard_singleton] at this
+      omega
 
 end Nbrs
 
@@ -341,7 +353,7 @@ theorem theta_eq_of_three (h3 : p % 4 = 3) : R.theta = (1 / 2 : ℚ) • (1 + R.
   simp [theta, h3]
 
 theorem two_mul_theta (h3 : p % 4 = 3) (z : ℍ[ℚ, a, b]) : 2 * (R.theta * z) = z + R.root * z := by
-  rw [R.theta_eq_of_three h3, smul_mul_assoc, mul_smul_comm, ← two_smul ℚ, smul_smul]
+  rw [R.theta_eq_of_three h3, smul_mul_assoc, mul_smul_comm, two_mul, smul_add, ← add_smul]
   norm_num [add_mul]
 
 include hdef hΛ in
@@ -369,7 +381,7 @@ theorem exists_twoNbr (h3 : p % 4 = 3) (x : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdele
     rw [Submodule.mem_smul_pointwise_iff_exists]
     refine ⟨2 * i + (i' + R.root * i'), add_mem ?_ (hω1 i' hi'), ?_⟩
     · rw [two_mul]; exact add_mem hi hi
-    · rw [halfU_smul, smul_add, ← R.two_mul_theta h3, smul_mul_assoc, smul_mul_assoc,
+    · rw [halfU_smul, smul_add, ← R.two_mul_theta h3, ← smul_mul_assoc, ← smul_mul_assoc,
         show (1 / 2 : ℚ) • (2 : ℍ[ℚ, a, b]) = 1 by
           rw [show (2 : ℍ[ℚ, a, b]) = (2 : ℚ) • (1 : ℍ[ℚ, a, b]) by rw [two_smul, one_add_one_eq_two], smul_smul]
           norm_num,
@@ -385,8 +397,8 @@ theorem exists_twoNbr (h3 : p % 4 = 3) (x : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdele
     refine ⟨2, two_ne_zero, fun z hz => ?_⟩
     rw [Submodule.ofFiniteIdele_diagonal_mul, Submodule.mem_smul_pointwise_iff_exists] at hz
     obtain ⟨s, hs, rfl⟩ := hz
-    rw [halfU_smul, smul_smul]
-    norm_num
+    have h1 : ((2 : ℕ) : ℚ) * (1 / 2) = 1 := by norm_num
+    rw [halfU_smul, smul_smul, h1, one_smul]
     exact Submodule.mem_sup_left hs
   obtain ⟨y, hy⟩ := IsMaximalOrder.exists_eq_ofFiniteIdele_of_forall_mul_mem hpf.out hdef hΛ _ J₀ hJle hJmul hJfull
   -- `J` is stable
@@ -406,7 +418,7 @@ theorem exists_twoNbr (h3 : p % 4 = 3) (x : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdele
     exact Submodule.smul_mem _ _ hi'
   have h2J : Submodule.ofFiniteIdele Λ (twoIdele * y) = twoU • J₀ := by
     rw [twoIdele, Submodule.ofFiniteIdele_diagonal_mul, ← hy]
-  refine ⟨y, hy ▸ hJs, x, rfl, hy ▸ le_sup_left, ?_, ?_, ?_⟩
+  refine ⟨y, by rw [← hy]; exact hJs, x, rfl, by rw [← hy]; exact le_sup_left, ?_, ?_, ?_⟩
   · rw [h2J]
     intro t ht
     obtain ⟨s, hs, rfl⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 ht
@@ -457,6 +469,7 @@ theorem ncard_type1Classes_le_stable (h3 : p % 4 = 3) :
       intro c hc
       rw [Finset.mem_filter, Set.Finite.mem_toFinset] at hc
       obtain ⟨hcT, hgc⟩ := hc
+      change ClassSet.mk U (XY c).2 = ClassSet.mk U (XY c₀).2 at hgc
       obtain ⟨δ, hδ, u, hu, hy⟩ := (DoubleCoset.eq _ _ _ _).1 hgc
       obtain ⟨β, rfl⟩ := MonoidHom.mem_range.1 hδ
       refine ⟨Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] β * (XY c).1, ?_, ?_⟩

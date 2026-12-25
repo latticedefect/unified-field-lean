@@ -69,7 +69,7 @@ lemma measurable_varphi' : Measurable (varphi' : ℂ → ℂ) := by  -- PORT: dr
   have hf : Measurable fun z : s => varphi (⟨(z : ℂ), z.property⟩ : ℍ) :=
     (varphi_holo'.continuous.comp (by
       fun_prop)).measurable
-  simpa [varphi', s] using (Measurable.dite (s := s) hf measurable_const hs)
+  simpa [varphi', s] using! (Measurable.dite (s := s) hf measurable_const hs)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 /-!
 ## Real-integral decomposition of the one-variable profile

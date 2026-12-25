@@ -1,6 +1,7 @@
 -- PORT: ym_gap `YMGap/KanazawaEndgame.lean` (latticedefect/ym_gap; on disk as `.lake/ym_gap/YMGap/KanazawaEndgame.lean`),
 -- brought into the build beside `LadderGap` on 2026-12-24 by `scripts/ymgap_port/bring_in.py`. The import lines are rewritten
--- to this repository's modules. Nothing else is changed.
+-- to this repository's modules; 2 lines are repaired for this pin, each marked `-- PORT`; 3 rewrites are `erw` for `rw` at this
+-- pin, each marked `-- PORT`. Nothing else is changed.
 
 import Vendor.Whole.Nov17.YmGapNewer.KanazawaTheorem2
 
@@ -196,7 +197,8 @@ lemma rect_half (i : Axis) (U : Configuration g l) :
     rw [← h]
     simp [YM.Lattice.reverse, List.reverse_replicate, List.map_replicate]
   unfold rect YangMills.TomboulisYaffe.wilsonRect YangMills.TomboulisYaffe.rectWalk
-  rw [YM.Lattice.travel_append, YM.Lattice.travel_append, YM.Lattice.travel_append]
+  -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+  erw [YM.Lattice.travel_append, YM.Lattice.travel_append, YM.Lattice.travel_append]
   simp only [YM.Lattice.stop_append, stop_replicate, YM.Lattice.Step.vec_pos, YM.Lattice.Step.vec_neg,
     nsmul_side, smul_neg, add_zero, neg_zero, zero_add]
   rw [travel_winding_back U (L • YM.Lattice.step timeAxis) i, hdown]
@@ -231,7 +233,8 @@ lemma seg_reflect (hL : l.val = 2 * L) (U : Configuration g l) :
       = (YM.Lattice.travel (K := g.core.El) U (L • YM.Lattice.step timeAxis)
           (List.replicate L (YM.Lattice.posDir timeAxis)))⁻¹ := by
   unfold seg
-  rw [travel_reflectConfig, reflectSite_of_time_zero (by simp), List.map_replicate, flipT_pos_time]
+  -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+  erw [travel_reflectConfig, reflectSite_of_time_zero (by simp), List.map_replicate, flipT_pos_time]
   have h := YM.Lattice.travel_reverse (R := ZMod l.val) (K := g.core.El)
     (List.replicate L (YM.Lattice.posDir timeAxis)) U (L • YM.Lattice.step timeAxis)
   have hstop : YM.Lattice.stop (L • YM.Lattice.step timeAxis : Site l) (List.replicate L (YM.Lattice.posDir timeAxis))
@@ -249,7 +252,8 @@ lemma poly_eq (hL : l.val = 2 * L) (U : Configuration g l) :
       = List.replicate L (YM.Lattice.posDir timeAxis) ++ List.replicate L (YM.Lattice.posDir timeAxis) := by
     rw [← List.replicate_add, show L + L = l.val by omega]
   unfold poly wind seg
-  rw [hrep, YM.Lattice.travel_append, stop_replicate, YM.Lattice.Step.vec_pos, zero_add]
+  -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+  erw [hrep, YM.Lattice.travel_append, stop_replicate, YM.Lattice.Step.vec_pos, zero_add]
 
 lemma entry_inv (u : g.core.El) (a b : Fin g.core.repDim) :
     g.core.mat u⁻¹ a b = conj (g.core.mat u b a) := by
@@ -392,7 +396,7 @@ lemma travel_linkTwist_central {z : g.image} (hc : ∀ h : g.image, z * h = h * 
     ∀ (w : YM.Lattice.Walk) (x : Site l), ∃ m : ℤ,
       YM.Lattice.travel (K := g.core.El) (linkTwist z k U) x w
         = (show g.core.El from z) ^ m * YM.Lattice.travel (K := g.core.El) U x w
-  | [], x => ⟨0, by simp [YM.Lattice.travel]⟩
+  | [], x => ⟨0, by simp [YM.Lattice.travel]; exact (zpow_zero _).symm⟩ -- PORT: at this pin the `simp` leaves `1 = z ^ 0`.
   | d :: w, x => by
     obtain ⟨m, hm⟩ := travel_linkTwist_central hc k U w (x + d.vec)
     have hcz : ∀ (n : ℤ) (h : g.core.El),
@@ -409,6 +413,7 @@ lemma travel_linkTwist_central {z : g.image} (hc : ∀ h : g.image, z * h = h * 
       rw [h1, h2, hm, zpow_add, mul_assoc, ← mul_assoc (show g.core.El from U (x, i)),
         ← hcz m (show g.core.El from U (x, i))]
       simp only [mul_assoc]
+      exact congrArg _ (mul_assoc _ _ _) -- PORT: at this pin the `simp only` leaves one reassociation.
     · refine ⟨m - k (x - YM.Lattice.step i, i), ?_⟩
       have h1 : YM.Lattice.travel (K := g.core.El) (linkTwist z k U) x (⟨i, true⟩ :: w)
           = ((show g.core.El from z) ^ (k (x - YM.Lattice.step i, i))

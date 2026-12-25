@@ -72,6 +72,7 @@ lemma integral_J6_integrand_eq_integral_g (x : ℝ) :
         g x t := by
     rw [hψ, hcexp]
     simp [g, coeff, mul_assoc, mul_comm]
+    ring  -- PORT: `simp` now stops at `e * (I * r) = I * (e * r)` (v4.33.1)
   simpa using hgoal
 
 /-- The contour-integral term `J₆'` is smooth on the open set `(-1,∞)`. -/

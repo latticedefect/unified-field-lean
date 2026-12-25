@@ -82,13 +82,13 @@ lemma integrable_kernel_slice (w : ℝ²⁴) (s : ℝ) (hs : 1 ≤ s) :
           Continuous fun x : ℝ²⁴ =>
             (↑(((-2 : ℝ) * ((π : ℝ) * (⟪x, w⟫ : ℝ)))) : ℂ) * I :=
         hofReal.mul continuous_const
-      simpa [mul_assoc, mul_left_comm, mul_comm] using (Complex.continuous_exp.comp harg)
+      simpa [mul_assoc, mul_left_comm, mul_comm] using! (Complex.continuous_exp.comp harg)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hg_on : ContinuousOn (fun x : ℝ²⁴ => J5Change.g (‖x‖ ^ 2) s) (univ : Set ℝ²⁴) := by
-      simpa using (continuousOn_J₅_g.comp hpair_on hmaps)
+      simpa using! (continuousOn_J₅_g.comp hpair_on hmaps)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     have hg : Continuous fun x : ℝ²⁴ => J5Change.g (‖x‖ ^ 2) s := by
       simpa [continuousOn_univ] using hg_on
     have hcont : Continuous fun x : ℝ²⁴ => kernel w (x, s) := by
-      simpa [kernel] using hphase.mul hg
+      simpa [kernel] using! hphase.mul hg  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     exact hcont.aestronglyMeasurable
   refine Integrable.mono' hmajor hmeas ?_
   refine Filter.Eventually.of_forall ?_

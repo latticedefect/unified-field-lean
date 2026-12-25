@@ -168,7 +168,8 @@ theorem QxE_tendsto_atBot {M : ℝ} (hM : 0 < M) (om m lam : ℝ) :
   rw [pot_extremal] at this
   linarith
 
-/-- **The coefficient is long-range at the extremal horizon**: `x (QxE − q²) → −2qm` as `x → −∞`, `q = om − m/(2M)`, for `0 < M`. -/
+/-- **The coefficient is long-range at the extremal horizon**: `x (QxE − q²) → −2qm` as `x → −∞`, `q = om − m/(2M)`, for `0 < M`. The
+limit is not zero when `m ≠ 0` and `q ≠ 0`; for `m = 0` or `q = 0` it is zero and this statement gives no `1/x` term. -/
 theorem QxE_coulomb {M : ℝ} (hM : 0 < M) (om m lam : ℝ) :
     Tendsto (fun x => x * (QxE M om m lam x - (om - m / (2 * M)) ^ 2)) atBot (𝓝 (-(2 * (om - m / (2 * M)) * m))) := by
   have c : Continuous fun r : ℝ =>

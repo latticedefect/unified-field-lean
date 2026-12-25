@@ -107,7 +107,7 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
     apply hG2
     have : (2 : F)⁻¹ • G = (((2 : F) • Gi).det)⁻¹ • ((2 : F) • Gi).adjugate := by
       refine eq_of_mul_eq_one (G := (2 : F) • Gi) ?_ hX1
-      rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, inv_mul_cancel₀ h20, one_smul, hGG']
+      rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, inv_mul_cancel₀ h20, one_smul, hGG]
     rw [this]; exact hX
   -- `x ∈ 𝔪` gives `x / d ∈ O`
   have hdivd : ∀ x ∈ O, O.valuation x < 1 → d⁻¹ * x ∈ O := by
@@ -139,9 +139,9 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
   have hadj : ∀ A : Matrix (Fin 2) (Fin 2) F, ∀ j : Fin 2,
       (G.adjugate * A) 0 j = δ * A 0 j - β * A 1 j ∧ (G.adjugate * A) 1 j = -γ * A 0 j + α * A 1 j := by
     intro A j
-    simp only [Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val',
-      Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_cons,
-      Matrix.head_fin_const, hα, hβ, hγ, hδ]
+    rw [Matrix.adjugate_fin_two]
+    simp only [Matrix.mul_apply, Fin.sum_univ_two]
+    simp [hα, hβ, hγ, hδ]
     constructor <;> ring
   -- the `⟸` direction from integral entries of `adj G · A` in `𝔪`
   have hback : ∀ A : Matrix (Fin 2) (Fin 2) F,
@@ -150,15 +150,16 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
     intro A hA i j
     rw [hGi_eq, Matrix.smul_mul, smul_apply, smul_eq_mul]
     obtain ⟨e0, e1⟩ := hadj A j
-    fin_cases i
-    · rw [show ((0 : Fin 2)) = 0 from rfl, e0]; exact hdivd _ (m_mem O (hA j).1) (hA j).1
-    · rw [show ((1 : Fin 2)) = 1 from rfl, e1]; exact hdivd _ (m_mem O (hA j).2) (hA j).2
+    have hi : i = 0 ∨ i = 1 := by fin_cases i <;> simp
+    rcases hi with rfl | rfl
+    · rw [e0]; exact hdivd _ (m_mem O (hA j).1) (hA j).1
+    · rw [e1]; exact hdivd _ (m_mem O (hA j).2) (hA j).2
   -- the `⟹` direction
   have hfwd : ∀ c₀ c₁ : F, (O.valuation (c₀ * α + c₁ * γ) < 1 ∧ O.valuation (c₀ * β + c₁ * δ) < 1) →
       ∀ A : Matrix (Fin 2) (Fin 2) F, IsIntMat O (Gi * A) → IsIntMat O A ∧ RowCond O c₀ c₁ A := by
     intro c₀ c₁ hc A hB
     have hA : A = G * (Gi * A) := by rw [← Matrix.mul_assoc, hGG, Matrix.one_mul]
-    refine ⟨hA ▸ isIntMat_mul O hG hB, fun j => ?_⟩
+    refine ⟨by rw [hA]; exact isIntMat_mul O hG hB, fun j => ?_⟩
     have : c₀ * A 0 j + c₁ * A 1 j = (c₀ * α + c₁ * γ) * (Gi * A) 0 j + (c₀ * β + c₁ * δ) * (Gi * A) 1 j := by
       conv_lhs => rw [hA]
       simp only [Matrix.mul_apply, Fin.sum_univ_two, hα, hβ, hγ, hδ]
@@ -171,7 +172,7 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
     intro j
     have h1 : O.valuation (A 1 j) < 1 := by simpa using hAc j
     exact ⟨m_sub O (m_mul_right O hrow2.2 (hAi 0 j)) (m_mul_left O hβO h1),
-      m_add O (by rw [neg_mul]; exact (Valuation.map_neg _ _).symm ▸ m_mul_right O hrow2.1 (hAi 0 j))
+      m_add O (by rw [neg_mul, Valuation.map_neg]; exact m_mul_right O hrow2.1 (hAi 0 j))
         (m_mul_left O hαO h1)⟩
   by_cases hrow1 : O.valuation α < 1 ∧ O.valuation β < 1
   · refine ⟨1, 0, Or.inr (Or.inl ⟨rfl, rfl⟩), fun A => ⟨hfwd 1 0 (by simpa using hrow1) A,
@@ -179,7 +180,7 @@ theorem classify_two (h2 : O.valuation (2 : F) < 1)
     intro j
     have h0 : O.valuation (A 0 j) < 1 := by simpa using hAc j
     exact ⟨m_sub O (m_mul_left O hδO h0) (m_mul_right O hrow1.2 (hAi 1 j)),
-      m_add O (by rw [neg_mul]; exact (Valuation.map_neg _ _).symm ▸ m_mul_left O hγO h0)
+      m_add O (by rw [neg_mul, Valuation.map_neg]; exact m_mul_left O hγO h0)
         (m_mul_right O hrow1.1 (hAi 1 j))⟩
   -- both rows nonzero mod `𝔪`: they are equal mod `𝔪`
   have hone : ∀ x ∈ O, ¬ (O.valuation x < 1 ∧ O.valuation (x - 1) < 1) := by

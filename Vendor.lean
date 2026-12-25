@@ -12335,11 +12335,13 @@ import Vendor.Whole.Dec24.D16Rung.TwoNeighbours
 import Vendor.Whole.Dec24.D16Rung.TwoTable
 import Vendor.Whole.Dec24.D16Rung.TwoTableD
 import Vendor.Whole.Dec24.DensityFunctional.Axioms.EllipticPresentation
+import Vendor.Whole.Dec24.DensityFunctional.Axioms.EulerLSeries
 import Vendor.Whole.Dec24.DensityFunctional.Axioms.HohenbergKohn
 import Vendor.Whole.Dec24.DensityFunctional.Axioms.Legendre
 import Vendor.Whole.Dec24.DensityFunctional.Axioms.Rank
 import Vendor.Whole.Dec24.DensityFunctional.Axioms.RankJoins
 import Vendor.Whole.Dec24.DensityFunctional.EllipticPresentation
+import Vendor.Whole.Dec24.DensityFunctional.EulerLSeries
 import Vendor.Whole.Dec24.DensityFunctional.HohenbergKohn
 import Vendor.Whole.Dec24.DensityFunctional.Legendre
 import Vendor.Whole.Dec24.DensityFunctional.Rank
@@ -12423,6 +12425,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.QuantumWalls
 import Vendor.Whole.Dec24.GravityLaw.Axioms.RelabelDistance
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Root
 import Vendor.Whole.Dec24.GravityLaw.Axioms.TwoDim
+import Vendor.Whole.Dec24.GravityLaw.Axioms.UnfoldedLattice
 import Vendor.Whole.Dec24.GravityLaw.Axioms.WallCrossing
 import Vendor.Whole.Dec24.GravityLaw.Axioms.WaveBasis
 import Vendor.Whole.Dec24.GravityLaw.Axioms.WaveRamanujan
@@ -12579,12 +12582,14 @@ import Vendor.Whole.Dec24.GravityLaw.Greybody.HoleArea
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Jost
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Line
 import Vendor.Whole.Dec24.GravityLaw.Greybody.ModeGeneral
+import Vendor.Whole.Dec24.GravityLaw.Greybody.ModeStability
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Phase
 import Vendor.Whole.Dec24.GravityLaw.Greybody.PhaseJost
 import Vendor.Whole.Dec24.GravityLaw.Greybody.PhaseLine
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Potential
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Tortoise
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Whiting.Contour
+import Vendor.Whole.Dec24.GravityLaw.Greybody.Whiting.Ends
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Whiting.HolomorphicODE
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Whiting.HorizonEnd
 import Vendor.Whole.Dec24.GravityLaw.Greybody.Whiting.InfinityEnd
@@ -12740,6 +12745,7 @@ import Vendor.Whole.Dec24.GravityLaw.TwoDim.Geodesic
 import Vendor.Whole.Dec24.GravityLaw.TwoDim.HalfPlane
 import Vendor.Whole.Dec24.GravityLaw.TwoDim.Laplace
 import Vendor.Whole.Dec24.GravityLaw.TwoDim.Ricci
+import Vendor.Whole.Dec24.GravityLaw.UnfoldedLattice
 import Vendor.Whole.Dec24.GravityLaw.WallCrossing
 import Vendor.Whole.Dec24.GravityLaw.WaveBasis
 import Vendor.Whole.Dec24.GravityLaw.WaveBasis.Basis
@@ -12843,6 +12849,7 @@ import Vendor.Whole.Dec24.OggTheorem.DeuringEichlerRoot
 import Vendor.Whole.Dec24.OggTheorem.DeuringEichlerScan
 import Vendor.Whole.Dec24.OggTheorem.DeuringEichlerScanSeven
 import Vendor.Whole.Dec24.OggTheorem.DeuringEichlerTwo
+import Vendor.Whole.Dec24.OggTheorem.DeuringEichlerType1
 import Vendor.Whole.Dec24.OggTheorem.OggCount
 import Vendor.Whole.Dec24.OggTheorem.OggMonster
 import Vendor.Whole.Dec24.OneLinkSphere.FluxSectors
@@ -12868,6 +12875,7 @@ import Vendor.Whole.Dec24.PenroseProcess.MyersPerryProcess
 import Vendor.Whole.Dec24.PenroseProcess.PenroseProcess
 import Vendor.Whole.Dec24.PenroseProcess.StiffnessAreaLaw
 import Vendor.Whole.Dec24.PlaneJoins.AE3Plane
+import Vendor.Whole.Dec24.PlaneJoins.AE3Star
 import Vendor.Whole.Dec24.PlaneJoins.BoostWick
 import Vendor.Whole.Dec24.PlaneJoins.CascadeCounts
 import Vendor.Whole.Dec24.PlaneJoins.EichlerPlane
@@ -12879,8 +12887,10 @@ import Vendor.Whole.Dec24.PlaneJoins.HoleStep
 import Vendor.Whole.Dec24.PlaneJoins.HurwitzHecke
 import Vendor.Whole.Dec24.PlaneJoins.IsogenyBoost
 import Vendor.Whole.Dec24.PlaneJoins.LeechPlane
+import Vendor.Whole.Dec24.PlaneJoins.LeechTheta
 import Vendor.Whole.Dec24.PlaneJoins.OrderSteps
 import Vendor.Whole.Dec24.PlaneJoins.PlaneForms
+import Vendor.Whole.Dec24.PlaneJoins.Rank24Steps
 import Vendor.Whole.Dec24.PlaneJoins.ShtukaStep
 import Vendor.Whole.Dec24.PlaneJoins.SplittingPlane
 import Vendor.Whole.Dec24.PlaneJoins.ThetaPair
@@ -12892,6 +12902,7 @@ import Vendor.Whole.Dec24.PrimeLayer.Axioms.DecayCone
 import Vendor.Whole.Dec24.PrimeLayer.Axioms.DeepLayers
 import Vendor.Whole.Dec24.PrimeLayer.Axioms.LayerLadder
 import Vendor.Whole.Dec24.PrimeLayer.Axioms.PrimeLayer
+import Vendor.Whole.Dec24.PrimeLayer.Axioms.SeamAsymp
 import Vendor.Whole.Dec24.PrimeLayer.Axioms.SeamSign
 import Vendor.Whole.Dec24.PrimeLayer.Axioms.TwoClocks
 import Vendor.Whole.Dec24.PrimeLayer.Axioms.WaveClocks
@@ -12918,9 +12929,9 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralDeltaFifty
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralInfinity
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralInversion
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralLattices
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLegs
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLehmer
-import Vendor.Whole.Dec24.SpectralShtuka.SpectralLattices
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLevels
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralProof
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralRungs

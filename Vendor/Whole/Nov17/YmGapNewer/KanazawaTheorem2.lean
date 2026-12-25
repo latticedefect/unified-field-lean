@@ -1,6 +1,6 @@
 -- PORT: ym_gap `YMGap/KanazawaTheorem2.lean` (latticedefect/ym_gap; on disk as `.lake/ym_gap/YMGap/KanazawaTheorem2.lean`),
 -- brought into the build beside `LadderGap` on 2026-12-24 by `scripts/ymgap_port/bring_in.py`. The import lines are rewritten
--- to this repository's modules. Nothing else is changed.
+-- to this repository's modules; 3 rewrites are `erw` for `rw` at this pin, each marked `-- PORT`. Nothing else is changed.
 
 import Vendor.Whole.Nov17.YmGapNewer.VortexChain
 
@@ -285,7 +285,8 @@ theorem deficitLoop_symm (β : ℝ) {z : g.image} {ω : ℂ} (hz : IsScalar z ω
         ∘ YM.Lattice.pull (K := g.core.El) (perm (Equiv.swap i timeAxis)) (0 : Site l)) U
       = deficitObs β ω q (sheet i a b) U * conj (rect U 0 i timeAxis T R) := fun U => by
     simp only [Function.comp_apply]
-    rw [deficitObs_pull_sheet hω hω0 hωq β i, rect_pull, YM.Signed.act_zero, Equiv.swap_apply_left,
+    -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+    erw [deficitObs_pull_sheet hω hω0 hωq β i, rect_pull, YM.Signed.act_zero, Equiv.swap_apply_left,
       Equiv.swap_apply_right, rect_reverse]
   have hmain : ∫ U, deficitObs β ω q (sheet i b a) U * rect U 0 i timeAxis R T ∂wilsonLaw g l β (coreHaar g)
       = ∫ U, deficitObs β ω q (sheet i a b) U * conj (rect U 0 i timeAxis T R) ∂wilsonLaw g l β (coreHaar g) := by
@@ -425,7 +426,8 @@ theorem doubling_step_sep {L : ℕ} (hL : l.val = 2 * L) (haar : Measure g.image
     have hhol : YM.Lattice.travel (K := g.core.El) U x (YangMills.TomboulisYaffe.rectWalk i timeAxis R T)
         = YM.Lattice.travel (K := g.core.El) U x (List.replicate R (YM.Lattice.posDir i))
           * YM.Lattice.travel (K := g.core.El) U y0 (restWalk i R T) := by
-      rw [rectWalk_eq, YM.Lattice.travel_append, stop_replicate, YM.Lattice.Step.vec_pos]
+      -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+      erw [rectWalk_eq, YM.Lattice.travel_append, stop_replicate, YM.Lattice.Step.vec_pos]
     simp only [rect, YangMills.TomboulisYaffe.wilsonRect, c, A]
     rw [hhol, YM.Gauge.mat_mul, Matrix.trace, Fintype.sum_prod_type]
     simp only [Matrix.diag, Matrix.mul_apply]
@@ -544,7 +546,8 @@ lemma rect_linkTwist_bottom {z : g.image} {ω : ℂ} (hz : IsScalar z ω) (j : �
   have hhol : ∀ V : Configuration g l, YM.Lattice.travel (K := g.core.El) V 0 (YangMills.TomboulisYaffe.rectWalk i timeAxis R T)
       = YM.Lattice.travel (K := g.core.El) V 0 (List.replicate R (YM.Lattice.posDir i))
         * YM.Lattice.travel (K := g.core.El) V ((0 : Site l) + R • YM.Lattice.step i) (restWalk i R T) := fun V => by
-    rw [rectWalk_eq, YM.Lattice.travel_append, stop_replicate, YM.Lattice.Step.vec_pos]
+    -- PORT: `erw` for `rw` on the next line: this pin's `rw` does not unfold `YM.Wilson.Config` to `Configuration`.
+    erw [rectWalk_eq, YM.Lattice.travel_append, stop_replicate, YM.Lattice.Step.vec_pos]
   unfold rect YangMills.TomboulisYaffe.wilsonRect
   rw [hhol, hhol, travel_linkTwist_bottom j i U R hR1 hRl, hrest, mul_assoc, YM.Gauge.mat_mul]
   have hm : g.core.mat ((show g.core.El from z) ^ j)

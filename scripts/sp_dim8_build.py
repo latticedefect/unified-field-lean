@@ -25,6 +25,22 @@ def imports(m):
     return [i for i in re.findall(r"^import (\S+)", open(path).read(), re.M) if i in mset]
 
 
+def olean(m):
+    return os.path.join(ROOT, ".lake/build/lib/lean", m.replace(".", "/") + ".olean")
+
+
+def current(m):
+    """The module's .olean is newer than its source and than the .olean of each of its imports in the list. A quick
+    test only, so that a rerun does not call lake on each built module; the closing `lake build` checks the hashes."""
+    o = olean(m)
+    if not os.path.exists(o):
+        return False
+    t = os.path.getmtime(o)
+    if t < os.path.getmtime(os.path.join(ROOT, m.replace(".", "/") + ".lean")):
+        return False
+    return all(os.path.exists(olean(i)) and os.path.getmtime(olean(i)) <= t for i in deps[m])
+
+
 bad = {}
 done = set()
 started = start is None
@@ -78,6 +94,10 @@ while todo or running:
             continue
         if all(i in done for i in deps[m]):
             todo.remove(m)
+            if current(m):  # built since its source and its imports' builds last changed: no lake call
+                done.add(m)
+                print(f"{num[m]:3} ok   {m}  (up to date)", flush=True)
+                continue
             fh = tempfile.TemporaryFile()  # the build's output, unnamed and gone when closed
             running[m] = (subprocess.Popen(["sh", "scripts/lean_queue.sh", m], cwd=ROOT, stdout=fh,
                                            stderr=subprocess.STDOUT), fh, "build")

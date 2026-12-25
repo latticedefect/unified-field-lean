@@ -1,6 +1,7 @@
 -- PORT: ym_gap `YMGap/WilsonDoubling.lean` (latticedefect/ym_gap; on disk as `.lake/ym_gap/YMGap/WilsonDoubling.lean`), brought
 -- into the build beside `LadderGap` on 2026-12-24 by `scripts/ymgap_port/bring_in.py`. The import lines are rewritten to this
--- repository's modules; 1 lines are repaired for this pin, each marked `-- PORT`. Nothing else is changed.
+-- repository's modules; 1 lines are repaired for this pin, each marked `-- PORT`; 6 rewrites are `erw` for `rw` at this pin,
+-- each marked `-- PORT`. Nothing else is changed.
 
 import Vendor.Whole.Nov17.YmGapNewer.ReflectionSchwarz
 import Vendor.Whole.Nov17.YmGapNewer.Translation

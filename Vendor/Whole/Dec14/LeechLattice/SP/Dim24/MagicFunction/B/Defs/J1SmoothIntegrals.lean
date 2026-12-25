@@ -45,7 +45,7 @@ lemma J₁'_eq_integral_g_Ioo (x : ℝ) :
     integral_Ioc_eq_integral_Ioo]
 
 lemma continuous_coeff : Continuous coeff := by
-  simpa [coeff, mul_assoc] using (continuous_const.mul continuous_z₁')
+  simpa [coeff, mul_assoc] using! (continuous_const.mul continuous_z₁')  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma continuousOn_hf :
     ContinuousOn (fun t : ℝ => (Complex.I : ℂ) * ψT' (z₁' t)) (Ioo (0 : ℝ) 1) := by
@@ -55,7 +55,7 @@ lemma continuousOn_hf :
   have hψT : ContinuousOn (fun t : ℝ => ψT' (z₁' t)) (Ioo (0 : ℝ) 1) :=
     MagicFunction.continuousOn_ψT'_z₁'_of (k := 10) (ψS := ψS) (ψT' := ψT')
       hres ψT'_z₁'_eq
-  simpa using (continuousOn_const.mul hψT)
+  simpa using! (continuousOn_const.mul hψT)  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
 
 lemma exists_bound_norm_hf :
     ∃ M, ∀ t ∈ Ioo (0 : ℝ) 1, ‖(Complex.I : ℂ) * ψT' (z₁' t)‖ ≤ M := by
@@ -67,14 +67,14 @@ lemma exists_bound_norm_hf :
   simpa using hMψ t ht
 
 lemma continuousOn_g (x : ℝ) : ContinuousOn (g x) (Ioo (0 : ℝ) 1) := by
-  simpa [g, SpherePacking.Integration.DifferentiationUnderIntegral.g] using
+  simpa [g, SpherePacking.Integration.DifferentiationUnderIntegral.g] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (SpherePacking.Integration.DifferentiationUnderIntegral.continuousOn_g_Ioo
       (coeff := coeff) (hf := fun t => (Complex.I : ℂ) * ψT' (z₁' t)) continuousOn_hf
       continuous_coeff x)
 
 lemma continuousOn_gN (n : ℕ) (x : ℝ) : ContinuousOn (gN n x) (Ioo (0 : ℝ) 1) := by
   simpa [gN, g, SpherePacking.Integration.DifferentiationUnderIntegral.gN,
-    SpherePacking.Integration.DifferentiationUnderIntegral.g, mul_assoc, mul_comm] using
+    SpherePacking.Integration.DifferentiationUnderIntegral.g, mul_assoc, mul_comm] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (SpherePacking.Integration.DifferentiationUnderIntegral.continuousOn_gN_Ioo
       (coeff := coeff) (hf := fun t => (Complex.I : ℂ) * ψT' (z₁' t))
       (continuousOn_hf := continuousOn_hf) continuous_coeff n x)
@@ -94,7 +94,7 @@ lemma ae_bound_gN_succ (n : ℕ) (x₀ : ℝ) :
 lemma gN_integrable (n : ℕ) (x : ℝ) : Integrable (gN n x) μIoo01 := by
   simpa [SpherePacking.Integration.μIoo01, gN, g,
     SpherePacking.Integration.DifferentiationUnderIntegral.gN,
-    SpherePacking.Integration.DifferentiationUnderIntegral.g] using
+    SpherePacking.Integration.DifferentiationUnderIntegral.g] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
     (SpherePacking.Integration.DifferentiationUnderIntegral.integrable_gN_Ioo
       (coeff := coeff) (hf := fun t : ℝ => (Complex.I : ℂ) * ψT' (z₁' t))
       (continuousOn_hf := continuousOn_hf) continuous_coeff exists_bound_norm_hf

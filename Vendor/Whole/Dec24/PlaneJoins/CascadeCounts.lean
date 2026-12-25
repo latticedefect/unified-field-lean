@@ -8,6 +8,8 @@ import Vendor.Whole.Dec24.PackingJoins.KissingTwentyFour
 import Vendor.Whole.Dec18.TurokCmHartnollMp.RootlessCount
 import Vendor.Whole.Nov18.H4Fold.H4FoldClock
 import Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.FoldUnfoldOperator
+import Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.Viazovska_E8_Cascade_d8
+import Vendor.Whole.Nov17.ThesisFinalX15SelfEnergySynthesis.YMClosure.CKMRV_Leech_Cascade_d24
 import Vendor.Oct31.ThermoPacking
 import Vendor.Nov02.EsTower
 
@@ -25,7 +27,7 @@ The thesis has a cascade 24 → 16 → 8 → 3+1 and a fold/unfold operator. Its
   `theorem barnes_wall_kissing : (4320 : Nat) = 240 * 18`
   `theorem e10_rank : 8 + 2 = (10 : ℕ)`
 
-and are in no built library, so the numerals are restated here, each with the lattice it counts. The fold operator is in the
+and these two files are in no built library, so the numerals are restated here, each with the lattice it counts. The fold operator is in the
 build (`YMClosure.FoldUnfoldOperator`) and is used by name.
 
 **One count for every code.**
@@ -38,11 +40,12 @@ build (`YMClosure.FoldUnfoldOperator`) and is used by name.
 **(a) The numbers.**
 * **`laminated_ladder_counts`**: the thesis's list is the list of minimal vectors of Leech, Barnes–Wall, `E8`, `D₄`, `D₃`
   (face-centred cubic), the hexagonal lattice and `ℤ`. `ladder_kissing`: 240 and 196560 are the kissing numbers of
-  dimensions 8 and 24.
+  dimensions 8 and 24. `built_numerals_are_counts`: so are the two numerals of the thesis that are in the build,
+  `E8_minimal_vectors := 240` and `Leech_kissing_number := 196560`.
 * `bw16`, `bw16_eq_lam`, **`bw16_min_ncard`**, `bw16_min`: the Barnes–Wall lattice of rank 16 from the tree's `RM(1, 4)`; no
   roots, 4320 minimal vectors.
 * **`rank16_rung`**: that lattice lies inside `E8 ⊕ E8` and inside `D16⁺`, in the tree's own coordinates. They have 480
-  roots each (`roots_480`), it has none. So the thesis's two numbers for rank 16 belong to one picture.
+  roots each (`roots_rank16_480`), it has none. So the thesis's two numbers for rank 16 belong to one picture.
 * `bw32_count`: the tree's `Θ_BW` is the rank-32 theta series (146880), not the rank-16 one (4320).
 * **`three_rungs_roots`**: the roots of §4.4.1 on the lattices of the neighbour steps: 240; 480 and 480; 0, and 48 for Leech's
   neighbour. `leechQ_min_ncard`: 196560 there.
@@ -468,7 +471,7 @@ theorem d16_words : wordCount d16Gen 4 = 28 := by decide +kernel
 
 /-- **480, twice**: Construction A of Hamming `⊕` Hamming (`E8 ⊕ E8`) and of `d₁₆⁺` (`D16⁺`) each has
 `480 = 32 + 16 · 28` roots. -/
-theorem roots_480 :
+theorem roots_rank16_480 :
     {y : Fin 16 → ℤ | y ∈ constrA H2 ∧ y ⬝ᵥ y = 4}.ncard = 480 ∧
       {y : Fin 16 → ℤ | y ∈ constrA d16Gen ∧ y ⬝ᵥ y = 4}.ncard = 480 := by
   constructor
@@ -581,6 +584,19 @@ theorem ladder_kissing :
   rw [units_tower.2.2.2, RH.PackingJoins.kissingNumber_eight]
   rfl
 
+/-- **The thesis's two built numerals are these counts**: `E8_minimal_vectors := 240` and `Leech_kissing_number := 196560`
+are the root count of `E8` and the number of minimal vectors of Leech, and the kissing numbers of dimensions 8 and 24. -/
+theorem built_numerals_are_counts :
+    Framework.YMClosure.Viazovska_E8_Cascade_d8.E8_minimal_vectors = {y | y ∈ lam 3 ∧ y ⬝ᵥ y = 4}.ncard ∧
+      Framework.YMClosure.CKMRV_Leech_Cascade_d24.Leech_kissing_number = RH.LeechLattice.leechMin.ncard ∧
+      (Framework.YMClosure.Viazovska_E8_Cascade_d8.E8_minimal_vectors : ℕ∞) = SpherePacking.kissingNumber 8 ∧
+      (Framework.YMClosure.CKMRV_Leech_Cascade_d24.Leech_kissing_number : ℕ∞) = SpherePacking.kissingNumber 24 := by
+  have h8 : Framework.YMClosure.Viazovska_E8_Cascade_d8.E8_minimal_vectors = {y | y ∈ lam 3 ∧ y ⬝ᵥ y = 4}.ncard :=
+    units_tower.2.2.2.symm
+  have h24 : Framework.YMClosure.CKMRV_Leech_Cascade_d24.Leech_kissing_number = RH.LeechLattice.leechMin.ncard :=
+    RH.LeechLattice.leechMin_ncard.symm
+  exact ⟨h8, h24, by rw [h8, ladder_kissing.1], by rw [h24, ladder_kissing.2]⟩
+
 theorem golay_roots_ncard :
     {q : Fin 24 → ℚ | q ∈ latA RH.LeechLattice.golayLeech ∧ halfDot 24 q q = 2}.ncard = 48 := by
   have h := shell_toQ_ncard (constrA RH.LeechLattice.golayLeech) 2
@@ -628,10 +644,10 @@ theorem three_rungs_roots :
       {q : Fin 24 → ℚ | q ∈ latA RH.LeechLattice.golayLeech ∧ halfDot 24 q q = 2}.ncard = 48 := by
   refine ⟨e8_roots_ncard, ?_, ?_, by rw [leechQ_roots, Set.ncard_empty], golay_roots_ncard⟩
   · have h := shell_toQ_ncard (constrA H2) 2
-    exact (by exact_mod_cast h : {q : Fin 16 → ℚ | q ∈ latA H2 ∧ halfDot 16 q q = 2}.ncard = _).trans roots_480.1
+    exact (by exact_mod_cast h : {q : Fin 16 → ℚ | q ∈ latA H2 ∧ halfDot 16 q q = 2}.ncard = _).trans roots_rank16_480.1
   · have h := shell_toQ_ncard (constrA d16Gen) 2
     exact (by exact_mod_cast h :
-      {q : Fin 16 → ℚ | q ∈ latA d16Gen ∧ halfDot 16 q q = 2}.ncard = _).trans roots_480.2
+      {q : Fin 16 → ℚ | q ∈ latA d16Gen ∧ halfDot 16 q q = 2}.ncard = _).trans roots_rank16_480.2
 
 /-- **The two rank-16 numbers of the thesis, 480 and 4320, in one place.** The Barnes–Wall lattice lies in `E8 ⊕ E8` and
 in `D16⁺`; they have 480 roots each, it has none, and its 4320 minimal vectors are vectors of both of norm 4. -/
@@ -641,7 +657,7 @@ theorem rank16_rung :
       {y : Fin 16 → ℤ | y ∈ constrA d16Gen ∧ y ⬝ᵥ y = 4}.ncard = 480 ∧
       {y : Fin 16 → ℤ | y ∈ bw16 ∧ y ⬝ᵥ y = 4} = ∅ ∧
       {y : Fin 16 → ℤ | y ∈ bw16 ∧ y ⬝ᵥ y = 8}.ncard = 4320 := by
-  refine ⟨bw16_le, roots_480.1, roots_480.2, ?_, bw16_min_ncard⟩
+  refine ⟨bw16_le, roots_rank16_480.1, roots_rank16_480.2, ?_, bw16_min_ncard⟩
   ext y
   simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
   intro hy h
@@ -821,8 +837,10 @@ theorem unfoldP_apply (m v : ι → ℝ) : unfoldP m v = ((∑ i, m i)⁻¹ * (m
 omit [DecidableEq ι] in
 theorem foldP_apply (m v : ι → ℝ) : foldP m v = v - unfoldP m v := rfl
 
+omit [DecidableEq ι] in
 theorem unfoldP_mem (m v : ι → ℝ) : unfoldP m v ∈ eisLine ι := mem_eisLine.2 ⟨_, rfl⟩
 
+omit [DecidableEq ι] in
 theorem foldP_mem {m : ι → ℝ} (hm : ∑ i, m i ≠ 0) (v : ι → ℝ) : foldP m v ∈ cuspPart m := by
   rw [mem_cuspPart, foldP_apply, unfoldP_apply, dotProduct_sub, dotProduct_smul, mass_one, smul_eq_mul]
   field_simp
@@ -938,6 +956,7 @@ theorem eisLine_finrank [Nonempty ι] : Module.finrank ℝ (eisLine ι) = 1 :=
     have := congrFun h (Classical.arbitrary ι)
     simp at this)
 
+omit [DecidableEq ι] in
 theorem cuspPart_finrank {m : ι → ℝ} (hm : ∑ i, m i ≠ 0) : Module.finrank ℝ (cuspPart m) + 1 = Fintype.card ι := by
   have hs : Function.Surjective (massForm m) := fun c => ⟨(c * (∑ i, m i)⁻¹) • fun _ => 1, by
     show m ⬝ᵥ ((c * (∑ i, m i)⁻¹) • fun _ => (1 : ℝ)) = c
@@ -1056,7 +1075,7 @@ end RH.PlaneJoins
 #print axioms RH.PlaneJoins.sumFour_min
 #print axioms RH.PlaneJoins.sumFour_shell_ncard
 #print axioms RH.PlaneJoins.shell_toQ_ncard
-#print axioms RH.PlaneJoins.roots_480
+#print axioms RH.PlaneJoins.roots_rank16_480
 #print axioms RH.PlaneJoins.affGen_four
 #print axioms RH.PlaneJoins.bw16_eq_lam
 #print axioms RH.PlaneJoins.bw16_min_ncard
@@ -1065,6 +1084,7 @@ end RH.PlaneJoins
 #print axioms RH.PlaneJoins.e8_roots_ncard
 #print axioms RH.PlaneJoins.laminated_ladder_counts
 #print axioms RH.PlaneJoins.ladder_kissing
+#print axioms RH.PlaneJoins.built_numerals_are_counts
 #print axioms RH.PlaneJoins.leechQ_min_ncard
 #print axioms RH.PlaneJoins.three_rungs_roots
 #print axioms RH.PlaneJoins.rank16_rung

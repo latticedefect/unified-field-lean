@@ -3,8 +3,9 @@ import Vendor.Whole.Dec24.GravityLaw.Greybody.Extremal
 /-!
 # Axioms of the extremal-hole module
 
-`#print axioms` for the theorems of `Greybody/Phase`, `PhaseLine`, `PhaseJost`, `ExtremalTortoise`, `ExtremalPotential`,
-`ModeGeneral`, `HoleArea` and `Extremal`. Each line should print `[propext, Classical.choice, Quot.sound]`.
+`#print axioms` for the main theorems of `Greybody/Phase`, `PhaseLine`, `PhaseJost`, `ExtremalTortoise`, `ExtremalPotential`,
+`ModeGeneral`, `HoleArea` and `Extremal` (not every lemma of those files). Each line should print
+`[propext, Classical.choice, Quot.sound]`.
 
 On the proof path: the record for `notes/Extremal.md`.
 -/
@@ -29,6 +30,13 @@ open RH.GravityLaw.Greybody
 #print axioms Coefficient.toP
 #print axioms isScatteringP_linear
 #print axioms noModeP_linear
+#print axioms isUpScatteringP_linear
+#print axioms exists_ingoingP
+#print axioms eq_zero_of_asympP_atBot
+#print axioms IsScatteringP.trans_up
+#print axioms IsScatteringP.up_fraction
+#print axioms IsScatteringP.norm_up_refl
+#print axioms flux_coeffP
 
 #print axioms exists_jostP_atBot_of_ne_zero
 #print axioms exists_jostP_atBot
@@ -78,3 +86,6 @@ open RH.GravityLaw.Greybody
 #print axioms extremal_gap_nonneg
 #print axioms extremal_gap_pos
 #print axioms extremal_gap_zero_iff
+#print axioms gapMJ_add
+#print axioms extremal_step_nonneg
+#print axioms extremal_wave_exterior

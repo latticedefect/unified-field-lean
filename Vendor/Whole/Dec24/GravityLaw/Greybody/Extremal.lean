@@ -11,11 +11,11 @@ The hole with `a = M`. `Greybody.lean` proves the flux identity and its conseque
 threshold `m = 2Mω` as algebra (`extremal_threshold`). Here the statements are about solutions.
 
 The horizon `r = M` is a double root of `Δ`, the tortoise coordinate is `tortE M r = r + 2M log(r − M) − 2M²/(r − M)`
-(`ExtremalTortoise.lean`), and in it the coefficient `QxE` of the radial equation approaches its limit `(ω − m/(2M))²` only like
-`1/x` (`QxE_coulomb`, `QxE_not_integrableOn_Iic`). So the wave that goes into the horizon is not a plane wave: it is `e^{−iΘ}` with
-`Θ = thetaE M om m = ω x + mM/(r − M) = (ω − m/(2M)) x + m r/(2M) + m log(r − M)` (`thetaE_eq`), the plane-wave phase plus a
-logarithm. The flux identity, the solutions and the scattering layer with such a phase are `Phase.lean`, `PhaseJost.lean` and
-`PhaseLine.lean`.
+(`ExtremalTortoise.lean`), and in it, for `m ≠ 0` and `ω ≠ m/(2M)`, the coefficient `QxE` of the radial equation approaches its
+limit `(ω − m/(2M))²` only like `1/x` (`QxE_coulomb`, `QxE_not_integrableOn_Iic`). So the wave that goes into the horizon is not a
+plane wave: it is `e^{−iΘ}` with `Θ = thetaE M om m = ω x + mM/(r − M) = (ω − m/(2M)) x + m r/(2M) + m log(r − M)` (`thetaE_eq`),
+the plane-wave phase plus a logarithm. (For `m = 0` the phase is `ω x` and the wave is a plane wave.) The flux identity, the
+solutions and the scattering layer with such a phase are `Phase.lean`, `PhaseJost.lean` and `PhaseLine.lean`.
 
 For `M > 0`, real `ω`, `m`, `lam`, and with `q = ω − m/(2M) = ω − mΩ₊` (`extremal_q_eq`):
 
@@ -33,18 +33,26 @@ For `M > 0`, real `ω`, `m`, `lam`, and with `q = ω − m/(2M) = ω − mΩ₊`
 * `extremal_wave`: a solution of the radial equation is a wave on the extremal Kerr metric: `□Φ = 0` for
   `Φ = e^{−iωt} u(tortE r)/√(r² + M²) S(θ) e^{imφ}` on `kerrBL M M`, at a point with `r > M` where `S` satisfies the spheroidal
   equation.
-* What the hole keeps. `gapMJ (M, J) = M² − J` is zero exactly on extremal holes (`gapMJ_hole`). A scattered wave of unit incident
-  energy changes it by `extremal_gap_change`: `δ(M² − J) = (2M/ω²)(ω − m/(2M))² |T|²`, a square. So it never becomes negative
-  (`extremal_gap_nonneg`), it becomes positive for every mode with `ω ≠ m/(2M)` (`extremal_gap_pos`): the hole is pushed off
-  extremality to the side `J < M²`, on the band as well; and `extremal_gap_zero_iff`: the change is zero exactly when `m = 2Mω`.
-  This is the condition `L = 2GME/c³` of `docs/DERIVATION_CHAIN_CLEAN.md` §2.3.8, with a different reading: it is not the condition
-  for a wave to be absorbed (every other mode is absorbed or amplified), it is the one mode that leaves the hole extremal, and that
-  mode is reflected totally (`extremal_mirror`).
+* What the hole keeps. `gapMJ (M, J) = M² − J` is zero exactly on extremal holes (`gapMJ_hole`). The statements that follow are
+  for a given scattering solution with `ω ≠ 0`, and along `absorbed`: what the hole takes of a wave of unit incident energy, which
+  is a definition. `extremal_gap_change`: the derivative of `M² − J` along it is `(2M/ω²)(ω − m/(2M))² |T|²`, a square. So it is
+  never negative (`extremal_gap_nonneg`), and it is positive when `ω ≠ m/(2M)` (`extremal_gap_pos`): the hole is pushed off
+  extremality to the side `J < M²`, on the band as well. `gapMJ_add`, `extremal_step_nonneg`: the same for the finite step, because
+  `M² − J` changes by the derivative plus `(δM)²`. `extremal_gap_zero_iff`: the derivative is zero exactly when `m = 2Mω`.
+  This is the condition `L = 2GME/c³` of `docs/DERIVATION_CHAIN_CLEAN.md` §2.3.8, stated there as the condition for a quantum to be
+  absorbed while the hole stays extremal; as algebra the theorem agrees with it. The document then concludes that every other
+  quantum must be reflected. The theorems say otherwise: for `ω > 0`, `ω ≠ m/(2M)` a scattering solution has `|R| ≠ 1`
+  (`extremal_norm_R`), so the wave is partly absorbed or amplified and the hole does not stay extremal (`extremal_gap_pos`). A
+  scattering solution of the mode `m = 2Mω` itself, where there is one, is reflected totally (`extremal_mirror`).
 
-What is not here. At the threshold `ω = m/(2M)` no solution is constructed and `extremal_mirror`, `extremal_gap_zero_iff` take one
-as a hypothesis: there the coefficient at the horizon is `(m² − lam)/x²` (`throat_euler`), whose solutions are powers of `|x|`, not
-waves, so a solution of the form `T e^{−iΘ}` need not exist. `NoModeP` on the band `ω (ω − m/(2M)) < 0` is a hypothesis. That the
-energy and angular momentum of the wave are in the ratio `ω : m` is the definition of `absorbed`.
+What is not here. At the threshold `ω = m/(2M)` no solution is constructed, and `extremal_mirror`, `extremal_gap_zero_iff` take one
+as a hypothesis. There the coefficient at the horizon is `(m² − lam)/x²` (`throat_euler`), whose solutions are the powers
+`|x|^{1/2 ± √(1/4 + lam − m²)}`. By the independent check (`notes/Extremal.verify.md`: asymptotics and a numerical test, not Lean),
+for `lam > m²` one of them decays and gives a scattering solution with `T = 0`, `|R| = 1`, to which the two theorems apply; for
+`lam ≤ m²` no solution has the form `T e^{−iΘ}` and the two theorems are empty. `NoModeP` on the band `ω (ω − m/(2M)) < 0` is a
+hypothesis; in the literature it is R. Teixeira da Costa, arXiv:1910.02854, Theorem 1.2 (known here by its statement only). That the
+energy and angular momentum of the wave are in the ratio `ω : m` is the definition of `absorbed`. `extremal_wave` is a statement at
+a point and takes the spheroidal equation for `S` there as a hypothesis; nothing is said about the angular functions.
 
 On the proof path: this is the `a = M` end of `Greybody.lean`; `ModeStability.lean` treats the band for `a < M`.
 -/
@@ -65,7 +73,7 @@ variable {M om m lam : ℝ} {R T : ℂ} {u u' : ℝ → ℂ}
 
 /-! ## The radial equation of the extremal hole on the line -/
 
-/-- The horizon frequency of the extremal hole is `ω − mΩ₊` with `Ω₊ = 1/(2M)`. -/
+/-- The frequency of the wave at the extremal horizon, `ω − m/(2M)`, is `ω − mΩ₊` with `Ω₊ = omp M M`. -/
 theorem extremal_q_eq (hM : 0 < M) (om m : ℝ) : om - m / (2 * M) = om - m * omp M M := by
   rw [omp_extremal hM]; ring
 
@@ -247,14 +255,16 @@ theorem extremal_gap_change (hM : 0 < M) (hom : om ≠ 0) (hs : IsExtremalScatte
   rw [hΓ]
   field_simp
 
-/-- **The extremal hole is never overspun by a scattered wave**: `δ(M² − J) ≥ 0`. -/
+/-- **The extremal hole is not overspun by a scattered wave**: the derivative of `M² − J` along `absorbed` is `≥ 0`, for a
+scattering solution with `M > 0`, `ω ≠ 0`. -/
 theorem extremal_gap_nonneg (hM : 0 < M) (hom : om ≠ 0) (hs : IsExtremalScattering M om m lam R T u u') :
     0 ≤ fderiv ℝ gapMJ (M, angMom M M) (absorbed om m R) := by
   rw [extremal_gap_change hM hom hs]
   have : 0 < om ^ 2 := by positivity
   positivity
 
-/-- **Every mode off the threshold pushes it off extremality**, to the side `J < M²`: for `ω ≠ 0`, `ω ≠ m/(2M)`. -/
+/-- **Off the threshold a scattered wave pushes it off extremality**, to the side `J < M²`: for a scattering solution with `M > 0`,
+`ω ≠ 0`, `ω ≠ m/(2M)` the derivative of `M² − J` along `absorbed` is positive. -/
 theorem extremal_gap_pos (hM : 0 < M) (hom : om ≠ 0) (hq : om - m / (2 * M) ≠ 0)
     (hs : IsExtremalScattering M om m lam R T u u') : 0 < fderiv ℝ gapMJ (M, angMom M M) (absorbed om m R) := by
   rw [extremal_gap_change hM hom hs]
@@ -263,9 +273,9 @@ theorem extremal_gap_pos (hM : 0 < M) (hom : om ≠ 0) (hq : om - m / (2 * M) �
   have h3 : 0 < (om - m / (2 * M)) ^ 2 := by positivity
   positivity
 
-/-- **The hole stays extremal exactly for the mode `m = 2Mω`**: for a scattering solution with `M > 0`, `ω ≠ 0`, the change of
-`M² − J` is zero iff `m = 2Mω`. This is the condition `L = 2GME/c³` of the derivation chain. At `m = 2Mω` no scattering solution
-is constructed here. -/
+/-- **The hole stays extremal, to first order, exactly for the mode `m = 2Mω`**: for a scattering solution with `M > 0`, `ω ≠ 0`,
+the derivative of `M² − J` along `absorbed` is zero iff `m = 2Mω`. This is the condition `L = 2GME/c³` of the derivation chain. At
+`m = 2Mω` no scattering solution is constructed here. -/
 theorem extremal_gap_zero_iff (hM : 0 < M) (hom : om ≠ 0) (hs : IsExtremalScattering M om m lam R T u u') :
     fderiv ℝ gapMJ (M, angMom M M) (absorbed om m R) = 0 ↔ m = 2 * M * om := by
   have hM' := hM.ne'
@@ -284,5 +294,33 @@ theorem extremal_gap_zero_iff (hM : 0 < M) (hom : om ≠ 0) (hs : IsExtremalScat
   · intro h0
     rw [extremal_gap_change hM hom hs, e.2 h0]
     ring
+
+/-- `M² − J` after a finite change `v = (δM, δJ)` is its value plus its derivative along `v` plus `(δM)²`. -/
+theorem gapMJ_add (y v : ℝ × ℝ) : gapMJ (y + v) = gapMJ y + fderiv ℝ gapMJ y v + v.1 ^ 2 := by
+  rw [fderiv_gapMJ]
+  simp only [gapMJ, Prod.fst_add, Prod.snd_add]
+  ring
+
+/-- **A finite step does not overspin the extremal hole either**: after the hole has taken `absorbed`, `M² − J ≥ 0`. For a scattering
+solution with `M > 0`, `ω ≠ 0`. -/
+theorem extremal_step_nonneg (hM : 0 < M) (hom : om ≠ 0) (hs : IsExtremalScattering M om m lam R T u u') :
+    0 ≤ gapMJ ((M, angMom M M) + absorbed om m R) := by
+  rw [gapMJ_add]
+  have h1 := extremal_gap_nonneg hM hom hs
+  have h2 : gapMJ (M, angMom M M) = 0 := (gapMJ_hole (a := M) le_rfl hM).2.2 rfl
+  have h3 := sq_nonneg (absorbed om m R).1
+  rw [h2]
+  linarith
+
+/-- The wave equation on the whole exterior of the extremal hole, off the axis, when `S` satisfies the spheroidal equation at every
+polar angle off the axis. -/
+theorem extremal_wave_exterior (hM : 0 < M) (om m lam : ℝ) (hu : Solves (QxE M om m lam) u u') {S : ℝ → ℂ}
+    (hS : ContDiff ℝ 2 S)
+    (hs : ∀ θ : ℝ, Real.sin θ ≠ 0 → deriv (deriv S) θ + (Real.cos θ / Real.sin θ : ℝ) * deriv S θ -
+      (((M * om * Real.sin θ - m / Real.sin θ) ^ 2 : ℝ) : ℂ) * S θ = -(lam * S θ)) :
+    ∀ p : Coord 4, M < p 1 → Real.sin (p 2) ≠ 0 →
+      waveOpC (kerrBL M M) (fun q => (Complex.exp (-(Complex.I * om * q 0)) *
+        (u (tortE M (q 1)) * (((√(q 1 ^ 2 + M ^ 2))⁻¹ : ℝ) : ℂ))) * (S (q 2) * Complex.exp (Complex.I * m * q 3))) p = 0 :=
+  fun _ hr hsin => extremal_wave hM om m lam hu hr hsin hS (hs _ hsin)
 
 end RH.GravityLaw.Greybody

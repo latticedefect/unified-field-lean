@@ -9,6 +9,8 @@ import Vendor.FLT.Definitions.Def_DualIsogenyAPI
 import Vendor.FLT.Theorems.Thm_WeierstrassCurve_exists_isDualPair_of_mem_rationalHomSet
 import Vendor.FLT.Theorems.Thm_WeierstrassCurve_exists_mem_rationalHomSet_isDualPair_and_add_eq_smul_id
 import Vendor.Nov02.E8Hodge
+import Vendor.FLT.Theorems.Thm_WeierstrassCurve_exists_addMonoidHom_coe_eq_veluPointMap2
+import Vendor.FLT.Theorems.Thm_WeierstrassCurve_Affine_IsogenyEndDatum_exists_dualEndData_dual_mem_and_norm_eq_finrankAlong
 
 /-!
 # The isogeny step and the boost: heights scale by the degree, and the degree is the boost's
@@ -372,6 +374,311 @@ theorem mw_lattice_step (K : KneserData cartanQ) :
 
 end MWLattice
 
+/-! ## (e) From a naive-height bound to the canonical height -/
+
+section Limit
+
+open Filter Topology Height
+
+/-- **The limit step.** If `c₁`, `c₂` are the limits of `h(2ᵐ P)/4ᵐ` on two curves and an additive `φ` satisfies
+`|h(φP) − d h(P)| ≤ C`, then `c₂ ∘ φ = d · c₁`. -/
+theorem limit_scale {F : Type*} [Field F] [AdmissibleAbsValues F] [DecidableEq F]
+    {W₁ W₂ : WeierstrassCurve.Affine F} (c₁ : W₁.Point → ℝ) (c₂ : W₂.Point → ℝ)
+    (hc₁ : ∀ P, Tendsto (fun m : ℕ => ((2 ^ m) • P).naiveHeight / 4 ^ m) atTop (𝓝 (c₁ P)))
+    (hc₂ : ∀ P, Tendsto (fun m : ℕ => ((2 ^ m) • P).naiveHeight / 4 ^ m) atTop (𝓝 (c₂ P)))
+    (φ : W₁.Point →+ W₂.Point) (d C : ℝ) (hφ : ∀ P, |(φ P).naiveHeight - d * P.naiveHeight| ≤ C)
+    (P : W₁.Point) : c₂ (φ P) = d * c₁ P := by
+  have t := (hc₂ (φ P)).sub ((hc₁ P).const_mul d)
+  have h4 : Tendsto (fun m : ℕ => C / (4 : ℝ) ^ m) atTop (𝓝 0) :=
+    tendsto_const_nhds.div_atTop (tendsto_pow_atTop_atTop_of_one_lt (by norm_num))
+  have z : Tendsto (fun m : ℕ => ((2 ^ m) • φ P).naiveHeight / 4 ^ m -
+      d * (((2 ^ m) • P).naiveHeight / 4 ^ m)) atTop (𝓝 0) := by
+    refine squeeze_zero_norm (fun m => ?_) h4
+    rw [Real.norm_eq_abs, ← map_nsmul, mul_div_assoc', ← sub_div, abs_div,
+      abs_of_pos (by positivity : (0 : ℝ) < 4 ^ m)]
+    exact div_le_div_of_nonneg_right (hφ _) (by positivity)
+  have := tendsto_nhds_unique t z
+  linarith
+
+open RH.MordellWeil Alpoge.Corollaries
+
+/-- **On the tree's canonical height:** for an additive `φ : E_{A,B}(ℚ) → E_{A',B'}(ℚ)` with
+`|h(φP) − d h(P)| ≤ C`, `canon (φ P) = d · canon P` (from `canon_tendsto` on both curves). -/
+theorem canon_scale {A B A' B' : ℤ} (hd : negCubicDiscr A B ≠ 0) (hd' : negCubicDiscr A' B' ≠ 0)
+    (φ : ShortWeierstrassPoint A B →+ ShortWeierstrassPoint A' B') (d C : ℝ)
+    (hφ : ∀ P, |(φ P).naiveHeight - d * P.naiveHeight| ≤ C) (P : ShortWeierstrassPoint A B) :
+    canon (φ P) = d * canon P :=
+  limit_scale _ _ (canon_tendsto hd) (canon_tendsto hd') φ d C hφ P
+
+/-- With the bound, the pairing scales by `d`; and for a dual `ψ` of degree `n` with `|h(φP) − n h(P)| ≤ C`, the
+adjunction `⟨φP, Q⟩ = ⟨P, ψQ⟩` holds on `canon` and the dual scales by `n` (`isog_adjoint_of_height`,
+`isog_dual_height`): the named hypothesis of (c) reduced to a naive-height bound. -/
+theorem canon_isog_of_bound {A B A' B' : ℤ} (hd : negCubicDiscr A B ≠ 0) (hd' : negCubicDiscr A' B' ≠ 0)
+    {φ : ShortWeierstrassPoint A B →+ ShortWeierstrassPoint A' B'}
+    {ψ : ShortWeierstrassPoint A' B' →+ ShortWeierstrassPoint A B} {n : ℤ}
+    (hdual : AddMonoidHom.IsDualPair φ ψ n) (hn : n ≠ 0) (C : ℝ)
+    (hφ : ∀ P, |(φ P).naiveHeight - n * P.naiveHeight| ≤ C) :
+    (∀ P, canon (φ P) = n * canon P) ∧ (∀ P Q, pair (φ P) (φ Q) = n * pair P Q) ∧
+      (∀ P Q, pair (φ P) Q = pair P (ψ Q)) ∧ ∀ Q, canon (ψ Q) = n * canon Q := by
+  have hs : ∀ P, canon (φ P) = n * canon P := canon_scale hd hd' φ n C hφ
+  have hadj := isog_adjoint_of_height (canon_parallelogram hd') hdual hn hs
+  exact ⟨hs, isog_pair_scale φ n hs, hadj,
+    isog_dual_height (canon_parallelogram hd) (canon_parallelogram hd') hdual hadj⟩
+
+end Limit
+
+/-! ## (f) The naive-height bound for a map given by coprime forms -/
+
+section FormBound
+
+open Height MvPolynomial
+
+/-- **A map by homogeneous forms of degree `N` with Nullstellensatz certificates of degree `M`** changes the
+logarithmic height by `N` up to a constant: `|h(p(x)) − N h(x)| ≤ C`
+(`logHeight_eval_le'`, `logHeight_eval_ge'`, as in Mathlib's doubling bound). -/
+theorem abs_logHeight_eval_sub_le {K : Type*} [Field K] [AdmissibleAbsValues K] {ι ι' : Type*} [Fintype ι]
+    [Fintype ι'] {M N : ℕ} {p : ι' → MvPolynomial ι K} {q : ι × ι' → MvPolynomial ι K}
+    (hp : ∀ j, (p j).IsHomogeneous N) (hq : ∀ a, (q a).IsHomogeneous M)
+    (hcert : ∀ x : ι → K, ∀ k, ∑ j, (q (k, j)).eval x * (p j).eval x = x k ^ (M + N)) :
+    ∃ C, ∀ x : ι → K, |logHeight (fun j => (p j).eval x) - N * logHeight x| ≤ C := by
+  obtain ⟨C₁, hC₁⟩ := logHeight_eval_le' hp
+  obtain ⟨C₂, h⟩ := logHeight_eval_ge' (N := N) hq
+  refine ⟨max C₁ (-C₂), fun x => abs_sub_le_iff.mpr ⟨?_, ?_⟩⟩
+  · have := hC₁ x; linarith [le_max_left C₁ (-C₂)]
+  · have := h p (hcert x); linarith [le_max_right C₁ (-C₂)]
+
+/-- **The bound on points.** If `φ` sends `P` to a point whose `x`-representative is, up to a nonzero scalar, the forms
+`p` evaluated at that of `P`, then `|h(φP) − N h(P)| ≤ C`. -/
+theorem naiveHeight_bound_of_forms {K : Type*} [Field K] [AdmissibleAbsValues K]
+    {W₁ W₂ : WeierstrassCurve.Affine K} (φ : W₁.Point → W₂.Point) {M N : ℕ}
+    {p : Fin 2 → MvPolynomial (Fin 2) K} {q : Fin 2 × Fin 2 → MvPolynomial (Fin 2) K}
+    (hp : ∀ j, (p j).IsHomogeneous N) (hq : ∀ a, (q a).IsHomogeneous M)
+    (hcert : ∀ x : Fin 2 → K, ∀ k, ∑ j, (q (k, j)).eval x * (p j).eval x = x k ^ (M + N))
+    (hφ : ∀ P, ∃ c : K, c ≠ 0 ∧ (fun j => (p j).eval P.xRep) = c • (φ P).xRep) :
+    ∃ C, ∀ P, |(φ P).naiveHeight - N * P.naiveHeight| ≤ C := by
+  obtain ⟨C, hC⟩ := abs_logHeight_eval_sub_le hp hq hcert
+  refine ⟨C, fun P => ?_⟩
+  obtain ⟨c, hc, he⟩ := hφ P
+  have := hC P.xRep
+  rwa [he, logHeight_smul_eq_logHeight _ hc] at this
+
+/-- The forms of the `x`-map of a 2-isogeny with kernel `(a, 0)`: `[X : Z] ↦ [X² − aXZ + gZ² : XZ − aZ²]`. -/
+noncomputable def velu2Forms {K : Type*} [Field K] (a g : K) : Fin 2 → MvPolynomial (Fin 2) K :=
+  ![C 1 * X 0 ^ 2 + C (-a) * X 0 * X 1 + C g * X 1 ^ 2, C 1 * X 0 * X 1 + C (-a) * X 1 ^ 2]
+
+/-- Its certificates: `(X + βZ) p₀ + (γX + δZ) p₁ = X³`, `(Z/g) p₀ − (X/g) p₁ = Z³`. -/
+noncomputable def velu2Cert {K : Type*} [Field K] (a g : K) : Fin 2 × Fin 2 → MvPolynomial (Fin 2) K :=
+  fun ij => ![![C 1 * X 0 + C (a * (a ^ 2 - g) / g) * X 1, C (a * (2 * g - a ^ 2) / g) * X 0 + C (a ^ 2 - g) * X 1],
+    ![C (1 / g) * X 1, C (-1 / g) * X 0]] ij.1 ij.2
+
+theorem velu2Forms_hom {K : Type*} [Field K] (a g : K) (j : Fin 2) : (velu2Forms a g j).IsHomogeneous 2 := by
+  have CXX : ∀ {i : Fin 2} {c : K}, (C c * X (R := K) i ^ 2).IsHomogeneous 2 := isHomogeneous_C_mul_X_pow ..
+  have CXY : ∀ {i k : Fin 2} {c : K}, (C c * X (R := K) i * X k).IsHomogeneous 2 :=
+    .mul (isHomogeneous_C_mul_X ..) (isHomogeneous_X ..)
+  fin_cases j
+  · exact CXX.add CXY |>.add CXX
+  · exact CXY.add CXX
+
+theorem velu2Cert_hom {K : Type*} [Field K] (a g : K) (ij : Fin 2 × Fin 2) : (velu2Cert a g ij).IsHomogeneous 1 := by
+  have CX : ∀ {i : Fin 2} {c : K}, (C c * X (R := K) i).IsHomogeneous 1 := isHomogeneous_C_mul_X ..
+  obtain ⟨i, j⟩ := ij
+  fin_cases i <;> fin_cases j
+  · exact CX.add CX
+  · exact CX.add CX
+  · exact CX
+  · exact CX
+
+theorem velu2Cert_spec {K : Type*} [Field K] {a g : K} (hg : g ≠ 0) (x : Fin 2 → K) (k : Fin 2) :
+    ∑ j, (velu2Cert a g (k, j)).eval x * (velu2Forms a g j).eval x = x k ^ (1 + 2) := by
+  fin_cases k <;>
+    simp [velu2Cert, velu2Forms, Fin.sum_univ_two] <;> field_simp <;> ring
+
+end FormBound
+
+/-! ## (g) A 2-isogeny of the family `y² = x³ + Ax + B`, with its height theorem -/
+
+section Velu2
+
+open WeierstrassCurve WeierstrassCurve.Affine RH.MordellWeil Alpoge.Corollaries
+
+/-- Equal curves have the same points: the cast, additive, keeping `xRep`. -/
+def ptCast {F : Type*} [Field F] [DecidableEq F] {W W' : WeierstrassCurve F} (h : W = W') :
+    W.toAffine.Point →+ W'.toAffine.Point := by
+  subst h; exact AddMonoidHom.id _
+
+theorem xRep_ptCast {F : Type*} [Field F] [DecidableEq F] {W W' : WeierstrassCurve F} (h : W = W')
+    (P : W.toAffine.Point) : (ptCast h P).xRep = P.xRep := by
+  subst h; rfl
+
+/-- The target of the 2-isogeny with kernel `(a, 0)`: `A' = A − 5(3a² + A)`. -/
+def velu2A (A a : ℤ) : ℤ := A - 5 * (3 * a ^ 2 + A)
+
+/-- … and `B' = B − 7a(3a² + A)`. -/
+def velu2B (A B a : ℤ) : ℤ := B - 7 * a * (3 * a ^ 2 + A)
+
+theorem velu2_disc {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) :
+    negCubicDiscr A B = (3 * a ^ 2 + 4 * A) * (3 * a ^ 2 + A) ^ 2 ∧
+      negCubicDiscr (velu2A A a) (velu2B A B a) = -16 * (3 * a ^ 2 + A) * (3 * a ^ 2 + 4 * A) ^ 2 := by
+  have hB : B = -a ^ 3 - A * a := by linarith
+  subst hB
+  constructor <;> (simp only [negCubicDiscr, velu2A, velu2B]; ring)
+
+/-- **The isogenous curve is again elliptic.** -/
+theorem velu2_disc_ne {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDiscr A B ≠ 0) :
+    negCubicDiscr (velu2A A a) (velu2B A B a) ≠ 0 ∧ 3 * a ^ 2 + A ≠ 0 := by
+  obtain ⟨e1, e2⟩ := velu2_disc h
+  rw [e1] at hd
+  have h1 : 3 * a ^ 2 + 4 * A ≠ 0 := left_ne_zero_of_mul hd
+  have h2 : 3 * a ^ 2 + A ≠ 0 := fun h0 => hd (by rw [h0]; ring)
+  refine ⟨?_, h2⟩
+  rw [e2]
+  exact mul_ne_zero (mul_ne_zero (by norm_num) h2) (pow_ne_zero 2 h1)
+
+theorem velu2_equation {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) :
+    (shortWeierstrass A B).toAffine.Equation (a : ℚ) 0 := by
+  rw [Affine.equation_iff]
+  simp only [shortWeierstrass]
+  have : ((a ^ 3 + A * a + B : ℤ) : ℚ) = 0 := by rw [h]; simp
+  push_cast at this
+  linear_combination -this
+
+theorem velu2_gy (A B a : ℤ) : (shortWeierstrass A B).veluGy (a : ℚ) 0 = 0 := by
+  simp [veluGy, shortWeierstrass]
+
+theorem velu2_gx (A B a : ℤ) : (shortWeierstrass A B).veluGx (a : ℚ) 0 = ((3 * a ^ 2 + A : ℤ) : ℚ) := by
+  simp [veluGx, shortWeierstrass]
+
+/-- **Vélu's quotient of `E_{A,B}` by `(a, 0)` is `E_{A', B'}`.** -/
+theorem velu2_quotient (A B a : ℤ) :
+    (shortWeierstrass A B).veluQuotient2 (a : ℚ) 0 = shortWeierstrass (velu2A A a) (velu2B A B a) := by
+  have hgx := velu2_gx A B a
+  ext <;> simp only [veluQuotient2_a₁, veluQuotient2_a₂, veluQuotient2_a₃, veluQuotient2_a₄, veluQuotient2_a₆,
+    hgx] <;> simp [shortWeierstrass, velu2A, velu2B, b₂]
+  · ring
+  · ring
+
+theorem velu2_Δ {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDiscr A B ≠ 0) :
+    ((shortWeierstrass A B).veluQuotient2 (a : ℚ) 0).Δ ≠ 0 := by
+  rw [velu2_quotient]
+  have := (isElliptic_shortWeierstrass (velu2_disc_ne h hd).1).isUnit
+  exact this.ne_zero
+
+/-- **The 2-isogeny `E_{A,B}(ℚ) → E_{A',B'}(ℚ)` with kernel `(a, 0)`**: Vélu's point map, additive by
+`WeierstrassCurve.exists_addMonoidHom_coe_eq_veluPointMap2`, carried to the short form by `velu2_quotient`. -/
+noncomputable def velu2Hom {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDiscr A B ≠ 0) :
+    ShortWeierstrassPoint A B →+ ShortWeierstrassPoint (velu2A A a) (velu2B A B a) :=
+  haveI := isElliptic_shortWeierstrass hd
+  (ptCast (velu2_quotient A B a)).comp (Classical.choose (exists_addMonoidHom_coe_eq_veluPointMap2
+    (shortWeierstrass A B) two_ne_zero (velu2_equation h) (velu2_gy A B a) (velu2_Δ h hd)))
+
+theorem velu2Hom_xRep {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDiscr A B ≠ 0)
+    (P : ShortWeierstrassPoint A B) :
+    (velu2Hom h hd P).xRep = (veluPointMap2 two_ne_zero (velu2_equation h) (velu2_gy A B a) (velu2_Δ h hd) P).xRep := by
+  haveI := isElliptic_shortWeierstrass hd
+  have hs := Classical.choose_spec (exists_addMonoidHom_coe_eq_veluPointMap2
+    (shortWeierstrass A B) two_ne_zero (velu2_equation h) (velu2_gy A B a) (velu2_Δ h hd))
+  simp only [velu2Hom, AddMonoidHom.coe_comp, Function.comp_apply, xRep_ptCast]
+  rw [hs]
+
+/-- **The `x`-map of the 2-isogeny is the forms `velu2Forms a g`**, `g = 3a² + A`, up to a nonzero scalar. -/
+theorem velu2Hom_forms {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDiscr A B ≠ 0)
+    (P : ShortWeierstrassPoint A B) : ∃ c : ℚ, c ≠ 0 ∧
+      (fun j => (velu2Forms (a : ℚ) ((3 * a ^ 2 + A : ℤ) : ℚ) j).eval P.xRep) = c • (velu2Hom h hd P).xRep := by
+  have hg : ((3 * a ^ 2 + A : ℤ) : ℚ) ≠ 0 := by exact_mod_cast (velu2_disc_ne h hd).2
+  rw [velu2Hom_xRep]
+  cases P with
+  | zero =>
+    refine ⟨1, one_ne_zero, ?_⟩
+    funext j; fin_cases j <;> simp [velu2Forms]
+  | some x y hxy =>
+    by_cases hx : x = (a : ℚ)
+    · rw [veluPointMap2_some_of_eq _ _ _ _ hxy hx]
+      refine ⟨((3 * a ^ 2 + A : ℤ) : ℚ), hg, ?_⟩
+      subst hx
+      funext j; fin_cases j <;> simp [velu2Forms] <;> ring
+    · rw [veluPointMap2_some_of_ne _ _ _ _ hxy hx]
+      have hd0 : x - a ≠ 0 := sub_ne_zero.mpr hx
+      refine ⟨x - a, hd0, ?_⟩
+      funext j; fin_cases j
+      · simp [velu2Forms, velu2X, velu2_gx]
+        field_simp
+        ring
+      · simp [velu2Forms]
+        ring
+
+/-- **`ĥ(φP) = 2 ĥ(P)` for the 2-isogeny, with no hypothesis.** For `y² = x³ + Ax + B` with `4A³ + 27B² ≠ 0` and a
+rational root `a` of `x³ + Ax + B`: the 2-isogeny `φ` onto `y² = x³ + A'x + B'` (`A' = A − 5(3a² + A)`,
+`B' = B − 7a(3a² + A)`, again elliptic) satisfies `|h(φP) − 2h(P)| ≤ C`, so `canon (φ P) = 2 · canon P` and
+`⟨φP, φQ⟩ = 2 ⟨P, Q⟩`; it kills `(a, 0) ≠ 0`, so it is not a multiplication map. -/
+theorem velu2_canon {A B a : ℤ} (h : a ^ 3 + A * a + B = 0) (hd : negCubicDiscr A B ≠ 0) :
+    negCubicDiscr (velu2A A a) (velu2B A B a) ≠ 0 ∧
+      (∃ C, ∀ P, |(velu2Hom h hd P).naiveHeight - 2 * P.naiveHeight| ≤ C) ∧
+      (∀ P, canon (velu2Hom h hd P) = 2 * canon P) ∧
+      (∀ P Q, pair (velu2Hom h hd P) (velu2Hom h hd Q) = 2 * pair P Q) ∧
+      ∃ T : ShortWeierstrassPoint A B, T ≠ 0 ∧ T.xRep = ![(a : ℚ), 1] ∧ velu2Hom h hd T = 0 := by
+  have hd' := (velu2_disc_ne h hd).1
+  have hg : ((3 * a ^ 2 + A : ℤ) : ℚ) ≠ 0 := by exact_mod_cast (velu2_disc_ne h hd).2
+  obtain ⟨C, hC⟩ := naiveHeight_bound_of_forms (velu2Hom h hd) (velu2Forms_hom _ _) (velu2Cert_hom _ _)
+    (velu2Cert_spec hg) (velu2Hom_forms h hd)
+  have hC' : ∀ P, |(velu2Hom h hd P).naiveHeight - (2 : ℝ) * P.naiveHeight| ≤ C := fun P => by
+    simpa using hC P
+  have hs : ∀ P, canon (velu2Hom h hd P) = 2 * canon P := canon_scale hd hd' _ 2 C hC'
+  haveI := isElliptic_shortWeierstrass hd
+  have hns : (shortWeierstrass A B).toAffine.Nonsingular (a : ℚ) 0 :=
+    ((shortWeierstrass A B).toAffine.equation_iff_nonsingular).mp (velu2_equation h)
+  refine ⟨hd', ⟨C, hC'⟩, hs, isog_pair_scale _ 2 hs, .some _ _ hns, by simp, rfl, ?_⟩
+  have e := velu2Hom_xRep h hd (.some _ _ hns)
+  rw [veluPointMap2_some_of_eq _ _ _ _ hns rfl] at e
+  cases hφ : velu2Hom h hd (.some _ _ hns) with
+  | zero => rfl
+  | some x y hxy =>
+    rw [hφ] at e
+    simp at e
+
+end Velu2
+
+/-! ## (h) The degree of an isogeny endomorphism is the `n` of its dual pair -/
+
+section DegreeNorm
+
+open WeierstrassCurve WeierstrassCurve.Affine AlgebraicCurve
+
+/-- **The `n` of the dual pair is the degree.** For an isogeny endomorphism given by a function-field map `D.ι`
+(`IsogenyEndDatum`), `IsogenyEndDatum.exists_dualEndData_dual_mem_and_norm_eq_finrankAlong` gives a dual `σ` with
+`σ ∘ α = α ∘ σ = [deg]`, `deg = finrankAlong F D.ι`, and `α + σ = [t]`. Then for every height with the parallelogram law,
+`H ∘ α = deg · H` is the adjunction (`isog_height_iff_adjoint`, `deg > 0`), and with `H ≥ 0`, positive somewhere,
+`t² ≤ 4 deg` and the Frobenius graphs of `t/√deg` are positive (`endo_graphPositive`). -/
+theorem endDatum_degree_adjoint {F : Type*} [Field F] [DecidableEq F] [IsAlgClosed F] [CharZero F]
+    {W : WeierstrassCurve.Affine F} [W.IsElliptic]
+    [GenusOnePlaceGate W] [GenusOnePlaceGate.IsCentred W] [AbelTheorem W]
+    (hNs : ∀ D : IsogenyEndDatum W, NormFormulaAlong F D.ι D.hfin) (D : IsogenyEndDatum W) :
+    ∃ σ ∈ isogenyEndSubring W hNs, ∃ t : ℤ,
+      AddMonoidHom.IsDualPair (D.pointEnd (hNs D)) σ (finrankAlong F D.ι : ℤ) ∧
+      (D.pointEnd (hNs D) : W.Point →+ W.Point) + σ = t • AddMonoidHom.id _ ∧ 0 < finrankAlong F D.ι ∧
+      ∀ H : W.Point → ℝ, (∀ P Q, H (P + Q) + H (P - Q) = 2 * H P + 2 * H Q) →
+        ((∀ P, H (D.pointEnd (hNs D) P) = ((finrankAlong F D.ι : ℤ) : ℝ) * H P) ↔
+          ∀ P Q, RH.MordellWeil.polar H (D.pointEnd (hNs D) P) Q = RH.MordellWeil.polar H P (σ Q)) ∧
+        ((∀ P, 0 ≤ H P) → (∀ P, H (D.pointEnd (hNs D) P) = ((finrankAlong F D.ι : ℤ) : ℝ) * H P) →
+          (∃ P, 0 < H P) → (t : ℝ) ^ 2 ≤ 4 * (finrankAlong F D.ι : ℕ) ∧
+            RH.BsdRank.GraphPositive ((t : ℝ) / Real.sqrt (finrankAlong F D.ι : ℕ))) := by
+  obtain ⟨DD, hmem, hnorm⟩ := IsogenyEndDatum.exists_dualEndData_dual_mem_and_norm_eq_finrankAlong hNs D
+  have hdp : AddMonoidHom.IsDualPair (D.pointEnd (hNs D)) DD.dual (finrankAlong F D.ι : ℤ) := by
+    rw [← hnorm]; exact DD.isDualPair
+  have htr : (D.pointEnd (hNs D) : W.Point →+ W.Point) + DD.dual = DD.trace • AddMonoidHom.id _ := by
+    ext P
+    have := DFunLike.congr_fun DD.add_dual P
+    rw [AddMonoid.End.intCast_apply] at this
+    simpa using this
+  have hpos : 0 < finrankAlong F D.ι := by
+    letI := algebraAlong D.ι
+    haveI : Module.Finite W.FunctionField W.FunctionField := D.hfin
+    exact Module.finrank_pos
+  have hn : ((finrankAlong F D.ι : ℕ) : ℤ) ≠ 0 := by exact_mod_cast hpos.ne'
+  refine ⟨DD.dual, hmem, DD.trace, hdp, htr, hpos, fun H hH => ⟨isog_height_iff_adjoint hH hH hdp hn,
+    fun h0 hs ⟨P, hP⟩ => endo_graphPositive hH h0 hpos hdp htr hs hP⟩⟩
+
+end DegreeNorm
+
 end RH.PlaneJoins
 
 #print axioms RH.PlaneJoins.boostU_iterate
@@ -396,3 +703,23 @@ end RH.PlaneJoins
 #print axioms RH.PlaneJoins.curve_endo_graphPositive
 #print axioms RH.PlaneJoins.toIdx_zero_plane
 #print axioms RH.PlaneJoins.mw_lattice_step
+#print axioms RH.PlaneJoins.limit_scale
+#print axioms RH.PlaneJoins.canon_scale
+#print axioms RH.PlaneJoins.canon_isog_of_bound
+#print axioms RH.PlaneJoins.abs_logHeight_eval_sub_le
+#print axioms RH.PlaneJoins.naiveHeight_bound_of_forms
+#print axioms RH.PlaneJoins.velu2Forms_hom
+#print axioms RH.PlaneJoins.velu2Cert_hom
+#print axioms RH.PlaneJoins.velu2Cert_spec
+#print axioms RH.PlaneJoins.xRep_ptCast
+#print axioms RH.PlaneJoins.velu2_disc
+#print axioms RH.PlaneJoins.velu2_disc_ne
+#print axioms RH.PlaneJoins.velu2_equation
+#print axioms RH.PlaneJoins.velu2_gy
+#print axioms RH.PlaneJoins.velu2_gx
+#print axioms RH.PlaneJoins.velu2_quotient
+#print axioms RH.PlaneJoins.velu2_Δ
+#print axioms RH.PlaneJoins.velu2Hom_xRep
+#print axioms RH.PlaneJoins.velu2Hom_forms
+#print axioms RH.PlaneJoins.velu2_canon
+#print axioms RH.PlaneJoins.endDatum_degree_adjoint
