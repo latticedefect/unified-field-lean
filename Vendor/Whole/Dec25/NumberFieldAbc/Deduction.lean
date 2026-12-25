@@ -101,11 +101,22 @@ def NoCaseAt {F : Type} [Field F] [NumberField F] (x : F) : Prop :=
   ∀ (ε : ℝ) (s k : ℕ), IsBad ε s k F x →
     ∃ H, ht x ≤ H ∧ ∀ P : Params, P.s = s → P.k = k → P.H = H → False
 
-/-- For `ε₀ > 0` and a degree `d` there is `A` such that every point `x ≠ 0, 1` of a field of degree `d` satisfying
-`NoCaseAt x` satisfies the relative inequality at `ε₀`, `A`. -/
-theorem relativeInequality_at_point (ε₀ : ℝ) (hε₀ : 0 < ε₀) (d : ℕ) :
+/-- The no-parameters condition at a point, at the bad scales where also `exp(k³) (1 + log |disc F|)^θ ≤ ht x`. -/
+def NoCaseAtPow {F : Type} [Field F] [NumberField F] (θ : ℝ) (x : F) : Prop :=
+  ∀ (ε : ℝ) (s k : ℕ), IsBad ε s k F x →
+    Real.exp ((k : ℝ) ^ 3) * (1 + Real.log |(discr F : ℝ)|) ^ θ ≤ ht x →
+    ∃ H, ht x ≤ H ∧ ∀ P : Params, P.s = s → P.k = k → P.H = H → False
+
+theorem NoCaseAt.pow {F : Type} [Field F] [NumberField F] {x : F} (h : NoCaseAt x) (θ : ℝ) :
+    NoCaseAtPow θ x :=
+  fun ε s k hb _ => h ε s k hb
+
+/-- For `ε₀ > 0`, `θ ≥ 1` and a degree `d` there is `A` such that every point `x ≠ 0, 1` of a field of degree `d`
+satisfying `NoCaseAtPow θ x` satisfies `ht x ≤ (1 + ε₀) logarithmicRadical x + A (1 + log |disc F|)^θ`. -/
+theorem relativeInequality_at_point_pow (ε₀ : ℝ) (hε₀ : 0 < ε₀) (θ : ℝ) (hθ : 1 ≤ θ) (d : ℕ) :
     ∃ A : ℝ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ x : F, x ≠ 0 → x ≠ 1 →
-      NoCaseAt x → ht x ≤ (1 + ε₀) * logarithmicRadical x + A * (1 + Real.log |(discr F : ℝ)|) := by
+      NoCaseAtPow θ x →
+        ht x ≤ (1 + ε₀) * logarithmicRadical x + A * (1 + Real.log |(discr F : ℝ)|) ^ θ := by
   set η := ε₀ / (1 + ε₀) with hη
   have hηpos : 0 < η := by positivity
   have hη1 : η < 1 := by rw [hη, div_lt_one (by linarith)]; linarith
@@ -144,10 +155,14 @@ theorem relativeInequality_at_point (ε₀ : ℝ) (hε₀ : 0 < ε₀) (d : ℕ)
   have hL : 0 ≤ L := log_abs_discr_nonneg F
   have hR := logarithmicRadical_nonneg x
   have hApos : 0 < A := by simp only [A]; positivity
-  have hA : A ≤ A * (1 + L) := le_mul_of_one_le_right hApos.le (by linarith)
-  have hA0 : 0 ≤ A * (1 + L) := by positivity
+  have hLθ : 1 + L ≤ (1 + L) ^ θ := Real.self_le_rpow_of_one_le (by linarith) hθ
+  have hA : A ≤ A * (1 + L) ^ θ := le_mul_of_one_le_right hApos.le (by linarith)
+  have hA0 : 0 ≤ A * (1 + L) ^ θ := by positivity
   have hR0 : 0 ≤ (1 + ε₀) * logarithmicRadical x := by positivity
-  have hAht : A * (1 + L) < ht x := by linarith
+  have hAht : A * (1 + L) ^ θ < ht x := by linarith
+  have hk3 : Real.exp ((k : ℝ) ^ 3) ≤ A := by
+    simp only [A]
+    linarith [Real.exp_pos (1000 * (k : ℝ) ^ 10000), pow_nonneg (Nat.cast_nonneg (α := ℝ) s) 4]
   have hbad : IsBad (η / 100) s k F x := by
     refine ⟨by positivity, by linarith, hinit, hx0, hx1, by rw [hdeg]; exact hdlog, ?_, ?_⟩
     · -- the radical deficit
@@ -157,12 +172,13 @@ theorem relativeInequality_at_point (ε₀ : ℝ) (hε₀ : 0 < ε₀) (d : ℕ)
       rw [h2, div_mul_eq_mul_div, one_mul, le_div_iff₀ (by linarith)]
       linarith
     · -- the discriminant
-      have : Real.exp ((k : ℝ) ^ 3) ≤ A := by
-        simp only [A]
-        linarith [Real.exp_pos (1000 * (k : ℝ) ^ 10000), pow_nonneg (Nat.cast_nonneg (α := ℝ) s) 4]
-      nlinarith
-  obtain ⟨H, hxH, hP⟩ := h (η / 100) s k hbad
-  have hAH : A * (1 + L) < H := lt_of_lt_of_le hAht hxH
+      calc Real.exp ((k : ℝ) ^ 3) * (1 + L) ≤ A * (1 + L) ^ θ :=
+            mul_le_mul hk3 hLθ (by linarith) hApos.le
+        _ ≤ ht x := hAht.le
+  have hdisc : Real.exp ((k : ℝ) ^ 3) * (1 + L) ^ θ ≤ ht x :=
+    (mul_le_mul_of_nonneg_right hk3 (by positivity)).trans hAht.le
+  obtain ⟨H, hxH, hP⟩ := h (η / 100) s k hbad hdisc
+  have hAH : A * (1 + L) ^ θ < H := lt_of_lt_of_le hAht hxH
   have hHpos : 0 < H := lt_of_le_of_lt hA0 hAH
   -- `X = H^(1/1000)`.
   let X := Real.exp (Real.log H / 1000)
@@ -185,6 +201,16 @@ theorem relativeInequality_at_point (ε₀ : ℝ) (hε₀ : 0 < ε₀) (d : ℕ)
     linarith
   obtain ⟨q, T, qlo, qhi, teq⟩ := degree k (by linarith) hs4
   exact hP ⟨s, k, H, X, q, T, hs10, ⟨_, rfl⟩, hk, hX, hXH, qlo, qhi, teq⟩ rfl rfl rfl
+
+/-- For `ε₀ > 0` and a degree `d` there is `A` such that every point `x ≠ 0, 1` of a field of degree `d` satisfying
+`NoCaseAt x` satisfies the relative inequality at `ε₀`, `A` (the case `θ = 1` of `relativeInequality_at_point_pow`). -/
+theorem relativeInequality_at_point (ε₀ : ℝ) (hε₀ : 0 < ε₀) (d : ℕ) :
+    ∃ A : ℝ, ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d → ∀ x : F, x ≠ 0 → x ≠ 1 →
+      NoCaseAt x → ht x ≤ (1 + ε₀) * logarithmicRadical x + A * (1 + Real.log |(discr F : ℝ)|) := by
+  obtain ⟨A, hA⟩ := relativeInequality_at_point_pow ε₀ hε₀ 1 le_rfl d
+  refine ⟨A, fun F _ _ hdeg x hx0 hx1 h => ?_⟩
+  have := hA F hdeg x hx0 hx1 (h.pow 1)
+  rwa [Real.rpow_one] at this
 
 /-- If at every bad point some target height `H ≥ ht x` admits no parameters (over fields whose degree satisfies `Dg`),
 the relative inequality holds at every such degree, for every `ε > 0`. -/

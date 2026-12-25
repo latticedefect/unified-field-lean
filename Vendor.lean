@@ -13343,6 +13343,7 @@ import Vendor.Whole.Dec25.NumberFieldAbc.Data
 import Vendor.Whole.Dec25.NumberFieldAbc.Deduction
 import Vendor.Whole.Dec25.NumberFieldAbc.Divisors
 import Vendor.Whole.Dec25.NumberFieldAbc.FormR
+import Vendor.Whole.Dec25.NumberFieldAbc.ImagQuadratic
 import Vendor.Whole.Dec25.NumberFieldAbc.NumberFieldAbc
 import Vendor.Whole.Dec25.NumberFieldAbc.RationalCase
 import Vendor.Whole.Dec25.NumberFieldAbc.Saving

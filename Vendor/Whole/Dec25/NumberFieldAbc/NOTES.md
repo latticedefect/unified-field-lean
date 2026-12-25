@@ -9,9 +9,10 @@ Status: `UniformImpl` and the `d ≤ 6` form are proved from one open step, `NFP
 construction (`rat_probes`). Through the whole new pipeline that gives Alpöge's relative inequality at `F = ℚ`
 (`relativeAbc_rat`). Standard axioms throughout. No `sorry`, `axiom` or `native_decide`.
 
-The modules are not in `Vendor.lean` (the brief limited writes to this folder). The import line to add is
-`import Vendor.Whole.Dec25.NumberFieldAbc.RationalCase` (it imports the rest). Both
-`lake build Vendor.Whole.Dec25.NumberFieldAbc.NumberFieldAbc` and `…RationalCase` succeed through the queue.
+Committed as 95d27a895. The imaginary quadratic round (below) added `ImagQuadratic.lean` and generalized
+`relativeInequality_at_point` in `Deduction.lean` to an exponent `θ ≥ 1` (`relativeInequality_at_point_pow`,
+`NoCaseAtPow`; the old theorem is the case `θ = 1`). The modules are not in `Vendor.lean`. The import lines to add
+are `import Vendor.Whole.Dec25.NumberFieldAbc.RationalCase` and `import Vendor.Whole.Dec25.NumberFieldAbc.ImagQuadratic`.
 
 ## Route: OpenAI's one-target criterion, not the list reduction
 
@@ -111,11 +112,70 @@ For `ℚ` and imaginary quadratic fields (one archimedean place) the second poin
 an idea that OpenAI's `Rational/` folder does not contain. Alpöge's project 05 proves `UniformImpl` with its own Witt
 polynomial method (`P/AbcPolynomialMethod`, `P/EffectiveVojtaInequality/RestrictionOfScalars`, 2,254 modules).
 
+## Imaginary quadratic fields (Tom 2026-12-25: "try imaginary quadratic fields next")
+
+`ImagQuadratic.lean`. A field has one infinite place iff it has degree 1 or is imaginary quadratic
+(`finrank_of_card_eq_one`, `card_eq_one_of_imagQuadratic`). Proved, standard axioms:
+
+- `relativeAbc_onePlace_pow_of_probes (θ) (hθ : 1 ≤ θ) (h : NFProbesOnePlace θ)`: uniformly over all fields with one
+  infinite place, `ht x ≤ (1 + ε) logarithmicRadical x + A (1 + log |disc F|)^θ`.
+- `relativeAbc_imagQuadratic_pow_of_probes`: the same over imaginary quadratic fields.
+- `relativeAbc_imagQuadratic_of_probes (h : NFProbesOnePlace 1)`: the coordinator's statement word for word.
+- `relativeAbc_onePlace_of_probes (h : NFProbesOnePlace 1)`.
+- `probesOnePlace_of_probes : NFProbes (· ≤ 2) → NFProbesOnePlace θ`.
+
+Open: `NFProbesOnePlace θ`, the open step at one infinite place, at the bad points with
+`exp(k³) (1 + log |disc F|)^θ ≤ ht x`:
+
+```lean
+def NFProbesOnePlace (θ : ℝ) : Prop :=
+  ∀ (ε : ℝ) (s k : ℕ) (F : Type) [Field F] [NumberField F] (x : F),
+    Fintype.card (InfinitePlace F) = 1 → IsBad ε s k F x →
+    Real.exp ((k : ℝ) ^ 3) * (1 + Real.log |(discr F : ℝ)|) ^ θ ≤ ht x →
+      ∃ H, ht x ≤ H ∧ ∀ P : Params, P.s = s → P.k = k → P.H = H → Nonempty (NFData P ε F)
+```
+
+**Finding: the linear statement is out of reach of `one_target` with probes from forms.** OpenAI's
+`Effective.Params` fix the cheap replacement scales, with `H = X^1000`: coordinates `≤ exp(X^5)` and probes
+`≤ exp(3 T X^995)`. In an imaginary quadratic field every integer outside `ℤ` has `|·| ≥ √|D|/2`
+(`𝓞 F = ℤ + ℤω`, `Im ω = √|D|/2`), and a factor outside `ℤ + ℓ𝓞F` at the target stays outside `ℤ` at every
+replacement `y ≡ z (mod ℓ^s)`. Two constraints follow:
+
+- **Probe sizes (any form at integer labels).** The entry `h_ℓ(y)` (row `(ℓ,0)`, column `0`) of a replacement probe is
+  at least `(√|D|/2)^{T/2}`, so `log|D| ≲ H^{0.995}`: `θ ≥ 1000/995`.
+- **OpenAI's `replace_label`.** Its multipliers `u_i ≡ 1 (mod ℓ^s)` with `u₀A₀ + u₁A₁ = u₂A₂` have size at least about
+  `ℓ^s |A|^{1/2}`, and `|A_i(y)| ≥ (√|D|/2)^{Ω(1)}`, so `log|D| ≲ X^5 = H^{1/200}`: `θ > 200`.
+
+So the step OpenAI's construction can meet is `NFProbesOnePlace 201`. Exponents in `[1000/995, 200]` would need cheap
+replacements built another way. `θ = 1` would need a probe design other than OpenAI's forms, or other
+`Effective.Params` scales. These are arguments, not Lean theorems. The key fact `|D| ≤ 4 N(β)` for `β ∈ 𝓞 F \ ℤ`
+(from `disc(1, β) = det(P)² D` and `disc(1, β) = −4 (Im β)²`) is not formalized.
+
+### Building `NFProbesOnePlace 201` at imaginary quadratic fields: the plan
+
+The number-field form of OpenAI's `build`, with `|·|` the complex absolute value at the one place (mult 2, so
+`saves_of_divisors` reads `a − ∑_l log|δ_l| ≤ −ζ T H`):
+
+1. Triple: `x = α₀/α₂`, `α₀ + α₁ = α₂`, `(α_ℓ) = 𝔡 𝔞_ℓ` with `𝔞₀, 𝔞₁, 𝔞₂` pairwise coprime and `N𝔡` at most the
+   Minkowski bound (choose `𝔡` in the class of the denominator's inverse: `exists_ideal_in_class_of_norm_le`).
+   Relabel with signs so that entry 0 is smallest in absolute value; then `|α₂| ≤ 2|α₁|`.
+2. Factors: OpenAI's `group_powers` on ideals, `𝔞_ℓ = ∏ₓ 𝔤_{ℓ,x}^{x+1}`. Representatives `γ ∈ 𝔤` with
+   `|γ|² ≤ C √|D| N𝔤`; the cofactor goes into the exponent-1 factor, which `h_ℓ` does not use (`quota' = 0` there).
+3. Digits: coordinates in a reduced basis `1, ω`, each in base `B`. The factor polynomial is
+   `D(z_a) + ω D(z_b)` with OpenAI's digit polynomial `D`.
+4. Probe bounds at the complex place: OpenAI's 1-norm machinery (`Transcendence/Shared/MvPolynomial/Norm.lean`) is
+   generic over seminormed rings. Copy `abs_S_le` with coefficients mapped to `ℂ`; the cost is
+   `T K log(1 + |ω|) ≪ ζ T H`.
+5. Saving: ideals in place of elements (cofactors break coprimality of element divisors). This needs
+   `saves_of_divisors` with the blocks' entries in pairwise coprime ideals `𝔍_l` and `∑ log N𝔍_l` in the balance.
+6. Replacements: OpenAI's `replace_label` over `𝓞 F` (lifts mod `ℓ^s` in coordinates; Bézout modulo `ℓ^s` in
+   `𝓞 F/ℓ^s`). This is where `θ > 200` enters.
+7. Dimensions: crude bounds `card (Mon σ L) ≤ (L+1)^{card σ}` suffice (`aspect` needs `log(card Row / card Col) ≤ k⁶`).
+
 ## How to resume
 
-1. Imaginary quadratic fields first. There `NFProbesD` should follow from the ℚ construction (`rat_probes`) with an
-   integral basis `{1, ω}`. The data are the digits of the two coordinates, the class group handled by
-   `exists_ideal_in_class_of_norm_le`-type cofactors, and the archimedean bound at the single place. OpenAI's
-   `group_powers` (`Rational/ProbesGrouping.lean`) is already stated for any commutative monoid, so it applies to
-   ideals.
-2. Several archimedean places: the per-place gain above.
+1. Imaginary quadratic fields at `θ = 201`: the seven steps above, in a new module beside `ImagQuadratic.lean`.
+   Step 1 holds over every number field.
+2. `θ` below 200 at imaginary quadratic fields: cheap replacements of size `exp(X^5)` built without OpenAI's
+   multipliers.
+3. Several archimedean places: the per-place gain (see "Where the number-field step is hard").
