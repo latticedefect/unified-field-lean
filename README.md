@@ -210,6 +210,37 @@ What that one boost is, each a theorem in [PlaneJoins](Vendor/Whole/Dec24/PlaneJ
   the boost of a step is `z ↦ cz` and its shear is `z ↦ z + w`, the cosets of the Hecke operator (`boost_ptU`,
   `shear_ptU`). The closed path of a hole and the step at `p` are two clocks with no common period (`period_ne`).
 
+**And it is one Hecke operator up the ladder of number systems: integers, Gaussian integers, quaternions, octavians.**
+The dimension doubles, `1, 2, 4, 8`, and at each rung the elements of norm `p` number the units times one Hecke
+eigenvalue, `1 + p^{D/2 − 1}`, and the zeta function of the rung is `ζ(s) ζ(s − D/2 + 1)`:
+
+| rank `D` | number system | units | elements of norm `p` | zeta function of the rung | Lean |
+|---|---|---|---|---|---|
+| 1 | the integers | 2 | | the zeros of `ζ` are the zeros of the spectrum of the periodised ground state | `riemannZeta_eq_zero_iff_mellin_periodizedReg` |
+| 2 | the Gaussian integers | 4 | `4 (1 + χ₄(p))` | `4 ζ(s) L(χ₄, s)` | `two_squares_count`, `ZZ2_eq_zeta` |
+| 4 | the Hurwitz quaternions | 24 | `24 (p + 1)`, `p` odd | `8 (1 − 4^{1−s}) ζ(s) ζ(s − 1)` for `ℤ⁴` | `card_S_prime`, `jacobi_four_squares`, `ZZ4_eq_zeta` |
+| 8 | the octavians, `E8` | 240 | `240 (p³ + 1)` | `240 · 2^{−s} ζ(s) ζ(s − 3)` | `rE8_eq`, `thetaE8MF_eq_E4`, `ZE8_eq_zeta` |
+
+- **The shtuka's count at rank `2m` is the rung's eigenvalue times a bracket.** It is `[m]_p (1 + p^{m−1})`
+  (`photon_double`). On the Galois side each doubling tensors with one more two-dimensional block: rank 4 is
+  `(1 ⊕ χ) ⊗ (1 ⊕ χ)`, the left and right actions of the quaternions, and rank 8 is
+  `(1 ⊕ χ) ⊗ (1 ⊕ χ²) ⊗ (1 ⊕ χ³)` (`repAt_tower`, `photon_four`, `photon_eight`).
+- **The Riemann hypothesis is the same statement at every rung.** The zeros of the rung's spectrum lie on the two lines
+  `Re s = 1` and `Re s = D − 1` exactly when the Riemann hypothesis holds, at rank 8 and at rank 4; at rank 2 the two
+  lines are one and the statement is the Riemann hypothesis together with the one for `χ₄` (`rh_iff_e8Lines`,
+  `rh_iff_d4Lines`, `e8Lines_iff_d4Lines`, `d2Lines_iff`).
+- **Each doubling gives up one rule, and the ladder ends where the first cusp form enters.** The quaternions are
+  associative and not commutative, the octavians alternative and not associative, and the next doubling, of dimension
+  16, is not alternative (`quat_not_comm`, `oct_not_assoc`, `oct_alternative`, `sed_not_alternative`). At rank 16 the
+  count is no longer the photon alone: it is `τ(p)(1 + p)(1 + p²) + p⁴[7]_p + p⁷` (`mu16_tensor`).
+- **The rungs are restrictions of one another.** The step at 2 is multiplication by `1 + i` at ranks 2, 4 and 8, each
+  the restriction of the next (`cd_ladder_two`), and the shtuka exists with no hypothesis along the whole run
+  (`RH.HurwitzShtuka.doubling_run`). The quaternions of norm `ℓ` up to units are the `ℓ + 1` cosets of the integers'
+  Hecke operator (`hurwitz_covers`). On the half space over any lattice the step is a translation, a dilation and a
+  translation (`shE_hs`, `bo_hs`): over the integers these are the cosets of Hecke's operator on the half plane
+  (`boost_ptU`, `shear_ptU`), and over the Hurwitz order the coset matrices of the Hecke operator on hyperbolic
+  five-space (`stepM_mem_Hk`).
+
 **And its `L`-function is a sum over its covers.** A solution of Einstein's equations with a torus of symmetries has one
 cover for every sublattice of that torus, and each cover is again a solution, `log n` earlier in time for a cover of degree
 `n` (`cover_isGowdySolution`, `cover_pow_isGowdySolution`). For a Hecke wave `ψ` on such a universe:
@@ -528,6 +559,7 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 | Maaß forms on `PGL₂(ℤ)\ℍ` | the states of a universe near its singularity | | `RH.GravityLaw.Root.RootI`, `exists_hecke_wave` |
 | `E8`, Leech, `τ(n)`, 691 | the fluxes of a de Sitter vacuum; the rotation planes of the hole in dimension 8 | `E8` as four colours; the parity rule of flux at a face | `fluxes_in_E8`, `e8_glue`, `four_cubes_glue`, `mass_dvd_cuspDet` |
 | the even unimodular lattices of rank 8, 16, 24: one, two, twenty-four classes | the states of the vacuum at that rank; the one with no roots at rank 24 is the densest packing | the walk between the two states of rank 16 has gap `691 t(p)`; roots are the charged states | `niemeier`, `niemeier_optimal_iff`, `massGap16_of_ward` |
+| the elements of norm `p` in the Gaussian integers, the Hurwitz quaternions and `E8`: `4(1 + χ₄(p))`, `24(p + 1)`, `240(p³ + 1)` | the step at 2 at ranks 2, 4, 8, each the restriction of the next, balanced at infinity | SU(2) with Hurwitz plaquettes: the torus's partition function in the Hecke eigenvalues of level 2 | `two_squares_count`, `card_S_prime`, `rE8_eq`, `cd_ladder_two`, `hurwitz_torus` |
 | Kneser's neighbour step at `p`: the change of the shtuka | a Lorentz boost of rapidity `log p` between two shears; the photon's hole at `q = p²` between two extremal holes; curvature against flux | the Lorentz shift of the Yang–Mills Minkowski space | `map_nbrIso`, `step_holes`, `balance_shear`, `boostU_shift` |
 | the two legs of the shtuka, `p` and `∞` | the step is rational, integral away from `p`, and not unitary at infinity, where the boost stretches the plane by `p` | unipotent, Levi element `(p, 1)`, unipotent in the unitary group of the proof of GRH | `spStep_moves`, `spStep_frame_int_at`, `spStep_not_adapted_inf` |
 | the number of `p`-neighbours of an even unimodular lattice | `pᵏ Σ 2 cosh(j log p)`: the traces of the boosts of rapidity `j log p` | the lines on the quadric `L/pL` | `nbSet_boosts`, `kneser_of_line`, `quadric_count` |
@@ -626,6 +658,17 @@ These are claims and conjectures. Each says what is already a theorem and what i
     numbers; at rank 16 the walk between the two states has one vacuum and gap `691 t(p)` at every prime. Claim: the
     roots of a state are its massless charged particles, the 23 lattices with roots are vacua with gauge groups, Leech
     is the vacuum with none, and the densest packing is the state of least energy of the walk at every prime.
+
+20. **The gauge theory of dimension `D` carries the Hecke operator of the number system of dimension `D`.** Proved:
+    the counts `4(1 + χ₄(p))`, `24(p + 1)`, `240(p³ + 1)` and the zeta functions `ζ(s)ζ(s − D/2 + 1)` at ranks 2, 4,
+    8; the same Riemann hypothesis at every rung; the step as Hecke's cosets over the integers and over the Hurwitz
+    order; for SU(2), whose 24 Hurwitz units sit inside it, a plaquette weight of Hurwitz steps whose two-dimensional
+    loops and torus carry the Hecke eigenvalues of level 2. Not proved: a four-dimensional observable that carries
+    those eigenvalues, and the Hecke operators of hyperbolic three-space and nine-space in Lean. Claim: the unit
+    spheres `S⁰, S¹, S³, S⁷` of the four number systems are the gauge variables of dimensions 1, 2, 4 and 8 (the bit,
+    U(1), SU(2), the sphere of the octonions), with 2, 4, 24 and 240 lattice units; the steps of norm `p` on each
+    sphere are one Hecke operator, `1 + p^{D/2 − 1}`; and the ladder stops at 8 because at 16 the algebra is no longer
+    alternative and the photon is no longer alone.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.

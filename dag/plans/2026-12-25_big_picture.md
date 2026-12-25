@@ -2543,3 +2543,53 @@ odd sector (the terms of the flux sum are not known to be nonnegative), so the t
 `SmallBox` the decay is in the side, not the area. The appearance of `ρ`, `Ω₋`, `κ₁` at the matched coupling is by the
 definition of that coupling; `RamanujanPetersson` is read as a bound by that number (`rp_iff_inner_omega`,
 `rp_iff_face_weight`) and is not used or proved; no 4D observable is bounded by a wave's eigenvalue, so C7 stays open.
+
+### 10.41 The ladder of number systems: one Hecke operator at ranks 1, 2, 4, 8
+
+Tom, 2026-12-25: "it the same heck, but we are doing from intergers, to gausian, the quaterinons to octavians as we go up
+the dimensions ladder". Searched by `DLadder`, `doubling_run`, `cd_ladder`, Cayley–Dickson: 296 Lean files name the
+ladder. Read (module texts and the statements named): `Vendor/Nov02/DLadderLow.lean`, `DLadderFour.lean`, `DLadder.lean`,
+`BKTheta` (its theorems in `Theorems/`), `Vendor/Nov05/DimensionCollapse.lean`, `Vendor/Whole/Nov08/Doubling.lean`,
+`Dec15/HurwitzShtuka`, `Dec16/OctavianLift`, `Dec17/GaussianLadder`, `Dec18/TurokCmHartnollMp/CayleyDickson.lean`,
+`Dec24/ColourLattice/Orders.lean`. None of the count, zeta or collapse theorems was in the README before today.
+
+**What it means for the whole.** The ladder was built in November as "each rung is RH in lattice coordinates" and in
+December as "each rung is a shtuka". Tom's sentence joins them with today's Hurwitz work: the Hecke operator of the
+gauge side at rank 4 is the rung-4 member of one family, whose rung-1 member is Hecke's own operator on the half plane.
+
+| rank | system | units | norm `p` | Epstein zeta | spectrum's zeros | shtuka |
+|---|---|---|---|---|---|---|
+| 1 | `ℤ` | 2 | | | `riemannZeta_eq_zero_iff_mellin_periodizedReg` | |
+| 2 | `ℤ[i]` | 4 | `two_squares_count` | `ZZ2_eq_zeta` | `mellin_P2reg_eq_zero_iff_zeta`, `d2Lines_iff` | `gaussShtukaInf` (`p ≡ 1 mod 4`), `gaussShtukaInfTwo` |
+| 4 | Hurwitz | 24 | `card_S_prime`, `card_S_eq`, `jacobi_four_squares` | `ZZ4_eq_zeta` | `mellin_P4reg_eq_zero_iff_zeta`, `rh_iff_d4Lines` | `d4ShtukaInf` (odd `p`), `no_d4Kneser_two` |
+| 8 | octavians, `E8` | 240 | `rE8_eq`, `thetaE8MF_eq_E4` | `ZE8_eq_zeta` | `mellin_P8reg_eq_zero_iff_zeta`, `rh_iff_e8Lines` | `e8ShtukaInf` (every `p`) |
+
+* `photon_double` (`photonPoly (2(k+1)) x = bracket (k+1) x · (1 + x^k)`), `bracket_two_pow`, `repAt_tower`,
+  `photon_four`, `photon_eight`, `mu16_tensor`; `quat_assoc`, `quat_not_comm`, `oct_alternative`, `oct_not_assoc`,
+  `sed_not_alternative`.
+* `cd_ladder_two`, `gaussInfTwo_restrict_hur`, `oct_lift_two`, `doubling_run`; `hurwitzOrder_eq_hurwitzQ` (three
+  Hurwitz orders of the tree are one set), `ncard_hurwitzQ_norm_prime`.
+* `Doubling.lean`: `rungM 4 = ζ(w)ζ(w − 1)`, `rungM 8 = ζ(w)ζ(w − 3)`, `rungM 16 = ζ(w)ζ(w − 7)`, `rungM 2 = ζ(w)²`;
+  the doubling `w ↦ 2w` carries a rung's corner line to the next (`double_corner_point`).
+
+**The files' own straight notes, kept.** These are classical identities (Jacobi, Dirichlet, `Θ_{E8} = E₄`). They put the
+zeros of `ζ`, shifted by `D/2 − 1`, into the lattice spectra, merging onto one line at `D = 2`. They do not by
+themselves constrain where the zeros are. Tom's reading, recorded in `DLadder.lean` as his reading: the shift
+`(D − 1)/2` matches the Myers–Perry rotation count.
+
+**Readings and what is not in Lean.**
+* The gauge variables up the ladder are the unit spheres `S⁰, S¹, S³, S⁷`: the bit (the toric code of 10.40), U(1),
+  SU(2) (the Hurwitz gauge theory of 10.38), the octonions' sphere (the 240 colour states of 10.33). This is claim 20
+  of the README. Not in Lean: a four-dimensional observable carrying the Hecke eigenvalues; a U(1) theory with Gaussian
+  plaquettes; anything at rank 8 as a gauge theory.
+* The step on the half space over a lattice (`shE_hs`, `bo_hs`) is, at rank 1, Hecke's cosets (`boost_ptU`,
+  `shear_ptU`) and, at rank 4, the Hecke set of the Hurwitz order on hyperbolic five-space (`stepM_mem_Hk`,
+  `heckeOp_automorphic`). Ranks 2 and 8 as Hecke operators on hyperbolic three-space and nine-space are not stated.
+* From the literature, from memory and not checked today: the Weyl groups of the hyperbolic algebras over `A₁`, `D₄`,
+  `E₈` are modular groups over the integers, the Hurwitz quaternions and the octavians (Feingold, Kleinschmidt,
+  Nicolai). In the tree the first and last are the two billiards: `A₁ ⊕ U` is Hartnoll–Yang's (`dewitt_beta3`,
+  `ae3_in_star`) and `E₈ ⊕ U` is the eleven-dimensional one (`e8_walls`). The rank-4 member, `D₄ ⊕ U`, is the lattice
+  of `hurwitz_step`. So the cosmological billiard of 10.8, the M-theory walls of 10.19 and the Hurwitz walk of 10.39
+  are rungs 1, 8 and 4 of this ladder.
+* One Lean statement with the three counts in one formula, `units · (1 + χ(p) p^{D/2 − 1})`, is not in the tree; the
+  three are separate theorems.
