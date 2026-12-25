@@ -191,7 +191,8 @@ theorem w456075 {n m p T l : ℕ} (hp : 0 < p) {x : ℝ≥0∞} (hx : x ^ T = 2�
       rw [← ENNReal.mul_le_mul_iff_right hp0 w167635]
       convert hg using 1 <;> ring
     · simp [hi, w587820]
-  have w728137 := Finset.prod_le_prod (fun v (_ : v ∈ Finset.univ) => hf v)
+  -- PORT: their `Finset.prod_le_prod` (ordered monoids, one argument) is our `Finset.prod_le_prod'`; our unprimed one is their `prod_le_prod₀`
+  have w728137 := Finset.prod_le_prod' (fun v (_ : v ∈ Finset.univ) => hf v)
   rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_mul_distrib,
     Finset.prod_pow_eq_pow_sum, ← Nat.cast_prod, ← Nat.cast_prod] at w728137
   have hC : ∀ c : ℕ, ∏ v : Fin n × Fin (m + 1), (if v.1 = i then v.2.val + c else 1) =

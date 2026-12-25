@@ -137,7 +137,8 @@ lemma v005872 (H : w234013 x c c₂ C) (E : w038836 V w196953 x C T h i₀ i₁ 
       (show i + (3 + 3 * l) ≤ i₁ by omega)
       hN (by omega) (by omega) (((Nat.pow_le_pow_left (by omega) 5).trans w675626).trans w247127)
       (((Nat.mul_le_mul_left _ (by omega)).trans w573568).trans w247127) (hn.mul_left _) (hw.trans w247127) hW
-      (le_trans (by gcongr; omega) w573381) (le_trans (by gcongr; exact w168669 w187560) hM)
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+      (le_trans (by gcongr <;> omega) w573381) (le_trans (by gcongr; exact w168669 w187560) hM)
       fun W' k' a b => ih (i + 3) W' _ k' _ (by omega) (by omega) le_rfl (by omega) (by omega) (by omega) w187560 b
     refine w746408 L ⟨?_, ?_, ?_, le_rfl, ?_⟩ (hF.v121055 hi (by omega) hi')
     · show 3 + 3 * l ≤ 3 * (l + 1)

@@ -858,3 +858,123 @@ with `c = 12J` it is a quarter of the area. `c = 12J` and the two temperatures a
 
 Corrections the builders made to the briefs: the entropy of the flips is bounded below, not above, by the two-outcome entropy
 of the flip probability; the thermal heat is not extensive at fixed length; the right entropy is not the heat.
+
+## 26. The zeta function of an elliptic curve over `ℚ` from its point counts: zeros on `½` and `3/2`, poles on `1`, 2026-12-25 night
+
+Tom, after John Baez's "Post-Millennium Problem 1" (reciprocity and the Grand Riemann hypothesis, whose third consequence is
+that the zeta of a variety has its zeros on the lines `Re s = (k + 1)/2` of even `k` and its poles on those of odd `k`): "Build
+the join. State ζ(s)ζ(s−1)/L(E,s) from point counts; zeros on ½, 3/2, poles on 1". `Vendor/Whole/Dec25/CurveZeta/`, 3
+modules, namespace `RH.CurveZeta`, every theorem below with the three standard axioms only (`#print axioms` at the end of
+`HasseWeil.lean`).
+
+- **The points over every `𝔽_{pⁿ}`** (`PointCounts.lean`, `count_eq`, `count_eq_complex`): for an elliptic curve `W` over
+  `𝔽_p` and every `n ≥ 1`, `#W(𝔽_{pⁿ}) = pⁿ + 1 − (αⁿ + βⁿ)`, `α + β = p + 1 − #W(𝔽_p)`, `αβ = p`. Built on the Fermat
+  tree's trace formula on the Tate module (`trace_frobenius_tateModule_eq_card_add_one_sub`) and its relation
+  `σ² − aσ + p = 0` (`rep_sq_sub_smul_add_eq_zero`, `frobCharEqOnPoints`), with `TateModule.finrank_eq_two`. New: the
+  Frobenius of `𝔽_{pⁿ}` on the Tate module is the `n`-th power of the Frobenius of `𝔽_p` (`rep_frobN`); the base change of
+  `W` to `𝔽_{pⁿ}` and `W` are one curve over `𝔽̄_{pⁿ}` by `rfl`, so the two Tate modules are one module. Checked against
+  Sage's counts for four curves and `n ≤ 5`, the supersingular `y² = x³ − x` at `p = 7` among them (all equal).
+- **The local zeta function** (`LocalZeta.lean`, `localZeta_eq`): `exp (Σ_n #W(𝔽_{pⁿ}) p^{−ns}/n) =
+  (1 − p^{−s})⁻¹ (1 − p^{1−s})⁻¹ (1 − a_p p^{−s} + p^{1−2s})` for `Re s > 2`. No Hasse bound is assumed: the count at `n = 2`
+  is not negative, so `|α|² ≤ p² + p + 1 < p⁴`.
+- **The global zeta function** (`HasseWeil.lean`). `zetaFactor`: at a good prime Weil's factor from the counts of the
+  reduction of a minimal model (`redCurve`); at the finitely many bad primes the motive's factor (Mathlib's point type counts
+  only the nonsingular points of a singular cubic). `hasProd_zetaFactor`: the Euler product converges to
+  `curveZeta E s = ζ(s) ζ(s − 1) / L(E, s)` for `Re s > 2`, matched to Mathlib's local polynomial by OpenAI's
+  `localPolynomial_eq` and `redPair_equiv`.
+- **Zeros and poles, right of `0`.** `zeros_on_lines`: every zero is on `Re s = ½` (from `ζ(s)`) or `Re s = 3/2` (from
+  `ζ(s − 1)`), `L(E, s) ≠ 0` there and the function is holomorphic there; from `RH.riemann_hypothesis` (Alpöge) and OpenAI's
+  `curveL_zero_re_eq_one`. `poles_on_line`: every zero of `L(E, s)` other than `s = 1` is on `Re s = 1`, the numerator does
+  not vanish there, and it is a pole of exactly its order. `pole_one`: the pole at `s = 1` has order `rank E(ℚ) + 1`
+  (`order_curveL_eq_finrank`, the rank statement of BSD). `pole_two`: a simple pole at `s = 2`, from `ζ(s − 1)`.
+- What it teaches: Baez's lines for a curve are three proofs that do not know each other. Fermat's tree gives the counts (the
+  rationality of `H¹` at every good prime), Alpöge gives `H⁰` and `H²` (one theorem, `ζ`, used twice, shifted by one), OpenAI
+  gives `H¹` (the Riemann hypothesis for `L(E, s)`). BSD then reads off the order of the pole at `s = 1`: the zeta function of
+  the curve sees the rank as `−ord_{s=1} = rank + 1`.
+- Correction to the statement as Baez gives it: the poles are on `Re s = 1` except the simple pole at `s = 2`, the pole of the
+  motive `ℚ(−1)` of `H²` at the edge of its strip; the pole at `s = 1` is the same kind of pole for `H⁰`, merged with the zeros
+  of `L(E, s)`. Not proved: the bad primes from point counts (the counts of a singular cubic, `pⁿ − a_pⁿ` nonsingular points,
+  which would add `∏_{p | N}(1 − p^{−s})`, zeros on `Re s = 0` only); the higher symmetric powers of OpenAI's 19 December
+  paper, which their Lean does not formalize either.
+
+## 27. The running of the coupling in Root II: it runs to zero at every time, and what that does to the insertions, 2026-12-25 night
+
+Tom: "keep going on the running of the coupling". First a reading with no Lean (seven readers, a synthesiser, a checker),
+then two finders who returned the table of tree hits for each statement and wrote no Lean, then two builders held to that
+table. `RootIILimit/Run{Gap, Physical, Cover, Tests}.lean`: 4 modules, 56 theorems with `#print axioms`, standard, no `sorry`,
+in `Vendor.lean`. Three independent checkers: soundness confirmed; meaning confirmed with caveats (one sentence false as
+worded, corrected); `RunTests` confirmed.
+
+**What it comes to.**
+- The gap of the lattice is bounded by the square of the slope of the insertions (`gap_le_scale`), and the rate of the Gowdy
+  evolution is `ħZ(n+1)/2L` (`gRen_rate`). Together: at the slope the window statement allows, `C/√(ħZ)`, the gap of the
+  evolution in the time `τ` is bounded in the number of points at every time (`rate_gap_bounded`). With the uniform gap at
+  weak coupling (`weakGap`) the coupling factor runs to zero, `Z ħ n → 0` (`Z_zero_normalised`), for any choice that proves
+  `GowdyExistenceWith` with such insertions (`root_gap_bound`). So the coupling of Root II does not run to a value: `g² = ħZe^τ`
+  tends to `0` at every time, in the window statement as it does for bounded slopes (`core_Z_zero`).
+- The clause `tests`, tried on constant test functions, then says what that normalisation costs
+  (`tendsto_charFun_of_uniformTests`): an observable scaled up by `1/√Z` needs its average over the whole lattice to tend to
+  `0` in the starting states. Where one observable is bounded below by a positive constant this fails, and there are no limit
+  fields either (`not_uniformTests_scaled`, `not_hasFields_scaled`). So the factor that the running puts on the insertions
+  cannot be put on the part of the field that is constant along the circle, unless that part is centred.
+
+**The modules.**
+- `RunGap`. `gap_le_scale`: if every sequence of lattices has a further subsequence with a limit field that has the clauses
+  and the clause on the evolution (`HasFields`), and the insertions at the time `τ` have slope at most `C·S(n)`, then
+  `(n+1)·gapN ≤ C·S(n)²` for every `n`, for any coupling. Stated from the limit fields, in the form of `root_ceiling`, so it
+  applies to `RootIIRen` and `RootIIWindow` themselves (`hasFields_of_root`) and not only to the route through `CoreInputs'`
+  (`hasFields_of_core`). `gap_closes` is the case `S = 1`, `gRen`, recovered in an `example`.
+- `RunPhysical`. `rate_gap_bounded`, `physGap_bounded` (normalised slopes: the gap of the evolution is bounded; the two units
+  differ by `e^τ`, `physGap_eq_rate`); `rate_gap_zero` (bounded slopes: it tends to `0`); `Z_zero_normalised`;
+  `coupling_floor` (any coupling, bounded slopes: one `ε₀` with `ε₀ < eps g n τ` for all large `n`, at every time);
+  `box_time` (a box of the one-box method at these couplings needs a time bounded below in units of `τ`);
+  `root_gap_bound`, `exists_gap_bound`, `renWindow_iff_of_limits` (where the fields exist the clause `Z → 0` inside `RenWindow`
+  is forced by the rest). Conditional on the unproved `ExpGap`: `log_zero_of_expGap`, `zLog_excluded_of_expGap`.
+- `RunCover`. A factor `Z(ħ, n)` with `Z → 1` as `ħ → 0` at each `n` has the covariance of the covers for one `c ≠ 0` exactly
+  when it is `1` (`covariant_iff_one`), and then has no limit fields (`no_fields_covariant`,
+  `no_fields_covariant_normalised`). A factor that depends on the circle through `ħ/L` serves every cover
+  (`family_covariant`).
+- `RunTests`. `tendsto_unscaled_of_uniformTests` (with insertions `ζ_n·f`, `ζ_n → ∞`, the field of the unscaled observable
+  smeared with a constant acts as the identity on every made state in the limit), `tendsto_charFun_of_uniformTests`,
+  `not_uniformTests_scaled`, `not_core_scaled`, `no_field_scaled`, `not_hasFields_scaled` (by tightness of the laws, Lévy's
+  theorem from Mathlib), `renWindow_not_core` (separating observables in `RenWindow` at the logarithmic point for which
+  `CoreInputs'` fails for every table, circle, `ħ`, evolution, rate and phase).
+
+**What the checkers said, and it stands in the docstrings.**
+- All of it is necessary conditions. No instance of `HasFields`, `CoreInputs'` or `RootIIWindow` is known; these theorems
+  could be vacuous. `RootIIWindow` is neither proved nor refuted.
+- The bound on the gap is from above only; nothing bounds `rate · gapN` from below. The first name, "gap equation", was
+  dropped for that reason.
+- `gap_le_scale` is generic: it uses the evolution only at equal times, the energy an insertion costs, and one pair of
+  fields that do not commute. The billiard table enters only through `weakGap`, the Gowdy couplings only through `gRen_rate`.
+- `Z_zero_normalised` is the argument of `core_Z_zero` run along a subsequence. For data already in `RenWindow`, `Z → 0` is a
+  hypothesis; what is new there is the bound and that the clause is redundant.
+- The cover statement needs `Z → 1` as `ħ → 0`: `Z = 1/(n+1)` serves every cover and runs to `0` (compiled by the checker).
+  It is a scaling argument, and it does not reach `GowdyExistenceWith`, which chooses `Z` after `L`.
+- `RunTests` excludes `ζ·f` with nothing subtracted and one observable bounded below. It does not exclude insertions with a
+  constant subtracted, and it does not touch the tree's witness `smoothObs` (every bump vanishes somewhere; compiled by the
+  checker). For `smoothObs` with nothing subtracted the first theorem says, on paper, that the average of every bump tends
+  to `0`: the points would have to leave every compact part of the table.
+
+**What the reading found already there, and corrected.**
+- The Yang–Mills counterpart, the exponent of the box against the running coupling, is ym_gap's `MixingExponent.lean` of
+  2026-11-18 (`bounded_below_exponent`, `unbounded_above_exponent`). Not rebuilt.
+- "Scale is time" (`flow_cover`, `flow_degree`) keeps the number of points fixed. It is a covariance and not the running; it
+  constrains how `Z` may depend on `ħ` and `L` (`RunCover`).
+- `ExpGap` is neither supported nor refuted: the one numerical test against it used a circle in place of the table.
+- The sign of the running is not settled: the lattice inputs need the bare coupling to fall as the lattice is refined, the
+  one-loop law for a target with `Ric = −g` (`isEinstein_gowdyTarget`) points the other way, and nothing joins that theorem
+  to `Z`.
+
+**Readings, by hand, not in Lean.**
+- The running as a clock. `eps (gRen Z ħ) n τ ≤ ε₀` exactly when `τ ≥ −log(ħ Z ħ n) − ½ log ε₀`. So each lattice has a last
+  time before it enters the weak window, where its gap is that of one table and no field survives; `coupling_floor_normalised`
+  says that this time recedes to infinity, towards the singularity, as the lattice is refined. `Decouples` asks the limit to
+  become independent billiards from a time that does not depend on the number of points.
+- The circle as one body. With `Z → 0` the part of the field that is constant along the circle has inertia `L/(ħZ)`, and
+  its levels close up (`rate_gap_zero` is consistent with this); the waves, measured in `√(ħZ)`, keep a gap. A constant test
+  function against a scaled insertion probes the first with the normalisation of the second.
+
+**Open.** A window statement in which the average over the circle is treated apart (test functions of mean zero for the
+scaled insertions, or centred insertions): a choice about the statement. A lower bound on `rate · gapN`. The lower end of
+the window from the limit fields. `ExpGap`.

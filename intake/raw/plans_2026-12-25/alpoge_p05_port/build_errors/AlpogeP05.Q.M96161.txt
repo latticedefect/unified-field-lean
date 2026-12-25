@@ -1,0 +1,248 @@
+✔ [2442/2443] Built AlpogeP05.Q.M65999 (3.6s)
+✖ [2443/2443] Building AlpogeP05.Q.M96161 (9.9s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/Q/M96161.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/Q/M96161.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/Q/M96161.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/Q/M96161.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/Q/M96161.setup.json --json
+error: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:46:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coeff ?m 1
+in the target expression
+  ρ (0 + ∑ c, J c • w c) ((AddMonoidAlgebra.coeff 1) J) ((AddMonoidAlgebra.coeff 1) J)
+
+R C G : Type
+inst✝² : CommRing R
+inst✝¹ : Fintype C
+inst✝ : AddCommMonoid G
+ρ : G → R → R → Prop
+h0 : ∀ (d : G), ρ d 0 0
+h1 : ρ 0 1 1
+ha : ∀ (d : G) (p p' q q' : R), ρ d p p' → ρ d q q' → ρ d (p + q) (p' + q')
+hm : ∀ (d e : G) (p p' q q' : R), ρ d p p' → ρ e q q' → ρ (d + e) (p * q) (p' * q')
+u w : C → G
+M M' : C → C → R
+h : ∀ (c c' : C), ρ (u c + w c') (M c c') (M' c c')
+I J✝ : C → ℕ
+hs : ∀ {ι : Type} (s : Finset ι) (d : G) (f g : ι → R), (∀ i ∈ s, ρ d (f i) (g i)) → ρ d (∑ i ∈ s, f i) (∑ i ∈ s, g i)
+σ : G → MvPolynomial C R → MvPolynomial C R → Prop :=
+  fun d F F' => ∀ (J : C →₀ ℕ), ρ (d + ∑ c, J c • w c) (F.coeff J) (F'.coeff J)
+J : C →₀ ℕ
+⊢ ρ (0 + ∑ c, J c • w c) ((AddMonoidAlgebra.coeff 1) J) ((AddMonoidAlgebra.coeff 1) J)
+error: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:49:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coeff ?n (?p * ?q)
+in the target expression
+  ρ (d✝ + e✝ + ∑ c, J c • w c) ((F✝ * E✝).coeff J) ((F'✝ * E'✝).coeff J)
+
+R C G : Type
+inst✝² : CommRing R
+inst✝¹ : Fintype C
+inst✝ : AddCommMonoid G
+ρ : G → R → R → Prop
+h0 : ∀ (d : G), ρ d 0 0
+h1 : ρ 0 1 1
+ha : ∀ (d : G) (p p' q q' : R), ρ d p p' → ρ d q q' → ρ d (p + q) (p' + q')
+hm : ∀ (d e : G) (p p' q q' : R), ρ d p p' → ρ e q q' → ρ (d + e) (p * q) (p' * q')
+u w : C → G
+M M' : C → C → R
+h : ∀ (c c' : C), ρ (u c + w c') (M c c') (M' c c')
+I J✝ : C → ℕ
+hs : ∀ {ι : Type} (s : Finset ι) (d : G) (f g : ι → R), (∀ i ∈ s, ρ d (f i) (g i)) → ρ d (∑ i ∈ s, f i) (∑ i ∈ s, g i)
+σ : G → MvPolynomial C R → MvPolynomial C R → Prop :=
+  fun d F F' => ∀ (J : C →₀ ℕ), ρ (d + ∑ c, J c • w c) (F.coeff J) (F'.coeff J)
+s1 : σ 0 1 1
+d✝ e✝ : G
+F✝ F'✝ E✝ E'✝ : MvPolynomial C R
+a : σ d✝ F✝ F'✝
+b : σ e✝ E✝ E'✝
+J : C →₀ ℕ
+⊢ ρ (d✝ + e✝ + ∑ c, J c • w c) ((F✝ * E✝).coeff J) ((F'✝ * E'✝).coeff J)
+error: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:60:6: Type mismatch
+  hs ?m.340 ?m.341 ?m.342 ?m.343 fun p x => ?m.346
+has type
+  ρ ?m.341 (∑ i ∈ ?m.340, ?m.342 i) (∑ i ∈ ?m.340, ?m.343 i)
+but is expected to have type
+  ρ (u c + ∑ c, J c • w c) ((∑ c_1, (monomial (Finsupp.single c_1 1)) (M c c_1)).coeff J)
+    ((∑ c_1, (monomial (Finsupp.single c_1 1)) (M' c c_1)).coeff J)
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:59:26: This simp argument is unused:
+  coeff_sum
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [v957874, coeff_monomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:59:37: This simp argument is unused:
+  coeff_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [v957874, coeff_sum]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:73:15: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coeff ?d ?φ
+in the target expression
+  (∏ c, (v957874 fun c' => M (e c) (e c')) ^ (I ∘ ⇑e) c).coeff (v208596 (J ∘ ⇑e)) = v071449 M I J
+
+R C : Type
+inst✝¹ : CommRing R
+inst✝ : Fintype C
+e : C ≃ C
+M : C → C → R
+I J : C → ℕ
+⊢ (∏ c, (v957874 fun c' => M (e c) (e c')) ^ (I ∘ ⇑e) c).coeff (v208596 (J ∘ ⇑e)) = v071449 M I J
+error: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:81:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.37 = ?m.38
+in the target expression
+  ((monomial (∑ i, I i • Finsupp.single (e i) 1)) 1).coeff (v208596 J) = if I = J ∘ ⇑e then 1 else 0
+
+R C : Type
+inst✝² : CommRing R
+inst✝¹ : Fintype C
+inst✝ : DecidableEq C
+e : C ≃ C
+I J : C → ℕ
+⊢ ((monomial (∑ i, I i • Finsupp.single (e i) 1)) 1).coeff (v208596 J) = if I = J ∘ ⇑e then 1 else 0
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:79:24: This simp argument is unused:
+  coeff_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [v071449, v957874, apply_ite (monomial _), map_zero, sum_ite_eq', mem_univ, if_true, monomial_pow,
+    one_pow, ← monomial_sum_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:90:16: unsolved goals
+case monomial.add
+R C : Type
+inst✝¹ : CommRing R
+inst✝ : Fintype C
+J : Bool × C → ℕ
+s : C →₀ ℕ
+a✝ : R
+p✝ q✝ : MvPolynomial C R
+a :
+  ((rename fun x => (false, x)) ((monomial s) a✝) * (rename fun x => (true, x)) p✝).coeff (v208596 J) =
+    ((monomial s) a✝).coeff (v208596 fun c => J (false, c)) * p✝.coeff (v208596 fun c => J (true, c))
+b :
+  ((rename fun x => (false, x)) ((monomial s) a✝) * (rename fun x => (true, x)) q✝).coeff (v208596 J) =
+    ((monomial s) a✝).coeff (v208596 fun c => J (false, c)) * q✝.coeff (v208596 fun c => J (true, c))
+⊢ ((rename fun x => (false, x)) ((monomial s) a✝) * (rename fun x => (true, x)) p✝ +
+          (rename fun x => (false, x)) ((monomial s) a✝) * (rename fun x => (true, x)) q✝).coeff
+      (v208596 J) =
+    ((monomial s) a✝).coeff (v208596 fun c => J (false, c)) * (p✝ + q✝).coeff (v208596 fun c => J (true, c))
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:97:4: `Finsupp.mapDomain_notin_range` has been deprecated: Use `Finsupp.mapDomain_of_notMem_range` instead
+error: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:98:2: `simp` made no progress
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:90:48: This simp argument is unused:
+  MvPolynomial.coeff_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, mul_add, a, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:90:72: This simp argument is unused:
+  a
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, mul_add, MvPolynomial.coeff_add, b]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:90:75: This simp argument is unused:
+  b
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [map_add, mul_add, MvPolynomial.coeff_add, a]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:92:44: This simp argument is unused:
+  coeff_monomial
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rename_monomial, monomial_mul, ite_zero_mul_ite_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:92:60: This simp argument is unused:
+  ite_zero_mul_ite_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rename_monomial, monomial_mul, coeff_monomial]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:129:4: unsolved goals
+case refine_2
+C K : Type
+inst✝¹ : Fintype C
+inst✝ : Field K
+n : ℕ
+N : C → C → K[X]
+A B : C → Fin n → K[X]
+j : ℕ
+F : (C → ℕ) → MvPolynomial (Fin n) (MvPolynomial C K[X]) :=
+  fun I => ∏ c, (MvPolynomial.C (v957874 (N c)) + ∑ r, MvPolynomial.C (MvPolynomial.C (A c r)) * X r) ^ I c
+u : (Fin n → ℕ) → MvPolynomial C K[X] := fun S => ∏ r, (v957874 fun x => B x r) ^ S r
+Φ : (C → ℕ) → (C → ℕ) → (Fin n → ℕ) → (Fin n → ℕ) → K[X] :=
+  fun I J S S' => ((F I).coeff (v208596 S) * u S').coeff (v208596 J)
+I J : Bool × C → ℕ
+s : Bool
+this :
+  eval₂ (rename fun x => (s, x)).toRingHom
+      (fun r => MvPolynomial.C (Polynomial.X ^ (2 * ↑r + 1)) * (rename fun x => (!s, x)) (v957874 fun x => B x r))
+      (F fun c => I (s, c)) =
+    ∑ d ∈ (F fun c => I (s, c)).support,
+      (rename fun x => (s, x)).toRingHom (coeff d (F fun c => I (s, c))) *
+        ∏ i, (MvPolynomial.C (Polynomial.X ^ (2 * ↑i + 1)) * (rename fun x => (!s, x)) (v957874 fun x => B x i)) ^ d i
+S : Fin n →₀ ℕ
+x✝ : S ∈ (F fun c => I (s, c)).support
+⊢ (rename fun x => (s, x)) (coeff S (F fun c => I (s, c))) = (rename fun x => (s, x)) ((F fun c => I (s, c)).coeff S) ∨
+    ∏ x, (rename fun x => (!s, x)) (v957874 fun x_1 => B x_1 x) ^ S x = 0
+error: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:132:103: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  coeff ?m (∑ x ∈ ?s, ?f x)
+in the target expression
+  ((∑
+              x ∈
+                Finset.map Finsupp.equivFunOnFinite.toEmbedding (F fun c => I (false, c)).support ×ˢ
+                  Finset.map Finsupp.equivFunOnFinite.toEmbedding (F fun c => I (true, c)).support,
+              (rename fun x => (false, x)) ((F fun c => I (false, c)).coeff (v208596 x.1)) *
+                  (MvPolynomial.C (Polynomial.X ^ wt x.1) * (rename fun x => (!false, x)) (u x.1)) *
+                ((rename fun x => (true, x)) ((F fun c => I (true, c)).coeff (v208596 x.2)) *
+                  (MvPolynomial.C (Polynomial.X ^ wt x.2) * (rename fun x => (!true, x)) (u x.2)))).coeff
+          (v208596 J)).coeff
+      j =
+    ∑ i,
+      (fun I J i => (Polynomial.X ^ (wt (↑i.1).1 + wt (↑i.1).2) * Φ I J (↑i.1).1 (↑i.1).2).coeff ↑i.2)
+          (fun c => I (false, c)) (fun c => J (false, c)) i *
+        (fun I J i => (Φ I J (↑i.1).2 (↑i.1).1).coeff (j - ↑i.2)) (fun c => I (true, c)) (fun c => J (true, c)) i
+
+C K : Type
+inst✝¹ : Fintype C
+inst✝ : Field K
+n : ℕ
+N : C → C → K[X]
+A B : C → Fin n → K[X]
+j : ℕ
+F : (C → ℕ) → MvPolynomial (Fin n) (MvPolynomial C K[X]) :=
+  fun I => ∏ c, (MvPolynomial.C (v957874 (N c)) + ∑ r, MvPolynomial.C (MvPolynomial.C (A c r)) * X r) ^ I c
+u : (Fin n → ℕ) → MvPolynomial C K[X] := fun S => ∏ r, (v957874 fun x => B x r) ^ S r
+Φ : (C → ℕ) → (C → ℕ) → (Fin n → ℕ) → (Fin n → ℕ) → K[X] :=
+  fun I J S S' => ((F I).coeff (v208596 S) * u S').coeff (v208596 J)
+I J : Bool × C → ℕ
+e :
+  ∀ (s : Bool),
+    ∏ c,
+        (v957874 fun c' => if s = c'.1 then N c c'.2 else ∑ r, A c r * Polynomial.X ^ (2 * ↑r + 1) * B c'.2 r) ^
+          I (s, c) =
+      ∑ S ∈ Finset.map Finsupp.equivFunOnFinite.toEmbedding (F fun c => I (s, c)).support,
+        (rename fun x => (s, x)) ((F fun c => I (s, c)).coeff (v208596 S)) *
+          (MvPolynomial.C (Polynomial.X ^ wt S) * (rename fun x => (!s, x)) (u S))
+⊢ ((∑
+              x ∈
+                Finset.map Finsupp.equivFunOnFinite.toEmbedding (F fun c => I (false, c)).support ×ˢ
+                  Finset.map Finsupp.equivFunOnFinite.toEmbedding (F fun c => I (true, c)).support,
+              (rename fun x => (false, x)) ((F fun c => I (false, c)).coeff (v208596 x.1)) *
+                  (MvPolynomial.C (Polynomial.X ^ wt x.1) * (rename fun x => (!false, x)) (u x.1)) *
+                ((rename fun x => (true, x)) ((F fun c => I (true, c)).coeff (v208596 x.2)) *
+                  (MvPolynomial.C (Polynomial.X ^ wt x.2) * (rename fun x => (!true, x)) (u x.2)))).coeff
+          (v208596 J)).coeff
+      j =
+    ∑ i,
+      (fun I J i => (Polynomial.X ^ (wt (↑i.1).1 + wt (↑i.1).2) * Φ I J (↑i.1).1 (↑i.1).2).coeff ↑i.2)
+          (fun c => I (false, c)) (fun c => J (false, c)) i *
+        (fun I J i => (Φ I J (↑i.1).2 (↑i.1).1).coeff (j - ↑i.2)) (fun c => I (true, c)) (fun c => J (true, c)) i
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeP05.Q.M96161
+error: build failed
+memguard: lowest available 12987 MB, largest Lean process 1335 MB, 9 s compiling, done

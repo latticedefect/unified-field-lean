@@ -85,6 +85,8 @@ def v185148 (u : v174850 n m →₀ k) : MvPolynomial (V n) k :=
 
 theorem w241109 (u : v174850 n m →₀ k) (a : v174850 n m) : AddMonoidAlgebra.coeff (v185148 u) (v602423 a) = u a := by
   classical
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+  simp only [← MvPolynomial.coeff.eq_1]
   rw [v185148, coeff_sum, Finset.sum_eq_single a]
   · simp
   · intro b _ hb
@@ -113,6 +115,8 @@ theorem w087870 (u : v174850 n m →₀ k) : v185148 u ∈ supported k {v : V n 
 theorem w580403 (φ : MvPolynomial (V n) k →ₐ[k] MvPolynomial (V n) k) (u : v174850 n m →₀ k)
     (d : V n →₀ ℕ) :
     AddMonoidAlgebra.coeff (φ (v185148 u)) d = u.sum fun a t => t * AddMonoidAlgebra.coeff (φ (monomial (v602423 a) 1)) d := by
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+  simp only [← MvPolynomial.coeff.eq_1]
   rw [v185148, map_sum, coeff_sum, Finsupp.sum]
   refine Finset.sum_congr rfl fun a _ => ?_
   have : monomial (v602423 a) (u a) = u a • monomial (v602423 a) (1 : k) := by
@@ -195,7 +199,8 @@ theorem w920545 (hu : ∀ cc, (u.sum fun a t => t * v152324 p n m l c T w808137 
   by_contra h
   push Not at h
   apply mem_support_iff.1 hd
-  rw [w580403]
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (one term at theirs); `w580403` is stated with the latter, so the goal is unfolded to it (`MvPolynomial.coeff.eq_1`)
+  rw [MvPolynomial.coeff.eq_1, w580403]
   exact hu (.inr (.inl ⟨i, a, h⟩))
 
 theorem w478423 (hu : ∀ cc, (u.sum fun a t => t * v152324 p n m l c T w808137 cc a) = 0) (i : Fin n) :
@@ -206,7 +211,8 @@ theorem w478423 (hu : ∀ cc, (u.sum fun a t => t * v152324 p n m l c T w808137 
   by_contra h
   push Not at h
   apply mem_support_iff.1 hd
-  rw [w580403]
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (one term at theirs); `w580403` is stated with the latter, so the goal is unfolded to it (`MvPolynomial.coeff.eq_1`)
+  rw [MvPolynomial.coeff.eq_1, w580403]
   exact hu (.inl ⟨i, a, h⟩)
 
 theorem w195994 (hu : ∀ cc, (u.sum fun a t => t * v152324 p n m l c T w808137 cc a) = 0)
@@ -223,7 +229,8 @@ theorem w195994 (hu : ∀ cc, (u.sum fun a t => t * v152324 p n m l c T w808137 
   by_contra h
   push Not at h
   apply mem_support_iff.1 hd
-  rw [w580403]
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (one term at theirs); `w580403` is stated with the latter, so the goal is unfolded to it (`MvPolynomial.coeff.eq_1`)
+  rw [MvPolynomial.coeff.eq_1, w580403]
   exact hu (.inr (.inr ⟨e, i0, a, hlo, h⟩))
 
 end Main

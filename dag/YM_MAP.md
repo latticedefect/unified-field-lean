@@ -292,6 +292,8 @@ weight of flux in any direction and `u₀` the defect of the states with none: `
 The bridge from this lattice law to OpenAI's is done (2026-12-24, `RH.OpenaiLawBridge`: `wilsonAction_eq`,
 `Vendor/Whole/Dec24/OpenaiLawBridge/Lattice.lean:92`; `periodZ_eq_boxZ`, `Slice.lean:238`): the tree's lattice, OpenAI's and
 `ym_gap`'s are one lattice and their partition functions agree.
+**One input** (ym_gap, 2026-11-18 to 22): `ConnectedStart.jointExistenceWithGapAt_of_startAt` and `PeriodRateConnected.jointExistenceWithGapAt_of_periodRateAt` reach the
+target at one connected group from one open statement, with nothing asked of OpenAI's levels. `RH.YmChainJoins.gap_of_physicalBox` gives the second one's input from one box.
 Left, in order: a larger range of small `β` (`ym_gap` has `β < 0.0556` on OpenAI's lattice); `SmallBox 2 β` at large `β`, the open input, now its two halves;
 and the statement that carries a ratio across: `ym_gap`'s `SliceRatio G β n r` (`.lake/ym_gap/YMGap/TimeDefectRoute.lean:116`) from
 `HasRatio (transfer (n+1) L β) r`, so that `UniformGap` gives `RatioBaseAt` (`dag/plans/2026-12-25_big_picture.md` §5, B2). No

@@ -194,7 +194,8 @@ theorem w643631 [IsModularLattice L] (q : ℕ) (S S' : ℕ → L) (hS : Antitone
       rw [pow_succ']; linear_combination (-e) * hm'
     linarith
 
-def conv (r : ℕ) (Y Z : ℤ → L) (i : ℤ) : L := (Icc (-(r : ℤ)) r).sup fun j => Y j ⊓ Z (i - j)
+-- PORT: our `Int.instConditionallyCompleteLinearOrder` is noncomputable
+noncomputable def conv (r : ℕ) (Y Z : ℤ → L) (i : ℤ) : L := (Icc (-(r : ℤ)) r).sup fun j => Y j ⊓ Z (i - j)
 
 structure w937865 (r : ℕ) (Y : ℤ → L) : Prop where
   anti : Antitone Y

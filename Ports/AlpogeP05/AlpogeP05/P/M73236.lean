@@ -103,7 +103,8 @@ theorem w143539.box (h : S.w143539 1 y) (h' : S.w143539 1 z) : S.w143539 2 fun i
         refine (mul_le_mul_of_nonneg_left w553964 (by positivity)).trans ?_
         gcongr
     _ = 2 * R.v594492 i ^ 23 + 8 * S.c₀ * R.v594492 i ^ 6 := by ring
-    _ ≤ 2 * R.v594492 i ^ 23 + 8 * S.c₀ * R.v594492 i ^ 23 := by gcongr; norm_num
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+    _ ≤ 2 * R.v594492 i ^ 23 + 8 * S.c₀ * R.v594492 i ^ 23 := by gcongr <;> norm_num
     _ = (2 + 8 * S.c₀) * R.v594492 i ^ 23 := by ring
     _ ≤ _ := w551011 w525304 t1 (by norm_num)
 

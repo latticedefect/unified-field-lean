@@ -28,7 +28,8 @@ theorem w379590 {n : ℕ} (hn : 0 < n) :
     rw [Nat.factorization_eq_zero_of_not_prime n.centralBinom h, pow_zero]
   rw [← hS, ← prod_filter_mul_prod_filter_not S (· ≤ Nat.sqrt (2 * n))]
   apply mul_le_mul'
-  · refine (prod_le_prod fun p _ => (?_ : f p ≤ 2 * n)).trans ?_
+  -- PORT: their one-argument `Finset.prod_le_prod` (canonically ordered) is our `Finset.prod_le_prod'`
+  · refine (prod_le_prod' fun p _ => (?_ : f p ≤ 2 * n)).trans ?_
     · exact Nat.pow_factorization_choose_le w980399
     have hcard : (Icc 1 (Nat.sqrt (2 * n))).card = Nat.sqrt (2 * n) := by rw [Nat.card_Icc, Nat.add_sub_cancel]
     rw [prod_const]
@@ -36,7 +37,8 @@ theorem w379590 {n : ℕ} (hn : 0 < n) :
     obtain ⟨h1, h2⟩ := mem_filter.1 hx
     exact mem_Icc.mpr ⟨(mem_filter.1 h1).2.one_lt.le, h2⟩
   · refine le_trans ?_ (primorial_le_four_pow (2 * n / 3))
-    refine (prod_le_prod fun p hp => (?_ : f p ≤ p)).trans ?_
+    -- PORT: their one-argument `Finset.prod_le_prod` (canonically ordered) is our `Finset.prod_le_prod'`
+    refine (prod_le_prod' fun p hp => (?_ : f p ≤ p)).trans ?_
     · obtain ⟨h1, h2⟩ := mem_filter.1 hp
       refine (pow_right_mono₀ (mem_filter.1 h1).2.one_lt.le ?_).trans (pow_one p).le
       exact Nat.factorization_choose_le_one (Nat.sqrt_lt'.mp <| not_le.1 h2)
@@ -74,7 +76,8 @@ theorem w061122 {n : ℕ} (hn : 2 < n) :
     · rw [Nat.factorization_eq_zero_of_not_prime n.centralBinom hprime, pow_zero]
   rw [hsplit, prod_union hdisj]
   refine mul_le_mul' (w379590 w143865) ?_
-  refine (prod_le_prod fun p _ => (?_ : f p ≤ 2 * n)).trans (by rw [prod_const])
+  -- PORT: their `Finset.prod_le_prod` (ordered monoids, one argument) is our `Finset.prod_le_prod'`; our unprimed one is their `prod_le_prod₀`
+  refine (prod_le_prod' fun p _ => (?_ : f p ≤ 2 * n)).trans (by rw [prod_const])
   exact Nat.pow_factorization_choose_le (by omega)
 
 theorem w028920 {n : ℕ} (hn : 4 ≤ n) :

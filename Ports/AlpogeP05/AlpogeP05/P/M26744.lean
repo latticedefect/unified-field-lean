@@ -32,7 +32,8 @@ def w290419 (l : ι) : w560912 (v129527 (v129527 K dep) dep) where
     { carrier := {G | ∀ I, ∀ a ∈ (G.coeff I).support, ((w731930 p a l + w731930 p I l : ℕ) : ℤ) = x}
       zero_mem' := fun I a ha => by simp at ha
       add_mem' := fun {G H} hG hH I a ha => by
-        rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply] at ha
+        -- PORT: at our pin `MvPolynomial.coeff` is not `AddMonoidAlgebra`'s, so the sum is split by `MvPolynomial.coeff_add`
+        rw [MvPolynomial.coeff_add] at ha
         rcases Finset.mem_union.mp (support_add ha) with h | h
         exacts [hG I a h, hH I a h]
       neg_mem' := fun {G} hG I a ha => hG I a (by simpa using ha) }

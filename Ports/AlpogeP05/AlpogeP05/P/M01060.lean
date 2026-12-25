@@ -79,7 +79,8 @@ private lemma w455268 [Fintype J] {n : ℕ} (hn : card J ≤ 2 ^ n) {f : J → w
   calc w225675 D (∑ j, f j) ≤ card J * 2 ^ s := (w645316 ..).trans
         ((sum_le_card_nsmul _ _ _ fun j _ => h j).trans_eq (by simp))
     _ ≤ 2 ^ n * 2 ^ s := by gcongr; exact_mod_cast hn
-    _ ≤ 2 ^ s' := by rw [← pow_add]; gcongr; norm_num
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+    _ ≤ 2 ^ s' := by rw [← pow_add]; gcongr <;> norm_num
 lemma v078602 [Fintype B] {Φ : (ι ⊕ B → F) → w654877} (h : w892023 D i s Φ) :
     w892023 D i (card B + s) fun x => ∑ b : B → F, Φ (Sum.elim x b) :=
   ⟨h.1.v078602, fun _ => ⟨w988864.v078602 fun _ _ => (h.2 _).1,

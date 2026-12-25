@@ -45,7 +45,8 @@ theorem w019377 : ∃ s₀ : ℕ, ∀ l : ℕ, ∃ m : ℕ, ∀ (p : ℕ) [Fact 
     push_cast at h'
     have hce : (0 : ℝ) ≤ T * (p : ℝ) ^ m * (c * (e - 1)) :=
       mul_nonneg w404670 (mul_nonneg (Nat.cast_nonneg c) (sub_nonneg.2 (Nat.one_le_cast.2 he)))
-    change _ ≤ _
+    -- PORT: our elaborator does not postpone `LE ?_` in `change _ ≤ _` against `a ∈ {a | … ≤ …}`; name the type
+    change (_ : ℝ) ≤ _
     rw [w295993.w846341, le_div_iff₀ hq, sub_mul, mul_assoc _ (_ / _), div_mul_cancel₀ _ hq.ne']
     push_cast
     nlinarith

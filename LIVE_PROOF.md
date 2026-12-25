@@ -122,7 +122,7 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
 | 3 | `UniformGap N β`: one spectral ratio `e^{−δ}` of the transfer operator for every side `L ≥ L₀` | **proved at strong coupling** | `RH.TransferOperator.uniformGap_small` (`0 ≤ β ≤ 1/160`, ratio `40(1 − e^{−4β})` at every side), `RH.OneBox.uniformGap_strong` (`β < 1/245760`); any `β` from one box: `uniformGap_of_smallBox`. At the matched coupling of a large Hecke degree: `RH.HeckeCoupling.matched_uniformGap` (`UniformGap 2 (matchedCoupling q)` for every `q ≥ q₀`, since `β*(q) → 0`) |
 | 4 | The gap's consequences on the lattice: exponential clustering in Euclidean time, uniform in the volume | **proved** (from 3) | `RH.TransferCluster.uniformGap_cluster`, `torus_cluster` (under `SmallBox`), `hasRatio_cluster` |
 | 5 | **`SmallBox N β` at weak coupling**: one box `L₀ ≥ 2` with `1 − Z(2L₀,…)/Z(L₀,2L₀,…)² < 1/80`. Equivalently, up to factors: electric flux confined on one box (`φ < 1/80` necessary) and a gap of the flux-free states (`φ < 1/320`, `u₊ < 1/160` suffice) | **open: the open input**. Proved at strong coupling only | `RH.OneBox.SmallBox`, `fluxFrac_le_boxDefect`, `boxDefect_le`, `smallBox_of_sectors`, `boxDefect_two_three`. From the transfer operator's rate: `RH.CentreFlux.boxDefect_le_spectral` (the defect of one box is at most `2 r^{L₀−2}(1 − λ²)/λ²` for a spectral ratio `r` on the side `2L₀`), so `smallBox_rate`: `SmallBox N β` for `0 ≤ β ≤ 1/20000` with the box `L₀ = 3`. For every `SU(N)`: the `Z_N` twist, `chargedFrac_le_boxDefect` (the charged weight is at most the defect); for odd `N` the `Z₂` flux sector is empty (`central_sq_eq_one`). The electric flux weight of a box is the weight of odd 't Hooft flux in the character expansion (`fluxZ_eq_oddWrap`), and for `SU(2)` that sum runs only over patterns with at least `L²` faces of odd flux (`RH.ToricCode.fluxZ_eq_oddWrap_area`, `sq_le_card_odd`, 2026-12-25): the counting half of an area law for the electric flux, with no bound on the weights and no count of the patterns. Since 2026-12-25 (`Vendor/Whole/Dec25/YmChainJoins/`): for `SU(2)` no box of fixed side meets the criterion at all large `β`: `boxDefect 2 β L₀ > 1/80` eventually, for each `L₀ ≥ 2` (`fixed_box_fails`), because the electric flux weight of a fixed box is at least `1/8 − ε` at weak coupling (`fluxFrac_two_ge`, from `⟨(tr P/2)²⟩ ≥ 1/4` for the Polyakov loop, `loop_moment_ge`). So the box of link 5 must grow with `β`. The rate, explicit (`YmChainJoins/Rate*.lean`, checked): a small box at `β ≥ 1` has side `L₀ > (β/(80(2 log β + 58)))^{1/4}` for `SU(2)` (`side_ge_two`), and `L₀ > (β/(200N⁶(2 log β + 58)))^{1/4}` for `SU(N)`, `2 ≤ N ≤ 12` (`side_ge_N`); a power of `β`, against the expected `exp(cβ)`, and with content only from `β ≈ 10⁵`. The other session's `RH.FixedBox.tendsto_boxDefect`: the defect of a fixed `SU(2)` box tends to `1`. The missing input as one inequality: `SmallExcess N c`, a torus of side `L ≤ exp(cβ)` with `log Z(L⁴) − L⁴f(β) < 1/1280` (sufficient, and necessary up to a factor 2). `SmallBox N β` at weak coupling is neither proved nor refuted |
-| 6 | From the lattice gap to OpenAI's family: their family runs at couplings above 650000, so the gap is needed there, as `FoldTrajectory.RatioBaseAt` at their reference coupling, and then carried down their levels (`RatioCompressionAt`, `HalfTrajectoryCompressionAt`, `DoublingBoundAt`), giving the target at connected groups (`LeeYangBase.jointExistenceWithGapConnected_of_leeYangBase`); several components need `ComponentsTerminal` | **open** | ym_gap (`.lake/ym_gap`); these modules import OpenAI's whole construction and are not built at our pin; YM_MAP §8.5 |
+| 6 | From the lattice gap to OpenAI's family: their family runs at couplings above 650000, so the gap is needed there, as `FoldTrajectory.RatioBaseAt` at their reference coupling, and then carried down their levels (`RatioCompressionAt`, `HalfTrajectoryCompressionAt`, `DoublingBoundAt`), giving the target at connected groups (`LeeYangBase.jointExistenceWithGapConnected_of_leeYangBase`); several components need `ComponentsTerminal` | **open** | ym_gap (`.lake/ym_gap`); these modules import OpenAI's whole construction and are not built at our pin; YM_MAP §8.5. **ym_gap has shorter doors, with one input and nothing asked of the levels** (missed on this page until 2026-12-25): `PeriodRateConnected.jointExistenceWithGapAt_of_periodRateAt` (own-period defect `≤ e^{−Δ·period}`) and `ConnectedStart.jointExistenceWithGapAt_of_startAt` (`FamilyStartConnected`, equivalently `FamilyThermalStartConnected`), both of 2026-11-21/22, after `BoxDoor.FamilyOwnStart` of 2026-11-18, which is false for groups with several components. Here `YmChainJoins/PhysicalBox.lean` gives the period rate at `SU(n+1)` from one box with `a L₀ ≤ ℓ` and `boxDefect ≤ u < 1/80` (`gap_of_physicalBox`), a sufficient condition for ym_gap's input and not a new route. All of these inputs are open |
 | 7 | OpenAI's Yang–Mills Lean and ym_gap at our pin, so that 1–6 and the target meet in one build | **done for links 1–2, the target's statement, and ym_gap's lattice lines** | `Ports/OpenaiYm`, library `OpenaiYmPort`: 43 modules, the import cone of `RH.OpenaiLawBridge` and `ChallengeSpec` (`intake/raw/plans_2026-12-23/openai_ym_port/NOTES.md`). ym_gap in the build (`Vendor/Whole/Nov17/YmGapNewer/`, 2026-12-24): `SurfaceGravity`, `ErgoHecke`, `BlockAndCurve`, `ZeroPair`, and 25 more by `scripts/ymgap_port/bring_in.py`: `ErgoStiffness`, `HoloCoupling`, the stiffness line (`WilsonLoop` … `StiffnessPair`) and the Tomboulis–Yaffe chain (`SliceGaussLaw` … `KanazawaEndgame`). `HasMassGap`, `JointExistenceWithGap` and link 6's modules are not in the build |
 
 **Beside the chain: the area law from the stiffness of the sheet** (`RH.PenroseProcess`, 2026-12-24; no route uses it yet).
@@ -153,6 +153,10 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   twist plane at fixed thickness, for every `SU(N)` with a central `z² = 1`; no hypothesis for `β ≤ 1/20000`. A transverse side
   is the exact identity `1 − 2φ(2b) = (twisted purity/untwisted purity)(1 − 2φ(b))²` (`FluxBox.transverse_identity`); that
   ratio of purities is the missing input for the box whose four sides grow.
+- The block step carries the words (2026-12-25, `WeakCoupling/{SignedBlock, SignedTorus}.lean`): blocking with signs is exact for every pattern of signs
+  (`decimation_sign`), and a wrapped plane goes to a wrapped plane, so at every `β ≥ 0` Wilson's `wordZ` on the side `2^k m` is at most the blocked theory's
+  with the same plane on the side `m` (`wordZ_le_mkIter`). An upper bound with the plane beside the one without it (`wilson_le_mkIter`); the flux is a ratio, so
+  no area law follows from the two.
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 
@@ -172,6 +176,14 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
 **The missing link in one sentence:** a gap at one weak coupling that does not close as the volume grows (link 5 here,
 `RatioBaseAt` in ym_gap), and its transport along their levels. No route in the record supplies control across the way down
 from their coupling (ym_gap's `PLAN.md`), and another door does not change this.
+
+**The same in one input** (ym_gap, 2026-11-18 to 22): the start, or the period rate, along the family (link 6). ym_gap's record has two tests that an
+attack on it has to pass:
+- **`U(1)`** (`PLAN.md`, on `VortexSquare`): any proof must be nonabelian, since in four dimensions the deficit of `U(1)` cannot fall with the area.
+- **The running** (`YMGap/MixCount.lean`, 2026-11-23): the Migdal–Kadanoff count is `44 log 2/(3π²) = 1.030` times asymptotic freedom's, so
+  `a · 2^{count} → ∞` and the mixing input at that length is refuted (`not_mixingLengthAt_matched`; `SU(3)` in `SU3Group.lean`). For the doubling
+  inputs of `Vendor/Whole/Dec25/WeakCoupling/` (`OneStepAbove`, `MoveRateAbove`) this means that with a bounded total loss they give a lattice gap at
+  each coupling, not the rate along the family. `YmChainJoins/BlockedLength.lean` is the length statement at this pin.
 
 ## 3. Quantum gravity, Root II, and where the two targets meet
 
@@ -246,6 +258,22 @@ not proved).
 - The window as a theorem (`RootIILimit/Window*.lean`, checked): `core_window` collects the necessary conditions (`Z → 0`,
   `ħZ(n+1)²` bounded below, the gap closing like `1/n`, heat not bounded); `core_no_velocity`, `window_empty_of_expGap`
   exclude more only under the unproved `BoundedVelocity` or `ExpGap`. No field is proved in the window.
+- The running of the coupling (`RootIILimit/Run*.lean`, 4 modules, checked; necessary conditions, stated from the limit
+  fields themselves, so they apply to `RootIIRen` and `RootIIWindow` and not only to the route through `CoreInputs'`). If the
+  lattices have limit fields with the clauses and the clause on the evolution, and the insertions have slope at most
+  `C·S(n)`, then `(n+1)·gap ≤ C·S(n)²` at every time, for any coupling (`gap_le_scale`). At the slope the window allows,
+  `C/√(ħZ)`, this bounds the gap of the evolution in the time `τ` uniformly in the number of points (`rate_gap_bounded`), and
+  with `weakGap` it forces `Z ħ n → 0` there too (`Z_zero_normalised`, `root_gap_bound`): where the fields exist the first
+  clause of the window is forced by the rest (`renWindow_iff_of_limits`). With slopes bounded in `n` the same gap tends to
+  `0` (`rate_gap_zero`). The bound is from above only. The clause `tests`, on constant test functions, forces the average
+  over the lattice of an observable scaled by `1/√Z` to tend to `0` in the starting states
+  (`tendsto_charFun_of_uniformTests`); where one observable is bounded below by a positive constant `tests` fails and there
+  are no limit fields (`not_uniformTests_scaled`, `not_hasFields_scaled`), and `RenWindow` admits such data
+  (`renWindow_not_core`). Not excluded: insertions with a constant subtracted, and the tree's witness `smoothObs`.
+  `RootIIWindow` is neither proved nor refuted. With `ExpGap` (not proved) the logarithmic point is excluded for these
+  insertions too (`zLog_excluded_of_expGap`). A factor `Z(ħ, n)` with `Z → 1` as `ħ → 0` that serves a cover is `1` and has no
+  limit (`covariant_iff_one`, `no_fields_covariant`); a factor of `ħ/L` serves every cover (`family_covariant`). Open: a
+  window statement in which the average over the circle is treated apart; a lower bound on the gap of the evolution.
 - Open, in order: the fields of `CoreInputs'` for a renormalisation inside the window (`Z ħ n → 0`, no faster than
   `1/(n+1)²`), where none is yet proved or refuted except `tests`: `UniformSpeed` there; the commutators from the energy
   bound (`VelocityCone`); seeds, one folium, equal-time cyclicity; slice, signal, locality; the decoupling; a normalisation

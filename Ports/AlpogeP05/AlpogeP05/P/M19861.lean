@@ -69,11 +69,13 @@ theorem v879284 {e x c c₂ C C' : ℕ} (h0 : 1 ≤ e) (h1 : 2 ≤ c) (h2 : c ^ 
   have w711478 : w972846 C μ * (4 * (x ^ (l + 1) * w₀) * c₂ ^ r) ≤ 2 ^ (γ * (n + l ^ 2)) :=
     calc _ = w972846 C μ * 4 * c₂ ^ r * (x ^ (l + 1) * w₀) := by ring
       _ ≤ 2 ^ (w972846 C μ * 4 * c₂ ^ r * l) * 2 ^ (w720465 * l) := Nat.mul_le_mul (w030067 (by omega) _) hβ
-      _ ≤ 2 ^ (γ * l) := by rw [← pow_add, ← add_mul]; gcongr; omega
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+      _ ≤ 2 ^ (γ * l) := by rw [← pow_add, ← add_mul]; gcongr <;> omega
       _ ≤ _ := Nat.pow_le_pow_right two_pos w607539
   have w840074 : C'' ≤ k₀ := (Nat.le_mul_of_pos_right _ (by omega)).trans hk₀
   have Lv := v538031 H H' E (by omega) w040329 h4 (by omega) (l := l + 1) (κ := γ * (n + l ^ 2)) (k₀ := k₀)
-    (W₀ := 2 ^ (T / 2 + k₀)) w575353 (by omega) hX (by omega) w850106 (le_trans (by gcongr; omega) w247127) (w187560.trans w247127) le_rfl
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    (W₀ := 2 ^ (T / 2 + k₀)) w575353 (by omega) hX (by omega) w850106 (le_trans (by gcongr <;> omega) w247127) (w187560.trans w247127) le_rfl
     (le_trans (by rw [mul_right_comm]; gcongr) hk₀) (by omega) (by omega) w711478
     (Nat.pow_le_pow_right two_pos (by omega)) (Nat.pow_le_pow_right two_pos (by omega)) le_rfl
   rw [← eA, ← w841569] at Lv

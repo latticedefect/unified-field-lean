@@ -102,7 +102,8 @@ lemma v205952 (h : w478944 k w824431 P) (L : v752461 k.a k.e k.K k.n₀) (X : w3
     (J := Fin P.W₀ × Fin (P.w730013 false) ⊕ Fin P.w103826 × Fin (P.w730013 true))
     (c := P.c + (P.w743629 k + (P.p₂ k).S) * 2 ^ P.T) w187560 h.w109557 h.d1 h.d2
     (fun i hi => (Val.w117944 i.zero_le (by omega)).mono Val.w394778)
-    (le_trans (by gcongr; omega) h.d3) (w175595 ▸ h.w485701) ((w208438 h).v121055 (by omega) (by omega) (by omega)) (w175595 ▸ h.w531433)
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    (le_trans (by gcongr <;> omega) h.d3) (w175595 ▸ h.w485701) ((w208438 h).v121055 (by omega) (by omega) (by omega)) (w175595 ▸ h.w531433)
   rw [w040329, Fintype.card_fin] at w624511
   rw [w175595] at w886459
   have w407511 : v930451 (P.w196953 k) (P.i₁ k + j * P.k₁ k) (P.c + P.w743629 k * 2 ^ P.T) (P.p₂ k + P.p₃) (w174206 (J := P.w464435) E) _ :=

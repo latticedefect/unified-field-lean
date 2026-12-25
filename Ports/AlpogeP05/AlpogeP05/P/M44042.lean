@@ -50,7 +50,8 @@ theorem w808868 : ∃ c, ∀ (T W j κ : ℕ) (Q Kv : Type) [Fintype Q] [Fintype
   have w824370 : W / 2 ^ j + 1 ≤ W / 2 ^ κ + 1 :=
     Nat.succ_le_succ (Nat.div_le_div_left (Nat.pow_le_pow_right two_pos hκ) (Nat.two_pow_pos κ))
   have w630299 : ∀ t ≤ T / 2 + 1, 2 ^ t ≤ W / 2 ^ j + 1 := fun t ht => Nat.le_succ_of_le
-    ((Nat.le_div_iff_mul_le (Nat.two_pow_pos j)).2 (le_trans (by rw [← pow_add]; gcongr) hW))
+    -- PORT: our `gcongr` leaves the side goal `1 ≤ 2` its discharger does not close
+    ((Nat.le_div_iff_mul_le (Nat.two_pow_pos j)).2 (le_trans (by rw [← pow_add]; gcongr <;> omega) hW))
   generalize W / 2 ^ j + 1 = a, W / 2 ^ κ + 1 = a' at *
   obtain ⟨b, hb⟩ : ∃ b, b = c * (j + 1) := ⟨_, rfl⟩
   have w277002 : 0 < b := hb ▸ by positivity
@@ -98,7 +99,8 @@ theorem w808868 : ∃ c, ∀ (T W j κ : ℕ) (Q Kv : Type) [Fintype Q] [Fintype
     have := Nat.le_mul_of_pos_right C (show 0 < u by omega)
     omega
   have u₃ : card Kv + k + κ + 1 ≤ (C + 4) * u := by rw [Fintype.card_option] at w188269; omega
-  have J : ∀ i ≤ 4, ∀ z, z * (j + 1) ^ i * W * u ≤ z * (j + 1) ^ 4 * W * u := fun i hi z => by gcongr
+  -- PORT: our `gcongr` leaves the side goal `1 ≤ j + 1` its discharger does not close
+  have J : ∀ i ≤ 4, ∀ z, z * (j + 1) ^ i * W * u ≤ z * (j + 1) ^ 4 * W * u := fun i hi z => by gcongr <;> omega
   have s₁ : card Q₁ * (card Kv + 1) ≤ 2 * c * (j + 1) ^ 1 * W * u :=
     (Nat.mul_le_mul hQ₁ u₁).trans_eq (by rw [hb]; ring)
   have s₂ : c * (j + 1) ^ 2 * (2 ^ j * a) * (card (Option Kv) + k + j + 1) ≤ 2 * c * (C + 4) * (j + 1) ^ 2 * W * u :=

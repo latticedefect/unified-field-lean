@@ -77,7 +77,8 @@ theorem w710721.v343950 (h : w710721 p K t) : ∃ (A : Type) (_ : CommRing A) (_
       ∀ y : w300491 p ι K, f (ev A dep (w300491.map (algebraMap K A) y) T) = val t y := by
   have hcomm : IsMulCommutative (Algebra.adjoin K (Set.range t)) := by
     refine Algebra.isMulCommutative_adjoin K ?_
-    rintro _ ⟨I, rfl⟩ _ ⟨J, rfl⟩ _
+    -- PORT: our `Algebra.isMulCommutative_adjoin` asks `∀ x ∈ s, ∀ y ∈ s, x * y = y * x`, one binder fewer than theirs
+    rintro _ ⟨I, rfl⟩ _ ⟨J, rfl⟩
     exact h.v796371 I J
   let A : Type := Algebra.adjoin K (Set.range t)
   let _ : CommRing A := { (inferInstance : Ring A) with mul_comm := hcomm.is_comm.comm }

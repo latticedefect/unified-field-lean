@@ -154,12 +154,14 @@ theorem w039973.w883009 (C : w039973) (x : w048932 v297605) {ε : ℝ} (hε : 0 
       fun _ hG l hl => (hG l (List.mem_append_right _ hl)).trans (add_le_add le_rfl (min_le_right ..))⟩
   have w373821 : IsClosed (C.K ∩ {G | G.val x ≤ C.F.val x - ε}) :=
     C.closed.inter (isClosed_le (Flat.v959279 x) continuous_const)
-  obtain ⟨i, hi⟩ := w373821.isCompact.elim_directed_family_closed t w005232 (Set.disjoint_left.2 fun G hG w112793 => by
+  -- PORT: our `IsCompact.elim_directed_family_closed` takes and gives `s ∩ ⋂ i, t i = ∅`, theirs `Disjoint`
+  obtain ⟨i, hi⟩ := w373821.isCompact.elim_directed_family_closed t w005232 (Set.disjoint_iff_inter_eq_empty.1 <| Set.disjoint_left.2 fun G hG w112793 => by
     obtain rfl := C.minimal G hG.1 (w392974 (C.w475112 _ C.mem) (C.w475112 G hG.1) fun l hl =>
       le_of_forall_pos_le_add fun δ hδ =>
         Set.mem_iInter.1 w112793 ⟨([l], δ), List.forall_mem_singleton.2 hl, hδ⟩ l (List.mem_singleton_self l))
     exact (sub_lt_self _ hε).not_ge hG.2) hdir
-  exact ⟨i.1.1, i.1.2, i.2.1, i.2.2, fun G hG h => le_of_not_ge fun hx => Set.disjoint_left.1 hi ⟨hG, hx⟩ h⟩
+  -- PORT: our `IsCompact.elim_directed_family_closed` takes and gives `s ∩ ⋂ i, t i = ∅`, theirs `Disjoint`
+  exact ⟨i.1.1, i.1.2, i.2.1, i.2.2, fun G hG h => le_of_not_ge fun hx => Set.disjoint_left.1 (Set.disjoint_iff_inter_eq_empty.2 hi) ⟨hG, hx⟩ h⟩
 
 end w357961
 

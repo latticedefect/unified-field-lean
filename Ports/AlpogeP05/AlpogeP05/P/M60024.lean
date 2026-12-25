@@ -198,6 +198,9 @@ theorem w274642 {α : Type} [MeasurableSpace α] [DiscreteMeasurableSpace α] {f
   obtain ⟨I, hI⟩ := h.v908891 h'
   have d : DependsOn f (I : Set v642603) := fun _ _ e => congrArg Prod.fst (hI e)
   have d' : DependsOn f' (I : Set v642603) := fun _ _ e => congrArg Prod.snd (hI e)
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map f) := Measure.isProbabilityMeasure_map (w208564 h).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map f') := Measure.isProbabilityMeasure_map (w208564 h').aemeasurable
   obtain ⟨g, -, hg⟩ := w080701.w872715 d d' (ε := w514042 (w682678.map f) (w682678.map f')) fun A => by
     have := w432948 (w682678.map f) (w682678.map f') A
     rw [map_measureReal_apply (w208564 h) MeasurableSet.of_discrete,
@@ -322,10 +325,17 @@ theorem w000552 {Z : σ → w453644} (l : ∀ α i, Loc (Z α i)) (g : w675311) 
 
 theorem v490046.w558811 {Z Z' : σ → w453644} {z} (h : R.v490046 Z z) (l' : ∀ α i, Loc (Z' α i))
     (hl : R.w294322 Z Z') : R.v490046 Z' z :=
-  ⟨l', h.2.1, (w045432.add hl.symm h.2.2).mono (fun _ => w859181 _ _) fun _ => w460993 _ _ _⟩
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  ⟨l', h.2.1, (w045432.add hl.symm h.2.2).mono (fun _ => w859181 _ _) fun i => by
+    haveI : IsProbabilityMeasure (w682678.map fun ω α => Z' α i ω) := Measure.isProbabilityMeasure_map (w628370 (l' · i)).aemeasurable
+    haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α i ω) := Measure.isProbabilityMeasure_map (w628370 (h.1 · i)).aemeasurable
+    exact w460993 _ _ _⟩
 theorem v490046.w456177 {Z Z' : σ → w453644} {z} (h : R.v490046 Z z) (h' : R.v490046 Z' z) : R.w294322 Z Z' :=
-  (w045432.add h.2.2 h'.2.2).mono (fun _ => w859181 _ _) fun _ =>
-    (w460993 _ _ _).trans_eq (congrArg _ (w215416 _ _))
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  (w045432.add h.2.2 h'.2.2).mono (fun _ => w859181 _ _) fun i => by
+    haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α i ω) := Measure.isProbabilityMeasure_map (w628370 (h.1 · i)).aemeasurable
+    haveI : IsProbabilityMeasure (w682678.map fun ω α => Z' α i ω) := Measure.isProbabilityMeasure_map (w628370 (h'.1 · i)).aemeasurable
+    exact (w460993 _ _ _).trans_eq (congrArg _ (w215416 _ _))
 theorem v490046.smul {Z : σ → w453644} {z} (h : R.v490046 Z z) (g : w675311) : R.v490046 (fun α => g • Z α) z :=
   h.w558811 (fun α i => (h.1 α i).w205776 (g i)) (w000552 h.1 g).symm
 
@@ -333,6 +343,8 @@ theorem v490046.w542664 {Z : σ → w453644} {z} (h : R.v490046 Z z) {β : Type}
     [DiscreteMeasurableSpace β] (F : ℕ → (σ → ℤ) → β) :
     R.w045432 fun i => w514042 (w682678.map fun ω => F i fun α => Z α i ω) ((Measure.pi fun α => w631431 (z α i)).map (F i)) := by
   refine w045432.mono h.2.2 (fun _ => w859181 _ _) fun i => ?_
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α i ω) := Measure.isProbabilityMeasure_map (w628370 (h.1 · i)).aemeasurable
   have := w095889 (w682678.map fun ω α => Z α i ω) (Measure.pi fun α => w631431 (z α i)) (F i)
   rwa [Measure.map_map Measurable.of_discrete (w628370 (h.1 · i))] at this
 
@@ -348,11 +360,15 @@ theorem v322820.w477081 {Z z} (h : R.v322820 Z z) : R.w045432 fun i => w514042 (
 theorem w866993 {Z : w453644} {z} (l : ∀ i, Loc (Z i)) (hz : R.w300071 z)
     (h : R.w045432 fun i => w514042 (w682678.map (Z i)) (w631431 (z i))) : R.v322820 Z z := by
   refine ⟨fun _ => l, fun _ => hz, h.mono (fun _ => w859181 _ _) fun i => ?_⟩
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map (Z i)) := Measure.isProbabilityMeasure_map (w208564 (l i)).aemeasurable
   have := w095889 (w682678.map (Z i)) (w631431 (z i)) fun x (_ : Unit) => x
   rwa [Measure.map_map Measurable.of_discrete (w208564 (l i)), w594725.w969044] at this
 
 theorem v322820.v746011 {Z z} (h : R.v322820 Z z) : R.w098372 Z fun i => Real.exp (z i) := by
   refine h.w477081.mono (fun _ => measureReal_nonneg) fun i => ?_
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map (Z i)) := Measure.isProbabilityMeasure_map (w208564 (h.1 () i)).aemeasurable
   have := w432948 (w682678.map (Z i)) (w631431 (z i)) {x | Real.exp (z i) < |(x : ℝ)|}
   rw [map_measureReal_apply (w208564 (h.1 () i)) MeasurableSet.of_discrete, measureReal_def (w631431 _),
     w594725.w933018, ENNReal.toReal_zero, sub_zero] at this
@@ -363,12 +379,30 @@ theorem v490046.w393140 {Z : σ → w453644} {z} (h : R.v490046 Z z) (α : σ) (
   have h₀ := h.w542664 fun _ x => (x α, fun β => x (e β))
   have h₁ := h.w542664 fun _ x => x α
   have h₂ := h.w542664 fun _ x β => x (e β)
-  refine (h₀.add (h₁.add h₂)).mono (fun _ => w859181 _ _) fun i => (w460993 _ _ _).trans (add_le_add le_rfl ?_)
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  refine (h₀.add (h₁.add h₂)).mono (fun _ => w859181 _ _) fun i => ?_
+  haveI : IsProbabilityMeasure (w682678.map (Z α i)) := Measure.isProbabilityMeasure_map (w208564 (h.1 α i)).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map fun ω β => (Z ∘ e) β i ω) :=
+    Measure.isProbabilityMeasure_map (w628370 fun β => h.1 (e β) i).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z α i ω, fun β => (Z ∘ e) β i ω)) :=
+    Measure.isProbabilityMeasure_map ((w208564 (h.1 α i)).prodMk (w628370 fun β => h.1 (e β) i)).aemeasurable
+  haveI : IsProbabilityMeasure ((Measure.pi fun α => w631431 (z α i)).map fun x => (x α, fun β => x (e β))) :=
+    Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable
+  haveI : IsProbabilityMeasure ((Measure.pi fun α => w631431 (z α i)).map fun x => x α) :=
+    Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable
+  haveI : IsProbabilityMeasure ((Measure.pi fun α => w631431 (z α i)).map fun x β => x (e β)) :=
+    Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable
+  refine (w460993 _ _ _).trans (add_le_add le_rfl ?_)
   rw [w594725.w865550 _ α e he, w215416]
   exact w030967 _ _ _ _
 theorem w172008.comp {Z : w453644} {V : σ → w453644} (l : ∀ i, Loc (Z i)) (l' : ∀ α i, Loc (V α i)) (h : R.w172008 Z V)
     (f : τ → ℕ → (σ → ℤ) → ℤ) : R.w172008 Z fun β i ω => f β i fun α => V α i ω := by
   refine w045432.mono h (fun _ => w859181 _ _) fun i => ?_
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map (Z i)) := Measure.isProbabilityMeasure_map (w208564 (l i)).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map fun ω α => V α i ω) := Measure.isProbabilityMeasure_map (w628370 (l' · i)).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, fun α => V α i ω)) :=
+    Measure.isProbabilityMeasure_map ((w208564 (l i)).prodMk (w628370 (l' · i))).aemeasurable
   have := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω)) ((w682678.map (Z i)).prod (w682678.map fun ω α => V α i ω))
     (Prod.map id fun x β => f β i x)
   rwa [Measure.map_map Measurable.of_discrete ((w208564 (l i)).prodMk (w628370 (l' · i))),
@@ -386,6 +420,11 @@ theorem v490046.option {V : σ → w453644} {v} (h : R.v490046 V v) {Z z} (w5128
     exacts [w512847.1 (), h.1 α]
   · rintro (_ | α)
     exacts [w512847.2.1 (), h.2.1 α]
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map (Z i)) := Measure.isProbabilityMeasure_map (w208564 (w512847.1 () i)).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map fun ω β => V β i ω) := Measure.isProbabilityMeasure_map (w628370 (h.1 · i)).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, fun α => V α i ω)) :=
+    Measure.isProbabilityMeasure_map ((w208564 (w512847.1 () i)).prodMk (w628370 (h.1 · i))).aemeasurable
   have h₁ := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω))
     ((w631431 (z i)).prod (Measure.pi fun α => w631431 (v α i))) fun c (o : Option σ) => o.elim c.1 c.2
   rw [Measure.map_map Measurable.of_discrete ((w208564 (w512847.1 () i)).prodMk (w628370 (h.1 · i))),
@@ -428,6 +467,10 @@ theorem w069119 {Z : σ → w453644} (h : ∀ α i, Loc (Z α i)) {w : τ → �
     exacts [hY.2.1 γ, hw β]
   have w117776 := w628370 (hY.1 · i)
   have w487940 := w628370 (hW.1 · i)
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI := Measure.isProbabilityMeasure_map (μ := w682678) w117776.aemeasurable
+  haveI := Measure.isProbabilityMeasure_map (μ := w682678) w487940.aemeasurable
+  haveI := Measure.isProbabilityMeasure_map (μ := w682678) (w117776.prodMk w487940).aemeasurable
   have hind : ProbabilityTheory.IndepFun (fun ω γ => f γ i fun α => Z α i ω) (fun ω β => W β i ω) w682678 :=
     (hi i).symm.comp (φ := fun x γ => f γ i x) Measurable.of_discrete measurable_id
   have h₁ := w095889 (w682678.map fun ω => (fun γ => f γ i fun α => Z α i ω, fun β => W β i ω))

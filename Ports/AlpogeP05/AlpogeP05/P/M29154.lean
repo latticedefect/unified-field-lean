@@ -48,7 +48,8 @@ lemma w423252 {c d j W a t k T P q n : ℕ} (hq : q ≤ W) (hn : n ≤ c * (j + 
       (d + 1) * (3 * c + 2) * (j + 1) ^ 5 * P * W * a * (t + k + 1) := by
   obtain ⟨u, hu⟩ : ∃ u, u = P * a * (t + k + 1) := ⟨_, rfl⟩
   have u1 : a * (t + 1) ≤ u := by
-    rw [hu, mul_assoc]; exact le_trans (by gcongr; omega) (Nat.le_mul_of_pos_left _ P0)
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    rw [hu, mul_assoc]; exact le_trans (by gcongr <;> omega) (Nat.le_mul_of_pos_left _ P0)
   have u0 : 0 < a * (t + 1) := by positivity
   have h1 : n * (2 + t) ≤ 2 * c * (j + 1) * u :=
     (Nat.mul_le_mul hn (show 2 + t ≤ 2 * (t + k + 1) by omega)).trans_eq (by rw [hu]; ring)
@@ -112,7 +113,8 @@ lemma w278476 : ∃ c, ∀ (T W a j k κ : ℕ) (Q J w613442 Kv : Type) [Fintype
     exact and_congr_right' ⟨fun h => funext₂ fun g p => h g p.1 p.2, fun h g q p => congrFun₂ h g (q, p)⟩
   · have e : card (w870640 w613442 Kv) = 2 + (card w613442 + card Kv) := by simp [add_assoc]
     simp only [Fintype.card_prod, e, Fintype.card_sum (α := Unit),           Fintype.card_unit]
-    exact w423252 hQ (w223984.trans (by gcongr)) hT a0 (Nat.two_pow_pos      j)
+    -- PORT: our `gcongr` leaves the side goal `1 ≤ 2` its discharger does not close
+    exact w423252 hQ (w223984.trans (by gcongr <;> norm_num)) hT a0 (Nat.two_pow_pos      j)
 
 end
 end w357961.v810778.w383403

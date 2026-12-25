@@ -1,0 +1,83 @@
+⚠ [8721/8776] Replayed AlpogeP05.Q.M96161
+warning: Ports/AlpogeP05/AlpogeP05/Q/M96161.lean:102:4: `Finsupp.mapDomain_notin_range` has been deprecated: Use `Finsupp.mapDomain_of_notMem_range` instead
+⚠ [8734/8776] Replayed AlpogeP05.Q.M76212
+warning: Ports/AlpogeP05/AlpogeP05/Q/M76212.lean:232:22: This simp argument is unused:
+  Set.mem_ofPred_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [w165290] at this ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✖ [8781/8784] Building AlpogeP05.P.M51174 (3.7s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/P/M51174.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M51174.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M51174.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M51174.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M51174.setup.json --json
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:157:76: Application type mismatch: The argument
+  Set.disjoint_left.mpr fun G hG w112793 => ?m.332
+has type
+  Disjoint ?m.325 ?m.326
+but is expected to have type
+  C.K ∩ {G | G.val x ≤ C.F.val x - ε} ∩ ⋂ i, t i = ∅
+in the application
+  IsCompact.elim_directed_family_closed (IsClosed.isCompact w373821) t w005232
+    (Set.disjoint_left.mpr fun G hG w112793 => ?m.332)
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:160:8: Function expected at
+  Set.mem_iInter.mp w112793 ?m.362
+but this term has type
+  G ∈ ?m.361 ?m.362
+
+Note: Expected a function because this term is being applied to the argument
+  l
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:158:30: Invalid projection: Type of
+  hG
+is not known; cannot resolve projection `1`
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:158:77: Invalid projection: Type of
+  hG
+is not known; cannot resolve projection `1`
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:160:33: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:161:36: Invalid projection: Type of
+  hG
+is not known; cannot resolve projection `2`
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:157:117: unsolved goals
+C : w039973
+x : w048932 v297605
+ε : ℝ
+hε : 0 < ε
+I : Type 1 := { i // (∀ l ∈ i.1, ∀ (v : l.V), ‖l.y v‖ ≤ 1) ∧ 0 < i.2 }
+t : I → Set Flat := fun i => {G | ∀ l ∈ (↑i).1, G.val l ≤ C.F.val l + (↑i).2}
+this : Nonempty I
+w005232 : ∀ (i : I), IsClosed (t i)
+hdir : Directed (fun x1 x2 => x1 ⊇ x2) t
+w373821 : IsClosed (C.K ∩ {G | G.val x ≤ C.F.val x - ε})
+hG : C.F ∈ ?m.325
+w112793 : C.F ∈ ⋂ i, ?m.361 i
+⊢ False
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:162:94: Application type mismatch: The argument
+  hi
+has type
+  C.K ∩ {G | G.val x ≤ C.F.val x - ε} ∩ t i = ∅
+but is expected to have type
+  Disjoint ?m.426 ?m.427
+in the application
+  Set.disjoint_left.mp hi
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:162:97: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+error: Ports/AlpogeP05/AlpogeP05/P/M51174.lean:144:81: unsolved goals
+C : w039973
+x : w048932 v297605
+ε : ℝ
+hε : 0 < ε
+I : Type 1 := { i // (∀ l ∈ i.1, ∀ (v : l.V), ‖l.y v‖ ≤ 1) ∧ 0 < i.2 }
+t : I → Set Flat := fun i => {G | ∀ l ∈ (↑i).1, G.val l ≤ C.F.val l + (↑i).2}
+this : Nonempty I
+w005232 : ∀ (i : I), IsClosed (t i)
+hdir : Directed (fun x1 x2 => x1 ⊇ x2) t
+w373821 : IsClosed (C.K ∩ {G | G.val x ≤ C.F.val x - ε})
+i : I
+hi : C.K ∩ {G | G.val x ≤ C.F.val x - ε} ∩ t i = ∅
+⊢ ∃ L δ,
+    (∀ l ∈ L, ∀ (v : l.V), ‖l.y v‖ ≤ 1) ∧
+      0 < δ ∧ ∀ G ∈ C.K, (∀ l ∈ L, G.val l ≤ C.F.val l + δ) → C.F.val x - ε ≤ G.val x
+error: Lean exited with code 1
+✔ [8784/8784] Built AlpogeP05.P.M73617 (4.1s)
+Some required targets logged failures:
+- AlpogeP05.P.M51174
+error: build failed
+memguard: lowest available 12085 MB, largest Lean process 2743 MB, 3 s compiling, done

@@ -78,7 +78,8 @@ private theorem w325383 (h : S.v208099 y x.1) (h' : S.v208099 y' x'.1)
   obtain ⟨v, w573381, int, steps⟩ := h.w866923 a
   obtain ⟨v', hv', w318804, steps'⟩ := h'.w866923 a
   obtain ⟨w, hw, w995217, -⟩ := (S.w851747 z).w866923 a
-  have w755921 : ∀ i, 2 * a * S.lam i ≤ 4 * a * S.lam i := fun i => by gcongr; norm_num
+  -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+  have w755921 : ∀ i, 2 * a * S.lam i ≤ 4 * a * S.lam i := fun i => by gcongr <;> norm_num
   have w012600 := w952331 (x := S.v311397 a x ⊞ S.v311397 a x') (w573381.box hv').1 hw (c := 4 * a)
     (fun i => (int i).box (w318804 i)) w995217 (fun i => le_of_eq (by ring)) w755921
   refine tendsto_nhds_unique w012600 (((w952331 w573381 hw int w995217 w755921 w755921).add

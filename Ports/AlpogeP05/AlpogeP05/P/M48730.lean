@@ -52,6 +52,10 @@ theorem w651118 (z : ℝ) (q : ℕ) [NeZero q] : ∃ E : Unit → w131897 → ZM
   obtain ⟨E, hE, h⟩ := w016296.w534442 (q := q) (Z := fun _ : Unit => w080701.v339805 z 0) fun _ => w373917 z
   refine ⟨E, hE, fun hz => h.trans ?_⟩
   rw [w016296.w634907 (Z := fun ω => w080701.v339805 z 0 ω % (q : ℤ)) ((w373917 z).comp (· % (q : ℤ)))]
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map fun ω => w080701.v339805 z 0 ω % (q : ℤ)) :=
+    Measure.isProbabilityMeasure_map (w208564 ((w373917 z).comp (· % (q : ℤ)))).aemeasurable
+  haveI : IsProbabilityMeasure ((w631431 z).map (· % (q : ℤ))) := Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable
   refine (w460993 _ ((w631431 z).map (· % (q : ℤ))) _).trans ?_
   linarith [w016296.w512642 (w373917 z) (· % (q : ℤ)) (w631431 z), w801650 hz, w790946 z hq]
 

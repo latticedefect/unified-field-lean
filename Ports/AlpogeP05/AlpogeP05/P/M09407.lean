@@ -58,7 +58,9 @@ theorem w537292 (m : w915910 N) : w843786 atTop (w445076 m.F) (w861497 atTop (w4
   obtain ⟨w150348, h⟩ := w154597 on
   obtain ⟨a, b, w483221⟩ := w679839 m.w218559.v586620 h hs.2
   have anti : Antitone fun ϱ => w445076 m.F (up (max ϱ w150348) I s) := fun ϱ σ le =>
-    w224142 m h hs.2 (le_max_right _ _) (le_max_right _ _) (max_le_max_right _ le)
+    -- PORT: our unifier does not read interval membership as the inequality here; go through `Set.mem_Ici.mpr`
+    -- PORT: our unifier does not read interval membership as the inequality here; go through `Set.mem_Ici.mpr`
+    w224142 m h hs.2 (Set.mem_Ici.mpr (le_max_right _ _)) (Set.mem_Ici.mpr (le_max_right _ _)) (max_le_max_right _ le)
   refine ⟨_, (tendsto_atTop_ciInf anti ⟨a, Set.forall_mem_range.2 fun ϱ => ?_⟩).congr' ?_⟩
   · exact (w483221 _ (le_max_right _ _)).1
   · filter_upwards [eventually_ge_atTop w150348] with ϱ w041845

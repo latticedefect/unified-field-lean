@@ -55,7 +55,8 @@ theorem w011875 {ι : Type*} (s : Finset ι) (A B : ι → ℕ) (c : ℕ) (hB : 
     (hc : ∏ j ∈ s, A j ≤ c * ∏ j ∈ s, B j) : ∏ j ∈ s, F' j ≤ c * ∏ j ∈ s, F j := by
   have h1 : (∏ j ∈ s, (B j : ℝ≥0∞)) * ∏ j ∈ s, F' j ≤ (∏ j ∈ s, (B j : ℝ≥0∞)) * (c * ∏ j ∈ s, F j) := by
     rw [← prod_mul_distrib]
-    calc _ ≤ ∏ j ∈ s, ((A j : ℝ≥0∞) * F j) := prod_le_prod h
+    -- PORT: their `Finset.prod_le_prod` (ordered monoids, one argument) is our `Finset.prod_le_prod'`; our unprimed one is their `prod_le_prod₀`
+    calc _ ≤ ∏ j ∈ s, ((A j : ℝ≥0∞) * F j) := prod_le_prod' h
       _ = (∏ j ∈ s, (A j : ℝ≥0∞)) * ∏ j ∈ s, F j := prod_mul_distrib
       _ ≤ (c * ∏ j ∈ s, (B j : ℝ≥0∞)) * ∏ j ∈ s, F j := by
           gcongr; exact_mod_cast hc
@@ -230,7 +231,8 @@ theorem w484346 {n m p T u h l : ℕ} (hp : 0 < p) {z : ℝ≥0∞} (hz : z ^ (2
         rw [hB, mul_one]
     calc _ ≤ ∏ i : Fin n, (((m + 1) * if i = i0 then 2 * 2 ^ h else 1) * ∏ j : Fin (m + 1),
           (if (j : ℕ) = 0 then 1 else if i = i0 then 2 * (j : ℕ) - 1 else 2 * (j : ℕ))) :=
-          prod_le_prod fun i _ => w719260 i
+          -- PORT: their `Finset.prod_le_prod` (ordered monoids, one argument) is our `Finset.prod_le_prod'`; our unprimed one is their `prod_le_prod₀`
+          prod_le_prod' fun i _ => w719260 i
       _ = _ := by
           rw [prod_mul_distrib, prod_mul_distrib, prod_const, card_univ, Fintype.card_fin,
             prod_ite_eq' univ i0]

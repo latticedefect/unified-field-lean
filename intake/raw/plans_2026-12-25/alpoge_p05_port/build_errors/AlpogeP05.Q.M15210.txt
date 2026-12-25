@@ -1,0 +1,20 @@
+✔ [8709/8716] Built AlpogeP05.P.M07174 (3.7s)
+✖ [8710/8716] Building AlpogeP05.Q.M15210 (4.2s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/Q/M15210.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/Q/M15210.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/Q/M15210.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/Q/M15210.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/Q/M15210.setup.json --json
+error: Ports/AlpogeP05/AlpogeP05/Q/M15210.lean:194:70: Type mismatch
+  hf v
+has type
+  (↑(if v.1 = i then ↑v.2 + 2 else 1) * x ^ if v.1 = i then (↑v.2 + 2) * p ^ ↑v.2 else 0) *
+      (1 - x ^ (w544706 p (v.1, ↑v.2) + w587820 p i (v.1, ↑v.2)))⁻¹ ≤
+    ↑(if v.1 = i then ↑v.2 + 1 else 1) * (1 - x ^ w544706 p (v.1, ↑v.2))⁻¹
+but is expected to have type
+  0 ≤ ?m.869 v
+error: Lean exited with code 1
+✔ [8713/8716] Built AlpogeP05.P.M71087 (3.7s)
+✔ [8714/8716] Built AlpogeP05.P.M15260 (3.7s)
+✔ [8715/8716] Built AlpogeP05.P.M11679 (4.1s)
+✔ [8716/8716] Built AlpogeP05.P.M20338 (2.7s)
+Some required targets logged failures:
+- AlpogeP05.Q.M15210
+error: build failed
+memguard: lowest available 13725 MB, largest Lean process 2731 MB, 16 s compiling, done

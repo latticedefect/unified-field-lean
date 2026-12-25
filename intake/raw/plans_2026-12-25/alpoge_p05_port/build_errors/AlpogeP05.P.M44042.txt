@@ -1,0 +1,305 @@
+⚠ [8736/8768] Replayed AlpogeP05.P.M77116
+warning: Ports/AlpogeP05/AlpogeP05/P/M77116.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M77116.lean:27:11: Definition `AlpogeP05.w357961.v810778.Val.fin` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+⚠ [8738/8768] Replayed AlpogeP05.P.M25273
+warning: Ports/AlpogeP05/AlpogeP05/P/M25273.lean:18:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8739/8768] Replayed AlpogeP05.P.M73922
+warning: Ports/AlpogeP05/AlpogeP05/P/M73922.lean:18:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8740/8768] Replayed AlpogeP05.P.M71847
+warning: Ports/AlpogeP05/AlpogeP05/P/M71847.lean:19:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8741/8768] Replayed AlpogeP05.P.M56743
+warning: Ports/AlpogeP05/AlpogeP05/P/M56743.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8742/8768] Replayed AlpogeP05.P.M76094
+warning: Ports/AlpogeP05/AlpogeP05/P/M76094.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M76094.lean:183:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [8743/8768] Replayed AlpogeP05.P.M59936
+warning: Ports/AlpogeP05/AlpogeP05/P/M59936.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8744/8768] Replayed AlpogeP05.P.M96772
+warning: Ports/AlpogeP05/AlpogeP05/P/M96772.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8745/8768] Replayed AlpogeP05.P.M88508
+warning: Ports/AlpogeP05/AlpogeP05/P/M88508.lean:20:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8746/8768] Replayed AlpogeP05.P.M78752
+warning: Ports/AlpogeP05/AlpogeP05/P/M78752.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8750/8768] Replayed AlpogeP05.P.M14232
+warning: Ports/AlpogeP05/AlpogeP05/P/M14232.lean:18:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8751/8768] Replayed AlpogeP05.P.M17649
+warning: Ports/AlpogeP05/AlpogeP05/P/M17649.lean:18:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8752/8768] Replayed AlpogeP05.P.M21355
+warning: Ports/AlpogeP05/AlpogeP05/P/M21355.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8753/8768] Replayed AlpogeP05.P.M76089
+warning: Ports/AlpogeP05/AlpogeP05/P/M76089.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8754/8768] Replayed AlpogeP05.P.M48890
+warning: Ports/AlpogeP05/AlpogeP05/P/M48890.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8755/8768] Replayed AlpogeP05.P.M82510
+warning: Ports/AlpogeP05/AlpogeP05/P/M82510.lean:19:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8756/8768] Replayed AlpogeP05.P.M17604
+warning: Ports/AlpogeP05/AlpogeP05/P/M17604.lean:18:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8757/8768] Replayed AlpogeP05.P.M06569
+warning: Ports/AlpogeP05/AlpogeP05/P/M06569.lean:18:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778.v155653`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8758/8768] Replayed AlpogeP05.P.M27676
+warning: Ports/AlpogeP05/AlpogeP05/P/M27676.lean:18:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M27676.lean:227:88: This simp argument is unused:
+  Nat.succ_le_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [m, o.le, o, o.not_ge]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8759/8768] Built AlpogeP05.P.M44891 (3.3s)
+warning: Ports/AlpogeP05/AlpogeP05/P/M44891.lean:19:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8760/8768] Built AlpogeP05.P.M52794 (3.7s)
+warning: Ports/AlpogeP05/AlpogeP05/P/M52794.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8761/8768] Built AlpogeP05.P.M58773 (3.7s)
+warning: Ports/AlpogeP05/AlpogeP05/P/M58773.lean:21:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8762/8768] Built AlpogeP05.P.M28709 (5.6s)
+warning: Ports/AlpogeP05/AlpogeP05/P/M28709.lean:19:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8763/8768] Built AlpogeP05.P.M22786 (5.9s)
+warning: Ports/AlpogeP05/AlpogeP05/P/M22786.lean:19:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778.v155653`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+⚠ [8764/8768] Built AlpogeP05.P.M07608 (3.5s)
+warning: Ports/AlpogeP05/AlpogeP05/P/M07608.lean:17:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+✖ [8765/8768] Building AlpogeP05.P.M44042 (7.4s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/P/M44042.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M44042.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M44042.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M44042.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M44042.setup.json --json
+warning: Ports/AlpogeP05/AlpogeP05/P/M44042.lean:20:5: Ambiguous namespace `Comp`: it is interpreted as `_root_.AlpogeP05.Comp` because this `open` occurs inside `namespace AlpogeP05.w357961.v810778`, while `_root_.Comp` is silently not opened. Specify the namespace unambiguously, e.g. `_root_.AlpogeP05.Comp`. The warning can sometimes also be addressed by moving the `open` outside of the surrounding `namespace`.
+
+Note: This linter can be disabled with `set_option linter.ambiguousOpen false`
+error: Ports/AlpogeP05/AlpogeP05/P/M44042.lean:53:62: unsolved goals
+case ha
+c : ℕ
+c0 : 0 < c
+w767405 :
+  ∀ (T : ℕ) (Q Kv : Type) [inst : Fintype Q] [inst_1 : Fintype Kv] (t : ℕ) (ι : v188849 t → v188849 T) (j a k : ℕ),
+    Fintype.card Q ≤ 2 ^ j * a →
+      2 ^ j * a ≤ 2 ^ k →
+        2 ^ t ≤ a →
+          ∃ Q' x G ν,
+            Fintype.card Q' ≤ c * (j + 1) * (2 ^ j * a) ∧
+              (∀ (S : v188849 T × Q → F), G S) ∧
+                w102351.w274766 (c * (j + 1) ^ 2 * (2 ^ j * a) * (Fintype.card Kv + k + j + 1)) Kv G ν ∧
+                  ∀ (S : v188849 T × Q → F) (g : v188849 T),
+                    2 ^ t * w102351.v844005 (w043798 S (ν S) S) g ≤
+                      c * (j + 1) * (2 * ∑ d, w102351.v844005 S (g - ι d) + 2 ^ t * a)
+c' : ℕ
+con :
+  ∀ (J Kv : Type) [inst : Fintype J] [inst_1 : Fintype Kv] (i a k : ℕ),
+    Fintype.card J ≤ 2 ^ i * a →
+      a ≤ 2 ^ k →
+        ∃ J' x ν,
+          Fintype.card J' ≤ c' * (i + 1) * a ∧
+            (∀ (S : J → F), wt S ≤ a → Set.InjOn (ν S) {j | S j = 1}) ∧
+              w516496 (c' * (i + 1) * (2 ^ i * a) * (Fintype.card Kv + k + i + 1)) fun x =>
+                v777704
+                  ((wt fun j => x (Sum.inl j)) ≤ a ∧
+                    ∀ (p : J') (k : Kv),
+                      x (Sum.inr (Sum.inr p, k)) =
+                        ∑ j,
+                          v777704 (x (Sum.inl j) = 1 ∧ ν (fun j => x (Sum.inl j)) j = p) * x (Sum.inr (Sum.inl j, k)))
+C : ℕ
+hC : C = 11 * c ^ 2
+T W j κ : ℕ
+Q Kv : Type
+x✝¹ : Fintype Q
+x✝ : Fintype Kv
+hQ : Fintype.card Q ≤ W
+hκ : κ ≤ j
+hW : 2 ^ (T / 2 + 1 + j) ≤ W
+hT : W ≤ 2 ^ T
+T₁ T₂ : ℕ
+ι₁ : v188849 T₁ → v188849 T
+ι₂ : v188849 T₂ → v188849 T
+hT₁ : T₁ ≤ T / 2 + 1
+hT₂ : T₂ ≤ T / 2 + 1
+hsum : T₁ + T₂ = T
+cover : ∀ (n : v188849 T → ℕ) (g : v188849 T), ∑ e, ∑ d, n (g - ι₂ e - ι₁ d) = ∑ g, n g
+w415066 : T / 2 + 1 + j ≤ T
+w857491 : ∀ i ≤ j, 2 ^ i ≤ W
+ha : W ≤ 2 ^ j * (W / 2 ^ j + 1)
+w158765 : 2 ^ j * (W / 2 ^ j + 1) ≤ 2 * W
+ha' : W ≤ 2 ^ κ * (W / 2 ^ κ + 1)
+w996628 : 2 ^ κ * (W / 2 ^ κ + 1) ≤ 2 * W
+w824370 : W / 2 ^ j + 1 ≤ W / 2 ^ κ + 1
+t : ℕ
+ht : t ≤ T / 2 + 1
+⊢ 1 ≤ 2
+error: Ports/AlpogeP05/AlpogeP05/P/M44042.lean:101:92: unsolved goals
+case ha
+c : ℕ
+c0 : 0 < c
+w767405 :
+  ∀ (T : ℕ) (Q Kv : Type) [inst : Fintype Q] [inst_1 : Fintype Kv] (t : ℕ) (ι : v188849 t → v188849 T) (j a k : ℕ),
+    Fintype.card Q ≤ 2 ^ j * a →
+      2 ^ j * a ≤ 2 ^ k →
+        2 ^ t ≤ a →
+          ∃ Q' x G ν,
+            Fintype.card Q' ≤ c * (j + 1) * (2 ^ j * a) ∧
+              (∀ (S : v188849 T × Q → F), G S) ∧
+                w102351.w274766 (c * (j + 1) ^ 2 * (2 ^ j * a) * (Fintype.card Kv + k + j + 1)) Kv G ν ∧
+                  ∀ (S : v188849 T × Q → F) (g : v188849 T),
+                    2 ^ t * w102351.v844005 (w043798 S (ν S) S) g ≤
+                      c * (j + 1) * (2 * ∑ d, w102351.v844005 S (g - ι d) + 2 ^ t * a)
+c' : ℕ
+con :
+  ∀ (J Kv : Type) [inst : Fintype J] [inst_1 : Fintype Kv] (i a k : ℕ),
+    Fintype.card J ≤ 2 ^ i * a →
+      a ≤ 2 ^ k →
+        ∃ J' x ν,
+          Fintype.card J' ≤ c' * (i + 1) * a ∧
+            (∀ (S : J → F), wt S ≤ a → Set.InjOn (ν S) {j | S j = 1}) ∧
+              w516496 (c' * (i + 1) * (2 ^ i * a) * (Fintype.card Kv + k + i + 1)) fun x =>
+                v777704
+                  ((wt fun j => x (Sum.inl j)) ≤ a ∧
+                    ∀ (p : J') (k : Kv),
+                      x (Sum.inr (Sum.inr p, k)) =
+                        ∑ j,
+                          v777704 (x (Sum.inl j) = 1 ∧ ν (fun j => x (Sum.inl j)) j = p) * x (Sum.inr (Sum.inl j, k)))
+C : ℕ
+hC : C = 11 * c ^ 2
+T W j κ : ℕ
+Q Kv : Type
+x✝¹ : Fintype Q
+x✝ : Fintype Kv
+hQ : Fintype.card Q ≤ W
+hκ : κ ≤ j
+hW : 2 ^ (T / 2 + 1 + j) ≤ W
+hT : W ≤ 2 ^ T
+T₁ T₂ : ℕ
+ι₁ : v188849 T₁ → v188849 T
+ι₂ : v188849 T₂ → v188849 T
+hT₁ : T₁ ≤ T / 2 + 1
+hT₂ : T₂ ≤ T / 2 + 1
+hsum : T₁ + T₂ = T
+cover : ∀ (n : v188849 T → ℕ) (g : v188849 T), ∑ e, ∑ d, n (g - ι₂ e - ι₁ d) = ∑ g, n g
+w415066 : T / 2 + 1 + j ≤ T
+w857491 : ∀ i ≤ j, 2 ^ i ≤ W
+a a' : ℕ
+ha : W ≤ 2 ^ j * a
+w158765 : 2 ^ j * a ≤ 2 * W
+ha' : W ≤ 2 ^ κ * a'
+w996628 : 2 ^ κ * a' ≤ 2 * W
+w824370 : a ≤ a'
+w630299 : ∀ t ≤ T / 2 + 1, 2 ^ t ≤ a
+b : ℕ
+hb : b = c * (j + 1)
+w277002 : 0 < b
+w532205 : 11 * b ^ 2 = C * (j + 1) ^ 2
+k : ℕ
+hk : k = C + 2 * j + T + 1
+w641148 : 11 * b ^ 2 * (2 * W) ≤ 2 ^ k
+hN₂ : 2 ^ j * (b * a) ≤ b * (2 * W)
+hN₃ : 2 ^ κ * (11 * b ^ 2 * a') ≤ 11 * b ^ 2 * (2 * W)
+hb2 : b ≤ 11 * b ^ 2
+Q₁ : Type
+w✝² : Fintype Q₁
+G₁ : (v188849 T × Q → F) → Prop
+ν₁ : (v188849 T × Q → F) → v188849 T × Q → v188849 T × Q₁
+g₁ : ∀ (S : v188849 T × Q → F), G₁ S
+m₁ : w102351.w274766 (c * (j + 1) ^ 2 * (2 ^ j * a) * (Fintype.card (Option Kv) + k + j + 1)) (Option Kv) G₁ ν₁
+n₁ :
+  ∀ (S : v188849 T × Q → F) (g : v188849 T),
+    2 ^ T₁ * w102351.v844005 (w043798 S (ν₁ S) S) g ≤ b * (2 * ∑ d, w102351.v844005 S (g - ι₁ d) + 2 ^ T₁ * a)
+Q₂ : Type
+w✝¹ : Fintype Q₂
+G₂ : (v188849 T × Q₁ → F) → Prop
+ν₂ : (v188849 T × Q₁ → F) → v188849 T × Q₁ → v188849 T × Q₂
+g₂ : ∀ (S : v188849 T × Q₁ → F), G₂ S
+m₂ : w102351.w274766 (c * (j + 1) ^ 2 * (2 ^ j * (b * a)) * (Fintype.card (Option Kv) + k + j + 1)) (Option Kv) G₂ ν₂
+n₂ :
+  ∀ (S : v188849 T × Q₁ → F) (g : v188849 T),
+    2 ^ T₂ * w102351.v844005 (w043798 S (ν₂ S) S) g ≤ b * (2 * ∑ d, w102351.v844005 S (g - ι₂ d) + 2 ^ T₂ * (b * a))
+hQ₁ : Fintype.card Q₁ ≤ b * (2 * W)
+hQ₂ : Fintype.card Q₂ ≤ b * (b * (2 * W))
+Q' : Type
+w✝ : Fintype Q'
+w585252 : (Q₂ → F) → Q₂ → Q'
+hQ' : Fintype.card Q' ≤ c' * (κ + 1) * (11 * b ^ 2 * a')
+m₃ :
+  (∀ (S : Q₂ → F), wt S ≤ 11 * b ^ 2 * a' → Set.InjOn (w585252 S) {j | S j = 1}) ∧
+    w516496 (c' * (κ + 1) * (2 ^ κ * (11 * b ^ 2 * a')) * (Fintype.card Kv + k + κ + 1)) fun x =>
+      v777704
+        ((wt fun j => x (Sum.inl j)) ≤ 11 * b ^ 2 * a' ∧
+          ∀ (p : Q') (k : Kv),
+            x (Sum.inr (Sum.inr p, k)) =
+              ∑ j, v777704 (x (Sum.inl j) = 1 ∧ w585252 (fun j => x (Sum.inl j)) j = p) * x (Sum.inr (Sum.inl j, k)))
+all :
+  w102351.w274766
+    (Fintype.card Q₁ * (Fintype.card Kv + 1) +
+      (c * (j + 1) ^ 2 * (2 ^ j * a) * (Fintype.card (Option Kv) + k + j + 1) +
+        (Fintype.card Q₂ * (Fintype.card Kv + 1) +
+          (c * (j + 1) ^ 2 * (2 ^ j * (b * a)) * (Fintype.card (Option Kv) + k + j + 1) +
+            c' * (κ + 1) * (2 ^ κ * (11 * b ^ 2 * a')) * (Fintype.card Kv + k + κ + 1)))))
+    Kv
+    (fun S =>
+      G₁ S ∧
+        G₂ (w043798 S (ν₁ S) S) ∧
+          ∀ (g : v188849 T),
+            (wt fun q => w043798 (w043798 S (ν₁ S) S) (ν₂ (w043798 S (ν₁ S) S)) (w043798 S (ν₁ S) S) (g, q)) ≤
+              11 * b ^ 2 * a')
+    fun S p =>
+    w102351.shift w585252 0 (w043798 (w043798 S (ν₁ S) S) (ν₂ (w043798 S (ν₁ S) S)) (w043798 S (ν₁ S) S))
+      (ν₂ (w043798 S (ν₁ S) S) (ν₁ S p))
+u : ℕ
+hu : u = Fintype.card Kv + T + 1
+u₁ : Fintype.card Kv + 1 ≤ u
+w188269 : Fintype.card (Option Kv) + k + j + 1 ≤ (C + 4) * u
+u₃ : Fintype.card Kv + k + κ + 1 ≤ (C + 4) * u
+i : ℕ
+hi : i ≤ 4
+z : ℕ
+⊢ 1 ≤ j + 1
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeP05.P.M44042
+error: build failed
+memguard: lowest available 13066 MB, largest Lean process 2790 MB, 17 s compiling, done

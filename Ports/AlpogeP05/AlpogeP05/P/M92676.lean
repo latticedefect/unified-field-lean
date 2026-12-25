@@ -82,7 +82,8 @@ lemma w951140 : ∃ c, ∀ (a j k κ : ℕ) (J w613442 Kv : Type) [Fintype J] [F
   · have e : card (w870640 w613442 Kv) = 2 + card w613442 + card Kv := by simp
     rw [Fintype.card_prod, e]
     have hN : 0 < 2 ^ (κ + i) * a := by positivity
-    have w306810 : card J₁ ≤ c * (κ + i + 1) * (2 ^ (κ + i) * a)           := c1.trans (by gcongr; omega)
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    have w306810 : card J₁ ≤ c * (κ + i + 1) * (2 ^ (κ + i) * a)           := c1.trans (by gcongr <;> omega)
     rw [show 2 ^ i * (2 ^ κ * a) = 2 ^ (κ + i) * a by ring, mul_assoc      _ (2 ^ _) a]
     generalize 2 ^ (κ + i) * a = N at *
     obtain ⟨M, hM⟩ : ∃ M, M = (κ + i + 1) * (card w613442 + card Kv + k + 1) := ⟨_, rfl⟩
@@ -90,7 +91,8 @@ lemma w951140 : ∃ c, ∀ (a j k κ : ℕ) (J w613442 Kv : Type) [Fintype J] [F
       rw [hM]; nlinarith [Nat.zero_le ((κ + i) * (card w613442 + card Kv + k))]
     have h1 : 50 * (card J + 1) * (κ + i + k + 2) ≤ 50 * (2 * N) * (3 * M) := by gcongr <;> omega
     have h2 : c * (i + 1) * N * (2 + card w613442 + card Kv + (κ + k) + i + 1) ≤ c * (κ + i + 1) * N * (3 * M) := by
-      gcongr; omega
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+      gcongr <;> omega
     have h3 : card J₁ * (2 + card w613442 + card Kv) ≤ c * (κ + i + 1) * N * (3 * M) := Nat.mul_le_mul w306810 (by omega)
     have h4 : N * M ≤ (κ + i + 1) * (N * M) := Nat.le_mul_of_pos_left _ (by omega)
     rw [show (60 * c + 300) * (κ + i + 1) ^ 2 * N * (card w613442 + card Kv + k + 1) =

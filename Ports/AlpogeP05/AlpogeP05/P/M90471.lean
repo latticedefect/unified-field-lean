@@ -63,8 +63,10 @@ lemma w450218.v024928 (H : w450218 w196953 T h i p W N b) (hN : N ≤ 2 ^ k) (hb
     v505362 w196953 T h i (p + ⟨0, W * N * b, W * N * b + W * N * b, 0, 0⟩) W N τ v := by
   intro Q J w613442 Kv _ _ _ _ hQ w513829 ht w573381
   refine Box.use ((w022349 T k Q J w613442 Kv (w513829.trans hN)).mono ?_ le_rfl ?_) (H _ _ _ _ hQ w513829 ?_)
-  · gcongr; omega
-  · gcongr; omega
+  -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+  · gcongr <;> omega
+  -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+  · gcongr <;> omega
   · simp; omega
 
 lemma w197687 {G β L B n d τ₁ τ₂ s a : ℕ} (w400965 : 0 < G) (w564077 : 0 < β) (w858269 : 0 < B) (hN : N ≤ G * B * β)

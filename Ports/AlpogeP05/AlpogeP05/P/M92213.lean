@@ -34,7 +34,8 @@ lemma w023256 (hT : 10 ^ 8 ≤ T) (hN : N ≤ N') (h1 : 2 ^ (T / 2 + 1) ≤ N') 
     calc 2 ^ (2 * η) ≤ 2 ^ (m + 1) := Nat.pow_le_pow_right two_pos (by omega)
       _ ≤ 64 * N' := by rw [pow_succ]; omega
   have e2 : 3 * (2 * 2 ^ η) * 2 ^ (2 * θ) ≤ 3072 * N' :=
-    calc 3 * (2 * 2 ^ η) * 2 ^ (2 * θ) ≤ 3 * (2 * 2 ^ η) * 2 ^ (η + 3) := by gcongr; omega
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    calc 3 * (2 * 2 ^ η) * 2 ^ (2 * θ) ≤ 3 * (2 * 2 ^ η) * 2 ^ (η + 3) := by gcongr <;> omega
       _ = 48 * 2 ^ (2 * η) := by ring
       _ ≤ 3072 * N' := by omega
   have tag : ∀ a ≤ T * T, a ^ 5 ≤ u := fun a ha =>

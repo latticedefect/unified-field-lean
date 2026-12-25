@@ -82,8 +82,9 @@ lemma w579383 (h3 : w143642 w859874 γ) (h : Bool) (κ : w227138 x) (v : w071100
       (if κ.1 = h then wt (fun j => m j (.inr κ)) * (κ.2.1 * w / 2 + 2 * w) + γ + w464261 x w α else 0)
       fun y => ∑ Y, v777704 (∀ j, Y (j, .inl (.inl true)) = α j) * (v159054 w859874 c m (fun j q => y (.inr (j, q))) κ Y * w682678 Y) := by
   split_ifs with e
+  -- PORT: our `simp` leaves `decide P = decide P` with two `Decidable` instances; `congr` closes it
   · exact (h3 κ.2 _ v α).w876644 (w020741 := v632250 c h) (fun p => .inr (p.1, κ.1, ⟨κ.2, p.2⟩)) fun p => by
-      simp [v632250, e, w292559]
+      simp [v632250, e, w292559]; congr
   · refine v468098.v807956 false fun y y' o => ?_
     have : ∀ q : J × w433119 κ.2 w, y (.inr (q.1, κ.1, ⟨κ.2, q.2⟩)) = y' (.inr (q.1, κ.1, ⟨κ.2, q.2⟩)) := fun q =>
       o _ (by simp [v632250, e])

@@ -112,7 +112,8 @@ theorem w190664 (h : w483981 D j p 4 (2 ^ l) s) :
         exact (good row).mono (by omega)
       · have : w307730 hi (.inl hi) * 2 ^ l ≤ 7 * 2 ^ l := Nat.mul_le_mul_right _ (by cases hi <;> decide)
         exact (w230929.v394241 (good hi).w917848 (by simp [w307730, e])).mono (by rw [Fintype.card_fin]; omega)
-    · exact (w230929.v394241 (hG b) (by simp [w307730])).mono (by omega)
+    -- PORT: our `simp` leaves `Fintype.card (Fin 8) = 8` here
+    · exact (w230929.v394241 (hG b) (by simp [w307730]; exact Fintype.card_fin _)).mono (by omega)
   choose A h1 h2 using w581994
   exact ⟨A, ⟨Sum.elim (fun hi => v940944 (B hi)) G, w881442, h2⟩, h1⟩
 

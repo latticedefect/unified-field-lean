@@ -56,6 +56,14 @@ REGEX_EDITS = [
      'their `Measurable.of_eval` is our `measurable_pi_lambda` (the function explicit)'),
     (r'\.lipschitzWith(?![\w\'₀-₉])', '.lipschitz',
      'their `Isometry.lipschitzWith` is our `Isometry.lipschitz` (every `.lipschitzWith` here is on an isometry)'),
+    # as the project-zeros port's REGEX_EDITS (there for `Finset.` only; here also the unqualified name under `open Finset`);
+    # every use in the release takes the one argument `∀ i ∈ s, f i ≤ g i` (P.M23878, Q.M15210, Q.M56457)
+    # the project-zeros port's REGEX_EDITS, verbatim (P.M60069)
+    (r'(?<=\bgcongr); norm_num$', ' <;> norm_num', 'our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed'),
+    # the same with `omega` (P.M92213, P.M92676: `1 ≤ 2` left beside the main goal)
+    (r'(?<=\bgcongr); omega(?=\)|$)', ' <;> omega', 'our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed'),
+    (r'(?<![\w.\'@])((?:Finset\.)?)prod_le_prod(?![\w\'₀-₉])', "\\1prod_le_prod'",
+     "their `Finset.prod_le_prod` (ordered monoids, one argument) is our `Finset.prod_le_prod'`; our unprimed one is their `prod_le_prod₀`"),
 ]
 
 # (file under ROOT, old text, new text, why)
@@ -95,6 +103,252 @@ EDITS = [
     ('P/M15178.lean', 'have hz : (fun _ => 0 : κ ⊕ Empty → ℝ) = Sum.elim (0 : κ → ℝ) (0 : Empty → ℝ) := Sum.elim_zero_zero.symm',
      'have hz : (fun _ => 0 : κ ⊕ Empty → ℝ) = Sum.elim (0 : κ → ℝ) (0 : Empty → ℝ) := funext fun x => by cases x <;> rfl',
      'our `Sum.elim_zero_zero` states `Sum.elim 0 0 = 0`, which does not unify with `fun _ => 0` here'),
+    ('P/M45230.lean', '  infer_instance', '  exact Measure.isProbabilityMeasure_map (w343426 W).aemeasurable',
+     'the image of a probability measure is not found by instance search at our pin (as in P/M78890)'),
+    ('P/M45230.lean', '  have ho := w717598 (μ.map L) hL2 w262360',
+     '  haveI : IsProbabilityMeasure (μ.map L) := Measure.isProbabilityMeasure_map hL\n  have ho := w717598 (μ.map L) hL2 w262360',
+     'the image of a probability measure is not found by instance search at our pin (as in P/M78890)'),
+    ('P/M23878.lean', 'refine (prod_le_prod fun p _ => (?_ : f p ≤ 2 * n)).trans ?_',
+     'refine (prod_le_prod\' fun p _ => (?_ : f p ≤ 2 * n)).trans ?_', 'their one-argument `Finset.prod_le_prod` (canonically ordered) is our `Finset.prod_le_prod\'`'),
+    ('P/M23878.lean', 'refine (prod_le_prod fun p hp => (?_ : f p ≤ p)).trans ?_',
+     'refine (prod_le_prod\' fun p hp => (?_ : f p ≤ p)).trans ?_', 'their one-argument `Finset.prod_le_prod` (canonically ordered) is our `Finset.prod_le_prod\'`'),
+    ('P/M26744.lean', 'rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply] at ha', 'rw [MvPolynomial.coeff_add] at ha',
+     'at our pin `MvPolynomial.coeff` is not `AddMonoidAlgebra`\'s, so the sum is split by `MvPolynomial.coeff_add`'),
+    ('P/M01690.lean', 'AddMonoidAlgebra.coeff_add, Finsupp.add_apply,', 'MvPolynomial.coeff_add,',
+     'at our pin `MvPolynomial.coeff` is not `AddMonoidAlgebra`\'s, so the sum is split by `MvPolynomial.coeff_add` (as P/M26744)'),
+    ('P/M01690.lean', 'AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply', 'MvPolynomial.coeff_zero',
+     'at our pin `MvPolynomial.coeff` is not `AddMonoidAlgebra`\'s, so the zero coefficient is `MvPolynomial.coeff_zero`'),
+    ('P/M60447.lean', 'Measure.map_smul _ (w119225 _).aemeasurable', 'Measure.map_smul',
+     'our `Measure.map_smul` takes `c μ f` and no measurability'),
+    ('P/M01807.lean', '  refine (w821310 (μ.map pair) cone 1 (-1)).imp fun v w573381 => ?_',
+     '  haveI : IsProbabilityMeasure (μ.map pair) := Measure.isProbabilityMeasure_map w766448.aemeasurable\n'
+     '  refine (w821310 (μ.map pair) cone 1 (-1)).imp fun v w573381 => ?_',
+     'the image of a probability measure is not found by instance search at our pin (as in P/M78890)'),
+    ('P/M76094.lean', 'fun x => b _ _ fun i h => by simp [h]) (by simp; gcongr)',
+     'fun x => b _ _ fun i h => by simp [h]) (by simp; gcongr <;> norm_num)',
+     'our `gcongr` leaves the numeral side goal `1 ≤ 2` (as the project-zeros port\'s `gcongr <;> norm_num`)'),
+    ('P/M62172.lean', '    rintro _ ⟨I, rfl⟩ _ ⟨J, rfl⟩ _\n', '    rintro _ ⟨I, rfl⟩ _ ⟨J, rfl⟩\n',
+     'our `Algebra.isMulCommutative_adjoin` asks `∀ x ∈ s, ∀ y ∈ s, x * y = y * x`, one binder fewer than theirs'),
+]
+
+# P.M60024: `IsProbabilityMeasure (μ.map f)` is found by instance search at their pin for every `f` (as the project-zeros
+# port found, AlpogeZeros P/M59794: their `Measure.map` of a non-measurable map is not `0`), at ours only from
+# `Measure.isProbabilityMeasure_map` and the measurability of `f`, which is no instance. No sound instance gives it here
+# (our `Measure.map` of a non-measurable `f` is `0`), so each site gets the instance from the file's own `Loc` lemmas
+# (`w208564 : Loc f → Measurable f`, `w628370 : (∀ α, Loc (Z α)) → Measurable fun ω α => Z α ω`) or, from a discrete
+# source, from `Measurable.of_discrete`.
+PM = ('our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` '
+      'from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)')
+IPM = 'Measure.isProbabilityMeasure_map'
+EDITS += [
+    ('P/M60024.lean', "  obtain ⟨g, -, hg⟩ := w080701.w872715 d d'",
+     f"  haveI : IsProbabilityMeasure (w682678.map f) := {IPM} (w208564 h).aemeasurable\n"
+     f"  haveI : IsProbabilityMeasure (w682678.map f') := {IPM} (w208564 h').aemeasurable\n"
+     "  obtain ⟨g, -, hg⟩ := w080701.w872715 d d'", PM),
+    ('P/M60024.lean', 'mono (fun _ => w859181 _ _) fun _ => w460993 _ _ _⟩',
+     'mono (fun _ => w859181 _ _) fun i => by\n'
+     f"    haveI : IsProbabilityMeasure (w682678.map fun ω α => Z' α i ω) := {IPM} (w628370 (l' · i)).aemeasurable\n"
+     f"    haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α i ω) := {IPM} (w628370 (h.1 · i)).aemeasurable\n"
+     '    exact w460993 _ _ _⟩', PM),
+    ('P/M60024.lean', 'fun _ =>\n    (w460993 _ _ _).trans_eq (congrArg _ (w215416 _ _))',
+     'fun i => by\n'
+     f"    haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α i ω) := {IPM} (w628370 (h.1 · i)).aemeasurable\n"
+     f"    haveI : IsProbabilityMeasure (w682678.map fun ω α => Z' α i ω) := {IPM} (w628370 (h'.1 · i)).aemeasurable\n"
+     '    exact (w460993 _ _ _).trans_eq (congrArg _ (w215416 _ _))', PM),
+    ('P/M60024.lean', '  have := w095889 (w682678.map fun ω α => Z α i ω) (Measure.pi fun α => w631431 (z α i)) (F i)',
+     f"  haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α i ω) := {IPM} (w628370 (h.1 · i)).aemeasurable\n"
+     '  have := w095889 (w682678.map fun ω α => Z α i ω) (Measure.pi fun α => w631431 (z α i)) (F i)', PM),
+    ('P/M60024.lean', '  have := w095889 (w682678.map (Z i)) (w631431 (z i)) fun x (_ : Unit) => x',
+     f"  haveI : IsProbabilityMeasure (w682678.map (Z i)) := {IPM} (w208564 (l i)).aemeasurable\n"
+     '  have := w095889 (w682678.map (Z i)) (w631431 (z i)) fun x (_ : Unit) => x', PM),
+    ('P/M60024.lean', '  have := w432948 (w682678.map (Z i)) (w631431 (z i)) {x | Real.exp (z i) < |(x : ℝ)|}',
+     f"  haveI : IsProbabilityMeasure (w682678.map (Z i)) := {IPM} (w208564 (h.1 () i)).aemeasurable\n"
+     '  have := w432948 (w682678.map (Z i)) (w631431 (z i)) {x | Real.exp (z i) < |(x : ℝ)|}', PM),
+    ('P/M60024.lean', 'fun i => (w460993 _ _ _).trans (add_le_add le_rfl ?_)',
+     'fun i => ?_\n'
+     f"  haveI : IsProbabilityMeasure (w682678.map (Z α i)) := {IPM} (w208564 (h.1 α i)).aemeasurable\n"
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω β => (Z ∘ e) β i ω) :=\n'
+     f'    {IPM} (w628370 fun β => h.1 (e β) i).aemeasurable\n'
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z α i ω, fun β => (Z ∘ e) β i ω)) :=\n'
+     f'    {IPM} ((w208564 (h.1 α i)).prodMk (w628370 fun β => h.1 (e β) i)).aemeasurable\n'
+     '  haveI : IsProbabilityMeasure ((Measure.pi fun α => w631431 (z α i)).map fun x => (x α, fun β => x (e β))) :=\n'
+     f'    {IPM} Measurable.of_discrete.aemeasurable\n'
+     '  haveI : IsProbabilityMeasure ((Measure.pi fun α => w631431 (z α i)).map fun x => x α) :=\n'
+     f'    {IPM} Measurable.of_discrete.aemeasurable\n'
+     '  haveI : IsProbabilityMeasure ((Measure.pi fun α => w631431 (z α i)).map fun x β => x (e β)) :=\n'
+     f'    {IPM} Measurable.of_discrete.aemeasurable\n'
+     '  refine (w460993 _ _ _).trans (add_le_add le_rfl ?_)', PM),
+    ('P/M60024.lean', '  have := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω)) ((w682678.map (Z i)).prod',
+     f"  haveI : IsProbabilityMeasure (w682678.map (Z i)) := {IPM} (w208564 (l i)).aemeasurable\n"
+     f"  haveI : IsProbabilityMeasure (w682678.map fun ω α => V α i ω) := {IPM} (w628370 (l' · i)).aemeasurable\n"
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, fun α => V α i ω)) :=\n'
+     f"    {IPM} ((w208564 (l i)).prodMk (w628370 (l' · i))).aemeasurable\n"
+     '  have := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω)) ((w682678.map (Z i)).prod', PM),
+    ('P/M60024.lean', '  have h₁ := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω))',
+     f"  haveI : IsProbabilityMeasure (w682678.map (Z i)) := {IPM} (w208564 (w512847.1 () i)).aemeasurable\n"
+     f"  haveI : IsProbabilityMeasure (w682678.map fun ω β => V β i ω) := {IPM} (w628370 (h.1 · i)).aemeasurable\n"
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, fun α => V α i ω)) :=\n'
+     f"    {IPM} ((w208564 (w512847.1 () i)).prodMk (w628370 (h.1 · i))).aemeasurable\n"
+     '  have h₁ := w095889 (w682678.map fun ω => (Z i ω, fun α => V α i ω))', PM),
+    ('P/M60024.lean', '  have hind : ProbabilityTheory.IndepFun (fun ω γ',
+     f'  haveI := {IPM} (μ := w682678) w117776.aemeasurable\n'
+     f'  haveI := {IPM} (μ := w682678) w487940.aemeasurable\n'
+     f'  haveI := {IPM} (μ := w682678) (w117776.prodMk w487940).aemeasurable\n'
+     '  have hind : ProbabilityTheory.IndepFun (fun ω γ', PM),
+]
+
+# Q.M96161: the file's notation `cf% m p` is `AddMonoidAlgebra.coeff p m`, which at their pin is the same term as
+# `MvPolynomial.coeff m p` (their MvPolynomial lemmas match it). At ours `MvPolynomial.coeff m p` is a definition whose
+# body is `AddMonoidAlgebra.coeff p m`, and our lemmas (`coeff_one`, `coeff_mul`, `coeff_sum`, `coeff_monomial`, …) are
+# stated with it. The statements keep `cf%`; inside proofs the terms are written, or turned by `← MvPolynomial.coeff.eq_1`,
+# as `MvPolynomial.coeff`.
+CF = ('at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) '
+      'and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)')
+EDITS += [
+    ('Q/M96161.lean', "(cf% J F) (cf% J F')", "(MvPolynomial.coeff J F) (MvPolynomial.coeff J F')", CF),
+    ('Q/M96161.lean', 'rw [v071449, ← coeff_rename_mapDomain e e.injective, v071449,',
+     'rw [v071449, ← MvPolynomial.coeff.eq_1, ← coeff_rename_mapDomain e e.injective, v071449,', CF),
+    ('Q/M96161.lean', 'simp only [v071449, v957874, apply_ite (monomial _)',
+     'simp only [v071449, ← MvPolynomial.coeff.eq_1, v957874, apply_ite (monomial _)', CF),
+    ('Q/M96161.lean', "  induction p using MvPolynomial.induction_on' with",
+     "  simp only [← MvPolynomial.coeff.eq_1]\n  induction p using MvPolynomial.induction_on' with", CF),
+    ('Q/M96161.lean', "let Φ := fun I J S S' => cf% (v208596 J) (cf% (v208596 S) (F I) * u S')",
+     "let Φ := fun I J S S' => MvPolynomial.coeff (v208596 J) (MvPolynomial.coeff (v208596 S) (F I) * u S')", CF),
+    ('Q/M96161.lean', 'rename (s, ·) (cf% (v208596 S) (F fun c => I (s, c)))',
+     'rename (s, ·) (MvPolynomial.coeff (v208596 S) (F fun c => I (s, c)))', CF),
+    ('Q/M96161.lean', 'rw [v071449, Fintype.prod_prod_type,', 'rw [v071449, ← MvPolynomial.coeff.eq_1, Fintype.prod_prod_type,', CF),
+    ('Q/M96161.lean', 'rw [mul_assoc (_ ^ _), ← w684421, ← coeff_C_mul]',
+     'rw [mul_assoc (_ ^ _), ← (show ∀ (J : Bool × C → ℕ) (p q : MvPolynomial C K[X]),\n'
+     '      MvPolynomial.coeff (v208596 J) (rename (false, ·) p * rename (true, ·) q) =\n'
+     '        MvPolynomial.coeff (v208596 fun c => J (false, c)) p * MvPolynomial.coeff (v208596 fun c => J (true, c)) q\n'
+     '      from w684421), ← coeff_C_mul]', CF),
+    ('Q/M96161.lean', 'Polynomial.coeff (cf% (v208596 J) t) j', 'Polynomial.coeff (MvPolynomial.coeff (v208596 J) t) j', CF),
+    # Q.M85062: the same; `w241109`, `w580403` and `v152324` are stated with `AddMonoidAlgebra.coeff`
+    ('Q/M85062.lean', '  rw [v185148, coeff_sum, Finset.sum_eq_single a]',
+     '  simp only [← MvPolynomial.coeff.eq_1]\n  rw [v185148, coeff_sum, Finset.sum_eq_single a]', CF),
+    ('Q/M85062.lean', '  rw [v185148, map_sum, coeff_sum, Finsupp.sum]',
+     '  simp only [← MvPolynomial.coeff.eq_1]\n  rw [v185148, map_sum, coeff_sum, Finsupp.sum]', CF),
+] + [('Q/M85062.lean', f'  rw [w580403]\n  exact hu {cc}', f'  rw [MvPolynomial.coeff.eq_1, w580403]\n  exact hu {cc}',
+      'at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (one term at theirs); '
+      '`w580403` is stated with the latter, so the goal is unfolded to it (`MvPolynomial.coeff.eq_1`)')
+     for cc in ('(.inr (.inl ⟨i, a, h⟩))', '(.inl ⟨i, a, h⟩)', '(.inr (.inr ⟨e, i0, a, hlo, h⟩))')]
+
+# P.M74467: every map whose image measure the file needs starts from a discrete space, so a local instance, sound at our
+# pin, gives them all: the project-zeros port's repair of the same file (AlpogeZeros P/M74467, its lines 12–17), copied
+EDITS += [
+    ('P/M74467.lean', 'section w206673\nvariable {α β : Type}',
+     'private theorem w_port_isProbabilityMeasure_map {γ δ : Type*} [MeasurableSpace γ] [DiscreteMeasurableSpace γ]\n'
+     '    [MeasurableSpace δ] {μ : Measure γ} [IsProbabilityMeasure μ] {f : γ → δ} : IsProbabilityMeasure (μ.map f) :=\n'
+     '  Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable\n'
+     'attribute [local instance] w_port_isProbabilityMeasure_map\n\n'
+     'section w206673\nvariable {α β : Type}',
+     'our instance search does not find `IsProbabilityMeasure (μ.map f)` (theirs does for every `f`); every map here starts '
+     'from a discrete space, where it is sound: a local instance, as the project-zeros port\'s P/M74467'),
+]
+
+# P.M19073: as the project-zeros port's repair of the same file (AlpogeZeros P/M19073: `w_port_map_discrete`, `w_port_map`
+# and the instances at each use, copied; its case split on `AEMeasurable V` in `w572891`, which has no `Loc` of `V`)
+M19 = ('our instance search does not find `IsProbabilityMeasure (μ.map f)` (theirs does for every `f`); maps out of a '
+       'discrete space get it from a local instance, maps out of `w131897` from their `Loc` (`w_port_map`), as the '
+       'project-zeros port\'s P/M19073')
+WPM = ("    haveI : IsProbabilityMeasure (w682678.map fun ω β => V β i ω) := w_port_map (w080701.Loc.v361912 fun β => l' β i)\n")
+EDITS += [
+    ('P/M19073.lean', 'theorem w945152 {ι : Type} {l : Filter ι}',
+     'private theorem w_port_map_discrete {γ δ : Type*} [MeasurableSpace γ] [DiscreteMeasurableSpace γ]\n'
+     '    [MeasurableSpace δ] {μ : Measure γ} [IsProbabilityMeasure μ] {f : γ → δ} : IsProbabilityMeasure (μ.map f) :=\n'
+     '  Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable\n'
+     'attribute [local instance] w_port_map_discrete\n'
+     'private theorem w_port_map {γ : Type} [MeasurableSpace γ] {Z : w131897 → γ} (h : Loc Z) :\n'
+     '    IsProbabilityMeasure (w682678.map Z) :=\n'
+     '  Measure.isProbabilityMeasure_map (w208564 h).aemeasurable\n\n'
+     'theorem w945152 {ι : Type} {l : Filter ι}', M19),
+    ('P/M19073.lean', '  rw [← v891182 l]\n  exact w095889 _ _ _', '  haveI := w_port_map l\n  rw [← v891182 l]\n  exact w095889 _ _ _', M19),
+    ('P/M19073.lean', '  refine (w460993 _ ((w682678.map (Z i)).prod (w682678.map fun ω β => V β i ω)) _).trans',
+     '  haveI := w_port_map ((w957314.1 h).1 i)\n'
+     '  by_cases hV : AEMeasurable (fun ω β => V β i ω) w682678\n'
+     '  swap\n'
+     '  · -- PORT: no `Loc` of `V` here; at our pin a non-measurable `V` maps `w682678` to `0`, where the bound is `0 ≤ _`\n'
+     '    have h0 : (w682678.map fun ω β => V β i ω) = 0 := Measure.map_of_not_aemeasurable hV\n'
+     '    have h1 : (w682678.map fun ω => (Z i ω, fun β => V β i ω)) = 0 :=\n'
+     '      Measure.map_of_not_aemeasurable fun hp => hV hp.snd\n'
+     '    calc _ = (0 : ℝ) := by simp only [h0, h1, Measure.prod_zero, w883264]\n'
+     '      _ ≤ _ := add_nonneg (w859181 _ _) (w859181 _ _)\n'
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω β => V β i ω) := Measure.isProbabilityMeasure_map hV\n'
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, fun β => V β i ω)) :=\n'
+     '    Measure.isProbabilityMeasure_map ((w208564 ((w957314.1 h).1 i)).aemeasurable.prodMk hV)\n'
+     '  refine (w460993 _ ((w682678.map (Z i)).prod (w682678.map fun ω β => V β i ω)) _).trans', M19),
+    ('P/M19073.lean', "    have := w512642 ((l i).v908891 (w080701.Loc.v361912 fun β => l' β i)) Prod.fst",
+     WPM + "    have := w512642 ((l i).v908891 (w080701.Loc.v361912 fun β => l' β i)) Prod.fst", M19),
+    ('P/M19073.lean', '  refine (w460993 _ ((w631431 (z i)).prod (w682678.map fun ω β => V β i ω)) _).trans',
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z i ω, fun β => V β i ω)) :=\n'
+     "    w_port_map ((l i).v908891 (w080701.Loc.v361912 fun β => l' β i))\n"
+     '  haveI : IsProbabilityMeasure (w682678.map (Z i)) := w_port_map (l i)\n'
+     + WPM[2:] +
+     '  refine (w460993 _ ((w631431 (z i)).prod (w682678.map fun ω β => V β i ω)) _).trans', M19),
+    ('P/M19073.lean', "  refine (w460993 _ _ _).trans (add_le_add\n    (w512642 (l.v908891 l') (fun c",
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z ω + f (V ω), V ω)) :=\n'
+     "    w_port_map ((l.v908891 l').comp fun c => (c.1 + f c.2, c.2))\n"
+     "  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z ω, V ω)) := w_port_map (l.v908891 l')\n"
+     "  haveI : IsProbabilityMeasure (w682678.map V) := w_port_map l'\n"
+     "  refine (w460993 _ _ _).trans (add_le_add\n    (w512642 (l.v908891 l') (fun c", M19),
+    ('P/M19073.lean', "  refine (w460993 _ _ _).trans (add_le_add (w512642 (l.v908891 l') (Prod.map f id)",
+     "  haveI : IsProbabilityMeasure (w682678.map fun ω => (f (Z ω), V ω)) := w_port_map ((l.v908891 l').comp (Prod.map f id))\n"
+     "  haveI : IsProbabilityMeasure (w682678.map fun ω => (Z ω, V ω)) := w_port_map (l.v908891 l')\n"
+     "  haveI : IsProbabilityMeasure (w682678.map V) := w_port_map l'\n"
+     "  refine (w460993 _ _ _).trans (add_le_add (w512642 (l.v908891 l') (Prod.map f id)", M19),
+    ('P/M19073.lean', "  have hi' : IndepFun (fun ω => W ω / (Q : ℤ))",
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => ((W ω / (Q : ℤ), X ω % (Q : ℤ)), V ω)) :=\n'
+     '    w_port_map ((w009588.v908891 w240906).comp fun c => ((c.1, c.2.1), c.2.2))\n'
+     '  haveI : IsProbabilityMeasure (w682678.map W) := w_port_map w271016\n'
+     "  haveI : IsProbabilityMeasure (w682678.map fun ω => (X ω, V ω)) := w_port_map (l.v908891 l')\n"
+     "  haveI : IsProbabilityMeasure (w682678.map V) := w_port_map l'\n"
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => W ω / (Q : ℤ)) := w_port_map w009588\n'
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => (X ω % (Q : ℤ), V ω)) := w_port_map w240906\n'
+     "  have hi' : IndepFun (fun ω => W ω / (Q : ℤ))", M19),
+    ('P/M16865.lean', '    change _ ≤ _\n', '    change (_ : ℝ) ≤ _\n',
+     'our elaborator does not postpone `LE ?_` in `change _ ≤ _` against `a ∈ {a | … ≤ …}`; name the type'),
+    ('P/M43777.lean', '  exact (w460993 _ _ _).trans (add_le_add (w512642 (w080701.Loc.v361912 l)',
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α ω % Q α) :=\n'
+     f'    {IPM} (w208564 ((w080701.Loc.v361912 l).comp fun x α => x α % Q α)).aemeasurable\n'
+     f'  haveI : IsProbabilityMeasure (p.map fun x α => x α % Q α) := {IPM} Measurable.of_discrete.aemeasurable\n'
+     '  exact (w460993 _ _ _).trans (add_le_add (w512642 (w080701.Loc.v361912 l)', PM),
+    ('P/M43777.lean', "  obtain ⟨g, -, hg⟩ := w080701.w872715 (I := I ∪ I')",
+     f'  haveI : IsProbabilityMeasure (w682678.map fun ω α => ((E₀ ω α).val : ℤ)) := {IPM} (w208564 lv).aemeasurable\n'
+     f'  haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α ω % (q : ℤ)) := {IPM} (w208564 w797567).aemeasurable\n'
+     "  obtain ⟨g, -, hg⟩ := w080701.w872715 (I := I ∪ I')", PM),
+    ('P/M61676.lean', "  have := w537913 (fun α => l' α p.1)",
+     f"  haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α p.1 ω) := {IPM} (w628370 (l · p.1)).aemeasurable\n"
+     "  have := w537913 (fun α => l' α p.1)", PM),
+    ('P/M48730.lean', '  refine (w460993 _ ((w631431 z).map (· % (q : ℤ))) _).trans ?_',
+     '  haveI : IsProbabilityMeasure (w682678.map fun ω => w080701.v339805 z 0 ω % (q : ℤ)) :=\n'
+     f'    {IPM} (w208564 ((w373917 z).comp (· % (q : ℤ)))).aemeasurable\n'
+     f'  haveI : IsProbabilityMeasure ((w631431 z).map (· % (q : ℤ))) := {IPM} Measurable.of_discrete.aemeasurable\n'
+     '  refine (w460993 _ ((w631431 z).map (· % (q : ℤ))) _).trans ?_', PM),
+    ('P/M44042.lean', '(le_trans (by rw [← pow_add]; gcongr) hW)', '(le_trans (by rw [← pow_add]; gcongr <;> omega) hW)',
+     'our `gcongr` leaves the side goal `1 ≤ 2` its discharger does not close'),
+    ('P/M44042.lean', 'fun i hi z => by gcongr', 'fun i hi z => by gcongr <;> omega',
+     'our `gcongr` leaves the side goal `1 ≤ j + 1` its discharger does not close'),
+    ('P/M09361.lean', '(w230929.v394241 (hG b) (by simp [w307730]))',
+     '(w230929.v394241 (hG b) (by simp [w307730]; exact Fintype.card_fin _))',
+     'our `simp` leaves `Fintype.card (Fin 8) = 8` here'),
+    ('P/M08845.lean', 'fun p => by\n      simp [v632250, e, w292559]\n', 'fun p => by\n      simp [v632250, e, w292559]; congr\n',
+     'our `simp` leaves `decide P = decide P` with two `Decidable` instances; `congr` closes it'),
+    ('P/M29154.lean', '(w223984.trans (by gcongr))', '(w223984.trans (by gcongr <;> norm_num))',
+     'our `gcongr` leaves the side goal `1 ≤ 2` its discharger does not close'),
+    ('P/M51174.lean', 'w005232 (Set.disjoint_left.2 fun G hG w112793 => by',
+     'w005232 (Set.disjoint_iff_inter_eq_empty.1 <| Set.disjoint_left.2 fun G hG w112793 => by',
+     'our `IsCompact.elim_directed_family_closed` takes and gives `s ∩ ⋂ i, t i = ∅`, theirs `Disjoint`'),
+    ('P/M51174.lean', 'Set.disjoint_left.1 hi ⟨hG, hx⟩ h', 'Set.disjoint_left.1 (Set.disjoint_iff_inter_eq_empty.2 hi) ⟨hG, hx⟩ h',
+     'our `IsCompact.elim_directed_family_closed` takes and gives `s ∩ ⋂ i, t i = ∅`, theirs `Disjoint`'),
+    ('P/M42264.lean', '    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ _\n', '    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩\n',
+     'our `Algebra.isMulCommutative_adjoin` asks `∀ x ∈ s, ∀ y ∈ s, x * y = y * x`, one binder fewer than theirs (as P/M62172)'),
+    ('P/M27840.lean', '  · rw [w322504.w948958, w890710 h hc hr W j, probReal_univ]',
+     '  · haveI : IsProbabilityMeasure ((gaussianReal 0 1).map fun z => √(G j j) * z) :=\n'
+     f'      {IPM} (by fun_prop)\n'
+     '    rw [w322504.w948958, w890710 h hc hr W j, probReal_univ]',
+     'the image of a probability measure is not found by instance search at our pin (as in P/M78890)'),
+    ('P/M44782.lean', '(by gcongr; exact hκ κ)', '(by gcongr <;> first | exact hκ κ | norm_num)',
+     'our `gcongr` leaves the side goal `1 ≤ 2` (first) beside the main goal'),
 ]
 
 

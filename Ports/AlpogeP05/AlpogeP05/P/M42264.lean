@@ -19,7 +19,8 @@ theorem w373096 {K A σ : Type} [CommRing K] [Ring A] [Algebra K A] (ν : σ →
     ∃ μ : MvPolynomial σ K →ₐ[K] A, ∀ a, μ (X a) = ν a := by
   have hcomm : IsMulCommutative (Algebra.adjoin K (Set.range ν)) := by
     refine Algebra.isMulCommutative_adjoin K ?_
-    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ _
+    -- PORT: our `Algebra.isMulCommutative_adjoin` asks `∀ x ∈ s, ∀ y ∈ s, x * y = y * x`, one binder fewer than theirs (as P/M62172)
+    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩
     exact h a b
   let A' : Type := Algebra.adjoin K (Set.range ν)
   let _ : CommRing A' := { (inferInstance : Ring A') with mul_comm := hcomm.is_comm.comm }

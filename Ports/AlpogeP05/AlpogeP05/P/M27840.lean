@@ -61,7 +61,10 @@ theorem w007730 (j : J) : w023178 fun b => W.read Unit (ρ.v036057 ⟨r₀, 0⟩
   · rw [w114815.w013394 W (w610237 ρ _ _ _ _) (w924496 ρ _ (hc j) _ _), h.w072923 hc hr, Real.exp_zero, one_mul,
       map_measureReal_apply (by fun_prop) measurableSet_Ici]
     exact ENNReal.toReal_ofReal measureReal_nonneg
-  · rw [w322504.w948958, w890710 h hc hr W j, probReal_univ]
+  -- PORT: the image of a probability measure is not found by instance search at our pin (as in P/M78890)
+  · haveI : IsProbabilityMeasure ((gaussianReal 0 1).map fun z => √(G j j) * z) :=
+      Measure.isProbabilityMeasure_map (by fun_prop)
+    rw [w322504.w948958, w890710 h hc hr W j, probReal_univ]
 
 variable {j j' : J} {p q s : ℝ} (hp : p ^ 2 = G j j) (hq : p * q = G j j') (hs : q ^ 2 + s ^ 2 = G j' j')
 include hp hq hs

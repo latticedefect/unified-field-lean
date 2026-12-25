@@ -29,6 +29,10 @@ theorem w537913 {Z : σ → w131897 → ℤ} (l : ∀ α, Loc (Z α)) (Q : σ �
     w514042 (w682678.map fun ω α => Z α ω % Q α) (Measure.pi fun α => w842384 (Q α)) ≤
       w514042 (w682678.map fun ω α => Z α ω) p + w514042 (p.map fun x α => x α % Q α) (Measure.pi fun α => w842384 (Q α)) := by
   have := fun α => w772196 (hQ α)
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α ω % Q α) :=
+    Measure.isProbabilityMeasure_map (w208564 ((w080701.Loc.v361912 l).comp fun x α => x α % Q α)).aemeasurable
+  haveI : IsProbabilityMeasure (p.map fun x α => x α % Q α) := Measure.isProbabilityMeasure_map Measurable.of_discrete.aemeasurable
   exact (w460993 _ _ _).trans (add_le_add (w512642 (w080701.Loc.v361912 l) (fun x α => x α % Q α) p) le_rfl)
 
 variable [DecidableEq σ] {q : ℕ} [NeZero q]
@@ -79,6 +83,9 @@ theorem w534442 {Z : σ → w131897 → ℤ} (l : ∀ α, Loc (Z α)) : ∃ E : 
   have lv : Loc fun ω α => ((E₀ ω α).val : ℤ) := w636585.1.comp fun x α => ((x α).val : ℤ)
   obtain ⟨I, hI⟩ := w636585.1
   obtain ⟨I', hI'⟩ := w957407
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map fun ω α => ((E₀ ω α).val : ℤ)) := Measure.isProbabilityMeasure_map (w208564 lv).aemeasurable
+  haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α ω % (q : ℤ)) := Measure.isProbabilityMeasure_map (w208564 w797567).aemeasurable
   obtain ⟨g, -, hg⟩ := w080701.w872715 (I := I ∪ I') (hI.mono (by simp)) (hI'.mono (by simp))
     (ε := w514042 (w682678.map fun ω α => Z α ω % (q : ℤ)) (Measure.pi fun _ => w842384 q)) fun A => by
       rw [← w609340 w636585, w215416]

@@ -41,7 +41,8 @@ lemma v071449.rel {ρ : G → R → R → Prop} (h0 : ∀ d, ρ d 0 0) (h1 : ρ 
     | insert a s q ih =>
       rw [sum_insert q, sum_insert q]; exact ha _ _ _ _ _ (H a (by simp)) (ih fun i hi => H i (by simp [hi]))
   let σ : G → MvPolynomial C R → MvPolynomial C R → Prop := fun d F F' =>
-    ∀ J : C →₀ ℕ, ρ (d + ∑ c, J c • w c) (cf% J F) (cf% J F')
+    -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+    ∀ J : C →₀ ℕ, ρ (d + ∑ c, J c • w c) (MvPolynomial.coeff J F) (MvPolynomial.coeff J F')
   have s1 : σ 0 1 1 := fun J => by
     rw [coeff_one]; split_ifs with q
     exacts [by subst q; simpa, h0 _]
@@ -70,12 +71,14 @@ lemma w904096 {E : Type} (e : C → E) (v : C → R) :
     rename e (v957874 v) = ∑ c, monomial (Finsupp.single (e c) 1) (v c) := by simp [v957874, rename_monomial]
 lemma v071449.v831783 (e : C ≃ C) (M : C → C → R) (I J) :
     v071449 (fun c c' => M (e c) (e c')) (I ∘ e) (J ∘ e) = v071449 M I J := by
-  rw [v071449, ← coeff_rename_mapDomain e e.injective, v071449, map_prod, ← e.prod_comp fun c => v957874 (M c) ^ I c]
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+  rw [v071449, ← MvPolynomial.coeff.eq_1, ← coeff_rename_mapDomain e e.injective, v071449, map_prod, ← e.prod_comp fun c => v957874 (M c) ^ I c]
   refine congrArg₂ (fun (p : MvPolynomial C R) m => p.coeff m) ?_ ?_
   · exact prod_congr rfl fun c _ => by rw [map_pow, w904096, v957874, ← e.sum_comp fun c' => monomial _ (M _ c')]; rfl
   · ext c; simp
 lemma v071449.v639631 [DecidableEq C] (e : C ≃ C) (I J) : v071449 (fun c c' => if c' = e c then (1:R) else 0) I J = if I = J ∘ e then 1 else 0 := by
-  simp only [v071449, v957874, apply_ite (monomial _), map_zero, sum_ite_eq', mem_univ, if_true, monomial_pow, one_pow,
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+  simp only [v071449, ← MvPolynomial.coeff.eq_1, v957874, apply_ite (monomial _), map_zero, sum_ite_eq', mem_univ, if_true, monomial_pow, one_pow,
     ← monomial_sum_one, coeff_monomial]
   congr 1
   rw [Finsupp.ext_iff, e.surjective.forall]
@@ -83,6 +86,8 @@ lemma v071449.v639631 [DecidableEq C] (e : C ≃ C) (I J) : v071449 (fun c c' =>
 lemma w684421 (J : Bool × C → ℕ) (p q : MvPolynomial C R) :
     cf% (v208596 J) (rename (false, ·) p * rename (true, ·) q) =
       cf% (v208596 fun c => J (false, c)) p * cf% (v208596 fun c => J (true, c)) q := by
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+  simp only [← MvPolynomial.coeff.eq_1]
   induction p using MvPolynomial.induction_on' with
   | add _ _ a b => simp [add_mul, a, b]
   | monomial s a =>
@@ -111,13 +116,15 @@ lemma w899411 {n : ℕ} (N : C → C → K[X]) (A B : C → Fin n → K[X]) (j :
   let F : (C → ℕ) → MvPolynomial (Fin n) (MvPolynomial C K[X]) := fun I =>
     ∏ c, (.C (v957874 (N c)) + ∑ r, .C (.C (A c r)) * X r) ^ I c
   let u : (Fin n → ℕ) → MvPolynomial C K[X] := fun S => ∏ r, v957874 (B · r) ^ S r
-  let Φ := fun I J S S' => cf% (v208596 J) (cf% (v208596 S) (F I) * u S')
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+  let Φ := fun I J S S' => MvPolynomial.coeff (v208596 J) (MvPolynomial.coeff (v208596 S) (F I) * u S')
   refine ⟨fun I J i => (.X ^ (wt i.1.1.1 + wt i.1.1.2) * Φ I J i.1.1.1 i.1.1.2).coeff i.2,
     fun I J i => (Φ I J i.1.1.2 i.1.1.1).coeff (j - i.2), fun I J => ?_⟩
   have e : ∀ s, ∏ c, v957874 (fun c' : Bool × C => if s = c'.1 then N c c'.2 else
       ∑ r, A c r * .X ^ (2 * r.1 + 1) * B c'.2 r) ^ I (s, c) = ∑ S ∈ (F fun c => I (s, c)).support.map
       Finsupp.equivFunOnFinite.toEmbedding,
-      rename (s, ·) (cf% (v208596 S) (F fun c => I (s, c))) * (.C (.X ^ wt S) * rename (!s, ·) (u S)) := fun s => by
+      -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+      rename (s, ·) (MvPolynomial.coeff (v208596 S) (F fun c => I (s, c))) * (.C (.X ^ wt S) * rename (!s, ·) (u S)) := fun s => by
     have := eval₂_eq' (rename (s, ·) : _ →ₐ[K[X]] _).toRingHom
       (fun r : Fin n => .C (.X ^ (2 * r.1 + 1)) * rename (!s, ·) (v957874 (B · r))) (F fun c => I (s, c))
     refine Eq.trans ?_ (this.trans ?_)
@@ -129,7 +136,8 @@ lemma w899411 {n : ℕ} (N : C → C → K[X]) (A B : C → Fin n → K[X]) (j :
     · rw [sum_map]
       refine sum_congr rfl fun S _ => ?_
       simp [v208596, u, wt, mul_pow, prod_mul_distrib, ← pow_mul, prod_pow_eq_pow_sum, mul_comm]
-  rw [v071449, Fintype.prod_prod_type, Fintype.prod_bool, mul_comm, e, e, sum_mul_sum, ← sum_product', coeff_sum,
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+  rw [v071449, ← MvPolynomial.coeff.eq_1, Fintype.prod_prod_type, Fintype.prod_bool, mul_comm, e, e, sum_mul_sum, ← sum_product', coeff_sum,
     Polynomial.finsetSum_coeff, Fintype.sum_prod_type]
   refine Eq.trans ?_ ((sum_coe_sort (w869194 n j) fun p => (.X ^ (wt p.1 + wt p.2) * Φ (fun c => I (false, c))
     (fun c => J (false, c)) p.1 p.2 * Φ (fun c => I (true, c)) (fun c => J (true, c)) p.2 p.1).coeff j).symm.trans (sum_congr rfl fun p _ => ?_))
@@ -137,8 +145,13 @@ lemma w899411 {n : ℕ} (N : C → C → K[X]) (A B : C → Fin n → K[X]) (j :
   · rw [Polynomial.coeff_mul, Nat.sum_antidiagonal_eq_sum_range_succ_mk, sum_range]
   refine (sum_congr rfl fun p _ => ?_).trans (sum_congr_of_eq_on_inter (fun p _ h => ?_) (fun p _ h => ?_)
     fun _ _ _ => rfl)
-  · rw [mul_assoc (_ ^ _), ← w684421, ← coeff_C_mul]
-    refine congrArg (fun t => Polynomial.coeff (cf% (v208596 J) t) j) ?_
+  -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+  · rw [mul_assoc (_ ^ _), ← (show ∀ (J : Bool × C → ℕ) (p q : MvPolynomial C K[X]),
+      MvPolynomial.coeff (v208596 J) (rename (false, ·) p * rename (true, ·) q) =
+        MvPolynomial.coeff (v208596 fun c => J (false, c)) p * MvPolynomial.coeff (v208596 fun c => J (true, c)) q
+      from w684421), ← coeff_C_mul]
+    -- PORT: at our pin `MvPolynomial.coeff m p` is a definition over `AddMonoidAlgebra.coeff p m` (`cf%`; one term at theirs) and our lemmas are stated with it; the proof works with `MvPolynomial.coeff` (`← MvPolynomial.coeff.eq_1`)
+    refine congrArg (fun t => Polynomial.coeff (MvPolynomial.coeff (v208596 J) t) j) ?_
     simp only [pow_add, map_mul, Bool.not_true, Bool.not_false]; ring
   · rw [mul_assoc, Polynomial.coeff_X_pow_mul', if_neg fun q => h (mem_filter.2 ⟨mem_product.2
       ⟨w299174 (by omega), w299174 (by omega)⟩, q⟩)]

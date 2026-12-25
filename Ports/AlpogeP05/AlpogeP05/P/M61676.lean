@@ -214,6 +214,8 @@ theorem w212643.w558811 {Z Z' : σ → w453644} (h : R.w212643 Z) (l : ∀ α i,
   refine w170398.2 (w945152 ((IsBigO.comp_tendsto hl.symm R.w150986).add (w170398.1 h))
     (fun _ => w859181 _ _) (Eventually.of_forall fun p => ?_))
   have h1 : 1 ≤ (p.2 : ℕ) ^ R.n := Nat.one_le_iff_ne_zero.2 (NeZero.ne _)
+  -- PORT: our instance search does not find `IsProbabilityMeasure (μ.map f)`; give it by `Measure.isProbabilityMeasure_map` from the measurability of `f` (`w208564`, `w628370`, `Measurable.of_discrete`)
+  haveI : IsProbabilityMeasure (w682678.map fun ω α => Z α p.1 ω) := Measure.isProbabilityMeasure_map (w628370 (l · p.1)).aemeasurable
   have := w537913 (fun α => l' α p.1) (fun _ => (((p.2 : ℕ) ^ R.n : ℕ) : ℤ)) (fun _ => by exact_mod_cast h1)
     (w682678.map fun ω α => Z α p.1 ω)
   rwa [v891182 (w080701.Loc.v361912 fun α => l α p.1)] at this

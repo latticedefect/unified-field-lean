@@ -80,7 +80,8 @@ lemma w127794 {e x c : ℕ} (a d : ℕ) (a0 : 0 < a) (d0 : 0 < d) (w838305 : 2 �
   generalize x ^ r / d = μ at *
   calc (a * c ^ r) ^ e = a ^ e * (c ^ e) ^ r := by rw [mul_pow, pow_right_comm]
     _ ≤ a ^ e * x ^ r := by gcongr
-    _ ≤ a ^ e * (d * (2 * μ)) := Nat.mul_le_mul_left _ (h3.le.trans (by gcongr; omega))
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    _ ≤ a ^ e * (d * (2 * μ)) := Nat.mul_le_mul_left _ (h3.le.trans (by gcongr <;> omega))
     _ = 2 * a ^ e * d * μ := by ring
     _ ≤ μ * μ := by gcongr
     _ = μ ^ 2 := (sq μ).symm

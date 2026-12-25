@@ -122,7 +122,8 @@ theorem w425586 {x C C' : ℕ} (h1 : 2 ≤ x) (H : w739545 x C C') : ∃ C'', w3
   · show 3 * l + 0 ≤ 3 * L + 0
     omega
   · calc C' * l * (49152 * v) + 0 = 49152 * C' * l * v := by ring
-      _ ≤ C'' * L * v := by gcongr; omega
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+      _ ≤ C'' * L * v := by gcongr <;> omega
 
 end
 end w357961.v810778

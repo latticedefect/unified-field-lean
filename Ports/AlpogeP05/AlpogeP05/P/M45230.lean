@@ -34,7 +34,8 @@ private theorem w343426 : Measurable fun ω : W.s → ℝ × ℝ => ∑ c : W.s,
 
 private theorem w844109 : IsProbabilityMeasure (W.v008408 μ) := by
   unfold w816265.v008408
-  infer_instance
+  -- PORT: the image of a probability measure is not found by instance search at our pin (as in P/M78890)
+  exact Measure.isProbabilityMeasure_map (w343426 W).aemeasurable
 
 private theorem w292617 (h2 : MemLp id 2 μ) : MemLp id 2 (W.v008408 μ) := by
   rw [w816265.v008408, memLp_map_measure_iff aestronglyMeasurable_id (w343426 W).aemeasurable]
@@ -80,6 +81,8 @@ private theorem w761231 {W : ℕ → w816265} (hW : w816265.w514595 W) (h2 : Mem
   have hL2 : MemLp id 2 (μ.map L) := (memLp_map_measure_iff aestronglyMeasurable_id hL).2 (w956037 h2 L)
   have w262360 : ∫ x, x ∂μ.map L = 0 := by
     rw [integral_map hL (by fun_prop), w407514 h2 h0]
+  -- PORT: the image of a probability measure is not found by instance search at our pin (as in P/M78890)
+  haveI : IsProbabilityMeasure (μ.map L) := Measure.isProbabilityMeasure_map hL
   have ho := w717598 (μ.map L) hL2 w262360
   rw [integral_map hL (by fun_prop)] at ho
   have hw : ∀ ε > 0, ∀ᶠ i in atTop, ∀ c ∈ (W i).s, |(W i).w c| ≤ ε := fun ε hε =>

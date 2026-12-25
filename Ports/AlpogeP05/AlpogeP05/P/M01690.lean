@@ -229,7 +229,8 @@ private theorem w372095 {v : Fin 3} {e : ℕ} {g γ : ℝ} (h : P + P' ∈ w5300
     obtain ⟨a, ha, hd⟩ := w009319 hb
     obtain ⟨a', ha', hd'⟩ := w009319 hb'
     exact hP' a' ha' (by rw [hd', ← hd, hP a ha])
-  rw [map_add, map_add, mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+  -- PORT: at our pin `MvPolynomial.coeff` is not `AddMonoidAlgebra`'s, so the sum is split by `MvPolynomial.coeff_add` (as P/M26744)
+  rw [map_add, map_add, mem_support_iff, MvPolynomial.coeff_add,
     notMem_support_iff.1 hb', add_zero]
   exact mem_support_iff.1 hb
 
@@ -250,7 +251,8 @@ theorem w165295 (h : P ∈ w516496 p K m r l T s) (h0 : P ≠ 0) :
   refine ⟨P₁, v957260 p 1 a₀, fun hz => ?_, w299747.2 ⟨fun i => ?_, fun v e he w270717 => ?_⟩,
     w423200.2 fun a ha => (hsupp a ha).1⟩
   · have := hc a₀
-    rw [hz, ite_eq_left rfl, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
+    -- PORT: at our pin `MvPolynomial.coeff` is not `AddMonoidAlgebra`'s, so the zero coefficient is `MvPolynomial.coeff_zero`
+    rw [hz, ite_eq_left rfl, MvPolynomial.coeff_zero] at this
     exact mem_support_iff.1 ha₀ this.symm
   · exact w606670.2 fun a ha => w606670.1 (hd i) a (hsupp a ha).2
   · refine w372095 (P' := P - P₁) ?_ (fun a ha => (hsupp a ha).1) w220781

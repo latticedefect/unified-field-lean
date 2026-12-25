@@ -94,8 +94,10 @@ theorem w178979 : ∃ c, ∀ (T W a j k : ℕ) (Q J w613442 Kv : Type) [Fintype 
   · have : ∀ κ, card (Q₁ κ × J₁ κ × w383403.w870640 w613442 Kv) ≤
         c * (j + 1) ^ 4 * W * (c * (j + 1) * 2 ^ j * a * (2 * (card w613442 + card Kv + 1))) := fun κ => by
       rw [Fintype.card_prod, Fintype.card_prod]
-      refine Nat.mul_le_mul (((Nat.le_mul_of_pos_left _ (Nat.two_pow_pos _)).trans (w747348 κ)).trans (by gcongr; omega))
-        (Nat.mul_le_mul ((w583709 κ).trans (by gcongr; exact hκ κ)) (by simp; omega))
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+      refine Nat.mul_le_mul (((Nat.le_mul_of_pos_left _ (Nat.two_pow_pos _)).trans (w747348 κ)).trans (by gcongr <;> omega))
+        -- PORT: our `gcongr` leaves the side goal `1 ≤ 2` (first) beside the main goal
+        (Nat.mul_le_mul ((w583709 κ).trans (by gcongr <;> first | exact hκ κ | norm_num)) (by simp; omega))
     rw [Fintype.card_sigma]
     refine (sum_le_card_nsmul _ _ _ fun κ _ => this κ).trans ?_
     rw [card_univ, Fintype.card_fin, smul_eq_mul]

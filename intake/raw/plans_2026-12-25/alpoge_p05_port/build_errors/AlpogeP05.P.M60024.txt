@@ -1,0 +1,315 @@
+⚠ [8716/8968] Replayed AlpogeP05.P.M03765
+warning: Ports/AlpogeP05/AlpogeP05/P/M03765.lean:75:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8733/8968] Replayed AlpogeP05.P.M10674
+warning: Ports/AlpogeP05/AlpogeP05/P/M10674.lean:105:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w520121`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8734/8968] Replayed AlpogeP05.P.M19375
+warning: Ports/AlpogeP05/AlpogeP05/P/M19375.lean:35:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w478944.symm`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M19375.lean:36:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w858241`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M19375.lean:48:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w064423`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8770/8968] Replayed AlpogeP05.P.M80258
+warning: Ports/AlpogeP05/AlpogeP05/P/M80258.lean:25:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M80258.lean:27:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8803/8968] Replayed AlpogeP05.P.M19394
+warning: Ports/AlpogeP05/AlpogeP05/P/M19394.lean:76:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.v747052.w442151`:
+  [Fintype κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M19394.lean:107:36: Variable name `he` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _he
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8814/8968] Replayed AlpogeP05.P.M60539
+warning: Ports/AlpogeP05/AlpogeP05/P/M60539.lean:57:13: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M60539.lean:58:49: This simp argument is unused:
+  v695908
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Finset.inf_insert, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M60539.lean:134:21: This simp argument is unused:
+  w237600
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+⚠ [8889/8968] Replayed AlpogeP05.P.M53795
+warning: Ports/AlpogeP05/AlpogeP05/P/M53795.lean:32:87: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8893/8968] Replayed AlpogeP05.P.M23373
+warning: Ports/AlpogeP05/AlpogeP05/P/M23373.lean:39:6: Variable name `ι` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ι
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [8964/8968] Built AlpogeP05.P.M66599 (6.4s)
+✔ [8965/8968] Built AlpogeP05.P.M26203 (6.5s)
+✖ [8966/8968] Building AlpogeP05.P.M60024 (10s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/P/M60024.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M60024.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M60024.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M60024.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M60024.setup.json --json
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:202:12: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map f w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:325:79: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => Z' α x✝ ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:328:5: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => Z α x✝ ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:328:5: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => Z' α x✝ ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:336:10: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => Z α i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:351:10: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (Z i) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:356:10: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (Z i) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:366:68: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω => (Z α i ω, fun β => (Z ∘ e) β i ω)) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:366:68: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun x => (x α, fun β => x (e β))) (Measure.pi fun α => w631431 (z α i)))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:366:68: failed to synthesize instance of type class
+  IsProbabilityMeasure ((Measure.map (Z α i) w682678).prod (Measure.map (fun ω β => (Z ∘ e) β i ω) w682678))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:368:8: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (Z α i) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:362:31: unsolved goals
+case refine_2
+R : w913560
+σ τ : Type
+inst✝¹ : Fintype σ
+inst✝ : Fintype τ
+Z : σ → w453644
+z : σ → ℕ → ℝ
+h : R.v490046 Z z
+α : σ
+e : τ → σ
+he : ∀ (β : τ), e β ≠ α
+h₀ :
+  R.w045432 fun i =>
+    w514042 (Measure.map (fun ω => ((fun α => Z α i ω) α, fun β => (fun α => Z α i ω) (e β))) w682678)
+      (Measure.map (fun x => (x α, fun β => x (e β))) (Measure.pi fun α => w631431 (z α i)))
+h₁ :
+  R.w045432 fun i =>
+    w514042 (Measure.map (fun ω => (fun α => Z α i ω) α) w682678)
+      (Measure.map (fun x => x α) (Measure.pi fun α => w631431 (z α i)))
+h₂ :
+  R.w045432 fun i =>
+    w514042 (Measure.map (fun ω β => (fun α => Z α i ω) (e β)) w682678)
+      (Measure.map (fun x β => x (e β)) (Measure.pi fun α => w631431 (z α i)))
+⊢ ∀ (i : ℕ), IsProbabilityMeasure (Measure.map (fun ω => (Z α i ω, fun β => (Z ∘ e) β i ω)) w682678)
+
+case refine_3
+R : w913560
+σ τ : Type
+inst✝¹ : Fintype σ
+inst✝ : Fintype τ
+Z : σ → w453644
+z : σ → ℕ → ℝ
+h : R.v490046 Z z
+α : σ
+e : τ → σ
+he : ∀ (β : τ), e β ≠ α
+h₀ :
+  R.w045432 fun i =>
+    w514042 (Measure.map (fun ω => ((fun α => Z α i ω) α, fun β => (fun α => Z α i ω) (e β))) w682678)
+      (Measure.map (fun x => (x α, fun β => x (e β))) (Measure.pi fun α => w631431 (z α i)))
+h₁ :
+  R.w045432 fun i =>
+    w514042 (Measure.map (fun ω => (fun α => Z α i ω) α) w682678)
+      (Measure.map (fun x => x α) (Measure.pi fun α => w631431 (z α i)))
+h₂ :
+  R.w045432 fun i =>
+    w514042 (Measure.map (fun ω β => (fun α => Z α i ω) (e β)) w682678)
+      (Measure.map (fun x β => x (e β)) (Measure.pi fun α => w631431 (z α i)))
+⊢ ∀ (i : ℕ), IsProbabilityMeasure (Measure.map (fun x => (x α, fun β => x (e β))) (Measure.pi fun α => w631431 (z α i)))
+
+case refine_4
+R : w913560
+σ τ : Type
+inst✝¹ : Fintype σ
+inst✝ : Fintype τ
+Z : σ → w453644
+z : σ → ℕ → ℝ
+h : R.v490046 Z z
+α : σ
+e : τ → σ
+he : ∀ (β : τ), e β ≠ α
+h₀ :
+  R.w045432 fun i =>
+    w514042 (Measure.map (fun ω => ((fun α => Z α i ω) α, fun β => (fun α => Z α i ω) (e β))) w682678)
+      (Measure.map (fun x => (x α, fun β => x (e β))) (Measure.pi fun α => w631431 (z α i)))
+h₁ :
+  R.w045432 fun i =>
+    w514042 (Measure.map (fun ω => (fun α => Z α i ω) α) w682678)
+      (Measure.map (fun x => x α) (Measure.pi fun α => w631431 (z α i)))
+h₂ :
+  R.w045432 fun i =>
+    w514042 (Measure.map (fun ω β => (fun α => Z α i ω) (e β)) w682678)
+      (Measure.map (fun x β => x (e β)) (Measure.pi fun α => w631431 (z α i)))
+⊢ ∀ (i : ℕ), IsProbabilityMeasure ((Measure.map (Z α i) w682678).prod (Measure.map (fun ω β => (Z ∘ e) β i ω) w682678))
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:372:10: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω => (Z i ω, fun α => V α i ω)) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:389:13: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω => (Z i ω, fun α => V α i ω)) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:393:85: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (Z i) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:393:44: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω => (Z i ω, fun α => V α i ω)) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:393:44: failed to synthesize instance of type class
+  IsProbabilityMeasure ((Measure.map (Z i) w682678).prod (Measure.map (fun ω β => V β i ω) w682678))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:383:70: unsolved goals
+case refine_3.refine_2
+R : w913560
+σ : Type
+inst✝ : Fintype σ
+V : σ → w453644
+v : σ → ℕ → ℝ
+h : R.v490046 V v
+Z : w453644
+z : ℕ → ℝ
+w512847 : R.v322820 Z z
+hi : R.w172008 Z V
+i : ℕ
+h₁ :
+  w514042 (Measure.map ((fun c o => o.elim c.1 c.2) ∘ fun a => ((fun x => Z) () i a, fun α => V α i a)) w682678)
+      (Measure.pi fun o => o.elim (w631431 (z i)) fun α => w631431 (v α i)) ≤
+    w514042 (Measure.map (fun ω => (Z i ω, fun α => V α i ω)) w682678)
+      ((w631431 (z i)).prod (Measure.pi fun α => w631431 (v α i)))
+⊢ IsProbabilityMeasure (Measure.map (fun ω => (Z i ω, fun α => V α i ω)) w682678)
+
+case refine_3.refine_3
+R : w913560
+σ : Type
+inst✝ : Fintype σ
+V : σ → w453644
+v : σ → ℕ → ℝ
+h : R.v490046 V v
+Z : w453644
+z : ℕ → ℝ
+w512847 : R.v322820 Z z
+hi : R.w172008 Z V
+i : ℕ
+h₁ :
+  w514042 (Measure.map ((fun c o => o.elim c.1 c.2) ∘ fun a => ((fun x => Z) () i a, fun α => V α i a)) w682678)
+      (Measure.pi fun o => o.elim (w631431 (z i)) fun α => w631431 (v α i)) ≤
+    w514042 (Measure.map (fun ω => (Z i ω, fun α => V α i ω)) w682678)
+      ((w631431 (z i)).prod (Measure.pi fun α => w631431 (v α i)))
+⊢ IsProbabilityMeasure ((Measure.map (Z i) w682678).prod (Measure.map (fun ω β => V β i ω) w682678))
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:433:13: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω => (fun γ => f γ i fun α => Z α i ω, fun β => W β i ω)) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:437:44: failed to synthesize instance of type class
+  IsProbabilityMeasure (Measure.map (fun ω α => (fun γ i ω => f γ i fun α => Z α i ω) α i ω) w682678)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/AlpogeP05/AlpogeP05/P/M60024.lean:422:87: unsolved goals
+case refine_3.refine_2
+R : w913560
+σ τ : Type
+inst✝¹ : Fintype σ
+inst✝ : Fintype τ
+Z : σ → w453644
+h : ∀ (α : σ) (i : ℕ), Loc (Z α i)
+w : τ → ℕ → ℝ
+hw : ∀ (β : τ), R.w300071 (w β)
+W : τ → w453644
+hW : R.v490046 W w
+w451795 : ∀ (i : ℕ), Measure.map (fun ω β => W β i ω) w682678 = Measure.pi fun β => w631431 (w β i)
+hi : ∀ (i : ℕ), ProbabilityTheory.IndepFun (fun ω β => W β i ω) (fun ω α => Z α i ω) w682678
+ρ : Type
+x✝ : Fintype ρ
+f : ρ → ℕ → (σ → ℤ) → ℤ
+y : ρ → ℕ → ℝ
+hY : R.v490046 (fun γ i ω => f γ i fun α => Z α i ω) y
+i : ℕ
+w117776 : Measurable fun ω α => (fun γ i ω => f γ i fun α => Z α i ω) α i ω
+w487940 : Measurable fun ω α => W α i ω
+hind : ProbabilityTheory.IndepFun (fun ω γ => f γ i fun α => Z α i ω) (fun ω β => W β i ω) w682678
+h₁ :
+  w514042
+      (Measure.map
+        ((fun c => Sum.elim c.1 c.2) ∘ fun a =>
+          (fun α => (fun γ i ω => f γ i fun α => Z α i ω) α i a, fun α => W α i a))
+        w682678)
+      (Measure.pi (Sum.elim (fun γ => w631431 (y γ i)) fun β => w631431 (w β i))) ≤
+    w514042
+      ((Measure.map (fun ω α => (fun γ i ω => f γ i fun α => Z α i ω) α i ω) w682678).prod
+        (Measure.pi fun β => w631431 (w β i)))
+      ((Measure.pi fun γ => w631431 (y γ i)).prod (Measure.pi fun β => w631431 (w β i)))
+⊢ IsProbabilityMeasure (Measure.map (fun ω α => (fun γ i ω => f γ i fun α => Z α i ω) α i ω) w682678)
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeP05.P.M60024
+error: build failed
+memguard: lowest available 14703 MB, largest Lean process 2816 MB, 13 s compiling, done

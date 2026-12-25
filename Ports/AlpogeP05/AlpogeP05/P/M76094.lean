@@ -179,7 +179,8 @@ lemma w874353 {A : ℕ} {Φ : (ι → F) → w654877} (h : w153461 A Φ) (hΦ : 
   obtain ⟨s, a, b⟩ := h
   exact w550935 (w987486 (w638728 (K := s) (fun k => .v910903 k.1)
     (fun u => Φ fun i => if h : i ∈ s then u ⟨i, h⟩ else 0) fun _ => hΦ _)
-    fun x => b _ _ fun i h => by simp [h]) (by simp; gcongr)
+    -- PORT: our `gcongr` leaves the numeral side goal `1 ≤ 2` (as the project-zeros port's `gcongr <;> norm_num`)
+    fun x => b _ _ fun i h => by simp [h]) (by simp; gcongr <;> norm_num)
 lemma w585228 {A B : Type} [Fintype A] [Fintype B] (e : A ↪ B) (H : (B → F) → w654877) :
     ∑ y, v777704 (∀ p, (¬ ∃ a, e a = p) → y p = 0) * H y = ∑ y, H (Function.extend e y 0) :=
   (Fintype.sum_of_injective _ (Function.extend_injective e.injective 0) _ _ (fun y h => by

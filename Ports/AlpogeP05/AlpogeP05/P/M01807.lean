@@ -120,6 +120,8 @@ theorem w776436 (c : ι → ℝ) : ∃ v : ℝ≥0, μ.map (fun ω => ∑ i, c i
     funext ω
     simp only [pair, Function.comp, Finset.mul_sum, ← Finset.sum_add_distrib, NNReal.coe_add, NNReal.coe_mul]
     exact Finset.sum_congr rfl fun i _ => by ring
+  -- PORT: the image of a probability measure is not found by instance search at our pin (as in P/M78890)
+  haveI : IsProbabilityMeasure (μ.map pair) := Measure.isProbabilityMeasure_map w766448.aemeasurable
   refine (w821310 (μ.map pair) cone 1 (-1)).imp fun v w573381 => ?_
   rw [← w573381, Measure.map_map (by fun_prop) w766448]
   congr 1

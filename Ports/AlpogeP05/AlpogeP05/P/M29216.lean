@@ -131,7 +131,8 @@ theorem w069957 : w488056 := by
   have w281186 : (0:ℝ) < J := by linarith
   have w632629 : (0:ℝ) ≤ J := w281186.le
   have he1 : 1 / (w468242 k : ℝ) ≤ w164545 k / k := by
-    have : 1 / (w468242 k : ℝ) ≤ 2 / (w468242 k : ℝ) := by gcongr; norm_num
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+    have : 1 / (w468242 k : ℝ) ≤ 2 / (w468242 k : ℝ) := by gcongr <;> norm_num
     linarith
   have w711700 : (w468242 k : ℝ) ≤ (((Q + 1) * w468242 k : ℕ) : ℝ) := by push_cast; nlinarith
   have w314511 : ((Q:ℝ) + 1) * (w468242 k : ℝ) ≤ (((Q + 1) * w468242 k : ℕ) : ℝ) := by push_cast; exact le_rfl

@@ -105,7 +105,8 @@ lemma v538031 (H : w234013 x c c₂ C) (H' : w739545 x C C') (E : w038836 V w196
   have w285968 : k + 1 ≤ L * k' := by have := Nat.mul_le_mul_right k w035916; omega
   have w588463 : W * L * (2 * g) * b ≤ R :=
     calc W * L * (2 * g) * b ≤ W * L * (8 * 2 ^ (2 * k)) * (x ^ r * (w383179 C * (k + 1))) := by
-          rw [hb]; gcongr; exact w231367.trans (by gcongr; omega)
+          -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+          rw [hb]; gcongr; exact w231367.trans (by gcongr <;> omega)
       _ = R := by rw [hR, w907786]; ring
   have w678882 : w907786 W k ≤ W * L * (2 * g) * w :=
     calc w907786 W k = W * 2 ^ (2 * k) * (k + 1) := rfl
@@ -116,7 +117,8 @@ lemma v538031 (H : w234013 x c c₂ C) (H' : w739545 x C C') (E : w038836 V w196
       _ = _ := by ring
   have e0 : c ^ r * (W * L * G) * 2 ^ (2 * k') = c ^ r * (W * L) * (8 * 2 ^ (2 * k)) := by rw [← w731638]; ring
   have w355143 : c ^ r * (W * L * G) * 2 ^ (2 * k') * (w383179 C * k') ≤ R :=
-    calc _ ≤ x ^ r * (W * L) * (8 * 2 ^ (2 * k)) * (w383179 C * (k + 1)) := by rw [e0]; gcongr; omega
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    calc _ ≤ x ^ r * (W * L) * (8 * 2 ^ (2 * k)) * (w383179 C * (k + 1)) := by rw [e0]; gcongr <;> omega
       _ = R := by rw [hR, w907786]; ring
   have w308250 : R ≤ Λ * R := Nat.le_mul_of_pos_left _ w905631
   have w234013 : W ≤ W * L := Nat.le_mul_of_pos_right _ w763331
@@ -151,7 +153,8 @@ lemma v538031 (H : w234013 x c c₂ C) (H' : w739545 x C C') (E : w038836 V w196
       _ ≤ _ := by gcongr <;> omega
   have w074002 : C' * (2 * R) ≤ 2 * C' * l * Λ * R :=
     calc C' * (2 * R) = 2 * C' * 1 * 1 * R := by ring
-      _ ≤ _ := by gcongr; omega
+      -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+      _ ≤ _ := by gcongr <;> omega
   have w561525 : β ≤ 2 * B * β := Nat.le_mul_of_pos_left _ (by omega)
   have w053045 := w813447 H E c1 w040329 xC w234067 (U := W * L * G) (N := 2 * (2 * B * β)) (R := R) (Λ := Λ) w247127 w187560 w850106 w705478 hi
     (by omega) (w033666 ▸ g2) (hW₁.trans (hW.trans w016228)) (by omega) (e1 ▸ v2.trans v1) (by rw [e1, ← hb]; exact w588463)
@@ -168,7 +171,8 @@ lemma v538031 (H : w234013 x c c₂ C) (H' : w739545 x C C') (E : w038836 V w196
     (by have : 2 * (c₂ ^ r * G * B * β) = g := by rw [hg]; ring
         omega) l1 w747348 (by omega) (le_trans (by omega) (Nat.pow_le_pow_right two_pos (show 2 * k' ≤ 4 * k' by omega)))
     (by omega)
-    (calc _ ≤ 10 ^ 8 * (2 * L) * W * g * (2 * b) := by rw [← hg]; gcongr; omega
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    (calc _ ≤ 10 ^ 8 * (2 * L) * W * g * (2 * b) := by rw [← hg]; gcongr <;> omega
       _ = 2 * 10 ^ 8 * (W * L * (2 * g) * b) := by ring
       _ ≤ _ := by gcongr)
     (calc _ ≤ 10 * L * W * g * (2 * b) := by rw [← hg]; gcongr

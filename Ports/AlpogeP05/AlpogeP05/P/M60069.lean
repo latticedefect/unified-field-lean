@@ -51,7 +51,8 @@ lemma w477441 : 40960 * card (w557457 D w886607) ≤ (40960 * card D) ^ 5 := by
         refine Nat.mul_le_mul_left _ (h.trans ?_)
         gcongr
     _ = 40960 ^ 2 * card D ^ 5 := by ring
-    _ ≤ 40960 ^ 5 * card D ^ 5 := by gcongr; norm_num
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 4`) after the one `norm_num` closed
+    _ ≤ 40960 ^ 5 * card D ^ 5 := by gcongr <;> norm_num
     _ = (40960 * card D) ^ 5 := (mul_pow ..).symm
 
 include w376869 h2 in

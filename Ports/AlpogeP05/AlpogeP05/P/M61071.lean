@@ -39,7 +39,8 @@ lemma v480059 (H : w234013 x c c₂ C) (E : w038836 V w196953 x C T h i₀ i₁ 
   | succ r ih =>
     intro i U N τ hi hi' hN hτ hw hU hT w665134 w573381 hR hΛ B
     have w355409 : w ≤ x ^ r * w := Nat.le_mul_of_pos_left _ (by positivity)
-    have w795989 : x ^ r * w ≤ x ^ (r + 1) * w := by gcongr; omega
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    have w795989 : x ^ r * w ≤ x ^ (r + 1) * w := by gcongr <;> omega
     have w768082 : N ≤ c₂ * N := Nat.le_mul_of_pos_left _ w234067
     have e1 : c₂ ^ r * (c₂ * N) = c₂ ^ (r + 1) * N := by ring
     have e2 : c₂ ^ r * (c * U) * (c₂ * N) = c * (c₂ ^ (r + 1) * U * N) := by ring
@@ -129,7 +130,8 @@ lemma w026041 (H : w739545 x C C') (E : w038836 V w196953 x C T h i₀ i₁ v₀
   obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le Ll
   have w012213 : x ^ (Nat.log 2 k + 1) * (x ^ d * w) = x ^ l * w := by rw [hd]; ring
   have B := H V w196953 T h i₀ i₁ v₀ K n E i W N k τ (x ^ d * w) _ (W * 2 ^ k * (x ^ l * w)) hi (by omega) rfl w456038
-    (le_trans (by gcongr; omega) (hw.trans (Nat.le_mul_of_pos_left _ (by positivity)))) (hn.mul_left _) (by rw [w012213])
+    -- PORT: our `gcongr` leaves numeral side goals (`1 ≤ 2`) beside the one `omega` closed
+    (le_trans (by gcongr <;> omega) (hw.trans (Nat.le_mul_of_pos_left _ (by positivity)))) (hn.mul_left _) (by rw [w012213])
     (by rw [w012213]; gcongr) (w573381.trans (by gcongr))
   have a0 : W * 2 ^ k * (x ^ l * w) ≤ 2 * R :=
     calc W * 2 ^ k * (x ^ l * w) ≤ W * (2 * N) * (x ^ l * w) := by gcongr

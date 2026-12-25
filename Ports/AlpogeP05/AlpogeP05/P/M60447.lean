@@ -150,7 +150,8 @@ theorem w362801 (hp : 3 ≤ p) {I : Set ℝ} (hI : MeasurableSet I) :
     rfl)
   have eq := w810512 hp (s⁻¹ • ν) (by rw [Measure.smul_apply, supp, _root_.smul_zero])
     (by rw [measureReal_nnreal_smul_apply, total, NNReal.coe_inv, inv_mul_cancel_left₀ (NNReal.coe_ne_zero.2 h0)])
-    (by rw [Measure.map_smul _ (w119225 _).aemeasurable, inv])
+    -- PORT: our `Measure.map_smul` takes `c μ f` and no measurability
+    (by rw [Measure.map_smul, inv])
   rw [D.w288990 hp, ← eq, measureReal_nnreal_smul_apply, NNReal.coe_inv, mul_inv_cancel_left₀ (NNReal.coe_ne_zero.2 h0)]
 
 private theorem w539089 (hp : 3 ≤ p) (f : SimpleFunc ℝ ℝ≥0) :
