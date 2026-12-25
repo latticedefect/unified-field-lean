@@ -2645,3 +2645,41 @@ section.
   `thetaForm_twentyThree`, `thetaForm_coeff_contact`, `thetaForm_coeff_kissing`, `thetaForm_eq_leech_iff`,
   `thetaForm_eq_leech_iff_optimal`. With 10.37: at rank 24 the theta function, the root count, the contact number and
   the density are one number per class.
+
+### 10.43 The input joins: the items D and E of §5, built
+
+Read 2026-12-25 (heads of the module texts, the declarations, and the statements quoted): `Dec25/InputJoins`, 21 files,
+built by other sessions from the list of §5 of this picture (items D2 to D11, E1 to E6). `MazurRibet.lean` is on disk
+and not committed.
+
+**What it means for the whole.** §5 listed pairs: the same object on both sides, no Lean between them. Most of the list
+is now Lean. What is left of each is named, and three of the leftovers are one fact: three of Alpöge's projects are
+not built at this pin.
+
+| item | file | proved | still a hypothesis |
+|---|---|---|---|
+| D2 | `RestD2` | `epstein_eight`, `epstein_sixteen`: `Z_L = c 2^{−s} ζ(s)ζ(s − D/2 + 1)` for every even unimodular `L` of rank 8, 16 | |
+| D3 | `ArtinSeedRoots`, `ArtinSeedRung` | `finiteOrder_rung`, `eulerFactor_rung`, `artin_rung_two` | |
+| D4 | `Modularity` | `exists_atlas_int`, `isModular`, `level_eq_radical`, `semistableModularity`, `no_freyPackage_of_mazurRibet`, `x011_modular` | `MazurRibet` |
+| D5 | `ArtinSeedMight` | `might`, `modularity_of_seed`, `tiara_trace_le_two` | |
+| D9 | `RestD9` | `openai_chebotarev`, `split_primes_unbounded` | |
+| D10 | `RestD10` | `root_square`, `root_hex`, `corner_turn`, `corner_order`, `cmCurve_j` | |
+| D11 | `RestD11` | `photonCount_eq_pw`, `photonCount_pw_factor` | |
+| Dedekind | `DedekindFE`, `DedekindFEFormula`, `DedekindFEWeil`, `DedekindFERat` | `xiK_one_sub`, `completedDedekind_one_sub`, `fieldLine`, `explicit_formula_field`, `weil_nonneg_field`, `weilFormField_rat`, `weilFormField_gaussian`, `vonMangoldtK_gaussian` | |
+| E1 | `SerreFreySzpiro`, `SerreFreyPackage` | `exists_isGloballyMinimal`, `szpiro_freyAB` | `OverRationals` (Alpöge's project 10, about 4,074 modules, not built) |
+| E2 | `RestE2` | `conjecture_iff_qualitative`, `qualitative_holds`, `explicit_implies_qualitative` | that `AlpogeQualitativeAbc` is his `w860328`: its source is not on disk |
+| E3, E6 | `MordellWeilInput`, `MordellWeilInputOrder` | `fg_rationalPoint`, `rank_rationalPoint`, `rank_le_order`, `integralPoints_le_order_bsd` | `HeightGap` (Alpöge's own open claim), `LogMaxCondition_2` |
+| E4 | `SerreFreyCM`, `SerreFreyImage` | `isIntegral_jLattice`, `withoutCM_of_j_not_int`, `freyAB_j_not_int`, `freyAB_withoutCM` | `SerreUniformityRatAbove (2^2^161)` for `freyAB_full` (project 07, not built) |
+| E5 | `ZilberPinkInput`, `ZilberPinkInputFrobenius` | `grh`, `erh`, `functionalEquation`, `hecke`, `order`, `classField`, `bundle`, `zeroFreeStrip`, `smallFrobenius_of_chebotarev` | `ChebotarevOfBundle` (128 modules, 113 not in the port), `ZilberPinkOfInput` |
+
+Notes kept from the files. `SerreFreyPackage`: the theorems of the Frey route stated on a `FreyPackage` lose every
+hypothesis only because that type is empty (`isEmpty_freyPackage`, from OpenAI's Beal); they are vacuous and are recorded
+so that the record does not list them as open. The content for Frey curves that exist is `freyAB_full` and
+`szpiro_freyAB`. `DedekindFEWeil`: the positivity is by ERH for `ζ_K` from Alpöge's port, so it is ERH in Weil's form
+at every level, for every number field, and at `ℚ` it contains the thesis's stability (`stability_rat`).
+
+*Reading.* `artin_rung_two` and `weil_nonneg_field` put two more families on the dictionary's third row: an Artin
+representation is the rung at `q = 1` (weight zero, no boost, a pure rotation), and a number field's Weil form is the
+same form as the rational one with `r₁ + r₂` and `r₂` copies of the two archimedean terms. `corner_order` puts Beal's
+two shapes at the two corners where the billiard's Kasner cubic had its corners (10.23) and where the SU(3) torus sat
+(10.37).

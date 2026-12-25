@@ -223,6 +223,8 @@ eigenvalue, `1 + p^{D/2 − 1}`, and the zeta function of the rung is `ζ(s) ζ(
 
 In one statement, at every odd prime: the elements of norm `p` are the elements of norm 1 times `1 + χ₄(p)`, `1 + p`,
 `1 + p³` at ranks 2, 4, 8 (`RH.PictureJoins.ladder_hecke`, `ladder_units`).
+The zeta function keeps its shape one rung further, where the number system does not: for both even unimodular
+lattices of rank 16 it is `480 · 2^{−s} ζ(s) ζ(s − 7)` (`epstein_sixteen`).
 
 - **The shtuka's count at rank `2m` is the rung's eigenvalue times a bracket.** It is `[m]_p (1 + p^{m−1})`
   (`photon_double`). On the Galois side each doubling tensors with one more two-dimensional block: rank 4 is
@@ -574,6 +576,21 @@ this project proves is that they, gravity and gauge theory are statements about 
   `ℤ/pˢ` under which a given finite set stays invertible (`witt_lift_primes`); and OpenAI's criterion rules out the
   example (`exampleOfData`). At `ℚ` the construction is OpenAI's own and the whole chain closes (`rat_probes`,
   `relativeAbc_rat`).
+- **The inputs of the two sets of proofs, joined.** OpenAI's modularity theorem gives the Fermat route's first input
+  as a theorem, so that route rests on Mazur and Ribet's statement alone, and `X₀(11)` is an actual instance
+  (`semistableModularity`, `no_freyPackage_of_mazurRibet`, `x011_modular`). The completed Dedekind zeta function of
+  every number field has Hecke's functional equation in the tree's own object, its Weil form is the sum over its
+  zeros, and it is nonnegative on every window at every level (`completedDedekind_one_sub`, `explicit_formula_field`,
+  `weil_nonneg_field`); at `ℚ` and `ℚ(i)` it is the Weil form the tree already had (`weilFormField_rat`,
+  `weilFormField_gaussian`). The two statements of abc, OpenAI's and Alpöge's qualitative one, are one statement
+  (`conjecture_iff_qualitative`). The analytic bundle of Alpöge's Zilber–Pink proof, six statements, holds with
+  nothing assumed (`RH.InputJoins.ZilberPinkInput.bundle`).
+- **Artin representations, the corners, and curves without complex multiplication.** The Euler factor of an Artin
+  representation is a rung on the unit circle with no photon: Ramanujan's bound at weight zero, with nothing assumed
+  (`artin_rung_two`). The two shapes of OpenAI's Beal proof, the square and the hexagon, are the quarter turn and the
+  third turn at the two corners of the modular table, with the orders 4 and 6 of the corners' stabilisers
+  (`corner_order`). A curve over `ℚ` whose `j` is not an integer has no complex multiplication, with no hypothesis, so
+  no Frey curve has it (`withoutCM_of_j_not_int`, `freyAB_withoutCM`).
 - **Arithmetic.** The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap
   (`frey_is_sheet_quotient`); at a prime dividing `abc` it collapses to a node on which `P ↦ −P` is `u ↦ u⁻¹`
   (`frey_switch`, `uOf_neg`); Szpiro's inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`);
@@ -1012,6 +1029,10 @@ Each is a named Lean statement, not yet a theorem.
 - abc over every number field, uniform in the discriminant: the one step `RH.NumberFieldAbc.NFProbes`, the probes of a
   form over the ring of integers. For fields with one infinite place there is a version with the discriminant to a
   power `θ` (`NFProbesOnePlace`); whether `θ = 1` can be reached through OpenAI's criterion is not settled in Lean.
+- Three of Alpöge's proofs whose Lean is not built at this pin, so that what rests on them carries a named
+  hypothesis: Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
+  (`freyAB_full` takes `SerreUniformityRatAbove`), and Szpiro over the rationals (`szpiro_freyAB` takes
+  `OverRationals`). The Fermat route's second input, `MazurRibet`.
 - Four statements of transcendence (Schanuel's conjecture and three consequences) are here as statements only; their proofs
   are not in the repository.
 
