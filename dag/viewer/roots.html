@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root I and Root II, in 3D</title>
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#ffffff; --ink:#1d1f23; --muted:#62666e; --line:#d9dad6; --soft:#eeeeea; --grid:#e6e6e2;
+  --accent:#2a5bd7; --photon:#b7791f; --photon-bg:#fff7e3; --matter:#2a78d6; --band:rgba(194,65,12,.10); --edge:#b9bcc3;
+  --hi:#e34948; --mid:#f0efec; --lo:#2a78d6;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+    --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
+    --hi:#e66767; --mid:#383835; --lo:#3987e5;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171a; --panel:#1d2024; --ink:#e6e7e9; --muted:#9aa0a8; --line:#33373d; --soft:#25282d; --grid:#2a2d32;
+  --accent:#7aa2ff; --photon:#f2c35b; --photon-bg:#33290f; --matter:#3987e5; --band:rgba(255,155,106,.12); --edge:#4a4f57;
+  --hi:#e66767; --mid:#383835; --lo:#3987e5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans)}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:8px 16px;background:var(--panel);
+  border-bottom:1px solid var(--line)}
+header h1{font-size:16px;margin:0;white-space:nowrap}
+header nav{display:flex;gap:2px} header nav.sec{flex:1;min-width:0;overflow-x:auto;white-space:nowrap}
+header nav a{padding:3px 8px;border-radius:6px;color:var(--ink);font-size:13px;white-space:nowrap}
+header nav a:hover{background:var(--soft);text-decoration:none}
+header details{position:relative} header summary{list-style:none;cursor:pointer;font-size:13px;padding:3px 10px;
+  border:1px solid var(--line);border-radius:6px;white-space:nowrap}
+header details nav{position:absolute;right:0;top:calc(100% + 6px);flex-direction:column;background:var(--panel);
+  border:1px solid var(--line);border-radius:8px;padding:6px;min-width:200px}
+main{max-width:1060px;margin:0 auto;padding:16px}
+section{margin:22px 0} h2{font-size:18px;margin:0 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.muted{color:var(--muted)} .mono{font-family:var(--mono);font-size:13px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start} .grow{flex:1;min-width:280px}
+button,select{font:13px var(--sans);padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:var(--soft);
+  color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px}
+.kv b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px} td,th{border-bottom:1px solid var(--line);padding:5px 8px;text-align:right}
+th:first-child,td:first-child{text-align:left}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:6px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.note{font-size:13px;color:var(--muted)}
+</style>
+<style>
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888}
+canvas.v3{width:100%;display:block;cursor:grab;border-radius:8px;background:var(--soft)} canvas.v3:active{cursor:grabbing}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:13px}
+input[type=range]{width:150px}
+code{font-family:var(--mono);font-size:12.5px}
+.ok{color:#2f7d4f} .bad{color:var(--hi)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);margin-left:6px;vertical-align:2px}
+.tag.thm{border-color:#2f7d4f;color:#2f7d4f} .tag.open{border-color:var(--hi);color:var(--hi)}
+.st td,.st th{text-align:left;vertical-align:top} .st td:last-child{white-space:nowrap}
+h3{font-size:15px;margin:0 0 6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Root I and Root II, in 3D</h1>
+  <nav class="sec"><a href="#what">What is drawn</a><a href="#root1">Root I</a><a href="#root2">Root II</a><a href="#split">The split</a><a href="#statements">Statements</a></nav>
+  <details><summary>Pages ▾</summary><nav><a href="overview.html">Overview</a><a href="notebook.html">Notebook</a><a href="dec25.html">New in Lean: 25 December</a><a href="index.html#/live">Statement graph</a><a href="math.html">RH as mathematics</a><a href="routes.html">Routes</a><a href="zeros.html">Zeros</a><a href="cusp.html">Photon and cusp</a><a href="holes.html">Holes</a><a href="torus.html">Holes, tori and ζ</a><a href="physics.html">The physics</a><a href="kerr.html">Kerr</a><a href="flow.html">Flow</a><a href="shtuka.html">Shtuka</a><a href="shtuka3d.html">Shtuka in 3D</a><a href="brandt.html">Brandt joins</a><a href="tower.html">Tower</a><a href="levels.html">Levels</a><a href="step.html">Step</a><a href="loops.html">Loops</a><a href="orbits.html">Orbits</a><a href="unfold.html">Unfold</a><a href="codes.html">Codes</a><a href="geometry.html">Geometry</a><a href="projection.html">Leech, projected</a><a href="integers.html">The integers</a><a href="frey3d.html">Frey curve over Spec ℤ</a><a href="results.html">New results</a><a href="new.html">New in Lean: 20 and 21 November</a><a href="dec13.html">New in Lean: 13 December</a></nav></details>
+</header>
+<main>
+<section id="what"><h2>What is drawn</h2>
+<div class="card">
+<p style="margin-top:0"><b>Root I</b><span class="tag thm">a theorem</span> is one point of space near the singularity. The universe there moves as a
+billiard on the modular table <span class="mono">PGL₂(ℤ)\ℍ</span>, the region <span class="mono">0 ≤ x ≤ ½, x² + y² ≥ 1</span>, and its quantum states are the odd
+Hecke waves, zero on the three walls, each evolving at its own frequency (<code>RH.GravityLaw.Root.RootI</code>, 45 clauses).
+<b>Root II</b><span class="tag open">a statement, open</span> is all the points of a circle at once, the Gowdy space-times: a field that puts a copy of the table
+at every point of the circle, with neighbouring points coupled by <span class="mono">e^{−2τ}</span>, which tends to 0 toward the singularity, where the points
+decouple into independent billiards (<code>RH.GravityLaw.Root.RootII</code>). <b>The split</b><span class="tag open">a statement, open</span> is how Root II has to be
+written: the average of the field round the circle apart from the waves round it (<code>RootIISplit</code>).</p>
+<p class="note" style="margin-bottom:0">These are pictures of the objects the statements are about, computed from the definitions, not theorems. The waves are
+the real first two odd Hecke waves of the table, computed by the tree's own collocation and checked against the Laplacian, two Hecke operators and the walls.
+The ring follows the classical Gowdy equations, the wave map into the half-plane that the tree states, which is Root II's classical limit. The quantum field
+of Root II is not known to exist; its fluctuation size and the split are drawn to scale from the definitions of <span class="mono">Z</span> and of the
+admissible test functions, not from a solution. Drag to turn a picture; scroll to zoom.</p>
+</div></section>
+
+<section id="root1"><h2>Root I: one point of space</h2>
+<div class="row">
+<div class="card grow" style="min-width:460px"><canvas id="cv1" class="v3"></canvas>
+<div class="ctl"><label>show <select id="w1mode"><option value="2">the two waves together, evolving</option><option value="0">the first odd wave, R = 9.5337</option><option value="1">the second odd wave, R = 12.1730</option></select></label>
+<label><input type="checkbox" id="ball" checked> the classical billiard</label><label>speed <input id="sp1" type="range" min="0" max="2" step="0.05" value="0.6"></label>
+<button id="pause1">pause</button></div>
+<div class="legend"><span><i class="sw" style="background:var(--lo)"></i>wave below 0</span><span><i class="sw" style="background:var(--mid);border:1px solid var(--line)"></i>0</span><span><i class="sw" style="background:var(--hi)"></i>above 0</span><span><i class="sw" style="background:var(--ink);border-radius:6px"></i>the ball and its path</span></div></div>
+<div class="card grow"><div class="kv" id="kv1"></div>
+<p class="note">The table's three walls are where the wave is zero: <span class="mono">x = 0</span>, <span class="mono">x = ½</span> and the arc
+<span class="mono">|z| = 1</span>; the cusp runs off to the back, cut at <span class="mono">y = 2.2</span>. Each wave is
+<span class="mono">Σ a(n) √y K_{iR}(2πny) sin 2πnx</span> with Hecke's coefficients, <span class="mono">a(2) = −1.0683…</span> for the first. In the time
+<span class="mono">log s</span> each wave turns at its frequency <span class="mono">R</span> (<code>evolution_complete</code>: the generator's square is the Laplacian
+less ¼), so two waves together change shape: that is the quantum evolution of one point. The ball is the classical motion, a geodesic of the half-plane
+reflected at the walls (<code>table_of_bianchiNine</code>, <code>approach</code>); it leaves through the cusp, above the
+cut, and comes back down, the long excursions of the billiard. That the waves of high frequency follow the ball, the classical limit, is
+<code>LimitsAreArea</code>, open; <code>NoEscape</code>, its other half, is proved.</p></div>
+</div></section>
+
+<section id="root2"><h2>Root II: the circle of tables</h2>
+<div class="row">
+<div class="card grow" style="min-width:460px"><canvas id="cv2" class="v3"></canvas>
+<div class="ctl"><label>points n <input id="nn" type="range" min="8" max="48" step="4" value="24"></label><span class="mono" id="nnout"></span>
+<label>ħ <input id="hb" type="range" min="0.05" max="2" step="0.05" value="0.5"></label><span class="mono" id="hbout"></span>
+<label><input type="checkbox" id="showsplit" checked> the split</label><button id="pause2">pause</button><button id="restart">start again</button></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1);border-radius:6px"></i>a point of the circle, in its table</span><span><i class="sw" style="background:var(--ink)"></i>neighbours, coupled by e^{−2τ}</span>
+<span><i class="sw" style="background:var(--s2);border-radius:6px"></i>the circle's average (even fields)</span><span><i class="sw" style="background:var(--s3)"></i>the mean-zero waves (odd fields)</span></div></div>
+<div class="card grow"><div class="kv" id="kv2"></div>
+<p class="note">Each card is a copy of the table at one of <span class="mono">n</span> points of the circle; the card's height is <span class="mono">log y</span>.
+Each point moves by the classical Gowdy equations, the wave map <span class="mono">z = Q + i e^{−P}</span> into the half-plane (<code>isWaveMap_halfPlane_iff</code>,
+<code>gowdy_isVacuum_iff</code>): <span class="mono">P_ττ = e^{−2τ}P_θθ + e^{2P}(Q_τ² − e^{−2τ}Q_θ²)</span>, <span class="mono">Q_ττ = e^{−2τ}Q_θθ − 2(P_τQ_τ − e^{−2τ}P_θQ_θ)</span>,
+on the lattice, shown reduced into the table. The lines between neighbours fade with the coupling <span class="mono">e^{−2τ}</span>: toward the singularity
+the points decouple and each bounces in its own table, as Root I's billiard (<code>points_decouple</code>; on the quantum lattice
+<code>gowdy_decouples</code>, <code>flow_decouples</code>, with the coupling <span class="mono">e^{−2τ}/ħ²</span>, <code>gowdy_eps</code>). The halo round each point is
+the size of a quantum fluctuation in the window's units, <span class="mono">√(ħZ)</span>, with <span class="mono">Z = zLog(ħ, n) = 1/(1 + ħ log(n + 1))</span>,
+the tree's witness that the window is not empty.</p></div>
+</div></section>
+
+<section id="split"><h2>The split: the average apart from the waves</h2>
+<div class="row">
+<div class="card grow" style="min-width:420px"><h3>The field round the circle, now</h3><svg id="splitsvg" viewBox="0 0 640 260"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>P at each point of the circle</span><span><i class="sw" style="background:var(--s2)"></i>its average: the even field</span>
+<span><i class="sw" style="background:var(--s3);opacity:.5"></i>the mean-zero part: the odd field</span><span>dashed: a test function of mean zero</span></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">Why the split. The coupling has to run to zero, <span class="mono">Z → 0</span>, wherever the limit fields exist
+(<code>split_Z_zero</code>), so the waves are read in units of their own fluctuation, a slope up to <span class="mono">C/√(ħZ)</span>, which grows. Scaled that way,
+the average round the circle has no limit field, because a constant test function meets it (<code>not_hasFields_scaled</code>). So <code>RootIISplit</code> splits
+the fields: the even field <span class="mono">2k</span> is the observable itself, with bounded slope, against any test function, and carries the average and the
+classical limit; the odd field <span class="mono">2k + 1</span> may be steep and is tested only against functions of mean zero (<code>Adm</code>), so a constant test
+function never meets it (<code>not_adm_constTest</code>). What it leaves open is one quantity: the even fields move with the classical solution only if the heat
+of the made states grows at least like <span class="mono">1/(ħZ)</span>; with less, there are no data, whatever the odd fields do
+(<code>split_no_small_heat</code>, <code>static_no_classical</code>).</p>
+<h3 style="margin-top:12px">The heat the average needs</h3><svg id="heatsvg" viewBox="0 0 520 220"></svg>
+<p class="note">The line is <span class="mono">1/(ħZ) = 1/ħ + log(n + 1)</span> at <span class="mono">Z = zLog</span>, against the number of points on a log scale,
+the dot at the current <span class="mono">n</span>. Whether the heat on the lattice grows that fast is the open question; it is not computed here.</p></div>
+</div></section>
+
+<section id="statements"><h2>Statements</h2>
+<div class="card"><table class="st" id="sttab"></table><p class="note" id="stnote"></p>
+<p class="note">Statements that are not theorems: <code>RH.GravityLaw.Root.RootII</code> and <code>RH.GravityLaw.RootIILimit.RootIISplit</code> (named
+<code>Prop</code>s, neither proved nor refuted), <code>LimitsAreArea</code>, <code>RamanujanPetersson</code>, <code>WaveZerosOnLine</code> (Root I's open inputs).</p></div></section>
+<footer class="note" style="margin:20px 0">Generated by <code>scripts/rootsview.py</code>: the waves by Sage on every run, the statuses from
+<code>dag/viewer/roots.axioms.out</code>; the ring and the split are computed in the browser.</footer>
+</main>
+<div id="tip" style="position:fixed;z-index:20;display:none;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;pointer-events:none"></div>
+<script>
+const D = {"thms":[{"n":"RH.GravityLaw.Root.RootI","s":"RootI","f":"Vendor/Whole/Dec24/GravityLaw/Root/Path.lean","m":"Vendor.Whole.Dec24.GravityLaw.Root.Path","d":"**The homogeneous vacuum universe and the quantisation of its constraint by the DeWitt wave operator.** In order: * **Free motion.** The Kasner metric is vacuum exactly under the Kasner conditions, and its ordered exponents are those of the record's `kasner u`; vacuum Bianchi I metrics, in the gauge `N = e^(∑ b)`, are the null geodesics of the DeWitt metric, whose form is the kinetic term of the Einstein–Hilbert density; the record's scale factors lie on its hyperboloid, and the pairing of the walls is its inverse. * **The bounce.** The vacuum Bianchi II equations are a motion against one exponential wall; every solution leaves with the velocity reflected in the DeWitt form, and the record's epoch map `bkl` is the Kasner exponents of the Taub solution, in and out. * **The table.** The vacuum Bianchi IX equations are the motion in the wall potential; its walls and relabellings generate the reflection group of the record's table and its configurations, up to scale and relabelling, are the closed table; every solution on `t < t₀` has a volume that grows at some time (`recollapse`: read toward `t → −∞` it does not expand without end) and tends to `0` as `t → −∞`; every sequence of rescalings toward the singularity has a subsequence with a limit, and every limit is a billiard; one of them is inside the light cone of the DeWitt form (`dewitt < 0`) at the time `1` exactly when no two scale factors are equal, and then the products of its walls tend to `0`; such solutions exist. * **The classical billiard.** The table lies in one Einstein metric with area `π/6`; the billiard flow is ergodic and its return map is the two-sided extension of `bkl`. * **The operator.** The wave operator of the DeWitt metric is `−½ s⁻² (∂_s s² ∂_s + hypLap)`; a product `R(s) ψ(z)` solves the Wheeler–DeWitt equation exactly when `ψ` is an eigenfunction of the hyperbolic Laplacian and `R` solves the radial equation. * **The solutions.** There are solutions that vanish on the walls, `s^(−s_j) ψ_j` with `ψ_j` a Hecke wave of the table; conversely an eigenfunction of the Laplacian with `IsTableFn` (smooth on the whole half-plane, odd under the walls, and with it, its gradient and its Laplacian square-integrable on the table), and so the angular part of every separated solution whose angular part is `IsTableFn`, is a finite combination of the Hecke waves of its eigenvalue; every Hecke wave has `Re s = ½`; the Hecke waves are a Hilbert basis of `L²` of the table in which the Laplacian and every Hecke operator are diagonal; their number up to height `T` follows Weyl's law; the trace formula ties them to the closed orbits. * **The `L`-functions.** The completed `L`-function of a wave is entire, satisfies `Λ(w) = −Λ(2 − w)` and has an Euler product of degree two; its zeros lie in the closed strip; the Hecke eigenvalues fix `s` up to `1 − s`. * **The evolution.** The equation in `s` is that wave equation; one family of waves, complete in `L²` of the table, evolves in the time `log s` by a strongly continuous unitary group with a self-adjoint generator whose spectrum starts at or above `√(4π² − ¼)`, its evolutions solve the Wheeler–DeWitt equation, and the Klein–Gordon product is conserved and positive on positive frequencies. * **Many points.** `N` coupled points have a self-adjoint Hamiltonian with discrete spectrum that decouples as the coupling `e^(−2τ)` tends to `0`, and a unique vacuum; with the couplings of the Gowdy metric, which depend on the time, they have a unitary evolution, and every such evolution becomes that of independent billiards as `τ → ∞`; the classical vacuum metrics with one direction of dependence, the Gowdy space-times, are wave maps into the half-plane whose points decouple in the same limit. Each conjunct is the statement of the theorem of the same name.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.Root.rootI_conditional","s":"rootI_conditional","f":"Vendor/Whole/Dec24/GravityLaw/Root/OpenInputs.lean","m":"Vendor.Whole.Dec24.GravityLaw.Root.OpenInputs","d":"**What the modules prove under named inputs.** From * `RamanujanPetersson`: Hartnoll–Yang's glued factor over any finite set of primes is a pure phase on the half line, for every wave, and the symmetric square of the Satake parameters has the trivial bound; * `WaveZerosOnLine` and `WaveEdge`: every zero of the completed `L`-function of every wave is on its centre line; * `LimitsAreArea` and `NoEscape`: quantum unique ergodicity on the table; * `ContinuumCore`: the continuum theory of the circle of tables exists.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.BianchiNine.table_of_bianchiNine","s":"table_of_bianchiNine","f":"Vendor/Whole/Dec24/GravityLaw/BianchiNine.lean","m":"Vendor.Whole.Dec24.GravityLaw.BianchiNine","d":"**The table of vacuum Bianchi IX.** With `b = −β(s, z)`: 1. as `s → ∞` the potential of the vacuum equations tends to `0` at the points `z` of the big table and to `+∞` beyond any of its walls; 2. the first wall is the wall `β₁ = 0` of the record's table, the others are its images under the permutations of the axes; 3. the reflection of the DeWitt form in the `i`-th wall is the map `wallRefl i` of the half-plane; 4. the wall reflections and the two transpositions of the axes generate `RH.BilliardBound.W`, whose fundamental domain is `RH.BilliardBound.tile`; 5. a point of the big table off the symmetry walls is carried into the tile by exactly one relabelling of the axes.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.WaveBasis.exists_waveBasis","s":"exists_waveBasis","f":"Vendor/Whole/Dec24/GravityLaw/WaveBasis.lean","m":"Vendor.Whole.Dec24.GravityLaw.WaveBasis","d":"**A Hilbert basis of Hecke waves**, indexed by `ℕ`: each `b_j` is the class on the tile of a Hecke wave `ψ_j` with `−y²Δψ_j = s_j(1 − s_j) ψ_j`, `Re s_j = ½`, `T_p b_j = lam_j(p) b_j` for every prime `p`, and `|Im s_j| → ∞`.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.Root.evolution_complete","s":"evolution_complete","f":"Vendor/Whole/Dec24/GravityLaw/Root/Complete.lean","m":"Vendor.Whole.Dec24.GravityLaw.Root.Complete","d":"**One unitary evolution of every state on the table, with all its properties.** There is a family of Hecke waves `ψ_j` with frequencies `γ_j ≥ √(4π² − ¼)`, whose closed span is all of `L²` of the tile, such that `U(τ) ψ_j = e^{−iγ_j τ} ψ_j` is a strongly continuous one-parameter unitary group with self-adjoint generator, whose spectrum is real and starts at or above `√(4π² − ¼)`; the evolution of a finite combination, times `s^{−½}` at `τ = log s`, solves the Wheeler–DeWitt equation with the wall condition; the Klein–Gordon product of two solutions does not depend on `s` and is positive on the positive-frequency ones; and `|U(τ) f|²` is a probability measure on the tile for every `f` of norm `1`.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.ManyPoints.many_points","s":"many_points","f":"Vendor/Whole/Dec24/GravityLaw/ManyPoints.lean","m":"Vendor.Whole.Dec24.GravityLaw.ManyPoints","d":"**The quantum theory of `N` coupled points of space.**","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.Root.gowdy_eps","s":"gowdy_eps","f":"Vendor/Whole/Dec24/GravityLaw/Root/Lattice.lean","m":"Vendor.Whole.Dec24.GravityLaw.Root.Lattice","d":"**The coupling of neighbouring points is `e^(−2τ)/ħ²`.**","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.Root.gowdy_decouples","s":"gowdy_decouples","f":"Vendor/Whole/Dec24/GravityLaw/Root/Lattice.lean","m":"Vendor.Whole.Dec24.GravityLaw.Root.Lattice","d":"**Decoupling at the singularity.** The eigenvalues of the Hamiltonian of the quantised wave map on `n + 1` points tend, as `τ → ∞`, to those of `n + 1` independent billiards.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.Root.flow_decouples","s":"flow_decouples","f":"Vendor/Whole/Dec24/GravityLaw/Root/LatticeFlow.lean","m":"Vendor.Whole.Dec24.GravityLaw.Root.LatticeFlow","d":"**The evolution of the lattice theory of the Gowdy metric becomes that of independent billiards at the singularity.** For every evolution `V` with `IsLatticeFlow` for the couplings of the Gowdy wave map, every state `x` and every `η > 0` there is a time `T0` such that from every time `τ ≥ T0` on, for all later times `τ + s`, the state `V (τ + s) τ x` is within `η` of the free evolution of `x` during `s`.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.Gowdy.isWaveMap_halfPlane_iff","s":"isWaveMap_halfPlane_iff","f":"Vendor/Whole/Dec24/GravityLaw/Gowdy/WaveMap.lean","m":"Vendor.Whole.Dec24.GravityLaw.Gowdy.WaveMap","d":"**The two field equations are the wave-map equation into the half-plane** `(dx² + dy²)/y²`, for the map `(Q, e^(−P))`: each point `θ` of the circle carries a point of the half-plane.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.Gowdy.points_decouple","s":"points_decouple","f":"Vendor/Whole/Dec24/GravityLaw/Gowdy.lean","m":"Vendor.Whole.Dec24.GravityLaw.Gowdy","d":"**Einstein's equations for a circle of points.** Let `P`, `Q` be C³ and periodic in `θ`, and `λ` be C², on `{τ > T0}`, and let the Gowdy metric solve the vacuum equations there. Then `(Q, e^(−P))` is a wave map into the half-plane `(dx² + dy²)/y²`; the energy does not increase in `τ`; and there is a function `v` on the circle such that at every `θ` the velocity tends to `(v(θ), 0)`, all terms with `θ`-derivatives tend to `0`, `λ_τ → v(θ)²`, and the energy tends to `½ ∫ v(θ)² dθ`.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.Gowdy.gowdy_isVacuum_iff","s":"gowdy_isVacuum_iff","f":"Vendor/Whole/Dec24/GravityLaw/Gowdy/Ricci.lean","m":"Vendor.Whole.Dec24.GravityLaw.Gowdy.Ricci","d":"**The vacuum equations of the Gowdy metric.** For an open set `V` of the `(τ, θ)` plane on which `P`, `Q`, `λ` are C², the Gowdy metric over `V` solves Einstein's vacuum equations exactly when the two field equations and the two equations for `λ` hold on `V`.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.HoleLimit.tilt_isVacuum","s":"tilt_isVacuum","f":"Vendor/Whole/Dec24/GravityLaw/HoleLimit.lean","m":"Vendor.Whole.Dec24.GravityLaw.HoleLimit","d":"`P = aτ + bθ + c`, `Q = d` and `λ = tiltL a b` solve Einstein's vacuum equations everywhere.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.BilliardBound.exists_hecke_wave","s":"exists_hecke_wave","f":"Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean","m":"Vendor.Whole.Dec21.BilliardBound.HeckeWave","d":"**A Hecke wave exists.** There is a nonzero smooth function `ψ` on the upper half plane, invariant under `SL₂(ℤ)` and odd under `z ↦ −z̄`, that vanishes on the three walls of Hartnoll–Yang's table and has finite energy on it, with `−y²Δψ = s(1 − s)ψ`, `Re s = ½` and `(Im s)² ≥ 4π² − ¼`, and numbers `λ_p` with `ψ(pz) + ∑_{j<p} ψ((z + j)/p) = λ_p ψ(z)` for every prime `p`, `λ_p` real, and, for distinct primes, `∑_{ad = pq, 0 ≤ b < d} ψ((az + b)/d) = λ_p λ_q ψ(z)`.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.RootIILimit.exists_isLimit_gowdy","s":"exists_isLimit_gowdy","f":"Vendor/Whole/Dec25/RootIILimit/Existence.lean","m":"Vendor.Whole.Dec25.RootIILimit.Existence","d":"**The next step named in `notes/Root.md`**: for the couplings of the quantised Gowdy wave map, with any renormalisation `Z > 0` of the coupling and insertions that do not grow with the number of points, `UniformTimes` gives the limit field.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.RootIILimit.not_adm_constTest","s":"not_adm_constTest","f":"Vendor/Whole/Dec25/RootIILimit/SplitStatement.lean","m":"Vendor.Whole.Dec25.RootIILimit.SplitStatement","d":"**A constant test function is not admissible for the odd fields.** So the pairing that `not_hasFields_scaled` uses, a constant against a scaled insertion, does not occur. This removes that argument and proves nothing about satisfiability.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.RootIILimit.renSplit_zLog","s":"renSplit_zLog","f":"Vendor/Whole/Dec25/RootIILimit/SplitStatement.lean","m":"Vendor.Whole.Dec25.RootIILimit.SplitStatement","d":"**`RenSplit` is not empty**: the logarithmic point.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.RootIILimit.split_Z_zero","s":"split_Z_zero","f":"Vendor/Whole/Dec25/RootIILimit/SplitGap.lean","m":"Vendor.Whole.Dec25.RootIILimit.SplitGap","d":"**G3. The renormalisation still runs to `0`** where the restricted limit fields exist. The window is not a hypothesis.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.RootIILimit.split_root_gap_bound","s":"split_root_gap_bound","f":"Vendor/Whole/Dec25/RootIILimit/SplitGap.lean","m":"Vendor.Whole.Dec25.RootIILimit.SplitGap","d":"**G5. What any proof of `GowdyExistenceSplit` must satisfy**, at every `ħ > 0`: the renormalisation runs to `0`, and at every time the gap of the evolution is bounded in the number of points. The hypothesis `H` is the last conjunct of `GowdyExistenceSplit`. A necessary condition: no choice that meets `H` is known. The first conclusion is also the field `window` of `RenSplit`; the proof does not use that field.","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.RootIILimit.static_no_classical","s":"static_no_classical","f":"Vendor/Whole/Dec25/RootIILimit/SplitHeat.lean","m":"Vendor.Whole.Dec25.RootIILimit.SplitHeat","d":"the moving homogeneous solution `1/4 + i e^τ`","ax":["Classical.choice","Quot.sound","propext"]},{"n":"RH.GravityLaw.RootIILimit.split_no_small_heat","s":"split_no_small_heat","f":"Vendor/Whole/Dec25/RootIILimit/SplitHeat.lean","m":"Vendor.Whole.Dec25.RootIILimit.SplitHeat","d":"**The last conjunct of `GowdyExistenceSplit` fails where the heat is at most `ℓ ħ n` with `ħ Z ℓ → 0`** (e.g. bounded heat), whatever the odd insertions.","ax":["Classical.choice","Quot.sound","propext"]}],"waves":[{"R":9.533695261353557,"a":[1.0,-1.0683335512235708,-0.45619735450611837,0.141336576669966,-0.29067255498507016,0.4873709397983198,-0.7449416121475869,0.917338944352041,-0.7918839737356245,0.31053524231201346,0.166163611173884,-0.06447795340260513],"lap":0.0,"hecke":[1.0164395367051604e-20,1.0164395367051604e-20],"wall":4.199779848585978e-21,"grid":[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[0.0,0.0363,0.0667,0.0909,0.1087,0.1205,0.1271,0.1292,0.1276,0.1232,0.1167,0.1088,0.1,0.0909,0.0817,0.0728,0.0643,0.0564,0.0491,0.0425,0.0366,0.0314,0.0267,0.0227,0.0192,0.0161,0.0135,0.0113,0.0094,0.0079,0.0065],[-0.0,0.0717,0.1321,0.18,0.2153,0.2389,0.2521,0.2562,0.2532,0.2444,0.2316,0.2159,0.1986,0.1804,0.1623,0.1446,0.1277,0.112,0.0975,0.0844,0.0727,0.0622,0.053,0.045,0.038,0.032,0.0269,0.0225,0.0187,0.0156,0.0129],[-0.0,0.1056,0.1948,0.2656,0.3181,0.3532,0.3727,0.3791,0.3746,0.3618,0.3429,0.3197,0.2941,0.2672,0.2403,0.2141,0.1891,0.1658,0.1444,0.125,0.1076,0.0921,0.0785,0.0666,0.0563,0.0474,0.0397,0.0332,0.0277,0.023,0.0191],[-0.0,0.1372,0.2535,0.3462,0.415,0.4611,0.487,0.4956,0.49,0.4735,0.4488,0.4186,0.385,0.3499,0.3147,0.2804,0.2477,0.2172,0.1891,0.1637,0.1408,0.1206,0.1027,0.0871,0.0736,0.062,0.052,0.0434,0.0362,0.0301,0.0249],[-0.0,0.1658,0.307,0.42,0.5042,0.561,0.5931,0.604,0.5975,0.5776,0.5477,0.5109,0.4701,0.4273,0.3843,0.3424,0.3025,0.2652,0.2309,0.1998,0.1719,0.1471,0.1253,0.1063,0.0898,0.0755,0.0633,0.0529,0.0441,0.0366,0.0304],[-0.0,0.1908,0.3542,0.4857,0.5842,0.6509,0.6889,0.7022,0.6953,0.6725,0.6379,0.5954,0.5479,0.4981,0.448,0.3991,0.3526,0.3091,0.2691,0.2328,0.2003,0.1714,0.146,0.1238,0.1045,0.0879,0.0737,0.0616,0.0513,0.0426,0.0353],[-0.0,0.2116,0.3942,0.542,0.6533,0.7292,0.7729,0.7888,0.7817,0.7566,0.7181,0.6705,0.6172,0.5612,0.5048,0.4497,0.3973,0.3483,0.3032,0.2622,0.2255,0.193,0.1643,0.1392,0.1175,0.0988,0.0828,0.0692,0.0576,0.0478,0.0396],[-0.0,0.2278,0.4261,0.5878,0.7104,0.7946,0.8436,0.8621,0.8552,0.8284,0.7868,0.735,0.6768,0.6156,0.5538,0.4934,0.4358,0.382,0.3325,0.2875,0.2472,0.2115,0.18,0.1525,0.1287,0.1081,0.0906,0.0756,0.0629,0.0522,0.0432],[-0.0,0.239,0.4492,0.6221,0.7542,0.8457,0.8997,0.9208,0.9146,0.8869,0.8429,0.7878,0.7258,0.6603,0.5941,0.5293,0.4675,0.4097,0.3566,0.3083,0.265,0.2266,0.1928,0.1633,0.1377,0.1157,0.0968,0.0808,0.0672,0.0557,0.0461],[-0.0,0.245,0.4632,0.6444,0.784,0.8817,0.9401,0.9639,0.9588,0.9307,0.8854,0.8281,0.7632,0.6945,0.625,0.5569,0.4919,0.431,0.375,0.3242,0.2786,0.2381,0.2025,0.1714,0.1445,0.1213,0.1015,0.0846,0.0703,0.0583,0.0482],[-0.0,0.2457,0.4677,0.6541,0.7992,0.9017,0.964,0.9905,0.9869,0.9592,0.9134,0.8549,0.7883,0.7176,0.6459,0.5756,0.5084,0.4454,0.3875,0.3348,0.2876,0.2457,0.2089,0.1767,0.1489,0.1249,0.1045,0.087,0.0723,0.0599,0.0494],[-0.0,0.2412,0.4627,0.6512,0.7994,0.9054,0.9709,1.0,0.9982,0.9717,0.9263,0.8677,0.8006,0.7291,0.6564,0.585,0.5167,0.4526,0.3936,0.34,0.292,0.2493,0.2118,0.1791,0.1508,0.1265,0.1057,0.088,0.073,0.0604,0.0499],[-0.0,0.2316,0.4485,0.6357,0.7848,0.8928,0.9607,0.9922,0.9925,0.9677,0.9237,0.8661,0.7997,0.7286,0.6562,0.5849,0.5165,0.4524,0.3933,0.3397,0.2915,0.2488,0.2113,0.1786,0.1503,0.1259,0.1051,0.0875,0.0725,0.06,0.0494],[-0.0,0.2173,0.4255,0.6082,0.7558,0.8641,0.9334,0.967,0.9697,0.9472,0.9055,0.8499,0.7853,0.7159,0.645,0.5749,0.5077,0.4447,0.3865,0.3336,0.2862,0.2442,0.2072,0.175,0.1471,0.1232,0.1028,0.0855,0.0708,0.0585,0.0482],[-0.0,0.1988,0.3945,0.5695,0.7129,0.8198,0.8896,0.9248,0.9299,0.9103,0.8716,0.8191,0.7576,0.691,0.6227,0.5552,0.4903,0.4294,0.3731,0.3219,0.2761,0.2354,0.1996,0.1684,0.1415,0.1184,0.0987,0.082,0.0679,0.056,0.0461],[-0.0,0.1769,0.3565,0.5206,0.6574,0.761,0.83,0.8663,0.8738,0.8574,0.8224,0.774,0.7165,0.654,0.5897,0.5258,0.4644,0.4066,0.3532,0.3046,0.2611,0.2225,0.1885,0.159,0.1335,0.1116,0.0929,0.0771,0.0637,0.0526,0.0432],[0.0,0.1522,0.3128,0.4631,0.5907,0.689,0.7559,0.7925,0.8021,0.7892,0.7585,0.7149,0.6626,0.6053,0.546,0.487,0.4301,0.3765,0.327,0.2819,0.2415,0.2056,0.1741,0.1467,0.1231,0.1028,0.0855,0.0709,0.0585,0.0482,0.0396],[-0.0,0.1259,0.2648,0.3986,0.5145,0.6055,0.6687,0.7046,0.716,0.7066,0.6808,0.6427,0.5965,0.5453,0.4922,0.4391,0.3879,0.3395,0.2947,0.254,0.2174,0.185,0.1566,0.1318,0.1104,0.0921,0.0766,0.0634,0.0523,0.043,0.0353],[-0.0,0.0989,0.2145,0.3293,0.431,0.5124,0.5703,0.6045,0.617,0.611,0.5902,0.5583,0.5188,0.4748,0.4288,0.3827,0.3381,0.2959,0.2568,0.2212,0.1892,0.1609,0.136,0.1144,0.0958,0.0798,0.0663,0.0548,0.0451,0.0371,0.0304],[-0.0,0.0726,0.1636,0.2574,0.3427,0.4124,0.463,0.4941,0.5068,0.5038,0.4881,0.4627,0.4307,0.3946,0.3566,0.3184,0.2813,0.2462,0.2136,0.1839,0.1572,0.1336,0.1128,0.0948,0.0793,0.066,0.0547,0.0452,0.0372,0.0305,0.0249],[-0.0,0.0482,0.1144,0.1857,0.2523,0.308,0.3494,0.3756,0.3876,0.3869,0.3761,0.3574,0.3333,0.3058,0.2766,0.2471,0.2183,0.191,0.1657,0.1426,0.1218,0.1034,0.0873,0.0733,0.0612,0.0509,0.0421,0.0347,0.0285,0.0234,0.0191],[-0.0,0.0271,0.0692,0.1169,0.1629,0.2022,0.2322,0.2519,0.2616,0.2624,0.256,0.244,0.228,0.2094,0.1896,0.1695,0.1498,0.131,0.1136,0.0977,0.0834,0.0708,0.0597,0.05,0.0417,0.0347,0.0287,0.0236,0.0194,0.0158,0.0129],[-0.0,0.0106,0.0303,0.054,0.0777,0.0984,0.1146,0.1256,0.1314,0.1326,0.1299,0.1242,0.1163,0.107,0.097,0.0868,0.0767,0.0671,0.0582,0.05,0.0427,0.0362,0.0305,0.0255,0.0212,0.0176,0.0145,0.012,0.0098,0.008,0.0065],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"NX":24,"NY":30,"YMAX":2.2},{"R":12.1730083246781,"a":[1.0,0.2892518714635213,-1.2018587610127605,-0.9163333548513041,0.03955270725128408,-0.3476398952131072,0.4481330896764003,-0.554302607225358,0.44445234305873116,0.011835215081600866,-0.7049736447978779,1.583653444052542],"lap":-6.505213034913027e-19,"hecke":[1.2220982045622625e-13,9.256935834729176e-13],"wall":2.625538800472971e-12,"grid":[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],[-0.0,-0.0351,-0.061,-0.0752,-0.0774,-0.069,-0.0522,-0.0295,-0.0036,0.0231,0.0487,0.0718,0.0915,0.1071,0.1186,0.1261,0.1299,0.1305,0.1283,0.124,0.118,0.1108,0.1028,0.0944,0.0858,0.0774,0.0693,0.0616,0.0544,0.0477,0.0417],[-0.0,-0.0697,-0.1212,-0.1495,-0.1542,-0.1377,-0.1043,-0.0594,-0.008,0.0451,0.096,0.1419,0.181,0.2121,0.235,0.25,0.2576,0.2587,0.2545,0.2459,0.234,0.2197,0.2038,0.1872,0.1702,0.1535,0.1374,0.1221,0.1078,0.0946,0.0826],[-0.0,-0.1034,-0.1798,-0.2222,-0.2295,-0.2054,-0.1562,-0.0898,-0.0138,0.0649,0.1405,0.2087,0.2667,0.313,0.3471,0.3694,0.3808,0.3826,0.3764,0.3637,0.3461,0.325,0.3016,0.2769,0.2518,0.2271,0.2032,0.1806,0.1594,0.1399,0.1221],[-0.0,-0.1355,-0.2361,-0.2923,-0.3026,-0.2716,-0.2078,-0.121,-0.0215,0.0816,0.1808,0.2704,0.3467,0.4077,0.4527,0.4821,0.4973,0.4999,0.492,0.4755,0.4526,0.425,0.3943,0.3621,0.3293,0.2969,0.2657,0.2361,0.2084,0.1828,0.1596],[-0.0,-0.1655,-0.2891,-0.3588,-0.3726,-0.3358,-0.2586,-0.153,-0.0316,0.0944,0.2159,0.3258,0.4195,0.4944,0.5499,0.5863,0.6052,0.6087,0.5993,0.5794,0.5515,0.5179,0.4806,0.4413,0.4013,0.3618,0.3237,0.2876,0.2538,0.2227,0.1943],[-0.0,-0.193,-0.3381,-0.4209,-0.4387,-0.3973,-0.3083,-0.1859,-0.0446,0.1026,0.2446,0.3734,0.4834,0.5715,0.6368,0.6799,0.7025,0.7071,0.6965,0.6736,0.6413,0.6023,0.559,0.5132,0.4667,0.4207,0.3764,0.3343,0.295,0.2587,0.2256],[-0.0,-0.2173,-0.3821,-0.4775,-0.4997,-0.4551,-0.3564,-0.2193,-0.0603,0.1057,0.2663,0.4123,0.5372,0.6375,0.712,0.7614,0.7876,0.7934,0.7819,0.7565,0.7205,0.6768,0.6281,0.5766,0.5243,0.4727,0.4227,0.3754,0.3311,0.2903,0.2532],[-0.0,-0.238,-0.4202,-0.5274,-0.5547,-0.5084,-0.402,-0.2529,-0.0789,0.1035,0.2804,0.4416,0.5798,0.6911,0.774,0.8293,0.859,0.8661,0.8542,0.8268,0.7877,0.74,0.6868,0.6305,0.5733,0.5167,0.462,0.4102,0.3617,0.3171,0.2764],[-0.0,-0.2544,-0.4515,-0.5696,-0.6025,-0.556,-0.4445,-0.286,-0.1,0.0959,0.2866,0.4607,0.6104,0.7313,0.8218,0.8825,0.9155,0.924,0.912,0.8832,0.8417,0.7909,0.7341,0.674,0.6127,0.5521,0.4936,0.4381,0.3862,0.3384,0.2948],[-0.0,-0.266,-0.475,-0.6029,-0.6417,-0.5969,-0.4826,-0.3179,-0.1229,0.0833,0.2848,0.4694,0.6286,0.7576,0.8545,0.9199,0.9559,0.9661,0.9543,0.9248,0.8817,0.8287,0.7692,0.7062,0.6419,0.5784,0.5169,0.4586,0.4041,0.3539,0.3082],[-0.0,-0.2724,-0.49,-0.6262,-0.6713,-0.6297,-0.5153,-0.3475,-0.1471,0.0661,0.2754,0.4678,0.6342,0.7695,0.8716,0.9409,0.9798,0.9916,0.9804,0.9508,0.9068,0.8525,0.7915,0.7266,0.6604,0.5949,0.5315,0.4714,0.4152,0.3635,0.3164],[-0.0,-0.2733,-0.4958,-0.6386,-0.69,-0.6532,-0.5413,-0.3736,-0.1714,0.0452,0.2589,0.456,0.6273,0.767,0.8729,0.9454,0.9866,1.0,0.9899,0.9607,0.9167,0.8621,0.8004,0.7348,0.6678,0.6014,0.5371,0.4762,0.4192,0.3668,0.3191],[-0.0,-0.2683,-0.4918,-0.6392,-0.6968,-0.666,-0.5592,-0.3951,-0.1947,0.0216,0.2361,0.4349,0.6083,0.7504,0.8586,0.9331,0.9762,0.9912,0.9824,0.9542,0.9111,0.8571,0.7959,0.7306,0.6639,0.5977,0.5337,0.4729,0.4162,0.3639,0.3164],[-0.0,-0.2576,-0.4777,-0.6273,-0.6907,-0.6672,-0.5679,-0.4105,-0.2156,-0.0035,0.2081,0.4053,0.578,0.7201,0.829,0.9046,0.949,0.9654,0.9582,0.9315,0.89,0.8375,0.7778,0.714,0.6487,0.5839,0.5211,0.4616,0.406,0.3548,0.3082],[-0.0,-0.2411,-0.4535,-0.6028,-0.6709,-0.6556,-0.5659,-0.4184,-0.2328,-0.0287,0.1763,0.3684,0.5375,0.6773,0.785,0.8604,0.9053,0.923,0.9174,0.8929,0.8536,0.8036,0.7465,0.6853,0.6225,0.5601,0.4997,0.4423,0.3888,0.3396,0.2948],[-0.0,-0.2193,-0.4197,-0.5655,-0.6373,-0.6304,-0.5522,-0.4175,-0.2446,-0.0524,0.1423,0.3257,0.4881,0.623,0.7276,0.8014,0.8461,0.8647,0.8609,0.8388,0.8025,0.7559,0.7023,0.6447,0.5855,0.5267,0.4696,0.4155,0.365,0.3186,0.2764],[-0.0,-0.1929,-0.3769,-0.5162,-0.5898,-0.5913,-0.5259,-0.4064,-0.2496,-0.0729,0.1076,0.2789,0.4314,0.5588,0.6582,0.729,0.7725,0.7915,0.7895,0.7702,0.7375,0.695,0.6458,0.5928,0.5383,0.4841,0.4315,0.3815,0.3349,0.2921,0.2532],[-0.0,-0.1629,-0.3264,-0.4557,-0.529,-0.5383,-0.4864,-0.3841,-0.2462,-0.0885,0.0742,0.2299,0.3693,0.4865,0.5785,0.6445,0.6858,0.7047,0.7043,0.6881,0.6595,0.6218,0.578,0.5306,0.4817,0.433,0.3858,0.3409,0.299,0.2606,0.2256],[-0.0,-0.1306,-0.2701,-0.3858,-0.4562,-0.4717,-0.4335,-0.3498,-0.2333,-0.0976,0.044,0.1805,0.3037,0.4079,0.4903,0.55,0.5879,0.6059,0.6069,0.5938,0.5697,0.5375,0.4997,0.4588,0.4164,0.3742,0.3332,0.2943,0.2579,0.2245,0.1943],[-0.0,-0.0976,-0.2104,-0.3089,-0.373,-0.3928,-0.3674,-0.303,-0.2096,-0.0987,0.0187,0.1329,0.2367,0.3252,0.3957,0.4472,0.4804,0.4969,0.4989,0.4889,0.4696,0.4433,0.4123,0.3785,0.3435,0.3086,0.2746,0.2424,0.2123,0.1846,0.1596],[-0.0,-0.0659,-0.15,-0.228,-0.2822,-0.3032,-0.2892,-0.2438,-0.1746,-0.0903,0.0001,0.0891,0.1707,0.2408,0.2969,0.3384,0.3656,0.3796,0.3821,0.3751,0.3607,0.3408,0.3171,0.2911,0.2642,0.2372,0.211,0.186,0.1628,0.1415,0.1221],[-0.0,-0.0375,-0.0923,-0.1466,-0.187,-0.2056,-0.2002,-0.1727,-0.1278,-0.0715,-0.01,0.0512,0.1078,0.1568,0.1965,0.226,0.2456,0.2561,0.2585,0.2544,0.2449,0.2316,0.2156,0.1979,0.1795,0.1611,0.1432,0.1262,0.1103,0.0958,0.0826],[-0.0,-0.0148,-0.041,-0.069,-0.0913,-0.1032,-0.1028,-0.0908,-0.0693,-0.0415,-0.0104,0.0209,0.0502,0.0758,0.0967,0.1124,0.1229,0.1288,0.1304,0.1286,0.124,0.1173,0.1093,0.1004,0.091,0.0817,0.0725,0.0639,0.0558,0.0484,0.0417],[0.0,0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,-0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0]],"NX":24,"NY":30,"YMAX":2.2}]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const code = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function hex(c) { c = c.replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); }
+function mix(a, b, t) { return a.map((x, i) => Math.round(x + (b[i] - x) * t)); }
+const rgb = (c, a) => a === undefined ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+let COL = {};
+function readColours() { COL = {lo: hex(css('--lo')), mid: hex(css('--mid')), hi: hex(css('--hi')), ink: hex(css('--ink')), muted: hex(css('--muted')), s1: hex(css('--s1')), s2: hex(css('--s2')), s3: hex(css('--s3')), line: hex(css('--line')), panel: hex(css('--panel'))}; }
+readColours(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColours);
+function div(v) { v = Math.max(-1, Math.min(1, v)); return v < 0 ? mix(COL.mid, COL.lo, -v) : mix(COL.mid, COL.hi, v); }
+
+/* ---------- a small 3D view: perspective, drag to turn, scroll to zoom ---------- */
+function View(cv, ratio, yaw, pitch, dist) {
+  const v = {yaw, pitch, dist, auto: 0};
+  function size() { const W = cv.clientWidth, H = Math.round(W * ratio), d = devicePixelRatio || 1; cv.width = W * d; cv.height = H * d; cv.style.height = H + 'px'; v.W = W; v.H = H; v.c = cv.getContext('2d'); v.c.setTransform(d, 0, 0, d, 0, 0); }
+  size(); addEventListener('resize', size);
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; v.yaw += (e.clientX - drag[0]) * 0.01; v.pitch = Math.max(-0.2, Math.min(1.45, v.pitch + (e.clientY - drag[1]) * 0.01)); drag = [e.clientX, e.clientY]; });
+  cv.addEventListener('pointerup', () => drag = null);
+  cv.addEventListener('wheel', e => { e.preventDefault(); v.dist = Math.max(1.6, Math.min(9, v.dist * (1 + e.deltaY * 0.001))); }, {passive: false});
+  v.p = ([x, y, z]) => {
+    const cy = Math.cos(v.yaw), sy = Math.sin(v.yaw); let X = cy * x + sy * z, Z = -sy * x + cy * z;
+    const cp = Math.cos(v.pitch), sp = Math.sin(v.pitch); const Y = cp * y - sp * Z; Z = sp * y + cp * Z;
+    const d = v.dist + Z, f = v.H * 0.95 / d; return [v.W / 2 + X * f, v.H / 2 - Y * f, d];
+  };
+  return v;
+}
+
+/* ---------- Root I: the waves on the table ---------- */
+const WV = D.waves, NX = WV[0].NX, NY = WV[0].NY, YM = WV[0].YMAX;
+const tx = x => (x - 0.25) * 3.2, tz = y => (y - 1.55) * 1.7;
+function ybase(x) { return Math.sqrt(1 - x * x); }
+function gridPt(i, j) { const x = i / (2 * NX), y = ybase(x) + (YM - ybase(x)) * j / NY; return [x, y]; }
+const v1 = View($('cv1'), 0.68, -0.55, 0.62, 3.4);
+let t1 = 0, run1 = true;
+const ball = {x: 0.21, y: 1.35, vx: 0.83, vy: 0.56, trail: []};
+(function () { const s = Math.hypot(ball.vx, ball.vy); ball.vx *= ball.y / s; ball.vy *= ball.y / s; })();
+function geoStep(b, h) {   // unit-speed geodesic of dx² + dy² over y², reflected at the three walls
+  const f = s => [s[2], s[3], 2 * s[2] * s[3] / s[1], (s[3] * s[3] - s[2] * s[2]) / s[1]];
+  let s = [b.x, b.y, b.vx, b.vy];
+  const k1 = f(s), k2 = f(s.map((v, i) => v + h / 2 * k1[i])), k3 = f(s.map((v, i) => v + h / 2 * k2[i])), k4 = f(s.map((v, i) => v + h * k3[i]));
+  s = s.map((v, i) => v + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+  let [x, y, vx, vy] = s;
+  if (x < 0) { x = -x; vx = -vx; }
+  if (x > 0.5) { x = 1 - x; vx = -vx; }
+  const r = Math.hypot(x, y); if (r < 1) { const nx = x / r, ny = y / r, d = vx * nx + vy * ny; vx -= 2 * d * nx; vy -= 2 * d * ny; x /= r * r; y /= r * r; }
+  const sp = Math.hypot(vx, vy); vx *= y / sp; vy *= y / sp;
+  Object.assign(b, {x, y, vx, vy});
+}
+function waveAt(w, x, y) {   // bilinear in the grid
+  if (y > YM) return 0; const i = Math.min(NX - 1e-9, x * 2 * NX), j = Math.min(NY - 1e-9, Math.max(0, (y - ybase(x)) / (YM - ybase(x)) * NY));
+  const i0 = Math.floor(i), j0 = Math.floor(j), a = i - i0, b = j - j0, g = WV[w].grid;
+  return (1 - a) * ((1 - b) * g[i0][j0] + b * g[i0][j0 + 1]) + a * ((1 - b) * g[i0 + 1][j0] + b * g[i0 + 1][j0 + 1]);
+}
+function height(mode, x, y, t) {
+  if (mode === 2) return 0.5 * (waveAt(0, x, y) * Math.cos(WV[0].R * t) + waveAt(1, x, y) * Math.cos(WV[1].R * t));
+  return waveAt(mode, x, y) * Math.cos(WV[mode].R * t);
+}
+function drawRoot1() {
+  const v = v1, c = v.c, mode = +$('w1mode').value; c.clearRect(0, 0, v.W, v.H);
+  const H = 1.0, quads = [];
+  const val = [];
+  for (let i = 0; i <= NX; i++) { val.push([]); for (let j = 0; j <= NY; j++) { const g0 = WV[0].grid[i][j], g1 = WV[1].grid[i][j];
+    val[i].push(mode === 2 ? 0.5 * (g0 * Math.cos(WV[0].R * t1) + g1 * Math.cos(WV[1].R * t1)) : (mode === 0 ? g0 : g1) * Math.cos(WV[mode].R * t1)); } }
+  const W3 = (i, j) => { const [x, y] = gridPt(i, j); return [tx(x), H * val[i][j], tz(y)]; };
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+    const P = [W3(i, j), W3(i + 1, j), W3(i + 1, j + 1), W3(i, j + 1)], S = P.map(v.p);
+    const e1 = P[1].map((a, k) => a - P[0][k]), e2 = P[3].map((a, k) => a - P[0][k]);
+    const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], nl = Math.hypot(...n) || 1;
+    const shade = 0.72 + 0.28 * Math.abs((n[0] * -0.3 + n[1] * 0.9 + n[2] * -0.3) / nl);
+    const vv = (val[i][j] + val[i + 1][j] + val[i + 1][j + 1] + val[i][j + 1]) / 4;
+    quads.push({S, d: (S[0][2] + S[1][2] + S[2][2] + S[3][2]) / 4, col: div(vv * 2.6).map(x => Math.round(x * shade))});
+  }
+  quads.sort((a, b) => b.d - a.d);
+  quads.forEach(q => { c.beginPath(); q.S.forEach((s, k) => k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1])); c.closePath(); c.fillStyle = rgb(q.col); c.fill(); c.strokeStyle = rgb(q.col); c.lineWidth = 0.6; c.stroke(); });
+  // the walls, at height 0
+  c.strokeStyle = rgb(COL.ink, 0.75); c.lineWidth = 1.5; c.beginPath();
+  const wall = [];
+  for (let k = 0; k <= 20; k++) { const a = Math.PI / 2 - (Math.PI / 6) * k / 20; wall.push([Math.cos(a), Math.sin(a)]); }
+  wall.push([0.5, YM]); wall.push([0, YM]); wall.push([0, 1]);
+  wall.forEach(([x, y], k) => { const s = v.p([tx(x), 0, tz(y)]); k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]); }); c.stroke();
+  c.fillStyle = rgb(COL.muted); c.font = '12px ' + css('--sans');
+  [[0, 1.7, 'x = 0'], [0.5, 1.4, 'x = ½'], [0.3, 0.94, '|z| = 1'], [0.25, YM, 'cusp ↑']].forEach(([x, y, s]) => { const p = v.p([tx(x), 0.02, tz(y)]); c.fillText(s, p[0] + 4, p[1] - 4); });
+  if ($('ball').checked) {
+    c.strokeStyle = rgb(COL.ink, 0.55); c.lineWidth = 1.5; c.beginPath(); let on = false;
+    ball.trail.forEach(([x, y, hgt]) => { if (y > YM) { on = false; return; } const s = v.p([tx(x), hgt + 0.015, tz(y)]); on ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]); on = true; }); c.stroke();
+    if (ball.y <= YM) { const s = v.p([tx(ball.x), H * height(mode, ball.x, ball.y, t1) + 0.02, tz(ball.y)]); c.beginPath(); c.arc(s[0], s[1], 5, 0, 7); c.fillStyle = rgb(COL.ink); c.fill(); c.strokeStyle = rgb(COL.panel); c.lineWidth = 2; c.stroke(); }
+  }
+  $('kv1').innerHTML = `<span>shown</span><b>${mode === 2 ? 'the two waves together' : 'wave ' + (mode + 1)}</b><span>frequencies R</span><b>${WV[0].R.toFixed(6)}, ${WV[1].R.toFixed(6)}</b>` +
+    `<span>eigenvalue ¼ + R²</span><b>${(0.25 + WV[0].R ** 2).toFixed(4)}, ${(0.25 + WV[1].R ** 2).toFixed(4)}</b><span>a(2), a(3) of the first</span><b>${WV[0].a[1].toFixed(6)}, ${WV[0].a[2].toFixed(6)}</b>` +
+    `<span>time log s</span><b>${t1.toFixed(3)}</b><span>checks (Laplacian, T₂, T₃, wall)</span><b>${WV.map(w => Math.max(Math.abs(w.lap), ...w.hecke, w.wall).toExponential(1)).join(', ')}</b>`;
+}
+
+/* ---------- Root II: the classical Gowdy lattice ---------- */
+const v2 = View($('cv2'), 0.68, -0.4, 0.5, 4.6);
+let GS = null, run2 = true;
+function gowdyInit(n) {
+  const th = Array.from({length: n}, (_, j) => 2 * Math.PI * j / n);
+  GS = {n, tau: 0, P: th.map(t => 0.1 + 0.55 * Math.cos(t) + 0.2 * Math.sin(2 * t)), Q: th.map(t => 0.35 * Math.sin(t) + 0.12 * Math.cos(3 * t)),
+        Pt: th.map(t => 0.55 + 0.25 * Math.cos(2 * t) - 0.15 * Math.sin(t)), Qt: th.map(t => 0.5 * Math.cos(t) + 0.2 * Math.sin(3 * t))};
+}
+function gowdyRHS(s, tau) {
+  const n = s.P.length, dth = 2 * Math.PI / n, e = Math.exp(-2 * tau), Ptt = new Array(n), Qtt = new Array(n);
+  for (let j = 0; j < n; j++) {
+    const a = (j + n - 1) % n, b = (j + 1) % n;
+    const Pth = (s.P[b] - s.P[a]) / (2 * dth), Qth = (s.Q[b] - s.Q[a]) / (2 * dth);
+    const Pthth = (s.P[b] - 2 * s.P[j] + s.P[a]) / (dth * dth), Qthth = (s.Q[b] - 2 * s.Q[j] + s.Q[a]) / (dth * dth);
+    const e2P = Math.exp(2 * s.P[j]);
+    Ptt[j] = e * Pthth + e2P * (s.Qt[j] * s.Qt[j] - e * Qth * Qth);
+    Qtt[j] = e * Qthth - 2 * (s.Pt[j] * s.Qt[j] - e * Pth * Qth);
+  }
+  return {P: s.Pt, Q: s.Qt, Pt: Ptt, Qt: Qtt};
+}
+function gowdyStep(h) {
+  const s = GS, add = (a, k, c) => ({P: a.P.map((v, i) => v + c * k.P[i]), Q: a.Q.map((v, i) => v + c * k.Q[i]), Pt: a.Pt.map((v, i) => v + c * k.Pt[i]), Qt: a.Qt.map((v, i) => v + c * k.Qt[i])});
+  const k1 = gowdyRHS(s, s.tau), k2 = gowdyRHS(add(s, k1, h / 2), s.tau + h / 2), k3 = gowdyRHS(add(s, k2, h / 2), s.tau + h / 2), k4 = gowdyRHS(add(s, k3, h), s.tau + h);
+  ['P', 'Q', 'Pt', 'Qt'].forEach(f => { s[f] = s[f].map((v, i) => v + h / 6 * (k1[f][i] + 2 * k2[f][i] + 2 * k3[f][i] + k4[f][i])); });
+  s.tau += h;
+  if (!s.P.every(Number.isFinite) || !s.Q.every(Number.isFinite) || s.tau > 9) gowdyInit(s.n);
+}
+function reduce(x, y) {   // into the table 0 ≤ x ≤ ½, x² + y² ≥ 1, by PGL₂(ℤ)
+  for (let k = 0; k < 200; k++) { x -= Math.round(x); if (x < 0) x = -x; const r = x * x + y * y; if (r >= 1 - 1e-12) break; x /= r; y /= r; }
+  return [x, y];
+}
+const LV0 = Math.log(Math.sqrt(3) / 2), LV1 = Math.log(8);
+function cardPt(j, n, x, y, R0) {   // a point of the table on the card of point j
+  const phi = 2 * Math.PI * j / n, c = Math.cos(phi), s = Math.sin(phi), u = (x - 0.25) * 0.5, w = Math.min(1, (Math.log(y) - LV0) / (LV1 - LV0));
+  return [R0 * c - u * s, -0.35 + w * 0.95, R0 * s + u * c];
+}
+function zLog(hb, n) { return 1 / (1 + hb * Math.log(n + 1)); }
+function drawRoot2() {
+  const v = v2, c = v.c, n = GS.n, hb = +$('hb').value, Z = zLog(hb, n), sc = Math.sqrt(hb * Z); c.clearRect(0, 0, v.W, v.H);
+  const R0 = 1.55, items = [];
+  const pts = GS.P.map((P, j) => reduce(GS.Q[j], Math.exp(-P)));
+  const outline = [];
+  for (let k = 0; k <= 10; k++) { const a = Math.PI / 2 - (Math.PI / 6) * k / 10; outline.push([Math.cos(a), Math.sin(a)]); }
+  outline.push([0.5, 8]); outline.push([0, 8]); outline.push([0, 1]);
+  for (let j = 0; j < n; j++) {
+    const S = outline.map(([x, y]) => v.p(cardPt(j, n, x, y, R0)));
+    items.push({d: S.reduce((a, s) => a + s[2], 0) / S.length + 0.01, draw: () => { c.beginPath(); S.forEach((s, k) => k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1])); c.closePath(); c.fillStyle = rgb(COL.panel, 0.55); c.fill(); c.strokeStyle = rgb(COL.line); c.lineWidth = 1; c.stroke(); }});
+    const p = v.p(cardPt(j, n, pts[j][0], Math.min(pts[j][1], 8), R0)), f = v.H * 0.95 / p[2];
+    items.push({d: p[2] - 0.01, draw: () => { c.beginPath(); c.arc(p[0], p[1], Math.max(2, sc * 0.95 / (LV1 - LV0) * f), 0, 7); c.fillStyle = rgb(COL.s1, 0.13); c.fill();
+      c.beginPath(); c.arc(p[0], p[1], 4, 0, 7); c.fillStyle = rgb(COL.s1); c.fill(); c.strokeStyle = rgb(COL.panel); c.lineWidth = 1.5; c.stroke(); }});
+  }
+  const alpha = Math.exp(-GS.tau);
+  for (let j = 0; j < n; j++) { const a = v.p(cardPt(j, n, pts[j][0], Math.min(pts[j][1], 8), R0)), b = v.p(cardPt((j + 1) % n, n, pts[(j + 1) % n][0], Math.min(pts[(j + 1) % n][1], 8), R0));
+    items.push({d: (a[2] + b[2]) / 2, draw: () => { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.strokeStyle = rgb(COL.ink, 0.85 * alpha); c.lineWidth = 1.5; c.stroke(); }}); }
+  if ($('showsplit').checked) {
+    const Pm = GS.P.reduce((a, b) => a + b, 0) / n, Qm = GS.Q.reduce((a, b) => a + b, 0) / n, zm = reduce(Qm, Math.exp(-Pm));
+    const cen = (x, y) => [(x - 0.25) * 1.1, -0.2 + Math.min(1, (Math.log(y) - LV0) / (LV1 - LV0)) * 1.2, 0];
+    const S = outline.map(([x, y]) => v.p(cen(x, y))), q = v.p(cen(zm[0], Math.min(zm[1], 8)));
+    items.push({d: S.reduce((a, s) => a + s[2], 0) / S.length, draw: () => { c.beginPath(); S.forEach((s, k) => k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1])); c.closePath(); c.fillStyle = rgb(COL.panel, 0.7); c.fill(); c.strokeStyle = rgb(COL.s2); c.lineWidth = 1.5; c.stroke();
+      c.beginPath(); c.arc(q[0], q[1], 7, 0, 7); c.fillStyle = rgb(COL.s2); c.fill(); c.strokeStyle = rgb(COL.panel); c.lineWidth = 2; c.stroke(); }});
+    const rib = GS.P.map((P, j) => { const phi = 2 * Math.PI * j / n, h = Math.max(-0.6, Math.min(0.6, 0.06 * (P - Pm) / sc)); return v.p([0.95 * Math.cos(phi), -0.55 + h, 0.95 * Math.sin(phi)]); });
+    const base = GS.P.map((_, j) => { const phi = 2 * Math.PI * j / n; return v.p([0.95 * Math.cos(phi), -0.55, 0.95 * Math.sin(phi)]); });
+    for (let j = 0; j < n; j++) { const k = (j + 1) % n; items.push({d: (rib[j][2] + rib[k][2]) / 2, draw: () => { c.beginPath(); c.moveTo(base[j][0], base[j][1]); c.lineTo(rib[j][0], rib[j][1]); c.lineTo(rib[k][0], rib[k][1]); c.lineTo(base[k][0], base[k][1]); c.closePath(); c.fillStyle = rgb(COL.s3, 0.35); c.fill();
+      c.beginPath(); c.moveTo(rib[j][0], rib[j][1]); c.lineTo(rib[k][0], rib[k][1]); c.strokeStyle = rgb(COL.s3); c.lineWidth = 2; c.stroke(); }}); }
+  }
+  items.sort((a, b) => b.d - a.d); items.forEach(it => it.draw());
+  $('nnout').textContent = n; $('hbout').textContent = hb.toFixed(2);
+  $('kv2').innerHTML = `<span>time τ</span><b>${GS.tau.toFixed(2)}</b><span>coupling of neighbours e^{−2τ}</span><b>${Math.exp(-2 * GS.tau).toExponential(2)}</b>` +
+    `<span>on the quantum lattice, e^{−2τ}/ħ²</span><b>${(Math.exp(-2 * GS.tau) / hb / hb).toExponential(2)}</b><span>Z = zLog(ħ, n)</span><b>${Z.toFixed(4)}</b>` +
+    `<span>fluctuation √(ħZ)</span><b>${sc.toFixed(4)}</b><span>heat the average needs, 1/(ħZ)</span><b>${(1 / (hb * Z)).toFixed(3)}</b>`;
+}
+function drawSplit() {
+  const sv = $('splitsvg'), n = GS.n, NS = 'http://www.w3.org/2000/svg'; sv.innerHTML = '';
+  const X0 = 40, X1 = 620, Ym = 130, mean = GS.P.reduce((a, b) => a + b, 0) / n, span = Math.max(1e-9, ...GS.P.map(p => Math.abs(p - mean))), Y = p => Ym - 90 * (p - mean) / span, X = j => X0 + (X1 - X0) * j / n;
+  const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); sv.appendChild(e); return e; };
+  let d = `M${X(0)} ${Ym}`; for (let j = 0; j <= n; j++) d += `L${X(j)} ${Y(GS.P[j % n])}`; d += `L${X(n)} ${Ym}Z`;
+  mk('path', {d, fill: 'var(--s3)', 'fill-opacity': 0.3});
+  mk('line', {x1: X0, x2: X1, y1: Ym, y2: Ym, stroke: 'var(--s2)', 'stroke-width': 2.5});
+  let l = ''; for (let j = 0; j <= n; j++) l += (j ? 'L' : 'M') + X(j) + ' ' + Y(GS.P[j % n]); mk('path', {d: l, stroke: 'var(--s1)', 'stroke-width': 2, fill: 'none'});
+  let tf = ''; for (let k = 0; k <= 200; k++) tf += (k ? 'L' : 'M') + (X0 + (X1 - X0) * k / 200) + ' ' + (Ym + 100 - 18 * Math.sin(2 * Math.PI * k / 200 * 2)); mk('path', {d: tf, stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4', fill: 'none'});
+  const t1 = mk('text', {x: X0, y: 16, fill: 'var(--muted)', 'font-size': 12}); t1.textContent = `P round the circle at τ = ${GS.tau.toFixed(2)}: average ${mean.toFixed(3)}, largest departure ${span.toFixed(3)}`;
+  const t2 = mk('text', {x: X1, y: 252, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'end'}); t2.textContent = 'θ round the circle →';
+}
+function drawHeat() {
+  const sv = $('heatsvg'), NS = 'http://www.w3.org/2000/svg', hb = +$('hb').value; sv.innerHTML = '';
+  const X0 = 50, X1 = 500, Y0 = 180, Y1 = 14, LN = Math.log(1e6), f = n => 1 / hb + Math.log(n + 1), top = f(1e6) * 1.1, X = n => X0 + (X1 - X0) * Math.log(n) / LN, Y = h => Y0 - (Y0 - Y1) * h / top;
+  const mk = (t, a, s) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (s) e.textContent = s; sv.appendChild(e); return e; };
+  [1, 10, 100, 1e3, 1e4, 1e5, 1e6].forEach(n => { mk('line', {x1: X(n), x2: X(n), y1: Y1, y2: Y0, stroke: 'var(--grid)'}); mk('text', {x: X(n), y: Y0 + 16, fill: 'var(--muted)', 'font-size': 11, 'text-anchor': 'middle'}, n >= 1e3 ? (n / 1e3) + 'K' : n); });
+  [0, top / 2, top].forEach(h => mk('text', {x: X0 - 6, y: Y(h) + 4, fill: 'var(--muted)', 'font-size': 11, 'text-anchor': 'end'}, h.toFixed(1)));
+  let d = ''; for (let k = 0; k <= 120; k++) { const n = Math.exp(LN * k / 120); d += (k ? 'L' : 'M') + X(n) + ' ' + Y(f(n)); } mk('path', {d, stroke: 'var(--s2)', 'stroke-width': 2, fill: 'none'});
+  const n0 = GS.n; mk('circle', {cx: X(n0), cy: Y(f(n0)), r: 5, fill: 'var(--s2)', stroke: 'var(--panel)', 'stroke-width': 2});
+  mk('text', {x: X1, y: Y(f(1e6)) - 8, fill: 'var(--ink)', 'font-size': 12, 'text-anchor': 'end'}, '1/(ħZ), the heat the average needs');
+  mk('text', {x: (X0 + X1) / 2, y: Y0 + 34, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'middle'}, 'number of points n');
+}
+
+/* ---------- statements ---------- */
+(function () {
+  const STD = ['propext', 'Classical.choice', 'Quot.sound'];
+  const rows = ['<tr><th>statement</th><th>what it says</th><th>status</th></tr>'];
+  D.thms.forEach(t => rows.push(`<tr><td><code>${esc(t.n)}</code></td><td>${code(t.d)}</td><td>${t.ax && t.ax.every(a => STD.includes(a)) ? '<span class="ok">✓ standard axioms</span>' : '<span class="bad">' + esc((t.ax || ['no axiom line']).join(', ')) + '</span>'}</td></tr>`));
+  $('sttab').innerHTML = rows.join(''); $('stnote').textContent = `${D.thms.length} theorems named on this page, each read from #print axioms.`;
+})();
+
+/* ---------- the loop ---------- */
+gowdyInit(+$('nn').value);
+$('nn').addEventListener('input', () => gowdyInit(+$('nn').value));
+$('restart').onclick = () => gowdyInit(+$('nn').value);
+$('pause1').onclick = () => { run1 = !run1; $('pause1').textContent = run1 ? 'pause' : 'play'; };
+$('pause2').onclick = () => { run2 = !run2; $('pause2').textContent = run2 ? 'pause' : 'play'; };
+let last = performance.now(), frame = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; frame++;
+  if (run1) { t1 += dt * 0.12 * +$('sp1').value; for (let k = 0; k < 4; k++) geoStep(ball, dt * 0.25 * +$('sp1').value + 1e-4); ball.trail.push([ball.x, ball.y, 1.0 * height(+$('w1mode').value, ball.x, ball.y, t1)]); if (ball.trail.length > 600) ball.trail.shift(); }
+  if (run2) for (let k = 0; k < 4; k++) gowdyStep(0.005);
+  drawRoot1(); drawRoot2(); if (frame % 3 === 0) { drawSplit(); drawHeat(); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

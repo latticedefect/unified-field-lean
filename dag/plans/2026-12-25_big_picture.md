@@ -3081,3 +3081,33 @@ Read 2026-12-25 evening, statements and docstrings, every theorem named here pri
    `abs_discr_add_trace_sq_le` that sets the power 201. The assembly, `NFProbesOnePlace 201`, is open.
 
 The picture page for this section is `dag/viewer/dec25.html` (`scripts/dec25view.py`).
+
+### 10.53 Later the same evening: abc over every number field, the one doubling against the gap, Root II split
+
+Read 2026-12-25 night, statements and docstrings; every theorem named here printed on the three standard axioms. Commits
+`b1dd433b1`, `7fc11b72a`, `2528cd803`, `1f66e2ed5`. The README has them.
+
+1. *abc over every number field is a theorem* (`Ports/AlpogeP05`, all 2,254 modules; `RH.AlpogeP05Bridge.uniformImpl`,
+   `logMaxCondition_2`). Alpöge's proof, the tree's own `UniformImpl` by `Iff.rfl`. The integral-point bounds lose their last
+   hypothesis (`RH.FourRows.integralPoints_le_of_abc`, `RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd`). So the two bodies
+   of proof now each close abc at `ℚ`, and Alpöge's closes it at every degree; OpenAI's construction is the second route, at
+   `θ = 201` on imaginary quadratic fields, its assembly (`OnePlaceProbes`) not yet compiling.
+2. *The one doubling is the gap* (`FixedBox/ClauseGaps`, `OneStepRange`, `TwoDDoubling`, `BestRate`, `MassLaw`; `WeakCoupling/PathRate`,
+   `TwoPoint`, `FirstOrder`, `RateSlope`, `MoveJoin`). At one coupling the doubling with some factor at every step is exactly the gaps of
+   Wilson's theory and of every blocked theory on the way (`clauses_iff_gaps`, `one_coupling_iff_gaps`); the content of `OneStepAbove`
+   is one constant for all couplings. As masses: `moveRateAbove_iff_masses`, `ownLaw_iff` (a lower bound `c 2^{−K}` on Wilson's mass).
+   In two dimensions every doubling is exact (`doubling2D_iff`): a link on two plaquettes makes the integral a convolution; in four
+   it lies on six. First order at the uniform end vanishes for the vacuum (`sum_moveE_one`), and with convexity does not suffice
+   (`first_order_and_convexity_do_not_suffice`). This sharpens 10.52.2: the coarse theory confines from every coupling, and what is
+   asked of the way back is the gap itself, uniformly in the coupling.
+3. *Root II, the average apart* (`RootIILimit/Split*`). `RootIISplit` is a named statement: even fields of bounded slope against any
+   test function, odd fields steeper against mean-zero test functions only (`not_adm_constTest`). It still forces `Z → 0` and a
+   bounded gap (`split_Z_zero`, `split_root_gap_bound`), and it puts the difficulty on one number: the even fields move only if the
+   heat of the made states grows at least like `1/(ħZ)` (`split_no_small_heat`). Both targets, as in 10.49, wait on how the
+   coupling runs; on the gravity side the open quantity is now the heat on the lattice.
+4. *The congruent-number curves' Frobenius is a Gaussian integer* (`GaussianFrobenius/`): `a = 2 Re π`, `N π = q`, `π ∈ ℤ²`, the first
+   rung of the code tower (`exists_gaussian_frobenius`, `frobenius_in_rung_one`); `8 ∣ #E` pins the leg and the sign
+   (`eight_dvd_card`, `frobenius_pinned`); a prime is a sum of two squares in one way (`two_sq_unique`). Hub 1 (the Hecke quadratic)
+   on a CM curve is a vector of the lattice `ℤ²`: the Euler factor splits over `ℤ[i]`.
+
+The pictures for this section: `dag/viewer/dec25.html` and, for Root I and Root II, `dag/viewer/roots.html` (`scripts/rootsview.py`).

@@ -1,0 +1,454 @@
+#!/usr/bin/env python3
+"""scripts/rootsview.py — write dag/viewer/roots.html: Root I and Root II in 3D, and the split of Root II, animated.
+
+Root I (`RH.GravityLaw.Root.RootI`, a theorem of 45 clauses): one point of space near the singularity is a billiard on the modular
+table, and its quantum states are the odd Hecke waves, zero on the three walls, evolving unitarily. Drawn: the first two odd waves of
+the table as surfaces, computed on every run by the collocation of `compute/sage/gravity_law/WaveBasis/verify/num.py` (same
+conventions, `sage -python`, mpmath), checked there against the Laplacian, the Hecke operators at 2 and 3 and the walls, and the
+generator stops if a residual is large; their superposition evolves with each wave at its frequency `R`; a classical ball moves on
+the geodesics of the table and reflects at the walls.
+
+Root II (`RH.GravityLaw.Root.RootII`, a statement, not proved): all the points of a circle at once, the Gowdy space-times. Drawn: a
+ring of `n` tables, one per lattice point, whose points follow the classical Gowdy wave-map equations into the half-plane
+(`isWaveMap_halfPlane_iff`, `z = Q + i e^{−P}`) with the coupling `e^{−2τ}` of neighbours, computed in the browser; the points are
+shown in the table, reduced by `PGL₂(ℤ)`. The split (`RootIISplit`): the circle's average on a central table (the even fields) and the
+mean-zero part round the circle as a ribbon (the odd fields), scaled by `1/√(ħZ)` with `Z = zLog`. These are pictures of the objects
+the statements are about, computed from the definitions; the quantum field of Root II is not known to exist.
+
+Statuses: `#print axioms` on the theorems named on the page, `--axioms` rewrites dag/viewer/roots.axioms.out. No library, no network.
+Run from the repo root with /usr/bin/python3."""
+import html, json, os, re, subprocess, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+P = lambda *a: os.path.join(ROOT, *a)
+sys.path.insert(0, P('scripts'))
+import dec25view, viewer_nav   # the theorem parser and the axiom runner; the list of pages
+
+OUT = P('dag', 'viewer', 'roots.html')
+AXF = P('dag', 'viewer', 'roots.axioms.out')
+G = 'Vendor/Whole/Dec24/GravityLaw/'
+FILES = [G + f + '.lean' for f in ['Root/Path', 'Root/OpenInputs', 'BianchiNine', 'WaveBasis', 'Root/Complete', 'ManyPoints',
+                                    'Root/Lattice', 'Root/LatticeFlow', 'Gowdy/WaveMap', 'Gowdy', 'Gowdy/Ricci', 'HoleLimit']] + \
+    ['Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean'] + \
+    ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat']]
+CITED = ['RootI', 'rootI_conditional', 'table_of_bianchiNine', 'exists_hecke_wave', 'exists_waveBasis', 'evolution_complete',
+         'many_points', 'gowdy_eps', 'gowdy_decouples', 'flow_decouples', 'isWaveMap_halfPlane_iff', 'points_decouple',
+         'gowdy_isVacuum_iff', 'tilt_isVacuum', 'exists_isLimit_gowdy', 'not_adm_constTest', 'renSplit_zLog', 'split_Z_zero',
+         'split_root_gap_bound', 'split_no_small_heat', 'static_no_classical']
+STD = {'propext', 'Classical.choice', 'Quot.sound'}
+
+WAVES = r'''
+from mpmath import mp, mpf, mpc, besselk, sin, pi, sqrt, matrix, lu_solve, diff
+import json
+mp.dps = 20
+def wave(R, M=12, Q=30, Y=mpf('.6')):
+    R = mpf(R)
+    W = lambda n, x, y: sqrt(y) * besselk(mpc(0, R), 2*pi*n*y).real * sin(2*pi*n*x)
+    def pull(x, y):
+        while True:
+            x = x - mp.nint(x); r = x*x + y*y
+            if r >= 1 - mpf(10)**-20: return x, y
+            x, y = -x/r, y/r
+    A = matrix(M, M)
+    pts = [(mpf(2*j-1)/(4*Q),) + pull(mpf(2*j-1)/(4*Q), Y) for j in range(1, Q+1)]
+    for n in range(1, M+1):
+        for l in range(1, M+1):
+            s = sum(W(l, x2, y2) * sin(2*pi*n*x) for x, x2, y2 in pts) * 2 / Q
+            A[n-1, l-1] = (sqrt(Y) * besselk(mpc(0, R), 2*pi*n*Y).real if n == l else 0) - s
+    B = matrix(M-1, M-1); c = matrix(M-1, 1)
+    for i in range(1, M):
+        c[i-1] = -A[i, 0]
+        for j in range(1, M): B[i-1, j-1] = A[i, j]
+    a = [mpf(1)] + list(lu_solve(B, c))
+    psi = lambda x, y: sum(a[n-1] * W(n, x, y) for n in range(1, M+1))
+    x0, y0 = mpf('.23'), mpf('1.2')
+    L = -y0**2 * (diff(lambda x: psi(x, y0), x0, 2) + diff(lambda y: psi(x0, y), y0, 2))
+    lap = L / psi(x0, y0) - (mpf(1)/4 + R*R)
+    f = lambda x, y: psi(*pull(x, y))
+    hecke = [abs((f(p*x0, p*y0) + sum(f((x0+j)/p, y0/p) for j in range(p))) / psi(x0, y0) - sqrt(p) * a[p-1]) for p in (2, 3)]
+    wall = abs(psi(mpf('.3'), sqrt(1 - mpf('.09'))) / psi(x0, y0))
+    NX, NY, YMAX = 24, 30, 2.2
+    grid = []
+    for i in range(NX + 1):
+        x = mpf(i) / (2 * NX); yb = sqrt(1 - x*x); row = []
+        for j in range(NY + 1):
+            row.append(float(psi(x, yb + (mpf(YMAX) - yb) * j / NY)))
+        grid.append(row)
+    return {'R': float(R), 'a': [float(v) for v in a], 'lap': float(lap), 'hecke': [float(h) for h in hecke], 'wall': float(wall),
+            'grid': grid, 'NX': NX, 'NY': NY, 'YMAX': YMAX}
+print('WAVEJSON' + json.dumps([wave('9.53369526135355755434'), wave('12.1730083246781')]))
+'''
+
+
+def waves():
+    r = subprocess.run(['/usr/local/bin/sage', '-python', '-c', WAVES], capture_output=True, text=True, timeout=900)
+    m = re.search(r'WAVEJSON(.*)', r.stdout)
+    if not m:
+        sys.exit('roots: Sage gave no waves:\n' + r.stderr[-2000:])
+    ws = json.loads(m.group(1))
+    for w in ws:
+        scale = max(abs(v) for row in w['grid'] for v in row)
+        if abs(w['lap']) > 1e-6 or max(w['hecke']) > 1e-6 or w['wall'] > 1e-6:
+            sys.exit(f"roots: the wave at R = {w['R']} fails its checks: Laplacian {w['lap']}, Hecke {w['hecke']}, wall {w['wall']}")
+        w['grid'] = [[round(v / scale, 4) for v in row] for row in w['grid']]
+    return ws
+
+
+def main():
+    thms = [t for t in dec25view.theorems(FILES) if t['s'] in CITED]
+    if '--axioms' in sys.argv:
+        dec25view.run_axioms(thms, FILES, AXF)
+    ax = dec25view.read_axioms(AXF)
+    for t in thms:
+        t['ax'] = ax.get(t['n'])
+    for c in CITED:
+        if not any(t['s'] == c and t['ax'] is not None and set(t['ax']) <= STD for t in thms):
+            sys.exit(f'roots: {c} is not found with the standard axioms in {os.path.relpath(AXF, ROOT)}; run with --axioms')
+    dec25view.need('Vendor/Whole/Dec25/RootIILimit/WindowCore.lean', 'def zLog (ħ : ℝ) (n : ℕ) : ℝ := 1 / (1 + ħ * Real.log ((n : ℝ) + 1))')
+    dec25view.need(G + 'Root/Lattice.lean', 'eps (gCl ħ) n τ = Real.exp (-2 * τ) / ħ ^ 2', 'def cCl (_ : ℝ) (_ : ℕ) (τ : ℝ) : ℝ := Real.exp (-τ)')
+    dec25view.need(G + 'Gowdy/WaveMap.lean', '`(Q, e^(−P))` is a wave map into `(dx² + dy²)/y²`', '−e^(−2τ) dτ² + dθ² + e^(−2τ) dχ²')
+    dec25view.need('Vendor/Whole/Dec25/RootIILimit/SplitStatement.lean', 'def RootIISplit : Prop := ∀ T : WaveSystem ℕ, CircleExistence T ∧ GowdyExistenceSplit T')
+    dec25view.need(G + 'Root/Theory.lean', 'def RootII : Prop := ∀ T : WaveSystem ℕ, CircleExistence T ∧ GowdyExistence T')
+    ws = waves()
+    data = {'thms': thms, 'waves': ws}
+    css = dec25view.src('scripts/towerview.py')
+    css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
+    blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+    page = HTML.replace('__CSS__', css).replace('__NAV__', viewer_nav.nav_for('roots.html')).replace('__DATA__', blob)
+    with open(OUT, 'w', encoding='utf-8') as h:
+        h.write(page)
+    print(f"roots: {len(thms)} theorems named, all on the standard axioms; waves at R = {', '.join(str(round(w['R'], 6)) for w in ws)}, "
+          f"a(2) = {', '.join(str(round(w['a'][1], 6)) for w in ws)}; wrote dag/viewer/roots.html ({os.path.getsize(OUT) // 1024} KB)")
+    viewer_nav.main()
+
+
+HTML = r"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Root I and Root II, in 3D</title>
+__CSS__
+<style>
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894}
+@media (prefers-color-scheme: dark){:root:where(:not([data-theme="light"])){--s1:#338ced;--s2:#e76624;--s3:#00a888}}
+:root[data-theme="dark"]{--s1:#338ced;--s2:#e76624;--s3:#00a888}
+canvas.v3{width:100%;display:block;cursor:grab;border-radius:8px;background:var(--soft)} canvas.v3:active{cursor:grabbing}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin:8px 0;font-size:13px}
+input[type=range]{width:150px}
+code{font-family:var(--mono);font-size:12.5px}
+.ok{color:#2f7d4f} .bad{color:var(--hi)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;border:1px solid var(--line);margin-left:6px;vertical-align:2px}
+.tag.thm{border-color:#2f7d4f;color:#2f7d4f} .tag.open{border-color:var(--hi);color:var(--hi)}
+.st td,.st th{text-align:left;vertical-align:top} .st td:last-child{white-space:nowrap}
+h3{font-size:15px;margin:0 0 6px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Root I and Root II, in 3D</h1>
+  <nav class="sec"><a href="#what">What is drawn</a><a href="#root1">Root I</a><a href="#root2">Root II</a><a href="#split">The split</a><a href="#statements">Statements</a></nav>
+  <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
+</header>
+<main>
+<section id="what"><h2>What is drawn</h2>
+<div class="card">
+<p style="margin-top:0"><b>Root I</b><span class="tag thm">a theorem</span> is one point of space near the singularity. The universe there moves as a
+billiard on the modular table <span class="mono">PGL₂(ℤ)\ℍ</span>, the region <span class="mono">0 ≤ x ≤ ½, x² + y² ≥ 1</span>, and its quantum states are the odd
+Hecke waves, zero on the three walls, each evolving at its own frequency (<code>RH.GravityLaw.Root.RootI</code>, 45 clauses).
+<b>Root II</b><span class="tag open">a statement, open</span> is all the points of a circle at once, the Gowdy space-times: a field that puts a copy of the table
+at every point of the circle, with neighbouring points coupled by <span class="mono">e^{−2τ}</span>, which tends to 0 toward the singularity, where the points
+decouple into independent billiards (<code>RH.GravityLaw.Root.RootII</code>). <b>The split</b><span class="tag open">a statement, open</span> is how Root II has to be
+written: the average of the field round the circle apart from the waves round it (<code>RootIISplit</code>).</p>
+<p class="note" style="margin-bottom:0">These are pictures of the objects the statements are about, computed from the definitions, not theorems. The waves are
+the real first two odd Hecke waves of the table, computed by the tree's own collocation and checked against the Laplacian, two Hecke operators and the walls.
+The ring follows the classical Gowdy equations, the wave map into the half-plane that the tree states, which is Root II's classical limit. The quantum field
+of Root II is not known to exist; its fluctuation size and the split are drawn to scale from the definitions of <span class="mono">Z</span> and of the
+admissible test functions, not from a solution. Drag to turn a picture; scroll to zoom.</p>
+</div></section>
+
+<section id="root1"><h2>Root I: one point of space</h2>
+<div class="row">
+<div class="card grow" style="min-width:460px"><canvas id="cv1" class="v3"></canvas>
+<div class="ctl"><label>show <select id="w1mode"><option value="2">the two waves together, evolving</option><option value="0">the first odd wave, R = 9.5337</option><option value="1">the second odd wave, R = 12.1730</option></select></label>
+<label><input type="checkbox" id="ball" checked> the classical billiard</label><label>speed <input id="sp1" type="range" min="0" max="2" step="0.05" value="0.6"></label>
+<button id="pause1">pause</button></div>
+<div class="legend"><span><i class="sw" style="background:var(--lo)"></i>wave below 0</span><span><i class="sw" style="background:var(--mid);border:1px solid var(--line)"></i>0</span><span><i class="sw" style="background:var(--hi)"></i>above 0</span><span><i class="sw" style="background:var(--ink);border-radius:6px"></i>the ball and its path</span></div></div>
+<div class="card grow"><div class="kv" id="kv1"></div>
+<p class="note">The table's three walls are where the wave is zero: <span class="mono">x = 0</span>, <span class="mono">x = ½</span> and the arc
+<span class="mono">|z| = 1</span>; the cusp runs off to the back, cut at <span class="mono">y = 2.2</span>. Each wave is
+<span class="mono">Σ a(n) √y K_{iR}(2πny) sin 2πnx</span> with Hecke's coefficients, <span class="mono">a(2) = −1.0683…</span> for the first. In the time
+<span class="mono">log s</span> each wave turns at its frequency <span class="mono">R</span> (<code>evolution_complete</code>: the generator's square is the Laplacian
+less ¼), so two waves together change shape: that is the quantum evolution of one point. The ball is the classical motion, a geodesic of the half-plane
+reflected at the walls (<code>table_of_bianchiNine</code>, <code>approach</code>); it leaves through the cusp, above the
+cut, and comes back down, the long excursions of the billiard. That the waves of high frequency follow the ball, the classical limit, is
+<code>LimitsAreArea</code>, open; <code>NoEscape</code>, its other half, is proved.</p></div>
+</div></section>
+
+<section id="root2"><h2>Root II: the circle of tables</h2>
+<div class="row">
+<div class="card grow" style="min-width:460px"><canvas id="cv2" class="v3"></canvas>
+<div class="ctl"><label>points n <input id="nn" type="range" min="8" max="48" step="4" value="24"></label><span class="mono" id="nnout"></span>
+<label>ħ <input id="hb" type="range" min="0.05" max="2" step="0.05" value="0.5"></label><span class="mono" id="hbout"></span>
+<label><input type="checkbox" id="showsplit" checked> the split</label><button id="pause2">pause</button><button id="restart">start again</button></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1);border-radius:6px"></i>a point of the circle, in its table</span><span><i class="sw" style="background:var(--ink)"></i>neighbours, coupled by e^{−2τ}</span>
+<span><i class="sw" style="background:var(--s2);border-radius:6px"></i>the circle's average (even fields)</span><span><i class="sw" style="background:var(--s3)"></i>the mean-zero waves (odd fields)</span></div></div>
+<div class="card grow"><div class="kv" id="kv2"></div>
+<p class="note">Each card is a copy of the table at one of <span class="mono">n</span> points of the circle; the card's height is <span class="mono">log y</span>.
+Each point moves by the classical Gowdy equations, the wave map <span class="mono">z = Q + i e^{−P}</span> into the half-plane (<code>isWaveMap_halfPlane_iff</code>,
+<code>gowdy_isVacuum_iff</code>): <span class="mono">P_ττ = e^{−2τ}P_θθ + e^{2P}(Q_τ² − e^{−2τ}Q_θ²)</span>, <span class="mono">Q_ττ = e^{−2τ}Q_θθ − 2(P_τQ_τ − e^{−2τ}P_θQ_θ)</span>,
+on the lattice, shown reduced into the table. The lines between neighbours fade with the coupling <span class="mono">e^{−2τ}</span>: toward the singularity
+the points decouple and each bounces in its own table, as Root I's billiard (<code>points_decouple</code>; on the quantum lattice
+<code>gowdy_decouples</code>, <code>flow_decouples</code>, with the coupling <span class="mono">e^{−2τ}/ħ²</span>, <code>gowdy_eps</code>). The halo round each point is
+the size of a quantum fluctuation in the window's units, <span class="mono">√(ħZ)</span>, with <span class="mono">Z = zLog(ħ, n) = 1/(1 + ħ log(n + 1))</span>,
+the tree's witness that the window is not empty.</p></div>
+</div></section>
+
+<section id="split"><h2>The split: the average apart from the waves</h2>
+<div class="row">
+<div class="card grow" style="min-width:420px"><h3>The field round the circle, now</h3><svg id="splitsvg" viewBox="0 0 640 260"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>P at each point of the circle</span><span><i class="sw" style="background:var(--s2)"></i>its average: the even field</span>
+<span><i class="sw" style="background:var(--s3);opacity:.5"></i>the mean-zero part: the odd field</span><span>dashed: a test function of mean zero</span></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">Why the split. The coupling has to run to zero, <span class="mono">Z → 0</span>, wherever the limit fields exist
+(<code>split_Z_zero</code>), so the waves are read in units of their own fluctuation, a slope up to <span class="mono">C/√(ħZ)</span>, which grows. Scaled that way,
+the average round the circle has no limit field, because a constant test function meets it (<code>not_hasFields_scaled</code>). So <code>RootIISplit</code> splits
+the fields: the even field <span class="mono">2k</span> is the observable itself, with bounded slope, against any test function, and carries the average and the
+classical limit; the odd field <span class="mono">2k + 1</span> may be steep and is tested only against functions of mean zero (<code>Adm</code>), so a constant test
+function never meets it (<code>not_adm_constTest</code>). What it leaves open is one quantity: the even fields move with the classical solution only if the heat
+of the made states grows at least like <span class="mono">1/(ħZ)</span>; with less, there are no data, whatever the odd fields do
+(<code>split_no_small_heat</code>, <code>static_no_classical</code>).</p>
+<h3 style="margin-top:12px">The heat the average needs</h3><svg id="heatsvg" viewBox="0 0 520 220"></svg>
+<p class="note">The line is <span class="mono">1/(ħZ) = 1/ħ + log(n + 1)</span> at <span class="mono">Z = zLog</span>, against the number of points on a log scale,
+the dot at the current <span class="mono">n</span>. Whether the heat on the lattice grows that fast is the open question; it is not computed here.</p></div>
+</div></section>
+
+<section id="statements"><h2>Statements</h2>
+<div class="card"><table class="st" id="sttab"></table><p class="note" id="stnote"></p>
+<p class="note">Statements that are not theorems: <code>RH.GravityLaw.Root.RootII</code> and <code>RH.GravityLaw.RootIILimit.RootIISplit</code> (named
+<code>Prop</code>s, neither proved nor refuted), <code>LimitsAreArea</code>, <code>RamanujanPetersson</code>, <code>WaveZerosOnLine</code> (Root I's open inputs).</p></div></section>
+<footer class="note" style="margin:20px 0">Generated by <code>scripts/rootsview.py</code>: the waves by Sage on every run, the statuses from
+<code>dag/viewer/roots.axioms.out</code>; the ring and the split are computed in the browser.</footer>
+</main>
+<div id="tip" style="position:fixed;z-index:20;display:none;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;pointer-events:none"></div>
+<script>
+const D = __DATA__;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const code = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function hex(c) { c = c.replace('#', ''); if (c.length === 3) c = c.split('').map(x => x + x).join(''); return [0, 2, 4].map(i => parseInt(c.slice(i, i + 2), 16)); }
+function mix(a, b, t) { return a.map((x, i) => Math.round(x + (b[i] - x) * t)); }
+const rgb = (c, a) => a === undefined ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+let COL = {};
+function readColours() { COL = {lo: hex(css('--lo')), mid: hex(css('--mid')), hi: hex(css('--hi')), ink: hex(css('--ink')), muted: hex(css('--muted')), s1: hex(css('--s1')), s2: hex(css('--s2')), s3: hex(css('--s3')), line: hex(css('--line')), panel: hex(css('--panel'))}; }
+readColours(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change', readColours);
+function div(v) { v = Math.max(-1, Math.min(1, v)); return v < 0 ? mix(COL.mid, COL.lo, -v) : mix(COL.mid, COL.hi, v); }
+
+/* ---------- a small 3D view: perspective, drag to turn, scroll to zoom ---------- */
+function View(cv, ratio, yaw, pitch, dist) {
+  const v = {yaw, pitch, dist, auto: 0};
+  function size() { const W = cv.clientWidth, H = Math.round(W * ratio), d = devicePixelRatio || 1; cv.width = W * d; cv.height = H * d; cv.style.height = H + 'px'; v.W = W; v.H = H; v.c = cv.getContext('2d'); v.c.setTransform(d, 0, 0, d, 0, 0); }
+  size(); addEventListener('resize', size);
+  let drag = null;
+  cv.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => { if (!drag) return; v.yaw += (e.clientX - drag[0]) * 0.01; v.pitch = Math.max(-0.2, Math.min(1.45, v.pitch + (e.clientY - drag[1]) * 0.01)); drag = [e.clientX, e.clientY]; });
+  cv.addEventListener('pointerup', () => drag = null);
+  cv.addEventListener('wheel', e => { e.preventDefault(); v.dist = Math.max(1.6, Math.min(9, v.dist * (1 + e.deltaY * 0.001))); }, {passive: false});
+  v.p = ([x, y, z]) => {
+    const cy = Math.cos(v.yaw), sy = Math.sin(v.yaw); let X = cy * x + sy * z, Z = -sy * x + cy * z;
+    const cp = Math.cos(v.pitch), sp = Math.sin(v.pitch); const Y = cp * y - sp * Z; Z = sp * y + cp * Z;
+    const d = v.dist + Z, f = v.H * 0.95 / d; return [v.W / 2 + X * f, v.H / 2 - Y * f, d];
+  };
+  return v;
+}
+
+/* ---------- Root I: the waves on the table ---------- */
+const WV = D.waves, NX = WV[0].NX, NY = WV[0].NY, YM = WV[0].YMAX;
+const tx = x => (x - 0.25) * 3.2, tz = y => (y - 1.55) * 1.7;
+function ybase(x) { return Math.sqrt(1 - x * x); }
+function gridPt(i, j) { const x = i / (2 * NX), y = ybase(x) + (YM - ybase(x)) * j / NY; return [x, y]; }
+const v1 = View($('cv1'), 0.68, -0.55, 0.62, 3.4);
+let t1 = 0, run1 = true;
+const ball = {x: 0.21, y: 1.35, vx: 0.83, vy: 0.56, trail: []};
+(function () { const s = Math.hypot(ball.vx, ball.vy); ball.vx *= ball.y / s; ball.vy *= ball.y / s; })();
+function geoStep(b, h) {   // unit-speed geodesic of dx² + dy² over y², reflected at the three walls
+  const f = s => [s[2], s[3], 2 * s[2] * s[3] / s[1], (s[3] * s[3] - s[2] * s[2]) / s[1]];
+  let s = [b.x, b.y, b.vx, b.vy];
+  const k1 = f(s), k2 = f(s.map((v, i) => v + h / 2 * k1[i])), k3 = f(s.map((v, i) => v + h / 2 * k2[i])), k4 = f(s.map((v, i) => v + h * k3[i]));
+  s = s.map((v, i) => v + h / 6 * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]));
+  let [x, y, vx, vy] = s;
+  if (x < 0) { x = -x; vx = -vx; }
+  if (x > 0.5) { x = 1 - x; vx = -vx; }
+  const r = Math.hypot(x, y); if (r < 1) { const nx = x / r, ny = y / r, d = vx * nx + vy * ny; vx -= 2 * d * nx; vy -= 2 * d * ny; x /= r * r; y /= r * r; }
+  const sp = Math.hypot(vx, vy); vx *= y / sp; vy *= y / sp;
+  Object.assign(b, {x, y, vx, vy});
+}
+function waveAt(w, x, y) {   // bilinear in the grid
+  if (y > YM) return 0; const i = Math.min(NX - 1e-9, x * 2 * NX), j = Math.min(NY - 1e-9, Math.max(0, (y - ybase(x)) / (YM - ybase(x)) * NY));
+  const i0 = Math.floor(i), j0 = Math.floor(j), a = i - i0, b = j - j0, g = WV[w].grid;
+  return (1 - a) * ((1 - b) * g[i0][j0] + b * g[i0][j0 + 1]) + a * ((1 - b) * g[i0 + 1][j0] + b * g[i0 + 1][j0 + 1]);
+}
+function height(mode, x, y, t) {
+  if (mode === 2) return 0.5 * (waveAt(0, x, y) * Math.cos(WV[0].R * t) + waveAt(1, x, y) * Math.cos(WV[1].R * t));
+  return waveAt(mode, x, y) * Math.cos(WV[mode].R * t);
+}
+function drawRoot1() {
+  const v = v1, c = v.c, mode = +$('w1mode').value; c.clearRect(0, 0, v.W, v.H);
+  const H = 1.0, quads = [];
+  const val = [];
+  for (let i = 0; i <= NX; i++) { val.push([]); for (let j = 0; j <= NY; j++) { const g0 = WV[0].grid[i][j], g1 = WV[1].grid[i][j];
+    val[i].push(mode === 2 ? 0.5 * (g0 * Math.cos(WV[0].R * t1) + g1 * Math.cos(WV[1].R * t1)) : (mode === 0 ? g0 : g1) * Math.cos(WV[mode].R * t1)); } }
+  const W3 = (i, j) => { const [x, y] = gridPt(i, j); return [tx(x), H * val[i][j], tz(y)]; };
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) {
+    const P = [W3(i, j), W3(i + 1, j), W3(i + 1, j + 1), W3(i, j + 1)], S = P.map(v.p);
+    const e1 = P[1].map((a, k) => a - P[0][k]), e2 = P[3].map((a, k) => a - P[0][k]);
+    const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], nl = Math.hypot(...n) || 1;
+    const shade = 0.72 + 0.28 * Math.abs((n[0] * -0.3 + n[1] * 0.9 + n[2] * -0.3) / nl);
+    const vv = (val[i][j] + val[i + 1][j] + val[i + 1][j + 1] + val[i][j + 1]) / 4;
+    quads.push({S, d: (S[0][2] + S[1][2] + S[2][2] + S[3][2]) / 4, col: div(vv * 2.6).map(x => Math.round(x * shade))});
+  }
+  quads.sort((a, b) => b.d - a.d);
+  quads.forEach(q => { c.beginPath(); q.S.forEach((s, k) => k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1])); c.closePath(); c.fillStyle = rgb(q.col); c.fill(); c.strokeStyle = rgb(q.col); c.lineWidth = 0.6; c.stroke(); });
+  // the walls, at height 0
+  c.strokeStyle = rgb(COL.ink, 0.75); c.lineWidth = 1.5; c.beginPath();
+  const wall = [];
+  for (let k = 0; k <= 20; k++) { const a = Math.PI / 2 - (Math.PI / 6) * k / 20; wall.push([Math.cos(a), Math.sin(a)]); }
+  wall.push([0.5, YM]); wall.push([0, YM]); wall.push([0, 1]);
+  wall.forEach(([x, y], k) => { const s = v.p([tx(x), 0, tz(y)]); k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]); }); c.stroke();
+  c.fillStyle = rgb(COL.muted); c.font = '12px ' + css('--sans');
+  [[0, 1.7, 'x = 0'], [0.5, 1.4, 'x = ½'], [0.3, 0.94, '|z| = 1'], [0.25, YM, 'cusp ↑']].forEach(([x, y, s]) => { const p = v.p([tx(x), 0.02, tz(y)]); c.fillText(s, p[0] + 4, p[1] - 4); });
+  if ($('ball').checked) {
+    c.strokeStyle = rgb(COL.ink, 0.55); c.lineWidth = 1.5; c.beginPath(); let on = false;
+    ball.trail.forEach(([x, y, hgt]) => { if (y > YM) { on = false; return; } const s = v.p([tx(x), hgt + 0.015, tz(y)]); on ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1]); on = true; }); c.stroke();
+    if (ball.y <= YM) { const s = v.p([tx(ball.x), H * height(mode, ball.x, ball.y, t1) + 0.02, tz(ball.y)]); c.beginPath(); c.arc(s[0], s[1], 5, 0, 7); c.fillStyle = rgb(COL.ink); c.fill(); c.strokeStyle = rgb(COL.panel); c.lineWidth = 2; c.stroke(); }
+  }
+  $('kv1').innerHTML = `<span>shown</span><b>${mode === 2 ? 'the two waves together' : 'wave ' + (mode + 1)}</b><span>frequencies R</span><b>${WV[0].R.toFixed(6)}, ${WV[1].R.toFixed(6)}</b>` +
+    `<span>eigenvalue ¼ + R²</span><b>${(0.25 + WV[0].R ** 2).toFixed(4)}, ${(0.25 + WV[1].R ** 2).toFixed(4)}</b><span>a(2), a(3) of the first</span><b>${WV[0].a[1].toFixed(6)}, ${WV[0].a[2].toFixed(6)}</b>` +
+    `<span>time log s</span><b>${t1.toFixed(3)}</b><span>checks (Laplacian, T₂, T₃, wall)</span><b>${WV.map(w => Math.max(Math.abs(w.lap), ...w.hecke, w.wall).toExponential(1)).join(', ')}</b>`;
+}
+
+/* ---------- Root II: the classical Gowdy lattice ---------- */
+const v2 = View($('cv2'), 0.68, -0.4, 0.5, 4.6);
+let GS = null, run2 = true;
+function gowdyInit(n) {
+  const th = Array.from({length: n}, (_, j) => 2 * Math.PI * j / n);
+  GS = {n, tau: 0, P: th.map(t => 0.1 + 0.55 * Math.cos(t) + 0.2 * Math.sin(2 * t)), Q: th.map(t => 0.35 * Math.sin(t) + 0.12 * Math.cos(3 * t)),
+        Pt: th.map(t => 0.55 + 0.25 * Math.cos(2 * t) - 0.15 * Math.sin(t)), Qt: th.map(t => 0.5 * Math.cos(t) + 0.2 * Math.sin(3 * t))};
+}
+function gowdyRHS(s, tau) {
+  const n = s.P.length, dth = 2 * Math.PI / n, e = Math.exp(-2 * tau), Ptt = new Array(n), Qtt = new Array(n);
+  for (let j = 0; j < n; j++) {
+    const a = (j + n - 1) % n, b = (j + 1) % n;
+    const Pth = (s.P[b] - s.P[a]) / (2 * dth), Qth = (s.Q[b] - s.Q[a]) / (2 * dth);
+    const Pthth = (s.P[b] - 2 * s.P[j] + s.P[a]) / (dth * dth), Qthth = (s.Q[b] - 2 * s.Q[j] + s.Q[a]) / (dth * dth);
+    const e2P = Math.exp(2 * s.P[j]);
+    Ptt[j] = e * Pthth + e2P * (s.Qt[j] * s.Qt[j] - e * Qth * Qth);
+    Qtt[j] = e * Qthth - 2 * (s.Pt[j] * s.Qt[j] - e * Pth * Qth);
+  }
+  return {P: s.Pt, Q: s.Qt, Pt: Ptt, Qt: Qtt};
+}
+function gowdyStep(h) {
+  const s = GS, add = (a, k, c) => ({P: a.P.map((v, i) => v + c * k.P[i]), Q: a.Q.map((v, i) => v + c * k.Q[i]), Pt: a.Pt.map((v, i) => v + c * k.Pt[i]), Qt: a.Qt.map((v, i) => v + c * k.Qt[i])});
+  const k1 = gowdyRHS(s, s.tau), k2 = gowdyRHS(add(s, k1, h / 2), s.tau + h / 2), k3 = gowdyRHS(add(s, k2, h / 2), s.tau + h / 2), k4 = gowdyRHS(add(s, k3, h), s.tau + h);
+  ['P', 'Q', 'Pt', 'Qt'].forEach(f => { s[f] = s[f].map((v, i) => v + h / 6 * (k1[f][i] + 2 * k2[f][i] + 2 * k3[f][i] + k4[f][i])); });
+  s.tau += h;
+  if (!s.P.every(Number.isFinite) || !s.Q.every(Number.isFinite) || s.tau > 9) gowdyInit(s.n);
+}
+function reduce(x, y) {   // into the table 0 ≤ x ≤ ½, x² + y² ≥ 1, by PGL₂(ℤ)
+  for (let k = 0; k < 200; k++) { x -= Math.round(x); if (x < 0) x = -x; const r = x * x + y * y; if (r >= 1 - 1e-12) break; x /= r; y /= r; }
+  return [x, y];
+}
+const LV0 = Math.log(Math.sqrt(3) / 2), LV1 = Math.log(8);
+function cardPt(j, n, x, y, R0) {   // a point of the table on the card of point j
+  const phi = 2 * Math.PI * j / n, c = Math.cos(phi), s = Math.sin(phi), u = (x - 0.25) * 0.5, w = Math.min(1, (Math.log(y) - LV0) / (LV1 - LV0));
+  return [R0 * c - u * s, -0.35 + w * 0.95, R0 * s + u * c];
+}
+function zLog(hb, n) { return 1 / (1 + hb * Math.log(n + 1)); }
+function drawRoot2() {
+  const v = v2, c = v.c, n = GS.n, hb = +$('hb').value, Z = zLog(hb, n), sc = Math.sqrt(hb * Z); c.clearRect(0, 0, v.W, v.H);
+  const R0 = 1.55, items = [];
+  const pts = GS.P.map((P, j) => reduce(GS.Q[j], Math.exp(-P)));
+  const outline = [];
+  for (let k = 0; k <= 10; k++) { const a = Math.PI / 2 - (Math.PI / 6) * k / 10; outline.push([Math.cos(a), Math.sin(a)]); }
+  outline.push([0.5, 8]); outline.push([0, 8]); outline.push([0, 1]);
+  for (let j = 0; j < n; j++) {
+    const S = outline.map(([x, y]) => v.p(cardPt(j, n, x, y, R0)));
+    items.push({d: S.reduce((a, s) => a + s[2], 0) / S.length + 0.01, draw: () => { c.beginPath(); S.forEach((s, k) => k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1])); c.closePath(); c.fillStyle = rgb(COL.panel, 0.55); c.fill(); c.strokeStyle = rgb(COL.line); c.lineWidth = 1; c.stroke(); }});
+    const p = v.p(cardPt(j, n, pts[j][0], Math.min(pts[j][1], 8), R0)), f = v.H * 0.95 / p[2];
+    items.push({d: p[2] - 0.01, draw: () => { c.beginPath(); c.arc(p[0], p[1], Math.max(2, sc * 0.95 / (LV1 - LV0) * f), 0, 7); c.fillStyle = rgb(COL.s1, 0.13); c.fill();
+      c.beginPath(); c.arc(p[0], p[1], 4, 0, 7); c.fillStyle = rgb(COL.s1); c.fill(); c.strokeStyle = rgb(COL.panel); c.lineWidth = 1.5; c.stroke(); }});
+  }
+  const alpha = Math.exp(-GS.tau);
+  for (let j = 0; j < n; j++) { const a = v.p(cardPt(j, n, pts[j][0], Math.min(pts[j][1], 8), R0)), b = v.p(cardPt((j + 1) % n, n, pts[(j + 1) % n][0], Math.min(pts[(j + 1) % n][1], 8), R0));
+    items.push({d: (a[2] + b[2]) / 2, draw: () => { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.strokeStyle = rgb(COL.ink, 0.85 * alpha); c.lineWidth = 1.5; c.stroke(); }}); }
+  if ($('showsplit').checked) {
+    const Pm = GS.P.reduce((a, b) => a + b, 0) / n, Qm = GS.Q.reduce((a, b) => a + b, 0) / n, zm = reduce(Qm, Math.exp(-Pm));
+    const cen = (x, y) => [(x - 0.25) * 1.1, -0.2 + Math.min(1, (Math.log(y) - LV0) / (LV1 - LV0)) * 1.2, 0];
+    const S = outline.map(([x, y]) => v.p(cen(x, y))), q = v.p(cen(zm[0], Math.min(zm[1], 8)));
+    items.push({d: S.reduce((a, s) => a + s[2], 0) / S.length, draw: () => { c.beginPath(); S.forEach((s, k) => k ? c.lineTo(s[0], s[1]) : c.moveTo(s[0], s[1])); c.closePath(); c.fillStyle = rgb(COL.panel, 0.7); c.fill(); c.strokeStyle = rgb(COL.s2); c.lineWidth = 1.5; c.stroke();
+      c.beginPath(); c.arc(q[0], q[1], 7, 0, 7); c.fillStyle = rgb(COL.s2); c.fill(); c.strokeStyle = rgb(COL.panel); c.lineWidth = 2; c.stroke(); }});
+    const rib = GS.P.map((P, j) => { const phi = 2 * Math.PI * j / n, h = Math.max(-0.6, Math.min(0.6, 0.06 * (P - Pm) / sc)); return v.p([0.95 * Math.cos(phi), -0.55 + h, 0.95 * Math.sin(phi)]); });
+    const base = GS.P.map((_, j) => { const phi = 2 * Math.PI * j / n; return v.p([0.95 * Math.cos(phi), -0.55, 0.95 * Math.sin(phi)]); });
+    for (let j = 0; j < n; j++) { const k = (j + 1) % n; items.push({d: (rib[j][2] + rib[k][2]) / 2, draw: () => { c.beginPath(); c.moveTo(base[j][0], base[j][1]); c.lineTo(rib[j][0], rib[j][1]); c.lineTo(rib[k][0], rib[k][1]); c.lineTo(base[k][0], base[k][1]); c.closePath(); c.fillStyle = rgb(COL.s3, 0.35); c.fill();
+      c.beginPath(); c.moveTo(rib[j][0], rib[j][1]); c.lineTo(rib[k][0], rib[k][1]); c.strokeStyle = rgb(COL.s3); c.lineWidth = 2; c.stroke(); }}); }
+  }
+  items.sort((a, b) => b.d - a.d); items.forEach(it => it.draw());
+  $('nnout').textContent = n; $('hbout').textContent = hb.toFixed(2);
+  $('kv2').innerHTML = `<span>time τ</span><b>${GS.tau.toFixed(2)}</b><span>coupling of neighbours e^{−2τ}</span><b>${Math.exp(-2 * GS.tau).toExponential(2)}</b>` +
+    `<span>on the quantum lattice, e^{−2τ}/ħ²</span><b>${(Math.exp(-2 * GS.tau) / hb / hb).toExponential(2)}</b><span>Z = zLog(ħ, n)</span><b>${Z.toFixed(4)}</b>` +
+    `<span>fluctuation √(ħZ)</span><b>${sc.toFixed(4)}</b><span>heat the average needs, 1/(ħZ)</span><b>${(1 / (hb * Z)).toFixed(3)}</b>`;
+}
+function drawSplit() {
+  const sv = $('splitsvg'), n = GS.n, NS = 'http://www.w3.org/2000/svg'; sv.innerHTML = '';
+  const X0 = 40, X1 = 620, Ym = 130, mean = GS.P.reduce((a, b) => a + b, 0) / n, span = Math.max(1e-9, ...GS.P.map(p => Math.abs(p - mean))), Y = p => Ym - 90 * (p - mean) / span, X = j => X0 + (X1 - X0) * j / n;
+  const mk = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); sv.appendChild(e); return e; };
+  let d = `M${X(0)} ${Ym}`; for (let j = 0; j <= n; j++) d += `L${X(j)} ${Y(GS.P[j % n])}`; d += `L${X(n)} ${Ym}Z`;
+  mk('path', {d, fill: 'var(--s3)', 'fill-opacity': 0.3});
+  mk('line', {x1: X0, x2: X1, y1: Ym, y2: Ym, stroke: 'var(--s2)', 'stroke-width': 2.5});
+  let l = ''; for (let j = 0; j <= n; j++) l += (j ? 'L' : 'M') + X(j) + ' ' + Y(GS.P[j % n]); mk('path', {d: l, stroke: 'var(--s1)', 'stroke-width': 2, fill: 'none'});
+  let tf = ''; for (let k = 0; k <= 200; k++) tf += (k ? 'L' : 'M') + (X0 + (X1 - X0) * k / 200) + ' ' + (Ym + 100 - 18 * Math.sin(2 * Math.PI * k / 200 * 2)); mk('path', {d: tf, stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4', fill: 'none'});
+  const t1 = mk('text', {x: X0, y: 16, fill: 'var(--muted)', 'font-size': 12}); t1.textContent = `P round the circle at τ = ${GS.tau.toFixed(2)}: average ${mean.toFixed(3)}, largest departure ${span.toFixed(3)}`;
+  const t2 = mk('text', {x: X1, y: 252, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'end'}); t2.textContent = 'θ round the circle →';
+}
+function drawHeat() {
+  const sv = $('heatsvg'), NS = 'http://www.w3.org/2000/svg', hb = +$('hb').value; sv.innerHTML = '';
+  const X0 = 50, X1 = 500, Y0 = 180, Y1 = 14, LN = Math.log(1e6), f = n => 1 / hb + Math.log(n + 1), top = f(1e6) * 1.1, X = n => X0 + (X1 - X0) * Math.log(n) / LN, Y = h => Y0 - (Y0 - Y1) * h / top;
+  const mk = (t, a, s) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (s) e.textContent = s; sv.appendChild(e); return e; };
+  [1, 10, 100, 1e3, 1e4, 1e5, 1e6].forEach(n => { mk('line', {x1: X(n), x2: X(n), y1: Y1, y2: Y0, stroke: 'var(--grid)'}); mk('text', {x: X(n), y: Y0 + 16, fill: 'var(--muted)', 'font-size': 11, 'text-anchor': 'middle'}, n >= 1e3 ? (n / 1e3) + 'K' : n); });
+  [0, top / 2, top].forEach(h => mk('text', {x: X0 - 6, y: Y(h) + 4, fill: 'var(--muted)', 'font-size': 11, 'text-anchor': 'end'}, h.toFixed(1)));
+  let d = ''; for (let k = 0; k <= 120; k++) { const n = Math.exp(LN * k / 120); d += (k ? 'L' : 'M') + X(n) + ' ' + Y(f(n)); } mk('path', {d, stroke: 'var(--s2)', 'stroke-width': 2, fill: 'none'});
+  const n0 = GS.n; mk('circle', {cx: X(n0), cy: Y(f(n0)), r: 5, fill: 'var(--s2)', stroke: 'var(--panel)', 'stroke-width': 2});
+  mk('text', {x: X1, y: Y(f(1e6)) - 8, fill: 'var(--ink)', 'font-size': 12, 'text-anchor': 'end'}, '1/(ħZ), the heat the average needs');
+  mk('text', {x: (X0 + X1) / 2, y: Y0 + 34, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'middle'}, 'number of points n');
+}
+
+/* ---------- statements ---------- */
+(function () {
+  const STD = ['propext', 'Classical.choice', 'Quot.sound'];
+  const rows = ['<tr><th>statement</th><th>what it says</th><th>status</th></tr>'];
+  D.thms.forEach(t => rows.push(`<tr><td><code>${esc(t.n)}</code></td><td>${code(t.d)}</td><td>${t.ax && t.ax.every(a => STD.includes(a)) ? '<span class="ok">✓ standard axioms</span>' : '<span class="bad">' + esc((t.ax || ['no axiom line']).join(', ')) + '</span>'}</td></tr>`));
+  $('sttab').innerHTML = rows.join(''); $('stnote').textContent = `${D.thms.length} theorems named on this page, each read from #print axioms.`;
+})();
+
+/* ---------- the loop ---------- */
+gowdyInit(+$('nn').value);
+$('nn').addEventListener('input', () => gowdyInit(+$('nn').value));
+$('restart').onclick = () => gowdyInit(+$('nn').value);
+$('pause1').onclick = () => { run1 = !run1; $('pause1').textContent = run1 ? 'pause' : 'play'; };
+$('pause2').onclick = () => { run2 = !run2; $('pause2').textContent = run2 ? 'pause' : 'play'; };
+let last = performance.now(), frame = 0;
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; frame++;
+  if (run1) { t1 += dt * 0.12 * +$('sp1').value; for (let k = 0; k < 4; k++) geoStep(ball, dt * 0.25 * +$('sp1').value + 1e-4); ball.trail.push([ball.x, ball.y, 1.0 * height(+$('w1mode').value, ball.x, ball.y, t1)]); if (ball.trail.length > 600) ball.trail.shift(); }
+  if (run2) for (let k = 0; k < 4; k++) gowdyStep(0.005);
+  drawRoot1(); drawRoot2(); if (frame % 3 === 0) { drawSplit(); drawHeat(); }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
+"""
+
+if __name__ == '__main__':
+    main()

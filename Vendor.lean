@@ -13476,6 +13476,12 @@ import Vendor.Whole.Dec25.MagneticPath.WeightedSwap
 import Vendor.Whole.Dec25.BoostCyclotomic.BoostCyclotomic
 import Vendor.Whole.Dec25.GaussianFrobenius.GaussianFrobenius
 import Vendor.Whole.Dec25.GaussianFrobenius.FrobeniusSign
+import Vendor.Whole.Dec25.TwoClassGenus.TwoClassGenus
+import Vendor.Whole.Dec25.AeonCurve.Crossover
+import Vendor.Whole.Dec25.AeonCurve.Epochs
+import Vendor.Whole.Dec25.PenroseTwistor.KerrTwistor
+import Vendor.Whole.Dec25.PenroseTiles.PenroseTiles
+import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.PatchGap.PatchCriterion
 import Vendor.Whole.Dec25.PatchGap.HeatL2
 import Vendor.Whole.Dec25.PatchGap.PatchDecay

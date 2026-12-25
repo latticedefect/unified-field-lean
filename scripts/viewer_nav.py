@@ -11,7 +11,7 @@ import glob, html, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VIEW = os.path.join(ROOT, 'dag', 'viewer')
 
-PAGES = [('overview.html', 'Overview'), ('notebook.html', 'Notebook'), ('dec25.html', 'New in Lean: 25 December'),
+PAGES = [('overview.html', 'Overview'), ('notebook.html', 'Notebook'), ('dec25.html', 'New in Lean: 25 December'), ('roots.html', 'Root I and Root II, in 3D'),
          ('index.html#/live', 'Statement graph'), ('math.html', 'RH as mathematics'), ('routes.html', 'Routes'),
          ('zeros.html', 'Zeros'), ('cusp.html', 'Photon and cusp'), ('holes.html', 'Holes'), ('torus.html', 'Holes, tori and ζ'),
          ('physics.html', 'The physics'), ('kerr.html', 'Kerr'), ('flow.html', 'Flow'), ('shtuka.html', 'Shtuka'),

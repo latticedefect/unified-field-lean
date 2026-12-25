@@ -39,7 +39,11 @@ FILES = [D25 + f + '.lean' for f in [
     'BoostCyclotomic/BoostCyclotomic',
     'NumberFieldAbc/QuadraticNorm', 'NumberFieldAbc/TripleNF', 'NumberFieldAbc/IdealFactors', 'NumberFieldAbc/QuadCoords',
     'NumberFieldAbc/ArchNF', 'NumberFieldAbc/SavingIdeal', 'NumberFieldAbc/ReplacementNF', 'NumberFieldAbc/DimensionsNF',
-]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean']
+    'AlpogeP05Bridge/LogMax', 'InputJoins/MordellWeilInputOrder', 'RootIILimit/SplitStatement', 'RootIILimit/SplitGap',
+    'RootIILimit/SplitHeat', 'FixedBox/ClauseGaps', 'FixedBox/OneStepRange', 'FixedBox/TwoDDoubling', 'FixedBox/BestRate',
+    'FixedBox/MassLaw', 'WeakCoupling/PathRate', 'WeakCoupling/TwoPoint', 'WeakCoupling/FirstOrder', 'WeakCoupling/RateSlope',
+    'WeakCoupling/MoveJoin', 'GaussianFrobenius/GaussianFrobenius', 'GaussianFrobenius/FrobeniusSign',
+]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean']
 
 # every theorem a section of the page names, by its last component; the generator stops if one is missing or not proved
 CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_time', 'uniformGapW_of_slabLoss', 'four_links',
@@ -57,7 +61,13 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
          'cChar_cyclotomic', 'boostChar_rapidity_cyclotomic', 'su2Char_cyclotomic', 'su2Char_eq_zero_iff',
          'kissingNumber_eq_code', 'octads_add_four_tetrads', 'codeG_tetrads', 'codeG_octads', 'golay_tetrads', 'golay_octads',
          'abs_discr_add_trace_sq_le', 'exists_triple_small', 'exists_factors_ideal', 'exists_frame', 'place_S_le',
-         'saves_of_idealDivisors', 'exists_replacement', 'frame_fits']
+         'saves_of_idealDivisors', 'exists_replacement', 'frame_fits',
+         'uniformImpl', 'logMaxCondition_2', 'relativeAbc_degree_two', 'integralPoints_le_of_abc', 'integralPoints_le_order_bsd',
+         'clauses_iff_gaps', 'one_coupling_iff_gaps', 'oneStep_upto_two_fifths', 'moveRate_upto_two_fifths',
+         'moveRateAbove_iff_masses', 'ownLaw_iff', 'doubling2D_iff', 'chain2D_iff', 'sum_moveE_one',
+         'first_order_and_convexity_do_not_suffice', 'moveBoundAbove_iff_pathRate', 'moveRateAbove_of_moveBound',
+         'not_adm_constTest', 'split_Z_zero', 'split_root_gap_bound', 'split_no_small_heat',
+         'exists_gaussian_frobenius', 'frobenius_in_rung_one', 'eight_dvd_card', 'frobenius_pinned', 'trace_thirteen', 'two_sq_unique']
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -75,11 +85,11 @@ def need(f, *pieces):
             sys.exit(f'dec25: {f} no longer states {x!r}; the page draws it, so check the page before regenerating')
 
 
-def theorems():
+def theorems(files=None):
     """Every `theorem` of FILES with its full name (namespaces and sections tracked line by line) and its docstring.
     Block comments that are not docstrings are blanked first, keeping the line count."""
     out = []
-    for f in FILES:
+    for f in files or FILES:
         s = re.sub(r'/-(?!-)(?:.|\n)*?-/', lambda m: '\n' * m.group(0).count('\n'), src(f))
         lines = s.split('\n')
         stack, doc, i = [], None, 0
@@ -106,7 +116,8 @@ def theorems():
                 if not st.startswith('private'):
                     name = re.match(r"(?:protected )?theorem ([^\s({\[:]+)", st).group(1)
                     ns = '.'.join(n for k, n in stack if k == 'ns' and n)
-                    out.append({'n': (ns + '.' if ns else '') + name, 's': name.split('.')[-1], 'f': f,
+                    full = name[len('_root_.'):] if name.startswith('_root_.') else (ns + '.' if ns else '') + name
+                    out.append({'n': full, 's': name.split('.')[-1], 'f': f,
                                 'm': f[:-len('.lean')].replace('/', '.'), 'd': doc or ''})
                 doc = None
             elif top and st and not st.startswith(('@[', '--')) and not (st.startswith('open ') and st.endswith(' in')):
@@ -115,23 +126,25 @@ def theorems():
     return out
 
 
-def run_axioms(thms):
-    imports = '\n'.join('import ' + f[:-len('.lean')].replace('/', '.') for f in FILES)
+def run_axioms(thms, files=None, out=None):
+    out = out or AXF
+    imports = '\n'.join('import ' + f[:-len('.lean')].replace('/', '.') for f in files or FILES)
     body = '\n'.join('#print axioms ' + t['n'] for t in thms)
     cmd = ['sh', P('scripts', 'memguard.sh'), '1500', '0', '1800', 'lake', 'env', 'lean', '--stdin']
     r = subprocess.run(cmd, input=imports + '\n' + body + '\n', capture_output=True, text=True, cwd=ROOT)
-    with open(AXF, 'w', encoding='utf-8') as h:
+    with open(out, 'w', encoding='utf-8') as h:
         h.write(r.stdout + r.stderr)
-    print(f'dec25: #print axioms on {len(thms)} theorems, exit {r.returncode}; wrote {os.path.relpath(AXF, ROOT)}')
+    print(f'#print axioms on {len(thms)} theorems, exit {r.returncode}; wrote {os.path.relpath(out, ROOT)}')
 
 
-def read_axioms():
-    if not os.path.exists(AXF):
-        sys.exit('dec25: no dag/viewer/dec25.axioms.out; run with --axioms first')
+def read_axioms(path=None):
+    path = path or AXF
+    if not os.path.exists(path):
+        sys.exit(f'no {os.path.relpath(path, ROOT)}; run with --axioms first')
     ax = {}
-    for m in re.finditer(r"'(\S+)' depends on axioms: \[([^\]]*)\]", open(AXF, encoding='utf-8').read(), re.S):
+    for m in re.finditer(r"'(\S+)' depends on axioms: \[([^\]]*)\]", open(path, encoding='utf-8').read(), re.S):
         ax[m.group(1)] = sorted(a.strip() for a in m.group(2).replace('\n', ' ').split(',') if a.strip())
-    for m in re.finditer(r"'(\S+)' does not depend on any axioms", open(AXF, encoding='utf-8').read()):
+    for m in re.finditer(r"'(\S+)' does not depend on any axioms", open(path, encoding='utf-8').read()):
         ax[m.group(1)] = []
     return ax
 
@@ -325,6 +338,10 @@ function of an elliptic curve, built from its point counts, has its zeros on <sp
 (Alpöge's Riemann hypothesis, twice) and its poles on <span class="mono">Re s = 1</span> (OpenAI's), the pole at <span class="mono">s = 1</span> of
 order rank + 1. Whether <i>n</i> is the area of a rational right triangle is <span class="mono">L(E_n, 1) = 0</span>, a theorem, and Tunnell's
 count reads it off two lattices of one genus, as the gap at rank 16 is read off <span class="mono">E₈ ⊕ E₈</span> and <span class="mono">D₁₆⁺</span>.</p>
+<p><b>And abc holds over every number field.</b> Alpöge's proof, his project 05, compiles here whole, 2,254 modules: abc over number fields of
+every degree, uniform in the discriminant (<code>uniformImpl</code>). With it every minimal elliptic curve <span class="mono">y² = x³ + Ax + B</span>
+over <span class="mono">ℚ</span> has at most <span class="mono">C^{1 + rank}</span> integral points, one <span class="mono">C</span> for all of them, with
+no hypothesis left (<a href="#abc">below</a>).</p>
 <p style="margin-bottom:0"><b>And the boost and the rotation are one product.</b> The photon's count
 <span class="mono">1 + q + … + q^k</span> and the spin-<i>k</i>/2 character of a Hecke angle are the same product of cyclotomic polynomials,
 at <span class="mono">q</span> and on the unit circle: light can never vanish, matter vanishes exactly at roots of unity.</p>
@@ -380,6 +397,17 @@ set margin (<code>MoveBound</code>, open; with it <code>doubled_gap</code>). Bes
 the step with a small magnetic coupling <span class="mono">512 s ≤ e^{−4β}</span> has the ratio <span class="mono">1 − e^{−4β}/2</span>
 (<code>wilsonSplit_hasRatio</code>), and the path up to <span class="mono">s = β</span> keeps the gap if no state at the threshold has
 magnetic energy below the vacuum's by more than a set margin (<code>uniformGap_of_magnetic</code>; the inequality is open).</p></div>
+<div class="card" style="margin-top:14px"><h3>The one doubling is no easier than the gap</h3>
+<p class="note" style="margin:0">At one coupling, one doubling with some factor at every step down to strong coupling holds exactly when Wilson's
+theory and every blocked theory on the way have a gap uniform in the volume (<code>clauses_iff_gaps</code>, <code>one_coupling_iff_gaps</code>): what
+<code>OneStepAbove</code>, <code>MoveRateAbove</code> and <code>MoveBoundAbove</code> add is one constant for all couplings. Up to
+<span class="mono">β = 2/5</span> they hold (<code>oneStep_upto_two_fifths</code>, <code>moveRate_upto_two_fifths</code>). Where the masses of the blocked
+theories exist, <code>MoveRateAbove</code> is the law <span class="mono">f μ_{i+1} ≤ 2 μ_i</span> with factors shared by all couplings
+(<code>moveRateAbove_iff_masses</code>); with factors allowed to depend on the coupling it is exactly a lower bound <span class="mono">c 2^{−K}</span> on
+Wilson's mass (<code>ownLaw_iff</code>). In two dimensions every doubling is exact with factor one (<code>doubling2D_iff</code>, <code>chain2D_iff</code>): the
+middle link of a coarse bond lies on two plaquettes, so integrating it out is a convolution; in four it lies on six. At the uniform end the vacuum pays
+nothing at first order (<code>sum_moveE_one</code>), and first order with convexity does not bound the ratio (<code>first_order_and_convexity_do_not_suffice</code>,
+two-point kernels).</p></div>
 </section>
 
 <section id="charges"><h2>Two static charges and the sheet between them</h2>
@@ -438,6 +466,20 @@ are not (Fermat's and Genocchi's descents). Tunnell's coefficient is half the di
 <span class="mono">x² + 2y² + 32z²</span> (<code>two_mul_coeff_tunnellSeries_genus</code>), and Kneser's step on such a lattice is Hecke's operator at
 half-integral weight (<code>sum_nbrCount</code>). The generator checks, for every <span class="mono">n ≤ 1000</span>, that each theorem agrees with
 Tunnell's count.</p>
+</div>
+<div class="row" style="margin-top:14px">
+<div class="card grow"><h3>The Frobenius is a Gaussian integer</h3><svg id="gausssvg" viewBox="0 0 420 420"></svg>
+<div class="ctl"><label>primes up to <select id="gmax"><option>200</option><option selected>1000</option><option>5000</option></select></label><span class="muted" id="gsum"></span></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1);border-radius:6px"></i>π/√p and its conjugate, for each prime p ≡ 1 mod 4</span><span>circle: |π| = √p</span></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">For <span class="mono">y² = x³ − x</span> over <span class="mono">𝔽_p</span>, <span class="mono">p ≡ 1 mod 4</span>, the trace
+is <span class="mono">a = 2 Re π</span> for a Gaussian integer <span class="mono">π</span> of norm <span class="mono">p</span>, so
+<span class="mono">1 − aX + pX² = (1 − πX)(1 − π̄X)</span> (<code>exists_gaussian_frobenius</code>): <span class="mono">π</span> is a vector of norm
+<span class="mono">p</span> in <span class="mono">ℤ²</span>, the first rung of the code tower (<code>frobenius_in_rung_one</code>). Eight divides the number of points
+(<code>eight_dvd_card</code>), and that fixes the leg and the sign: <span class="mono">a = 2A</span> with <span class="mono">A</span> odd,
+<span class="mono">A² + B² = p</span> and <span class="mono">2A ≡ p + 1 mod 8</span> (<code>frobenius_pinned</code>); a prime is a sum of two squares in one way
+(<code>two_sq_unique</code>). For <span class="mono">p ≡ 3 mod 4</span> the trace is 0. Drawn here: <span class="mono">π/√p</span> for every such prime,
+with <span class="mono">A</span> from the rule and checked in your browser against a count of the points of the curve. The angles spread round the circle;
+that they equidistribute is Hecke's theorem for this curve, not in the tree.</p><div class="kv" id="gausskv"></div></div>
 </div></section>
 
 <section id="cyclo"><h2>The boost and the rotation are one product</h2>
@@ -461,17 +503,21 @@ number of dimension 24 is <span class="mono">2256 + 1024 A₄ + 256 A₈</span> 
 (<code>octads_add_four_tetrads</code>); Golay's 759 octads are the code with no word of weight 4 (<code>golay_octads</code>). The counts are read from
 <code>codeG_tetrads</code> and <code>codeG_octads</code>, which take them from the contact numbers of the lattices.</p></div></section>
 
-<section id="abc"><h2>abc over imaginary quadratic fields</h2>
+<section id="abc"><h2>abc over every number field</h2>
 <div class="row">
-<div class="card grow"><ol class="steps" id="abcsteps"></ol>
-<p class="note">Assembled, these give <code>NFProbesOnePlace 201</code>, and with it abc uniformly over the imaginary quadratic fields, with the
-discriminant to the power 201 in the bound (<code>relativeAbc_imagQuadratic_pow_of_probes</code>). The assembly is open.</p></div>
-<div class="card grow"><h3>Why the power is above 200</h3>
-<p class="note" style="margin-top:0">One size fact, now a theorem: an integer <span class="mono">β</span> of the field outside <span class="mono">ℤ</span> has
-<span class="mono">|disc F| + Tr(β)² ≤ 4 N(β)</span>, so it is never smaller than <span class="mono">√|disc F|/2</span>
-(<code>abs_discr_add_trace_sq_le</code>). Every cheap replacement of a label keeps such a factor, and OpenAI's multipliers then cost a power of the
-discriminant above 200; that last step is an argument on paper. Over <span class="mono">ℚ</span> the same construction is OpenAI's own and closes. A power
-of 1 would need probes other than OpenAI's forms.</p></div>
+<div class="card grow"><h3>Alpöge's proof, whole</h3>
+<p class="note" style="margin-top:0">For every <span class="mono">ε > 0</span> and every degree <span class="mono">d</span> there is one <span class="mono">A</span> with
+<span class="mono">ht x ≤ (1 + ε) · logarithmicRadical x + A (1 + log |disc F|)</span> for every <span class="mono">x ≠ 0, 1</span> in every number field of degree
+<span class="mono">d</span>: <code>uniformImpl</code>, his project 05, all 2,254 modules compiled here; it is the tree's own <code>UniformImpl</code> by unfolding.
+It gives his Hall–Lang bound (<code>logMaxCondition_2</code>), and so one <span class="mono">C</span> bounds the integral points of every scaling-minimal
+<span class="mono">y² = x³ + Ax + B</span> by <span class="mono">C^{1 + rank}</span>, and with OpenAI's rank statement by <span class="mono">C^{1 + r}</span>,
+<span class="mono">r</span> the order of <span class="mono">L(E, s)</span> at 1 (<code>integralPoints_le_of_abc</code>, <code>integralPoints_le_order_bsd</code>), with no
+hypothesis. At degree 2 it is linear in <span class="mono">log |disc F|</span> (<code>relativeAbc_degree_two</code>).</p><div id="abcmain"></div></div>
+<div class="card grow"><h3>OpenAI's construction, a second route</h3><ol class="steps" id="abcsteps"></ol>
+<p class="note">At an imaginary quadratic field, with the discriminant to the power 201. The seven steps compile; the file that assembles them,
+<code>NFProbesOnePlace 201</code>, does not yet. The power is set by one size fact: an integer <span class="mono">β</span> of the field outside
+<span class="mono">ℤ</span> has <span class="mono">|disc F| + Tr(β)² ≤ 4 N(β)</span> (<code>abs_discr_add_trace_sq_le</code>), and OpenAI's multipliers then cost a power above
+200, an argument on paper. Over <span class="mono">ℚ</span> the construction is OpenAI's own and closes.</p></div>
 </div></section>
 
 <section id="running"><h2>The running of the coupling in Root II</h2>
@@ -481,7 +527,13 @@ insertions are as steep as the window allows, the gap of the evolution is bounde
 <code>renWindow_iff_of_limits</code>). The price: an observable bounded below by a positive constant, scaled that way, leaves no limit field
 (<code>not_hasFields_scaled</code>), so the part of the field that is constant round the circle has to be treated apart from the waves. A
 renormalisation of <span class="mono">(ħ, n)</span> alone that tends to 1 in the classical limit and serves a cover is 1 (<code>covariant_iff_one</code>).
-All of these are necessary conditions; no limit field is known.</p></div></section>
+All of these are necessary conditions; no limit field is known.</p>
+<p class="note">Treating the circle's average apart is a statement of its own, <code>RootIISplit</code>: fields of bounded slope against any test function carry
+the average and the classical limit; steeper fields are tested only against functions of mean zero round the circle, so a constant test function never
+meets them (<code>not_adm_constTest</code>). It still forces <span class="mono">Z → 0</span> and a bounded gap (<code>split_Z_zero</code>,
+<code>split_root_gap_bound</code>), and it moves the difficulty to one quantity: the fields of bounded slope follow a solution that moves only if the heat of the
+made states grows at least like <span class="mono">1/(ħZ)</span> (<code>split_no_small_heat</code>). The picture of the object is on
+<a href="roots.html">Root I and Root II, in 3D</a>.</p></div></section>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">
@@ -712,6 +764,29 @@ function drawCyclo() {
   $('abcsteps').innerHTML = S.map(([w, s]) => { const t = (BY[s] || [])[0]; return `<li>${esc(w)}<br><code>${esc(t ? t.n : s)}</code> ${stat(t)}</li>`; }).join('');
 })();
 
+(function () {
+  $('abcmain').innerHTML = ['uniformImpl', 'logMaxCondition_2', 'integralPoints_le_of_abc', 'integralPoints_le_order_bsd'].map(s => { const t = (BY[s] || [])[0];
+    return `<div style="margin:4px 0"><code>${esc(t ? t.n : s)}</code> ${stat(t)}</div>`; }).join('');
+})();
+function drawGauss() {
+  const P = +$('gmax').value, sv = $('gausssvg'); sv.innerHTML = ''; const C = 210, R = 180;
+  el('circle', {cx: C, cy: C, r: R, fill: 'none', stroke: 'var(--grid)', 'stroke-width': 1}, sv);
+  el('line', {x1: C - R - 10, x2: C + R + 10, y1: C, y2: C, stroke: 'var(--grid)'}, sv); el('line', {y1: C - R - 10, y2: C + R + 10, x1: C, x2: C, stroke: 'var(--grid)'}, sv);
+  txt(sv, C + R + 4, C - 4, 'Re', 'lab2'); txt(sv, C + 4, C - R - 4, 'Im', 'lab2');
+  let n = 0, ok = 0;
+  for (let p = 5; p <= P; p += 4) { if (!isprime(p)) continue;
+    let A = 0, B = 0; for (let b = 1; b * b < p; b++) { const a2 = p - b * b, a = Math.round(Math.sqrt(a2)); if (a * a === a2 && a % 2 === 1) { A = a; B = b; break; } }
+    if (((2 * A - p - 1) % 8 + 8) % 8 !== 0) A = -A;
+    let cnt = 1; if (p <= 5000) { const sq = new Uint8Array(p); for (let y = 0; y < p; y++) sq[(y * y) % p] = 1; for (let x = 0; x < p; x++) { const r = ((x * x % p) * x - x + p * p) % p; cnt += r === 0 ? 1 : (sq[r] ? 2 : 0); } }
+    const a = p + 1 - cnt; n++; if (a === 2 * A) ok++;
+    [B, -B].forEach(bb => { const g = el('g', {}, sv), x = C + R * A / Math.sqrt(p), y = C - R * bb / Math.sqrt(p);
+      el('circle', {cx: x, cy: y, r: 4, fill: 'var(--s1)', stroke: 'var(--panel)', 'stroke-width': 1.5}, g); el('circle', {cx: x, cy: y, r: 9, fill: 'transparent'}, g);
+      hover(g, `p = ${p} = ${A}² + ${bb}²<br>π = ${A} ${bb < 0 ? '−' : '+'} ${Math.abs(bb)}i, a = 2A = ${2 * A}<br>#E(𝔽_p) counted here: ${cnt}, so a = ${a} ${a === 2 * A ? '<span class="ok">✓</span>' : '<span class="bad">≠</span>'}`); }); }
+  $('gsum').textContent = `${n} primes p ≡ 1 mod 4`;
+  $('gausskv').innerHTML = `<span>primes drawn</span><b>${n}</b><span>trace = 2A, A from the rule, against the count</span><b>${ok} of ${n}</b>`;
+}
+$('gmax').addEventListener('change', drawGauss);
+
 /* ---------- statements ---------- */
 function drawStatements() {
   const q = $('stq').value.toLowerCase(), only = $('stcited').checked, C = new Set(D.cited); let mod = '', n = 0; const rows = ['<tr><th>statement</th><th>what it says</th><th>status</th></tr>'];
@@ -723,7 +798,7 @@ function drawStatements() {
   $('stnote').textContent = `${n} shown. ${D.thms.length} theorems in ${new Set(D.thms.map(t => t.m)).size} modules; ${ok} print only the three standard axioms, read from #print axioms.`;
 }
 $('stq').addEventListener('input', drawStatements); $('stcited').addEventListener('change', drawStatements);
-drawFlow(); drawCharges(); drawCurve(); drawCongruent(); drawCyclo(); drawStatements();
+drawFlow(); drawCharges(); drawCurve(); drawCongruent(); drawCyclo(); drawGauss(); drawStatements();
 </script>
 </body>
 </html>
