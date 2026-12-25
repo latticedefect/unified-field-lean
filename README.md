@@ -86,6 +86,18 @@ number of quanta, and `m` for the charge (in [ChemicalPotential](Vendor/Whole/De
   (`vacuum_centre_even`). For every SU(N) the charged weight of a box is at most the one number the mass gap needs
   (`chargedFrac_le_boxDefect`).
 
+- **Zeta is the density of flat connections.** A connection on a closed surface of genus `g`, as its holonomies see it,
+  is `2g` elements of SU(2), and it is flat when the product of commutators is 1, that is, a representation of the
+  surface group. The curvature has a continuous density for `g ≥ 2` (`map_hol`), and its value at the flat connections is
+  `ζ(2g − 2)`: `π²/6` in genus two (`flat_density`, `flat_density_two`); with one unit of 't Hooft flux it is
+  `(1 − 2^{3−2g}) ζ(2g − 2)` (`twisted_density`). It is the same number as the zero-area limit of the gauge theory
+  (`zeta_from_flat_connections`).
+- **The kissing number in dimension 8 is a count of colour states.** The 240 points that touch a sphere of the densest
+  packing are the 24 uncharged roots plus, for each of the eight nonzero words of the tetracode, the `3 · 3 · 3` states
+  of its colour fluxes (`kissingNumber_eight_eq_colour_states`). The charged colour states are the six units of the
+  Eisenstein integers, and the flux `ω = ½(1 + i + j + k)` of the de Sitter vacuum is the image of one of them
+  (`charged_states_iff_unit`, `castQ_fluxOmega`).
+
 **And we can derive its step.** The change of the shtuka at a prime `p` is Kneser's neighbour step. For every even
 lattice and every prime it is a Lorentz boost of rapidity `log p` in one added hyperbolic plane, between two shears
 (`RH.D16Rung.map_nbrIso`, `boostU_lorentz`). So two lattices joined by a step are one lattice two dimensions up: `E8` with

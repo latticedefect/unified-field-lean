@@ -2132,3 +2132,26 @@ Read as module texts: `Dec23/ChemicalPotential/ColourCharge`, `Dec23/CubeGlue/*`
 What it means for the whole: the charge of 10.31 is carried into the four-dimensional lattice as flux through
 faces, conserved by a code whose generators are cubes and wrapped planes; `E8` is that code's colour version; and
 the confinement half of the one-box inequality is the weight of odd wrapped flux.
+
+### 10.33 Flat connections, the kissing number as colour, and the orders
+
+Read as module texts: `Dec24/FlatConnections/FlatConnections`, `Dec24/PackingJoins/ColourKissing`,
+`Dec24/ColourLattice/{E8Models, Eisenstein, Orders}`, `Dec14/E8Anisotropy`.
+
+- `flatEquivHom`, `genusZ_eq_integral`, **`map_hol`** (the law of the curvature is
+  `Σ_k χ_k(W)/(k + 1)^{2g−1}` times Haar), `tendsto_ratio`, **`flat_density`**, `flat_density_two`,
+  `twisted_density`, `near_flat`, `zeta_from_flat_connections`. Not there: that this is the symplectic volume of
+  the moduli space (Witten), or Narasimhan–Seshadri.
+- **`kissingNumber_eight_eq_colour_states`**: OpenAI's `SpherePacking.kissingNumber 8` is
+  `24 + 8 · 27`, by `roots_states`.
+- `quark_states_iff`, **`charged_states_iff_unit`**, `colour_residue`, `eisEmbed_range` (the Bianchi order is
+  `𝓞(ℚ(ζ₃))`), `castQ_fluxOmega`, `ncard_eisenstein_norm`. `hurwitzOrder_eq_hurwitzQ`: three definitions of the
+  Hurwitz order are one set; `ncard_hurwitzQ_norm_prime`: `24(p + 1)` elements of norm `p`; `ihPow_eq_dk`: the
+  cycle weights of a Brandt mode and the rung recursions of the icosian tower and the exponent ladder are one
+  recursion. `cAEquiv`, `e8Iso`, `kneserMap`: the tree's several `E8`s are one, with the Kneser step carried along.
+- `E8Anisotropy`: `e8_defect_eq_tau` at `n = 1, 2, 3` by enumeration (10.1 is the proof for every `n`);
+  `milnor_pair_degree_four`: the roots of `E8 ⊕ E8` and `D16⁺` have degree-4 defects 16 and 40, so the isospectral
+  pair is told apart in degree 4.
+
+What it means for the whole: the gauge side's `ζ` is a count of representations of a surface group, and the
+packing side's 240 is a count of colour states; both are the charge of 10.31–10.32 read on a different object.
