@@ -1,0 +1,64 @@
+⚠ [8730/8788] Replayed AlpogeP05.P.M80258
+warning: Ports/AlpogeP05/AlpogeP05/P/M80258.lean:25:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M80258.lean:27:43: Variable name `hr` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hr
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [8742/8788] Replayed AlpogeP05.P.M03765
+warning: Ports/AlpogeP05/AlpogeP05/P/M03765.lean:75:13: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+⚠ [8759/8788] Replayed AlpogeP05.P.M10674
+warning: Ports/AlpogeP05/AlpogeP05/P/M10674.lean:105:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w520121`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [8767/8788] Replayed AlpogeP05.P.M19375
+warning: Ports/AlpogeP05/AlpogeP05/P/M19375.lean:35:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w478944.symm`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M19375.lean:36:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w858241`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Ports/AlpogeP05/AlpogeP05/P/M19375.lean:48:0: automatically included section variable(s) unused in theorem `AlpogeP05.w357961.w903466.w064423`:
+  [v767560 X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [v767560 X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✖ [8788/8788] Building AlpogeP05.P.M52006 (2.6s)
+trace: .> LEAN_PATH=/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/LeanArchitect/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/checkdecls/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean /Users/tomblackburn/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/tomblackburn/Developer/unified-field-lean/Ports/AlpogeP05/AlpogeP05/P/M52006.lean -o /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M52006.olean -i /Users/tomblackburn/Developer/unified-field-lean/.lake/build/lib/lean/AlpogeP05/P/M52006.ilean -c /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M52006.c --setup /Users/tomblackburn/Developer/unified-field-lean/.lake/build/ir/AlpogeP05/P/M52006.setup.json --json
+error: Ports/AlpogeP05/AlpogeP05/P/M52006.lean:138:23: unsolved goals
+B : Type u_1
+inst✝² : BooleanAlgebra B
+L : Type u_2
+inst✝¹ : w694147 L
+ι : BoundedLatticeHom B L
+inj : Function.Injective ⇑ι
+ν : Measure (w947144 B)
+inst✝ : IsFiniteMeasure ν
+hν : ∀ (b : B), ν.real (v487102 b) = val (ι b)
+closed : ∀ (b : ℕ → B), Monotone b → ∃ c, ι c = ⨆ n, ι (b n)
+E : Set (w947144 B)
+⊢ ∅ =ᵐ[ν] ∅
+warning: Ports/AlpogeP05/AlpogeP05/P/M52006.lean:159:16: `EventuallyEq.countable_iUnion` has been deprecated: Use `Filter.EventuallyEq.countable_iUnion` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.countable_iUnion` to `Filter.EventuallyEq.countable_iUnion x`).
+error: Lean exited with code 1
+Some required targets logged failures:
+- AlpogeP05.P.M52006
+error: build failed
+memguard: lowest available 25105 MB, largest Lean process 2676 MB, 4 s, done

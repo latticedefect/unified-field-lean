@@ -76,6 +76,23 @@ lean_lib «AlpogeZerosQ» where
   globs := #[.submodules `AlpogeZeros.Q]
   leanOptions := #[⟨`autoImplicit, true⟩, ⟨`relaxedAutoImplicit, true⟩]
 
+/-- Alpöge–Anonymous–Claude project-05, the same edition (`Arithmetic_part6of14`, `…part7of14`; Lean v4.34.1, Mathlib
+d13f23b7; Apache-2.0, Lean proofs attributed to Levent Alpöge, an anonymous collaborator and Claude): the import cone of
+`iocLeB : UniformImpl` (P.M69823) and `uniformCondition_12 : UniformCondition_11` (P.M19069), 2,254 modules under module
+names `AlpogeP05.*`, every declaration in `namespace AlpogeP05` (the release codes are project-zeros' too), repaired for
+this pin with `-- PORT:` lines (Tom 2026-12-25: `LogMaxCondition_2`), built only when targeted. Options are project-05's
+lakefile's: `P` here, `Q` in `AlpogeP05Q`. Notes: intake/raw/plans_2026-12-25/alpoge_p05_port/NOTES.md. -/
+lean_lib «AlpogeP05Port» where
+  srcDir := "Ports/AlpogeP05"
+  globs := #[.submodules `AlpogeP05.Backport, .submodules `AlpogeP05.P]
+  leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`maxSynthPendingDepth, (3 : Nat)⟩]
+
+/-- project-05's `Q` library, with its own options (`autoImplicit` and `relaxedAutoImplicit` on). -/
+lean_lib «AlpogeP05Q» where
+  srcDir := "Ports/AlpogeP05"
+  globs := #[.submodules `AlpogeP05.Q]
+  leanOptions := #[⟨`autoImplicit, true⟩, ⟨`relaxedAutoImplicit, true⟩]
+
 /-- OpenAI's Yang–Mills submission of 2026-10-28 (`intake/raw/yangmills_ym/submissions/openai-20261028/submission`; Lean
 v4.32.0, Mathlib 81a5d257) and ym_gap (`intake/raw/ym_gap_wick_2026-12-14/YMGap`, latticedefect/ym_gap @8fa51115): the 43
 modules the tree uses, the import cone of `RH.OpenaiLawBridge` and `ChallengeSpec`, under module names `OpenaiYm.*` and

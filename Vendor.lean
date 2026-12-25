@@ -12900,6 +12900,13 @@ import Vendor.Whole.Dec24.LehmerClasses.TauCongruences
 import Vendor.Whole.Dec24.LehmerClasses.TauEightyOne
 import Vendor.Whole.Dec24.LehmerClasses.TauFortyNine
 import Vendor.Whole.Dec24.LehmerClasses.TauOneTwentyFive
+import Vendor.Whole.Dec24.LehmerClasses.TauThreeSevenA
+import Vendor.Whole.Dec24.LehmerClasses.TauThreeSevenB
+import Vendor.Whole.Dec24.LehmerClasses.TauThreeSevenG1P1
+import Vendor.Whole.Dec24.LehmerClasses.TauThreeSevenG1P2
+import Vendor.Whole.Dec24.LehmerClasses.TauThreeSevenG2
+import Vendor.Whole.Dec24.LehmerClasses.TauThreeSevenG3
+import Vendor.Whole.Dec24.LehmerClasses.TauThreeSevenG4
 import Vendor.Whole.Dec24.LehmerClasses.TauTwentyThree
 import Vendor.Whole.Dec24.LehmerClasses.TauTwoAdic
 import Vendor.Whole.Dec24.LehmerClasses.TauTwoEleven
