@@ -15,6 +15,7 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part6
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralDeltaFifty
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralRungs
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralProof
 
 /-! The axioms of the theorems of `RH.SpectralShtuka` in every file of `Vendor/Whole/Dec24/SpectralShtuka/`. -/
 
@@ -322,3 +323,8 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralRungs
 #print axioms RH.SpectralShtuka.massGap_rank16_lt_fifty
 #print axioms RH.SpectralShtuka.delta_on_spin_circle_lt_fifty
 #print axioms RH.SpectralShtuka.delta_on_inner_horizon_lt_fifty
+#print axioms RH.SpectralShtuka.shtuka_picture_of_beal
+#print axioms RH.SpectralShtuka.shtuka_picture_5040_of_beal
+#print axioms RH.SpectralShtuka.matterTouch_lt_fifty
+#print axioms RH.SpectralShtuka.shtuka_picture_below_fifty
+#print axioms RH.SpectralShtuka.delta_phases_algebraic_of_schanuel_lt_fifty

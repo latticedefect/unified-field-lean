@@ -36,7 +36,7 @@ AREAS = [
      'RH.HeckeDimension']),
     ('placed', 'The holes placed', 'torus.html', ['RH.HolePlacement', 'RH.HoleRotation']),
     ('arith', 'abc, Frey, Beal, BSD', 'index.html#/live', ['RH.AbcRow', 'RH.AbcEffective', 'RH.AbcSubspace', 'RH.BealBridge', 'RH.FreyStitch',
-     'RH.FreyCollapse', 'RH.MordellWeil', 'RH.BsdRank', 'RH.FLTRamanujan', 'RH.ERHBridge']),
+     'RH.FreyCollapse', 'RH.MordellWeil', 'RH.BsdRank', 'RH.FLTRamanujan', 'RH.ERHBridge', 'RH.FourRows', 'RH.SpectralShtuka']),
 ]
 
 # the links: (from, to, short label, plain sentence, Lean statements)
@@ -129,6 +129,26 @@ LINKS = [
       'RH.IcosianTower.two_order', 'RH.IcosianTower.towerRung_succ', 'RH.InversionPath.fractal_tower',
       'RH.InversionPath.golden_divides_iff',
       'RH.InversionPath.turokX_root_of_unity', 'RH.InversionPath.turokX_fifth', 'RH.InversionPath.degree25_golden']),
+    ('arith', 'quad', 'Beal = local RH', 'Beal\'s conjugation branch inverts a Satake ratio exactly within the Ramanujan bound, and at p > 1 exactly when every zero of 1 − a p^{−s} + p p^{−2s} lies on Re s = ½: at the Brandt eigenvalues of every odd level, at the Frey curve\'s good primes, and for Δ, where it is Deligne at p. The tree\'s DeligneBound is Δ\'s local Riemann hypothesis at every prime and LehmerTau is Beal\'s admissibility of Δ\'s Satake ratios; both hold below 50, with τ certified on the tree\'s own tau.',
+     ['RH.SpectralShtuka.conj_inv_ratio_iff_local_rh', 'RH.SpectralShtuka.deligneBound_iff_local_rh',
+      'RH.SpectralShtuka.lehmerTau_iff_admissible', 'RH.SpectralShtuka.brandt_local_rh', 'RH.SpectralShtuka.frey_local_rh',
+      'RH.SpectralShtuka.fastEta_47', 'RH.SpectralShtuka.delta_local_rh_lt_fifty']),
+    ('arith', 'shtuka', 'Beal\'s flags = legs', 'A flag of OpenAI\'s Beal spectral inequality is a one-leg modification of ℤ², and fitting it is lying in its lattice; Beal\'s stability term is a slope deficit, all the flags are one modification, balanced with ∞ as a leg exactly at exp(−Σ w); his local height is the saturation\'s local degree, and at the Frey discriminant the sum is the Frey modification; by the product formula each leg is paid for at ∞, w·c ≤ S + j/2.',
+     ['RH.SpectralShtuka.flagMod_degChange', 'RH.SpectralShtuka.fits_mem', 'RH.SpectralShtuka.stable_summand_general',
+      'RH.SpectralShtuka.stable_sum_flagsMod', 'RH.SpectralShtuka.flagsInf_balancedInf_iff', 'RH.SpectralShtuka.sum_delta_rat',
+      'RH.SpectralShtuka.freyMod_eq_gcdMod', 'RH.SpectralShtuka.weight_mul_c_le']),
+    ('arith', 'inv', 'inverse-stable = hole', 'Beal\'s inverse-stable ratio sets are the holes: every ring map fixes or swaps a Satake pair, so its ratios are inverse-stable for every shape root; the Frey curve\'s ratios at a good prime are an admissible set for his bound; on the hole the inversion and complex conjugation both invert the horizon ratio.',
+     ['RH.SpectralShtuka.satake_inverseStable', 'RH.SpectralShtuka.frey_ratios', 'RH.SpectralShtuka.matter_ratio_inversion',
+      'RH.SpectralShtuka.matter_ratio_conj']),
+    ('arith', 'rapidity', 'Schanuel at the root', 'OpenAI\'s Schanuel gives their other three transcendence statements; under it the Frobenius angles of one Frey curve, and Δ\'s angles at the primes below 50, are algebraically independent with π.',
+     ['RH.FourRows.logIndependence_of_schanuel', 'RH.FourRows.schanuel_root', 'RH.FourRows.frey_angles_of_schanuel',
+      'RH.SpectralShtuka.delta_phases_algebraic_of_schanuel_lt_fifty']),
+    ('arith', 'zeta', 'Beal, BSD, Γ_ℂ', 'Beal\'s constant is the completed Dedekind zeta\'s log-derivative at 1 per degree (θ is ½ Γ_ℂ\'/Γ_ℂ(1)); Beal and abc leave finitely many Fermat–Catalan triples, each with one square; Fermat for cubes gives the rank of y² = x³ − 432; Beal\'s heights give the abc and BSD heights.',
+     ['RH.SpectralShtuka.theta_eq_gamma', 'RH.SpectralShtuka.beal_constant_eq_alpoge', 'RH.FourRows.fermat_catalan_beal',
+      'RH.FourRows.order_fermatCubic', 'RH.SpectralShtuka.naiveHeight_eq_sub_delta', 'RH.SpectralShtuka.absoluteLogHeight_eq_sub_delta']),
+    ('shtuka', 'zeta', 'Beal on the proof', 'With Beal\'s two conditions on Δ in place of Deligne and Lehmer the proof\'s shtuka picture follows; below 50 its whole Δ side holds with no hypothesis, the rank-16 gap at least the Ramanujan touch.',
+     ['RH.SpectralShtuka.shtuka_picture_of_beal', 'RH.SpectralShtuka.shtuka_picture_below_fifty',
+      'RH.SpectralShtuka.massGap_rank16_lt_fifty', 'RH.SpectralShtuka.gap16_touch_of_beal']),
 ]
 
 # statements built in the tree after the last regeneration of dag/graph.jsonl: name -> module. Each is checked in its
@@ -151,9 +171,31 @@ SINCE_GRAPH = {n: 'Vendor.Whole.Dec24.InversionPath.' + m for m, ns in {
     'FourCorners': ['cA_plane', 'twist_drops_out', 'four_e8_lattice', 'e8_tower_min', 'four_cubes_glue', 'plaquette_of_plaquettes'],
 }.items() for n in ('RH.InversionPath.' + x for x in ns)}
 SINCE_GRAPH['RH.QueensKerr.triple_solution_iff'] = 'Vendor.Whole.Dec23.QueensKerr.HoleTriple'
+for _m, _ns in {
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralShtuka': ['flagMod_degChange', 'fits_mem', 'sum_delta_rat'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralLegs': ['stable_summand_general', 'stable_sum_flagsMod', 'flagsInf_balancedInf_iff'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralInversion': ['satake_inverseStable', 'frey_ratios', 'matter_ratio_inversion',
+                                                            'matter_ratio_conj'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralInfinity': ['weight_mul_c_le'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins': ['conj_inv_ratio_iff_local_rh', 'freyMod_eq_gcdMod',
+                                                        'naiveHeight_eq_sub_delta', 'absoluteLogHeight_eq_sub_delta'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralLevels': ['deligneBound_iff_local_rh', 'lehmerTau_iff_admissible',
+                                                         'brandt_local_rh', 'frey_local_rh'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralConstants': ['theta_eq_gamma', 'beal_constant_eq_alpoge'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47': ['fastEta_47'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralDeltaFifty': ['delta_local_rh_lt_fifty'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralRungs': ['massGap_rank16_lt_fifty', 'gap16_touch_of_beal'],
+    'Vendor.Whole.Dec24.SpectralShtuka.SpectralProof': ['shtuka_picture_of_beal', 'shtuka_picture_below_fifty',
+                                                        'delta_phases_algebraic_of_schanuel_lt_fifty'],
+}.items():
+    for _n in _ns:
+        SINCE_GRAPH['RH.SpectralShtuka.' + _n] = _m
+for _n in ['logIndependence_of_schanuel', 'schanuel_root', 'frey_angles_of_schanuel', 'fermat_catalan_beal', 'order_fermatCubic']:
+    SINCE_GRAPH['RH.FourRows.' + _n] = 'Vendor.Whole.Dec24.FourRows.FourRows'
 
 LABEL_T = {('codes', 'quad'): 0.2, ('cosmos', 'zeta'): 0.3, ('cosmos', 'inv'): 0.3, ('inv', 'holes'): 0.75, ('inv', 'shtuka'): 0.7,
-           ('arith', 'inv'): 0.12, ('arith', 'rapidity'): 0.25, ('zeta', 'inv'): 0.2}   # where along a link its label sits, when the middle is taken
+           ('arith', 'inv'): 0.12, ('arith', 'rapidity'): 0.25, ('zeta', 'inv'): 0.2, ('arith', 'quad'): 0.35,
+           ('arith', 'shtuka'): 0.4, ('shtuka', 'zeta'): 0.6}   # where along a link its label sits, when the middle is taken
 
 HUBS = {'quad': ('The Hecke quadratic', 'X² − λX + q'), 'rapidity': ('The rapidity', 'η = ½ log q'), 'table': ('The table', 'PGL₂(ℤ)\\ℍ'),
         'inv': ('The inversion', 'u ↦ u⁻¹')}

@@ -12298,6 +12298,7 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralInversion
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLegs
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLevels
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralProof
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralRungs
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralShtuka
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau
