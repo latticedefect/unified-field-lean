@@ -13050,6 +13050,8 @@ import Vendor.Whole.Dec24.WavePrimeDoor.Satake
 import Vendor.Whole.Dec24.WittRoots.AutD16
 import Vendor.Whole.Dec24.WittRoots.Axioms.WittRoots
 import Vendor.Whole.Dec24.WittRoots.Classify
+import Vendor.Whole.Dec24.WittRoots.Genus16
+import Vendor.Whole.Dec24.WittRoots.Genus16Defs
 import Vendor.Whole.Dec24.WittRoots.Identify
 import Vendor.Whole.Dec24.WittRoots.Interface
 import Vendor.Whole.Dec24.WittRoots.RealInterface
