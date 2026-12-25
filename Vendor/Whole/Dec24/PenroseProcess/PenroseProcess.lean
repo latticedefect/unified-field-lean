@@ -50,7 +50,8 @@ squared axis ratio and the flattening. At the Ramanujan edge `λ = 2√q` it is 
 
 What is not here: that a causal momentum crossing the horizon has `E ≥ Ω₊ L` is not derived from the metric, it is the condition in
 `area_grows_iff`; the split is stated for turning points that are given, and no orbit is constructed; Wald's bound for a body that
-does not start from rest is not stated.
+does not start from rest is not stated. The holes with more rotation planes, in every even dimension, and the join of the share to
+the Yang–Mills stiffness are in `MyersPerryProcess.lean`.
 
 On the proof path: the `½` of the extremal hole, `M_irr²/M² = ½`, is the real part of the share on the critical line, and off the
 line the two shares `α/(α + β)`, `β/(α + β)` are those of the two horizons that `r ↦ 2M − r` exchanges.

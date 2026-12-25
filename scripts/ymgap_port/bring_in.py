@@ -37,7 +37,7 @@ IMPORTS = {
 }
 for x in ['WickAngle', 'LadderGap', 'HalfBlock', 'E8Block', 'Level167Curves', 'Ramanujan167a', 'Ramanujan167b', 'Level23',
           'Flip167', 'HorizonFlip', 'SurfaceGravity', 'ErgoHecke', 'ZeroPair', 'BlockAndCurve', 'QuaternionLadder', 'NormTwo',
-          'LadderBridge', 'PlaquetteCell']:
+          'LadderBridge', 'PlaquetteCell', 'ErgoStiffness', 'HoloCoupling']:
     IMPORTS['YMGap.' + x] = [HERE + x]
 
 # OpenAI modules to copy into the port (module name in the submission -> same name under `OpenaiYm.`).
@@ -109,6 +109,47 @@ FILES = {
                        "(`SliceGaussLaw`, `periodZ`, `Spectrum`), which imports OpenAI's whole construction."),
         ],
         repairs=[],
+    ),
+    # The stiffness of a pair of levels and its reading as the inner horizon's share of the area (Tom 2026-12-24, on the
+    # Penrose process: "we don't have area law?"), for `Vendor/Whole/Dec24/PenroseProcess`.
+    'ErgoStiffness': dict(
+        drop=['YMGap.PlaquetteLevels'],
+        extra=[],
+        cuts=[
+            (136, 165, "the source's section \"The stiffness is the ergosphere\" (`ergoOut_equator`, `ergoOut_pole`, "
+                       "`ergo_thickness`, `pairStiff_eq_ergo`) is cut here: it needs `ergoOut` of ym_gap's `CubeA1gTouch`, "
+                       "which is not in this build."),
+            (213, 286, "the source's sections \"On `E₈`\" and \"The door\" (`stiffE`, `stiffE_odds`, `stiffE_eq_stiffOf`, "
+                       "`stiffE_iterate`, `stiffE_iterate_le`, `A1gStiffRungsAt`, `a1gRungAt_of_stiffRungs`) are cut here: "
+                       "they need ym_gap's `E8Touch` and `PlaquetteLevels` (`touchE`, `propagator_iterate`, `A1gRungAt`), "
+                       "which import OpenAI's whole construction."),
+        ],
+        repairs=[
+            ("open YangMills.E8Block YangMills.CubeSkeleton YangMills.PlaquetteLevels YangMills.BraidTime\n"
+             "open YangMills.GoldenCubeGap\nopen YM YM.Lattice YM.Slice Filter",
+             "open Filter -- PORT: the source also opened `YangMills.E8Block`, `CubeSkeleton`, `PlaquetteLevels`, `BraidTime`, "
+             "`GoldenCubeGap`, `YM`, `YM.Lattice` and `YM.Slice`, used only in the ranges cut below."),
+        ],
+    ),
+    'HoloCoupling': dict(
+        drop=['YMGap.FoldTerminal'],
+        extra=[],
+        cuts=[
+            (94, 275, "the source's parts 2 to 5 (`nodeSpec`, `excited_node`, `p_node_le`; `holoE`, `holoE_eq`, `psi_sq`, "
+                      "`holoE_up`, `holoE_up_iterate`; `holoE_nonneg`, `phi_inv_pow_le_one`, `node_closure`, `node_tendsto`; "
+                      "`HoloNodeAt`, `defect_tendsto_of_holoNode`, `FamilyTrajectoryHoloNode`, "
+                      "`periodDefectConnected_of_trajectoryHoloNode`, `jointExistenceWithGapConnected_of_holoNode_foldCorr`, "
+                      "`jointExistenceWithGap_of_holoNode_foldCorr`) are cut here: they need `Spectrum` and `LevelCount` of "
+                      "ym_gap's `FoldTerminal` chain, `psi_sq_pos`, `par_iter_pos` and `perp_iter_pos` of ym_gap's "
+                      "`PlaquetteLevels`, and OpenAI's `JointExistenceWithGap`, none of which is in this build."),
+        ],
+        repairs=[
+            ("open YM YM.Lattice YangMills.TorusLattice YangMills.CompressionDoor YangMills.ConnectedStart YangMills.VitaliDoor\n"
+             "open YangMills.TrajectoryDoor YangMills.TraceConcentration YangMills.E8Block YangMills.CubeSkeleton",
+             "-- PORT: the source opened `YM`, `YM.Lattice`, `YangMills.TorusLattice`, `CompressionDoor`, `ConnectedStart`, "
+             "`VitaliDoor`, `TrajectoryDoor`, `TraceConcentration`, `E8Block` and `CubeSkeleton` here, used only in the range cut "
+             "below."),
+        ],
     ),
 }
 

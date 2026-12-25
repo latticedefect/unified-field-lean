@@ -1,7 +1,35 @@
-import Vendor.Whole.Dec24.PenroseProcess.PenroseProcess
+import Vendor.Whole.Dec24.PenroseProcess.MyersPerryProcess
 
-/-! The axioms of the theorems of `RH.PenroseProcess`. -/
+/-! The axioms of the theorems of `RH.PenroseProcess`, in `PenroseProcess.lean` and `MyersPerryProcess.lean`, and of the two
+ym_gap modules brought into the build for them. -/
 
+#print axioms RH.PenroseProcess.mpAreaUnit_eq
+#print axioms RH.PenroseProcess.mpAreaUnit_kerr
+#print axioms RH.PenroseProcess.mpKappa_pos
+#print axioms RH.PenroseProcess.mp_first_law
+#print axioms RH.PenroseProcess.mp_area_grows_iff
+#print axioms RH.PenroseProcess.mpAreaUnit_static
+#print axioms RH.PenroseProcess.mpAreaUnit_static_iff
+#print axioms RH.PenroseProcess.mpIrr_eq
+#print axioms RH.PenroseProcess.mpIrr_ratio
+#print axioms RH.PenroseProcess.mpIrr_share
+#print axioms RH.PenroseProcess.mpMass_kerr
+#print axioms RH.PenroseProcess.mpIrr_share_kerr
+#print axioms RH.PenroseProcess.irrShare_eq_mp_ratio
+#print axioms RH.PenroseProcess.planes_share
+#print axioms RH.PenroseProcess.extremal_planes_half
+#print axioms RH.PenroseProcess.mpIrr_extremal
+#print axioms RH.PenroseProcess.extremal_ratio_strictAnti
+#print axioms RH.PenroseProcess.extremal_ratio_tendsto
+#print axioms RH.PenroseProcess.sqrt_six_bounds
+#print axioms RH.PenroseProcess.cell_irr
+#print axioms RH.PenroseProcess.cell_numbers
+#print axioms RH.PenroseProcess.partner_share
+#print axioms RH.PenroseProcess.area_eq_areaOut
+#print axioms RH.PenroseProcess.innerArea_eq_areaIn
+#print axioms RH.PenroseProcess.mined_eq_stiffness
+#print axioms RH.PenroseProcess.mined_eq_twist
+#print axioms RH.PenroseProcess.mp_stiffness
 #print axioms RH.PenroseProcess.irrSq_eq
 #print axioms RH.PenroseProcess.irrSqInner_eq
 #print axioms RH.PenroseProcess.mass_sq_two_horizons
@@ -46,3 +74,17 @@ import Vendor.Whole.Dec24.PenroseProcess.PenroseProcess
 #print axioms RH.PenroseProcess.shareC_re_half_iff
 #print axioms RH.PenroseProcess.share_line_iff
 #print axioms RH.PenroseProcess.share_attractor
+#print axioms YangMills.ErgoStiffness.hasDerivAt_twist
+#print axioms YangMills.ErgoStiffness.hasDerivAt_logTwist
+#print axioms YangMills.ErgoStiffness.hasDerivAt_slope
+#print axioms YangMills.ErgoStiffness.neg_deriv2_log_twistTrace
+#print axioms YangMills.ErgoStiffness.pairStiff_eq_velocity
+#print axioms YangMills.ErgoStiffness.pairStiff_odds
+#print axioms YangMills.ErgoStiffness.stiffOf_pos
+#print axioms YangMills.ErgoStiffness.stiffOf_le_iff
+#print axioms YangMills.ErgoStiffness.pairStiff_eq_stiffOf
+#print axioms YangMills.HoloCoupling.areaOut_eq
+#print axioms YangMills.HoloCoupling.areaIn_eq
+#print axioms YangMills.HoloCoupling.holo_eq
+#print axioms YangMills.HoloCoupling.pairStiff_eq_share
+#print axioms YangMills.HoloCoupling.holo_odds
