@@ -11560,6 +11560,7 @@ import Vendor.Whole.Dec24.FieldWeilLevels.WindowA
 import Vendor.Whole.Dec24.FieldWeilLevels.WindowB
 import Vendor.Whole.Dec24.FieldWeilLevels.ZeroSide
 import Vendor.Whole.Dec24.FlatConnections.FlatConnections
+import Vendor.Whole.Dec24.FlatConnections.NarasimhanSeshadri
 import Vendor.Whole.Dec24.FluxSpectrum.CharProduct
 import Vendor.Whole.Dec24.FluxSpectrum.CubeSphere
 import Vendor.Whole.Dec24.FluxSpectrum.KernelFlux
