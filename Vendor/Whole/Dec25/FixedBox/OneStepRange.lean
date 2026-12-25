@@ -255,13 +255,21 @@ theorem rest_small {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 16 / 25) :
     by_contra hcon
     push Not at hcon
     nlinarith [mul_lt_mul_of_pos_right hcon (by linarith : 0 < 6 + 3 / 2 * s)]
-  have p2 : s ^ 2 ≤ 16 / 25 * s := by nlinarith
-  have p3 : s ^ 3 ≤ 16 / 25 * s ^ 2 := by nlinarith [sq_nonneg s]
-  have a0 : 0 ≤ (1 - s / 6 + s ^ 2 / 36 - s ^ 3 / 216) / 2 := by nlinarith [sq_nonneg s]
+  have p2 : s ^ 2 ≤ 16 / 25 * s := by rw [sq]; exact mul_le_mul_of_nonneg_right h1 h0
+  have s2 : 0 ≤ s ^ 2 := sq_nonneg s
+  have hk : ∀ k : ℕ, s ^ (k + 2) ≤ (16 / 25) ^ k * s ^ 2 := fun k => by
+    rw [pow_add]; exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ h0 h1 k) s2
+  have p3 : s ^ 3 ≤ (16 / 25) ^ 1 * s ^ 2 := hk 1
+  have p4 : s ^ 4 ≤ (16 / 25) ^ 2 * s ^ 2 := hk 2
+  have p5 : s ^ 5 ≤ (16 / 25) ^ 3 * s ^ 2 := hk 3
+  have p6 : s ^ 6 ≤ (16 / 25) ^ 4 * s ^ 2 := hk 4
+  have p7 : s ^ 7 ≤ (16 / 25) ^ 5 * s ^ 2 := hk 5
+  norm_num at p3 p4 p5 p6 p7
+  have a0 : 0 ≤ (1 - s / 6 + s ^ 2 / 36 - s ^ 3 / 216) / 2 := by linarith
   have a2 : 1 - s / 3 + s ^ 2 / 12 - s ^ 3 / 54 ≤ 4 * rA s ^ 2 := by
     have h2 := pow_le_pow_left₀ a0 a1 2
     have h3 : 0 ≤ s ^ 4 := by positivity
-    have h4 : s ^ 5 ≤ 16 / 25 * s ^ 4 := by nlinarith
+    have h4 : s ^ 5 ≤ 16 / 25 * s ^ 4 := by rw [pow_succ, mul_comm]; exact mul_le_mul_of_nonneg_right h1 h3
     have h5 : 0 ≤ s ^ 6 := by positivity
     have e : 4 * ((1 - s / 6 + s ^ 2 / 36 - s ^ 3 / 216) / 2) ^ 2 =
         1 - s / 3 + s ^ 2 / 12 - s ^ 3 / 54 + (3 * s ^ 4 / 1296 - 2 * s ^ 5 / 7776 + s ^ 6 / 46656) := by ring
@@ -283,17 +291,16 @@ theorem rest_small {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 16 / 25) :
     have h3 : 0 ≤ s ^ 4 := by positivity
     rw [hQ]
     linarith [show (1 + s / 2 + s ^ 2 / 12) ^ 2 = 1 + s + 5 / 12 * s ^ 2 + s ^ 3 / 12 + s ^ 4 / 144 by ring]
-  have p4 : s ^ 4 ≤ (16 / 25) ^ 2 * s ^ 2 := by nlinarith [sq_nonneg s]
-  have p5 : s ^ 5 ≤ (16 / 25) ^ 3 * s ^ 2 := by nlinarith [sq_nonneg s, mul_le_mul_of_nonneg_left p4 h0]
-  have p6 : s ^ 6 ≤ (16 / 25) ^ 4 * s ^ 2 := by nlinarith [sq_nonneg s, mul_le_mul_of_nonneg_left p5 h0]
-  have p7 : s ^ 7 ≤ (16 / 25) ^ 5 * s ^ 2 := by nlinarith [sq_nonneg s, mul_le_mul_of_nonneg_left p6 h0]
-  have hP0 : 0 ≤ P := by rw [hP]; nlinarith [sq_nonneg s]
+  have hP0 : 0 ≤ P := by rw [hP]; linarith
   refine (J_one_upper (by linarith) (by linarith)).trans (le_trans ?_ (mul_le_mul hPle hQle (by rw [hQ]; positivity) (hP0.trans hPle)))
   have e : P * Q = 103 / 100 + (203 / 100) * s + (103 / 100 * (5 / 12) + 1 - 1 / 12) * s ^ 2 +
       (103 / 1200 + 5 / 12 - 1 / 12 - 1 / 24) * s ^ 3 + (1 / 12 - 5 / 144 - 1 / 24 - 1 / 54) * s ^ 4 -
       (1 / 144 + 5 / 288 + 1 / 54) * s ^ 5 - (1 / 288 + 5 / 648) * s ^ 6 - 1 / 648 * s ^ 7 := by rw [hP, hQ]; ring
   rw [e]
-  nlinarith [p2, p3, p4, p5, p6, p7]
+  have q : 1 + 4 * s / 2 + (4 * s) ^ 2 / 12 + (4 * s) ^ 3 / 144 + (4 * s) ^ 4 / 2880 + 11 / 864000 * (4 * s) ^ 5 =
+      1 + 2 * s + 4 / 3 * s ^ 2 + 4 / 9 * s ^ 3 + 4 / 45 * s ^ 4 + 176 / 13500 * s ^ 5 := by ring
+  rw [q]
+  linarith
 
 /-- The number that decides the entry: below `1/14`. -/
 theorem entry_number {s : ℝ} (h0 : 0 ≤ s) (h1 : s ≤ 16 / 25) :
