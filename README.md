@@ -2,11 +2,71 @@
 
 This project works toward one theory of number theory and physics, written in Lean 4 and checked by its kernel.
 
-The Riemann hypothesis and its generalisation to Dirichlet `L`-functions are proved here, through proofs ported from OpenAI
-and from grh-compact. So is the rank statement of Birch and Swinnerton-Dyer, through OpenAI's proof. They are now inputs. The two targets being worked on are quantum gravity near a singularity and the
-Yang–Mills mass gap. Both are open.
+It holds Lean proofs of the Riemann hypothesis, of its extensions to number fields, Dirichlet characters and Artin
+representations, of the abc conjecture, of Beal's conjecture, and of the rank statement of Birch and Swinnerton-Dyer, and it
+is joined to OpenAI's proof that four-dimensional Yang–Mills theory exists. Most of these proofs were written by others and
+are ported here; their authors are named below. What this project adds is the claim that they are statements about one
+object, and the Lean that ties each of them to that object and to the others.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
+
+## The mathematics
+
+**One hole at each prime.** At a prime `q` take the quadratic `X² − λX + q`. Its two roots are read in several ways, and each
+reading is a theorem here. They are the two Frobenius roots at `q`. They are the two sides, `q^s` and `q^(1−s)`, of an Euler
+factor. And they are twice the two horizons of a rotating black hole of mass `λ/4` and spin `√q/2`. One map, `r ↦ (q/4)/r`,
+exchanges the horizons. The inequality `λ² ≤ 4q` is Ramanujan's bound, Hasse's bound, "the hole has no real horizon" and
+"the zero lies on `Re s = ½`", all at once.
+
+**The glue.** The holes at the different primes are tied together in a finite set of classes: lattices of one kind, or
+supersingular elliptic curves modulo a prime. At each prime there is a step that sends a class to its neighbours. One state
+is left alone by every step, the uniform one; it plays the part of the vacuum, and of light. Everything else is matter, and
+the one number that matters is how much a step shrinks it. That number is Ramanujan's bound on the supersingular curves, the
+gap `691·t(p)` between the two even unimodular lattices of rank 16, the mass gap of a lattice gauge theory, and, for the zeta
+function itself, the zeros lying on the line.
+
+**The balance.** Each of the global theorems above is closed in the same way. An object is changed at finitely many primes,
+the change is measured at every prime and at infinity, and the measurements add up to zero or keep one sign. This is the
+product formula. Here its form is a lattice changed at finitely many places, infinity among them, whose total change of degree
+is zero.
+
+**Physics comes in by derivation.** Starting from Einstein's vacuum equations, written in Lean: near a singularity the
+universe moves as a billiard on the modular table. With a named choice of quantisation its states are the Hecke waves, all
+on `Re s = ½`. Between its horizons a Kerr black hole is such a universe. The torus of its two symmetries has covers of degree
+`p` that are again solutions, `log p` earlier in time, and summing a wave over them is the Hecke operator at `p`. For the hole
+of a prime the inner end of the torus is the degree-`p` cover of the outer end.
+
+**One engine under two sets of proofs.** OpenAI's proofs (the extended Riemann hypothesis, abc, Beal, the rank statement)
+and Levent Alpöge's were written independently. Alpöge's are the extended Riemann hypothesis and Artin's conjecture, ported
+here, and the rest of his forty-one statements, among them abc over number fields, effective Mordell and Zilber–Pink, read in
+the edition published with Andrew Sutherland's report. Read side by side, the two sets run on the same new object: a price on
+tensors placed at points of the plane. It adds under tensor product, never rises under a local operation, scales with the
+positions, and obeys a product formula over all primes and infinity. In Lean so far: the two prices charge the same width and
+the same cost for a shared tensor (`RH.PictureJoins.width_eq_w844658`, `w830936_shared_eq_label_cost`). The map between the
+two structures, and between their two product formulas, is being written.
+
+The full account, with every body of work, where each pair already meets in Lean, and the places where the same object is on
+disk twice with no Lean between, is [dag/plans/2026-12-25_big_picture.md](dag/plans/2026-12-25_big_picture.md).
+
+## What we are proving
+
+- **That the theorems are one.** Each join is a Lean theorem saying that an object of one proof is an object of another.
+  Among those written: the walk on supersingular curves has a gap in the Yang–Mills transfer operator's own definition, at
+  every prime level (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`); the inner horizon of a prime's hole turns at the
+  Wilson factor of that prime's coupling (`inner_omega_eq_wilson`); the curve of the Schwarzschild epoch, the congruent-number
+  curve and the auxiliary curve of OpenAI's rank proof are one curve (`schwarzschild_epoch_eq_cn_one`, `aux_weier_eq_cn_one`);
+  the rank of an elliptic curve, and the central order of a Hecke wave that satisfies Ramanujan's bound, are the same residue
+  of the densities at the primes (`RH.DensityFunctional.rank_residue`, `wave_rank_residue`).
+- **Quantum gravity at one point of space.** The chain from Einstein's equations to the Hecke waves is a theorem of 45
+  clauses (`RH.GravityLaw.Root.RootI`). Left: Ramanujan's bound and the zeros for the waves, the symmetric square, and the
+  classical limit wave by wave.
+- **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap at strong coupling, uniform in the volume
+  (`RH.TransferOperator.uniformGap_small`), and at every coupling in two dimensions. Open: the gap at weak coupling, where
+  OpenAI's theory lives.
+- **Quantum gravity for the whole metric.** A Lean statement (`RH.GravityLaw.Root.RootII`), not yet proved.
+
+[LIVE_PROOF.md](LIVE_PROOF.md) lists every link of the gravity and Yang–Mills chains, with its Lean name if it is proved and
+what it needs if it is open.
 
 ## What is proved
 
@@ -28,16 +88,38 @@ Yang–Mills mass gap. Both are open.
 The theorems that took the rank statement as a hypothesis are restated without it in
 [WeakBSDApplied.lean](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean).
 
-## What is being proved now
+Further results, by subject:
 
-[LIVE_PROOF.md](LIVE_PROOF.md) lists every link of both chains, with its Lean name if it is proved and what it needs if it is
-open.
+| Statement | Lean name | Where the proof comes from |
+|---|---|---|
+| Artin's conjecture: every nontrivial irreducible Artin `L`-function is entire; and its zeros in the strip are on the line | `RH.AlpogePortTargets.artinHolomorphy`, `artinGRH` | Alpöge's proof, ported |
+| The abc conjecture | `RH.AbcRow.conjecture` | OpenAI's proof, ported |
+| Beal's conjecture, and with it Fermat's last theorem without modularity | `OAI.NumberTheory.Beal.conjecture`, `fermatLastTheorem` | OpenAI's proof, ported |
+| Szpiro's, Hall's and Lang's conjectures for elliptic curves over ℚ, from abc | `RH.FourRows.szpiro_of_abc`, `hall_of_abc`, `lang_of_abc` | this project, on OpenAI's abc and Alpöge's implications, ported |
+| Ogg's theorem: the supersingular `j`-invariants are all in `𝔽_p` exactly at the primes dividing the order of the Monster | `RH.OggTheorem.ogg` | this project |
+| The even unimodular lattices of rank 8, 16 and 24: one, two and twenty-four classes (Mordell, Witt, Niemeier) | `RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier` | this project |
+| The walk between `E8 ⊕ E8` and `D16⁺` has one vacuum and a positive gap at every prime | `RH.D16Rung.massGap_lattices_every_prime` | this project |
+| `E8` and the Leech lattice are the densest packings in dimensions 8 and 24 | `RH.PackingJoins.spherePackingConstant_eight`, `spherePackingConstant_twentyFour` | Math Inc's proofs, joined to this project's lattices |
+| From Einstein's equations to the Hecke waves, 45 clauses | `RH.GravityLaw.Root.RootI` | this project |
+| No zero of a Hecke wave's `L`-function on the edge of its strip | `RH.GravityLaw.Root.waveEdge` | this project |
+| Mode stability of the Kerr black hole for scalar waves at real frequency | `RH.GravityLaw.Greybody.hole_noMode_all` | this project |
+| A mass gap in two-dimensional lattice Yang–Mills at every coupling | `RH.TwoDTransfer.uniformGap2D` | this project |
+| The supersingular Hecke step at every prime level has a gap, in the transfer operator's definition | `RH.PictureJoins.brandt_hasRatio_every_level_supplied` | this project, on the row for Ramanujan's bound above |
+| OpenAI's price and Alpöge's price charge the same width | `RH.PictureJoins.width_eq_w844658` | this project, on both ports |
 
-- **Quantum gravity at one point of space.** Near a spacelike singularity, the quantum states of Einstein's equations should be
-  the Hecke waves of the modular billiard table. Proved so far: the equations in Lean, the wave basis, Weyl's law for it, and the
-  table's walls as a limit of the real potential. Open: the target as one Lean statement, and the classical limit.
-- **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap at strong coupling, uniform in the volume
-  (`RH.TransferOperator.uniformGap_small`). Open: a gap at weak coupling, and carrying it to the continuum.
+## What is open
+
+Each is a named Lean statement, not yet a theorem.
+
+- The mass gap of four-dimensional Yang–Mills at weak coupling (`RH.OneBox.SmallBox` at OpenAI's coupling).
+- For the Hecke waves: Ramanujan's bound, the zeros on the line, the symmetric square (`RamanujanPetersson`,
+  `WaveZerosOnLine`, `SymSqEntire` in `RH.GravityLaw.Root.OpenInputs`), and the classical limit wave by wave.
+- Quantum gravity for the whole metric (`RH.GravityLaw.Root.RootII`).
+- The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate definition;
+  two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture).
+- OpenAI's price and Alpöge's price as one structure, and their two product formulas as one statement.
+- Four statements of transcendence (Schanuel's conjecture and three consequences) are here as statements only; their proofs
+  are not in the repository.
 
 ## Check it yourself
 
@@ -62,6 +144,7 @@ Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.le
 
 | Path | What it holds |
 |---|---|
+| [dag/plans/2026-12-25_big_picture.md](dag/plans/2026-12-25_big_picture.md) | the big picture: every body of work and how they are one |
 | [LIVE_PROOF.md](LIVE_PROOF.md) | the two targets, link by link |
 | [dag/STATE.md](dag/STATE.md) | the state of the whole project |
 | [dag/YM_MAP.md](dag/YM_MAP.md), [dag/ROUTES.md](dag/ROUTES.md) | the Yang–Mills map; the routes to the Riemann hypothesis, read off Lean |
