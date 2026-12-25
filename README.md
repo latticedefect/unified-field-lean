@@ -199,6 +199,12 @@ this project proves is that they, gravity and gauge theory are statements about 
   (`RH.DensityFunctional.hohenberg_kohn`); the wave's `L`-function is `ζ(2σ)` times one functional of them
   (`wave_functional`); and the rank of an elliptic curve over ℚ is minus the residue, at the centre, of the excess of
   its densities, with no hypothesis (`rank_density_curve_unconditional`).
+- **Birch and Swinnerton-Dyer on the shtuka.** The savings of OpenAI's rank proof at all the primes are one change of
+  the lattice `ℤ²`, balanced with infinity as a place exactly at the scale `1/N` (`quotInf_balancedInf_iff`). Its moduli
+  is the points of the curve modulo `p`, glued by the graph of Frobenius, so the proof's local model is a shtuka with one
+  leg at `p` whose Frobenius is the curve's own (`frobShtuka`, `frobModuli_pointFrobeniusAt`). The intersection numbers
+  of the graphs of Frobenius are the traces of its Hecke powers (`trace_heckeOp_pow`), and Hasse's bound `a² ≤ 4p` is the
+  positivity of those graphs (`ramanujan_iff_graphPositive`).
 - **Beal on the shtuka.** A flag of OpenAI's proof of Beal is a one-leg change of the lattice `ℤ²`, and fitting a flag is
   lying in its lattice (`flagMod_degChange`, `fits_mem`). Beal's conjugation branch inverts a Satake ratio exactly when
   the Riemann hypothesis holds for that Euler factor (`conj_inv_ratio_iff_local_rh`). Deligne's bound for `Δ` is that

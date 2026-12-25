@@ -2033,3 +2033,24 @@ Ranks, Space}`.
 What it means for the whole: the plane `U` is the one thing that separates what the tree calls the same and
 different: lattices that differ at rank `n` and agree at `n + 2` differ exactly by a cusp form in their theta
 functions (nothing at weight 8, `48Δ` at weight 12).
+
+### 10.29 The rank proof's local model is a shtuka
+
+Read as module texts: `Dec20/BsdRank/{QuotientShtuka, RankEquality, FrobeniusGraphs, FrobeniusModuli}`.
+(`Dec19/MordellWeil` is 84 files without module texts, a port of Stoll's Mordell–Weil theorem; not read.)
+
+- `graphNum_frobenius`, `graphPositive_iff`, **`ramanujan_iff_graphPositive`**: the normalised intersection numbers
+  of the graphs of Frobenius powers on `C × C` are the exponent ladder `(αʲ + βʲ)/p^{j/2}`, and the form on their
+  span is positive semidefinite exactly when `a² ≤ 4p`. `commonQuotientMod_degChange`: the paper's common quotient
+  mod `pᵏ` is a one-leg modification of `ℤ²` with change of degree `−k log p`.
+- `quotMod_degChange_eq_sum`, **`quotInf_balancedInf_iff`**, `sqrt_inv_eq_prod`: all the primes of a modulus `N`
+  as one modification, balanced with `∞` exactly at `c = 1/N`; the length factor at `∞` is the product of the
+  paper's weights `p^{−v_p(N)/2}`.
+- `frobModuli`, `frobModuli_pointFrobeniusAt`, **`trace_heckeOp_pow`**, **`frobShtuka`**: the moduli is `W(L)` with
+  the one-leg step the graph of Frobenius; the trace of the `j`-th Hecke power is the number of fixed points of
+  `πʲ`, the paper's `Γ₀·Γ_j`; the balanced common quotient with this moduli is an `AbsShtukaInfPt` with leg `p`.
+- `order_unique`, `order_eq_rank`, `order_pos_iff_exists_canon_pos`: the rank statement on the tree's Mordell–Weil
+  rank and canonical height (hypothesis `WeakBSD`, since proved in the tree, 10.20).
+
+What it means for the whole: the fourth of the big ported proofs is also read on the one object, as a balanced
+modification with `∞` as a leg whose Frobenius is the curve's.
