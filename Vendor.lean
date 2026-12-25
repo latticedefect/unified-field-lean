@@ -13240,6 +13240,7 @@ import Vendor.Whole.Dec25.ToricCode.CodeTransform
 import Vendor.Whole.Dec25.ToricCode.EdgeCode
 import Vendor.Whole.Dec25.ToricCode.EdgeDual
 import Vendor.Whole.Dec25.ToricCode.FaceDistance
+import Vendor.Whole.Dec25.ToricCode.FluxArea
 import Vendor.Whole.Dec25.ToricCode.TensorPlanes
 import Vendor.Whole.Dec25.ToricCode.TensorSquare
 import Vendor.Whole.Dec25.ToricCode.WalshDual
