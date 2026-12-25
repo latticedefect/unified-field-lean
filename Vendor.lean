@@ -13257,6 +13257,7 @@ import Vendor.Whole.Dec25.ToricCode.FaceDistance
 import Vendor.Whole.Dec25.ToricCode.FluxArea
 import Vendor.Whole.Dec25.ToricCode.PlaneAmplitude
 import Vendor.Whole.Dec25.ToricCode.PlaneWitness
+import Vendor.Whole.Dec25.ToricCode.SheetTension
 import Vendor.Whole.Dec25.ToricCode.TensorPlanes
 import Vendor.Whole.Dec25.ToricCode.TensorSquare
 import Vendor.Whole.Dec25.ToricCode.WalshDual
