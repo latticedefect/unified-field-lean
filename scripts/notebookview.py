@@ -208,7 +208,38 @@ def rg(names, roots):
         if d:
             hits[d.group(2).rstrip('.').rsplit('.', 1)[-1]].append({'path': m.group(1), 'line': int(m.group(2)), 'kind': d.group(1),
                                                                    'name': d.group(2), 'src': m.group(3)})
+    for h in fills(roots):
+        last = h['name'].rsplit('.', 1)[-1]
+        if last in names:
+            hits[last].append(dict(h))
     return hits
+
+# Theorems made by a command and not written as `theorem`: `fill_root src` (RH.RootFill) and `tie_fill src [as name]`
+# (RH.TieOutFill). The name is the one the command gives, inside the namespace open at the line.
+FILL = re.compile(r"^\s*(tie_fill|fill_root)\s+(\S+)(?:\s+as\s+(\S+))?\s*$")
+FILLS = {}
+def fills(roots):
+    key = tuple(roots)
+    if key not in FILLS:
+        r = subprocess.run(['rg', '--no-ignore', '--hidden', '-n', '--no-heading', '--with-filename', '--sort', 'path', '-g', '*.lean',
+                            '-g', '!.lake/*/.lake/**', '-e', r'^\s*(tie_fill|fill_root)\s+\S+'] + list(roots), cwd=ROOT,
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8')
+        out = []
+        for ln in r.stdout.split('\n'):
+            m = re.match(r'(.*?\.lean):(\d+):(.*)$', ln)
+            f = m and FILL.match(m.group(3))
+            if not f:
+                continue
+            n = f.group(3)
+            if not n:
+                n = f.group(2)
+                n = n[3:] if n.startswith('RH.') else n
+                n = n[7:] if f.group(1) == 'tie_fill' and n.startswith('TieOut.') else n
+                n = re.sub(r'_vendored$', '', n)
+                n = re.sub(r'_of_(rh|RH|riemannHypothesis|everyCharacter)$', '', n)
+            out.append({'path': m.group(1), 'line': int(m.group(2)), 'kind': 'theorem', 'made': True, 'name': n, 'src': m.group(3)})
+        FILLS[key] = out
+    return FILLS[key]
 
 FILES = {}
 def lines(path):
@@ -246,6 +277,8 @@ def fullname(h):
 def statement(h):
     """The declaration as written: a theorem up to its `:=`, a definition with its body; at most CAP lines."""
     src = lines(h['path'])[h['line'] - 1:h['line'] - 1 + 80]
+    if h.get('made'):                       # a theorem made by `fill_root` or `tie_fill`: the command's line
+        return clip(src[:1])
     if h['kind'] == 'field':
         pad = len(src[0]) - len(src[0].lstrip())
         out = src[:1]
@@ -293,6 +326,8 @@ def clip(ls):
 
 def has_sorry(h):
     """Does the declaration's own text use `sorry` (comments aside)?"""
+    if h.get('made'):
+        return False
     ls = lines(h['path'])
     out = [ls[h['line'] - 1]]
     for ln in ls[h['line']:]:
