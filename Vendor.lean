@@ -13309,6 +13309,10 @@ import Vendor.Whole.Dec25.CongruentNumbers.Twist
 import Vendor.Whole.Dec25.CongruentNumbers.TwistAtlas
 import Vendor.Whole.Dec25.CongruentNumbers.Two
 import Vendor.Whole.Dec25.CongruentNumbers.TwoAdic
+import Vendor.Whole.Dec25.EichlerHurwitz.Hecke
+import Vendor.Whole.Dec25.EichlerHurwitz.HurwitzRep
+import Vendor.Whole.Dec25.EichlerHurwitz.SymPower
+import Vendor.Whole.Dec25.EichlerHurwitz.UnitInvariants
 import Vendor.Whole.Dec25.GrassmannLevels.AngularKernel
 import Vendor.Whole.Dec25.GrassmannLevels.GramForm
 import Vendor.Whole.Dec25.GrassmannLevels.Levels
