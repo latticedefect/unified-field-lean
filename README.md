@@ -69,7 +69,22 @@ this project proves is that they, gravity and gauge theory are statements about 
 
 - **Gravity.** Hecke operators are derived from Einstein's equations: the degree-`p` covers of the symmetry torus of a
   solution are again solutions, and summing over them is `T_p` (`coverOp_eq_heckeOp`). From the vacuum equations to the
-  Hecke waves on the modular table is one theorem (`RH.GravityLaw.Root.RootI`).
+  Hecke waves on the modular table is one theorem (`RH.GravityLaw.Root.RootI`), and every step of it is here:
+  - near a singularity the vacuum solutions converge to a billiard on the modular table (`approach`,
+    `table_of_bianchiNine`), and the walls come out of the quantised constraint (`quantum_walls`);
+  - the Wheeler–DeWitt solutions evolve unitarily in the time `log s`, with Born's probability and an energy bounded below
+    (`born_probability`, `energy_spectrum`); for `N` points of space the Hamiltonian is self-adjoint with a simple lowest
+    state, and the points decouple at the singularity (`many_points`, `many_points_vacuum`);
+  - a cover of degree `N` multiplies Planck's constant and the circle by `N`, and the Hecke operators act on the
+    observables with Hecke's own multiplication law (`flow_degree`, `heckeObs_mul`);
+  - the `L`-function of a wave is its transform in area time over the covers, and the critical line is the sphere `r = a`
+    inside the hole, strictly between the horizons (`wave_laplace`, `critical_radius`); light is boosted between the
+    horizons and mass is rotated (`horizonBoost_multiplier`, `matter_rotation`);
+  - Hawking's radiation comes out of the Kerr metric with the Planck law at `T = κ₊/2π` (`hawking_metric`); the
+    Myers–Perry holes solve the vacuum equations in every even dimension (`myersPerry_solution`); the weak field has spin 2
+    and Newton's law;
+  - on the classical side, Mayer's transfer operator has determinants whose product is Selberg's zeta function, every
+    wave is a zero of one of them, and the odd trace formula holds (`waves_and_cycles`, `odd_trace_formula`).
 - **Gauge theory.** The partition function of SU(2) Yang–Mills on a surface of genus `g`, built on the lattice and taken
   to the continuum, has area transform `Γ(s) ζ(2s + 2g − 2)`; **the Riemann hypothesis is a statement about that
   partition function, at every genus, and it is proved in that form** (`RH.YangMillsTheta.lattice_yangMills_zeta`,
@@ -174,6 +189,11 @@ These are claims and conjectures. Each says what is already a theorem and what i
 12. **The energy of arithmetic is a functional of the primes' densities.** Proved: Hohenberg–Kohn for the Hecke waves,
     and the rank of an elliptic curve as a residue of the densities. Claim: there is a minimum principle, a Kohn–Sham
     equation for `L`-functions, whose ground state is on the critical line.
+
+13. **Ramanujan for the waves is the absence of a bulk time.** Proved: a hole has a wedge of bulk time exactly when it has
+    two horizons, and Ramanujan's conjecture for the Maaß waves holds exactly when no wave's hole has one
+    (`rp_iff_no_bulk_time`). Claim: the boundary at the horizon carries a chiral theory with the hole's left and right
+    temperatures, and the waves are its states.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.

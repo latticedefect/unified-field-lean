@@ -1796,3 +1796,36 @@ SpectralLevels, SpectralLehmer}`.
 
 What it means for the whole: Beal, Deligne, Lehmer and the rank are each read on the shtuka's own data (legs,
 gaps, densities), so the open nodes of the rank-16 picture are statements about counts of lattices.
+
+### 10.21 Gravity's quantum side: the walls derived, unitary evolution, many points, Hawking from the metric
+
+Read as module texts: `Dec24/GravityLaw/{CoverPlanck, KerrChiral, UnfoldedFlow, UnfoldedLattice, ManyPoints,
+QuantumWalls, MyersPerryVacuum, OpenaiTwo, Bogoliubov, ClassicalLimit, Linearised, Evolution, CoverClock,
+BianchiNine}` (the folder has about 60 top-level modules and as many sub-folders; Root/ was read for LIVE_PROOF).
+
+- `approach`, `table_of_bianchiNine`, `every_start`: vacuum Bianchi IX near the singularity converges to a billiard
+  folded into the record's tile by `W`; **`quantum_walls`**: from Einstein's constraint to the Hecke waves with the
+  curvature walls derived from the potential (taken, not derived: the ordering, and the odd sector).
+- `Evolution`: `U τ` unitary with `U τ ψ_j = e^{−iγ_jτ}ψ_j`, `schrodinger`, **`born_probability`**,
+  `energy_spectrum ⊂ [√(4π² − ¼), ∞)`. **`many_points`**, `many_points_vacuum`, `many_points_symmetry`: `N` points
+  on a circle, coupling `ε`, self-adjoint with eigenbasis, simple lowest state; Hecke at each point commutes only at
+  zero coupling. `exists_unfoldedFlow`: the lattice whose points are in `ℍ` has an evolution though it has no lowest
+  state at coupling 0 (`no_ground_state`).
+- **`flow_degree`**, `heckeObs_mul`, `integral_hecke`: a cover of degree `N` is the theory `(NL, Nħ)`; Hecke on
+  observables.
+- `wave_laplace`, **`critical_radius`**, `horizonBoost_multiplier`, `matter_rotation`, `golay_twist_matter`,
+  `closed_orbit_periods_independent`: the `L`-function as a transform in area time; the critical line as the sphere
+  `r = a`; the boost between the horizons multiplies by `p`; matter turns by `2θ`; the Golay twist's values are
+  matter; the periods `2 log p` are independent over `ℚ`.
+- **`bulk_time_iff_two_horizons`**, `rp_iff_no_bulk_time`: `k = 2πaT_R`, `M = 2πaT_L`; a wedge of bulk time exists
+  exactly when `λ² > 4q`.
+- **`hawking_metric`**, `hawking_rung`: the Planck law `1/(e^{(ω − mΩ₊)/T} − 1)`, `T = κ₊/2π`, from the wave
+  equation of the Kerr metric, its Kruskal coordinate and a Bogoliubov transform. `myersPerry_solution`: vacuum in
+  every even dimension, the eight-dimensional cell included. `Linearised`: spin 2, helicities ±2 as squares of ±1,
+  Newton's law.
+- **`waves_and_cycles`**, `odd_trace_formula`, `que_of_lindenstrauss_soundararajan`: Mayer's determinants and
+  Selberg's zeta; the trace formula of the odd spectrum; QUE from two named statements.
+
+What it means for the whole: the table hub is not an analogy with quantum cosmology, it is derived from the metric
+down to the Born rule, and the hole's thermodynamics (10.13) is derived from the same metric by Hawking's own
+calculation.
