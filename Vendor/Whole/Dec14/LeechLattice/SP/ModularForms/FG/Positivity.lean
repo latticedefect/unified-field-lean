@@ -50,7 +50,7 @@ lemma F_pos : ResToImagAxis.Pos F := by  -- PORT: dropped `public`
     let term : ℕ+ → ℂ :=
       fun n => (n : ℂ) * (σ 3 n : ℂ) * cexp (2 * π * Complex.I * (n : ℂ) * (τ : ℂ))
     have hseries : A = (720 : ℂ) * ∑' n : ℕ+, term n := by
-      simpa [A, A_E, term, mul_assoc, mul_left_comm, mul_comm] using (E₂_mul_E₄_sub_E₆ τ)
+      exact E₂_mul_E₄_sub_E₆ τ  -- PORT: was `simpa [A, A_E, term, mul_assoc, mul_left_comm, mul_comm] using (E₂_mul_E₄_sub_E₆ τ)`; that `simpa` cost about 3 s of the declaration's 200000 heartbeats now that the definitions unfold, and the statement is the lemma itself once `A`, `A_E`, `term` unfold
     set r : ℝ := Real.exp (-2 * Real.pi * t) with hr
     have hτ : (τ : ℂ) = Complex.I * t := rfl
     have hIImul (x : ℂ) : Complex.I * (Complex.I * x) = -x := by simpa using I_mul_I_mul x

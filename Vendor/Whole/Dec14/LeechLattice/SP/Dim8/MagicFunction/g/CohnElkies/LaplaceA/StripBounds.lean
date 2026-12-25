@@ -153,7 +153,7 @@ lemma φ₀_S_transform_mul_sq (w : ℍ) :  -- PORT: dropped `public`
     φ₀ (ModularGroup.S • w) * ((w : ℂ) ^ (2 : ℕ)) =
         φ₀ w * ((w : ℂ) ^ (2 : ℕ)) - (12 * Complex.I) / π * (w : ℂ) * φ₂' w -
           (36 : ℂ) / (π ^ (2 : ℕ)) * φ₄' w := by
-  simpa using (_root_.φ₀_S_transform_mul_sq w)
+  simpa using (_root_.SPPort.φ₀_S_transform_mul_sq w)  -- PORT: `_root_.φ₀_S_transform_mul_sq` is the port's own, `_root_.SPPort.φ₀_S_transform_mul_sq` now
 
 /-- Integrability of `Φ₆'` on the imaginary axis tail `t > 1`. -/
 lemma integrableOn_Φ₆'_imag_axis {u : ℝ} (hu : 2 < u) :

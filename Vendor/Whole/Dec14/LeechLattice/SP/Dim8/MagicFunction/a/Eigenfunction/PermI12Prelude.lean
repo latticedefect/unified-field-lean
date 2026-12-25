@@ -250,8 +250,8 @@ lemma Φ₁_fourier_eq_one_div_sq_mul_Φ₃' (r : ℝ) (z : ℂ) (hz : 0 < z.im)
     -- Multiply `hφz` by `1 / z^2` and cancel.
     grind only
   -- Reattach the exponential; it matches the definition of `Φ₃'`.
-  simp [Φ₁_fourier, MagicFunction.a.ComplexIntegrands.Φ₃', hcoef,
-    mul_assoc, mul_left_comm, mul_comm]
+  simp only [Φ₁_fourier, MagicFunction.a.ComplexIntegrands.Φ₃']  -- PORT: was `simp [Φ₁_fourier, MagicFunction.a.ComplexIntegrands.Φ₃', hcoef,` (with the two unfolded, simp normalised `hcoef`'s left side away before using it)
+  rw [hcoef]; ring  -- PORT: was `mul_assoc, mul_left_comm, mul_comm]`; rewrite with `hcoef`, then `ring` regroups the exponential
 
 /-- Modular identity relating `Φ₁_fourier` to `Φ₃'` via `mobiusInv` and its derivative.
 

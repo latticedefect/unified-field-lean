@@ -414,6 +414,201 @@ theorem unit_class_two (h2 : O.valuation (2 : F) < 1)
     rw [hN] at this
     exact lt_irrefl _ this
 
+/-- Integral `2 × 2` matrices. -/
+def IsIntMat (A : Matrix (Fin 2) (Fin 2) F) : Prop := ∀ i j, A i j ∈ O
+
+theorem isIntMat_mul {A C : Matrix (Fin 2) (Fin 2) F} (hA : IsIntMat O A) (hC : IsIntMat O C) :
+    IsIntMat O (A * C) := by
+  intro i j
+  rw [Matrix.mul_apply, Fin.sum_univ_two]
+  exact add_mem (mul_mem (hA _ _) (hC _ _)) (mul_mem (hA _ _) (hC _ _))
+
+theorem isIntMat_add {A C : Matrix (Fin 2) (Fin 2) F} (hA : IsIntMat O A) (hC : IsIntMat O C) :
+    IsIntMat O (A + C) := fun i j => add_mem (hA i j) (hC i j)
+
+theorem isIntMat_smul {A : Matrix (Fin 2) (Fin 2) F} {s : F} (hs : s ∈ O) (hA : IsIntMat O A) :
+    IsIntMat O (s • A) := fun i j => by rw [Matrix.smul_apply, smul_eq_mul]; exact mul_mem hs (hA i j)
+
+theorem isIntMat_one : IsIntMat O (1 : Matrix (Fin 2) (Fin 2) F) := by
+  intro i j
+  rw [Matrix.one_apply]
+  split_ifs
+  · exact O.one_mem
+  · exact O.zero_mem
+
+theorem isIntMat_smul_one_add_smul {M : Matrix (Fin 2) (Fin 2) F} {s t : F} (hs : s ∈ O) (ht : t ∈ O)
+    (hM : IsIntMat O M) : IsIntMat O (s • (1 : Matrix (Fin 2) (Fin 2) F) + t • M) :=
+  isIntMat_add O (isIntMat_smul O hs (isIntMat_one O)) (isIntMat_smul O ht hM)
+
+theorem det_mem_of_isIntMat {A : Matrix (Fin 2) (Fin 2) F} (hA : IsIntMat O A) : A.det ∈ O := by
+  rw [Matrix.det_fin_two]
+  exact sub_mem (mul_mem (hA _ _) (hA _ _)) (mul_mem (hA _ _) (hA _ _))
+
+/-- `det (s + t M) = s² + s t tr M + t² det M`. -/
+theorem det_smul_one_add_smul (M : Matrix (Fin 2) (Fin 2) F) (s t : F) :
+    (s • (1 : Matrix (Fin 2) (Fin 2) F) + t • M).det =
+      s ^ 2 + s * t * (M 0 0 + M 1 1) + t ^ 2 * M.det := by
+  simp [Matrix.det_fin_two]
+  ring
+
+/-- A matrix with integral entries and unit determinant has an integral inverse. -/
+theorem isIntMat_inv_of_det {A : Matrix (Fin 2) (Fin 2) F} (hA : IsIntMat O A) (hd : O.valuation A.det = 1) :
+    IsIntMat O ((A.det)⁻¹ • A.adjugate) ∧ A * ((A.det)⁻¹ • A.adjugate) = 1 ∧ ((A.det)⁻¹ • A.adjugate) * A = 1 := by
+  have h0 := ne_zero_of_valuation_eq_one O hd
+  refine ⟨isIntMat_smul O (inv_mem_of_valuation_eq_one O hd) (adjugate_integral O A hA), ?_, ?_⟩
+  · rw [Matrix.mul_smul, Matrix.mul_adjugate, smul_smul, inv_mul_cancel₀ h0, one_smul]
+  · rw [Matrix.smul_mul, Matrix.adjugate_mul, smul_smul, inv_mul_cancel₀ h0, one_smul]
+
+/-- `det (P + ℓ Q) − det P ∈ ℓ O` for integral `P`, `Q`. -/
+theorem det_add_smul_sub (P Q : Matrix (Fin 2) (Fin 2) F) (ℓ : F) :
+    (P + ℓ • Q).det = P.det + ℓ * (P 0 0 * Q 1 1 + Q 0 0 * P 1 1 - P 0 1 * Q 1 0 - Q 0 1 * P 1 0 +
+      ℓ * Q.det) := by
+  simp [Matrix.det_fin_two]
+  ring
+
+/-- **The key step at a split place.** Let `X⁻¹ H X` and `Y⁻¹ H Y` be integral with trace `t`, determinant `n` and unit
+test vectors, `X⁻¹ Y` integral but `Y⁻¹ X` not (so `Y M₂(O) ⊊ X M₂(O)`). Then there are integers `c, d` with
+`c² + tcd + nd²` in the maximal ideal such that `Y M₂(O) ⊆ (c + dH) X M₂(O) + ℓ X M₂(O)`, and `X` is not in the right-hand
+side. On the proof path: a lattice strictly inside another, both stable under `Θ`, lies inside `𝔩 · I` for the ideal
+`𝔩 = (c + dθ, ℓ)` of `𝒪_K`, which is strictly smaller than `I`. -/
+theorem key_split (ℓ : F) (hℓ0 : ℓ ≠ 0) (hℓ : O.valuation ℓ < 1)
+    (hdiv : ∀ x ∈ O, O.valuation x < 1 → x / ℓ ∈ O) (hres : ∀ x ∈ O, ∃ m : ℤ, O.valuation (x - m) < 1)
+    (H X Xi Y Yi : Matrix (Fin 2) (Fin 2) F)
+    (hX : Xi * X = 1) (hX' : X * Xi = 1) (hY : Yi * Y = 1) (hY' : Y * Yi = 1) (t n : ℤ)
+    (htr : (Xi * H * X) 0 0 + (Xi * H * X) 1 1 = t) (hdet : (Xi * H * X).det = n)
+    (hM : IsIntMat O (Xi * H * X)) (hM' : IsIntMat O (Yi * H * Y))
+    (hw : HasUnitColPair O (Xi * H * X)) (hw' : HasUnitColPair O (Yi * H * Y))
+    (hle : IsIntMat O (Xi * Y)) (hne : ¬ IsIntMat O (Yi * X)) :
+    ∃ c d : ℤ, O.valuation ((c ^ 2 + t * c * d + n * d ^ 2 : ℤ) : F) < 1 ∧
+      (∀ A, IsIntMat O A → ∃ A₁ A₂, IsIntMat O A₁ ∧ IsIntMat O A₂ ∧
+        Y * A = ((c : F) • (1 : Matrix (Fin 2) (Fin 2) F) + (d : F) • H) * X * A₁ + ℓ • (X * A₂)) ∧
+      ¬ ∃ A₁ A₂, IsIntMat O A₁ ∧ IsIntMat O A₂ ∧
+        X = ((c : F) • (1 : Matrix (Fin 2) (Fin 2) F) + (d : F) • H) * X * A₁ + ℓ • (X * A₂) := by
+  obtain ⟨w, hwO, hw1, hδ⟩ := hw
+  obtain ⟨w', hwO', -, hδ'⟩ := hw'
+  obtain ⟨α, β, U, Ui, hU, hUi, hUU, hUiU, hYeq⟩ :=
+    exists_eq_smul_add_smul_mul_mul O H X Xi Y Yi hX hX' hY hY' w w' hwO hwO' hM hM' hδ hδ'
+  set M := Xi * H * X with hMdef
+  have hKX : (α • (1 : Matrix (Fin 2) (Fin 2) F) + β • H) * X = X * (α • 1 + β • M) := by
+    rw [hMdef, add_mul, mul_add, smul_mul_assoc, smul_mul_assoc, one_mul, mul_smul_comm, mul_smul_comm, mul_one,
+      ← mul_assoc, ← mul_assoc, hX', one_mul]
+  have hXiY : Xi * Y = (α • 1 + β • M) * U := by
+    rw [hYeq, ← mul_assoc, hKX, ← mul_assoc, hX, one_mul]
+  have hαβint : IsIntMat O (α • (1 : Matrix (Fin 2) (Fin 2) F) + β • M) := by
+    have : α • (1 : Matrix (Fin 2) (Fin 2) F) + β • M = Xi * Y * Ui := by
+      rw [hXiY, mul_assoc, hUU, mul_one]
+    rw [this]
+    exact isIntMat_mul O hle hUi
+  obtain ⟨hα, hβ⟩ := mem_of_smul_add_smul_mem O M hM w hwO hw1 hδ α β hαβint
+  have hNk : (α • (1 : Matrix (Fin 2) (Fin 2) F) + β • M).det = α ^ 2 + t * α * β + n * β ^ 2 := by
+    rw [det_smul_one_add_smul, htr, hdet]; ring
+  have hNklt : O.valuation (α ^ 2 + t * α * β + n * β ^ 2) < 1 := by
+    have hmem : α ^ 2 + t * α * β + n * β ^ 2 ∈ O := by
+      rw [← hNk]; exact det_mem_of_isIntMat O hαβint
+    refine valuation_lt_one_of_mem O hmem fun h1 => hne ?_
+    rw [← hNk] at h1
+    obtain ⟨hinv, hinv1, -⟩ := isIntMat_inv_of_det O hαβint h1
+    set Kinv := ((α • (1 : Matrix (Fin 2) (Fin 2) F) + β • M).det)⁻¹ • (α • (1 : Matrix (Fin 2) (Fin 2) F) + β • M).adjugate
+    have hYX : Yi * X = Ui * Kinv := by
+      have hY2 : Y = X * (α • 1 + β • M) * U := by rw [hYeq, hKX]
+      calc Yi * X = Yi * X * ((α • 1 + β • M) * U * Ui * Kinv) := by
+            rw [mul_assoc (α • 1 + β • M) U Ui, hUU, mul_one, hinv1, mul_one]
+        _ = Yi * (X * (α • 1 + β • M) * U) * Ui * Kinv := by simp only [mul_assoc]
+        _ = Ui * Kinv := by rw [← hY2, hY, one_mul]
+    rw [hYX]
+    exact isIntMat_mul O hUi hinv
+  obtain ⟨c, hc⟩ := hres α hα
+  obtain ⟨d, hd⟩ := hres β hβ
+  have hcO : ((c : ℤ) : F) ∈ O := by simp
+  have hdO : ((d : ℤ) : F) ∈ O := by simp
+  have htO : ((t : ℤ) : F) ∈ O := by simp
+  have hnO : ((n : ℤ) : F) ∈ O := by simp
+  have hσ := hdiv _ (sub_mem hα hcO) hc
+  have hτ := hdiv _ (sub_mem hβ hdO) hd
+  have hN : O.valuation ((c ^ 2 + t * c * d + n * d ^ 2 : ℤ) : F) < 1 := by
+    have hdiff : ((c ^ 2 + t * c * d + n * d ^ 2 : ℤ) : F) = (α ^ 2 + t * α * β + n * β ^ 2) +
+        ((c - α) * (c + α) + t * ((c - α) * d + α * (d - β)) + n * ((d - β) * (d + β))) := by
+      push_cast; ring
+    rw [hdiff]
+    refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt hNklt ?_)
+    have hca : O.valuation ((c : F) - α) < 1 := by rw [← Valuation.map_neg, neg_sub]; exact hc
+    have hdb : O.valuation ((d : F) - β) < 1 := by rw [← Valuation.map_neg, neg_sub]; exact hd
+    have hle1 : ∀ x ∈ O, O.valuation x ≤ 1 := fun x hx => (O.valuation_le_one_iff x).2 hx
+    refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt (lt_of_le_of_lt (Valuation.map_add _ _ _)
+      (max_lt ?_ ?_)) ?_)
+    · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_right' (hle1 _ (add_mem hcO hα))) hca
+    · rw [map_mul]
+      refine lt_of_le_of_lt (mul_le_of_le_one_left' (hle1 _ htO)) ?_
+      refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ ?_)
+      · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_right' (hle1 _ hdO)) hca
+      · rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' (hle1 _ hα)) hdb
+    · rw [map_mul]
+      refine lt_of_le_of_lt (mul_le_of_le_one_left' (hle1 _ hnO)) ?_
+      rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_right' (hle1 _ (add_mem hdO hβ))) hdb
+  refine ⟨c, d, hN, ?_, ?_⟩
+  · intro A hA
+    refine ⟨U * A, (((α - c) / ℓ) • (1 : Matrix (Fin 2) (Fin 2) F) + ((β - d) / ℓ) • M) * U * A,
+      isIntMat_mul O hU hA, isIntMat_mul O (isIntMat_mul O (isIntMat_smul_one_add_smul O hσ hτ hM) hU) hA, ?_⟩
+    have hsplit : α • (1 : Matrix (Fin 2) (Fin 2) F) + β • H = ((c : F) • 1 + (d : F) • H) +
+        ℓ • (((α - c) / ℓ) • 1 + ((β - d) / ℓ) • H) := by
+      rw [smul_add, smul_smul, smul_smul, mul_div_cancel₀ _ hℓ0, mul_div_cancel₀ _ hℓ0, sub_smul, sub_smul]
+      abel
+    have hXM : (((α - c) / ℓ) • (1 : Matrix (Fin 2) (Fin 2) F) + ((β - d) / ℓ) • H) * X =
+        X * (((α - c) / ℓ) • 1 + ((β - d) / ℓ) • M) := by
+      rw [hMdef, add_mul, mul_add, smul_mul_assoc, smul_mul_assoc, one_mul, mul_smul_comm, mul_smul_comm, mul_one,
+        ← mul_assoc, ← mul_assoc, hX', one_mul]
+    rw [hYeq, hsplit, add_mul, add_mul, smul_mul_assoc, smul_mul_assoc, hXM, add_mul, smul_mul_assoc]
+    simp only [mul_assoc]
+  · rintro ⟨A₁, A₂, hA₁, hA₂, hXeq⟩
+    have hKM : Xi * ((c : F) • (1 : Matrix (Fin 2) (Fin 2) F) + (d : F) • H) * X = (c : F) • 1 + (d : F) • M := by
+      rw [hMdef, mul_add, add_mul, mul_smul_comm, smul_mul_assoc, mul_one, hX, mul_smul_comm, smul_mul_assoc]
+    have h1 : (1 : Matrix (Fin 2) (Fin 2) F) = ((c : F) • 1 + (d : F) • M) * A₁ + ℓ • A₂ := by
+      have : Xi * X = Xi * (((c : F) • (1 : Matrix (Fin 2) (Fin 2) F) + (d : F) • H) * X * A₁ + ℓ • (X * A₂)) :=
+        congrArg (fun Z => Xi * Z) hXeq
+      rw [hX, mul_add, mul_smul_comm, ← mul_assoc Xi X A₂, hX, one_mul, ← mul_assoc, ← mul_assoc, hKM] at this
+      exact this
+    have hPint : IsIntMat O (((c : F) • (1 : Matrix (Fin 2) (Fin 2) F) + (d : F) • M) * A₁) :=
+      isIntMat_mul O (isIntMat_smul_one_add_smul O hcO hdO hM) hA₁
+    have hdetP : (((c : F) • (1 : Matrix (Fin 2) (Fin 2) F) + (d : F) • M) * A₁).det =
+        ((c ^ 2 + t * c * d + n * d ^ 2 : ℤ) : F) * A₁.det := by
+      rw [Matrix.det_mul, det_smul_one_add_smul, htr, hdet]; push_cast; ring
+    have hlt : O.valuation (1 : F) < 1 := by
+      have hdet1 := congrArg Matrix.det h1
+      rw [Matrix.det_one, det_add_smul_sub, hdetP] at hdet1
+      rw [hdet1]
+      refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ ?_)
+      · rw [map_mul]
+        exact lt_of_le_of_lt (mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2
+          (det_mem_of_isIntMat O hA₁))) hN
+      · rw [map_mul]
+        refine lt_of_le_of_lt (mul_le_of_le_one_right' ((O.valuation_le_one_iff _).2 ?_)) hℓ
+        refine add_mem (sub_mem (sub_mem (add_mem (mul_mem (hPint _ _) (hA₂ _ _)) (mul_mem (hA₂ _ _) (hPint _ _)))
+          (mul_mem (hPint _ _) (hA₂ _ _))) (mul_mem (hA₂ _ _) (hPint _ _))) (mul_mem ?_ (det_mem_of_isIntMat O hA₂))
+        exact (O.valuation_le_one_iff _).1 hℓ.le
+    simp at hlt
+
+/-- **Trace and determinant of a non-scalar root.** If `M² = t M − n` and `M` is not scalar then `tr M = t` and
+`det M = n` (Cayley–Hamilton). On the proof path: the image of `Θ` at a split place has the trace and norm of `θ`. -/
+theorem trace_det_of_sq (M : Matrix (Fin 2) (Fin 2) F) (t n : F)
+    (hM : M * M = t • M - n • (1 : Matrix (Fin 2) (Fin 2) F)) (hns : ∀ c : F, M ≠ c • 1) :
+    M 0 0 + M 1 1 = t ∧ M.det = n := by
+  have hCH : M * M = (M 0 0 + M 1 1) • M - M.det • (1 : Matrix (Fin 2) (Fin 2) F) := by
+    ext i j
+    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two] <;> ring
+  have h : (t - (M 0 0 + M 1 1)) • M = (n - M.det) • (1 : Matrix (Fin 2) (Fin 2) F) := by
+    have := hM.symm.trans hCH
+    rw [sub_smul, sub_smul]
+    exact sub_eq_sub_iff_sub_eq_sub.1 this
+  by_cases ht : t - (M 0 0 + M 1 1) = 0
+  · refine ⟨by linear_combination -ht, ?_⟩
+    rw [ht, zero_smul] at h
+    have h00 := congrArg (fun A => A 0 0) h
+    simp at h00
+    linear_combination h00
+  · exfalso
+    apply hns ((n - M.det) / (t - (M 0 0 + M 1 1)))
+    rw [div_eq_inv_mul, mul_smul, ← h, smul_smul, inv_mul_cancel₀ ht, one_smul]
+
 end LocalMatrix
 
 end RH.OggTheorem

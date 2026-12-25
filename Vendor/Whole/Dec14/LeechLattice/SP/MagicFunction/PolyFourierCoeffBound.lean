@@ -138,7 +138,7 @@ lemma aux_3 : Summable fun (i : ℕ) ↦ ‖c (i + n₀) * cexp (↑π * I * i *
     simpa [harg.symm] using
       (Complex.exp_add (↑π * I * (i : ℂ) * z) (↑π * I * (n₀ : ℂ) * z))
   have hne : cexp (↑π * I * (n₀ : ℂ) * z) ≠ 0 :=
-    Complex.exp_ne_zero (↑π * I * (n₀ : ℂ) * z)
+    Complex.exp_ne_zero _  -- PORT: was `Complex.exp_ne_zero (↑π * I * (n₀ : ℂ) * z)`: the argument's postponed `↑π` made the unifier unfold `Complex.exp` (opaque under the module system, unfoldable here) and time out at whnf; `_` takes the argument from the stated type
   grind only
 
 include hcsum in

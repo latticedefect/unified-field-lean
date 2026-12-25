@@ -153,8 +153,7 @@ lemma aAnotherIntegralC_analyticOnNhd :  -- PORT: dropped `public`
         have h18144 :
             AEStronglyMeasurable (fun _t : ℝ => ((18144 / (π ^ (2 : ℕ)) : ℝ) : ℂ)) μ :=
           aestronglyMeasurable_const
-        simpa [aAnotherBase, sub_eq_add_neg, add_assoc, add_left_comm, add_comm, mul_assoc] using!
-          (ht2φ.sub h36).add h8640 |>.sub h18144
+        exact ((ht2φ.sub h36).add h8640).sub h18144  -- PORT: was `simpa [aAnotherBase, sub_eq_add_neg, …] using! …`; our `simp` normalises the two sides apart, and the term is the goal once `aAnotherBase` unfolds
       simpa [aAnotherIntegrandC, mul_assoc] using! hbase.mul hfactor
     have hF_meas' :
         ∀ᶠ z in nhds u, AEStronglyMeasurable (fun t : ℝ => aAnotherIntegrandC z t) μ :=

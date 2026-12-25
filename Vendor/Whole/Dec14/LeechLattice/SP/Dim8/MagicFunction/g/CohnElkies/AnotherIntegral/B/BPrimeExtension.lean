@@ -276,7 +276,7 @@ lemma J₁'C_differentiable : Differentiable ℂ J₁'C := by
       (fun u : ℂ =>
           (Complex.I : ℂ) * ∫ t in (0 : ℝ)..1, base t * Complex.exp (u * k t)) = J₁'C := by
     funext u
-    simp [J₁'C, base, k, mul_assoc, mul_comm]
+    simp [J₁'C, base, k, mul_assoc, mul_left_comm, mul_comm]  -- PORT: added `mul_left_comm`; outside the module system `simp` left `I * ∫ e * ψ = ∫ e * (I * ψ)`
   simpa [hEq] using hd
 
 lemma J₂'C_differentiable : Differentiable ℂ J₂'C := by
@@ -344,7 +344,7 @@ lemma J₃'C_differentiable : Differentiable ℂ J₃'C := by
       (fun u : ℂ =>
           (Complex.I : ℂ) * ∫ t in (0 : ℝ)..1, base t * Complex.exp (u * k t)) = J₃'C := by
     funext u
-    simp [J₃'C, base, k, mul_assoc, mul_comm]
+    simp [J₃'C, base, k, mul_assoc, mul_left_comm, mul_comm]  -- PORT: added `mul_left_comm`; outside the module system `simp` left `I * ∫ e * ψ = ∫ e * (I * ψ)`
   simpa [hEq] using hd
 
 lemma J₄'C_differentiable : Differentiable ℂ J₄'C := by

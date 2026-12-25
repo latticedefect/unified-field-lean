@@ -470,7 +470,7 @@ lemma theta_h_eq_zero : theta_h = 0 := by
   have hMF : theta_h_MF = 0 := IsCuspForm_weight_lt_eq_zero 8 (by norm_num) theta_h_MF hzero
   simpa [theta_h_MF, theta_h_SIF] using congrArg (·.toFun) hMF
 
-lemma E₄_mul_f₂_sq_eq_zero : (fun z : ℍ => (_root_.E₄ z) * (f₂ z) ^ 2) = 0 := by
+lemma E₄_mul_f₂_sq_eq_zero : (fun z : ℍ => (_root_.SPPort.E₄ z) * (f₂ z) ^ 2) = 0 := by  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
   funext z
   have hg : theta_g z = 0 := by simpa using congrFun theta_g_eq_zero z
   have hh : theta_h z = 0 := by simpa using congrFun theta_h_eq_zero z
@@ -484,8 +484,8 @@ lemma E₄_mul_f₂_sq_eq_zero : (fun z : ℍ => (_root_.E₄ z) * (f₂ z) ^ 2)
     simpa [theta_h, x, y, Pi.add_apply, Pi.mul_apply, Pi.pow_apply] using hh
   have hlin : (B ^ 2 - A * B + A ^ 2) * (x ^ 2) = 0 := by
     grind only
-  have hpoly : (B ^ 2 - A * B + A ^ 2) = 3 * _root_.E₄ z := by
-    have hE4 : _root_.E₄ z = (H₂ z ^ 2 + H₂ z * H₄ z + H₄ z ^ 2) := by
+  have hpoly : (B ^ 2 - A * B + A ^ 2) = 3 * _root_.SPPort.E₄ z := by  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
+    have hE4 : _root_.SPPort.E₄ z = (H₂ z ^ 2 + H₂ z * H₄ z + H₄ z ^ 2) := by  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
       have h := congrFun SpherePacking.ModularForms.E₄_eq_thetaE4 z
       simpa [SpherePacking.ModularForms.thetaE4, pow_two, mul_assoc, mul_left_comm, mul_comm]
         using h
@@ -501,28 +501,28 @@ lemma f₂_eq_zero : f₂ = 0 := by
   have hU_open : IsOpen U := isOpen_upperHalfPlaneSet
   have hU_pre : IsPreconnected U := by
     simpa [U] using (convex_halfSpace_im_gt (r := (0 : ℝ))).isPreconnected
-  have hDiffE4 : DifferentiableOn ℂ (fun z : ℂ => _root_.E₄ (ofComplex z)) U :=
-    fun z hz => (MDifferentiableAt_DifferentiableAt (_root_.E₄.holo' ⟨z, hz⟩)).differentiableWithinAt
+  have hDiffE4 : DifferentiableOn ℂ (fun z : ℂ => _root_.SPPort.E₄ (ofComplex z)) U :=  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
+    fun z hz => (MDifferentiableAt_DifferentiableAt (_root_.SPPort.E₄.holo' ⟨z, hz⟩)).differentiableWithinAt  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
   have hDiffF2 : DifferentiableOn ℂ (fun z : ℂ => f₂ (ofComplex z)) U :=
     fun z hz =>
       (MDifferentiableAt_DifferentiableAt (f₂_MDifferentiable ⟨z, hz⟩)).differentiableWithinAt
-  have hfE4 : AnalyticOnNhd ℂ (fun z : ℂ => _root_.E₄ (ofComplex z)) U :=
+  have hfE4 : AnalyticOnNhd ℂ (fun z : ℂ => _root_.SPPort.E₄ (ofComplex z)) U :=  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
     hDiffE4.analyticOnNhd hU_open
   have hgF2 : AnalyticOnNhd ℂ (fun z : ℂ => (f₂ (ofComplex z)) ^ 2) U :=
     (hDiffF2.pow 2).analyticOnNhd hU_open
-  have hfg : ∀ z ∈ U, (_root_.E₄ (ofComplex z)) * (f₂ (ofComplex z)) ^ 2 = 0 := by
+  have hfg : ∀ z ∈ U, (_root_.SPPort.E₄ (ofComplex z)) * (f₂ (ofComplex z)) ^ 2 = 0 := by  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
     intro z hz
     simpa using congrArg (fun f : ℍ → ℂ => f (ofComplex z)) hmul0
   rcases
       AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero (U := U) hfE4 hgF2 hfg hU_pre with
     hE4zero | hF2sq
-  · have hE4 : (_root_.E₄ : ℍ → ℂ) = 0 := by
+  · have hE4 : (_root_.SPPort.E₄ : ℍ → ℂ) = 0 := by  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
       funext τ
-      have : _root_.E₄ (ofComplex (τ : ℂ)) = 0 := hE4zero _ τ.im_pos
+      have : _root_.SPPort.E₄ (ofComplex (τ : ℂ)) = 0 := hE4zero _ τ.im_pos  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
       simpa [ofComplex_apply_of_im_pos τ.im_pos] using this
     have hlim1 : Tendsto (fun _ : ℍ => (0 : ℂ)) atImInfty (𝓝 (1 : ℂ)) := by
       have h :=
-        (SpherePacking.ModularForms.tendsto_E₄_atImInfty : Tendsto _root_.E₄ atImInfty (𝓝 (1 : ℂ)))
+        (SpherePacking.ModularForms.tendsto_E₄_atImInfty : Tendsto _root_.SPPort.E₄ atImInfty (𝓝 (1 : ℂ)))  -- PORT: `_root_.E₄` is the port's own, `_root_.SPPort.E₄` now
       rw [hE4] at h
       exact h
     have : (1 : ℂ) = 0 :=

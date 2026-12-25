@@ -42,7 +42,7 @@ lemma delta_eq_E4E6_const : ∃ (c : ℂ), (c • Delta) = Delta_E4_E6_aux := by
 lemma Delta_E4_E6_eq : ModForm_mk _ _ Delta_E4_E6_aux =  -- PORT: dropped `public`
   ((1/ 1728 : ℂ) • (((DirectSum.of _ 4 E₄)^3 - (DirectSum.of _ 6 E₆)^2) 12 )) := by
   ext z
-  simpa [ModForm_mk, Delta_E4_E6_aux, one_div, IsGLPos.smul_apply, sub_apply, smul_eq_mul] using!
+  exact  -- PORT: was `simpa [ModForm_mk, Delta_E4_E6_aux, one_div, IsGLPos.smul_apply, sub_apply, smul_eq_mul] using!`; simp now rewrites the hypothesis to `True` by the `@[simp]` lemma `CuspForm_to_ModularForm_Fun_coe`, while the goal holds by defeq of the coercions
     congrArg (fun F => (F z : ℂ))
       (CuspForm_to_ModularForm_Fun_coe _ _
         ((1 / 1728 : ℂ) •

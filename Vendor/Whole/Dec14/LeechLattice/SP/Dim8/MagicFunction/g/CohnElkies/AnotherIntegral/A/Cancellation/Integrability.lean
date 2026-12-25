@@ -296,8 +296,7 @@ lemma exists_phi0_cancellation_bound :
             ContinuousOn (fun _t : ℝ => (((18144 / (π ^ (2 : ℕ)) : ℝ) : ℂ))) (Set.Icc (1 : ℝ) A) :=
           continuous_const.continuousOn
         -- Assemble.
-        simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm, mul_assoc] using!
-          ((hterm1.sub hterm2).add hterm3).sub hterm4
+        exact ((hterm1.sub hterm2).add hterm3).sub hterm4  -- PORT: was `simpa [sub_eq_add_neg, add_assoc, add_left_comm, add_comm, mul_assoc] using! …`; our `simp` normalises the two sides apart, and the term is the goal pointwise
       simpa [g] using hcontExpr.norm
     have hcomp : IsCompact (Set.Icc (1 : ℝ) A) := isCompact_Icc
     have hne : (Set.Icc (1 : ℝ) A).Nonempty := by
