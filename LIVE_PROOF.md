@@ -4,11 +4,25 @@
 > it"). RH and GRH are proved, and BSD's rank statement (2026-12-25), so they are inputs here, not targets. This page is the live proof of the two targets, written as
 > RH's live path was: the target statement, then each link from what is proved to it, with its Lean name if proved and what it
 > needs if open.
-> - §1: quantum gravity at one point of space (Root I), Hartnoll–Yang as a theorem.
+> - §1: quantum gravity at one point of space (Root I, Hartnoll–Yang as a theorem).
 > - §2: the Yang–Mills mass gap.
 > - §3: quantum gravity for the whole metric (Root II), and where the two targets meet.
 > - §4: the proved inputs, each with what it feeds; the standing facts; the open arithmetic.
 > - §5: the register of negatives, tests and corrections, by date.
+>
+> **Where it stands** (reviewed against the Lean on 2026-12-25; Tom: "review where we are in the proof and update the proof path").
+> - **Root I is a Lean theorem**, `RH.GravityLaw.Root.RootI`: 45 clauses, no hypothesis (§1). Left open are the eight fields of
+>   `RH.GravityLaw.Root.OpenInputs`: four on the waves' arithmetic, two for the classical limit, two for many points.
+> - **Root II is a Lean statement**, `RH.GravityLaw.Root.RootII`, for the metrics with one direction of dependence. It is not proved,
+>   and its check found three defects in the statement (§3). Its finite-lattice parts are theorems.
+> - **The Yang–Mills gap is open at the same link**, `SmallBox N β` at weak coupling (§2, link 5). Around it, proved and now on this
+>   page: the box is small for `β ≤ 1/20000`, the Wilson loop is bounded by the stiffness of the sheet, and the 2D gap in the transfer
+>   operator's terms.
+> - **Inputs proved since the rebuild of 2026-12-24** (§4): BSD's rank statement; all 24 FLT inputs, so Ramanujan at every prime
+>   level with no hypothesis; Ogg's theorem; the even unimodular lattices classified at ranks 8, 16 and 24; the sphere-packing
+>   constants in dimensions 8 and 24.
+> - How the review read a status: from the Lean source, the module's `Axioms/` file and its recorded output, and its
+>   `notes/<Module>.verify.md`. Nothing was rebuilt in the review.
 >
 > The detailed sources:
 > - gravity: `intake/raw/plans_2026-12-24/quantum_gravity_needs/NEEDS.md` (the item numbers A1–C7 are its), with each module's
@@ -16,53 +30,81 @@
 > - Yang–Mills: `dag/YM_MAP.md` §8;
 > - everything else: `dag/STATE.md`, and the dag read as physics and as mathematics, `dag/plans/2026-12-23_physics_maths_diagnostic.md`.
 >
-> Earlier versions: `git show e0773f86b:LIVE_PROOF.md` (this morning's, ordered by subject) and `git show 71320df8a:LIVE_PROOF.md`
-> (the RH-era file, 5,371 lines; section and line references to LIVE_PROOF in older files are to that one).
+> Earlier versions: `git show 68535958b:LIVE_PROOF.md` (before the review of 2026-12-25), `git show e0773f86b:LIVE_PROOF.md` (ordered
+> by subject) and `git show 71320df8a:LIVE_PROOF.md` (the RH-era file, 5,371 lines; section and line references to LIVE_PROOF in
+> older files are to that one).
 
 ## 1. Quantum gravity, Root I: the singularity's quantum states are Hecke waves
 
-**The target, to be written as a Lean `Prop`** (NEEDS.md §2; no declaration states it yet, searched over every `.lean` on
-2026-12-24). The quantisation of Einstein's vacuum equations near a spacelike singularity, in the spatially homogeneous case,
-is the Laplacian on `L²` of the modular table with zero on the walls. It is self-adjoint, with a complete orthonormal basis of
-Hecke waves on `Re s = ½` counted by Weyl's law, and its high-energy states follow the classical bounces. Written in the shape of
-OpenAI's `JointExistence` (there exists a theory with these properties), it is the first statement in the record with a law of
-gravity on one side and Hecke `L`-functions on the other.
+**The target is a Lean theorem**: `RH.GravityLaw.Root.RootI` (`Vendor/Whole/Dec24/GravityLaw/Root/Path.lean:70`; commit `7ee59301e`,
+2026-12-24), 45 clauses, no hypothesis. Each clause is the statement of a theorem of a module of the folder (`type_of%`), so
+`RootI` is the path as one conjunction. In order:
+- a homogeneous vacuum universe near its singularity is the billiard on the modular table;
+- the wave operator of the DeWitt metric with zero on the walls has the Hecke waves on `Re s = ½` as its solutions;
+- the waves are a Hilbert basis of `L²` of the table, counted by Weyl's law and tied to the closed orbits by the trace formula;
+- their `L`-functions are entire, with a functional equation and an Euler product;
+- every state of `L²` of the table evolves by a unitary group;
+- `N` coupled points have a unitary evolution that becomes that of independent billiards at the singularity.
 
-**The chain.** Links are in `Vendor/Whole/Dec24/GravityLaw/` (namespace `RH.GravityLaw`). That run is going on in another
-session, and its files are being edited. A status here is the verifier's word in `notes/<Module>.verify.md` as of 2026-12-24:
-build ok, `[propext, Classical.choice, Quot.sound]`, no `sorry`, unless the row says otherwise. Only `Defs` and `OpenaiTwo` are
-in `Vendor.lean` so far; the other modules are built through the run's `check.sh`.
+Build and axioms, from the folder's record: `Vendor.Whole.Dec24.GravityLaw.Root` builds (16,878 jobs); `Axioms/Root.lean` prints 42
+lines, each `[propext, Classical.choice, Quot.sound]` (`compute/sage/gravity_law/Root/axioms.out`); no `sorry` in the folder; the
+folder is in `Vendor.lean`. The independent check is `notes/Root.verify.md` (third pass): `RootI` ok. `RH.GravityLaw.Root.root` is
+`RootI` together with `KerrPath` (§3, A3 and A4).
+
+**What `RootI` does not say:**
+1. It is a conjunction of theorems. No single definition in the shape of OpenAI's `JointExistence` (there exists a theory with these
+   properties) is written.
+2. It takes the wave operator of the DeWitt metric, with the walls as a boundary condition, as the quantisation of the constraint.
+   The walls are derived from the real wall potential in `QuantumWalls` (`quantum_walls`, `dirichlet_walls`), slice by slice, in the
+   sector odd under the relabellings. That module was written after `RootI` and is not one of its clauses.
+3. That the high-energy states follow the classical bounces. That is `ClassicalLimit.QuantumUniqueErgodicity`, which follows from
+   two of the open inputs.
+
+**The open inputs**: `RH.GravityLaw.Root.OpenInputs` (`Root/OpenInputs.lean:37`), eight fields, none proved. `rootI_conditional`
+(same file) proves the clauses that need them from the first six. Every Lean file that names one of them was read on 2026-12-25:
+each either takes it as a hypothesis or proves an equivalent form.
+
+| input | statement | what it gives | nearest proved |
+|---|---|---|---|
+| `WaveRamanujan.RamanujanPetersson` | `(Re λ_p)² ≤ 4p` for every odd Hecke wave and every prime | Hartnoll–Yang's glued factor is a pure phase on the half line, for every wave and every finite set of primes (`wave_adelic_rp`); `hy_level_waves`; the trivial bound on the symmetric square (`symTrivial_two_rp`) | six equivalent forms: Unterberger's weak Theorem 8.4 (`rp_iff_unterberger`); the trivial bound on every symmetric power (`rp_iff_symTrivial`); no wave's hole has two horizons at any prime (`HoleLattice.rp_iff_no_two_horizons`); every Hecke value is `p^ρ + p^(1−ρ)` at a point of the critical line (`rp_iff_line`); no wave's hole has a wedge of bulk time (`KerrChiral.rp_iff_no_bulk_time`); the decay `e^{−τ/2}` balances the covers (`RH.PrimeLayer`, `rp_iff_balanced`). Ramanujan is proved for the Brandt walks at every prime level (§4); no theorem carries it to the waves |
+| `WaveRamanujan.WaveZerosOnLine` | the zeros of `Λ` of every wave in `½ < Re w < 3/2` have `Re w = 1` | with `WaveEdge`, every zero of every wave's `L`-function is on its centre line (`zeros_on_line_of_edge`) | `zeros_in_strip` (the closed strip, a clause of `RootI`). It follows from a bound on prime sums, `WavePrimeSum`: `Σ_{n ≤ x} Λ_ψ(n) = O(x^{½+ε})` (`RH.WavePrimeDoor.waveZerosOnLine_of_primeSum`), and inside the cone from the first layer alone (`RH.PrimeLayer`, `wavePrimeSum_of_firstLayer`). It follows from `DedekindFactor` for every wave by the tree's ERH (`waveZerosOnLine_of_dedekindFactor`); `DedekindFactor` is supplied for no wave |
+| `Root.WaveEdge` | `Λ` of every wave has no zero on `Re w = 3/2` | the second hypothesis of `zeros_on_line_of_edge` | at the real point it is the first Sato–Tate moment: the first layer stays bounded as `u → 1⁺` exactly when `Λ(3/2) ≠ 0` (`RH.PrimeLayer`, `first_layer_bounded_iff`), and then the mean of `cos θ_p` is `0` (`stMoment_one_of_edge`). Moments 0 and 2 are proved (`stMoment_two`, `satoTate_zero_two`). Next step in `notes/Root.md`: from the Rankin–Selberg series with its simple pole and `L(Sym²)` on `σ > 1` |
+| `WaveRamanujan.SymSqEntire` | the completed symmetric square of every wave agrees with an entire function | nothing yet: no theorem of the folder takes it as a hypothesis (it is target 4 of `WaveRamanujan`) | `symSq_extend`: the singularities at `0` and `1` are removable, so what is left is holomorphy at the zeros of `ξ` |
+| `ClassicalLimit.LimitsAreArea` | every weak limit of the densities of a basis of waves is a multiple of the area (Lindenstrauss) | with `NoEscape`: `QuantumUniqueErgodicity` (`que_of_lindenstrauss_soundararajan`, by Prokhorov) | `que_iff_limits` (it is equivalent to the convergence of every `∫ f · ψ̄_j ψ_j`), `odd_trace_formula` |
+| `ClassicalLimit.NoEscape` | no mass of the waves escapes into the cusp (Soundararajan) | as above | as above |
+| `ManyPoints.ContinuumCore T`, every `T` | couplings and insertions of the circle of tables with two uniform bounds, every limit of which has signals of speed one, a spectrum that is not that of finitely many free fields, and a unique vacuum | `ContinuumExistence T` (`ManyPoints.continuumExistence_of_core`) | `many_points`, `many_points_vacuum`; the check (`notes/ManyPoints.verify.md`, third pass): the clause list is consistent (`clauses_consistent`), `UniformTime` is a hypothesis inside `ContinuumCore` that the finite theories give on paper, and `Interacting` only refuses finitely many free fields |
+| `Root.RootII` | §3 | §3 | §3 |
+
+**The chain.** Links are in `Vendor/Whole/Dec24/GravityLaw/` (namespace `RH.GravityLaw`). A link marked proved is a clause of `RootI`
+or a theorem of a module with its own `Axioms/` file.
 
 | link | statement | status | Lean |
 |---|---|---|---|
 | A1 | Einstein's equations as a Lean statement: Christoffel symbols, Riemann, Ricci, Einstein tensor for a metric on an open set of `ℝⁿ`, and `Ric = Λg` | **proved** (coordinates, no manifold) | `Defs.lean` (`christoffel`, `ricci`, `IsVacuum`, `EinsteinEquation`, for `Fin n`; OpenAI's `OAI.SmoothLocal.Geometry` at `n = 2` by `rfl`), `Covariance` (`equations_coordinate_free`), `Identities` (both Bianchi identities, `covDiv_einstein`) |
-| A2 | Kerr and Myers–Perry solve the vacuum equations | **proved** | `kerr_isVacuum` (all real `M, a`), `kerrBL_isVacuum`, `schwarzschild_isVacuum`, `kretschmann_kerr`; `mpMetric_isVacuum` (every `n`); AdS holes and BTZ are Einstein (`isEinstein_hole`, `isEinstein_btz`) |
-| B1 | From the equations to the table: Kasner, the DeWitt form, the walls, and a bounce `u ↦ u − 1` | **in part** | proved: `kasner_isVacuum_iff` (`∑p = ∑p² = 1`), `bianchiOne_gauge_free_iff` (Bianchi I solutions are the null lines of the DeWitt form), `isVacuum_iff_taub` and `bounce_bkl` (Bianchi II: one wall, a bounce is the reflection taking `kasner u` to `kasner (u − 1)`). On disk and unchecked: `BianchiNine` (`bianchiNine_gauge_isVacuum_iff`, the three walls; `closure_eq_W`, the reflections generate the table's group) |
-| B2 | The classical flow: the billiard flow, its ergodicity, and the solutions follow it | **in part** | proved: `gauss_ergodic`, `gauss_mixing`, `billiardFlow_ergodic`, `returnMap_conjugate`. Unchecked: `flow_approach` (`BianchiNine`) |
-| B3 | Wheeler–DeWitt: the quantised constraint, its time variable, the table as its spatial part | **in part** | `wdwOp` (`DeWittWave`) is defined as the wave operator of the DeWitt metric; `polar_form_hypLap`, `separation`, `exists_wdw_solutions`, `isWheelerDeWitt_iff`. The curvature walls are derived from the potential: `quantum_walls`, `dirichlet_walls` (`QuantumWalls`): the solutions with `wallPot` on the whole half-plane tend to the ones with zero on the walls, slice by slice, in the sector odd under the relabellings. Taken: the ordering, that sector (it gives the two symmetry walls). Not stated: the full wave equation in `s` follows the Dirichlet evolution at late times |
-| B4 | Completeness: the Dirichlet Laplacian on `L²(tile)` is self-adjoint, the Hecke waves are a complete basis, Weyl's law | **proved** | `lapOp_essentially_selfAdjoint`, `exists_waveBasis`, `waves_span`, `tendsto_im`, `weyl_law` (`N(T)/T² → 1/24`), `weyl_remainder` (error `≤ 23·T^{5/3}`), `table_weyl_law` (`WaveBasis`, `WeylLaw`). The even sector with Eisenstein series is not stated |
-| B5 | Evolution: a conserved positive inner product and a unitary evolution | **in part** | `kg_const`, `kg_pos`, `U_group`, `energy_isSelfAdjoint`, `born_probability`, `wheelerDeWitt_evolution` (`Evolution`). Its state space is the span of one chosen sequence, not yet `exists_waveBasis`'s basis; `generator² = hypLap − ¼` only on finite combinations |
-| B6 | The classical limit: equidistribution, or a trace formula over the closed orbits, or Mayer's determinant | **open** | proved: `mayerOp_nuclear`, `hasProd_mayer_selberg`, `detPlus_wave` (the odd `s_j` are zeros of `detPlus`). Open: `MayerMeromorphic`, `OddTraceFormula`, `QuantumUniqueErgodicity` (stated as `Prop`s, `ClassicalLimit`) |
-| B7 | The waves' arithmetic | **in part** | `multiplicityOne`, `symTrivial_one_wave`, `unterberger84_iff_ramanujan` (`WaveRamanujan`). Open: `RamanujanPetersson` for the waves (a hypothesis of `wave_adelic_rp`, `hy_level_waves`), `WaveZerosOnLine` (implied by the prime-sum bound `WavePrimeSum`: `RH.WavePrimeDoor.waveZerosOnLine_of_primeSum`), `SymSqEntire`; `DedekindFactor` supplied for no wave |
+| A2 | Kerr and Myers–Perry solve the vacuum equations | **proved** | `kerr_isVacuum` (all real `M, a`), `kerrBL_isVacuum`, `schwarzschild_isVacuum`, `kretschmann_kerr`; `mpMetric_isVacuum` (every `n`); AdS holes and BTZ are Einstein (`isEinstein_hole`, `isEinstein_btz`); the whole interior of the hole in one chart (`kerr_whole_isVacuum`, `KerrWhole.lean`) |
+| B1 | From the equations to the table: Kasner, the DeWitt form, the walls, a bounce `u ↦ u − 1`, and the three walls of Bianchi IX | **proved** | free motion: `Kasner.kasner_isVacuum_iff`, `ordered_vacuum`, `bianchiOne_gauge_geodesic_iff`, `einsteinHilbert_kinetic`, `dewitt_beta`, `pairD_eq_inverse`. The bounce: `BianchiTwo.bianchiTwo_gauge_isVacuum_iff`, `bounce_law`, `bkl_is_taub_transition`. The table: `BianchiNine.bianchiNine_gauge_isVacuum_iff`, `table_of_bianchiNine`, `configuration_space`, `singular_iff_expanding`; `Root.recollapse` (a vacuum Bianchi IX universe does not expand without end; it was an open input until 2026-12-24) and `every_vacuum_approaches` |
+| B2 | The classical flow: the billiard flow, its ergodicity, and the solutions follow it | **proved** | `TwoDim.billiard_space`, `GaussErgodic.billiard_ergodic` (`gauss_ergodic`, `gauss_mixing`, `returnMap_conjugate`); the solutions: `BianchiNine.approach`, `approach_inside_iff`, `attractor`, `exists_unequal` (every sequence of rescalings toward the singularity has a subsequence with a limit, and every limit is a billiard) |
+| B3 | Wheeler–DeWitt: the quantised constraint, its time variable, the table as its spatial part | **in part** | `DeWittWave.polar_form_hypLap`, `separation`, `exists_wdw_solutions`; `Root.eigen_waves`, `wdw_waves` (the angular part of a separated solution that is `IsTableFn` is a finite combination of the Hecke waves of its eigenvalue). The walls from the potential: `quantum_walls`, `dirichlet_walls` (`QuantumWalls`), slice by slice, in the sector odd under the relabellings. Taken: the ordering, that sector. Not stated: a solution of the full wave equation in `s` follows the Dirichlet evolution at late times |
+| B4 | Completeness: the Dirichlet Laplacian on `L²(tile)` is self-adjoint, the Hecke waves are a complete basis, Weyl's law | **proved** | `HeckeWave.half`, `WaveBasis.waves_span`, `exists_waveBasis`, `wave_spectral_theorem`, `WeylLaw.table_weyl_law` (`lapOp_essentially_selfAdjoint`, `weyl_law`: `N(T)/T² → 1/24`, `weyl_remainder`). The even sector with Eisenstein series is not stated |
+| B5 | Evolution: a conserved positive inner product and a unitary evolution | **proved for every state of `L²` of the table** | `Root.exists_complete_family`, `evolution_complete` (`Root/Complete.lean`): a family of waves whose closed span is all of `L²` of the tile evolves in the time `log s` by a strongly continuous unitary group with a self-adjoint generator; `Evolution.waveOpC_eq`, `WaveFamily.field_solves`; `kg_const`, `kg_pos`. Left from the module's check: `generator² = hypLap − ¼` holds on finite combinations of waves, not as an operator identity |
+| B6 | The classical limit: equidistribution, or a trace formula over the closed orbits, or Mayer's determinant | **open on two inputs** | proved: `ClassicalLimit.odd_trace_formula` (a clause of `RootI`), `waves_and_cycles` (Mayer's operator is nuclear, the product of its two determinants is the Selberg zeta function, and the parameter of every odd wave is a zero of `det(1 + L_s)`), `determinants_not_entire`, `que_iff_limits`. Open: `LimitsAreArea`, `NoEscape`; with them `QuantumUniqueErgodicity` |
+| B7 | The waves' arithmetic | **in part** | proved: `WaveRamanujan.wave_L_inputs` (`Λ` entire, `Λ(w) = −Λ(2 − w)`, an Euler product of degree two), `zeros_in_strip`, `multiplicityOne`, `symTrivial_one_wave`, `unterberger84_iff_ramanujan`. The Hecke operators as sums over the covers of the symmetry torus: `wave_coverAll`, `wave_cover_sum` (`CoverL.lean`: the sum of a wave over all covers is the wave times its `L`-function), `euler_pole_iff_horizon` (`CoverEuler.lean`), Hecke's multiplication law on the covers (`CoverMul.lean`). Open: the four wave inputs of the table above |
+| B8 | The first step past one point: `N` coupled points | **proved at every finite `N`** | `ManyPoints.many_points`, `many_points_vacuum` (a self-adjoint Hamiltonian with discrete spectrum and a unique vacuum, decoupling as the coupling `e^{−2τ}` tends to `0`); with the couplings of the Gowdy metric, `Root.exists_gowdyFlow`, `freeFlow_waves`, `flow_decouples`; `Gowdy.gowdy_isVacuum_iff`, `points_decouple`. The continuum limit is §3 |
 
-**What stands between the tree and one Lean statement of Root I:**
-1. The statement itself: a `JointExistence`-shaped definition of Root I.
-2. Check `BianchiNine` (`bianchiNine_gauge_isVacuum_iff`, `closure_eq_W`, `flow_approach`): the three-wall reduction and its
-   relabelling onto the table.
-3. The quantisation link: **proved** slice by slice, `QuantumWalls.quantum_walls` (`notes/QuantumWalls.md`): from the constraint
-   `dewitt(b′) + wallPot b = 0`, quantised, to the Laplacian with zero on the walls, as the limit of the real potential. Left: the same for
-   the evolution in `s`.
-4. Joins inside the run: `exists_waveBasis` into `Evolution`'s state space; `Evolution`'s generator to `WaveBasis`'s operator;
-   `energy² = lapOpOdd − ¼` as an operator identity.
-5. The classical-limit clause: `QuantumUniqueErgodicity` or `OddTraceFormula` (B6).
-6. The modules into `Vendor.lean`.
+**What stands between the tree and Root I with nothing left open:**
+1. The four wave inputs: `RamanujanPetersson`, `WaveZerosOnLine`, `WaveEdge`, `SymSqEntire`. The shortest stated doors are
+   `WavePrimeSum` for the zeros and the Rankin–Selberg step for the edge.
+2. The classical limit: `LimitsAreArea` and `NoEscape`.
+3. The quantisation link as a clause: `quantum_walls` joined into the statement, and the same for the evolution in `s`.
+4. `generator² = hypLap − ¼` as an operator identity.
+5. One `JointExistence`-shaped statement of Root I that the 45 clauses prove.
 
 ## 2. The Yang–Mills mass gap
 
 **The target** is `JointExistenceWithGap`: OpenAI's `JointExistence` (`Ports/OpenaiYm/OpenaiYm/ChallengeSpec.lean:186`; their
 theorem, submission of 2026-10-28) with `HasMassGap Δ` added (ym_gap, `YMGap/MassGap.lean:202`, in `.lake/ym_gap` and
 `intake/raw/ym_gap_wick_2026-12-14/`, not built at our pin). Existence is theirs. The gap is open, at weak coupling, in four
-dimensions.
+dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 2026-12-24, link 5.
 
 **The chain:**
 
@@ -70,18 +112,34 @@ dimensions.
 |---|---|---|---|
 | 1 | The tree's 4D Wilson lattice is OpenAI's Wilson law at `SU(n+1)`: configurations, Haar measure, action, partition function, expectations, gauge | **proved** | `RH.OpenaiLawBridge` (`Vendor/Whole/Dec24/OpenaiLawBridge/`): `measurePreserving_configEquiv`, `wilsonAction_eq`, `wilsonPartitionFunction_eq`, `gibbs_preserving_law`, `wilsonExpectation_eq_public` |
 | 2 | The tree's transfer kernel is OpenAI's slice heat kernel; reflection positivity | **proved** | `heat_leafEquiv`, `kin_leafEquiv`, `transferKernel_nnKernel`, `periodZ_eq_boxZ`, `wilsonExpectation_reflection_nonneg` (`OpenaiLawBridge/Slice.lean`) |
-| 3 | `UniformGap N β`: one spectral ratio `e^{−δ}` of the transfer operator for every side `L ≥ L₀` | **proved at strong coupling** | `RH.TransferOperator.uniformGap_small` (`0 ≤ β ≤ 1/160`, ratio `40(1 − e^{−4β})` at every side), `RH.OneBox.uniformGap_strong` (`β < 1/245760`); any `β` from one box: `uniformGap_of_smallBox` |
+| 3 | `UniformGap N β`: one spectral ratio `e^{−δ}` of the transfer operator for every side `L ≥ L₀` | **proved at strong coupling** | `RH.TransferOperator.uniformGap_small` (`0 ≤ β ≤ 1/160`, ratio `40(1 − e^{−4β})` at every side), `RH.OneBox.uniformGap_strong` (`β < 1/245760`); any `β` from one box: `uniformGap_of_smallBox`. At the matched coupling of a large Hecke degree: `RH.HeckeCoupling.matched_uniformGap` (`UniformGap 2 (matchedCoupling q)` for every `q ≥ q₀`, since `β*(q) → 0`) |
 | 4 | The gap's consequences on the lattice: exponential clustering in Euclidean time, uniform in the volume | **proved** (from 3) | `RH.TransferCluster.uniformGap_cluster`, `torus_cluster` (under `SmallBox`), `hasRatio_cluster` |
-| 5 | **`SmallBox N β` at weak coupling**: one box `L₀ ≥ 2` with `1 − Z(2L₀,…)/Z(L₀,2L₀,…)² < 1/80`. Equivalently, up to factors: electric flux confined on one box (`φ < 1/80` necessary) and a gap of the flux-free states (`φ < 1/320`, `u₊ < 1/160` suffice) | **open: the open input** | `RH.OneBox.SmallBox`, `fluxFrac_le_boxDefect`, `boxDefect_le`, `smallBox_of_sectors`, `boxDefect_two_three` |
-| 6 | From the lattice gap to OpenAI's family: their family runs at couplings above 650000, so the gap is needed there, as `FoldTrajectory.RatioBaseAt` at their reference coupling, and then carried down their levels (`RatioCompressionAt`, `HalfTrajectoryCompressionAt`, `DoublingBoundAt`), giving the target at connected groups (`LeeYangBase.jointExistenceWithGapConnected_of_leeYangBase`); several components need `ComponentsTerminal` | **open** | ym_gap (`.lake/ym_gap`, not built at our pin); YM_MAP §8.5 |
-| 7 | OpenAI's Yang–Mills Lean at our pin, so that 1–6 and the target meet in one build | **done for links 1–2 and the target's statement** | `Ports/OpenaiYm`, library `OpenaiYmPort`: 43 modules, the import cone of `RH.OpenaiLawBridge` and `ChallengeSpec`, built at our pin (cut on 2026-12-24 from the 9,492-module `ClassClock` cone; `intake/raw/plans_2026-12-23/openai_ym_port/NOTES.md`). Link 6's ym_gap modules come in with link 6; any module of the submission (`intake/raw/yangmills_ym/`) comes in when a theorem of ours imports it |
+| 5 | **`SmallBox N β` at weak coupling**: one box `L₀ ≥ 2` with `1 − Z(2L₀,…)/Z(L₀,2L₀,…)² < 1/80`. Equivalently, up to factors: electric flux confined on one box (`φ < 1/80` necessary) and a gap of the flux-free states (`φ < 1/320`, `u₊ < 1/160` suffice) | **open: the open input**. Proved at strong coupling only | `RH.OneBox.SmallBox`, `fluxFrac_le_boxDefect`, `boxDefect_le`, `smallBox_of_sectors`, `boxDefect_two_three`. From the transfer operator's rate: `RH.CentreFlux.boxDefect_le_spectral` (the defect of one box is at most `2 r^{L₀−2}(1 − λ²)/λ²` for a spectral ratio `r` on the side `2L₀`), so `smallBox_rate`: `SmallBox N β` for `0 ≤ β ≤ 1/20000` with the box `L₀ = 3`. For every `SU(N)`: the `Z_N` twist, `chargedFrac_le_boxDefect` (the charged weight is at most the defect); for odd `N` the `Z₂` flux sector is empty (`central_sq_eq_one`). The electric flux weight of a box is the weight of odd 't Hooft flux in the character expansion (`fluxZ_eq_oddWrap`), and for `SU(2)` that sum runs only over patterns with at least `L²` faces of odd flux (`RH.ToricCode.fluxZ_eq_oddWrap_area`, `sq_le_card_odd`, 2026-12-25): the counting half of an area law for the electric flux, with no bound on the weights and no count of the patterns |
+| 6 | From the lattice gap to OpenAI's family: their family runs at couplings above 650000, so the gap is needed there, as `FoldTrajectory.RatioBaseAt` at their reference coupling, and then carried down their levels (`RatioCompressionAt`, `HalfTrajectoryCompressionAt`, `DoublingBoundAt`), giving the target at connected groups (`LeeYangBase.jointExistenceWithGapConnected_of_leeYangBase`); several components need `ComponentsTerminal` | **open** | ym_gap (`.lake/ym_gap`); these modules import OpenAI's whole construction and are not built at our pin; YM_MAP §8.5 |
+| 7 | OpenAI's Yang–Mills Lean and ym_gap at our pin, so that 1–6 and the target meet in one build | **done for links 1–2, the target's statement, and ym_gap's lattice lines** | `Ports/OpenaiYm`, library `OpenaiYmPort`: 43 modules, the import cone of `RH.OpenaiLawBridge` and `ChallengeSpec` (`intake/raw/plans_2026-12-23/openai_ym_port/NOTES.md`). ym_gap in the build (`Vendor/Whole/Nov17/YmGapNewer/`, 2026-12-24): `SurfaceGravity`, `ErgoHecke`, `BlockAndCurve`, `ZeroPair`, and 25 more by `scripts/ymgap_port/bring_in.py`: `ErgoStiffness`, `HoloCoupling`, the stiffness line (`WilsonLoop` … `StiffnessPair`) and the Tomboulis–Yaffe chain (`SliceGaussLaw` … `KanazawaEndgame`). `HasMassGap`, `JointExistenceWithGap` and link 6's modules are not in the build |
+
+**Beside the chain: the area law from the stiffness of the sheet** (`RH.PenroseProcess`, 2026-12-24; no route uses it yet).
+- On the lattice of OpenAI's statement the Wilson loop is bounded by the stiffness of the pair:
+  `|⟨W(R × T)⟩| ≤ ((d²)^{RT/n²} + 1) · pairStiff^{RT/n²}` (`wilson_le_stiffness`, on ym_gap's
+  `YangMills.KanazawaEndgame.tomboulis_yaffe`, now in the build).
+- The stiffness is the electric flux of one unit and is nonnegative (`stiffness_eq_flux`, `sheet_stiffness_nonneg`), below `½`
+  (`stiffness_lt_half`), and at most `(1 − e^{−β · fieldEnergy})/2` (`stiffness_le_start`).
+- In two dimensions it falls with the area: `0 ≤ pairStiff ≤ W₁(β/2)^{A−1} s(1)` (`torus_stiffness_le`).
+- Open: on the four-dimensional lattice a bound that falls with the cross-section, `pairStiff ≤ K e^{−ρn²}` (ym_gap's
+  `VortexDecay.VortexArea`).
 
 **What is proved at the ends** (YM_MAP §8.4):
-- 2D SU(2): a gap at every `β` (`YMCentre.Toy2D.toy2D_vacuum_gap_unconditional`).
+- 2D SU(2): a gap at every `β` (`YMCentre.Toy2D.toy2D_vacuum_gap_unconditional`); in the transfer operator's terms, one `δ > 0` for
+  every side `L` at every `β > 0` (`RH.TwoDTransfer.uniformGap2D`).
 - 2D: the torus and genus-`g` lattice integrals and their continuum limits (`RH.MigdalJoin.migdal_torus`,
   `RH.YangMillsTheta`).
-- 4D: the flux and colour sums (`RH.CubeGlue.flux_sum`, `RH.ColourGlue.colour_sum`, `baryon`).
+- 4D: the flux and colour sums (`RH.CubeGlue.flux_sum`, `RH.ColourGlue.colour_sum`, `baryon`); the lattice's code of fluxes has
+  parameters `[[6L⁴, 6, L²]]` and is the tensor square of the toric code `[[2L², 2, L]]` (`RH.ToricCode.faceCode_parameters`,
+  `toricCode_parameters`).
 - 4D strong coupling in ym_gap: the infinite-volume gap for `|β| < 0.0039`, the transfer gap for `β < 0.0556`, and the area law.
+- The target's gap clause: in `WightmanMassGapQFT` the fields `hamiltonian_mass_gap` and `Δ_pos` follow from the others
+  (`hamiltonian_mass_gap_of`, `Δ_pos_of`, `Vendor/Whole/Dec24/OSFields/MassGapFields.lean`), so the gap content is `semigroup_mass_gap`
+  alone, whose lattice form is `UniformGap`.
 
 **The missing link in one sentence:** a gap at one weak coupling that does not close as the volume grows (link 5 here,
 `RatioBaseAt` in ym_gap), and its transport along their levels. No route in the record supplies control across the way down
@@ -93,28 +151,83 @@ from their coupling (ym_gap's `PLAN.md`), and another door does not change this.
 equations, with Newton's constant fixed by the theory. Outside status, searched on 2026-12-24: no Lean statement and no
 published construction in four dimensions.
 
+**What is stated in Lean**: `RH.GravityLaw.Root.RootII` (`Root/Theory.lean:78`), a proposition, not a theorem. It is the target for
+the vacuum metrics with one direction of dependence, the Gowdy space-times: all the points of a circle at once, not yet the metric
+with no symmetry. It is written in the style of `JointExistence`. For every Hilbert basis `T` of Hecke waves it asks:
+- `CircleExistence T`: the circle of tables with a Hamiltonian that does not depend on the time has a continuum theory, with a
+  Hilbert space and a strongly continuous unitary group whose matrix elements are the correlations in real time;
+- `GowdyExistence T`: the quantised Gowdy wave map exists, one field `Q ħ` for each `ħ > 0` as a limit of the lattice theories with
+  the couplings `g² = ħ Z e^τ`, with the light cones of the Gowdy metric and the decoupling of the arcs of the circle at late times,
+  and with every vacuum Gowdy metric as its classical limit while its points stay in one copy of the table.
+
+What is proved of it:
+- Of the finite theories: `exists_separating`, `renormalised_one`, `exists_gowdyFlow` (a unitary evolution at every number of points
+  for the Gowdy couplings, so the first three conjuncts of `GowdyExistence` hold with `Z = 1`, `A = f`), and `flow_decouples` (each
+  evolution tends to that of independent billiards, after a time that depends on the number of points).
+- From it: `RootII.gowdy`, `CircleExistence.continuum`, `GowdyField.weyl_add`, `Clauses.commute_late`,
+  `ClassicalLimit.of_fieldEquations`, `total_flux_zero`. The classical clause is not empty: `wavy_vacuum_in_table`.
+
+What its check found in the statement (`notes/Root.verify.md`, third pass; not repaired):
+1. The clause for the unitary evolution of the Gowdy field has no content. `H τ`, `φ τ`, `U τ σ` enter only through `W`, and a field
+   with `U = 1` has the same clauses (`gowdyExistence_frozen`, `compute/sage/gravity_law/Root/verify/Frozen.lean`).
+   `CircleExistence` is not affected.
+2. `Renormalised` asks `A → f` and `Z → 1` uniformly in the number of points, which excludes an insertion factor that grows with
+   it. In the analogue with a circle for the table the smeared field then tends to `0` for every `ħ > 0` (numerical, `pass3.py`:
+   power `−ħ/2π`). Nothing is proved for the table either way.
+3. That the continuum field becomes independent billiards is not stated; it is a theorem at each finite number of points.
+
+Next step in `notes/Root.md`: convergence along subsequences of the correlations of `latState` for the Gowdy couplings, uniformly in
+the number of points (the time-dependent analogue of `ManyPoints.Compactness`).
+
+**The rotating hole inside this statement** (2026-12-24 evening and 2026-12-25; each module has its `Axioms/` file).
+- The interior of the hole is a Gowdy space-time. `KerrInterior`, `KerrMirror`: the two wedges where the area of the symmetry torus
+  is a time. `KerrWhole`: the whole interior in one chart with the bulk time `u` (`kerr_whole_isVacuum`,
+  `kerr_whole_fieldEquations`). `KerrVelocity`: it reaches its horizon with asymptotic velocity `1`.
+- The classical clause on a domain of dependence: `ClassicalLimitOn` (`HoleLimit.lean`), a proposition about the quantum theory.
+  `ClassicalLimit.followsOn`, `ClassicalLimitOn.kerr`, `kerr_hypotheses_met` (a hole `M : a : k = 41 : 9 : 40` meets the hypotheses).
+  Not there: a proof of `ClassicalLimitOn`, or of it from `ClassicalLimit`.
+- The path of the hole crosses the walls. It leaves every copy of the table (`HoleTable.rung_leaves_every_copy`) and meets a wall
+  after every time (`WallCrossing.crosses_for_ever`). A wall crossing is a relabelling of the two cycles of the torus
+  (`pullback_cycleChart`, `rel_isVacuum_iff`). `ClassicalLimitWalls`: the clause without the hypothesis on the table, a proposition;
+  `ClassicalLimitWalls.kerr`, `rung`. The path closes up under a cycle of `W` with the period `ℓ(p) = 2 arcosh x` of a Pell equation
+  (`HoleBilliard.hole_cycle`, `rung_closes_up`), and `ℓ(p)/log p` is irrational (`two_clocks`). Not there: a proof of
+  `ClassicalLimitWalls`; the order in which the walls are met.
+- The lattice on which a wall between neighbouring points can be followed: `UnfoldedLattice` (the points in the half-plane, one
+  common relabelling; `hamU_isSelfAdjoint`; at coupling `0` it has no lowest state, `no_ground_state`). It has a unitary evolution at
+  every number of points: `exists_unfoldedFlow`, `exists_unfoldedGowdyFlow` (`UnfoldedFlow.lean`, through `FormFlow/`, the evolution of
+  a form that depends on the time with no basis of eigenvectors). Propositions, not proved: `UnfoldedLimitClause`, `DecouplesU`.
+- The covers of the symmetry torus act on the family of quantised theories: a cover of degree `N` multiplies `ħ` and the circle by
+  `N` (`CoverPlanck.flow_cover`, `classicalLimit_cover`); a cover of a cover of a space-time is a cover (`CoverCompose.lean`).
+
 | link | statement | status | Lean |
 |---|---|---|---|
-| A3 | Horizon quantities from the metric: Killing horizon, `κ`, area, first law | **in part** | `tendsto_surfaceGravity`, `area_eq_integral`, `first_law`, `smarr`, `first_law_of_metric` (`Horizon`). `r₊` and `J = Ma` are still definitions; `M`, `J` are not Komar integrals; `κ/2π` is not derived |
-| A4 | Dynamics on the hole: the wave equation of Kerr, its separation, geodesics | **in part** | `separation`, `cas_cms_eq_nearOp`, `casimir_eq_neg_lap_iff` (`KerrWave`); `photonOrbit_iff_BL`, `carter_const`, `isco` (`KerrGeodesic`). The near-region Casimir comes out as `−s(1−s)`, not `s(1−s)`: on `Re s = ½` no integer azimuthal number, so no periodic eigenfunction, and no boundary condition selects `s` |
-| C1 | More than one point of space: the points coupled through the constraint's gradient terms, decoupling near the singularity | **in part** | `ham_isSelfAdjoint`, `lamN_decoupling` (`ManyPoints`, with the coupling `ε∑d²` chosen, not derived); Gowdy derived from Einstein's equations (`gowdy_isVacuum_iff`, `asymptotic_velocity`, `points_decouple`) |
-| C2 | The construction: a state space and dynamics for the metric | **open** | `continuumExistence_iff` (`ManyPoints`) restates it (`ContinuumExistence ↔ ContinuumRemaining`); the verifier found the `Isotropic` clause rejects a speed-1 field and `Interacting` admits free fields |
-| C3 | The classical limit is Einstein's equations, with Newton's constant determined | **open** (classical part proved) | `einstein_dust_iff_poisson`, `newton_acceleration` (`Linearised`): Newton from the weak field, with `κ = 8πG` put in |
+| A3 | Horizon quantities from the metric: Killing horizon, `κ`, area, first law | **proved for the listed quantities** | `Root.KerrPath` (35 clauses, no hypothesis): `horizon_radius` (the surfaces `r = const` are null exactly at `rp`, `rm`), `tendsto_surfaceGravity`, `area_eq_integral`, `first_law`, `smarr`, `first_law_of_metric` (`Horizon`). The Penrose process on these objects (`RH.PenroseProcess`): `mass_sq_two_horizons`, `christodoulou`, `area_grows_iff`, `superradiant_iff_area`, `extractable_le` (`M − M_irr ≤ (1 − 1/√2) M`); every even dimension, `mp_first_law`. Not there: `M` and `J` as Komar integrals |
+| A4 | Dynamics on the hole: the wave equation of Kerr, its separation, geodesics, scattering | **in part** | `separation`, `cas_cms_eq_nearOp`, `casimir_eq_neg_lap_iff` (`KerrWave`); `photonOrbit_iff_BL`, `carter_const`, `isco` (`KerrGeodesic`). Scattering (`Greybody`): `hole_flux` (`ω(1 − R̄R) = (ω − mΩ₊) T̄T` for the reflection and transmission coefficients `R`, `T`), `superradiant_iff`. **Mode stability on the real axis** for the scalar wave, every `0 ≤ a < M`, real `ω ≠ 0`, `ω ≠ mΩ₊`: `hole_noMode_all` (`Greybody/ModeStability.lean`, by Whiting's transformation), so `exists_hole_scattering_all`, `holeR_gt_one` on the band, `hole_area_increases_all`. Not there: spin `±1`, `±2` (Teukolsky), complex frequencies, the extremal hole (`NoModeP` is a hypothesis on its band). The near-region Casimir comes out as `−s(1−s)`: on `Re s = ½` no integer azimuthal number, and no boundary condition selects `s` |
+| C1 | More than one point of space: the points coupled through the constraint's gradient terms, decoupling near the singularity | **proved at every finite number of points** | §1, B8: `many_points`, `many_points_vacuum`, `lamN_decoupling` (`ManyPoints`, with the coupling `ε∑d²` chosen, not derived); `exists_gowdyFlow`, `flow_decouples`; Gowdy derived from Einstein's equations (`gowdy_isVacuum_iff`, `asymptotic_velocity`, `points_decouple`) |
+| C2 | The construction: a state space and dynamics for the metric | **open; stated for the Gowdy metrics** | `RootII` (above). `ManyPoints.continuumExistence_of_core`: `ContinuumCore T` gives `ContinuumExistence T`; `ContinuumCore` is an open input (§1) |
+| C3 | The classical limit is Einstein's equations, with Newton's constant determined | **open** (classical part proved) | `einstein_dust_iff_poisson`, `newton_acceleration` (`Linearised`): Newton from the weak field, with `κ = 8πG` put in. For the Gowdy metrics the clause is `ClassicalLimit` inside `RootII` |
 | C4 | The weak field: a massless spin-2 field with two polarisations | **proved classically** | `first_order_ricci`, `planeWave_null_or_gauge`, `finrank_graviton`, `spin_two` (`Linearised`); nothing quantised |
 | C5 | Entropy from a count: `exp(A/4)` states | **open** | `entropy_of_action` (`AdsHole`) is the Euclidean action, not a count |
-| C6 | Hawking radiation from a quantum field on the hole | **in part** | `hawking_radiation`, `hawking_limit`, `bogoliubov_normalisation` (`Bogoliubov`): the two Bogoliubov relations derived for one null coordinate in 1+1 dimensions, not the 4D field on `kerrBL` |
+| C6 | Hawking radiation from a quantum field on the hole | **in part** | `KerrPath`'s last clauses: the wave operator of `kerrBL` on a separated mode is the radial operator, and for wave packets of the outgoing mode the mean number of particles tends to `1/(e^{q/T} − 1)`, `T = κ₊/2π` (`Bogoliubov.hawking_kerr`). The packets are functions of one variable and are not shown to solve the wave equation of `kerrBL`. With the hole's own coefficients: `hawking_greybody`, `emission_pos` (`Greybody`). Not there: that the particles reach infinity with probability `greybody` |
 | C7 | Matter and the unification: Yang–Mills on a dynamical metric, and a Brandt or Hecke object carried into a 4D theory | **open** | OpenAI's `JointExistence` is on flat `EuclideanSpace ℝ (Fin 4)`; no theorem maps a Brandt object into a 4D gauge theory (YM_MAP) |
 
-Also in the run, not tied to one item: `Friedmann` (Einstein's equations for FLRW ⇔ the Friedmann equations, `einstein_iff`;
+Also in the folder, not tied to one item: `Friedmann` (Einstein's equations for FLRW ⇔ the Friedmann equations, `einstein_iff`;
 bounces, de Sitter, the sheet swap `a ↦ 1/a`), `TwoDim` (the half-plane is Einstein, its geodesics, `waveOpC = −hypLap`, the
 tile's area `π/6`), `AdsHole` (Hawking–Page from the action, `hawkingPage_action`; the AdS temperature joined to the tree's Hecke
 factor, `hecke_horizon_of_einstein`).
 
-**Where the targets meet.** Three places, each a link of both chains:
-- **Ramanujan.** The arithmetic built for the shtukas (§4) is B7 for the gravity waves (`RamanujanPetersson`) and the
-  spectral gap of the Brandt walks on the Yang–Mills side.
+**Where the targets meet.** Five places, each a link of both chains:
+- **Ramanujan.** The arithmetic built for the shtukas (§4) is `RamanujanPetersson` for the gravity waves (§1) and the spectral gap
+  of the Brandt walks on the Yang–Mills side. For the walks it is proved at every prime level with no hypothesis (§4).
+- **The covers.** The Hecke operators are sums over the covers of the hole's symmetry torus, and the sum over all covers is the
+  wave times its `L`-function (`wave_cover_sum`); the poles of each Euler factor are the horizons of the wave's hole
+  (`euler_pole_iff_horizon`).
+- **The stiffness.** The share of a hole's mass that can be mined is ym_gap's stiffness of the pair of horizons,
+  `1 − irrShare = pairStiff` (`RH.PenroseProcess.mined_eq_stiffness`), and the Wilson loop on the lattice of OpenAI's statement is
+  bounded by that stiffness (`wilson_le_stiffness`, §2).
 - **The class model.** The Brandt walks have a gap from Ramanujan. The step from the walks to the `ℤ⁴` lattice (`ClassDefect`)
-  is open, and it is the one place a Brandt object could meet link 5 of §2.
+  is open, and it is the one place a Brandt object could meet link 5 of §2. At a large Hecke degree the matched coupling is in the
+  range where the 4D gap is proved (`RH.HeckeCoupling.matched_uniformGap`).
 - **C7.** Yang–Mills on a dynamical metric is the statement in which the two targets are one.
 
 ## 4. The proved inputs, and what each feeds
@@ -131,8 +244,13 @@ All in Lean, standard axioms.
   - Deuring both ways at every prime.
   - The reduction criterion an iff for `j = 8000, 287496, 54000`, and inert for `1728, 0, −3375, 16581375`.
   - `RH.ClosedPolynomial.hasse_8000`.
-  - 14 of the 24 FLT inputs (`RH.FltInputs`), and Ramanujan at every prime level on its FLT inputs
-    (`RH.FLTRamanujan.Levels.ramanujan_every_level`).
+  - All 24 FLT inputs of the quaternion–modular bridge are theorems (`RH.FltInputs`, `FromFlt.lean`; 7,104 modules of the Fermat
+    tree's own proofs built into `Vendor/FLT`). So Ramanujan holds for the supersingular Hecke family at every prime level `p` and
+    every prime `ℓ ≠ p` with no hypothesis (`RH.FltInputs.ramanujan_every_level`), and Ihara's Riemann hypothesis for the
+    supersingular 2-isogeny graph at every odd prime level (`ihara_rh_every_level`). The 59 theorems of the tree that took FLT
+    inputs have them supplied (`Applied`, `AppliedInner`).
+  - Ogg's theorem with no hypothesis: on the curves (`RH.OggTheorem.oggCurves`), in the rings (`oggRings`) and on the shtuka over
+    every algebraically closed field of characteristic `p` (`ogg`). Deuring's Frobenius criterion (`RH.FltInputs.deuringFrobenius`).
   - Feeds: Ramanujan for the Brandt walks (§3), and Hartnoll–Yang's level-`p` model.
 - **Hartnoll's arithmetic.** BKL's four other CM epochs are points of the level-`p` model at their inert primes (`cmEpoch_end`,
   `cm28Epoch_end`). The Schwarzschild epoch and the flux corner are the algebras `(−1, −p)` and `(−3, −p)`. Feeds: the
@@ -154,6 +272,16 @@ All in Lean, standard axioms.
   - the theorems of `RH.BsdRank` and `RankJoins` that took `WeakBSD` as a hypothesis, without it; `L(E, 1) ≠ 0` for the Fermat cubic
     `y² = x³ − 432` (`curveL_fermatCubic_one_ne_zero`).
   - Feeds: the rank on the densities, `−rank E(ℚ)` as the residue of the excess (`rank_density_curve_unconditional`).
+- **The even unimodular lattices** (2026-12-25). Classified at rank 8 (`RH.WittEight.mordellRank8`, `mordellR8`: `E8` alone), at
+  rank 16 (`RH.WittSixteen.wittRank16`: `E8 ⊕ E8` or `D16⁺`) and at rank 24 (`RH.NiemeierClasses.niemeier`, `niemeierR`: exactly one
+  of the 24 classes). The rank is divisible by 8 (`RH.WittSixteen.rank_dvd_eight`). At every prime the number of Kneser neighbours
+  is `photonCount n p` (`card_nbSet_eq_photonCount`). Hecke's theorem at every rank: `Θ_L` is a modular form of weight `n/2`
+  (`RH.ThetaEveryRank.hecke_every_rank`). Feeds: the rank-16 rung below, where `WardBalanced16` and reciprocity no longer take a
+  hypothesis.
+- **Sphere packing** (`RH.PackingJoins`, in OpenAI's constants, with Math Inc's proofs in the build). The packing constants in
+  dimensions 8 and 24 (`spherePackingConstant_eight`, `spherePackingConstant_twentyFour`); the kissing numbers `240` and `196560`
+  (`kissingNumber_eight`, `kissingNumber_twentyFour`); of the 24 Niemeier lattices only the Leech lattice is optimal
+  (`niemeier_optimal_iff`). Joined to the tree's lattices, codes and theta series; on neither chain yet.
 
 **Standing facts:**
 - Three thesis axioms prove `False` (`deligne_bound`, `gramPoint_exists_unique`, `lee_yang_circle_theorem`;
@@ -172,10 +300,10 @@ All in Lean, standard axioms.
 - The split direction of Deuring for `D = −7`: the other half of `RH.ClosedPolynomial.hasse_3375` (`sorry`), and so of
   `ssRootsTwo_eq_coins`. It needs `ω² − ω + 2 = 0` or `α₇ ∘ α₇ = [−7]`, a certificate like `cm8_alpha_sq`
   (`Vendor/Whole/Dec23/DeuringBridge/CMSplit.lean`).
-- The ten open FLT inputs (`intake/raw/plans_2026-12-23/flt_inputs/MISSING.md`): Deuring and the Čerednik–Drinfeld matching, the
-  width balance, Eichler–Shimura, the toric part, Weil for `X_H` mod `ℓ`, the reductions mod `ℓ`.
-- Rank 16: `DeligneDelta`, `DeligneBound`, `LehmerTau`, `CountCL`, `WardBalanced16` are hypotheses where used. `ShellInertia` is
-  proved; an extension unramified at the shells is open, and Gross–Koblitz is not in Lean.
+- Rank 16: `DeligneDelta`, `DeligneBound`, `LehmerTau`, `CountCL` are hypotheses where used. `WardBalanced16 genusNbr` is proved
+  (`RH.WittSixteen.wardBalanced16`). `LehmerTau` holds at every prime below `5970239999` and is open on three residue classes mod
+  `2925417600` (`RH.LehmerClasses.lehmer_lt_5970239999`, `lehmerTau_iff_residual`). `ShellInertia` is proved; an extension
+  unramified at the shells is open, and Gross–Koblitz is not in Lean.
   - The rank-16 gap needs only `WardBalanced16` at `p` and one `D16⁺`-neighbour of `E8 ⊕ E8`: spectrum `{0, 691 t(p)}`
     (`RH.D16Rung.massGap16_of_ward`). `CountCL` fixes its value (`countCL_iff_gap`) and is `CLSpectrum` under `WardBalanced16`
     (`clSpectrum_iff_countCL`).
@@ -198,7 +326,7 @@ All in Lean, standard axioms.
     from `E8 ⊕ E8` (`RH.D16Rung.inG_of_rootFrame`). Witt's classification is proved (`RH.WittSixteen.wittRank16`), so
     reciprocity at every odd `p` and `WardBalanced16 genusNbr` hold with no hypothesis; the root side's identifications
     have a second proof from frames (`RH.D16Rung.identifyE8E8_frames`, `identifyD16_frames`). Open: `CountCL` at odd `p`.
-- Other open nodes: `Ogg`, `OggCurves`, `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
+- Other open nodes: `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
   `ClassSetHeckeLaws`. Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
 
@@ -506,6 +634,23 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   roots. Integer combinations of the simple roots give sixteen orthogonal roots (`FE_frame`, `FD_frame`), so the lattice
   is `E8 ⊕ E8` or `D16⁺`; `E₈ + E₈` simple roots generate the lattice and `D16⁺`'s roots do not (`le_closure_of_e8e8`,
   `d16_roots_le`); the roots of `E8 ⊕ E8` each lie in one block, so no `D₁₆` diagram sits in it (`root_block`).
+- PROVED (`RH.GravityLaw.Root.RootI`, `Root/Path.lean`, commit `7ee59301e`; entered 2026-12-25): Root I as one theorem of 45 clauses
+  with no hypothesis, and `KerrPath` of 35. `Root.recollapse` proves `BianchiNine.Recollapse`, which was an open input: a vacuum
+  Bianchi IX metric on `t < t₀` has a time at which its volume grows. `exists_gowdyFlow`, `flow_decouples`: the lattice with the Gowdy
+  couplings has a unitary evolution at every number of points, and it tends to that of independent billiards.
+- NEG (`notes/Root.verify.md`, third pass; entered 2026-12-25): `RootII` as stated has a clause with no content. The unitary
+  evolution of the Gowdy field enters only through `W`, and the field with `U = 1` has the same clauses (`gowdyExistence_frozen`,
+  `compute/sage/gravity_law/Root/verify/Frozen.lean`).
+- TEST (the same check, `compute/sage/gravity_law/Root/verify/pass3.py`): with a circle in place of the table and `f = cos u`,
+  `⟪vac, Φ(1)² vac⟫` falls like `n^{−ħ/2π}` in the number of points (fitted power `−0.15915` at `ħ = 1`), so under `Renormalised` the
+  smeared field tends to `0`. Nothing is proved for the table.
+- FIX (`notes/ManyPoints.verify.md`, third pass; entered 2026-12-25): the second pass's paper argument that `ContinuumExistence T` is
+  false for every `T` is about definitions no longer in the module (a bounded field at a sharp point, with no smearing). With the
+  present clauses the list is consistent (`clauses_consistent`), and existence is conditional on `ContinuumCore T`.
+- PROVED (`Greybody/ModeStability.lean`, `hole_noMode_all`; commits `7e1d253dd`, `490cd2d78`): mode stability of the Kerr hole on the
+  real axis for the scalar wave, every `0 ≤ a < M`, by Whiting's transformation; checked independently.
+- PROVED (`RH.FltInputs`, commits `0010ea51b`, `68170ca3c`): all 24 FLT inputs of the quaternion–modular bridge are theorems, so
+  `ramanujan_every_level` has no FLT hypothesis.
 
 ### 2026-12-25
 - PROVED (`RH.DensityFunctional.weakBSD_rat`, commit `30079395d`): BSD's rank statement for every elliptic curve over `ℚ`. OpenAI's
@@ -516,3 +661,12 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   over `ℚ`, `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite; every zero of `L(E, s)` with `Re s > 0` on `Re s = 1`; the sign of the
   functional equation is `(−1)^rank E(ℚ)`. The analytic step of the parity: `Λ(z) = (z − 1)^m g(z)` with `g(1) ≠ 0` and
   `Λ(2 − z) = w Λ(z)` give `(−1)^m g(2 − z) = w g(z)`, so `w = (−1)^m` at `z = 1` (`sign_eq_neg_one_pow_order`).
+- PROVED (`RH.OggTheorem.oggCurves`, `oggRings`, `ogg`; commits `25adfaea9`, `e73376e31`, `f4a9909fb`): Ogg's theorem on the curves,
+  in the rings and on the shtuka, with no hypothesis; the 28 theorems that took it as a hypothesis, with it supplied.
+- PROVED (`RH.WittSixteen.wittRank16`, `RH.WittEight.mordellRank8`, `RH.NiemeierClasses.niemeier`): the even unimodular lattices
+  classified at ranks 16, 8 and 24; `RH.WittSixteen.rank_dvd_eight`: the rank is divisible by 8.
+- PROVED (`RH.GravityLaw`, `exists_unfoldedFlow`, `UnfoldedFlow.lean`; commit `68a1c2f34`): the lattice whose points are in the
+  half-plane has a unitary evolution at every number of points.
+- FIX (this page; Tom: "review where we are in the proof and update the proof path"): §1 said that no declaration states Root I and
+  listed `BianchiNine` as unchecked; `RootI` had been a theorem since 2026-12-24 14:19. §§1–4 were read against the Lean and
+  rewritten; the header's "Where it stands" is the result. The Yang–Mills chain is open at the same link, link 5.
