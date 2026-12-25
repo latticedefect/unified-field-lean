@@ -85,6 +85,38 @@ v4.32.0 / 81a5d257 to v4.33.1 / 0df444a:
   - `simp_rw` rewrites inside a measurable-space instance (PiDensity);
   - `rw` misses `g ⟨f y, _⟩`, so `congrArg` (Loom).
 
+## Added 2026-12-24, evening: five modules for `SurfaceGravity`, and nine ym_gap files beside `LadderGap`
+
+Tom: "bring SurfaceGravity ErgoHecke BlockAndCurve ZeroPair into the build". As written, each of the four imports the whole
+of OpenAI's construction (import cones of 9,511 to 9,555 modules, 9,456 of them `YM.*`), through `TimeDefectRoute`,
+`SecondDifference`, `HeckeStep`, `CubicRoute` and `ClassClock`. They were brought in the way
+`Vendor/Whole/Nov17/YmGapNewer/Level23.lean` was on 2026-11-17: whole, with the declarations that need that stack cut and
+marked `-- PORT` where they stood. The tool is `scripts/ymgap_port/bring_in.py`; it holds every import mapping and cut range.
+
+- **This port, 43 to 48 modules.** `OpenaiYm.YM.Mink.{Boost, Lorentz, Geometry}` and `OpenaiYm.YM.Space.{Orthogonal,
+  Configurations}`, the import cone of `YM.Mink.Boost`, which `SurfaceGravity`'s part 5 uses. Four are copied with only their
+  import lines changed. `Orthogonal.lean` is restored from b4d18c857, where its repair for this pin (`mirrored`: simp hits the
+  recursion depth on `eq_comm`) was already made. `lakefile.lean`'s comment on `OpenaiYmPort` still says 43.
+- **ym_gap, into `Vendor/Whole/Nov17/YmGapNewer/`** (source `.lake/ym_gap/YMGap`, the same files as
+  `intake/raw/ym_gap_wick_2026-12-14/YMGap` where a copy is there):
+
+  | file | source lines | cut | what is cut, and what it needs |
+  |---|---|---|---|
+  | `HorizonFlip` | 1,105 | 66 | sections `Chamber`, `ChamberLevels` (4 theorems): `GapAbove`, `heckeFactor`, `IsHeckeStep` |
+  | `SurfaceGravity` | 706 | 62 | part 4, "To the terminal" (5 declarations): `TimeDefectRoute` |
+  | `ErgoHecke` | 332 | 0 | |
+  | `ZeroPair` | 869 | 85 | part 4, "To the terminal" (12 declarations): `ClassClock`, `JointExistenceWithGap` |
+  | `BlockAndCurve` | 334 | 127 | section `Wilson` (10 declarations): `CubicRoute` |
+  | `PlaquetteCell`, `LadderBridge`, `NormTwo`, `QuaternionLadder` | 207, 355, 180, 379 | 0 | needed by `BlockAndCurve` |
+
+  `HorizonFlip` is needed by `SurfaceGravity` and `ErgoHecke`. `KerrOrbits` is taken from the pipeline's
+  `Definitions.Def_U64_KerrOrbits` and three `Theorems.Thm_YangMills_KerrOrbits_*`; `WilsonPencil` from
+  `Vendor/Whole/Nov15/YmKreinPencil`. No line of any of the nine needed a repair for this pin.
+- Built 2026-12-24: the nine and `Vendor.Whole.Dec24.RapidityFreeze`, which uses them, "Build completed successfully (11114
+  jobs)"; every theorem of the nine and of the five on `propext`, `Classical.choice`, `Quot.sound`.
+- **Still at the source only:** the 31 cut declarations. Each is a door to OpenAI's theorem, and each needs the stack that the
+  cut of this morning removed.
+
 ## Next
 
 `YangMills.IcosianBaseChange` (`intake/raw/ym_gap_wick_2026-12-14/YMGap/IcosianBaseChange.lean`) comes into
