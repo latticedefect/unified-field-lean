@@ -2,13 +2,56 @@
 
 This project works toward one theory of number theory and physics, written in Lean 4 and checked by its kernel.
 
-It holds Lean proofs of the Riemann hypothesis, of its extensions to number fields, Dirichlet characters and Artin
-representations, of the abc conjecture, of Beal's conjecture, and of the rank statement of Birch and Swinnerton-Dyer, and it
-is joined to OpenAI's proof that four-dimensional Yang–Mills theory exists. Most of these proofs were written by others and
-are ported here; their authors are named below. What this project adds is the claim that they are statements about one
-object, and the Lean that ties each of them to that object and to the others.
+There is new mathematics here, checked by Lean's kernel. Some of it is theorems that were conjectures until their
+inputs were proved, and are derived here. Some is this project's own: Hecke operators derived from Einstein's equations, the
+black hole of a prime, a mass gap at every prime level, and the finding that two independent families of proofs run on one
+object. Some is classical theorems that had no Lean proof. It is built on Lean proofs by others of the Riemann hypothesis and
+its extensions, the abc conjecture, Beal's conjecture, the rank statement of Birch and Swinnerton-Dyer and the existence of
+four-dimensional Yang–Mills theory; these are ported here and their authors are named below.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`.
+
+## What is new here
+
+**Conjectures that are theorems here.**
+
+- Every squarefree `n ≡ 5`, `6` or `7 mod 8` is a congruent number: the area of a right triangle with rational sides
+  (`RH.CongruentNumber.isCongruent_of_mod_eight`). It follows from the rank statement, modularity and the parity of the rank.
+- Szpiro's conjecture, Hall's conjecture and Lang's lower bound for the height, for elliptic curves over ℚ
+  (`RH.FourRows.szpiro_of_abc`, `hall_of_abc`, `lang_of_abc`), from abc and Alpöge's implications.
+- `L(E, 1) ≠ 0` exactly when `E(ℚ)` is finite; the sign of the functional equation is `(−1)^rank`; and the rank is a residue
+  of the curve's densities at the primes (`RH.DensityFunctional.curveL_one_ne_zero_iff_finite`,
+  `sign_eq_neg_one_pow_rank`, `rank_density_curve_unconditional`).
+
+**This project's own.**
+
+- **Hecke operators from Einstein's equations.** A space-time with two commuting symmetries carries a torus. Its covers of
+  degree `p` are again solutions of Einstein's equations, `log p` earlier in time, and the sum of a wave over them is the Hecke
+  operator at `p`. The sum over all covers is the wave times its `L`-function (`coverOp_eq_heckeOp`, `wave_cover_sum` in
+  [GravityLaw](Vendor/Whole/Dec24/GravityLaw/)). The whole chain from the vacuum equations to the Hecke waves is one theorem
+  of 45 clauses (`RH.GravityLaw.Root.RootI`).
+- **The black hole of a prime.** Between its horizons a Kerr black hole is such a space-time, and the shape of its torus
+  traces a path on the modular table (`RH.GravityLaw.KerrTorus.kerr_interior_torus`). For the hole whose horizons are in the
+  ratio `p`, the inner end of the path is the degree-`p` cover of the outer end (`inner_horizon_cover_rung`), and the path
+  closes up on a geodesic given by a Pell equation (`RH.GravityLaw.HoleBilliard.period_eq_arcosh`). Its inner horizon turns at
+  the Wilson factor of the gauge theory at the coupling matched to `p` (`RH.PictureJoins.inner_omega_eq_wilson`), and what can
+  be mined from it is the stiffness of the gauge lattice (`RH.PenroseProcess.mined_eq_stiffness`).
+- **A mass gap at every prime level.** The walk on the supersingular elliptic curves modulo `p` has a vacuum and a gap,
+  `2√ℓ/(ℓ+1) < 1`, in the definition the Yang–Mills transfer operator uses, for every prime `p` and every prime `ℓ ≠ p`
+  (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`). Between the two even unimodular lattices of rank 16 the gap is
+  `691·t(p)`, proved for the lattices themselves (`RH.D16Rung.massGap_lattices_every_prime`).
+- **One engine under two families of proofs.** OpenAI's proofs and Alpöge's run on the same object, a price on tensors
+  placed at points of the plane, and the two prices charge the same width (`RH.PictureJoins.width_eq_w844658`). More on this
+  below.
+
+**Classical theorems that had no Lean proof.**
+
+- Ogg's theorem on the primes of the Monster (`RH.OggTheorem.ogg`).
+- The classification of the even unimodular lattices of rank 8, 16 and 24, by Mordell, Witt and Niemeier
+  (`RH.WittEight.mordellRank8`, `RH.WittSixteen.wittRank16`, `RH.NiemeierClasses.niemeier`).
+- Ramanujan's bound for the supersingular Hecke family at every prime level (`RH.FltInputs.ramanujan_every_level`).
+- Mode stability of the Kerr black hole for scalar waves at real frequency (`RH.GravityLaw.Greybody.hole_noMode_all`), and
+  Weyl's law on the modular table (`RH.GravityLaw.WeylLaw.table_weyl_law`).
 
 ## The mathematics
 
