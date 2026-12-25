@@ -13,7 +13,7 @@ once a hyperbolic plane `U` is added, and that this is what a Kneser neighbour i
 
 **The plane.** `V ⊕ U` is `V × ℚ × ℚ` with the form `B(x, x') + a b' + b a'` (`formU`): `e = (0, 1, 0)` and `f = (0, 0, 1)`
 are null and pair to 1. It is the plane of `RH.WallLattice.split_gram` (`δ`, `dual`), of `RH.E8Hodge.U2` and of
-`RH.GrossKeating.hyp`. `A ⊕ U` is `plusU A`: a vector of `A` and two integers. In the coordinates `a + b`, `a − b` the plane
+`RH.GrossKeatingHeight.hyp`. `A ⊕ U` is `plusU A`: a vector of `A` and two integers. In the coordinates `a + b`, `a − b` the plane
 is Lorentzian (`formU_lorentz`).
 
 **Three moves.** `shearE w` and `shearF u` are the shears along the two null directions (Eichler's maps), and `boostU c` is
@@ -42,8 +42,8 @@ Why it is here: `RH.WLevel.B16` carries `U ⊕ (E8 ⊕ E8)(−1)` as a real form
 This is the statement over `ℤ`. Read in string language (a reading, not proved here): `U` is the momentum and winding
 lattice of one circle, `boostU p` changes its radius by the factor `p`, the shears are Wilson lines, and the statement is
 the equivalence of the two heterotic strings on a circle (Ginsparg, Phys. Rev. D 35 (1987) 648; Narain–Sarmadi–Witten,
-Nucl. Phys. B 279 (1987) 369). An integral matrix for the rank-18 identification is in Plamadeala–Mulligan–Nayak,
-arXiv:1304.0772, eqs. 26–27; it is not used.
+Nucl. Phys. B 279 (1987) 369). An integral matrix for the rank-18 identification is given in Plamadeala–Mulligan–Nayak,
+arXiv:1304.0772 (cited from its abstract and text, not checked here); it is not used.
 
 Not here: that the rank-18 lattice is unique in its genus; the same statement at rank 26 for the Niemeier lattices
 (the theorem above applies to each neighbour step, the steps are not built here); any identification of this `U` with a
