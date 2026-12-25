@@ -99,7 +99,10 @@ and the others are gathered at one height. After the four directions only the si
 
 `scratch/lattice_code.py`, `.out`: quick test, not a receipt. For `L = 2, 3` modulo 2 and 3 the code has dimension `3L⁴ + 3` and the cubes span `3L⁴ − 3`. The
 dimensions are not in this folder; over `ℤ/2` the count is `CycleCount.card_kerT` of `ym_gap`. As a code with six wrapped classes on the faces of the 4D torus it is, as far as known here, the 4D toric code of the literature; that
-was not looked up.
+was not looked up. 2026-12-25: `Vendor/Whole/Dec25/ToricCode/` proves its distance (`sq_le_weight`: a codeword not made of cubes has at least `L²` nonzero
+faces, `planeWord_weight`: a plane has exactly `L²`) and that it is the tensor square of the 2D toric code of the edges of `(ℤ/L)²` (`rule_first`,
+`rule_second`, `codeword_tensor_decomp`: the six planes are `1 + 4 + 1` products). Over `ℤ/2` the `L²` bound was already in ym_gap, on the dual side
+(`Z2Peierls.piece_card_ge`).
 
 Against the record's codes: the Hamming and Golay codes are doubly even and a cube has weight six, so this code is in neither.
 

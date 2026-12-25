@@ -6,7 +6,8 @@
 #   (2 at a time), targets of Vendor/Whole/Dec14/LeechLattice/SP (the
 #   Sphere-Packing port) the pool "v" (3 at a time), targets of Ports/OpenaiErh (modules OAI.*) and of
 #   Vendor/Whole/Dec24/DensityFunctional the pool "o" (2 at a time), targets of Vendor/Whole/Dec24/LehmerClasses the pool "l"
-#   (1 at a time); every other target uses the pool "p" (2 at a time).
+#   (1 at a time), targets of Vendor/Whole/Dec25/ToricCode the pool "t" (2 at a time); every other target uses the pool "p"
+#   (2 at a time).
 #   sh scripts/lean_queue.sh path/to/File.lean   -> lake env lean on the file
 #   sh scripts/lean_queue.sh Module.Name         -> lake build of the module
 #   BATCH=1 sh scripts/lean_queue.sh M1 M2      -> one lake build of all the modules named (lake starts once; as many Lean

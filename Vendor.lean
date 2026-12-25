@@ -13092,6 +13092,13 @@ import Vendor.Whole.Dec24.WittSixteen.ThetaRoots
 import Vendor.Whole.Dec24.WittSixteen.ThetaSixteen
 import Vendor.Whole.Dec24.WittSixteen.Witt
 import Vendor.Whole.Dec24.WittSixteen.WittRealAll
+import Vendor.Whole.Dec25.ToricCode.CodeTransform
+import Vendor.Whole.Dec25.ToricCode.EdgeCode
+import Vendor.Whole.Dec25.ToricCode.EdgeDual
+import Vendor.Whole.Dec25.ToricCode.FaceDistance
+import Vendor.Whole.Dec25.ToricCode.TensorPlanes
+import Vendor.Whole.Dec25.ToricCode.TensorSquare
+import Vendor.Whole.Dec25.ToricCode.WalshDual
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition
