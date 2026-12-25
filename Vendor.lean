@@ -13313,6 +13313,12 @@ import Vendor.Whole.Dec25.EichlerHurwitz.Hecke
 import Vendor.Whole.Dec25.EichlerHurwitz.HurwitzRep
 import Vendor.Whole.Dec25.EichlerHurwitz.SymPower
 import Vendor.Whole.Dec25.EichlerHurwitz.UnitInvariants
+import Vendor.Whole.Dec25.EichlerTheta.GammaZeroTwo
+import Vendor.Whole.Dec25.EichlerTheta.HurwitzLattice
+import Vendor.Whole.Dec25.EichlerTheta.IsoFourier
+import Vendor.Whole.Dec25.EichlerTheta.Join
+import Vendor.Whole.Dec25.EichlerTheta.PolyTheta
+import Vendor.Whole.Dec25.EichlerTheta.ThetaForm
 import Vendor.Whole.Dec25.GrassmannLevels.AngularKernel
 import Vendor.Whole.Dec25.GrassmannLevels.GramForm
 import Vendor.Whole.Dec25.GrassmannLevels.Levels
