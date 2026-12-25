@@ -1,12 +1,14 @@
 # PrimeLayer: notes
 
-Files: `PrimeLayer.lean`, `TwoClocks.lean`, `DecayCone.lean`, `WaveClocks.lean`, `Axioms/{PrimeLayer, TwoClocks, DecayCone, WaveClocks}.lean`.
-Namespace `RH.PrimeLayer`. 94 theorems, every one on `[propext, Classical.choice, Quot.sound]`, no `sorry`, written by hand on 2026-12-24.
+Files: `PrimeLayer.lean`, `TwoClocks.lean`, `DecayCone.lean`, `WaveClocks.lean`, `DeepLayers.lean`, `LayerLadder.lean`,
+`Axioms/{PrimeLayer, TwoClocks, DecayCone, WaveClocks, DeepLayers, LayerLadder}.lean`.
+Namespace `RH.PrimeLayer`. 154 theorems, every one on `[propext, Classical.choice, Quot.sound]`, no `sorry`, written by hand on 2026-12-24.
 
 Tom, 2026-12-24: "if tis a phi box and the layers are kumanto drilling then yes", "my shit is primes blackhokles, geometric tesnors and
 codes", "Prove the two log p clocks are one, building on CoverClock without editing it", "mayb ethe decay", "or the light cone stuff",
 "with a zero's boost (Re ρ − ½) log x", "go for it all fo it shoot for the star", "don't we have hartnofl balckholes end of time or
-turok".
+turok", "keep chasing the zeros at sigma below 1", "its going to depend on the dimension the frobius is it breathing", "and the layers
+create holomophoric", "and you go up and glue up the ladder".
 
 ## In plain words
 
@@ -52,6 +54,33 @@ the square root of the inner horizon over the outer, `1/√p` (`shrink`).
    * **The rotating orbit:** the turned kernel `P_{r(t)}(θ − ωt)` solves Kuramoto's equation with natural frequency `ω`; a matter prime's
      orbit turns by its angle in each time `log p`, the photon's does not turn.
 
+9. **Below `σ = 1`, layer by layer.** A prime's lag is a sum over its layers, `Σ_k p^{−ks}/k`: layer `k` is the `k`-fold cover. Layer `k` of
+   all the primes converges exactly for `kσ > 1`. So the first layer stops at `σ = 1`, where the Euler product stops, and the second layer
+   stops at `σ = ½`, where it is `Σ 1/p`. All the layers from the second on, together, are an analytic function on `Re s > ½`, and for real
+   `σ` they stop exactly at `½`: the critical line is where the deep layers end. `ζ` is the first layer times the deep layers, and the deep
+   part is never zero, so between `½` and `1` a zero of `ζ` is a zero of the first layer alone. With the tree's RH there are none.
+10. **On a rung the Frobenius breathes with the dimension.** A rung of rank `n` is `n` circles; on the circle of dimension `e` the Frobenius
+   of `p` multiplies by `p^e`, so layer `k` there is `p^{ke} p^{−kσ}` and it converges exactly for `σ > e + 1/k`. Each circle has its own
+   lines `e + 1, e + ½, e + ⅓, …`, coming down onto `e`.
+   * **The ladder is glued:** the first layer of the circle `e` converges exactly where some layer of the circle `e + 1` does. The top line
+     of each circle is the floor of the next.
+   * **The layers count photons:** layer `k` of the rung's lag is the trace of the `k`-th power of the Frobenius, and on the photon's rung
+     that is the number of photons (isotropic lines) over the field with `pᵏ` elements.
+   * **One live circle per strip:** in the strip `j < Re s < j + 1` every circle below `j` has all its layers converging, every circle above
+     `j` has all the layers of its mirror converging, and neither vanishes there. The rung vanishes exactly where `ζ(s − j)` does. No RH is
+     used for this.
+   * **The seam:** right of `j + ½` the live circle's deep layers are analytic and the zeros are its first layer's; left of `j + ½` the
+     mirror's deep layers are analytic and the zeros are the mirror's first layer's. `j + ½` is the one point of the strip where neither set
+     of deep layers converges. With the tree's RH the zeros are on that seam.
+   * **Going up:** `L_{n+2}(s) = ζ(s) · L_n(s − 1) · ζ(s − n)`. The rung two ranks up is this rung breathed once, with a new circle at the
+     bottom and a new circle at the top. `E₈` is `D₄` breathed twice with the circles `0, 1` below and `5, 6` above; rank `8 + 2k` is `E₈`
+     breathed `k` times, so ranks 16, 24 and 32 are `E₈` breathed 4, 8 and 12 times. Gluing two rungs multiplies their `L`-functions and adds
+     their lags.
+   * **The centre:** for even `n` the circles are symmetric under `j ↦ n − 2 − j`, and reflecting the rung through `s ↦ n − 1 − s` reflects
+     every circle through its own seam. The centre `(n − 1)/2` is the seam of the doubled middle circle `n/2 − 1`.
+   * **Any rank, any weight:** roots of modulus `p^{w/2}` have deep layers converging on `Re s > w/2 + ½`. A circle of dimension `e` is
+     weight `2e`; a wave of weight `k` has line `k/2`.
+
 ## The theorems
 
 | File | What it proves |
@@ -60,6 +89,8 @@ the square root of the inner horizon over the outer, `1/√p` (`shrink`).
 | `TwoClocks` | `shrink_area`, `weight_is_synchrony`, `translate`, `one_boost`, `kuramotoClock`, `clock_reads_orbit`, `lag_eq`, `lag_pos`, `lag_tendsto`, `clock_rate`, `rate_is_gravity`, `lag_prime`, `lag_is_potential`, `lag_sum`, `lag_product`; capstone `two_clocks` |
 | `WaveClocks` | `rootLag`, `exp_rootLag`, `rootLag_series`, `lag_is_covers`; photon: `lag_le`, `summable_lag`, `photon_lag`, `photon_lag_sum`; matter: `matterLag`, `den_bounds`, `abs_matterLag_le`, `matterLag_poisson`, `matterLag_witten`, `average_lag`, `tempered_euler`; waves: `wave_euler`, `wave_lag_sum`, `poisson_of`, `wave_poisson`; rotation: `KuramotoFreq`, `drift_shift`, `rotating_kuramoto`, `matter_orbit`; capstone `wave_clocks` |
 | `DecayCone` | `norm_roots`, `outside_roots`, `layerSum_ge`, `Rate`, `cone_iff_rate`, `outside_rate`, `cone_iff_balanced`, `cone_iff_local_rh`, `cone_iff_no_horizon`; boost: `zero_term`, `boost_eq_zero_iff`, `balanced_iff_boost`, `rh_iff_boosts`, `zeros_unboosted`, `cone_iff_local_boost`, `outside_boost`; waves: `wave_decay`, `wave_cover_rate`, `rp_iff_balanced`; capstone `decay_cone` |
+| `DeepLayers` | `layer_summable_iff`, `first_layer_iff`, `critical_line_is_second_layer`, `deep_layer_summable`; `deep`, `norm_deep_le`, `deep_summable`, `deepSum`, `deepSum_differentiable`; `deepR`, `deepR_bounds`, `deep_real_iff`; `zeta_layers`, `firstZeta`, `firstZeta_eq`, `firstZeta_differentiable`, `firstZeta_zero_iff`, `firstZeta_ne_zero`; waves: `norm_wave_deep_le`, `wave_deep_summable`, `wave_roots`; capstone `deep_layers` |
+| `LayerLadder` | `circleLayer`, `circle_layer_iff`, `ladder_glue`; `rungLag`, `exp_rungLag`, `exp_rungLag_eulerPoly`, `rungLag_series`, `photon_trace`, `photon_layers`, `photon_cover_count`; `cycL_glue`, `rungLag_glue`, `cycL_breathe`, `prod_photonExps`, `photon_step`, `photon_climb`, `e8_from_d4`, `rank_from_e8`, `photon_mirror`, `photon_centre`; `cycL_layers`, `rungDeep_differentiable`, `cycL_zero_iff_first`; `strip_below`, `strip_above`, `strip_other_ne_zero`, `cycL_strip_zero_iff`, `zeta_mirror`, `live_right`, `live_left`, `seam`, `mirrorDeep_differentiable`; `norm_root_deep_le`, `rank_deep_summable`, `wave_deep_summable_weight`; capstone `layer_ladder` |
 
 Built on, used by name: `RH.OpenAIERH.Tensor.{rung_horizons, code_eq_tpow}`, `YangMills.GoldenTree.tree_fold`, `RH.Bootstrap.Kerr.kerr_poisson`,
 `RH.CodeDescent.{units_tower, latDet_eq_one_iff}`, `RH.HeckeAngleLaw.integral_inv_letter`, `RH.InversionPath.{kerrRp_eq_rp, kerrRm_eq_rm}`,
@@ -68,6 +99,11 @@ Built on, used by name: `RH.OpenAIERH.Tensor.{rung_horizons, code_eq_tpow}`, `Ya
 `RH.PrimonAverage.{witten, primonAverage_inside}` (Hartnoll and Yang's primon formula), `RH.HeckeAngleLaw.plancherel`, `RH.GravityLaw.DeWittWave.wdw_time`, `RH.SpectralShtuka.{local_rh_iff_sq,
 exists_satake_complex}`, `RH.BilliardBound.norm_satake_of_sq_le`, `RH.HeckeHoles.hole_two_horizons_iff`, `RH.riemann_hypothesis`, Mathlib's
 Euler product `riemannZeta_eulerProduct_hasProd`, `Complex.hasSum_taylorSeries_neg_log`, `HasSum.cexp`, `HasProd.inv₀`.
+For the layers: `RH.zeta_ne_zero_of_half_lt_re`, `RH.ShtukaRH.{cycL, cycEulerPoly, eval_cycEulerPoly, cycL_eq_zero_iff, cycL_zero_strip, cycL_d4,
+cycL_e8, photonExps_le}`, `RH.ShtukaFamily.{photonExps, photonCount, sum_pow_photonExps, isotropic_count, W}`, `RH.HurwitzShtuka.photonExps_eight`,
+`RH.FoldDoor.zeta_ne_zero_of_re_nonpos`, `RH.Bridge.DeBruijn.zeta_one_sub_eq_zero`, Mathlib's `Nat.Primes.summable_rpow`,
+`Nat.Primes.not_summable_one_div`, `riemannZeta_eulerProduct_exp_log`, `Complex.differentiableOn_tsum_of_summable_norm`,
+`Complex.norm_log_one_add_sub_self_le`.
 
 ## Searched first
 
@@ -78,6 +114,11 @@ boost), the function-field light cone `|α| = √q` of `RH.FFVonKoch`. Decay: `R
 formula `RH.PrimonAverage`, the charged primon gas below the small hole `RH.HeckeHoles.gas_below_small_hole`, matter as rotation
 `RH.GravityLaw.CoverClock.matter_rotation`; Turok's sheet swap and Friedmann polynomial `RH.SheetSwap`, `RH.FriedmannBilliard`.
 
+The layers: the deep RH doors `RH.DeepRH.zeta_ne_zero_of_primeSum` and `DRHDoors` (the first layer converging past `1` gives no zeros;
+that direction, not proved); the gas `RH.BCPartition.primes_gas_summable_iff`; the rungs' `L`-functions `RH.ShtukaRH.cycL` with their strip
+theorem; the photon's circles `photonExps` and the count `isotropic_count` over any finite field; the reflection lemmas of `FoldDoor` and
+`DeBruijnLadder`. No statement of a rung recursion, of gluing, or of the layers was in the tree.
+
 ## What is a reading and what is open
 
 * A reading, not a theorem: that the phases of a prime's kernel are physical oscillators, and that the Kuramoto time and the area time of the
@@ -85,6 +126,8 @@ formula `RH.PrimonAverage`, the charged primon gas below the small hole `RH.Heck
 * Credit: Kuramoto's equation, and Ott and Antonsen's observation that Poisson's kernel stays Poisson's under it; Euler's product; Hartnoll
   and Yang's waves; the golden box is the tree's.
 * The wave theorems take the light cone at every prime as a hypothesis (`RamanujanPetersson` for that wave); they do not prove it.
-* Open: `RamanujanPetersson` itself; `Re s ≤ 1` for the lags, where the product does not converge, so nothing here is said of the zeros
-  from the clocks; the flow on the quantum lattice theory of `RH.GravityLaw.CoverPlanck`; the lags at `σ ≤ 1`, where the wave's Euler product does not converge, so the clocks say
-  nothing yet of the zeros of `L(ψ, ·)`.
+* The layers place the seam; they do not prove the zeros are on it. That the live circle's first layer has no zero off the seam is the
+  Riemann hypothesis, used from the tree (`RH.zeta_ne_zero_of_half_lt_re`, `RH.ShtukaRH.cycL_zero_strip`), not derived from the layers.
+* Open: `RamanujanPetersson` itself; that the first layer converges past `σ = 1` (the deep RH); for a Big Bang wave, the continuation of
+  its first layer past `σ = 1` and its zeros (only the convergence of its deep layers past `½` is proved); the functional equation that
+  would give a wave its mirror and its seam; the flow on the quantum lattice theory of `RH.GravityLaw.CoverPlanck`.
