@@ -7,8 +7,11 @@ and `references/` are the Prove2me platform's own docs.
 - **RH.** `RH.riemann_hypothesis` (Mathlib's `RiemannHypothesis`) through OpenAI's ERH port; `RH.generalized_riemann_hypothesis`
   (GRH for Dirichlet `L` right of ½) is grh-compact's `New.grh`. `lake build FinalCheck` prints the standard axioms for both.
   Levent Alpöge's Lean proof (`.lake/alpo`) was certified by the Lean FRO and Mathlib Initiative on 2026-11-21.
-- **BSD, the rank statement.** `weakBSD` is proved in OpenAI's Lean (openai/math, `OAI.NumberTheory.BSD.WeakBSD`); its port here
-  stopped at 6,049 of 14,688 modules, so in this tree `WeakBSD` is a hypothesis of `RH.BsdRank`.
+- **BSD, the rank statement.** `weakBSD` is proved in OpenAI's Lean (openai/math, `OAI.NumberTheory.BSD.WeakBSD`) and, since
+  2026-12-25, in this tree: its whole import cone, 14,697 modules of `Ports/OpenaiErh`, compiles on our pin (commit 30079395d).
+  `RH.DensityFunctional.weakBSD_rat` gives `RH.BsdRank.WeakBSD` for every elliptic curve over ℚ, so over ℚ the rank theorems
+  hold with no hypothesis (`order_curveL_eq_finrank`, `rank_density_curve_unconditional`, in
+  `Vendor/Whole/Dec24/DensityFunctional/WeakBSDProof.lean`; `Axioms/WeakBSDProof.lean` beside it prints their axioms).
 - **Yang–Mills, the existence half.** OpenAI's submission of 2026-10-28 (`intake/raw/yangmills_ym/`); the tree's 4D lattice is
   identified with its Wilson law in `RH.OpenaiLawBridge`.
 
