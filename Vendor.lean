@@ -13310,6 +13310,8 @@ import Vendor.Whole.Dec25.AmplituhedronABL.InteriorZeroLoop
 import Vendor.Whole.Dec25.AmplituhedronABL.MasterAssembly
 import Vendor.Whole.Dec25.AmplituhedronABL.PluckerRelation
 import Vendor.Whole.Dec25.AmplituhedronABL.WhatItStates
+import Vendor.Whole.Dec25.BareCoupling.BareCoupling
+import Vendor.Whole.Dec25.BareCoupling.WalkCounts
 import Vendor.Whole.Dec25.CircleBox.CircleTrace
 import Vendor.Whole.Dec25.CircleBox.LinkReflection
 import Vendor.Whole.Dec25.CircleBox.Physical
