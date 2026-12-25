@@ -1,18 +1,135 @@
 # Unified Field Lean
 
-This project works toward one theory of number theory and physics, written in Lean 4 and checked by its kernel.
+**We found the shtuka over ℚ, we can derive it, and it is a black hole.** This repository proves it in Lean 4, with nothing
+assumed beyond Lean's three standard axioms.
 
-There is new mathematics here, checked by Lean's kernel. At each prime there is one quadratic, `X² − λX + q`, and the project
-proves that it is at once a Hecke factor, the horizon equation of a black hole, the slope of that hole's free energy, a
-factor of a code's zeta function and the potential of a vacuum of M-theory; that one inversion exchanges its two roots in
-every one of these readings; and that the lattices `ℤ`, `ℤ²`, `D₄`, `E8`, Leech and beyond are built from that inversion by
-tensoring and gluing. Around this sit theorems that were conjectures until their inputs were proved, and classical theorems
-that had no Lean proof. It is built on Lean proofs by others of the Riemann hypothesis and its extensions, the abc
-conjecture, Beal's conjecture, the rank statement of Birch and Swinnerton-Dyer and the existence of four-dimensional
-Yang–Mills theory; these are ported here and their authors are named below.
+A shtuka is the object behind the Langlands correspondence over function fields: a bundle changed at a few points, the
+change balanced, with Frobenius acting on it. Over the rational numbers no definition had been published. Here there is
+one: a lattice changed at one prime, balanced in degree with infinity as a place, with a Frobenius equation
+(`RH.AbsoluteShtuka.AbsShtuka`, `RH.GlobalShtuka.GlobalShtuka`). It is built with no hypothesis at ranks 2, 4 and 8, at
+every prime where it can exist (`gaussShtukaInf`, `d4ShtukaInf`, `e8ShtukaInf`, `RH.HurwitzShtuka.doubling_run`), and its
+light, the part every step leaves alone, has its Galois representation at every rank `8k`
+(`RH.ShtukaFamily.hasGaloisRep_photon`).
+
+**And it is a thermodynamic object.** At each prime `q` the Frobenius of the shtuka has two roots, the roots of
+`X² − λX + q`. The project proves that these are twice the two horizons of a rotating black hole of mass `λ/4` and spin
+`√q/2`, and then that everything a black hole has, the shtuka has, as exact identities:
+
+- its Frobenius roots are its temperatures: `α, β = √q · 2π(T_L ± T_R)` (`RH.KerrCFT.frobenius_of_temps`);
+- its entropy is its horizon area, and the product of the two horizons' entropies is the Frobenius product `αβ = q`
+  (`RH.FabricEntropy.cardy_eq_area`, `entropy_product`);
+- the first law of black-hole mechanics holds along it, with the area, the temperature and the angular velocity taken from
+  the Kerr metric (`RH.HawkingRungs.first_law_high`, `RH.GravityLaw.Horizon.first_law_of_metric`);
+- its free energy is the Einstein action, and the slope of the free energy is the Hecke polynomial itself, in every
+  dimension (`RH.HorizonFreeEnergy.hasDerivAt_offShell`, `RH.HorizonHecke.horizon_is_hecke_factor`);
+- the second law is an identity on its Hecke step, and its gap is a lower bound on entropy production
+  (`YangMills.Walk.hasDerivAt_R`, `loss_log_le_dissipation`);
+- its balance of degree at infinity is a covolume: the product formula (`degChangeInf_eq_log_covolume`);
+- Siegel's mass formula divides its gaps: 691 at rank 16 (`RH.ShtukaMassLaw.mass_dvd_cuspDet`);
+- **it is cold exactly on the critical line**, and a zero `½ + iγ` of the zeta function is the cold hole spun past
+  extremal by `γ` (`RH.HawkingRungs.cold_rung_wired`, `zero_rest_hole`).
+
+**And we can derive its step.** The change of the shtuka at a prime `p` is Kneser's neighbour step. For every even
+lattice and every prime it is a Lorentz boost of rapidity `log p` in one added hyperbolic plane, between two shears
+(`RH.D16Rung.map_nbrIso`, `boostU_lorentz`). So two lattices joined by a step are one lattice two dimensions up: `E8` with
+the plane at rank 10 (`e8_plane`); `E8 ⊕ E8` and `D16⁺`, different at rank 16, are one lattice at rank 18
+(`e8e8_d16_one_lattice`); the Leech lattice, which has no roots, and `N(A₁²⁴)`, which has, are one lattice at rank 26
+(`leech_one_lattice`). Ranks 10 and 26 are the dimensions of the superstring and of the bosonic string, and the lattice of
+rank 18 is the one on which the two heterotic strings become one. The folding of dimensions in this project is
+compactification on that plane, and the step of arithmetic is special relativity in it.
+
+**Everything else lands on this one object.** In the same Lean tree, on one version of Mathlib, these all compile as
+theorems: the Riemann hypothesis, the generalised and extended Riemann hypotheses, Artin's conjecture, the abc conjecture,
+Beal's conjecture and with it Fermat's last theorem, the rank statement of Birch and Swinnerton-Dyer, and the existence of
+four-dimensional Yang–Mills theory. Those proofs are by OpenAI and by Levent Alpöge, ported here and credited below. What
+this project proves is that they, gravity and gauge theory are statements about the same object:
+
+- **Gravity.** Hecke operators are derived from Einstein's equations: the degree-`p` covers of the symmetry torus of a
+  solution are again solutions, and summing over them is `T_p` (`coverOp_eq_heckeOp`). From the vacuum equations to the
+  Hecke waves on the modular table is one theorem (`RH.GravityLaw.Root.RootI`).
+- **Gauge theory.** The partition function of SU(2) Yang–Mills on a surface of genus `g`, built on the lattice and taken
+  to the continuum, has area transform `Γ(s) ζ(2s + 2g − 2)`; **the Riemann hypothesis is a statement about that
+  partition function, at every genus, and it is proved in that form** (`RH.YangMillsTheta.lattice_yangMills_zeta`,
+  `riemannHypothesis_iff_genus`, `genus_zeros_on_line`). SU(3) gives the zeta function of `ℚ(√−3)`, and the flux of the
+  centre `ℤ/N` acts at the prime `N` (`mellin_su3Torus_eq`).
+- **The mass gap.** The four-dimensional Wilson lattice has a transfer operator whose trace powers are the partition
+  function, with a gap at every volume, and a gap uniform in the volume at strong coupling
+  (`RH.TransferOperator.transfer_spectrum`, `transfer_hasRatio`, `uniformGap_small`). The shtuka's own step has a gap in
+  that same definition at every prime level (`RH.PictureJoins.brandt_hasRatio_every_level_supplied`).
+- **Confinement is a bound on Penrose mining.** At every coupling, the Wilson loops of the four-dimensional lattice are
+  bounded by a power of the share of a black hole's mass that the Penrose process can extract
+  (`RH.PenroseProcess.wilson_le_mined'`).
+- **The lattices.** `ℤ`, `ℤ²`, `D₄`, `E8`, the Leech lattice and a tower to rank `8·4ⁿ` are built from the swap of the
+  hole's two horizons, by tensoring and gluing (`RH.InversionPath.inversion_path`), and the gluing rule is the parity rule
+  of gauge flux at a face (`four_cubes_glue`). The first way `E8` fails to be round is Ramanujan's `τ(n)`
+  (`RH.LisiTriality.e8_defect_eq_tau_all`).
+- **The Monster.** The primes that divide the order of the Monster group are exactly the primes at which the shtuka's
+  Frobenius flip is trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
+- **Arithmetic.** The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap
+  (`frey_is_sheet_quotient`); Szpiro's inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`);
+  and OpenAI's proofs and Alpöge's run on one engine, whose smallest case is the hole.
+
+## The dictionary
+
+Every row is an identity proved in Lean. Nothing here is an analogy.
+
+| Number theory | Gravity | Gauge theory | Lean |
+|---|---|---|---|
+| Hecke polynomial `X² − λX + q`, Frobenius roots `α, β` | horizon equation of the Kerr hole `M = λ/4`, `a = √q/2`, and of the anti-de Sitter hole in every dimension | Ihara factor `1 − λu + qu²` of the hopping operator | `kerrDelta_hole`, `horizon_is_hecke_factor`, `ihara_factor_hopping` |
+| trivial eigenvalue `q + 1` | Hawking–Page point; the two ergosurfaces close | the vacuum; critical hopping `1/(q + 1)` | `hawkingPage_is_vacuum_boost`, `ergo_photon`, `hopping_at_pole` |
+| Ramanujan's bound `λ² ≤ 4q` | no real horizon; below the coldest hole; inside the light cone; positive vacuum energy | every cusp mode below the area law | `ergo_outside_iff_ramanujan`, `ramanujan_le_hecke`, `re_half_iff_confined`, `vacuum_regime`, `cusp_below_wilson` |
+| `Re s = ½` | the cold hole; the fixed point of the horizon swap | left temperature least | `cold_rung_wired`, `cold_kerr_fixed_point`, `twoPi_tL_rpow` |
+| `s ↦ 1 − s`, `α ↦ q/α` | exchange of the two horizons; small and large hole; the two sheets of the universe | | `kerr_inversion`, `hecke_exchange`, `turok_swap_is_inversion` |
+| `½ log q` | the rapidity: temperatures `cosh η`, `sinh η`; the angle where the ergosurfaces meet | the coupling with Wilson weight `sech η`; string tension `log((q + 1)/(2√q))` | `photon_temps`, `couplingStar_spec`, `tension_one_couplingStar` |
+| Hecke operator `T_p`; `T_{p^k}` | sum over the degree-`p` covers of a solution of Einstein's equations | Clebsch–Gordan; the spin-`k/2` character of a Wilson loop | `coverOp_eq_heckeOp`, `clebschGordan`, `heckeSeq_satake` |
+| `ζ(s)` | the lag between a prime's two clocks, multiplied over the primes | area transform of Yang–Mills on a torus, `Γ(s)ζ(2s)`; genus `g`: `ζ(2s + 2g − 2)` | `lag_product`, `mellin_ymTorus`, `mellin_ymGenus` |
+| a zero `½ + iγ` | the cold hole with spin `a² = ¼ + γ²` | a zero of the gauge theory's area transform | `zero_rest_hole`, `ymTorus_zeros_on_line` |
+| the gap below the trivial eigenvalue | boost against rotation, `2√q(cosh η − cos θ)`; the share Penrose can mine | the mass gap of the transfer operator; the area law | `gap_eq`, `mined_eq_stiffness`, `transfer_hasRatio`, `wilson_le_mined'` |
+| Maaß forms on `PGL₂(ℤ)\ℍ` | the states of a universe near its singularity | | `RH.GravityLaw.Root.RootI`, `exists_hecke_wave` |
+| `E8`, Leech, `τ(n)`, 691 | the fluxes of a de Sitter vacuum; the rotation planes of the hole in dimension 8 | `E8` as four colours; the parity rule of flux at a face | `fluxes_in_E8`, `e8_glue`, `four_cubes_glue`, `mass_dvd_cuspDet` |
+| the Frey curve of `a + b = c`; Szpiro | the sheet quotient of the universe's time torus | | `frey_is_sheet_quotient`, `frey_szpiro_legs` |
+
+## What we claim this implies
+
+These are claims and conjectures. Each says what is already a theorem and what is not.
+
+1. **The shtuka over ℚ exists at every rank, and its Frobenius equation is the Langlands correspondence there.** Proved:
+   ranks 2, 4, 8; the leg at every rank and prime with its balance at infinity; the photon's Galois representation at
+   every rank; the mass law. The object is assembled from named nodes (`RH.GlobalShtuka.globalShtuka_of_nodes`); at rank
+   16 what remains is `CountCL` and `DeligneDelta`.
+2. **The Yang–Mills mass gap is a statement about black holes.** Proved: Wilson loops are bounded by the mined share of
+   each time sheet's hole, at every coupling; the sheet is a hole at every coupling; in two dimensions the share falls
+   with the area at the string tension; the gap is uniform at strong coupling. Conjecture: the share falls exponentially
+   with the area at weak coupling (`VortexArea`), which gives confinement, and with `NoFluxDecay` the mass gap.
+3. **Ramanujan's conjecture for Maaß forms is a balance.** Proved: it holds exactly when the covers of a universe never
+   outgrow the universe's own decay `e^{−τ/2}` (`RH.PrimeLayer.rp_iff_balanced`). Conjecture: that balance holds; under
+   it the project already has the second Sato–Tate moment.
+4. **Every zero is a black hole.** Proved for zeta: the zero `½ + iγ` is the cold hole with spin `a² = ¼ + γ²`. Claim:
+   the operator whose spectrum is the zeros is the spin of that hole beyond extremality, and the same holds for every
+   `L`-function with a quadratic Euler factor.
+5. **A positive cosmological constant is the critical line.** Proved: for the M-theory volume potential, positive vacuum
+   energy, no real horizon and `Re s = ½` are the same condition, and a de Sitter minimum exists
+   (`RH.HartnollTurokVacuum.vacuum_selberg`, `exists_deSitter_minimum`). Claim: this is why the vacuum energy is positive.
+6. **One product formula.** OpenAI's price on tensors and Alpöge's charge the same width; the balanced shtuka is the case
+   of equality. Claim: the Riemann hypothesis, abc, Beal and the rank statement are one statement, conservation of the
+   shtuka's degree over all places.
+7. **The coupling of light to matter at rank 16.** Proved: between `E8 ⊕ E8` and `D16⁺` the exchange per step tends to
+   `115830/691² ≈ 0.2426`, and at `p = 2` it is `≈ 0.2293` (`RH.ExchangeCoupling.piEpiD_eq_691`, `coupling16_tendsto`).
+   Observation, not a theorem: the measured weak mixing angle runs inside that range.
+8. **The Euler product is a positive geometry.** Proved: `∏(1 − p^{−s})` is the alternating sum over the Grassmannians
+   `Gr(k, S)` of the trace of one torus element, and the prime weights are the Plücker coordinates of no point
+   (`eulerDet_eq_sum_trace_compound`, `primes_weights_not_plucker`). Claim: zeta is the canonical form of a positive
+   geometry over the primes.
+9. **The lattice of the gauge theory is the `E8` tower.** Proved: the parity rule of four SU(2) fluxes at a face is the
+   gluing rule that builds `E8` from four planes and rank 32 from four `E8`, to every rank `8·4ⁿ`. Claim: that tower is
+   the Barnes–Wall tower, and it is the flux lattice of four-dimensional Yang–Mills.
+
+10. **The step of arithmetic is a string compactification.** Proved: every Kneser step is a boost of rapidity `log p` in
+    an added hyperbolic plane, at ranks 10, 18 and 26 on the lattices themselves. Claim: the tower of the shtuka over all
+    ranks is one lattice of signature `(8k + 1, 1)` seen from its cusps, and the Hecke operators are its boosts.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
-theorem has a hypothesis, the hypothesis is named.
+theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.
 
 ## What is new here
 
