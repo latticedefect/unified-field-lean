@@ -443,10 +443,9 @@ theorem infl_floor : Infl ω ((1 - ω.c) / (1 + ω.c)) := by
 
 /-! ## Wilson's weight -/
 
-/-- **The lattice mass gap of 4D `SU(N)` Wilson theory for `0 ≤ β ≤ 1/14`, uniform in the volume**, every `N`. -/
-theorem uniformGap_fourteenth (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 14) : UniformGap N β := by
-  rw [← uniformGapW_wilson_iff hβ]
-  refine uniformGapW_of_infl _ (infl_floor _) ?_
+/-- `14 tanh β < 1` at `β ≤ 1/14`, `tanh β = (1 - c)/(1 + c)` with `c = e^{-2β}`. -/
+theorem floor_fourteenth (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 14) :
+    14 * ((1 - (wilson N hβ).c) / (1 + (wilson N hβ).c)) < 1 := by
   show 14 * ((1 - Real.exp (-(2 * β))) / (1 + Real.exp (-(2 * β)))) < 1
   have hpos := Real.exp_pos (-(2 * β))
   have hE : 13 / 15 < Real.exp (-(2 * β)) := by
@@ -457,6 +456,11 @@ theorem uniformGap_fourteenth (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 
     exact Real.exp_one_lt_d9.trans (by norm_num)
   rw [← mul_div_assoc, div_lt_one (by linarith)]
   linarith
+
+/-- **The lattice mass gap of 4D `SU(N)` Wilson theory for `0 ≤ β ≤ 1/14`, uniform in the volume**, every `N`. -/
+theorem uniformGap_fourteenth (N : ℕ) {β : ℝ} (hβ : 0 ≤ β) (h : β ≤ 1 / 14) : UniformGap N β := by
+  rw [← uniformGapW_wilson_iff hβ]
+  exact uniformGapW_of_infl _ (infl_floor _) (floor_fourteenth N hβ h)
 
 end RH.SpectralWeight
 
