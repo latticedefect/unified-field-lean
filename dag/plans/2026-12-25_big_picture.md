@@ -1920,3 +1920,33 @@ yet committed when this was written, so not cited in the README).
 
 What it means for the whole: the places where OpenAI's objects and Alpöge's are literally the same Euler factors
 are now theorems at the cyclotomic fields, and the November "levels" programme is closed for the three fields.
+
+### 10.25 The Euler product is a sum over covers, and the Euler factor's poles are horizons
+
+Read as module texts: `Dec24/GravityLaw/{HoleLattice, HoleCover, CoverSum, CoverEuler, CoverL, CoverMul}`,
+`Dec14/ZetaLadder`. Tom, 12-25: "fucking euler L functions is crazy"; 12-24: "its a fractal lattice of blackholes
+that ergosphere touch and resonate".
+
+- `cover_isGowdySolution`, `hecke_covers`, **`cover_hecke`**: the cover of a Gowdy solution by a sublattice of its
+  symmetry torus is a solution, on `τ > T0 − log n` with the circle `n` times longer; the sum of a Hecke wave over
+  the `p + 1` covers of degree `p` is `λ_p` times the wave one touch time `log p` later.
+- `coverOp_coverSum`, **`wave_coverSum`**: the sum over the covers of degree `pᵏ` is the Lucas sequence
+  `U_{k+1}(λ_p, p)` in the two horizons, the tree's `heckePow`.
+- **`cover_euler`**, `cover_euler_wave`: `Σ_k coverSum p k ψ · xᵏ = ψ/(1 − λ_px + px²)`.
+  **`euler_pole_iff_horizon`**: the denominator is `4x²` times the horizon function at `r = 1/(2x)`, so the sum over
+  the covers has a pole exactly at a horizon of the wave's hole; for the constant, at `x = 1/p` and `x = 1`.
+- **`wave_cover_sum`**, **`cover_product`**: `Σ_n coverAll n ψ · n^{−u}/√n = ψ · L(u)`, and that is the product over
+  the primes of the local sums. `vacuum_cover_sum`: `Σ σ₁(n)n^{−w} = ζ(w)ζ(w − 1)`, the count of all covers.
+- **`coverAll_mul`**, `coverAll_comm`: Hecke's multiplication law and commutativity, proved on the covers.
+- `HoleLattice`: in the time `log p` the horizon radius falls by `p` and every patch splits into `p`; the patches
+  are the `(p + 1)`-regular tree; `rp_iff_no_two_horizons`, `rp_iff_line`: Ramanujan for the waves is that each
+  Hecke value is the tree's value at a point of the critical line.
+- `ZetaLadder`: Bernoulli numbers to 100 by one kernel check; **`regular_iff_no_cuspForm`**,
+  `riemannZeta_inv_int_iff_no_cuspForm`: `ζ(1 − k)` is the reciprocal of an integer exactly when `S_k = 0`
+  (`k = 2, 4, 6, 8, 10, 14`); the breaks `691, 3617, 43867, 283·617, 131·593, …`; `240 = 2/ζ(−3)`;
+  `196560 = (2/ζ(−11))(1 + 2¹¹ − τ(2))`.
+
+What it means for the whole: the quadratic hub and the table hub are joined by one identity. The local factor of an
+`L`-function, the tower of covers of a solution of Einstein's equations at `p`, and the horizons of a Kerr hole are
+one object, and the Euler product is the independence of the towers at different primes. Not there: the quantum
+operator between the lattice theories at `τ` and `τ + log p`, and the zeros as cancellations of covers.

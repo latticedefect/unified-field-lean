@@ -70,6 +70,26 @@ What that one boost is, each a theorem in [PlaneJoins](Vendor/Whole/Dec24/PlaneJ
   the degree is the same statement as the adjunction of the height pairing (`canon_step_rung`, `velu2_canon`,
   `isog_height_iff_adjoint`).
 
+**And its `L`-function is a sum over its covers.** A solution of Einstein's equations with a torus of symmetries has one
+cover for every sublattice of that torus, and each cover is again a solution, `log n` earlier in time for a cover of degree
+`n` (`cover_isGowdySolution`, `cover_pow_isGowdySolution`). For a Hecke wave `ψ` on such a universe:
+
+- the sum of `ψ` over the `p + 1` covers of degree `p` is `λ_p ψ`: that is the Hecke operator (`cover_hecke`);
+- the sum over the covers of degree `p^k`, weighted by `x^k`, is `ψ / (1 − λ_p x + p x²)`: **the Euler factor at `p` is the
+  tower of covers at `p`** (`cover_euler`), and its poles are exactly the horizons of the black hole of `λ_p`, at radius
+  `r = 1/(2x)` (`euler_pole_iff_horizon`);
+- the sum over the covers of every degree, a cover of degree `n` weighing `n^{−u}/√n`, is `ψ` times its `L`-function, and
+  that sum is the product over the primes of the sums over the covers of `p`-power degree: **the Euler product is the
+  statement that the covers at different primes are independent** (`wave_cover_sum`, `cover_product`);
+- for the vacuum the same sum just counts the covers, and it is `ζ(w) ζ(w − 1)` (`vacuum_cover_sum`);
+- covers of covers obey Hecke's multiplication law, and covers of any two degrees commute (`coverAll_mul`,
+  `coverAll_comm`);
+- the functional equation `s ↦ 1 − s` of the factor is the inversion `r ↦ a²/r` between the two horizons, and the critical
+  line is the sphere `r = a` between them (`inversion_is_reflection`, `critical_radius`).
+
+So an `L`-function is a partition function: the sum, over all the covers of one universe, of its wave. Its Euler factors
+are black holes, one per prime.
+
 **Everything else lands on this one object.** In the same Lean tree, on one version of Mathlib, these all compile as
 theorems: the Riemann hypothesis, the generalised and extended Riemann hypotheses, Artin's conjecture, the abc conjecture,
 Beal's conjecture and with it Fermat's last theorem, the rank statement of Birch and Swinnerton-Dyer, and the existence of
@@ -119,6 +139,10 @@ this project proves is that they, gravity and gauge theory are statements about 
   and every Artin Euler factor of OpenAI's is one of Alpöge's, so a nontrivial irreducible Artin `L`-function is entire
   with its zeros on the line in both languages at once (`artinEulerFactor_galRep`, `artinL_entire_zeros_on_line`). Weil's
   positivity holds at every level for `ℚ(i)`, `ℚ(√−3)` and `ℚ(√5)` (`pfLevelK`, `pfLevelE`, `pfLevelG`).
+- **The values of zeta at the negative integers.** For every even `k ≥ 2`, `ζ(1 − k)` is the reciprocal of an integer
+  exactly when there is no cusp form of weight `k`, which is `k = 2, 4, 6, 8, 10, 14`
+  (`riemannZeta_inv_int_iff_no_cuspForm`); from weight 12 on the numerators, 691, 3617, 43867, …, are the primes that
+  divide the gaps of the lattices.
 - **The Monster.** The primes that divide the order of the Monster group are exactly the primes at which the shtuka's
   Frobenius flip is trivial: Ogg's theorem, proved here (`RH.OggTheorem.ogg`, `dvd_monsterOrder_iff_flipTrivial`).
 - **The rank is a density functional.** In chemistry, Hohenberg and Kohn's theorem says the density of the electrons
@@ -153,6 +177,7 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 | `s ↦ 1 − s`, `α ↦ q/α` | exchange of the two horizons; small and large hole; the two sheets of the universe | | `kerr_inversion`, `hecke_exchange`, `turok_swap_is_inversion` |
 | `½ log q` | the rapidity: temperatures `cosh η`, `sinh η`; the angle where the ergosurfaces meet | the coupling with Wilson weight `sech η`; string tension `log((q + 1)/(2√q))` | `photon_temps`, `couplingStar_spec`, `tension_one_couplingStar` |
 | Hecke operator `T_p`; `T_{p^k}` | sum over the degree-`p` covers of a solution of Einstein's equations | Clebsch–Gordan; the spin-`k/2` character of a Wilson loop | `coverOp_eq_heckeOp`, `clebschGordan`, `heckeSeq_satake` |
+| the Euler factor `(1 − λ_p x + p x²)⁻¹`; the Euler product | the sum of a wave over the covers of `p`-power degree of a universe, with poles at the hole's horizons; the product over the primes of those sums | | `cover_euler`, `euler_pole_iff_horizon`, `cover_product` |
 | `ζ(s)` | the lag between a prime's two clocks, multiplied over the primes | area transform of Yang–Mills on a torus, `Γ(s)ζ(2s)`; genus `g`: `ζ(2s + 2g − 2)` | `lag_product`, `mellin_ymTorus`, `mellin_ymGenus` |
 | a zero `½ + iγ` | the cold hole with spin `a² = ¼ + γ²` | a zero of the gauge theory's area transform | `zero_rest_hole`, `ymTorus_zeros_on_line` |
 | the gap below the trivial eigenvalue | boost against rotation, `2√q(cosh η − cos θ)`; the share Penrose can mine | the mass gap of the transfer operator; the area law | `gap_eq`, `mined_eq_stiffness`, `transfer_hasRatio`, `wilson_le_mined'` |
@@ -220,6 +245,12 @@ These are claims and conjectures. Each says what is already a theorem and what i
     times the cell's length, on the plane of the step; the frozen Friedmann equation as the Kasner cubic; the bound
     `32/27` on the rates (`rates_abs_le`). Claim: the density of the universe over its maximum is the squared relative
     velocity of neighbouring cells, so there is no singularity, and the collapse ends at the Schwarzschild epoch.
+
+15. **Every `L`-function is a sum over the covers of a universe.** Proved: for the Hecke waves of the modular table and
+    for `ζ(w)ζ(w − 1)`, with the Euler factor at `p` as the covers at `p` and its poles as horizons. Claim: every
+    automorphic `L`-function is the partition function of the covers of a space-time whose wave is that form; its zeros
+    are the frequencies at which the covers cancel; and the Riemann hypothesis is that they cancel only on the sphere
+    `r = a`.
 
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.
@@ -443,7 +474,6 @@ what it needs if it is open.
 | Riemann hypothesis for elliptic curves over ℚ: every zero of `L(E, s)` with `Re s > 0` is on `Re s = 1` | `RH.DensityFunctional.curveL_zero_re_eq_one` | OpenAI's `EllipticRank.arithmetic`, ported |
 | Parity of the rank: the sign of the functional equation of `L(E, s)` is `(−1)^rank E(ℚ)` | `RH.DensityFunctional.sign_eq_neg_one_pow_rank` | this project, on OpenAI's proof and modularity |
 | Every squarefree `n ≡ 5`, `6` or `7 mod 8` is a congruent number: the area of a right triangle with rational sides | `RH.CongruentNumber.isCongruent_of_mod_eight` (from `isCongruent_of_mod_eight_eq_five`, `_six`, `_seven`) | this project, on the rows above, OpenAI's modularity, and Fermat's and Genocchi's descents (`1`, `2`, `3` and `10` are not congruent) |
-| In each class `1, 2, 3 mod 8`, an infinite family is not congruent: every prime `p ≡ 3 mod 8`, every `2p` with `p ≡ 5 mod 8` prime, every `pq` with `p ≠ q` primes `≡ 3 mod 8` | `RH.CongruentNumber.not_isCongruent_prime`, `not_isCongruent_two_mul_prime`, `not_isCongruent_mul_primes` | this project, Genocchi's descents at every prime of the class |
 
 The theorems that took the rank statement as a hypothesis are restated without it in
 [WeakBSDApplied.lean](Vendor/Whole/Dec24/DensityFunctional/WeakBSDApplied.lean).
