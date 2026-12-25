@@ -2,7 +2,7 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralLevels
 import AlpogeZeros.P.M33739
 
 /-!
-# SpectralConstants: Beal's constant is the completed Dedekind zeta's, and Δ below 40
+# SpectralConstants: Beal's constant is the completed Dedekind zeta's
 
 Continues the spectral join (Tom: "Keep chasing").
 
@@ -15,11 +15,6 @@ Continues the spectral join (Tom: "Keep chasing").
   completed zeta back into `ζ_K`) has log-derivative `−½ log|d_K| − r₂ Γ_ℂ'/Γ_ℂ(1)` at `1` (`logDeriv_w470266`), and
   `logRootDiscriminant K / 2 + theta band = −Re(w'/w)(1)/[K : ℚ] + ½ (q/(q−1) log q − log(q−1))`
   (`beal_constant_eq_alpoge`): Beal's constant is the completed Dedekind zeta's log-derivative at `1`, per degree.
-* **Δ below 40.** The kernel computes `τ(23)`, `τ(29)`, `τ(31)`, `τ(37)` from the tree's `tau`; with the values below 20,
-  Deligne and Lehmer hold at every prime below 40, so there Δ's local factor has its zeros on `Re s = ½` and its Satake
-  ratios are admissible for Beal's bound (`delta_local_rh_lt_forty`, `delta_admissible_lt_forty`), and the Δ angles at
-  any distinct primes below 40 are linearly independent with `π` (`delta_phases_lt_forty`), extending the tree's
-  `deltaAngles_lt_twenty_linearIndependent`.
 * **Beal's two conditions give the tree's Δ phases.** Δ's local Riemann hypothesis and Beal's admissibility at every
   prime give the conclusion of `RH.PhaseIndependence.delta_phases_of_deligne_lehmer` (`delta_phases_of_beal`).
 -/
@@ -49,7 +44,7 @@ theorem log_two_pi : Complex.log (2 * Real.pi) = ((Real.log (2 * Real.pi) : ℝ)
 theorem logDeriv_Gammaℂ_one_re :
     (logDeriv Gammaℂ 1).re = -(Real.eulerMascheroniConstant + Real.log (2 * Real.pi)) := by
   rw [logDeriv_Gammaℂ_one, log_two_pi]
-  simp
+  simp only [Complex.neg_re, Complex.add_re, Complex.ofReal_re]
 
 /-- The band's term of Beal's `theta`: `q/(q−1) log q − log(q−1)`, `q = hi/lo`. -/
 noncomputable def bandTerm (band : Band) : ℝ :=
@@ -120,83 +115,12 @@ theorem beal_constant_eq_alpoge (K : Type) [Field K] [NumberField K] (h : nrReal
   rw [theta_eq_gamma, logDeriv_w470266 K h, OAI.NumberTheory.ABC.logRootDiscriminant, hn']
   have hre : (-((Real.log |(discr K : ℝ)| : ℝ) : ℂ) / 2 - (nrComplexPlaces K : ℂ) * logDeriv Gammaℂ 1).re =
       -(Real.log |(discr K : ℝ)|) / 2 - (nrComplexPlaces K : ℝ) * (logDeriv Gammaℂ 1).re := by
-    simp [Complex.sub_re, Complex.mul_re, Complex.div_re]
+    simp [Complex.sub_re, Complex.mul_re]
   rw [hre]
   field_simp
   ring
 
 end Gamma
-
-/-! ## 24. Δ below 40 -/
-
-section DeltaForty
-
-set_option maxRecDepth 1000000 in
-theorem tau_twentythree : tau 23 = 18643272 := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-theorem tau_twentynine : tau 29 = 128406630 := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-theorem tau_thirtyone : tau 31 = -52843168 := by decide +kernel
-
-set_option maxRecDepth 1000000 in
-theorem tau_thirtyseven : tau 37 = -182213314 := by decide +kernel
-
-/-- The primes below `40`. -/
-def primesBelowForty : Finset ℕ := {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}
-
-theorem prime_of_mem_primesBelowForty {p : ℕ} (h : p ∈ primesBelowForty) : p.Prime := by
-  simp only [primesBelowForty, Finset.mem_insert, Finset.mem_singleton] at h
-  rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> norm_num
-
-theorem mem_primesBelowForty {p : ℕ} (h : p ∈ primesBelowForty) :
-    p ∈ primesBelowTwenty ∨ p = 23 ∨ p = 29 ∨ p = 31 ∨ p = 37 := by
-  simp only [primesBelowForty, primesBelowTwenty, Finset.mem_insert, Finset.mem_singleton] at h ⊢
-  omega
-
-theorem tau_sq_le_lt_forty {p : ℕ} (h : p ∈ primesBelowForty) : (tau p : ℝ) ^ 2 ≤ 4 * (p : ℝ) ^ 11 := by
-  rcases mem_primesBelowForty h with h | rfl | rfl | rfl | rfl
-  · exact tau_sq_le_lt_twenty h
-  · rw [tau_twentythree]; norm_num
-  · rw [tau_twentynine]; norm_num
-  · rw [tau_thirtyone]; norm_num
-  · rw [tau_thirtyseven]; norm_num
-
-theorem tau_ne_zero_lt_forty {p : ℕ} (h : p ∈ primesBelowForty) : tau p ≠ 0 := by
-  rcases mem_primesBelowForty h with h | rfl | rfl | rfl | rfl
-  · exact tau_ne_zero_lt_twenty h
-  · rw [tau_twentythree]; norm_num
-  · rw [tau_twentynine]; norm_num
-  · rw [tau_thirtyone]; norm_num
-  · rw [tau_thirtyseven]; norm_num
-
-/-- **Below `40`, Δ's local factor has its zeros on `Re s = ½`.** -/
-theorem delta_local_rh_lt_forty {p : ℕ} (h : p ∈ primesBelowForty) :
-    ∀ s : ℂ, RH.PhotonRenorm.heckePoly ((tau p : ℝ) / (p : ℝ) ^ 5) p s = 0 → s.re = 1 / 2 :=
-  (deligne_at_iff_local_rh (prime_of_mem_primesBelowForty h)).1 ((deligne_at_iff_sq p).2 (tau_sq_le_lt_forty h))
-
-/-- **Below `40`, Δ's Satake ratios are admissible for Beal's bound.** -/
-theorem delta_admissible_lt_forty {p : ℕ} (h : p ∈ primesBelowForty) :
-    ∀ α β : OAI.NumberTheory.Beal.Cyclic.Qbar, α + β = ((tau p : ℤ) : OAI.NumberTheory.Beal.Cyclic.Qbar) →
-      α * β = (((p : ℤ) ^ 11 : ℤ) : OAI.NumberTheory.Beal.Cyclic.Qbar) →
-        ∀ t ∈ ({α / β, β / α} : Finset OAI.NumberTheory.Beal.Cyclic.Qbar), t ≠ 0 ∧ t ≠ 1 ∧ t ≠ -1 :=
-  (lehmer_at_iff_admissible (prime_of_mem_primesBelowForty h)).1 (tau_ne_zero_lt_forty h)
-
-/-- **Δ's angles at distinct primes below `40` are linearly independent with `π`.** -/
-theorem delta_phases_lt_forty {ι : Type*} [Fintype ι] (p : ι → ℕ) (hp : ∀ j, p j ∈ primesBelowForty)
-    (hinj : Function.Injective p) :
-    LinearIndependent ℚ (fun o : Option ι => Option.elim o Real.pi
-      (fun j => RH.PhaseIndependence.deltaAngle (p j))) := by
-  refine RH.PhaseIndependence.deltaAngles_linearIndependent_of p (fun j => prime_of_mem_primesBelowForty (hp j))
-    hinj (fun j => ?_) (fun j => ?_)
-  · have := tau_sq_le_lt_forty (hp j)
-    push_cast
-    exact this
-  · exact RH.PhaseIndependence.not_dvd_tau_sq (prime_of_mem_primesBelowForty (hp j))
-      ((deligne_at_iff_sq (p j)).2 (tau_sq_le_lt_forty (hp j))) (tau_ne_zero_lt_forty (hp j))
-
-end DeltaForty
 
 /-! ## 25. Beal's two conditions give the tree's Δ phases -/
 

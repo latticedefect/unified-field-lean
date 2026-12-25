@@ -4,9 +4,11 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralInversion
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralInfinity
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLevels
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralConstants
 
 /-! The axioms of the theorems of `RH.SpectralShtuka` in `SpectralShtuka.lean`, `SpectralLegs.lean`,
-`SpectralInversion.lean`, `SpectralInfinity.lean`, `SpectralJoins.lean` and `SpectralLevels.lean`. -/
+`SpectralInversion.lean`, `SpectralInfinity.lean`, `SpectralJoins.lean`, `SpectralLevels.lean` and
+`SpectralConstants.lean`. -/
 
 #print axioms RH.SpectralShtuka.det_eq
 #print axioms RH.SpectralShtuka.cross_int
@@ -165,3 +167,13 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralLevels
 #print axioms RH.SpectralShtuka.frey_local_rh
 #print axioms RH.SpectralShtuka.conj_inv_iff_kerrDelta_nonneg
 #print axioms RH.SpectralShtuka.no_real_pole
+#print axioms RH.SpectralShtuka.logDeriv_Gammaℂ_one
+#print axioms RH.SpectralShtuka.log_two_pi
+#print axioms RH.SpectralShtuka.logDeriv_Gammaℂ_one_re
+#print axioms RH.SpectralShtuka.theta_eq_gamma
+#print axioms RH.SpectralShtuka.w470266_eq
+#print axioms RH.SpectralShtuka.hasDerivAt_Gammaℂ_inv_one
+#print axioms RH.SpectralShtuka.logDeriv_Gammaℂ_inv_one
+#print axioms RH.SpectralShtuka.logDeriv_w470266
+#print axioms RH.SpectralShtuka.beal_constant_eq_alpoge
+#print axioms RH.SpectralShtuka.delta_phases_of_beal
