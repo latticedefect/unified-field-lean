@@ -26,7 +26,9 @@
 >   `notes/<Module>.verify.md`. Nothing was rebuilt in the review.
 >
 > The detailed sources:
-> - gravity: `intake/raw/plans_2026-12-24/quantum_gravity_needs/NEEDS.md` (the item numbers A1–C7 are its), with each module's
+> - the big picture, every body of work in the tree and how they are one thing (the hole, the glue, the balance), with the joins
+>   that are on disk on both sides and not yet written: `dag/plans/2026-12-25_big_picture.md`;
+> - gravity: `Vendor/Whole/Dec24/GravityLaw/notes/needs/NEEDS.md` (the item numbers A1–C7 are its), with each module's
 >   brief and independent check in `Vendor/Whole/Dec24/GravityLaw/notes/` (`<Module>.md`, `<Module>.verify.md`);
 > - Yang–Mills: `dag/YM_MAP.md` §8;
 > - everything else: `dag/STATE.md`, and the dag read as physics and as mathematics, `dag/plans/2026-12-23_physics_maths_diagnostic.md`.

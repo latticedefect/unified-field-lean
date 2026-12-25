@@ -289,6 +289,10 @@ thermal state of the box at temperature `1/L₀`, `u₊` the defect of the secto
 flux confinement on one box (`φ < 1/80` is necessary) and, with it, a gap of the flux-free states (`φ < 1/320`, `u₊ < 1/160`
 suffice, `smallBox_of_sectors`). With the flips in all three directions (`RH.OneBox.FluxThree`) the same holds with `Φ ≥ φ` the
 weight of flux in any direction and `u₀` the defect of the states with none: `Φ ≤ boxDefect ≤ u₀ + 2Φ` (`boxDefect_two_three`).
-Nothing imports these modules and no theorem takes `UniformGap` as an input: without the bridge below it is an end.
+The bridge from this lattice law to OpenAI's is done (2026-12-24, `RH.OpenaiLawBridge`: `wilsonAction_eq`,
+`Vendor/Whole/Dec24/OpenaiLawBridge/Lattice.lean:92`; `periodZ_eq_boxZ`, `Slice.lean:238`): the tree's lattice, OpenAI's and
+`ym_gap`'s are one lattice and their partition functions agree.
 Left, in order: a larger range of small `β` (`ym_gap` has `β < 0.0556` on OpenAI's lattice); `SmallBox 2 β` at large `β`, the open input, now its two halves;
-the bridge from this lattice law to OpenAI's, without which a result here does not reach their theorem.
+and the statement that carries a ratio across: `ym_gap`'s `SliceRatio G β n r` (`.lake/ym_gap/YMGap/TimeDefectRoute.lean:116`) from
+`HasRatio (transfer (n+1) L β) r`, so that `UniformGap` gives `RatioBaseAt` (`dag/plans/2026-12-25_big_picture.md` §5, B2). No
+theorem takes `UniformGap` as an input yet.
