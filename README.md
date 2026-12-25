@@ -807,22 +807,6 @@ These are claims and conjectures. Each says what is already a theorem and what i
     sphere are one Hecke operator, `1 + p^{D/2 − 1}`; and the ladder stops at 8 because at 16 the algebra is no longer
     alternative and the photon is no longer alone.
 
-21. **The coupling of a prime is a bare coupling at the Planck length.** Proved: matching one plaquette of the
-    heat-kernel weight to the step's ratio `2√q/(q + 1)` gives an inverse coupling `2πC / log((q + 1)/(2√q))`, whose
-    denominator is the string tension of the step; it falls with the prime, it is between 106 and 107 for U(1) at the
-    prime 2 and between 58.0 and 58.6 for SU(3) at the prime 3 (`bareInv_strictAnti`, `em_bare`, `strong_bare`); run
-    down one loop from the Planck length with the Standard Model's coefficients these give `129 < 1/α(M_Z) < 130.1`
-    and `0.100 < α_s(M_Z) < 0.110` (`em_at_Z`, `strong_at_Z`); and no increasing rule on the numbers of closed walks at
-    one length can give the two couplings (`no_walk_rule`). It does not fit: the measured values are 127.95 and 0.118,
-    outside both intervals, and the weak force is given by no prime. The two numbers are the origin document's own:
-    at the prime 2 the share of a wave that crosses the step is `8/9`, so `1/α = 4π / log(9/8)`, its impedance
-    mismatch, and at the prime 3 it is `3/4`, where `(N + 1)²/(4N)` equals the Casimir of the quark exactly at `N = 3`
-    (`exp_neg_two_tension`, `em_nine_eighths`, `strong_four_thirds`, `casimir_eq_iff`). With the shift that the curved
-    group SU(2) puts on the photon, `125.7 < 1/α(M_Z) < 126.9` (`heatShift_eq`, `em_at_Z_shifted`): still outside the
-    measured value, on the other side, and the shift was found after the first comparison. Claim, with that misfit
-    on the table: the forces sit at the first primes, and the corrections that the January 2026 derivation read as
-    vacuum loops are the running from the lattice down.
-
 "Proved" on this page means that Lean's `#print axioms` shows only `propext`, `Classical.choice` and `Quot.sound`. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.
 
@@ -1093,39 +1077,70 @@ Further results, by subject:
 
 ## What is open
 
-Each is a named Lean statement, not yet a theorem.
+This is the frontier of the picture, in its own terms. Each item is a named Lean statement that is not yet a theorem.
+The fuller account, with what each independent check found, is in [LIVE_PROOF.md](LIVE_PROOF.md) and in the record of
+the joins, [dag/plans/2026-12-23_missing_joins.md](dag/plans/2026-12-23_missing_joins.md).
 
-- The mass gap of four-dimensional Yang–Mills at weak coupling (`RH.OneBox.SmallBox` at OpenAI's coupling). It is
-  proved for `β ≤ 1/14`; beyond that it follows from one named statement about one doubling of scale along the block
-  flow, `OneStepAbove`.
-- The same gap from the gauge theory's side: that the cost of a centre vortex falls with the area of its cross-section
-  (`VortexArea`), which gives the area law for Wilson loops, and with the no-flux half (`NoFluxDecay`) the gap. At
-  strong coupling the area law is now a theorem for every SU(N) (`vortexArea_box`, `wilson_area_strong_su`); weak
-  coupling is open.
-- For the Hecke waves: Ramanujan's bound, the zeros on the line, the symmetric square (`RamanujanPetersson`,
-  `WaveZerosOnLine`, `SymSqEntire` in `RH.GravityLaw.Root.OpenInputs`). `SymSqEntire` is exactly the vanishing of the
-  Rankin–Selberg integral at the zeros of `ξ` (`symSqEntire_iff_rankinDivisible`).
-- The classical limit wave by wave: Lindenstrauss's theorem, as the one statement `VagueLimitsAreArea`. Soundararajan's
-  half is proved (`noEscape`).
-- The Sato–Tate law for one wave over all primes: the moments `k ≥ 3` (`SatoTateMoments`; the cases `k = 0, 2` are proved).
-- That the rank-`8·4ⁿ` tower above is the Barnes–Wall tower, and a definition of the amplituhedron in Lean.
-- Quantum gravity for the whole metric (`RH.GravityLaw.Root.RootII`): the limit exists along subsequences
-  (`exists_isLimit`); what remains is the uniform bound `UniformTimes`, the properties of the lattices that give the
-  causal clauses, and the decoupling uniform in the number of points for the fields (`UniformDecoupling`).
-- The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate definition;
-  two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture). Its rank-`8k` table `photonGenus` is proved not to be
-  the genus of any lattices (`photonGenus_not_genus`: its theta row is zero), so above rank 24 the table of the actual
-  lattices is still to be built.
+**1. The coupling has to run with the scale.** The two targets are open at the same place.
+
+- **Yang–Mills at weak coupling.** The gap is proved for `β ≤ 1/14`. Beyond that it is one of three equivalent-looking
+  statements, none proved: one box whose side grows with `β` (`RH.OneBox.SmallBox`; the side is at least
+  `(β/(80(2 log β + 58)))^{1/4}`), one doubling of scale along the block flow (`OneStepAbove`), or the finite-size
+  correction to the free energy on a torus of side at most `exp(cβ)` (`SmallExcess`). After it, the transport of the
+  gap along the family of OpenAI's construction.
+- **The area law at weak coupling**: that the cost of a centre vortex falls with the area of its cross-section
+  (`VortexArea`), with the no-flux half (`NoFluxDecay`). At strong coupling it is a theorem for every SU(N).
+- **The quantised whole metric** (`RH.GravityLaw.Root.RootII`). The limit of the lattices exists along subsequences
+  under one uniform bound (`UniformTimes`). A limit field forces the lattice's gap to close like `1/n`, so the
+  renormalisation has to run with the number of points; the statement that allows it (`RootIIRen`) is not known to be
+  satisfiable. Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`), the decoupling for the fields
+  (`UniformDecoupling`). At one time: `ManyPoints.ContinuumCore`.
+
+**2. The waves.**
+
+- **Ramanujan's bound and the zeros on the line** (`RamanujanPetersson`, `WaveZerosOnLine`). The checks of the joins
+  found that every form of these two in the tree is the statement itself reworded. A proof needs an object not yet
+  tied to a wave: a functorial lift, a Dedekind factor, or a group that contains the wave's angles.
+- **The symmetric square** (`SymSqEntire`), the first step of the first of those routes. It is exactly the vanishing
+  of the Rankin–Selberg integral at the zeros of `ξ` (`symSqEntire_iff_rankinDivisible`). A proof through Shimura's
+  integral was written today in another session and is being checked; it is not in the committed tree.
+- **The classical limit**: Lindenstrauss's theorem, as the one statement `VagueLimitsAreArea`. Soundararajan's half is
+  proved (`noEscape`).
+- **The Sato–Tate law** for one wave over all primes: the moments `k ≥ 3` (`SatoTateMoments`).
+- **At level 2**, for the walk on SU(2): Deligne's bound in weight 3 and above (`FormsRamanujan`), and two statements
+  for the full correspondence (`MultOne`, `EichlerBasisAt2`).
+
+**3. Where the two targets meet.**
+
+- **A Hecke object in Wilson's theory.** The walks of the shtuka have a gap from Ramanujan's bound; the step from the
+  walks to the four-dimensional lattice is open, and the nine class inputs once offered for it carry no number theory
+  (they are `DescentDecay`). In the theory with Hurwitz plaquettes a loop of width one carries a Hecke eigenvalue;
+  nothing wider does.
+- **Yang–Mills on a dynamical metric**: the statement in which the two targets are one. Untouched.
+- **The first law of the lattice and the thermodynamics of the holes.** Both are theorems; no identity yet joins the
+  lattice's heat to the temperature and entropy of the paragraph on thermodynamics above.
+
+**4. The object above rank 24.**
+
+- The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate
+  definition; two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture). Its rank-`8k` table
+  `photonGenus` is proved not to be the genus of any lattices (`photonGenus_not_genus`), so above rank 24 the table of
+  the actual lattices is still to be built.
+- That the rank-`8·4ⁿ` tower is the Barnes–Wall tower, and a definition of the amplituhedron in Lean.
+
+**5. Between the two sets of proofs.**
+
 - OpenAI's price and Alpöge's price as one structure, and their two product formulas as one statement.
-- abc over every number field, uniform in the discriminant: the one step `RH.NumberFieldAbc.NFProbes`, the probes of a
-  form over the ring of integers. For fields with one infinite place there is a version with the discriminant to a
-  power `θ` (`NFProbesOnePlace`); whether `θ = 1` can be reached through OpenAI's criterion is not settled in Lean.
-- Three of Alpöge's proofs whose Lean is not built at this pin, so that what rests on them carries a named
-  hypothesis: Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
+- abc over every number field, uniform in the discriminant: the one step `RH.NumberFieldAbc.NFProbes`. For fields with
+  one infinite place there is a version with the discriminant to a power `θ` (`NFProbesOnePlace`); whether `θ = 1` can
+  be reached through OpenAI's criterion is not settled in Lean.
+- Three of Alpöge's proofs whose Lean is not built at this pin, so that what rests on them carries a named hypothesis:
+  Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
   (`freyAB_full` takes `SerreUniformityRatAbove`), and Szpiro over the rationals (`szpiro_freyAB` takes
-  `OverRationals`). The Fermat route's second input, `MazurRibet`.
-- Four statements of transcendence (Schanuel's conjecture and three consequences) are here as statements only; their proofs
-  are not in the repository.
+  `OverRationals`).
+- Mazur and Ribet's statement (`MazurRibet`); the end of the Fermat route does not need it, since OpenAI's Beal proof
+  gives it in the tree.
+- Four statements of transcendence (Schanuel's conjecture and three consequences) are here as statements only.
 
 ## Check it yourself
 

@@ -2632,13 +2632,9 @@ section.
   pause is where it goes to zero. The floor on the shortest axis comes from a cell of fixed size, curvature `2/Δ`; at
   weak coupling the gap per lattice step goes to zero as on the middle axis. That is the same obstruction as
   `fixed_box_fails` of 10.38, seen from gravity.
-* **The bare coupling** (`BareCoupling`). `entries_le`, `walk_le`, `no_walk_rule`; `bareInv_spec`,
-  `stepTension_eq_tension`, `stepTension_eq_log_cosh`, `bareInv_strictAnti`, `em_bare`, `strong_bare`, `em_at_Z`,
-  `strong_at_Z`. The file's own account of the misfit, kept whole: neither value is within the measured error; with two
-  loops (not in Lean) `1/α(0) = 139.5` against `137.036` and `α_s(M_Z) = 0.111` against `0.118`; with Wilson's weight
-  `143.0` and `0.086`; `α_s` moves between `0.093` and `0.130` with the choice of spacing; a random pair lands this
-  close about once in a thousand; of the primes up to 13 only `(2, 3)` is within 5% on both; the weak force fails at
-  every prime. `bareInv` is a definition and its values are arithmetic of logarithms. README claim 21.
+* **The bare coupling** (`BareCoupling`): removed from the tree at 15:12 on Tom's word ("I don't want you making lean
+  in here on spectulative", commit `1a7d6e455`). Its five modules are gone, README claim 21 with them. Not part of the
+  picture.
 * **The turned period** (`HiggsTorus/TurnedPeriod`). `turned_poincare`, `vortex_average`, `vortex_floor_all`,
   `twisted_box_gap` (the header's `periodic_zero_mode` is not a declaration), `arms_iff_frameFreq` (the frequencies of Alpöge and Buckmaster's turned
   flow), `fits_iff_euler_pole`, `massless_characters_eq_primes`, `quadratic_mass`. By the file: `turned_poincare` is a
@@ -2756,11 +2752,7 @@ SpaceDecimation, OneStep, BlockCheck}`, `Dec25/BareCoupling/GeometricShift.lean`
   *Reading.* Link 5 has moved from "one box" to "one doubling": a ratio on the side `L/2` with the blocked weight gives
   a ratio on the side `L` before the step, with corrections whose product stays positive. That is the shape of the
   step of this picture, a boost by a fixed factor of scale, and of `Motion.word_contraction` (10.42).
-* **The geometric shift.** `exp_neg_two_tension`, `em_nine_eighths`, `strong_four_thirds`, `casimir_eq_iff`,
-  `heatShift_eq`, `em_at_Z_shifted`. The commit's own account: with two loops, outside Lean, `1/α(0) = 136.3` against
-  `137.04` and `α_s(M_Z) = 0.111` against `0.118`; neither is within the measured error, the weak force has no prime,
-  the shift was found after the first comparison, and the step from Wilson's weight to the heat kernel was derived by
-  hand with no published value found for it.
+* **The geometric shift** (`BareCoupling/GeometricShift`): removed with the rest of `BareCoupling`, as above.
 
 ### 10.46 The rest of early November: Berry–Keating, Hardy, de Bruijn, the doors and the triangle family
 
