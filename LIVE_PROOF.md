@@ -185,7 +185,9 @@ All in Lean, standard axioms.
     `N_p(E, D) |Aut D| = N_p(D, E) |Aut E|`, by double counting under the isometry group, with the Aut ratio `405 : 286`
     from the table at 2 (`RH.D16Rung.recip_lattices`, `nbCount_balanced`); with Witt's classification (`WittRank16`, cited)
     it gives `WardBalanced16 genusNbr` and the gap `691 t(p)` at every prime (`wardBalanced16_lattices`,
-    `massGap_lattices_691`). Open: `WittRank16`, and `CountCL` at odd `p`.
+    `massGap_lattices_691`). Witt holds for every lattice with a frame of sixteen orthogonal roots, by 2-neighbour steps
+    from `E8 ⊕ E8` (`RH.D16Rung.inG_of_rootFrame`), so `WittRank16` reduces to `FrameRank16`. Open: `FrameRank16` (the
+    root-system input), and `CountCL` at odd `p`.
 - Other open nodes: `Ogg`, `OggCurves`, `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
   `ClassSetHeckeLaws`. Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
@@ -485,3 +487,8 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   `N_p(E, D) |Aut D| = N_p(D, E) |Aut E|` (`recip_lattices`); at 2, `18225 |Aut D| = 12870 |Aut E|` (`aut_ratio`), so
   `N_p(E, D) · 2¹⁵ 16! = N_p(D, E) · 2 · 696729600²` at every prime, unconditionally (`nbCount_balanced`). With
   `WittRank16`: `BalancedAt (rank16 genusNbr) p` at odd `p`, `WardBalanced16 genusNbr`, gap `691 t(p)`.
+- PROVED (`RH.D16Rung.Witt16`, 24 theorems): Witt's classification for lattices with a frame of roots. The classes
+  `E8 ⊕ E8`, `D16⁺` are closed under 2-neighbours (`inG_of_mem_NbV`); frame lattices `2ℤ¹⁶ ⊆ M ⊆ ℤ¹⁶` are joined by
+  2-neighbour steps (`FrameLat.inG_of_inG`), so Construction A of every doubly-even self-dual code of length 16 is one of
+  the two (`FrameLat.inG`); sixteen orthogonal roots make a lattice Construction A (`exists_frameLat_of_rootFrame`). So
+  `FrameRank16 → WittRank16 → WardBalanced16 genusNbr` (`wittRank16_of_frames`, `wardBalanced16_of_frames`).
