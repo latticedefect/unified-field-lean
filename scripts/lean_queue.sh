@@ -2,7 +2,8 @@
 # Queues Lean compiles so the machine is not exhausted. Separate pools, so one job never waits on another:
 #   targets of Vendor/Whole/Dec24/GravityLaw use the pool "g" (2 at a time), targets of Vendor/Whole/Dec24/PackingJoins the
 #   pool "k" (2 at a time), targets of Vendor/Whole/Dec24/FourRows the pool "r" (1 at a time), targets of
-#   Vendor/Whole/Dec24/SpectralShtuka the pool "s" (1 at a time), targets of Vendor/Whole/Dec14/LeechLattice/SP (the
+#   Vendor/Whole/Dec24/SpectralShtuka the pool "s" (1 at a time), targets of Vendor/Whole/Dec24/WittRoots the pool "x"
+#   (2 at a time), targets of Vendor/Whole/Dec14/LeechLattice/SP (the
 #   Sphere-Packing port) the pool "v" (3 at a time), targets of Ports/OpenaiErh (modules OAI.*) and of
 #   Vendor/Whole/Dec24/DensityFunctional the pool "o" (2 at a time); every other target uses the pool "p" (2 at a time).
 #   sh scripts/lean_queue.sh path/to/File.lean   -> lake env lean on the file
@@ -14,6 +15,7 @@ case "$1" in
   *Vendor/Whole/Dec24/PackingJoins*|*Vendor.Whole.Dec24.PackingJoins*) POOL=k; SLOTS=${SLOTS:-2} ;;
   *Vendor/Whole/Dec24/FourRows*|*Vendor.Whole.Dec24.FourRows*) POOL=r; SLOTS=${SLOTS:-1} ;;
   *Vendor/Whole/Dec24/SpectralShtuka*|*Vendor.Whole.Dec24.SpectralShtuka*) POOL=s; SLOTS=${SLOTS:-1} ;;
+  *Vendor/Whole/Dec24/WittRoots*|*Vendor.Whole.Dec24.WittRoots*) POOL=x; SLOTS=${SLOTS:-2} ;;
   *Vendor/Whole/Dec24/DeBruijnStrip*|*Vendor.Whole.Dec24.DeBruijnStrip*|*Vendor/Whole/Dec24/GolayTheta*|*Vendor.Whole.Dec24.GolayTheta*|*Vendor/Whole/Dec24/SixteenEuler*|*Vendor.Whole.Dec24.SixteenEuler*|*Vendor/Whole/Dec24/TwistHasse*|*Vendor.Whole.Dec24.TwistHasse*|*Vendor/Whole/Dec24/PrimeErrors*|*Vendor.Whole.Dec24.PrimeErrors*|*Vendor/Whole/Dec24/SorryFill*|*Vendor.Whole.Dec24.SorryFill*|*Vendor/Whole/Dec24/LeechIsometry*|*Vendor.Whole.Dec24.LeechIsometry*) POOL=w; SLOTS=${SLOTS:-2} ;;
   *Vendor/Whole/Dec14/LeechLattice/SP/*|*Vendor.Whole.Dec14.LeechLattice.SP.*) POOL=v; SLOTS=${SLOTS:-3} ;;
   *Ports/OpenaiErh/*|OAI.*|*Vendor/Whole/Dec24/DensityFunctional*|*Vendor.Whole.Dec24.DensityFunctional*) POOL=o; SLOTS=${SLOTS:-2} ;;

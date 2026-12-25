@@ -1,0 +1,158 @@
+-- PORT: from the math.inc Sphere-Packing-Lean corpus, from the lean_clean thesis copy (Lean v4.31), `intake/raw/thesis_rh/lean_clean/ClassicalRH/Vendored/SpherePacking/Dim24/Uniqueness/Rigidity/Classify/DualLatticeFinite.lean`
+-- (Lean v4.31 there, v4.33.1 / Mathlib 0df444a here). Tom, 2026-12-24: "Move the dimension 24 proof in too".
+-- PORT: every `-- PORT:` line below marks a change from that file; nothing else differs.
+-- PORT: `module` dropped (the tree's Vendor files are not on the module system)
+-- WITT16: rank-16 copy for `Vendor/Whole/Dec24/WittSixteen` (`ℝ²⁴ → ℝ¹⁶`, namespace `Dim24 → Dim16`, weight `12 → 8`); the `PORT:` lines are the original port's.
+import Vendor.Whole.Dec24.WittSixteen.SP16.Discriminant  -- PORT: was `public import SpherePacking.Dim24.Uniqueness.Rigidity.Classify.Discriminant`
+import Mathlib.Algebra.Module.ZLattice.Basic  -- PORT: was `public import Mathlib.Algebra.Module.ZLattice.Basic`
+import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient  -- PORT: was `public import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient`
+
+namespace SPPort  -- PORT: every name of this file is under `SPPort` (no clash with OpenAI's sphere-packing file or the tree)
+
+/-!
+# Finiteness of discriminant groups
+
+This file records a basic lattice-theoretic fact used in the rigidity/classification step:
+for a full lattice `L`, if `L` is integral (`L ≤ L*`) then the discriminant group `L*/L` is
+finite.
+
+Along the way we show that the real inner-product bilinear form is nondegenerate, and we use this
+to transfer `DiscreteTopology`/`IsZLattice` structures to the dual lattice.
+
+## Main statements
+* `finite_discriminantGroup_of_le_dual`
+-/
+
+
+namespace SpherePacking.Dim16.Uniqueness.RigidityClassify
+
+noncomputable section
+
+open scoped RealInnerProductSpace
+open Module
+
+local notation "ℝ¹⁶" => EuclideanSpace ℝ (Fin 16)
+
+/-! ### Dual lattice as a `ℤ`-lattice -/
+
+/-- The bilinear form associated to the real inner product is nondegenerate. -/
+lemma bilinFormOfRealInner_nondegenerate (E : Type*) [NormedAddCommGroup E]  -- PORT: dropped `public`
+    [InnerProductSpace ℝ E] :
+    LinearMap.BilinForm.Nondegenerate (innerₗ E : LinearMap.BilinForm ℝ E) := by
+  dsimp [LinearMap.BilinForm.Nondegenerate, LinearMap.Nondegenerate, LinearMap.SeparatingLeft,
+    LinearMap.SeparatingRight]
+  constructor <;> intro x hx <;>
+    (have hxx : ⟪x, x⟫ = (0 : ℝ) := hx x; exact inner_self_eq_zero.mp hxx)
+
+/-- If `L` is a discrete `ℤ`-lattice, then the dual lattice `L*` carries the discrete topology. -/
+theorem discreteTopology_dualLattice (L : Submodule ℤ ℝ¹⁶)  -- PORT: dropped `public`
+    [DiscreteTopology L] [IsZLattice ℝ L] :
+    DiscreteTopology (DualLattice L) := by
+  -- Present the dual lattice as a `ZSpan` lattice and transfer discreteness.
+  let bZ : Basis (Module.Free.ChooseBasisIndex ℤ L) ℤ L := Module.Free.chooseBasis ℤ L
+  let bR : Basis (Module.Free.ChooseBasisIndex ℤ L) ℝ ℝ¹⁶ := bZ.ofZLatticeBasis ℝ L
+  let hB : LinearMap.BilinForm.Nondegenerate (innerₗ ℝ¹⁶ : LinearMap.BilinForm ℝ ℝ¹⁶) :=
+    bilinFormOfRealInner_nondegenerate ℝ¹⁶
+  have hLspan : Submodule.span ℤ (Set.range bR) = L := by
+    simpa using (bZ.ofZLatticeBasis_span (K := ℝ) (L := L))
+  have hLstar :
+      DualLattice L =
+        Submodule.span ℤ
+          (Set.range
+            (LinearMap.BilinForm.dualBasis
+              (B := (innerₗ ℝ¹⁶ : LinearMap.BilinForm ℝ ℝ¹⁶)) hB bR)) := by
+    -- Expand `DualLattice` and rewrite `L` as a `ZSpan` lattice.
+    simpa [Uniqueness.RigidityClassify.DualLattice, hLspan] using
+      (LinearMap.BilinForm.dualSubmodule_span_of_basis (R := ℤ)
+        (B := (innerₗ ℝ¹⁶ : LinearMap.BilinForm ℝ ℝ¹⁶)) hB bR)
+  let Lspan : Submodule ℤ ℝ¹⁶ :=
+    Submodule.span ℤ
+      (Set.range
+        (LinearMap.BilinForm.dualBasis
+          (B := (innerₗ ℝ¹⁶ : LinearMap.BilinForm ℝ ℝ¹⁶)) hB bR))
+  haveI : DiscreteTopology Lspan := inferInstance
+  -- Use the identity map `DualLattice L → Lspan` (well-defined by `hLstar`) to transfer
+  -- discreteness.
+  let f : DualLattice L → Lspan := fun x =>
+    ⟨(x : ℝ¹⁶), by simpa [Lspan, hLstar] using x.property⟩
+  have hf : Continuous f :=
+    (continuous_subtype_val : Continuous fun x : DualLattice L => (x : ℝ¹⁶)).subtype_mk (fun x => by
+      simpa [Lspan, hLstar] using x.property)
+  have hinj : Function.Injective f := by
+    intro x y hxy
+    refine Subtype.ext ?_
+    simpa [f] using congrArg (fun z : Lspan => (z : ℝ¹⁶)) hxy
+  exact DiscreteTopology.of_continuous_injective (β := Lspan) hf hinj
+
+/-- If `L` is a `ℤ`-lattice, then its dual lattice `L*` is again a `ℤ`-lattice. -/
+theorem isZLattice_dualLattice (L : Submodule ℤ ℝ¹⁶)  -- PORT: dropped `public`
+    [DiscreteTopology L] [IsZLattice ℝ L] :
+    @IsZLattice ℝ _ (E := ℝ¹⁶) _ _ (DualLattice L) (discreteTopology_dualLattice (L := L)) := by
+  letI : DiscreteTopology (DualLattice L) := discreteTopology_dualLattice (L := L)
+  -- Present the dual lattice as a `ZSpan` lattice and use the `IsZLattice` instance there.
+  let bZ : Basis (Module.Free.ChooseBasisIndex ℤ L) ℤ L := Module.Free.chooseBasis ℤ L
+  let bR : Basis (Module.Free.ChooseBasisIndex ℤ L) ℝ ℝ¹⁶ := bZ.ofZLatticeBasis ℝ L
+  let hB : LinearMap.BilinForm.Nondegenerate (innerₗ ℝ¹⁶ : LinearMap.BilinForm ℝ ℝ¹⁶) :=
+    bilinFormOfRealInner_nondegenerate ℝ¹⁶
+  have hLspan : Submodule.span ℤ (Set.range bR) = L := by
+    simpa using (bZ.ofZLatticeBasis_span (K := ℝ) (L := L))
+  have hLstar :
+      DualLattice L =
+        Submodule.span ℤ
+          (Set.range
+            (LinearMap.BilinForm.dualBasis
+              (B := (innerₗ ℝ¹⁶ : LinearMap.BilinForm ℝ ℝ¹⁶)) hB bR)) := by
+    simpa [Uniqueness.RigidityClassify.DualLattice, hLspan] using
+      (LinearMap.BilinForm.dualSubmodule_span_of_basis (R := ℤ)
+        (B := (innerₗ ℝ¹⁶ : LinearMap.BilinForm ℝ ℝ¹⁶)) hB bR)
+  let Lspan : Submodule ℤ ℝ¹⁶ :=
+    Submodule.span ℤ
+      (Set.range
+        (LinearMap.BilinForm.dualBasis
+          (B := (innerₗ ℝ¹⁶ : LinearMap.BilinForm ℝ ℝ¹⁶)) hB bR))
+  haveI : DiscreteTopology Lspan := inferInstance
+  haveI : IsZLattice ℝ Lspan := inferInstance
+  refine ⟨?_⟩
+  -- Transport `span_top` along the definitional equality `hLstar`.
+  have hspan : Submodule.span ℝ (Lspan : Set ℝ¹⁶) = ⊤ := (IsZLattice.span_top (K := ℝ) (L := Lspan))
+  dsimp [Lspan] at hspan
+  rw [hLstar]
+  exact hspan
+
+/-- If `L` is integral (`L ≤ L*`), then the discriminant group `L*/L` is finite. -/
+theorem finite_discriminantGroup_of_le_dual (L : Submodule ℤ ℝ¹⁶)  -- PORT: dropped `public`
+    [DiscreteTopology L] [IsZLattice ℝ L]
+    (hLdual :
+      L ≤
+        LinearMap.BilinForm.dualSubmodule (B := (innerₗ ℝ¹⁶ : LinearMap.BilinForm ℝ ℝ¹⁶)) L) :
+    Finite (DiscriminantGroup L) := by
+  -- Work inside the (real) dual lattice.
+  let Lstar : Submodule ℤ ℝ¹⁶ := DualLattice L
+  haveI : DiscreteTopology Lstar := discreteTopology_dualLattice (L := L)
+  haveI : IsZLattice ℝ Lstar := isZLattice_dualLattice (L := L)
+  haveI : Module.Free ℤ Lstar := ZLattice.module_free ℝ Lstar
+  haveI : Module.Finite ℤ Lstar := ZLattice.module_finite ℝ Lstar
+  -- `latticeInDual L` has full rank in `Lstar` since it is linearly equivalent to `L`.
+  have hRank : Module.finrank ℤ (latticeInDual L) = Module.finrank ℤ Lstar := by
+    -- `latticeInDual` is (definitionally) `comap` along `Lstar.subtype`, hence equivalent to `L`
+    -- under `hLdual`.
+    have hEq : Module.finrank ℤ (latticeInDual L) = Module.finrank ℤ L := by
+      simpa [Uniqueness.RigidityClassify.latticeInDual, Lstar] using!  -- PORT: `using` -> `using!` (our `simpa using` closes at reducible transparency)
+        (LinearEquiv.finrank_eq (Submodule.comapSubtypeEquivOfLe hLdual))
+    -- both `L` and `L*` have rank `24`
+    have hLrank : Module.finrank ℤ L = Module.finrank ℝ ℝ¹⁶ := by
+      simpa using (ZLattice.rank (K := ℝ) (L := L))
+    have hLstarRank : Module.finrank ℤ Lstar = Module.finrank ℝ ℝ¹⁶ := by
+      simpa using (ZLattice.rank (K := ℝ) (L := Lstar))
+    -- combine
+    exact hEq.trans (hLrank.trans hLstarRank.symm)
+  -- Conclude finiteness of the quotient `L*/(L*/∩L)`.
+  -- This is `DiscriminantGroup L` by definition.
+  simpa [Uniqueness.RigidityClassify.DiscriminantGroup, Lstar] using
+    (Submodule.finiteQuotientOfFreeOfRankEq (M := Lstar) (N := latticeInDual L) hRank)
+
+end
+
+end SpherePacking.Dim16.Uniqueness.RigidityClassify
+
+end SPPort  -- PORT: see the namespace line
