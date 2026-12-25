@@ -1925,7 +1925,7 @@ are now theorems at the cyclotomic fields, and the November "levels" programme i
 ### 10.25 The Euler product is a sum over covers, and the Euler factor's poles are horizons
 
 Read as module texts: `Dec24/GravityLaw/{HoleLattice, HoleCover, CoverSum, CoverEuler, CoverL, CoverMul}`,
-`Dec14/ZetaLadder`. Tom, 12-25: "fucking euler L functions is crazy"; 12-24: "its a fractal lattice of blackholes
+`Dec14/ZetaLadder`. Tom, 12-25: "euler L functions is crazy"; 12-24: "its a fractal lattice of blackholes
 that ergosphere touch and resonate".
 
 - `cover_isGowdySolution`, `hecke_covers`, **`cover_hecke`**: the cover of a Gowdy solution by a sublattice of its

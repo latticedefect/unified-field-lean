@@ -5,7 +5,7 @@ Text: dag/plans/2026-12-25_big_picture.md (section 1 and sections 10.1, 10.2, â€
 first paragraphs, "What we claim this implies", "What is open"). Every backticked name in a section 10.x that is a Lean
 declaration gives an In/Out pair: In is the statement read from the Lean source on this run, Out is the sentence of the picture
 that names it, with a badge: in the committed tree (the declaration line is in HEAD's copy of the file), on disk and not
-committed, or not found. The graphics are computed in the browser from formulas in Lean statements; the generator stops if one
+committed (all of .lake is: git ignores it), in Mathlib, or not found. The graphics are computed in the browser from formulas in Lean statements; the generator stops if one
 of those statements is missing. Nothing is cached. No library, no network. Run from the repo root with /usr/bin/python3;
 `--names` also prints the names not found, the names chosen among several declarations, and the spans passed over."""
 import collections, html, os, re, subprocess, sys
@@ -14,7 +14,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 PICTURE = 'dag/plans/2026-12-25_big_picture.md'
 NEAR = ['Vendor', 'Theorems', 'Definitions', '.lake/ym_gap/YMGap']      # searched first
-FAR = ['Ports', 'Solutions', 'intake', '.lake/alpo', '.lake/alpoge_dl', '.lake/flt_fetch', '.lake/ym_gap']   # then, for what is left
+FAR = ['Ports', 'Solutions', 'intake', '.lake/alpo', '.lake/alpoge_dl', '.lake/flt_fetch', '.lake/ym_gap',
+       '.lake/packages/mathlib/Mathlib']   # then, for what is left
 CAP = 25                                                                # most lines of a statement shown
 esc = lambda s: html.escape(s, quote=True)
 
@@ -196,7 +197,7 @@ def rg(names, roots):
         return {}
     alt = '|'.join(re.escape(n) for n in sorted(names, key=lambda x: (-len(x), x)))
     pat = r"^\s*%s(%s)\s+([^\s:({\[]+\.)?(%s)([\s:({\[.]|$)" % (MODS, KINDS, alt)
-    r = subprocess.run(['rg', '--no-ignore', '--hidden', '-n', '--no-heading', '--with-filename', '--sort', 'path', '-g', '*.lean',
+    r = subprocess.run(['rg', '--no-ignore', '--hidden', '-n', '--no-heading', '--with-filename', '--sort', 'path', '-g', '*.lean', '-g', '!.lake/*/.lake/**',
                         '-f', '-'] + roots, cwd=ROOT, input=pat + '\n', stdout=subprocess.PIPE, stderr=subprocess.PIPE, encoding='utf-8')
     if r.returncode > 1:
         sys.exit('notebook: ripgrep failed: ' + r.stderr[:400])
@@ -409,7 +410,7 @@ def main():
     allnames = {n for s in secs for _, n, *_ in s['names']}
     last = {n.rsplit('.', 1)[-1].lstrip('*') for n in allnames | set(figs)}
     hits = rg(last, NEAR)
-    files = subprocess.run(['rg', '--no-ignore', '--hidden', '--files', '-g', '*.lean'] + [r for r in NEAR + FAR if os.path.isdir(P(r))],
+    files = subprocess.run(['rg', '--no-ignore', '--hidden', '--files', '-g', '*.lean', '-g', '!.lake/*/.lake/**'] + [r for r in NEAR + FAR if os.path.isdir(P(r))],
                            cwd=ROOT, stdout=subprocess.PIPE, encoding='utf-8').stdout.split('\n')
     parts = {c for f in files for c in re.sub(r'\.lean$', '', f).split('/')}
 
@@ -482,7 +483,7 @@ def main():
     # the page
     count, num, toc, body = collections.Counter(), 0, [], []
     distinct = {}
-    BADGE = {'ok': 'in the committed tree', 'disk': 'on disk, not yet committed', 'none': 'not found'}
+    BADGE = {'ok': 'in the committed tree', 'disk': 'on disk, not yet committed', 'none': 'not found', 'lib': 'in Mathlib'}
     several, sorries = [], []
     cell = lambda cls, inner: '<div class="cell %s">%s</div>' % (cls, inner)
     def pair(s, i, n, span, k, best):
@@ -491,7 +492,7 @@ def main():
         note = ''
         if best:
             h, full = best[0][2], best[0][3]
-            st = 'ok' if committed(h) else 'disk'
+            st = 'lib' if h['path'].startswith('.lake/packages/') else 'ok' if committed(h) else 'disk'
             code = statement(h)
             others = len({x[3] for x in best}) - 1
             if others and best[0][1] <= 1 and '.' not in n:
@@ -578,9 +579,9 @@ def main():
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     figlinks = ' Â· '.join('<a href="#%s">%s</a>' % (f[0], esc(f[1])) for f in FIGS.values())
     dc = collections.Counter(distinct.values())
-    stat = ('%d sections, %d In/Out cells: %d in the committed tree, %d on disk and not yet committed, %d not found. A theorem named in '
+    stat = ('%d sections, %d In/Out cells: %d in the committed tree, %d on disk and not yet committed, %d in Mathlib, %d not found. A theorem named in '
             'two sections has a cell in each; %d different declarations are quoted.'
-            % (len(secs), num, count['ok'], count['disk'], count['none'], len(distinct)))
+            % (len(secs), num, count['ok'], count['disk'], count['lib'], count['none'], len(distinct)))
     page = PAGE
     for a, b in (('__CSS__', css), ('__TOC__', ''.join(toc)), ('__LEAD__', ''.join(bhtml(b) for b in lead)), ('__STAT__', esc(stat)),
                  ('__FIGS__', figlinks), ('__PIC__', PICTURE), ('__BODY__', '\n'.join(body))):
@@ -588,9 +589,9 @@ def main():
     dest = P('dag', 'viewer', 'notebook.html')
     with open(dest, 'w', encoding='utf-8') as f:
         f.write(page)
-    print('notebook: %d sections, %d cells: %d committed, %d uncommitted, %d not found (%d different declarations: %d committed, %d '
-          'uncommitted); %d graphics, %d claims, %d open items; wrote dag/viewer/notebook.html (%d KB)'
-          % (len(secs), num, count['ok'], count['disk'], count['none'], len(distinct), dc['ok'], dc['disk'], len(FIGS), len(items), nopen,
+    print('notebook: %d sections, %d cells: %d committed, %d uncommitted, %d in Mathlib, %d not found (%d different declarations: %d '
+          'committed, %d uncommitted); %d graphics, %d claims, %d open items; wrote dag/viewer/notebook.html (%d KB)'
+          % (len(secs), num, count['ok'], count['disk'], count['lib'], count['none'], len(distinct), dc['ok'], dc['disk'], len(FIGS), len(items), nopen,
              os.path.getsize(dest) // 1024))
     if '--names' in sys.argv:
         print('\nnot found:')
@@ -667,7 +668,7 @@ details.sec>summary h2{font-size:17px;margin:0;color:var(--hi);line-height:1.35}
 pre{margin:2px 0 4px;font:12.5px/1.45 var(--mono);white-space:pre;overflow-x:auto}
 .src{font:11px var(--mono);color:var(--muted);overflow-wrap:anywhere;padding-top:3px} .src b{color:var(--ink)}
 .badge{display:inline-block;font-size:11px;line-height:1.5;padding:0 7px;border-radius:9px;border:1px solid;white-space:nowrap}
-.badge.ok{color:#2f7d4f} .badge.disk{color:var(--photon)} .badge.none{color:var(--hi)}
+.badge.ok{color:#2f7d4f} .badge.lib{color:var(--muted)} .badge.disk{color:var(--photon)} .badge.none{color:var(--hi)}
 .gfx{margin:8px 0} .gfx .c{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;scroll-margin-top:60px}
 .gfx h3{font-size:15px;margin:0 0 6px} .ctl{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;align-items:center} .ctl input{vertical-align:middle}
 .plot svg{max-width:680px;margin:6px 0} .plot text{font:11px var(--sans);fill:var(--muted)} .plot text.k{fill:var(--ink)}
@@ -694,14 +695,15 @@ pre{margin:2px 0 4px;font:12.5px/1.45 var(--mono);white-space:pre;overflow-x:aut
 <div class="cell text"><p class="note"><b>What is on this page.</b> <b>In</b> is a statement copied from the Lean source when the page was
 written: a theorem up to its proof, a definition with its body. Hypotheses that a file declares once for many theorems with
 <code>variable</code> are not repeated in the cell; open the file to see them. <b>Out</b> is the sentence of the picture
-(<code>__PIC__</code>) that names the theorem. The badge says only where the statement is: this page did not run Lean, so it is not a
+(<code>__PIC__</code>) that names the theorem. The badge says only where the statement is (files under
+<code>.lake</code>, such as <code>.lake/ym_gap</code>, are ignored by git, so theirs says not yet committed): this page did not run Lean, so it is not a
 check of the proofs. The graphics are computed in your browser from formulas in the Lean statements listed under each one: pictures of
 the definitions, not receipts and not statuses. The claims and the open list are README.md's own words.</p>
 <p class="note">__STAT__</p>
 <p class="note">Graphics: __FIGS__</p>
 <div class="tools"><button id="all">Open all sections</button><button id="none">Close all</button>
 <input id="q" type="search" placeholder="Find a theorem name or a word" aria-label="Find in the In/Out cells">
-<select id="st" aria-label="Show statements"><option value="">all statements</option><option value="ok">in the committed tree</option><option value="disk">not yet committed</option><option value="none">not found</option></select>
+<select id="st" aria-label="Show statements"><option value="">all statements</option><option value="ok">in the committed tree</option><option value="disk">not yet committed</option><option value="lib">in Mathlib</option><option value="none">not found</option></select>
 <span id="hits" class="muted"></span></div></div>
 __BODY__
 </main>
