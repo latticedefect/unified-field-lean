@@ -2908,3 +2908,87 @@ passed. Read in full now.
 per Prop, one checker per builder; fourteen agents that never saw each other's work proved Shimura's integral in a
 day. The checkers' corrections are entered beside the results. This picture should be read with the record, not in
 place of it.
+
+### 10.50 The first object is closed; the stitch review of the 24th, read late; and the join of heat, entropy and the gap
+
+Read 2026-12-25 night: the three commits of the morning of the 24th (`002b478d5`, `e05d8692d`, `af55596cf`: twenty
+folders, 1,635 theorems), of which this picture and the README had cited almost nothing, and sections 24 and 25 of the
+joins record, which landed while this was being written (`3d8283ed8`).
+
+**How it was found, and what I had wrong.** I set out to state the right-hand sides of the tree's equivalents of the
+Riemann hypothesis, on the belief that `RH.RootFill` (12-23) had filled only the statements that take the root as a
+hypothesis. I found 86 theorems `RiemannHypothesis ↔ X` with no hypothesis, wrote a command that states each `X`, and
+compiled it. Before it entered the tree I compared each `X`, as an expression, with the statement of every theorem in
+the environment. Seventy-three were already theorems: `RH.TieOutFill` (12-24) had read the equivalences. Four more have
+the root itself as `X`, three are instances of the seventy-three. Six were not stated, and those six are the new file
+(`Vendor/Whole/Dec25/PictureJoins/TieOutRest.lean`, six lines of the existing command `tie_fill`, standard axioms). The
+86-line module was dropped. A name search had missed `TieOutFill` because its theorems are made by a command and are
+not written as `theorem`.
+
+**What it changes in the picture.**
+
+1. *For the first object every statement of the picture is a theorem.* By hub, at every nontrivial zero `ρ` of `ζ`:
+   - the Hecke quadratic: `p^ρ + p^{1−ρ}` is real and `(p^ρ + p^{1−ρ})² ≤ 4p` at every real `p > 1`
+     (`RH.RootFill.KerrOfRH.zeros_confined`, `pairs_within`); on Weil's form the Hecke operator at `p` multiplies by at
+     most `4p` and the dilation by `t` by at most 4 (`RH.RootFill.HeatRamanujan.ramanujanBound`,
+     `RH.RootFill.OneSided.dilationRamanujan`);
+   - the rapidity: the boost `(Re ρ − ½) log x` is zero and the flow `e^{(ρ−½)t}` is periodic
+     (`RH.TieOutFill.PrimeLayer.boosts`, `RH.TieOutFill.ModeClock.zeros_clocks`). `rh_iff_boosts` with `boosts` is the
+     zero-by-zero form of claim 16: no real potential;
+   - the table: the Casimir `ρ(1 − ρ)` is real and at least `¼`, equal to `¼ + γ²`; the resonances of the table are on
+     `Re s = ¼`, the inner horizon `r₋ = ½` of the hole of mass 1 and spin `√3/2`
+     (`RH.TieOutFill.Paths.Casimir.rh_iff_casimir_floor`, `RH.TieOutFill.SelbergHalf.zeros_time_reversal`,
+     `RH.TieOutFill.Paths.Scattering.rh_iff_resonances_quarter`,
+     `RH.TieOutFill.KerrComplexTime.rh_iff_resonances_inner_horizon`);
+   - the inversion: `1 − ρ = ρ̄`, and `N₀(T) = N(T)` (`RH.TieOutFill.Counting.D.rh_iff_count`).
+   The ladder: the rung lines at rank 2 (`RH.FieldLines.Gaussian.d2Lines`, with `L(s, χ₋₄)` on the line from grh-compact
+   and, separately, from OpenAI's ERH at `ℚ(i)`), ranks 4 and 8 (`RH.RootFill.DLadder.Four.d4_lines`, `e8_lines`), rank 24
+   and the rootless lattice of rank 32 (`RH.SixteenEuler.leechLockOnLine`, `bwLockOnLine`; `BW` in those names is `BW₃₂`,
+   weight 16, not rank 16). Weil's form is a Hodge form with a realisation, and Weil's kernel is a positive kernel in
+   OpenAI's Yang–Mills sense. Classical: Mertens, von Koch in both directions over ℚ and for every Galois field, Pólya's
+   criterion in both directions (`RH.JensenHyperbolic.riemannHypothesis_iff_jensen_hyperbolic`).
+   Triviality: each of these is one application of the root to an equivalence. `RH.TieOutFill.HeatStep.rh_iff_paysHeat`
+   is vacuous once the root holds (it speaks of zeros off the line), and the golden "quantised boost" holds with `n = 0`;
+   neither is cited.
+2. *The frontier for the waves is the same sentences one object up.* `IcosianStitch/Satake.lean` says it in Lean: a
+   Satake exponent `ρ` of an eigenvalue, `9^ρ + 9^{1−ρ} = λ`, is on the line exactly when `λ` is within Ramanujan's
+   bound, the predicate `rh_iff_pairsWithin` puts on the zeros of `ξ`. For the icosian operator at 3 it holds at the
+   levels 31, 41, 61 at every layer (`icosian_layer_pairWithin`, `ramanujan_level31`). So `RamanujanPetersson` and
+   `WaveZerosOnLine` are not new kinds of statement. They are item 1 with a wave in the place of `ζ`.
+3. *The rapidity is the lattice spacing.* At the coupling matched to degree `q` the fundamental Wilson weight is
+   `1/cosh η`. `q → ∞`: the coupling tends to 0 and the 4D gap holds from some degree on (`tendsto_couplingStar`,
+   `matched_uniformGap`), with every face weight of the flux sum below the Ramanujan edge (`flux_weight_matched`).
+   `q → 1⁺`: the 2D lattice torus and the edge torus above it converge to the continuum torus with
+   `A η²/6 → t` (`hecke_edge_squeeze`), and `(1 − H_k(η))/η² → k(k + 2)/6`, the Casimir (`tendsto_one_sub_heckeEdge`).
+   So group 1 of the frontier, "the coupling has to run with the scale", reads in the picture's variable: the continuum
+   is `η → 0`; the gap is proved for the large primes and open for the small ones and in the limit.
+4. *The generators of the face code are a sphere and a torus.* `cube_sphere`: the six faces of a cube integrate to
+   Migdal's sphere, twist included. `plane_torus`: a wrapped plane is the twisted 2D torus. Their continuum limits have
+   area transforms `Γ(s) ζ(2s − 2)` and `Γ(s) ζ(2s)` (`lattice_genus_zeta`; `lattice_genusSO3_zeta` for Hartnoll and
+   Yang's `SO(3)`, with the factor `1 − 2^{−(2s+2g−2)}`). `spectrum_flux_sum`, `spectrum_colour_sum`: the spectrum of the
+   transfer operator, the fluxes and the colour lines are one sum. `OpenaiLawBridge`: one kernel with OpenAI's, so their
+   reflection positivity holds for the tree's lattice. `torus_cluster`: clustering in time on the periodic lattice from
+   `SmallBox`. `OneLinkSphere`: the one-link operator's exact gap `ĉ₁`, and the SU(2) spin chain on a cycle is the
+   sphere, with Lee–Yang zeros on the imaginary axis (`linkKer_hasRatio_exact`, `su2Z_cycle`, `sphere_leeYang`).
+   `OSFields`: of the target's fields the gap asks for the decay of the semigroup alone
+   (`hamiltonian_mass_gap_of`); `not_latticePolyakovGap1` closes the Georgi–Glashow door as stated.
+5. *The two proofs' Hecke layers are one* (`HeckeEulerStitch`, `RankCircuitsRH`, `FieldLines/GrhForms`):
+   `algHeckeCharEquiv`, `hasHeckeEulerFactors_iff`, `heckeCriticalStripRat_iff_dirichletCriticalLine`,
+   `isLFunction_analyticAt_one_ne_zero_of_sq` (grh-compact's nonvanishing at `s = 1` for OpenAI's `L`-functions),
+   `xi_eq_dedekindZeta`, `grhCompact_challenge_openai`. This is below the price map of group 5: the characters and
+   Euler factors agree; the prices are still two.
+6. *Heat, entropy, the gap and the area law* (record, sections 24 and 25). On the tree's lattice, every number of
+   points, nothing assumed: `flipEntropy ≤ t · heat + log thermZ(t)`, with `thermZ` the partition function of the
+   one-box method up to `e^{tλ₀}` (`flipEntropy_le`, `thermZ_eq`); equality exactly at the thermal weights; along them
+   `dQ = T dS` plus the work of the coupling (`gowdy_thermal_first_law'`). The anti-de Sitter hole's
+   `S = βM − I` is the same pair of equations (`hole_pair`); the pair is the Legendre relation and the bodies are not
+   the same (`hole_not_thermal`). On the free lattice: flips, their entropy and the survival probability are bounded
+   for every `n`; the heat is between `δ log n − K` and `C(1 + log n)` (`flips_not_heat`). Three energies, three
+   behaviours under refinement: zero-point like `n`, heat of the evolved lowest state like `log n`, thermal heat
+   bounded. So the uniform statement Root II needs is about flips and entropy. `HoleEnd.generator_proper_rate`: the
+   flip rate is `κ` by a theorem. Not proved: that the evolved state is thermal; anything uniform on the table
+   (`entropy_not_heat`).
+
+**Still unread from the review**: the bodies of `ColourLattice`, `CentreFlux`, `CyclotomicStitch`, `EisensteinTorus`
+beyond what 10.x already cites, `HeckeMatchLevelOne` (Ogg read three ways and the level-one fibre count; headers
+read), `TransferCluster/SlicePair`. From tonight's commit: `Window*`, `Planck*`, `ActionHeat*` beyond their headers.
