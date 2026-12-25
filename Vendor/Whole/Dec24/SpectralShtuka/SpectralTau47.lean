@@ -12,6 +12,8 @@ set_option autoImplicit false
 
 namespace RH.SpectralShtuka
 
+open RH.Rank16Holonomy
+
 /-- The state after block `k` of the degree-47 certificate. -/
 def etaState47 : ℕ → List ℤ
   | 0 => etaEnd47_0

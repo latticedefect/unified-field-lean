@@ -5,10 +5,17 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralInfinity
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralJoins
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralLevels
 import Vendor.Whole.Dec24.SpectralShtuka.SpectralConstants
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part1
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part2
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part3
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part4
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part5
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47Part6
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralTau47
+import Vendor.Whole.Dec24.SpectralShtuka.SpectralDeltaFifty
 
-/-! The axioms of the theorems of `RH.SpectralShtuka` in `SpectralShtuka.lean`, `SpectralLegs.lean`,
-`SpectralInversion.lean`, `SpectralInfinity.lean`, `SpectralJoins.lean`, `SpectralLevels.lean` and
-`SpectralConstants.lean`. -/
+/-! The axioms of the theorems of `RH.SpectralShtuka` in every file of `Vendor/Whole/Dec24/SpectralShtuka/`. -/
 
 #print axioms RH.SpectralShtuka.det_eq
 #print axioms RH.SpectralShtuka.cross_int
@@ -177,3 +184,130 @@ import Vendor.Whole.Dec24.SpectralShtuka.SpectralConstants
 #print axioms RH.SpectralShtuka.logDeriv_w470266
 #print axioms RH.SpectralShtuka.beal_constant_eq_alpoge
 #print axioms RH.SpectralShtuka.delta_phases_of_beal
+#print axioms RH.SpectralShtuka.list_sum_range
+#print axioms RH.SpectralShtuka.getD_oneSubXPow
+#print axioms RH.SpectralShtuka.coeff_mul_oneSubXPow
+#print axioms RH.SpectralShtuka.mulTrunc_oneSubXPow
+#print axioms RH.SpectralShtuka.foldl_replicate
+#print axioms RH.SpectralShtuka.etaPow24_eq_fastEta
+#print axioms RH.SpectralShtuka.tau_eq_fast
+#print axioms RH.SpectralShtuka.fastEta_eq_foldl
+#print axioms RH.SpectralShtuka.foldl_of_checkSteps
+#print axioms RH.SpectralShtuka.getD_shiftSub
+#print axioms RH.SpectralShtuka.getD_foldl_shiftSub
+#print axioms RH.SpectralShtuka.seqFold_of_lt
+#print axioms RH.SpectralShtuka.seqFold_append
+#print axioms RH.SpectralShtuka.fastEta_getD
+#print axioms RH.SpectralShtuka.etaSteps_add
+#print axioms RH.SpectralShtuka.fastEta_getD_mono
+#print axioms RH.SpectralShtuka.tau_eq_fastEta
+#print axioms RH.SpectralShtuka.fastEta_eq_of_blocks
+#print axioms RH.SpectralShtuka.etaBlock47_check_1
+#print axioms RH.SpectralShtuka.etaBlock47_last_1
+#print axioms RH.SpectralShtuka.etaBlock47_check_2
+#print axioms RH.SpectralShtuka.etaBlock47_last_2
+#print axioms RH.SpectralShtuka.etaBlock47_check_3
+#print axioms RH.SpectralShtuka.etaBlock47_last_3
+#print axioms RH.SpectralShtuka.etaBlock47_check_4
+#print axioms RH.SpectralShtuka.etaBlock47_last_4
+#print axioms RH.SpectralShtuka.etaBlock47_check_5
+#print axioms RH.SpectralShtuka.etaBlock47_last_5
+#print axioms RH.SpectralShtuka.etaBlock47_check_6
+#print axioms RH.SpectralShtuka.etaBlock47_last_6
+#print axioms RH.SpectralShtuka.etaBlock47_check_7
+#print axioms RH.SpectralShtuka.etaBlock47_last_7
+#print axioms RH.SpectralShtuka.etaBlock47_check_8
+#print axioms RH.SpectralShtuka.etaBlock47_last_8
+#print axioms RH.SpectralShtuka.etaBlock47_check_9
+#print axioms RH.SpectralShtuka.etaBlock47_last_9
+#print axioms RH.SpectralShtuka.etaBlock47_check_10
+#print axioms RH.SpectralShtuka.etaBlock47_last_10
+#print axioms RH.SpectralShtuka.etaBlock47_check_11
+#print axioms RH.SpectralShtuka.etaBlock47_last_11
+#print axioms RH.SpectralShtuka.etaBlock47_check_12
+#print axioms RH.SpectralShtuka.etaBlock47_last_12
+#print axioms RH.SpectralShtuka.etaBlock47_check_13
+#print axioms RH.SpectralShtuka.etaBlock47_last_13
+#print axioms RH.SpectralShtuka.etaBlock47_check_14
+#print axioms RH.SpectralShtuka.etaBlock47_last_14
+#print axioms RH.SpectralShtuka.etaBlock47_check_15
+#print axioms RH.SpectralShtuka.etaBlock47_last_15
+#print axioms RH.SpectralShtuka.etaBlock47_check_16
+#print axioms RH.SpectralShtuka.etaBlock47_last_16
+#print axioms RH.SpectralShtuka.etaBlock47_check_17
+#print axioms RH.SpectralShtuka.etaBlock47_last_17
+#print axioms RH.SpectralShtuka.etaBlock47_check_18
+#print axioms RH.SpectralShtuka.etaBlock47_last_18
+#print axioms RH.SpectralShtuka.etaBlock47_check_19
+#print axioms RH.SpectralShtuka.etaBlock47_last_19
+#print axioms RH.SpectralShtuka.etaBlock47_check_20
+#print axioms RH.SpectralShtuka.etaBlock47_last_20
+#print axioms RH.SpectralShtuka.etaBlock47_check_21
+#print axioms RH.SpectralShtuka.etaBlock47_last_21
+#print axioms RH.SpectralShtuka.etaBlock47_check_22
+#print axioms RH.SpectralShtuka.etaBlock47_last_22
+#print axioms RH.SpectralShtuka.etaBlock47_check_23
+#print axioms RH.SpectralShtuka.etaBlock47_last_23
+#print axioms RH.SpectralShtuka.etaBlock47_check_24
+#print axioms RH.SpectralShtuka.etaBlock47_last_24
+#print axioms RH.SpectralShtuka.etaBlock47_check_25
+#print axioms RH.SpectralShtuka.etaBlock47_last_25
+#print axioms RH.SpectralShtuka.etaBlock47_check_26
+#print axioms RH.SpectralShtuka.etaBlock47_last_26
+#print axioms RH.SpectralShtuka.etaBlock47_check_27
+#print axioms RH.SpectralShtuka.etaBlock47_last_27
+#print axioms RH.SpectralShtuka.etaBlock47_check_28
+#print axioms RH.SpectralShtuka.etaBlock47_last_28
+#print axioms RH.SpectralShtuka.etaBlock47_check_29
+#print axioms RH.SpectralShtuka.etaBlock47_last_29
+#print axioms RH.SpectralShtuka.etaBlock47_check_30
+#print axioms RH.SpectralShtuka.etaBlock47_last_30
+#print axioms RH.SpectralShtuka.etaBlock47_check_31
+#print axioms RH.SpectralShtuka.etaBlock47_last_31
+#print axioms RH.SpectralShtuka.etaBlock47_check_32
+#print axioms RH.SpectralShtuka.etaBlock47_last_32
+#print axioms RH.SpectralShtuka.etaBlock47_check_33
+#print axioms RH.SpectralShtuka.etaBlock47_last_33
+#print axioms RH.SpectralShtuka.etaBlock47_check_34
+#print axioms RH.SpectralShtuka.etaBlock47_last_34
+#print axioms RH.SpectralShtuka.etaBlock47_check_35
+#print axioms RH.SpectralShtuka.etaBlock47_last_35
+#print axioms RH.SpectralShtuka.etaBlock47_check_36
+#print axioms RH.SpectralShtuka.etaBlock47_last_36
+#print axioms RH.SpectralShtuka.etaBlock47_check_37
+#print axioms RH.SpectralShtuka.etaBlock47_last_37
+#print axioms RH.SpectralShtuka.etaBlock47_check_38
+#print axioms RH.SpectralShtuka.etaBlock47_last_38
+#print axioms RH.SpectralShtuka.etaBlock47_check_39
+#print axioms RH.SpectralShtuka.etaBlock47_last_39
+#print axioms RH.SpectralShtuka.etaBlock47_check_40
+#print axioms RH.SpectralShtuka.etaBlock47_last_40
+#print axioms RH.SpectralShtuka.etaBlock47_check_41
+#print axioms RH.SpectralShtuka.etaBlock47_last_41
+#print axioms RH.SpectralShtuka.etaBlock47_check_42
+#print axioms RH.SpectralShtuka.etaBlock47_last_42
+#print axioms RH.SpectralShtuka.etaBlock47_check_43
+#print axioms RH.SpectralShtuka.etaBlock47_last_43
+#print axioms RH.SpectralShtuka.etaBlock47_check_44
+#print axioms RH.SpectralShtuka.etaBlock47_last_44
+#print axioms RH.SpectralShtuka.etaBlock47_check_45
+#print axioms RH.SpectralShtuka.etaBlock47_last_45
+#print axioms RH.SpectralShtuka.etaBlock47_check_46
+#print axioms RH.SpectralShtuka.etaBlock47_last_46
+#print axioms RH.SpectralShtuka.etaBlock47_check_47
+#print axioms RH.SpectralShtuka.etaBlock47_last_47
+#print axioms RH.SpectralShtuka.fastEta_47
+#print axioms RH.SpectralShtuka.tau_twentythree
+#print axioms RH.SpectralShtuka.tau_twentynine
+#print axioms RH.SpectralShtuka.tau_thirtyone
+#print axioms RH.SpectralShtuka.tau_thirtyseven
+#print axioms RH.SpectralShtuka.tau_fortyone
+#print axioms RH.SpectralShtuka.tau_fortythree
+#print axioms RH.SpectralShtuka.tau_fortyseven
+#print axioms RH.SpectralShtuka.mem_primesBelowFifty
+#print axioms RH.SpectralShtuka.prime_of_mem_primesBelowFifty
+#print axioms RH.SpectralShtuka.tau_sq_le_lt_fifty
+#print axioms RH.SpectralShtuka.tau_ne_zero_lt_fifty
+#print axioms RH.SpectralShtuka.delta_local_rh_lt_fifty
+#print axioms RH.SpectralShtuka.delta_admissible_lt_fifty
+#print axioms RH.SpectralShtuka.delta_phases_lt_fifty
