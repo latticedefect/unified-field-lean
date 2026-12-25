@@ -11620,6 +11620,7 @@ import Vendor.Whole.Dec24.GravityLaw.Axioms.MyersPerryVacuum
 import Vendor.Whole.Dec24.GravityLaw.Axioms.QuantumWalls
 import Vendor.Whole.Dec24.GravityLaw.Axioms.Root
 import Vendor.Whole.Dec24.GravityLaw.Axioms.TwoDim
+import Vendor.Whole.Dec24.GravityLaw.Axioms.WallCrossing
 import Vendor.Whole.Dec24.GravityLaw.Axioms.WaveBasis
 import Vendor.Whole.Dec24.GravityLaw.Axioms.WaveRamanujan
 import Vendor.Whole.Dec24.GravityLaw.Axioms.WeylLaw
@@ -11921,6 +11922,7 @@ import Vendor.Whole.Dec24.GravityLaw.TwoDim.Geodesic
 import Vendor.Whole.Dec24.GravityLaw.TwoDim.HalfPlane
 import Vendor.Whole.Dec24.GravityLaw.TwoDim.Laplace
 import Vendor.Whole.Dec24.GravityLaw.TwoDim.Ricci
+import Vendor.Whole.Dec24.GravityLaw.WallCrossing
 import Vendor.Whole.Dec24.GravityLaw.WaveBasis
 import Vendor.Whole.Dec24.GravityLaw.WaveBasis.Basis
 import Vendor.Whole.Dec24.GravityLaw.WaveBasis.Compact
