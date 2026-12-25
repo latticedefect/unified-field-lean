@@ -2365,3 +2365,74 @@ of Leech's theta series is one number seen four times in Lean.
   the billiard, `j = 0` and `j = 1728`, have complex multiplication by `ℤ[ζ₃]` and `ℤ[i]`; the primes where they are
   supersingular are the inert primes of those fields; and those fields are the fields of the SU(3) torus and of the
   Gauss shtuka. The gauge group's torus and the cosmology's corner are one CM point.
+
+### 10.38 Today's folders of the other sessions, read once they were committed: the Hecke gauge theory, the one-box inequality, Soundararajan, the limit of the lattices
+
+Read 2026-12-25 (module texts; the statements named were checked to be in the committed tree): `Dec25/YmGapSupplied`,
+`WeakCoupling`, `YmChainJoins`, `NoEscape`, `CircleBox`, `FixedBox`, `SpectralWeight`, `HiggsTorus`, `HurwitzGauge`,
+`LimitsAreArea`, `RootIILimit`, `SymSqEntire`, `WaveDoors` (first files). These came in with commit `7cf271791`.
+Not yet read: `InputJoins`, `HurwitzWalk`, `SpinCharacters`, `EichlerNew`, `TorusJoins`, `TwinObjects`, `Rank16Joins`,
+`KroneckerSupplied`, `IcosianEveryLevel`, `RapidityPause` (the last not committed).
+
+**What it means for the whole.** Two things moved today. (1) The Hecke side and the gauge side met inside a
+four-dimensional gauge theory: a plaquette weight made of Hecke steps, with its loops, torus and gap. (2) The open
+inputs were cut down and several were shown to be restatements, by the files' own triviality notes, which this picture
+repeats and does not soften.
+
+* **The Hecke gauge theory** (`HurwitzGauge`, `SpectralWeight`). `avg_iterate_chiK` (Schur: `k` class steps multiply
+  the character `χ_n` by `coef^k`), `loop_eq`, `abs_coef_le_gap` (no Hurwitz quaternion of prime norm is central:
+  `4p − (tr x)² ≥ 3`), `hurwitzKappa_forms`, `hurwitz_loop_odd`, `hurwitz_loop_gap`, `hurwitz_loop_ramanujan`,
+  `hurwitz_torus`, `hurwitzWeight_coef`, `hurwitz_fourD_hasRatio`, `hurwitz_fourD_gap`, `hurwitz_fourD_gap_ramanujan`.
+  The engine: `act_kernelT` (time links rotated away: fourteen neighbours in place of ym_gap's eighteen),
+  `boundary_decay`, `slab_decay`, `infl_hasRatio`, `uniformGapW_of_infl`, `coef_infl`, `uniformGapW_of_coef`,
+  `exists_hasRatio_symm` (a gap for a positive symmetric kernel with no positivity of the operator).
+  The files' notes: the one-step weight is not of positive type (`κ_8 < 0` at `p = 3`); the weight does not see the
+  centre, as for SO(3); it is the strong-coupling end and does not touch `SmallBox` at weak coupling.
+  `ramanujan_iff_inner_horizon`, `ramanujan_iff_mined`: changes of name of one bound, by the file's own note.
+* **The one-box inequality** (`WeakCoupling`, `YmChainJoins`, `YmGapSupplied`, `FixedBox`). `tendsto_freeEnergy`,
+  `defect_le_excess`, `excess_exp`, `smallBox_iff_torusExcess`, `torusExcess_dichotomy`, `isOpen_smallBox`,
+  `first_failure` (both headed "a restatement, not a step toward the gap"). `smallBox_iff_slow_hole` (a change of
+  variable). `twisted_le`, `loop_sq_ge`, `loop_moment_ge` (reflection positivity of one Polyakov loop with the constant
+  kept: `⟨f(P)²⟩ ≥ 1/4` for SU(2)), `tw_le_of_charge`, `fluxFrac_two_ge`, `boxDefect_two_ge`, `fixed_box_fails`,
+  `smallBox_side_unbounded`. `seamZ_eq_twistedZ`, `fluxZ_eq_fourier`, `soft_twist_ratio` (`Z(n₀₁) ≤ (3/4 + ε) Z(0)`).
+  `uniformGap_iff_sliceRatio` (ym_gap's gap is the tree's), `hasRatio_iff_no_negPlane`, `uniformGap_iff_no_negPlane`,
+  `hasRatio_iff_foldHorizon`. `sectors_box`, `su2_flux_split`, `box_chess`, `exists_doeblin` (three of ym_gap's
+  structural inputs hold on the tree's lattice at every coupling; "none of this is a gap").
+  `exists_classBlockModel_of_decay`, `class_inputs_tfae`: the nine class inputs are equivalent to `DescentDecay`, so
+  supplying Ramanujan at every level cannot help with them. `doublingDefect_le_one`, `ChainOpen`,
+  `jointExistenceWithGapAt_of_chainOpen`, `jointExistenceWithGap_of_chainOpen` (with `YmGapDoor` a hypothesis here,
+  being a theorem of ym_gap in its own build). `flat_volume`, `boxZ_double_le_row`, `ball_le`, `ball_ge`.
+  `twoWidthBound`, `projectedTwoWidthBound`: Seth Schultz's two bounds, closed from the root; they are RH in another
+  form and give no new proof of it.
+  *Reading.* The weak-coupling gap now has an exact thermodynamic form: the correction to the free energy on a torus
+  goes to zero, and it does so exponentially or not at all. The box cannot be fixed. What sets how fast it must grow
+  with `β` is not in the tree.
+* **The Higgs torus** (`HiggsTorus`). `exists_conj_cartan` (Seth Schultz's, in `Dec18/SethWilsonNotes`, used by name), `ad_cartan`, `massSq_eq`, `hop_cost`,
+  `fixed_iff_massless`, `massless_iff_central`, `centre_iff_heaviest`, `vortex_iff_heaviest`, `no_light`,
+  `vortex_floor`, `mass_le_freq`. Tom's sentence it answers: light goes straight through, mass is the turning.
+* **The circle of tables** (`CircleBox`): the many-point quantum gravity lattice treated as a box. `TwoWay.step`,
+  `TwoWay.purity`, `TwoWay.ratio` (one box in two unlike directions), `gap_ge`, `box_small` (no hypothesis),
+  `circle_gap_small` (under `SpaceSpectral`), `link_weight_not_positive` (the coupling of neighbouring tables is not
+  reflection positive through a link: on the hyperbolic plane `a² + r² < h²`), `factorises_of_gap_top`,
+  `ym_uniformTime_trivial`: a uniform gap in lattice units and a continuum limit with something in it exclude each
+  other at a fixed coupling, for the circle and for Yang–Mills alike. `ratio_of_ladder`: one theorem with the
+  Yang–Mills box and the circle as instances.
+* **Soundararajan** (`NoEscape`). `G_prime_le`, `G_sq_le`, `sq_A_le`, `few_sq_divisors`, `few_divisors`, `many_primes`
+  (from Mathlib's Chebyshev bounds), `mass_ratio`, `arith_bound`, `mass_eq`, `cusp_le`, `noEscape`,
+  `que_of_limitsAreArea`. Exponent `1/4` in place of his `1/2 − ε`; no bound on the size of the eigenvalues is used.
+* **Lindenstrauss's half** (`LimitsAreArea`). `limitsAreArea_iff_test`, `limitsAreArea_of_vague`, `vague_of_que`,
+  `wave_incEis_unfold` (Rankin–Selberg unfolding with a general profile), `hecke_square`, `hecke_dichotomy`,
+  `hecke_pointwise`, `limitsAreArea_of_weyl`, `limits_are_area_joins`. Named and not proved: `VagueLimitsAreArea`
+  (the theorem as published), or `EvenWeylDensity`, `EisensteinPartR`, `CuspPart`; and the three parts of his proof,
+  `MicrolocalLift`, `BourgainLindenstrauss`, `MeasureRigidity`.
+* **The limit of the lattices** (`RootIILimit`). `flow_unique`, `flow_translation`, `exists_subseq_gram`,
+  `exists_space`, `exists_unitary`, `exists_subseq_act`, `exists_limitSpace`, `exists_isLimit`,
+  `gowdyExistence_of_core`, `gowdyExistenceWith_of_core`, `flow_decouples_form`, `decK_le`, `decoupling_lower`,
+  `no_uniform_time`, `ground_moves`, `lowest_not_followed`, `evolution_determined`, `frozen_reference_fails`. The
+  statement of Root II is repaired beside the original (`EvolutionClause`, `Renormalised'`), after the check found that
+  `U = 1` satisfied the old clauses.
+* **The symmetric square** (`SymSqEntire`). `symSqEntire_iff_rankinDivisible`, `rsR_eq_zero_of_symSqEntire`,
+  `symSqEntire_iff_series`.
+* **One band** (`WaveDoors/Band`). `Band λ q := λ² ≤ 4q` with `band_iff_abs`, `band_iff_angle`,
+  `band_iff_no_two_horizons`, `band_iff_no_bulk_time`, `band_iff_line`: every shape of Ramanujan's bound in the tree
+  proved once for one real `λ` and one `q`. This is the dictionary's third row as a single Lean object.

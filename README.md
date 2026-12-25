@@ -354,6 +354,46 @@ this project proves is that they, gravity and gauge theory are statements about 
   local Riemann hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is the one
   residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`), true for every prime below 5970239999
   (`lehmer_lt_5970239999`).
+- **A gauge theory in four dimensions whose plaquette weight is a Hecke step, with a mass gap.** Take SU(2) on the
+  four-dimensional lattice and, in place of Wilson's weight, let each plaquette take `k` steps of the Hurwitz
+  quaternions of norm `p`. The Wilson loop of spin `n/2` around `A` plaquettes is the `A`-th power of a Hecke
+  eigenvalue sum, the loops of half-integer spin vanish, and every loop obeys an area law at every odd prime
+  (`hurwitz_loop_odd`, `hurwitz_loop_gap`). The partition function of a torus is
+  `1 + Σ_n (Σ_i a_i(p)/((p + 1)√pⁿ(n + 1)))^k`, the Hecke eigenvalues of level 2 with no hypothesis
+  (`hurwitz_torus`). For every odd prime there is a number of steps from which the four-dimensional theory has a mass
+  gap uniform in the volume, with no hypothesis, and under Ramanujan's bound ten steps serve every prime from 20000 on
+  (`hurwitz_fourD_gap`, `hurwitz_fourD_gap_ramanujan`). The gap comes from the influence of one plaquette on its
+  fourteen neighbours: a weight whose influence is below `1/14` has a uniform gap (`uniformGapW_of_infl`,
+  `uniformGapW_of_coef`). This is the strong-coupling end, as the files say; Wilson's weight at weak coupling is the
+  open case.
+- **What the one-box inequality is.** For every SU(N) and every coupling the free energy for each site exists
+  (`tendsto_freeEnergy`), and the one-box inequality holds exactly when the finite-size correction to it is below
+  `1/1280` on one torus, exactly when that correction tends to zero; it is then exponentially small, and the couplings
+  where it holds are an open set (`smallBox_iff_torusExcess`, `torusExcess_dichotomy`, `isOpen_smallBox`). It is the
+  statement that one box has a hole of small spin, `(a/M)² < 1/40` (`smallBox_iff_slow_hole`). On a box of fixed size it
+  fails for SU(2) at weak coupling, because a Polyakov loop keeps a fixed share of the weight in the sectors with
+  electric flux, so the box must grow with the coupling (`loop_moment_ge`, `fixed_box_fails`,
+  `smallBox_side_unbounded`). The gap itself is the absence of a negative plane for one quadratic form, the same form
+  as on the Brandt walk, and the positivity of a hole's horizon function on the step
+  (`uniformGap_iff_no_negPlane`, `hasRatio_iff_foldHorizon`). Nine separate inputs of the Yang–Mills gap programme are
+  one statement about the Wilson theory with no lattice classes in it (`class_inputs_tfae`), and the open part of the
+  chain is one statement that gives OpenAI's existence with a gap (`jointExistenceWithGap_of_chainOpen`).
+- **Mass is the turning of the charged part round the Higgs value.** For SU(2) with a Higgs value at the angle `a` of
+  the torus, the part of the field along the Higgs direction, the light, is unchanged, and the part across it, the
+  `W`, turns by `2a` and has squared mass `4 sin² a` (`ad_cartan`, `massSq_eq`). The `W` is massless exactly at the
+  centre `±1`, and the Higgs value has a vortex partner exactly where the mass is greatest (`massless_iff_central`,
+  `vortex_iff_heaviest`).
+- **No mass escapes to the cusp.** Soundararajan's theorem is proved for the Hecke waves of the table: the mass of a
+  wave above height `Y` is at most `2³² Y^{−1/4}` of its mass, from a bound on the partial sums of `|b(n)|²` for any
+  sequence with Hecke's recursion (`mass_ratio`, `cusp_le`, `noEscape`). With it the classical limit of the waves
+  follows from Lindenstrauss's theorem as published, and from nothing else (`limitsAreArea_of_vague`,
+  `que_of_limitsAreArea`).
+- **The limit of the lattices of the whole metric exists.** For the quantised Gowdy metric, the evolution of the
+  lattice with a time-dependent coupling is unique and commutes with the translations of the circle (`flow_unique`,
+  `flow_translation`). Under one uniform bound, along every sequence of lattices a subsequence of all the correlations
+  converges to a field on one Hilbert space with a continuous group of all rotations of the circle (`exists_isLimit`).
+  At every number of points the lowest state is not followed by the evolution (`lowest_not_followed`), and the time
+  after which the points decouple cannot be uniform in their number for states (`no_uniform_time`).
 - **The states of the tower are classified: one, two and twenty-four.** Every even unimodular lattice of rank 8 is
   `E8`; of rank 16 it is `E8 ⊕ E8` or `D16⁺`; of rank 24 it is exactly one of 24 lattices, over `ℚ` and over `ℝ`
   (`mordellRank8`, `wittRank16`, `RH.NiemeierClasses.niemeier`, `niemeierR`). The proofs have a theta half and a root
@@ -743,8 +783,8 @@ what each proves and what each leaves open.
   the rank of an elliptic curve, and the central order of a Hecke wave that satisfies Ramanujan's bound, are the same residue
   of the densities at the primes (`RH.DensityFunctional.rank_residue`, `wave_rank_residue`).
 - **Quantum gravity at one point of space.** The chain from Einstein's equations to the Hecke waves is a theorem of 45
-  clauses (`RH.GravityLaw.Root.RootI`). Left: Ramanujan's bound and the zeros for the waves, the symmetric square, and the
-  classical limit wave by wave.
+  clauses (`RH.GravityLaw.Root.RootI`). Left: Ramanujan's bound and the zeros for the waves, the symmetric square, and,
+  for the classical limit, Lindenstrauss's theorem (the escape of mass is now a theorem, `noEscape`).
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap at strong coupling, uniform in the volume
   (`RH.TransferOperator.uniformGap_small`), and at every coupling in two dimensions. Open: the gap at weak coupling, where
   OpenAI's theory lives.
@@ -818,10 +858,15 @@ Each is a named Lean statement, not yet a theorem.
 - The same gap from the gauge theory's side: that the cost of a centre vortex falls with the area of its cross-section
   (`VortexArea`), which gives the area law for Wilson loops, and with the no-flux half (`NoFluxDecay`) the gap.
 - For the Hecke waves: Ramanujan's bound, the zeros on the line, the symmetric square (`RamanujanPetersson`,
-  `WaveZerosOnLine`, `SymSqEntire` in `RH.GravityLaw.Root.OpenInputs`), and the classical limit wave by wave.
+  `WaveZerosOnLine`, `SymSqEntire` in `RH.GravityLaw.Root.OpenInputs`). `SymSqEntire` is exactly the vanishing of the
+  Rankin–Selberg integral at the zeros of `ξ` (`symSqEntire_iff_rankinDivisible`).
+- The classical limit wave by wave: Lindenstrauss's theorem, as the one statement `VagueLimitsAreArea`. Soundararajan's
+  half is proved (`noEscape`).
 - The Sato–Tate law for one wave over all primes: the moments `k ≥ 3` (`SatoTateMoments`; the cases `k = 0, 2` are proved).
 - That the rank-`8·4ⁿ` tower above is the Barnes–Wall tower, and a definition of the amplituhedron in Lean.
-- Quantum gravity for the whole metric (`RH.GravityLaw.Root.RootII`).
+- Quantum gravity for the whole metric (`RH.GravityLaw.Root.RootII`): the limit exists along subsequences
+  (`exists_isLimit`); what remains is the uniform bound `UniformTimes`, the properties of the lattices that give the
+  causal clauses, and the decoupling uniform in the number of points for the fields (`UniformDecoupling`).
 - The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate definition;
   two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture). Its rank-`8k` table `photonGenus` is proved not to be
   the genus of any lattices (`photonGenus_not_genus`: its theta row is zero), so above rank 24 the table of the actual
