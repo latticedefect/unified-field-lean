@@ -177,8 +177,9 @@ All in Lean, standard axioms.
     odd `p` (`exists_d16_neighbour`), so the walk `rank16 genusNbr` has a positive gap and unique vacuum at every odd prime
     with no hypothesis (`massGap_lattices`). At `p = 2` too, from the lattices (`RH.D16Rung.TwoNeighbours`): each has `32895`
     singular lines in `L/2L`, and `D16⁺` is a 2-neighbour of `E8 ⊕ E8`; so the walk of the lattices' own counts has a positive
-    gap and unique vacuum at every prime (`massGap_lattices_every_prime`). Open: the exact table at 2, reciprocity, class `1` =
-    `D16⁺` (Witt, cited), and `CountCL` for the gap's value.
+    gap and unique vacuum at every prime (`massGap_lattices_every_prime`). The first row at 2 is exact from the lattice:
+    `14670` lines give `E8 ⊕ E8`, `18225` give `D16⁺` (`RH.D16Rung.count2_certH`), so `τ(2) = −24` from a count of lattices
+    (`tau_two_of_lattice`). Open: the second row at 2, reciprocity, class `1` = `D16⁺` (Witt, cited), and `CountCL` at odd `p`.
 - Other open nodes: `Ogg`, `OggCurves`, `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
   `ClassSetHeckeLaws`. Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
@@ -461,3 +462,7 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   `L/2L = 𝔽₂¹⁶` with a hyperbolic form, `32895` singular lines for each lattice (`card_lines2`); the 2-neighbour of `E8 ⊕ E8` along
   `2g`, `g` a `d₁₆⁺` word outside Hamming ⊕ Hamming, is `D16⁺` (`nbr2_v2`). With the odd primes: the gap at every prime
   (`massGap_lattices_every_prime`).
+- PROVED (`RH.D16Rung.TwoTable`, 68 theorems): the first row of the 2-neighbour table from `E8 ⊕ E8` itself, `(14670, 18225)`,
+  equal to the measured `nbr16Two 0`. Root reflections keep a line's class (`class2_Tr`); a norm-4 vector in the class makes the
+  2-neighbour the reflected lattice (`nbr2_eq_refl4`); the `135²` lines with both halves singular are one orbit, that of the
+  `D16⁺` line (`not_class2_of_S8`). `CountCL` at 2 and `τ(2) = −24` from the count (`countCL_two_lattice`, `tau_two_of_lattice`).
