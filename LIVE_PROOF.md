@@ -175,8 +175,10 @@ All in Lean, standard axioms.
   - The counts are defined from the lattices (`RH.D16Rung.genusNbr`: lines of `L_i/pL_i` by whether their neighbour is
     isometric to `E8 ⊕ E8`), with row sums `d16Neighbours p` (`ward_rows_genusNbr`). `E8 ⊕ E8` has a `D16⁺`-neighbour at every
     odd `p` (`exists_d16_neighbour`), so the walk `rank16 genusNbr` has a positive gap and unique vacuum at every odd prime
-    with no hypothesis (`massGap_lattices`). Open: reciprocity for these counts, class `1` = `D16⁺` (Witt, cited), and
-    `CountCL` for the gap's value.
+    with no hypothesis (`massGap_lattices`). At `p = 2` too, from the lattices (`RH.D16Rung.TwoNeighbours`): each has `32895`
+    singular lines in `L/2L`, and `D16⁺` is a 2-neighbour of `E8 ⊕ E8`; so the walk of the lattices' own counts has a positive
+    gap and unique vacuum at every prime (`massGap_lattices_every_prime`). Open: the exact table at 2, reciprocity, class `1` =
+    `D16⁺` (Witt, cited), and `CountCL` for the gap's value.
 - Other open nodes: `Ogg`, `OggCurves`, `XiIsLeeYangLimit`, Connes–Consani N1 and N2, `jacobi_throat`, `KappaOne`,
   `ClassSetHeckeLaws`. Deuring's CM window `CMWindow.LevelOf.cm_window` is an input field (exact in Sage). `L(η)` zero-free right
   of ½ from ERH through `ζ_H = ζ_K · L(η)²` is not stated.
@@ -455,3 +457,7 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   `𝔽_p` is split (`card_sumSqN_eq_hyp`), so Construction A of any binary code of length `n`, `4 ∣ n`, has `photonCount n p`
   isotropic lines mod every odd `p` (`kneserCount`): the `kneser` field of `Shtuka k` at rung `8k` (`kneserCount_rung`), for
   `E8^k`, the Golay lattice and both rank-32 lattices.
+- PROVED (`RH.D16Rung.TwoNeighbours`, 65 theorems): the rank-16 neighbours at `p = 2` from the lattices. Certified bases make
+  `L/2L = 𝔽₂¹⁶` with a hyperbolic form, `32895` singular lines for each lattice (`card_lines2`); the 2-neighbour of `E8 ⊕ E8` along
+  `2g`, `g` a `d₁₆⁺` word outside Hamming ⊕ Hamming, is `D16⁺` (`nbr2_v2`). With the odd primes: the gap at every prime
+  (`massGap_lattices_every_prime`).
