@@ -1536,8 +1536,13 @@ of the light's energies with the hole's two rotors (`carter_is_rotors`), zero ex
 velocity, for light and for bodies (`carter_eq_size`), so it is conserved by the equation alone (`carter_const_of_twistor`), a second proof beside `hasDerivAt_carter`. `walker_penrose`: along light the
 complex number `Z(e, γ̇)` is constant. The mass is not in `Z`, and in Cartesian components `Z` is the coefficients of `kerrFun`'s quadric (`twistor2_flat`, `quadric_place`).
 
-**Not joined.** Dirac's equation in the curved metric, which `Z` should separate (Chandrasekhar); the flat field of spin two against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is
-not in the tree (Tom: "self-dual holes wait").
+**Dirac's equation in the curved metric** (Tom: "Set up Dirac's equation in curved Kerr and separate it using Z"; `DiracCurved`, `DiracTable` with `A`, `B`, `C`, `DiracGamma`, `DiracKerr`,
+`DiracSeparation`). Dirac's operator of any metric from the tree's `christoffel` (`dirac`; `gamma_parallel` fixes its sign and factor). The two things a separation needs are both in `Z`: the frame is its
+eigenvectors (`twistor_eigen`), the scale its eigenvalue `ρ`. On `kerrBL M a`, with rest mass `μ`, the equation holds on the scaled products exactly when one constant splits it (`dirac_separation`), as
+`KerrWave.separation` does for the scalar wave, on the same `mode`. The reason: `μ ρ = μ r − i μ a cos θ` is a function of `r` plus one of `θ`.
+
+**Not joined.** The constant `ℓ` as the eigenvalue of an operator made from `yano` (Carter and McLenaghan), and through it `KerrGeodesic.carter`; the radial pair against `Greybody` and `ModeStability`; the flat
+field of spin two against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree (Tom: "self-dual holes wait").
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 
 **Added the same night (Tom: "the grasmanians are glued together", "Prove them"),** `GrassmannCluster/Seam.lean`: the

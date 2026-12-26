@@ -1209,8 +1209,10 @@ same object:
   law from the complex place `ia`, and the Weyl curvature of the curved hole (`hole_photon`, `hole_graviton_is_weyl`). In the
   curved metric, for every mass and spin, the two-index twistor made of the same `Φ` solves Walker and Penrose's equation, and
   Carter's constant is its size on the velocity of any body, conserved by that equation alone; the mass is not in the twistor
-  (`twistor2_eq`, `carter_eq_size`, `carter_const_of_twistor`, `walker_penrose`, `twistor2_flat`). Dirac's own equation in the
-  curved metric is not here. *Tilings.*
+  (`twistor2_eq`, `carter_eq_size`, `carter_const_of_twistor`, `walker_penrose`, `twistor2_flat`). Dirac's equation in the
+  curved metric, with rest mass, separates by the same twistor: its eigenvectors are the frame and its eigenvalue
+  `r − i a cos θ` the scale, and the equation holds exactly when one constant splits it into two equations in `r` and two in
+  `θ` (`twistor_eigen`, `spinOmega_kerr`, `dirac_separation`). *Tilings.*
   The tiles inflate by `φ² = 4 cos²(π/5)`, the fifth rung of the ladder (`inflation_is_ladder`); his spin networks at
   the loop value `φ` keep four spins (`loop_golden`); and a number of `ℚ(√5)` with square `p φ²` forces `p = 5`
   (`golden_prime`). *Focusing.* With Raychaudhuri's equation as a hypothesis, light that starts to converge cannot be

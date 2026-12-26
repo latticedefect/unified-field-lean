@@ -13605,6 +13605,14 @@ import Vendor.Whole.Dec26.DiracTwistor.CurvedTwistor
 import Vendor.Whole.Dec26.DiracTwistor.CurvedAlgebra
 import Vendor.Whole.Dec26.DiracTwistor.YanoConstant
 import Vendor.Whole.Dec26.DiracTwistor.WalkerPenrose
+import Vendor.Whole.Dec26.DiracTwistor.DiracCurved
+import Vendor.Whole.Dec26.DiracTwistor.DiracTable
+import Vendor.Whole.Dec26.DiracTwistor.DiracTableA
+import Vendor.Whole.Dec26.DiracTwistor.DiracTableB
+import Vendor.Whole.Dec26.DiracTwistor.DiracTableC
+import Vendor.Whole.Dec26.DiracTwistor.DiracGamma
+import Vendor.Whole.Dec26.DiracTwistor.DiracKerr
+import Vendor.Whole.Dec26.DiracTwistor.DiracSeparation
 import Vendor.Whole.Dec26.TwinNode.TwinNode
 import Vendor.Whole.Dec26.TwinNode.Pascal
 import Vendor.Whole.Dec26.TwinNode.TrappedLight

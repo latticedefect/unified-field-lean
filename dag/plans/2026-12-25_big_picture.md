@@ -3600,7 +3600,11 @@ the light, and so the product of the light's energies with the hole's two rotors
 
 In the curved metric it is the same twistor. The two-index form of `Φ` has no mass in it and solves the twistor equation of the hole of every mass (`twistor2_eq`); the right side of that equation is the symmetry
 of time, and the size of the form on a velocity is Carter's constant, for light and for bodies (`carter_eq_size`, `carter_const_of_twistor`). So the energy and the hidden constant of a spinning hole have one
-source, and it is the one the flat twistor already had. Open: Dirac's equation in the curved metric.
+source, and it is the one the flat twistor already had.
+
+Dirac's equation in the curved metric separates by the same object (`dirac_separation`). The eigenvectors of `Z` are the frame, its eigenvalue `ρ = r − i a cos θ` is the scale, and the rest mass separates because
+`μ ρ` is a function of `r` plus one of `θ`. The mass of the hole is in the radial equations only: the angular ones do not know it, as `Z` does not. So light, a body and an electron around a spinning hole have
+their hidden constant from one form. Open: the constant of the electron as the eigenvalue of an operator, and its tie to Carter's.
 
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
 exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing"). Glued on a sheet by the chance `|⟨ψ, ψ'⟩|²`, which does not

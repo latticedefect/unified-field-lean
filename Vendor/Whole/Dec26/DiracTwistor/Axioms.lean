@@ -6,6 +6,7 @@ import Vendor.Whole.Dec26.DiracTwistor.SpinorSheet
 import Vendor.Whole.Dec26.DiracTwistor.HoleFields
 import Vendor.Whole.Dec26.DiracTwistor.CarterTwistor
 import Vendor.Whole.Dec26.DiracTwistor.WalkerPenrose
+import Vendor.Whole.Dec26.DiracTwistor.DiracSeparation
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -67,3 +68,14 @@ import Vendor.Whole.Dec26.DiracTwistor.WalkerPenrose
 #print axioms RH.DiracTwistor.carter_const_of_twistor
 #print axioms RH.DiracTwistor.walker_penrose
 #print axioms RH.DiracTwistor.twistor2_flat
+#print axioms RH.DiracTwistor.gamma_parallel
+#print axioms RH.DiracTwistor.spinOmega_koszul
+#print axioms RH.DiracTwistor.gam4_clifford
+#print axioms RH.DiracTwistor.kerrFrame_ip
+#print axioms RH.DiracTwistor.twistor_eigen
+#print axioms RH.DiracTwistor.spinOmega_kerr
+#print axioms RH.DiracTwistor.kerr_gamma_parallel
+#print axioms RH.DiracTwistor.dirac_kerr
+#print axioms RH.DiracTwistor.dirac_kerrSpinor
+#print axioms RH.DiracTwistor.dirac_eq_iff
+#print axioms RH.DiracTwistor.dirac_separation
