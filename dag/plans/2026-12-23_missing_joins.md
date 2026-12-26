@@ -1581,6 +1581,11 @@ for a scalar wave (`RH.KerrSuperradiance`) and had nothing on bound electrons.
 horizon no state stays (`horizon_none`). Around a charge alone there is one for every `0 < α < ℓ` (`electron_bound`), with `ℓ² = α² + γ²`, `ω/μ = γ/ℓ`, so `α = ℓ√(1 − ω²/μ²)` and the time of the bound Painlevé equation is `aμ·α/ℓ` (`alpha_is_time`).
 This joins `hole_photon`, `allValue_iff` and `bound_painleve`. It does not join `RH.DressedLight`: that equation is about the value of `α`, and Dirac's equation takes every value. The next join is a charge with spin and no horizon.
 
+**The jitterbug on `Gr(3, 6)`** (Tom: "jittberbugging is the resosnece of the lattice", "just stick with the penrose grassmianan amplitudedrone work"; `Vendor/Whole/Dec26/JitterbugPhase/`). Joins `RH.Jitterbug` to the amplituhedron's
+Grassmannian: the cell's six axes are a point of `Gr(3, 6)`, and the jitterbug is that point times a phase (`turn_phase`), all shear (`all_shear`), at one frequency (`one_frequency`). The six-gluon denominator on it is `(1 − t⁶)³`
+(`poles_eq`): the cuboctahedron is the pole (`resonance`). It is never in the positive part (`never_positive`), so the cell is not a point of the tree amplituhedron. The crossover `t ↦ −1/t` of `RH.HalfTurns` is here the perpendicular space
+(`perp_iff`). For `α`: on `RH.PositiveGeometry.Tri` gluing leaves one number free, the weight of a triangle (`one_free_number`), as Dirac's equation does (`electron_bound`). Not joined: a condition that fixes that weight.
+
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.

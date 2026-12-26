@@ -13659,6 +13659,9 @@ import Vendor.Whole.Dec26.DiracTwistor.BoundPainleve
 import Vendor.Whole.Dec26.DiracTwistor.BoundZero
 import Vendor.Whole.Dec26.DiracTwistor.ChargedElectron
 import Vendor.Whole.Dec26.DiracTwistor.HorizonBound
+import Vendor.Whole.Dec26.JitterbugPhase.JitterbugPhase
+import Vendor.Whole.Dec26.JitterbugPhase.Resonance
+import Vendor.Whole.Dec26.JitterbugPhase.OneCoupling
 import Vendor.Whole.Dec26.TwinNode.TwinNode
 import Vendor.Whole.Dec26.TwinNode.Pascal
 import Vendor.Whole.Dec26.TwinNode.TrappedLight

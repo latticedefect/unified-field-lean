@@ -1,0 +1,28 @@
+import Vendor.Whole.Dec26.JitterbugPhase.Resonance
+import Vendor.Whole.Dec26.JitterbugPhase.OneCoupling
+
+/-! The axioms of `RH.JitterbugPhase`. -/
+#print axioms RH.JitterbugPhase.mem_P_iff
+#print axioms RH.JitterbugPhase.cell_cell
+#print axioms RH.JitterbugPhase.perp_iff
+#print axioms RH.JitterbugPhase.golden_perp
+#print axioms RH.JitterbugPhase.turn_turn
+#print axioms RH.JitterbugPhase.J_sq
+#print axioms RH.JitterbugPhase.turn_phase
+#print axioms RH.JitterbugPhase.phase_unit
+#print axioms RH.JitterbugPhase.all_shear
+#print axioms RH.JitterbugPhase.one_frequency
+#print axioms RH.JitterbugPhase.quarter_and_half
+#print axioms RH.JitterbugPhase.five_stages
+#print axioms RH.JitterbugPhase.golden_window
+#print axioms RH.JitterbugPhase.four_sizes
+#print axioms RH.JitterbugPhase.poles_eq
+#print axioms RH.JitterbugPhase.resonance
+#print axioms RH.JitterbugPhase.poles_mirror
+#print axioms RH.JitterbugPhase.poles_golden
+#print axioms RH.JitterbugPhase.golden_sizes
+#print axioms RH.JitterbugPhase.never_positive
+#print axioms RH.JitterbugPhase.one_free_number
+#print axioms RH.JitterbugPhase.every_coupling
+#print axioms RH.JitterbugPhase.form_with_coupling
+#print axioms RH.JitterbugPhase.golden_never
