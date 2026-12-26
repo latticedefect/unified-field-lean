@@ -459,6 +459,14 @@ not proved).
   Penrose's crossover is `(1/√p)` times Fricke's matrix (`longBench_mul_cross`, `fricke_limit`), so the FLT tree's uniformiser is
   `√p` times the long-wave step times the crossover (`uniformiser_is_longwave_cross`; unconditional at `167`). Not claimed: a Hecke
   operator of the interacting lattice, or that the generation step is this product; the unramified primes.
+- **Where the uniformiser goes: the sign of each functional equation** (2026-12-26, `Vendor/Whole/Dec26/EichlerW2/RootNumber.lean`,
+  `RH.EichlerW2`, standard axioms; Tom: "chase it to where it goes"). On the Brandt module the uniformiser `1 + i` acts on each
+  eigenvector by its eigenvalue at 2 (`ρ_piH_fvec`), so `W₂` acts on each eigenform of Eichler's link by `w 2^{n/2}`
+  (`eichler_link_fricke`), and `Λ₂(s) = 2^{s/2} Λ(g, s)` satisfies `Λ₂(k − s) = i^k w Λ₂(s)` (`functional_equation_sign`, from
+  Mathlib's FE pair and `W₂ = S · diag(2, 1)`). The root number is the uniformiser's sign; `ε = −1` forces `L(g, k/2) = 0`
+  (`central_zero`), and it happens at weight 14 (`weight_fourteen_central_zero`; the kernel gives `heckeTr 12 2 = 0`). The touch
+  `½ log 2` is the factor `2^{s/2}`, and the reflection is Li's `w ↦ 1/w`. Not claimed: zeros on `Re s = k/2`; primes other
+  than the ramified one.
 
 **The rotating hole inside this statement** (2026-12-24 evening and 2026-12-25; each module has its `Axioms/` file).
 - The interior of the hole is a Gowdy space-time. `KerrInterior`, `KerrMirror`: the two wedges where the area of the symmetry torus

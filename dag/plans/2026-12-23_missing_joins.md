@@ -1932,7 +1932,7 @@ What it teaches: `W₂` on the theta series of the definite algebra is the unifo
 operator at `2` on the same series is the uniformiser acting on the shells (`B_two_mul`). The classical relation
 `a_p = −w_p p^{k/2−1}` is the statement that these are one element: in the normalisation `det^{k/2}`, `Θ ‖ W₂ = −2^{−n/2} U₂ Θ`.
 With `RH.HalfTurns.uniformiser_is_fricke_jB` it is the same reading as at the odd ramified primes: the Fricke involution is the
-uniformiser. Not here: the statement for each eigenform `g_i` of the link separately, which needs Part C's construction.
+uniformiser. Not here: the statement for each eigenform `g_i` of the link separately, which needs Part C's construction (done in §43).
 
 ## 42. The missing link at the ramified prime: Fricke's matrix is the long-wave step over one touch, then the crossover, 2026-12-26
 
@@ -1968,3 +1968,37 @@ Bourgain and Lindenstrauss, `T_p` where `λ_p` is large and `T_{p²}` otherwise 
 (`blAmp_lower`), so `|h(s_j)|² (Σ_{p∈P} p/4)² |ψ_j(z)|² ≤ ‖A‖²` (`amplified_BL`). Not joined: a profile `k_T` spectrally localised at `Im s_j ≈ T` with the
 local Weyl size of `‖v_a‖`, and the count of Hecke returns near a point (integer matrices of determinant `p^a q^b` near its stabiliser), which together
 give the ball bound; the lift, the entropy and the classification.
+
+## 43. Where the uniformiser goes: the functional equation of each eigenform of Eichler's link, with its sign, 2026-12-26
+
+Tom: "yeah chase it to where it goes but I think you're lost". Lean: `Vendor/Whole/Dec26/EichlerW2/RootNumber.lean`
+(`RH.EichlerW2`, 16 theorems, standard axioms, built under memguard). Joined by name: §41's `B_two_mul`, `slash_W₂_apply`,
+`eichler_matrixCoeff_W₂`; Part C's `eigenval`, `fvec`, `B_mulVec_fvec`, `fvec_ne_zero`; `RH.EichlerNew.eichler_link_idx`,
+`eq_sign_of_sq`, `even_of_inv`, `eigenval_two_sq_of_inv`; `RH.EichlerLink.heckeTr_eq_box`; `RH.EichlerHurwitz.invDim_checks`;
+Mathlib's `ModularForm.weakFEPair`, `ModularForm.Λ`, `ModularForm.L`, `CuspForm.isStrongFEPair` (Loeffler),
+`WeakFEPair.functional_equation`, `mellin_comp_mul_left`.
+
+- *The uniformiser is the Atkin–Lehner operator of the Brandt module.* `ρ_piH_fvec`: `ρ_n(1 + i) v_a = λ_a(2) v_a` on every
+  unit-invariant joint eigenvector, from `B n 2 = ρ_n(1 + i) B n 1`; so `λ_a(2m) = λ_a(2) λ_a(m)` (`eigenval_two_mul`).
+- *N1 for each eigenform.* `slash_W₂_eigenform`: `g_a ∣ W₂ = −λ_a(2) g_a`. With `a(2) = −w 2^{n/2}`:
+  `g_i ∣ W₂ = w_i 2^{n/2} g_i` (`eichler_link_fricke`). `eichler_link_atkinLehner` had proved `w² = 1` and named the slash
+  relation as not proved; it is proved here, and `w_i` is the eigenvalue of `π` on `v_i` divided by `−2^{n/2}`.
+- *The functional equation.* Mathlib pairs a modular form with its `S`-transform. `W₂ = S · diag(2, 1)` gives
+  `(g ∣ S)(2τ) = 2^{1−k}(g ∣ W₂)(τ)` (`slash_S_two_mul`), so the dual `Λ` is `−λ(2) 2^{1−k} 2^s Λ(g, s)` (`symm_Λ_eigenform`),
+  and `Λ₂(s) = 2^{s/2} Λ(g, s)` satisfies `Λ₂(k − s) = i^k w Λ₂(s)` (`functional_equation_sign`): root number `ε = i^k w`.
+  When `ε = −1`, `L(g, k/2) = 0` (`central_zero`). For the whole link at once: `eichler_link_root_number`.
+- *The case occurs.* At `n = 12` (`k = 14`) the link has two forms and `heckeTr 12 2 = 0` by the kernel, so their `a(2)` are
+  `−64` and `+64`; the one with `w = +1` has `ε = −1` and `L(g, 7) = 0` (`weight_fourteen_central_zero`; LMFDB `2.14.a.a`,
+  analytic rank 1). Against LMFDB, for the 27 newform orbits of level 2 and weight `≤ 40`, `i^k w = −1` exactly where the
+  analytic rank is odd.
+
+What it teaches: the chain that started at Penrose's `a ↦ 1/a` lands on the functional equation. The uniformiser `π` of the
+quaternions is `W₂` on the theta series (§41) and the long-wave step over one touch followed by the crossover on the lattice
+(§42); on each eigenform it is the reflection `s ↦ k − s` of its `L`-function, with the sign read off `π`'s eigenvalue. The
+touch `½ log 2` of the boost is the factor `2^{s/2}` that makes `Λ₂` symmetric. In the analytic normalisation
+`s = (k − 1)/2 + s'` the reflection is `s' ↦ 1 − s'`, which Li's variable turns into `w ↦ 1/w` (`RH.HalfTurns.wOf_one_sub`),
+the duality half-turn. Its fixed line, with complex conjugation, is `Re s = k/2`, the critical line; the sign decides whether a
+zero sits at its centre (proved: `ε = −1` forces one), and in general fixes the parity of the order there, which Bloch–Kato
+read as the parity of a Selmer rank (not in Lean). Not here: zeros of `Λ₂` on `Re s = k/2` (RH for `L(g_i, s)`, not in the
+tree); primes other than the ramified one (the unramified `T_p` are sums over `p + 1` covers, not involutions); levels other
+than 2 (2 is the one finite ramified prime of the Hurwitz order).

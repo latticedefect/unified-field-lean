@@ -84,6 +84,15 @@ at the ramified prime, through its global stand-in `j` (`cd_shift_jB`, `cd_shift
 ring map of the definite algebra into `M₂(ℂ)`; in the frame where the algebra acts by rotations its units are the three
 half-turns (`uniformiser_is_fricke_jB`, `units_are_half_turns`; unconditional at `3`, `5`, `7`, `167`).
 
+*Added 2026-12-26, later* (`RH.EichlerW2`, `RH.LongWaveFricke`, joins record §41–43): where the inversion goes. The
+uniformiser `1 + i` of the Hurwitz quaternions is Fricke's `W₂` on Eichler's theta series (`slash_W₂_thetaH`), the
+lattice's long-wave step over one touch followed by the crossover (`fricke_limit`), and on each eigenform of the link the
+functional equation of its `L`-function, `Λ₂(k − s) = i^k w Λ₂(s)`, with `w` the uniformiser's eigenvalue on the
+eigenvector over `−2^{n/2}` (`eichler_link_root_number`). So the touch `½ log N` is the normalising `N^{s/2}`, the duality
+half-turn is `s ↦ k − s`, and its sign decides a central zero (forced at weight 14, `weight_fourteen_central_zero`). The
+critical line is the fixed line of the uniformiser's involution; that the zeros lie on it is not proved for these
+`L`-functions.
+
 **The ladder that hangs from the inversion.** One bit, tensored: `ℤ, ℤ², D₄, E8` with `2, 4, 24, 240` minimal
 vectors, unimodular exactly at three holes (`CodeDescent.units_tower`, `latDet_eq_one_iff`). Glued: three `E8` by
 a twist give an even unimodular rootless lattice of rank 24, and the fivefold turn of `E8` is such a twist while
