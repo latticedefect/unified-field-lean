@@ -92,7 +92,7 @@ lattice.sage, special.sage}` (pipeline in `sections_lift.sage`'s docstring), out
   elementary divisors 1: **the generic group is a direct summand of #4239's 32-point lattice.** The 15 extra points of
   #4239 are the fiber's own, and for job C a rank-33 fiber needs 16 points beyond these 17.
 
-**Job B (2026-12-25): the sieve (Elkies, arXiv:0709.2908 III), running overnight.** Tools `scripts/rank33/sieve_{family.gp,
+**Job B (2026-12-25): the sieve (Elkies, arXiv:0709.2908 III), stopped.** Tools `scripts/rank33/sieve_{family.gp,
 box.c, rescore.gp, rootno.py, cascade.py, run.sh}`; output `candidates.tsv`, `candidates_sieve.tsv`, `calibration.tsv`,
 `sieve_run.log` here; the raw sieve survivors stay in the session scratchpad.
 - Tables: N_p(t) for every t ∈ 𝔽_p ∪ {∞} by the character sum on the reduced cubic, singular point counted, so a bad
@@ -124,3 +124,13 @@ box.c, rescore.gp, rootno.py, cascade.py, run.sh}`; output `candidates.tsv`, `ca
   5000) → root numbers for the top 50 and on until 10 with w = −1. Flags for job C in `candidates.tsv`: z at 10⁶ above
   both rank-32 fibers (above 9.13) with w = −1, and each box's top 10 with w = −1.
 - Boxes, one line each as they finish:
+  Stopped 2026-12-25 evening during Box A, before any box finished (Tom: "I was aksing if you could derive it not
+  search", "i'm not really intresting in the seiving vs. see if we can compute the curve or find it"). Not to be
+  resumed unless Tom asks. Its calibration stands (the cut at 211, the 10⁴-prime separation, #6534 on this fibration).
+
+**Job D (2026-12-25): derive, by quadratic base change.** Base change along a double cover s ↦ T branched at the roots
+of a quadratic f gives rank 17 + r_f over ℚ(s), r_f = rank of the quadratic twist E^f over ℚ(T) (χ = 3, two I₀*
+fibers, r_f ≤ 20). Rank 33 over ℚ(s) needs r_f ≥ 16, and then Silverman's specialization theorem gives infinitely many
+rank-33 curves over ℚ. Computed exactly: the hole code of L/2L (q(v) = ⟨v,v⟩/2 mod 2, coset minima), and the sections
+of the twists, x ∈ ℚ(T) with (Lx + B)² + 4x(x + D)(x + E) = c·f·h², grouped by f.
+

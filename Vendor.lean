@@ -13507,6 +13507,7 @@ import Vendor.Whole.Dec25.RootIILimit.HeatDrop
 import Vendor.Whole.Dec25.RootIILimit.TouchHeat
 import Vendor.Whole.Dec25.RootIILimit.KickMoves
 import Vendor.Whole.Dec25.RootIILimit.HeatBench
+import Vendor.Whole.Dec25.RootIILimit.MadeAmplitude
 import Vendor.Whole.Dec25.PictureJoins.PricePerTransfer
 import Vendor.Whole.Dec25.PictureJoins.Arrhenius
 import Vendor.Whole.Dec25.PictureJoins.LehmerTurn
@@ -13554,6 +13555,8 @@ import Vendor.Whole.Dec25.HoleComplexTime.ComplexTime
 import Vendor.Whole.Dec25.HoleComplexTime.TwoHorizons
 import Vendor.Whole.Dec25.HoleComplexTime.HeatAndSpin
 import Vendor.Whole.Dec25.HoleComplexTime.DoublingHole
+import Vendor.Whole.Dec25.HoleComplexTime.GaussMean
+import Vendor.Whole.Dec25.HoleComplexTime.PenroseMean
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
@@ -13908,6 +13911,10 @@ import Vendor.Whole.Dec25.YmGapSupplied.ClassModels
 import Vendor.Whole.Dec25.YmGapSupplied.ClassStep
 import Vendor.Whole.Dec25.YmGapSupplied.Sectors
 import Vendor.Whole.Dec25.YmGapSupplied.TwoWidth
+import Vendor.Whole.Dec25.ZetaDirac.HilbertPolya
+import Vendor.Whole.Dec25.ZetaDirac.OnRH
+import Vendor.Whole.Dec25.ZetaDirac.ScalarSpectrum
+import Vendor.Whole.Dec25.ZetaDirac.SimpleZeros
 import Vendor.Whole.Nov01.ArgumentPrinciple
 import Vendor.Whole.Nov01.BCGNS
 import Vendor.Whole.Nov01.BCPartition

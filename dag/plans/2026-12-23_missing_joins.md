@@ -1216,6 +1216,19 @@ with the ultracode", "what about the lehmer work", "yes write the lehmer module 
   Hecke's trivial bound allows a wave are one number, `(p − 1)²/(4p)`; `touch_cover` (`flow_degree` at `N = p`). Checker:
   the file's own content is the placement at one number; what the lattice is compared with is its number of flips, not
   `Heat.heat`, which is small for the long waves.
+- `MadeAmplitude` (by hand, not checked by a second reader; Tom: "keep going on the amplitude link to the made states").
+  The tree's wavefunction of a diagram, `Diagram.psi` (`PositiveGeometry/Wavefunction.lean`), tied to the lattice in three
+  places. One mode in imaginary time: `integral_site` (`∫_{η ≤ 0} e^{xη} = psi (site x)`), `response_equation` (the
+  response `(e^{aη} − e^{yη})/(y² − a²)` solves the mode's equation with the time turned by `i`, driven by the insertion,
+  and vanishes at the end), **`integral_two_site`** (the two-site wavefunction is one insertion read against the mode's
+  response to the other: an edge is a mode and its energy the frequency), `response_fill` (integrating out a leaf, the
+  tree's `leaf_formula`). A made state of the lattice, `madeAmp X = ∑_k P_k/(h_k + X)` on its levels:
+  `madeAmp_le`, **`psi_le_madeAmp`** (`psi (site (X + heat)) ≤ madeAmp X ≤ psi (site X)`, Jensen), `heat_ge_defect`
+  (`X² (psi (site X) − madeAmp X) ≤ heat`). Two injected energies: **`madeAmp_pair`**: over the total energy, the pair is
+  the sum over the levels of `2h_k` times the two-site wavefunction whose edge has the energy `h_k`, the heat of the level,
+  plus the factorised part. Thin: integrals of exponentials, Jensen, an identity of fractions; Part 2 holds for any
+  weights and heats. Not proved: that `madeAmp` is a time integral of the return amplitude (the tree has no heat semigroup
+  of the lattice); anything for a diagram with two or more edges; real time.
 - `KickMoves` (confirmed with caveats). `enN_two_signs` (the mean over the two signs is now an equality for every state),
   `enN_kick_eq`, `enN_kick_smul` (the energy of the kick `t·h` is `t²` times that of `h`), `kick_heat_eq`,
   `kick_heat_classical_eq` (at `t = 1/(ħZ)`, `ħZ·heat` is half a mean square gradient with no `ħZ` written in it; the

@@ -334,7 +334,11 @@ not proved).
   of `SL(2, ℝ)` of trace `2 Re α`, and `boost (trace) ≤ flips ≤ boost (vacuum's value)` (`bench_chain`); the centre of the
   band, trace `0`, is where Lehmer's statement sits: no prime step of `Δ` is a quarter turn, proved below
   `396156469247999` (`no_quarter_turn_lt`), and Deligne with Lehmer is `|τ(p)| = 2p^{11/2}/cosh u` for a real `u`
-  (`deligne_lehmer_iff_rapidity`). All of this is necessary conditions or statements at one number of
+  (`deligne_lehmer_iff_rapidity`). The amplitude work meets the made states in `RootIILimit/MadeAmplitude.lean` (by hand):
+  the tree's one-site and two-site wavefunctions are integrals over imaginary time of a mode's response to insertions
+  (`integral_two_site`), and the amplitude of a made state on its levels lies between the one-site wavefunction at the
+  injected energy and the one with its heat added (`psi_le_madeAmp`, `madeAmp_le`). All of this is necessary conditions
+  or statements at one number of
   points; the size of the table's heat stays between `log n` and `n²`. Record: section 30.
 - Open, in order: the fields of `CoreInputs'` for a renormalisation inside the window (`Z ħ n → 0`, no faster than
   `1/(n+1)²`), where none is yet proved or refuted except `tests`: `UniformSpeed` there; the commutators from the energy
