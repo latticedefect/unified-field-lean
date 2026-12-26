@@ -30,3 +30,11 @@ Tom: "doesn't have to be rank 33 just a record", "Torsion record, rank 7".
 The four best survivors of box Bm rescored to 10⁶ primes (S1c over 211 < p ≤ 10⁶; background 16.17 ± 0.91, #4239 23.62,
 #6534 24.49, #5160 (rank 24) 22.75, #4594 (25) 21.42, #4647 (21) 21.34): −1580818/620263 21.77, −2843563/530267 20.96,
 −1603327/352827 19.97, −1967471/303624 19.59. The best sits between the rank-21 and rank-24 curves, below both rank-32s.
+
+**Correction (same night):** `ellrank` takes 0.1 to 0.4 s per c+d fiber; the 15 minutes were `ellminimalmodel` factoring the
+200- to 300-digit discriminants. Ranks on 9 fibers: 3, 2, 2, 2, [0, 4], 3, 3, [2, 4], 3 (the top-scored 136/135, 199/184,
+67/143, 115/254, 147/230 first); the score did not track rank on this sample.
+
+**Stopped 2026-12-26** (Tom: "Stop the hunt"), on the view that a ℤ/8 rank-7 curve needs a gain of 5 over a rank-2 family
+that several groups have sought since 2006, and would not bring attention to the Lean work. Not to be resumed unless Tom
+asks. Everything above stands as tools: the predictor, the 26 conditions, the three rank-2 families, the sieve.
