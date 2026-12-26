@@ -3734,7 +3734,7 @@ below: the Milnor lattice and the seed's form side by side for the `b` on the sl
 ### 10.69 The 26th, VI: Gompf's nucleus, on second homology
 
 Tom: "prove Gompf's nucleus decomposition too and then show it to me". `Vendor/Whole/Dec26/GrassmannCluster/GompfNucleus.lean`, 17 theorems,
-standard axioms; gallery picture 20, "Gompf's nucleus".
+standard axioms; gallery picture 20, "The chain, drawn" (each rung's knot T(3, b + 1) on the 3-sphere with its Milnor fibres, and on the rungs the nucleus as its Kirby diagram, a 0-framed trefoil and a −n-framed meridian whose linking matrix is the nucleus form).
 
 **What Gompf's theorem says and what is proved.** The elliptic surface `E(n)` is the nucleus `N(n)`, a neighbourhood of a cusp fibre `F` and a
 section `S`, glued along the Brieskorn sphere `Σ(2, 3, 6n − 1)` to that sphere's Milnor fibre. Mathlib has no smooth 4-manifolds, so the gluing is
