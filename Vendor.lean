@@ -13699,6 +13699,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.Milnor
 import Vendor.Whole.Dec26.GrassmannCluster.GompfNucleus
 import Vendor.Whole.Dec26.GrassmannCluster.FibonacciOrder
 import Vendor.Whole.Dec26.GrassmannCluster.PeriodGroup
+import Vendor.Whole.Dec26.GrassmannCluster.X1152Point
 import Vendor.Whole.Dec26.QUE.HeckeTree
 import Vendor.Whole.Dec26.QUE.HeckeSpheres
 import Vendor.Whole.Dec26.QUE.TwistedPretrace

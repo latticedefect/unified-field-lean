@@ -360,3 +360,10 @@ surface `A` with `T(A) ≅ T(X₁₁₅₂)`, and then `NS(A) ≅ T'` (same genu
   of `X_ns⁺(24) → y² = x³ + 8`, the golden flip at one prime. The CM point `D = −11` of `y² = x³ + 8` (over `(2, −4)`,
   `j = −32768`) does not lift: 3 splits in `ℚ(√−11)`. So the six rational points of `y² = x³ + 8` that lift are the five CM
   discriminants inert at 2 and not split at 3 and X₁₁₅₂'s curve, and the period curve's twelve small points are their lifts.
+- **In Lean** (Tom: "Prove it in Lean"): `Vendor/Whole/Dec26/GrassmannCluster/X1152Point.lean`, 17 theorems, standard axioms.
+  `quartic_swap` (`w` preserves the quartic), `pts_on`, `pts_swap`; LMFDB's `j`-map as two 75-monomial lists (parsed from
+  the md5-checked strings and checked against them at random points): `jMap_X1152` (`j = jE` at `(−7:1:4)`, `(4:1:4)`),
+  `jMap_CM` (the ten CM values); `jS_cube`, `point_E`, `jS_E`, `jS_CM`, `points_CM` on `y² = x³ + 8`; `E_j` (Mathlib's
+  `WeierstrassCurve.j` of E is `jE`, through `RH.Thesis.FLT167.j_eq_of_Δ_mul`), `jE_sub_1728`, `cartan_disc_factor`;
+  `trace_197`, `trace_223` (kernel point counts of X₁₁₅₂'s Weierstrass model and of E: `t_p = (−32231467/p)(a_p(E)² − p)`).
+  Cited: that the quartic and `jMap` are `X_ns⁺(24)` (LMFDB), and the trace identity at the other 76 primes (Sage).

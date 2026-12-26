@@ -11,6 +11,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.Milnor
 import Vendor.Whole.Dec26.GrassmannCluster.GompfNucleus
 import Vendor.Whole.Dec26.GrassmannCluster.FibonacciOrder
 import Vendor.Whole.Dec26.GrassmannCluster.PeriodGroup
+import Vendor.Whole.Dec26.GrassmannCluster.X1152Point
 
 /-! The axioms of the GrassmannCluster theorems (`lake env lean Vendor/Whole/Dec26/GrassmannCluster/Axioms.lean`). -/
 
@@ -142,3 +143,20 @@ import Vendor.Whole.Dec26.GrassmannCluster.PeriodGroup
 #print axioms RH.GrassmannCluster.sigmaThree_disc
 #print axioms RH.GrassmannCluster.single_flips_not_sign
 #print axioms RH.GrassmannCluster.cartan_sl2_card
+#print axioms RH.GrassmannCluster.quartic_swap
+#print axioms RH.GrassmannCluster.pts_on
+#print axioms RH.GrassmannCluster.pts_swap
+#print axioms RH.GrassmannCluster.jMap_of_cross
+#print axioms RH.GrassmannCluster.jMap_X1152
+#print axioms RH.GrassmannCluster.jMap_CM
+#print axioms RH.GrassmannCluster.jS_cube
+#print axioms RH.GrassmannCluster.point_E
+#print axioms RH.GrassmannCluster.jS_E
+#print axioms RH.GrassmannCluster.jS_CM
+#print axioms RH.GrassmannCluster.points_CM
+#print axioms RH.GrassmannCluster.curveE_Δ
+#print axioms RH.GrassmannCluster.E_j
+#print axioms RH.GrassmannCluster.jE_sub_1728
+#print axioms RH.GrassmannCluster.cartan_disc_factor
+#print axioms RH.GrassmannCluster.trace_197
+#print axioms RH.GrassmannCluster.trace_223
