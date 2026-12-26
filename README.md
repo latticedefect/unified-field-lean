@@ -1237,6 +1237,19 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   and its faces, ordered by inclusion, are the nested polygons of the `(n + 2)`-gon, reversed (`cosmohedron_faces`). The proof is
   not the paper's: with this choice the correction term counts the pairs of vertices a subdivision separates (`sum_bfun`), and
   tight inequalities uncross by the algebra of sets.
+- **Arkani-Hamed's poles are Penrose's light cone.** On the twistors of two points of space-time the bracket `⟨i i+1 j j+1⟩`,
+  the amplituhedron's boundary bracket at `k = 0`, is the interval between the two points, times a factor from the light rays
+  chosen (`RH.PositiveGeometry.bracket_eq_interval`), so it vanishes exactly when one light ray joins them
+  (`bracket_eq_zero_iff`). The propagator left by the wavefunction of the universe is one over twice the same interval
+  (`amp_eq_interval`). For positive real data, signature `(2, 2)`, the interval is never zero (`positive_never_light`).
+- **Every tree diagram is a bench of Penrose's lenses.** Take a triangulation of a polygon, that is a tree diagram of
+  `Tr φ³`, and put at each vertex a thin lens of power 2 less the number of triangles there, at unit distances. Every ray
+  comes back upside down (`tri_bench`), and a ray that leaves the axis meets it again only after the whole turn
+  (`tri_focus`). These diagrams are exactly the whole-number points of the positive Grassmannian `Gr(2, n)` with boundary minors 1
+  (`exists_unique_tri`; Conway and Coxeter's friezes of 1973, read as optics). The powers add up to `6 − n`, the sign of
+  the angle excess of the triangle `(2, 3, n)` (`total_power_eq_excess`). With `n` equal lenses the power is
+  `2 − 2cos(π/n)` (`regular_bench`); at `n = 5` it is `1/φ²`, and Penrose's tiles inflate by that focal length
+  (`inflate_focal`).
 - **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
   (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
   Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`

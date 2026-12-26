@@ -13523,6 +13523,8 @@ import Vendor.Whole.Dec25.PositiveGeometry.PolyhedronFaces
 import Vendor.Whole.Dec25.PositiveGeometry.Matryoshka
 import Vendor.Whole.Dec25.PositiveGeometry.CosmohedronPoints
 import Vendor.Whole.Dec25.PositiveGeometry.Cosmohedron
+import Vendor.Whole.Dec25.PositiveGeometry.PenroseLenses
+import Vendor.Whole.Dec25.PositiveGeometry.PenroseLightCone
 import Vendor.Whole.Dec25.HalphenFlow.ClosedUniverse
 import Vendor.Whole.Dec25.HalphenFlow.UniverseLife
 import Vendor.Whole.Dec25.HalphenFlow.Halphen
