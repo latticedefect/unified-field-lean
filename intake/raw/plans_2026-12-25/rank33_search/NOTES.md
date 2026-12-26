@@ -295,3 +295,8 @@ surface `A` with `T(A) ≅ T(X₁₁₅₂)`, and then `NS(A) ≅ T'` (same genu
   `M = [[0,−24,0],[−24,2,23],[0,23,−2]]`, and `P = [[−8,5,−6],[5,−3,11],[−8,5,−7]]` (det 1) has `Pᵀ M P = T'`.
 - Inside `T'`: `e₁, e₂` span the golden norm form `[[2,1],[1,−2]] = 2(a² + ab − b²)`, its complement is `⟨(2,1,−5)⟩` of norm
   `−5760 = −10·24²`, and `T' ⊃ [[2,1],[1,−2]] ⊕ ⟨−5760⟩` with index 5.
+- **In Lean** (Tom: "Prove it in Lean"): `Vendor/Whole/Dec26/GrassmannCluster/FibonacciOrder.lean`. In the integer coordinates
+  `dualVec α γ n = [[α/24, n − (α+γ)/24], [γ/24, −α/24]]` of the trace-zero dual (`mem_dual_iff`) the form is
+  `576·det = −det(α − γF) − 24nγ` (`det_dualVec`), Gram `[[−2,1,0],[1,2,−24],[0,−24,0]]`, congruent to `T'` by
+  `[[3,5,7],[−5,−8,6],[0,0,1]]` (`fib_iso`); `fib_complement` (in the rung), `fibUnit_acts` (determinant-one units act by
+  isometries); 17 theorems, standard axioms.

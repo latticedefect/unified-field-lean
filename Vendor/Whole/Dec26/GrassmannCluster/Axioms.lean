@@ -9,6 +9,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.Leech
 import Vendor.Whole.Dec26.GrassmannCluster.X1152
 import Vendor.Whole.Dec26.GrassmannCluster.Milnor
 import Vendor.Whole.Dec26.GrassmannCluster.GompfNucleus
+import Vendor.Whole.Dec26.GrassmannCluster.FibonacciOrder
 
 /-! The axioms of the GrassmannCluster theorems (`lake env lean Vendor/Whole/Dec26/GrassmannCluster/Axioms.lean`). -/
 
@@ -105,3 +106,20 @@ import Vendor.Whole.Dec26.GrassmannCluster.GompfNucleus
 #print axioms RH.GrassmannCluster.cusp_monodromy
 #print axioms RH.GrassmannCluster.chain_relation
 #print axioms RH.GrassmannCluster.nucleus_milnor_monodromy
+#print axioms RH.GrassmannCluster.fib_sq
+#print axioms RH.GrassmannCluster.det_golden
+#print axioms RH.GrassmannCluster.inFibOrder_iff
+#print axioms RH.GrassmannCluster.InFibOrder.mul
+#print axioms RH.GrassmannCluster.InFibOrder.adjugate
+#print axioms RH.GrassmannCluster.golden_no_root_two
+#print axioms RH.GrassmannCluster.golden_no_root_three
+#print axioms RH.GrassmannCluster.gaussian_root_two
+#print axioms RH.GrassmannCluster.eisenstein_root_three
+#print axioms RH.GrassmannCluster.mem_dual_iff
+#print axioms RH.GrassmannCluster.dualVec_injective
+#print axioms RH.GrassmannCluster.det_dualVec
+#print axioms RH.GrassmannCluster.gfib_form
+#print axioms RH.GrassmannCluster.fib_T'
+#print axioms RH.GrassmannCluster.fib_iso
+#print axioms RH.GrassmannCluster.fib_complement
+#print axioms RH.GrassmannCluster.fibUnit_acts
