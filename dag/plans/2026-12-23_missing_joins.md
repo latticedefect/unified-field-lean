@@ -1339,7 +1339,7 @@ classical counterpart of the `log n` of `no_uniform_time` (a parallel, not a joi
 
 Tom: "look at the newest paper donwloaded", "we have a substainial lean", "see if it comes out and then chase hilbert polya", "Build the
 bridge", "keep chasing hilbert polya", "Prove the eigen-equation". The paper is R. S. Laugesen, *Riemann zeta zeros as 1-d Dirac
-eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 140 theorems, standard axioms, no
+eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 148 theorems, standard axioms, no
 second reader.
 
 **What it comes to.** Hilbert–Pólya asks for an inner product in which an operator with the zeros as spectrum is self-adjoint. For
@@ -1370,7 +1370,12 @@ its completion is not `L²`, his non-normality.
   (`Y ∈ L²(ℝ; ℂ²)` at every real zero), `memLp_vD_iff` (`v_λ ∈ L²` iff `Ξ(λ) = 0`). The log-concavity of `Φ` that makes the Jensen
   polynomials hyperbolic is the decay that makes the zeros the `L²` eigenvalues.
 
-**Not written.** The completion of the span over all zeros (Laugesen §3). The global parity `(−1)^{n+1}` at the
+- *The metric is not `L²`* (`MetricNotL2`): `integral_norm_hD_sq` (`∫ |u_γ|² = Ξ(0)` for every `γ`), `tendsto_deriv_xiLine_atTop`
+  (Riemann–Lebesgue for `sΦ(s)`), `hpMetric_not_bounded_below` and `hpUnit_unbounded` with Hardy's `hardy_xiLine_vendored`: no
+  `c > 0` has `c ‖Y_γ‖² ≤ B(Y_γ, Y_γ)`, so the completion over all zeros is a weighted `ℓ²` with decaying weights, not a subspace of
+  `L²`.
+
+**Not written.** The rate at which the weights decay (`e^{−π|γ|/4}` from `Γℝ`, the width `π/4` of Pólya's strip). The global parity `(−1)^{n+1}` at the
 `n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.
 
 ## 32. Ramanujan for the waves against the unitarity of Bianchi IX, 2026-12-26

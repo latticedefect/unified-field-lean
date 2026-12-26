@@ -954,7 +954,11 @@ same object:
   `−i(u′ + qu) = λu` and `u + i(v′ − qv) = λv` with `q = −F′/(2F)`, `F′` from Hardy's continuation of Pólya's kernel
   (`dirac_first`, `dirac_second`), and `D` is symmetric for that metric on every finite span (`dirac_span`,
   `hpForm_dirac_symm`): on any finite piece of the spectrum where the zeros are simple, Laugesen's operator is a
-  Hilbert–Pólya operator. Not in Lean is the passage to all zeros at once, whose completion is not `L²`.
+  Hilbert–Pólya operator. The passage to all zeros at once cannot stay in `L²`: every eigenfunction has
+  `∫ |u_γ|² = Ξ(0)` while its weight `|Ξ′(γ)| → 0` along Hardy's zeros (Riemann–Lebesgue for `sΦ(s)`), so no
+  `c > 0` has `c ‖Y_γ‖² ≤ B(Y_γ, Y_γ)` (`integral_norm_hD_sq`, `tendsto_deriv_xiLine_atTop`,
+  `hpMetric_not_bounded_below`): the Hilbert–Pólya space is a weighted `ℓ²` over the zeros with decaying weights,
+  Laugesen's non-normality in his own metric.
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,
