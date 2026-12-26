@@ -156,6 +156,13 @@ FILES = [D25 + f + '.lean' for f in [
     'WeakCoupling/LinkAdd',
     'PositiveGeometry/LensSturm',
     'PositiveGeometry/LensCM',
+    'AbcStacking/ColourHand',
+    'AbcStacking/TwelveCrystals',
+    'AbcStacking/ColourClock',
+    'AbcStacking/HolePrimon',
+    'PenroseFocusing/HorizonCollapse',
+    'WeakCoupling/WallTwist',
+    'WeakCoupling/TwoDefects',
 ]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 

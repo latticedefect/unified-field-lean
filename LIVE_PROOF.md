@@ -189,6 +189,9 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   Computed: straight coarse lines see 0.3 of the wall's variance at the spacing 2 and about 0.1 at 4, also at `β = 256`, so the coarse links should be averaged ones.
   The loop that opens is a Wilson loop, and the box's test for the gap (`boxDefect 2 β L₀ < 1/80`) can pass only when the loop of side `L₀` has opened (`WeakCoupling/TwoDefects.lean`,
   `loop_open_of_box`), so `β < 256·L₀⁸` (`box_side_ge`). Open: the other direction, from the part of the opening that does not commute.
+  The route for that part is the tree's rotor proof (`RH.RotorGap`, a gap at every coupling, no flow of the coupling): turns of two colours leave the third, the cost of `n` scales grows like `n` and
+  what they make like `n²`. Its first step holds on the gauge lattice (`WeakCoupling/TwoTurns.lean`, `two_turns_third`, `two_turn_floor`: at least `(∫ ½tr P)²/(49 + 1/β)` from one pair of links).
+  Open: the family over many scales, which needs a turn of averaged links whose cost stays of the size `β` at every scale; computed, single links do this only up to a size that grows with `β`.
   The glued plaquettes are a Myers–Perry hole (`WeakCoupling/GluedHole.lean`): with each plane read as the plaquette `U = (r + ia)/√(r² + a²)`, `κ r + ½ = ∑ (½tr Uᵢ)²`, the area is
   `∏ (½tr Uᵢ)⁻²`, and one more plaquette is one more plane, two more dimensions (`temperature_is_plaquettes`, `glue_plane`). The hole keeps the traces only (`hole_is_blind`) and stands still
   under the Ricci flow; the drop is made of what it forgets, the plaquettes that do not commute. No step of the proof rests on this.
