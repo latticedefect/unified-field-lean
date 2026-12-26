@@ -25,7 +25,9 @@ radial equations, through `Δ`: the angular ones, and `ℓ`, know the spin and n
 
 The operator whose eigenvalue `ℓ` is, and the tie of `ℓ` to Carter's constant, are in `YanoKerr.lean`, `YanoCommute.lean` and `YanoCarter.lean`.
 
-What is not here: solutions of the two pairs of ordinary equations, and which `ℓ` occur; that a solution is a finite sum of such spinors; the horizon and the axis, where these coordinates and this frame stop; the charged hole.
+Which `ℓ` occur is in `AngularValues.lean`; solutions near the path of any body are in `ShortWaves.lean`.
+
+What is not here: solutions of the radial pair out to the horizon or far away; that a solution is a finite sum of such spinors; the horizon and the axis, where these coordinates and this frame stop; the charged hole.
 -/
 
 set_option autoImplicit false

@@ -18,9 +18,11 @@ solutions is the constant `ℓ` of the separation. Here is what `ℓ` is.
 square has that size as its symbol. That is what Dirac's operator is to the wave operator, one step along.
 
 **Triviality check.** `holeSymb_sq` joins two things computed apart: the operator, and the tree's constant from the separation of the geodesic equations; it goes through `carter_eq_size`. The limit is a statement
-about any such family of waves; that there is one is not claimed.
+about any such family of waves; that every body has one is proved in `ShortWaves.lean`.
 
-What is not here: that such waves exist (the short-wave expansion of Dirac's equation); the exact square of the operator, against Carter's operator of second order on waves; the values `ℓ` takes.
+The values `ℓ` takes are in `AngularValues.lean`.
+
+What is not here: the exact square of the operator, against Carter's operator of second order on waves.
 -/
 
 set_option autoImplicit false

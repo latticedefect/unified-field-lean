@@ -17,7 +17,7 @@ Tom, 2026-12-26: "Build it from Z's imaginary part and tie its constant to Carte
 **What it teaches.** The constant that splits the equation is the value of something: an operator made of the hole's own two-form. In the separated equations `ℓ` was only a number that has to be the same on both
 sides; here it is what is measured.
 
-What is not here: the values `ℓ` can take.
+The values `ℓ` can take are in `AngularValues.lean`.
 -/
 
 set_option autoImplicit false

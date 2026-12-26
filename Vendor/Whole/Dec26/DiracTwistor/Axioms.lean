@@ -8,6 +8,8 @@ import Vendor.Whole.Dec26.DiracTwistor.CarterTwistor
 import Vendor.Whole.Dec26.DiracTwistor.WalkerPenrose
 import Vendor.Whole.Dec26.DiracTwistor.DiracSeparation
 import Vendor.Whole.Dec26.DiracTwistor.YanoCarter
+import Vendor.Whole.Dec26.DiracTwistor.AngularValues
+import Vendor.Whole.Dec26.DiracTwistor.ShortWaves
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -94,3 +96,19 @@ import Vendor.Whole.Dec26.DiracTwistor.YanoCarter
 #print axioms RH.DiracTwistor.holeSymb_sq
 #print axioms RH.DiracTwistor.eigenvalue_sq_eq_carter
 #print axioms RH.DiracTwistor.constant_tends_to_carter
+#print axioms RH.DiracTwistor.constant_real
+#print axioms RH.DiracTwistor.polT_value
+#print axioms RH.DiracTwistor.polT_exists
+#print axioms RH.DiracTwistor.near_values
+#print axioms RH.DiracTwistor.zero_of_moments
+#print axioms RH.DiracTwistor.green
+#print axioms RH.DiracTwistor.polι_dense
+#print axioms RH.DiracTwistor.spin_size
+#print axioms RH.DiracTwistor.constant_near
+#print axioms RH.DiracTwistor.constant_exact
+#print axioms RH.DiracTwistor.constant_taken
+#print axioms RH.DiracTwistor.constant_away
+#print axioms RH.DiracTwistor.exists_pair_ode
+#print axioms RH.DiracTwistor.short_waves
+#print axioms RH.DiracTwistor.bodyPhase_grad
+#print axioms RH.DiracTwistor.carter_limit_attained
