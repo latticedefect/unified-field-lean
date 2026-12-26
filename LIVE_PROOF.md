@@ -565,6 +565,7 @@ All in Lean, standard axioms.
     (`RH.TieOutFill`), Weil positivity at every level for `ζ`, `ℚ(i)`, `ℚ(√−3)`, `ℚ(√5)` (`RH.FieldWeilLevels`). Since 2026-12-25 for every number
     field: the functional equation of the completed Dedekind zeta function and Weil positivity at every level
     (`RH.InputJoins.DedekindFE.completedDedekind_one_sub`, `weil_nonneg_field`).
+  - Since 2026-12-26, an unconditional consequence of the elliptic RH (`curveL_zero_re_eq_one`): for every elliptic curve over `ℚ`, `|Σ_{p ≤ x} a_p log p| ≤ C x log² x` (`RH.CurveExplicit.curve_trace_sum_bound`, `Vendor/Whole/Dec26/CurveExplicit/`), by the wave's explicit formula made generic (`ExplicitInput`, `primeSum_bound`); the same statement for the waves is their open zeros input (`explicitInput_wave`, `RH.WaveExplicit.waveZerosOnLine_iff_primeSum`).
 - **The shtuka, Ogg and Deuring line** (`RH.OggShtuka`).
   - Deuring both ways at every prime.
   - The reduction criterion an iff for `j = 8000, 287496, 54000`, and inert for `1728, 0, −3375, 16581375`.

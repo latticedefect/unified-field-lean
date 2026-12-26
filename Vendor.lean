@@ -13739,6 +13739,13 @@ import Vendor.Whole.Dec26.WaveExplicit.Zeros
 import Vendor.Whole.Dec26.WaveExplicit.RieszEdges
 import Vendor.Whole.Dec26.WaveExplicit.Riesz
 import Vendor.Whole.Dec26.WaveExplicit.Converse
+import Vendor.Whole.Dec26.CurveExplicit.Coefficients
+import Vendor.Whole.Dec26.CurveExplicit.Growth
+import Vendor.Whole.Dec26.CurveExplicit.Lower
+import Vendor.Whole.Dec26.CurveExplicit.InputZeros
+import Vendor.Whole.Dec26.CurveExplicit.InputRiesz
+import Vendor.Whole.Dec26.CurveExplicit.CurvePrimeSum
+import Vendor.Whole.Dec26.CurveExplicit.OpenAITable
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
