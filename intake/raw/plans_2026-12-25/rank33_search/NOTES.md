@@ -203,3 +203,19 @@ E(𝔽_p)/2E(𝔽_p), Bober's GRH zero-sum upper bound).
   17 (Δ = 1.5); the Δ = 2 value 15 contradicts the certificate and is not used. So rank E_{3/7} = 17 or 19. A first run
   read numerical rank 48 from a 60-bit height matrix: noise, caught by the spectrum and the certificate.
 - So holes do not predict rank here: at small t they are active but dependent, at the record fibers they are inactive.
+
+**Job G (2026-12-26): the predictor restarted, and the point-finder examined** (Tom: "Run the predictor", "examin the code
+adn what you are doing").
+- Predictor: `sieve_run.sh` restarted 2026-12-25 23:30 (order B, C, A; 12 threads; about 2.9e8 fibers/s). On a fiber the
+  score is the cuspidal remainder after the Eisenstein part p + 1 is stripped from N_p (Tom's RicciBrandt reading: the
+  flow's limit is the photon line): S = Σ log(N_p/p) over 211 < p. Check at p ≤ 10⁵ (Kuo–Murty r_est = ½ − Σ a_p log p /
+  (p log X)): stripped sums −179 (#4239, r32), −172 (#6534, r32), −168 (r21–25), −114 (t = 3/7), −122 to −129 (random);
+  the order is right, r_est(10⁵) ≈ 16 for rank 32 (slow convergence).
+- `fake2descent.sage` (Elkies' points near half-lattice holes): the quartic of the double cover with polar divisor
+  A + B = V is a minimal 2-covering on the minimal model (I = c4, J = 2c6, checked); built on the family model or
+  integralised by d² it was 240–330 digits, minimised at d's primes and reduced it has 36–44 digits (≈ √c4).
+- Why it finds nothing on #4239: the leaderboard's extra points have orthogonal parts 22–31 against the 17-section lattice
+  and ĥ(R − v/2) ≈ 46–72 at the nearest half-lattice point, so their quartic points have height ≳ e²². Out of reach of
+  ratpoints; fake 2-descent works at Elkies' rank-28 scale, not at rank 32. A true 2-descent sees a new point P on its
+  own covering at height about ĥ(P)/4 ≈ 15; it needs the class group of the cubic 2-division field, which is conditional on
+  GRH, which the tree proves (ERH, `dedekindZeta_criticalLine`). Test: PARI `ellrank` on #4239 (2 threads, 1 h).
