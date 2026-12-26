@@ -12,6 +12,7 @@ from multiprocessing import get_context
 FPS, W, H = 24, 1280, 720
 VOICE, RATE = 'Samantha', 165
 GAP, TAIL = 0.45, 1.0          # silence after each beat, and at the end of a scene
+CAPTIONS = True                # burned-in captions (the 2D cut); the animated cut uses a subtitle track instead
 
 BG, INK, DIM, GOLD, BLUE, RED, GREEN = '#0b0e16', '#ece6d6', '#8a90a2', '#e8b04a', '#6aa7e8', '#e06a5a', '#7cc79a'
 
@@ -86,7 +87,7 @@ def mix(wavs, total, out):
 
 
 def _render_chunk(args):
-    modname, scene_name, frames, starts, ends, beats, outdir = args
+    modname, scene_name, frames, starts, ends, beats, outdir, captions = args
     import importlib
     import matplotlib
     matplotlib.use('Agg')
@@ -101,8 +102,9 @@ def _render_chunk(args):
         fig.patch.set_facecolor(BG)
         B = Beats(starts, ends, t)
         draw(fig, t, B)
-        caption(fig, beats[B.current()], B)
-        fig.savefig(f'{outdir}/f_{f:05d}.png', dpi=100, facecolor=BG)
+        if captions:
+            caption(fig, beats[B.current()], B)
+        fig.savefig(f'{outdir}/f_{f:05d}.png', dpi=100, facecolor=fig.get_facecolor())
     plt.close(fig)
     return len(frames)
 
@@ -129,8 +131,17 @@ def lean(fig, names, alpha=1.0):
                  alpha=0.85 * alpha, family='DejaVu Sans Mono')
 
 
-def render_scene(modname, scene_name, beats, work, workers=4):
+def srt(beats, starts, ends, path):
+    """A subtitle track: one cue per beat."""
+    ts = lambda s: f'{int(s // 3600):02d}:{int(s % 3600 // 60):02d}:{int(s % 60):02d},{int(round((s % 1) * 1000)) % 1000:03d}'
+    with open(path, 'w') as fh:
+        for k, (b, s0, s1) in enumerate(zip(beats, starts, ends), 1):
+            fh.write(f'{k}\n{ts(s0)} --> {ts(max(s0 + 0.5, s1 - GAP + 0.2))}\n{b}\n\n')
+
+
+def render_scene(modname, scene_name, beats, work, workers=4, captions=None):
     """Voice, frames and audio of one scene; returns the path of its mp4."""
+    captions = CAPTIONS if captions is None else captions
     d = f'{work}/{scene_name}'
     os.makedirs(d, exist_ok=True)
     starts, ends, total, wavs = voice(beats, work, scene_name)
@@ -138,12 +149,16 @@ def render_scene(modname, scene_name, beats, work, workers=4):
     frames = list(range(n))
     chunks = [frames[k::workers] for k in range(workers)]
     with get_context('spawn').Pool(workers) as pool:
-        done = sum(pool.map(_render_chunk, [(modname, scene_name, c, starts, ends, beats, d) for c in chunks]))
+        done = sum(pool.map(_render_chunk, [(modname, scene_name, c, starts, ends, beats, d, captions) for c in chunks]))
     mix(wavs, total, f'{d}/audio.wav')
     out = f'{work}/{scene_name}.mp4'
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-framerate', str(FPS), '-i', f'{d}/f_%05d.png', '-i', f'{d}/audio.wav',
-                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-c:a', 'aac', '-b:a', '160k', '-shortest', out],
+    srt(beats, starts, ends, f'{d}/subs.srt')
+    tmp = f'{d}/av.mp4'
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-nostdin', '-framerate', str(FPS), '-i', f'{d}/f_%05d.png', '-i', f'{d}/audio.wav',
+                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-c:a', 'aac', '-b:a', '160k', '-shortest', tmp],
                    check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-nostdin', '-i', tmp, '-i', f'{d}/subs.srt', '-map', '0', '-map', '1',
+                    '-c', 'copy', '-c:s', 'mov_text', '-metadata:s:s:0', 'language=eng', out], check=True)
     print(f'{scene_name}: {done} frames, {total:.1f} s -> {out}', flush=True)
     return out, starts
 
@@ -153,4 +168,5 @@ def join(paths, out):
     with open(lst, 'w') as fh:
         for p in paths:
             fh.write(f"file '{p}'\n")
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out], check=True)
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-nostdin', '-f', 'concat', '-safe', '0', '-i', lst, '-map', '0', '-c', 'copy', out],
+                   check=True)
