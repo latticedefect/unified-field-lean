@@ -219,3 +219,16 @@ adn what you are doing").
   ratpoints; fake 2-descent works at Elkies' rank-28 scale, not at rank 32. A true 2-descent sees a new point P on its
   own covering at height about ĥ(P)/4 ≈ 15; it needs the class group of the cubic 2-division field, which is conditional on
   GRH, which the tree proves (ERH, `dedekindZeta_criticalLine`). Test: PARI `ellrank` on #4239 (2 threads, 1 h).
+
+**Job H (2026-12-26): the RicciBrandt flow as a rank selector, by level** (Tom: "what if oyu just applied ricci flow to
+it", "on a fiber it will work ... it will strip off the esisnetstine", "sage build brandt matrixs", "why not just crycle up").
+The tree's flow x ↦ x − dt·H x (`RicciBrandt.RicciFlow.flowStep`) with H = Σ_{p < 40} (log p / p) T_p on the Brandt module
+of prime level N (Sage `BrandtModule(N).hecke_matrix(p)`): the Eisenstein eigenvalue p + 1 is the top of H's spectrum, so
+the flow strips it, and from a random start it converges to the eigenform with the most negative weighted a_p, which by
+BSD and the explicit formula is the largest rank signal at that level.
+- N = 389 (dim 33, Hecke matrices for 12 primes in 13 s): limit a_2..a_19 = −2, −2, −3, −5, −4, −3, −6, 5 = 389a1, rank 2,
+  the rank-2 curve of least conductor.
+- N = 5077 (dim 423, 190 s): limit a_2..a_19 = −2, −3, −4, −4, −6, −4, −4, −7 = 5077a1, rank 3, the rank-3 curve of least
+  conductor.
+The Brandt module has dimension about N/12, so by level the flow reaches the small-conductor records; rank-32 conductors
+are about e^414. Across the X₁₁₅₂ family the same stripped, weighted sum is computed fiber by fiber: the predictor.
