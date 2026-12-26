@@ -17,7 +17,9 @@ three standard axioms, or the generator stops:
   9. a Gowdy spike: the velocity of every point of space narrowing to a jump of height 2 − 2v;
   10. one wave, two corners: the Eisenstein series on the table, a hole's mass at i and a crystal's colour at ρ, silent together at the zeros of ζ;
   11. a five-fold node: the layer's colours round a cone of k sectors, tetrahedra round an edge, and the skies of Euler's formula;
-  12. the spin as the prime two: ℤ[i] halved by 1 + i beside ℤ[ω] cut by √−3, the spin and the colour as the charges of 2 and 3.
+  12. the spin as the prime two: ℤ[i] halved by 1 + i beside ℤ[ω] cut by √−3, the spin and the colour as the charges of 2 and 3;
+  13–15. Hilbert–Pólya for Laugesen's operator: Pólya's kernel on its strip and Hardy's shift, the W curve of an eigenfunction closing exactly at a
+     zero, and the metric's weights at the zeros below 100 as the archimedean factor times |ζ′(ρ)|.
 No library, no network. Run from the repo root with /usr/bin/python3."""
 import html, json, os, re, subprocess, sys
 
@@ -55,6 +57,12 @@ LEAN = {
              'RH.TwistedNode.crystal_edge', 'RH.TwistedNode.gap', 'RH.TwistedNode.two_skies', 'RH.TwistedNode.node_six', 'RH.TwistedNode.node_gas'],
     'spin': ['RH.SpinPrime.spin_is_charge', 'RH.SpinPrime.colour_is_charge', 'RH.SpinPrime.gap_from_mass', 'RH.SpinPrime.hole_spin', 'RH.SpinPrime.charge_gas',
              'RH.SpinPrime.spin_gas', 'RH.SpinPrime.gap_gas', 'RH.SpinPrime.spin_silent', 'RH.SpinPrime.colour_silent', 'RH.SpinPrime.one_kind_iff'],
+    'hpstrip': ['RH.ZetaDirac.ell_eig', 'RH.ZetaDirac.integral_shift', 'RH.ZetaDirac.norm_xiLine_le', 'RH.ZetaDirac.norm_deriv_xiLine_le', 'RH.ZetaDirac.krein_weight_le'],
+    'hpselect': ['RH.ZetaDirac.eig_momentum', 'RH.ZetaDirac.exists_eigenfunction_iff', 'RH.ZetaDirac.dirac_first', 'RH.ZetaDirac.dirac_second', 'RH.ZetaDirac.memLp_vD_iff',
+                 'RH.ZetaDirac.eigenfunction_memL2', 'RH.ZetaDirac.krein_eq'],
+    'hpmetric': ['RH.ZetaDirac.kreinPair_eq_zero', 'RH.ZetaDirac.krein_signs_alternate', 'RH.ZetaDirac.krein_first_pos', 'RH.ZetaDirac.hpForm_span_pos', 'RH.ZetaDirac.hpForm_dirac_symm',
+                 'RH.ZetaDirac.krein_weight_eq', 'RH.ZetaDirac.norm_Gammaℝ_mul', 'RH.ZetaDirac.hpForm_span_arith', 'RH.ZetaDirac.hpMetric_not_bounded_below', 'RH.ZetaDirac.real_and_simple',
+                 'RH.ZetaDirac.simple_iff_no_chain'],
     'clock': ['RH.ColourStack.clock_rate', 'RH.ColourStack.clock_bijOn', 'RH.ColourStack.spin_is_colour', 'RH.ColourStack.colours_make_disc',
               'RH.ColourStack.never_balanced', 'RH.ColourStack.rate_is_hand', 'RH.ColourStack.hand_from_colours'],
     'primon': ['RH.HolePrimon.shells', 'RH.HolePrimon.bright_flip', 'RH.HolePrimon.gas', 'RH.HolePrimon.time_reversal', 'RH.HolePrimon.silent',
@@ -167,7 +175,7 @@ main{max-width:1180px}
 <body>
 <header>
   <h1>Gallery</h1>
-  <nav class="sec"><a href="#holes">The half-plane of holes</a><a href="#e8">E₈</a><a href="#billiard">The Mixmaster billiard</a><a href="#waves">Waves on the table</a><a href="#frieze">A frieze</a><a href="#sky">Penrose's sky</a><a href="#clock">Colour clock</a><a href="#primon">Primon gas</a><a href="#horizon">Horizon</a><a href="#spike">Spike</a><a href="#corner">Two corners</a><a href="#node">Five-fold node</a><a href="#spin">Spin, prime two</a></nav>
+  <nav class="sec"><a href="#holes">The half-plane of holes</a><a href="#e8">E₈</a><a href="#billiard">The Mixmaster billiard</a><a href="#waves">Waves on the table</a><a href="#frieze">A frieze</a><a href="#sky">Penrose's sky</a><a href="#clock">Colour clock</a><a href="#primon">Primon gas</a><a href="#horizon">Horizon</a><a href="#spike">Spike</a><a href="#corner">Two corners</a><a href="#node">Five-fold node</a><a href="#spin">Spin, prime two</a><a href="#hpstrip">Hilbert–Pólya</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <main>
@@ -391,6 +399,54 @@ when cold. Over all the times each charge has the gas of what it is a charge of,
 colour, and 2<sup>1−s</sup> − 1 for the gap of the horizons, the spin with the time reversed. These factors have no zero right of Re <i>s</i> = 0, so the silent tones of the spin and
 of the colour are those of the mass and of the crystal, on Re <i>s</i> = ½. Below, the charges of each prime: only for 2 and 3 is every charge that is not zero 1 or its opposite.</p>
 <div class="chk" id="sChk2"></div></div><div class="thm" id="sThm2"></div></div>
+</section>
+
+
+<section class="pic" id="hpstrip"><h2>Hilbert–Pólya, I: Pólya's kernel lives on a strip, and the strip is the rate</h2>
+<p class="sub">Laugesen's operator is momentum dressed by Pólya's kernel Φ, and its eigenvalues are the zeros of Ξ, the Fourier transform of Φ. The kernel is analytic exactly on the strip |Im w| &lt; π/4; sliding the line of integration across it is why Ξ and the weights of the metric vanish like e^{−π|z|/4}.</p>
+<div class="stage"><canvas id="cX"></canvas></div>
+<div class="bar"><button id="xPlay">❚❚ pause</button><label>line Im w = y <input id="xY" type="range" min="0" max="0.775" step="0.001" value="0.45"></label><label>z <input id="xZ" type="range" min="1" max="60" step="0.1" value="30"></label><span class="mono" id="xOut"></span></div>
+<div class="cap"><div>
+<p>Left, Φ(<i>w</i>) = Σ (2π²<i>n</i>⁴<i>e</i><sup>9w/2</sup> − 3π<i>n</i>²<i>e</i><sup>5w/2</sup>) <i>e</i><sup>−πn²e^{2w}</sup> on the complex plane: colour its phase, light its size, a dark ring at each power
+of ten. It is even, and Hardy's continuation of it is analytic on the strip |Im <i>w</i>| &lt; π/4 (dashed), where <i>e</i><sup>2w</sup> keeps a positive real part; beyond the strip the series stops
+(grey). Ξ(<i>z</i>) = 2∫Φ(<i>u</i>)<i>e</i><sup>izu</sup><i>du</i> is the same integral along every horizontal line inside the strip (Hardy's shift, <code>integral_shift</code>). Top right, the size of the
+integrand along the real axis (grey) and along the line Im <i>w</i> = <i>y</i> (gold), against the size of the answer (red): on the real axis the integrand is of size one and the answer, at <i>z</i> = 30, is
+10<sup>−8</sup>, all of it cancelling; on the shifted line the factor <i>e</i><sup>−yz</sup> brings the integrand down to the answer, and nothing cancels. Bottom right, |Ξ(<i>z</i>)| against <i>z</i> on a
+log scale, every zero a spike down, with the lines of slope <i>y</i>: the theorem is |Ξ(<i>z</i>)| ≤ <i>Ce</i><sup>−y|z|</sup> and |Ξ′(<i>t</i>)| ≤ <i>Ce</i><sup>−y|t|</sup> for every <i>y</i> &lt; π/4, so the weights
+|Ξ′(γ)| of the Hilbert–Pólya metric vanish at every rate below π/4, the half-width of the strip.</p>
+<div class="chk" id="xChk"></div></div><div class="thm" id="xThm"></div></div>
+</section>
+
+<section class="pic" id="hpselect"><h2>Hilbert–Pólya, II: the zeros select their eigenfunctions</h2>
+<p class="sub">Laugesen's Dirac equation has a solution Y = (u, v) at every real λ. Its second component is v = iW/u with W(x) = ∫ u² from −∞ to x; it is square-integrable exactly when W ends at zero, which is exactly when λ is a zero of Ξ.</p>
+<div class="stage"><canvas id="cY"></canvas></div>
+<div class="bar"><button id="yPlay">❚❚ pause</button><label>λ <input id="yL" type="range" min="12" max="52" step="0.001" value="14"></label><button id="yNext">at the next zero</button><span class="mono" id="yOut"></span></div>
+<div class="cap"><div>
+<p>Left, the curve <i>W</i>(<i>x</i>) for <i>x</i> from −∞ to ∞, drawn with its own angle and the logarithm of its size as the radius, so that the centre is zero and each ring a factor 10<sup>10</sup>.
+It comes out of the centre as <i>x</i> leaves −∞, winds out to size one near <i>x</i> = 0, and winds back in. Off a zero it stops at Ξ(λ) (the red dot), which is never quite zero, and since <i>u</i> dies like
+√<i>F</i>, faster than any exponential, <i>v</i> = <i>iW</i>/<i>u</i> grows without bound. Play it: as λ approaches a zero the red dot sinks toward the centre; press <i>at the next zero</i> and Ξ(λ) is exactly
+zero, the curve winds all the way in, mirror to its own beginning, and <i>v</i> decays like <i>F</i>. That is Laugesen's selection of eigenvalues by square integrability, a theorem here
+(<code>memLp_vD_iff</code>). Right, Hardy's Z on the critical line, the zeros below 55 marked with the sign of their Krein norm <span class="mono">[Y_γ, Y_γ]_J = −Ξ′(γ)</span>, positive at the first and then
+alternating.</p>
+<div class="chk" id="yChk"></div></div><div class="thm" id="yThm"></div></div>
+</section>
+
+<section class="pic" id="hpmetric"><h2>Hilbert–Pólya, III: the metric is the archimedean factor times |ζ′(ρ)|</h2>
+<p class="sub">On the eigenfunctions Laugesen's indefinite form is diagonal, with the weight −Ξ′(γ) at each zero and alternating signs; flipped by the parity of the zero count it is a positive metric in which his operator is symmetric. Its weights are an explicit factor times |ζ′(ρ)|.</p>
+<div class="stage"><canvas id="cM"></canvas></div>
+<div class="bar"><button id="mPlay">❚❚ pause</button><span class="mono" id="mOut"></span><span class="note">click a bead to choose a zero</span></div>
+<div class="cap"><div>
+<p>Left, the critical line up to γ = 100 with its 29 zeros, each a bead coloured by the sign of its Krein norm and sized by the logarithm of its weight. Middle, the weights themselves,
+|Ξ′(γ)|, computed from Pólya's kernel alone on the shifted line, against the archimedean factor <i>A</i>(γ) = (γ² + ¼)/2 · |Γℝ(½ + <i>i</i>γ)|: they fall by thirty powers of ten, at the rate
+π/4. Right, what is left when <i>A</i>(γ) is divided out, which the page computes a second way, from the Dirichlet series by Euler–Maclaurin: |ζ′(ρ)|, the arithmetic factor, of size one to a
+few. In the tree: the form is diagonal on the eigenfunctions with signs +, −, +, … (<code>kreinPair_eq_zero</code>, <code>krein_signs_alternate</code>, <code>krein_first_pos</code>), positive after the flip, with
+Laugesen's operator symmetric for it on every finite span of simple zeros (<code>hpForm_span_pos</code>, <code>hpForm_dirac_symm</code>), and the weight exactly <i>A</i>(γ)|ζ′(ρ)|
+(<code>krein_weight_eq</code>, <code>hpForm_span_arith</code>). A Hermitian form that makes the operator symmetric with no neutral eigenfunction forces every zero real and simple (<code>real_and_simple</code>), and a zero is
+simple exactly when there is no Jordan chain (<code>simple_iff_no_chain</code>).</p>
+<p class="note">So the Hilbert–Pólya space of Laugesen's operator, with the archimedean factor divided out, is <i>ℓ</i>² over the zeros with the weights |ζ′(ρ)|. Every eigenfunction carries the same
+weight Ξ(0) in <i>L</i>², and the metric's weights go to zero, so the metric is not bounded below by <i>L</i>² (<code>hpMetric_not_bounded_below</code>). What is not proved, and not suggested by
+the picture, is how the weights |ζ′(ρ)| behave along all the zeros at once.</p>
+<div class="chk" id="mChk"></div></div><div class="thm" id="mThm"></div></div>
 </section>
 
 <footer class="note" style="margin:20px 0 40px">Generated by <code>scripts/galleryview.py</code>. The theorems under each picture print only <code>propext</code>,
@@ -1447,6 +1503,199 @@ const NUM = (() => {
       `and that gas against 6Γ(2)(2π)⁻²ζ(2)L(2, χ₋₃) = ${wantZ.toFixed(10)}. Among the primes below 100 only ${oneKind.join(' and ')} have one kind of charge.`; })();
   $('sSpin2').oninput = () => { u = +$('sSpin2').value; anim.pause(); draw(); };
   const anim = looper('sPlay2', () => { u += dir * 0.0016; if (u > 0.985 || u < 0) { dir = -dir; u = Math.max(0, Math.min(0.985, u)); } $('sSpin2').value = u; draw(); });
+  addEventListener('resize', () => { build(); draw(); }); draw();
+})();
+
+/* ---------------- 14–16. Hilbert–Pólya ---------------- */
+const HP = (() => {
+  const {cm, ca, cs, cexp, cdiv, clog, cabs, rpow, lgam, zeta, GL} = NUM;
+  // Pólya's kernel Φ(w) = Σ (2π²n⁴e^{9w/2} − 3πn²e^{5w/2}) e^{−πn²e^{2w}} (RH.Thesis.Polya.Phi, Hardy's PhiC off the line), analytic on |Im w| < π/4, even
+  function Phi(w) { if (w[0] < 0) w = [-w[0], -w[1]]; const e2 = cexp([2 * w[0], 2 * w[1]]), a9 = cexp([4.5 * w[0], 4.5 * w[1]]), a5 = cexp([2.5 * w[0], 2.5 * w[1]]); let s = [0, 0];
+    if (e2[0] <= 0) return [NaN, NaN];
+    for (let n = 1; n < 600; n++) { const q = Math.PI * n * n; if (q * e2[0] > 745) break; const ex = cexp([-q * e2[0], -q * e2[1]]), t = cs(cm([2 * Math.PI ** 2 * n ** 4, 0], a9), cm([3 * q, 0], a5));
+      s = ca(s, cm(t, ex)); if (n > 3 && cabs(ex) * (2 * Math.PI ** 2 * n ** 4) * cabs(a9) < 1e-24 * (1e-300 + cabs(s))) break; } return s; }
+  const PhiR = t => { t = Math.abs(t); let s = 0; for (let n = 1; n <= 10; n++) { const e = Math.PI * n * n * Math.exp(2 * t); if (e > 745) break; s += (2 * Math.PI ** 2 * n ** 4 * Math.exp(4.5 * t) - 3 * Math.PI * n * n * Math.exp(2.5 * t)) * Math.exp(-e); } return s; };
+  // the line Im w = y, sampled once; then Ξ(z) = 2∫Φ(w)e^{izw}dw and Ξ′(z) = 2∫ iw Φ(w) e^{izw} dw on it, for any z
+  const lines = {};
+  function line(y) { if (lines[y]) return lines[y]; const U = 4, n = 8000, h = 2 * U / n, P = [];
+    for (let k = 0; k <= n; k++) { const u = -U + k * h, c = (k === 0 || k === n ? 1 : k % 2 ? 4 : 2) * h / 3; P.push({u, f: Phi([u, y]), c}); } return (lines[y] = {y, P}); }
+  function Xi(z, y = 0.75, der = false) { const L = line(y); let s = [0, 0];
+    for (const p of L.P) { const w = [p.u, L.y], e = cexp(cm([0, z], w)); let g = cm(p.f, e); if (der) g = cm([-L.y, p.u], g); s = [s[0] + p.c * g[0], s[1] + p.c * g[1]]; } return [2 * s[0], 2 * s[1]]; }
+  // Hardy's Z from ζ by Euler–Maclaurin, for the zeros; ζ′ by a central difference
+  const zetaN = (s) => { const N = Math.max(40, Math.ceil(Math.abs(s[1]) / 2)); let z = [0, 0]; for (let n = 1; n < N; n++) z = ca(z, rpow(n, [-s[0], -s[1]]));
+    const B = [1 / 6, -1 / 30, 1 / 42, -1 / 30, 5 / 66, -691 / 2730, 7 / 6], f = k => { let r = 1; for (let i = 2; i <= k; i++) r *= i; return r; };
+    z = ca(z, cdiv(rpow(N, [1 - s[0], -s[1]]), [s[0] - 1, s[1]])); z = ca(z, cm([0.5, 0], rpow(N, [-s[0], -s[1]]))); let po = s.slice();
+    for (let k = 1; k <= 7; k++) { if (k > 1) po = cm(cm(po, [s[0] + 2 * k - 3, s[1]]), [s[0] + 2 * k - 2, s[1]]); z = ca(z, cm(cm([B[k - 1] / f(2 * k), 0], po), rpow(N, [-s[0] - 2 * k + 1, -s[1]]))); } return z; };
+  const Zt = t => { const th = lgam([0.25, t / 2])[1] - t / 2 * Math.log(Math.PI), z = zetaN([0.5, t]); return Math.cos(th) * z[0] - Math.sin(th) * z[1]; };
+  const zerosTo = T => { const out = []; let prev = Zt(10), tp = 10; for (let t = 10.04; t < T; t += 0.04) { const v = Zt(t); if (v * prev < 0) { let a = tp, b = t, fa = prev;
+      for (let k = 0; k < 50; k++) { const m = (a + b) / 2, fm = Zt(m); if (fm * fa < 0) b = m; else { a = m; fa = fm; } } out.push((a + b) / 2); } prev = v; tp = t; } return out; };
+  const dzeta = g => { const h = 1e-5; return cabs(cs(zetaN([0.5 + h, g]), zetaN([0.5 - h, g]))) / (2 * h); };
+  const GR = g => Math.exp(-0.25 * Math.log(Math.PI) + lgam([0.25, g / 2])[0]);                 // |Γℝ(½ + iγ)| = π^{−¼}|Γ(¼ + iγ/2)|
+  const GR32 = g => Math.exp(-0.75 * Math.log(Math.PI) + lgam([0.75, g / 2])[0]);               // |Γℝ(3/2 + iγ)|
+  return {Phi, PhiR, Xi, line, Zt, zerosTo, dzeta, GR, GR32};
+})();
+
+/* ---------------- 14. the strip of Pólya's kernel, and Hardy's shift ---------------- */
+(function () {
+  const {Phi, Xi} = HP, Q = Math.PI / 4;
+  const NX = 300, NY = 150, X0 = -1.6, X1 = 1.6, Y0 = -0.95, Y1 = 0.95;
+  let S, pal, imc, imd, img, y = 0.45, z = 30, dir = 1, field = null, curve = null;
+  function colour() {   // domain colouring: hue the phase of Φ, lightness its size, rings at each power of ten
+    const d = img.data;
+    for (let j = 0; j < NY; j++) { const wy = Y1 - (j + 0.5) / NY * (Y1 - Y0); for (let i = 0; i < NX; i++) { const wx = X0 + (i + 0.5) / NX * (X1 - X0), o = 4 * (j * NX + i);
+      if (Math.abs(wy) >= Q) { const hatch = ((i + j) % 6 < 2); d[o] = d[o + 1] = d[o + 2] = hatch ? 60 : 32; d[o + 3] = 255; continue; }
+      const f = Phi([wx, wy]), m = Math.log10(Math.hypot(f[0], f[1]) + 1e-300), h = (Math.atan2(f[1], f[0]) / (2 * Math.PI) + 1) % 1, frac = m - Math.floor(m);
+      const lt = 0.38 + 0.22 * Math.tanh(m / 3) - 0.1 * (frac < 0.06 ? 1 : 0), [r, g, b] = hsl(h, 0.75, Math.max(0.05, Math.min(0.85, lt)));
+      d[o] = r; d[o + 1] = g; d[o + 2] = b; d[o + 3] = 255; } }
+    imd.putImageData(img, 0, 0); }
+  function hsl(h, s, l) { const a = s * Math.min(l, 1 - l), f = n => { const k = (n + h * 12) % 12; return l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)); }; return [255 * f(0), 255 * f(8), 255 * f(4)]; }
+  function build() { S = setup('cX', 0.52); pal = PAL(); imc = document.createElement('canvas'); imc.width = NX; imc.height = NY; imd = imc.getContext('2d'); img = imd.createImageData(NX, NY); colour(); }
+  // |Ξ(z)| on the shifted line y = 0.75, for the decay panel
+  const zs = Array.from({length: 401}, (_, i) => 0.25 * i), Xs = zs.map(t => Math.hypot(...Xi(t, 0.75)));
+  function draw() {
+    const g = S.g, W = S.W, H = S.H; g.fillStyle = pal.panel; g.fillRect(0, 0, W, H);
+    const ph = H - 66, pw = Math.min(W * 0.56, ph / ((Y1 - Y0) / (X1 - X0) * 1.6)), ox = 16, oy = 40, PX = x => ox + (x - X0) / (X1 - X0) * pw, PY = v => oy + (Y1 - v) / (Y1 - Y0) * ph;
+    g.imageSmoothingEnabled = true; g.drawImage(imc, ox, oy, pw, ph);
+    [Q, -Q].forEach(v => { g.setLineDash([5, 4]); g.strokeStyle = 'rgba(255,255,255,0.75)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(PX(X0), PY(v)); g.lineTo(PX(X1), PY(v)); g.stroke(); g.setLineDash([]); });
+    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.moveTo(PX(X0), PY(0)); g.lineTo(PX(X1), PY(0)); g.stroke();
+    g.strokeStyle = '#ffffff'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(PX(X0), PY(y)); g.lineTo(PX(X1), PY(y)); g.stroke();
+    g.fillStyle = '#ffffff'; g.font = '12px ' + css('--sans'); g.fillText(`the line Im w = ${y.toFixed(3)}`, PX(X0) + 6, PY(y) - 6);
+    g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = '11px ' + css('--sans'); g.fillText('Im w = ±π/4: the edge of the strip', PX(X1) - 190, PY(Q) - 5);
+    g.fillStyle = pal.ink; g.font = '12.5px ' + css('--sans'); g.fillText('Pólya\'s kernel Φ(w) on its strip: colour its phase, light its size, a ring at each power of ten', 14, 22);
+    g.fillStyle = pal.muted; g.font = '10.5px ' + css('--mono'); [-1.5, -1, -0.5, 0, 0.5, 1, 1.5].forEach(v => g.fillText(v, PX(v) - 8, PY(Y0) + 13));
+    // the integrand along the line, against the real line
+    const rx0 = ox + pw + 46, rx1 = W - 18, t0 = 40, t1 = H * 0.48, us = Array.from({length: 401}, (_, i) => -1.5 + 3 * i / 400);
+    const mag = yy => us.map(u => { const w = [u, yy], f = Phi(w), e = Math.exp(-z * yy); return Math.log10(Math.hypot(f[0], f[1]) * e + 1e-300); });
+    const m0 = mag(0), my = mag(y), xr = Math.log10(Math.abs(Xi(z, 0.75)[0]) / 2 + 1e-300), hi = Math.max(...m0, ...my) + 1, lo = Math.min(xr, Math.max(...my)) - 6;
+    const RX = u => rx0 + (u + 1.5) / 3 * (rx1 - rx0), RY = v => t1 - (v - lo) / (hi - lo) * (t1 - t0);
+    g.strokeStyle = pal.line; g.lineWidth = 1; g.strokeRect(rx0, t0, rx1 - rx0, t1 - t0); g.save(); g.beginPath(); g.rect(rx0, t0, rx1 - rx0, t1 - t0); g.clip();
+    g.beginPath(); us.forEach((u, i) => i ? g.lineTo(RX(u), RY(m0[i])) : g.moveTo(RX(u), RY(m0[i]))); g.strokeStyle = rgba(pal.muted, 0.9); g.lineWidth = 1.6; g.stroke();
+    g.beginPath(); us.forEach((u, i) => i ? g.lineTo(RX(u), RY(my[i])) : g.moveTo(RX(u), RY(my[i]))); g.strokeStyle = pal.photon; g.lineWidth = 2.2; g.stroke();
+    g.setLineDash([4, 4]); g.beginPath(); g.moveTo(rx0, RY(xr)); g.lineTo(rx1, RY(xr)); g.strokeStyle = pal.hi; g.lineWidth = 1.4; g.stroke(); g.setLineDash([]); g.restore();
+    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText(`log₁₀ |Φ(w) e^{izw}| along the line, z = ${z.toFixed(1)}: grey on the real axis, gold on Im w = ${y.toFixed(2)}`, rx0, t0 - 6);
+    g.fillStyle = pal.hi; g.fillText('red dashed: the size of Ξ(z)/2 itself', rx1 - 200, RY(xr) + 15);
+    // |Ξ(z)| and the bounds e^{−y|z|}
+    const b0 = H * 0.6, b1 = H - 34, ZX = t => rx0 + t / 100 * (rx1 - rx0), lo2 = -36, ZY = v => b1 - (v - lo2) / (0 - lo2) * (b1 - b0);
+    g.strokeStyle = pal.line; g.strokeRect(rx0, b0, rx1 - rx0, b1 - b0);
+    g.beginPath(); zs.forEach((t, i) => { const v = Math.max(lo2, Math.log10(Xs[i] + 1e-300)); i ? g.lineTo(ZX(t), ZY(v)) : g.moveTo(ZX(t), ZY(v)); }); g.strokeStyle = pal.accent; g.lineWidth = 1.5; g.stroke();
+    [0.4, 0.6, Q].forEach((yy, k) => { g.beginPath(); for (let t = 0; t <= 100; t += 2) { const v = Math.log10(Xs[0]) - yy * t / Math.LN10; t ? g.lineTo(ZX(t), ZY(v)) : g.moveTo(ZX(t), ZY(v)); }
+      g.strokeStyle = k === 2 ? pal.hi : rgba(pal.ink, 0.35); g.lineWidth = k === 2 ? 1.6 : 1; g.setLineDash(k === 2 ? [5, 3] : [2, 3]); g.stroke(); g.setLineDash([]); });
+    g.beginPath(); g.moveTo(ZX(z), b0); g.lineTo(ZX(z), b1); g.strokeStyle = pal.photon; g.lineWidth = 1.2; g.stroke();
+    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText('log₁₀ |Ξ(z)| against z, each zero a spike down; lines of slope y = 0.4, 0.6 and π/4 (red)', rx0, b0 - 6);
+    g.font = '10.5px ' + css('--mono'); [0, 25, 50, 75, 100].forEach(v => g.fillText(v, ZX(v) - 6, b1 + 13));
+    $('xOut').textContent = `y = ${y.toFixed(3)}, z = ${z.toFixed(1)}`;
+  }
+  build(); thms('xThm', 'hpstrip');
+  (() => { let dS = 0; [0, 5, 14.134725, 20, 25].forEach(t => { const a = Xi(t, 0), b = Xi(t, 0.4), c = Xi(t, 0.75); dS = Math.max(dS, Math.abs(b[0] - a[0]) / Math.abs(a[0]), Math.abs(c[0] - a[0]) / Math.abs(a[0])); });
+    const x0 = Xi(0, 0)[0], zr = HP.zerosTo(40).slice(0, 4), atz = zr.map(t => Math.abs(Xi(t, 0.75)[0]) / Math.abs(Xi(t + 0.5, 0.75)[0]));
+    const peak = (a, b) => { let m = -Infinity, at = a; zs.forEach((t, i) => { if (t >= a && t <= b && Math.log(Xs[i]) > m) { m = Math.log(Xs[i]); at = t; } }); return [at, m]; };
+    const [za, ma] = peak(40, 60), [zb, mb] = peak(80, 100), slope = (mb - ma) / (zb - za), want = -(Math.PI / 4) + 1.75 * Math.log(zb / za) / (zb - za);
+    $('xChk').innerHTML = `<b>✓</b> Ξ(0) = ${x0.toFixed(10)} (it is ξ(½) = 0.4971207782); Ξ(z) on the lines Im w = 0.4 and 0.75 equals Ξ(z) on the real line to ${dS.toExponential(0)} at five z up to 25, ` +
+      `Hardy's shift; at the zeros ${zr.map(t => t.toFixed(4)).join(', ')} the shifted Ξ is below ${Math.max(...atz).toExponential(0)} of its size half a step away; between its peaks at z = ${za.toFixed(1)} and ${zb.toFixed(1)} log|Ξ| falls at the rate ${(-slope).toFixed(3)} ` +
+      `against π/4 less the growth of z^{7/4}, ${(-want).toFixed(3)}; the rest is the size of ζ on the line at the two peaks.`; })();
+  $('xY').oninput = () => { y = +$('xY').value; anim.pause(); draw(); };
+  $('xZ').oninput = () => { z = +$('xZ').value; draw(); };
+  const anim = looper('xPlay', () => { y += dir * 0.0015; if (y > 0.775 || y < 0) { dir = -dir; y = Math.max(0, Math.min(0.775, y)); } $('xY').value = y; draw(); });
+  addEventListener('resize', () => { build(); draw(); }); draw();
+})();
+
+/* ---------------- 15. the zeros select their eigenfunctions ---------------- */
+(function () {
+  const {PhiR, Xi, zerosTo} = HP, ZER = zerosTo(55);
+  // W(x) = ∫_{−∞}^x F(t) e^{2iλt} dt, F(t) = 4Φ(2t): cumulative from the left for x ≤ 0, Ξ(λ) less the tail from the right for x > 0
+  const T = 1.3, NT = 5200, ht = 2 * T / NT, ts = Array.from({length: NT + 1}, (_, k) => -T + k * ht), Fs = ts.map(t => 4 * PhiR(2 * t));
+  const Lm = 10, LM = 55, zt = Array.from({length: 451}, (_, i) => Lm + (LM - Lm) * i / 450), zv = zt.map(t => HP.Zt(t)), zm = Math.max(...zv.map(Math.abs));
+  let S, pal, lam = 14.0, dir = 1, atZero = -1;
+  function curveW(l, exact) { const n = NT, left = new Array(n + 1), right = new Array(n + 1); left[0] = [0, 0]; right[n] = [0, 0];
+    for (let k = 1; k <= n; k++) { const a = Fs[k - 1], b = Fs[k], p = 2 * l * ts[k - 1], q = 2 * l * ts[k]; left[k] = [left[k - 1][0] + ht / 2 * (a * Math.cos(p) + b * Math.cos(q)), left[k - 1][1] + ht / 2 * (a * Math.sin(p) + b * Math.sin(q))]; }
+    for (let k = n - 1; k >= 0; k--) { const a = Fs[k], b = Fs[k + 1], p = 2 * l * ts[k], q = 2 * l * ts[k + 1]; right[k] = [right[k + 1][0] + ht / 2 * (a * Math.cos(p) + b * Math.cos(q)), right[k + 1][1] + ht / 2 * (a * Math.sin(p) + b * Math.sin(q))]; }
+    const X = exact ? [0, 0] : Xi(l, 0.75);
+    return {X, W: ts.map((t, k) => t <= 0 ? left[k] : [X[0] - right[k][0], X[1] - right[k][1]])}; }
+  function build() { S = setup('cY', 0.5); pal = PAL(); }
+  function draw() {
+    const g = S.g, Wd = S.W, H = S.H; g.fillStyle = '#06080d'; g.fillRect(0, 0, Wd, H);
+    const exact = atZero >= 0, l = exact ? ZER[atZero] : lam, {X, W} = curveW(l, exact), L = 40;
+    const cx = H * 0.52, cy = H * 0.52, R = H * 0.44, rad = v => R * Math.max(0, Math.min(1, (Math.log10(Math.hypot(v[0], v[1]) + 1e-300) + L) / (L + 0.5)));
+    // the rings of size
+    for (let k = 0; k <= 4; k++) { const r = R * (k * 10) / (L + 0.5); g.beginPath(); g.arc(cx, cy, r, 0, 2 * Math.PI); g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 1; g.stroke();
+      g.fillStyle = 'rgba(255,255,255,0.4)'; g.font = '10px ' + css('--mono'); g.fillText(`10^${k * 10 - L}`, cx + r + 3, cy - 3); }
+    // the curve, coloured along x
+    for (let k = 1; k < W.length; k += 2) { const a = W[k - 1], b = W[k + 1] || W[k], ra = rad(a), rb = rad(b), pa = Math.atan2(a[1], a[0]), pb = Math.atan2(b[1], b[0]);
+      if (ra < 0.5 && rb < 0.5) continue; const hue = 200 + 140 * k / W.length; g.strokeStyle = `hsla(${hue}, 85%, ${55 + 15 * (ra / R)}%, 0.9)`; g.lineWidth = 1.2 + 1.6 * ra / R;
+      g.beginPath(); g.moveTo(cx + ra * Math.cos(pa), cy - ra * Math.sin(pa)); g.lineTo(cx + rb * Math.cos(pb), cy - rb * Math.sin(pb)); g.stroke(); }
+    if (!exact) { const r = rad(X), p = Math.atan2(X[1], X[0]); g.beginPath(); g.arc(cx + r * Math.cos(p), cy - r * Math.sin(p), 6, 0, 2 * Math.PI); g.fillStyle = '#ff6b5e'; g.fill(); }
+    else { g.beginPath(); g.arc(cx, cy, 7, 0, 2 * Math.PI); g.fillStyle = '#ffd166'; g.fill(); }
+    g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = '12.5px ' + css('--sans');
+    g.fillText(exact ? `λ = γ${atZero + 1} = ${l.toFixed(6)}: Ξ(λ) = 0, so W winds into the centre and v is in L²` : `λ = ${l.toFixed(3)}: W ends at Ξ(λ) = ${X[0].toExponential(2)} (red) and v grows without bound`, 14, 22);
+    g.font = '11px ' + css('--sans'); g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillText('W(x) = ∫ from −∞ to x of u², drawn with its angle and the logarithm of its size', 14, 40);
+    // the spectral line: Hardy's Z, the zeros with their Krein signs, the cursor
+    const sx0 = H * 1.06, sx1 = Wd - 20, sy0 = H * 0.2, sy1 = H * 0.86, SX = t => sx0 + (t - Lm) / (LM - Lm) * (sx1 - sx0), SY = v => (sy0 + sy1) / 2 - (sy1 - sy0) / 2 * v / zm;
+    g.strokeStyle = 'rgba(255,255,255,0.2)'; g.lineWidth = 1; g.beginPath(); g.moveTo(sx0, SY(0)); g.lineTo(sx1, SY(0)); g.stroke();
+    g.beginPath(); zt.forEach((t, i) => i ? g.lineTo(SX(t), SY(zv[i])) : g.moveTo(SX(t), SY(zv[i]))); g.strokeStyle = 'rgba(122,162,255,0.9)'; g.lineWidth = 1.6; g.stroke();
+    ZER.forEach((t, i) => { g.beginPath(); g.arc(SX(t), SY(0), 5, 0, 2 * Math.PI); g.fillStyle = i % 2 ? '#5aa9ff' : '#ff6b5e'; g.fill(); });
+    g.strokeStyle = '#ffd166'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(SX(l), sy0 - 10); g.lineTo(SX(l), sy1 + 10); g.stroke();
+    g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = '11px ' + css('--sans'); g.fillText('Hardy\'s Z(λ) on the critical line; each zero with the sign of its Krein norm, + red, − blue', sx0, sy0 - 18);
+    g.font = '10.5px ' + css('--mono'); [10, 20, 30, 40, 50].forEach(v => g.fillText(v, SX(v) - 6, sy1 + 24));
+    $('yOut').textContent = 'λ = ' + l.toFixed(3);
+  }
+  build(); thms('yThm', 'hpselect');
+  (() => { // the checks: at a zero the left and right integrals agree (W(∞) = 0); off a zero W(∞) = Ξ(λ), the same number from the shifted line
+    let dE = 0; [15.5, 23.7, 33.3].forEach(l => { const c = curveW(l, false), left = c.W[NT / 2], X = Xi(l, 0.75); let s = [0, 0];
+      for (let k = 1; k <= NT; k++) { const a = Fs[k - 1], b = Fs[k], p = 2 * l * ts[k - 1], q = 2 * l * ts[k]; s = [s[0] + ht / 2 * (a * Math.cos(p) + b * Math.cos(q)), s[1] + ht / 2 * (a * Math.sin(p) + b * Math.sin(q))]; }
+      dE = Math.max(dE, Math.abs(s[0] - X[0]) / Math.abs(X[0])); });
+    const full = l => { let s = [0, 0]; for (let k = 1; k <= NT; k++) { const a = Fs[k - 1], b = Fs[k], p = 2 * l * ts[k - 1], q = 2 * l * ts[k]; s = [s[0] + ht / 2 * (a * Math.cos(p) + b * Math.cos(q)), s[1] + ht / 2 * (a * Math.sin(p) + b * Math.sin(q))]; } return s; };
+    const size = Math.max(...curveW(ZER[0], false).W.map(v => Math.hypot(v[0], v[1]))), closes = Math.max(...ZER.slice(0, 6).map(g => Math.hypot(...full(g)) / size));
+    $('yChk').innerHTML = `<b>✓</b> the whole integral ∫ u² over the line is Ξ(λ) from the shifted contour to ${dE.toExponential(0)} at λ = 15.5, 23.7, 33.3; the zeros below 55 (${ZER.length}) are ` +
+      `${ZER.map(t => t.toFixed(3)).join(', ')}, the Krein signs alternating from + at the first; at each of the first six the whole integral, the end of W, is ${closes.toExponential(0)} of the curve's size or less: the curve closes.`; })();
+  $('yL').oninput = () => { lam = +$('yL').value; atZero = -1; anim.pause(); draw(); };
+  $('yNext').onclick = () => { atZero = (atZero + 1) % ZER.length; anim.pause(); draw(); };
+  const anim = looper('yPlay', () => { atZero = -1; lam += dir * 0.006; if (lam > 52 || lam < 12) dir = -dir; $('yL').value = lam; draw(); });
+  addEventListener('resize', () => { build(); draw(); }); draw();
+})();
+
+/* ---------------- 16. the Hilbert–Pólya metric: archimedean times arithmetic ---------------- */
+(function () {
+  const {Xi, zerosTo, dzeta, GR, GR32} = HP, ZER = zerosTo(100);
+  const data = ZER.map((g, n) => { const d = Xi(g, 0.75, true), k = Math.hypot(d[0], d[1]), A = (g * g + 0.25) / 2 * GR(g), z = dzeta(g); return {g, n, dx: d, k, A, z, sign: -Math.sign(d[0])}; });
+  let S, pal, sel = 0, tick = 0;
+  function build() { S = setup('cM', 0.5); pal = PAL(); }
+  function draw() {
+    const g = S.g, W = S.W, H = S.H; g.fillStyle = pal.panel; g.fillRect(0, 0, W, H);
+    // the critical line, each zero a bead: colour its Krein sign, size its weight
+    const lx = 70, ly0 = H - 30, ly1 = 40, LY = t => ly0 - (t / 100) * (ly0 - ly1), lmax = Math.log10(data[0].k), lmin = Math.log10(data[data.length - 1].k);
+    g.strokeStyle = rgba(pal.ink, 0.4); g.lineWidth = 1.5; g.beginPath(); g.moveTo(lx, ly0); g.lineTo(lx, ly1); g.stroke();
+    data.forEach(d => { const s = 3 + 13 * (Math.log10(d.k) - lmin) / (lmax - lmin), y = LY(d.g), on = d.n === sel; g.beginPath(); g.arc(lx, y, s, 0, 2 * Math.PI);
+      g.fillStyle = d.sign > 0 ? rgba(pal.hi, on ? 1 : 0.8) : rgba(pal.matter, on ? 1 : 0.8); g.fill(); if (on) { g.strokeStyle = pal.photon; g.lineWidth = 2.5; g.stroke(); } });
+    g.fillStyle = pal.muted; g.font = '10.5px ' + css('--mono'); [0, 25, 50, 75, 100].forEach(v => g.fillText(v, lx - 34, LY(v) + 4)); g.fillText('γ', lx - 34, ly1 - 12);
+    g.font = '11px ' + css('--sans'); g.fillText('the zeros: + red, − blue,', lx + 22, ly0 - 22); g.fillText('size the log of the weight', lx + 22, ly0 - 8);
+    // the weights against γ: from the kernel (dots) and the archimedean factor alone (line)
+    const px0 = 230, px1 = W * 0.62, py0 = 40, py1 = H - 34, PX = t => px0 + (t - 10) / 90 * (px1 - px0), lo = -32, hi = 0, PY = v => py1 - (v - lo) / (hi - lo) * (py1 - py0);
+    g.strokeStyle = pal.line; g.lineWidth = 1; g.strokeRect(px0, py0, px1 - px0, py1 - py0);
+    g.beginPath(); for (let t = 10; t <= 100; t += 0.5) { const v = Math.log10((t * t + 0.25) / 2 * GR(t)); t > 10 ? g.lineTo(PX(t), PY(v)) : g.moveTo(PX(t), PY(v)); } g.strokeStyle = pal.accent; g.lineWidth = 1.8; g.stroke();
+    data.forEach(d => { g.beginPath(); g.arc(PX(d.g), PY(Math.log10(d.k)), d.n === sel ? 5.5 : 3.6, 0, 2 * Math.PI); g.fillStyle = d.sign > 0 ? pal.hi : pal.matter; g.fill(); });
+    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText('log₁₀ of the weight |Ξ′(γ)| from Pólya\'s kernel (dots), and of the archimedean factor A(γ) = (γ² + ¼)/2 · |Γℝ(½ + iγ)| (line)', px0, py0 - 8);
+    g.font = '10.5px ' + css('--mono'); [10, 25, 50, 75, 100].forEach(v => g.fillText(v, PX(v) - 6, py1 + 14)); [0, -10, -20, -30].forEach(v => g.fillText(v, px0 - 26, PY(v) + 4));
+    // what is left: the arithmetic factor |ζ′(ρ)|
+    const qx0 = px1 + 46, qx1 = W - 18, qy0 = 40, qy1 = H - 34, QX = t => qx0 + (t - 10) / 90 * (qx1 - qx0), zmax = Math.max(...data.map(d => d.k / d.A)) * 1.1, QY = v => qy1 - v / zmax * (qy1 - qy0);
+    g.strokeStyle = pal.line; g.strokeRect(qx0, qy0, qx1 - qx0, qy1 - qy0);
+    data.forEach(d => { const v = d.k / d.A, x = QX(d.g); g.fillStyle = d.n === sel ? pal.photon : rgba(d.sign > 0 ? pal.hi : pal.matter, 0.75); g.fillRect(x - 2.5, QY(v), 5, qy1 - QY(v)); });
+    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText('what the metric leaves: |Ξ′(γ)|/A(γ) = |ζ′(ρ)|', qx0, qy0 - 8);
+    g.font = '10.5px ' + css('--mono'); [25, 50, 75, 100].forEach(v => g.fillText(v, QX(v) - 6, qy1 + 14));
+    const d = data[sel];
+    g.fillStyle = pal.ink; g.font = '12.5px ' + css('--sans'); g.fillText(`γ${sel + 1} = ${d.g.toFixed(6)}: Krein norm ${d.sign > 0 ? '+' : '−'}, weight ${d.k.toExponential(4)} = A(γ) · |ζ′(ρ)| = ${d.A.toExponential(4)} · ${d.z.toFixed(5)}`, 14, 22);
+    $('mOut').textContent = `γ${sel + 1}`;
+  }
+  build(); thms('mThm', 'hpmetric');
+  (() => { const rel = Math.max(...data.map(d => Math.abs(d.k / (d.A * d.z) - 1))), im = Math.max(...data.map(d => Math.abs(d.dx[1]) / d.k));
+    const alt = data.every((d, i) => !i || d.sign === -data[i - 1].sign), first = data[0].sign > 0;
+    const gam = Math.max(...[3, 14.13, 40, 99].map(t => Math.abs(GR(t) * GR32(t) / (Math.sqrt(2) / Math.sqrt(Math.cosh(Math.PI * t))) - 1)));
+    const x0 = Xi(0, 0)[0], ratio = data[data.length - 1].k / x0;
+    $('mChk').innerHTML = `<b>✓</b> at all ${data.length} zeros below 100 the weight from Pólya's kernel, on the shifted line, equals (γ² + ¼)/2 · |Γℝ(½ + iγ)| · |ζ′(ρ)| from the Dirichlet series to ${rel.toExponential(0)}, ` +
+      `two computations that share nothing; Ξ′ is real there to ${im.toExponential(0)}; the Krein signs alternate (${alt}) from + at the first (${first}); |Γℝ(½ + iγ)| · |Γℝ(3/2 + iγ)| = √2/√cosh(πγ) to ${gam.toExponential(0)}. ` +
+      `Every eigenfunction has ∫|u_γ|² = Ξ(0) = ${x0.toFixed(6)}, while the weight falls to ${ratio.toExponential(1)} of that by γ = ${data[data.length - 1].g.toFixed(1)}: the metric is not bounded below by L².`; })();
+  $('cM').addEventListener('click', ev => { const r = $('cM').getBoundingClientRect(), py = ev.clientY - r.top, lx = 70, ly0 = S.H - 30, ly1 = 40, t = (ly0 - py) / (ly0 - ly1) * 100;
+    let best = 0; data.forEach((d, i) => { if (Math.abs(d.g - t) < Math.abs(data[best].g - t)) best = i; }); sel = best; draw(); });
+  const anim = looper('mPlay', () => { if (++tick % 40 === 0) { sel = (sel + 1) % data.length; draw(); } });
   addEventListener('resize', () => { build(); draw(); }); draw();
 })();
 </script>
