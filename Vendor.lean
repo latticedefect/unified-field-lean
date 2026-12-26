@@ -13536,6 +13536,7 @@ import Vendor.Whole.Dec25.PositiveGeometry.Cosmohedron
 import Vendor.Whole.Dec25.PositiveGeometry.PenroseLenses
 import Vendor.Whole.Dec25.PositiveGeometry.PenroseLightCone
 import Vendor.Whole.Dec25.PositiveGeometry.LensFrobenius
+import Vendor.Whole.Dec25.PositiveGeometry.LensIndex
 import Vendor.Whole.Dec25.HalphenFlow.ClosedUniverse
 import Vendor.Whole.Dec25.HalphenFlow.UniverseLife
 import Vendor.Whole.Dec25.HalphenFlow.Halphen
