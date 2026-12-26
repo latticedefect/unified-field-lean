@@ -3675,3 +3675,46 @@ which corrects the 0.3 to 0.7 of 10.65 (that was mostly light's share).
 
 Live figures below: the six mutations that turn the `Gr(3, 8)` seed into `E₈`, with its 240 roots made in the page by the Weyl group; the period-6 ladder of
 determinants, each computed exactly; Mertens' function rebuilt from the zeros' residues, more zeros fitting better.
+
+### 10.68 The 26th, V: the Grassmannian ladder is a ladder of singularities
+
+Tom asked what the biggest discovery was that we had ignored, and then, to the answer: "Prove and wire it", "Lean theorem for every b, plus the
+joins to the Poincaré note and icosians". `Vendor/Whole/Dec26/GrassmannCluster/Milnor.lean`, 17 theorems, standard axioms.
+
+**The identity.** The surface singularity `z² + x³ + y^(b+1) = 0` has `2b` vanishing cycles. Sebastiani and Thom's theorem gives its Seifert form
+as the tensor product of those of `x³` (the chain `A₂`) and `y^(b+1)` (the chain `A_b`), each `1` on the diagonal and `−1` just above it, and its
+Milnor lattice is `V + Vᵀ`: a `2 × b` grid with edges down each column, along each row and on one diagonal, the same edges as the rectangle seed of
+`Gr(3, b + 4)`, and the signs `(−1)^(i+j)` turn its `−1`s into the seed's `+1`s. `milnor_ladder` proves this entry by entry for every `b`, and
+`milnor_iso_ladder` states it as an integral congruence, so every theorem of the ladder is a theorem about the singularities: `x³ + y², x³ + y³,
+x³ + y⁴, x³ + y⁵` are `A₂, D₄, E₆, E₈`, the quotients of `ℂ²` by the binary cyclic, quaternion, tetrahedral and icosahedral groups; `x³ + y⁶` is the
+simple elliptic `E₈ ⊕ 0²`; `x³ + y⁷` is Arnold's exceptional `E₁₂`, `E₈ ⊕ U ⊕ U` (`milnor_base`); every six more powers of `y` add `E₈ ⊕ U ⊕ U`
+(`milnor_step`, `milnor_frame`); and the determinant is `1, 3, 4, 3, 1, 0` by `b mod 6` (`milnor_det`).
+
+**What the singularities explain, classically and not in Lean.** The determinant of a Milnor lattice is the order of the first homology of the
+singularity's link, here the Brieskorn manifold `Σ(2, 3, b + 1)`, and `0` when that homology is infinite. So the period 6 is the arithmetic of
+`b + 1` against 2 and 3: the link is a homology sphere, determinant 1, exactly when `b + 1` is prime to 6, and the two null directions at `b ≡ 5`
+are the two loops of `Σ(2, 3, 6m)` (two eigenvalues 1 of the monodromy). The rungs `x³ + y^(6χ−1)` are the Milnor fibres that Gompf's nucleus
+decomposition finds inside the elliptic surfaces, `E(χ) = N(χ) ∪ M(2, 3, 6χ − 1)`: for every `χ` the rung is a piece of an actual elliptic surface,
+the map `SurfaceMap.lean` lists as missing for `χ ≥ 2`. Jensen, King and Su tie `Gr(k, n)` to the curve `x^k = y^(n−k)` at the level of categories;
+the lattice identity here is proved without that.
+
+**The joins.** The `E₈` singularity's lattice is congruent over ℤ to the lattice of the 120 unit icosians with the golden-twisted norm
+(`milnor_icosian`, through the certificate `RH.Cert.IcosianE8.icosian_isometric_E8`, with `IsoZ.symm` added for it) and to the `Gr(3, 8)` seed's;
+it is unimodular (`milnor_E8_det`), the link's `H₁ = 0`. Klein's three invariants of the binary icosahedral group, of degrees 12, 20 and 30 (the
+vertices, faces and edges of the icosahedron), satisfy `T² + H³ = 1728 f⁵` (`klein_relation`), which after scaling is `z² + x³ + y⁵ = 0`: the
+quotient of `ℂ²` by the icosians is the `E₈` singularity. They are fixed by the order-5 element (`klein_order_five`); their invariance under the
+whole group is Klein's and not in the file. This closes three rows of the Poincaré note (`intake/raw/plans_2026-12-12/poincare_em/NOTES.md`): page
+5's `Q_f ≅ −E₈`, which the note had as "the root lattice, not this Milnor fibre", page 1's `I*` as the icosians rather than the manifold, and page
+6's Molien degrees 12, 20, 30 with the relation in degree 60.
+
+**What it teaches.** The tree had met `E₈` five ways: the root lattice (`hopf_e8`, `h4_fold`), the icosians, the `Gr(3, 8)` cluster lattice, the
+frame of the rational elliptic surface, and now the vanishing cycles of the singularity whose link is Poincaré's sphere. The singularity says why
+each is `E₈`: the icosians are a finite subgroup of `SU(2)`, the quotient is the singularity (Klein), its vanishing cycles are the `E₈` diagram
+(Brieskorn, McKay), its Seifert form is the Grassmannian grid (Sebastiani and Thom), and its Milnor fibre sits in the elliptic surface (Gompf). The
+ladder of Grassmannians, the ladder of elliptic surfaces and the ladder of Brieskorn manifolds `Σ(2, 3, q)` are one ladder. A reading, not a
+theorem: a singularity is a point defect, its Milnor lattice is what the defect can hold, and climbing the ladder deepens the defect by `y⁶` at a
+time.
+
+**Checks.** Every theorem's `#print axioms` is standard; the identity is by the kernel for every `b` through a case split, built under memguard in
+17 s. Computed before the Lean: the identity for every `b` up to 40, Klein's relation and its order-5 invariance as integer polynomials. Live figure
+below: the Milnor lattice and the seed's form side by side for the `b` on the slider.

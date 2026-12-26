@@ -98,7 +98,7 @@ is what was checked.
 |---|---|---|
 | 1 | `M_γ(n) = {λ ∈ ℂ² : λ†λ = 2E_n}/I*`, `E_n = 120 m_e c²/(απ²) · n/(n−1)` | physics |
 | 1 | `r_n`, `E_*`, `R = 2ħc/E_*`, `g_n = R²/(2E_n) g_shell`, `ds² = −c²dt² + g_n` | physics |
-| 1 | `M_γ ≅ S³/I* ≅ Σ(2,3,5)`, `π₁ ≅ I*`, `H_k ≅ H_k(S³)` | classical; the record has `I*` as the 120 unit icosians (`plans_2026-10-31/golden_icosian/IcosianGroup.lean`), not the quotient manifold |
+| 1 | `M_γ ≅ S³/I* ≅ Σ(2,3,5)`, `π₁ ≅ I*`, `H_k ≅ H_k(S³)` | classical; the record has `I*` as the 120 unit icosians (`plans_2026-10-31/golden_icosian/IcosianGroup.lean`), not the quotient manifold; 2026-12-26: `ℂ²/I*` is the `E₈` singularity by Klein's relation `T² + H³ = 1728 f⁵` (`RH.GrassmannCluster.klein_relation`), and its lattice is the icosian lattice (`milnor_icosian`); the manifold itself is still not in the record |
 | 1 | `V = 2π²R³/120`, `Scal = 6/R²`, `E_* = (m_e c²/α)(2R³/V)` | volume checked (p.5 row); rest physics |
 | 1 | `E_n`, `cB_n` on the frame `X_a = λe_a/R`; `τ = ωt`, `ω = 2c/R`, `A_n² = E_n/(ε₀V)`; the four Maxwell equations; `E·B = 0`, `|E| = c|B|`, `u_n = E_n/V`, `∫u = E_n`, `S = −cuX₃`, `|S|/u = c` | physics (left-invariant frame on `S³`, `curl X_a = −(2/R)X_a`) |
 | 1 | Corollary: `S = −cuX₃`, `0 < ∮ dℓ ≤ πR` on Seifert fibres | physics |
@@ -109,10 +109,10 @@ is what was checked.
 | 4 | `∫_{−∞}^{∞} c dt/a(t) = 2π`; `e^{iη(t)} = (2c + iAt)/(2c − iAt)`, `η = 2 arctan(At/2c)` | checked by hand; none |
 | 4 | the Λ box (`u = 0` / `u = E_n/V`, `Q_total = 0`, `Scal = 6/R²`) | physics |
 | 5 | `Vol(M) = π²a³/60 = ζ(2)a³/10 = (a³/10) ∏_p (1 − p⁻²)⁻¹` | checked; `ζ(2)` and its Euler product are Mathlib (`riemannZeta_two`, `riemannZeta_eulerProduct_tprod`); not on a route |
-| 5 | `Σ(2,3,5) ≅ {x²+y³+z⁵ = 0} ∩ S⁵_ε`; `μ(f) = (2−1)(3−1)(5−1) = 8`, `Q_f ≅ −E₈` | classical (Milnor, Brieskorn); the record's `E₈` (`hopf_e8`, `h4_fold`, `golden_icosian`) is the root lattice, not this Milnor fibre |
-| 5 | `π₁(Σ(2,3,5)) ≅ SL(2, F₅)`, `|π₁| = 120`, `H₁ = 0` | classical |
+| 5 | `Σ(2,3,5) ≅ {x²+y³+z⁵ = 0} ∩ S⁵_ε`; `μ(f) = (2−1)(3−1)(5−1) = 8`, `Q_f ≅ −E₈` | classical (Milnor, Brieskorn); the record's `E₈` (`hopf_e8`, `h4_fold`, `golden_icosian`) is the root lattice, not this Milnor fibre; **joined 2026-12-26**: `Q_f` with its sign flipped is `RH.GrassmannCluster.milnorBP 2 4`, the Sebastiani–Thom form, and it is `E₈` (`milnor_E8`), congruent over ℤ to the icosian lattice and to the `Gr(3, 8)` seed (`milnor_icosian`), unimodular (`milnor_E8_det`): the record's `E₈` is this Milnor fibre's lattice (`Vendor/Whole/Dec26/GrassmannCluster/Milnor.lean`; the Milnor fibre itself is not in Mathlib) |
+| 5 | `π₁(Σ(2,3,5)) ≅ SL(2, F₅)`, `|π₁| = 120`, `H₁ = 0` | classical; `H₁ = 0` is read off the unimodular Milnor lattice, `milnor_E8_det` (2026-12-26) |
 | 5 | `Ω = ∏_p p^∞`; `D_5 = 60 = exp(I*)`; `D_B → 0` in `Ẑ` | classical (exponent of `I*` is 60) |
-| 6 | Molien series `(1+q³⁰)/((1−q¹²)(1−q²⁰))`, `Vol = 2π²a³ lim (1−q)²H(q)` | checked (`1/120`) |
+| 6 | Molien series `(1+q³⁰)/((1−q¹²)(1−q²⁰))`, `Vol = 2π²a³ lim (1−q)²H(q)` | checked (`1/120`); the degrees 12, 20, 30 are Klein's invariants `f, H, T`, and the relation in degree 60 is `T² + H³ = 1728 f⁵` (`RH.GrassmannCluster.klein_relation`, 2026-12-26) |
 | 6 | `Res_{3/2} Z_M = a³/240`, `Res_{1/2} Z_M = a/480`, `a² = Res_{3/2}/(2 Res_{1/2})` | checked by hand; none |
 | 6–7 | Q6–Q13: `a(t) = a_min + c²t²/(4a_min)`, `V_min`, `β = πc⁴/(160 G a_min)`, `ℰ_min`, `M`, `r_s = (π/80) a_min`, `V_min/(4πr_s³/3) = 6400/π²`, `M` from residues, `B = πr_s²/(ℓ_P² ln 2)`, `V_min ∝ B^{3/2}` | physics; `6400/π²` checked |
 | 8 | `U = {P : F ⊢ P}`, `D`, `v(P)`, `v(¬P) = 1 − v(P)` | elementary logic; none |

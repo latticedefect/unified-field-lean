@@ -34,7 +34,7 @@ AXF = P('dag', 'viewer', 'dec25.axioms.out')
 GAX = P('dag', 'viewer', 'gallery.axioms.out')
 GIMPORTS = ['Vendor.Whole.Dec26.GeneratorSquare.Square', 'Vendor.Whole.Dec24.GravityLaw.Evolution', 'Vendor.Whole.Dec24.GravityLaw.WaveBasis.Laplacian',
             'Vendor.Whole.Dec22.HartnollAdelic.WaveCount', 'Vendor.Whole.Dec25.AbcStacking.CornerWave', 'Vendor.Whole.Dec25.AbcStacking.TwistedNode',
-            'Vendor.Whole.Dec25.AbcStacking.SpinPrime', 'Vendor.Whole.Dec26.GrassmannCluster.SurfaceMap']
+            'Vendor.Whole.Dec25.AbcStacking.SpinPrime', 'Vendor.Whole.Dec26.GrassmannCluster.SurfaceMap', 'Vendor.Whole.Dec26.GrassmannCluster.Milnor']
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 sys.path.insert(0, P('scripts'))
 import viewer_nav
@@ -75,9 +75,9 @@ LEAN = {
     'spike': ['RH.ColeyProblems.spike_isVacuum', 'RH.ColeyProblems.spike_velocity', 'RH.ColeyProblems.spike_true', 'RH.ColeyProblems.spike_not_uniform',
               'RH.ColeyProblems.spike_profile', 'RH.ColeyProblems.spike_decoupling_time', 'RH.ColeyProblems.speedSq_mob', 'RH.ColeyProblems.periodic_spike'],
     'mutate': ['RH.GrassmannCluster.path38', 'RH.GrassmannCluster.companion_B6', 'RH.GrassmannCluster.gr38_typeE8', 'RH.GrassmannCluster.gr38_lattice', 'RH.GrassmannCluster.allPlus_grid_2_4', 'RH.GrassmannCluster.A38_E8'],
-    'ladder': ['RH.GrassmannCluster.grid_to_penta', 'RH.GrassmannCluster.ladder_base', 'RH.GrassmannCluster.ladder_step', 'RH.GrassmannCluster.U_split', 'RH.GrassmannCluster.frame_base', 'RH.GrassmannCluster.frame_step', 'RH.GrassmannCluster.frame_chi2', 'RH.GrassmannCluster.ladder_det_mod6'],
+    'ladder': ['RH.GrassmannCluster.grid_to_penta', 'RH.GrassmannCluster.ladder_base', 'RH.GrassmannCluster.ladder_step', 'RH.GrassmannCluster.U_split', 'RH.GrassmannCluster.frame_base', 'RH.GrassmannCluster.frame_step', 'RH.GrassmannCluster.frame_chi2', 'RH.GrassmannCluster.ladder_det_mod6', 'RH.GrassmannCluster.milnor_ladder', 'RH.GrassmannCluster.milnor_base', 'RH.GrassmannCluster.milnor_det'],
     'spectrum': ['RH.GrassmannCluster.grid_snake', 'RH.GrassmannCluster.penta_eq', 'RH.GrassmannCluster.penta_split', 'RH.GrassmannCluster.Dinv_corner', 'RH.GrassmannCluster.ladder_values', 'RH.GrassmannCluster.det_penta_periodic', 'RH.GrassmannCluster.ladder_periodic'],
-    'pencil': ['RH.GrassmannCluster.fibre_section', 'RH.GrassmannCluster.frameB_perp', 'RH.GrassmannCluster.frame_E8', 'RH.GrassmannCluster.ns_basis', 'RH.GrassmannCluster.perp_mem_span', 'RH.GrassmannCluster.gr38_is_frame', 'RH.GrassmannCluster.frame_roots', 'RH.GrassmannCluster.frame_height_pos', 'RH.GrassmannCluster.plucker_roots'],
+    'pencil': ['RH.GrassmannCluster.fibre_section', 'RH.GrassmannCluster.frameB_perp', 'RH.GrassmannCluster.frame_E8', 'RH.GrassmannCluster.ns_basis', 'RH.GrassmannCluster.perp_mem_span', 'RH.GrassmannCluster.gr38_is_frame', 'RH.GrassmannCluster.frame_roots', 'RH.GrassmannCluster.frame_height_pos', 'RH.GrassmannCluster.plucker_roots', 'RH.GrassmannCluster.milnor_icosian', 'RH.GrassmannCluster.klein_relation'],
 }
 
 
@@ -486,6 +486,10 @@ The block picture is that decomposition, and the bars are the page's count of th
 of signature (10χ − 2, 2χ − 2). Up to sign this is Shioda's frame lattice ⟨O, F⟩^⊥ of an elliptic surface with χ(𝒪) = χ, whose Euler number is 12χ. χ = 1 is the rational elliptic surface of picture IV;
 χ = 2 is E₈ ⊕ E₈ ⊕ U ⊕ U, the lattice of elliptic K3 surfaces (<code>frame_chi2</code>). That a rung is the frame of an actual surface is proved for χ = 1 only (<code>gr38_is_frame</code>). For χ ≥ 2 the tree has the
 lattice and no surface. The determinant ribbon is <code>ladder_det_mod6</code>.</p>
+<p class="note">The same forms are the vanishing cycles of the singularities <i>z</i>² + <i>x</i>³ + <i>y</i>^(<i>b</i>+1) = 0: by Sebastiani and Thom their Milnor lattice is the tensor product of the
+chains A₂ and A_<i>b</i>, the 2 × <i>b</i> grid, and with the cycles signed by (−1)^(<i>i</i>+<i>j</i>) it is the seed's form entry by entry for every <i>b</i> (<code>milnor_ladder</code>). So the first rungs are
+the singularities <i>x</i>³ + <i>y</i>², …, <i>x</i>³ + <i>y</i>⁵, and <i>x</i>³ + <i>y</i>⁷ is Arnold's E₁₂ (<code>milnor_base</code>). Classically the determinant on the ribbon is the order of the first homology
+of the link Σ(2, 3, <i>b</i> + 1), 1 exactly when <i>b</i> + 1 is prime to 6 (<code>milnor_det</code>), and the rungs are the Milnor fibres that Gompf finds inside the elliptic surfaces.</p>
 <div class="chk" id="lChk"></div></div><div class="thm" id="lThm"></div></div>
 </section>
 
@@ -518,7 +522,8 @@ sixteen members, coloured round the pencil's circle of real parameters, and one 
 a fibre <i>F</i> = 3<i>H</i> − Σ<i>E</i>ᵢ and the ninth point's curve a section <i>O</i> = <i>E</i>₉: <i>F</i>² = 0, <i>O</i>² = −1, <i>F</i> · <i>O</i> = 1 (<code>fibre_section</code>). The eight classes
 <i>E</i>₁ − <i>E</i>₂, …, <i>E</i>₇ − <i>E</i>₈, <i>H</i> − <i>E</i>₁ − <i>E</i>₂ − <i>E</i>₃ are orthogonal to <i>O</i> and <i>F</i> (<code>frameB_perp</code>) with Gram matrix −E₈ (<code>frame_E8</code>). With <i>O</i> and <i>F</i> they are a
 ℤ-basis of the Néron–Severi lattice (<code>ns_basis</code>, <code>perp_mem_span</code>), so the frame is E₈(−1), with 240 roots (<code>frame_roots</code>). It is the lattice of the Gr(3, 8) seed with the sign flipped
-(<code>gr38_is_frame</code>): picture I's E₈ is this surface's. Its Mordell–Weil height is positive definite (<code>frame_height_pos</code>).</p>
+(<code>gr38_is_frame</code>): picture I's E₈ is this surface's. Its Mordell–Weil height is positive definite (<code>frame_height_pos</code>). The same E₈ is the lattice of the 120 unit icosians and of the singularity <i>z</i>² + <i>x</i>³ + <i>y</i>⁵ = 0,
+whose equation Klein's invariants of the icosahedral group satisfy, <i>T</i>² + <i>H</i>³ = 1728 <i>f</i>⁵ (<code>milnor_icosian</code>, <code>klein_relation</code>).</p>
 <p class="note">Right, the base ℙ¹ as a disc whose rim is the real pencil. Marked on it are the members with a singular point, the roots of the pencil's discriminant, a polynomial of degree 12 that the page computes as
 a 6 × 6 resultant. In general position there are twelve, each a cubic with one node, and twelve is the Euler number of the surface, 2 + rank NS. Below, the 56 Plücker coordinates Δᵢⱼₖ, the
 3 × 3 minors of the matrix. Each goes to the root <i>H</i> − <i>E</i>ᵢ − <i>E</i>ⱼ − <i>E</i>ₖ, the class of the line through points <i>i</i>, <i>j</i>, <i>k</i>, and the 56 are distinct roots of the frame

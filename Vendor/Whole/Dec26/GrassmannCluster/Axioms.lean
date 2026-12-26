@@ -7,6 +7,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.SurfaceMap
 import Vendor.Whole.Dec26.GrassmannCluster.Friezes
 import Vendor.Whole.Dec26.GrassmannCluster.Leech
 import Vendor.Whole.Dec26.GrassmannCluster.X1152
+import Vendor.Whole.Dec26.GrassmannCluster.Milnor
 
 /-! The axioms of the GrassmannCluster theorems (`lake env lean Vendor/Whole/Dec26/GrassmannCluster/Axioms.lean`). -/
 
@@ -69,3 +70,20 @@ import Vendor.Whole.Dec26.GrassmannCluster.X1152
 #print axioms RH.GrassmannCluster.x1152_embedding
 #print axioms RH.GrassmannCluster.IsoZ.embed
 #print axioms RH.GrassmannCluster.x1152_in_rung
+#print axioms RH.GrassmannCluster.IsoZ.symm
+#print axioms RH.GrassmannCluster.milnorSign_sq
+#print axioms RH.GrassmannCluster.arrow_pair
+#print axioms RH.GrassmannCluster.milnor_ladder
+#print axioms RH.GrassmannCluster.milnor_iso_ladder
+#print axioms RH.GrassmannCluster.milnor_base
+#print axioms RH.GrassmannCluster.milnor_step
+#print axioms RH.GrassmannCluster.milnor_frame
+#print axioms RH.GrassmannCluster.milnorSign_det
+#print axioms RH.GrassmannCluster.milnor_det
+#print axioms RH.GrassmannCluster.milnor_E8
+#print axioms RH.GrassmannCluster.cert_E8_eq
+#print axioms RH.GrassmannCluster.icosian_iso_E8
+#print axioms RH.GrassmannCluster.milnor_icosian
+#print axioms RH.GrassmannCluster.milnor_E8_det
+#print axioms RH.GrassmannCluster.klein_relation
+#print axioms RH.GrassmannCluster.klein_order_five

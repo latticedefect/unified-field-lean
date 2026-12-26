@@ -1608,6 +1608,19 @@ the fan triangulation of `RH.PositiveGeometry`'s `Tri`; at its frieze point ever
 on its interior vertices the lens form `RH.LensIndex.rowForm` is the `Gr(2, n)` cluster lattice `A_{n−3}` (`fan_lens_form`).
 Not joined: other triangulations' quivers (flips as mutations), which need the diagonals of a `Tri`.
 
+**And the singularities (Tom: "Prove and wire it", "Lean theorem for every b, plus the joins to the Poincaré note and icosians"),**
+`GrassmannCluster/Milnor.lean`: the `Gr(3, b + 4)` seed is the singularity `z² + x³ + y^(b+1)`. Its Milnor lattice by Sebastiani–Thom, the
+Kronecker product of the Seifert forms of `A₂` and `A_b` symmetrized, signed by `(−1)^(i+j)`, is the seed's all-plus form entry by entry for every
+`b` (`milnor_ladder`, `milnor_iso_ladder`), so the ladder's theorems are about the singularities: `x³ + y², x³ + y³, x³ + y⁴, x³ + y⁵` are `A₂, D₄,
+E₆, E₈`, `x³ + y⁶` the simple elliptic `E₈ ⊕ 0²`, `x³ + y⁷` Arnold's `E₁₂` with `E₈ ⊕ U ⊕ U` (`milnor_base`); `y^(b+1) → y^(b+7)` adds `E₈ ⊕ U ⊕ U`
+(`milnor_step`, `milnor_frame`); the determinant is `1, 3, 4, 3, 1, 0` by `b mod 6` (`milnor_det`). Joined: the `E₈` singularity's lattice is the
+lattice of the 120 unit icosians (`milnor_icosian`, through `RH.Cert.IcosianE8.icosian_isometric_E8`), unimodular (`milnor_E8_det`), and Klein's
+invariants of `I*` of degrees 12, 20, 30 satisfy `T² + H³ = 1728 f⁵`, the `E₈` singularity's equation (`klein_relation`; fixed by the order-5
+element, `klein_order_five`). This answers the Poincaré note (`intake/raw/plans_2026-12-12/poincare_em/NOTES.md`, p. 5), which had the record's `E₈`
+as "the root lattice, not this Milnor fibre". Not joined: Sebastiani–Thom itself (the Milnor lattice is defined by its formula; Mathlib has no Milnor
+fibres), the invariance of Klein's forms under all of `I*`, `H₁` of the links `Σ(2, 3, b + 1)` (classically the determinant), and Gompf's nucleus
+decomposition `E(χ) = N(χ) ∪ M(2, 3, 6χ − 1)`, which would make the rungs for `χ ≥ 2` pieces of elliptic surfaces (the map `SurfaceMap` lacks).
+
 ## 36. Von Koch for every number field: the zero density and the Riesz explicit formula, 2026-12-26
 
 Tom: "Close both nodes", "Build explicit_formula for ψ_K and zero_density by Jensen, closing von Koch for K". Searched first:

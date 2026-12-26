@@ -1615,7 +1615,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   triality is that shift on each `D₄` (`lisi_tri_eq_rot2`); `Gr(3, 8)` is two `Gr(3, 6)` and a seam, `E₈` two `D₄` glued, and
   triality turns the three glue classes, `240 = 48 + 3 · 64` (`halves_D4`, `glueClass_tri`, `glue_root_counts`); up the
   ladder `Gr(3, b + 4)` the determinant of the all-plus form repeats with period 6, `1, 3, 4, 3, 1, 0`, through `A₂, D₄, E₆,
-  E₈` and the elliptic form (`ladder_periodic`, `ladder_det_mod6`).
+  E₈` and the elliptic form (`ladder_periodic`, `ladder_det_mod6`). Each six more particles add `E₈ ⊕ U ⊕ U` orthogonally, so the rungs
+  `Gr(3, 6χ + 2)` are the frame lattices `E₈^χ ⊕ U^(2χ−2)` of elliptic surfaces (`ladder_step`, `frame_step`), and for `χ = 1` the map is proved:
+  eight points of the plane give the rational elliptic surface, whose frame is the `Gr(3, 8)` lattice and whose lines through three of the points
+  are its 56 Plücker coordinates (`gr38_is_frame`, `plucker_roots`). The ladder is also a ladder of singularities: for every `b` the Milnor lattice
+  of `z² + x³ + y^(b+1)`, Sebastiani and Thom's tensor product of the Seifert forms of `A₂` and `A_b`, is the seed's form up to the signs
+  `(−1)^(i+j)` (`milnor_ladder`), so `x³ + y², …, x³ + y⁵` are `A₂, D₄, E₆, E₈`, `x³ + y⁶` the simple elliptic one and `x³ + y⁷` Arnold's `E₁₂`
+  (`milnor_base`, `milnor_det`); the `E₈` singularity's lattice is the lattice of the 120 unit icosians, and Klein's invariants of the icosahedral
+  group satisfy its equation, `T² + H³ = 1728 f⁵` (`milnor_icosian`, `klein_relation`).
 - **One engine under two families of proofs.** OpenAI's proofs and Alpöge's run on the same object, a price on tensors
   placed at points of the plane, and the two prices charge the same width (`RH.PictureJoins.width_eq_w844658`). More on this
   below.

@@ -182,12 +182,13 @@ FILES = [D25 + f + '.lean' for f in [
                                               'TwinNode/TwinNode', 'TwinNode/Pascal', 'TwinNode/Shadows', 'TwinNode/TwoSigns',
                                               'TwinNode/ThreePerms', 'TwinNode/SpinCorner',
                                               'GrassmannCluster/GrassmannE8', 'GrassmannCluster/Triality', 'GrassmannCluster/Seam', 'GrassmannCluster/Ladder',
+                                              'GrassmannCluster/LadderLattice', 'GrassmannCluster/SurfaceMap', 'GrassmannCluster/Milnor',
                                               'DiracTwistor/DiracTwistor', 'DiracTwistor/GammaMatrices', 'DiracTwistor/KerrSpinor', 'DiracTwistor/TwistorOperator',
                                               'DiracTwistor/RotorSpinor', 'DiracTwistor/SpinorSheet', 'LightCoupling/DressedLight']] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
 # every theorem a section of the page names, by its last component; the generator stops if one is missing or not proved
-CITED = ['gr38_typeE8', 'gr38_lattice', 'gr47_typeE6', 'gr48_elliptic_E7', 'gr39_elliptic_E8', 'gr36_star', 'lisi_tri_eq_rot2', 'halves_D4', 'A38_E8', 'glueClass_tri', 'glue_root_counts', 'penta_eq', 'det_penta_periodic', 'ladder_periodic', 'ladder_det_mod6', 'weyl_field', 'every_spin', 'dirac_iff', 'dirac_of_twistor', 'kerr_spinor', 'kerr_potential_is_spinor', 'twistorEq_iff', 'diracPart_twistor', 'dotR_rotorOf', 'gam_comm', 'kerr_two_rotors', 'kerr_opposite_iff', 'dotR_hopf', 'spinor_sheet_gap', 'residue_rho', 'residue_zero', 'rect_explicit', 'inv_norm_rho_deriv_le', 'hpForm_lower_of_weakMertens', 'mertens_omega_of_zero', 'mertens_not_littleO', 'steps_is_mean', 'every_coupling', 'light_at_167', 'not_measured', 'avg_closer', 'clean_again',
+CITED = ['ladder_step', 'frame_step', 'gr38_is_frame', 'plucker_roots', 'milnor_ladder', 'milnor_base', 'milnor_step', 'milnor_det', 'milnor_icosian', 'milnor_E8_det', 'klein_relation', 'klein_order_five', 'gr38_typeE8', 'gr38_lattice', 'gr47_typeE6', 'gr48_elliptic_E7', 'gr39_elliptic_E8', 'gr36_star', 'lisi_tri_eq_rot2', 'halves_D4', 'A38_E8', 'glueClass_tri', 'glue_root_counts', 'penta_eq', 'det_penta_periodic', 'ladder_periodic', 'ladder_det_mod6', 'weyl_field', 'every_spin', 'dirac_iff', 'dirac_of_twistor', 'kerr_spinor', 'kerr_potential_is_spinor', 'twistorEq_iff', 'diracPart_twistor', 'dotR_rotorOf', 'gam_comm', 'kerr_two_rotors', 'kerr_opposite_iff', 'dotR_hopf', 'spinor_sheet_gap', 'residue_rho', 'residue_zero', 'rect_explicit', 'inv_norm_rho_deriv_le', 'hpForm_lower_of_weakMertens', 'mertens_omega_of_zero', 'mertens_not_littleO', 'steps_is_mean', 'every_coupling', 'light_at_167', 'not_measured', 'avg_closer', 'clean_again',
          'same_shadow_iff', 'times_over_shadow', 'mirror_shadow', 'five_classes', 'three_classes', 'rot_is_ST', 'no_sign_on_ST', 'two_signs', 'hand_perm', 'face_moves', 'same_turn_two_perms', 'sturn_is_S', 'spin_sturn', 'two_corners', 'integral_shift', 'norm_xiLine_le', 'norm_deriv_xiLine_le', 'krein_weight_le', 'krein_weight_eq', 'norm_Gammaℝ_mul', 'log_norm_Gammaℝ_sq', 'hpForm_span_arith', 'hpForm_span_zeta',
          'lattice_sees_hand', 'leech_sees_hand', 'twelve_good', 'twelve_roots', 'twelve_see_hand', 'colours_make_disc', 'never_balanced', 'hand_from_colours',
          'clock_bijOn', 'clock_rate', 'rate_is_hand', 'spin_is_colour', 'gas', 'time_reversal', 'silent', 'colour_gas', 'crystal_wave', 'hole_mass', 'mass_primon',
@@ -1319,7 +1320,20 @@ which fixes the centre of its <span class="mono">D₄</span> star and turns the 
 and triality turns the three glue classes, <span class="mono">240 = 48 + 3 · 64</span> (<code>halves_D4</code>, <code>A38_E8</code>, <code>glueClass_tri</code>, <code>glue_root_counts</code>). Up the ladder
 <span class="mono">Gr(3, b + 4)</span> the all-plus form is pentadiagonal, its symbol <span class="mono">(1 + z + z²)(1 + z⁻²)</span>, and its determinant repeats with period 6,
 <span class="mono">1, 3, 4, 3, 1, 0</span>: <span class="mono">A₂, D₄, E₆, E₈</span>, the elliptic one, and round again (<code>penta_eq</code>, <code>det_penta_periodic</code>, <code>ladder_periodic</code>,
-<code>ladder_det_mod6</code>).</p></div>
+<code>ladder_det_mod6</code>). Six more columns add <span class="mono">E₈ ⊕ U ⊕ U</span> orthogonally, and the rungs <span class="mono">Gr(3, 6χ + 2)</span> are the frame
+lattices of elliptic surfaces (<code>ladder_step</code>, <code>frame_step</code>); for <span class="mono">χ = 1</span> eight points of the plane give the rational elliptic surface, whose
+frame is the <span class="mono">Gr(3, 8)</span> lattice (<code>gr38_is_frame</code>, <code>plucker_roots</code>).</p></div>
+<div class="card" style="margin-top:14px"><h3>The ladder is a ladder of singularities</h3>
+<p class="note" style="margin-top:0">The surface singularity <span class="mono">z² + x³ + y^(b+1) = 0</span> has <span class="mono">2b</span> vanishing cycles, and by Sebastiani and
+Thom its Seifert form is the tensor product of those of <span class="mono">x³</span> and <span class="mono">y^(b+1)</span>, the chains <span class="mono">A₂</span> and <span class="mono">A_b</span>. With
+the cycles signed by <span class="mono">(−1)^(i+j)</span> its Milnor lattice is, entry by entry and for every <span class="mono">b</span>, the all-plus form of the seed of
+<span class="mono">Gr(3, b + 4)</span> (<code>milnor_ladder</code>). So <span class="mono">x³ + y², x³ + y³, x³ + y⁴, x³ + y⁵</span> are <span class="mono">A₂, D₄, E₆, E₈</span>,
+<span class="mono">x³ + y⁶</span> is the simple elliptic <span class="mono">E₈ ⊕ 0²</span>, <span class="mono">x³ + y⁷</span> is Arnold's <span class="mono">E₁₂</span>, six more powers of
+<span class="mono">y</span> add <span class="mono">E₈ ⊕ U ⊕ U</span>, and the determinant runs <span class="mono">1, 3, 4, 3, 1, 0</span> (<code>milnor_base</code>, <code>milnor_step</code>,
+<code>milnor_det</code>). The <span class="mono">E₈</span> singularity's lattice is the lattice of the 120 unit icosians, unimodular, its link Poincaré's sphere
+(<code>milnor_icosian</code>, <code>milnor_E8_det</code>), and Klein's invariants of the icosahedral group, of degrees 12, 20 and 30, satisfy its equation
+<span class="mono">T² + H³ = 1728 f⁵</span> (<code>klein_relation</code>, <code>klein_order_five</code>). The Milnor lattice is defined by Sebastiani and Thom's formula:
+Mathlib has no Milnor fibres.</p></div>
 <div class="card" style="margin-top:14px"><h3>Dirac's equation on Penrose's twistor space</h3>
 <p class="note" style="margin-top:0">Every function of the twistor, integrated over the light directions through a point, is a massless field of every spin, and each component solves the
 wave equation; Dirac's equation without mass for four components is the equation of one hand and its mirror image (<code>weyl_field</code>, <code>every_spin</code>, <code>dirac_iff</code>,

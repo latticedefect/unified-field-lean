@@ -11,6 +11,9 @@
 'RH.GrassmannCluster.frame_base' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.frame_step' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.frame_chi2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.milnor_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.milnor_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.milnor_det' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.penta_split' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.Dinv_corner' depends on axioms: [propext, Quot.sound]
 'RH.GrassmannCluster.fibre_section' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -22,4 +25,6 @@
 'RH.GrassmannCluster.frame_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.frame_height_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.plucker_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9265 MB, largest Lean process 8348 MB, 13 s compiling, done
+'RH.GrassmannCluster.milnor_icosian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.klein_relation' depends on axioms: [propext, Quot.sound]
+memguard: lowest available 6139 MB, largest Lean process 7436 MB, 39 s compiling, done
