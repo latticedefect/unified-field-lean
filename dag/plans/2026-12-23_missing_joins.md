@@ -1718,13 +1718,29 @@ error bound; Mathlib has `residueClass_apply` (orthogonality), `LSeries_twist_vo
 - *The Riesz explicit formula of `χ`* (`DirichletRiesz.lean`): `riesz_error_chi`, `|ψ₁(x + h, χ) − ψ₁(x, χ)| ≤ C (h √y log² y +
   √h y^{3/4} + 1)`, with no pole at `1`; the edges bounded once for any kernel `Φ κ D` (`fKernel`).
 - *The progression* (`PrimesInAP.lean`): the trivial character is `RH.NFExplicit.riesz_error` at `K = ℚ` minus the prime powers
-  dividing a power of `Q` (at most `(Q + 1) log y` of them by weight, `sumW_bad_le`); `rieszW_residueClass` assembles the
+  dividing a power of `Q` (at most `2 log(Q + 1) log y` of them by weight, `sumW_bad_le`); `rieszW_residueClass` assembles the
   characters; `bound_of_riesz`, the squeeze for any nonnegative weights, gives **`psiAP_bound`**: `|ψ(x; Q, a) − x/φ(Q)| ≤
   C √x log² x`. Test: `psiAP_four_three`.
 - `NFExplicitDefs`: the zero counting takes any entire `g` with `g(1) ≠ 0` (`EntireOne`, `zerosBox_finite_of`,
   `recip_bound_of_density_of`); the `IsContinuation` forms are wrappers.
 
+**One constant for every modulus** (same day; Tom: "take what we need and just fill here", "be smart and surgical"). The
+record's uniform route was Alpöge's `explicit_formula_closed` (ASTERISM indexes it; its import closure is 314 modules of his
+framework); instead every constant of the chain above was made explicit in our files. **`psiAP_bound_uniform`**: one `C` for
+every `Q ≥ 1`, unit `a` and `x ≥ 16`, `|ψ(x; Q, a) − x/φ(Q)| ≤ C (1 + log(Q + 1))² √x log² x`; `psiAP_bound` is its corollary.
+- `L_lower`: `|L(3/2 + it, χ)| ≥ m` with one `m` for every character of every modulus (`|μχ(n)| ≤ 1`, so
+  `|1/L| ≤ Σ n^{-3/2}`).
+- `disc_data_L`, `zero_density_L`, `logDeriv_left_line_L`: the constants hold for all `Q` and `χ ≠ 1` at once, with
+  `log((Q + 1)(|t| + 2))` in place of `log(|t| + 2)`; `Q` comes in only through `‖L(s, χ)‖ ≤ ‖s‖Q/Re s` (`log_B_le`).
+- `recip_bound_explicit` (`NFExplicitDefs`): `Σ_{|γ| ≤ T} 1/|ρ| ≤ (Σ_{|γ| ≤ 1} 1/|ρ|/log² 2 + 6C′(1/log 2 + 1)) log² T`, the
+  constant written from the density constant `C′`; the low zeros are counted by the same density.
+- `riesz_error_chi`, `riesz_error_one`, `riesz_error_AP`: the Riesz differences carry `C (1 + log(Q + 1))²`. The bad prime
+  powers weigh at most `2 log(Q + 1) log y`, since `2^{ω(Q)} ≤ Q` (`sumW_bad_le`); there are at most `φ(Q)` nontrivial
+  characters (`card_erase_one_le`), and they cancel the `1/φ(Q)` of orthogonality (`ap_combine`).
+
 What it teaches: the monotone squeeze needs a nonnegative sum, and a single `ψ(x, χ)` is not one. The progression is the
 smallest nonnegative combination of the characters, so the squeeze goes through only after orthogonality. Dedekind zeta
 functions could not reach this: they detect a prime's Frobenius only up to `a ↦ a^k`, so `a mod Q` is isolated only when
-`a² ≡ 1`. The Galois-free von Koch of §36 and this are one argument, run on two families of `L`-functions.
+`a² ≡ 1`. The Galois-free von Koch of §36 and this are one argument, run on two families of `L`-functions. With the constant
+uniform the modulus is a variable, not a parameter: the `log Q` is the conductor's share in Jensen's disc. For `ζ_K` the
+same place would carry `log |d_K|`, which §36 leaves inside its constant.

@@ -7,7 +7,9 @@ import Vendor.Whole.Dec26.NFExplicit.RieszVonKoch
 Tom: "do primes in progressions from the tree's GRH".
 
 For a nontrivial Dirichlet character `χ` mod `Q`, `ψ₁(y, χ) = Σ_{n ≤ y} χ(n) Λ(n)(y − n)` (`psi1Chi`):
-**`riesz_error_chi`**: `|ψ₁(x + h, χ) − ψ₁(x, χ)| ≤ C (h √y log² y + √h y^{3/4} + 1)`, `y = x + h`, `x ≥ 2`, `0 < h ≤ x`.
+**`riesz_error_chi`**: `|ψ₁(x + h, χ) − ψ₁(x, χ)| ≤ C (1 + log(Q + 1))² (h √y log² y + √h y^{3/4} + 1)`, `y = x + h`,
+`x ≥ 2`, `0 < h ≤ x`, with one `C` for every modulus `Q` and every `χ ≠ 1` mod `Q`. The reciprocal sum over the zeros is
+bounded with its constant written out (`recip_bound_explicit`), so the `log Q` of the density is carried to the end.
 
 The proof of `RieszVonKoch.riesz_error` with `L(s, χ)` for `(s − 1) ζ_K`: Perron for the Riesz mean
 (`RH.PrimeErrors.riesz_perron`), `L(χΛ, s) = −L′/L(s, χ)` on `Re s > 1` (Mathlib's `LSeries_twist_vonMangoldt_eq`),
@@ -92,14 +94,13 @@ theorem integrable_LSeries_factor_of (a : ℕ → ℂ) (ha : LSeriesSummable a (
 def fKernel (Φ : ℂ → ℂ) (x h : ℝ) (s : ℂ) : ℂ := Φ s * (κ s * rieszDiff x h s)
 
 /-- The left edge for any `Φ` with `‖Φ(¼ + it)‖ ≤ C (1 + |t|)^{1/4}`: `O(√h (x + h)^{3/4})`, uniformly in `T`. -/
-theorem norm_left_edge_f (Φ : ℂ → ℂ) {C : ℝ} (hC : 0 ≤ C)
-    (hΦ : ∀ t : ℝ, ‖Φ ((1 / 4 : ℝ) + t * I)‖ ≤ C * height t ^ (1 / 4 : ℝ)) :
-    ∃ C' : ℝ, 0 ≤ C' ∧ ∀ x h : ℝ, 0 < x → 0 ≤ h → ∀ T : ℝ, 0 ≤ T →
-      ‖verticalEdge (fKernel Φ x h) (1 / 4) (-T) T‖ ≤ C' * Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) := by
+theorem norm_left_edge_f : ∃ K₀ : ℝ, 0 ≤ K₀ ∧ ∀ (Φ : ℂ → ℂ) (C : ℝ), 0 ≤ C →
+    (∀ t : ℝ, ‖Φ ((1 / 4 : ℝ) + t * I)‖ ≤ C * height t ^ (1 / 4 : ℝ)) → ∀ x h : ℝ, 0 < x → 0 ≤ h → ∀ T : ℝ, 0 ≤ T →
+      ‖verticalEdge (fKernel Φ x h) (1 / 4) (-T) T‖ ≤ K₀ * C * Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) := by
   have hint : Integrable fun t : ℝ => height t ^ (-(5 / 4 : ℝ)) := height_int (by norm_num)
   set I₀ := ∫ t : ℝ, height t ^ (-(5 / 4 : ℝ)) with hI₀
   have hI₀0 : 0 ≤ I₀ := integral_nonneg fun t => (Real.rpow_pos_of_pos (height_pos t) _).le
-  refine ⟨10 * C * I₀ / (2 * Real.pi), by positivity, fun x h hx hh T hT => ?_⟩
+  refine ⟨10 * I₀ / (2 * Real.pi), by positivity, fun Φ C hC hΦ x h hx hh T hT => ?_⟩
   set M : ℝ := 10 * C * Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) with hM
   have hM0 : 0 ≤ M := by positivity
   have hb : ∀ t : ℝ, ‖fKernel Φ x h (xy (1 / 4) t)‖ ≤ M * height t ^ (-(5 / 4 : ℝ)) := by
@@ -126,7 +127,7 @@ theorem norm_left_edge_f (Φ : ℂ → ℂ) {C : ℝ} (hC : 0 ≤ C)
       _ = M * I₀ := by rw [integral_const_mul]
   rw [verticalEdge, norm_div, norm_two_pi_complex, div_le_iff₀ Real.two_pi_pos]
   calc ‖∫ t in -T..T, fKernel Φ x h (xy (1 / 4) t)‖ ≤ M * I₀ := hle
-    _ = 10 * C * I₀ / (2 * Real.pi) * Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) * (2 * Real.pi) := by
+    _ = 10 * I₀ / (2 * Real.pi) * C * Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) * (2 * Real.pi) := by
         rw [hM]; field_simp
 
 /-- On a horizontal edge: `‖fKernel‖ ≤ ‖Φ‖ · 2 (x + h)³/T²`. -/
@@ -369,40 +370,158 @@ theorem chi_rect (χ : DirichletCharacter ℂ Q) (hχ : χ ≠ 1) {x h T : ℝ} 
 
 /-! ### The Riesz difference of `χ` -/
 
-/-- **The Riesz explicit formula of `χ ≠ 1`, bounded**: for `x ≥ 2`, `0 < h ≤ x`,
-`|ψ₁(x + h, χ) − ψ₁(x, χ)| ≤ C (h √(x + h) log²(x + h) + √h (x + h)^{3/4} + 1)`. -/
-theorem riesz_error_chi (χ : DirichletCharacter ℂ Q) (hχ : χ ≠ 1) : ∃ C : ℝ, 0 ≤ C ∧
+/-- `‖Σ χΛ(n) n^{−s}‖ ≤ Σ Λ(n)/n²` on `Re s = 2`, for every character. -/
+theorem norm_LSeries_chiLam_le (χ : DirichletCharacter ℂ Q) (t : ℝ) :
+    ‖LSeries (chiLam χ) (line 2 t)‖ ≤ ∑' n, ‖LSeries.term (fun n => (Λ n : ℂ)) 2 n‖ := by
+  have hΛ : LSeriesSummable (fun n => (Λ n : ℂ)) 2 := ArithmeticFunction.LSeriesSummable_vonMangoldt (by norm_num)
+  have hle : ∀ n, ‖LSeries.term (chiLam χ) 2 n‖ ≤ ‖LSeries.term (fun n => (Λ n : ℂ)) 2 n‖ := by
+    intro n
+    rw [LSeries.norm_term_eq, LSeries.norm_term_eq]
+    split_ifs
+    · exact le_rfl
+    · refine div_le_div_of_nonneg_right ?_ (by positivity)
+      rw [chiLam_apply, norm_mul]
+      have h1 := DirichletCharacter.norm_le_one χ (n : ZMod Q)
+      calc ‖χ n‖ * ‖(Λ n : ℂ)‖ ≤ 1 * ‖(Λ n : ℂ)‖ := mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
+        _ = ‖(Λ n : ℂ)‖ := one_mul _
+  have hsum : Summable fun n => ‖LSeries.term (chiLam χ) 2 n‖ :=
+    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hle hΛ.norm
+  exact (norm_LSeries_le_of _ (chiLam_summable χ (by norm_num)) t).trans (hsum.tsum_le_tsum hle hΛ.norm)
+
+/-- Arithmetic for `y ≥ 2`: `y³ ≥ 8`, `y³ + 3 ≤ y⁴`. -/
+theorem cube_facts {y : ℝ} (hy : 2 ≤ y) : 8 ≤ y ^ 3 ∧ y ^ 3 + 3 ≤ y ^ 4 := by
+  have h8 : 8 ≤ y ^ 3 := by
+    have := pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) hy 3; norm_num at this; linarith
+  refine ⟨h8, ?_⟩
+  have e : y ^ 4 = y * y ^ 3 := by ring
+  nlinarith [mul_nonneg (sub_nonneg.mpr hy) (by positivity : (0 : ℝ) ≤ y ^ 3)]
+
+theorem frac_cube_le {y T : ℝ} (hy : 2 ≤ y) (hT : y ^ 3 ≤ T) : 2 * y ^ 3 / T ^ 2 ≤ 2 / y ^ 3 := by
+  have hpos3 : 0 < y ^ 3 := by positivity
+  have hT0 : 0 < T := lt_of_lt_of_le hpos3 hT
+  rw [div_le_div_iff₀ (by positivity) hpos3]
+  have : y ^ 3 * y ^ 3 ≤ T * T := mul_le_mul hT hT hpos3.le hT0.le
+  nlinarith
+
+theorem weight_facts {ℓ : ℝ} (hℓ : 0 ≤ ℓ) :
+    1 + ℓ ≤ (1 + ℓ) ^ 2 ∧ 1 ≤ (1 + ℓ) ^ 2 ∧ ℓ + 8 ≤ 8 * (1 + ℓ) ^ 2 ∧ 4 * ℓ ^ 2 + 32 ≤ 32 * (1 + ℓ) ^ 2 := by
+  refine ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
+
+theorem sq_add_le_two {a b : ℝ} : (a + b) ^ 2 ≤ 2 * (a ^ 2 + b ^ 2) := by nlinarith [sq_nonneg (a - b)]
+
+set_option maxHeartbeats 1600000 in
+/-- **The Riesz explicit formula of `χ ≠ 1`, bounded, with one constant for every modulus**: for `x ≥ 2`, `0 < h ≤ x`,
+`|ψ₁(x + h, χ) − ψ₁(x, χ)| ≤ C (1 + log(Q + 1))² (h √(x + h) log²(x + h) + √h (x + h)^{3/4} + 1)`. -/
+theorem riesz_error_chi : ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q : ℕ) [NeZero Q] (χ : DirichletCharacter ℂ Q), χ ≠ 1 →
     ∀ x h : ℝ, 2 ≤ x → 0 < h → h ≤ x →
-      ‖psi1Chi χ (x + h) - psi1Chi χ x‖ ≤
-        C * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1) := by
+      ‖psi1Chi χ (x + h) - psi1Chi χ x‖ ≤ C * (1 + Real.log (Q + 1)) ^ 2 *
+        (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1) := by
+  obtain ⟨Cg, hCg, hgood⟩ := good_height_L
+  obtain ⟨Cd, hCd, hdens⟩ := zero_density_L
+  obtain ⟨Cℓ, hCℓ, hℓ⟩ := logDeriv_left_line_L
+  obtain ⟨K₀, hK₀, hl⟩ := norm_left_edge_f
+  set AΛ := ∑' n, ‖LSeries.term (fun n => (Λ n : ℂ)) 2 n‖ with hAΛ
+  have hAΛ0 : 0 ≤ AΛ := tsum_nonneg fun n => norm_nonneg _
+  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
+  have hl21 : Real.log 2 < 1 := by linarith [Real.log_two_lt_d9]
+  set cr := Cd / Real.log 2 * (8 / Real.log 2 + 6) with hcr
+  have hcr0 : 0 ≤ cr := by positivity
+  refine ⟨16 * cr + 8 * K₀ * Cℓ + 32 * Cg + 2 * AΛ, by positivity, fun Q _ χ hχ x h hx hh0 hhx => ?_⟩
+  have hQ1 : (1 : ℝ) ≤ Q := by exact_mod_cast Nat.one_le_iff_ne_zero.mpr (NeZero.ne Q)
+  set ℓ := Real.log (Q + 1) with hℓdef
+  have hℓ0 : 0 ≤ ℓ := Real.log_nonneg (by linarith)
+  set W := (1 + ℓ) ^ 2 with hW
+  obtain ⟨hW1, hW1', hW8, hW32⟩ := weight_facts hℓ0
   set g := DirichletCharacter.LFunction χ with hgdef
+  have hg := entireOne_L χ hχ
   set Φ : ℂ → ℂ := fun s => -logDeriv g s with hΦ
-  obtain ⟨Cg, hCg, hgood⟩ := good_height_L χ hχ
-  obtain ⟨Cr, hr⟩ := recip_bound_of_density_of g (entireOne_L χ hχ) (zero_density_L χ hχ)
-  obtain ⟨Cℓ, hCℓ, hℓ⟩ := logDeriv_left_line_L χ hχ
-  obtain ⟨Cl, hCl, hl⟩ := norm_left_edge_f Φ (C := 8 * Cℓ) (by positivity) (fun t => by
-    rw [hΦ, norm_neg]
-    calc ‖logDeriv g ((1 / 4 : ℝ) + t * I)‖ ≤ Cℓ * Real.log (|t| + 2) := (hℓ t).2
-      _ ≤ Cℓ * (8 * height t ^ (1 / 4 : ℝ)) := mul_le_mul_of_nonneg_left (log_le_height t) hCℓ
-      _ = 8 * Cℓ * height t ^ (1 / 4 : ℝ) := by ring)
-  set A₀ := ∑' n, ‖LSeries.term (chiLam χ) 2 n‖ with hA₀
-  have hA₀0 : 0 ≤ A₀ := tsum_nonneg fun n => norm_nonneg _
-  have hΦ2 : ∀ t : ℝ, ‖Φ (line 2 t)‖ ≤ A₀ := by
+  -- the zero density as `C' log(|t| + 2)`
+  set C' := Cd * (ℓ / Real.log 2 + 1) with hC'
+  have hC'0 : 0 ≤ C' := by positivity
+  have hdens' : ∀ t : ℝ, countNear g t ≤ C' * Real.log (|t| + 2) := by
     intro t
-    show ‖-logDeriv g (line 2 t)‖ ≤ A₀
+    have hlt : Real.log 2 ≤ Real.log (|t| + 2) := Real.log_le_log (by norm_num) (by linarith [abs_nonneg t])
+    have e : Real.log ((Q + 1) * (|t| + 2)) = ℓ + Real.log (|t| + 2) := Real.log_mul (by positivity) (by positivity)
+    have h1 : ℓ ≤ ℓ / Real.log 2 * Real.log (|t| + 2) := by
+      rw [div_mul_eq_mul_div, le_div_iff₀ hl2]; exact mul_le_mul_of_nonneg_left hlt hℓ0
+    calc countNear g t ≤ Cd * Real.log ((Q + 1) * (|t| + 2)) := hdens Q χ hχ t
+      _ = Cd * (ℓ + Real.log (|t| + 2)) := by rw [e]
+      _ ≤ Cd * (ℓ / Real.log 2 * Real.log (|t| + 2) + Real.log (|t| + 2)) :=
+          mul_le_mul_of_nonneg_left (by linarith) hCd
+      _ = C' * Real.log (|t| + 2) := by rw [hC']; ring
+  -- the low zeros: `Σ_{|γ| ≤ 1} 1/|ρ| ≤ 2 countNear(0)`, every zero on `Re ρ = ½`
+  have hset : zerosBox g 1 = zerosNear g 0 := by
+    ext ρ; simp only [zerosBox, zerosNear, Set.mem_setOf_eq, sub_zero]
+  have hcount1 : zsumR g 1 (fun _ => 1) = countNear g 0 := by
+    unfold zsumR countNear; rw [hset]; simp only [mul_one]
+  have hle2 : zsumR g 1 (fun ρ => 1 / ‖ρ‖) ≤ 2 * zsumR g 1 (fun _ => 1) := by
+    rw [zsumR_eq_of g hg, zsumR_eq_of g hg, Finset.mul_sum]
+    refine Finset.sum_le_sum fun ρ hρ => ?_
+    have hmem := (Set.Finite.mem_toFinset _).mp hρ
+    have hre := zero_re_L χ hχ hmem.2.1 hmem.1
+    have hn : 1 / 2 ≤ ‖ρ‖ := by have := Complex.re_le_norm ρ; linarith
+    have h2 : 1 / ‖ρ‖ ≤ 2 := by rw [div_le_iff₀ (by linarith)]; linarith
+    calc (analyticOrderNatAt g ρ : ℝ) * (1 / ‖ρ‖) ≤ (analyticOrderNatAt g ρ : ℝ) * 2 :=
+          mul_le_mul_of_nonneg_left h2 (Nat.cast_nonneg _)
+      _ = 2 * ((analyticOrderNatAt g ρ : ℝ) * 1) := by ring
+  have hlow : zsumR g 1 (fun ρ => 1 / ‖ρ‖) ≤ 2 * (C' * Real.log 2) := by
+    have h0 := hdens' 0
+    rw [abs_zero, zero_add] at h0
+    calc _ ≤ 2 * zsumR g 1 (fun _ => 1) := hle2
+      _ = 2 * countNear g 0 := by rw [hcount1]
+      _ ≤ 2 * (C' * Real.log 2) := by linarith
+  -- the reciprocal sum: `Σ_{|γ| ≤ T} 1/|ρ| ≤ cr (1 + ℓ) log² T`
+  have hrec : ∀ T : ℝ, 2 ≤ T → zsumR g T (fun ρ => 1 / ‖ρ‖) ≤ cr * (1 + ℓ) * Real.log T ^ 2 := by
+    intro T hT
+    have h1 := recip_bound_explicit g hg hC'0 hdens' T hT
+    have hlogT : 0 ≤ Real.log T ^ 2 := sq_nonneg _
+    have hconst : zsumR g 1 (fun ρ => 1 / ‖ρ‖) / Real.log 2 ^ 2 + 6 * C' * (1 / Real.log 2 + 1) ≤
+        cr * (1 + ℓ) := by
+      have h2 : zsumR g 1 (fun ρ => 1 / ‖ρ‖) / Real.log 2 ^ 2 ≤ 2 * C' / Real.log 2 := by
+        rw [div_le_iff₀ (by positivity)]
+        calc zsumR g 1 (fun ρ => 1 / ‖ρ‖) ≤ 2 * (C' * Real.log 2) := hlow
+          _ = 2 * C' / Real.log 2 * Real.log 2 ^ 2 := by field_simp
+      have h3 : C' ≤ Cd / Real.log 2 * (1 + ℓ) := by
+        rw [hC']
+        have : ℓ / Real.log 2 + 1 ≤ (1 + ℓ) / Real.log 2 := by
+          rw [div_add_one hl2.ne', div_le_div_iff_of_pos_right hl2]; linarith
+        calc Cd * (ℓ / Real.log 2 + 1) ≤ Cd * ((1 + ℓ) / Real.log 2) := mul_le_mul_of_nonneg_left this hCd
+          _ = Cd / Real.log 2 * (1 + ℓ) := by ring
+      have e : 2 * C' / Real.log 2 + 6 * C' * (1 / Real.log 2 + 1) = C' * (8 / Real.log 2 + 6) := by ring
+      calc _ ≤ 2 * C' / Real.log 2 + 6 * C' * (1 / Real.log 2 + 1) := by linarith
+        _ = C' * (8 / Real.log 2 + 6) := e
+        _ ≤ Cd / Real.log 2 * (1 + ℓ) * (8 / Real.log 2 + 6) := mul_le_mul_of_nonneg_right h3 (by positivity)
+        _ = cr * (1 + ℓ) := by rw [hcr]; ring
+    exact h1.trans (mul_le_mul_of_nonneg_right hconst hlogT)
+  -- the factor `Φ = −L′/L` on the left line and on `Re s = 2`
+  set CΦ := Cℓ * (ℓ + 8) with hCΦ
+  have hCΦ0 : 0 ≤ CΦ := by positivity
+  have hΦleft : ∀ t : ℝ, ‖Φ ((1 / 4 : ℝ) + t * I)‖ ≤ CΦ * height t ^ (1 / 4 : ℝ) := by
+    intro t
+    have hq1 : 1 ≤ height t ^ (1 / 4 : ℝ) :=
+      Real.one_le_rpow (by unfold height; linarith [abs_nonneg t]) (by norm_num)
+    have e : Real.log ((Q + 1) * (|t| + 2)) = ℓ + Real.log (|t| + 2) := Real.log_mul (by positivity) (by positivity)
+    rw [hΦ, norm_neg]
+    calc ‖logDeriv g ((1 / 4 : ℝ) + t * I)‖ ≤ Cℓ * Real.log ((Q + 1) * (|t| + 2)) := (hℓ Q χ hχ t).2
+      _ = Cℓ * (ℓ + Real.log (|t| + 2)) := by rw [e]
+      _ ≤ Cℓ * (ℓ * height t ^ (1 / 4 : ℝ) + 8 * height t ^ (1 / 4 : ℝ)) := by
+          refine mul_le_mul_of_nonneg_left (add_le_add ?_ (log_le_height t)) hCℓ
+          calc ℓ = ℓ * 1 := (mul_one _).symm
+            _ ≤ ℓ * height t ^ (1 / 4 : ℝ) := mul_le_mul_of_nonneg_left hq1 hℓ0
+      _ = CΦ * height t ^ (1 / 4 : ℝ) := by rw [hCΦ]; ring
+  have hΦ2 : ∀ t : ℝ, ‖Φ (line 2 t)‖ ≤ AΛ := by
+    intro t
+    show ‖-logDeriv g (line 2 t)‖ ≤ AΛ
     rw [hgdef, ← LSeries_chiLam_eq χ (s := line 2 t) (by rw [line_re]; norm_num)]
-    exact norm_LSeries_le_of _ (chiLam_summable χ (by norm_num)) t
-  obtain ⟨Cr', hCr'⟩ : ∃ c, c = max Cr 0 := ⟨_, rfl⟩
-  have hCr0 : 0 ≤ Cr' := by rw [hCr']; exact le_max_right _ _
-  have hCrle : Cr ≤ Cr' := by rw [hCr']; exact le_max_left _ _
-  refine ⟨16 * Cr' + Cl + 32 * Cg + 2 * A₀, by positivity, fun x h hx hh0 hhx => ?_⟩
+    exact norm_LSeries_chiLam_le χ t
   have hx0 : 0 < x := by linarith
   have hh : 0 ≤ h := hh0.le
   have hy2 : 2 ≤ x + h := by linarith
   have hy1 : 1 ≤ x + h := by linarith
   have hy0 : 0 < x + h := by linarith
-  have hY2 : 2 ≤ (x + h) ^ 3 := by nlinarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) hy2 3]
-  obtain ⟨T, hT1, hT2, hTb⟩ := hgood ((x + h) ^ 3) hY2
+  obtain ⟨h8y, hpow4⟩ := cube_facts hy2
+  have hY2 : 2 ≤ (x + h) ^ 3 := by linarith
+  obtain ⟨T, hT1, hT2, hTb⟩ := hgood Q χ hχ ((x + h) ^ 3) hY2
   have hT0 : 0 < T := by linarith
   have hT1' : 1 ≤ T := by linarith
   have hTn : ∀ σ : ℝ, 1 / 4 ≤ σ → σ ≤ 2 → g (σ + T * I) ≠ 0 ∧ g (σ - T * I) ≠ 0 := fun σ h1 h2 =>
@@ -420,7 +539,7 @@ theorem riesz_error_chi (χ : DirichletCharacter ℂ Q) (hχ : χ ≠ 1) : ∃ C
     rw [hpsi]
     linear_combination hrect
   -- the zero sum
-  have hSb : ‖S‖ ≤ 16 * Cr' * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2) := by
+  have hSb : ‖S‖ ≤ 16 * cr * W * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2) := by
     have h1 : ‖S‖ ≤ h * (x + h) ^ (1 / 2 : ℝ) * zsumR g T (fun ρ => 1 / ‖ρ‖) := by
       rw [hS, zsumR_eq_of g (entireOne_L χ hχ), Finset.mul_sum]
       refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun ρ hρ => ?_)
@@ -431,78 +550,88 @@ theorem riesz_error_chi (χ : DirichletCharacter ℂ Q) (hχ : χ ≠ 1) : ∃ C
           ≤ (analyticOrderNatAt g ρ : ℝ) * (h * (x + h) ^ (1 / 2 : ℝ) * (1 / ‖ρ‖)) :=
             mul_le_mul_of_nonneg_left (norm_kappa_rieszDiff_half hx0 hh hre) (Nat.cast_nonneg _)
         _ = h * (x + h) ^ (1 / 2 : ℝ) * ((analyticOrderNatAt g ρ : ℝ) * (1 / ‖ρ‖)) := by ring
-    have h2 := hr T (by linarith)
+    have h2 := hrec T (by linarith)
     have hlogT := log_le_four_log hy2 hT0 (by linarith)
     have hlogT0 : 0 ≤ Real.log T := Real.log_nonneg hT1'
     have h4 : Real.log T ^ 2 ≤ 16 * Real.log (x + h) ^ 2 := by
       calc Real.log T ^ 2 ≤ (4 * Real.log (x + h)) ^ 2 := pow_le_pow_left₀ hlogT0 hlogT 2
         _ = 16 * Real.log (x + h) ^ 2 := by ring
-    have h3 : zsumR g T (fun ρ => 1 / ‖ρ‖) ≤ Cr' * (16 * Real.log (x + h) ^ 2) := by
+    have h3 : zsumR g T (fun ρ => 1 / ‖ρ‖) ≤ cr * W * (16 * Real.log (x + h) ^ 2) := by
       refine h2.trans ?_
-      calc Cr * Real.log T ^ 2 ≤ Cr' * Real.log T ^ 2 := mul_le_mul_of_nonneg_right hCrle (sq_nonneg _)
-        _ ≤ Cr' * (16 * Real.log (x + h) ^ 2) := mul_le_mul_of_nonneg_left h4 hCr0
+      calc cr * (1 + ℓ) * Real.log T ^ 2 ≤ cr * W * Real.log T ^ 2 :=
+            mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hW1 hcr0) (sq_nonneg _)
+        _ ≤ cr * W * (16 * Real.log (x + h) ^ 2) := mul_le_mul_of_nonneg_left h4 (by positivity)
     rw [← Real.sqrt_eq_rpow] at h1
     calc ‖S‖ ≤ h * Real.sqrt (x + h) * zsumR g T (fun ρ => 1 / ‖ρ‖) := h1
-      _ ≤ h * Real.sqrt (x + h) * (Cr' * (16 * Real.log (x + h) ^ 2)) :=
+      _ ≤ h * Real.sqrt (x + h) * (cr * W * (16 * Real.log (x + h) ^ 2)) :=
           mul_le_mul_of_nonneg_left h3 (by positivity)
-      _ = 16 * Cr' * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2) := by ring
+      _ = 16 * cr * W * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2) := by ring
   -- the left edge
-  have hV₁b : ‖V₁‖ ≤ Cl * (Real.sqrt h * (x + h) ^ (3 / 4 : ℝ)) := by
-    have := hl x h hx0 hh T hT0.le
-    calc ‖V₁‖ ≤ Cl * Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) := this
-      _ = Cl * (Real.sqrt h * (x + h) ^ (3 / 4 : ℝ)) := by ring
+  have hV₁b : ‖V₁‖ ≤ 8 * K₀ * Cℓ * W * (Real.sqrt h * (x + h) ^ (3 / 4 : ℝ)) := by
+    have h1 := hl Φ CΦ hCΦ0 hΦleft x h hx0 hh T hT0.le
+    have hCΦW : CΦ ≤ 8 * Cℓ * W := by
+      rw [hCΦ]
+      have : ℓ + 8 ≤ 8 * W := hW8
+      calc Cℓ * (ℓ + 8) ≤ Cℓ * (8 * W) := mul_le_mul_of_nonneg_left this hCℓ
+        _ = 8 * Cℓ * W := by ring
+    have hQ0 : 0 ≤ Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) := by positivity
+    calc ‖V₁‖ ≤ K₀ * CΦ * Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) := h1
+      _ = K₀ * CΦ * (Real.sqrt h * (x + h) ^ (3 / 4 : ℝ)) := by ring
+      _ ≤ K₀ * (8 * Cℓ * W) * (Real.sqrt h * (x + h) ^ (3 / 4 : ℝ)) :=
+          mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hCΦW hK₀) hQ0
+      _ = 8 * K₀ * Cℓ * W * (Real.sqrt h * (x + h) ^ (3 / 4 : ℝ)) := by ring
   -- the horizontal edges
-  have hHb : ‖H‖ ≤ 32 * Cg := by
-    obtain ⟨B, hB⟩ : ∃ B, B = Cg * Real.log ((x + h) ^ 3 + 3) ^ 2 := ⟨_, rfl⟩
+  have hHb : ‖H‖ ≤ 32 * Cg * W := by
+    obtain ⟨B, hB⟩ : ∃ B, B = Cg * Real.log ((Q + 1) * ((x + h) ^ 3 + 3)) ^ 2 := ⟨_, rfl⟩
     have hb : ∀ σ : ℝ, 1 / 4 ≤ σ → σ ≤ 2 → ‖Φ (σ + T * I)‖ ≤ B ∧ ‖Φ (σ - T * I)‖ ≤ B := by
       intro σ h1 h2
       rw [hΦ, norm_neg, norm_neg, hB]
       exact ⟨(hTb σ h1 h2).1.2, (hTb σ h1 h2).2.2⟩
     have h1 := norm_horizontal_f Φ hx0 hh hy1 hT1' hb
-    have hpow4 : (x + h) ^ 3 + 3 ≤ (x + h) ^ 4 := by
-      have h8 : 8 ≤ (x + h) ^ 3 := by nlinarith [pow_le_pow_left₀ (by norm_num : (0 : ℝ) ≤ 2) hy2 3]
-      have e : (x + h) ^ 4 = (x + h) * (x + h) ^ 3 := by ring
-      nlinarith [mul_nonneg (sub_nonneg.mpr hy2) (by positivity : (0 : ℝ) ≤ (x + h) ^ 3)]
     have hlog : Real.log ((x + h) ^ 3 + 3) ≤ 4 * Real.log (x + h) := by
       rw [show (4 : ℝ) = ((4 : ℕ) : ℝ) by norm_num, ← Real.log_pow]
       exact Real.log_le_log (by positivity) hpow4
     have hlog2 : Real.log (x + h) ≤ x + h := (Real.log_le_sub_one_of_pos hy0).trans (by linarith)
-    have hlog0 : 0 ≤ Real.log ((x + h) ^ 3 + 3) := Real.log_nonneg (by linarith)
-    have hBb : B ≤ 16 * Cg * (x + h) ^ 2 := by
-      have h5 : Real.log ((x + h) ^ 3 + 3) ≤ 4 * (x + h) := by linarith
-      have h6 : Real.log ((x + h) ^ 3 + 3) ^ 2 ≤ 16 * (x + h) ^ 2 := by
-        calc _ ≤ (4 * (x + h)) ^ 2 := pow_le_pow_left₀ hlog0 h5 2
-          _ = 16 * (x + h) ^ 2 := by ring
-      calc B = Cg * Real.log ((x + h) ^ 3 + 3) ^ 2 := hB
-        _ ≤ Cg * (16 * (x + h) ^ 2) := mul_le_mul_of_nonneg_left h6 hCg
-        _ = 16 * Cg * (x + h) ^ 2 := by ring
-    have hB0 : 0 ≤ B := by rw [hB]; positivity
+    have hlog0 : 0 ≤ Real.log ((Q + 1) * ((x + h) ^ 3 + 3)) :=
+      Real.log_nonneg (one_le_mul_of_one_le_of_one_le (by linarith) (by linarith))
+    have hsplit : Real.log ((Q + 1) * ((x + h) ^ 3 + 3)) = ℓ + Real.log ((x + h) ^ 3 + 3) :=
+      Real.log_mul (by positivity) (by positivity)
+    have hBb : B ≤ 2 * Cg * (ℓ ^ 2 + 16 * (x + h) ^ 2) := by
+      have h5 : Real.log ((Q + 1) * ((x + h) ^ 3 + 3)) ≤ ℓ + 4 * (x + h) := by rw [hsplit]; linarith
+      have h6 : Real.log ((Q + 1) * ((x + h) ^ 3 + 3)) ^ 2 ≤ 2 * (ℓ ^ 2 + 16 * (x + h) ^ 2) := by
+        calc _ ≤ (ℓ + 4 * (x + h)) ^ 2 := pow_le_pow_left₀ hlog0 h5 2
+          _ ≤ 2 * (ℓ ^ 2 + (4 * (x + h)) ^ 2) := sq_add_le_two
+          _ = 2 * (ℓ ^ 2 + 16 * (x + h) ^ 2) := by ring
+      calc B = Cg * Real.log ((Q + 1) * ((x + h) ^ 3 + 3)) ^ 2 := hB
+        _ ≤ Cg * (2 * (ℓ ^ 2 + 16 * (x + h) ^ 2)) := mul_le_mul_of_nonneg_left h6 hCg
+        _ = 2 * Cg * (ℓ ^ 2 + 16 * (x + h) ^ 2) := by ring
     have hy3 : (x + h) ^ (3 : ℝ) = (x + h) ^ 3 := by
       rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]
     rw [hy3] at h1
     have hpos3 : 0 < (x + h) ^ 3 := by positivity
-    have hfrac : 2 * (x + h) ^ 3 / T ^ 2 ≤ 2 / (x + h) ^ 3 := by
-      rw [div_le_div_iff₀ (by positivity) hpos3]
-      have : (x + h) ^ 3 * (x + h) ^ 3 ≤ T * T := mul_le_mul hT1 hT1 hpos3.le hT0.le
-      nlinarith
+    have hfrac := frac_cube_le hy2 hT1
+    have hy31 : 1 ≤ (x + h) ^ 3 := by linarith
     calc ‖H‖ ≤ B * (2 * (x + h) ^ 3 / T ^ 2) := h1
-      _ ≤ (16 * Cg * (x + h) ^ 2) * (2 / (x + h) ^ 3) :=
+      _ ≤ (2 * Cg * (ℓ ^ 2 + 16 * (x + h) ^ 2)) * (2 / (x + h) ^ 3) :=
           mul_le_mul hBb hfrac (by positivity) (by positivity)
-      _ = 32 * Cg * (1 / (x + h)) := by field_simp; ring
-      _ ≤ 32 * Cg * 1 := by
-          refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-          rw [div_le_iff₀ hy0]; linarith
-      _ = 32 * Cg := by ring
+      _ = 4 * Cg * ℓ ^ 2 * (1 / (x + h) ^ 3) + 64 * Cg * (1 / (x + h)) := by field_simp; ring
+      _ ≤ 4 * Cg * ℓ ^ 2 * 1 + 64 * Cg * (1 / 2) := by
+          gcongr
+          rw [div_le_iff₀ hpos3]; linarith
+      _ = Cg * (4 * ℓ ^ 2 + 32) := by ring
+      _ ≤ Cg * (32 * W) := mul_le_mul_of_nonneg_left hW32 hCg
+      _ = 32 * Cg * W := by ring
   -- the tail
-  have hTlb : ‖Av - V₂‖ ≤ 2 * A₀ := by
-    have := norm_tail_f Φ hA₀0 hΦ2 hx0 hh (integrable_chiKernel_two χ hx0 hh) hT1'
+  have hTlb : ‖Av - V₂‖ ≤ 2 * AΛ := by
+    have := norm_tail_f Φ hAΛ0 hΦ2 hx0 hh (integrable_chiKernel_two χ hx0 hh) hT1'
     have hy3 : (x + h) ^ (3 : ℝ) ≤ T := by
       rw [show (3 : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]; exact hT1
-    calc ‖Av - V₂‖ ≤ 2 * A₀ * (x + h) ^ (3 : ℝ) / T := this
-      _ ≤ 2 * A₀ := by rw [div_le_iff₀ hT0]; exact mul_le_mul_of_nonneg_left hy3 (by positivity)
+    calc ‖Av - V₂‖ ≤ 2 * AΛ * (x + h) ^ (3 : ℝ) / T := this
+      _ ≤ 2 * AΛ := by rw [div_le_iff₀ hT0]; exact mul_le_mul_of_nonneg_left hy3 (by positivity)
   -- together
   have hP0 : 0 ≤ h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 := by positivity
   have hQ0 : 0 ≤ Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) := by positivity
+  have hAW : 2 * AΛ ≤ 2 * AΛ * W := le_mul_of_one_le_right (by positivity) hW1'
   rw [hid]
   calc ‖-S + V₁ - H + (Av - V₂)‖ ≤ ‖S‖ + ‖V₁‖ + ‖H‖ + ‖Av - V₂‖ := by
         have e1 := norm_add_le (-S + V₁ - H) (Av - V₂)
@@ -510,9 +639,14 @@ theorem riesz_error_chi (χ : DirichletCharacter ℂ Q) (hχ : χ ≠ 1) : ∃ C
         have e3 := norm_add_le (-S) V₁
         rw [norm_neg] at e3
         linarith
-    _ ≤ 16 * Cr' * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2) + Cl * (Real.sqrt h * (x + h) ^ (3 / 4 : ℝ)) +
-          32 * Cg + 2 * A₀ := by linarith
-    _ ≤ _ := combine_le (by positivity) hCl (by positivity) (by positivity) hP0 hQ0
+    _ ≤ 16 * cr * W * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2) +
+          8 * K₀ * Cℓ * W * (Real.sqrt h * (x + h) ^ (3 / 4 : ℝ)) + 32 * Cg * W + 2 * AΛ * W := by linarith
+    _ ≤ (16 * cr * W + 8 * K₀ * Cℓ * W + 32 * Cg * W + 2 * AΛ * W) *
+          (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1) :=
+        combine_le (by positivity) (by positivity) (by positivity) (by positivity) hP0 hQ0
+    _ = (16 * cr + 8 * K₀ * Cℓ + 32 * Cg + 2 * AΛ) * (1 + Real.log (Q + 1)) ^ 2 *
+          (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1) := by
+        rw [hW]; ring
 
 end RH.PrimesInAP
 

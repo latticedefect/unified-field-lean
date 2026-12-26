@@ -6,19 +6,20 @@ import Vendor.Whole.Dec25.InputJoins.DedekindFERat
 
 Tom: "do primes in progressions from the tree's GRH".
 
-**`psiAP_bound`**: for every modulus `Q ≥ 1` and every unit `a` mod `Q`,
-`|ψ(x; Q, a) − x/φ(Q)| ≤ C √x log² x`, `ψ(x; Q, a) = Σ_{n ≤ x, n ≡ a} Λ(n)` (Mathlib's
-`ArithmeticFunction.vonMangoldt.residueClass`). This is GRH strength for every Dirichlet `L`-function mod `Q`; the tree
-proves GRH (`RH.AlpogePortTargets.dirichletCriticalLine`), and the record's earlier route to this bound
-(`RH.ExplicitPull.psi_grh_bound`) pulled an explicit formula from a tree no longer on disk.
+**`psiAP_bound_uniform`**: there is one `C` such that for every modulus `Q ≥ 1`, every unit `a` mod `Q` and every
+`x ≥ 16`, `|ψ(x; Q, a) − x/φ(Q)| ≤ C (1 + log(Q + 1))² √x log² x`, `ψ(x; Q, a) = Σ_{n ≤ x, n ≡ a} Λ(n)` (Mathlib's
+`ArithmeticFunction.vonMangoldt.residueClass`); `psiAP_bound` is the form at one modulus. This is GRH strength for every
+Dirichlet `L`-function; the tree proves GRH (`RH.AlpogePortTargets.dirichletCriticalLine`), and the record's earlier route
+to this bound (`RH.ExplicitPull.psi_grh_bound`) pulled an explicit formula from a tree no longer on disk.
 
-The chain:
+The chain, with `W = (1 + log(Q + 1))²`:
 * `ψ₁(y; Q, a) = Σ_{n ≤ y, n ≡ a} Λ(n)(y − n) = φ(Q)⁻¹ Σ_χ χ(a)⁻¹ ψ₁(y, χ)` (Mathlib's `residueClass_apply`,
   `rieszW_residueClass`);
-* `χ ≠ 1`: `|ψ₁(x + h, χ) − ψ₁(x, χ)| ≤ C (h √y log² y + √h y^{3/4} + 1)` (`riesz_error_chi`, `DirichletRiesz`);
+* `χ ≠ 1`: `|ψ₁(x + h, χ) − ψ₁(x, χ)| ≤ C W (h √y log² y + √h y^{3/4} + 1)` (`riesz_error_chi`, `DirichletRiesz`);
 * `χ = 1`: `ψ₁(·, 1) = ψ₁(·) − ψ₁^{bad}`, the Riesz mean of `ℚ` (`RH.NFExplicit.riesz_error` at `K = ℚ`, with
-  `Λ_ℚ = Λ`) less the prime powers dividing a power of `Q`, whose sum to `y` is at most `(Q + 1) log y`
-  (`sumW_bad_le`: they divide `p^{⌊log_p y⌋}`, and `Σ_{d ∣ m} Λ(d) = log m`);
+  `Λ_ℚ = Λ`) less the prime powers dividing a power of `Q`, whose sum to `y` is at most `2 log(Q + 1) log y`
+  (`sumW_bad_le`: they divide `p^{⌊log_p y⌋}`, `Σ_{d ∣ m} Λ(d) = log m`, and `2^{ω(Q)} ≤ Q`);
+* at most `φ(Q)` characters `χ ≠ 1` (`card_erase_one_le`), so their sum cancels the `φ(Q)⁻¹` (`ap_combine`);
 * `ψ(·; Q, a)` increases, so `h ψ(x; Q, a) ≤ ψ₁(x + h; Q, a) − ψ₁(x; Q, a) ≤ h ψ(x + h; Q, a)`, and `h = √x`
   (`bound_of_riesz`, the squeeze of `RieszVonKoch` for any nonnegative weights and main term `c x`).
 -/
@@ -89,13 +90,14 @@ theorem rieszW_sub_bounds (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) {x h : ℝ} 
     · rw [max_eq_right (by linarith), max_eq_right (by linarith), mul_zero, sub_zero]
 
 /-- **The squeeze**: if the Riesz difference of nonnegative weights `w` is `c((x + h)² − x²)/2` up to
-`C (h √(x + h) log²(x + h) + √h (x + h)^{3/4} + 1)`, then `|Σ_{n ≤ x} w(n) − c x| ≤ C' √x log² x` (`h = √x`). -/
+`C (h √(x + h) log²(x + h) + √h (x + h)^{3/4} + 1)`, then for `x ≥ 16`,
+`|Σ_{n ≤ x} w(n) − c x| ≤ (c/2 + 11 C) √x log² x` (`h = √x`). -/
 theorem bound_of_riesz (w : ℕ → ℝ) (hw : ∀ n, 0 ≤ w n) {c C : ℝ} (hc : 0 ≤ c) (hC : 0 ≤ C)
     (hE : ∀ x h : ℝ, 2 ≤ x → 0 < h → h ≤ x →
       |rieszW w (x + h) - rieszW w x - c * (((x + h) ^ 2 - x ^ 2) / 2)| ≤
         C * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1)) :
-    ∃ C' X₀ : ℝ, ∀ x : ℝ, X₀ ≤ x → |sumW w x - c * x| ≤ C' * Real.sqrt x * Real.log x ^ 2 := by
-  refine ⟨c / 2 + 11 * C, 16, fun x hx => ?_⟩
+    ∀ x : ℝ, 16 ≤ x → |sumW w x - c * x| ≤ (c / 2 + 11 * C) * Real.sqrt x * Real.log x ^ 2 := by
+  intro x hx
   have hx0 : 0 < x := by linarith
   obtain ⟨h, hh⟩ : ∃ h, h = Real.sqrt x := ⟨_, rfl⟩
   rw [← hh]
@@ -190,9 +192,10 @@ theorem badW_nonneg (n : ℕ) : 0 ≤ badW Q n := by
   · exact le_rfl
   · exact ArithmeticFunction.vonMangoldt_nonneg
 
-/-- **The prime powers that are not prime to `Q`**: `Σ_{n ≤ y, (n, Q) > 1} Λ(n) ≤ (Q + 1) log y`. Each is `p^k` with
-`p ∣ Q`, a divisor of `p^{⌊log_p y⌋}`, and `Σ_{d ∣ m} Λ(d) = log m ≤ log y`. -/
-theorem sumW_bad_le {y : ℝ} (hy : 1 ≤ y) : sumW (badW Q) y ≤ ((Q : ℝ) + 1) * Real.log y := by
+/-- **The prime powers that are not prime to `Q`**: `Σ_{n ≤ y, (n, Q) > 1} Λ(n) ≤ 2 log(Q + 1) log y`. Each is `p^k`
+with `p ∣ Q`, a divisor of `p^{⌊log_p y⌋}`, and `Σ_{d ∣ m} Λ(d) = log m ≤ log y`; there are `ω(Q)` such `p`, and
+`2^{ω(Q)} ≤ Q`. -/
+theorem sumW_bad_le {y : ℝ} (hy : 1 ≤ y) : sumW (badW Q) y ≤ 2 * Real.log ((Q : ℝ) + 1) * Real.log y := by
   classical
   set N := ⌊y⌋₊ with hN
   have hN1 : 1 ≤ N := Nat.le_floor (by exact_mod_cast hy)
@@ -237,18 +240,24 @@ theorem sumW_bad_le {y : ℝ} (hy : 1 ≤ y) : sumW (badW Q) y ≤ ((Q : ℝ) + 
       _ ≤ Real.log y := by
           refine Real.log_le_log (by exact_mod_cast pow_pos hp'.pos _) ?_
           exact (Nat.cast_le.mpr (Nat.pow_log_le_self p hN0)).trans (Nat.floor_le (by linarith))
-  have hcard : (Q.primeFactors.card : ℝ) ≤ (Q : ℝ) + 1 := by
-    have hsub : Q.primeFactors ⊆ Finset.range (Q + 1) := fun p hp =>
-      Finset.mem_range.mpr (Nat.lt_succ_of_le (Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne Q))
-        (Nat.dvd_of_mem_primeFactors hp)))
-    have := Finset.card_le_card hsub
-    rw [Finset.card_range] at this
-    exact_mod_cast this
+  have hcard : (Q.primeFactors.card : ℝ) ≤ 2 * Real.log ((Q : ℝ) + 1) := by
+    have hpow : 2 ^ Q.primeFactors.card ≤ ∏ p ∈ Q.primeFactors, p :=
+      Finset.pow_card_le_prod _ _ _ fun p hp => (Nat.prime_of_mem_primeFactors hp).two_le
+    have hprod : ∏ p ∈ Q.primeFactors, p ≤ Q :=
+      Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne Q)) (Nat.prod_primeFactors_dvd Q)
+    have h2 : (2 : ℝ) ^ Q.primeFactors.card ≤ (Q : ℝ) + 1 := by
+      have : 2 ^ Q.primeFactors.card ≤ Q + 1 := (hpow.trans hprod).trans (Nat.le_succ Q)
+      exact_mod_cast this
+    have hl := Real.log_le_log (by positivity) h2
+    rw [Real.log_pow] at hl
+    have hc0 : (0 : ℝ) ≤ Q.primeFactors.card := Nat.cast_nonneg _
+    have := mul_le_mul_of_nonneg_left Real.log_two_gt_d9.le hc0
+    linarith
   have hlog0 : 0 ≤ Real.log y := Real.log_nonneg hy
   calc sumW (badW Q) y ≤ ∑ p ∈ Q.primeFactors, ∑ n ∈ Finset.Icc 1 N, (if n ∈ D p then Λ n else 0) := h1
     _ ≤ ∑ _p ∈ Q.primeFactors, Real.log y := Finset.sum_le_sum h2
     _ = (Q.primeFactors.card : ℝ) * Real.log y := by rw [Finset.sum_const, nsmul_eq_mul]
-    _ ≤ ((Q : ℝ) + 1) * Real.log y := mul_le_mul_of_nonneg_right hcard hlog0
+    _ ≤ 2 * Real.log ((Q : ℝ) + 1) * Real.log y := mul_le_mul_of_nonneg_right hcard hlog0
 
 /-- `ψ₁(y, 1) = ψ₁(y) − ψ₁^{bad}(y)`, with `ψ₁` the Riesz mean of `Λ`. -/
 theorem psi1Chi_one (y : ℝ) :
@@ -276,45 +285,55 @@ theorem log_le_sqrt_log_sq {y : ℝ} (hy : 2 ≤ y) : Real.log y ≤ 2 * (Real.s
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]; exact Real.sqrt_le_sqrt (by linarith)
   nlinarith [mul_le_mul hs hl (by norm_num) (by positivity)]
 
-/-- **The trivial character**: `|ψ₁(x + h, 1) − ψ₁(x, 1) − ((x + h)² − x²)/2| ≤ C (…)`, von Koch's Riesz difference at
-`K = ℚ` (`RH.NFExplicit.riesz_error`) and the bad prime powers. -/
-theorem riesz_error_one : ∃ C : ℝ, 0 ≤ C ∧ ∀ x h : ℝ, 2 ≤ x → 0 < h → h ≤ x →
-    ‖psi1Chi (1 : DirichletCharacter ℂ Q) (x + h) - psi1Chi (1 : DirichletCharacter ℂ Q) x - ((((x + h) ^ 2 - x ^ 2) / 2 : ℝ) : ℂ)‖ ≤
-      C * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1) := by
+/-- `|(a₁ − b₁) − (a₀ − b₀) − d| ≤ |a₁ − a₀ − d| + (b₁ − b₀)` when `b₁ ≥ b₀`. -/
+theorem abs_bad_le {a₁ b₁ a₀ b₀ d : ℝ} (hv : 0 ≤ b₁ - b₀) :
+    |a₁ - b₁ - (a₀ - b₀) - d| ≤ |a₁ - a₀ - d| + (b₁ - b₀) := by
+  have e : a₁ - b₁ - (a₀ - b₀) - d = (a₁ - a₀ - d) - (b₁ - b₀) := by ring
+  rw [e]
+  exact abs_le.mpr ⟨by linarith [neg_abs_le (a₁ - a₀ - d)], by linarith [le_abs_self (a₁ - a₀ - d)]⟩
+
+/-- `C₀ E + 4ℓP ≤ (C₀ + 4) W E` for `ℓ ≤ W`, `1 ≤ W`, `0 ≤ P ≤ E`. -/
+theorem combine_W {C₀ ℓ W P E A B : ℝ} (hC₀ : 0 ≤ C₀) (hW1 : 1 ≤ W) (hℓW : ℓ ≤ W) (hP : 0 ≤ P)
+    (hPE : P ≤ E) (hA : A ≤ C₀ * E) (hB : B ≤ 4 * ℓ * P) : A + B ≤ (C₀ + 4) * W * E := by
+  have hE : 0 ≤ E := hP.trans hPE
+  have h1 : C₀ * E ≤ C₀ * W * E := by
+    nlinarith [mul_nonneg (mul_nonneg hC₀ hE) (sub_nonneg.mpr hW1)]
+  have h2 : ℓ * P ≤ W * E := mul_le_mul hℓW hPE hP (by linarith)
+  linarith
+
+/-- **The trivial character, one constant for every modulus**: `|ψ₁(x + h, 1) − ψ₁(x, 1) − ((x + h)² − x²)/2| ≤
+C (1 + log(Q + 1))² (…)`, von Koch's Riesz difference at `K = ℚ` (`RH.NFExplicit.riesz_error`) and the bad prime
+powers (`sumW_bad_le`). -/
+theorem riesz_error_one : ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q : ℕ) [NeZero Q], ∀ x h : ℝ, 2 ≤ x → 0 < h → h ≤ x →
+    ‖psi1Chi (1 : DirichletCharacter ℂ Q) (x + h) - psi1Chi (1 : DirichletCharacter ℂ Q) x -
+        ((((x + h) ^ 2 - x ^ 2) / 2 : ℝ) : ℂ)‖ ≤
+      C * (1 + Real.log (Q + 1)) ^ 2 *
+        (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1) := by
   obtain ⟨g, hd, hg1, he, -⟩ := RH.InputJoins.DedekindFE.exists_continuation_erh_fe ℚ
   obtain ⟨C₀, hC₀, hE₀⟩ := riesz_error ℚ g ⟨hd, hg1, he⟩
-  refine ⟨C₀ + 2 * ((Q : ℝ) + 1), by positivity, fun x h hx hh0 hhx => ?_⟩
+  refine ⟨C₀ + 4, by positivity, fun Q _ x h hx hh0 hhx => ?_⟩
   have hx0 : 0 < x := by linarith
   have hh : 0 ≤ h := hh0.le
   have hy2 : 2 ≤ x + h := by linarith
+  have hℓ0 : 0 ≤ Real.log ((Q : ℝ) + 1) :=
+    Real.log_nonneg (by have := (Nat.cast_nonneg Q : (0 : ℝ) ≤ Q); linarith)
+  obtain ⟨hW, hW1, -, -⟩ := weight_facts hℓ0
   have e0 := hE₀ x h hx hh0 hhx
   rw [← rieszW_vonMangoldt, ← rieszW_vonMangoldt] at e0
   obtain ⟨hb1, hb2⟩ := rieszW_sub_bounds (badW Q) badW_nonneg hx0.le hh
   have hbad := sumW_bad_le (Q := Q) (y := x + h) (by linarith)
   have hbad' : rieszW (badW Q) (x + h) - rieszW (badW Q) x ≤
-      2 * ((Q : ℝ) + 1) * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2) := by
+      4 * Real.log ((Q : ℝ) + 1) * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2) := by
     have h1 := mul_le_mul_of_nonneg_left hbad hh
     have h2 := log_le_sqrt_log_sq hy2
-    have h3 := mul_le_mul_of_nonneg_left h2 (by positivity : (0 : ℝ) ≤ h * ((Q : ℝ) + 1))
-    nlinarith
-  have hS0 : 0 ≤ h * sumW (badW Q) x :=
-    mul_nonneg hh (Finset.sum_nonneg fun n _ => badW_nonneg n)
+    have h3 := mul_le_mul_of_nonneg_left h2 (mul_nonneg hh (by linarith) : (0 : ℝ) ≤ h * (2 * Real.log ((Q : ℝ) + 1)))
+    linarith
+  have hv : 0 ≤ rieszW (badW Q) (x + h) - rieszW (badW Q) x :=
+    (mul_nonneg hh (Finset.sum_nonneg fun n _ => badW_nonneg n)).trans hb1
   rw [psi1Chi_one, psi1Chi_one, ← Complex.ofReal_sub, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
   have hP0 : 0 ≤ h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 := by positivity
   have hQ0 : 0 ≤ Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) := by positivity
-  have key : |rieszW (fun n => Λ n) (x + h) - rieszW (badW Q) (x + h) -
-      (rieszW (fun n => Λ n) x - rieszW (badW Q) x) - ((x + h) ^ 2 - x ^ 2) / 2| ≤
-      |rieszW (fun n => Λ n) (x + h) - rieszW (fun n => Λ n) x - ((x + h) ^ 2 - x ^ 2) / 2| +
-        (rieszW (badW Q) (x + h) - rieszW (badW Q) x) := by
-    rw [abs_le]
-    have := abs_le.mp (le_refl |rieszW (fun n => Λ n) (x + h) - rieszW (fun n => Λ n) x -
-      ((x + h) ^ 2 - x ^ 2) / 2|)
-    constructor <;> nlinarith [abs_nonneg (rieszW (fun n => Λ n) (x + h) - rieszW (fun n => Λ n) x -
-      ((x + h) ^ 2 - x ^ 2) / 2), le_abs_self (rieszW (fun n => Λ n) (x + h) - rieszW (fun n => Λ n) x -
-      ((x + h) ^ 2 - x ^ 2) / 2), neg_abs_le (rieszW (fun n => Λ n) (x + h) - rieszW (fun n => Λ n) x -
-      ((x + h) ^ 2 - x ^ 2) / 2)]
-  refine key.trans ?_
-  nlinarith
+  exact (abs_bad_le hv).trans (combine_W hC₀ hW1 (by linarith) hP0 (by linarith) e0 hbad')
 
 /-! ### Orthogonality and the bound -/
 
@@ -344,29 +363,49 @@ theorem rieszW_residueClass {a : ZMod Q} (ha : IsUnit a) (y : ℝ) :
     _ = ((Q.totient : ℂ))⁻¹ * ∑ χ : DirichletCharacter ℂ Q, χ a⁻¹ * psi1Chi χ y := by
         simp only [psi1Chi, Finset.mul_sum]
 
-/-- **The Riesz difference of the progression**: `|ψ₁(x + h; Q, a) − ψ₁(x; Q, a) − ((x + h)² − x²)/(2φ(Q))| ≤ C (…)`. -/
-theorem riesz_error_AP {a : ZMod Q} (ha : IsUnit a) : ∃ C : ℝ, 0 ≤ C ∧ ∀ x h : ℝ, 2 ≤ x → 0 < h → h ≤ x →
+/-- `φ⁻¹ S ≤ (C₁ + Cχ) W E` from `S ≤ C₁ W E + φ Cχ W E`, `φ ≥ 1`: the `φ(Q)` characters cancel the `1/φ(Q)`. -/
+theorem ap_combine {φ S C₁ Cχ W E : ℝ} (hφ : 1 ≤ φ) (hC₁ : 0 ≤ C₁) (hW : 0 ≤ W) (hE : 0 ≤ E)
+    (hS : S ≤ C₁ * W * E + φ * (Cχ * W * E)) : φ⁻¹ * S ≤ (C₁ + Cχ) * W * E := by
+  have hφ0 : 0 < φ := by linarith
+  have hA : 0 ≤ C₁ * W * E := mul_nonneg (mul_nonneg hC₁ hW) hE
+  have h1 : φ⁻¹ * S ≤ φ⁻¹ * (C₁ * W * E + φ * (Cχ * W * E)) :=
+    mul_le_mul_of_nonneg_left hS (inv_nonneg.mpr hφ0.le)
+  have e : φ⁻¹ * (C₁ * W * E + φ * (Cχ * W * E)) = φ⁻¹ * (C₁ * W * E) + Cχ * W * E := by
+    rw [mul_add, ← mul_assoc φ⁻¹ φ, inv_mul_cancel₀ hφ0.ne', one_mul]
+  have h2 : φ⁻¹ * (C₁ * W * E) ≤ 1 * (C₁ * W * E) :=
+    mul_le_mul_of_nonneg_right (inv_le_one_of_one_le₀ hφ) hA
+  rw [e] at h1
+  linarith
+
+/-- There are at most `φ(Q)` nontrivial characters mod `Q`. -/
+theorem card_erase_one_le : ((Finset.univ.erase (1 : DirichletCharacter ℂ Q)).card : ℝ) ≤ Q.totient := by
+  have h1 := Finset.card_erase_le (s := (Finset.univ : Finset (DirichletCharacter ℂ Q))) (a := 1)
+  have h2 : (Finset.univ : Finset (DirichletCharacter ℂ Q)).card = Q.totient := by
+    rw [Finset.card_univ, ← Nat.card_eq_fintype_card]
+    exact DirichletCharacter.card_eq_totient_of_hasEnoughRootsOfUnity ℂ Q
+  rw [h2] at h1
+  exact_mod_cast h1
+
+/-- **The Riesz difference of the progression, one constant for every modulus**:
+`|ψ₁(x + h; Q, a) − ψ₁(x; Q, a) − ((x + h)² − x²)/(2φ(Q))| ≤ C (1 + log(Q + 1))² (…)`. -/
+theorem riesz_error_AP : ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q : ℕ) [NeZero Q] (a : ZMod Q), IsUnit a →
+    ∀ x h : ℝ, 2 ≤ x → 0 < h → h ≤ x →
     |rieszW (ArithmeticFunction.vonMangoldt.residueClass a) (x + h) -
         rieszW (ArithmeticFunction.vonMangoldt.residueClass a) x -
         ((Q.totient : ℝ))⁻¹ * (((x + h) ^ 2 - x ^ 2) / 2)| ≤
-      C * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1) := by
+      C * (1 + Real.log (Q + 1)) ^ 2 *
+        (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1) := by
   classical
-  obtain ⟨C₁, hC₁, hE₁⟩ := riesz_error_one (Q := Q)
-  have hchi : ∀ χ : DirichletCharacter ℂ Q, ∃ C : ℝ, 0 ≤ C ∧ (χ ≠ 1 → ∀ x h : ℝ, 2 ≤ x → 0 < h → h ≤ x →
-      ‖psi1Chi χ (x + h) - psi1Chi χ x‖ ≤
-        C * (h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1)) := by
-    intro χ
-    by_cases hχ : χ = 1
-    · exact ⟨0, le_rfl, fun h => absurd hχ h⟩
-    · obtain ⟨C, hC, hE⟩ := riesz_error_chi χ hχ
-      exact ⟨C, hC, fun _ => hE⟩
-  choose Cχ hCχ0 hCχ using hchi
-  set Cs := ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ Q), Cχ χ with hCs
-  have hCs0 : 0 ≤ Cs := Finset.sum_nonneg fun χ _ => hCχ0 χ
-  refine ⟨C₁ + Cs, by positivity, fun x h hx hh0 hhx => ?_⟩
+  obtain ⟨C₁, hC₁, hE₁⟩ := riesz_error_one
+  obtain ⟨Cχ, hCχ, hEχ⟩ := riesz_error_chi
+  refine ⟨C₁ + Cχ, by positivity, fun Q _ a ha x h hx hh0 hhx => ?_⟩
   have hx0 : 0 < x := by linarith
-  set E := h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1 with hEdef
-  have hE0 : 0 ≤ E := by positivity
+  obtain ⟨E, hEdef⟩ : ∃ E : ℝ,
+      E = h * Real.sqrt (x + h) * Real.log (x + h) ^ 2 + Real.sqrt h * (x + h) ^ (3 / 4 : ℝ) + 1 := ⟨_, rfl⟩
+  obtain ⟨W, hWdef⟩ : ∃ W : ℝ, W = (1 + Real.log ((Q : ℝ) + 1)) ^ 2 := ⟨_, rfl⟩
+  have hE0 : 0 ≤ E := by rw [hEdef]; positivity
+  have hW0 : 0 ≤ W := by rw [hWdef]; positivity
+  rw [← hEdef, ← hWdef]
   have hφ : (1 : ℝ) ≤ Q.totient := by exact_mod_cast Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne Q))
   have hφ0 : (0 : ℝ) < Q.totient := by linarith
   set F : DirichletCharacter ℂ Q → ℂ := fun χ => χ a⁻¹ * (psi1Chi χ (x + h) - psi1Chi χ x) with hF
@@ -394,37 +433,53 @@ theorem riesz_error_AP {a : ZMod Q} (ha : IsUnit a) : ∃ C : ℝ, 0 ≤ C ∧ �
     have hφc : ((Q.totient : ℂ)) ≠ 0 := by exact_mod_cast hφ0.ne'
     field_simp
     ring
-  have hrest : ‖∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ Q), F χ‖ ≤ Cs * E := by
-    refine (norm_sum_le _ _).trans ?_
-    rw [hCs, Finset.sum_mul]
-    refine Finset.sum_le_sum fun χ hχ => ?_
-    have hχ1 : χ ≠ 1 := Finset.ne_of_mem_erase hχ
-    rw [hF, norm_mul]
-    have h1 : ‖χ a⁻¹‖ ≤ 1 := DirichletCharacter.norm_le_one χ _
-    have h2 := hCχ χ hχ1 x h hx hh0 hhx
-    calc ‖χ a⁻¹‖ * ‖psi1Chi χ (x + h) - psi1Chi χ x‖ ≤ 1 * (Cχ χ * E) :=
-          mul_le_mul h1 h2 (norm_nonneg _) zero_le_one
-      _ = Cχ χ * E := one_mul _
-  have h1 := hE₁ x h hx hh0 hhx
+  have hrest : ‖∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ Q), F χ‖ ≤ (Q.totient : ℝ) * (Cχ * W * E) := by
+    refine (norm_sum_le _ _).trans ((Finset.sum_le_sum (g := fun _ => Cχ * W * E) fun χ hχ => ?_).trans ?_)
+    · have hχ1 : χ ≠ 1 := Finset.ne_of_mem_erase hχ
+      rw [hF, norm_mul]
+      have h1 : ‖χ a⁻¹‖ ≤ 1 := DirichletCharacter.norm_le_one χ _
+      have h2 := hEχ Q χ hχ1 x h hx hh0 hhx
+      rw [← hEdef, ← hWdef] at h2
+      calc ‖χ a⁻¹‖ * ‖psi1Chi χ (x + h) - psi1Chi χ x‖ ≤ 1 * (Cχ * W * E) :=
+            mul_le_mul h1 h2 (norm_nonneg _) zero_le_one
+        _ = Cχ * W * E := one_mul _
+    · rw [Finset.sum_const, nsmul_eq_mul]
+      exact mul_le_mul_of_nonneg_right card_erase_one_le (mul_nonneg (mul_nonneg hCχ hW0) hE0)
+  have h1 := hE₁ Q x h hx hh0 hhx
+  rw [← hEdef, ← hWdef] at h1
   rw [← Real.norm_eq_abs, ← Complex.norm_real, hdiff, norm_mul, norm_inv, Complex.norm_natCast]
-  have hφinv : ((Q.totient : ℝ))⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hφ
-  calc ((Q.totient : ℝ))⁻¹ * ‖(psi1Chi (1 : DirichletCharacter ℂ Q) (x + h) - psi1Chi (1 : DirichletCharacter ℂ Q) x - ((((x + h) ^ 2 - x ^ 2) / 2 : ℝ) : ℂ)) +
-        ∑ χ ∈ Finset.univ.erase (1 : DirichletCharacter ℂ Q), F χ‖
-      ≤ 1 * (C₁ * E + Cs * E) :=
-        mul_le_mul hφinv ((norm_add_le _ _).trans (add_le_add h1 hrest)) (norm_nonneg _) zero_le_one
-    _ = (C₁ + Cs) * E := by ring
+  exact ap_combine hφ hC₁ hW0 hE0 ((norm_add_le _ _).trans (add_le_add h1 hrest))
 
-/-- **Primes in arithmetic progressions with square-root error**, from the tree's GRH: for every modulus `Q ≥ 1` and
-every unit `a` mod `Q`, `|ψ(x; Q, a) − x/φ(Q)| ≤ C √x log² x`. -/
+/-- `(φ⁻¹/2 + 11 C W) s l ≤ (1/2 + 11 C) W s l` for `φ⁻¹ ≤ 1 ≤ W`. -/
+theorem uniform_const {φi C W s l : ℝ} (hφi : φi ≤ 1) (hW1 : 1 ≤ W) (hs : 0 ≤ s) (hl : 0 ≤ l) :
+    (φi / 2 + 11 * (C * W)) * s * l ≤ (1 / 2 + 11 * C) * W * s * l := by
+  have k : φi / 2 + 11 * (C * W) ≤ (1 / 2 + 11 * C) * W := by linarith
+  exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right k hs) hl
+
+/-- **Primes in arithmetic progressions with square-root error, one constant for every modulus**, from the tree's GRH:
+there is one `C` such that for every modulus `Q ≥ 1`, every unit `a` mod `Q` and every `x ≥ 16`,
+`|ψ(x; Q, a) − x/φ(Q)| ≤ C (1 + log(Q + 1))² √x log² x`. -/
+theorem psiAP_bound_uniform : ∃ C : ℝ, 0 ≤ C ∧ ∀ (Q : ℕ) [NeZero Q] (a : ZMod Q), IsUnit a → ∀ x : ℝ, 16 ≤ x →
+    |psiAP a x - x / Q.totient| ≤ C * (1 + Real.log (Q + 1)) ^ 2 * Real.sqrt x * Real.log x ^ 2 := by
+  obtain ⟨C, hC, hE⟩ := riesz_error_AP
+  refine ⟨1 / 2 + 11 * C, by positivity, fun Q _ a ha x hx => ?_⟩
+  have hℓ0 : 0 ≤ Real.log ((Q : ℝ) + 1) :=
+    Real.log_nonneg (by have := (Nat.cast_nonneg Q : (0 : ℝ) ≤ Q); linarith)
+  obtain ⟨-, hW1, -, -⟩ := weight_facts hℓ0
+  have hW0 : 0 ≤ (1 + Real.log ((Q : ℝ) + 1)) ^ 2 := by positivity
+  have hφ : (1 : ℝ) ≤ Q.totient := by exact_mod_cast Nat.totient_pos.mpr (Nat.pos_of_ne_zero (NeZero.ne Q))
+  have hb := bound_of_riesz (ArithmeticFunction.vonMangoldt.residueClass a)
+    (ArithmeticFunction.vonMangoldt.residueClass_nonneg a) (inv_nonneg.mpr (Nat.cast_nonneg _))
+    (mul_nonneg hC hW0) (hE Q a ha) x hx
+  rw [psiAP, div_eq_inv_mul]
+  exact hb.trans (uniform_const (inv_le_one_of_one_le₀ hφ) hW1 (Real.sqrt_nonneg _) (by positivity))
+
+/-- **Primes in arithmetic progressions with square-root error** at one modulus: `|ψ(x; Q, a) − x/φ(Q)| ≤ C √x log² x`
+(`psiAP_bound_uniform` with `C (1 + log(Q + 1))²`). -/
 theorem psiAP_bound {a : ZMod Q} (ha : IsUnit a) : ∃ C X₀ : ℝ, ∀ x : ℝ, X₀ ≤ x →
     |psiAP a x - x / Q.totient| ≤ C * Real.sqrt x * Real.log x ^ 2 := by
-  obtain ⟨C, hC, hE⟩ := riesz_error_AP ha
-  obtain ⟨C', X₀, h⟩ := bound_of_riesz (ArithmeticFunction.vonMangoldt.residueClass a)
-    (ArithmeticFunction.vonMangoldt.residueClass_nonneg a) (inv_nonneg.mpr (Nat.cast_nonneg _)) hC hE
-  refine ⟨C', X₀, fun x hx => ?_⟩
-  have := h x hx
-  rw [psiAP, div_eq_inv_mul]
-  exact this
+  obtain ⟨C, -, h⟩ := psiAP_bound_uniform
+  exact ⟨C * (1 + Real.log ((Q : ℝ) + 1)) ^ 2, 16, h Q a ha⟩
 
 /-- **The test at `Q = 4`, `a = 3`**: `ψ(x; 4, 3) = x/2 + O(√x log² x)`, the primes `≡ 3 mod 4` (`φ(4) = 2`). -/
 theorem psiAP_four_three : ∃ C X₀ : ℝ, ∀ x : ℝ, X₀ ≤ x →

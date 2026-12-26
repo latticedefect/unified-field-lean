@@ -391,9 +391,14 @@ same object:
   Mathlib's `RiemannHypothesis` back through von Koch's converse (`riemannHypothesis_of_numberFields`); `ℚ(i)` minus `ℚ`
   is the prime race mod 4, `|Σ_{n ≤ x} Λ(n) χ₄(n)| ≤ C √x log² x` (`prime_race_four`); and `ℚ(∛2)`, proved not Galois
   (`not_isGalois_cbrt2`), is covered (`psiBoundK_cbrt2`).
-- **Primes in arithmetic progressions with square-root error, from the tree's GRH.** For every modulus `Q` and every unit
-  `a` mod `Q`, `|ψ(x; Q, a) − x/φ(Q)| ≤ C √x log² x`, `ψ(x; Q, a) = Σ_{n ≤ x, n ≡ a} Λ(n)` (`RH.PrimesInAP.psiAP_bound`,
-  `Vendor/Whole/Dec26/PrimesInAP`). The same Riesz route, one character at a time: for `χ ≠ 1` the Riesz difference of
+- **Primes in arithmetic progressions with square-root error, from the tree's GRH, with one constant for every
+  modulus.** There is one `C` such that for every modulus `Q`, every unit `a` mod `Q` and every `x ≥ 16`,
+  `|ψ(x; Q, a) − x/φ(Q)| ≤ C (1 + log(Q + 1))² √x log² x`, `ψ(x; Q, a) = Σ_{n ≤ x, n ≡ a} Λ(n)`
+  (`RH.PrimesInAP.psiAP_bound_uniform`, `Vendor/Whole/Dec26/PrimesInAP`). The modulus enters in three places only: in the
+  size of `L(s, χ)` on Jensen's growth disc (`‖L‖ ≤ ‖s‖Q/Re s`), so the zeros near height `t` number at most
+  `C log((Q + 1)(|t| + 2))`; in the primes dividing `Q`, at most `2 log(Q + 1)` of them since `2^{ω(Q)} ≤ Q`; and in the
+  `φ(Q)` characters, which cancel the `1/φ(Q)` of orthogonality. The lower bound `|L(3/2 + it, χ)| ≥ m` holds with one `m`
+  for every `χ` of every modulus. The same Riesz route, one character at a time: for `χ ≠ 1` the Riesz difference of
   `Σ χ(n)Λ(n)(y − n)` is bounded on the rectangle (`riesz_error_chi`); the zeros are on the line by the tree's GRH in the
   strip (`dirichletCriticalLine`), and Jensen's disc sits at `3/2 + it` so that it never leaves `Re s > 0`, where partial
   summation bounds `L(s, χ)`. The trivial character is von Koch over ℚ less the prime powers dividing a power of `Q`;

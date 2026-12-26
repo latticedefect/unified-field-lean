@@ -177,18 +177,16 @@ theorem fiber_bound (g : ℂ → ℂ) (hg : IsContinuation K g) (n : ℕ) (hn : 
       (1 / (n : ℝ)) * (countNear g (n + 1 / 2) + countNear g (-(n + 1 / 2))) :=
   fiber_bound_of g hg.entireOne n hn F hF
 
-/-- The zero density gives `Σ_{|γ| ≤ T} 1/|ρ| ≤ C log² T`. -/
-theorem recip_bound_of_density_of (g : ℂ → ℂ) (hg : EntireOne g)
-    (hdens : ∃ C : ℝ, ∀ t : ℝ, countNear g t ≤ C * Real.log (|t| + 2)) :
-    ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T → zsumR g T (fun ρ => 1 / ‖ρ‖) ≤ C * Real.log T ^ 2 := by
-  obtain ⟨C, hC⟩ := hdens
-  obtain ⟨C', hC'0, hC'⟩ : ∃ C' : ℝ, 0 ≤ C' ∧ ∀ t : ℝ, countNear g t ≤ C' * Real.log (|t| + 2) :=
-    ⟨max C 0, le_max_right _ _, fun t => (hC t).trans
-      (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.log_nonneg (by linarith [abs_nonneg t])))⟩
+/-- **The zero density gives `Σ_{|γ| ≤ T} 1/|ρ| ≤ C log² T`, with the constant explicit**: from
+`countNear g t ≤ C' log(|t| + 2)`, `C = (Σ_{|γ| ≤ 1} 1/|ρ|)/log² 2 + 6 C' (1/log 2 + 1)`. -/
+theorem recip_bound_explicit (g : ℂ → ℂ) (hg : EntireOne g) {C' : ℝ} (hC'0 : 0 ≤ C')
+    (hC' : ∀ t : ℝ, countNear g t ≤ C' * Real.log (|t| + 2)) (T : ℝ) (hT : 2 ≤ T) :
+    zsumR g T (fun ρ => 1 / ‖ρ‖) ≤
+      (zsumR g 1 (fun ρ => 1 / ‖ρ‖) / Real.log 2 ^ 2 + 6 * C' * (1 / Real.log 2 + 1)) * Real.log T ^ 2 := by
   obtain ⟨A, hA0, hAdef⟩ : ∃ A : ℝ, 0 ≤ A ∧ zsumR g 1 (fun ρ => 1 / ‖ρ‖) = A :=
     ⟨_, by rw [zsumR_eq_of g hg]; exact Finset.sum_nonneg fun ρ _ => by positivity, rfl⟩
   have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
-  refine ⟨A / Real.log 2 ^ 2 + 6 * C' * (1 / Real.log 2 + 1), fun T hT => ?_⟩
+  rw [hAdef]
   have hT0 : 0 < T := by linarith
   have hL : Real.log 2 ≤ Real.log T := Real.log_le_log (by norm_num) hT
   -- the main estimate
@@ -278,6 +276,16 @@ theorem recip_bound_of_density_of (g : ℂ → ℂ) (hg : EntireOne g)
     _ ≤ A / Real.log 2 ^ 2 * Real.log T ^ 2 + 6 * C' * (1 / Real.log 2 + 1) * Real.log T ^ 2 :=
         add_le_add hA hP
     _ = (A / Real.log 2 ^ 2 + 6 * C' * (1 / Real.log 2 + 1)) * Real.log T ^ 2 := by ring
+
+/-- The zero density gives `Σ_{|γ| ≤ T} 1/|ρ| ≤ C log² T`. -/
+theorem recip_bound_of_density_of (g : ℂ → ℂ) (hg : EntireOne g)
+    (hdens : ∃ C : ℝ, ∀ t : ℝ, countNear g t ≤ C * Real.log (|t| + 2)) :
+    ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T → zsumR g T (fun ρ => 1 / ‖ρ‖) ≤ C * Real.log T ^ 2 := by
+  obtain ⟨C, hC⟩ := hdens
+  obtain ⟨C', hC'0, hC'⟩ : ∃ C' : ℝ, 0 ≤ C' ∧ ∀ t : ℝ, countNear g t ≤ C' * Real.log (|t| + 2) :=
+    ⟨max C 0, le_max_right _ _, fun t => (hC t).trans
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.log_nonneg (by linarith [abs_nonneg t])))⟩
+  exact ⟨_, fun T hT => recip_bound_explicit g hg hC'0 hC' T hT⟩
 
 theorem recip_bound_of_density (g : ℂ → ℂ) (hg : IsContinuation K g)
     (hdens : ∃ C : ℝ, ∀ t : ℝ, countNear g t ≤ C * Real.log (|t| + 2)) :
