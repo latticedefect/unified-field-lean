@@ -9,7 +9,8 @@ Tom, 2026-12-25: "that's the defect"; "so figure out how to make it work".
 at every coupling) was carried to the gauge lattice in ym_gap on 2026-11-17 and 18, for a general group and to the fourth order: `CommutatorForm.ward_wedge`, `FourthWard`, `TwoSidedWard`, `MixedWard`,
 `PairTrade.family_response_min` (the bound for a family), `ModeGain.gain_of_family`. **It stops there, and why is on record** (`PLAN.md`, row R8; `scratch_onmodel/NOTES.md`, 2026-11-23): turning scalar functions
 gains only in two dimensions; turning links gains in four, but only in frames that are smooth, and the noise of the lattice caps the gain near `0.09 log(1/g)`, where of the size `β` is needed. So it acts only
-where the coupling is already strong, and does not carry the gap from weak to strong coupling. The costs computed below show the same cap.
+where the coupling is already strong, and does not carry the gap from weak to strong coupling. That lab put an independent jitter on every link; with the lattice's own jitter and decoded frames the
+picture is better (`FrameNoise.lean`, computed).
 
 What this file adds is small: the exact form for SU(2) and one pair of links, as a trial function.
 
@@ -23,7 +24,7 @@ What this file adds is small: the exact form for SU(2) and one pair of links, as
 
 Checked on `6⁴`: the flux against the test function is −0.630, −0.920(13), −0.935(25) at `β = 2.4, 8, 32`, and the mean of `½tr` 0.631, 0.904, 0.976.
 Computed on `16⁴` in the smoothest frames, the mean square of the first derivative, over `β`, for a smooth turn of a cell of side 4, 6, 8: 2.7, 5.0, 13 at `β = 4`; 2.8, 3.5, 7.1 at `β = 8`; 2.9, 3.0, 3.3 at
-`β = 32`, against 3.0, 3.1, 3.1 with no jitter.
+`β = 32`, against 3.0, 3.1, 3.1 with no jitter. Part of the rise is the lattice closing on itself: on `24⁴` it is 2.7, 4.2, 8.8 at `β = 4` and 2.7, 2.9, 3.5 at `β = 8`.
 -/
 
 set_option autoImplicit false
