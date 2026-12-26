@@ -1586,3 +1586,8 @@ the partial fraction for any `f` on a disc (`logDeriv_partial_fraction_disk`).
 for `Λ_K` (`RH.ZetaDirac.perron_one_term` with the bound near `y = 1`), good heights for `ζ_K′/ζ_K` (the partial fraction of the
 same disc lemma), the left edge at `Re s = −½` (growth on `Re s ≥ −3/2` by Phragmén–Lindelöf, the Γ-factors exact there), the
 residues `−m_ρ (x^ρ − 1)/ρ`, `−m₀ log x`, `x − 1` of `(1/(s − 1) − g′/g)(x^s − 1)/s`.
+
+**And the Leech lattice on the ladder (Tom: "then 2 please"),** `GrassmannCluster/Leech.lean`: the Weyl vector of `E₈³` lifted to
+`E₈³ ⊕ U` is isotropic (`ρ² = 2h(h + 1)`, `h = 30`), and its complement is the tree's Leech lattice
+`RH.InversionPath.gluedG` (three `E₈` glued by the fivefold turn): `E₈³ ⊕ U ≅ Λ ⊕ U` (`e8cube_leech`), so the χ = 3 rung
+`Gr(3, 20)` is `Λ ⊕ U⁴` (`rung_chi3_leech`). The ladder's third rung carries the Leech lattice the tower builds.

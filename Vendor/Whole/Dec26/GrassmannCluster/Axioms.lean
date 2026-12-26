@@ -5,6 +5,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.Ladder
 import Vendor.Whole.Dec26.GrassmannCluster.LadderLattice
 import Vendor.Whole.Dec26.GrassmannCluster.SurfaceMap
 import Vendor.Whole.Dec26.GrassmannCluster.Friezes
+import Vendor.Whole.Dec26.GrassmannCluster.Leech
 
 /-! The axioms of the GrassmannCluster theorems (`lake env lean Vendor/Whole/Dec26/GrassmannCluster/Axioms.lean`). -/
 
@@ -61,3 +62,6 @@ import Vendor.Whole.Dec26.GrassmannCluster.Friezes
 #print axioms RH.GrassmannCluster.fan_rowForm_interior
 #print axioms RH.GrassmannCluster.allPlus_grid1
 #print axioms RH.GrassmannCluster.fan_lens_form
+#print axioms RH.GrassmannCluster.zW_isotropic
+#print axioms RH.GrassmannCluster.e8cube_leech
+#print axioms RH.GrassmannCluster.rung_chi3_leech
