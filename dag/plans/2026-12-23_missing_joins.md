@@ -1576,7 +1576,10 @@ pole only one solution is bounded (`one_solution`). On `aω = aμ` two neighbour
 **The bound electron** (Tom: "the bound electron, where aω is below |aμ|"; `GlobalFlip`, `BoundPainleve`, `BoundZero`). For `|aω| < |aμ|` the values solve the same Painlevé equation with one sign changed (`bound_painleve`): what is
 imaginary far from the hole, `√(ω² − μ²)`, is not imaginary in the angular equation. At `ω = μ` the lowest wave is the same for every spin (`threshold_wave`), so its slopes come from the two relations between the means, without an
 integral (`threshold_slopes`). They lead the zero of the constant into the bound region (`bound_vanishes`), and `vanishing_window` says where it can be: the electron turns with the hole, and `|aμ| ≥ |k| + ½`. The tree has superradiance
-for a scalar wave (`RH.KerrSuperradiance`) and had nothing on bound electrons. The next join is the radial pair, which decides the bound energies.
+for a scalar wave (`RH.KerrSuperradiance`) and had nothing on bound electrons. 
+**The charge and the horizon** (Tom: "that should tell you exactly about alpha"; `ChargedElectron`, `HorizonBound`). A charge on the hole is only in the radial pair (`diracCharged_kerrSpinor`): the constant `ℓ` does not know `α`. Around a hole with a
+horizon no state stays (`horizon_none`). Around a charge alone there is one for every `0 < α < ℓ` (`electron_bound`), with `ℓ² = α² + γ²`, `ω/μ = γ/ℓ`, so `α = ℓ√(1 − ω²/μ²)` and the time of the bound Painlevé equation is `aμ·α/ℓ` (`alpha_is_time`).
+This joins `hole_photon`, `allValue_iff` and `bound_painleve`. It does not join `RH.DressedLight`: that equation is about the value of `α`, and Dirac's equation takes every value. The next join is a charge with spin and no horizon.
 
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.

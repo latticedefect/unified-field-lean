@@ -18,7 +18,9 @@ the energy is large enough: with zero energy, or turning against the hole, it ne
 **Triviality check.** The wave is written down and checked in the equation; its slopes are not computed by integrals but from the two relations between the means (`UnitSol.virial`). `bound_vanishes` is an existence statement, by
 continuity: by the slopes the constant changes sign on short segments beside `(|k| + ½, |k| + ½)` inside the bound region. That the zeros form a curve is not stated.
 
-What is not here: which bound energies the radial equations allow, so whether an actual bound state of a given hole sits on that curve.
+"Bound" means `|aω| < |aμ|` here. No state of finite size sits on these zeros around a hole with a horizon, since there is none at any energy (`HorizonBound.lean`).
+
+What is not here: the zeros for a spin without a horizon, where states can stay.
 -/
 
 set_option autoImplicit false

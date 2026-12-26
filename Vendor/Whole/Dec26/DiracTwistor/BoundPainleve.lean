@@ -6,7 +6,7 @@ import Vendor.Whole.Dec26.DiracTwistor.GlobalPainleve
 
 Tom, 2026-12-26: "the bound electron, where aω is below |aμ|".
 
-An electron with `ω < μ` cannot leave the hole. In the plane of `aω` and `aμ` it is the region `|aω| < |aμ|`, where `(aω)² − (aμ)²` is negative: the "time" `z` of `GlobalPainleve.lean` would be imaginary. With `aμ + aω = c z w`,
+An electron with `ω < μ` cannot get away from the hole. In the plane of `aω` and `aμ` it is the region `|aω| < |aμ|`, where `(aω)² − (aμ)²` is negative: the "time" `z` of `GlobalPainleve.lean` would be imaginary. With `aμ + aω = c z w`,
 `aμ − aω = c z/w` (`boundPt`) it is real again.
 
 * **`painleve_bound`**: along a curve of the law `w'' = w'²/w − w'/z − 2kc (w² + 1)/z + c² (w³ − 1/w)`: Painlevé's third equation with the constants `−2kc, −2kc, c², −c²`. For the free electron the first two were `−2kc, 2kc`.
@@ -20,7 +20,9 @@ two lines `aω = ±aμ`, where the values are exact (`allValue_line`, `allValue_
 **Triviality check.** `|c² z²| = (aμ)² − (aω)²` (`boundPt_sq`): the squared spin times the squared rate at which the bound wave dies away. The curves exist, by the theorem on ordinary differential equations. The equation for real `ω > μ` is
 known (Batic, Schmid and Winklmeier, arXiv:math-ph/0402047).
 
-What is not here: which energies are bound, which needs the radial equations; which solution of Painlevé's equation it is.
+Around a hole with a horizon no electron stays at any energy, it falls in (`HorizonBound.lean`); around a charge with no horizon it does, and `z` is then `α` (`ChargedElectron.lean`).
+
+What is not here: which solution of Painlevé's equation it is.
 -/
 
 set_option autoImplicit false

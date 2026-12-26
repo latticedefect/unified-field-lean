@@ -18,6 +18,8 @@ import Vendor.Whole.Dec26.DiracTwistor.SpinPainleve
 import Vendor.Whole.Dec26.DiracTwistor.GlobalPainleve
 import Vendor.Whole.Dec26.DiracTwistor.BoundPainleve
 import Vendor.Whole.Dec26.DiracTwistor.BoundZero
+import Vendor.Whole.Dec26.DiracTwistor.ChargedElectron
+import Vendor.Whole.Dec26.DiracTwistor.HorizonBound
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -210,3 +212,15 @@ import Vendor.Whole.Dec26.DiracTwistor.BoundZero
 #print axioms RH.DiracTwistor.meanA_gt
 #print axioms RH.DiracTwistor.vanishing_window
 #print axioms RH.DiracTwistor.vanishing_window'
+#print axioms RH.DiracTwistor.frameCharge_eq
+#print axioms RH.DiracTwistor.diracCharged_kerrSpinor
+#print axioms RH.DiracTwistor.charged_separation
+#print axioms RH.DiracTwistor.ground_radial
+#print axioms RH.DiracTwistor.ground_finite
+#print axioms RH.DiracTwistor.electron_bound
+#print axioms RH.DiracTwistor.alpha_of_bound
+#print axioms RH.DiracTwistor.alpha_is_time
+#print axioms RH.DiracTwistor.swapRate_le
+#print axioms RH.DiracTwistor.horizon_none
+#print axioms RH.DiracTwistor.hole_holds_none
+#print axioms RH.DiracTwistor.no_horizon

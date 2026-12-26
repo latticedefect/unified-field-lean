@@ -3622,7 +3622,9 @@ the spin by an algebra of three things, the mass, the energy and the angular mom
 and Painlevé's third equation in between (`spinValue_painleve`). This holds at every spin: the whole numbers name the values one to
 one and in order for ever, neighbours come as close as one likes and never touch, because a value has one solution (`allValue_strictMono`, `gap_closes`), and around a fast hole the electron's constant passes through zero
 (`allValue_vanishes`). A bound electron, with less energy than its rest mass, obeys the same equation with one sign changed (`bound_painleve`), and its constant can vanish only if it turns with the hole and its rest mass
-times the spin is at least `|k| + ½` (`vanishing_window`). Open: the meaning of `z² ∝ (aω)² − (aμ)²` as the time of that equation, which changes sign where the electron becomes bound.
+times the spin is at least `|k| + ½` (`vanishing_window`). The time of that equation is `z² ∝ (aω)² − (aμ)²`, which changes sign where the electron
+becomes bound; for an electron bound to a charge it is the fine-structure constant, `aμ·α/ℓ` (`alpha_is_time`), since `α = ℓ√(1 − ω²/μ²)` (`alpha_of_bound`). A hole with a horizon holds no electron (`horizon_none`). Open: what picks the value of `α`;
+these equations allow every one below `ℓ`.
 
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
 exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing"). Glued on a sheet by the chance `|⟨ψ, ψ'⟩|²`, which does not
