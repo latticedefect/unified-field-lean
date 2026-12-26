@@ -162,3 +162,27 @@ output `twists.json` here):
   form a subgroup of L/2L. This is a count, not a proof that no f has r_f ≥ 2. The only proved upper bound is
   Shioda–Tate's r_f ≤ 20.
 
+
+**Job E (2026-12-25): a rank-35 Néron–Severi lattice from the Niemeier codes** (Tom: "use the Niemeier codes to design a
+rank 35 lattice", "build the χ = 4 lattice with the A₂¹² glue and see if we can find a new curve").
+Conditions for an elliptic surface X → ℙ¹ with Euler characteristic χ, Mordell–Weil rank 33 and no reducible fibers:
+NS = U ⊕ L(−1) with L even, rootless, of rank 33, minimal norm ≥ 2χ (heights 2χ + 2P·O); ρ ≤ 10χ forces χ ≥ 4 (no K3);
+H²(X, ℤ) unimodular of signature (2χ − 1, 10χ − 1), even iff χ is even; NS primitive in H² (Nikulin 1.12.3) if the number
+ℓ(A_L) of generators of the discriminant group is < 12χ − 37, the transcendental rank. Leech is the only rootless Niemeier
+lattice, so it is the one block that can carry the Mordell–Weil part.
+- χ = 6, built (Sage, stdout): L = Λ₂₄(3) ⊕ K₉(3), Λ₂₄ from the Golay code (det 1, min 4, 196560 minimal vectors), K₉ the
+  Leech vectors on an octad plus one coordinate (rank 9, det 512, min 4). L: rank 33, even, rootless, min 12 = 2χ,
+  A_L = (ℤ/3)²⁶ ⊕ (ℤ/6)⁶ ⊕ ℤ/24, ℓ = 33 < 35. So NS = U ⊕ L(−1) (rank 35) embeds primitively in II₁₁,₅₉.
+- χ = 4 with the A₂¹² glue: impossible. Gluing Leech(3) adjoins v/3 (v ∈ Λ) of norm N(v)/3 minimised over v + 3Λ; the
+  covering radius of Λ is √2 (Conway–Parker–Sloane), so every class mod 3 has a representative of norm ≤ 18 (= 18 exactly at
+  the A₂¹² deep holes), and every Leech-only glue vector has norm ≤ 6 < 8 = 2χ. So Λ(3) is primitive in L, the glue H
+  embeds in the discriminant group of its rank-9 complement P (dim H ≤ 9), and A_L ⊇ (ℤ/3)^{24 − dim H}: ℓ(A_L) ≥ 15 > 10.
+  The same argument with mod-2 classes (representatives of norm ≤ 8, glue norm ≤ 4) excludes Leech(2). No χ = 4 lattice
+  contains a 2- or 3-scaled Leech of corank 9.
+- χ = 5, where the A₂¹² glue can work: L = Λ(3) ⊕ K₉(9) glued along a 6-dimensional H whose Leech side consists only of
+  A₂¹² deep-hole classes (glue norm 6) and whose K₉ side adds ≥ 4: min 10 = 2χ, ℓ about 21 < 23. Needs a 6-dimensional
+  F₃-subspace of Λ/3Λ all of whose nonzero classes are A₂¹² deep holes; not built.
+- The curve: none from the lattice. For χ ≥ 3 there is no Torelli theorem that turns a lattice into a surface, and the
+  count is against it: elliptic surfaces with χ form a (10χ − 2)-dimensional family and each extra Néron–Severi class costs
+  up to p_g = χ − 1 conditions (χ = 6: 33 classes, up to 165 conditions on 58 parameters; χ = 5: 132 on 48). A surface over
+  ℚ with this NS would have to be special (Delsarte/Fermat type, many classes from symmetry) with all 33 sections over ℚ.
