@@ -164,6 +164,11 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
 - The twist cost split over the scales (2026-12-25, `WeakCoupling/ScaleSplit.lean`): in the original measure, with no effective action, the cost of a twist is its
   starting value minus one drop per block scale (`cost_split`), and any one trial function bounds a drop from below (`trial_le_drop`). This is the additive form that
   a separate estimate at each scale does not give. Open: a trial function worth a fixed `σ > 0` at every scale, uniformly in `β`; this is ym_gap's `ShellDropAt`.
+  Proved for one gluing of two plaquettes along a link (`WeakCoupling/{TwoPlaquettes, TwoPlaquettesU1}.lean`): the drop tends to `2` for SU(2) as `β → ∞` and to `0` for U(1).
+  And at every doubling of a row (`WeakCoupling/{RowDoubling, RowDoublingU1}.lean`): at least `2 · 4ⁿ · m^(2ⁿ⁺¹)` for SU(2), with `m` the mean plaquette; tending to `0` for U(1). Both are
+  two-dimensional.
+  In every dimension, for one link (`WeakCoupling/{StarGluing, StarLimit, StarGluingU1}.lean`): `2(d−1)` plaquettes meet at it, and the drop tends to `2/(d−1)` for SU(2), `2/3` in
+  four dimensions (`tendsto_linkDrop4`), and to `0` for U(1). There the outer links are free. Open: the same with every plaquette of the lattice in the weight, and at every scale.
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 

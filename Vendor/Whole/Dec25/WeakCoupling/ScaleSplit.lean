@@ -20,9 +20,8 @@ measure.
 * `antitone_blocks`: block maps `b (k+1) = step k ∘ b k` give such a chain.
 
 **What is open.** For Wilson's theory: a trial function at every scale worth a fixed `σ > 0`, uniformly in the coupling. That is ym_gap's `ShellDropAt`
-with its size read as a variance, and it is not proved here. Computed, not proved (2026-12-25): for two plaquettes
-averaged into one, with the current `β (T·P₁ + T·P₂)` of a fixed direction `T`, the drop tends to `2` for SU(2) as `β → ∞` (1.9998 at `β = 1024`) and to
-zero like `1/(4β)` for U(1). The split is Pythagoras for conditional expectations (Mathlib's
+with its size read as a variance, and it is not proved here. For two plaquettes glued along one
+link it is proved: the drop tends to `2` for SU(2) and to `0` for U(1) (`TwoPlaquettes`, `TwoPlaquettesU1`). The split is Pythagoras for conditional expectations (Mathlib's
 `integral_condVar_add_variance_condExp`, once for each scale).
 -/
 
