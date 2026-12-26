@@ -1339,7 +1339,7 @@ classical counterpart of the `log n` of `no_uniform_time` (a parallel, not a joi
 
 Tom: "look at the newest paper donwloaded", "we have a substainial lean", "see if it comes out and then chase hilbert polya", "Build the
 bridge", "keep chasing hilbert polya", "Prove the eigen-equation". The paper is R. S. Laugesen, *Riemann zeta zeros as 1-d Dirac
-eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 114 theorems, standard axioms, no
+eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 140 theorems, standard axioms, no
 second reader.
 
 **What it comes to.** Hilbert–Pólya asks for an inner product in which an operator with the zeros as spectrum is self-adjoint. For
@@ -1365,7 +1365,12 @@ its completion is not `L²`, his non-normality.
 - *The eigen-equation and symmetry* (`DiracEigen`): `hasDerivAt_Phi'` (from `RH.Hardy.differentiableAt_PhiC_vendored`), `dirac_first`,
   `dirac_second`, `dirac_span`, `kreinForm_dirac_symm`, `hpForm_dirac_symm`.
 
-**Not written.** The completion of the span over all zeros, and that `v ∈ L²` (Laugesen §2–3). The global parity `(−1)^{n+1}` at the
+- *Square integrability selects the zeros* (`EigenL2`): `neg_Phi'_ge` (`-Φ' ≥ κΦ` on `t ≥ 1` from `phi_logConcave` and
+  `deriv_Phi_neg`), `kernelF_decay`, `tailF_le` (`∫_x^∞ F ≤ F(x)/(2κ)`), `norm_WD_le_tail`, `memLp_vD`, `eigenfunction_memL2`
+  (`Y ∈ L²(ℝ; ℂ²)` at every real zero), `memLp_vD_iff` (`v_λ ∈ L²` iff `Ξ(λ) = 0`). The log-concavity of `Φ` that makes the Jensen
+  polynomials hyperbolic is the decay that makes the zeros the `L²` eigenvalues.
+
+**Not written.** The completion of the span over all zeros (Laugesen §3). The global parity `(−1)^{n+1}` at the
 `n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.
 
 ## 32. Ramanujan for the waves against the unitarity of Bianchi IX, 2026-12-26

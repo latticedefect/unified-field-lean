@@ -941,7 +941,10 @@ same object:
   `integral_WD`). On the tree's Riemann hypothesis that is `−ρ(ρ − 1)/2 · Γℝ(ρ) · ζ′(ρ) · i`, zero exactly at a
   multiple zero (`krein_at_zero`, `krein_eq_zero_iff`): the Krein norm of the eigenfunction, the integral that decides
   a Jordan chain, and the order of the zero are one number, so his own form is of the kind `real_and_simple` needs
-  exactly when the zeros are simple. That `v ∈ L²` and the rest of his operator theory are not in Lean. On the
+  exactly when the zeros are simple. His selection of eigenvalues by square integrability is a theorem: the log-concavity
+  of Pólya's kernel (`phi_logConcave`) gives `∫_x^∞ F ≤ F(x)/(2κ)`, so `|W| ≲ F` and `v ∈ L²` at every real zero
+  (`tailF_le`, `memLp_vD`, `eigenfunction_memL2`), and for real `λ`, `v_λ ∈ L²` exactly when `Ξ(λ) = 0`
+  (`memLp_vD_iff`). On the
   eigenfunctions the form is diagonal: at distinct real zeros the pairing is `(Ξ(c) − conj Ξ(c))/(λ − μ)` with
   `c = (λ + μ)/2`, zero because `Ξ` is real on the line (`kreinPair_eq_zero`, `kreinForm_span`). The diagonal `−Ξ′(γ)`
   is positive at the first zero and changes sign at each next simple zero (`krein_first_pos`, `krein_signs_alternate`),
