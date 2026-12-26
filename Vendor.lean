@@ -13526,6 +13526,7 @@ import Vendor.Whole.Dec25.PenroseTiles.PenroseTiles
 import Vendor.Whole.Dec25.PenroseFocusing.Focusing
 import Vendor.Whole.Dec25.PenroseFocusing.Lens
 import Vendor.Whole.Dec25.PenroseFocusing.RicciFocus
+import Vendor.Whole.Dec25.PenroseFocusing.HorizonCollapse
 import Vendor.Whole.Dec25.PositiveGeometry.AssociahedronHecke
 import Vendor.Whole.Dec25.PositiveGeometry.HurwitzCount
 import Vendor.Whole.Dec25.PositiveGeometry.Wavefunction
@@ -13579,6 +13580,8 @@ import Vendor.Whole.Dec25.AbcStacking.ColourFlip
 import Vendor.Whole.Dec25.AbcStacking.ColourHole
 import Vendor.Whole.Dec25.AbcStacking.ColourHand
 import Vendor.Whole.Dec25.AbcStacking.TwelveCrystals
+import Vendor.Whole.Dec25.AbcStacking.ColourClock
+import Vendor.Whole.Dec25.AbcStacking.HolePrimon
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
@@ -13916,9 +13919,11 @@ import Vendor.Whole.Dec25.WeakCoupling.StarLimit
 import Vendor.Whole.Dec25.WeakCoupling.StarMoments
 import Vendor.Whole.Dec25.WeakCoupling.TimeDecimation
 import Vendor.Whole.Dec25.WeakCoupling.TorusBlock
+import Vendor.Whole.Dec25.WeakCoupling.TwoDefects
 import Vendor.Whole.Dec25.WeakCoupling.TwoPlaquettes
 import Vendor.Whole.Dec25.WeakCoupling.TwoPlaquettesU1
 import Vendor.Whole.Dec25.WeakCoupling.TwoPoint
+import Vendor.Whole.Dec25.WeakCoupling.WallTwist
 import Vendor.Whole.Dec25.WeakCoupling.WeakCoupling
 import Vendor.Whole.Dec25.YmChainJoins.BlockedLength
 import Vendor.Whole.Dec25.YmChainJoins.BoxHole

@@ -182,8 +182,13 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   keeps the mismatch bounded, about `1.6/β`, and one colour pays up to about `5β` links across. The tree's proof for two-dimensional rotors (`RH.RotorGap.smallBox`, every coupling) has one frame at
   every distance. Open: a bound on that mismatch, and the step past `5β`, where the coarse links have to take the place of the fine ones.
   The next spacing (`WeakCoupling/{BigLink, NextSpacing}.lean`): with the coarse lattice's own twist current at a big link of side `2ᵏ`, the drop at the doubling `2ᵏ → 2ᵏ⁺¹` is at least
-  `m^(2·4ᵏ)/(18 + 6/β)` (`doubling_floor`), so at least `1/73` at every doubling with `256·16ᵏ ≤ β` (`fixed_drop`). Open: that what is left of one wall twist after `k` steps is this current, up
-  to a factor and an error, and the doublings past `log β`.
+  `m^(2·4ᵏ)/(18 + 6/β)` (`doubling_floor`), so at least `1/73` at every doubling with `256·16ᵏ ≤ β` (`fixed_drop`). Open: the doublings past `log β`.
+  One wall twist (`WeakCoupling/WallTwist.lean`): with the inside of a block averaged, the mean of the wall's current is the mean of the flux at any depth and of what leaked on the way
+  (`flux_passes`, `wall_after_blocking`). The leak is a commutator, zero where the colours commute, made of two plaquettes (`slip_le`); what a flux loses along its own colour is half the square of
+  what it turns (`shrink_eq_half_turn_sq`). Open: a bound on the leak summed over a wall that is not flat, and that the flux is the coarse lattice's own twist current up to a factor and an error.
+  Computed: straight coarse lines see 0.3 of the wall's variance at the spacing 2 and about 0.1 at 4, also at `β = 256`, so the coarse links should be averaged ones.
+  The loop that opens is a Wilson loop, and the box's test for the gap (`boxDefect 2 β L₀ < 1/80`) can pass only when the loop of side `L₀` has opened (`WeakCoupling/TwoDefects.lean`,
+  `loop_open_of_box`), so `β < 256·L₀⁸` (`box_side_ge`). Open: the other direction, from the part of the opening that does not commute.
   The glued plaquettes are a Myers–Perry hole (`WeakCoupling/GluedHole.lean`): with each plane read as the plaquette `U = (r + ia)/√(r² + a²)`, `κ r + ½ = ∑ (½tr Uᵢ)²`, the area is
   `∏ (½tr Uᵢ)⁻²`, and one more plaquette is one more plane, two more dimensions (`temperature_is_plaquettes`, `glue_plane`). The hole keeps the traces only (`hole_is_blind`) and stands still
   under the Ricci flow; the drop is made of what it forgets, the plaquettes that do not commute. No step of the proof rests on this.
