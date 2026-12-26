@@ -161,6 +161,9 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   block steps, on every side `L` the flux through a wrapped plane costs `y^{L²}` (`blocked_flux_area`) and two static charges a distance `R` apart average to at
   most `y^{min(R, L−R)·L}` (`blocked_charges`). This is the theory with the blocked weight; the comparison with Wilson's theory at `β` is the open step, as for the
   gap (`mk_uniformGapW`).
+- The twist cost split over the scales (2026-12-25, `WeakCoupling/ScaleSplit.lean`): in the original measure, with no effective action, the cost of a twist is its
+  starting value minus one drop per block scale (`cost_split`), and any one trial function bounds a drop from below (`trial_le_drop`). This is the additive form that
+  a separate estimate at each scale does not give. Open: a trial function worth a fixed `σ > 0` at every scale, uniformly in `β`; this is ym_gap's `ShellDropAt`.
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 
