@@ -46,3 +46,8 @@
 'RH.GrassmannCluster.frame_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.plucker_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.frame_height_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.fan_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.fan_diagonals_one' depends on axioms: [propext, Quot.sound]
+'RH.GrassmannCluster.fan_rowForm_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.allPlus_grid1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.fan_lens_form' depends on axioms: [propext, Classical.choice, Quot.sound]

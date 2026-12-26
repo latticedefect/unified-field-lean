@@ -1560,3 +1560,8 @@ Grassmannians to elliptic surfaces themselves; the match is of lattices.
 eight points of the plane (a point of `Gr(3,8)`) give `Bl₉ ℙ²`, whose frame `⟨O, F⟩^⊥ = E₈(−1)` is the `Gr(3,8)` cluster
 lattice (`gr38_is_frame`), and each Plücker coordinate goes to the root of the line through its three points
 (`plucker_roots`). Not joined: χ ≥ 2 (no plane model; the rungs match frame lattices, `frame_step`, not surfaces).
+
+**And the friezes (Tom: "lets do the simple one first"),** `GrassmannCluster/Friezes.lean`: the `Gr(2, n)` rectangle seed is
+the fan triangulation of `RH.PositiveGeometry`'s `Tri`; at its frieze point every fan diagonal is 1 (`fan_diagonals_one`), and
+on its interior vertices the lens form `RH.LensIndex.rowForm` is the `Gr(2, n)` cluster lattice `A_{n−3}` (`fan_lens_form`).
+Not joined: other triangulations' quivers (flips as mutations), which need the diagonals of a `Tri`.

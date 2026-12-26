@@ -4,6 +4,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.Seam
 import Vendor.Whole.Dec26.GrassmannCluster.Ladder
 import Vendor.Whole.Dec26.GrassmannCluster.LadderLattice
 import Vendor.Whole.Dec26.GrassmannCluster.SurfaceMap
+import Vendor.Whole.Dec26.GrassmannCluster.Friezes
 
 /-! The axioms of the GrassmannCluster theorems (`lake env lean Vendor/Whole/Dec26/GrassmannCluster/Axioms.lean`). -/
 
@@ -55,3 +56,8 @@ import Vendor.Whole.Dec26.GrassmannCluster.SurfaceMap
 #print axioms RH.GrassmannCluster.frame_roots
 #print axioms RH.GrassmannCluster.plucker_roots
 #print axioms RH.GrassmannCluster.frame_height_pos
+#print axioms RH.GrassmannCluster.fan_count
+#print axioms RH.GrassmannCluster.fan_diagonals_one
+#print axioms RH.GrassmannCluster.fan_rowForm_interior
+#print axioms RH.GrassmannCluster.allPlus_grid1
+#print axioms RH.GrassmannCluster.fan_lens_form
