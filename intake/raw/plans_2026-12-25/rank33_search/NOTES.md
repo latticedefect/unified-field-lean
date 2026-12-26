@@ -275,3 +275,23 @@ the job-A lattice `L` (rank 17, det 1152, discriminant group `ℤ/1152`) has a r
 of signature (1, 2) and discriminant form `−q_L` (Sage `genera`); `L ⊕ T'` glued along `ℤ/1152` is even unimodular of signature
 (18, 2), and splitting two hyperbolic planes leaves `E₈ ⊕ E₈` (two root components), so it is the `Gr(3,14)` rung. Lean:
 `x1152_embedding` (explicit primitive embedding, left inverse, complement `T'`), `x1152_in_rung`.
+
+**What `T'` is (2026-12-26, Tom: "find out what T′ is"; Sage, stdout).** Since `det L = 1152 = |disc NS(X₁₁₅₂)|`,
+`NS = U ⊕ L(−1)` (rank 19, no reducible fibres), so `T'(−1)` is the transcendental lattice of X₁₁₅₂ (signature (2, 1);
+its genus has one class: indefinite, rank 3, discriminant group cyclic). By Morrison's Shioda–Inose theorem (`ρ = 19`) there is an abelian
+surface `A` with `T(A) ≅ T(X₁₁₅₂)`, and then `NS(A) ≅ T'` (same genus, one class). Facts, each checked:
+- 2-adic symbol `1^{−2}_{II} [128^{−1}]_3`, 3-adic `1^{2} 9^{−1}`; anisotropic primes: none, so `T'` is isotropic over ℚ
+  and `A` contains an elliptic curve: `A` is isogenous to `E × E'` with `E ~ E'` non-CM.
+- `T'` is not in the genus of `U ⊕ ⟨−1152⟩` (`A` is not itself a product of two curves) nor of `⟨−128⟩ ⊕ [[±2,1],[1,∓4]]`.
+- Its even Clifford algebra is split (`M₂(ℚ)`), order of reduced discriminant `576 = 24²`. The ternary form `576·nrd` on
+  `(O^♯)⁰` gives back `T'`'s genus for `O = ℤ[F] + 24·M₂(ℤ)` with `F = [[1,1],[1,0]]` (the Fibonacci matrix, `ℤ[F] = ℤ[φ]`),
+  and for `ℤ[(1+√−19)/2] + 24·M₂(ℤ)`; not for the Eichler order of level 576 (that one gives `U ⊕ ⟨−1152⟩`, the method's
+  check), nor `ℤ[ω] + 24M₂`, `ℤ[i] + 24M₂`. `ℚ(√5)` and `ℚ(√−19)` are inert at 2 and at 3, `ℚ(√−3)`, `ℚ(i)` are not: the order
+  is the non-split Cartan order of level 24 (at 2: `ℤ₂[φ] + 8M₂(ℤ₂)`, at 3: `ℤ₃[φ] + 3M₂(ℤ₃)`, `ℤ_p[φ]` the unramified quadratic ring). Its unit group
+  `{A ∈ GL₂(ℤ) : A ≡ a + bF mod 24}` acts on `T'` by conjugation, so `SO(T')` (= `Aut O`) contains the level-24 non-split Cartan
+  group with finite index. Which finite-index subgroup is the K3 family's period group (acting trivially on `ℤ/1152`) is not
+  computed.
+- Explicit: in the basis `E₂₁`, `(E₁₂ − E₂₁)/24`, `(−E₁₁ − 23E₂₁ + E₂₂)/24` of `(O^♯)⁰` the form `576·det` has Gram
+  `M = [[0,−24,0],[−24,2,23],[0,23,−2]]`, and `P = [[−8,5,−6],[5,−3,11],[−8,5,−7]]` (det 1) has `Pᵀ M P = T'`.
+- Inside `T'`: `e₁, e₂` span the golden norm form `[[2,1],[1,−2]] = 2(a² + ab − b²)`, its complement is `⟨(2,1,−5)⟩` of norm
+  `−5760 = −10·24²`, and `T' ⊃ [[2,1],[1,−2]] ⊕ ⟨−5760⟩` with index 5.
