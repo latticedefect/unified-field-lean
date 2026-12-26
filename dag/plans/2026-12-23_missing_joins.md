@@ -1411,8 +1411,25 @@ its completion is not `L²`, his non-normality.
   `M(x) ≠ o(√x)` with no hypothesis. Each eigenvalue of Laugesen's operator is a wave `√x · x^{iγ}/(ρ ζ′(ρ))` in `M(x)` that
   the others cannot cancel; `M = O(√x)` would be the uniform lower bound `|ζ′(ρ)| ≥ 1/(A|ρ|)` on the normalised metric.
 
-**Not written.** Lower bounds and moments of `|ζ′(ρ)|` (Gonek–Hejhal), Perron's formula for `1/ζ` in its conditionally
-convergent form and the heights `T_k` where the horizontal edges are small (the two inputs of `explicit_formula_of_limits`),
+- *Perron for `1/ζ` and the good heights* (`GoodHeights`, `MertensExplicit`, 2026-12-26; Tom: "Build Perron for 1/ζ and the
+  good heights", "the reize mean", "I have it in ymgap"). Searched first, every folder and `.lake/ym_gap` by name: the tree
+  has the Riesz-mean Perron (`RH.PrimeErrors.riesz_perron`, `mertens_perron`, absolutely convergent), Zeta23's partial
+  fraction and its good heights for `ζ′/ζ` (`zeta_logDeriv_partial_fraction`, `good_heights_at`), InvZeta's `1/ζ = O(T^ε)`
+  on `Re s ≥ ½ + δ` (`inv_zeta_bound`), the Nov 15 one-sided Riesz readers (Mellin direction, `reader_rel`,
+  `mertensReader_rel_vendored`); ym_gap's `LadderGap` cites them; no good heights for `1/ζ`, no lower bound on `|Γ|` on
+  vertical lines, no bound on `1/ζ` left of the line. Built: `inv_zeta_good_heights` (Titchmarsh 14.16 on RH:
+  `zeta_horizontal_exp`, `logBumpPrim`, `integral_logBump_le`, the average by `exists_notMem_null_le_average` off the
+  ordinates); `norm_Gamma_ge` (`Γ(u)|Γ(½ + iτ)| ≤ √π|Γ(u + iτ)|`, `u ≥ ½`, Euler's product termwise),
+  `norm_Gamma_mul_cos_ge`, `inv_zeta_reflect`, `inv_zeta_left_line`, `inv_zeta_good_heights_strip`;
+  `mertensIntegrand_residue_zero` (`−2`), `mertensIntegrand_residue_rho`, `mertens_rect` (on `Rectangle.residues`), the
+  edges (`tendsto_right_edge` by `mertens_perron`, `tendsto_left_edge`, `tendsto_horizontal` like `1/T`), and
+  **`mertens_explicit`**: if every zero is simple, `∑_{|γ| < T_j} κ(ρ)((N+1)^{ρ+1} − N^{ρ+1})/ζ′(ρ) → M(N) + 2 − L(N)` for
+  every `N ≥ 1`, `L(N)` the integral on `Re s = −½`. The Riesz kernel `1/(s(s+1))` needs only `1/ζ = o(T²)` at the
+  heights; the good heights give `T^ε`.
+
+**Not written.** Lower bounds and moments of `|ζ′(ρ)|` (Gonek–Hejhal); the sharp-cutoff Perron formula for `M(x)` (the right
+edge of `explicit_formula_of_limits`; its horizontal edges are covered by `inv_zeta_good_heights`); the residue form
+without the hypothesis that the zeros are simple; the left integral `L(N)` as the sum over the trivial zeros;
 the sum over all zeros in `mertens_omega_of_zero` (Ingham's form), and Zeta23's Theorems B and C. The global parity `(−1)^{n+1}` at the
 `n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.
 

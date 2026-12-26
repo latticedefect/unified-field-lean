@@ -985,7 +985,18 @@ same object:
   (`hpForm_lower_of_weakMertens`). So no zero's wave `√x · x^{iγ}/(ρ ζ′(ρ))` is cancelled by the others: `|M(x)| > A√x`
   for arbitrarily large `x` for every `A < 1/|ρ ζ′(ρ)|` (`mertens_omega_of_zero`), and with Hardy's zeros that holds with
   no hypothesis, `M(x)` is not `o(√x)` (`mertens_not_littleO`, `MertensResidue.lean`). The Möbius function is the
-  operator's spectral signal: its size at `√x` is the size of the Krein weights.
+  operator's spectral signal: its size at `√x` is the size of the Krein weights. With the Riesz mean the formula itself
+  follows. The tree's Perron formula for `M(N)` already converges absolutely (`RH.PrimeErrors.mertens_perron`, the first
+  Riesz mean at `N + 1` minus at `N`), so no truncated Perron is needed. On RH every window `[j, j + 1]` holds a height `T`
+  with `|1/ζ(σ + iT)| ≤ C_ε T^ε` for `½ ≤ σ ≤ 2` (`inv_zeta_good_heights`, Titchmarsh 14.16): InvZeta's `T^ε` at `½ + δ`,
+  carried down the height `T` by Zeta23's partial fraction for `ζ′/ζ` (`zeta_horizontal_exp`), where each zero costs
+  `½ log(1 + δ²/(T − γ)²)`, whose integral over `T` is at most `2(2 + π)δ`, so a height of average cost exists. The
+  functional equation carries the bound left of the line (`inv_zeta_reflect`, from `|Γ(u + iτ)| ≥ Γ(u)|Γ(½ + iτ)|/√π` by
+  Euler's product). On the rectangles `[−½, 2] × [−T, T]` OpenAI's residue theorem gives the residues, and at those
+  heights the edges converge. If every zero is simple, for every `N ≥ 1`
+  `M(N) = lim_j ∑_{|γ| < T_j} (∫_N^{N+1} x^ρ dx)/(ρ ζ′(ρ)) − 2 + L(N)`, with `L(N)` the integral on `Re s = −½`
+  (`mertens_explicit`, in `GoodHeights.lean` and `MertensExplicit.lean`; simplicity, `AllZerosSimple`, is the one
+  hypothesis).
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,
