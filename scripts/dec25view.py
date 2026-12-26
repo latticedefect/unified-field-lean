@@ -45,7 +45,55 @@ FILES = [D25 + f + '.lean' for f in [
     'WeakCoupling/MoveJoin', 'GaussianFrobenius/GaussianFrobenius', 'GaussianFrobenius/FrobeniusSign',
     'NumberFieldAbc/OnePlaceProbes', 'TwoClassGenus/TwoClassGenus', 'TwoClassGenus/TunnellThree', 'AeonCurve/Crossover',
     'AeonCurve/Epochs', 'PenroseTwistor/KerrTwistor', 'PenroseTiles/PenroseTiles', 'VortexJoins/FluxArea',
-]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean']
+    'PenroseFocusing/Focusing',
+    'PenroseFocusing/Lens',
+    'PenroseFocusing/RicciFocus',
+    'AeonCurve/Length',
+    'ThresholdJoins/AreaGap',
+    'ThresholdJoins/BrandtGap',
+    'ThresholdJoins/BrandtGrowth',
+    'ThresholdJoins/HeightGap',
+    'ThresholdJoins/IntegralityAcross',
+    'PictureJoins/Arrhenius',
+    'PictureJoins/PricePerTransfer',
+    'RungPrice/RungPrice',
+    'RootIILimit/SplitFloor',
+    'RootIILimit/SplitTied',
+    'RootIILimit/ThermalCollapse',
+    'VortexJoins/FrobeniusMass',
+    'VortexJoins/FluxSpin',
+    'VortexJoins/SupersingularPair',
+    'VortexJoins/VortexStretch',
+    'VortexJoins/RicciHomothety',
+    'VortexJoins/RoundThree',
+    'VortexJoins/RicciLambda',
+    'PositiveGeometry/AssociahedronHecke',
+    'PositiveGeometry/HurwitzCount',
+    'PositiveGeometry/Amplituhedron',
+    'PositiveGeometry/Wavefunction',
+    'PositiveGeometry/Cosmohedron',
+    'PositiveGeometry/PenroseLightCone',
+    'PositiveGeometry/PenroseLenses',
+    'HalphenFlow/ClosedUniverse',
+    'HalphenFlow/UniverseLife',
+    'HalphenFlow/Halphen',
+    'HalphenFlow/ModularUniverse',
+    'HalphenFlow/ImaginaryTime',
+    'HalphenFlow/EveryUniverse',
+    'HalphenFlow/WholeLife',
+    'HalphenFlow/Instanton',
+    'HalphenFlow/UniverseCurve',
+    'HoleQuasicrystal/HoleQuasicrystal',
+    'AbcStacking/Stacking',
+    'AbcStacking/TimeCrystal',
+    'ShellTwoAdic/Series',
+    'ShellTwoAdic/Sheets',
+    'ShellTwoAdic/Tower',
+    'ShellTwoAdic/TetradTau',
+    'TwoClassGenus/TunnellPrimes',
+    'WeakCoupling/ScaleSplit',
+]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
+    ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
 # every theorem a section of the page names, by its last component; the generator stops if one is missing or not proved
 CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_time', 'uniformGapW_of_slabLoss', 'four_links',
@@ -73,7 +121,8 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
          'probesOnePlace_201', 'relativeAbc_imagQuadratic_201', 'two_class_eigen', 'rank16_difference', 'tunnell_difference',
          'tunnell_eigen_three', 'epochPoint_crossover', 'bang_add_bang', 'epochPoint_sheet', 'crossover_universe', 'dust_iff',
          'curveL_one_eq_zero_iff_infinite', 'flat_epochs', 'kerr_theorem', 'complex_distance', 'kerr_dt_eq_re',
-         'ramanujan_iff_outside_ring', 'inflation_is_ladder', 'loop_golden', 'golden_prime', 'torus_flux_eq', 'torus_deficit_eq']
+         'ramanujan_iff_outside_ring', 'inflation_is_ladder', 'loop_golden', 'golden_prime', 'torus_flux_eq', 'torus_deficit_eq'] + \
+    'penrose_focusing focus_iff_axis odd_always_focuses trapped_iff band_iff_no_trapped unit_bench invariant_iff_bench beam_bounded waves_focus_as_matter aeon_length einstein_flow_is_ray ricci_life sphere_life ricci_on_null forever_iff isRicciFlow_still_iff aniso_antitone universe_life halphen_of_force ramanujan_of_halphen modular_universe every_universe_modular ricci_flow_whole_life order_kept flow_ricci_flat modular_ricci_flat delta_eq_frey theta_delta flow_mixmasterAt gowdyTarget_ricciFlow target_expands_sphere_contracts kasner_lambda_scaled e4_eq_factor factor_cube handedness_kept hand_flips_S time_crystal time_quasicrystal spin_stacks stands_still clock_stops every_spiral_occurs golden_every_scale prime_hole not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one canon_threshold groupArea_ge_klein degree_le_84 identityKernel_ge endo_disc_ge_three brandt_energy_gap_every_level card_ssPlaces_ge brandt_excludes_continuum gap_excludes_continuum price_of_ratio ratio_iff_price uniformGap_iff_price brandt_arrhenius_every_level price_at_every_rung sqrt_price_at_every_rung kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells frob_mass_eq_sq frob_mass_dichotomy frob_mass_thirteen frob_vortex two_fluxFrac_le_boxDefect boxDefect_bracket frobenius_vortex su2_pair_of_anticomm not_above_of_stretch cost_split trial_le_drop genusHeckeEigen_le_seventeen faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal lehmer_lt_6529949 lehmer_lt_74627999 lehmer_lt_5970239999 lehmer_lt_40299119999 lehmer_lt_1117628927999 lehmer_lt_113740236287999 lehmer_lt_396156469247999'.split()
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -106,6 +155,9 @@ def theorems(files=None):
             m = re.match(r'(namespace|section|noncomputable section)(?:\s+(\S+))?\s*$', st)
             if m and top:
                 stack.append(('ns' if m.group(1) == 'namespace' else 'sec', m.group(2) or ''))
+                doc = None
+            elif top and st == 'mutual':
+                stack.append(('mut', ''))
                 doc = None
             elif top and re.match(r'end(\s|$)', st):
                 if stack:
@@ -326,7 +378,7 @@ h3{font-size:15px;margin:0 0 6px}
 <body>
 <header>
   <h1>New in Lean: 25 December</h1>
-  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#running">The running</a><a href="#statements">Statements</a></nav>
+  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#universe">Ricci flow</a><a href="#thresholds">Thresholds</a><a href="#lehmer">Lehmer</a><a href="#vortex">Vortices</a><a href="#positive">Positive geometry</a><a href="#running">The running</a><a href="#statements">Statements</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <div id="tip"></div>
@@ -473,7 +525,8 @@ are not (Fermat's and Genocchi's descents). Tunnell's coefficient is half the di
 half-integral weight (<code>sum_nbrCount</code>). The difference of the two classes is an eigenvector of that step, with eigenvalue the row
 sum less the two cross counts (<code>two_class_eigen</code>): at rank 16 it is <span class="mono">N − 691 t(p)</span> (<code>rank16_difference</code>), and at
 rank 3 it is an eigenvector of <span class="mono">T(9)</span> with eigenvalue <span class="mono">0 = a₃</span> of <span class="mono">y² = x³ − x</span>, with nothing
-assumed (<code>tunnell_eigen_three</code>); at the other odd primes it is one finite check of the neighbours (<code>tunnell_difference</code>). The generator checks, for every <span class="mono">n ≤ 1000</span>, that each theorem agrees with
+assumed (<code>tunnell_eigen_three</code>); at the other odd primes it is one finite check of the neighbours (<code>tunnell_difference</code>), done by certificate at every odd prime up to 17, so
+<code>GenusHeckeEigen</code> holds there with nothing assumed (<code>genusHeckeEigen_le_seventeen</code>). The generator checks, for every <span class="mono">n ≤ 1000</span>, that each theorem agrees with
 Tunnell's count.</p>
 </div>
 <div class="row" style="margin-top:14px">
@@ -544,7 +597,99 @@ hole Ramanujan's bound puts the equator's point outside the ring (<code>ramanuja
 <span class="mono">φ² = 4 cos²(π/5)</span> (<code>inflation_is_ladder</code>), spin networks at the loop value <span class="mono">φ</span> keep four spins
 (<code>loop_golden</code>), and <span class="mono">λ² = p φ²</span> in <span class="mono">ℚ(√5)</span> forces <span class="mono">p = 5</span> (<code>golden_prime</code>). The files
 say how thin each join is: the crossover's rational point is new content; the twistor dictionary and <span class="mono">φ²</span> are identities.</p>
-<div id="penrosekv"></div></div></section>
+<div id="penrosekv"></div></div>
+<div class="card" style="margin-top:14px"><h3>Focusing, lenses, and the Ricci flow as focusing</h3><p class="note" style="margin-top:0">With Raychaudhuri's equation as a hypothesis, light that starts to converge cannot be followed for <span class="mono">2/|θ(0)|</span> (<code>penrose_focusing</code>);
+a rotation stops the focus exactly when it leaves no direction unrotated, never in an odd number of space dimensions (<code>focus_iff_axis</code>,
+<code>odd_always_focuses</code>); Kerr traps light exactly where <span class="mono">Δ &lt; 0</span>, and Ramanujan's bound is that a prime's hole traps none
+(<code>trapped_iff</code>, <code>band_iff_no_trapped</code>). A lens is a projective map of the half-plane; unit lenses with unit gaps generate
+<span class="mono">SL(2, ℤ)</span>, so modular invariance is invariance under one gap and one lens (<code>unit_bench</code>, <code>invariant_iff_bench</code>); a wave of
+finite width has no focus (<code>beam_bounded</code>); crossed pulses of gravitational waves focus as matter does (<code>waves_focus_as_matter</code>). An aeon lasts
+twice the time from the bang to the size 1 (<code>aeon_length</code>). Along the Ricci flow of an Einstein metric twice the curvature solves the equation of a
+bundle of light, one proof bounds the life of both, the three-sphere attains it, the flow keeps every light cone, and a steady source lasts for ever exactly
+at Ramanujan's discriminant <span class="mono">4q ≤ λ²</span> (<code>einstein_flow_is_ray</code>, <code>ricci_life</code>, <code>sphere_life</code>, <code>ricci_on_null</code>,
+<code>forever_iff</code>).</p><div class="stl" data-names="penrose_focusing focus_iff_axis odd_always_focuses trapped_iff band_iff_no_trapped unit_bench invariant_iff_bench beam_bounded waves_focus_as_matter aeon_length einstein_flow_is_ray ricci_life sphere_life ricci_on_null forever_iff"></div></div></section>
+
+<section id="universe"><h2>The Ricci flow of a closed universe</h2>
+<div class="card" style="margin-top:14px"><h3>Einstein in imaginary time, Halphen, and a universe made of modular forms</h3><p class="note" style="margin-top:0">Take a closed universe with three sides. The force that accelerates the sides in Einstein's vacuum equations is their velocity in the Ricci
+flow, and along the flow the universe never becomes less round (<code>isRicciFlow_still_iff</code>, <code>aniso_antitone</code>); positive curvature
+lasts less than <span class="mono">3/2R(0)</span> (<code>universe_life</code>). On its faces the flow is the Darboux–Halphen system, and the faces give
+<span class="mono">e₂, e₄, e₆, δ</span> with Ramanujan's identities: <span class="mono">e₄ = 0</span> exactly when the universe is round,
+<span class="mono">δ = 0</span> exactly when two sides are equal (<code>halphen_of_force</code>, <code>ramanujan_of_halphen</code>). Every uneven universe is,
+for its whole life, the universe of the theta functions read through one Möbius map of the time; the order of its sides never changes
+(<code>every_universe_modular</code>, <code>ricci_flow_whole_life</code>, <code>order_kept</code>). Its faces make a triple <span class="mono">A + B = C</span>
+whose Frey curve has discriminant <span class="mono">δ</span>, Ramanujan's <span class="mono">Δ</span> for the theta universe (<code>delta_eq_frey</code>,
+<code>theta_delta</code>); with the time as a fourth direction the space is Ricci-flat (<code>flow_ricci_flat</code>, <code>modular_ricci_flat</code>); and the
+squared sides solve Einstein's equations with the force reversed, the flow as Einstein in imaginary time (<code>flow_mixmasterAt</code>). Known in the
+literature: Halphen's system and its theta solution; new here, the joins to the tree's metric, its Frey curve and its Δ.</p><div class="stl" data-names="isRicciFlow_still_iff aniso_antitone universe_life halphen_of_force ramanujan_of_halphen modular_universe every_universe_modular ricci_flow_whole_life order_kept flow_ricci_flat modular_ricci_flat delta_eq_frey theta_delta flow_mixmasterAt gowdyTarget_ricciFlow target_expands_sphere_contracts kasner_lambda_scaled"></div></div><div class="card" style="margin-top:14px"><h3>Three layers, and a hole that is a time crystal</h3><p class="note" style="margin-top:0">With the faces <span class="mono">p, q, r</span> as the three layers of a stack, <span class="mono">F = p + ωq + ω²r</span>, the structure factor:
+<span class="mono">E₄ = 64|F|²</span> and <span class="mono">F³ = −E₆/512 − i(3√3/2)h</span> with the handedness <span class="mono">h = (p − q)(q − r)(r − p)</span>
+(<code>e4_eq_factor</code>, <code>factor_cube</code>). The Ricci flow keeps the sign of <span class="mono">h</span> for the whole life of a universe, so ABC never
+becomes ACB (<code>handedness_kept</code>); each generator of the modular group exchanges two layers (<code>hand_flips_S</code>). A Myers–Perry hole stands still
+under the Ricci flow and the clock on its horizon stops (<code>stands_still</code>, <code>clock_stops</code>); every spiral of rates is a hole's
+(<code>every_spiral_occurs</code>); one rate gives a time crystal, two incommensurate rates a time quasicrystal (<code>time_crystal</code>,
+<code>time_quasicrystal</code>), at the golden ratio the same at every scale (<code>golden_every_scale</code>), and a hole turning at the logarithms of the
+primes never closes (<code>prime_hole</code>). Looked at three times a turn a hole runs through the layers ABC, its mirror through ACB (<code>spin_stacks</code>).
+Not here: least energy in Wilczek's sense, a crystal in space.</p><div class="stl" data-names="e4_eq_factor factor_cube handedness_kept hand_flips_S time_crystal time_quasicrystal spin_stacks stands_still clock_stops every_spiral_occurs golden_every_scale prime_hole"></div></div></section>
+
+<section id="thresholds"><h2>Thresholds, and one lemma for three bodies</h2>
+<div class="card" style="margin-top:14px"><h3>A gap above zero, in five places</h3><p class="note" style="margin-top:0">A rational point of a scaling-minimal elliptic curve has height <span class="mono">0</span> or at least <span class="mono">c log H(E)</span>, one
+<span class="mono">c</span> for every curve (<code>canon_threshold</code>). A hyperbolic triangle group has area at least <span class="mono">π/21</span>, sharp at Klein's
+<span class="mono">(2, 3, 7)</span> (<code>groupArea_ge_klein</code>), and the same <span class="mono">1/42</span> gives Hurwitz's <span class="mono">84(g − 1)</span>, a floor
+on Selberg's identity term, and <span class="mono">4p − t² ≥ 3</span> for an endomorphism of prime degree (<code>degree_le_84</code>, <code>identityKernel_ge</code>,
+<code>endo_disc_ge_three</code>). The supersingular Hecke step has the energy gap <span class="mono">(√ℓ − 1)²/(ℓ + 1)</span> at every prime level, its graphs have
+at least <span class="mono">(p − 1)/12</span> vertices, and a gap fixed per step leaves no continuum limit with anything but the vacuum
+(<code>brandt_energy_gap_every_level</code>, <code>card_ssPlaces_ge</code>, <code>brandt_excludes_continuum</code>, <code>gap_excludes_continuum</code>). One lemma serves
+the Brandt walk, the gravity lattice and Yang–Mills: the gap times the weight off the vacuum is at most the loss in one step, and for a positive step that
+is the ratio itself (<code>price_of_ratio</code>, <code>ratio_iff_price</code>, <code>uniformGap_iff_price</code>); with it the Arrhenius bound at every prime level
+(<code>brandt_arrhenius_every_level</code>). And the price at every rung of the Riemann hypothesis is positive, at least <span class="mono">2 log 2 √n</span>
+(<code>price_at_every_rung</code>, <code>sqrt_price_at_every_rung</code>; its content is the Riemann hypothesis, which is proved). The lemma transports a gap and
+creates none.</p><div class="stl" data-names="canon_threshold groupArea_ge_klein degree_le_84 identityKernel_ge endo_disc_ge_three brandt_energy_gap_every_level card_ssPlaces_ge brandt_excludes_continuum gap_excludes_continuum price_of_ratio ratio_iff_price uniformGap_iff_price brandt_arrhenius_every_level price_at_every_rung sqrt_price_at_every_rung"></div></div></section>
+
+<section id="lehmer"><h2>Lehmer's τ(p) ≠ 0, prime by prime</h2>
+<div class="card"><svg id="lehmersvg" viewBox="0 0 1000 300"></svg>
+<p class="note">Each bar is a theorem <code>lehmer_lt_N</code>: <span class="mono">τ(p) ≠ 0</span> for every prime <span class="mono">p &lt; N</span>, from Ramanujan's
+congruences alone, with no value of <span class="mono">τ</span> computed; each step adds one modulus to the classes where a zero could hide. The bounds are read
+from the theorems' names; hover a bar for its statement.</p></div>
+<div class="card" style="margin-top:14px"><h3>Kolberg's congruence, and τ from the Leech lattice's shells</h3><p class="note" style="margin-top:0">Kolberg's congruence is proved: <span class="mono">τ(n) ≡ 705σ₁₁(n) mod 2¹⁴</span> on <span class="mono">n ≡ 7 mod 8</span> (<code>kolberg705</code>), so a zero of
+<span class="mono">τ</span> at a prime forces <span class="mono">p ≡ −1 mod 2¹⁴</span> (<code>tau_zero_mod16384</code>); it comes from
+<span class="mono">2¹⁹ ∣ M(n)(τ(n) − F(n))</span> (<code>tauZ_kolberg_mod</code>). The same powers of 2 come from the Leech lattice: its shells split into the
+octad count and two sheets (<code>golayShell_sheets</code>), <span class="mono">τ(n) ≡ σ₁₁(n) − 600 C(n) mod 2¹¹</span> at odd <span class="mono">n</span>
+(<code>tau_octad_mod2048</code>), <span class="mono">τ(m)</span> is a count of tetrad vectors (<code>tau_tetrad</code>), and Kolberg's congruence is a statement about
+the shells (<code>kolberg705_iff_shells</code>).</p><div class="stl" data-names="kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells"></div></div></section>
+
+<section id="vortex"><h2>Vortices</h2>
+<div class="card" style="margin-top:14px"><h3>Frobenius as a vortex, the flux weight, stretching, and the cost split over scales</h3><p class="note" style="margin-top:0">On the <span class="mono">SU(2)</span> torus the Frobenius of <span class="mono">y² = x³ − x</span> has the Higgs mass <span class="mono">4B²/q</span>, zero or at
+least <span class="mono">16/q</span>, never zero at a prime, the floor <span class="mono">16/13</span> at 13, and for <span class="mono">q ≡ 3 mod 4</span> the turn is the vortex,
+mass 4 (<code>frob_mass_eq_sq</code>, <code>frob_mass_dichotomy</code>, <code>frob_mass_thirteen</code>, <code>frob_vortex</code>). At a supersingular prime the CM unit and
+the Frobenius relations <span class="mono">ι² = −1</span>, <span class="mono">π² = −p</span>, <span class="mono">πι = −ιπ</span> give a vortex pair in <span class="mono">SU(2)</span>
+(<code>su2_pair_of_anticomm</code>, <code>frobenius_vortex</code>; the statement asserts the relations, not that π is Frobenius). On the 4D box the defect is
+at least twice the flux weight times the no-flux weight (<code>two_fluxFrac_le_boxDefect</code>, <code>boxDefect_bracket</code>). Stretching: the number of lines
+stretched past a threshold cannot grow while the strain there is below the threshold's growth (<code>not_above_of_stretch</code>; about matrices, not about
+Navier–Stokes). And the cost of a twist splits exactly over the scales of a block flow, each scale's drop bounded below by any trial function
+(<code>cost_split</code>, <code>trial_le_drop</code>).</p><div class="stl" data-names="frob_mass_eq_sq frob_mass_dichotomy frob_mass_thirteen frob_vortex two_fluxFrac_le_boxDefect boxDefect_bracket frobenius_vortex su2_pair_of_anticomm not_above_of_stretch cost_split trial_le_drop"></div></div></section>
+
+<section id="positive"><h2>Positive geometry</h2>
+<div class="row"><div class="card grow"><h3>The associahedron's faces against the Hecke moment</h3>
+<div class="ctl"><label>q <input id="aq" type="number" min="0" max="200" step="0.5" value="7" style="width:80px"></label></div>
+<div style="overflow-x:auto"><table class="st" id="assoctab"></table></div>
+<p class="note">Left, <span class="mono">Σ_F (q − 1)^{dim F}</span> over the faces of the associahedron of the <span class="mono">(n + 3)</span>-gon, from Kirkman's count of
+dissections; right, <span class="mono">∫ (q + 1 − 2√q cos θ)ⁿ</span> under Sato and Tate's measure, by quadrature. <code>faces_weight_eq_moment</code> says they are equal,
+for every real <span class="mono">q ≥ 0</span>.</p></div>
+<div class="card grow"><h3>…and on the Hurwitz quaternions</h3>
+<div class="ctl"><label>prime p <select id="hp"><option>3</option><option>5</option><option selected>7</option><option>11</option><option>13</option><option>17</option><option>19</option></select></label></div>
+<div style="overflow-x:auto"><table class="st" id="hurtab"></table></div>
+<p class="note">Counted here: the <span class="mono">24(p + 1)</span> Hurwitz quaternions of norm <span class="mono">p</span> and <span class="mono">Σ N(x − 1)ⁿ</span> over them,
+against <span class="mono">24(p + 1)</span> times the faces' sum at <span class="mono">q = p</span>. Equal for <span class="mono">n ≤ 5</span> (<code>sum_nrm_sub_one_pow</code>); at
+<span class="mono">n = 6</span> the difference is <span class="mono">24 a(p)</span>, <span class="mono">a</span> the coefficients of an eigenform of weight 8 on
+<span class="mono">Γ₀(2)</span> (<code>sum_nrm_sub_one_pow_six_form</code>).</p></div></div>
+<div class="card" style="margin-top:14px"><h3>The amplituhedron, the wavefunction, the cosmohedron, and Penrose</h3><p class="note" style="margin-top:0">The tree amplituhedron as a definition: a set of <span class="mono">k</span>-planes from the positivity of the maximal minors alone, with the brackets
+<span class="mono">⟨Y i i+1 j j+1⟩</span> nonnegative on it (<code>finrank_of_mem</code>, <code>bracket_four_nonneg</code>). For every tree diagram the cosmological
+wavefunction's residue at zero total energy is the product of the propagators (<code>residue_tendsto</code>). The cosmohedron is a polytope and its faces are
+the Matryoshkas (<code>cosmohedron_eq_convexHull</code>, <code>cosmohedron_faces</code>). The boundary bracket at <span class="mono">k = 0</span> is the interval between two
+points of space-time, so the poles are Penrose's light cone, and the propagator is one over twice it (<code>bracket_eq_interval</code>, <code>amp_eq_interval</code>).
+Every tree diagram is a bench of Penrose's lenses that turns every ray upside down, the triangulations are the whole points of the positive
+<span class="mono">Gr(2, n)</span> with unit boundary minors (Conway and Coxeter's friezes), and <span class="mono">n</span> equal lenses have power
+<span class="mono">2 − 2cos(π/n)</span>, at <span class="mono">n = 5</span> the tiles' <span class="mono">φ²</span> (<code>tri_bench</code>, <code>exists_unique_tri</code>,
+<code>regular_bench</code>, <code>inflate_focal</code>).</p><div class="stl" data-names="faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal"></div></div></section>
 
 <section id="running"><h2>The running of the coupling in Root II</h2>
 <div class="card"><p style="margin-top:0" class="note">For the quantised metric the coupling runs to zero at every time. If the lattices have limit fields and the
@@ -558,8 +703,13 @@ All of these are necessary conditions; no limit field is known.</p>
 the average and the classical limit; steeper fields are tested only against functions of mean zero round the circle, so a constant test function never
 meets them (<code>not_adm_constTest</code>). It still forces <span class="mono">Z → 0</span> and a bounded gap (<code>split_Z_zero</code>,
 <code>split_root_gap_bound</code>), and it moves the difficulty to one quantity: the fields of bounded slope follow a solution that moves only if the heat of the
-made states grows at least like <span class="mono">1/(ħZ)</span> (<code>split_no_small_heat</code>). The picture of the object is on
-<a href="roots.html">Root I and Root II, in 3D</a>.</p></div></section>
+made states grows at least like <span class="mono">1/(ħZ)</span> (<code>split_no_small_heat</code>). The picture of the object, with its quantum states
+animated, is on <a href="roots.html">Root I and Root II, in 3D</a>.</p></div>
+<div class="card" style="margin-top:14px"><h3>Two choices of the split, settled</h3><p class="note" style="margin-top:0">Tying the steep fields to the plain ones by exactly <span class="mono">1/√Z</span> leaves no data, with no hypothesis (<code>not_rootIISplitTied</code>), so the steep
+fields have to be a family of their own. The heat floor holds at one of finitely many small <span class="mono">ħ</span> for all large <span class="mono">n</span>
+(<code>split_heat_floor</code>), and from above the heat is at most of the size <span class="mono">(n + 1)²</span> (<code>split_heat_square</code>). Thermal states fall onto
+the lowest state below a fixed temperature, exponentially in the number of points, and at a fixed inverse temperature the entropy wins
+(<code>thermal_collapse</code>, <code>thermal_weight_tendsto_one</code>).</p><div class="stl" data-names="not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one"></div></div></section>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">
@@ -814,6 +964,42 @@ function drawGauss() {
   $('gausskv').innerHTML = `<span>primes drawn</span><b>${n}</b><span>trace = 2A, A from the rule, against the count</span><b>${ok} of ${n}</b>`;
 }
 $('gmax').addEventListener('change', drawGauss);
+
+/* ---------- the batch's statement lists, the Lehmer bounds, the associahedron ---------- */
+document.querySelectorAll('.stl').forEach(d => { d.innerHTML = d.dataset.names.split(' ').map(s => { const t = (BY[s] || [])[0];
+  return `<div style="margin:2px 0" title="${esc(t ? t.d : '')}"><code>${esc(t ? t.n : s)}</code> ${stat(t)}</div>`; }).join(''); d.style.columns = '2 340px'; d.style.fontSize = '13px'; });
+(function () {
+  const L = D.thms.filter(t => /^lehmer_lt_\d+$/.test(t.s)).map(t => ({t, N: +t.s.slice(10)})).sort((a, b) => a.N - b.N);
+  const seen = new Set(), rows = L.filter(r => !seen.has(r.N) && seen.add(r.N));
+  const sv = $('lehmersvg'), X0 = 230, X1 = 820, lo = 6, hi = 15, X = v => X0 + (X1 - X0) * (Math.log10(v) - lo) / (hi - lo), ax = el('g', {class: 'ax'}, sv);
+  for (let e = lo; e <= hi; e++) { el('line', {x1: X(10 ** e), x2: X(10 ** e), y1: 8, y2: 34 * rows.length + 10}, ax); txt(ax, X(10 ** e), 34 * rows.length + 26, '10^' + e, 'tk', 'middle'); }
+  rows.forEach((r, i) => { const y = 12 + i * 34, g = el('g', {class: 'cell'}, sv); txt(g, X0 - 10, y + 15, r.t.m.split('.').pop(), 'lab', 'end');
+    el('rect', {x: X0, y, width: X(r.N) - X0, height: 20, rx: 4, fill: 'var(--s1)'}, g); txt(g, X(r.N) + 6, y + 15, r.N.toLocaleString('en'), 'lab2');
+    hover(g, `<b>τ(p) ≠ 0 for every prime p &lt; ${r.N.toLocaleString('en')}</b><br>${thm(r.t.s)}`); });
+  sv.setAttribute('viewBox', `0 0 1000 ${34 * rows.length + 36}`);
+})();
+function binom(n, k) { if (k < 0 || k > n) return 0; let r = 1; for (let i = 1; i <= k; i++) r = r * (n - k + i) / i; return Math.round(r); }
+function facesSum(n, q) { let s = 0; for (let k = 0; k <= n; k++) s += binom(n, k) * binom(n + k + 2, k) / (k + 1) * Math.pow(q - 1, n - k); return s; }
+function stMoment(n, q) { const M = 4000; let s = 0; for (let i = 0; i <= M; i++) { const th = Math.PI * i / M, w = (i === 0 || i === M) ? 1 : (i % 2 ? 4 : 2);
+  s += w * Math.pow(q + 1 - 2 * Math.sqrt(q) * Math.cos(th), n) * Math.sin(th) ** 2; } return s * Math.PI / M / 3 * 2 / Math.PI; }
+function drawAssoc() {
+  const q = Math.max(0, +$('aq').value || 0), rows = ['<tr><th>n</th><th>faces of the (n+3)-gon</th><th>Σ (q − 1)^dim</th><th>Sato–Tate moment</th><th></th></tr>'];
+  for (let n = 1; n <= 8; n++) { let nf = 0; for (let k = 0; k <= n; k++) nf += binom(n, k) * binom(n + k + 2, k) / (k + 1); const a = facesSum(n, q), b = stMoment(n, q);
+    rows.push(`<tr><td>${n}</td><td>${Math.round(nf)}</td><td class="mono">${a.toPrecision(10)}</td><td class="mono">${b.toPrecision(10)}</td><td>${Math.abs(a - b) <= 1e-7 * Math.max(1, Math.abs(a)) ? '<span class="ok">✓</span>' : '<span class="bad">differs</span>'}</td></tr>`); }
+  $('assoctab').innerHTML = rows.join('');
+}
+function hurwitz(p) { const out = []; const B = Math.floor(Math.sqrt(p)) + 1;
+  for (let a = -2 * B; a <= 2 * B; a++) for (let b = -2 * B; b <= 2 * B; b++) for (let c = -2 * B; c <= 2 * B; c++) for (let d = -2 * B; d <= 2 * B; d++) {
+    const par = ((a % 2) + 2) % 2; if ([b, c, d].some(x => ((x % 2) + 2) % 2 !== par)) continue;   // all integers (doubled even) or all halves (doubled odd)
+    if (a * a + b * b + c * c + d * d === 4 * p) out.push([a / 2, b / 2, c / 2, d / 2]); }
+  return out; }
+function drawHur() {
+  const p = +$('hp').value, H = hurwitz(p), rows = [`<tr><th>n</th><th>Σ N(x − 1)ⁿ over ${H.length} quaternions</th><th>24(p + 1) · faces' sum</th><th>difference / 24</th></tr>`];
+  for (let n = 1; n <= 6; n++) { let s = 0; H.forEach(([a, b, c, d]) => { s += Math.pow((a - 1) ** 2 + b * b + c * c + d * d, n); }); const f = 24 * (p + 1) * facesSum(n, p), df = (s - f) / 24;
+    rows.push(`<tr><td>${n}</td><td class="mono">${s}</td><td class="mono">${Math.round(f)}</td><td class="mono">${Math.round(df)}${n <= 5 ? (Math.round(df) === 0 ? ' <span class="ok">✓</span>' : ' <span class="bad">≠ 0</span>') : ' = a(p)'}</td></tr>`); }
+  $('hurtab').innerHTML = rows.join('');
+}
+$('aq').addEventListener('input', drawAssoc); $('hp').addEventListener('change', drawHur); drawAssoc(); drawHur();
 
 /* ---------- statements ---------- */
 function drawStatements() {

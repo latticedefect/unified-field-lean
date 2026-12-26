@@ -431,10 +431,16 @@ same object:
   3, 5 and 7, each proved here at every `n` from his three differential equations in `ℤ[[q]]` (`theta_e2Z`,
   `tauZ_mod27`, `tauZ_mod125`, `tau_zero_mod2048`, `tau_zero_mod2187`), a zero of `τ` at a prime is confined to three
   residue classes modulo `18956706048000 = 2¹¹·3⁷·5³·7²·691` (`lehmerTau_iff_residual2187`), and those classes hold no
-  prime below `113740236287999`. So Lehmer's statement holds for every prime below `1.1 × 10¹⁴`, from the congruences
-  alone, with no value of `τ` computed (`lehmer_lt_113740236287999`). Kolberg's congruence modulo `2¹⁹` is proved the
-  same way, from Ramanujan's equations: `2¹⁹ ∣ M(n)(τ(n) − F(n))` for every `n`, with
-  `M(x) = x⁵(x − 4)(x − 1)²(x − 3)(x − 5)` and `F` a combination of divisor sums (`tauZ_kolberg_mod`).
+  prime below `113740236287999` (`lehmer_lt_113740236287999`). Kolberg's congruence is proved the same way, from
+  Ramanujan's equations: `2¹⁹ ∣ M(n)(τ(n) − F(n))` for every `n`, with `M(x) = x⁵(x − 4)(x − 1)²(x − 3)(x − 5)` and `F`
+  a combination of divisor sums (`tauZ_kolberg_mod`), so `τ(n) ≡ 705 σ₁₁(n) mod 2¹⁴` on `n ≡ 7 mod 8` (`kolberg705`)
+  and a zero at a prime forces `p ≡ −1 mod 2¹⁴` (`tau_zero_mod16384`). The classes, now modulo
+  `151653648384000 = 2¹⁴·3⁷·5³·7²·691`, hold no prime below `396156469247999`: Lehmer's statement holds for every prime
+  below `3.96 × 10¹⁴`, from the congruences alone, with no value of `τ` computed (`lehmer_lt_396156469247999`). The
+  same powers of 2 come from the Leech lattice: its shells split into the octad count and two sheets
+  (`golayShell_sheets`), `τ(n) ≡ σ₁₁(n) − 600 C(n) mod 2¹¹` at odd `n` with `C(n)` the octad count
+  (`tau_octad_mod2048`), `τ(m)` is a count of tetrad vectors of `ℤ²⁴` (`tau_tetrad`), and Kolberg's congruence is a
+  statement about the shells (`kolberg705_iff_shells`).
 - **The Hurwitz walk on SU(2), and the forms of level 2 as theorems.** Each Hurwitz quaternion of norm `N` acts on the
   spin-`n/2` space as `√Nⁿ` times a unitary, so the Hecke operators of the link are sums of rotations
   (`ρU_conjTranspose_mul_self`, `inner_step_self`). Ramanujan's bound for the forms of level 2 is exactly the bound `2√p/(p + 1)` for this walk, a real
@@ -617,7 +623,11 @@ same object:
   first Casimir (`torus_deficit_eq`, `le_torus_deficit`, `torus_deficit_le_half`), and the flux sector's area transform
   is `4^{−s} Γ(s) ζ(2s)` (`mellin_flux`). The lattice's own area law has this rate in the continuum limit and a
   prefactor that grows without bound (`tendsto_stiffness`, `lattice_bound_large`), so in the limit the continuum bound
-  replaces it.
+  replaces it. On the 4D box the defect is at least twice the flux weight times the no-flux weight
+  (`two_fluxFrac_le_boxDefect`, `boxDefect_bracket`). At a supersingular prime the CM unit and Frobenius, `ι² = −1`,
+  `π² = −p`, `πι = −ιπ`, give a centre-vortex pair in SU(2) (`su2_pair_of_anticomm`, `frobenius_vortex`; the statement
+  asserts the relations, not that `π` is Frobenius). The cost of a twist splits exactly over the scales of a block
+  flow, each scale's drop bounded below by any trial function (`cost_split`, `trial_le_drop`).
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
@@ -784,17 +794,17 @@ same object:
   (`two_class_eigen`). At rank 16 that eigenvalue is `N − 691 t(p)` at every prime (`rank16_difference`). At rank 3 the
   difference is twice Tunnell's form, and it is an eigenvector of `T(9)` with eigenvalue `0 = a₃` of `y² = x³ − x`,
   with nothing assumed (`tunnell_eigen_three`: the four 3-neighbours of each class found and certified); at every other
-  odd prime it is one finite check of the neighbours (`tunnell_difference`, `TunnellNeighbours`). That is
-  `GenusHeckeEigen` at `p = 3`. Not proved: the other primes, and the formula for the `L`-value (`GenusRatioFormula`),
-  from which the full criterion follows (`isCongruent_iff_tunnellCondition_of_genusRatio`). The curves' Frobenius sits
-  on the first rung of the code tower: over every finite field of odd order `q ≡ 1 mod 4` the trace of `y² = x³ − d²x`
-  is `2 Re π` for a Gaussian integer `π` of norm `q`, a vector of `ℤ²`, so `1 − aX + qX² = (1 − πX)(1 − π̄X)`
-  (`exists_gaussian_frobenius`, `frobenius_in_rung_one`); for `q ≡ 3 mod 4` it is `0`. Eight divides the number of
-  points, and that fixes which leg of `q = A² + B²` the trace is and with which sign (`eight_dvd_card`,
-  `frobenius_pinned`): at `p = 13` it is 6 (`trace_thirteen`). Put on the `SU(2)` torus as a turn, the Frobenius has
-  the Higgs mass `4 − a²/q = 4B²/q`, which is `0` or at least `16/q`; at a prime it is never `0`, at 13 it is the floor
-  `16/13`, and for `q ≡ 3 mod 4` the turn is the vortex, of mass 4 (`frob_mass_eq_sq`, `frob_mass_dichotomy`,
-  `frob_mass_thirteen`, `frob_vortex`).
+  odd prime it is one finite check of the neighbours (`tunnell_difference`, `TunnellNeighbours`). Certificates for
+  every odd prime up to 17 give `GenusHeckeEigen` there with nothing assumed (`genusHeckeEigen_le_seventeen`). Not
+  proved: the primes above 17, and the formula for the `L`-value (`GenusRatioFormula`), from which the full criterion
+  follows (`isCongruent_iff_tunnellCondition_of_genusRatio`). The curves' Frobenius sits on the first rung of the code
+  tower: over every finite field of odd order `q ≡ 1 mod 4` the trace of `y² = x³ − d²x` is `2 Re π` for a Gaussian
+  integer `π` of norm `q`, a vector of `ℤ²`, so `1 − aX + qX² = (1 − πX)(1 − π̄X)` (`exists_gaussian_frobenius`,
+  `frobenius_in_rung_one`); for `q ≡ 3 mod 4` it is `0`. Eight divides the number of points, and that fixes which leg
+  of `q = A² + B²` the trace is and with which sign (`eight_dvd_card`, `frobenius_pinned`): at `p = 13` it is 6
+  (`trace_thirteen`). Put on the `SU(2)` torus as a turn, the Frobenius has the Higgs mass `4 − a²/q = 4B²/q`, which is
+  `0` or at least `16/q`; at a prime it is never `0`, at 13 it is the floor `16/13`, and for `q ≡ 3 mod 4` the turn is
+  the vortex, of mass 4 (`frob_mass_eq_sq`, `frob_mass_dichotomy`, `frob_mass_thirteen`, `frob_vortex`).
 - **abc over every number field, and two routes to it.** For every `ε > 0` and every degree `d` there is one `A` with
   `ht x ≤ (1 + ε) · logarithmicRadical x + A (1 + log |disc F|)` for every `x ≠ 0, 1` in every number field `F` of
   degree `d` (`RH.AlpogeP05Bridge.uniformImpl`). That is Alpöge's proof, his project 05, all 2,254 of its modules
@@ -909,6 +919,25 @@ same object:
   third turn at the two corners of the modular table, with the orders 4 and 6 of the corners' stabilisers
   (`corner_order`). A curve over `ℚ` whose `j` is not an integer has no complex multiplication, with no hypothesis, so
   no Frey curve has it (`withoutCM_of_j_not_int`, `freyAB_withoutCM`).
+- **The Ricci flow of a closed universe is Einstein's equations in imaginary time, and its universes are modular.** For
+  a closed universe with three sides the force that accelerates the sides in Einstein's vacuum equations is their
+  velocity in the Ricci flow; along the flow the universe never becomes less round, and positive curvature lasts less
+  than `3/2R(0)` (`isRicciFlow_still_iff`, `aniso_antitone`, `universe_life`). On its faces the flow is the
+  Darboux–Halphen system, and the faces give `e₂, e₄, e₆, δ` with Ramanujan's identities, `e₄ = 0` exactly when the
+  universe is round and `δ = 0` exactly when two sides are equal (`halphen_of_force`, `ramanujan_of_halphen`). Every
+  uneven universe is, for its whole life, the universe of the theta functions read through one Möbius map of the time,
+  and the order of its sides never changes (`every_universe_modular`, `ricci_flow_whole_life`, `order_kept`). Its faces
+  are a triple `A + B = C` whose Frey curve has discriminant `δ`, which for the theta universe is Ramanujan's `Δ`
+  (`delta_eq_frey`, `theta_delta`); with the flow time as a fourth direction the space is Ricci-flat
+  (`flow_ricci_flat`, `modular_ricci_flat`); and the squared sides solve Einstein's equations with the force reversed
+  (`flow_mixmasterAt`). As three layers of a stack the faces have the structure factor `F = p + ωq + ω²r`, with
+  `E₄ = 64|F|²`, `F³ = −E₆/512 − i(3√3/2)h` and the handedness `h = (p − q)(q − r)(r − p)`; the flow keeps the sign of
+  `h` for the whole life, and each generator of the modular group exchanges two layers (`e4_eq_factor`, `factor_cube`,
+  `handedness_kept`, `hand_flips_S`). A Myers–Perry hole stands still under the flow, the clock on its horizon stops,
+  and its horizon is a time crystal with one rate and a time quasicrystal with two incommensurate ones, the same at
+  every scale at the golden ratio and never closing at the logarithms of the primes (`stands_still`, `clock_stops`,
+  `time_crystal`, `time_quasicrystal`, `golden_every_scale`, `prime_hole`). Halphen's system and its theta solution are
+  in the literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
 - **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
   two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
   crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's
@@ -943,7 +972,9 @@ same object:
   twistor dictionary, the lens group and `φ²` are identities.
 - **Thresholds, and one lemma for three bodies.** On a minimal model every rational point of an elliptic curve has
   height `0` or at least `c log H(E)`, one `c` for every curve (`canon_threshold`, Lang's bound through abc). The area
-  of a hyperbolic triangle group is at least `π/21`, sharp at Klein's `(2, 3, 7)` (`groupArea_ge_klein`). The
+  of a hyperbolic triangle group is at least `π/21`, sharp at Klein's `(2, 3, 7)` (`groupArea_ge_klein`), and the same
+  integrality gap `1/42` gives Hurwitz's bound `84(g − 1)`, a floor on the identity term of Selberg's formula, and
+  `4p − t² ≥ 3` for an endomorphism of prime degree (`degree_le_84`, `identityKernel_ge`, `endo_disc_ge_three`). The
   supersingular Hecke step has the energy gap `(√ℓ − 1)²/(ℓ + 1)` at every prime level, the graphs grow like `p/12`,
   and a gap fixed per step leaves no continuum limit with anything in it but the vacuum
   (`brandt_energy_gap_every_level`, `card_ssPlaces_ge`, `brandt_excludes_continuum`), the same exclusion as for
@@ -951,7 +982,9 @@ same object:
   lattice and Yang–Mills: the gap times the weight of a state off the vacuum is at most what it loses in one step
   (`price_of_ratio`), and for a positive step this is the ratio itself (`ratio_iff_price`, `uniformGap_iff_price`);
   with it, the Arrhenius bound on the thermal weight off the lowest state at every prime level
-  (`brandt_arrhenius_every_level`). The lemma transports a gap and creates none.
+  (`brandt_arrhenius_every_level`). The lemma transports a gap and creates none. The price at every rung of the Riemann
+  hypothesis is positive and at least `2 log 2 √n` (`price_at_every_rung`, `sqrt_price_at_every_rung`; its content is
+  the Riemann hypothesis, which is proved).
 - **Arithmetic.** The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap
   (`frey_is_sheet_quotient`); at a prime dividing `abc` it collapses to a node on which `P ↦ −P` is `u ↦ u⁻¹`
   (`frey_switch`, `uOf_neg`); Szpiro's inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`);
@@ -1029,10 +1062,10 @@ These are claims and conjectures. Each says what is already a theorem and what i
     ranks is one lattice of signature `(8k + 1, 1)` seen from its cusps, and the Hecke operators are its boosts.
 
 11. **Lehmer's conjecture is one residue class, and Deligne's bound is a window.** Proved: `τ(p) ≠ 0` for every prime
-    `p ≢ −1 mod 691`, outside three residue classes modulo `18956706048000`, and for every prime below
-    `113740236287999`; Deligne's bound at `p` holds exactly when the gap between the
-    two lattices of rank 16 lies in a window, and Lehmer's statement is that the gap misses the window's centre. Claim:
-    both follow from the count of lattices alone.
+    `p ≢ −1 mod 691`, outside three residue classes modulo `151653648384000`, and for every prime below
+    `396156469247999`; Deligne's bound at `p` holds exactly when the gap between the two lattices of rank 16 lies in a
+    window, and Lehmer's statement is that the gap misses the window's centre. Claim: both follow from the count of
+    lattices alone.
 12. **The energy of arithmetic is a functional of the primes' densities.** Proved: Hohenberg–Kohn for the Hecke waves,
     and the rank of an elliptic curve as a residue of the densities. Claim: there is a minimum principle, a Kohn–Sham
     equation for `L`-functions, whose ground state is on the critical line.
@@ -1532,7 +1565,8 @@ large `η`.
   Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
   (`freyAB_full` takes `SerreUniformityRatAbove`), and Szpiro over the rationals (`szpiro_freyAB` takes
   `OverRationals`).
-- `TunnellNeighbours p S` at every odd prime `p ≥ 5`, which with `tunnell_difference` gives `GenusHeckeEigen` there.
+- `TunnellNeighbours p S` at every odd prime `p > 17`, which with `tunnell_difference` gives `GenusHeckeEigen` there;
+  one certificate per prime is found by search, so the open part is a uniform argument.
 - The special-value formula behind Tunnell's criterion (`GenusRatioFormula`): the central values of the twists of
   `y² = x³ − x` as squares of the difference between two ternary lattices. With it, congruent numbers are decided by a
   finite count.
