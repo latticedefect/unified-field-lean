@@ -51,3 +51,15 @@ seed of `Gr(a + 1, a + b + 2)`, mutable part).
   `Gr(3,6)` on each `D₄`, which accounts for its 12 fixed roots (6 per `D₄`, the `A₂` fixed by each).
 Physics reading (a hypothesis, not proved): the columns are particle labels, so triality is the cyclic symmetry of six
 labels shifted by two, and Lisi's three generations are the three legs of the star.
+
+## The Grassmannians are glued (2026-12-26, Tom: "its fractal", "the grasmanians are glued together", "Prove them")
+`Vendor/Whole/Dec26/GrassmannCluster/Seam.lean`, standard axioms.
+- The quiver: `left_half`, `right_half`: the `2 × 4` grid of `Gr(3,8)` restricted to `{0,1,4,5}` and to `{2,3,6,7}` is the
+  `2 × 2` grid of `Gr(3,6)`; `seam`: the only arrows between the halves are `1 → 2`, `6 → 1`, `5 → 6`.
+- `A38_E8`: the all-plus quasi-Cartan companion of the `Gr(3,8)` seed is `P38ᵀ E₈ P38`, `P38` invertible over `ℤ`;
+  `halves_D4`: on each half it is `UDᵀ D₄ UD`. So the two `Gr(3,6)` give the two `D₄`, and the seam glues them into `E₈`.
+- The glue: `glueClass_eq_zero_iff` (`D₄ ⊕ D₄` = kernel of `y ↦ (y₀ mod 2, (y₀+y₁+y₂+y₃ mod 4)/2)` on `E₈`),
+  `glueClass_tri` (Lisi's triality acts on `(ℤ/2)²` by `(a, b) ↦ (a + b, a)`, cycling the three nonzero classes),
+  `glue_root_counts` (48 roots in `D₄ ⊕ D₄`, 64 in each glue class, on the list `rootsDbl = e8ShellDbl 1`).
+Fractal: the tree's `RH.InversionPath` (`four_e8_lattice`, `leech_from_fivefold_turn`, `e8_tower_min`) repeats one gluing
+step from four planes to `E₈` to rank `8·4ⁿ`; joining that tower to this seam is not done.

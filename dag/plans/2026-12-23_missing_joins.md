@@ -1496,3 +1496,8 @@ many coupled rotors in two dimensions, is not carried over.
 **Not joined.** Kerr's quadric as a two-index solution of the twistor equation (Walker and Penrose), which should give `KerrGeodesic`'s Carter constant;
 the photon and graviton of the hole from `1/Φ²`, `1/Φ³` against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
+
+**Added the same night (Tom: "the grasmanians are glued together", "Prove them"),** `GrassmannCluster/Seam.lean`: the
+`Gr(3,8)` seed is two `Gr(3,6)` seeds joined by a seam of three arrows (`seam`), its form is `E₈` in a unimodular basis and
+`D₄` on each half (`A38_E8`, `halves_D4`), and on `E₈ / (D₄ ⊕ D₄) ≅ (ℤ/2)²` Lisi's triality cycles the three glue classes
+(`glueClass_tri`; 48 + 3 · 64 roots, `glue_root_counts`). Not joined: the seam to `RH.InversionPath`'s tower to rank `8·4ⁿ`.

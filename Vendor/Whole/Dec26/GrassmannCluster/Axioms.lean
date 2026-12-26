@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec26.GrassmannCluster.GrassmannE8
 import Vendor.Whole.Dec26.GrassmannCluster.Triality
+import Vendor.Whole.Dec26.GrassmannCluster.Seam
 
 /-! The axioms of the GrassmannCluster theorems (`lake env lean Vendor/Whole/Dec26/GrassmannCluster/Axioms.lean`). -/
 
@@ -17,3 +18,11 @@ import Vendor.Whole.Dec26.GrassmannCluster.Triality
 #print axioms RH.GrassmannCluster.X_rot2
 #print axioms RH.GrassmannCluster.bas_roots
 #print axioms RH.GrassmannCluster.lisi_tri_eq_rot2
+#print axioms RH.GrassmannCluster.left_half
+#print axioms RH.GrassmannCluster.seam
+#print axioms RH.GrassmannCluster.A38_E8
+#print axioms RH.GrassmannCluster.halves_D4
+#print axioms RH.GrassmannCluster.glueClass_eq_zero_iff
+#print axioms RH.GrassmannCluster.glueClass_tri
+#print axioms RH.GrassmannCluster.rootsDbl_toFinset
+#print axioms RH.GrassmannCluster.glue_root_counts
