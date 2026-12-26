@@ -7,6 +7,8 @@ import Vendor.Whole.Dec26.JitterbugPhase.LightPlace
 import Vendor.Whole.Dec26.JitterbugPhase.RungEdge
 import Vendor.Whole.Dec26.JitterbugPhase.LightLadder
 import Vendor.Whole.Dec26.JitterbugPhase.ThreeLegs
+import Vendor.Whole.Dec26.JitterbugPhase.FourFlips
+import Vendor.Whole.Dec26.JitterbugPhase.WalkOnRung
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -130,3 +132,27 @@ import Vendor.Whole.Dec26.JitterbugPhase.ThreeLegs
 #print axioms RH.JitterbugPhase.stars_are
 #print axioms RH.JitterbugPhase.vacuum_only_three
 #print axioms RH.JitterbugPhase.match_only_three
+#print axioms RH.JitterbugPhase.way_is_diag
+#print axioms RH.JitterbugPhase.way_is_flip
+#print axioms RH.JitterbugPhase.way_star
+#print axioms RH.JitterbugPhase.flip_flip
+#print axioms RH.JitterbugPhase.flip_diag
+#print axioms RH.JitterbugPhase.flip_dot
+#print axioms RH.JitterbugPhase.photon_keeps
+#print axioms RH.JitterbugPhase.shape3_keeps
+#print axioms RH.JitterbugPhase.shape4_keeps
+#print axioms RH.JitterbugPhase.shape6_keeps
+#print axioms RH.JitterbugPhase.shape6'_keeps
+#print axioms RH.JitterbugPhase.shape7_keeps
+#print axioms RH.JitterbugPhase.way_aba
+#print axioms RH.JitterbugPhase.along_norm
+#print axioms RH.JitterbugPhase.ways_free
+#print axioms RH.JitterbugPhase.flips_free
+#print axioms RH.JitterbugPhase.shape_on_tree
+#print axioms RH.JitterbugPhase.matter_spreads
+#print axioms RH.JitterbugPhase.sum_ways
+#print axioms RH.JitterbugPhase.step_mul
+#print axioms RH.JitterbugPhase.hecke_is_four_ways
+#print axioms RH.JitterbugPhase.ramanujan_is_edge
+#print axioms RH.JitterbugPhase.matter_under_edge
+#print axioms RH.JitterbugPhase.same_shares
