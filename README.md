@@ -1267,7 +1267,9 @@ same object:
   **The electron is the Wilson torus over every area**: `x coth x = 1 + 2(x/π)² ∫ e^{−(x/π)²A} Z(A) dA`, `Z(A) = Σ e^{−n²A}` the two-dimensional gauge theory's torus of area `A` (`electron_is_torus`). Its series is
   `ζ(2), ζ(4), ζ(6), …` (`zetas`), so the rate at which `α` runs is `2ζ(2)/π³`, a product over the primes (`rate_is_zeta`, `rate_is_primes`), and the wobble is the light between the two arms of a bent Wilson line (`wobble_is_across`).
   With light's own group, U(1), the match is exact and term by term: each unit of magnetic flux through light's torus is one level of the electron (`flux_is_level`), and the electron's magnet `g` is the torus's angle, `θ = π(1 − g/2)`,
-  so Dirac's `g = 2` is no angle at all (`electron_is_light`). On its `Gr(3, 6)` Fuller's jitterbug is a phase, one uniform turn (`turn_phase`), and
+  so Dirac's `g = 2` is no angle at all (`electron_is_light`).
+  That U(1) is on the first rung of the Grassmannian ladder: it is the phase the jitterbug turns by on `Gr(3, 6)`. Two cells overlap by a cosine, which is Wilson's weight for light (`glue_is_wilson`), a ring of cells is light's torus (`ring_is_light`),
+  and the cell's turn by a third is triality (`turn_is_triality`). And the running is thermal: an electron with a steady acceleration feels the temperature `T`, and its `1/α` falls by `⅔ T` for each unit of its time (`falls_with_heat`). On its `Gr(3, 6)` Fuller's jitterbug is a phase, one uniform turn (`turn_phase`), and
   the cuboctahedron is the pole of the six-gluon amplitude, whose denominator there is `(1 − t⁶)³` (`poles_eq`, `resonance`). Every body around the hole has
   electron waves that solve Dirac's equation exactly near it at every wavelength: the body's radial and polar equations are
   what makes them exist (`short_waves`); with the body's action as their phase they stay slow in a whole region, by one bound for

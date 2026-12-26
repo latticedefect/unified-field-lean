@@ -2,6 +2,7 @@ import Vendor.Whole.Dec26.RunningElectron.RunningElectron
 import Vendor.Whole.Dec26.RunningElectron.Wobble
 import Vendor.Whole.Dec26.RunningElectron.WilsonZeta
 import Vendor.Whole.Dec26.RunningElectron.LightTorus
+import Vendor.Whole.Dec26.RunningElectron.Heat
 
 /-! The axioms of `RH.RunningElectron`. -/
 #print axioms RH.RunningElectron.free_cannot
@@ -47,3 +48,10 @@ import Vendor.Whole.Dec26.RunningElectron.LightTorus
 #print axioms RH.RunningElectron.loop_one
 #print axioms RH.RunningElectron.light_eq
 #print axioms RH.RunningElectron.lattice_light
+#print axioms RH.RunningElectron.coth_heat
+#print axioms RH.RunningElectron.run_is_heat
+#print axioms RH.RunningElectron.heat_settles
+#print axioms RH.RunningElectron.wobble_is_heat
+#print axioms RH.RunningElectron.falls_with_heat
+#print axioms RH.RunningElectron.settles_at_heat
+#print axioms RH.RunningElectron.same_heat
