@@ -13663,6 +13663,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.JitterbugPhase
 import Vendor.Whole.Dec26.JitterbugPhase.Resonance
 import Vendor.Whole.Dec26.JitterbugPhase.OneCoupling
 import Vendor.Whole.Dec26.JitterbugPhase.SelfAdjust
+import Vendor.Whole.Dec26.RunningElectron.RunningElectron
 import Vendor.Whole.Dec26.TwinNode.TwinNode
 import Vendor.Whole.Dec26.TwinNode.Pascal
 import Vendor.Whole.Dec26.TwinNode.TrappedLight

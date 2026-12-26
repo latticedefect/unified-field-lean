@@ -1587,6 +1587,9 @@ Grassmannian: the cell's six axes are a point of `Gr(3, 6)`, and the jitterbug i
 (`perp_iff`). For `α`: on `RH.PositiveGeometry.Tri` gluing leaves one number free, the weight of a triangle (`one_free_number`), as Dirac's equation does (`electron_bound`). Tom: "it should actually sort of self adjust": `SelfAdjust` tries the self-consistent coupling of `RH.DressedLight`: it swings, settles, gives less than it is pushed and ends at `α = 1/3`
 (`swings`, `settles`, `gives_less`, `holds`, `breaks`), and still takes the bare `137` from outside. Not joined: a condition that fixes that weight, that is, one that fixes the bare value too.
 
+**The running** (Tom: "accelerate that electron kinetically e.g. speed it starts to run"; `RH.RunningElectron`). The electron of `ChargedElectron` with a kick: `1/α` is a closed form in the change of rapidity (`loop_eq`), with the rate `1/(3π)`, which
+does not know `α` (`rate`). Not joined: the loop integral with the tree's Dirac operator, and the loop on the lattice.
+
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
