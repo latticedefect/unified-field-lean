@@ -232,3 +232,18 @@ BSD and the explicit formula is the largest rank signal at that level.
   conductor.
 The Brandt module has dimension about N/12, so by level the flow reaches the small-conductor records; rank-32 conductors
 are about e^414. Across the X₁₁₅₂ family the same stripped, weighted sum is computed fiber by fiber: the predictor.
+
+**Job I (2026-12-26): the doubling, measured** (Tom: "its doubleing 16 -32 so target 64"). The two rank-32 records are
+not doublings: #4239 is generic rank 17 plus a fiber gain of 15, #6782 is 16 plus 16. The mechanism that does add a
+second copy of the rank is base change: along s² = q(T), rank E(ℚ(s)) = 17 + rank E^q(ℚ(T)), and a generic rank of 32 or
+more over ℚ(s) would by Silverman give rank ≥ 32 on all but finitely many fibers, with every point a specialized section.
+Job D bounded r_q from below (points found, max 1). This job measures r_q itself, by Rosen–Silverman (Nagao's formula, a
+theorem given Tate's conjecture for the twisted surface): r_q = mean over p of −(1/p) Σ_t χ_p(q(t)) a_p(E_t), weight log p
+over 223 < p ≤ X, one FFT correlation per prime (tool `scripts/rank33/twist_predict.py`, stdout only).
+- Calibration: no twist predicts 16.84 at X = 2500 (rank 17); the 300 exact hole twists of job D, each with a certified
+  point of height 6, predict 0.89 ± 0.06 (rank 1, rising with X: 0.85 at 1500).
+- Every quadratic and linear q = c₂T² + c₁T + c₀ with |cᵢ| ≤ 30 (223,028 of them, content squarefree): mean 0.00, sd 0.06,
+  maximum 0.27. Constant twists: |r| ≤ 0.6, rank 0 (a constant twist is still a K3, so it can add at most 1).
+- So quadratic base change adds 1 at the 41,583 hole quadratics and 0 at every small q: 17 → 18, not 17 → 34. This is the
+  Noether–Lefschetz count of job D seen in the Frobenius traces. A rank-64 fiber would need a family of generic rank about
+  32, which no base change of this fibration gives at these q.
