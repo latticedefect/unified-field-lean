@@ -608,6 +608,14 @@ same object:
   the ratio `1 − e^{−4β}/2` at every side whenever `512 s ≤ e^{−4β}` (`wilsonSplit_hasRatio`). Wilson's theory is
   `s = β`. Along the path from one to the other the gap survives if no state at the threshold has magnetic energy below
   the vacuum's by more than a set margin (`uniformGap_of_magnetic`). That inequality is open (`MagneticBound`).
+- **In two dimensions the flux sector of the torus is the torus at four times the area.** For SU(2) on a torus of area
+  `t`, half the difference with and without one unit of 't Hooft flux is `e^{−3t}` times the partition function at area
+  `4t` (`torus_flux_eq`); in the sum `Σ e^{−n²t}` the even `n` are the half-integer spins. So the vortex deficit is
+  `heatTrace(4t)/heatTrace(t)`, between `e^{−3t}/Z(t)` and `e^{−3t}/(1 + e^{−3t})` at every area, the rate 3 being the
+  first Casimir (`torus_deficit_eq`, `le_torus_deficit`, `torus_deficit_le_half`), and the flux sector's area transform
+  is `4^{−s} Γ(s) ζ(2s)` (`mellin_flux`). The lattice's own area law has this rate in the continuum limit and a
+  prefactor that grows without bound (`tendsto_stiffness`, `lattice_bound_large`), so in the limit the continuum bound
+  replaces it.
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
@@ -762,14 +770,19 @@ same object:
   prime `p` that does not divide the form, the counts are `r(p²n) + χ(−abc·n) r(n) + p·r(n/p²)`, Eichler's relation,
   which is Hecke's operator at half-integral weight (`sum_nbrCount`, each neighbour counted `p − 1` times). So the
   arithmetic is in the difference between two classes of one genus, as `691 t(p)` is at rank 16 between `E8 ⊕ E8` and
-  `D16⁺`. Not proved: that the difference is an eigenvector of the step (`GenusHeckeEigen`, checked by computation),
-  and the formula for the `L`-value (`GenusRatioFormula`), from which the full criterion follows
-  (`isCongruent_iff_tunnellCondition_of_genusRatio`). The curves' Frobenius sits on the first rung of the code tower:
-  over every finite field of odd order `q ≡ 1 mod 4` the trace of `y² = x³ − d²x` is `2 Re π` for a Gaussian integer
-  `π` of norm `q`, a vector of `ℤ²`, so `1 − aX + qX² = (1 − πX)(1 − π̄X)` (`exists_gaussian_frobenius`,
-  `frobenius_in_rung_one`); for `q ≡ 3 mod 4` it is `0`. Eight divides the number of points, and that fixes which leg
-  of `q = A² + B²` the trace is and with which sign (`eight_dvd_card`, `frobenius_pinned`): at `p = 13` it is 6
-  (`trace_thirteen`).
+  `D16⁺`. One theorem serves both genera with two classes: whenever the two rows of neighbour counts have one sum, the
+  difference of the classes is an eigenvector of the step, with eigenvalue the row sum less the two cross counts
+  (`two_class_eigen`). At rank 16 that eigenvalue is `N − 691 t(p)` at every prime (`rank16_difference`). At rank 3 the
+  difference is twice Tunnell's form, and it is an eigenvector of `T(9)` with eigenvalue `0 = a₃` of `y² = x³ − x`,
+  with nothing assumed (`tunnell_eigen_three`: the four 3-neighbours of each class found and certified); at every other
+  odd prime it is one finite check of the neighbours (`tunnell_difference`, `TunnellNeighbours`). That is
+  `GenusHeckeEigen` at `p = 3`. Not proved: the other primes, and the formula for the `L`-value (`GenusRatioFormula`),
+  from which the full criterion follows (`isCongruent_iff_tunnellCondition_of_genusRatio`). The curves' Frobenius sits
+  on the first rung of the code tower: over every finite field of odd order `q ≡ 1 mod 4` the trace of `y² = x³ − d²x`
+  is `2 Re π` for a Gaussian integer `π` of norm `q`, a vector of `ℤ²`, so `1 − aX + qX² = (1 − πX)(1 − π̄X)`
+  (`exists_gaussian_frobenius`, `frobenius_in_rung_one`); for `q ≡ 3 mod 4` it is `0`. Eight divides the number of
+  points, and that fixes which leg of `q = A² + B²` the trace is and with which sign (`eight_dvd_card`,
+  `frobenius_pinned`): at `p = 13` it is 6 (`trace_thirteen`).
 - **abc over every number field, and two routes to it.** For every `ε > 0` and every degree `d` there is one `A` with
   `ht x ≤ (1 + ε) · logarithmicRadical x + A (1 + log |disc F|)` for every `x ≠ 0, 1` in every number field `F` of
   degree `d` (`RH.AlpogeP05Bridge.uniformImpl`). That is Alpöge's proof, his project 05, all 2,254 of its modules
@@ -782,10 +795,13 @@ same object:
   `NFProbes` (`uniformImpl_of_probes`), which is OpenAI's own at `ℚ`, where the chain closes (`rat_probes`,
   `relativeAbc_rat`). At an imaginary quadratic field the construction is rebuilt over the field's integers with the
   discriminant to the power 201 (`NFProbesOnePlace 201`); its seven steps compile (`exists_triple_small`,
-  `exists_frame`, `exists_replacement`, `frame_fits`), and the file that assembles them is not yet built. The power is
-  set by one size fact: an integer `β` of the field outside `ℤ` has `|disc F| + Tr(β)² ≤ 4 N(β)`, so it is never
-  smaller than `√|disc F|/2` (`abs_discr_add_trace_sq_le`). Alpöge's proof is linear in `log |disc F|` at every degree;
-  OpenAI's forms, by an argument on paper, need a power above 200.
+  `exists_frame`, `exists_replacement`, `frame_fits`) and assemble (`probesOnePlace_201`), so OpenAI's method alone
+  gives abc over every imaginary quadratic field, with `(1 + log |disc F|)^201`
+  (`RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`), and over every field with one infinite place
+  (`relativeAbc_onePlace_201`): a second proof there, independent of Alpöge's. The power is set by one size fact: an
+  integer `β` of the field outside `ℤ` has `|disc F| + Tr(β)² ≤ 4 N(β)`, so it is never smaller than `√|disc F|/2`
+  (`abs_discr_add_trace_sq_le`). Alpöge's proof is linear in `log |disc F|` at every degree; OpenAI's forms, by an
+  argument on paper, need a power above 200.
 - **Over the rationals every prime is its own clock, and the angles are independent of the circle.** Over a finite
   field every norm is a power of one `q`; over `ℚ` no finite set of lengths carries the logarithms of the primes
   (`no_finite_frobenius`), and `iπ` with the logarithms of the primes is linearly independent over `ℚ`
@@ -881,6 +897,23 @@ same object:
   third turn at the two corners of the modular table, with the orders 4 and 6 of the corners' stabilisers
   (`corner_order`). A curve over `ℚ` whose `j` is not an integer has no complex multiplication, with no hypothesis, so
   no Frey curve has it (`withoutCM_of_j_not_int`, `freyAB_withoutCM`).
+- **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
+  two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
+  crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's
+  `a ↦ −a` is the translation by the other infinity (`epochPoint_crossover`, `bang_add_bang`, `epochPoint_sheet`). The
+  next aeon solves the same equations, and a dust term breaks the symmetry unless it vanishes, which is Penrose's
+  requirement that rest mass fades out (`crossover_universe`, `dust_iff`). A universe of rational curvature has
+  infinitely many rational epochs exactly when the `L`-function of its curve vanishes at 1, through the rank statement;
+  the flat universe's only one is the big bang, by Fermat (`curveL_one_eq_zero_iff_infinite`, `flat_epochs`).
+  *Twistors.* The easy half of the Kerr theorem: a holomorphic function of the twistor gives a field of light
+  directions that is geodesic and free of shear; Kerr's quadric has discriminant `(r − i a cos θ)²`, so the hole is a
+  point mass seen from a complex distance, and the tree's Kerr metric has `g_tt = Re(2M/(r − i a cos θ)) − 1`
+  (`kerr_theorem`, `complex_distance`, `kerr_dt_eq_re`). On a prime's hole the light directions at the equator are the
+  Frobenius roots, and Ramanujan's bound says that point is outside the ring (`ramanujan_iff_outside_ring`). *Tilings.*
+  The tiles inflate by `φ² = 4 cos²(π/5)`, the fifth rung of the ladder (`inflation_is_ladder`); his spin networks at
+  the loop value `φ` keep four spins (`loop_golden`); and a number of `ℚ(√5)` with square `p φ²` forces `p = 5`
+  (`golden_prime`). Each file says how thin its join is: the crossover and its rational point are new content; the
+  twistor dictionary and `φ²` are identities.
 - **Arithmetic.** The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap
   (`frey_is_sheet_quotient`); at a prime dividing `abc` it collapses to a node on which `P ↦ −P` is `u ↦ u⁻¹`
   (`frey_switch`, `uOf_neg`); Szpiro's inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`);
@@ -1305,6 +1338,7 @@ Further results, by subject:
 | Artin's conjecture: every nontrivial irreducible Artin `L`-function is entire; and its zeros in the strip are on the line | `RH.AlpogePortTargets.artinHolomorphy`, `artinGRH` | Alpöge's proof, ported |
 | The abc conjecture | `RH.AbcRow.conjecture` | OpenAI's proof, ported |
 | abc over every number field, uniform in the discriminant: `ht x ≤ (1 + ε) logarithmicRadical x + A (1 + log |disc F|)` at every degree | `RH.AlpogeP05Bridge.uniformImpl` | Alpöge's proof (project 05), ported: all 2,254 modules |
+| abc over every imaginary quadratic field by OpenAI's method, with `(1 + log |disc F|)^201` | `RH.NumberFieldAbc.relativeAbc_imagQuadratic_201`, `probesOnePlace_201` | this project, on OpenAI's abc proof carried over the field's integers |
 | One `C` with at most `C^{1 + rank}` integral points on every scaling-minimal `y² = x³ + Ax + B` over ℚ, and `C^{1 + r}` with `r` the order of `L(E, s)` at 1 | `RH.FourRows.integralPoints_le_of_abc`, `RH.InputJoins.MordellWeilInput.integralPoints_le_order_bsd` | this project, on Alpöge's projects 10 and 05, OpenAI's abc and OpenAI's rank statement |
 | Beal's conjecture, and with it Fermat's last theorem without modularity | `OAI.NumberTheory.Beal.conjecture`, `fermatLastTheorem` | OpenAI's proof, ported |
 | Szpiro's, Hall's and Lang's conjectures for elliptic curves over ℚ, from abc | `RH.FourRows.szpiro_of_abc`, `hall_of_abc`, `lang_of_abc` | this project, on OpenAI's abc and Alpöge's implications, ported |
@@ -1414,12 +1448,14 @@ large `η`.
 
 - OpenAI's price and Alpöge's price as one structure, and their two product formulas as one statement.
 - OpenAI's route to abc over number fields, now that Alpöge's proof is in the tree: its one step `NFProbes` at fields
-  with several infinite places; at one infinite place, the assembly of the seven steps at `θ = 201`. A power `θ = 1` by
-  that route would need probes other than OpenAI's forms.
+  with several infinite places, where one improved block no longer gives a gain at every place. At one infinite place
+  it is proved with the power 201 (`probesOnePlace_201`); the power 1 by that route would need probes other than
+  OpenAI's forms.
 - Three of Alpöge's proofs whose Lean is not built at this pin, so that what rests on them carries a named hypothesis:
   Zilber–Pink (`ChebotarevOfBundle`, `ZilberPinkOfInput`; the bundle itself is proved), Serre's uniformity
   (`freyAB_full` takes `SerreUniformityRatAbove`), and Szpiro over the rationals (`szpiro_freyAB` takes
   `OverRationals`).
+- `TunnellNeighbours p S` at every odd prime `p ≥ 5`, which with `tunnell_difference` gives `GenusHeckeEigen` there.
 - The special-value formula behind Tunnell's criterion (`GenusRatioFormula`): the central values of the twists of
   `y² = x³ − x` as squares of the difference between two ternary lattices. With it, congruent numbers are decided by a
   finite count.

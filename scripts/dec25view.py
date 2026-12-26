@@ -43,6 +43,8 @@ FILES = [D25 + f + '.lean' for f in [
     'RootIILimit/SplitHeat', 'FixedBox/ClauseGaps', 'FixedBox/OneStepRange', 'FixedBox/TwoDDoubling', 'FixedBox/BestRate',
     'FixedBox/MassLaw', 'WeakCoupling/PathRate', 'WeakCoupling/TwoPoint', 'WeakCoupling/FirstOrder', 'WeakCoupling/RateSlope',
     'WeakCoupling/MoveJoin', 'GaussianFrobenius/GaussianFrobenius', 'GaussianFrobenius/FrobeniusSign',
+    'NumberFieldAbc/OnePlaceProbes', 'TwoClassGenus/TwoClassGenus', 'TwoClassGenus/TunnellThree', 'AeonCurve/Crossover',
+    'AeonCurve/Epochs', 'PenroseTwistor/KerrTwistor', 'PenroseTiles/PenroseTiles', 'VortexJoins/FluxArea',
 ]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean']
 
 # every theorem a section of the page names, by its last component; the generator stops if one is missing or not proved
@@ -67,7 +69,11 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
          'moveRateAbove_iff_masses', 'ownLaw_iff', 'doubling2D_iff', 'chain2D_iff', 'sum_moveE_one',
          'first_order_and_convexity_do_not_suffice', 'moveBoundAbove_iff_pathRate', 'moveRateAbove_of_moveBound',
          'not_adm_constTest', 'split_Z_zero', 'split_root_gap_bound', 'split_no_small_heat',
-         'exists_gaussian_frobenius', 'frobenius_in_rung_one', 'eight_dvd_card', 'frobenius_pinned', 'trace_thirteen', 'two_sq_unique']
+         'exists_gaussian_frobenius', 'frobenius_in_rung_one', 'eight_dvd_card', 'frobenius_pinned', 'trace_thirteen', 'two_sq_unique',
+         'probesOnePlace_201', 'relativeAbc_imagQuadratic_201', 'two_class_eigen', 'rank16_difference', 'tunnell_difference',
+         'tunnell_eigen_three', 'epochPoint_crossover', 'bang_add_bang', 'epochPoint_sheet', 'crossover_universe', 'dust_iff',
+         'curveL_one_eq_zero_iff_infinite', 'flat_epochs', 'kerr_theorem', 'complex_distance', 'kerr_dt_eq_re',
+         'ramanujan_iff_outside_ring', 'inflation_is_ladder', 'loop_golden', 'golden_prime', 'torus_flux_eq', 'torus_deficit_eq']
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -320,7 +326,7 @@ h3{font-size:15px;margin:0 0 6px}
 <body>
 <header>
   <h1>New in Lean: 25 December</h1>
-  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#running">The running</a><a href="#statements">Statements</a></nav>
+  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#running">The running</a><a href="#statements">Statements</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <div id="tip"></div>
@@ -464,7 +470,10 @@ and the sign of the functional equation); <span class="mono">1, 2, 3, 10</span>,
 <span class="mono">2p</span> with <span class="mono">p ≡ 5 mod 8</span> and every <span class="mono">pq</span> with <span class="mono">p ≠ q ≡ 3 mod 8</span>
 are not (Fermat's and Genocchi's descents). Tunnell's coefficient is half the difference of the counts of the two classes of the genus of
 <span class="mono">x² + 2y² + 32z²</span> (<code>two_mul_coeff_tunnellSeries_genus</code>), and Kneser's step on such a lattice is Hecke's operator at
-half-integral weight (<code>sum_nbrCount</code>). The generator checks, for every <span class="mono">n ≤ 1000</span>, that each theorem agrees with
+half-integral weight (<code>sum_nbrCount</code>). The difference of the two classes is an eigenvector of that step, with eigenvalue the row
+sum less the two cross counts (<code>two_class_eigen</code>): at rank 16 it is <span class="mono">N − 691 t(p)</span> (<code>rank16_difference</code>), and at
+rank 3 it is an eigenvector of <span class="mono">T(9)</span> with eigenvalue <span class="mono">0 = a₃</span> of <span class="mono">y² = x³ − x</span>, with nothing
+assumed (<code>tunnell_eigen_three</code>); at the other odd primes it is one finite check of the neighbours (<code>tunnell_difference</code>). The generator checks, for every <span class="mono">n ≤ 1000</span>, that each theorem agrees with
 Tunnell's count.</p>
 </div>
 <div class="row" style="margin-top:14px">
@@ -514,11 +523,28 @@ It gives his Hall–Lang bound (<code>logMaxCondition_2</code>), and so one <spa
 <span class="mono">r</span> the order of <span class="mono">L(E, s)</span> at 1 (<code>integralPoints_le_of_abc</code>, <code>integralPoints_le_order_bsd</code>), with no
 hypothesis. At degree 2 it is linear in <span class="mono">log |disc F|</span> (<code>relativeAbc_degree_two</code>).</p><div id="abcmain"></div></div>
 <div class="card grow"><h3>OpenAI's construction, a second route</h3><ol class="steps" id="abcsteps"></ol>
-<p class="note">At an imaginary quadratic field, with the discriminant to the power 201. The seven steps compile; the file that assembles them,
-<code>NFProbesOnePlace 201</code>, does not yet. The power is set by one size fact: an integer <span class="mono">β</span> of the field outside
+<p class="note">At an imaginary quadratic field, with the discriminant to the power 201. The seven steps compile and assemble:
+<code>probesOnePlace_201</code> proves <code>NFProbesOnePlace 201</code>, so OpenAI's method alone gives abc over every imaginary quadratic field with
+<span class="mono">(1 + log |disc F|)^201</span> (<code>relativeAbc_imagQuadratic_201</code>), a second proof there, independent of Alpöge's. The power is set by one size fact: an integer <span class="mono">β</span> of the field outside
 <span class="mono">ℤ</span> has <span class="mono">|disc F| + Tr(β)² ≤ 4 N(β)</span> (<code>abs_discr_add_trace_sq_le</code>), and OpenAI's multipliers then cost a power above
 200, an argument on paper. Over <span class="mono">ℚ</span> the construction is OpenAI's own and closes.</p></div>
 </div></section>
+
+<section id="penrose"><h2>Penrose, three times</h2>
+<div class="card"><p class="note" style="margin-top:0"><b>Conformal cyclic cosmology.</b> With radiation and a cosmological constant in units where the two agree,
+Friedmann's equation <span class="mono">a′² = a⁴ − K a² + 1</span> is the Frey curve of <span class="mono">(2 − K) + (2 + K) = 4</span>, and the crossover to the
+next aeon, <span class="mono">a ↦ −1/a</span>, is the translation by the big bang, a point of order two (<code>epochPoint_crossover</code>,
+<code>bang_add_bang</code>); Boyle and Turok's <span class="mono">a ↦ −a</span> is the translation by the other infinity (<code>epochPoint_sheet</code>). The next
+aeon solves the same equations; a dust term breaks the symmetry unless it is zero (<code>crossover_universe</code>, <code>dust_iff</code>). A universe of
+rational curvature has infinitely many rational epochs exactly when its curve's <span class="mono">L(E, 1) = 0</span>
+(<code>curveL_one_eq_zero_iff_infinite</code>); the flat one has only the big bang, by Fermat (<code>flat_epochs</code>).
+<b>Twistors.</b> The easy half of the Kerr theorem (<code>kerr_theorem</code>); Kerr's quadric has discriminant <span class="mono">(r − i a cos θ)²</span>, a point
+mass at a complex distance, and <span class="mono">g_tt = Re(2M/(r − i a cos θ)) − 1</span> (<code>complex_distance</code>, <code>kerr_dt_eq_re</code>); on a prime's
+hole Ramanujan's bound puts the equator's point outside the ring (<code>ramanujan_iff_outside_ring</code>). <b>Tilings.</b> The tiles inflate by
+<span class="mono">φ² = 4 cos²(π/5)</span> (<code>inflation_is_ladder</code>), spin networks at the loop value <span class="mono">φ</span> keep four spins
+(<code>loop_golden</code>), and <span class="mono">λ² = p φ²</span> in <span class="mono">ℚ(√5)</span> forces <span class="mono">p = 5</span> (<code>golden_prime</code>). The files
+say how thin each join is: the crossover's rational point is new content; the twistor dictionary and <span class="mono">φ²</span> are identities.</p>
+<div id="penrosekv"></div></div></section>
 
 <section id="running"><h2>The running of the coupling in Root II</h2>
 <div class="card"><p style="margin-top:0" class="note">For the quantised metric the coupling runs to zero at every time. If the lattices have limit fields and the
@@ -760,11 +786,13 @@ function drawCyclo() {
 (function () {
   const S = [['the triple, with its ideals', 'exists_triple_small'], ['the factors, OpenAI\u2019s group_powers on ideals', 'exists_factors_ideal'],
     ['coordinates in an integral basis 1, ω', 'exists_frame'], ['the bounds at the one infinite place', 'place_S_le'],
-    ['the saving, with ideals in place of elements', 'saves_of_idealDivisors'], ['the cheap replacements', 'exists_replacement'], ['the dimensions', 'frame_fits']];
+    ['the saving, with ideals in place of elements', 'saves_of_idealDivisors'], ['the cheap replacements', 'exists_replacement'], ['the dimensions', 'frame_fits'], ['assembled: NFProbesOnePlace 201', 'probesOnePlace_201']];
   $('abcsteps').innerHTML = S.map(([w, s]) => { const t = (BY[s] || [])[0]; return `<li>${esc(w)}<br><code>${esc(t ? t.n : s)}</code> ${stat(t)}</li>`; }).join('');
 })();
 
 (function () {
+  $('penrosekv').innerHTML = ['epochPoint_crossover', 'curveL_one_eq_zero_iff_infinite', 'flat_epochs', 'kerr_theorem', 'complex_distance', 'inflation_is_ladder', 'golden_prime'].map(s => { const t = (BY[s] || [])[0];
+    return `<div style="margin:3px 0"><code>${esc(t ? t.n : s)}</code> ${stat(t)}</div>`; }).join('');
   $('abcmain').innerHTML = ['uniformImpl', 'logMaxCondition_2', 'integralPoints_le_of_abc', 'integralPoints_le_order_bsd'].map(s => { const t = (BY[s] || [])[0];
     return `<div style="margin:4px 0"><code>${esc(t ? t.n : s)}</code> ${stat(t)}</div>`; }).join('');
 })();
