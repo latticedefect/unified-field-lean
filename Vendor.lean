@@ -13568,6 +13568,7 @@ import Vendor.Whole.Dec25.ColeyProblems.Statements
 import Vendor.Whole.Dec25.PenroseSky.Sky
 import Vendor.Whole.Dec25.AbcStacking.ColourStack
 import Vendor.Whole.Dec25.AbcStacking.ColourCode
+import Vendor.Whole.Dec25.AbcStacking.ColourFlip
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
