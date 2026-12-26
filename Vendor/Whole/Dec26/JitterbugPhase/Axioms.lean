@@ -9,6 +9,8 @@ import Vendor.Whole.Dec26.JitterbugPhase.LightLadder
 import Vendor.Whole.Dec26.JitterbugPhase.ThreeLegs
 import Vendor.Whole.Dec26.JitterbugPhase.FourFlips
 import Vendor.Whole.Dec26.JitterbugPhase.WalkOnRung
+import Vendor.Whole.Dec26.JitterbugPhase.PrimeTwo
+import Vendor.Whole.Dec26.JitterbugPhase.TwoKeepsAll
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -156,3 +158,20 @@ import Vendor.Whole.Dec26.JitterbugPhase.WalkOnRung
 #print axioms RH.JitterbugPhase.ramanujan_is_edge
 #print axioms RH.JitterbugPhase.matter_under_edge
 #print axioms RH.JitterbugPhase.same_shares
+#print axioms RH.JitterbugPhase.door_norm
+#print axioms RH.JitterbugPhase.door_sees_leg
+#print axioms RH.JitterbugPhase.turn_doors
+#print axioms RH.JitterbugPhase.two_has_one_way
+#print axioms RH.JitterbugPhase.doors_one_place
+#print axioms RH.JitterbugPhase.doors_meet
+#print axioms RH.JitterbugPhase.door_is_axis
+#print axioms RH.JitterbugPhase.door_is_quarter
+#print axioms RH.JitterbugPhase.quarter_flip
+#print axioms RH.JitterbugPhase.two_is_a_sign
+#print axioms RH.JitterbugPhase.two_is_mirror
+#print axioms RH.JitterbugPhase.mirrorW_orth
+#print axioms RH.JitterbugPhase.quarter_turn
+#print axioms RH.JitterbugPhase.two_turns_phase_back
+#print axioms RH.JitterbugPhase.hecke_two
+#print axioms RH.JitterbugPhase.two_keeps_all
+#print axioms RH.JitterbugPhase.two_signs
