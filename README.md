@@ -26,8 +26,14 @@ light, the part every step leaves alone, has its Galois representation at every 
 - its heat and its spin add to one, `4Mκ₊ + (2MΩ₊)² = 1`, the two parts read on the areas of its horizons; read at the
   ratio `pˢ`, the heat of a prime's hole is Euler's factor `1 − p^{−s}`, so `ζ(s)` is the product of the inverse heats
   of the prime holes for `Re s > 1`, and at a ratio `e^{2iθ}` the squared heat is the Sato–Tate weight `4 sin²θ`
-  (`RH.HoleComplexTime.heat_add_spin`, `zeta_is_heat`, `wave_heat`; Euler's product read as a surface gravity, nothing
-  about `ζ` follows from it);
+  (`RH.HoleComplexTime.heat_add_spin`, `zeta_is_heat`, `wave_heat`; Euler's product read as a surface gravity, nothing about `ζ` follows from it);
+- it is Yang–Mills plaquettes glued on a link. Read each plane of a Myers–Perry hole at its horizon as one SU(2)
+  plaquette `Uᵢ = (r + i aᵢ)/√(r² + aᵢ²)`: then the metric's own surface gravity is `κr + ½ = Σ(½tr Uᵢ)²`, the
+  horizon's area over the unit sphere's is `∏(½tr Uᵢ)⁻²`, gluing one more plaquette adds two dimensions, and the limit
+  `2/(d − 1)` of the drop at a link of the `d`-dimensional lattice is `2/(κr + ½)` of the hole without spin with
+  `d − 1` planes (`RH.SharedLink.temperature_is_plaquettes`, `area_is_plaquettes`, `glue_plane`, `drop_limit_is_hole`).
+  The hole forgets how the plaquettes lie to each other (`hole_is_blind`), which is what the drop is made of: the hole
+  is the glued plaquettes at rest, and the flipping is what is added to it;
 - its entropy is its horizon area, and the product of the two horizons' entropies is the Frobenius product `αβ = q`
   (`RH.FabricEntropy.cardy_eq_area`, `entropy_product`);
 - the first law of black-hole mechanics holds along it, with the area, the temperature and the angular velocity taken from
@@ -720,7 +726,10 @@ same object:
   state the energy of a kick and the speed it gives an insertion are exact, and an insertion on the table moves at
   every number of points (`enN_kick_eq`, `kick_speed_heat`, `kick_moves`); nothing there is uniform in `n`, and the
   open input it exposes is a lower bound, uniform in `n` and as `Z → 0`, of the mean square gradient of an observable
-  in the lowest state.
+  in the lowest state. The amplitude work's wavefunction bounds the made states: for a state with weights `P_k` on the
+  levels, `Σ P_k/(h_k + X)` lies between the one-site wavefunctions `1/(X + heat)` and `1/X`, and the edge of a
+  two-site wavefunction is a mode in imaginary time whose energy is its frequency (`psi_le_madeAmp`, `madeAmp_le`,
+  `integral_two_site`): the heat stands where the recursion adds an edge's energy to a site.
 - **The flip is the energy.** On the lattice of the quantised metric the energy above the lowest state, the heat, is
   the sum over the levels of their height times the probability of having flipped into them, and it changes at the
   rate `−2(⟨V⟩ − ⟨V⟩_lowest)` times the coupling: a first law, with the lowest state's share as work
@@ -907,6 +916,16 @@ same object:
   Under the flip `u ↦ 1/u` the periodised state returns to itself up to the photon, `1/(2u) − ½` (`packet_flip`).
   Hardy's theorem, that infinitely many zeros lie on the line, is proved through Pólya's kernel
   (`RH.Hardy.hardy_zeta`).
+- **The zeros of `ζ` as eigenvalues, and Hilbert–Pólya as the question of simple zeros.** Laugesen's scalar operator
+  (arXiv:2612.37040) is momentum dressed by Pólya's kernel, `T = Φ ∘ (−i d/dt) ∘ Φ⁻¹`; on the hyperplane `∫ w = 0` it
+  has an eigenfunction at `z` exactly when `Ξ(z) = 0`, by Riemann's Fourier formula, and with the tree's Riemann
+  hypothesis every eigenvalue is real (`RH.ZetaDirac.exists_eigenfunction_iff`, `spectrum_real`). A Jordan chain exists
+  at a zero exactly when `Ξ′` vanishes there, and `Ξ′ = ρ(ρ − 1)/2 · Γℝ(ρ) · ζ′(ρ) · i`, so a Jordan block is
+  `ζ′(ρ) = 0` (`exists_chain_iff`, `deriv_xiLine_zOf`, `simple_iff_no_chain`). Any Hermitian form, positive or
+  indefinite, that makes `T` symmetric with no neutral eigenvector forces every zero real and simple
+  (`real_and_simple`, `hilbertPolya`), so for this operator the Hilbert–Pólya question is the arithmetic one of
+  `ζ′(ρ) ≠ 0`; with the count of distinct zeros on the line, at least a third of the zeros in each window are
+  eigenvalues with no Jordan chain (`third_chainFree`).
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,
@@ -1003,8 +1022,15 @@ same object:
   and the step repeated takes the mass to the arithmetic–geometric mean, the hole's size (`hole_time`, `doubling`,
   `time_doubles`, `time_flip`, `steps_end`, `gauss_agm`; Jacobi, Landen and Gauss are classical). The faces of a closed
   universe make a hole whose `a/M` rises along the Ricci flow, and for the modular universes its time is the universe's
-  height (`universe_hole_flow`, `universe_hole_time`). Halphen's system and its theta solution are in the literature;
-  the joins to the tree's metric, its Frey curve and its `Δ` are new.
+  height (`universe_hole_flow`, `universe_hole_time`). Gauss's integral is `π` over the arithmetic–geometric mean
+  (`RH.GaussMean.gauss_mean`, `gauss_circle`), and it is the reason in physics that the complex time lacked: the
+  integral over the latitudes of the ergosurface is `π/agm(√(M² − a²), M)`, the time is a ratio of two such integrals,
+  `y = agm(D, M)/agm(a, M)`, Penrose's process runs it up, and the Weyl curvature over each horizon and the irreducible
+  mass are such means (`ergo_mean`, `time_formula`, `penrose_process_time`, `weyl_mean`, `irreducible_is_mean`). An
+  aeon of conformal cyclic cosmology with curvature `K` lasts the conformal time `π/agm(2, √(2 − K))`, the ergosurface
+  integral of the hole of mass 2 and spin `√(2 + K)`, the flat aeon being the hole at the time 1 (`aeon_life`,
+  `aeon_is_hole`, `flat_aeon`): equal numbers, not a map between the space-times. Halphen's system and its theta
+  solution are in the literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
 - **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
   two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
   crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's
@@ -1356,7 +1382,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   Through the companion matrix it is Lucas's congruences of 1878, `p ∣ F(p ∓ 1)` (`lucas_frob`, `fib_frob`); the
   corners with 0, 1 and 3 triangles all turn at `p` exactly when `p ≡ 23, 47 (mod 60)`, by quadratic reciprocity
   (`three_inert_iff`, `three_corners_turn`), and at 167, one of those, the corners with 4, 5 and 6 triangles scale
-  (`corners_turn_167`, `corners_scale_167`).
+  (`corners_turn_167`, `corners_scale_167`). In a row the lenses' quadratic form has exactly one negative square, the
+  bench's one focus: the frieze's ground ray makes the ring closed with the bench's sign `−1` positive semidefinite,
+  with the ray as its null vector (`RH.LensIndex.tri_index_one`, `picone`, `row_form_ge`). Every Plücker coordinate of
+  the triangulation's point of `Gr(2, n)` is at most `F(n − 1)`, attained by the zigzags (`tri_plucker_le_fib`,
+  `fib_attained`).
 - **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
   (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
   Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`
@@ -1646,10 +1676,13 @@ large `η`.
   finite count.
 - A curve over ℚ of rank 33. A computation, not Lean (`scripts/rank33/`): the family behind the rank-32 record has a
   generic Mordell–Weil lattice of rank 17 and determinant 1152, recovered with 17 integral sections, and the record's
-  32 points are those 17 and 15 more of its own fibre. Elkies' sieve over the fibres (`sieve_box.c`), with the primes
-  below 211 left out because every fibre already has rank 17 there, puts the two known rank-32 fibres at z = 8.2 and
-  9.1 over the primes to 10⁶, against at most 3.8 for 2000 random fibres; it is running overnight, and a candidate for
-  rank 33 needs a score above both and root number −1.
+  32 points are those 17 and 15 more of its own fibre. Elkies' sieve over the fibres was calibrated, putting the two
+  known rank-32 fibres at z = 8.2 and 9.1 over the primes to 10⁶ against at most 3.8 for 2000 random fibres, and then
+  stopped (Tom: derive it, not search). The derivation: base change along a double cover branched at the roots of a
+  quadratic `f` gives rank `17 + r_f` over `ℚ(s)`, `r_f` the rank of the quadratic twist over `ℚ(T)` (at most 20), so
+  `r_f ≥ 16` gives rank 33 over `ℚ(s)`, and Silverman's specialization theorem then gives infinitely many curves of
+  rank 33 over `ℚ`. Computed so far: the hole code of `L/2L` and the sections of the twists, grouped by `f` (`twist_*`
+  in the same folder).
 - Mazur and Ribet's statement (`MazurRibet`); the end of the Fermat route does not need it, since OpenAI's Beal proof
   gives it in the tree.
 - The zeta function of a curve beyond `H¹`. At the bad primes the factor is still the motive's, not the point counts

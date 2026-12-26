@@ -123,6 +123,15 @@ FILES = [D25 + f + '.lean' for f in [
     'WeakCoupling/FullLink',
     'WeakCoupling/BlockTwist',
     'PictureJoins/LehmerTurn',
+    'PositiveGeometry/LensIndex',
+    'HoleComplexTime/GaussMean',
+    'HoleComplexTime/PenroseMean',
+    'ZetaDirac/ScalarSpectrum',
+    'ZetaDirac/HilbertPolya',
+    'ZetaDirac/OnRH',
+    'ZetaDirac/SimpleZeros',
+    'RootIILimit/MadeAmplitude',
+    'WeakCoupling/GluedHole',
 ]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
@@ -156,7 +165,8 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
     'penrose_focusing focus_iff_axis odd_always_focuses trapped_iff band_iff_no_trapped unit_bench invariant_iff_bench beam_bounded waves_focus_as_matter aeon_length einstein_flow_is_ray ricci_life sphere_life ricci_on_null forever_iff isRicciFlow_still_iff aniso_antitone universe_life halphen_of_force ramanujan_of_halphen modular_universe every_universe_modular ricci_flow_whole_life order_kept flow_ricci_flat modular_ricci_flat delta_eq_frey theta_delta flow_mixmasterAt gowdyTarget_ricciFlow target_expands_sphere_contracts kasner_lambda_scaled e4_eq_factor factor_cube handedness_kept hand_flips_S time_crystal time_quasicrystal spin_stacks stands_still clock_stops every_spiral_occurs golden_every_scale prime_hole not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one canon_threshold groupArea_ge_klein degree_le_84 identityKernel_ge endo_disc_ge_three brandt_energy_gap_every_level card_ssPlaces_ge brandt_excludes_continuum gap_excludes_continuum price_of_ratio ratio_iff_price uniformGap_iff_price brandt_arrhenius_every_level price_at_every_rung sqrt_price_at_every_rung kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells frob_mass_eq_sq frob_mass_dichotomy frob_mass_thirteen frob_vortex two_fluxFrac_le_boxDefect boxDefect_bracket frobenius_vortex su2_pair_of_anticomm not_above_of_stretch cost_split trial_le_drop genusHeckeEigen_le_seventeen faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal lehmer_lt_6529949 lehmer_lt_74627999 lehmer_lt_5970239999 lehmer_lt_40299119999 lehmer_lt_1117628927999 lehmer_lt_113740236287999 lehmer_lt_396156469247999'.split() + \
     'temperature_from_metric kap_kerr one_shift_all_planes kerr_complex_period period_no_spin period_full_spin spin_heat_dual equal_rates_iff prime_ratio every_point hole_of_universe flip_swaps_horizons horizons_meet_iff entropy_point temps_from_horizons fricke_fixes_inner_iff rung_fricke horizon_quadratic_iff temp_quadratic_iff golden_split rung_forms same_curve shape_eq_half_iff corner_j universe_meets_hole horizon_wall rp_iff_circle two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void'.split() + \
     'linkDrop_ge linkDrop_pos_uniform meanPlaquette_ge half_le_meanPlaquette linkDrop_add gibbs_stein heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses'.split() + \
-    'condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen three_inert_iff three_corners_turn isSquare_neg_three_iff boost_eq_neg_one_iff sq_eq_neg_one_iff_trace band_ne_zero_iff_rapidity lehmerTau_iff_boost lehmerTau_iff_no_quarter_turn no_quarter_turn_lt deligne_lehmer_iff_rapidity dvd_step_energy boost_line_eq_neg_one_iff bench_quarter_turn_iff'.split()
+    'condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen three_inert_iff three_corners_turn isSquare_neg_three_iff boost_eq_neg_one_iff sq_eq_neg_one_iff_trace band_ne_zero_iff_rapidity lehmerTau_iff_boost lehmerTau_iff_no_quarter_turn no_quarter_turn_lt deligne_lehmer_iff_rapidity dvd_step_energy boost_line_eq_neg_one_iff bench_quarter_turn_iff'.split() + \
+    'tri_index_one picone weights_sum row_form_ge row_form_ground row_form_pos tri_plucker_le_fib fib_attained fib_sharp gauss_mean gauss_circle aeon_life ergo_mean ergo_mean_step time_formula time_from_ergo penrose_process_time weyl_mean meridian_shapes irreducible_is_mean aeon_is_hole flat_aeon aeon_flip exists_eigenfunction_iff ell_eig spectrum_real ell_chain exists_chain_iff real_and_simple hilbertPolya deriv_xiLine_zOf zeroMult_eq_one_iff simple_iff_no_chain third_chainFree integral_two_site response_equation psi_le_madeAmp madeAmp_le heat_ge_defect madeAmp_pair temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind'.split()
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -386,6 +396,14 @@ def main():
     need(D25 + 'PictureJoins/LehmerTurn.lean', 'def deltaStep (p : ℕ) : Matrix (Fin 2) (Fin 2) ℝ := !![(tau p : ℝ) / √((p : ℝ) ^ 11), -1; 1, 0]',
          'theorem dvd_step_energy {p : ℕ} (hp : p.Prime) : (691 : ℤ) ∣ ((p : ℤ) ^ 11 + 1) - tau p')
     need(D25 + 'PositiveGeometry/LensFrobenius.lean', 'theorem three_corners_turn (h60 : p % 60 = 23 ∨ p % 60 = 47)')
+    need(D25 + 'PositiveGeometry/LensIndex.lean', '∑ j ∈ range (T.sides + 1), (T.count j : ℝ) * x j ^ 2 - 2 * ∑ j ∈ range T.sides, x j * x (j + 1)',
+         'ground T j + ground T (j + 2) = T.count (j + 1) * ground T (j + 1)', 'theorem tri_index_one (T : Tri) : HasNeg (rowOp T) 1 ∧ ¬ HasNeg (rowOp T) 2')
+    need(D25 + 'AeonCurve/Length.lean', 'def clock (K x : ℝ) : ℝ := 1 / √(x ^ 4 - K * x ^ 2 + 1)')
+    need(D25 + 'HoleComplexTime/GaussMean.lean', 'theorem aeon_life {K : ℝ} (hK : K < 2) : ∫ t in Ioi 0, RH.AeonCurve.clock K t = π / mean 2 (√(2 - K))')
+    need('Vendor/Whole/Dec23/QueensKerr/ErgoMetric.lean', 'def ergoR (M a θ : ℝ) : ℝ := M + √(M ^ 2 - a ^ 2 * cos θ ^ 2)')
+    need(D25 + 'HoleComplexTime/PenroseMean.lean', 'y = mean (RH.KerrComplexTime.D M a) M / mean a M',
+         '∫ θ in (0 : ℝ)..π, 1 / (ergoR M a θ - M) = π / mean (RH.KerrComplexTime.D M a) M')
+    need(D25 + 'WeakCoupling/GluedHole.lean', 'kap μ a r * r + 1 / 2 = ∑ i, c0 (plane r hr (a i)) ^ 2')
     glue = src('Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean')
     a4 = [int(x) for x in re.search(r'theorem codeG_tetrads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
     a8 = [int(x) for x in re.search(r'theorem codeG_octads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
@@ -446,7 +464,7 @@ h3{font-size:15px;margin:0 0 6px}
 <body>
 <header>
   <h1>New in Lean: 25 December</h1>
-  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#universe">Ricci flow</a><a href="#thresholds">Thresholds</a><a href="#lehmer">Lehmer</a><a href="#vortex">Vortices</a><a href="#positive">Positive geometry</a><a href="#running">The running</a><a href="#statements">Statements</a></nav>
+  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#zetaop">ζ's zeros</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#universe">Ricci flow</a><a href="#thresholds">Thresholds</a><a href="#lehmer">Lehmer</a><a href="#vortex">Vortices</a><a href="#positive">Positive geometry</a><a href="#running">The running</a><a href="#statements">Statements</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <div id="tip"></div>
@@ -477,6 +495,11 @@ stays above <span class="mono">1/400</span> from <span class="mono">β = 256</sp
 same <span class="mono">j</span>, and for the hole of a prime <span class="mono">q</span> the inner one is the fixed point <span class="mono">i/√q</span> of
 Fricke's involution of level <span class="mono">q</span>; past full spin the points leave the axis for the circle <span class="mono">|z| = 1</span>, where
 Ramanujan's bound puts every wave (<a href="#universe">below</a>).</p>
+<p><b>Gluing plaquettes builds a black hole.</b> Read each SU(2) plaquette on a link as one plane of a Myers–Perry hole: its temperature is
+<span class="mono">κr + ½ = Σ(½tr Uᵢ)²</span>, its area <span class="mono">∏(½tr Uᵢ)⁻²</span>, and the drop limit <span class="mono">2/(d − 1)</span> of a link of the
+<span class="mono">d</span>-dimensional lattice is <span class="mono">2/(κr + ½)</span> of the hole with <span class="mono">d − 1</span> planes, in <span class="mono">2d</span>
+dimensions. The hole forgets how the plaquettes lie to each other, and that is exactly what the drop is made of: the hole is the glued plaquettes at rest, and
+the flipping is what is added to it (<a href="#block">below</a>).</p>
 <p style="margin-bottom:0"><b>And the boost and the rotation are one product.</b> The photon's count
 <span class="mono">1 + q + … + q^k</span> and the spin-<i>k</i>/2 character of a Hecke angle are the same product of cyclotomic polynomials,
 at <span class="mono">q</span> and on the unit circle: light can never vanish, matter vanishes exactly at roots of unity.</p>
@@ -578,7 +601,18 @@ every plaquette whose corner is off the coarse lattice, because the frame at tha
 (<code>condExp_plaquette_zero</code>, <code>seen_variance_le</code>, <code>flat_drop_le</code>, <code>flat_drop_unit_flux</code>). For that twist <code>ShellDropAt</code> is the wrong
 question. A coarse plaquette, whose sides are whole lines, is seen with nothing lost (<code>carried_seen</code>), so the open input is a drop at every scale for a twist
 carried to the coarse lattice or put on the walls of the block.</p>
-<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen"></div></div></div>
+<p class="note"><b>The glued plaquettes are a hole.</b> A Myers–Perry hole in <span class="mono">2n + 2</span> dimensions turns in <span class="mono">n</span> planes; read the plane
+<span class="mono">i</span> at the horizon <span class="mono">r</span> as the SU(2) plaquette <span class="mono">Uᵢ = (r + i aᵢ)/√(r² + aᵢ²)</span>. Then, for any spins, the metric's
+own surface gravity is <span class="mono">κr + ½ = Σ(½tr Uᵢ)²</span>, the area over the unit sphere's is <span class="mono">∏(½tr Uᵢ)⁻²</span>, and each plane turns at
+<span class="mono">rΩᵢ = −(½tr Uᵢ)c₁(Uᵢ)</span> (<code>temperature_is_plaquettes</code>, <code>area_is_plaquettes</code>, <code>rate_is_plaquette</code>). Gluing on one more
+plaquette adds two dimensions; any <span class="mono">n</span> plaquettes of positive trace are such a hole; the logarithm of the area is Wilson's action to leading
+order (<code>glue_plane</code>, <code>every_glue_is_a_hole</code>, <code>area_is_action</code>). At a link of the <span class="mono">d</span>-dimensional lattice
+<span class="mono">d − 1</span> planes meet, and the limit <span class="mono">2/(d − 1)</span> of the drop is <span class="mono">2/(κr + ½)</span> of the hole without spin with those
+planes: the four-dimensional link is the eight-dimensional hole with three planes (<code>drop_limit_is_hole</code>). The hole is blind to turning each plaquette by its
+own rotation (<code>hole_is_blind</code>); it keeps the traces and forgets how the plaquettes lie to each other, and the drop's test function is a commutator of two
+plaquettes. So the hole is the glued plaquettes at rest, standing still under the Ricci flow, and the flipping is what is added to it. Two counts of planes are
+compared; no dynamics carries the lattice state to a hole.</p>
+<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind"></div></div></div>
 </section>
 
 <section id="charges"><h2>Two static charges and the sheet between them</h2>
@@ -617,6 +651,23 @@ elliptic curve over <span class="mono">ℚ</span>.</p>
 <span class="mono">α + β = a_p</span>, <span class="mono">αβ = p</span>, computed here from <span class="mono">a_p</span> alone: Weil's formula,
 <code>count_eq</code>, proved on the Fermat tree's Tate module.</p></div>
 </div></section>
+
+<section id="zetaop"><h2>The zeros of ζ as eigenvalues</h2>
+<div class="card"><p class="note" style="margin-top:0">Laugesen's scalar operator (arXiv:2612.37040) is momentum dressed by Pólya's kernel,
+<span class="mono">T = Φ ∘ (−i d/dt) ∘ Φ⁻¹</span>, with the tree's <span class="mono">Φ</span>. Momentum has every <span class="mono">e^{izt}</span> as an eigenfunction and the
+kernel makes each one integrable, with <span class="mono">∫ Φ e^{izt} = Ξ(z)/2</span>, Riemann's Fourier formula; so on the hyperplane <span class="mono">∫ w = 0</span>,
+<span class="mono">T</span> has an eigenfunction at <span class="mono">z</span> exactly when <span class="mono">Ξ(z) = 0</span>, and with the tree's Riemann hypothesis every eigenvalue is real
+(<code>ell_eig</code>, <code>exists_eigenfunction_iff</code>, <code>spectrum_real</code>). The first Jordan-chain function has <span class="mono">∫ = Ξ′(z)/2</span>, so a chain exists
+at a zero exactly when <span class="mono">Ξ′</span> vanishes there, and <span class="mono">Ξ′ = ρ(ρ − 1)/2 · Γℝ(ρ) · ζ′(ρ) · i</span>: a Jordan block of
+<span class="mono">T</span> is <span class="mono">ζ′(ρ) = 0</span>, and a zero is simple exactly when there is no chain (<code>ell_chain</code>, <code>exists_chain_iff</code>,
+<code>deriv_xiLine_zOf</code>, <code>zeroMult_eq_one_iff</code>, <code>simple_iff_no_chain</code>).</p>
+<p class="note">Hilbert and Pólya asked for an inner product in which such an operator is self-adjoint. Here the answer is exact at the level of eigenvalues: any
+Hermitian form, positive or indefinite, that makes <span class="mono">T</span> symmetric with no neutral eigenvector forces every zero real <i>and simple</i>, because a
+Jordan chain makes its eigenvector neutral (<code>real_and_simple</code>, <code>hilbertPolya</code>). With the Riemann hypothesis proved, the Hilbert–Pólya question for this
+operator is the question of simple zeros, and that is the arithmetic question of <span class="mono">ζ′(ρ) ≠ 0</span>; with the count of distinct zeros on the line, at
+least a third of the zeros in each window <span class="mono">T &lt; γ ≤ 2T</span> are eigenvalues with no Jordan chain (<code>third_chainFree</code>). The analytic content of
+Laugesen's paper (closedness, compact resolvent, completeness) is in the domain and is not in Lean; the Dirac operator is not built.</p>
+<div class="stl" data-names="ell_eig exists_eigenfunction_iff spectrum_real ell_chain exists_chain_iff deriv_xiLine_zOf zeroMult_eq_one_iff simple_iff_no_chain real_and_simple hilbertPolya third_chainFree"></div></div></section>
 
 <section id="congruent"><h2>Congruent numbers</h2>
 <div class="card">
@@ -806,7 +857,25 @@ to the arithmetic–geometric mean of <span class="mono">M</span> and <span clas
 is the universe's height (<code>universe_hole_flow</code>, <code>universe_hole_time</code>). Jacobi, Landen and Gauss are classical; new is that their numbers are Kerr's
 mass, spin and horizons. The spin slider above drives the numbers here.</p>
 <div class="kv" id="hz2kv"></div>
-<div class="stl" data-names="heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time"></div></div></div></section>
+<div class="stl" data-names="heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time"></div></div></div>
+<div class="row" style="margin-top:14px"><div class="card grow"><h3>One integral of Gauss: the ergosurface, the Weyl curvature, and the aeon</h3>
+<div class="ctl"><label>aeon curvature K <input id="aeK" type="range" min="-1.95" max="1.95" step="0.01" value="0"></label><span class="mono" id="aeKout"></span></div>
+<div class="kv" id="aekv"></div>
+<p class="note">The spin slider of the two horizons drives these:</p><div class="kv" id="gmkv"></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">Gauss's integral of 1799: <span class="mono">∫ dt/√((t² + α²)(t² + β²))</span> over the line is
+<span class="mono">π/agm(α, β)</span>, and the same over the circle (<code>gauss_mean</code>, <code>gauss_circle</code>), proved by the step to the two means that leaves the
+integral alone. It is the reason in physics that the complex time of a hole lacked. Over the latitudes, <span class="mono">∫₀^π dθ/(r_E − M)</span> on the ergosurface,
+inside which Penrose's process takes energy from the hole, is <span class="mono">π/agm(√(M² − a²), M)</span>, unchanged by the step to the two horizons, and the time
+of the hole is a ratio of two such integrals, <span class="mono">y = agm(D, M)/agm(a, M)</span> (<code>ergo_mean</code>, <code>ergo_mean_step</code>, <code>time_formula</code>,
+<code>time_from_ergo</code>). Penrose's process runs that time up: of two holes with one irreducible mass, the one with less spin has the later time
+(<code>penrose_process_time</code>). The cube root of the Weyl curvature over each horizon is such a mean, the two horizons' shapes add to one, and the irreducible mass
+is the mean over the latitudes of Penrose's complex distance <span class="mono">r₊ − i a cos θ</span> (<code>weyl_mean</code>, <code>meridian_shapes</code>,
+<code>irreducible_is_mean</code>). An aeon of conformal cyclic cosmology with curvature <span class="mono">K &lt; 2</span> lasts the conformal time
+<span class="mono">π/agm(2, √(2 − K))</span>, which for <span class="mono">−2 &lt; K &lt; 2</span> is exactly the ergosurface integral of the hole of mass 2 and spin
+<span class="mono">√(2 + K)</span>; the flat aeon is the hole at the time 1, and <span class="mono">−K</span> has the time <span class="mono">1/y</span> (<code>aeon_life</code>,
+<code>aeon_is_hole</code>, <code>flat_aeon</code>, <code>aeon_flip</code>). These are equal numbers, not a map between the space-times; <span class="mono">Ψ₂</span> is Newman and
+Penrose's formula, put in. The integrals here are computed in your browser by quadrature.</p>
+<div class="stl" data-names="gauss_mean gauss_circle ergo_mean ergo_mean_step time_formula time_from_ergo penrose_process_time weyl_mean meridian_shapes irreducible_is_mean aeon_life aeon_is_hole flat_aeon aeon_flip"></div></div></div></section>
 
 <section id="thresholds"><h2>Thresholds, and one lemma for three bodies</h2>
 <div class="card" style="margin-top:14px"><h3>A gap above zero, in five places</h3><p class="note" style="margin-top:0">A rational point of a scaling-minimal elliptic curve has height <span class="mono">0</span> or at least <span class="mono">c log H(E)</span>, one
@@ -901,7 +970,23 @@ corners with 0, 1 and 3 triangles all turn at <span class="mono">p</span> exactl
 reciprocity (<code>three_inert_iff</code>, <code>three_corners_turn</code>, <code>isSquare_neg_three_iff</code>); 23, 47, 83 and 167 in the list are such primes, and at 167 the
 corners with 4, 5 and 6 triangles scale (<code>corners_turn_167</code>, <code>corners_scale_167</code>). Euler's criterion and Lucas's
 theorem are classical; new is where they are put, on the lens and on the amplituhedron point. The orders in the table are computed in your browser.</p>
-<div class="stl" data-names="frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 three_inert_iff three_corners_turn isSquare_neg_three_iff"></div></div></div></section>
+<div class="stl" data-names="frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 three_inert_iff three_corners_turn isSquare_neg_three_iff"></div></div></div>
+<div class="row" style="margin-top:14px"><div class="card grow"><h3>One negative square per focus, and Fibonacci's bound</h3><svg id="trisvg" viewBox="0 0 360 340"></svg>
+<div class="ctl"><label>n-gon <input id="trin" type="range" min="4" max="16" step="1" value="9"></label><span class="mono" id="trinout"></span>
+<button id="trinew">another triangulation</button><label><input type="checkbox" id="trizig"> the zigzag</label></div>
+<div class="kv" id="trikv"></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">Put the lenses of a triangulation in a row and take the row's quadratic form,
+<span class="mono">Σ c_j x_j² − 2 Σ x_j x_{j+1}</span>, <span class="mono">c_j</span> the triangles at the vertex <span class="mono">j</span>. It has exactly one negative square
+(<code>tri_index_one</code>): the light of the bench focuses once (<code>tri_focus</code>), and the row has one negative direction. The proof is a discrete ground-state
+identity: the frieze's ray <span class="mono">g</span>, positive and 1 at both ends, has weights <span class="mono">Σ 1/(g_k g_{k+1}) = 1</span> because neighbouring minors are
+1, so the form is at least <span class="mono">−2x₀x_N</span>: the row closed into a ring with the bench's sign <span class="mono">−1</span> is positive semidefinite, with the
+ground ray as its null vector, and on <span class="mono">x₀ + x_N = 0</span> it is positive definite (<code>picone</code>, <code>weights_sum</code>, <code>row_form_ge</code>,
+<code>row_form_ground</code>, <code>row_form_pos</code>). And every Plücker coordinate of the triangulation's point of the positive <span class="mono">Gr(2, n)</span> is at most
+<span class="mono">F(n − 1)</span>, attained by the zigzags (<code>tri_plucker_le_fib</code>, <code>fib_sharp</code>, <code>fib_attained</code>; known for friezes, proved here
+with its sharpness). One positive or negative direction, the rest of one sign: the same count as the Hodge index the tree puts on Weil's form, where the
+Riemann hypothesis is one positive direction, the photon; a reading, not a theorem. The counts here are computed in your browser: the inertia by the signs of the
+pivots, the minors by the frieze's recursion.</p>
+<div class="stl" data-names="tri_index_one picone weights_sum row_form_ge row_form_ground row_form_pos tri_plucker_le_fib fib_sharp fib_attained"></div></div></div></section>
 
 <section id="running"><h2>The running of the coupling in Root II</h2>
 <div class="card"><p style="margin-top:0" class="note">For the quantised metric the coupling runs to zero at every time. If the lattices have limit fields and the
@@ -959,7 +1044,15 @@ focuses (<code>mode_focuses</code>). On the lowest state the energy of a kick an
 number of points (<code>enN_kick_eq</code>, <code>kick_comm</code>, <code>kick_speed_heat</code>, <code>kick_moves</code>, <code>exists_moves</code>). Nothing is uniform in
 <span class="mono">n</span>: the open input this exposes is a lower bound, uniform in <span class="mono">n</span> and as <span class="mono">Z → 0</span>, of the mean square
 gradient of an observable in the lowest state.</p>
-<div class="stl" data-names="pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves"></div></div></div></section>
+<p class="note">The amplitude work's wavefunction meets the made states too. Its one-site factor <span class="mono">1/x</span> is a time integral in imaginary time, and its
+two-site wavefunction is one insertion read against the response of a mode to the other: the edge of the diagram is a mode, its energy the mode's frequency
+(<code>integral_two_site</code>, <code>response_equation</code>). For a made state with the weights <span class="mono">P_k</span> on the levels, the amplitude
+<span class="mono">Σ P_k/(h_k + X)</span> lies between the one-site wavefunctions at <span class="mono">X + heat</span> and at <span class="mono">X</span>, and
+<span class="mono">X²</span> times the gap below <span class="mono">1/X</span> is at most the heat (<code>psi_le_madeAmp</code>, <code>madeAmp_le</code>, <code>heat_ge_defect</code>):
+the heat stands where the recursion adds an edge's energy to a site. With two injected energies each level is an edge of energy <span class="mono">h_k</span>
+(<code>madeAmp_pair</code>). That the amplitude is a time integral of the state's return amplitude is not proved; no diagram with two or more edges is joined to the
+lattice.</p>
+<div class="stl" data-names="pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves integral_two_site response_equation psi_le_madeAmp madeAmp_le heat_ge_defect madeAmp_pair"></div></div></div></section>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">
@@ -1330,10 +1423,32 @@ function drawHorizons() {
     k2 = `<span>past full spin: cosh of the distance from the point to i</span><b>${(1 + (s * s + (c - 1) ** 2) / (2 * c)).toFixed(6)} = a/M = ${(a / M).toFixed(6)}</b>`;
   }
   $('hz2kv').innerHTML = k2;
+  let g2 = '';
+  if (a < M) {
+    const D = Math.sqrt(M * M - a * a), rp = M + D, N = 4000;
+    const simp = f => { let s = 0; for (let i = 0; i <= N; i++) { const th = Math.PI * i / N; s += (i === 0 || i === N ? 1 : (i % 2 ? 4 : 2)) * f(th); } return s * Math.PI / N / 3; };
+    const ergo = simp(th => 1 / Math.sqrt(M * M - a * a * Math.cos(th) ** 2)), irr = simp(th => rp / (rp * rp + a * a * Math.cos(th) ** 2));
+    let lo = 0.02, hi = 40; for (let i = 0; i < 80; i++) { const mid = Math.sqrt(lo * hi); if (legendreLam(mid) > (a / M) ** 2) lo = mid; else hi = mid; }
+    g2 = `<span>∫₀^π dθ/(r_E − M) on the ergosurface</span><b>${ergo.toFixed(6)} = π/agm(D, M) = ${(Math.PI / agm(D, M)).toFixed(6)}</b>` +
+      `<span>the time: agm(D, M)/agm(a, M)</span><b>${(agm(D, M) / agm(a, M)).toFixed(6)}, against y from λ: ${Math.sqrt(lo * hi).toFixed(6)}</b>` +
+      `<span>Re ∫₀^π dθ/(r₊ − i a cos θ)</span><b>${irr.toFixed(6)} = π/(2M_irr) = ${(Math.PI / Math.sqrt(rp * rp + a * a)).toFixed(6)}</b>`;
+  } else g2 = '<span>past full spin</span><b>no ergosurface integral of this kind</b>';
+  $('gmkv').innerHTML = g2;
 }
+function agm(x, y) { for (let i = 0; i < 40; i++) { const m = (x + y) / 2; y = Math.sqrt(x * y); x = m; } return x; }
+function drawAeon() {
+  const K = +$('aeK').value, N = 4000; $('aeKout').textContent = K.toFixed(2);
+  let s = 0; for (let i = 0; i <= N; i++) { const x = i / N; s += (i === 0 || i === N ? 1 : (i % 2 ? 4 : 2)) / Math.sqrt(x ** 4 - K * x * x + 1); } const life = 2 * s / N / 3;
+  let e = 0; for (let i = 0; i <= N; i++) { const th = Math.PI * i / N; e += (i === 0 || i === N ? 1 : (i % 2 ? 4 : 2)) / Math.sqrt(4 - (2 + K) * Math.cos(th) ** 2); } const ergo = e * Math.PI / N / 3;
+  $('aekv').innerHTML = `<span>the aeon a′² = a⁴ − Ka² + 1 lasts ∫₀^∞ da/√(a⁴ − Ka² + 1)</span><b>${life.toFixed(6)}</b>` +
+    `<span>π/agm(2, √(2 − K))</span><b>${(Math.PI / agm(2, Math.sqrt(2 - K))).toFixed(6)}</b>` +
+    `<span>the ergosurface integral of the hole (2, √(2 + K))</span><b>${ergo.toFixed(6)}</b>` +
+    `<span>that hole's spin over mass</span><b>${(Math.sqrt(2 + K) / 2).toFixed(4)}${Math.abs(K) < 0.005 ? ': the flat aeon is the hole at the time 1, M² = 2a²' : ''}</b>`;
+}
+$('aeK').addEventListener('input', drawAeon);
 $('hzspin').addEventListener('input', () => { $('hzq').value = ''; drawHorizons(); });
 $('hzq').addEventListener('change', () => { const q = +$('hzq').value; if (q) $('hzspin').value = 2 * Math.sqrt(q) / (q + 1); drawHorizons(); });
-$('hzspin').value = 2 * Math.sqrt(5) / 6; drawHorizons();
+$('hzspin').value = 2 * Math.sqrt(5) / 6; drawHorizons(); drawAeon();
 
 /* ---------- one link at weak coupling ---------- */
 function fullFloor(b) { if (b <= 64) return '—'; const m = 1 - 8 / Math.sqrt(b); return (m ** 3 / (36 + 27 * m + 6 * m / b)).toFixed(5) + (b >= 256 ? ' ≥ 1/400' : ''); }
@@ -1469,6 +1584,35 @@ function drawLens() {
     (p === 5 ? '' : `<tr><td colspan="6" class="note">Lucas: F(${e}) ≡ ${f0} mod ${p}, so p ∣ F(p ${e === p - 1 ? '− 1' : '+ 1'}) (<code>fib_frob</code>)</td></tr>`);
 }
 $('lp').addEventListener('change', drawLens); drawLens();
+
+/* ---------- the row of lenses ---------- */
+let triSeed = 11;
+function triRand() { triSeed = (triSeed * 16807) % 2147483647; return triSeed / 2147483647; }
+function triangulate(n, zig) {
+  const tris = [];
+  if (zig) { let lo = 0, hi = n - 1, t = 0; while (hi - lo >= 2) { if (t % 2 === 0) { tris.push([lo, lo + 1, hi]); lo++; } else { tris.push([lo, hi - 1, hi]); hi--; } t++; } return tris; }
+  (function split(v) { if (v.length < 3) return; if (v.length === 3) { tris.push(v); return; } const k = 1 + Math.floor(triRand() * (v.length - 2)); tris.push([v[0], v[k], v[v.length - 1]]); split(v.slice(0, k + 1)); split(v.slice(k)); })([...Array(n).keys()]);
+  return tris;
+}
+let triCur = null;
+function drawTri(fresh) {
+  const n = +$('trin').value, zig = $('trizig').checked; $('trinout').textContent = n;
+  if (fresh || !triCur || triCur.n !== n || triCur.zig !== zig) triCur = {n, zig, tris: triangulate(n, zig)};
+  const tris = triCur.tris, c = Array(n).fill(0); tris.forEach(t => t.forEach(v => c[v]++));
+  const sv = $('trisvg'); sv.innerHTML = ''; const P = j => [180 + 140 * Math.cos(2 * Math.PI * j / n - Math.PI / 2), 170 + 140 * Math.sin(2 * Math.PI * j / n - Math.PI / 2)];
+  tris.forEach(t => el('polygon', {points: t.map(j => P(j).join(',')).join(' '), fill: 'var(--s1)', 'fill-opacity': 0.12, stroke: 'var(--s1)', 'stroke-width': 1.5}, sv));
+  for (let j = 0; j < n; j++) { const [x, y] = P(j), [lx, ly] = [180 + 158 * Math.cos(2 * Math.PI * j / n - Math.PI / 2), 170 + 158 * Math.sin(2 * Math.PI * j / n - Math.PI / 2)];
+    el('circle', {cx: x, cy: y, r: 3.5, fill: 'var(--ink)'}, sv); txt(sv, lx, ly + 4, c[j], 'lab', 'middle'); }
+  let neg = 0, q = 0; for (let j = 0; j < n; j++) { q = j === 0 ? c[0] : c[j] - 1 / q; if (q === 0) q = 1e-300; if (q < 0) neg++; }
+  const g = [1, c[0] + 1]; for (let j = 0; j + 2 < n; j++) g.push(c[j + 1] * g[j + 1] - g[j]); let wsum = 0; for (let k = 0; k + 1 < n; k++) wsum += 1 / (g[k] * g[k + 1]);
+  let form = 0; for (let j = 0; j < n; j++) form += c[j] * g[j] * g[j]; for (let j = 0; j + 1 < n; j++) form -= 2 * g[j] * g[j + 1];
+  let mx = 0; for (let i = 0; i < n; i++) { let a = 0, b = 1; for (let j = i + 1; j < n; j++) { mx = Math.max(mx, b); const nb = c[j] * b - a; a = b; b = nb; } }
+  let f1 = 1, f2 = 1; for (let i = 3; i <= n - 1; i++) [f1, f2] = [f2, f1 + f2]; const F = n - 1 <= 2 ? 1 : f2;
+  $('trikv').innerHTML = `<span>triangles at the vertices</span><b>${c.join(', ')}</b><span>negative squares of the row's form</span><b>${neg} ${neg === 1 ? '<span class="ok">✓ one</span>' : '<span class="bad">✗</span>'}</b>` +
+    `<span>the ground ray g</span><b>${g.join(', ')}; ends ${g[0]}, ${g[n - 1]}</b><span>Σ 1/(g_k g_{k+1}), and the form at g</span><b>${wsum.toFixed(9)}, ${form}</b>` +
+    `<span>largest Plücker coordinate against F(n − 1)</span><b>${mx} ≤ ${F} ${mx <= F ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}${mx === F ? ', attained' : ''}</b>`;
+}
+$('trin').addEventListener('input', () => drawTri(true)); $('trizig').addEventListener('change', () => drawTri(true)); $('trinew').addEventListener('click', () => drawTri(true)); drawTri(true);
 
 /* ---------- statements ---------- */
 function drawStatements() {
