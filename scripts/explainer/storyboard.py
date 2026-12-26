@@ -1,0 +1,36 @@
+"""Write STORYBOARD_3B1B.md from the section modules, so the words, the pictures and the sources are the ones in the video.
+
+  /usr/local/bin/sage -python scripts/explainer/storyboard.py
+"""
+import importlib, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import engine  # noqa: E402
+from render import PARTS  # noqa: E402
+
+NAMES = {1: 'Part I · What fell', 2: 'Part II · How they were proved', 3: 'Part III · How they are connected'}
+
+
+def main():
+    head = open(f'{HERE}/STORYBOARD_HEAD.md').read().rstrip()
+    out = [head]
+    for part, ids in PARTS.items():
+        out.append(f'\n---\n\n# {NAMES[part]}\n')
+        for k, sid in enumerate(ids, 1):
+            mod = importlib.import_module(f'sec.{sid}')
+            doc = (mod.__doc__ or '').strip()
+            idea, _, rest = doc.partition('\nClaims:')
+            claims, _, changed = rest.partition('\nChanged from the last cut:')
+            out.append(f"## {'I' * part}.{k} {mod.TITLE} (`sec/{sid}.py`)\n")
+            out.append('**The idea.** ' + ' '.join(idea.split()) + '\n')
+            out.append('**Voice.** ' + ' '.join(engine.beat(b)[0] for b in mod.BEATS) + '\n')
+            out.append('**What rests on what.**\n' + claims.strip('\n') + '\n')
+            if changed.strip():
+                out.append('**Changed from the last cut.** ' + ' '.join(changed.split()) + '\n')
+    with open(f'{HERE}/STORYBOARD_3B1B.md', 'w') as fh:
+        fh.write('\n'.join(out) + '\n')
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,390 @@
+"""The same charge from the other side: half the rubber band is the average reach, and shadows show why.
+
+Alpöge's proof starts from the same crossing, and what it charges a cluster comes out as half the length of the band around it. The reach one way
+plus the reach the other way is the cluster's shadow; the band throws the same shadow, and its pieces cover that shadow twice, front and back.
+Every straight piece throws the same wave of shadow as the light turns, scaled by its length. Slide the waves into step and they stack to the
+band itself, laid out straight and halved. The viewer should leave knowing WHY the two pictures give one number (Cauchy's formula), what has and
+has not been joined between the two proofs, and where Alpöge's goes next.
+
+Claims:
+- the second proof is by Levent Alpöge, an anonymous collaborator and Claude -> ATTRIBUTION.md; the GRH proof of the next section is a rewriting of
+  Alpöge's Lean proof -> Ports/GrhCompact/NOTICE
+- it starts from the crossing that no small sum of side networks can imitate -> `w423685 : w026558` (Ports/AlpogeZeros/AlpogeZeros/P/
+  M91195.lean:9, M32970.lean:28); every one of its target theorems reaches it -> dag/plans/2026-12-25_big_picture.md section 2
+- its price of a shared letter is `w844658` times log M -> `w383758` (P/M11015.lean); `w844658` is DEFINED as half the reach added over the angle
+  (P/M82827.lean:25). So both proofs charge an average reach, and that the two averages (over a Gaussian, over the angle) are one number is
+  machine-checked -> `width_eq_w844658`, Vendor/Whole/Dec25/PictureJoins/PlaneWidth.lean:163, with `w830936_shared_eq_label_cost`
+- the added reach is half the length of the band -> Cauchy's formula, classical, not machine-checked here; it is what the picture shows
+- shadow = reach one way + reach the other way = half the sum of the pieces' shadows -> classical; checked at every frame by construction
+- the number on screen, 4.7688, is computed twice: from the lengths of the pieces, and from the reach in closed form over the arc of
+  directions in which each point is the outermost (they agree to 15 digits)
+- every price of the first kind over the rationals obeys the rules of the second -> `toFlat`, with `toV412880` (Vendor/Whole/Dec25/PictureJoins/
+  PriceMap.lean); the converse map is not written, because Alpöge's sum rule is weaker (same file, docstring) -> open
+- stretching the plane scales the cost -> `ColdPrice.hom`, `toFlat_homogeneous`; letting go of a point never raises it -> `mono_kernel`,
+  `priceVal_mono` (PriceMap.lean); the bars on both sides are half the band, computed
+- the proof measures a lattice over the rationals at every prime and at infinity -> `v827334` (P/M17294.lean); what is given up at the primes, weighed
+  by their logarithms, is at most the size at infinity -> `w988133.star` (P/M64137.lean:179)
+- the gauges and the beam in that beat -> schematic drawing (said on screen)
+Changed from the last cut: 4.7690 against 4.7688 was integration error, both are 4.7688; the "same number" is now explained by a classical theorem, and
+not claimed as checked; "two
+proofs running on the same engine" is replaced by what is proved (same starting crossing, same width, one-way map between the prices).
+"""
+from kit import *
+from sec.p2_tensor import Stage, CORNER, N, strands, bundle, GAP_
+from sec.p2_price import PTS, hull, closed, reach, dots, beam
+
+TITLE = 'The same charge, found twice'
+BEATS = [
+    ("There is a second proof, by Levent Alpöge, an anonymous collaborator and Claude. It begins at the same crossing. "
+     "And what it charges for a cluster comes out as half the length of the rubber band.", 0.6),
+    ("Why should that be the average reach? Think of shadows. The reach one way, plus the reach the other way, "
+     "is the cluster's shadow. And the band throws exactly the same one.", 0.8),
+    ("Now take the band apart into its straight pieces. As the light turns, each piece's shadow swells and shrinks in the same rhythm. "
+     "Only its length and its starting moment are its own.", 0.8),
+    ("Over a whole turn, the starting moment can't matter. So slide the waves into step. "
+     "They stack up to the band itself, laid out straight and cut in half. Two pictures, one number.", 1.6),
+    ("That picture is a classical theorem. What the project has checked by machine is that both proofs charge the same average reach, "
+     "and a little more. Any price of OpenAI's kind obeys Alpöge's rules: stretch the plane, and the cost stretches; let go of a point, "
+     "and it can only fall. The way back is still unwritten.", 0.4),
+    ("From there Alpöge's proof goes its own way, to a lattice measured at every prime and at infinity. "
+     "What it gives up at all the primes together is never more than its ordinary size.", 0.8),
+    "So, two proofs that share a crossing, and charge a cluster the same. The next one, which also goes back to Alpöge, has no price at all. "
+    "It weighs the lattices themselves.",
+]
+
+K = 1.12                                                                   # scale of the cluster
+C = np.array([4.35, 4.55])
+D = 2.65                                                                   # how far the wall stands from the middle
+H = hull(PTS)                                                              # corners of the band, anticlockwise
+E = np.roll(H, -1, 0) - H
+LEN = np.hypot(*E.T)
+BETA = np.arctan2(E[:, 1], E[:, 0])
+PCOL = [GOLD, BLUE, GREEN, PINK, YELLOW, '#ff9d5c', '#b9a2ff'][:len(LEN)]
+HALF_BAND = float(LEN.sum() / 2)
+
+
+def half_reach():
+    """Half the integral of the reach over a full turn, in closed form: corner k is outermost between the normals of its two edges."""
+    s, n = 0.0, len(H)
+    for k in range(n):
+        a0, a1 = [math.atan2(-E[j][0], E[j][1]) for j in ((k - 1) % n, k)]
+        while a1 < a0:
+            a1 += 2 * math.pi
+        s += H[k][0] * (math.sin(a1) - math.sin(a0)) - H[k][1] * (math.cos(a1) - math.cos(a0))
+    return s / 2
+
+
+HALF_REACH = half_reach()
+assert abs(HALF_REACH - HALF_BAND) < 1e-12
+
+
+def frame(th):
+    """Directions along the wall and toward the light."""
+    return np.array([math.cos(th), math.sin(th)]), np.array([-math.sin(th), math.cos(th)])
+
+
+def front_at(s, e, n):
+    """How high (toward the light) the band stands over the point s of the wall, or None where the light passes."""
+    x, y = H @ e, H @ n
+    best = None
+    for k in range(len(H)):
+        j = (k + 1) % len(H)
+        lo, hi = sorted((x[k], x[j]))
+        if lo <= s <= hi and hi > lo:
+            f = (s - x[k]) / (x[j] - x[k])
+            v = y[k] + f * (y[j] - y[k])
+            best = v if best is None else max(best, v)
+    return best
+
+
+def light(ax, th, a, pieces=0.0, arrows=0.0, band=1.0):
+    """The cluster, its band, the light and the wall with the shadow on it."""
+    if a <= 0:
+        return
+    e, n = frame(th)
+    for s in np.linspace(-2.35, 2.35, 27):
+        v = front_at(s, e, n)
+        p0 = C + K * s * e + 2.55 * n
+        p1 = C + K * s * e + (K * v if v is not None else -D) * n
+        ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=YELLOW, lw=1.5, alpha=0.30 * a, zorder=1)
+    w0, w1 = C - D * n - 2.35 * K * e, C - D * n + 2.35 * K * e
+    ax.plot([w0[0], w1[0]], [w0[1], w1[1]], color=GREY, lw=2.5, alpha=a, zorder=2)
+    # the shadow; then its pieces, the front ones on one layer and the back ones on another
+    lo, hi = float((H @ e).min()), float((H @ e).max())
+    s0, s1 = C - D * n + K * lo * e, C - D * n + K * hi * e
+    ax.plot([s0[0], s1[0]], [s0[1], s1[1]], color=TEAL, lw=9, alpha=a * (1 - pieces), zorder=3, solid_capstyle='butt')
+    for v in (lo, hi):                                                     # the last rays past the cluster
+        q = H[int(np.argmin(np.abs(H @ e - v)))]
+        p0, p1 = C + K * q, C - D * n + K * v * e
+        ax.plot([p0[0], p1[0]], [p0[1], p1[1]], color=TEAL, lw=1.6, ls=(0, (4, 3)), alpha=0.8 * a, zorder=2)
+    if pieces > 0:
+        for k in range(len(H)):
+            p, q = H[k], H[(k + 1) % len(H)]
+            out = np.array([E[k][1], -E[k][0]]) @ n
+            lay = -D - (0.0 if out > 0 else 0.19)
+            u0, u1 = C + lay * n + K * (p @ e) * e, C + lay * n + K * (q @ e) * e
+            ax.plot([u0[0], u1[0]], [u0[1], u1[1]], color=PCOL[k], lw=8, alpha=a * pieces, zorder=3.2, solid_capstyle='butt')
+    if band > 0:
+        for k in range(len(H)):
+            p, q = C + K * H[k], C + K * H[(k + 1) % len(H)]
+            ax.plot([p[0], q[0]], [p[1], q[1]], color=PCOL[k] if pieces > 0.5 else PURPLE, lw=lerp(5, 7, pieces), alpha=a * band, zorder=5,
+                    solid_capstyle='round')
+    if arrows > 0:
+        for v, sg in ((hi, 1), (lo, -1)):
+            t1 = C + K * v * e
+            arrow(ax, *C, *t1, a * arrows, color=YELLOW, lw=3.2, head=20, zorder=6.5)
+            ax.plot([t1[0] - 0.55 * n[0], t1[0] + 0.55 * n[0]], [t1[1] - 0.55 * n[1], t1[1] + 0.55 * n[1]], color=YELLOW, lw=2, alpha=a * arrows,
+                    zorder=6)
+
+
+# the graph on the right
+X0, X1, Y0, KY = 9.3, 15.1, 1.75, 1.10
+TH = np.linspace(0, math.pi, 241)
+XS = X0 + (X1 - X0) * TH / math.pi
+SHADOW = reach(PTS, TH) + reach(PTS, TH + math.pi)
+
+
+def wave(k, slide=0.0):
+    """Half of piece k's shadow; `slide` moves it into step with sin."""
+    d = (BETA[k] + math.pi / 2 + math.pi / 2) % math.pi - math.pi / 2
+    return 0.5 * LEN[k] * np.abs(np.cos(TH + slide * d - BETA[k]))
+
+
+def draw_start(ax, t, B):
+    a = B.a(0, 0.6) * (1 - B.q(1, -0.3, 0.7))
+    if a <= 0:
+        return
+    u, L = B.u(0), B.e(0) - B.s(0)
+    # the crossing, then the cluster
+    f = ease((u - 0.50 * L) / 1.0)
+    st = Stage(cx=8.0, cy=4.5, sc=2.0)
+    if f < 1:
+        st.grid(ax, a * (1 - f), half=2, step=0.5, reach=2.4)
+        g = ease((u - 0.6) / 1.6)
+        for (i, j), col, z in (((1, 3), YELLOW, 3), ((0, 2), GOLD, 3.4)):
+            segs = []
+            for s in bundle(CORNER[i], CORNER[j], N, GAP_, 0.60):
+                x, y = partial(s[:, 0], s[:, 1], g)
+                segs.append(np.column_stack([x, y]))
+            strands(ax, st, segs, col, [a * (1 - f)] * N, 3.2, zorder=z)
+        for k in range(4):
+            glowdot(ax, 8 + 2 * CORNER[k, 0], 4.5 + 2 * CORNER[k, 1], (GOLD, YELLOW, GOLD, YELLOW)[k], a * (1 - f), ms=12)
+    if f > 0:
+        P = PTS * K + C
+        dots(ax, P, a * f, 'acbd'[int(t / 0.9) % 4])
+        w = ease((u - 0.60 * L) / 1.4)
+        Hc = closed(H) * K + C
+        X, Y = partial(Hc[:, 0], Hc[:, 1], w)
+        glow(ax, X, Y, PURPLE, a * min(1, 4 * w), lw=5, r=3, zorder=5)
+        # rolled out, and halved
+        ro = ease((u - 0.60 * L) / 1.4)
+        hv = ease((u - 0.80 * L) / 0.8)
+        k = 0.62
+        W = k * 2 * HALF_BAND * ro
+        ax.plot([9.2, 9.2 + W], [4.9, 4.9], color=PURPLE, lw=9, alpha=a * lerp(1, 0.25, hv) * min(1, 4 * ro), solid_capstyle='butt')
+        ax.plot([9.2, 9.2 + W / 2], [4.9, 4.9], color=PURPLE, lw=9, alpha=a * hv, solid_capstyle='butt', zorder=4)
+        txt(ax, 9.2, 5.55, 'the band, rolled out', a * ro * (1 - hv), size=24, color=PURPLE, slide=0)
+        txt(ax, 9.2, 5.55, 'the charge: half of it', a * ease(2 * hv - 1), size=24, color=PURPLE, slide=0)
+
+
+def draw_shadow(ax, t, B):
+    a = B.q(1, 0.0, 0.8) * (1 - B.q(4, -0.3, 0.8))
+    if a <= 0:
+        return
+    u1, L1 = B.u(1), B.e(1) - B.s(1)
+    u2, L2 = B.u(2), B.e(2) - B.s(2)
+    u3, L3 = B.u(3), B.e(3) - B.s(3)
+    letter = 'acbd'[int(t / 0.9) % 4]
+    th1 = math.pi * ease((u1 - 0.40 * L1) / (0.55 * L1))
+    th2 = math.pi * ease((u2 - 0.24 * L2) / (0.68 * L2))
+    pc = B.q(2, 0.2, 1.0)
+    fly = ease((u3 - 0.58 * L3) / 1.4)
+    la = a * (1 - ease((u3 - 0.1) / 0.8))
+    th = th2 if B.on(2) else th1
+    if la > 0:
+        light(ax, th if th < math.pi else 0.0, la, pieces=pc, arrows=ease((u1 - 0.18 * L1) / 0.7) * (1 - pc), band=ease((u1 - 0.66 * L1) / 0.8) if not B.on(2) else 1)
+    if fly < 1 and la < a:
+        for k in range(len(H)):
+            p, q = C + K * H[k], C + K * H[(k + 1) % len(H)]
+            ax.plot([p[0], q[0]], [p[1], q[1]], color=PCOL[k], lw=7, alpha=(a - la) * (1 if fly == 0 else 0.25), zorder=5, solid_capstyle='round')
+    dots(ax, PTS * K + C, a * (1 - 0.0 * fly), letter)
+    # graph: the shadow, direction by direction
+    ga = a * ease((u1 - 0.36 * L1) / 0.8)
+    ax.plot([X0, X1], [Y0, Y0], color=GREY, lw=1.6, alpha=ga)
+    txt(ax, (X0 + X1) / 2, Y0 - 0.45, 'the light turns', ga, size=20, color=GREY, ha='center', slide=0)
+    f1 = 1 - B.q(2, 0.0, 0.8)
+    if f1 > 0 and th1 > 0:
+        m = TH <= th1 + 1e-9
+        ax.fill_between(XS[m], Y0, Y0 + KY * SHADOW[m], color=TEAL, alpha=0.35 * ga * f1, lw=0)
+        glow(ax, XS[m], Y0 + KY * SHADOW[m], TEAL, ga * f1, lw=3.5, r=2)
+        txt(ax, X0, 6.75, "the cluster's shadow", ga * f1, size=24, color=TEAL, slide=0)
+    if not B.on(2):
+        return
+    # one wave for each piece: in rows, then stacked, then slid into step
+    mg = ease((u3 - 0.08 * L3) / 1.2)
+    sl = ease((u3 - 0.28 * L3) / 1.9)
+    rows = Y0 + np.arange(len(H)) * 1.12 + 0.05
+    lb = a * B.q(2, 0.6, 0.8) * (1 - mg)
+    txt(ax, (X0 + X1) / 2, 8.15, "half of each piece's shadow:", lb, size=22, color=WHITE, ha='center', slide=0)
+    txt(ax, (X0 + X1) / 2, 7.68, 'front and back both cover it', lb, size=22, color=GREY, ha='center', slide=0)
+    base = np.zeros_like(TH)
+    m = TH <= (th2 if not B.on(3) else math.pi) + 1e-9
+    for k in range(len(H)):
+        w = KY * wave(k, sl)
+        lo = lerp(np.full_like(TH, rows[k]), Y0 + base, mg)
+        up = lo + w * lerp(1.0, 1.0, mg)
+        if m.sum() > 1:
+            ax.fill_between(XS[m], lo[m], up[m], color=PCOL[k], alpha=lerp(0.45, 0.80, mg) * a, lw=0, zorder=3)
+            ax.plot(XS[m], up[m], color=PCOL[k], lw=2.6, alpha=a, zorder=4)
+        ax.plot([X0, X1], [rows[k]] * 2, color=DIM, lw=1, alpha=0.6 * a * (1 - mg) * pc, zorder=2)
+        base = base + w
+    out = mg * (1 - sl)
+    if out > 0.02:                                                         # the stack is the shadow curve of the beat before
+        ax.plot(XS, Y0 + KY * SHADOW, color=TEAL, lw=4.5, alpha=a * ease(2 * mg - 1) * (1 - ease(2 * sl)), zorder=6)
+        txt(ax, X0, 6.75, 'stacked: the shadow', a * ease(2 * mg - 1) * (1 - ease(3 * sl)), size=24, color=TEAL, slide=0)
+    # the peak of the stack is the band, cut into its pieces and halved
+    if fly > 0:
+        xm, z = (X0 + X1) / 2, Y0
+        for k in range(len(H)):
+            h = KY * 0.5 * LEN[k]
+            p0, p1 = C + K * H[k], C + K * H[(k + 1) % len(H)]
+            fk = ease(fly * 1.5 - 0.5 * k / max(1, len(H) - 1))
+            q0, q1 = lerp(p0, np.array([xm, z]), fk), lerp(p1, np.array([xm, z + h]), fk)
+            ax.plot([q0[0], q1[0]], [q0[1], q1[1]], color=BG, lw=17, alpha=a * fk, zorder=7.9, solid_capstyle='butt')
+            ax.plot([q0[0], q1[0]], [q0[1], q1[1]], color=PCOL[k], lw=lerp(7, 12, fk), alpha=a, zorder=8, solid_capstyle='butt')
+            z += h
+    n = ease((u3 - 0.74 * L3) / 0.8)
+    txt(ax, 11.75, 7.55, 'half the band', a * n, size=24, color=PURPLE, ha='right', slide=0)
+    txt(ax, 11.95, 7.55, f'{HALF_BAND:.4f}', a * n, size=26, color=WHITE, slide=0)
+    txt(ax, 11.75, 8.15, 'average reach, scaled', a * n, size=24, color=TEAL, ha='right', slide=0)
+    txt(ax, 11.95, 8.15, f'{HALF_REACH:.4f}', a * n, size=26, color=WHITE, slide=0)
+
+
+def draw_map(ax, t, B):
+    """Beat 4: every price of the first kind is one of the second; the way back is open."""
+    a = B.q(4, 0.0, 0.8) * (1 - B.q(5, -0.2, 0.7))
+    if a <= 0:
+        return
+    u, L = B.u(4), B.e(4) - B.s(4)
+    # the rules, as motions, on both sides at once
+    sc = keyed(u, [(0.60 * L, 0.92), (0.69 * L, 1.22), (0.70 * L, 1.22)])
+    go = ease((u - 0.75 * L) / 1.0)
+    k = 3                                                                  # the point let go
+    P = PTS.copy()
+    P[k] = lerp(PTS[k], np.delete(PTS, k, 0).mean(axis=0), go)
+    Hn = hull(P)
+    cost = float(np.hypot(*(np.roll(Hn, -1, 0) - Hn).T).sum() / 2) * sc
+    for cx, col, lab in ((3.7, TEAL, "OpenAI's price"), (12.3, PURPLE, "Alpöge's price")):
+        c = np.array([cx, 5.0])
+        for q in np.arange(-3, 3.01, 1.0):                                 # the plane under it, stretching along
+            z = q * sc
+            if abs(z) <= 3.05:
+                ax.plot([cx + z] * 2, [c[1] - 2.55, c[1] + 2.9], color='#243048', lw=1, alpha=a, zorder=0.5)
+                if -2.55 <= z <= 2.9:
+                    ax.plot([cx - 3.05, cx + 3.05], [c[1] + z] * 2, color='#243048', lw=1, alpha=a, zorder=0.5)
+        Hc = closed(Hn) * sc + c
+        if go > 0:
+            ax.plot(*(closed(H) * sc + c).T, color=col, lw=1.6, ls=(0, (3, 3)), alpha=0.5 * a * go, zorder=3)
+        glow(ax, *Hc.T, col, a, lw=5, r=3, zorder=4)
+        ax.fill(*Hc.T, color=col, alpha=0.10 * a)
+        dots(ax, np.delete(PTS, k, 0) * sc + c, a, 'acbd'[int(t / 0.9) % 4])
+        dots(ax, PTS[k:k + 1] * sc + c, a * (1 - go), 'acbd'[int(t / 0.9) % 4])
+        ax.add_patch(mp.Rectangle((cx - 2.4, 1.72), 0.82 * cost, 0.36, fc=col, ec='none', alpha=0.95 * a, zorder=5))
+        txt(ax, cx, 1.2, lab, a, size=26, color=col, ha='center', slide=0)
+    f = ease((u - 0.46 * L) / 1.1)
+    s = np.linspace(0, 1, 60)
+    x, y = partial(6.85 + 2.3 * s, 5.55 + 0.75 * np.sin(math.pi * s), f)
+    glow(ax, x, y, GREEN, a * min(1, 4 * f), lw=5, r=2)
+    if f > 0.97:
+        arrow(ax, x[-6], y[-6], x[-1] + 0.1, y[-1] - 0.07, a, color=GREEN, lw=5, head=30, zorder=6)
+    txt(ax, 8, 6.8, 'proved', a * f, size=26, color=GREEN, ha='center', slide=0)
+    g = ease((u - 0.88 * L) / 0.9)
+    x, y = partial(9.15 - 2.3 * s, 4.4 - 0.75 * np.sin(math.pi * s), g)
+    ax.plot(x, y, color=RED, lw=4, ls=(0, (2, 2)), alpha=a * min(1, 4 * g))
+    txt(ax, 8, 3.15, 'open', a * g, size=26, color=RED, ha='center', slide=0)
+
+
+GAUGE = [('2', 0.62), ('3', 0.30), ('5', 0.0), ('7', 0.44), ('11', 0.16)]
+
+
+def lattice(ax, st, a, M, n=5, color=GOLD, ms=6.0, cell=True):
+    """Points of the lattice with basis the rows of M, fading outward, and one cell."""
+    if a <= 0:
+        return
+    g = np.arange(-n, n + 1)
+    I = np.array([(i, j) for i in g for j in g], float) @ M
+    d = np.hypot(*I.T)
+    X, Y = st(I[:, 0], I[:, 1])
+    al = np.clip(1.25 - d / (n * 0.95), 0, 1) * min(1, a)
+    col = np.tile(np.append(rgb(color), 1.0), (len(I), 1))
+    col[:, 3] = al
+    ax.scatter(X, Y, s=ms ** 2, c=col, edgecolors='none', zorder=4)
+    if cell:
+        q = np.array([[0, 0], M[0], M[0] + M[1], M[1]])
+        x, y = st(q[:, 0], q[:, 1])
+        ax.fill(x, y, color=color, alpha=0.28 * a, zorder=3)
+        ax.plot(np.append(x, x[0]), np.append(y, y[0]), color=color, lw=2.5, alpha=a, zorder=4)
+
+
+def draw_lattice(ax, t, B):
+    """Beats 5 and 6: a lattice, a gauge at each prime, and the beam (schematic); then the lattices alone."""
+    a = B.q(5, 0.0, 0.8)
+    if a <= 0:
+        return
+    u, L = B.u(5), B.e(5) - B.s(5)
+    v, L6 = B.u(6), B.e(6) - B.s(6)
+    go = ease((v - 0.42 * L6) / 1.2)
+    st = Stage(tilt=0.85, yaw=0.5 + 0.10 * math.sin(0.2 * t), cx=lerp(3.9, 8.0, go), cy=lerp(5.2, 4.5, go), sc=lerp(0.92, 1.05, go), persp=0.04)
+    M0 = np.array([[1.0, 0.0], [0.35, 0.95]])
+    lattice(ax, st, a, M0)
+    b = a * (1 - ease((v - 0.36 * L6) / 0.8))
+    if b > 0:
+        x0, y0, top = 8.6, 4.6, 2.55
+        ax.plot([x0 - 0.3, x0 + 5 * 1.25 + 0.1], [y0 + top] * 2, color=GOLD, lw=3, alpha=b * ease((u - 0.24 * L) / 0.7), zorder=5)
+        txt(ax, x0 + 5 * 1.25 + 0.2, y0 + top + 0.42, 'at infinity', b * ease((u - 0.24 * L) / 0.7), size=22, color=GOLD, ha='right', slide=0)
+        fall = ease((u - 0.60 * L) / 1.3)
+        base = 0.0
+        stack = []
+        for k, (p, gap) in enumerate(GAUGE):
+            f = ease((u - (0.16 + 0.05 * k) * L) / 0.7)
+            x = x0 + 1.25 * k
+            h = top * (1 - gap)
+            ax.add_patch(mp.Rectangle((x, y0), 0.8, h * f, fc=TEAL, ec='none', alpha=0.8 * b, zorder=4))
+            txt(ax, x + 0.4, y0 - 0.35, p, b * f, size=22, color=WHITE, ha='center', slide=0)
+            gh = top * gap
+            if gh > 0:
+                # the part given up: hatched above the bar, then carried to the beam
+                ax.add_patch(mp.Rectangle((x, y0 + h), 0.8, gh, fc='none', ec=BLUE, lw=1.8, ls=(0, (3, 2)), alpha=b * ease((u - 0.44 * L) / 0.7), zorder=4))
+                src, dst = np.array([x, y0 + h]), np.array([5.35, 2.05 + 0.40 * base])
+                fk = ease(fall * 1.5 - 0.5 * k / (len(GAUGE) - 1))
+                q = lerp(src, dst, fk)
+                w, hh = lerp(0.8, 1.15, fk), lerp(gh, 0.40 * gh, fk)
+                if fk < 1:
+                    ax.add_patch(mp.Rectangle(q, w, hh, fc=BLUE, ec=BG, lw=2, alpha=0.9 * b * ease((u - 0.44 * L) / 0.7), zorder=7))
+                stack.append((0.40 * gh * (fk >= 1), '', BLUE, 1.0 * (fk >= 1)))
+                base += gh
+        s = ease((u - 0.52 * L) / 0.8)
+        got = sum(q[0] for q in stack)
+        size = 1.75
+        beam(ax, 8.6, 1.75, 6.0, stack, [(size, '', GOLD, 1.0)], math.atan(0.11 * (got - size)), b * s)
+        txt(ax, 3.2, 1.35, 'given up at the primes', b * s, size=22, color=BLUE, ha='center', slide=0)
+        txt(ax, 13.3, 1.35, 'ordinary size', b * s, size=22, color=GOLD, ha='center', slide=0)
+        txt(ax, 15.3, 0.85, 'schematic', b, size=18, color=DIM, ha='right', slide=0)
+    # a chain of lattices, for the next section
+    if go > 0:
+        for k, x in ((-2, 1.3), (-1, 4.4), (1, 11.6), (2, 14.7)):
+            f = ease((v - (0.50 + 0.10 * abs(k)) * L6) / 1.0)
+            c, s_ = math.cos(0.42 * k), math.sin(0.42 * k)
+            sq = np.diag([1.24 ** k, 1.24 ** -k])                            # same area, another shape
+            Mk = M0 @ np.array([[c, s_], [-s_, c]]) @ sq
+            stk = Stage(tilt=0.85, yaw=0.5 + 0.10 * math.sin(0.2 * t), cx=x, cy=4.5, sc=0.62 if abs(k) == 1 else 0.44, persp=0.04)
+            lattice(ax, stk, f, Mk, n=4, color=GOLD if k < 0 else BLUE, ms=4.5)
+
+
+def draw(fig, t, B):
+    ax = world(fig)
+    draw_start(ax, t, B)
+    draw_shadow(ax, t, B)
+    draw_map(ax, t, B)
+    draw_lattice(ax, t, B)
+    heading(ax, TITLE, B.a(0, 0.8) * (1 - B.q(1, 0.0, 0.8)))
