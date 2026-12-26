@@ -13558,6 +13558,7 @@ import Vendor.Whole.Dec25.HoleComplexTime.DoublingHole
 import Vendor.Whole.Dec25.HoleComplexTime.GaussMean
 import Vendor.Whole.Dec25.HoleComplexTime.PenroseMean
 import Vendor.Whole.Dec25.PenroseCollapse.Collapse
+import Vendor.Whole.Dec25.PenroseFigures.ImpossibleStaircase
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
