@@ -1334,3 +1334,36 @@ point that missed the curvature bounce. The Taub bounce sends the velocity `w �
 before the bounce, and every neighbour has `v`. So a generic singularity theorem must be pointwise and allow a set of exceptional points where
 the velocity leaves `(0, 1)` and convergence is not uniform; the decoupling time near the spike grows like `log(1/|θ|)/(1 − v)`, the
 classical counterpart of the `log n` of `no_uniform_time` (a parallel, not a join).
+
+## 32. Laugesen's operators for the zeros of ζ, and Hilbert–Pólya as the question of simple zeros, 2026-12-25 night to 12-26
+
+Tom: "look at the newest paper donwloaded", "we have a substainial lean", "see if it comes out and then chase hilbert polya", "Build the
+bridge", "keep chasing hilbert polya", "Prove the eigen-equation". The paper is R. S. Laugesen, *Riemann zeta zeros as 1-d Dirac
+eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 114 theorems, standard axioms, no
+second reader.
+
+**What it comes to.** Hilbert–Pólya asks for an inner product in which an operator with the zeros as spectrum is self-adjoint. For
+Laugesen's operators the tree now answers it on every finite piece of the spectrum, and the answer is arithmetic. His kernel is the tree's
+(`F(x) = 4Φ(2x)`, Pólya's `Φ`), his Fourier formula (1) is `HZero.H_zero_eq_half_integral` with `H_zero_vendored`, and his scalar
+operator is momentum conjugated by the kernel, so its eigenvalues are the zeros of `Ξ` and, on the tree's RH, real. What decides a Jordan
+block, and so whether any non-degenerate form can make the operator symmetric, is one number: `∫ w_{λ,1} = Ξ′(λ)/2`, which is also the
+Krein norm `−Ξ′(λ)` of his Dirac eigenfunction and equals `ρ(ρ − 1)/2 · Γℝ(ρ) · ζ′(ρ) · i`. His own Krein form is diagonal on the
+eigenfunctions, its signs alternate along the zeros from `+` at the first, and flipped by that parity it is a positive metric for which
+his Dirac operator is symmetric. So the Hilbert–Pólya metric for Laugesen's operator is his form times the parity of the zero count, its
+weights are `|Ξ′(γ)|`, it exists exactly as far as the zeros are simple, and the Gamma factor in the weights (decay `e^{−π|γ|/4}`) is why
+its completion is not `L²`, his non-normality.
+
+- *The scalar operator* (`ScalarSpectrum`): `exists_eigenfunction_iff`, `eigenvalue_real`, `ell_chain`, `exists_chain_iff`; `OnRH`:
+  `spectrum_real`.
+- *Hilbert–Pólya forces simplicity* (`HilbertPolya`): `real_and_simple`, `hilbertPolya`.
+- *Multiplicity one is `ζ′ ≠ 0`* (`SimpleZeros`): `deriv_xiLine_zOf`, `zeroMult_eq_one_iff`, `simple_iff_no_chain`, and with
+  `Zeta23.thmA0`, `third_chainFree`: at least `(1/3 − 2ε) N(T, 2T)` chain-free eigenvalues.
+- *The Krein norm* (`DiracKrein`): `krein_eq`, by `integral_WD` (one integration by parts, decay from `Phi_bound`, continuity from Hardy's
+  `PhiC`); `OnRH`: `krein_at_zero`, `krein_eq_zero_iff`.
+- *The Gram matrix and its signs* (`KreinGram`): `kreinPair_eq_zero` (the pairing is `(Ξ(c) − conj Ξ(c))/(λ − μ)`, `conj_xiLine`),
+  `kreinForm_span`, `krein_first_pos`, `krein_signs_alternate`, `hpForm_span_pos`.
+- *The eigen-equation and symmetry* (`DiracEigen`): `hasDerivAt_Phi'` (from `RH.Hardy.differentiableAt_PhiC_vendored`), `dirac_first`,
+  `dirac_second`, `dirac_span`, `kreinForm_dirac_symm`, `hpForm_dirac_symm`.
+
+**Not written.** The completion of the span over all zeros, and that `v ∈ L²` (Laugesen §2–3). The global parity `(−1)^{n+1}` at the
+`n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.

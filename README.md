@@ -947,8 +947,11 @@ same object:
   is positive at the first zero and changes sign at each next simple zero (`krein_first_pos`, `krein_signs_alternate`),
   so the sign that makes it positive is the parity of the zero count, Bender's `C` for this operator, and `[C Y, Z]_J`
   is a positive metric `∑ |a_γ|² |Ξ′(γ)|` on every finite span of simple zeros (`hpForm_span_pos`): the Hilbert–Pólya
-  metric for Laugesen's operator is his own form times the parity of `N`. That `D Y_γ = γ Y_γ` is his theorem and is
-  not built here.
+  metric for Laugesen's operator is his own form times the parity of `N`. His eigenfunction solves his equation,
+  `−i(u′ + qu) = λu` and `u + i(v′ − qv) = λv` with `q = −F′/(2F)`, `F′` from Hardy's continuation of Pólya's kernel
+  (`dirac_first`, `dirac_second`), and `D` is symmetric for that metric on every finite span (`dirac_span`,
+  `hpForm_dirac_symm`): on any finite piece of the spectrum where the zeros are simple, Laugesen's operator is a
+  Hilbert–Pólya operator. Not in Lean is the passage to all zeros at once, whose completion is not `L²`.
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,
