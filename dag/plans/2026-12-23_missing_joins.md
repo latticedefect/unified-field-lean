@@ -1740,12 +1740,26 @@ every `Q ≥ 1`, unit `a` and `x ≥ 16`, `|ψ(x; Q, a) − x/φ(Q)| ≤ C (1 + 
   powers weigh at most `2 log(Q + 1) log y`, since `2^{ω(Q)} ≤ Q` (`sumW_bad_le`); there are at most `φ(Q)` nontrivial
   characters (`card_erase_one_le`), and they cancel the `1/φ(Q)` of orthogonality (`ap_combine`).
 
+**The least prime in a progression** (same day; Tom: "yes derive the least prime in a progression"; `LeastPrime.lean`).
+Searched first: no least-prime bound in the tree; grh-compact's `exists_prime_modEq_one_log_mem` is the unconditional window
+lemma (a prime `≡ 1 mod M^k` with `log p` in a window of width `W`); Mathlib has `Chebyshev.psi_sub_theta_le`
+(`ψ − θ ≤ 2 √x log x`) and `psi_sub_theta_eq_sum_not_prime`. **`least_prime_AP`**: one `K` such that every progression
+`a mod Q`, `a` a unit, holds a prime `p ≤ K Q² (1 + log(Q + 1))⁸`.
+- `sumW_not_prime_le`, `psiAP_le_of_no_prime`: with no prime `p ≤ x` in the class, `ψ(x; Q, a)` is the class's prime squares,
+  cubes, …, at most `2 √x log x`.
+- `exists_prime_AP_of_sqrt`: against `psiAP_bound_uniform` that is impossible once
+  `√x > (C (1 + log(Q + 1))² + 2) φ(Q) log² x` (`threshold_contra`).
+- At `x = (e^u Q (1 + log(Q + 1))⁴)²`: `log x ≤ (2u + 10)(1 + log(Q + 1))` (`log_Y_le`), and `e^u ≥ u³/6` beats
+  `(C + 2)(2u + 10)²` for `u = 54(C + 2) + 20` (`exp_beats`, `final_ineq`); `K = e^{2u}`.
+
 What it teaches: the monotone squeeze needs a nonnegative sum, and a single `ψ(x, χ)` is not one. The progression is the
 smallest nonnegative combination of the characters, so the squeeze goes through only after orthogonality. Dedekind zeta
 functions could not reach this: they detect a prime's Frobenius only up to `a ↦ a^k`, so `a mod Q` is isolated only when
 `a² ≡ 1`. The Galois-free von Koch of §36 and this are one argument, run on two families of `L`-functions. With the constant
 uniform the modulus is a variable, not a parameter: the `log Q` is the conductor's share in Jensen's disc. For `ζ_K` the
-same place would carry `log |d_K|`, which §36 leaves inside its constant.
+same place would carry `log |d_K|`, which §36 leaves inside its constant. The least prime is the first use of the modulus
+as a variable: with a constant that depended on `Q`, the threshold `√x ≈ C φ(Q) log² x` would say nothing about how the
+first prime moves as `Q` grows.
 
 ## 38. `a ↔ 1/a` is a half-turn of Penrose's sky, 2026-12-26
 

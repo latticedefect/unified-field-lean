@@ -406,6 +406,15 @@ same object:
   A single `ψ(x, χ)` does not increase, so the squeeze works only on the whole progression. Dedekind zeta functions alone
   could not have done this: they see a prime's Frobenius only up to `a ↦ a^k`, so they isolate `a mod Q` only when
   `a² ≡ 1`.
+- **The least prime in an arithmetic progression, from the tree's GRH.** There is one `K` such that every progression
+  `a mod Q`, `a` a unit, holds a prime `p ≤ K Q² (1 + log(Q + 1))⁸` (`RH.PrimesInAP.least_prime_AP`,
+  `Vendor/Whole/Dec26/PrimesInAP/LeastPrime.lean`). If no prime `p ≤ x` is `≡ a`, the progression's `ψ` sees only the
+  squares, cubes, … of primes, which weigh at most `2 √x log x` (Mathlib's `Chebyshev.psi_sub_theta_le`), while the uniform
+  bound puts it within `C (1 + log(Q + 1))² √x log² x` of `x/φ(Q)`. The two meet only while
+  `√x ≤ (C (1 + log(Q + 1))² + 2) φ(Q) log² x`, so past that threshold a prime is forced (`exists_prime_AP_of_sqrt`), and
+  the threshold is below `K Q² (1 + log(Q + 1))⁸`. Mathlib's Dirichlet theorem gives a prime in each progression with no
+  bound; unconditionally the best known is Linnik's `p ≪ Q⁵`. The classical GRH bound is `(φ(Q) log Q)²`; the six extra
+  logarithms come from the `log² x` of the Riesz route and the `(1 + log(Q + 1))²` of the uniform constant.
 - **The `L`-series of an elliptic curve, from its primes.** Mathlib's `L`-series of an elliptic curve over ℚ is the
   product of its local factors (`hasProd_localFactor_lSeries`); every curve is presented by the densities of its primes
   (`exists_presentation`); and the logarithmic derivative of the Euler product is minus the sum over the primes of
