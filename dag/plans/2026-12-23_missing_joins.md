@@ -1969,6 +1969,20 @@ Bourgain and Lindenstrauss, `T_p` where `λ_p` is large and `T_{p²}` otherwise 
 local Weyl size of `‖v_a‖`, and the count of Hecke returns near a point (integer matrices of determinant `p^a q^b` near its stabiliser), which together
 give the ball bound; the lift, the entropy and the classification.
 
+**And the kernel tuned to a wave (Tom: "Localised kernel", "Build a kernel tuned to the wave's spectral parameter, with its local Weyl size; skip
+counting"),** `QUE/LocalKernel.lean`, 20 theorems, standard axioms. Joined by name: the tree's `GT`, `kinv`, `GT.kinv_zero`, `GT.kinv_prf`,
+`GT.hsel_kinv`, `hh`, `inversion`, `inversion_deriv`, `parseval_sin`, `KA`, `GT.decay`, `GT.hh_integrable`, `pretrace_point`, `eq_one_of_mem_tile`,
+`sq_dist_le_uu`, and the paragraph above's `kvec`, `hasSum_kvec`, `amplified_BL`. The tree's `kinv_zero` writes the kernel at the origin as an integral
+over lengths; `parseval_sin` against `1/sinh(t/2)` with `KA` turns it into `(1/4π) ∫ hh g r · r tanh(πr) dr` (`kinv_zero_spec`), the Plancherel
+density `r tanh(πr)` of the hyperbolic plane read off the trace formula's area term. The convolution square `g ∗ g` is again a test function
+(`gt_csq`, Mathlib's `contDiff_convolution_right`) with transform `(hh g)²` (`hh_csq`, Fubini), so at a point `a` whose `ε`-ball lies in the table,
+where only the identity of the reflection group meets the support, `pretrace_point` for `g ∗ g` gives `‖v_a‖² = k₂(0)` (`norm_kvec_sq`). With
+`g_T = cos(T·) φ`, `φ ≥ 0` a bump of radius `δ ≤ 1`, the transform is `φ̂` moved to `±T` (`hh_tuned`), at least `(∫ φ)/8` on `|r − T| ≤ 1` past a
+`T₀` fixed by `φ` (`tuned_lower`), and `k₂(0) ≤ A + B|T|` (`weyl_size`). So `|ψ_j(a)|² ≤ C |Im s_j|` for every wave above `T₀` and every point at
+distance `ε` from the walls (`local_weyl_table`, with the explicit bump `exists_profile`): the local Weyl bound, `‖ψ_j‖_∞ ≪ λ_j^{1/4}` there. With the
+amplifier, `((∫ φ)/8)² (Σ_{p∈P} p/4)² |ψ_j(z)|² ≤ ‖A‖²` on the band (`amplified_tuned`). Not joined (Tom: "skip counting"): the count of Hecke
+returns near a point, which with these gives the ball bound.
+
 ## 43. Where the uniformiser goes: the functional equation of each eigenform of Eichler's link, with its sign, 2026-12-26
 
 Tom: "yeah chase it to where it goes but I think you're lost". Lean: `Vendor/Whole/Dec26/EichlerW2/RootNumber.lean`

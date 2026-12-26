@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec26.QUE.HeckeTree
 import Vendor.Whole.Dec26.QUE.HeckeSpheres
 import Vendor.Whole.Dec26.QUE.TwistedPretrace
+import Vendor.Whole.Dec26.QUE.LocalKernel
 #print axioms RH.QUE.sphere_energy
 #print axioms RH.QUE.sphere_spread
 #print axioms RH.QUE.length_of_mem_words
@@ -39,3 +40,23 @@ import Vendor.Whole.Dec26.QUE.TwistedPretrace
 #print axioms RH.QUE.lucas_dichotomy
 #print axioms RH.QUE.blAmp_lower
 #print axioms RH.QUE.amplified_BL
+#print axioms RH.QUE.kinv_zero_spec
+#print axioms RH.QUE.csq_eq_convolution
+#print axioms RH.QUE.gt_csq
+#print axioms RH.QUE.hh_csq
+#print axioms RH.QUE.gt_tuned
+#print axioms RH.QUE.integrable_mul_cos
+#print axioms RH.QUE.hh_tuned
+#print axioms RH.QUE.hh_ge
+#print axioms RH.QUE.tuned_lower
+#print axioms RH.QUE.mul_tanh_le
+#print axioms RH.QUE.weyl_size
+#print axioms RH.QUE.hasSum_norm_kvec
+#print axioms RH.QUE.norm_kvec_smul
+#print axioms RH.QUE.norm_kvec_sq
+#print axioms RH.QUE.hh_tuned_abs
+#print axioms RH.QUE.hsel_tuned_lower
+#print axioms RH.QUE.local_weyl
+#print axioms RH.QUE.exists_profile
+#print axioms RH.QUE.local_weyl_table
+#print axioms RH.QUE.amplified_tuned

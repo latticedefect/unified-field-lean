@@ -13701,6 +13701,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.PeriodGroup
 import Vendor.Whole.Dec26.QUE.HeckeTree
 import Vendor.Whole.Dec26.QUE.HeckeSpheres
 import Vendor.Whole.Dec26.QUE.TwistedPretrace
+import Vendor.Whole.Dec26.QUE.LocalKernel
 import Vendor.Whole.Dec26.LightCoupling.DressedLight
 import Vendor.Whole.Dec26.NFExplicit.NFExplicitDefs
 import Vendor.Whole.Dec26.NFExplicit.ZeroDensity

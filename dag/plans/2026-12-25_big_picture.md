@@ -3819,3 +3819,36 @@ amplifier makes it quantitative.
 **Left for the ball bound**: a profile spectrally localised at the wave's parameter, with the local Weyl size of `‖v_a‖` for it, and the count of
 Hecke returns near a point (integer matrices of determinant `pᵃ qᵇ` near its stabiliser). Left out by Tom's instruction: the lift and the
 classification.
+
+### 10.72 The 26th, IX: the kernel tuned to a wave, and its local Weyl size
+
+Tom: "Localised kernel", "Build a kernel tuned to the wave's spectral parameter, with its local Weyl size; skip counting". `QUE/LocalKernel.lean`,
+20 theorems, standard axioms, built under memguard.
+
+**The local Weyl law is one number on both sides of the trace formula.** The tree's `kinv` turns an even test function `g` of support `δ` into a
+point-pair kernel, and its `kinv_zero` gives the kernel at the origin as an integral over lengths, `k(0) = −(1/2π) ∫₀^∞ g′(t)/sinh(t/2) dt`. Fourier
+inversion of `g′` and the tree's `KA`, `∫₀^∞ sin(rt)/sinh(t/2) dt = π tanh(πr)`, turn the same number into `(1/4π) ∫ hh g(r) · r tanh(πr) dr`
+(`kinv_zero_spec`): the density `r tanh(πr)` of the hyperbolic plane's spectrum, read off the area term the tree already proved. Convolving `g` with
+itself squares its transform (`hh_csq`) and keeps it a test function, of support `2δ` (`gt_csq`). At a point `a` whose ball of radius `ε` lies in the
+table, with `4 sinh²δ ≤ ε²`, only the identity of the reflection group sees the kernel, so `pretrace_point` for `g ∗ g` reads
+`‖v_a‖² = Σ_j |h(s_j)|² |ψ_j(a)|² = k₂(0)` (`norm_kvec_sq`), `k₂` the kernel of `g ∗ g`.
+
+**The tuned kernel.** For `g_T(u) = cos(Tu) φ(u)`, `φ ≥ 0` a bump of radius `δ ≤ 1`, the transform is `φ̂` moved to `±T` (`hh_tuned`). On `|ξ| ≤ 1` the
+cosine in `φ̂` stays above `½`, so `φ̂ ≥ (∫ φ)/2` there (`hh_ge`), and the decay of `φ̂` makes the image at `−T` small: `hh g_T ≥ (∫ φ)/8` on the band
+`|r − T| ≤ 1` once `T ≥ T₀`, a `T₀` fixed by `φ` (`tuned_lower`, `hsel_tuned_lower`). Its local Weyl size is `k₂(0) ≤ A + B|T|`, with
+`A = (1/4π) ∫ φ̂² |ξ|` and `B = (1/4π) ∫ φ̂²` (`weyl_size`, moving the two bumps back to the origin).
+
+**The local Weyl bound.** Together, `((∫ φ)/8)² |ψ_j(a)|² ≤ k₂(0) ≪ T` for the wave at `T = |Im s_j|`. So for every `ε > 0` there are `C`, `T₀` with
+`|ψ_j(a)|² ≤ C |Im s_j|` for every wave above `T₀` and every point at distance `ε` from the walls (`local_weyl_table`, with the explicit bump of
+`exists_profile`): `‖ψ_j‖_∞ ≪ λ_j^{1/4}` away from the walls. With the amplifier, `((∫ φ)/8)² (Σ_{p∈P} p/4)² |ψ_j(z)|² ≤ ‖A‖²` on the band
+(`amplified_tuned`), and a Hecke point `y` of `z` contributes `‖v_y‖² = k₂(0) ≪ T` to the diagonal of `‖A‖²` wherever its orbit meets the part of the
+table away from the walls (`norm_kvec_sq`, `norm_kvec_smul`).
+
+**Checked in the live cell.** For the bump `exp(−1/(1 − (u/δ)²))` the spectral and the geometric side of `kinv_zero_spec` agree to `10⁻¹⁰` for
+`δ ∈ [0.2, 1]`, `T ∈ [2, 60]`. `k₂(0)/T` tends to `¼ ∫ φ²` (at `δ = 0.5`: `0.016652` at `T = 20`, limit `0.016636`), and `A = 0.0897` for every `δ`,
+since `∫ φ̂² |ξ|` does not change when `φ` is rescaled.
+
+**What it teaches.** The benchmark the amplifier must beat is now a theorem: a wave cannot put more than a multiple of `T` of its mass at a point away
+from the walls, and that `T` is the area term of the trace formula weighted by `r tanh(πr)`. In the amplified inequality the spectral side gains
+`(Σ_{p∈P} p)²`, the diagonal of the geometric side costs `k₂(0) ≪ T` per Hecke point, and what is left is the off-diagonal, the Hecke returns (left out
+by Tom's instruction: "skip counting").

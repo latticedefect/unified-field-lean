@@ -1906,7 +1906,10 @@ large `η`.
   Hecke spheres around any point hold a fixed share of `|ψ(z)|²`, for every `|λ_p| < p + 1` (`RH.QUE.wave_pair_spread`, `wave_ball_spread`, from
   the conserved energy of the sphere sums, `sphere_energy`); and the engine of the entropy bound: the pretrace formula twisted by Hecke operators and the amplified
   inequality `|h(s_j)|² (Σ_{p∈P} p/4)² |ψ_j(z)|² ≤ ‖A‖²` with the Bourgain–Lindenstrauss amplifier (`twisted_pretrace`, `amplified_BL`), its right
-  side a sum over Hecke returns. The microlocal lift, the entropy and the classification are not in Lean.
+  side a sum over Hecke returns. The kernel tuned to a wave has the local Weyl size: the tree's kernel at the origin is
+  `(1/4π) ∫ h(r) r tanh(πr) dr`, and every wave has `|ψ_j(a)|² ≤ C |Im s_j|` at the points at distance `ε` from the walls
+  (`RH.QUE.kinv_zero_spec`, `local_weyl_table`), the bound the amplifier has to beat; the count of Hecke returns is left. The microlocal lift,
+  the entropy and the classification are not in Lean.
 - **The Sato–Tate law** for one wave over all primes: the moments `k ≥ 3` (`SatoTateMoments`).
 - **At level 2**, for the walk on SU(2): Deligne's bound in weight 3 and above (`FormsRamanujan`), and two statements
   for the full correspondence (`MultOne`, `EichlerBasisAt2`).
