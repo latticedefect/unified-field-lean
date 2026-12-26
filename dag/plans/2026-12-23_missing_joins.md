@@ -1744,3 +1744,95 @@ functions could not reach this: they detect a prime's Frobenius only up to `a �
 `a² ≡ 1`. The Galois-free von Koch of §36 and this are one argument, run on two families of `L`-functions. With the constant
 uniform the modulus is a variable, not a parameter: the `log Q` is the conductor's share in Jensen's disc. For `ζ_K` the
 same place would carry `log |d_K|`, which §36 leaves inside its constant.
+
+## 38. `a ↔ 1/a` is a half-turn of Penrose's sky, 2026-12-26
+
+Tom: "what happens when we use the phi <>1/phi the involution on a mandlebrought set its like the penrose sky inversion",
+"and penrose a 1/a its everwhere can you chase", "the jitterbug involuion something is here its the frobiuse frike involution
+something is here". Lean: `Vendor/Whole/Dec26/HalfTurns/HalfTurns.lean` (`RH.HalfTurns`, 27 theorems, standard axioms, built
+under memguard). Joined, each by name: `RH.PenroseSky` (`sky`, `move`, `boost_event`, `boost_sky`), `RH.AeonCurve`
+(`epochPoint_crossover`, `epochPoint_sheet`, `mk_add_mk`), `RH.PhaseIndependence.touch_prime`, `RH.DoorDeBruijn.Li`
+(`wOf`, `normSq_wOf`), `RH.riemann_hypothesis`, `RH.GluedGenus.golden_swap`, `RH.Jitterbug` (`P`, `mem_P`, `seed_factor`,
+`isDesign_five_iff`).
+
+- *Three swaps, three axes.* The crossover `a ↦ −1/a`, the sheet swap `a ↦ −a` and the duality `a ↦ 1/a` are the sky maps of
+  `S = (0 −1; 1 0)`, `diag(i, −i)` and `(0 i; i 0)`. On events they keep the time and turn space by `π` about `y`, `z` and `x`
+  (`move_crossM`, `move_sheetM`, `move_dualM`), and they are the quaternion units (`quaternion_relations`). The sheet swap is
+  `boost (iπ)`, the sky of a spinning hole after half of its complex period (`sheet_is_half_period`).
+- *The universe's curve.* `bang + scri` is the third point of order two `(−(2 + K), 0)`, and the duality
+  `(a, a') ↦ (1/a, −a'/a²)` is the translation by it (`epochPoint_dual`). The four swaps are the 2-torsion of the curve, and on
+  the scale factor they are the three half-turns (`aeon_swaps_are_half_turns`).
+- *Fricke and Frobenius.* Fricke at `N` is the crossover seen from the frame boosted by `½ log N` (`fricke_is_boosted_crossover`;
+  at a prime, the touch, `fricke_prime_touch`); its matrix squares to `−N` (`frickeM_sq`), as `π · π = p · u` in
+  `RH.OggShtuka.classSetShift_classSetShift`, where the FLT tree's uniformiser is the Atkin–Lehner shift that Čerednik–Drinfeld
+  carries to Frobenius on the supersingular places. Frobenius at `q` is the duality boosted by `½ log q`
+  (`frob_is_boosted_dual`), and complex conjugation exactly on `|λ| = 1` (`dual_eq_conj_iff`).
+- *The functional equation.* In the Li variable `λ = 1 − 1/s`, `s ↦ 1 − s` is the duality (`wOf_one_sub`). `λ` is the
+  multiplier of the fixed point `λ/2` of `z ↦ z² + c`, `c = (1 − s⁻²)/4` (`mandel_fixed`, `mandel_wOf`); `Re s = ½` is the edge of
+  the Mandelbrot set's main cardioid, and every nontrivial zero of `ζ` sits on it (`zeros_on_cardioid_edge`, by
+  `RH.riemann_hypothesis`).
+- *The golden numbers and the jitterbug.* The crossover is the Galois swap `φ ↦ ψ = −1/φ` (`crossover_golden`), the only one of
+  the three keeping `t² − t − 1`; the orbit of `φ` under the four is the four roots of the jitterbug seed `t⁴ − 3t² + 1`
+  (`golden_orbit`). `t · P(1/t)` is `P(t)` turned by `π` about `(0, 1, −1)` (`jitterbug_half_turn`): the mirror that swaps the
+  two golden icosahedra, both 5-designs, is a rotation (`golden_icosahedra_half_turn`).
+
+What it teaches: the reciprocals in the tree are not one involution but three, the half-turns of the sky about three
+perpendicular axes, and they compose as the points of order two of the universe's curve. Which one a reciprocal is shows in its
+fixed points: the duality fixes `±1` (the cold hole `a²/R = R`, the self-dual size of an aeon, `s = ½`), the crossover fixes `±i`
+and so moves every real point (Penrose's crossover has no fixed epoch), the sheet swap fixes only `0` and `∞` (`fixed_points`).
+A reciprocal with a level, Fricke at `N` or Frobenius at `q`, is one of the three seen from the frame boosted by the touch
+`½ log N`, the same number as the vacuum's rapidity `RH.BoostRotation.rapidity N = ½ log N` (with which `vacuum_sky` writes
+`N + 1`) and the Fricke point `i/√N`.
+
+
+**The map from the FLT tree's uniformiser to `frickeM`** (Tom: "Write the map", "Join the FLT tree's uniformiser π to frickeM
+in Lean"). Lean: `Vendor/Whole/Dec26/HalfTurns/Uniformiser.lean` (13 theorems with `#print axioms`, standard, built under
+memguard). Joined by name: `RH.CdBalance.cd_shift_jB`, `cd_shift_jA` (the global `j` stands in for the FLT tree's adelic `π`:
+its diagonal lies in the prime Hecke set `πU`, and the class-set shift by `π` is the shift by `j`), the FLT tree's
+`exists_primeHeckeSet_eq_setOf_mul_of_isDefiniteRamifiedExactlyAt` behind them, `RH.CdData.isDefiniteRamifiedExactlyAt_three`,
+`_five`, `_seven`, `_167`, and `frickeM`, `frickeM_sq`, `sheetM`, `dualM`, `crossM`, `boost` from §38 above.
+
+- *The map.* For `α² = a` and `β β' = b`, `qMat α β β'` sends `x₀ + x₁ i + x₂ j + x₃ k` to
+  `(x₀ + α x₁, β x₂ + α β x₃; β' x₂ − α β' x₃, x₀ − α x₁)`: a ring map of `ℍ[ℚ, a, b]` into `M₂(ℂ)` (`qRep`, `qMat_mul`),
+  injective when `α, β, β' ≠ 0` (`qMat_injective`), with determinant the reduced norm (`qMat_det`).
+- *Two frames.* With `α = is`, `β = β' = it`, `i, j, k` go to `s · sheetM`, `t · dualM`, `st · crossM`
+  (`units_are_half_turns`): the definite algebra's units are the three half-turns. With `β = −1`, `β' = p`, `j` goes to
+  `frickeM p` (`qMat_j_fricke`). The frames differ by `D = diag(i, √p)` (`split_conj`), which acts on the sky as the boost by
+  `−½ log p` turned by a quarter (`sky_splitD`).
+- *The join.* `uniformiser_is_fricke_jB` (`(−1, −p)`, `p = 4m + 3`) and `uniformiser_is_fricke_jA` (`(−3, −p)`, `p = 3m + 2` odd):
+  with the algebra definite and ramified exactly at `p`, the global `γ = j` lies in the FLT tree's `πU`, the shift by `π` is
+  the shift by `γ`, and an injective ring map into `M₂(ℂ)` sends `γ` to `frickeM p` and `i` to the sheet swap (times `√3`);
+  the image of `γ` squares to `−p`, as `π · π = p · u`. Unconditional at `3`, `5`, `7` and `167`
+  (`uniformiser_is_fricke_three`, `_five`, `_seven`, `_167`).
+
+What it teaches: the Hecke operator at the ramified prime, which Čerednik–Drinfeld makes Frobenius on the supersingular
+places, is the shift by an element that the algebra's own matrices write as Fricke's involution. In the frame where the
+definite algebra acts by rotations that element is `√p` times a half-turn of the sky; the frame that makes it Fricke's
+matrix is reached by the boost of the touch `½ log p`. So "the Frobenius–Fricke involution" is one element read in two frames.
+Not here: primes outside the two families (`2`, `13`, `p ≡ 1 mod 12`), where the tree has no global stand-in for `π`; the
+matrices live at `∞` and the adelic `π` at the finite places, so the map is on the global `j`, not on `π` itself.
+
+## 39. The Ramanujan band is the bounded set of the Mandelbrot map at its tip, 2026-12-26
+
+Tom: "what math ismost closely resemebeled to mandlebroguth sets", then "go". Lean: `Vendor/Whole/Dec26/DoublingJulia/
+DoublingJulia.lean` (`RH.DoublingJulia`, 11 theorems, standard axioms, built under memguard). Joined by name:
+`RH.WaveDoors.Band`, `RH.WaveDoors.rp_iff_band`, `RH.GravityLaw.RootIILimit.Heat.boost`, `band_iff_boost`, `boost_cosh`,
+`Thermo47.cheb`, `Thermo47.cheb3_eq_lucas`, `cheb3_values`, `cheb_gt_two`.
+
+- *The bounded set.* `dbl z = z² − 2` is the Mandelbrot map at `c = −2`. `boundedOrbit_iff`: the orbit of `z ∈ ℂ` stays
+  bounded exactly when `z` is real and `|z| ≤ 2`. Every `z` is `w + 1/w` with `|w| ≥ 1` (`exists_add_inv`), the map squares
+  `w` (`dbl_iterate_add_inv`), the orbit escapes for `|w| > 1` (`not_boundedOrbit_of_one_lt`), and `|w| = 1` makes
+  `z = w + w̄`.
+- *The band.* `band_iff_boundedOrbit`: `λ² ≤ 4q` exactly when the orbit of `λ/√q` stays bounded; `rp_iff_boundedOrbit`:
+  Ramanujan–Petersson is that the orbit of `Re λ_p/√p` stays bounded for every odd wave and every prime.
+- *The boost.* `boost_pos_iff_escapes`: TouchHeat's boost is positive exactly when the orbit escapes. `boost_iterate`:
+  outside the band `λ/√q = 2 cosh u`, the `n`-th point is `2 cosh(2ⁿu)` (`dbl_iterate_cosh`), and its boost is `sinh²(2ⁿu)`.
+- *The Lucas orbit.* `cheb_eq_iterate`: the tree's Chebyshev orbit is the orbit of the doubling map; `three_escapes`: `3`
+  escapes along `L_{2^{k+1}}`, `3, 7, 47, 2207`.
+
+What it teaches: the band, the boost and the orbit `3, 7, 47, 2207` are one map's bounded set, escape and an escaping orbit.
+Writing `λ/√q = w + 1/w`, the map is `w ↦ w²`, the bounded set is the circle `|w| = 1` (the Hecke pair
+`p^ρ + p^{1−ρ}` with `ρ` on the critical line), and the rapidity `log |w|` doubles at each step, so the boost
+`sinh²(log |w|)` is the escape rate's `sinh²`. The jitterbug's golden twist sits on an escaping orbit: `3 = φ² + φ⁻²`,
+`w = φ²`, rapidity `2 log φ`. The bounded set of `z² − 2` is classical; what is new is that the tree's band and boost are it.
+Not claimed: Ramanujan–Petersson; anything about the Mandelbrot set away from its tip.

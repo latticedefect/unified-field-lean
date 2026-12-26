@@ -74,6 +74,15 @@ is the character table of the horizon swap); the field with eight elements, wher
 its transform counts points of a curve within Hasse's bound; the modulus `−B/A`, where the sheet quotient is the
 Frey curve of `A + B = C` (`frey_is_sheet_quotient`) and the supersingular cells of every odd characteristic are
 Frey curves (`ss_cells_are_frey`). `inversion_path` states the chain as one theorem of 44 conjuncts.
+*Added 2026-12-26* (`RH.HalfTurns`, joins record §38): the inversion is three involutions, the half-turns of Penrose's sky
+about three perpendicular axes: the crossover `a ↦ −1/a` (`S`; Galois at `φ`), the sheet swap `a ↦ −a` (`boost (iπ)`), the
+duality `a ↦ 1/a` (horizons, Turok's `m`, `s ↦ 1 − s` in the Li variable, the jitterbug's mirror). They are the points of order
+two of the aeon curve (`epochPoint_dual`). Fricke at `N` and Frobenius at `q` are the crossover and the duality seen from the
+frame boosted by the touch `½ log N` (`fricke_is_boosted_crossover`, `frob_is_boosted_dual`). In the Li variable `Re s = ½`
+is the edge of the Mandelbrot cardioid, where every zero of `ζ` sits (`zeros_on_cardioid_edge`). The FLT tree's uniformiser
+at the ramified prime, through its global stand-in `j` (`cd_shift_jB`, `cd_shift_jA`), goes to `frickeM p` under an injective
+ring map of the definite algebra into `M₂(ℂ)`; in the frame where the algebra acts by rotations its units are the three
+half-turns (`uniformiser_is_fricke_jB`, `units_are_half_turns`; unconditional at `3`, `5`, `7`, `167`).
 
 **The ladder that hangs from the inversion.** One bit, tensored: `ℤ, ℤ², D₄, E8` with `2, 4, 24, 240` minimal
 vectors, unimodular exactly at three holes (`CodeDescent.units_tower`, `latDet_eq_one_iff`). Glued: three `E8` by
