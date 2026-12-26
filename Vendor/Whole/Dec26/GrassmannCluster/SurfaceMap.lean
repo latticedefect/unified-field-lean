@@ -17,6 +17,8 @@ the cubics. This file proves the lattice side of that map, which is all of it th
   `⟨O, F⟩^⊥` is exactly their span (`perp_mem_span`): the frame lattice of `X` is `E₈(−1)`.
 * **`gr38_is_frame`**: the lattice of the `Gr(3, 8)` cluster seed (`gr38_typeE8`) is that frame lattice with the sign
   flipped. **`frame_roots`**: the frame has exactly 240 roots (the tree's `RH.E8Hodge.e8_roots_card_vendored`).
+* **`frame_height_pos`**: the Mordell–Weil height `−⟨ , ⟩` on the frame is positive definite (Shioda), from the tree's
+  `RH.E8Hodge.e8_form_pos`.
 * **`plucker_roots`**: each Plücker coordinate `Δᵢⱼₖ` of the eight points (it vanishes when points `i, j, k` are on a line)
   goes to the frame root `H − Eᵢ − Eⱼ − Eₖ`, the class of the line through them; the 56 are distinct roots of the frame.
 
@@ -147,6 +149,32 @@ theorem frame_roots : {c : Fin 8 → ℤ | c ⬝ᵥ (frameGram *ᵥ c) = -2}.nca
   rw [h, Set.ncard_image_of_injective _ (fun a b hab => by
     funext x; simpa using congrFun hab (σE x))]
   exact RH.E8Hodge.e8_roots_card_vendored.2
+
+/-- The frame form, read through `σE`, is `−E₈`. -/
+theorem frame_form (w : Fin 8 → ℤ) :
+    (w ∘ σE.symm) ⬝ᵥ (frameGram *ᵥ (w ∘ σE.symm)) = -(w ⬝ᵥ (CartanMatrix.E₈ *ᵥ w)) := by
+  have hE : CartanMatrix.E₈ = -(frameGram.submatrix σE σE) := by rw [frame_E8, neg_neg]
+  rw [hE, Matrix.neg_mulVec, dotProduct_neg, neg_neg, Matrix.submatrix_mulVec_equiv, comp_equiv_symm_dotProduct]
+
+/-- **Shioda's positivity, on the surface of eight points: the Mordell–Weil height `−⟨ , ⟩` on the frame is positive
+definite**, from the tree's `RH.E8Hodge.e8_form_pos` (the rational `LDLᵀ` certificate of `E₈`). -/
+theorem frame_height_pos (c : Fin 8 → ℤ) (hc : c ≠ 0) : 0 < -(c ⬝ᵥ (frameGram *ᵥ c)) := by
+  have h := frame_form (c ∘ σE)
+  have hcomp : (c ∘ σE) ∘ σE.symm = c := by ext i; simp
+  rw [hcomp] at h
+  rw [h, neg_neg]
+  have hw : (fun i => ((c ∘ σE) i : ℝ)) ≠ 0 := by
+    intro h0
+    apply hc
+    ext i
+    have := congrFun h0 (σE.symm i)
+    simpa using this
+  have hpos := RH.E8Hodge.e8_form_pos _ hw
+  have hcast : (((c ∘ σE) ⬝ᵥ (CartanMatrix.E₈ *ᵥ (c ∘ σE)) : ℤ) : ℝ) =
+      (fun i => ((c ∘ σE) i : ℝ)) ⬝ᵥ (RH.E8Hodge.C8 *ᵥ fun i => ((c ∘ σE) i : ℝ)) := by
+    simp [dotProduct, mulVec, RH.E8Hodge.C8, Matrix.map_apply]
+  rw [← hcast] at hpos
+  exact_mod_cast hpos
 
 /-! ## Plücker coordinates go to roots: three points on a line -/
 

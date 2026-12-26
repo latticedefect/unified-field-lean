@@ -54,3 +54,4 @@ import Vendor.Whole.Dec26.GrassmannCluster.SurfaceMap
 #print axioms RH.GrassmannCluster.gr38_is_frame
 #print axioms RH.GrassmannCluster.frame_roots
 #print axioms RH.GrassmannCluster.plucker_roots
+#print axioms RH.GrassmannCluster.frame_height_pos
