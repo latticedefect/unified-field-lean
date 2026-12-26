@@ -6,6 +6,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.ExchangeGlue
 import Vendor.Whole.Dec26.JitterbugPhase.LightPlace
 import Vendor.Whole.Dec26.JitterbugPhase.RungEdge
 import Vendor.Whole.Dec26.JitterbugPhase.LightLadder
+import Vendor.Whole.Dec26.JitterbugPhase.ThreeLegs
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -109,3 +110,23 @@ import Vendor.Whole.Dec26.JitterbugPhase.LightLadder
 #print axioms RH.JitterbugPhase.light_on_ladder
 #print axioms RH.JitterbugPhase.ladder_brackets
 #print axioms RH.JitterbugPhase.both_ladders
+#print axioms RH.JitterbugPhase.qv_mul
+#print axioms RH.JitterbugPhase.qv_star
+#print axioms RH.JitterbugPhase.ip_eq
+#print axioms RH.JitterbugPhase.closed_star
+#print axioms RH.JitterbugPhase.star_adds_up
+#print axioms RH.JitterbugPhase.open_star
+#print axioms RH.JitterbugPhase.turnQ_mul
+#print axioms RH.JitterbugPhase.turn_star
+#print axioms RH.JitterbugPhase.turn_mckay
+#print axioms RH.JitterbugPhase.turn_is_cell
+#print axioms RH.JitterbugPhase.way_norm
+#print axioms RH.JitterbugPhase.way_ne
+#print axioms RH.JitterbugPhase.four_ways
+#print axioms RH.JitterbugPhase.way_mckay
+#print axioms RH.JitterbugPhase.turn_ways
+#print axioms RH.JitterbugPhase.four_only_three
+#print axioms RH.JitterbugPhase.edge_star
+#print axioms RH.JitterbugPhase.stars_are
+#print axioms RH.JitterbugPhase.vacuum_only_three
+#print axioms RH.JitterbugPhase.match_only_three

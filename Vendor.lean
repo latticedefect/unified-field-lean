@@ -13677,6 +13677,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.ExchangeGlue
 import Vendor.Whole.Dec26.JitterbugPhase.LightPlace
 import Vendor.Whole.Dec26.JitterbugPhase.RungEdge
 import Vendor.Whole.Dec26.JitterbugPhase.LightLadder
+import Vendor.Whole.Dec26.JitterbugPhase.ThreeLegs
 import Vendor.Whole.Dec26.JitterbugPhase.LightRung
 import Vendor.Whole.Dec26.TwinNode.TwinNode
 import Vendor.Whole.Dec26.TwinNode.Pascal
