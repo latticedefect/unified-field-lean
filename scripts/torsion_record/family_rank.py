@@ -5,6 +5,7 @@ search (intake/raw/plans_2026-12-26/torsion_record/NOTES.md).
 Families, model y^2 = x^3 + A x^2 + B x (a 2-torsion point at x = 0):
   z8      the Z/8 family A = 2(r^4 + 2r^2 - 1), B = (r^2 - 1)^4 over Q(r)            (Voznyy's form, ICARM #1903)
   z8v     its base change r = 24t/(t^2 - 6)                                        (Voznyy 2021, rank 6 at t = 51/253)
+  cd, ab, bcp   the rank-2 base changes of z8_rank2.sage (two rank-1 quadratic conditions sharing a root)
 Usage: python3 family_rank.py family X [cut]
 """
 import sys, math
@@ -18,6 +19,11 @@ def primes_upto(n):
         if s[i]: s[i*i::i] = False
     return [int(p) for p in np.nonzero(s)[0]]
 
+RAT = {   # r = num(u)/den(u), integer coefficients, lowest degree first
+    'cd':  ([605, 0, -210, 0, 5], [121, 0, 278, 0, 1]),
+    'ab':  ([-1600, 21760, -111168, 252832, -215969], [1600, -20800, 100900, -216360, 172929]),
+    'bcp': ([-49, -672, -3174, -6240, -4345], [49, 336, 838, 1104, 889]),
+}
 def AB(fam, t, p):
     """A, B mod p for the vector t of parameters; mask of usable t"""
     ok = np.ones(len(t), bool)
@@ -28,6 +34,14 @@ def AB(fam, t, p):
         ok &= den != 0
         inv = np.array([pow(int(d), -1, p) if d else 0 for d in den], dtype=np.int64)
         r = 24*t % p*inv % p
+    elif fam in RAT:
+        nu, de = RAT[fam]
+        N = np.zeros_like(t); Dn = np.zeros_like(t)
+        for c in reversed(nu): N = (N*t + c % p) % p
+        for c in reversed(de): Dn = (Dn*t + c % p) % p
+        ok &= Dn != 0
+        inv = np.array([pow(int(d), -1, p) if d else 0 for d in Dn], dtype=np.int64)
+        r = N*inv % p
     else:
         raise SystemExit('unknown family ' + fam)
     r2 = r*r % p

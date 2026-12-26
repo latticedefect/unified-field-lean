@@ -11,7 +11,6 @@ conds = {'a': 25*T^2 - 16, 'b': 15*T^2 - 17*T + 4, 'bp': 15*T^2 + 17*T + 4, 'c':
 for k, q in conds.items():
     print(k, q, q.factor())
 import itertools
-A2.<X, W1, W2> = QQ[]
 out = []
 for (k1, q1), (k2, q2) in itertools.combinations(conds.items(), 2):
     g = gcd(q1, q2)
@@ -54,12 +53,4 @@ for k1, k2, r0, T_u in out:
     sq1 = conds[k1](T_u).numerator()*conds[k1](T_u).denominator(); sq2 = conds[k2](T_u).numerator()*conds[k2](T_u).denominator()
     print("family %s+%s: r(u) = %s" % (k1, k2, T_u))
     print("   q1(r(u)) square: %s, q2(r(u)) square: %s" % (sq1.is_square(), sq2.is_square()))
-    ranks = []
-    for u0 in [3, 5, 7/2, 11/3, 13, -9/5]:
-        try:
-            Es = EllipticCurve(QQ, [0, A_u(u0), 0, B_u(u0), 0]).minimal_model()
-            rk = Es.rank(only_use_mwrank=True)   # needs no proof flag here: lower bound check below
-            ranks.append((u0, Es.torsion_subgroup().invariants(), rk))
-        except Exception as ex:
-            ranks.append((u0, 'err', str(ex)[:40]))
-    print("   fibers (u, torsion, mwrank rank):", ranks)
+
