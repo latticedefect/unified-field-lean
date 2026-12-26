@@ -1231,6 +1231,12 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
 - **The amplitude is the residue of the wavefunction of the universe.** For every tree diagram, the flat-space cosmological
   wavefunction of Arkani-Hamed, Benincasa and Postnikov, the sum over nested pieces that the cosmohedron organises, has residue
   `∏ 1/(y² − E²)` over the edges at total energy zero (`RH.PositiveGeometry.Diagram.residue_tendsto`).
+- **The cosmohedron is a polytope, and its faces are the Matryoshkas.** The polytope of the cosmological wavefunction, from the
+  inequalities of Ardila-Mantilla, Arkani-Hamed, Figueiredo and Vazão (2026) with one choice of their constants, for every
+  `n ≥ 1` and `0 < ε < 1/(n + 2)⁵`: it is the convex hull of finitely many points (`RH.PositiveGeometry.Cosmo.cosmohedron_eq_convexHull`),
+  and its faces, ordered by inclusion, are the nested polygons of the `(n + 2)`-gon, reversed (`cosmohedron_faces`). The proof is
+  not the paper's: with this choice the correction term counts the pairs of vertices a subdivision separates (`sum_bfun`), and
+  tight inequalities uncross by the algebra of sets.
 - **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
   (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
   Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`
@@ -1499,7 +1505,8 @@ large `η`.
   `photonGenus` is proved not to be the genus of any lattices (`photonGenus_not_genus`), so above rank 24 the table of
   the actual lattices is still to be built.
 - That the rank-`8·4ⁿ` tower is the Barnes–Wall tower.
-- The amplituhedron's canonical form beyond polygons (`k ≥ 2`, or `m = 4`), and the cosmohedron as a polytope.
+- The amplituhedron's canonical form beyond polygons (`k ≥ 2`, or `m = 4`); the wavefunction read off the cosmohedron as its
+  canonical form.
 
 **5. Between the two sets of proofs.**
 

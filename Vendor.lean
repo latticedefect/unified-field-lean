@@ -13519,6 +13519,10 @@ import Vendor.Whole.Dec25.PositiveGeometry.AssociahedronHecke
 import Vendor.Whole.Dec25.PositiveGeometry.HurwitzCount
 import Vendor.Whole.Dec25.PositiveGeometry.Wavefunction
 import Vendor.Whole.Dec25.PositiveGeometry.Amplituhedron
+import Vendor.Whole.Dec25.PositiveGeometry.PolyhedronFaces
+import Vendor.Whole.Dec25.PositiveGeometry.Matryoshka
+import Vendor.Whole.Dec25.PositiveGeometry.CosmohedronPoints
+import Vendor.Whole.Dec25.PositiveGeometry.Cosmohedron
 import Vendor.Whole.Dec25.HalphenFlow.ClosedUniverse
 import Vendor.Whole.Dec25.HalphenFlow.UniverseLife
 import Vendor.Whole.Dec25.HalphenFlow.Halphen
