@@ -137,6 +137,8 @@ FILES = [D25 + f + '.lean' for f in [
     'ZetaDirac/MetricNotL2',
     'ZetaDirac/XiDecay',
     'ZetaDirac/WeightExact',
+    'ZetaDirac/MertensResidue',
+    'WeakCoupling/CleanAgain',
     'RootIILimit/MadeAmplitude',
     'WeakCoupling/GluedHole',
     'PositiveGeometry/LensDet',
@@ -178,11 +180,15 @@ FILES = [D25 + f + '.lean' for f in [
     'WeakCoupling/FrameNoise',
 ]] + ['Vendor/Whole/Dec26/' + f + '.lean' for f in ['GeneratorSquare/Square', 'GeneratorSquare/Walls', 'GeneratorSquare/WheelerDeWitt', 'GeneratorSquare/AnyFamily',
                                               'TwinNode/TwinNode', 'TwinNode/Pascal', 'TwinNode/Shadows', 'TwinNode/TwoSigns',
-                                              'TwinNode/ThreePerms', 'TwinNode/SpinCorner']] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
+                                              'TwinNode/ThreePerms', 'TwinNode/SpinCorner',
+                                              'GrassmannCluster/GrassmannE8', 'GrassmannCluster/Triality', 'GrassmannCluster/Seam', 'GrassmannCluster/Ladder',
+                                              'DiracTwistor/DiracTwistor', 'DiracTwistor/GammaMatrices', 'DiracTwistor/KerrSpinor', 'DiracTwistor/TwistorOperator',
+                                              'DiracTwistor/RotorSpinor', 'DiracTwistor/SpinorSheet', 'LightCoupling/DressedLight']] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
 # every theorem a section of the page names, by its last component; the generator stops if one is missing or not proved
-CITED = ['same_shadow_iff', 'times_over_shadow', 'mirror_shadow', 'five_classes', 'three_classes', 'rot_is_ST', 'no_sign_on_ST', 'two_signs', 'hand_perm', 'face_moves', 'same_turn_two_perms', 'sturn_is_S', 'spin_sturn', 'two_corners', 'integral_shift', 'norm_xiLine_le', 'norm_deriv_xiLine_le', 'krein_weight_le', 'krein_weight_eq', 'norm_Gammaℝ_mul', 'log_norm_Gammaℝ_sq', 'hpForm_span_arith', 'hpForm_span_zeta',
+CITED = ['gr38_typeE8', 'gr38_lattice', 'gr47_typeE6', 'gr48_elliptic_E7', 'gr39_elliptic_E8', 'gr36_star', 'lisi_tri_eq_rot2', 'halves_D4', 'A38_E8', 'glueClass_tri', 'glue_root_counts', 'penta_eq', 'det_penta_periodic', 'ladder_periodic', 'ladder_det_mod6', 'weyl_field', 'every_spin', 'dirac_iff', 'dirac_of_twistor', 'kerr_spinor', 'kerr_potential_is_spinor', 'twistorEq_iff', 'diracPart_twistor', 'dotR_rotorOf', 'gam_comm', 'kerr_two_rotors', 'kerr_opposite_iff', 'dotR_hopf', 'spinor_sheet_gap', 'residue_rho', 'residue_zero', 'rect_explicit', 'inv_norm_rho_deriv_le', 'hpForm_lower_of_weakMertens', 'mertens_omega_of_zero', 'mertens_not_littleO', 'steps_is_mean', 'every_coupling', 'light_at_167', 'not_measured', 'avg_closer', 'clean_again',
+         'same_shadow_iff', 'times_over_shadow', 'mirror_shadow', 'five_classes', 'three_classes', 'rot_is_ST', 'no_sign_on_ST', 'two_signs', 'hand_perm', 'face_moves', 'same_turn_two_perms', 'sturn_is_S', 'spin_sturn', 'two_corners', 'integral_shift', 'norm_xiLine_le', 'norm_deriv_xiLine_le', 'krein_weight_le', 'krein_weight_eq', 'norm_Gammaℝ_mul', 'log_norm_Gammaℝ_sq', 'hpForm_span_arith', 'hpForm_span_zeta',
          'lattice_sees_hand', 'leech_sees_hand', 'twelve_good', 'twelve_roots', 'twelve_see_hand', 'colours_make_disc', 'never_balanced', 'hand_from_colours',
          'clock_bijOn', 'clock_rate', 'rate_is_hand', 'spin_is_colour', 'gas', 'time_reversal', 'silent', 'colour_gas', 'crystal_wave', 'hole_mass', 'mass_primon',
          'waves_silent', 'spin_is_charge', 'colour_is_charge', 'hole_spin', 'charge_gas', 'spin_gas', 'one_kind_iff', 'tint_rot', 'five_swaps', 'node_colours_iff',
@@ -521,7 +527,7 @@ h3{font-size:15px;margin:0 0 6px}
 <body>
 <header>
   <h1>New in Lean: 25 December</h1>
-  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#zetaop">ζ's zeros</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#universe">Ricci flow</a><a href="#thresholds">Thresholds</a><a href="#lehmer">Lehmer</a><a href="#vortex">Vortices</a><a href="#positive">Positive geometry</a><a href="#running">The running</a><a href="#coley">Coley's problems</a><a href="#night26">The 26th</a><a href="#statements">Statements</a></nav>
+  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#zetaop">ζ's zeros</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#universe">Ricci flow</a><a href="#thresholds">Thresholds</a><a href="#lehmer">Lehmer</a><a href="#vortex">Vortices</a><a href="#positive">Positive geometry</a><a href="#running">The running</a><a href="#coley">Coley's problems</a><a href="#night26">The 26th</a><a href="#later26">Later</a><a href="#statements">Statements</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <div id="tip"></div>
@@ -1299,6 +1305,41 @@ and it acts on itself only through what does not commute (<code>frame_blind</cod
 costs the whole cell when it is not (<code>decode_free</code>, <code>undecoded_cost</code>); the measured bites after decoding are in <code>FrameNoise.lean</code>, computed, not proved. None of this
 is the gap at weak coupling: step 6 of <code>OnePrinciple.lean</code>, strong at long distance, is open.</p></div>
 <div class="stl" data-names="lattice_sees_hand leech_sees_hand twelve_see_hand colours_make_disc never_balanced hand_from_colours clock_rate rate_is_hand spin_is_colour gas silent colour_gas crystal_wave hole_mass mass_primon waves_silent spin_is_charge colour_is_charge charge_gas one_kind_iff tint_rot five_swaps node_colours_iff edge_colours_iff gap two_skies five_is_twin twelve_pentagons pascal same_shadow_iff times_over_shadow mirror_shadow rot_is_ST no_sign_on_ST two_signs hand_perm face_moves same_turn_two_perms sturn_is_S spin_sturn two_corners shell_det collapse_iff horizon_projects one_number generator_sq_all walls_resolvent RootI_quantised wheelerDeWitt_all wall_after_blocking shrink_eq_half_turn_sq box_side_ge two_turns_third two_turn_floor decode_free undecoded_cost"></div>
+</section>
+
+<section id="later26"><h2>Later on the 26th: the amplituhedron's Grassmannians are lattices, Dirac on twistor space, Mertens' residues</h2>
+<div class="card"><h3>The Grassmannians of the amplituhedron, as lattices</h3>
+<p class="note" style="margin-top:0">The coordinate ring of <span class="mono">Gr(k, n)</span> is a cluster algebra, with the grid of rectangle Plücker coordinates as its first seed. Six
+Fomin–Zelevinsky mutations take the seed of <span class="mono">Gr(3, 8)</span> to one whose Cartan companion is Mathlib's <span class="mono">E₈</span>, and that companion is the <span class="mono">E₈</span>
+lattice, determinant 1 and 240 roots; <span class="mono">Gr(4, 7)</span>, the seven-particle amplitudes, is <span class="mono">E₆</span>; <span class="mono">Gr(4, 8)</span> and <span class="mono">Gr(3, 9)</span>, the first of
+infinite type, have the elliptic forms <span class="mono">E₇^(1,1)</span> and <span class="mono">E₈^(1,1)</span>, a root lattice and two null directions (<code>gr38_typeE8</code>, <code>gr38_lattice</code>,
+<code>gr47_typeE6</code>, <code>gr48_elliptic_E7</code>, <code>gr39_elliptic_E8</code>; all by the kernel's <code>decide</code>). Triality is the shift by two of the six columns of <span class="mono">Gr(3, 6)</span>,
+which fixes the centre of its <span class="mono">D₄</span> star and turns the legs, and Lisi's triality of <span class="mono">E₈</span> is that shift on each <span class="mono">D₄</span> (<code>gr36_star</code>,
+<code>lisi_tri_eq_rot2</code>). The seed of <span class="mono">Gr(3, 8)</span> is two seeds of <span class="mono">Gr(3, 6)</span> and a seam of three arrows: <span class="mono">E₈</span> is two <span class="mono">D₄</span> glued,
+and triality turns the three glue classes, <span class="mono">240 = 48 + 3 · 64</span> (<code>halves_D4</code>, <code>A38_E8</code>, <code>glueClass_tri</code>, <code>glue_root_counts</code>). Up the ladder
+<span class="mono">Gr(3, b + 4)</span> the all-plus form is pentadiagonal, its symbol <span class="mono">(1 + z + z²)(1 + z⁻²)</span>, and its determinant repeats with period 6,
+<span class="mono">1, 3, 4, 3, 1, 0</span>: <span class="mono">A₂, D₄, E₆, E₈</span>, the elliptic one, and round again (<code>penta_eq</code>, <code>det_penta_periodic</code>, <code>ladder_periodic</code>,
+<code>ladder_det_mod6</code>).</p></div>
+<div class="card" style="margin-top:14px"><h3>Dirac's equation on Penrose's twistor space</h3>
+<p class="note" style="margin-top:0">Every function of the twistor, integrated over the light directions through a point, is a massless field of every spin, and each component solves the
+wave equation; Dirac's equation without mass for four components is the equation of one hand and its mirror image (<code>weyl_field</code>, <code>every_spin</code>, <code>dirac_iff</code>,
+<code>dirac_of_twistor</code>). For Kerr's quadric the residue of <span class="mono">1/Φ</span> is the spinor <span class="mono">(1, Y₁)/(r − i a cos θ)</span> along the hole's light, and its first
+component is the hole's potential, <span class="mono">g_tt + 1</span> (<code>kerr_spinor</code>, <code>kerr_potential_is_spinor</code>). Twistors are the spinors with no twistor part in their derivative,
+and Dirac's operator reads off their light direction (<code>twistorEq_iff</code>, <code>diracPart_twistor</code>). A rotor is the direction of a spinor: the energy of two rotors is the square of the bracket
+of their spinors, the turns are <span class="mono">SU(2)</span> at the half angle, and a hole's two light directions are two rotors, <span class="mono">s₁ · s₂ = −1 + 2a² sin²θ/(r² + a²)</span>, opposite
+exactly when it does not spin (<code>dotR_rotorOf</code>, <code>gam_comm</code>, <code>kerr_two_rotors</code>, <code>kerr_opposite_iff</code>); glued on a sheet by <span class="mono">|⟨ψ, ψ′⟩|²</span>, which does
+not see the phase, spinors are the rotor model and have its gap at every coupling (<code>dotR_hopf</code>, <code>spinor_sheet_gap</code>). Flat space throughout.</p></div>
+<div class="card" style="margin-top:14px"><h3>Mertens' residues, light at level 167, and cleaning again</h3>
+<p class="note" style="margin-top:0">The Hilbert–Pólya weights are residues: <span class="mono">x^s/(sζ(s))</span> has residue <span class="mono">x^ρ/(ρ ζ′(ρ))</span> at a simple zero and <span class="mono">−2</span> at
+<span class="mono">0</span>, and on every finite rectangle the contour integral is their sum (<code>residue_rho</code>, <code>residue_zero</code>, <code>rect_explicit</code>). Read with the tree's
+<span class="mono">1/ζ(s) = s∫M(t)t^{−s−1}dt</span>: if <span class="mono">|M(x)| ≤ A√x</span> then <span class="mono">1/|ρ ζ′(ρ)| ≤ A</span> and the zeros are simple, and the normalised metric is bounded below; read backwards, every
+zero's wave survives, and <span class="mono">M(x)</span> is not <span class="mono">o(√x)</span> (<code>inv_norm_rho_deriv_le</code>, <code>hpForm_lower_of_weakMertens</code>, <code>mertens_omega_of_zero</code>,
+<code>mertens_not_littleO</code>). The equation of the thesis's chapter 6, <span class="mono">β = 137 + Tr[B(β − B)⁻¹] + 1/240</span> at level 167, says the inverse coupling is a bare value plus the mean
+number of steps of walkers who pay the coupling at every step; it has one solution, <span class="mono">137.036032 &lt; β &lt; 137.036033</span>, which is not the measured <span class="mono">137.035999177(21)</span>,
+and every <span class="mono">β &gt; 3</span> is the dressed value of exactly one bare value (<code>steps_is_mean</code>, <code>light_at_167</code>, <code>not_measured</code>, <code>every_coupling</code>). Averaging the
+links and cleaning them again never adds jitter (<code>avg_closer</code>, <code>clean_again</code>); computed, not proved, the bite of two turns after cleaning is 0.04 to 0.05 of the twist at every side and coupling
+measured.</p></div>
+<div class="stl" data-names="gr38_typeE8 gr38_lattice gr47_typeE6 gr48_elliptic_E7 gr39_elliptic_E8 lisi_tri_eq_rot2 glue_root_counts ladder_periodic ladder_det_mod6 weyl_field every_spin dirac_iff kerr_spinor kerr_potential_is_spinor twistorEq_iff kerr_two_rotors kerr_opposite_iff spinor_sheet_gap residue_rho rect_explicit inv_norm_rho_deriv_le mertens_not_littleO light_at_167 not_measured every_coupling clean_again"></div>
 </section>
 
 <section id="statements"><h2>Statements</h2>

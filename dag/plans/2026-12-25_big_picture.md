@@ -3601,3 +3601,51 @@ the light, and so the product of the light's energies with the hole's two rotors
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
 exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing"). Glued on a sheet by the chance `|⟨ψ, ψ'⟩|²`, which does not
 see the phase, spinors are the rotor model and have its gap at every coupling (`spinor_sheet_gap`; Tom: "if it glued together and doubled then yeah it would").
+
+### 10.67 The night of the 26th, IV: the amplituhedron's Grassmannians are E₈ and its ladder; the Hilbert–Pólya weights are Mertens' residues
+
+Read 2026-12-26 in source: `GrassmannCluster/{GrassmannE8, Triality, Seam, Ladder}`, `ZetaDirac/MertensResidue`, `LightCoupling/DressedLight`,
+`WeakCoupling/CleanAgain` (and the twistor files of 10.66), every theorem on the standard axioms in the day page's check; the Sage of
+`scripts/positive_lattice/` for the mutation paths. Tom: "shouldn't we just propose the method for triality", "its fractal", "the grasmanians are glued
+together", "can you go deeper or higher as well you might get your transformation", "Prove them", "Build the residue form", "the electron is leaky", "prve it",
+"average the links and clean them again at larger scales".
+
+**The picture: the Grassmannians of the amplituhedron are the exceptional lattices, glued like crystals.** The coordinate ring of `Gr(k, n)` is a
+cluster algebra whose first seed is the grid of rectangle Plücker coordinates. Six mutations take the seed of `Gr(3, 8)` to an orientation of the
+`E₈` diagram, and the Cartan companion is the tree's own `E₈` lattice, determinant 1 and 240 roots (`gr38_typeE8`, `gr38_lattice`); `Gr(4, 7)` is `E₆`
+(`gr47_typeE6`), and `Gr(4, 8)` and `Gr(3, 9)`, the first of infinite type, are the elliptic `E₇^(1,1)` and `E₈^(1,1)`, a root lattice with two null
+directions (`gr48_elliptic_E7`, `gr39_elliptic_E8`). The gluing is the same as the crystals': the seed of `Gr(3, 8)` is two seeds of `Gr(3, 6)`, each `D₄`,
+joined by a seam of three arrows, so `E₈` is `D₄ ⊕ D₄` and its glue, `240 = 48 + 3 · 64` (`halves_D4`, `glue_root_counts`), as `E₈` was four `A₂` glued by the
+tetracode in 10.61. Triality is the shift by two of the six columns of `Gr(3, 6)`, which fixes the centre of the `D₄` star and turns its legs; Lisi's
+triality of `E₈` is that shift on each `D₄`, and it turns the three glue classes too (`gr36_star`, `lisi_tri_eq_rot2`, `glueClass_tri`). And there is a ladder:
+`Gr(3, b + 4)` is `b` copies of the `A₂` seed of `Gr(3, 5)` on one seam, its all-plus form is the pentadiagonal Toeplitz matrix of symbol
+`(1 + z + z²)(1 + z⁻²)`, and its determinant runs `3, 4, 3, 1, 0, 1` for `A₂, D₄, E₆, E₈`, the elliptic `E₈^(1,1)`, and then repeats with period 6 for
+every `b` (`penta_eq`, `det_penta_periodic`, `ladder_periodic`, `ladder_det_mod6`): the period-3 factor and the period-4 factor cancel over twelve vertices,
+six columns, one turn of the hexagonal factor.
+
+**What it teaches.** The exceptional series `A₂, D₄, E₆, E₈` and its elliptic end, which the tree met as lattices of crystals and codes (four crystals glued
+by the tetracode, twelve by the Golay code), are also the cluster types of the amplituhedron's Grassmannians, and the gluing is the same operation in both:
+smaller lattices joined along a seam, triality turning the glue. That the ladder of Grassmannians and the ladder of crystals are one ladder, with `Gr(3, 6)`'s
+triality the colour turn of the layer, is a reading the files suggest and no theorem gives; the files prove each side.
+
+**The Hilbert–Pólya weights are Mertens' residues.** `x^s/(sζ(s))` has the residue `x^ρ/(ρ ζ′(ρ))` at a simple zero and `1/ζ(0) = −2` at `0`, and on every
+finite rectangle its contour integral is the sum of them (`residue_rho`, `residue_zero`, `rect_explicit`, through OpenAI's rectangle residue theorem); the limit
+to Mertens' explicit formula needs Perron's formula for `1/ζ` and good heights, named as hypotheses. So each zero is a wave `√x · x^{iγ}` in `M(x)` whose
+loudness `1/|ρ ζ′(ρ)|` is the inverse of its Hilbert–Pólya weight with the archimedean factor taken out (10.65, `krein_weight_eq`). Read forward: a bound
+`|M(x)| ≤ A√x` would make every zero simple with `1/|ρ ζ′(ρ)| ≤ A` and the normalised metric bounded below (`inv_norm_rho_deriv_le`,
+`hpForm_lower_of_weakMertens`). Read backward: no zero's wave is cancelled by the others, and with Hardy's zeros `M(x)` is not `o(√x)`
+(`mertens_omega_of_zero`, `mertens_not_littleO`). The question of Hilbert–Pólya for Laugesen's operator, how `|ζ′(ρ)|` behaves along all the zeros, is
+the question of how loud the zeros are in Mertens' function.
+
+**Light at level 167, read honestly.** The thesis's chapter 6 equation `β = 137 + Tr[B (β − B)⁻¹] + 1/240` with `B = B₂(167)` says that the inverse coupling
+is a bare value plus the mean number of steps of walkers on the level-167 graph who pay the coupling at every step (`steps_is_mean`); it has exactly one
+solution, `137.036032 < β < 137.036033` (`light_at_167`), which is not the measured `137.035999177(21)`, about 1600 of its errors away (`not_measured`), and
+every `β > 3` is the dressed value of exactly one bare value (`every_coupling`): the walks select nothing; the `137 + 1/240` put in does. Tom's leaky electron
+is a reading; no lattice gauge theory of light coupled to matter is in the file.
+
+**Cleaning again.** Averaging the links and choosing the frames of least jitter never adds jitter, at any scale (`avg_closer`, `clean_again`). Computed, not
+proved: once light's own linear share is taken out, the bite of two turns is 0.04 to 0.05 of the twist at every side from 3 to 8 and at `β = 8, 32, 128`,
+which corrects the 0.3 to 0.7 of 10.65 (that was mostly light's share).
+
+Live figures below: the six mutations that turn the `Gr(3, 8)` seed into `E₈`, with its 240 roots made in the page by the Weyl group; the period-6 ladder of
+determinants, each computed exactly; Mertens' function rebuilt from the zeros' residues, more zeros fitting better.

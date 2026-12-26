@@ -1187,7 +1187,14 @@ same object:
   directions that is geodesic and free of shear; Kerr's quadric has discriminant `(r − i a cos θ)²`, so the hole is a
   point mass seen from a complex distance, and the tree's Kerr metric has `g_tt = Re(2M/(r − i a cos θ)) − 1`
   (`kerr_theorem`, `complex_distance`, `kerr_dt_eq_re`). On a prime's hole the light directions at the equator are the
-  Frobenius roots, and Ramanujan's bound says that point is outside the ring (`ramanujan_iff_outside_ring`). *Tilings.*
+  Frobenius roots, and Ramanujan's bound says that point is outside the ring (`ramanujan_iff_outside_ring`). Dirac's
+  equation on twistor space: every twistor function integrated over the light directions is a massless field of every spin,
+  and Dirac's equation for four components is one hand and its mirror (`weyl_field`, `every_spin`, `dirac_iff`); for Kerr's
+  quadric the residue of `1/Φ` is the spinor `(1, Y₁)/(r − i a cos θ)` along the hole's light, whose first component is the
+  hole's potential (`kerr_spinor`, `kerr_potential_is_spinor`); twistors are the spinors with no twistor part in their
+  derivative (`twistorEq_iff`). A rotor is the direction of a spinor, a hole's two light directions are two rotors, opposite
+  exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`), and spinors glued by `|⟨ψ, ψ′⟩|²` have the
+  rotors' gap at every coupling (`spinor_sheet_gap`). Flat space; the curved equation is not here. *Tilings.*
   The tiles inflate by `φ² = 4 cos²(π/5)`, the fifth rung of the ladder (`inflation_is_ladder`); his spin networks at
   the loop value `φ` keep four spins (`loop_golden`); and a number of `ℚ(√5)` with square `p φ²` forces `p = 5`
   (`golden_prime`). *Focusing.* With Raychaudhuri's equation as a hypothesis, light that starts to converge cannot be
@@ -1544,7 +1551,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   positive-geometry conjecture for the amplituhedron, with a Lean library, was posted on 24 December 2026; the project
   proves that the library's main theorem holds of any true statement (`RH.AmplituhedronCheck.exists_foundations_iff`),
   that one relation displayed in the paper is not the Plücker relation (`henry_relation_fails`), and the lemma that
-  relation was for (`interior_zero_loop`).
+  relation was for (`interior_zero_loop`). The amplituhedron's Grassmannians are lattices: six Fomin–Zelevinsky mutations
+  take the seed of `Gr(3, 8)` to `E₈`, whose companion is the `E₈` lattice, determinant 1 and 240 roots; `Gr(4, 7)` is `E₆`;
+  `Gr(4, 8)` and `Gr(3, 9)` are the elliptic `E₇^(1,1)` and `E₈^(1,1)` (`gr38_typeE8`, `gr38_lattice`, `gr47_typeE6`,
+  `gr48_elliptic_E7`, `gr39_elliptic_E8`). Triality is the shift by two of the six columns of `Gr(3, 6)`, and Lisi's `E₈`
+  triality is that shift on each `D₄` (`lisi_tri_eq_rot2`); `Gr(3, 8)` is two `Gr(3, 6)` and a seam, `E₈` two `D₄` glued, and
+  triality turns the three glue classes, `240 = 48 + 3 · 64` (`halves_D4`, `glueClass_tri`, `glue_root_counts`); up the
+  ladder `Gr(3, b + 4)` the determinant of the all-plus form repeats with period 6, `1, 3, 4, 3, 1, 0`, through `A₂, D₄, E₆,
+  E₈` and the elliptic form (`ladder_periodic`, `ladder_det_mod6`).
 - **One engine under two families of proofs.** OpenAI's proofs and Alpöge's run on the same object, a price on tensors
   placed at points of the plane, and the two prices charge the same width (`RH.PictureJoins.width_eq_w844658`). More on this
   below.
@@ -1851,6 +1865,11 @@ large `η`.
   Lean, are not stated; the tree has Langlands' argument that Ramanujan's bound is the trivial bound on every symmetric
   power (`RH.BilliardBound.ramanujan_iff_symTrivial`).
 - Four statements of transcendence (Schanuel's conjecture and three consequences) are here as statements only.
+- The coupling of light. The thesis's equation `β = 137 + Tr[B (β − B)⁻¹] + 1/240` at level 167 says the inverse
+  coupling is a bare value plus the mean number of steps of walkers who pay the coupling at every step; it has one
+  solution, `137.036032 < β < 137.036033`, which is not the measured `137.035999177(21)`, and every `β > 3` is the dressed
+  value of exactly one bare value, so the walks select none (`steps_is_mean`, `light_at_167`, `not_measured`,
+  `every_coupling`).
 
 ## Check it yourself
 
