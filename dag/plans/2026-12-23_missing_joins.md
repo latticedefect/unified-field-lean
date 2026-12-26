@@ -1476,3 +1476,17 @@ commutative ring), and `RH.LisiTriality.tri` acts by the same rotation on a star
 
 **Not joined.** The two `D₄` of `E₈` are one `Gr(3,6)` each; no single Grassmannian here carries both with the shift (on
 `Gr(3,8)` the shift by two has order 4). The physics reading, generations as the three legs, is a hypothesis.
+
+## 35. Dirac's equation on twistor space, joined to the Kerr hole, 2026-12-26
+
+Tom: "we don't have dirac twistor in here". `Vendor/Whole/Dec26/DiracTwistor/` (`RH.DiracTwistor`, standard axioms, `Axioms.lean`).
+
+**Joined.** `RH.PenroseTwistor.kerr_theorem` says a hole's light directions do not change along `(0, Y, 0, 1)` and `(−Y, 0, 1, 0)`; a function of the
+twistor does not change along the same two (`inc_apply`), and that is Dirac's equation for its integral (`weyl_field`), at every spin (`every_spin`). With
+`Φ = kerrFun a`, the zeros are the hole's light and the residue of `1/Φ` is `(1, Y₁)/(r − i a cos θ)` (`kerr_spinor`), on `complex_distance` and
+`quadric_disc`; the first component is the tree's `g_tt + 1` (`kerr_potential_is_spinor`, on `kerr_dt_eq_re`). The gamma matrices of the thesis
+(`Framework.Relativity.DiracCliffordRep`) make it Dirac's own equation (`dirac_iff`).
+
+**Not joined.** Kerr's quadric as a two-index solution of the twistor equation (Walker and Penrose), which should give `KerrGeodesic`'s Carter constant;
+the photon and graviton of the hole from `1/Φ²`, `1/Φ³` against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree.
+Flat space only; the theorems on twistors are Penrose's, new here in Lean.

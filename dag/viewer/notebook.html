@@ -11586,7 +11586,8 @@ opens is a Wilson loop, so a box that passes the gap&#x27;s test has <code>β &l
 Two turns of different colour leave the third exactly (<code>two_turns_third</code>) and give a floor for one pair of links (<code>two_turn_floor</code>). What ym_gap had found on
 2026-11-23 is on record in <code>TwoTurns.lean</code>: the rotor argument carried to the gauge lattice stops at the lattice&#x27;s noise. <code>FrameNoise.lean</code> reads that
 noise as an error a decoder undoes for free (<code>decode_free</code>) and that costs the whole cell when it is not undone (<code>undecoded_cost</code>); computed, not proved,
-the bite measured after decoding is 0.3 to 0.7 of the twist at every side and does not shrink from <code>β = 4</code> to <code>β = 32</code>. Turok&#x27;s principle read on the
+a bite of 0.3 to 0.7 given here at first was mostly light&#x27;s own share (corrected 2026-12-26); with that taken out, and the links averaged and cleaned again, it is
+0.04 to 0.05 at every side from 3 to 8 at <code>β = 8</code>, <code>32</code>, <code>128</code> (<code>CleanAgain.lean</code>), where the running needs 0.26 for a doubling. Turok&#x27;s principle read on the
 lattice (<code>OnePrinciple.lean</code>) puts the parts in order: steps 1 to 3 are algebra (<code>frame_blind</code>, <code>action_is_square</code>, <code>self_force</code>), 4 and 5 hold above the
 coupling 650000, 7 below <code>1/8</code>; step 6, strong at long distance, is the open one.</p></div><div class="pairs"><div class="pair" data-st="ok"><div class="cell in"><span class="lab">In[2596]:=</span><div class="c"><div class="src"><b>RH.SharedLink.flux_passes</b> · Vendor/Whole/Dec25/WeakCoupling/WallTwist.lean:332</div><pre>theorem flux_passes (hL : 2 ≤ L) (hβ : β ≠ 0) (hτ : τ ≠ d) {κ : Fin 3} (hκ : otherDir d κ = τ) (a : Fin 3) {r t : ℕ} (hr : r ≤ L) (ht : t &lt; r) :
     (wilsonLaw L β)[flux a τ d κ 0 | off (inside L τ d r)] =ᵐ[wilsonLaw L β]
@@ -11709,7 +11710,7 @@ what leaks is a commutator whose loss along its colour is half the square of its
 (<code>box_side_ge</code>); two turns of different colour leave the third, a floor for one pair of links (<code>two_turns_third</code>,
 <code>two_turn_floor</code>); the noise of the frames, which stopped ym_gap&#x27;s rotor route in November, is free to undo
 (<code>decode_free</code>) and costs the whole cell when it is not (<code>undecoded_cost</code>). Computed, not proved: after decoding the bite is
-0.3 to 0.7 of the twist and does not shrink from <code>β = 4</code> to <code>β = 32</code>. In Turok&#x27;s order (<code>OnePrinciple.lean</code>) the open step is
+0.04 to 0.05 at every side from 3 to 8 once light&#x27;s own share is taken out and the links are averaged and cleaned again (<code>CleanAgain.lean</code>; 0.3 to 0.7 here was mostly that share, corrected 2026-12-26). In Turok&#x27;s order (<code>OnePrinciple.lean</code>) the open step is
 the sixth, strong at long distance.</li></ul></div><div class="cell text"><ul><li><b>The area law at weak coupling</b>: that the cost of a centre vortex falls with the area of its cross-section
 (<code>VortexArea</code>), with the no-flux half (<code>NoFluxDecay</code>). At strong coupling it is a theorem for every SU(N), and for the
 blocked SU(2) theory it is a theorem from every coupling (<code>blocked_flux_area</code>). What is missing is the comparison back

@@ -9,8 +9,8 @@ Tom, 2026-12-25: "that's the defect"; "so figure out how to make it work".
 at every coupling) was carried to the gauge lattice in ym_gap on 2026-11-17 and 18, for a general group and to the fourth order: `CommutatorForm.ward_wedge`, `FourthWard`, `TwoSidedWard`, `MixedWard`,
 `PairTrade.family_response_min` (the bound for a family), `ModeGain.gain_of_family`. **It stops there, and why is on record** (`PLAN.md`, row R8; `scratch_onmodel/NOTES.md`, 2026-11-23): turning scalar functions
 gains only in two dimensions; turning links gains in four, but only in frames that are smooth, and the noise of the lattice caps the gain near `0.09 log(1/g)`, where of the size `β` is needed. So it acts only
-where the coupling is already strong, and does not carry the gap from weak to strong coupling. That lab put an independent jitter on every link; with the lattice's own jitter and decoded frames the
-picture is better (`FrameNoise.lean`, computed).
+where the coupling is already strong, and does not carry the gap from weak to strong coupling. That lab put an independent jitter on every link; with the lattice's own jitter, decoded and
+averaged, two turns take the same small amount at every side (`CleanAgain.lean`, computed).
 
 What this file adds is small: the exact form for SU(2) and one pair of links, as a trial function.
 

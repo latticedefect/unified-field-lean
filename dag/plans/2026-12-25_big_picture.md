@@ -3571,7 +3571,8 @@ opens is a Wilson loop, so a box that passes the gap's test has `β < 256 L₀�
 Two turns of different colour leave the third exactly (`two_turns_third`) and give a floor for one pair of links (`two_turn_floor`). What ym_gap had found on
 2026-11-23 is on record in `TwoTurns.lean`: the rotor argument carried to the gauge lattice stops at the lattice's noise. `FrameNoise.lean` reads that
 noise as an error a decoder undoes for free (`decode_free`) and that costs the whole cell when it is not undone (`undecoded_cost`); computed, not proved,
-the bite measured after decoding is 0.3 to 0.7 of the twist at every side and does not shrink from `β = 4` to `β = 32`. Turok's principle read on the
+a bite of 0.3 to 0.7 given here at first was mostly light's own share (corrected 2026-12-26); with that taken out, and the links averaged and cleaned again, it is
+0.04 to 0.05 at every side from 3 to 8 at `β = 8`, `32`, `128` (`CleanAgain.lean`), where the running needs 0.26 for a doubling. Turok's principle read on the
 lattice (`OnePrinciple.lean`) puts the parts in order: steps 1 to 3 are algebra (`frame_blind`, `action_is_square`, `self_force`), 4 and 5 hold above the
 coupling 650000, 7 below `1/8`; step 6, strong at long distance, is the open one.
 
@@ -3583,3 +3584,12 @@ Tom's word; a rank-64 or rank-33 fiber needs another family.
 
 Live figures below: the weights of the 24 Niemeier lattices; the hand and the two charges from one crystal's shares; the shell's metric through the
 horizons; Laugesen's selection of eigenvalues by square integrability.
+
+### 10.66 The night of the 26th: light, neutrino and gravity of a hole are one twistor function
+
+Read 2026-12-26 in source (`PenroseTwistor/KerrTwistor`, `PositiveGeometry/PenroseLightCone`, `HalphenFlow/Graviton`, the thesis's `DiracCliffordRep`); written the same
+night: `Vendor/Whole/Dec26/DiracTwistor/`. Tom: "we don't have dirac twistor in here".
+
+The Kerr theorem and Dirac's equation constrain the same two directions of space-time. So one function `Φ` on twistor space does three things: its zeros are the light of the
+hole (`kerr_shear_free`), the residue of `1/Φ` is a massless spinor along that light (`kerr_spinor`), and the first component of that spinor is the hole's potential, `2M/r` at the
+complex distance (`kerr_potential_is_spinor`). The spin of the hole enters all three only through the place `ia`. Flat space; the curved equation and Carter's constant are next.

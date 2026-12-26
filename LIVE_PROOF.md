@@ -192,8 +192,9 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   The rotor proof (`RH.RotorGap`: turns of two colours leave the third) is not a way across: ym_gap carried it to the gauge lattice in November (`CommutatorForm` to `PairTrade.family_response_min`, `ModeGain`)
   and records that the noise of the lattice caps its gain near `0.09 log(1/g)` (`PLAN.md` row R8, `scratch_onmodel/NOTES.md`). `WeakCoupling/TwoTurns.lean` has the exact form for one pair of links.
   That cap was found with a jitter put on every link by itself. With the lattice's own jitter most of it is a change of frames, which is undone exactly (`WeakCoupling/FrameNoise.lean`, `decode_free`) and costs the
-  whole cell when it is not (`undecoded_cost`). Computed, not proved: in the smoothest frames two turns take 0.3 to 0.5 out of a twist at every side from 2 to 6 at `β = 32`, and as much at `β = 4` and `8` at small
-  sides. Open: a decoder with a bound at every scale, the links averaged and decoded again.
+  whole cell when it is not (`undecoded_cost`). Averaging the links and cleaning them again never adds jitter (`WeakCoupling/CleanAgain.lean`, `clean_again`). Computed, not proved, with
+  light's share taken out: after it two turns take the same 0.04 to 0.05 from a twist at every side from 3 to 8, at `β = 8`, `32` and `128`; before it, 0.004 at the side 8 and `β = 8`. Open: a bound on that bite at every
+  scale, and the same for the wall twist, which carries the whole running, 0.26 for a doubling, where this one carries 0.035.
   Turok's derivation set against this one (`WeakCoupling/OnePrinciple.lean`): the action as one square with one coupling, blind to the frame, acting on itself only through what does not commute, is
   proved; the running is proved above the coupling 650000 and the gap at `β ≤ 1/8`; the stretch between is the open part, in his theory as in this one.
   The glued plaquettes are a Myers–Perry hole (`WeakCoupling/GluedHole.lean`): with each plane read as the plaquette `U = (r + ia)/√(r² + a²)`, `κ r + ½ = ∑ (½tr Uᵢ)²`, the area is

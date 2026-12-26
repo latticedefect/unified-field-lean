@@ -1747,7 +1747,7 @@ large `η`.
   (`box_side_ge`); two turns of different colour leave the third, a floor for one pair of links (`two_turns_third`,
   `two_turn_floor`); the noise of the frames, which stopped ym_gap's rotor route in November, is free to undo
   (`decode_free`) and costs the whole cell when it is not (`undecoded_cost`). Computed, not proved: after decoding the bite is
-  0.3 to 0.7 of the twist and does not shrink from `β = 4` to `β = 32`. In Turok's order (`OnePrinciple.lean`) the open step is
+  0.04 to 0.05 at every side from 3 to 8 once light's own share is taken out and the links are averaged and cleaned again (`CleanAgain.lean`; 0.3 to 0.7 here was mostly that share, corrected 2026-12-26). In Turok's order (`OnePrinciple.lean`) the open step is
   the sixth, strong at long distance.
 - **The area law at weak coupling**: that the cost of a centre vortex falls with the area of its cross-section
   (`VortexArea`), with the no-flux half (`NoFluxDecay`). At strong coupling it is a theorem for every SU(N), and for the

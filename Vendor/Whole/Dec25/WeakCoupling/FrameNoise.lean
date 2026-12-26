@@ -19,21 +19,11 @@ The cost of turning a cell, over `β`, side 8 at `β = 32` on `16⁴`: not decod
 from ½ to 11/2 to zero (ym_gap `IcosianOperators.unitSum_zero`), the Hurwitz units to 5/2, and the quartic moment of twelve directions cancels at the golden rung only (`jitterbug_quartic`); they are the better
 code, but what is left between their frames still pays by the size of the cell.
 
-The bite, `E[J T]²/E[T²]` for the twist `J` of a cell and the two-turn test `T` at a side `ℓ`, per unit of the twist, where the twist itself has the size `β`:
+**Corrected the same day.** This note had a table of what two turns take from a twist, 0.3 to 0.5 at every coupling, and read it as the drop. The test function there carried a multiple of the twist itself, whose
+fluctuation is mostly the part that light has too. With everything linear in the links projected out the numbers are ten times smaller: `CleanAgain.lean` has them. The costs above are not affected.
 
-| `β`, lattice | side 2 | 3 | 4 | 6 | all sides together |
-|---|---|---|---|---|---|
-| 4, `16⁴` | 0.47(3) | 0.40(2) | 0.22(1) | | 0.51(3) |
-| 8, `24⁴` | 0.36(3) | 0.39(3) | 0.34(2) | 0.14(1) | 0.50(3) |
-| 32, `24⁴` | 0.32(7) | 0.43(5) | 0.48(3) | 0.47(3) | 0.70(7) |
-| 8, `12⁴`, not decoded | 0.002(1) | 0.000 | | | 0.011(3) |
-
-So the jitter is what kills the bite, decoding brings it back, and it does not shrink as the coupling weakens. At `β = 32` all sides together give 0.43(4) in a window of half-width 5 and 0.70(7) in one of 10; the running
-of the coupling is 0.26 for one doubling.
-
-**What is not here.** None of the table is proved. The frames that decode depend on the field, so the integration by parts of `TwoTurns.mean_twoTurn` does not apply to them as it stands: the overlap `E[J T]` comes
-out 1.0 to 1.9 times what it would be. And one decoding is not enough: at `β = 8` the bite is down to 0.14 at the side 6, and at `β = 4` the cost of a cell rises from 2.7 at the side 4 to 4.2 at 6 and 8.8 at 8, on `24⁴`.
-Past that size the links have to be averaged and decoded again. A proof needs a decoder with a bound at every scale. No gap follows.
+**What is not here.** None of the costs is proved but the first. The frames that decode depend on the field, so the integration by parts of `TwoTurns.mean_twoTurn` does not apply to them as it stands. One decoding is not
+enough: at `β = 4` the cost of a cell rises from 2.7 at the side 4 to 4.2 at 6 and 8.8 at 8, on `24⁴`. No gap follows.
 -/
 
 set_option autoImplicit false
