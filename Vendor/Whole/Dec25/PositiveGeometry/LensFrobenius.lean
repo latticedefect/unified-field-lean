@@ -41,12 +41,17 @@ prime, with the Legendre symbol of `τ² − 4` in place of its sign, and reads 
   the sign of `D` replaced by its Legendre symbol.
 * **At 167** (`corners_turn_167`, `corners_scale_167`): by Hum167's three inert fields the corners with `0`, `1` and `3`
   triangles all turn (`M¹⁶⁸ = 1`); the corners with `4`, `5`, `6` triangles scale (`M¹⁶⁶ = 1`).
+* **Which primes turn the three basic corners** (`three_inert_iff`, `three_corners_turn`): the corners with `0`, `1` and `3`
+  triangles all turn at `p` exactly when `p ≡ 23` or `47 (mod 60)`; `167 ≡ 47`. From Mathlib's quadratic reciprocity
+  (`ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one`, `_three`, `legendreSym.mul`, `ZMod.exists_sq_eq_neg_one_iff`):
+  `isSquare_neg_three_iff`, `−3` is a square mod `p ∉ {2, 3}` iff `p ≡ 1 (mod 3)`, whose one direction is the tree's
+  `RH.CdData.sq_add_three_sq_eq_zero_of_mod_three`; `isSquare_neg_four_iff`; Chirality's `five_isSquare_iff_vendored`.
 
 **Triviality check.** `frob_root` is Euler's criterion carried through `(2x − P)ᵖ = 2xᵖ − P`; `lucas_frob` is Lucas's
 classical theorem. What is new here is where they are put: on the lens itself (any ring, so the matrix of a bench, not only
 its eigenvalue) and on the amplituhedron point, whose minors decide the prime-by-prime choice (`tri_bench_trace`). The
-167 statements are instances. Not here: a closed form for which primes turn every corner at once (`p ≡ 23, 47 (mod 60)`
-for `t = 0, 1, 3` needs reciprocity for `−3`, not in Mathlib at this pin), and the order of a corner exactly.
+167 statements are instances, and `three_inert_iff` is quadratic reciprocity three times. Not here: the order of a corner
+exactly.
 -/
 
 set_option autoImplicit false
@@ -475,6 +480,101 @@ theorem corners_scale_167 :
   exact ⟨(corner_frob h2 4 (by decide)).1 ⟨43, by decide⟩, (corner_frob h2 5 (by decide)).1 ⟨45, by decide⟩,
     (corner_frob h2 6 (by decide)).1 ⟨52, by decide⟩⟩
 
+/-! ## 9. Which primes turn the three basic corners -/
+
+section ThreeCorners
+
+variable {p : ℕ} [hp : Fact p.Prime]
+
+theorem cast_ne_zero_of_prime {q : ℕ} (hq : q.Prime) (hpq : p ≠ q) : ((q : ℤ) : ZMod p) ≠ 0 := by
+  intro h
+  have h' : ((q : ℕ) : ZMod p) = 0 := by exact_mod_cast h
+  exact hpq ((Nat.prime_dvd_prime_iff_eq hp.out hq).1 ((CharP.cast_eq_zero_iff (ZMod p) p q).1 h'))
+
+/-- Two nonzero residues: the product is a square exactly when both or neither are (`legendreSym.mul`). -/
+theorem isSquare_mul_iff {a b : ℤ} (ha : (a : ZMod p) ≠ 0) (hb : (b : ZMod p) ≠ 0) :
+    IsSquare ((a * b : ℤ) : ZMod p) ↔ (IsSquare (a : ZMod p) ↔ IsSquare (b : ZMod p)) := by
+  have hab : ((a * b : ℤ) : ZMod p) ≠ 0 := by push_cast; exact mul_ne_zero ha hb
+  rw [← legendreSym.eq_one_iff p hab, legendreSym.mul, ← legendreSym.eq_one_iff p ha, ← legendreSym.eq_one_iff p hb]
+  rcases legendreSym.eq_one_or_neg_one p ha with h1 | h1 <;> rcases legendreSym.eq_one_or_neg_one p hb with h2 | h2 <;>
+    norm_num [h1, h2]
+
+/-- `−4` is a square mod an odd prime `p` iff `p ≢ 3 (mod 4)`: the corner with no triangle and `ℚ(i)`. -/
+theorem isSquare_neg_four_iff (hp2 : p ≠ 2) : IsSquare ((-4 : ℤ) : ZMod p) ↔ p % 4 ≠ 3 := by
+  have h2 : ((2 : ℤ) : ZMod p) ≠ 0 := by exact_mod_cast cast_ne_zero_of_prime Nat.prime_two hp2
+  have h4 : ((4 : ℤ) : ZMod p) ≠ 0 := by
+    have e : ((4 : ℤ) : ZMod p) = ((2 : ℤ) : ZMod p) * ((2 : ℤ) : ZMod p) := by push_cast; norm_num
+    rw [e]; exact mul_ne_zero h2 h2
+  have hm1 : ((-1 : ℤ) : ZMod p) ≠ 0 := by push_cast; exact neg_ne_zero.2 one_ne_zero
+  have hsq4 : IsSquare ((4 : ℤ) : ZMod p) := ⟨2, by push_cast; norm_num⟩
+  rw [show (-4 : ℤ) = -1 * 4 by norm_num, isSquare_mul_iff hm1 h4]
+  simp only [hsq4, iff_true]
+  push_cast
+  exact ZMod.exists_sq_eq_neg_one_iff
+
+/-- **`−3` is a square mod a prime `p ∉ {2, 3}` iff `p ≡ 1 (mod 3)`**: the corner with one triangle and `ℚ(√−3)`, from
+quadratic reciprocity for `3` and the value at `−1`. -/
+theorem isSquare_neg_three_iff (hp2 : p ≠ 2) (hp3 : p ≠ 3) : IsSquare ((-3 : ℤ) : ZMod p) ↔ p % 3 = 1 := by
+  haveI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have h3 : ((3 : ℤ) : ZMod p) ≠ 0 := by exact_mod_cast cast_ne_zero_of_prime Nat.prime_three hp3
+  have hm1 : ((-1 : ℤ) : ZMod p) ≠ 0 := by push_cast; exact neg_ne_zero.2 one_ne_zero
+  rw [show (-3 : ℤ) = -1 * 3 by norm_num, isSquare_mul_iff hm1 h3]
+  have hm1' : IsSquare ((-1 : ℤ) : ZMod p) ↔ p % 4 ≠ 3 := by push_cast; exact ZMod.exists_sq_eq_neg_one_iff
+  have h3c : IsSquare ((3 : ℤ) : ZMod p) ↔ IsSquare ((3 : ℕ) : ZMod p) := by simp
+  have hp30 : p % 3 ≠ 0 := by
+    intro h0
+    exact hp3 ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp.out).1 (Nat.dvd_of_mod_eq_zero h0)).symm
+  have hZ3 : IsSquare ((p : ℕ) : ZMod 3) ↔ p % 3 = 1 := by
+    rw [← ZMod.natCast_mod p 3]
+    have hlt : p % 3 < 3 := Nat.mod_lt _ (by norm_num)
+    generalize p % 3 = r at hlt hp30 ⊢
+    interval_cases r
+    · exact absurd rfl hp30
+    · simp only [IsSquare]; decide +revert
+    · simp only [IsSquare]; decide +revert
+  have hodd : p % 2 = 1 := Nat.odd_iff.1 (hp.out.odd_of_ne_two hp2)
+  rw [hm1', h3c]
+  rcases (by omega : p % 4 = 1 ∨ p % 4 = 3) with h4 | h4
+  · rw [ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_one h4 (by norm_num : (3 : ℕ) ≠ 2), hZ3]
+    simp [h4]
+  · rw [ZMod.exists_sq_eq_prime_iff_of_mod_four_eq_three h4 (by norm_num : 3 % 4 = 3) hp3, hZ3]
+    simp [h4]
+
+/-- **The three basic corners are all inert at `p` exactly when `p ≡ 23` or `47 (mod 60)`.** -/
+theorem three_inert_iff (hp2 : p ≠ 2) (hp3 : p ≠ 3) (hp5 : p ≠ 5) :
+    (¬ IsSquare (((0 : ℤ) ^ 2 - 4 : ℤ) : ZMod p) ∧ ¬ IsSquare (((1 : ℤ) ^ 2 - 4 : ℤ) : ZMod p) ∧
+      ¬ IsSquare (((3 : ℤ) ^ 2 - 4 : ℤ) : ZMod p)) ↔ p % 60 = 23 ∨ p % 60 = 47 := by
+  have e0 : ((0 : ℤ) ^ 2 - 4 : ℤ) = -4 := by norm_num
+  have e1 : ((1 : ℤ) ^ 2 - 4 : ℤ) = -3 := by norm_num
+  have e3 : ((((3 : ℤ) ^ 2 - 4 : ℤ)) : ZMod p) = 5 := by norm_num
+  rw [e0, e1, e3, isSquare_neg_four_iff hp2, isSquare_neg_three_iff hp2 hp3,
+    RH.GluedGenus.five_isSquare_iff_vendored p hp2 hp5]
+  have hodd : p % 2 = 1 := Nat.odd_iff.1 (hp.out.odd_of_ne_two hp2)
+  have hp30 : p % 3 ≠ 0 := by
+    intro h0
+    exact hp3 ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp.out).1 (Nat.dvd_of_mod_eq_zero h0)).symm
+  have hp50 : p % 5 ≠ 0 := by
+    intro h0
+    exact hp5 ((Nat.prime_dvd_prime_iff_eq (by norm_num) hp.out).1 (Nat.dvd_of_mod_eq_zero h0)).symm
+  constructor
+  · rintro ⟨h1, h2, h3⟩
+    omega
+  · intro h
+    refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- **At every `p ≡ 23, 47 (mod 60)` the corners with `0`, `1` and `3` triangles all turn**: `M^(p+1) = 1`. -/
+theorem three_corners_turn (h60 : p % 60 = 23 ∨ p % 60 = 47) :
+    red (ZMod p) (corner 0) ^ (p + 1) = 1 ∧ red (ZMod p) (corner 1) ^ (p + 1) = 1 ∧
+      red (ZMod p) (corner 3) ^ (p + 1) = 1 := by
+  have hp2 : p ≠ 2 := by omega
+  have hp3 : p ≠ 3 := by omega
+  have hp5 : p ≠ 5 := by omega
+  obtain ⟨n0, n1, n3⟩ := (three_inert_iff hp2 hp3 hp5).2 h60
+  have nz : ∀ a : ZMod p, ¬ IsSquare a → a ≠ 0 := fun a h h0 => h ⟨0, by rw [h0, mul_zero]⟩
+  exact ⟨(corner_frob hp2 0 (nz _ n0)).2 n0, (corner_frob hp2 1 (nz _ n1)).2 n1, (corner_frob hp2 3 (nz _ n3)).2 n3⟩
+
+end ThreeCorners
+
 end RH.LensFrobenius
 
 #print axioms RH.LensFrobenius.frob_root
@@ -494,3 +594,6 @@ end RH.LensFrobenius
 #print axioms RH.LensFrobenius.conj_root
 #print axioms RH.LensFrobenius.corners_turn_167
 #print axioms RH.LensFrobenius.corners_scale_167
+#print axioms RH.LensFrobenius.isSquare_neg_three_iff
+#print axioms RH.LensFrobenius.three_inert_iff
+#print axioms RH.LensFrobenius.three_corners_turn
