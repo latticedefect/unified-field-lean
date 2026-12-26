@@ -1212,7 +1212,10 @@ same object:
   (`twistor2_eq`, `carter_eq_size`, `carter_const_of_twistor`, `walker_penrose`, `twistor2_flat`). Dirac's equation in the
   curved metric, with rest mass, separates by the same twistor: its eigenvectors are the frame and its eigenvalue
   `r − i a cos θ` the scale, and the equation holds exactly when one constant splits it into two equations in `r` and two in
-  `θ` (`twistor_eigen`, `spinOmega_kerr`, `dirac_separation`). *Tilings.*
+  `θ` (`twistor_eigen`, `spinOmega_kerr`, `dirac_separation`). That constant is the eigenvalue of an operator made of the
+  twistor's imaginary part, which commutes with Dirac's on every spinor field; the square of its symbol is Carter's constant,
+  and on short waves the electron's constant tends to Carter's (`holeOp_eigen`, `holeOp_commutes`, `holeSymb_sq`,
+  `constant_tends_to_carter`). *Tilings.*
   The tiles inflate by `φ² = 4 cos²(π/5)`, the fifth rung of the ladder (`inflation_is_ladder`); his spin networks at
   the loop value `φ` keep four spins (`loop_golden`); and a number of `ℚ(√5)` with square `p φ²` forces `p = 5`
   (`golden_prime`). *Focusing.* With Raychaudhuri's equation as a hypothesis, light that starts to converge cannot be

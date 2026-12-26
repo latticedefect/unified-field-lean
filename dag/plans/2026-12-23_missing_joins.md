@@ -1541,7 +1541,12 @@ complex number `Z(e, γ̇)` is constant. The mass is not in `Z`, and in Cartesia
 eigenvectors (`twistor_eigen`), the scale its eigenvalue `ρ`. On `kerrBL M a`, with rest mass `μ`, the equation holds on the scaled products exactly when one constant splits it (`dirac_separation`), as
 `KerrWave.separation` does for the scalar wave, on the same `mode`. The reason: `μ ρ = μ r − i μ a cos θ` is a function of `r` plus one of `θ`.
 
-**Not joined.** The constant `ℓ` as the eigenvalue of an operator made from `yano` (Carter and McLenaghan), and through it `KerrGeodesic.carter`; the radial pair against `Greybody` and `ModeStability`; the flat
+**The electron's constant is Carter's** (Tom: "Build it from Z's imaginary part and tie its constant to Carter's"; `YanoOperator`, `YanoTable`, `YanoTableK`, `YanoKerr`, `YanoCommute`, `YanoCarter`). `yanoOp` is Carter and
+McLenaghan's operator of a two-form in any metric; for `yano a`, the imaginary part of `Z`, it is `holeOp`. The `ℓ` of `dirac_separation` is its eigenvalue (`holeOp_eigen`, `electron_constant`), and it commutes with
+`dirac` on every `C²` field (`holeOp_commutes`), because the weights `r` and `a cos θ` of its two halves add up to `ρ`. The square of its symbol at a momentum is `KerrGeodesic.carter`, exactly, through
+`carter_eq_size` (`holeSymb_sq`), and on short waves `(ℓ/λ)²` tends to it (`constant_tends_to_carter`).
+
+**Not joined.** The values of `ℓ`; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree (Tom: "self-dual holes wait").
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 

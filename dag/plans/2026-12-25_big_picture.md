@@ -3604,7 +3604,11 @@ source, and it is the one the flat twistor already had.
 
 Dirac's equation in the curved metric separates by the same object (`dirac_separation`). The eigenvectors of `Z` are the frame, its eigenvalue `ρ = r − i a cos θ` is the scale, and the rest mass separates because
 `μ ρ` is a function of `r` plus one of `θ`. The mass of the hole is in the radial equations only: the angular ones do not know it, as `Z` does not. So light, a body and an electron around a spinning hole have
-their hidden constant from one form. Open: the constant of the electron as the eigenvalue of an operator, and its tie to Carter's.
+their hidden constant from one form.
+
+And the electron's constant is the square root of Carter's. The imaginary part `f` of `Z` acts in two ways: on a velocity its size is Carter's constant (`carter_eq_size`), on a spinor it is an operator that commutes
+with Dirac's (`holeOp_commutes`), has the constant of the separation as its eigenvalue (`electron_constant`), and squares, at the level of the symbol, to Carter's constant (`holeSymb_sq`). What Dirac's operator is to
+the wave operator, this one is to Carter's constant. Open: the values the constant takes, and the short waves themselves.
 
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
 exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing"). Glued on a sheet by the chance `|⟨ψ, ψ'⟩|²`, which does not

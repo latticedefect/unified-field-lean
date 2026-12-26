@@ -7,6 +7,7 @@ import Vendor.Whole.Dec26.DiracTwistor.HoleFields
 import Vendor.Whole.Dec26.DiracTwistor.CarterTwistor
 import Vendor.Whole.Dec26.DiracTwistor.WalkerPenrose
 import Vendor.Whole.Dec26.DiracTwistor.DiracSeparation
+import Vendor.Whole.Dec26.DiracTwistor.YanoCarter
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -79,3 +80,17 @@ import Vendor.Whole.Dec26.DiracTwistor.DiracSeparation
 #print axioms RH.DiracTwistor.dirac_kerrSpinor
 #print axioms RH.DiracTwistor.dirac_eq_iff
 #print axioms RH.DiracTwistor.dirac_separation
+#print axioms RH.DiracTwistor.yanoOp_phase
+#print axioms RH.DiracTwistor.yanoSymb_sq
+#print axioms RH.DiracTwistor.cov_yano
+#print axioms RH.DiracTwistor.fVec_kerr
+#print axioms RH.DiracTwistor.holeOp_eq
+#print axioms RH.DiracTwistor.holeOp_eigen
+#print axioms RH.DiracTwistor.electron_constant
+#print axioms RH.DiracTwistor.op1_comm
+#print axioms RH.DiracTwistor.dirac_rows
+#print axioms RH.DiracTwistor.hole_forms
+#print axioms RH.DiracTwistor.holeOp_commutes
+#print axioms RH.DiracTwistor.holeSymb_sq
+#print axioms RH.DiracTwistor.eigenvalue_sq_eq_carter
+#print axioms RH.DiracTwistor.constant_tends_to_carter

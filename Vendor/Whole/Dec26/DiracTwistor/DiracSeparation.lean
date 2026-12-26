@@ -23,8 +23,9 @@ radial equations, through `Δ`: the angular ones, and `ℓ`, know the spin and n
 **Triviality check.** `spinOmega_kerr` is all 64 components of the connection of the actual metric. `dirac_separation` goes both ways; the constant is found, not assumed. The separation is Chandrasekhar's
 (1976), new in the tree.
 
-What is not here: solutions of the two pairs of ordinary equations, and which `ℓ` occur; the operator whose eigenvalue `ℓ` is (Carter and McLenaghan's, built from the imaginary part of `Z`), and so the tie of `ℓ`
-to Carter's constant; that a solution is a finite sum of such spinors; the horizon and the axis, where these coordinates and this frame stop; the charged hole.
+The operator whose eigenvalue `ℓ` is, and the tie of `ℓ` to Carter's constant, are in `YanoKerr.lean`, `YanoCommute.lean` and `YanoCarter.lean`.
+
+What is not here: solutions of the two pairs of ordinary equations, and which `ℓ` occur; that a solution is a finite sum of such spinors; the horizon and the axis, where these coordinates and this frame stop; the charged hole.
 -/
 
 set_option autoImplicit false
