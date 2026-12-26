@@ -150,6 +150,11 @@ FILES = [D25 + f + '.lean' for f in [
     'WeakCoupling/SharedFrame',
     'WeakCoupling/SharedColumn',
     'AbcStacking/ColourCode',
+    'AbcStacking/ColourFlip',
+    'AbcStacking/ColourHole',
+    'WeakCoupling/LinkAdd',
+    'PositiveGeometry/LensSturm',
+    'PositiveGeometry/LensCM',
 ]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
@@ -186,7 +191,8 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
     'condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen three_inert_iff three_corners_turn isSquare_neg_three_iff boost_eq_neg_one_iff sq_eq_neg_one_iff_trace band_ne_zero_iff_rapidity lehmerTau_iff_boost lehmerTau_iff_no_quarter_turn no_quarter_turn_lt deligne_lehmer_iff_rapidity dvd_step_energy boost_line_eq_neg_one_iff bench_quarter_turn_iff'.split() + \
     'tri_index_one picone weights_sum row_form_ge row_form_ground row_form_pos tri_plucker_le_fib fib_attained fib_sharp gauss_mean gauss_circle aeon_life ergo_mean ergo_mean_step time_formula time_from_ergo penrose_process_time weyl_mean meridian_shapes irreducible_is_mean aeon_is_hole flat_aeon aeon_flip exists_eigenfunction_iff ell_eig spectrum_real ell_chain exists_chain_iff real_and_simple hilbertPolya deriv_xiLine_zOf zeroMult_eq_one_iff simple_iff_no_chain third_chainFree krein_eq integral_WD krein_at_zero krein_eq_zero_iff kreinPair_eq_zero kreinForm_span krein_first_pos krein_signs_alternate hpForm_span_pos integral_two_site response_equation psi_le_madeAmp madeAmp_le heat_ge_defect madeAmp_pair temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind'.split() + \
     'sky_moebius ball_stays_round boost_sky boost_trace vacuum_sky rp_iff_sky_turns hole_sky_turn hole_sky_returns self_dual strength_sum flat_iff_round modular_graviton colour_eq_height over_iff twelve_neighbours baryon_steps confinement word_steps drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform det_triMat row_det lap_det ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i kerr_censorship kerr_trapped_iff_J mp_penrose bkl_locality_gowdy h6i_full bs3_mixmaster horizonArea_eq kretschmann_invariant kerr_kretschmann_weyl penrose_kerr_komar gap_and_area_law bs5_rotors bs2B_gauss'.split() + \
-    'many_links quad_form edgeCost_aligned col_cost column_fraction columnDrop_ge columnDrop_uniform weight_le_size gap_is_distance card_lightest tetracode_gap golay_weights golay_gap golay_count heals tetracode_perfect'.split()
+    'many_links quad_form edgeCost_aligned col_cost column_fraction columnDrop_ge columnDrop_uniform weight_le_size gap_is_distance card_lightest tetracode_gap golay_weights golay_gap golay_count heals tetracode_perfect'.split() + \
+    'flip_zero flip_one balanced_share cold_confines hot_frees tetracode_flip golay_flip glue_bijOn crystals_are_E8 hole_is_four_crystals every_hole_is_four_crystals universe_is_four_crystals drops_add framed_link_ge columnDrop_grows columnDrop_grows_uniform chain_ldl chain_index shift_antitone lap_index_moves mode_index sqrt_frob sqrt_neg_two_split fib_ranks_of_rule hum167_of_rule'.split()
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -644,7 +650,11 @@ turned current over <span class="mono">β</span> times the move's cost, and a pl
 <span class="mono">4n + 2</span> plaquettes, not <span class="mono">6n</span>, and its drop is at least <span class="mono">m²n²/((4n + 2)(2n + 1 + 1/β))</span>, rising with
 <span class="mono">n</span> toward <span class="mono">m²/8</span> (<code>col_cost</code>, <code>columnDrop_ge</code>, <code>columnDrop_uniform</code>). In a sheet or a cube the frames
 disagree by the flux around loops: the obstruction is the field strength itself, small at weak coupling (computed, about <span class="mono">1.6/β</span> per plane; not proved).</p>
-<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform many_links quad_form edgeCost_aligned col_cost column_fraction columnDrop_ge columnDrop_uniform"></div></div></div>
+<p class="note"><b>Drops add.</b> Two links that share no plaquette, averaged with the others held, do not feel each other: their drops add exactly (<code>drops_add</code>). In a colour frame
+the other links carry, each link drops at least <span class="mono">m²/(18 + 6/β)</span> (<code>framed_link_ge</code>), so a column of <span class="mono">n</span> links drops at least
+<span class="mono">⌈n/2⌉</span> times that, growing without bound where one common turn levels off at <span class="mono">m²/8</span> (<code>columnDrop_grows</code>,
+<code>columnDrop_grows_uniform</code>: <span class="mono">⌈n/2⌉/73</span> from <span class="mono">β = 256</span>). The drop at the first scale is extensive; the next spacing is open.</p>
+<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform many_links quad_form edgeCost_aligned col_cost column_fraction columnDrop_ge columnDrop_uniform drops_add framed_link_ge columnDrop_grows columnDrop_grows_uniform"></div></div></div>
 </section>
 
 <section id="charges"><h2>Two static charges and the sheet between them</h2>
@@ -946,7 +956,16 @@ no colour.</p><div class="stl" data-names="colour_eq_height over_iff twelve_neig
 (<code>tetracode_gap</code>); the ternary Golay code has <span class="mono">264, 440, 24</span> words of weights <span class="mono">6, 9, 12</span> and gap 6
 (<code>golay_weights</code>, <code>golay_gap</code>), with <span class="mono">194832 = 196560 − 24 · 72</span> (<code>golay_count</code>). A code heals faults (<code>heals</code>), and
 the tetracode is perfect: every word is one fault from exactly one codeword (<code>tetracode_perfect</code>). Conway and Sloane's construction, known; not a mass gap of a
-field.</p><div class="stl" data-names="weight_le_size gap_is_distance card_lightest tetracode_gap golay_weights golay_gap golay_count heals tetracode_perfect"></div></div></section>
+field.</p><div class="stl" data-names="weight_le_size gap_is_distance card_lightest tetracode_gap golay_weights golay_gap golay_count heals tetracode_perfect"></div></div>
+<div class="card" style="margin-top:14px"><h3>At a hole's complex time the flip is the Fourier transform of the colours, and four crystals are E₈</h3><p class="note" style="margin-top:0">Weight
+the places of a layer by <span class="mono">e^{−πy|v|²}</span>, <span class="mono">y</span> a height on the modular axis as a hole's time is: the flip <span class="mono">y ↦ 1/y</span>
+acts on the three colour shares by the Fourier transform of <span class="mono">ℤ/3</span> (<code>flip_zero</code>, <code>flip_one</code>); cold freezes colour out, heat makes the colours
+alike (<code>cold_confines</code>, <code>hot_frees</code>), and the corner <span class="mono">i</span> is the balance, a colour carrying <span class="mono">(√3 − 1)/2</span> of the share of no
+colour (<code>balanced_share</code>); the tetracode and the Golay code are what the flip does not see (<code>tetracode_flip</code>, <code>golay_flip</code>). Four crystals glued by the
+tetracode are <span class="mono">E₈</span> state for state (<code>glue_bijOn</code>, <code>crystals_are_E8</code>), and for the hole of time <span class="mono">y</span>,
+<span class="mono">M⁴ − M²a² + a⁴</span> is <span class="mono">E₈</span>'s theta function times the fourth power of the hole's size (<code>hole_is_four_crystals</code>,
+<code>every_hole_is_four_crystals</code>), the height of the stacking peak of the universe of that time (<code>universe_is_four_crystals</code>). Known identities, a new statement about a hole;
+not the deconfinement of quarks.</p><div class="stl" data-names="flip_zero flip_one balanced_share cold_confines hot_frees tetracode_flip golay_flip glue_bijOn crystals_are_E8 hole_is_four_crystals every_hole_is_four_crystals universe_is_four_crystals"></div></div></section>
 
 <section id="thresholds"><h2>Thresholds, and one lemma for three bodies</h2>
 <div class="card" style="margin-top:14px"><h3>A gap above zero, in five places</h3><p class="note" style="margin-top:0">A rational point of a scaling-minimal elliptic curve has height <span class="mono">0</span> or at least <span class="mono">c log H(E)</span>, one
@@ -1061,7 +1080,13 @@ pivots, the minors by the frieze's recursion.</p>
 <div class="card" style="margin-top:14px"><p class="note" style="margin:0">And its determinant: the tridiagonal matrix with <span class="mono">a</span> on the diagonal and
 <span class="mono">−1</span> beside it has the continuant as determinant (<code>det_triMat</code>), the row of a triangulation has determinant <span class="mono">−1</span>, the sign
 of its bench (<code>row_det</code>), and taken <span class="mono">m</span> times around <span class="mono">(−1)^m</span>, with <span class="mono">m</span> negative squares
-(<code>lap_det</code>).</p><div class="stl" data-names="det_triMat row_det lap_det"></div></div></section>
+(<code>lap_det</code>).</p><div class="stl" data-names="det_triMat row_det lap_det"></div></div>
+<div class="card" style="margin-top:14px"><p class="note" style="margin:0">For every chain of lenses whose ray never sits on the axis, the number of negative squares is the number of
+times the ray crosses the axis (<code>chain_index</code>, by Lagrange's completion of squares, <code>chain_ldl</code>; Jacobi and Sturm, the discrete Morse index, the Gouy phase); raising the
+powers can only lower it (<code>shift_antitone</code>), and on the row taken <span class="mono">m</span> times around it falls from <span class="mono">m</span> to <span class="mono">0</span>
+(<code>lap_index_moves</code>). The tree's five Frobenius lemmas are one rule (<code>sqrt_frob</code>, <code>fib_ranks_of_rule</code>, <code>hum167_of_rule</code>), with
+<span class="mono">√−2</span> split at <span class="mono">p ≡ 1, 3 (mod 8)</span> the statement it lacked (<code>sqrt_neg_two_split</code>).</p>
+<div class="stl" data-names="chain_ldl chain_index shift_antitone lap_index_moves mode_index sqrt_frob sqrt_neg_two_split fib_ranks_of_rule hum167_of_rule"></div></div></section>
 
 <section id="running"><h2>The running of the coupling in Root II</h2>
 <div class="card"><p style="margin-top:0" class="note">For the quantised metric the coupling runs to zero at every time. If the lattices have limit fields and the

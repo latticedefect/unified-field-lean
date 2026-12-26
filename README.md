@@ -673,10 +673,11 @@ same object:
   `m²/(18 + 6/β)`, at least `1/73` from `β = 256` (`linkDrop_ge_sq`, `linkDrop_uniform`); at larger spacings a move of
   many links needs the colour frames of its sites to agree, which in a gauge field they do not. Along one line they
   agree exactly: a column of `n` links turned in one colour costs `4n + 2` plaquettes, not `6n`, and its drop is at
-  least `m²n²/((4n + 2)(2n + 1 + 1/β))`, rising toward `m²/8` (`col_cost`, `columnDrop_ge`); in a sheet or a cube the
-  frames disagree by the flux around loops (`many_links`, `quad_form`), so the obstruction to a drop at every scale is
-  the field strength itself, small at weak coupling (computed, about `1.6/β` per plane; not proved). The mass gap is
-  not proved.
+  least `m²n²/((4n + 2)(2n + 1 + 1/β))`, rising toward `m²/8` (`col_cost`, `columnDrop_ge`), and since links that share
+  no plaquette add their drops exactly, every second link counts and the column's floor grows without bound,
+  `⌈n/2⌉ m²/(18 + 6/β)` (`drops_add`, `columnDrop_grows`); in a sheet or a cube the frames disagree by the flux around
+  loops (`many_links`, `quad_form`), so the obstruction to a drop at every scale is the field strength itself, small at
+  weak coupling (computed, about `1.6/β` per plane; not proved). The mass gap is not proved.
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
@@ -1053,16 +1054,21 @@ same object:
   exactly when its colours add to zero (`RH.ColourStack.colour_eq_height`, `twelve_neighbours`, `baryon_steps`,
   `confinement`). Glued by a code over `ℤ/3`, the code's distance is the gap of the coloured states: 3 for the
   tetracode, 6 for the ternary Golay code, and the tetracode repairs every single fault (`gap_is_distance`,
-  `golay_gap`, `tetracode_perfect`; Conway and Sloane's construction, read with colours). Gauss's integral is `π` over
-  the arithmetic–geometric mean (`RH.GaussMean.gauss_mean`, `gauss_circle`), and it is the reason in physics that the
-  complex time lacked: the integral over the latitudes of the ergosurface is `π/agm(√(M² − a²), M)`, the time is a
-  ratio of two such integrals, `y = agm(D, M)/agm(a, M)`, Penrose's process runs it up, and the Weyl curvature over
-  each horizon and the irreducible mass are such means (`ergo_mean`, `time_formula`, `penrose_process_time`,
-  `weyl_mean`, `irreducible_is_mean`). An aeon of conformal cyclic cosmology with curvature `K` lasts the conformal
-  time `π/agm(2, √(2 − K))`, the ergosurface integral of the hole of mass 2 and spin `√(2 + K)`, the flat aeon being
-  the hole at the time 1 (`aeon_life`, `aeon_is_hole`, `flat_aeon`): equal numbers, not a map between the space-times.
-  Halphen's system and its theta solution are in the literature; the joins to the tree's metric, its Frey curve and its
-  `Δ` are new.
+  `golay_gap`, `tetracode_perfect`; Conway and Sloane's construction, read with colours). At a hole's complex time `y`
+  the flip `y ↦ 1/y` acts on the three colour shares of a layer by the Fourier transform of `ℤ/3`: cold freezes colour
+  out, heat makes the colours alike, and the corner `i` is the balance, a colour carrying `(√3 − 1)/2` of the share of
+  no colour (`flip_zero`, `cold_confines`, `hot_frees`, `balanced_share`); four crystals glued by the tetracode are
+  `E₈` state for state, and for every hole `M⁴ − M²a² + a⁴` is `E₈`'s theta function at its time times the fourth power
+  of its size (`crystals_are_E8`, `hole_is_four_crystals`), the height of the stacking peak of the universe of that
+  time (`universe_is_four_crystals`). Gauss's integral is `π` over the arithmetic–geometric mean
+  (`RH.GaussMean.gauss_mean`, `gauss_circle`), and it is the reason in physics that the complex time lacked: the
+  integral over the latitudes of the ergosurface is `π/agm(√(M² − a²), M)`, the time is a ratio of two such integrals,
+  `y = agm(D, M)/agm(a, M)`, Penrose's process runs it up, and the Weyl curvature over each horizon and the irreducible
+  mass are such means (`ergo_mean`, `time_formula`, `penrose_process_time`, `weyl_mean`, `irreducible_is_mean`). An
+  aeon of conformal cyclic cosmology with curvature `K` lasts the conformal time `π/agm(2, √(2 − K))`, the ergosurface
+  integral of the hole of mass 2 and spin `√(2 + K)`, the flat aeon being the hole at the time 1 (`aeon_life`,
+  `aeon_is_hole`, `flat_aeon`): equal numbers, not a map between the space-times. Halphen's system and its theta
+  solution are in the literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
 - **Coley's open problems, stated against the tree.** A. A. Coley's survey (arXiv:1710.02105) where the tree has the
   objects. P13, the Bianchi IX attractor: the past attractor lies in the Mixmaster attractor for every generic vacuum
   Bianchi IX universe, with no hypothesis of expansion, because the tree also has Lin and Wald's recollapse
@@ -1439,7 +1445,10 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   with the ray as its null vector (`RH.LensIndex.tri_index_one`, `picone`, `row_form_ge`). Every Plücker coordinate of
   the triangulation's point of `Gr(2, n)` is at most `F(n − 1)`, attained by the zigzags (`tri_plucker_le_fib`,
   `fib_attained`). Its determinant is `−1`, the sign of the bench, and `(−1)^m` taken `m` times around, with `m`
-  negative squares (`RH.LensDet.row_det`, `lap_det`).
+  negative squares (`RH.LensDet.row_det`, `lap_det`). For every chain of lenses the negative squares are the times the
+  ray crosses the axis, the discrete Morse index (`RH.LensSturm.chain_index`; Jacobi and Sturm), and raising the powers
+  lowers it, from `m` to `0` on the row taken `m` times around (`shift_antitone`, `lap_index_moves`); the tree's
+  Frobenius lemmas are one rule, with `√−2` split at `p ≡ 1, 3 (mod 8)` new (`RH.LensCM.sqrt_neg_two_split`).
 - **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
   (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
   Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`
