@@ -13540,6 +13540,8 @@ import Vendor.Whole.Dec25.PositiveGeometry.LensFrobenius
 import Vendor.Whole.Dec25.PositiveGeometry.LensIndex
 import Vendor.Whole.Dec25.PositiveGeometry.LensLaps
 import Vendor.Whole.Dec25.PositiveGeometry.LensDet
+import Vendor.Whole.Dec25.PositiveGeometry.LensSturm
+import Vendor.Whole.Dec25.PositiveGeometry.LensCM
 import Vendor.Whole.Dec25.HalphenFlow.ClosedUniverse
 import Vendor.Whole.Dec25.HalphenFlow.UniverseLife
 import Vendor.Whole.Dec25.HalphenFlow.Halphen
