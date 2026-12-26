@@ -5,6 +5,7 @@ import Vendor.Whole.Dec26.DiracTwistor.RotorSpinor
 import Vendor.Whole.Dec26.DiracTwistor.SpinorSheet
 import Vendor.Whole.Dec26.DiracTwistor.HoleFields
 import Vendor.Whole.Dec26.DiracTwistor.CarterTwistor
+import Vendor.Whole.Dec26.DiracTwistor.WalkerPenrose
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -55,3 +56,14 @@ import Vendor.Whole.Dec26.DiracTwistor.CarterTwistor
 #print axioms RH.DiracTwistor.carter_is_twistor
 #print axioms RH.DiracTwistor.carter_is_rotors
 #print axioms RH.DiracTwistor.carter_zero_iff
+#print axioms RH.DiracTwistor.covDeriv_two_form
+#print axioms RH.DiracTwistor.coordPartial_BL
+#print axioms RH.DiracTwistor.hasDerivAt_form
+#print axioms RH.DiracTwistor.size_const
+#print axioms RH.DiracTwistor.yano_eq
+#print axioms RH.DiracTwistor.yanoDual_eq
+#print axioms RH.DiracTwistor.twistor2_eq
+#print axioms RH.DiracTwistor.carter_eq_size
+#print axioms RH.DiracTwistor.carter_const_of_twistor
+#print axioms RH.DiracTwistor.walker_penrose
+#print axioms RH.DiracTwistor.twistor2_flat

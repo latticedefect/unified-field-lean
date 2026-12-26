@@ -17,7 +17,7 @@ The derivative of a spinor `(ω₀, ω₁)` is eight numbers. Two of them make D
 **Triviality check.** `twistorEq_iff` has content in one direction: that the equations force the two free numbers to be the same everywhere. The theorem is Penrose's, known; new in the tree.
 
 What is not here: curved space, where the twistor equation has few solutions, and Kerr's quadric as a solution of the same equation with two indices (Walker and Penrose, 1970),
-which is the reason for Carter's constant; at `M = 0` that is `CarterTwistor.lean`.
+which is the reason for Carter's constant: `CarterTwistor.lean` at `M = 0` and `WalkerPenrose.lean` with the mass on.
 -/
 
 set_option autoImplicit false

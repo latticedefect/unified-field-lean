@@ -22,7 +22,7 @@ the hole's two rotors.
 **Triviality check.** `carter_is_twistor` is not put in: one side is the tree's constant in spheroidal coordinates, the other a polynomial on twistors. `carter_light` is `radial_equation` with a
 difference of squares.
 
-What is not here: `carter_is_twistor` with mass, which needs the two-index twistor equation in curved space (Walker and Penrose's own theorem); bodies with rest mass.
+What is not here: the same with mass, and bodies with rest mass, which are in `WalkerPenrose.lean`.
 -/
 
 set_option autoImplicit false

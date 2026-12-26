@@ -1201,7 +1201,12 @@ same object:
   hole's potential (`kerr_spinor`, `kerr_potential_is_spinor`); twistors are the spinors with no twistor part in their
   derivative (`twistorEq_iff`). A rotor is the direction of a spinor, a hole's two light directions are two rotors, opposite
   exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`), and spinors glued by `|⟨ψ, ψ′⟩|²` have the
-  rotors' gap at every coupling (`spinor_sheet_gap`). Flat space; the curved equation is not here. *Tilings.*
+  rotors' gap at every coupling (`spinor_sheet_gap`). The powers of `1/Φ` are the hole's field at every whole spin: Coulomb's
+  law from the complex place `ia`, and the Weyl curvature of the curved hole (`hole_photon`, `hole_graviton_is_weyl`). In the
+  curved metric, for every mass and spin, the two-index twistor made of the same `Φ` solves Walker and Penrose's equation, and
+  Carter's constant is its size on the velocity of any body, conserved by that equation alone; the mass is not in the twistor
+  (`twistor2_eq`, `carter_eq_size`, `carter_const_of_twistor`, `walker_penrose`, `twistor2_flat`). Dirac's own equation in the
+  curved metric is not here. *Tilings.*
   The tiles inflate by `φ² = 4 cos²(π/5)`, the fifth rung of the ladder (`inflation_is_ladder`); his spin networks at
   the loop value `φ` keep four spins (`loop_golden`); and a number of `ℚ(√5)` with square `p φ²` forces `p = 5`
   (`golden_prime`). *Focusing.* With Raychaudhuri's equation as a hypothesis, light that starts to converge cannot be

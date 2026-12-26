@@ -1531,8 +1531,13 @@ conjugate is a uniform rotor (`map_hopf`, on `exists_leftMul`'s group), the ener
 (`hole_graviton_is_weyl`), which `kerr_kretschmann_weyl` ties to the curved metric. For light at `M = 0` `KerrGeodesic.carter` is `ṫ² |Φ|²/(1 + |Y|²)²` (`carter_is_twistor`) and the product
 of the light's energies with the hole's two rotors (`carter_is_rotors`), zero exactly along one of them (`carter_zero_iff`); with mass, `radial_equation` is such a product (`carter_light`).
 
-**Not joined.** `carter_is_twistor` with mass: Walker and Penrose's theorem, the two-index twistor equation in curved space; the flat field of spin two against
-`RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree.
+**With the mass on** (Tom: "Prove Carter's constant from the twistor with mass on"; `CurvedTwistor`, `CurvedAlgebra`, `YanoConstant`, `WalkerPenrose`). On the tree's `kerrBL M a` and its `covDeriv`,
+`Z = (r − i a cos θ)(A + i B)` solves the two-index twistor equation for every mass (`twistor2_eq`), with `ξ = ∂_t` on the right side. `KerrGeodesic.carter` is the size of its imaginary part on the
+velocity, for light and for bodies (`carter_eq_size`), so it is conserved by the equation alone (`carter_const_of_twistor`), a second proof beside `hasDerivAt_carter`. `walker_penrose`: along light the
+complex number `Z(e, γ̇)` is constant. The mass is not in `Z`, and in Cartesian components `Z` is the coefficients of `kerrFun`'s quadric (`twistor2_flat`, `quadric_place`).
+
+**Not joined.** Dirac's equation in the curved metric, which `Z` should separate (Chandrasekhar); the flat field of spin two against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is
+not in the tree (Tom: "self-dual holes wait").
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 
 **Added the same night (Tom: "the grasmanians are glued together", "Prove them"),** `GrassmannCluster/Seam.lean`: the

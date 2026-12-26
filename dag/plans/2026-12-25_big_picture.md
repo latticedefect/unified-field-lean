@@ -3596,7 +3596,11 @@ complex distance (`kerr_potential_is_spinor`). The spin of the hole enters all t
 
 It holds at every spin (Tom: "keep going roger penrose"): the power `1/Φ^{s+1}` is the hole's field of spin `s`, with one component along its own light, the complex distance to the power `−(s + 1)`. The photon is
 Coulomb's law from the place `ia` (`hole_photon`), and the graviton of flat space is already the Weyl curvature of the curved hole (`hole_graviton_is_weyl`). Carter's hidden constant is the size of the same `Φ` on
-the light, and so the product of the light's energies with the hole's two rotors (`carter_is_rotors`, at `M = 0`; `carter_light` with mass). Open: the same in the curved metric, by the two-index twistor equation.
+the light, and so the product of the light's energies with the hole's two rotors (`carter_is_rotors`, at `M = 0`; `carter_light` with mass).
+
+In the curved metric it is the same twistor. The two-index form of `Φ` has no mass in it and solves the twistor equation of the hole of every mass (`twistor2_eq`); the right side of that equation is the symmetry
+of time, and the size of the form on a velocity is Carter's constant, for light and for bodies (`carter_eq_size`, `carter_const_of_twistor`). So the energy and the hidden constant of a spinning hole have one
+source, and it is the one the flat twistor already had. Open: Dirac's equation in the curved metric.
 
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
 exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing"). Glued on a sheet by the chance `|⟨ψ, ψ'⟩|²`, which does not
