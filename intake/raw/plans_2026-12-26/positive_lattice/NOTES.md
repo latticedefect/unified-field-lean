@@ -23,3 +23,15 @@ infinite cluster type are elliptic: the root system gains exactly two null direc
 E₈ is the Mordell–Weil lattice of a rational elliptic surface with irreducible fibers, its 240 roots the 240 sections of
 height 2 (Oguiso–Shioda): the first rung of the rank maze (rank33_search/NOTES.md, "The maze"). The next rung, the K3,
 comes from gluing, which none of these Grassmannians does.
+
+## In Lean (2026-12-26, Tom: "Prove it in Lean")
+`Vendor/Whole/Dec26/GrassmannCluster/GrassmannE8.lean`, namespace `RH.GrassmannCluster`, standard axioms (`axioms.out`),
+every matrix fact by kernel `decide`. `mutate` (Fomin–Zelevinsky), `companion` (2I − |B|), `grid a b` (the rectangle
+seed of `Gr(a + 1, a + b + 2)`, mutable part).
+- `gr38_typeE8`: `mutateList [0, 1, 6, 7, 2, 3] (grid 2 4)` has companion `CartanMatrix.E₈.submatrix σ8⁻¹ σ8⁻¹`
+  (shortest path, by breadth-first search). `gr38_lattice`: its determinant is 1, its diagonal 2, and it has exactly 240
+  vectors of norm 2, from the tree's `RH.E8Hodge.e8_unimodular_vendored` and `e8_roots_card_vendored` by reindexing
+  (`form_companion_B6`, `roots_companion_B6`).
+- `gr47_typeE6`: `mutateList [0, 1, 5] (grid 2 3)` is `E₆`; `grid_transpose_3_2`: `Gr(4,7)`'s seed is `Gr(3,7)`'s transposed.
+- `gr48_elliptic_E7`, `gr39_elliptic_E8`: the quasi-Cartan companions `A48`, `A39` of `grid 3 3`, `grid 2 5` satisfy
+  `Pᵀ A P = E ⊕ 0 ⊕ 0` with `P Q = 1`.
