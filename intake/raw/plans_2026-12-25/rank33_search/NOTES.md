@@ -350,4 +350,13 @@ surface `A` with `T(A) ≅ T(X₁₁₅₂)`, and then `NS(A) ≅ T'` (same genu
   `19²·23·43²·39451²`. So X₁₁₅₂'s twist field `ℚ(√−32231467)` is `ℚ(√(j−1728))`, E's Cartan field, and `T(X₁₁₅₂)(1) ≅
   χ ⊗ Sym²(ρ_E)` on these primes. Since NS is defined over ℚ, Galois acts on `A_T` trivially, so the sign of the flip at 2
   equals the sign at 3 (both are `det` on `T`): E's mod-8 and mod-3 Cartan characters agree, and E gives a rational point
-  of `X_ns⁺(24)` over `(46, −312)`. Not done: which of the twelve quartic points it is (needs the degree-96 `j`-map).
+  of `X_ns⁺(24)` over `(46, −312)`.
+- **Pinned (Tom: "Pin the point").** LMFDB's `j`-map of `24.96.3.iz.1` (`modcurve_modelmaps`, two forms of degree 25,
+  `j = 2¹⁵3³·N/D`; carried over in chunks and checked against LMFDB's `md5` of both strings, `0cd84cf2…` and `df88a1bd…`),
+  evaluated at the twelve points: **X₁₁₅₂ is `(−7 : 1 : 4)` and `(4 : 1 : 4)`**, the only non-CM pair, `j = j(E)` exactly.
+  The others: `(−2:0:1), (1:0:1)` `j = 0` (`D = −3`, over the origin of `y² = x³ + 8`); `(0:1:0), (1:1:0)` `D = −19`;
+  `(−1:0:1), (0:0:1)` `D = −43`; `(1:−1:0), (2:1:0)` `D = −67`; `(−4:4:1), (7:4:1)` `D = −163`. Each pair is swapped by
+  `w : (x:y:z) ↦ (y − z − x : y : z)`, which preserves the quartic and the `j`-map (both checked exactly): the deck involution
+  of `X_ns⁺(24) → y² = x³ + 8`, the golden flip at one prime. The CM point `D = −11` of `y² = x³ + 8` (over `(2, −4)`,
+  `j = −32768`) does not lift: 3 splits in `ℚ(√−11)`. So the six rational points of `y² = x³ + 8` that lift are the five CM
+  discriminants inert at 2 and not split at 3 and X₁₁₅₂'s curve, and the period curve's twelve small points are their lifts.
