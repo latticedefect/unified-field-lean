@@ -3,6 +3,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.OneCoupling
 import Vendor.Whole.Dec26.JitterbugPhase.SelfAdjust
 import Vendor.Whole.Dec26.JitterbugPhase.LightRung
 import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
+import Vendor.Whole.Dec26.JitterbugPhase.EdgeOfLight
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -56,3 +57,9 @@ import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
 #print axioms RH.JitterbugPhase.centre_creased
 #print axioms RH.JitterbugPhase.rest_selected
 #print axioms RH.JitterbugPhase.hard_six
+#print axioms RH.JitterbugPhase.edge_rule
+#print axioms RH.JitterbugPhase.breaks_is_edge
+#print axioms RH.JitterbugPhase.corners_count
+#print axioms RH.JitterbugPhase.corners_even
+#print axioms RH.JitterbugPhase.triangles_even
+#print axioms RH.JitterbugPhase.oneCopy_eq
