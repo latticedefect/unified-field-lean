@@ -247,3 +247,12 @@ over 223 < p ≤ X, one FFT correlation per prime (tool `scripts/rank33/twist_pr
 - So quadratic base change adds 1 at the 41,583 hole quadratics and 0 at every small q: 17 → 18, not 17 → 34. This is the
   Noether–Lefschetz count of job D seen in the Frobenius traces. A rank-64 fiber would need a family of generic rank about
   32, which no base change of this fibration gives at these q.
+- The rank-16 fibration of #6782 (ICARM commentary; Sage, stdout): fibers one I₂ at T = −1/8 and 22 I₁, smooth at ∞,
+  no torsion, so ρ = 2 + 1 + 16 = 19 and its Mordell–Weil lattice has det 1152/2 = 576 and heights ≥ 3.5: rootless, so
+  neither E₈ ⊕ E₈ nor D₁₆⁺ (det 1, 480 roots). The E₈ ⊕ E₈ of a K3 is in H²(X, ℤ) = U³ ⊕ E₈(−1)², not in its sections.
+
+**All runs stopped 2026-12-26 00:47** (Tom: "stop all the runs and lets recalibrate"). The predictor stopped in box Bm at
+b = 670,000 of 10⁶: best survivor S1 = 13.52 at T = −2843563/530267 (over 211 < p ≤ 10⁴; #6534 scores 13.51 and #4239
+12.51 there), not rescored to 10⁶ primes, survivors in the session scratchpad only. The two full 2-descents on #4239 (PARI
+`ellrank`, Sage `simon_two_descent`) were stopped after 33 minutes with no output, so whether record-scale points can be
+certified here is still open.
