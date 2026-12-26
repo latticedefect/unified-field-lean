@@ -23,7 +23,9 @@ moves a value by no more than the larger of its two effects, `aω`, full at the 
 
 **Triviality check.** `AngSol` asks for the two equations of `dirac_separation`, boundedness and not being zero. Completeness of the polynomial pairs is proved (`polι_dense`), and is what excludes other values.
 
-What is not here: that with spin each of the numbers still has a solution near it; the values as functions of `aω` and `aμ`; the radial equations.
+That with spin each of the numbers still has a value near it is in `AngularEach.lean`, and that it is one value in `AngularOne.lean`.
+
+What is not here: the values as functions of `aω` and `aμ`; the radial equations.
 -/
 
 set_option autoImplicit false

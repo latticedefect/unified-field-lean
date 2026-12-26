@@ -11,6 +11,7 @@ import Vendor.Whole.Dec26.DiracTwistor.YanoCarter
 import Vendor.Whole.Dec26.DiracTwistor.AngularValues
 import Vendor.Whole.Dec26.DiracTwistor.ShortWaves
 import Vendor.Whole.Dec26.DiracTwistor.SelfDualKerr
+import Vendor.Whole.Dec26.DiracTwistor.AngularOne
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -126,3 +127,11 @@ import Vendor.Whole.Dec26.DiracTwistor.SelfDualKerr
 #print axioms RH.DiracTwistor.spin_is_a_move
 #print axioms RH.DiracTwistor.self_dual_hole_vacuum
 #print axioms RH.DiracTwistor.self_dual_hole_curvature
+#print axioms RH.DiracTwistor.exists_limit_value
+#print axioms RH.DiracTwistor.poleVec_norm
+#print axioms RH.DiracTwistor.limit_is_solution
+#print axioms RH.DiracTwistor.value_near_each
+#print axioms RH.DiracTwistor.polT_simple
+#print axioms RH.DiracTwistor.no_two
+#print axioms RH.DiracTwistor.exactly_one
+#print axioms RH.DiracTwistor.only_one

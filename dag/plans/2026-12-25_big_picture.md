@@ -3610,7 +3610,8 @@ And the electron's constant is the square root of Carter's. The imaginary part `
 with Dirac's (`holeOp_commutes`), has the constant of the separation as its eigenvalue (`electron_constant`), and squares, at the level of the symbol, to Carter's constant (`holeSymb_sq`). What Dirac's operator is to
 the wave operator, this one is to Carter's constant.
 
-Its values are whole numbers until the hole turns: `±(n + |k| + ½)`, and with spin within `max(|aω|, |aμ|)` of one (`constant_near`, `constant_exact`, `constant_taken`). Where the whole numbers come from is the poles: near a
+Its values are whole numbers until the hole turns: `±(n + |k| + ½)`, and with spin within `max(|aω|, |aμ|)` of one (`constant_near`, `constant_exact`, `constant_taken`), and no number loses its value when
+the hole turns (`value_near_each`, `exactly_one`). Where the whole numbers come from is the poles: near a
 body any constant is allowed, and the waves exist because the body's own two equations of motion make two determinants zero (`short_waves`); closing up around the axis picks out the numbers. And the spin itself is a
 place. Kerr's hole is a point seen from `ia`; with one hand of curvature only, the place is real and the spin is a change of coordinates (`spin_is_a_move`), and the hole that is left is a Ricci flow of a closed universe
 (`nutFlow_flow`). Open: the values as functions of the spin; the hole with two hands of different strength.

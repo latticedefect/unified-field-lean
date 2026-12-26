@@ -1221,7 +1221,9 @@ same object:
   twistor's imaginary part, which commutes with Dirac's on every spinor field; the square of its symbol is Carter's constant,
   and on short waves the electron's constant tends to Carter's (`holeOp_eigen`, `holeOp_commutes`, `holeSymb_sq`,
   `constant_tends_to_carter`). It is real and lies within `max(|aω|, |aμ|)` of a whole number `±(n + |k| + ½)`; without spin it
-  is one of them, and every one is taken (`constant_near`, `constant_exact`, `constant_taken`). Every body around the hole has
+  is one of them, and every one is taken (`constant_near`, `constant_exact`, `constant_taken`). With spin each whole number
+  still has a value near it, for every spin (`value_near_each`), and exactly one with one solution while `|aω|` and `|aμ|` are
+  below `½` (`exactly_one`, `only_one`). Every body around the hole has
   electron waves that solve Dirac's equation exactly near it at every wavelength: the body's radial and polar equations are
   what makes them exist (`short_waves`). With mass equal to twist, in imaginary time, the spinning hole is a self-dual vacuum
   and is the hole at rest with its centre moved by the spin along the axis; that space is a Ricci flow of a closed universe

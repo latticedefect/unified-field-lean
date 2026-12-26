@@ -1554,7 +1554,10 @@ the radial and the angular pair vanish at the body's momentum, and these are `Ke
 *The self-dual hole* (`TaubNUT`, `SelfDualKerr`). `HalphenFlow.flow_ricci_flat` and `self_dual` at the flow with two equal sides are Taub–NUT; the spinning hole with mass equal to twist is that space with its centre moved
 (`spin_is_a_move`), by the identity behind `complex_distance` with a real place in it (`centre_moved`). Known on paper (arXiv:2112.03954), new in Lean.
 
-**Not joined.** That with spin each whole number keeps a value near it; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
+**Each whole number keeps its value** (Tom: "push it and chase"; `AngularExist`, `AngularKernel`, `AngularRegular`, `AngularEach`, `AngularOne`). With the hole's spin on, near each `±(n + |k| + ½)` there is a value of `ℓ`
+(`value_near_each`), for every spin; while `max(|aω|, |aμ|) < ½` it is the only one and its solution is the only one (`exactly_one`, `only_one`). So the values with spin are named by the whole numbers without it.
+
+**Not joined.** The exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the two hands of the hole with mass and twist not equal; the twistor space of the self-dual hole.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 

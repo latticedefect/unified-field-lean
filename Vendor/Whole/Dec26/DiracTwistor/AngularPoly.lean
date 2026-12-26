@@ -157,8 +157,12 @@ theorem polF_cover (Φ : ℂ[X] × ℂ[X]) : ∃ n, Φ ∈ polF n := by
   · exact (le_max_left _ _).trans_lt hj
   · exact (le_max_right _ _).trans_lt hj
 
-/-- **The values without spin**: `±(n + m + 1)`, read off the top coefficients. -/
-theorem polT_value (m : ℕ) {ν : ℂ} {Φ : ℂ[X] × ℂ[X]} (h0 : Φ ≠ 0) (h : polT m Φ = ν • Φ) : ∃ n : ℕ, ν ^ 2 = ((n + m + 1 : ℕ) : ℂ) ^ 2 := by
+theorem polF_mono : Monotone polF := fun p q hpq Φ h => by
+  rw [mem_polF] at h ⊢
+  exact ⟨fun j hj => h.1 j (by omega), fun j hj => h.2 j (by omega)⟩
+
+/-- The values without spin, with the least degree that holds the pair. -/
+theorem polT_value_least (m : ℕ) {ν : ℂ} {Φ : ℂ[X] × ℂ[X]} (h0 : Φ ≠ 0) (h : polT m Φ = ν • Φ) : ∃ n : ℕ, ν ^ 2 = ((n + m + 1 : ℕ) : ℂ) ^ 2 ∧ Φ ∈ polF n ∧ ∀ j, Φ ∈ polF j → n ≤ j := by
   classical
   -- the least degree that holds the pair
   let n := Nat.find (polF_cover Φ)
@@ -190,13 +194,20 @@ theorem polT_value (m : ℕ) {ν : ℂ} {Φ : ℂ[X] × ℂ[X]} (h0 : Φ ≠ 0) 
   rw [h, hc.2 (n + 1) (by omega)] at e1
   rw [h, hc.1 (n + 1) (by omega)] at e2
   simp only [Prod.smul_fst, Prod.smul_snd, coeff_smul, smul_eq_mul, mul_zero, add_zero, sub_zero] at e1 e2
-  refine ⟨n, ?_⟩
+  refine ⟨n, ?_, hn, fun j hj => Nat.find_min' (polF_cover Φ) hj⟩
   push_cast
   rcases htop with ht | ht
   · refine mul_right_cancel₀ ht ?_
     linear_combination ν * e1 - (m + 1 + n) * e2
   · refine mul_right_cancel₀ ht ?_
     linear_combination ν * e2 - (m + 1 + n) * e1
+
+theorem polT_value_mem (m : ℕ) {ν : ℂ} {Φ : ℂ[X] × ℂ[X]} (h0 : Φ ≠ 0) (h : polT m Φ = ν • Φ) : ∃ n : ℕ, ν ^ 2 = ((n + m + 1 : ℕ) : ℂ) ^ 2 ∧ Φ ∈ polF n :=
+  (polT_value_least m h0 h).imp fun _ h => ⟨h.1, h.2.1⟩
+
+/-- **The values without spin**: `±(n + m + 1)`, read off the top coefficients. -/
+theorem polT_value (m : ℕ) {ν : ℂ} {Φ : ℂ[X] × ℂ[X]} (h0 : Φ ≠ 0) (h : polT m Φ = ν • Φ) : ∃ n : ℕ, ν ^ 2 = ((n + m + 1 : ℕ) : ℂ) ^ 2 :=
+  (polT_value_mem m h0 h).imp fun _ h => h.1
 
 /-- **Every one of them is taken**: for each `n` and each sign there is a polynomial pair with the value `±(n + m + 1)`. -/
 theorem polT_exists (m n : ℕ) {σ : ℂ} (hσ : σ ^ 2 = 1) : ∃ Φ : ℂ[X] × ℂ[X], Φ ≠ 0 ∧ polT m Φ = (σ * (n + m + 1)) • Φ := by
