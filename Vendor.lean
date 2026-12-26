@@ -13586,6 +13586,7 @@ import Vendor.Whole.Dec25.AbcStacking.HolePrimon
 import Vendor.Whole.Dec25.AbcStacking.CornerWave
 import Vendor.Whole.Dec25.AbcStacking.TwistedNode
 import Vendor.Whole.Dec25.AbcStacking.SpinPrime
+import Vendor.Whole.Dec26.GeneratorSquare.Square
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea

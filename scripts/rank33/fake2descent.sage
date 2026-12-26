@@ -40,10 +40,12 @@ qq = 82612*T^2 - 180205*T + 81622
 D = -26666192028*T^4 - 91335649060*T^3 + 11566653808*T^2 + 239872553168*T - 53374213248
 Ee = -47423161625*T^4 + 118525002574*T^3 - 104259187849*T^2 + 76235905664*T - 24372268764
 B = pp*Ee + qq*D + pp*qq*(L - pp - qq)
-ainv = [a(tv) for a in (L, D + Ee, B, D*Ee)] + [QQ(0)]
-Et = EllipticCurve(QQ, ainv)
-a1, a2, a3, a4, a6 = ainv
-sec = [Et(R([QQ(c) for c in s["x"]])(tv), R([QQ(c) for c in s["y"]])(tv)) for s in J["lattice"]["basis_sections"]]
+# work on the global minimal model: on the family model the denominators of T enter the quartic (310-digit
+# coefficients); on the minimal model its invariants are exactly I = c4, J = 2 c6, a minimal 2-covering
+Ef = EllipticCurve(QQ, [a(tv) for a in (L, D + Ee, B, D*Ee)] + [QQ(0)])
+Et = Ef.minimal_model(); isoM = Ef.isomorphism_to(Et)
+a1, a2, a3, a4, a6 = Et.a_invariants()
+sec = [isoM(Ef(R([QQ(c) for c in s["x"]])(tv), R([QQ(c) for c in s["y"]])(tv))) for s in J["lattice"]["basis_sections"]]
 Gp = []
 for k in range(17):
     Pk = Et(0)
@@ -58,6 +60,8 @@ def search(v):
         if v[k]:
             V += int(v[k])*Gp[k]
     if V == 0:
+        if os.environ.get('F2D_DEBUG'):
+            print('V = 0', flush=True)
         return []
     xv, yv = V[0], V[1]
     y0 = -yv - a1*xv - a3                                   # y(-V)
@@ -66,30 +70,40 @@ def search(v):
     Fxy = (u*y0 + x - xv)^2 + a1*x*u*(u*y0 + x - xv) + a3*u*(u*y0 + x - xv) - u^2*(x^3 + a2*x^2 + a4*x + a6)
     q_, r_ = Fxy.quo_rem(x - xv)
     if r_ != 0:
+        if os.environ.get('F2D_DEBUG'):
+            print('x - x_V does not divide', flush=True)
         return []
     Pu = PolynomialRing(QQ, 'U'); U = Pu.gen()
-    cc = [Pu(sum(q_.coefficient({x: k, u: j})*U^j for j in range(9))) for k in range(3)]
+    cc = [Pu([q_.monomial_coefficient(x^k*u^j) for j in range(9)]) for k in range(3)]
     c0, c1, c2 = cc
     Qd = c1^2 - 4*c2*c0                                     # w^2 = Qd(u): the quartic of the double cover
     if Qd == 0 or Qd.degree() < 3 or not Qd.is_squarefree():
+        if os.environ.get('F2D_DEBUG'):
+            print('quartic degenerate: deg', Qd.degree(), flush=True)
         return []
     den = lcm([ZZ(c.denominator()) for c in Qd.list()])
-    Qi = (Qd*den^2).change_ring(ZZ)                          # same square class
-    cont = ZZ(gcd(Qi.list())); sq = 1
-    for pr in prime_range(1000):                            # small square factors only (the content can be huge)
-        while cont % pr^2 == 0:
-            cont //= pr^2; sq *= pr
-    Qi = Qi // sq^2
+    Qi = (Qd*den^2).change_ring(ZZ)                          # integral, same square class, not minimal at den's primes
+    plist = sorted(set(ZZ(pr) for pr in pari(den).factor()[0]) | {2, 3}) if den > 1 else [2, 3]
     found = []
     try:
-        rm = pari('my(m, r); r = hyperellred(%s, &m); [r, m]' % str(Qi).replace('U', 'x'))
-        Qr = rm[0]; M = rm[1][1]
-        a_, b_, c_, d_ = QQ(M[0, 0]), QQ(M[0, 1]), QQ(M[1, 0]), QQ(M[1, 1])
-        for P in pari(Qr).hyperellratpoints(Hs):
-            X = QQ(P[0]); dd = c_*X + d_
-            if dd != 0:
-                found.append((a_*X + b_)/dd)
+        # minimal model at den's primes (the quartic is minimal over Q: I = c4, J = 2 c6), then reduction; both maps
+        # are Moebius maps on the u-line, original u = (a X + b)/(c X + d) for M = [a, b; c, d]
+        rm = pari('my(m1, m2, q, r); q = hyperellminimalmodel(%s, &m1, %s); r = hyperellred(q, &m2); [r, m1[2], m2[2]]'
+                  % (str(Qi).replace('U', 'x'), str(plist)))
+        Qr = rm[0]; M1 = rm[1]; M2 = rm[2]
+        mob = lambda M, X: (QQ(M[0, 0])*X + QQ(M[0, 1]))/(QQ(M[1, 0])*X + QQ(M[1, 1]))
+        if os.environ.get('F2D_DEBUG'):
+            print('quartic digits: integral', max(len(str(abs(c))) for c in Qi.list()), ' minimal + reduced',
+                  max(len(str(abs(ZZ(c)))) for c in Qr[0].Vec()), flush=True)
+        for P in Qr.hyperellratpoints(Hs):
+            X = QQ(P[0])
+            try:
+                found.append(mob(M1, mob(M2, X)))
+            except ZeroDivisionError:
+                pass
     except Exception as e:
+        if os.environ.get('F2D_DEBUG'):
+            print('search error:', repr(e)[:300], flush=True)
         return []
     pts = []
     for uu in set(found):
@@ -108,8 +122,12 @@ def search(v):
     return pts
 
 t1 = time.time()
-with Pool(ncpu) as pool:
-    res = pool.map(search, classes, chunksize=8)
+import multiprocessing as mp
+if ncpu <= 1:
+    res = [search(v) for v in classes]
+else:
+    with mp.get_context('fork').Pool(ncpu) as pool:  # fork: Sage scripts cannot be re-imported by spawn
+        res = pool.map(search, classes, chunksize=8)
 newpts = []
 for r in res:
     for (xr, yr) in r:
@@ -122,7 +140,7 @@ rows = [[] for _ in allp]; nps = 0; p = 1000
 dens = prod(ZZ(P[0].denominator())*ZZ(P[1].denominator()) for P in allp if P[2] != 0)
 while nps < 300:
     p = next_prime(p)
-    if Et.discriminant() % p == 0 or any(ZZ(a.denominator()) % p == 0 for a in Et.a_invariants()) or dens % p == 0:
+    if any(ZZ(a.denominator()) % p == 0 for a in Et.a_invariants()) or dens % p == 0 or Et.discriminant() % p == 0:
         continue
     Ep = Et.change_ring(GF(p)); G = Ep.abelian_group(); inv = G.invariants()
     evn = [i for i, n in enumerate(inv) if n % 2 == 0]
