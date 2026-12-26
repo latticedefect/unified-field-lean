@@ -1396,8 +1396,24 @@ its completion is not `L²`, his non-normality.
   `norm_zeta_deriv_le` and `norm_zeta_deriv_subexp` (`|ζ′(½ + iγ)| ≤ K_δ e^{δ|γ|}`, from `krein_weight_le` over the lower
   bound on `|Γℝ|`): the archimedean factor carries the whole exponential rate.
 
-**Not written.** Lower bounds and moments of `|ζ′(ρ)|` (Gonek–Hejhal), the residue form of the explicit formula for `1/ζ`
-that would make `1/ζ′(ρ)` the coefficients of Mertens' `M(x)`, and Zeta23's Theorems B and C. The global parity `(−1)^{n+1}` at the
+- *The residue form, and the size of `M(x)`* (`MertensResidue`, 2026-12-26; Tom: "Build the residue form", "Prove M(x) = Σ
+  x^ρ/(ρζ′(ρ)) and join 1/|ζ′(ρ)| to mertensSqrt"). Mertens' integrand written as `x^s (s − 1) Γℝ(s)/(2ξ(s))`
+  (`mertensKernel_eq`), holomorphic at `1`. `residue_zero` (`1/ζ(0) = −2`), `residue_rho` (`x^ρ/(ρ ζ′(ρ))`, from
+  `ξ′(ρ) = ρ(ρ − 1)/2 · Γℝ(ρ) ζ′(ρ)`, `hasDerivAt_xi_zero` on `xi_eventuallyEq`); `rect_explicit`, on OpenAI's
+  `OAI.NumberTheory.ExtendedRiemannHypothesis.Rectangle.residues`: on every rectangle `−2 < a < 0 < b`, `c < 0 < d` with its
+  zeros simple and inside, `(1/2πi) ∮ x^s/(sζ(s)) = ∑ x^ρ/(ρ ζ′(ρ)) − 2`. `explicit_formula_of_limits`: the sums over
+  `|γ| < T_k` tend to `M(x) + 2 − L` once the right edge tends to `M(x)` (Perron), the horizontal edges to `0` and the left
+  edge to `L`; those are hypotheses. The join to Mertens: `mertensSqrt_of_weak` (`|M| ≤ A√x` past `X` gives `MertensSqrt`,
+  with `mertens_abs_le_vendored` below `X`), `norm_mellin_le` (`‖∫₁^∞ M t^{−s−1}‖ ≤ 2√X + A/η` at `Re s = ½ + η`),
+  `inv_norm_rho_deriv_le` (along `ρ + η`, `η ↓ 0`, with `zeta_mul_moebiusIntegral_eq_one_vendored`: `ζ′(ρ) ≠ 0` and
+  `1/|ρ ζ′(ρ)| ≤ A`), `hpForm_lower_of_weakMertens`. Read backwards: `mertens_omega_of_zero` (`|M(x)| > A√x` infinitely often
+  for `A < 1/|ρ ζ′(ρ)|`, every `A` at a multiple zero) and, with `RH.Hardy.hardy_xiLine_vendored`, `mertens_not_littleO`:
+  `M(x) ≠ o(√x)` with no hypothesis. Each eigenvalue of Laugesen's operator is a wave `√x · x^{iγ}/(ρ ζ′(ρ))` in `M(x)` that
+  the others cannot cancel; `M = O(√x)` would be the uniform lower bound `|ζ′(ρ)| ≥ 1/(A|ρ|)` on the normalised metric.
+
+**Not written.** Lower bounds and moments of `|ζ′(ρ)|` (Gonek–Hejhal), Perron's formula for `1/ζ` in its conditionally
+convergent form and the heights `T_k` where the horizontal edges are small (the two inputs of `explicit_formula_of_limits`),
+the sum over all zeros in `mertens_omega_of_zero` (Ingham's form), and Zeta23's Theorems B and C. The global parity `(−1)^{n+1}` at the
 `n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.
 
 ## 32. Ramanujan for the waves against the unitarity of Bianchi IX, 2026-12-26

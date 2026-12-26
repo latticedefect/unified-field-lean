@@ -975,7 +975,17 @@ same object:
   region with no `1/ζ′(ρ)`), so two joins are built from its pieces: on RH at least `(1/3 − 2ε) N(T, 2T)` zeros of each
   window have `ζ′ ≠ 0` and the normalised metric is positive definite on their span (`third_positive_onRH`, from
   `Zeta23.thmA0`), and `|ζ′(½ + iγ)| ≤ K_δ e^{δ|γ|}` for every `δ > 0` (`norm_zeta_deriv_subexp`): the archimedean factor
-  carries the whole exponential rate, and nothing exponential is left in the arithmetic weights.
+  carries the whole exponential rate, and nothing exponential is left in the arithmetic weights. Those weights are the
+  residues of Mertens' integrand `x^s/(sζ(s))`: `x^ρ/(ρ ζ′(ρ))` at a simple zero and `1/ζ(0) = −2` at `0` (`residue_rho`,
+  `residue_zero`), and on every rectangle `−2 < a < 0 < b` OpenAI's residue theorem gives
+  `(1/2πi) ∮ x^s/(sζ(s)) ds = ∑_ρ x^ρ/(ρ ζ′(ρ)) − 2` (`rect_explicit`; the full formula for `M(x)` needs Perron's formula for
+  `1/ζ` and small horizontal edges, hypotheses named in `explicit_formula_of_limits`). Read backwards through the tree's
+  `1/ζ(s) = s ∫₁^∞ M(t) t^{−s−1} dt`, the size of `M` bounds them: `|M(x)| ≤ A√x` makes every zero on the line simple with
+  `1/|ρ ζ′(ρ)| ≤ A` (`inv_norm_rho_deriv_le`) and bounds the normalised metric below by `∑ |b_γ|²/(A|ρ_γ|)`
+  (`hpForm_lower_of_weakMertens`). So no zero's wave `√x · x^{iγ}/(ρ ζ′(ρ))` is cancelled by the others: `|M(x)| > A√x`
+  for arbitrarily large `x` for every `A < 1/|ρ ζ′(ρ)|` (`mertens_omega_of_zero`), and with Hardy's zeros that holds with
+  no hypothesis, `M(x)` is not `o(√x)` (`mertens_not_littleO`, `MertensResidue.lean`). The Möbius function is the
+  operator's spectral signal: its size at `√x` is the size of the Krein weights.
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,
