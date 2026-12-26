@@ -1339,7 +1339,7 @@ classical counterpart of the `log n` of `no_uniform_time` (a parallel, not a joi
 
 Tom: "look at the newest paper donwloaded", "we have a substainial lean", "see if it comes out and then chase hilbert polya", "Build the
 bridge", "keep chasing hilbert polya", "Prove the eigen-equation". The paper is R. S. Laugesen, *Riemann zeta zeros as 1-d Dirac
-eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 168 theorems, standard axioms, no
+eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 175 theorems, standard axioms, no
 second reader.
 
 **What it comes to.** Hilbert–Pólya asks for an inner product in which an operator with the zeros as spectrum is self-adjoint. For
@@ -1387,8 +1387,17 @@ its completion is not `L²`, his non-normality.
   · e^{θ}`, `|θ| ≤ 12/γ²`), `hpForm_span_arith`, `hpForm_span_zeta`. The archimedean factor is `≈ |γ|^{7/4} e^{−π|γ|/4}`, so the
   rate `π/4` is the archimedean factor's own; normalised by it, the metric is `∑ |b_γ|² |ζ′(ρ_γ)|`.
 
-**Not written.** Anything about `|ζ′(ρ)|` itself: whether it stays away from zero (simplicity, uniformly) and its
-moments (Gonek–Hejhal), which are what is left of the metric. The global parity `(−1)^{n+1}` at the
+- *What the tree has on `ζ′(ρ)`, joined* (`ZetaPrime`). A search of every folder (derivatives of `ζ`, `ξ`, `Ξ` at zeros,
+  Gonek–Hejhal, Mertens, residues, simple zeros, sums over zeros) finds no bound or moment of `|ζ′(ρ)|`: Zeta23's Theorems B
+  and C (the 1/2 and 3/4 forms) are stated in its docstrings, their `Final.lean` not in the tree; `mertensSqrt` and `InvZeta`
+  go through a zero-free region with no explicit formula over zeros; Gonek–Hejhal is in Sage receipts and notes only. Built
+  from the pieces: `zeta_deriv_ne_zero_iff` (multiplicity one iff `ζ′(ρ) ≠ 0`), `third_positive` and `third_positive_onRH`
+  (at least `(1/3 − 2ε) N(T, 2T)` zeros per window with `ζ′ ≠ 0`, the normalised metric positive definite on their span),
+  `norm_zeta_deriv_le` and `norm_zeta_deriv_subexp` (`|ζ′(½ + iγ)| ≤ K_δ e^{δ|γ|}`, from `krein_weight_le` over the lower
+  bound on `|Γℝ|`): the archimedean factor carries the whole exponential rate.
+
+**Not written.** Lower bounds and moments of `|ζ′(ρ)|` (Gonek–Hejhal), the residue form of the explicit formula for `1/ζ`
+that would make `1/ζ′(ρ)` the coefficients of Mertens' `M(x)`, and Zeta23's Theorems B and C. The global parity `(−1)^{n+1}` at the
 `n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.
 
 ## 32. Ramanujan for the waves against the unitarity of Bianchi IX, 2026-12-26

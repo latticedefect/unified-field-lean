@@ -970,7 +970,12 @@ same object:
   exactly (`norm_Gammaℝ_mul`) and, from Zeta23's Stirling for the digamma function on vertical lines,
   `|Γℝ(½ + iγ)|² = √(2π)/√(cosh(πγ)|γ|/2) · e^{θ}`, `|θ| ≤ 12/γ²` (`logratio`, `log_norm_Gammaℝ_sq`): so the archimedean
   factor is `≈ |γ|^{7/4} e^{−π|γ|/4}`, the rate `π/4` is attained, and normalised by it the metric is `∑ |b_γ|² |ζ′(ρ_γ)|`
-  (`hpForm_span_arith`, `hpForm_span_zeta`): only the arithmetic factor is left.
+  (`hpForm_span_arith`, `hpForm_span_zeta`): only the arithmetic factor is left. The tree has no bound or moment of
+  `|ζ′(ρ)|` as such (Zeta23's Theorems B and C are stated, not ported; `mertensSqrt` and `InvZeta` come through a zero-free
+  region with no `1/ζ′(ρ)`), so two joins are built from its pieces: on RH at least `(1/3 − 2ε) N(T, 2T)` zeros of each
+  window have `ζ′ ≠ 0` and the normalised metric is positive definite on their span (`third_positive_onRH`, from
+  `Zeta23.thmA0`), and `|ζ′(½ + iγ)| ≤ K_δ e^{δ|γ|}` for every `δ > 0` (`norm_zeta_deriv_subexp`): the archimedean factor
+  carries the whole exponential rate, and nothing exponential is left in the arithmetic weights.
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,

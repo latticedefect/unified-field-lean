@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec25.ZetaDirac.HilbertPolya
 import Vendor.Whole.Dec25.ZetaDirac.SimpleZeros
 import Vendor.Whole.Dec25.ZetaDirac.DiracKrein
+import Vendor.Whole.Dec25.ZetaDirac.ZetaPrime
 import Theorems.Thm_RH_riemann_hypothesis
 
 /-!
@@ -49,5 +50,10 @@ theorem krein_at_zero {ρ : ℂ} (hρ : Zeta23.IsNontrivialZero ρ) :
 theorem krein_eq_zero_iff {ρ : ℂ} (hρ : Zeta23.IsNontrivialZero ρ) :
     krein (RH.Plans.FillDeBruijn.zOf ρ).re = 0 ↔ Zeta23.zeroMult ρ ≠ 1 := by
   rw [krein_eq (xiLine_re_zOf hρ), zOf_real hρ, neg_eq_zero, Ne, zeroMult_eq_one_iff hρ, not_not]
+
+/-- **On the tree's RH, at least a third of every window carries positive normalised Hilbert–Pólya weight**
+`|ζ′(½ + iγ)|` (`ZetaPrime.third_positive`). -/
+theorem third_positive_onRH : type_of% (third_positive RH.riemann_hypothesis) :=
+  third_positive RH.riemann_hypothesis
 
 end RH.ZetaDirac
