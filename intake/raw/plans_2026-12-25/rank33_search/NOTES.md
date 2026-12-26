@@ -256,3 +256,16 @@ b = 670,000 of 10⁶: best survivor S1 = 13.52 at T = −2843563/530267 (over 21
 12.51 there), not rescored to 10⁶ primes, survivors in the session scratchpad only. The two full 2-descents on #4239 (PARI
 `ellrank`, Sage `simon_two_descent`) were stopped after 33 minutes with no output, so whether record-scale points can be
 certified here is still open.
+
+**The maze (2026-12-26, Tom: "as we double and increase rank we get less solutions but more options because the paths
+are just few and complicated its a maze").** An expected-dimension count, not a theorem. Elliptic surfaces over ℙ¹ with
+Euler characteristic χ have 10χ − 2 moduli (y² = x³ + a x + b, deg a ≤ 4χ, deg b ≤ 6χ, less PGL₂ and scaling), and the
+Shioda–Tate ceiling on the rank is also 10χ − 2 (the options). Each extra section is a Néron–Severi class that must stay
+of type (1,1) against p_g = χ − 1 holomorphic 2-forms, so it costs χ − 1 conditions. The expected reachable rank is then
+(10χ − 2)/(χ − 1) once χ ≥ 2: χ = 1: 8 at no cost; χ = 2 (K3): 18; χ = 3: 14; χ = 4: 12.7; falling to 10. The K3 is the
+peak, which is why every overall record since Elkies 2006 is a K3 fiber. Inside one surface the gluing levels raise the
+genus of the parameter curve: one condition (26 for ℤ/8, 41,583 holes on X₁₁₅₂), two sharing a root give genus 0 (three
+ℤ/8 families), three on four roots give genus 1 (sparse points), four need five or more roots and genus ≥ 5 (finitely
+many, Faltings). The exceptions are special symmetric surfaces (Shioda's Delsarte surfaces reach rank 68 over ℂ(t)),
+whose extra classes are mostly defined over cyclotomic fields, not ℚ. Past the built-in rank, Park–Poonen–Voight–Wood
+predict the curves of rank ≥ r up to height H number H^{(21−r)/24}, finitely many above 21: the records are those few.
