@@ -7,7 +7,9 @@ import Vendor.Whole.Dec25.WaveDoors.Gauge
 Tom, 2026-12-26: "firgure out what forces and selects them"; "isnt the glue the flux"; "why the fuck aren't you building off the repos math"; "and read".
 
 **What the tree's files say.** The flux sectors have their prices at every coupling (`RH.VortexJoins.torus_flux_eq`, ym_gap's `FluxSectors.wilson_flux_nonneg`, `twistZ_eq_twTrace`), and ym_gap's `FluxSplit` says that crossing and positivity hold for U(1) too, whose centre is the whole group, so they
-single out nothing. The glue of `E₈` over `D₄ ⊕ D₄` (`RH.GrassmannCluster.glueClass`, `glue_root_counts`) has no coupling in it. One theorem in the tree does fix a coupling: `RH.ClassGaugeBridge.couplingStar_unique`: for each `q > 1` exactly one Wilson coupling of SU(2) passes on the spin `½` by
+single out nothing. The glue of `E₈` over `D₄ ⊕ D₄` (`RH.GrassmannCluster.glueClass`, `glue_root_counts`) has no coupling in it. Two things in the tree fix a coupling. The first is Tom's of 2026-12-13, `RH.ExchangeCoupling`: the coupling is the exchange between neighbouring classes, and
+nothing in it is free: for `E₈ ⊕ E₈` and `D₁₆⁺` it is `π_E π_D (1 − λ/N)` with the limit `115830/691²` (`coupling_eq`, `piEpiD_eq_691`), and at level 167 it is `38/83` and `75/166` with the mixed value `3204/83²` (`RH.Exchange167`). This file does not use it.
+The second is `RH.ClassGaugeBridge.couplingStar_unique`: for each `q > 1` exactly one Wilson coupling of SU(2) passes on the spin `½` by
 Ramanujan's factor `2√q/(q + 1)`; and with it the bound `λ² ≤ 4q` is the gauge step itself (`RH.WaveDoors.band_iff_gauge`, `rp_iff_gauge`).
 
 **Here the same for light**, on the cell of `Gr(3, 6)`, whose glue `K` passes on the unit charge by `plaquette 1 (3K/2)` (`passes_on`, `glue_is_wilson`).
@@ -21,7 +23,8 @@ Ramanujan's factor `2√q/(q + 1)`; and with it the bound `λ² ≤ 4q` is the g
 **Triviality check.** As in `RH.HurwitzGauge.ramanujan_iff_wilson`, the coupling is defined by the number `2√q/(q + 1)`, so `band_iff_glue` says which coupling, and is not a new bound. New are that light's factor takes each size once, by the spread of `cos ϑ` (`spread_pos`), and that light and
 SU(2) are fixed by the same prime.
 
-What is not here: which prime. Nothing in the tree says that nature's light is at one `q` and not at another, so this is not the value of `α`.
+What is not here: the value of `α`. The tree has a rule for the prime, `RH.HorizonHecke.degree_int`: the hole of `d` dimensions has `q = d/(d − 2)`, which is whole only for `q = 2` and `q = 3`. At these two `prime_fixes_alpha` gives `1/α` about `113` and `51` (run outside Lean), and neither is the
+measured `137.036`. Nor is this joined to the exchange coupling.
 -/
 
 set_option autoImplicit false
