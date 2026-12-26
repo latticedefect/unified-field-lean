@@ -1630,6 +1630,17 @@ as "the root lattice, not this Milnor fibre". Not joined: Sebastiani–Thom itse
 fibres), the invariance of Klein's forms under all of `I*`, `H₁` of the links `Σ(2, 3, b + 1)` (classically the determinant), and Gompf's nucleus
 decomposition `E(χ) = N(χ) ∪ M(2, 3, 6χ − 1)`, which would make the rungs for `χ ≥ 2` pieces of elliptic surfaces (the map `SurfaceMap` lacks).
 
+**And Gompf's nucleus, on second homology (Tom: "prove Gompf's nucleus decomposition too and then show it to me"),**
+`GrassmannCluster/GompfNucleus.lean`: `E(n) = N(n) ∪ M(2, 3, 6n − 1)` read on `H₂`, for every `n`. The nucleus of a cusp fibre `F` and a section `S`,
+`[[0, 1], [1, −n]]`, is unimodular (`nucleus_det`), `U` for even `n` and `⟨1⟩ ⊕ ⟨−1⟩` for odd `n` (`nucleus_even`, `nucleus_odd`); the Milnor lattice of
+`Σ(2, 3, 6n − 1)`, the ladder's rung `b = 6n − 2`, is unimodular and `E₈ ⊕ (E₈ ⊕ U ⊕ U)^(n−1)` for every `n` (`milnor_rung_det`, `milnor_frame_all`, by
+induction on `milnor_frame` with a recursive index type `FrameIdx`); glued orthogonally they have rank `12n − 2`, determinant `−1`, signature
+`(2n − 1, 10n − 1)` (`gompf_split`, `gompf_det`, `gompf_rank`), the K3 lattice for `n = 2` (`gompf_two`). Checked against an independent model for
+`n = 1`: `SurfaceMap`'s `I_{1,9}` is congruent over ℤ to the nucleus of `F = 3H − ΣEᵢ`, `S = E₉` plus the Milnor lattice of `x² + y³ + z⁵` (`gompf_one`).
+The monodromy: `(T_a T_b)³ = −1`, `(T_a T_b)⁶ = 1` on `H₁` of the fibre, a cusp pair turning it by a sixth, the nucleus and the Milnor fibre inverse
+(`cusp_monodromy`, `chain_relation`, `nucleus_milnor_monodromy`). Not joined: the smooth decomposition itself (no 4-manifolds in Mathlib), the
+mapping-class relation `(t_a t_b)⁶ = t_∂` that makes `S² = −n`, and an independent model of `H₂(E(n))` for `n ≥ 2`.
+
 ## 36. Von Koch for every number field: the zero density and the Riesz explicit formula, 2026-12-26
 
 Tom: "Close both nodes", "Build explicit_formula for ψ_K and zero_density by Jensen, closing von Koch for K". Searched first:

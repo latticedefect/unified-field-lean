@@ -22,7 +22,8 @@ three standard axioms, or the generator stops:
      zero, and the metric's weights at the zeros below 100 as the archimedean factor times |ζ′(ρ)|;
   16–19. the Grassmannian ladder: six mutations turning the Gr(3, 8) seed into E₈ and its 240 roots in the Coxeter plane; the 2 × b seeds of Gr(3, b + 4)
      on a helix, each turn adding E₈ ⊕ U ⊕ U, the rungs the frame lattices of elliptic surfaces; the spectrum of the banded form against its symbol,
-     Szegő's sixth made exact; eight points of the plane, their pencil of cubics, the twelve nodal fibres and the 56 Plücker roots.
+     Szegő's sixth made exact; eight points of the plane, their pencil of cubics, the twelve nodal fibres and the 56 Plücker roots;
+  20. Gompf's nucleus: E(n) over its sphere, 6n cusp pairs, the nucleus and the Milnor fibre of Σ(2, 3, 6n − 1), their glued lattice, a sixth of a turn per pair.
 No library, no network. Run from the repo root with /usr/bin/python3."""
 import html, json, os, re, subprocess, sys
 
@@ -34,7 +35,7 @@ AXF = P('dag', 'viewer', 'dec25.axioms.out')
 GAX = P('dag', 'viewer', 'gallery.axioms.out')
 GIMPORTS = ['Vendor.Whole.Dec26.GeneratorSquare.Square', 'Vendor.Whole.Dec24.GravityLaw.Evolution', 'Vendor.Whole.Dec24.GravityLaw.WaveBasis.Laplacian',
             'Vendor.Whole.Dec22.HartnollAdelic.WaveCount', 'Vendor.Whole.Dec25.AbcStacking.CornerWave', 'Vendor.Whole.Dec25.AbcStacking.TwistedNode',
-            'Vendor.Whole.Dec25.AbcStacking.SpinPrime', 'Vendor.Whole.Dec26.GrassmannCluster.SurfaceMap', 'Vendor.Whole.Dec26.GrassmannCluster.Milnor']
+            'Vendor.Whole.Dec25.AbcStacking.SpinPrime', 'Vendor.Whole.Dec26.GrassmannCluster.SurfaceMap', 'Vendor.Whole.Dec26.GrassmannCluster.Milnor', 'Vendor.Whole.Dec26.GrassmannCluster.GompfNucleus']
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 sys.path.insert(0, P('scripts'))
 import viewer_nav
@@ -78,6 +79,7 @@ LEAN = {
     'ladder': ['RH.GrassmannCluster.grid_to_penta', 'RH.GrassmannCluster.ladder_base', 'RH.GrassmannCluster.ladder_step', 'RH.GrassmannCluster.U_split', 'RH.GrassmannCluster.frame_base', 'RH.GrassmannCluster.frame_step', 'RH.GrassmannCluster.frame_chi2', 'RH.GrassmannCluster.ladder_det_mod6', 'RH.GrassmannCluster.milnor_ladder', 'RH.GrassmannCluster.milnor_base', 'RH.GrassmannCluster.milnor_det'],
     'spectrum': ['RH.GrassmannCluster.grid_snake', 'RH.GrassmannCluster.penta_eq', 'RH.GrassmannCluster.penta_split', 'RH.GrassmannCluster.Dinv_corner', 'RH.GrassmannCluster.ladder_values', 'RH.GrassmannCluster.det_penta_periodic', 'RH.GrassmannCluster.ladder_periodic'],
     'pencil': ['RH.GrassmannCluster.fibre_section', 'RH.GrassmannCluster.frameB_perp', 'RH.GrassmannCluster.frame_E8', 'RH.GrassmannCluster.ns_basis', 'RH.GrassmannCluster.perp_mem_span', 'RH.GrassmannCluster.gr38_is_frame', 'RH.GrassmannCluster.frame_roots', 'RH.GrassmannCluster.frame_height_pos', 'RH.GrassmannCluster.plucker_roots', 'RH.GrassmannCluster.milnor_icosian', 'RH.GrassmannCluster.klein_relation'],
+    'gompf': ['RH.GrassmannCluster.nucleus_det', 'RH.GrassmannCluster.nucleus_even', 'RH.GrassmannCluster.nucleus_odd', 'RH.GrassmannCluster.milnor_rung_det', 'RH.GrassmannCluster.milnor_frame_all', 'RH.GrassmannCluster.gompf_split', 'RH.GrassmannCluster.gompf_det', 'RH.GrassmannCluster.gompf_rank', 'RH.GrassmannCluster.gompf_two', 'RH.GrassmannCluster.gompf_one', 'RH.GrassmannCluster.cusp_monodromy', 'RH.GrassmannCluster.chain_relation', 'RH.GrassmannCluster.nucleus_milnor_monodromy'],
 }
 
 
@@ -182,7 +184,7 @@ main{max-width:1180px}
 <body>
 <header>
   <h1>Gallery</h1>
-  <nav class="sec"><a href="#holes">The half-plane of holes</a><a href="#e8">E₈</a><a href="#billiard">The Mixmaster billiard</a><a href="#waves">Waves on the table</a><a href="#frieze">A frieze</a><a href="#sky">Penrose's sky</a><a href="#clock">Colour clock</a><a href="#primon">Primon gas</a><a href="#horizon">Horizon</a><a href="#spike">Spike</a><a href="#corner">Two corners</a><a href="#node">Five-fold node</a><a href="#spin">Spin, prime two</a><a href="#hpstrip">Hilbert–Pólya</a><a href="#mutate">Grassmannian ladder</a></nav>
+  <nav class="sec"><a href="#holes">The half-plane of holes</a><a href="#e8">E₈</a><a href="#billiard">The Mixmaster billiard</a><a href="#waves">Waves on the table</a><a href="#frieze">A frieze</a><a href="#sky">Penrose's sky</a><a href="#clock">Colour clock</a><a href="#primon">Primon gas</a><a href="#horizon">Horizon</a><a href="#spike">Spike</a><a href="#corner">Two corners</a><a href="#node">Five-fold node</a><a href="#spin">Spin, prime two</a><a href="#hpstrip">Hilbert–Pólya</a><a href="#mutate">Grassmannian ladder</a><a href="#gompf">Gompf's nucleus</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <main>
@@ -531,6 +533,26 @@ a 6 × 6 resultant. In general position there are twelve, each a cubic with one 
 pencil, and two of the twelve nodal members merge into one fibre with two nodes: the root has become a curve. The surface itself is not in the tree, since Mathlib has no algebraic surfaces. The
 lattice is, and the picture computes the geometry it predicts.</p>
 <div class="chk" id="penChk"></div></div><div class="thm" id="penThm"></div></div>
+</section>
+
+<section class="pic" id="gompf"><h2>Gompf's nucleus: E(n) is a nucleus and the Milnor fibre of Σ(2, 3, 6n − 1)</h2>
+<p class="sub">The elliptic surface E(n) lies over a sphere, with 12n nodal fibres that come in 6n pairs, each pair a cusp pulled apart. The nucleus is one pair with the section through it; the rest is the Milnor fibre of the singularity x² + y³ + z^(6n−1), the ladder's rung. Walk round the sphere and each pair turns the fibre's homology by a sixth.</p>
+<div class="stage"><canvas id="cGompf"></canvas></div>
+<div class="bar"><button id="gompfPlay">❚❚ pause</button><label>n <input id="gompfN" type="range" min="1" max="5" step="1" value="1"></label><span class="mono" id="gompfOut"></span></div>
+<div class="cap"><div>
+<p>Left, the base sphere of E(n), drawn as a disc, and on it the 6n cusp pairs: two nodal fibres each, one whose vanishing cycle is <i>a</i> (red) and one whose cycle is <i>b</i> (blue), with tori for the smooth
+fibres and the section, a gold point on each. The gold disc is the nucleus N(n): one cusp pair, whose fibre <i>F</i> has <i>F</i>² = 0, and the section <i>S</i>, with <i>S</i>² = −<i>n</i> and <i>F</i> · <i>S</i> = 1. Its form
+[[0, 1], [1, −<i>n</i>]] is unimodular (<code>nucleus_det</code>), <i>U</i> for even <i>n</i> and ⟨1⟩ ⊕ ⟨−1⟩ for odd <i>n</i> (<code>nucleus_even</code>, <code>nucleus_odd</code>): E(n) is spin exactly when <i>n</i> is even. The rest of
+the sphere holds the other 6n − 1 pairs, the Milnor fibre of Σ(2, 3, 6n − 1). Its lattice, built in the page from Sebastiani and Thom's formula, is the ladder's rung <i>b</i> = 6n − 2: unimodular, and
+E₈ ⊕ (E₈ ⊕ U ⊕ U)^(n−1) for every <i>n</i> (<code>milnor_rung_det</code>, <code>milnor_frame_all</code>).</p>
+<p>Right, below, the two glued: the nucleus block and the Milnor block (vanishing cycles of square −2), rank 12n − 2 = b₂(E(n)), determinant −1, signature (2n − 1, 10n − 1), even exactly for even
+<i>n</i>: the form of E(n) (<code>gompf_split</code>, <code>gompf_det</code>, <code>gompf_rank</code>; for <i>n</i> = 2, U ⊕ −(E₈ ⊕ E₈ ⊕ U ⊕ U), the K3 lattice, <code>gompf_two</code>). For <i>n</i> = 1 the tree checks it against an independent
+model: the lattice of Bl₉ℙ², the line and nine exceptional curves, is the nucleus of <i>F</i> = 3<i>H</i> − Σ<i>E</i>ᵢ and <i>S</i> = <i>E</i>₉ plus the Milnor lattice of <i>x</i>² + <i>y</i>³ + <i>z</i>⁵ (<code>gompf_one</code>). Right, above,
+the homology of the fibre torus, a hexagonal lattice: a cusp pair acts by <i>T_a T_b</i>, a sixth of a turn, (<i>T_a T_b</i>)⁶ = 1 (<code>cusp_monodromy</code>, <code>chain_relation</code>). The gold arrow follows the
+walker; the nucleus turns it once and the Milnor fibre 6n − 1 times, inverse to each other (<code>nucleus_milnor_monodromy</code>).</p>
+<p class="note">What is proved is the decomposition on second homology, for every <i>n</i>. The decomposition of the 4-manifold itself, Gompf's theorem, needs smooth 4-manifolds, which Mathlib does not have; so
+do the relation (<i>t_a t_b</i>)⁶ = <i>t</i>_∂ in the mapping class group, which makes <i>S</i>² = −<i>n</i>, and the identification of H₂(E(n)) for <i>n</i> ≥ 2 with a model of its own.</p>
+<div class="chk" id="gompfChk"></div></div><div class="thm" id="gompfThm"></div></div>
 </section>
 
 <footer class="note" style="margin:20px 0 40px">Generated by <code>scripts/galleryview.py</code>. The theorems under each picture print only <code>propext</code>,
@@ -2222,6 +2244,87 @@ const LAD = (() => {
   build(); thms('penThm', 'pencil'); recompute(); check();
   looper('penPlay', t => { const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t; phi = (phi + dt * 0.22) % Math.PI; draw(); });
   addEventListener('resize', () => { build(); recompute(); draw(); }); draw();
+})();
+
+/* ---------------- 21. Gompf's nucleus: E(n) = N(n) ∪ M(2, 3, 6n − 1) ---------------- */
+(function () {
+  const {eig, det} = LAD;
+  const seif = m => Array.from({length: m}, (_, r) => Array.from({length: m}, (_, s) => r === s ? 1 : s === r + 1 ? -1 : 0));
+  const kron = (A, B) => { const a = A.length, b = B.length; return Array.from({length: a * b}, (_, r) => Array.from({length: a * b}, (_, c) => A[Math.floor(r / b)][Math.floor(c / b)] * B[r % b][c % b])); };
+  // the form Gompf's decomposition gives E(n): the nucleus [[0, 1], [1, −n]] and minus the Milnor lattice of Σ(2, 3, 6n − 1) (RH.GrassmannCluster.gompfForm)
+  const gompf = n => { const b = 6 * n - 2, V = kron(seif(2), seif(b)), m = 2 * b, N = m + 2, G = Array.from({length: N}, () => Array(N).fill(0));
+    G[0][1] = G[1][0] = 1; G[1][1] = -n; for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) G[2 + i][2 + j] = -(V[i][j] + V[j][i]); return G; };
+  const cache = [], infoN = n => { if (!cache[n]) { const G = gompf(n), ev = eig(G); cache[n] = {G, p: ev.filter(x => x > 1e-9).length, q: ev.filter(x => x < -1e-9).length, d: det(G), even: G.every((r, i) => r[i] % 2 === 0)}; } return cache[n]; };
+  // the monodromy on H₁ of the fibre: T_a = [[1, 1], [0, 1]], T_b = [[1, 0], [−1, 1]], their product a sixth of a turn
+  const TT = [[0, 1], [-1, 1]], mul2 = (A, B) => [[A[0][0] * B[0][0] + A[0][1] * B[1][0], A[0][0] * B[0][1] + A[0][1] * B[1][1]], [A[1][0] * B[0][0] + A[1][1] * B[1][0], A[1][0] * B[0][1] + A[1][1] * B[1][1]]];
+  const pw = k => { let M = [[1, 0], [0, 1]]; for (let i = 0; i < k; i++) M = mul2(M, TT); return M; };
+  // n = 1: the basis F, S = E₉, frame of SurfaceMap, in the coordinates H, E₁, …, E₉ (RH.GrassmannCluster.Pg1)
+  const PG1 = [[3,0,0,1,0,0,0,0,0,0],[-1,0,1,-1,0,0,0,0,0,0],[-1,0,-1,-1,1,0,0,0,0,0],[-1,0,0,-1,-1,1,0,0,0,0],[-1,0,0,0,0,-1,1,0,0,0],[-1,0,0,0,0,0,-1,1,0,0],[-1,0,0,0,0,0,0,-1,1,0],[-1,0,0,0,0,0,0,0,-1,1],[-1,0,0,0,0,0,0,0,0,-1],[-1,1,0,0,0,0,0,0,0,0]];
+  let S, n = 1, clock = 0, last = 0;
+  function build() { S = setup('cGompf', 0.56); }
+  function draw() {
+    const g = S.g, W = S.W, H = S.H; g.fillStyle = '#06080d'; g.fillRect(0, 0, W, H);
+    const P = 6 * n, T = 4 + 1.6 * P, u = (clock % T) / T, k = Math.min(P, Math.floor(u * P + 0.5)), I = infoN(n);
+    // the base sphere
+    const bx = W * 0.25, by = H * 0.53, R = Math.min(W * 0.215, H * 0.43);
+    const grd = g.createRadialGradient(bx, by, R * 0.1, bx, by, R); grd.addColorStop(0, 'rgba(90,169,255,0.16)'); grd.addColorStop(1, 'rgba(90,169,255,0.05)');
+    g.beginPath(); g.arc(bx, by, R, 0, 2 * Math.PI); g.fillStyle = grd; g.fill(); g.strokeStyle = 'rgba(255,255,255,0.25)'; g.lineWidth = 1; g.stroke();
+    const th = j => Math.PI / 2 - 2 * Math.PI * j / P, rp = 0.6 * R, dlt = Math.min(0.32 * Math.PI / P, 0.1);
+    // the nucleus: one cusp pair and the section
+    const nx = bx + rp * Math.cos(th(0)), ny = by - rp * Math.sin(th(0)), nr = Math.max(0.15 * R, rp * Math.sin(Math.PI / P) * 0.95);
+    g.beginPath(); g.arc(nx, ny, nr, 0, 2 * Math.PI); g.fillStyle = 'rgba(255,209,102,0.2)'; g.fill(); g.strokeStyle = 'rgba(255,209,102,0.95)'; g.lineWidth = 1.6; g.stroke();
+    // smooth fibres: tori, each with the section's point
+    const NT = 20; for (let s = 0; s < NT; s++) { const a = 2 * Math.PI * (s + 0.5) / NT, x = bx + 0.88 * R * Math.cos(a), y = by - 0.88 * R * Math.sin(a);
+      g.beginPath(); g.ellipse(x, y, 9, 5, 0, 0, 2 * Math.PI); g.strokeStyle = 'rgba(255,255,255,0.4)'; g.lineWidth = 1; g.stroke();
+      g.beginPath(); g.ellipse(x, y + 0.5, 3.6, 1.6, 0, 0, Math.PI); g.stroke(); g.beginPath(); g.arc(x + 9, y, 2, 0, 2 * Math.PI); g.fillStyle = '#ffd166'; g.fill(); }
+    // the 6n cusp pairs: nodal fibres with vanishing cycles a and b
+    for (let j = 0; j < P; j++) { const passed = j < k, A = th(j);
+      [[A + dlt, '#ff6b5e', 'a'], [A - dlt, '#5aa9ff', 'b']].forEach(([aa, col]) => { const x = bx + rp * Math.cos(aa), y = by - rp * Math.sin(aa);
+        g.beginPath(); g.arc(x, y, passed ? 4.2 : 3.4, 0, 2 * Math.PI); g.fillStyle = col; g.globalAlpha = passed ? 1 : 0.55; g.fill(); g.globalAlpha = 1; }); }
+    // the walker, and the loop it has made
+    const wa = Math.PI / 2 + Math.PI / P - 2 * Math.PI * u, wr = 0.78 * R;
+    g.beginPath(); g.arc(bx, by, wr, -(Math.PI / 2 + Math.PI / P), -wa, false); g.strokeStyle = 'rgba(255,209,102,0.5)'; g.lineWidth = 2; g.stroke();
+    g.beginPath(); g.arc(bx + wr * Math.cos(wa), by - wr * Math.sin(wa), 5.5, 0, 2 * Math.PI); g.fillStyle = '#ffffff'; g.fill();
+    g.fillStyle = 'rgba(255,255,255,0.88)'; g.font = '13px ' + css('--sans'); g.fillText(`E(${n}) over its base sphere: ${12 * n} nodal fibres, ${P} cusp pairs`, 14, 22);
+    g.font = '11.5px ' + css('--sans'); g.fillStyle = '#ffd166'; g.fillText(`gold: the nucleus N(${n}), one pair and the section, S² = −${n}`, 14, 40);
+    g.fillStyle = 'rgba(160,196,255,0.9)'; g.fillText(`blue: the Milnor fibre of Σ(2, 3, ${6 * n - 1}), the other ${P - 1} pairs`, 14, 56);
+    // the fibre's homology: the hexagonal lattice and the walker's arrow
+    const hx = W * 0.64, hy = H * 0.27, hs = Math.min(H * 0.1, W * 0.058), pos = (x, y) => [hx + hs * (x - 0.5 * y), hy - hs * (Math.sqrt(3) / 2) * y];
+    for (let x = -3; x <= 3; x++) for (let y = -3; y <= 3; y++) { const [px, py] = pos(x, y); if (Math.hypot(px - hx, py - hy) > hs * 2.6) continue; g.beginPath(); g.arc(px, py, 1.8, 0, 2 * Math.PI); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fill(); }
+    const arrow = (x, y, col, w) => { const [px, py] = pos(x, y), L = Math.hypot(px - hx, py - hy), ux = (px - hx) / L, uy = (py - hy) / L; g.strokeStyle = col; g.fillStyle = col; g.lineWidth = w;
+      g.beginPath(); g.moveTo(hx, hy); g.lineTo(px - ux * 7, py - uy * 7); g.stroke(); g.beginPath(); g.moveTo(px, py); g.lineTo(px - ux * 10 - uy * 5, py - uy * 10 + ux * 5); g.lineTo(px - ux * 10 + uy * 5, py - uy * 10 - ux * 5); g.fill(); };
+    for (let s = 0; s < 6; s++) { const M = pw(s); const [px, py] = pos(M[0][0], M[1][0]); g.beginPath(); g.arc(px, py, 4, 0, 2 * Math.PI); g.strokeStyle = 'rgba(255,209,102,0.35)'; g.lineWidth = 1; g.stroke(); }
+    arrow(1, 0, 'rgba(255,107,94,0.6)', 1.4); arrow(0, 1, 'rgba(90,169,255,0.6)', 1.4);
+    const M = pw(k); arrow(M[0][0], M[1][0], '#ffd166', 2.6);
+    g.fillStyle = 'rgba(255,255,255,0.85)'; g.font = '12px ' + css('--sans'); g.fillText('H₁ of the fibre torus: a (red), b (blue)', hx + hs * 2.9, hy - hs * 1.6);
+    g.fillStyle = '#ffd166'; g.fillText(`(T_a T_b)^${k} a after ${k} pair${k === 1 ? '' : 's'}`, hx + hs * 2.9, hy - hs * 1.6 + 18);
+    g.fillStyle = 'rgba(255,255,255,0.6)'; g.font = '11px ' + css('--sans'); g.fillText('each pair turns it by a sixth;', hx + hs * 2.9, hy - hs * 1.6 + 36); g.fillText(`${P} pairs: ${n} full turn${n > 1 ? 's' : ''}, back to a`, hx + hs * 2.9, hy - hs * 1.6 + 52);
+    // the glued lattice
+    const G = I.G, N = G.length, side = Math.min(H * 0.42, W * 0.2), mx = W * 0.53, my = H * 0.53, c = side / N;
+    g.strokeStyle = 'rgba(255,255,255,0.25)'; g.strokeRect(mx, my, side, side);
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const v = G[i][j]; if (!v) continue; g.fillStyle = i < 2 && j < 2 ? 'rgba(255,209,102,0.95)' : v === -2 ? 'rgba(90,169,255,0.9)' : v > 0 ? 'rgba(255,138,92,0.85)' : 'rgba(180,140,255,0.85)';
+      g.fillRect(mx + j * c, my + i * c, Math.max(1, c - 0.5), Math.max(1, c - 0.5)); }
+    g.fillStyle = 'rgba(255,255,255,0.8)'; g.font = '12px ' + css('--sans'); g.fillText('the nucleus block and the Milnor block, glued', mx, my - 8);
+    const tx = mx + side + 22; let ty = my + 12; g.font = '12.5px ' + css('--sans');
+    [[`rank ${N} = 12n − 2 = b₂(E(${n}))`, '#fff'], [`determinant ${I.d}, exactly`, '#fff'], [`signature (${I.p}, ${I.q}) = (2n − 1, 10n − 1)`, '#fff'],
+     [I.even ? 'even: E(n) is spin' : 'odd: E(n) is not spin', '#fff'], [`Euler number 2 + ${N} = ${N + 2} = 12n`, '#fff']].forEach(([s, col]) => { g.fillStyle = col; g.fillText(s, tx, ty); ty += 22; });
+    g.fillStyle = 'rgba(255,255,255,0.6)'; g.font = '11.5px ' + css('--sans'); g.fillText('monodromy: the nucleus T_a T_b,', tx, ty + 6); g.fillText(`the Milnor fibre (T_a T_b)^${P - 1}; together 1`, tx, ty + 22);
+    $('gompfOut').textContent = 'n = ' + n;
+  }
+  build(); thms('gompfThm', 'gompf');
+  setTimeout(() => { let ok = 0, rows = []; const TOP = 5;
+    for (let m = 1; m <= TOP; m++) { const I = infoN(m), good = I.d === -1n && I.p === 2 * m - 1 && I.q === 10 * m - 1 && I.even === (m % 2 === 0); if (good) ok++; rows.push(`${m}: (${I.p}, ${I.q})`); }
+    const M3 = pw(3), M6 = pw(6), cusp = M3[0][0] === -1 && M3[1][1] === -1 && !M3[0][1] && !M3[1][0] && M6[0][0] === 1 && M6[1][1] === 1 && !M6[0][1] && !M6[1][0];
+    const I19 = (i, j) => i === j ? (i ? -1 : 1) : 0, Gr = Array.from({length: 10}, (_, i) => Array.from({length: 10}, (_, j) => { let s = 0; for (let a = 0; a < 10; a++) s += PG1[a][i] * I19(a, a) * PG1[a][j]; return s; }));
+    const E8 = [[2,0,-1,0,0,0,0,0],[0,2,0,-1,0,0,0,0],[-1,0,2,-1,0,0,0,0],[0,-1,-1,2,-1,0,0,0],[0,0,0,-1,2,-1,0,0],[0,0,0,0,-1,2,-1,0],[0,0,0,0,0,-1,2,-1],[0,0,0,0,0,0,-1,2]];
+    const want = (i, j) => i < 2 && j < 2 ? [[0, 1], [1, -1]][i][j] : i >= 2 && j >= 2 ? -E8[i - 2][j - 2] : 0;
+    const bl9 = Gr.every((r, i) => r.every((v, j) => v === want(i, j))) && Math.abs(Number(det(PG1))) === 1;
+    $('gompfChk').innerHTML = `<b>${ok === TOP && cusp && bl9 ? '✓' : '✗'}</b> for n = 1 … ${TOP} the page's nucleus ⊕ Milnor form, built from Sebastiani and Thom's formula, has determinant −1, signature (2n − 1, 10n − 1) ` +
+      `(${rows.join('; ')}) and is even exactly for even n: ${ok} of ${TOP}; (T_a T_b)³ = −1 and (T_a T_b)⁶ = 1, exactly (${cusp}); and for n = 1 the lattice of Bl₉ℙ², diag(1, −1, …, −1), in the tree's basis F, E₉, frame, ` +
+      `is the nucleus [[0, 1], [1, −1]] plus −E₈, the basis unimodular (${bl9}).`; }, 40);
+  $('gompfN').oninput = () => { n = +$('gompfN').value; clock = 0; draw(); };
+  looper('gompfPlay', t => { const dt = last ? Math.min(0.05, (t - last) / 1000) : 0; last = t; clock += dt; draw(); });
+  addEventListener('resize', () => { build(); draw(); }); draw();
 })();
 </script>
 </body>

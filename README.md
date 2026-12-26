@@ -1626,7 +1626,10 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   of `z² + x³ + y^(b+1)`, Sebastiani and Thom's tensor product of the Seifert forms of `A₂` and `A_b`, is the seed's form up to the signs
   `(−1)^(i+j)` (`milnor_ladder`), so `x³ + y², …, x³ + y⁵` are `A₂, D₄, E₆, E₈`, `x³ + y⁶` the simple elliptic one and `x³ + y⁷` Arnold's `E₁₂`
   (`milnor_base`, `milnor_det`); the `E₈` singularity's lattice is the lattice of the 120 unit icosians, and Klein's invariants of the icosahedral
-  group satisfy its equation, `T² + H³ = 1728 f⁵` (`milnor_icosian`, `klein_relation`).
+  group satisfy its equation, `T² + H³ = 1728 f⁵` (`milnor_icosian`, `klein_relation`). Gompf's nucleus decomposition `E(n) = N(n) ∪ M(2, 3, 6n − 1)`
+  is proved on second homology for every `n`: the nucleus `[[0, 1], [1, −n]]` and the Milnor lattice of `Σ(2, 3, 6n − 1)`, which is
+  `E₈ ⊕ (E₈ ⊕ U ⊕ U)^(n−1)`, glue to a unimodular form of rank `12n − 2` and signature `(2n − 1, 10n − 1)`, even exactly for even `n`, and for `n = 1`
+  it is the lattice of `Bl₉ℙ²` (`milnor_frame_all`, `gompf_split`, `gompf_det`, `gompf_one`); the smooth decomposition needs 4-manifolds Mathlib does not have.
 - **One engine under two families of proofs.** OpenAI's proofs and Alpöge's run on the same object, a price on tensors
   placed at points of the plane, and the two prices charge the same width (`RH.PictureJoins.width_eq_w844658`). More on this
   below.

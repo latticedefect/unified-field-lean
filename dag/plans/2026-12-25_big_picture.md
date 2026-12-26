@@ -3721,3 +3721,26 @@ time.
 **Checks.** Every theorem's `#print axioms` is standard; the identity is by the kernel for every `b` through a case split, built under memguard in
 17 s. Computed before the Lean: the identity for every `b` up to 40, Klein's relation and its order-5 invariance as integer polynomials. Live figure
 below: the Milnor lattice and the seed's form side by side for the `b` on the slider.
+
+### 10.69 The 26th, VI: Gompf's nucleus, on second homology
+
+Tom: "prove Gompf's nucleus decomposition too and then show it to me". `Vendor/Whole/Dec26/GrassmannCluster/GompfNucleus.lean`, 17 theorems,
+standard axioms; gallery picture 20, "Gompf's nucleus".
+
+**What Gompf's theorem says and what is proved.** The elliptic surface `E(n)` is the nucleus `N(n)`, a neighbourhood of a cusp fibre `F` and a
+section `S`, glued along the Brieskorn sphere `Σ(2, 3, 6n − 1)` to that sphere's Milnor fibre. Mathlib has no smooth 4-manifolds, so the gluing is
+not stated. What is proved is its content on `H₂`, where gluing along a homology sphere is an orthogonal sum, with each piece from its own
+definition: the nucleus form `[[0, 1], [1, −n]]` (`F² = 0`, `F · S = 1`, `S² = −n`), unimodular (`nucleus_det`), `U` for even `n` and `⟨1⟩ ⊕ ⟨−1⟩` for
+odd `n` (`nucleus_even`, `nucleus_odd`); and the Milnor lattice of `Σ(2, 3, 6n − 1)` from Sebastiani and Thom's formula, unimodular and
+`E₈ ⊕ (E₈ ⊕ U ⊕ U)^(n−1)` for every `n` (`milnor_rung_det`, `milnor_frame_all`). Glued, rank `12n − 2`, determinant `−1`, signature `(2n − 1, 10n − 1)`,
+even exactly for even `n`: the form of `E(n)` (`gompf_split`, `gompf_det`, `gompf_rank`), the K3 lattice at `n = 2` (`gompf_two`). At `n = 1` it is checked
+against `SurfaceMap`'s lattice of `Bl₉ℙ²`, `diag(1, −1, …, −1)`, in the basis `F = 3H − ΣEᵢ`, `S = E₉`, then the frame (`gompf_one`).
+
+**The monodromy.** On `H₁` of the fibre torus a cusp fibre acts by `T_a T_b`, of order 6, `(T_a T_b)³ = −1` (`cusp_monodromy`): a sixth of a turn of the
+hexagonal lattice. The `12n` nodal fibres of `E(n)` are `6n` cusp pairs and `(T_a T_b)^(6n) = 1` (`chain_relation`); the nucleus holds one pair, the
+Milnor fibre `6n − 1`, inverse monodromies (`nucleus_milnor_monodromy`). The cusp is the ladder's first rung, `x² + y³`: the nucleus holds the `A₂`
+rung, the Milnor fibre the rung `x³ + y^(6n−1)`, and the walk round the base sphere adds up the sixths to `n` whole turns.
+
+**What it teaches.** The ladder of Grassmannians now ends in the surfaces themselves, homologically: each rung `Gr(3, 6n + 2)` is the part of `E(n)`
+away from one cusp and one section, and the period six of the ladder is the six of `(T_a T_b)⁶ = 1`, the order of a cusp's monodromy. Not proved: the
+4-manifolds, the mapping-class relation `(t_a t_b)⁶ = t_∂` behind `S² = −n`, and a model of `H₂(E(n))` of its own for `n ≥ 2`.
