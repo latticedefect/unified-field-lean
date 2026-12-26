@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec26.JitterbugPhase.Resonance
 import Vendor.Whole.Dec26.JitterbugPhase.OneCoupling
+import Vendor.Whole.Dec26.JitterbugPhase.SelfAdjust
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -26,3 +27,11 @@ import Vendor.Whole.Dec26.JitterbugPhase.OneCoupling
 #print axioms RH.JitterbugPhase.every_coupling
 #print axioms RH.JitterbugPhase.form_with_coupling
 #print axioms RH.JitterbugPhase.golden_never
+#print axioms RH.JitterbugPhase.swings
+#print axioms RH.JitterbugPhase.shrinks
+#print axioms RH.JitterbugPhase.settles
+#print axioms RH.JitterbugPhase.gives_less
+#print axioms RH.JitterbugPhase.three_is_value
+#print axioms RH.JitterbugPhase.steps_near
+#print axioms RH.JitterbugPhase.holds
+#print axioms RH.JitterbugPhase.breaks

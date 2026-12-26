@@ -13,7 +13,8 @@ The tree of an amplitude is glued from the smallest piece, three particles meeti
 * `golden_never`: `2^a φ^b` is never `137`. At the golden cell all twenty minors of the jitterbug are `±2φ⁻¹` or `±2φ⁻²` (`golden_sizes`), so no product or quotient of them is `137` or `1/137`.
 
 **What it teaches.** This is where `α` is in the amplituhedron's world, and why it is not a number there. Gluing builds everything from the triangle and fixes everything but the triangle's own weight. It is the same freedom as in
-`RH.DiracTwistor.electron_bound`, where there is a bound state for every `α`. To pick the value something must be added that is not gluing: a condition that changes when all triangles are made heavier.
+`RH.DiracTwistor.electron_bound`, where there is a bound state for every `α`. To pick the value something must be added that is not gluing: a condition that changes when all triangles are made heavier. `SelfAdjust.lean` tries one,
+a coupling that has to agree with itself: it holds the value still and does not choose it.
 
 **Triviality check.** `one_free_number` is an induction of one line, and `form_with_coupling` holds because all triangulations of a polygon have the same number of triangles. What they say is still the answer to the question: any geometry
 whose rule is gluing has this freedom. That the weight of a triangle is `√α` is a reading.

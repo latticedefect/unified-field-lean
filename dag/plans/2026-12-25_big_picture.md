@@ -3624,7 +3624,7 @@ one and in order for ever, neighbours come as close as one likes and never touch
 (`allValue_vanishes`). A bound electron, with less energy than its rest mass, obeys the same equation with one sign changed (`bound_painleve`), and its constant can vanish only if it turns with the hole and its rest mass
 times the spin is at least `|k| + ½` (`vanishing_window`). The time of that equation is `z² ∝ (aω)² − (aμ)²`, which changes sign where the electron
 becomes bound; for an electron bound to a charge it is the fine-structure constant, `aμ·α/ℓ` (`alpha_is_time`), since `α = ℓ√(1 − ω²/μ²)` (`alpha_of_bound`). A hole with a horizon holds no electron (`horizon_none`). Open: what picks the value of `α`;
-these equations allow every one below `ℓ`, and so does the amplituhedron, where gluing fixes everything but the weight of one triangle (`RH.JitterbugPhase.one_free_number`). The lattice's cell meets the amplituhedron's `Gr(3, 6)` at a pole:
+these equations allow every one below `ℓ`, and so does the amplituhedron, where gluing fixes everything but the weight of one triangle (`RH.JitterbugPhase.one_free_number`). A coupling that pays for its own steps holds itself still (`swings`, `settles`, `gives_less`) up to `α = 1/3` (`breaks`), about a value put in. The lattice's cell meets the amplituhedron's `Gr(3, 6)` at a pole:
 the jitterbug is a phase turning there (`turn_phase`), and the cuboctahedron is where the six-gluon denominator `(1 − t⁶)³` vanishes (`resonance`).
 
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite

@@ -1584,7 +1584,8 @@ This joins `hole_photon`, `allValue_iff` and `bound_painleve`. It does not join 
 **The jitterbug on `Gr(3, 6)`** (Tom: "jittberbugging is the resosnece of the lattice", "just stick with the penrose grassmianan amplitudedrone work"; `Vendor/Whole/Dec26/JitterbugPhase/`). Joins `RH.Jitterbug` to the amplituhedron's
 Grassmannian: the cell's six axes are a point of `Gr(3, 6)`, and the jitterbug is that point times a phase (`turn_phase`), all shear (`all_shear`), at one frequency (`one_frequency`). The six-gluon denominator on it is `(1 − t⁶)³`
 (`poles_eq`): the cuboctahedron is the pole (`resonance`). It is never in the positive part (`never_positive`), so the cell is not a point of the tree amplituhedron. The crossover `t ↦ −1/t` of `RH.HalfTurns` is here the perpendicular space
-(`perp_iff`). For `α`: on `RH.PositiveGeometry.Tri` gluing leaves one number free, the weight of a triangle (`one_free_number`), as Dirac's equation does (`electron_bound`). Not joined: a condition that fixes that weight.
+(`perp_iff`). For `α`: on `RH.PositiveGeometry.Tri` gluing leaves one number free, the weight of a triangle (`one_free_number`), as Dirac's equation does (`electron_bound`). Tom: "it should actually sort of self adjust": `SelfAdjust` tries the self-consistent coupling of `RH.DressedLight`: it swings, settles, gives less than it is pushed and ends at `α = 1/3`
+(`swings`, `settles`, `gives_less`, `holds`, `breaks`), and still takes the bare `137` from outside. Not joined: a condition that fixes that weight, that is, one that fixes the bare value too.
 
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
