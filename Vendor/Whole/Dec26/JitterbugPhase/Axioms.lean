@@ -4,6 +4,8 @@ import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
 import Vendor.Whole.Dec26.JitterbugPhase.PrimeSelects
 import Vendor.Whole.Dec26.JitterbugPhase.ExchangeGlue
 import Vendor.Whole.Dec26.JitterbugPhase.LightPlace
+import Vendor.Whole.Dec26.JitterbugPhase.RungEdge
+import Vendor.Whole.Dec26.JitterbugPhase.LightLadder
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -89,3 +91,21 @@ import Vendor.Whole.Dec26.JitterbugPhase.LightPlace
 #print axioms RH.JitterbugPhase.light_clear_iff_whole
 #print axioms RH.JitterbugPhase.dimension_brackets
 #print axioms RH.JitterbugPhase.whole_rung
+#print axioms RH.JitterbugPhase.edge_of_pos
+#print axioms RH.JitterbugPhase.edge_perm
+#print axioms RH.JitterbugPhase.edge_A2
+#print axioms RH.JitterbugPhase.edge_D4
+#print axioms RH.JitterbugPhase.edge_E6
+#print axioms RH.JitterbugPhase.cos_thirty
+#print axioms RH.JitterbugPhase.edge_E8
+#print axioms RH.JitterbugPhase.rung_edges
+#print axioms RH.JitterbugPhase.edge_closed
+#print axioms RH.JitterbugPhase.closed_is_vacuum
+#print axioms RH.JitterbugPhase.nine_is_vacuum
+#print axioms RH.JitterbugPhase.rungs_rise
+#print axioms RH.JitterbugPhase.six_is_three
+#print axioms RH.JitterbugPhase.seven_bounds
+#print axioms RH.JitterbugPhase.above_no_prime
+#print axioms RH.JitterbugPhase.light_on_ladder
+#print axioms RH.JitterbugPhase.ladder_brackets
+#print axioms RH.JitterbugPhase.both_ladders

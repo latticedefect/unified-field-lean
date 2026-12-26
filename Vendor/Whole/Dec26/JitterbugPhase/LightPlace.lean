@@ -28,7 +28,7 @@ number: with `s` kept, `α` depends on the size of the step.
 **Triviality check.** `edge_dim` is `sech η` with `tanh η = 1/(d − 1)`. `light_clear_iff` has content only by the numbers: matter's edge is `0.9428` at `d = 4` and `0.9682` at `d = 5`, and light keeps `0.9530`. The bracket is wide and holds for every `1/α` in it, so it is no evidence for `137`. From
 `d = 5` on `q` is no whole number, so there is no prime and no Hecke operator there; "matter" is then the formula `2√q/(q + 1)` only. `falls_with_scale` is not the running of `α` in nature: there `1/α` falls by a constant for each unit of rapidity, and here `α` starts from nothing at `q = 1`.
 
-What is not here: the value of `α`; Ramanujan's bound for the higher Grassmannians `Gr(3, 7)` and `Gr(3, 8)`.
+What is not here: the value of `α`. Matter's edge on `Gr(3, 6)`, `Gr(3, 7)`, `Gr(3, 8)` is in `RungEdge.lean` and `LightLadder.lean`.
 -/
 
 set_option autoImplicit false
