@@ -1112,7 +1112,16 @@ same object:
   `ACB`; colourings close only round an even number of triangles or of tetrahedra; five tetrahedra leave `7.356°`; a sky of fives
   has twelve, the soccer ball's pentagons (`five_swaps`, `five_is_twin`, `node_colours_iff`, `edge_colours_iff`, `gap`, `two_skies`,
   `twelve_pentagons`). Each identity is classical; new is that a universe's hand and a hole's mass, spin and time are these
-  functions of the two lattices with complex multiplication.
+  functions of the two lattices with complex multiplication. The layer is a shadow: in every dimension two points of `ℤⁿ⁺¹`
+  cast the same shadow along the diagonal exactly when one is the other moved along it, the times over a shadow are one class
+  modulo `n + 1`, the crystal's colour at three coordinates and de Bruijn's index of Penrose's pentagrid at five, and the mirror
+  takes a class to its negative, the twin (`same_shadow_iff`, `times_over_shadow`, `mirror_shadow`). The sign flips are two
+  signs, not one: the turn of the layer is `ST`, which fixes `ρ`, and since `(ST)³ = S²` no sign of the modular group sees it,
+  while the handedness is such a sign, `−1` at `S` and `T`, and the colour flips exactly at `ST` (`rot_is_ST`, `no_sign_on_ST`,
+  `two_signs`); both are signs of permutations of three, of two actions of one turn, a three-cycle of the universe's faces and a
+  transposition of the crystal's colours (`hand_perm`, `face_moves`, `same_turn_two_perms`). At the square corner the quarter
+  turn is `S` and keeps the charge of 2 at every number of turns, so no node of the square lattice twists the spin, while every
+  odd node of the layer twists the colour, because `−1 = 1` modulo 2 and not modulo 3 (`sturn_is_S`, `spin_sturn`, `two_corners`).
 - **A horizon is one sign.** In ingoing Kerr coordinates the surface of one radius has the determinant `−ΔΣ sin²θ`: it holds a
   time exactly where `Δ > 0`, at a horizon it has a direction at right angles to all of it and the metric sees only the shadow
   `(dθ, dφ − Ω dv)` on a two-dimensional sky, and the outgoing light opens, stands still and closes with the same sign

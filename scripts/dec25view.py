@@ -135,6 +135,8 @@ FILES = [D25 + f + '.lean' for f in [
     'ZetaDirac/DiracEigen',
     'ZetaDirac/EigenL2',
     'ZetaDirac/MetricNotL2',
+    'ZetaDirac/XiDecay',
+    'ZetaDirac/WeightExact',
     'RootIILimit/MadeAmplitude',
     'WeakCoupling/GluedHole',
     'PositiveGeometry/LensDet',
@@ -175,11 +177,13 @@ FILES = [D25 + f + '.lean' for f in [
     'WeakCoupling/OnePrinciple',
     'WeakCoupling/FrameNoise',
 ]] + ['Vendor/Whole/Dec26/' + f + '.lean' for f in ['GeneratorSquare/Square', 'GeneratorSquare/Walls', 'GeneratorSquare/WheelerDeWitt', 'GeneratorSquare/AnyFamily',
-                                              'TwinNode/TwinNode', 'TwinNode/Pascal']] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
+                                              'TwinNode/TwinNode', 'TwinNode/Pascal', 'TwinNode/Shadows', 'TwinNode/TwoSigns',
+                                              'TwinNode/ThreePerms', 'TwinNode/SpinCorner']] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
 # every theorem a section of the page names, by its last component; the generator stops if one is missing or not proved
-CITED = ['lattice_sees_hand', 'leech_sees_hand', 'twelve_good', 'twelve_roots', 'twelve_see_hand', 'colours_make_disc', 'never_balanced', 'hand_from_colours',
+CITED = ['same_shadow_iff', 'times_over_shadow', 'mirror_shadow', 'five_classes', 'three_classes', 'rot_is_ST', 'no_sign_on_ST', 'two_signs', 'hand_perm', 'face_moves', 'same_turn_two_perms', 'sturn_is_S', 'spin_sturn', 'two_corners', 'integral_shift', 'norm_xiLine_le', 'norm_deriv_xiLine_le', 'krein_weight_le', 'krein_weight_eq', 'norm_Gammaℝ_mul', 'log_norm_Gammaℝ_sq', 'hpForm_span_arith', 'hpForm_span_zeta',
+         'lattice_sees_hand', 'leech_sees_hand', 'twelve_good', 'twelve_roots', 'twelve_see_hand', 'colours_make_disc', 'never_balanced', 'hand_from_colours',
          'clock_bijOn', 'clock_rate', 'rate_is_hand', 'spin_is_colour', 'gas', 'time_reversal', 'silent', 'colour_gas', 'crystal_wave', 'hole_mass', 'mass_primon',
          'waves_silent', 'spin_is_charge', 'colour_is_charge', 'hole_spin', 'charge_gas', 'spin_gas', 'one_kind_iff', 'tint_rot', 'five_swaps', 'node_colours_iff',
          'edge_colours_iff', 'gap', 'two_skies', 'node_gas', 'five_is_twin', 'mirror_is_twin', 'twelve_pentagons', 'truncated_sky', 'pascal', 'hexagon_at_infinity',
@@ -755,7 +759,14 @@ of the spectrum where the zeros are simple, Laugesen's operator is a Hilbert–P
 every eigenfunction has <span class="mono">∫ |u_γ|² = Ξ(0)</span> while its weight <span class="mono">|Ξ′(γ)| → 0</span> along Hardy's zeros (Riemann–Lebesgue for <span class="mono">sΦ(s)</span>), so no
 <span class="mono">c &gt; 0</span> has <span class="mono">c ‖Y_γ‖² ≤ B(Y_γ, Y_γ)</span> (<code>integral_norm_hD_sq</code>, <code>tendsto_deriv_xiLine_atTop</code>, <code>hpMetric_not_bounded_below</code>): the Hilbert–Pólya space is a
 weighted <span class="mono">ℓ²</span> over the zeros with decaying weights, Laugesen's non-normality in his own metric.</p>
-<div class="stl" data-names="ell_eig exists_eigenfunction_iff spectrum_real ell_chain exists_chain_iff deriv_xiLine_zOf zeroMult_eq_one_iff simple_iff_no_chain real_and_simple hilbertPolya third_chainFree krein_eq integral_WD krein_at_zero krein_eq_zero_iff kreinPair_eq_zero kreinForm_span krein_first_pos krein_signs_alternate hpForm_span_pos dirac_first dirac_second dirac_span hpForm_dirac_symm tailF_le norm_WD_le_tail memLp_vD eigenfunction_memL2 memLp_vD_iff integral_norm_hD_sq tendsto_deriv_xiLine_atTop hpMetric_not_bounded_below"></div></div></section>
+<p class="note"><b>The rate, and the weights exactly.</b> Hardy's contour shift of Pólya's kernel to the line <span class="mono">Im w = ±y</span>, <span class="mono">|y| &lt; π/4</span>, gives
+<span class="mono">|Ξ(z)| ≤ C e^{−y|Re z|}</span> on the strip <span class="mono">|Im z| ≤ ½</span>, and Cauchy's estimate <span class="mono">|Ξ′(t)| ≤ C e^{−y|t|}</span>: the weights of the metric vanish at every rate
+below <span class="mono">π/4</span>, the half-width of the strip where the kernel is analytic (<code>integral_shift</code>, <code>norm_xiLine_le</code>, <code>norm_deriv_xiLine_le</code>,
+<code>krein_weight_le</code>). Exactly, at a real zero <span class="mono">γ</span> the weight is <span class="mono">|Ξ′(γ)| = (γ² + ¼)/2 · |Γℝ(½ + iγ)| · |ζ′(½ + iγ)|</span>, with
+<span class="mono">|Γℝ(½ + iγ)| · |Γℝ(3/2 + iγ)| = √2/√cosh(πγ)</span> and Stirling's size of <span class="mono">|Γℝ(½ + iγ)|²</span> to <span class="mono">12/γ²</span> (<code>krein_weight_eq</code>,
+<code>norm_Gammaℝ_mul</code>, <code>log_norm_Gammaℝ_sq</code>); the archimedean factor attains the rate, and divided out it leaves a metric <span class="mono">Σ |b_γ|² |ζ′(ρ_γ)|</span>, only the
+arithmetic factor (<code>hpForm_span_arith</code>, <code>hpForm_span_zeta</code>).</p>
+<div class="stl" data-names="integral_shift norm_xiLine_le norm_deriv_xiLine_le krein_weight_le krein_weight_eq norm_Gammaℝ_mul log_norm_Gammaℝ_sq hpForm_span_arith hpForm_span_zeta ell_eig exists_eigenfunction_iff spectrum_real ell_chain exists_chain_iff deriv_xiLine_zOf zeroMult_eq_one_iff simple_iff_no_chain real_and_simple hilbertPolya third_chainFree krein_eq integral_WD krein_at_zero krein_eq_zero_iff kreinPair_eq_zero kreinForm_span krein_first_pos krein_signs_alternate hpForm_span_pos dirac_first dirac_second dirac_span hpForm_dirac_symm tailF_le norm_WD_le_tail memLp_vD eigenfunction_memL2 memLp_vD_iff integral_norm_hD_sq tendsto_deriv_xiLine_atTop hpMetric_not_bounded_below"></div></div></section>
 
 <section id="congruent"><h2>Congruent numbers</h2>
 <div class="card">
@@ -1252,7 +1263,18 @@ triangles round a point, or <span class="mono">n</span> tetrahedra round an edge
 <code>two_skies</code>, <code>node_gas</code>). Seen down <span class="mono">(111)</span>, round a five-fold node the time crystal comes back as its own time reversal, <span class="mono">ABC</span> read as
 <span class="mono">ACB</span>, its twin, as a mirror of the layer does; the soccer ball's twelve pentagons are twelve such nodes, the corners cut off a sky of fives (<code>five_is_twin</code>,
 <code>mirror_is_twin</code>, <code>twelve_pentagons</code>, <code>truncated_sky</code>); and Pascal's line of the hexagon of a node's six neighbours is at infinity (<code>pascal</code>,
-<code>hexagon_at_infinity</code>). That the node is where light is trapped into mass is a reading, with no energy given to it.</p></div>
+<code>hexagon_at_infinity</code>). That the node is where light is trapped into mass is a reading, with no energy given to it.</p>
+<p class="note"><b>Shadows, and the two signs.</b> The layer is the shadow of the cubic crystal along <span class="mono">(111)</span>, as Penrose's tilings are the shadow of the cubic lattice of
+five dimensions along its diagonal: in every dimension two points cast the same shadow exactly when one is the other moved along the diagonal, over each shadow the times are one
+class modulo <span class="mono">n + 1</span>, the crystal's colour at three coordinates and de Bruijn's index of the pentagrid at five, and the mirror takes a class to its negative, the twin
+(<code>same_shadow_iff</code>, <code>times_over_shadow</code>, <code>mirror_shadow</code>, <code>five_classes</code>, <code>three_classes</code>). The thread's sign flips are not one sign: the turn of the layer
+is <span class="mono">ST</span>, the element of the modular group that fixes the corner <span class="mono">ρ</span>, and since <span class="mono">(ST)³ = S²</span> every sign of the whole group is
+<span class="mono">1</span> there, while the universe's handedness is a sign of the group, <span class="mono">−1</span> at <span class="mono">S</span> and <span class="mono">T</span> and <span class="mono">1</span> at
+<span class="mono">ST</span>, and the colour flips exactly at <span class="mono">ST</span> (<code>rot_is_ST</code>, <code>no_sign_on_ST</code>, <code>two_signs</code>). Both are signs of permutations of three, of two
+actions of one turn: on the universe's three faces <span class="mono">ST</span> is a three-cycle, even, and the hand is kept; on the crystal's three colours it fixes the colourless layer and swaps the
+other two, odd, and the colour and the time are reversed (<code>hand_perm</code>, <code>face_moves</code>, <code>same_turn_two_perms</code>). At the other corner the quarter turn of the square lattice is
+<span class="mono">S</span>, which fixes <span class="mono">i</span>, and it keeps the charge of the prime two at every number of turns: no node of the square lattice twists the spin, every odd node
+of the layer twists the colour, because <span class="mono">−1 = 1</span> modulo two and not modulo three (<code>sturn_is_S</code>, <code>spin_sturn</code>, <code>two_corners</code>).</p></div>
 <div class="card" style="margin-top:14px"><h3>At the horizon one number flips, collapses and breaks the lens</h3>
 <p class="note" style="margin-top:0">In ingoing Kerr coordinates, which cross the horizon, the surface of one radius has the determinant <span class="mono">−ΔΣ sin²θ</span>: it holds a time
 exactly where <span class="mono">Δ &gt; 0</span>; exactly at a horizon it has a step at right angles to all of it, and the metric sees only the shadow
@@ -1276,6 +1298,7 @@ of links (<code>two_turns_third</code>, <code>two_turn_floor</code>). Turok's pr
 and it acts on itself only through what does not commute (<code>frame_blind</code>, <code>action_is_square</code>, <code>self_force</code>). The noise of the frames is free to undo, and
 costs the whole cell when it is not (<code>decode_free</code>, <code>undecoded_cost</code>); the measured bites after decoding are in <code>FrameNoise.lean</code>, computed, not proved. None of this
 is the gap at weak coupling: step 6 of <code>OnePrinciple.lean</code>, strong at long distance, is open.</p></div>
+<div class="stl" data-names="lattice_sees_hand leech_sees_hand twelve_see_hand colours_make_disc never_balanced hand_from_colours clock_rate rate_is_hand spin_is_colour gas silent colour_gas crystal_wave hole_mass mass_primon waves_silent spin_is_charge colour_is_charge charge_gas one_kind_iff tint_rot five_swaps node_colours_iff edge_colours_iff gap two_skies five_is_twin twelve_pentagons pascal same_shadow_iff times_over_shadow mirror_shadow rot_is_ST no_sign_on_ST two_signs hand_perm face_moves same_turn_two_perms sturn_is_S spin_sturn two_corners shell_det collapse_iff horizon_projects one_number generator_sq_all walls_resolvent RootI_quantised wheelerDeWitt_all wall_after_blocking shrink_eq_half_turn_sq box_side_ge two_turns_third two_turn_floor decode_free undecoded_cost"></div>
 </section>
 
 <section id="statements"><h2>Statements</h2>
