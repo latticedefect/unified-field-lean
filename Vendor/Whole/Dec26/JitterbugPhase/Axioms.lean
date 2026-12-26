@@ -2,6 +2,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.Resonance
 import Vendor.Whole.Dec26.JitterbugPhase.OneCoupling
 import Vendor.Whole.Dec26.JitterbugPhase.SelfAdjust
 import Vendor.Whole.Dec26.JitterbugPhase.LightRung
+import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -48,3 +49,10 @@ import Vendor.Whole.Dec26.JitterbugPhase.LightRung
 #print axioms RH.JitterbugPhase.electron_on_rung
 #print axioms RH.JitterbugPhase.turn3_turn3
 #print axioms RH.JitterbugPhase.axes_add
+#print axioms RH.JitterbugPhase.copies_eq
+#print axioms RH.JitterbugPhase.copies_mix
+#print axioms RH.JitterbugPhase.copies_six
+#print axioms RH.JitterbugPhase.no_averaging
+#print axioms RH.JitterbugPhase.centre_creased
+#print axioms RH.JitterbugPhase.rest_selected
+#print axioms RH.JitterbugPhase.hard_six

@@ -4,6 +4,7 @@ import Vendor.Whole.Dec26.RunningElectron.WilsonZeta
 import Vendor.Whole.Dec26.RunningElectron.LightTorus
 import Vendor.Whole.Dec26.RunningElectron.Heat
 import Vendor.Whole.Dec26.RunningElectron.Selects
+import Vendor.Whole.Dec26.RunningElectron.HardLimit
 
 /-! The axioms of `RH.RunningElectron`. -/
 #print axioms RH.RunningElectron.free_cannot
@@ -64,3 +65,9 @@ import Vendor.Whole.Dec26.RunningElectron.Selects
 #print axioms RH.RunningElectron.three_fates
 #print axioms RH.RunningElectron.balance
 #print axioms RH.RunningElectron.balance_alpha
+#print axioms RH.RunningElectron.whole_eq
+#print axioms RH.RunningElectron.share_lt
+#print axioms RH.RunningElectron.share_smooth
+#print axioms RH.RunningElectron.share_le
+#print axioms RH.RunningElectron.hardRate_lt
+#print axioms RH.RunningElectron.never_breaks
