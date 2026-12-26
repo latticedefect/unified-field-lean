@@ -1856,3 +1856,20 @@ Writing `λ/√q = w + 1/w`, the map is `w ↦ w²`, the bounded set is the circ
 `sinh²(log |w|)` is the escape rate's `sinh²`. The jitterbug's golden twist sits on an escaping orbit: `3 = φ² + φ⁻²`,
 `w = φ²`, rapidity `2 log φ`. The bounded set of `z² − 2` is classical; what is new is that the tree's band and boost are it.
 Not claimed: Ramanujan–Petersson; anything about the Mandelbrot set away from its tip.
+
+## 40. Quantum unique ergodicity: the Hecke recurrence estimate, on the waves, 2026-12-26
+
+Tom: "go after quantum unique ergodicity". `Vendor/Whole/Dec26/QUE/` (`RH.QUE`, 20 theorems, standard axioms). Lindenstrauss's proof needs three
+things of a limit of the lifted densities: invariance under the geodesic flow, positive entropy (Bourgain–Lindenstrauss) and Hecke recurrence, then
+his classification. The tree had them as Props (`LimitsAreArea/Lindenstrauss.lean`: `MicrolocalLift`, `HeckeRecurrent`, `TubeBound`,
+`BourgainLindenstrauss`, `MeasureRigidity`) with no proof and no join to `LimitsAreArea`, and no-escape proved (`noEscape`). Proved now: the estimate
+Hecke recurrence rests on. On the `(q + 1)`-regular tree the sums `s_k` of an eigenfunction over the spheres around a vertex conserve
+`q s_k² − λ s_k s_{k+1} + s_{k+1}² = q^{k−1}((q + 1)² − λ²) s₀²` (`sphere_energy`), so every pair of consecutive spheres holds a fixed share of
+`|φ|²` at the vertex (`pair_spread`, `ball_spread`). On the modular surface the Hecke sphere of radius `k` through `z` is the set of primitive
+sublattices of index `pᵏ` (`heckeSet`); the non-primitive ones of index `p^{k+2}` are `p` times those of index `pᵏ` (`cover_split`), so the tree's
+`wave_coverSum` (all sublattices give the Lucas number `U_{k+1}(λ_p, p)`) gives the sphere sum `(U_{k+1} − U_{k−1}) ψ(z)` (`wave_sphere`), which runs the
+tree's recurrence, and Cauchy–Schwarz on the `(p + 1)p^{k−1}` points (`card_heckeSet`) gives, for every odd Hecke wave, prime and point,
+`Σ_{sphere k} |ψ|² + Σ_{sphere k+1} |ψ|² ≥ p/(p+1)·((p+1)² − λ_p²)/(p²(1 + |λ_p|/(2√p)))·|ψ(z)|²` (`wave_pair_spread`) and linear growth on Hecke balls
+(`wave_ball_spread`). No Ramanujan bound: the share is positive for every `|λ_p| < p + 1`. Not joined: the passage from this to `HeckeRecurrent` of the
+limit measures (a limit over the waves on Hecke balls of fixed radius), the microlocal lift, the entropy bound (Mathlib has no measure-theoretic
+entropy, nor Haar measure on `SL₂(ℝ)`), Lindenstrauss's classification, and the join of those Props to `LimitsAreArea`.

@@ -3754,3 +3754,31 @@ rung, the Milnor fibre the rung `x³ + y^(6n−1)`, and the walk round the base 
 **What it teaches.** The ladder of Grassmannians now ends in the surfaces themselves, homologically: each rung `Gr(3, 6n + 2)` is the part of `E(n)`
 away from one cusp and one section, and the period six of the ladder is the six of `(T_a T_b)⁶ = 1`, the order of a cusp's monodromy. Not proved: the
 4-manifolds, the mapping-class relation `(t_a t_b)⁶ = t_∂` behind `S² = −n`, and a model of `H₂(E(n))` of its own for `n ≥ 2`.
+
+### 10.70 The 26th, VII: quantum unique ergodicity, the first pieces
+
+Tom: "go after quantum unique ergodicity", after I named it among the open items of the proof path. `Vendor/Whole/Dec26/QUE/`, 20 theorems, standard
+axioms.
+
+**Where it stood.** `LimitsAreArea`, one of Root I's five open inputs, is equivalent to quantum unique ergodicity for the odd Hecke waves of the table,
+and the no-escape half is proved (`noEscape`). Lindenstrauss's route was stated as Props in `LimitsAreArea/Lindenstrauss.lean` and nothing of it was
+proved. A search of the tree and Mathlib (an agent's found-table, read before any Lean) found the Hecke operators on the waves (`heckeOp`,
+`wave_coverSum`), the Kesten–McKay law, the ergodic billiard, a Haar model `haarSL` (a definition), and in Mathlib disintegration and ergodicity but no
+measure-theoretic entropy, no ergodic decomposition and no Haar measure on `SL₂(ℝ)`.
+
+**What is proved.** The estimate behind Hecke recurrence. On the `(q + 1)`-regular tree the sphere sums of an eigenfunction obey a three-term
+recurrence that conserves an energy: `q s_k² − λ s_k s_{k+1} + s_{k+1}² = q^{k−1}((q + 1)² − λ²) s₀²` (`sphere_energy`). Its value is positive exactly
+when `|λ| < q + 1`, the trivial Hecke bound, so no two consecutive spheres can both be nearly empty: each pair holds a fixed share of the mass at the
+centre (`pair_spread`), and Hecke balls hold mass growing linearly with the radius (`ball_spread`). On the modular surface the Hecke sphere through
+`z` is the primitive sublattices of index `pᵏ`; the tree already knew that all sublattices give the Lucas numbers of `λ_p` (`wave_coverSum`), and
+removing the non-primitive ones (`cover_split`) leaves `U_{k+1} − U_{k−1}`, which runs the tree's recurrence. So for every odd Hecke wave, every
+prime and every point of `ℍ`, two consecutive Hecke spheres hold at least `p/(p+1)·((p+1)² − λ_p²)/(p²(1 + |λ_p|/(2√p)))·|ψ(z)|²`
+(`wave_pair_spread`, `wave_ball_spread`). No Ramanujan bound is used.
+
+**What it teaches.** A Hecke eigenform cannot hide its mass at one point and its Hecke neighbours: the conserved energy of the sphere sums is
+`(q + 1)² − λ²`, the gap between the eigenvalue and the trivial bound, so the arithmetic itself spreads the mass. That spreading, pushed to the limit
+measures, is what rules out the scarred limits Lindenstrauss had to exclude.
+
+**What is left of the route**, all unproved: the passage from this estimate to `HeckeRecurrent` of the limit measures; the microlocal lift and its
+invariance under the geodesic flow; the Bourgain–Lindenstrauss entropy bound (`TubeBound`); Lindenstrauss's classification (`MeasureRigidity`), which
+needs measure-theoretic entropy and leafwise measures Mathlib does not have; and the join of these to `LimitsAreArea`.

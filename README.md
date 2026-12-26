@@ -1895,7 +1895,9 @@ large `η`.
   Maass case, with Gauss's sign of the quadratic Gauss sum at every odd prime proved on the way (`gaussSign`). Three
   independent checks of the whole chain confirmed it. It gives no bound, and no theorem yet uses it.
 - **The classical limit**: Lindenstrauss's theorem, as the one statement `VagueLimitsAreArea`. Soundararajan's half is
-  proved (`noEscape`).
+  proved (`noEscape`). On Lindenstrauss's route the estimate behind Hecke recurrence is proved for the waves themselves: two consecutive
+  Hecke spheres around any point hold a fixed share of `|ψ(z)|²`, for every `|λ_p| < p + 1` (`RH.QUE.wave_pair_spread`, `wave_ball_spread`, from
+  the conserved energy of the sphere sums, `sphere_energy`); the microlocal lift, the entropy and the classification are not in Lean.
 - **The Sato–Tate law** for one wave over all primes: the moments `k ≥ 3` (`SatoTateMoments`).
 - **At level 2**, for the walk on SU(2): Deligne's bound in weight 3 and above (`FormsRamanujan`), and two statements
   for the full correspondence (`MultOne`, `EichlerBasisAt2`).
