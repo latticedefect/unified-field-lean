@@ -423,16 +423,18 @@ same object:
   leg at `p` whose Frobenius is the curve's own (`frobShtuka`, `frobModuli_pointFrobeniusAt`). The intersection numbers
   of the graphs of Frobenius are the traces of its Hecke powers (`trace_heckeOp_pow`), and Hasse's bound `a² ≤ 4p` is the
   positivity of those graphs (`ramanujan_iff_graphPositive`).
-- **Beal on the shtuka.** A flag of OpenAI's proof of Beal is a one-leg change of the lattice `ℤ²`, and fitting a flag is
-  lying in its lattice (`flagMod_degChange`, `fits_mem`). Beal's conjugation branch inverts a Satake ratio exactly when
-  the Riemann hypothesis holds for that Euler factor (`conj_inv_ratio_iff_local_rh`). Deligne's bound for `Δ` is that
-  local Riemann hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is the one
-  residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`). With Ramanujan's congruences for `τ` modulo powers of 2, 3,
-  5 and 7, each proved here at every `n` from his three differential equations in `ℤ[[q]]` (`theta_e2Z`,
+- **Beal on the shtuka.** A flag of OpenAI's proof of Beal is a one-leg change of the lattice `ℤ²`, and fitting a flag
+  is lying in its lattice (`flagMod_degChange`, `fits_mem`). Beal's conjugation branch inverts a Satake ratio exactly
+  when the Riemann hypothesis holds for that Euler factor (`conj_inv_ratio_iff_local_rh`). Deligne's bound for `Δ` is
+  that local Riemann hypothesis at every prime (`deligneBound_iff_local_rh`), and Lehmer's conjecture `τ(p) ≠ 0` is the
+  one residue class `p ≡ −1 mod 691` (`lehmerTau_iff_class`). With Ramanujan's congruences for `τ` modulo powers of 2,
+  3, 5 and 7, each proved here at every `n` from his three differential equations in `ℤ[[q]]` (`theta_e2Z`,
   `tauZ_mod27`, `tauZ_mod125`, `tau_zero_mod2048`, `tau_zero_mod2187`), a zero of `τ` at a prime is confined to three
   residue classes modulo `18956706048000 = 2¹¹·3⁷·5³·7²·691` (`lehmerTau_iff_residual2187`), and those classes hold no
   prime below `113740236287999`. So Lehmer's statement holds for every prime below `1.1 × 10¹⁴`, from the congruences
-  alone, with no value of `τ` computed (`lehmer_lt_113740236287999`).
+  alone, with no value of `τ` computed (`lehmer_lt_113740236287999`). Kolberg's congruence modulo `2¹⁹` is proved the
+  same way, from Ramanujan's equations: `2¹⁹ ∣ M(n)(τ(n) − F(n))` for every `n`, with
+  `M(x) = x⁵(x − 4)(x − 1)²(x − 3)(x − 5)` and `F` a combination of divisor sums (`tauZ_kolberg_mod`).
 - **The Hurwitz walk on SU(2), and the forms of level 2 as theorems.** Each Hurwitz quaternion of norm `N` acts on the
   spin-`n/2` space as `√Nⁿ` times a unitary, so the Hecke operators of the link are sums of rotations
   (`ρU_conjTranspose_mul_self`, `inner_step_self`). Ramanujan's bound for the forms of level 2 is exactly the bound `2√p/(p + 1)` for this walk, a real
@@ -647,7 +649,14 @@ same object:
   in the number of points (`split_Z_zero`, `split_root_gap_bound`), and it moves the difficulty to one quantity: the
   fields of bounded slope can follow a solution that moves only if the heat of the made states grows at least like
   `1/(ħZ)`; with less heat there are no data, whatever the steeper fields do (`split_no_small_heat`). So what binds
-  Root II is the size of the heat on the lattice.
+  Root II is the size of the heat on the lattice. Two choices of the statement are settled. Tying the steep fields to
+  the plain ones by exactly `1/√Z` leaves no data at all, with no hypothesis: once the waves are normalised to have a
+  limit, the plain field has no waves left to follow a classical wave round the circle (`not_rootIISplitTied`); so the
+  steep fields have to be a family of their own. The heat floor holds in the forms the argument allows, at one of
+  finitely many small `ħ` for all large `n` (`split_heat_floor`), and from above the heat is at most of the size
+  `(n + 1)²` (`split_heat_square`). From the thermal side, below a fixed temperature the thermal states fall onto the
+  lowest state exponentially in the number of points, and at a fixed inverse temperature the points' entropy wins and
+  the lowest state is lost (`thermal_collapse`, `thermal_weight_tendsto_one`).
 - **The flip is the energy.** On the lattice of the quantised metric the energy above the lowest state, the heat, is
   the sum over the levels of their height times the probability of having flipped into them, and it changes at the
   rate `−2(⟨V⟩ − ⟨V⟩_lowest)` times the coupling: a first law, with the lowest state's share as work
@@ -782,7 +791,10 @@ same object:
   is `2 Re π` for a Gaussian integer `π` of norm `q`, a vector of `ℤ²`, so `1 − aX + qX² = (1 − πX)(1 − π̄X)`
   (`exists_gaussian_frobenius`, `frobenius_in_rung_one`); for `q ≡ 3 mod 4` it is `0`. Eight divides the number of
   points, and that fixes which leg of `q = A² + B²` the trace is and with which sign (`eight_dvd_card`,
-  `frobenius_pinned`): at `p = 13` it is 6 (`trace_thirteen`).
+  `frobenius_pinned`): at `p = 13` it is 6 (`trace_thirteen`). Put on the `SU(2)` torus as a turn, the Frobenius has
+  the Higgs mass `4 − a²/q = 4B²/q`, which is `0` or at least `16/q`; at a prime it is never `0`, at 13 it is the floor
+  `16/13`, and for `q ≡ 3 mod 4` the turn is the vortex, of mass 4 (`frob_mass_eq_sq`, `frob_mass_dichotomy`,
+  `frob_mass_thirteen`, `frob_vortex`).
 - **abc over every number field, and two routes to it.** For every `ε > 0` and every degree `d` there is one `A` with
   `ht x ≤ (1 + ε) · logarithmicRadical x + A (1 + log |disc F|)` for every `x ≠ 0, 1` in every number field `F` of
   degree `d` (`RH.AlpogeP05Bridge.uniformImpl`). That is Alpöge's proof, his project 05, all 2,254 of its modules
@@ -912,8 +924,34 @@ same object:
   Frobenius roots, and Ramanujan's bound says that point is outside the ring (`ramanujan_iff_outside_ring`). *Tilings.*
   The tiles inflate by `φ² = 4 cos²(π/5)`, the fifth rung of the ladder (`inflation_is_ladder`); his spin networks at
   the loop value `φ` keep four spins (`loop_golden`); and a number of `ℚ(√5)` with square `p φ²` forces `p = 5`
-  (`golden_prime`). Each file says how thin its join is: the crossover and its rational point are new content; the
-  twistor dictionary and `φ²` are identities.
+  (`golden_prime`). *Focusing.* With Raychaudhuri's equation as a hypothesis, light that starts to converge cannot be
+  followed for `2/|θ(0)|` (`penrose_focusing`); a rotation stops the focus exactly when it leaves no direction
+  unrotated, which never happens in an odd number of space dimensions (`focus_iff_axis`, `odd_always_focuses`); the
+  tree's Kerr metric traps light exactly where `Δ < 0`, and Ramanujan's bound is that a prime's hole traps none
+  (`trapped_iff`, `band_iff_no_trapped`). *Gravity as a lens.* A bundle of light is a point of the half-plane and a
+  lens a projective map of it; unit lenses with unit gaps generate `SL(2, ℤ)`, so a function on the half-plane is
+  modular exactly when one unit gap and one unit lens leave it alone (`unit_bench`, `invariant_iff_bench`); a wave of
+  finite width has no focus (`beam_bounded`); and two crossed pulses of gravitational waves focus as matter does,
+  Penrose's argument that gravity's waves carry positive energy (`waves_focus_as_matter`). An aeon lasts a finite
+  conformal time, twice the time from the bang to the size 1 (`aeon_length`). *Ricci flow is focusing.* Along the Ricci
+  flow of an Einstein metric twice the curvature solves `ρ′ = ρ²`, the equation of a bundle of light, with flow time as
+  length along the ray (`einstein_flow_is_ray`); one proof bounds the life of a homogeneous flow by `n/2R` and of a
+  bundle of light by `n/tr B`, and the three-sphere attains it (`ricci_life`, `bundle_life`, `sphere_life`); the flow
+  keeps every light cone, so in Penrose's geometry of light cones it cannot be seen (`ricci_on_null`); and with a
+  steady source `y′ = y² − λy + q` lasts for ever exactly when `4q ≤ λ²`, Ramanujan's discriminant (`forever_iff`).
+  Each file says how thin its join is: the crossover and its rational point, and the focusing bound, are content; the
+  twistor dictionary, the lens group and `φ²` are identities.
+- **Thresholds, and one lemma for three bodies.** On a minimal model every rational point of an elliptic curve has
+  height `0` or at least `c log H(E)`, one `c` for every curve (`canon_threshold`, Lang's bound through abc). The area
+  of a hyperbolic triangle group is at least `π/21`, sharp at Klein's `(2, 3, 7)` (`groupArea_ge_klein`). The
+  supersingular Hecke step has the energy gap `(√ℓ − 1)²/(ℓ + 1)` at every prime level, the graphs grow like `p/12`,
+  and a gap fixed per step leaves no continuum limit with anything in it but the vacuum
+  (`brandt_energy_gap_every_level`, `card_ssPlaces_ge`, `brandt_excludes_continuum`), the same exclusion as for
+  Yang–Mills at a coupling with a uniform gap (`gap_excludes_continuum`). One lemma serves the Brandt walk, the gravity
+  lattice and Yang–Mills: the gap times the weight of a state off the vacuum is at most what it loses in one step
+  (`price_of_ratio`), and for a positive step this is the ratio itself (`ratio_iff_price`, `uniformGap_iff_price`);
+  with it, the Arrhenius bound on the thermal weight off the lowest state at every prime level
+  (`brandt_arrhenius_every_level`). The lemma transports a gap and creates none.
 - **Arithmetic.** The Frey curve of `a + b = c` is the quotient of a two-sheeted universe by the same swap
   (`frey_is_sheet_quotient`); at a prime dividing `abc` it collapses to a node on which `P ↦ −P` is `u ↦ u⁻¹`
   (`frey_switch`, `uOf_neg`); Szpiro's inequality is the bound on how far its shtuka is from balanced (`frey_szpiro_legs`);
@@ -1176,6 +1214,12 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   place, with a Frobenius equation. It holds with no hypothesis at ranks 2, 4 and 8 (`RH.HurwitzShtuka.doubling_run`,
   `RH.AbsoluteShtuka.e8Shtuka`). The Frey curve's discriminant is the unbalanced case, and Szpiro's inequality is the
   bound on its imbalance (`frey_szpiro_legs`).
+- **The faces of the associahedron count the Hecke gap.** The associahedron is the polytope of tree scattering for
+  `Tr φ³` in Arkani-Hamed's programme, and its faces are the dissections of a polygon. For every `q ≥ 0` and every `n`,
+  `Σ_F (q − 1)^{dim F}` over the faces of the associahedron of the `(n + 3)`-gon is the `n`-th moment of
+  `q + 1 − 2√q cos θ`, the vacuum eigenvalue of a Hecke step less that of matter, under Sato and Tate's measure
+  (`RH.PositiveGeometry.faces_weight_eq_moment`); over a finite field the left side counts the points of the tori of
+  its faces (`tori_eq_moment`).
 - **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
   (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
   Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`
@@ -1400,11 +1444,12 @@ large `η`.
   renormalisation has to run with the number of points: to zero, and no faster than `1/n²` (`core_window`). The average
   over the circle has to be treated apart, because the normalisation of the window leaves no limit field for an
   observable bounded below by a positive constant (`not_hasFields_scaled`); treated apart (`RootIISplit`), it leaves
-  one quantity open, a heat of the made states growing at least like `1/(ħZ)` (`split_no_small_heat`). No field is
-  proved or refuted inside that window, and the statement that allows it (`RootIIRen`) is not known to be satisfiable.
-  Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`; the energy half is proved, `gowdy_energy_le`,
-  and the commutators do not follow from it), the decoupling for the fields (`UniformDecoupling`). At one time:
-  `ManyPoints.ContinuumCore`.
+  one quantity open, a heat of the made states growing at least like `1/(ħZ)` (`split_no_small_heat`). The form with
+  the steep fields tied to the plain ones by `1/√Z` is refuted (`not_rootIISplitTied`); which fields carry the
+  classical limit is open. No field is proved or refuted inside that window, and the statement that allows it
+  (`RootIIRen`) is not known to be satisfiable. Open inside it: `UniformSpeed`, the causal clauses (`LatticeCausal`;
+  the energy half is proved, `gowdy_energy_le`, and the commutators do not follow from it), the decoupling for the
+  fields (`UniformDecoupling`). At one time: `ManyPoints.ContinuumCore`.
 
 **2. The waves.**
 

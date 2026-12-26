@@ -24,4 +24,9 @@
 'RH.GravityLaw.RootIILimit.split_no_small_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.lowest_not_followed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.gowdy_first_law' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 16877 MB, largest Lean process 7888 MB, 7 s compiling, done
+'RH.GravityLaw.RootIILimit.not_rootIISplitTied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.split_heat_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.split_heat_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.thermal_weight_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.thermal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 7864 MB, largest Lean process 3736 MB, 82 s compiling, done

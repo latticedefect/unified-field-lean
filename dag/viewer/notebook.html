@@ -10467,11 +10467,12 @@ under one uniform bound (<code>UniformTimes</code>). A limit field forces the la
 renormalisation has to run with the number of points: to zero, and no faster than <code>1/n²</code> (<code>core_window</code>). The average
 over the circle has to be treated apart, because the normalisation of the window leaves no limit field for an
 observable bounded below by a positive constant (<code>not_hasFields_scaled</code>); treated apart (<code>RootIISplit</code>), it leaves
-one quantity open, a heat of the made states growing at least like <code>1/(ħZ)</code> (<code>split_no_small_heat</code>). No field is
-proved or refuted inside that window, and the statement that allows it (<code>RootIIRen</code>) is not known to be satisfiable.
-Open inside it: <code>UniformSpeed</code>, the causal clauses (<code>LatticeCausal</code>; the energy half is proved, <code>gowdy_energy_le</code>,
-and the commutators do not follow from it), the decoupling for the fields (<code>UniformDecoupling</code>). At one time:
-<code>ManyPoints.ContinuumCore</code>.</li></ul></div><div class="cell text"><p><b>2. The waves.</b></p></div><div class="cell text"><ul><li><b>Ramanujan&#x27;s bound and the zeros on the line</b> (<code>RamanujanPetersson</code>, <code>WaveZerosOnLine</code>). The checks of the joins
+one quantity open, a heat of the made states growing at least like <code>1/(ħZ)</code> (<code>split_no_small_heat</code>). The form with
+the steep fields tied to the plain ones by <code>1/√Z</code> is refuted (<code>not_rootIISplitTied</code>); which fields carry the
+classical limit is open. No field is proved or refuted inside that window, and the statement that allows it
+(<code>RootIIRen</code>) is not known to be satisfiable. Open inside it: <code>UniformSpeed</code>, the causal clauses (<code>LatticeCausal</code>;
+the energy half is proved, <code>gowdy_energy_le</code>, and the commutators do not follow from it), the decoupling for the
+fields (<code>UniformDecoupling</code>). At one time: <code>ManyPoints.ContinuumCore</code>.</li></ul></div><div class="cell text"><p><b>2. The waves.</b></p></div><div class="cell text"><ul><li><b>Ramanujan&#x27;s bound and the zeros on the line</b> (<code>RamanujanPetersson</code>, <code>WaveZerosOnLine</code>). The checks of the joins
 found that every form of these two in the tree is the statement itself reworded. A proof needs an object not yet
 tied to a wave: a functorial lift, a Dedekind factor, or a group that contains the wave&#x27;s angles.</li></ul></div><div class="cell text"><ul><li><b>The symmetric square</b> (<code>SymSqEntire</code>), the first step of the first of those routes. It is exactly the vanishing
 of the Rankin–Selberg integral at the zeros of <code>ξ</code> (<code>symSqEntire_iff_rankinDivisible</code>). It is <b>proved</b>

@@ -34,12 +34,13 @@ G = 'Vendor/Whole/Dec24/GravityLaw/'
 FILES = [G + f + '.lean' for f in ['Root/Path', 'Root/OpenInputs', 'BianchiNine', 'WaveBasis', 'Root/Complete', 'ManyPoints',
                                     'Root/Lattice', 'Root/LatticeFlow', 'Gowdy/WaveMap', 'Gowdy', 'Gowdy/Ricci', 'HoleLimit']] + \
     ['Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean'] + \
-    ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat', 'Moves', 'FlipLaw']]
+    ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat', 'Moves', 'FlipLaw', 'SplitTied', 'SplitFloor', 'ThermalCollapse']]
 CITED = ['RootI', 'rootI_conditional', 'table_of_bianchiNine', 'exists_hecke_wave', 'exists_waveBasis', 'evolution_complete',
          'many_points', 'gowdy_eps', 'gowdy_decouples', 'flow_decouples', 'isWaveMap_halfPlane_iff', 'points_decouple',
          'gowdy_isVacuum_iff', 'tilt_isVacuum', 'exists_isLimit_gowdy', 'not_adm_constTest', 'renSplit_zLog', 'split_Z_zero',
          'split_root_gap_bound', 'split_no_small_heat', 'static_no_classical', 'lowest_not_followed', 'gowdy_first_law',
-         'gRen_rate', 'gRen_eps', 'many_points_vacuum']
+         'gRen_rate', 'gRen_eps', 'many_points_vacuum', 'not_rootIISplitTied', 'split_heat_floor', 'split_heat_square',
+         'thermal_collapse', 'thermal_weight_tendsto_one']
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 
 WAVES = r'''
@@ -137,7 +138,7 @@ def run(N, hb, start, s0=6.0, tau0=-2.5, tau1=2.5, h=0.002, every=40, L=2 * math
     w, U = np.linalg.eigh(Hd + eps(tau0) * V); psi = U[:, 0].astype(complex)
     if start == 'made':
         a, B = np.linalg.eigh(F0); psi = B @ (np.exp(1j * s0 * a) * (B.T @ psi))
-    snaps = []; tau = tau0; steps = int(round((tau1 - tau0) / h))
+    snaps = []; tau = tau0; steps = int(round((tau1 - tau0) / h)); work = 0.0
     for k in range(steps + 1):
         if k % every == 0:
             w, U = np.linalg.eigh(Hd + eps(tau) * V); c = U.T @ psi; p = np.abs(c) ** 2
@@ -147,9 +148,11 @@ def run(N, hb, start, s0=6.0, tau0=-2.5, tau1=2.5, h=0.002, every=40, L=2 * math
                 rho.append([round(float(r[a, b].real), 5) for a in range(K) for b in range(K)])
             snaps.append({'t': round(tau, 3), 'e': float('%.4g' % eps(tau)), 'p': [round(float(x), 5) for x in p[:8]],
                           'heat': round(float(p @ (w - w[0])), 5), 'lev': [round(float(x), 3) for x in (w[:8] - w[0])],
-                          'v': round(float(np.real(psi.conj() @ (V @ psi))), 6), 'v0': round(float(U[:, 0] @ (V @ U[:, 0])), 6), 'rho': rho})
+                          'v': round(float(np.real(psi.conj() @ (V @ psi))), 6), 'v0': round(float(U[:, 0] @ (V @ U[:, 0])), 6), 'w': round(work, 6), 'rho': rho})
         if k == steps: break
-        w2, U2 = np.linalg.eigh(rate * (Hd + eps(tau + h / 2) * V)); psi = U2 @ (np.exp(-1j * h * w2) * (U2.T @ psi)); tau += h
+        w2, U2 = np.linalg.eigh(rate * (Hd + eps(tau + h / 2) * V)); va = float(np.real(psi.conj() @ (V @ psi)))
+        psi = U2 @ (np.exp(-1j * h * w2) * (U2.T @ psi)); vb = float(np.real(psi.conj() @ (V @ psi))); v0 = float(U2[:, 0] @ (V @ U2[:, 0]))
+        work += (eps(tau + h) - eps(tau)) * ((va + vb) / 2 - v0); tau += h
     free = sorted(set(round(float(x), 3) for x in (H0 - H0.min())))[:8]
     return {'N': N, 'hb': hb, 'start': start, 'Z': round(Z, 5), 'rate': round(rate, 5), 'free': free, 'snaps': snaps}
 runs = [run(N, hb, st) for N in (3, 4, 5) for hb in (0.5, 1.0) for st in ('vacuum', 'made')]
@@ -191,12 +194,11 @@ def main():
     dec25view.need('Vendor/Whole/Dec25/RootIILimit/SplitStatement.lean', 'def RootIISplit : Prop := ∀ T : WaveSystem ℕ, CircleExistence T ∧ GowdyExistenceSplit T')
     dec25view.need(G + 'Root/Theory.lean', 'def RootII : Prop := ∀ T : WaveSystem ℕ, CircleExistence T ∧ GowdyExistence T')
     ws, qd = waves()
-    for r in qd['runs']:   # the first law of gowdy_first_law, on the truncated lattice: d heat / d tau = -2 eps (<V> - <V>_0)
-        s = r['snaps']; work = 0.0; worst = 0.0
-        for a, b in zip(s, s[1:]):
-            work += (b['t'] - a['t']) * (-(a['e'] * (a['v'] - a['v0'])) - (b['e'] * (b['v'] - b['v0'])))
-            worst = max(worst, abs(work - (b['heat'] - s[0]['heat'])) / (1 + abs(b['heat'])))
-        r['firstlaw'] = round(worst, 5)
+    for r in qd['runs']:   # the first law of gowdy_first_law, on the truncated lattice: d heat / d tau = -2 eps (<V> - <V>_0), summed step by step
+        s = r['snaps']
+        r['firstlaw'] = float('%.3g' % max(abs(b['w'] - (b['heat'] - s[0]['heat'])) / (1 + abs(b['heat'])) for b in s))
+        if r['firstlaw'] > 1e-2:
+            sys.exit(f"roots: the first law misses by {r['firstlaw']} at N = {r['N']}, hbar = {r['hb']}, {r['start']}")
     data = {'thms': thms, 'waves': ws, 'quantum': qd}
     css = dec25view.src('scripts/towerview.py')
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
@@ -336,6 +338,14 @@ classical limit; the odd field <span class="mono">2k + 1</span> may be steep and
 function never meets it (<code>not_adm_constTest</code>). What it leaves open is one quantity: the even fields move with the classical solution only if the heat
 of the made states grows at least like <span class="mono">1/(ħZ)</span>; with less, there are no data, whatever the odd fields do
 (<code>split_no_small_heat</code>, <code>static_no_classical</code>).</p>
+<p class="note">Two choices of the split are now settled. <b>Tying</b> the steep fields to the plain ones by exactly <span class="mono">1/√Z</span>
+leaves no data at all: once the waves are normalised so that they have a limit, the plain field has no waves left and cannot follow a classical wave
+that varies round the circle (<code>not_rootIISplitTied</code>, with no hypothesis). So the steep fields have to be a family of their own. <b>The heat
+floor</b> holds in the forms the argument allows: at one of finitely many small <span class="mono">ħ</span>, as small as one likes, for all large
+<span class="mono">n</span> (<code>split_heat_floor</code>), while from above the heat is at most of the size <span class="mono">(n + 1)²</span>
+(<code>split_heat_square</code>). From the thermal side: below a fixed temperature the thermal states fall onto the lowest state exponentially in the
+number of points, and at a fixed inverse temperature the entropy of the points wins and the lowest state is lost (<code>thermal_collapse</code>,
+<code>thermal_weight_tendsto_one</code>).</p>
 <h3 style="margin-top:12px">The heat the average needs</h3><svg id="heatsvg" viewBox="0 0 520 220"></svg>
 <p class="note">The line is <span class="mono">1/(ħZ) = 1/ħ + log(n + 1)</span> at <span class="mono">Z = zLog</span>, against the number of points on a log scale,
 the dot at the current <span class="mono">n</span>. Whether the heat on the lattice grows that fast is the open question; it is not computed here.</p></div>
@@ -549,7 +559,7 @@ function pickRun() {
   const N = +$('qN').value, hb = +$('qh').value, st = $('qs').value;
   qrun = QD.runs.find(r => r.N === N && Math.abs(r.hb - hb) < 1e-9 && r.start === st); qi = 0;
   qmax = 0; qrun.snaps.forEach(s => s.rho.forEach(r => { for (let g = 0; g < CXg * CUg; g++) qmax = Math.max(qmax, dens(r, g)); }));
-  qrun.work = [0]; for (let k = 1; k < qrun.snaps.length; k++) { const a = qrun.snaps[k - 1], b = qrun.snaps[k]; qrun.work.push(qrun.work[k - 1] + (b.t - a.t) * (-(a.e * (a.v - a.v0)) - (b.e * (b.v - b.v0)))); }
+  qrun.work = qrun.snaps.map(s => s.w);
 }
 function dens(r, g) { let s = 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) s += r[3 * a + b] * CV[a][g] * CV[b][g]; return Math.max(0, s); }
 function snapAt(x) { const S = qrun.snaps, k = Math.max(0, Math.min(S.length - 2, Math.floor(x))), f = Math.min(1, Math.max(0, x - k)), A = S[k], B = S[k + 1];
