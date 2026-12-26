@@ -1561,7 +1561,10 @@ the radial and the angular pair vanish at the body's momentum, and these are `Ke
 `−(M−N)/(r−N−α cos θ)³` (`hands_curvature`, `hand_values`): one hand each, each with its own centre. The invariant is the sum of the squares (`kretschmann_kerrNUT`), as the tree's Kerr is `Re Ψ₂²` of two conjugate hands
 (`ColeyProblems.KerrMetric`). With `spin_is_a_move`: when one hand is empty there is one centre, and the spin is a change of place. `riemM_frame` is `BianchiNine.ricci_frame` without the condition that the frame's structure is constant.
 
-**Not joined.** The exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
+**Slow in a region** (`SlowPair`, `SlowTwo`, `SlowWaves`). With the action of `radial_equation` and `polar_equation` as the phase, the electron's short waves are slow in a whole box, by one bound for all `λ ≥ 1` (`slow_waves`). The
+reason is general: with two opposite frequencies the part that starts empty is driven faster than it can answer and stays of the size `1/λ` (`slow_one_side`).
+
+**Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 

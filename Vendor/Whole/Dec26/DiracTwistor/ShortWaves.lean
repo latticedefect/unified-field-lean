@@ -20,7 +20,9 @@ exists. With the values of `AngularValues.lean` this is where whole numbers ente
 
 **Triviality check.** `λ`, the body and the point are arbitrary; `λ = 0` is allowed. The solutions come from the tree's existence theorem for linear equations; the amplitude at the point from the two determinants.
 
-What is not here: that `Ψ_λ` stays slow away from the point, uniformly in `λ` (the box is the same for all `λ`, the equation exact in it, but the amplitude is controlled at the point only); packets that follow the
+Here the amplitude is controlled at the point only. That it stays slow in the whole box, for all `λ ≥ 1` at once, with the body's action as the phase, is in `SlowWaves.lean`.
+
+What is not here: packets that follow the
 path; solutions out to the poles or the horizon.
 -/
 

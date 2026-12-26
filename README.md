@@ -1225,7 +1225,8 @@ same object:
   still has a value near it, for every spin (`value_near_each`), and exactly one with one solution while `|aω|` and `|aμ|` are
   below `½` (`exactly_one`, `only_one`). Every body around the hole has
   electron waves that solve Dirac's equation exactly near it at every wavelength: the body's radial and polar equations are
-  what makes them exist (`short_waves`). With mass equal to twist, in imaginary time, the spinning hole is a self-dual vacuum
+  what makes them exist (`short_waves`); with the body's action as their phase they stay slow in a whole region, by one bound for
+  every wavelength (`slow_waves`). With mass equal to twist, in imaginary time, the spinning hole is a self-dual vacuum
   and is the hole at rest with its centre moved by the spin along the axis; that space is a Ricci flow of a closed universe
   (`spin_is_a_move`, `self_dual_hole_vacuum`, `self_dual_hole_curvature`, `nutFlow_flow`). For any mass `M`, twist `N` and spin
   the hole is a vacuum whose curvature is two hands, of mass `M + N` and `M − N`, each with its own centre on the axis, and the

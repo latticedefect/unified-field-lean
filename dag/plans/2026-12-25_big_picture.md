@@ -3612,7 +3612,8 @@ the wave operator, this one is to Carter's constant.
 
 Its values are whole numbers until the hole turns: `±(n + |k| + ½)`, and with spin within `max(|aω|, |aμ|)` of one (`constant_near`, `constant_exact`, `constant_taken`), and no number loses its value when
 the hole turns (`value_near_each`, `exactly_one`). Where the whole numbers come from is the poles: near a
-body any constant is allowed, and the waves exist because the body's own two equations of motion make two determinants zero (`short_waves`); closing up around the axis picks out the numbers. And the spin itself is a
+body any constant is allowed, and the waves exist because the body's own two equations of motion make two determinants zero (`short_waves`), with the body's action as
+their phase in a whole region around it (`slow_waves`); closing up around the axis picks out the numbers. And the spin itself is a
 place. Kerr's hole is a point seen from `ia`; with one hand of curvature only, the place is real and the spin is a change of coordinates (`spin_is_a_move`), and the hole that is left is a Ricci flow of a closed universe
 (`nutFlow_flow`). A hole
 with any mass and twist is two hands laid over each other, of mass `M + N` and `M − N`, each with its own centre on the axis, and their curvatures add as squares with nothing between them (`kretschmann_kerrNUT`): the spin is the

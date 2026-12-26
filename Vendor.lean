@@ -13641,6 +13641,9 @@ import Vendor.Whole.Dec26.DiracTwistor.TwoHandsAlgB
 import Vendor.Whole.Dec26.DiracTwistor.TwoHandsAlgC
 import Vendor.Whole.Dec26.DiracTwistor.TwoHandsForm
 import Vendor.Whole.Dec26.DiracTwistor.TwoHands
+import Vendor.Whole.Dec26.DiracTwistor.SlowPair
+import Vendor.Whole.Dec26.DiracTwistor.SlowTwo
+import Vendor.Whole.Dec26.DiracTwistor.SlowWaves
 import Vendor.Whole.Dec26.TwinNode.TwinNode
 import Vendor.Whole.Dec26.TwinNode.Pascal
 import Vendor.Whole.Dec26.TwinNode.TrappedLight
