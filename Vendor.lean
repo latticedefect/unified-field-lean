@@ -13496,6 +13496,10 @@ import Vendor.Whole.Dec25.PenroseTiles.PenroseTiles
 import Vendor.Whole.Dec25.PenroseFocusing.Focusing
 import Vendor.Whole.Dec25.PenroseFocusing.Lens
 import Vendor.Whole.Dec25.PenroseFocusing.RicciFocus
+import Vendor.Whole.Dec25.PositiveGeometry.AssociahedronHecke
+import Vendor.Whole.Dec25.PositiveGeometry.HurwitzCount
+import Vendor.Whole.Dec25.PositiveGeometry.Wavefunction
+import Vendor.Whole.Dec25.PositiveGeometry.Amplituhedron
 import Vendor.Whole.Dec25.HalphenFlow.ClosedUniverse
 import Vendor.Whole.Dec25.HalphenFlow.UniverseLife
 import Vendor.Whole.Dec25.HalphenFlow.Halphen

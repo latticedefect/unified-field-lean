@@ -1219,7 +1219,18 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `Σ_F (q − 1)^{dim F}` over the faces of the associahedron of the `(n + 3)`-gon is the `n`-th moment of
   `q + 1 − 2√q cos θ`, the vacuum eigenvalue of a Hecke step less that of matter, under Sato and Tate's measure
   (`RH.PositiveGeometry.faces_weight_eq_moment`); over a finite field the left side counts the points of the tori of
-  its faces (`tori_eq_moment`).
+  its faces (`tori_eq_moment`). On the Hurwitz quaternions the count is exact, with no hypothesis: for every odd prime `p`
+  and `n ≤ 5`, `Σ N(x − 1)ⁿ` over the `24(p + 1)` quaternions `x` of norm `p` is `24(p + 1) Σ_F (p − 1)^{dim F}`
+  (`sum_nrm_sub_one_pow`). At `n = 6` the two differ by exactly `24 a(p)`, `a` the coefficients of an eigenform of weight 8
+  on `Γ₀(2)`, the first cusp form there is (`sum_nrm_sub_one_pow_six_form`).
+- **The amplituhedron.** Arkani-Hamed and Trnka's tree amplituhedron as a definition (`RH.PositiveGeometry.amplituhedron`),
+  and three theorems about it. It is a set of `k`-planes, for every `k`, `m` and `n ≥ k + m`, from the positivity of the maximal
+  minors of the external data alone (`finrank_of_mem`). Locality from positivity: the brackets `⟨Y i i+1 j j+1⟩`, where the
+  planar amplitude has its poles, are nonnegative on it (`bracket_four_nonneg`). For a polygon the canonical form is the same
+  for every triangulation (`Tri.form_eq`).
+- **The amplitude is the residue of the wavefunction of the universe.** For every tree diagram, the flat-space cosmological
+  wavefunction of Arkani-Hamed, Benincasa and Postnikov, the sum over nested pieces that the cosmohedron organises, has residue
+  `∏ 1/(y² − E²)` over the edges at total energy zero (`RH.PositiveGeometry.Diagram.residue_tendsto`).
 - **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
   (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
   Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`
@@ -1487,7 +1498,8 @@ large `η`.
   definition; two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture). Its rank-`8k` table
   `photonGenus` is proved not to be the genus of any lattices (`photonGenus_not_genus`), so above rank 24 the table of
   the actual lattices is still to be built.
-- That the rank-`8·4ⁿ` tower is the Barnes–Wall tower, and a definition of the amplituhedron in Lean.
+- That the rank-`8·4ⁿ` tower is the Barnes–Wall tower.
+- The amplituhedron's canonical form beyond polygons (`k ≥ 2`, or `m = 4`), and the cosmohedron as a polytope.
 
 **5. Between the two sets of proofs.**
 

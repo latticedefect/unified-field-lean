@@ -115,8 +115,9 @@ the renormalisation group (10.13).
 `VortexArea` with `NoFluxDecay`, or `WordLossContraction`). `RamanujanPetersson` for the Maaß waves, which is the
 balance of decay and covers (`rp_iff_balanced`), and `WaveEdge`/`Λ(3/2) ≠ 0` where still used. The Sato–Tate
 moments `k ≥ 3` of a wave. The four transcendence statements' proofs (statements on disk). At rank 16 and up,
-the nodes named in `GlobalShtuka` (`CountCL`, `DeligneDelta`). Naming the plaquette tower as Barnes–Wall. A
-definition of the amplituhedron in Lean: the claimed proof of the `m = 4` positive-geometry conjecture that
+the nodes named in `GlobalShtuka` (`CountCL`, `DeligneDelta`). Naming the plaquette tower as Barnes–Wall. The
+canonical form of the amplituhedron beyond polygons: its definition, rank and boundaries are in Lean since 12-25
+(`Dec25/PositiveGeometry/Amplituhedron`), and the claimed proof of the `m = 4` positive-geometry conjecture that
 arrived on 12-24 does not prove it (10.11).
 
 Where each big result sits:

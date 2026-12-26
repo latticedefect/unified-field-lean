@@ -286,6 +286,7 @@ theorem amp_plug (x y : K) : ∀ C : Slot K, (C.plug x y).amp = (C.fill x).amp *
   | left w C T => by simp only [plug, fill, amp, amp_plug x y C]; ring
   | right w S C => by simp only [plug, fill, amp, amp_plug x y C, energy_plug x y C]; ring
 
+omit [Field K] in
 /-- Every diagram with an edge has a leaf. -/
 theorem exists_plug : ∀ G : Diagram K, 1 < G.size → ∃ (C : Slot K) (x y : K), G = C.plug x y
   | site _, h => absurd h (lt_irrefl _)
