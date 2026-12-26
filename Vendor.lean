@@ -13730,6 +13730,12 @@ import Vendor.Whole.Dec26.LongWaveFricke.LongWaveFricke
 import Vendor.Whole.Dec26.RootInputs.Now
 import Vendor.Whole.Dec26.RootInputs.BornIsRamanujan
 import Vendor.Whole.Dec26.RootInputs.PrimeSumDoor
+import Vendor.Whole.Dec26.WaveExplicit.Growth
+import Vendor.Whole.Dec26.WaveExplicit.Lower
+import Vendor.Whole.Dec26.WaveExplicit.Zeros
+import Vendor.Whole.Dec26.WaveExplicit.RieszEdges
+import Vendor.Whole.Dec26.WaveExplicit.Riesz
+import Vendor.Whole.Dec26.WaveExplicit.Converse
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
