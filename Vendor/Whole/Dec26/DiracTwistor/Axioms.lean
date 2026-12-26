@@ -14,6 +14,7 @@ import Vendor.Whole.Dec26.DiracTwistor.SelfDualKerr
 import Vendor.Whole.Dec26.DiracTwistor.AngularOne
 import Vendor.Whole.Dec26.DiracTwistor.TwoHands
 import Vendor.Whole.Dec26.DiracTwistor.SlowWaves
+import Vendor.Whole.Dec26.DiracTwistor.SpinPainleve
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -150,3 +151,22 @@ import Vendor.Whole.Dec26.DiracTwistor.SlowWaves
 #print axioms RH.DiracTwistor.slow_two
 #print axioms RH.DiracTwistor.amp_bound
 #print axioms RH.DiracTwistor.slow_waves
+#print axioms RH.DiracTwistor.OneValue.tilt
+#print axioms RH.DiracTwistor.OneValue.overlap
+#print axioms RH.DiracTwistor.OneValue.move
+#print axioms RH.DiracTwistor.OneValue.slope
+#print axioms RH.DiracTwistor.Pair.cos
+#print axioms RH.DiracTwistor.Pair.sin
+#print axioms RH.DiracTwistor.virial
+#print axioms RH.DiracTwistor.line_law
+#print axioms RH.DiracTwistor.line_law'
+#print axioms RH.DiracTwistor.spinValue_spec
+#print axioms RH.DiracTwistor.spinValue_unique
+#print axioms RH.DiracTwistor.spinValue_deriv
+#print axioms RH.DiracTwistor.spinValue_slopes
+#print axioms RH.DiracTwistor.spinValue_law
+#print axioms RH.DiracTwistor.spinValue_line
+#print axioms RH.DiracTwistor.spinValue_line'
+#print axioms RH.DiracTwistor.painleve_three
+#print axioms RH.DiracTwistor.curve_exists
+#print axioms RH.DiracTwistor.spinValue_painleve

@@ -1223,7 +1223,10 @@ same object:
   `constant_tends_to_carter`). It is real and lies within `max(|aω|, |aμ|)` of a whole number `±(n + |k| + ½)`; without spin it
   is one of them, and every one is taken (`constant_near`, `constant_exact`, `constant_taken`). With spin each whole number
   still has a value near it, for every spin (`value_near_each`), and exactly one with one solution while `|aω|` and `|aμ|` are
-  below `½` (`exactly_one`, `only_one`). Every body around the hole has
+  below `½` (`exactly_one`, `only_one`). In that range the value is a differentiable function of the spin: at zero spin its
+  slopes are `−4kν/(4ν² − 1)` in `aω` and `−2k/(4ν² − 1)` in `aμ`; it is a square root on the lines `aω = ±aμ`; and along the
+  curves of the equation it satisfies it is `−z w′/(2w)` with `w` a solution of Painlevé's third equation (`spinValue_deriv`,
+  `spinValue_slopes`, `spinValue_line`, `spinValue_law`, `spinValue_painleve`). Every body around the hole has
   electron waves that solve Dirac's equation exactly near it at every wavelength: the body's radial and polar equations are
   what makes them exist (`short_waves`); with the body's action as their phase they stay slow in a whole region, by one bound for
   every wavelength (`slow_waves`). With mass equal to twist, in imaginary time, the spinning hole is a self-dual vacuum

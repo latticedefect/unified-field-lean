@@ -16,7 +16,9 @@ the angular equations with spin on, which the tree did not have: they are limits
 
 **Triviality check.** No smallness is assumed. When the bound is large the bands overlap, and the theorem says that each band holds a value, not that they are different; for that see `AngularOne.lean`.
 
-What is not here: the values as functions of `aω` and `aμ`; that all bounded solutions together fill the space with spin on.
+The values as functions of `aω` and `aμ` are in `SpinValue.lean`.
+
+What is not here: that all bounded solutions together fill the space with spin on.
 -/
 
 set_option autoImplicit false

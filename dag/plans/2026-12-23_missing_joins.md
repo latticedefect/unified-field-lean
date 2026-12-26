@@ -1564,6 +1564,11 @@ the radial and the angular pair vanish at the body's momentum, and these are `Ke
 **Slow in a region** (`SlowPair`, `SlowTwo`, `SlowWaves`). With the action of `radial_equation` and `polar_equation` as the phase, the electron's short waves are slow in a whole box, by one bound for all `λ ≥ 1` (`slow_waves`). The
 reason is general: with two opposite frequencies the part that starts empty is driven faster than it can answer and stays of the size `1/λ` (`slow_one_side`).
 
+**The values move by an algebra** (Tom: "work on how the values change with the spin"; `ValueMove`, `SpinAlgebra`, `SpinValue`, `SpinPainleve`). With `D` the angular operator without spin, `A` the matrix of the mass and `Y` that of the
+energy, `D A + A D = Y` and `D Y + Y D = A + 2k`. From these two lines: the exact values on `aω = ±aμ` (`line_law`), where `(D − ½ − bJ)² = (D − ½)² − 2kb + b²`; the slopes at zero spin; and an equation for the value alone
+(`spinValue_law`), which is Painlevé's third equation along its curves (`painleve_three`, `curve_exists`). The equation and its reduction are Batic, Schmid and Winklmeier's (math-ph/0402047); the proof from the curved metric's
+angular equation is new in Lean. The tree had no Painlevé equation. `RootIILimit.hasDerivWithinAt_lowest` is the same slope rule for a lowest energy.
+
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.

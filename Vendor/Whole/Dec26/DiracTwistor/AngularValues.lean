@@ -25,7 +25,9 @@ moves a value by no more than the larger of its two effects, `aω`, full at the 
 
 That with spin each of the numbers still has a value near it is in `AngularEach.lean`, and that it is one value in `AngularOne.lean`.
 
-What is not here: the values as functions of `aω` and `aμ`; the radial equations.
+The values as functions of `aω` and `aμ` are in `SpinValue.lean`.
+
+What is not here: the radial equations.
 -/
 
 set_option autoImplicit false
