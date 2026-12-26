@@ -22,8 +22,9 @@ curvature with the centres `+ia` and `−ia`. When only one hand is there it has
 **Triviality check.** The two metrics are written down independently and `spin_is_a_move` compares all their components, through the Jacobian. The fact is known: Crawley, Guevara, Miller and Strominger,
 "Black holes in Klein space", arXiv:2112.03954, for the signature with two times; also arXiv:2405.15946. New here are the proof in Lean, for the positive definite metric, and the joins to the tree's Ricci flow, `kerrBL` and `complex_distance`.
 
-What is not here: the curvature of `kerrNUT` for mass and twist not equal, where both hands are there; the last sentence of "What it teaches" is read off the real hole's `−M/(r − i a cos θ)³` and its conjugate and this one, not a
-theorem for every `M` and `N`; the space of twistors of this space; Dirac's equation on it; the axis and the centre.
+The curvature of `kerrNUT` for every mass and twist, with both hands and their two centres, is in `TwoHands.lean`.
+
+What is not here: the space of twistors of this space; Dirac's equation on it; the axis and the centre.
 -/
 
 set_option autoImplicit false

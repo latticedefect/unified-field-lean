@@ -12,6 +12,7 @@ import Vendor.Whole.Dec26.DiracTwistor.AngularValues
 import Vendor.Whole.Dec26.DiracTwistor.ShortWaves
 import Vendor.Whole.Dec26.DiracTwistor.SelfDualKerr
 import Vendor.Whole.Dec26.DiracTwistor.AngularOne
+import Vendor.Whole.Dec26.DiracTwistor.TwoHands
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -135,3 +136,12 @@ import Vendor.Whole.Dec26.DiracTwistor.AngularOne
 #print axioms RH.DiracTwistor.no_two
 #print axioms RH.DiracTwistor.exactly_one
 #print axioms RH.DiracTwistor.only_one
+#print axioms RH.DiracTwistor.riemM_frame
+#print axioms RH.DiracTwistor.ricci_of_frame
+#print axioms RH.DiracTwistor.kretschmann_of_frame
+#print axioms RH.DiracTwistor.hand_frame
+#print axioms RH.DiracTwistor.hands_curvature
+#print axioms RH.DiracTwistor.hand_values
+#print axioms RH.DiracTwistor.one_hand_iff
+#print axioms RH.DiracTwistor.kerrNUT_vacuum
+#print axioms RH.DiracTwistor.kretschmann_kerrNUT

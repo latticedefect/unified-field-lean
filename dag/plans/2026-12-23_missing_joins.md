@@ -1557,8 +1557,12 @@ the radial and the angular pair vanish at the body's momentum, and these are `Ke
 **Each whole number keeps its value** (Tom: "push it and chase"; `AngularExist`, `AngularKernel`, `AngularRegular`, `AngularEach`, `AngularOne`). With the hole's spin on, near each `±(n + |k| + ½)` there is a value of `ℓ`
 (`value_near_each`), for every spin; while `max(|aω|, |aμ|) < ½` it is the only one and its solution is the only one (`exactly_one`, `only_one`). So the values with spin are named by the whole numbers without it.
 
+**Two hands, two centres** (`FrameCurvature`, `TwoHands*`). The spinning hole with any mass, twist and spin in imaginary time is a vacuum (`kerrNUT_vacuum`), and its whole curvature is two numbers, `−(M+N)/(r+N+α cos θ)³` and
+`−(M−N)/(r−N−α cos θ)³` (`hands_curvature`, `hand_values`): one hand each, each with its own centre. The invariant is the sum of the squares (`kretschmann_kerrNUT`), as the tree's Kerr is `Re Ψ₂²` of two conjugate hands
+(`ColeyProblems.KerrMetric`). With `spin_is_a_move`: when one hand is empty there is one centre, and the spin is a change of place. `riemM_frame` is `BianchiNine.ricci_frame` without the condition that the frame's structure is constant.
+
 **Not joined.** The exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
-field of spin two against `RH.GravityLaw.Linearised`; the two hands of the hole with mass and twist not equal; the twistor space of the self-dual hole.
+field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 
 **Added the same night (Tom: "the grasmanians are glued together", "Prove them"),** `GrassmannCluster/Seam.lean`: the

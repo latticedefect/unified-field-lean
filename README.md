@@ -1227,7 +1227,9 @@ same object:
   electron waves that solve Dirac's equation exactly near it at every wavelength: the body's radial and polar equations are
   what makes them exist (`short_waves`). With mass equal to twist, in imaginary time, the spinning hole is a self-dual vacuum
   and is the hole at rest with its centre moved by the spin along the axis; that space is a Ricci flow of a closed universe
-  (`spin_is_a_move`, `self_dual_hole_vacuum`, `self_dual_hole_curvature`, `nutFlow_flow`). *Tilings.*
+  (`spin_is_a_move`, `self_dual_hole_vacuum`, `self_dual_hole_curvature`, `nutFlow_flow`). For any mass `M`, twist `N` and spin
+  the hole is a vacuum whose curvature is two hands, of mass `M + N` and `M − N`, each with its own centre on the axis, and the
+  invariant is the sum of their squares (`kerrNUT_vacuum`, `hand_values`, `kretschmann_kerrNUT`). *Tilings.*
   The tiles inflate by `φ² = 4 cos²(π/5)`, the fifth rung of the ladder (`inflation_is_ladder`); his spin networks at
   the loop value `φ` keep four spins (`loop_golden`); and a number of `ℚ(√5)` with square `p φ²` forces `p = 5`
   (`golden_prime`). *Focusing.* With Raychaudhuri's equation as a hypothesis, light that starts to converge cannot be
