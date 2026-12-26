@@ -13524,6 +13524,11 @@ import Vendor.Whole.Dec25.HalphenFlow.UniverseLife
 import Vendor.Whole.Dec25.HalphenFlow.Halphen
 import Vendor.Whole.Dec25.HalphenFlow.ModularUniverse
 import Vendor.Whole.Dec25.HalphenFlow.ImaginaryTime
+import Vendor.Whole.Dec25.HalphenFlow.EveryUniverse
+import Vendor.Whole.Dec25.HalphenFlow.WholeLife
+import Vendor.Whole.Dec25.HalphenFlow.Instanton
+import Vendor.Whole.Dec25.HalphenFlow.UniverseCurve
+import Vendor.Whole.Dec25.HoleQuasicrystal.HoleQuasicrystal
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
