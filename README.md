@@ -925,7 +925,13 @@ same object:
   indefinite, that makes `T` symmetric with no neutral eigenvector forces every zero real and simple
   (`real_and_simple`, `hilbertPolya`), so for this operator the Hilbert–Pólya question is the arithmetic one of
   `ζ′(ρ) ≠ 0`; with the count of distinct zeros on the line, at least a third of the zeros in each window are
-  eigenvalues with no Jordan chain (`third_chainFree`).
+  eigenvalues with no Jordan chain (`third_chainFree`). Laugesen's Dirac operator is self-adjoint for the indefinite
+  form `[Y, Z]_J = ⟪J Y, Z⟫`, `J Y(x) = (v(−x), u(−x))`, and his eigenfunction `u = √F e^{iλx}`,
+  `v = (i/u) ∫_{−∞}^x u²` has `[Y_λ, Y_λ]_J = −Ξ′(λ)` at every real zero (`krein_eq`; one integration by parts,
+  `integral_WD`). On the tree's Riemann hypothesis that is `−ρ(ρ − 1)/2 · Γℝ(ρ) · ζ′(ρ) · i`, zero exactly at a
+  multiple zero (`krein_at_zero`, `krein_eq_zero_iff`): the Krein norm of the eigenfunction, the integral that decides
+  a Jordan chain, and the order of the zero are one number, so his own form is of the kind `real_and_simple` needs
+  exactly when the zeros are simple. That `v ∈ L²` and the rest of his operator theory are not in Lean.
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,
