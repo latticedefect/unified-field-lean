@@ -3592,7 +3592,11 @@ night: `Vendor/Whole/Dec26/DiracTwistor/`. Tom: "we don't have dirac twistor in 
 
 The Kerr theorem and Dirac's equation constrain the same two directions of space-time. So one function `Φ` on twistor space does three things: its zeros are the light of the
 hole (`kerr_shear_free`), the residue of `1/Φ` is a massless spinor along that light (`kerr_spinor`), and the first component of that spinor is the hole's potential, `2M/r` at the
-complex distance (`kerr_potential_is_spinor`). The spin of the hole enters all three only through the place `ia`. Flat space; the curved equation and Carter's constant are next.
+complex distance (`kerr_potential_is_spinor`). The spin of the hole enters all three only through the place `ia`.
+
+It holds at every spin (Tom: "keep going roger penrose"): the power `1/Φ^{s+1}` is the hole's field of spin `s`, with one component along its own light, the complex distance to the power `−(s + 1)`. The photon is
+Coulomb's law from the place `ia` (`hole_photon`), and the graviton of flat space is already the Weyl curvature of the curved hole (`hole_graviton_is_weyl`). Carter's hidden constant is the size of the same `Φ` on
+the light, and so the product of the light's energies with the hole's two rotors (`carter_is_rotors`, at `M = 0`; `carter_light` with mass). Open: the same in the curved metric, by the two-index twistor equation.
 
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
 exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing"). Glued on a sheet by the chance `|⟨ψ, ψ'⟩|²`, which does not

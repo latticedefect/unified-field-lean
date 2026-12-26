@@ -21,8 +21,8 @@ the neutrino's first component; the second component is that potential times the
 `kerr_potential_is_spinor` is `kerr_dt_eq_re` with that value.
 
 What is not here: Dirac's equation in the curved Kerr metric (this is flat space, with the hole as a source at a complex place); `1/Φ` has the homogeneity of spin `0`,
-so for spin `½` the field depends on the axis chosen, and it grows without bound at the half axis where `Y₁` is infinite; the photon and the graviton of the hole,
-from `1/Φ²` and `1/Φ³`.
+so for spin `½` the field depends on the axis chosen, and it grows without bound at the half axis where `Y₁` is infinite. The photon and the graviton of the hole,
+from `1/Φ²` and `1/Φ³`, are in `HoleFields.lean`.
 -/
 
 set_option autoImplicit false

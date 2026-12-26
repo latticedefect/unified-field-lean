@@ -3,6 +3,8 @@ import Vendor.Whole.Dec26.DiracTwistor.GammaMatrices
 import Vendor.Whole.Dec26.DiracTwistor.TwistorOperator
 import Vendor.Whole.Dec26.DiracTwistor.RotorSpinor
 import Vendor.Whole.Dec26.DiracTwistor.SpinorSheet
+import Vendor.Whole.Dec26.DiracTwistor.HoleFields
+import Vendor.Whole.Dec26.DiracTwistor.CarterTwistor
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -39,3 +41,17 @@ import Vendor.Whole.Dec26.DiracTwistor.SpinorSheet
 #print axioms RH.DiracTwistor.map_hopf
 #print axioms RH.DiracTwistor.sheetPt_eq
 #print axioms RH.DiracTwistor.spinor_sheet_gap
+#print axioms RH.DiracTwistor.maxwell_iff
+#print axioms RH.DiracTwistor.holeField_weyl
+#print axioms RH.DiracTwistor.con_eq
+#print axioms RH.DiracTwistor.hole_only_middle
+#print axioms RH.DiracTwistor.hole_strength
+#print axioms RH.DiracTwistor.hole_photon
+#print axioms RH.DiracTwistor.hole_graviton_is_weyl
+#print axioms RH.DiracTwistor.quadric_ray
+#print axioms RH.DiracTwistor.quadric_size
+#print axioms RH.DiracTwistor.carter_rotors
+#print axioms RH.DiracTwistor.carter_light
+#print axioms RH.DiracTwistor.carter_is_twistor
+#print axioms RH.DiracTwistor.carter_is_rotors
+#print axioms RH.DiracTwistor.carter_zero_iff

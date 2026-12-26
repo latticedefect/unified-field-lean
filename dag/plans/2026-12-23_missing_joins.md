@@ -1513,8 +1513,13 @@ twistor does not change along the same two (`inc_apply`), and that is Dirac's eq
 conjugate is a uniform rotor (`map_hopf`, on `exists_leftMul`'s group), the energy `2|⟨ψ, ψ'⟩|² − 1` is `s · s'` (`dotR_hopf`), so a sheet of spinors glued by it is the rotor model
 (`sheetPt_eq`) and has the gap of `rotorGap2D` at every coupling (`spinor_sheet_gap`). Not joined: that the light of neighbouring holes has this energy; four dimensions.
 
-**Not joined.** Kerr's quadric as a two-index solution of the twistor equation (Walker and Penrose), which should give `KerrGeodesic`'s Carter constant;
-the photon and graviton of the hole from `1/Φ²`, `1/Φ³` against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree.
+**The hole at every spin, and Carter's constant** (Tom: "keep going roger penrose"; `Maxwell`, `HoleFields`, `CarterTwistor`). `1/Φ^{s+1}` has one component along the hole's own light,
+`(1/ρ)^{s+1}` (`hole_only_middle`, `hole_strength`): at spin one Coulomb's law from the complex place `ia` (`hole_photon`, with `maxwell_iff`), at spin two `RH.HoleComplexTime.weyl`
+(`hole_graviton_is_weyl`), which `kerr_kretschmann_weyl` ties to the curved metric. For light at `M = 0` `KerrGeodesic.carter` is `ṫ² |Φ|²/(1 + |Y|²)²` (`carter_is_twistor`) and the product
+of the light's energies with the hole's two rotors (`carter_is_rotors`), zero exactly along one of them (`carter_zero_iff`); with mass, `radial_equation` is such a product (`carter_light`).
+
+**Not joined.** `carter_is_twistor` with mass: Walker and Penrose's theorem, the two-index twistor equation in curved space; the flat field of spin two against
+`RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 
 **Added the same night (Tom: "the grasmanians are glued together", "Prove them"),** `GrassmannCluster/Seam.lean`: the
