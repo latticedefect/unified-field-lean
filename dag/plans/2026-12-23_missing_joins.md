@@ -1663,3 +1663,31 @@ Galois (`not_isGalois_cbrt2`: a normal closure would contain `ω = β/α` with `
 `X₁₁₅₂` (job A of the rank-33 search, det 1152) embeds primitively in the `Gr(3,14)` rung, glued to the rank-3 lattice
 `T' = [[2,1,1],[1,−2,0],[1,0,−230]]` along `ℤ/1152` (`x1152_embedding`, `x1152_in_rung`): the record family's lattice sits in
 the χ = 2 frame the Grassmannian builds. Not joined: the sections themselves (Sage, job A), only their Gram matrix.
+
+## 37. Primes in progressions with square-root error, from the tree's GRH, 2026-12-26
+
+Tom: "do primes in progressions from the tree's GRH". Searched first: the record's `RH.ExplicitPull.psi_grh_bound`
+(`intake/raw/plans_2026-11-22/hecke_touch`) pulls `explicit_formula_closed` from `.lake/alpo`, no longer on disk; GRH in the strip
+for every Dirichlet `L` is `RH.AlpogePortTargets.dirichletCriticalLine` (the GRH root `RH.generalized_riemann_hypothesis` is
+only the half-plane right of `½`); `‖L(s, χ)‖ ≤ ‖s‖Q/Re s` on `Re s > 0` for `χ ≠ 1` is
+`RH.GravityLaw.SymSqEntireProof.Shimura.norm_LFunction_le` (`SymSqEntire/Shimura/EisArithLBound.lean`); grh-compact's
+`New/Endgame/PrimeError.lean` writes a weighted prime sum in a class as a finite identity, for its one-sided criterion, not an
+error bound; Mathlib has `residueClass_apply` (orthogonality), `LSeries_twist_vonMangoldt_eq`, `LSeries.mul_mu_eq_one`.
+
+- *The zeros of `L(s, χ)`* (`PrimesInAP/DirichletZeros.lean`): Jensen's disc at `3/2 + it` with `R = 31/20`, so that its growth
+  disc stays in `Re s ≥ 0.012` where partial summation bounds `L` (at `2 + it`, as for `ζ_K`, it would cross `Re s = 0`);
+  `zero_density_L`, `logDeriv_left_line_L` (`|L′/L(¼ + it)| ≤ C log(|t| + 2)`), `good_height_L` (the far point scaled by `4` so
+  `T ∈ [Y, Y + ¼]` stays within the smaller disc).
+- *The Riesz explicit formula of `χ`* (`DirichletRiesz.lean`): `riesz_error_chi`, `|ψ₁(x + h, χ) − ψ₁(x, χ)| ≤ C (h √y log² y +
+  √h y^{3/4} + 1)`, with no pole at `1`; the edges bounded once for any kernel `Φ κ D` (`fKernel`).
+- *The progression* (`PrimesInAP.lean`): the trivial character is `RH.NFExplicit.riesz_error` at `K = ℚ` minus the prime powers
+  dividing a power of `Q` (at most `(Q + 1) log y` of them by weight, `sumW_bad_le`); `rieszW_residueClass` assembles the
+  characters; `bound_of_riesz`, the squeeze for any nonnegative weights, gives **`psiAP_bound`**: `|ψ(x; Q, a) − x/φ(Q)| ≤
+  C √x log² x`. Test: `psiAP_four_three`.
+- `NFExplicitDefs`: the zero counting takes any entire `g` with `g(1) ≠ 0` (`EntireOne`, `zerosBox_finite_of`,
+  `recip_bound_of_density_of`); the `IsContinuation` forms are wrappers.
+
+What it teaches: the monotone squeeze needs a nonnegative sum, and a single `ψ(x, χ)` is not one. The progression is the
+smallest nonnegative combination of the characters, so the squeeze goes through only after orthogonality. Dedekind zeta
+functions could not reach this: they detect a prime's Frobenius only up to `a ↦ a^k`, so `a mod Q` is isolated only when
+`a² ≡ 1`. The Galois-free von Koch of §36 and this are one argument, run on two families of `L`-functions.

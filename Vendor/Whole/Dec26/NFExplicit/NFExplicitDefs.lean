@@ -74,11 +74,18 @@ def FiniteOrder (g : ℂ → ℂ) : Prop :=
   ∃ C : ℝ, ∀ s : ℂ, ‖g s‖ ≤ C * Real.exp (C * ‖s‖ * Real.log (‖s‖ + 2))
 
 
-/-- The zeros of a continuation in a box are finite. -/
-theorem zerosBox_finite (g : ℂ → ℂ) (hg : IsContinuation K g) (T : ℝ) : (zerosBox g T).Finite := by
+/-- `g` is entire and `g(1) ≠ 0`: all the zero counting below uses. A continuation of `(s − 1) ζ_K` is one
+(`IsContinuation.entireOne`); so is a Dirichlet `L(s, χ)` with `χ ≠ 1`. -/
+def EntireOne (g : ℂ → ℂ) : Prop := Differentiable ℂ g ∧ g 1 ≠ 0
+
+theorem IsContinuation.entireOne {K : Type} [Field K] [NumberField K] {g : ℂ → ℂ} (hg : IsContinuation K g) :
+    EntireOne g := ⟨hg.1, hg.2.1⟩
+
+/-- The zeros of an entire `g` with `g(1) ≠ 0` in a box are finite. -/
+theorem zerosBox_finite_of (g : ℂ → ℂ) (hg : EntireOne g) (T : ℝ) : (zerosBox g T).Finite := by
   have han : AnalyticOnNhd ℂ g Set.univ := fun z _ => hg.1.analyticAt z
   have hcod : g ⁻¹' {0}ᶜ ∈ Filter.codiscreteWithin (Metric.closedBall (0 : ℂ) (1 + |T|)) :=
-    Filter.codiscreteWithin_mono (Set.subset_univ _) (han.preimage_zero_mem_codiscrete hg.2.1)
+    Filter.codiscreteWithin_mono (Set.subset_univ _) (han.preimage_zero_mem_codiscrete hg.2)
   refine ((isCompact_closedBall (0 : ℂ) (1 + |T|)).finite_sdiff_of_mem_codiscreteWithin hcod).subset ?_
   rintro ρ ⟨h0, hre0, hre1, him⟩
   refine ⟨?_, by simpa using h0⟩
@@ -86,10 +93,18 @@ theorem zerosBox_finite (g : ℂ → ℂ) (hg : IsContinuation K g) (T : ℝ) : 
   calc ‖ρ‖ ≤ |ρ.re| + |ρ.im| := Complex.norm_le_abs_re_add_abs_im ρ
     _ ≤ 1 + |T| := by rw [abs_of_pos hre0]; linarith [le_abs_self T]
 
+/-- The zeros of a continuation in a box are finite. -/
+theorem zerosBox_finite (g : ℂ → ℂ) (hg : IsContinuation K g) (T : ℝ) : (zerosBox g T).Finite :=
+  zerosBox_finite_of g hg.entireOne T
+
 /-- `zsumR` as a `Finset` sum over the finite box. -/
+theorem zsumR_eq_of (g : ℂ → ℂ) (hg : EntireOne g) (T : ℝ) (f : ℂ → ℝ) :
+    zsumR g T f = ∑ ρ ∈ (zerosBox_finite_of g hg T).toFinset, (analyticOrderNatAt g ρ : ℝ) * f ρ :=
+  finsum_mem_eq_finite_toFinset_sum _ _
+
 theorem zsumR_eq (g : ℂ → ℂ) (hg : IsContinuation K g) (T : ℝ) (f : ℂ → ℝ) :
     zsumR g T f = ∑ ρ ∈ (zerosBox_finite K g hg T).toFinset, (analyticOrderNatAt g ρ : ℝ) * f ρ :=
-  finsum_mem_eq_finite_toFinset_sum _ _
+  zsumR_eq_of g hg.entireOne T f
 
 /-- The zeros with `|γ − t| ≤ 1` lie in the box of height `|t| + 1`. -/
 theorem zerosNear_subset (g : ℂ → ℂ) (t : ℝ) : zerosNear g t ⊆ zerosBox g (|t| + 1) := by
@@ -100,14 +115,19 @@ theorem zerosNear_subset (g : ℂ → ℂ) (t : ℝ) : zerosNear g t ⊆ zerosBo
     _ ≤ |t| + 1 := by linarith
 
 /-- `countNear` as a `Finset` sum. -/
-theorem countNear_eq (g : ℂ → ℂ) (hg : IsContinuation K g) (t : ℝ) :
-    countNear g t = ∑ ρ ∈ ((zerosBox_finite K g hg (|t| + 1)).subset (zerosNear_subset g t)).toFinset,
+theorem countNear_eq_of (g : ℂ → ℂ) (hg : EntireOne g) (t : ℝ) :
+    countNear g t = ∑ ρ ∈ ((zerosBox_finite_of g hg (|t| + 1)).subset (zerosNear_subset g t)).toFinset,
       (analyticOrderNatAt g ρ : ℝ) :=
   finsum_mem_eq_finite_toFinset_sum _ _
 
+theorem countNear_eq (g : ℂ → ℂ) (hg : IsContinuation K g) (t : ℝ) :
+    countNear g t = ∑ ρ ∈ ((zerosBox_finite K g hg (|t| + 1)).subset (zerosNear_subset g t)).toFinset,
+      (analyticOrderNatAt g ρ : ℝ) :=
+  countNear_eq_of g hg.entireOne t
+
 /-- Zeros with `⌊|γ|⌋ = n ≥ 1` contribute at most `(1/n)(countNear (n + ½) + countNear (−(n + ½)))` to
 `Σ m(ρ)/|ρ|`: the step from the zero density to `recip_bound_of_density`. -/
-theorem fiber_bound (g : ℂ → ℂ) (hg : IsContinuation K g) (n : ℕ) (hn : 1 ≤ n) (F : Finset ℂ)
+theorem fiber_bound_of (g : ℂ → ℂ) (hg : EntireOne g) (n : ℕ) (hn : 1 ≤ n) (F : Finset ℂ)
     (hF : ∀ ρ ∈ F, g ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ ⌊|ρ.im|⌋₊ = n) :
     ∑ ρ ∈ F, (analyticOrderNatAt g ρ : ℝ) * (1 / ‖ρ‖) ≤
       (1 / (n : ℝ)) * (countNear g (n + 1 / 2) + countNear g (-(n + 1 / 2))) := by
@@ -126,7 +146,7 @@ theorem fiber_bound (g : ℂ → ℂ) (hg : IsContinuation K g) (n : ℕ) (hn : 
   refine h1.trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
   rw [← Finset.sum_filter_add_sum_filter_not F (fun ρ => 0 ≤ ρ.im)]
   refine add_le_add ?_ ?_
-  · rw [countNear_eq K g hg]
+  · rw [countNear_eq_of g hg]
     refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun _ _ _ => Nat.cast_nonneg _)
     intro ρ hρ
     rw [Finset.mem_filter] at hρ
@@ -138,7 +158,7 @@ theorem fiber_bound (g : ℂ → ℂ) (hg : IsContinuation K g) (n : ℕ) (hn : 
     rw [Set.Finite.mem_toFinset]
     refine ⟨h0, hre0, hre1, ?_⟩
     rw [abs_le]; constructor <;> linarith
-  · rw [countNear_eq K g hg]
+  · rw [countNear_eq_of g hg]
     refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun _ _ _ => Nat.cast_nonneg _)
     intro ρ hρ
     rw [Finset.mem_filter] at hρ
@@ -151,8 +171,14 @@ theorem fiber_bound (g : ℂ → ℂ) (hg : IsContinuation K g) (n : ℕ) (hn : 
     refine ⟨h0, hre0, hre1, ?_⟩
     rw [abs_le]; constructor <;> linarith
 
+theorem fiber_bound (g : ℂ → ℂ) (hg : IsContinuation K g) (n : ℕ) (hn : 1 ≤ n) (F : Finset ℂ)
+    (hF : ∀ ρ ∈ F, g ρ = 0 ∧ 0 < ρ.re ∧ ρ.re < 1 ∧ ⌊|ρ.im|⌋₊ = n) :
+    ∑ ρ ∈ F, (analyticOrderNatAt g ρ : ℝ) * (1 / ‖ρ‖) ≤
+      (1 / (n : ℝ)) * (countNear g (n + 1 / 2) + countNear g (-(n + 1 / 2))) :=
+  fiber_bound_of g hg.entireOne n hn F hF
+
 /-- The zero density gives `Σ_{|γ| ≤ T} 1/|ρ| ≤ C log² T`. -/
-theorem recip_bound_of_density (g : ℂ → ℂ) (hg : IsContinuation K g)
+theorem recip_bound_of_density_of (g : ℂ → ℂ) (hg : EntireOne g)
     (hdens : ∃ C : ℝ, ∀ t : ℝ, countNear g t ≤ C * Real.log (|t| + 2)) :
     ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T → zsumR g T (fun ρ => 1 / ‖ρ‖) ≤ C * Real.log T ^ 2 := by
   obtain ⟨C, hC⟩ := hdens
@@ -160,24 +186,24 @@ theorem recip_bound_of_density (g : ℂ → ℂ) (hg : IsContinuation K g)
     ⟨max C 0, le_max_right _ _, fun t => (hC t).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) (Real.log_nonneg (by linarith [abs_nonneg t])))⟩
   obtain ⟨A, hA0, hAdef⟩ : ∃ A : ℝ, 0 ≤ A ∧ zsumR g 1 (fun ρ => 1 / ‖ρ‖) = A :=
-    ⟨_, by rw [zsumR_eq K g hg]; exact Finset.sum_nonneg fun ρ _ => by positivity, rfl⟩
+    ⟨_, by rw [zsumR_eq_of g hg]; exact Finset.sum_nonneg fun ρ _ => by positivity, rfl⟩
   have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
   refine ⟨A / Real.log 2 ^ 2 + 6 * C' * (1 / Real.log 2 + 1), fun T hT => ?_⟩
   have hT0 : 0 < T := by linarith
   have hL : Real.log 2 ≤ Real.log T := Real.log_le_log (by norm_num) hT
   -- the main estimate
   have hmain : zsumR g T (fun ρ => 1 / ‖ρ‖) ≤ A + 2 * C' * Real.log (T + 3) * (1 + Real.log T) := by
-    rw [zsumR_eq K g hg T]
+    rw [zsumR_eq_of g hg T]
     rw [← Finset.sum_filter_add_sum_filter_not _ (fun ρ => |ρ.im| ≤ 1)]
     refine add_le_add ?_ ?_
-    · rw [← hAdef, zsumR_eq K g hg 1]
+    · rw [← hAdef, zsumR_eq_of g hg 1]
       refine Finset.sum_le_sum_of_subset_of_nonneg ?_ (fun ρ _ _ => by positivity)
       intro ρ hρ
       rw [Finset.mem_filter, Set.Finite.mem_toFinset] at hρ
       rw [Set.Finite.mem_toFinset]
       obtain ⟨⟨h0, h1, h2, -⟩, h3⟩ := hρ
       exact ⟨h0, h1, h2, h3⟩
-    · have hmaps : ∀ ρ ∈ (zerosBox_finite K g hg T).toFinset.filter (fun ρ => ¬ |ρ.im| ≤ 1),
+    · have hmaps : ∀ ρ ∈ (zerosBox_finite_of g hg T).toFinset.filter (fun ρ => ¬ |ρ.im| ≤ 1),
           (fun ρ : ℂ => ⌊|ρ.im|⌋₊) ρ ∈ Finset.Icc 1 ⌊T⌋₊ := by
         intro ρ hρ
         rw [Finset.mem_filter, Set.Finite.mem_toFinset] at hρ
@@ -197,7 +223,7 @@ theorem recip_bound_of_density (g : ℂ → ℂ) (hg : IsContinuation K g)
         linarith [Real.log_le_log hN (Nat.floor_le hT0.le)]
       calc _ ≤ ∑ n ∈ Finset.Icc 1 ⌊T⌋₊,
               (1 / (n : ℝ)) * (countNear g (n + 1 / 2) + countNear g (-(n + 1 / 2))) := by
-            refine Finset.sum_le_sum fun n hn => fiber_bound K g hg n (Finset.mem_Icc.mp hn).1 _ ?_
+            refine Finset.sum_le_sum fun n hn => fiber_bound_of g hg n (Finset.mem_Icc.mp hn).1 _ ?_
             intro ρ hρ
             rw [Finset.mem_filter, Finset.mem_filter, Set.Finite.mem_toFinset] at hρ
             obtain ⟨⟨⟨h0, h1, h2, -⟩, -⟩, h5⟩ := hρ
@@ -252,6 +278,11 @@ theorem recip_bound_of_density (g : ℂ → ℂ) (hg : IsContinuation K g)
     _ ≤ A / Real.log 2 ^ 2 * Real.log T ^ 2 + 6 * C' * (1 / Real.log 2 + 1) * Real.log T ^ 2 :=
         add_le_add hA hP
     _ = (A / Real.log 2 ^ 2 + 6 * C' * (1 / Real.log 2 + 1)) * Real.log T ^ 2 := by ring
+
+theorem recip_bound_of_density (g : ℂ → ℂ) (hg : IsContinuation K g)
+    (hdens : ∃ C : ℝ, ∀ t : ℝ, countNear g t ≤ C * Real.log (|t| + 2)) :
+    ∃ C : ℝ, ∀ T : ℝ, 2 ≤ T → zsumR g T (fun ρ => 1 / ‖ρ‖) ≤ C * Real.log T ^ 2 :=
+  recip_bound_of_density_of g hg.entireOne hdens
 
 /-- The zero sum is bounded by the sum of norms. -/
 theorem norm_zsum_le (g : ℂ → ℂ) (hg : IsContinuation K g) (T : ℝ) (f : ℂ → ℂ) :

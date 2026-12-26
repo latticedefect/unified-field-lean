@@ -391,6 +391,16 @@ same object:
   Mathlib's `RiemannHypothesis` back through von Koch's converse (`riemannHypothesis_of_numberFields`); `ℚ(i)` minus `ℚ`
   is the prime race mod 4, `|Σ_{n ≤ x} Λ(n) χ₄(n)| ≤ C √x log² x` (`prime_race_four`); and `ℚ(∛2)`, proved not Galois
   (`not_isGalois_cbrt2`), is covered (`psiBoundK_cbrt2`).
+- **Primes in arithmetic progressions with square-root error, from the tree's GRH.** For every modulus `Q` and every unit
+  `a` mod `Q`, `|ψ(x; Q, a) − x/φ(Q)| ≤ C √x log² x`, `ψ(x; Q, a) = Σ_{n ≤ x, n ≡ a} Λ(n)` (`RH.PrimesInAP.psiAP_bound`,
+  `Vendor/Whole/Dec26/PrimesInAP`). The same Riesz route, one character at a time: for `χ ≠ 1` the Riesz difference of
+  `Σ χ(n)Λ(n)(y − n)` is bounded on the rectangle (`riesz_error_chi`); the zeros are on the line by the tree's GRH in the
+  strip (`dirichletCriticalLine`), and Jensen's disc sits at `3/2 + it` so that it never leaves `Re s > 0`, where partial
+  summation bounds `L(s, χ)`. The trivial character is von Koch over ℚ less the prime powers dividing a power of `Q`;
+  orthogonality (`residueClass_apply`) assembles the progression, and since `ψ(x; Q, a)` increases the squeeze closes it.
+  A single `ψ(x, χ)` does not increase, so the squeeze works only on the whole progression. Dedekind zeta functions alone
+  could not have done this: they see a prime's Frobenius only up to `a ↦ a^k`, so they isolate `a mod Q` only when
+  `a² ≡ 1`.
 - **The `L`-series of an elliptic curve, from its primes.** Mathlib's `L`-series of an elliptic curve over ℚ is the
   product of its local factors (`hasProd_localFactor_lSeries`); every curve is presented by the densities of its primes
   (`exists_presentation`); and the logarithmic derivative of the Euler product is minus the sum over the primes of
