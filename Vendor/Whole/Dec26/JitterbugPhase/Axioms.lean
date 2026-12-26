@@ -4,6 +4,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.SelfAdjust
 import Vendor.Whole.Dec26.JitterbugPhase.LightRung
 import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
 import Vendor.Whole.Dec26.JitterbugPhase.EdgeOfLight
+import Vendor.Whole.Dec26.JitterbugPhase.PrimeSelects
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -64,3 +65,10 @@ import Vendor.Whole.Dec26.JitterbugPhase.EdgeOfLight
 #print axioms RH.JitterbugPhase.triangles_even
 #print axioms RH.JitterbugPhase.oneCopy_eq
 #print axioms RH.JitterbugPhase.glued_split
+#print axioms RH.JitterbugPhase.spread_pos
+#print axioms RH.JitterbugPhase.plaquette_strictMono
+#print axioms RH.JitterbugPhase.one_strength
+#print axioms RH.JitterbugPhase.prime_fixes_glue
+#print axioms RH.JitterbugPhase.band_iff_glue
+#print axioms RH.JitterbugPhase.glue_is_spin
+#print axioms RH.JitterbugPhase.prime_fixes_alpha
