@@ -318,3 +318,10 @@ surface `A` with `T(A) ≅ T(X₁₁₅₂)`, and then `NS(A) ≅ T'` (same genu
   K3s with `NS ≅ U ⊕ L(−1)` without a fixed marking, since `O(M) → O(A_M)` is onto by Nikulin 1.14.2), index 48, **genus 1**,
   2 cusps, 12 elliptic points of order 2.
 - Not computed: equations and Jacobians of these curves, and where X₁₁₅₂ sits on them.
+- **In Lean** (Tom: "Prove it in Lean"): `Vendor/Whole/Dec26/GrassmannCluster/PeriodGroup.lean`, 18 theorems, standard axioms.
+  `mem_star_iff` (the dual lattice is `starVec k₁ k₂ k₃`), `star_cyclic` + `w_order` (`Λ*/Λ = ℤ/1152`, generator
+  `w = starVec 1 0 0`), `bil_w` (`q(w) = −5/1152`), `disc_aut` (`u² ≡ 1 mod 2304` iff `u ≡ 1, 127, 1025, 1151 mod 1152`);
+  `cartan_disc` (`a + bF + 24X` acts by its determinant), `cartan_trivial`; `sigma_disc` (`σ` acts by `−1`),
+  `sigmaTwo_disc` (`s₂ = [[−8,−13],[5,8]]` by 127), `sigmaThree_disc` (`s₃ = [[−13,5],[5,−2]]` by 1025), each preserving `Λ`;
+  `flip_classes` (their classes mod 8 and mod 3), `cartan_sl2_card` (48 norm-one classes mod 24). The completeness of the
+  four classes (`SO(T') = Aut O`) and the genus are the Sage computation above.

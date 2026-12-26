@@ -10,6 +10,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.X1152
 import Vendor.Whole.Dec26.GrassmannCluster.Milnor
 import Vendor.Whole.Dec26.GrassmannCluster.GompfNucleus
 import Vendor.Whole.Dec26.GrassmannCluster.FibonacciOrder
+import Vendor.Whole.Dec26.GrassmannCluster.PeriodGroup
 
 /-! The axioms of the GrassmannCluster theorems (`lake env lean Vendor/Whole/Dec26/GrassmannCluster/Axioms.lean`). -/
 
@@ -123,3 +124,21 @@ import Vendor.Whole.Dec26.GrassmannCluster.FibonacciOrder
 #print axioms RH.GrassmannCluster.fib_iso
 #print axioms RH.GrassmannCluster.fib_complement
 #print axioms RH.GrassmannCluster.fibUnit_acts
+#print axioms RH.GrassmannCluster.bil_star_dual
+#print axioms RH.GrassmannCluster.mem_star_iff
+#print axioms RH.GrassmannCluster.star_cyclic
+#print axioms RH.GrassmannCluster.w_order
+#print axioms RH.GrassmannCluster.bil_w
+#print axioms RH.GrassmannCluster.disc_aut
+#print axioms RH.GrassmannCluster.cartan_disc
+#print axioms RH.GrassmannCluster.cartan_trivial
+#print axioms RH.GrassmannCluster.sigma_flip
+#print axioms RH.GrassmannCluster.flip_classes
+#print axioms RH.GrassmannCluster.sigma_lattice
+#print axioms RH.GrassmannCluster.sigmaTwo_lattice
+#print axioms RH.GrassmannCluster.sigmaThree_lattice
+#print axioms RH.GrassmannCluster.sigma_disc
+#print axioms RH.GrassmannCluster.sigmaTwo_disc
+#print axioms RH.GrassmannCluster.sigmaThree_disc
+#print axioms RH.GrassmannCluster.single_flips_not_sign
+#print axioms RH.GrassmannCluster.cartan_sl2_card
