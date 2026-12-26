@@ -300,3 +300,21 @@ surface `A` with `T(A) ≅ T(X₁₁₅₂)`, and then `NS(A) ≅ T'` (same genu
   `576·det = −det(α − γF) − 24nγ` (`det_dualVec`), Gram `[[−2,1,0],[1,2,−24],[0,−24,0]]`, congruent to `T'` by
   `[[3,5,7],[−5,−8,6],[0,0,1]]` (`fib_iso`); `fib_complement` (in the rung), `fibUnit_acts` (determinant-one units act by
   isometries); 17 theorems, standard axioms.
+
+**The K3 family's period group (2026-12-26, Tom: "compute the K3 family's period group"; Sage, stdout).**
+- `SO(T') = Aut O = N(O)/ℚ^×` (Voight ch. 22; `C₀(T') ≅ O` since `O`'s norm form is `T'`). Each `O_p` lies in one maximal order,
+  `M₂(ℤ_p)` (an unramified `ℤ_p[φ]` fixes one vertex of the tree), so `N(O) = ℚ^× · Γ_N` with
+  `Γ_N = {g ∈ GL₂(ℤ) : g mod 8 ∈ N_ns(8), g mod 3 ∈ N_ns(3)}`, `N_ns = C_ns ⋊ ⟨σ⟩`, `σ = [[−1,−1],[2,1]]` (`σFσ⁻¹ = 1 − F`,
+  `σ² = −1`): `SO(T') ≅ Γ_N/±1`.
+- `O(A_T)` for `A_T = ℤ/1152`: `u² ≡ 1 mod 2304`, i.e. `u ≡ ±1 mod 128` and `±1 mod 9`, `(ℤ/2)²`.
+- The character `χ : Γ_N → O(A_T)`: `g = a + bF + 24k` acts on `(O^♯)⁰` by `x ↦ g x adj g`, which is multiplication by `det g`
+  on `A_T` (a polynomial identity in `a, b, k`), so `C_ns(24)` and `Γ(24)` act trivially; `σ` at 2 alone gives `(−1, +1)`, at 3
+  alone `(+1, −1)`, at both `−1` (every class mod 24 checked, 48 of each with `det ≡ ±1`). Onto, as Nikulin 1.14.2 says.
+- **The period group** (lattice-polarized family, Dolgachev: `Õ(T)`, the isometries trivial on `A_T`; `−1_T` acts trivially
+  on the period domain, so its image in `SO(T)` is `χ = ±1`): `C_ns(24) ∪ σ·C_ns(24)`, `σ` at 2 and 3 together. `F` (det −1,
+  in `O`) swaps the two half-planes, so the family's curve is `ℍ/Γ_K3`, `Γ_K3 = {g ∈ SL₂(ℤ) : g mod 24 ∈ C_ns(24) ∪ σC_ns(24)}`:
+  **index 96, genus 3, 4 cusps, 16 elliptic points of order 2, none of order 3.**
+- Beside it: `C_ns(24)` alone, index 192, genus 13, 8 cusps; the full normaliser (`σ` at 2 and 3 separately, all of `O(T)`:
+  K3s with `NS ≅ U ⊕ L(−1)` without a fixed marking, since `O(M) → O(A_M)` is onto by Nikulin 1.14.2), index 48, **genus 1**,
+  2 cusps, 12 elliptic points of order 2.
+- Not computed: equations and Jacobians of these curves, and where X₁₁₅₂ sits on them.
