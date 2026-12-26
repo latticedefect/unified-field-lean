@@ -170,7 +170,10 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   In every dimension, for one link (`WeakCoupling/{StarGluing, StarLimit, StarGluingU1}.lean`): `2(d−1)` plaquettes meet at it, and the drop tends to `2/(d−1)` for SU(2), `2/3` in
   four dimensions (`tendsto_linkDrop4`), and to `0` for U(1). There the outer links are free.
   With every plaquette of the 4D lattice in the weight, for one link (`WeakCoupling/{LinkMove, LinkTurn, MeanPlaquette, FullLink}.lean`): the SU(2) drop is at least
-  `m³/(36 + 27m + 6m/β)` (`linkDrop_ge`), so at least `1/400` for `β ≥ 256` on every side `L ≥ 2` (`linkDrop_pos_uniform`). Open: a block of links in place of one, at every scale.
+  `m³/(36 + 27m + 6m/β)` (`linkDrop_ge`), so at least `1/400` for `β ≥ 256` on every side `L ≥ 2` (`linkDrop_pos_uniform`).
+  Under doubling (`WeakCoupling/BlockTwist.lean`): a twist written in one fixed colour is lost, its drop at doubling `k` at most `(βA)²/16ᵏ` on every `L` (`flat_drop_unit_flux`),
+  so `ShellDropAt` for ym_gap's `unitTwist` is not the statement to prove. The twist has to be put on the walls of the block. Computed there to one loop, not proved: each doubling
+  lowers the coupling by the same amount, 0.283, 0.279, 0.270 at `L = 4→8→16→32`, limit `0.2575`. Open: that drop, for the wall twist, at every scale and every coupling.
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 
@@ -312,7 +315,7 @@ not proved).
   the lowest state exponentially in the number of points (`thermal_collapse`); nothing is said of the made states or of
   `Z → 0`. Record: `dag/plans/2026-12-23_missing_joins.md` section 29.
 - The heat of the made states, read as a classical energy (`RootIILimit/{SpeedExact, DirQuiet, KickSign, HeatShort,
-  HeatHecke, HeatDrop, TouchHeat, KickMoves}.lean`, each checked). With the rate `ħZ(n+1)/2L` and the coupling `e^{−2τ}/(ħZ)²`, `ħZ` plays
+  HeatHecke, HeatDrop, TouchHeat, KickMoves, HeatBench}.lean`, each checked; `PictureJoins/LehmerTurn.lean` by hand). With the rate `ħZ(n+1)/2L` and the coupling `e^{−2τ}/(ħZ)²`, `ħZ` plays
   Planck's constant and `ħZ × heat` is a classical energy; an insertion that `RenSplit` permits changes it by an amount
   that tends to `0` on states where it is bounded (`split_insertion_free`), and a kick reaches the floor's size only at
   the size `1/(ħZ)`, which the statement does not permit (`kick_heat_le`). The commutator of the Hamiltonian with an
@@ -327,7 +330,11 @@ not proved).
   vacuum's value `p + 1` and Hecke's trivial bound for a wave are one number, and Ramanujan–Petersson is that the waves'
   boost is at most zero (`touch_heat`; the last clause is the definition rewritten). On the lowest state the energy of a
   kick and the speed it gives a field are exact (`enN_kick_eq`, `kick_comm`), and an insertion on the table moves at every
-  number of points (`kick_moves`). All of this is necessary conditions or statements at one number of
+  number of points (`kick_moves`). A mode of the linear lattice over a time `t` is one of Penrose's benches, an element
+  of `SL(2, ℝ)` of trace `2 Re α`, and `boost (trace) ≤ flips ≤ boost (vacuum's value)` (`bench_chain`); the centre of the
+  band, trace `0`, is where Lehmer's statement sits: no prime step of `Δ` is a quarter turn, proved below
+  `396156469247999` (`no_quarter_turn_lt`), and Deligne with Lehmer is `|τ(p)| = 2p^{11/2}/cosh u` for a real `u`
+  (`deligne_lehmer_iff_rapidity`). All of this is necessary conditions or statements at one number of
   points; the size of the table's heat stays between `log n` and `n²`. Record: section 30.
 - Open, in order: the fields of `CoreInputs'` for a renormalisation inside the window (`Z ħ n → 0`, no faster than
   `1/(n+1)²`), where none is yet proved or refuted except `tests`: `UniformSpeed` there; the commutators from the energy

@@ -111,6 +111,16 @@ FILES = [D25 + f + '.lean' for f in [
     'RootIILimit/HeatShort',
     'RootIILimit/HeatHecke',
     'RootIILimit/HeatDrop',
+    'HoleComplexTime/HeatAndSpin',
+    'HoleComplexTime/DoublingHole',
+    'PositiveGeometry/LensFrobenius',
+    'RootIILimit/TouchHeat',
+    'RootIILimit/KickMoves',
+    'RootIILimit/HeatBench',
+    'WeakCoupling/LinkMove',
+    'WeakCoupling/LinkTurn',
+    'WeakCoupling/MeanPlaquette',
+    'WeakCoupling/FullLink',
 ]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
@@ -142,7 +152,8 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
          'curveL_one_eq_zero_iff_infinite', 'flat_epochs', 'kerr_theorem', 'complex_distance', 'kerr_dt_eq_re',
          'ramanujan_iff_outside_ring', 'inflation_is_ladder', 'loop_golden', 'golden_prime', 'torus_flux_eq', 'torus_deficit_eq'] + \
     'penrose_focusing focus_iff_axis odd_always_focuses trapped_iff band_iff_no_trapped unit_bench invariant_iff_bench beam_bounded waves_focus_as_matter aeon_length einstein_flow_is_ray ricci_life sphere_life ricci_on_null forever_iff isRicciFlow_still_iff aniso_antitone universe_life halphen_of_force ramanujan_of_halphen modular_universe every_universe_modular ricci_flow_whole_life order_kept flow_ricci_flat modular_ricci_flat delta_eq_frey theta_delta flow_mixmasterAt gowdyTarget_ricciFlow target_expands_sphere_contracts kasner_lambda_scaled e4_eq_factor factor_cube handedness_kept hand_flips_S time_crystal time_quasicrystal spin_stacks stands_still clock_stops every_spiral_occurs golden_every_scale prime_hole not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one canon_threshold groupArea_ge_klein degree_le_84 identityKernel_ge endo_disc_ge_three brandt_energy_gap_every_level card_ssPlaces_ge brandt_excludes_continuum gap_excludes_continuum price_of_ratio ratio_iff_price uniformGap_iff_price brandt_arrhenius_every_level price_at_every_rung sqrt_price_at_every_rung kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells frob_mass_eq_sq frob_mass_dichotomy frob_mass_thirteen frob_vortex two_fluxFrac_le_boxDefect boxDefect_bracket frobenius_vortex su2_pair_of_anticomm not_above_of_stretch cost_split trial_le_drop genusHeckeEigen_le_seventeen faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal lehmer_lt_6529949 lehmer_lt_74627999 lehmer_lt_5970239999 lehmer_lt_40299119999 lehmer_lt_1117628927999 lehmer_lt_113740236287999 lehmer_lt_396156469247999'.split() + \
-    'temperature_from_metric kap_kerr one_shift_all_planes kerr_complex_period period_no_spin period_full_spin spin_heat_dual equal_rates_iff prime_ratio every_point hole_of_universe flip_swaps_horizons horizons_meet_iff entropy_point temps_from_horizons fricke_fixes_inner_iff rung_fricke horizon_quadratic_iff temp_quadratic_iff golden_split rung_forms same_curve shape_eq_half_iff corner_j universe_meets_hole horizon_wall rp_iff_circle two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void'.split()
+    'temperature_from_metric kap_kerr one_shift_all_planes kerr_complex_period period_no_spin period_full_spin spin_heat_dual equal_rates_iff prime_ratio every_point hole_of_universe flip_swaps_horizons horizons_meet_iff entropy_point temps_from_horizons fricke_fixes_inner_iff rung_fricke horizon_quadratic_iff temp_quadratic_iff golden_split rung_forms same_curve shape_eq_half_iff corner_j universe_meets_hole horizon_wall rp_iff_circle two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void'.split() + \
+    'linkDrop_ge linkDrop_pos_uniform meanPlaquette_ge half_le_meanPlaquette linkDrop_add gibbs_stein heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses'.split()
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -359,6 +370,15 @@ def main():
     need(D25 + 'RootIILimit/HeatHecke.lean', 'theorem pump_eq (t : ℝ) : 1 + 2 * occ ω a b p q t = (p t ^ 2 + q t ^ 2 + freq ω t ^ 2 * (a t ^ 2 + b t ^ 2)) / freq ω t',
          'theorem pump_le_cosh {t : ℝ} (ht : 0 ≤ t) : 1 + 2 * occ ω a b p q t ≤ Real.cosh t',
          'theorem pump_ge_uniform {t : ℝ} (ht : 0 ≤ t) : (1 - ω ^ 2) * Real.cosh t ≤ 1 + 2 * occ ω a b p q t')
+    need(D25 + 'WeakCoupling/FullLink.lean', 'meanFull L β x ρ σ ^ 3 / (36 + 27 * meanFull L β x ρ σ + 6 * meanFull L β x ρ σ / β) ≤ linkDrop β x ρ σ',
+         'theorem linkDrop_pos_uniform (hL : 2 ≤ L) (hσ : σ ≠ ρ) (hβ : 256 ≤ β) : 1 / 400 ≤ linkDrop β x ρ σ')
+    need(D25 + 'WeakCoupling/MeanPlaquette.lean', '1 - 8 / Real.sqrt β ≤ meanFull L β x μ ν')
+    need(D25 + 'PositiveGeometry/LensFrobenius.lean', 'def corner (t : ℤ) : Matrix (Fin 2) (Fin 2) ℤ := !![t - 1, 1; t - 2, 1]')
+    need(D25 + 'HoleComplexTime/DoublingHole.lean', 'def massT (τ : UpperHalfPlane) : ℂ := Θ₃ τ ^ 2', 'def spinT (τ : UpperHalfPlane) : ℂ := Θ₂ τ ^ 2',
+         'HasTime M a y ↔ (a / M) ^ 2 = shape y', 'def step (h : ℝ × ℝ) : ℝ × ℝ := (rp h.1 h.2 / 2, rm h.1 h.2 / 2)')
+    need(D25 + 'HoleComplexTime/HeatAndSpin.lean', '4 * M * kp M a + (2 * M * omp M a) ^ 2 = 1', 'def heatC (x : ℂ) : ℂ := 1 - x⁻¹')
+    need(D25 + 'RootIILimit/TouchHeat.lean', 'def boost (l q : ℝ) : ℝ := l ^ 2 / (4 * q) - 1')
+    need(D25 + 'RootIILimit/HeatBench.lean', '!![√2 * (√(freq ω t) * a t), -(√2 * (√(freq ω t) * b t)); √2 * (p t / √(freq ω t)), -(√2 * (q t / √(freq ω t)))]')
     glue = src('Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean')
     a4 = [int(x) for x in re.search(r'theorem codeG_tetrads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
     a8 = [int(x) for x in re.search(r'theorem codeG_octads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
@@ -444,7 +464,8 @@ no hypothesis left (<a href="#abc">below</a>).</p>
 <p><b>At weak coupling SU(2) keeps a drop that U(1) loses.</b> Integrating out one link of a four-dimensional lattice, with its six
 plaquettes, removes from the cost of a twist an amount that tends to <span class="mono">2/3</span> as <span class="mono">β → ∞</span> for SU(2), and to
 <span class="mono">0</span> for U(1) (<a href="#block">below</a>). That is the shape of the open input of the gap at weak coupling, a drop worth a fixed amount at
-every scale, at its first scale, with the outer links free.</p>
+every scale, at its first scale, with the outer links free; and with every plaquette of the lattice in the weight the drop at one link
+stays above <span class="mono">1/400</span> from <span class="mono">β = 256</span> on, on every size of lattice.</p>
 <p><b>A spinning hole's two horizons are one point of the modular curve.</b> On the imaginary axis the modular flip exchanges them, both carry the
 same <span class="mono">j</span>, and for the hole of a prime <span class="mono">q</span> the inner one is the fixed point <span class="mono">i/√q</span> of
 Fricke's involution of level <span class="mono">q</span>; past full spin the points leave the axis for the circle <span class="mono">|z| = 1</span>, where
@@ -535,7 +556,15 @@ the trial function vanishes when the plaquettes commute (<code>two_mul_sq_le_dou
 U(1), whose four-dimensional theory has massless photons, cannot. The outer links are free here; the open input is the same drop with every plaquette of
 the lattice in the weight, at every scale (ym_gap's <code>ShellDropAt</code>). The curves are computed in your browser from the definitions:
 <span class="mono">m(β)</span> by quadrature over the class angle of SU(2) under Wilson's weight.</p>
-<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop"></div></div></div>
+<p class="note"><b>With every plaquette in the weight.</b> On <span class="mono">(ℤ/L)⁴</span> with all of Wilson's plaquettes, the drop at one link, all other links
+held, is at least <span class="mono">m³/(36 + 27m + 6m/β)</span>, with <span class="mono">m</span> now the mean plaquette of the whole lattice, and that is at least
+<span class="mono">1 − 8/√β</span> on every size of lattice (<code>linkDrop_ge</code>, <code>meanPlaquette_ge</code>). So from <span class="mono">β = 256</span> the drop is at
+least <span class="mono">1/400</span> on every side <span class="mono">L ≥ 2</span>, however weak the coupling (<code>linkDrop_pos_uniform</code>): a floor that depends neither
+on the size of the lattice nor on <span class="mono">β</span>. The proof turns the link (integration by parts along a flow that keeps Haar measure,
+<code>gibbs_stein</code>), turns the next link of the plaquette to bound the current from below, and uses only the mean of a plaquette, never its size; terms of a
+current that do not contain the link change nothing (<code>linkDrop_add</code>). The table's last column is that floor with <span class="mono">m</span> replaced by its
+bound. It is far below the free-link limit 2/3 and not sharp. Open: a block of links in place of one, at every scale.</p>
+<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein"></div></div></div>
 </section>
 
 <section id="charges"><h2>Two static charges and the sheet between them</h2>
@@ -739,7 +768,31 @@ leave the axis for the circle <span class="mono">|z| = 1</span>, the other wall 
 <span class="mono">p</span> has <span class="mono">a/M = 2√p/λ_p</span>, so Ramanujan's bound is that every wave's points are on the circle (<code>horizon_wall</code>,
 <code>rp_iff_circle</code>: an equivalent form of the bound, not a proof). <span class="mono">λ</span> and <span class="mono">j</span> are computed in your browser from
 the theta series.</p>
-<div class="stl" data-names="flip_swaps_horizons horizons_meet_iff entropy_point temps_from_horizons fricke_fixes_inner_iff rung_fricke rung_forms horizon_quadratic_iff temp_quadratic_iff golden_split same_curve shape_eq_half_iff corner_j universe_meets_hole horizon_wall rp_iff_circle"></div></div></div></section>
+<div class="stl" data-names="flip_swaps_horizons horizons_meet_iff entropy_point temps_from_horizons fricke_fixes_inner_iff rung_fricke rung_forms horizon_quadratic_iff temp_quadratic_iff golden_split same_curve shape_eq_half_iff corner_j universe_meets_hole horizon_wall rp_iff_circle"></div></div></div>
+<div class="row" style="margin-top:14px"><div class="card grow"><h3>Heat and spin add to one, and every hole has one complex time</h3>
+<p class="note" style="margin-top:0">For every hole <span class="mono">4Mκ₊ + (2MΩ₊)² = 1</span>: the heat's part is <span class="mono">1 − A₋/A₊</span> and the spin's part
+<span class="mono">A₋/A₊</span>, read on the areas of the two horizons (<code>heat_add_spin</code>, <code>heat_share</code>, <code>spin_share</code>). On the modular axis the mass over the
+spin is <span class="mono">cosh</span> of the hyperbolic distance from the outer horizon to <span class="mono">i</span>, <span class="mono">2πT_R</span> its <span class="mono">sinh</span>, and
+the two horizons are <span class="mono">log(A₊/A₋)</span> apart, <span class="mono">log q</span> for a prime's hole; past full spin <span class="mono">a/M</span> is that
+<span class="mono">cosh</span> (<code>mass_is_distance</code>, <code>horizons_dist</code>, <code>rung_dist</code>, <code>wave_distance</code>). At a complex ratio
+<span class="mono">x = r₊/r₋</span> the heat is <span class="mono">1 − 1/x</span>. At <span class="mono">x = pˢ</span> that is Euler's factor, so for <span class="mono">Re s &gt; 1</span>
+<span class="mono">ζ(s)</span> is the product of the inverse heats of the prime holes, and at <span class="mono">s = 1</span> the product of the heats is 0
+(<code>zeta_is_heat</code>, <code>all_primes_cold</code>: Euler's product read as a surface gravity, nothing about <span class="mono">ζ</span> follows); at
+<span class="mono">x = e^{2iθ}</span> its square is <span class="mono">4 sin²θ</span>, <span class="mono">2π</span> times Haar's density on SU(2), the Sato–Tate weight; in between it
+is the law of the angles at one prime (<code>wave_heat</code>, <code>law_is_heat</code>).</p>
+<p class="note">Jacobi's <span class="mono">θ₂⁴ + θ₄⁴ = θ₃⁴</span> has the form <span class="mono">a² + D² = M²</span>, <span class="mono">D = √(M² − a²)</span>. So a point
+<span class="mono">τ</span> of the upper half-plane is a hole, <span class="mono">M = θ₃²</span>, <span class="mono">a = θ₂²</span>, <span class="mono">D = θ₄²</span>, and doubling
+<span class="mono">τ</span> turns mass and spin into the two horizons: <span class="mono">M ± D</span> at <span class="mono">τ</span> are twice the mass and the spin at
+<span class="mono">2τ</span> (<code>doubling</code>). Every spinning hole has exactly one time <span class="mono">iy</span>, up to its size; the hole of mass
+<span class="mono">r₊</span> and spin <span class="mono">r₋</span> has the time <span class="mono">2y</span>, the hole of spin <span class="mono">D</span> the time
+<span class="mono">1/y</span>; the time is 1 exactly where heat and spin turn at one rate, and at the time 2, <span class="mono">j = 66³</span> (<code>hole_time</code>,
+<code>time_doubles</code>, <code>time_flip</code>, <code>time_one_iff</code>, <code>corner_two</code>). Repeated, the step to half the two horizons takes the spin to 0 and the mass
+to the arithmetic–geometric mean of <span class="mono">M</span> and <span class="mono">D</span>, which is the hole's size (<code>steps_end</code>, <code>gauss_agm</code>,
+<code>scale_is_agm</code>). The faces of a closed universe make a hole whose <span class="mono">a/M</span> rises along the Ricci flow, and for the modular universes its time
+is the universe's height (<code>universe_hole_flow</code>, <code>universe_hole_time</code>). Jacobi, Landen and Gauss are classical; new is that their numbers are Kerr's
+mass, spin and horizons. The spin slider above drives the numbers here.</p>
+<div class="kv" id="hz2kv"></div>
+<div class="stl" data-names="heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time"></div></div></div></section>
 
 <section id="thresholds"><h2>Thresholds, and one lemma for three bodies</h2>
 <div class="card" style="margin-top:14px"><h3>A gap above zero, in five places</h3><p class="note" style="margin-top:0">A rational point of a scaling-minimal elliptic curve has height <span class="mono">0</span> or at least <span class="mono">c log H(E)</span>, one
@@ -800,7 +853,22 @@ points of space-time, so the poles are Penrose's light cone, and the propagator 
 Every tree diagram is a bench of Penrose's lenses that turns every ray upside down, the triangulations are the whole points of the positive
 <span class="mono">Gr(2, n)</span> with unit boundary minors (Conway and Coxeter's friezes), and <span class="mono">n</span> equal lenses have power
 <span class="mono">2 − 2cos(π/n)</span>, at <span class="mono">n = 5</span> the tiles' <span class="mono">φ²</span> (<code>tri_bench</code>, <code>exists_unique_tri</code>,
-<code>regular_bench</code>, <code>inflate_focal</code>).</p><div class="stl" data-names="faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal"></div></div></section>
+<code>regular_bench</code>, <code>inflate_focal</code>).</p><div class="stl" data-names="faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal"></div></div>
+<div class="row" style="margin-top:14px"><div class="card grow"><h3>Frobenius turns or scales every lens</h3>
+<div class="ctl"><label>prime p <select id="lp"><option>3</option><option>5</option><option>7</option><option>11</option><option>13</option><option>17</option><option>19</option><option>23</option><option>29</option><option>41</option><option>47</option><option>83</option><option selected>167</option></select></label></div>
+<div style="overflow-x:auto"><table class="st" id="lenstab"></table></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">A triangulation of a polygon is a bench of Penrose's lenses, and its corner with <span class="mono">t</span> triangles is the
+whole matrix <span class="mono">[[t − 1, 1], [t − 2, 1]]</span>, trace <span class="mono">t</span>, determinant 1. Over the reals it turns the light when
+<span class="mono">t² &lt; 4</span> and scales it when <span class="mono">t² &gt; 4</span>. Mod <span class="mono">p</span> the Legendre symbol of <span class="mono">t² − 4</span> makes
+the same choice: the corner's order divides <span class="mono">p + 1</span> when <span class="mono">t² − 4</span> is not a square, <span class="mono">p − 1</span> when it is
+(<code>frob_root</code>, <code>corner_frob</code>; in any ring of characteristic <span class="mono">p</span>, for the matrix itself, <code>matrix_frob</code>, <code>sl2_frob</code>). The trace of a
+partial bench is a difference of two Plücker coordinates of the triangulation's point of <span class="mono">Gr(2, n)</span>, so the amplituhedron point decides the
+choice at every prime (<code>tri_bench_trace</code>, <code>amplituhedron_frob</code>). Through the companion matrix the rule is Lucas's congruences of 1878,
+<span class="mono">p ∣ F(p − 1)</span> or <span class="mono">F(p + 1)</span> (<code>lucas_frob</code>, <code>fib_frob</code>); the tree's golden case is one instance
+(<code>frob_golden_of_rule</code>), and complex conjugation makes the choice at the real place by the sign of <span class="mono">t² − 4</span> (<code>conj_root</code>). At 167
+the corners with 0, 1 and 3 triangles turn and those with 4, 5 and 6 scale (<code>corners_turn_167</code>, <code>corners_scale_167</code>). Euler's criterion and Lucas's
+theorem are classical; new is where they are put, on the lens and on the amplituhedron point. The orders in the table are computed in your browser.</p>
+<div class="stl" data-names="frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167"></div></div></div></section>
 
 <section id="running"><h2>The running of the coupling in Root II</h2>
 <div class="card"><p style="margin-top:0" class="note">For the quantised metric the coupling runs to zero at every time. If the lattices have limit fields and the
@@ -847,7 +915,18 @@ the lowest energy, which is concave in the coupling (<code>heat_ceiling</code>, 
 (<code>kick_floor_void</code>: a limit of the method, not a loss of the kick's energy). Together they leave the evolution between the insertions as the place a
 moving field's energy would have to come from: a reading, not a theorem. No input of Root II is discharged, and <code>RootIISplit</code> is neither proved nor
 refuted.</p>
-<div class="stl" data-names="pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void"></div></div></div></section>
+<p class="note">One touch at a prime <span class="mono">p</span> is the time <span class="mono">log p</span>, marked on the top axis. Over it no wave flips more than
+<span class="mono">(p − 1)²/(4p) = sinh²(½ log p)</span>, the least upper bound over all frequencies, and that number is the boost <span class="mono">l²/(4p) − 1</span> of
+the vacuum's Hecke value <span class="mono">p + 1</span>, which bounds the boost of every wave; Ramanujan's bound is that every wave's boost is at most zero
+(<code>touch_heat</code>, <code>touch_flips_isLUB</code>, <code>boost_vacuum</code>, <code>rp_iff_no_boost</code>: the last is the definition rewritten). The mode over the time
+<span class="mono">t</span> is also one of Penrose's benches, a matrix of <span class="mono">SL(2, ℝ)</span>: its flips are its distance from a rotation, zero exactly when it is
+one, and they lie between the boost of its trace and the vacuum's boost (<code>det_modeBench</code>, <code>occ_eq_zero_iff_rotation</code>, <code>bench_chain</code>,
+<code>boost_trace_isLUB</code>); at every <span class="mono">t &gt; 0</span> some mode is out of the band (<code>exists_scale</code>), and a ray that starts to converge
+focuses (<code>mode_focuses</code>). On the lowest state the energy of a kick and the speed it gives an insertion are exact, and an insertion on the table moves at every
+number of points (<code>enN_kick_eq</code>, <code>kick_comm</code>, <code>kick_speed_heat</code>, <code>kick_moves</code>, <code>exists_moves</code>). Nothing is uniform in
+<span class="mono">n</span>: the open input this exposes is a lower bound, uniform in <span class="mono">n</span> and as <span class="mono">Z → 0</span>, of the mean square
+gradient of an observable in the lowest state.</p>
+<div class="stl" data-names="pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves"></div></div></div></section>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">
@@ -1202,12 +1281,29 @@ function drawHorizons() {
       `<span>for the wave of value λ_p at p: λ_p/(2√p) = M/a</span><b>${c.toFixed(4)} = cos θ, θ = ${(Math.acos(Math.min(1, c)) * 180 / Math.PI).toFixed(2)}°: within Ramanujan's bound</b>`;
   }
   $('hzkv').innerHTML = kv;
+  let k2 = '';
+  if (a < M) {
+    const D = Math.sqrt(M * M - a * a), rp = M + D, rm = M - D, heat = 2 * D / rp, spin = (a / rp) ** 2;
+    let lo = 0.02, hi = 40; for (let i = 0; i < 80; i++) { const mid = Math.sqrt(lo * hi); if (legendreLam(mid) > (a / M) ** 2) lo = mid; else hi = mid; }
+    const y = Math.sqrt(lo * hi), th3 = yy => { const q = Math.exp(-Math.PI * yy); let s = 1; for (let n = 1; n < 80; n++) s += 2 * Math.pow(q, n * n); return s; };
+    let x = M, g = D; for (let i = 0; i < 30; i++) { const ax = (x + g) / 2; g = Math.sqrt(x * g); x = ax; }
+    k2 = `<span>4Mκ₊ + (2MΩ₊)²</span><b>${heat.toFixed(5)} + ${spin.toFixed(5)} = ${(heat + spin).toFixed(6)}; A₋/A₊ = ${(rm / rp).toFixed(5)}</b>` +
+      `<span>distance from i r₊/a to i</span><b>${Math.log(rp / a).toFixed(5)}: cosh = ${Math.cosh(Math.log(rp / a)).toFixed(5)} = M/a, sinh = ${Math.sinh(Math.log(rp / a)).toFixed(5)} = 2πT_R</b>` +
+      `<span>the two horizons apart by</span><b>${Math.log(rp / rm).toFixed(5)} = log(A₊/A₋)</b>` +
+      `<span>the hole's time iy, λ(y) = (a/M)²</span><b>y = ${y.toFixed(6)}; λ(2y) = ${legendreLam(2 * y).toFixed(6)} against (r₋/r₊)² = ${((rm / rp) ** 2).toFixed(6)}</b>` +
+      `<span>its size: M/θ₃(iy)², and the AGM of M and D</span><b>${(M / th3(y) ** 2).toFixed(6)}, ${x.toFixed(6)}</b>`;
+  } else {
+    const c = M / a, s = Math.sqrt(Math.max(0, 1 - c * c));
+    k2 = `<span>past full spin: cosh of the distance from the point to i</span><b>${(1 + (s * s + (c - 1) ** 2) / (2 * c)).toFixed(6)} = a/M = ${(a / M).toFixed(6)}</b>`;
+  }
+  $('hz2kv').innerHTML = k2;
 }
 $('hzspin').addEventListener('input', () => { $('hzq').value = ''; drawHorizons(); });
 $('hzq').addEventListener('change', () => { const q = +$('hzq').value; if (q) $('hzspin').value = 2 * Math.sqrt(q) / (q + 1); drawHorizons(); });
 $('hzspin').value = 2 * Math.sqrt(5) / 6; drawHorizons();
 
 /* ---------- one link at weak coupling ---------- */
+function fullFloor(b) { if (b < 64) return '—'; const m = 1 - 8 / Math.sqrt(b); return (m ** 3 / (36 + 27 * m + 6 * m / b)).toFixed(5) + (b >= 256 ? ' ≥ 1/400' : ''); }
 function meanPlaq(b) {
   const N = 4000; let num = 0, den = 0;
   for (let i = 0; i <= N; i++) { const t = Math.PI * i / N, c = Math.cos(t), w = (i === 0 || i === N ? 1 : (i % 2 ? 4 : 2)) * Math.sin(t) ** 2 * Math.exp(b * (c - 1)); num += w * c; den += w; }
@@ -1244,30 +1340,30 @@ function meanPlaq(b) {
       `<br>SU(2), a link in 4D: ${(4 * m / (6 * m + 2 / cur)).toFixed(4)} ≤ drop ≤ ${(2 / 3 + 15 / cur).toFixed(4)}<br>U(1), two plaquettes: drop ≤ ${(64 / cur).toFixed(4)}`; });
   let bad = 0; bs.forEach((b, i) => { if (ms[i] < 1 - 3 / (2 * b) - 1e-9 || ms[i] > 1 + 1e-12) bad++; });
   const rows = [3, 4, 16, 64, 256, 1000].map(b => { const m = meanPlaq(b);
-    return `<tr><td class="mono">${b}</td><td class="mono">${m.toFixed(5)}</td><td class="mono">${(2 * m * m).toFixed(4)} – ${(6 * m - 4 * m * m).toFixed(4)}</td><td class="mono">${(4 * m / (6 * m + 2 / b)).toFixed(4)}</td><td class="mono">${(64 / b).toFixed(4)}</td></tr>`; });
-  $('gluetab').innerHTML = '<tr><th>β</th><th>m(β)</th><th>SU(2), two plaquettes</th><th>SU(2), 4D link, floor</th><th>U(1) ceiling</th></tr>' + rows.join('') +
-    `<tr><td colspan="5" class="note">check: 1 − 3/(2β) ≤ m(β) ≤ 1 at all ${bs.length} couplings drawn (<code>meanPlaq_ge</code>): ${bad ? '<span class="bad">' + bad + ' failures</span>' : '<span class="ok">✓</span>'}; at β = 3 the 4D floor is above ½ (<code>half_le_linkDrop4</code>)</td></tr>`;
+    return `<tr><td class="mono">${b}</td><td class="mono">${m.toFixed(5)}</td><td class="mono">${(2 * m * m).toFixed(4)} – ${(6 * m - 4 * m * m).toFixed(4)}</td><td class="mono">${(4 * m / (6 * m + 2 / b)).toFixed(4)}</td><td class="mono">${(64 / b).toFixed(4)}</td><td class="mono">${fullFloor(b)}</td></tr>`; });
+  $('gluetab').innerHTML = '<tr><th>β</th><th>m(β)</th><th>SU(2), two plaquettes</th><th>SU(2), 4D link, floor</th><th>U(1) ceiling</th><th>full 4D lattice, floor</th></tr>' + rows.join('') +
+    `<tr><td colspan="6" class="note">check: 1 − 3/(2β) ≤ m(β) ≤ 1 at all ${bs.length} couplings drawn (<code>meanPlaq_ge</code>): ${bad ? '<span class="bad">' + bad + ' failures</span>' : '<span class="ok">✓</span>'}; at β = 3 the 4D floor is above ½ (<code>half_le_linkDrop4</code>)</td></tr>`;
 })();
 
 /* ---------- the squeeze of one Gowdy wave ---------- */
 function modePump(w, T, h) {
   const f = (t, s) => { const W = w * Math.exp(-t), W2 = W * W; return [s[2], s[3], -W2 * s[0], -W2 * s[1]]; };
-  let s = [1 / Math.sqrt(2 * w), 0, 0, -w / Math.sqrt(2 * w)]; const ts = [0], ps = [1], n = Math.round(T / h);
+  let s = [1 / Math.sqrt(2 * w), 0, 0, -w / Math.sqrt(2 * w)]; const ts = [0], ps = [1], ss = [s.slice()], n = Math.round(T / h);
   for (let i = 0; i < n; i++) {
     const t = i * h, k1 = f(t, s), k2 = f(t + h / 2, s.map((x, j) => x + h / 2 * k1[j])), k3 = f(t + h / 2, s.map((x, j) => x + h / 2 * k2[j])), k4 = f(t + h, s.map((x, j) => x + h * k3[j]));
     s = s.map((x, j) => x + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
-    if ((i + 1) % 10 === 0) { const tt = (i + 1) * h, W = w * Math.exp(-tt); ts.push(tt); ps.push((s[2] ** 2 + s[3] ** 2 + W * W * (s[0] ** 2 + s[1] ** 2)) / W); }
+    if ((i + 1) % 10 === 0) { const tt = (i + 1) * h, W = w * Math.exp(-tt); ts.push(tt); ps.push((s[2] ** 2 + s[3] ** 2 + W * W * (s[0] ** 2 + s[1] ** 2)) / W); ss.push(s.slice()); }
   }
-  return [ts, ps];
+  return [ts, ps, ss];
 }
 function drawSqueeze() {
   const u = +$('sqw').value, w = 0.02 * Math.pow(150, u); $('sqout').textContent = w.toFixed(3);
-  const T = 5, [ts, ps] = modePump(w, T, 0.001), sv = $('sqsvg'); sv.innerHTML = '';
+  const T = 5, [ts, ps, ss] = modePump(w, T, 0.001), sv = $('sqsvg'); sv.innerHTML = '';
   const X0 = 56, X1 = 600, Y0 = 290, Y1 = 30, VM = Math.cosh(T) * 1.1, X = t => X0 + (X1 - X0) * t / T, Y = v => Y0 - (Y0 - Y1) * Math.log(Math.max(v, 1)) / Math.log(VM);
   const ax = el('g', {class: 'ax'}, sv);
   [1, 2, 5, 10, 20, 50].forEach(v => { el('line', {x1: X0, x2: X1, y1: Y(v), y2: Y(v)}, ax); txt(ax, X0 - 8, Y(v) + 4, v, 'tk', 'end'); });
   [0, 1, 2, 3, 4, 5].forEach(t => { el('line', {x1: X(t), x2: X(t), y1: Y0, y2: Y0 + 5}, ax); txt(ax, X(t), Y0 + 18, t, 'tk', 'middle'); });
-  [2, 5, 10, 20, 50, 100].forEach(Q => { const t = Math.log(Q); el('line', {x1: X(t), x2: X(t), y1: Y1 - 5, y2: Y1}, ax); txt(ax, X(t), Y1 - 9, Q, 'tk', 'middle'); });
+  [2, 3, 5, 7, 11, 23, 47, 97].forEach(Q => { const t = Math.log(Q); el('line', {x1: X(t), x2: X(t), y1: Y1 - 5, y2: Y1}, ax); txt(ax, X(t), Y1 - 9, Q, 'tk', 'middle'); });
   txt(sv, X1, Y0 + 34, 'time t →', 'lab2', 'end'); txt(sv, X1 + 4, Y1 - 9, 'Q = eᵗ', 'lab2'); txt(sv, X0 - 40, 14, '1 + 2·occ (log scale)', 'lab2');
   const grid = Array.from({length: 201}, (_, i) => T * i / 200);
   el('polyline', {points: grid.map(t => `${X(t)},${Y(Math.cosh(t))}`).join(' '), class: 'ref'}, sv);
@@ -1276,14 +1372,39 @@ function drawSqueeze() {
   txt(sv, X(T) - 4, Y(Math.cosh(T)) - 8, 'cosh t', 'lab2', 'end');
   let worst = 0, low = Infinity; ts.forEach((t, i) => { worst = Math.max(worst, ps[i] / Math.cosh(t)); if (w < 1) low = Math.min(low, ps[i] / ((1 - w * w) * Math.cosh(t))); });
   const P = ps[ps.length - 1], occ = (P - 1) / 2, Q = Math.exp(T), W = w * Math.exp(-T);
+  const trace = (t, st) => { const Wt = w * Math.exp(-t); return Math.SQRT2 * (Math.sqrt(Wt) * st[0] - st[3] / Math.sqrt(Wt)); };
+  let chain = 0; ts.forEach((t, i) => { const b = (trace(t, ss[i]) / 2) ** 2 - 1, o = (ps[i] - 1) / 2; if (b > o + 1e-6 || o > Math.sinh(t / 2) ** 2 + 1e-6) chain++; });
+  const touches = [2, 3, 5, 7, 11, 13, 47, 97].map(p => { const x = Math.log(p) / 0.01, i = Math.floor(x), f = x - i, o = ((ps[i] - 1) / 2) * (1 - f) + ((ps[i + 1] - 1) / 2) * f; return `${p}: ${o.toFixed(4)} ≤ ${((p - 1) ** 2 / (4 * p)).toFixed(4)}`; }).join(', ');
+  const trT = trace(T, ss[ss.length - 1]);
   $('sqkv').innerHTML = `<span>at t = 5 (Q = e⁵): occ</span><b>${occ.toFixed(4)} ≤ sinh²(t/2) = (Q − 1)²/(4Q) = ${(Math.sinh(T / 2) ** 2).toFixed(4)}</b>` +
     `<span>survival 1/‖α‖ = 1/√(1 + occ)</span><b>${(1 / Math.sqrt(1 + occ)).toFixed(4)} ≥ 2√Q/(Q + 1) = ${(2 * Math.sqrt(Q) / (Q + 1)).toFixed(4)}</b>` +
     `<span>flip ratio occ/(1 + occ)</span><b>${(occ / (1 + occ)).toFixed(4)} ≤ tanh²(t/2) = ${(Math.tanh(T / 2) ** 2).toFixed(4)}</b>` +
     `<span>heat W·occ</span><b>${(W * occ).toFixed(5)} ≤ (ω/4)(1 − e^{−t})² = ${(w / 4 * (1 - Math.exp(-T)) ** 2).toFixed(5)}</b>` +
+    `<span>flips over one touch at p (t = log p)</span><b>${touches}</b>` +
+    `<span>the bench at t = 5: (tr/2)² − 1, the boost of its trace</span><b>${((trT / 2) ** 2 - 1).toFixed(4)} ≤ occ ≤ sinh²(t/2); chain ${chain ? '<span class="bad">failed ' + chain + '</span>' : '<span class="ok">held at every step</span>'}</b>` +
     `<span>check over the run</span><b>${worst <= 1 + 1e-6 ? '<span class="ok">max (1 + 2occ)/cosh t = ' + worst.toFixed(6) + ' ≤ 1</span>' : '<span class="bad">' + worst + '</span>'}` +
     (w < 1 ? `; ${low >= 1 - 1e-6 ? '<span class="ok">floor (1 − ω²) cosh t held</span>' : '<span class="bad">floor failed</span>'}` : '') + ` (RK4, step 0.001)</b>`;
 }
 $('sqw').addEventListener('input', drawSqueeze); drawSqueeze();
+
+/* ---------- Frobenius on the lenses ---------- */
+function drawLens() {
+  const p = +$('lp').value, md = x => ((x % p) + p) % p, pw = (b, e) => { let r = 1; b = md(b); while (e > 0) { if (e & 1) r = r * b % p; b = b * b % p; e >>= 1; } return r; };
+  const mul = (A, B) => [md(A[0] * B[0] + A[1] * B[2]), md(A[0] * B[1] + A[1] * B[3]), md(A[2] * B[0] + A[3] * B[2]), md(A[2] * B[1] + A[3] * B[3])];
+  const rows = [];
+  for (let t = 0; t <= 6; t++) {
+    const D = md(t * t - 4), C = [md(t - 1), 1, md(t - 2), 1];
+    let X = C.slice(), k = 1; while (!(X[0] === 1 && X[1] === 0 && X[2] === 0 && X[3] === 1) && k <= 2 * p + 2) { X = mul(X, C); k++; }
+    if (D === 0) { rows.push(`<tr><td class="mono">${t}</td><td class="mono">${t * t - 4}</td><td colspan="4" class="note">p ∣ t² − 4: the corner is parabolic mod p, left out</td></tr>`); continue; }
+    const leg = pw(D, (p - 1) / 2) === 1 ? 1 : -1, N = leg === 1 ? p - 1 : p + 1, ok = N % k === 0;
+    rows.push(`<tr><td class="mono">${t}</td><td class="mono">${t * t - 4}</td><td class="mono">${leg > 0 ? '+1' : '−1'}</td><td class="mono">${k}</td>` +
+      `<td class="mono">${k} ∣ ${N} ${ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}</td><td>${leg > 0 ? 'scales' : 'turns'}</td></tr>`);
+  }
+  let f0 = 0, f1 = 1; const e = p === 5 ? 0 : (pw(5, (p - 1) / 2) === 1 ? p - 1 : p + 1); for (let i = 0; i < e; i++) { const f2 = (f0 + f1) % p; f0 = f1; f1 = f2; }
+  $('lenstab').innerHTML = '<tr><th>t, triangles</th><th>t² − 4</th><th>Legendre symbol</th><th>order mod p</th><th>divides</th><th>the corner</th></tr>' + rows.join('') +
+    (p === 5 ? '' : `<tr><td colspan="6" class="note">Lucas: F(${e}) ≡ ${f0} mod ${p}, so p ∣ F(p ${e === p - 1 ? '− 1' : '+ 1'}) (<code>fib_frob</code>)</td></tr>`);
+}
+$('lp').addEventListener('change', drawLens); drawLens();
 
 /* ---------- statements ---------- */
 function drawStatements() {

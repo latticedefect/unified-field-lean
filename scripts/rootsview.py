@@ -35,14 +35,14 @@ FILES = [G + f + '.lean' for f in ['Root/Path', 'Root/OpenInputs', 'BianchiNine'
                                     'Root/Lattice', 'Root/LatticeFlow', 'Gowdy/WaveMap', 'Gowdy', 'Gowdy/Ricci', 'HoleLimit']] + \
     ['Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean'] + \
     ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat', 'Moves', 'FlipLaw', 'SplitTied', 'SplitFloor', 'ThermalCollapse',
-                                                    'SpeedExact', 'KickSign', 'DirQuiet', 'HeatShort', 'HeatDrop']]
+                                                    'SpeedExact', 'KickSign', 'DirQuiet', 'HeatShort', 'HeatDrop', 'KickMoves']]
 CITED = ['RootI', 'rootI_conditional', 'table_of_bianchiNine', 'exists_hecke_wave', 'exists_waveBasis', 'evolution_complete',
          'many_points', 'gowdy_eps', 'gowdy_decouples', 'flow_decouples', 'isWaveMap_halfPlane_iff', 'points_decouple',
          'gowdy_isVacuum_iff', 'tilt_isVacuum', 'exists_isLimit_gowdy', 'not_adm_constTest', 'renSplit_zLog', 'split_Z_zero',
          'split_root_gap_bound', 'split_no_small_heat', 'static_no_classical', 'lowest_not_followed', 'gowdy_first_law',
          'gRen_rate', 'gRen_eps', 'many_points_vacuum', 'not_rootIISplitTied', 'split_heat_floor', 'split_heat_square',
          'thermal_collapse', 'thermal_weight_tendsto_one', 'zLog_heat_linear', 'log_point', 'heat_short', 'smeared_dead', 'long_dead',
-         'comm_exact', 'still_of_dirQuiet', 'split_dir_moves', 'split_insertion_free', 'heat_ceiling']
+         'comm_exact', 'still_of_dirQuiet', 'split_dir_moves', 'split_insertion_free', 'heat_ceiling', 'kick_moves']
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 
 WAVES = r'''
@@ -356,7 +356,8 @@ the dot at the current <span class="mono">n</span>. Whether the heat on the latt
 and a field smeared with bounded weights neither moves nor fluctuates (<code>heat_short</code>, <code>smeared_dead</code>, <code>long_dead</code>). On the
 interacting lattice the commutator with an insertion is exact (<code>comm_exact</code>), an insertion stands still when the gradient of the made states along it
 vanishes, so a moving field needs that gradient (<code>still_of_dirQuiet</code>, <code>split_dir_moves</code>), an insertion adds no classical energy to states whose
-classical energy is bounded (<code>split_insertion_free</code>), and the evolution alone adds at most the drop of the lowest energy (<code>heat_ceiling</code>). A reading,
+classical energy is bounded (<code>split_insertion_free</code>), the evolution alone adds at most the drop of the lowest energy (<code>heat_ceiling</code>), and a kicked insertion moves at every number of points, with
+nothing uniform in <span class="mono">n</span> (<code>kick_moves</code>). A reading,
 not a theorem: what a smeared field needs is <span class="mono">ħZ</span> times the heat of the long waves, and that energy would have to come from the evolution
 between the insertions.</p></div>
 </div></section>

@@ -1137,8 +1137,11 @@ Tom: "keep going on the heat of the made states". Six read-only finders first, e
 checked. While the first builders ran: "isn't it heat heck wave?", "isn't time complex", "stop you should look at it",
 "before delegating", "isn't this RH the 3 waves". None of my finders had been pointed at `HeatStep`, `BoundGivesHeat`,
 `WickAngle`, `ModeClock` or `HoleLattice`; I read those files myself and wrote the tables for `HeatHecke` and `TouchHeat`
-from them. Eight modules in `RootIILimit/`, each built by one agent and checked by another (one confirmed, seven confirmed
-with caveats on wording, all applied and rebuilt), all on the standard axioms, no `sorry`, in `Vendor.lean`.
+from them. Nine modules in `RootIILimit/`, each built by one agent and checked by another (one confirmed, eight confirmed
+with caveats on wording, all applied and rebuilt), and one written by hand with no second reader
+(`PictureJoins/LehmerTurn.lean`), all on the standard axioms, no `sorry`, in `Vendor.lean`. Tom, later the same night:
+"sure you're not stuck in your own thinking", "why don't we look at penrose and amplitude work into the work", "lets chill
+with the ultracode", "what about the lehmer work", "yes write the lehmer module by hand".
 
 **What it comes to.**
 - *The floor is about a classical energy, and the statement's own insertions cannot pay it.* For the Gowdy couplings the
@@ -1220,6 +1223,28 @@ with caveats on wording, all applied and rebuilt), all on the standard axioms, n
   `−2∫(∇s₁·∇s₂)e^{is₂}|u|²` to the commutator form), `kick_comm`, `hasDerivAt_kick`, `kick_speed_heat`, `kick_moves`,
   `made_moves`, `exists_moves`. Checker: the motion proved with no hypothesis is that of the equally weighted sum over the
   points; the remark that the permitted kick `t = 1` moves the field at a speed tending to `0` covers the even fields only.
+- `HeatBench` (confirmed with caveats; table by the main session after reading `PenroseFocusing/`, `PositiveGeometry/`).
+  The mode of the linear lattice over the time `t`, in the frame of its own frequency, is an element of `SL(2, ℝ)`
+  (`modeBench`, `benchSL`, `bench_evolves`: it carries every real solution from the time `0` to `t`). `trace_modeBench`:
+  its trace is `2 Re α`; `defect_modeBench`: its two defects from a rotation, squared, add up to `4·occ`;
+  `boost_eq_occ_sub`: the boost of its trace is `occ − (Im α)²`, flips less a turn, the shape of `boost_heckePair`;
+  **`bench_chain`**: `boost (√Q · tr) Q ≤ occ ≤ boost (Q + 1) Q` at `Q = e^t`; `flips_of_scale`: a bench that scales has
+  flipped at least by its boost; `boost_trace_isLUB`, `exists_scale`: at every `t > 0` some mode is outside the band;
+  `mode_focuses`: Penrose's focusing by name, a real solution that starts converging vanishes within `|x/x'|`;
+  `mode_step`: a short step is a flight and a lens of power `W²`. Checker: `occ = 0` seems to happen only at `t = 0`, so
+  `band_of_no_flips` is a statement about the start; all but the `sinh²` bound holds for any positive frequency; no
+  amplitude is derived from a mode (`rotEnergy`, `faces_weight_eq_moment`, the wavefunction's residue are cited only).
+- `PictureJoins/LehmerTurn` (by hand, not checked by a second reader). The third marked value of a step's trace is `0`.
+  `boost_eq_neg_one_iff`: the boost is `−1`, its least value, exactly at the value `0`; `sq_eq_neg_one_iff_trace`: a real
+  step of determinant `1` squares to `−1` exactly when its trace is `0`; `lehmerTau_iff_boost`,
+  `lehmerTau_iff_no_quarter_turn` (with `deltaStep p`, the companion matrix of trace `τ(p)/√q`: Lehmer's statement in
+  other words), `no_quarter_turn_lt` (below `396156469247999`, from `lehmer_lt_396156469247999`);
+  `band_ne_zero_iff_rapidity`, **`deligne_lehmer_iff_rapidity`**: Deligne's bound and Lehmer's statement together are
+  `|τ(p)| = 2p^{11/2}/cosh u` for a real `u` at every prime; `dvd_step_energy` (`hram`): `691` divides the vacuum's value
+  less `τ(p)`; `boost_line_eq_neg_one_iff`: on the line the pair `q^ρ + q^{1−ρ}` is at the centre exactly when
+  `cos (t log q) = 0`; `bench_quarter_turn_iff`. The tree already had Deligne as the window of the rank-16 gap and Lehmer
+  as its centre (`deligne_at_iff_window`, `lehmer_at_iff_centre`); this puts the same on the function `boost`. Thin:
+  `deltaStep` is written down so that its trace is `τ(p)/√q`.
 
 **What I had wrong, and it is corrected in the files and here.**
 - The rate has no time factor.

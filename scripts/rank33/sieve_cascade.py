@@ -14,7 +14,7 @@ Flags (for job C): "z>r32,w=-1": z at 10^6 above both rank-32 fibers' and root n
 10 best by S1 at 10^6 with root number -1.
 Work files go to the scratchpad WORK; the record folder gets only the files above.
 """
-import math, os, random, subprocess, sys, time
+import heapq, math, os, random, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REC = os.environ.get("RANK33_REC", os.path.join(ROOT, "intake/raw/plans_2026-12-25/rank33_search"))
@@ -116,38 +116,40 @@ def load_background():
 def box(name, desc, raws):
     stats, known = load_background()
     zr32 = max(known["#4239"][10**6][0], known["#6534"][10**6][0])
-    # raw survivors
-    raw = []
-    for fn in raws:
-        for l in open(fn):
-            if l.startswith("#") or not l.strip():
-                continue
-            v = l.split("\t")
-            raw.append((int(v[0]), int(v[1]), float(v[2]), float(v[3])))
-    log(f"box {name}: {len(raw)} sieve survivors (S1 over 211 < p <= 10^4 at z >= 4.5)")
-    # C at 3e4
-    t0 = time.time()
+    # raw survivors, streamed to the pairs file (the C boxes give millions: nothing is held in memory but the top lists)
     inp = os.path.join(WORK, f"{name}_pairs.txt")
+    nraw = 0
     with open(inp, "w") as f:
-        for a, b, _, _ in raw:
-            f.write(f"{a} {b}\n")
+        for fn in raws:
+            for l in open(fn):
+                if l.startswith("#") or not l.strip():
+                    continue
+                v = l.split("\t", 2)
+                f.write(f"{v[0]} {v[1]}\n")
+                nraw += 1
+    log(f"box {name}: {nraw} sieve survivors (S1 over 211 < p <= 10^4 at z >= 4.5)")
+    # C at 3e4 (PV = 10^4, so the C output also carries S1 over 211 < p <= 10^4)
+    t0 = time.time()
     outp = os.path.join(WORK, f"{name}_c30k.tsv")
     with open(inp) as fi, open(outp, "w") as fo:
-        subprocess.run([SIEVE, "mode=pairs", "P=30000", f"cut={CUT}", "PV=3000", "PG=30000", "threads=8"], stdin=fi, stdout=fo,
+        subprocess.run([SIEVE, "mode=pairs", "P=30000", f"cut={CUT}", "PV=10000", "PG=30000", "threads=8"], stdin=fi, stdout=fo,
                        check=True)
-    c30 = {}
-    for l in open(outp):
-        v = l.split("\t")
-        c30[(int(v[0]), int(v[1]))] = (float(v[2]), float(v[3]))
     log(f"box {name}: C rescore at 3e4 in {time.time() - t0:.0f}s")
-    s10 = {(a, b): (s1, s2) for a, b, s1, s2 in raw}
-    order = sorted(c30, key=lambda k: -c30[k][0])
+
+    def c30rows():
+        for l in open(outp):
+            v = l.split("\t")
+            yield (float(v[2]), int(v[0]), int(v[1]), float(v[3]), float(v[5]))  # S1_3e4, a, b, S2_3e4, S1_1e4
+
+    best = heapq.nlargest(max(N5, 10000), c30rows())
+    order = [(a, b) for _, a, b, _, _ in best]
     # record the C stages' top 10000
     with open(os.path.join(REC, "candidates_sieve.tsv"), "a") as f:
         if f.tell() == 0:
-            f.write("# box\ta\tb\tS1_1e4\tS2_1e4\tS1_3e4\tS2_3e4\t(S1, S2 over 211 < p <= X from the C tables)\n")
-        for k in order[:10000]:
-            f.write(f"{name}\t{k[0]}\t{k[1]}\t{s10[k][0]:.5f}\t{s10[k][1]:.5f}\t{c30[k][0]:.5f}\t{c30[k][1]:.5f}\n")
+            f.write("# box\ta\tb\tS1_1e4\tS1_3e4\tS2_3e4\t(S1, S2 over 211 < p <= X from the C tables)\n")
+        for s1, a, b, s2, s1k in best[:10000]:
+            f.write(f"{name}\t{a}\t{b}\t{s1k:.5f}\t{s1:.5f}\t{s2:.5f}\n")
+    del best
     # PARI at 1e5 for the top 100000
     t0 = time.time()
     top = order[:N5]
@@ -224,7 +226,7 @@ def box(name, desc, raws):
     sl = open(os.path.join(WORK, f"{name}_sieve_wall.txt")).read().strip() if os.path.exists(
         os.path.join(WORK, f"{name}_sieve_wall.txt")) else "?"
     nflag = sum(1 for _, fl in flagged if "z>r32" in fl)
-    note = (f"- Box {name} ({desc}): {sl}; {len(raw)} survivors at z ≥ 4.5 (10⁴), cascade 3·10⁴ → 10⁵ (top 10⁵) → 10⁶ "
+    note = (f"- Box {name} ({desc}): {sl}; {nraw} survivors at z ≥ 4.5 (10⁴), cascade 3·10⁴ → 10⁵ (top 10⁵) → 10⁶ "
             f"(top 5000); best z at 10⁶ = {z(best, 10**6):.2f} at T = {best[0]}/{best[1]} (w = {bw}); the rank-32 fibers "
             f"are at z = {known['#4239'][10**6][0]:.2f} (#4239), {known['#6534'][10**6][0]:.2f} (#6534); "
             f"{nflag} with z above both and w = −1; top 10 with w = −1 flagged in candidates.tsv.\n")

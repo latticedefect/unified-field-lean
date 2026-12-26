@@ -23,6 +23,11 @@ light, the part every step leaves alone, has its Galois representation at every 
   Past full spin the two points leave the axis for the circle `|z| = 1`, the other wall of the billiard, and
   Ramanujan's bound is that every wave's points are on that circle (`horizon_wall`, `rp_iff_circle`; an equivalent form
   of the bound, not a proof);
+- its heat and its spin add to one, `4Mκ₊ + (2MΩ₊)² = 1`, the two parts read on the areas of its horizons; read at the
+  ratio `pˢ`, the heat of a prime's hole is Euler's factor `1 − p^{−s}`, so `ζ(s)` is the product of the inverse heats
+  of the prime holes for `Re s > 1`, and at a ratio `e^{2iθ}` the squared heat is the Sato–Tate weight `4 sin²θ`
+  (`RH.HoleComplexTime.heat_add_spin`, `zeta_is_heat`, `wave_heat`; Euler's product read as a surface gravity, nothing
+  about `ζ` follows from it);
 - its entropy is its horizon area, and the product of the two horizons' entropies is the Frobenius product `αβ = q`
   (`RH.FabricEntropy.cardy_eq_area`, `entropy_product`);
 - the first law of black-hole mechanics holds along it, with the area, the temperature and the angular velocity taken from
@@ -643,8 +648,11 @@ same object:
   `β = 3`, against `0` for U(1) in every dimension (`tendsto_starDrop_dim`, `tendsto_linkDrop4`, `half_le_linkDrop4`).
   Integrating the shared link conjugates one plaquette by the other, so the trial function vanishes when the plaquettes
   commute: the drop is what a non-abelian group keeps at weak coupling, and U(1), whose four-dimensional theory has
-  massless photons, cannot. The outer links are free here; the open input is the same drop with every plaquette of the
-  lattice in the weight, at every scale (ym_gap's `ShellDropAt`).
+  massless photons, cannot. With every plaquette of the four-dimensional lattice in the weight the drop at one link is
+  still at least `m³/(36 + 27m + 6m/β)`, where now `m ≥ 1 − 8/√β` on every lattice, so it is at least `1/400` for
+  `β ≥ 256` on every side `L ≥ 2`: a floor that depends neither on the size of the lattice nor on how weak the coupling
+  is (`linkDrop_ge`, `meanPlaquette_ge`, `linkDrop_pos_uniform`). The open input is the same with a block of links in
+  place of one, at every scale (ym_gap's `ShellDropAt`).
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
@@ -695,7 +703,15 @@ same object:
   the lowest energy (`heat_ceiling`), and an insertion stands still when the gradient of the made states along it
   vanishes, with no energy in the hypothesis (`comm_exact`, `still_of_dirQuiet`, `core_dir_moves`). Together they leave
   the evolution between the insertions as the place a moving field's energy would have to come from: a reading, not a
-  theorem, and no input of Root II is discharged.
+  theorem, and no input of Root II is discharged. At a prime `p` one touch, the time `log p`, flips no wave more than
+  `(p − 1)²/(4p)`, the boost of the vacuum's Hecke value `p + 1`, which bounds the boost of every wave; Ramanujan's
+  bound is that every wave's boost is at most zero (`touch_heat`; that clause is the definition rewritten). The mode
+  over the time `t` is one of Penrose's benches in `SL(2, ℝ)`: its flips are its distance from a rotation and lie
+  between the boost of its trace and the vacuum's boost (`occ_eq_zero_iff_rotation`, `bench_chain`). On the lowest
+  state the energy of a kick and the speed it gives an insertion are exact, and an insertion on the table moves at
+  every number of points (`enN_kick_eq`, `kick_speed_heat`, `kick_moves`); nothing there is uniform in `n`, and the
+  open input it exposes is a lower bound, uniform in `n` and as `Z → 0`, of the mean square gradient of an observable
+  in the lowest state.
 - **The flip is the energy.** On the lattice of the quantised metric the energy above the lowest state, the heat, is
   the sum over the levels of their height times the probability of having flipped into them, and it changes at the
   rate `−2(⟨V⟩ − ⟨V⟩_lowest)` times the coupling: a first law, with the lowest state's share as work
@@ -972,8 +988,14 @@ same object:
   `Ω/κ = 1/sinh(½ log q)` (`kerr_complex_period`, `spin_heat_dual`, `prime_ratio`). A closed universe that comes low
   enough passes a hole's outer horizon, the corner `i` and its inner horizon, in this order, its shape at the inner one
   the outer one mirrored (`universe_meets_hole`); every point of the axis is some hole's `τ` (`every_point`), and the
-  file calls the match an analogy until a map that respects the dynamics exists. Halphen's system and its theta
-  solution are in the literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
+  file calls the match an analogy until a map that respects the dynamics exists. A second match keeps the motion:
+  Jacobi's `θ₂⁴ + θ₄⁴ = θ₃⁴` has the form `a² + D² = M²`, so every hole has one complex time `iy` with `M = θ₃²`,
+  `a = θ₂²`, `D = θ₄²`; doubling the time turns mass and spin into the two horizons, the flip turns the spin into `D`,
+  and the step repeated takes the mass to the arithmetic–geometric mean, the hole's size (`hole_time`, `doubling`,
+  `time_doubles`, `time_flip`, `steps_end`, `gauss_agm`; Jacobi, Landen and Gauss are classical). The faces of a closed
+  universe make a hole whose `a/M` rises along the Ricci flow, and for the modular universes its time is the universe's
+  height (`universe_hole_flow`, `universe_hole_time`). Halphen's system and its theta solution are in the literature;
+  the joins to the tree's metric, its Frey curve and its `Δ` are new.
 - **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
   two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
   crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's
@@ -1312,13 +1334,18 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   (`bracket_eq_zero_iff`). The propagator left by the wavefunction of the universe is one over twice the same interval
   (`amp_eq_interval`). For positive real data, signature `(2, 2)`, the interval is never zero (`positive_never_light`).
 - **Every tree diagram is a bench of Penrose's lenses.** Take a triangulation of a polygon, that is a tree diagram of
-  `Tr φ³`, and put at each vertex a thin lens of power 2 less the number of triangles there, at unit distances. Every ray
-  comes back upside down (`tri_bench`), and a ray that leaves the axis meets it again only after the whole turn
-  (`tri_focus`). These diagrams are exactly the whole-number points of the positive Grassmannian `Gr(2, n)` with boundary minors 1
-  (`exists_unique_tri`; Conway and Coxeter's friezes of 1973, read as optics). The powers add up to `6 − n`, the sign of
-  the angle excess of the triangle `(2, 3, n)` (`total_power_eq_excess`). With `n` equal lenses the power is
-  `2 − 2cos(π/n)` (`regular_bench`); at `n = 5` it is `1/φ²`, and Penrose's tiles inflate by that focal length
-  (`inflate_focal`).
+  `Tr φ³`, and put at each vertex a thin lens of power 2 less the number of triangles there, at unit distances. Every
+  ray comes back upside down (`tri_bench`), and a ray that leaves the axis meets it again only after the whole turn
+  (`tri_focus`). These diagrams are exactly the whole-number points of the positive Grassmannian `Gr(2, n)` with
+  boundary minors 1 (`exists_unique_tri`; Conway and Coxeter's friezes of 1973, read as optics). The powers add up to
+  `6 − n`, the sign of the angle excess of the triangle `(2, 3, n)` (`total_power_eq_excess`). With `n` equal lenses
+  the power is `2 − 2cos(π/n)` (`regular_bench`); at `n = 5` it is `1/φ²`, and Penrose's tiles inflate by that focal
+  length (`inflate_focal`). Frobenius turns or scales every lens of these benches: the corner with `t` triangles, the
+  matrix `[[t − 1, 1], [t − 2, 1]]`, has order dividing `p + 1` or `p − 1` mod `p` by the Legendre symbol of `t² − 4`,
+  as over the reals it turns or scales by the sign of `t² − 4`, and the trace of a partial bench is a difference of two
+  Plücker coordinates of the amplituhedron point (`frob_root`, `corner_frob`, `tri_bench_trace`, `amplituhedron_frob`).
+  Through the companion matrix it is Lucas's congruences of 1878, `p ∣ F(p ∓ 1)` (`lucas_frob`, `fib_frob`); at 167 the
+  corners with 0, 1 and 3 triangles turn and those with 4, 5 and 6 scale (`corners_turn_167`, `corners_scale_167`).
 - **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
   (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
   Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`
@@ -1608,8 +1635,10 @@ large `η`.
   finite count.
 - A curve over ℚ of rank 33. A computation, not Lean (`scripts/rank33/`): the family behind the rank-32 record has a
   generic Mordell–Weil lattice of rank 17 and determinant 1152, recovered with 17 integral sections, and the record's
-  32 points are those 17 and 15 more of its own fibre. Elkies' sieve over the fibres, which puts the two known rank-32
-  fibres at z = 5.2 and 6.8 among 20000 random ones, is in the same folder (`sieve_box.c`).
+  32 points are those 17 and 15 more of its own fibre. Elkies' sieve over the fibres (`sieve_box.c`), with the primes
+  below 211 left out because every fibre already has rank 17 there, puts the two known rank-32 fibres at z = 8.2 and
+  9.1 over the primes to 10⁶, against at most 3.8 for 2000 random fibres; it is running overnight, and a candidate for
+  rank 33 needs a score above both and root number −1.
 - Mazur and Ribet's statement (`MazurRibet`); the end of the Fermat route does not need it, since OpenAI's Beal proof
   gives it in the tree.
 - The zeta function of a curve beyond `H¹`. At the bad primes the factor is still the motive's, not the point counts

@@ -13506,8 +13506,10 @@ import Vendor.Whole.Dec25.RootIILimit.HeatHecke
 import Vendor.Whole.Dec25.RootIILimit.HeatDrop
 import Vendor.Whole.Dec25.RootIILimit.TouchHeat
 import Vendor.Whole.Dec25.RootIILimit.KickMoves
+import Vendor.Whole.Dec25.RootIILimit.HeatBench
 import Vendor.Whole.Dec25.PictureJoins.PricePerTransfer
 import Vendor.Whole.Dec25.PictureJoins.Arrhenius
+import Vendor.Whole.Dec25.PictureJoins.LehmerTurn
 import Vendor.Whole.Dec25.RungPrice.RungPrice
 import Vendor.Whole.Dec25.ThresholdJoins.IntegralityAcross
 import Vendor.Whole.Dec25.ThresholdJoins.AreaGap
@@ -13849,6 +13851,7 @@ import Vendor.Whole.Dec25.WaveEdge.RealPoint
 import Vendor.Whole.Dec25.WeakCoupling.BlockCheck
 import Vendor.Whole.Dec25.WeakCoupling.BlockFlow
 import Vendor.Whole.Dec25.WeakCoupling.BlockGap
+import Vendor.Whole.Dec25.WeakCoupling.BlockTwist
 import Vendor.Whole.Dec25.WeakCoupling.BlockedArea
 import Vendor.Whole.Dec25.WeakCoupling.BlockedCharges
 import Vendor.Whole.Dec25.WeakCoupling.BondMove
