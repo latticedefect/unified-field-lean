@@ -186,3 +186,20 @@ lattice, so it is the one block that can carry the Mordell–Weil part.
   count is against it: elliptic surfaces with χ form a (10χ − 2)-dimensional family and each extra Néron–Severi class costs
   up to p_g = χ − 1 conditions (χ = 6: 33 classes, up to 165 conditions on 58 parameters; χ = 5: 132 on 48). A surface over
   ℚ with this NS would have to be special (Delsarte/Fermat type, many classes from symmetry) with all 33 sections over ℚ.
+
+**Job F (2026-12-25 night): do active holes predict high rank?** (Tom: "see if you can use th emath to predict high rank
+curves", "chase this".) Criterion: a hole h is active at a fiber T = t when δ_h(t) = s1(t)² − 4s2(t) is a nonzero rational
+square; then its bisection splits into rational R, R' and W_h(t) = R − R' ∈ E_t(ℚ), so rank E_t ≥ 17 + rank⟨W_h(t)⟩ modulo
+the generic sections. Tools `scripts/rank33/active_holes.sage` (Legendre filter mod 14 primes, 41,583 holes, several fibers
+at once, about 11 min) and `active_exact.sage` (exact δ_h(t), W_h(t), the height spectrum, the exact F₂-rank certificate in
+E(𝔽_p)/2E(𝔽_p), Bober's GRH zero-sum upper bound).
+- The record fibers are not hole-driven: survivors after 14 primes at #4239 (r32) 15 → 8 → 4 and at #6534 (r32) 7 → 4 → 2,
+  halving each prime, i.e. no active hole. Their extra 15 points come from elsewhere.
+- Small fibers have many active holes: t = 3/7: 64 survivors, 61 confirmed exactly over ℚ; t = −17/6 (r21 on the board):
+  about 55; −5/13: 16; 870/737 (r24): about 17; 125/11 (r25): 10.
+- t = 3/7 exactly: minimal model y² + xy = x³ − 428632833857535267759568195x + 3393762958895996008246560036789875929025
+  (discriminant of 80 digits). The 17 sections and the 61 W_h(3/7) have F₂-rank exactly 17 over 400 primes (no rational
+  2-torsion): rank ≥ 17, and the active holes add no rank (half-points: index, not rank). GRH zero-sum bound 19 (Δ = 1),
+  17 (Δ = 1.5); the Δ = 2 value 15 contradicts the certificate and is not used. So rank E_{3/7} = 17 or 19. A first run
+  read numerical rank 48 from a 60-bit height matrix: noise, caught by the spectrum and the certificate.
+- So holes do not predict rank here: at small t they are active but dependent, at the record fibers they are inactive.

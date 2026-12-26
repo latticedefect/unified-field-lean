@@ -86,16 +86,54 @@ print("active at t =", tv, ":", len(active), "of", len(cosets), active, flush=Tr
 prec = 200
 allp = gen + W
 H = Et.height_pairing_matrix(allp, precision=prec)
-ev = sorted(H.change_ring(RealField(60)).eigenvalues())
-scale = max(abs(e) for e in ev)
-rk = sum(1 for e in ev if e > 1e-25*scale)
-print("rank of <17 generic sections, W_h(t)>:", rk, flush=True)
+Hs = (H + H.transpose())/2
+ev = sorted(abs(e) for e in Hs.change_ring(RDF).eigenvalues())
+scale = max(ev)
+rel = [e/scale for e in ev]
+print("height spectrum, eigenvalues relative to the largest (smallest first):", ["%.1e" % r for r in rel], flush=True)
+gaps = [(rel[i+1]/max(rel[i], 1e-300), i + 1) for i in range(len(rel) - 1)]
+g, i = max(gaps)
+print("largest gap: factor %.1e after %d small eigenvalues -> numerical rank %d" % (g, i, len(rel) - i), flush=True)
+
+# exact lower bound: the F_2-rank of the images in E(F_p)/2E(F_p) over good primes (as ICARM's submission check);
+# with no rational 2-torsion it bounds rank E_t(Q) from below.
+print("rational 2-torsion points:", len(Et.two_division_polynomial().roots()), flush=True)
+rows = [[] for _ in allp]; nps = 0; p = 1000
+dens = prod(ZZ(P[0].denominator())*ZZ(P[1].denominator()) for P in allp if P[2] != 0)
+while nps < 400:
+    p = next_prime(p)
+    if Et.discriminant() % p == 0 or any(ZZ(a.denominator()) % p == 0 for a in Et.a_invariants()) or dens % p == 0:
+        continue
+    Ep = Et.change_ring(GF(p))
+    G = Ep.abelian_group()
+    inv = G.invariants()
+    evn = [i for i, n in enumerate(inv) if n % 2 == 0]
+    if not evn:
+        continue
+    imgs = []
+    for P in allp:
+        c = G.discrete_log(Ep(P[0], P[1])) if P[2] != 0 else [0]*len(inv)
+        imgs.append([int(c[i]) % 2 for i in evn])
+    for r, im in zip(rows, imgs):
+        r.extend(im)
+    nps += 1
+    if nps % 100 == 0:
+        print("primes", nps, "F_2-rank of the images:", matrix(GF(2), rows).rank(), flush=True)
+print("certified: rank E_t(Q) >=", matrix(GF(2), rows).rank(), "(F_2-rank over", nps, "primes, ", len(allp), "points)",
+      flush=True)
 if icarm:
     d = json.load(urllib.request.urlopen("https://elliptic-rank.icarm.cloud/curve/%s.json" % icarm))
     E0 = EllipticCurve(QQ, [ZZ(a) for a in d["ainvs"]])
     iso = E0.isomorphism_to(Et)
     lb = [iso(E0(QQ(x), QQ(y))) for x, y in d["points"]]
     H2 = Et.height_pairing_matrix(lb + allp, precision=prec)
-    ev2 = sorted(H2.change_ring(RealField(60)).eigenvalues()); sc2 = max(abs(e) for e in ev2)
-    rk2 = sum(1 for e in ev2 if e > 1e-25*sc2)
-    print("leaderboard points:", len(lb), "; rank of leaderboard points + ours:", rk2, flush=True)
+    H2s = (H2 + H2.transpose())/2
+    ev2 = sorted(abs(e) for e in H2s.change_ring(RDF).eigenvalues()); sc2 = max(ev2); r2 = [e/sc2 for e in ev2]
+    g2, i2 = max((r2[k+1]/max(r2[k], 1e-300), k + 1) for k in range(len(r2) - 1))
+    print("leaderboard points:", len(lb), "; numerical rank of leaderboard points + ours:", len(r2) - i2, flush=True)
+# upper bound: Bober's zero-sum bound on the analytic rank (conditional on GRH for L(E_t, s)); with BSD (rank = analytic
+# rank) it bounds rank E_t(Q).
+Em = Et.minimal_model()
+for Delta in [1.0, 1.5, 2.0]:
+    print("analytic rank upper bound (Delta = %s):" % Delta, Em.analytic_rank_upper_bound(max_Delta=Delta, adaptive=False),
+          flush=True)
