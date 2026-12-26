@@ -1220,7 +1220,12 @@ same object:
   `θ` (`twistor_eigen`, `spinOmega_kerr`, `dirac_separation`). That constant is the eigenvalue of an operator made of the
   twistor's imaginary part, which commutes with Dirac's on every spinor field; the square of its symbol is Carter's constant,
   and on short waves the electron's constant tends to Carter's (`holeOp_eigen`, `holeOp_commutes`, `holeSymb_sq`,
-  `constant_tends_to_carter`). *Tilings.*
+  `constant_tends_to_carter`). It is real and lies within `max(|aω|, |aμ|)` of a whole number `±(n + |k| + ½)`; without spin it
+  is one of them, and every one is taken (`constant_near`, `constant_exact`, `constant_taken`). Every body around the hole has
+  electron waves that solve Dirac's equation exactly near it at every wavelength: the body's radial and polar equations are
+  what makes them exist (`short_waves`). With mass equal to twist, in imaginary time, the spinning hole is a self-dual vacuum
+  and is the hole at rest with its centre moved by the spin along the axis; that space is a Ricci flow of a closed universe
+  (`spin_is_a_move`, `self_dual_hole_vacuum`, `self_dual_hole_curvature`, `nutFlow_flow`). *Tilings.*
   The tiles inflate by `φ² = 4 cos²(π/5)`, the fifth rung of the ladder (`inflation_is_ladder`); his spin networks at
   the loop value `φ` keep four spins (`loop_golden`); and a number of `ℚ(√5)` with square `p φ²` forces `p = 5`
   (`golden_prime`). *Focusing.* With Raychaudhuri's equation as a hypothesis, light that starts to converge cannot be

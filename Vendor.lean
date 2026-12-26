@@ -13627,6 +13627,8 @@ import Vendor.Whole.Dec26.DiracTwistor.AngularGreen
 import Vendor.Whole.Dec26.DiracTwistor.AngularValues
 import Vendor.Whole.Dec26.DiracTwistor.LinearPair
 import Vendor.Whole.Dec26.DiracTwistor.ShortWaves
+import Vendor.Whole.Dec26.DiracTwistor.TaubNUT
+import Vendor.Whole.Dec26.DiracTwistor.SelfDualKerr
 import Vendor.Whole.Dec26.TwinNode.TwinNode
 import Vendor.Whole.Dec26.TwinNode.Pascal
 import Vendor.Whole.Dec26.TwinNode.TrappedLight

@@ -25,8 +25,8 @@ right side of the equation is the symmetry of time: energy and Carter's constant
 **Triviality check.** `twistor2_eq` is 64 components of the connection of the actual metric, not put in. The tree had `hasDerivAt_carter` already, by differentiating the formula; the proof here does
 not use it. The theorems are known (Walker and Penrose 1970; Penrose and Floyd 1973), new in the tree.
 
-What is not here: that `Z` is the only solution; a twistor space for the curved metric, which has no single twistors, only this one with two indices; Dirac's equation, which is in `DiracSeparation.lean`; the rotation of the polarisation in numbers;
-self-dual holes.
+What is not here: that `Z` is the only solution; a twistor space for the curved metric, which has no single twistors, only this one with two indices; Dirac's equation, which is in `DiracSeparation.lean`; the rotation of the polarisation in numbers.
+Self-dual holes are in `SelfDualKerr.lean`.
 -/
 
 set_option autoImplicit false

@@ -1546,8 +1546,16 @@ McLenaghan's operator of a two-form in any metric; for `yano a`, the imaginary p
 `dirac` on every `C²` field (`holeOp_commutes`), because the weights `r` and `a cos θ` of its two halves add up to `ρ`. The square of its symbol at a momentum is `KerrGeodesic.carter`, exactly, through
 `carter_eq_size` (`holeSymb_sq`), and on short waves `(ℓ/λ)²` tends to it (`constant_tends_to_carter`).
 
-**Not joined.** The values of `ℓ`; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
-field of spin two against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree (Tom: "self-dual holes wait").
+**The three that were open** (Tom: "do all 3").
+*The values* (`AngularReal`, `AngularPoly`, `AngularHilbert`, `AngularDense`, `AngularGreen`, `AngularValues`). `ℓ` is real (`constant_real`) and within `max(|aω|, |aμ|)` of one of `±(n + |k| + ½)`, with no smallness
+assumed (`constant_near`); without spin it is one of them (`constant_exact`) and each is taken (`constant_taken`). So `ℓ² = j(j+1) + ¼` without spin: Carter's constant with the quarter that makes it a square.
+*The short waves* (`LinearPair`, `ShortWaves`). For every body at every point there are exact solutions of Dirac's equation with the body's phase, for every `λ`, in one box (`short_waves`). The join: the determinants of
+the radial and the angular pair vanish at the body's momentum, and these are `KerrGeodesic.radial_equation` and `polar_equation`.
+*The self-dual hole* (`TaubNUT`, `SelfDualKerr`). `HalphenFlow.flow_ricci_flat` and `self_dual` at the flow with two equal sides are Taub–NUT; the spinning hole with mass equal to twist is that space with its centre moved
+(`spin_is_a_move`), by the identity behind `complex_distance` with a real place in it (`centre_moved`). Known on paper (arXiv:2112.03954), new in Lean.
+
+**Not joined.** That with spin each whole number keeps a value near it; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
+field of spin two against `RH.GravityLaw.Linearised`; the two hands of the hole with mass and twist not equal; the twistor space of the self-dual hole.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 
 **Added the same night (Tom: "the grasmanians are glued together", "Prove them"),** `GrassmannCluster/Seam.lean`: the

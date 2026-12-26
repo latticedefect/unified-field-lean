@@ -10,6 +10,7 @@ import Vendor.Whole.Dec26.DiracTwistor.DiracSeparation
 import Vendor.Whole.Dec26.DiracTwistor.YanoCarter
 import Vendor.Whole.Dec26.DiracTwistor.AngularValues
 import Vendor.Whole.Dec26.DiracTwistor.ShortWaves
+import Vendor.Whole.Dec26.DiracTwistor.SelfDualKerr
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -112,3 +113,16 @@ import Vendor.Whole.Dec26.DiracTwistor.ShortWaves
 #print axioms RH.DiracTwistor.short_waves
 #print axioms RH.DiracTwistor.bodyPhase_grad
 #print axioms RH.DiracTwistor.carter_limit_attained
+#print axioms RH.DiracTwistor.nutFlow_flow
+#print axioms RH.DiracTwistor.taubNUT_vacuum
+#print axioms RH.DiracTwistor.taubNUT_self_dual
+#print axioms RH.DiracTwistor.taubNUT_strength
+#print axioms RH.DiracTwistor.quad_taubNUT
+#print axioms RH.DiracTwistor.kerrNUT_is_kerr
+#print axioms RH.DiracTwistor.centre_moved
+#print axioms RH.DiracTwistor.kerr_distance
+#print axioms RH.DiracTwistor.real_distance
+#print axioms RH.DiracTwistor.nutMove_change
+#print axioms RH.DiracTwistor.spin_is_a_move
+#print axioms RH.DiracTwistor.self_dual_hole_vacuum
+#print axioms RH.DiracTwistor.self_dual_hole_curvature

@@ -3608,7 +3608,12 @@ their hidden constant from one form.
 
 And the electron's constant is the square root of Carter's. The imaginary part `f` of `Z` acts in two ways: on a velocity its size is Carter's constant (`carter_eq_size`), on a spinor it is an operator that commutes
 with Dirac's (`holeOp_commutes`), has the constant of the separation as its eigenvalue (`electron_constant`), and squares, at the level of the symbol, to Carter's constant (`holeSymb_sq`). What Dirac's operator is to
-the wave operator, this one is to Carter's constant. Open: the values the constant takes, and the short waves themselves.
+the wave operator, this one is to Carter's constant.
+
+Its values are whole numbers until the hole turns: `±(n + |k| + ½)`, and with spin within `max(|aω|, |aμ|)` of one (`constant_near`, `constant_exact`, `constant_taken`). Where the whole numbers come from is the poles: near a
+body any constant is allowed, and the waves exist because the body's own two equations of motion make two determinants zero (`short_waves`); closing up around the axis picks out the numbers. And the spin itself is a
+place. Kerr's hole is a point seen from `ia`; with one hand of curvature only, the place is real and the spin is a change of coordinates (`spin_is_a_move`), and the hole that is left is a Ricci flow of a closed universe
+(`nutFlow_flow`). Open: the values as functions of the spin; the hole with two hands of different strength.
 
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
 exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing"). Glued on a sheet by the chance `|⟨ψ, ψ'⟩|²`, which does not
