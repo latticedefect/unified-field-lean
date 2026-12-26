@@ -452,7 +452,12 @@ same object:
   same powers of 2 come from the Leech lattice: its shells split into the octad count and two sheets
   (`golayShell_sheets`), `τ(n) ≡ σ₁₁(n) − 600 C(n) mod 2¹¹` at odd `n` with `C(n)` the octad count
   (`tau_octad_mod2048`), `τ(m)` is a count of tetrad vectors of `ℤ²⁴` (`tau_tetrad`), and Kolberg's congruence is a
-  statement about the shells (`kolberg705_iff_shells`).
+  statement about the shells (`kolberg705_iff_shells`). And Lehmer's statement sits at the centre of the band: a real
+  matrix of determinant 1 squares to `−1` exactly when its trace is `0`, the step of `Δ` at `p` has the trace
+  `τ(p)/p^{11/2}`, so Lehmer's statement is that no prime step of `Δ` is a quarter turn, and the boost
+  `τ(p)²/(4p¹¹) − 1` never takes its least value `−1` (`sq_eq_neg_one_iff_trace`, `lehmerTau_iff_no_quarter_turn`,
+  `lehmerTau_iff_boost`); with Deligne's bound it is `|τ(p)| = 2p^{11/2}/cosh u` for a finite real rapidity `u`
+  (`deligne_lehmer_iff_rapidity`). The file calls these Lehmer's statement in other words; the placement is new.
 - **The Hurwitz walk on SU(2), and the forms of level 2 as theorems.** Each Hurwitz quaternion of norm `N` acts on the
   spin-`n/2` space as `√Nⁿ` times a unitary, so the Hecke operators of the link are sums of rotations
   (`ρU_conjTranspose_mul_self`, `inner_step_self`). Ramanujan's bound for the forms of level 2 is exactly the bound `2√p/(p + 1)` for this walk, a real
@@ -651,8 +656,12 @@ same object:
   massless photons, cannot. With every plaquette of the four-dimensional lattice in the weight the drop at one link is
   still at least `m³/(36 + 27m + 6m/β)`, where now `m ≥ 1 − 8/√β` on every lattice, so it is at least `1/400` for
   `β ≥ 256` on every side `L ≥ 2`: a floor that depends neither on the size of the lattice nor on how weak the coupling
-  is (`linkDrop_ge`, `meanPlaquette_ge`, `linkDrop_pos_uniform`). The open input is the same with a block of links in
-  place of one, at every scale (ym_gap's `ShellDropAt`).
+  is (`linkDrop_ge`, `meanPlaquette_ge`, `linkDrop_pos_uniform`). The block is where the twist has to be chosen.
+  Written in one fixed colour, as ym_gap's `unitTwist` is, a twist averages to zero on every plaquette whose corner is
+  off the coarse lattice, because the frame there can be turned unseen, so the doubling from `2ᵏ` to `2ᵏ⁺¹` drops it by
+  at most `(βA)²/16ᵏ` for a fixed total twist `A`, on every lattice (`condExp_plaquette_zero`, `flat_drop_unit_flux`):
+  for that twist `ShellDropAt` is the wrong question. A coarse plaquette is seen with nothing lost (`carried_seen`), so
+  the open input is a drop at every scale for a twist carried to the coarse lattice or put on the walls of the block.
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
@@ -1344,8 +1353,10 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   matrix `[[t − 1, 1], [t − 2, 1]]`, has order dividing `p + 1` or `p − 1` mod `p` by the Legendre symbol of `t² − 4`,
   as over the reals it turns or scales by the sign of `t² − 4`, and the trace of a partial bench is a difference of two
   Plücker coordinates of the amplituhedron point (`frob_root`, `corner_frob`, `tri_bench_trace`, `amplituhedron_frob`).
-  Through the companion matrix it is Lucas's congruences of 1878, `p ∣ F(p ∓ 1)` (`lucas_frob`, `fib_frob`); at 167 the
-  corners with 0, 1 and 3 triangles turn and those with 4, 5 and 6 scale (`corners_turn_167`, `corners_scale_167`).
+  Through the companion matrix it is Lucas's congruences of 1878, `p ∣ F(p ∓ 1)` (`lucas_frob`, `fib_frob`); the
+  corners with 0, 1 and 3 triangles all turn at `p` exactly when `p ≡ 23, 47 (mod 60)`, by quadratic reciprocity
+  (`three_inert_iff`, `three_corners_turn`), and at 167, one of those, the corners with 4, 5 and 6 triangles scale
+  (`corners_turn_167`, `corners_scale_167`).
 - **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
   (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
   Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`

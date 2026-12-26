@@ -10504,8 +10504,10 @@ one certificate per prime is found by search, so the open part is a uniform argu
 <code>y² = x³ − x</code> as squares of the difference between two ternary lattices. With it, congruent numbers are decided by a
 finite count.</li></ul></div><div class="cell text"><ul><li>A curve over ℚ of rank 33. A computation, not Lean (<code>scripts/rank33/</code>): the family behind the rank-32 record has a
 generic Mordell–Weil lattice of rank 17 and determinant 1152, recovered with 17 integral sections, and the record&#x27;s
-32 points are those 17 and 15 more of its own fibre. Elkies&#x27; sieve over the fibres, which puts the two known rank-32
-fibres at z = 5.2 and 6.8 among 20000 random ones, is in the same folder (<code>sieve_box.c</code>).</li></ul></div><div class="cell text"><ul><li>Mazur and Ribet&#x27;s statement (<code>MazurRibet</code>); the end of the Fermat route does not need it, since OpenAI&#x27;s Beal proof
+32 points are those 17 and 15 more of its own fibre. Elkies&#x27; sieve over the fibres (<code>sieve_box.c</code>), with the primes
+below 211 left out because every fibre already has rank 17 there, puts the two known rank-32 fibres at z = 8.2 and
+9.1 over the primes to 10⁶, against at most 3.8 for 2000 random fibres; it is running overnight, and a candidate for
+rank 33 needs a score above both and root number −1.</li></ul></div><div class="cell text"><ul><li>Mazur and Ribet&#x27;s statement (<code>MazurRibet</code>); the end of the Fermat route does not need it, since OpenAI&#x27;s Beal proof
 gives it in the tree.</li></ul></div><div class="cell text"><ul><li>The zeta function of a curve beyond <code>H¹</code>. At the bad primes the factor is still the motive&#x27;s, not the point counts
 (the nonsingular points of a singular cubic, <code>pⁿ − a_pⁿ</code> over <code>𝔽_{pⁿ}</code>, would add <code>∏_{p | N} (1 − p^{−s})</code>, zeros on
 <code>Re s = 0</code> only). The symmetric powers of <code>L(E, s)</code>, whose Riemann hypothesis OpenAI claimed on 19 December without

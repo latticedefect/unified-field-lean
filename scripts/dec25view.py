@@ -121,6 +121,8 @@ FILES = [D25 + f + '.lean' for f in [
     'WeakCoupling/LinkTurn',
     'WeakCoupling/MeanPlaquette',
     'WeakCoupling/FullLink',
+    'WeakCoupling/BlockTwist',
+    'PictureJoins/LehmerTurn',
 ]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
@@ -153,7 +155,8 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
          'ramanujan_iff_outside_ring', 'inflation_is_ladder', 'loop_golden', 'golden_prime', 'torus_flux_eq', 'torus_deficit_eq'] + \
     'penrose_focusing focus_iff_axis odd_always_focuses trapped_iff band_iff_no_trapped unit_bench invariant_iff_bench beam_bounded waves_focus_as_matter aeon_length einstein_flow_is_ray ricci_life sphere_life ricci_on_null forever_iff isRicciFlow_still_iff aniso_antitone universe_life halphen_of_force ramanujan_of_halphen modular_universe every_universe_modular ricci_flow_whole_life order_kept flow_ricci_flat modular_ricci_flat delta_eq_frey theta_delta flow_mixmasterAt gowdyTarget_ricciFlow target_expands_sphere_contracts kasner_lambda_scaled e4_eq_factor factor_cube handedness_kept hand_flips_S time_crystal time_quasicrystal spin_stacks stands_still clock_stops every_spiral_occurs golden_every_scale prime_hole not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one canon_threshold groupArea_ge_klein degree_le_84 identityKernel_ge endo_disc_ge_three brandt_energy_gap_every_level card_ssPlaces_ge brandt_excludes_continuum gap_excludes_continuum price_of_ratio ratio_iff_price uniformGap_iff_price brandt_arrhenius_every_level price_at_every_rung sqrt_price_at_every_rung kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells frob_mass_eq_sq frob_mass_dichotomy frob_mass_thirteen frob_vortex two_fluxFrac_le_boxDefect boxDefect_bracket frobenius_vortex su2_pair_of_anticomm not_above_of_stretch cost_split trial_le_drop genusHeckeEigen_le_seventeen faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal lehmer_lt_6529949 lehmer_lt_74627999 lehmer_lt_5970239999 lehmer_lt_40299119999 lehmer_lt_1117628927999 lehmer_lt_113740236287999 lehmer_lt_396156469247999'.split() + \
     'temperature_from_metric kap_kerr one_shift_all_planes kerr_complex_period period_no_spin period_full_spin spin_heat_dual equal_rates_iff prime_ratio every_point hole_of_universe flip_swaps_horizons horizons_meet_iff entropy_point temps_from_horizons fricke_fixes_inner_iff rung_fricke horizon_quadratic_iff temp_quadratic_iff golden_split rung_forms same_curve shape_eq_half_iff corner_j universe_meets_hole horizon_wall rp_iff_circle two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void'.split() + \
-    'linkDrop_ge linkDrop_pos_uniform meanPlaquette_ge half_le_meanPlaquette linkDrop_add gibbs_stein heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses'.split()
+    'linkDrop_ge linkDrop_pos_uniform meanPlaquette_ge half_le_meanPlaquette linkDrop_add gibbs_stein heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses'.split() + \
+    'condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen three_inert_iff three_corners_turn isSquare_neg_three_iff boost_eq_neg_one_iff sq_eq_neg_one_iff_trace band_ne_zero_iff_rapidity lehmerTau_iff_boost lehmerTau_iff_no_quarter_turn no_quarter_turn_lt deligne_lehmer_iff_rapidity dvd_step_energy boost_line_eq_neg_one_iff bench_quarter_turn_iff'.split()
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -379,6 +382,10 @@ def main():
     need(D25 + 'HoleComplexTime/HeatAndSpin.lean', '4 * M * kp M a + (2 * M * omp M a) ^ 2 = 1', 'def heatC (x : ℂ) : ℂ := 1 - x⁻¹')
     need(D25 + 'RootIILimit/TouchHeat.lean', 'def boost (l q : ℝ) : ℝ := l ^ 2 / (4 * q) - 1')
     need(D25 + 'RootIILimit/HeatBench.lean', '!![√2 * (√(freq ω t) * a t), -(√2 * (√(freq ω t) * b t)); √2 * (p t / √(freq ω t)), -(√2 * (q t / √(freq ω t)))]')
+    need(D25 + 'WeakCoupling/BlockTwist.lean', '(flatTwist β ρ σ fun _ => A / (L : ℝ) ^ 2) k ≤ (β * A) ^ 2 / 16 ^ k')
+    need(D25 + 'PictureJoins/LehmerTurn.lean', 'def deltaStep (p : ℕ) : Matrix (Fin 2) (Fin 2) ℝ := !![(tau p : ℝ) / √((p : ℝ) ^ 11), -1; 1, 0]',
+         'theorem dvd_step_energy {p : ℕ} (hp : p.Prime) : (691 : ℤ) ∣ ((p : ℤ) ^ 11 + 1) - tau p')
+    need(D25 + 'PositiveGeometry/LensFrobenius.lean', 'theorem three_corners_turn (h60 : p % 60 = 23 ∨ p % 60 = 47)')
     glue = src('Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean')
     a4 = [int(x) for x in re.search(r'theorem codeG_tetrads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
     a8 = [int(x) for x in re.search(r'theorem codeG_octads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
@@ -563,8 +570,15 @@ least <span class="mono">1/400</span> on every side <span class="mono">L ≥ 2</
 on the size of the lattice nor on <span class="mono">β</span>. The proof turns the link (integration by parts along a flow that keeps Haar measure,
 <code>gibbs_stein</code>), turns the next link of the plaquette to bound the current from below, and uses only the mean of a plaquette, never its size; terms of a
 current that do not contain the link change nothing (<code>linkDrop_add</code>). The table's last column is that floor with <span class="mono">m</span> replaced by its
-bound. It is far below the free-link limit 2/3 and not sharp. Open: a block of links in place of one, at every scale.</p>
-<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein"></div></div></div>
+bound. It is far below the free-link limit 2/3 and not sharp.</p>
+<p class="note"><b>The block is where the twist has to be chosen.</b> Written in one fixed colour, as ym_gap's <code>unitTwist</code> is, a twist averages to zero on
+every plaquette whose corner is off the coarse lattice, because the frame at that corner can be turned and nothing on the coarse lattice notices; so at most
+<span class="mono">1/r⁴</span> of its variance is seen at the spacing <span class="mono">r</span>, and the doubling from <span class="mono">2ᵏ</span> to
+<span class="mono">2ᵏ⁺¹</span> drops it by at most <span class="mono">(βA)²/16ᵏ</span> for the same total twist <span class="mono">A</span>, on every size of lattice
+(<code>condExp_plaquette_zero</code>, <code>seen_variance_le</code>, <code>flat_drop_le</code>, <code>flat_drop_unit_flux</code>). For that twist <code>ShellDropAt</code> is the wrong
+question. A coarse plaquette, whose sides are whole lines, is seen with nothing lost (<code>carried_seen</code>), so the open input is a drop at every scale for a twist
+carried to the coarse lattice or put on the walls of the block.</p>
+<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen"></div></div></div>
 </section>
 
 <section id="charges"><h2>Two static charges and the sheet between them</h2>
@@ -818,7 +832,24 @@ from the theorems' names; hover a bar for its statement.</p></div>
 <span class="mono">2¹⁹ ∣ M(n)(τ(n) − F(n))</span> (<code>tauZ_kolberg_mod</code>). The same powers of 2 come from the Leech lattice: its shells split into the
 octad count and two sheets (<code>golayShell_sheets</code>), <span class="mono">τ(n) ≡ σ₁₁(n) − 600 C(n) mod 2¹¹</span> at odd <span class="mono">n</span>
 (<code>tau_octad_mod2048</code>), <span class="mono">τ(m)</span> is a count of tetrad vectors (<code>tau_tetrad</code>), and Kolberg's congruence is a statement about
-the shells (<code>kolberg705_iff_shells</code>).</p><div class="stl" data-names="kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells"></div></div></section>
+the shells (<code>kolberg705_iff_shells</code>).</p><div class="stl" data-names="kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells"></div></div>
+<div class="row" style="margin-top:14px"><div class="card grow" style="min-width:420px"><h3>Lehmer is the centre of the band</h3><svg id="lturnsvg" viewBox="0 0 640 330"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>the trace τ(p)/p^{11/2} of Δ's step at the prime p</span><span>dashed: the centre, a quarter turn, where τ(p) = 0</span>
+<span>solid: the edges ±2 of the band, Deligne's bound</span></div><p class="note" id="lturnchk"></p></div>
+<div class="card grow"><p class="note" style="margin-top:0">A step of <span class="mono">SL(2, ℝ)</span> has three marked traces: the edge <span class="mono">±2</span> between turning
+and scaling, the vacuum's value beyond it, and <span class="mono">0</span>, the centre of the band, where the step is a quarter turn: a real matrix of determinant 1
+squares to <span class="mono">−1</span> exactly when its trace is 0 (<code>sq_eq_neg_one_iff_trace</code>). With <span class="mono">q = p¹¹</span> the step of
+<span class="mono">Δ</span> at <span class="mono">p</span> has the trace <span class="mono">τ(p)/√q</span>, so Lehmer's statement is that no prime step of <span class="mono">Δ</span> is a
+quarter turn, and that the boost <span class="mono">τ(p)²/(4q) − 1</span> never takes its least value <span class="mono">−1</span> (<code>lehmerTau_iff_no_quarter_turn</code>,
+<code>lehmerTau_iff_boost</code>, <code>boost_eq_neg_one_iff</code>); below <span class="mono">396156469247999</span> none is (<code>no_quarter_turn_lt</code>, the bars above).
+With Deligne's bound as a hypothesis, the two together say <span class="mono">|τ(p)| = 2p^{11/2}/cosh u</span> for a finite real rapidity <span class="mono">u</span>
+(<code>deligne_lehmer_iff_rapidity</code>, <code>band_ne_zero_iff_rapidity</code>), and 691 divides the vacuum's value less Δ's, <span class="mono">(p¹¹ + 1) − τ(p)</span>
+(<code>dvd_step_energy</code>). On the critical line the boost of <span class="mono">q^ρ + q^{1−ρ}</span> is <span class="mono">−1</span> exactly when <span class="mono">t log q</span> is
+an odd multiple of <span class="mono">π/2</span> (<code>boost_line_eq_neg_one_iff</code>), and the modes of the linear lattice pass through quarter turns as the time runs
+(<code>bench_quarter_turn_iff</code>), so Lehmer's statement is no law of the lattice: it is about which turns the primes pick. The file says its equivalences are
+Lehmer's statement in other words, not a step toward it; what is new is the placement, at the least value of the one function <code>boost</code> that measures the
+waves' and the lattice's steps. The traces are computed in your browser from <span class="mono">q∏(1 − qⁿ)²⁴</span> in exact integers.</p>
+<div class="stl" data-names="sq_eq_neg_one_iff_trace lehmerTau_iff_no_quarter_turn lehmerTau_iff_boost boost_eq_neg_one_iff no_quarter_turn_lt deligne_lehmer_iff_rapidity band_ne_zero_iff_rapidity dvd_step_energy boost_line_eq_neg_one_iff bench_quarter_turn_iff"></div></div></div></section>
 
 <section id="vortex"><h2>Vortices</h2>
 <div class="card" style="margin-top:14px"><h3>Frobenius as a vortex, the flux weight, stretching, and the cost split over scales</h3><p class="note" style="margin-top:0">On the <span class="mono">SU(2)</span> torus the Frobenius of <span class="mono">y² = x³ − x</span> has the Higgs mass <span class="mono">4B²/q</span>, zero or at
@@ -865,10 +896,12 @@ the same choice: the corner's order divides <span class="mono">p + 1</span> when
 partial bench is a difference of two Plücker coordinates of the triangulation's point of <span class="mono">Gr(2, n)</span>, so the amplituhedron point decides the
 choice at every prime (<code>tri_bench_trace</code>, <code>amplituhedron_frob</code>). Through the companion matrix the rule is Lucas's congruences of 1878,
 <span class="mono">p ∣ F(p − 1)</span> or <span class="mono">F(p + 1)</span> (<code>lucas_frob</code>, <code>fib_frob</code>); the tree's golden case is one instance
-(<code>frob_golden_of_rule</code>), and complex conjugation makes the choice at the real place by the sign of <span class="mono">t² − 4</span> (<code>conj_root</code>). At 167
-the corners with 0, 1 and 3 triangles turn and those with 4, 5 and 6 scale (<code>corners_turn_167</code>, <code>corners_scale_167</code>). Euler's criterion and Lucas's
+(<code>frob_golden_of_rule</code>), and complex conjugation makes the choice at the real place by the sign of <span class="mono">t² − 4</span> (<code>conj_root</code>). The
+corners with 0, 1 and 3 triangles all turn at <span class="mono">p</span> exactly when <span class="mono">p ≡ 23</span> or <span class="mono">47 (mod 60)</span>, by quadratic
+reciprocity (<code>three_inert_iff</code>, <code>three_corners_turn</code>, <code>isSquare_neg_three_iff</code>); 23, 47, 83 and 167 in the list are such primes, and at 167 the
+corners with 4, 5 and 6 triangles scale (<code>corners_turn_167</code>, <code>corners_scale_167</code>). Euler's criterion and Lucas's
 theorem are classical; new is where they are put, on the lens and on the amplituhedron point. The orders in the table are computed in your browser.</p>
-<div class="stl" data-names="frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167"></div></div></div></section>
+<div class="stl" data-names="frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 three_inert_iff three_corners_turn isSquare_neg_three_iff"></div></div></div></section>
 
 <section id="running"><h2>The running of the coupling in Root II</h2>
 <div class="card"><p style="margin-top:0" class="note">For the quantised metric the coupling runs to zero at every time. If the lattices have limit fields and the
@@ -1303,7 +1336,7 @@ $('hzq').addEventListener('change', () => { const q = +$('hzq').value; if (q) $(
 $('hzspin').value = 2 * Math.sqrt(5) / 6; drawHorizons();
 
 /* ---------- one link at weak coupling ---------- */
-function fullFloor(b) { if (b < 64) return '—'; const m = 1 - 8 / Math.sqrt(b); return (m ** 3 / (36 + 27 * m + 6 * m / b)).toFixed(5) + (b >= 256 ? ' ≥ 1/400' : ''); }
+function fullFloor(b) { if (b <= 64) return '—'; const m = 1 - 8 / Math.sqrt(b); return (m ** 3 / (36 + 27 * m + 6 * m / b)).toFixed(5) + (b >= 256 ? ' ≥ 1/400' : ''); }
 function meanPlaq(b) {
   const N = 4000; let num = 0, den = 0;
   for (let i = 0; i <= N; i++) { const t = Math.PI * i / N, c = Math.cos(t), w = (i === 0 || i === N ? 1 : (i % 2 ? 4 : 2)) * Math.sin(t) ** 2 * Math.exp(b * (c - 1)); num += w * c; den += w; }
@@ -1387,6 +1420,34 @@ function drawSqueeze() {
 }
 $('sqw').addEventListener('input', drawSqueeze); drawSqueeze();
 
+/* ---------- Lehmer: the steps of Δ ---------- */
+(function () {
+  const N = 100, c = Array(N).fill(0n); c[0] = 1n;
+  for (let n = 1; n < N; n++) for (let r = 0; r < 24; r++) for (let k = N - 1; k >= n; k--) c[k] -= c[k - n];
+  const tau = m => c[m - 1], ps = []; for (let m = 2; m < N; m++) { let pr = true; for (let d = 2; d * d <= m; d++) if (m % d === 0) pr = false; if (pr) ps.push(m); }
+  const known = tau(2) === -24n && tau(3) === 252n && tau(5) === 4830n && tau(7) === -16744n && tau(11) === 534612n;
+  const sv = $('lturnsvg'), X0 = 70, X1 = 600, Y0 = 290, Y1 = 30, X = v => X0 + (X1 - X0) * (v + 2) / 4, Y = i => Y1 + (Y0 - Y1) * i / (ps.length - 1);
+  const ax = el('g', {class: 'ax'}, sv);
+  [-2, -1, 0, 1, 2].forEach(v => txt(ax, X(v), Y0 + 20, v, 'tk', 'middle'));
+  txt(sv, X1, Y0 + 36, 'τ(p)/p^{11/2} →', 'lab2', 'end');
+  [-2, 2].forEach(v => el('line', {x1: X(v), x2: X(v), y1: Y1 - 10, y2: Y0 + 6, stroke: 'var(--muted)', 'stroke-width': 1.5}, sv));
+  el('line', {x1: X(0), x2: X(0), y1: Y1 - 10, y2: Y0 + 6, class: 'ref'}, sv);
+  txt(sv, X(0), Y1 - 14, 'quarter turn: τ(p) = 0', 'lab2', 'middle');
+  let d691 = 0, inband = 0, minAbs = 9, minP = 0;
+  ps.forEach((p, i) => {
+    const tp = tau(p), x = Number(tp) / Math.pow(p, 5.5), P = BigInt(p);
+    if ((P ** 11n + 1n - tp) % 691n === 0n) d691++; if (Math.abs(x) <= 2) inband++; if (Math.abs(x) < minAbs) { minAbs = Math.abs(x); minP = p; }
+    if (i % 3 === 0) txt(ax, X0 - 10, Y(i) + 4, p, 'tk', 'end');
+    const g = el('g', {class: 'cell'}, sv);
+    el('circle', {cx: X(x), cy: Y(i), r: 4.5, fill: 'var(--s1)', stroke: 'var(--panel)', 'stroke-width': 1.5}, g);
+    el('rect', {x: X(x) - 8, y: Y(i) - 6, width: 16, height: 12, fill: 'transparent'}, g);
+    hover(g, () => `<b>p = ${p}</b><br>τ(p) = ${tp}<br>trace τ(p)/p^{11/2} = ${x.toFixed(5)}<br>691 ∣ (p¹¹ + 1) − τ(p): ${(P ** 11n + 1n - tp) % 691n === 0n ? '✓' : '✗'}`);
+  });
+  txt(sv, X0 - 10, Y1 - 14, 'prime p', 'lab2', 'end');
+  $('lturnchk').innerHTML = `τ(2), τ(3), τ(5), τ(7), τ(11) = −24, 252, 4830, −16744, 534612: ${known ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}. ` +
+    `All ${ps.length} primes below 100: in the band ${inband}/${ps.length}; 691 divides (p¹¹ + 1) − τ(p) at ${d691}/${ps.length}; the nearest to the centre is p = ${minP}, at ${minAbs.toFixed(4)}.`;
+})();
+
 /* ---------- Frobenius on the lenses ---------- */
 function drawLens() {
   const p = +$('lp').value, md = x => ((x % p) + p) % p, pw = (b, e) => { let r = 1; b = md(b); while (e > 0) { if (e & 1) r = r * b % p; b = b * b % p; e >>= 1; } return r; };
@@ -1400,6 +1461,9 @@ function drawLens() {
     rows.push(`<tr><td class="mono">${t}</td><td class="mono">${t * t - 4}</td><td class="mono">${leg > 0 ? '+1' : '−1'}</td><td class="mono">${k}</td>` +
       `<td class="mono">${k} ∣ ${N} ${ok ? '<span class="ok">✓</span>' : '<span class="bad">✗</span>'}</td><td>${leg > 0 ? 'scales' : 'turns'}</td></tr>`);
   }
+  const basic = [0, 1, 3].every(t => md(t * t - 4) !== 0 && pw(md(t * t - 4), (p - 1) / 2) !== 1), r60 = p % 60, pred = r60 === 23 || r60 === 47;
+  rows.push(p > 5 ? `<tr><td colspan="6" class="note">the corners with 0, 1, 3 triangles all turn: ${basic ? 'yes' : 'no'}; p ≡ ${r60} (mod 60), ${pred ? 'in' : 'not in'} {23, 47}: ` +
+    `${basic === pred ? '<span class="ok">agrees with <code>three_inert_iff</code></span>' : '<span class="bad">disagrees</span>'}</td></tr>` : '');
   let f0 = 0, f1 = 1; const e = p === 5 ? 0 : (pw(5, (p - 1) / 2) === 1 ? p - 1 : p + 1); for (let i = 0; i < e; i++) { const f2 = (f0 + f1) % p; f0 = f1; f1 = f2; }
   $('lenstab').innerHTML = '<tr><th>t, triangles</th><th>t² − 4</th><th>Legendre symbol</th><th>order mod p</th><th>divides</th><th>the corner</th></tr>' + rows.join('') +
     (p === 5 ? '' : `<tr><td colspan="6" class="note">Lucas: F(${e}) ≡ ${f0} mod ${p}, so p ∣ F(p ${e === p - 1 ? '− 1' : '+ 1'}) (<code>fib_frob</code>)</td></tr>`);

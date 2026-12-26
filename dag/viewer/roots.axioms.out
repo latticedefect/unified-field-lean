@@ -39,4 +39,5 @@
 'RH.GravityLaw.RootIILimit.Heat.log_point' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.Heat.long_dead' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.heat_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 9266 MB, largest Lean process 7905 MB, 7 s compiling, done
+'RH.GravityLaw.RootIILimit.kick_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 9930 MB, largest Lean process 7889 MB, 22 s compiling, done
