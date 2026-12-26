@@ -39,7 +39,9 @@ What is new, and how thin each statement is:
   count only below the gap (so the count is the torsion bound, with no rank in it). It is proved; `HeightGap` is not.
 * `order_threshold` (H3, ~12 lines): BSD's rank statement with the price, no hypothesis. If `L(E, s)` does not vanish at `1`
   every point has height `0`; if it vanishes, a point of infinite order exists and every such point has height at least
-  `c log H(E)`. The join of `order_pos_iff_unconditional`, `lang_of_abc`, `canon_nonneg`, `canon_eq_zero_iff`.
+  `c log H(E)`. The join of `order_pos_iff_unconditional`, `lang_of_abc`, `canon_nonneg`, `canon_eq_zero_iff`. The price does
+  not depend on the order of vanishing: the bound holds for every point of infinite order on every such curve; the
+  `L`-function decides only whether such a point exists.
 * `congruent_threshold` (H4): for squarefree `n > 0`, the curve `y² = x³ − n²x` is `shortWeierstrass (−n²) 0`
   (`shortWeierstrass_neg_sq`), it is scaling-minimal (`isScalingMinimal_neg_sq`, new: from squarefree), its discriminant is
   `−4n⁶ ≠ 0`, and `log H(E) = log max(n⁶, 2)`. So one `c > 0` works for every squarefree `n`: `n` is congruent exactly when
@@ -208,7 +210,7 @@ theorem congruent_threshold :
   · by_contra h0
     exact h ((isCongruent_iff_shortWeierstrass hn).2 ⟨P, fun ht => h0 ((canon_eq_zero_iff hd P).2 ht)⟩)
 
-/-- **H4 with the `L`-function.** For squarefree `n > 0` and any continuation `L` of the `L`-series of `y² = x³ − n²x`,
+/-- **H4 with the `L`-function.** For every `n > 0` (squarefree is not needed here) and any continuation `L` of the `L`-series of `y² = x³ − n²x`,
 `n` is congruent exactly when `L` vanishes at `1` (by `order_pos_iff_unconditional`, i.e. `weakBSD_rat`). -/
 theorem congruent_iff_order_pos {n : ℕ} (hn : 0 < n) {L : ℂ → ℂ}
     (hL : HasMeromorphicContinuation (shortWeierstrass (-(n : ℤ) ^ 2) 0) L) :

@@ -12,13 +12,14 @@ no hypothesis, the supersingular Hecke step (the half-step family of `RH.FltInpu
 inputs supplied by `RH.FltInputs.modularCurve_heckeAlphaCIntegral_unconditional` / `…BetaC…`) satisfies the Poincaré inequality
 `(√ℓ − 1)²/(ℓ + 1) · var u ≤ loss u` and the entropy-dissipation inequality
 `(√ℓ − 1)²/(ℓ + 1) · var (log f) ≤ dissipation f`. The gap of the walk is an energy inequality: the Dirichlet energy (`loss`)
-of any observable pays at least the gap times its spread, and the relative entropy of any positive density is dissipated at
-the rate of the gap. Used by name: `YangMills.HalfStepFamily.poincare_vendored`, `dissipation_ge_vendored`
+of any observable pays at least the gap times its spread, and the dissipation of any positive density is at least the gap
+times the spread of its logarithm (a lower bound on the dissipation, not a rate of decay of the entropy). Used by name: `YangMills.HalfStepFamily.poincare_vendored`, `dissipation_ge_vendored`
 (`Vendor/Nov17/LatticeClasses.lean:375, :381`), `RH.PictureJoins.nonempty_ssPlaces` (`WalkRatio.lean:213`). B1 is about ten
 lines from those. Prior result: `RH.FltInputs.EsTower.lap_gap_of_eichler` (`Vendor/Whole/Dec23/FltInputs/EichlerTower.lean:98`)
 is already the Poincaré half at `ℓ = 2` and every odd `p`, in the form `(ℓ + 1 − 2√ℓ) Σ xᵢ²/mᵢ ≤ xᵀ lap x` for `Σ x = 0`
 (put `x = m·u`, and `HalfStepFamily.loss_mul` turns the right side into `(q + 1) loss u`). What B1 adds: every `ℓ ≠ p`, the
-level `p = 2`, the `var`/`loss` form, and the dissipation half. Thinness: `var u = Σ mᵢ uᵢ² − (Σ mᵢ uᵢ)²/Σ mᵢ` is **not**
+`var`/`loss` form, and the dissipation half (the level `p = 2` is covered too, but it has one supersingular place, where both
+inequalities read `0 ≤ 0`). Thinness: `var u = Σ mᵢ uᵢ² − (Σ mᵢ uᵢ)²/Σ mᵢ` is **not**
 normalised by the total mass; and at a level with only one supersingular place both sides of both inequalities are `0`.
 
 **B2 (`gap_excludes_continuum`).** For ANY sequence of symmetric operators `T n` on real inner product spaces `H n`, each with
@@ -33,7 +34,7 @@ does the analysis. About twenty lines. `gap_excludes_continuum_of_hasRatio` is t
 Read it as an **exclusion**: a gap fixed per lattice step and a limit in which time becomes continuous while something stays
 correlated cannot both hold. The spacing `s n` is a free sequence: it is not derived from the operators, so nothing here says
 the Brandt graphs or Yang–Mills lattices have, or lack, a continuum limit with a physical spacing. For `φ = ψ` the hypothesis
-is equivalent to the conclusion (not formalised here; the argument: the connected correlation at time `k` is at most
+is equivalent to the conclusion (formalised in `BrandtGrowth.lean` as `uniformAtZero_of_connected`; the argument: the connected correlation at time `k` is at most
 `r^k ‖φ − ⟪Ω, φ⟫ Ω‖²`, so if that tends to `0` the uniform-time bound holds for large `n`, and for the finitely many others
 take `τ < s n`, which leaves only `k = 0`), so on the diagonal B2 is a characterisation of its hypothesis, not a construction.
 The hypotheses can be met: take `φ n = ψ n = Ω n` (the vacuum), where every correlation is `1` at every time.
@@ -42,7 +43,8 @@ The hypotheses can be met: take `φ n = ψ n = Ω n` (the vacuum), where every c
 `2√q/(q + 1)` (`RH.PictureJoins.halfStepCLM_symm`, `halfStepCLM_vacuum`, `norm_vacuum`, `norm_halfStepCLM_le`, `r_lt_one`).
 (b) `brandt_excludes_continuum`: the supersingular graphs along any sequence of primes `p n ≠ ℓ`, with no hypothesis, the
 families chosen from `ramanujan_every_level`; the observables are quantified after the families. Nothing forces `p n → ∞`;
-no theorem in the tree gives the growth of the number of supersingular places, so none is claimed. (c)
+when it does, the number of vertices tends to infinity (`tendsto_card_ssPlaces`, `BrandtGrowth.lean`: at least `(p − 1)/12`
+places, from the exact count `ModularCurve.card_eq_ssCountFormula_of_ssPlaces`). (c)
 `rank16_excludes_continuum`: the rank-16 genus step `RH.Rank16Joins.F16` (`GenusRatio.lean:297`, `rank16_hasRatio`, the same
 `HasRatio`), along any sequence of primes whose ratios `r16 (p n)` stay below one `r < 1` (a hypothesis: `r16 p` depends on
 `p` and no uniform bound is proved; a constant sequence meets it). The rank-16 space is always `Fin 2`.
@@ -199,7 +201,7 @@ theorem brandt_excludes_continuum (p : ℕ → ℕ) (hp : ∀ n, (p n).Prime)
     halfStep_excludes_continuum F hR hq ℓ.2.one_lt φ ψ hφ hψ s hs0 hs HT⟩
 
 /-- **B3(c). The rank-16 genus step** (`E8 ⊕ E8`, `D16⁺`, `RH.Rank16Joins.F16`) along any sequence of primes whose ratios
-`r16 (p n)` stay below one `r < 1`. The hypothesis on the ratios is needed: `rank16_hasRatio` gives `r16 p < 1` at each
+`r16 (p n)` stay below one `r < 1`. The hypothesis on the ratios is what this proof uses (no claim that the statement fails without it): `rank16_hasRatio` gives `r16 p < 1` at each
 prime, not uniformly. -/
 theorem rank16_excludes_continuum (p : ℕ → ℕ) (hp : ∀ n, (p n).Prime) {r : ℝ} (hr1 : r < 1)
     (hpr : ∀ n, RH.Rank16Joins.r16 (p n) ≤ r) :
