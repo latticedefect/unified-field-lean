@@ -676,7 +676,8 @@ const mob = (m, z) => { const [a, b, c, d] = m, nr = a * z[0] + b, ni = a * z[1]
       for (let k = 0; k < nodes.length; k++) { const nd = nodes[k], t1 = cexp(cm(sm1, [nd.lr, al])), t2 = cexp(cm(ms, [nd.lr, -al]));
         const term = ca(cm(cm(Fp[k], t1), eA), cm(cm(Fm[k], t2), eAm)); acc = [acc[0] + nd.w * term[0], acc[1] + nd.w * term[1]]; }
       const oms = [1 - s[0], -s[1]]; acc = cs(acc, cdiv(cexp(cm([0, -al], oms)), oms)); return cs(acc, cdiv(cexp(cm([0, al], s)), s)); }; }
-  const Lam = makeLam(AL), Lam0 = makeLam(0);
+  // turn the rays toward the side of Im s, so that nothing cancels; Λ(s) and Λ(1 − s) are then taken on different rays
+  const LamP = makeLam(AL), LamM = makeLam(-AL), Lam = s => s[1] >= 0 ? LamP(s) : LamM(s), Lam0 = makeLam(0);
   // ζ and L(χ₋₃) by Euler–Maclaurin on Hurwitz's ζ, to say which zeros are whose
   const B2k = [1 / 6, -1 / 30, 1 / 42, -1 / 30, 5 / 66, -691 / 2730, 7 / 6], fct = n => { let f = 1; for (let i = 2; i <= n; i++) f *= i; return f; };
   function hurwitz(s, a) { const N = 40; let z = [0, 0]; for (let n = 0; n < N; n++) z = ca(z, rpow(n + a, [-s[0], -s[1]]));
@@ -701,24 +702,24 @@ const mob = (m, z) => { const [a, b, c, d] = m, nr = a * z[0] + b, ni = a * z[1]
   function build() { S = setup('cP', 0.5); pal = PAL(); }
   function draw() {
     const g = S.g, W = S.W, H = S.H; g.fillStyle = pal.panel; g.fillRect(0, 0, W, H);
-    const cx = H * 0.52, cy = H * 0.54, sp = (H * 0.5 - 26) / 20.6, kc = [pal.matter, pal.photon, pal.hi];
+    const cx = H * 0.57, cy = H * 0.53, sp = (H * 0.5 - 30) / 20.6, kc = [pal.matter, pal.photon, pal.hi];
     dots.forEach(([m, n]) => { g.fillStyle = rgba(pal.ink, 0.12); g.fillRect(cx + sp * (m + n / 2) - 0.8, cy - sp * n * Math.sqrt(3) / 2 - 0.8, 1.6, 1.6); });
     parts.forEach(q => { const X = cx + sp * (q.m + q.n / 2), Yp = cy - sp * q.n * Math.sqrt(3) / 2, th = -gam * Math.log(q.N), r = q.kind === 0 ? 3.2 : 4;
       g.beginPath(); g.arc(X, Yp, r, 0, 2 * Math.PI); g.fillStyle = kc[q.kind]; g.fill();
       g.beginPath(); g.moveTo(X, Yp); g.lineTo(X + (r + 3.5) * Math.cos(th), Yp - (r + 3.5) * Math.sin(th)); g.strokeStyle = rgba(pal.ink, 0.75); g.lineWidth = 1.1; g.stroke(); });
     g.fillStyle = pal.ink; g.font = '12.5px ' + css('--sans'); g.fillText('the particles: the primes of ℤ[ω], N ≤ 420, each with its phase N^−iγ', 14, 22);
-    [[pal.matter, 'p ≡ 1 mod 3: two particles of energy log p'], [pal.photon, 'p ≡ 2 mod 3: one, of energy 2 log p'], [pal.hi, '3: one alone']].forEach(([col, t], i) => {
+    [[pal.matter, 'p ≡ 1 (3): two, energy log p'], [pal.photon, 'p ≡ 2 (3): one, 2 log p'], [pal.hi, '3: one alone']].forEach(([col, t], i) => {
       g.beginPath(); g.arc(20, H - 58 + 17 * i, 4.5, 0, 2 * Math.PI); g.fillStyle = col; g.fill(); g.fillStyle = pal.muted; g.font = '11.5px ' + css('--sans'); g.fillText(t, 32, H - 54 + 17 * i); });
     // the gas on the line
-    const px0 = H * 1.1, px1 = W - 22, py0 = 46, py1 = H - 46, ym = Zmax * 1.08, X = v => px0 + (px1 - px0) * v / G1, Y = v => (py0 + py1) / 2 - (py1 - py0) / 2 * v / ym;
+    const px0 = H * 1.12, px1 = W - 22, py0 = 70, py1 = H - 50, ym = Zmax * 1.08, X = v => px0 + (px1 - px0) * v / G1, Y = v => (py0 + py1) / 2 - (py1 - py0) / 2 * v / ym;
     g.strokeStyle = pal.line; g.lineWidth = 1; g.strokeRect(px0, py0, px1 - px0, py1 - py0); g.beginPath(); g.moveTo(px0, Y(0)); g.lineTo(px1, Y(0)); g.strokeStyle = rgba(pal.ink, 0.25); g.stroke();
     g.beginPath(); g.moveTo(X(0), Y(0)); gs.forEach((v, i) => g.lineTo(X(v), Y(Zs[i]))); g.lineTo(X(G1), Y(0)); g.closePath(); g.fillStyle = rgba(pal.accent, 0.14); g.fill();
     g.beginPath(); gs.forEach((v, i) => i ? g.lineTo(X(v), Y(Zs[i])) : g.moveTo(X(v), Y(Zs[i]))); g.strokeStyle = pal.accent; g.lineWidth = 1.8; g.stroke();
     zeros.forEach(z => { const col = z.who === 'ζ' ? pal.photon : pal.matter; g.beginPath(); g.arc(X(z.g), Y(0), 4.5, 0, 2 * Math.PI); g.fillStyle = col; g.fill(); g.lineWidth = 1.5; g.strokeStyle = pal.panel; g.stroke();
-      g.save(); g.translate(X(z.g) + 3, py1 + 6); g.rotate(Math.PI / 2.6); g.fillStyle = col; g.font = '10px ' + css('--mono'); g.fillText(z.g.toFixed(3), 0, 0); g.restore(); });
-    g.fillStyle = pal.muted; g.font = '10.5px ' + css('--mono'); [0, 10, 20, 30].forEach(v => g.fillText(v, X(v) - 4, py0 - 6));
+      g.save(); if (z.who === 'ζ') { g.translate(X(z.g) - 3, py0 - 5); g.rotate(-Math.PI / 2.6); } else { g.translate(X(z.g) + 3, py1 + 6); g.rotate(Math.PI / 2.6); }
+      g.fillStyle = col; g.font = '10px ' + css('--mono'); g.fillText(z.g.toFixed(3), 0, 0); g.restore(); });
     g.fillStyle = pal.ink; g.font = '12.5px ' + css('--sans'); g.fillText('the crystal over all times at the tone s = ½ + iγ, its size |ζ_ℚ(ω)|', px0, 22);
-    g.font = '11px ' + css('--sans'); g.fillStyle = pal.photon; g.fillText('● a zero of ζ', px1 - 190, 38); g.fillStyle = pal.matter; g.fillText('● a zero of L(s, χ₋₃)', px1 - 110, 38);
+    g.font = '11px ' + css('--sans'); g.fillStyle = pal.photon; g.fillText('● a zero of ζ, labelled above', px0 + 8, py1 - 24); g.fillStyle = pal.matter; g.fillText('● a zero of L(s, χ₋₃), labelled below', px0 + 8, py1 - 9);
     const i = Math.min(gs.length - 1, Math.round(gam / dg)), zc = Zs[i], near = zeros.find(z => Math.abs(z.g - gam) < 0.12);
     g.strokeStyle = pal.photon; g.lineWidth = 1.2; g.beginPath(); g.moveTo(X(gam), py0); g.lineTo(X(gam), py1); g.stroke(); g.beginPath(); g.arc(X(gam), Y(zc), 5, 0, 2 * Math.PI); g.fillStyle = pal.ink; g.fill();
     g.fillStyle = near ? pal.photon : pal.muted; g.font = '12px ' + css('--sans'); g.fillText(near ? `silent: a zero of ${near.who === 'ζ' ? 'ζ' : 'L(s, χ₋₃)'} at γ = ${near.g.toFixed(4)}` : `γ = ${gam.toFixed(2)}`, X(Math.min(gam, G1 - 9)) + 6, py0 + 16);
@@ -727,7 +728,7 @@ const mob = (m, z) => { const [a, b, c, d] = m, nr = a * z[0] + b, ni = a * z[1]
   build(); thms('pThm', 'primon');
   const zz = zeros.filter(z => z.who === 'ζ').map(z => z.g.toFixed(4)), zl = zeros.filter(z => z.who === 'L').map(z => z.g.toFixed(4));
   $('pChk').innerHTML = `<b>✓</b> the places at each distance n ≤ ${NMAX} are 6 Σ_{d∣n} χ₋₃(d) (${placesOK}). From the crystal: Λ(2) = ${L2[0].toFixed(12)} on the turned rays and ${L20[0].toFixed(12)} on the real axis, ` +
-    `against 6Γ(2)u⁻²ζ(2)L(2, χ₋₃) = ${want2.toFixed(12)}; the flip: Λ(1 − s) = Λ(s) at s = 0.3 + 7i, 0.8 − 2i, 0.15 + 12.5i to ${Math.max(...flip).toExponential(0)}, the two turned rays exchanging their parts; on the line |Λ|/(6|Γ|u^−½) = |ζ L(χ₋₃)| to ${Math.max(...dev).toExponential(0)} at ${dev.length} tones. ` +
+    `against 6Γ(2)u⁻²ζ(2)L(2, χ₋₃) = ${want2.toFixed(12)}; the flip: Λ(1 − s) = Λ(s) at s = 0.3 + 7i, 0.8 − 2i, 0.15 + 12.5i to ${Math.max(...flip).toExponential(0)}, each side on the rays turned its own way; on the line |Λ|/(6|Γ|u^−½) = |ζ L(χ₋₃)| to ${Math.max(...dev).toExponential(0)} at ${dev.length} tones. ` +
     `Its ${zeros.length} silent tones below ${G1}: ζ's ${zz.join(', ')}; L(χ₋₃)'s ${zl.join(', ')}; at each the other factor is not zero, and the vanishing one is below ${Math.max(...zeros.map(z => z.sz)).toExponential(0)}.`;
   $('pGam').oninput = () => { gam = +$('pGam').value; anim.pause(); draw(); };
   const anim = looper('pPlay', () => { gam += 0.012; if (gam > G1) gam = 0; $('pGam').value = gam; draw(); });
@@ -763,7 +764,7 @@ const mob = (m, z) => { const [a, b, c, d] = m, nr = a * z[0] + b, ni = a * z[1]
       g.strokeStyle = rgba(pal.photon, 0.22); g.stroke(); }
     // the horizons
     [[r1, 'r₊'], [r2, 'r₋']].forEach(([r, t]) => { if (r < R0 + 0.01) return; g.beginPath(); g.moveTo(L.X(r), L.Y(0)); g.lineTo(L.X(r), L.Y(T1)); g.strokeStyle = rgba(pal.ink, 0.85); g.lineWidth = 1.8; g.stroke();
-      g.fillStyle = pal.ink; g.font = '12px ' + css('--sans'); g.fillText(t, L.X(r) - 8, L.Y(T1) - 6); });
+      g.fillStyle = pal.ink; g.font = '13px ' + css('--sans'); g.fillText(t, L.X(r) + 5, L.Y(0.1)); });
     sparks.forEach(s => { s.tr.forEach((p, i) => { g.beginPath(); g.arc(L.X(p[0]), L.Y(p[1]), 1.2 + 1.8 * i / s.tr.length, 0, 2 * Math.PI); g.fillStyle = rgba(pal.photon, 0.15 + 0.6 * i / s.tr.length); g.fill(); });
       g.beginPath(); g.arc(L.X(s.r), L.Y(s.t), 3.2, 0, 2 * Math.PI); g.fillStyle = pal.photon; g.fill(); });
     g.fillStyle = pal.muted; g.font = '11px ' + css('--sans');
@@ -847,7 +848,7 @@ const mob = (m, z) => { const [a, b, c, d] = m, nr = a * z[0] + b, ni = a * z[1]
     ths.forEach((th, j) => { g.beginPath(); for (let t = 0; t <= T + 1e-9; t += 0.05) { const p = [BX(t), BY(P(th, t))]; t ? g.lineTo(...p) : g.moveTo(...p); }
       g.strokeStyle = th === 0 ? pal.photon : rgba(pal.matter, 0.35 + 0.5 * j / 12); g.lineWidth = th === 0 ? 2.2 : 1.1; g.stroke();
       if (th > 0) { const td = Math.log(1 / th) / (1 - V); if (td > 0 && td <= T) { g.beginPath(); g.arc(BX(td), BY(P(th, td)), 2.8, 0, 2 * Math.PI); g.fillStyle = pal.ink; g.fill(); } } });
-    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText('−P, the log of each point\'s height, against τ: the spike (gold), θ = 0.8·2^−j peeling off', r0 + 4, by0 - 6);
+    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText('−P against τ: the spike (gold), θ = 0.8·2^−j peeling off', r0 + 4, by0 - 6);
     $('kOut').textContent = 'τ = ' + T.toFixed(2);
   }
   function checks() {
