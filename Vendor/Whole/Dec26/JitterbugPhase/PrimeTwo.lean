@@ -21,7 +21,7 @@ The prime three has four ways on the cell, three legs and McKay's vertex (`Three
 * **`two_turns_phase_back`**: on `Gr(3, 6)` it is `θ ↦ π/2 − θ`, a change of places of the six columns with signs. Light's phase `2θ` goes to `π − 2θ`: the circle is gone round the other way, and a charge `n` becomes `−n`.
 
 **What it teaches.** The two whole primes do two different things on light's rung. Three moves: its flips never close, and matter thins out along them. Two only turns the cell in its place, and it is the turn that takes the jitterbug through its mirror and light's charge into its opposite. So the number `113` that
-belongs to the prime two (`prime_alphas`) is a number of the holes in the dimension four, and not of this rung: here two sets no bound, and the edge is three's, `51`.
+belongs to the prime two (`prime_alphas`) is a number of the holes in the dimension four, and not of this rung: here two sets no bound.
 
 **Triviality check.** That Hurwitz's order has one prime over two, and that `1 + i` goes into itself around the units, is Hurwitz's. The tree has it as `S_two_mul` and `W₂` (`RH.EichlerW2`), and it has the mirror as a half turn about `(0, 1, −1)` (`RH.HalfTurns.jitterbug_half_turn`), which is `j − k`, another
 quaternion of norm two. New is that the three doors are the three legs, and what two does to the phase. "Charge into its opposite" is the reading of a circle run backwards; no charge is in the statement.

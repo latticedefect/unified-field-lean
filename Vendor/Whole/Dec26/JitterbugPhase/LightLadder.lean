@@ -7,6 +7,8 @@ import Vendor.Whole.Nov17.YmGapNewer.WickAngle
 
 Tom, 2026-12-26: "Push and chase", on matter's edge for `Gr(3, 7)` and `Gr(3, 8)`; earlier, "shouldn't we be building this up from teh grassmanian up the ladder".
 
+**Corrected later the same day** (`SpaceIsGauge.lean`): on `Gr(3, 6)` the flips of the prime three do nothing to light's phase, so light keeps all of itself there at every `α`. `light_on_ladder`, `ladder_brackets` and `both_ladders` compare numbers of two different steps and put no limit on `α`. `six_is_three` and `above_no_prime` stand.
+
 `RungEdge.lean` has matter's edge on each rung, `cos(π/h)` of the vacuum. `LightPlace.lean` has it in each dimension of the holes, `√(1 − 1/(d − 1)²)`. Light keeps `plaquette 1 (1/(4πα))` of its value from cell to cell.
 
 * **`six_is_three`**: the edge of `Gr(3, 6)` is Ramanujan's bound at the prime three, exactly: the prime of the hole in the dimension `3`, whose Wick angle is `π/6` (`WickAngle.wickAngle_three`). The two ladders meet there.

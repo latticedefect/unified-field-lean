@@ -7,6 +7,8 @@ import Vendor.Whole.Nov16.HorizonWindow
 
 Tom, 2026-12-26: "Push and chase", from `RH.HorizonHecke`, on what picks light's `s`; and "what does the ramajan bound do as we glue up the ladder what is happening geometriccally".
 
+**Corrected later the same day** (`SpaceIsGauge.lean`): the bracket below compares light's loop along the glue with matter's bound under the flips, two different steps. It is a statement about numbers and puts no limit on `α`. The geometry of matter's edge (`edge_dim`, `edge_rises`, `edge_closes`) stands.
+
 `ExchangeGlue.lean` puts light at `1/137` at one real place `s`, between matter (`s = ½`) and the vacuum (`s = 1`), at each prime `q`. `fall q s = (q^s + q^{1−s})/(q + 1)` is what a wave at `s` keeps at one step.
 
 **Up the ladder of dimensions.** A hole in the dimension `d` has `q = d/(d − 2)`, and matter's edge, Ramanujan's bound over the vacuum, is

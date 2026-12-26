@@ -11,6 +11,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.FourFlips
 import Vendor.Whole.Dec26.JitterbugPhase.WalkOnRung
 import Vendor.Whole.Dec26.JitterbugPhase.PrimeTwo
 import Vendor.Whole.Dec26.JitterbugPhase.TwoKeepsAll
+import Vendor.Whole.Dec26.JitterbugPhase.SpaceIsGauge
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -175,3 +176,14 @@ import Vendor.Whole.Dec26.JitterbugPhase.TwoKeepsAll
 #print axioms RH.JitterbugPhase.hecke_two
 #print axioms RH.JitterbugPhase.two_keeps_all
 #print axioms RH.JitterbugPhase.two_signs
+#print axioms RH.JitterbugPhase.frame_proj
+#print axioms RH.JitterbugPhase.flipM_eq
+#print axioms RH.JitterbugPhase.flipM_orth
+#print axioms RH.JitterbugPhase.flips_miss_light
+#print axioms RH.JitterbugPhase.light_keeps_all
+#print axioms RH.JitterbugPhase.quarter_misses_light
+#print axioms RH.JitterbugPhase.stage_has_zero
+#print axioms RH.JitterbugPhase.flip_leaves
+#print axioms RH.JitterbugPhase.frame_overlap
+#print axioms RH.JitterbugPhase.glue_misses_matter
+#print axioms RH.JitterbugPhase.glue_is_square

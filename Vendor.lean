@@ -13682,6 +13682,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.FourFlips
 import Vendor.Whole.Dec26.JitterbugPhase.WalkOnRung
 import Vendor.Whole.Dec26.JitterbugPhase.PrimeTwo
 import Vendor.Whole.Dec26.JitterbugPhase.TwoKeepsAll
+import Vendor.Whole.Dec26.JitterbugPhase.SpaceIsGauge
 import Vendor.Whole.Dec26.JitterbugPhase.LightRung
 import Vendor.Whole.Dec26.TwinNode.TwinNode
 import Vendor.Whole.Dec26.TwinNode.Pascal

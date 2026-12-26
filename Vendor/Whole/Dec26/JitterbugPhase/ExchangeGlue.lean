@@ -9,6 +9,8 @@ Tom, 2026-12-13: "Neighbour exchange is coupling"; 2026-12-26: "why the fuck are
 
 `RH.ExchangeCoupling` and `RH.Exchange167` have the coupling of classes of lattices: how much two neighbours exchange. `PrimeSelects.lean` has the glue of light on the cells of `Gr(3, 6)`. Here they are one thing.
 
+**Corrected later the same day** (`SpaceIsGauge.lean`): light's loop is what light keeps from cell to cell along the glue, and a Hecke share is what a shape keeps under the flips of a cell. They are two different steps, and the flips do nothing to light's phase (`flips_miss_light`). So `light_is_not_matter`, `alpha167_is_not_matter`, `light_place` and `light_is_a_hole` are true of the numbers and say nothing about what `α` can be. That light is not matter has a simpler reason, the same at every `α`.
+
 **One exchange.** `exch`: a quarter of the mean square step of the state from a place to its neighbour.
 * `exch_classes`, `exch_rank16`: on classes it is `RH.Exchange167.exchange`, and at rank 16 the coupling `(12870 · 18225)/(31095 · 32895)`.
 * **`exch_light`**: on light's glue it is `(1 − plaquette)/2`, half of what the loop falls short of one. `cell_step`: on `Gr(3, 6)` the step from cell to cell is three halves of the phase's, a half for each axis.

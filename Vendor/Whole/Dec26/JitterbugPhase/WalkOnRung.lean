@@ -13,7 +13,7 @@ Tom, 2026-12-26: "Push and chase", on `HurwitzWalk` at three as matter on light'
 * **`matter_under_edge`**: at the spins `3`, `4` and `7` it holds with nothing assumed.
 * **`same_shares`**: the walk's eigenvalues there, `12`, `−156` and `6252`, are the shares `1/9`, `−13/27` and `521/729` that the shapes on the cell keep (`shape3_keeps`, `shape4_keeps`, `shape7_keeps`).
 
-**What it teaches.** The prime three acts on the cell: its four ways are a step of waves, and the edge of the cell's rung is the bound on that step. The rung's own operator, the handing on along the legs (`hand`), and this one are still two; what they share is the four ways and the number. Light is not one of these waves: it keeps more than `cos(π/6)` (`light_on_ladder`).
+**What it teaches.** The prime three acts on the cell: its four ways are a step of waves, and the edge of the cell's rung is the bound on that step. The rung's own operator, the handing on along the legs (`hand`), and this one are still two; what they share is the four ways and the number. Light is not one of these waves: the flips do not move its phase at all (`SpaceIsGauge.lean`).
 
 **Triviality check.** `hecke_is_four_ways` is the class number one of Hurwitz's order, written out at three. `ramanujan_is_edge` is `ramanujanAtTwo_iff_walk` with `2√3/4 = cos 30°`; for every spin it is Deligne's theorem at level two, which the tree does not have. `same_shares` compares numbers; that the shapes are the walk's own
 waves is known (the forms of degree `n` with even `n` are the shapes of spin `n/2`) and is not proved here.
