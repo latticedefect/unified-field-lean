@@ -15,9 +15,14 @@
 >   `RH.GravityLaw.Root.OpenInputs` three are now proved, all on 2026-12-25: `WaveEdge` (`RH.GravityLaw.Root.waveEdge`), `NoEscape`
 >   (`RH.GravityLaw.NoEscapeProof.noEscape`) and `SymSqEntire` (`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`). Five are
 >   left: two on the waves' arithmetic (`RamanujanPetersson`, `WaveZerosOnLine`), one for the classical limit
->   (`LimitsAreArea`), two for many points (`ContinuumCore T`, `RootII`).
+>   (`LimitsAreArea`), two for many points (`ContinuumCore T`, `RootII`). Restated on 2026-12-26 (`Vendor/Whole/Dec26/RootInputs/Now.lean`): `OpenInputs ↔ RootIInputs ∧ RootII`
+>   (`openInputs_iff`), `RootIInputs` the four open inputs of Root I, and `RootIInputs.rootI` gives the conclusions of
+>   `rootI_conditional` from those four alone; `WaveZerosOnLine` is the absence of zeros right of the centre line
+>   (`waveZerosOnLine_iff_right`).
 > - **Root II is a Lean statement**, `RH.GravityLaw.Root.RootII`, for the metrics with one direction of dependence. It is not proved,
->   and its check found three defects in the statement (§3). Its finite-lattice parts are theorems.
+>   and its check found three defects in the statement (§3). Its finite-lattice parts are theorems. The list of open
+>   statements now carries `RootIIRen`, which repairs all three defects and is implied by `RootII'` and by the window
+>   statement (`rootII_ladder`, `RootStatus`, 2026-12-26).
 > - **The Yang–Mills gap is open at the same link**, `SmallBox N β` at weak coupling (§2, link 5). Around it, proved and now on this
 >   page: the box is small for `β ≤ 1/20000`, the Wilson loop is bounded by the stiffness of the sheet, and the 2D gap in the transfer
 >   operator's terms.
@@ -68,7 +73,7 @@ folder is in `Vendor.lean`. The independent check is `notes/Root.verify.md` (thi
 **The open inputs**: `RH.GravityLaw.Root.OpenInputs` (`Root/OpenInputs.lean:37`), eight fields. Three are proved: `edge`
 (`RH.GravityLaw.Root.waveEdge`, 2026-12-25), `no_escape` (`RH.GravityLaw.NoEscapeProof.noEscape`, 2026-12-25) and `symSq_entire`
 (`RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire`, 2026-12-25); the other five are not. `rootI_conditional`
-(same file) proves the clauses that need them from the first six. Every Lean file that names one of them was read on 2026-12-25:
+(same file) proves the clauses that need them from the first six. `RootIInputs.rootI` (`Vendor/Whole/Dec26/RootInputs/Now.lean`) proves them from the four that are open. Every Lean file that names one of them was read on 2026-12-25:
 each either takes it as a hypothesis or proves an equivalent form.
 
 | input | statement | what it gives | nearest proved |
