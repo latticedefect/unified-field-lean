@@ -1,0 +1,10 @@
+'RH.GravityLaw.Root.generator_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.evolution_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.gen_sq_graph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.WaveBasis.closure_lapOp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.WaveBasis.lapOp_essentially_selfAdjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Evolution.WaveFamily.U_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Evolution.WaveFamily.energy_spectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Evolution.WaveFamily.born_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.exists_heckeWave_seq' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 11195 MB, largest Lean process 5881 MB, 6 s compiling, done

@@ -1091,7 +1091,11 @@ same object:
   stated and about a dozen on a named class (joins record §31). P15 is proved: spikes exist. From Kasner, two exchanges of
   the torus cycles and two Gowdy-to-Ernst steps give a vacuum solution whose velocity is `v` everywhere but one point, where it
   is `2 − v`, the value before Taub's bounce; the jump survives every isometry (`spike_velocity`, `spike_true`), and a periodic
-  T³ version satisfies the tree's locality theorem with a discontinuous velocity (`periodic_spike`).
+  T³ version satisfies the tree's locality theorem with a discontinuous velocity (`periodic_spike`). Ramanujan for the waves
+  against the unitarity of the Bianchi IX universe: unitarity with the walls gives the strict first rung of Langlands' tower,
+  `‖λ_p‖ < p + 1`, the walls excluding the vacuum (`lam_lt`); unitarity cannot climb, since `λ = q + ½` passes every rung's cover
+  bound (`vacuum_every_rung_not_ramanujan`); Born positivity at every rung gives Ramanujan (`rp_of_symPowBorn`), and for `k ≥ 2`
+  it is the existence of the symmetric-power state on `GL(k + 1)`, a named Prop.
 - **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
   two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
   crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's
@@ -1786,7 +1790,7 @@ Lean and Mathlib are pinned in [lean-toolchain](lean-toolchain) and [lakefile.le
 | [dag/plans/2026-12-25_big_picture.md](dag/plans/2026-12-25_big_picture.md) | the big picture: every body of work and how they are one |
 | [docs/notes/](docs/notes/README.md) | five notes, each a place in the one picture, with the axioms of their theorems printed |
 | [LIVE_PROOF.md](LIVE_PROOF.md) | the two targets, link by link |
-| [dag/viewer/](dag/viewer/) | the pages to open in a browser: `gallery.html`, the pictures the proofs make (the half-plane of holes, E₈ as four crystals glued by the tetracode, the Mixmaster billiard, a Conway–Coxeter frieze, Penrose's sky, the colour clock set by a hole's spin, the primon gas silent at the zeros of ζ and L(χ₋₃), the horizon's light cones tipping over, a Gowdy spike), each tied to its theorems; `notebook.html`, the running record with live figures; `dec25.html`, the day's theorems with their axioms |
+| [dag/viewer/](dag/viewer/) | the pages to open in a browser: `gallery.html`, the pictures the proofs make (the half-plane of holes, E₈ as four crystals glued by the tetracode, the Mixmaster billiard and its quantum waves on the same table (the odd Hecke–Maass forms, found in the page, on the parabola Laplacian = generator² + ¼ of Root I's item 4), a Conway–Coxeter frieze, Penrose's sky, the colour clock set by a hole's spin, the primon gas silent at the zeros of ζ and L(χ₋₃), the horizon's light cones tipping over, a Gowdy spike), each tied to its theorems; `notebook.html`, the running record with live figures; `dec25.html`, the day's theorems with their axioms |
 | [dag/STATE.md](dag/STATE.md) | the state of the whole project |
 | [dag/YM_MAP.md](dag/YM_MAP.md), [dag/ROUTES.md](dag/ROUTES.md) | the Yang–Mills map; the routes to the Riemann hypothesis, read off Lean |
 | `Theorems/`, `Solutions/`, `Definitions/` | frozen statements, their proofs, and the definitions they use |

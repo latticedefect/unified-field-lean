@@ -8,6 +8,7 @@ three standard axioms, or the generator stops:
      Δ on the circle at their Satake angles (τ(p) for p < 2000, exact, from Jacobi's η³), a spinning hole crossing over;
   2. E₈: its 240 roots and 6720 edges, turning between two Coxeter planes;
   3. the Mixmaster billiard: one universe bouncing in the modular triangle, its epochs read as continued-fraction digits;
+  3½. waves on the table: the odd Hecke–Maass forms found by Hejhal's method in the page, each on the parabola Laplacian = generator² + ¼;
   4. a Conway–Coxeter frieze and its triangulation;
   5. Penrose's sky: the stars of an observer who speeds up, and the outline of a ball that stays a circle;
   6. the colour clock: one close-packed layer in its three stacking colours at the time of a spinning hole;
@@ -15,12 +16,16 @@ three standard axioms, or the generator stops:
   8. the horizon: light cones of the Kerr metric in ingoing coordinates tipping over where Δ changes sign;
   9. a Gowdy spike: the velocity of every point of space narrowing to a jump of height 2 − 2v.
 No library, no network. Run from the repo root with /usr/bin/python3."""
-import html, json, os, re, sys
+import html, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 OUT = P('dag', 'viewer', 'gallery.html')
 AXF = P('dag', 'viewer', 'dec25.axioms.out')
+# the gallery's own record, for the names the day page does not list; `--axioms` rewrites it (one Lean process, under scripts/memguard.sh)
+GAX = P('dag', 'viewer', 'gallery.axioms.out')
+GIMPORTS = ['Vendor.Whole.Dec26.GeneratorSquare.Square', 'Vendor.Whole.Dec24.GravityLaw.Evolution', 'Vendor.Whole.Dec24.GravityLaw.WaveBasis.Laplacian',
+            'Vendor.Whole.Dec22.HartnollAdelic.WaveCount']
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 sys.path.insert(0, P('scripts'))
 import viewer_nav
@@ -37,6 +42,9 @@ LEAN = {
                'RH.LensDet.row_det', 'RH.LensSturm.chain_index'],
     'sky': ['RH.PenroseSky.sky_moebius', 'RH.PenroseSky.ball_stays_round', 'RH.PenroseSky.boost_sky', 'RH.PenroseSky.vacuum_sky',
             'RH.PenroseSky.rp_iff_sky_turns'],
+    'waves': ['RH.GravityLaw.Root.generator_sq', 'RH.GravityLaw.Root.evolution_generator', 'RH.GravityLaw.Root.gen_sq_graph',
+              'RH.GravityLaw.WaveBasis.closure_lapOp', 'RH.GravityLaw.WaveBasis.lapOp_essentially_selfAdjoint', 'RH.GravityLaw.Evolution.WaveFamily.U_group',
+              'RH.GravityLaw.Evolution.WaveFamily.energy_spectrum', 'RH.GravityLaw.Evolution.WaveFamily.born_probability', 'RH.BilliardBound.exists_heckeWave_seq'],
     'clock': ['RH.ColourStack.clock_rate', 'RH.ColourStack.clock_bijOn', 'RH.ColourStack.spin_is_colour', 'RH.ColourStack.colours_make_disc',
               'RH.ColourStack.never_balanced', 'RH.ColourStack.rate_is_hand', 'RH.ColourStack.hand_from_colours'],
     'primon': ['RH.HolePrimon.shells', 'RH.HolePrimon.bright_flip', 'RH.HolePrimon.gas', 'RH.HolePrimon.time_reversal', 'RH.HolePrimon.silent',
@@ -50,9 +58,22 @@ LEAN = {
 
 def axioms():
     ax = {}
-    for m in re.finditer(r"'(\S+)' depends on axioms: \[([^\]]*)\]", open(AXF, encoding='utf-8').read(), re.S):
-        ax[m.group(1)] = sorted(a.strip() for a in m.group(2).replace('\n', ' ').split(',') if a.strip())
+    for f in (AXF, GAX):
+        if not os.path.exists(f):
+            continue
+        for m in re.finditer(r"'(\S+)' depends on axioms: \[([^\]]*)\]", open(f, encoding='utf-8').read(), re.S):
+            ax.setdefault(m.group(1), sorted(a.strip() for a in m.group(2).replace('\n', ' ').split(',') if a.strip()))
     return ax
+
+
+def run_axioms(names):
+    """`#print axioms` on the names the day page's record lacks, with the gallery's imports; writes GAX."""
+    src = '\n'.join('import ' + m for m in GIMPORTS) + '\n' + '\n'.join('#print axioms ' + n for n in names) + '\n'
+    cmd = ['sh', P('scripts', 'memguard.sh'), '1500', '0', '1800', 'lake', 'env', 'lean', '--stdin']
+    r = subprocess.run(cmd, input=src, capture_output=True, text=True, cwd=ROOT)
+    with open(GAX, 'w', encoding='utf-8') as h:
+        h.write(r.stdout + r.stderr)
+    print(f'gallery: #print axioms on {len(names)} theorems, exit {r.returncode}; wrote {os.path.relpath(GAX, ROOT)}')
 
 
 def tau_upto(N):
@@ -75,13 +96,16 @@ def tau_upto(N):
 
 
 def main():
+    if '--axioms' in sys.argv:
+        day = axioms()
+        run_axioms([n for v in LEAN.values() for n in v if n not in day])
     ax = axioms()
     badges = {}
     for key, names in LEAN.items():
         for n in names:
             a = ax.get(n)
             if a is None or not set(a) <= STD:
-                sys.exit(f'gallery: {n} has no standard axiom line in {os.path.relpath(AXF, ROOT)}')
+                sys.exit(f'gallery: {n} has no standard axiom line in {os.path.relpath(AXF, ROOT)} or {os.path.relpath(GAX, ROOT)}; run with --axioms')
             badges[n] = a
     N = 2000
     t = tau_upto(N)
@@ -133,7 +157,7 @@ main{max-width:1180px}
 <body>
 <header>
   <h1>Gallery</h1>
-  <nav class="sec"><a href="#holes">The half-plane of holes</a><a href="#e8">E₈</a><a href="#billiard">The Mixmaster billiard</a><a href="#frieze">A frieze</a><a href="#sky">Penrose's sky</a><a href="#clock">Colour clock</a><a href="#primon">Primon gas</a><a href="#horizon">Horizon</a><a href="#spike">Spike</a></nav>
+  <nav class="sec"><a href="#holes">The half-plane of holes</a><a href="#e8">E₈</a><a href="#billiard">The Mixmaster billiard</a><a href="#waves">Waves on the table</a><a href="#frieze">A frieze</a><a href="#sky">Penrose's sky</a><a href="#clock">Colour clock</a><a href="#primon">Primon gas</a><a href="#horizon">Horizon</a><a href="#spike">Spike</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <main>
@@ -191,6 +215,25 @@ run long enough, it fills the table with the hyperbolic measure, denser near the
 its Liouville measure of total mass π²/3, the ergodicity of the BKL map and the Gauss map, mixing at the rate (5/6)ⁿ, and, for almost every <i>u</i>, eras of length
 <i>k</i> with frequency log₂(1 + 1/(<i>k</i>(<i>k</i> + 2))), the law in the inset.</p>
 <div class="chk" id="bChk"></div></div><div class="thm" id="bThm"></div></div>
+</section>
+
+<section class="pic" id="waves"><h2>Waves on the billiard table: the generator squared is the Laplacian less a quarter</h2>
+<p class="sub">Quantized, the Mixmaster billiard is a wave on the same table, the Wheeler–DeWitt state of the universe near its singularity. Its evolution in the time log s is generated by an operator whose square is the table's Laplacian less a quarter, on every state of L² (Root I, item 4).</p>
+<div class="stage"><canvas id="cW"></canvas></div>
+<div class="bar"><button id="wPlay">❚❚ pause</button><button id="wNext">next wave</button><button id="wPack">a state that moves</button><label>time τ <input id="wTau" type="range" min="0" max="6" step="0.002" value="0"></label><span class="mono" id="wOut"></span></div>
+<div class="cap"><div>
+<p>The waves are the odd Hecke–Maass forms of level one, the states that vanish on the table's three walls: ψ(<i>z</i>) = Σ <i>c<sub>n</sub></i> √<i>y</i> <i>K<sub>iγ</sub></i>(2π<i>ny</i>) sin(2π<i>nx</i>),
+<i>c</i>₁ = 1. The page finds them itself, by Hejhal's method. It asks that ψ at points below the table equal ψ at their images in it, solves for the <i>c<sub>n</sub></i> at each trial
+γ, and keeps the γ at which the coefficients come out multiplicative, <i>c</i>₂<i>c</i>₃ = <i>c</i>₆ and <i>c</i>₄ = <i>c</i>₂² − 1, as a Hecke wave's must. The search is drawn bottom
+right: nine waves lie below γ = 22, the first at 9.5337, and every one is above the gap √(4π² − ¼) that the tree proves.</p>
+<p>Each wave ψ<sub>j</sub> is an eigenfunction of the Laplacian with the eigenvalue ¼ + γ<sub>j</sub>², and the generator of the evolution multiplies it by γ<sub>j</sub>:
+<i>U</i>(τ)ψ<sub>j</sub> = <i>e</i><sup>−iγ<sub>j</sub>τ</sup>ψ<sub>j</sub>. So a single wave only breathes, Re <i>U</i>(τ)ψ<sub>j</sub> = cos(γ<sub>j</sub>τ) ψ<sub>j</sub>, and stays where it is; a state made of
+several moves, its Born density |<i>U</i>(τ)<i>f</i>|² sloshing over the table while its total stays one. Top right, the identity in the basis: every wave sits on the parabola
+Laplacian = generator² + ¼. What the tree proves is the statement about operators, domains included: a state is in the domain of the closed Laplacian exactly when it
+and its image are in the domain of the generator, and there Δ = energy² + ¼; the generator is self-adjoint and non-negative, and the evolution is a unitary group.</p>
+<p class="note">Drawn in <i>x</i> and log <i>y</i>, so that the cusp fits; the left half is the mirror, where the wave is −ψ. Click a dot to choose a wave, or click the table to place a
+state there and watch it move.</p>
+<div class="chk" id="wChk">The search runs when this picture comes into view.</div></div><div class="thm" id="wThm"></div></div>
 </section>
 
 <section class="pic" id="frieze"><h2>A frieze of Conway and Coxeter</h2>
@@ -927,6 +970,146 @@ const mob = (m, z) => { const [a, b, c, d] = m, nr = a * z[0] + b, ni = a * z[1]
   $('kV').oninput = () => { V = +$('kV').value; checks(); draw(); };
   $('kT').oninput = () => { T = +$('kT').value; anim.pause(); draw(); };
   const anim = looper('kPlay', () => { if (hold > 0) { hold--; if (!hold) T = 0; } else { T += 0.025; if (T >= 14) { T = 14; hold = 90; } } $('kT').value = T; draw(); });
+  addEventListener('resize', () => { build(); draw(); }); draw();
+})();
+
+/* ---------------- 10. waves on the table ---------------- */
+(function () {
+  // ten-point Gauss–Legendre
+  const GL = (() => { const N = 10, xs = [], ws = []; const leg = x => { let p0 = 1, p1 = x; for (let k = 2; k <= N; k++) { const p2 = ((2 * k - 1) * x * p1 - (k - 1) * p0) / k; p0 = p1; p1 = p2; } return [p1, N * (x * p1 - p0) / (x * x - 1)]; };
+    for (let i = 1; i <= N; i++) { let x = Math.cos(Math.PI * (i - 0.25) / (N + 0.5)); for (let it = 0; it < 100; it++) { const [p, dp] = leg(x), dx = p / dp; x -= dx; if (Math.abs(dx) < 1e-16) break; }
+      const dp = leg(x)[1]; xs.push(x); ws.push(2 / ((1 - x * x) * dp * dp)); } return {xs, ws}; })();
+  // k(R, x) = e^{πR/2} K_{iR}(x) = e^{Rδ} Re ∫_0^∞ e^{−x sin δ cosh t} e^{i(Rt − x cos δ sinh t)} dt: the contour turned by π/2 − δ, so that nothing cancels
+  function kb(R, x, del = 0.3, pw = 0.1) { const a = x * Math.sin(del), b = x * Math.cos(del), T = Math.acosh(Math.max(1.0001, 46 / a)); let s = 0;
+    for (let p = 0; p * pw < T; p++) for (let i = 0; i < 10; i++) { const t = p * pw + pw * (GL.xs[i] + 1) / 2; s += GL.ws[i] * Math.exp(-a * Math.cosh(t)) * Math.cos(R * t - b * Math.sinh(t)); }
+    return Math.exp(R * del) * s * pw / 2; }
+  function kStraight(R, x) { let s = 0; const T = Math.acosh(46 / x + 1), pw = 0.01; for (let p = 0; p * pw < T; p++) for (let i = 0; i < 10; i++) { const t = p * pw + pw * (GL.xs[i] + 1) / 2; s += GL.ws[i] * Math.exp(-x * Math.cosh(t)) * Math.cos(R * t); }
+    return Math.exp(Math.PI * R / 2) * s * pw / 2; }
+  // into the fundamental domain |x| ≤ ½, |z| ≥ 1 by the modular group
+  const reduce = (x, y) => { for (let k = 0; k < 300; k++) { x -= Math.round(x); const q = x * x + y * y; if (q < 1 - 1e-14) { x = -x / q; y = y / q; } else break; } return [x, y]; };
+  // Hejhal's method for the odd waves ψ(z) = Σ cₙ √y K_{iR}(2πny) sin(2πnx), c₁ = 1: ψ at the points of height Y below the domain equals ψ at their images in it
+  const Y = 0.6, MofR = R => Math.ceil((Math.PI * R / 2 + 34) / (2 * Math.PI * Y)), ptsC = {};
+  const ptsFor = Q => ptsC[Q] || (ptsC[Q] = Array.from({length: Q}, (_, i) => { const x = (i + 0.5) / (2 * Q), [xs, ys] = reduce(x, Y); return {x, xs, ys}; }));
+  function solve(R) { const M = MofR(R), Q = M + 6, pts = ptsFor(Q);
+    const kY = Array.from({length: M}, (_, n) => Math.sqrt(Y) * kb(R, 2 * Math.PI * (n + 1) * Y));
+    const kz = pts.map(p => Array.from({length: M}, (_, l) => Math.sqrt(p.ys) * kb(R, 2 * Math.PI * (l + 1) * p.ys) * Math.sin(2 * Math.PI * (l + 1) * p.xs)));
+    const sn = Array.from({length: M}, (_, n) => pts.map(p => Math.sin(2 * Math.PI * (n + 1) * p.x)));
+    const V = Array.from({length: M}, (_, n) => Array.from({length: M}, (_, l) => { let s = 0; for (let m = 0; m < Q; m++) s += kz[m][l] * sn[n][m]; return (n === l ? kY[n] : 0) - 2 / Q * s; }));
+    const N = M - 1, A = [], b = []; for (let n = 1; n < M; n++) { A.push(V[n].slice(1)); b.push(-V[n][0]); }
+    for (let c = 0; c < N; c++) { let pv = c; for (let r = c + 1; r < N; r++) if (Math.abs(A[r][c]) > Math.abs(A[pv][c])) pv = r; [A[c], A[pv]] = [A[pv], A[c]]; [b[c], b[pv]] = [b[pv], b[c]];
+      for (let r = c + 1; r < N; r++) { const f = A[r][c] / A[c][c]; for (let k = c; k < N; k++) A[r][k] -= f * A[c][k]; b[r] -= f * b[c]; } }
+    const x = Array(N).fill(0); for (let r = N - 1; r >= 0; r--) { let s = b[r]; for (let k = r + 1; k < N; k++) s -= A[r][k] * x[k]; x[r] = s / A[r][r]; }
+    return [1].concat(x); }
+  const hecke = c => c[1] * c[2] - c[5];                                 // c₂c₃ − c₆, zero for a Hecke wave
+  function evalW(w, x, y) { const [xs, ys] = reduce(x, y); let s = 0; for (let n = 1; n <= w.c.length; n++) s += w.c[n - 1] * kb(w.R, 2 * Math.PI * n * ys) * Math.sin(2 * Math.PI * n * xs); return Math.sqrt(ys) * s; }
+  // the picture's grid: x ∈ [−½, ½], v = log y from log 0.85 to log 5.2
+  const NX = 200, NV = 360, V0 = Math.log(0.85), V1 = Math.log(5.2), dx = 1 / NX, dv = (V1 - V0) / NV;
+  const inside = new Uint8Array(NX * NV); for (let j = 0; j < NV; j++) { const y = Math.exp(V0 + (j + 0.5) * dv); for (let i = 0; i < NX; i++) { const x = -0.5 + (i + 0.5) * dx; inside[j * NX + i] = x * x + y * y >= 1 ? 1 : 0; } }
+  function gridWave(w) { const M = w.c.length, g = new Float32Array(NX * NV), sn = Array.from({length: M}, (_, n) => Array.from({length: NX}, (_, i) => Math.sin(2 * Math.PI * (n + 1) * (-0.5 + (i + 0.5) * dx))));
+    let nrm = 0; for (let j = 0; j < NV; j++) { const y = Math.exp(V0 + (j + 0.5) * dv), ks = Array.from({length: M}, (_, n) => w.c[n] * kb(w.R, 2 * Math.PI * (n + 1) * y)), sy = Math.sqrt(y);
+      for (let i = 0; i < NX; i++) { if (!inside[j * NX + i]) continue; let s = 0; for (let n = 0; n < M; n++) s += ks[n] * sn[n][i]; const v = sy * s; g[j * NX + i] = v; if (i >= NX / 2) nrm += v * v * dx * dv / y; } }
+    w.nrm = Math.sqrt(nrm); for (let k = 0; k < g.length; k++) g[k] /= w.nrm; w.g = g; let mx = 0; for (let k = 0; k < g.length; k++) mx = Math.max(mx, Math.abs(g[k])); w.mx = mx;
+    // its nodal lines: the zero set, cell by cell (grid coordinates i + ½, j + ½)
+    const seg = []; for (let j = 0; j + 1 < NV; j++) for (let i = 0; i + 1 < NX; i++) { const k = j * NX + i, ks = [k, k + 1, k + NX + 1, k + NX]; if (ks.some(q => !inside[q])) continue;
+      const v = ks.map(q => g[q]), P = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]], cut = [];
+      for (let e = 0; e < 4; e++) { const a = v[e], b = v[(e + 1) % 4]; if ((a < 0) !== (b < 0)) { const t = a / (a - b), p0 = P[e], p1 = P[(e + 1) % 4]; cut.push([p0[0] + t * (p1[0] - p0[0]), p0[1] + t * (p1[1] - p0[1])]); } }
+      if (cut.length === 2) seg.push(cut[0].concat(cut[1])); else if (cut.length === 4) { seg.push(cut[0].concat(cut[1])); seg.push(cut[2].concat(cut[3])); } }
+    w.nodes = seg; }
+  // the search, done a little at a time
+  const R0 = 7, R1 = 22.05, DR = 0.1, scan = [], brackets = [], waves = [], spurious = [];
+  let phase = 'wait', si = 0, bi = 0, wi = 0, checkHTML = '';
+  function work(ms) { const t0 = performance.now(); while (performance.now() - t0 < ms) {
+    if (phase === 'scan') { const R = R0 + si * DR; if (R > R1) { for (let i = 1; i < scan.length; i++) if (scan[i - 1].h * scan[i].h < 0) brackets.push({a: scan[i - 1].R, fa: scan[i - 1].h, b: scan[i].R, fb: scan[i].h, it: 0}); phase = 'refine'; continue; }
+      const c = solve(R); scan.push({R, h: hecke(c), hr: Math.abs(hecke(c)) / (Math.abs(c[1] * c[2]) + Math.abs(c[5]) + 1e-300)}); si++; }
+    else if (phase === 'refine') { if (bi >= brackets.length) { phase = 'grid'; continue; } const B = brackets[bi], m = B.b - B.fb * (B.b - B.a) / (B.fb - B.fa), c = solve(m), fm = hecke(c);
+      if (fm * B.fb < 0) { B.a = B.b; B.fa = B.fb; } else B.fa /= 2; B.b = m; B.fb = fm; B.it++;
+      const rel = Math.abs(c[3] - (c[1] ** 2 - 1));
+      if ((Math.abs(B.b - B.a) < 1e-6 && rel > 1e-3) || B.it > 60) { spurious.push(m); bi++; }
+      else if (Math.abs(B.b - B.a) < 1e-12 || fm === 0) { if (rel < 1e-8) waves.push({R: m, c, rel, h: Math.abs(fm)}); else spurious.push(m); bi++; } }
+    else if (phase === 'grid') { if (wi >= waves.length) { phase = 'checks'; continue; } gridWave(waves[wi]); wi++; }
+    else if (phase === 'checks') { checks(); phase = 'ready'; pick(0); }
+    else break; } }
+  function checks() {
+    let rnd = 9; const rr = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+    const zs = Array.from({length: 24}, () => { let x, y; do { x = 0.02 + 0.46 * rr(); y = 0.9 + 1.6 * rr(); } while (x * x + y * y < 1.02); return [x, y]; });
+    let dH = 0, dS = 0, dRel = 0;
+    waves.forEach(w => { const sc = w.mx * w.nrm; dRel = Math.max(dRel, w.rel, w.h);
+      zs.forEach(([x, y]) => { const f = evalW(w, x, y);
+        // the Lean's Hecke clause at p = 2, 3: ψ(pz) + Σ_{j<p} ψ((z + j)/p) = λₚ ψ(z), λₚ = √p cₚ
+        [2, 3].forEach((p, k) => { let s = evalW(w, p * x, p * y); for (let j = 0; j < p; j++) s += evalW(w, (x + j) / p, y / p); dH = Math.max(dH, Math.abs(s - Math.sqrt(p) * w.c[p - 1] * f) / sc); });
+        // ψ(−1/z) = ψ(z), the series summed where it is, without pulling back
+        if (x * x + y * y < 1.6) { const q = x * x + y * y, xm = -x / q, ym = y / q; let s = 0; for (let n = 1; n <= w.c.length; n++) s += w.c[n - 1] * kb(w.R, 2 * Math.PI * n * ym) * Math.sin(2 * Math.PI * n * xm); dS = Math.max(dS, Math.abs(Math.sqrt(ym) * s - f) / sc); } }); });
+    let dO = 0; for (let a = 0; a < waves.length; a++) for (let b = a + 1; b < waves.length; b++) { let s = 0; for (let j = 0; j < NV; j++) { const y = Math.exp(V0 + (j + 0.5) * dv); for (let i = NX / 2; i < NX; i++) { const k = j * NX + i; s += waves[a].g[k] * waves[b].g[k] * dx * dv / y; } } dO = Math.max(dO, Math.abs(s)); }
+    const gap = Math.sqrt(4 * Math.PI ** 2 - 0.25), above = waves.every(w => w.R >= gap);
+    // the evolution keeps the total: ∫ |U(τ)f|² over the table, f placed at z₀, against Σ aⱼ²
+    const a0 = waves.map(w => evalW(w, z0[0], z0[1]) / w.nrm), tot = a0.reduce((s, a) => s + a * a, 0); let dU = 0;
+    [0, 0.5, 1, 2, 4].forEach(tt => { let s = 0; for (let j = 0; j < NV; j++) { const y = Math.exp(V0 + (j + 0.5) * dv); for (let i = NX / 2; i < NX; i++) { const k = j * NX + i; let re = 0, im = 0;
+      waves.forEach((w, q) => { re += a0[q] * Math.cos(w.R * tt) * w.g[k]; im -= a0[q] * Math.sin(w.R * tt) * w.g[k]; }); s += (re * re + im * im) * dx * dv / y; } } dU = Math.max(dU, Math.abs(s / tot - 1)); });
+    checkHTML = `<b>✓</b> K₀(1) = ${kb(0, 1).toFixed(12)} on the turned contour (it is 0.421024438241), and the turned and straight contours agree to ${Math.abs(kb(5, 8) / kStraight(5, 8) - 1).toExponential(0)} at R = 5, x = 8. ` +
+      `${waves.length} odd waves with R < 22, all above √(4π² − ¼) = ${gap.toFixed(4)} (${above}); for each, c₂c₃ = c₆ and c₄ = c₂² − 1 to ${dRel.toExponential(0)}, ` +
+      `the Hecke clause ψ(pz) + Σ ψ((z + j)/p) = √p cₚ ψ(z) at p = 2, 3 to ${dH.toExponential(0)} and ψ(−1/z) = ψ(z) to ${dS.toExponential(0)} of their size at 24 points; ` +
+      `the normalised waves are orthogonal on the table to ${dO.toExponential(0)} on the drawing's grid, and a state's total ∫|U(τ)f|² stays one to ${dU.toExponential(0)} at τ = 0, ½, 1, 2, 4. The ${spurious.length} other zeros of c₂c₃ − c₆ fail c₄ = c₂² − 1 and are not waves.`; }
+  let S, pal, sel = 0, mode = 'wave', tau = 0, z0 = [0.26, 1.35], amp = null, img = null, imc = null, imd = null, hitDots = [];
+  function pick(k) { sel = Math.max(0, Math.min(waves.length - 1, k)); mode = 'wave'; }
+  function packet(x, y) { z0 = [x, y]; amp = waves.map(w => evalW(w, x, y) / w.nrm); mode = 'packet'; }
+  function build() { S = setup('cW', 0.56); pal = PAL(); imc = document.createElement('canvas'); imc.width = NX; imc.height = NV; imd = imc.getContext('2d'); img = imd.createImageData(NX, NV); }
+  const rgb = c => rgba(c, 1).match(/[\d.]+/g).slice(0, 3).map(Number);
+  function draw() {
+    const g = S.g, W = S.W, H = S.H; g.fillStyle = pal.panel; g.fillRect(0, 0, W, H);
+    // the domain, in x and log y
+    const dh = H - 70, dw = dh / (V1 - V0), ox = 54, oy = 34, DX = x => ox + (x + 0.5) * dw, DY = y => oy + dh * (V1 - Math.log(y)) / (V1 - V0);
+    if (phase === 'ready' && waves.length) { const d = img.data, cr = rgb(pal.hi), cb = rgb(pal.matter), cg = rgb(pal.photon);
+      let coef, mx = 1; if (mode === 'wave') { const w = waves[sel]; coef = waves.map((_, j) => j === sel ? Math.cos(w.R * tau) : 0); mx = w.mx; }
+      else { coef = null; }
+      let dmax = 0; const dens = mode === 'packet' ? new Float32Array(NX * NV) : null;
+      if (dens) { const re = waves.map((w, j) => amp[j] * Math.cos(w.R * tau)), im = waves.map((w, j) => -amp[j] * Math.sin(w.R * tau));
+        for (let k = 0; k < NX * NV; k++) { if (!inside[k]) continue; let a = 0, b = 0; for (let j = 0; j < waves.length; j++) { const v = waves[j].g[k]; a += re[j] * v; b += im[j] * v; } dens[k] = a * a + b * b; dmax = Math.max(dmax, dens[k]); } }
+      for (let j = 0; j < NV; j++) for (let i = 0; i < NX; i++) { const k = j * NX + i, o = 4 * ((NV - 1 - j) * NX + i); if (!inside[k]) { d[o + 3] = 0; continue; }
+        if (mode === 'wave') { const v = coef[sel] * waves[sel].g[k] / mx, c = v > 0 ? cr : cb; d[o] = c[0]; d[o + 1] = c[1]; d[o + 2] = c[2]; d[o + 3] = 255 * Math.min(1, Math.pow(Math.abs(v), 0.75)); }
+        else { const v = dens[k] / dmax; d[o] = cg[0]; d[o + 1] = cg[1]; d[o + 2] = cg[2]; d[o + 3] = 255 * Math.min(1, Math.pow(v, 0.6)); } }
+      imd.putImageData(img, 0, 0); g.imageSmoothingEnabled = true; g.drawImage(imc, DX(-0.5), oy, dw, dh);
+      if (mode === 'wave') { const GXp = gi => DX(-0.5) + (gi + 0.5) / NX * dw, GYp = gj => oy + dh - (gj + 0.5) / NV * dh; g.beginPath(); waves[sel].nodes.forEach(([a, b, c, e]) => { g.moveTo(GXp(a), GYp(b)); g.lineTo(GXp(c), GYp(e)); });
+        g.strokeStyle = rgba(pal.ink, 0.7); g.lineWidth = 1; g.stroke(); } }
+    // walls: Re z = 0 (the table's wall), Re z = ±½, |z| = 1
+    g.strokeStyle = rgba(pal.ink, 0.75); g.lineWidth = 1.4; g.beginPath(); g.moveTo(DX(-0.5), DY(5.2)); g.lineTo(DX(-0.5), DY(Math.sqrt(3) / 2));
+    for (let k = 0; k <= 80; k++) { const t = 2 * Math.PI / 3 - (Math.PI / 3) * k / 80; g.lineTo(DX(Math.cos(t)), DY(Math.sin(t))); } g.lineTo(DX(0.5), DY(5.2)); g.stroke();
+    g.setLineDash([3, 4]); g.beginPath(); g.moveTo(DX(0), DY(1)); g.lineTo(DX(0), DY(5.2)); g.strokeStyle = rgba(pal.ink, 0.45); g.stroke(); g.setLineDash([]);
+    g.fillStyle = pal.muted; g.font = '10.5px ' + css('--mono'); [1, 2, 3, 4, 5].forEach(y => g.fillText(y, ox - 16, DY(y) + 4)); g.fillText('y', ox - 16, oy - 6);
+    g.font = '11px ' + css('--sans'); g.fillText('mirror', DX(-0.36), H - 18); g.fillText('the table', DX(0.12), H - 18);
+    if (mode === 'packet') { g.beginPath(); g.arc(DX(z0[0]), DY(z0[1]), 5, 0, 2 * Math.PI); g.strokeStyle = pal.ink; g.lineWidth = 1.5; g.stroke(); }
+    // the spectrum: each wave at (γ, ¼ + γ²), on the parabola
+    const sx0 = DX(0.5) + 70, sx1 = W - 24, sy0 = 46, sy1 = H * 0.56, G1 = 23, GX = v => sx0 + (sx1 - sx0) * v / G1, MY = v => sy1 - (sy1 - sy0) * v / (0.25 + G1 * G1), gap = Math.sqrt(4 * Math.PI ** 2 - 0.25);
+    g.fillStyle = rgba(pal.ink, 0.05); g.fillRect(GX(0), sy0, GX(gap) - GX(0), sy1 - sy0); g.strokeStyle = pal.line; g.lineWidth = 1; g.strokeRect(sx0, sy0, sx1 - sx0, sy1 - sy0);
+    g.beginPath(); for (let k = 0; k <= 120; k++) { const v = G1 * k / 120; k ? g.lineTo(GX(v), MY(0.25 + v * v)) : g.moveTo(GX(v), MY(0.25 + v * v)); } g.strokeStyle = rgba(pal.accent, 0.7); g.lineWidth = 1.6; g.stroke();
+    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText('no wave below √(4π² − ¼)', GX(0.4), sy0 + 16); g.fillText('generator γ →', sx1 - 92, sy1 + 30); g.fillText('Laplacian ¼ + γ²', sx0 + 4, sy0 - 6);
+    [0, 5, 10, 15, 20].forEach(v => g.fillText(v, GX(v) - 4, sy1 + 16));
+    hitDots = []; waves.forEach((w, j) => { const x = GX(w.R), y = MY(0.25 + w.R * w.R), on = mode === 'wave' && j === sel || mode === 'packet';
+      g.beginPath(); g.arc(x, y, on ? 6.5 : 5, 0, 2 * Math.PI); g.fillStyle = mode === 'wave' && j === sel ? pal.photon : pal.ink; g.fill(); g.lineWidth = 1.5; g.strokeStyle = pal.panel; g.stroke(); hitDots.push([x, y, j]);
+      g.beginPath(); g.moveTo(x, sy1); g.lineTo(x, sy1 - 7); g.strokeStyle = pal.ink; g.stroke(); });
+    // the search: |c₂c₃ − c₆| against R
+    const qy0 = H * 0.66, qy1 = H - 34, QX = R => sx0 + (sx1 - sx0) * R / G1, QY = l => qy0 + (qy1 - qy0) * (0.5 - l) / 15;
+    g.strokeStyle = pal.line; g.strokeRect(sx0, qy0, sx1 - sx0, qy1 - qy0);
+    g.beginPath(); scan.forEach((p, i) => { const l = Math.max(-14, Math.min(0.5, Math.log10(p.hr + 1e-300))); i ? g.lineTo(QX(p.R), QY(l)) : g.moveTo(QX(p.R), QY(l)); }); g.strokeStyle = rgba(pal.matter, 0.9); g.lineWidth = 1.2; g.stroke();
+    waves.forEach(w => { g.beginPath(); g.moveTo(QX(w.R), QY(0.5)); g.lineTo(QX(w.R), QY(-14)); g.strokeStyle = rgba(pal.photon, 0.35); g.lineWidth = 1; g.stroke(); g.beginPath(); g.arc(QX(w.R), QY(-14), 4, 0, 2 * Math.PI); g.fillStyle = pal.photon; g.fill(); });
+    spurious.forEach(R => { g.strokeStyle = pal.muted; g.lineWidth = 1.2; g.beginPath(); g.moveTo(QX(R) - 3, QY(-12.5) - 3); g.lineTo(QX(R) + 3, QY(-12.5) + 3); g.moveTo(QX(R) + 3, QY(-12.5) - 3); g.lineTo(QX(R) - 3, QY(-12.5) + 3); g.stroke(); });
+    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText('the search: how far c₂c₃ is from c₆, log₁₀ |c₂c₃ − c₆|/(|c₂c₃| + |c₆|), against R; gold, the waves; ×, zeros that are not', sx0 + 4, qy0 - 6);
+    // titles
+    g.fillStyle = pal.ink; g.font = '12.5px ' + css('--sans');
+    if (phase !== 'ready') g.fillText(phase === 'wait' ? 'scroll here to start the search' : phase === 'scan' ? `searching the table's tones: R = ${(R0 + si * DR).toFixed(2)}` : phase === 'refine' ? `sharpening tone ${bi + 1} of ${brackets.length}` : 'drawing the waves', 14, 20);
+    else if (mode === 'wave') { const w = waves[sel]; g.fillText(`wave ${sel + 1} of ${waves.length}: γ = ${w.R.toFixed(8)}, Laplacian ¼ + γ² = ${(0.25 + w.R * w.R).toFixed(4)}; Re U(τ)ψ = cos(γτ) ψ, τ = ${tau.toFixed(2)}`, 14, 20); }
+    else g.fillText(`a state placed at z = ${z0[0].toFixed(2)} + ${z0[1].toFixed(2)}i: its Born density |U(τ)f|² on the table, τ = ${tau.toFixed(2)}`, 14, 20);
+    $('wOut').textContent = 'τ = ' + tau.toFixed(2);
+    if (phase === 'ready' && checkHTML) { $('wChk').innerHTML = checkHTML; checkHTML = ''; }
+  }
+  build(); thms('wThm', 'waves');
+  new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && phase === 'wait') phase = 'scan'; }), {rootMargin: '500px'}).observe($('cW'));
+  $('cW').addEventListener('click', ev => { if (phase !== 'ready') return; const r = $('cW').getBoundingClientRect(), px = ev.clientX - r.left, py = ev.clientY - r.top;
+    const hit = hitDots.find(([x, y]) => Math.hypot(x - px, y - py) < 9); if (hit) { pick(hit[2]); draw(); return; }
+    const dh = S.H - 70, dw = dh / (V1 - V0), x = (px - 54) / dw - 0.5, y = Math.exp(V1 - (py - 34) / dh * (V1 - V0)); if (Math.abs(x) <= 0.5 && x * x + y * y >= 1 && y < 5.2) { packet(x, y); tau = 0; draw(); } });
+  $('wNext').onclick = () => { if (phase === 'ready') { pick((sel + 1) % waves.length); draw(); } };
+  $('wPack').onclick = () => { if (phase === 'ready') { packet(z0[0], z0[1]); tau = 0; draw(); } };
+  $('wTau').oninput = () => { tau = +$('wTau').value; anim.pause(); draw(); };
+  const anim = looper('wPlay', () => { if (phase !== 'ready') { if (phase !== 'wait') work(14); draw(); return; } tau += mode === 'wave' ? 0.0025 : 0.006; if (tau > 6) tau = 0; $('wTau').value = tau; draw(); });
   addEventListener('resize', () => { build(); draw(); }); draw();
 })();
 </script>
