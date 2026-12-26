@@ -1531,3 +1531,9 @@ Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 all-plus form is one pentadiagonal Toeplitz matrix, factored by its symbol `(1 + z + z²)(1 + z⁻²)` into the hexagonal
 (period 3) and quarter-turn (period 4) pieces, and its determinant repeats with period 6 in `n` (`ladder_periodic`,
 `ladder_det_mod6`, every `n`). Not joined: the signatures and the frame lattices `II_{10χ−2, 2χ−2}` of the det-1 rungs (Sage only).
+
+**And its lattices (Tom: "prove the signatures and frame lattices too"),** `GrassmannCluster/LadderLattice.lean`: twelve more
+vertices are an orthogonal sum, `penta (N + 12) ≅ penta N ⊕ penta 12` for every `N` (`penta_split`), and `penta 12 ≅ E₈ ⊕ U ⊕ U`,
+so six more particles add `E₈ ⊕ U ⊕ U` (`ladder_step`) and the rungs `Gr(3, 6χ + 2)` are `E₈^χ ⊕ U^(2χ−2)`, the frame
+lattices of signature `(10χ − 2, 2χ − 2)` (`frame_base`, `frame_step`, `frame_chi2`). Not joined: a map from these
+Grassmannians to elliptic surfaces themselves; the match is of lattices.

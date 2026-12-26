@@ -91,3 +91,15 @@ sums of the inverse coefficients, period 3 (`1/(1 + z + z²)`) and period 4 (`1/
 twelve terms they cancel, so the determinant has period 12 in `N`; **`ladder_periodic`**: `Gr(3, n)` and `Gr(3, n + 6)` have
 the same determinant for every `n ≥ 5`; `ladder_det_mod6`: `1, 3, 4, 3, 1, 0` by `b mod 6`. Not in Lean: the signatures
 (the negative directions growing by two per period) and the identification of the det-1 rungs with `II_{10χ−2, 2χ−2}`.
+
+### Signatures and frame lattices, in Lean (Tom: "prove the signatures and frame lattices too")
+`Vendor/Whole/Dec26/GrassmannCluster/LadderLattice.lean`, standard axioms. `IsoZ A B`: `B = Pᵀ A P` with `P` invertible over
+ℤ, renamed. **`penta_split`** (every `N`): `penta (N + 12) ≅ penta N ⊕ penta 12`, by the change of basis that moves the two
+seam vectors off the new block; the leftover `Bc · penta(12)⁻¹ · Bcᵀ` is zero because the top left `2 × 2` of
+`penta(12)⁻¹` vanishes (`Dinv_corner`), so the old block comes back unchanged. Base congruences (explicit `P`, kernel
+`decide`): `penta 2, 4, 6, 8, 10, 12 ≅ A₂, D₄, E₆, E₈, E₈ ⊕ 0², E₈ ⊕ U ⊕ U`. **`ladder_step`** (every `b`):
+`Gr(3, b + 10) ≅ Gr(3, b + 4) ⊕ (E₈ ⊕ U ⊕ U)`: ten positive and two negative directions per six particles (`U_split`:
+`(1, 1)`, `(1, −1)` of norms `2, −2`; `E₈` positive definite in the tree). **`frame_base`, `frame_step`**: the rung
+`Gr(3, 6χ + 2)` is `E₈ ⊕ (E₈ ⊕ U ⊕ U)^(χ−1) = E₈^χ ⊕ U^(2χ−2)` for every χ, the even unimodular lattice of signature
+`(10χ − 2, 2χ − 2)`, Shioda's frame lattice (up to sign); `frame_chi2`: `Gr(3, 14) ≅ E₈ ⊕ E₈ ⊕ U ⊕ U`. Still not in Lean:
+that this lattice *is* `⟨O, F⟩^⊥` of a surface (that is Shioda's theorem about surfaces; here it is the same lattice).

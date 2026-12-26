@@ -2,6 +2,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.GrassmannE8
 import Vendor.Whole.Dec26.GrassmannCluster.Triality
 import Vendor.Whole.Dec26.GrassmannCluster.Seam
 import Vendor.Whole.Dec26.GrassmannCluster.Ladder
+import Vendor.Whole.Dec26.GrassmannCluster.LadderLattice
 
 /-! The axioms of the GrassmannCluster theorems (`lake env lean Vendor/Whole/Dec26/GrassmannCluster/Axioms.lean`). -/
 
@@ -34,3 +35,14 @@ import Vendor.Whole.Dec26.GrassmannCluster.Ladder
 #print axioms RH.GrassmannCluster.ladder_periodic
 #print axioms RH.GrassmannCluster.ladder_det_mod6
 #print axioms RH.GrassmannCluster.allPlus_grid_2_4
+#print axioms RH.GrassmannCluster.IsoZ.trans
+#print axioms RH.GrassmannCluster.IsoZ.blocks
+#print axioms RH.GrassmannCluster.Dinv_corner
+#print axioms RH.GrassmannCluster.penta_split
+#print axioms RH.GrassmannCluster.penta12_E8UU
+#print axioms RH.GrassmannCluster.ladder_step
+#print axioms RH.GrassmannCluster.ladder_base
+#print axioms RH.GrassmannCluster.frame_base
+#print axioms RH.GrassmannCluster.frame_step
+#print axioms RH.GrassmannCluster.frame_chi2
+#print axioms RH.GrassmannCluster.U_split
