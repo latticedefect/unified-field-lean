@@ -1339,7 +1339,7 @@ classical counterpart of the `log n` of `no_uniform_time` (a parallel, not a joi
 
 Tom: "look at the newest paper donwloaded", "we have a substainial lean", "see if it comes out and then chase hilbert polya", "Build the
 bridge", "keep chasing hilbert polya", "Prove the eigen-equation". The paper is R. S. Laugesen, *Riemann zeta zeros as 1-d Dirac
-eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 154 theorems, standard axioms, no
+eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 168 theorems, standard axioms, no
 second reader.
 
 **What it comes to.** Hilbert–Pólya asks for an inner product in which an operator with the zeros as spectrum is self-adjoint. For
@@ -1380,7 +1380,15 @@ its completion is not `L²`, his non-normality.
   `norm_deriv_xiLine_le` (Cauchy's estimate on circles of radius `½`), `krein_weight_le`: the weights `|Ξ′(γ)|` decay like
   `e^{−y|γ|}` for every `y < π/4`, the half-width of the strip on which Pólya's kernel is analytic.
 
-**Not written.** Whether the rate `π/4` is attained (it is the `Γℝ` factor's; a matching lower bound needs `ζ′(ρ)` from below). The global parity `(−1)^{n+1}` at the
+- *The weights exactly* (`WeightExact`): `krein_weight_eq` (`|[Y_γ, Y_γ]_J| = (γ² + ¼)/2 · |Γℝ(½ + iγ)| · |ζ′(½ + iγ)|`),
+  `norm_Gammaℝ_mul` (`|Γℝ(½ + iγ)| |Γℝ(3/2 + iγ)| = √2/√cosh(πγ)`, Mathlib's `Γℝ(s)Γℝ(s + 1) = Γℂ(s)` with the tree's
+  `CohnElkies.norm_gamma_half_add_imaginary_sq`), `logratio` (`log|Γ(¾ + it)| − log|Γ(¼ + it)| = ½ log|t| + O(t⁻²)`, the mean
+  value theorem with `Zeta23.StirlingVert.re_digamma_stirling`), `log_norm_Gammaℝ_sq` (`|Γℝ(½ + iγ)|² = √(2π)/√(cosh(πγ)|γ|/2)
+  · e^{θ}`, `|θ| ≤ 12/γ²`), `hpForm_span_arith`, `hpForm_span_zeta`. The archimedean factor is `≈ |γ|^{7/4} e^{−π|γ|/4}`, so the
+  rate `π/4` is the archimedean factor's own; normalised by it, the metric is `∑ |b_γ|² |ζ′(ρ_γ)|`.
+
+**Not written.** Anything about `|ζ′(ρ)|` itself: whether it stays away from zero (simplicity, uniformly) and its
+moments (Gonek–Hejhal), which are what is left of the metric. The global parity `(−1)^{n+1}` at the
 `n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.
 
 ## 32. Ramanujan for the waves against the unitarity of Bianchi IX, 2026-12-26

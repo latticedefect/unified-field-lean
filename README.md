@@ -965,7 +965,12 @@ same object:
   Laugesen's non-normality in his own metric. The weights vanish exponentially, at every rate below `π/4`: Hardy's
   contour shift of Pólya's kernel to the line `Im w = ±y` gives `|Ξ(z)| ≤ C e^{−y|Re z|}` on the strip `|Im z| ≤ ½`,
   and Cauchy's estimate gives `|Ξ′(t)| ≤ C e^{−y|t|}` (`integral_shift`, `norm_xiLine_le`, `norm_deriv_xiLine_le`,
-  `krein_weight_le`): the half-width `π/4` of the strip where the kernel is analytic is the rate.
+  `krein_weight_le`): the half-width `π/4` of the strip where the kernel is analytic is the rate. Exactly, the weight is
+  `|Ξ′(γ)| = (γ² + ¼)/2 · |Γℝ(½ + iγ)| · |ζ′(½ + iγ)|` (`krein_weight_eq`), with `|Γℝ(½ + iγ)| |Γℝ(3/2 + iγ)| = √2/√cosh(πγ)`
+  exactly (`norm_Gammaℝ_mul`) and, from Zeta23's Stirling for the digamma function on vertical lines,
+  `|Γℝ(½ + iγ)|² = √(2π)/√(cosh(πγ)|γ|/2) · e^{θ}`, `|θ| ≤ 12/γ²` (`logratio`, `log_norm_Gammaℝ_sq`): so the archimedean
+  factor is `≈ |γ|^{7/4} e^{−π|γ|/4}`, the rate `π/4` is attained, and normalised by it the metric is `∑ |b_γ|² |ζ′(ρ_γ)|`
+  (`hpForm_span_arith`, `hpForm_span_zeta`): only the arithmetic factor is left.
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,
