@@ -3593,3 +3593,6 @@ night: `Vendor/Whole/Dec26/DiracTwistor/`. Tom: "we don't have dirac twistor in 
 The Kerr theorem and Dirac's equation constrain the same two directions of space-time. So one function `Φ` on twistor space does three things: its zeros are the light of the
 hole (`kerr_shear_free`), the residue of `1/Φ` is a massless spinor along that light (`kerr_spinor`), and the first component of that spinor is the hole's potential, `2M/r` at the
 complex distance (`kerr_potential_is_spinor`). The spin of the hole enters all three only through the place `ia`. Flat space; the curved equation and Carter's constant are next.
+
+The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
+exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing").

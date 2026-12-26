@@ -1487,6 +1487,12 @@ twistor does not change along the same two (`inc_apply`), and that is Dirac's eq
 `quadric_disc`; the first component is the tree's `g_tt + 1` (`kerr_potential_is_spinor`, on `kerr_dt_eq_re`). The gamma matrices of the thesis
 (`Framework.Relativity.DiracCliffordRep`) make it Dirac's own equation (`dirac_iff`).
 
+**The rotors** (Tom: "and our rotors seems like the same thing"; `RotorSpinor.lean`). A three-component rotor of `RH.RotorGap` is the direction of a spinor `(1, Y)`
+(`rotorOf`); the energy of two is the square of the bracket of `bracket_eq_interval` (`dotR_rotorOf`); `RotorGap.turn` is `SU(2)` at the half angle (`turn_A`, `turn_B`,
+`turn_C`), and `comm_AB`, `comm_AC` hold for the gamma matrices (`gam_comm`). A hole's two light directions are two rotors with `s₁ · s₂ = −1 + 2a² sin²θ/(r² + a²)`
+(`kerr_two_rotors`), opposite off the axis exactly at `a = 0`, and the outgoing one is the `K` of `MyersPerryVacuum.RotData` (`kerr_rotor_rel`). The rotor gap itself, a theorem on
+many coupled rotors in two dimensions, is not carried over.
+
 **Not joined.** Kerr's quadric as a two-index solution of the twistor equation (Walker and Penrose), which should give `KerrGeodesic`'s Carter constant;
 the photon and graviton of the hole from `1/Φ²`, `1/Φ³` against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.

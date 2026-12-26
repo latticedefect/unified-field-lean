@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec26.DiracTwistor.KerrSpinor
 import Vendor.Whole.Dec26.DiracTwistor.GammaMatrices
 import Vendor.Whole.Dec26.DiracTwistor.TwistorOperator
+import Vendor.Whole.Dec26.DiracTwistor.RotorSpinor
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -20,3 +21,14 @@ import Vendor.Whole.Dec26.DiracTwistor.TwistorOperator
 #print axioms RH.DiracTwistor.twistorEq_iff
 #print axioms RH.DiracTwistor.diracPart_twistor
 #print axioms RH.DiracTwistor.twistor_is_solution
+#print axioms RH.DiracTwistor.dotR_rotorOf
+#print axioms RH.DiracTwistor.dotR_eq_one_iff
+#print axioms RH.DiracTwistor.turn_A
+#print axioms RH.DiracTwistor.turn_B
+#print axioms RH.DiracTwistor.turn_C
+#print axioms RH.DiracTwistor.gam_comm
+#print axioms RH.DiracTwistor.kerr_rotor_out
+#print axioms RH.DiracTwistor.kerr_rotor_in
+#print axioms RH.DiracTwistor.kerr_rotor_rel
+#print axioms RH.DiracTwistor.kerr_two_rotors
+#print axioms RH.DiracTwistor.kerr_opposite_iff

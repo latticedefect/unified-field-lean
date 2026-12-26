@@ -13596,6 +13596,7 @@ import Vendor.Whole.Dec26.DiracTwistor.DiracTwistor
 import Vendor.Whole.Dec26.DiracTwistor.KerrSpinor
 import Vendor.Whole.Dec26.DiracTwistor.GammaMatrices
 import Vendor.Whole.Dec26.DiracTwistor.TwistorOperator
+import Vendor.Whole.Dec26.DiracTwistor.RotorSpinor
 import Vendor.Whole.Dec26.TwinNode.TwinNode
 import Vendor.Whole.Dec26.TwinNode.Pascal
 import Vendor.Whole.Dec26.TwinNode.TrappedLight
