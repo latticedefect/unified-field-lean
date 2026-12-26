@@ -81,3 +81,13 @@ Tool `scripts/positive_lattice/grassmann_ladder.sage` (Sage, stdout). Not in Lea
   negative part `2χ − 2` (two real directions per holomorphic 2-form, the maze's cost per point) grows by 2. The
   transitions n = 6χ + 3 (9, 15, 21) are where the form degenerates on the way. The match with the frame lattice is by the
   classification of even unimodular lattices (signature fixes them), not a map from Gr(3, n) to a surface.
+
+### The period-6 rule, in Lean (Tom: "Prove it")
+`Vendor/Whole/Dec26/GrassmannCluster/Ladder.lean`, standard axioms, for every size. `grid_snake`: in snake order the all-plus
+form of the `2 × b` grid is `penta (2b)`, the pentadiagonal Toeplitz matrix of symbol `z⁻² + z⁻¹ + 2 + z + z²`.
+`penta_eq`: that symbol is `(1 + z + z²)(1 + z⁻²)`, and `penta N = lowG N · upH N + corner N` (triangular Toeplitz
+factors of determinant 1, a `2 × 2` corner). `det_penta`: `det (penta N) = det (1 + vtop N · [[1,1],[0,1]])` with entries
+sums of the inverse coefficients, period 3 (`1/(1 + z + z²)`) and period 4 (`1/(1 + z²)`). `det_penta_periodic`: over
+twelve terms they cancel, so the determinant has period 12 in `N`; **`ladder_periodic`**: `Gr(3, n)` and `Gr(3, n + 6)` have
+the same determinant for every `n ≥ 5`; `ladder_det_mod6`: `1, 3, 4, 3, 1, 0` by `b mod 6`. Not in Lean: the signatures
+(the negative directions growing by two per period) and the identification of the det-1 rungs with `II_{10χ−2, 2χ−2}`.

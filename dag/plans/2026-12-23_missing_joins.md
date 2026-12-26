@@ -1504,3 +1504,8 @@ Flat space only; the theorems on twistors are Penrose's, new here in Lean.
 `Gr(3,8)` seed is two `Gr(3,6)` seeds joined by a seam of three arrows (`seam`), its form is `E₈` in a unimodular basis and
 `D₄` on each half (`A38_E8`, `halves_D4`), and on `E₈ / (D₄ ⊕ D₄) ≅ (ℤ/2)²` Lisi's triality cycles the three glue classes
 (`glueClass_tri`; 48 + 3 · 64 roots, `glue_root_counts`). Not joined: the seam to `RH.InversionPath`'s tower to rank `8·4ⁿ`.
+
+**And the ladder (Tom: "can you go deeper or higher", "Prove it"),** `GrassmannCluster/Ladder.lean`: every `Gr(3, n)` seed's
+all-plus form is one pentadiagonal Toeplitz matrix, factored by its symbol `(1 + z + z²)(1 + z⁻²)` into the hexagonal
+(period 3) and quarter-turn (period 4) pieces, and its determinant repeats with period 6 in `n` (`ladder_periodic`,
+`ladder_det_mod6`, every `n`). Not joined: the signatures and the frame lattices `II_{10χ−2, 2χ−2}` of the det-1 rungs (Sage only).
