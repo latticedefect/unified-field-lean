@@ -22,7 +22,8 @@ is the part of `Gr(3, 6)` that triality leaves alone, one leg for all three: `D�
 **Triviality check.** Any circle glued by a cosine gives light's torus; what is proved is that this circle, the jitterbug's, with the overlap of projectors that the tree uses elsewhere, has the pure cosine and nothing else, because its three angles are equal (`turn_turn`). The sum
 over charges with the factors `plaquette n b` is the partition function of the ring by Fourier's series; `passes_on` is the factor, the sum is put in. With `b = 1/e²` the strength is `K = 1/(6πα)`, `7.27` at the measured `α`: a number to be explained, not explained here.
 
-What is not here: the rungs above, `Gr(3, 7)` of type `E₆` and `Gr(3, 8)` of type `E₈`, which is two `Gr(3, 6)` and a seam (`Seam.lean`) and so has two such phases; why the cells should be glued with one strength and not another.
+What is not here: the rungs above, `Gr(3, 7)` of type `E₆` and `Gr(3, 8)` of type `E₈`, which is two `Gr(3, 6)` and a seam (`Seam.lean`) and so has two such phases; why the cells should be glued with one strength and not another. `axes_add`: the three axes have a phase each, they add and do not mix, so light's
+phase is three times as strong as one; what could select the strength is in `RH.RunningElectron.meeting_selects`.
 -/
 
 set_option autoImplicit false
@@ -87,6 +88,37 @@ theorem ring_is_light {ι : Type*} {l : Filter ι} {K : ι → ℝ} {N : ι → 
     Tendsto (fun i => 1 + 2 * ∑' k : ℕ, plaquette (k + 1) (3 * K i / 2) ^ N i) l (𝓝 (light 0 t)) := by
   refine lattice_light ht ((hK.const_mul_atTop (show (0 : ℝ) < 3 / 2 by norm_num)).congr fun i => by ring) (hN.congr fun i => ?_)
   rw [show 2 * (3 * K i / 2) = 3 * K i by ring]
+
+/-! ## Three phases -/
+
+/-- The cell with a phase of its own for each of its three axes in space. -/
+def turn3 (θ : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 6) ℝ := diagonal (fun i => cos (θ i)) * A + diagonal (fun i => sin (θ i)) * B
+
+def proj3 (θ : Fin 3 → ℝ) : Matrix (Fin 6) (Fin 6) ℝ := (1 / 2 : ℝ) • ((turn3 θ)ᵀ * turn3 θ)
+
+theorem turn3_turn3 (θ η : Fin 3 → ℝ) : turn3 θ * (turn3 η)ᵀ = diagonal fun i => 2 * cos (θ i - η i) := by
+  have h : turn3 θ * (turn3 η)ᵀ = diagonal (fun i => cos (θ i)) * (A * Aᵀ) * diagonal (fun i => cos (η i)) + diagonal (fun i => cos (θ i)) * (A * Bᵀ) * diagonal (fun i => sin (η i)) +
+      (diagonal (fun i => sin (θ i)) * (B * Aᵀ) * diagonal (fun i => cos (η i)) + diagonal (fun i => sin (θ i)) * (B * Bᵀ) * diagonal (fun i => sin (η i))) := by
+    rw [turn3, turn3, transpose_add, transpose_mul, transpose_mul, diagonal_transpose, diagonal_transpose, Matrix.add_mul, Matrix.mul_add, Matrix.mul_add]
+    simp only [Matrix.mul_assoc]
+  rw [h, AA, AB, BA, BB]
+  simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, diagonal_mul_diagonal]
+  ext i j
+  by_cases hij : i = j
+  · subst hij; simp [cos_sub]; ring
+  · simp [hij]
+
+/-- **The three axes add, and do not mix**: the overlap of two cells is one half of a cosine for each axis. So the strength of light's phase, which turns all three together, is three times that of one. -/
+theorem axes_add (θ η : Fin 3 → ℝ) : (proj3 θ * proj3 η).trace = 3 / 2 + 1 / 2 * ∑ i, cos (2 * θ i - 2 * η i) := by
+  have h : (proj3 θ * proj3 η).trace = 1 / 4 * ((turn3 θ * (turn3 η)ᵀ) * (turn3 η * (turn3 θ)ᵀ)).trace := by
+    rw [proj3, proj3, Matrix.smul_mul, Matrix.mul_smul, smul_smul, trace_smul, smul_eq_mul, show (turn3 θ)ᵀ * turn3 θ * ((turn3 η)ᵀ * turn3 η) = (turn3 θ)ᵀ * (turn3 θ * (turn3 η)ᵀ * turn3 η) by simp only [Matrix.mul_assoc],
+      trace_mul_comm]
+    simp only [Matrix.mul_assoc]; norm_num
+  rw [h, turn3_turn3, turn3_turn3, diagonal_mul_diagonal, trace_diagonal]
+  have e : ∀ i, 2 * cos (θ i - η i) * (2 * cos (η i - θ i)) = 2 + 2 * cos (2 * θ i - 2 * η i) := fun i => by
+    rw [show 2 * θ i - 2 * η i = 2 * (θ i - η i) by ring, cos_two_mul, ← cos_neg (η i - θ i), neg_sub]; ring
+  rw [Finset.sum_congr rfl fun i _ => e i, Finset.sum_add_distrib, ← Finset.mul_sum]
+  simp; ring
 
 /-! ## Triality -/
 

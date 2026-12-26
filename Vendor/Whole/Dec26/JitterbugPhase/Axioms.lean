@@ -46,3 +46,5 @@ import Vendor.Whole.Dec26.JitterbugPhase.LightRung
 #print axioms RH.JitterbugPhase.X_of_cell
 #print axioms RH.JitterbugPhase.magnets
 #print axioms RH.JitterbugPhase.electron_on_rung
+#print axioms RH.JitterbugPhase.turn3_turn3
+#print axioms RH.JitterbugPhase.axes_add

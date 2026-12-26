@@ -1595,7 +1595,11 @@ bent Wilson line (`wobble_is_across`, `bend_is_torus`). The match is of the mode
 `LightTorus` does it with U(1) (Tom: "Push and chase U(1)"): each unit of flux through light's torus is one level of the electron (`flux_is_level`), `g` is the angle `π(1 − g/2)` (`electron_is_light`), and the torus is the limit of the lattice, through the
 tree's SU(2) limit `tendsto_tsum_weight` (`lattice_light`). `α` is the unit of area there and drops out of a sum over every area (`unit_drops`).
 `Heat` ties the running to `RH.GravityLaw.Bogoliubov.unruh`: `1/α` falls by `⅔ T` in a unit of an accelerated electron's own time (`falls_with_heat`). `JitterbugPhase/LightRung` starts the ladder (Tom: "building this up from teh grassmanian up the ladder"):
-the jitterbug's phase on `Gr(3, 6)`, glued by the overlap, is light's U(1) (`glue_is_wilson`, `ring_is_light`), and the cell's third turn is `RH.GrassmannCluster.rot2`, triality (`turn_is_triality`). Not joined: `Gr(3, 8)`, two `Gr(3, 6)` and a seam, with its two phases. Not joined: the determinant with the tree's Dirac operator, and the loop on the lattice.
+the jitterbug's phase on `Gr(3, 6)`, glued by the overlap, is light's U(1) (`glue_is_wilson`, `ring_is_light`), and the cell's third turn is `RH.GrassmannCluster.rot2`, triality (`turn_is_triality`). Not joined: `Gr(3, 8)`, two `Gr(3, 6)` and a seam, with its two phases.
+
+**What could select `α`** (Tom: "firgure out what forces and selects them"; `RH.RunningElectron.Selects`). A smooth law never does (`smooth_selects_nothing`), and light's torus is smooth. A meeting of phases does (`meeting_selects`), and so does a running that is
+pulled back (`three_fates`). Both sit at the lattice's scale, so the number to explain is about `105` there (`55.5` for hypercharge, `49.5` for the weak charge), and not `137`, which has the masses of all charged particles in it. On paper: Bennett and Nielsen,
+hep-ph/9607278, `137 ± 9`, with a factor `6` to `8` for three copies of light where the cell on `Gr(3, 6)` gives `3` (`axes_add`). Not joined: the four-dimensional U(1) lattice and its phases; a mixing of the three phases. Not joined: the determinant with the tree's Dirac operator, and the loop on the lattice.
 
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
