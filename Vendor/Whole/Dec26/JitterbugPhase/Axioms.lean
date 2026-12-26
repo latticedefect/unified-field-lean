@@ -3,6 +3,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.LightRung
 import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
 import Vendor.Whole.Dec26.JitterbugPhase.PrimeSelects
 import Vendor.Whole.Dec26.JitterbugPhase.ExchangeGlue
+import Vendor.Whole.Dec26.JitterbugPhase.LightPlace
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -73,3 +74,18 @@ import Vendor.Whole.Dec26.JitterbugPhase.ExchangeGlue
 #print axioms RH.JitterbugPhase.one_place
 #print axioms RH.JitterbugPhase.light_place
 #print axioms RH.JitterbugPhase.light_is_a_hole
+#print axioms RH.JitterbugPhase.fall_eq
+#print axioms RH.JitterbugPhase.fall_mono
+#print axioms RH.JitterbugPhase.place_is_distance
+#print axioms RH.JitterbugPhase.every_place
+#print axioms RH.JitterbugPhase.law_allows_every
+#print axioms RH.JitterbugPhase.place_is_empty
+#print axioms RH.JitterbugPhase.falls_with_scale
+#print axioms RH.JitterbugPhase.no_common_place
+#print axioms RH.JitterbugPhase.edge_dim
+#print axioms RH.JitterbugPhase.edge_rises
+#print axioms RH.JitterbugPhase.edge_closes
+#print axioms RH.JitterbugPhase.light_clear_iff
+#print axioms RH.JitterbugPhase.light_clear_iff_whole
+#print axioms RH.JitterbugPhase.dimension_brackets
+#print axioms RH.JitterbugPhase.whole_rung
