@@ -1588,7 +1588,8 @@ Grassmannian: the cell's six axes are a point of `Gr(3, 6)`, and the jitterbug i
 (`swings`, `settles`, `gives_less`, `holds`, `breaks`), and still takes the bare `137` from outside. Not joined: a condition that fixes that weight, that is, one that fixes the bare value too.
 
 **The running** (Tom: "accelerate that electron kinetically e.g. speed it starts to run"; `RH.RunningElectron`). The electron of `ChargedElectron` with a kick: `1/α` is a closed form in the change of rapidity (`loop_eq`), with the rate `1/(3π)`, which
-does not know `α` (`rate`). Not joined: the loop integral with the tree's Dirac operator, and the loop on the lattice.
+does not know `α` (`rate`). `Wobble` gets that rate again from the electron's partition function in a magnetic field, whose levels carry `g`
+(`partition`, `rate_is_answer`), and the `g − 2` from the same loop (`wobble`). Not joined: the determinant with the tree's Dirac operator, and the loop on the lattice.
 
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.

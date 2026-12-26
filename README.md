@@ -1248,7 +1248,8 @@ same object:
   with no horizon it does, and there the fine-structure constant is `α = ℓ √(1 − ω²/μ²)`, `ℓ` the electron's constant (`electron_bound`, `alpha_of_bound`): the equations say how `α` enters, and allow every value of it.
   The same freedom is in the amplituhedron: gluing fixes everything but the weight of one triangle (`RH.JitterbugPhase.one_free_number`). A coupling that pays for its own steps
   holds itself: it swings about one value, settles, gives less than it is pushed, and ends at `α = 1/3` (`swings`, `settles`, `gives_less`, `breaks`); which value it holds is still put in. Kick the electron and `α` runs: `1/α` is a closed form in the change of its
-  rapidity, and for a hard kick falls by `1/(3π)` for each unit, whatever its value at rest (`RH.RunningElectron.loop_eq`, `rate`). On its `Gr(3, 6)` Fuller's jitterbug is a phase, one uniform turn (`turn_phase`), and
+  rapidity, and for a hard kick falls by `1/(3π)` for each unit, whatever its value at rest (`RH.RunningElectron.loop_eq`, `rate`). That rate is the answer of the electron's partition
+  function to a magnetic field, `g²/8 − 1/6` at `g = 2` (`partition`, `rate_is_answer`), and the same loop makes the electron wobble by `(α/2π) · η/sinh η` (`wobble`). On its `Gr(3, 6)` Fuller's jitterbug is a phase, one uniform turn (`turn_phase`), and
   the cuboctahedron is the pole of the six-gluon amplitude, whose denominator there is `(1 − t⁶)³` (`poles_eq`, `resonance`). Every body around the hole has
   electron waves that solve Dirac's equation exactly near it at every wavelength: the body's radial and polar equations are
   what makes them exist (`short_waves`); with the body's action as their phase they stay slow in a whole region, by one bound for

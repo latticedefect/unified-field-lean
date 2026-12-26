@@ -20,6 +20,8 @@ arXiv:hep-ex/0610037); the rest are quarks. At Planck's energy the electron alon
 **Triviality check.** `loop` is put in: it is the one-loop vacuum polarisation of quantum electrodynamics (Uehling and Serber, 1935), not derived here from the tree's Dirac operator. Proved are its closed form, its growth, its line and its end. `free_cannot` and `kick` are
 the kinematics of flat space. In a lattice the first does not hold as it stands, since the lattice takes up momentum.
 
+`Wobble.lean` gets the rate `1/(3π)` a second time, from the electron's partition function in a magnetic field, and has the electron's `g − 2`.
+
 What is not here: the loop from the tree's own Dirac operator; two loops and more; the loop on the lattice, which would tie the running to the lattice's own scale; the value `a` at rest.
 -/
 
