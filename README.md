@@ -931,7 +931,14 @@ same object:
   `integral_WD`). On the tree's Riemann hypothesis that is `−ρ(ρ − 1)/2 · Γℝ(ρ) · ζ′(ρ) · i`, zero exactly at a
   multiple zero (`krein_at_zero`, `krein_eq_zero_iff`): the Krein norm of the eigenfunction, the integral that decides
   a Jordan chain, and the order of the zero are one number, so his own form is of the kind `real_and_simple` needs
-  exactly when the zeros are simple. That `v ∈ L²` and the rest of his operator theory are not in Lean.
+  exactly when the zeros are simple. That `v ∈ L²` and the rest of his operator theory are not in Lean. On the
+  eigenfunctions the form is diagonal: at distinct real zeros the pairing is `(Ξ(c) − conj Ξ(c))/(λ − μ)` with
+  `c = (λ + μ)/2`, zero because `Ξ` is real on the line (`kreinPair_eq_zero`, `kreinForm_span`). The diagonal `−Ξ′(γ)`
+  is positive at the first zero and changes sign at each next simple zero (`krein_first_pos`, `krein_signs_alternate`),
+  so the sign that makes it positive is the parity of the zero count, Bender's `C` for this operator, and `[C Y, Z]_J`
+  is a positive metric `∑ |a_γ|² |Ξ′(γ)|` on every finite span of simple zeros (`hpForm_span_pos`): the Hilbert–Pólya
+  metric for Laugesen's operator is his own form times the parity of `N`. That `D Y_γ = γ Y_γ` is his theorem and is
+  not built here.
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,

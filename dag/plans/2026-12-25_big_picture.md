@@ -3112,3 +3112,186 @@ Read 2026-12-25 night, statements and docstrings; every theorem named here print
    on a CM curve is a vector of the lattice `ℤ²`: the Euler factor splits over `ℤ[i]`.
 
 The pictures for this section: `dag/viewer/dec25.html` and, for Root I and Root II, `dag/viewer/roots.html` (`scripts/rootsview.py`).
+
+### 10.54 The night of the 25th, I: the hole is a point of the modular half-plane, and its time is an elliptic period
+
+Read 2026-12-25, 21:00 to 22:40, in source. Commits `8c2826884`, `42e2c11b5`, `819aa1048`, `c7361cb4c`, `56e60cf1a`
+(`HoleComplexTime/{Temperature, ComplexTime, TwoHorizons, HeatAndSpin, DoublingHole, GaussMean, PenroseMean}`). Every theorem
+named here is on the three standard axioms in the day's check, 3013 theorems in 174 files (`dag/viewer/dec25.axioms.out`).
+Tom, as the files record him: "keep chasing this, do the complex time for the holes", "commit it, push it and keep chasing
+this", "Push and keep chasing", "Keep chasing", "proving penroses wacky ideas".
+
+**The picture.** A spinning hole of mass `M` and spin `a` is a point of the upper half-plane, and the half-plane is its phase
+diagram. Below full spin the two horizons sit on the imaginary axis at `i r₊/a` and `i r₋/a`; their product is one, so the
+modular flip `S` exchanges them, and they meet at the corner `i` exactly at full spin (`flip_swaps_horizons`,
+`horizons_meet_iff`). The distance from the corner is the hole's rapidity: the mass over the spin is `cosh` of the hyperbolic
+distance from the outer horizon to `i`, and `2πT_R` is its `sinh` (`mass_is_distance`). For the hole of a prime `q`, the one
+whose Hecke value is the vacuum's `q + 1`, that distance is `½ log q`, the horizons are `i√q` and the fixed point `i/√q` of
+Fricke's involution of level `q` (`rung_dist`, `rung_fricke`), and its spin over mass is `2√q/(q + 1) = sech(½ log q)`, the
+contraction of the Hecke step of 10.16. Past full spin the two points leave the axis for the circle `|z| = 1`, and there
+`cosh` of the distance to `i` is `a/M` (`horizon_wall`, `wave_distance`). The hole of a wave of value `λ_p` has
+`a/M = 2√p/λ_p`, so the circle is where Ramanujan's bound puts every wave (`rp_iff_circle`, an equivalent form of the bound),
+the axis is where the vacuum's holes are, and the two are the two walls of the modular table of 10.8, meeting at `i`.
+
+So one number, the hyperbolic distance `d` from `i`, is three things at once. On the axis it is the real rapidity of a
+boost; on the circle it is `gd⁻¹` of the Satake angle `θ` of a wave, since `sec θ = cosh d`; and in the boost function of
+`TouchHeat`, `l²/(4q) − 1`, it is `sinh² d` on the axis and `−sin² θ` on the circle. Put together with LehmerTurn's
+`deligne_lehmer_iff_rapidity` (`|τ(p)| = 2p^{11/2}/cosh u` for a real `u`), the `u` there is exactly the distance from `i` of
+the point of `Δ`'s hole at `p` (checked numerically; the join is three proved statements, not yet one Lean statement).
+Deligne's bound puts every prime step of `Δ` on the circle wall; Lehmer's statement is that none is at infinite distance,
+at the ideal points `±1` where the circle meets the real line; the centre of the band is the angle no finite rapidity reaches
+(`wick_lt_quarter`).
+
+**The time of a hole is an elliptic period.** Jacobi's `θ₂⁴ + θ₄⁴ = θ₃⁴` has the shape `a² + D² = M²`, `D = √(M² − a²)`. So every
+hole is a point `iy` with `M : a : D = θ₃² : θ₂² : θ₄²` (`hole_time`), and in the classical notation the spin over mass is the
+elliptic modulus `k = a/M`, `D/M` its complement `k′`. Doubling `y` is Landen's step: the hole at `2y` has the two horizons as
+its mass and spin (`doubling`, `time_doubles`); the flip `y ↦ 1/y` exchanges the spin and `D` (`time_flip`); repeating the step
+takes the mass to Gauss's arithmetic–geometric mean of `M` and `D`, which is the hole's size (`steps_end`, `gauss_agm`,
+`scale_is_agm`). Gauss's integral, `π` over the mean, is proved on the line and on the circle (`gauss_mean`, `gauss_circle`), and
+it is the reason in physics the time had lacked: the integral over the latitudes of the ergosurface, inside which Penrose's
+process takes energy out, is `π/agm(D, M)`, which is `2K(k)/M`, and the time is a ratio of two of them, `y = agm(D, M)/agm(a, M)`,
+the period ratio `K(k′)/K(k)` of the curve of modulus `k` (`ergo_mean`, `time_formula`; the `K` notation is Gauss's, the
+identity is checked numerically to nine places). Penrose's process, taking spin out at a fixed irreducible mass, runs that time
+up; the Ricci flow of a closed universe runs it down (`penrose_process_time`, `universe_hole_flow`). The cube root of the Weyl
+curvature over each horizon and the irreducible mass are means of the same kind (`weyl_mean`, `irreducible_is_mean`), and an
+aeon of conformal cyclic cosmology with curvature `K` lasts the conformal time `π/agm(2, √(2 − K))`, the ergosurface integral of
+the hole of mass 2 and spin `√(2 + K)` (`aeon_life`, `aeon_is_hole`).
+
+**The corner `i` is where everything meets.** At `y = 1`: the flat aeon (`flat_aeon`); the hole whose heat and spin turn at one
+rate, `M² = 2a²` (`time_one_iff`, `equal_rates_iff`); the modulus `k = 1/√2` of the lemniscate; Legendre's shape `½` and
+`j = 1728` (`shape_eq_half_iff`, `corner_j`). And the earlier complex time `τ = iΩ/κ` of ComplexTime (`spin_heat_dual`,
+`kerr_complex_period`), which is `ik/k′` in this notation, is the algebraic shadow of the transcendental time `iK′/K`: the two
+agree at the corner and are exchanged by the same flip.
+
+**Heat and spin.** For every hole `4Mκ₊ + (2MΩ₊)² = 1`: the heat's share is `1 − A₋/A₊`, the spin's `A₋/A₊`, read on the areas
+(`heat_add_spin`, `heat_share`, `spin_share`). At the complex ratio `x = r₊/r₋` the heat is `1 − 1/x`; at `x = pˢ` it is Euler's
+factor, so `ζ(s)` is the product of the inverse heats of the prime holes for `Re s > 1` (`zeta_is_heat`: Euler's product read as a
+surface gravity; nothing about `ζ` follows from it), and at `x = e^{2iθ}` the squared heat is `4 sin²θ`, the Sato–Tate weight
+(`wave_heat`), with the law of one prime in between (`law_is_heat`). The vacuum's holes carry Euler's factors on the axis; the
+waves carry the Sato–Tate measure on the circle.
+
+**What is a reading.** That the half-plane is a phase diagram of holes is the placement of proved identities, not a dynamics:
+no map carries a hole along the flow of a universe except `universe_hole_flow`, which is one ordinary differential equation for
+`a/M`. The match of aeons and holes equates two numbers. Not here: the second period; the join of the aeon's lifetime to `L(E, 1)`;
+Penrose's hypothesis that the big bang had no Weyl curvature.
+
+### 10.55 The night of the 25th, II: one link at weak coupling, and the glued plaquettes are a hole
+
+Read 2026-12-25, 21:00 to 22:40, in source. Commits `42e2c11b5`, `819aa1048`, `c7361cb4c` and the working tree of 22:12
+(`WeakCoupling/{SharedLink, TwoPlaquettes, TwoPlaquettesU1, DoubleGluing, RowDoubling, RowDoublingU1, StarMoments, StarGluing,
+StarGluingU1, StarLimit, LinkMove, LinkTurn, MeanPlaquette, FullLink, BlockTwist, GluedHole}`). Standard axioms, the day's check.
+Tom: "Prove two plaquettes", "with gluing", "so do it again glue double", "then we should get to 4d", "the dimensinos increase as
+you glue", "Prove the full lattice", "its the same thing", "the gluing of the plaquettes is building the higher dimension blackhole".
+
+**The picture.** The cost of a twist splits over the scales of a block flow (`cost_split`), and the gap at weak coupling asks
+for a drop worth a fixed amount at every scale. At the first scale, one link, it is now proved. Two SU(2) plaquettes glued along
+a link lose between `2m²` and `6m − 4m²` of the twist's variance when the link is integrated, `m` the mean plaquette, so the
+drop tends to `2` (`two_mul_sq_le_gluedDrop`, `gluedDrop_le`, `tendsto_gluedDrop`); the `2(d − 1)` plaquettes on one link of a
+`d`-dimensional lattice lose `2/(d − 1)` in the limit, `2/3` in four dimensions (`tendsto_starDrop_dim`, `tendsto_linkDrop4`);
+and with every plaquette of the four-dimensional lattice in Wilson's weight the drop at one link is at least
+`m³/(36 + 27m + 6m/β)` with `m ≥ 1 − 8/√β`, so at least `1/400` from `β = 256` on, on every size of lattice (`linkDrop_ge`,
+`meanPlaquette_ge`, `linkDrop_pos_uniform`). For U(1) every one of these drops tends to zero (`tendsto_rowDrop`,
+`tendsto_starDrop`). The reason is one move: integrating the shared link conjugates one plaquette by the other, so the trial
+function vanishes when they commute (`two_mul_sq_le_doubleDrop`). What a non-abelian group keeps at weak coupling, and U(1),
+whose four-dimensional theory has massless photons, cannot, is the non-commuting part.
+
+**The twist has to be carried.** Written in one fixed colour, a twist averages to zero on every plaquette whose corner is off
+the coarse lattice, because the frame there can be turned and nothing coarse notices; so the doubling from `2ᵏ` to `2ᵏ⁺¹` keeps
+at most `(βA)²/16ᵏ` of it (`condExp_plaquette_zero`, `flat_drop_unit_flux`). A coarse plaquette is seen with nothing lost
+(`carried_seen`). In the language of gauge theory: the fixed colour frame is not gauge covariant, and a flux that is to be felt
+at every scale has to be transported along the walls of the block. The open input is that drop, at every scale.
+
+**The glued plaquettes are a hole.** A Myers–Perry hole in `2n + 2` dimensions turns in `n` planes; read the plane `i` at the
+horizon as the SU(2) plaquette `Uᵢ = (r + i aᵢ)/√(r² + aᵢ²)`, a rotation by the angle `ψᵢ` with `tan ψᵢ = aᵢ/r`. Then the metric's
+own surface gravity is `κr + ½ = Σ cos² ψᵢ`, the area over the unit sphere's is `∏ sec² ψᵢ`, each plane turns at
+`rΩᵢ = −(½tr Uᵢ) c₁(Uᵢ)` (`temperature_is_plaquettes`, `area_is_plaquettes`, `rate_is_plaquette`); gluing one more plaquette goes
+up two dimensions (`glue_plane`); any `n` plaquettes of positive trace are such a hole (`every_glue_is_a_hole`); and the
+logarithm of the area is Wilson's action to leading order (`area_is_action`). At weak coupling the plaquettes are near one,
+the hole has no spin, and the drop limit `2/(d − 1)` is `2/(κr + ½)` of that hole: the four-dimensional link is the
+eight-dimensional hole with three planes (`drop_limit_is_hole`). The hole is blind to turning each plaquette by its own
+rotation (`hole_is_blind`): it keeps the traces and forgets how the plaquettes lie to one another, and the drop's test function is
+a commutator of two plaquettes. So the hole is the glued plaquettes at rest, standing still under the Ricci flow
+(`stands_still`), and the gap is made of exactly what the hole cannot see. In the thermodynamic language of the tree, the flipping
+is what is added to the hole.
+
+**What is a reading.** `drop_limit_is_hole` compares two counts of planes; no dynamics carries the lattice state to a hole.
+The bound `1/400` is far below the free-link limit `2/3` and is not sharp. Open: the drop for a carried twist at every scale,
+uniformly in `β` (ym_gap's `ShellDropAt`, in its covariant form).
+
+### 10.56 The night of the 25th, III: the heat of the made states, and the trace of a step
+
+Read 2026-12-25, 21:00 to 22:40, in source (`RootIILimit/{SpeedExact, DirQuiet, KickSign, HeatShort, HeatHecke, HeatDrop,
+TouchHeat, KickMoves, HeatBench, MadeAmplitude}`, `PositiveGeometry/{LensFrobenius, LensIndex}`, `PictureJoins/LehmerTurn`).
+Standard axioms, the day's check. Tom: "keep going on the heat of the made states", "isn't it heat heck wave?", "isn't time
+complex", "isn't this RH the 3 waves", "sure you're not stuck in your own thinking", "why don't we look at penrose and amplitude
+work into the work", "we were tying the amplutiude hedron to the work", "what about the lehmer work", "yes write the lehmer module
+by hand", "prove the index-one theorem and the Fibonacci bound in Lean", "keep going on the amplitude link to the made states".
+
+**The picture: one classification of a step by its trace.** Four bodies of the tree turn out to sort the same object, a step of
+`SL(2)`, by the same number, its trace. Penrose's bench: a triangulation's corner with `t` triangles is the whole matrix
+`[[t − 1, 1], [t − 2, 1]]`, which turns the light when `t² < 4` and scales it when `t² > 4`; Frobenius at `p` makes the same choice
+with the Legendre symbol of `t² − 4` in place of its sign, so the corner's order divides `p + 1` or `p − 1`, and the corners with
+`0, 1, 3` triangles all turn exactly at `p ≡ 23, 47 (mod 60)` (`frob_root`, `corner_frob`, `three_inert_iff`); the trace of a
+partial bench is a difference of two Plücker coordinates of the amplituhedron point (`tri_bench_trace`, `amplituhedron_frob`).
+The Hecke band: a value `l` at `q` has the boost `l²/(4q) − 1`, at most zero in the band (Ramanujan) and positive outside it
+(`band_iff_boost`, `rp_iff_no_boost`); on 10.54's half-plane the boost is `sinh²` of the distance on the axis and `−sin²` of the
+angle on the circle. The centre of the band is the quarter turn: a real matrix of determinant one squares to `−1` exactly when
+its trace is `0`, and Lehmer's statement is that no prime step of `Δ` is one (`sq_eq_neg_one_iff_trace`,
+`lehmerTau_iff_no_quarter_turn`; Lehmer's statement in other words, not a step toward it). And the lattice of quantum gravity:
+a wave of the linear Gowdy lattice over the time `t` is itself such a step, `modeBench`, whose flips are its distance from a
+rotation and lie between the boost of its trace and the vacuum's boost (`det_modeBench`, `occ_eq_zero_iff_rotation`,
+`bench_chain`). The vacuum's value `p + 1` is the one that bounds them all: over one touch, the time `log p`, no wave flips more
+than `sinh²(½ log p) = (p − 1)²/(4p)`, the least bound with no frequency in it, which is the boost of `p + 1` and Hecke's trivial
+bound for every wave (`touch_heat`, `occ_isLUB`, `pump_le_cosh`). The lattice's flips sit at the trivial bound, not at
+Ramanujan's: if the step from one generation to the next were the Hecke operator at `p`, a state of Hecke waves would flip by
+its boost where that is positive and not at all under Ramanujan's bound; that link is the open one (`HoleLattice`'s docstring).
+
+**One negative square per focus.** In a row the lenses' quadratic form has exactly one negative square, the bench's one focus;
+the frieze's ground ray makes the ring closed with the bench's sign `−1` positive semidefinite, with the ray as its null vector
+(`tri_index_one`, `picone`, `row_form_ge`), and every Plücker coordinate of the triangulation's point of `Gr(2, n)` is at most
+`F(n − 1)`, attained by the zigzags (`tri_plucker_le_fib`, `fib_attained`). One direction of one sign and the rest of the other
+is also the shape of the Hodge index the tree puts on Weil's form, where the Riemann hypothesis is one positive direction, the
+photon (`rh_iff_weilHodgeIndex`); that the two are one is a reading.
+
+**The heat of the made states.** On the free linear lattice the heat is of the size `log n`, all of it in waves shorter than
+any fixed wave; at `ħZ ~ 1/log n` the floor holds and a field smeared with bounded weights still neither moves nor fluctuates
+(`heat_short`, `log_point`, `long_dead`). On the interacting lattice the commutator with an insertion is exact (`comm_exact`); an
+insertion stands still when the gradient of the made states along it vanishes, with no energy in the hypothesis
+(`still_of_dirQuiet`, `core_dir_moves`); an insertion adds no classical energy to states whose classical energy is bounded
+(`split_insertion_free`); the energy of a kick and the speed it gives are exact, and an insertion on the table moves at every
+number of points (`enN_kick_eq`, `kick_speed_heat`, `kick_moves`); the evolution alone adds at most the drop of the lowest
+energy (`heat_ceiling`). The amplitude work's wavefunction bounds the made states: the amplitude `Σ P_k/(h_k + X)` lies between the
+one-site wavefunctions at `X + heat` and at `X`, and the edge of a two-site wavefunction is a mode in imaginary time whose energy
+is its frequency (`psi_le_madeAmp`, `madeAmp_le`, `integral_two_site`): the heat stands where the recursion adds an edge's energy
+to a site. Together they leave the evolution between insertions as the place a moving field's energy comes from, a reading;
+no input of Root II is discharged, and the open quantity is a lower bound, uniform in `n` and as `Z → 0`, of the mean square
+gradient of an observable in the lowest state.
+
+### 10.57 The night of the 25th, IV: the zeros of ζ as eigenvalues, and Hilbert–Pólya as the question of simple zeros
+
+Read 2026-12-25, 22:00 to 22:40, in source (`ZetaDirac/{ScalarSpectrum, HilbertPolya, OnRH, SimpleZeros}`; the paper is
+R. S. Laugesen, arXiv:2612.37040, `literature/2612.37040v1.pdf`). Standard axioms, the day's check, including the count
+through Zeta23's Theorem A. Tom: "look at the newest paper donwloaded", "see if it comes out and then chase hilbert polya",
+"Build the bridge".
+
+**The picture.** Laugesen's scalar operator is momentum dressed by Pólya's kernel, `T = Φ ∘ (−i d/dt) ∘ Φ⁻¹`, with the tree's
+`Φ`. Momentum has every `e^{izt}` as an eigenfunction, the kernel makes each one integrable, and Riemann's Fourier formula
+gives `∫ Φ e^{izt} = Ξ(z)/2`; so on the hyperplane `∫ w = 0` the operator has an eigenfunction at `z` exactly when `Ξ(z) = 0`
+(`ell_eig`, `exists_eigenfunction_iff`), and with the tree's Riemann hypothesis every eigenvalue is real (`spectrum_real`). The
+first Jordan-chain function has `∫ = Ξ′(z)/2`, so a chain exists at a zero exactly when `Ξ′` vanishes there, and
+`Ξ′ = ρ(ρ − 1)/2 · Γℝ(ρ) · ζ′(ρ) · i`: a Jordan block of `T` is `ζ′(ρ) = 0`, and a zero is simple exactly when there is no chain
+(`ell_chain`, `exists_chain_iff`, `deriv_xiLine_zOf`, `simple_iff_no_chain`). Any Hermitian form, positive or indefinite, that
+makes `T` symmetric with no neutral eigenvector forces every zero real and simple, because a chain makes its eigenvector neutral
+(`real_and_simple`, `hilbertPolya`). With the Riemann hypothesis proved, the Hilbert–Pólya question for this operator is exactly the
+arithmetic question `ζ′(ρ) ≠ 0`, and the count of distinct zeros on the line already answers it for a third: at least
+`(1/3 − 2ε)` of the zeros in each window `T < γ ≤ 2T` are eigenvalues with no Jordan chain (`third_chainFree`). The archimedean
+factor `Γℝ(ρ)` never vanishes and decays like `e^{−π|γ|/4}`; it is the size of Laugesen's spectral projections, his reason the
+operator is not similar to a normal one.
+
+**How it sits in the tree.** Berry and Keating's `H = ½(xp + px)` (10.46) diagonalises the dilations with eigenvalues on the line
+exactly at `Re s = ½`; Laugesen's operator is the same momentum seen through Pólya's kernel, with the zeros as its spectrum and the
+simple-zero question as its only defect from normality. The sizes `|Ξ′(γ)|` are the numbers that decide it.
+
+**What is not here.** The analytic content of Laugesen's paper: closedness, compact resolvent, no spectrum besides these
+eigenvalues, completeness of the eigenfunctions; the Dirac operator itself is not built; the Krein norm `−Ξ′(λ)` of its
+eigenfunctions is derived by hand only.

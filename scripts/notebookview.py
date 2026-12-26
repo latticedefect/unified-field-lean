@@ -8,7 +8,7 @@ that names it, with a badge: in the committed tree (the declaration line is in H
 committed (all of .lake is: git ignores it), in Mathlib, or not found. The graphics are computed in the browser from formulas in Lean statements; the generator stops if one
 of those statements is missing. Nothing is cached. No library, no network. Run from the repo root with /usr/bin/python3;
 `--names` also prints the names not found, the names chosen among several declarations, and the spans passed over."""
-import collections, html, os, re, subprocess, sys
+import collections, html, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -416,8 +416,28 @@ FIGS = {
               ['*PairWithin', '*pairWithin_iff']),
 }
 
+LIVEDIR = P('scripts', 'notebook_live')
+
+def live_files():
+    """The live cells: scripts/notebook_live/s*.js, each calling LIVE.add(section, spec) with spec.lean the names its formula is read from."""
+    out = []
+    for f in sorted(os.listdir(LIVEDIR)) if os.path.isdir(LIVEDIR) else []:
+        if re.match(r's[\d_]+\.js$', f):
+            text = open(os.path.join(LIVEDIR, f), encoding='utf-8').read()
+            adds = [m.start() for m in re.finditer(r"LIVE\.add\('", text)]
+            for i, a in enumerate(adds):
+                chunk = text[a:adds[i + 1] if i + 1 < len(adds) else len(text)]
+                sec = re.match(r"LIVE\.add\('(\d+\.\d+)'", chunk).group(1)
+                m = re.search(r"lean:\s*\[([^\]]*)\]", chunk)
+                names = re.findall(r"'([^']+)'", m.group(1)) if m else []
+                out.append((f, sec, names))
+            if not adds:
+                sys.exit('notebook: %s adds no live cell' % f)
+    return out
+
 def main():
     pic = open(P(PICTURE), encoding='utf-8').read()
+    lives = live_files()
     readme = open(P('README.md'), encoding='utf-8').read()
     heads = [(m.group(1), m.group(2)) for m in re.finditer(r'^### (10\.\d+) (.*)$', pic, re.M)]
     if len(heads) < 33 or len(set(n for n, _ in heads)) != len(heads):
@@ -426,6 +446,11 @@ def main():
     for n in FIGS:
         if n not in dict(heads):
             sys.exit('notebook: no section %s for a graphics cell' % n)
+    for f, n, names in lives:
+        if n not in dict(heads):
+            sys.exit('notebook: %s adds a live cell to section %s, which is not in the picture' % (f, n))
+        if not names:
+            sys.exit('notebook: a live cell of %s names no Lean statement' % f)
 
     # every name, in the order of the text
     for s in secs:
@@ -441,7 +466,7 @@ def main():
                 w = PATHISH.findall(m.group(1))
                 if w and '_' not in m.group(1) and ' ' not in m.group(1) and w[-1] == re.split(r'[/.]', m.group(1))[-1]:
                     recent = w[-1]
-    figs = [x for f in FIGS.values() for x in f[4]]
+    figs = [x for f in FIGS.values() for x in f[4]] + [x for _, _, ns in lives for x in ns]
     allnames = {n for s in secs for _, n, *_ in s['names']}
     last = {n.rsplit('.', 1)[-1].lstrip('*') for n in allnames | set(figs)}
     hits = rg(last, NEAR)
@@ -489,13 +514,13 @@ def main():
 
     # the statements the graphics rest on
     anchors = {}
-    for f in FIGS.values():
-        for x in f[4]:
+    for x in [x for f in FIGS.values() for x in f[4]] + [x for _, _, ns in lives for x in ns]:
+        if True:
             c = [(h, fullname(h)) for h in hits.get(x.rsplit('.', 1)[-1].lstrip('*'), [])]
             c = [(h, u) for h, u in c if x.startswith('*') or u == x]
             c.sort(key=lambda y: (not y[0]['path'].startswith('Vendor'), y[0]['path']))
             if not c:
-                sys.exit('notebook: the statement %s, which a graphics cell is computed from, is not on disk' % x)
+                sys.exit('notebook: the statement %s, which a graphics or live cell is computed from, is not on disk' % x)
             anchors[x] = c[0]
 
     # which declarations are in HEAD
@@ -516,7 +541,7 @@ def main():
     committed = lambda h: head[h['path']] is not None and h['src'].rstrip() in head[h['path']]
 
     # the page
-    count, num, toc, body = collections.Counter(), 0, [], []
+    count, num, toc, body, nlive = collections.Counter(), 0, [], [], 0
     distinct = {}
     BADGE = {'ok': 'in the committed tree', 'disk': 'on disk, not yet committed', 'none': 'not found', 'lib': 'in Mathlib'}
     several, sorries = [], []
@@ -581,13 +606,18 @@ def main():
                 by[i].append((n, span, k, best))
         if s['n'] in FIGS:
             out.append(figure(s['n']))
+        for k, _ in enumerate([x for x in lives if x[1] == s['n']]):
+            num += 1
+            nlive += 1
+            out.append('<div class="lpair" data-sec="%s" data-k="%d" data-n="%d"></div>' % (s['n'], k, num))
         for i, b in enumerate(s['b']):
             out.append(cell('text', bhtml(b)))
             if by[i]:
                 out.append('<div class="pairs">%s</div>' % ''.join(pair(s, i, *x) for x in by[i]))
         d = count - c0
         info = '%d statements' % sum(d.values()) + (', %d not yet committed' % d['disk'] if d['disk'] else '') + (
-            ', %d not found' % d['none'] if d['none'] else '') + (' · graphics' if s['n'] in FIGS else '')
+            ', %d not found' % d['none'] if d['none'] else '') + (' · graphics' if s['n'] in FIGS else '') + (
+            ' · live' if any(x[1] == s['n'] for x in lives) else '')
         group('s' + s['n'].replace('.', '-'), s['n'], s['t'], ''.join(out), info, s['n'] == '10.1')
 
     # the claims, cut at README's own words "Proved", "Claim", "Conjecture", "Observation"
@@ -616,18 +646,25 @@ def main():
     dc = collections.Counter(distinct.values())
     stat = ('%d sections, %d In/Out cells: %d in the committed tree, %d on disk and not yet committed, %d in Mathlib, %d not found. A theorem named in '
             'two sections has a cell in each; %d different declarations are quoted.'
-            % (len(secs), num, count['ok'], count['disk'], count['lib'], count['none'], len(distinct)))
+            % (len(secs), sum(count.values()), count['ok'], count['disk'], count['lib'], count['none'], len(distinct)))
+    stat += ' %d live cells in %d sections: In is the computation, Out a Manipulate with its sliders, computed in your browser from the Lean definitions and tested against the theorem.' % (
+        nlive, len({x[1] for x in lives}))
+    lean = {x: {'p': h['path'], 'l': h['line'], 's': statement(h)} for x, (h, _) in anchors.items()}
+    js = ''.join(open(os.path.join(LIVEDIR, f), encoding='utf-8').read() + '\n' for f in ['_lib.js', '_runtime.js']) + \
+        'const LEAN = ' + json.dumps(lean, ensure_ascii=False).replace('</', '<\\/') + ';\n' + \
+        ''.join(open(os.path.join(LIVEDIR, f), encoding='utf-8').read() + '\n' for f in sorted({x[0] for x in lives}))
     page = PAGE
     for a, b in (('__CSS__', css), ('__TOC__', ''.join(toc)), ('__LEAD__', ''.join(bhtml(b) for b in lead)), ('__STAT__', esc(stat)),
-                 ('__FIGS__', figlinks), ('__PIC__', PICTURE), ('__BODY__', '\n'.join(body))):
+                 ('__FIGS__', figlinks), ('__PIC__', PICTURE), ('__BODY__', '\n'.join(body)), ('__LIVE__', js)):
         page = page.replace(a, b, 1)
     dest = P('dag', 'viewer', 'notebook.html')
     with open(dest, 'w', encoding='utf-8') as f:
         f.write(page)
     print('notebook: %d sections, %d cells: %d committed, %d uncommitted, %d in Mathlib, %d not found (%d different declarations: %d '
           'committed, %d uncommitted); %d graphics, %d claims, %d open items; wrote dag/viewer/notebook.html (%d KB)'
-          % (len(secs), num, count['ok'], count['disk'], count['lib'], count['none'], len(distinct), dc['ok'], dc['disk'], len(FIGS), len(items), nopen,
+          % (len(secs), sum(count.values()), count['ok'], count['disk'], count['lib'], count['none'], len(distinct), dc['ok'], dc['disk'], len(FIGS), len(items), nopen,
              os.path.getsize(dest) // 1024))
+    print('notebook: %d live cells in %d sections' % (nlive, len({x[1] for x in lives})))
     if '--names' in sys.argv:
         print('\nnot found:')
         for a, n, near in missing:
@@ -711,6 +748,16 @@ pre{margin:2px 0 4px;font:12.5px/1.45 var(--mono);white-space:pre;overflow-x:aut
 .claim .hd,.claim .hd+.hd{font-size:15px} .claim .pv{border-left:3px solid #2f7d4f;padding-left:10px} .claim .cl{border-left:3px solid var(--photon);padding-left:10px}
 .tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px} .tools input{font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);width:230px;max-width:100%}
 .hide{display:none!important}
+.lpair{margin:10px 0 12px} .lpair .in{background:var(--soft)}
+.wl{font:12.5px/1.5 var(--mono);color:var(--ink);white-space:pre-wrap;margin:2px 0}
+.mani{padding:8px 4px 6px} .mani h3{font-size:15px;margin:0 0 6px}
+.mctl{display:grid;grid-template-columns:auto minmax(140px,280px) 64px 34px;gap:6px 10px;align-items:center;font-size:13px;margin:4px 0 6px;
+  padding:8px 10px;background:var(--soft);border:1px solid var(--line);border-radius:6px;width:max-content;max-width:100%}
+.mctl .mrow{display:contents} .mctl input[type=range]{width:100%} .mctl select{grid-column:span 3;justify-self:start}
+.mlab{font:12.5px var(--mono);color:var(--ink);text-align:right} .mval{font-size:12.5px;color:var(--ink)}
+.mplay{font-size:11px;line-height:1;padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink);cursor:pointer}
+.mrows{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;font-size:13px;margin:4px 0} .mrows span{color:var(--muted)} .mrows b{font:500 12.5px var(--mono);overflow-wrap:anywhere}
+.mcheck{font-size:13px;margin:4px 0} .ok{color:#2f7d4f} .bad{color:var(--hi)}
 @media (max-width:900px){#nb{display:block} #toc{position:static;height:auto;max-height:230px;border-right:0;border-bottom:1px solid var(--line)}
  main{padding:12px 8px 60px} .cell{padding-left:12px} .lab{position:static;display:block;text-align:left;width:auto} details.sec>summary{grid-template-columns:56px minmax(0,1fr)} .info{grid-column:2}}
 @media print{#toc,header,.tools{display:none} #nb{display:block}}
@@ -756,33 +803,13 @@ function filter() {
   const q = $('q').value.trim().toLowerCase(), st = $('st').value, on = !!(q || st); let n = 0;
   pairs.forEach(p => { const ok = (!st || p.dataset.st === st) && (!q || p.textContent.toLowerCase().includes(q)); p.classList.toggle('hide', !ok); if (ok) n++; });
   secs.forEach(d => { const any = d.querySelector('.pair:not(.hide)'); d.classList.toggle('hide', on && !any); if (on && any) d.open = true;
-    d.querySelectorAll('.cell.text,.cell.gfx').forEach(c => c.classList.toggle('hide', on)); });
+    d.querySelectorAll('.cell.text,.cell.gfx,.lpair').forEach(c => c.classList.toggle('hide', on)); });
   $('hits').textContent = on ? n + ' of ' + pairs.length + ' cells' : '';
 }
 $('q').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(filter, 200); }); $('st').addEventListener('change', filter);
 
 // ---- graphics: every number below is computed here from the formula in the caption ----
-const f3 = x => (Math.abs(x) < 5e-13 ? 0 : x).toFixed(3).replace('-', '−');
-function plot(x0, x1, y0, y1, xl, yl, o = {}) {
-  const W = 640, H = o.h || 320, L = 52, R = 16, T = 14, B = 36, X = x => L + (W - L - R) * (x - x0) / (x1 - x0), Y = y => T + (H - T - B) * (y1 - y) / (y1 - y0);
-  const id = 'clip' + (plot.n = (plot.n || 0) + 1);
-  let s = `<clipPath id="${id}"><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}"/></clipPath>`;
-  const step = (a, b) => { const r = (b - a) / 6, p = 10 ** Math.floor(Math.log10(r)); return [1, 2, 5, 10].map(k => k * p).find(k => k >= r); };
-  const tick = v => String(+v.toFixed(6)).replace('-', '−');
-  const sx = step(x0, x1), sy = step(y0, y1);
-  for (let k = Math.ceil(x0 / sx - 1e-9); k * sx <= x1 + 1e-9; k++) s += `<line x1="${X(k * sx)}" x2="${X(k * sx)}" y1="${T}" y2="${H - B}" stroke="var(--grid)"/><text x="${X(k * sx)}" y="${H - B + 14}" text-anchor="middle">${tick(k * sx)}</text>`;
-  for (let k = Math.ceil(y0 / sy - 1e-9); k * sy <= y1 + 1e-9; k++) s += `<line x1="${L}" x2="${W - R}" y1="${Y(k * sy)}" y2="${Y(k * sy)}" stroke="var(--grid)"/><text x="${L - 6}" y="${Y(k * sy) + 4}" text-anchor="end">${tick(k * sy)}</text>`;
-  s += `<text x="${(L + W - R) / 2}" y="${H - 4}" text-anchor="middle" class="k">${xl}</text><text x="${L}" y="10" class="k">${yl}</text>`;
-  const P = {X, Y,
-    line(pts, c, w = 2, d = '') { let p = '', pen = false; pts.forEach(q => { if (!q || !isFinite(q[1])) { pen = false; return; } p += (pen ? 'L' : 'M') + X(q[0]).toFixed(1) + ' ' + Math.max(-9999, Math.min(9999, Y(q[1]))).toFixed(1); pen = true; });
-      s += `<path clip-path="url(#${id})" d="${p}" fill="none" stroke="${c}" stroke-width="${w}" stroke-dasharray="${d}"/>`; return P; },
-    dot(x, y, c, r = 4) { s += `<circle clip-path="url(#${id})" cx="${X(x)}" cy="${Y(y)}" r="${r}" fill="${c}"/>`; return P; },
-    text(x, y, t, a = 'start', dx = 0, dy = 0) { s += `<text class="k" x="${X(x) + dx}" y="${Y(y) + dy}" text-anchor="${a}">${t}</text>`; return P; },
-    raw(h) { s += `<g clip-path="url(#${id})">${h}</g>`; return P; },
-    svg: name => `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${name}">${s}</svg>`};
-  return P;
-}
-const range = (a, b, n) => Array.from({length: n + 1}, (_, i) => a + (b - a) * i / n);
+__LIVE__
 function fig(id, draw) { const e = $(id), c = [...e.querySelectorAll('.ctl input,.ctl select')], run = () => { const [svg, val, out] = draw(...c.map(x => +x.value));
   e.querySelector('.plot').innerHTML = svg; e.querySelector('.val').textContent = val; const o = e.querySelector('output'); if (o) o.textContent = out; };
   c.forEach(x => x.addEventListener('input', run)); run(); }
@@ -836,6 +863,7 @@ fig('fsech', q => { // 2 sqrt q/(q+1) against sech((log q)/2)
   const l = x => 2 * Math.sqrt(x) / (x + 1), r = x => 1 / Math.cosh(Math.log(x) / 2), P = plot(1, 40, 0, 1.05, 'q', 'contraction');
   P.line(range(1, 40, 400).map(x => [x, l(x)]), 'var(--accent)'); for (let k = 1; k <= 40; k++) P.dot(k, r(k), 'var(--matter)', 2.4); P.dot(q, l(q), 'var(--hi)', 5);
   return [P.svg('Contraction against q'), `2√q/(q + 1) = ${l(q).toFixed(6)}     sech(½ log q) = ${r(q).toFixed(6)}     ½ log q = ${f3(Math.log(q) / 2)}`, q]; });
+liveAll();
 go();
 </script>
 </body>

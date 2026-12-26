@@ -133,4 +133,32 @@ of a quadratic f gives rank 17 + r_f over ℚ(s), r_f = rank of the quadratic tw
 fibers, r_f ≤ 20). Rank 33 over ℚ(s) needs r_f ≥ 16, and then Silverman's specialization theorem gives infinitely many
 rank-33 curves over ℚ. Computed exactly: the hole code of L/2L (q(v) = ⟨v,v⟩/2 mod 2, coset minima), and the sections
 of the twists, x ∈ ℚ(T) with (Lx + B)² + 4x(x + D)(x + E) = c·f·h², grouped by f.
+Results (tools `scripts/rank33/twist_{holes.c, bisections.sage, search.c, lift.sage, hole_exact.sage, rank.sage}`,
+output `twists.json` here):
+- **Hole code.** Cosets of 2L in L by (q, minimum): q = 0: 1 of minimum 0, 1186 of 4, 63895 of 8, 198 of 12; q = 1: 24209
+  of 6 (one per pair of norm-6 vectors), **41583 of 10**. Every coset is reached by norm 12. So there are 41583 holes, all
+  of minimum exactly 10, so C·O = 0. Each has 7 to 31 minimal pairs, whose bisections are translates of one another by
+  sections: one bisection C = P_v + O − F, one branch quadratic f and one twist point per coset.
+- **Branch quadratics.** For each hole, C is the residual pair of the line through −P_v with slope l/d (x(P_v) = A/d²,
+  d² | l² + a₁dl − A), and s₁² − 4s₂ = c·f·g². Mod p = 2³¹ − 19 for all holes (145 s): **41583 different f, one per
+  hole.** Over ℚ for 300 holes: one integral bisection each, f equal to the mod-p one, and the twist point W = R − σR on
+  E^f has W·O = 0 and meets the identity component at both I₀*, so its height is 6: r_f ≥ 1.
+- **Every hole's double cover is rational.** C·P ≡ ⟨P_v, P⟩ mod 2 for a section P, so C has a 0-cycle of odd degree, hence
+  a rational point (Springer), unless v is in the radical of ⟨ , ⟩ mod 2. That radical is one coset, with q = 0, so it is
+  not a hole. So ℚ(C) = ℚ(s) and s² = f(T) is a base change over ℚ(s) for each of the 41583 f (Sage's
+  `has_rational_point` agrees on all 300).
+- **Twist points with polynomial x** (x of degree ≤ 4, height 4 on E^f, a 5-nodal rational curve in |2O + 4F|):
+  mod-p search with χ(Δ(x)(t)) = ±χ(f(t)) on all of P¹(𝔽_p), the characters of all squarefree quadratic forms hashed on
+  22 points. p = 113: 24 hits (14 lift to ℤ_p but not to ℚ, 10 have a degenerate Jacobian because they pass through a
+  collided node). p = 103: no hits. p = 197, the first prime of good reduction (disc Δ(T) is divisible by every prime
+  below it): 1 hit, which lifts to ℤ_p and not to ℚ. **None over ℚ.** Step 4 (r_f ≥ 3 from polynomial x) is not reached.
+- **Largest r_f found: 1** (every hole twist; Gram rank 1 on all 300 exact ones). **Best rank over ℚ(s) by this route:
+  18 = 17 + 1**, for each of 41583 explicit rational double covers, e.g. f = 506206633T² − 380620000T + 147100288
+  (hole 25).
+- Why it stops at 1, a Noether–Lefschetz count: E^f has p_g = χ − 1 = 2, so each new section of E^f is a class that must
+  stay of type (1,1) against a 2-dimensional H^{2,0}, which is 2 conditions on the 2-parameter family of branch pairs. One
+  section appears at isolated f (the 41583 hole quadratics are such points, and no two coincide). Two need 4 conditions
+  on 2 parameters, and 16 need 32. Nothing in L forces coincidences: Aut(L) = {±1}, and holes sharing an f would have to
+  form a subgroup of L/2L. This is a count, not a proof that no f has r_f ≥ 2. The only proved upper bound is
+  Shioda–Tate's r_f ≤ 20.
 
