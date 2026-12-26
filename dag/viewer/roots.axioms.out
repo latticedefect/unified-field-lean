@@ -29,4 +29,14 @@
 'RH.GravityLaw.RootIILimit.split_heat_square' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.thermal_weight_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.thermal_collapse' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 7864 MB, largest Lean process 3736 MB, 82 s compiling, done
+'RH.GravityLaw.RootIILimit.comm_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.split_insertion_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.still_of_dirQuiet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.split_dir_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.Heat.heat_short' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.Heat.zLog_heat_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.Heat.smeared_dead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.Heat.log_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.Heat.long_dead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.heat_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 9266 MB, largest Lean process 7905 MB, 7 s compiling, done

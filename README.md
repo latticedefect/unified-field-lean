@@ -16,6 +16,13 @@ light, the part every step leaves alone, has its Galois representation at every 
 `√q/2`, and then that everything a black hole has, the shtuka has, as exact identities:
 
 - its Frobenius roots are its temperatures: `α, β = √q · 2π(T_L ± T_R)` (`RH.KerrCFT.frobenius_of_temps`);
+- its two horizons are one point of the modular curve. Put on the imaginary axis at `i r₊/a` and `i r₋/a`, the flip
+  `τ ↦ −1/τ` exchanges them, both carry the same `j`, and for the hole of the prime `q` (mass `(q + 1)/4`, spin `√q/2`)
+  they are `i√q` and `i/√q`, the fixed point of Fricke's involution of level `q`, with the temperatures `n` and `n + 1`
+  times `i/√q` for `q = 2n + 1` (`RH.HoleComplexTime.flip_swaps_horizons`, `same_curve`, `rung_fricke`, `rung_forms`).
+  Past full spin the two points leave the axis for the circle `|z| = 1`, the other wall of the billiard, and
+  Ramanujan's bound is that every wave's points are on that circle (`horizon_wall`, `rp_iff_circle`; an equivalent form
+  of the bound, not a proof);
 - its entropy is its horizon area, and the product of the two horizons' entropies is the Frobenius product `αβ = q`
   (`RH.FabricEntropy.cardy_eq_area`, `entropy_product`);
 - the first law of black-hole mechanics holds along it, with the area, the temperature and the angular velocity taken from
@@ -627,7 +634,17 @@ same object:
   (`two_fluxFrac_le_boxDefect`, `boxDefect_bracket`). At a supersingular prime the CM unit and Frobenius, `ι² = −1`,
   `π² = −p`, `πι = −ιπ`, give a centre-vortex pair in SU(2) (`su2_pair_of_anticomm`, `frobenius_vortex`; the statement
   asserts the relations, not that `π` is Frobenius). The cost of a twist splits exactly over the scales of a block
-  flow, each scale's drop bounded below by any trial function (`cost_split`, `trial_le_drop`).
+  flow, each scale's drop bounded below by any trial function (`cost_split`, `trial_le_drop`). At the first scale, one
+  link, the drop is computed. Two plaquettes glued along a link lose, when the link is integrated, between `2m²` and
+  `6m − 4m²` of the twist's variance, `m` the mean plaquette, so for SU(2) the drop tends to `2` as `β → ∞`; for U(1)
+  it is at most `64/β` (`two_mul_sq_le_gluedDrop`, `gluedDrop_le`, `tendsto_gluedDrop`). Each doubling of a row of
+  plaquettes loses at least `2 · 4ⁿ · m^(2ⁿ⁺¹)` (`rowDrop_ge`), and the `2(d − 1)` plaquettes on one link of a
+  `d`-dimensional lattice lose `2/(d − 1)` in the limit, `2/3` in four dimensions and at least `1/2` there from
+  `β = 3`, against `0` for U(1) in every dimension (`tendsto_starDrop_dim`, `tendsto_linkDrop4`, `half_le_linkDrop4`).
+  Integrating the shared link conjugates one plaquette by the other, so the trial function vanishes when the plaquettes
+  commute: the drop is what a non-abelian group keeps at weak coupling, and U(1), whose four-dimensional theory has
+  massless photons, cannot. The outer links are free here; the open input is the same drop with every plaquette of the
+  lattice in the weight, at every scale (ym_gap's `ShellDropAt`).
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
@@ -666,7 +683,19 @@ same object:
   finitely many small `ħ` for all large `n` (`split_heat_floor`), and from above the heat is at most of the size
   `(n + 1)²` (`split_heat_square`). From the thermal side, below a fixed temperature the thermal states fall onto the
   lowest state exponentially in the number of points, and at a fixed inverse temperature the points' entropy wins and
-  the lowest state is lost (`thermal_collapse`, `thermal_weight_tendsto_one`).
+  the lowest state is lost (`thermal_collapse`, `thermal_weight_tendsto_one`). Where the heat sits is now partly known.
+  On the free linear lattice it is of the size `log n` and lies in waves shorter than any fixed wave; at `ħZ` of the
+  size `1/log n` the heat floor holds, and still a field smeared with bounded weights neither moves nor fluctuates
+  (`heat_short`, `log_point`, `long_dead`). Over the time `t` the expansion pumps no wave by more than the Wick
+  distance `t/2` of the Hecke step at `Q = e^t`: `1 + 2·occ ≤ cosh t`, the least bound with no frequency in it, and the
+  survival amplitude is at least `2√Q/(Q + 1)` (`pump_le_cosh`, `occ_isLUB`, `survival_ge_wick`; identities of
+  hyperbolic functions on top of two facts about the mode, no Hecke operator acts on a mode). On the interacting
+  lattice an insertion adds no classical energy to states whose classical energy is bounded (`split_insertion_free`),
+  both signs of a kick cost the lowest state the same (`enN_kick_sign`), the evolution alone gives at most the drop of
+  the lowest energy (`heat_ceiling`), and an insertion stands still when the gradient of the made states along it
+  vanishes, with no energy in the hypothesis (`comm_exact`, `still_of_dirQuiet`, `core_dir_moves`). Together they leave
+  the evolution between the insertions as the place a moving field's energy would have to come from: a reading, not a
+  theorem, and no input of Root II is discharged.
 - **The flip is the energy.** On the lattice of the quantised metric the energy above the lowest state, the heat, is
   the sum over the levels of their height times the probability of having flipped into them, and it changes at the
   rate `−2(⟨V⟩ − ⟨V⟩_lowest)` times the coupling: a first law, with the lowest state's share as work
@@ -936,8 +965,15 @@ same object:
   `handedness_kept`, `hand_flips_S`). A Myers–Perry hole stands still under the flow, the clock on its horizon stops,
   and its horizon is a time crystal with one rate and a time quasicrystal with two incommensurate ones, the same at
   every scale at the golden ratio and never closing at the logarithms of the primes (`stands_still`, `clock_stops`,
-  `time_crystal`, `time_quasicrystal`, `golden_every_scale`, `prime_hole`). Halphen's system and its theta solution are
-  in the literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
+  `time_crystal`, `time_quasicrystal`, `golden_every_scale`, `prime_hole`). Its temperature comes from the metric for
+  any spins, the same at every latitude (`temperature_from_metric`). In complex time heat and spin are one period:
+  outgoing light returns after `4πr₊(a/M + i√(M² − a²)/M)`, imaginary with no spin and real at full spin; the periods
+  of spin and heat span a lattice `(2π/Ω)(ℤ + ℤτ)`, `τ = iΩ/κ`, which `τ ↦ −1/τ` exchanges, and for a prime's hole
+  `Ω/κ = 1/sinh(½ log q)` (`kerr_complex_period`, `spin_heat_dual`, `prime_ratio`). A closed universe that comes low
+  enough passes a hole's outer horizon, the corner `i` and its inner horizon, in this order, its shape at the inner one
+  the outer one mirrored (`universe_meets_hole`); every point of the axis is some hole's `τ` (`every_point`), and the
+  file calls the match an analogy until a map that respects the dynamics exists. Halphen's system and its theta
+  solution are in the literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
 - **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
   two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
   crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's
@@ -1570,6 +1606,10 @@ large `η`.
 - The special-value formula behind Tunnell's criterion (`GenusRatioFormula`): the central values of the twists of
   `y² = x³ − x` as squares of the difference between two ternary lattices. With it, congruent numbers are decided by a
   finite count.
+- A curve over ℚ of rank 33. A computation, not Lean (`scripts/rank33/`): the family behind the rank-32 record has a
+  generic Mordell–Weil lattice of rank 17 and determinant 1152, recovered with 17 integral sections, and the record's
+  32 points are those 17 and 15 more of its own fibre. Elkies' sieve over the fibres, which puts the two known rank-32
+  fibres at z = 5.2 and 6.8 among 20000 random ones, is in the same folder (`sieve_box.c`).
 - Mazur and Ribet's statement (`MazurRibet`); the end of the Fermat route does not need it, since OpenAI's Beal proof
   gives it in the tree.
 - The zeta function of a curve beyond `H¹`. At the bad primes the factor is still the motive's, not the point counts

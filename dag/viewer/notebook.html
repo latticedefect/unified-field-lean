@@ -10448,7 +10448,7 @@ U(1), SU(2), the sphere of the octonions), with 2, 4, 24 and 240 lattice units; 
 sphere are one Hecke operator, <code>1 + p^{D/2 − 1}</code>; and the ladder stops at 8 because at 16 the algebra is no longer
 alternative and the photon is no longer alone.</p></div></div><div class="cell text"><p>&quot;Proved&quot; on this page means that Lean&#x27;s <code>#print axioms</code> shows only <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. Where a
 theorem has a hypothesis, the hypothesis is named. The tree holds more than a million lines of Lean.</p></div></details>
-<details class="sec" id="open" open><summary><span class="sn">O</span><h2>What is open</h2><span class="info">22 items · README.md</span></summary><div class="cell text"><p>This is the frontier of the picture, in its own terms. Each item is a named Lean statement that is not yet a theorem.
+<details class="sec" id="open" open><summary><span class="sn">O</span><h2>What is open</h2><span class="info">23 items · README.md</span></summary><div class="cell text"><p>This is the frontier of the picture, in its own terms. Each item is a named Lean statement that is not yet a theorem.
 The fuller account, with what each independent check found, is in <a href="../../LIVE_PROOF.md">LIVE_PROOF.md</a> and in the record of
 the joins, <a href="../../dag/plans/2026-12-23_missing_joins.md">dag/plans/2026-12-23_missing_joins.md</a>.</p></div><div class="cell text"><p><b>1. The coupling has to run with the scale.</b> The two targets are open at the same place. In the picture&#x27;s own
 variable the scale is the rapidity <code>η = ½ log q</code> of the step: the continuum is <code>η → 0</code>, and the gap is proved for
@@ -10502,7 +10502,10 @@ Zilber–Pink (<code>ChebotarevOfBundle</code>, <code>ZilberPinkOfInput</code>; 
 <code>OverRationals</code>).</li></ul></div><div class="cell text"><ul><li><code>TunnellNeighbours p S</code> at every odd prime <code>p &gt; 17</code>, which with <code>tunnell_difference</code> gives <code>GenusHeckeEigen</code> there;
 one certificate per prime is found by search, so the open part is a uniform argument.</li></ul></div><div class="cell text"><ul><li>The special-value formula behind Tunnell&#x27;s criterion (<code>GenusRatioFormula</code>): the central values of the twists of
 <code>y² = x³ − x</code> as squares of the difference between two ternary lattices. With it, congruent numbers are decided by a
-finite count.</li></ul></div><div class="cell text"><ul><li>Mazur and Ribet&#x27;s statement (<code>MazurRibet</code>); the end of the Fermat route does not need it, since OpenAI&#x27;s Beal proof
+finite count.</li></ul></div><div class="cell text"><ul><li>A curve over ℚ of rank 33. A computation, not Lean (<code>scripts/rank33/</code>): the family behind the rank-32 record has a
+generic Mordell–Weil lattice of rank 17 and determinant 1152, recovered with 17 integral sections, and the record&#x27;s
+32 points are those 17 and 15 more of its own fibre. Elkies&#x27; sieve over the fibres, which puts the two known rank-32
+fibres at z = 5.2 and 6.8 among 20000 random ones, is in the same folder (<code>sieve_box.c</code>).</li></ul></div><div class="cell text"><ul><li>Mazur and Ribet&#x27;s statement (<code>MazurRibet</code>); the end of the Fermat route does not need it, since OpenAI&#x27;s Beal proof
 gives it in the tree.</li></ul></div><div class="cell text"><ul><li>The zeta function of a curve beyond <code>H¹</code>. At the bad primes the factor is still the motive&#x27;s, not the point counts
 (the nonsingular points of a singular cubic, <code>pⁿ − a_pⁿ</code> over <code>𝔽_{pⁿ}</code>, would add <code>∏_{p | N} (1 − p^{−s})</code>, zeros on
 <code>Re s = 0</code> only). The symmetric powers of <code>L(E, s)</code>, whose Riemann hypothesis OpenAI claimed on 19 December without

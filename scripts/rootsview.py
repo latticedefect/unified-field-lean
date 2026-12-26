@@ -34,13 +34,15 @@ G = 'Vendor/Whole/Dec24/GravityLaw/'
 FILES = [G + f + '.lean' for f in ['Root/Path', 'Root/OpenInputs', 'BianchiNine', 'WaveBasis', 'Root/Complete', 'ManyPoints',
                                     'Root/Lattice', 'Root/LatticeFlow', 'Gowdy/WaveMap', 'Gowdy', 'Gowdy/Ricci', 'HoleLimit']] + \
     ['Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean'] + \
-    ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat', 'Moves', 'FlipLaw', 'SplitTied', 'SplitFloor', 'ThermalCollapse']]
+    ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat', 'Moves', 'FlipLaw', 'SplitTied', 'SplitFloor', 'ThermalCollapse',
+                                                    'SpeedExact', 'KickSign', 'DirQuiet', 'HeatShort', 'HeatDrop']]
 CITED = ['RootI', 'rootI_conditional', 'table_of_bianchiNine', 'exists_hecke_wave', 'exists_waveBasis', 'evolution_complete',
          'many_points', 'gowdy_eps', 'gowdy_decouples', 'flow_decouples', 'isWaveMap_halfPlane_iff', 'points_decouple',
          'gowdy_isVacuum_iff', 'tilt_isVacuum', 'exists_isLimit_gowdy', 'not_adm_constTest', 'renSplit_zLog', 'split_Z_zero',
          'split_root_gap_bound', 'split_no_small_heat', 'static_no_classical', 'lowest_not_followed', 'gowdy_first_law',
          'gRen_rate', 'gRen_eps', 'many_points_vacuum', 'not_rootIISplitTied', 'split_heat_floor', 'split_heat_square',
-         'thermal_collapse', 'thermal_weight_tendsto_one']
+         'thermal_collapse', 'thermal_weight_tendsto_one', 'zLog_heat_linear', 'log_point', 'heat_short', 'smeared_dead', 'long_dead',
+         'comm_exact', 'still_of_dirQuiet', 'split_dir_moves', 'split_insertion_free', 'heat_ceiling']
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 
 WAVES = r'''
@@ -348,7 +350,15 @@ number of points, and at a fixed inverse temperature the entropy of the points w
 <code>thermal_weight_tendsto_one</code>).</p>
 <h3 style="margin-top:12px">The heat the average needs</h3><svg id="heatsvg" viewBox="0 0 520 220"></svg>
 <p class="note">The line is <span class="mono">1/(ħZ) = 1/ħ + log(n + 1)</span> at <span class="mono">Z = zLog</span>, against the number of points on a log scale,
-the dot at the current <span class="mono">n</span>. Whether the heat on the lattice grows that fast is the open question; it is not computed here.</p></div>
+the dot at the current <span class="mono">n</span>. Whether the heat on the lattice grows that fast is the open question; it is not computed here.</p>
+<p class="note">On the free linear lattice it is computed. There the heat is of the size <span class="mono">log n</span>, the size this line asks for, so at
+<span class="mono">Z = zLog</span> the floor holds (<code>zLog_heat_linear</code>, <code>log_point</code>); but all of it sits in waves shorter than any fixed wave,
+and a field smeared with bounded weights neither moves nor fluctuates (<code>heat_short</code>, <code>smeared_dead</code>, <code>long_dead</code>). On the
+interacting lattice the commutator with an insertion is exact (<code>comm_exact</code>), an insertion stands still when the gradient of the made states along it
+vanishes, so a moving field needs that gradient (<code>still_of_dirQuiet</code>, <code>split_dir_moves</code>), an insertion adds no classical energy to states whose
+classical energy is bounded (<code>split_insertion_free</code>), and the evolution alone adds at most the drop of the lowest energy (<code>heat_ceiling</code>). A reading,
+not a theorem: what a smeared field needs is <span class="mono">ħZ</span> times the heat of the long waves, and that energy would have to come from the evolution
+between the insertions.</p></div>
 </div></section>
 
 <section id="statements"><h2>Statements</h2>

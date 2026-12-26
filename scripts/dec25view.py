@@ -92,6 +92,25 @@ FILES = [D25 + f + '.lean' for f in [
     'ShellTwoAdic/TetradTau',
     'TwoClassGenus/TunnellPrimes',
     'WeakCoupling/ScaleSplit',
+    'HoleComplexTime/Temperature',
+    'HoleComplexTime/ComplexTime',
+    'HoleComplexTime/TwoHorizons',
+    'WeakCoupling/SharedLink',
+    'WeakCoupling/TwoPlaquettes',
+    'WeakCoupling/TwoPlaquettesU1',
+    'WeakCoupling/DoubleGluing',
+    'WeakCoupling/RowDoubling',
+    'WeakCoupling/RowDoublingU1',
+    'WeakCoupling/StarMoments',
+    'WeakCoupling/StarGluing',
+    'WeakCoupling/StarGluingU1',
+    'WeakCoupling/StarLimit',
+    'RootIILimit/SpeedExact',
+    'RootIILimit/KickSign',
+    'RootIILimit/DirQuiet',
+    'RootIILimit/HeatShort',
+    'RootIILimit/HeatHecke',
+    'RootIILimit/HeatDrop',
 ]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
@@ -122,7 +141,8 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
          'tunnell_eigen_three', 'epochPoint_crossover', 'bang_add_bang', 'epochPoint_sheet', 'crossover_universe', 'dust_iff',
          'curveL_one_eq_zero_iff_infinite', 'flat_epochs', 'kerr_theorem', 'complex_distance', 'kerr_dt_eq_re',
          'ramanujan_iff_outside_ring', 'inflation_is_ladder', 'loop_golden', 'golden_prime', 'torus_flux_eq', 'torus_deficit_eq'] + \
-    'penrose_focusing focus_iff_axis odd_always_focuses trapped_iff band_iff_no_trapped unit_bench invariant_iff_bench beam_bounded waves_focus_as_matter aeon_length einstein_flow_is_ray ricci_life sphere_life ricci_on_null forever_iff isRicciFlow_still_iff aniso_antitone universe_life halphen_of_force ramanujan_of_halphen modular_universe every_universe_modular ricci_flow_whole_life order_kept flow_ricci_flat modular_ricci_flat delta_eq_frey theta_delta flow_mixmasterAt gowdyTarget_ricciFlow target_expands_sphere_contracts kasner_lambda_scaled e4_eq_factor factor_cube handedness_kept hand_flips_S time_crystal time_quasicrystal spin_stacks stands_still clock_stops every_spiral_occurs golden_every_scale prime_hole not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one canon_threshold groupArea_ge_klein degree_le_84 identityKernel_ge endo_disc_ge_three brandt_energy_gap_every_level card_ssPlaces_ge brandt_excludes_continuum gap_excludes_continuum price_of_ratio ratio_iff_price uniformGap_iff_price brandt_arrhenius_every_level price_at_every_rung sqrt_price_at_every_rung kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells frob_mass_eq_sq frob_mass_dichotomy frob_mass_thirteen frob_vortex two_fluxFrac_le_boxDefect boxDefect_bracket frobenius_vortex su2_pair_of_anticomm not_above_of_stretch cost_split trial_le_drop genusHeckeEigen_le_seventeen faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal lehmer_lt_6529949 lehmer_lt_74627999 lehmer_lt_5970239999 lehmer_lt_40299119999 lehmer_lt_1117628927999 lehmer_lt_113740236287999 lehmer_lt_396156469247999'.split()
+    'penrose_focusing focus_iff_axis odd_always_focuses trapped_iff band_iff_no_trapped unit_bench invariant_iff_bench beam_bounded waves_focus_as_matter aeon_length einstein_flow_is_ray ricci_life sphere_life ricci_on_null forever_iff isRicciFlow_still_iff aniso_antitone universe_life halphen_of_force ramanujan_of_halphen modular_universe every_universe_modular ricci_flow_whole_life order_kept flow_ricci_flat modular_ricci_flat delta_eq_frey theta_delta flow_mixmasterAt gowdyTarget_ricciFlow target_expands_sphere_contracts kasner_lambda_scaled e4_eq_factor factor_cube handedness_kept hand_flips_S time_crystal time_quasicrystal spin_stacks stands_still clock_stops every_spiral_occurs golden_every_scale prime_hole not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one canon_threshold groupArea_ge_klein degree_le_84 identityKernel_ge endo_disc_ge_three brandt_energy_gap_every_level card_ssPlaces_ge brandt_excludes_continuum gap_excludes_continuum price_of_ratio ratio_iff_price uniformGap_iff_price brandt_arrhenius_every_level price_at_every_rung sqrt_price_at_every_rung kolberg705 tau_zero_mod16384 tauZ_kolberg_mod tau_octad_mod2048 golayShell_sheets tau_tetrad kolberg705_iff_shells frob_mass_eq_sq frob_mass_dichotomy frob_mass_thirteen frob_vortex two_fluxFrac_le_boxDefect boxDefect_bracket frobenius_vortex su2_pair_of_anticomm not_above_of_stretch cost_split trial_le_drop genusHeckeEigen_le_seventeen faces_weight_eq_moment sum_nrm_sub_one_pow sum_nrm_sub_one_pow_six_form finrank_of_mem bracket_four_nonneg residue_tendsto cosmohedron_eq_convexHull cosmohedron_faces bracket_eq_interval amp_eq_interval tri_bench exists_unique_tri regular_bench inflate_focal lehmer_lt_6529949 lehmer_lt_74627999 lehmer_lt_5970239999 lehmer_lt_40299119999 lehmer_lt_1117628927999 lehmer_lt_113740236287999 lehmer_lt_396156469247999'.split() + \
+    'temperature_from_metric kap_kerr one_shift_all_planes kerr_complex_period period_no_spin period_full_spin spin_heat_dual equal_rates_iff prime_ratio every_point hole_of_universe flip_swaps_horizons horizons_meet_iff entropy_point temps_from_horizons fricke_fixes_inner_iff rung_fricke horizon_quadratic_iff temp_quadratic_iff golden_split rung_forms same_curve shape_eq_half_iff corner_j universe_meets_hole horizon_wall rp_iff_circle two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void'.split()
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -318,6 +338,27 @@ def main():
     need(D25 + 'WeakCoupling/BlockedArea.lean', 'torusW (mkIter k (wilson 2 hβ)) L * x ^ (L ^ 2)')
     need(D25 + 'WeakCoupling/BlockedCharges.lean', 'torusW (mkIter k (wilson 2 hβ)) L * y ^ (min R (L - R) * L)')
     need(D25 + 'CongruentNumbers/TunnellCounts.lean', 'if n % 2 = 1 then repCount 2 8 n = 2 * repCount 2 32 n else repCount 4 8 (n / 2) = 2 * repCount 4 32 (n / 2)')
+    # the new cards draw these definitions and bounds
+    need(D25 + 'HoleComplexTime/ComplexTime.lean', 'def kerrPeriod (M a : ℝ) : ℂ := 4 * π * rp M a * ((a : ℂ) / M + Complex.I * ((D M a : ℂ) / M))')
+    need('Vendor/Whole/Nov07/KerrComplexTime.lean', 'noncomputable def rp : ℝ := M + D M a', 'noncomputable def kp : ℝ := (rp M a - rm M a) / (2 * (rp M a ^ 2 + a ^ 2))',
+         'noncomputable def omp : ℝ := a / (rp M a ^ 2 + a ^ 2)')
+    need(D25 + 'HoleComplexTime/TwoHorizons.lean', 'def HorizonPt (M a : ℝ) (z : ℂ) : Prop := z ^ 2 - Complex.I * (2 * M / a : ℝ) * z - 1 = 0',
+         'def fricke (N : ℝ) (z : ℂ) : ℂ := -1 / (N * z)', 'def shape (y : ℝ) : ℝ := ax H₂ y / ax H₃ y', 'HorizonPt ((lam p).re / 4) (√(p : ℝ) / 2) z')
+    need('Vendor/Whole/Dec14/CMCorners/CMCorners.lean', 'def jLegendre (m : K) : K := 256 * (m ^ 2 - m + 1) ^ 3 / (m ^ 2 * (m - 1) ^ 2)')
+    need(D25 + 'WeakCoupling/SharedLink.lean', 'def meanPlaq (β : ℝ) : ℝ := K β / Zβ β', 'def K (β : ℝ) : ℝ := I β C0', 'toFun f := ∫ U, f U * plaqWeight β U ∂(sunHaar 2)',
+         'theorem meanPlaq_ge {β : ℝ} (hβ : 0 < β) : 1 - 3 / (2 * β) ≤ meanPlaq β')
+    need('Vendor/Whole/Dec18/SethWilsonNotes/Seth/YMCentre/Toy2D/HaarJunction.lean', 'def plaqWeight (β : ℝ) (U : SUN 2) : ℝ := Real.exp (β * halfReTr U)')
+    need(D25 + 'WeakCoupling/TwoPlaquettes.lean', 'theorem two_mul_sq_le_gluedDrop (β : ℝ) : 2 * meanPlaq β ^ 2 ≤ gluedDrop ρ a b β',
+         'gluedDrop ρ a b β ≤ 6 * meanPlaq β - 4 * meanPlaq β ^ 2', 'Tendsto (fun β => gluedDrop ρ a b β) atTop (𝓝 2)')
+    need(D25 + 'WeakCoupling/TwoPlaquettesU1.lean', 'theorem gluedDrop_le {β : ℝ} (hβ : 0 < β) : gluedDrop ρ a b β ≤ 64 / β')
+    need(D25 + 'WeakCoupling/StarGluing.lean', '2 * (∑ j, t j ^ 2) * meanPlaq β / (k * meanPlaq β + 2 / β) ≤ starDrop ρ A β t')
+    need(D25 + 'WeakCoupling/StarLimit.lean', 'starDrop ρ A β t ≤ (∑ j, t j ^ 2) * (2 / k + (18 / k + 9 / 2) / β)', 'def planeTwist : Fin 6 → ℝ := ![1, -1, 0, 0, 0, 0]',
+         'Tendsto linkDrop4 atTop (𝓝 (2 / 3))', '(𝓝 (2 / ((d : ℝ) - 1)))')
+    need(D25 + 'RootIILimit/SpeedFree.lean', 'def freq (ω τ : ℝ) : ℝ := ω * Real.exp (-τ)', 'a0 : a 0 = 1 / √(2 * ω)', 'q0 : q 0 = -ω * a 0',
+         'dp : ∀ t, HasDerivAt p (-(freq ω t) ^ 2 * a t) t')
+    need(D25 + 'RootIILimit/HeatHecke.lean', 'theorem pump_eq (t : ℝ) : 1 + 2 * occ ω a b p q t = (p t ^ 2 + q t ^ 2 + freq ω t ^ 2 * (a t ^ 2 + b t ^ 2)) / freq ω t',
+         'theorem pump_le_cosh {t : ℝ} (ht : 0 ≤ t) : 1 + 2 * occ ω a b p q t ≤ Real.cosh t',
+         'theorem pump_ge_uniform {t : ℝ} (ht : 0 ≤ t) : (1 - ω ^ 2) * Real.cosh t ≤ 1 + 2 * occ ω a b p q t')
     glue = src('Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean')
     a4 = [int(x) for x in re.search(r'theorem codeG_tetrads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
     a8 = [int(x) for x in re.search(r'theorem codeG_octads[^!]*!\[([\d, ]+)\]', glue).group(1).split(',')]
@@ -400,6 +441,14 @@ count reads it off two lattices of one genus, as the gap at rank 16 is read off 
 every degree, uniform in the discriminant (<code>uniformImpl</code>). With it every minimal elliptic curve <span class="mono">y² = x³ + Ax + B</span>
 over <span class="mono">ℚ</span> has at most <span class="mono">C^{1 + rank}</span> integral points, one <span class="mono">C</span> for all of them, with
 no hypothesis left (<a href="#abc">below</a>).</p>
+<p><b>At weak coupling SU(2) keeps a drop that U(1) loses.</b> Integrating out one link of a four-dimensional lattice, with its six
+plaquettes, removes from the cost of a twist an amount that tends to <span class="mono">2/3</span> as <span class="mono">β → ∞</span> for SU(2), and to
+<span class="mono">0</span> for U(1) (<a href="#block">below</a>). That is the shape of the open input of the gap at weak coupling, a drop worth a fixed amount at
+every scale, at its first scale, with the outer links free.</p>
+<p><b>A spinning hole's two horizons are one point of the modular curve.</b> On the imaginary axis the modular flip exchanges them, both carry the
+same <span class="mono">j</span>, and for the hole of a prime <span class="mono">q</span> the inner one is the fixed point <span class="mono">i/√q</span> of
+Fricke's involution of level <span class="mono">q</span>; past full spin the points leave the axis for the circle <span class="mono">|z| = 1</span>, where
+Ramanujan's bound puts every wave (<a href="#universe">below</a>).</p>
 <p style="margin-bottom:0"><b>And the boost and the rotation are one product.</b> The photon's count
 <span class="mono">1 + q + … + q^k</span> and the spin-<i>k</i>/2 character of a Hecke angle are the same product of cyclotomic polynomials,
 at <span class="mono">q</span> and on the unit circle: light can never vanish, matter vanishes exactly at roots of unity.</p>
@@ -466,6 +515,27 @@ Wilson's mass (<code>ownLaw_iff</code>). In two dimensions every doubling is exa
 middle link of a coarse bond lies on two plaquettes, so integrating it out is a convolution; in four it lies on six. At the uniform end the vacuum pays
 nothing at first order (<code>sum_moveE_one</code>), and first order with convexity does not bound the ratio (<code>first_order_and_convexity_do_not_suffice</code>,
 two-point kernels).</p></div>
+<div class="row" style="margin-top:14px"><div class="card grow" style="min-width:460px"><h3>One link at weak coupling: SU(2) keeps a drop, U(1) loses it</h3>
+<svg id="gluesvg" viewBox="0 0 640 330"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>SU(2), two plaquettes on a link: between the floor and the ceiling Lean proves</span>
+<span><i class="sw" style="background:var(--s3)"></i>SU(2), the six plaquettes on a link in four dimensions</span><span><i class="sw" style="background:var(--s2)"></i>U(1), two plaquettes: the ceiling 64/β</span></div>
+<div style="overflow-x:auto"><table class="st" id="gluetab"></table></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">The cost of a twist is its starting value less one drop per block scale (<code>cost_split</code>), and the
+open input of the gap at weak coupling is a drop worth a fixed amount at every scale. This is its first scale, one link. Two plaquettes glued along a link
+lose, when the link is integrated, between <span class="mono">2m²</span> and <span class="mono">6m − 4m²</span> of the twist's variance, <span class="mono">m</span>
+the mean plaquette, so for SU(2) the drop tends to <span class="mono">2</span> (<code>two_mul_sq_le_gluedDrop</code>, <code>gluedDrop_le</code>,
+<code>tendsto_gluedDrop</code>); for U(1) it is at most <span class="mono">64/β</span>. The <span class="mono">2(d − 1)</span> plaquettes on one link of a
+<span class="mono">d</span>-dimensional lattice lose at least <span class="mono">2|t|²m/(km + 2/β)</span> and in the limit <span class="mono">2/(d − 1)</span>: 2 in a
+sheet, 1 in three dimensions, 2/3 in four, and at least ½ there from <span class="mono">β = 3</span>; for U(1) the limit is 0 in every dimension
+(<code>starDrop_ge</code>, <code>starDrop_le</code>, <code>tendsto_starDrop_dim</code>, <code>tendsto_linkDrop4</code>, <code>half_le_linkDrop4</code>,
+<code>tendsto_starDrop</code>). A row of <span class="mono">2ⁿ</span> plaquettes loses at least <span class="mono">2 · 4ⁿ · m^(2ⁿ⁺¹)</span> at each doubling,
+and U(1) a drop that tends to 0 (<code>rowDrop_ge</code>, <code>rowDrop_uniform</code>, <code>tendsto_rowDrop</code>).</p>
+<p class="note">The reason is one move. Integrating the shared link conjugates one plaquette by the other, <span class="mono">(P, Q) ↦ (PQP⁻¹, P)</span>, so
+the trial function vanishes when the plaquettes commute (<code>two_mul_sq_le_doubleDrop</code>). That is what a non-abelian group keeps at weak coupling and
+U(1), whose four-dimensional theory has massless photons, cannot. The outer links are free here; the open input is the same drop with every plaquette of
+the lattice in the weight, at every scale (ym_gap's <code>ShellDropAt</code>). The curves are computed in your browser from the definitions:
+<span class="mono">m(β)</span> by quadrature over the class angle of SU(2) under Wilson's weight.</p>
+<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop"></div></div></div>
 </section>
 
 <section id="charges"><h2>Two static charges and the sheet between them</h2>
@@ -628,7 +698,48 @@ under the Ricci flow and the clock on its horizon stops (<code>stands_still</cod
 (<code>every_spiral_occurs</code>); one rate gives a time crystal, two incommensurate rates a time quasicrystal (<code>time_crystal</code>,
 <code>time_quasicrystal</code>), at the golden ratio the same at every scale (<code>golden_every_scale</code>), and a hole turning at the logarithms of the
 primes never closes (<code>prime_hole</code>). Looked at three times a turn a hole runs through the layers ABC, its mirror through ACB (<code>spin_stacks</code>).
-Not here: least energy in Wilczek's sense, a crystal in space.</p><div class="stl" data-names="e4_eq_factor factor_cube handedness_kept hand_flips_S time_crystal time_quasicrystal spin_stacks stands_still clock_stops every_spiral_occurs golden_every_scale prime_hole"></div></div></section>
+Not here: least energy in Wilczek's sense, a crystal in space.</p><div class="stl" data-names="e4_eq_factor factor_cube handedness_kept hand_flips_S time_crystal time_quasicrystal spin_stacks stands_still clock_stops every_spiral_occurs golden_every_scale prime_hole"></div></div>
+<div class="row" style="margin-top:14px"><div class="card grow"><h3>The complex time of a spinning hole</h3><svg id="ctsvg" viewBox="0 0 460 420"></svg>
+<div class="ctl"><label>spin a/M <input id="ctspin" type="range" min="0.02" max="0.98" step="0.01" value="0.6"></label><span class="mono" id="ctout"></span></div>
+<div class="legend"><span><i class="sw" style="background:var(--edge);border-radius:6px"></i>the lattice of spin and heat periods</span><span><i class="sw" style="background:var(--s2)"></i>the one complex period</span></div>
+<div class="kv" id="ctkv"></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">A Kerr hole has two rates at its horizon: it turns at <span class="mono">Ω</span>, and light leaves it at
+<span class="mono">κ</span>, its temperature, which comes from the metric for any spins in any number of planes, the same at every latitude
+(<code>temperature_from_metric</code>, <code>kap_kerr</code>). In complex time the turning repeats along the real axis, every <span class="mono">2π/Ω</span>, and the
+heat along the imaginary axis, every <span class="mono">2π/κ</span>; one imaginary step serves all planes at once (<code>one_shift_all_planes</code>). The two periods
+span a lattice, <span class="mono">(2π/Ω)(ℤ + ℤτ)</span> with <span class="mono">τ = iΩ/κ</span>, and <span class="mono">τ ↦ −1/τ</span> exchanges spin and heat
+(<code>spin_heat_dual</code>). Outgoing light follows one spiral with one complex period, <span class="mono">4πr₊(a/M + i√(M² − a²)/M)</span>: imaginary with no spin,
+the period of heat, and real at full spin, a period of time (<code>kerr_complex_period</code>, <code>period_no_spin</code>, <code>period_full_spin</code>). The two
+rates are equal, <span class="mono">τ = i</span>, exactly at <span class="mono">M² = 2a²</span> (<code>equal_rates_iff</code>); for a prime's hole
+<span class="mono">Ω/κ = 1/sinh(½ log q)</span> (<code>prime_ratio</code>); every point of the imaginary axis is some hole's <span class="mono">τ</span>
+(<code>every_point</code>), which the file calls an analogy with the modular universe until a map that respects the dynamics exists (<code>hole_of_universe</code>).</p>
+<div class="stl" data-names="temperature_from_metric kap_kerr one_shift_all_planes kerr_complex_period period_no_spin period_full_spin spin_heat_dual equal_rates_iff prime_ratio every_point hole_of_universe"></div></div></div>
+<div class="row" style="margin-top:14px"><div class="card grow"><h3>The two horizons on the modular axis</h3><svg id="hzsvg" viewBox="0 0 460 450"></svg>
+<div class="ctl"><label>a/M <input id="hzspin" type="range" min="0.45" max="1.6" step="any" value="0.745"></label><span class="mono" id="hzout"></span>
+<label>the hole of a prime <select id="hzq"><option value="">none</option><option>2</option><option>3</option><option selected>5</option><option>7</option><option>11</option><option>13</option></select></label></div>
+<div class="legend"><span><i class="sw" style="background:var(--s2)"></i>the horizons, or past full spin the two points</span><span><i class="sw" style="background:var(--s1)"></i>the wall Re z = 0</span>
+<span><i class="sw" style="background:var(--s3)"></i>the wall |z| = 1</span><span>hollow: 2πT_L and 2πT_R</span></div>
+<div class="kv" id="hzkv"></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">Put a hole's two horizons on the imaginary axis of the upper half-plane, at <span class="mono">i r₊/a</span> and
+<span class="mono">i r₋/a</span>. Their product is 1, so the modular flip <span class="mono">S: τ ↦ −1/τ</span> exchanges them, and they meet at the corner
+<span class="mono">i</span> exactly at full spin (<code>flip_swaps_horizons</code>, <code>horizons_meet_iff</code>); the outer point is the entropy over the spin,
+<span class="mono">S₊/2πJ</span>, and <span class="mono">2πT_L</span>, <span class="mono">2πT_R</span> are half their sum and half their difference
+(<code>entropy_point</code>, <code>temps_from_horizons</code>). Fricke's involution of level <span class="mono">N</span>, <span class="mono">τ ↦ −1/(Nτ)</span>, fixes the
+inner horizon exactly when the outer horizon has <span class="mono">N</span> times its area. For the hole of a prime <span class="mono">q</span>, mass
+<span class="mono">(q + 1)/4</span> and spin <span class="mono">√q/2</span>, the horizons are <span class="mono">i√q</span> and the fixed point <span class="mono">i/√q</span>
+of level <span class="mono">q</span>, and with <span class="mono">q = 2n + 1</span> the two temperatures are <span class="mono">n</span> and <span class="mono">n + 1</span> times
+<span class="mono">i/√q</span> (<code>fricke_fixes_inner_iff</code>, <code>rung_fricke</code>, <code>rung_forms</code>). The horizons are imaginary quadratic points exactly
+when the ratio of the areas is rational, the temperatures exactly when <span class="mono">(M/a)²</span> is; the golden hole has the second and not the first
+(<code>horizon_quadratic_iff</code>, <code>temp_quadratic_iff</code>, <code>golden_split</code>).</p>
+<p class="note">Both horizons carry one curve: Legendre's <span class="mono">λ = H₂/H₃</span> is <span class="mono">λ</span> at one and <span class="mono">1 − λ</span> at the
+other, so the same <span class="mono">j</span>, and <span class="mono">λ = ½</span>, <span class="mono">j = 1728</span>, only at <span class="mono">i</span>
+(<code>same_curve</code>, <code>shape_eq_half_iff</code>, <code>corner_j</code>). A closed universe of the Ricci flow that comes low enough passes the outer horizon, the
+corner and the inner horizon, in this order, its shape at the inner one the outer one mirrored (<code>universe_meets_hole</code>). Past full spin the two points
+leave the axis for the circle <span class="mono">|z| = 1</span>, the other wall of the billiard; the hole of a wave of value <span class="mono">λ_p</span> at the prime
+<span class="mono">p</span> has <span class="mono">a/M = 2√p/λ_p</span>, so Ramanujan's bound is that every wave's points are on the circle (<code>horizon_wall</code>,
+<code>rp_iff_circle</code>: an equivalent form of the bound, not a proof). <span class="mono">λ</span> and <span class="mono">j</span> are computed in your browser from
+the theta series.</p>
+<div class="stl" data-names="flip_swaps_horizons horizons_meet_iff entropy_point temps_from_horizons fricke_fixes_inner_iff rung_fricke rung_forms horizon_quadratic_iff temp_quadratic_iff golden_split same_curve shape_eq_half_iff corner_j universe_meets_hole horizon_wall rp_iff_circle"></div></div></div></section>
 
 <section id="thresholds"><h2>Thresholds, and one lemma for three bodies</h2>
 <div class="card" style="margin-top:14px"><h3>A gap above zero, in five places</h3><p class="note" style="margin-top:0">A rational point of a scaling-minimal elliptic curve has height <span class="mono">0</span> or at least <span class="mono">c log H(E)</span>, one
@@ -709,7 +820,34 @@ animated, is on <a href="roots.html">Root I and Root II, in 3D</a>.</p></div>
 fields have to be a family of their own. The heat floor holds at one of finitely many small <span class="mono">ħ</span> for all large <span class="mono">n</span>
 (<code>split_heat_floor</code>), and from above the heat is at most of the size <span class="mono">(n + 1)²</span> (<code>split_heat_square</code>). Thermal states fall onto
 the lowest state below a fixed temperature, exponentially in the number of points, and at a fixed inverse temperature the entropy wins
-(<code>thermal_collapse</code>, <code>thermal_weight_tendsto_one</code>).</p><div class="stl" data-names="not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one"></div></div></section>
+(<code>thermal_collapse</code>, <code>thermal_weight_tendsto_one</code>).</p><div class="stl" data-names="not_rootIISplitTied split_heat_floor split_heat_square thermal_collapse thermal_weight_tendsto_one"></div></div>
+<div class="row" style="margin-top:14px"><div class="card grow" style="min-width:440px"><h3>Where the heat of the Gowdy lattice sits, and what a kick costs</h3>
+<svg id="sqsvg" viewBox="0 0 640 330"></svg>
+<div class="ctl"><label>frequency ω <input id="sqw" type="range" min="0" max="1" step="0.005" value="0.74"></label><span class="mono" id="sqout"></span></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>1 + 2·occ of one wave, by its equation</span><span>dashed: cosh t, the bound for every wave</span>
+<span>dotted: (1 − ω²) cosh t, the floor for ω &lt; 1</span></div>
+<div class="kv" id="sqkv"></div></div>
+<div class="card grow"><p class="note" style="margin-top:0">A wave of the linear Gowdy lattice of frequency <span class="mono">ω</span> starts in its lowest state; the
+expansion lowers its frequency like <span class="mono">ωe^{−t}</span> and pumps it. Over the time <span class="mono">t</span> no wave is pumped by more than
+<span class="mono">1 + 2·occ ≤ cosh t</span>, so its flip number is at most <span class="mono">sinh²(t/2) = (Q − 1)²/(4Q)</span> with <span class="mono">Q = e^t</span>, the
+least bound with no frequency in it; a long wave comes as close as one likes, <span class="mono">(1 − ω²) cosh t ≤ 1 + 2·occ</span> (<code>pump_le_cosh</code>,
+<code>occ_le_sinh</code>, <code>occ_isLUB</code>, <code>pump_ge_uniform</code>). Read with the Hecke step at <span class="mono">Q</span>: the survival amplitude is at least
+<span class="mono">cos(wickAngle Q) = 2√Q/(Q + 1)</span>, the factor of detailed balance at most <span class="mono">sin²(wickAngle Q)</span>, and at the time
+<span class="mono">2(ρ − ½) log Q</span> the bound reads <span class="mono">2√Q‖α‖ ≤ |Q^ρ + Q^{1−ρ}|</span> (<code>survival_ge_wick</code>, <code>flip_ratio_le</code>,
+<code>al_le_heckePair</code>). The readings are identities of hyperbolic functions on top of two facts about the mode; no Hecke operator acts on a mode. A fast
+wave turns and hardly flips, and the heat of a slow one is at most <span class="mono">(ω/4)(1 − e^{−t})²</span> (<code>heat_le_long</code>).</p>
+<p class="note">Summed over the lattice the heat is of the size <span class="mono">log n</span>, all of it in waves shorter than any fixed wave. At
+<span class="mono">ħZ</span> of the size <span class="mono">1/log n</span> the heat floor holds, and still a field smeared with bounded weights neither moves nor
+fluctuates (<code>heat_short</code>, <code>log_point</code>, <code>long_dead</code>): on this analogue the floor on the whole heat is not enough. On the interacting
+lattice the commutator of the Hamiltonian with an insertion is exact, with one derivative of the phase and no coupling (<code>comm_exact</code>); an insertion
+stands still when the gradient of the made states along it vanishes, with no energy in the hypothesis, so a limit field needs that gradient somewhere
+(<code>still_of_dirQuiet</code>, <code>core_dir_moves</code>, <code>split_dir_moves</code>). Both signs of a kick cost the lowest state the same (<code>enN_kick_sign</code>);
+an insertion adds no classical energy to states whose classical energy is bounded (<code>split_insertion_free</code>); the evolution alone gives at most the drop of
+the lowest energy, which is concave in the coupling (<code>heat_ceiling</code>, <code>concaveOn_lowest</code>), and inside the window that floor is void for a kick
+(<code>kick_floor_void</code>: a limit of the method, not a loss of the kick's energy). Together they leave the evolution between the insertions as the place a
+moving field's energy would have to come from: a reading, not a theorem. No input of Root II is discharged, and <code>RootIISplit</code> is neither proved nor
+refuted.</p>
+<div class="stl" data-names="pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void"></div></div></div></section>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">
@@ -1000,6 +1138,152 @@ function drawHur() {
   $('hurtab').innerHTML = rows.join('');
 }
 $('aq').addEventListener('input', drawAssoc); $('hp').addEventListener('change', drawHur); drawAssoc(); drawHur();
+
+/* ---------- the complex time of a spinning hole ---------- */
+function drawCT() {
+  const a = +$('ctspin').value, M = 1, sq = Math.sqrt(M * M - a * a), rp = M + sq, kap = sq / (2 * M * rp), Om = a / (2 * M * rp);
+  const Ps = 2 * Math.PI / Om, Ph = 2 * Math.PI / kap, P = [4 * Math.PI * rp * a / M, 4 * Math.PI * rp * sq / M];
+  const sv = $('ctsvg'); sv.innerHTML = ''; const C = [40, 380], R = Math.max(Math.hypot(P[0], P[1]), Math.min(Ps, Ph)) * 1.25, sc = 330 / R, X = x => C[0] + x * sc, Y = y => C[1] - y * sc;
+  el('line', {x1: X(0), x2: X(R), y1: Y(0), y2: Y(0), stroke: 'var(--grid)'}, sv); el('line', {x1: X(0), x2: X(0), y1: Y(0), y2: Y(R), stroke: 'var(--grid)'}, sv);
+  txt(sv, X(R), Y(0) + 16, 'real time', 'lab2', 'end'); txt(sv, X(0) + 6, Y(R) + 4, 'imaginary time', 'lab2');
+  for (let m = 0; m * Ps <= R; m++) for (let k = 0; k * Ph <= R; k++) el('circle', {cx: X(m * Ps), cy: Y(k * Ph), r: 3.5, fill: 'var(--edge)'}, sv);
+  if (Ps <= R) txt(sv, X(Ps), Y(0) + 16, '2π/Ω', 'lab2', 'middle');
+  if (Ph <= R) txt(sv, X(0) - 6, Y(Ph) + 4, '2π/κ', 'lab2', 'end');
+  el('line', {x1: X(0), y1: Y(0), x2: X(P[0]), y2: Y(P[1]), stroke: 'var(--s2)', 'stroke-width': 2.5}, sv);
+  el('circle', {cx: X(P[0]), cy: Y(P[1]), r: 5, fill: 'var(--s2)', stroke: 'var(--panel)', 'stroke-width': 2}, sv);
+  txt(sv, Math.min(X(P[0]) + 8, 300), Y(P[1]) - 8, '4πr₊(a/M + i√(M²−a²)/M)', 'lab');
+  $('ctout').textContent = a.toFixed(2);
+  $('ctkv').innerHTML = `<span>Ω, κ (M = 1)</span><b>${Om.toFixed(4)}, ${kap.toFixed(4)}</b><span>τ = iΩ/κ</span><b>${(Om / kap).toFixed(4)} i</b>` +
+    `<span>angle of the complex period</span><b>${(Math.atan2(P[1], P[0]) * 180 / Math.PI).toFixed(1)}° from real time</b><span>its length, 4πr₊</span><b>${Math.hypot(P[0], P[1]).toFixed(3)} = ${(4 * Math.PI * rp).toFixed(3)}</b>` +
+    `<span>the rates are equal (τ = i) at</span><b>a/M = 1/√2 = 0.7071</b>`;
+}
+$('ctspin').addEventListener('input', drawCT); drawCT();
+
+/* ---------- the two horizons on the modular axis ---------- */
+function legendreLam(y) {
+  const q = Math.exp(-Math.PI * y); let t2 = 0, t3 = 1;
+  for (let n = 0; n < 80; n++) { t2 += 2 * Math.pow(q, (n + 0.5) * (n + 0.5)); if (n > 0) t3 += 2 * Math.pow(q, n * n); }
+  return Math.pow(t2 / t3, 4);
+}
+const jLeg = m => 256 * Math.pow(m * m - m + 1, 3) / (m * m * (m - 1) * (m - 1));
+function drawHorizons() {
+  const r = +$('hzspin').value, M = 1, a = r; $('hzout').textContent = r.toFixed(3);
+  const sv = $('hzsvg'); sv.innerHTML = ''; const S = 95, O = [230, 435], X = x => O[0] + S * x, Y = y => O[1] - S * y;
+  el('line', {x1: X(-2.3), x2: X(2.3), y1: Y(0), y2: Y(0), stroke: 'var(--grid)'}, sv);
+  el('line', {x1: X(0), x2: X(0), y1: Y(0), y2: Y(4.5), stroke: 'var(--s1)', 'stroke-width': 2}, sv);
+  el('path', {d: `M ${X(-1)} ${Y(0)} A ${S} ${S} 0 0 1 ${X(1)} ${Y(0)}`, fill: 'none', stroke: 'var(--s3)', 'stroke-width': 2}, sv);
+  txt(sv, X(0) + 6, Y(4.45), 'Re z = 0', 'lab2'); txt(sv, X(1) + 4, Y(0) - 6, '|z| = 1', 'lab2');
+  txt(sv, X(-2.25), Y(0) - 6, 'the upper half-plane', 'lab2');
+  el('circle', {cx: X(0), cy: Y(1), r: 3, fill: 'var(--ink)'}, sv); txt(sv, X(0) + 8, Y(1) + 4, 'i', 'lab');
+  let kv = '';
+  if (a < M) {
+    const D = Math.sqrt(M * M - a * a), yp = (M + D) / a, ym = (M - D) / a, tl = M / a, tr = D / a;
+    el('path', {d: `M ${X(0.08)} ${Y(yp)} Q ${X(1.1)} ${Y((yp + ym) / 2)} ${X(0.08)} ${Y(ym)}`, fill: 'none', stroke: 'var(--muted)', 'stroke-dasharray': '5 4', 'stroke-width': 1.3}, sv);
+    txt(sv, X(0.62) + 6, Y((yp + ym) / 2) + 4, 'S: τ ↦ −1/τ', 'lab2');
+    [[tl, '2πT_L'], [tr, '2πT_R']].forEach(([y, s]) => { el('circle', {cx: X(0), cy: Y(y), r: 4.5, fill: 'var(--panel)', stroke: 'var(--muted)', 'stroke-width': 1.5}, sv); txt(sv, X(0) - 10, Y(y) + 4, s, 'lab2', 'end'); });
+    [[yp, 'outer horizon i r₊/a'], [ym, 'inner horizon i r₋/a']].forEach(([y, s]) => { el('circle', {cx: X(0), cy: Y(y), r: 6, fill: 'var(--s2)', stroke: 'var(--panel)', 'stroke-width': 2}, sv); txt(sv, X(0) - 12, Y(y) - 8, s, 'lab', 'end'); });
+    const lp = legendreLam(yp), lm = legendreLam(ym), N = yp * yp;
+    kv += `<span>i r₊/a, i r₋/a</span><b>${yp.toFixed(4)} i, ${ym.toFixed(4)} i (product ${(yp * ym).toFixed(6)})</b>` +
+      `<span>ratio of the areas N = r₊/r₋</span><b>${N.toFixed(4)}; Fricke's fixed point i/√N = ${(1 / Math.sqrt(N)).toFixed(4)} i</b>` +
+      `<span>2πT_L, 2πT_R</span><b>${tl.toFixed(4)}, ${tr.toFixed(4)} = (sum, difference)/2 of the two</b>` +
+      `<span>λ at the two horizons</span><b>${lp.toFixed(6)} + ${lm.toFixed(6)} = ${(lp + lm).toFixed(6)}</b>` +
+      `<span>j at the two horizons</span><b>${jLeg(lp).toPrecision(7)}, ${jLeg(lm).toPrecision(7)}</b>`;
+    const q = +$('hzq').value;
+    if (q && Math.abs(r - 2 * Math.sqrt(q) / (q + 1)) < 1e-9) {
+      const n = (q - 1) / 2, w = 1 / Math.sqrt(q);
+      kv += `<span>the hole of q = ${q}: M = (q + 1)/4, a = √q/2</span><b>horizons i√q = ${Math.sqrt(q).toFixed(4)} i and i/√q = ${w.toFixed(4)} i, N = ${q}</b>` +
+        (q % 2 ? `<span>q = 2n + 1, n = ${n}: 2πT_R, 2πT_L</span><b>${n}·(1/√q) = ${(n * w).toFixed(4)}, ${n + 1}·(1/√q) = ${((n + 1) * w).toFixed(4)}</b>` : '');
+    }
+  } else {
+    const c = M / a, s = Math.sqrt(Math.max(0, 1 - c * c));
+    [[s, 1], [-s, -1]].forEach(([x]) => el('circle', {cx: X(x), cy: Y(c), r: 6, fill: 'var(--s2)', stroke: 'var(--panel)', 'stroke-width': 2}, sv));
+    txt(sv, X(s) + 10, Y(c) - 8, 'no horizon: both points on |z| = 1', 'lab');
+    kv += `<span>the roots of z² − i(2M/a)z − 1</span><b>±${s.toFixed(4)} + ${c.toFixed(4)} i, |z| = ${Math.hypot(s, c).toFixed(6)}</b>` +
+      `<span>for the wave of value λ_p at p: λ_p/(2√p) = M/a</span><b>${c.toFixed(4)} = cos θ, θ = ${(Math.acos(Math.min(1, c)) * 180 / Math.PI).toFixed(2)}°: within Ramanujan's bound</b>`;
+  }
+  $('hzkv').innerHTML = kv;
+}
+$('hzspin').addEventListener('input', () => { $('hzq').value = ''; drawHorizons(); });
+$('hzq').addEventListener('change', () => { const q = +$('hzq').value; if (q) $('hzspin').value = 2 * Math.sqrt(q) / (q + 1); drawHorizons(); });
+$('hzspin').value = 2 * Math.sqrt(5) / 6; drawHorizons();
+
+/* ---------- one link at weak coupling ---------- */
+function meanPlaq(b) {
+  const N = 4000; let num = 0, den = 0;
+  for (let i = 0; i <= N; i++) { const t = Math.PI * i / N, c = Math.cos(t), w = (i === 0 || i === N ? 1 : (i % 2 ? 4 : 2)) * Math.sin(t) ** 2 * Math.exp(b * (c - 1)); num += w * c; den += w; }
+  return num / den;
+}
+(function () {
+  const sv = $('gluesvg'), X0 = 56, X1 = 560, Y0 = 290, Y1 = 20, B0 = 0.5, B1 = 1000, YM = 2.4;
+  const X = b => X0 + (X1 - X0) * Math.log(b / B0) / Math.log(B1 / B0), Y = v => Y0 - (Y0 - Y1) * Math.min(v, YM) / YM;
+  const bs = Array.from({length: 161}, (_, i) => B0 * Math.pow(B1 / B0, i / 160)), ms = bs.map(meanPlaq);
+  const two = ms.map(m => [2 * m * m, 6 * m - 4 * m * m]), link = bs.map((b, i) => [4 * ms[i] / (6 * ms[i] + 2 / b), 2 / 3 + 15 / b]);
+  const ax = el('g', {class: 'ax'}, sv);
+  [0, 0.5, 1, 1.5, 2].forEach(v => { el('line', {x1: X0, x2: X1, y1: Y(v), y2: Y(v)}, ax); txt(ax, X0 - 8, Y(v) + 4, v, 'tk', 'end'); });
+  [0.5, 1, 3, 10, 30, 100, 300, 1000].forEach(b => { el('line', {x1: X(b), x2: X(b), y1: Y0, y2: Y0 + 5}, ax); txt(ax, X(b), Y0 + 18, b, 'tk', 'middle'); });
+  txt(sv, X1, Y0 + 34, 'Wilson coupling β (log scale) →', 'lab2', 'end'); txt(sv, X0 - 40, Y1 - 6, 'drop of the twist cost', 'lab2');
+  const band = (L, col) => {
+    const up = L.map((v, i) => `${X(bs[i])},${Y(v[1])}`).join(' '), lo = L.map((v, i) => `${X(bs[i])},${Y(v[0])}`).reverse().join(' ');
+    el('polygon', {points: up + ' ' + lo, fill: col, 'fill-opacity': 0.16, stroke: 'none'}, sv);
+    el('polyline', {points: L.map((v, i) => `${X(bs[i])},${Y(v[0])}`).join(' '), fill: 'none', stroke: col, 'stroke-width': 2}, sv);
+    el('polyline', {points: L.map((v, i) => `${X(bs[i])},${Y(v[1])}`).join(' '), fill: 'none', stroke: col, 'stroke-width': 2}, sv);
+  };
+  band(two, 'var(--s1)'); band(link, 'var(--s3)');
+  const u1 = bs.map((b, i) => [b, 64 / b]).filter(([b, v]) => v <= YM);
+  el('polyline', {points: u1.map(([b, v]) => `${X(b)},${Y(v)}`).join(' '), fill: 'none', stroke: 'var(--s2)', 'stroke-width': 2}, sv);
+  [[2, '→ 2'], [2 / 3, '→ 2/3'], [0, '→ 0 (U(1))']].forEach(([v, s]) => txt(sv, X1 + 8, Y(v) + 4, s, 'lab'));
+  el('line', {x1: X0, x2: X1, y1: Y(2 / 3), y2: Y(2 / 3), class: 'ref'}, sv);
+  const cross = el('line', {x1: 0, x2: 0, y1: Y1, y2: Y0, stroke: 'var(--muted)', 'stroke-width': 1, visibility: 'hidden'}, sv);
+  const hit = el('rect', {x: X0, y: Y1, width: X1 - X0, height: Y0 - Y1, fill: 'transparent'}, sv);
+  let cur = 10;
+  hit.addEventListener('mousemove', e => { const pt = sv.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(sv.getScreenCTM().inverse());
+    cur = B0 * Math.pow(B1 / B0, (q.x - X0) / (X1 - X0)); cross.setAttribute('x1', q.x); cross.setAttribute('x2', q.x); cross.setAttribute('visibility', 'visible'); });
+  hit.addEventListener('mouseleave', () => cross.setAttribute('visibility', 'hidden'));
+  hover(hit, () => { const m = meanPlaq(cur);
+    return `<b>β = ${cur.toFixed(2)}</b>, mean plaquette m = ${m.toFixed(5)}<br>SU(2), two plaquettes: ${(2 * m * m).toFixed(4)} ≤ drop ≤ ${(6 * m - 4 * m * m).toFixed(4)}` +
+      `<br>SU(2), a link in 4D: ${(4 * m / (6 * m + 2 / cur)).toFixed(4)} ≤ drop ≤ ${(2 / 3 + 15 / cur).toFixed(4)}<br>U(1), two plaquettes: drop ≤ ${(64 / cur).toFixed(4)}`; });
+  let bad = 0; bs.forEach((b, i) => { if (ms[i] < 1 - 3 / (2 * b) - 1e-9 || ms[i] > 1 + 1e-12) bad++; });
+  const rows = [3, 4, 16, 64, 256, 1000].map(b => { const m = meanPlaq(b);
+    return `<tr><td class="mono">${b}</td><td class="mono">${m.toFixed(5)}</td><td class="mono">${(2 * m * m).toFixed(4)} – ${(6 * m - 4 * m * m).toFixed(4)}</td><td class="mono">${(4 * m / (6 * m + 2 / b)).toFixed(4)}</td><td class="mono">${(64 / b).toFixed(4)}</td></tr>`; });
+  $('gluetab').innerHTML = '<tr><th>β</th><th>m(β)</th><th>SU(2), two plaquettes</th><th>SU(2), 4D link, floor</th><th>U(1) ceiling</th></tr>' + rows.join('') +
+    `<tr><td colspan="5" class="note">check: 1 − 3/(2β) ≤ m(β) ≤ 1 at all ${bs.length} couplings drawn (<code>meanPlaq_ge</code>): ${bad ? '<span class="bad">' + bad + ' failures</span>' : '<span class="ok">✓</span>'}; at β = 3 the 4D floor is above ½ (<code>half_le_linkDrop4</code>)</td></tr>`;
+})();
+
+/* ---------- the squeeze of one Gowdy wave ---------- */
+function modePump(w, T, h) {
+  const f = (t, s) => { const W = w * Math.exp(-t), W2 = W * W; return [s[2], s[3], -W2 * s[0], -W2 * s[1]]; };
+  let s = [1 / Math.sqrt(2 * w), 0, 0, -w / Math.sqrt(2 * w)]; const ts = [0], ps = [1], n = Math.round(T / h);
+  for (let i = 0; i < n; i++) {
+    const t = i * h, k1 = f(t, s), k2 = f(t + h / 2, s.map((x, j) => x + h / 2 * k1[j])), k3 = f(t + h / 2, s.map((x, j) => x + h / 2 * k2[j])), k4 = f(t + h, s.map((x, j) => x + h * k3[j]));
+    s = s.map((x, j) => x + h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]));
+    if ((i + 1) % 10 === 0) { const tt = (i + 1) * h, W = w * Math.exp(-tt); ts.push(tt); ps.push((s[2] ** 2 + s[3] ** 2 + W * W * (s[0] ** 2 + s[1] ** 2)) / W); }
+  }
+  return [ts, ps];
+}
+function drawSqueeze() {
+  const u = +$('sqw').value, w = 0.02 * Math.pow(150, u); $('sqout').textContent = w.toFixed(3);
+  const T = 5, [ts, ps] = modePump(w, T, 0.001), sv = $('sqsvg'); sv.innerHTML = '';
+  const X0 = 56, X1 = 600, Y0 = 290, Y1 = 30, VM = Math.cosh(T) * 1.1, X = t => X0 + (X1 - X0) * t / T, Y = v => Y0 - (Y0 - Y1) * Math.log(Math.max(v, 1)) / Math.log(VM);
+  const ax = el('g', {class: 'ax'}, sv);
+  [1, 2, 5, 10, 20, 50].forEach(v => { el('line', {x1: X0, x2: X1, y1: Y(v), y2: Y(v)}, ax); txt(ax, X0 - 8, Y(v) + 4, v, 'tk', 'end'); });
+  [0, 1, 2, 3, 4, 5].forEach(t => { el('line', {x1: X(t), x2: X(t), y1: Y0, y2: Y0 + 5}, ax); txt(ax, X(t), Y0 + 18, t, 'tk', 'middle'); });
+  [2, 5, 10, 20, 50, 100].forEach(Q => { const t = Math.log(Q); el('line', {x1: X(t), x2: X(t), y1: Y1 - 5, y2: Y1}, ax); txt(ax, X(t), Y1 - 9, Q, 'tk', 'middle'); });
+  txt(sv, X1, Y0 + 34, 'time t →', 'lab2', 'end'); txt(sv, X1 + 4, Y1 - 9, 'Q = eᵗ', 'lab2'); txt(sv, X0 - 40, 14, '1 + 2·occ (log scale)', 'lab2');
+  const grid = Array.from({length: 201}, (_, i) => T * i / 200);
+  el('polyline', {points: grid.map(t => `${X(t)},${Y(Math.cosh(t))}`).join(' '), class: 'ref'}, sv);
+  if (w < 1) el('polyline', {points: grid.map(t => `${X(t)},${Y((1 - w * w) * Math.cosh(t))}`).join(' '), fill: 'none', stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '2 3'}, sv);
+  el('polyline', {points: ts.map((t, i) => `${X(t)},${Y(ps[i])}`).join(' '), fill: 'none', stroke: 'var(--s1)', 'stroke-width': 2}, sv);
+  txt(sv, X(T) - 4, Y(Math.cosh(T)) - 8, 'cosh t', 'lab2', 'end');
+  let worst = 0, low = Infinity; ts.forEach((t, i) => { worst = Math.max(worst, ps[i] / Math.cosh(t)); if (w < 1) low = Math.min(low, ps[i] / ((1 - w * w) * Math.cosh(t))); });
+  const P = ps[ps.length - 1], occ = (P - 1) / 2, Q = Math.exp(T), W = w * Math.exp(-T);
+  $('sqkv').innerHTML = `<span>at t = 5 (Q = e⁵): occ</span><b>${occ.toFixed(4)} ≤ sinh²(t/2) = (Q − 1)²/(4Q) = ${(Math.sinh(T / 2) ** 2).toFixed(4)}</b>` +
+    `<span>survival 1/‖α‖ = 1/√(1 + occ)</span><b>${(1 / Math.sqrt(1 + occ)).toFixed(4)} ≥ 2√Q/(Q + 1) = ${(2 * Math.sqrt(Q) / (Q + 1)).toFixed(4)}</b>` +
+    `<span>flip ratio occ/(1 + occ)</span><b>${(occ / (1 + occ)).toFixed(4)} ≤ tanh²(t/2) = ${(Math.tanh(T / 2) ** 2).toFixed(4)}</b>` +
+    `<span>heat W·occ</span><b>${(W * occ).toFixed(5)} ≤ (ω/4)(1 − e^{−t})² = ${(w / 4 * (1 - Math.exp(-T)) ** 2).toFixed(5)}</b>` +
+    `<span>check over the run</span><b>${worst <= 1 + 1e-6 ? '<span class="ok">max (1 + 2occ)/cosh t = ' + worst.toFixed(6) + ' ≤ 1</span>' : '<span class="bad">' + worst + '</span>'}` +
+    (w < 1 ? `; ${low >= 1 - 1e-6 ? '<span class="ok">floor (1 − ω²) cosh t held</span>' : '<span class="bad">floor failed</span>'}` : '') + ` (RK4, step 0.001)</b>`;
+}
+$('sqw').addEventListener('input', drawSqueeze); drawSqueeze();
 
 /* ---------- statements ---------- */
 function drawStatements() {
