@@ -40,7 +40,7 @@
           `grad_fst_x, grad_fst_y: the closed forms agree with central differences of sqd to 1e−5`]
       };
     },
-    note: 'Dashed: the hyperbolic circles of radius ½, 1, …, 3 about w; green: the geodesic through w and z; red: the direction of the hyperbolic gradient of d(z, w)² at z, which lies along the geodesic. ' +
+    note: 'Dashed: the hyperbolic circles of radius ½, 1, …, 3 about w; orange: the geodesic through w and z; red: the direction of the hyperbolic gradient of d(z, w)² at z, which lies along the geodesic. ' +
       'Its hyperbolic length is 2d at every z, the eikonal equation; at z = w both sides are 0. Proved in Lean: <code>eikonal</code>, with the two components <code>grad_fst_x</code>, <code>grad_fst_y</code> and the C¹ property on the diagonal. ' +
       'Computed here: the formulas, the central differences and the picture. The file says what it is: the first-variation formula of a distance with infinite injectivity radius, nothing arithmetic; ' +
       'in the joins record it is the bound on the energy current of the table, and the passage from energy to commutators is not there.'

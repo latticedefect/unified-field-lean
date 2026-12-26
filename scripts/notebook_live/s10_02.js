@@ -52,7 +52,7 @@
       'RH.WallFlux.wall_period_eq_glue', 'RH.WallFlux.flux_iff', 'RH.WallFlux.residual', 'RH.WallFlux.residual_flux_min'],
     draw(v) {
       const c = v.c, k = v.k, f = x => (PI / 2) * (x + c * Math.sin(2 * PI * k * x) / (2 * PI * k));
-      const NS = 6, NU = 3, NV = 200;                  // midpoint in σ and u, Simpson in v
+      const NS = 4, NU = 2, NV = 200;                  // midpoint in σ and u, Simpson in v
       const g = [], gi = [];
       for (let j = 0; j <= NV; j++) {
         const vv = j / NV; let re = 0, im = 0;

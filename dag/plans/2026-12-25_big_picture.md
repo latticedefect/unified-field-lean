@@ -3357,3 +3357,35 @@ Wightman's axioms and a trace test that excludes finite free fields (`bs14B_of_j
 since it is not compiled in this build). Stated without proof: Fefferman's Navier–Stokes (A), the Newtonian `N`-body problems BS1, P
 versus NP on Mathlib's machines, and Y117, which the literature answers in the negative (Sibner, Sibner and Uhlenbeck). Not stated: the
 cosmic censorship conjectures and the general Penrose inequality, which need Cauchy developments the tree does not have.
+
+### 10.59 The night of the 25th, VI: many links in one colour, and codes as the gaps of colours
+
+Read 2026-12-25, 22:55 to 23:15, in source. Commit `d64c51121` (`WeakCoupling/{SharedFrame, SharedColumn}`, `AbcStacking/ColourCode`).
+Standard axioms (the next day-page check covers them). Tom: "Do the many-link move", "every site has own color frame but could compress a
+section to one color based on the orientation of the time crystal vs. the 111 direction", "look at it like miller planes on a node",
+"3 is color … 111 is time and there we have likely our codes".
+
+**The picture: what blocks the gap at large blocks is the field strength.** 10.55 and 10.58 found the drop at one link and named the
+obstruction at larger spacings: a move of many links needs the colour frames of its sites to agree. Here the many-link move is made.
+Turn all links of one direction at once, each by its own colour vector, with the colour frames taken from whatever is still seen; then
+what the step removes is at least the square of the turned current over `β` times the move's cost (`many_links`), and the cost is a sum
+over plaquettes in which a plaquette with two turned links pays only for the mismatch of their two colours, one carried over the link
+between them (`quad_form`); neighbours in one frame cost nothing, whatever the field (`edgeCost_aligned`). Along one line there is only
+one way to carry a colour, so the frames agree exactly: a column of `n` links costs `4n + 2` plaquettes, not `6n` (`col_cost`), and its
+drop is at least `m²n²/((4n + 2)(2n + 1 + 1/β))`, rising with the length from the one-link floor `m²/(18 + 6/β)` toward `m²/8`, at every
+coupling and every lattice size (`column_fraction`, `columnDrop_ge`, `columnDrop_uniform`). In a sheet or a cube the ways to carry a colour
+go round loops, and the frames then disagree by the holonomy around the loop, which is the flux through it: so what stands between this
+and a drop of a fixed size at every scale is the field strength itself. At weak coupling it is small, and the computation says how small
+(the plane-by-plane mismatch about `1.6/β`; a `6³` cube costs 1.16, 1.04, 1.00 per link at `β = 8, 32, 256`), but that bound is not
+proved, nor the step past about `5β` links. The mass gap is not proved.
+
+**Codes are the gaps of colours.** Glue `n` close-packed crystals of 10.58 and let a code over `ℤ/3` say which colours may appear
+together. A state's size is at least the number of its coloured crystals, so the code's distance is the gap of its coloured states
+(`weight_le_size`, `gap_is_distance`), and the lightest states number `3^weight`, the product of the dimensions of the colour fluxes
+(`card_lightest`, `lightest_dim`). The tetracode's gap is 3, as light as a step in a layer, its lightest states the coloured roots of
+`E₈` (`tetracode_gap`); the ternary Golay code has `264, 440, 24` words of weights `6, 9, 12` and gap 6 (`golay_weights`, `golay_gap`), and
+its lightest coloured states with the pairs of steps in two layers count `194832 = 196560 − 24 · 72` (`golay_count`; the Niemeier
+reading of that number is cited). A code heals faults: with distance `d`, up to `t` faulty crystals with `2t < d` are repaired (`heals`),
+and the tetracode is perfect, every word one fault from exactly one codeword (`tetracode_perfect`). Conway and Sloane's construction,
+known; new is the reading in which the distance of a code is a gap and decoding is the repair of a stacking fault. Not a mass gap of a
+field: colour here labels a lattice, size is a length.

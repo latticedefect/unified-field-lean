@@ -27,7 +27,7 @@
         if (d % 1728n !== 0n || tauc(n) !== eta24[n] || leechc(n) < 0n) { ok = false; first = first || ` (n = ${n})`; }
       }
       ok = ok && leechc(0) === 1n && leechc(1) === 0n && leechc(2) === 196560n && leechc(3) === 16773120n;
-      const P = plot(0, N + 1, -2.6, 2.6, 'n', 'τ(n) / n^{11/2}');
+      const P = plot(0, N + 1, -2.6, 2.6, 'n', 'τ(n) / n^(11/2)');
       P.line([[0, 2], [N + 1, 2]], CM, 1, '4 4').line([[0, -2], [N + 1, -2]], CM, 1, '4 4').line([[0, 0], [N + 1, 0]], CM, 1);
       for (let n = 1; n <= N; n++) {
         const y = Number(tauc(n)) / n ** 5.5, c = isP(n) ? C2 : C1;

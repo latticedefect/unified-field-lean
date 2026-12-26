@@ -27,9 +27,9 @@
       const eqGap = Math.abs(f(s) - S);
       if (mu === 0 && eqGap > 1e-9) ok = false;
       const ytop = Math.max(...ts.map(f).filter(y => y < 1e6).slice(0, 240)), ylo = Math.min(0, S) - 0.2;
-      const P = plot(0, 6, ylo, Math.min(ytop, fmin + 6), 't', 't · Q + log Z(t)');
-      P.line(ts.map(t => [t, f(t)]), C1, 2.5).line([[0, S], [6, S]], C2, 2, '6 4').line([[s, ylo], [s, fmin + 6]], CM, 1, '3 3').dot(tmin, fmin, C1, 4.5)
-        .text(6, S, 'entropy S', 'end', -4, 14).text(s, fmin + 6, 't = s', 'start', 4, 14);
+      const yhi = Math.min(ytop, fmin + 6), P = plot(0, 6, ylo, yhi, 't', 't · Q + log Z(t)');
+      P.line(ts.map(t => [t, f(t)]), C1, 2.5).line([[0, S], [6, S]], C2, 2, '6 4').line([[s, ylo], [s, yhi]], CM, 1, '3 3').dot(tmin, fmin, C1, 4.5)
+        .text(6, S, 'entropy S', 'end', -4, 14).text(s, yhi, 't = s', 'start', 4, 14);
       return {
         svg: P.svg('Gibbs inequality on a list of levels'),
         rows: [['entropy S of the state', fmt(S, 6)], ['heat Q = Σ e_k p_k', fmt(Q, 6)], ['flip probability 1 − p₀', fmt(1 - p[0], 6)],
@@ -42,6 +42,6 @@
       'With μ = 0 the state is thermal at t = s and the curve touches the line there; any flip onto level 1 lifts the curve off the line. The least of f is the thermal entropy at the temperature with the same heat. ' +
       'Proved in Lean: <code>gibbs_le</code> and <code>gibbs_eq_iff</code> for any such levels, and their lattice form <code>flipEntropy_le</code>, <code>flipEntropy_eq_iff</code> with the levels λ_k − λ₀ of the Hamiltonian of n + 1 points. ' +
       'The lattice’s levels are not computed here: the three lists are stand-ins, and the file itself says the inequality holds for any discrete spectrum with finite partition function; what is the lattice’s is the gap and the convergence. ' +
-      'Nothing here says the evolution brings a state to thermal weights; that is open (<code>entropy_not_heat</code>).'
+      'The inequality bounds the entropy by the heat and not the other way: a state with entropy log 2 can carry any heat (<code>entropy_not_heat</code>), and nothing here says the evolution brings a state to thermal weights.'
   });
 })();

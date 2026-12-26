@@ -27,8 +27,8 @@
 
   LIVE.add('10.4', {
     title: 'E8 is four colours glued by the tetracode: 240 = 4·6 + 8·27',
-    formula: 'charges Qᵢ(x) = x·(αᵢ − βᵢ) mod 3 for the four A₂ copies (αᵢ, βᵢ) of colourRoot;  tetracode words (a, b, a + b, a + 2b);  ' +
-      'for a word w ≠ 0 the roots with charges w, read by their pairings (x·αᵢ/4, x·βᵢ/4), against ∏ᵢ states(wᵢ)',
+    formula: 'doubled coordinates y = 2x; charges Qᵢ(y) = y·(αᵢ − βᵢ) mod 3 for the doubled simple roots (αᵢ, βᵢ) of the four A₂ in colourRoot;  ' +
+      'tetracode words (a, b, a + b, a + 2b);  for a word w ≠ 0 the roots with charges w, read by their pairings (y·αᵢ/4, y·βᵢ/4), against ∏ᵢ states(wᵢ)',
     controls: [{k: 'w', label: 'tetracode word', options: opts, value: '(1, 0, 1, 1)'},
       {k: 'j', label: 'root of that word', min: 0, max: 26, step: 1, value: 0}],
     lean: ['RH.ColourGlue.colourRoot', 'RH.ColourGlue.slot', 'RH.ColourGlue.tetracode', 'RH.ColourGlue.slots_mem',

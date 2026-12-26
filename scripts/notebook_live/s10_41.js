@@ -64,7 +64,7 @@
           `the doubled Bourbaki roots have Gram matrix 4·E₈ and det E₈ = ${det}, so the D₈ ∪ (D₈ + ½) count is rE8`]
       };
     },
-    note: 'Each dot is a count of lattice vectors done here, divided by the units of its rung: Gaussian integers (green), Hurwitz quaternions (blue), vectors of E8 (red). ' +
+    note: 'Each dot is a count of lattice vectors done here, divided by the units of its rung: Gaussian integers (orange), Hurwitz quaternions (blue), vectors of E8 (red). ' +
       'At a prime the dots sit on the dashed curves 1 + n and 1 + n³ (and at 0 or 2 for ℤ[i]); between primes they sit above, where the count is a divisor sum. ' +
       'Proved in Lean: <code>ladder_hecke</code>, the three counts at an odd prime as units times 1 + χ(p)p^{D/2−1}, from <code>two_squares_count</code>, <code>card_S_prime\'</code> and <code>rE8_eq</code>; the file calls it the three counts read side by side. ' +
       'Computed only here: the enumeration, and the change of coordinates from the Cartan form to D₈ ∪ (D₈ + ½), tested by the Gram matrix.'

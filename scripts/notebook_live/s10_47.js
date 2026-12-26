@@ -89,10 +89,10 @@
         const c1 = smallest(13125089) === 13125089, c2 = lucas(4357529549, 2, [2, 83, 13125089]), c3 = lucas(113740236287999, 17, [2, 31, 421, 4357529549]);
         ok = ok && x === BOUND && c1 && c2 && c3; what = `${x} prime: Lucas with 17, x − 1 = 2·31·421·4357529549; 4357529549 with 2, 4357529549 − 1 = 2²·83·13125089; 13125089 by trial division`;
       }
-      const lg = Math.log10, P = plot(6, 14.3, 0, 1, 'log₁₀ x', '', {h: 220});
-      BOUNDS.forEach(([b], i) => P.line([[lg(b), 0.05], [lg(b), 0.45 + 0.08 * i]], C3, 1.5).text(lg(b), 0.45 + 0.08 * i, String(b), 'middle', 0, -4));
+      const lg = Math.log10, P = plot(6, 14.6, 0, 1, 'log₁₀ x', '', {h: 220});
+      BOUNDS.forEach(([b], i) => { P.line([[lg(b), 0.05], [lg(b), 0.35 + 0.06 * i]], C3, 1.5); if (i < 5) P.text(lg(b), 0.35 + 0.06 * i, String(b), 'middle', 0, -4); });
       members.forEach((m, i) => P.dot(lg(m), 0.75, i === 17 ? C2 : CM, i === v.j - 1 ? 7 : 3.5));
-      P.text(lg(x), 0.75, 'x_' + v.j, 'middle', 0, -12);
+      P.text(lg(x), 0.75, 'x_' + v.j, 'middle', 0, 22).text(14.08, 0.92, 'the 18 members; the last, 113740236287999, is the bound', 'end', 0, 0);
       return {
         svg: P.svg('Members of the three classes, and the Lehmer bounds of the tree'),
         rows: [['x_j', String(x)], ['x_j mod 18956706048000', String(x % MOD)], ['(x_j + 1) / 386871552000', String((x + 1) / 386871552000)], ['x_j mod 49', x % 49], ['', what]],
@@ -101,7 +101,7 @@
     },
     note: 'A zero of τ(p) forces p ≡ −1 modulo 2¹¹, 3⁷, 5³ and 691 and p ≡ 19, 31, 48 modulo 49, so p lies in three classes modulo 18956706048000 (<code>tau_zero_residual2187</code>). ' +
       'The grey dots are their 17 members below the red one; each is composite, and the factor shown is found here by trial division (Lean uses one factor each, not always the least). ' +
-      'The red dot, 113740236287999, is prime by the Lucas certificate of the file, recomputed here with exact modular powers. The green ticks are the earlier bounds of the folder, one per new congruence. ' +
+      'The red dot, 113740236287999, is prime by the Lucas certificate of the file, recomputed here with exact modular powers. The orange ticks are the earlier bounds of the folder, one per new congruence. ' +
       'So <code>lehmer_lt_113740236287999</code>: τ(p) ≠ 0 below it, with no τ(p) computed. The folder’s file says it plainly: this is far below what computation of τ has reached, and the content is the mechanism.'
   });
 })();

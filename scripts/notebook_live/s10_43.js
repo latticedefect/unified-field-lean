@@ -35,7 +35,7 @@
       const P = plot(0, X, 0, Math.max(X, psiK) * 1.05, 'x', 'ψ(x)');
       P.line([[0, 0], [X, X]], CM, 1.5, '5 4').line(sQ, C3, 1.5).line(sK, C1, 2.5);
       const pr = primes.filter(q => q.N <= X), cnt = k => pr.filter(q => q.kind === k).length;
-      P.text(X, X, 'x', 'end', -6, 14).text(X, psiK, 'ψ_ℚ(i)', 'end', -6, -6).text(X, psi, 'ψ_ℚ', 'end', -6, 14);
+      const top = Math.max(X, psiK) * 1.05; P.text(0, top, 'blue: ψ_ℚ(i)(x)    orange: ψ_ℚ(x)    dashed: x', 'start', 8, 16);
       return {
         svg: P.svg('Chebyshev functions of Q(i) and of Q'),
         rows: [['prime ideals of norm ≤ X', `${pr.length}: ${cnt('ramified')} ramified (1 + i), ${cnt('split')} split, ${cnt('inert')} inert`],
@@ -45,7 +45,7 @@
       };
     },
     note: 'The prime ideals of ℤ[i] are found here by their generators a + bi (a > 0, b ≥ 0): (1 + i) over 2, two of norm p for each p ≡ 1 mod 4, one of norm q² for each q ≡ 3 mod 4. ' +
-      'Their von Mangoldt function, by the definition <code>vonMangoldtK</code>, is compared with Λ(n)(1 + χ₋₄(n)) at every n; the blue staircase is ψ_ℚ(i)(x) = Σ Λ_K(n), green is ψ_ℚ, dashed is x. ' +
+      'Their von Mangoldt function, by the definition <code>vonMangoldtK</code>, is compared with Λ(n)(1 + χ₋₄(n)) at every n; the blue staircase is ψ_ℚ(i)(x) = Σ Λ_K(n), orange is ψ_ℚ, dashed is x. ' +
       'Proved in Lean: <code>vonMangoldtK_gaussian</code>, by the uniqueness of Dirichlet coefficients from ζ_ℚ(i) = ζ · L(χ₋₄) (the Dedekind functional equation row of the input joins). ' +
       'Computed here: the ideals, both sides, and the staircases. That ψ_K(x)/x tends to 1 is the prime ideal theorem; it is drawn, not tested.'
   });

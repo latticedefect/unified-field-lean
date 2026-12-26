@@ -52,7 +52,7 @@
   const dfact = k => { let r = 1; for (let j = 2 * k - 1; j > 1; j -= 2) r *= j; return r; };
 
   LIVE.add('10.1', {
-    title: 'Every shell of E8 is round to degree 7, and at degree 8 it is off by τ(n)',
+    title: 'Along an axis an E8 shell is round through degree 6, and at degree 8 it is off by −(3/2)τ(n)',
     formula: 'Sₙ = {y ∈ ℤ⁸ : all yᵢ ≡ y₀ (mod 2), Σyᵢ ≡ 0 (mod 4), Σyᵢ² = 8n} (doubled coordinates y = 2x of E8);  ' +
       'Σ_{Sₙ} y₀⁸ against 32·|Sₙ|·n⁴ − 384·τ(n), with τ from q∏(1 − qᵏ)²⁴;  D(n) = Σ_{Sₙ} x₀⁸ − |Sₙ|·n⁴/8',
     controls: [{k: 'n', label: 'shell n (norm 2n)', min: 1, max: NMAX, step: 1, value: 2}],

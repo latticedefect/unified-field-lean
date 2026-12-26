@@ -23,7 +23,8 @@
     controls: [{k: 'n', label: 'field 𝔽_{2ⁿ}, n', options: [3, 4, 5, 6, 7, 8], value: 5},
       {k: 'i', label: 'a (index)', min: 1, max: 255, step: 1, value: 7}],
     lean: ['RH.TwistLadder.chi', 'RH.TwistLadder.kloosterman', 'RH.TwistLadder.walsh', 'RH.TwistLadder.curveAffine', 'RH.TwistLadder.curve_count',
-      'RH.TwistLadder.walsh_eq_kloosterman', 'RH.TwistLadder.kloosterman_sq', 'RH.TwistLadder.weil_3_to_8'],
+      'RH.TwistLadder.walsh_eq_kloosterman', 'RH.TwistLadder.kloosterman_sq', 'RH.TwistLadder.weil_3_to_8',
+      'RH.TwistHasse.traceOfFrobenius_eq', 'RH.TwistHasse.kloosterman_hasse_all'],
     draw(v) {
       const n = +v.n, F = field(n), q = F.q, a = 1 + ((v.i - 1) % (q - 1));
       // the curve, counted point by point
@@ -45,12 +46,13 @@
         ['q', q], ['a (bits, x⁰ last)', bits], ['K(a)', String(F.K[a]).replace('-', '−')], ['affine points + ∞', aff + ' + 1 = ' + (aff + 1)],
         ['q + K(a)', q + F.K[a]], ['trace 1 − K(a), bound 2√q', String(1 - F.K[a]).replace('-', '−') + ', ' + fmt(h, 3)]],
         check: [okCount && okWalsh && okHasse && okSq, `curve_count: y² + xy = x³ + a has ${aff + 1} points over 𝔽_${q}, = q + K(a) = ${q + F.K[a]}; ` +
-          `walsh_eq_kloosterman: W(u, a/u) = K(a) for all ${q - 1} u ≠ 0; weil_3_to_8: (K(b) − 1)² ≤ 4q for every b; kloosterman_sq: K(b²) = K(b) for every b`]};
+          `walsh_eq_kloosterman: W(u, a/u) = K(a) for all ${q - 1} u ≠ 0; kloosterman_hasse_all (and weil_3_to_8 for n ≤ 8): (K(b) − 1)² ≤ 4q for every b; kloosterman_sq: K(b²) = K(b) for every b`]};
     },
     note: 'Golay\'s code is three copies of the rung-3 code glued by field inversion x ↦ x⁻¹ of 𝔽₈; the Walsh coefficients of inversion are the ' +
       'Kloosterman sums K, in every field of characteristic 2. Each dot is the Frobenius trace 1 − K(a) of the curve y² + xy = x³ + a; every ' +
       'one lies inside Hasse\'s band. The sums, the point counts and the Walsh coefficients are computed here independently. Lean proves ' +
-      '#E_a = q + K(a) in every such field (RH.TwistLadder.curve_count), W(u, v) = K(uv), and the band for n = 3, …, 8 by kernel ' +
-      'computation (weil_3_to_8); the general Hasse bound is cited there, not proved.'
+      '#E_a = q + K(a) in every such field (RH.TwistLadder.curve_count) and W(u, v) = K(uv); the band at n = 3, …, 8 by kernel computation ' +
+      '(weil_3_to_8), and at every n from the tree\'s Hasse theorem for elliptic curves, with 1 − K(a) the trace of Frobenius ' +
+      '(RH.TwistHasse.traceOfFrobenius_eq, kloosterman_hasse_all).'
   });
 })();

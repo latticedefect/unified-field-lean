@@ -41,7 +41,7 @@
     },
     note: 'The dots are the affine points of the chart, counted here by the formula of <code>kleinCount</code> or <code>bolzaCount</code>; the points at infinity are added as the definitions add them. ' +
       'Proved in Lean, by kernel evaluation: each count at the primes listed, and Hasse–Weil in the integer form (p + 1 − N)² ≤ 4g²p (<code>klein_hasse_weil_counts</code>, <code>bolza_hasse_weil</code>). ' +
-      'At 29 Klein’s count 24 is the farthest from p + 1 of the list; at 17 Bolza has 30. The file says what is not proved: that the zeta function has the shape L(T)/((1 − T)(1 − pT)), and that these point sets are the points of the scheme. ' +
+      'In the list, Klein’s count is p + 1 except at 29 (≡ 1 mod 7), where it is 24; Bolza’s is p + 1 except at 17, where it is 30. The file says what is not proved: that the zeta function has the shape L(T)/((1 − T)(1 − pT)), and that these point sets are the points of the scheme. ' +
       'Klein’s quartic has the automorphism group PSL₂(𝔽₇) of order 168 (<code>TriangleGroups</code>); that is not computed here.'
   });
 })();

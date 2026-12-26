@@ -671,7 +671,12 @@ same object:
   For any current and coupling, what one step removes is at least the square of the turned current still seen, over
   `6β` (`drop_ge_square`, Bogoliubov's inequality conditional on what is seen), and at one link that gives
   `m²/(18 + 6/β)`, at least `1/73` from `β = 256` (`linkDrop_ge_sq`, `linkDrop_uniform`); at larger spacings a move of
-  many links needs the colour frames of its sites to agree, which in a gauge field they do not.
+  many links needs the colour frames of its sites to agree, which in a gauge field they do not. Along one line they
+  agree exactly: a column of `n` links turned in one colour costs `4n + 2` plaquettes, not `6n`, and its drop is at
+  least `m²n²/((4n + 2)(2n + 1 + 1/β))`, rising toward `m²/8` (`col_cost`, `columnDrop_ge`); in a sheet or a cube the
+  frames disagree by the flux around loops (`many_links`, `quad_form`), so the obstruction to a drop at every scale is
+  the field strength itself, small at weak coupling (computed, about `1.6/β` per plane; not proved). The mass gap is
+  not proved.
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
@@ -1046,15 +1051,18 @@ same object:
   are the three trialities of SU(3): six of the twelve nearest steps are colourless, three up are one colour triplet,
   three down the other, three different steps up make a pure step in time, and a fault line costs a bounded amount
   exactly when its colours add to zero (`RH.ColourStack.colour_eq_height`, `twelve_neighbours`, `baryon_steps`,
-  `confinement`). Gauss's integral is `π` over the arithmetic–geometric mean (`RH.GaussMean.gauss_mean`,
-  `gauss_circle`), and it is the reason in physics that the complex time lacked: the integral over the latitudes of the
-  ergosurface is `π/agm(√(M² − a²), M)`, the time is a ratio of two such integrals, `y = agm(D, M)/agm(a, M)`,
-  Penrose's process runs it up, and the Weyl curvature over each horizon and the irreducible mass are such means
-  (`ergo_mean`, `time_formula`, `penrose_process_time`, `weyl_mean`, `irreducible_is_mean`). An aeon of conformal
-  cyclic cosmology with curvature `K` lasts the conformal time `π/agm(2, √(2 − K))`, the ergosurface integral of the
-  hole of mass 2 and spin `√(2 + K)`, the flat aeon being the hole at the time 1 (`aeon_life`, `aeon_is_hole`,
-  `flat_aeon`): equal numbers, not a map between the space-times. Halphen's system and its theta solution are in the
-  literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
+  `confinement`). Glued by a code over `ℤ/3`, the code's distance is the gap of the coloured states: 3 for the
+  tetracode, 6 for the ternary Golay code, and the tetracode repairs every single fault (`gap_is_distance`,
+  `golay_gap`, `tetracode_perfect`; Conway and Sloane's construction, read with colours). Gauss's integral is `π` over
+  the arithmetic–geometric mean (`RH.GaussMean.gauss_mean`, `gauss_circle`), and it is the reason in physics that the
+  complex time lacked: the integral over the latitudes of the ergosurface is `π/agm(√(M² − a²), M)`, the time is a
+  ratio of two such integrals, `y = agm(D, M)/agm(a, M)`, Penrose's process runs it up, and the Weyl curvature over
+  each horizon and the irreducible mass are such means (`ergo_mean`, `time_formula`, `penrose_process_time`,
+  `weyl_mean`, `irreducible_is_mean`). An aeon of conformal cyclic cosmology with curvature `K` lasts the conformal
+  time `π/agm(2, √(2 − K))`, the ergosurface integral of the hole of mass 2 and spin `√(2 + K)`, the flat aeon being
+  the hole at the time 1 (`aeon_life`, `aeon_is_hole`, `flat_aeon`): equal numbers, not a map between the space-times.
+  Halphen's system and its theta solution are in the literature; the joins to the tree's metric, its Frey curve and its
+  `Δ` are new.
 - **Coley's open problems, stated against the tree.** A. A. Coley's survey (arXiv:1710.02105) where the tree has the
   objects. P13, the Bianchi IX attractor: the past attractor lies in the Mixmaster attractor for every generic vacuum
   Bianchi IX universe, with no hypothesis of expansion, because the tree also has Lin and Wald's recollapse

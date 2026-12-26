@@ -142,6 +142,9 @@ FILES = [D25 + f + '.lean' for f in [
     'ColeyProblems/Gravity',
     'ColeyProblems/YangMills',
     'ColeyProblems/Statements',
+    'WeakCoupling/SharedFrame',
+    'WeakCoupling/SharedColumn',
+    'AbcStacking/ColourCode',
 ]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
@@ -177,7 +180,8 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
     'linkDrop_ge linkDrop_pos_uniform meanPlaquette_ge half_le_meanPlaquette linkDrop_add gibbs_stein heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses'.split() + \
     'condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen three_inert_iff three_corners_turn isSquare_neg_three_iff boost_eq_neg_one_iff sq_eq_neg_one_iff_trace band_ne_zero_iff_rapidity lehmerTau_iff_boost lehmerTau_iff_no_quarter_turn no_quarter_turn_lt deligne_lehmer_iff_rapidity dvd_step_energy boost_line_eq_neg_one_iff bench_quarter_turn_iff'.split() + \
     'tri_index_one picone weights_sum row_form_ge row_form_ground row_form_pos tri_plucker_le_fib fib_attained fib_sharp gauss_mean gauss_circle aeon_life ergo_mean ergo_mean_step time_formula time_from_ergo penrose_process_time weyl_mean meridian_shapes irreducible_is_mean aeon_is_hole flat_aeon aeon_flip exists_eigenfunction_iff ell_eig spectrum_real ell_chain exists_chain_iff real_and_simple hilbertPolya deriv_xiLine_zOf zeroMult_eq_one_iff simple_iff_no_chain third_chainFree krein_eq integral_WD krein_at_zero krein_eq_zero_iff kreinPair_eq_zero kreinForm_span krein_first_pos krein_signs_alternate hpForm_span_pos integral_two_site response_equation psi_le_madeAmp madeAmp_le heat_ge_defect madeAmp_pair temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind'.split() + \
-    'sky_moebius ball_stays_round boost_sky boost_trace vacuum_sky rp_iff_sky_turns hole_sky_turn hole_sky_returns self_dual strength_sum flat_iff_round modular_graviton colour_eq_height over_iff twelve_neighbours baryon_steps confinement word_steps drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform det_triMat row_det lap_det ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i'.split()
+    'sky_moebius ball_stays_round boost_sky boost_trace vacuum_sky rp_iff_sky_turns hole_sky_turn hole_sky_returns self_dual strength_sum flat_iff_round modular_graviton colour_eq_height over_iff twelve_neighbours baryon_steps confinement word_steps drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform det_triMat row_det lap_det ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i'.split() + \
+    'many_links quad_form edgeCost_aligned col_cost column_fraction columnDrop_ge columnDrop_uniform weight_le_size gap_is_distance card_lightest tetracode_gap golay_weights golay_gap golay_count heals tetracode_perfect'.split()
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -629,7 +633,13 @@ If nothing is removed, the turned current averages to zero at every unseen link 
 drop is at least <span class="mono">m²/(18 + 6/β)</span>, <span class="mono">1/73</span> from <span class="mono">β = 256</span> on every lattice, up from
 <span class="mono">1/400</span> (<code>linkDrop_ge_sq</code>, <code>linkDrop_uniform</code>). At larger spacings a move of many links needs the colour frames of its sites to agree,
 which in a gauge field they do not: no drop of a fixed size at every scale follows yet.</p>
-<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform"></div></div></div>
+<p class="note"><b>Many links in one colour.</b> Turning all links of one direction together, with colour frames taken from what is seen, removes at least the square of the
+turned current over <span class="mono">β</span> times the move's cost, and a plaquette pays only for the mismatch of the colours on its two turned links
+(<code>many_links</code>, <code>quad_form</code>, <code>edgeCost_aligned</code>). Along one line the frames agree exactly: a column of <span class="mono">n</span> links costs
+<span class="mono">4n + 2</span> plaquettes, not <span class="mono">6n</span>, and its drop is at least <span class="mono">m²n²/((4n + 2)(2n + 1 + 1/β))</span>, rising with
+<span class="mono">n</span> toward <span class="mono">m²/8</span> (<code>col_cost</code>, <code>columnDrop_ge</code>, <code>columnDrop_uniform</code>). In a sheet or a cube the frames
+disagree by the flux around loops: the obstruction is the field strength itself, small at weak coupling (computed, about <span class="mono">1.6/β</span> per plane; not proved).</p>
+<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform many_links quad_form edgeCost_aligned col_cost column_fraction columnDrop_ge columnDrop_uniform"></div></div></div>
 </section>
 
 <section id="charges"><h2>Two static charges and the sheet between them</h2>
@@ -924,7 +934,14 @@ the three positions <span class="mono">A, B, C</span> of the layers are the tria
 steps six stay in a layer, colourless; three go up, one colour triplet; three go down, the other (<code>twelve_neighbours</code>); three different steps up make a pure step in time
 (<code>baryon_steps</code>); a fault line costs a bounded amount exactly when its colours add to zero (<code>confinement</code>, the cost per length put in); and the tetracode's
 words, as steps in four crystals, are the roots of <span class="mono">E₈</span> with those charges (<code>word_steps</code>). No quarks or electrons of physics: the electron has
-no colour.</p><div class="stl" data-names="colour_eq_height over_iff twelve_neighbours baryon_steps confinement word_steps"></div></div></div></section>
+no colour.</p><div class="stl" data-names="colour_eq_height over_iff twelve_neighbours baryon_steps confinement word_steps"></div></div></div>
+<div class="card" style="margin-top:14px"><h3>The distance of a code is the gap of its colours</h3><p class="note" style="margin-top:0">Glue close-packed crystals and let a code over
+<span class="mono">ℤ/3</span> say which colours appear together: a state's size is at least its number of coloured crystals, so the code's distance is the gap
+(<code>weight_le_size</code>, <code>gap_is_distance</code>). The tetracode's gap is 3, its lightest states the coloured roots of <span class="mono">E₈</span>
+(<code>tetracode_gap</code>); the ternary Golay code has <span class="mono">264, 440, 24</span> words of weights <span class="mono">6, 9, 12</span> and gap 6
+(<code>golay_weights</code>, <code>golay_gap</code>), with <span class="mono">194832 = 196560 − 24 · 72</span> (<code>golay_count</code>). A code heals faults (<code>heals</code>), and
+the tetracode is perfect: every word is one fault from exactly one codeword (<code>tetracode_perfect</code>). Conway and Sloane's construction, known; not a mass gap of a
+field.</p><div class="stl" data-names="weight_le_size gap_is_distance card_lightest tetracode_gap golay_weights golay_gap golay_count heals tetracode_perfect"></div></div></section>
 
 <section id="thresholds"><h2>Thresholds, and one lemma for three bodies</h2>
 <div class="card" style="margin-top:14px"><h3>A gap above zero, in five places</h3><p class="note" style="margin-top:0">A rational point of a scaling-minimal elliptic curve has height <span class="mono">0</span> or at least <span class="mono">c log H(E)</span>, one

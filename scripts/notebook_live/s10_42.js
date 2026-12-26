@@ -25,8 +25,8 @@
           `kappa_eq_sech_sq: 4q/(q + 1)² = sech²(rapidity q) to 1e−12`]
       };
     },
-    note: 'Blue: the loss 1 − β² of the pause, β = tanh(κt) the velocity under a steady push. Red: the loss one step s later. Green, dashed: the bound of <code>steady_contracts</code>, ' +
-      'the loss now times ym_gap\'s model factor 4q/(q + 1)², which is sech² of the rapidity (log q)/2 (<code>kappa_eq_sech_sq</code>). The red curve stays under the green one and touches it at t = 0. ' +
+    note: 'Blue: the loss 1 − β² of the pause, β = tanh(κt) the velocity under a steady push. Red: the loss one step s later. Orange, dashed: the bound of <code>steady_contracts</code>, ' +
+      'the loss now times ym_gap\'s model factor 4q/(q + 1)², which is sech² of the rapidity (log q)/2 (<code>kappa_eq_sech_sq</code>). The red curve stays under the orange one and touches it at t = 0. ' +
       'Proved in Lean: both statements. Computed here: the curves and the grid test. The file says what is not there: a bound for the Yang–Mills theory; this factor is the same for every step only because the push is steady.'
   });
 
@@ -79,10 +79,10 @@
       }
       const kiss = r(2) + 24n * r(1);
       ok = ok && kiss === 196560n;
-      const P = plot(2, MMAX, -12, 0, 'm', 'log₁₀ |Θ_L(m) − Θ_Λ(m)| / Θ_Λ(m)');
+      const P = plot(1.5, M + 0.5, -12, 0, 'm', 'log₁₀ |Θ_L(m) − Θ_Λ(m)| / Θ_Λ(m)');
       P.line(pts.map(([m, y]) => [m, y]), CM, 1);
       pts.forEach(([m, y, pos]) => P.dot(m, y, pos ? C2 : C1, 4));
-      P.text(MMAX, -1, 'red: Θ_L above Θ_Λ, blue: below', 'end', -4, 0);
+      P.text(M + 0.5, -1, 'red: Θ_L above Θ_Λ, blue: below', 'end', -4, 0);
       return {
         svg: P.svg('Relative distance of a Niemeier theta series from the Leech theta series'),
         rows: [['roots Θ_L(1)', String(r(1))], ['Θ_L(2)', String(r(2))], ['Θ_L(2) + 24 Θ_L(1)', String(kiss)], ['Θ_Λ(2), Θ_Λ(3)', `${leech(2)[0]}, ${leech(3)[0]}`],
