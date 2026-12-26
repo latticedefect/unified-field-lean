@@ -13604,6 +13604,7 @@ import Vendor.Whole.Dec26.TwinNode.MillerCuts
 import Vendor.Whole.Dec26.TwinNode.PentagonQuasi
 import Vendor.Whole.Dec26.TwinNode.SeedShells
 import Vendor.Whole.Dec26.GrassmannCluster.GrassmannE8
+import Vendor.Whole.Dec26.GrassmannCluster.Triality
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea

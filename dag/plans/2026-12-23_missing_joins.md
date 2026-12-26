@@ -1443,3 +1443,20 @@ explains the alignment and the vacuum; Ramanujan is the statement that the waves
 is a holomorphic form of weight `k`, for which Ramanujan is Deligne's theorem (`FormsRamanujan`, named, not proved in Lean; weight 2 at every prime
 level is in the tree). The chiral ABC packing (`RH.AbcStacking`, handedness kept by the flow) is the threefold point of the modular surface, where a
 form of weight `k` vanishes unless `6 ∣ k`; not yet joined.
+
+## 34. Triality from the Grassmannian, joined to Lisi's E₈ triality, 2026-12-26
+
+Tom: "build the lattice like from ampludetudiedrons", "Prove it in Lean", "shouldn't we just propose the method for
+triality", "Prove and join". `Vendor/Whole/Dec26/GrassmannCluster/{GrassmannE8, Triality}.lean` (`RH.GrassmannCluster`,
+standard axioms, `axioms.out`).
+
+**Joined.** The amplituhedron's Grassmannians are lattices: Fomin–Zelevinsky mutation takes the rectangle seed of `Gr(3,8)`
+to Mathlib's `E₈` (`gr38_typeE8`), whose determinant 1 and 240 roots are the tree's `RH.E8Hodge.e8_unimodular_vendored`,
+`e8_roots_card_vendored` (`gr38_lattice`); `Gr(4,7)` (7 particles) is `E₆`; `Gr(4,8)` (8 particles) and `Gr(3,9)` are `E₇`,
+`E₈` with two null directions (elliptic). Triality is native to `Gr(3,6)` (type `D₄`): the shift by two of its six columns
+turns the legs of the star seed `{Δ₁₃₅; Δ₁₂₅, Δ₁₃₄, Δ₃₅₆}` (`starVar_rot2`, with the exchange relations proved over any
+commutative ring), and `RH.LisiTriality.tri` acts by the same rotation on a star basis of each of the two `D₄` of `E₈`
+(`lisi_tri_eq_rot2`).
+
+**Not joined.** The two `D₄` of `E₈` are one `Gr(3,6)` each; no single Grassmannian here carries both with the shift (on
+`Gr(3,8)` the shift by two has order 4). The physics reading, generations as the three legs, is a hypothesis.

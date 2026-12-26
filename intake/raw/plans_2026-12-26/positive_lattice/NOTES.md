@@ -35,3 +35,19 @@ seed of `Gr(a + 1, a + b + 2)`, mutable part).
 - `gr47_typeE6`: `mutateList [0, 1, 5] (grid 2 3)` is `E₆`; `grid_transpose_3_2`: `Gr(4,7)`'s seed is `Gr(3,7)`'s transposed.
 - `gr48_elliptic_E7`, `gr39_elliptic_E8`: the quasi-Cartan companions `A48`, `A39` of `grid 3 3`, `grid 2 5` satisfy
   `Pᵀ A P = E ⊕ 0 ⊕ 0` with `P Q = 1`.
+
+## Triality, proposed and proved (2026-12-26, Tom: "shouldn't we just propose the method for triality", "Prove and join")
+`Vendor/Whole/Dec26/GrassmannCluster/Triality.lean`. The method: triality is the shift `i ↦ i + 2` of the six columns of
+`Gr(3,6)`, whose cluster algebra is of type `D₄ = so(8)`.
+- `gr36_star`: the rectangle seed mutates (at `0`, then `3`) to the star `Bstar`, centre `0`, legs `1, 2, 3`;
+  `companion_Bstar`: its companion is Mathlib's `D 4`; `Bstar_rot`: the leg rotation `ρ4` is a symmetry of it.
+- In Plücker coordinates (`pl`, the minor, `pl_eq_det`) the star is the seed `{Δ₁₃₅; Δ₁₂₅, Δ₁₃₄, Δ₃₅₆}`:
+  `exchange_leg1..3` (each leg's only mutable neighbour is the centre), `exchange_centre`
+  (`Δ₁₃₅ X = Δ₁₂₅Δ₁₃₄Δ₃₅₆ + Δ₁₂₃Δ₃₄₅Δ₁₅₆`, `X = Δ₁₂₄Δ₃₅₆ − Δ₁₂₃Δ₄₅₆`, the lines 12, 34, 56 concurrent).
+- `starVar_rot2`, `X_rot2`: the shift by two fixes `Δ₁₃₅` and `X` and turns `Δ₁₂₅ → Δ₁₃₄ → Δ₃₅₆ → Δ₁₂₅`.
+- The join, `lisi_tri_eq_rot2`: Lisi's `tri` (`RH.LisiTriality`) is block diagonal on the two `D₄` of `E₈` (doubled
+  coordinates 0–3 and 4–7); on each it has a star basis (`bas1`, `bas2`: centre fixed, legs cycled, Gram `4 · companion
+  Bstar`, the two blocks orthogonal, all eight in the 240-root shell, `bas_roots`). So Lisi's triality is the shift by two of
+  `Gr(3,6)` on each `D₄`, which accounts for its 12 fixed roots (6 per `D₄`, the `A₂` fixed by each).
+Physics reading (a hypothesis, not proved): the columns are particle labels, so triality is the cyclic symmetry of six
+labels shifted by two, and Lisi's three generations are the three legs of the star.
