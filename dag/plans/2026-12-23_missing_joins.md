@@ -1016,3 +1016,117 @@ heat floor, and the question that decides it is how large the heat of the made s
 
 **Open, as choices about the statement.** Whether the odd fields should be tied to the even ones by the factor `1/√Z` (so
 that the statement demands the scaled fields). Which fields carry the classical limit. Neither is decided here.
+
+## 29. A batch of joins: the tied statement refuted, one price per transfer, and the vortex as an object, 2026-12-25 night
+
+Tom: "can we make a bunch fo joins please"; "this;" (pointing at the split statement and the threshold across the bodies);
+on Navier–Stokes, after a reading that had searched it by name and found nothing: "naviar stokes is about vortex", "it
+rotates and stretches votexs". Two readings with no Lean first (the threshold across the bodies; the vortex through the
+tree), each with a checker who reopened the files. Then, for every join, a finder's table of tree hits before any Lean, a
+builder held to that table, and an independent checker. 19 modules in `RootIILimit/`, `ThresholdJoins/`, `PictureJoins/`,
+`RungPrice/`, `VortexJoins/`, all on the standard axioms, no `sorry`, in `Vendor.lean`.
+
+**What it comes to.**
+- *Root II.* Section 28 left open whether the odd fields of the split statement should be tied to the even ones by the
+  factor `1/√Z`. With the tie the statement is false, for every table and with nothing assumed (`not_rootIISplitTied`). Put
+  beside `split_no_small_heat`: both repairs of the window fail on the classical limit, one in time (it needs heat), one
+  along the circle (it needs nothing). The lesson is one sentence: with `Z → 0` a classical wave of fixed size is a
+  displacement of order `1/√Z` in the units of the waves, so the normalised waves and the classical wave do not sit in one
+  limit space made from one reference state.
+- *The threshold.* "Gap × weight off the vacuum ≤ energy" is one lemma for the gravity lattice, the Brandt walk and
+  Yang–Mills, and for a positive step it is an equivalence: the price is the gap (`ratio_iff_price`). So the uniform gap of
+  Yang–Mills is the same statement as one price for all large volumes. The Brandt step is not positive, and that is a real
+  difference: Ramanujan bounds both ends of its spectrum, the price sees one.
+- *The vortex.* In two dimensions the flux sector of the torus is the torus at four times the area, exactly; at a
+  supersingular prime the curve has endomorphisms that anticommute and give a vortex pair in `SU(2)`; the number of lines
+  stretched past a threshold cannot grow if the strain at the threshold is below the threshold's growth; an Einstein
+  metric flows by scaling, the target of gravity growing and the three-sphere shrinking.
+
+**Root II** (`RootIILimit/`).
+- `SplitTied`. `RenSplitTied`, `renSplitTied_zLog` (the condition is met); `W_eq_one_of_scale`: if one field has a limit
+  with the continuity clause, a field smaller than it by a factor tending to `0` is the identity in that limit (the laws
+  are tight by Lévy's theorem, as in `no_field_scaled`); `even_eq_one_of_tied`; `const_of_classicalLimitEven`: only
+  solutions that do not depend on `θ` survive; `not_gowdyExistenceSplitTied`, `not_rootIISplitTied`, with the tree's own
+  `wavy_vacuum_in_table`. Checker: confirmed; the refuted statement is `GowdyExistenceSplit` with only `RenSplit` replaced
+  (`Iff.rfl` to one written-out shape). It refutes the tied form only.
+- `SplitFloor`. The floor I expected (one `ħ`, all large `n`) does not follow, and `floor_model` shows a pattern of numbers
+  for which the argument cannot give it. What does follow: `split_heat_along`, `split_heat_floor` (for all large `n`, one of
+  finitely many small `ħ`), `split_heat_unbounded` (at every small `ħ` the heat is unbounded in `n`); from above
+  `split_heat_square` (an odd insertion at the largest slope adds a bounded heat; the bound stays `n²`); conditional on the
+  unproved `ExpGap`: `split_heat_beyond_log`. No bound on the table's heat between `log n` and `n²` is reached.
+- `ThermalCollapse`. With `Z` bounded below, at a fixed temperature below `thetaStar` and a late time, the thermal states
+  collapse onto the lowest state exponentially in the number of points (`thermal_collapse`), and at a fixed `t` the weight
+  off the lowest state tends to `1` as the number of points grows (`thermal_weight_tendsto_one`). The gap alone does not
+  decide; gap over temperature against the number of states does. Nothing is said of the made states or of `Z → 0`.
+
+**The threshold** (`ThresholdJoins/`, `PictureJoins/`, `RungPrice/`).
+- `HeightGap`. A rational point on a scaling-minimal curve has height `0` or at least `c·log H`, one `c` for all curves
+  (`canon_threshold`), and at most `N` points lie below (`canon_below_threshold_card_le`): rewrites of `lang_of_abc`.
+  `order_threshold`: BSD with the price and no hypothesis: `L` not vanishing at `1` gives all heights `0`; vanishing gives a
+  point of infinite order, and every such point has height at least `c·log H`. The price does not depend on the order of
+  vanishing: `L` is the switch, abc the price. `congruent_threshold`: for squarefree `n`, `n` is congruent exactly when
+  `y² = x³ − n²x` has a point of infinite order, and every such point has height at least `c·log max(n⁶, 2)` (smallest
+  ratio found by the checker: `0.083` at `n = 6`). `exists_canon_ge_iff`: "some point has height at least `X`" says
+  nothing, because multiples of a point have unbounded height; that is the form of `FourRows.order_pos_iff_canon_ge`.
+- `BrandtGap`, `BrandtGrowth`. The energy inequality of the supersingular Hecke step at every prime level, constant
+  `(√ℓ−1)²/(ℓ+1)` (`brandt_energy_gap_every_level`; nine lines on `ramanujan_every_level`). `gap_excludes_continuum`: for any
+  symmetric steps with one ratio below `1`, a gap fixed per step and a limit with continuous time and something correlated
+  cannot both hold; instances on the supersingular graphs and the rank-16 genus step. The graphs grow: at least `(p−1)/12`
+  places (`card_ssPlaces_ge`, the checker's, from the exact count in `Vendor/FLT/Theorems/`), and on the diagonal the
+  exclusion is an equivalence (`uniformAtZero_of_connected`).
+- `AreaGap`, `IntegralityAcross`. Every hyperbolic triangle group has area at least `π/21`, cusps included
+  (`groupArea_ge_klein`); so Hurwitz's `d ≤ 84(g−1)` with equality exactly at `(2,3,7)` for finite orders, the identity
+  term of the trace formula at least `r tanh(πr)/84`, the ladder's gap at least `π/(168A)`. The integrality gap `1/42` is a
+  minimal area. By the searches made, this is the one place a constant passes from the integrality group to the others.
+- `PricePerTransfer`. `price_of_ratio` (symmetry is needed: a `2×2` example in the file), `ratio_iff_price` (positivity is
+  needed: another), instances for the Brandt step at every prime level, the gravity lattice's Euclidean evolution, and
+  Yang–Mills (`uniformGap_iff_price`). The lemma transports a hypothesis and creates no gap.
+- `Arrhenius`. On a half-step family with the bound of Ramanujan: an eigenbasis, energies `0` or at least `(√q−1)²`, and
+  the weight off the vacuum at most `(card − 1)·e^{−(√q−1)² t}`; at every prime level with no hypothesis.
+- `RungPrice`. The constant of the inequality that the Riemann hypothesis is at each rung (`widen_core_iff_poincare`,
+  already with nothing assumed) is positive at every rung `n ≥ 2`, does not fall, and is at least `2 log 2·√n`. The sign
+  does not depend on the primes; the size does. It is a price per unit of mass that grows, not one gap.
+
+**The vortex** (`VortexJoins/`).
+- `FluxArea`. `(heatTrace t − heatTraceTwisted t)/2 = heatTrace (4t)`, at every genus with the factor `2^{2−2g}`; the vortex
+  deficit lies between `e^{−3t}/ymTorus t` and `e^{−3t}/(1 + e^{−3t})` for every `t > 0`; the lattice stiffness tends to it;
+  the deficits at areas `t, 4t, 16t, …` multiply back to the partition function. Two dimensions only; the lattice area law
+  at every coupling was already there (`torus_stiffness_le_tension`, `torus_flux_bounds`).
+- `FrobeniusMass`. For a prime `p ≡ 1 mod 4` the turn built from the trace of Frobenius of `y² = x³ − x` has mass
+  `4 − a²/p = c²/p ≥ 16/p` and is not central; mass `0` forces `q` a square. Identifying Frobenius with an `SU(2)` element is
+  a choice made in words.
+- `SupersingularPair`. At `p ≡ 3 mod 4`, `p ≥ 5`, there are endomorphisms of `y² = x³ − x` with `ι² = −1`, `π² = −p`,
+  `πι = −ιπ` whose images in `SU(2)` are a vortex pair of mass `4`, with no hypothesis left. The statements assert the
+  relations, not that `π` is Frobenius (the proof takes it to be).
+- `VortexStretch`. For a path `F` with `F' = G F` and a threshold `w`: the number of independent lines stretched beyond
+  `w` cannot grow if `⟪Fv, GFv⟫ < w w' ‖v‖²` at the singular vectors at the threshold. With `ω = Fω₀` that expression is
+  the stretching term of the vorticity equation with no viscosity; `G` is given. It says nothing about solutions of the
+  Navier–Stokes or Euler equations.
+- `RicciHomothety`, `RoundThree`, `RicciLambda`. The Ricci flow of a metric field, defined; an Einstein metric flows by
+  scaling; the Gowdy target (`Ric = −g`) grows as `1 + 2t`, the unit three-sphere (`Ric = 2g`) shrinks as `1 − 4t`; the
+  four-dimensional vacuum metrics stand still. The two wave equations of the Gowdy model are the same when the target is
+  scaled; the equations for `λ` are not (`kasner_lambda_scaled`, the checker's): a target that has flowed for the time `t`
+  is a source of size `t v²` for the four-dimensional metric.
+- `FluxSpin`. `2φ(1−φ) ≤ boxDefect ≤ u₊ + 2φ` for a centre element of order two; the lower bound is
+  `defect_ge_of_neutral` (`YmChainJoins/RateTrace.lean`) in another form.
+
+**What the checkers corrected, and it stands in the docstrings.**
+- Ricci flow: I had reported that classical gravity cannot see the size of its target. False: only the two wave equations
+  are blind to it.
+- The supersingular pair: "supersingular and heaviest are one condition" is false in general; the quarter turn has mass `4`
+  at ordinary primes too.
+- `FluxSpin`: the headline was already in the tree, in one of this session's own earlier modules; the finder missed it.
+- `VortexStretch`: the worked example does not show that the count differs from the one-line lemma; another example does,
+  by hand.
+- `BrandtGap`: the docstring said the tree had no theorem for the growth of the graphs. It has the exact count.
+- `FourRows.order_pos_iff_canon_ge` is read with "some point"; that form is empty. The file is another session's and was
+  not edited.
+- Every Root II statement here is a necessary condition; no instance of the limit fields is known.
+
+**Not done.** `¬ FamilyCentreHalves` in ym_gap (two theorems there compose to it; no file says so): that repository was
+not touched. The gauge side of the Ricci flow for every simple group (ym_gap's `hatBeta_coarse`, `transfer_ricci`) is
+cited, not ported. The fluid's own threshold (energy × enstrophy small against `ν⁴`) is standard theory and not in Lean.
+
+**Open.** For Root II: a statement in which the classical limit is carried by states other than those made from the one
+reference state (a reading, from `not_rootIISplitTied`); the size of the heat of the made states on the table. For
+Yang–Mills: the vortex area law in four dimensions (`VortexArea`), which in two is now an identity.

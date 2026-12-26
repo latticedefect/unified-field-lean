@@ -10,8 +10,8 @@ import Vendor.Whole.Dec25.YmGapSupplied.Sectors
 
 * **`boxZ_double_le_sq`**: `Z(2n) ≤ P(n)² + F(n)²`.
 * **`two_fluxFrac_le_boxDefect`**: `2 φ (1 - φ) ≤ D`. `fluxFrac_le_two_mul`: this is at least the bound `φ ≤ D` that was there.
-* **`boxDefect_bracket`**: `2 φ (1 - φ) ≤ D ≤ u₊ + 2 φ`; `abs_boxDefect_sub_le`: `|D - 2 φ| ≤ u₊ + 2 φ²`. So when the states with
-  no flux have a small defect, the box defect is twice the flux weight to first order.
+* **`boxDefect_bracket`**: `2 φ (1 - φ) ≤ D ≤ u₊ + 2 φ`; `abs_boxDefect_sub_le`: `|D - 2 φ| ≤ u₊ + 2 φ²`. So when the defect of the states with
+  no flux is small compared with the flux weight, the box defect is twice the flux weight to first order.
 * **`fluxFrac_lt_of_box_sharp`**: `D < 1/80` gives `φ < 0.00629` (`fluxFrac_lt_of_box` has `1/80 = 0.0125`).
 * **`flux_spin_le_box_spin`**: the hole whose horizons are `P` and `F` has spin squared `4 P F/Z²`, and it is at most the spin
   squared `2 D` of a hole of the doubled box (`BoxHole`). `SheetHole.lean` calls these two holes "not one hole"; this orders them.
@@ -26,7 +26,13 @@ import Vendor.Whole.Dec25.YmGapSupplied.Sectors
 (`Dec25/YmGapSupplied/Sectors.lean`); `BoxHole`, `boxHole_spin` (`Dec25/YmChainJoins/BoxHole.lean`); `irrShare_pair`
 (`Dec24/PenroseProcess/StiffnessAreaLaw.lean`); `pairStiff` (`Nov17/YmGapNewer/ErgoStiffness.lean`).
 
-**Already there.** The weaker forms: `boxZ_double_le` (`Z(2n) ≤ P Z`), `fluxFrac_le_boxDefect` (`φ ≤ D`), `deficit_le` with
+**Already there.** The headline itself, in another form: `RH.YmChainJoins.defect_ge_of_neutral`
+(`YmChainJoins/RateTrace.lean:224`, applied to `boxDefect` in `RateBox.lean` as `boxDefect_ge_of`) gives `2q(1 − q) ≤` defect for
+a symmetry of any finite order when the neutral share is at most `1 − q` and `q ≤ 1/2`; `two_fluxFrac_le_boxDefect` is that
+statement at `q = fluxFrac` and order two (found by the independent checker of this module; the finder's table had missed it).
+New here: the form `Z(2n) ≤ P² + F²`, the pairing with the upper bound, the corollary `0.00629`, the ordering of the two spins
+and the versions for three directions. For odd `N` the statement is empty (a central `z` with `z² = 1` is `1` and the flux weight
+is `0`), and `flux_spin_le_box_spin` assumes a `BoxHole`, which exists only when `boxDefect ≤ 1/2`. Also there, the weaker forms: `boxZ_double_le` (`Z(2n) ≤ P Z`), `fluxFrac_le_boxDefect` (`φ ≤ D`), `deficit_le` with
 `sectors_box` (`Φ ≤ 1 - e^{-D}`), and in the hole's words `box_flux_mined_le` (`Dec25/ToricCode/SheetHole.lean`).
 
 **How thin.** Elementary. Two nonnegative parts add up to `Z`, and each at the doubled period is at most its square; the older

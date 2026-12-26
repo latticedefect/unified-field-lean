@@ -29,14 +29,14 @@ Three bodies of the tree have a symmetric step `T` with a vacuum, `T Ω = λ Ω`
   Brandt step is not positive (level 11, `q = 2`: eigenvalue `-2/3`), so the converse is not applied to it.
 * **Gravity lattice.** `heat_price`: the Euclidean evolution of `N` tables for a time `t` at the rate `c`; `heat_ratio_iff_price`, the
   converse, since the evolution is positive (`re_inner_heat_nonneg`); `heat_price_uniform`: one constant `1 - e^{-γ}` for every number of
-  tables at weak coupling, from `weakGap`; `heat_flip_price`: for a state of norm one the left side is `flipProb`; `heat_loss_le`: the loss
+  tables at weak coupling, from `weakGap`; `heat_flip_price`: for a state of norm one the weight on the left is `flipProb` (the left side is `(1 − e^{−t c · gap}) · flipProb`); `heat_loss_le`: the loss
   in a time `t` is at most `t c` times the heat `enN`.
 * **Yang–Mills**, 4D lattice. `ym_price`: `SU(2)`, `0 ≤ β ≤ 2/5`, one constant `1 - patchR > 0` for every side `L ≥ 3`;
   `transfer_ratio_iff_price`; `uniformGap_iff_price`: for every `N` and `β ≥ 0`, `UniformGap N β` holds exactly when there is one price
   `c > 0` for all large volumes.
 
 What this says and does not say. The lemma transports a hypothesis: a ratio goes in and a price comes out, and it creates no gap. All the
-content of the instances is in `weakGap` (gravity), the bound of Ramanujan (`RH.FltInputs.ramanujan_every_level`, Brandt) and
+content of the instances is in `weakGap` (gravity, for the statement uniform in the number of tables; at one coupling, the gap of that lattice), the bound of Ramanujan (`RH.FltInputs.ramanujan_every_level`, Brandt) and
 `slabLoss_su2` (Yang–Mills). No constant passes from one body to another: about `9 · 10⁻⁷` for Yang–Mills, `0.057` for the walk at
 `ℓ = 2`, `1 - e^{-γ}` with an unnamed `γ` for gravity, each relative to its own `λ`, which for Yang–Mills depends on `L`. `uniformGap_iff_price` is a
 rewording of `UniformGap`; it proves no coupling that was not proved. The gravity instance is at a fixed rate `c = 1` and weak coupling, not
@@ -55,7 +55,7 @@ of the range); its first step is the one behind the converse here. ym_gap has it
 `HasRatio` theorem of the tree for a symmetric step (`RH.OneBox.transfer_hasRatio_of_box` for one) gives its price by `HasRatio.price`.
 
 How thin. `price_of_ratio` is a split `x = g + ⟪Ω, x⟫ Ω` and Cauchy–Schwarz. `ratio_iff_price` is one evaluation of the positive form, at
-`T f - r λ f`. The instances are applications. Not vacuous: each instance has its ratio proved.
+`T f - r λ f`. The instances are applications. Not vacuous: the ratios are proved for the gravity lattice at weak coupling and for the Brandt step at every prime level; `halfStep_price` and `halfStep_poincare` take `F.Ramanujan` as a hypothesis, and the Yang–Mills statements are equivalences that prove no ratio. At the prime levels 2, 3, 5, 7 and 13 there is one supersingular class and the Brandt price reads `0 ≤ 0`.
 
 Used by name: `HasRatioK`, `hasRatioK_real` (`CircleBox/Physical.lean`), `HasRatio` (`TransferOperator/KernelGap.lean`),
 `GramForm.norm_sq_add_smul_of_orth` (`GrassmannLevels/GramForm.lean`); `halfStepCLM`, `halfStepCLM_symm`, `halfStepCLM_vacuum`,

@@ -289,6 +289,18 @@ not proved).
   and a heat of the size `log n`, none at all (`split_empty_of_expGap`, conditional on both). The larger slope is permitted,
   not demanded (`GowdyExistenceWith.split`). So what binds Root II is the heat floor, `ħZ ·` heat bounded below
   (`core_heat_floor`): the size of the heat of the made states on the lattice is the open quantity.
+- The tie is ruled out (`RootIILimit/SplitTied.lean`, checked). The split statement with the odd fields required to be the
+  even ones divided by `√Z` is false for every table, with nothing assumed (`not_gowdyExistenceSplitTied`,
+  `not_rootIISplitTied`): a field smaller than one with a continuous limit by a factor tending to `0` is the identity in that
+  limit (`W_eq_one_of_scale`), so the even fields are the identity against every test function of mean zero
+  (`even_eq_one_of_tied`), the classical limit could follow only solutions that do not depend on `θ`
+  (`const_of_classicalLimitEven`), and the tree has a vacuum solution that does (`wavy_vacuum_in_table`). `RootIISplit` itself
+  is neither proved nor refuted. The heat floor in its true forms (`SplitFloor.lean`, checked): at every small `ħ` the heat
+  is unbounded in the number of points (`split_heat_unbounded`); a floor at one `ħ` for all large `n` does not follow
+  (`floor_model`); an odd insertion at the largest slope adds a bounded heat (`split_heat_square`). Thermal states
+  (`ThermalCollapse.lean`, checked): with `Z` bounded below, at a fixed low temperature and a late time they collapse onto
+  the lowest state exponentially in the number of points (`thermal_collapse`); nothing is said of the made states or of
+  `Z → 0`. Record: `dag/plans/2026-12-23_missing_joins.md` section 29.
 - Open, in order: the fields of `CoreInputs'` for a renormalisation inside the window (`Z ħ n → 0`, no faster than
   `1/(n+1)²`), where none is yet proved or refuted except `tests`: `UniformSpeed` there; the commutators from the energy
   bound (`VelocityCone`); seeds, one folium, equal-time cyclicity; slice, signal, locality; the decoupling; a normalisation

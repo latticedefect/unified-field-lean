@@ -25,9 +25,11 @@ is `1`: `heat_flux_eq`, and with the vacuum at zero energy `(ymTorus t − ymTor
 * **The lattice.** The stiffness of the twist on the Wilson lattice torus, the quantity that `torus_stiffness_le_tension` bounds,
   converges in the continuum limit to `heatTrace(4t)/heatTrace t` (`tendsto_stiffness`; `tendsto_genus_stiffness` in genus `g`). In the
   same limit the exponential of the lattice bound tends to `e^{−3t}` (`tendsto_tension_factor`), the rate found here, while its
-  prefactor `s(1)` and so the whole bound exceed every constant (`excited_one_large`, `lattice_bound_large`). So the lattice
-  theorem has the right rate and says nothing in the limit; the continuum bound with constant `1` replaces it there
-  (`stiffness_eventually_lt`).
+  prefactor `s(1)` and so the whole bound exceed every constant (`excited_one_large`, `lattice_bound_large`). So that lattice
+  theorem (`torus_stiffness_le_tension`) has the right rate and a bound that diverges in the limit; the continuum bound with
+  constant `1` holds there (`stiffness_eventually_lt`). The lattice side is not empty in the limit:
+  `RH.PenroseProcess.torus_flux_bounds` (`TorusSheet.lean`) gives stiffness `≤ (Z − 1)/Z` at every coupling, which stays finite
+  and has the rate `e^{−3t}` at large area.
 * **All scales.** `Φ(t) Φ(4t) ⋯ Φ(4^{K−1}t) = heatTrace(4^K t)/heatTrace t` (`prod_torus_deficit`), and
   `∏_{k<K} e^{−3·4^k t}/Φ(4^k t) → ymTorus t` (`tendsto_prod_torus_deficit`): the deficits at the areas `t, 4t, 16t, …` determine
   the partition function.

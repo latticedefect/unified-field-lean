@@ -22,7 +22,7 @@ count of states appears because the box controls the whole sum.
 
 **What it does not say.** No constant is carried from one body to another, and no gap is proved here: the gaps are the bound of Ramanujan (`RH.FltInputs.ramanujan_every_level`) and the small box. The
 thermal state is a list of weights on an eigenbasis; no dynamics brings a state to it. The Yang–Mills part is at strong coupling (small `β`) only; for `1/8 < β ≤ 2/5` the tree has the gap
-(`uniformGap_two_fifths`) and not the small box, so nothing is said there. `uniformGap_cluster` is decay of correlations in the vacuum, another statement.
+(`uniformGap_two_fifths`, for `SU(2)`) and not the small box, so nothing is said there. `uniformGap_cluster` is decay of correlations in the vacuum, another statement.
 
 **How thin.** `RH.GapSurvival.concentration` holds for any finite list of energies with a gap; given that, new are the eigenbasis with its one vacuum and its place at every level. Decay of correlations
 at every level (`brandt_cluster_every_level_supplied`) and the energy inequality (`RH.ThresholdJoins.brandt_energy_gap_every_level`, `ThresholdJoins/BrandtGap.lean`) were there. At a level with one
@@ -202,7 +202,7 @@ section yangMills
 open StatementsV3 RH.TransferOperator
 
 /-- **The thermal weight off the vacuum of the Yang–Mills transfer operator**, from one small box: `box_spectrum` divided by the partition function. There are a side `L₀` and an `x < 1` such that on
-every torus of side `L ≥ 2L₀` the transfer operator has a Hilbert basis of eigenvectors with a top eigenvalue `λ₀`, the partition function is `∑ λ_i^L`, and `1 − λ₀^L/Z ≤ x^(L/(2L₀))`, the
+every torus of side `L ≥ 2L₀` the transfer operator has a Hilbert basis of eigenvectors with a positive eigenvalue `λ₀` (the top one in `box_spectrum`; that clause is not repeated in this statement), the partition function is `∑ λ_i^L`, and `1 − λ₀^L/Z ≤ x^(L/(2L₀))`, the
 division in the exponent being that of whole numbers. -/
 theorem yangMills_arrhenius {N : ℕ} {β : ℝ} (hβ : 0 ≤ β) (h : RH.OneBox.SmallBox N β) :
     ∃ (L₀ : ℕ) (x : ℝ), 2 ≤ L₀ ∧ 0 < x ∧ x < 1 ∧ ∀ (L : ℕ) [NeZero L], 2 * L₀ ≤ L →

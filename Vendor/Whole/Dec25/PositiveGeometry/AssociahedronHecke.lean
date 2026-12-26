@@ -407,10 +407,10 @@ theorem coeff_B {q : ℝ} (hq : 0 ≤ q) (n k : ℕ) : PowerSeries.coeff n (B q 
     · simp [B]
   | succ n ih =>
     rcases k with _ | k
-    · rw [B_zero hq, mom_succ_zero, ← ih, ← ih]
-      simp [PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_one]
-    · rw [B_succ hq, mom_succ_succ, ← ih, ← ih, ← ih]
-      simp [PowerSeries.coeff_succ_X_mul]
+    · rw [B_zero hq, mom_succ_zero, ← ih, ← ih, map_add, PowerSeries.coeff_one, PowerSeries.coeff_succ_X_mul, map_sub,
+        PowerSeries.coeff_C_mul, PowerSeries.coeff_C_mul, if_neg n.succ_ne_zero, zero_add]
+    · rw [B_succ hq, mom_succ_succ, ← ih, ← ih, ← ih, PowerSeries.coeff_succ_X_mul, map_sub, PowerSeries.coeff_C_mul,
+        PowerSeries.coeff_C_mul, map_add]
 
 /-- **The faces of the associahedron count the Hecke gap.** Over the dissections of the `(n + 3)`-gon,
 `Σ_F (q − 1)^{dim F} = ∫₀^π (q + 1 − 2√q cos θ)^n (2/π) sin²θ dθ`. -/
@@ -538,7 +538,7 @@ theorem card_rests_eq_largeSchroder (n : ℕ) : (rests n).card = Nat.largeSchrod
           rw [Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => (if i = 0 then (1 : ℝ) else 0) * genR 1 j),
             sum_eq_single 0 (by intro b _ hb; simp [hb]) (by simp)]
           simp
-        have hI : (Iic n : Finset ℕ) = range (n + 1) := by ext; simp [Nat.lt_succ_iff]
+        have hI : (Iic n : Finset ℕ) = range (n + 1) := by ext; simp
         rw [h3, ih n (by omega), Nat.largeSchroder_succ, hI,
           Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => genR 1 i * genR 1 j)]
         push_cast

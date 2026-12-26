@@ -31,11 +31,11 @@ beside it and is one line; `price_with_pole` is `RH.TieOutFill.stability` rewrit
 **Why the sign matters.** Both energies are `≥ 0`. With `rungMass n ≥ 0` the inequality would hold for free
 (`weilForm_ge_of_rungMass_nonneg`), so the sign says that no rung `n ≥ 2` closes by its diagonal alone.
 
-**What it does not say.** The price is per unit of mass `∫ g²` and changes with the rung; it is not one gap shared by all rungs.
+**What it does not say.** The price is per unit of mass `∫ g²` and changes with the rung; it is not one gap shared by all rungs (by `rungMass_antitone` the constants have the common lower bound `−rungMass 2`, about `3.99`, but the energy form changes with the rung too, so this is still not the gap of one operator). The sign does not depend on the primes: with any nonnegative weights in place of `Λ` the constant is negative for `n ≥ 2` (compiled by the independent checker as `sign_any_weights`); the primes matter for its size.
 Numerically it is close to `4√n` (ratio `0.92` at `n = 12`, `0.998` at `n = 1000`); that asymptotic is not proved here, only the
 bracket above. `poleMoment g = 0` ("photon-free") is one linear condition, `∫ g(w) e^{−w/2} dw = 0`; it is not orthogonality to an
 eigenvector or ground state of the energy. Nothing here gives a new proof of RH or a bound on a zero, and that nonzero windows
-with `poleMoment g = 0` exist is not stated here.
+with `poleMoment g = 0` exist is not stated here (it is true and short: the independent checker compiled `exists_window` for every level above `1`).
 
 Used by name: `Definitions/Def_MagicMap.lean` (`farTerm`, `farMass`, `nearEnergy`, `rungMass`),
 `Definitions/Def_RH_Thesis_{WeilForm, LevyEnergy}.lean`, `Vendor/Nov07/MagicMap.lean` (`summable_farTerm_vendored`,

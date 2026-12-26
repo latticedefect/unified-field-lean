@@ -9,7 +9,7 @@ For whole numbers, `1/p + 1/q + 1/r < 1` forces `1/p + 1/q + 1/r ≤ 41/42`. Tha
 what makes abc give Fermat–Catalan uniformly). Here the same constant is carried, literally, into three other places:
 
 * **A, curves.** `degree_le_84`: if `d` copies of the `(p, q, s)` orbifold have the area of a closed surface of genus `g`, then
-  `d ≤ 84 (g − 1)`, Hurwitz's bound. `degree_eq_84_iff`: for `d > 0` and `p ≤ q ≤ s`, equality holds exactly at `(2, 3, 7)`.
+  `d ≤ 84 (g − 1)`, Hurwitz's bound. `degree_eq_84_iff`: for `d > 0` and `p ≤ q ≤ s`, equality holds exactly at `(2, 3, 7)` (proved for finite orders only; the types with a cusp are not covered by this statement).
   Klein's `168 = 84 · (3 − 1)` is the `example`.
 * **B, the trace formula.** `identityKernel_ge`: the identity term of Selberg's formula is at least `r tanh(π r)/84` on every
   hyperbolic triangle group, with equality at `(2, 3, 7)` (`identityKernel_klein`).
@@ -48,7 +48,7 @@ what makes abc give Fermat–Catalan uniformly). Here the same constant is carri
 
 The integrality gap `1/42` is a minimal area, `π/21`. So it sets the scale of every quantity of the triangle family that is
 proportional to area: the order bound for curves, the leading term of the trace formula, the ladder's gap at fixed `A`. This is
-the one place where a uniform constant is carried from the integrality group to the others (`RH.HurwitzGauge.hurwitz_loop_gap` also
+the one place found (by searches of the tree, not by a theorem) where a uniform constant is carried from the integrality group to the others (`RH.HurwitzGauge.hurwitz_loop_gap` also
 goes from whole numbers to a gap, but its constant depends on the prime). Nothing here touches Root II's open quantity.
 -/
 
@@ -308,7 +308,8 @@ theorem endo_disc_ge_three {G : Type*} [AddCommGroup G] {H : G → ℝ}
 
 /-- **On an elliptic curve.** Every nonzero rational endomorphism over an algebraically closed field has a dual, a trace `t` and
 a degree `n > 0`, and if `n` is not a square, any non-negative height with the parallelogram law and `H ∘ α = n · H`, positive
-somewhere, gives `4n − t² ≥ 3`. -/
+somewhere, gives `4n − t² ≥ 3`. The height is supplied by the caller: no curve with an endomorphism of non-square degree and such a
+height is exhibited here (`endo_disc_sharp` meets the abstract statement on a lattice only). -/
 theorem curve_endo_disc_ge_three {F : Type*} [Field F] (k : Type*) [Field k] [Algebra F k] [IsAlgClosed k]
     [DecidableEq k] (W : WeierstrassCurve F) [W.IsElliptic]
     {α : (W.baseChange k).toAffine.Point →+ (W.baseChange k).toAffine.Point}

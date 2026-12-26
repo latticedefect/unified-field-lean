@@ -29,7 +29,7 @@ for all fields, so they do not apply to the odd fields.
 * **`act_log_slope`**: `act_log` with slopes `C · S n`: the form of a made state is at most a constant times `1 + λ₀(ε_n(0)) + S n ² / (n + 1)`. The factor `1/(n + 1)` is that of `smear_cost`, which
   `act_log` drops. The induction is that of `act_log` with this factor kept.
 * **`split_heat_square`**: for even slopes bounded and odd slopes `C/√(ħ Z)`, the heat is at most of the size `(n + 1)²` where `ħ Z ħ n` is bounded. It is the same bound as for bounded slopes: at the
-  largest slope the statement allows, an odd insertion at most doubles the energy that is there and adds a heat bounded in `n`, at the moment it is made. In this bound the size `(n + 1)²` comes from
+  largest slope the statement allows, an odd insertion at most doubles the energy that is there and adds a heat bounded in `n`, at the moment it is made (by `insertion_energy`, `TimesEnergy.lean`; said here, not a theorem of this module). In this bound the size `(n + 1)²` comes from
   the lowest energy of the lattice at the time `0`; it is an upper bound, and nothing here says that the heat is that large.
 * `split_lower_end`: so `ħ Z ħ n (n + 1)² ≥ c > 0` for all large `n` at one of finitely many small `ħ`. The field `window` of `RenSplit` asks more (`→ ∞` at every `ħ`), so inside `RenSplit` this says
   nothing new; here it comes from the limit fields, with the window not assumed.
@@ -41,7 +41,7 @@ for all fields, so they do not apply to the odd fields.
   refuses that bound at all `ħ` together; here it is refused at each small `ħ`.
 
 **What is open.** No upper bound on the heat of the table between `log n` and `n²` is reached. `flips_not_heat` (`HeatLattice.lean`) finds the size `log n` for the linear lattice, and gives nothing for
-the table. The true size decides whether the split statement can have data. Everything in parts 1 and 3 is a necessary condition on data not known to exist; nothing here proves or refutes
+the table. A heat that is small in this sense refutes data; a large heat does not give data. Everything in parts 1 and 3 is a necessary condition on data not known to exist; nothing here proves or refutes
 `RootIISplit`.
 
 **The window is not used.** The hypotheses are listed one by one (`Z > 0`, the slopes, the flows) instead of `RenSplit`, so that one sees that the field `window` does not enter.
@@ -221,7 +221,7 @@ theorem dyad_common {ħ ħ' : ℝ} (h0 : 0 < ħ) (hlt : ħ < ħ') (h1 : ħ' < 1)
     _ = 2 * ((2 : ℝ) ^ a * ħ' - (2 : ℝ) ^ a * ħ) := by ring
     _ < 2 := by linarith
 
-/-- **The pattern that the premises of the floor cannot exclude**: at the logarithmic point there is a bound `ℓ ≥ 1` for which the floor fails at every `ħ` in `(0, 1)`, while along any one sequence the product
+/-- **A pattern that the conclusion of `split_heat_along` does not exclude**: at the logarithmic point there is a bound `ℓ ≥ 1` for which the floor fails at every `ħ` in `(0, 1)`, while along any one sequence the product
 `ħ Z ℓ` tends to `0` at one `ħ` at most. It is about numbers `ℓ`, not about the heat of any lattice. -/
 theorem floor_model : ∃ ℓ : ℝ → ℕ → ℝ, (∀ ħ n, 1 ≤ ℓ ħ n) ∧
     (∀ ħ, 0 < ħ → ħ < 1 → ¬ ∃ c : ℝ, 0 < c ∧ ∀ᶠ n in atTop, c ≤ ħ * zLog ħ n * ℓ ħ n) ∧

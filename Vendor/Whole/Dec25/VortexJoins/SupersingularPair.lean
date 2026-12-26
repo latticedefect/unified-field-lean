@@ -6,8 +6,9 @@ import Vendor.Whole.Dec14.CdBalance.CdBalance
 /-!
 # At a supersingular prime the CM unit and Frobenius are a centre-vortex pair in `SU(2)`
 
-At every prime `p ≡ 3 mod 4`, `p ≥ 5`, the quarter turn `ι : (x, y) ↦ (−x, iy)` of `y² = x³ − x` and Frobenius `π` over
-`κ = 𝔽̄_p`, carried by Deuring's map `θ` into the definite algebra `(−1, −p)` and from there into Hamilton's quaternions, are
+At every prime `p ≡ 3 mod 4`, `p ≥ 5`, there are endomorphisms `ι`, `π` of `y² = x³ − x` over `κ = 𝔽̄_p` with the relations of
+the quarter turn `(x, y) ↦ (−x, iy)` and of Frobenius, `ι² = −1`, `π² = −p`, `πι = −ιπ`. (The proof takes them to be those two
+maps; the statements assert only the relations, which `ιπ` in place of `π` satisfies as well.) Carried by Deuring's map `θ` into the definite algebra `(−1, −p)` and from there into Hamilton's quaternions, are
 two elements `X, Y ∈ SU(2)` with `XY = −YX`: a 't Hooft twist pair, and both have the heaviest Higgs mass `4`. The same holds
 at `p ≡ 2 mod 3` for `I = 2ρ + 1` and Frobenius of `y² = x³ + 1` in `(−3, −p)`, while the third turn `ρ` itself has mass `3`
 and no vortex partner.
@@ -42,10 +43,12 @@ lemma, and the three joins.
 
 **How thin.** On the `SU(2)` side the three relations force everything: any `x² = a < 0`, `y² = b < 0`, `yx = −xy` in a definite
 algebra does it, and the pair is `(D, J)` of `exists_eater` up to conjugation, not a new `SU(2)` object. Mass `4` is the
-statement `Re x = 0`, i.e. trace `0`: on the curve side that is supersingularity (`trace_eq_zero_of_mod_four` in
+statement `Re x = 0`, i.e. trace `0`. For normalised Frobenius, trace `0` is what happens at these supersingular primes. It is not one condition
+with supersingularity in general: the quarter turn has trace `0`, hence mass `4`, at ordinary primes too, and only one
+direction is proved, for these two curves (`trace_eq_zero_of_mod_four` in
 `GaussianFrobenius` is the point-count side of the same fact, and `noTorsion_of_frobenius_anticomm` in `CMReductionSeven` reads
 anticommutation as forcing supersingularity). What is not by construction is the arithmetic input: Deuring's `θ` and the
-curve supply such a pair at every `p ≡ 3 mod 4` (and `2 mod 3`), with no hypothesis left. The join itself is the content:
+curve supply such a pair at every `p ≡ 3 mod 4` (and `2 mod 3`), `p ≥ 5`, with no hypothesis left. The join itself is the content:
 the endomorphisms of the curve are gauge holonomies of a twisted box.
 
 **What it does not say.** `frobenius_twisted_box` is the free field on a twisted box, falling like `1/L²`; it is not the mass
@@ -77,7 +80,8 @@ theorem sq_sqrt_neg {a : ℚ} (ha : a ≤ 0) : √(-(a : ℝ)) ^ 2 = -(a : ℝ) 
 @[simp] theorem toRealFun_imK (a b : ℚ) (x : ℍ[ℚ, a, b]) :
     (toRealFun a b x).imK = √(-(a : ℝ)) * √(-(b : ℝ)) * x.imK := rfl
 
-/-- **The definite algebra `(a, b)` is a subring of Hamilton's quaternions**, for `a, b ≤ 0`. -/
+/-- **A ring map from the algebra `(a, b)` to Hamilton's quaternions**, for `a, b ≤ 0`; an embedding when `a, b < 0`
+(injectivity is not stated here). -/
 def toReal {a b : ℚ} (ha : a ≤ 0) (hb : b ≤ 0) : ℍ[ℚ, a, b] →+* ℍ[ℝ] where
   toFun := toRealFun a b
   map_one' := by

@@ -45,9 +45,13 @@ vacuum gap of `BoostRotation` to the mass; the quadratic-field floor in divided 
 `frobenius_pinned`; the floor is "an even nonzero integer has square at least `4`". The product identity is true by `ring`
 once both point counts are written as `q + 1 ∓ a`. The quadratic floor is a division of `abs_discr_add_trace_sq_le`.
 What is not by construction: the floor `16/p` is four times the discriminant floor `|disc ℚ(i)|/p = 4/p` that the field alone
-gives, and the extra `4` is `8 ∣ #E` (inside `frobenius_pinned`); it is attained (`p = 13`). And the split/inert picture
-matches the tree's `U(1)` statement `RH.HiggsTorus.quadratic_mass` (split: mass `0` there, a massive non-central turn here;
-inert: `4` in both).
+gives, and the extra `4` comes from the parity of the trace (`4 ∣ #E`, the full two-torsion, is enough; `frobenius_pinned` has the
+stronger `8 ∣ #E`, which uses a point of order four); it is attained (`p = 13` in Lean; `p = 5, 29` by point count). The inert
+value agrees with the tree's `U(1)` statement `RH.HiggsTorus.quadratic_mass` (`4` in both); the split value does not (mass `0`
+there, a massive non-central turn here), and no theorem joins the two. The mass formula and the product identity hold for any
+curve with `a² ≤ 4q` and its twist of opposite trace; only the `16` and the vortex at `q ≡ 3 mod 4` use `y² = x³ − x`. Mass
+`0` does occur: at `q = 9` and `49` the trace is `−6` and `−14` (the independent checker proved both from `frobenius_pinned`
+alone, in its check file).
 
 **What it does not say.** That the Frobenius *is* this element of `SU(2)` is a choice made in words: `turnOf` is defined from
 the trace, and nothing here builds a representation in which Frobenius acts as `cartan θ`. No statement about curves is new.

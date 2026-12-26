@@ -22,7 +22,7 @@ tied to the even ones by the factor `1/√Z`, and which fields carry the classic
 4. The tree has a vacuum Gowdy metric of period `2π` in the table that does depend on `θ` (`wavy_vacuum_in_table`). The statement is asked at every length, so `2π` is enough.
 
 **In plain words.** Once the waves are normalised so that they have a limit, the unscaled field has no waves left: its exponentials are the identity on every test
-function of mean zero, so it cannot follow a classical wave. (The picture behind it, not a theorem: a classical wave of fixed size is a displacement of order `1/√Z → ∞` of the normalised waves.)
+function of mean zero, so it cannot follow a classical wave that varies along the circle (solutions that do not depend on `θ`, moving in time or not, are untouched by this theorem). (The picture behind it, not a theorem: a classical wave of fixed size is a displacement of order `1/√Z → ∞` of the normalised waves.)
 
 **What it does not say.**
 * It refutes the **tied** statement only. `RootIISplit` itself, where the odd fields need not be the scaled even ones, is neither proved nor refuted; nor are `RootIIWindow` and `RootIIRen`.
@@ -63,7 +63,7 @@ variable {L : ℝ}
 
 /-! ## 1. The tie -/
 
-/-- **The condition of the split statement with the tie**: `RenSplit`, and the insertion of the field `2k + 1` is that of the field `2k` divided by `√Z`. The even insertions stay free. -/
+/-- **The condition of the split statement with the tie**: `RenSplit`, and the insertion of the field `2k + 1` is that of the field `2k` divided by `√Z`. The tie adds no condition on the even insertions (they stay under `RenSplit`). -/
 structure RenSplitTied (Z : ℝ → ℕ → ℝ) (A : ℝ → ℕ → ℕ → Obs) (f : ℕ → Obs) : Prop where
   split : RenSplit Z A f
   tied : ∀ ħ, 0 < ħ → ∀ n k, A ħ n (2 * k + 1) = scaleObs (1 / √(Z ħ n)) (A ħ n (2 * k))

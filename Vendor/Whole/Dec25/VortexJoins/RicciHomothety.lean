@@ -25,8 +25,11 @@ a linear function of one number (ym_gap's `flow`, `RH.WidenRicci.ricciTime`); no
   the half-plane of curvature `−1/(1 + 2t)`, its tile has area `(1 + 2t)π/6`, and the Hecke waves keep their shapes while each
   eigenvalue is divided by `1 + 2t`. These make theorems about a metric out of the docstrings of `ricciTime` and `ricciEigen`.
 * **`fieldEquations_iff_flowed_target`**: the classical Gowdy field equations are the wave-map equation into the target at
-  every flow time `t ≠ −1/2`, the same equations each time. The expansion of the target is invisible to them. By hand, not in
-  Lean: the factor `1 + 2t` multiplies the wave map's action, so it could show only as a coupling.
+  every flow time `t ≠ −1/2`, the same equations each time. The expansion of the target is invisible to these two wave equations, and only to them: the equations for `λ` have
+  sources quadratic in the target metric, which scale by `1 + 2t`, so classical gravity does see the size of the target
+  (`kasner_lambda_scaled`, `RicciLambda.lean`, the independent checker's lemma: Kasner's `P = vτ` with `λ` driven by the scaled
+  target is a vacuum only if `t = 0` or `v = 0`). The equivalence holds for any target and any nonzero constant factor
+  (`isWaveMap_smul_target_iff`); `1 + 2t` is only a label in it.
 * `gowdy_fixed_iff`, `kasner_fixed`, `kerr_fixed`: the four-dimensional Gowdy metric stands still exactly when it solves the
   field equations; Kasner's and Kerr's metrics stand still.
 
@@ -255,8 +258,8 @@ theorem fieldEquations_iff_flowed_target {P Q : Coord 2 → ℝ} {V : Set (Coord
 
 /-! ## 4. The four-dimensional vacuum metrics stand still -/
 
-/-- **The four-dimensional Gowdy metric stands still under the flow exactly when it solves the field equations**, while
-the target inside it expands. -/
+/-- **The four-dimensional Gowdy metric stands still under the flow exactly when it solves the field equations and the equations for `λ`.**
+The theorem says nothing about the target. -/
 theorem gowdy_fixed_iff {P Q lam : Coord 2 → ℝ} {V : Set (Coord 2)} (hV : IsOpen V)
     (hP : ∀ r ∈ V, ContDiffAt ℝ 2 P r) (hQ : ∀ r ∈ V, ContDiffAt ℝ 2 Q r) (hL : ∀ r ∈ V, ContDiffAt ℝ 2 lam r) :
     IsRicciFlow (fun _ => gowdy P Q lam) Set.univ (base ⁻¹' V) ↔

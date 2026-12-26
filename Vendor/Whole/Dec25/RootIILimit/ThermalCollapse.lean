@@ -19,7 +19,7 @@ The Arrhenius bound, `(weight off the lowest state) ≤ (prefactor) · e^{−gap
 
 **What it says in plain words.** Each point adds at most a fixed entropy, and the rate multiplies the gap by the number of points. Below a fixed temperature the gap wins, and
 the thermal state becomes the lowest state exponentially fast in the number of points; at a temperature that grows like the number of points (a fixed `t`) the entropy wins and the lowest state is
-lost. So with `Z` bounded below a limit of these lattices at a fixed low temperature holds the lowest state alone. This is the tension of `flips_vanish` (`FlipGap.lean`: bounded heat, no flips) and of
+lost. So with `Z` bounded below the thermal vectors of these lattices at a fixed low temperature and one fixed late time approach the lowest state (a statement about sequences of thermal vectors, not about a constructed limit theory). This is the tension of `flips_vanish` (`FlipGap.lean`: bounded heat, no flips) and of
 `split_no_small_heat` (`SplitHeat.lean`), reached from the thermal side.
 
 **What it does not say.** Nothing about the states made by insertions, which are not thermal. Nothing where `Z → 0`: there the coupling `e^{−2τ}/(ħZ)²` leaves the window `ε ≤ epsStar` and the rate per
