@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec26.RunningElectron.Heat
+import Vendor.Whole.Dec26.ScratchAlpha.Heat
 import Vendor.Whole.Dec26.RunningElectron.LightTorus
 
 /-!

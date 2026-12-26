@@ -1,5 +1,4 @@
 import Vendor.Whole.Dec26.JitterbugPhase.LightRung
-import Vendor.Whole.Dec26.RunningElectron.Selects
 
 /-!
 # No averaging: the cell at rest is the corner, and there the three copies count six
@@ -29,6 +28,56 @@ What is not here: `Gr(3, 8)`, with two cells and the creases of the seam; the st
 set_option autoImplicit false
 
 noncomputable section
+
+namespace RH.RunningElectron
+
+open Real Set Filter Topology
+
+/-! ## A fixed total and its coupling -/
+
+/-- The coupling `b` answers to the fixed total `E`: it makes `F(b) − E b` least. -/
+def Answers (F : ℝ → ℝ) (E b : ℝ) : Prop := ∀ c, F b - E * b ≤ F c - E * c
+
+/-- **A meeting of two phases selects**: where two smooth convex laws cross, with the slopes `l < r`, the same coupling answers to every total between `l` and `r`, and no other coupling does. -/
+theorem meeting_selects {F₁ F₂ : ℝ → ℝ} {b l r : ℝ} (c₁ : ConvexOn ℝ univ F₁) (c₂ : ConvexOn ℝ univ F₂) (d₁ : HasDerivAt F₁ l b) (d₂ : HasDerivAt F₂ r b) (hb : F₁ b = F₂ b) {E : ℝ}
+    (h1 : l < E) (h2 : E < r) : Answers (fun c => max (F₁ c) (F₂ c)) E b ∧ ∀ c, Answers (fun c => max (F₁ c) (F₂ c)) E c → c = b := by
+  have t₁ : ∀ c, F₁ b + l * (c - b) ≤ F₁ c := fun c => by
+    rcases lt_trichotomy c b with h | h | h
+    · have := c₁.slope_le_of_hasDerivAt (mem_univ c) (mem_univ b) h d₁
+      rw [slope_def_field, div_le_iff₀ (by linarith)] at this; linarith
+    · rw [h]; linarith
+    · have := c₁.le_slope_of_hasDerivAt (mem_univ b) (mem_univ c) h d₁
+      rw [slope_def_field, le_div_iff₀ (by linarith)] at this; linarith
+  have t₂ : ∀ c, F₂ b + r * (c - b) ≤ F₂ c := fun c => by
+    rcases lt_trichotomy c b with h | h | h
+    · have := c₂.slope_le_of_hasDerivAt (mem_univ c) (mem_univ b) h d₂
+      rw [slope_def_field, div_le_iff₀ (by linarith)] at this; linarith
+    · rw [h]; linarith
+    · have := c₂.le_slope_of_hasDerivAt (mem_univ b) (mem_univ c) h d₂
+      rw [slope_def_field, le_div_iff₀ (by linarith)] at this; linarith
+  have hm : max (F₁ b) (F₂ b) = F₁ b := by rw [← hb, max_self]
+  have strict : ∀ c, c ≠ b → F₁ b - E * b < max (F₁ c) (F₂ c) - E * c := fun c hc => by
+    rcases lt_or_gt_of_ne hc with h | h
+    · have := le_max_left (F₁ c) (F₂ c)
+      have := t₁ c
+      nlinarith
+    · have := le_max_right (F₁ c) (F₂ c)
+      have := t₂ c
+      nlinarith
+  constructor
+  · intro c
+    show max (F₁ b) (F₂ b) - E * b ≤ max (F₁ c) (F₂ c) - E * c
+    rw [hm]
+    rcases eq_or_ne c b with rfl | hc
+    · rw [hm]
+    · exact (strict c hc).le
+  · intro c hc
+    by_contra hne
+    have h3 : max (F₁ c) (F₂ c) - E * c ≤ max (F₁ b) (F₂ b) - E * b := hc b
+    rw [hm] at h3
+    linarith [strict c hne]
+
+end RH.RunningElectron
 
 namespace RH.JitterbugPhase
 

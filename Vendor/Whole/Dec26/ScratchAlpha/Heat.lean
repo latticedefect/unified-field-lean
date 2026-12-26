@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec26.RunningElectron.WilsonZeta
+import Vendor.Whole.Dec26.ScratchAlpha.WilsonZeta
 import Vendor.Whole.Dec24.GravityLaw.Bogoliubov.Rindler
 
 /-!

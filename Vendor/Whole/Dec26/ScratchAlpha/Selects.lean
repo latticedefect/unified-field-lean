@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec26.RunningElectron.LightTorus
+import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
 
 /-!
 # What can select a coupling, and what cannot
@@ -38,9 +38,6 @@ open Real Set Filter Topology RH.YangMillsTheta
 
 /-! ## A fixed total and its coupling -/
 
-/-- The coupling `b` answers to the fixed total `E`: it makes `F(b) − E b` least. -/
-def Answers (F : ℝ → ℝ) (E b : ℝ) : Prop := ∀ c, F b - E * b ≤ F c - E * c
-
 /-- **A smooth law selects nothing**: where the free energy is smooth, a coupling answers to one total only. Another total, another coupling. -/
 theorem smooth_selects_nothing {F : ℝ → ℝ} {b d E E' : ℝ} (hd : HasDerivAt F d b) (h : Answers F E b) (h' : Answers F E' b) : E = E' := by
   have key : ∀ e, Answers F e b → e = d := fun e he => by
@@ -48,45 +45,6 @@ theorem smooth_selects_nothing {F : ℝ → ℝ} {b d E E' : ℝ} (hd : HasDeriv
     have h1 := hm.hasDerivAt_eq_zero (hd.sub ((hasDerivAt_id' b).const_mul e))
     linarith
   rw [key E h, key E' h']
-
-/-- **A meeting of two phases selects**: where two smooth convex laws cross, with the slopes `l < r`, the same coupling answers to every total between `l` and `r`, and no other coupling does. -/
-theorem meeting_selects {F₁ F₂ : ℝ → ℝ} {b l r : ℝ} (c₁ : ConvexOn ℝ univ F₁) (c₂ : ConvexOn ℝ univ F₂) (d₁ : HasDerivAt F₁ l b) (d₂ : HasDerivAt F₂ r b) (hb : F₁ b = F₂ b) {E : ℝ}
-    (h1 : l < E) (h2 : E < r) : Answers (fun c => max (F₁ c) (F₂ c)) E b ∧ ∀ c, Answers (fun c => max (F₁ c) (F₂ c)) E c → c = b := by
-  have t₁ : ∀ c, F₁ b + l * (c - b) ≤ F₁ c := fun c => by
-    rcases lt_trichotomy c b with h | h | h
-    · have := c₁.slope_le_of_hasDerivAt (mem_univ c) (mem_univ b) h d₁
-      rw [slope_def_field, div_le_iff₀ (by linarith)] at this; linarith
-    · rw [h]; linarith
-    · have := c₁.le_slope_of_hasDerivAt (mem_univ b) (mem_univ c) h d₁
-      rw [slope_def_field, le_div_iff₀ (by linarith)] at this; linarith
-  have t₂ : ∀ c, F₂ b + r * (c - b) ≤ F₂ c := fun c => by
-    rcases lt_trichotomy c b with h | h | h
-    · have := c₂.slope_le_of_hasDerivAt (mem_univ c) (mem_univ b) h d₂
-      rw [slope_def_field, div_le_iff₀ (by linarith)] at this; linarith
-    · rw [h]; linarith
-    · have := c₂.le_slope_of_hasDerivAt (mem_univ b) (mem_univ c) h d₂
-      rw [slope_def_field, le_div_iff₀ (by linarith)] at this; linarith
-  have hm : max (F₁ b) (F₂ b) = F₁ b := by rw [← hb, max_self]
-  have strict : ∀ c, c ≠ b → F₁ b - E * b < max (F₁ c) (F₂ c) - E * c := fun c hc => by
-    rcases lt_or_gt_of_ne hc with h | h
-    · have := le_max_left (F₁ c) (F₂ c)
-      have := t₁ c
-      nlinarith
-    · have := le_max_right (F₁ c) (F₂ c)
-      have := t₂ c
-      nlinarith
-  constructor
-  · intro c
-    show max (F₁ b) (F₂ b) - E * b ≤ max (F₁ c) (F₂ c) - E * c
-    rw [hm]
-    rcases eq_or_ne c b with rfl | hc
-    · rw [hm]
-    · exact (strict c hc).le
-  · intro c hc
-    by_contra hne
-    have h3 : max (F₁ c) (F₂ c) - E * c ≤ max (F₁ b) (F₂ b) - E * b := hc b
-    rw [hm] at h3
-    linarith [strict c hne]
 
 /-- Light's torus has no such meeting: it is smooth in the area, so in the coupling. -/
 theorem light_smooth {A : ℝ} (hA : 0 < A) : DifferentiableAt ℝ (light 0) A := by

@@ -1,9 +1,6 @@
 import Vendor.Whole.Dec26.JitterbugPhase.Resonance
-import Vendor.Whole.Dec26.JitterbugPhase.OneCoupling
-import Vendor.Whole.Dec26.JitterbugPhase.SelfAdjust
 import Vendor.Whole.Dec26.JitterbugPhase.LightRung
 import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
-import Vendor.Whole.Dec26.JitterbugPhase.EdgeOfLight
 import Vendor.Whole.Dec26.JitterbugPhase.PrimeSelects
 
 /-! The axioms of `RH.JitterbugPhase`. -/
@@ -27,18 +24,6 @@ import Vendor.Whole.Dec26.JitterbugPhase.PrimeSelects
 #print axioms RH.JitterbugPhase.poles_golden
 #print axioms RH.JitterbugPhase.golden_sizes
 #print axioms RH.JitterbugPhase.never_positive
-#print axioms RH.JitterbugPhase.one_free_number
-#print axioms RH.JitterbugPhase.every_coupling
-#print axioms RH.JitterbugPhase.form_with_coupling
-#print axioms RH.JitterbugPhase.golden_never
-#print axioms RH.JitterbugPhase.swings
-#print axioms RH.JitterbugPhase.shrinks
-#print axioms RH.JitterbugPhase.settles
-#print axioms RH.JitterbugPhase.gives_less
-#print axioms RH.JitterbugPhase.three_is_value
-#print axioms RH.JitterbugPhase.steps_near
-#print axioms RH.JitterbugPhase.holds
-#print axioms RH.JitterbugPhase.breaks
 #print axioms RH.JitterbugPhase.overlap
 #print axioms RH.JitterbugPhase.glue_is_wilson
 #print axioms RH.JitterbugPhase.passes_on
@@ -58,13 +43,6 @@ import Vendor.Whole.Dec26.JitterbugPhase.PrimeSelects
 #print axioms RH.JitterbugPhase.centre_creased
 #print axioms RH.JitterbugPhase.rest_selected
 #print axioms RH.JitterbugPhase.hard_six
-#print axioms RH.JitterbugPhase.edge_rule
-#print axioms RH.JitterbugPhase.breaks_is_edge
-#print axioms RH.JitterbugPhase.corners_count
-#print axioms RH.JitterbugPhase.corners_even
-#print axioms RH.JitterbugPhase.triangles_even
-#print axioms RH.JitterbugPhase.oneCopy_eq
-#print axioms RH.JitterbugPhase.glued_split
 #print axioms RH.JitterbugPhase.spread_pos
 #print axioms RH.JitterbugPhase.plaquette_strictMono
 #print axioms RH.JitterbugPhase.one_strength
@@ -72,3 +50,4 @@ import Vendor.Whole.Dec26.JitterbugPhase.PrimeSelects
 #print axioms RH.JitterbugPhase.band_iff_glue
 #print axioms RH.JitterbugPhase.glue_is_spin
 #print axioms RH.JitterbugPhase.prime_fixes_alpha
+#print axioms RH.RunningElectron.meeting_selects

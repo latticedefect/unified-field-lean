@@ -1,9 +1,10 @@
-import Vendor.Whole.Dec26.RunningElectron.WilsonZeta
+import Mathlib
+import Vendor.Whole.Dec22.YangMillsTheta.AreaTransform
 
 /-!
 # The electron is light's own torus: one level for each unit of flux
 
-Tom, 2026-12-26: "Push and chase U(1)": redo the match of `WilsonZeta.lean`, which was with the SU(2) torus, with light's own group.
+Tom, 2026-12-26: "Push and chase U(1)": redo the match of `Dec26/ScratchAlpha/WilsonZeta.lean`, which was with the SU(2) torus, with light's own group.
 
 Light's torus of area `A` with the angle `θ` is `light θ A = Σ_{n ∈ ℤ} cos(nθ) e^{−n²A}`: the two-dimensional U(1) gauge theory, `n` the charge that goes round.
 
@@ -33,6 +34,32 @@ noncomputable section
 namespace RH.RunningElectron
 
 open Real Set Filter Topology MeasureTheory RH.YangMillsTheta RH.WilsonBessel
+
+/-- `coth φ`. -/
+def coth (φ : ℝ) : ℝ := cosh φ / sinh φ
+
+/-! ## The partition function -/
+
+/-- **The electron's partition function in a magnetic field**: the sum over its levels `2n + 1 ∓ g/2`, orbit and spin, is `cosh(g x/2)/sinh x`. -/
+theorem partition (g : ℝ) {x : ℝ} (hx : 0 < x) :
+    HasSum (fun n : ℕ => exp (-x * (2 * n + 1 - g / 2)) + exp (-x * (2 * n + 1 + g / 2))) (cosh (g * x / 2) / sinh x) := by
+  have hq : exp (-(2 * x)) < 1 := by have := exp_lt_exp.2 (show -(2 * x) < 0 by linarith); rwa [exp_zero] at this
+  have h := (hasSum_geometric_of_lt_one (exp_pos _).le hq).mul_left (2 * cosh (g * x / 2) * exp (-x))
+  have hs : sinh x ≠ 0 := (sinh_pos_iff.2 hx).ne'
+  have hf : (fun n : ℕ => exp (-x * (2 * n + 1 - g / 2)) + exp (-x * (2 * n + 1 + g / 2))) = fun n : ℕ => 2 * cosh (g * x / 2) * exp (-x) * exp (-(2 * x)) ^ n := by
+    funext n
+    rw [← exp_nat_mul, cosh_eq, show ((n : ℝ) * -(2 * x)) = -x * (2 * n) by ring]
+    have e1 : exp (-x * (2 * n + 1 - g / 2)) = exp (g * x / 2) * exp (-x) * exp (-x * (2 * n)) := by rw [← exp_add, ← exp_add]; congr 1; ring
+    have e2 : exp (-x * (2 * n + 1 + g / 2)) = exp (-(g * x / 2)) * exp (-x) * exp (-x * (2 * n)) := by rw [← exp_add, ← exp_add]; congr 1; ring
+    rw [e1, e2]; ring
+  have hv : cosh (g * x / 2) / sinh x = 2 * cosh (g * x / 2) * exp (-x) * (1 - exp (-(2 * x)))⁻¹ := by
+    have e3 : exp (-(2 * x)) = exp (-x) * exp (-x) := by rw [← exp_add]; congr 1; ring
+    have e4 : exp x * exp (-x) = 1 := by rw [← exp_add, add_neg_cancel, exp_zero]
+    have h1 : 1 - exp (-(2 * x)) ≠ 0 := by linarith
+    have e5 : 1 - exp (-(2 * x)) = 2 * exp (-x) * sinh x := by rw [e3, sinh_eq]; linear_combination -e4
+    have e6 := (exp_pos (-x)).ne'
+    rw [e5]; field_simp
+  rw [hf, hv]; exact h
 
 /-! ## One integral -/
 

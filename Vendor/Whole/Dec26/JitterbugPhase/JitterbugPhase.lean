@@ -20,7 +20,7 @@ that the crystal and its Galois mirror use, the space we see and the space acros
 **Triviality check.** `P(t)` is the tree's jitterbug, not a new one, and `J` is made from its two ends (`J`, from `A` and `B`). The turn of six dimensions that joins an octahedron's symmetry to an icosahedron's through the tetrahedron's is known as
 the Schur rotation (Kramer; Zappa, Dykeman, Geraets and Twarock, arXiv:1512.02101, where it is shown to be a strain of the lattice); that Fuller's jitterbug is that turn was not found written down.
 
-What is not here: that this phase is the phase of light; and `α`. The turn has an angle and a frequency but no strength (`OneCoupling.lean`).
+What is not here: that this phase is the phase of light; and `α`. The turn has an angle and a frequency but no strength (`Dec26/ScratchAlpha/OneCoupling.lean`).
 -/
 
 set_option autoImplicit false

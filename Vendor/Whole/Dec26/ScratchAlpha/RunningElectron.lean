@@ -1,4 +1,4 @@
-import Mathlib
+import Vendor.Whole.Dec26.RunningElectron.LightTorus
 
 /-!
 # Kick the electron and `α` runs
@@ -63,9 +63,6 @@ theorem kick (m a b : ℝ) : (m * sinh b - m * sinh a) ^ 2 - (m * cosh b - m * c
 
 /-- The loop: light turns for a moment into an electron and its opposite, sharing its momentum as `x` and `1 − x`. `φ` is half the change of rapidity. -/
 def loop (φ : ℝ) : ℝ := ∫ x in (0 : ℝ)..1, x * (1 - x) * log (1 + 4 * (x * (1 - x)) * sinh φ ^ 2)
-
-/-- `coth φ`. -/
-def coth (φ : ℝ) : ℝ := cosh φ / sinh φ
 
 theorem inside {φ x : ℝ} : 1 + 4 * (x * (1 - x)) * sinh φ ^ 2 = (cosh φ + (2 * x - 1) * sinh φ) * (cosh φ - (2 * x - 1) * sinh φ) := by
   linear_combination -cosh_sq φ

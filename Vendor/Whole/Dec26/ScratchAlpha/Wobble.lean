@@ -1,4 +1,4 @@
-import Vendor.Whole.Dec26.RunningElectron.RunningElectron
+import Vendor.Whole.Dec26.ScratchAlpha.RunningElectron
 
 /-!
 # The electron's wobble, and the partition function that makes `α` run
@@ -50,27 +50,6 @@ theorem dirac_square {R : Type*} [Ring R] [Algebra ℂ R] (p q : R) :
   simp only [zero_mul, mul_zero, zero_add, add_zero]
 
 /-! ## The partition function -/
-
-/-- **The electron's partition function in a magnetic field**: the sum over its levels `2n + 1 ∓ g/2`, orbit and spin, is `cosh(g x/2)/sinh x`. -/
-theorem partition (g : ℝ) {x : ℝ} (hx : 0 < x) :
-    HasSum (fun n : ℕ => exp (-x * (2 * n + 1 - g / 2)) + exp (-x * (2 * n + 1 + g / 2))) (cosh (g * x / 2) / sinh x) := by
-  have hq : exp (-(2 * x)) < 1 := by have := exp_lt_exp.2 (show -(2 * x) < 0 by linarith); rwa [exp_zero] at this
-  have h := (hasSum_geometric_of_lt_one (exp_pos _).le hq).mul_left (2 * cosh (g * x / 2) * exp (-x))
-  have hs : sinh x ≠ 0 := (sinh_pos_iff.2 hx).ne'
-  have hf : (fun n : ℕ => exp (-x * (2 * n + 1 - g / 2)) + exp (-x * (2 * n + 1 + g / 2))) = fun n : ℕ => 2 * cosh (g * x / 2) * exp (-x) * exp (-(2 * x)) ^ n := by
-    funext n
-    rw [← exp_nat_mul, cosh_eq, show ((n : ℝ) * -(2 * x)) = -x * (2 * n) by ring]
-    have e1 : exp (-x * (2 * n + 1 - g / 2)) = exp (g * x / 2) * exp (-x) * exp (-x * (2 * n)) := by rw [← exp_add, ← exp_add]; congr 1; ring
-    have e2 : exp (-x * (2 * n + 1 + g / 2)) = exp (-(g * x / 2)) * exp (-x) * exp (-x * (2 * n)) := by rw [← exp_add, ← exp_add]; congr 1; ring
-    rw [e1, e2]; ring
-  have hv : cosh (g * x / 2) / sinh x = 2 * cosh (g * x / 2) * exp (-x) * (1 - exp (-(2 * x)))⁻¹ := by
-    have e3 : exp (-(2 * x)) = exp (-x) * exp (-x) := by rw [← exp_add]; congr 1; ring
-    have e4 : exp x * exp (-x) = 1 := by rw [← exp_add, add_neg_cancel, exp_zero]
-    have h1 : 1 - exp (-(2 * x)) ≠ 0 := by linarith
-    have e5 : 1 - exp (-(2 * x)) = 2 * exp (-x) * sinh x := by rw [e3, sinh_eq]; linear_combination -e4
-    have e6 := (exp_pos (-x)).ne'
-    rw [e5]; field_simp
-  rw [hf, hv]; exact h
 
 /-- How much of the partition function answers to the field: the orbit gives `−1/6`, the spin `g²/8`. -/
 def answer (g : ℝ) : ℝ := g ^ 2 / 8 - 1 / 6
