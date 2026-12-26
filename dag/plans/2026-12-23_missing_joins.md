@@ -1762,6 +1762,26 @@ lemma (a prime `≡ 1 mod M^k` with `log p` in a window of width `W`); Mathlib h
 - At `x = (e^u Q (1 + log(Q + 1))⁴)²`: `log x ≤ (2u + 10)(1 + log(Q + 1))` (`log_Y_le`), and `e^u ≥ u³/6` beats
   `(C + 2)(2u + 10)²` for `u = 54(C + 2) + 20` (`exp_beats`, `final_ineq`); `K = e^{2u}`.
 
+**At the classical size** (same day; Tom: "sharpen it to the classical (φ(Q) log Q)² bound"; `LeastPrimeSharp.lean`).
+**`least_prime_AP_sharp`**: one `K` such that every progression `a mod Q`, `a` a unit, holds a prime
+`p ≤ K (φ(Q)(1 + log(Q + 1)))²`. The six logarithms of `least_prime_AP` came from the squeeze: it differences the Riesz
+mean, so each zero is weighted by `1/|ρ|` and the zeros sum to `log² T`. Undifferenced, the weight is `1/(ρ(ρ + 1))`.
+- `fiber_bound_sq_of`, `recip_sq_bound`: the same fibres `⌊|γ|⌋ = n` as `recip_bound_explicit`, weighted `1/n²`, give
+  `Σ_{|γ| ≤ T} 1/|ρ|² ≤ Σ_{|γ| ≤ 1} 1/|ρ|² + 2C′ Σ_n log(n + 5/2)/n²` for every `T`; the series converges
+  (`log(n + 5/2)/n² ≤ 4/n^{3/2}`, Mathlib's `summable_one_div_nat_rpow`), and its value is never needed.
+- `riesz_mean_chi`: `chi_rect` and `DirichletRiesz`'s edges at base point `1`, where `ψ₁(1, χ) = 0`:
+  `|ψ₁(y, χ)| ≤ C ((1 + log(Q + 1)) y^{3/2} + (1 + log(Q + 1))²)`.
+- `rieszW_vonMangoldt_ge`: `RH.NFExplicit.riesz_error` at ℚ from `y/2` to `y`, with `ψ₁(y/2) ≥ 0`:
+  `ψ₁(y) ≥ (3/8) y² − C₀ y^{3/2} log² y`.
+- `trivial_le_AP`: `ψ₁(y, 1) ≤ φ(Q) ψ₁(y; Q, a) + φ(Q) max_{χ ≠ 1} |ψ₁(y, χ)|`; `rieszW_residueClass_le_of_no_prime`: with no
+  prime `p ≤ y` in the class, `ψ₁(y; Q, a) ≤ 2 y^{3/2} log y`.
+- `sharp_contra`: at `y = (k φ(Q)(1 + log(Q + 1)))²`, `k = (1024 C₀)² + 129² + 16 C + 64`, each of the five terms is below
+  `y²/16` against `(3/8) y²`.
+
+What it teaches: the error of the trivial character is not multiplied by `φ(Q)`, so its `log² y` costs nothing; only the
+nontrivial characters must be sharp, and for them the undifferenced Riesz mean is exactly sharp enough. The squeeze, which
+the first route needed to reach `ψ` itself, was what spent the logarithms: the least prime needs only the smoothed count.
+
 What it teaches: the monotone squeeze needs a nonnegative sum, and a single `ψ(x, χ)` is not one. The progression is the
 smallest nonnegative combination of the characters, so the squeeze goes through only after orthogonality. Dedekind zeta
 functions could not reach this: they detect a prime's Frobenius only up to `a ↦ a^k`, so `a mod Q` is isolated only when

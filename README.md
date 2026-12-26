@@ -406,15 +406,18 @@ same object:
   A single `ψ(x, χ)` does not increase, so the squeeze works only on the whole progression. Dedekind zeta functions alone
   could not have done this: they see a prime's Frobenius only up to `a ↦ a^k`, so they isolate `a mod Q` only when
   `a² ≡ 1`.
-- **The least prime in an arithmetic progression, from the tree's GRH.** There is one `K` such that every progression
-  `a mod Q`, `a` a unit, holds a prime `p ≤ K Q² (1 + log(Q + 1))⁸` (`RH.PrimesInAP.least_prime_AP`,
-  `Vendor/Whole/Dec26/PrimesInAP/LeastPrime.lean`). If no prime `p ≤ x` is `≡ a`, the progression's `ψ` sees only the
-  squares, cubes, … of primes, which weigh at most `2 √x log x` (Mathlib's `Chebyshev.psi_sub_theta_le`), while the uniform
-  bound puts it within `C (1 + log(Q + 1))² √x log² x` of `x/φ(Q)`. The two meet only while
-  `√x ≤ (C (1 + log(Q + 1))² + 2) φ(Q) log² x`, so past that threshold a prime is forced (`exists_prime_AP_of_sqrt`), and
-  the threshold is below `K Q² (1 + log(Q + 1))⁸`. Mathlib's Dirichlet theorem gives a prime in each progression with no
-  bound; unconditionally the best known is Linnik's `p ≪ Q⁵`. The classical GRH bound is `(φ(Q) log Q)²`; the six extra
-  logarithms come from the `log² x` of the Riesz route and the `(1 + log(Q + 1))²` of the uniform constant.
+- **The least prime in an arithmetic progression, at the classical GRH size.** There is one `K` such that every
+  progression `a mod Q`, `a` a unit, holds a prime `p ≤ K (φ(Q)(1 + log(Q + 1)))²` (`RH.PrimesInAP.least_prime_AP_sharp`,
+  `Vendor/Whole/Dec26/PrimesInAP/LeastPrimeSharp.lean`): the classical bound `(φ(Q) log Q)²` under GRH. The Riesz mean
+  `ψ₁(y; Q, a) = Σ_{n ≤ y, n ≡ a} Λ(n)(y − n)` is used as it stands. Its zeros carry `1/(ρ(ρ + 1))`, and `Σ 1/|ρ|²`
+  converges, at most `C (1 + log(Q + 1))` at every height (`recip_sq_bound`), so `|ψ₁(y, χ)| ≤ C (1 + log(Q + 1)) y^{3/2}`
+  for `χ ≠ 1` (`riesz_mean_chi`). The trivial character gives `ψ₁(y) ≥ (3/8) y² − C₀ y^{3/2} log² y`, with no `φ(Q)` in
+  front of its error; with no prime `p ≤ y` in the class, the progression's Riesz mean is only its prime squares, cubes,
+  …, at most `2 y^{3/2} log y` (Mathlib's `Chebyshev.psi_sub_theta_le`). Orthogonality sets these against each other, and at
+  `y = (k φ(Q)(1 + log(Q + 1)))²` they cannot all hold. The first version, `least_prime_AP` (`p ≤ K Q² (1 + log(Q + 1))⁸`,
+  `LeastPrime.lean`), went through the squeeze, which differences the Riesz mean and so sums `1/|ρ|`, about `log² T`; that
+  cost six logarithms. Mathlib's Dirichlet theorem gives a prime in each progression with no bound; unconditionally the
+  best known is Linnik's `p ≪ Q⁵`.
 - **The `L`-series of an elliptic curve, from its primes.** Mathlib's `L`-series of an elliptic curve over ℚ is the
   product of its local factors (`hasProd_localFactor_lSeries`); every curve is presented by the densities of its primes
   (`exists_presentation`); and the logarithmic derivative of the Euler product is minus the sum over the primes of
