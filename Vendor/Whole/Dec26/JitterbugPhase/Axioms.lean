@@ -2,6 +2,7 @@ import Vendor.Whole.Dec26.JitterbugPhase.Resonance
 import Vendor.Whole.Dec26.JitterbugPhase.LightRung
 import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
 import Vendor.Whole.Dec26.JitterbugPhase.PrimeSelects
+import Vendor.Whole.Dec26.JitterbugPhase.ExchangeGlue
 
 /-! The axioms of `RH.JitterbugPhase`. -/
 #print axioms RH.JitterbugPhase.mem_P_iff
@@ -51,3 +52,24 @@ import Vendor.Whole.Dec26.JitterbugPhase.PrimeSelects
 #print axioms RH.JitterbugPhase.glue_is_spin
 #print axioms RH.JitterbugPhase.prime_fixes_alpha
 #print axioms RH.RunningElectron.meeting_selects
+#print axioms RH.JitterbugPhase.exch_classes
+#print axioms RH.JitterbugPhase.exch_rank16
+#print axioms RH.JitterbugPhase.phase_step
+#print axioms RH.JitterbugPhase.exch_light
+#print axioms RH.JitterbugPhase.cell_step
+#print axioms RH.JitterbugPhase.exch_is_charge
+#print axioms RH.JitterbugPhase.one_alpha
+#print axioms RH.JitterbugPhase.share_rec
+#print axioms RH.JitterbugPhase.le_share
+#print axioms RH.JitterbugPhase.share_le
+#print axioms RH.JitterbugPhase.share_far
+#print axioms RH.JitterbugPhase.prime_alphas
+#print axioms RH.JitterbugPhase.rank16_alphas
+#print axioms RH.JitterbugPhase.loop_lt_one
+#print axioms RH.JitterbugPhase.loop_far
+#print axioms RH.JitterbugPhase.edge_le
+#print axioms RH.JitterbugPhase.light_is_not_matter
+#print axioms RH.JitterbugPhase.alpha167_is_not_matter
+#print axioms RH.JitterbugPhase.one_place
+#print axioms RH.JitterbugPhase.light_place
+#print axioms RH.JitterbugPhase.light_is_a_hole
