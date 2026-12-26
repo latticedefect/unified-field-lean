@@ -13567,6 +13567,11 @@ import Vendor.Whole.Dec25.HalphenFlow.Graviton
 import Vendor.Whole.Dec25.ColeyProblems.Gravity
 import Vendor.Whole.Dec25.ColeyProblems.YangMills
 import Vendor.Whole.Dec25.ColeyProblems.Statements
+import Vendor.Whole.Dec25.ColeyProblems.Families
+import Vendor.Whole.Dec25.ColeyProblems.Ergodic
+import Vendor.Whole.Dec25.ColeyProblems.HorizonArea
+import Vendor.Whole.Dec25.ColeyProblems.KerrMetric
+import Vendor.Whole.Dec25.ColeyProblems.Joins
 import Vendor.Whole.Dec25.PenroseSky.Sky
 import Vendor.Whole.Dec25.AbcStacking.ColourStack
 import Vendor.Whole.Dec25.AbcStacking.ColourCode
@@ -13881,6 +13886,7 @@ import Vendor.Whole.Dec25.WeakCoupling.FirstOrder
 import Vendor.Whole.Dec25.WeakCoupling.FullLink
 import Vendor.Whole.Dec25.WeakCoupling.GeomMean
 import Vendor.Whole.Dec25.WeakCoupling.GluedHole
+import Vendor.Whole.Dec25.WeakCoupling.LinkAdd
 import Vendor.Whole.Dec25.WeakCoupling.LinkMove
 import Vendor.Whole.Dec25.WeakCoupling.LinkTurn
 import Vendor.Whole.Dec25.WeakCoupling.MeanPlaquette

@@ -177,7 +177,8 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   The drop is at least a square (`WeakCoupling/DropSquare.lean`): for every current `X`, what a step removes is at least `1/6β` times the square of the turned current still seen after it
   (`drop_ge_square`; at a doubling `step_drop_ge_square`), so averaging one link removes at least the fraction `1/(3β + 1)` (`linkDrop_fraction`).
   Many links together (`WeakCoupling/{SharedFrame, SharedColumn}.lean`): the turn of a whole section costs only where neighbouring colour frames disagree (`many_links`, `edgeCost_aligned`). Along
-  a line they agree exactly, so a column of any length has a floor, `m²n²/((4n+2)(2n+1+1/β))` (`columnDrop_ge`). For a cube, computed and not proved, the colour carried plane by plane from a corner
+  a line they agree exactly, so a column of any length has a floor, `m²n²/((4n+2)(2n+1+1/β))` (`columnDrop_ge`). The drops of links that share no
+  plaquette add exactly (`WeakCoupling/LinkAdd.lean`, `drops_add`), so that floor grows with the length: at least `⌈n/2⌉ · m²/(18 + 6/β)` (`columnDrop_grows`). For a cube, computed and not proved, the colour carried plane by plane from a corner
   keeps the mismatch bounded, about `1.6/β`, and one colour pays up to about `5β` links across. The tree's proof for two-dimensional rotors (`RH.RotorGap.smallBox`, every coupling) has one frame at
   every distance. Open: a bound on that mismatch, and the step past `5β`, where the coarse links have to take the place of the fine ones.
   The glued plaquettes are a Myers–Perry hole (`WeakCoupling/GluedHole.lean`): with each plane read as the plaquette `U = (r + ia)/√(r² + a²)`, `κ r + ½ = ∑ (½tr Uᵢ)²`, the area is
