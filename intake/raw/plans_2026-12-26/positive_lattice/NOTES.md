@@ -103,3 +103,16 @@ seam vectors off the new block; the leftover `Bc · penta(12)⁻¹ · Bcᵀ` is 
 `Gr(3, 6χ + 2)` is `E₈ ⊕ (E₈ ⊕ U ⊕ U)^(χ−1) = E₈^χ ⊕ U^(2χ−2)` for every χ, the even unimodular lattice of signature
 `(10χ − 2, 2χ − 2)`, Shioda's frame lattice (up to sign); `frame_chi2`: `Gr(3, 14) ≅ E₈ ⊕ E₈ ⊕ U ⊕ U`. Still not in Lean:
 that this lattice *is* `⟨O, F⟩^⊥` of a surface (that is Shioda's theorem about surfaces; here it is the same lattice).
+
+### The map to the elliptic surface, χ = 1 (Tom: "prove the map to elliptic surfaces too")
+`Vendor/Whole/Dec26/GrassmannCluster/SurfaceMap.lean`, standard axioms. A point of `Gr(3,8)` is eight points of `ℙ²`; the
+cubics through them are a pencil with a ninth base point, and `Bl₉ ℙ²` is the rational elliptic surface. In Lean, on its
+Néron–Severi lattice `I_{1,9}`: `fibre_section` (`F = 3H − ΣEᵢ`, `O = E₉`: `F² = 0`, `O² = −1`, `F·O = 1`), `frame_E8` and
+`ns_basis`, `perp_mem_span` (`⟨O, F⟩^⊥` is exactly the span of `E₁ − E₂, …, E₇ − E₈, H − E₁ − E₂ − E₃`, Gram `−E₈`, and
+`NS = ⟨O, F⟩ ⊕ E₈(−1)`), `gr38_is_frame` (the `Gr(3,8)` cluster lattice is this frame, sign flipped), `frame_roots` (240),
+`plucker_roots` (each Plücker coordinate `Δᵢⱼₖ`, which vanishes when points `i, j, k` are collinear, goes to the line class
+`H − Eᵢ − Eⱼ − Eₖ`: 56 distinct frame roots; when `Δᵢⱼₖ = 0` that root becomes an actual `(−2)`-curve). Not in Lean: the
+surface as a variety; and for χ ≥ 2 there is no plane model, so `frame_step` matches lattices only.
+On Tom's 12: the period is `lcm(3, 4) = 12`, the orders of the two factors of the symbol. The FCC lattice is `A₃`, whose 12
+roots are its kissing number, and `A₃` is the lattice of `Gr(4,6)`, the six-particle amplitudes (12 roots, Sage). `144 = 12²
+= F₁₂`, the only Fibonacci square above 1 (Cohn 1964): not found in these lattices.

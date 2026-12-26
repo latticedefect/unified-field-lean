@@ -1427,8 +1427,21 @@ its completion is not `L²`, his non-normality.
   every `N ≥ 1`, `L(N)` the integral on `Re s = −½`. The Riesz kernel `1/(s(s+1))` needs only `1/ζ = o(T²)` at the
   heights; the good heights give `T^ε`.
 
-**Not written.** Lower bounds and moments of `|ζ′(ρ)|` (Gonek–Hejhal); the sharp-cutoff Perron formula for `M(x)` (the right
-edge of `explicit_formula_of_limits`; its horizontal edges are covered by `inv_zeta_good_heights`); the residue form
+- *Truncated Perron and the sharp cutoff* (`PerronSharp`, 2026-12-26; Tom: "Prove truncated Perron", "Sharp-cutoff Perron
+  so explicit_formula_of_limits gives M(x) at non-integer x"). Searched first: the tree's Perron formulas are smoothed
+  (`SelbergZeros.Perron.kernel` and `RH.PrimeErrors.riesz_perron`, kernel `x^s/(s(s+1))`; PNT+'s `PerronFormula.lean` in
+  `intake/raw/thesis_rh/lean_rh_final/`, `formulaGtOne`, `formulaLtOne`, the same kernel, Lean v4.28). Built:
+  `perron_one_term` (`|(1/2πi) ∫_{b−iT}^{b+iT} y^s/s ds − [y > 1]| ≤ y^b/(πT|log y|)`: `perron_gt_one` on
+  `[−R, b] × [−T, T]` with the residue `1` at `0`, `perron_lt_one` on `[b, R] × [−T, T]` with none, both by
+  `Rectangle.residues`, far edge `≤ T/(πR)`, `R → ∞`); `hasSum_perronInvZeta` (`1/ζ = ∑ μ(n) n^{−s}` under the integral,
+  dominated convergence); **`norm_perronInvZeta_sub_le`** (`≤ K/T` against `M(x)` for non-integer `x > 1`, with
+  `|log(x/n)| ≥ min(log(x/⌊x⌋), log((⌊x⌋+1)/x))`; unconditional), `tendsto_perronInvZeta`;
+  `norm_Gamma_three_halves_mul_cos_ge`, `inv_zeta_left_line_decay` (`|1/ζ(−½ + it)| = O(|t|^{−1/2})`),
+  `integrable_mertensKernel_left`, `tendsto_left_edge_sharp`, `tendsto_horizontal_sharp` (`O(T^{−1/2})`), and
+  **`mertens_explicit_sharp`**: `explicit_formula_of_limits` with its three inputs proved; if every zero is simple,
+  `∑_{|γ| < T_j} x^ρ/(ρ ζ′(ρ)) → M(x) + 2 − L(x)` for every non-integer `x > 1`, `L(x)` the integral on `Re s = −½`.
+
+**Not written.** Lower bounds and moments of `|ζ′(ρ)|` (Gonek–Hejhal); the residue form
 without the hypothesis that the zeros are simple; the left integral `L(N)` as the sum over the trivial zeros;
 the sum over all zeros in `mertens_omega_of_zero` (Ingham's form), and Zeta23's Theorems B and C. The global parity `(−1)^{n+1}` at the
 `n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.
@@ -1537,3 +1550,8 @@ vertices are an orthogonal sum, `penta (N + 12) ≅ penta N ⊕ penta 12` for ev
 so six more particles add `E₈ ⊕ U ⊕ U` (`ladder_step`) and the rungs `Gr(3, 6χ + 2)` are `E₈^χ ⊕ U^(2χ−2)`, the frame
 lattices of signature `(10χ − 2, 2χ − 2)` (`frame_base`, `frame_step`, `frame_chi2`). Not joined: a map from these
 Grassmannians to elliptic surfaces themselves; the match is of lattices.
+
+**And the map to the surface, χ = 1 (Tom: "prove the map to elliptic surfaces too"),** `GrassmannCluster/SurfaceMap.lean`:
+eight points of the plane (a point of `Gr(3,8)`) give `Bl₉ ℙ²`, whose frame `⟨O, F⟩^⊥ = E₈(−1)` is the `Gr(3,8)` cluster
+lattice (`gr38_is_frame`), and each Plücker coordinate goes to the root of the line through its three points
+(`plucker_roots`). Not joined: χ ≥ 2 (no plane model; the rungs match frame lattices, `frame_step`, not surfaces).
