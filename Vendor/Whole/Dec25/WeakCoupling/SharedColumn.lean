@@ -1,7 +1,21 @@
 import Vendor.Whole.Dec25.WeakCoupling.SharedFrame
 
 /-!
-# A column of links in one colour frame
+# A column of links in one colour: the floor of its drop, at every length and every coupling
+
+Tom, 2026-12-25: "every site has own color frame but could compress a section to one color based on the orientation of the time crystal vs. the 111 direction".
+
+Take `n` parallel links one above the other along a direction `τ`, and carry one colour from the first to the others along `τ`. Along one line there is one way to carry it, so the frames
+agree exactly.
+
+* **`col_cost`**: turning the column costs at most `4n + 2` plaquettes, not `6n`: the plaquettes between its links cost nothing.
+* **`column_fraction`**: averaging the column removes at least the fraction `1/((2n+1)β + 1)` of the variance of its current in one colour.
+* `column_sq_ge`: that variance is not small, from turning the column of links behind it.
+* **`columnDrop_ge`**: the drop of a column is at least `m²n²/((4n+2)(2n+1+1/β))`, `m` the mean plaquette, for every length `n < L`, every `β > 0` and every size `L`. It grows with the
+  length, from `m²/(18 + 6/β)` for one link (`DropSquare`) towards `m²/8`. `columnDrop_uniform`: at least `1/73` for `β ≥ 256`.
+
+What is not here: a sheet or a cube of links, where the ways to carry a colour go round loops and the frames disagree by the flux through them (`SharedFrame.edgeCost`); so nothing yet on a
+block with all its sides growing, and no gap follows.
 -/
 
 set_option autoImplicit false
@@ -333,17 +347,18 @@ lemma continuous_colCur' (j : Fin 3) (k : Fin 3) (z : LatticeSite L) (a : Fin 3)
 /-- The current turned about the colour `h`: the column's current in the two other colours. -/
 lemma colCur_turned (hτ : τ ≠ d) (hn : n ≤ L) (k : Fin 3) (g2 g3 : LatticeConfig 2 L → ℝ) (U : LatticeConfig 2 L) :
     ∑ z, ∑ a, colP y τ d n ![fun _ => 0, g3, fun U => -g2 U] z a U * colCur' 0 y τ d k z a U = g3 U * colCur c3 y τ d k n U + g2 U * colCur c2 y τ d k n U := by
-  have e : ∀ z, ∑ a, colP y τ d n ![fun _ => 0, g3, fun U => -g2 U] z a U * colCur' 0 y τ d k z a U =
-      if InCol y τ d n z then (fun t z => g3 U * (c3 (lineHol U τ t y * pf d z k U * (lineHol U τ t y)⁻¹) - c3 (lineHol U τ t y * pb d z k U * (lineHol U τ t y)⁻¹)) +
-        g2 U * (c2 (lineHol U τ t y * pf d z k U * (lineHol U τ t y)⁻¹) - c2 (lineHol U τ t y * pb d z k U * (lineHol U τ t y)⁻¹))) (colT y τ z) z else 0 := fun z => by
+  set F : ℕ → LatticeSite L → ℝ := fun t z =>
+    g3 U * (c3 (lineHol U τ t y * pf d z k U * (lineHol U τ t y)⁻¹) - c3 (lineHol U τ t y * pb d z k U * (lineHol U τ t y)⁻¹)) +
+      g2 U * (c2 (lineHol U τ t y * pf d z k U * (lineHol U τ t y)⁻¹) - c2 (lineHol U τ t y * pb d z k U * (lineHol U τ t y)⁻¹)) with hF
+  have e : ∀ z, ∑ a, colP y τ d n ![fun _ => 0, g3, fun U => -g2 U] z a U * colCur' 0 y τ d k z a U = if InCol y τ d n z then F (colT y τ z) z else 0 := fun z => by
     by_cases hz : InCol y τ d n z
-    · simp only [colP, if_pos hz, colCur', mul_sub, Finset.sum_sub_distrib, frame_right]
+    · simp only [colP, if_pos hz, colCur', mul_sub, Finset.sum_sub_distrib, frame_right, hF]
       generalize lineHol U τ (colT y τ z) y * pf d z k U * (lineHol U τ (colT y τ z) y)⁻¹ = A
       generalize lineHol U τ (colT y τ z) y * pb d z k U * (lineHol U τ (colT y τ z) y)⁻¹ = B
       colours; ring
     · simp only [colP, if_neg hz, zero_mul, Finset.sum_const_zero]
-  simp only [e]
-  rw [sum_col hτ hn, colCur, colCur, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  refine (Finset.sum_congr rfl fun z _ => e z).trans ((sum_col hτ hn F).trans ?_)
+  rw [colCur, colCur, Finset.mul_sum, Finset.mul_sum, ← Finset.sum_add_distrib]
 
 /-- An integral is at most that of a nonnegative integrable bound. -/
 lemma integral_le_bound {f g : LatticeConfig 2 L → ℝ} (hg : Integrable g (wilsonLaw L β)) (hg0 : ∀ U, 0 ≤ g U) (h : ∀ U, f U ≤ g U) :
@@ -352,12 +367,260 @@ lemma integral_le_bound {f g : LatticeConfig 2 L → ℝ} (hg : Integrable g (wi
   · exact integral_mono hf hg h
   · rw [integral_undef hf]; exact integral_nonneg hg0
 
+/-! ### The three colours of the column are alike -/
+
+lemma c0_conj (W Q : SUN 2) : c0 (W * Q * W⁻¹) = c0 Q := by
+  have h := sum_sq W
+  simp only [c0_mul, c1_mul, c2_mul, c3_mul, c0_inv, c1_inv, c2_inv, c3_inv]
+  linear_combination c0 Q * h
+
+lemma colCur_gauge {f f' : SUN 2 → ℝ} (h : ∀ Q, f (turn * Q * turn⁻¹) = f' Q) (k : Fin 3) (U : LatticeConfig 2 L) :
+    colCur f y τ d k n (gaugeTransform (fun _ => turn) U) = colCur f' y τ d k n U := by
+  unfold colCur
+  refine Finset.sum_congr rfl fun t _ => ?_
+  have e1 : lineHol (gaugeTransform (fun _ => turn) U) τ t y = turn * lineHol U τ t y * turn⁻¹ := lineHol_gauge _ U τ t y
+  have e2 : pf d (colSite y τ d t) k (gaugeTransform (fun _ => turn) U) = turn * pf d (colSite y τ d t) k U * turn⁻¹ := by
+    unfold pf forwardStaple gaugeTransform; group
+  have e3 : pb d (colSite y τ d t) k (gaugeTransform (fun _ => turn) U) = turn * pb d (colSite y τ d t) k U * turn⁻¹ := by
+    unfold pb backwardStaple gaugeTransform; group
+  have g : ∀ W Q : SUN 2, turn * W * turn⁻¹ * (turn * Q * turn⁻¹) * (turn * W * turn⁻¹)⁻¹ = turn * (W * Q * W⁻¹) * turn⁻¹ := fun W Q => by group
+  rw [e1, e2, e3, g, g, h, h]
+
+lemma col_sq_turn {f f' : SUN 2 → ℝ} (h : ∀ Q, f (turn * Q * turn⁻¹) = f' Q) (k : Fin 3) :
+    ∫ U, colCur f' y τ d k n U ^ 2 ∂(wilsonLaw L β) = ∫ U, colCur f y τ d k n U ^ 2 ∂(wilsonLaw L β) := by
+  rw [wilsonLaw_mean, wilsonLaw_mean, ← wilsonExpectation_gaugeTransform 2 L β (fun _ => turn) (fun U => colCur f y τ d k n U ^ 2)]
+  simp only [colCur_gauge h]
+
+lemma col_var_turn (S : Set (Link L)) {f f' : SUN 2 → ℝ} (hf : Continuous f) (hf' : Continuous f') (h : ∀ Q, f (turn * Q * turn⁻¹) = f' Q) (k : Fin 3) :
+    ∫ U, (Var[colCur f' y τ d k n; wilsonLaw L β | off S]) U ∂(wilsonLaw L β) ≤ ∫ U, (Var[colCur f y τ d k n; wilsonLaw L β | off S]) U ∂(wilsonLaw L β) := by
+  have := wilsonLaw_prob (L := L) β
+  set T : LatticeConfig 2 L → LatticeConfig 2 L := gaugeTransform fun _ => turn with hT
+  have hTp : MeasurePreserving T (wilsonLaw L β) (wilsonLaw L β) :=
+    tilted_preserving (measurePreserving_gaugeTransform 2 L _) (wilsonAction_continuous 2 L β).neg.measurable fun U => by simp only [wilsonAction_gaugeTransform]
+  have cf : Continuous (colCur (L := L) f y τ d k n) := continuous_colCur hf k
+  have cf' : Continuous (colCur (L := L) f' y τ d k n) := continuous_colCur hf' k
+  have e : ∀ U, colCur f' y τ d k n U = colCur f y τ d k n (T U) := fun U => (colCur_gauge h k U).symm
+  set g := (wilsonLaw L β)[colCur f y τ d k n | off S] with hg
+  have mg : MemLp g 2 (wilsonLaw L β) := (memLp_cfg cf).condExp one_le_two
+  have sg : StronglyMeasurable[off S] (g ∘ T) := stronglyMeasurable_condExp.comp_measurable (off_turn S)
+  refine (condVar_le_of_fit (off_le S) (memLp_cfg cf') (mg.comp_measurePreserving hTp) sg).trans ?_
+  rw [integral_condVar_eq (off_le S)]
+  have h1 : ∫ U, (colCur f' y τ d k n U - (g ∘ T) U) ^ 2 ∂(wilsonLaw L β) = ∫ U, (fun V => (colCur f y τ d k n V - g V) ^ 2) (T U) ∂(wilsonLaw L β) := by
+    congr 1; ext U; simp only [Function.comp, e]
+  rw [h1, wilsonLaw_mean, wilsonExpectation_gaugeTransform 2 L β (fun _ => turn) (fun V => (colCur f y τ d k n V - g V) ^ 2), ← wilsonLaw_mean]
+
 /-- **Averaging a column of `n` links removes at least the fraction `1/((2n+1)β + 1)`** of the variance of its current in one colour: half of the `4n + 2` plaquettes that the common turn
 costs. -/
 theorem column_fraction (hL : 2 ≤ L) (hτ : τ ≠ d) (hn0 : 1 ≤ n) (hn : n < L) (hβ : 0 < β) {k : Fin 3} (hk : otherDir d k ≠ τ) :
     ∫ U, colCur c1 y τ d k n U ^ 2 ∂(wilsonLaw L β) ≤
       ((2 * n + 1) * β + 1) * ∫ U, (Var[colCur c1 y τ d k n; wilsonLaw L β | off (colLinks y τ d n)]) U ∂(wilsonLaw L β) := by
-  sorry
+  have := wilsonLaw_prob (L := L) β
+  set μ := wilsonLaw L β with hμ
+  set m := off (colLinks y τ d n) with hm
+  have hmle : m ≤ MeasurableSpace.pi := off_le _
+  have x1 : Continuous (colCur (L := L) c1 y τ d k n) := continuous_colCur continuous_c1 k
+  have x2 : Continuous (colCur (L := L) c2 y τ d k n) := continuous_colCur continuous_c2 k
+  have x3 : Continuous (colCur (L := L) c3 y τ d k n) := continuous_colCur continuous_c3 k
+  set g2 := μ[colCur c2 y τ d k n | m] with hg2
+  set g3 := μ[colCur c3 y τ d k n | m] with hg3
+  have s2 : StronglyMeasurable[m] g2 := stronglyMeasurable_condExp
+  have s3 : StronglyMeasurable[m] g3 := stronglyMeasurable_condExp
+  obtain ⟨C2, p2, b2⟩ := cond_bdd (β := β) (m := m) x2
+  obtain ⟨C3, p3, b3⟩ := cond_bdd (β := β) (m := m) x3
+  set h : Fin 3 → LatticeConfig 2 L → ℝ := ![fun _ => 0, g3, fun U => -g2 U] with hh
+  have sh : ∀ j, StronglyMeasurable[m] (h j) := fun j => by fin_cases j; exacts [stronglyMeasurable_const, s3, s2.neg]
+  have bh : ∀ᵐ U ∂μ, ∀ j, |h j U| ≤ C2 + C3 := by
+    filter_upwards [b2, b3] with U u2 u3 j
+    fin_cases j
+    · simpa [hh] using add_nonneg p2 p3
+    · show |g3 U| ≤ C2 + C3; linarith
+    · show |-g2 U| ≤ C2 + C3; rw [abs_neg]; linarith
+  have key := many_links (β := β) (d := d) (m := m) hL hβ hmle (p := colP y τ d n h) (C := 2 * (C2 + C3)) (fun z i => colP_seen hτ sh z i)
+    (fun z i => by filter_upwards [bh] with U hU; exact colP_bdd (add_nonneg p2 p3) hU z i) (A := InCol y τ d n) (fun z hz => off_blind ⟨rfl, hz⟩)
+    (fun z hz i U => by simp only [colP, if_neg hz]) (X := colCur (cv 0) y τ d k n) (X' := colCur' 0 y τ d k) x1 (fun z a => continuous_colCur' 0 k z a)
+    (fun z hz a U => colCur_turn hL hτ hn hk 0 hz a U)
+  have i2 : Integrable (fun U => g2 U ^ 2) μ := ((memLp_cfg x2).condExp one_le_two).integrable_sq
+  have i3 : Integrable (fun U => g3 U ^ 2) μ := ((memLp_cfg x3).condExp one_le_two).integrable_sq
+  set q := ∫ U, g3 U ^ 2 ∂μ + ∫ U, g2 U ^ 2 ∂μ with hq
+  have q0 : 0 ≤ q := add_nonneg (integral_nonneg fun _ => sq_nonneg _) (integral_nonneg fun _ => sq_nonneg _)
+  have l1 : ∫ U, ∑ z, ∑ a, colP y τ d n h z a U * colCur' 0 y τ d k z a U ∂μ = q := by
+    simp only [hh, colCur_turned hτ hn.le]
+    have j3 : Integrable (fun U => g3 U * colCur c3 y τ d k n U) μ := (ic x3).bdd_mul (s3.mono hmle).aestronglyMeasurable b3
+    have j2 : Integrable (fun U => g2 U * colCur c2 y τ d k n U) μ := (ic x2).bdd_mul (s2.mono hmle).aestronglyMeasurable b2
+    rw [integral_add j3 j2, pull hmle s3 b3 x3, pull hmle s2 b2 x2, hq]
+    congr 1 <;> (congr 1; ext U; rw [sq])
+  have l2 : ∫ U, ∑ z, ∑ k, edgeCost (pf d z k U) (join d z k U) (fun i => colP y τ d n h z i U) (fun i => colP y τ d n h (latticeShift z (otherDir d k)) i U) ∂μ ≤
+      (4 * n + 2) * q := by
+    have e : ∀ U, ∑ j, h j U ^ 2 = g3 U ^ 2 + g2 U ^ 2 := fun U => by simp [hh, Fin.sum_univ_three]
+    have ib : Integrable (fun U => (4 * (n : ℝ) + 2) * (g3 U ^ 2 + g2 U ^ 2)) μ := (i3.add i2).const_mul _
+    refine (integral_le_bound ib (fun U => by positivity) fun U => ?_).trans (le_of_eq ?_)
+    · rw [← e]; exact col_cost hL hτ hn0 hn h U
+    · rw [integral_const_mul, integral_add i3 i2]
+  set V := ∫ U, (Var[colCur c1 y τ d k n; μ | m]) U ∂μ with hV
+  have V0 : 0 ≤ V := condVar_integral_nonneg _
+  have k1 : q ^ 2 ≤ β * ((4 * n + 2) * q) * V := by
+    rw [l1] at key
+    exact key.trans (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left l2 hβ.le) V0)
+  have k2 : q ≤ β * (4 * n + 2) * V := by
+    rcases q0.eq_or_lt with h0 | h0
+    · rw [← h0]; positivity
+    · exact le_of_mul_le_mul_right (by linarith : q * q ≤ β * (4 * n + 2) * V * q) h0
+  have r2 := seen_sq (β := β) (m := m) hmle x2
+  have r3 := seen_sq (β := β) (m := m) hmle x3
+  have b12 : ∫ U, colCur c2 y τ d k n U ^ 2 ∂μ = ∫ U, colCur c1 y τ d k n U ^ 2 ∂μ := col_sq_turn turn_c1 k
+  have b23 : ∫ U, colCur c3 y τ d k n U ^ 2 ∂μ = ∫ U, colCur c2 y τ d k n U ^ 2 ∂μ := col_sq_turn turn_c2 k
+  have v12 : ∫ U, (Var[colCur c2 y τ d k n; μ | m]) U ∂μ ≤ V := col_var_turn _ continuous_c1 continuous_c2 turn_c1 k
+  have v23 : ∫ U, (Var[colCur c3 y τ d k n; μ | m]) U ∂μ ≤ ∫ U, (Var[colCur c2 y τ d k n; μ | m]) U ∂μ := col_var_turn _ continuous_c2 continuous_c3 turn_c2 k
+  have hq' : q = ∫ U, colCur c3 y τ d k n U ^ 2 ∂μ - ∫ U, (Var[colCur c3 y τ d k n; μ | m]) U ∂μ +
+      (∫ U, colCur c2 y τ d k n U ^ 2 ∂μ - ∫ U, (Var[colCur c2 y τ d k n; μ | m]) U ∂μ) := by rw [hq, r3, r2]
+  linarith
+
+/-! ### The current of the column is not small -/
+
+/-- Turning the links behind the column, which end where its links end, changes only the plaquettes behind it. -/
+lemma colCur_turn_behind (hL : 2 ≤ L) (hτ : τ ≠ d) (hn : n < L) {k : Fin 3} (hk : otherDir d k ≠ τ) {z : LatticeSite L} (hz : InCol y τ (otherDir d k) n z) (a : Fin 3)
+    (U : LatticeConfig 2 L) : HasDerivAt (fun s => colCur c1 y τ d k n (turnR z (otherDir d k) (axis a) s U))
+      (cv 0 (lineHol U τ (colT y τ z) y * (unit a * pb d (colSite y τ d (colT y τ z)) k U) * (lineHol U τ (colT y τ z) y)⁻¹)) 0 := by
+  have hkd := otherDir_ne d k
+  set σ := otherDir d k with hσ
+  set T := colT y τ z with hT
+  have hTn : T ∈ range n := mem_range.mpr hz.1
+  have one0 := one_ne_zero_zmod hL
+  have zσ : z σ = y σ - 1 := by have := congrFun hz.2 σ; simpa [colSite, shiftBack, along, Function.update_apply, hk] using this
+  have zd : z d = y d := by have := congrFun hz.2 d; simpa [colSite, shiftBack, along, Function.update_apply, hτ.symm, Pi.single_eq_of_ne hkd.symm] using this
+  have h : ∀ t ∈ range n, HasDerivAt (fun s => c1 (lineHol (turnR z σ (axis a) s U) τ t y * pf d (colSite y τ d t) k (turnR z σ (axis a) s U) * (lineHol (turnR z σ (axis a) s U) τ t y)⁻¹) -
+      c1 (lineHol (turnR z σ (axis a) s U) τ t y * pb d (colSite y τ d t) k (turnR z σ (axis a) s U) * (lineHol (turnR z σ (axis a) s U) τ t y)⁻¹))
+      (if t = T then cv 0 (lineHol U τ T y * (unit a * pb d (colSite y τ d T) k U) * (lineHol U τ T y)⁻¹) else 0) 0 := fun t ht => by
+    have ht' := mem_range.mp ht
+    simp only [line_turn hk.symm]
+    have sσ : colSite y τ d t σ = y σ := by simp [colSite, shiftBack, along, hk, Pi.single_eq_of_ne hkd]
+    have sd : colSite y τ d t d = y d - 1 := by simp [colSite, shiftBack, along, hτ.symm]
+    have f1 : latticeShift (colSite y τ d t) d ≠ z := fun hc => by
+      have h1 := congrFun hc σ
+      rw [latticeShift, Pi.add_apply, Pi.single_eq_of_ne hkd, add_zero, sσ, zσ] at h1
+      exact one0 (by linear_combination h1)
+    have f2 : colSite y τ d t ≠ z := fun hc => by
+      have h1 := congrFun hc σ; rw [sσ, zσ] at h1; exact one0 (by linear_combination h1)
+    have f3 : shiftBack (colSite y τ d t) σ ≠ z := fun hc => by
+      have h1 := congrFun hc d
+      rw [shiftBack, Pi.sub_apply, Pi.single_eq_of_ne hkd.symm, sub_zero, sd, zd] at h1
+      exact one0 (by linear_combination -h1)
+    have f4 : latticeShift (shiftBack (colSite y τ d t) σ) d = colSite y τ σ t := by
+      unfold colSite latticeShift shiftBack; abel
+    have hf : ∀ s, pf d (colSite y τ d t) k (turnR z σ (axis a) s U) = pf d (colSite y τ d t) k U := fun s => by
+      simp only [pf, turnR, forwardStaple, ← hσ]
+      rw [updateLink_of_ne U _ (fun hc => f1 hc.1), updateLink_of_ne U _ (fun hc => hkd hc.2.symm), updateLink_of_ne U _ (fun hc => f2 hc.1),
+        updateLink_of_ne U _ (fun hc => hkd hc.2.symm)]
+    simp only [hf]
+    by_cases e : t = T
+    · rw [if_pos e]
+      have e1 : colSite y τ σ t = z := by rw [e]; exact hz.2.symm
+      have hb : ∀ s, pb d (colSite y τ d t) k (turnR z σ (axis a) s U) = (rot (axis a) s)⁻¹ * pb d (colSite y τ d t) k U := fun s => by
+        simp only [pb, turnR, backwardStaple, ← hσ]
+        rw [f4, e1, updateLink_same, updateLink_of_ne U _ (fun hc => hkd hc.2.symm), updateLink_of_ne U _ (fun hc => f3 hc.1), updateLink_of_ne U _ (fun hc => hkd hc.2.symm)]
+        group
+      simp only [hb]
+      have d1 := (deriv_mid_inv 0 a (lineHol U τ t y) (pb d (colSite y τ d t) k U * (lineHol U τ t y)⁻¹)).const_sub (c1 (lineHol U τ t y * pf d (colSite y τ d t) k U * (lineHol U τ t y)⁻¹))
+      refine (d1.congr_of_eventuallyEq (Eventually.of_forall fun s => ?_)).congr_deriv ?_
+      · show _ - c1 _ = _ - c1 _
+        simp only [mul_assoc]
+      · rw [neg_neg, ← e]; simp only [mul_assoc]
+    · rw [if_neg e]
+      have f5 : colSite y τ σ t ≠ z := fun hc => e (by rw [hT, ← hc, colT_site hk.symm (lt_trans ht' hn)])
+      have hb : ∀ s, pb d (colSite y τ d t) k (turnR z σ (axis a) s U) = pb d (colSite y τ d t) k U := fun s => by
+        simp only [pb, turnR, backwardStaple, ← hσ]
+        rw [f4, updateLink_of_ne U _ (fun hc => f5 hc.1), updateLink_of_ne U _ (fun hc => hkd hc.2.symm), updateLink_of_ne U _ (fun hc => f3 hc.1),
+          updateLink_of_ne U _ (fun hc => hkd hc.2.symm)]
+      simp only [hb]
+      exact hasDerivAt_const _ _
+  have hs := HasDerivAt.fun_sum h
+  rw [Finset.sum_ite_eq' (range n) T, if_pos hTn] at hs
+  exact hs
+
+lemma mean_pb (z : LatticeSite L) (k : Fin 3) : ∫ U, c0 (pb d z k U) ∂(wilsonLaw L β) = meanFull L β 0 0 1 := by
+  rw [← meanFull_eq β (shiftBack z (otherDir d k)) (otherDir_ne d k).symm, meanFull]
+  congr 1; ext U
+  have e : pb d z k U = (join d (shiftBack z (otherDir d k)) k U)⁻¹ * (pf d (shiftBack z (otherDir d k)) k U)⁻¹ * (join d (shiftBack z (otherDir d k)) k U)⁻¹⁻¹ := by
+    conv_lhs => rw [← latticeShift_shiftBack z (otherDir d k)]
+    rw [pb_shift, inv_inv]
+  rw [e, c0_conj, c0_inv, pf, half_comm]
+  congr 1
+  unfold plaquetteHolonomy forwardStaple; group
+
+/-- `(n m)² ≤ β (4n + 2) E[X²]`: turning the links behind the column moves its current by the mean plaquette at every one of its `n` links together. -/
+theorem column_sq_ge (hL : 2 ≤ L) (hτ : τ ≠ d) (hn0 : 1 ≤ n) (hn : n < L) (hβ : 0 < β) {k : Fin 3} (hk : otherDir d k ≠ τ) :
+    (n * meanFull L β 0 0 1) ^ 2 ≤ β * (4 * n + 2) * ∫ U, colCur c1 y τ d k n U ^ 2 ∂(wilsonLaw L β) := by
+  have := wilsonLaw_prob (L := L) β
+  set σ := otherDir d k with hσ
+  set m := off (colLinks y τ σ n) with hm
+  have hmle : m ≤ MeasurableSpace.pi := off_le _
+  have x1 : Continuous (colCur (L := L) c1 y τ d k n) := continuous_colCur continuous_c1 k
+  set h : Fin 3 → LatticeConfig 2 L → ℝ := ![fun _ => 1, fun _ => 0, fun _ => 0] with hh
+  have sh : ∀ j, StronglyMeasurable[m] (h j) := fun j => by fin_cases j <;> exact stronglyMeasurable_const
+  have bh : ∀ U, ∀ j, |h j U| ≤ 1 := fun U j => by fin_cases j <;> simp [hh]
+  set X' : LatticeSite L → Fin 3 → LatticeConfig 2 L → ℝ := fun z a U =>
+    cv 0 (lineHol U τ (colT y τ z) y * (unit a * pb d (colSite y τ d (colT y τ z)) k U) * (lineHol U τ (colT y τ z) y)⁻¹) with hX'
+  have key := many_links (β := β) (d := σ) (m := m) hL hβ hmle (p := colP y τ σ n h) (C := 2 * 1) (fun z i => colP_seen hk.symm sh z i)
+    (fun z i => Eventually.of_forall fun U => colP_bdd zero_le_one (bh U) z i) (A := InCol y τ σ n) (fun z hz => off_blind ⟨rfl, hz⟩)
+    (fun z hz i U => by simp only [colP, if_neg hz]) (X := colCur c1 y τ d k n) (X' := X') x1
+    (fun z a => (continuous_cv 0).comp (((continuous_lineHol τ _ y).mul (continuous_const.mul (continuous_pb _ k))).mul (continuous_lineHol τ _ y).inv))
+    (fun z hz a U => colCur_turn_behind hL hτ hn hk hz a U)
+  have l1 : ∫ U, ∑ z, ∑ a, colP y τ σ n h z a U * X' z a U ∂(wilsonLaw L β) = n * meanFull L β 0 0 1 := by
+    have e : ∀ U, ∑ z, ∑ a, colP y τ σ n h z a U * X' z a U = ∑ t ∈ range n, c0 (pb d (colSite y τ d t) k U) := fun U => by
+      have e1 : ∀ z, ∑ a, colP y τ σ n h z a U * X' z a U = if InCol y τ σ n z then (fun t (_ : LatticeSite L) => c0 (pb d (colSite y τ d t) k U)) (colT y τ z) z else 0 := fun z => by
+        by_cases hz : InCol y τ σ n z
+        · simp only [colP, if_pos hz, hX', frame_left]
+          rw [← c0_conj (lineHol U τ (colT y τ z) y) (pb d (colSite y τ d (colT y τ z)) k U)]
+          generalize lineHol U τ (colT y τ z) y * pb d (colSite y τ d (colT y τ z)) k U * (lineHol U τ (colT y τ z) y)⁻¹ = A
+          simp only [hh]; colours; ring
+        · simp only [colP, if_neg hz, zero_mul, Finset.sum_const_zero]
+      exact (Finset.sum_congr rfl fun z _ => e1 z).trans (sum_col hk.symm hn.le fun t _ => c0 (pb d (colSite y τ d t) k U))
+    simp only [e]
+    have ip : ∀ t ∈ range n, Integrable (fun U => c0 (pb d (colSite y τ d t) k U)) (wilsonLaw L β) := fun t _ => ic (continuous_c0.comp (continuous_pb _ k))
+    rw [integral_finsetSum _ ip]
+    simp only [mean_pb, sum_const, card_range, nsmul_eq_mul]
+  have l2 : ∫ U, ∑ z, ∑ k', edgeCost (pf σ z k' U) (join σ z k' U) (fun i => colP y τ σ n h z i U) (fun i => colP y τ σ n h (latticeShift z (otherDir σ k')) i U) ∂(wilsonLaw L β) ≤
+      4 * n + 2 := by
+    refine (integral_le_bound (integrable_const (4 * (n : ℝ) + 2)) (fun _ => by positivity) fun U => ?_).trans (le_of_eq (by simp))
+    refine (col_cost hL hk.symm hn0 hn h U).trans (le_of_eq ?_)
+    simp [hh, Fin.sum_univ_three]
+  have l3 : ∫ U, (Var[colCur c1 y τ d k n; wilsonLaw L β | m]) U ∂(wilsonLaw L β) ≤ ∫ U, colCur c1 y τ d k n U ^ 2 ∂(wilsonLaw L β) := by
+    refine (condVar_le_of_fit hmle (memLp_cfg x1) (g := fun _ => 0) (memLp_const 0) stronglyMeasurable_const).trans (le_of_eq ?_)
+    simp
+  rw [l1] at key
+  have V0 : 0 ≤ ∫ U, (Var[colCur c1 y τ d k n; wilsonLaw L β | m]) U ∂(wilsonLaw L β) := condVar_integral_nonneg _
+  calc _ ≤ _ := key
+    _ ≤ β * (4 * n + 2) * ∫ U, (Var[colCur c1 y τ d k n; wilsonLaw L β | m]) U ∂(wilsonLaw L β) :=
+        mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left l2 hβ.le) V0
+    _ ≤ _ := mul_le_mul_of_nonneg_left l3 (by positivity)
+
+/-- **The drop of a column**: the part of the variance of `β` times its current that averaging its `n` links removes. -/
+def columnDrop (β : ℝ) (y : LatticeSite L) (τ d : Fin 4) (k : Fin 3) (n : ℕ) : ℝ :=
+  β ^ 2 * ∫ U, (Var[colCur c1 y τ d k n; wilsonLaw L β | off (colLinks y τ d n)]) U ∂(wilsonLaw L β)
+
+/-- **The floor for a column of any length, at every coupling and size**: `m² n² / ((4n + 2)(2n + 1 + 1/β))`, `m` the mean plaquette. It grows with the length, from `m²/(18 + 6/β)` for one
+link towards `m²/8`. -/
+theorem columnDrop_ge (hL : 2 ≤ L) (hτ : τ ≠ d) (hn0 : 1 ≤ n) (hn : n < L) (hβ : 0 < β) {k : Fin 3} (hk : otherDir d k ≠ τ) :
+    (n * meanFull L β 0 0 1) ^ 2 / ((4 * n + 2) * (2 * n + 1 + 1 / β)) ≤ columnDrop β y τ d k n := by
+  have h1 := column_sq_ge (y := y) hL hτ hn0 hn hβ hk
+  have h2 := column_fraction (y := y) hL hτ hn0 hn hβ hk
+  rw [div_le_iff₀ (by positivity), columnDrop]
+  set V := ∫ U, (Var[colCur c1 y τ d k n; wilsonLaw L β | off (colLinks y τ d n)]) U ∂(wilsonLaw L β)
+  calc _ ≤ _ := h1
+    _ ≤ β * (4 * n + 2) * (((2 * n + 1) * β + 1) * V) := mul_le_mul_of_nonneg_left h2 (by positivity)
+    _ = _ := by field_simp
+
+/-- At `β ≥ 256`, for every length and every size of lattice: at least `1/73`. -/
+theorem columnDrop_uniform (hL : 2 ≤ L) (hτ : τ ≠ d) (hn0 : 1 ≤ n) (hn : n < L) (hβ : 256 ≤ β) {k : Fin 3} (hk : otherDir d k ≠ τ) : 1 / 73 ≤ columnDrop β y τ d k n := by
+  have hβ0 : 0 < β := by linarith
+  refine le_trans ?_ (columnDrop_ge hL hτ hn0 hn hβ0 hk)
+  have hm := half_le_meanPlaquette (L := L) hβ 0 (show (0 : Fin 4) ≠ 1 by decide)
+  have hq : 1 / β ≤ 1 / 256 := one_div_le_one_div_of_le (by norm_num) hβ
+  have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast hn0
+  rw [div_le_div_iff₀ (by norm_num) (by positivity)]
+  have k1 : (n : ℝ) ^ 2 / 4 ≤ (n * meanFull L β 0 0 1) ^ 2 := by rw [mul_pow]; nlinarith [sq_nonneg (n : ℝ), mul_nonneg (sq_nonneg (n : ℝ)) (show (0 : ℝ) ≤ meanFull L β 0 0 1 ^ 2 - 1 / 4 by nlinarith)]
+  have k2 : (4 * (n : ℝ) + 2) * (2 * n + 1 + 1 / β) ≤ (4 * n + 2) * (2 * n + 1 + 1 / 256) := mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+  nlinarith
 
 end Lattice
 

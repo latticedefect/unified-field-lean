@@ -175,9 +175,11 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   so `ShellDropAt` for ym_gap's `unitTwist` is not the statement to prove. The twist has to be put on the walls of the block. Computed there to one loop, not proved: each doubling
   lowers the coupling by the same amount, 0.283, 0.279, 0.270 at `L = 4→8→16→32`, limit `0.2575`. Open: that drop, for the wall twist, at every scale and every coupling.
   The drop is at least a square (`WeakCoupling/DropSquare.lean`): for every current `X`, what a step removes is at least `1/6β` times the square of the turned current still seen after it
-  (`drop_ge_square`; at a doubling `step_drop_ge_square`), so averaging one link removes at least the fraction `1/(3β + 1)` (`linkDrop_fraction`). Open, and now the one missing piece of this
-  line: a floor under that square at the larger spacings, for a move of many links at once. The tree's proof for two-dimensional rotors (`RH.RotorGap.smallBox`, every coupling) has it because
-  all spins share one frame; the links of a gauge field do not.
+  (`drop_ge_square`; at a doubling `step_drop_ge_square`), so averaging one link removes at least the fraction `1/(3β + 1)` (`linkDrop_fraction`).
+  Many links together (`WeakCoupling/{SharedFrame, SharedColumn}.lean`): the turn of a whole section costs only where neighbouring colour frames disagree (`many_links`, `edgeCost_aligned`). Along
+  a line they agree exactly, so a column of any length has a floor, `m²n²/((4n+2)(2n+1+1/β))` (`columnDrop_ge`). For a cube, computed and not proved, the colour carried plane by plane from a corner
+  keeps the mismatch bounded, about `1.6/β`, and one colour pays up to about `5β` links across. The tree's proof for two-dimensional rotors (`RH.RotorGap.smallBox`, every coupling) has one frame at
+  every distance. Open: a bound on that mismatch, and the step past `5β`, where the coarse links have to take the place of the fine ones.
   The glued plaquettes are a Myers–Perry hole (`WeakCoupling/GluedHole.lean`): with each plane read as the plaquette `U = (r + ia)/√(r² + a²)`, `κ r + ½ = ∑ (½tr Uᵢ)²`, the area is
   `∏ (½tr Uᵢ)⁻²`, and one more plaquette is one more plane, two more dimensions (`temperature_is_plaquettes`, `glue_plane`). The hole keeps the traces only (`hole_is_blind`) and stands still
   under the Ricci flow; the drop is made of what it forgets, the plaquettes that do not commute. No step of the proof rests on this.

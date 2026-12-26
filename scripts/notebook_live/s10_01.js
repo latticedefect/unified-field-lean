@@ -48,6 +48,7 @@
     return taus;
   }
   const sigma3 = n => { let s = 0n; for (let d = 1; d <= n; d++) if (n % d === 0) s += BigInt(d) ** 3n; return s; };
+  const bs = x => String(x).replace('-', '−');
   const dfact = k => { let r = 1; for (let j = 2 * k - 1; j > 1; j -= 2) r *= j; return r; };
 
   LIVE.add('10.1', {
@@ -64,7 +65,7 @@
       // the plot: D(m)/m^{11/2} from the shell sums (bars) and −(3/2)τ(m)/m^{11/2} (dots)
       const D = S.map(s => (Number(s.mom[4]) - 32 * Number(s.card) * s.n ** 4) / 256);
       const nz = D.map((d, i) => d / (i + 1) ** 5.5), tz = tau.slice(1).map((t, i) => -1.5 * Number(t) / (i + 1) ** 5.5);
-      const P = plot(0.3, NMAX + 0.7, -6, 6, 'shell m', 'D(m)/m^{11/2}: bars from the shell sums, dots −(3/2)τ(m)/m^{11/2}');
+      const P = plot(0.3, NMAX + 0.7, -2, 2, 'shell m', 'D(m) / m^(11/2): bars from the shell sums, dots −(3/2)τ(m) / m^(11/2)');
       let bars = '';
       nz.forEach((z, i) => {
         const m = i + 1, x0 = P.X(m - 0.32), x1 = P.X(m + 0.32), y0 = P.Y(0), y1 = P.Y(z);
@@ -79,10 +80,10 @@
         let sph = (8 * n) ** k * dfact(k); for (let j = 0; j < k; j++) sph /= (8 + 2 * j);
         rows.push([`degree ${2 * k}: mean y₀^${2 * k} on Sₙ / sphere`, fmt(shellMean, 4) + ' / ' + fmt(sph, 4)]);
       }
-      rows.push(['Σ y₀⁸ on Sₙ', String(sh.mom[4])], ['32|Sₙ|n⁴ − 384τ(n)', String(rhs)], ['τ(n)', String(tau[n])],
-        ['D(n) = Σx₀⁸ − |Sₙ|n⁴/8', fmt(D[n - 1], 1) + ' = −(3/2)·' + String(tau[n])]);
+      rows.push(['Σ y₀⁸ on Sₙ', bs(sh.mom[4])], ['32|Sₙ|n⁴ − 384τ(n)', bs(rhs)], ['τ(n)', bs(tau[n])],
+        ['D(n) = Σx₀⁸ − |Sₙ|n⁴/8', bs(D[n - 1]) + ' = −(3/2)·(' + bs(tau[n]) + ')']);
       return {svg: P.svg('E8 degree-8 defect by shell'), rows,
-        check: [ok1 && ok2, `moment_eq at n = ${n}: the shell sum Σ y₀⁸ = ${sh.mom[4]} counted over the ${sh.card} vectors equals 32|Sₙ|n⁴ − 384τ(n) = ${rhs}, with τ(${n}) = ${tau[n]} from the product; and |Sₙ| = 240σ₃(${n})`]};
+        check: [ok1 && ok2, `moment_eq at n = ${n}: the shell sum Σ y₀⁸ = ${sh.mom[4]} counted over the ${sh.card} vectors equals 32|Sₙ|n⁴ − 384τ(n) = ${bs(rhs)}, with τ(${n}) = ${bs(tau[n])} from the product; and |Sₙ| = 240σ₃(${n})`]};
     },
     note: 'The bars are the degree-8 defect of each E8 shell along the first axis, computed in the browser by counting the shell ' +
       '(coordinate by coordinate, exact integers); the dots are −(3/2)τ(m) from the product q∏(1 − qᵏ)²⁴. Both are divided by m^{11/2}. ' +

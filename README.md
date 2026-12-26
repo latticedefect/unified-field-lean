@@ -668,6 +668,10 @@ same object:
   at most `(βA)²/16ᵏ` for a fixed total twist `A`, on every lattice (`condExp_plaquette_zero`, `flat_drop_unit_flux`):
   for that twist `ShellDropAt` is the wrong question. A coarse plaquette is seen with nothing lost (`carried_seen`), so
   the open input is a drop at every scale for a twist carried to the coarse lattice or put on the walls of the block.
+  For any current and coupling, what one step removes is at least the square of the turned current still seen, over
+  `6β` (`drop_ge_square`, Bogoliubov's inequality conditional on what is seen), and at one link that gives
+  `m²/(18 + 6/β)`, at least `1/73` from `β = 256` (`linkDrop_ge_sq`, `linkDrop_uniform`); at larger spacings a move of
+  many links needs the colour frames of its sites to agree, which in a gauge field they do not.
 - **Both open targets stop at one wall: the coupling has to run with the scale.** For Yang–Mills a box that meets the
   one-box criterion has a side above `(β/(80(2 log β + 58)))^{1/4}` for SU(2), so no fixed box serves weak coupling
   (`side_ge_two`, `fixed_box_fails`). For the quantised metric a limit field forces the gap of the lattice to close
@@ -1035,15 +1039,31 @@ same object:
   and the step repeated takes the mass to the arithmetic–geometric mean, the hole's size (`hole_time`, `doubling`,
   `time_doubles`, `time_flip`, `steps_end`, `gauss_agm`; Jacobi, Landen and Gauss are classical). The faces of a closed
   universe make a hole whose `a/M` rises along the Ricci flow, and for the modular universes its time is the universe's
-  height (`universe_hole_flow`, `universe_hole_time`). Gauss's integral is `π` over the arithmetic–geometric mean
-  (`RH.GaussMean.gauss_mean`, `gauss_circle`), and it is the reason in physics that the complex time lacked: the
-  integral over the latitudes of the ergosurface is `π/agm(√(M² − a²), M)`, the time is a ratio of two such integrals,
-  `y = agm(D, M)/agm(a, M)`, Penrose's process runs it up, and the Weyl curvature over each horizon and the irreducible
-  mass are such means (`ergo_mean`, `time_formula`, `penrose_process_time`, `weyl_mean`, `irreducible_is_mean`). An
-  aeon of conformal cyclic cosmology with curvature `K` lasts the conformal time `π/agm(2, √(2 − K))`, the ergosurface
-  integral of the hole of mass 2 and spin `√(2 + K)`, the flat aeon being the hole at the time 1 (`aeon_life`,
-  `aeon_is_hole`, `flat_aeon`): equal numbers, not a map between the space-times. Halphen's system and its theta
-  solution are in the literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
+  height (`universe_hole_flow`, `universe_hole_time`). The Ricci flow's four-dimensional vacuum is one of Penrose's
+  nonlinear gravitons: one half of its connection is the constant `−1` along the flow, so it has curvature of one hand
+  only, and that curvature vanishes exactly when the universe is round (`RH.HalphenFlow.self_dual`, `flat_iff_round`,
+  `modular_graviton`; known, Atiyah–Hitchin). In a close-packed crystal the layers along `(1, 1, 1)`, taken as time,
+  are the three trialities of SU(3): six of the twelve nearest steps are colourless, three up are one colour triplet,
+  three down the other, three different steps up make a pure step in time, and a fault line costs a bounded amount
+  exactly when its colours add to zero (`RH.ColourStack.colour_eq_height`, `twelve_neighbours`, `baryon_steps`,
+  `confinement`). Gauss's integral is `π` over the arithmetic–geometric mean (`RH.GaussMean.gauss_mean`,
+  `gauss_circle`), and it is the reason in physics that the complex time lacked: the integral over the latitudes of the
+  ergosurface is `π/agm(√(M² − a²), M)`, the time is a ratio of two such integrals, `y = agm(D, M)/agm(a, M)`,
+  Penrose's process runs it up, and the Weyl curvature over each horizon and the irreducible mass are such means
+  (`ergo_mean`, `time_formula`, `penrose_process_time`, `weyl_mean`, `irreducible_is_mean`). An aeon of conformal
+  cyclic cosmology with curvature `K` lasts the conformal time `π/agm(2, √(2 − K))`, the ergosurface integral of the
+  hole of mass 2 and spin `√(2 + K)`, the flat aeon being the hole at the time 1 (`aeon_life`, `aeon_is_hole`,
+  `flat_aeon`): equal numbers, not a map between the space-times. Halphen's system and its theta solution are in the
+  literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
+- **Coley's open problems, stated against the tree.** A. A. Coley's survey (arXiv:1710.02105) where the tree has the
+  objects. P13, the Bianchi IX attractor: the past attractor lies in the Mixmaster attractor for every generic vacuum
+  Bianchi IX universe, with no hypothesis of expansion, because the tree also has Lin and Wald's recollapse
+  (`RH.ColeyProblems.ringstrom`); Coley's P13 is exactly the other inclusion (`p13_iff`). The Penrose inequality on the
+  Kerr family, `8πM² ≤ A ≤ 16πM²` (`penrose_kerr`); no overspinning at first order, real-axis mode stability, the
+  Newtonian limit to first order (`no_overspin`, `kerr_mode_stability`, `newtonian_limit`). Coley's M2 is the tree's
+  `JointExistenceWithGap`, and OpenAI's existence theorem gives Simon's BS14(B) (`bs14B_of_jointExistence`, OpenAI's
+  proof entering as a hypothesis because it is not compiled in this build). Navier–Stokes (A), the N-body problems, P
+  versus NP and Y117 are stated without proof; cosmic censorship needs Cauchy developments the tree does not have.
 - **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
   two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
   crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's
@@ -1075,7 +1095,10 @@ same object:
   keeps every light cone, so in Penrose's geometry of light cones it cannot be seen (`ricci_on_null`); and with a
   steady source `y′ = y² − λy + q` lasts for ever exactly when `4q ≤ λ²`, Ramanujan's discriminant (`forever_iff`).
   Each file says how thin its join is: the crossover and its rational point, and the focusing bound, are content; the
-  twistor dictionary, the lens group and `φ²` are identities.
+  twistor dictionary, the lens group and `φ²` are identities. And a fourth: a moving ball still looks round, because a
+  change of observer moves the sky by a Möbius map (`RH.PenroseSky.ball_stays_round`), and one complex speed zooms the
+  sky by its rapidity and turns it by its angle; the vacuum's value `q + 1` is a boost of rapidity `log q`, and
+  Ramanujan–Petersson is that the waves only turn the sky, never zoom it (`rp_iff_sky_turns`, the band in other words).
 - **Thresholds, and one lemma for three bodies.** On a minimal model every rational point of an elliptic curve has
   height `0` or at least `c log H(E)`, one `c` for every curve (`canon_threshold`, Lang's bound through abc). The area
   of a hyperbolic triangle group is at least `π/21`, sharp at Klein's `(2, 3, 7)` (`groupArea_ge_klein`), and the same
@@ -1399,7 +1422,8 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   bench's one focus: the frieze's ground ray makes the ring closed with the bench's sign `−1` positive semidefinite,
   with the ray as its null vector (`RH.LensIndex.tri_index_one`, `picone`, `row_form_ge`). Every Plücker coordinate of
   the triangulation's point of `Gr(2, n)` is at most `F(n − 1)`, attained by the zigzags (`tri_plucker_le_fib`,
-  `fib_attained`).
+  `fib_attained`). Its determinant is `−1`, the sign of the bench, and `(−1)^m` taken `m` times around, with `m`
+  negative squares (`RH.LensDet.row_det`, `lap_det`).
 - **The Grassmannian.** The Grassmann–Plücker relations for the maximal minors of a matrix over any commutative ring
   (`RH.GrassmannJoin.grassmannPlucker`), and the Euler product over a set of primes as the alternating sum, over the
   Grassmannians `Gr(k, S)`, of the trace of one torus element (`eulerDet_eq_sum_trace_compound`). A proof of the `m = 4`

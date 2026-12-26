@@ -1,7 +1,23 @@
 import Vendor.Whole.Dec25.WeakCoupling.DropSquare
 
 /-!
-# Many links turned together in one colour frame: the algebra of one plaquette
+# Many links turned together, in colour frames taken from what is seen
+
+Tom, 2026-12-25: "Do the many-link move", "every site has own color frame but could compress a section to one color", "look at it like miller planes on a node".
+
+On the full four-dimensional SU(2) lattice, turn all links of one direction `d` at once, each by its own colour vector `p z`. The vectors may depend on everything that is seen after the step
+(`m`), so the colour frames of the sites may be taken from there, in any way.
+
+* **`quad_form`**, `edgeCost`: the cost of the move is a sum over the plaquettes, and a plaquette with two turned links pays only for the mismatch `δ` of the two colours, one of them carried
+  over the link that joins them: `c₀(P)|δ|² + 2 P·(p × q)`. **`edgeCost_aligned`**: neighbours in one frame cost nothing, whatever the field is. `edgeCost_le`: at most `|δ|² + 2|δ||p|`.
+* **`many_links`**: for any current `X` with derivatives `X'`, `(E ∑ p · X')² ≤ β · E[cost] · E[Var(X | m)]`: what the step removes is at least the square of the turned current over the
+  coupling times the cost.
+
+`SharedColumn` is the case where the frames agree exactly. Computed, not proved: for a cube of links with the colour carried from the corner plane by plane, by the number `s₁ + s₂ + s₃` of the
+plane, each site taking the mean of its neighbours on the plane before it, the mismatch stops growing with the distance (0.20, 0.048, 0.006 at `β = 8, 32, 256`), while with frames carried along
+one axis it grows; the cost for each link of a `6³` cube is 1.16, 1.04, 1.00 at these couplings against 6 for a link alone and 1 for frames that agree.
+
+What is not here: a bound on that mismatch, and a lower bound on the turned current for a section larger than a column.
 -/
 
 set_option autoImplicit false

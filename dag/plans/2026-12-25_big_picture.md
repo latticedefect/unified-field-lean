@@ -3295,3 +3295,65 @@ simple-zero question as its only defect from normality. The sizes `|Ξ′(γ)|` 
 **What is not here.** The analytic content of Laugesen's paper: closedness, compact resolvent, no spectrum besides these
 eigenvalues, completeness of the eigenfunctions; the Dirac operator itself is not built; the Krein norm `−Ξ′(λ)` of its
 eigenfunctions is derived by hand only.
+
+### 10.58 The night of the 25th, V: the sky, the graviton, the colours of a crystal, and Coley's open problems
+
+Read 2026-12-25, 22:30 to 23:00, in source. Commits `7b1809823`, `8c77e52c1`, `5b8b88703` (`PositiveGeometry/LensDet`,
+`HalphenFlow/Graviton`, `PenroseSky/Sky`, `AbcStacking/ColourStack`, `WeakCoupling/DropSquare`, `ZetaDirac/{DiracKrein, KreinGram}`,
+`ColeyProblems/{Gravity, YangMills, Statements}`). Standard axioms in the day's check. Tom: "proving penroses wacky ideas", "Push,
+keep chasing", "prove the determinant −1 of the row in Lean", "3 is color by the way miller planes on the time crystal 111 is time
+and there we have likely our codes", "so prove YM", "keep chasing hilbert polya", and, on Coley's survey, "can we get all the
+problems in lean that hanve't been solved and just use th elean we have to solve them".
+
+**The picture.** The step of `SL(2)` that 10.56 sorted by its trace now has an observer. A change of observer moves the points of
+the sky by a Möbius map, which takes circles to circles, so a moving ball still looks round (`sky_moebius`, `ball_stays_round`:
+Penrose's theorem of 1959). One complex speed `z = η + iφ` zooms the sky by `e^η` along its axis and turns it by `φ`, with trace
+`2cosh(z/2)` (`boost_sky`, `boost_trace`). The vacuum's Hecke value `q + 1` is `√q` times the trace of the boost of rapidity
+`log q` (`vacuum_sky`), and Ramanujan–Petersson says the waves only turn the sky, never zoom it (`rp_iff_sky_turns`, the band in other
+words). Near a spinning hole every star moves on the hole's spiral, and after one turn the whole sky is the same sky zoomed by
+`e^{2πκ/Ω}`, coming back exactly after the multiples of the complex period of 10.54 (`hole_sky_turn`, `hole_sky_returns`). So the
+four classifications of 10.56 are one physical statement about what an observer sees: the vacuum zooms, the waves turn, and
+Lehmer's statement is that no prime step of `Δ` turns the sky by exactly a quarter.
+
+**The graviton.** The Ricci flow of a closed universe, with its flow time as a fourth direction, was a four-dimensional vacuum
+(`flow_ricci_flat`). It is one-handed: one half of its connection is the constant `−1` along the flow, so half its curvature
+vanishes (`self_dual`), the other half has three strengths that add to zero over the areas (`strength_sum`), and they vanish
+exactly when the three sides are equal (`flat_iff_round`). Penrose's nonlinear graviton is such a space; the universe of `E₂` and
+the theta functions is one (`modular_graviton`). In this space the Weyl curvature, all the curvature there is, measures how uneven
+the universe is, and the flow that makes it rounder runs it down to flat. Known (Atiyah–Hitchin; arXiv:0906.4558); new in the tree.
+
+**The colours of a crystal.** In a close-packed crystal the layers along `(1, 1, 1)` sit in three positions `A, B, C`, and with
+`(1, 1, 1)` as time the position of a layer is its triality, the centre of SU(3) (`colour_eq_height`, `over_iff`). Of the twelve
+nearest steps six stay in a layer and are colourless, three go up and are one colour triplet, three go down and are the other
+(`twelve_neighbours`); three different steps up make a pure step in time, the baryon (`baryon_steps`); a line of stacking fault has a
+bounded cost exactly when its colours add to zero (`confinement`, the cost per length put in); and the tetracode's words, read as steps
+in four crystals, are the roots of `E₈` with those charges (`word_steps`). The ABC stacking of 10.53's universe and the time crystal
+of a spinning hole (`spin_stacks`) are the same three colours. Not physics: no quarks, electrons or photons; the electron has no colour.
+
+**Yang–Mills: the drop is a square.** For any current and any coupling, on the full four-dimensional lattice, what one step removes
+from the cost of a twist is at least the square of the turned current still seen, over `6β` (`drop_ge_square`; Bogoliubov's inequality
+conditional on what is seen); if nothing is removed, the turned current averages to zero at every unseen link, so the drop is the
+non-commuting part again (`still_only_if_commuting`). At one link the inequality closes on itself: the drop is at least `m²/(18 + 6/β)`,
+`1/73` from `β = 256` on every lattice (`linkDrop_ge_sq`, `linkDrop_uniform`), up from 10.55's `1/400`. At larger spacings a move of
+many links together needs the colour frames of its sites to agree, which in a gauge field they do not: the same obstruction as the
+fixed-colour twist of `BlockTwist`, and the reason the open input is a covariantly carried twist.
+
+**Hilbert–Pólya: the metric is Laugesen's form times a parity.** The Krein norm of Laugesen's Dirac eigenfunction, which 10.57 called
+derived by hand, is now in Lean, `[Y_λ, Y_λ]_J = −Ξ′(λ)` (`krein_re`, `DiracKrein`). On the eigenfunctions the form is diagonal
+(`kreinPair_eq_zero`), positive at the first zero (`krein_first_pos`) and alternating from each simple zero to the next
+(`krein_signs_alternate`). Flipping the negative ones is the parity of the zero count, Bender's `C` operator, and gives a positive
+form in which the operator is symmetric: the Hilbert–Pólya metric for this operator is his form times `(−1)^{N+1}`, and it exists
+exactly as far as the zeros are simple. The row of lenses has the same kind of sign count: determinant `−1`, and `(−1)^m` taken `m`
+times around with `m` negative squares (`row_det`, `lap_det`); that the two parities are one is a reading.
+
+**Coley's open problems, against the tree.** A. A. Coley's survey (arXiv:1710.02105) is now stated where the tree has the objects.
+P13, the Bianchi IX attractor: the past attractor lies in the Mixmaster attractor for every generic vacuum Bianchi IX universe, with no
+hypothesis of expansion, because the tree also has Lin and Wald's recollapse (`ringstrom`); Coley's P13 is exactly the other inclusion
+(`p13_iff`). The Penrose inequality on the Kerr family, `8πM² ≤ A ≤ 16πM²` with equality at the top only without spin
+(`penrose_kerr`, `penrose_kerr_eq_iff`); no overspinning by scalar waves at first order (`no_overspin`); real-axis mode stability
+(`kerr_mode_stability`); the Newtonian limit to first order (`newtonian_limit`). Yang–Mills: Coley's M2 is the tree's
+`JointExistenceWithGap`, and OpenAI's existence theorem gives Simon's BS14(B), a four-dimensional theory with logarithmic running,
+Wightman's axioms and a trace test that excludes finite free fields (`bs14B_of_jointExistence`; OpenAI's proof enters as a hypothesis,
+since it is not compiled in this build). Stated without proof: Fefferman's Navier–Stokes (A), the Newtonian `N`-body problems BS1, P
+versus NP on Mathlib's machines, and Y117, which the literature answers in the negative (Sibner, Sibner and Uhlenbeck). Not stated: the
+cosmic censorship conjectures and the general Penrose inequality, which need Cauchy developments the tree does not have.

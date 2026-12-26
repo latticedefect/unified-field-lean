@@ -134,6 +134,14 @@ FILES = [D25 + f + '.lean' for f in [
     'ZetaDirac/KreinGram',
     'RootIILimit/MadeAmplitude',
     'WeakCoupling/GluedHole',
+    'PositiveGeometry/LensDet',
+    'HalphenFlow/Graviton',
+    'PenroseSky/Sky',
+    'AbcStacking/ColourStack',
+    'WeakCoupling/DropSquare',
+    'ColeyProblems/Gravity',
+    'ColeyProblems/YangMills',
+    'ColeyProblems/Statements',
 ]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
@@ -168,7 +176,8 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
     'temperature_from_metric kap_kerr one_shift_all_planes kerr_complex_period period_no_spin period_full_spin spin_heat_dual equal_rates_iff prime_ratio every_point hole_of_universe flip_swaps_horizons horizons_meet_iff entropy_point temps_from_horizons fricke_fixes_inner_iff rung_fricke horizon_quadratic_iff temp_quadratic_iff golden_split rung_forms same_curve shape_eq_half_iff corner_j universe_meets_hole horizon_wall rp_iff_circle two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void'.split() + \
     'linkDrop_ge linkDrop_pos_uniform meanPlaquette_ge half_le_meanPlaquette linkDrop_add gibbs_stein heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses'.split() + \
     'condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen three_inert_iff three_corners_turn isSquare_neg_three_iff boost_eq_neg_one_iff sq_eq_neg_one_iff_trace band_ne_zero_iff_rapidity lehmerTau_iff_boost lehmerTau_iff_no_quarter_turn no_quarter_turn_lt deligne_lehmer_iff_rapidity dvd_step_energy boost_line_eq_neg_one_iff bench_quarter_turn_iff'.split() + \
-    'tri_index_one picone weights_sum row_form_ge row_form_ground row_form_pos tri_plucker_le_fib fib_attained fib_sharp gauss_mean gauss_circle aeon_life ergo_mean ergo_mean_step time_formula time_from_ergo penrose_process_time weyl_mean meridian_shapes irreducible_is_mean aeon_is_hole flat_aeon aeon_flip exists_eigenfunction_iff ell_eig spectrum_real ell_chain exists_chain_iff real_and_simple hilbertPolya deriv_xiLine_zOf zeroMult_eq_one_iff simple_iff_no_chain third_chainFree krein_eq integral_WD krein_at_zero krein_eq_zero_iff kreinPair_eq_zero kreinForm_span krein_first_pos krein_signs_alternate hpForm_span_pos integral_two_site response_equation psi_le_madeAmp madeAmp_le heat_ge_defect madeAmp_pair temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind'.split()
+    'tri_index_one picone weights_sum row_form_ge row_form_ground row_form_pos tri_plucker_le_fib fib_attained fib_sharp gauss_mean gauss_circle aeon_life ergo_mean ergo_mean_step time_formula time_from_ergo penrose_process_time weyl_mean meridian_shapes irreducible_is_mean aeon_is_hole flat_aeon aeon_flip exists_eigenfunction_iff ell_eig spectrum_real ell_chain exists_chain_iff real_and_simple hilbertPolya deriv_xiLine_zOf zeroMult_eq_one_iff simple_iff_no_chain third_chainFree krein_eq integral_WD krein_at_zero krein_eq_zero_iff kreinPair_eq_zero kreinForm_span krein_first_pos krein_signs_alternate hpForm_span_pos integral_two_site response_equation psi_le_madeAmp madeAmp_le heat_ge_defect madeAmp_pair temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind'.split() + \
+    'sky_moebius ball_stays_round boost_sky boost_trace vacuum_sky rp_iff_sky_turns hole_sky_turn hole_sky_returns self_dual strength_sum flat_iff_round modular_graviton colour_eq_height over_iff twelve_neighbours baryon_steps confinement word_steps drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform det_triMat row_det lap_det ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i'.split()
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import viewer_nav   # the one list of pages, and the menus of the other pages
@@ -466,7 +475,7 @@ h3{font-size:15px;margin:0 0 6px}
 <body>
 <header>
   <h1>New in Lean: 25 December</h1>
-  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#zetaop">ζ's zeros</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#universe">Ricci flow</a><a href="#thresholds">Thresholds</a><a href="#lehmer">Lehmer</a><a href="#vortex">Vortices</a><a href="#positive">Positive geometry</a><a href="#running">The running</a><a href="#statements">Statements</a></nav>
+  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#zetaop">ζ's zeros</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#universe">Ricci flow</a><a href="#thresholds">Thresholds</a><a href="#lehmer">Lehmer</a><a href="#vortex">Vortices</a><a href="#positive">Positive geometry</a><a href="#running">The running</a><a href="#coley">Coley's problems</a><a href="#statements">Statements</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <div id="tip"></div>
@@ -614,7 +623,13 @@ planes: the four-dimensional link is the eight-dimensional hole with three plane
 own rotation (<code>hole_is_blind</code>); it keeps the traces and forgets how the plaquettes lie to each other, and the drop's test function is a commutator of two
 plaquettes. So the hole is the glued plaquettes at rest, standing still under the Ricci flow, and the flipping is what is added to it. Two counts of planes are
 compared; no dynamics carries the lattice state to a hole.</p>
-<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind"></div></div></div>
+<p class="note"><b>What a step removes is at least a square.</b> For any current and any coupling, on the full four-dimensional lattice, what one step removes is at least
+the square of the turned current that is still seen, over <span class="mono">6β</span>: Bogoliubov's inequality, conditional on what is seen (<code>drop_ge_square</code>).
+If nothing is removed, the turned current averages to zero at every unseen link (<code>still_only_if_commuting</code>). At one link the inequality closes on itself, so the
+drop is at least <span class="mono">m²/(18 + 6/β)</span>, <span class="mono">1/73</span> from <span class="mono">β = 256</span> on every lattice, up from
+<span class="mono">1/400</span> (<code>linkDrop_ge_sq</code>, <code>linkDrop_uniform</code>). At larger spacings a move of many links needs the colour frames of its sites to agree,
+which in a gauge field they do not: no drop of a fixed size at every scale follows yet.</p>
+<div class="stl" data-names="two_mul_sq_le_gluedDrop gluedDrop_le tendsto_gluedDrop half_le_gluedDrop meanPlaq_ge starDrop_ge starDrop_le tendsto_starDrop tendsto_starDrop_dim tendsto_linkDrop4 half_le_linkDrop4 rowDrop_ge rowDrop_uniform tendsto_rowDrop two_mul_sq_le_doubleDrop linkDrop_ge meanPlaquette_ge half_le_meanPlaquette linkDrop_pos_uniform linkDrop_add gibbs_stein condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform"></div></div></div>
 </section>
 
 <section id="charges"><h2>Two static charges and the sheet between them</h2>
@@ -785,7 +800,15 @@ finite width has no focus (<code>beam_bounded</code>); crossed pulses of gravita
 twice the time from the bang to the size 1 (<code>aeon_length</code>). Along the Ricci flow of an Einstein metric twice the curvature solves the equation of a
 bundle of light, one proof bounds the life of both, the three-sphere attains it, the flow keeps every light cone, and a steady source lasts for ever exactly
 at Ramanujan's discriminant <span class="mono">4q ≤ λ²</span> (<code>einstein_flow_is_ray</code>, <code>ricci_life</code>, <code>sphere_life</code>, <code>ricci_on_null</code>,
-<code>forever_iff</code>).</p><div class="stl" data-names="penrose_focusing focus_iff_axis odd_always_focuses trapped_iff band_iff_no_trapped unit_bench invariant_iff_bench beam_bounded waves_focus_as_matter aeon_length einstein_flow_is_ray ricci_life sphere_life ricci_on_null forever_iff"></div></div></section>
+<code>forever_iff</code>).</p><div class="stl" data-names="penrose_focusing focus_iff_axis odd_always_focuses trapped_iff band_iff_no_trapped unit_bench invariant_iff_bench beam_bounded waves_focus_as_matter aeon_length einstein_flow_is_ray ricci_life sphere_life ricci_on_null forever_iff"></div></div>
+<div class="card" style="margin-top:14px"><h3>A moving ball still looks round, and the waves only turn the sky</h3><p class="note" style="margin-top:0">An event is a Hermitian
+matrix of determinant <span class="mono">t² − x² − y² − z²</span>, and a change of observer moves the points of the sky by a Möbius map, which takes circles to circles: the
+outline of a moving ball stays a circle (<code>sky_moebius</code>, <code>ball_stays_round</code>; Penrose and Terrell, 1959). One complex speed <span class="mono">z</span>
+zooms the sky by <span class="mono">e^{Re z}</span> and turns it by <span class="mono">Im z</span>, with trace <span class="mono">2cosh(z/2)</span> (<code>boost_sky</code>,
+<code>boost_trace</code>). The vacuum's value <span class="mono">q + 1</span> is <span class="mono">√q</span> times the trace of the boost of rapidity <span class="mono">log q</span>
+(<code>vacuum_sky</code>), and Ramanujan–Petersson says the waves only turn the sky, never zoom it (<code>rp_iff_sky_turns</code>, the band in other words). Near a
+spinning hole the sky after one turn is the same sky zoomed by <span class="mono">e^{2πκ/Ω}</span>, coming back after the multiples of the hole's complex period
+(<code>hole_sky_turn</code>, <code>hole_sky_returns</code>).</p><div class="stl" data-names="sky_moebius ball_stays_round boost_sky boost_trace vacuum_sky rp_iff_sky_turns hole_sky_turn hole_sky_returns"></div></div></section>
 
 <section id="universe"><h2>The Ricci flow of a closed universe</h2>
 <div class="card" style="margin-top:14px"><h3>Einstein in imaginary time, Halphen, and a universe made of modular forms</h3><p class="note" style="margin-top:0">Take a closed universe with three sides. The force that accelerates the sides in Einstein's vacuum equations is their velocity in the Ricci
@@ -889,7 +912,19 @@ is the mean over the latitudes of Penrose's complex distance <span class="mono">
 <span class="mono">√(2 + K)</span>; the flat aeon is the hole at the time 1, and <span class="mono">−K</span> has the time <span class="mono">1/y</span> (<code>aeon_life</code>,
 <code>aeon_is_hole</code>, <code>flat_aeon</code>, <code>aeon_flip</code>). These are equal numbers, not a map between the space-times; <span class="mono">Ψ₂</span> is Newman and
 Penrose's formula, put in. The integrals here are computed in your browser by quadrature.</p>
-<div class="stl" data-names="gauss_mean gauss_circle ergo_mean ergo_mean_step time_formula time_from_ergo penrose_process_time weyl_mean meridian_shapes irreducible_is_mean aeon_life aeon_is_hole flat_aeon aeon_flip"></div></div></div></section>
+<div class="stl" data-names="gauss_mean gauss_circle ergo_mean ergo_mean_step time_formula time_from_ergo penrose_process_time weyl_mean meridian_shapes irreducible_is_mean aeon_life aeon_is_hole flat_aeon aeon_flip"></div></div></div>
+<div class="row" style="margin-top:14px"><div class="card grow"><h3>The universe's Ricci flow is one of Penrose's nonlinear gravitons</h3><p class="note" style="margin-top:0">With the
+flow time as a fourth direction the Ricci flow of a closed universe is a four-dimensional vacuum, and it has curvature of one hand only: one half of its connection is the
+constant <span class="mono">−1</span> along the flow (<code>self_dual</code>). The other half has three strengths that add to zero over the areas
+(<code>strength_sum</code>) and vanish exactly when the three sides are equal (<code>flat_iff_round</code>): the curvature measures how uneven the universe is. The universe
+of <span class="mono">E₂</span> and the theta functions is such a graviton (<code>modular_graviton</code>). Known (Atiyah–Hitchin), new in the tree; no twistor space, and the
+flow has no direction of time of its own.</p><div class="stl" data-names="self_dual strength_sum flat_iff_round modular_graviton"></div></div>
+<div class="card grow"><h3>The layers of a close-packed crystal are the three colours</h3><p class="note" style="margin-top:0">With <span class="mono">(1, 1, 1)</span> as time
+the three positions <span class="mono">A, B, C</span> of the layers are the trialities of SU(3) (<code>colour_eq_height</code>, <code>over_iff</code>). Of the twelve nearest
+steps six stay in a layer, colourless; three go up, one colour triplet; three go down, the other (<code>twelve_neighbours</code>); three different steps up make a pure step in time
+(<code>baryon_steps</code>); a fault line costs a bounded amount exactly when its colours add to zero (<code>confinement</code>, the cost per length put in); and the tetracode's
+words, as steps in four crystals, are the roots of <span class="mono">E₈</span> with those charges (<code>word_steps</code>). No quarks or electrons of physics: the electron has
+no colour.</p><div class="stl" data-names="colour_eq_height over_iff twelve_neighbours baryon_steps confinement word_steps"></div></div></div></section>
 
 <section id="thresholds"><h2>Thresholds, and one lemma for three bodies</h2>
 <div class="card" style="margin-top:14px"><h3>A gap above zero, in five places</h3><p class="note" style="margin-top:0">A rational point of a scaling-minimal elliptic curve has height <span class="mono">0</span> or at least <span class="mono">c log H(E)</span>, one
@@ -1000,7 +1035,11 @@ ground ray as its null vector, and on <span class="mono">x₀ + x_N = 0</span> i
 with its sharpness). One positive or negative direction, the rest of one sign: the same count as the Hodge index the tree puts on Weil's form, where the
 Riemann hypothesis is one positive direction, the photon; a reading, not a theorem. The counts here are computed in your browser: the inertia by the signs of the
 pivots, the minors by the frieze's recursion.</p>
-<div class="stl" data-names="tri_index_one picone weights_sum row_form_ge row_form_ground row_form_pos tri_plucker_le_fib fib_sharp fib_attained"></div></div></div></section>
+<div class="stl" data-names="tri_index_one picone weights_sum row_form_ge row_form_ground row_form_pos tri_plucker_le_fib fib_sharp fib_attained"></div></div></div>
+<div class="card" style="margin-top:14px"><p class="note" style="margin:0">And its determinant: the tridiagonal matrix with <span class="mono">a</span> on the diagonal and
+<span class="mono">−1</span> beside it has the continuant as determinant (<code>det_triMat</code>), the row of a triangulation has determinant <span class="mono">−1</span>, the sign
+of its bench (<code>row_det</code>), and taken <span class="mono">m</span> times around <span class="mono">(−1)^m</span>, with <span class="mono">m</span> negative squares
+(<code>lap_det</code>).</p><div class="stl" data-names="det_triMat row_det lap_det"></div></div></section>
 
 <section id="running"><h2>The running of the coupling in Root II</h2>
 <div class="card"><p style="margin-top:0" class="note">For the quantised metric the coupling runs to zero at every time. If the lattices have limit fields and the
@@ -1067,6 +1106,19 @@ the heat stands where the recursion adds an edge's energy to a site. With two in
 (<code>madeAmp_pair</code>). That the amplitude is a time integral of the state's return amplitude is not proved; no diagram with two or more edges is joined to the
 lattice.</p>
 <div class="stl" data-names="pump_le_cosh occ_le_sinh occ_isLUB pump_ge_uniform survival_ge_wick flip_ratio_le al_le_heckePair heat_le_long heat_short log_point long_dead comm_exact still_of_dirQuiet core_dir_moves split_dir_moves enN_kick_sign split_insertion_free heat_ceiling concaveOn_lowest kick_floor_void touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves integral_two_site response_equation psi_le_madeAmp madeAmp_le heat_ge_defect madeAmp_pair"></div></div></div></section>
+
+<section id="coley"><h2>Coley's open problems, against the tree</h2>
+<div class="card"><p class="note" style="margin-top:0">A. A. Coley's survey of open problems in mathematical physics (arXiv:1710.02105), stated where the tree has the objects.
+<b>P13, the Bianchi IX attractor:</b> the past attractor lies in the Mixmaster attractor for every generic vacuum Bianchi IX universe, with no hypothesis of expansion,
+because the tree also has Lin and Wald's recollapse (<code>ringstrom</code>); Coley's P13 is exactly the other inclusion (<code>p13_iff</code>). <b>The Penrose inequality on
+the Kerr family:</b> <span class="mono">8πM² ≤ A ≤ 16πM²</span>, equality at the top only without spin (<code>penrose_kerr</code>, <code>penrose_kerr_eq_iff</code>). No overspinning
+by scalar waves at first order (<code>no_overspin</code>), real-axis mode stability (<code>kerr_mode_stability</code>), the Newtonian limit to first order
+(<code>newtonian_limit</code>). <b>Yang–Mills:</b> Coley's M2 is the tree's <code>JointExistenceWithGap</code>, and OpenAI's existence theorem gives Simon's BS14(B), a
+four-dimensional theory with logarithmic running, Wightman's axioms and a trace test that excludes finite free fields (<code>bs14B_of_jointExistence</code>; OpenAI's proof
+enters as a hypothesis, since it is not compiled in this build). Stated without proof: Fefferman's Navier–Stokes (A), the Newtonian N-body problems, P versus NP on Mathlib's
+machines, and Y117, which the literature answers in the negative; Hilbert's sixth problem's probability part is Mathlib's strong law (<code>h6i</code>). Not stated: cosmic
+censorship and the general Penrose inequality, which need Cauchy developments the tree does not have.</p>
+<div class="stl" data-names="ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i"></div></div></section>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">
