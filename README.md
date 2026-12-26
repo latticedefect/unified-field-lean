@@ -958,7 +958,10 @@ same object:
   `∫ |u_γ|² = Ξ(0)` while its weight `|Ξ′(γ)| → 0` along Hardy's zeros (Riemann–Lebesgue for `sΦ(s)`), so no
   `c > 0` has `c ‖Y_γ‖² ≤ B(Y_γ, Y_γ)` (`integral_norm_hD_sq`, `tendsto_deriv_xiLine_atTop`,
   `hpMetric_not_bounded_below`): the Hilbert–Pólya space is a weighted `ℓ²` over the zeros with decaying weights,
-  Laugesen's non-normality in his own metric.
+  Laugesen's non-normality in his own metric. The weights vanish exponentially, at every rate below `π/4`: Hardy's
+  contour shift of Pólya's kernel to the line `Im w = ±y` gives `|Ξ(z)| ≤ C e^{−y|Re z|}` on the strip `|Im z| ≤ ½`,
+  and Cauchy's estimate gives `|Ξ′(t)| ≤ C e^{−y|t|}` (`integral_shift`, `norm_xiLine_le`, `norm_deriv_xiLine_le`,
+  `krein_weight_le`): the half-width `π/4` of the strip where the kernel is analytic is the rate.
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,

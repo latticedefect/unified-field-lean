@@ -1339,7 +1339,7 @@ classical counterpart of the `log n` of `no_uniform_time` (a parallel, not a joi
 
 Tom: "look at the newest paper donwloaded", "we have a substainial lean", "see if it comes out and then chase hilbert polya", "Build the
 bridge", "keep chasing hilbert polya", "Prove the eigen-equation". The paper is R. S. Laugesen, *Riemann zeta zeros as 1-d Dirac
-eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 148 theorems, standard axioms, no
+eigenvalues*, arXiv:2612.37040 (`literature/2612.37040v1.pdf`). Lean: `Vendor/Whole/Dec25/ZetaDirac/`, 154 theorems, standard axioms, no
 second reader.
 
 **What it comes to.** Hilbert–Pólya asks for an inner product in which an operator with the zeros as spectrum is self-adjoint. For
@@ -1375,7 +1375,12 @@ its completion is not `L²`, his non-normality.
   `c > 0` has `c ‖Y_γ‖² ≤ B(Y_γ, Y_γ)`, so the completion over all zeros is a weighted `ℓ²` with decaying weights, not a subspace of
   `L²`.
 
-**Not written.** The rate at which the weights decay (`e^{−π|γ|/4}` from `Γℝ`, the width `π/4` of Pólya's strip). The global parity `(−1)^{n+1}` at the
+- *The rate* (`XiDecay`): `integral_shift` (the contour shift of `∫ Φ(u) e^{izu}` to `Im u = y`, by Hardy's
+  `horizontal_line_shift_vendored` and `PhiC_decay_vendored`), `norm_xiLine_le` (`|Ξ(z)| ≤ C e^{−y|Re z|}` for `|Im z| ≤ ½`),
+  `norm_deriv_xiLine_le` (Cauchy's estimate on circles of radius `½`), `krein_weight_le`: the weights `|Ξ′(γ)|` decay like
+  `e^{−y|γ|}` for every `y < π/4`, the half-width of the strip on which Pólya's kernel is analytic.
+
+**Not written.** Whether the rate `π/4` is attained (it is the `Γℝ` factor's; a matching lower bound needs `ζ′(ρ)` from below). The global parity `(−1)^{n+1}` at the
 `n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.
 
 ## 32. Ramanujan for the waves against the unitarity of Bianchi IX, 2026-12-26
