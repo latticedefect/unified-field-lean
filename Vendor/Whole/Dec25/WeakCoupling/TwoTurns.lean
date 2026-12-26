@@ -1,28 +1,29 @@
 import Vendor.Whole.Dec25.WeakCoupling.TwoDefects
 
 /-!
-# Two turns of different colour leave the third: the first step of the rotor proof on the gauge lattice
+# Two turns of different colour leave the third, for one pair of links
 
 Tom, 2026-12-25: "that's the defect"; "so figure out how to make it work".
 
-The tree proves the gap of two-dimensional rotors with three components or more at every coupling (`RH.RotorGap.rotorGap2D`), with no flow of the coupling: turns about the axes A and B leave a turn
-about C (`ward_four`). A family of such turns over `n` scales costs of the size `n` and makes a C twist `n` times over, which counts as `n²`, so the twist has to die (`family_bound`, `ang_resp_le`).
-The counting is the same for a gauge field in four dimensions: a turn of the links of a cell costs the same at every size of the cell. This file is the first step there, one pair of links.
+**What was there before** (found on 2026-12-26, after this file was written and called a first step). The rotor argument (`RH.RotorGap`: turns about the axes A and B leave a turn about C, so a twist dies
+at every coupling) was carried to the gauge lattice in ym_gap on 2026-11-17 and 18, for a general group and to the fourth order: `CommutatorForm.ward_wedge`, `FourthWard`, `TwoSidedWard`, `MixedWard`,
+`PairTrade.family_response_min` (the bound for a family), `ModeGain.gain_of_family`. **It stops there, and why is on record** (`PLAN.md`, row R8; `scratch_onmodel/NOTES.md`, 2026-11-23): turning scalar functions
+gains only in two dimensions; turning links gains in four, but only in frames that are smooth, and the noise of the lattice caps the gain near `0.09 log(1/g)`, where of the size `β` is needed. So it acts only
+where the coupling is already strong, and does not carry the gap from weak to strong coupling. The costs computed below show the same cap.
 
-* **`two_turns_third`**: for every plaquette `P`, two turns of colours 1 and 0 at its two sides turn its flux of colour 2 into `½tr P`, exactly, with no error from the frames. `two_turns_same`: two
-  turns of one colour, all there is for light, give back a flux.
+What this file adds is small: the exact form for SU(2) and one pair of links, as a trial function.
+
+* **`two_turns_third`**: for every plaquette `P`, two turns of colours 1 and 0 at its two sides turn its flux of colour 2 into `½tr P`, exactly. `two_turns_same`: two turns of one colour, all there is for
+  light, give back a flux.
 * `twoTurn`: the test function, `β² E₀ E₁ − β c(P)`: the net fluxes at two links that end at one site, less the third colour's flux through the plaquette `P` they share.
-* **`mean_twoTurn`**: against it a current is turned twice. `twoTurn_centred`: it has mean zero given what is held, so it is a trial function in the sense of `ScaleSplit.trial_le_drop`, and what the
-  current becomes after blocking does not have to be known.
+* **`mean_twoTurn`**: against it a current is turned twice. `twoTurn_centred`: it has mean zero given what is held, so it is a trial function in the sense of `ScaleSplit.trial_le_drop`.
 * `flux_twoTurn`: the third colour's flux against it is minus the mean of `½tr P`. **`twoTurn_sq_le`**: its square has mean at most `49 β² + β`.
-* **`two_turn_floor`**: so averaging the two links removes at least `(∫ ½tr P)²/(49 + 1/β)` of `β c(P)`, a size that does not fall as the coupling weakens.
+* **`two_turn_floor`**: so averaging the two links removes at least `(∫ ½tr P)²/(49 + 1/β)` of `β c(P)`, a size that does not fall as the coupling weakens. It is a statement about one pair of links and does not
+  add up over the scales.
 
 Checked on `6⁴`: the flux against the test function is −0.630, −0.920(13), −0.935(25) at `β = 2.4, 8, 32`, and the mean of `½tr` 0.631, 0.904, 0.976.
-
-What is not here. The family over many scales, which makes the drops add up. For rotors, turning everything together costs nothing. For links it does cost, since the jitter of the links does not turn
-along. Computed on `16⁴` in the smoothest frames, the mean square of the first derivative, over `β`, for a smooth turn of a cell of side 4, 6, 8 is 2.7, 5.0, 13 at `β = 4`; 2.8, 3.5, 7.1 at `β = 8`;
-2.9, 3.0, 3.3 at `β = 32`; 2.9, 3.0, 3.1 at `β = 128`, against 3.0, 3.1, 3.1 with no jitter. So single links can carry the family up to a size that grows as the coupling weakens, and past it the
-turn has to be made on averaged links. That bound, a turn of averaged links whose cost stays of the size `β` at every scale, is the open step. No gap follows yet.
+Computed on `16⁴` in the smoothest frames, the mean square of the first derivative, over `β`, for a smooth turn of a cell of side 4, 6, 8: 2.7, 5.0, 13 at `β = 4`; 2.8, 3.5, 7.1 at `β = 8`; 2.9, 3.0, 3.3 at
+`β = 32`, against 3.0, 3.1, 3.1 with no jitter.
 -/
 
 set_option autoImplicit false

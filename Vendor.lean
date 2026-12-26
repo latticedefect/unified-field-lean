@@ -13574,6 +13574,7 @@ import Vendor.Whole.Dec25.ColeyProblems.HorizonArea
 import Vendor.Whole.Dec25.ColeyProblems.KerrMetric
 import Vendor.Whole.Dec25.ColeyProblems.Joins
 import Vendor.Whole.Dec25.ColeyProblems.Spikes
+import Vendor.Whole.Dec25.ColeyProblems.RamanujanBianchi
 import Vendor.Whole.Dec25.PenroseSky.Sky
 import Vendor.Whole.Dec25.AbcStacking.ColourStack
 import Vendor.Whole.Dec25.AbcStacking.ColourCode
@@ -13587,6 +13588,7 @@ import Vendor.Whole.Dec25.AbcStacking.CornerWave
 import Vendor.Whole.Dec25.AbcStacking.TwistedNode
 import Vendor.Whole.Dec25.AbcStacking.SpinPrime
 import Vendor.Whole.Dec26.GeneratorSquare.Square
+import Vendor.Whole.Dec26.GeneratorSquare.Walls
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
@@ -13928,6 +13930,7 @@ import Vendor.Whole.Dec25.WeakCoupling.TwoDefects
 import Vendor.Whole.Dec25.WeakCoupling.TwoPlaquettes
 import Vendor.Whole.Dec25.WeakCoupling.TwoPlaquettesU1
 import Vendor.Whole.Dec25.WeakCoupling.TwoPoint
+import Vendor.Whole.Dec25.WeakCoupling.OnePrinciple
 import Vendor.Whole.Dec25.WeakCoupling.TwoTurns
 import Vendor.Whole.Dec25.WeakCoupling.WallTwist
 import Vendor.Whole.Dec25.WeakCoupling.WeakCoupling
@@ -13953,6 +13956,7 @@ import Vendor.Whole.Dec25.YmGapSupplied.Sectors
 import Vendor.Whole.Dec25.YmGapSupplied.TwoWidth
 import Vendor.Whole.Dec25.ZetaDirac.DiracEigen
 import Vendor.Whole.Dec25.ZetaDirac.DiracKrein
+import Vendor.Whole.Dec25.ZetaDirac.EigenL2
 import Vendor.Whole.Dec25.ZetaDirac.HilbertPolya
 import Vendor.Whole.Dec25.ZetaDirac.KreinGram
 import Vendor.Whole.Dec25.ZetaDirac.OnRH

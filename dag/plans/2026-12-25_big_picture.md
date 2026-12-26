@@ -3468,3 +3468,17 @@ not uniform (`spike_not_uniform`), the spike narrows like `e^{−(1−v)τ}`, wi
 decouples only after a time `log(1/|θ|)/(1 − v)` (`spike_decoupling_time`). For the generic singularity: the BKL locality of P14 holds point by
 point, but not uniformly, and the velocity can leave `(0, 1)` at isolated points. Known (Rendall–Weaver 2001; Lim's explicit family); new in the
 tree, derived from its Gowdy metric.
+
+### 10.63 The night of the 26th, I: Ramanujan for the waves, against the unitarity of Bianchi IX
+
+Read 2026-12-26 in source (`ColeyProblems/RamanujanBianchi.lean`; 70 theorems of `ColeyProblems/Axioms.lean` on the standard axioms). Tom: "prove
+Ramanujan for the waves from the Bianchi IX unitarity if not already done".
+
+**The picture: unitarity buys one rung, positivity buys each of the others.** Langlands' tower says Ramanujan for a wave is the trivial bound on
+every symmetric power of its Satake parameters. The quantum Bianchi IX universe is unitary, and its Hecke operators are sums of `p + 1` isometries
+that commute with the evolution (`HopK_U`); that is the first rung, and with the walls it is strict (`lam_lt`): the only state that reaches `p + 1` is
+the vacuum, the constant, and the Dirichlet walls that Einstein's equations put on the table exclude it. Unitarity read as norms cannot go higher:
+the cover bounds at every rung are equivalent to the first, and `λ = q + ½` satisfies all of them while breaking Ramanujan
+(`vacuum_every_rung_not_ramanujan`). What goes higher is Born positivity: if the `k`-th symmetric power exists as a normalisable state (of a `GL(k + 1)`
+system, the `T^{k+1}` torus universe), its density gives the exponent `1/(2k)`, and all of them give Ramanujan (`rp_of_symPowBorn`). So the physics
+proves the number theory exactly when every rung's state exists: the missing arrow is the symmetric-power lift, now a named statement in the tree.

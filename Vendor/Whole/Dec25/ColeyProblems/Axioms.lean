@@ -6,6 +6,7 @@ import Vendor.Whole.Dec25.ColeyProblems.Ergodic
 import Vendor.Whole.Dec25.ColeyProblems.KerrMetric
 import Vendor.Whole.Dec25.ColeyProblems.Joins
 import Vendor.Whole.Dec25.ColeyProblems.Spikes
+import Vendor.Whole.Dec25.ColeyProblems.RamanujanBianchi
 
 #print axioms RH.ColeyProblems.pastLimitSet_subset
 #print axioms RH.ColeyProblems.ringstrom
@@ -61,3 +62,19 @@ import Vendor.Whole.Dec25.ColeyProblems.Spikes
 #print axioms RH.ColeyProblems.pFour_velocity_near
 #print axioms RH.ColeyProblems.periodic_spike
 #print axioms RH.ColeyProblems.periodic_spike_true
+#print axioms RH.ColeyProblems.lam_lt
+#print axioms RH.ColeyProblems.satake_lt_wave
+#print axioms RH.ColeyProblems.norm_Hop_lt
+#print axioms RH.ColeyProblems.vacuum_excluded
+#print axioms RH.ColeyProblems.BianchiNine.HopK_U
+#print axioms RH.ColeyProblems.BianchiNine.bianchiNine_strict_rung_one
+#print axioms RH.ColeyProblems.vacuum_every_rung_iff
+#print axioms RH.ColeyProblems.vacuum_every_rung_not_ramanujan
+#print axioms RH.ColeyProblems.symPowBorn_one
+#print axioms RH.ColeyProblems.symTrivial_of_symPowBorn
+#print axioms RH.ColeyProblems.symTrivial_one_born
+#print axioms RH.ColeyProblems.rp_of_symPowBorn
+#print axioms RH.ColeyProblems.ramanujanExponent_half
+#print axioms RH.ColeyProblems.rp_iff_exponent_zero
+#print axioms RH.ColeyProblems.ramanujanExponent_of_symPowBorn
+#print axioms RH.ColeyProblems.ramanujanExponent_quarter

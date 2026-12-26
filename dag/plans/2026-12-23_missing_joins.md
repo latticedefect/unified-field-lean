@@ -1367,3 +1367,25 @@ its completion is not `L²`, his non-normality.
 
 **Not written.** The completion of the span over all zeros, and that `v ∈ L²` (Laugesen §2–3). The global parity `(−1)^{n+1}` at the
 `n`-th zero is the induction of `krein_first_pos` and `krein_signs_alternate`, not stated on its own.
+
+## 32. Ramanujan for the waves against the unitarity of Bianchi IX, 2026-12-26
+
+Tom: "prove Ramanujan for the waves from the Bianchi IX unitarity if not already done". It was not done: `RamanujanPetersson` is Root I's
+open input. One builder, who first sent the table of tree hits (Langlands' tower `ramanujan_iff_symTrivial`, Hecke's bound `lam_le` from
+`lintegral_hecke_sq_le`, Born positivity `rankin_pole_bound`, `SymSqEntire`, the evolution `wheelerDeWitt_evolution`, `quantum_walls`,
+`WaveBasis`); `ColeyProblems/RamanujanBianchi.lean`, 16 theorems printed, standard axioms, no second reader.
+
+**What it comes to.** Unitarity of the quantum Bianchi IX universe gives exactly the first rung of Langlands' tower, and with the walls it is
+strict: `lam_lt`, `‖λ_p‖ < p + 1` for every odd wave. If a wave reached `p + 1`, Cauchy–Schwarz over the `p + 1` covers would be an equality,
+every `1/p^{2k+1}` would be a period, the wave would be constant along the horocycles, and the wall at `Re z = 0` would make it zero; the value
+`p + 1` is the constant state's (`heckeOp_one`), the vacuum, and the Dirichlet walls derived from Einstein's equations are what exclude it
+(`vacuum_excluded`). Unitarity cannot climb: bounding the Hecke operator of every rung by its number of covers is equivalent to the first rung
+(`vacuum_every_rung_iff`), and `λ = q + ½` passes every one of those bounds while breaking Ramanujan (`vacuum_every_rung_not_ramanujan`). What
+climbs is positivity: Born positivity of the `k`-th symmetric power gives the exponent `1/(2k)` (`ramanujanExponent_of_symPowBorn`, ¼ at `k = 2`)
+and Ramanujan in the limit (`rp_of_symPowBorn`); for `k = 1` it is the Born density of the Bianchi IX state (`symPowBorn_one`). For `k ≥ 2`
+`SymPowBorn k` is the existence of the `GL(k + 1)` state, the symmetric-power lift, read as a normalisable state of the `T^{k+1}` universe; at one
+prime it is the rung itself.
+
+**Not done.** `SymPowBorn k` for `k ≥ 2`; `TwistedRankinSelberg → RamanujanExponent (3/10)` (Luo–Rudnick–Sarnak; the named Prop is the continuation
+of the twisted Rankin–Selberg series, uniformly in the character). The tree's machinery stops at the exponent ½, strict at each prime: every single
+nonnegative series it has, and `SymSqEntire`, controls one local factor that the rest of the Euler product can absorb.
