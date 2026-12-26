@@ -996,7 +996,14 @@ same object:
   heights the edges converge. If every zero is simple, for every `N ≥ 1`
   `M(N) = lim_j ∑_{|γ| < T_j} (∫_N^{N+1} x^ρ dx)/(ρ ζ′(ρ)) − 2 + L(N)`, with `L(N)` the integral on `Re s = −½`
   (`mertens_explicit`, in `GoodHeights.lean` and `MertensExplicit.lean`; simplicity, `AllZerosSimple`, is the one
-  hypothesis).
+  hypothesis). The sharp cutoff follows too. The truncated Perron formula holds with no hypothesis:
+  `|(1/2π) ∫_{−T}^{T} x^s/(s ζ(s)) dt − M(x)| ≤ K/T` on `Re s = b > 1` for non-integer `x > 1`
+  (`norm_perronInvZeta_sub_le`). Each term is `|(1/2πi) ∫ y^s/s ds − [y > 1]| ≤ y^b/(πT|log y|)` by two rectangles
+  (`perron_one_term`), and `|log(x/n)|` stays away from `0` because `x` is not an integer. The left edge of `x^s/(s ζ(s))`
+  at `Re s = −½` converges because `Γ(3/2 + iτ) = (½ + iτ)Γ(½ + iτ)` gains a factor `|t|` (`inv_zeta_left_line_decay`),
+  and the good heights kill the horizontal edges. So `explicit_formula_of_limits` closes: if every zero is simple,
+  `M(x) = lim_j ∑_{|γ| < T_j} x^ρ/(ρ ζ′(ρ)) − 2 + L(x)` for every non-integer `x > 1` (`mertens_explicit_sharp`,
+  `PerronSharp.lean`).
 - **The Riemann hypothesis is a Hodge index, and `E8` with the plane is its solved model.** The Riemann hypothesis is
   equivalent to the statement that Weil's form on the windows is a Hodge form: one positive direction, the photon,
   and nothing of positive square orthogonal to it (`rh_iff_weilHodgeIndex`, `pfSpan_iff_hodgeHyp`,

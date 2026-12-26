@@ -1550,8 +1550,3 @@ vertices are an orthogonal sum, `penta (N + 12) ≅ penta N ⊕ penta 12` for ev
 so six more particles add `E₈ ⊕ U ⊕ U` (`ladder_step`) and the rungs `Gr(3, 6χ + 2)` are `E₈^χ ⊕ U^(2χ−2)`, the frame
 lattices of signature `(10χ − 2, 2χ − 2)` (`frame_base`, `frame_step`, `frame_chi2`). Not joined: a map from these
 Grassmannians to elliptic surfaces themselves; the match is of lattices.
-
-**And the map to the surface, χ = 1 (Tom: "prove the map to elliptic surfaces too"),** `GrassmannCluster/SurfaceMap.lean`:
-eight points of the plane (a point of `Gr(3,8)`) give `Bl₉ ℙ²`, whose frame `⟨O, F⟩^⊥ = E₈(−1)` is the `Gr(3,8)` cluster
-lattice (`gr38_is_frame`), and each Plücker coordinate goes to the root of the line through its three points
-(`plucker_roots`). Not joined: χ ≥ 2 (no plane model; the rungs match frame lattices, `frame_step`, not surfaces).
