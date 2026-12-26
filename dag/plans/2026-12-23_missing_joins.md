@@ -1596,3 +1596,8 @@ residues `−m_ρ (x^ρ − 1)/ρ`, `−m₀ log x`, `x − 1` of `(1/(s − 1) 
 `E₈³ ⊕ U` is isotropic (`ρ² = 2h(h + 1)`, `h = 30`), and its complement is the tree's Leech lattice
 `RH.InversionPath.gluedG` (three `E₈` glued by the fivefold turn): `E₈³ ⊕ U ≅ Λ ⊕ U` (`e8cube_leech`), so the χ = 3 rung
 `Gr(3, 20)` is `Λ ⊕ U⁴` (`rung_chi3_leech`). The ladder's third rung carries the Leech lattice the tower builds.
+
+**And X₁₁₅₂ (Tom: "Yes, do X₁₁₅₂"),** `GrassmannCluster/X1152.lean`: the Mordell–Weil lattice of the rank-17 fibration of
+`X₁₁₅₂` (job A of the rank-33 search, det 1152) embeds primitively in the `Gr(3,14)` rung, glued to the rank-3 lattice
+`T' = [[2,1,1],[1,−2,0],[1,0,−230]]` along `ℤ/1152` (`x1152_embedding`, `x1152_in_rung`): the record family's lattice sits in
+the χ = 2 frame the Grassmannian builds. Not joined: the sections themselves (Sage, job A), only their Gram matrix.

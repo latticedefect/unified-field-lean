@@ -269,3 +269,9 @@ genus of the parameter curve: one condition (26 for ℤ/8, 41,583 holes on X₁�
 many, Faltings). The exceptions are special symmetric surfaces (Shioda's Delsarte surfaces reach rank 68 over ℂ(t)),
 whose extra classes are mostly defined over cyclotomic fields, not ℚ. Past the built-in rank, Park–Poonen–Voight–Wood
 predict the curves of rank ≥ r up to height H number H^{(21−r)/24}, finitely many above 21: the records are those few.
+
+**The X₁₁₅₂ lattice in the Grassmannian (2026-12-26, Tom: "Yes, do X₁₁₅₂").** `Vendor/Whole/Dec26/GrassmannCluster/X1152.lean`:
+the job-A lattice `L` (rank 17, det 1152, discriminant group `ℤ/1152`) has a rank-3 partner `T' = [[2,1,1],[1,−2,0],[1,0,−230]]`
+of signature (1, 2) and discriminant form `−q_L` (Sage `genera`); `L ⊕ T'` glued along `ℤ/1152` is even unimodular of signature
+(18, 2), and splitting two hyperbolic planes leaves `E₈ ⊕ E₈` (two root components), so it is the `Gr(3,14)` rung. Lean:
+`x1152_embedding` (explicit primitive embedding, left inverse, complement `T'`), `x1152_in_rung`.

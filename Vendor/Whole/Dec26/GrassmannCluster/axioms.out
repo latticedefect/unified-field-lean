@@ -54,3 +54,6 @@
 'RH.GrassmannCluster.zW_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.e8cube_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GrassmannCluster.rung_chi3_leech' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.x1152_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.IsoZ.embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GrassmannCluster.x1152_in_rung' depends on axioms: [propext, Classical.choice, Quot.sound]
