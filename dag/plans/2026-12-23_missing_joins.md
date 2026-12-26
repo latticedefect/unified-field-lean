@@ -1589,7 +1589,9 @@ Grassmannian: the cell's six axes are a point of `Gr(3, 6)`, and the jitterbug i
 
 **The running** (Tom: "accelerate that electron kinetically e.g. speed it starts to run"; `RH.RunningElectron`). The electron of `ChargedElectron` with a kick: `1/α` is a closed form in the change of rapidity (`loop_eq`), with the rate `1/(3π)`, which
 does not know `α` (`rate`). `Wobble` gets that rate again from the electron's partition function in a magnetic field, whose levels carry `g`
-(`partition`, `rate_is_answer`), and the `g − 2` from the same loop (`wobble`). Not joined: the determinant with the tree's Dirac operator, and the loop on the lattice.
+(`partition`, `rate_is_answer`), and the `g − 2` from the same loop (`wobble`). `WilsonZeta` joins it to the Wilson loops: `x coth x` is
+`RH.YangMillsTheta.heatTrace` over every area with an area law whose tension is the field (`electron_is_torus`), so the rate of `α` is `2ζ(2)/π³` (`rate_is_zeta`), the first value in `mellin_ymTorus`; the wobble and the light given off at a kick are the
+bent Wilson line (`wobble_is_across`, `bend_is_torus`). The match is of the modes `n²`; the group is SU(2), not U(1). Not joined: the determinant with the tree's Dirac operator, and the loop on the lattice.
 
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
