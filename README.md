@@ -378,7 +378,11 @@ same object:
   most `x` keeps the Dedekind zeta function free of zeros right of `½` (`ne_zero_of_lcmBoundK`), and over ℚ it is the
   Riemann hypothesis (`lcmBound_iff_psiBound`, `riemannHypothesis_of_psi_sub_le`). Von Koch's converse is proved from
   OpenAI's explicit formula, so the bounds hold: over ℚ (`RH.RankCircuitsRH.psiBound`, `lcmBound`, `pnt_effective`) and
-  over every Galois number field (`psiBoundK_galois`, `lcmBoundK_galois`).
+  over every Galois number field (`psiBoundK_galois`, `lcmBoundK_galois`). For a field that is not Galois OpenAI's ζ_K
+  machinery does not apply, and the route through the explicit formula (`RH.NFExplicit`, `Vendor/Whole/Dec26/NFExplicit`)
+  now has its zero density for every `K` with no hypothesis: `#{ρ : 0 < β < 1, |γ − t| ≤ 1} ≤ C log(|t| + 2)`
+  (`zero_density`, Jensen's count on the disc of radius 2.57 at `2 + it`, from Alpöge's polynomial growth on `Re s ≥ −½`
+  and `|ζ_K(2 + it)| ≥ e^{−M}` from `ζ_K = exp L(Λ_K/log)`), so `Σ_{|γ| ≤ T} 1/|ρ| = O(log² T)`.
 - **The `L`-series of an elliptic curve, from its primes.** Mathlib's `L`-series of an elliptic curve over ℚ is the
   product of its local factors (`hasProd_localFactor_lSeries`); every curve is presented by the densities of its primes
   (`exists_presentation`); and the logarithmic derivative of the Euler product is minus the sum over the primes of

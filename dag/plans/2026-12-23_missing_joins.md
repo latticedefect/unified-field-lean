@@ -1565,3 +1565,24 @@ lattice (`gr38_is_frame`), and each Plücker coordinate goes to the root of the 
 the fan triangulation of `RH.PositiveGeometry`'s `Tri`; at its frieze point every fan diagonal is 1 (`fan_diagonals_one`), and
 on its interior vertices the lens form `RH.LensIndex.rowForm` is the `Gr(2, n)` cluster lattice `A_{n−3}` (`fan_lens_form`).
 Not joined: other triangulations' quivers (flips as mutations), which need the diagonals of a `Tri`.
+
+## 36. Von Koch for every number field: the zero density, 2026-12-26
+
+Tom: "Close both nodes", "Build explicit_formula for ψ_K and zero_density by Jensen, closing von Koch for K". Searched first:
+von Koch's converse is proved for every Galois `K` (`RH.RankCircuitsRH.psiBoundK_galois`, `lcmBoundK_galois`, from OpenAI's
+RankCircuits `Zeta.psi_effective`, whose ζ_K machinery assumes `[IsGalois ℚ K]`); the record's `RH.ExplicitPull.psi_grh_bound`
+pulls Alpöge's outside `explicit_formula_closed` for Dirichlet characters, a tree (`.lake/alpo`) no longer on disk; Alpöge's
+port `Ports/AlpogeZeros` has, for every `K`, the growth of `(s − 1) ζ_K` on `Re s ≥ −½` (`v648205.w931557`), `ζ_K = exp L(Λ_K/log)`
+(`v648205.v481545.w190263`), `Λ_K ≤ [K:ℚ] Λ` (`w485372`), and a Phragmén–Lindelöf lemma (`w251896`); InputJoins has Hecke's
+functional equation (`completedDedekind_one_sub`) and ERH (`RH.AlpogePortErh.erh`) for every `K`; Zeta23 has Jensen's count with
+the partial fraction for any `f` on a disc (`logDeriv_partial_fraction_disk`).
+
+- *The zero density* (`Vendor/Whole/Dec26/NFExplicit/ZeroDensity.lean`): `continuation_growth`, `dedekindZeta_lower`,
+  **`zero_density`** (`countNear g t ≤ C log(|t| + 2)` for every `K`, every continuation, no hypothesis). The node of the intake
+  skeleton, whose definitions and proved links are now in the build (`NFExplicitDefs.lean`). With `recip_bound_of_density`:
+  `Σ_{|γ| ≤ T} 1/|ρ| ≤ C log² T`.
+
+**Not written.** The node `explicit_formula` (`ψ_K(x) = x − Σ_{|γ| ≤ x} x^ρ/ρ + O(log² x)`) for `K` not Galois: truncated Perron
+for `Λ_K` (`RH.ZetaDirac.perron_one_term` with the bound near `y = 1`), good heights for `ζ_K′/ζ_K` (the partial fraction of the
+same disc lemma), the left edge at `Re s = −½` (growth on `Re s ≥ −3/2` by Phragmén–Lindelöf, the Γ-factors exact there), the
+residues `−m_ρ (x^ρ − 1)/ρ`, `−m₀ log x`, `x − 1` of `(1/(s − 1) − g′/g)(x^s − 1)/s`.
