@@ -13721,6 +13721,7 @@ import Vendor.Whole.Dec26.EichlerW2.RootNumber
 import Vendor.Whole.Dec26.LongWaveFricke.LongWaveFricke
 import Vendor.Whole.Dec26.RootInputs.Now
 import Vendor.Whole.Dec26.RootInputs.BornIsRamanujan
+import Vendor.Whole.Dec26.RootInputs.PrimeSumDoor
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
