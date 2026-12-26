@@ -63,3 +63,21 @@ labels shifted by two, and Lisi's three generations are the three legs of the st
   `glue_root_counts` (48 roots in `D₄ ⊕ D₄`, 64 in each glue class, on the list `rootsDbl = e8ShellDbl 1`).
 Fractal: the tree's `RH.InversionPath` (`four_e8_lattice`, `leech_from_fivefold_turn`, `e8_tower_min`) repeats one gluing
 step from four planes to `E₈` to rank `8·4ⁿ`; joining that tower to this seam is not done.
+
+## Deeper and higher: the Gr(3, n) ladder and its transformation (2026-12-26, Tom: "can you go deeper or higher")
+Tool `scripts/positive_lattice/grassmann_ladder.sage` (Sage, stdout). Not in Lean.
+- **Deeper.** Every Gr(3, n) rectangle seed is the 2 × (n − 4) grid: n − 4 columns, each the Gr(3,5) seed (`A₂`, the
+  hexagonal lattice), joined by one column seam; or two rows, each the Gr(2, n − 1) seed (`A_{n−4}`). The atom is `A₂`.
+- **Higher, one rule.** The all-plus quasi-Cartan form `2I + |B|` of the grid (the positive companion of `Gr(3,8)`, `A38`):
+  n = 5, 6, 7, 8: `A₂, D₄, E₆, E₈` (positive definite, det 3, 4, 3, 1); n = 9: semidefinite, det 0, two null directions (the
+  elliptic `E₈^(1,1)`); n = 10: signature (10, 2), det 1; then wild (`is_mutation_finite` false from n = 10).
+- **The transformation.** The determinants obey `d_b = 2d_{b−1} − 2d_{b−2} + d_{b−3}`, characteristic polynomial
+  `(x − 1)(x² − x + 1)`, the sixth cyclotomic factor: 3, 4, 3, 1, 0, 1, repeating with period 6 in n, and each period adds
+  two negative directions (checked n = 5…22, 26).
+- **The det-1 rungs** n = 6χ + 2 = 8, 14, 20, 26 are even, unimodular, of signature (10χ − 2, 2χ − 2): `II_{10χ−2, 2χ−2}`,
+  which up to sign is Shioda's frame lattice `⟨O, F⟩^⊥` of an elliptic surface with Euler characteristic χ (χ = 1: `E₈`, the
+  rational surface; χ = 2: `II_{18,2}`, the period lattice of elliptic K3 surfaces; χ = 3, 4: `II_{28,4}`, `II_{38,6}`).
+  Six more particles is one more unit of χ: the room `10χ − 2` (the Shioda–Tate ceiling of the maze) grows by 10 and the
+  negative part `2χ − 2` (two real directions per holomorphic 2-form, the maze's cost per point) grows by 2. The
+  transitions n = 6χ + 3 (9, 15, 21) are where the form degenerates on the way. The match with the frame lattice is by the
+  classification of even unimodular lattices (signature fixes them), not a map from Gr(3, n) to a surface.
