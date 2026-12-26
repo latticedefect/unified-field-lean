@@ -6,10 +6,61 @@ import Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare
 /-!
 # Spikes in vacuum Gowdy space-times (Coley's P15)
 
-(work in progress)
+A. A. Coley, *Open problems in mathematical physics* (arXiv:1710.02105), P15: "Prove the existence of spikes and determine their
+effect on any eventual generic singularity proofs."
+
+A **spike** is a point `θ₀` of space at which the asymptotic velocity of the singularity, `θ ↦ lim_{τ→∞}` of the velocity of
+the point `(Q, e^(−P))` of the half-plane, is discontinuous. It is **false** if the jump is only in `lim P_τ`, which changes sign
+under an isometry of the half-plane (a relabelling of the two Killing cycles of the torus), and **true** if the jump is in the
+hyperbolic speed `√(P_τ² + e^(2P) Q_τ²)`, which no isometry changes (`speedSq_mob`, `speedSq_rel`).
+
+1. **The Gowdy-to-Ernst transformation**, for every solution on every open set (`ernst_equations`, `ernst_isVacuum`): if
+   `R_θ = e^(2P) Q_τ` and `R_τ = e^(2P−2τ) Q_θ`, then `(τ − P, R, λ + τ − 2P)` is again vacuum; it sends the velocity `v` to
+   `1 − v` and exchanges the velocity term `e^P Q_τ` with the gradient term `e^(P−τ) Q_θ` (`ernst_velocity`). Such an `R`
+   exists on every convex open set, by Mathlib's Poincaré lemma (`exists_ernstPotential`), and is periodic when `P` is periodic
+   and even and `Q` periodic and odd (`ernstPotential_periodic`).
+2. **The speed is invariant** under `z ↦ (az + b)/(cz + d)` and its reflections, `(ad − bc)² = 1` (`speedSq_mob`), hence under
+   every relabelling `WallCrossing.relP B` of the torus (`speedSq_rel`).
+3. **An explicit true spike** on `ℝ⁴`. Kasner `(vτ, 1, v²τ)` → exchange of the cycles (`WallCrossing.swapZ`) → Gowdy-to-Ernst
+   with the potential `2vθ`: the Taub solution (`taubP`, `taubQ`), velocity `1 − v` at every `θ` (`taub_velocity`) → exchange:
+   the false spike (`falseP`, `falseQ`; `false_eq_pullback`: the same space-time, the cycles exchanged) → Gowdy-to-Ernst with the
+   potential `spikeQ`: the true spike (`spikeP`, `spikeQ`, `spikeL`). All four are vacuum for every `v` (`taub_isVacuum`,
+   `false_isVacuum`, `spike_isVacuum`). For `0 < v < 1`: **`spike_velocity`**: at `θ = 0` the velocity tends to `2 − v` and
+   everywhere else to `v`, with `e^P Q_τ → 0` and the speed squared tending to the square; **`spike_true`**, `spike_true_rel`:
+   the same speeds for every isometry and every relabelling; **`false_spike`**: `lim P_τ` of the false spike jumps from `1 − v` to
+   `v − 1`, its speed tends to `(1 − v)²` at every `θ`, and exchanging the cycles back gives the Taub solution;
+   **`spike_not_uniform`**: no uniform convergence on any interval around the spike; **`spike_profile`**: along
+   `θ = c e^(−(1−v)τ)` the velocity tends to `v + 2(1 − v)/(1 + 4v²c²)`; **`spike_decoupling_time`**: the point `θ` is still a
+   fixed distance from its velocity at the time `log(1/|θ|)/(1 − v)`, which tends to `∞` as `θ → 0`.
+4. **A true spike on the circle** (`periodic_spike`). The second mode `Y = mode · ∫₁^τ mode⁻²` of the tree's `mode`
+   (`Gowdy/Example.lean`) solves `Y'' = −e^(−2τ) Y` with `Y' → 1/(2π)` (`tendsto_modeYD`). The same chain from the polarised seed
+   `a Y(τ) cos θ`, `0 < a < 2π`, gives `pFourP a`, `pFourQ a`, `pFourL a`: `C³`, `2π`-periodic, vacuum on `τ > 0`
+   (`pFour_isGowdySolution`, `pFour_isVacuum`), so `bkl_locality_gowdy` (the tree's `points_decouple`) applies and gives the
+   asymptotic velocity `v(θ)` at every point of the circle; `v(0) = 2 − a/(2π)` and `v(θ) = a cos θ/(2π)` for `0 < |θ| < π/2`:
+   `v` and `v²` are discontinuous at `0`. `periodic_spike_true`: the same speeds in every chart of the torus.
+
+Used by name: `Gowdy.{gowdy_isVacuum_iff, FieldEquations, LambdaEquations, waveP, waveQ, density, flux, IsGowdySolution,
+FreeLimit, coneF, tendsto_center, late, isOpen_late, pt, hasDerivAt_tau, hasDerivAt_theta, coordPartial_of_lines, mode, modeD,
+hasDerivAt_mode, hasDerivAt_modeD, contDiff_mode, contDiff_time, coordPartial_time, exp_two, exp_neg_two}`,
+`WallCrossing.{relP, relQ, relN, swapZ, cycleChart, pullback_cycleChart, flip_swapZ, rel_equations_iff, contDiffAt_relP,
+contDiffAt_relQ, real_det_sq}` (the exchange of the cycles is the tree's inversion), `RH.ColeyProblems.bkl_locality_gowdy`,
+Mathlib's `Convex.exists_forall_hasFDerivAt_of_fderiv_symmetric`. New: everything else.
+
+**Triviality check.** Not true by construction: the vacuum equations are derived from Kasner's through `rel_equations_iff` and
+`ernst_equations`, and each Ernst potential is checked from the derivatives (or obtained from the Poincaré lemma, with its
+closedness proved from the second field equation); the limits are limits of explicit functions, and the discontinuity is two
+different limits, `2 − v` against `v`. Not vacuous: `0 < v < 1` and `0 < a < 2π` are satisfiable, the vacuum theorems hold for
+every `v`, and the periodic `v(θ)` comes from the tree's theorem. Not the same expression twice: the false spike's speed equals
+the Taub speed by `speedSq_rel` (that identity is the point: the false spike is a relabelling); the true spike's speed is a
+different function. What was put in: the construction is chosen to make spikes (Rendall and Weaver's transformations; the
+explicit one is Lim's family); the explicit spike lives on `θ ∈ ℝ`, not on a circle; the periodic one has its last potential by
+existence only; only the spike at `θ = 0` is stated (by the same computation there is one at `θ = π`). Not here: open sets of
+initial data and Ringström's theorem that generic T³ Gowdy data have finitely many spikes; curvature blow-up at the spike.
 -/
 
 set_option autoImplicit false
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
 
 -- as in `WallCrossing.lean`: a port in the import chain makes these global instances.
 attribute [-instance] Classical.decEq Classical.propDecidable
@@ -859,7 +910,7 @@ theorem false_spike (hv0 : 0 < v) (hv1 : v < 1) (θ : ℝ) :
 
 /-- **No uniform convergence near the spike**: on every interval `(−δ, δ)` the velocity `P_τ(τ, ·)` does not converge
 uniformly to its limit as `τ → ∞`. -/
-theorem spike_not_uniform (hv0 : 0 < v) (hv1 : v < 1) {δ : ℝ} (hδ : 0 < δ) :
+theorem spike_not_uniform (hv1 : v ≠ 1) {δ : ℝ} (hδ : 0 < δ) :
     ¬ TendstoUniformlyOn (fun t θ => coordPartial 0 (spikeP v) (pt t θ)) (spikeVel v) atTop (Ioo (-δ) δ) := by
   intro h
   have hc : ∀ t, ContinuousOn (fun θ => coordPartial 0 (spikeP v) (pt t θ)) (Ioo (-δ) δ) := by
@@ -873,13 +924,13 @@ theorem spike_not_uniform (hv0 : 0 < v) (hv1 : v < 1) {δ : ℝ} (hδ : 0 < δ) 
       continuous_const.add (continuous_const.div (by fun_prop) hpos)
     exact this.continuousOn
   have hcont := h.continuousOn (Frequently.of_forall hc)
-  exact (spikeVel_discontinuous v hv1.ne).1 (hcont.continuousAt (Ioo_mem_nhds (neg_lt_zero.2 hδ) hδ))
+  exact (spikeVel_discontinuous v hv1).1 (hcont.continuousAt (Ioo_mem_nhds (neg_lt_zero.2 hδ) hδ))
 
 /-! ### The shape of the spike, and its decoupling time -/
 
 /-- **The profile of the spike.** Along `θ = c e^(−(1−v)τ)` the velocity tends to `v + 2(1 − v)/(1 + 4v²c²)`: it runs from
 `2 − v` at `c = 0` to `v` as `|c| → ∞`. The spike shrinks like `e^(−(1−v)τ)`, more slowly than the light cone `e^(−τ)`. -/
-theorem spike_profile (hv0 : 0 < v) (hv1 : v < 1) (c : ℝ) :
+theorem spike_profile (hv0 : 0 < v) (c : ℝ) :
     Tendsto (fun t => coordPartial 0 (spikeP v) (pt t (c * eb v t))) atTop
       (𝓝 (v + 2 * (1 - v) / (1 + 4 * v ^ 2 * c ^ 2))) := by
   have ha := tendsto_ea v hv0
@@ -1064,8 +1115,7 @@ theorem partial0_symm {F : Coord 2 → ℝ} {T0 t y y' c : ℝ} (ht : T0 < t) (h
   exact h1.unique (h2.congr_of_eventuallyEq hev)
 
 /-- **An Ernst potential of a periodic solution with `P` even and `Q` odd in `θ` is periodic.** -/
-theorem ernstPotential_periodic {R : Coord 2 → ℝ} {T0 ℓ : ℝ} (hP : ∀ r ∈ late T0, DifferentiableAt ℝ P r)
-    (hQ : ∀ r ∈ late T0, DifferentiableAt ℝ Q r) (hRd : ∀ r ∈ late T0, DifferentiableAt ℝ R r)
+theorem ernstPotential_periodic {R : Coord 2 → ℝ} {T0 ℓ : ℝ} (hQ : ∀ r ∈ late T0, DifferentiableAt ℝ Q r) (hRd : ∀ r ∈ late T0, DifferentiableAt ℝ R r)
     (hR : IsErnstPotential P Q R (late T0))
     (perP : ∀ t x, T0 < t → P (pt t (x + ℓ)) = P (pt t x)) (perQ : ∀ t x, T0 < t → Q (pt t (x + ℓ)) = Q (pt t x))
     (evP : ∀ t x, T0 < t → P (pt t (-x)) = P (pt t x)) (oddQ : ∀ t x, T0 < t → Q (pt t (-x)) = -Q (pt t x)) :
@@ -1515,6 +1565,341 @@ theorem seed_equations :
   · simp only [density, (seedL_partial a hr).1, (seed_partial a hr).1, (seed_partial a hr).2, kasQ_partial]; ring
   · simp only [flux, (seedL_partial a hr).2, (seed_partial a hr).1, (seed_partial a hr).2, kasQ_partial]; ring
 
+/-! ### The first Ernst potential, `2a Y'(τ) sin θ` -/
+
+theorem pTwoQ_partial {r : Coord 2} (hr : 0 < r 0) :
+    coordPartial 0 (pTwoQ a) r = -(2 * a * (Real.exp (-2 * r 0) * modeY (r 0)) * Real.sin (r 1)) ∧
+      coordPartial 1 (pTwoQ a) r = 2 * a * modeYD (r 0) * Real.cos (r 1) := by
+  refine coordPartial_of_lines (d1 (contDiffAt_pTwoQ a 1 hr)) ?_ ?_
+  · exact (((hasDerivAt_modeYD hr).const_mul (2 * a)).mul_const (Real.sin (r 1))).congr_deriv (by ring)
+  · exact (Real.hasDerivAt_sin (r 1)).const_mul (2 * a * modeYD (r 0))
+
+theorem pot_one_per : IsErnstPotential (pOneP a) (pOneQ a) (pTwoQ a) (late 0) := by
+  intro r hr
+  have hr' : 0 < r 0 := hr
+  have hP0 := d1 (contDiffAt_seedP a 1 hr')
+  have hQ0 : DifferentiableAt ℝ kasQ r := differentiableAt_const _
+  have q0 := relQ_swap_partial hP0 hQ0 0
+  have q1 := relQ_swap_partial hP0 hQ0 1
+  have e2 := exp_two_relP_swap (seedP a) kasQ r
+  simp only [kasQ_partial] at q0 q1
+  have hk : kasQ r = 1 := rfl
+  rw [hk] at q0 q1 e2
+  have hE' : Real.exp (seedP a r) = (Real.exp (-seedP a r))⁻¹ := by rw [Real.exp_neg, inv_inv]
+  have hy := Real.exp_pos (-seedP a r)
+  have hN : 0 < (1 : ℝ) ^ 2 + Real.exp (-seedP a r) ^ 2 := by positivity
+  obtain ⟨s0, s1⟩ := seed_partial a hr'
+  obtain ⟨t0, t1⟩ := pTwoQ_partial a hr'
+  refine ⟨?_, ?_⟩
+  · show coordPartial 1 (pTwoQ a) r = Real.exp (2 * WallCrossing.relP WallCrossing.swapZ (seedP a) kasQ r) *
+      coordPartial 0 (WallCrossing.relQ WallCrossing.swapZ (seedP a) kasQ) r
+    rw [t1, q0, e2, exp_two, s0, hE']
+    field_simp
+    ring
+  · show coordPartial 0 (pTwoQ a) r = Real.exp (2 * WallCrossing.relP WallCrossing.swapZ (seedP a) kasQ r - 2 * r 0) *
+      coordPartial 1 (WallCrossing.relQ WallCrossing.swapZ (seedP a) kasQ) r
+    have hx : Real.exp (2 * WallCrossing.relP WallCrossing.swapZ (seedP a) kasQ r - 2 * r 0) =
+        Real.exp (2 * WallCrossing.relP WallCrossing.swapZ (seedP a) kasQ r) * Real.exp (-r 0) ^ 2 := by
+      rw [show 2 * WallCrossing.relP WallCrossing.swapZ (seedP a) kasQ r - 2 * r 0 =
+        2 * WallCrossing.relP WallCrossing.swapZ (seedP a) kasQ r + -2 * r 0 by ring, Real.exp_add, exp_neg_two]
+    rw [t0, q1, hx, e2, exp_two, exp_neg_two, s1, hE']
+    field_simp
+    ring
+
+/-! ### The chain is vacuum -/
+
+theorem pOne_equations :
+    FieldEquations (pOneP a) (pOneQ a) (late 0) ∧ LambdaEquations (pOneP a) (pOneQ a) (seedL a) (late 0) :=
+  (WallCrossing.rel_equations_iff _ (isOpen_late 0) (fun r hr => c2 (contDiffAt_seedP a 2 hr))
+    (fun _ _ => contDiffAt_const) (fun r hr => c2 (contDiffAt_seedL a 2 hr))).2 (seed_equations a)
+
+theorem pTwo_equations :
+    FieldEquations (pTwoP a) (pTwoQ a) (late 0) ∧ LambdaEquations (pTwoP a) (pTwoQ a) (pTwoL a) (late 0) :=
+  ernst_equations (isOpen_late 0) (fun r hr => c2 (contDiffAt_pOneP a 2 hr)) (fun r hr => c2 (contDiffAt_pOneQ a 2 hr))
+    (fun r hr => d1 (contDiffAt_seedL a 1 hr)) (pot_one_per a) (pOne_equations a).1 (pOne_equations a).2
+
+theorem pThree_equations :
+    FieldEquations (pThreeP a) (pThreeQ a) (late 0) ∧ LambdaEquations (pThreeP a) (pThreeQ a) (pTwoL a) (late 0) :=
+  (WallCrossing.rel_equations_iff _ (isOpen_late 0) (fun r hr => c2 (contDiffAt_pTwoP a 2 hr))
+    (fun r hr => c2 (contDiffAt_pTwoQ a 2 hr)) (fun r hr => c2 (contDiffAt_pTwoL a 2 hr))).2 (pTwo_equations a)
+
+/-- The second Ernst potential exists on `τ > 0` (Poincaré). -/
+theorem pFour_exists :
+    ∃ R : Coord 2 → ℝ, (∀ r ∈ late 0, ContDiffAt ℝ 3 R r) ∧ IsErnstPotential (pThreeP a) (pThreeQ a) R (late 0) :=
+  exists_ernstPotential (isOpen_late 0) (convex_late 0) (fun r hr => c3 (contDiffAt_pThreeP a 3 hr))
+    (fun r hr => c3 (contDiffAt_pThreeQ a 3 hr)) (fun r hr => ((pThree_equations a).1 r hr).2)
+
+/-- **The spike on the circle**, its `Q`: an Ernst potential of the false spikes. -/
+def pFourQ : Coord 2 → ℝ := (pFour_exists a).choose
+/-- Its `P`: `τ` minus that of the false spikes. -/
+def pFourP : Coord 2 → ℝ := ernstP (pThreeP a)
+/-- Its `λ`. -/
+def pFourL : Coord 2 → ℝ := fun r => pTwoL a r + r 0 - 2 * pThreeP a r
+
+theorem pFour_equations :
+    FieldEquations (pFourP a) (pFourQ a) (late 0) ∧ LambdaEquations (pFourP a) (pFourQ a) (pFourL a) (late 0) :=
+  ernst_equations (isOpen_late 0) (fun r hr => c2 (contDiffAt_pThreeP a 2 hr))
+    (fun r hr => c2 (contDiffAt_pThreeQ a 2 hr)) (fun r hr => d1 (contDiffAt_pTwoL a 1 hr))
+    (pFour_exists a).choose_spec.2 (pThree_equations a).1 (pThree_equations a).2
+
+/-! ### Periodicity and parity -/
+
+theorem swap_sym {P Q : Coord 2 → ℝ} {r r' : Coord 2} {c : ℝ} (hc : c ^ 2 = 1) (hP : P r' = P r)
+    (hQ : Q r' = c * Q r) :
+    WallCrossing.relP WallCrossing.swapZ P Q r' = WallCrossing.relP WallCrossing.swapZ P Q r ∧
+      WallCrossing.relQ WallCrossing.swapZ P Q r' = c * WallCrossing.relQ WallCrossing.swapZ P Q r := by
+  rw [relP_swap, relP_swap, relQ_swap, relQ_swap, hP, hQ, mul_pow, hc, one_mul]
+  exact ⟨rfl, by ring⟩
+
+theorem seedP_sym (t x : ℝ) : seedP a (pt t (x + 2 * Real.pi)) = seedP a (pt t x) ∧
+    seedP a (pt t (-x)) = seedP a (pt t x) := by
+  simp [seedP, Real.cos_add_two_pi, Real.cos_neg]
+
+theorem pTwoQ_sym (t x : ℝ) : pTwoQ a (pt t (x + 2 * Real.pi)) = 1 * pTwoQ a (pt t x) ∧
+    pTwoQ a (pt t (-x)) = -1 * pTwoQ a (pt t x) := by
+  simp [pTwoQ, Real.sin_add_two_pi, Real.sin_neg]
+
+theorem pOneP_sym (t x : ℝ) : pOneP a (pt t (x + 2 * Real.pi)) = pOneP a (pt t x) ∧
+    pOneP a (pt t (-x)) = pOneP a (pt t x) :=
+  ⟨(swap_sym (c := 1) (by norm_num) (seedP_sym a t x).1 (by simp [kasQ])).1,
+    (swap_sym (c := 1) (by norm_num) (seedP_sym a t x).2 (by simp [kasQ])).1⟩
+
+theorem pTwoP_sym (t x : ℝ) : pTwoP a (pt t (x + 2 * Real.pi)) = pTwoP a (pt t x) ∧
+    pTwoP a (pt t (-x)) = pTwoP a (pt t x) := by
+  refine ⟨?_, ?_⟩ <;> simp only [pTwoP, ernstP, pt_zero, (pOneP_sym a t x).1, (pOneP_sym a t x).2]
+
+theorem pThree_sym (t x : ℝ) :
+    pThreeP a (pt t (x + 2 * Real.pi)) = pThreeP a (pt t x) ∧ pThreeQ a (pt t (x + 2 * Real.pi)) = pThreeQ a (pt t x) ∧
+      pThreeP a (pt t (-x)) = pThreeP a (pt t x) ∧ pThreeQ a (pt t (-x)) = -pThreeQ a (pt t x) := by
+  obtain ⟨h1, h2⟩ := swap_sym (c := 1) (by norm_num) (pTwoP_sym a t x).1 (pTwoQ_sym a t x).1
+  obtain ⟨h3, h4⟩ := swap_sym (c := -1) (by norm_num) (pTwoP_sym a t x).2 (pTwoQ_sym a t x).2
+  exact ⟨h1, by rw [pThreeQ, h2, one_mul], h3, by rw [pThreeQ, h4, neg_one_mul]⟩
+
+theorem pFourQ_per (t x : ℝ) (ht : 0 < t) : pFourQ a (pt t (x + 2 * Real.pi)) = pFourQ a (pt t x) :=
+  ernstPotential_periodic (P := pThreeP a) (Q := pThreeQ a) (fun r hr => d1 (contDiffAt_pThreeQ a 1 hr))
+    (fun r hr => ((pFour_exists a).choose_spec.1 r hr).differentiableAt (by norm_num)) (pFour_exists a).choose_spec.2
+    (fun t x _ => (pThree_sym a t x).1) (fun t x _ => (pThree_sym a t x).2.1) (fun t x _ => (pThree_sym a t x).2.2.1)
+    (fun t x _ => (pThree_sym a t x).2.2.2) t x ht
+
+theorem pFourP_per (t x : ℝ) : pFourP a (pt t (x + 2 * Real.pi)) = pFourP a (pt t x) := by
+  simp only [pFourP, ernstP, pt_zero, (pThree_sym a t x).1]
+
+theorem pFourL_per (t x : ℝ) : pFourL a (pt t (x + 2 * Real.pi)) = pFourL a (pt t x) := by
+  simp only [pFourL, pTwoL, seedL, pt_zero, pt_one, (pOneP_sym a t x).1, (pThree_sym a t x).1, Real.cos_add_two_pi]
+
+/-- **The spike on the circle is a T³ Gowdy solution**: `C³`, `2π`-periodic in `θ`, solving the field equations on
+`τ > 0`; so the tree's `asymptotic_velocity` applies to it. -/
+theorem pFour_isGowdySolution : IsGowdySolution (pFourP a) (pFourQ a) 0 (2 * Real.pi) where
+  pos := Real.two_pi_pos
+  smP r hr := c3 ((contDiffAt_apply ℝ ℝ 0 r).sub (contDiffAt_pThreeP a 3 hr))
+  smQ := (pFour_exists a).choose_spec.1
+  perP t x _ := pFourP_per a t x
+  perQ t x ht := pFourQ_per a t x ht
+  eqs := (pFour_equations a).1
+
+/-- **The spike on the circle solves Einstein's vacuum equations** on `τ > 0`, with all three functions `2π`-periodic. -/
+theorem pFour_isVacuum : IsVacuum (gowdy (pFourP a) (pFourQ a) (pFourL a)) (base ⁻¹' late 0) :=
+  (gowdy_isVacuum_iff (isOpen_late 0) (fun r hr => ((pFour_isGowdySolution a).smP r hr).of_le (by norm_num))
+    (fun r hr => ((pFour_isGowdySolution a).smQ r hr).of_le (by norm_num))
+    (fun r hr => c2 (((contDiffAt_pTwoL a 2 hr).add (contDiffAt_apply ℝ ℝ 0 r)).sub
+      (contDiffAt_const.mul (contDiffAt_pThreeP a 2 hr))))).2 (pFour_equations a)
+
 end periodic
+
+/-! ### The velocity of the spike on the circle -/
+
+section velocity
+
+variable {a : ℝ}
+
+/-- The chain of velocities along `θ`: `P₄_τ = 1 − P₃_τ`, `P₃_τ = P₂_τ + N₂_τ/N₂`, `P₂_τ = 1 − P₁_τ`. -/
+theorem pFour_dtau (θ : ℝ) {t : ℝ} (ht : 0 < t) :
+    coordPartial 0 (pFourP a) (pt t θ) = 1 - (coordPartial 0 (pTwoP a) (pt t θ) +
+      (2 * pTwoQ a (pt t θ) * coordPartial 0 (pTwoQ a) (pt t θ) -
+        2 * Real.exp (-pTwoP a (pt t θ)) ^ 2 * coordPartial 0 (pTwoP a) (pt t θ)) /
+          (pTwoQ a (pt t θ) ^ 2 + Real.exp (-pTwoP a (pt t θ)) ^ 2)) ∧
+    coordPartial 0 (pTwoP a) (pt t θ) = 1 - (a * modeYD t * Real.cos θ +
+      (2 * 1 * 0 - 2 * Real.exp (-(a * modeY t * Real.cos θ)) ^ 2 * (a * modeYD t * Real.cos θ)) /
+        (1 ^ 2 + Real.exp (-(a * modeY t * Real.cos θ)) ^ 2)) ∧
+    pTwoQ a (pt t θ) = 2 * a * modeYD t * Real.sin θ ∧
+    coordPartial 0 (pTwoQ a) (pt t θ) = -(2 * a * (Real.exp (-2 * t) * modeY t) * Real.sin θ) := by
+  have hr : 0 < (pt t θ) 0 := ht
+  have h3 := relP_swap_partial (d1 (contDiffAt_pTwoP a 1 hr)) (d1 (contDiffAt_pTwoQ a 1 hr)) 0
+  have h1 := relP_swap_partial (d1 (contDiffAt_seedP a 1 hr)) (differentiableAt_const (c := (1 : ℝ))) 0
+  have e4 := ernstP_partial (d1 (contDiffAt_pThreeP a 1 hr)) 0
+  have e2 := ernstP_partial (d1 (contDiffAt_pOneP a 1 hr)) 0
+  simp only [if_true] at e4 e2
+  have hs := (seed_partial a hr).1
+  simp only [pt_zero, pt_one] at hs
+  have hq := (pTwoQ_partial a hr).1
+  simp only [pt_zero, pt_one] at hq
+  refine ⟨?_, ?_, by simp [pTwoQ], hq⟩
+  · rw [show pFourP a = ernstP (pThreeP a) from rfl, e4, show pThreeP a =
+      WallCrossing.relP WallCrossing.swapZ (pTwoP a) (pTwoQ a) from rfl, h3]
+  · rw [show pTwoP a = ernstP (pOneP a) from rfl, e2, show pOneP a =
+      WallCrossing.relP WallCrossing.swapZ (seedP a) kasQ from rfl]
+    have h1' := h1
+    simp only [coordPartial_const] at h1'
+    rw [show (kasQ : Coord 2 → ℝ) = fun _ => (1 : ℝ) from rfl, h1', hs]
+    simp [seedP]
+
+theorem tendsto_seed_vel (θ : ℝ) :
+    Tendsto (fun t => a * modeYD t * Real.cos θ) atTop (𝓝 (a * Real.cos θ / (2 * Real.pi))) := by
+  have := (tendsto_modeYD.const_mul a).mul_const (Real.cos θ)
+  convert this using 2
+  ring
+
+theorem tendsto_P2_vel {θ : ℝ} (ha0 : 0 < a) (hc : 0 < Real.cos θ) :
+    Tendsto (fun t => coordPartial 0 (pTwoP a) (pt t θ)) atTop (𝓝 (1 - a * Real.cos θ / (2 * Real.pi))) := by
+  have hy : Tendsto (fun t => Real.exp (-(a * modeY t * Real.cos θ))) atTop (𝓝 0) := by
+    have h := tendsto_modeY.const_mul_atTop (mul_pos ha0 hc)
+    refine (Real.tendsto_exp_neg_atTop_nhds_zero.comp h).congr fun t => ?_
+    simp only [Function.comp]; ring_nf
+  have hv := tendsto_seed_vel (a := a) θ
+  have h := (tendsto_const_nhds (x := (1 : ℝ))).sub (hv.add (((tendsto_const_nhds (x := 2 * 1 * (0 : ℝ))).sub
+    ((tendsto_const_nhds (x := (2 : ℝ))).mul (hy.pow 2) |>.mul hv)).div
+    ((tendsto_const_nhds (x := (1 : ℝ) ^ 2)).add (hy.pow 2)) (by norm_num)))
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero, zero_mul, sub_zero, add_zero,
+    zero_div, Pi.div_apply] at h
+  refine h.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with t ht
+  rw [(pFour_dtau (a := a) θ ht).2.1]; ring
+
+/-- **At the spike point `θ = 0`**: the velocity tends to `2 − a/(2π)`. -/
+theorem pFour_velocity_zero (ha0 : 0 < a) :
+    Tendsto (fun t => coordPartial 0 (pFourP a) (pt t 0)) atTop (𝓝 (2 - a / (2 * Real.pi))) := by
+  have h := (tendsto_const_nhds (x := (1 : ℝ))).add (tendsto_P2_vel (θ := 0) ha0 (by simp))
+  simp only [Real.cos_zero, mul_one] at h
+  rw [show (2 : ℝ) - a / (2 * Real.pi) = 1 + (1 - a / (2 * Real.pi)) by ring]
+  refine h.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with t ht
+  obtain ⟨e4, -, eQ, -⟩ := pFour_dtau (a := a) 0 ht
+  rw [e4, eQ]
+  have hy := Real.exp_pos (-pTwoP a (pt t 0))
+  simp only [Real.sin_zero, mul_zero, zero_mul, zero_sub, ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true,
+    zero_pow, zero_add]
+  field_simp
+  ring
+
+/-- **Near the spike, `0 < |θ| < π/2`**: the velocity tends to `a cos θ/(2π)`. -/
+theorem pFour_velocity_near (ha0 : 0 < a) (ha1 : a < 2 * Real.pi) {θ : ℝ} (hθ : θ ≠ 0) (hθ2 : |θ| < Real.pi / 2) :
+    Tendsto (fun t => coordPartial 0 (pFourP a) (pt t θ)) atTop (𝓝 (a * Real.cos θ / (2 * Real.pi))) := by
+  have hc : 0 < Real.cos θ := Real.cos_pos_of_mem_Ioo ⟨by linarith [neg_abs_le θ], by linarith [le_abs_self θ]⟩
+  have hsin : Real.sin θ ≠ 0 := by
+    intro h
+    obtain ⟨n, hn⟩ := Real.sin_eq_zero_iff.1 h
+    have hpi := Real.pi_pos
+    have h1 : |(n : ℝ) * Real.pi| < Real.pi / 2 := by rw [hn]; exact hθ2
+    rw [abs_mul, abs_of_pos hpi] at h1
+    have h2 : |(n : ℝ)| < 1 := by nlinarith
+    have h3 : n = 0 := by
+      have : |n| < 1 := by exact_mod_cast h2
+      have := abs_lt.1 this
+      omega
+    rw [h3] at hn; simp at hn; exact hθ hn.symm
+  have hw : 0 < 1 - a * Real.cos θ / (2 * Real.pi) := by
+    have hpi := Real.pi_pos
+    have : a * Real.cos θ < 2 * Real.pi := by nlinarith [Real.cos_le_one θ]
+    rw [sub_pos, div_lt_one (by positivity)]; exact this
+  have hv2 := tendsto_P2_vel (θ := θ) ha0 hc
+  -- `P₂ → ∞` along the line, so `e^(−P₂) → 0`
+  have hP2 : Tendsto (fun t => pTwoP a (pt t θ)) atTop atTop :=
+    tendsto_atTop_of_hasDerivAt (T := 0) hw (fun s hs => hasDerivAt_tau (d1 (contDiffAt_pTwoP a 1 (by exact hs))))
+      hv2
+  have hy2 : Tendsto (fun t => Real.exp (-pTwoP a (pt t θ))) atTop (𝓝 0) :=
+    Real.tendsto_exp_neg_atTop_nhds_zero.comp hP2
+  have hQ : Tendsto (fun t => 2 * a * modeYD t * Real.sin θ) atTop (𝓝 (2 * a * (1 / (2 * Real.pi)) * Real.sin θ)) :=
+    ((tendsto_modeYD.const_mul (2 * a)).mul_const (Real.sin θ))
+  have hdQ : Tendsto (fun t => -(2 * a * (Real.exp (-2 * t) * modeY t) * Real.sin θ)) atTop (𝓝 0) := by
+    have := ((tendsto_exp_modeY.const_mul (2 * a)).mul_const (Real.sin θ)).neg
+    simpa using this
+  have hQ0 : 2 * a * (1 / (2 * Real.pi)) * Real.sin θ ≠ 0 := by
+    have := Real.pi_pos; positivity
+  have h := (tendsto_const_nhds (x := (1 : ℝ))).sub (hv2.add ((((tendsto_const_nhds (x := (2 : ℝ))).mul hQ).mul hdQ |>.sub
+    (((tendsto_const_nhds (x := (2 : ℝ))).mul (hy2.pow 2)).mul hv2)).div ((hQ.pow 2).add (hy2.pow 2))
+      (by simpa using pow_ne_zero 2 hQ0)))
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, mul_zero, zero_mul, sub_zero, add_zero,
+    zero_div, Pi.div_apply] at h
+  rw [show a * Real.cos θ / (2 * Real.pi) = 1 - (1 - a * Real.cos θ / (2 * Real.pi)) by ring]
+  refine h.congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with t ht
+  obtain ⟨e4, -, eQ, edQ⟩ := pFour_dtau (a := a) θ ht
+  rw [e4, eQ, edQ]
+
+/-- **A true spike on the circle.** For `0 < a < 2π` the space-time `(pFourP a, pFourQ a, pFourL a)` is a T³ Gowdy solution
+(`C³`, `2π`-periodic, vacuum on `τ > 0`), so `bkl_locality_gowdy` (the tree's `points_decouple`) gives it an asymptotic
+velocity `v(θ)` at every point of the circle, with the speed squared tending to `v(θ)²`. That velocity is `2 − a/(2π)` at
+`θ = 0` and `a cos θ/(2π)` for `0 < |θ| < π/2`: it, and the speed, are discontinuous at `θ = 0`. -/
+theorem periodic_spike (ha0 : 0 < a) (ha1 : a < 2 * Real.pi) :
+    IsGowdySolution (pFourP a) (pFourQ a) 0 (2 * Real.pi) ∧
+      IsVacuum (gowdy (pFourP a) (pFourQ a) (pFourL a)) (base ⁻¹' late 0) ∧
+      (∀ t x, 0 < t → pFourL a (pt t (x + 2 * Real.pi)) = pFourL a (pt t x)) ∧
+      ∃ v : ℝ → ℝ, (∀ θ, FreeLimit (pFourP a) (pFourQ a) (v θ) (coneF θ)) ∧
+        (∀ θ, Tendsto (fun t => speedSq (pFourP a) (pFourQ a) (pt t θ)) atTop (𝓝 (v θ ^ 2))) ∧
+        v 0 = 2 - a / (2 * Real.pi) ∧ (∀ θ, θ ≠ 0 → |θ| < Real.pi / 2 → v θ = a * Real.cos θ / (2 * Real.pi)) ∧
+        ¬ ContinuousAt v 0 ∧ ¬ ContinuousAt (fun θ => v θ ^ 2) 0 := by
+  have hG := pFour_isGowdySolution a
+  have hV := pFour_isVacuum a
+  have smL : ∀ r ∈ late 0, ContDiffAt ℝ 2 (pFourL a) r := fun r hr =>
+    c2 (((contDiffAt_pTwoL a 2 hr).add (contDiffAt_apply ℝ ℝ 0 r)).sub (contDiffAt_const.mul (contDiffAt_pThreeP a 2 hr)))
+  obtain ⟨v, hv, -, -⟩ := bkl_locality_gowdy Real.two_pi_pos hG.smP hG.smQ smL hG.perP hG.perQ hV
+  have lim : ∀ θ, Tendsto (fun t => coordPartial 0 (pFourP a) (pt t θ)) atTop (𝓝 (v θ)) := fun θ =>
+    (hv θ).velP.comp (tendsto_center θ)
+  have v0 : v 0 = 2 - a / (2 * Real.pi) := tendsto_nhds_unique (lim 0) (pFour_velocity_zero ha0)
+  have vθ : ∀ θ, θ ≠ 0 → |θ| < Real.pi / 2 → v θ = a * Real.cos θ / (2 * Real.pi) := fun θ h1 h2 =>
+    tendsto_nhds_unique (lim θ) (pFour_velocity_near ha0 ha1 h1 h2)
+  have hpi := Real.pi_pos
+  set c := a / (2 * Real.pi) with hcdef
+  have hc1 : c < 1 := by rw [hcdef, div_lt_one (by positivity)]; exact ha1
+  have hc0 : 0 < c := by positivity
+  -- near `0` the velocity is `c cos θ`, which tends to `c`
+  have hev : ∀ᶠ θ in 𝓝[≠] (0 : ℝ), v θ = a * Real.cos θ / (2 * Real.pi) := by
+    have : ∀ᶠ θ in 𝓝 (0 : ℝ), |θ| < Real.pi / 2 := by
+      have h0 : |(0 : ℝ)| < Real.pi / 2 := by rw [abs_zero]; positivity
+      exact continuous_abs.continuousAt.eventually_lt continuousAt_const h0
+    filter_upwards [nhdsWithin_le_nhds this, self_mem_nhdsWithin] with θ h1 h2 using vθ θ h2 h1
+  have hcos : Tendsto (fun θ => a * Real.cos θ / (2 * Real.pi)) (𝓝[≠] (0 : ℝ)) (𝓝 c) := by
+    have := ((Real.continuous_cos.tendsto 0).const_mul a).div_const (2 * Real.pi)
+    rw [Real.cos_zero, mul_one] at this
+    exact this.mono_left nhdsWithin_le_nhds
+  have hvl : Tendsto v (𝓝[≠] (0 : ℝ)) (𝓝 c) := hcos.congr' (hev.mono fun θ h => h.symm)
+  refine ⟨hG, hV, fun t x _ => pFourL_per a t x, v, hv, fun θ => ?_, v0, vθ, ?_, ?_⟩
+  · have h1 := (hv θ).velP.comp (tendsto_center θ)
+    have h2 := (hv θ).velQ.comp (tendsto_center θ)
+    have h3 := (h1.pow 2).add (h2.pow 2)
+    simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero] at h3
+    refine h3.congr fun t => ?_
+    simp only [Function.comp, speedSq, exp_two]; ring
+  · intro hcont
+    have := tendsto_nhds_unique (hcont.tendsto.mono_left nhdsWithin_le_nhds) hvl
+    rw [v0] at this
+    linarith
+  · intro hcont
+    have := tendsto_nhds_unique (hcont.tendsto.mono_left nhdsWithin_le_nhds) (hvl.pow 2)
+    simp only [v0] at this
+    nlinarith
+
+/-- The speed squared tends to `v²` wherever the tree's `FreeLimit` holds. -/
+theorem freeLimit_speed {P Q : Coord 2 → ℝ} {v θ : ℝ} (h : FreeLimit P Q v (coneF θ)) :
+    Tendsto (fun t => speedSq P Q (pt t θ)) atTop (𝓝 (v ^ 2)) := by
+  have h3 := ((h.velP.comp (tendsto_center θ)).pow 2).add ((h.velQ.comp (tendsto_center θ)).pow 2)
+  simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, add_zero] at h3
+  refine h3.congr fun t => ?_
+  simp only [Function.comp, speedSq, exp_two]; ring
+
+/-- **The spikes on the circle are true**: in every chart `(τ, θ, σ, δ) ↦ (τ, θ, aσ + bδ, cσ + dδ)` of the torus with an integer
+matrix of determinant `±1` (the same space-time, `WallCrossing.pullback_cycleChart`), the speed squared has the same limits
+`v(θ)²`, discontinuous at `θ = 0`. -/
+theorem periodic_spike_true (B : GL (Fin 2) ℤ) {v : ℝ → ℝ}
+    (hv : ∀ θ, FreeLimit (pFourP a) (pFourQ a) (v θ) (coneF θ)) (θ : ℝ) :
+    Tendsto (fun t => speedSq (WallCrossing.relP B (pFourP a) (pFourQ a)) (WallCrossing.relQ B (pFourP a) (pFourQ a))
+      (pt t θ)) atTop (𝓝 (v θ ^ 2)) := by
+  refine (freeLimit_speed (hv θ)).congr' ?_
+  filter_upwards [eventually_gt_atTop 0] with t ht
+  have hG := pFour_isGowdySolution a
+  exact (speedSq_rel B (((hG.smP (pt t θ) ht).differentiableAt (by norm_num)))
+    (((hG.smQ (pt t θ) ht).differentiableAt (by norm_num)))).symm
+
+end velocity
 
 end RH.ColeyProblems

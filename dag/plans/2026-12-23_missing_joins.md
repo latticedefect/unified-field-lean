@@ -1326,4 +1326,11 @@ with `waveEdge` and `noEscape` supplied; PF3, `circle_lambda_law` with `energy_t
 
 **Not in the tree.** OpenAI's catalog (`intake/raw/openai_knp/formalization.yaml`) lists Lean for relativistic Vlasov–Maxwell (P4's
 neighbour), Navier–Stokes and Euler, Liénard cycles (H16) and the Hodge conjecture for CM abelian varieties (M1); none of it is on disk.
-P15 (spikes) is being built on Gowdy by the Rendall–Weaver chain (`ColeyProblems/Spikes.lean`, in progress).
+P15 (spikes) is now proved (`ColeyProblems/Spikes.lean`, 167 theorems, standard axioms, one builder who first sent the table of
+tree hits): the Gowdy-to-Ernst transformation for every solution, joined to the tree's `gowdy_isVacuum_iff` and the cycle exchanges of
+`WallCrossing` (`rel_equations_iff`); the hyperbolic speed invariant under every isometry of the target; an explicit true spike from
+Kasner, and a periodic T³ one to which the tree's `bkl_locality_gowdy` applies (`periodic_spike`). What it teaches: a true spike is the one
+point that missed the curvature bounce. The Taub bounce sends the velocity `w ↦ 2 − w`; at the spike the velocity is `2 − v > 1`, the value
+before the bounce, and every neighbour has `v`. So a generic singularity theorem must be pointwise and allow a set of exceptional points where
+the velocity leaves `(0, 1)` and convergence is not uniform; the decoupling time near the spike grows like `log(1/|θ|)/(1 − v)`, the
+classical counterpart of the `log n` of `no_uniform_time` (a parallel, not a join).

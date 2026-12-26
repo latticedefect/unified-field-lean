@@ -1085,7 +1085,10 @@ same object:
   universes (`bkl_locality_gowdy`); the Mixmaster billiard ergodic and mixing (`bs3_mixmaster`); Hilbert's sixth (i) with
   the central limit theorem and Birkhoff (`h6i_full`); the lattice gap and the area law on one range for every SU(N)
   (`gap_and_area_law`); Simon's BS5, 2D rotors decaying at every coupling (`bs5_rotors`). Two of Coley's 42 are solved as
-  stated and about a dozen on a named class (joins record §31).
+  stated and about a dozen on a named class (joins record §31). P15 is proved: spikes exist. From Kasner, two exchanges of
+  the torus cycles and two Gowdy-to-Ernst steps give a vacuum solution whose velocity is `v` everywhere but one point, where it
+  is `2 − v`, the value before Taub's bounce; the jump survives every isometry (`spike_velocity`, `spike_true`), and a periodic
+  T³ version satisfies the tree's locality theorem with a discontinuous velocity (`periodic_spike`).
 - **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
   two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
   crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's

@@ -3449,3 +3449,22 @@ tree's five Frobenius lemmas, two written out by Euler's criterion and three com
 **Against 10.60.** The Coley files of 10.60 read Kerr's mass and area off its metric; the figures of this section draw the same metric's
 curvature, `48 Re Ψ₂²` across the meridian with its horizons, ergosurface and ring, and the Gauss map relaxing to its measure at
 `(5/6)ⁿ` (`penrose_kerr_komar`, `kerr_censorship`, `bs2B_gauss`).
+
+### 10.62 The night of the 25th, IX: Coley's P15, a true spike
+
+Read 2026-12-25, 23:55 to 00:10, in source (`ColeyProblems/Spikes.lean`, 167 theorems; the 54 of `ColeyProblems/Axioms.lean` on the standard
+axioms). Tom, on Coley's survey: "can we get all the problems in lean that hanve't been solved".
+
+**The picture: a spike is the one point that missed the bounce.** Coley's P15 asks to prove that spikes exist. Spikes are proved here for vacuum
+Gowdy space-times, from the tree's own equations. Two moves of the Gowdy fields keep Einstein's equations: the exchange of the two cycles of the
+torus (`WallCrossing`) and the Gowdy-to-Ernst transformation, written here for every solution (`ernst_equations`; its potential exists on every
+convex set by the Poincaré lemma, `exists_ernstPotential`). Starting from Kasner, exchange, transform, exchange, transform: the second step is
+Taub's bounce, which sends the velocity `w` to `2 − w`; the last is a vacuum solution whose velocity tends to `v` at every point but one, and to
+`2 − v` at that one (`spike_velocity`). The jump is in the hyperbolic speed, which no isometry of the target and no relabelling of the torus can
+remove (`speedSq_mob`, `spike_true`), so it is a true spike; the false spike one step earlier is a relabelling of Taub (`false_spike`). On the
+circle, the same chain from a polarised seed gives a T³ Gowdy solution with `v(0) = 2 − a/2π` and `v(θ) = a cos θ/2π` beside it, to which the
+tree's locality theorem applies (`periodic_spike`): the velocity exists at every point, and is discontinuous. Near the spike the convergence is
+not uniform (`spike_not_uniform`), the spike narrows like `e^{−(1−v)τ}`, wider than the light cone (`spike_profile`), and a point at distance `θ`
+decouples only after a time `log(1/|θ|)/(1 − v)` (`spike_decoupling_time`). For the generic singularity: the BKL locality of P14 holds point by
+point, but not uniformly, and the velocity can leave `(0, 1)` at isolated points. Known (Rendall–Weaver 2001; Lim's explicit family); new in the
+tree, derived from its Gowdy metric.

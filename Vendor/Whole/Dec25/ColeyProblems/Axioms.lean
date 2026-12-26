@@ -5,6 +5,7 @@ import Vendor.Whole.Dec25.ColeyProblems.Families
 import Vendor.Whole.Dec25.ColeyProblems.Ergodic
 import Vendor.Whole.Dec25.ColeyProblems.KerrMetric
 import Vendor.Whole.Dec25.ColeyProblems.Joins
+import Vendor.Whole.Dec25.ColeyProblems.Spikes
 
 #print axioms RH.ColeyProblems.pastLimitSet_subset
 #print axioms RH.ColeyProblems.ringstrom
@@ -30,3 +31,33 @@ import Vendor.Whole.Dec25.ColeyProblems.Joins
 #print axioms RH.ColeyProblems.gap_and_area_law
 #print axioms RH.ColeyProblems.bs5_rotors
 #print axioms RH.ColeyProblems.bs2B_gauss
+#print axioms RH.ColeyProblems.ernst_equations
+#print axioms RH.ColeyProblems.ernst_isVacuum
+#print axioms RH.ColeyProblems.ernst_velocity
+#print axioms RH.ColeyProblems.speedSq_mob
+#print axioms RH.ColeyProblems.speedSq_rel
+#print axioms RH.ColeyProblems.swap_swap
+#print axioms RH.ColeyProblems.taub_isVacuum
+#print axioms RH.ColeyProblems.false_isVacuum
+#print axioms RH.ColeyProblems.spike_isVacuum
+#print axioms RH.ColeyProblems.false_eq_pullback
+#print axioms RH.ColeyProblems.spike_velocity
+#print axioms RH.ColeyProblems.spikeVel_discontinuous
+#print axioms RH.ColeyProblems.spike_true
+#print axioms RH.ColeyProblems.spike_true_rel
+#print axioms RH.ColeyProblems.taub_velocity
+#print axioms RH.ColeyProblems.false_spike
+#print axioms RH.ColeyProblems.spike_not_uniform
+#print axioms RH.ColeyProblems.spike_profile
+#print axioms RH.ColeyProblems.spike_decoupling_time
+#print axioms RH.ColeyProblems.exists_ernstPotential
+#print axioms RH.ColeyProblems.ernstPotential_periodic
+#print axioms RH.ColeyProblems.ode_contDiffOn
+#print axioms RH.ColeyProblems.tendsto_modeYD
+#print axioms RH.ColeyProblems.tendsto_modeY
+#print axioms RH.ColeyProblems.pFour_isGowdySolution
+#print axioms RH.ColeyProblems.pFour_isVacuum
+#print axioms RH.ColeyProblems.pFour_velocity_zero
+#print axioms RH.ColeyProblems.pFour_velocity_near
+#print axioms RH.ColeyProblems.periodic_spike
+#print axioms RH.ColeyProblems.periodic_spike_true
