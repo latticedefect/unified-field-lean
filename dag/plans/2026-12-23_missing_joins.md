@@ -1576,7 +1576,7 @@ the fan triangulation of `RH.PositiveGeometry`'s `Tri`; at its frieze point ever
 on its interior vertices the lens form `RH.LensIndex.rowForm` is the `Gr(2, n)` cluster lattice `A_{n−3}` (`fan_lens_form`).
 Not joined: other triangulations' quivers (flips as mutations), which need the diagonals of a `Tri`.
 
-## 36. Von Koch for every number field: the zero density, 2026-12-26
+## 36. Von Koch for every number field: the zero density and the Riesz explicit formula, 2026-12-26
 
 Tom: "Close both nodes", "Build explicit_formula for ψ_K and zero_density by Jensen, closing von Koch for K". Searched first:
 von Koch's converse is proved for every Galois `K` (`RH.RankCircuitsRH.psiBoundK_galois`, `lcmBoundK_galois`, from OpenAI's
@@ -1592,10 +1592,26 @@ the partial fraction for any `f` on a disc (`logDeriv_partial_fraction_disk`).
   skeleton, whose definitions and proved links are now in the build (`NFExplicitDefs.lean`). With `recip_bound_of_density`:
   `Σ_{|γ| ≤ T} 1/|ρ| ≤ C log² T`.
 
-**Not written.** The node `explicit_formula` (`ψ_K(x) = x − Σ_{|γ| ≤ x} x^ρ/ρ + O(log² x)`) for `K` not Galois: truncated Perron
-for `Λ_K` (`RH.ZetaDirac.perron_one_term` with the bound near `y = 1`), good heights for `ζ_K′/ζ_K` (the partial fraction of the
-same disc lemma), the left edge at `Re s = −½` (growth on `Re s ≥ −3/2` by Phragmén–Lindelöf, the Γ-factors exact there), the
-residues `−m_ρ (x^ρ − 1)/ρ`, `−m₀ log x`, `x − 1` of `(1/(s − 1) − g′/g)(x^s − 1)/s`.
+- *The two edges* (`LogDerivBound.lean`): the same disc's partial fraction (`disc_data`) gives `|g′/g(¼ + it)| ≤ C log(|t| + 2)`
+  (`logDeriv_left_line`: by ERH for every continuation, `IsContinuation.zero_re`, every zero is at distance `≥ ¼` from the line)
+  and in every `[Y, Y + 1]` a height `T` with `|g′/g(σ ± iT)| ≤ C log²(Y + 2)` on `¼ ≤ σ ≤ 2` (`good_height`: the two discs at
+  `2 ± iY` hold `O(log Y)` zeros, and Zeta23's `exists_far_point` keeps `T` at distance `≥ 1/(2(#S + 1))` from their ordinates).
+- *Von Koch for every `K`* (`RieszVonKoch.lean`): not the sharp node `explicit_formula` but the explicit formula of the Riesz
+  mean `ψ₁(y) = Σ_{n ≤ y} Λ_K(n)(y − n)`. Its Perron integral `RH.PrimeErrors.riesz_perron` converges absolutely, so the
+  truncated Perron formula and its bound near `y = 1` are never needed; `L(Λ_K) = 1/(s − 1) − g′/g` on `Re s > 1`
+  (`RH.NFZeta.deriv_eq_of_convolution`, `RH.NFIdeals.idealCount_mul_log`); OpenAI's `Rectangle.residues` on `[¼, 2] × [−T, T]`
+  at a good height `T ∈ [y³, y³ + 1]`, residues `((x + h)² − x²)/2` at `1` and `−m_ρ ((x + h)^{ρ+1} − x^{ρ+1})/(ρ(ρ + 1))` at a
+  zero (`RH.DensityFunctional.tendsto_sub_mul_logDeriv_of_order`, the order as the residue of `g′/g`). On the left edge the
+  geometric mean of the mean value bound and the trivial one, `|(x + h)^{s+1} − x^{s+1}| ≤ √(2|s + 1| h) (x + h)^{3/4}`, makes
+  the integral converge against `|g′/g| = O(log)`. **`riesz_error`**: `|ψ₁(x + h) − ψ₁(x) − ((x + h)² − x²)/2| ≤
+  C (h √y log² y + √h y^{3/4} + 1)`, `y = x + h`. `ψ_K` increases, so `h ψ_K(x) ≤ ψ₁(x + h) − ψ₁(x) ≤ h ψ_K(x + h)`
+  (`psi1_sub_bounds`), and `h = √x` gives **`psiBoundK_all`** (`|ψ_K(x) − x| ≤ C √x log² x`) and **`lcmBoundK_all`** for every
+  number field. The skeleton's `lcmBoundK_of_criticalLine` holds with its hypotheses (`OpenAICriticalLine`, `HeckeFE`,
+  `FiniteOrder`) unused. 62 theorems in the folder, standard axioms.
+
+What it teaches: the Galois restriction was never in the zeros. ERH for every `K` was already in the tree (Alpöge's port), and
+the only extra input is a count of zeros near each height; the Riesz mean trades one order of smoothing (the `h √y` loss) for an
+absolutely convergent Perron integral, and the monotonicity of `ψ_K` buys that order back.
 
 **And the Leech lattice on the ladder (Tom: "then 2 please"),** `GrassmannCluster/Leech.lean`: the Weyl vector of `E₈³` lifted to
 `E₈³ ⊕ U` is isotropic (`ρ² = 2h(h + 1)`, `h = 30`), and its complement is the tree's Leech lattice

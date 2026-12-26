@@ -1,6 +1,6 @@
 -- COPIED from intake/raw/plans_2026-12-13/nf_explicit/NFExplicit.lean: the definitions and the proved links, without
--- the two `sorry` nodes `zero_density`, `explicit_formula` and the assembly, which are proved in `ZeroDensity.lean`,
--- `ExplicitFormula.lean` and `VonKochK.lean` beside this file.
+-- the two `sorry` nodes `zero_density`, `explicit_formula` and the assembly: `zero_density` is proved in `ZeroDensity.lean`,
+-- and von Koch for every `K` in `RieszVonKoch.lean` (through the Riesz explicit formula, not the sharp node).
 import Vendor.Whole.Dec12.VonKoch.NFVonKoch
 
 /-!
@@ -11,17 +11,18 @@ ideals of norm `≤ x` has `log N(lcm_x) = x + O(√x log² x)`: the arithmetic 
 
 The chain (Davenport ch. 15–17 for `ζ_K`, as in Lang, *Algebraic Number Theory* XVII, and Lagarias–Odlyzko 1977):
 * `HeckeFE K g`, `FiniteOrder g`: Hecke's functional equation for the completed `Λ_K`, and order `1` growth. Hecke 1917.
-  Neither is in Mathlib at the pin nor in the record; OpenAI's statement gives the entire continuation `g` but not these.
-  **Open input.**
+  The skeleton's open inputs; not needed by the proofs beside this file.
 * `zero_density` (node): `#{ρ : |γ − t| ≤ 1} ≤ C log(|t| + 2)`, from `HeckeFE` and `FiniteOrder` by Jensen's formula
-  (Mathlib's `Analysis/Complex/JensenFormula.lean`) and Stirling. **Node, `sorry`.**
+  (Mathlib's `Analysis/Complex/JensenFormula.lean`) and Stirling. Proved in `ZeroDensity.lean` with no hypothesis beyond the
+  continuation (Alpöge's growth on `Re s ≥ −½` and Zeta23's Jensen disc).
 * `recip_bound_of_density` (proved here): the zero density gives `Σ_{|γ| ≤ T} 1/|ρ| ≤ C log² T`.
 * `explicit_formula` (node): `ψ_K(x) = x − Σ_{|γ| ≤ x} x^ρ/ρ + O(log² x)`, the truncated explicit formula at height `T = x`:
-  Perron's formula and the contour shift. **Node, `sorry`.**
+  Perron's formula and the contour shift. Not proved; replaced in `RieszVonKoch.lean` by the explicit formula of the Riesz
+  mean `Σ_{n ≤ y} Λ_K(n)(y − n)` (`riesz_error`), which with the monotonicity of `ψ_K` gives the same bound.
 * `psiBoundK_of_explicit` (proved here): under ERH, `|Σ_{|γ| ≤ x} x^ρ/ρ| ≤ √x Σ 1/|ρ|`, so `|ψ_K(x) − x| ≤ C √x log² x`.
   The same assembly as the record's `RH.ExplicitPull.psi_grh_bound` for Dirichlet characters.
-* `lcmBoundK_of_criticalLine`: OpenAI's `CriticalLine`, with `HeckeFE` and `FiniteOrder` for its continuation, gives
-  `LcmBoundK K` for every number field, through the two nodes.
+* `lcmBoundK_of_criticalLine` (`RieszVonKoch.lean`, hypotheses unused) and `lcmBoundK_all`: `LcmBoundK K` for every number
+  field.
 -/
 
 set_option autoImplicit false
