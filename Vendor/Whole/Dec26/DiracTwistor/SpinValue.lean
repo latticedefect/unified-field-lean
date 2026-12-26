@@ -24,7 +24,7 @@ line `aω = aμ` at zero, `−k/(ν − ½)`, is the sum of the two slopes.
 Along its own curves the law is Painlevé's third equation (`SpinPainleve.lean`). The first-order equation for the values is known: D. Batic, H. Schmid and M. Winklmeier, "On the eigenvalues of the Chandrasekhar–Page angular
 equation", arXiv:math-ph/0402047. New here are the proofs in Lean and the way to it through `D A + A D = Y`, `D Y + Y D = A + 2k`.
 
-What is not here: larger spins, where two bands can touch.
+Every spin, past the point where two bands overlap, is in `GlobalValue.lean`.
 -/
 
 set_option autoImplicit false

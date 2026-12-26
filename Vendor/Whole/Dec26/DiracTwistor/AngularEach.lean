@@ -14,7 +14,7 @@ Tom, 2026-12-26: "push it and chase".
 **What it teaches.** Turning the hole cannot remove a value. The electron's angular equation around a hole of any spin has as many values as around a hole at rest, and the same list labels them. This also gives solutions of
 the angular equations with spin on, which the tree did not have: they are limits of polynomials in `cos θ`.
 
-**Triviality check.** No smallness is assumed. When the bound is large the bands overlap, and the theorem says that each band holds a value, not that they are different; for that see `AngularOne.lean`.
+**Triviality check.** No smallness is assumed. When the bound is large the bands overlap, and the theorem says that each band holds a value, not that they are different; for that see `AngularOne.lean`, and `GlobalValue.lean` for every spin.
 
 The values as functions of `aω` and `aμ` are in `SpinValue.lean`.
 
@@ -32,9 +32,9 @@ open scoped InnerProductSpace ComplexConjugate
 
 variable {a w μ : ℝ}
 
-/-- **A limit of polynomial pairs that satisfies the equation is a regular solution.** -/
-theorem limit_is_solution (m : ℕ) {l : ℝ} {S : Lp Two 2 angν} (hS : S ≠ 0) {s : ℕ → ℂ[X] × ℂ[X]} (h1 : Tendsto (fun n => polι m (s n)) atTop (𝓝 S))
-    (h2 : Tendsto (fun n => polι m (polT m (s n))) atTop (𝓝 ((l : ℂ) • S + spinOp a w μ S))) : ∃ Sm Sp : ℝ → ℂ, AngSol a w ((m + 1 / 2 : ℝ) : ℂ) μ l Sm Sp := by
+/-- **A limit of polynomial pairs that satisfies the equation is a regular solution**, and the limit is its vector. -/
+theorem limit_is_solution_vec (m : ℕ) {l : ℝ} {S : Lp Two 2 angν} (hS : S ≠ 0) {s : ℕ → ℂ[X] × ℂ[X]} (h1 : Tendsto (fun n => polι m (s n)) atTop (𝓝 S))
+    (h2 : Tendsto (fun n => polι m (polT m (s n))) atTop (𝓝 ((l : ℂ) • S + spinOp a w μ S))) : ∃ (Sm Sp : ℝ → ℂ) (h : AngSol a w ((m + 1 / 2 : ℝ) : ℂ) μ l Sm Sp), h.pair.memL.toLp = S := by
   set f := (l : ℂ) • S + spinOp a w μ S with hf
   set h₀ : One := part 0 f with hh0
   set h₁ : One := -flipL (part 1 f) with hh1
@@ -153,7 +153,16 @@ theorem limit_is_solution (m : ℕ) {l : ℝ} {S : Lp Two 2 angν} (hS : S ≠ 0
     rcases le_total θ (Real.pi / 2) with h | h
     · exact solFrom_far m hG2' iG2' (hr θ hθ) (by linarith)
     · linarith [nU θ hθ h]
-  refine ⟨U, V, fun θ hθ => (dU θ hθ).differentiableAt, fun θ hθ => (dV θ hθ).differentiableAt, fun θ hθ => ?_, fun θ hθ => ?_, ?_, ?_⟩
+  suffices sol : AngSol a w ((m + 1 / 2 : ℝ) : ℂ) μ l U V by
+    refine ⟨U, V, sol, Lp.ext ?_⟩
+    filter_upwards [sol.pair.memL.coeFn_toLp, hSae] with t e1 e2
+    rw [e1]
+    ext i; fin_cases i
+    · show ((√(Real.sin t) : ℝ) : ℂ) * U t = S t 0
+      rw [e2.1]
+    · show ((√(Real.sin t) : ℝ) : ℂ) * V t = S t 1
+      rw [e2.2]
+  refine ⟨fun θ hθ => (dU θ hθ).differentiableAt, fun θ hθ => (dV θ hθ).differentiableAt, fun θ hθ => ?_, fun θ hθ => ?_, ?_, ?_⟩
   · rw [angM, (dV θ hθ).deriv]
     simp only [G₁, spin₁]
     push_cast
@@ -173,6 +182,11 @@ theorem limit_is_solution (m : ℕ) {l : ℝ} {S : Lp Two 2 angν} (hS : S ≠ 0
       rw [e1.1, z1, mul_zero]
     · show S t 1 = 0
       rw [e1.2, z2, mul_zero]
+
+theorem limit_is_solution (m : ℕ) {l : ℝ} {S : Lp Two 2 angν} (hS : S ≠ 0) {s : ℕ → ℂ[X] × ℂ[X]} (h1 : Tendsto (fun n => polι m (s n)) atTop (𝓝 S))
+    (h2 : Tendsto (fun n => polι m (polT m (s n))) atTop (𝓝 ((l : ℂ) • S + spinOp a w μ S))) : ∃ Sm Sp : ℝ → ℂ, AngSol a w ((m + 1 / 2 : ℝ) : ℂ) μ l Sm Sp := by
+  obtain ⟨Sm, Sp, h, _⟩ := limit_is_solution_vec m hS h1 h2
+  exact ⟨Sm, Sp, h⟩
 
 /-- The values without spin grow with the degree. -/
 theorem polT_grow (m n : ℕ) (ν : ℝ) (v : ℂ[X] × ℂ[X]) (h0 : v ≠ 0) (h : polT m v = (ν : ℂ) • v) (hv : ∀ y ∈ polF n, ⟪polι m y, polι m v⟫_ℂ = 0) : (n : ℝ) ≤ |ν| := by

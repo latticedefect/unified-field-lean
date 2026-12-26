@@ -1229,7 +1229,10 @@ same object:
   below `½` (`exactly_one`, `only_one`). In that range the value is a differentiable function of the spin: at zero spin its
   slopes are `−4kν/(4ν² − 1)` in `aω` and `−2k/(4ν² − 1)` in `aμ`; it is a square root on the lines `aω = ±aμ`; and along the
   curves of the equation it satisfies it is `−z w′/(2w)` with `w` a solution of Painlevé's third equation (`spinValue_deriv`,
-  `spinValue_slopes`, `spinValue_line`, `spinValue_law`, `spinValue_painleve`). Every body around the hole has
+  `spinValue_slopes`, `spinValue_line`, `spinValue_law`, `spinValue_painleve`). At every spin, however large, the whole numbers
+  go on naming the values one to one and in order: neighbours never touch, though on the line `aω = aμ` the lowest two come as
+  close as one likes, and there the electron's constant passes through zero (`allValue_iff`, `allValue_strictMono`,
+  `gap_closes`, `allValue_vanishes`); the law and Painlevé's equation hold at every spin (`allValue_law`, `allValue_painleve`). Every body around the hole has
   electron waves that solve Dirac's equation exactly near it at every wavelength: the body's radial and polar equations are
   what makes them exist (`short_waves`); with the body's action as their phase they stay slow in a whole region, by one bound for
   every wavelength (`slow_waves`). With mass equal to twist, in imaginary time, the spinning hole is a self-dual vacuum

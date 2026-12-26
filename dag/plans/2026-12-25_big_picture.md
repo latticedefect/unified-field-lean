@@ -3619,7 +3619,9 @@ place. Kerr's hole is a point seen from `ia`; with one hand of curvature only, t
 with any mass and twist is two hands laid over each other, of mass `M + N` and `M − N`, each with its own centre on the axis, and their curvatures add as squares with nothing between them (`kretschmann_kerrNUT`): the spin is the
 distance between the centres. The values move with
 the spin by an algebra of three things, the mass, the energy and the angular momentum, that close among themselves (`Pair.cos`, `Pair.sin`): whole numbers at rest, square roots where the electron is at rest far away (`aω = ±aμ`),
-and Painlevé's third equation in between (`spinValue_painleve`). Open: larger spins; the meaning of `z² ∝ (aω)² − (aμ)²` as the time of that equation.
+and Painlevé's third equation in between (`spinValue_painleve`). This holds at every spin: the whole numbers name the values one to
+one and in order for ever, neighbours come as close as one likes and never touch, because a value has one solution (`allValue_strictMono`, `gap_closes`), and around a fast hole the electron's constant passes through zero
+(`allValue_vanishes`). Open: the meaning of `z² ∝ (aω)² − (aμ)²` as the time of that equation.
 
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
 exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing"). Glued on a sheet by the chance `|⟨ψ, ψ'⟩|²`, which does not

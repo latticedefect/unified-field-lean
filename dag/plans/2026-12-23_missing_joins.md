@@ -1569,6 +1569,10 @@ energy, `D A + A D = Y` and `D Y + Y D = A + 2k`. From these two lines: the exac
 (`spinValue_law`), which is Painlevé's third equation along its curves (`painleve_three`, `curve_exists`). The equation and its reduction are Batic, Schmid and Winklmeier's (math-ph/0402047); the proof from the curved metric's
 angular equation is new in Lean. The tree had no Painlevé equation. `RootIILimit.hasDerivWithinAt_lowest` is the same slope rule for a lowest energy.
 
+**Every spin** (Tom: "larger spins, where neighbouring bands can touch"; `SortedValues`, `AngularSimple`, `GlobalCut`, `GlobalMove`, `GlobalValue`, `GlobalPainleve`). The bands overlap; the values do not meet. On polynomial pairs of
+degree at most `n` the values have an order, by Weyl's inequality (`weyl`) each place moves no faster than the spin, and the limit names every value (`allValue_iff`). Different names are never equal (`allValue_strictMono`), since at a
+pole only one solution is bounded (`one_solution`). On `aω = aμ` two neighbours come as close as one likes (`gap_closes`) and the electron's constant passes through zero (`allValue_vanishes`).
+
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.

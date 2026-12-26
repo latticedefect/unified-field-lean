@@ -15,6 +15,7 @@ import Vendor.Whole.Dec26.DiracTwistor.AngularOne
 import Vendor.Whole.Dec26.DiracTwistor.TwoHands
 import Vendor.Whole.Dec26.DiracTwistor.SlowWaves
 import Vendor.Whole.Dec26.DiracTwistor.SpinPainleve
+import Vendor.Whole.Dec26.DiracTwistor.GlobalPainleve
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -170,3 +171,25 @@ import Vendor.Whole.Dec26.DiracTwistor.SpinPainleve
 #print axioms RH.DiracTwistor.painleve_three
 #print axioms RH.DiracTwistor.curve_exists
 #print axioms RH.DiracTwistor.spinValue_painleve
+#print axioms RH.DiracTwistor.weyl
+#print axioms RH.DiracTwistor.one_solution
+#print axioms RH.DiracTwistor.gv_lipschitz
+#print axioms RH.DiracTwistor.gv_vec
+#print axioms RH.DiracTwistor.gv_strictMono
+#print axioms RH.DiracTwistor.gv_cover
+#print axioms RH.DiracTwistor.solutions_compact
+#print axioms RH.DiracTwistor.gv_deriv
+#print axioms RH.DiracTwistor.allValue_zero
+#print axioms RH.DiracTwistor.allValue_strictMono
+#print axioms RH.DiracTwistor.allValue_lipschitz
+#print axioms RH.DiracTwistor.allValue_iff
+#print axioms RH.DiracTwistor.allValue_eq_spinValue
+#print axioms RH.DiracTwistor.allValue_deriv
+#print axioms RH.DiracTwistor.allValue_law
+#print axioms RH.DiracTwistor.allValue_line
+#print axioms RH.DiracTwistor.allValue_line_zero
+#print axioms RH.DiracTwistor.allValue_vanishes
+#print axioms RH.DiracTwistor.gap_closes
+#print axioms RH.DiracTwistor.painleve_everywhere
+#print axioms RH.DiracTwistor.curve_everywhere
+#print axioms RH.DiracTwistor.allValue_painleve
