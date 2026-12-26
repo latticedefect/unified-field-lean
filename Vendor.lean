@@ -13654,6 +13654,9 @@ import Vendor.Whole.Dec26.DiracTwistor.GlobalCut
 import Vendor.Whole.Dec26.DiracTwistor.GlobalMove
 import Vendor.Whole.Dec26.DiracTwistor.GlobalValue
 import Vendor.Whole.Dec26.DiracTwistor.GlobalPainleve
+import Vendor.Whole.Dec26.DiracTwistor.GlobalFlip
+import Vendor.Whole.Dec26.DiracTwistor.BoundPainleve
+import Vendor.Whole.Dec26.DiracTwistor.BoundZero
 import Vendor.Whole.Dec26.TwinNode.TwinNode
 import Vendor.Whole.Dec26.TwinNode.Pascal
 import Vendor.Whole.Dec26.TwinNode.TrappedLight

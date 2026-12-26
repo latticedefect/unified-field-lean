@@ -17,7 +17,7 @@ own kind. The angular momentum `k` is the constant in that equation. The rest ma
 **Triviality check.** The equation is proved from `spinValue_law`, and the curves exist by the theorem on ordinary differential equations, so the statement is about something. The reduction is known (Batic, Schmid and Winklmeier,
 arXiv:math-ph/0402047); new here is the proof in Lean, from the angular equation of the curved metric to the Painlevé equation.
 
-What is not here: the region `aω < |aμ|`, a bound electron, where `c² < 0`; which solution of Painlevé's equation it is, by its behaviour at `z = 0`, and that it is not one of the classical ones. Larger spins are in `GlobalPainleve.lean`.
+What is not here: which solution of Painlevé's equation it is, by its behaviour at `z = 0`, and that it is not one of the classical ones. Larger spins are in `GlobalPainleve.lean`, the bound electron, `|aω| < |aμ|`, in `BoundPainleve.lean`.
 -/
 
 set_option autoImplicit false

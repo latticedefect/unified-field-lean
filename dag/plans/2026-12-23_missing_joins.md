@@ -1573,6 +1573,11 @@ angular equation is new in Lean. The tree had no Painlevé equation. `RootIILimi
 degree at most `n` the values have an order, by Weyl's inequality (`weyl`) each place moves no faster than the spin, and the limit names every value (`allValue_iff`). Different names are never equal (`allValue_strictMono`), since at a
 pole only one solution is bounded (`one_solution`). On `aω = aμ` two neighbours come as close as one likes (`gap_closes`) and the electron's constant passes through zero (`allValue_vanishes`).
 
+**The bound electron** (Tom: "the bound electron, where aω is below |aμ|"; `GlobalFlip`, `BoundPainleve`, `BoundZero`). For `|aω| < |aμ|` the values solve the same Painlevé equation with one sign changed (`bound_painleve`): what is
+imaginary far from the hole, `√(ω² − μ²)`, is not imaginary in the angular equation. At `ω = μ` the lowest wave is the same for every spin (`threshold_wave`), so its slopes come from the two relations between the means, without an
+integral (`threshold_slopes`). They lead the zero of the constant into the bound region (`bound_vanishes`), and `vanishing_window` says where it can be: the electron turns with the hole, and `|aμ| ≥ |k| + ½`. The tree has superradiance
+for a scalar wave (`RH.KerrSuperradiance`) and had nothing on bound electrons. The next join is the radial pair, which decides the bound energies.
+
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
 Flat space only; the theorems on twistors are Penrose's, new here in Lean.

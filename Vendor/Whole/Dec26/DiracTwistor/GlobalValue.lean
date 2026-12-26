@@ -24,9 +24,9 @@ one, and with it its square, which on short waves is Carter's constant.
 **Triviality check.** The names are given by the order of the values in the finite pieces (`GlobalCut.lean`), and `allValue_iff` says that nothing is left out and nothing added. The kink that the square root would have on the lowest
 line is excluded by `allValue_deriv`: the value goes straight through zero.
 
-Along the curves of the law the values solve Painlevé's third equation at every spin with `|aμ| < aω` (`GlobalPainleve.lean`).
+Along the curves of the law the values solve Painlevé's third equation at every spin with `|aμ| < aω` (`GlobalPainleve.lean`), and at every spin with `|aω| < |aμ|`, the bound electron (`BoundPainleve.lean`).
 
-What is not here: the values away from the lines in closed form; how fast neighbours approach each other off the line; the region `aω < |aμ|` for Painlevé's equation.
+What is not here: the values away from the lines in closed form; how fast neighbours approach each other off the line.
 -/
 
 set_option autoImplicit false

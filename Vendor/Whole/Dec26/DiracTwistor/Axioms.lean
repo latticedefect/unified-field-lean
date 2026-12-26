@@ -16,6 +16,8 @@ import Vendor.Whole.Dec26.DiracTwistor.TwoHands
 import Vendor.Whole.Dec26.DiracTwistor.SlowWaves
 import Vendor.Whole.Dec26.DiracTwistor.SpinPainleve
 import Vendor.Whole.Dec26.DiracTwistor.GlobalPainleve
+import Vendor.Whole.Dec26.DiracTwistor.BoundPainleve
+import Vendor.Whole.Dec26.DiracTwistor.BoundZero
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -193,3 +195,18 @@ import Vendor.Whole.Dec26.DiracTwistor.GlobalPainleve
 #print axioms RH.DiracTwistor.painleve_everywhere
 #print axioms RH.DiracTwistor.curve_everywhere
 #print axioms RH.DiracTwistor.allValue_painleve
+#print axioms RH.DiracTwistor.allValue_continuous
+#print axioms RH.DiracTwistor.value_rigid
+#print axioms RH.DiracTwistor.allValue_turn
+#print axioms RH.DiracTwistor.allValue_flip
+#print axioms RH.DiracTwistor.massless_ne_zero
+#print axioms RH.DiracTwistor.boundPt_sq
+#print axioms RH.DiracTwistor.painleve_bound
+#print axioms RH.DiracTwistor.bound_curve
+#print axioms RH.DiracTwistor.bound_painleve
+#print axioms RH.DiracTwistor.threshold_wave
+#print axioms RH.DiracTwistor.threshold_slopes
+#print axioms RH.DiracTwistor.bound_vanishes
+#print axioms RH.DiracTwistor.meanA_gt
+#print axioms RH.DiracTwistor.vanishing_window
+#print axioms RH.DiracTwistor.vanishing_window'
