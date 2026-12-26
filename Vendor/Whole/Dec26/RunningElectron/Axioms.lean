@@ -1,6 +1,7 @@
 import Vendor.Whole.Dec26.RunningElectron.RunningElectron
 import Vendor.Whole.Dec26.RunningElectron.Wobble
 import Vendor.Whole.Dec26.RunningElectron.WilsonZeta
+import Vendor.Whole.Dec26.RunningElectron.LightTorus
 
 /-! The axioms of `RH.RunningElectron`. -/
 #print axioms RH.RunningElectron.free_cannot
@@ -34,3 +35,15 @@ import Vendor.Whole.Dec26.RunningElectron.WilsonZeta
 #print axioms RH.RunningElectron.wobble_is_across
 #print axioms RH.RunningElectron.bend_is_torus
 #print axioms RH.RunningElectron.loop_is_bend
+#print axioms RH.RunningElectron.bell_top
+#print axioms RH.RunningElectron.flux_integral
+#print axioms RH.RunningElectron.light_flux
+#print axioms RH.RunningElectron.flux_is_level
+#print axioms RH.RunningElectron.levels
+#print axioms RH.RunningElectron.electron_is_light
+#print axioms RH.RunningElectron.run_and_wobble
+#print axioms RH.RunningElectron.unit_drops
+#print axioms RH.RunningElectron.plaquette_rate
+#print axioms RH.RunningElectron.loop_one
+#print axioms RH.RunningElectron.light_eq
+#print axioms RH.RunningElectron.lattice_light

@@ -1591,7 +1591,9 @@ Grassmannian: the cell's six axes are a point of `Gr(3, 6)`, and the jitterbug i
 does not know `α` (`rate`). `Wobble` gets that rate again from the electron's partition function in a magnetic field, whose levels carry `g`
 (`partition`, `rate_is_answer`), and the `g − 2` from the same loop (`wobble`). `WilsonZeta` joins it to the Wilson loops: `x coth x` is
 `RH.YangMillsTheta.heatTrace` over every area with an area law whose tension is the field (`electron_is_torus`), so the rate of `α` is `2ζ(2)/π³` (`rate_is_zeta`), the first value in `mellin_ymTorus`; the wobble and the light given off at a kick are the
-bent Wilson line (`wobble_is_across`, `bend_is_torus`). The match is of the modes `n²`; the group is SU(2), not U(1). Not joined: the determinant with the tree's Dirac operator, and the loop on the lattice.
+bent Wilson line (`wobble_is_across`, `bend_is_torus`). The match is of the modes `n²`; the group is SU(2), not U(1).
+`LightTorus` does it with U(1) (Tom: "Push and chase U(1)"): each unit of flux through light's torus is one level of the electron (`flux_is_level`), `g` is the angle `π(1 − g/2)` (`electron_is_light`), and the torus is the limit of the lattice, through the
+tree's SU(2) limit `tendsto_tsum_weight` (`lattice_light`). `α` is the unit of area there and drops out of a sum over every area (`unit_drops`). Not joined: the determinant with the tree's Dirac operator, and the loop on the lattice.
 
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
