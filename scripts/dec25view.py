@@ -168,11 +168,25 @@ FILES = [D25 + f + '.lean' for f in [
     'PenroseFocusing/HorizonCollapse',
     'WeakCoupling/WallTwist',
     'WeakCoupling/TwoDefects',
-]] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
+    'AbcStacking/CornerWave',
+    'AbcStacking/TwistedNode',
+    'AbcStacking/SpinPrime',
+    'WeakCoupling/TwoTurns',
+    'WeakCoupling/OnePrinciple',
+    'WeakCoupling/FrameNoise',
+]] + ['Vendor/Whole/Dec26/' + f + '.lean' for f in ['GeneratorSquare/Square', 'GeneratorSquare/Walls', 'GeneratorSquare/WheelerDeWitt', 'GeneratorSquare/AnyFamily',
+                                              'TwinNode/TwinNode', 'TwinNode/Pascal']] + ['Vendor/Whole/Dec24/PackingJoins/NiemeierGlue.lean', 'Vendor/Whole/Dec24/FourRows/FourRows.lean'] + \
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
 # every theorem a section of the page names, by its last component; the generator stops if one is missing or not proved
-CITED = ['heckeOp_real_nonneg', 'waves_ferromagnet', 'ferromagnet_without_ramanujan', 'tempered_iff', 'rp_iff_no_bound_magnon', 'uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_time', 'uniformGapW_of_slabLoss', 'four_links',
+CITED = ['lattice_sees_hand', 'leech_sees_hand', 'twelve_good', 'twelve_roots', 'twelve_see_hand', 'colours_make_disc', 'never_balanced', 'hand_from_colours',
+         'clock_bijOn', 'clock_rate', 'rate_is_hand', 'spin_is_colour', 'gas', 'time_reversal', 'silent', 'colour_gas', 'crystal_wave', 'hole_mass', 'mass_primon',
+         'waves_silent', 'spin_is_charge', 'colour_is_charge', 'hole_spin', 'charge_gas', 'spin_gas', 'one_kind_iff', 'tint_rot', 'five_swaps', 'node_colours_iff',
+         'edge_colours_iff', 'gap', 'two_skies', 'node_gas', 'five_is_twin', 'mirror_is_twin', 'twelve_pentagons', 'truncated_sky', 'pascal', 'hexagon_at_infinity',
+         'shell_det', 'time_in_shell_iff', 'collapse_iff', 'horizon_projects', 'one_number', 'generator_sq', 'evolution_generator', 'generator_sq_all', 'walls_resolvent',
+         'RootI_quantised', 'wheelerDeWitt_every', 'wheelerDeWitt_all', 'flux_passes', 'wall_after_blocking', 'shrink_eq_half_turn_sq', 'slip_le', 'loop_is_wilson',
+         'loop_open_of_box', 'box_side_ge', 'two_turns_third', 'two_turn_floor', 'frame_blind', 'action_is_square', 'self_force', 'decode_free', 'undecoded_cost',
+         'heckeOp_real_nonneg', 'waves_ferromagnet', 'ferromagnet_without_ramanujan', 'tempered_iff', 'rp_iff_no_bound_magnon', 'uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_time', 'uniformGapW_of_slabLoss', 'four_links',
          'last_doubling', 'uniformGap_fourteenth', 'uniformGap_two_eighth', 'smallBox_fourteenth', 'smallBox_two_eighth',
          'mk_reaches', 'mk_uniformGapW', 'wilson_le_mkIter', 'decimation_sign', 'wordZ_le_mkIter', 'blocked_flux_area',
          'blocked_charges', 'torusS_deficit_area', 'chargePair_area', 'exists_span', 'area_le_card', 'sum_spanSheets_le',
@@ -503,7 +517,7 @@ h3{font-size:15px;margin:0 0 6px}
 <body>
 <header>
   <h1>New in Lean: 25 December</h1>
-  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#zetaop">ζ's zeros</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#universe">Ricci flow</a><a href="#thresholds">Thresholds</a><a href="#lehmer">Lehmer</a><a href="#vortex">Vortices</a><a href="#positive">Positive geometry</a><a href="#running">The running</a><a href="#coley">Coley's problems</a><a href="#statements">Statements</a></nav>
+  <nav class="sec"><a href="#summary">Summary</a><a href="#range">The gap's range</a><a href="#block">Blocking</a><a href="#charges">Two charges</a><a href="#curve">A curve's zeta</a><a href="#zetaop">ζ's zeros</a><a href="#congruent">Congruent numbers</a><a href="#cyclo">Boost and rotation</a><a href="#codes">Codes</a><a href="#abc">abc</a><a href="#penrose">Penrose</a><a href="#universe">Ricci flow</a><a href="#thresholds">Thresholds</a><a href="#lehmer">Lehmer</a><a href="#vortex">Vortices</a><a href="#positive">Positive geometry</a><a href="#running">The running</a><a href="#coley">Coley's problems</a><a href="#night26">The 26th</a><a href="#statements">Statements</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <div id="tip"></div>
@@ -1211,6 +1225,58 @@ Lee–Yang zero on the circle and a second eigenvalue <span class="mono">3 &gt; 
 wave's profile stays in the band of spin waves, <span class="mono">|a_k| ≤ C(k + 1)p^{k/2}</span>, exactly when <span class="mono">λ² ≤ 4p</span> (<code>tempered_iff</code>), so Ramanujan for the
 waves is the statement that none is a bound magnon (<code>rp_iff_no_bound_magnon</code>): an equivalence, not a proof.</p>
 <div class="stl" data-names="ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i kerr_censorship kerr_trapped_iff_J mp_penrose bkl_locality_gowdy h6i_full bs3_mixmaster horizonArea_eq kretschmann_invariant kerr_kretschmann_weyl penrose_kerr_komar gap_and_area_law bs5_rotors bs2B_gauss ernst_equations exists_ernstPotential speedSq_mob spike_isVacuum spike_velocity spikeVel_discontinuous spike_true false_spike spike_not_uniform spike_profile spike_decoupling_time periodic_spike periodic_spike_true lam_lt satake_lt_wave norm_Hop_lt vacuum_excluded vacuum_every_rung_iff vacuum_every_rung_not_ramanujan symPowBorn_one symTrivial_of_symPowBorn rp_of_symPowBorn ramanujanExponent_of_symPowBorn ramanujanExponent_quarter heckeOp_real_nonneg waves_ferromagnet ferromagnet_without_ramanujan tempered_iff rp_iff_no_bound_magnon"></div></div></section>
+
+<section id="night26"><h2>The night of the 26th: one crystal's colours, a horizon, Root I's evolution, the weak coupling</h2>
+<div class="card"><h3>One crystal's three colours carry a universe's hand, its time, its gas and a hole's spin</h3>
+<p class="note" style="margin-top:0"><b>The hand.</b> For every even self-dual lattice of dimension 24 with <span class="mono">N</span> roots, at the time of a universe's hole,
+<span class="mono">c¹² θ_L = Re(F³)² + (7/12 + N/1728) Im(F³)²</span>, <span class="mono">F = p + ωq + ω²r</span> the stacking peak of its faces: the lattices agree on the part
+without hand and weigh the handed part by their roots, the Leech lattice least, <span class="mono">7/12</span>, three <span class="mono">E₈</span> not at all (<code>lattice_sees_hand</code>,
+<code>leech_sees_hand</code>). Twelve crystals glued by the ternary Golay code are such a lattice, with 72 roots and the weight <span class="mono">5/8</span> (<code>twelve_good</code>,
+<code>twelve_roots</code>, <code>twelve_see_hand</code>). One crystal is enough: with <span class="mono">a</span>, <span class="mono">b</span> the shares of no colour and of a colour,
+<span class="mono">(b(a³ − b³))³ = 27Δ</span>, <span class="mono">0 &lt; b &lt; a</span> at every time, and <span class="mono">27 hand² = 256 (c⁴ b(a³ − b³))³</span> (<code>colours_make_disc</code>,
+<code>never_balanced</code>, <code>hand_from_colours</code>): a universe is handed because its crystal is neither frozen nor balanced.
+<b>The time.</b> The clock <span class="mono">b/a</span> falls strictly from 1 to 0 and takes each value once; its rate is <span class="mono">−(2π/3) b(a³ − b³)/a²</span>, the hand; for Kerr holes
+more spin for the mass is more colour (<code>clock_bijOn</code>, <code>clock_rate</code>, <code>rate_is_hand</code>, <code>spin_is_colour</code>).
+<b>The gas.</b> Over all the times of the holes the share of no colour is <span class="mono">6Γ(s)u^{−s}ζ_{ℚ(ω)}(s)</span>, the partition function of the primes of <span class="mono">ℤ[ω]</span>;
+the flip is <span class="mono">s ↦ 1 − s</span>, a silent tone between the walls has <span class="mono">Re s = ½</span>, and the colour enters only as <span class="mono">(3^s − 1)/2</span> (<code>gas</code>,
+<code>time_reversal</code>, <code>silent</code>, <code>colour_gas</code>). <b>Two corners.</b> That gas is the wave from the cusp, <span class="mono">E*(z, s)</span>, at the corner <span class="mono">ρ</span>, and the
+mass of the holes is the same wave at <span class="mono">i</span>, <span class="mono">4π^{−s}Γ(s)ζ(s)L(χ₄, s)</span>, the gas of <span class="mono">ℤ[i]</span>; Hartnoll and Yang's odd waves vanish at both
+corners (<code>crystal_wave</code>, <code>hole_mass</code>, <code>mass_primon</code>, <code>waves_silent</code>). <b>Two primes.</b> A hole's spin is the charge of 2 in its mass,
+<span class="mono">θ₂² = θ₃(iy/2)² − θ₃(iy)²</span>, and a crystal's colour the charge of 3 in its share of no colour; each charge has the gas of what it is a charge of times
+<span class="mono">(p^s − 1)/(p − 1)</span>, and 2 and 3 are the only primes with one kind of charge (<code>spin_is_charge</code>, <code>colour_is_charge</code>, <code>hole_spin</code>,
+<code>charge_gas</code>, <code>spin_gas</code>, <code>one_kind_iff</code>).</p>
+<p class="note"><b>The node.</b> A sixth of a turn takes each colour to its anticolour, so round a node of five sectors a colour comes back as its anticolour; <span class="mono">n</span>
+triangles round a point, or <span class="mono">n</span> tetrahedra round an edge, carry all the colours each exactly when <span class="mono">n</span> is even; five tetrahedra leave
+<span class="mono">2π − 5 arccos(1/3) = 7.356°</span>; a sky of nodes of six or five has exactly twelve of five; a node of <span class="mono">k</span> sectors has the gas of
+<span class="mono">ℤ[ω]</span> with <span class="mono">k</span> in the place of 6 (<code>tint_rot</code>, <code>five_swaps</code>, <code>node_colours_iff</code>, <code>edge_colours_iff</code>, <code>gap</code>,
+<code>two_skies</code>, <code>node_gas</code>). Seen down <span class="mono">(111)</span>, round a five-fold node the time crystal comes back as its own time reversal, <span class="mono">ABC</span> read as
+<span class="mono">ACB</span>, its twin, as a mirror of the layer does; the soccer ball's twelve pentagons are twelve such nodes, the corners cut off a sky of fives (<code>five_is_twin</code>,
+<code>mirror_is_twin</code>, <code>twelve_pentagons</code>, <code>truncated_sky</code>); and Pascal's line of the hexagon of a node's six neighbours is at infinity (<code>pascal</code>,
+<code>hexagon_at_infinity</code>). That the node is where light is trapped into mass is a reading, with no energy given to it.</p></div>
+<div class="card" style="margin-top:14px"><h3>At the horizon one number flips, collapses and breaks the lens</h3>
+<p class="note" style="margin-top:0">In ingoing Kerr coordinates, which cross the horizon, the surface of one radius has the determinant <span class="mono">−ΔΣ sin²θ</span>: it holds a time
+exactly where <span class="mono">Δ &gt; 0</span>; exactly at a horizon it has a step at right angles to all of it, and the metric sees only the shadow
+<span class="mono">(dθ, dφ − Ω dv)</span> on a two-dimensional sky; and the outgoing light opens, stands still and closes with the sign of <span class="mono">Δ</span> (<code>shell_det</code>,
+<code>time_in_shell_iff</code>, <code>collapse_iff</code>, <code>horizon_projects</code>, <code>one_number</code>). What collapses is the surface that stays at the horizon, not the space
+around it.</p></div>
+<div class="card" style="margin-top:14px"><h3>Root I: the quantised universe evolves by its walls</h3>
+<p class="note" style="margin-top:0">Items 3 and 4 of what stood between the tree and Root I. The closed Laplacian of the table is the square of the generator of the evolution
+plus a quarter, as operators and with the natural domain of the square, for every complete family of waves (<code>generator_sq</code>, <code>evolution_generator</code>,
+<code>generator_sq_all</code>); the walls of the quantised Bianchi IX universe give its resolvent, <span class="mono">(energy² + 5/4 + η) u = f</span>, and the 45 clauses of
+<code>RootI</code> with <code>quantum_walls</code> are one statement (<code>walls_resolvent</code>, <code>RootI_quantised</code>); and every state of finite energy evolves by
+the Wheeler–DeWitt equation <span class="mono">(∂_τ² + Δ − ¼) Φ = 0</span>, not only finite sums of waves (<code>wheelerDeWitt_every</code>, <code>wheelerDeWitt_all</code>). Left:
+that a solution of the whole equation in <span class="mono">s</span>, with the walls' potential, follows this evolution at late times (row B3).</p></div>
+<div class="card" style="margin-top:14px"><h3>The weak coupling: where a wall twist goes after blocking</h3>
+<p class="note" style="margin-top:0">With the links inside a block averaged, the mean current of a twist on a wall is the flux at any depth plus what leaked on the way, and
+from the coarse lattice it is the same (<code>flux_passes</code>, <code>wall_after_blocking</code>); what leaks is a commutator, nothing for U(1), and what a flux loses along its colour
+is exactly half the square of what it turns, so the shrink lags the turn (<code>slip_le</code>, <code>shrink_eq_half_turn_sq</code>). The loop that opens is a Wilson loop, and a box that
+passes the gap's test has opened its loops, so <span class="mono">β &lt; 256 L₀⁸</span> (<code>loop_is_wilson</code>, <code>loop_open_of_box</code>, <code>box_side_ge</code>). Two turns of different
+colour turn the third colour's flux into <span class="mono">½tr P</span> exactly, and averaging two links removes a share of the cost that does not fall as the coupling weakens, for one pair
+of links (<code>two_turns_third</code>, <code>two_turn_floor</code>). Turok's principle for the four-derivative scalar, read on Wilson's lattice: blind to the frame, the action is one square,
+and it acts on itself only through what does not commute (<code>frame_blind</code>, <code>action_is_square</code>, <code>self_force</code>). The noise of the frames is free to undo, and
+costs the whole cell when it is not (<code>decode_free</code>, <code>undecoded_cost</code>); the measured bites after decoding are in <code>FrameNoise.lean</code>, computed, not proved. None of this
+is the gap at weak coupling: step 6 of <code>OnePrinciple.lean</code>, strong at long distance, is open.</p></div>
+</section>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">

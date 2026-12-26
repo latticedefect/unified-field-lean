@@ -3497,3 +3497,89 @@ tree's Hecke Ising models on the circle. Alignment gives the vacuum on top at `p
 profile along that tree is a spin wave of the band exactly when `λ² ≤ 4p` (`tempered_iff`), so Ramanujan is the statement that no wave is a bound
 magnon (`rp_iff_no_bound_magnon`). The chirality and the spin direction are what would change the class of the waves: one hand and a spin `k` make a
 holomorphic form, where Ramanujan is Deligne's theorem; the chiral ABC packing sits at the threefold point of the modular surface.
+
+### 10.65 The night of the 26th, III: one crystal read at one time and over all times; a horizon is one sign; Root I evolves by its walls; Laugesen's zeros are the L² eigenvalues
+
+Read 2026-12-26 in source: `AbcStacking/{ColourHand, TwelveCrystals, ColourClock, HolePrimon, CornerWave, SpinPrime, TwistedNode}`,
+`TwinNode/{TwinNode, Pascal}`, `PenroseFocusing/HorizonCollapse`, `GeneratorSquare/{Square, Walls, WheelerDeWitt, AnyFamily}`,
+`ZetaDirac/{DiracEigen, EigenL2}`, `WeakCoupling/{WallTwist, TwoDefects, TwoTurns, OnePrinciple, FrameNoise}`: 328 theorems in 21 files, every one
+on the standard axioms in the day page's check (3800 theorems in 220 files); and the rank-33 record to its stop (`intake/raw/plans_2026-12-25/rank33_search/NOTES.md`,
+jobs D to I, a computation). Tom: "3 is color … 111 is time and there we have likely our codes", "yeah its a time crystal and chirality abc stacking",
+"blackholes at the end fo time the primon gas", "what we see as a blackhole is collapse of the geometry the flipping and collapse of 4d spacetime to 2D
+spacetime.. the projection is down the light cone lens is broken", "tetrathedral palques ->2d hexagon - 5pental twisted nodes", "isn't there some weird
+thing where you can get a hexagon from just pentagon points", "this is really just about trapping light into mass", "lets look at other parts of the lean
+here explore can we close an open issues", "Prove v ∈ L²", "Follow the wall twist", "its doubleing 16 -32 so target 64", "stop all the runs and lets recalibrate".
+
+**The picture: one crystal, read at one time and over all times.** A layer of the close-packed crystal has three colours, its stacking positions, and at
+a time `y` the shares `a` of no colour and `b` of each colour. Read at one time, the two shares carry a universe's hand and its time. The hand:
+`(b(a³ − b³))³ = 27Δ` (`colours_make_disc`), and `0 < b < a` at every time (`never_balanced`), so a universe is handed exactly because its crystal is never
+frozen out nor balanced (`hand_from_colours`). Lattices of dimension 24 weigh that hand by their roots: every even self-dual one gives
+`c¹² θ_L = Re(F³)² + (7/12 + N/1728) Im(F³)²` (`lattice_sees_hand`), so Leech weighs it least, `7/12`, twelve crystals glued by the ternary Golay code
+`5/8` (`twelve_see_hand`, a lattice with 72 roots, `twelve_good`, `twelve_roots`), and the lattices with 720 roots not at all. The time: `b/a` falls
+strictly from 1 to 0 and its rate is the hand (`clock_bijOn`, `clock_rate`, `rate_is_hand`), and a Kerr hole's spin sets it (`spin_is_colour`). Read over
+all times, the same share is a gas: its Mellin transform is `6Γ(s)u^{−s}ζ_{ℚ(ω)}(s)`, the partition function of the primes of `ℤ[ω]`, silent between the
+walls only on `Re s = ½` (`gas`, `time_reversal`, `silent`), the colour entering only as `(3^s − 1)/2` (`colour_gas`). And that gas is one corner of one
+wave: the Eisenstein series that comes in from the cusp of the billiard table is the colour at `ρ` and a hole's mass at `i`, `4π^{−s}Γ(s)ζ(s)L(χ₄, s)`,
+the gas of `ℤ[i]` (`crystal_wave`, `hole_mass`, `mass_primon`), while Hartnoll and Yang's own odd waves vanish at both corners (`waves_silent`). The two
+complex primon gases of De Clerck, Hartnoll and Yang are the values of one wave at the two corners. Last, the charges: a hole's spin is the charge of the
+prime 2 in its mass, `θ₂² = θ₃(iy/2)² − θ₃(iy)²`, and a crystal's colour the charge of 3 in its share of no colour (`spin_is_charge`, `colour_is_charge`,
+`hole_spin`); each charge has the gas of what it charges times `(p^s − 1)/(p − 1)`, which has no zero right of `Re s = 0`, so the silent tones of spin and
+colour are those of mass and crystal (`charge_gas`, `spin_gas`, `spin_silent`, `colour_silent`); and 2 and 3 are the only primes with one kind of charge
+(`one_kind_iff`), the primes that ramify in `ℤ[i]` and `ℤ[ω]`.
+
+**What it teaches.** Hand, time, gas and spin are four readings of the theta functions of the two lattices with complex multiplication, the square one
+and the hexagonal one, at the corners `i` and `ρ` of the table. Every identity is classical (each file's triviality check says which: Jacobi, the
+Borweins, Epstein and Hecke, Conway and Sloane); the content is that the physics words of the tree, a universe's hand, a hole's mass, spin and time, are
+those functions, so the number theory of `ℤ[i]` and `ℤ[ω]` is the physics of one crystal and one hole. Computed in the gallery, not proved: the wave from the
+cusp, summed from its Fourier series, falls silent at both corners together exactly at ζ's zeros below 32 (14.1347, 21.0220, 25.0109, 30.4249), its other
+silences being those of `L(χ₄)` at `i` and of `L(χ₋₃)` at `ρ`.
+
+**The node.** A sixth of a turn of the layer takes each colour to its anticolour (`tint_rot`); so round a node of five sectors a colour comes back as its
+anticolour (`five_swaps`), triangles round a point and tetrahedra round an edge can carry all their colours exactly when there are an even number
+(`node_colours_iff`, `edge_colours_iff`), five tetrahedra leave `7.356°` (`gap`), and a sky of nodes of six or five has exactly twelve of five (`two_skies`).
+Seen down `(111)`, the time axis, round a five-fold node the time crystal comes back as its own time reversal, `ABC` read as `ACB`, its twin, as a mirror of
+the layer does (`five_is_twin`, `mirror_is_twin`); the soccer ball's twelve pentagons are such nodes, the corners cut off a sky of fives (`twelve_pentagons`,
+`truncated_sky`); and the hexagon of a node's six neighbours has its Pascal line at infinity (`pascal`, `hexagon_at_infinity`). A reading, not in the
+files: the sixth of a turn is multiplication by the unit `−ω²`, which is `−1` modulo `√−3`, so the twist at an odd node is the same fact as the prime 3
+having one kind of charge. That the node traps light into mass is Tom's reading; the files give the node no energy.
+
+**A horizon is one sign.** In ingoing Kerr coordinates the surface of one radius has the determinant `−ΔΣ sin²θ` (`shell_det`): it holds a time exactly
+where `Δ > 0` (`time_in_shell_iff`), it has a direction at right angles to all of it exactly where `Δ = 0` (`collapse_iff`), and there the metric sees only
+the shadow `(dθ, dφ − Ω dv)` on a two-dimensional sky (`horizon_projects`); the outgoing light opens, stands still and closes with the same sign
+(`one_number`). Tom's sentence, read against the proof: the projection down the light cone and the broken lens are theorems; what loses its dimensions is
+the surface that stays at the horizon, a two-dimensional sky with no time, not a two-dimensional space-time, and the metric itself is regular there.
+
+**Root I evolves by its walls.** Items 3 and 4 of what stood between the tree and Root I. The closed Laplacian of the table is the square of the
+evolution's generator plus a quarter, as operators and with the natural domain of the square (`generator_sq`, `evolution_generator`), for every complete
+family of waves (`generator_sq_all`, after `heckeWave_const_mul`); the walls of the quantised Bianchi IX universe give the resolvent of that square,
+`(energy² + 5/4 + η) u = f`, and the 45 clauses of `RootI` with `quantum_walls` are one statement (`walls_resolvent`, `RootI_quantised`); and every state of
+finite energy, not only finite sums of waves, evolves by the Wheeler–DeWitt equation `(∂_τ² + Δ − ¼) Φ = 0` (`wheelerDeWitt_every`, `wheelerDeWitt_all`).
+What is left is row B3: that a solution of the whole equation in `s`, with the walls' potential and not only their Dirichlet condition, follows this
+evolution at late times. The gallery draws the waves themselves, found by Hejhal's method in the page: nine odd Hecke–Maass forms below 22, from
+`γ₁ = 9.5336952614`, each on the parabola Laplacian = generator² + ¼.
+
+**Laugesen's zeros are exactly the L² eigenvalues.** His Dirac equation has the solution `Y_λ = (u, v)` at every real `λ` (`dirac_first`, `dirac_second`),
+and `v_λ` is square-integrable exactly when `Ξ(λ) = 0` (`memLp_vD_iff`, `eigenfunction_memL2`): `W` tends to `Ξ(λ)` while `u` dies like `√F`, and at a zero
+only the tail of `W` is left, which decays like `F` by the log-concavity of Pólya's kernel (`neg_Phi'_ge`, `kernelF_decay`). The same property makes the
+Jensen polynomials hyperbolic in the tree's other route. On every finite span of simple zeros his operator is symmetric for a positive metric, his Krein
+form flipped by the parity of the zero count (`hpForm_dirac_symm`): a Hilbert–Pólya operator on every finite piece of the spectrum; the passage to all zeros
+at once is not `L²` (Laugesen §3).
+
+**The weak coupling.** With the links inside a block averaged, a wall twist's current is the flux at any depth plus what leaked, and what leaks is a
+commutator whose loss along its own colour is half the square of its turn (`flux_passes`, `wall_after_blocking`, `shrink_eq_half_turn_sq`); the loop that
+opens is a Wilson loop, so a box that passes the gap's test has `β < 256 L₀⁸`, a power where an exponential is expected (`loop_is_wilson`, `box_side_ge`).
+Two turns of different colour leave the third exactly (`two_turns_third`) and give a floor for one pair of links (`two_turn_floor`). What ym_gap had found on
+2026-11-23 is on record in `TwoTurns.lean`: the rotor argument carried to the gauge lattice stops at the lattice's noise. `FrameNoise.lean` reads that
+noise as an error a decoder undoes for free (`decode_free`) and that costs the whole cell when it is not undone (`undecoded_cost`); computed, not proved,
+the bite measured after decoding is 0.3 to 0.7 of the twist at every side and does not shrink from `β = 4` to `β = 32`. Turok's principle read on the
+lattice (`OnePrinciple.lean`) puts the parts in order: steps 1 to 3 are algebra (`frame_blind`, `action_is_square`, `self_force`), 4 and 5 hold above the
+coupling 650000, 7 below `1/8`; step 6, strong at long distance, is the open one.
+
+**The rank-33 search, a computation.** Quadratic base change of the rank-17 fibration adds one at each of the 41,583 hole quadratics and nothing at any
+small `q`: Rosen–Silverman over 223,028 twists gives mean 0.00, sd 0.06, so 17 goes to 18, not to 34, the Noether–Lefschetz count seen in the
+Frobenius traces. Active holes do not predict rank; the RicciBrandt flow by level finds 389a1 and 5077a1, the least-conductor curves of ranks 2 and 3;
+the rank-16 fibration's lattice is rootless of determinant 576. The full 2-descents on the record were stopped with no output, and all runs stopped at
+Tom's word; a rank-64 or rank-33 fiber needs another family.
+
+Live figures below: the weights of the 24 Niemeier lattices; the hand and the two charges from one crystal's shares; the shell's metric through the
+horizons; Laugesen's selection of eigenvalues by square integrability.

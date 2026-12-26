@@ -33,10 +33,11 @@ AXF = P('dag', 'viewer', 'roots.axioms.out')
 G = 'Vendor/Whole/Dec24/GravityLaw/'
 FILES = [G + f + '.lean' for f in ['Root/Path', 'Root/OpenInputs', 'BianchiNine', 'WaveBasis', 'Root/Complete', 'ManyPoints',
                                     'Root/Lattice', 'Root/LatticeFlow', 'Gowdy/WaveMap', 'Gowdy', 'Gowdy/Ricci', 'HoleLimit']] + \
-    ['Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean'] + \
+    ['Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean'] + ['Vendor/Whole/Dec26/GeneratorSquare/' + f + '.lean' for f in ['Square', 'Walls', 'WheelerDeWitt', 'AnyFamily']] + \
     ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat', 'Moves', 'FlipLaw', 'SplitTied', 'SplitFloor', 'ThermalCollapse',
                                                     'SpeedExact', 'KickSign', 'DirQuiet', 'HeatShort', 'HeatDrop', 'KickMoves']]
 CITED = ['RootI', 'rootI_conditional', 'table_of_bianchiNine', 'exists_hecke_wave', 'exists_waveBasis', 'evolution_complete',
+         'generator_sq_all', 'walls_resolvent', 'wheelerDeWitt_all', 'RootI_quantised',
          'many_points', 'gowdy_eps', 'gowdy_decouples', 'flow_decouples', 'isWaveMap_halfPlane_iff', 'points_decouple',
          'gowdy_isVacuum_iff', 'tilt_isVacuum', 'exists_isLimit_gowdy', 'not_adm_constTest', 'renSplit_zLog', 'split_Z_zero',
          'split_root_gap_bound', 'split_no_small_heat', 'static_no_classical', 'lowest_not_followed', 'gowdy_first_law',
@@ -270,8 +271,11 @@ admissible test functions, not from a solution. Drag to turn a picture; scroll t
 <p class="note">The table's three walls are where the wave is zero: <span class="mono">x = 0</span>, <span class="mono">x = ½</span> and the arc
 <span class="mono">|z| = 1</span>; the cusp runs off to the back, cut at <span class="mono">y = 2.2</span>. Each wave is
 <span class="mono">Σ a(n) √y K_{iR}(2πny) sin 2πnx</span> with Hecke's coefficients, <span class="mono">a(2) = −1.0683…</span> for the first. In the time
-<span class="mono">log s</span> each wave turns at its frequency <span class="mono">R</span> (<code>evolution_complete</code>: the generator's square is the Laplacian
-less ¼), so two waves together change shape: that is the quantum evolution of one point. The ball is the classical motion, a geodesic of the half-plane
+<span class="mono">log s</span> each wave turns at its frequency <span class="mono">R</span> (<code>evolution_complete</code>), so two waves together change shape: that
+is the quantum evolution of one point. The generator's square is the Laplacian less ¼ as operators on all of <span class="mono">L²</span>, domains included
+(<code>generator_sq_all</code>); the walls of the quantised constraint give its resolvent (<code>walls_resolvent</code>, <code>RootI_quantised</code>); and every state of
+finite energy solves the Wheeler–DeWitt equation <span class="mono">(∂_τ² + Δ − ¼)Φ = 0</span> (<code>wheelerDeWitt_all</code>). Left of the quantisation: that the
+whole equation with the walls' potential follows this evolution at late times. The ball is the classical motion, a geodesic of the half-plane
 reflected at the walls (<code>table_of_bianchiNine</code>, <code>approach</code>); it leaves through the cusp, above the
 cut, and comes back down, the long excursions of the billiard. That the waves of high frequency follow the ball, the classical limit, is
 <code>LimitsAreArea</code>, open; <code>NoEscape</code>, its other half, is proved.</p></div>

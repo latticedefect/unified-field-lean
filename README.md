@@ -319,7 +319,11 @@ same object:
   - near a singularity the vacuum solutions converge to a billiard on the modular table (`approach`,
     `table_of_bianchiNine`), and the walls come out of the quantised constraint (`quantum_walls`);
   - the Wheeler–DeWitt solutions evolve unitarily in the time `log s`, with Born's probability and an energy bounded below
-    (`born_probability`, `energy_spectrum`); for `N` points of space the Hamiltonian is self-adjoint with a simple lowest
+    (`born_probability`, `energy_spectrum`); the square of the evolution's generator is the table's Laplacian less a quarter, as
+    operators with their domains, the walls of the quantised constraint give its resolvent, and every state of finite energy,
+    not only a finite sum of waves, solves the Wheeler–DeWitt equation `(∂_τ² + Δ − ¼)Φ = 0` (`generator_sq_all`,
+    `walls_resolvent`, `wheelerDeWitt_all`, `RootI_quantised`; left, row B3: that the whole equation with the walls' potential
+    follows this evolution at late times); for `N` points of space the Hamiltonian is self-adjoint with a simple lowest
     state, and the points decouple at the singularity (`many_points`, `many_points_vacuum`);
   - a cover of degree `N` multiplies Planck's constant and the circle by `N`, and the Hecke operators act on the
     observables with Hecke's own multiplication law (`flow_degree`, `heckeObs_mul`);
@@ -1082,6 +1086,28 @@ same object:
   integral of the hole of mass 2 and spin `√(2 + K)`, the flat aeon being the hole at the time 1 (`aeon_life`,
   `aeon_is_hole`, `flat_aeon`): equal numbers, not a map between the space-times. Halphen's system and its theta
   solution are in the literature; the joins to the tree's metric, its Frey curve and its `Δ` are new.
+- **One crystal's colours, read at one time and over all times.** At a time `y` a layer has the share `a` of no colour and `b`
+  of each colour. At one time they carry a universe's hand: `(b(a³ − b³))³ = 27Δ` and `0 < b < a` always, so a universe is
+  handed because its crystal is never frozen out nor balanced (`colours_make_disc`, `never_balanced`, `hand_from_colours`);
+  every even self-dual lattice of dimension 24 weighs that hand by its roots, `Re(F³)² + (7/12 + N/1728) Im(F³)²`, Leech least,
+  twelve crystals glued by the ternary Golay code `5/8`, the lattices with 720 roots not at all (`lattice_sees_hand`,
+  `twelve_see_hand`, `twelve_roots`). They carry its time: `b/a` falls from 1 to 0 at the rate of the hand, and a Kerr hole's spin
+  sets it (`clock_rate`, `rate_is_hand`, `spin_is_colour`). Over all times the share of no colour is `6Γ(s)u^{−s}ζ_{ℚ(ω)}(s)`, the
+  gas of the primes of `ℤ[ω]`, silent between the walls only on `Re s = ½` (`gas`, `silent`); it is the wave from the cusp of the
+  billiard table at the corner `ρ`, and the same wave at `i` is the mass of the holes, `4π^{−s}Γ(s)ζ(s)L(χ₄, s)`, the gas of `ℤ[i]`,
+  while Hartnoll and Yang's odd waves vanish at both corners (`crystal_wave`, `hole_mass`, `mass_primon`, `waves_silent`). A hole's
+  spin is the charge of 2 in its mass, `θ₂² = θ₃(iy/2)² − θ₃(iy)²`, a crystal's colour the charge of 3, each with its gas times
+  `(p^s − 1)/(p − 1)`, and 2 and 3 are the only primes with one kind of charge (`spin_is_charge`, `colour_is_charge`, `charge_gas`,
+  `one_kind_iff`). Round a node of five sectors a colour comes back as its anticolour and the time crystal as its twin, `ABC` as
+  `ACB`; colourings close only round an even number of triangles or of tetrahedra; five tetrahedra leave `7.356°`; a sky of fives
+  has twelve, the soccer ball's pentagons (`five_swaps`, `five_is_twin`, `node_colours_iff`, `edge_colours_iff`, `gap`, `two_skies`,
+  `twelve_pentagons`). Each identity is classical; new is that a universe's hand and a hole's mass, spin and time are these
+  functions of the two lattices with complex multiplication.
+- **A horizon is one sign.** In ingoing Kerr coordinates the surface of one radius has the determinant `−ΔΣ sin²θ`: it holds a
+  time exactly where `Δ > 0`, at a horizon it has a direction at right angles to all of it and the metric sees only the shadow
+  `(dθ, dφ − Ω dv)` on a two-dimensional sky, and the outgoing light opens, stands still and closes with the same sign
+  (`shell_det`, `time_in_shell_iff`, `collapse_iff`, `horizon_projects`, `one_number`). What loses its dimensions is the surface
+  that stays at the horizon; the metric is regular there.
 - **Coley's open problems, stated against the tree.** A. A. Coley's survey (arXiv:1710.02105) where the tree has the
   objects. P13, the Bianchi IX attractor: the past attractor lies in the Mixmaster attractor for every generic vacuum
   Bianchi IX universe, with no hypothesis of expansion, because the tree also has Lin and Wald's recollapse
@@ -1686,7 +1712,14 @@ large `η`.
   the gap asks for one, the decay of the semigroup: the Hamiltonian's gap and the positivity of the mass follow from it
   (`hamiltonian_mass_gap_of`, `Δ_pos_of`), and the lattice fields hold for the action density
   (`actionObs_lattice_fields`). One route is closed: the Polyakov-gap statement of the compactified three-dimensional
-  model is false as stated (`not_latticePolyakovGap1`).
+  model is false as stated (`not_latticePolyakovGap1`). Towards it, proved: a wall twist passes through a block as flux, and
+  what leaks is a commutator whose loss along its colour is half the square of its turn (`wall_after_blocking`,
+  `shrink_eq_half_turn_sq`); a box that passes the gap's test has `β < 256 L₀⁸`, a power where an exponential is expected
+  (`box_side_ge`); two turns of different colour leave the third, a floor for one pair of links (`two_turns_third`,
+  `two_turn_floor`); the noise of the frames, which stopped ym_gap's rotor route in November, is free to undo
+  (`decode_free`) and costs the whole cell when it is not (`undecoded_cost`). Computed, not proved: after decoding the bite is
+  0.3 to 0.7 of the twist and does not shrink from `β = 4` to `β = 32`. In Turok's order (`OnePrinciple.lean`) the open step is
+  the sixth, strong at long distance.
 - **The area law at weak coupling**: that the cost of a centre vortex falls with the area of its cross-section
   (`VortexArea`), with the no-flux half (`NoFluxDecay`). At strong coupling it is a theorem for every SU(N), and for the
   blocked SU(2) theory it is a theorem from every coupling (`blocked_flux_area`). What is missing is the comparison back
@@ -1766,8 +1799,10 @@ large `η`.
   stopped (Tom: derive it, not search). The derivation: base change along a double cover branched at the roots of a
   quadratic `f` gives rank `17 + r_f` over `ℚ(s)`, `r_f` the rank of the quadratic twist over `ℚ(T)` (at most 20), so
   `r_f ≥ 16` gives rank 33 over `ℚ(s)`, and Silverman's specialization theorem then gives infinitely many curves of
-  rank 33 over `ℚ`. Computed so far: the hole code of `L/2L` and the sections of the twists, grouped by `f` (`twist_*`
-  in the same folder).
+  rank 33 over `ℚ`. Computed: the hole code of `L/2L` and the sections of the twists, grouped by `f` (`twist_*` in the same
+  folder); every one of the 41,583 hole quadratics adds exactly one, and Rosen–Silverman over 223,028 small twists adds none
+  (mean 0.00, sd 0.06), so this base change gives 18, not 34. Active holes do not predict rank, the full 2-descents on the
+  record were stopped with no output, and all runs stopped on 26 December (`intake/raw/plans_2026-12-25/rank33_search/NOTES.md`).
 - Mazur and Ribet's statement (`MazurRibet`); the end of the Fermat route does not need it, since OpenAI's Beal proof
   gives it in the tree.
 - The zeta function of a curve beyond `H¹`. At the bad primes the factor is still the motive's, not the point counts
