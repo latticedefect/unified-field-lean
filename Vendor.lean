@@ -13597,6 +13597,7 @@ import Vendor.Whole.Dec26.TwinNode.TrappedLight
 import Vendor.Whole.Dec26.TwinNode.Shadows
 import Vendor.Whole.Dec26.TwinNode.TwoSigns
 import Vendor.Whole.Dec26.TwinNode.SpinCorner
+import Vendor.Whole.Dec26.TwinNode.ThreePerms
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
