@@ -387,7 +387,10 @@ same object:
   zero density (`zero_density`: `#{ρ : |γ − t| ≤ 1} ≤ C log(|t| + 2)`, Jensen's count at `2 + it` from Alpöge's
   polynomial growth) bounds them by `h √y log² y` (`riesz_error`). Since `ψ_K` increases,
   `h ψ_K(x) ≤ ψ₁(x + h) − ψ₁(x) ≤ h ψ_K(x + h)`, and `h = √x` squeezes `ψ_K(x)` to `x + O(√x log² x)`
-  (`Vendor/Whole/Dec26/NFExplicit`).
+  (`Vendor/Whole/Dec26/NFExplicit`). Tested on three fields (`VonKochTests`): at `ℚ` it is von Koch's bound and gives
+  Mathlib's `RiemannHypothesis` back through von Koch's converse (`riemannHypothesis_of_numberFields`); `ℚ(i)` minus `ℚ`
+  is the prime race mod 4, `|Σ_{n ≤ x} Λ(n) χ₄(n)| ≤ C √x log² x` (`prime_race_four`); and `ℚ(∛2)`, proved not Galois
+  (`not_isGalois_cbrt2`), is covered (`psiBoundK_cbrt2`).
 - **The `L`-series of an elliptic curve, from its primes.** Mathlib's `L`-series of an elliptic curve over ℚ is the
   product of its local factors (`hasProd_localFactor_lSeries`); every curve is presented by the densities of its primes
   (`exists_presentation`); and the logarithmic derivative of the Euler product is minus the sum over the primes of

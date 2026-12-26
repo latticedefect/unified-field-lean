@@ -1636,6 +1636,15 @@ What it teaches: the Galois restriction was never in the zeros. ERH for every `K
 the only extra input is a count of zeros near each height; the Riesz mean trades one order of smoothing (the `h √y` loss) for an
 absolutely convergent Perron integral, and the monotonicity of `ψ_K` buys that order back.
 
+*Tested* (Tom: "lets test it"), `VonKochTests.lean`, 12 theorems: at `ℚ` the number-field theorem is von Koch's `PsiBound`
+(`Λ_ℚ = Λ`, `vonMangoldtK_rat`) and gives Mathlib's `RiemannHypothesis` back through von Koch's converse
+(`riemannHypothesis_of_numberFields`): full RH strength, not a weaker statement. Over `ℚ(i)`, `Λ_{ℚ(i)} = Λ + Λ χ₄`
+(`vonMangoldtK_gaussian`), so von Koch over `ℚ(i)` minus von Koch over `ℚ` is the prime race mod 4,
+`|Σ_{n ≤ x} Λ(n) χ₄(n)| ≤ C √x log² x` (`prime_race_four`), GRH strength for `L(s, χ₄)`. Off the Galois case: `ℚ(∛2)` is not
+Galois (`not_isGalois_cbrt2`: a normal closure would contain `ω = β/α` with `ω² + ω + 1 = 0`, degree `2`, which does not divide
+`[ℚ(∛2) : ℚ] = 3`), and `psiBoundK_cbrt2` gives von Koch there. Building it met Mathlib's `ℚ`-algebra diamond on `AdjoinRoot`
+(the two structures agree only propositionally; the root facts go through `Rat.subsingleton_ringHom`).
+
 **And the Leech lattice on the ladder (Tom: "then 2 please"),** `GrassmannCluster/Leech.lean`: the Weyl vector of `E₈³` lifted to
 `E₈³ ⊕ U` is isotropic (`ρ² = 2h(h + 1)`, `h = 30`), and its complement is the tree's Leech lattice
 `RH.InversionPath.gluedG` (three `E₈` glued by the fivefold turn): `E₈³ ⊕ U ≅ Λ ⊕ U` (`e8cube_leech`), so the χ = 3 rung
