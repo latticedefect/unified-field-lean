@@ -168,7 +168,9 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   And at every doubling of a row (`WeakCoupling/{RowDoubling, RowDoublingU1}.lean`): at least `2 · 4ⁿ · m^(2ⁿ⁺¹)` for SU(2), with `m` the mean plaquette; tending to `0` for U(1). Both are
   two-dimensional.
   In every dimension, for one link (`WeakCoupling/{StarGluing, StarLimit, StarGluingU1}.lean`): `2(d−1)` plaquettes meet at it, and the drop tends to `2/(d−1)` for SU(2), `2/3` in
-  four dimensions (`tendsto_linkDrop4`), and to `0` for U(1). There the outer links are free. Open: the same with every plaquette of the lattice in the weight, and at every scale.
+  four dimensions (`tendsto_linkDrop4`), and to `0` for U(1). There the outer links are free.
+  With every plaquette of the 4D lattice in the weight, for one link (`WeakCoupling/{LinkMove, LinkTurn, MeanPlaquette, FullLink}.lean`): the SU(2) drop is at least
+  `m³/(36 + 27m + 6m/β)` (`linkDrop_ge`), so at least `1/400` for `β ≥ 256` on every side `L ≥ 2` (`linkDrop_pos_uniform`). Open: a block of links in place of one, at every scale.
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 
@@ -309,6 +311,24 @@ not proved).
   (`ThermalCollapse.lean`, checked): with `Z` bounded below, at a fixed low temperature and a late time they collapse onto
   the lowest state exponentially in the number of points (`thermal_collapse`); nothing is said of the made states or of
   `Z → 0`. Record: `dag/plans/2026-12-23_missing_joins.md` section 29.
+- The heat of the made states, read as a classical energy (`RootIILimit/{SpeedExact, DirQuiet, KickSign, HeatShort,
+  HeatHecke, HeatDrop, TouchHeat, KickMoves}.lean`, each checked). With the rate `ħZ(n+1)/2L` and the coupling `e^{−2τ}/(ħZ)²`, `ħZ` plays
+  Planck's constant and `ħZ × heat` is a classical energy; an insertion that `RenSplit` permits changes it by an amount
+  that tends to `0` on states where it is bounded (`split_insertion_free`), and a kick reaches the floor's size only at
+  the size `1/(ħZ)`, which the statement does not permit (`kick_heat_le`). The commutator of the Hamiltonian with an
+  insertion is the gradient of the insertion against the gradient of the states, exactly (`comm_exact`), so the necessary
+  condition can be stated with no energy in it: for some field, test function and made state, the state's gradient along
+  that field, times the rate, must not vanish (`core_dir_floor`, `split_dir_along`). On the linear lattice the `log n`
+  sits in waves shorter than any fixed wave, and at the logarithmic point the floor's inequality holds while a field
+  smeared with bounded weights is still (`log_point`). No mode flips more than `sinh²(t/2)` over the time `t`, the Wick
+  distance of the Hecke step at `q = e^t`, and that is the least upper bound (`occ_le_sinh`, `occ_isLUB`): the lattice's
+  form of Hecke's trivial bound, not of Ramanujan's. The evolved lowest state is heated by at most the drop of the lowest
+  energy, still of the size `(n+1)²` (`heat_ceiling`). At a prime `p` the extreme flip over one touch, the boost of the
+  vacuum's value `p + 1` and Hecke's trivial bound for a wave are one number, and Ramanujan–Petersson is that the waves'
+  boost is at most zero (`touch_heat`; the last clause is the definition rewritten). On the lowest state the energy of a
+  kick and the speed it gives a field are exact (`enN_kick_eq`, `kick_comm`), and an insertion on the table moves at every
+  number of points (`kick_moves`). All of this is necessary conditions or statements at one number of
+  points; the size of the table's heat stays between `log n` and `n²`. Record: section 30.
 - Open, in order: the fields of `CoreInputs'` for a renormalisation inside the window (`Z ħ n → 0`, no faster than
   `1/(n+1)²`), where none is yet proved or refuted except `tests`: `UniformSpeed` there; the commutators from the energy
   bound (`VelocityCone`); seeds, one folium, equal-time cyclicity; slice, signal, locality; the decoupling; a normalisation

@@ -9,7 +9,7 @@ import Vendor.Whole.Dec25.RootIILimit.SpeedGround
 `lowV ε` that mean in the lowest state. For the Gowdy couplings `gRen Z ħ`, `cCl ħ` the rate is `ħZ (n + 1)/(2L)` at every time (`gRen_rate`: no time factor) and the coupling is `ε_τ = e^{−2τ}/(ħZ)²`.
 `ħZ` plays the part of Planck's constant, so `ħZ · heat` is read as a classical energy. Below `s = e^{−2(τ−σ)}` for two times `σ ≤ τ`.
 
-**1. One identity** (`enN_shift`). For a state of norm `1`: `enN ε₁ = enN ε₀ + (ε₁ − ε₀)⟨V⟩ − (F ε₁ − F ε₀)`. Everything here is this, `lowest_le` and the first law.
+**1. One identity** (`enN_shift`). For a state of norm `1`: `enN ε₁ = enN ε₀ + (ε₁ − ε₀)⟨V⟩ − (F ε₁ − F ε₀)`. The exact statements here are this, `lowest_le` and the first law; the explicit sizes also rest on `lamN_le_sqrt`, `lamN_lower_bound` and `enN_kick_bound`.
 
 **2. A sudden change** (`sudden_heat`, `sudden_heat_le`). The lowest state of the coupling `ε₀`, measured at `ε₁`, has `enN` equal to the gap between the curve `F` and its tangent at `ε₀`, exactly; it is at most
 `(ε₁ − ε₀)(lowV ε₀ − lowV ε₁)`.
@@ -32,7 +32,7 @@ evolved lowest state has derivative `0` at the starting time; `flips_at_once` (`
 `s · heat(σ) − (1 − s) S ≤ heat(τ) ≤ J + (1 − s) S`. At `σ = 0` this is the made state `[(0, v, t • h)]` (`act_single_zero`, `KickSign.lean`).
 
 **What this does not say.**
-* **The ceiling has the same size `(n + 1)²` as `heat_square`** (`WindowStill.lean`) and does not move the floor (`core_heat_floor`, `split_lower_end`): put into it, it gives back only that `ħZ (n + 1)²` does not vanish.
+* **The ceiling has the same size `(n + 1)²` as `heat_square`** (`WindowStill.lean`) and does not move the floor (`core_heat_floor`, `split_lower_end`). It cannot be put into `core_heat_floor` alone: that takes a bound for every word, and the ceiling covers only the state without insertions; a bound of this size for all words would give back only that `ħZ (n + 1)²` does not vanish.
   What it adds is an explicit factor that vanishes with the time, and no bound assumed on `ħZ`. It covers the state without insertions, `heat_square` covers all words.
 * **The size `(n + 1)²` is not the truth where the heat can be computed.** On the linear lattice the drop of the lowest energy is of the size `n²` and the heat is of the size `log n` (`heat_ge_log`, `heat_le_log`): the drop is
   almost all work, not heat. A computation, not a theorem (linear lattice, `ħ = L = 1`, no constant mode, from the time `0` to `1`; heat, ceiling, heat of the sudden change): 16 points: `0.223`, `102.7`, `32.5`;
@@ -43,11 +43,11 @@ evolved lowest state has derivative `0` at the starting time; `flips_at_once` (`
   there: the left side of `kick_heat_later` is then negative at any fixed later time. The reason is that the energy is only known to keep the part `s`, and the lost part is counted on the lowest state too, whose own
   energy is that large. This is not only a loose constant: `kick_floor_void` proves that `heat_floor` itself, with the exact subtracted term, has a left side at most `0` for such a kick once
   `s C² L² b² ≤ (1 − s) 2π² (ħZ (n + 1))²`, so at every fixed later time where `ħZ (n + 1) → ∞`. (Where `ħZ (n + 1)` stays bounded inside the window only the estimate by `S` is known to be void.) This is a limit of the method: it is
-  not a proof that the energy of the kick is lost. A bound of the curvature of `F`, or a comparison of the kicked with the unkicked state in which the lowest energy cancels, would be needed.
+  not a proof that the energy of the kick is lost. A bound of the curvature of `F`, or a comparison of the kicked with the unkicked state in which the lowest energy cancels, would be one way; that either is needed is not proved.
 * No lower bound of the energy of a kick is proved. Nothing here is about limit fields, no input of Root II is discharged, and nothing proves or refutes `RootIISplit`.
 
-**How thin.** `enN_shift` is `form_shift` with the definition; `sudden_heat`, `heat_le_add`, `heat_ceiling`, `heat_deriv_start` are short corollaries; `concaveOn_lowest` is a rewriting. Sections 1 to 6 hold for any `H₀ + ε(τ) V` with `V ≥ 0`
-and a falling coupling (with the rate of fall `2` where `s` appears); the lattice's own are `lamN_le_sqrt`, the coupling `e^{−2τ}/(ħZ)²`, the rate, the bound `4π²` per point and the size of the kick. For `n = 0` (one point) `V` is `0`, and the
+**How thin.** `enN_shift` is `form_shift` with the definition; `sudden_heat`, `heat_le_add`, `heat_ceiling`, `heat_deriv_start` are short corollaries; `concaveOn_lowest` is a rewriting. Sections 1 to 6 hold for any `H₀ + ε(τ) V` with `V ≥ 0`, `H₀ ≥ 0`
+(the left half of `energy_two_sided`, `lowest_star`, `heat_floor_defect` and `heat_le_back` use the nonnegative kinetic part; they fail for a shifted `H₀`) and a falling coupling (with the rate of fall `2` where `s` appears); the lattice's own are `lamN_le_sqrt`, the coupling `e^{−2τ}/(ħZ)²`, the rate, the bound `4π²` per point and the size of the kick. For `n = 0` (one point) `V` is `0`, and the
 statements hold. None is vacuous: `gowdy_path` gives the path `q` for every state of the form domain, and `exists_gowdyFlow` the evolution.
 
 Used by name: `form_shift`, `meanV`, `lowV`, `lowV_eq`, `lowest_le` (`FlipHeat.lean`); `gowdy_first_law`, `gowdy_energy_antitone`, `gowdy_path`, `gowdy_eps_pos` (`FlipLaw.lean`); `enN`, `enN_eq`, `enN_nonneg`, `enN_vac`
@@ -325,7 +325,7 @@ end gowdy
 
 section size
 
-/-- **The mean square distance of neighbours in the lowest state is at most of the size `ħZ`**, uniformly in the number of points: at the time `τ`, with `w = ħZ e^τ`, the mean of
+/-- **The mean square distance of neighbours in the lowest state is at most of the size `ħZ e^τ` where that is bounded** (of the size `(ħZ e^τ)²` where it is large), uniformly in the number of points: at the time `τ`, with `w = ħZ e^τ`, the mean of
 `∑ d(z_i, z_{i+1})²` in the lowest state is at most `K (n + 1) w √(1 + w²)`. -/
 theorem lowV_gowdy : ∃ K : ℝ, 0 ≤ K ∧ ∀ {κ : Type*} (T : WaveSystem κ) (n : ℕ) {Z : ℝ → ℕ → ℝ} {ħ : ℝ}, 0 < ħ * Z ħ n → ∀ τ : ℝ,
     lowV T n (eps (gRen Z ħ) n τ) ≤ K * ((n : ℝ) + 1) * (ħ * Z ħ n * Real.exp τ * √(1 + (ħ * Z ħ n * Real.exp τ) ^ 2)) := by

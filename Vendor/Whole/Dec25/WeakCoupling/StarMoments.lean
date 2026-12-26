@@ -39,33 +39,33 @@ theorem tilted_map {g : Ω → Ω'} (hg : MeasurePreserving g μ μ') {E : Ω' �
 variable {G : Type*} [MeasurableSpace G] (ν : Measure G) [IsProbabilityMeasure ν]
 
 /-- Independent copies with one weight each: the product of the one-copy Gibbs states. -/
-theorem pi_tilted {f : G → ℝ} (hf : Integrable (fun x => Real.exp (f x)) ν) (k : ℕ) :
-    (Measure.pi fun _ : Fin k => ν).tilted (fun P => ∑ j, f (P j)) = Measure.pi fun _ : Fin k => ν.tilted f := by
+theorem pi_tilted_fintype {ι : Type*} [Fintype ι] {f : G → ℝ} (hf : Integrable (fun x => Real.exp (f x)) ν) :
+    (Measure.pi fun _ : ι => ν).tilted (fun P => ∑ j, f (P j)) = Measure.pi fun _ : ι => ν.tilted f := by
   have hν : IsProbabilityMeasure (ν.tilted f) := isProbabilityMeasure_tilted hf
   set Z : ℝ := ∫ x, Real.exp (f x) ∂ν with hZ
-  have hn : ∫ P : Fin k → G, Real.exp (∑ j, f (P j)) ∂(Measure.pi fun _ : Fin k => ν) = Z ^ k := by
+  have hn : ∫ P : ι → G, Real.exp (∑ j, f (P j)) ∂(Measure.pi fun _ : ι => ν) = Z ^ Fintype.card ι := by
     simp only [Real.exp_sum]
-    rw [integral_fintype_prod_eq_prod (fun _ : Fin k => fun x => Real.exp (f x))]
+    rw [integral_fintype_prod_eq_prod (fun _ : ι => fun x => Real.exp (f x))]
     simp [hZ]
-  have hpi : IsProbabilityMeasure ((Measure.pi fun _ : Fin k => ν).tilted fun P => ∑ j, f (P j)) := by
+  have hpi : IsProbabilityMeasure ((Measure.pi fun _ : ι => ν).tilted fun P => ∑ j, f (P j)) := by
     refine isProbabilityMeasure_tilted ?_
     simp only [Real.exp_sum]
-    exact Integrable.fintype_prod (f := fun _ : Fin k => fun x => Real.exp (f x)) fun _ => hf
+    exact Integrable.fintype_prod (f := fun _ : ι => fun x => Real.exp (f x)) fun _ => hf
   symm
   refine Measure.pi_eq fun s hs => ?_
   have hbox : MeasurableSet (Set.univ.pi s) := MeasurableSet.univ_pi hs
   rw [← ENNReal.toReal_eq_toReal_iff' (measure_ne_top _ _) (ENNReal.prod_ne_top fun i _ => measure_ne_top _ _), ENNReal.toReal_prod]
-  have h1 : ((Measure.pi fun _ : Fin k => ν).tilted (fun P => ∑ j, f (P j)) (Set.univ.pi s)).toReal =
-      ∫ P, (Set.univ.pi s).indicator (fun _ => (1 : ℝ)) P ∂((Measure.pi fun _ : Fin k => ν).tilted fun P => ∑ j, f (P j)) := by
+  have h1 : ((Measure.pi fun _ : ι => ν).tilted (fun P => ∑ j, f (P j)) (Set.univ.pi s)).toReal =
+      ∫ P, (Set.univ.pi s).indicator (fun _ => (1 : ℝ)) P ∂((Measure.pi fun _ : ι => ν).tilted fun P => ∑ j, f (P j)) := by
     rw [integral_indicator hbox]; simp [Measure.real]
   have h2 : ∀ i, (ν.tilted f (s i)).toReal = ∫ x, (s i).indicator (fun _ => (1 : ℝ)) x ∂(ν.tilted f) := fun i => by
     rw [integral_indicator (hs i)]; simp [Measure.real]
   rw [h1]
   simp only [h2, integral_tilted, hn, ← hZ, smul_eq_mul]
-  rw [← integral_fintype_prod_eq_prod (fun i : Fin k => fun x => Real.exp (f x) / Z * (s i).indicator (fun _ => (1 : ℝ)) x)]
+  rw [← integral_fintype_prod_eq_prod (fun i : ι => fun x => Real.exp (f x) / Z * (s i).indicator (fun _ => (1 : ℝ)) x)]
   congr 1; ext P
   rw [prod_mul_distrib, prod_div_distrib, ← Real.exp_sum]
-  simp only [prod_const, card_univ, Fintype.card_fin]
+  simp only [prod_const, card_univ]
   congr 1
   by_cases hP : P ∈ Set.univ.pi s
   · rw [Set.indicator_of_mem hP]
@@ -74,6 +74,9 @@ theorem pi_tilted {f : G → ℝ} (hf : Integrable (fun x => Real.exp (f x)) ν)
     simp only [Set.mem_univ_pi, not_forall] at hP
     obtain ⟨i, hi⟩ := hP
     exact (prod_eq_zero (mem_univ i) (Set.indicator_of_notMem hi _)).symm
+
+theorem pi_tilted {f : G → ℝ} (hf : Integrable (fun x => Real.exp (f x)) ν) (k : ℕ) :
+    (Measure.pi fun _ : Fin k => ν).tilted (fun P => ∑ j, f (P j)) = Measure.pi fun _ : Fin k => ν.tilted f := pi_tilted_fintype ν hf
 
 end Tilt
 

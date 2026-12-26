@@ -1130,3 +1130,124 @@ cited, not ported. The fluid's own threshold (energy × enstrophy small against 
 **Open.** For Root II: a statement in which the classical limit is carried by states other than those made from the one
 reference state (a reading, from `not_rootIISplitTied`); the size of the heat of the made states on the table. For
 Yang–Mills: the vortex area law in four dimensions (`VortexArea`), which in two is now an identity.
+
+## 30. The heat of the made states: what an insertion sees, the three sizes of a kick, and the long wave against the Hecke step, 2026-12-25 night
+
+Tom: "keep going on the heat of the made states". Six read-only finders first, each with a table of tree hits that I
+checked. While the first builders ran: "isn't it heat heck wave?", "isn't time complex", "stop you should look at it",
+"before delegating", "isn't this RH the 3 waves". None of my finders had been pointed at `HeatStep`, `BoundGivesHeat`,
+`WickAngle`, `ModeClock` or `HoleLattice`; I read those files myself and wrote the tables for `HeatHecke` and `TouchHeat`
+from them. Eight modules in `RootIILimit/`, each built by one agent and checked by another (one confirmed, seven confirmed
+with caveats on wording, all applied and rebuilt), all on the standard axioms, no `sorry`, in `Vendor.lean`.
+
+**What it comes to.**
+- *The floor is about a classical energy, and the statement's own insertions cannot pay it.* For the Gowdy couplings the
+  rate is `ħZ(n+1)/2L` at every time and the coupling is `e^{−2τ}/(ħZ)²`, so `ħZ` plays Planck's constant and `ħZ × heat`
+  is a classical energy. A kick of size `t` raises the heat of the lowest state by at most `ħZ · t² · C²Lb²`: `ħZ·K`, `K`,
+  `K/(ħZ)` for `t = 1`, `1/√(ħZ)`, `1/(ħZ)` (`kick_heat_le`). On any states whose `ħZ × heat` is bounded, an insertion that
+  `RenSplit` permits, even or odd, changes it by an amount that tends to `0` (`split_insertion_free`). A reading, not a
+  theorem: such an energy could come only from the evolution between the insertions.
+- *The whole heat is not what a field feels.* The commutator of the Hamiltonian with an insertion is the gradient of the
+  insertion paired with the gradient of the two states, exactly (`comm_exact`); the coupling, the lowest energy and second
+  derivatives do not occur. So a limit field needs, for some field, test function and made state, that the state's gradient
+  along that field, times the rate, does not vanish (`core_dir_floor`, `split_dir_along`). On the linear lattice the
+  `log n` of the heat sits in waves shorter than any fixed wave (`heat_long`, `heat_short`), and at the logarithmic point
+  the floor's inequality holds for the whole heat while a field smeared with bounded weights neither moves nor fluctuates
+  (`log_point`, `smeared_dead`). That the new condition implies the old one is not proved.
+- *The long wave against the Hecke step.* Over the time `t` no mode of the linear lattice has more flips than `sinh²(t/2)`,
+  whatever its frequency, and that is the least upper bound (`occ_le_sinh`, `occ_isLUB`). `t/2` is what the tree calls the
+  Wick distance of a Hecke step at `q = e^t`: the bound reads `2√q ‖α‖ ≤ q + 1` with `heckePair q 1` on the right, and the
+  probability that one oscillator stays in its lowest state is at least `2√q/(q+1) = cos (wickAngle q)`.
+- *What the evolution alone can give.* The heat of the evolved lowest state is at most the drop of the lowest energy
+  (`heat_ceiling`), of the same size `(n+1)²` as `heat_square`. On the linear lattice that drop is of the size `n²` where
+  the heat is `log n`: almost all of it is work.
+- *A kick, exactly.* On the lowest state the energy of a kick is the mean square gradient of its phase, an equality for
+  each sign (`enN_kick_eq`), and the commutator with a second insertion is `−2∫(∇s₁·∇s₂)e^{is₂}|vac|²` (`kick_comm`). For
+  an insertion read along its own kick `t·h`, with a small phase: `heat ≤ |t|·speed ≤ 2·heat` (`kick_speed_heat`). So at
+  the size `1/(ħZ)` the speed is the classical energy up to a factor between 1 and 2, at the moment of the kick. And an
+  insertion on the table moves, at every number of points, with nothing assumed (`kick_moves`, `exists_moves`): the first
+  such theorem in the tree. No size and nothing uniform in `n`.
+
+**The modules.**
+- `SpeedExact` (confirmed). `comm_exact`, for every `Slope C` observable (one derivative), from `form_of_weak_inner`: the
+  vector that `mem_form_of_weak` returns pairs with the form domain as the weak gradient does. `comm_current`: for any real
+  `β`, the same for the two states, the commutator is at most `‖p‖‖b_q‖ + ‖q‖‖b_p‖`, `b = ∑ g_k ∇_k q + β q`.
+  `vac_comm_zero`: exactly `0` on the lowest state of the coupling. `hasDerivAt_latU`: the derivative in time of a matrix
+  element of an insertion, for all states of the form domain. `heat_of_speed`: `speed_le` with its `δ` chosen; in the Gowdy
+  units `(v₀ − 6C²Lb²ħZ)² ≤ 16C²Lb²·(ħZ·Q)`, empty below the correction. Nothing in it is particular to the table.
+- `DirQuiet` (confirmed with caveats). `DirQuiet`, `still_of_dirQuiet`, `no_field_of_dirQuiet`, `core_dir_floor`,
+  `even_static_of_dirQuiet`, `split_dir_along`; **`phase_comp`**: the components of `e^{is}u` in the form domain are
+  `e^{is}(∇_k u + i g_k u)`, for phases with one derivative; `dir_kick`: one more insertion at the same instant changes the
+  quantity by at most `ħZ·CC'LBB'`. Checker: the positive forms `core_dir_moves`, `split_dir_moves` have force only for a
+  well-chosen `β` (for `β = 1` they hold with `h = 0`); `β` is given before the word; the figures quoted for `β = 0` are from
+  a one-dimensional toy.
+- `KickSign` (confirmed with caveats). `enN_kick_sign`: on the lowest state the two signs of a kick cost the same, because
+  that state is real (`vac_real`, from `ground_unique`); `enN_kick_le`: one sign costs at most `γ`, where the tree had `2γ`;
+  `insertion_near_line_two`; `kick_heat_le` with the three sizes; `classical_energy_step` (any state, any time:
+  `ħZ·heat` goes from `x` to at most `(1 + 1/k)x + (k+1)(ħZt)²K`); `split_insertion_free`. Upper bounds only; the kick
+  `t = 1/(ħZ)` is outside `RenSplit`.
+- `HeatShort` (confirmed with caveats). `heat_long`, `heat_short`, `heat_short_le`; `smeared_speed_dist` (the tree's
+  `smeared_speed` weighs the mode `k` by `k`, and its right side grows with `n` for a smooth test function that is not even:
+  43 to 2638 between 16 and 1024 points, by the checker; the weight `min k (n+1−k)` is the bounded one); `mode_spread`,
+  `point_spread`; `linear_units`, `smear_units` (in natural units the rate times the lattice energy has no `ħZ`, and a
+  smeared field of slope `C` carries `√(ħZ)`); `zLog_heat_linear`, `smeared_dead`, `long_dead` (the checker's), `log_point`.
+  Words, not theorems: the weights as Fourier coefficients (no discrete Parseval in the tree), the quantised lattice as the
+  product of its modes, a line in place of the table.
+- `HeatHecke` (confirmed with caveats; table by the main session). `squeeze_invariant` (`X² − D² − C² = 1`, `X = 1 + 2·occ`),
+  `occ_le_sinh` (from `|X'| ≤ √(X² − 1)`; it uses of the frequency only `W' = −W`), `occ_ge_sinh`, `pump_ge_uniform`
+  (`(1 − ω²) cosh t ≤ 1 + 2·occ`: a slow wave stays within a fixed factor of the largest squeeze at every time), `occ_isLUB`;
+  the readings by name: `survival_ge_wick`, `flip_ratio_le`, `al_le_perron`, `al_le_photon`, `heat_le_long`
+  (`heat ≤ (ω/4)(1 − e^{−t})²`), `lattice_flips_number`. Checker: every reading is a hyperbolic identity on top of the two
+  bounds, with `q` a name for `e^t`; no Hecke operator acts on anything; no mode reaches the bound for `t > 0`.
+- `HeatDrop` (confirmed with caveats). `enN_shift` (one identity for the heat at two couplings), `sudden_heat` (the heat of
+  a sudden change is the gap between the lowest-energy curve and its tangent), `concaveOn_lowest` (`lowest_le` restated),
+  `eps_lowV_le` and `lowV_gowdy` (in the lowest state the mean square distance of neighbours is at most of the size
+  `ħZ e^τ` where that is bounded, one constant for every `n`; an average over the links), `heat_ceiling` with its size
+  `(1 − e^{−2τ})·K√(1+(ħZ)²)(n+1)²/(2L)`, `energy_two_sided`, `heat_floor`, `heat_rate_bounds`, `heat_deriv_start`,
+  `kick_heat_later`, `kick_floor_void`: inside the part of the window where `ħZ(n+1) → ∞` these lemmas cannot show that a
+  kick's energy is still there at a later time, because the lowest state's own energy hides it.
+- `TouchHeat` (confirmed with caveats; table by the main session). `boost l q = l²/(4q) − 1`; `boost_heckePair`: for a
+  complex exponent it is `sinh²((Re ρ − ½) log q) − sin²(Im ρ · log q)`; `rp_iff_no_boost` (the definition rewritten);
+  `wave_boost_le` (`lam_le` rewritten); `boost_vacuum`; `touch_flips_isLUB`; `touch_heat`: at a prime `p` the least upper
+  bound of the flips of the linear lattice's modes over one touch, the boost of the vacuum's value `p + 1` and the most that
+  Hecke's trivial bound allows a wave are one number, `(p − 1)²/(4p)`; `touch_cover` (`flow_degree` at `N = p`). Checker:
+  the file's own content is the placement at one number; what the lattice is compared with is its number of flips, not
+  `Heat.heat`, which is small for the long waves.
+- `KickMoves` (confirmed with caveats). `enN_two_signs` (the mean over the two signs is now an equality for every state),
+  `enN_kick_eq`, `enN_kick_smul` (the energy of the kick `t·h` is `t²` times that of `h`), `kick_heat_eq`,
+  `kick_heat_classical_eq` (at `t = 1/(ħZ)`, `ħZ·heat` is half a mean square gradient with no `ħZ` written in it; the
+  lowest state still depends on `ħZ` through the coupling), `kick_comm_add` (for any state a kick adds
+  `−2∫(∇s₁·∇s₂)e^{is₂}|u|²` to the commutator form), `kick_comm`, `hasDerivAt_kick`, `kick_speed_heat`, `kick_moves`,
+  `made_moves`, `exists_moves`. Checker: the motion proved with no hypothesis is that of the equally weighted sum over the
+  points; the remark that the permitted kick `t = 1` moves the field at a speed tending to `0` covers the even fields only.
+
+**What I had wrong, and it is corrected in the files and here.**
+- The rate has no time factor.
+- The speed a kick gives a field is the gradient of the kick against the gradient of the field, not the Poisson bracket
+  of two functions of the positions, which is `0`.
+- `1/‖α‖` is the probability that one real oscillator stays in its lowest state, not the amplitude (`psi_survival`).
+- The floor is about any admissible bound of the heat of all made states, with the quantifiers of `split_heat_along` and
+  `split_heat_floor`; not at one `ħ` for all large `n` (`floor_model`).
+
+**"Isn't this RH the 3 waves".** The three wave inputs of Root I are `RamanujanPetersson`, `WaveZerosOnLine` (both open)
+and `SymSqEntire` (proved). In the tree one touch at the prime `p` is the Gowdy time `log p` (`touch_time`), the lattice
+flow on a cover of degree `N` of the symmetry torus is the original read `log N` later (`flow_degree`), and
+Ramanujan–Petersson is the statement that every Hecke value of every wave is `p^ρ + p^{1−ρ}` with `ρ` on the line
+(`rp_iff_line`); off the line the same value has a `sinh` part, the heat of `pairWithin_iff`. Hecke's trivial bound
+`‖λ_p‖ ≤ p + 1` (`HeckeWave.lam_le`) is the waves' form of `2√q‖α‖ ≤ q + 1`. So the lattice bound of `HeatHecke` is the
+trivial-bound member of that family, attained by the long waves as by the vacuum's value `p + 1`; it is not Ramanujan's
+bound and proves nothing about it. The docstring of `HoleLattice.lean` names the missing link: that the map from one
+generation to the next acts on a wave by the Hecke operator at `p`. Another session's `HoleComplexTime` (same night) has
+the same `½ log q` for the hole of a prime (`prime_ratio`) and Ramanujan–Petersson as all the waves' points on the unit
+circle (`rp_iff_circle`).
+
+**Not done.** The ground-state representation `‖b‖² ≤ (slope)·heat` for the good `β`, which would show that the condition
+of `DirQuiet` implies the heat floor. A statement of Root II with kicked reference states: the finder's design
+(`GowdyExistenceKicked`, sectors indexed by words of kicks, even fields only in the sectors) is on paper; it is worth
+writing once a kick is shown to move something uniformly in `n`.
+
+**Open.** A lower bound, uniform in `n` and as `Z → 0`, of the mean square gradient of an observable in the lowest state at
+the coupling `1/(ħZ)²`: by `kick_heat_classical_eq` and `kick_speed_heat` it is the one number on which the classical
+energy and the speed of a kicked lowest state depend at the moment of the kick (a reading; no limit statement is proved). Any bound of the directional quantity for the evolved reference state on the table. The size of
+the table's heat is still between `log n` and `n²`; no input of Root II is discharged, and `RootIISplit` is neither
+proved nor refuted.

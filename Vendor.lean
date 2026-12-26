@@ -13502,6 +13502,10 @@ import Vendor.Whole.Dec25.RootIILimit.SpeedExact
 import Vendor.Whole.Dec25.RootIILimit.HeatShort
 import Vendor.Whole.Dec25.RootIILimit.KickSign
 import Vendor.Whole.Dec25.RootIILimit.DirQuiet
+import Vendor.Whole.Dec25.RootIILimit.HeatHecke
+import Vendor.Whole.Dec25.RootIILimit.HeatDrop
+import Vendor.Whole.Dec25.RootIILimit.TouchHeat
+import Vendor.Whole.Dec25.RootIILimit.KickMoves
 import Vendor.Whole.Dec25.PictureJoins.PricePerTransfer
 import Vendor.Whole.Dec25.PictureJoins.Arrhenius
 import Vendor.Whole.Dec25.RungPrice.RungPrice
@@ -13529,6 +13533,7 @@ import Vendor.Whole.Dec25.PositiveGeometry.CosmohedronPoints
 import Vendor.Whole.Dec25.PositiveGeometry.Cosmohedron
 import Vendor.Whole.Dec25.PositiveGeometry.PenroseLenses
 import Vendor.Whole.Dec25.PositiveGeometry.PenroseLightCone
+import Vendor.Whole.Dec25.PositiveGeometry.LensFrobenius
 import Vendor.Whole.Dec25.HalphenFlow.ClosedUniverse
 import Vendor.Whole.Dec25.HalphenFlow.UniverseLife
 import Vendor.Whole.Dec25.HalphenFlow.Halphen
@@ -13544,6 +13549,8 @@ import Vendor.Whole.Dec25.AbcStacking.TimeCrystal
 import Vendor.Whole.Dec25.HoleComplexTime.Temperature
 import Vendor.Whole.Dec25.HoleComplexTime.ComplexTime
 import Vendor.Whole.Dec25.HoleComplexTime.TwoHorizons
+import Vendor.Whole.Dec25.HoleComplexTime.HeatAndSpin
+import Vendor.Whole.Dec25.HoleComplexTime.DoublingHole
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
@@ -13848,7 +13855,11 @@ import Vendor.Whole.Dec25.WeakCoupling.BondMove
 import Vendor.Whole.Dec25.WeakCoupling.DoubleGluing
 import Vendor.Whole.Dec25.WeakCoupling.FiniteSize
 import Vendor.Whole.Dec25.WeakCoupling.FirstOrder
+import Vendor.Whole.Dec25.WeakCoupling.FullLink
 import Vendor.Whole.Dec25.WeakCoupling.GeomMean
+import Vendor.Whole.Dec25.WeakCoupling.LinkMove
+import Vendor.Whole.Dec25.WeakCoupling.LinkTurn
+import Vendor.Whole.Dec25.WeakCoupling.MeanPlaquette
 import Vendor.Whole.Dec25.WeakCoupling.MoveJoin
 import Vendor.Whole.Dec25.WeakCoupling.MoveRate
 import Vendor.Whole.Dec25.WeakCoupling.MovedSlice

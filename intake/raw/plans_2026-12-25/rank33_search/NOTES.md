@@ -91,3 +91,36 @@ lattice.sage, special.sage}` (pipeline in `sections_lift.sage`'s docstring), out
   leaderboard points with coefficients in {−2, …, 2}, checked exactly in E(ℚ), and the 17 × 32 coefficient matrix has all
   elementary divisors 1: **the generic group is a direct summand of #4239's 32-point lattice.** The 15 extra points of
   #4239 are the fiber's own, and for job C a rank-33 fiber needs 16 points beyond these 17.
+
+**Job B (2026-12-25): the sieve (Elkies, arXiv:0709.2908 III), running overnight.** Tools `scripts/rank33/sieve_{family.gp,
+box.c, rescore.gp, rootno.py, cascade.py, run.sh}`; output `candidates.tsv`, `candidates_sieve.tsv`, `calibration.tsv`,
+`sieve_run.log` here; the raw sieve survivors stay in the session scratchpad.
+- Tables: N_p(t) for every t ∈ 𝔽_p ∪ {∞} by the character sum on the reduced cubic, singular point counted, so a bad
+  prime gets the L-function's a_p. The model is not minimal on two disks: p = 5 at t ≡ 8 mod 25 (a_5 a function of t mod
+  125) and p = 23 at t ≡ 19 mod 23 (good reduction there, a_23 a function of t mod 529); the tables run mod 125 and 529
+  there. Checked against PARI `ellap`: #4239 at all 2,261 primes ≤ 20000, and 600 fibers × 238 primes ≤ 1500, no mismatch.
+- Leaderboard fibers of this fibration (j matched, isomorphism checked): #4239 r32 at T*, **#6534 r32 at −248188/1981293**
+  (Butler–Combes–Levav-Porat), #4594 r25 at 125/11, #5160 r24 at 870/737, #4647 r21 at −17/6. The other 367 X₁₁₅₂
+  curves of the leaderboard lie on other fibrations.
+- The score. Mestre's sum over all primes does not see the extra rank here: at p ≤ 300 both rank-32 fibers are below the
+  family's median (z ≈ −0.7 to −1.4), and over all p ≤ 3000 T* is at z = +1.9. Every prime below 211 is degenerate for
+  the model (job A) and every fiber already has rank 17, so a_p sits near the Hasse clip for every t there: a
+  family-wide offset. With those primes out, **S1 = Σ_{211<p≤P} log(N_p/p)** (primary; alternate S2 = Σ (1 − (p−1)/N_p)
+  log p over the same primes) puts the two rank-32 fibers at z = 5.3, 6.8 (P = 10⁴) and 8.2, 9.1 (P = 10⁶) against
+  2000 random fibers of |a|, b ≤ 3·10⁶ (max z 3.2 and 3.8); the rank 21–25 fibers at 3.4–4.8 and 5.7–7.2
+  (`calibration.tsv`).
+- T* in its neighbourhood (a* ± 10⁵, b* ± 10³, 2.4·10⁸ coprime pairs): 9th by S1 at P = 10⁴, and 1st after rescoring the
+  top 60 to 10⁶ (24.68 against 22.20 for the next).
+- Across the 349 X₁₁₅₂ leaderboard curves of rank ≥ 18 (all fibrations) the score's correlation with rank is negative up
+  to 3000 primes (the rank 31–32 curves have about 11 bad primes below 150, ranks ≤ 27 about 6.5), turns positive near
+  10⁴, and reaches 0.76–0.82 at 10⁶; the residual is ±2.2–2.8 ranks, and rank 32 against ≤ 30 has AUC 0.73–0.82 from
+  3·10⁵ primes on. The score picks candidates; it does not read the rank to one unit.
+- Root numbers: Δ(a,b) = 2⁸·23²·F(a,b) with F irreducible of degree 24, so F(a,b) is factored by GMP-ECM to the 35-digit
+  level (300 curves) and PARI's quadratic sieve below 85 digits; "unfactored" otherwise, with the root number if the
+  cofactor has exactly two primes as w_if_2 (not a result). Checks: #4239 w = +1 (its two large primes from the
+  leaderboard), 125/11 −1, −17/6 −1, 870/737 +1, the parities of their ranks.
+- Sieve: 8 threads; stage 1 in int16 over 211 < p ≤ 3000, kept at z ≥ 3.0 (the rank-32 fibers are at 4.3 and 5.6 there);
+  out at z ≥ 4.5 over 211 < p ≤ 10⁴; 3.3–3.6·10⁸ pairs/s. Cascade: C at 3·10⁴ → PARI to 10⁵ (top 10⁵) → PARI to 10⁶ (top
+  5000) → root numbers for the top 50 and on until 10 with w = −1. Flags for job C in `candidates.tsv`: z at 10⁶ above
+  both rank-32 fibers (above 9.13) with w = −1, and each box's top 10 with w = −1.
+- Boxes, one line each as they finish:
