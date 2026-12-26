@@ -34,6 +34,11 @@ import Vendor.Whole.Dec24.LehmerClasses.TauThreeSevenG4
 import Vendor.Whole.Dec24.LehmerClasses.TauThreeSeven
 import Vendor.Whole.Dec24.LehmerClasses.ClassesThreeSeven
 import Vendor.Whole.Dec24.LehmerClasses.KolbergOpen
+import Vendor.Whole.Dec24.LehmerClasses.TauKolbergA
+import Vendor.Whole.Dec24.LehmerClasses.TauKolbergB
+import Vendor.Whole.Dec24.LehmerClasses.TauKolbergC
+import Vendor.Whole.Dec24.LehmerClasses.TauKolberg
+import Vendor.Whole.Dec24.LehmerClasses.ClassesKolberg
 
 /-! The axioms of every theorem of `RH.LehmerClasses` in `Vendor/Whole/Dec24/LehmerClasses/`. -/
 
@@ -485,3 +490,57 @@ import Vendor.Whole.Dec24.LehmerClasses.KolbergOpen
 #print axioms RH.LehmerClasses.lehmerTau_iff_wilton2187
 #print axioms RH.LehmerClasses.inWiltonClasses2187_113740236287999
 #print axioms RH.LehmerClasses.tau_zero_mod16384_of_kolberg
+#print axioms RH.LehmerClasses.theta_pow_eleven
+#print axioms RH.LehmerClasses.theta_pow_twelve
+#print axioms RH.LehmerClasses.theta_pow_thirteen
+#print axioms RH.LehmerClasses.theta_pow_fourteen
+#print axioms RH.LehmerClasses.theta_pow_fifteen
+#print axioms RH.LehmerClasses.theta_pow_sixteen
+#print axioms RH.LehmerClasses.nfY3K
+#print axioms RH.LehmerClasses.nfY4K
+#print axioms RH.LehmerClasses.theta_GKj
+#print axioms RH.LehmerClasses.nfGK0
+#print axioms RH.LehmerClasses.nfGK1
+#print axioms RH.LehmerClasses.nfGK2
+#print axioms RH.LehmerClasses.nfGK3
+#print axioms RH.LehmerClasses.nfGK4
+#print axioms RH.LehmerClasses.nfGK5
+#print axioms RH.LehmerClasses.nfGK6
+#print axioms RH.LehmerClasses.nfGK7
+#print axioms RH.LehmerClasses.nfGK8
+#print axioms RH.LehmerClasses.nfGK9
+#print axioms RH.LehmerClasses.nfGK10
+#print axioms RH.LehmerClasses.nfMG
+#print axioms RH.LehmerClasses.hbP2
+#print axioms RH.LehmerClasses.hbP4
+#print axioms RH.LehmerClasses.hbY2
+#print axioms RH.LehmerClasses.hbY4
+#print axioms RH.LehmerClasses.series_mod524288
+#print axioms RH.LehmerClasses.coeffK_ofNat_mul
+#print axioms RH.LehmerClasses.tauZ_kolberg_mod
+#print axioms RH.LehmerClasses.Mk_class7
+#print axioms RH.LehmerClasses.tau_sub_Fk_mod16384
+#print axioms RH.LehmerClasses.phiK_intCast
+#print axioms RH.LehmerClasses.psiK_seven
+#print axioms RH.LehmerClasses.zmod8_pair
+#print axioms RH.LehmerClasses.phiK_pair_dvd
+#print axioms RH.LehmerClasses.sigma_antidiag
+#print axioms RH.LehmerClasses.npow_sigma_antidiag
+#print axioms RH.LehmerClasses.Fk_sub_sigma
+#print axioms RH.LehmerClasses.Fk_class7
+#print axioms RH.LehmerClasses.kolberg705
+#print axioms RH.LehmerClasses.tau_zero_mod16384
+#print axioms RH.LehmerClasses.inResidualClasses16384_of_dvd
+#print axioms RH.LehmerClasses.tau_zero_residual16384
+#print axioms RH.LehmerClasses.tau_ne_zero_of_not_inResidualClasses16384
+#print axioms RH.LehmerClasses.not_prime_of_inResidualClasses16384_lt
+#print axioms RH.LehmerClasses.prime_2044673
+#print axioms RH.LehmerClasses.prime_96875263
+#print axioms RH.LehmerClasses.prime_396156469247999
+#print axioms RH.LehmerClasses.inResidualClasses16384_396156469247999
+#print axioms RH.LehmerClasses.first_prime_of_residual16384
+#print axioms RH.LehmerClasses.lehmer_lt_396156469247999
+#print axioms RH.LehmerClasses.inResidualClasses2187_of_inResidualClasses16384
+#print axioms RH.LehmerClasses.lehmerTau_iff_residual16384
+#print axioms RH.LehmerClasses.lehmerTau_of_residual16384_ge
+#print axioms RH.LehmerClasses.lehmerOnResidualClasses16384_iff

@@ -8,9 +8,10 @@ congruence on the class `n ≡ 7 (mod 8)` is three powers of 2 stronger:
 
 `τ(n) ≡ 705 σ₁₁(n) (mod 2¹⁴)` for `n ≡ 7 (mod 8)` (`Kolberg705`).
 
-It was checked numerically for `n ≤ 3000` (Sage) and is not proved in Lean: its weight-12 form needs a class multiplier
-(`(θ − 1)²(θ − 3)(θ − 5)` against the classes `1, 3, 5 (mod 8)`, and `θ(θ − 2)⋯(θ − 14)` against the even `n`), which
-the certificate of `TauTwoEleven` does not carry. It is named as an open statement. **Under `Kolberg705`, `τ(p) = 0`
+It is named here and **proved in `TauKolberg.lean`** (`kolberg705`): a certificate `11025 · M(θ)(Δ − F) = 2¹⁹ Q` in
+`ℤ[[q]]` with the class multiplier `M(θ) = θ⁵(θ − 4)(θ − 1)²(θ − 3)(θ − 5)` (it kills the even `n` and the classes
+`1, 3, 5 (mod 8)`, and costs exactly `2⁵` on the class `7`, hence the modulus `2¹⁹`), and `F ≡ 705 σ₁₁` on the class `7`
+by pairing `d` with `n/d`. The consequences are in `ClassesKolberg.lean`. **Under `Kolberg705`, `τ(p) = 0`
 forces `p ≡ −1 (mod 2¹⁴)`** (`tau_zero_mod16384_of_kolberg`): `p ≡ −1 (mod 2¹¹)` puts `p` in the class `7 (mod 8)`, so
 `2¹⁴ ∣ 705 (1 + p¹¹)`, and `x¹¹ = −1` has the one root `−1` among the eight lifts of `−1 (mod 2¹¹)`.
 -/
@@ -24,7 +25,7 @@ open scoped ArithmeticFunction.sigma
 
 attribute [local instance 2000] ZMod.decidableEq
 
-/-- **Kolberg's congruence on `n ≡ 7 (mod 8)`** (open here): `τ(n) ≡ 705 σ₁₁(n) (mod 2¹⁴)`. -/
+/-- **Kolberg's congruence on `n ≡ 7 (mod 8)`**: `τ(n) ≡ 705 σ₁₁(n) (mod 2¹⁴)` (proved: `kolberg705`, `TauKolberg.lean`). -/
 def Kolberg705 : Prop := ∀ n : ℕ, n % 8 = 7 → (16384 : ℤ) ∣ tauZ n - 705 * σ 11 n
 
 /-- **Under `Kolberg705`, `τ(p) = 0` forces `p ≡ −1 (mod 2¹⁴)`.** -/

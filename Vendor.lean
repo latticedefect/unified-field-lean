@@ -12892,6 +12892,7 @@ import Vendor.Whole.Dec24.LehmerClasses.Axioms.LehmerClasses
 import Vendor.Whole.Dec24.LehmerClasses.Classes
 import Vendor.Whole.Dec24.LehmerClasses.ClassesEightyOne
 import Vendor.Whole.Dec24.LehmerClasses.ClassesFortyNine
+import Vendor.Whole.Dec24.LehmerClasses.ClassesKolberg
 import Vendor.Whole.Dec24.LehmerClasses.ClassesThreeSeven
 import Vendor.Whole.Dec24.LehmerClasses.ClassesTwoAdic
 import Vendor.Whole.Dec24.LehmerClasses.ClassesTwoEleven
@@ -12901,6 +12902,10 @@ import Vendor.Whole.Dec24.LehmerClasses.KolbergOpen
 import Vendor.Whole.Dec24.LehmerClasses.TauCongruences
 import Vendor.Whole.Dec24.LehmerClasses.TauEightyOne
 import Vendor.Whole.Dec24.LehmerClasses.TauFortyNine
+import Vendor.Whole.Dec24.LehmerClasses.TauKolberg
+import Vendor.Whole.Dec24.LehmerClasses.TauKolbergA
+import Vendor.Whole.Dec24.LehmerClasses.TauKolbergB
+import Vendor.Whole.Dec24.LehmerClasses.TauKolbergC
 import Vendor.Whole.Dec24.LehmerClasses.TauOneTwentyFive
 import Vendor.Whole.Dec24.LehmerClasses.TauThreeSeven
 import Vendor.Whole.Dec24.LehmerClasses.TauThreeSevenA
