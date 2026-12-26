@@ -1,5 +1,6 @@
 import Vendor.Whole.Dec26.QUE.HeckeTree
 import Vendor.Whole.Dec26.QUE.HeckeSpheres
+import Vendor.Whole.Dec26.QUE.TwistedPretrace
 #print axioms RH.QUE.sphere_energy
 #print axioms RH.QUE.sphere_spread
 #print axioms RH.QUE.length_of_mem_words
@@ -20,3 +21,21 @@ import Vendor.Whole.Dec26.QUE.HeckeSpheres
 #print axioms RH.QUE.norm_sum_sq_le
 #print axioms RH.QUE.wave_pair_spread
 #print axioms RH.QUE.wave_ball_spread
+#print axioms RH.QUE.inner_self_real
+#print axioms RH.QUE.kvec_ae
+#print axioms RH.QUE.inner_kvec
+#print axioms RH.QUE.hasSum_kvec
+#print axioms RH.QUE.inner_kvec_eq
+#print axioms RH.QUE.inner_kvec_eq_zero
+#print axioms RH.QUE.pt_im_pos
+#print axioms RH.QUE.coe_ptH
+#print axioms RH.QUE.inner_coverVec
+#print axioms RH.QUE.twisted_pretrace
+#print axioms RH.QUE.inner_ampVec
+#print axioms RH.QUE.hasSum_amp
+#print axioms RH.QUE.amplified
+#print axioms RH.QUE.norm_ampVec_sq
+#print axioms RH.QUE.amplified_returns
+#print axioms RH.QUE.lucas_dichotomy
+#print axioms RH.QUE.blAmp_lower
+#print axioms RH.QUE.amplified_BL

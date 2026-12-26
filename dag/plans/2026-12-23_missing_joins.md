@@ -1954,3 +1954,15 @@ over one touch followed by Penrose's crossover: the top of the bench chain (the 
 (trace `0`, Lehmer's place). So the first case of the link is a matrix identity between a limit of the linear lattice and the
 FLT tree's arithmetic. Not claimed: that the interacting lattice has a Hecke operator, or that the generation step is this
 product; the unramified primes, where the operator is a sum over `p + 1` covers.
+
+**And the pretrace formula twisted by Hecke operators (Tom: "Build it", "Twist pretrace_point by Hecke operators, aim at the ball bound; lift and
+classification left out"),** `QUE/TwistedPretrace.lean`, 18 theorems, standard axioms. The tree's `exists_vec` makes the folded point-pair kernel at any
+point `a` of `ℍ` a vector `v_a` of `L²(tile)` with coefficient `conj(h(s_j) ψ_j(a))` on each wave. Parseval gives the pretrace formula off the diagonal
+with weight `|h|²` (`hasSum_kvec`), with no pointwise convergence to check; summing `a` over the sublattices of index `pᵐ` of `z` and using the tree's
+`wave_coverSum` gives the pretrace formula twisted by `T_{pᵐ}` (`twisted_pretrace`), and for any finite amplifier `A = Σ x_{(p,m)} T_{pᵐ} v_z` the
+Iwaniec–Sarnak inequality `|h(s_j)|² |α_j|² |ψ_j(z)|² ≤ ‖A‖²` (`amplified`). `‖A‖²` is a double sum over pairs of Hecke points of `z`, and a pair
+contributes only if the reflection group brings one within `2 rad R` of the other (`inner_kvec_eq_zero`, `amplified_returns`). With the amplifier of
+Bourgain and Lindenstrauss, `T_p` where `λ_p` is large and `T_{p²}` otherwise (`lucas_dichotomy`, the content of `hecke_dichotomy`), `|α_j| ≥ Σ_{p∈P} p/4`
+(`blAmp_lower`), so `|h(s_j)|² (Σ_{p∈P} p/4)² |ψ_j(z)|² ≤ ‖A‖²` (`amplified_BL`). Not joined: a profile `k_T` spectrally localised at `Im s_j ≈ T` with the
+local Weyl size of `‖v_a‖`, and the count of Hecke returns near a point (integer matrices of determinant `p^a q^b` near its stabiliser), which together
+give the ball bound; the lift, the entropy and the classification.

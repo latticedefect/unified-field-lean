@@ -1904,7 +1904,9 @@ large `η`.
 - **The classical limit**: Lindenstrauss's theorem, as the one statement `VagueLimitsAreArea`. Soundararajan's half is
   proved (`noEscape`). On Lindenstrauss's route the estimate behind Hecke recurrence is proved for the waves themselves: two consecutive
   Hecke spheres around any point hold a fixed share of `|ψ(z)|²`, for every `|λ_p| < p + 1` (`RH.QUE.wave_pair_spread`, `wave_ball_spread`, from
-  the conserved energy of the sphere sums, `sphere_energy`); the microlocal lift, the entropy and the classification are not in Lean.
+  the conserved energy of the sphere sums, `sphere_energy`); and the engine of the entropy bound: the pretrace formula twisted by Hecke operators and the amplified
+  inequality `|h(s_j)|² (Σ_{p∈P} p/4)² |ψ_j(z)|² ≤ ‖A‖²` with the Bourgain–Lindenstrauss amplifier (`twisted_pretrace`, `amplified_BL`), its right
+  side a sum over Hecke returns. The microlocal lift, the entropy and the classification are not in Lean.
 - **The Sato–Tate law** for one wave over all primes: the moments `k ≥ 3` (`SatoTateMoments`).
 - **At level 2**, for the walk on SU(2): Deligne's bound in weight 3 and above (`FormsRamanujan`), and two statements
   for the full correspondence (`MultOne`, `EichlerBasisAt2`).

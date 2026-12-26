@@ -3782,3 +3782,31 @@ measures, is what rules out the scarred limits Lindenstrauss had to exclude.
 **What is left of the route**, all unproved: the passage from this estimate to `HeckeRecurrent` of the limit measures; the microlocal lift and its
 invariance under the geodesic flow; the Bourgain–Lindenstrauss entropy bound (`TubeBound`); Lindenstrauss's classification (`MeasureRigidity`), which
 needs measure-theoretic entropy and leafwise measures Mathlib does not have; and the join of these to `LimitsAreArea`.
+
+### 10.71 The 26th, VIII: the pretrace formula twisted by Hecke operators
+
+Tom: "Build it", "Twist pretrace_point by Hecke operators, aim at the ball bound; lift and classification left out", after he asked whether we had
+looked at the tree's own Lean ("we should have more stuff") and the search found the Selberg trace formula of the table. `QUE/TwistedPretrace.lean`,
+18 theorems, standard axioms.
+
+**How the twist goes.** `pretrace_point` is proved through vectors: for a point-pair profile `k` and a point `a`, `exists_vec` gives a vector `v_a` of
+`L²(tile)`, the folded kernel at `a`, whose coefficient on the wave `ψ_j` is `conj(h(s_j) ψ_j(a))`. Then nothing more is needed than Parseval and the
+Hecke relations. `⟨v_a, v_c⟩ = Σ_j |h(s_j)|² ψ_j(a) conj ψ_j(c)` for every pair of points (`hasSum_kvec`): the pretrace formula off the diagonal, with
+the weight `|h|² ≥ 0` that positivity wants. Summing `a` over the sublattices of index `pᵐ` of `z`, the tree's `wave_coverSum` turns the left side into
+`Σ_j |h(s_j)|² U_{m+1}(λ_j(p), p) |ψ_j(z)|²` (`twisted_pretrace`). For an amplifier, a finite combination `A` of these Hecke sums, `‖A‖²` is the
+spectral sum weighted by `|α_j|²` (`hasSum_amp`), and dropping all terms but one gives Iwaniec and Sarnak's inequality
+`|h(s_j)|² |α_j|² |ψ_j(z)|² ≤ ‖A‖²` (`amplified`).
+
+**The amplifier and the geometric side.** Bourgain and Lindenstrauss amplify with `T_p` where `λ_p` is large and `T_{p²}` where it is not; since
+`U₃ = λ² − p`, one of `|λ_p|²`, `|λ_p² − p|²` is at least `p/4` at every prime (`lucas_dichotomy`, the content of the tree's `hecke_dichotomy`), so the
+amplifier tuned to `ψ_j` has `|α_j| ≥ Σ_{p ∈ P} p/4` (`blAmp_lower`) and `|h(s_j)|² (Σ_{p∈P} p/4)² |ψ_j(z)|² ≤ ‖A‖²` (`amplified_BL`). The right side is a
+double sum over pairs of Hecke points of `z`, and a pair counts only if the reflection group brings one near the other (`inner_kvec_eq_zero`,
+`amplified_returns`): the arithmetic left in the bound is the count of Hecke returns.
+
+**What it teaches.** The spectral side grows like the square of the amplifier's length, `(Σ p)²`, while the geometric side sees only the Hecke points that
+come back near `z`; if few come back, the mass of `ψ_j` near `z` is small. Hecke spreading (10.70) said the mass cannot stay on one Hecke orbit; the
+amplifier makes it quantitative.
+
+**Left for the ball bound**: a profile spectrally localised at the wave's parameter, with the local Weyl size of `‖v_a‖` for it, and the count of
+Hecke returns near a point (integer matrices of determinant `pᵃ qᵇ` near its stabiliser). Left out by Tom's instruction: the lift and the
+classification.
