@@ -2,6 +2,7 @@ import Vendor.Whole.Dec26.DiracTwistor.KerrSpinor
 import Vendor.Whole.Dec26.DiracTwistor.GammaMatrices
 import Vendor.Whole.Dec26.DiracTwistor.TwistorOperator
 import Vendor.Whole.Dec26.DiracTwistor.RotorSpinor
+import Vendor.Whole.Dec26.DiracTwistor.SpinorSheet
 
 /-! The axioms of `RH.DiracTwistor`. -/
 
@@ -32,3 +33,9 @@ import Vendor.Whole.Dec26.DiracTwistor.RotorSpinor
 #print axioms RH.DiracTwistor.kerr_rotor_rel
 #print axioms RH.DiracTwistor.kerr_two_rotors
 #print axioms RH.DiracTwistor.kerr_opposite_iff
+#print axioms RH.DiracTwistor.hopf_eq_rotorOf
+#print axioms RH.DiracTwistor.dotR_hopf
+#print axioms RH.DiracTwistor.hopf_surjective
+#print axioms RH.DiracTwistor.map_hopf
+#print axioms RH.DiracTwistor.sheetPt_eq
+#print axioms RH.DiracTwistor.spinor_sheet_gap

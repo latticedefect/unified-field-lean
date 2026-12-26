@@ -23,7 +23,7 @@ the spin is what keeps them from being opposite.
 **Triviality check.** `rotorOf` is the classical map from spinors to the sphere, and the turns are its equivariance. `kerr_two_rotors` is not put in: it is computed from the roots of
 Kerr's quadric.
 
-What is not here: the gap. `RH.RotorGap.smallBox` is about the mean of many coupled rotors in two dimensions, and nothing in this file carries it to a Dirac field or to a hole; the
+What is not here: the gap. `RH.RotorGap.smallBox` is about the mean of many coupled rotors in two dimensions; `SpinorSheet.lean` carries it to spinors glued on a sheet and doubled. The
 rotors with four components (`RH.RotorLeeYang`, spins in `SU(2)`) are the turns themselves and not directions.
 -/
 

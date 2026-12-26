@@ -1490,8 +1490,11 @@ twistor does not change along the same two (`inc_apply`), and that is Dirac's eq
 **The rotors** (Tom: "and our rotors seems like the same thing"; `RotorSpinor.lean`). A three-component rotor of `RH.RotorGap` is the direction of a spinor `(1, Y)`
 (`rotorOf`); the energy of two is the square of the bracket of `bracket_eq_interval` (`dotR_rotorOf`); `RotorGap.turn` is `SU(2)` at the half angle (`turn_A`, `turn_B`,
 `turn_C`), and `comm_AB`, `comm_AC` hold for the gamma matrices (`gam_comm`). A hole's two light directions are two rotors with `s₁ · s₂ = −1 + 2a² sin²θ/(r² + a²)`
-(`kerr_two_rotors`), opposite off the axis exactly at `a = 0`, and the outgoing one is the `K` of `MyersPerryVacuum.RotData` (`kerr_rotor_rel`). The rotor gap itself, a theorem on
-many coupled rotors in two dimensions, is not carried over.
+(`kerr_two_rotors`), opposite off the axis exactly at `a = 0`, and the outgoing one is the `K` of `MyersPerryVacuum.RotData` (`kerr_rotor_rel`). 
+
+**Glued and doubled** (Tom: "if it glued together and doubled then yeah it would"; `SpinorSheet.lean`). The rotor gap carries over to spinors: a uniform unit spinor doubled with its
+conjugate is a uniform rotor (`map_hopf`, on `exists_leftMul`'s group), the energy `2|⟨ψ, ψ'⟩|² − 1` is `s · s'` (`dotR_hopf`), so a sheet of spinors glued by it is the rotor model
+(`sheetPt_eq`) and has the gap of `rotorGap2D` at every coupling (`spinor_sheet_gap`). Not joined: that the light of neighbouring holes has this energy; four dimensions.
 
 **Not joined.** Kerr's quadric as a two-index solution of the twistor equation (Walker and Penrose), which should give `KerrGeodesic`'s Carter constant;
 the photon and graviton of the hole from `1/Φ²`, `1/Φ³` against `RH.GravityLaw.Linearised`; self-dual Taub–NUT, which is not in the tree.

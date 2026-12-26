@@ -3595,4 +3595,5 @@ hole (`kerr_shear_free`), the residue of `1/Φ` is a massless spinor along that 
 complex distance (`kerr_potential_is_spinor`). The spin of the hole enters all three only through the place `ia`. Flat space; the curved equation and Carter's constant are next.
 
 The rotors are the same object at the whole angle: the direction of a spinor is a three-component rotor, and a hole is two of them, its light going out and coming in, which are opposite
-exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing").
+exactly when it does not spin (`kerr_two_rotors`, `kerr_opposite_iff`; Tom: "and our rotors seems like the same thing"). Glued on a sheet by the chance `|⟨ψ, ψ'⟩|²`, which does not
+see the phase, spinors are the rotor model and have its gap at every coupling (`spinor_sheet_gap`; Tom: "if it glued together and doubled then yeah it would").
