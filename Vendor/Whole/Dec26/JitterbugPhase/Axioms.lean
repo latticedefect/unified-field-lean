@@ -63,3 +63,4 @@ import Vendor.Whole.Dec26.JitterbugPhase.EdgeOfLight
 #print axioms RH.JitterbugPhase.corners_even
 #print axioms RH.JitterbugPhase.triangles_even
 #print axioms RH.JitterbugPhase.oneCopy_eq
+#print axioms RH.JitterbugPhase.glued_split

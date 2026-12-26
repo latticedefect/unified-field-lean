@@ -1,36 +1,27 @@
 import Vendor.Whole.Dec26.JitterbugPhase.ThreeCopies
 
 /-!
-# The edge of light on the lattice of the cells
+# The edge of light on the glued cells, and that the glue does not fix the strength
 
-Tom, 2026-12-26: "Push and chase": "works out one copy's strength on our cells' lattice".
+Tom, 2026-12-26: "works out one copy's strength on our cells' lattice"; "we don't have a pure cubic lattice what are you doing"; "aren't we glued"; "isnt the glue the flux".
 
-Light on a lattice stops being light where its magnetic loops can no longer be held off: a loop that goes on in `w` ways at each step and pays the price `c` for it. The lattice of the jitterbug's cells in four dimensions is `D₄`, the type of `Gr(3, 6)`.
+**Does the glue fix the strength of light? No.** The glue says which charges and fluxes go together, and that does not change when every price is multiplied by one number. Only one thing here fixes a number: to ask that a unit of glue, a charge, has the same price as a unit of
+flux. Then the area of light's torus is `π` (`RH.RunningElectron.balance`) and `α = 1/(2N)` for `N` plaquettes (`balance_alpha`): for one plaquette `α = 1/2`, so `1/α = 2` for one copy and `12` for six. The measured hypercharge at Planck's scale is `55.5`. So that is not what nature does.
 
 **Proved.**
-* **`edge_rule`**: the sum over loops is finite exactly when `log w < c`. `breaks_is_edge`: the break at `α = 1/3` on the level-167 graph is the same rule with three ways.
-* `corners_count`: 32 triangles for each point of `D₄`. **`triangles_even`**: they see every direction of a field alike, and give `1/e² = 2β` where the cubic lattice gives `β`.
-* `oneCopy_eq`: so with the price `2π²βv` of a step, `v` the step's own energy, one copy has `1/α = 4 log w/(πv)` at the edge.
+* **`edge_rule`**: magnetic loops that go on in `w` ways at each step and pay the price `c` for it have a finite sum exactly when `log w < c`. `breaks_is_edge`: the break at `α = 1/3` on the level-167 graph is the same rule.
+* `corners_count`: 32 triangles for each point of `D₄`, the cells' lattice in four dimensions. **`triangles_even`**: they see every direction of a field alike, and give `1/e² = 2β`.
+* `oneCopy_eq`: with the price `2π²βv` of a step one copy has `1/α = 4 log w/(πv)` at the edge.
+* **`glued_split`**: with the cells glued at rest every magnetic charge of the three copies splits into two others in four ways. At the octahedron, where the copies do not mix, none does.
 
-**Computed, not proved** (outside Lean). `v` is the mean of the inverse of the lattice's own operator on closed magnetic loops, and `w` the ways to go on without turning back. On the cubic lattice this is the estimate of Banks, Myerson and Kogut (1977).
+**Computed, not proved** (outside Lean), for one copy on `D₄`: `v = 0.3633`, `w = 15`.
+* Without the glue: `1/α = 9.49`, six copies `56.9`.
+* With the glue, letting a charge split round the smallest loop: `1/α = 10.7`, six copies `64`.
 
-| lattice | `v` | `w` | edge `β` | known |
-|---|---|---|---|---|
-| cubic, three dimensions, spins | `0.2527` | `5` | `0.323` | `0.333` |
-| face-centred, three dimensions, spins | `0.3836` | `√21` | `0.201` | about `0.220` |
-| cubic, four dimensions, light | `0.1549` | `7` | `0.636` | about `0.63` to `0.64` |
-| **`D₄`, light** | `0.3633` | `15` | `0.378` | not known |
+The first is near the measured `55.5`, the second is not, and the glued one is ours. The splitting is not a small correction (its weight is `0.41`), so neither number is under control, and the nearness of the first is no evidence. The rule itself was one to nine parts in a hundred low on three lattices where
+the edge is known. The strength seen from far away at the edge is not known on this lattice.
 
-The last is `1/α = 9.49` for one copy. Six copies (`hard_six`) are `56.9`; the measured hypercharge, run to Planck's scale with the known particles, is `55.5`, which asks for `9.25`.
-
-**Why this is not yet a derivation.**
-* The rule was low by one to nine parts in a hundred on the lattices where the edge is known, so six copies are `57` to `62`.
-* It is the strength put in at the edge. What is seen from far away is weaker or stronger by the loops that are there: on the cubic lattice published simulations have `α` between `0.15` and `0.20` at the edge where `0.12` is put in. The same shift here would give `35` to `47`, and the agreement would be gone.
-* The unit of charge is chosen: the positron's hypercharge, as in hep-ph/9607278. The quark's would change it by `36`.
-* The weak charge's `49.5`, the other half of `α`, is the measured one.
-* With `14` ways in place of `15` the number would be `9.25`. There is no reason for `14`.
-
-What is not here: the strength seen from far away on `D₄`; the edge itself as a theorem; the weak charge.
+What is not here: a value for `α`, or a reason for one.
 -/
 
 set_option autoImplicit false
@@ -115,6 +106,18 @@ theorem triangles_even (F : Fin 6 → ℝ) : (corners.map fun p => (1 / 2 * ∑ 
     · intro j _ hj; rw [corners_even, if_neg (Ne.symm hj)]; simp
     · intro h; exact absurd (Finset.mem_univ i) h
   rw [Finset.sum_congr rfl fun i _ => h i, ← Finset.mul_sum]; ring
+
+/-! ## The glue -/
+
+/-- The magnetic charges of three copies of light with the cells at rest: the twelve contacts. -/
+def restCharges : List (Fin 3 → ℤ) := [![1, 1, 0], ![1, -1, 0], ![-1, 1, 0], ![-1, -1, 0], ![1, 0, 1], ![1, 0, -1], ![-1, 0, 1], ![-1, 0, -1], ![0, 1, 1], ![0, 1, -1], ![0, -1, 1], ![0, -1, -1]]
+
+/-- And at the octahedron, where the copies do not mix: the six directions. -/
+def octaCharges : List (Fin 3 → ℤ) := [![1, 0, 0], ![-1, 0, 0], ![0, 1, 0], ![0, -1, 0], ![0, 0, 1], ![0, 0, -1]]
+
+/-- **Glued at rest every charge splits into two others in four ways**; at the octahedron none splits. -/
+theorem glued_split : (∀ m ∈ restCharges, ((restCharges.product restCharges).filter fun p => p.1 + p.2 = m).length = 4) ∧
+    ∀ m ∈ octaCharges, ((octaCharges.product octaCharges).filter fun p => p.1 + p.2 = m).length = 0 := by decide +kernel
 
 /-! ## One copy -/
 

@@ -1602,8 +1602,8 @@ pulled back (`three_fates`). Both sit at the lattice's scale, so the number to e
 hep-ph/9607278, `137 ± 9`, with a factor `6` to `8` for three copies of light where the cell on `Gr(3, 6)` gives `3` (`axes_add`). The mixing is in the cell at rest: three phases along the contacts of a triangle count
 `3(1 + t)²/(1 + t²)`, `3` at the octahedron and `6` at the cuboctahedron (`copies_six`), and with no averaging the crease of `Gr(3, 6)` selects the cuboctahedron (`rest_selected`; Tom: "the grassmaninan is not smooth"). With a smallest area `α` no longer drops
 out and its running never breaks (`HardLimit`). `EdgeOfLight` estimates the strength of one copy on `D₄`, the
-cells' lattice, by ways against price (`edge_rule`, the rule of `breaks`): `1/α = 9.49`, six copies `56.9`, measured `55.5`. Open and able to undo it: the strength seen from far away at the edge, which on the cubic lattice is `α = 0.15` to `0.20` where `0.12` is put in; the unit of charge; the weak
-charge's `49.5`. Not joined: the four-dimensional U(1) lattice as a theorem; the creases of `Gr(3, 8)`. Not joined: the determinant with the tree's Dirac operator, and the loop on the lattice.
+cells' lattice, by ways against price (`edge_rule`, the rule of `breaks`): without the glue `1/α = 9.49`, six copies `56.9`,
+and with it (Tom: "aren't we glued"; each charge splits in four ways, `glued_split`) about `10.7` and `64`, where `55.5` is measured: no agreement. The glue does not fix the strength; the glue as flux (Tom: "isnt the glue the flux"), charge and flux at one price, gives `α = 1/2` for one plaquette (`balance_alpha`). Not joined: the four-dimensional U(1) lattice as a theorem; the creases of `Gr(3, 8)`. Not joined: the determinant with the tree's Dirac operator, and the loop on the lattice.
 
 **Not joined.** The turning points; the exact square of `holeOp` against the angular operator of `KerrWave.separation`; the radial pair against `Greybody` and `ModeStability`; the flat
 field of spin two against `RH.GravityLaw.Linearised`; the twistor space of the self-dual hole.
