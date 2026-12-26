@@ -13488,6 +13488,7 @@ import Vendor.Whole.Dec25.PenroseTwistor.KerrTwistor
 import Vendor.Whole.Dec25.PenroseTiles.PenroseTiles
 import Vendor.Whole.Dec25.PenroseFocusing.Focusing
 import Vendor.Whole.Dec25.PenroseFocusing.Lens
+import Vendor.Whole.Dec25.PenroseFocusing.RicciFocus
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.PatchGap.PatchCriterion
 import Vendor.Whole.Dec25.PatchGap.HeatL2

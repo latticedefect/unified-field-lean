@@ -12,8 +12,12 @@ Root II (`RH.GravityLaw.Root.RootII`, a statement, not proved): all the points o
 ring of `n` tables, one per lattice point, whose points follow the classical Gowdy wave-map equations into the half-plane
 (`isWaveMap_halfPlane_iff`, `z = Q + i e^{−P}`) with the coupling `e^{−2τ}` of neighbours, computed in the browser; the points are
 shown in the table, reduced by `PGL₂(ℤ)`. The split (`RootIISplit`): the circle's average on a central table (the even fields) and the
-mean-zero part round the circle as a ribbon (the odd fields), scaled by `1/√(ħZ)` with `Z = zLog`. These are pictures of the objects
-the statements are about, computed from the definitions; the quantum field of Root II is not known to exist.
+mean-zero part round the circle as a ribbon (the odd fields), scaled by `1/√(ħZ)` with `Z = zLog`. The quantum states: the lattice of
+Root II at `N = 3, 4, 5` points, each point's states truncated to the first three odd Hecke waves (the finite approximations of
+`Root/Galerkin.lean`), the coupling `d(z_i, z_{i+1})²` of `ManyPoints` integrated over the table, the couplings `e^{−2τ}/(ħZ)²` and the
+rate `ħZ(n+1)/2L` of the Gowdy metric, evolved exactly in each small step from the lowest state or from a made state; computed by
+numpy in the same Sage run, with the orthonormality of the waves on the quadrature grid checked. These are pictures of the objects the
+statements are about, computed from the definitions; the quantum field of Root II is not known to exist.
 
 Statuses: `#print axioms` on the theorems named on the page, `--axioms` rewrites dag/viewer/roots.axioms.out. No library, no network.
 Run from the repo root with /usr/bin/python3."""
@@ -30,11 +34,12 @@ G = 'Vendor/Whole/Dec24/GravityLaw/'
 FILES = [G + f + '.lean' for f in ['Root/Path', 'Root/OpenInputs', 'BianchiNine', 'WaveBasis', 'Root/Complete', 'ManyPoints',
                                     'Root/Lattice', 'Root/LatticeFlow', 'Gowdy/WaveMap', 'Gowdy', 'Gowdy/Ricci', 'HoleLimit']] + \
     ['Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean'] + \
-    ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat']]
+    ['Vendor/Whole/Dec25/RootIILimit/' + f + '.lean' for f in ['Existence', 'SplitStatement', 'SplitGap', 'SplitHeat', 'Moves', 'FlipLaw']]
 CITED = ['RootI', 'rootI_conditional', 'table_of_bianchiNine', 'exists_hecke_wave', 'exists_waveBasis', 'evolution_complete',
          'many_points', 'gowdy_eps', 'gowdy_decouples', 'flow_decouples', 'isWaveMap_halfPlane_iff', 'points_decouple',
          'gowdy_isVacuum_iff', 'tilt_isVacuum', 'exists_isLimit_gowdy', 'not_adm_constTest', 'renSplit_zLog', 'split_Z_zero',
-         'split_root_gap_bound', 'split_no_small_heat', 'static_no_classical']
+         'split_root_gap_bound', 'split_no_small_heat', 'static_no_classical', 'lowest_not_followed', 'gowdy_first_law',
+         'gRen_rate', 'gRen_eps', 'many_points_vacuum']
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 
 WAVES = r'''
@@ -76,7 +81,81 @@ def wave(R, M=12, Q=30, Y=mpf('.6')):
         grid.append(row)
     return {'R': float(R), 'a': [float(v) for v in a], 'lap': float(lap), 'hecke': [float(h) for h in hecke], 'wall': float(wall),
             'grid': grid, 'NX': NX, 'NY': NY, 'YMAX': YMAX}
-print('WAVEJSON' + json.dumps([wave('9.53369526135355755434'), wave('12.1730083246781')]))
+RS = ['9.53369526135355755434', '12.1730083246781', '14.3585095182']
+WV = [wave(R) for R in RS]
+import numpy as np, math
+def values(R, a, X, Y):
+    R = mpf(R); out = np.zeros(len(X))
+    for n, an in enumerate(a, start=1):
+        if abs(an) < 1e-14: continue
+        k = np.array([float(sqrt(y) * besselk(mpc(0, R), 2*pi*n*y).real) if 2*math.pi*n*y < float(R) + 40 else 0.0 for y in Y])
+        out += an * k * np.sin(2*np.pi*n*X)
+    return out
+# the quadrature grid of the tile, dmu = dx dy / y^2 = dx du / y with u = log y
+NXq, NYq, YQ = 30, 44, 3.2
+X, Y, W = [], [], []
+for x in (np.arange(NXq) + 0.5) / (2*NXq):
+    u0, u1 = math.log(math.sqrt(1 - x*x)), math.log(YQ)
+    for j in range(NYq):
+        u = u0 + (u1 - u0) * (j + 0.5) / NYq; X.append(x); Y.append(math.exp(u)); W.append((1/(2*NXq)) * ((u1 - u0)/NYq) / math.exp(u))
+X, Y, W = np.array(X), np.array(Y), np.array(W)
+PSI = np.array([values(w['R'], w['a'], X, Y) for w in WV])
+G = (PSI * W) @ PSI.T
+gram_off = float(np.max(np.abs(G / np.sqrt(np.outer(np.diag(G), np.diag(G))) - np.eye(len(RS)))))
+ev, U = np.linalg.eigh(G); Gm = U @ np.diag(ev ** -0.5) @ U.T
+PHI = Gm @ PSI
+K = len(RS); E1 = np.array([0.25 + w['R'] ** 2 for w in WV])
+F = (PHI * W * np.log(Y)) @ PHI.T
+D2 = np.arccosh(1 + ((X[:, None] - X[None, :]) ** 2 + (Y[:, None] - Y[None, :]) ** 2) / (2 * Y[:, None] * Y[None, :])) ** 2
+P2 = np.einsum('ap,cp->acp', PHI, PHI) * W
+DD = np.einsum('acp,pq,bdq->abcd', P2, D2, P2)
+# the cards: the orthonormal waves on a coarse grid of (x, log y)
+CX, CU = 9, 14; cx, cy = [], []
+for i in range(CX):
+    x = 0.5 * i / (CX - 1); u0, u1 = math.log(math.sqrt(1 - x*x)), math.log(YQ)
+    for j in range(CU):
+        cx.append(x); cy.append(math.exp(u0 + (u1 - u0) * j / (CU - 1)))
+CARD = Gm @ np.array([values(w['R'], w['a'], np.array(cx), np.array(cy)) for w in WV])
+def build(N):
+    dim = K ** N; idx = np.array(np.unravel_index(np.arange(dim), [K] * N)).T
+    H0 = E1[idx].sum(1); V = np.zeros((dim, dim)); F0 = np.zeros((dim, dim))
+    for s in range(dim):
+        for i in range(N):
+            j = (i + 1) % N; a, b = idx[s, i], idx[s, j]
+            for c in range(K):
+                for d in range(K):
+                    tt = idx[s].copy(); tt[i] = c; tt[j] = d
+                    V[s, np.ravel_multi_index(tt, [K] * N)] += DD[a, b, c, d]
+        for c in range(K):
+            tt = idx[s].copy(); tt[0] = c; F0[s, np.ravel_multi_index(tt, [K] * N)] += F[idx[s, 0], c]
+    return idx, H0, V, F0
+def run(N, hb, start, s0=6.0, tau0=-2.5, tau1=2.5, h=0.002, every=40, L=2 * math.pi):
+    idx, H0, V, F0 = build(N); n = N - 1
+    Z = 1 / (1 + hb * math.log(n + 1)); rate = hb * Z * (n + 1) / (2 * L)
+    eps = lambda tau: math.exp(-2 * tau) / (hb * Z) ** 2
+    Hd = np.diag(H0)
+    w, U = np.linalg.eigh(Hd + eps(tau0) * V); psi = U[:, 0].astype(complex)
+    if start == 'made':
+        a, B = np.linalg.eigh(F0); psi = B @ (np.exp(1j * s0 * a) * (B.T @ psi))
+    snaps = []; tau = tau0; steps = int(round((tau1 - tau0) / h))
+    for k in range(steps + 1):
+        if k % every == 0:
+            w, U = np.linalg.eigh(Hd + eps(tau) * V); c = U.T @ psi; p = np.abs(c) ** 2
+            T4 = psi.reshape([K] * N); rho = []
+            for i in range(N):
+                M = np.moveaxis(T4, i, 0).reshape(K, -1); r = M @ M.conj().T
+                rho.append([round(float(r[a, b].real), 5) for a in range(K) for b in range(K)])
+            snaps.append({'t': round(tau, 3), 'e': float('%.4g' % eps(tau)), 'p': [round(float(x), 5) for x in p[:8]],
+                          'heat': round(float(p @ (w - w[0])), 5), 'lev': [round(float(x), 3) for x in (w[:8] - w[0])],
+                          'v': round(float(np.real(psi.conj() @ (V @ psi))), 6), 'v0': round(float(U[:, 0] @ (V @ U[:, 0])), 6), 'rho': rho})
+        if k == steps: break
+        w2, U2 = np.linalg.eigh(rate * (Hd + eps(tau + h / 2) * V)); psi = U2 @ (np.exp(-1j * h * w2) * (U2.T @ psi)); tau += h
+    free = sorted(set(round(float(x), 3) for x in (H0 - H0.min())))[:8]
+    return {'N': N, 'hb': hb, 'start': start, 'Z': round(Z, 5), 'rate': round(rate, 5), 'free': free, 'snaps': snaps}
+runs = [run(N, hb, st) for N in (3, 4, 5) for hb in (0.5, 1.0) for st in ('vacuum', 'made')]
+Q = {'E': [round(float(x), 4) for x in E1], 'gram_off': gram_off, 'hop': round(float(DD[1, 0, 0, 1]), 5), 'self': round(float(DD[0, 0, 0, 0]), 5),
+     'card': {'CX': CX, 'CU': CU, 'v': [[round(float(x), 4) for x in row] for row in CARD]}, 'runs': runs}
+print('WAVEJSON' + json.dumps({'waves': WV[:2], 'quantum': Q}))
 '''
 
 
@@ -85,13 +164,15 @@ def waves():
     m = re.search(r'WAVEJSON(.*)', r.stdout)
     if not m:
         sys.exit('roots: Sage gave no waves:\n' + r.stderr[-2000:])
-    ws = json.loads(m.group(1))
+    d = json.loads(m.group(1)); ws = d['waves']
+    if d['quantum']['gram_off'] > 1e-3:
+        sys.exit(f"roots: the waves are not orthonormal on the quadrature grid: {d['quantum']['gram_off']}")
     for w in ws:
         scale = max(abs(v) for row in w['grid'] for v in row)
         if abs(w['lap']) > 1e-6 or max(w['hecke']) > 1e-6 or w['wall'] > 1e-6:
             sys.exit(f"roots: the wave at R = {w['R']} fails its checks: Laplacian {w['lap']}, Hecke {w['hecke']}, wall {w['wall']}")
         w['grid'] = [[round(v / scale, 4) for v in row] for row in w['grid']]
-    return ws
+    return ws, d['quantum']
 
 
 def main():
@@ -109,8 +190,14 @@ def main():
     dec25view.need(G + 'Gowdy/WaveMap.lean', '`(Q, e^(−P))` is a wave map into `(dx² + dy²)/y²`', '−e^(−2τ) dτ² + dθ² + e^(−2τ) dχ²')
     dec25view.need('Vendor/Whole/Dec25/RootIILimit/SplitStatement.lean', 'def RootIISplit : Prop := ∀ T : WaveSystem ℕ, CircleExistence T ∧ GowdyExistenceSplit T')
     dec25view.need(G + 'Root/Theory.lean', 'def RootII : Prop := ∀ T : WaveSystem ℕ, CircleExistence T ∧ GowdyExistence T')
-    ws = waves()
-    data = {'thms': thms, 'waves': ws}
+    ws, qd = waves()
+    for r in qd['runs']:   # the first law of gowdy_first_law, on the truncated lattice: d heat / d tau = -2 eps (<V> - <V>_0)
+        s = r['snaps']; work = 0.0; worst = 0.0
+        for a, b in zip(s, s[1:]):
+            work += (b['t'] - a['t']) * (-(a['e'] * (a['v'] - a['v0'])) - (b['e'] * (b['v'] - b['v0'])))
+            worst = max(worst, abs(work - (b['heat'] - s[0]['heat'])) / (1 + abs(b['heat'])))
+        r['firstlaw'] = round(worst, 5)
+    data = {'thms': thms, 'waves': ws, 'quantum': qd}
     css = dec25view.src('scripts/towerview.py')
     css = css[css.index('<style>'):css.index('</style>') + len('</style>')]
     blob = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
@@ -118,7 +205,8 @@ def main():
     with open(OUT, 'w', encoding='utf-8') as h:
         h.write(page)
     print(f"roots: {len(thms)} theorems named, all on the standard axioms; waves at R = {', '.join(str(round(w['R'], 6)) for w in ws)}, "
-          f"a(2) = {', '.join(str(round(w['a'][1], 6)) for w in ws)}; wrote dag/viewer/roots.html ({os.path.getsize(OUT) // 1024} KB)")
+          f"a(2) = {', '.join(str(round(w['a'][1], 6)) for w in ws)}; quantum lattice: {len(qd['runs'])} runs, orthonormal to "
+          f"{qd['gram_off']:.1e}, first law to {max(r['firstlaw'] for r in qd['runs']):.1e}; wrote dag/viewer/roots.html ({os.path.getsize(OUT) // 1024} KB)")
     viewer_nav.main()
 
 
@@ -147,7 +235,7 @@ h3{font-size:15px;margin:0 0 6px}
 <body>
 <header>
   <h1>Root I and Root II, in 3D</h1>
-  <nav class="sec"><a href="#what">What is drawn</a><a href="#root1">Root I</a><a href="#root2">Root II</a><a href="#split">The split</a><a href="#statements">Statements</a></nav>
+  <nav class="sec"><a href="#what">What is drawn</a><a href="#root1">Root I</a><a href="#root2">Root II</a><a href="#quantum">Its quantum states</a><a href="#split">The split</a><a href="#statements">Statements</a></nav>
   <details><summary>Pages ▾</summary><nav>__NAV__</nav></details>
 </header>
 <main>
@@ -202,6 +290,37 @@ the points decouple and each bounces in its own table, as Root I's billiard (<co
 <code>gowdy_decouples</code>, <code>flow_decouples</code>, with the coupling <span class="mono">e^{−2τ}/ħ²</span>, <code>gowdy_eps</code>). The halo round each point is
 the size of a quantum fluctuation in the window's units, <span class="mono">√(ħZ)</span>, with <span class="mono">Z = zLog(ħ, n) = 1/(1 + ħ log(n + 1))</span>,
 the tree's witness that the window is not empty.</p></div>
+</div></section>
+
+<section id="quantum"><h2>Root II's quantum states, on a few points</h2>
+<div class="row">
+<div class="card grow" style="min-width:460px"><canvas id="cv3" class="v3"></canvas>
+<div class="ctl"><label>points <select id="qN"><option>3</option><option>4</option><option selected>5</option></select></label>
+<label>ħ <select id="qh"><option value="0.5">0.5</option><option value="1" selected>1</option></select></label>
+<label>start <select id="qs"><option value="made" selected>a made state: an insertion at point 0</option><option value="vacuum">the lowest state</option></select></label>
+<button id="pause3">pause</button></div>
+<div class="ctl"><label>time τ <input id="qt" type="range" min="0" max="1000" step="1" value="0" style="width:260px"></label><span class="mono" id="qtout"></span>
+<label>speed <input id="qsp" type="range" min="0.05" max="1.5" step="0.05" value="0.35"></label></div>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>each point's probability over its table</span><span><i class="sw" style="background:var(--s2)"></i>bar: how far the point is from its lowest wave</span><span><i class="sw" style="background:var(--ink)"></i>neighbours, by the strength of the coupling</span></div></div>
+<div class="card grow"><div class="kv" id="kv3"></div>
+<p class="note">This is the lattice of Root II itself, on 3 to 5 points, with each point's states cut to the first three odd Hecke waves of the
+table, <span class="mono">R = 9.5337, 12.1730, 14.3585</span>: the finite approximations the tree's existence proof is built on (<code>Root/Galerkin.lean</code>).
+The Hamiltonian is <span class="mono">Σᵢ −yᵢ²Δᵢ + ε Σᵢ d(zᵢ, zᵢ₊₁)²</span> (<code>many_points</code>), the distance being the true hyperbolic one, integrated over
+the table; the coupling is <span class="mono">ε = e^{−2τ}/(ħZ)²</span> and the rate <span class="mono">ħZ(n + 1)/2L</span> (<code>gRen_eps</code>, <code>gRen_rate</code>),
+<span class="mono">Z = zLog</span>, <span class="mono">L = 2π</span>, and the state is evolved exactly over each small step. A made state is the lowest state with
+the phase <span class="mono">e^{i s log y}</span> of an observable put in at point 0 (<code>latMade</code> with a test function at one point). Watch it: while the
+coupling is strong the insertion spreads round the circle; as <span class="mono">e^{−2τ}</span> dies the pattern freezes and each point keeps its own wave,
+the decoupling at the singularity (<code>gowdy_decouples</code>). Started in the lowest state, the state does not stay there
+(<code>lowest_not_followed</code>): it flips into higher levels, and the heat, the energy above the lowest level, follows the first law
+(<code>gowdy_first_law</code>), checked below against the work <span class="mono">−2ε(⟨V⟩ − ⟨V⟩₀)</span>. A truncated, small lattice: a picture of the
+theory's finite stages, not of its limit, which is not known to exist.</p></div>
+</div>
+<div class="row" style="margin-top:14px">
+<div class="card grow"><h3>Flips: the chance of the lowest level</h3><svg id="qp" viewBox="0 0 420 200"></svg></div>
+<div class="card grow"><h3>Heat and the first law</h3><svg id="qheat" viewBox="0 0 420 200"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s2)"></i>heat ⟨H⟩ − λ₀</span><span>dashed: ∫ −2ε(⟨V⟩ − ⟨V⟩₀) dτ</span></div></div>
+<div class="card grow"><h3>The levels decouple</h3><svg id="qlev" viewBox="0 0 420 200"></svg>
+<div class="legend"><span><i class="sw" style="background:var(--s1)"></i>λₖ − λ₀ of the lattice</span><span>ticks at the right: the uncoupled sums</span></div></div>
 </div></section>
 
 <section id="split"><h2>The split: the average apart from the waves</h2>
@@ -422,6 +541,72 @@ function drawHeat() {
   mk('text', {x: (X0 + X1) / 2, y: Y0 + 34, fill: 'var(--muted)', 'font-size': 12, 'text-anchor': 'middle'}, 'number of points n');
 }
 
+/* ---------- Root II's quantum states ---------- */
+const QD = D.quantum, CXg = QD.card.CX, CUg = QD.card.CU, CV = QD.card.v;
+const v3 = View($('cv3'), 0.68, -0.35, 0.45, 4.3);
+let qrun = null, qi = 0, run3 = true, qmax = 1;
+function pickRun() {
+  const N = +$('qN').value, hb = +$('qh').value, st = $('qs').value;
+  qrun = QD.runs.find(r => r.N === N && Math.abs(r.hb - hb) < 1e-9 && r.start === st); qi = 0;
+  qmax = 0; qrun.snaps.forEach(s => s.rho.forEach(r => { for (let g = 0; g < CXg * CUg; g++) qmax = Math.max(qmax, dens(r, g)); }));
+  qrun.work = [0]; for (let k = 1; k < qrun.snaps.length; k++) { const a = qrun.snaps[k - 1], b = qrun.snaps[k]; qrun.work.push(qrun.work[k - 1] + (b.t - a.t) * (-(a.e * (a.v - a.v0)) - (b.e * (b.v - b.v0)))); }
+}
+function dens(r, g) { let s = 0; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) s += r[3 * a + b] * CV[a][g] * CV[b][g]; return Math.max(0, s); }
+function snapAt(x) { const S = qrun.snaps, k = Math.max(0, Math.min(S.length - 2, Math.floor(x))), f = Math.min(1, Math.max(0, x - k)), A = S[k], B = S[k + 1];
+  const lerp = (u, v) => u + (v - u) * f; return {t: lerp(A.t, B.t), e: lerp(A.e, B.e), heat: lerp(A.heat, B.heat), p0: lerp(A.p[0], B.p[0]), gap: lerp(A.lev[1], B.lev[1]),
+    rho: A.rho.map((r, i) => r.map((v, j) => lerp(v, B.rho[i][j]))), k, f}; }
+function drawQuantum() {
+  const v = v3, c = v.c, N = qrun.N, s = snapAt(qi); c.clearRect(0, 0, v.W, v.H);
+  const R0 = 1.25, items = [], wv = 0.95, hv = 1.1;
+  const at = (j, x, u) => { const phi = 2 * Math.PI * j / N - Math.PI / 2, cc = Math.cos(phi), ss = Math.sin(phi), uu = (x - 0.25) * wv * 2; return [R0 * cc - uu * ss, -0.5 + u * hv, R0 * ss + uu * cc]; };
+  for (let j = 0; j < N; j++) {
+    const r = s.rho[j];
+    for (let i = 0; i < CXg - 1; i++) for (let k = 0; k < CUg - 1; k++) {
+      const g = i * CUg + k, x0 = 0.5 * i / (CXg - 1), x1 = 0.5 * (i + 1) / (CXg - 1), u0 = k / (CUg - 1), u1 = (k + 1) / (CUg - 1);
+      const P = [at(j, x0, u0), at(j, x1, u0), at(j, x1, u1), at(j, x0, u1)].map(v.p);
+      const d = (dens(r, g) + dens(r, g + CUg) + dens(r, g + CUg + 1) + dens(r, g + 1)) / 4 / qmax;
+      items.push({d: (P[0][2] + P[2][2]) / 2, draw: () => { c.beginPath(); P.forEach((q, m) => m ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath();
+        c.fillStyle = rgb(mix(COL.panel, COL.s1, Math.min(1, Math.sqrt(d)))); c.fill(); c.strokeStyle = rgb(mix(COL.panel, COL.s1, Math.min(1, Math.sqrt(d)))); c.lineWidth = 0.5; c.stroke(); }});
+    }
+    const ex = Math.max(0, 1 - r[0]), b0 = v.p(at(j, 0.25, -0.12)), b1 = v.p(at(j, 0.25, -0.12 - 1.6 * ex));
+    const lab = v.p(at(j, 0.25, 1.06));
+    items.push({d: b0[2] - 0.05, draw: () => { c.beginPath(); c.moveTo(b0[0], b0[1]); c.lineTo(b1[0], b1[1]); c.strokeStyle = rgb(COL.s2); c.lineWidth = 7; c.lineCap = 'round'; c.stroke(); c.lineCap = 'butt';
+      c.fillStyle = rgb(COL.muted); c.font = '11px ' + css('--sans'); c.fillText('point ' + j, lab[0] - 18, lab[1]); }});
+  }
+  const hopA = Math.min(1, s.e * Math.abs(QD.hop) / 3);
+  for (let j = 0; j < N; j++) { const a = v.p(at(j, 0.5, 0.35)), b = v.p(at((j + 1) % N, 0.0, 0.35));
+    items.push({d: (a[2] + b[2]) / 2, draw: () => { c.beginPath(); c.moveTo(a[0], a[1]); c.lineTo(b[0], b[1]); c.strokeStyle = rgb(COL.ink, 0.15 + 0.8 * hopA); c.lineWidth = 1 + 3 * hopA; c.stroke(); }}); }
+  items.sort((a, b) => b.d - a.d); items.forEach(it => it.draw());
+  $('qtout').textContent = 'τ = ' + s.t.toFixed(2);
+  $('kv3').innerHTML = `<span>time τ</span><b>${s.t.toFixed(2)}</b><span>coupling ε = e^{−2τ}/(ħZ)²</span><b>${s.e.toExponential(2)}</b><span>Z = zLog, rate ħZ(n+1)/2L</span><b>${qrun.Z.toFixed(4)}, ${qrun.rate.toFixed(4)}</b>` +
+    `<span>chance of the lowest level</span><b>${s.p0.toFixed(4)}</b><span>heat ⟨H⟩ − λ₀</span><b>${s.heat.toFixed(3)}</b><span>gap λ₁ − λ₀ (uncoupled: ${qrun.free[1].toFixed(2)})</span><b>${s.gap.toFixed(2)}</b>` +
+    `<span>first law, worst relative miss</span><b>${qrun.firstlaw.toExponential(1)}</b><span>waves orthonormal to</span><b>${QD.gram_off.toExponential(1)}</b>`;
+}
+function plot(id, series, yFn, opts) {
+  const sv = $(id), NSv = 'http://www.w3.org/2000/svg', S = qrun.snaps; sv.innerHTML = '';
+  const X0 = 44, X1 = opts.right || 400, Y0 = 170, Y1 = 12, t0 = S[0].t, t1 = S[S.length - 1].t;
+  let lo = Infinity, hi = -Infinity; series.forEach(se => se.y.forEach(y => { lo = Math.min(lo, y); hi = Math.max(hi, y); })); if (opts.lo !== undefined) lo = opts.lo; if (opts.hi !== undefined) hi = Math.max(hi, opts.hi); if (hi - lo < 1e-9) hi = lo + 1;
+  const X = t => X0 + (X1 - X0) * (t - t0) / (t1 - t0), Y = y => Y0 - (Y0 - Y1) * (y - lo) / (hi - lo);
+  const mk = (tg, a, tx) => { const e = document.createElementNS(NSv, tg); for (const k in a) e.setAttribute(k, a[k]); if (tx !== undefined) e.textContent = tx; sv.appendChild(e); return e; };
+  [lo, (lo + hi) / 2, hi].forEach(y => { mk('line', {x1: X0, x2: X1, y1: Y(y), y2: Y(y), stroke: 'var(--grid)'}); mk('text', {x: X0 - 5, y: Y(y) + 4, fill: 'var(--muted)', 'font-size': 10, 'text-anchor': 'end'}, opts.fmt ? opts.fmt(y) : y.toFixed(2)); });
+  [-2, -1, 0, 1, 2].forEach(t => mk('text', {x: X(t), y: Y0 + 15, fill: 'var(--muted)', 'font-size': 10, 'text-anchor': 'middle'}, t));
+  mk('text', {x: X1, y: Y0 + 28, fill: 'var(--muted)', 'font-size': 10, 'text-anchor': 'end'}, 'τ →');
+  series.forEach(se => { let d = ''; se.y.forEach((y, k) => d += (k ? 'L' : 'M') + X(S[k].t).toFixed(1) + ' ' + Y(y).toFixed(1)); mk('path', {d, stroke: se.col, 'stroke-width': se.w || 2, fill: 'none', 'stroke-dasharray': se.dash || ''}); });
+  if (opts.ticks) opts.ticks.forEach(y => { if (y <= hi) { mk('line', {x1: X1 + 2, x2: X1 + 10, y1: Y(y), y2: Y(y), stroke: 'var(--muted)', 'stroke-width': 1.5}); } });
+  const s = snapAt(qi); mk('line', {x1: X(s.t), x2: X(s.t), y1: Y1, y2: Y0, stroke: 'var(--muted)', 'stroke-width': 1.5, 'stroke-dasharray': '6 4'});
+}
+function drawQPlots() {
+  const S = qrun.snaps;
+  plot('qp', [{y: S.map(s => s.p[0]), col: 'var(--s1)'}], null, {fmt: y => y.toFixed(3)});
+  plot('qheat', [{y: S.map(s => s.heat), col: 'var(--s2)'}, {y: qrun.work.map(w => w + S[0].heat), col: 'var(--ink)', dash: '6 4', w: 1.5}], null, {fmt: y => y.toFixed(2)});
+  const levs = []; for (let k = 1; k < 8; k++) levs.push({y: S.map(s => s.lev[k]), col: 'var(--s1)', w: 1.5});
+  plot('qlev', levs, null, {lo: 0, right: 390, ticks: qrun.free.slice(1), fmt: y => y.toFixed(0)});
+}
+['qN', 'qh', 'qs'].forEach(id => $(id).addEventListener('change', () => { pickRun(); drawQPlots(); }));
+$('qt').addEventListener('input', () => { qi = +$('qt').value / 1000 * (qrun.snaps.length - 1); drawQPlots(); });
+$('pause3').onclick = () => { run3 = !run3; $('pause3').textContent = run3 ? 'pause' : 'play'; };
+pickRun(); drawQPlots();
+
 /* ---------- statements ---------- */
 (function () {
   const STD = ['propext', 'Classical.choice', 'Quot.sound'];
@@ -441,7 +626,9 @@ function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now; frame++;
   if (run1) { t1 += dt * 0.12 * +$('sp1').value; for (let k = 0; k < 4; k++) geoStep(ball, dt * 0.25 * +$('sp1').value + 1e-4); ball.trail.push([ball.x, ball.y, 1.0 * height(+$('w1mode').value, ball.x, ball.y, t1)]); if (ball.trail.length > 600) ball.trail.shift(); }
   if (run2) for (let k = 0; k < 4; k++) gowdyStep(0.005);
-  drawRoot1(); drawRoot2(); if (frame % 3 === 0) { drawSplit(); drawHeat(); }
+  if (run3) { qi += dt * 12 * +$('qsp').value; if (qi > qrun.snaps.length - 1) qi = 0; $('qt').value = Math.round(qi / (qrun.snaps.length - 1) * 1000); }
+  drawRoot1(); drawRoot2(); drawQuantum(); if (frame % 3 === 0) { drawSplit(); drawHeat(); }
+  if (frame % 6 === 0) drawQPlots();
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

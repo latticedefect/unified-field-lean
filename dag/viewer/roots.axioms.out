@@ -4,8 +4,11 @@
 'RH.GravityLaw.WaveBasis.exists_waveBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.evolution_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.ManyPoints.many_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ManyPoints.many_points_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.gowdy_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.gowdy_decouples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.gRen_eps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.gRen_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.flow_decouples' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Gowdy.isWaveMap_halfPlane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Gowdy.points_decouple' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -19,4 +22,6 @@
 'RH.GravityLaw.RootIILimit.split_root_gap_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.static_no_classical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.RootIILimit.split_no_small_heat' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8256 MB, largest Lean process 7136 MB, 100 s compiling, done
+'RH.GravityLaw.RootIILimit.lowest_not_followed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.RootIILimit.gowdy_first_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 16877 MB, largest Lean process 7888 MB, 7 s compiling, done
