@@ -451,6 +451,14 @@ not proved).
   faster than `√n` every smeared field is a number and `signal` fails (`gowdy_all_but_signal`); a ceiling `ħZ = O(log² n)`
   (`root_ceiling`). So for `RootIIRen` the renormalisation must run: `Z ħ n → 0`, no faster than `1/(n+1)²`. The clauses do
   not force the classical limit (`BilliardClassical`): the insertions need a normalisation as `n → ∞`.
+- **The generation step at the ramified prime** (2026-12-26, `Vendor/Whole/Dec26/LongWaveFricke/`, `RH.LongWaveFricke`, standard
+  axioms; Tom: "then the missing link"). TouchHeat's open link asks the step from one generation to the next to act by the Hecke
+  operator at `p`. At the ramified prime of a definite algebra that operator is one element, the uniformiser, whose matrix is
+  Fricke's (`RH.HalfTurns.uniformiser_is_fricke_jB`). The lattice's long-wave bench over one touch tends to the vacuum's boost
+  `diag(1/√p, √p)` as `ω → 0`, uniformly in the mode (`bench_close`, `bench_tendsto`, `longBench_touch`), and that boost followed by
+  Penrose's crossover is `(1/√p)` times Fricke's matrix (`longBench_mul_cross`, `fricke_limit`), so the FLT tree's uniformiser is
+  `√p` times the long-wave step times the crossover (`uniformiser_is_longwave_cross`; unconditional at `167`). Not claimed: a Hecke
+  operator of the interacting lattice, or that the generation step is this product; the unramified primes.
 
 **The rotating hole inside this statement** (2026-12-24 evening and 2026-12-25; each module has its `Axioms/` file).
 - The interior of the hole is a Gowdy space-time. `KerrInterior`, `KerrMirror`: the two wedges where the area of the symmetry torus

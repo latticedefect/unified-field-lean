@@ -13707,6 +13707,8 @@ import Vendor.Whole.Dec26.PrimesInAP.LeastPrime
 import Vendor.Whole.Dec26.HalfTurns.HalfTurns
 import Vendor.Whole.Dec26.HalfTurns.Uniformiser
 import Vendor.Whole.Dec26.DoublingJulia.DoublingJulia
+import Vendor.Whole.Dec26.EichlerW2.EichlerW2
+import Vendor.Whole.Dec26.LongWaveFricke.LongWaveFricke
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea

@@ -1877,3 +1877,53 @@ tree's recurrence, and Cauchy–Schwarz on the `(p + 1)p^{k−1}` points (`card_
 (`wave_ball_spread`). No Ramanujan bound: the share is positive for every `|λ_p| < p + 1`. Not joined: the passage from this to `HeckeRecurrent` of the
 limit measures (a limit over the waves on Hecke balls of fixed radius), the microlocal lift, the entropy bound (Mathlib has no measure-theoretic
 entropy, nor Haar measure on `SL₂(ℝ)`), Lindenstrauss's classification, and the join of those Props to `LimitsAreArea`.
+
+## 41. N1 of Eichler's link: `W₂` acts on Eichler's theta series as the uniformiser `1 + i`, 2026-12-26
+
+Tom: "write the N1 join for Eichler's theta series". Lean: `Vendor/Whole/Dec26/EichlerW2/EichlerW2.lean` (`RH.EichlerW2`, standard
+axioms, built under memguard). Joined by name: `RH.EichlerTheta.iso_transform_S`, `hurL`, `hurBasis`, `inner_hurGen`, `thetaH`,
+`thetaD`, `weightP`, `hasSum_thetaH`, `matrixCoeff_ρ`, `trace_ρ_mem`; Part A's `ρ`, `ρ_mul`, `B`, `heckeTr`, `trace_B`; the Hurwitz
+order of `RH.DLadder.Four` (`hq_mul`, `nrm_mul`, `crd`, `mem_S`); Mathlib's `ModularForm.slash_apply`, `ZLattice.covolume_comap`,
+`ZLattice.covolume_eq_det`.
+
+- *The uniformiser and the shells.* `piH = 1 + i`. A Hurwitz quaternion of even norm has even last coordinate and even coordinate
+  sum (`even_of_even_hnorm`), so it is `(1 + i)x` (`exists_piH_mul`); `S(2m) = (1 + i)S(m)` (`S_two_mul`), and the Hecke sum at
+  `2m` is the uniformiser times the sum at `m`: `B n (2m) = ρ_n(1 + i) B n m` (`B_two_mul`).
+- *The dual lattice.* The dual of `hurL = √2 ℌ` is `½(1 + i) hurL` (`mem_dual_iff`; one direction is the integral real part
+  of `(1 + i)u`, the other solves for the Hurwitz coordinates from the four integral pairings), and `covol hurL = 2`
+  (`covolume_hurL`, through coordinate space as `WittSixteen`'s `DualCovolume` does). So `Θ_{L*,P}(2τ) = 2^{−n} Θ_{P∘(1+i)}(τ)`
+  (`thetaD_two_mul`).
+- *`W₂`.* `Θ_P ∣[n+2] W₂ = −Θ_{P∘(1+i)}` for `n` even (`slash_W₂_thetaH`): `W₂ = S · diag(2, 1)`, one Poisson summation at
+  `2τ`, the change of lattice, and the constant `½ · (−1) · 2^{−n} · 2^{n+1} = −1`.
+- *Eichler's series.* The trace series `Σ heckeTr n m qᵐ` slashed by `W₂` is `−Σ heckeTr n (2m) qᵐ` (`eichler_trace_W₂`); the
+  matrix-coefficient series with left vector `u` goes to minus the series with left vector `ρ_n(1 + i)ᵀ u`
+  (`eichler_matrixCoeff_W₂`).
+
+What it teaches: `W₂` on the theta series of the definite algebra is the uniformiser acting on the weight, and the Hecke
+operator at `2` on the same series is the uniformiser acting on the shells (`B_two_mul`). The classical relation
+`a_p = −w_p p^{k/2−1}` is the statement that these are one element: in the normalisation `det^{k/2}`, `Θ ‖ W₂ = −2^{−n/2} U₂ Θ`.
+With `RH.HalfTurns.uniformiser_is_fricke_jB` it is the same reading as at the odd ramified primes: the Fricke involution is the
+uniformiser. Not here: the statement for each eigenform `g_i` of the link separately, which needs Part C's construction.
+
+## 42. The missing link at the ramified prime: Fricke's matrix is the long-wave step over one touch, then the crossover, 2026-12-26
+
+Tom: "an then the missing link". Lean: `Vendor/Whole/Dec26/LongWaveFricke/LongWaveFricke.lean` (`RH.LongWaveFricke`, standard
+axioms, built under memguard). Joined by name: `RH.GravityLaw.RootIILimit.Heat.modeBench`, `Free.Mode`, `freq`, `mode_velocity`;
+`RH.GravityLaw.HoleLattice.touch_time`; `RH.HalfTurns.crossM`, `frickeM`, `exp_half_log`, `uniformiser_is_fricke_jB`;
+`RH.CdData.isDefiniteRamifiedExactlyAt_167`.
+
+- *The long-wave step.* `bench_close`: for `0 < ω ≤ 1` and `t ≥ 0` every entry of the bench of a mode is within
+  `ω · 2(1 + t)² e^{t/2}` of `diag(e^{−t/2}, e^{t/2})`, from three mean-value estimates on the mode equation (the velocities are at
+  most `√ω`, the slopes at most `ω²` times the positions). `bench_tendsto`: as `ω → 0` the bench tends to that matrix, uniformly in
+  the mode. Over one touch it is `diag(1/√p, √p)` (`longBench_touch`), the vacuum's boost.
+- *Fricke.* `diag(1/√p, √p) · S = (1/√p)(0 −1; p 0)` with `S` Penrose's crossover (`longBench_mul_cross`, over `ℂ`
+  `longBench_mul_crossM`); `fricke_limit`: `√p` times the long-wave bench over one touch, then `S`, tends to Fricke's matrix.
+- *The uniformiser.* In `(−1, −p)`, `p = 4m + 3`, definite and ramified exactly at `p`, the FLT tree's uniformiser goes to
+  `√p · longBench (2 touch (p + 1)) · S` (`uniformiser_is_longwave_cross`); unconditional at `167`.
+
+What it teaches: TouchHeat's open link asks for the generation step to act on a wave by the Hecke operator at `p`. At the
+ramified prime that operator is one element, the uniformiser, and its matrix factors as the lattice's own long-wave evolution
+over one touch followed by Penrose's crossover: the top of the bench chain (the vacuum's boost) times the centre of the band
+(trace `0`, Lehmer's place). So the first case of the link is a matrix identity between a limit of the linear lattice and the
+FLT tree's arithmetic. Not claimed: that the interacting lattice has a Hecke operator, or that the generation step is this
+product; the unramified primes, where the operator is a sum over `p + 1` covers.
