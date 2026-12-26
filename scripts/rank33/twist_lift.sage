@@ -35,10 +35,10 @@ def co(f, n):
     c = f.list(); return [c[i] if i < len(c) else 0 for i in range(n)]
 
 # ---- the search ----
-here = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(tpath)), "../../../../scripts/rank33"))
+here = os.path.dirname(os.path.abspath(sys.argv[0]))        # scripts/rank33 (sage runs the .sage.py beside it)
 tmpd = tempfile.mkdtemp()
 binp = os.path.join(tmpd, "twist_search")
-subprocess.check_call(["cc", "-O3", "-o", binp, os.path.join(here, "twist_search.c"), "-lpthread"])
+subprocess.check_call(["cc", "-O3", "-march=native", "-o", binp, os.path.join(here, "twist_search.c"), "-lpthread"])
 hits = {}
 for p in primes_in:
     coef = " ".join(str(ZZ(c) % p) for c in co(LZ, 3) + co(BZ, 7) + co(DZ, 5) + co(EZ, 5))

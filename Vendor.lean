@@ -13557,6 +13557,7 @@ import Vendor.Whole.Dec25.HoleComplexTime.HeatAndSpin
 import Vendor.Whole.Dec25.HoleComplexTime.DoublingHole
 import Vendor.Whole.Dec25.HoleComplexTime.GaussMean
 import Vendor.Whole.Dec25.HoleComplexTime.PenroseMean
+import Vendor.Whole.Dec25.PenroseCollapse.Collapse
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
@@ -13864,6 +13865,7 @@ import Vendor.Whole.Dec25.WeakCoupling.FiniteSize
 import Vendor.Whole.Dec25.WeakCoupling.FirstOrder
 import Vendor.Whole.Dec25.WeakCoupling.FullLink
 import Vendor.Whole.Dec25.WeakCoupling.GeomMean
+import Vendor.Whole.Dec25.WeakCoupling.GluedHole
 import Vendor.Whole.Dec25.WeakCoupling.LinkMove
 import Vendor.Whole.Dec25.WeakCoupling.LinkTurn
 import Vendor.Whole.Dec25.WeakCoupling.MeanPlaquette

@@ -174,6 +174,9 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   Under doubling (`WeakCoupling/BlockTwist.lean`): a twist written in one fixed colour is lost, its drop at doubling `k` at most `(βA)²/16ᵏ` on every `L` (`flat_drop_unit_flux`),
   so `ShellDropAt` for ym_gap's `unitTwist` is not the statement to prove. The twist has to be put on the walls of the block. Computed there to one loop, not proved: each doubling
   lowers the coupling by the same amount, 0.283, 0.279, 0.270 at `L = 4→8→16→32`, limit `0.2575`. Open: that drop, for the wall twist, at every scale and every coupling.
+  The glued plaquettes are a Myers–Perry hole (`WeakCoupling/GluedHole.lean`): with each plane read as the plaquette `U = (r + ia)/√(r² + a²)`, `κ r + ½ = ∑ (½tr Uᵢ)²`, the area is
+  `∏ (½tr Uᵢ)⁻²`, and one more plaquette is one more plane, two more dimensions (`temperature_is_plaquettes`, `glue_plane`). The hole keeps the traces only (`hole_is_blind`) and stands still
+  under the Ricci flow; the drop is made of what it forgets, the plaquettes that do not commute. No step of the proof rests on this.
 - Open: the same at weak coupling, and along a family whose coupling grows (ym_gap's `VortexDecay.VortexArea`). With
   `wilson_area_of_word_deficit` the whole area law is one inequality on the tree's lattice, `Z − wordZ ≤ Z · K x^{n²}` with `x < 1`.
 

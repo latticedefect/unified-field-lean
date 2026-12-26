@@ -54,35 +54,40 @@ static int full_check(int fi, int e, const long *x) {
     return 1;
 }
 
+static unsigned char *Bbit, *Zbit;  /* Bbit[i*2p + v] = (chi at window point i of value v mod p is -1), Zbit: is 0 */
+
 static void *work(void *arg) {
     long id = (long)arg;
-    int *zpos = malloc(K * sizeof(int));
     long x[5];
     char buf[256];
+    unsigned int *key = malloc(p * sizeof(unsigned int)), *zm = malloc(p * sizeof(unsigned int));
+    int zpos[64];
     for (long c4 = id; c4 < p; c4 += NT)
     for (long c3 = 0; c3 < p; c3++)
     for (long c2 = 0; c2 < p; c2++)
     for (long c1 = 0; c1 < p; c1++) {
-        long base[64];
+        memset(key, 0, p * sizeof(unsigned int)); memset(zm, 0, p * sizeof(unsigned int));
         for (int i = 0; i < K; i++) {
             int t = win[i];
-            base[i] = (t < p) ? md(c1 * tpow[t][1] + c2 * tpow[t][2] + c3 * tpow[t][3] + c4 * tpow[t][4]) : c4;
+            long b = (t < p) ? md(c1 * tpow[t][1] + c2 * tpow[t][2] + c3 * tpow[t][3] + c4 * tpow[t][4]) : c4;
+            const unsigned char *bb = Bbit + (long)i * 2 * p + b, *zz = Zbit + (long)i * 2 * p + b;
+            if (t == p) {          /* x(oo) = c4 does not depend on c0 */
+                unsigned int vb = (unsigned int)Bbit[(long)i * 2 * p + c4] << i, vz = (unsigned int)Zbit[(long)i * 2 * p + c4] << i;
+                for (long c0 = 0; c0 < p; c0++) { key[c0] |= vb; zm[c0] |= vz; }
+            } else {
+                for (long c0 = 0; c0 < p; c0++) { key[c0] |= (unsigned int)bb[c0] << i; zm[c0] |= (unsigned int)zz[c0] << i; }
+            }
         }
         for (long c0 = 0; c0 < p; c0++) {
-            int key = 0, nz = 0;
-            for (int i = 0; i < K; i++) {
-                int t = win[i];
-                long xv = (t < p) ? base[i] + c0 : base[i];
-                if (xv >= p) xv -= p;
-                int c = chi[(long)t * p + xv];
-                if (c == 0) zpos[nz++] = i;
-                else if (c < 0) key |= 1 << i;
-            }
+            unsigned int z = zm[c0];
+            int nz = __builtin_popcount(z);
+            if (nz == 0 && head[key[c0]] < 0) continue;
             if (nz > 7) continue;   /* Delta(x) = c f h^2 has at most 7 distinct roots */
+            int k = 0; for (int i = 0; i < K; i++) if (z >> i & 1) zpos[k++] = i;
             x[0] = c0; x[1] = c1; x[2] = c2; x[3] = c3; x[4] = c4;
             for (int m = 0; m < (1 << nz); m++) {
-                int k2 = key;
-                for (int j = 0; j < nz; j++) if (m >> j & 1) k2 |= 1 << zpos[j];
+                unsigned int k2 = key[c0];
+                for (int j = 0; j < nz; j++) if (m >> j & 1) k2 |= 1u << zpos[j];
                 for (int q = head[k2]; q >= 0; q = nxt[q]) {
                     int fi = ent[q] >> 1, e = (ent[q] & 1) ? -1 : 1;
                     if (full_check(fi, e, x)) {
@@ -94,7 +99,7 @@ static void *work(void *arg) {
             }
         }
     }
-    free(zpos);
+    free(key); free(zm);
     return NULL;
 }
 
@@ -143,6 +148,11 @@ int main(int argc, char **argv) {
     int cap = nf * 2 * 8 + 16;
     nxt = malloc(cap * sizeof(int)); ent = malloc(cap * sizeof(int)); nent = 0;
     for (int k = 0; k < nf; k++) { insert_f(k, 1, 0, 0); insert_f(k, -1, 0, 0); }
+    Bbit = malloc((long)K * 2 * p); Zbit = malloc((long)K * 2 * p);
+    for (int i = 0; i < K; i++) for (long v = 0; v < 2 * p; v++) {
+        int c = chi[(long)win[i] * p + (v % p)];
+        Bbit[(long)i * 2 * p + v] = (c < 0); Zbit[(long)i * 2 * p + v] = (c == 0);
+    }
     fprintf(stderr, "p = %d: %d squarefree quadratic forms, %d hash entries in 2^%d buckets\n", p, nf, nent, K);
     pthread_t th[64];
     for (long i = 0; i < NT; i++) pthread_create(&th[i], NULL, work, (void *)i);

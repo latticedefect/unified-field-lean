@@ -22,7 +22,6 @@ from collections import Counter, defaultdict
 spath, tpath = sys.argv[1], sys.argv[2]
 nmax = int(sys.argv[3]) if len(sys.argv) > 3 else None
 J = json.load(open(spath))
-here = os.path.dirname(os.path.abspath(sys.argv[0])) if not sys.argv[0].endswith('.py') else os.path.dirname(os.path.abspath(sys.argv[0]))
 
 GB = matrix(ZZ, J["lattice"]["basis_gram"])
 basis = J["lattice"]["basis_sections"]
@@ -31,8 +30,7 @@ Gl = Tl.transpose()*GB*Tl
 assert Gl.det() == 1152
 
 # ---- hole code (C enumerator) ----
-src = os.path.join(os.path.dirname(os.path.abspath(spath)), "../../../../scripts/rank33/twist_holes.c")
-src = os.path.normpath(src)
+src = os.path.join(os.path.dirname(os.path.abspath(sys.argv[0])), "twist_holes.c")
 tmpd = tempfile.mkdtemp()
 binp = os.path.join(tmpd, "twist_holes")
 subprocess.check_call(["cc", "-O2", "-o", binp, src, "-lm"])
