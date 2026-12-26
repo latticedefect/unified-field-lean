@@ -118,14 +118,17 @@ those states, and at the complex time of a spinning hole it is the hole's mass�
 <section class="pic" id="billiard"><h2>The Mixmaster billiard: one universe bouncing toward its singularity</h2>
 <p class="sub">A closed universe near its big bang runs through Kasner epochs; their sequence is a geodesic in the modular triangle, read as a continued fraction.</p>
 <div class="stage"><canvas id="cB"></canvas></div>
-<div class="bar"><button id="bPlay">❚❚ pause</button><button id="bNew">another universe</button><label>speed <input id="bSpeed" type="range" min="1" max="60" step="1" value="12"></label><span class="mono" id="bOut"></span></div>
+<div class="bar"><button id="bPlay">❚❚ pause</button><button id="bNew">another universe</button><label>speed <input id="bSpeed" type="range" min="1" max="80" step="1" value="7"></label><span class="mono" id="bOut"></span></div>
 <div class="cap"><div>
-<p>The billiard of the vacuum Bianchi IX singularity is the geodesic flow on the modular table, the triangle drawn here with its cusp up. One generic universe is one
-geodesic; each time it leaves the triangle it is brought back by the modular group, a bounce off a wall. Run long enough, the trace fills the triangle with the
-hyperbolic measure, denser near the bottom: the billiard is ergodic, and the tree proves it, with the past attractor of every generic Bianchi IX universe inside the
-Mixmaster attractor and with no hypothesis of expansion. The numbers along the bottom are the eras: the counts of translations between two inversions, which are the
-continued-fraction digits of the geodesic's end, the Gauss map's iterates. Their frequencies, in the inset, approach the Gauss–Kuzmin law log₂(1 + 1/(k(k + 2))); the
-Gauss map approaches equilibrium within (5/6)ⁿ log 2 on every set.</p>
+<p>Left, the half-plane with its Farey tessellation. One generic universe is one geodesic, from its past <i>a</i> to <i>b</i>, and the gold ball runs along it at unit
+speed toward the singularity. Each integer line it crosses is a Kasner epoch, <i>u ↦ u − 1</i>, with the exponents shown above; at the era's last line the map
+<i>z ↦ 1/(z̄ − n)</i> carries it back to the imaginary axis, <i>u ↦ 1/(u − n)</i>, and a new arc is drawn. That is the bounce. Since <i>u</i> is the end <i>b</i>, the
+eras are the continued-fraction digits of <i>b</i>, the iterates of the Gauss map. Right, the same motion folded into the billiard table of the vacuum Bianchi IX
+singularity, the modular triangle 0 ≤ Re <i>z</i> ≤ ½, |<i>z</i>| ≥ 1, beside its mirror. The trail fades, and beneath it the time spent in each place accumulates;
+run long enough, it fills the table with the hyperbolic measure, denser near the bottom.</p>
+<p class="note">In the tree, Ringström's half of Coley's P13 (the past attractor of Bianchi IX lies in the Mixmaster attractor), the ergodicity of the billiard flow for
+its Liouville measure of total mass π²/3, the ergodicity of the BKL map and the Gauss map, mixing at the rate (5/6)ⁿ, and, for almost every <i>u</i>, eras of length
+<i>k</i> with frequency log₂(1 + 1/(<i>k</i>(<i>k</i> + 2))), the law in the inset.</p>
 <div class="chk" id="bChk"></div></div><div class="thm" id="bThm"></div></div>
 </section>
 
@@ -151,8 +154,10 @@ and determinant −1. The animation flips one diagonal at a time and the frieze 
 <div class="cap"><div>
 <p>The whole sky seen by an observer, drawn by stereographic projection from the direction behind, so that the direction of travel is the centre and circles on the
 sky stay circles on the page. As the observer speeds up along the line of sight with rapidity η, every star moves by <i>w ↦ e^{−η} w</i>: the sky crowds forward,
-and the stars ahead brighten and turn blue while those behind fade and redden (the Doppler factor, drawn here for the colour only). The orange ring is the outline of a
-ball off to one side: under every change of observer it goes to a circle, so the Lorentz contraction of a moving ball cannot be seen (Penrose, and Terrell, 1959).
+and the stars ahead brighten and turn blue while those behind fade and redden (the Doppler factor 1/(γ(1 − β cos θ′)) sets the colour and, softened, the brightness).
+The faint circles are the stars' own lines of latitude, 30° apart: the one that was 90° from the direction of travel closes in to the angle whose cosine is the speed.
+The orange and blue rings are the outlines of two balls, one ahead and one behind: under every change of observer each goes to a circle, so the Lorentz contraction of a
+moving ball cannot be seen (Penrose, and Terrell, 1959).
 A turn φ about the line of sight turns the whole sky. In the tree the same matrix of trace <i>2cosh(z/2)</i>, <i>z = η + iφ</i>, is a Hecke step: the vacuum's value
 <i>q + 1</i> is √q times the trace of the boost of rapidity log <i>q</i>, and Ramanujan's bound says the waves only turn the sky, never zoom it.</p>
 <div class="chk" id="sChk"></div></div><div class="thm" id="sThm"></div></div>
@@ -326,51 +331,103 @@ const mob = (m, z) => { const [a, b, c, d] = m, nr = a * z[0] + b, ni = a * z[1]
 
 /* ---------------- 3. the Mixmaster billiard ---------------- */
 (function () {
-  // the billiard table is PGL₂(ℤ)\ℍ, the triangle 0 ≤ Re z ≤ ½, |z| ≥ 1. A geodesic with ends a (behind) and b (ahead) is reduced when −1 < a < 0 and b > 1;
-  // its era is ⌊b⌋, and the next reduced geodesic is t ↦ 1/(t − ⌊b⌋) applied to both ends: the Gauss map on b, so the eras are b's continued-fraction digits.
-  let S, pal, off, og, a, b, eras = [], counts = {}, nEra = 0, seed = 7, last = null;
-  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  const VX0 = -0.08, VX1 = 0.58, VY0 = 0.82, VY1 = 2.7;
-  function build() { S = setup('cB', 0.62); pal = PAL(); off = document.createElement('canvas'); off.width = S.cv.width; off.height = S.cv.height; og = off.getContext('2d'); og.setTransform(S.cv.width / S.W, 0, 0, S.cv.height / S.H, 0, 0); }
-  const sx = () => Math.min(S.W / (VX1 - VX0), S.H / (VY1 - VY0)), X = x => (S.W - sx() * (VX1 - VX0)) / 2 + (x - VX0) * sx(), Y = y => S.H - (y - VY0) * sx();
+  // A universe is a geodesic of the half-plane with ends a (its past) and b (ahead, toward the singularity); reduced, −1 < a < 0 < 1 < b, and b is BKL's u.
+  // The ball runs along it at unit hyperbolic speed from Re z = 0 to Re z = n = ⌊b⌋, crossing the lines Re z = 1 … n − 1 (the epochs, u ↦ u − 1); at Re z = n the
+  // map z ↦ 1/(z̄ − n) brings it back to the imaginary axis (the era's end, u ↦ 1/(u − n)): the Gauss map on b, so the eras are b's continued-fraction digits.
+  const hc = document.createElement('canvas'); hc.width = 2 * 36; hc.height = 96; const hg = hc.getContext('2d');
+  let S, pal, bgc, L, T, a, b, n, c, r, phi, phi1, seed = 7, eras = [], counts = {}, nEra = 0, ghosts = [], segs = [], heat, tTot = 0, tHi = 0, tEra = 0, eraTime = 0, prevF = null, kasErr = 0;
+  const HX = 36, HY = 96, TY0 = Math.sqrt(3) / 2 - 0.03, TY1 = 2.35, LX0 = -1.2, LX1 = 6.3;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, gcd = (x, y) => y ? gcd(y, x % y) : Math.abs(x);
   function fold(x, y) { for (let k = 0; k < 400; k++) { x -= Math.round(x); const q = x * x + y * y; if (q < 1 - 1e-13) { x = -x / q; y = y / q; continue; } break; } return [Math.abs(x), y]; }
-  function fresh() { a = -rnd() * 0.98 - 0.01; b = 1.01 + rnd() * 6; eras = []; counts = {}; nEra = 0; last = null; og.clearRect(0, 0, S.W, S.H); }
-  function era() {
-    const n = Math.floor(b), c = (a + b) / 2, r = (b - a) / 2, M = Math.max(24, 30 * n);
-    // the arc of this geodesic from x = 0 to x = n, folded into the table
-    const xs0 = 0, xs1 = Math.min(n, b - 1e-9);
-    og.strokeStyle = rgba(nEra % 600 < 300 ? pal.matter : pal.hi, 0.13); og.lineWidth = 1; og.beginPath(); let pen = false;
-    for (let k = 0; k <= M; k++) { const x = xs0 + (xs1 - xs0) * k / M, y = Math.sqrt(Math.max(0, r * r - (x - c) ** 2)); if (y < 1e-6) continue;
-      const [fx, fy] = fold(x, y); if (fy > VY1 + 1) { pen = false; continue; }
-      if (pen && last && Math.hypot(fx - last[0], fy - last[1]) < 0.25) og.lineTo(X(fx), Y(fy)); else og.moveTo(X(fx), Y(fy)); pen = true; last = [fx, fy]; }
-    og.stroke();
-    eras.push(n); if (eras.length > 40) eras.shift(); counts[n] = (counts[n] || 0) + 1; nEra++;
-    const f = b - n; if (f < 1e-12) { fresh(); return; }
-    const na = 1 / (a - n), nb = 1 / f; a = na; b = nb;            // the Gauss map, carried by the geodesic
-    if (!(a > -1 && a < 0 && b > 1)) { a = Math.max(-0.999, Math.min(-1e-6, a)); }
+  function circle() { n = Math.floor(b); c = (a + b) / 2; r = (b - a) / 2; phi1 = Math.acos(Math.max(-1, Math.min(1, (n - c) / r))); }
+  function fresh() { a = -0.03 - rnd() * 0.94; b = 1.1 + rnd() * 4.5; circle(); phi = Math.acos(Math.max(-1, Math.min(1, -c / r)));
+    eras = []; counts = {}; nEra = 0; ghosts = []; segs = []; heat = new Float64Array(HX * HY); tTot = 0; tHi = 0; tEra = 0; eraTime = 0; prevF = null; kasErr = 0; }
+  const kasner = u => { const d = 1 + u + u * u; return [-u / d, (1 + u) / d, u * (1 + u) / d]; };
+  function advance(ds) {
+    let left = ds;
+    while (left > 1e-12) {
+      const h = Math.min(left, 0.025); left -= h; phi -= h * Math.sin(phi); tEra += h;
+      let x = c + r * Math.cos(phi), y = r * Math.sin(phi);
+      if (phi <= phi1) {                                     // the era ends: z ↦ 1/(z̄ − n)
+        const f = b - n; if (f < 1e-10 || b > 1e7) { fresh(); return; }
+        ghosts.push({a, b, n, al: 1}); if (ghosts.length > 5) ghosts.shift();
+        eras.push(n); if (eras.length > 80) eras.shift(); counts[n] = (counts[n] || 0) + 1; nEra++; eraTime += tEra; tEra = 0;
+        const q = (x - n) ** 2 + y * y; x = (x - n) / q; y = y / q; a = 1 / (a - n); b = 1 / f; circle(); phi = Math.atan2(y, x - c);
+      }
+      const [fx, fy] = fold(x, y); tTot += h; if (fy > 2) tHi += h;
+      const j = Math.floor((fy - TY0) / (TY1 - TY0) * HY); if (j >= 0 && j < HY) heat[j * HX + Math.min(HX - 1, Math.floor(fx * 2 * HX))] += h;
+      if (prevF && Math.hypot(fx - prevF[0], fy - prevF[1]) < 0.12) segs.push([prevF[0], prevF[1], fx, fy]); prevF = [fx, fy];
+    }
+    if (segs.length > 1400) segs.splice(0, segs.length - 1400);
   }
+  function build() {
+    S = setup('cB', 0.52); pal = PAL(); const W = S.W, H = S.H, split = W * 0.6;
+    const ls = (split - 34) / (LX1 - LX0); L = {s: ls, X: x => 22 + (x - LX0) * ls, Y: y => H - 58 - y * ls};
+    const ts = Math.min((W - split - 50) / 1.08, (H - 76) / (TY1 - TY0)), tx0 = split + 18 + (W - split - 30 - ts) / 2;
+    T = {s: ts, X: x => tx0 + (x + 0.5) * ts, Y: y => H - 34 - (y - TY0) * ts};
+    bgc = document.createElement('canvas'); bgc.width = S.cv.width; bgc.height = S.cv.height; const g = bgc.getContext('2d'); g.setTransform(S.cv.width / W, 0, 0, S.cv.height / H, 0, 0);
+    g.fillStyle = pal.panel; g.fillRect(0, 0, W, H);
+    // the Farey tessellation: an arc between every pair of neighbours p/q, p'/q' (|pq' − p'q| = 1), and a line over every integer
+    const fr = []; for (let q = 1; q <= 10; q++) for (let p = Math.floor(LX0 * q) - 1; p <= Math.ceil(LX1 * q) + 1; p++) if (gcd(p, q) === 1) fr.push([p, q]);
+    g.save(); g.beginPath(); g.rect(L.X(LX0), 0, L.X(LX1) - L.X(LX0), L.Y(0) + 1); g.clip();
+    for (let i = 0; i < fr.length; i++) for (let k = i + 1; k < fr.length; k++) { const [p, q] = fr[i], [p2, q2] = fr[k]; if (Math.abs(p * q2 - p2 * q) !== 1) continue;
+      const x1 = p / q, x2 = p2 / q2; g.beginPath(); g.arc(L.X((x1 + x2) / 2), L.Y(0), Math.abs(x2 - x1) / 2 * ls, Math.PI, 2 * Math.PI); g.strokeStyle = rgba(pal.ink, 0.3 / Math.pow(Math.max(q, q2), 0.8)); g.lineWidth = 0.8; g.stroke(); }
+    for (let k = Math.ceil(LX0); k <= LX1; k++) { g.beginPath(); g.moveTo(L.X(k), L.Y(0)); g.lineTo(L.X(k), 0); g.strokeStyle = rgba(pal.ink, 0.22); g.lineWidth = 0.8; g.stroke();
+      g.fillStyle = pal.muted; g.font = '11px ' + css('--mono'); g.fillText(k, L.X(k) - 3, L.Y(0) + 15); }
+    g.restore(); g.strokeStyle = rgba(pal.ink, 0.35); g.beginPath(); g.moveTo(L.X(LX0), L.Y(0)); g.lineTo(L.X(LX1), L.Y(0)); g.stroke();
+    // the modular domain: the table (right half) and its mirror
+    g.fillStyle = rgba(pal.ink, 0.025); g.beginPath(); g.moveTo(T.X(-0.5), T.Y(TY1)); g.lineTo(T.X(-0.5), T.Y(Math.sqrt(3) / 2));
+    for (let k = 0; k <= 60; k++) { const t = 2 * Math.PI / 3 - (Math.PI / 3) * k / 60; g.lineTo(T.X(Math.cos(t)), T.Y(Math.sin(t))); } g.lineTo(T.X(0.5), T.Y(TY1)); g.closePath(); g.fill();
+    g.strokeStyle = rgba(pal.ink, 0.6); g.lineWidth = 1.4; g.stroke(); g.setLineDash([3, 4]); g.strokeStyle = rgba(pal.ink, 0.35); g.beginPath(); g.moveTo(T.X(0), T.Y(1)); g.lineTo(T.X(0), T.Y(TY1)); g.stroke(); g.setLineDash([]);
+    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText('mirror', T.X(-0.32), T.Y(TY1) + 14); g.fillText('the table', T.X(0.14), T.Y(TY1) + 14);
+    g.fillText('i', T.X(0) + 4, T.Y(1) + 12); g.fillText('ρ', T.X(0.5) + 4, T.Y(Math.sqrt(3) / 2) + 4);
+  }
+  function semi(aa, bb, col, lw) { const cc = (aa + bb) / 2, rr = (bb - aa) / 2; S.g.beginPath(); S.g.arc(L.X(cc), L.Y(0), rr * L.s, Math.PI, 2 * Math.PI); S.g.strokeStyle = col; S.g.lineWidth = lw; S.g.stroke(); }
   function draw() {
-    const g = S.g, W = S.W, H = S.H; g.fillStyle = pal.panel; g.fillRect(0, 0, W, H);
-    g.beginPath(); g.moveTo(X(0), Y(VY1)); g.lineTo(X(0), Y(1));
-    for (let k = 0; k <= 60; k++) { const t = Math.PI / 2 - (Math.PI / 6) * k / 60; g.lineTo(X(Math.cos(t)), Y(Math.sin(t))); }
-    g.lineTo(X(0.5), Y(VY1)); g.strokeStyle = rgba(pal.ink, 0.65); g.lineWidth = 1.6; g.stroke();
-    g.drawImage(off, 0, 0, W, H);
-    g.fillStyle = pal.muted; g.font = '12px ' + css('--sans'); g.fillText('the billiard table 0 ≤ Re z ≤ ½, |z| ≥ 1, the cusp above', 14, 22);
-    g.fillStyle = pal.ink; g.font = '12px ' + css('--mono'); g.fillText('eras: ' + eras.join(' '), 14, H - 14);
-    const iw = 210, ih = 110, ix = W - iw - 18, iy = 18, tot = Object.values(counts).reduce((s, v) => s + v, 0);
-    g.fillStyle = rgba(pal.panel, 0.92); g.fillRect(ix - 8, iy - 6, iw + 16, ih + 30); g.strokeStyle = pal.line; g.strokeRect(ix - 8, iy - 6, iw + 16, ih + 30);
-    for (let k = 1; k <= 8; k++) { const f = tot ? (counts[k] || 0) / tot : 0, gk = Math.log2(1 + 1 / (k * (k + 2))), bw = iw / 8;
-      g.fillStyle = rgba(pal.matter, 0.75); g.fillRect(ix + (k - 1) * bw + 2, iy + ih - ih * f / 0.45, bw - 4, ih * f / 0.45);
-      g.fillStyle = pal.hi; g.fillRect(ix + (k - 1) * bw + 2, iy + ih - ih * gk / 0.45 - 1.5, bw - 4, 3); g.fillStyle = pal.muted; g.font = '10px ' + css('--sans'); g.fillText(k, ix + (k - 0.5) * bw - 3, iy + ih + 11); }
-    g.fillStyle = pal.muted; g.font = '11px ' + css('--sans'); g.fillText(`era lengths 1…8 (${tot} eras) against Gauss–Kuzmin, red`, ix - 4, iy + ih + 24);
+    const g = S.g, W = S.W, H = S.H; g.drawImage(bgc, 0, 0, W, H);
+    // left: the universe's geodesic, the ones before it fading, the walls of the era, and the ball
+    g.save(); g.beginPath(); g.rect(L.X(LX0), 0, L.X(LX1) - L.X(LX0), L.Y(0)); g.clip();
+    ghosts.forEach(gh => { gh.al *= 0.95; semi(gh.a, gh.b, rgba(pal.muted, 0.6 * gh.al), 1.2); }); ghosts = ghosts.filter(gh => gh.al > 0.04);
+    [0, n].forEach(k => { g.beginPath(); g.moveTo(L.X(k), L.Y(0)); g.lineTo(L.X(k), 0); g.strokeStyle = rgba(pal.hi, 0.55); g.lineWidth = 1.4; g.stroke(); });
+    semi(a, b, rgba(pal.accent, 0.95), 2);
+    const x = c + r * Math.cos(phi), y = r * Math.sin(phi);
+    g.beginPath(); g.arc(L.X(x), L.Y(y), 7, 0, 2 * Math.PI); g.fillStyle = pal.photon; g.fill(); g.lineWidth = 2; g.strokeStyle = pal.panel; g.stroke(); g.restore();
+    [[a, 'a'], [b, 'b = u']].forEach(([v, t]) => { if (v > LX1) return; g.beginPath(); g.arc(L.X(v), L.Y(0), 3.5, 0, 2 * Math.PI); g.fillStyle = pal.accent; g.fill(); g.fillStyle = pal.ink; g.font = '11px ' + css('--sans'); g.fillText(t, L.X(v) - 6, L.Y(0) + 29); });
+    const k = Math.max(0, Math.min(n - 1, Math.floor(x))), u = b - k, P = kasner(u); kasErr = Math.max(kasErr, Math.abs(P[0] + P[1] + P[2] - 1), Math.abs(P[0] ** 2 + P[1] ** 2 + P[2] ** 2 - 1));
+    g.fillStyle = pal.ink; g.font = '12.5px ' + css('--sans');
+    g.fillText(`era ${nEra + 1}, epoch ${k + 1} of ${n}:  u = ${u.toFixed(4)},  Kasner exponents (${P.map(v => v.toFixed(3)).join(', ')})`, 14, 22);
+    g.fillStyle = pal.muted; g.font = '11.5px ' + css('--mono'); let line = 'eras: '; for (let i = eras.length - 1; i >= 0 && line.length < 64; i--) line = 'eras: ' + eras.slice(i).join(' ');
+    g.fillText(line + '  …', 14, H - 8);
+    // inset: era lengths against Gauss–Kuzmin
+    const iw = 200, ih = 74, ix = 26, iy = 44, tot = Object.values(counts).reduce((s, v) => s + v, 0);
+    g.fillStyle = rgba(pal.panel, 0.94); g.fillRect(ix - 8, iy - 6, iw + 16, ih + 34); g.strokeStyle = pal.line; g.lineWidth = 1; g.strokeRect(ix - 8, iy - 6, iw + 16, ih + 34);
+    for (let q = 1; q <= 8; q++) { const f = tot ? (counts[q] || 0) / tot : 0, gk = Math.log2(1 + 1 / (q * (q + 2))), bw = iw / 8;
+      g.fillStyle = rgba(pal.matter, 0.8); g.fillRect(ix + (q - 1) * bw + 2, iy + ih - ih * f / 0.45, bw - 4, ih * f / 0.45);
+      g.fillStyle = pal.hi; g.fillRect(ix + (q - 1) * bw + 2, iy + ih - ih * gk / 0.45 - 1.5, bw - 4, 3); g.fillStyle = pal.muted; g.font = '10px ' + css('--sans'); g.fillText(q, ix + (q - 0.5) * bw - 3, iy + ih + 11); }
+    g.fillStyle = pal.muted; g.font = '10.5px ' + css('--sans'); g.fillText(`${tot} eras by length; red, Gauss–Kuzmin`, ix - 2, iy + ih + 24);
+    // right: the time spent, the fading trail, the ball, all folded into the table
+    let mx = 0; for (let i = 0; i < heat.length; i++) mx = Math.max(mx, heat[i]);
+    if (mx > 0) { const id = hg.createImageData(2 * HX, HY), rgb = rgba(pal.matter, 1).match(/[\d.]+/g).map(Number), fade = Math.min(1, tTot / 400);
+      for (let j = 0; j < HY; j++) for (let i = 0; i < HX; i++) { const al = 255 * 0.6 * fade * Math.pow(heat[j * HX + i] / mx, 0.9), row = (HY - 1 - j) * 2 * HX;
+        [[HX + i, 1], [HX - 1 - i, 0.5]].forEach(([col, w]) => { const o = 4 * (row + col); id.data[o] = rgb[0]; id.data[o + 1] = rgb[1]; id.data[o + 2] = rgb[2]; id.data[o + 3] = al * w; }); }
+      hg.putImageData(id, 0, 0); g.save(); g.beginPath(); g.moveTo(T.X(-0.5), T.Y(TY1)); g.lineTo(T.X(-0.5), T.Y(Math.sqrt(3) / 2));
+      for (let k = 0; k <= 60; k++) { const t = 2 * Math.PI / 3 - (Math.PI / 3) * k / 60; g.lineTo(T.X(Math.cos(t)), T.Y(Math.sin(t))); } g.lineTo(T.X(0.5), T.Y(TY1)); g.closePath(); g.clip();
+      g.imageSmoothingEnabled = true; g.drawImage(hc, T.X(-0.5), T.Y(TY1), T.s, (TY1 - TY0) * T.s); g.restore(); }
+    const NB = 8, per = Math.ceil(segs.length / NB); g.lineWidth = 1.3;
+    for (let q = 0; q < NB; q++) { g.beginPath(); for (let i = q * per; i < Math.min(segs.length, (q + 1) * per); i++) { const [x0, y0, x1, y1] = segs[i]; if (y0 > TY1 || y1 > TY1) continue; g.moveTo(T.X(x0), T.Y(y0)); g.lineTo(T.X(x1), T.Y(y1)); }
+      g.strokeStyle = rgba(pal.photon, 0.04 + 0.86 * ((q + 1) / NB) ** 2.2); g.stroke(); }
+    if (prevF && prevF[1] < TY1) { g.beginPath(); g.arc(T.X(prevF[0]), T.Y(prevF[1]), 5.5, 0, 2 * Math.PI); g.fillStyle = pal.photon; g.fill(); g.lineWidth = 1.5; g.strokeStyle = pal.panel; g.stroke(); }
+    g.fillStyle = pal.muted; g.font = '11.5px ' + css('--sans'); g.fillText('folded into the billiard table, |z| ≥ 1, 0 ≤ Re z ≤ ½', T.X(-0.5) - 6, 22);
     $('bOut').textContent = tot + ' eras';
-    const p1 = tot ? (counts[1] || 0) / tot : 0;
-    $('bChk').innerHTML = `<b>✓</b> ${tot} eras; the share of length 1 is ${p1.toFixed(3)} against log₂(4/3) = ${Math.log2(4 / 3).toFixed(3)}, of length 2 ${(tot ? (counts[2] || 0) / tot : 0).toFixed(3)} against log₂(9/8) = ${Math.log2(9 / 8).toFixed(3)}.`;
+    const sh = q => tot ? (counts[q] || 0) / tot : 0;
+    $('bChk').innerHTML = `<b>✓</b> ${tot} eras: length 1 ${sh(1).toFixed(3)} against log₂(4/3) = ${Math.log2(4 / 3).toFixed(3)}, length 2 ${sh(2).toFixed(3)} against log₂(9/8) = ${Math.log2(9 / 8).toFixed(3)}; ` +
+      `time spent above y = 2 ${(tTot ? tHi / tTot : 0).toFixed(3)} against the hyperbolic area's 3/(2π) = ${(3 / (2 * Math.PI)).toFixed(3)}; mean length of an era ${(nEra ? eraTime / nEra : 0).toFixed(3)} against π²/(6 log 2) = ${(Math.PI ** 2 / (6 * Math.LN2)).toFixed(3)}; ` +
+      `the Kasner exponents sum to 1 and their squares to 1 at every epoch shown, to ${kasErr.toExponential(0)}.`;
   }
   build(); thms('bThm', 'billiard'); fresh();
   $('bNew').onclick = () => { seed = (seed * 48271) % 2147483647; fresh(); draw(); };
-  const anim = looper('bPlay', () => { for (let k = 0; k < +$('bSpeed').value; k++) era(); draw(); });
-  addEventListener('resize', () => { build(); fresh(); draw(); }); draw();
+  const anim = looper('bPlay', () => { advance(0.006 * Math.pow(+$('bSpeed').value, 1.5)); draw(); });
+  addEventListener('resize', () => { build(); draw(); }); draw();
 })();
 
 /* ---------------- 4. a frieze ---------------- */
@@ -397,16 +454,16 @@ const mob = (m, z) => { const [a, b, c, d] = m, nr = a * z[0] + b, ni = a * z[1]
     g.strokeStyle = rgba(pal.hi, 0.85); diags.forEach(([a, b]) => { const p = V(a), q = V(b); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); });
     for (let k = 0; k < n; k++) { const [x, y] = V(k), lx = cx + (R + 16) * Math.cos(2 * Math.PI * k / n - Math.PI / 2), ly = cy + (R + 16) * Math.sin(2 * Math.PI * k / n - Math.PI / 2);
       g.beginPath(); g.arc(x, y, 3.5, 0, 2 * Math.PI); g.fillStyle = pal.ink; g.fill(); g.font = '12px ' + css('--mono'); g.fillText(c[k], lx - 4, ly + 4); }
-    // the frieze: rows 0 … n, row 1 ones, row 2 the counts; diamond rule m_{i,j+1} = c_j m_{i,j} − m_{i,j−1}
-    const cols = 2 * n + 2, X0 = H * 1.02, cw = (W - X0 - 14) / (cols + 1), rh = (H - 40) / (n + 1); let mx = 0, okDiamond = true; const ent = {};
-    for (let i = 0; i < cols; i++) { let a = 0, b = 1; ent[i + ',0'] = 0; ent[i + ',1'] = 1;
-      for (let r = 2; r <= n; r++) { const j = (i + r - 1) % n, nb = c[j] * b - a; a = b; b = nb; ent[i + ',' + r] = b; mx = Math.max(mx, b); } }
-    for (let i = 0; i + 1 < cols; i++) for (let r = 1; r < n; r++) { const L = ent[i + ',' + r], Rr = ent[(i + 1) + ',' + r], Up = ent[(i + 1) + ',' + (r - 1)], Dn = ent[i + ',' + (r + 1)];
-      if (L * Rr - Up * Dn !== 1) okDiamond = false; }
-    for (let i = 0; i < cols; i++) for (let r = 0; r <= n; r++) { const v = ent[i + ',' + r], x = X0 + cw * (i + r / 2), y = 24 + rh * r;
-      if (x > W - 8) continue; const t = Math.log(1 + v) / Math.log(1 + mx), col = r === 0 || r === n ? pal.muted : (v === mx ? pal.hi : pal.ink);
-      if (r > 0 && r < n) { g.beginPath(); g.arc(x, y - 4, Math.min(cw, rh) * 0.42, 0, 2 * Math.PI); g.fillStyle = rgba(pal.matter, 0.06 + 0.5 * t); g.fill(); }
-      g.fillStyle = col; g.font = (v === mx ? 'bold ' : '') + Math.max(10, Math.min(15, cw * 0.55)) + 'px ' + css('--mono'); g.textAlign = 'center'; g.fillText(v, x, y); g.textAlign = 'start'; }
+    // the frieze: rows 0 … n, row 1 ones, row 2 the counts; diamond rule m_{i,j+1} = c_j m_{i,j} − m_{i,j−1}; it repeats with period n along the rows
+    const ent = []; let mx = 0, okDiamond = true;
+    for (let i = 0; i < n; i++) { let a = 0, b = 1; ent.push([0, 1]); for (let r = 2; r <= n; r++) { const j = (i + r - 1) % n, nb = c[j] * b - a; a = b; b = nb; ent[i].push(b); mx = Math.max(mx, b); } }
+    const E = (i, r) => ent[((i % n) + n) % n][r];
+    for (let i = 0; i < n; i++) for (let r = 1; r < n; r++) if (E(i, r) * E(i + 1, r) - E(i + 1, r - 1) * E(i, r + 1) !== 1) okDiamond = false;
+    const X0 = H * 1.02, K = n >= 11 ? n + 4 : 2 * n + 2, cw = (W - X0 - 14) / K, rh = (H - 40) / (n + 1), fs = Math.max(10, Math.min(15, cw * 0.55, cw * 1.25 / String(mx).length));
+    for (let r = 0; r <= n; r++) for (let i = -n - 1; i <= K + n; i++) { const v = E(i, r), x = X0 + cw * (i + r / 2), y = 24 + rh * r;
+      if (x < X0 - 1 || x > W - 10) continue; const t = Math.log(1 + v) / Math.log(1 + mx), col = r === 0 || r === n ? pal.muted : (v === mx ? pal.hi : pal.ink);
+      if (r > 0 && r < n) { g.beginPath(); g.arc(x, y - 4, Math.min(cw, rh) * 0.46, 0, 2 * Math.PI); g.fillStyle = rgba(pal.matter, 0.06 + 0.5 * t); g.fill(); }
+      g.fillStyle = col; g.font = (v === mx ? 'bold ' : '') + fs + 'px ' + css('--mono'); g.textAlign = 'center'; g.fillText(v, x, y); g.textAlign = 'start'; }
     const F = (() => { let a = 1, b = 1; for (let k = 3; k <= n - 1; k++) [a, b] = [b, a + b]; return n - 1 <= 2 ? 1 : b; })();
     $('fOut').textContent = n + '-gon';
     $('fChk').innerHTML = `<b>${okDiamond && mx <= F ? '✓' : '✗'}</b> every diamond has ad − bc = 1; the largest entry is ${mx}, at most F(${n - 1}) = ${F}${mx === F ? ' and equal to it' : ''}; the rows close after ${n} steps with the frame of 0s and 1s.`;
@@ -426,30 +483,37 @@ const mob = (m, z) => { const [a, b, c, d] = m, nr = a * z[0] + b, ni = a * z[1]
   const stars = Array.from({length: 2600}, () => { const z = 2 * rnd() - 1, t = 2 * Math.PI * rnd(), s = Math.sqrt(1 - z * z); return {p: [s * Math.cos(t), s * Math.sin(t), z], m: Math.pow(rnd(), 3)}; });
   const toW = p => [p[0] / (1 + p[2]), p[1] / (1 + p[2])];                          // stereographic from the back pole, forward at w = 0
   const fromW = w => { const q = w[0] * w[0] + w[1] * w[1]; return [2 * w[0] / (1 + q), 2 * w[1] / (1 + q), (1 - q) / (1 + q)]; };
-  // the ball: the circle of directions at angle 0.32 about the axis m
-  const m = [Math.sin(1.15), 0, Math.cos(1.15)], e1 = [Math.cos(1.15), 0, -Math.sin(1.15)], e2 = [0, 1, 0];
-  const ball = Array.from({length: 120}, (_, k) => { const t = 2 * Math.PI * k / 120; return [0, 1, 2].map(i => Math.cos(0.32) * m[i] + Math.sin(0.32) * (Math.cos(t) * e1[i] + Math.sin(t) * e2[i])); });
+  // two balls: the circles of directions at angular radius rad about the direction (th, ps)
+  const ring = (th, ps, rad) => { const m = [Math.sin(th) * Math.cos(ps), Math.sin(th) * Math.sin(ps), Math.cos(th)], e1 = [Math.cos(th) * Math.cos(ps), Math.cos(th) * Math.sin(ps), -Math.sin(th)], e2 = [-Math.sin(ps), Math.cos(ps), 0];
+    return Array.from({length: 160}, (_, k) => { const t = 2 * Math.PI * k / 160; return [0, 1, 2].map(i => Math.cos(rad) * m[i] + Math.sin(rad) * (Math.cos(t) * e1[i] + Math.sin(t) * e2[i])); }); };
+  const balls = [{pts: ring(1.15, 0, 0.32), col: 'rgba(244,114,48,0.95)'}, {pts: ring(2.35, 2.3, 0.22), col: 'rgba(122,162,255,0.95)'}];
+  const circ = pts => { const [A, B, C] = [pts[0], pts[53], pts[106]], d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])), n2 = q => q[0] ** 2 + q[1] ** 2,
+    ux = (n2(A) * (B[1] - C[1]) + n2(B) * (C[1] - A[1]) + n2(C) * (A[1] - B[1])) / d, uy = (n2(A) * (C[0] - B[0]) + n2(B) * (A[0] - C[0]) + n2(C) * (B[0] - A[0])) / d, rr = Math.hypot(A[0] - ux, A[1] - uy);
+    return Math.max(...pts.map(q => Math.abs(Math.hypot(q[0] - ux, q[1] - uy) - rr))) / rr; };
   function build() { S = setup('cS', 0.56); pal = PAL(); }
   function draw() {
     const g = S.g, W = S.W, H = S.H, cx = W / 2, cy = H / 2, R = H * 0.42 / 1.6; g.fillStyle = '#05070c'; g.fillRect(0, 0, W, H);
     const k = Math.exp(-eta), c = Math.cos(phi), s = Math.sin(phi), move = w => [k * (c * w[0] - s * w[1]), k * (s * w[0] + c * w[1])];
     const beta = Math.tanh(eta), gam = Math.cosh(eta);
     stars.forEach(st => { const w = move(toW(st.p)), p = fromW(w); if (w[0] * w[0] + w[1] * w[1] > 6.5) return;
-      const Dp = 1 / (gam * (1 - beta * p[2]) || 1), cosp = p[2];   // Doppler factor in the new frame: γ(1 + β cos θ')
-      const Df = Dp, b = Math.min(1, (0.25 + 0.75 * st.m) * Math.min(3, Df) / 1.6), hue = Df > 1 ? [170 + 60 * Math.min(1, (Df - 1) / 3), 200, 255] : [255, 170 * Df + 60, 120 * Df + 40];
-      g.fillStyle = `rgba(${hue[0] | 0},${hue[1] | 0},${hue[2] | 0},${b.toFixed(3)})`; const r = 0.6 + 1.8 * st.m * Math.min(2, Df) / 2;
+      const Df = 1 / (gam * (1 - beta * p[2]));   // the Doppler factor 1/(γ(1 − β cos θ')), θ' the angle from the direction of travel as now seen
+      const b = Math.min(1, (0.38 + 0.62 * st.m) * Math.pow(Math.min(3, Df), 0.8) / 1.05), tq = Math.max(-1, Math.min(1, Math.log(Df) / Math.log(3))), hue = tq >= 0 ? [255 - 95 * tq, 245 - 25 * tq, 235 + 20 * tq] : [255, 245 + 115 * tq, 235 + 175 * tq];
+      g.fillStyle = `rgba(${hue[0] | 0},${hue[1] | 0},${hue[2] | 0},${b.toFixed(3)})`; const r = 0.7 + 1.9 * st.m * Math.sqrt(Math.min(3, Df));
       g.beginPath(); g.arc(cx + R * w[0], cy + R * w[1], r, 0, 2 * Math.PI); g.fill(); });
-    // the ball's outline after the move, and the circle through three of its points
-    const pts = ball.map(p => move(toW(p))), [A, B, C] = [pts[0], pts[40], pts[80]];
-    const d = 2 * (A[0] * (B[1] - C[1]) + B[0] * (C[1] - A[1]) + C[0] * (A[1] - B[1])), ux = ((A[0] ** 2 + A[1] ** 2) * (B[1] - C[1]) + (B[0] ** 2 + B[1] ** 2) * (C[1] - A[1]) + (C[0] ** 2 + C[1] ** 2) * (A[1] - B[1])) / d,
-      uy = ((A[0] ** 2 + A[1] ** 2) * (C[0] - B[0]) + (B[0] ** 2 + B[1] ** 2) * (A[0] - C[0]) + (C[0] ** 2 + C[1] ** 2) * (B[0] - A[0])) / d, rr = Math.hypot(A[0] - ux, A[1] - uy);
-    const dev = Math.max(...pts.map(q => Math.abs(Math.hypot(q[0] - ux, q[1] - uy) - rr))) / rr;
-    g.beginPath(); pts.forEach((q, i) => { const x = cx + R * q[0], y = cy + R * q[1]; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.strokeStyle = 'rgba(244,114,48,0.95)'; g.lineWidth = 2.4; g.stroke();
-    g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.strokeStyle = 'rgba(255,255,255,0.18)'; g.setLineDash([3, 5]); g.lineWidth = 1; g.stroke(); g.setLineDash([]);
-    g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = '12px ' + css('--sans'); g.fillText('the direction of travel is the centre; the dashed circle is 90° from it', 14, 22);
+    // the rest frame's graticule, moved: its latitude circles (every 30° from the direction of travel) shrink by e^−η, its meridians turn by φ
+    g.lineWidth = 1; [30, 60, 90, 120, 150].forEach(dg => { const rad = R * k * Math.tan(dg * Math.PI / 360); g.beginPath(); g.arc(cx, cy, rad, 0, 2 * Math.PI);
+      g.strokeStyle = dg === 90 ? 'rgba(150,200,255,0.42)' : 'rgba(150,200,255,0.16)'; g.stroke(); });
+    for (let q = 0; q < 12; q++) { const t = phi + Math.PI * q / 6; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + 3 * W * Math.cos(t), cy + 3 * W * Math.sin(t)); g.strokeStyle = 'rgba(150,200,255,0.10)'; g.stroke(); }
+    g.fillStyle = 'rgba(150,200,255,0.8)'; g.font = '11px ' + css('--sans'); g.fillText('90° in the stars\' frame', cx + R * k * 0.72 + 4, cy - R * k * 0.72 - 4);
+    // the outlines of two balls after the move: each is still a circle
+    let dev = 0; balls.forEach(bl => { const pts = bl.pts.map(p => move(toW(p))); dev = Math.max(dev, circ(pts));
+      g.beginPath(); pts.forEach((q, i) => { const x = cx + R * q[0], y = cy + R * q[1]; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.strokeStyle = bl.col; g.lineWidth = 2.4; g.stroke(); });
+    g.beginPath(); g.arc(cx, cy, R, 0, 2 * Math.PI); g.strokeStyle = 'rgba(255,255,255,0.3)'; g.setLineDash([3, 5]); g.lineWidth = 1; g.stroke(); g.setLineDash([]);
+    g.fillStyle = 'rgba(255,255,255,0.75)'; g.font = '12px ' + css('--sans'); g.fillText('the direction of travel is the centre; the dashed circle is 90° from it as the moving observer sees it', 14, 22);
     g.fillText(`rapidity ${eta.toFixed(2)}: speed ${beta.toFixed(4)} c, the sky zoomed by e^−η = ${k.toFixed(3)}`, 14, H - 16);
     $('sOut').textContent = eta.toFixed(2);
-    $('sChk').innerHTML = `<b>✓</b> the moved outline of the ball lies on one circle to ${dev.toExponential(1)} (relative): a Möbius map of the sky takes circles to circles.`;
+    $('sChk').innerHTML = `<b>✓</b> the moved outlines of both balls lie on circles to ${dev.toExponential(1)} (relative): a Möbius map of the sky takes circles to circles. ` +
+      `A star at 90° in the stars' frame is seen at ${(2 * Math.atan(k) * 180 / Math.PI).toFixed(1)}°, cos θ' = β = ${beta.toFixed(4)}.`;
   }
   build(); thms('sThm', 'sky');
   $('sEta').oninput = () => { eta = +$('sEta').value; anim.pause(); draw(); };
