@@ -13694,6 +13694,7 @@ import Vendor.Whole.Dec26.GrassmannCluster.Leech
 import Vendor.Whole.Dec26.GrassmannCluster.X1152
 import Vendor.Whole.Dec26.GrassmannCluster.Milnor
 import Vendor.Whole.Dec26.GrassmannCluster.GompfNucleus
+import Vendor.Whole.Dec26.GrassmannCluster.FibonacciOrder
 import Vendor.Whole.Dec26.QUE.HeckeTree
 import Vendor.Whole.Dec26.QUE.HeckeSpheres
 import Vendor.Whole.Dec26.LightCoupling.DressedLight

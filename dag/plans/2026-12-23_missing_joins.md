@@ -1713,6 +1713,8 @@ Galois (`not_isGalois_cbrt2`: a normal closure would contain `ω = β/α` with `
 `T' = [[2,1,1],[1,−2,0],[1,0,−230]]` along `ℤ/1152` (`x1152_embedding`, `x1152_in_rung`): the record family's lattice sits in
 the χ = 2 frame the Grassmannian builds. Not joined: the sections themselves (Sage, job A), only their Gram matrix.
 
+**And what `T'` is (Tom: "find out what T′ is", "Prove it in Lean"),** `GrassmannCluster/FibonacciOrder.lean`: the complement `T'` is the ternary norm form `576 · nrd` on the trace-zero dual of the Fibonacci order `ℤ[F] + 24·M₂(ℤ)`, `F` the Fibonacci matrix of `Vendor/Whole/Oct30/Lucas.lean` (`golden_char`): the dual is `dualVec α γ n` (`mem_dual_iff`), the form is minus the golden norm `det(α − γF)` plus `−24nγ` (`det_dualVec`), and it is `T'` by an explicit unimodular change of basis (`fib_iso`), so the Fibonacci order's lattice is the X₁₁₅₂ lattice's complement in the rung (`fib_complement`). `ℤ[F]` mod 24 is the non-split Cartan ring at 8 and 3 (`golden_no_root_two`, `golden_no_root_three`), and its determinant-one units act on `T'` by isometries (`fibUnit_acts`). Since `T'(−1)` is the transcendental lattice of X₁₁₅₂, the golden ratio mod 24 is what the record surface's 2-form sees. Not joined: the K3 family's period group (a finite-index subgroup of `SO(T')`), the even Clifford algebra as Mathlib's `CliffordAlgebra.even`.
+
 ## 37. Primes in progressions with square-root error, from the tree's GRH, 2026-12-26
 
 Tom: "do primes in progressions from the tree's GRH". Searched first: the record's `RH.ExplicitPull.psi_grh_bound`
