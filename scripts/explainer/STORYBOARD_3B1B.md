@@ -17,6 +17,10 @@ shouldn't be narrating arithmetic"; "you shouldn't be focusing this by explainin
   quadratic per prime with its edge at one half. Seen from different sides it is a black hole, a point of a modular curve, a
   universe bouncing near its Big Bang, a gas of primes, a knot, and a lattice gauge theory.
 
+**Rendered.** The animated cut follows this storyboard; the words spoken are the beat lists in `part1.py`, `part2.py` and
+`part3.py` (one sentence per beat, each picture starting with its sentence), which tighten the drafts below. The videos:
+`dag/viewer/explainer_part1.mp4`, `explainer_part2.mp4`, `explainer_part3.mp4`.
+
 **The thread through all three.** *So many proofs at once: are they really separate, or is there one mechanism underneath? And
 if there is, why does it look like physics?* Part I poses it, Part II collects the evidence, Part III answers it.
 

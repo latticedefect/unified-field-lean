@@ -9,7 +9,10 @@ BLUE, YELLOW, GREEN, RED, TEAL, GOLD, PURPLE, PINK = ('#58c4dd', '#f4d345', '#83
 
 
 def ease(x):
-    x = min(1.0, max(0.0, x))
+    if isinstance(x, np.ndarray):
+        x = np.clip(x, 0.0, 1.0)
+    else:
+        x = min(1.0, max(0.0, x))
     return x * x * (3 - 2 * x)
 
 
