@@ -1404,3 +1404,25 @@ prime it is the rung itself.
 **Not done.** `SymPowBorn k` for `k ≥ 2`; `TwistedRankinSelberg → RamanujanExponent (3/10)` (Luo–Rudnick–Sarnak; the named Prop is the continuation
 of the twisted Rankin–Selberg series, uniformly in the character). The tree's machinery stops at the exponent ½, strict at each prime: every single
 nonnegative series it has, and `SymSqEntire`, controls one local factor that the rest of the Euler product can absorb.
+
+## 33. The gravity waves as a ferromagnet, and Ramanujan as the absence of bound magnons, 2026-12-26
+
+Tom: "gravity waves are the lattice pertubations", "add in chriality with bulk spin direction and chrila abc packing", "tiny time crystals that
+are little blackhole are little little spinning top that align with gravity field lines why lee yang works", "its ike feromagnitac induction",
+"try it". Written by hand, no second reader: `ColeyProblems/Magnons.lean`, 7 theorems printed, standard axioms.
+
+**What it comes to.** A Hecke wave is a function of the shape of a lattice in the plane, and its Hecke step adds it over the `p + 1` sublattices
+of index `p`: every lattice aligned with its neighbours with weight `+1`, a ferromagnet (`heckeOp_real_nonneg`). That alignment is the one
+hypothesis of the Lee–Yang circle theorem in the tree (`RH.HeckeLeeYang.leeYang_circle`: the couplings are neighbour counts, nonnegative and
+reciprocal), and on the waves it gives the vacuum on top, `T_p 1 = p + 1`, with every wave strictly below (`waves_ferromagnet`, with `lam_lt`):
+the first rung. It cannot give more: two disjoint `K₄` are a `3`-regular ferromagnet whose Lee–Yang zeros are on the circle and whose vector
+`(1, 1, 1, 1, −1, −1, −1, −1)` has eigenvalue `3 > 2√2` (`ferromagnet_without_ramanujan`). What Ramanujan is, in the same picture: along the tree of
+`p`-adic lattices the wave's profile is Hecke's tower, and it stays within a constant times the band's edge `(k + 1)p^{k/2}` exactly when
+`λ² ≤ 4p` (`tempered_iff`); otherwise it is a mode pulled out above the band `[−2√p, 2√p]` of the infinite tree. So Root I's `RamanujanPetersson`
+holds exactly when no wave is a bound magnon at any prime (`rp_iff_no_bound_magnon`): an equivalence, not a proof. Ferromagnetic induction
+explains the alignment and the vacuum; Ramanujan is the statement that the waves have no other bound states.
+
+**Not done.** The chirality Tom named: the waves are spin 0 and carry both hands (the principal series); a wave with a spin direction and one hand
+is a holomorphic form of weight `k`, for which Ramanujan is Deligne's theorem (`FormsRamanujan`, named, not proved in Lean; weight 2 at every prime
+level is in the tree). The chiral ABC packing (`RH.AbcStacking`, handedness kept by the flow) is the threefold point of the modular surface, where a
+form of weight `k` vanishes unless `6 ∣ k`; not yet joined.

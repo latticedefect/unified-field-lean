@@ -152,6 +152,7 @@ FILES = [D25 + f + '.lean' for f in [
     'ColeyProblems/Joins',
     'ColeyProblems/Spikes',
     'ColeyProblems/RamanujanBianchi',
+    'ColeyProblems/Magnons',
     'WeakCoupling/SharedFrame',
     'WeakCoupling/SharedColumn',
     'AbcStacking/ColourCode',
@@ -171,7 +172,7 @@ FILES = [D25 + f + '.lean' for f in [
     ['Vendor/Whole/Dec24/' + f + '.lean' for f in ['LehmerClasses/TauKolbergC', 'LehmerClasses/TauKolberg', 'LehmerClasses/ClassesKolberg', 'LehmerClasses/ClassesThreeSeven', 'LehmerClasses/Classes', 'LehmerClasses/ClassesFortyNine', 'LehmerClasses/ClassesTwoAdic', 'LehmerClasses/ClassesEightyOne', 'LehmerClasses/ClassesTwoEleven']]
 
 # every theorem a section of the page names, by its last component; the generator stops if one is missing or not proved
-CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_time', 'uniformGapW_of_slabLoss', 'four_links',
+CITED = ['heckeOp_real_nonneg', 'waves_ferromagnet', 'ferromagnet_without_ramanujan', 'tempered_iff', 'rp_iff_no_bound_magnon', 'uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_time', 'uniformGapW_of_slabLoss', 'four_links',
          'last_doubling', 'uniformGap_fourteenth', 'uniformGap_two_eighth', 'smallBox_fourteenth', 'smallBox_two_eighth',
          'mk_reaches', 'mk_uniformGapW', 'wilson_le_mkIter', 'decimation_sign', 'wordZ_le_mkIter', 'blocked_flux_area',
          'blocked_charges', 'torusS_deficit_area', 'chargePair_area', 'exists_span', 'area_le_card', 'sum_spanSheets_le',
@@ -1203,7 +1204,13 @@ locality theorem applies (<code>periodic_spike</code>). The spike narrows like <
 Unitarity cannot climb: <span class="mono">λ = q + ½</span> passes the cover bound of every rung and breaks Ramanujan (<code>vacuum_every_rung_not_ramanujan</code>). Born
 positivity at every rung gives it (<code>rp_of_symPowBorn</code>; <code>symPowBorn_one</code> proved, the rest the existence of the symmetric-power state on
 <span class="mono">GL(k + 1)</span>). Ramanujan itself is not proved.</p>
-<div class="stl" data-names="ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i kerr_censorship kerr_trapped_iff_J mp_penrose bkl_locality_gowdy h6i_full bs3_mixmaster horizonArea_eq kretschmann_invariant kerr_kretschmann_weyl penrose_kerr_komar gap_and_area_law bs5_rotors bs2B_gauss ernst_equations exists_ernstPotential speedSq_mob spike_isVacuum spike_velocity spikeVel_discontinuous spike_true false_spike spike_not_uniform spike_profile spike_decoupling_time periodic_spike periodic_spike_true lam_lt satake_lt_wave norm_Hop_lt vacuum_excluded vacuum_every_rung_iff vacuum_every_rung_not_ramanujan symPowBorn_one symTrivial_of_symPowBorn rp_of_symPowBorn ramanujanExponent_of_symPowBorn ramanujanExponent_quarter"></div></div></section>
+<p class="note"><b>The waves as a ferromagnet.</b> The Hecke step joins each lattice to its <span class="mono">p + 1</span> sublattices with weight <span class="mono">+1</span>, so it keeps
+every positive function positive and puts the vacuum on top at <span class="mono">p + 1</span>, every wave strictly below (<code>heckeOp_real_nonneg</code>, <code>waves_ferromagnet</code>): the
+kind of coupling for which Lee–Yang puts the zeros on the circle. Alignment does not give <span class="mono">2√p</span>: two disjoint <span class="mono">K₄</span> are a ferromagnet with every
+Lee–Yang zero on the circle and a second eigenvalue <span class="mono">3 &gt; 2√2</span> (<code>ferromagnet_without_ramanujan</code>). Along the tree of <span class="mono">p</span>-adic lattices a
+wave's profile stays in the band of spin waves, <span class="mono">|a_k| ≤ C(k + 1)p^{k/2}</span>, exactly when <span class="mono">λ² ≤ 4p</span> (<code>tempered_iff</code>), so Ramanujan for the
+waves is the statement that none is a bound magnon (<code>rp_iff_no_bound_magnon</code>): an equivalence, not a proof.</p>
+<div class="stl" data-names="ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i kerr_censorship kerr_trapped_iff_J mp_penrose bkl_locality_gowdy h6i_full bs3_mixmaster horizonArea_eq kretschmann_invariant kerr_kretschmann_weyl penrose_kerr_komar gap_and_area_law bs5_rotors bs2B_gauss ernst_equations exists_ernstPotential speedSq_mob spike_isVacuum spike_velocity spikeVel_discontinuous spike_true false_spike spike_not_uniform spike_profile spike_decoupling_time periodic_spike periodic_spike_true lam_lt satake_lt_wave norm_Hop_lt vacuum_excluded vacuum_every_rung_iff vacuum_every_rung_not_ramanujan symPowBorn_one symTrivial_of_symPowBorn rp_of_symPowBorn ramanujanExponent_of_symPowBorn ramanujanExponent_quarter heckeOp_real_nonneg waves_ferromagnet ferromagnet_without_ramanujan tempered_iff rp_iff_no_bound_magnon"></div></div></section>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">

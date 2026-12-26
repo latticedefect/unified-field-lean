@@ -3482,3 +3482,18 @@ the cover bounds at every rung are equivalent to the first, and `λ = q + ½` sa
 (`vacuum_every_rung_not_ramanujan`). What goes higher is Born positivity: if the `k`-th symmetric power exists as a normalisable state (of a `GL(k + 1)`
 system, the `T^{k+1}` torus universe), its density gives the exponent `1/(2k)`, and all of them give Ramanujan (`rp_of_symPowBorn`). So the physics
 proves the number theory exactly when every rung's state exists: the missing arrow is the symmetric-power lift, now a named statement in the tree.
+
+### 10.64 The night of the 26th, II: the gravity waves as a ferromagnet
+
+Read 2026-12-26 in source (`ColeyProblems/Magnons.lean`; 77 theorems of `ColeyProblems/Axioms.lean` on the standard axioms). Tom: "gravity waves
+are the lattice pertubations", "tiny time crystals that are little blackhole are little little spinning top that align with gravity field lines
+why lee yang works", "its ike feromagnitac induction", "try it".
+
+**The picture: alignment makes the vacuum; Ramanujan forbids every other bound state.** The waves live on the shapes of lattices, and the Hecke step
+couples each lattice to its `p + 1` sublattices with weight `+1`: a ferromagnet, the same kind of coupling that makes Lee–Yang put the zeros of the
+tree's Hecke Ising models on the circle. Alignment gives the vacuum on top at `p + 1` and every wave strictly below it, the first rung
+(`waves_ferromagnet`); it cannot give `2√p`, since two disjoint `K₄` are a ferromagnet with Lee–Yang zeros on the circle and an eigenvalue `3 > 2√2`
+(`ferromagnet_without_ramanujan`). On the infinite tree of `p`-adic lattices the aligned spins have one band of spin waves, `[−2√p, 2√p]`; a wave's
+profile along that tree is a spin wave of the band exactly when `λ² ≤ 4p` (`tempered_iff`), so Ramanujan is the statement that no wave is a bound
+magnon (`rp_iff_no_bound_magnon`). The chirality and the spin direction are what would change the class of the waves: one hand and a spin `k` make a
+holomorphic form, where Ramanujan is Deligne's theorem; the chiral ABC packing sits at the threefold point of the modular surface.

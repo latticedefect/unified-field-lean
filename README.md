@@ -1105,7 +1105,10 @@ same object:
   against the unitarity of the Bianchi IX universe: unitarity with the walls gives the strict first rung of Langlands' tower,
   `‖λ_p‖ < p + 1`, the walls excluding the vacuum (`lam_lt`); unitarity cannot climb, since `λ = q + ½` passes every rung's cover
   bound (`vacuum_every_rung_not_ramanujan`); Born positivity at every rung gives Ramanujan (`rp_of_symPowBorn`), and for `k ≥ 2`
-  it is the existence of the symmetric-power state on `GL(k + 1)`, a named Prop.
+  it is the existence of the symmetric-power state on `GL(k + 1)`, a named Prop. The waves are a ferromagnet: the Hecke step
+  couples each lattice to its `p + 1` sublattices with weight `+1`, which gives the vacuum on top and the first rung
+  (`waves_ferromagnet`); a ferromagnet with Lee–Yang zeros on the circle need not be Ramanujan (`ferromagnet_without_ramanujan`);
+  Ramanujan is the absence of bound magnons along the tree of `p`-adic lattices (`tempered_iff`, `rp_iff_no_bound_magnon`).
 - **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
   two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
   crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's

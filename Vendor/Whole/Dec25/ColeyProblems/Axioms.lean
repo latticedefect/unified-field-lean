@@ -7,6 +7,7 @@ import Vendor.Whole.Dec25.ColeyProblems.KerrMetric
 import Vendor.Whole.Dec25.ColeyProblems.Joins
 import Vendor.Whole.Dec25.ColeyProblems.Spikes
 import Vendor.Whole.Dec25.ColeyProblems.RamanujanBianchi
+import Vendor.Whole.Dec25.ColeyProblems.Magnons
 
 #print axioms RH.ColeyProblems.pastLimitSet_subset
 #print axioms RH.ColeyProblems.ringstrom
@@ -78,3 +79,10 @@ import Vendor.Whole.Dec25.ColeyProblems.RamanujanBianchi
 #print axioms RH.ColeyProblems.rp_iff_exponent_zero
 #print axioms RH.ColeyProblems.ramanujanExponent_of_symPowBorn
 #print axioms RH.ColeyProblems.ramanujanExponent_quarter
+#print axioms RH.ColeyProblems.heckeOp_real_nonneg
+#print axioms RH.ColeyProblems.waves_ferromagnet
+#print axioms RH.ColeyProblems.ferromagnet_without_ramanujan
+#print axioms RH.ColeyProblems.not_pow_le_linear
+#print axioms RH.ColeyProblems.symTrace_comm
+#print axioms RH.ColeyProblems.tempered_iff
+#print axioms RH.ColeyProblems.rp_iff_no_bound_magnon

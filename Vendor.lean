@@ -13575,6 +13575,7 @@ import Vendor.Whole.Dec25.ColeyProblems.KerrMetric
 import Vendor.Whole.Dec25.ColeyProblems.Joins
 import Vendor.Whole.Dec25.ColeyProblems.Spikes
 import Vendor.Whole.Dec25.ColeyProblems.RamanujanBianchi
+import Vendor.Whole.Dec25.ColeyProblems.Magnons
 import Vendor.Whole.Dec25.PenroseSky.Sky
 import Vendor.Whole.Dec25.AbcStacking.ColourStack
 import Vendor.Whole.Dec25.AbcStacking.ColourCode
