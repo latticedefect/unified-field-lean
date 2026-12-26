@@ -325,3 +325,29 @@ surface `A` with `T(A) ≅ T(X₁₁₅₂)`, and then `NS(A) ≅ T'` (same genu
   `sigmaTwo_disc` (`s₂ = [[−8,−13],[5,8]]` by 127), `sigmaThree_disc` (`s₃ = [[−13,5],[5,−2]]` by 1025), each preserving `Λ`;
   `flip_classes` (their classes mod 8 and mod 3), `cartan_sl2_card` (48 norm-one classes mod 24). The completeness of the
   four classes (`SO(T') = Aut O`) and the genus are the Sage computation above.
+
+**The curves, and where X₁₁₅₂ sits (2026-12-26, Tom: "Find the curves"; LMFDB connector, Sage and Python, stdout).**
+- **The period curve is LMFDB `24.96.3.iz.1`, named `Xns+(24)`**: our group `C_ns(24) ∪ σC_ns(24)` is `GL₂(ℤ/24)`-conjugate
+  to its generators (and so is its transpose; GAP `IsConjugate` on the action on `(ℤ/24)²`); none of the seven other
+  `24.96.3` groups with the same `ν₂, ν₃`, cusps matches. Canonical model, plane quartic:
+  `x⁴ − 2x³y − x²y² + 2xy³ + 2x³z − 2x²yz − 2xy²z + 2y³z − x²z² + 2xyz² + 2y²z² − 2xz³ + 2yz³ = 0`; Jacobian isogenous to
+  `576.2.a.b × 576.2.a.c × 576.2.a.e`, analytic rank 3; cusps one orbit of 4 over `4.4.2304.1`. Rational points with
+  `|x|, |y|, |z| ≤ 60`: twelve, `(−7:1:4), (−4:4:1), (−2:0:1), (−1:0:1), (0:0:1), (0:1:0), (1:−1:0), (1:0:1), (1:1:0), (2:1:0),
+  (4:1:4), (7:4:1)` (LMFDB's points table lists none of them; its count of known rational points is 1).
+- **The unmarked curve is LMFDB `24.48.1.mk.1`: `y² = x³ + 8`** (576a1, CM by `ℤ[ω]`, rank 1, generator `(1, 3)`,
+  2-torsion `(−2, 0)`). It is `X_ns⁺(8) ×_{X(1)} X_ns⁺(3)`: its `j`-map factors through `s = y`,
+  `j = −2¹⁸ (s+2)³ (s²+4s+8)³ (s²+12s+24)³ / (s²−8)⁸` (`X_ns⁺(8)`, a line), and `j` is a cube iff `s² − 8` is a cube, the
+  curve `s² = w³ + 8`.
+- **Frobenius on X₁₁₅₂'s transcendental lattice** (point counts of the Weierstrass model over `𝔽_p`, at the 78 primes
+  `197 ≤ p ≤ 733` where `Δ mod p` has degree 24 and is squarefree; every prime below 197 fails that test for this model):
+  `t_p = #X(𝔽_p) − 1 − p² − 19p` satisfies `t_p = χ(p)(a_p² − p)` with `a_p ∈ ℤ` at every one of them, and the `𝔽_{p²}` counts
+  agree (`p = 223`: `−32829`; `p = 197`: `97352`). `χ = (−32231467/·)`, `32231467 = 19·43·39451`. At every `χ = −1` prime
+  `a_p ∈ {0, ±24, ±48}`: the trace of the non-Cartan coset of `N_ns(24)` is `0 mod 24`.
+- **X₁₁₅₂'s point**: of the rational points `n·(1,3) + T` (`|n| ≤ 6`) of `y² = x³ + 8`, exactly one, `(46, −312)`
+  (`46³ = 312² − 8`), gives a curve with `a_p² = ` X₁₁₅₂'s at all 78 primes (the others match at most 14):
+  `E : j = (2⁵·3·5·31·41·47·83·293 / 23⁸)³ = (697317169440/78310985281)³`, non-CM, `j − 1728 = −2⁶3⁶7⁴11²59²67²73²3673² ·
+  19·43·39451 / 23²⁴`, twist-minimal model `[0, 0, 1, 468240736152891010, −148374586624464876247316957]`, conductor
+  `19²·23·43²·39451²`. So X₁₁₅₂'s twist field `ℚ(√−32231467)` is `ℚ(√(j−1728))`, E's Cartan field, and `T(X₁₁₅₂)(1) ≅
+  χ ⊗ Sym²(ρ_E)` on these primes. Since NS is defined over ℚ, Galois acts on `A_T` trivially, so the sign of the flip at 2
+  equals the sign at 3 (both are `det` on `T`): E's mod-8 and mod-3 Cartan characters agree, and E gives a rational point
+  of `X_ns⁺(24)` over `(46, −312)`. Not done: which of the twelve quartic points it is (needs the degree-96 `j`-map).
