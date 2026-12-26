@@ -1072,6 +1072,14 @@ same object:
   `JointExistenceWithGap`, and OpenAI's existence theorem gives Simon's BS14(B) (`bs14B_of_jointExistence`, OpenAI's
   proof entering as a hypothesis because it is not compiled in this build). Navier–Stokes (A), the N-body problems, P
   versus NP and Y117 are stated without proof; cosmic censorship needs Cauchy developments the tree does not have.
+  Searched again problem by problem with the DAG as map: Kerr's one metric now gives its Kretschmann invariant, its Weyl
+  scalar (`K = 48 Re Ψ₂²`), its Komar mass and its integrated horizon area, and the Penrose inequality holds between the last
+  two (`kretschmann_invariant`, `kerr_kretschmann_weyl`, `penrose_kerr_komar`); censorship on the Kerr family holds exactly
+  up to `J = M²` (`kerr_censorship`); the Penrose inequality on equal-spin Myers–Perry (`mp_penrose`); locality on Gowdy
+  universes (`bkl_locality_gowdy`); the Mixmaster billiard ergodic and mixing (`bs3_mixmaster`); Hilbert's sixth (i) with
+  the central limit theorem and Birkhoff (`h6i_full`); the lattice gap and the area law on one range for every SU(N)
+  (`gap_and_area_law`); Simon's BS5, 2D rotors decaying at every coupling (`bs5_rotors`). Two of Coley's 42 are solved as
+  stated and about a dozen on a named class (joins record §31).
 - **Penrose, three times.** *Conformal cyclic cosmology.* With radiation and a cosmological constant in units where the
   two agree, Friedmann's equation `a′² = a⁴ − K a² + 1` is the Frey curve of `(2 − K) + (2 + K) = 4`, and Penrose's
   crossover to the next aeon, `a ↦ −1/a`, is the translation by the big bang, a point of order two; Boyle and Turok's

@@ -3389,3 +3389,63 @@ reading of that number is cited). A code heals faults: with distance `d`, up to 
 and the tetracode is perfect, every word one fault from exactly one codeword (`tetracode_perfect`). Conway and Sloane's construction,
 known; new is the reading in which the distance of a code is a gap and decoding is the repair of a stacking fault. Not a mass gap of a
 field: colour here labels a lattice, size is a length.
+
+### 10.60 The night of the 25th, VII: Coley's open problems, found in the tree
+
+Read 2026-12-25, 22:40 to 23:20, in source, after five read-only searches with the DAG as map. Commits `5b8b88703`, `daa388403` (`ColeyProblems/
+{Families, Ergodic, HorizonArea, KerrMetric, Joins}`). 24 theorems, standard axioms (`ColeyProblems/Axioms.lean`). Tom: "I garurent if you
+look though the lena you'll find solutiosn to 1/2 of these that are viable", "no just the dag", "I told you , commit".
+
+**The picture: Coley's problems are reached where they become one metric or one ordinary differential equation.** Of the 42, two are solved
+as stated (BS14(B) through OpenAI's existence theorem as a hypothesis, H6(i)), about a dozen on a named class, and the rest wait on one object
+the tree lacks, the evolution of general data. The new joins sit on Kerr and on the lattice. One metric field `kerrBL` now gives its curvature
+invariant (`kretschmann_invariant`, for every metric), its Weyl scalar (`K = 48 Re Ψ₂²`, `kerr_kretschmann_weyl`), its mass (Komar) and its
+area (the integral of the induced metric), and the Penrose inequality holds between those last two (`penrose_kerr_komar`). On Kerr,
+censorship holds exactly up to `J = M²`: light is trapped iff `a² < M²`, past the bound the principal rays are complete through `r = 0`, and a
+scattered wave does not push the extremal hole across (`kerr_censorship`). On the lattice, the mass gap and Wilson's area law hold together for
+every SU(N) on one range of strong couplings, the area law's range inside the gap's (`gap_and_area_law`). The homogeneous and Gowdy classes
+give locality (`bkl_locality_gowdy`), ergodicity and mixing of the Mixmaster billiard (`bs3_mixmaster`), and approach to equilibrium for the
+Gauss map (`bs2B_gauss`); Hilbert's sixth (i) is the strong law, the central limit theorem and the tree's Birkhoff theorem (`h6i_full`);
+Simon's BS5, two-dimensional rotors with three or more components decaying at every coupling, is the tree's `rotorGap2D` (`bs5_rotors`). What
+it does not reach: cosmic censorship for general data, nonlinear stability of Kerr, AdS instability, Navier–Stokes, P versus NP; the joins
+record §31 lists the joins named and not written.
+
+### 10.61 The night of the 25th, VIII: colour at a hole's complex time, E₈ as four crystals, the drops that add, the count of foci
+
+Read 2026-12-25, 23:00 to 23:25, in source. Commits `4b700566d`, `a05ae4332` and the working tree of 23:12 (`AbcStacking/{ColourFlip,
+ColourHole}`, `PositiveGeometry/{LensSturm, LensCM}`, `WeakCoupling/LinkAdd`). Standard axioms in the day's check. Tom: "colour confinement quarks", "111 is time and there we have likely our
+codes", "Push, keep chasing", "try all 3", "doesn't the glue flux show that", "I thought we have this already".
+
+**The picture: one variable `y` is a hole's time, a crystal's temperature and a universe's height.** 10.54 put every spinning hole at a
+point `iy` of the modular axis, with `y` the elliptic period ratio of the modulus `a/M`. Now the same `y` weights the places of a
+close-packed layer by `e^{−πy|v|²}`, and the flip `y ↦ 1/y`, which exchanges a hole's spin and its gap, acts on the three colour shares by
+the Fourier transform of `ℤ/3` (`flip_zero`, `flip_one`; Poisson summation from Mathlib's). Far up in time colour is frozen out, far down
+the three colours are alike (`cold_confines`, `hot_frees`), and the corner `i` of 10.54, where heat and spin turn at one rate, is the
+balance point, a colour carrying `(√3 − 1)/2` of the share of no colour (`balanced_share`). The codes are what the flip does not see: the
+tetracode's and the Golay code's sums keep their form (`tetracode_flip`, `golay_flip`; MacWilliams). Glue four crystals by the tetracode and
+their states are, one for one, the vectors of `E₈` (`glue_bijOn`), so their sum is `E₈`'s theta function (`crystals_are_E8`); and for the
+hole of time `y`, `M⁴ − M²a² + a⁴` is that theta function times the fourth power of the hole's size, Gauss's mean (`hole_is_four_crystals`,
+`every_hole_is_four_crystals`), and it is the height of the stacking peak of the closed universe of the same time
+(`universe_is_four_crystals`). So the `ABC` of the crystal, the `ABC` of the universe's faces and the hole's mass and spin are one
+number at one `y`: `E₄`. The identities are known (`E₈` from the tetracode, `E₄ = θ₃⁸ − θ₃⁴θ₂⁴ + θ₂⁸`); that they are statements about a
+Kerr hole and a universe is new. "Cold confines" is a sum over places, not the deconfinement of quarks.
+
+**Yang–Mills: drops add.** Two links that share no plaquette, averaged with the others held, do not feel each other, and their drops add
+exactly (`drops_add`); in a colour frame that the other links carry each link drops at least `m²/(18 + 6/β)` (`framed_link_ge`), so a column
+of `n` links drops at least `⌈n/2⌉` times that, every second link (`columnDrop_grows`, `columnDrop_grows_uniform`: `⌈n/2⌉/73` from
+`β = 256`). One common turn of the column levels off at `m²/8` (10.59); added link by link the floor grows without bound. The drop is
+extensive at the first scale, uniformly in `β` and the size of the lattice; what is open is the next spacing, where the coarse links that
+remain share what was averaged.
+
+**The count of foci.** For every chain of lenses whose ray never sits on the axis, the number of negative squares of its form is the number
+of times its ray crosses the axis (`chain_index`; Jacobi and Sturm, the discrete Morse index, in optics the Gouy phase), by Lagrange's
+completion of squares with the ratios of heights as pivots (`chain_ldl`); the determinant of the chain is the last height (`det_triMat`,
+Gel'fand and Yaglom). Raising every lens's power can only lower the index (`shift_antitone`), and on the row of a triangulation taken `m`
+times around the index moves from `m` to `0` (`lap_index_moves`), a path on which `IndexFlow`'s crossing hypothesis holds. So 10.56's and
+10.58's counts, one negative square per focus, are one theorem for every bench, and the lattice's waves (`mode_index`) are instances. And the
+tree's five Frobenius lemmas, two written out by Euler's criterion and three computed by the kernel, are one rule (`LensCM`), with
+`√−2` split at `p ≡ 1, 3 (mod 8)` the statement the tree had lacked (`sqrt_neg_two_split`).
+
+**Against 10.60.** The Coley files of 10.60 read Kerr's mass and area off its metric; the figures of this section draw the same metric's
+curvature, `48 Re Ψ₂²` across the meridian with its horizons, ergosurface and ring, and the Gauss map relaxing to its measure at
+`(5/6)ⁿ` (`penrose_kerr_komar`, `kerr_censorship`, `bs2B_gauss`).

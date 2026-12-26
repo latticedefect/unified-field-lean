@@ -181,6 +181,9 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   plaquette add exactly (`WeakCoupling/LinkAdd.lean`, `drops_add`), so that floor grows with the length: at least `⌈n/2⌉ · m²/(18 + 6/β)` (`columnDrop_grows`). For a cube, computed and not proved, the colour carried plane by plane from a corner
   keeps the mismatch bounded, about `1.6/β`, and one colour pays up to about `5β` links across. The tree's proof for two-dimensional rotors (`RH.RotorGap.smallBox`, every coupling) has one frame at
   every distance. Open: a bound on that mismatch, and the step past `5β`, where the coarse links have to take the place of the fine ones.
+  The next spacing (`WeakCoupling/{BigLink, NextSpacing}.lean`): with the coarse lattice's own twist current at a big link of side `2ᵏ`, the drop at the doubling `2ᵏ → 2ᵏ⁺¹` is at least
+  `m^(2·4ᵏ)/(18 + 6/β)` (`doubling_floor`), so at least `1/73` at every doubling with `256·16ᵏ ≤ β` (`fixed_drop`). Open: that what is left of one wall twist after `k` steps is this current, up
+  to a factor and an error, and the doublings past `log β`.
   The glued plaquettes are a Myers–Perry hole (`WeakCoupling/GluedHole.lean`): with each plane read as the plaquette `U = (r + ia)/√(r² + a²)`, `κ r + ½ = ∑ (½tr Uᵢ)²`, the area is
   `∏ (½tr Uᵢ)⁻²`, and one more plaquette is one more plane, two more dimensions (`temperature_is_plaquettes`, `glue_plane`). The hole keeps the traces only (`hole_is_blind`) and stands still
   under the Ricci flow; the drop is made of what it forgets, the plaquettes that do not commute. No step of the proof rests on this.

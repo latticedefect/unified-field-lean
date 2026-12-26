@@ -1,7 +1,16 @@
 import Vendor.Whole.Dec25.WeakCoupling.LinkAdd
 
 /-!
-# The next spacing: one big link
+# One big link: the current on the big plaquettes closes on itself
+
+Wilson's SU(2) state on `(ℤ/L)⁴`, every plaquette in the weight. A big link is a straight line of `r < L` links, a big plaquette has four of them for sides.
+
+* **`fraction_of_turn`**: a current whose three colours turn into each other loses at least the fraction `1/(3β + 1)` of its variance when what is left does not see the link that turns them.
+* `bigF`, `bigB`, `bigCur`: the two big plaquettes of a plane at a big link, read at its end, and their twist current. `bigF_turn`, `bigB_turn`: turning the last fine link turns the big link.
+* **`big_fraction`**, `big_sq_ge`, **`big_floor`**: so for any step that does not see that link the drop of `β` times the current is at least `M²/(18 + 6/β)`, `M` the mean of the big
+  plaquette. At `r = 1` this is `DropSquare.linkDrop_ge_sq`.
+
+Used in `NextSpacing`.
 -/
 
 set_option autoImplicit false

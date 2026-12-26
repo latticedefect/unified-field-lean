@@ -13872,6 +13872,7 @@ import Vendor.Whole.Dec25.WaveEdge.EdgeJoin
 import Vendor.Whole.Dec25.WaveEdge.LocalCoeffs
 import Vendor.Whole.Dec25.WaveEdge.OffReal
 import Vendor.Whole.Dec25.WaveEdge.RealPoint
+import Vendor.Whole.Dec25.WeakCoupling.BigLink
 import Vendor.Whole.Dec25.WeakCoupling.BlockCheck
 import Vendor.Whole.Dec25.WeakCoupling.BlockFlow
 import Vendor.Whole.Dec25.WeakCoupling.BlockGap
@@ -13893,6 +13894,7 @@ import Vendor.Whole.Dec25.WeakCoupling.MeanPlaquette
 import Vendor.Whole.Dec25.WeakCoupling.MoveJoin
 import Vendor.Whole.Dec25.WeakCoupling.MoveRate
 import Vendor.Whole.Dec25.WeakCoupling.MovedSlice
+import Vendor.Whole.Dec25.WeakCoupling.NextSpacing
 import Vendor.Whole.Dec25.WeakCoupling.OneStep
 import Vendor.Whole.Dec25.WeakCoupling.PathRate
 import Vendor.Whole.Dec25.WeakCoupling.PullRatio

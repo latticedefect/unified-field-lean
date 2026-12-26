@@ -142,6 +142,11 @@ FILES = [D25 + f + '.lean' for f in [
     'ColeyProblems/Gravity',
     'ColeyProblems/YangMills',
     'ColeyProblems/Statements',
+    'ColeyProblems/Families',
+    'ColeyProblems/Ergodic',
+    'ColeyProblems/HorizonArea',
+    'ColeyProblems/KerrMetric',
+    'ColeyProblems/Joins',
     'WeakCoupling/SharedFrame',
     'WeakCoupling/SharedColumn',
     'AbcStacking/ColourCode',
@@ -180,7 +185,7 @@ CITED = ['uniformGap_two_fifths', 'two_fifths_hasRatio', 'loss_space', 'loss_tim
     'linkDrop_ge linkDrop_pos_uniform meanPlaquette_ge half_le_meanPlaquette linkDrop_add gibbs_stein heat_add_spin heat_share spin_share mass_is_distance horizons_dist rung_dist wave_distance zeta_is_heat all_primes_cold wave_heat law_is_heat doubling hole_time time_doubles time_flip time_one_iff corner_two steps_end gauss_agm scale_is_agm universe_hole_flow universe_hole_time frob_root frob_golden_of_rule matrix_frob sl2_frob corner_frob tri_bench_trace amplituhedron_frob lucas_frob fib_frob conj_root corners_turn_167 corners_scale_167 touch_heat touch_flips_isLUB boost_vacuum rp_iff_no_boost enN_kick_eq kick_comm kick_speed_heat kick_moves exists_moves det_modeBench occ_eq_zero_iff_rotation boost_le_occ bench_chain boost_trace_isLUB exists_scale mode_focuses'.split() + \
     'condExp_plaquette_zero seen_variance_le flat_drop_le flat_drop_unit_flux carried_seen three_inert_iff three_corners_turn isSquare_neg_three_iff boost_eq_neg_one_iff sq_eq_neg_one_iff_trace band_ne_zero_iff_rapidity lehmerTau_iff_boost lehmerTau_iff_no_quarter_turn no_quarter_turn_lt deligne_lehmer_iff_rapidity dvd_step_energy boost_line_eq_neg_one_iff bench_quarter_turn_iff'.split() + \
     'tri_index_one picone weights_sum row_form_ge row_form_ground row_form_pos tri_plucker_le_fib fib_attained fib_sharp gauss_mean gauss_circle aeon_life ergo_mean ergo_mean_step time_formula time_from_ergo penrose_process_time weyl_mean meridian_shapes irreducible_is_mean aeon_is_hole flat_aeon aeon_flip exists_eigenfunction_iff ell_eig spectrum_real ell_chain exists_chain_iff real_and_simple hilbertPolya deriv_xiLine_zOf zeroMult_eq_one_iff simple_iff_no_chain third_chainFree krein_eq integral_WD krein_at_zero krein_eq_zero_iff kreinPair_eq_zero kreinForm_span krein_first_pos krein_signs_alternate hpForm_span_pos integral_two_site response_equation psi_le_madeAmp madeAmp_le heat_ge_defect madeAmp_pair temperature_is_plaquettes area_is_plaquettes rate_is_plaquette glue_plane every_glue_is_a_hole area_is_action drop_limit_is_hole hole_is_blind'.split() + \
-    'sky_moebius ball_stays_round boost_sky boost_trace vacuum_sky rp_iff_sky_turns hole_sky_turn hole_sky_returns self_dual strength_sum flat_iff_round modular_graviton colour_eq_height over_iff twelve_neighbours baryon_steps confinement word_steps drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform det_triMat row_det lap_det ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i'.split() + \
+    'sky_moebius ball_stays_round boost_sky boost_trace vacuum_sky rp_iff_sky_turns hole_sky_turn hole_sky_returns self_dual strength_sum flat_iff_round modular_graviton colour_eq_height over_iff twelve_neighbours baryon_steps confinement word_steps drop_ge_square still_only_if_commuting linkDrop_ge_sq linkDrop_uniform det_triMat row_det lap_det ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i kerr_censorship kerr_trapped_iff_J mp_penrose bkl_locality_gowdy h6i_full bs3_mixmaster horizonArea_eq kretschmann_invariant kerr_kretschmann_weyl penrose_kerr_komar gap_and_area_law bs5_rotors bs2B_gauss'.split() + \
     'many_links quad_form edgeCost_aligned col_cost column_fraction columnDrop_ge columnDrop_uniform weight_le_size gap_is_distance card_lightest tetracode_gap golay_weights golay_gap golay_count heals tetracode_perfect'.split()
 
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -1135,7 +1140,15 @@ four-dimensional theory with logarithmic running, Wightman's axioms and a trace 
 enters as a hypothesis, since it is not compiled in this build). Stated without proof: Fefferman's Navier–Stokes (A), the Newtonian N-body problems, P versus NP on Mathlib's
 machines, and Y117, which the literature answers in the negative; Hilbert's sixth problem's probability part is Mathlib's strong law (<code>h6i</code>). Not stated: cosmic
 censorship and the general Penrose inequality, which need Cauchy developments the tree does not have.</p>
-<div class="stl" data-names="ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i"></div></div></section>
+<p class="note"><b>Searched again, problem by problem, with the DAG as map.</b> Kerr's one metric gives its curvature invariant (invariant for every metric,
+<code>kretschmann_invariant</code>), its Weyl scalar (<span class="mono">K = 48 Re Ψ₂²</span>, <code>kerr_kretschmann_weyl</code>), its Komar mass and its integrated horizon area,
+with the Penrose inequality between the last two (<code>penrose_kerr_komar</code>). Censorship on the Kerr family holds exactly up to <span class="mono">J = M²</span>: light is
+trapped iff <span class="mono">a² &lt; M²</span>, past the bound the principal rays are complete through <span class="mono">r = 0</span>, and the extremal hole is not overspun
+(<code>kerr_censorship</code>). The Penrose inequality on equal-spin Myers–Perry (<code>mp_penrose</code>); locality on Gowdy universes (<code>bkl_locality_gowdy</code>); the
+Mixmaster billiard ergodic and mixing (<code>bs3_mixmaster</code>); Hilbert's sixth (i) with the central limit theorem and Birkhoff (<code>h6i_full</code>); the lattice gap and
+Wilson's area law on one range for every SU(N) (<code>gap_and_area_law</code>); Simon's BS5, two-dimensional rotors decaying at every coupling (<code>bs5_rotors</code>); approach to
+equilibrium for the Gauss map (<code>bs2B_gauss</code>). Two of the 42 are solved as stated, about a dozen on a named class.</p>
+<div class="stl" data-names="ringstrom p13_iff penrose_kerr penrose_kerr_eq_iff no_overspin kerr_mode_stability newtonian_limit bs14B_of_jointExistence h6i kerr_censorship kerr_trapped_iff_J mp_penrose bkl_locality_gowdy h6i_full bs3_mixmaster horizonArea_eq kretschmann_invariant kerr_kretschmann_weyl penrose_kerr_komar gap_and_area_law bs5_rotors bs2B_gauss"></div></div></section>
 
 <section id="statements"><h2>Statements</h2>
 <div class="card"><div class="ctl"><input id="stq" type="search" placeholder="Filter by name or words…" style="flex:1;min-width:220px;font:13px var(--sans);padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--soft);color:var(--ink)">

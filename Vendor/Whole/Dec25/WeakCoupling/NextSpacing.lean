@@ -2,7 +2,25 @@ import Vendor.Whole.Dec25.WeakCoupling.BigLink
 import Vendor.Whole.Dec25.ToricCode.SheetBridge
 
 /-!
-# A drop of fixed size at every one of the first doublings
+# The next spacing: a drop of the same size at every one of the first doublings
+
+Tom, 2026-12-25: "Go to next spacing"; "look at it like miller planes on a node".
+
+Wilson's SU(2) state on `(ℤ/L)⁴`, every plaquette in the weight. After blocking to the spacing `r = 2ᵏ` the straight lines of `r` links are left (`grid`), and the big plaquettes made of them.
+The current here is the twist current of the coarse lattice at one big link, `β (c₁(P₊) − c₁(P₋))`, `P±` the two big plaquettes of a plane that meet there, read at its end (`BigLink.bigCur`).
+
+* `bigCur_seen`: it is seen at its own spacing with nothing lost, so all of its drop comes at the doubling from `2ᵏ` to `2ᵏ⁺¹`.
+* **`step_floor`**: that drop is at least `M²/(18 + 6/β)`, `M` the mean of the big plaquette: the same closing on itself as for one small link (`DropSquare`), with the small plaquette
+  replaced by the big one.
+* **`big_mean_ge`**: `|M| ≥ m^(4ᵏ)`, `m` the mean plaquette. Used by name: ym_gap's `time_doubling`, `space_doubling` (reflection positivity) through `RH.ToricCode.wilsonExpectation_rect`.
+* **`doubling_floor`**: so the drop at the doubling `k` is at least `m^(2·4ᵏ)/(18 + 6/β)`, at every coupling and on every size of lattice.
+* **`fixed_drop`**: at least `1/73` at every doubling with `256 · 16ᵏ ≤ β`: about `¼ log₂(β/256)` doublings, more and more as the coupling weakens.
+
+Computed on `8⁴`: averaging one fine link of the big link already removes 0.29, 0.74, 1.23 at the spacings 1, 2, 4 (`β = 256`), and 0.31, 0.72, 1.19 at `β = 8`.
+
+What is not here. Each spacing has its own current, the twist of the coarse lattice at that spacing with the factor `β` of the fine one. For `k ≥ 1` it is not the derivative of Wilson's action,
+so these drops are not yet the drops of one twist on the walls of a block; that needs what the wall twist looks like after `k` steps. And the number of doublings is of the size `log β`,
+while weak coupling needs of the size `β` of them. So no gap follows.
 -/
 
 set_option autoImplicit false
@@ -147,7 +165,7 @@ lemma loop_pow {L' : ℕ} (hl : l.val = 2 * L') (k : ℕ) (hk : 2 ^ k ≤ 2 * L'
     have h2 := loop_double (β := β) hl (2 ^ k) (by rw [pow_succ] at hk; omega)
     calc _ = (loopValue l (coreHaar (suGroup 1)) β 0 timeAxis 1 1 ^ 4 ^ k) ^ 4 := by rw [← pow_mul, ← pow_succ]
       _ ≤ (loopValue l (coreHaar (suGroup 1)) β 0 timeAxis (2 ^ k) (2 ^ k)) ^ 4 := pow_le_pow_left₀ (pow_nonneg h0 _) h1 4
-      _ ≤ _ := by rw [pow_succ, mul_comm (2 ^ k) 2]; exact h2
+      _ ≤ _ := by rw [show 2 ^ (k + 1) = 2 * 2 ^ k by rw [pow_succ, mul_comm]]; exact h2
 
 /-- The big plaquette is a rectangle walked round. -/
 lemma c0_bigB {L : ℕ} [NeZero L] {r : ℕ} (hr : r ≤ L) (x : LatticeSite L) (ρ σ : Fin 4) (U : LatticeConfig 2 L) :

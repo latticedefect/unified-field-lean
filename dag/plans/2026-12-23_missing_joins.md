@@ -1289,3 +1289,41 @@ the coupling `1/(ħZ)²`: by `kick_heat_classical_eq` and `kick_speed_heat` it i
 energy and the speed of a kicked lowest state depend at the moment of the kick (a reading; no limit statement is proved). Any bound of the directional quantity for the evolved reference state on the table. The size of
 the table's heat is still between `log n` and `n²`; no input of Root II is discharged, and `RootIISplit` is neither
 proved nor refuted.
+
+## 31. Coley's open problems found in the tree, 2026-12-25 night
+
+Tom, on A. A. Coley's *Open problems in mathematical physics* (arXiv:1710.02105): "can we get all the problems in lean that hanve't
+been solved and just use th elean we have to solve them", then "I garurent if you look though the lena you'll find solutiosn to 1/2 of
+these that are viable", "you have to tell them where to serach", "no just the dag". A first pass counted files per keyword and opened a
+handful; Tom's correction made it five read-only searches, one per group of problems, with the DAG as map, each returning exact Lean
+statements with status. I checked each table against the source and wrote the joins in `Vendor/Whole/Dec25/ColeyProblems/`; 24
+theorems, standard axioms, no second reader.
+
+**What it comes to.** The tree reaches a Coley problem exactly where the problem reduces to an exact family or to ordinary
+differential equations: Kerr, Myers–Perry, Bianchi IX, Gowdy, lattice gauge theory at strong coupling. Two of the 42 are solved as
+stated (BS14(B) from OpenAI's existence theorem, entering as a hypothesis; H6(i)); about a dozen have a theorem on a named class; the
+rest need the Cauchy development of general data, which the tree does not have beyond one chart of `ℝⁿ`.
+
+- *Kerr's one metric carries its invariant, its Weyl scalar, its mass and its area.* `kretschmann_invariant` removes the hypothesis of
+  `kretschmann_pullback` by `riemannLow_antisymm_left`; `kerr_kretschmann_weyl`: `K(kerrBL M a) = 48 Re Ψ₂²` with `Ψ₂ = −M/(r − i a cos θ)³`,
+  `RH.HoleComplexTime.weyl`, which had been a definition beside the metric; `penrose_kerr_komar`: with `c` the Komar charge over the outer
+  horizon (`HoleEnd.komar_mass`, unique by `IsHorizonCharge.unique`) and `A` the integrated induced area (`horizonArea`, in a file of its
+  own because heavier imports elaborate the same expression with different instances), `8πc² ≤ A ≤ 16πc²`, equality at the top iff `a = 0`.
+- *Censorship on the Kerr family holds exactly up to `J = M²`* (`kerr_censorship`): `exists_trapped_iff` (light is trapped somewhere iff
+  `a² < M²`), `principal_complete` (past the bound the principal null rays run from `r = −∞` to `+∞`), `no_overspin` (at the bound a scalar
+  wave does not push past it).
+- *The gap and confinement on one range* (`gap_and_area_law`): `uniformGap_fourteenth` and `wilson_area_strong_su`; the area law's range
+  `576(1 − e^{−2β}) ≤ ½` lies inside the gap's `β ≤ 1/14` (`le_fourteenth_of_area`). Lattice, not continuum.
+- *Locality and ergodicity on the homogeneous and Gowdy classes*: `bkl_locality_gowdy` (`points_decouple`), `bs3_mixmaster` (`ringstrom`,
+  `billiard_ergodic`, `gauss_ergodic`, `gauss_decay`, `era_frequency`), `bs2B_gauss` (`gauss_kuzmin`), `h6i_full` (Mathlib's strong law and
+  CLT with the tree's `birkhoff_ae`), `bs5_rotors` (`rotorGap2D`).
+
+**Joins named by the searches and not written.** P13's other inclusion (a Kasner point in one solution's past limit set from `approach` and
+`ConeBilliard.free`; density needs a single generic solution whose Kasner sequence is dense, a Liebscher–Béguin theorem, not in the tree); P12
+on FLRW with radiation (`IsUniverse.deriv_sq` gives `H² → Λ/3` once `a → ∞`, and maximal solutions are missing); P11 in the cell theory
+(`Motion`, `volume_bound`); P4 uniqueness for vacuum Bianchi IX (`exists_mixmaster` with Mathlib's ODE uniqueness); MPF3, `rootI_conditional`
+with `waveEdge` and `noEscape` supplied; PF3, `circle_lambda_law` with `energy_tendsto`.
+
+**Not in the tree.** OpenAI's catalog (`intake/raw/openai_knp/formalization.yaml`) lists Lean for relativistic Vlasov–Maxwell (P4's
+neighbour), Navier–Stokes and Euler, Liénard cycles (H16) and the Hodge conjecture for CM abelian varieties (M1); none of it is on disk.
+P15 (spikes) is being built on Gowdy by the Rendall–Weaver chain (`ColeyProblems/Spikes.lean`, in progress).
