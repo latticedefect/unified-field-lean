@@ -2448,3 +2448,36 @@ assumed. That 144 is also `F(12)` is an accident of size: the shells at `F(8)` a
 
 **Not joined.** The twelve contacts and the twelve states of the spin: same number of pairs and same five and seven, but 3, 2, 2 signed kinds against 2, 4, 1. Why a signed mode holds no share of the coupling. A map from the hole's planes to the unsigned modes. A map from the strip's icosahedron to the icosians' icosahedron beyond the common fivefold turn. The
 seed is `Gr(3, 8)`; the four-dimensional amplitudes' `Gr(4, 8)` has the elliptic `E₇`.
+
+## 53. The gap of the 4D lattice is one box condensing at its own temperature, 2026-12-27
+
+Tom: "the mass gap is basically look for something not to be probabilistic noise it has to be above this energy", "we have
+a bose einstein condensate so we should get a collapse when temperature drops", "so that collapse the holonomy the
+flipping", "Yes, start step 1". `Dec27/Condensation/Condensation.lean`, `RH.Condensation`, 8 theorems, standard axioms.
+
+**Used by name.** `RH.OneBox.SmallBox N β`, the one input of `UniformGap N β`; `boxDefect` (one minus the purity of the
+slice's thermal state at the period `L₀`); `boxTwist3`, `fluxFrac3` (`Φ`), `noFlux3Defect` (`u₀`), `smallBox_of_sectors3`,
+`fluxFrac3_le_boxDefect`, `Twist3.leaf_eq`; `Spectral`, `exists_top`, `box_boxZ`.
+
+**The condensate.** `Condensed z n ε`: one state carries at least `1 − ε` of the weight `z n` in a spectral representation of
+`z`. A condensate of fraction `1 − ε` makes the defect `1 − z(2n)/z(n)²` at most `2ε` (`defect_le_of_condensed`, from
+`z(2n) ≥ λ₀^{2n}`), and a defect `u` forces a condensate of fraction `1 − u` (`condensed_of_defect`, the first step of
+`exists_top`). Purity and condensate fraction are one quantity up to the factor 2.
+
+**The flips.** `seen g = 1 − Z_g/Z`, with `Z_g` the box whose time circle closes through the flip `g`. The electric flux
+weight is the average of `seen` over the seven flips other than the identity (`fluxFrac3_eq_seen`, `leaf_eq` at `+ + +`).
+
+**The gap.** `uniformGap_of_condensed`: `Φ < 1/320` and a no-flux condensate with `ε < 1/320` on one box give the gap at every
+larger side; `uniformGap_of_condensed_box` from the whole box with `ε < 1/160`; `condensed_of_smallBox`: the box of `SmallBox`
+has a condensate of fraction `≥ 79/80` and `Φ < 1/80`. `uniformGap_two_of_condensed` for `SU(2)`.
+
+**What it teaches.** Tom's reading is the open input, exactly: the lattice has a gap at `β` when one box, cooled to the
+temperature `1/L₀`, condenses onto one state and stops seeing the centre flips. Nothing below the condensate counts as a
+particle; the gap is the margin it stands above the rest. One box suffices, so ym_gap's thermal window over every volume (PLAN
+R8ᵗ, very likely false because the excited weight is extensive) is not asked. With `fixed_box_fails` (a fixed `SU(2)` box
+keeps `Φ ≥ 1/8 − ε` at weak coupling, from the Polyakov loop): a box of fixed side keeps seeing the flips, and the condensing
+box must grow with `β`.
+
+**Triviality.** Every statement re-expresses `SmallBox`; the input is unchanged and not weakened. Not here: that a box
+condenses at weak coupling (steps 2 to 4 of the plan: the purity form of the one-step hypothesis, its test in 2D, its
+comparison with `OneStepAbove`, and the bound on its constant).

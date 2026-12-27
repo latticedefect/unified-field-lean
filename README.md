@@ -1717,6 +1717,13 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   Euclidean; that the image is observed spacetime is a reading. Wired: the colour cycle is the `Gr(3, 6)` column shift
   (`colour_cycle_is_column_shift`), the glue roots carry both signs (`glue_signs`), and every shell of `E₈` is colour-blind
   (`colour_blind`, on `sum_e8ShellDbl_tri`).
+- **The gap of the 4D lattice is one box condensing at its own temperature.** The one input of the uniform gap,
+  `RH.OneBox.SmallBox N β`, is up to constants the statement that one box puts almost all of its thermal weight at the
+  period `L₀` on one state, a condensate, and no longer sees the centre flips through its three planes: the electric flux weight
+  is the average of `1 − Z_g/Z` over the seven flips (`RH.Condensation.fluxFrac3_eq_seen`), a condensate of fraction `1 − ε`
+  makes the defect at most `2ε` and a defect `u` forces a condensate of fraction `1 − u` (`defect_le_of_condensed`,
+  `condensed_of_defect`), so `uniformGap_of_condensed` and its converse `condensed_of_smallBox`. A restatement of the open
+  input, not a weaker one; a box of fixed side keeps seeing the flips at weak coupling (`fixed_box_fails`), so the box must grow.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

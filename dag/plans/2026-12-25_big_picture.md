@@ -4111,3 +4111,21 @@ does to that line what conjugation does to ours, and leaves the two golden sides
 **What it teaches.** The 144 of the crystal's shell and the 144 pairs of contacts are one set of pairs, of twelve things that are vertices at one end of the jitterbug and contacts at the other. The 144 harmonics are the pairs of twelve
 spin states: the same number and the same five and seven, but the kinds of sign are shared out differently, 2, 4, 1 against 3, 2, 2, so that the two twelves are one is not shown. The seven are not in the seed: they
 come with the opening. Readings, not theorems: that these modes are light's, and that a mode with a sign holds no share of the coupling.
+
+### 10.83 The 27th, XI: the gap of the 4D lattice is one box condensing at its own temperature
+
+Tom: "the mass gap is basically look for something not to be probabilistic noise it has to be above this energy", "we have
+a bose einstein condensate so we should get a collapse when temperature drops", "so that collapse the holonomy the
+flipping". `Condensation/Condensation.lean` (8 theorems), standard axioms.
+
+**The condensate.** The one input of the 4D gap is `SmallBox N β`: one box whose thermal state at the period `L₀` is nearly
+pure. A condensate, one state carrying `1 − ε` of the weight, makes the defect at most `2ε` (`defect_le_of_condensed`), and a
+small defect forces a condensate (`condensed_of_defect`). The electric flux weight is the average over the seven centre flips
+of how much the box sees each one, `1 − Z_g/Z` (`fluxFrac3_eq_seen`).
+
+**The gap.** A box that condenses and stops seeing the flips gives the gap at every larger side (`uniformGap_of_condensed`), and
+the gap's box is condensed (`condensed_of_smallBox`).
+
+**What it teaches.** The mass gap of the lattice is a Bose–Einstein condensation of one box at its own temperature, with the
+holonomy no longer seeing the centre: Tom's reading, and it is the open input itself, up to constants. A fixed box keeps
+seeing the flips at weak coupling (`fixed_box_fails`), so the box that condenses must grow with `β`. Not here: that it does.

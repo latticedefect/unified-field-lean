@@ -13781,6 +13781,7 @@ import Vendor.Whole.Dec27.SeedShell.WickFold
 import Vendor.Whole.Dec27.SeedShell.SpinTwelve
 import Vendor.Whole.Dec27.SeedShell.Seed
 import Vendor.Whole.Dec27.SeedShell.Axioms
+import Vendor.Whole.Dec27.Condensation.Condensation
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
