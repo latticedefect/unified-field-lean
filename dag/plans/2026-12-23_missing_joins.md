@@ -3042,9 +3042,8 @@ positivity of `Re Z_g = ĝ(γ)²` on the χ-block, the same `ℓ ≥ 0` as for `
 
 **Triviality.** `det_one_sub_smul_levels` and `eulerFactor_levels` are algebra (Newton's expansion read on compounds).
 `weilFormL_eq_chiBlock` is not: the explicit formula's weight is the divisor of the tree's `Ξ_χ`, the block's is OpenAI's
-`epsilon` order over their Euler factors, and they agree only through `order_galRep` at every zero. Not here: a trace formula for
-characters that are not real (the tree's `explicit_formula_chi` is stated for real primitive `χ` with root number `1`), and the
-amplituhedron's positivity itself, which none of this touches.
+`epsilon` order over their Euler factors, and they agree only through `order_galRep` at every zero. Complex characters: §71. Not
+here: the amplituhedron's positivity itself, which none of this touches.
 
 ## 68. The flux at weak coupling by its typical configurations: the exponent comes down, 2026-12-27
 
@@ -3172,3 +3171,40 @@ operator (H) is not built separately: the rank-one count is its action on the co
 **Triviality.** `frame_sum` is a bijection plus two double counts on the actual subgroups `K.L'`. It is not true by
 construction, and its hypotheses are met on both rank-16 lattices (`exists_stepA`). `countCL_iff_frames` needs `hS` (named,
 not proved). `frames_eigen`, `schottky_of_countCL` and `schottky_three` need nothing.
+
+## 71. The trace formula on the χ- and χ̄-blocks, for every primitive Dirichlet character, 2026-12-27
+
+Tom: "do the complex characters too". Lean: `Vendor/Whole/Dec27/SyntheticRR/ArtinPair.lean`, `RH.SyntheticRR.ArtinPair`, 33
+theorems and one equivalence, 14 with `#print axioms` (`Axioms/ArtinPair.lean`), standard.
+
+**Why a pair.** For a complex `χ` the functional equation is `Λ(1 − s, χ) = N^{s−½} ε_χ Λ(s, χ⁻¹)`: it takes `χ` to `χ̄`, so
+`Λ(s, χ)` alone has no symmetric form and the tree's `ZeroData` (`Ξ(1 − s) = Ξ(s)`) does not apply. The pair does. Applying the
+equation twice, at `s = 2`, gives `ε_χ ε_{χ⁻¹} = 1` with no Gauss sums (`rootNumber_mul_inv`), and `F(s) = N^{s} Λ(s, χ)Λ(s, χ⁻¹)` is
+symmetric (`Fpair_one_sub`). Its zeros are in the strip (`Fpair_strip`, from `L ≠ 0` on `Re ≥ 1`); its growth is order one,
+the right half from each factor (`Fχ_growth_right_gen`, the tree's `Fχ_growth_right` with `χ ≠ 1` for `RealPrim`), the strip
+from `completedL_bounded_strip`, the left by the symmetry (`growth_of_symm`). So `Ξ = F/(2F(0))` has `ZeroData`
+(`zeroData_pair`).
+
+**Two archimedean factors.** On `Re s > 1`, `F_χ′/F_χ = ½ log N + Γℝ′/Γℝ(s + a) − Σ Λ(n)χ(n) n^{−s}` for any `χ ≠ 1` (`logDeriv_Fχ_gen`),
+`χ̄` has the parity of `χ` (`gammaFactor_inv`), and `χ(n) + χ̄(n) = 2 Re χ(n)` (`LSeries_pair`, Mathlib's `star_apply'`): so
+`Ξ′/Ξ = 2(archFun a (½ log N) − Σ Λ(n) Re χ(n) n^{−s})` (`logDeriv_Ξpair`). The tree's `RightLine` has one factor, but in its explicit
+formula only the right-line evaluation (`driver_eq_rightLine`, `driver_integrable`) uses it; the zero side (`zeroLine_collapse`,
+`logDeriv_xi_eq_add_tsum`, `mellinWindow_zero_tsum_swap`) needs only `ZeroData`. Redone with the factor `2` from the same public
+pieces (`driver_pieces_integrable`, `rightLine_eq_combC`, `comb_tsum_eq_combC`, `archLineA_eq`): **`2 · weilFormL a (½ log N) (Λ Re χ)
+= Σ_ρ m_ρ Re Z_g(ρ)`** over the zeros of the pair (`explicit_formula₂`).
+
+**The blocks.** The zeros of the pair are the zeros of `L(χ, s)` and of `L(χ̄, s)` in the strip (`Ξpair_eq_zero_iff`); its order
+is the sum of their orders (`analyticOrderAt_Ξpair`), OpenAI's multiplicities at `χ` and at `χ̄` (`xiDivisor_pair`, through
+`order_galRep` and `mult_chiChar`). Every zero is on the line (`dirichletCriticalLine`), so every term is `≥ 0` and the sum splits;
+the `ψ`-part of it vanishes off the zeros of `L(ψ, s)` and is the sum over the `ψ`-block (`pair_part_eq_block`). **For every
+primitive `χ ≠ 1`: twice χ's Weil form is the sum over the χ-block plus the sum over the χ̄-block of OpenAI's Artin operator of
+`ℚ(ζ_N)`**, each index weighted by OpenAI's multiplicity times `Re Z_g` at its ordinate (`weilFormL_eq_chiBlocks`).
+
+**What it teaches.** The explicit formula of a complex character lives on two blocks at once: the prime side sees `χ` and `χ̄`
+only through `Re χ(n)`, the zero side is the χ-block and its mirror. The root number drops out of the pair for every primitive
+character, so the real case's hypothesis `ε = 1` was the pair's symmetry seen on one block. For a real `χ` the two blocks are one
+and this is §67's trace formula twice.
+
+**Triviality.** `explicit_formula₂` is the tree's explicit formula with the factor `2` threaded through; the new inputs are the
+pair's symmetry and growth. `weilFormL_eq_chiBlocks` compares the divisor of the pair with OpenAI's `epsilon` multiplicities at
+two characters, through `order_galRep` at each zero.

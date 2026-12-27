@@ -4443,3 +4443,18 @@ standard axioms, built under memguard).
   (`schottky_three`, factor `11984` on the rank-one frames). The lattices fix the degree-4 Hecke eigenvalue there with no
   Siegel form in the proof.
 - *Open:* the `D₄` kernel count (S), and the Ikeda eigenvalue at `p ≥ 5` (I).
+
+### 10.101 The 27th, XXIX: the trace formula for complex characters
+
+Tom: "do the complex characters too". `SyntheticRR/ArtinPair.lean` (33 theorems and one equivalence, 14 with `#print axioms`),
+standard axioms.
+
+**The pair.** A complex character's functional equation takes `χ` to `χ̄`. Applied twice it gives `ε_χ ε_χ̄ = 1`, so `Λ(s, χ)Λ(s, χ̄)`
+is symmetric under `s ↦ 1 − s` and has the shape of `ξ`. Its explicit formula has two archimedean factors and the comb
+`Λ(n) Re χ(n)`; the tree's formula, redone with the factor 2, gives `2 · W_χ = Σ_ρ m_ρ Re Z_g(ρ)` over the zeros of the pair.
+
+**The blocks.** Those zeros are the χ-block and the χ̄-block of OpenAI's Artin operator of `ℚ(ζ_N)`, with OpenAI's multiplicities,
+so twice the Weil form of every primitive `χ ≠ 1` is the sum over the two blocks (`weilFormL_eq_chiBlocks`).
+
+**What it teaches.** A complex character's trace formula uses a block and its mirror: the primes see `χ` only through `Re χ`.
+The root-number condition of the real case was this symmetry seen on one block.
