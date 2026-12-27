@@ -4236,3 +4236,23 @@ exceptional jump at 8, not 32. The `√2` copy `J₀(L32rm)` fixed by the whole 
 Reading, not Lean: `Ω⁺(10, 2)` is `SO(5, 5)` mod 2 and the 32 coordinates are its spinors, `16 + 16`; the octonionic planes whose
 holonomy runs `Spin(9), Spin(10), Spin(12), Spin(16)` in dimensions 16, 32, 64, 128 end at 128, where `e₈ = so(16) ⊕ 128` and the 128
 half-spin weights are `E₈`'s glue roots (`H4Fold.sre_roots_perm`): the tower closes back on `E₈` at 128, one four-copy step past 32.
+
+### 10.89 The 27th, XVII: the big table and the small table are one box, up to the heat of the step
+
+Tom: "so prove it isn't the big billard table adn the small table the same thing", "that has to be a minium tempature to
+create mass", "otherwise its just heat", "shoul dbe where the IR/UV divergence is". `SameTable/SameTable.lean` (31 theorems,
+15 with `#print axioms`), standard axioms.
+
+**The same table.** In four dimensions, after bond moving, the box of side `2L₀` with a plaquette weight is exactly the box
+of side `L₀` with the blocked weight: the same partition function and the same defect (`moved_eq`, `movedDef_eq`, from the
+tree's `decimation`). Before moving the big box's partition function is at most the small box's (`big_le_small`).
+
+**The heat.** The difference is the free energy bond moving gives up. It changes the defect only by its part that is not
+additive in the period of the box (`fine_defect`): additive heat cancels, and the big box is no more impure exactly when the
+heat of the doubled period is at most twice the heat of the single one (`purer_iff`).
+
+**The gap.** The flow from Wilson's weight reaches a nearly constant weight, whose box is nearly pure (`exists_entry`,
+`defB_le_of_near`); so the gap of the 4D `SU(2)` lattice at `β` follows from one inequality between box integrals per
+blocking step (`uniformGap_of_purer`), and the box that condenses is the one at the temperature `1/2^{K+1}` where the flow
+crosses from ultraviolet to infrared (`condenses_at_entry`). Tom's reading, carried: that crossover is the threshold below
+which a box carries mass and above which it is heat. Not here: the inequalities at weak coupling.

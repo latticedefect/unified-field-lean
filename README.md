@@ -1738,6 +1738,15 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   Migdal–Kadanoff flow the hypothesis is `MKPurity hβ` (`uniformGap_of_mkPurity`). In two dimensions two steps of `ω` are one step of
   the blocked weight, so the 2D box defect of `ω` at `2p` equals that of `dec2 ω` at `p` (`purityStep2D`): the step with `C = 1`. What
   is asked in four dimensions is no loss of exponent per step: blocking may not raise the mass in physical units. Open.
+- **The big table and the small table are one box, up to the heat of the step.** In four dimensions, after bond moving, the box
+  of side `2L₀` with a weight `ω` has exactly the partition function and the defect of the box of side `L₀` with the blocked weight
+  `mkStep ω` (`RH.SameTable.moved_eq`, `movedDef_eq`, from the tree's `decimation`; the box `2t × 2a × 2b × 2c` is the small box with
+  every link cut in two, `fine_eq`). The true big box differs by the free energy bond moving gives up, `loss ≥ 0`, and
+  `1 − defB ω (2L₀) = e^{−(loss(2L₀) − 2 loss(L₀))}(1 − defB (mkStep ω) L₀)` (`fine_defect`): heat additive in the period cancels from
+  the defect (`sameTable_iff`, `purer_iff`). The flow from Wilson's weight reaches a weight within `e₀` of the constant, whose box is
+  pure to `1536 e₀ < 1/80` (`exists_entry`, `defB_le_of_near`), so the gap of the 4D `SU(2)` lattice at `β` follows from `K`
+  inequalities between explicit finite-dimensional integrals, one per blocking step (`uniformGap_of_purer`, `uniformGap_of_heat`), and
+  the box that condenses is the one at the temperature `1/2^{K+1}` of the crossover (`condenses_at_entry`). Open: those inequalities.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

@@ -2693,3 +2693,54 @@ definition of the Barnes–Wall lattice in the tree to compare with". Nothing on
 proved; the transitivity on the 146880 was checked in GAP from these generators, not in Lean. `four E8 A = bwD` in Lean (it would name the
 plaquette tower Barnes–Wall at rank 32; the quick test says it holds with `x = p + 8i`). `L32qr ≇ L32rm` (catalogue: `Λ(QR)`,
 `|Aut| = 2²¹·3·5·31`). Quebbemann's `Q₃₂` (2-modular, minimum 6, `|Aut| = 207360`, not solvable: an `A₆` factor) is not in the tree.
+
+## 59. The big table and the small table: one box before and after a blocking step, 2026-12-27
+
+Tom: "so prove it isn't the big billard table adn the small table the same thing", "that has to be a minium tempature to
+create mass", "otherwise its just heat", "shoul dbe where the IR/UV divergence is". Step 3 of the plan of §53 (the purity
+form against `OneStepAbove`). `Dec27/SameTable/SameTable.lean`, `RH.SameTable`, 31 theorems, 15 with `#print axioms`,
+standard axioms, built under memguard (8817 jobs).
+
+**Used by name.** `RH.WeakCoupling.decimation` (the bond-moved doubled lattice is the lattice of half the side with the weight
+`mkStep ω`, exactly), `bondMove_le`, `partW`, `prodW`, `partW_relabel`, `partW_one_wilson`, `Dbl`, `dstep`, `move`, `mkStep`,
+`mkIter`, `mk_reaches`, `Near`, `e₀`; `RH.OneBox.boxSh`, `boxZ`, `boxDefect`, `SmallBox`, `uniformGap_of_smallBox`;
+`RH.FixedBox.fineE2`, `fine2_step`; `RH.BoxPurity.defW_wilson` (§55).
+
+**The same table.** `boxW ω t a b c` is the box partition function with any plaquette weight, `defB` its defect; for Wilson's
+weight they are `boxZ` and `boxDefect`. The box `2t × 2a × 2b × 2c` is the box `t × a × b × c` with every link cut in two
+(`fineBox`, `fineBox_step`, `fine_eq`). After bond moving the big box with `ω` is the small box with `mkStep ω`, partition
+function and defect (`moved_eq`, `movedDef_eq`): in four dimensions, for every weight, the big table is the small table
+once the bonds are moved. Before moving the big box's partition function is at most the small box's (`big_le_small`).
+
+**The heat.** `loss = log Z_small − log Z_big ≥ 0`, the free energy bond moving gives up on a box. `fine_defect`:
+`1 − defB ω (2L₀) = e^{−(loss(2L₀) − 2 loss(L₀))}(1 − defB (mkStep ω) L₀)`, the losses taken on the boxes of periods `2L₀` and
+`L₀` and side `2L₀`. The two tables have the same defect exactly when the loss is additive in the period (`sameTable_iff`), and
+the big one is no more impure exactly when `loss(2L₀) ≤ 2 loss(L₀)` (`purer_iff`). Heat extensive in time cancels from the
+defect; only the part that is not changes how condensed the box is.
+
+**The chain, with its end proved.** A weight within the factor `1 − ε` of the constant has `defB ω L₀ ≤ 6(2L₀)⁴ε`
+(`defB_le_of_near`); at `L₀ = 2` and `ε = e₀` that is `1536/131072 < 1/80`. The flow from Wilson's weight reaches such a
+weight (`exists_entry`, from `mk_reaches`). So (`condenses_at_entry`, `smallBox_of_purer`, `uniformGap_of_purer`,
+`uniformGap_of_heat`): if the flow is within `e₀` of the constant after `K` steps and at each of them `Purer` holds at the box
+`2^{K−1−i} · 2`, then the box of side `2^{K+1}` of Wilson's `SU(2)` theory has defect `< 1/80`, `SmallBox 2 β`, and the uniform
+gap at `β`.
+
+**Against `OneStepAbove` (step 3).** `OneStepAbove β₀` compares spectral ratios at every large side, with losses `1 − η`
+bounded below in product uniformly in `β`, and gives the gap at all `β ≥ β₀` together; asked past the entry it is false
+where the theory has a finite mass (`not_oneStepAll_of_finiteMass`). The hypothesis here is, at one `β`, `K` inequalities, each
+between four finite-dimensional integrals at boxes fixed by `K`, with constant `1`, stopping at the entry by construction, and
+with the end of the chain proved rather than assumed (§55's `MKPurity` assumed nothing about the end but needed the defect of a
+renormalised weight; here no renormalisation enters). Neither statement implies the other in Lean.
+
+**What it teaches.** Tom's identification is exact where the tree's blocking is exact: the big table, its bonds moved, is the
+small table. The whole content of the 4D gap at weak coupling is then how the heat of bond moving scales with the period of the
+box: additive, and the box at the bottom of the chain has the defect of the flat box at the top. The box that condenses is the
+one at the temperature `1/2^{K+1}`, `K` the number of steps the flow takes from the ultraviolet, where the weight is far from
+constant, to the infrared, where it is flat. Tom's reading, carried and not proved: that this crossover is the threshold, below
+which a box carries mass and above which it is only heat. The Lean gives one direction: a box at that temperature condenses;
+hotter boxes are not covered, and a fixed box fails at weak coupling (`RH.YmChainJoins.fixed_box_fails`).
+
+**Triviality.** `fine_defect` and `purer_iff` are algebra with logarithms: they restate the inequality of defects as one of
+losses and add no content. `moved_eq` is `decimation` read on the box; the new work is `fineBox`. `defB_le_of_near` and the
+chain are short. All the content about weak coupling is `Purer` at the `K` steps, which is not proved. Not here: `Purer` at
+weak coupling (step 4: a bound on it), and the boxes of `SU(N)`, `N > 2`, where the tree has no Migdal–Kadanoff step.
