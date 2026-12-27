@@ -4682,4 +4682,4 @@ Tom: "Same polygon", to scoring spin 2's second state over its first.
 
 **The result.** The rule fails, by 22 to 41 standard errors in all eight groups: spin 2 has ratios from 1.35 to 1.44 where the polygon gives 1.62 to 1.96. The polygon does not belong to the group, and the match for the scalar is a coincidence unless something derives it.
 
-**What the channels share,** seen after the tables were read: the square of the second mass less the square of the first is between 22 and 28 string tensions in all five channels that have both, and a closed string gives `8π`, which is 25.1. It is near one value and not exactly one. This is numbers from the lattice, not Lean, and the closed string is the textbook's.
+**What the channels share,** seen after the tables were read: the square of the second mass less the square of the first is between 21 and 29 string tensions in all five channels that have both, and a closed string gives `8π`, which is 25.1. It is near one value and not exactly one. This is numbers from the lattice, not Lean, and the closed string is the textbook's.
