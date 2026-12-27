@@ -46,7 +46,7 @@ term of `RH.OneBox.boxDefect_le`. The letters of the words, the averages over th
 `pure_box_ratio` then says nothing.
 
 **Triviality check.** `word_doubles` is `D² − 1 = (D − 1)(D + 1)`. `walsh_weight` is MacWilliams's identity for the whole space, known. `gluing_squares` is `cosh² x ≤ cosh 2x`. `flux_doubles` is `FluxBox.sq_le` and the purity read in the angle;
-the angle makes it an additive recursion, and `contraction_le_purity` is what starts it. `weak_box_angle` is `fluxFrac_two_ge` and `flux_area` is `flux_slab_of_boxDefect`, read in the angle. The horizons `7 : 1` in
+the angle makes it an additive recursion, and `contraction_le_purity` is what starts it. The tree had that bound: it is `RH.VortexJoins.two_fluxFrac_le_boxDefect`, `2φ(1 − φ) ≤ boxDefect`, read in the angle. `weak_box_angle` is `fluxFrac_two_ge` and `flux_area` is `flux_slab_of_boxDefect`, read in the angle. The horizons `7 : 1` in
 `weak_box_angle` are those of rung 8 (`off_rung`); that is one number met twice, and no map is given.
 -/
 

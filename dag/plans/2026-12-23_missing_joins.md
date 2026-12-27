@@ -2845,3 +2845,30 @@ weaker than its conclusion; it spreads it over the steps. What is not algebra is
 
 **Not joined.** A bound from above on the excesses at weak coupling. The states without flux. The gap itself follows from the stronger condition of §59, heat additive in the period. No map between the billiard and the gauge theory: they share a
 function, and no theorem is carried from one to the other.
+
+## 63. The flux at weak coupling: one step of time contracts it by the area across it, 2026-12-27
+
+Tom: "now bound the excess at weak coupling in lean". `Vendor/Whole/Dec27/DefectClimb/WeakExcess.lean`, `RH.DefectClimb`, 18 theorems with `#print axioms`, standard axioms. It continues §62, where the sum of the excesses was shown to be the free energy of
+the flux on the big box.
+
+**What was there, under other names.** The flip of a plane of links as a twist of the transfer kernel, with its odd and even kernels and their iterates (`OneBox/Flux.lean`, `iter_ker`; `BoxFlux.lean`, `boxTwist`). `FluxSwap.fluxZ_swap`. At a fixed box the
+flux keeps a fixed weight at large `β` (`YmChainJoins.twisted_le`). For the finite volume the tree had a spectral ratio below 1 at every `β` with no rate (`transfer_hasRatio`), and a bound through all states of the slice, with an exponent `β L³`
+(`RateGrowing.lean`), which it says is no route.
+
+**The bound.** The odd kernel is `½(K(x, y) − K(x, κy))` and the even one `½(K(x, y) + K(x, κy))`. If the flip leaves at least the share `ρ` of the kernel, the first is at most `(1 − ρ)/(1 + ρ)` of the second, and this passes to every power
+(`odd_contract`). The flip changes the links of one plane, `b c` of them, each at a cost of at most `2β`; so `ρ = e^{−2β b c}` and the factor is `tanh (β b c)` (`siteKernel_flip`, `flux_le_tanh`). For every `SU(N)` with a central `z`, `z² = 1`, every `β ≥ 0`
+and every box `t × a × b × c`: `fluxZ ≤ tanh (β b c)^t · noFluxZ`. The length `a` of the flux does not enter.
+
+**What it gives.**
+- The angle of the flux is at least `½ t e^{−2β b c}` (`flux_angle_ge`), and has passed 1 for `t ≥ 2 e^{2β b c}` (`long_box_passes`).
+- On the slab `L × L × ℓ × ℓ` the flux is confined from `L = 2 e^{2β ℓ²}` on, at every coupling and with no hypothesis (`slab_passes`).
+- On the cube of side `L`: the energy of the flux, and so the sum of the excesses beyond the small box's own, is at most `2β L²` (`cube_energy_le`, `excess_le`).
+
+**What it does not give.** The bound `¼` that `flux_passes_of_heat` asks for. At a fixed even side that bound is false at every large `β` (`fixed_side_fails`), so the number of steps has to grow with `β` (`steps_must_grow`). On `t × L³` the angle passes 1 at some
+time, at the latest at `2 e^{2β L²}`; the flux half of the gap at `β` asks for one `L` at which it has passed by `t = L`. The exponent has to come down from the area to the logarithm of the side. The bound here takes the worst configuration at each step; a
+better one has to use the typical one. **Not proved here, and not refuted.** The states without flux need their own bound besides.
+
+**What it teaches.** The flux dies by an area even at the weakest coupling, and its own length does not help it. This is the word contraction of §60 with one factor for every step and every length, at a fixed cross-section.
+
+**Triviality.** `odd_contract` is short; the content is that the cost is an area. `cube_energy_le` alone is what flipping `L²` plaquettes at `2β` each gives. Credit: `contraction_le_purity` of §60 is `RH.VortexJoins.two_fluxFrac_le_boxDefect`
+(`Vendor/Whole/Dec25/VortexJoins/FluxSpin.lean`), which the tree had; the docstring of `CodeWords.lean` now says so.

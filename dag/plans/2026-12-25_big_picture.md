@@ -4318,3 +4318,17 @@ itself, and the path of the hole of 3 is such a double, `14` and `14² − 2 = 1
 
 **Corrected in the film's script.** Chapter 42 of version 2 had the big table for the small one, took the line at one half from the walls alone without the narrowness, and gave the covers to the closed universe; the three are now as the theorems have them, and that
 no note slips up the neck is said to be proved (`noEscape`).
+
+### 10.93 The 27th, XXI: the flux at weak coupling, bounded by the area across it
+
+Tom: "now bound the excess at weak coupling in lean". `DefectClimb/WeakExcess.lean` (18 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Take a box with flux through it, at any coupling. In one step of time the states with flux keep, against the states without, at most the share `tanh` of `β` times the area across the flux (`flux_le_tanh`). How long the flux tube is does not
+matter. So a flux in a tube of fixed thickness always dies, however weak the coupling, after a time exponential in `β` (`long_box_passes`, `slab_passes`). No hypothesis is used.
+
+**Why it holds.** States with flux are those that change sign when one plane of links is flipped. The step of time cannot tell a configuration from its flipped one better than the cost of the flip allows, and the flip costs an area. What it cannot tell apart cancels in the
+odd states (`odd_contract`).
+
+**What is not proved.** The bound that would carry the flux up from the small box to the big one in a cube. There the area grows with the side, and the time needed grows as `e^{2β L²}` while the box only offers `L`. At a fixed side the bound is false when the coupling is
+weak enough (`fixed_side_fails`), so the box must grow with `β`. So: no mass gap at weak coupling from this. What it says about the open step is what has to change. The estimate pays the full price of the flip in the worst configuration at every step. The true flux
+is expected to spread the price over the box; that is not proved.

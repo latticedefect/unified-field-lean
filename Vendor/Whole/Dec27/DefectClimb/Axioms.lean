@@ -4,6 +4,7 @@ import Vendor.Whole.Dec27.DefectClimb.FirstAngle
 import Vendor.Whole.Dec27.DefectClimb.CodeWords
 import Vendor.Whole.Dec27.DefectClimb.TwistHeat
 import Vendor.Whole.Dec27.DefectClimb.ClosedPaths
+import Vendor.Whole.Dec27.DefectClimb.WeakExcess
 
 #print axioms RH.DefectClimb.horizons_exp
 #print axioms RH.DefectClimb.defect_eq
@@ -128,3 +129,21 @@ import Vendor.Whole.Dec27.DefectClimb.ClosedPaths
 #print axioms RH.DefectClimb.oddHeat_double
 #print axioms RH.DefectClimb.table_angle
 #print axioms RH.DefectClimb.table_passes
+#print axioms RH.DefectClimb.odd_contract
+#print axioms RH.DefectClimb.sec_contract
+#print axioms RH.DefectClimb.tAct_flip
+#print axioms RH.DefectClimb.siteKernel_flip
+#print axioms RH.DefectClimb.tanh_ratio
+#print axioms RH.DefectClimb.flux_le_tanh
+#print axioms RH.DefectClimb.flux_le_tanh_side
+#print axioms RH.DefectClimb.tanh_pow_le
+#print axioms RH.DefectClimb.noFluxZ_pos'
+#print axioms RH.DefectClimb.flux_le_exp
+#print axioms RH.DefectClimb.flux_angle_ge
+#print axioms RH.DefectClimb.long_box_passes
+#print axioms RH.DefectClimb.slab_passes
+#print axioms RH.DefectClimb.cube_energy_le
+#print axioms RH.DefectClimb.excess_le
+#print axioms RH.DefectClimb.tanh_one_gt
+#print axioms RH.DefectClimb.fixed_side_fails
+#print axioms RH.DefectClimb.steps_must_grow
