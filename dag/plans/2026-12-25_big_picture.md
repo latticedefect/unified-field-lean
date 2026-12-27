@@ -4540,3 +4540,15 @@ point above the loop down by `K log 2 − m log 3` (`composite_vertical`). The f
 the loop's number `2^K/3^m` in place of `p`, and the boost between the horizons of that hole is the loop's heat (`cycle_hecke_hole`).
 
 **What is not proved.** The same for the table's other waves, whose holes have no real horizons, and a lower bound for the heat.
+
+### 10.108 The 27th, XXXVI: a Collatz loop is heat to the flat wave and a turn to the others
+
+Tom: "tie it to the odd Hecke waves too, a lot of stuff here si the same thing from another lens,". `Collatz/CycleWaves.lean` (13 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Every wave of the table has, at each prime, a black hole with two horizons. A Collatz loop has one number for each wave: the ratio of
+the two horizons at 2, taken `K` times, against the ratio at 3, taken `m` times (`rootClass`). For the flat wave that number is `2^K/3^m`, the loop's heat
+(`flat_class_eq_heat`). Write the horizons as `p^ρ` and `p^{1−ρ}`: the number is `e^{(2ρ − 1)(K log 2 − m log 3)}` (`rootClass_common`). At `ρ = 1`, the flat
+wave, it is the heat. On the critical line `ρ = ½ + it` it is a pure turn by `2t(K log 2 − m log 3)` (`rootClass_line`). For the table's odd waves, if they
+meet Ramanujan's bound at 2 and 3, the loop's number always has size one: a turn, never heat (`wave_cycle_turn`).
+
+**What is not proved.** Ramanujan's bound for the odd waves, which the tree keeps as a hypothesis, and a lower bound for `K log 2 − m log 3`.

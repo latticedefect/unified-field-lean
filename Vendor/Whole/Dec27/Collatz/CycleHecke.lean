@@ -23,8 +23,9 @@ same hole at `S`: `M = (S + 1)/4`, `a = √S/2` has the horizons `S/2` and `1/2`
 (`0 < a < M`, since `S ≠ 1`), and the log of its boost is `Λ`, which is `K` times the log boost of the flat wave's hole at 2
 minus `m` times that at 3 (`cycle_hecke_hole`). One hole per cycle, in the family of `CoverSum`.
 
-**Not here.** The holes of the odd Hecke waves: their `λ_p` satisfy `λ_p² < 4p` on the table's waves, so their horizons are
-not real (`RH.HeckeHoles.hole_no_horizon_iff`), and their boosts are turns, not stretches. The Penrose turn factor of this
+**Not here.** The holes of the odd Hecke waves: under Ramanujan–Petersson (`(Re λ_p)² ≤ 4p`, the tree's hypothesis
+`RH.GravityLaw.WaveRamanujan.RamanujanPetersson`) their horizons are not real when the bound is strict
+(`RH.HeckeHoles.hole_no_horizon_iff`), and their boosts are turns, not stretches; that is `RH.Collatz.wave_cycle_turn`. The Penrose turn factor of this
 hole, `e^{2πκ/Ω}`, is not `S`; the hole of `RH.Collatz.cycle_hole` is the one with turn factor `S`.
 -/
 

@@ -3425,3 +3425,46 @@ moves the table above that point is the boost of a Hecke hole of the flat wave.
 
 **Triviality.** `flat_hole_horizons` and `flatBoost_eq` are the factorisation `(2r − p)(2r − 1)`; the content is
 `composite_cover` (the period-one shift by `S div 2^k`) and that the class of §74 is that hole's boost.
+
+## 78. The class of a Collatz cycle at every Hecke wave: heat for the flat wave, a turn on the line, 2026-12-27
+
+Tom: "tie it to the odd Hecke waves too, a lot of stuff here si the same thing from another lens,". `Vendor/Whole/Dec27/Collatz/CycleWaves.lean`, `RH.Collatz`, 13 theorems with `#print axioms`, standard axioms, built under
+memguard.
+
+**What was there.** The odd Hecke waves of the table, `RH.BilliardBound.HeckeWave` (`Vendor/Whole/Dec22/HartnollAdelic/WaveCoeff.lean`),
+with real `λ_p` (`HeckeWave.lam_real`); their sums over covers, `wave_coverSum`, and in the two local roots `α + β = λ_p`,
+`α β = p`, `wave_coverSum_horizons` (`CoverSum.lean`). The pair `p^β + p^{1−β}` and the bound of Ramanujan on it exactly at
+`β = ½` (`RH.HeatRamanujan.pairSum`, `pairSum_sq_le_iff`, `Vendor/Whole/Nov19/HeatRamanujan.lean`). Ramanujan–Petersson for the odd
+waves, `(Re λ_p)² ≤ 4p`, as the tree's hypothesis `RH.GravityLaw.WaveRamanujan.RamanujanPetersson`
+(`Vendor/Whole/Dec24/GravityLaw/WaveRamanujan/Door.lean`). The cycle's class and its flat Hecke hole (§74, §77).
+
+**The join.** At local roots `α_p, β_p` the class of a cycle is `(α₂/β₂)^K (β₃/α₃)^m` (`rootClass`): the ratio of the two horizons
+of the wave's hole at 2, `K` times, against that at 3, `m` times. The flat wave's roots are `p` and `1`, its eigenvalue the pair at
+the exponent 1 (`flat_pair`), and its class is `2^K/3^m = e^Λ` (`rootClass_flat`), which on a cycle is the class of the `+1`s
+(`flat_class_eq_heat`). At the roots `p^ρ`, `p^{1−ρ}` the class is `exp((2ρ₂ − 1) K log 2 − (2ρ₃ − 1) m log 3)`
+(`rootClass_cpow`), with one exponent `e^{(2ρ − 1) Λ}` (`rootClass_common`): at `ρ = 1` the heat `e^Λ`, on the line `ρ = ½ + it`
+the turn `e^{2itΛ}` of modulus one (`rootClass_line`). For the odd waves: if `λ² ≤ 4p` both roots of `z² − λz + p` have
+modulus `√p` (`root_normSq_of_ramanujan`), so under the bound at 2 and 3 the class of every cycle is a turn (`wave_cycle_turn`;
+with the tree's hypothesis, `wave_cycle_turn_of_rp`). The covers of degree `2^K 3^m` of an odd wave sum to
+`U_{K+1}(λ₂, 2) U_{m+1}(λ₃, 3)` times the wave (`wave_cycle_cover`, from `wave_coverSum` twice), and the cycle's composite is one
+of its terms (`composite_cover`).
+
+**What it gives.** One quantity seen two ways. The same `Λ` that is the heat of the staircase and the boost of the flat wave's
+hole is, for a wave on the line, the angle the cycle turns it by: `(2ρ − 1) Λ`, real at `ρ = 1` and imaginary at `Re ρ = ½`. The
+dichotomy is the one of `pairSum_sq_le_iff`: the bound of Ramanujan holds exactly on the line, where the heat is zero and only the
+turn is left.
+
+**What it does not give.** Ramanujan–Petersson for the odd waves, which stays a hypothesis; without it the class of an odd wave
+need not be a turn. A lower bound for `Λ`. The roots of an odd wave need not be of the form `p^ρ` with one `ρ` for 2 and 3; the
+common-exponent formula is for waves that have one.
+
+**Correction.** The docstring of `CycleHecke.lean` (§77) said that the table's waves satisfy `λ_p² < 4p`. That is the tree's
+hypothesis, not a theorem; the docstring now says so.
+
+**What it teaches.** The flat wave sees a cycle as heat and a wave on the line sees it as a turn, by the same `Λ`: the complex time
+of `(ρ − ½)`. The Collatz `+1` is the flat wave's view of a rotation that the cusp forms see without heat.
+
+**Triviality.** `rootClass_flat`, `rootClass_cpow` and `rootClass_common` are algebra in the roots; `root_normSq_of_ramanujan` is the
+quadratic formula with a nonpositive discriminant; `wave_cycle_cover` is `wave_coverSum` composed, with linearity
+(`coverSum_smul`) and congruence on the half-plane (`coverSum_congr`). The content is that the cycle's class is this one formula
+at every wave, flat or odd.
