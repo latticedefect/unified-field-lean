@@ -1688,7 +1688,10 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   ordinates on `ℓ²` over the zeros, self-adjoint for Mathlib's unbounded adjoint, generating `e^{iuA}`, with the zeros exactly
   `½ + i` times its eigenvalues (`RH.SyntheticRR.generator_isSelfAdjoint`, `hasDerivAt_flowOp`, `zeros_iff_eigenvalue`), and
   that `ℓ²` is the completion of `H¹`: complex pulses are dense in it, real pulses in its conjugate-paired half
-  (`h1Span_dense_sac`, `realSpan_closure_sac`). Axes
+  (`h1Span_dense_sac`, `realSpan_closure_sac`). It is Laugesen's Dirac operator on every finite set of simple zeros, the
+  unit vector at `ρ` going to his eigenfunction over `√|Ξ′(γ)|` (`lap_hp`, `dirac_lap`), and the two splits meet: the
+  real half given by pairing each zero with its conjugate is neutral for his Krein form, because conjugate zeros carry
+  opposite Krein signs (`kreinSign_zconj`, `paired_krein_neutral`). Axes
   glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).

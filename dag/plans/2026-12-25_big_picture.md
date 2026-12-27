@@ -4035,3 +4035,28 @@ they are dense in exactly that paired subspace (`realSpan_closure`), by projecti
 **What it teaches.** The Hilbert–Pólya operator of 10.77 is the generator of Frobenius on the completion of OpenAI's `H¹`
 itself, not on a larger space: complexified, the cohomology fills `ℓ²` over the zeros, and its real form is the half fixed by
 conjugation, where each pair `ρ, ρ̄` is one plane and the Frobenius flow turns it (`flowOp_Jop`).
+
+### 10.80 The 27th, VIII: the ℓ² Hilbert–Pólya operator is Laugesen's, and the two splits
+
+Tom: "now wire the operator to the Laugesen ZetaDirac operator", "that's the other part the split", "you just did the density
+not th esplit I told you do both". `SyntheticRR/LaugesenJoin.lean` (16 theorems) and `SyntheticRR/Split.lean` (19), standard
+axioms.
+
+**One operator.** The real zeros of `Ξ` are exactly the ordinates of the nontrivial zeros of `ζ`, so the eigenvalues of the
+`ℓ²` generator `A`, of Laugesen's scalar operator, and the points where his Dirac eigenfunction is square integrable are one
+set (`isEigenvalue_iff_scalar`, `isEigenvalue_iff_dirac`). On any finite set of simple zeros, sending the unit vector at `ρ`
+to his eigenfunction divided by `√|Ξ′(γ)|` turns the plain inner product into his Hilbert–Pólya metric (`lap_hp`) and `A`
+into his Dirac operator (`dirac_lap`). At a multiple zero his metric goes null while `A` keeps a unit eigenvector
+(`laugesen_null_at_multiple`).
+
+**The two splits.** Pairing each zero with its conjugate splits `ℓ²` into a real half and `i` times it, orthogonally
+(`split_eq`, `split_orthogonal`); `A` is odd for the pairing and `iA` and the Frobenius flow keep the real half
+(`generator_Jop`, `iA_mem_paired`). Laugesen's Krein form splits his eigenfunctions by the sign of `−Ξ′(γ)`; through the map
+it is the inner product twisted by that sign (`lap_krein`). Because `Ξ` is even, conjugate zeros have opposite signs
+(`kreinSign_zconj`), so the pairing exchanges his positive and negative types and the real half is exactly neutral for his
+form (`paired_krein_neutral`).
+
+**What it teaches.** The two Hilbert–Pólya operators are one operator in two bases: in `ℓ²` the metric is plain and
+multiplicity is a weight, in Laugesen's functions the metric carries `|Ξ′|` with alternating signs and multiplicity is a Jordan
+block. The functional equation does two things at once, pairs each zero with its conjugate and makes `Ξ` even, and that is
+why the real structure it defines sits exactly on the null directions of Laugesen's indefinite form.

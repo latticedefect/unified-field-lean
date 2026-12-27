@@ -2319,3 +2319,52 @@ fills `ℓ²` over the zeros; the real pulses fill the half where the coordinate
 `ρ`, the functional equation's reflection `ρ ↦ ρ̄ = 1 − ρ` on the line read as a real structure. The generator `A` (times `i`)
 commutes with `J` up to sign, since `γ_{ρ̄} = −γ_ρ` (`ordinate_zconj`), so the Frobenius flow `e^{iuA}` commutes with `J`
 (`flowOp_Jop`) and preserves the real form: on each conjugate pair it is a rotation.
+
+## 50. The `ℓ²` Hilbert–Pólya operator and Laugesen's Dirac operator: one spectrum, one operator on finite pieces, and the two splits, 2026-12-27
+
+Tom: "now wire the operator to the Laugesen ZetaDirac operator", then on the split: "that's the other part the split", "you
+just did the density not th esplit I told you do both". Lean: `Vendor/Whole/Dec27/SyntheticRR/LaugesenJoin.lean` (16
+theorems) and `Split.lean` (19), standard axioms, `Axioms/LaugesenJoin.lean`, `Axioms/Split.lean`.
+
+**Read first:** `Vendor/Whole/Dec25/ZetaDirac` (§32): `ScalarSpectrum` (`eig`, `exists_eigenfunction_iff`, `exists_chain_iff`),
+`HilbertPolya` (`real_and_simple`), `DiracKrein` (`hD`, `vD`, `krein_eq`), `KreinGram` (`kreinForm_span`, `kreinSign`,
+`hpForm_span`, `krein_signs_alternate`, `krein_first_pos`), `DiracEigen` (`dirac_first`, `dirac_second`, `dirac_span`,
+`hpForm_dirac_symm`), `EigenL2` (`memLp_vD_iff`), `OnRH` (`krein_eq_zero_iff`), `SimpleZeros` (`zeroMult_eq_one_iff`).
+
+**One spectrum.** `Ξ(t) = ξ(½ + it)` and `RH.Thesis.Xi.xi_zero_iff` make `Ξ(t) = 0` the statement that `½ + it` is a nontrivial
+zero of `ζ` (`xiLine_eq_zero_iff_mem`, no RH). With RH every zero is `½ + iγ` (`eq_half_add_ordinate`), so the eigenvalues of
+`A` (`isEigenvalue_iff`) are the real zeros of `Ξ` (`isEigenvalue_iff_xiLine`), the eigenvalues of Laugesen's scalar operator
+(`isEigenvalue_iff_scalar`, and over `ℂ`, `scalar_spectrum_eq`), and the `λ` at which his Dirac eigenfunction is square
+integrable (`isEigenvalue_iff_dirac`).
+
+**One operator on every finite piece.** For a finite set `F` of simple zeros (`simple_iff`: simple iff `Ξ′(γ) ≠ 0`; weight
+`|Ξ′(γ)| > 0`, `wt_pos`), `L c = Σ_{ρ ∈ F} c_ρ |Ξ′(γ_ρ)|^{−1/2} Y_{γ_ρ}`: `B(L c, L d) = Σ c_ρ conj d_ρ` (`lap_hp`), so on vectors
+of `ℓ²(Z)` supported on `F`, `B(L f, L g) = ⟪g, f⟫` (`lap_hp_eq_inner`); `D (L c) = L (γ c)` (`dirac_lap`), i.e.
+`D ∘ L = L ∘ A` (`dirac_lap_generator`); `L δ_ρ = |Ξ′(γ)|^{−1/2} Y_γ` (`lapU_single`). The two Hilbert–Pólya operators are
+unitarily the same on the span of the simple zeros of any finite window. Where they part: at a multiple zero Laugesen's
+eigenfunction is Krein-neutral (`laugesen_null_at_multiple`), while `A` has the unit eigenvector `δ_ρ`.
+
+**The conjugation split.** `ℓ²(Z) = H_ℝ ⊕ i H_ℝ`, `H_ℝ = {f : J f = f}` the completion of the real pulses' `H¹` (§49):
+`f = R f + i Q f` with `R = (1 + J)/2`, `Q = −(i/2)(1 − J)` both onto `H_ℝ` (`split_eq`, `Rop_mem_paired`, `Qop_mem_paired`),
+uniquely (`split_unique`); `J` is antiunitary, `⟪J f, J g⟫ = ⟪g, f⟫` (`inner_Jop`), so `⟪·,·⟫` is real on `H_ℝ`
+(`inner_paired_im`) and the split is orthogonal for the real inner product (`split_orthogonal`). `A` is odd under `J`,
+`J A = −A J` (`generator_Jop`, from `γ_{ρ̄} = −γ_ρ`): `A` sends `H_ℝ` into `i H_ℝ`, `i A` preserves `H_ℝ` (`iA_mem_paired`),
+and so does the Frobenius flow (`flowOp_mem_paired`).
+
+**Laugesen's split, through `L`.** His Krein form is the inner product of `ℓ²(Z)` twisted by the sign of `−Ξ′(γ)`:
+`[L c, L d]_J = Σ_ρ s_ρ c_ρ conj d_ρ` (`lap_krein`, from `krein = s · |Ξ′|`, `krein_eq_sign_mul`). So Bender's `C` is the
+diagonal sign operator on `ℓ²(Z)`, and `ℓ²(Z)` splits into positive-type and negative-type zeros, alternating along the line
+(`krein_signs_alternate`).
+
+**How the splits meet.** `Ξ` is even (`xiLine_neg`, from `completedRiemannZeta₀_one_sub`), so `Ξ′(−γ) = −Ξ′(γ)`
+(`deriv_xiLine_neg`), `krein(−γ) = −krein(γ)` (`krein_neg`) and at simple zeros `s_{ρ̄} = −s_ρ` (`kreinSign_neg`,
+`kreinSign_zconj`): the conjugation `J` exchanges Laugesen's positive and negative types, `J C = −C J`. Each conjugate pair is
+one positive and one negative direction, a hyperbolic plane for his form, and the paired half is neutral:
+`[L c, L c]_J = 0` for every `c` with `c_{ρ̄} = conj c_ρ` on a conjugation-closed set of simple zeros (`paired_krein_neutral`).
+
+What it teaches: the two Hilbert–Pólya operators are one, seen in two bases. In `ℓ²` over the zeros the metric is plain and a
+multiple zero is a weight; in Laugesen's functions the metric carries the weights `|Ξ′(γ)|` and the signs of his Krein form,
+and a multiple zero is a Jordan block. The two splits are transverse: the real form that the functional equation gives (each
+zero paired with its conjugate) is exactly neutral for Laugesen's indefinite form, because the functional equation also makes
+`Ξ` even and so flips the sign of `Ξ′` between `γ` and `−γ`. Not joined: the completions (his is not `L²`, `MetricNotL2`;
+here the completion is `ℓ²(Z)` itself, §49) and the Jordan blocks at multiple zeros, which `ℓ²(Z)` does not see.
