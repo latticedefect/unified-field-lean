@@ -1708,7 +1708,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   χ-block: χ's Weil form, the Frobenius traces `χ(p^j) log p` at the legs and the arch term at `∞`, is the sum over the χ-block
   of OpenAI's Artin operator weighted by their multiplicity (`weilFormL_eq_chiBlock`; `ℚ(i)`, `ℚ(√−3)`, `ℚ(√5)`). For a
   complex primitive `χ` the functional equation pairs `χ` with `χ̄`, and twice χ's Weil form (comb `Λ(n) Re χ(n)`, two
-  archimedean factors) is the sum over the χ-block plus the χ̄-block (`RH.SyntheticRR.ArtinPair.weilFormL_eq_chiBlocks`). Axes
+  archimedean factors) is the sum over the χ-block plus the χ̄-block (`RH.SyntheticRR.ArtinPair.weilFormL_eq_chiBlocks`). The
+  amplituhedron's two positivities are the critical line on a block: real ordinates on the moment curve are positive external
+  data, and a window's trace-formula weights `mult · ĝ(γ)²` give a totally nonnegative `C`, so every finite piece of every
+  block is a point of the amplituhedron of its own zeros, `C · Z` the Hankel matrix of the window's spectral measure, with
+  nonnegative locality brackets (`RH.SyntheticRR.BlockAmplituhedron.block_amplituhedron`, `block_bracket_four_nonneg`). Axes
   glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).

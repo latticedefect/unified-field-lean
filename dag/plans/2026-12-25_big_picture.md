@@ -4471,3 +4471,17 @@ Tom: "is this the right way to do it seths work and maybe garbage", "does it res
 lattice has (`smallBox_iff_cubeDefect`), and then the gap it gives has a size in blocked units that does not depend on how fine the lattice is (`blocked_gap`). Our own bond-moving form of the 27th (`SameTable.Purer`) is the worse one: it throws away a free energy at each site and has to get it back.
 
 **Where that leaves the problem.** The coupling's fall from the fine lattice down to `bar` is OpenAI's theorem. Two things are open: the two volumes have to share one bare coupling, and at `bar`, above 650000, two cubes of the blocked theory have to pass. The mass gap is not proved.
+
+### 10.103 The 27th, XXXI: the amplituhedron of a block
+
+Tom: "and wire the amplituhedron positivity to the blocks". `SyntheticRR/BlockAmplituhedron.lean` (13 theorems, 11 with
+`#print axioms`), standard axioms.
+
+**Two positivities, one line.** The amplituhedron asks for positive external data and a totally nonnegative `C`. On a block of
+OpenAI's Artin operator the ordinates are real, so on the moment curve they are positive data (Vandermonde); a window's weights in
+the trace formula are `mult · ĝ(γ)² ≥ 0`, so the moment rows are totally nonnegative. `C · Z` is the Hankel matrix of moments of the
+window's spectral measure on the piece, with nonnegative locality brackets (`block_amplituhedron`, `block_bracket_four_nonneg`), and
+its first moment is at most χ's Weil form (`piece_le_weilFormL`).
+
+**What it teaches.** The critical line is what the amplituhedron needs twice: real zeros for the data, Weil positivity for `C`.
+Each block, weighed by a window, is a positive measure on the line, and its moments are a point of the amplituhedron of its zeros.

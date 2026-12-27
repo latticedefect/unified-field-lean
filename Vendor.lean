@@ -13782,6 +13782,8 @@ import Vendor.Whole.Dec27.SyntheticRR.ArtinLegs
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.ArtinLegs
 import Vendor.Whole.Dec27.SyntheticRR.ArtinPair
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.ArtinPair
+import Vendor.Whole.Dec27.SyntheticRR.BlockAmplituhedron
+import Vendor.Whole.Dec27.SyntheticRR.Axioms.BlockAmplituhedron
 import Vendor.Whole.Dec27.HalfBalance.HalfBalance
 import Vendor.Whole.Dec27.ColourTime.ColourTime
 import Vendor.Whole.Dec27.SeedShell.FifthTurns

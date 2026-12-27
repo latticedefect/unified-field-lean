@@ -3241,3 +3241,42 @@ floor of `WeakCoupling/NextSpacing` is for another quantity, the variance of a t
 **What it teaches.** The criterion is a poor thing to attack at weak coupling and a good thing to carry: it is made of the one quantity that blocking preserves. The work is at the bottom of the blocking, not at the top.
 
 **Triviality.** The inequalities are short, and `A`, `B` in `blocked_gap` are names for two partition functions. The content is that cubes are enough, which is what lets an exact blocking of cubes be used. OpenAI's modules are not at our pin, so the join to `partition_eq` is stated in words, not in Lean.
+
+## 73. The amplituhedron of a block: its two positivities are the critical line, 2026-12-27
+
+Tom: "and wire the amplituhedron positivity to the blocks". Lean: `Vendor/Whole/Dec27/SyntheticRR/BlockAmplituhedron.lean`,
+`RH.SyntheticRR.BlockAmplituhedron`, 13 theorems, 11 with `#print axioms` (`Axioms/BlockAmplituhedron.lean`), standard.
+
+**Used by name.** `RH.PositiveGeometry` (`Dec25/PositiveGeometry/Amplituhedron.lean`): `amplituhedron k m Z`, `PosData`, `TNN`,
+`FullRank`, `bracketFour`, `bracket_four_nonneg`, `posData_moment`; `RH.GrassmannJoin.minor`. The blocks: `ArtinHP`'s `artinIdx`,
+`artinOrd`; `ArtinBridge.chiBlock`, `chiBlock_equiv`; `ArtinLegs.weilFormL_eq_chiBlock`, `xiDivisor_eq_mult`, `xiZerosEquiv`;
+the tree's `zeroTransform_re_nonneg_of_line`, `explicit_formula_chi`.
+
+**The two positivities.** The amplituhedron `A_{n,k,m}(Z)` is the set of `Y = C · Z` with `Z` positive data (every ordered maximal
+minor `> 0`) and `C` totally nonnegative. On a block:
+- *`Z` from real ordinates.* The indices of OpenAI's Artin operator are `(ψ, v, i, j)` with `mult(ψ, ½ + iv) ≠ 0`, `v` real: OpenAI's
+  multiplicity is `0` off the line. Any `n` ordinates `t₁ < ⋯ < t_n` on the moment curve `(1, t, …, t^{d−1})` are positive data, the
+  minors being Vandermonde determinants `∏ (t_j − t_i) > 0` (`posData_nodeCurve`).
+- *`C` from the trace formula.* A window `g` weighs an index by `w = mult · Re Z_g` at its ordinate (`blockWeight`), the summand of
+  `weilFormL_eq_chiBlock` and `weilFormL_eq_chiBlocks`. On the line `Re Z_g = ĝ(γ)² ≥ 0` (`blockWeight_nonneg`). The moment rows
+  `C_{aj} = w_j t_j^a` have maximal minors `V(t_J) ∏_{j∈J} w_j ≥ 0` (`minor_momentRows`): `C` is totally nonnegative (`tnn_momentRows`),
+  of full rank when the weights are positive (`fullRank_momentRows`).
+
+**The point.** `(C Z)_{aI} = Σ_j w_j t_j^{a+I}`, the Hankel matrix of moments of the window's spectral measure `Σ_j w_j δ_{t_j}` on
+the piece (`momentRows_mul`). So every finite piece of every block of every Galois `K`, weighed by any window, has positive data,
+a totally nonnegative `C` and locality brackets `⟨Y Z_i Z_{i+1} Z_j Z_{j+1}⟩ ≥ 0` (`block_amplituhedron`,
+`block_bracket_four_nonneg`), and is a point of the amplituhedron of its own zeros when the weights are positive
+(`block_mem_amplituhedron`). For a real primitive `χ` with root number `1` the whole χ-block sum converges (`chiBlock_summable`, the
+explicit formula's summability carried over) and the first moment of any piece is at most χ's Weil form (`piece_le_weilFormL`).
+
+**What it teaches.** The amplituhedron's two positivities are the two faces of the critical line on a block. Real zeros make the
+external data positive; the Weil form's positivity, zero by zero, makes `C` nonnegative. The amplituhedron point of a piece is the
+moment matrix of the window's spectral measure, the classical link between the moment curve and positive measures on the line
+(the cyclic polytope and the moment problem), with the multiplicities of OpenAI's cohomology as the weights. An off-line zero
+would break both: a complex node on the moment curve, and `Re Z_g` of either sign.
+
+**Triviality.** The amplituhedron statements are Vandermonde positivity and the tree's Cauchy–Binet bracket; the block supplies
+their two inputs, and both are the critical line, which is built into the index of the Artin operator (OpenAI's multiplicity
+vanishes off it) and holds for the zeros of `L(χ, s)` by the tree's `dirichletCriticalLine`. `piece_le_weilFormL` is not
+by construction: it needs the explicit formula's summability carried to the block. Not proved: anything about the canonical form,
+or the amplituhedron of a whole block (finitely many points only).
