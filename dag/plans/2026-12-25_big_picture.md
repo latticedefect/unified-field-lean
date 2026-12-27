@@ -4084,3 +4084,30 @@ zeros of the Artin `L`-function of `χ` as a representation of `Gal(ℚ(ζ_N)/�
 the Frobenius generator on `H¹`, the zeros of the Fourier transform of `F_χ`, and the zeros of `L(galRep, s)`. Not joined: the
 last step to OpenAI's own Artin order (their Euler factors are at absolute values of `ℚ̄`, the tree's bridges at primes of `𝓞 F`),
 which would make the `χ`-block of the Artin operator of `ℚ(ζ_N)` the operator of `χ`; and odd characters.
+
+### 10.82 The 27th, X: the seed, ten triangles, shell 55 and spin 11/2
+
+Tom: "with the glugin of the amplituide of hedron do we get the 55, 144 from shellings?", "Spin = N-1/2", "that 1/2 is everywehre in reiman and the connecting theory", "that should be the wick rotation but folding and
+split the frobiues part to communicate". `SeedShell/` (`RH.SeedShell`, 37 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**One number, 11, read twice.** Glue triangles on one at a time, turning left and right. Each new vertex is the sum of the two beside it, so the brackets are the Fibonacci numbers, and after ten triangles the strip has moved by
+`55 + 88φ`. Because the number of golden half steps is odd that is a whole number times a unit, `11φ⁶` (`displacement`, `shell_length`). In four dimensions the same `11φ⁶` is a squared length: the only one that shell 55 of
+`E₈` has inside the golden window (`window_fifty_five`). There 11 breaks into `3 + 2φ` and `5 − 2φ`, and each piece is a step, `1 + 1 + ζ`, with `ζ` a fifth of a turn about a vertex of the icosahedron. Twelve vertices for the first
+step, twelve for the second, and the 120 units: 17280 points, and no others (`shell_fifty_five`).
+
+**The strip is the icosahedron too.** Close the ten triangles up and use both their faces: twenty faces, thirty edges, twelve vertices, and two triangles along the strip are one fifth of a turn (`closed_strip`, `is_icosahedron`,
+`fifth_is_two`).
+
+**Spin.** Twelve states are spin `6 − ½`. Pairs of them are the harmonics up to the eleventh, so the 144 and the stop at eleven are one statement (`pair_character`). On the rung of dimension twelve the hole's horizons are `½` and
+`11/2`. Take the ½ away and five planes turn, as many as the cube's modes that carry no sign, and the other seven of the twelve one-fold modes do (`unsigned_are_planes`, `seven_from_spin`). The equality of counts holds from dimension 4 to
+12 and stops there.
+
+**Opening the seed.** The icosahedron has no way to carry a sign (`seed_no_sign`). The jitterbug opens it about the `(111)` axes: 144, then 140, and 137 only where the middle six lie flat, at the cuboctahedron. One of the seven is the
+motion's own twist, plus at `φ` and minus at `1/φ` (`golden_neighbours`, `tw_signed`). The seven are shut towards the neighbours; along `(1, 1, 1)` four of them are open (`open_along_111`).
+
+**The ½.** The fold `s ↦ 1 − s` is a quarter turn done twice (`wick_twice`). A spin sits a whole or half number to the right of the fixed point; the quarter turn takes it onto the critical line, where `s(1 − s)` is `¼ + N²`. In characteristic 11 Frobenius
+does to that line what conjugation does to ours, and leaves the two golden sides alone (`eleven`): that is why the count is a product of two twelves.
+
+**What it teaches.** The 144 of the crystal's shell and the 144 pairs of contacts are one set of pairs, of twelve things that are vertices at one end of the jitterbug and contacts at the other. The 144 harmonics are the pairs of twelve
+spin states: the same number and the same five and seven, but the kinds of sign are shared out differently, 2, 4, 1 against 3, 2, 2, so that the two twelves are one is not shown. The seven are not in the seed: they
+come with the opening. Readings, not theorems: that these modes are light's, and that a mode with a sign holds no share of the coupling.

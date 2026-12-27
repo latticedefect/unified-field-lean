@@ -1717,6 +1717,12 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   Euclidean; that the image is observed spacetime is a reading. Wired: the colour cycle is the `Gr(3, 6)` column shift
   (`colour_cycle_is_column_shift`), the glue roots carry both signs (`glue_signs`), and every shell of `E₈` is colour-blind
   (`colour_blind`, on `sum_e8ShellDbl_tri`).
+- **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
+  `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
+  icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage
+  (`vertex_contact`). Twelve states are a spin `6 − ½ = 11/2`, and pairs of them are the harmonics up to the eleventh (`pair_character`). The seed's own symmetry allows no mode a sign (`seed_no_sign`); opened to the
+  cuboctahedron seven carry one, which leaves 137 of the 144 (`central_seed`). The fold `s ↦ 1 − s` is a Wick turn done twice, and at 11 Frobenius is that fold on the Wick line while it keeps the two golden sides apart
+  (`wick_twice`, `frobenius_folds_wick`, `eleven`). Why a mode with a sign should hold no share of light's coupling is put in, not derived, and 137 is not the measured number.
 
 **Classical theorems that had no Lean proof.**
 

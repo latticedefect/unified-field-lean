@@ -16,7 +16,8 @@ Tom, 2026-12-26: "the electron is leaky"; "not full confienment and the coupling
 **What was asked and is not proved.** That the coupling of light *is* the level-167 number. As an equality with the measured number it is false for this equation, by `not_measured`. The version with eight digits
 (`RH.AlphaDigits.alpha_fixed_point`, `137.0359990840`) agrees with CODATA 2018, `137.035999084(21)`, and is 4.4 errors below CODATA 2022; where the digits come from is on record in
 `review_checks_2026-10-18/alpha_rhs_test.md`. Nothing here is a lattice gauge theory: on a lattice of light alone the coupling is a free number, and no theorem of the tree gives one in which matter that hops by
-`B₂(167)` moves it to `137 + 1/240` plus the steps. Three things would have to come out and not be put in: `137`, `1/240`, and why each step costs `α`.
+`B₂(167)` moves it to `137 + 1/240` plus the steps. Three things would have to come out and not be put in: `137`, `1/240`, and why each step costs `α`. How far each does is in
+`RH.OneUnit` and `RH.TwelveRound`: the cost of a step does, `144 − 7` does as a count of couplings between contacts (why the seven hold no share does not), and the `1/240` does not.
 
 **Triviality check.** `every_coupling` and `dressed_unique` are one line each from the walk series being decreasing. `steps_is_mean` is the derivative of the logarithm of a determinant. The bracket is `AlphaDigits`'
 method with other constants.

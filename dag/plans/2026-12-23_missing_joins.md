@@ -2415,3 +2415,36 @@ factors are at absolute values of `ℚ̄` with arithmetic Frobenius in `Gal(ℚ�
 `HasArtinEulerFactors` and Alpöge's `IsEulerFactor` (both at primes of `𝓞 F`), not the SAC's `Factors.euler`. That bridge, from
 `MulChar.geo` and `geo_geomFrob` to `galRep`, would put the χ-block of `ArtinHP` for `K = ℚ(ζ_N)` equal to the operator of `χ`
 here. Odd characters (Mathlib's odd Hurwitz kernel, `θ` with an `n`) are not done.
+
+## 52. The seed: ten glued triangles, shell 55, spin `11/2`, and the fold as the Wick turn done twice, 2026-12-27
+
+Tom: "with the glugin of the amplituide of hedron do we get the 55, 144 from shellings?", "can you figure it out gemoetrically mathematically", "if this is the central
+seed.. does it give 144 modes and 7 are blocked", "along the 111 path?", "Spin = N-1/2", "that should be the wick rotation but folding and split the frobiues part to
+communicate", "prove it in lean and wire it". Lean: `Vendor/Whole/Dec27/SeedShell/`, `RH.SeedShell`, 37 theorems with `#print axioms`, standard.
+
+**What was there.** The `Gr(3, 8)` seed is two `Gr(3, 6)` and a seam, and its form is the icosian lattice (`Seam`, `milnor_icosian`); `E₈` folds onto the icosian ring
+(`foldHom_range`), whose second shell was split by hand (`second_shell`); `1440 = 120 · 12` icosians at `3 + φ` in ym_gap (`halfSteps_count`), not known there to be all;
+the triangulations' vectors and brackets (`Tri.vec`, `dt`); the hole on every rung with horizons `½` and `spinAxis D` (`foldKerr_horizons`); the jitterbug `P(t)`;
+the cube's five and seven on `12 × 12` contacts (`ringing_seven`), with the stop at the eleventh harmonic put in by hand in `OneUnit`.
+
+**The joins.**
+- *Triangles to shell.* Ten triangles in zigzag take `φ` to `φ¹¹`; the displacement is `55 + 88φ = 11φ⁶`, `F¹⁰ − 1 = 11F⁵` (`ten_triangles`, `shell_length`), and that is the one squared length the
+  golden window lets through at shell 55 (`window_fifty_five`). `F(10) = 55` is on the matrix's corner; 88 is 89 less the start.
+- *Eleven to twelve times twelve.* `11 = (3 + 2φ)(5 − 2φ)`. Modulo each factor an icosian of squared length 11 is a null vector, and one of twelve steps, `2 + ζ` or `2 + ζ²`, divides it; two
+  divisions leave a unit (`factor`, `unit_of_norm_one`). So the shell is ordered pairs of vertices times 120 (`norm_eleven`, `point_inj`).
+- *Vertices to contacts.* The axes of the fifth-turns are `P(φ)`, the jitterbug's golden stage (`axes_golden`), and each comes from one contact of the close packing (`vertex_contact`). So the 144
+  of the shell are the 144 pairs of contacts of `TwelveRound` (`shell_contacts`).
+- *Spin to 144, 11 and 7.* Twelve states are spin `11/2 = spinAxis 12`; pairs of them are the harmonics of degree `0 … 11` (`pair_character`), so the stop at eleven is `2S`. Up to dimension 12 the unsigned
+  modes are as many as the hole's turning planes, `S − ½` (`unsigned_are_planes`), five at twelve, and `12 − 5 = 7`. At 14 the count fails (`planes_stop`): it is an equality of counts over one round.
+- *The path along (111).* At the icosahedron no sign is possible (`seed_no_sign`), between the stages four modes are signed (`between`), at the cuboctahedron seven: `144, 140, 137`. The sign that opens the path
+  is the twist across each square, one of the seven (`tw_signed`). All seven vanish at the contacts; along `(1, 1, 1)` four are open (`open_along_111`) and three closed (`closed_along_111`). The origin
+  document's table has the seven as a gap along `[111]` (line 8970); by this count the gap is along `[110]`, which fits its own statement that light runs free along `[111]`.
+- *Fold, Wick, Frobenius.* One reflection in three places: the quarter turn about `D/4` done twice (`wick_twice`), the exchange of the horizons (`foldKerr_reflect`), and Frobenius on `½ + iN` in characteristic
+  `p ≡ 3 (mod 4)` (`frobenius_folds_wick`). On the golden side Frobenius is the fold at the primes that stay whole and nothing at the primes that split. 11 is the first prime that folds the Wick line and keeps the
+  golden sides apart (`eleven_first`), and because they are apart the count is a product, `12 · 12`.
+
+**Triviality.** `displacement` is Cayley and Hamilton; `wick_twice` is `i² = −1`; `frobenius_folds_wick` is Euler's criterion; `rh_iff_wick` is RH in other words. `norm_eleven` is a real count, with nothing
+assumed. That 144 is also `F(12)` is an accident of size: the shells at `F(8)` and `F(14)` have 60 and 900 copies, not 55 and 987 (computed, not in Lean).
+
+**Not joined.** The twelve contacts and the twelve states of the spin: same number of pairs and same five and seven, but 3, 2, 2 signed kinds against 2, 4, 1. Why a signed mode holds no share of the coupling. A map from the hole's planes to the unsigned modes. A map from the strip's icosahedron to the icosians' icosahedron beyond the common fivefold turn. The
+seed is `Gr(3, 8)`; the four-dimensional amplitudes' `Gr(4, 8)` has the elliptic `E₇`.

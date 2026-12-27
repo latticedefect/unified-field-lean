@@ -13714,6 +13714,8 @@ import Vendor.Whole.Dec26.QUE.HeckeSpheres
 import Vendor.Whole.Dec26.QUE.TwistedPretrace
 import Vendor.Whole.Dec26.QUE.LocalKernel
 import Vendor.Whole.Dec26.LightCoupling.DressedLight
+import Vendor.Whole.Dec26.LightCoupling.OneUnit
+import Vendor.Whole.Dec26.LightCoupling.TwelveRound
 import Vendor.Whole.Dec26.NFExplicit.NFExplicitDefs
 import Vendor.Whole.Dec26.NFExplicit.ZeroDensity
 import Vendor.Whole.Dec26.NFExplicit.LogDerivBound
@@ -13772,6 +13774,13 @@ import Vendor.Whole.Dec27.SyntheticRR.DirichletMeet
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.DirichletMeet
 import Vendor.Whole.Dec27.HalfBalance.HalfBalance
 import Vendor.Whole.Dec27.ColourTime.ColourTime
+import Vendor.Whole.Dec27.SeedShell.FifthTurns
+import Vendor.Whole.Dec27.SeedShell.ShellFiftyFive
+import Vendor.Whole.Dec27.SeedShell.TenTriangles
+import Vendor.Whole.Dec27.SeedShell.WickFold
+import Vendor.Whole.Dec27.SeedShell.SpinTwelve
+import Vendor.Whole.Dec27.SeedShell.Seed
+import Vendor.Whole.Dec27.SeedShell.Axioms
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea
