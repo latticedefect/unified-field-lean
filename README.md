@@ -1739,6 +1739,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   (`vertex_contact`). Twelve states are a spin `6 − ½ = 11/2`, and pairs of them are the harmonics up to the eleventh (`pair_character`). The seed's own symmetry allows no mode a sign (`seed_no_sign`); opened to the
   cuboctahedron seven carry one, which leaves 137 of the 144 (`central_seed`). The fold `s ↦ 1 − s` is a Wick turn done twice, and at 11 Frobenius is that fold on the Wick line while it keeps the two golden sides apart
   (`wick_twice`, `frobenius_folds_wick`, `eleven`). Why a mode with a sign should hold no share of light's coupling is put in, not derived, and 137 is not the measured number.
+- **The gap as an angle, and a quark's pair.** A hole that is not extremal is off by an angle: its horizons are `a e^{±off}`, their distance is `2a sinh off`, and that is the Wick angle of the step (`RH.DefectClimb.horizons_exp`, `defect_eq`,
+  `defect_wickAngle`). Matter is the same equation at a real angle, and the gap between the two is `4(M − a)` (`horizons_wick`, `gap_defect`). Gluing doubles the angle; the extremal hole alone stays, and any other passes every size (`climb`, `stays_iff`).
+  The glue field does the same if its one step holds, a named hypothesis that is open at weak coupling (`glue_climb`, from `OneStepAbove`). On the tree's lattice a quark now has its operator and, for every configuration of links, its propagator
+  (`RH.QuarkPair.dirac_invertible`); the way back is the mirror of the way there, so a quark and antiquark of the pion's kind have a signal that is a sum of squares, at least as large as any other pair's after every average over the links
+  (`pion_dominates_average`), and its sum over the lattice is the condensate over the quark's mass (`pion_sum_rule`). No mass of a pion follows from this: that needs the condensate and the decay with distance, which are not proved.
 
 **Classical theorems that had no Lean proof.**
 

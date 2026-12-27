@@ -2579,3 +2579,31 @@ factor 2 of §53, the box defect; the two are not joined, and the identification
 the content about the 4D lattice at weak coupling is `PurityStep`, which is not proved. `purityStep2D` is an identity because
 `two_steps` is. Not here: `MKPurity` in four dimensions (step 3: its comparison with `OneStepAbove`; step 4: a bound on `C` at
 weak coupling), and the invariance of `defW` under the renormalisation of a weight.
+
+## 56. The defect as a Wick angle, the climb by gluing, and a quark's pair as a sum of squares, 2026-12-27
+
+Tom: "so what if we just keep going like the scritpt says 32 and cycle up where is the mass gap comming from", "with this gluing doubling and if we assume plank little blackhole", "like eventually we need to get to
+a pion quark", "the defect grows", "and it will correspond to the wick rotation angle off", "and the base state of the grassmaninan, to e8 roots lissi", "and there you go exactly". Lean:
+`Vendor/Whole/Dec27/DefectClimb/{Climb, QuarkPair}.lean`, `RH.DefectClimb` and `RH.QuarkPair`, 36 theorems with `#print axioms`, standard.
+
+**What was there, under other names.** `touch` on the rungs, 0 at the bottom (`touch_two`) and `m = r₊ − r₋` of them out for light at rung `2m + 2` (`photon_touches_eq_gap`); `ergo_touch`, `a cosh y = M`; the Wick angle of
+a step (`WickAngle.tan_wickAngle`); `rotEnergy` and `wickEnergy`; the doubling map and its bounded set (`DoublingJulia`); `long_range_decay`; `OneStepAbove`. For quarks nothing: the thesis's `WilsonDiracSkeleton` counts
+components, and the tree's Dirac matrices were for the free and the curved electron.
+
+**The joins.**
+- *Defect, touch and Wick angle are one number.* `r₊ − r₋ = 2a sinh off = 2a tan (wickAngle q)`, `M = a cosh off`, `off` the touch (`defect_eq`, `mass_eq`, `rung_hole`, `defect_wickAngle`). One polynomial
+  `r² − 2a cos θ r + a²` has matter on the circle at real `θ` and the horizons at `θ = i · off` (`wick_roots`, `turning`, `horizons_wick`). The gap of a step is `4(M − a)` (`gap_defect`).
+- *Gluing.* `2M/a ↦ (2M/a)² − 2`, `DoublingJulia`'s map, doubles the angle (`climb`); the extremal hole is the one that stays (`stays_iff`), any other passes every size (`climb_escapes`). Over a block of `2^n` gluings matter falls behind
+  light by `e^{−2^n off}` (`matter_block`): the block's mass is the angle after the climb.
+- *The glue field.* `OneStepAbove`, read in the angle: the fine lattice has at least the share `κ` of what the hole's climb gives (`glue_climb`). Hypothesis named, not proved; §55 gives its purity form.
+- *Base state to `E₈` to Lisi.* The bottom rung has defect 0, rung 8 has 3, and light on `E₈` sits three touches out (`e8_three_out`). One of the four planes of a step out of `E₈` is the extremal hole (`e8_holds_base`). The
+  glued seed carries Lisi's triality as the column shift of its halves, with the roots `48 + 3 · 64` (`seed_to_lisi`).
+- *A quark on the tree's links.* `dirac m r U` on `LatticeConfig N L`; its matrices are the tree's after the Wick rotation (`eg`). `γ₅Dγ₅ = D†` (`dirac_mirror`) makes the way back the mirror of the way there, so the `γ₅` pair's signal is
+  `Σ|S|²` (`pion_sum_of_squares`), the largest of all unitary spin pairs at every configuration and after every average (`pion_dominates_average`). `m > 0` gives the propagator with nothing assumed (`dirac_invertible`). The signal summed
+  over the lattice is the condensate over the quark's mass (`pion_sum_rule`), so a light quark makes a strong pair signal.
+
+**Triviality.** `horizons_exp` is a quadratic with product `a²`, `climb` is `cosh 2x = 2cosh²x − 1`, `glue_climb` is `blockRateAbove_of_oneStep` in another variable. `dirac_mirror` holds for any matrices in place of the links. The quark part is
+classical lattice field theory (Weingarten 1983), new to the tree and proved for its own objects with no hypothesis.
+
+**Not joined.** What sets the first angle: from the Planck length to a pion is 66 doublings, a first angle near `10⁻²⁰` (my arithmetic, not Lean). The condensate's lower bound (broken chiral symmetry) and the decay of the pair's signal, so no
+mass of a pion. The hole's three moving planes and Lisi's three classes, which are only counted.

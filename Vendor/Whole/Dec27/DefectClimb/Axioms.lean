@@ -1,0 +1,39 @@
+import Vendor.Whole.Dec27.DefectClimb.Climb
+import Vendor.Whole.Dec27.DefectClimb.QuarkPair
+
+#print axioms RH.DefectClimb.horizons_exp
+#print axioms RH.DefectClimb.defect_eq
+#print axioms RH.DefectClimb.mass_eq
+#print axioms RH.DefectClimb.defect_zero_iff
+#print axioms RH.DefectClimb.wick_roots
+#print axioms RH.DefectClimb.turning
+#print axioms RH.DefectClimb.horizons_wick
+#print axioms RH.DefectClimb.rung_hole
+#print axioms RH.DefectClimb.defect_wickAngle
+#print axioms RH.DefectClimb.gap_defect
+#print axioms RH.DefectClimb.climb
+#print axioms RH.DefectClimb.defect_grows
+#print axioms RH.DefectClimb.stays_iff
+#print axioms RH.DefectClimb.climb_escapes
+#print axioms RH.DefectClimb.climb_count
+#print axioms RH.DefectClimb.matter_block
+#print axioms RH.DefectClimb.glue_climb
+#print axioms RH.DefectClimb.base_rung
+#print axioms RH.DefectClimb.e8_three_out
+#print axioms RH.DefectClimb.e8_holds_base
+#print axioms RH.DefectClimb.seed_to_lisi
+#print axioms RH.QuarkPair.eg_herm
+#print axioms RH.QuarkPair.eg_clifford
+#print axioms RH.QuarkPair.hand_eg
+#print axioms RH.QuarkPair.hop_unitary
+#print axioms RH.QuarkPair.dirac_mirror
+#print axioms RH.QuarkPair.quark_mirror
+#print axioms RH.QuarkPair.dirac_det_real
+#print axioms RH.QuarkPair.dirac_invertible
+#print axioms RH.QuarkPair.pion_sum_of_squares
+#print axioms RH.QuarkPair.pion_dominates
+#print axioms RH.QuarkPair.pion_dominates_average
+#print axioms RH.QuarkPair.pion_sum_le
+#print axioms RH.QuarkPair.pion_sum_rule
+#print axioms RH.QuarkPair.dirac_gauge
+#print axioms RH.QuarkPair.pion_gauge

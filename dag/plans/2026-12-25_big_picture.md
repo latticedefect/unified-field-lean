@@ -4167,3 +4167,22 @@ the step with `C = 1` (`purityStep2D`).
 form needs only that blocking not lose the box's decay exponent, that is not raise the mass in physical units. Tom's readings,
 carried: the doubling boxes are horizons, each the billiard table of the next; a flip costs at least the gap
 (`gap_flip_le_heat` in Root II), with the quantum read as `ħ`. Not here: the step in four dimensions.
+
+### 10.86 The 27th, XIV: where the gap comes from, the climb of a small hole, and a quark's pair
+
+Tom: "where is the mass gap comming from", "with this gluing doubling and if we assume plank little blackhole", "the defect grows", "and it will correspond to the wick rotation angle off", "we need to get to a pion quark".
+`DefectClimb/{Climb, QuarkPair}` (36 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The gap is an angle.** A spinning hole is off from extremal by an angle: its horizons are `a e^{±off}`. Turn the angle into a real one and the same polynomial has its roots on a circle: that is matter, which can only turn. So light and matter are
+one equation at an imaginary and at a real angle, and what separates them is `4(M − a)` (`horizons_wick`, `turning`, `gap_defect`). At no angle, no gap: the extremal hole.
+
+**Gluing grows it.** Two blocks glued have twice the angle (`climb`). Matter's angle doubles too, but it goes round a circle and never leaves it; the hole's has nowhere to come back to (`stays_iff`, `climb_escapes`). So a gap does not have to be put in at the size where it
+is seen. Any angle, however small, becomes one, and the size where it does is fixed by how small it was.
+
+**The base.** The bottom rung is the hole at no angle; `E₈` is three defects above it, with the base state still inside it as one of its four planes, and the seed it is glued from carries Lisi's triality (`e8_three_out`, `e8_holds_base`, `seed_to_lisi`).
+
+**A quark.** On the tree's own links the quark that comes back is the mirror image of the quark that went (`quark_mirror`). So the pair's signal is a sum of squares, and no other pair of quark and antiquark can be louder at any distance (`pion_dominates_average`). Added up over all
+places it is the condensate over the quark's mass (`pion_sum_rule`): the lighter the quark, the longer its pair is heard.
+
+**What it teaches.** Two different things make something light. A glueball's mass is the angle after the climb. A pion's is not: it is small because the quark's is. Proved is that the pair dominates and what it sums to; that it has a mass at all is not. Open, and named: the glue field's one
+step (`OneStepAbove`), the condensate, and what sets the first angle.
