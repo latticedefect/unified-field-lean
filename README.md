@@ -1896,8 +1896,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   equation is on the line (`RH.GLnPolarized.zeros_on_line_of_pure`, `rankinSelberg_zeros_on_line`), and a simple pole of the
   completed self-product makes the representation irreducible (`irred_of_order`), which by Burnside (`span_range_eq_top`) is the
   hypothesis `RH.GeneralGLn.glue_unique` took (`glue_unique_of_order`). The right half of the strip is cleared by integrality,
-  the left by the mirror, which works because polarization makes the dual integral too. The realization (BLGGT) and the
-  functional equation (JPSS, Cogdell) stay hypotheses; the tree's Maass waves have no realization and are not reached.
+  the left by the mirror, which works because polarization makes the dual integral too. The realization is now Alpöge's: his
+  `Row0b` (an `ℓ`-adic representation for every regular algebraic polarized cuspidal `π` over a CM field) is restated on his own
+  files (3,437 modules, unchanged, built on our pin), his places are OpenAI's (`RH.GLnPolarized.Dict`: the valuation ring
+  `{|x| ≤ 1}` of OpenAI's prolongation carries his Frobenius and inertia), and so his representations are OpenAI's pure
+  realizations once their Frobenius roots are pure, integral and in one number field (`RH.GLnPolarized.Alpoge.row0b_isPure`).
+  Purity is Ramanujan, which his congruence method cannot see. It, the functional equation (JPSS, Cogdell) and his
+  Frobenius-at-almost-all-places step (`frob_of_props_alt`) stay hypotheses; the tree's Maass waves have no realization and are
+  not reached.
 
 ## The mathematics
 

@@ -81,6 +81,13 @@ Hecke eigenvalues are not algebraic integers and which have no `λ`-adic realiza
   is the hypothesis `hirr` of `RH.GeneralGLn.glue_unique` (`glue_unique_of_order`, `euler_factor_determined_of_order`). The two
   automorphic inputs stay hypotheses, stated as what they give: the pure realization (BLGGT) and the completion with its
   equation or its order at the pole (JPSS, Cogdell). The theorems hold over every number field.
+- **The Galois side, on Alpöge's Lean** (`Vendor/Whole/Dec27/GLnPolarized/{AlpogeDictionary, AlpogeBridge}.lean`, 18
+  declarations, standard axioms; `intake/raw/plans_2026-12-27/row0b_port/`). Over CM fields step 1 is Alpöge's
+  `UpperTheory.GalStar.Row0b` (`PropsB`: continuous, semisimple, local–global compatible away from `l`, Hodge–Tate weights,
+  crystalline over `l`), restated on 3,437 of his files. His places and OpenAI's are one (`RH.GLnPolarized.Dict`), and
+  `row0b_isPure` turns his `r` into OpenAI's `IsPure` given purity, integrality and one number field for the roots (BLGGT
+  Lemma 5.3.1(3)), his `FrobEig` at almost all places and the trace field. `PropsB` has no purity: his congruence construction
+  cannot see `|α|`, so the input left on the Galois side is Ramanujan.
 - **The tree.** `RH.GeneralGLn` (`Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralGLn.lean`) records as open "temperedness and zeros
   on the line for infinite image": the theorem gives the zeros for regular algebraic polarizable `π` (temperedness enters it as
   an input). Its part 1 is the hypothesis `hirr` of `glue_unique` and `euler_factor_determined` (image spanning all matrices,
@@ -92,5 +99,6 @@ Hecke eigenvalues are not algebraic integers and which have no `λ`-adic realiza
   not reached by this theorem.
 
 ## Cited in
-`Vendor/Whole/Dec27/GLnPolarized/` (all three files), `intake/raw/plans_2026-12-27/pole_port/NOTES.md`, `dag/STATE.md`, the joins
+`Vendor/Whole/Dec27/GLnPolarized/` (all five files), `intake/raw/plans_2026-12-27/pole_port/NOTES.md`,
+`intake/raw/plans_2026-12-27/row0b_port/NOTES.md`, `dag/STATE.md`, the joins
 record. Not cited in `LIVE_PROOF.md` or `dag/nodes.yaml`.

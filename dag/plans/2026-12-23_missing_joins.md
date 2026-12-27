@@ -3671,3 +3671,44 @@ is `26 · 3`. Per adjacent pair the gap is `270 − 78 = 192 = |W(D₄)|`. So th
 **Triviality.** The counts are of the actual frames `rFrames`, with Gram matrix `cartanD4`, and both agree with the record's
 independent Sage values. The transitivity comes from the tree's certified paths and from explicit signed permutations. The
 kernel `decide` runs only at one pair, over the 480 roots.
+
+## 85. Alpöge's `Row0b` restated on his own files, his places are OpenAI's, and his representations are OpenAI's pure realizations, 2026-12-27
+
+Tom: "do you need all of it? shouldnt don't we have this already", "can't you read it on asterism and see the graph on how it
+owrks", "Restate Row0b / Port Row0b's statement only; prove its output plus three named inputs gives IsPure".
+`Vendor/Whole/Dec27/GLnPolarized/{AlpogeDictionary, AlpogeBridge}.lean` (`RH.GLnPolarized.Dict`, `RH.GLnPolarized.Alpoge`), 18
+declarations with `#print axioms` (`Axioms/AlpogeBridge.lean`), standard axioms; Alpöge's cone in `Ports/AlpogeRow0b`
+(`intake/raw/plans_2026-12-27/row0b_port/`).
+
+**What was there.** §66 left the realization as a hypothesis and noted that Alpöge's `Row0b` states it over CM fields with "its
+tree not on disk". grh-compact's `sphericalCompat_std` (`Ports/GrhCompact`) was in the tree: Galois representations for definite
+`U(n)` with `WeilData`, no purity. Alpöge's tree has a public exact copy (tamnd/riemann-lean @54f24d40, our pin). Read through
+ASTERISM, `Row0b` is proved by Taylor's method: theta lifts, seeds from Hecke characters (class field theory, `GeoOne`),
+congruences (`CongFinOdd`), trace limits (`LimWU4`, `JointApprox`), `CoreAll`, `Row0`. The proof is 66,168 modules; the
+statement's cone, with `IsRecT` and `FrobEig`, is 3,437, and all of it builds here unchanged.
+
+**The join.** The two trees read a place of `K` in its algebraic closure differently: Alpöge by a valuation subring over a
+height-one prime (`IsPlaceOver`, `Ine`, `IsFrob A (normV w)`), OpenAI by an absolute value over an `FPlace` (`Prolong`,
+`Prolong.Inertia`, `Prolong.Arithmetic`). `vsub P := {x | P.abs x ≤ 1}` makes them one: its valuation and `P.abs` are below one at
+the same points (`valuation_le_one_iff`, `valuation_lt_one_iff`), it lies over `v` (`isPlaceOver_vsub`), `normV = q`
+(`normV_eq_q`), and OpenAI's decomposition, inertia and arithmetic Frobenius are Alpöge's (`mem_dec_of_decomposition`,
+`mem_ine_of_inertia`, `isFrob_of_arithmetic`; for the standard frame `standard_isFrob`, `standard_mem_ine`). On that dictionary,
+`isPure_of_frobEig`: a continuous `r` whose Frobenius polynomials are `∏ (X − b)` with inertia trivial (his `FrobEig`) at almost
+all places, roots pure, integral and with power sums in one number field, traces in a finite extension of `ℚ_ℓ`, has contragredient
+`IsPure (standard K)`. `row0b_isPure` applies it to the `r` of `Row0b`; `PropsB` gives the continuity.
+
+**The inputs, corrected from three to five.** Purity (Ramanujan; his literature form `GaloisRepOfPolarizedCuspidal` carries it
+as `IsGalRepOf.pure`), integrality and one number field (BLGGT), and two the statement of `Row0b` does not reach: `FrobEig` at the
+unramified places (his `UpperTheory.Gal.SV.frob_of_props_alt`, from `PropsB recT`, `Hypotheses'` and the Satake parameters, not
+ported) and the trace field (Baire, for OpenAI's `Weak`).
+
+**What it teaches.** Taylor's method builds `r` from congruences and limits of traces, which see the Frobenius polynomials modulo
+`l^k` and never the size of a root. So `PropsB` has no purity field, and the construction cannot give one: purity
+is Ramanujan, and it is the one input that §66's right half of the strip uses (integral roots of size `q^{w/2}` are what OpenAI's
+pole theorem eats). The two trees agree on everything else at a place: inertia and Frobenius are the same inequalities, one in a
+valuation, one in an absolute value.
+
+**Not trivial.** `IsPure` is OpenAI's structure on `FPlace K` and `Prolong.canon`; the hypotheses are Alpöge's on height-one
+primes and valuation subrings, and the content is the dictionary. The hypotheses are satisfiable (`r = 1`, `B` all ones, `w = 0`).
+
+---

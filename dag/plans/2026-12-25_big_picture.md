@@ -4641,3 +4641,26 @@ D4D16, D4Theta}` (79 theorems, standard axioms, built under memguard).
   excess: `((τ(p) − 1)(1 + p + p² + p³) + p⁷ − p⁵) · 5160960` at every odd prime. At 3 that excess, `61848944640`, is
   already a theorem.
 - *Open:* the Ikeda eigenvalue at `p ≥ 5`, cited.
+
+### 10.115 The 27th, XLIII: Alpöge's Galois representations are OpenAI's pure realizations, up to Ramanujan
+
+Tom: "Restate Row0b / Port Row0b's statement only; prove its output plus three named inputs gives IsPure"; on the build, "can
+we jack it up please". `GLnPolarized/{AlpogeDictionary, AlpogeBridge}` (18 declarations, standard axioms); Alpöge's statement
+cone, 3,437 of his files unchanged, in `Ports/AlpogeRow0b`.
+
+**The two trees meet at a place.** Alpöge reads a place of `K` in `K̄` as a valuation subring, OpenAI as an absolute value.
+- *The dictionary.* The ring `{x : |x|_P ≤ 1}` of OpenAI's prolongation lies over the same prime, has `normV = q`, and carries
+  OpenAI's inertia and arithmetic Frobenius into Alpöge's `Ine` and `IsFrob`: the definitions are the same inequalities.
+- *The bridge.* So a representation with Alpöge's `FrobEig` at almost every place, with roots pure, integral and in one number
+  field, is OpenAI's `IsPure` (`isPure_of_frobEig`), and `row0b_isPure` applies this to the representations of his `Row0b`
+  for every regular algebraic polarized cuspidal `π` over a CM field. §10.96's realization hypothesis is now his theorem plus
+  the root conditions.
+
+**What it teaches.**
+- *Purity is the one thing congruences miss.* Taylor's method makes `r` as a limit of traces of representations built from
+  Hecke characters; congruences see Frobenius polynomials modulo `l^k`, never `|α|`. `PropsB` has no purity, and it is exactly
+  purity that OpenAI's pole theorem needs to clear the right half of the strip. The input left is Ramanujan for `π`.
+- *Open:* Ramanujan (his `IsGalRepOf.pure`), `FrobEig` at almost all places (his `frob_of_props_alt`, not ported), the trace
+  field (Baire), the functional equation (JPSS, Cogdell).
+- *The build.* The cap of two modules per lake call was the whole of the slowness: at lake's own width the cone went at about
+  125 modules a minute with 9 GB still free.

@@ -105,6 +105,19 @@ lean_lib «OpenaiYmPort» where
   leanOptions := #[⟨`maxHeartbeats, (0 : Nat)⟩, ⟨`maxRecDepth, (4096 : Nat)⟩]
 
 
+/-- Levent Alpöge's tree (alpo.ge, 2026-11-20; the exact copy tamnd/riemann-lean @54f24d40, `lean/src`; Lean v4.33.1, Mathlib
+0df444a, this pin; no licence file, copyright stays with the author, `Ports/AlpogeRow0b/NOTICE.md`): the import cone of the
+statement of `UpperTheory.GalStar.Row0b` (`TypeConditions/WeightsConjBis`), of `UpperTheory.Zero.LLC.IsRecT`
+(`LocalLanglands/IsRecTOfIsRec`) and of `UpperTheory.V.Af.FrobEig` (`BlochKatoSelmerVanishes`), 3,437 modules under their
+own names, not the proof of `Row0b` (Tom 2026-12-27: "Port Row0b's statement only"). Options are the tree's lakefile's. Notes:
+intake/raw/plans_2026-12-27/row0b_port/NOTES.md. -/
+lean_lib «AlpogeRow0b» where
+  srcDir := "Ports/AlpogeRow0b"
+  globs := #[.submodules `Development, .submodules `Formalism, .submodules `Lemmata, .submodules `ReciprocityTheory]
+  leanOptions := #[⟨`autoImplicit, false⟩, ⟨`relaxedAutoImplicit, false⟩, ⟨`maxSynthPendingDepth, (3 : Nat)⟩,
+    ⟨`pp.unicode.fun, true⟩, ⟨`maxHeartbeats, (4000000 : Nat)⟩]
+  moreLeanArgs := #["--tstack=400000"]
+
 lean_lib «Theorems» where
   globs := #[.andSubmodules `Theorems]
 
