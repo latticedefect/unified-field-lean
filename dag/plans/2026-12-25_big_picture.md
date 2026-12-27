@@ -4011,3 +4011,18 @@ the `(111)` axis (`avg_colour`); on the kernel, the colour charge, triality is t
 `E₈` is positive definite, so this time is Euclidean; the Lorentzian sign comes with `U` in `E₈ ⊕ U`. That observed spacetime is
 this image is the reading of Tom's "4d is the projection into time", not a theorem; the icosian fold onto four dimensions is the
 other candidate and is not stated here.
+
+### 10.79 The 27th, VII: ℓ² over the zeros is the completion of OpenAI's H¹
+
+Tom: "do both", on complex pulses and the conjugate pairing. `SyntheticRR/Density.lean`, 20 theorems, standard axioms.
+
+**Both densities.** The vectors of the pulses, their transforms at the zeros weighted by `√m_ρ`, span a dense subspace of
+`ℓ²` over the zeros once complex combinations are allowed (`h1Span_dense`): the tree's localization theorem
+(`ConnesRZ.coefficient_energy_localization`) makes a complex test function that takes any value at one zero and has as little
+energy as wanted at the others, and its real and imaginary parts are pulses. With real pulses alone the vectors satisfy
+`f(ρ̄) = conj f(ρ)`, because zeros pair under conjugation with equal order (the tree's `Zeta23.analyticOrderAt_zeta_conj`), and
+they are dense in exactly that paired subspace (`realSpan_closure`), by projecting the complex approximations with `(1 + J)/2`.
+
+**What it teaches.** The Hilbert–Pólya operator of 10.77 is the generator of Frobenius on the completion of OpenAI's `H¹`
+itself, not on a larger space: complexified, the cohomology fills `ℓ²` over the zeros, and its real form is the half fixed by
+conjugation, where each pair `ρ, ρ̄` is one plane and the Frobenius flow turns it (`flowOp_Jop`).

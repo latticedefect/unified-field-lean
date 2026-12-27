@@ -2277,3 +2277,34 @@ definite, so this time is Euclidean (Wick-rotated); the Lorentzian sign enters w
 
 Not joined: the icosian fold of `E₈` onto four dimensions, the other candidate for the projection; whether the `(111)` time
 of the crystal and the node's time are one time after the Wick rotation.
+
+## 49. `ℓ²` over the zeros is the completion of OpenAI's `H¹`: complex pulses, and real pulses with the pairing, 2026-12-27
+
+Tom, on the two ways to make the pulses' vectors dense (complex pulses, or the pairing of each zero with its conjugate): "do
+both". Lean: `Vendor/Whole/Dec27/SyntheticRR/Density.lean`, 20 theorems, standard axioms, `Axioms/Density.lean`.
+
+**Found first.** The localization was in the tree: `ConnesRZ.coefficient_energy_localization` (Prove2me): for a finite set `S`
+of critical zeros, prescribed values `a` of Connes's transform on `S` and any `ε > 0`, a smooth compactly supported complex
+test `g` with `ĝ = a` on `S` and `Σ_{ρ ∉ S} m_ρ |ĝ(ρ)|² < ε`. The pairing was in the tree too: `Zeta23.analyticOrderAt_zeta_conj`
+(the order of `ζ` at `ρ̄` is its order at `ρ`), with Mathlib's `riemannZeta_conj`.
+
+**Complex.** Split a localized `g` into real and imaginary parts, `ĝ = ĝ₁ + i ĝ₂` (`mellinHat_re_im`); each part times `e^{−t/2}`
+is a real pulse, and `U(e^{−t/2} g₁) + i U(e^{−t/2} g₂)` has coordinates `√m_ρ ĝ(ρ)`. With `S = {ρ₀}`, `a = c/√m₀`, the
+distance to `c δ_{ρ₀}` is the square root of the off-energy, below `ε` (`single_mem_closure`). A submodule whose closure holds
+every unit vector is dense (`dense_of_singles`), so the `ℂ`-span of the pulses' vectors is dense in `ℓ²(Z)` (`h1Span_dense`,
+outright `h1Span_dense_sac`).
+
+**Real, with the pairing.** `ρ ↦ ρ̄` permutes the zeros and keeps their orders (`conj_mem_zeros`, `zconjEquiv`,
+`multiplicity_zconj`). `J f(ρ) = conj f(ρ̄)` is a conjugate-linear isometric involution of `ℓ²(Z)` (`Jop_smul`, `norm_Jop`,
+`Jop_Jop`), continuous, so its fixed set is closed (`isClosed_pairedSet`). A real pulse has `P(ρ̄) = conj P(ρ)` (`laplace_conj`),
+so its vector is fixed (`Jop_h1Vec`), and so is the `ℝ`-span (`realSpan_subset_paired`). The projection `R = (1 + J)/2` has
+norm at most one (`norm_Rop_le`), fixes the paired subspace (`Rop_paired`) and sends `c v` to `(Re c) v` for a fixed `v`, so it
+maps the `ℂ`-span into the `ℝ`-span (`R_mem_realSpan`). Hence for `f` paired and `b` in the `ℂ`-span within `ε`,
+`‖f − R b‖ = ‖R(f − b)‖ < ε`: the closure of the `ℝ`-span is exactly the paired subspace (`realSpan_closure`, outright
+`realSpan_closure_sac`).
+
+What it teaches: the space the Hilbert–Pólya operator of §47 acts on is the cohomology itself, completed. Complexified, `H¹`
+fills `ℓ²` over the zeros; the real pulses fill the half where the coordinate at `ρ̄` is the conjugate of the coordinate at
+`ρ`, the functional equation's reflection `ρ ↦ ρ̄ = 1 − ρ` on the line read as a real structure. The generator `A` (times `i`)
+commutes with `J` up to sign, since `γ_{ρ̄} = −γ_ρ` (`ordinate_zconj`), so the Frobenius flow `e^{iuA}` commutes with `J`
+(`flowOp_Jop`) and preserves the real form: on each conjugate pair it is a rotation.
