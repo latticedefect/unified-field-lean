@@ -4588,3 +4588,18 @@ a whole number at least 2 (`tower_light`). A loop has a whole number too: `2^K �
 
 **What is not proved.** Anything better. This is the oldest floor there is, Liouville's; the tree's abc already does better, and a floor that loses only a
 power of `K` is still open.
+
+### 10.112 The 27th, XL: orbits and spins at the bottom
+
+Tom: "there is no wave down here is all plank orbits spins think about that", "the primes pile up to glueballs", "trust me chase this.. I can see it". `PrimeOrbits/` (98 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The picture.** At the bottom there is no wavelength, only links that carry spin or do not. The least spin is ½, two states. Gauss's law says a line of spin cannot stop, so the lines close, and each closed line is an orbit.
+
+**What is proved.** For the part of a time step that turns the links, at every coupling and in every volume, the lightest orbit is the square of four links (`first_orbit`); no gauge invariant state is lighter (`orbit_floor`), and any closed line that uses no link twice weighs its length (`steps_loop`). A twist of the torus has to be carried through every layer, so it weighs at least the
+side of the torus, and the straight line around it weighs exactly that (`first_twist`). All of this sits inside the tree's own 4D transfer kernel (`kinetic_eq`).
+
+**Where the picture stops.** The plaquettes of space let the orbits slide and join. With them in, every excited state still pays the lightest orbit (`excited_le`), but the vacuum pays too, and what it pays grows with the volume (`mass_ge`, `vacuum_le`). The gap is the difference of the two, and that difference is not bounded here.
+
+**The primes.** A line that never turns back has 5 ways on at each step. The product over the primitive orbits then blows up when the weight of a link reaches `1/5`. For one step of time that is `β = 0.82`, and the measured coupling where `SU(2)` deconfines is 0.87. For two steps and more it is wrong, for the reason just given.
+
+**What is not proved.** The mass gap; a mass for a glueball at weak coupling; any tie between the primes of arithmetic and the masses of the measured spectrum.

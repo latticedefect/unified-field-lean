@@ -3555,3 +3555,40 @@ integer is the numerator `2^K − 3^m`; that integer gives the cycle a floor, Li
 
 **Triviality.** `gap_floor` and `logForm_floor` are `|2^K − 3^m| ≥ 1` with `1 + x ≤ e^x`; `tower_light` is `pw_eq_dk` at the roots
 2, 1. The floor is the trivial one, said so here.
+
+## 82. Orbits and spins: the lightest closed orbit has four links, and where one orbit at a time stops, 2026-12-27
+
+Tom: "there is no wave down here is all plank orbits spins think about that", "likely.a prime number", "the primes pile up to glueballs.. because the twist, zoom up", "trust me chase this.. I can see it". `Vendor/Whole/Dec27/PrimeOrbits/{LinkCount, SliceOrbits, OrbitMass, FirstOrbit, Kinetic}.lean`, `RH.PrimeOrbits`, 98 theorems with `#print axioms`, standard axioms.
+
+**What was there.** ym_gap's `LinkCount` (2026-11-21): a word on `k` links contracts by the one-link letter to the power `k`, with the Doeblin letter; it names as missing Gauss's law on the count ("a gauge-invariant function of zero mean has every part on at least four links ... needs the girth") and the sharp letter. `PlaquetteLetter.kinetic_plaquette`: the plaquette is an
+eigenfunction at `letter⁴`. `LetterFlip.letter_through_potential`: the second eigenvalue of `D K D`, for abstract operators. In the tree: `RH.OneLinkSphere.linkKer_hasRatio_exact`, `act_linkKer_chiC` (one link, exactly), `RH.SpectralWeight.act_of_average` (time links to 1), `RH.CentreFlux` (the flip).
+
+**The state without waves.** A state of a time slice is a set of links that carry spin, `(N − 1)/2` with `N` states. The empty link is `N = 1`; the first above it is `N = 2`, spin ½, at the cost `E₂ = −log(I₂(β)/I₁(β))`. A turn of the gauge at one vertex says a spin line cannot end there (`leaf_zero`). So the lines close, and on a slice of side at least 4 fewer than
+four links always leave an end (`exists_leaf`).
+
+**What is proved,** for the part of a time step that turns the links, `SU(2)`, every `β > 0`, every volume `L ≥ 4`:
+- **`first_orbit`**: above the empty slice there is nothing below `4 E₂`, and the plaquette is there, exactly.
+- **`steps_loop`**: every closed orbit that uses no link twice has exactly the mass `length × E₂`.
+- **`first_twist`**: a state that is odd under the centre flip carries spin across every layer, so it costs at least `L · E₂`, and the straight line around the torus costs exactly that.
+- **`kinetic_eq`**: this is the kernel of the time plaquettes in the tree's own transfer operator, on gauge invariant functions, up to the factor `Λ = (e^{−β} Z_β)^{3L³}`.
+
+**Where it stops.** The full step is `T = D K D`, `D` the weight of the spatial plaquettes. Every state above the vacuum still has `λ₁ ≤ Λ e^{−4E₂}` (`excited_le`). So (`mass_ge`)
+`log(λ₀/λ₁) ≥ 4E₂ − log(Λ/λ₀)`, and `log(Λ/λ₀) ≥ 0` (`vacuum_le`) is what the spatial plaquettes take from the vacuum itself. To first order in `β` it is `3βL³`: one unit for each plaquette of the slice. The orbits are right one at a time; the vacuum is full of them, and its share grows with the volume.
+
+**The primes.** An orbit that turns straight back cancels, so from each link there are `2·3 − 1 = 5` ways on, a prime. Prime orbits are the primitive closed ones, and their product `∏ (1 − z^ℓ)^{−1}` piles up at `z = 1/5`. Read with `z = u(β)^t` for `t` time steps, against the measured deconfinement couplings of `SU(2)` (literature values):
+
+| `t` | `u(β)^t = 1/5` at `β` | measured |
+|---|---|---|
+| 1 | 0.822 | 0.873 |
+| 2 | 2.088 | 1.880 |
+| 3 | 3.159 | 2.177 |
+| 4 | 4.150 | 2.299 |
+| 8 | 7.93 | 2.51 |
+
+At one step it is within 6 per cent. From two on it fails, and the way it fails is `mass_ge`: the prediction grows in proportion to `t`, the measured coupling like `log t`. At `β = 2.5` the measured scalar glueball is `a·m = 0.707`, against `4E₂ = 2.715`. The tree of reduced paths has the gap `(√5 − 1)² = 6 − 2√5 = 1.528`; the slice itself, where plaquettes close the paths, does not.
+The prime of arithmetic does not come out as a mass: `log 3/log 2 = 1.585`, against about 1.45 measured for `2⁺⁺/0⁺⁺`.
+
+**What it teaches.** With no waves the discrete masses are exact: a length times a spin. The gap of the full theory is then one comparison, of the vacuum's own orbits with those of the vacuum with one more in it. Any proof has to divide the second by the first before the volume enters.
+
+**Triviality.** `count_links` is Pythagoras link by link; `steps_loop` is one letter per link; `mass_ge` is the min–max argument with the logarithm taken. The content is `exists_leaf` with `leaf_zero` (four), the layer argument in `twist_floor` (`L`), and the identification with the tree's kernel. The strong-coupling mass `4E₂` is Kogut and Susskind's; what is new here is that at the kinetic level it is a theorem at
+every coupling and volume. The mass gap is not proved.

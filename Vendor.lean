@@ -13822,6 +13822,12 @@ import Vendor.Whole.Dec27.OwnTorus.Converse
 import Vendor.Whole.Dec27.OwnTorus.Visible
 import Vendor.Whole.Dec27.OwnTorus.Readings
 import Vendor.Whole.Dec27.OwnTorus.Axioms
+import Vendor.Whole.Dec27.PrimeOrbits.Axioms
+import Vendor.Whole.Dec27.PrimeOrbits.FirstOrbit
+import Vendor.Whole.Dec27.PrimeOrbits.Kinetic
+import Vendor.Whole.Dec27.PrimeOrbits.LinkCount
+import Vendor.Whole.Dec27.PrimeOrbits.OrbitMass
+import Vendor.Whole.Dec27.PrimeOrbits.SliceOrbits
 import Vendor.Whole.Dec27.BW32Clifford.Cube
 import Vendor.Whole.Dec27.BW32Clifford.KochVenkov
 import Vendor.Whole.Dec27.BW32Clifford.ConstructionD
