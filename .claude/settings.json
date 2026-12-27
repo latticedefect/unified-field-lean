@@ -1,1 +1,26 @@
-{}
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__lean-lsp__lean_(diagnostic_messages|goal|term_goal|multi_attempt|run_code|build|profile_proof|verify|code_actions|hover_info|completions|file_outline|minimal_hypotheses|references|declaration_file|get_widgets|get_widget_source)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/lean_guard.sh\" hook",
+            "timeout": 20
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "sh \"$CLAUDE_PROJECT_DIR/scripts/lean_guard.sh\" hook",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

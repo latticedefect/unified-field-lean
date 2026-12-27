@@ -4,7 +4,7 @@
       "type": "stdio",
       "command": "uv",
       "args": ["run", "--script", "${CLAUDE_PROJECT_DIR:-.}/scripts/lean_lsp_tree.py"],
-      "env": {}
+      "env": {"LEAN_LSP_MAX_OPEN_FILES": "1"}
     }
   }
 }
