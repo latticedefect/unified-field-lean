@@ -4470,7 +4470,7 @@ Tom: "is this the right way to do it seths work and maybe garbage", "does it res
 **Seth's criterion.** It asks one box to be nearly pure. Read at weak coupling it is a poor target: the box has a side exponential in `β` and one number hides every scale. But it is made of partition functions only, and OpenAI's blocking keeps those exactly. It can be put on two cubes, which is all their
 lattice has (`smallBox_iff_cubeDefect`), and then the gap it gives has a size in blocked units that does not depend on how fine the lattice is (`blocked_gap`). Our own bond-moving form of the 27th (`SameTable.Purer`) is the worse one: it throws away a free energy at each site and has to get it back.
 
-**Where that leaves the problem.** The coupling's fall from the fine lattice down to `bar` is OpenAI's theorem. Two things are open: the two volumes have to share one bare coupling, and at `bar`, above 650000, two cubes of the blocked theory have to pass. The mass gap is not proved.
+**Where that leaves the problem.** The coupling's fall from the fine lattice down to `bar` is OpenAI's theorem. Two things are open: the two volumes have to share one bare coupling (not needed after all, 10.105), and at `bar`, above 650000, two cubes of the blocked theory have to pass. The mass gap is not proved.
 
 ### 10.103 The 27th, XXXI: the amplituhedron of a block
 
@@ -4498,6 +4498,20 @@ exactly what is missing, `2^K/3^m` (`heatFig_class`), and for the hole that miss
 
 **What is not proved.** That the heat cannot be too small. Each `+1` carries at most `1 + 1/(3n)`, so a loop with little heat has to be made of large numbers;
 how little heat there can be is the open question.
+
+### 10.105 The 27th, XXXIII: the gap of a torus from that torus alone
+
+Tom: "go please", to one coupling for two volumes. `OwnTorus/{Blocking, Overlap, SliceLaw, OwnTorus, Converse}` (41 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The question.** The test for a gap compared two boxes at one coupling, and OpenAI's exact blocking gives each box its own coupling.
+
+**The answer.** One box is enough. A torus twice as long in time is an average over the torus itself: this is an identity of Seth's (`kernel_midSlice_hellinger_identity`). Take the torus, and look at one time slice and the slice halfway round. If they are nearly independent, the torus has a gap (`own_torus_gap`). If the
+torus is pure enough at its own period, they are nearly independent (`dep_le_purity`). No second volume enters, so there is no second coupling to match.
+
+**Why it is the better form.** Two partition functions each carry a free energy as large as the box, and it has to cancel almost exactly. The dependence of two slices carries none. And an exact blocking hands it down level by level, with one error for each level (`gap_from_bottom`).
+
+**What is not proved.** That the two slices are nearly independent for Wilson's theory at weak coupling. It is now two statements about one torus at a time: at the bottom of the blocking, where every volume has the same coupling, two far slabs are nearly independent; and no step of the blocking lets far slices see each other.
+The mass gap is not proved.
 
 ### 10.106 The 27th, XXXIV: the canonical form on the blocks
 

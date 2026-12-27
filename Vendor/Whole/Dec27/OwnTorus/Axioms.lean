@@ -1,0 +1,44 @@
+import Vendor.Whole.Dec27.OwnTorus.OwnTorus
+import Vendor.Whole.Dec27.OwnTorus.Converse
+
+#print axioms RH.OwnTorus.Mixed.mono
+#print axioms RH.OwnTorus.abs_integral_le_one
+#print axioms RH.OwnTorus.int_bdd
+#print axioms RH.OwnTorus.pull_le
+#print axioms RH.OwnTorus.pull_meas
+#print axioms RH.OwnTorus.mixed_of_blocked
+#print axioms RH.OwnTorus.mixed_chain
+#print axioms RH.OwnTorus.iter_eq
+#print axioms RH.OwnTorus.trZ_eq
+#print axioms RH.OwnTorus.cont_jointD
+#print axioms RH.OwnTorus.cont_margD
+#print axioms RH.OwnTorus.cont_gap
+#print axioms RH.OwnTorus.cont_inner
+#print axioms RH.OwnTorus.iter_pos'
+#print axioms RH.OwnTorus.trZ_pos'
+#print axioms RH.OwnTorus.margD_pos
+#print axioms RH.OwnTorus.margD_int
+#print axioms RH.OwnTorus.iter_sq
+#print axioms RH.OwnTorus.jointD_int
+#print axioms RH.OwnTorus.jointD_symm
+#print axioms RH.OwnTorus.dep_nonneg
+#print axioms RH.OwnTorus.purity_ge
+#print axioms RH.OwnTorus.ratio_of_purity
+#print axioms RH.OwnTorus.iterV_single
+#print axioms RH.OwnTorus.twoPoint
+#print axioms RH.OwnTorus.weight_int
+#print axioms RH.OwnTorus.law_mean
+#print axioms RH.OwnTorus.pair_meas
+#print axioms RH.OwnTorus.trZ_wilson
+#print axioms RH.OwnTorus.pair_mean
+#print axioms RH.OwnTorus.pairLaw_mean
+#print axioms RH.OwnTorus.sign_aux
+#print axioms RH.OwnTorus.dep_le
+#print axioms RH.OwnTorus.own_defect_le
+#print axioms RH.OwnTorus.own_period_log
+#print axioms RH.OwnTorus.own_torus_gap
+#print axioms RH.OwnTorus.own_torus_rate
+#print axioms RH.OwnTorus.gap_from_bottom
+#print axioms RH.OwnTorus.sq_le_form
+#print axioms RH.OwnTorus.form_le_hs
+#print axioms RH.OwnTorus.dep_le_purity

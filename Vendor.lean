@@ -13814,6 +13814,12 @@ import Vendor.Whole.Dec27.DefectClimb.TypicalFlux
 import Vendor.Whole.Dec27.DefectClimb.TypicalFlat
 import Vendor.Whole.Dec27.DefectClimb.TwoCubes
 import Vendor.Whole.Dec27.DefectClimb.Axioms
+import Vendor.Whole.Dec27.OwnTorus.Blocking
+import Vendor.Whole.Dec27.OwnTorus.Overlap
+import Vendor.Whole.Dec27.OwnTorus.SliceLaw
+import Vendor.Whole.Dec27.OwnTorus.OwnTorus
+import Vendor.Whole.Dec27.OwnTorus.Converse
+import Vendor.Whole.Dec27.OwnTorus.Axioms
 import Vendor.Whole.Dec27.BW32Clifford.Cube
 import Vendor.Whole.Dec27.BW32Clifford.KochVenkov
 import Vendor.Whole.Dec27.BW32Clifford.ConstructionD

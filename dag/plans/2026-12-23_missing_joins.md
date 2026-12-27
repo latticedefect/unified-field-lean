@@ -3235,7 +3235,7 @@ block does not depend on the block (`blocked_gap`).
 floor of `WeakCoupling/NextSpacing` is for another quantity, the variance of a twist current in the original measure, and is not needed for that.
 
 **What is open.**
-1. One coupling for two volumes. Their bare coupling is tuned volume by volume (`PLAN.md` F6), so the exact identity compares two cubes at couplings that may differ, by at most twice the sum of the drifts (`FamilyDoubling.beta_sub_le`).
+1. (Settled in §75: the second volume is not needed.) One coupling for two volumes. Their bare coupling is tuned volume by volume (`PLAN.md` F6), so the exact identity compares two cubes at couplings that may differ, by at most twice the sum of the drifts (`FamilyDoubling.beta_sub_le`).
 2. The bottom. Their blocking stops at `bar > 650000` (`ReferenceCoupling.calibrated_bar_gt`), which is still weak coupling. Nothing bounds the two cubes there.
 
 **What it teaches.** The criterion is a poor thing to attack at weak coupling and a good thing to carry: it is made of the one quantity that blocking preserves. The work is at the bottom of the blocking, not at the top.
@@ -3320,6 +3320,31 @@ carry is the linear form in two logarithms.
 **Triviality.** `stepFig_possible` is the telescoping product of a closed orbit; the content is the split `stepFig_eq` and the
 class `3^m/2^K`. `naiveFig_impossible` uses `3^m < 2^K` from the cycle. `cycle_hole` is `every_staircase_is_a_hole` at
 `S = 2^K/3^m`, an existence statement.
+
+## 75. One coupling for two volumes: the second volume is not needed, 2026-12-27
+
+Tom: "go please", to the first open item of §72. `Vendor/Whole/Dec27/OwnTorus/{Blocking, Overlap, SliceLaw, OwnTorus, Converse}.lean`, `RH.OwnTorus`, 41 theorems with `#print axioms`, standard axioms.
+
+**The obstruction.** The one-box criterion compares `Z` on two volumes at one coupling. OpenAI's blocking is exact on each cube of its family, and tunes the bare coupling of each volume by itself. ym_gap had both halves of the trouble: `FamilyDoubling.nativeDefect_eq_level0` is an exact identity at two couplings, and
+`PeriodRate.lean` notes that the doubled torus `2L × L³` is not in the family, so `History.partition_eq` does not reach it. Making the two couplings agree does not look like the way. A mismatch `δβ` costs `δβ` times the volume, so the two would have to agree to `1/L⁴`, and OpenAI's step fixes the coupling only up to a drift
+(`YM/PCalc/Band.lean`, `Directed.Move`: within 1 of a number that does not depend on the volume).
+
+**The join.** Seth's packet has an identity that ym_gap does not use: for a positive symmetric kernel, `1 − Z(4m)/Z(2m)²` is an average, over two independent points of the cycle of `2m` steps, of the Hellinger distance between the laws of the point opposite (`kernel_midSlice_hellinger_identity`). The longer cycle is read off the
+shorter one. So the door that ym_gap has, the time defect of each torus of the family at its own period and its own coupling (`PeriodRateConnected.PeriodRateAt`), becomes a statement about that torus only.
+
+**What is proved.**
+- The law of the slices at the times `0` and `L/2` of Wilson's `(ℤ/L)⁴` has the density `K_{L/2}(x, z)²/Z` (`pair_mean`), for any function of the pair.
+- If they are within `ε` of independent, `2 log Z(L⁴) − log Z(2L, L³) ≤ 4ε` (`own_period_log`), and for `ε < 1/4` the torus has a gap, `r^L = 2ε/(1 − 2ε)` (`own_torus_gap`). `SU(N)`, every `β ≥ 0`, every even `L`.
+- With `ε = C e^{−ΔP}` at `L = bP` the gap in units of the block `b` is `Δ − log(4C)/P`, whatever `b` is (`own_torus_rate`).
+- The condition is necessary up to a square root (`dep_le_purity`), so nothing has been asked beyond the purity of the torus.
+- An exact blocking of the one torus carries `ε` up with three times the leak of each step (`mixed_of_blocked`, `gap_from_bottom`).
+
+**What is asked now.** `ε₀`: two far slabs of the blocked field at the reference level are nearly independent, with a rate in the period, uniformly in the cutoff. There every volume has the coupling `bar` (`ReferenceLevel.lean`, `reference_coupling`). And the leaks: given the blocked field, fine slices far apart are nearly independent
+and see only the blocked field near them. These are close to the inputs of ym_gap's line B (`ReferenceGap`, the conditional and the projected decay), read in total variation on whole slices. Neither is proved at weak coupling. The mass gap is **not proved**.
+
+**What it teaches.** A comparison of two partition functions carries the free energy of both, and has to cancel it to one part in the volume. A dependence inside one state carries no free energy at all. That is why the coupling has to match in the first and not in the second.
+
+**Triviality.** `own_torus_rate` and `gap_from_bottom` are bookkeeping. The content is `purity_ge` with `pair_mean`, and the converse. The join to OpenAI's `History` is in words: their modules are not at our pin.
 
 ## 76. The canonical form on the blocks: positive, with poles only at the edges, 2026-12-27
 
