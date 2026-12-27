@@ -15181,3 +15181,5 @@ import Vendor.Whole.Dec27.Collatz.CycleLog
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleLog
 import Vendor.Whole.Dec27.GLnPolarized.Join
 import Vendor.Whole.Dec27.GLnPolarized.Axioms.Join
+import Vendor.Whole.Dec27.Collatz.LogFormAbc
+import Vendor.Whole.Dec27.Collatz.Axioms.LogFormAbc

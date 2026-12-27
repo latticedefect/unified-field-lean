@@ -4407,3 +4407,15 @@ Carried along the plane it gives every link across the plane an axis, and the fl
 
 **What is not proved.** Confinement on the cube that grows with `β`, which is link 5, and so the mass gap at weak coupling. The first bound carries the volume to the fourth power. The second is itself a volume. Both count the room that every link needs, and the box without
 flux needs the same room. The next bound has to let the two cancel, and that asks for an estimate of `W/Z` that keeps `Z`.
+
+### 10.99 The 27th, XXVII: how far apart a power of 2 and a power of 3 must be
+
+Tom: "prove the linear forms in logarithms bound for 2 and 3", "you're not going to find the answer yourself you're going to need to connect hte parts of what we have", and the Bolza surface (Wikipedia). `Collatz/CycleLog.lean`, `Collatz/LogFormAbc.lean` (11 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** A power of 2 and a power of 3 are never equal, and the tree's abc, which comes from modularity, says how close they can come:
+`|2^K − 3^m|` is at least a constant times `max(2^K, 3^m)^{1 − δ}`, for every `δ > 0`. In logarithms: `|K log 2 − m log 3|` is at least a constant times
+`max(2^K, 3^m)^{−δ}` (`logForm_abc`). On a loop of the Collatz map this number is how much the loop grows on its way round, and the smallest number in the
+loop is at most `m/(3Λ)` (`cycle_least_logForm`).
+
+**What is not proved.** The sharper bound, losing only a power of `K` (Baker's). The Bolza surface does not give it: its closed geodesics have lengths at
+least `2 arccosh(1 + √2)`, while `K log 2 − m log 3` comes as close to 0 as one likes, so it is never one of them.
