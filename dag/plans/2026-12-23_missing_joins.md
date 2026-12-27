@@ -2228,7 +2228,7 @@ pulses' vectors are dense in `ℓ²(Z)`, which would make `ℓ²(Z)` the complet
 ## 48. The eight of `E₈`: three colours and time, each with a sign, and the projection into time, 2026-12-27
 
 Tom: "8d should be 6 each color + and _ and time + and -", "4d is the projection into time"; earlier the same day, "also the
-8 dimensions with 1 being time is fucking wronge". `Dec27/ColourTime/ColourTime.lean`, `RH.ColourTime`, 34 theorems, 13 with
+8 dimensions with 1 being time is fucking wronge". `Dec27/ColourTime/ColourTime.lean`, `RH.ColourTime`, 41 theorems, 19 with
 `#print axioms`, standard axioms, built under memguard.
 
 **Used by name.** Lisi's triality `RH.LisiTriality.tri`, block diagonal on the two `D₄` of `D₄ ⊕ D₄ ⊂ E₈` (doubled
@@ -2261,6 +2261,15 @@ charge, `⟨x, t x⟩ = −½ |x|²` and `|t x| = |x|` (`charge_turn`): triality
 weight plane, in each sign. `four_of_time` collects these. So triality's fixed space is four-dimensional, and its four
 directions are the two times, the node's (orthogonal to colour) and the crystal's `(111)`, each with its sign.
 
+**Wired.** The colour cycle is the shift by two of the six columns of `Gr(3, 6)`: one permutation `ρ4` of the star, on the
+frame of `E₈` and on the Plücker star seed (`colour_cycle_is_column_shift`, from `tri_bas1`, `tri_bas2`, `starVar_rot2`,
+`gr36_star`). A root of `E₈` has one sign exactly when it lies in `D₄ ⊕ D₄` (`one_sign_iff`): 48 roots, 24 in each sign; the
+other 192 have both a `+` and a `−` part, in three glue classes of 64 that triality turns (`glue_signs`, on
+`glue_root_counts`, `glueClass_tri`). The shells of `E₈` cannot tell the colours apart: for every shell and every function `g`
+of the charge, `Σ_{S_n} g(⟨y, colour c⟩)` is the same for the three colours (`colour_blind`, by `dot_tri` and
+`sum_e8ShellDbl_tri`, the invariance on which `e8_defect_eq_tau_all` rests), and the shell sums see only the triality average,
+`3 Σ_{S_n} f = Σ_{S_n} (f + f ∘ t + f ∘ t²)` (`shells_see_average`).
+
 **What it teaches.** Tom's count is the root geometry of `E₈` under the `Gr(3, 6)` triality. Two `D₄` give the sign; in each,
 the star's three legs are the colours and its centre carries time. Moving the centre by its legs separates the two pieces of
 it: a time orthogonal to colour, and the `(111)` direction of the colours, which is `RH.ColourStack`'s time. Averaging over
@@ -2276,7 +2285,9 @@ definite, so this time is Euclidean (Wick-rotated); the Lorentzian sign enters w
 `avg` is Tom's "4d is the projection into time" read as the triality average.
 
 Not joined: the icosian fold of `E₈` onto four dimensions, the other candidate for the projection; whether the `(111)` time
-of the crystal and the node's time are one time after the Wick rotation.
+of the crystal and the node's time are one time after the Wick rotation; the theta series of a colour harmonic,
+`Σ_{S_n} ⟨y, colour 0 + i · colour 1⟩⁸`, as a multiple of `τ(n)` (`harm_shell` has the null direction `e₀ + i e₁`); the
+time plane in `E₈ ⊕ U`, where the step's boost acts.
 
 ## 49. `ℓ²` over the zeros is the completion of OpenAI's `H¹`: complex pulses, and real pulses with the pairing, 2026-12-27
 

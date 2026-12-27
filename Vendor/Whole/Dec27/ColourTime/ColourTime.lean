@@ -29,6 +29,13 @@ colour crystal of `RH.ColourStack`: time along `(1, 1, 1)`, `height x` the `(111
   and the `(111)` time of the colours, each with its sign. It sends every colour to a third of the `(111)` axis
   (**`avg_colour`**). Its kernel, the colour charge, is turned by triality through `120°` (**`charge_turn`**:
   `⟨x, t x⟩ = −½ |x|²` and `|t x| = |x|`).
+* **Wired.** **`colour_cycle_is_column_shift`**: the colour cycle is the shift by two of the six columns of `Gr(3, 6)`, one
+  permutation `ρ4` (`starVar_rot2`, `gr36_star`; `tri_colour` and `tri_node` from `tri_bas1`, `tri_bas2`). **`glue_signs`**: a
+  root of `E₈` has one sign exactly when it lies in `D₄ ⊕ D₄` (`one_sign_iff`); the other 192 have both signs, in three
+  classes of 64 that triality turns (`glue_root_counts`, `glueClass_tri`). **`colour_blind`**: the shells of `E₈` cannot tell
+  the colours apart: `Σ_{S_n} g(⟨y, colour c⟩)` is the same for the three colours, by the triality invariance of shell sums
+  that `e8_defect_eq_tau_all` rests on (`sum_e8ShellDbl_tri`, `dot_tri`); **`shells_see_average`**:
+  `3 Σ_{S_n} f = Σ_{S_n} (f + f ∘ t + f ∘ t²)`, the shell sums see only the triality average.
 
 **Test for triviality.** `eight` is the star basis of `lisi_tri_eq_rot2` with each centre moved by its legs: the moved centre
 is orthogonal to the legs because the centre meets each leg with `−4` and the legs have norm `8`. That makes the frame
@@ -41,6 +48,9 @@ roots' directions and that it sends each colour onto `(1, 1, 1)`. `lift_dot_node
 definite, so this time is Euclidean (Wick-rotated); the Lorentzian sign enters with `U` in `E₈ ⊕ U` (rank 10, signature
 `(9, 1)`). That observed spacetime is the image of `avg`: Tom's "4d is the projection into time" read as the triality average.
 The other candidate, the icosian fold of `E₈` onto four dimensions, is not stated here.
+
+Not joined: the theta series of a colour harmonic, `Σ_{S_n} ⟨y, colour 0 + i · colour 1⟩⁸`, as a multiple of `τ(n)` (the
+null direction of `harm_shell` is `e₀ + i e₁`, not a colour pair); the time plane in `E₈ ⊕ U`, where the step's boost acts.
 -/
 
 set_option autoImplicit false
@@ -90,11 +100,21 @@ theorem tri_frame (σ : Fin 2) (i : Fin 4) : tri (frame σ i) = frame σ (ρ4 i)
 
 theorem tri_time (σ : Fin 2) : tri (time σ) = time σ := tri_frame σ 0
 
+/-- The colour cycle is Lisi's triality on the star basis, `tri_bas1`, `tri_bas2`: the leg `c + 1` goes to `ρ4 (c + 1)`. -/
 theorem tri_colour (σ : Fin 2) (c : Fin 3) : tri (colour σ c) = colour σ (c + 1) := by
-  fin_cases σ <;> fin_cases c <;> decide
+  have hρ : ρ4 c.succ = (c + 1).succ := by fin_cases c <;> rfl
+  fin_cases σ
+  · show tri (bas1 c.succ) = bas1 (c + 1).succ
+    rw [tri_bas1, hρ]
+  · show tri (bas2 c.succ) = bas2 (c + 1).succ
+    rw [tri_bas2, hρ]
 
 theorem tri_node (σ : Fin 2) : tri (node σ) = node σ := by
-  fin_cases σ <;> decide
+  fin_cases σ
+  · show tri (bas1 0) = bas1 0
+    rw [tri_bas1]; rfl
+  · show tri (bas2 0) = bas2 0
+    rw [tri_bas2]; rfl
 
 theorem tri_white (σ : Fin 2) : tri (white σ) = white σ := by
   fin_cases σ <;> decide
@@ -276,6 +296,78 @@ theorem four_of_time :
     (∀ x, avg x = 0 → dotQ x (triQ x) = -(1 / 2) * dotQ x x) :=
   ⟨avg_idem, fun σ => ⟨avg_time σ, avg_white σ⟩, avg_eq, avg_colour, fun x h => (charge_turn x h).1⟩
 
+/-! ## 5. Wired: the colour cycle is the column shift of `Gr(3, 6)` -/
+
+/-- **The colour cycle of `E₈` is the shift by two of the six columns of `Gr(3, 6)`.** One permutation `ρ4` of the star:
+triality on the frame of `E₈` (time fixed, colours turned), the shift `i ↦ i + 2` on the Plücker star seed
+(`starVar_rot2`), which two mutations reach from the rectangle seed (`gr36_star`). -/
+theorem colour_cycle_is_column_shift :
+    (∀ σ i, tri (frame σ i) = frame σ (ρ4 i)) ∧
+    (∀ (M : Matrix (Fin 3) (Fin 6) ℤ) i, starVar (rot2 M) i = starVar M (ρ4 i)) ∧
+    mutateList [0, 3] (grid 2 2) = Bstar :=
+  ⟨tri_frame, fun M i => starVar_rot2 M i, gr36_star⟩
+
+/-! ## 6. Wired: the glue mixes the signs -/
+
+/-- **A root of `E₈` has one sign exactly when it lies in `D₄ ⊕ D₄`**: the 48 roots of glue class `0` lie in one `D₄`,
+and every root of the three other classes has both a `+` and a `−` part. -/
+theorem one_sign_iff : ∀ y ∈ rootsDbl,
+    (glueClass y = (0, 0) ↔ ((y 0 = 0 ∧ y 1 = 0 ∧ y 2 = 0 ∧ y 3 = 0) ∨ (y 4 = 0 ∧ y 5 = 0 ∧ y 6 = 0 ∧ y 7 = 0))) := by
+  decide +kernel
+
+/-- **The glue.** `48` roots of one sign; `3 × 64` roots with both signs, in three classes that triality turns
+(`glue_root_counts`, `glueClass_tri`, `glueTurn_cycle`). -/
+theorem glue_signs :
+    (∀ y ∈ rootsDbl, (glueClass y = (0, 0) ↔
+      ((y 0 = 0 ∧ y 1 = 0 ∧ y 2 = 0 ∧ y 3 = 0) ∨ (y 4 = 0 ∧ y 5 = 0 ∧ y 6 = 0 ∧ y 7 = 0)))) ∧
+    (rootsDbl.filter fun y => decide (glueClass y = (0, 0))).length = 48 ∧
+    (rootsDbl.filter fun y => decide (glueClass y = (0, 1))).length = 64 ∧
+    (rootsDbl.filter fun y => decide (glueClass y = (1, 0))).length = 64 ∧
+    (rootsDbl.filter fun y => decide (glueClass y = (1, 1))).length = 64 ∧
+    (∀ y, InE8Dbl y → glueClass (tri y) = glueTurn (glueClass y)) :=
+  ⟨one_sign_iff, glue_root_counts.1, glue_root_counts.2.1, glue_root_counts.2.2.1, glue_root_counts.2.2.2,
+    fun _ hy => glueClass_tri hy⟩
+
+/-! ## 7. Wired: the shells of `E₈` cannot tell the colours apart -/
+
+/-- Triality keeps the dot product on the doubled `E₈` lattice. -/
+theorem dot_tri {y z : Fin 8 → ℤ} (hy : InE8Dbl y) (hz : InE8Dbl z) : tri y ⬝ᵥ tri z = y ⬝ᵥ z := by
+  obtain ⟨a0, a1, a2, a3, a4, a5, a6, a7⟩ := two_mul_tri_explicit hy
+  obtain ⟨b0, b1, b2, b3, b4, b5, b6, b7⟩ := two_mul_tri_explicit hz
+  simp only [dotProduct, Fin.sum_univ_eight]
+  have key : 4 * (tri y 0 * tri z 0 + tri y 1 * tri z 1 + tri y 2 * tri z 2 + tri y 3 * tri z 3 + tri y 4 * tri z 4 +
+      tri y 5 * tri z 5 + tri y 6 * tri z 6 + tri y 7 * tri z 7) =
+      4 * (y 0 * z 0 + y 1 * z 1 + y 2 * z 2 + y 3 * z 3 + y 4 * z 4 + y 5 * z 5 + y 6 * z 6 + y 7 * z 7) := by
+    linear_combination (2 * tri z 0) * a0 + (y 0 - y 1 + y 2 + y 3) * b0 + (2 * tri z 1) * a1 +
+      (y 0 - y 1 - y 2 - y 3) * b1 + (2 * tri z 2) * a2 + (y 0 + y 1 + y 2 - y 3) * b2 + (2 * tri z 3) * a3 +
+      (y 0 + y 1 - y 2 + y 3) * b3 + (2 * tri z 4) * a4 + (-y 4 + y 5 + y 6 + y 7) * b4 + (2 * tri z 5) * a5 +
+      (-y 4 + y 5 - y 6 - y 7) * b5 + (2 * tri z 6) * a6 + (-y 4 - y 5 + y 6 - y 7) * b6 + (2 * tri z 7) * a7 +
+      (-y 4 - y 5 - y 6 + y 7) * b7
+  linarith
+
+theorem colour_inE8 (σ : Fin 2) (c : Fin 3) : InE8Dbl (colour σ c) := by
+  have h := frame_roots σ c.succ
+  rw [mem_e8ShellDbl] at h
+  have hf : frame σ c.succ = colour σ c := by fin_cases σ <;> fin_cases c <;> rfl
+  rw [hf] at h
+  exact h.1
+
+/-- **The shells of `E₈` are colour-blind**: for every shell `S_n` and every function `g` of the charge, the sum of
+`g(⟨y, colour c⟩)` over `S_n` is the same for the three colours, by the triality invariance of shell sums that gives
+`e8_defect_eq_tau_all` (`sum_e8ShellDbl_tri`). -/
+theorem colour_blind (n : ℕ) {M : Type*} [AddCommMonoid M] (g : ℤ → M) (σ : Fin 2) (c : Fin 3) :
+    ∑ y ∈ e8ShellDbl n, g (y ⬝ᵥ colour σ (c + 1)) = ∑ y ∈ e8ShellDbl n, g (y ⬝ᵥ colour σ c) := by
+  rw [← sum_e8ShellDbl_tri n (fun y => g (y ⬝ᵥ colour σ (c + 1)))]
+  refine Finset.sum_congr rfl fun y hy => ?_
+  have hy8 := ((mem_e8ShellDbl n y).1 hy).1
+  rw [← tri_colour σ c, dot_tri hy8 (colour_inE8 σ c)]
+
+/-- **The shells see only the triality average**: `3 Σ_{S_n} f = Σ_{S_n} (f + f ∘ t + f ∘ t²)` for every `f`. -/
+theorem shells_see_average (n : ℕ) {M : Type*} [AddCommMonoid M] (f : (Fin 8 → ℤ) → M) :
+    3 • ∑ y ∈ e8ShellDbl n, f y = ∑ y ∈ e8ShellDbl n, (f y + f (tri y) + f (tri (tri y))) := by
+  rw [Finset.sum_add_distrib, Finset.sum_add_distrib, sum_e8ShellDbl_tri n f,
+    sum_e8ShellDbl_tri n (fun y => f (tri y)), sum_e8ShellDbl_tri n f, succ_nsmul, succ_nsmul, one_nsmul]
+
 end RH.ColourTime
 
 #print axioms RH.ColourTime.eight
@@ -291,3 +383,9 @@ end RH.ColourTime
 #print axioms RH.ColourTime.avg_colour
 #print axioms RH.ColourTime.charge_turn
 #print axioms RH.ColourTime.four_of_time
+#print axioms RH.ColourTime.colour_cycle_is_column_shift
+#print axioms RH.ColourTime.one_sign_iff
+#print axioms RH.ColourTime.glue_signs
+#print axioms RH.ColourTime.dot_tri
+#print axioms RH.ColourTime.colour_blind
+#print axioms RH.ColourTime.shells_see_average

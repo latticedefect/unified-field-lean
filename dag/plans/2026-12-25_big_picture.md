@@ -3989,7 +3989,7 @@ the pulses' vectors are dense in `ℓ²` over the zeros.
 ### 10.78 The 27th, VI: the eight of E₈ are three colours and time, each with a sign, and the projection into time
 
 Tom: "8d should be 6 each color + and _ and time + and -", "4d is the projection into time". `ColourTime/ColourTime.lean`
-(34 theorems), standard axioms, built under memguard.
+(41 theorems), standard axioms, built under memguard.
 
 **The eight.** `E₈` holds `D₄ ⊕ D₄`, and Lisi's triality acts on the star basis of each `D₄` as the shift by two of
 `Gr(3, 6)` acts on its star seed: centre fixed, legs cycled (`lisi_tri_eq_rot2`). Call the two `D₄` the signs, the legs the
@@ -4006,6 +4006,15 @@ time. A colour displacement `x` of that crystal, put in `E₈`, pairs with the c
 **The projection into time.** The triality average is the orthogonal projection of `ℚ⁸` onto `time ±` and `white ±`
 (`avg_eq`): four directions, the node's time and the crystal's `(111)` time with their signs. Each colour goes to a third of
 the `(111)` axis (`avg_colour`); on the kernel, the colour charge, triality is the turn by `120°` (`charge_turn`).
+
+**Wired.** The colour cycle is the shift by two of the six columns of `Gr(3, 6)`: one permutation `ρ4` of the star, on the
+frame of `E₈` and on the Plücker star seed (`colour_cycle_is_column_shift`, from `tri_bas1`, `tri_bas2`, `starVar_rot2`,
+`gr36_star`). A root of `E₈` has one sign exactly when it lies in `D₄ ⊕ D₄` (`one_sign_iff`): 48 roots, 24 in each sign; the
+other 192 have both a `+` and a `−` part, in three glue classes of 64 that triality turns (`glue_signs`, on
+`glue_root_counts`, `glueClass_tri`). The shells of `E₈` cannot tell the colours apart: for every shell and every function `g`
+of the charge, `Σ_{S_n} g(⟨y, colour c⟩)` is the same for the three colours (`colour_blind`, by `dot_tri` and
+`sum_e8ShellDbl_tri`, the invariance on which `e8_defect_eq_tau_all` rests), and the shell sums see only the triality average,
+`3 Σ_{S_n} f = Σ_{S_n} (f + f ∘ t + f ∘ t²)` (`shells_see_average`).
 
 **What it teaches.** Averaging over triality leaves four dimensions, and all four are time in one of the tree's two readings.
 `E₈` is positive definite, so this time is Euclidean; the Lorentzian sign comes with `U` in `E₈ ⊕ U`. That observed spacetime is

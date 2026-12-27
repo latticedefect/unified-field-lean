@@ -1707,7 +1707,9 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   it measures the `(111)` layer of `RH.ColourStack`'s crystal (`lift_dot_node_height`). The triality average is the orthogonal
   projection of `ℚ⁸` onto the four directions `time ±` and `(111) ±`; it sends each colour to a third of the `(111)` axis, and
   on its kernel, the colour charge, triality turns by `120°` (`four_of_time`). `E₈` is positive definite, so this time is
-  Euclidean; that the image is observed spacetime is a reading.
+  Euclidean; that the image is observed spacetime is a reading. Wired: the colour cycle is the `Gr(3, 6)` column shift
+  (`colour_cycle_is_column_shift`), the glue roots carry both signs (`glue_signs`), and every shell of `E₈` is colour-blind
+  (`colour_blind`, on `sum_e8ShellDbl_tri`).
 
 **Classical theorems that had no Lean proof.**
 
