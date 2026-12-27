@@ -15168,3 +15168,5 @@ import Vendor.Whole.Other.V319ShellCount
 import Vendor.Whole.Dec27.Collatz.CycleGap
 import Vendor.Whole.Dec27.Collatz.CycleAbc
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleAbc
+import Vendor.Whole.Dec27.Collatz.CycleLog
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleLog
