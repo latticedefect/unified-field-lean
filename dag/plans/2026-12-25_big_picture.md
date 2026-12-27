@@ -4564,3 +4564,15 @@ two places completely (`hidden_same_eff`, `hidden_not_mixed`).
 all the levels of a blocking the least one counts, and nothing adds up (`ladder`). The volume does not enter.
 
 **What is not proved.** That the states a coarse field misses have a least energy, in units of the block, and the rate at the bottom. The first is expected: what an average misses is short waves, and short waves are quick. It is not a statement in OpenAI's library or in ours. The mass gap is not proved.
+
+### 10.110 The 27th, XXXVIII: a Collatz loop on the supersingular graphs of every level
+
+Tom: "just see how I got those gaps it should be there maybe over the icosians", "Prove the class is a turn off constants, e^Λ at constants, every level". `Collatz/CycleBrandt.lean` (5 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The tree's gaps come from the supersingular graphs: at every prime level, the step at a prime `ℓ` keeps the constant pattern at `ℓ + 1`
+and every other pattern inside `2√ℓ`, by Ramanujan's bound, which the tree has with no hypothesis. A Collatz loop's number at a pattern (the ratio of the two
+roots at 2, `K` times, against that at 3, `m` times) is therefore on the unit circle for every pattern but the constant one, at every level other than 2 and
+3, and at the constant pattern it is `2^K/3^m`, the loop's heat (`brandt_cycle_class_unconditional`).
+
+**What is not proved.** That the heat stays away from 1. For a prime the constant pattern sits at `ℓ + 1` with `ℓ` at least 2; for a loop it sits at
+`2^K/3^m`, which can be as close to 1 as `e^{0.0136}`.

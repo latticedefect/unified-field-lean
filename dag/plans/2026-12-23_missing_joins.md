@@ -3493,3 +3493,39 @@ the transfer operator on a slice, or the semigroup of the limit theory, where ym
 **What it teaches.** An error that adds over the steps has to be paid at every scale. An energy does not add: the states a coarse field misses are the quick ones, and quick states do no harm to a gap.
 
 **Triviality.** `ladder` is orthogonal decomposition, `given_tilt` a line, `hidden_not_mixed` a coin. The content is `visible_or_fast` and where the estimate stops.
+
+## 80. The class of a Collatz cycle at every prime level: a turn off the constants, `e^Λ` at the constants, 2026-12-27
+
+Tom: "just see how I got those gaps it should be there maybe over the icosians", "Prove the class is a turn off constants, e^Λ at constants, every level". `Vendor/Whole/Dec27/Collatz/CycleBrandt.lean`, `RH.Collatz`, 5 theorems with `#print axioms`, standard axioms, built under
+memguard.
+
+**How the tree gets its gaps.** `RH.FltInputs.ramanujan_every_level` (`Vendor/Whole/Dec23/FltInputs/EveryLevel.lean`): at every
+prime level `p` and prime `ℓ ≠ p`, the supersingular Hecke matrix `B(ℓ)` is a `YangMills.HalfStepFamily` (Ward: `q + 1`
+half-steps from each class; Eichler's balance for the masses `1/placeWidthChar`) with the bound of Ramanujan and Deligne, with no
+Fermat input left. Its eigenvalues off the constants have `λ² ≤ 4ℓ` (`RH.FLTRamanujan.Levels.lam_sq_le_of_ramanujan_vendored`), the
+constants `ℓ + 1`, and the gap is `(√ℓ − 1)²`. The icosians carry it up the `ℤ₅`-tower over `ℚ(√5)`, `λ ↦ λ² − 2q`, floor `n` at
+`N = 2^{2·5^n}` (`RH.IcosianEveryLevel.tower_every_level`; the explainer's `p5_icosian.py`, "light's number is `N + 1`, the
+pattern's at most `2√N`").
+
+**The join.** The constants are the eigenvector with `q + 1` (`hecke_const`, from Ward). For two families with the bound at `q = 2`
+and `q = 3` and an eigenvector of both of mass zero, the class of every cycle at its roots is a turn (`family_cycle_turn`, through
+`lam_sq_le_of_ramanujan_vendored` and `RH.Collatz.rootClass_norm_of_ramanujan`); at the constants, whose roots are `2, 1` and
+`3, 1`, it is `2^K/3^m = e^Λ` (`family_cycle_light`). At every prime level `p ≠ 2, 3` the two families are `B(2)` and `B(3)`, with
+one mass (`brandt_cycle_class`), and the integrality of the degeneracy maps is the tree's
+`modularCurve_heckeAlphaCIntegral_unconditional`, `modularCurve_heckeBetaCIntegral_unconditional`, so the statement has no hypothesis
+(`brandt_cycle_class_unconditional`).
+
+**What it gives.** `RH.Collatz.wave_cycle_turn` with Ramanujan proved instead of assumed: on the Brandt graphs of every level the
+light sees a cycle as the heat `e^Λ` and every pattern sees it as a turn. The gap of the cycle, light's class against the patterns'
+circle, is `e^Λ − 1`.
+
+**What it does not give.** A floor for that gap. At a prime `ℓ` the floor `(√ℓ − 1)²` comes from `ℓ ≥ 2`, an integer; at a cycle
+light's ratio is `2^K/3^m`, which comes within `e^{0.0136}` of 1 at the comma `(19, 12)` (`RH.FifthsCircle.comma_log_bounds`). The
+floor is the lower bound for `Λ`, still open.
+
+**What it teaches.** The tree's gaps are Ramanujan (the patterns on the circle) plus integrality (light at an integer at least 2).
+A Collatz cycle keeps the first at every level and loses the second: its light sits at the ratio `2^K/3^m`.
+
+**Triviality.** `family_cycle_turn` is `lam_sq_le_of_ramanujan_vendored` twice composed with `rootClass_norm_of_ramanujan`;
+`family_cycle_light` is Ward and `rootClass_flat`. The content is that the Brandt eigenvectors of every level carry Ramanujan at 2
+and 3 at once, with one mass, so the cycle's class is a turn there with nothing assumed.

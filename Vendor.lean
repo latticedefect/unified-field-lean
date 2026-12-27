@@ -15208,3 +15208,5 @@ import Vendor.Whole.Dec27.Collatz.CycleHecke
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleHecke
 import Vendor.Whole.Dec27.Collatz.CycleWaves
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleWaves
+import Vendor.Whole.Dec27.Collatz.CycleBrandt
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleBrandt
