@@ -1787,8 +1787,19 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   (`sym_rep`), so every visible eigen-system satisfies the Frobenius equation (`rank32_visible_holonomy`) and `GlobalHolonomy` at
   rank 32 is reduced to the eigen-systems theta does not see, the Siegel side (`globalHolonomy_rank32`). The gap between the two is
   `(1 + p¹⁵ − a₁₆(p))(1 + p¹⁵ + a₁₆(p))`, and the first factor is `3617/16320` times the number of vectors of norm `2p` of BW₃₂
-  (`bw32_counts_gap`). Inputs named: Eichler's relation (shown to hold at rank 8, `eichlerOne_rank8`) and Deligne's representation.
-  At rank 24 the same reading gives Nebe–Venkov's second eigenvalue at 2, 4192830.
+  (`bw32_counts_gap`). Input named: Deligne's representation. Eichler's relation is proved for every genus realised by lattices
+  (next item). At rank 24 the same reading gives Nebe–Venkov's second eigenvalue at 2, 4192830.
+- **Eichler's commutation relation in degree one, proved from the lattices.** Take `ℤⁿ` with an even unimodular positive Gram
+  matrix, `n` even, an odd prime `p` and `p ∤ m`. Summed over the nonzero isotropic vectors mod `p`, the Kneser neighbours have
+  `(p − 1)(([n − 2]_p − 1) r(m) + r(mp²))` vectors of norm `2m` in all (`RH.EichlerProof.neighbour_sum`). The neighbour along `u`
+  is the tree's `KneserData` for a lift with `(Gv)ᵢ = 1` and `vᵀGv ∈ 2p²ℤ` (`exists_lift`). Its vectors of norm `2m` are the old
+  `x ⊥ u` and `1/p` times the new `z ∉ pℤⁿ` of norm `2mp²` on the line of `u` (`ncard_nbrShell`, from
+  `RH.EichlerRelation.mem_L'_even_iff`). The two are counted the other way round. An old `x` is orthogonal to `p^{n−2} − 1`
+  isotropic vectors: the odd quadric `x^⊥`, `card_isotropic_perp`, new to the tree. A new `z` lies on one line, with `p − 1` of
+  them. So `EichlerOne` is a theorem for every genus whose classes and neighbour counts come from lattices
+  (`eichlerOne_of_realization`), and the rank-32 node holds without it (`rank32_visible_holonomy_of_lattices`,
+  `globalHolonomy_rank32_of_lattices`). The hypotheses are met at `E₈` (`gram_e8`, `neighbour_sum_e8`). The rank-32 genus itself
+  is not built.
 
 **Classical theorems that had no Lean proof.**
 

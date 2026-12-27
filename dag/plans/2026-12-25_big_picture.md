@@ -4332,3 +4332,21 @@ odd states (`odd_contract`).
 **What is not proved.** The bound that would carry the flux up from the small box to the big one in a cube. There the area grows with the side, and the time needed grows as `e^{2β L²}` while the box only offers `L`. At a fixed side the bound is false when the coupling is
 weak enough (`fixed_side_fails`), so the box must grow with `β`. So: no mass gap at weak coupling from this. What it says about the open step is what has to change. The estimate pays the full price of the flip in the worst configuration at every step. The true flux
 is expected to spread the price over the box; that is not proved.
+
+### 10.94 The 27th, XXII: Eichler's relation, proved
+
+Tom: "Prove EichlerOne", "Sum RH.EichlerRelation over isotropic lines mod p; the hypothesis becomes a theorem". `EichlerProof/`
+(61 theorems in three files, standard axioms, built under memguard).
+
+**The rank-32 node had one hypothesis about lattices, and it is now a theorem.** Each nonzero isotropic vector mod `p` gives a
+Kneser neighbour, the tree's `KneserData`. Its vectors of norm `2m` are the old ones orthogonal to the line, and `1/p` times new ones
+of norm `2mp²` that lie on the line. Counted the other way round, an old vector is orthogonal to `p^{n−2} − 1` isotropic vectors (the
+odd quadric `x^⊥`), and a new one lies on one line. That is Eichler's relation in degree one, for every even unimodular lattice of
+even rank and every odd prime (`neighbour_sum`). So `EichlerOne` holds for every genus realised by lattices
+(`eichlerOne_of_realization`). The theta-visible half of the rank-32 Frobenius equation now rests on four things: reciprocity, theta in
+`M₁₆`, Deligne's `ρ`, and the genus itself (`rank32_visible_holonomy_of_lattices`).
+
+**What it teaches.** The number of isotropic lines orthogonal to a vector of nonzero norm does not depend on whether the quadric is
+split. In odd rank the character sits on the value `c` and vanishes at `c = 0`, which is why the relation has one shape at every prime.
+The `−1` beside `[n − 2]_p` is the vectors in `pL`: the vectors of norm `2mp²` divisible by `p` are counted in `r(mp²)` but are not
+new. Checked at `E₈` (`gram_e8`). Open: a rank-32 `Realization` (the genus enumeration), the higher degrees, and the Siegel side.

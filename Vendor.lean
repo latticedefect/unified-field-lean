@@ -13804,6 +13804,9 @@ import Vendor.Whole.Dec27.BW32Clifford.ConstructionD
 import Vendor.Whole.Dec27.BW32Clifford.Hadamard
 import Vendor.Whole.Dec27.BW32Clifford.Seam
 import Vendor.Whole.Dec27.Rank32Node.ThetaNode
+import Vendor.Whole.Dec27.EichlerProof.QuadricCount
+import Vendor.Whole.Dec27.EichlerProof.NeighbourSum
+import Vendor.Whole.Dec27.EichlerProof.EichlerSum
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea

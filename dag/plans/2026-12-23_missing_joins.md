@@ -2872,3 +2872,44 @@ better one has to use the typical one. **Not proved here, and not refuted.** The
 
 **Triviality.** `odd_contract` is short; the content is that the cost is an area. `cube_energy_le` alone is what flipping `L²` plaquettes at `2β` each gives. Credit: `contraction_le_purity` of §60 is `RH.VortexJoins.two_fluxFrac_le_boxDefect`
 (`Vendor/Whole/Dec25/VortexJoins/FluxSpin.lean`), which the tree had; the docstring of `CodeWords.lean` now says so.
+
+## 64. Eichler's relation in degree one, proved from the lattices, 2026-12-27
+
+Tom: "Prove EichlerOne", "Sum RH.EichlerRelation over isotropic lines mod p; the hypothesis becomes a theorem". Lean:
+`Vendor/Whole/Dec27/EichlerProof/` (`QuadricCount.lean` 12 theorems, written by an agent and read here; `NeighbourSum.lean` 36;
+`EichlerSum.lean` 13), `RH.EichlerProof`, standard axioms.
+
+**What was there.** `RH.AbsoluteShtuka.KneserData` (the neighbour `L' = M + ℤ·v/p`, `inf_eq`, `even_L'`);
+`RH.EichlerRelation.mem_L'_even_iff` (a vector of even norm of `L'` is old or new) and `zsmul_cancel`; `RH.PlaneJoins.diagCount_mul`,
+`card_sq_eq`, `quadric_count` (the zeros of a quadric of even rank); `RH.Rank32Node.EichlerOne` as a hypothesis, checked at rank 8
+from `240σ₃` (`eichlerOne_rank8`); `RH.E8Hodge.e8_even_vendored`, `e8_unimodular_vendored`, `e8_form_pos`.
+
+**The joins.**
+- *The lift* (`exists_lift`, `kneserOf`). A nonzero isotropic `u` of `ℤⁿ/p`, `p` odd, has a lift `v` of a multiple with `(Gv)ᵢ = 1`
+  and `vᵀGv ∈ 2p²ℤ`. Subtract a multiple of `p·G⁻¹eᵢ`, then add `p·t·G⁻¹eⱼ` for a `j ≠ i` with `uⱼ ≢ 0`. The result is the tree's
+  `KneserData` on `ℤⁿ ⊂ ℚⁿ` with `y = eᵢ`.
+- *The neighbour's vectors* (`nbrShell_eq`, `ncard_nbrShell`). The vectors of norm `2m` of `L'` are of two kinds. The old ones are
+  the `x` of norm `2m` with `x ⊥ u` mod `p`. The new ones are `1/p` times the `z ∉ pℤⁿ` of norm `2mp²` on the line of `u`. This is
+  `mem_L'_even_iff` read on `ℤⁿ ⊂ ℚⁿ`, and the count is the `ncard` of the vectors of the subgroup `L'` itself.
+- *The odd quadric* (`QuadricCount`). One more coordinate on `diagCount_mul` gives the odd rank:
+  `#{Σ wᵢyᵢ² = c} = q^{2k} + q^k χ((−1)^k c Π wᵢ)`. At `c = 0` the character drops out. So the hyperplane `x^⊥` of an anisotropic `x`
+  holds `p^{n−2}` isotropic vectors, whichever type the even quadric has (`card_isotropic_perp`).
+- *The double count* (`sum_old`, `card_line`, `sum_new`, `card_shell_split`, `neighbour_sum`). Summed over the nonzero isotropic
+  `u`, the count is `(p^{n−2} − 1) r(m) + (p − 1)(r(mp²) − r(m)) = (p − 1)(([n − 2]_p − 1) r(m) + r(mp²))`.
+- *The genus* (`Realization`, `eichlerOne_of_realization`). Take a `GluedGenus` whose classes are Gram matrices, whose `θ` are
+  their shells, and whose `nbr p j i` counts the lines whose neighbour lies in `i`. It satisfies `EichlerOne Γ (n/2)`.
+  `rank32_visible_holonomy_of_lattices` and `globalHolonomy_rank32_of_lattices` are the rank-32 node without the hypothesis.
+- *Not empty* (`gram_e8`, `neighbour_sum_e8`). The Cartan matrix of `E₈` is a `Gram`, so the count holds for `E₈` at every odd prime.
+
+**Not here.** No `Realization` of rank 32 is built: the class map and its counts are what an enumeration of the genus gives (more
+than 10⁹ classes). Degree one only: `tuple_mem_L'_iff` gives the vector step in every degree, but the count of isotropic lines
+orthogonal to a `g`-frame is not done. Deligne's `ρ` and the Siegel side stand as in §61.
+
+**What it teaches.** There are two things to see. First, the `−1` in `[n − 2]_p − 1` is the vectors in `pL`. Of the `r(mp²)`
+vectors of norm `2mp²`, the `r(m)` that are `p` times a vector of norm `2m` are not new, and they come off once. Second, the old
+count does not see whether the quadric mod `p` is split. In odd rank the sign `χ((−1)^k det)` multiplies `c` and vanishes at `c = 0`.
+So the relation has the one shape `[n − 2]_p − 1` at every odd prime and for every genus.
+
+**Triviality.** The hypotheses are met (`gram_e8`). The conclusion goes through the quadric count and the old/new bijection on the
+actual subgroup `L'`, so it is not true by construction. `Realization` is the meaning of `GluedGenus`'s fields, stated as
+hypotheses; `eichlerOne_of_realization` does not assume the relation.
