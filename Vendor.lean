@@ -13816,6 +13816,10 @@ import Vendor.Whole.Dec27.Rank32Node.ThetaNode
 import Vendor.Whole.Dec27.EichlerProof.QuadricCount
 import Vendor.Whole.Dec27.EichlerProof.NeighbourSum
 import Vendor.Whole.Dec27.EichlerProof.EichlerSum
+import Vendor.Whole.Dec27.EichlerProof.FrameSum
+import Vendor.Whole.Dec27.EichlerProof.PerpQuadric
+import Vendor.Whole.Dec27.EichlerProof.Rank16Frames
+import Vendor.Whole.Dec27.EichlerProof.Rank16Schottky
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea

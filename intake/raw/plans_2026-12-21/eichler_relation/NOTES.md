@@ -106,10 +106,12 @@ Quick tests at `p = 3`, building the neighbour's roots from the theorem's descri
 
 ## Next, in order
 
-1. (E_g) as a count: summed over the isotropic lines of `(E8 ⊕ E8)/p`, one Kneser step per line (now in Lean),
-   `∑_ℓ r_{M_ℓ}(T) = ∑_x λ(span x̄) + #{y : Gram p²T, rank ȳ = 1}`.
-2. `D16⁺` as Construction A of the code `d16⁺`, with its own steps by `exists_kneser_on_line` (the genus sum needs
-   both classes).
+1. (E_g) as a count: done 2026-12-27 (`RH.EichlerProof.LatModP.frame_sum`, `Vendor/Whole/Dec27/EichlerProof/FrameSum.lean`),
+   `∑_u r_{M_u}(T) = ∑_x λ(x̄) + (p − 1) #{z : Gram p²T, rank z̄ = 1}` over the nonzero isotropic vectors `u`;
+   `λ(x̄)` for a nondegenerate frame is `card_isotropic_perp_span` (`PerpQuadric.lean`).
+2. Both classes: done 2026-12-27 (`RH.EichlerProof.exists_stepA`, `genus_frames`, `frames_eigen`, `countCL_iff_frames`,
+   `Rank16Frames.lean`; Witt is `RH.WittSixteen.wittRank16`). (H) and (I) are now one named statement, `SchottkyEigen`,
+   explicit in `schottkyEigen_iff_rankOne` (`Rank16Schottky.lean`), and a theorem at `p = 3` (`schottky_three`).
 3. (S) by a kernel count.
 4. (H), Andrianov's operator.
 5. (I) as a named open node.

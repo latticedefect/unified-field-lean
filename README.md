@@ -1806,6 +1806,24 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   (`eichlerOne_of_realization`), and the rank-32 node holds without it (`rank32_visible_holonomy_of_lattices`,
   `globalHolonomy_rank32_of_lattices`). The hypotheses are met at `E₈` (`gram_e8`, `neighbour_sum_e8`). The rank-32 genus itself
   is not built.
+- **Eichler's relation in degree `g`, and `CountCL` as the Schottky form.**
+  - *The count.* Take a lattice of integer vectors reduced mod an odd prime (`RH.EichlerProof.LatModP`) and sum over the
+    nonzero isotropic vectors mod `p`. The Kneser neighbours' `g`-frames with Gram `T` number `Σ_{x ∈ R(L,T)} λ(x̄) +
+    (p − 1)·#{z ∈ R(L, p²T) of rank one mod p}` (`LatModP.frame_sum`, from the tree's `tuple_mem_L'_iff_lift`). Here
+    `λ(x̄)` is the number of nonzero isotropic vectors orthogonal to the frame. For a nondegenerate frame it depends only on
+    the square class of `det T` mod `p` (`card_isotropic_perp_span`).
+  - *On the rank-16 genus.* There is a Kneser step along every line, and Witt's classification is
+    `RH.WittSixteen.wittRank16`. The difference between `E8 ⊕ E8` and `D16⁺` of these sums is `(p − 1)(N(p) − 691 t(p))`
+    times the difference of their degree-`g` theta coefficients (`frames_eigen`).
+  - *`CountCL`.* So `CountCL` for the lattices' own counts is equivalent to that difference being `(p − 1) μ₁₆(p)`, at any
+    `T` where the two theta series differ (`countCL_iff_frames`).
+  - *At `D₄`.* The two theta series first differ at `D₄`. There the identity is the Hecke relation of the Schottky form, the
+    Ikeda lift of `Δ`. Explicitly, the rank-one frames of Gram `p²D₄` differ by `((τ(p) − 1)(1 + p + p² + p³) + p⁷ − p⁵)`
+    times the `D₄` difference (`schottkyEigen_iff_rankOne`).
+  - *At `p = 3` it is a theorem.* It follows from the tree's lattice count `4147200` (`schottky_three`), and the factor is
+    `11984` (`rankOne_three`).
+  - *Inputs named:* (S) the `D₄` difference (`ThetaFourDiffers`; the record's Sage gives `7257600` against `2096640`) and
+    (I) the Ikeda eigenvalue (`SchottkyEigen`).
 
 **Classical theorems that had no Lean proof.**
 

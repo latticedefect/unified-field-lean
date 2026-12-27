@@ -4419,3 +4419,27 @@ loop is at most `m/(3Λ)` (`cycle_least_logForm`).
 
 **What is not proved.** The sharper bound, losing only a power of `K` (Baker's). The Bolza surface does not give it: its closed geodesics have lengths at
 least `2 arccosh(1 + √2)`, while `K log 2 − m log 3` comes as close to 0 as one likes, so it is never one of them.
+
+### 10.100 The 27th, XXVIII: Eichler in every degree, and `CountCL` as the Schottky form
+
+Tom: "yes do degree g for CountCL". `EichlerProof/{FrameSum, PerpQuadric, Rank16Frames, Rank16Schottky}` (50 theorems,
+standard axioms, built under memguard).
+
+**`CountCL` is now one statement about the Schottky form.**
+- *The count.* Kneser's operator on `{E8 ⊕ E8, D16⁺}` has one interesting number, the gap `691 t(p)`, and `CountCL` says
+  what it is. Summing a neighbour's `g`-frames over the isotropic lines gives Eichler's relation in every degree
+  (`frame_sum`): the old frames orthogonal to the line, and `1/p` times the new frames of rank one on it.
+- *On the genus.* On the two lattices, with Witt's classification, this turns the gap into a statement about their
+  degree-`g` theta coefficients (`frames_eigen`). `CountCL` is equivalent to it at any `T` where those coefficients differ
+  (`countCL_iff_frames`).
+- *At `D₄`.* The first such `T` is `D₄`. There the old side is a constant, `p¹¹ + p⁶ − p⁵ − 1` vectors per frame. What is
+  left is the rank-one frames of Gram `p²D₄`: their difference must be `((τ(p) − 1)(1 + p + p² + p³) + p⁷ − p⁵)` times the
+  `D₄` difference (`schottkyEigen_iff_rankOne`). That is the Hecke eigenvalue of the Schottky form, the Ikeda lift of `Δ`.
+
+**What it teaches.**
+- *`τ` comes from the new frames.* `τ(p)` enters through the new frames only. The old ones see the frame only through the
+  square class of its determinant, which for `D₄` is `1` at every odd prime.
+- *At 3 the lattices decide it.* At `p = 3` the tree's lattice count `4147200` already decides the Schottky relation
+  (`schottky_three`, factor `11984` on the rank-one frames). The lattices fix the degree-4 Hecke eigenvalue there with no
+  Siegel form in the proof.
+- *Open:* the `D₄` kernel count (S), and the Ikeda eigenvalue at `p ≥ 5` (I).

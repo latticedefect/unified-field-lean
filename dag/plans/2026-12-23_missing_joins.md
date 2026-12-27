@@ -3118,3 +3118,57 @@ polynomial in `K`.
 
 **Triviality.** `logForm_abc` uses `explicit_abc`; it is not the same expression twice and not vacuous (every `K, m ≥ 1`).
 For small `K, m` it is weaker than the trivial bound, since `cutoff δ` is the tower of `explicit_abc`.
+
+## 70. Eichler's relation in degree `g`, and `CountCL` as the Schottky form, 2026-12-27
+
+Tom: "yes do degree g for CountCL". Lean: `Vendor/Whole/Dec27/EichlerProof/{FrameSum,PerpQuadric,Rank16Frames,Rank16Schottky}.lean`
+(11 + 7 + 24 + 8 theorems; `PerpQuadric` written by an agent and read here), `RH.EichlerProof`, standard axioms. The record's
+plan is `intake/raw/plans_2026-12-21/eichler_relation/NOTES.md`: (E_g), then (S), (H), (I).
+
+**What was there.**
+- `RH.EichlerRelation.tuple_mem_L'_iff_lift`: a `g`-tuple of the neighbour is old or new, for one neighbour. Also
+  `exists_kneser_on_line` (a Kneser step along every isotropic line of a Construction A lattice) and `zsmul_cancel`.
+- The rank-16 genus from the lattices: `RH.D16Rung.genusNbr`, `vecCount`, `lineVecs`, `ClassE8E8`, `nbrOf`, `IsLift`,
+  `nbrOf_eq_of_lift`, `nbrOf_eq_kneserL'`, `nbrOf_eq_nbV`, `goodLat_nbV`, `admV_of_lift`, `gap_eq_691`, `countCL_iff_gap`.
+- Witt's classification, `RH.WittSixteen.wittRank16`, and `wardBalanced16`.
+- `RH.Rank16Joins.countCLAt_three` (`4147200`), `tau_three_of_lattice`.
+- Today's `QuadricCount` (odd rank, the hyperplane `x^⊥`) and `RH.PlaneJoins.diagCount_mul`.
+
+**The joins.**
+- *(E_g)* (`LatModP`, `frames_step_eq`, `ncard_frames_step`, `frame_sum`). For a lattice of integer vectors reduced mod an odd
+  `p`, sum over the nonzero isotropic vectors `u`:
+  `Σ_u r_{L_u}(T) = Σ_{x ∈ R(Λ, T)} λ(x̄) + (p − 1)·#{z ∈ R(Λ, p²T) : z̄ has rank one}`.
+  A new frame lies on one line, isotropic since its norms are `p²Tᵢᵢ`, and that line holds `p − 1` of the `u`. A frame of rank
+  `≥ 2` mod `p` is new for none. At `g = 1` this is §64.
+- *`λ` for a nondegenerate frame* (`card_isotropic_perp_span`). `W = span x̄` is nondegenerate when `det T ≢ 0`, so
+  `𝔽_pⁿ = W ⊕ W^⊥`. `W^⊥` has discriminant `det G · det T` mod squares. Its isotropic vectors number `q^{n−g−1}` in odd
+  corank and `q^{n−g−1} + χ((−1)^{(n−g)/2} det G det T)(q^{(n−g)/2} − q^{(n−g)/2−1})` in even corank.
+- *The rank-16 genus* (`latModPA`, `exists_stepA`, `ncard_frames_isIsom`, `nbr_isIsom_e8e8`, `nbr_isIsom_d16`,
+  `genus_frames`). Construction A of `H2` and `d16⁺` mod `p` is a `LatModP`. Every line carries a step, and by Witt the
+  neighbour of a line has the frames of `E8 ⊕ E8` or of `D16⁺` by its class.
+- *The eigen-relation* (`frames_eigen`). With reciprocity:
+  `E_{E8⊕E8}(T) − E_{D16⁺}(T) = (p − 1)(N(p) − 691 t(p))(r_{E8⊕E8}(T) − r_{D16⁺}(T))`.
+  This is Eichler's commutation relation in degree `g` read on the eigenvector `(405, −286)`.
+- *`CountCL`* (`countCL_iff_frames`, `countCL_of_schottky`, `schottky_of_countCL`). At any `T` with `r_{E8⊕E8}(T) ≠
+  r_{D16⁺}(T)`, `CountCL` is equivalent to `E_{E8⊕E8}(T) − E_{D16⁺}(T) = (p − 1) μ₁₆(p)(r_{E8⊕E8}(T) − r_{D16⁺}(T))` at
+  every odd `p`. `CountCL` gives this identity at every `T`.
+- *At `D₄`* (`perpCount_D4`, `eichler_D4`, `schottkyEigen_iff_rankOne`). Every `D₄`-frame has `λ = p¹¹ + p⁶ − p⁵ − 1`
+  (corank 12, character 1). The Schottky identity then says that the rank-one frames of Gram `p²D₄` differ by
+  `((τ(p) − 1)(1 + p + p² + p³) + p⁷ − p⁵)` times the `D₄` difference.
+- *At `p = 3`* (`frames_three`, `schottky_three`, `rankOne_three`). It is a theorem at every `T`, from the lattice count
+  `4147200`, with factor `2 · 100800`. At `D₄` the rank-one factor is `11984`.
+
+**Not here.** (S) `ThetaFourDiffers`: the record's Sage gives `r(E8 ⊕ E8, D₄) = 7257600`, `r(D16⁺, D₄) = 2096640`; no kernel
+count is done. (I) `SchottkyEigen` at `p ≥ 5` is the Ikeda lift of `Δ` to degree 4 (Chenevier–Lannes), cited. Andrianov's
+operator (H) is not built separately: the rank-one count is its action on the coefficient `D₄`, stated directly.
+
+**What it teaches.**
+- *Where `D₄` enters.* The old frames see the frame only through the square class of `det T` mod `p`, and only in even
+  corank. So `D₄`, with square determinant 4, enters with character `1` at every odd prime.
+- *Where `τ(p)` lives.* All of `τ(p)` sits in the new frames: the rank-one count. Its difference between the two lattices is
+  `τ(p) − 1` times the cube of the line count `1 + p + p² + p³`, plus `p⁷ − p⁵`, times the old difference.
+- *The count at 3.* The tree's count at 3 already fixes this for the Schottky form at 3, with no modular form used.
+
+**Triviality.** `frame_sum` is a bijection plus two double counts on the actual subgroups `K.L'`. It is not true by
+construction, and its hypotheses are met on both rank-16 lattices (`exists_stepA`). `countCL_iff_frames` needs `hS` (named,
+not proved). `frames_eigen`, `schottky_of_countCL` and `schottky_three` need nothing.
