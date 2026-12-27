@@ -4149,3 +4149,21 @@ eigenvalues are the real zeros of the transform of the F series (`chiBlock_F_ser
 **What it teaches.** OpenAI's cohomology of `ℚ(ζ_N)` splits by characters, and the abelian pieces are Dirichlet `L`-functions
 exactly, zero for zero: one operator, its blocks the characters, each block's spectrum the zeros of one `L(χ, s)`, and for
 even `χ` the zeros of one theta series' transform. Not joined: odd characters for the F series; non-abelian blocks.
+
+### 10.85 The 27th, XIII: blocking keeps the box condensed, in purity; exactly so in two dimensions
+
+Tom: "Yes, step 2". `PurityStep/PurityStep.lean` (16 theorems, 10 with `#print axioms`), standard axioms.
+
+**The step.** The one input of the 4D gap, `SmallBox N β`, is one nearly pure box (§10.83). A blocking step keeps the box
+condensed when the fine theory's box `2m + 2` is at most `C` times as impure as the blocked theory's box `m + 1`
+(`PurityStep`). A chain of such steps from Wilson's weight at `β` to a flat weight gives the one box and the gap, whatever the
+finite constants, which may depend on `β` (`smallBox_of_purityChain`, `uniformGap_of_purityChain`); along the Migdal–Kadanoff
+flow the hypothesis is `MKPurity hβ` (`uniformGap_of_mkPurity`).
+
+**Two dimensions.** Two steps of a weight are one step of its blocked weight, so the 2D box defect is unchanged by blocking:
+the step with `C = 1` (`purityStep2D`).
+
+**What it teaches.** Where the ratio form of the one-step hypothesis needs its losses bounded uniformly in `β`, the purity
+form needs only that blocking not lose the box's decay exponent, that is not raise the mass in physical units. Tom's readings,
+carried: the doubling boxes are horizons, each the billiard table of the next; a flip costs at least the gap
+(`gap_flip_le_heat` in Root II), with the quantum read as `ħ`. Not here: the step in four dimensions.

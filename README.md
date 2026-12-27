@@ -1726,6 +1726,13 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   makes the defect at most `2ε` and a defect `u` forces a condensate of fraction `1 − u` (`defect_le_of_condensed`,
   `condensed_of_defect`), so `uniformGap_of_condensed` and its converse `condensed_of_smallBox`. A restatement of the open
   input, not a weaker one; a box of fixed side keeps seeing the flips at weak coupling (`fixed_box_fails`), so the box must grow.
+- **Blocking keeps the box condensed, in purity; exactly so in two dimensions.** The one-step hypothesis restated in the box's own
+  terms: `RH.BoxPurity.PurityStep ω ω' C n₀` asks that the fine theory's box `2m + 2` be at most `C` times as impure as the blocked
+  theory's box `m + 1`. A chain of such steps from Wilson's weight at `β` to a flat weight gives `SmallBox N β` and the gap, with
+  constants that may be anything finite and may depend on `β` (`smallBox_of_purityChain`, `uniformGap_of_purityChain`); along the
+  Migdal–Kadanoff flow the hypothesis is `MKPurity hβ` (`uniformGap_of_mkPurity`). In two dimensions two steps of `ω` are one step of
+  the blocked weight, so the 2D box defect of `ω` at `2p` equals that of `dec2 ω` at `p` (`purityStep2D`): the step with `C = 1`. What
+  is asked in four dimensions is no loss of exponent per step: blocking may not raise the mass in physical units. Open.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

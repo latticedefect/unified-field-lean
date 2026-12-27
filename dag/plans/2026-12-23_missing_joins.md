@@ -2537,3 +2537,45 @@ Mathlib's `LFunction χ`; nothing is equal by definition, and the proof needs th
 bijection uses the order theorem at every zero. `reindex_gGen` is a relabelling. Not joined: odd characters for the F series
 (the order and block theorems hold for every `χ ≠ 1`; only `chiBlock_F_series_sac` needs `χ` even); the non-abelian blocks of
 `ArtinHP` for general `K`.
+
+## 55. The one-step hypothesis in purity: blocking keeps the box condensed, exactly so in two dimensions, 2026-12-27
+
+Tom: "Yes, step 2" (step 2 of the plan after §53: the purity form of the one-step hypothesis, and its test in two
+dimensions). `Dec27/PurityStep/PurityStep.lean`, `RH.BoxPurity`, 16 theorems, 10 with `#print axioms`, standard axioms,
+built under memguard (8816 jobs).
+
+**Used by name.** `RH.OneBox.SmallBox`, `boxDefect`, `boxZ_cube`, `uniformGap_of_smallBox`, `twAt_pos`; the plaquette weights
+`RH.HurwitzGauge.PlaqWeight`, `kernelW`, `kernelW_wilson`, `kernelW_pos`; `RH.SpectralWeight.trace_doubling`, `Infl`, `theta`,
+`nLinks` and the computation of `smallBox_of_infl`; `RH.TransferOperator.cyclic`, `iter`, `comp`, `cyclic_eq_iter`,
+`RH.YmChainJoins.iter_add`; in two dimensions `RH.FixedBox.ker2`, `dec2`, `join2`, `two_steps`, `integral_join2`; for the flow
+`RH.WeakCoupling.mkStep`, `renorm`, `blockSteps`, `entered_blockSteps`, `infl_floor`.
+
+**The defect of a weighted box.** `defW ω n = 1 − Tr T^{2L₀}/(Tr T^{L₀})²` on the slice of side `2L₀`, `L₀ = n + 1`, for any
+plaquette weight `ω`; for Wilson's weight it is `boxDefect N β (n + 1)` (`defW_wilson`). A flat weight's box is as pure as
+wanted: `defW ω n ≤ κ (n + 1)³/s^{n+1}` when `τ (s + 1/s + 12) < 1` (`defW_le_of_infl`).
+
+**The step and the chain.** `PurityStep ω ω' C n₀`: `defW ω (2m + 1) ≤ C · defW ω' m` for `m ≥ n₀`. `K` steps multiply the
+constants (`defW_chain`), and from Wilson's weight at `β` to a weight with `14τ < 1` the chain gives `SmallBox N β`
+(`smallBox_of_purityChain`): the coarse box is enlarged until its defect beats the product of the constants, and the fine box
+is `2^K` times as large. The constants may depend on `β`. On the Migdal–Kadanoff flow the hypothesis is `MKPurity hβ`, and
+`uniformGap_of_mkPurity` gives `UniformGap 2 β` when `blockSteps hβ ≥ 1`.
+
+**Two dimensions.** Two steps of `ω` on the side `2m` have the trace of one step of `dec2 ω` on the side `m` (`trace2D`, from
+`two_steps` by the new `cyclic_double` and `cyclic_pull`), so the defect of `ω` at the box `2p` is that of `dec2 ω` at the box
+`p` (`purityStep2D`): the step holds with `C = 1`.
+
+**What it teaches.** The purity form asks something different from `OneStepAbove`. The ratio form loses a factor `1 − η` per
+step and needs the product bounded below uniformly in `β`; the purity form allows any finite prefactor at each step, depending
+on `β`, and asks only that the box's decay exponent survive the step: with the fine defect falling like `e^{−2m_f ℓ}` and the
+coarse like `e^{−m_c ℓ}`, a constant exists for all large `ℓ` exactly when `m_c ≤ 2m_f`, that is when blocking does not raise
+the mass in physical units (my arithmetic, not a Lean statement). In two dimensions blocking is exact and the step is an
+identity. Tom's reading, carried and not proved: "the boxes are the horizons which are the billiard tables": the boxes of the
+chain double at each step, `up K n + 1 = 2^K (n + 1)`, and each is read as the horizon of the next. His "minimum quanta needed
+for the flip": in the tree, the heat of a state is at least the gap times the probability that it has flipped
+(`RH.GravityLaw.RootIILimit.gap_flip_le_heat`, Root II's wave system), and on the lattice that probability is, up to the
+factor 2 of §53, the box defect; the two are not joined, and the identification of the quantum with `ħ` is his reading.
+
+**Triviality.** `defW_chain` is an induction and `smallBox_of_purityChain` the bound of `trace_doubling` carried along it; all
+the content about the 4D lattice at weak coupling is `PurityStep`, which is not proved. `purityStep2D` is an identity because
+`two_steps` is. Not here: `MKPurity` in four dimensions (step 3: its comparison with `OneStepAbove`; step 4: a bound on `C` at
+weak coupling), and the invariance of `defW` under the renormalisation of a weight.
