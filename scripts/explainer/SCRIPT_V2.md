@@ -1117,34 +1117,37 @@ So far a universe has been a curve. What if it's a quantum thing, near its own b
 
 Run an empty universe back toward the Bang. It doesn't just shrink. One direction stretches while the other two squeeze, until curvature pushes back, and then they trade places, again and again.
 
-If you follow only its shape, you get a ball bouncing on a table with three walls, one for each direction. For a space that's empty, closed, and the same at every point, Einstein's equations almost always settle onto exactly this. And the table is one we know. It's half of the tile that holds every shape of grid.
+If you follow only its shape, you get a ball bouncing on a table with three walls, one for each direction. For a space that's empty, closed, and the same at every point, Einstein's equations almost always settle onto exactly this. Now forget which direction is which. There are six ways to order three directions, so the big table folds up into six copies of a smaller one. And the small one we know. It's half of the tile that holds every shape of grid.
 
 Now make the ball quantum, and it becomes a wave, held still at the walls like the skin of a drum. A drum has notes, and so does this table. The lowest one is drawn here, and it's the one we'll follow.
 
 The walls have a deeper name. Measure the angles between them the way Einstein's equations measure them, and they're the angles of a diagram called AE three. Lay that diagram along the longest root of E eight, and it sits inside E eight with one plane of the step added, ten dimensions. That's the lattice that Thibault Damour, Marc Henneaux and Hermann Nicolai found in the billiard of M-theory. And bounce off the three walls in turn, and you've been stretched, by the golden ratio squared.
 
-Nothing can leak out through the walls, so no note can swell or fade. And like everything else we've seen, each note comes with a pair of numbers that add up to one. A note that swelled or faded would have its pair off the line. These notes can't do that, so every one of them is at one half. All that a note can do as time goes by is turn.
+Like everything else we've seen, each note comes with a pair of numbers that add up to one. Nothing can leak out through the walls, and that leaves the pair only two places to stand. It can be on the line at one half, and then the note only turns. Or it can lie flat, between nought and one, and then the note swells. Only a very slow note could do that, and this table is too narrow to hold one. So every note is at one half, and all it can do as time goes by is turn.
 
 How fast it turns is its energy, and that can never be less than a fixed amount. So there's a gap here too, and in that sense the wave is massive.
 
-There's another question about these notes, which is where on the table a high one is loud. As the notes climb, do they spread evenly, or can they pile up somewhere? Elon Lindenstrauss proved that they spread, for the notes that the covers keep. The project has pieces of that. A note's loudness at any point is never more than about its pitch, and its weight spreads over the spheres of the prime's tree. The whole theorem isn't here.
+There's another question about these notes, which is where on the table a high one is loud. As the notes climb, do they spread evenly? There are two ways they could fail. They could slip away up the neck of the table, and the project proves that none of them does. Or they could pile up somewhere on it. Elon Lindenstrauss proved that they don't, for the notes that the covers keep, and that half isn't in the project yet.
 
 All of this is one theorem now, from Einstein's equations to the notes. It's quantum gravity at a single point of space, near the Bang, once you've chosen how to make it quantum. For all the points of space together, it's still open.
 
-And the covers are here too. For every shape on this table there are three universes twice as large, four that are three times as large, and so on, and each of them is as good a solution as the one we began with. Add up the wave over the three, and you always get the same multiple of the wave. The same thing happens at every prime. So a note of the drum is a wave that no cover can change, apart from a number at each prime. Each of those numbers comes from a pair, so think of it as a dial with two hands.
+And the covers are here too, though for another family of universes, the ones where two directions close up into a torus. The same table holds the shapes of that torus. For every one of these universes there are three twice as large, four that are three times as large, and so on, and each of them is as good a solution as the first. Add up the wave over the three, and you always get the same multiple of the wave. The same thing happens at every prime. So a note of the drum is a wave that no cover can change, apart from a number at each prime. Each of those numbers comes from a pair, so think of it as a dial with two hands.
 
 > **On screen**
 > - Three widths, on a log scale: two shrink while one grows, and at each bounce they trade.
 > - A wave y^s on the half-plane has the energy s(1 − s), and so does y^(1−s). The pair: s and 1 − s.
-> - s(1 − s) is a real number of at least ¼ only if s = ½ + ir. The lowest note: r = 9.5337. No note is below 6.26.
+> - The big table is six copies of the small one, one for each order of the three directions.
+> - No leak: s(1 − s) is real, so s = ½ + ir, or s is real between 0 and 1 with s(1 − s) ≤ ¼. Too narrow: s(1 − s) ≥ 4π². So s = ½ + ir, with r at least 6.26. The lowest note: r = 9.5337.
 > - At two: f(2z) + f(z/2) + f((z + 1)/2) = λ₂√2 · f(z), with λ₂ = −1.068.
 > - The walls: 2β₁, β₂ − β₁, β₃ − β₂, with angles (2 −2 0; −2 2 −1; 0 −1 2), the Cartan matrix of AE₃. Reflections: x → −x, x → 1 − x, z → z/|z|².
 > - Inside E₁₀ ≅ E₈ ⊕ U, along E₈'s highest root. Three reflections in a row stretch by φ² = 2.618.
-> - Loudness: |ψ_j(a)|² ≤ C |Im s_j|. The k-th sphere of the tree at p has (p + 1)p^(k−1) points.
+> - Up the neck: the share of any note above the height Y is at most 2³² Y^(−1/4), for Y ≥ 1, one bound for all notes.
 
 > **From the Lean**
 > - `ae3_gram`, `ae3_walls` (AE3Walls.lean:53, :166), `ae3_in_star`, `coxAE3_eigen` (AE3Star.lean:89): the walls, their reflections, the embedding in E₁₀, and the golden stretch.
-> - `local_weyl_table`, `weyl_size` (QUE/LocalKernel.lean:385, :223), `card_heckeSet`, `wave_sphere` (QUE/HeckeSpheres.lean:103, :140), `amplified` (QUE/TwistedPretrace.lean:183). Quantum unique ergodicity itself is not proved in these files.
+> - `table_of_bianchiNine`, `configuration_space` (GravityLaw/BianchiNine.lean:52, :69): the big table, and the small one as its six-fold quotient. `eigenvalue_ge`, `wave_on_half_line` (BilliardBound/WaveDoor.lean:90, :108): why every note is at one half.
+> - `cusp_integral_le`, `noEscape` (NoEscape/Join.lean:30, :54): no note slips up the neck. Quantum unique ergodicity follows from `LimitsAreArea` alone (`que_of_limitsAreArea`), which is not proved here.
+> - `cover_pow_isGowdySolution`, `cover_pow_hecke` (GravityLaw/CoverSum.lean): the covers are of universes with a symmetry torus, not of the closed one.
 
 ## 43. A gas of primes
 

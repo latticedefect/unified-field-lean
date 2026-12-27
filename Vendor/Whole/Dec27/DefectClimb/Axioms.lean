@@ -2,6 +2,8 @@ import Vendor.Whole.Dec27.DefectClimb.Climb
 import Vendor.Whole.Dec27.DefectClimb.QuarkPair
 import Vendor.Whole.Dec27.DefectClimb.FirstAngle
 import Vendor.Whole.Dec27.DefectClimb.CodeWords
+import Vendor.Whole.Dec27.DefectClimb.TwistHeat
+import Vendor.Whole.Dec27.DefectClimb.ClosedPaths
 
 #print axioms RH.DefectClimb.horizons_exp
 #print axioms RH.DefectClimb.defect_eq
@@ -91,3 +93,38 @@ import Vendor.Whole.Dec27.DefectClimb.CodeWords
 #print axioms RH.DefectClimb.block_contracts
 #print axioms RH.DefectClimb.steps_lose
 #print axioms RH.DefectClimb.steps_tendsto
+#print axioms RH.DefectClimb.torusS_pos
+#print axioms RH.DefectClimb.twist_pos
+#print axioms RH.DefectClimb.twist_cast
+#print axioms RH.DefectClimb.heat_nonneg
+#print axioms RH.DefectClimb.twistHeat_nonneg
+#print axioms RH.DefectClimb.twist_step
+#print axioms RH.DefectClimb.big_ge_small_iff
+#print axioms RH.DefectClimb.twist_chain
+#print axioms RH.DefectClimb.small_box_twist
+#print axioms RH.DefectClimb.twist_wilson
+#print axioms RH.DefectClimb.twist_wilson_le
+#print axioms RH.DefectClimb.sectors_of_twist
+#print axioms RH.DefectClimb.twist_is_angle
+#print axioms RH.DefectClimb.passes_iff
+#print axioms RH.DefectClimb.tanh_one_lt
+#print axioms RH.DefectClimb.exp_quarter_gt
+#print axioms RH.DefectClimb.flux_passes_of_heat
+#print axioms RH.DefectClimb.flux_ratio_of_heat
+#print axioms RH.DefectClimb.excess_ge
+#print axioms RH.DefectClimb.excess_is_flux_energy
+#print axioms RH.DefectClimb.path_hole
+#print axioms RH.DefectClimb.path_weight
+#print axioms RH.DefectClimb.cosh_period
+#print axioms RH.DefectClimb.prime_path
+#print axioms RH.DefectClimb.trace_sq
+#print axioms RH.DefectClimb.path_glued
+#print axioms RH.DefectClimb.path_leaves
+#print axioms RH.DefectClimb.three_is_glued
+#print axioms RH.DefectClimb.odd_gap
+#print axioms RH.DefectClimb.oddHeat_summable
+#print axioms RH.DefectClimb.oddHeat_pos
+#print axioms RH.DefectClimb.oddHeat_decay
+#print axioms RH.DefectClimb.oddHeat_double
+#print axioms RH.DefectClimb.table_angle
+#print axioms RH.DefectClimb.table_passes

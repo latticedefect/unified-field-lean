@@ -13794,6 +13794,8 @@ import Vendor.Whole.Dec27.DefectClimb.Climb
 import Vendor.Whole.Dec27.DefectClimb.QuarkPair
 import Vendor.Whole.Dec27.DefectClimb.FirstAngle
 import Vendor.Whole.Dec27.DefectClimb.CodeWords
+import Vendor.Whole.Dec27.DefectClimb.TwistHeat
+import Vendor.Whole.Dec27.DefectClimb.ClosedPaths
 import Vendor.Whole.Dec27.DefectClimb.Axioms
 import Vendor.Whole.Dec27.BW32Clifford.Cube
 import Vendor.Whole.Dec27.BW32Clifford.KochVenkov

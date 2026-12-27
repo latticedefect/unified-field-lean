@@ -4300,3 +4300,21 @@ gap between the photon and the cusp system factors as `(1 + p¹⁵ − a₁₆(p
 of vectors of norm `2p` times `3617/16320` (`bw32_counts_gap`): the lattice named this afternoon measures how far the cusp system
 sits from the photon at every prime, and its `3617` is the Bernoulli prime of the rank-32 mass law. Open: the Siegel side, and
 Eichler's relation itself at rank 32 (shown at rank 8).
+
+### 10.92 The 27th, XX: small box and big box, for the flux; and the billiard's closed paths are holes
+
+Tom: "I want the math lean to fix and are we gettin gthe mas gap", "small box big box". `DefectClimb/{TwistHeat, ClosedPaths}` (35 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**Are we getting the mass gap.** For quantum gravity at one point of space, yes: it is a theorem. For the gauge theory at strong coupling, yes. At weak coupling, no. What is new is where the missing step sits for the flux.
+
+**Small box, big box.** Block a big box down to a small one. The small one is confined, at every coupling (`small_box_twist`). Going back up, each step multiplies the flux's twist by one factor: `e` to minus the extra heat that the box with a twist gives
+up over the box without (`twist_step`). So confinement of the flux survives the way up exactly when the heat is blind to the twist, up to a quarter in all (`flux_passes_of_heat`). The extra heat is never much below zero (`excess_ge`). Added up it is the
+energy of the flux on the big box (`excess_is_flux_energy`), so nothing has been given away and nothing gained but the place to look: one step, two boxes, with the twist and without.
+
+**The billiard.** The same angle for the billiard passes every number (`table_passes`). Its table is narrow and does not grow, so its least note is fixed. The gauge theory's box must grow.
+
+**Closed paths.** The ball's closed paths are holes: a path of length `ℓ` counts in the formula for the notes by its length over the defect of a hole of angle `ℓ/2`, or over twice its mass, by its sign (`path_weight`). Going round twice is gluing the hole to
+itself, and the path of the hole of 3 is such a double, `14` and `14² − 2 = 194` (`three_is_glued`).
+
+**Corrected in the film's script.** Chapter 42 of version 2 had the big table for the small one, took the line at one half from the walls alone without the narrowness, and gave the covers to the closed universe; the three are now as the theorems have them, and that
+no note slips up the neck is said to be proved (`noEscape`).

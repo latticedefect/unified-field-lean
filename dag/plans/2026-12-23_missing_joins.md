@@ -2817,3 +2817,31 @@ for later". Lean: `Vendor/Whole/Dec27/Rank32Node/ThetaNode.lean`, `RH.Rank32Node
 sum `RH.EichlerRelation`'s vector identity over the isotropic lines). Deligne's representation for `E₄Δ` is cited. No genus of rank 32
 is built (more than 10⁹ classes); that BW₃₂'s theta has an `E₄Δ` part shows the cusp line is hit by `Θ`, but the eigenvector with
 `cF ≠ 0` needs the simultaneous diagonalisation of the Kneser operators, not done. The Siegel side (`InvisibleHolonomy`) is open.
+
+## 62. Small box and big box in the angle of the flux; a closed path of the billiard is a hole, 2026-12-27
+
+Tom: "look at our billards work", "I want the math lean to fix and are we gettin gthe mas gap", "small box big box". `Vendor/Whole/Dec27/DefectClimb/{TwistHeat, ClosedPaths}.lean`, `RH.DefectClimb`, 35 theorems with
+`#print axioms`, standard axioms. It continues §59 (the same step for the purity of the box) and §60.
+
+**What was there, under other names.** `SignedBlock.decimation_sign` and `SignedTorus.torusS_le_mkStep`: a plane of signs goes through the block step to a plane of signs, exactly on the moved lattice and as an upper bound on the true one.
+`BlockedArea.blocked_flux_area`: the blocked theory confines the flux at every coupling. `TorusJoins.hole_orbit`, `hole_trace_term`, `not_primitive_three`: the hole of a prime is a closed orbit of the table with its own term in the trace formula.
+`Evolution.heckeWave_im`: the least energy of a wave. `SignedTorus.lean` had said "two upper bounds do not bound a ratio"; this section writes down what is between them.
+
+**The joins.**
+- *The flux under a step.* `twist = W/Z` is `tanh` of the flux's angle (`twist_is_angle`). The big box's twist is the small box's times `e^{−excess}` (`twist_step`), `excess` the heat given up with the signs less the heat without. So the
+  big box is as far along as the small one exactly when the heat does not see the twist (`big_ge_small_iff`). Over the steps the excesses add (`twist_chain`).
+- *The two ends.* The small end is as close to 1 as one likes at every `β ≥ 0` (`small_box_twist`). So the angle passes 1 on the big box if the excesses add up to at most `¼` (`flux_passes_of_heat`, `flux_ratio_of_heat`).
+- *A closed path is a hole.* In the trace formula of the waves a closed path of length `ℓ` weighs its length over `2 sinh (ℓ/2)` or `2 cosh (ℓ/2)`, by its sign: the defect, or twice the mass, of the hole of spin 1 and angle `ℓ/2`
+  (`path_hole`, `path_weight`). For the hole of a prime the mass is Pell's `x` (`prime_path`).
+- *Running it twice is a gluing.* `tr A² = (tr A)² − 2` is the doubling map (`path_glued`); the path of the hole of 3 is one gluing of a shorter path, `14 ↦ 194` (`three_is_glued`).
+- *The billiard's angle.* The flat wave against the odd ones, with the function used for the flux, has the angle `−½ log Σ e^{−t(¼ + r²)}`; it at least doubles with the time and passes every number, with no hypothesis (`table_angle`,
+  `table_passes`).
+
+**What it teaches.** One function of a vacuum and a sector above it, in two theories. For the billiard it passes 1 because the table does not grow: its width fixes the least energy, `4π²`, once. For the gauge theory the box has to grow as the coupling
+weakens, and what decides is whether blocking treats the box with a twist as it treats the box without.
+
+**Triviality.** `twist_step`, `twist_chain`, `passes_iff` are algebra, and `excess_is_flux_energy` says what they come to: the sum of the excesses is the free energy of the flux on the big box. So the condition of `flux_passes_of_heat` is not
+weaker than its conclusion; it spreads it over the steps. What is not algebra is `small_box_twist` (`blocked_flux_area`) and the sign `excess_ge`. `path_weight` is `wtT` in `sinh` and `cosh`.
+
+**Not joined.** A bound from above on the excesses at weak coupling. The states without flux. The gap itself follows from the stronger condition of §59, heat additive in the period. No map between the billiard and the gauge theory: they share a
+function, and no theorem is carried from one to the other.
