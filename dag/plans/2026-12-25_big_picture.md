@@ -4603,3 +4603,18 @@ side of the torus, and the straight line around it weighs exactly that (`first_t
 **The primes.** A line that never turns back has 5 ways on at each step. The product over the primitive orbits then blows up when the weight of a link reaches `1/5`. For one step of time that is `β = 0.82`, and the measured coupling where `SU(2)` deconfines is 0.87. For two steps and more it is wrong, for the reason just given.
 
 **What is not proved.** The mass gap; a mass for a glueball at weak coupling; any tie between the primes of arithmetic and the masses of the measured spectrum.
+
+### 10.113 The 27th, XLI: the `m = 4` canonical form on the blocks
+
+Tom: "do the m = 4 canonical form on the blocks too then commit and push". `SyntheticRR/BlockCanonicalFour.lean` (13 theorems,
+10 with `#print axioms`), standard axioms.
+
+**Inside the cyclic polytope.** At `m = 4` a block's zeros on the degree-4 moment curve span the cyclic polytope `C(n, 4)`, and a
+facet bracket at a window's moment point is the moment of the quartic vanishing at its four zeros. Gale's evenness, two pairs of
+consecutive zeros, is exactly the condition that this quartic keeps one sign at the other zeros; so every facet is positive and the
+moment point lies strictly inside the polytope (`block_facet_pos`, `block_wrap_facet_pos`). The canonical form (the BCFW sum) of five
+zeros is `1/(∏ w · V₅) > 0` (`block_canonical4_five_pos`).
+
+**What it teaches, and what is open.** The ordering of the real zeros is what puts the window's measure inside the `m = 4`
+amplituhedron of its zeros. Positivity of the canonical form for six or more zeros is computed, not proved: it needs a dual
+triangulation for every `n`, the `m = 4` analogue of the dual fan.

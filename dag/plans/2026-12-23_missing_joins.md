@@ -3592,3 +3592,39 @@ The prime of arithmetic does not come out as a mass: `log 3/log 2 = 1.585`, agai
 
 **Triviality.** `count_links` is Pythagoras link by link; `steps_loop` is one letter per link; `mass_ge` is the min–max argument with the logarithm taken. The content is `exists_leaf` with `leaf_zero` (four), the layer argument in `twist_floor` (`L`), and the identification with the tree's kernel. The strong-coupling mass `4E₂` is Kogut and Susskind's; what is new here is that at the kinetic level it is a theorem at
 every coupling and volume. The mass gap is not proved.
+
+## 83. The `m = 4` canonical form on the blocks: the moment point inside the cyclic polytope, 2026-12-27
+
+Tom: "do the m = 4 canonical form on the blocks too then commit and push". Lean:
+`Vendor/Whole/Dec27/SyntheticRR/BlockCanonicalFour.lean`, `RH.SyntheticRR.BlockCanonicalFour`, 13 theorems, 10 with
+`#print axioms` (`Axioms/BlockCanonicalFour.lean`), standard.
+
+**The object.** At `k = 1`, `m = 4` the amplituhedron of `n` points is the cyclic polytope `C(n, 4)` in `ℙ⁴`. On a block the points
+are `Z_j = (1, t_j, t_j², t_j³, t_j⁴)` at the ordinates of a piece and `Y = Σ_j w_j Z_j` is the window's moment vector. The tree had
+no `m = 4` canonical form (`RH.PositiveGeometry` lists it under "Not here"); it is defined here as the BCFW sum
+`Σ_{i, j} [0, i, i+1, j, j+1]` of the simplex forms `⟨abcde⟩⁴/(⟨Yabcd⟩⟨Ybcde⟩⟨Ycdea⟩⟨Ydeab⟩⟨Yeabc⟩)` (`canonical4`).
+
+**Brackets.** `⟨Z_a … Z_e⟩` is the Vandermonde `V₅` (`br5_mz4`, Mathlib's `det_vandermonde`); the bracket is linear in its first
+row (`br5_sum`, from `det_updateRow_add`, `det_updateRow_smul`), so `⟨Y Z_a Z_b Z_c Z_d⟩ = V₄(t_a, …, t_d) Σ_l w_l ∏_x (t_x − t_l)`
+(`br5_moment`, `V5_factor`): a facet bracket is the moment of the quartic vanishing at its four zeros.
+
+**Gale's evenness on a block.** The facets of `C(n, 4)` are `{i, i+1, j, j+1}`, cyclically. For an inner facet the quartic
+`(t − t_i)(t − t_{i+1})(t − t_j)(t − t_{j+1})` is `> 0` at every other zero, because no zero lies inside either pair (`facet_pos`); for a
+facet through the closing pair `{N, 0}`, in the cyclic order, `V₄ < 0` and the quartic `≤ 0` at the zeros (`wrap_facet_pos`). With five
+or more zeros, positive weights (a block weight is OpenAI's multiplicity, `≥ 1`, times `ĝ(γ)²`), every facet bracket is `> 0`: **the
+window's moment point lies strictly inside the cyclic polytope of its zeros** (`block_facet_pos`, `block_wrap_facet_pos`), the `m = 4`
+form of `BlockCanonical.edge_pos` and `close_pos`.
+
+**Five zeros.** Each facet bracket keeps one weight, `⟨Y (all but x)⟩ = w_x V₅`, so the canonical form is `1/(w₀ w₁ w₂ w₃ w₄ V₅)`
+(`canonical4_five`), `> 0` on a block (`block_canonical4_five_pos`).
+
+**What it teaches.** At `m = 4` the facets of the amplituhedron are the quartics vanishing at two pairs of consecutive zeros, and
+Gale's evenness condition, which picks them out among all four-sets, is the condition that the quartic does not change sign at the
+other zeros. The ordering of the real zeros of `L(ρ_ψ, s)` is what puts the window's spectral measure inside the cyclic polytope.
+
+**Not proved: positivity for six or more zeros.** The BCFW terms take both signs at moment points (computed: 726 of 2459 terms
+negative over random pieces of 6 to 9 nodes), so positivity needs a triangulation of the dual polytope, as `fan_eq_dual` was at
+`m = 2`. Computed in Sage, not proved: the pulling triangulation of the dual from the facet `{0, 1, 2, 3}` gives the BCFW sum exactly at
+`n = 6, 7` with every term positive inside, with `6`, `17`, `34` simplices at `n = 6, 7, 8`. A proof for every `n` needs that
+triangulation in closed form, or the projection formula `Ω₄ = Σ_v (⟨Z_v F₀⟩/⟨Y F₀⟩) Ω₃(P/v)` with the vertex figures, which on the
+moment curve are rational normal curves of degree `3`.

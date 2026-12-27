@@ -1715,7 +1715,10 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   nonnegative locality brackets (`RH.SyntheticRR.BlockAmplituhedron.block_amplituhedron`, `block_bracket_four_nonneg`). Its
   canonical form, the tree's `Tri.form` on the conic through the zeros, is the fan over the dual polygon, every pole an edge
   (`RH.SyntheticRR.BlockCanonical.canonical_eq_dual`); at a window's moment point every edge is a moment of a quadratic that is
-  `≥ 0` at the zeros, so the canonical form of every block is positive (`block_canonical_pos`). Axes
+  `≥ 0` at the zeros, so the canonical form of every block is positive (`block_canonical_pos`). At
+  `m = 4` the piece spans the cyclic polytope on the degree-4 moment curve; each facet is the moment of the quartic vanishing at two
+  pairs of consecutive zeros, which keeps one sign at the other zeros (Gale's evenness), so the window's moment point lies strictly
+  inside it (`RH.SyntheticRR.BlockCanonicalFour.block_facet_pos`); the `m = 4` canonical form of five zeros is `1/(∏ w · V₅) > 0`. Axes
   glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).
