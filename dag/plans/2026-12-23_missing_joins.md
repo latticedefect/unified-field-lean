@@ -3586,7 +3586,7 @@ four links always leave an end (`exists_leaf`).
 | 8 | 7.93 | 2.51 |
 
 At one step it is within 6 per cent. From two on it fails, and the way it fails is `mass_ge`: the prediction grows in proportion to `t`, the measured coupling like `log t`. At `β = 2.5` the measured scalar glueball is `a·m = 0.707`, against `4E₂ = 2.715`. The tree of reduced paths has the gap `(√5 − 1)² = 6 − 2√5 = 1.528`; the slice itself, where plaquettes close the paths, does not.
-The prime of arithmetic does not come out as a mass: `log 3/log 2 = 1.585`, against about 1.45 measured for `2⁺⁺/0⁺⁺`.
+The prime of arithmetic does not come out as a mass: `log 3/log 2 = 1.585`, against `2⁺⁺/0⁺⁺` = 1.415 measured for SU(2) and 1.437 for SU(3) (Athenodorou and Teper, Table 34; first written here as 1.45, from memory).
 
 **What it teaches.** With no waves the discrete masses are exact: a length times a spin. The gap of the full theory is then one comparison, of the vacuum's own orbits with those of the vacuum with one more in it. Any proof has to divide the second by the first before the volume enters.
 
@@ -3712,3 +3712,33 @@ valuation, one in an absolute value.
 primes and valuation subrings, and the content is the dictionary. The hypotheses are satisfiable (`r = 1`, `B` all ones, `w = 0`).
 
 ---
+
+## 86. Which levels of the Grassmannian are curved and which is flat, and a test on the scalar glueballs, 2026-12-27
+
+Tom: "there is also 3 generations of glueballs so likely same fundmental do we know on the amplitude hedron which levels of defects and their flatness".
+
+**The levels, in Lean already.** The cluster lattice of `Gr(3, n)` (`RH.GrassmannCluster.ladder_base`, `ladder_step`, `ladder_det_mod6`): `A₂, D₄, E₆, E₈` at `n = 5, 6, 7, 8`, determinants 3, 4, 3, 1, all positive; at `n = 9` `E₈` with two flat directions, determinant 0; at `n = 10` `E₈ ⊕ U ⊕ U`, two negative directions. Then every six particles add `E₈ ⊕ U ⊕ U`. The first three that are not a `Gr(2, n)`
+in disguise are `D₄, E₆, E₈`. On the amplitudes' own `Gr(4, n)`: `E₆` at seven particles (`gr47_typeE6`), flat at eight, `E₇` with two flat directions (`gr48_elliptic_E7`). For the polygons, `Gr(2, n)`, the total defect is `6 − n` (`RH.PositiveGeometry.total_power`, `total_power_eq_excess`): the pentagon has 1, the hexagon is flat. The lens that closes the regular `n`-gon is
+`2cos(π/n)` (`regular_bench`), its short diagonal over its side: `φ` at five (`golden_bench`), `√3` at six. This is the lattice of the coordinates. For the boundary strata of the amplituhedron the tree has no curvature.
+
+**The test (numbers, not Lean).** ym_gap's glueball notes (2026-11-23) had SU(2)'s `0⁺⁺*/0⁺⁺ = 1.620(14)` at `φ` and SU(3)'s `1.720(16)` at `√3`, both seen after reading. In the order of the defect that is SU(2) on the pentagon and SU(3) on the flat hexagon, so SU(N) on the `(N + 3)`-gon: `2cos(π/(N + 3))`, no free number. Written down before the other finite groups were read (the large-`N` value, 1.903, had been seen); then
+Athenodorou and Teper, arXiv:2106.00364, Tables 34 and 35:
+
+| N | measured | rule | off by |
+|---|---|---|---|
+| 2 | 1.620(14) | 1.618 | seen before |
+| 3 | 1.720(16) | 1.732 | seen before |
+| 4 | 1.781(24) | 1.802 | −0.9σ |
+| 5 | 1.803(24) | 1.848 | −1.9σ |
+| 6 | 1.941(27) | 1.879 | +2.3σ |
+| 8 | 1.894(28) | 1.919 | −0.9σ |
+| 10 | 1.931(48) | 1.942 | −0.2σ |
+| 12 | 1.877(33) | 1.956 | −2.4σ |
+
+`χ²` 16.0 on the six unseen, `p = 0.013`; 16.7 on all eight. With two fitted numbers `a + b/N²` gives 24.5 on 6 degrees and `a + b/N` 14.5. Errors combined as if independent.
+
+**What speaks against it.** A smooth curve does as well. The rule goes to 2 at large `N`; the authors extrapolate to `5.845(50)/3.072(14) = 1.903(18)`. Its expansion has odd powers of `1/N`, and the pure gauge theory has even ones. Nothing derives it. The third state of the channel is no fixed ratio: 1.994, 2.167, 2.293 for `N` = 2, 3, 4, and the authors read it as part of the `4⁺⁺`.
+
+**Three generations.** The tables do not stop at three: SU(4) has a fourth state in the scalar channel at 7.73(8). One fundamental is what §82 proves at the kinetic level, every orbit made of the same spin-½ link: lengths 4, 6, 8, so `1 : 1.5 : 2`, against `1 : 1.620 : 1.994` in SU(2). The middle one is 8.5σ off.
+
+**What it teaches.** If the rule is right, flat is SU(3), and the rung is set by the group and not by the coupling. The next check is one the rule has to state first: the same polygon for a second channel.

@@ -4664,3 +4664,14 @@ cone, 3,437 of his files unchanged, in `Ports/AlpogeRow0b`.
   field (Baire), the functional equation (JPSS, Cogdell).
 - *The build.* The cap of two modules per lake call was the whole of the slowness: at lake's own width the cone went at about
   125 modules a minute with 9 GB still free.
+
+### 10.116 The 27th, XLIV: which levels are flat, and the scalar glueballs
+
+Tom: "there is also 3 generations of glueballs so likely same fundmental do we know on the amplitude hedron which levels of defects and their flatness".
+
+**What was proved already.** Up the Grassmannians `Gr(3, n)` the lattice is `A₂, D₄, E₆, E₈` for five to eight particles, all curved one way; nine is flat, `E₈` with two directions of no length; from ten on two directions are negative (`ladder_base`, `ladder_step`). For polygons the total defect is `6 − n` (`total_power`): a pentagon has one, a hexagon is flat.
+
+**A test, in numbers and not in Lean.** The second scalar glueball over the first is near the short diagonal over the side of a regular polygon: a pentagon for SU(2), a hexagon for SU(3). Said for SU(N) as the polygon with `N + 3` sides, before the rest of the table was read, it follows the measured rise for `N` from 4 to 12 with no number fitted, all within `2.4σ`. The fit is fair
+and not good, a smooth curve does as well, and at large `N` the rule goes to 2 where the measured value is extrapolated to 1.90.
+
+**What is not proved.** Any reason for the rule. That the glueballs come in three: the measured channel goes on.
