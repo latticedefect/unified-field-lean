@@ -3985,3 +3985,29 @@ twice the length of OpenAI's `H¹` (`two_len_eq_norm_sq`), and the Frobenius flo
 self-adjoint operator generates Frobenius on the cohomology, which holds exactly because the zeros are on the line
 (10.75's converse). A multiple zero is a weight, not a Jordan block, the difference from Laugesen's operator. Not shown: that
 the pulses' vectors are dense in `ℓ²` over the zeros.
+
+### 10.78 The 27th, VI: the eight of E₈ are three colours and time, each with a sign, and the projection into time
+
+Tom: "8d should be 6 each color + and _ and time + and -", "4d is the projection into time". `ColourTime/ColourTime.lean`
+(34 theorems), standard axioms, built under memguard.
+
+**The eight.** `E₈` holds `D₄ ⊕ D₄`, and Lisi's triality acts on the star basis of each `D₄` as the shift by two of
+`Gr(3, 6)` acts on its star seed: centre fixed, legs cycled (`lisi_tri_eq_rot2`). Call the two `D₄` the signs, the legs the
+colours, and move each centre by its three legs: `time = 2 · node + white`. That vector is a root orthogonal to every colour
+(`node_eq`), so the eight `colour ± c` and `time ±` are mutually orthogonal roots, and triality sends each colour plane to the
+next and fixes the time plane (`eight`, `frame_dot`, `tri_frame`). Tom's count, three colours and time each with `+` and
+`−`, is an orthogonal root frame of `E₈` in which triality is the colour cycle.
+
+**The crystal.** The centre is `(time − white)/2`: its shadow on the colours is the `(1, 1, 1)` that `RH.ColourStack` calls
+time. A colour displacement `x` of that crystal, put in `E₈`, pairs with the centre as `−8 · height x`, its `(111)` layer
+(`lift_dot_node_height`), and triality moves it to the cyclic shift of `x`, keeping layer and colour (`tri_lift`,
+`height_shift`, `colour_shift`).
+
+**The projection into time.** The triality average is the orthogonal projection of `ℚ⁸` onto `time ±` and `white ±`
+(`avg_eq`): four directions, the node's time and the crystal's `(111)` time with their signs. Each colour goes to a third of
+the `(111)` axis (`avg_colour`); on the kernel, the colour charge, triality is the turn by `120°` (`charge_turn`).
+
+**What it teaches.** Averaging over triality leaves four dimensions, and all four are time in one of the tree's two readings.
+`E₈` is positive definite, so this time is Euclidean; the Lorentzian sign comes with `U` in `E₈ ⊕ U`. That observed spacetime is
+this image is the reading of Tom's "4d is the projection into time", not a theorem; the icosian fold onto four dimensions is the
+other candidate and is not stated here.

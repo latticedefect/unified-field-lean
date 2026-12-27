@@ -1698,6 +1698,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `M = (N + 1)/4`, `a = √N/2`, which swaps its horizons `½` and `N/2`; `r = a` exactly on the line (`one_half`). The balanced
   length `N^{−1/2}` is the inverse of the edge of the star with `N` legs, the `Gr(3, 6)` seed at `N = 3` (`gr36_edge_balance`).
   Each statement substitutes the scale into a balance proved where the leg is built; the scale is put in, not derived.
+- **The eight of `E₈`: three colours and time, each with a sign, and the projection into time.** In each `D₄` of
+  `D₄ ⊕ D₄ ⊂ E₈` the three legs of the `Gr(3, 6)` star are colours and the centre, moved by its legs, is time. The result is eight
+  mutually orthogonal roots, `colour ± c` and `time ±`; Lisi's triality turns the colour planes `C₀ → C₁ → C₂ → C₀` and fixes the
+  time plane (`RH.ColourTime.eight`). The centre itself is `(time − white)/2`, its shadow on the colours along `(1, 1, 1)`, and
+  it measures the `(111)` layer of `RH.ColourStack`'s crystal (`lift_dot_node_height`). The triality average is the orthogonal
+  projection of `ℚ⁸` onto the four directions `time ±` and `(111) ±`; it sends each colour to a third of the `(111)` axis, and
+  on its kernel, the colour charge, triality turns by `120°` (`four_of_time`). `E₈` is positive definite, so this time is
+  Euclidean; that the image is observed spacetime is a reading.
 
 **Classical theorems that had no Lean proof.**
 

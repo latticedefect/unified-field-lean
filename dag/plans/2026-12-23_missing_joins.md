@@ -2224,3 +2224,56 @@ self-adjoint operator *is* Frobenius on `H¹` (off the line the flow multiplies 
 (§32), whose metric needs simple zeros, a multiple zero here is a weight `√m_ρ` on one coordinate. Not shown: that the
 pulses' vectors are dense in `ℓ²(Z)`, which would make `ℓ²(Z)` the completion of `H¹` itself; real pulses satisfy
 `P(ρ̄) = conj P(ρ)`, so the real span is not dense and the statement needs complex pulses or the conjugate pairing.
+
+## 48. The eight of `E₈`: three colours and time, each with a sign, and the projection into time, 2026-12-27
+
+Tom: "8d should be 6 each color + and _ and time + and -", "4d is the projection into time"; earlier the same day, "also the
+8 dimensions with 1 being time is fucking wronge". `Dec27/ColourTime/ColourTime.lean`, `RH.ColourTime`, 34 theorems, 13 with
+`#print axioms`, standard axioms, built under memguard.
+
+**Used by name.** Lisi's triality `RH.LisiTriality.tri`, block diagonal on the two `D₄` of `D₄ ⊕ D₄ ⊂ E₈` (doubled
+coordinates `0–3` and `4–7`), acting on the star basis `bas1`, `bas2` of each by the leg rotation `ρ4` of the `Gr(3, 6)` star
+seed, with Gram matrix `4 · companion Bstar` (`RH.GrassmannCluster.lisi_tri_eq_rot2`, `tri_bas1`, `tri_bas2`, `gram_bas1`,
+`orth_bas`, `bas_roots`); `D₄ ⊕ D₄` as the kernel of the glue (`InD4D4`, `glueClass_eq_zero_iff`), the glue turned by
+triality (`glueClass_tri`); `triQ` on `ℚ⁸`. The crystal of `RH.ColourStack`: time along `(1, 1, 1)`, `height` the `(111)`
+layer, `colour` its triality (`two_height`).
+
+**The eight.** Signs `±` are the two `D₄`. In each, the three legs of the star are the colours (`colour σ c`), the centre is
+the node (`node σ`), `white σ = Σ_c colour σ c`, and `time σ = 2 · node σ + white σ`. Since the node meets each leg with `−4`
+(`node_dot_colour`) and the legs have norm `8` and are orthogonal, `time σ` is orthogonal to every colour (`node_eq`); it is a
+root, `(−1, 0, 0, −1, 0⁴)` and `(0⁵, −1, 1, 0)` in ordinary coordinates. So the eight `time σ`, `colour σ c` are mutually
+orthogonal roots of `E₈` (`frame_roots`, `frame_dot`), and triality fixes `time σ` and sends `colour σ c` to
+`colour σ (c + 1)` (`tri_frame`, `tri_time`, `tri_colour`): `ℚ⁸ = C₀ ⊥ C₁ ⊥ C₂ ⊥ T`, `C_c = ⟨colour + c, colour − c⟩`,
+`T = ⟨time +, time −⟩`, with `t C_c = C_{c+1}` and `t = 1` on `T` (`eight`). The star itself, nodes and colours, spans
+`D₄ ⊕ D₄` over `ℤ` (`star_basis`), and the roots outside it, the three glue classes of 64 that triality turns, mix the signs.
+
+**The crystal.** The node is `(time − white)/2`: its shadow on the colours is along `(1, 1, 1)`, the time of
+`RH.ColourStack`. A displacement `x ∈ ℤ³` of that crystal, put in `E₈` as `Σ_c x_c colour σ c` (`lift`), pairs with the node as
+`−4(x₀ + x₁ + x₂) = −8 · height x` (`lift_dot_node`, `lift_dot_node_height`) and with `time σ` as `0` (`lift_dot_time`).
+Triality moves it to the cyclic shift of `x` (`tri_lift`), which keeps its layer and its colour (`height_shift`,
+`colour_shift`): the node reads the `(111)` layer of the colour crystal, and triality is the colour cycle that the crystal's
+triality does not see.
+
+**The projection into time.** The triality average `avg x = (x + t x + t² x)/3` is the orthogonal projection of `ℚ⁸` onto the
+four directions `time +`, `time −`, `white +`, `white −` (`avg_eq`: `avg x = Σ ⟨x, e⟩/|e|² e` over the four, `avg_idem`,
+`avg_time`, `avg_white`). It sends every colour to a third of its `(111)` axis (`avg_colour`). On its kernel, the colour
+charge, `⟨x, t x⟩ = −½ |x|²` and `|t x| = |x|` (`charge_turn`): triality is the turn by `120°`, the `ℤ/3` of the `SU(3)`
+weight plane, in each sign. `four_of_time` collects these. So triality's fixed space is four-dimensional, and its four
+directions are the two times, the node's (orthogonal to colour) and the crystal's `(111)`, each with its sign.
+
+**What it teaches.** Tom's count is the root geometry of `E₈` under the `Gr(3, 6)` triality. Two `D₄` give the sign; in each,
+the star's three legs are the colours and its centre carries time. Moving the centre by its legs separates the two pieces of
+it: a time orthogonal to colour, and the `(111)` direction of the colours, which is `RH.ColourStack`'s time. Averaging over
+triality keeps exactly these four directions and sends each colour onto `(1, 1, 1)`; the colour charge it removes is what
+triality turns.
+
+**Triviality.** `eight` is the star basis of `lisi_tri_eq_rot2` with each centre moved by its legs, which makes the frame
+orthogonal; the centre was already fixed (`tri_node`). The average of an isometry of order three is a projection onto its fixed
+space; what is computed is that this space is spanned by `time ±`, `white ±` and that each colour lands on `white/3`.
+`lift_dot_node` is a dot product. A reading, not proved: that `colour` and `time` are those of physics. `E₈` is positive
+definite, so this time is Euclidean (Wick-rotated); the Lorentzian sign enters with `U` in `E₈ ⊕ U`, rank 10, signature
+`(9, 1)`, where the hole with four spins is Myers–Perry's (`spin_vertex_myersPerry`). That observed spacetime is the image of
+`avg` is Tom's "4d is the projection into time" read as the triality average.
+
+Not joined: the icosian fold of `E₈` onto four dimensions, the other candidate for the projection; whether the `(111)` time
+of the crystal and the node's time are one time after the Wick rotation.
