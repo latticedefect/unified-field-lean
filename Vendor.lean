@@ -15210,3 +15210,5 @@ import Vendor.Whole.Dec27.Collatz.CycleWaves
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleWaves
 import Vendor.Whole.Dec27.Collatz.CycleBrandt
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleBrandt
+import Vendor.Whole.Dec27.Collatz.CycleFloor
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleFloor

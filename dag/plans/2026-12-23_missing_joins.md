@@ -3529,3 +3529,29 @@ A Collatz cycle keeps the first at every level and loses the second: its light s
 **Triviality.** `family_cycle_turn` is `lam_sq_le_of_ramanujan_vendored` twice composed with `rootClass_norm_of_ramanujan`;
 `family_cycle_light` is Ward and `rootClass_flat`. The content is that the Brandt eigenvectors of every level carry Ramanujan at 2
 and 3 at once, with one mass, so the cycle's class is a turn there with nothing assumed.
+
+## 81. The floor of a cycle's gap from integrality, on the icosian tower, 2026-12-27
+
+Tom: "now get the floor for the gap from the icosians". `Vendor/Whole/Dec27/Collatz/CycleFloor.lean`, `RH.Collatz`, 6 theorems with `#print axioms`, standard axioms, built under memguard.
+
+**What was there.** The icosian tower (`Vendor/Whole/Nov21/IcosianTower/IcosianTower.lean`): `towerRung λ n = dk λ 2 (2·5ⁿ)`, the
+rung at the inert prime above 2 of floor `n`; `pw_eq_dk` (the rung is the power sum of the roots); `towerRung_sq_le` (Ramanujan on
+every floor). The cycle's gap `e^Λ − 1` (§80) and its abc floor (`logForm_abc`, §69).
+
+**The join.** The light at 2, `λ = 3` with roots 2 and 1, is carried to `2^{2·5ⁿ} + 1` (`tower_light`); the patterns stay inside
+`2·2^{5ⁿ}`; the tower's gap `(2^{5ⁿ} − 1)² ≥ 1` stands on `2^{5ⁿ}` being an integer at least 2. For a cycle the same integrality:
+`2^K ≠ 3^m` (`two_pow_ne_three_pow`), so `|2^K − 3^m| ≥ 1`, the gap is at least `3^{−m}` (`gap_floor`), and
+`|K log 2 − m log 3| ≥ 1/max(2^K, 3^m)` (`logForm_floor`). On floor `n` the roots are raised to `d = 2·5ⁿ`, the class is `e^{dΛ}`
+(`logForm_mul`), and its gap is at least `3^{−dm}` (`tower_gap_floor`).
+
+**What it gives.** The floor that integrality gives: Liouville's, a loss of `2^{−K}`.
+
+**What it does not give.** A better floor. On every floor of the tower the integer floor is the same 1, so the tower raises the
+gap and its floor together and gains nothing. The tree's abc floor `e^{−δK}` (`logForm_abc`) is better than this for every
+`δ < log 2`; Baker's loses a power of `K`. Neither comes from integrality in a fixed field.
+
+**What it teaches.** The tree's gaps stand on integers: `(√N − 1)²` with `N ≥ 2`. A cycle's light is the ratio `2^K/3^m`, and its
+integer is the numerator `2^K − 3^m`; that integer gives the cycle a floor, Liouville's, and no more.
+
+**Triviality.** `gap_floor` and `logForm_floor` are `|2^K − 3^m| ≥ 1` with `1 + x ≤ e^x`; `tower_light` is `pw_eq_dk` at the roots
+2, 1. The floor is the trivial one, said so here.

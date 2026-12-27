@@ -4576,3 +4576,15 @@ roots at 2, `K` times, against that at 3, `m` times) is therefore on the unit ci
 
 **What is not proved.** That the heat stays away from 1. For a prime the constant pattern sits at `ℓ + 1` with `ℓ` at least 2; for a loop it sits at
 `2^K/3^m`, which can be as close to 1 as `e^{0.0136}`.
+
+### 10.111 The 27th, XXXIX: the floor the icosians give a Collatz loop
+
+Tom: "now get the floor for the gap from the icosians". `Collatz/CycleFloor.lean` (6 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The icosian tower's gap stands on a whole number: light at `N + 1`, patterns within `2√N`, and `(√N − 1)²` is at least 1 because `N` is
+a whole number at least 2 (`tower_light`). A loop has a whole number too: `2^K − 3^m`, never zero (`two_pow_ne_three_pow`). So the loop's gap is at least
+`1/3^m` (`gap_floor`), and `K log 2 − m log 3` is at least `1/max(2^K, 3^m)` in size (`logForm_floor`). Up the tower the same floor holds on every floor
+(`tower_gap_floor`).
+
+**What is not proved.** Anything better. This is the oldest floor there is, Liouville's; the tree's abc already does better, and a floor that loses only a
+power of `K` is still open.
