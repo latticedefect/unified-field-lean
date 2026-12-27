@@ -15230,3 +15230,17 @@ import Vendor.Whole.Dec27.Collatz.CycleBrandt
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleBrandt
 import Vendor.Whole.Dec27.Collatz.CycleFloor
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleFloor
+import Vendor.Whole.Dec27.TwoLogs.ZeroLemma
+import Vendor.Whole.Dec27.TwoLogs.Axioms.ZeroLemma
+import Vendor.Whole.Dec27.TwoLogs.Interpolation
+import Vendor.Whole.Dec27.TwoLogs.Axioms.Interpolation
+import Vendor.Whole.Dec27.TwoLogs.Perturb
+import Vendor.Whole.Dec27.TwoLogs.Clock
+import Vendor.Whole.Dec27.TwoLogs.Core
+import Vendor.Whole.Dec27.TwoLogs.Numbers
+import Vendor.Whole.Dec27.TwoLogs.Assemble
+import Vendor.Whole.Dec27.TwoLogs.Easy
+import Vendor.Whole.Dec27.TwoLogs.Bound
+import Vendor.Whole.Dec27.TwoLogs.Axioms.Bound
+import Vendor.Whole.Dec27.Collatz.CycleTwoLogs
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleTwoLogs

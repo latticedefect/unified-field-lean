@@ -4704,3 +4704,16 @@ And the breath of the closed line is two quanta of the oscillator that the tree 
 **The three glueballs.** The thesis has three, at 8, 11 and 12 times one scale, on the 4-fold, the 6-fold and the 5-fold that does not tile, beside the electron, the muon and the tau. In numbers and not in Lean: against today's lattice tables for SU(3) the ratios are right to 5 per cent and not exact; the precise tables exclude whole numbers by more than `5σ` for the tensor.
 
 **What is not proved.** The tension with the plaquettes of space in, at weak coupling. That is still the open step, and it has a name in ym_gap, `VortexArea`.
+
+### 10.120 The 27th, XLVIII: how close a power of 2 can come to a power of 3
+
+Tom: "build the two-log bound on the clock determinants". `TwoLogs/` (9 modules) and `Collatz/CycleTwoLogs.lean` (standard axioms, no `sorry`, built under memguard).
+
+**What is proved.** `|b₁ log 2 − b₂ log 3|` is at least `exp(−3·10⁶ L⁴)` with `L` about `log max(b₁, b₂)` (`twoLog_lower`): a power of 2 and a power of 3
+can come close only at a rate set by a power of the logarithm of their size. The proof builds one table of whole numbers from the two clocks, `2` to the `l r`
+and `3` to the `l s`, on a grid. Its determinant is a whole number, and it is not zero (`zero_lemma`), so it is at least 1. But if the two logarithms
+nearly lined up, the table would be the values of a few smooth functions at points crowded together, and such a determinant is tiny
+(`interpolation_det_le`). The two facts meet only if the logarithms stay apart by the stated amount. On a Collatz loop it gives: the smallest number in a
+loop is at most `2m · exp(3·10⁶ L⁴)`, with `L` about `log K` (`cycle_least_twoLogs`).
+
+**What is not proved.** The sharper form, a power of `K` instead of `e^{(log K)⁴}`, and that there is no other loop.

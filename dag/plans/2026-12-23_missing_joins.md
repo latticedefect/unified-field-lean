@@ -3839,3 +3839,49 @@ So for SU(3) the order is right and the ratios are right to 5 per cent, and as e
 **What it teaches.** The three pictures of today are one number. The cost of a link is a string tension, it is the turning of a prime's inner horizon, and the breath of the line is the pair of quanta of the tree's own oscillator. None of it needed a new object.
 
 **Triviality.** The joins are substitutions: `orbit_hole` is `steps_loop` with `wilson_factor_eq_spin`. The matched coupling is defined by that number, as `SheetRoot.lean` says. The content is which files are the same file.
+
+## 90. A linear form in two logarithms for 2 and 3, on clock determinants, 2026-12-27
+
+Tom: "build the two-log bound on the clock determinants". `Vendor/Whole/Dec27/TwoLogs/` (`RH.TwoLogs`) and `Vendor/Whole/Dec27/Collatz/CycleTwoLogs.lean`; standard axioms, no `sorry`,
+built under memguard. Blueprint `dag/plans/2026-12-27_two_logs_blueprint.md`. `ZeroLemma.lean` and `Interpolation.lean` were written by
+two Opus agents from the blueprint; not checked by a second reader.
+
+**What was there.** No zero estimate, interpolation determinant or linear form in logarithms anywhere on disk (§69, §81). Used:
+Mathlib's resultant (`Polynomial.resultant`, `exists_mul_add_mul_eq_C_resultant`, `resultant_eq_zero_iff`), Gauss's lemma
+(`IsPrimitive.dvd_of_fraction_map_dvd_fraction_map`), the maximum modulus principle, `Matrix.det_apply`, `Matrix.det_mul_column`,
+`exists_linearIndependent`.
+
+**The theorem.** For all `b₁, b₂ ≥ 1`:
+
+  `|b₁ log 2 − b₂ log 3| ≥ exp(−3·10⁶ L⁴)`,   `L = max(41, ⌈log max(b₁, b₂)⌉)`   (`twoLog_lower`).
+
+**The proof (Laurent's interpolation determinants).** The clock matrix `(r b₂ + s b₁)^k 2^{lr} 3^{ls}`, rows `k < K = 2000 L`,
+`l < L`, columns on a grid of side `R = ⌊√(2KL)⌋ + ⌊√(K + L)⌋ + 2 ≤ 72 L`:
+* *Zero lemma* (`zero_lemma`): no nonzero polynomial of bidegree `(< K, < L)` vanishes at `(r b₂ + s b₁, 2^r 3^s)` on the grid
+  (coprime `b₁, b₂`, `R ≤ b₁`). Translations `P(X + i b₂ + j b₁, 2^i 3^j Y)` over a box of `R'² ≥ K + L − 1`; no irreducible but
+  `Y` is invariant under a translation; a common factor of the box gives `R'²` distinct divisors (too many), none gives at most
+  `2(K − 1)(L − 1)` common zeros by the resultant over `ℂ(X)` (too few). So the rows are independent, and a square minor has
+  nonzero determinant (`exists_cols_det_ne_zero`).
+* *Integer floor and factorisation*: the minor is an integer, so `|det| ≥ 1`; each entry is `b₂^k · w^k e^{l log 2 · w} · e^{−lsΛ/b₂}`,
+  `w = r + s b₁/b₂` (`clock_entry_eq`).
+* *Interpolation lemma* (`interpolation_det_le`, Laurent 1994): for entire `φᵢ` and points in `|z| ≤ r`,
+  `|det φᵢ(ζⱼ)| ≤ (r/ρ)^{N(N−1)/2} N! Π sup_{|z| ≤ ρ} |φᵢ|`, proved by truncation with divided slopes, multilinearity and maximum modulus.
+* *Perturbation* (`det_hadamard_sub_le`): the factors `e^{−lsΛ/b₂}` move the determinant by at most `N! Π cᵢ ((1 + δ)^N − 1)`.
+* *Numbers* (`clock_core`, `twoLog_lower_of_core`): the analytic term is below `e^{−1}` (`analytic_exponent_le`, with `ρ = e² W`), so
+  the perturbation carries half, `δ ≥ 1/(4NQ)`, and `|Λ| ≥ exp(−3·10⁶ L⁴)` (`perturb_exponent_le`).
+* *The rest* (`Easy.lean`): `b₁ ≤ b₂` or `b₁ > 2 b₂` give `|Λ| ≥ 1/3`; `b₁ < 72 L` is Liouville's floor; the gcd divides out.
+
+**On a Collatz cycle** (`cycle_least_twoLogs`): `3n₀ + 1 ≤ 2m · exp(3·10⁶ L⁴)`, `L = max(41, ⌈log K⌉)`. The least element of a cycle
+is at most `m e^{C (log K)⁴}`, against `m 2^{o(K)}` from abc (§65, §69).
+
+**What it does not give.** Baker's quality, a power of `B` (Baker–Wüstholz; Laurent–Mignotte–Nesterenko have `exp(−C (log B)²)`):
+the perturbation here is crude, at the cost of two more powers of `log B`. And no cycle is excluded: the bound limits how high a
+cycle sits, and nothing in the tree bounds the least element of a cycle from below.
+
+**What it teaches.** The two clocks `2^{lr}` and `3^{ls}` on one grid: if `K log 2 − m log 3` were very small the integer
+determinant would be the value of `N` functions of one variable at clustered points, too small to be a nonzero integer. The
+zero lemma is what says it is nonzero, and it holds because no curve but `Y = 0` is fixed by the translations of
+`G_a × G_m` the two clocks generate.
+
+**Triviality.** The zero lemma and the interpolation lemma are the content; `Numbers.lean` and `Assemble.lean` are inequalities
+with explicit constants. The hypotheses are met: at `L = 41`, `R' = 203`, `R = 2037` (the zero-lemma agent's check).

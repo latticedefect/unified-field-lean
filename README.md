@@ -2071,6 +2071,7 @@ Further results, by subject:
 | The class of a Collatz cycle at a Hecke wave with roots `p^ρ`, `p^{1−ρ}` is `e^{(2ρ−1)(K log 2 − m log 3)}`: the heat for the flat wave (`ρ = 1`), a turn on the line; under Ramanujan at 2 and 3 a turn for every odd Hecke wave | `RH.Collatz.rootClass_common`, `RH.Collatz.wave_cycle_turn` | this project, on `RH.HeatRamanujan` and `HeckeWave` |
 | At every prime level other than 2 and 3, the class of every Collatz cycle on the supersingular graph is a turn at every pattern off the constants and `e^{K log 2 − m log 3}` at the constants, with no hypothesis | `RH.Collatz.brandt_cycle_class_unconditional` | this project, on `RH.FltInputs.ramanujan_every_level` |
 | The integer floor of a Collatz cycle's gap, on every floor of the icosian tower: `|K log 2 − m log 3| ≥ 1/max(2^K, 3^m)` (Liouville's) | `RH.Collatz.logForm_floor`, `RH.Collatz.tower_gap_floor` | this project, on `RH.IcosianTower` |
+| A linear form in two logarithms: `|b₁ log 2 − b₂ log 3| ≥ exp(−3·10⁶ L⁴)`, `L = max(41, ⌈log max(b₁, b₂)⌉)`, by Laurent's interpolation determinants on the clock matrix `(r b₂ + s b₁)^k 2^{lr} 3^{ls}`; on a Collatz cycle `3n₀ + 1 ≤ 2m · exp(3·10⁶ L⁴)` | `RH.TwoLogs.twoLog_lower`, `RH.Collatz.cycle_least_twoLogs` | this project |
 
 ## What is open
 
