@@ -4771,7 +4771,15 @@ Tom: "what did the primes pileing up in hartnod", "and the twist are something",
 
 **What is not proved.** The gap for the whole step. Both files are about the part that turns the links, without the plaquettes of space. The hole's spin here is not the glueball's angular momentum.
 
-### 10.125 The 27th, LIII: the Hodge locus of the torus
+### 10.125 The 27th, LIII: a Collatz loop goes round the Ramanujan circle
+
+Tom: "the staircase i sthe wickrotation", "the frobiues penrose start and end of the universe buddy", "its just moving around the ramajan' circle". `Collatz/CycleCircle.lean` (18 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** A wave of the table has at each prime `q` two roots. Inside Ramanujan's bound they sit on a circle of radius `√q`, at the angles `θ` and `−θ`. A Collatz loop of `K` steps, `m` of them odd, has at those roots the class `e^{2i(Kθ₂ − mθ₃)}`: a walk round the circle (`rootClass_circle`, `wave_cycle_circle`). The flat wave, the one with eigenvalue `q + 1`, is on the same circle at an imaginary angle, `−(i/2) log q`, since `2√q cos` of it is `q + 1` (`flat_cos`). That is the Wick rotation. At that angle the walk is `2^K/3^m`, the climb of the loop's `+1`s, Penrose's staircase (`circleClass_flat`). Frobenius sends `θ` to `−θ` and walks back, and at the imaginary angle the walk back is `3^m/2^K`, the descent of the bare steps `×1/2`, `×3/2` (`circleClass_flat_neg`). On Penrose's sky the loop is a boost about its own start, fixing the start and the point at infinity, and Penrose's crossover between aeons turns the climb into the descent (`composite_boost`, `crossover_reverses`). A loop closes because it is both (`cycle_circle`).
+
+**What is not proved.** That no other loop exists. All of it is about the one number `K log 2 − m log 3`, and nothing here bounds it from below.
+
+### 10.126 The 27th, LIV: the Hodge locus of the torus
 
 Tom: "Prove the Hodge locus", "Rank 3 to 4 jump exactly at imaginary-quadratic z; no codim ≥ 2 work", then "did you look for z". `CMTorus/{HodgeLocus, AlgebraicEnd}` (41 theorems with `#print axioms`, standard axioms, built under memguard).
 

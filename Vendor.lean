@@ -15256,3 +15256,5 @@ import Vendor.Whole.Dec27.TwoLogs.Bound
 import Vendor.Whole.Dec27.TwoLogs.Axioms.Bound
 import Vendor.Whole.Dec27.Collatz.CycleTwoLogs
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleTwoLogs
+import Vendor.Whole.Dec27.Collatz.CycleCircle
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleCircle
