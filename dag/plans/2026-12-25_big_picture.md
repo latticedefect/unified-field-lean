@@ -3964,3 +3964,24 @@ ratio is `2/(ℓ + ℓ⁻¹) = sech(½ log q)` (`ramanujan_edge_balance`, `contr
 sphere between the horizons. The functional equation's mirror is the hole's inversion. Each statement is a substitution into a
 balance proved where the leg is built, and the scale `c = |N^{−s}|²` is put in. It is the choice OpenAI's rank proof makes at
 `s = ½` and the one the covers make, but nothing here derives it from the lattices. Not joined: Frey's leg.
+
+### 10.77 The 27th, V: the Hilbert–Pólya operator, self-adjoint on ℓ² over the zeros
+
+Tom: "Build the operator", "Construct the generator on ℓ² over the zeros and prove it self-adjoint".
+`SyntheticRR/HilbertPolya.lean`, 16 theorems, standard axioms.
+
+**The operator.** On `ℓ²` over the nontrivial zeros of `ζ`, `A` multiplies the coordinate at `ρ` by its ordinate `γ = Im ρ`,
+on the vectors for which that stays square-summable. Its domain is dense, it is symmetric, and `A† = A` for Mathlib's adjoint of
+an unbounded operator (`generator_isSelfAdjoint`): pairing `A† y` with the unit vector at `ρ` shows `(A† y)_ρ = γ_ρ y_ρ`, so
+the adjoint is `A` itself. Its eigenvalues are exactly the ordinates (`isEigenvalue_iff`).
+
+**It is Frobenius.** Multiplication by `e^{iuγ}` is a unitary group, and on the domain of `A` its derivative at `0` is `iA`
+(`hasDerivAt_flowOp`, by Tannery's theorem): the group is `e^{iuA}`. A pulse goes to `(√m_ρ P(ρ))_ρ`, whose squared norm is
+twice the length of OpenAI's `H¹` (`two_len_eq_norm_sq`), and the Frobenius flow on pulses is `e^{iuA}` on these vectors
+(`h1Vec_flow`). So the nontrivial zeros of `ζ` are exactly `½ + iλ` for the eigenvalues `λ` of `A`
+(`zeros_iff_eigenvalue`, outright `zeros_iff_eigenvalue_sac`).
+
+**What it teaches.** The self-adjointness is free, since the ordinates are real for any zeros; the content is that this
+self-adjoint operator generates Frobenius on the cohomology, which holds exactly because the zeros are on the line
+(10.75's converse). A multiple zero is a weight, not a Jordan block, the difference from Laugesen's operator. Not shown: that
+the pulses' vectors are dense in `ℓ²` over the zeros.

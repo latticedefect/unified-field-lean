@@ -1684,7 +1684,10 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   and conversely a flow that preserves the zero sum puts every zero on the line, proved with no RH
   (`h1_flow_isometry`, `riemannHypothesis_of_flowInvariant`): Hilbert–Pólya's mechanism. The Hecke eigenvalue at each zero is
   `2√q cos(γ log q)`, so `ℓ H¹(T_q v) ≤ 4q ℓ H¹(v)` and the Frobenius graphs are positive (`ramanujan_zero`, `ramanujan_h1`,
-  `ramanujanAt_of_zeta`): the project's Ramanujan bound read off `H¹`. Axes glued along a Dynkin tree by unit seams have `χ`
+  `ramanujanAt_of_zeta`): the project's Ramanujan bound read off `H¹`. The generator of the flow is built as an operator: multiplication by the
+  ordinates on `ℓ²` over the zeros, self-adjoint for Mathlib's unbounded adjoint, generating `e^{iuA}`, with the zeros exactly
+  `½ + i` times its eigenvalues (`RH.SyntheticRR.generator_isSelfAdjoint`, `hasDerivAt_flowOp`, `zeros_iff_eigenvalue`). Axes
+  glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).
 - **One half: the leg balanced at `∞`, the critical line, and the sphere between the horizons.** Give the form at `∞` of a leg

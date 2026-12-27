@@ -2191,3 +2191,36 @@ the covers make (`cover_balanced_iff`).
 Not joined: Frey's leg. Its change of degree is bounded by Szpiro's `(6 + ε) Σ log p + log K` (`frey_szpiro_legs`), not
 set to zero, so it has no balancing scale to substitute. Also open: a reason from the lattices
 why the Dirichlet weight is the scale at `∞`. The candidate, open, is the step's boost at `p` on `L ⊕ U` (`RH.D16Rung.boostU`).
+
+## 47. The Hilbert–Pólya operator of OpenAI's `H¹`, self-adjoint on `ℓ²` over the zeros, 2026-12-27
+
+Tom: "Build the operator", "Construct the generator on ℓ² over the zeros and prove it self-adjoint". Lean:
+`Vendor/Whole/Dec27/SyntheticRR/HilbertPolya.lean`, 16 theorems, standard axioms, `Axioms/HilbertPolya.lean`.
+
+**The space and the operator.** `HZ = ℓ²(Z, ℂ)` over OpenAI's `Spectral.zeros` (Mathlib's `lp`, a Hilbert space).
+`generator`: multiplication by the ordinate `γ_ρ = Im ρ` on `{f : (γ_ρ f_ρ) ∈ ℓ²}`, a `LinearPMap`. Dense domain
+(`generator_dense`, the finite sums of unit vectors, `lp.hasSum_single`); symmetric (`generator_symm`); self-adjoint,
+`generator† = generator` with Mathlib's `LinearPMap.adjoint` (`generator_isSelfAdjoint`): `A ≤ A†` from symmetry
+(`IsFormalAdjoint.le_adjoint`), and for `y` in the adjoint's domain the pairing with the unit vector at `ρ` gives
+`(A† y)_ρ = γ_ρ y_ρ` (`adjoint_apply_coord`), so `y` is in `A`'s domain and `A† y = A y`. Eigenvalues: exactly the ordinates
+(`isEigenvalue_iff`), the unit vector at `ρ` an eigenvector for `γ_ρ` (`generator_single`).
+
+**It generates the Frobenius flow.** `flowOp u`: multiplication by `e^{iuγ}`, a linear isometry of `HZ`, a group in `u`
+(`flowOp_add`, `flowOp_zero`), the unit vectors its eigenvectors (`flowOp_single`). For `f` in the domain,
+`u ↦ V_u f` has derivative `i A f` at `0` in `HZ` (`hasDerivAt_flowOp`): the coordinates `(e^{iuγ} − 1)/u − iγ` tend to `0`
+and are bounded by `2|γ|` (`slope_coord_tendsto`, `slope_coord_le`, from `Real.norm_exp_I_mul_ofReal_sub_one_le`), so
+Tannery's theorem with the bound `4|γ_ρ f_ρ|²` sends the squared norm to `0`.
+
+**OpenAI's `H¹` inside it.** A pulse `p` with summable zero sum goes to `h1Vec p = (√m_ρ P(ρ))_ρ`, with
+`‖h1Vec p‖² = Σ m_ρ |P(ρ)|²` (`norm_h1Vec_sq`) `= 2 ℓ H¹` on OpenAI's cohomology (`two_len_eq_norm_sq`). Given RH, the
+Frobenius flow `Φ_u` on pulses (§45) is `V_u` on these vectors (`h1Vec_flow`), and `s` is a nontrivial zero of `ζ` exactly
+when `s = ½ + iλ` for an eigenvalue `λ` of `A` (`zeros_iff_eigenvalue`). Outright, with RH from OpenAI's cohomology:
+`h1Vec_flow_sac`, `zeros_iff_eigenvalue_sac`.
+
+What it teaches: the operator Hilbert and Pólya asked for exists on the cohomology, and it is the generator of Frobenius. Its
+self-adjointness costs nothing, since `Im ρ` is real for any set of zeros; what the critical line buys is that this
+self-adjoint operator *is* Frobenius on `H¹` (off the line the flow multiplies `P(ρ)` by `e^{(ρ − ½)u}`, not a phase,
+§45 `riemannHypothesis_of_flowInvariant`) and that each zero is `½ + i` times an eigenvalue. Compared with Laugesen's operator
+(§32), whose metric needs simple zeros, a multiple zero here is a weight `√m_ρ` on one coordinate. Not shown: that the
+pulses' vectors are dense in `ℓ²(Z)`, which would make `ℓ²(Z)` the completion of `H¹` itself; real pulses satisfy
+`P(ρ̄) = conj P(ρ)`, so the real span is not dense and the statement needs complex pulses or the conjugate pairing.
