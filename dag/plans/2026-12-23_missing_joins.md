@@ -3002,3 +3002,46 @@ its door `WavePrimeSum` asks for the bound OpenAI proves only for integral trace
 **Triviality.** No hypothesis says `L` has no zeros or that `V` is irreducible: those come from OpenAI's `u ≠ 0` and pole order. The
 order hypothesis is about the analytic completion, the conclusion about `End(V^ss)`. Not vacuous, by argument (not checked in Lean): the
 trivial representation with `L` the completed Riemann zeta function meets every hypothesis of `zeros_on_line_of_pure`.
+
+## 67. The legs of the shtuka on the Artin operator: Grassmann levels, and the trace formula on a χ-block, 2026-12-27
+
+Tom: "and how does this wire to the shtukas amplitudhreudon". Lean: `Vendor/Whole/Dec27/SyntheticRR/ArtinLegs.lean`,
+`RH.SyntheticRR.ArtinLegs`, 11 theorems and one equivalence, 10 with `#print axioms` (`Axioms/ArtinLegs.lean`), standard.
+
+**Read first.** The shtuka over `Spec ℤ`: `RH.BsdRank.quotShtuka` (the common quotient mod `pᵏ` as a leg modification,
+`∞` a leg, balanced at `c = 1/N`), `FrobeniusModuli.frobShtuka`; OpenAI's `H¹` on it, Frobenius at `q` the flow by `log q`
+(`RH.SyntheticRR.h1_echo_graph`: a window glued to its translate by `j log q` weights each zero of `ζ` by the graph number
+`T_j(2 cos(γ log q))`). The Grassmannians: `RH.GrassmannLevels` (`trace_compound_eq_esym`, `eulerDet_eq_sum_trace_compound`,
+on `GrassmannJoin`/`PluckerRelation` from `AmplituhedronABL`), `RH.GrassmannCluster` (the `Gr(3, 8)` seed is `E₈`, its halves
+`D₄`), `TreeCartan` (OpenAI's `χ` of the `E₈`-glued divisor is the determinant of the seed form). The explicit formula for a
+character: `RH.FieldWeilLevels.explicit_formula_chi` (real primitive `χ`, root number `1`), instances `χ₋₄`, `χ₋₃`, `χ₅`.
+
+**What a representation puts at a leg.** By `euler_alpoge` (§57) its Euler factor at `p` is `det(1 − z F)`, `F` Frobenius on the
+inertia invariants at a prime above `p`. `det(1 − z M) = Σ_k (−1)^k z^k tr ∧^k M` for every square `M`
+(`det_one_sub_smul_levels`: `charpolyRev` evaluated, its coefficients `(−1)^k e_k`, and `e_k = tr ∧^k` by the tree's
+`trace_compound_eq_esym`). So every Alpöge Euler factor is the alternating sum over the Grassmann levels `Gr(k, V^I)` of the
+trace of Frobenius on the Plücker coordinates (`eulerFactor_levels`), and with `trace_compound_pow` the `j`-th Frobenius power
+on each level is `e_k(Fʲ)`. The tree's `eulerDet_eq_sum_trace_compound` is the case of the trivial representation, all
+primes of a set at once, with the torus element `p ↦ p^{−s}`.
+
+**The trace formula on a χ-block.** The explicit formula of a real primitive `χ` with root number `1` has the legs on one side:
+the comb `Σ_n Λ(n) χ(n) n^{−½} A_g(log n)`, the Frobenius traces `χ(p^j) log p` at the primes, and the arch term at `∞`; and on
+the other the zeros of the tree's `Ξ_χ` weighted by `MeromorphicOn.divisor`. `Ξ_χ = Λ(s, χ) e^{(½ log N) s}/(2 F_χ(0))` and
+`Λ = γ_χ L` with `γ_χ` analytic and nonzero right of `0`, so the zeros of `Ξ_χ` are the zeros of `L(χ, s)` in the strip
+(`Ξχ_eq_zero_iff`, `xiZerosEquiv`) and its order is the order of `L(χ, ·)` (`analyticOrderAt_Ξχ`), which is OpenAI's multiplicity
+at `χ` (`xiDivisor_eq_mult`, through `order_galRep` and `mult_chiChar`). With `chiBlock_equiv`: **χ's Weil form is the sum over
+the χ-block of OpenAI's Artin operator of `ℚ(ζ_N)` of `mult · Re Z_g` at each index's ordinate** (`weilFormL_eq_chiBlock`). For
+`ℚ(i)`, `ℚ(√−3)`, `ℚ(√5)`: `weilFormChi_eq_chiBlock`, `weilFormChi3_eq_chiBlock`, `weilFormChi5_eq_chiBlock`, the character
+halves of the tree's field Weil forms `weilFormK`, `weilFormE`, `weilFormG`.
+
+**What it teaches.** On the shtuka the explicit formula is a Lefschetz formula: the traces of Frobenius at the legs on one side,
+the spectrum of OpenAI's operator on the `H¹` on the other, block by block. The representation enters only at the legs, through
+the levels of `∧^k` of its Frobenius; the `Gr(k, ·)` there are the same Plücker levels the tree's Grassmann work runs on, with the
+torus element replaced by Frobenius. The positivity of the field Weil forms (`pfLevelK`, `pfLevelE`, `pfLevelG`) is then the
+positivity of `Re Z_g = ĝ(γ)²` on the χ-block, the same `ℓ ≥ 0` as for `ζ` in `WeilLength`.
+
+**Triviality.** `det_one_sub_smul_levels` and `eulerFactor_levels` are algebra (Newton's expansion read on compounds).
+`weilFormL_eq_chiBlock` is not: the explicit formula's weight is the divisor of the tree's `Ξ_χ`, the block's is OpenAI's
+`epsilon` order over their Euler factors, and they agree only through `order_galRep` at every zero. Not here: a trace formula for
+characters that are not real (the tree's `explicit_formula_chi` is stated for real primitive `χ` with root number `1`), and the
+amplituhedron's positivity itself, which none of this touches.

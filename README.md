@@ -1702,7 +1702,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   (`RH.SyntheticRR.DirichletF.completedLFunction_eq_integral_Fser`, `chiBlock_F_series_all_sac`). For every representation `ρ`
   of every Galois `Gal(K/ℚ)`, OpenAI's Artin order is the order of Alpöge's Artin `L`-function, so the `ψ`-block of the
   operator is `ψ(1)²` copies of the operator of Alpöge's `L(ρ_ψ, s)` (`RH.SyntheticRR.ArtinAlpoge.order_eq_alpoge`,
-  `psiBlock_eq_alpoge_sac`). Axes
+  `psiBlock_eq_alpoge_sac`). On the shtuka with the primes as legs, each leg's Euler factor is the alternating sum over the
+  Grassmann levels of Frobenius on the Plücker coordinates, `Σ_k (−1)^k z^k tr ∧^k ρ(Frob)`
+  (`RH.SyntheticRR.ArtinLegs.eulerFactor_levels`), and for a real primitive `χ` the explicit formula is a trace formula on the
+  χ-block: χ's Weil form, the Frobenius traces `χ(p^j) log p` at the legs and the arch term at `∞`, is the sum over the χ-block
+  of OpenAI's Artin operator weighted by their multiplicity (`weilFormL_eq_chiBlock`; `ℚ(i)`, `ℚ(√−3)`, `ℚ(√5)`). Axes
   glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).

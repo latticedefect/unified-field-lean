@@ -13778,6 +13778,8 @@ import Vendor.Whole.Dec27.SyntheticRR.DirichletOdd
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.DirichletOdd
 import Vendor.Whole.Dec27.SyntheticRR.ArtinAlpoge
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.ArtinAlpoge
+import Vendor.Whole.Dec27.SyntheticRR.ArtinLegs
+import Vendor.Whole.Dec27.SyntheticRR.Axioms.ArtinLegs
 import Vendor.Whole.Dec27.HalfBalance.HalfBalance
 import Vendor.Whole.Dec27.ColourTime.ColourTime
 import Vendor.Whole.Dec27.SeedShell.FifthTurns

@@ -4375,3 +4375,22 @@ Tom: "the new bsd paper we pulled in did you pull out and check the Riemann for 
 **Why it holds.** The two halves of the strip are cleared in two different ways. To the right of the line there are no zeros because the Frobenius traces are algebraic integers: OpenAI's pole theorem turns that into a square-root cancellation in the prime sums, and so into a continuation without zeros, with a pole whose order counts the invariants (`HasPole`). To the left there are no zeros because of the mirror `s ↦ w + 1 − s`: a zero on the left would be a zero of the dual on the right (`zeros_on_line`). The mirror works because the dual is integral too, and that is the polarization: the roots pair as `α ↔ ψ/α` (`swap_roots_rep`), and with purity `ψ/α = ᾱ` (OpenAI's `IsPure.adj`). The same pole, read at `s = 1` for `π` against its dual, counts the endomorphisms; a simple pole leaves only the scalars, which is irreducibility, and Burnside turns that into the spanning that `glue_unique` asks for (`span_range_eq_top`).
 
 **What is not proved.** The two automorphic inputs: that a regular algebraic polarizable `π` has such a realization (BLGGT, Caraiani) and that its completed functions have the functional equation and the simple pole (JPSS, Cogdell). No Lean has them; they stay hypotheses. The tree's Hecke waves are Maass forms: their eigenvalues are not algebraic and they have no Galois realization, so this argument does not reach `WaveZerosOnLine`. The open input of Root I is open exactly where integrality fails.
+
+### 10.97 The 27th, XXV: the legs of the shtuka on the Artin operator
+
+Tom: "and how does this wire to the shtukas amplitudhreudon". `SyntheticRR/ArtinLegs.lean` (11 theorems and one equivalence,
+10 with `#print axioms`), standard axioms.
+
+**At the legs.** The shtuka over `Spec ℤ` has the primes as legs and `∞` as a leg (`quotShtuka`), and OpenAI's `H¹` sits on it with
+Frobenius at `q` as the flow by `log q`. A representation enters only at the legs, through its Euler factor, and that factor is
+an alternating sum over the Grassmann levels: `det(1 − z F) = Σ_k (−1)^k z^k tr ∧^k F`, Frobenius on the Plücker coordinates of
+`Gr(k, V^I)` (`eulerFactor_levels`). The tree's Grassmann determinant over the primes is the trivial representation.
+
+**The trace formula.** For `χ₋₄`, `χ₋₃`, `χ₅` (and every real primitive `χ` with root number `1`) the explicit formula's prime side,
+the Frobenius traces `χ(p^j) log p` at the legs and the arch term at `∞`, equals the sum over the χ-block of OpenAI's Artin
+operator weighted by their multiplicity (`weilFormL_eq_chiBlock`, `weilFormChi_eq_chiBlock`). It is the Lefschetz formula of the
+shtuka on the χ-part of the cohomology.
+
+**What it teaches.** The shtuka carries the primes, the operator carries the zeros, and the explicit formula is the trace that
+joins them, one block per character. The Grassmannians enter at the legs, as the levels of `∧^k` of Frobenius. The positivity of
+the amplituhedron is not reached by any of this.
