@@ -1712,7 +1712,10 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   amplituhedron's two positivities are the critical line on a block: real ordinates on the moment curve are positive external
   data, and a window's trace-formula weights `mult · ĝ(γ)²` give a totally nonnegative `C`, so every finite piece of every
   block is a point of the amplituhedron of its own zeros, `C · Z` the Hankel matrix of the window's spectral measure, with
-  nonnegative locality brackets (`RH.SyntheticRR.BlockAmplituhedron.block_amplituhedron`, `block_bracket_four_nonneg`). Axes
+  nonnegative locality brackets (`RH.SyntheticRR.BlockAmplituhedron.block_amplituhedron`, `block_bracket_four_nonneg`). Its
+  canonical form, the tree's `Tri.form` on the conic through the zeros, is the fan over the dual polygon, every pole an edge
+  (`RH.SyntheticRR.BlockCanonical.canonical_eq_dual`); at a window's moment point every edge is a moment of a quadratic that is
+  `≥ 0` at the zeros, so the canonical form of every block is positive (`block_canonical_pos`). Axes
   glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).

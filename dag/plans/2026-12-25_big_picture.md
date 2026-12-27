@@ -4498,3 +4498,19 @@ exactly what is missing, `2^K/3^m` (`heatFig_class`), and for the hole that miss
 
 **What is not proved.** That the heat cannot be too small. Each `+1` carries at most `1 + 1/(3n)`, so a loop with little heat has to be made of large numbers;
 how little heat there can be is the open question.
+
+### 10.106 The 27th, XXXIV: the canonical form on the blocks
+
+Tom: "do the canonical form on the blocks too". `SyntheticRR/BlockCanonical.lean` (16 theorems, 13 with `#print axioms`),
+standard axioms.
+
+**The dual fan.** On the conic through a block's zeros the canonical form of the polygon, the tree's `Tri.form`, is the fan over the
+dual polygon: every pole is an edge, every numerator a product of Vandermondes (`canonical_eq_dual`, proved for every number of
+vertices by induction from a five-point identity).
+
+**Positive on the blocks.** At a window's moment point an edge is the moment of `(t − t_k)(t − t_{k+1})`, nonnegative at every zero
+because no zero lies between two consecutive ones. So the canonical form of every piece of three or more zeros of every block is
+positive (`block_canonical_pos`); for three zeros it is `1/(w₀ w₁ w₂ V)`.
+
+**What it teaches.** The amplituhedron's locality and positivity, on a block, are the ordering of the real zeros and the positivity of
+the Weil form: the canonical form's only poles are the measures on two consecutive zeros.

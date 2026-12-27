@@ -3320,3 +3320,48 @@ carry is the linear form in two logarithms.
 **Triviality.** `stepFig_possible` is the telescoping product of a closed orbit; the content is the split `stepFig_eq` and the
 class `3^m/2^K`. `naiveFig_impossible` uses `3^m < 2^K` from the cycle. `cycle_hole` is `every_staircase_is_a_hole` at
 `S = 2^K/3^m`, an existence statement.
+
+## 76. The canonical form on the blocks: positive, with poles only at the edges, 2026-12-27
+
+Tom: "do the canonical form on the blocks too". Lean: `Vendor/Whole/Dec27/SyntheticRR/BlockCanonical.lean`,
+`RH.SyntheticRR.BlockCanonical`, 16 theorems, 13 with `#print axioms` (`Axioms/BlockCanonical.lean`), standard.
+
+**Used by name.** `RH.PositiveGeometry` (`Dec25/PositiveGeometry/Amplituhedron.lean` §6): `br`, `triForm`, `triForm_self`, `Tri`,
+`Tri.form`, `Tri.form_eq_fan`, `Tri.form_eq` (the canonical form of a polygon, `k = 1`, `m = 2`, is independent of the
+triangulation). §73: `blockWeight`, `momentRows_mul` (the moment vector is the first row of the Hankel matrix).
+
+**On the conic.** A piece of a block has ordinates `t₀ < ⋯ < t_N`; its polygon is `Z_j = (1, t_j, t_j²)`. Then `⟨Z_a Z_b Z_c⟩ =
+(t_b − t_a)(t_c − t_a)(t_c − t_b)` (`br_mz`) and `⟨Y Z_a Z_b⟩ = (t_b − t_a) q(t_a, t_b)`, `q(a, b) = Y₂ − Y₁(a + b) + Y₀ a b` (`br_Y_mz`).
+At the window's moment vector `Y = (Σ w, Σ w t, Σ w t²)`, `q(a, b) = Σ_j w_j (t_j − a)(t_j − b)` (`q_moment`): a bracket is the
+moment of the quadratic vanishing at two zeros.
+
+**The dual fan.** The primal fan from `Z₀` has poles on the diagonals `⟨Y Z₀ Z_j⟩` and terms of both signs at an interior `Y`. The
+canonical form is also the fan over the dual polygon, whose vertices are the edges `E_i = Z_i × Z_{i+1}`: since
+`(Z_i × Z_{i+1}) × (Z_{i+1} × Z_{i+2}) = ⟨Z_i Z_{i+1} Z_{i+2}⟩ Z_{i+1}`, the dual triangle `(E₀, E_i, E_{i+1})` has numerator
+`⟨Z_i Z_{i+1} Z_{i+2}⟩⟨Z₀ Z₁ Z_{i+1}⟩`, and
+`Ω(Y) = Σ_{i=1}^{N−2} ⟨Z_i Z_{i+1} Z_{i+2}⟩⟨Z₀Z₁Z_{i+1}⟩/(⟨YZ₀Z₁⟩⟨YZ_iZ_{i+1}⟩⟨YZ_{i+1}Z_{i+2}⟩) + ⟨Z₀Z_{N−1}Z_N⟩⟨Z₀Z₁Z_N⟩/(⟨YZ₀Z₁⟩⟨YZ_{N−1}Z_N⟩⟨YZ_NZ₀⟩)`.
+Found by computing the quadrilateral and pentagon in Sage (the adjoint at `Σ w_j Z_j` is `Σ_j w_j (−1)^j ∏_{k≠j}(t_j − t_k)` for four
+vertices, quadratic in `w` for five), checked there to six vertices; proved for every `N` by induction (`fan_eq_dual`): adding the
+triangle `Z₀ Z_N Z_{N+1}` changes the dual fan by one term at each end, a five-point identity (`step`), cleared of denominators a
+polynomial identity of degree `12` (`step_poly`). Every triangulation in the tree's `Tri` gives it (`canonical_eq_dual`, through
+`Tri.form_eq_fan`), every pole is an edge, and at increasing nodes with positive edge brackets every term is positive
+(`dualForm_pos`).
+
+**On the blocks.** At the moment vector of positive weights, an edge bracket `⟨Y Z_k Z_{k+1}⟩` is `(t_{k+1} − t_k) Σ_j w_j (t_j − t_k)
+(t_j − t_{k+1})`: no zero lies between two consecutive ones, so every summand is `≥ 0`, and one is `> 0` once the piece has three zeros
+(`edge_pos`); the closing bracket `⟨Y Z_N Z₀⟩` is `(t₀ − t_N)` times a sum of `w_j (t_j − t₀)(t_j − t_N) ≤ 0` (`close_pos`). A block weight is
+OpenAI's multiplicity, `≥ 1` at every index, times `Re Z_g = ĝ(γ)²`. So **for every piece of at least three zeros of every block of
+OpenAI's Artin operator, weighed by a window with `ĝ ≠ 0` there, the canonical form at the window's moment point is positive**
+(`block_canonical_pos`), and every triangulation gives it (`block_canonical_eq`). For three zeros it is
+`1/(w₀ w₁ w₂ (t₁ − t₀)(t₂ − t₀)(t₂ − t₁))` (`block_triangle_form`): the reciprocal of the window's weights times the Vandermonde of the
+zeros.
+
+**What it teaches.** On a block the canonical form is a function of the window's spectral measure. Its poles are the measures
+carried by two consecutive zeros (the edges), and they are the only ones: the dual fan has no diagonal. It is positive because
+every edge is the moment of a quadratic that is nonnegative at the zeros, a statement about the gaps between consecutive zeros
+of `L(ρ_ψ, s)` on the line. The amplituhedron's locality (poles at the boundaries) and positivity (`Ω > 0` inside) are, on a
+block, the ordering of real zeros and the positivity of the Weil form.
+
+**Triviality.** The identity `fan_eq_dual` is not by construction: it is proved for every `N` by induction from a five-point
+identity. `block_canonical_pos` uses it with the moment structure of the brackets. Not here: the canonical form at `k ≥ 2` or
+`m = 4` (the tree has neither), and a whole block (finitely many zeros at a time).
