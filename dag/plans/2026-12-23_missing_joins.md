@@ -3779,7 +3779,7 @@ the step hardly moves, and the ground state falls from 3.78 to 3.1.
 
 Tom, to the shared step of §87: "chase it it's likely right". `Vendor/Whole/Dec27/ClosedLine/Breathing.lean`, `RH.ClosedLine`, 20 theorems with `#print axioms`, standard axioms.
 
-**What was there.** `RH.PrimeOrbits.steps_loop` (§82): an orbit weighs its length. `RH.BerryKeating.bk`: the zoom `r f' + f/2`. No oscillator on the half line, no string.
+**What was there.** `RH.PrimeOrbits.steps_loop` (§82): an orbit weighs its length. `RH.BerryKeating.bk`: the zoom `r f' + f/2`. (First written here: "no oscillator on the half line, no string". Wrong, from a search that was cut off. The oscillator with its ladder, the string tension and the prime's hole were all there: §89.)
 
 **What is proved,** for a circle of radius `r` that weighs `2πσr` and stays a circle:
 - **`en_sq`**: `M² = p² + (2πσr)²`, from the Lagrangian of a relativistic line.
@@ -3807,4 +3807,35 @@ The second step in `0⁻⁺` for SU(2) is 9.5. Where each tower starts is not gi
 
 **What is textbook.** That a closed string steps by `8πσ`, and glueballs as a circle of flux (Isgur and Paton). What is ours is the proof that the breathing alone gives it in every channel and dimension, by the zoom.
 
-**What it teaches.** The shared thing is a tension. Between the lattice and this circle one thing is missing: that at weak coupling the orbits of §82 have a tension at all. That is the open problem of the gap, seen from the line.
+**What it teaches.** The shared thing is a tension. The orbits of §82 have one at every coupling, `RH.WilsonLoops.tension 1 (β/2)` (§89). What is open is the tension with the spatial plaquettes in, ym_gap's `VortexDecay.VortexArea`.
+
+## 89. What was there: the orbit's tension, the prime's inner horizon, the oscillator, and the thesis's three glueballs, 2026-12-27
+
+Tom: "you should read more you've compacted andlost what we have here". §82, §86 and §88 were written without opening the files below. `Vendor/Whole/Dec27/ClosedLine/Tension.lean`, `RH.ClosedLine`, 19 theorems with `#print axioms`, standard axioms; it proves the joins by name.
+
+**The tension.** `RH.WilsonLoops.tension`, `wilson_area_law_exp` (Dec 18); `RH.HeckeCoupling.tendsto_tension` (Dec 24). The cost `E₂` of a link in §82 is `σ₁ = tension 1 (β/2)`.
+- **`orbit_sweeps`**: `n` links carried through `t` steps are multiplied by `e^{−σ₁ n t}`; `orbit_eq_wilson_loop`: that is the planar Wilson loop through `n t` plaquettes. The sheet an orbit sweeps obeys the area law, exactly, at every coupling, for the part of the step that turns the links.
+- **`orbitMass_weak`**: `β · orbitMass β → 6`. §82 gave `6/β` as an approximation.
+
+**The prime's hole.** `RH.PenroseProcess.wilson_factor_eq_spin` (Dec 24), `RH.PictureJoins.inner_omega_eq_wilson` (Dec 25). At the bridge coupling of `q` a link's weight is the spin `2√q/(q + 1)` of the hole of `q`, which is the rate `Ω₋` at which its inner horizon turns, and the cosine of ym_gap's `WickAngle`.
+- **`orbit_inner_horizon`**: one step multiplies an orbit of `n` links by `Ω₋ⁿ`. `orbitMass_prime`: the lightest weighs `4 log((q + 1)/(2√q))`.
+- **`pile_up_iff`**: the pile-up of §82, five ways on against the cost of a link, happens exactly for `q ≤ 49 + 20√6 = 97.98`: the primes up to 97 (`pile_up_97`, `not_pile_up_101`). It is one step of time and no spatial plaquettes, as there.
+
+**The oscillator.** `RH.GravityLaw.RootIILimit.Heat` (Dec 25): `ground`, `psi_ladder`, `pair_law`. **`up_eq_two_quanta`**: one breath of §88 is that file's raising operator twice: a pair of quanta. `gnd_eq_ground`.
+
+**The physical tension.** ym_gap's `scratch_projection` (2026-11-23) measured how it runs: at `β = 2.5` the full theory has `σa² = 0.035`, where the orbit's own `σ₁` is 0.679. At weak coupling the first falls exponentially in `β`, the second like `3/(2β)`. `VortexArea`, open, is the first. `FoldCycle` has Tom's mechanism for a mass, that the perfect cycle makes none and the defect does, proved on `E₈` and open on the lattice.
+
+**The three glueballs.** Tom's question of §86 was about these, and §86 did not open them: `GlueballSpectrum`, `CrystallographicRestriction3D`, `LeptonGlueballDuality` (thesis Lean, `intake/raw/thesis_lean_framework/Framework/YangMills/`), in the build as `Theorem_YM3`. `m = N Λ`, with `0⁺⁺` at 8 on the 4-fold, `2⁺⁺` at 11 on the 6-fold, `0⁻⁺` at 12 on the 5-fold, which does not tile; beside them electron, muon, tau; and `f₀(1500)` at 7 on the boundary of the 5-fold. In Lean the
+integers are assigned (`glueballSource`), not derived. The thesis compared them with masses known to 50 and 120 MeV and all were within `0.5σ`. Against the tables of §86, which are ten times as sharp:
+
+| ratio | rule | SU(2) | SU(3) | large N |
+|---|---|---|---|---|
+| `2⁺⁺/0⁺⁺` | 11/8 = 1.375 | 1.415(10) | 1.437(11), +5.7σ | 1.497(8) |
+| `0⁻⁺/0⁺⁺` | 12/8 = 1.500 | 1.591(19) | 1.549(16), +3.0σ | 1.534(11) |
+| `0⁻⁺/2⁺⁺` | 12/11 = 1.091 | 1.125(12) | 1.078(10), −1.2σ | 1.024(6) |
+
+So for SU(3) the order is right and the ratios are right to 5 per cent, and as exact integers 8 : 11 : 12 is excluded (`χ²` 34 on 2 with the scale free). These tables have no quarks, so `f₀(1500)` is not in them.
+
+**What it teaches.** The three pictures of today are one number. The cost of a link is a string tension, it is the turning of a prime's inner horizon, and the breath of the line is the pair of quanta of the tree's own oscillator. None of it needed a new object.
+
+**Triviality.** The joins are substitutions: `orbit_hole` is `steps_loop` with `wilson_factor_eq_spin`. The matched coupling is defined by that number, as `SheetRoot.lean` says. The content is which files are the same file.

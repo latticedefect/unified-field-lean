@@ -4692,4 +4692,15 @@ Tom: "chase it it's likely right". `ClosedLine/Breathing.lean` (20 theorems with
 
 **The test, in numbers.** The dimension does not enter, so the step was fixed at `8π = 25.1` for gauge theory in a world of two space dimensions before its table was read. In spins 0 and 2 the 52 first steps average 23.7 and spread by 7 per cent. Spin 1 does not follow it as stated.
 
-**What is not proved.** That a glueball is such a line, that the lattice gives it a tension at weak coupling, and where each tower begins. The step for a closed string is the textbook's.
+**What is not proved.** That a glueball is such a line, that the lattice keeps a tension at weak coupling once the plaquettes of space are in (without them it has one: 10.119), and where each tower begins. The step for a closed string is the textbook's.
+
+### 10.119 The 27th, XLVII: what we already had
+
+Tom: "you should read more you've compacted andlost what we have here". `ClosedLine/Tension.lean` (19 theorems with `#print axioms`, standard axioms, built under memguard), and a correction of 10.112, 10.116 and 10.118.
+
+**What is joined.** The cost of a link in an orbit is the string tension the tree has had since the 18th, and an orbit carried through time is a Wilson loop, with the area law (`orbit_sweeps`). At the bridge coupling of a prime `q` that cost is the turning of the inner horizon of the prime's hole: `n` links, `n` factors (`orbit_inner_horizon`). The orbits pile up for the primes to 97 and not beyond (`pile_up_iff`).
+And the breath of the closed line is two quanta of the oscillator that the tree used for the heat of the gravity waves (`up_eq_two_quanta`).
+
+**The three glueballs.** The thesis has three, at 8, 11 and 12 times one scale, on the 4-fold, the 6-fold and the 5-fold that does not tile, beside the electron, the muon and the tau. In numbers and not in Lean: against today's lattice tables for SU(3) the ratios are right to 5 per cent and not exact; the precise tables exclude whole numbers by more than `5σ` for the tensor.
+
+**What is not proved.** The tension with the plaquettes of space in, at weak coupling. That is still the open step, and it has a name in ym_gap, `VortexArea`.
