@@ -1992,6 +1992,7 @@ Further results, by subject:
 | The numerator of Siegel's mass divides the product of the gaps of any reciprocal gluing | `RH.ShtukaMassLaw.mass_dvd_cuspDet` | this project |
 | `Re s = ½` exactly when the mode at `p` is inside the light cone | `RH.LightCone.re_half_iff_confined` | this project |
 | The Grassmann–Plücker relations for maximal minors, over any commutative ring | `RH.GrassmannJoin.grassmannPlucker` | this project |
+| Every cycle of the Collatz map, `K` steps with `m` odd, has its least element `n₀` with `(3n₀ + 1)^{1+δ} ≤ cutoff δ · (6m)^{1+δ} · 2^{Kδ}`: modularity's abc on `3^m + (2^K − 3^m) = 2^K` | `RH.Collatz.cycle_least_le_abc` | this project, on OpenAI's effective abc |
 
 ## What is open
 

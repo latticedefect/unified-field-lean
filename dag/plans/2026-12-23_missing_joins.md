@@ -2913,3 +2913,48 @@ So the relation has the one shape `[n − 2]_p − 1` at every odd prime and for
 **Triviality.** The hypotheses are met (`gram_e8`). The conclusion goes through the quadric count and the old/new bijection on the
 actual subgroup `L'`, so it is not true by construction. `Realization` is the meaning of `GluedGenus`'s fields, stated as
 hypotheses; `eichlerOne_of_realization` does not assume the relation.
+
+## 65. Modularity on a Collatz cycle: effective abc bounds the least element, 2026-12-27
+
+Tom: "wait doesn't all my lean even, odd the the cycles solve collatz", "there is nothing on collatz but everything seems to be there to solve it", "modularity". `Vendor/Whole/Dec27/Collatz/{CycleGap, CycleAbc}.lean`, `RH.Collatz`, 12 theorems with `#print axioms`
+(`Axioms/CycleAbc.lean`), standard axioms, built under memguard.
+
+**What was there.** No Collatz map anywhere on disk: searched by `collatz`, `syracuse`, `hailstone` and the spellings of
+`3n + 1`, over all of it. The tree's cycles are closed paths counted by traces (`RH.IharaKM.trace_W_pow`,
+`cycle_expansion`, `Vendor/Nov15/WilsonCycles.lean`); its parity is the Weil matrix against `n ↦ −n`
+(`RH.DoorH3.qWeil_neg_neg`); its two clocks are qualitative (`RH.GravityLaw.HoleBilliard.period_div_log_irrational`: a
+power of the Pell unit is not a power of `m`; for 2 and 3 that is `2^K ≠ 3^m`). Modularity reaches abc through the Frey
+modification and Szpiro (`RH.AbcEffective.frey_szpiro_legs_explicit`) and OpenAI's effective abc with the multiplier
+`cutoff δ` (`RH.AbcEffective.explicit_abc`); the radical is `RH.AbcRow.radical_le`, `radical_pow_mul_pow_mul_pow`. No lower
+bound for linear forms in logarithms: `Baker` and `linear form` find only Baker–Heegner–Stark and bilinear forms.
+
+**The join.** The map in Terras's form, `T n = n/2` or `(3n + 1)/2`. Along a closed orbit of `K` steps, `m` of them odd,
+one step leaves the product of the elements unchanged, so `2^K ∏ xᵢ = ∏_even xᵢ ∏_odd (3xᵢ + 1)`
+(`two_pow_mul_prod_cycle`), and a cycle has an odd step and `3^m < 2^K` (`three_pow_lt_two_pow`). From
+`(a + 1) ∏ (fᵢ + 1) ≤ |s| ∏ (fᵢ + 1) + (a + 1) ∏ fᵢ` for `a ≤ fᵢ` (`prod_succ_mul_le`), every lower bound `n₀` of the cycle has
+`(3n₀ + 1)(2^K − 3^m) ≤ m 2^K` (`cycle_gap`), with equality on `1 → 2 → 1` (`cycle_gap_trivial`). The cycle's triple is
+`3^m + (2^K − 3^m) = 2^K`, coprime, with radical at most `6(2^K − 3^m)` (`radical_three_pow_mul_two_pow_le`). Effective abc
+on it gives `2^K ≤ cutoff δ · (6(2^K − 3^m))^{1+δ}` (`two_pow_le_cutoff_gap`), and with the gap
+
+  `(3n₀ + 1)^{1+δ} ≤ cutoff δ · (6m)^{1+δ} · (2^K)^δ`   (`cycle_least_le_abc`; at `δ = 1`, `cycle_least_sq_abc`).
+
+**What it gives.** With no abc the least element of a cycle is below `m 2^K` (`cycle_least_le_trivial`). Modularity, by Frey,
+Szpiro and abc, brings the exponent of `2^K` down from `1` to `δ/(1 + δ)` for every `δ > 0`: the least element of a cycle is
+at most `m · 2^{o(K)}`.
+
+**What it does not give.** It excludes no cycle. That needs a lower bound on the least element in terms of `K`, and the tree
+has none; the known one is a machine check of every `n` below a bound, not in Lean, and it only makes a cycle long. For this
+triple abc is weaker than linear forms in two logarithms: the radical of `2^K 3^m` is `6`, so abc sees only
+`rad(2^K − 3^m) ≤ 2^K − 3^m`, while an irrationality measure for `log 3 / log 2` gives `2^K − 3^m ≥ 3^m K^{−c}` and a least
+element polynomial in `K`. Neither is in the tree. Level lowering on the Frey curve of the triple sees only gaps that are
+perfect powers, and `MazurRibet` is open here. The cycle equation in its linear form, `n (2^K − 3^m) = S(v)` with `S(v)` the
+sum over the odd steps, is not stated; the product form is what the bound uses. Orbits that run off to infinity are not
+touched: they close no triple.
+
+**What it teaches.** Modularity prices a Collatz cycle by its gap `2^K − 3^m`, the one number in the cycle not made of 2 and
+3. Whether a cycle exists turns on how small a power of 2 minus a power of 3 can be against the height of the cycle. abc
+answers that through the radical, the logarithms answer it better, and neither reaches the integers a cycle needs.
+
+**Triviality.** No statement is the same expression twice. The cycle's hypotheses hold on `1 → 2 → 1`, where the gap is an
+equality. `cycle_least_le_trivial` is the bound with no abc. The abc bound beats it only once `K` is large, since
+`cutoff δ` is the tower of `explicit_abc`.

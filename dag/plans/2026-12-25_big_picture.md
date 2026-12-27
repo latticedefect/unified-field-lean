@@ -4350,3 +4350,18 @@ even rank and every odd prime (`neighbour_sum`). So `EichlerOne` holds for every
 split. In odd rank the character sits on the value `c` and vanishes at `c = 0`, which is why the relation has one shape at every prime.
 The `−1` beside `[n − 2]_p` is the vectors in `pL`: the vectors of norm `2mp²` divisible by `p` are counted in `r(mp²)` but are not
 new. Checked at `E₈` (`gram_e8`). Open: a rank-32 `Realization` (the genus enumeration), the higher degrees, and the Siegel side.
+
+### 10.95 The 27th, XXIII: modularity on a Collatz cycle
+
+Tom: "wait doesn't all my lean even, odd the the cycles solve collatz", "there is nothing on collatz but everything seems to be there to solve it", "modularity". `Collatz/CycleGap.lean`, `Collatz/CycleAbc.lean` (12 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Take a loop of the Collatz map, one that comes back to its start after `K` steps, `m` of them odd. Round the loop the numbers are
+multiplied by a little more than `3/2` at an odd step and by `1/2` at an even one, and they come back to themselves. So `2^K` is a little more than `3^m`,
+and how much more is set by how small the numbers in the loop are: `(3n₀ + 1)(2^K − 3^m) ≤ m · 2^K`, with `n₀` the smallest (`cycle_gap`). The tree's abc,
+which comes from modularity through the Frey curve and Szpiro, says that `2^K − 3^m` cannot be very small, because the equation
+`3^m + (2^K − 3^m) = 2^K` has all its size in that one term. Together: the smallest number in a loop is at most a constant times `m · 2^{δK/(1+δ)}`, for
+every `δ > 0` (`cycle_least_le_abc`).
+
+**What is not proved.** That there is no other loop. The bound says a loop cannot sit high; ruling one out also needs that it cannot sit low, which is known
+only by checking numbers by machine. For this one equation the bounds from logarithms are stronger than abc; they are not in the tree either. Orbits that
+run off to infinity are not touched.

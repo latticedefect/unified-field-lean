@@ -15165,3 +15165,6 @@ import Vendor.Whole.Other.SethWindowArch
 import Vendor.Whole.Other.V265AtPin
 import Vendor.Whole.Other.V319AtPin
 import Vendor.Whole.Other.V319ShellCount
+import Vendor.Whole.Dec27.Collatz.CycleGap
+import Vendor.Whole.Dec27.Collatz.CycleAbc
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleAbc
