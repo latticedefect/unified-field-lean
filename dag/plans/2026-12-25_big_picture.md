@@ -4717,3 +4717,14 @@ nearly lined up, the table would be the values of a few smooth functions at poin
 loop is at most `2m · exp(3·10⁶ L⁴)`, with `L` about `log K` (`cycle_least_twoLogs`).
 
 **What is not proved.** The sharper form, a power of `K` instead of `e^{(log K)⁴}`, and that there is no other loop.
+
+### 10.121 The 27th, XLIX: the Hodge hypothesis on the CM torus
+
+Tom: "should this solve the hodge conjecture", then "how would we use it torus,", then "Write CMTorus HodgeHyp from eisForm_pos, Castelnuovo–Severi, t² ≤ 4N(φ) at ρ and i". `CMTorus/CMTorus.lean` (56 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The answer.** The tree's "Hodge" is the Hodge index, a sign; the Hodge conjecture asks for cycles, and nothing in the tree makes one outside OpenAI's CM case (result 032), whose Lean is not on disk.
+
+**What the torus gives.** At the corners `ρ` and `i` the Gowdy symmetry torus is a CM elliptic curve: its periods multiply (`period_mul_rho`). On `E × E` the fibres and the graphs of the periods make `NS = End(E) ⊕ U`, and two graphs meet in the torus distance of their periods (`graph_graph_eq_latQ`). The lattice positivity `eisForm_pos` becomes real positivity (`real_nonneg_of_int_nonneg`), so the tree's `HodgeHyp` holds there (`hodgeHyp_rho`), and the tree's Weil bound, with the graph of a CM element in Frobenius's place, is `t² ≤ 4N(φ)` (`trace_sq_le_rho`).
+That is the tree's hole language: multiplication by a period is a Hecke hole, never sub-extremal, over-extremal exactly off the real line (`not_two_horizons_rho`, `overExtremal_iff_rho`). An indefinite form fails both (`not_hodgeHyp_indefinite`).
+
+**What is not proved.** That the lattice is the Néron–Severi lattice of the surface (cited), and anything in codimension two or more.

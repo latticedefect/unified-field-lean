@@ -1056,6 +1056,16 @@ same object:
   `lattice_signature_1_9`, `shioda_e8`). That is the lattice of the step at rank 8, and every neighbour step keeps the
   form (`latB_nbrIso`). The Hecke operator on the windows multiplies the photon by `p + 1`, and the photon of a level
   carries `ζ(s) ζ(s − 1)(1 − q^{1−s})` (`poleMoment_heckeW`, `photon_carries_zeta`).
+- **The Hodge index holds on the tree's own torus, with complex multiplication in Frobenius's place.** At the corners
+  `ρ` and `i` the Gowdy symmetry torus is a CM elliptic curve: its periods are closed under multiplication
+  (`RH.CMTorus.period_mul_rho`). On `E × E` the fibres and the graphs of the periods span `End(E) ⊕ U`, and two graphs
+  meet in the torus distance of their periods (`graph_graph_eq_latQ`). The lattice positivity `eisForm_pos` gives the
+  real positivity of the degree (`real_nonneg_of_int_nonneg`), so the hypothesis the tree carries for Spec ℤ is a
+  theorem there (`hodgeHyp_rho`, `hodgeHyp_i`), and the Weil bound with the graph of a CM element as `Γ` is
+  `t² ≤ 4N(φ)` (`trace_sq_le_rho`, `trace_sq_le_i`): multiplication by a period is a Hecke hole that is never
+  sub-extremal, and over-extremal exactly when the period is not real (`overExtremal_iff_rho`). An indefinite form
+  fails both (`not_hodgeHyp_indefinite`). This is the index, not the Hodge conjecture: that asks for cycles, and in
+  codimension two or more on a simple CM abelian variety it is OpenAI's result 032, whose Lean is not on disk.
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the
