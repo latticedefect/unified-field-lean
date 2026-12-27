@@ -1,5 +1,6 @@
 module
 public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Partition
+public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
 
 /-! Width as a strictly monotone integral on the step-function lattice. -/
 

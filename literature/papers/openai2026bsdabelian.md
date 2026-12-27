@@ -70,10 +70,17 @@ Hecke eigenvalues are not algebraic integers and which have no `λ`-adic realiza
   `Re s > α + ½` with `∏ factor = u(s)/(s − m α − 1)^n` on `Re s > α + 1`; `Claim` also gives the multiplicity's independence of
   `ℓ` and `Hom V V' W W'` (Hom dimensions and irreducibility on every open subgroup agree across compatible pure realizations,
   `cor:hom-independence`). ASTERISM indexes it from source at `0364b3e0` (not replayed at our pin).
-- **Not compiled here.** Its import cone, walked at `0364b3e0` against `Ports/OpenaiErh` on 2026-12-27, is 191 modules
-  (1.57 MB) beyond what is already ported: 99 of `BSDSpec.Trace` (Sums 26, Est 10, Log 8, Template 8, CompactKit 6, Rho 5,
-  Transfer 5, Pole 3, …), 68 of `BSD.P7` (Graph 15, Transport 13, Energy 11, Rank 4, Cert 3, Near 2), 9 of `BSD.P2`, and 15
-  single files. The rest of the cone is the SAC port.
+- **Compiled here** (2026-12-27, `intake/raw/plans_2026-12-27/pole_port/`): its import cone at `0364b3e0`, 2,585 modules, of
+  which 191 were new beyond the SAC port (99 of `BSDSpec.Trace`, 68 of `BSD.P7`, the prime graphs, energy and transport of the
+  Frobenius cancellation); 99 files repaired to our pin's names, no statement changed; `#print axioms Pole.goal` standard.
+- **The rest of `th:automorphic`, in Lean** (`Vendor/Whole/Dec27/GLnPolarized/`, `RH.GLnPolarized`, 18 theorems, standard
+  axioms): `prop:reflection` on OpenAI's `HasPole` (`zeros_on_line`); RH for every pure realization with a functional equation
+  (`zeros_on_line_of_pure`) and for the tensor product of two (`rankinSelberg_zeros_on_line`), the dual pure by OpenAI's
+  `IsPure.adj`; absolute irreducibility from "the completed self-product has at most a simple pole" (`irred_of_order`, through
+  `IsPure.hasPole_adj` and `le_one_of_order`); Burnside from Mathlib's Schur and Jacobson density, so that irreducibility over `ℂ`
+  is the hypothesis `hirr` of `RH.GeneralGLn.glue_unique` (`glue_unique_of_order`, `euler_factor_determined_of_order`). The two
+  automorphic inputs stay hypotheses, stated as what they give: the pure realization (BLGGT) and the completion with its
+  equation or its order at the pole (JPSS, Cogdell). The theorems hold over every number field.
 - **The tree.** `RH.GeneralGLn` (`Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralGLn.lean`) records as open "temperedness and zeros
   on the line for infinite image": the theorem gives the zeros for regular algebraic polarizable `π` (temperedness enters it as
   an input). Its part 1 is the hypothesis `hirr` of `glue_unique` and `euler_factor_determined` (image spanning all matrices,
@@ -85,4 +92,5 @@ Hecke eigenvalues are not algebraic integers and which have no `λ`-adic realiza
   not reached by this theorem.
 
 ## Cited in
-Not yet cited in `LIVE_PROOF.md` or `dag/nodes.yaml`.
+`Vendor/Whole/Dec27/GLnPolarized/` (all three files), `intake/raw/plans_2026-12-27/pole_port/NOTES.md`, `dag/STATE.md`, the joins
+record. Not cited in `LIVE_PROOF.md` or `dag/nodes.yaml`.

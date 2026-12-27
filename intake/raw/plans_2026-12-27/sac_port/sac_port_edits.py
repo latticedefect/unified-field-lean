@@ -212,7 +212,7 @@ EDITS = [
     # tactic code: their `![a,b,c,d].any …` is `!([a,b,c,d].any …)` on their pin; ours reads `![` as vector notation
     ('OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Growth/Ops.lean',
      '      if n == arg && ![a,b,c,d].any (·.hasLooseBVars) then\n',
-     '      if n == arg && !([a,b,c,d].any (·.hasLooseBVars)) then  -- PORT: their `![a,b,c,d].any (·.hasLooseBVars)`, which their pin parses as `!` of the list's `any`; ours parses `![` as a vector, so the parentheses\n'),
+     "      if n == arg && !([a,b,c,d].any (·.hasLooseBVars)) then  -- PORT: their `![a,b,c,d].any (·.hasLooseBVars)`, which their pin parses as `!` of the list's `any`; ours parses `![` as a vector, so the parentheses\n"),
 ]
 IMP = re.compile(r'^(\s*(?:public\s+)?(?:meta\s+)?import\s+(?:all\s+)?)([A-Za-z0-9_.]+)(.*)$')
 def main():

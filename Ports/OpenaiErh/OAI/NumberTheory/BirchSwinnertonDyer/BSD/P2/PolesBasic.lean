@@ -1,5 +1,6 @@
 module
 public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.AbsoluteCore
+public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
 
 /-! Cell evaluations and elementary facts about poles. -/
 

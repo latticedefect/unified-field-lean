@@ -2958,3 +2958,47 @@ answers that through the radical, the logarithms answer it better, and neither r
 **Triviality.** No statement is the same expression twice. The cycle's hypotheses hold on `1 → 2 → 1`, where the gap is an
 equality. `cycle_least_le_trivial` is the bound with no abc. The abc bound beats it only once `K` is large, since
 `cutoff δ` is the tower of `explicit_abc`.
+
+## 66. OpenAI's `GL_n` Riemann hypothesis: their pole theorem compiled, the rest of the proof in Lean, and the glue of `GeneralGLn`, 2026-12-27
+
+Tom: "the new bsd paper we pulled in did you pull out and check the Riemann for standard and pairwise Rankin–Selberg L-functions of
+regular algebraic polarizable cuspidal representations of GL_n over totally real or CM fields", "we don't have this already?", "Port 191
+modules at 0364b3e0, compile Pole.goal, write the GL_n join to GeneralGLn". `Vendor/Whole/Dec27/GLnPolarized/`, `RH.GLnPolarized`, 18
+theorems with `#print axioms`, standard axioms; OpenAI's cone in `Ports/OpenaiErh` (`intake/raw/plans_2026-12-27/pole_port/`).
+
+**What was there.** The theorem is `th:automorphic` of OpenAI's December 25 paper on BSD for abelian varieties (§6.5), not the December
+19 rank paper in intake. Nothing in the tree had it. The tree had the pieces around it: `RH.GeneralGLn` (`Vendor/Whole/Dec18/`), which lists
+"zeros on the line for infinite image" as open and takes irreducibility in Burnside's form (`hirr`: the image spans all matrices) as a
+hypothesis of `glue_unique`; its `swap_roots_rep`, which is polarization; the prime-sum door `waveZerosOnLine_of_primeSum`
+(`Vendor/Whole/Dec24/WavePrimeDoor/`), the same deduction for the waves. OpenAI's Lean had the paper's pole theorem `th:tensor` as
+`BSDSpec.Trace.Pole.goal`, not `th:automorphic`. 2,394 of the 2,585 modules of its cone were already in `Ports/OpenaiErh`, almost all from the SAC port; the 191 others
+(`BSDSpec.Trace`, `BSD.P7`) are the Frobenius cancellation.
+
+**The proof, as it now stands in Lean.** (a) A realization `V` with integral Frobenius polynomials and roots of size `q^{w/2}`
+(OpenAI's `IsPure`) has Euler data with `HasPole`: continuation to `Re s > w/2 + ½` without zeros, pole order the Tate multiplicity
+(`Pole.goal`, OpenAI). (b) `V^∨(w)` is pure too (`IsPure.adj`, OpenAI): the dual roots are `q^w/λ = λ̄`. (c) A completion `L` analytic on
+the half-plane off the pole is `G u /(s − c)^n` there: the half-plane minus a point is preconnected, and the identity theorem applies
+(`isPreconnected_half_diff`, `eqOn_of_hasProd`). (d) With `L(s) = ε(s) Ld(w + 1 − s)`, a zero left of the line would give a zero of `Ld`
+right of it (`zeros_on_line`, the paper's `prop:reflection`). So `zeros_on_line_of_pure` and, for `V ⊗ V'`, `rankinSelberg_zeros_on_line`.
+(e) For `V^∨(w) ⊗ V` the pole order is `dim End(V^ss)` (`IsPure.hasPole_adj`, OpenAI); if the completed self-product has at most a simple
+pole (`meromorphicOrderAt ≥ −1`), that order is at most one (`le_one_of_order`), so `V` is absolutely irreducible (`irred_of_order`).
+(f) Burnside (`span_range_eq_top`, from Mathlib's Schur and Jacobson density) and its descent along `ι : ℚ̄_ℓ → ℂ`
+(`span_eq_top_of_map`) turn that into `hirr` (`span_range_eq_top_of_order`), so `glue_unique_of_order` and
+`euler_factor_determined_of_order` are `GeneralGLn`'s theorems with the hypothesis supplied.
+
+**What stays hypothesis.** The two inputs from the automorphic literature, stated as what they give: that `π` has a pure realization
+(BLGGT, Caraiani; this is where "totally real or CM" and "regular algebraic polarizable" enter) and that its completed functions have the
+functional equation and the simple pole of `π × π^∨` (JPSS, Cogdell). No Lean has either. Alpöge's `Row0b` (`UpperTheory.GalStar.Row0b`,
+noted in `plans_2026-11-20/alpo_formalism/TOPG_AUDIT.md`) states the first over CM fields; its tree is not on disk.
+
+**What it teaches.** The `GL_n` Riemann hypothesis is two facts, one per half of the strip. The right half is free of zeros because the
+Frobenius traces are algebraic integers: OpenAI's cancellation is a prime-sum bound, and it bounds the energy by the product formula, which
+needs integrality. The left half is the mirror, `s ↦ w + 1 − s`, and the mirror only works because the dual is again integral, which is the
+polarization: `swap_roots_rep` pairs `α` with `ψ/α`, and purity makes `ψ/α = ᾱ`. The same pole read at `s = 1` is Schur's lemma, which is
+why one theorem gives both the zeros and the irreducibility. The tree's Hecke waves are Maass forms: their eigenvalues are not algebraic,
+they have no `ℓ`-adic realization, and the method gives them nothing. `WaveZerosOnLine` (Root I) is open exactly where integrality fails;
+its door `WavePrimeSum` asks for the bound OpenAI proves only for integral traces.
+
+**Triviality.** No hypothesis says `L` has no zeros or that `V` is irreducible: those come from OpenAI's `u ≠ 0` and pole order. The
+order hypothesis is about the analytic completion, the conclusion about `End(V^ss)`. Not vacuous, by argument (not checked in Lean): the
+trivial representation with `L` the completed Riemann zeta function meets every hypothesis of `zeros_on_line_of_pure`.

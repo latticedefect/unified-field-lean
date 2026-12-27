@@ -1,0 +1,1320 @@
+2585 modules in the cone, 1772 built
+1774/2585 built, 0 failed, 3s, 0 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Seq BirchSwinnertonDyer.BSDSpec.Trace.Rho
+1776/2585 built, 0 failed, 3s, 0 min: BirchSwinnertonDyer.BSDSpec.Trace.Log.Log BirchSwinnertonDyer.BSDSpec.Trace.TraceFrame
+1778/2585 built, 0 failed, 3s, 0 min: BirchSwinnertonDyer.BSDSpec.Trace.Weak BirchSwinnertonDyer.BSDSpec.Trace.Sums.Basic
+1780/2585 built, 0 failed, 3s, 0 min: BirchSwinnertonDyer.BSDSpec.Trace.TraceMixed BirchSwinnertonDyer.BSDSpec.Trace.Transfer
+1782/2585 built, 0 failed, 3s, 0 min: BirchSwinnertonDyer.BSDSpec.Trace.Pole.Pole BirchSwinnertonDyer.BSDSpec.Trace.Factor
+1784/2585 built, 0 failed, 3s, 0 min: BirchSwinnertonDyer.BSDSpec.Trace.TracePlusFrame BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Compose
+1786/2585 built, 0 failed, 3s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.Port BirchSwinnertonDyer.BSDSpec.Trace.Rho.Rho
+1788/2585 built, 0 failed, 3s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.Read BirchSwinnertonDyer.BSD.Common.FixedField
+1790/2585 built, 0 failed, 3s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.ReadShrink BirchSwinnertonDyer.BSDSpec.Trace.MixedAt
+1792/2585 built, 0 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.Impl.Impl BirchSwinnertonDyer.BSDSpec.Trace.Weak.Weak
+1794/2585 built, 0 failed, 4s, 1 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.API BirchSwinnertonDyer.BSDSpec.Trace.TracePlusMixed
+1796/2585 built, 0 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Impl BirchSwinnertonDyer.BSDSpec.Trace.Template
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.Semisimple exit 1
+✖ [3435/3435] Building OAI.NumberTheory.BirchSwinnertonDyer.Semisimple (1.7s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/Semisimple.lean:322:12: `simp` made no progress
+error: Lean exited with code 1
+1797/2585 built, 1 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.Flat.Dim.CompressAPI BirchSwinnertonDyer.Semisimple
+1799/2585 built, 1 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.Flat.Dim.Close BirchSwinnertonDyer.Nesbitt
+1801/2585 built, 1 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.Flat.Dim.DimFinal BirchSwinnertonDyer.BSDSpec.Trace.Sums.Higher
+1803/2585 built, 1 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.Flat.Euclidean BirchSwinnertonDyer.BSDSpec.Trace.Sums.Norm
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Fourier exit 1
+✖ [4241/4241] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Fourier (1.5s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Fourier.lean:145:18: unsolved goals
+f : ℝ → ℂ
+u : ↥(Lp ℂ 2 volume)
+h : ∀ᵐ (t : ℝ), ↑↑u t = f t
+⊢ AEStronglyMeasurable (↑↑u) volume
+error: Lean exited with code 1
+1804/2585 built, 2 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.Flat.Envelope.Branch BirchSwinnertonDyer.BSDSpec.Trace.Sums.Fourier
+1806/2585 built, 2 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.Flat.Envelope.Resample BirchSwinnertonDyer.BSDSpec.Trace.Sums.Packing
+1808/2585 built, 2 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.API BirchSwinnertonDyer.BSDSpec.Trace.Matrix
+1810/2585 built, 2 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.Supply BirchSwinnertonDyer.BSDSpec.Trace.Setup
+1812/2585 built, 2 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.CapPrice BirchSwinnertonDyer.BSDSpec.Trace.Est.Probe
+1814/2585 built, 2 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.DeskDefs BirchSwinnertonDyer.BSD.H.Basic
+1816/2585 built, 2 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Scales.Scales BirchSwinnertonDyer.BSD.H.DeviceDefs
+1818/2585 built, 2 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Scales.Correction BirchSwinnertonDyer.BSD.H.Device
+1820/2585 built, 2 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Dynamic BirchSwinnertonDyer.BSD.H.Tent
+1822/2585 built, 2 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.ImplBand BirchSwinnertonDyer.BSD.H.ImplSector
+1824/2585 built, 2 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.PF.Fund BirchSwinnertonDyer.BSD.H.Tariff
+1826/2585 built, 2 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.ImplBase BirchSwinnertonDyer.BSD.P7.Kick
+1828/2585 built, 2 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Newton BirchSwinnertonDyer.BSD.H.Motion
+1830/2585 built, 2 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Table.Table BirchSwinnertonDyer.BSD.H.Envelope
+1832/2585 built, 2 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.ImplSensor BirchSwinnertonDyer.BSDSpec.Trace.Est.Trigger
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Places exit 1
+✖ [4275/4275] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Places (1.9s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Places.lean:166:27: Unknown constant `Measurable.of_eval`
+
+Note: Inferred this name from the expected resulting type of `.of_eval`:
+  Measurable c
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Places.lean:166:27: Unknown constant `MeasurableSet.of_eval`
+
+Note: Inferred this name from the expected resulting type of `.of_eval`:
+  Measurable c
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Places.lean:166:27: Unknown constant `MeasurableSpace.MeasurableSet'.of_eval`
+
+Note: Inferred this name from the expected resulting type of `.of_eval`:
+  Measurable c
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Places.lean:166:27: Invalid dotted identifier notation: The expected type of `.of_eval`
+  Measurable c
+is not of the form `C ...` or `... → C ...` where C is a constant
+error: Lean exited with code 1
+1833/2585 built, 3 failed, 4s, 1 min: BirchSwinnertonDyer.BSD.H.Facts BirchSwinnertonDyer.BSD.P7.Places
+1835/2585 built, 3 failed, 3s, 2 min: BirchSwinnertonDyer.BSD.H.Cap BirchSwinnertonDyer.BSD.Common.Conj
+1837/2585 built, 3 failed, 3s, 2 min: BirchSwinnertonDyer.BSD.H.Join BirchSwinnertonDyer.BSD.P1.Density.Density
+1839/2585 built, 3 failed, 3s, 2 min: BirchSwinnertonDyer.BSD.H.Flow BirchSwinnertonDyer.BSD.Speed.Speed
+1841/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Cut BirchSwinnertonDyer.BSD.H.Promotion
+1843/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Settlement BirchSwinnertonDyer.BSD.P2.AbsoluteValues
+1845/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.PState.Stack BirchSwinnertonDyer.BSD.P2.AbsoluteAction
+1847/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Delay BirchSwinnertonDyer.BSD.P2.AbsoluteImpl
+1849/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Quotes BirchSwinnertonDyer.BSD.P2.AbsoluteCore
+1851/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.CoreImpl BirchSwinnertonDyer.BSD.P2.PolesBasic
+1853/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.Core BirchSwinnertonDyer.BSD.P2.Adapted
+1855/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.Ops BirchSwinnertonDyer.BSD.H.DeskLens
+1857/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Install BirchSwinnertonDyer.BSD.H.Stock.Side
+1859/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Wave BirchSwinnertonDyer.BSD.P1.Bands.Ledger
+1861/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.CalSensor BirchSwinnertonDyer.BSD.P1.Bands.Prefix.Prefix
+1863/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Tagged BirchSwinnertonDyer.BSD.H.Triangle
+1865/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Score BirchSwinnertonDyer.BSD.H.CalEcho
+1867/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Collision.Collision BirchSwinnertonDyer.BSD.H.PacketBase
+1869/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Local BirchSwinnertonDyer.BSD.H.CalSector
+1871/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Charge BirchSwinnertonDyer.BSD.H.Harvest
+1873/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Stream BirchSwinnertonDyer.BSD.H.Packet.Grain
+1875/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Window BirchSwinnertonDyer.BSD.H.Packet.Grain.Reduction
+1877/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Resize BirchSwinnertonDyer.BSD.H.Fork
+1879/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.Fork.Motion BirchSwinnertonDyer.BSD.H.DeskEcho
+1881/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Solo BirchSwinnertonDyer.BSD.H.Quiet
+1883/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.SplitImpl BirchSwinnertonDyer.BSD.H.Stock.Agree
+1885/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.API BirchSwinnertonDyer.BSD.H.PacketListen
+1887/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Shows BirchSwinnertonDyer.BSD.H.Stock.Upgrade
+1889/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Ordinary BirchSwinnertonDyer.BSD.H.Packet.Caps
+1891/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Merge BirchSwinnertonDyer.BSD.H.Packet.Wiring.Wire
+1893/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Width BirchSwinnertonDyer.BSD.H.Packet.Wiring.Boutique
+1895/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Market BirchSwinnertonDyer.BSD.H.Stock.Unlock
+1897/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Coil BirchSwinnertonDyer.BSD.H.Pot
+1899/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Stack BirchSwinnertonDyer.BSD.P2.PartitionImpl.PartitionImpl
+1901/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Spin.Marker BirchSwinnertonDyer.BSD.P2.Partition
+1903/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Spin.Tape BirchSwinnertonDyer.BSD.P2.PolesWidth
+1905/2585 built, 3 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Round BirchSwinnertonDyer.BSD.P2.Pole.Pins
+1907/2585 built, 3 failed, 4s, 3 min: BirchSwinnertonDyer.BSD.H.Packet.Moving BirchSwinnertonDyer.BSD.P2.Guard.Tests
+1909/2585 built, 3 failed, 3s, 3 min: BirchSwinnertonDyer.BSD.H.Packet.Intervals BirchSwinnertonDyer.BSD.P2.Guard.Budget
+1911/2585 built, 3 failed, 3s, 3 min: BirchSwinnertonDyer.BSD.P1.Bands.Calendar BirchSwinnertonDyer.BSD.P2.Rx.Basic
+1913/2585 built, 3 failed, 4s, 3 min: BirchSwinnertonDyer.BSD.P1.Bands.Weil BirchSwinnertonDyer.BSD.P2.OrbitMove
+1915/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.BandsLower BirchSwinnertonDyer.BSD.P2.Arch
+1917/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.Location.Locate BirchSwinnertonDyer.BSD.P2.Guard.Cap
+1919/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.Location.Sign BirchSwinnertonDyer.BSD.P2.Finite
+1921/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.Location BirchSwinnertonDyer.BSD.P2.DisplacementBasic
+1923/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.Mult BirchSwinnertonDyer.DisplacementKernel
+1925/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.P1Main BirchSwinnertonDyer.BSD.P2.Profile.Core.Core
+1927/2585 built, 3 failed, 3s, 3 min: BirchSwinnertonDyer.BSDSpec.Trace.Pole.Dedekind BirchSwinnertonDyer.BSD.P2.Profile.Basic
+1929/2585 built, 3 failed, 3s, 3 min: BirchSwinnertonDyer.BSDSpec.Trace.Pole.Analytic BirchSwinnertonDyer.BSD.P1.Impl.Count
+1931/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.Count BirchSwinnertonDyer.BSD.P2.Profile.Contact
+1933/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.EnergyUpper BirchSwinnertonDyer.BSD.P1.Difference
+1935/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Profile.Bounds BirchSwinnertonDyer.BSD.P2.Displacement.Bridge
+1937/2585 built, 3 failed, 3s, 3 min: BirchSwinnertonDyer.BSD.P2.TimeCell.TimeCell BirchSwinnertonDyer.BSD.P2.Displacement.Half
+1939/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Displacement.AtPrimes BirchSwinnertonDyer.BSD.P2.Line
+1941/2585 built, 3 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Displacement.Explicit BirchSwinnertonDyer.BSD.P2.DisplacementRate
+1943/2585 built, 2 failed, 3s, 3 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Fourier BirchSwinnertonDyer.BSD.P2.Density
+1945/2585 built, 1 failed, 4s, 3 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Sampling BirchSwinnertonDyer.BSD.P7.Places
+1947/2585 built, 0 failed, 3s, 3 min: BirchSwinnertonDyer.Semisimple BirchSwinnertonDyer.BSDSpec.Trace.Sums.Window
+1949/2585 built, 0 failed, 3s, 3 min: BirchSwinnertonDyer.Representation.Characters BirchSwinnertonDyer.BSDSpec.Trace.Rho.Exact
+1951/2585 built, 0 failed, 4s, 3 min: BirchSwinnertonDyer.BSDSpec.Trace.Instance BirchSwinnertonDyer.BSDSpec.Trace.SS
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft exit 1
+✖ [3938/3939] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft (1.8s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:79:9: unsolved goals
+case zero
+ℓ : Nat.Primes
+inst✝³ : Algebra ℚ_[↑ℓ] ℂ
+G : Type
+inst✝² : Group G
+inst✝¹ : TopologicalSpace G
+V W : Rho G
+inst✝ : CompactSpace G
+h : Soft ℓ V
+h' : Soft ℓ W
+f : V.carrier ⊗[ℂ] W.carrier →ₗ[ℂ] ℂ
+⊢ Weak ℓ fun g => 0
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:102:9: unsolved goals
+case zero
+ℓ : Nat.Primes
+inst✝⁵ : Algebra ℚ_[↑ℓ] ℂ
+G : Type
+inst✝⁴ : Group G
+inst✝³ : TopologicalSpace G
+E : Type
+inst✝² : AddCommGroup E
+inst✝¹ : Module ℚ_[↑ℓ] E
+inst✝ : Module.Finite ℚ_[↑ℓ] E
+ρ : Representation ℚ_[↑ℓ] G E
+h : ∀ (x : E) (f : E →ₗ[ℚ_[↑ℓ]] ℚ_[↑ℓ]), Continuous fun g => f ((ρ g) x)
+f : ℂ ⊗[ℚ_[↑ℓ]] E →ₗ[ℂ] ℂ
+⊢ Weak ℓ fun g => 0
+error: Lean exited with code 1
+1952/2585 built, 1 failed, 4s, 4 min: BirchSwinnertonDyer.BSDSpec.Trace.Pieces BirchSwinnertonDyer.BSDSpec.Trace.Soft
+1954/2585 built, 1 failed, 4s, 4 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Rate BirchSwinnertonDyer.BSD.P7.Radix
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.FPlace.Local exit 1
+✖ [3772/3772] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.FPlace.Local (1.8s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/FPlace/Local.lean:246:39: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tensorEquiv ?w ?h ?hinj ?hsur) (?x ⊗ₜ[?m.345] ?y) ?i
+in the target expression
+  (Algebra.ofId p.Completion ℂ) 1 * i.toRatAlgHom x = g ((tensorEquiv w t ⋯ ⋯) (1 ⊗ₜ[ℚ] x) a)
+
+E : Type
+inst✝³ : Field E
+inst✝² : NumberField E
+inst✝¹ : Places E
+p : FPlace ℚ
+inst✝ : Algebra p.Completion ℂ
+i : E →+* ℂ
+I : Type := { v // below ℚ v = p }
+w : I → FPlace E := fun a => ↑a
+this : (a : I) → NormedAlgebra p.Completion (w a).Completion := fun a => (w a).completionAlg ⋯
+t : ∀ (a : I), p.IsCompletionTower (w a)
+e : p.Completion ⊗[ℚ] E ≃ₐ[p.Completion] (i : I) → (w i).Completion := tensorEquiv w t ⋯ ⋯
+f : p.Completion ⊗[ℚ] E →ₐ[p.Completion] ℂ := Algebra.TensorProduct.lift (Algebra.ofId p.Completion ℂ) i.toRatAlgHom ⋯
+a : I
+g : (w a).Completion →ₐ[p.Completion] ℂ
+x : E
+h : (Algebra.ofId p.Completion ℂ) 1 * i.toRatAlgHom x = g ((tensorEquiv w t ⋯ ⋯) (1 ⊗ₜ[ℚ] x) a)
+⊢ g ((algebraMap E (w a).Completion) x) = i x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fun v h => Exists.intro ⟨v, h⟩ rfl
+  has type
+    ∀ (v : FPlace E), below ℚ v = p → ∃ y, w y = v
+  but is expected to have type
+    ∀ (w' : FPlace E), below ℚ w' = p → w' ∈ range w
+  in the application
+    tensorEquiv w t ⋯ ⋯
+error: Lean exited with code 1
+1955/2585 built, 2 failed, 4s, 4 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Sparse BirchSwinnertonDyer.BSD.FPlace.Local
+1957/2585 built, 2 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P7.Plan BirchSwinnertonDyer.BSD.P2.Pole.Bands
+1959/2585 built, 2 failed, 4s, 4 min: BirchSwinnertonDyer.BSD.P7.Balance BirchSwinnertonDyer.BSD.P2.Base
+1961/2585 built, 2 failed, 4s, 4 min: BirchSwinnertonDyer.BSD.P7.Core BirchSwinnertonDyer.BSD.P2.Tape.Extend.Extend
+1963/2585 built, 2 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P7.Palette BirchSwinnertonDyer.BSD.P7.ProfileData
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Geom exit 1
+✖ [3548/3548] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Geom (1.0s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Geom.lean:29:14: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.14 ∈ Finset.preimage ?m.12 ?m.11 ?m.13
+in the target expression
+  q ∈ (Finset.Ioc 0 ⌊x⌋₊).preimage Subtype.val ⋯ ↔ size q ≤ x
+
+q : Nat.Primes
+x : ℝ
+⊢ q ∈ (Finset.Ioc 0 ⌊x⌋₊).preimage Subtype.val ⋯ ↔ size q ≤ x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Subtype.val
+  has type
+    { p // Nat.Prime p } → ℕ
+  but is expected to have type
+    Nat.Primes → ℕ
+  in the application
+    (Finset.Ioc 0 ⌊x⌋₊).preimage Subtype.val
+error: Lean exited with code 1
+1964/2585 built, 3 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P7.Graph.Geom BirchSwinnertonDyer.BSD.P7.Diag
+1966/2585 built, 3 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.Kernel BirchSwinnertonDyer.BSD.P2.Face
+1968/2585 built, 3 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P2.Frequency BirchSwinnertonDyer.BSD.P2.H.Arith.ShiftAPI
+1970/2585 built, 3 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P2.Pool BirchSwinnertonDyer.BSD.P2.Tape.Meter
+1972/2585 built, 3 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P2.Spec BirchSwinnertonDyer.BSD.P2.Tape.Score
+1974/2585 built, 3 failed, 4s, 4 min: BirchSwinnertonDyer.BSD.P2.Packets BirchSwinnertonDyer.BSD.P2.Tape.VoiceBalcony
+1976/2585 built, 3 failed, 5s, 4 min: BirchSwinnertonDyer.BSD.P2.Baton BirchSwinnertonDyer.BSD.P2.Tape.Choir.Stage
+1978/2585 built, 3 failed, 5s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Overtone BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Air.Law
+1980/2585 built, 3 failed, 4s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Notes BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Air.Album
+1982/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Wand BirchSwinnertonDyer.BSD.P2.Tape.Part
+1984/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Bar BirchSwinnertonDyer.BSD.P2.Tape.Sharp
+1986/2585 built, 3 failed, 4s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Act BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Book
+1988/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Tail BirchSwinnertonDyer.BSD.P2.Pulse
+1990/2585 built, 3 failed, 4s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Forte BirchSwinnertonDyer.BSD.P2.Tape.Rest.Rect
+1992/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Loud BirchSwinnertonDyer.BSD.PeriodPack
+1994/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.VoiceAPI BirchSwinnertonDyer.BSD.P2.Tape.Rest.Constant
+1996/2585 built, 3 failed, 4s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Damp BirchSwinnertonDyer.BSD.P2.Tape.Rest.Caps
+1998/2585 built, 3 failed, 4s, 5 min: BirchSwinnertonDyer.BSD.P2.VoicePerform BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Ledger
+2000/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Opening BirchSwinnertonDyer.BSD.P2.Tape.Rest.Sharp
+2002/2585 built, 3 failed, 4s, 5 min: BirchSwinnertonDyer.BSD.P2.Tune BirchSwinnertonDyer.BSD.P2.Tape.Rest.Finish
+2004/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.RestAPI BirchSwinnertonDyer.BSD.P2.Displacement.Horizon
+2006/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Ring BirchSwinnertonDyer.BSD.P2.Profile.Distant
+2008/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Song BirchSwinnertonDyer.BSD.P2.Fare
+2010/2585 built, 3 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Price.Solo BirchSwinnertonDyer.BSD.P1.Artin
+2012/2585 built, 3 failed, 4s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Price.Price BirchSwinnertonDyer.BSD.P2.Amplification.Dilation
+2014/2585 built, 3 failed, 4s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Play BirchSwinnertonDyer.BSD.P2.Amplification.Return
+2016/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Fuse BirchSwinnertonDyer.BSD.P2.Amplification.Mean
+2018/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Test BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Packet
+2020/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Lens BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Down
+2022/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Slots BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Below
+2024/2585 built, 3 failed, 3s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Spread BirchSwinnertonDyer.BSD.P2.Amplification.Smooth
+2026/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Polish BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Lens.Projection
+2028/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Upper BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Lens.Mask
+2030/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Repeat BirchSwinnertonDyer.BSD.P2.Amplification.Gain
+2032/2585 built, 3 failed, 7s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Build BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Transport
+2034/2585 built, 3 failed, 5s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Magnet BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Compare
+2036/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.Intrinsic BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Square
+2038/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.Core BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Capacity
+2040/2585 built, 3 failed, 3s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Deliver BirchSwinnertonDyer.BSD.P2.Amplification.Bounds.API
+2042/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.Gamma BirchSwinnertonDyer.BSD.P2.Sheets
+2044/2585 built, 3 failed, 4s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Both BirchSwinnertonDyer.BSD.P2.Rows
+2046/2585 built, 3 failed, 4s, 7 min: BirchSwinnertonDyer.BSD.P2.Tape.Sections BirchSwinnertonDyer.BSD.P2.Tape.Pack.Sector
+2048/2585 built, 3 failed, 4s, 7 min: BirchSwinnertonDyer.BSD.P2.Tape.Pack.Book BirchSwinnertonDyer.BSD.P2.Tape.Focus
+2050/2585 built, 3 failed, 4s, 7 min: BirchSwinnertonDyer.BSD.P2.Tape.Pack.Shared BirchSwinnertonDyer.BSD.P2.Tape.Pack.Evaluation
+2052/2585 built, 3 failed, 4s, 7 min: BirchSwinnertonDyer.BSD.P2.Tape.Pack.Adds.Extra BirchSwinnertonDyer.BSD.P2.Edges.Opp.Arena
+2054/2585 built, 3 failed, 3s, 7 min: BirchSwinnertonDyer.BSD.P2.Tape.Mixed BirchSwinnertonDyer.BSD.P2.Tape.Floor
+2056/2585 built, 3 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Block BirchSwinnertonDyer.BSD.P2.DetectionDefs
+2058/2585 built, 3 failed, 4s, 7 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Axis BirchSwinnertonDyer.BSD.P2.Knot
+2060/2585 built, 3 failed, 4s, 7 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Pass BirchSwinnertonDyer.BSD.P2.Tape.Sweep
+2062/2585 built, 3 failed, 3s, 7 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Pass.Trial BirchSwinnertonDyer.BSD.P2.Tape.Shuttle
+2064/2585 built, 3 failed, 5s, 7 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Fixed BirchSwinnertonDyer.BSD.P2.Tape.Reflect
+2066/2585 built, 3 failed, 4s, 7 min: BirchSwinnertonDyer.BSD.P2.Edges.Opp.Reduction.Limit BirchSwinnertonDyer.BSD.P2.Tape.Refrain
+2068/2585 built, 3 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Edges.Opp.Comparison BirchSwinnertonDyer.BSD.P2.Tape.Resonator
+2070/2585 built, 3 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Edges.Identify BirchSwinnertonDyer.BSD.P2.Tape.Pair
+2072/2585 built, 3 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Tape.Degree BirchSwinnertonDyer.BSD.P2.Tape.Dome
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Rank.Slice exit 1
+✖ [5903/5903] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Rank.Slice (1.6s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Rank/Slice.lean:164:74: unsolved goals
+A : Arith
+inst✝² : Shifts A
+inst✝¹ : Good A
+T : Tape A
+inst✝ : T.Good
+F : Level
+p✝ q : Profile
+hp✝ : Profile.Regular F p✝
+hq : Profile.Regular F q
+w v : ℝ
+h : w ≤ v
+f : T.obj w ⟶ T.obj v := T.radix ⟨2, Nat.prime_two⟩ w v
+p : Profile
+hp : Profile.Regular F p
+⊢ sat (pullCut (T.radix ⟨2, Nat.prime_two⟩ w v) (T.kernel v p)) = sat (T.kernel w p)
+warning: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Rank/Slice.lean:166:16: This simp argument is unused:
+  T.pull_radix_kernel _ h hp.nonneg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f, K]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: Lean exited with code 1
+2073/2585 built, 4 failed, 4s, 7 min: BirchSwinnertonDyer.BSD.P7.Rank.Slice BirchSwinnertonDyer.BSD.P2.Tape.Upper
+2075/2585 built, 4 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Tape.Oculus BirchSwinnertonDyer.BSD.P2.Tape.Atom
+2077/2585 built, 4 failed, 5s, 7 min: BirchSwinnertonDyer.BSD.P2.Tape.Pitch BirchSwinnertonDyer.BSD.P2.Tape.Wings
+2079/2585 built, 4 failed, 7s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.DegreeWide BirchSwinnertonDyer.BSD.P2.Tape.Tuning
+2081/2585 built, 4 failed, 4s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Core.Grades BirchSwinnertonDyer.BSD.P2.Tape.Amphitheater
+2083/2585 built, 4 failed, 4s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Projection BirchSwinnertonDyer.BSD.P2.Tape.Chorus
+2085/2585 built, 4 failed, 4s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Anchor BirchSwinnertonDyer.BSD.P2.Tape.Reads
+2087/2585 built, 4 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Stage BirchSwinnertonDyer.BSD.P2.Tape.Audience
+2089/2585 built, 4 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Incline BirchSwinnertonDyer.BSD.P2.Tape.SeedBalcony
+2091/2585 built, 4 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Silence BirchSwinnertonDyer.BSD.P2.Tape.Show
+2093/2585 built, 4 failed, 4s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Unison BirchSwinnertonDyer.BSD.P2.Tape.Growth
+2095/2585 built, 4 failed, 4s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Booth BirchSwinnertonDyer.BSD.P2.H.Place
+2097/2585 built, 4 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Booth.Curtain BirchSwinnertonDyer.BSD.P2.Tape.Billing
+2099/2585 built, 4 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Audition BirchSwinnertonDyer.BSD.P2.Tape.BoxOffice
+2101/2585 built, 4 failed, 4s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Booth.FinalAct BirchSwinnertonDyer.BSD.P2.Rx.Regular
+2103/2585 built, 4 failed, 4s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Chord BirchSwinnertonDyer.BSD.P2.Rx.PolyBasic
+2105/2585 built, 4 failed, 4s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Weave BirchSwinnertonDyer.BSD.P2.Rx.Intersection
+2107/2585 built, 4 failed, 5s, 8 min: BirchSwinnertonDyer.BSD.P7.Rank.Edge BirchSwinnertonDyer.BSD.P2.Lat
+2109/2585 built, 4 failed, 5s, 8 min: BirchSwinnertonDyer.BSD.P2.Tape.Square BirchSwinnertonDyer.BSD.P2.Wild.Realm.Literal
+2111/2585 built, 4 failed, 3s, 8 min: BirchSwinnertonDyer.BSD.P2.Wild.Geometry BirchSwinnertonDyer.BSD.P2.CompareProof
+2113/2585 built, 4 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Major BirchSwinnertonDyer.BSD.P2.Tape.Compare
+2115/2585 built, 4 failed, 4s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Center BirchSwinnertonDyer.BSD.P2.Wild.Incidence
+2117/2585 built, 4 failed, 5s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Score BirchSwinnertonDyer.BSD.P2.Lower
+2119/2585 built, 4 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.P2.Slat BirchSwinnertonDyer.BSD.P2.Tape.Leak
+2121/2585 built, 4 failed, 4s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Event BirchSwinnertonDyer.BSD.P2.Wild.Construct
+2123/2585 built, 4 failed, 4s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Coarse BirchSwinnertonDyer.BSD.P2.Wild.Casting.Scene
+2125/2585 built, 4 failed, 3s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Lit BirchSwinnertonDyer.BSD.P2.Wild.Casting.Window
+2127/2585 built, 4 failed, 3s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Glass BirchSwinnertonDyer.BSD.P2.Wild.Sun.Sun
+2129/2585 built, 4 failed, 4s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Recolor BirchSwinnertonDyer.BSD.P2.Wild.Casting.Quadratic
+2131/2585 built, 4 failed, 4s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.GlassBell BirchSwinnertonDyer.BSD.P2.Wild.Sun.Spot
+2133/2585 built, 4 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Saturate BirchSwinnertonDyer.BSD.P2.Wild.Sun.Amplify
+2135/2585 built, 4 failed, 3s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Dyadic BirchSwinnertonDyer.BSD.P2.Wild.Casting.Pair
+2137/2585 built, 4 failed, 3s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Haar BirchSwinnertonDyer.BSD.P2.Wild.Casting.Separating
+2139/2585 built, 4 failed, 3s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Plus BirchSwinnertonDyer.BSD.P2.Wild.Casting.Disintegrate
+2141/2585 built, 4 failed, 4s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Tint.Minus BirchSwinnertonDyer.BSD.P2.BasicImpl
+2143/2585 built, 4 failed, 4s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.GlassSun BirchSwinnertonDyer.BSD.P2.H.Splitting
+2145/2585 built, 4 failed, 4s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Uncolored BirchSwinnertonDyer.BSD.P2.Seam.Nulls
+2147/2585 built, 4 failed, 3s, 9 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Power BirchSwinnertonDyer.BSD.P2.Profile.Decay
+2149/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Law.Recovery BirchSwinnertonDyer.BSD.P2.Energy
+2151/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting BirchSwinnertonDyer.BSD.P2.PadderDefs
+2153/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Light BirchSwinnertonDyer.BSD.P2.PadderCore
+2155/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Payoff BirchSwinnertonDyer.BSD.P2.Padder
+2157/2585 built, 4 failed, 5s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Pressure BirchSwinnertonDyer.BSD.P2.PaddingPanel
+2159/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Locale BirchSwinnertonDyer.BSD.P2.Tape.Square.Places
+2161/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Sash.Cut BirchSwinnertonDyer.BSD.P2.Tape.Selection
+2163/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Sash.Chart BirchSwinnertonDyer.BSD.P2.PaddingCover
+2165/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Sash.Bars BirchSwinnertonDyer.BSD.P2.Wild.Sash.Tail
+2167/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Wild.Sash.Sash BirchSwinnertonDyer.BSD.P2.Seam.Pad
+2169/2585 built, 4 failed, 4s, 10 min: BirchSwinnertonDyer.BSD.P2.Tape.WildAPI BirchSwinnertonDyer.BSD.P2.Seam.Exact
+2171/2585 built, 4 failed, 3s, 10 min: BirchSwinnertonDyer.BSD.P2.Tape.Cutoff BirchSwinnertonDyer.BSD.P2.Table
+2173/2585 built, 4 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Tape.Jets BirchSwinnertonDyer.BSD.P2.Localize
+2175/2585 built, 4 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.AssemblyRestrict BirchSwinnertonDyer.BSD.P2.Tables
+2177/2585 built, 4 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Mat.Output BirchSwinnertonDyer.BSD.P2.Count.Room
+2179/2585 built, 4 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.H.Provider BirchSwinnertonDyer.BSD.P2.Primary.World
+2181/2585 built, 4 failed, 3s, 10 min: BirchSwinnertonDyer.BSD.P2.Primary.Stencil BirchSwinnertonDyer.BSD.P2.FreqBox.Tiling
+2183/2585 built, 4 failed, 3s, 11 min: BirchSwinnertonDyer.BSD.P2.Primary.Package BirchSwinnertonDyer.BSD.P2.PolesGrowth
+2185/2585 built, 4 failed, 6s, 11 min: BirchSwinnertonDyer.BSD.P2.Count.BalanceProof.Principal BirchSwinnertonDyer.BSD.P2.Exact
+2187/2585 built, 4 failed, 10s, 11 min: BirchSwinnertonDyer.BSD.P2.Count.BalanceProof.Balance BirchSwinnertonDyer.BSD.P2.Count.Tight
+2189/2585 built, 4 failed, 9s, 11 min: BirchSwinnertonDyer.BSD.P2.Count.Proof.Room BirchSwinnertonDyer.BSD.P2.Count.Proof.Slot
+2191/2585 built, 4 failed, 4s, 11 min: BirchSwinnertonDyer.BSD.P2.Count.RoomSpec BirchSwinnertonDyer.BSD.P2.Count.SlotSpec
+2193/2585 built, 4 failed, 3s, 11 min: BirchSwinnertonDyer.BSD.P2.Count.RoomRead BirchSwinnertonDyer.BSD.P2.Count.SlotRead
+2195/2585 built, 4 failed, 3s, 11 min: BirchSwinnertonDyer.BSD.P2.Count.RoomMap BirchSwinnertonDyer.BSD.P2.Count.SlotMap
+2197/2585 built, 4 failed, 9s, 11 min: BirchSwinnertonDyer.BSD.P2.Primary.Anchor BirchSwinnertonDyer.BSD.P2.Count.Eval
+2199/2585 built, 4 failed, 3s, 11 min: BirchSwinnertonDyer.BSD.P2.Count.Literal BirchSwinnertonDyer.BSD.P2.Count.Balance
+2201/2585 built, 4 failed, 3s, 11 min: BirchSwinnertonDyer.BSD.P2.CanvasModel BirchSwinnertonDyer.BSD.P2.ExpFamily
+2203/2585 built, 4 failed, 3s, 11 min: BirchSwinnertonDyer.BSD.P2.Count.Pin BirchSwinnertonDyer.BSD.P2.PencilGrowth
+2205/2585 built, 4 failed, 3s, 11 min: BirchSwinnertonDyer.BSD.P2.Count.Glue BirchSwinnertonDyer.BSD.P2.CanvasCut
+2207/2585 built, 4 failed, 3s, 11 min: BirchSwinnertonDyer.BSD.P2.Primary.Cut BirchSwinnertonDyer.BSD.P2.Canvas.Jet
+2209/2585 built, 4 failed, 4s, 12 min: BirchSwinnertonDyer.BSD.P2.Primary.Register BirchSwinnertonDyer.BSD.P2.Pencil.Base
+2211/2585 built, 4 failed, 3s, 12 min: BirchSwinnertonDyer.BSD.P2.Pencil.Interpolation BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Base
+2213/2585 built, 4 failed, 6s, 12 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Orders BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Shire
+2215/2585 built, 4 failed, 5s, 12 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Measure BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Plumb
+2217/2585 built, 4 failed, 4s, 12 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Level BirchSwinnertonDyer.BSD.P2.L1
+2219/2585 built, 4 failed, 3s, 12 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Shear BirchSwinnertonDyer.BSD.P2.Pencil.Bound
+2221/2585 built, 4 failed, 3s, 12 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Temper BirchSwinnertonDyer.BSD.P2.Chord
+2223/2585 built, 4 failed, 4s, 12 min: BirchSwinnertonDyer.BSD.P2.Pencil.Frame BirchSwinnertonDyer.BSD.P2.AbsoluteMeasure
+2225/2585 built, 4 failed, 5s, 12 min: BirchSwinnertonDyer.BSD.P2.Pencil.Lens.Array BirchSwinnertonDyer.BSD.P2.Conjugate
+2227/2585 built, 4 failed, 4s, 12 min: BirchSwinnertonDyer.BSD.P2.Pencil.Compass BirchSwinnertonDyer.BSD.P2.Pencil.AuroraDisk
+2229/2585 built, 4 failed, 3s, 12 min: BirchSwinnertonDyer.BSD.P2.Pencil.Lens.Turn BirchSwinnertonDyer.BSD.P2.Pencil.Sky
+2231/2585 built, 4 failed, 6s, 12 min: BirchSwinnertonDyer.BSD.P2.Pencil.Lens.Pack BirchSwinnertonDyer.BSD.P2.Pencil.Relation
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft exit 1
+✖ [4104/4105] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft (11s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:79:18: typeclass instance problem is stuck
+  TopologicalSpace ?m.80
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:102:18: typeclass instance problem is stuck
+  TopologicalSpace ?m.116
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: Lean exited with code 1
+2232/2585 built, 1 failed, 17s, 13 min: BirchSwinnertonDyer.BSDSpec.Trace.Soft BirchSwinnertonDyer.BSD.FPlace.Local
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.Descend exit 1
+✖ [4725/4726] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.Descend (10s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Descend.lean:225:37: unsolved goals
+ℓ : Nat.Primes
+Γ E : Type
+inst✝⁵ : Algebra ℚ_[↑ℓ] ℂ
+inst✝⁴ : Group Γ
+inst✝³ : TopologicalSpace Γ
+inst✝² : Field E
+inst✝¹ : NumberField E
+inst✝ : Places E
+T : Template ℓ Γ E
+v : FPlace E
+d : T.Native v
+r : Run (standard ℚ) T
+p : Nat.Primes
+hp : p ∈ r.bad
+⊢ 0 = ↑0
+error: Lean exited with code 1
+2233/2585 built, 2 failed, 16s, 13 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Descend BirchSwinnertonDyer.BSD.P7.Graph.Geom
+2235/2585 built, 2 failed, 5s, 13 min: BirchSwinnertonDyer.BSD.P7.Graph.Edges BirchSwinnertonDyer.BSD.P7.Graph.Budget
+2237/2585 built, 2 failed, 4s, 13 min: BirchSwinnertonDyer.BSD.P7.Graph.Shear BirchSwinnertonDyer.BSD.P7.Graph.Scene
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Contact exit 1
+✖ [5295/5295] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Contact (1.0s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Contact.lean:171:10: Unknown constant `Filter.eventuallyEqSet_iff`
+error: Lean exited with code 1
+2238/2585 built, 3 failed, 4s, 13 min: BirchSwinnertonDyer.BSD.P7.Graph.Setup BirchSwinnertonDyer.BSD.P7.Graph.Contact
+2240/2585 built, 3 failed, 4s, 13 min: BirchSwinnertonDyer.BSD.P7.Graph.Spectral BirchSwinnertonDyer.BSD.P7.Rank.Slice
+2242/2585 built, 3 failed, 5s, 13 min: BirchSwinnertonDyer.BSD.P7.Rank.Incidence BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Prices
+2244/2585 built, 3 failed, 4s, 13 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Roll BirchSwinnertonDyer.BSD.P2.Pencil.Bertini
+2246/2585 built, 3 failed, 3s, 13 min: BirchSwinnertonDyer.BSD.P2.Pencil.Outside BirchSwinnertonDyer.BSD.P2.Pencil.Special.Air
+2248/2585 built, 3 failed, 3s, 13 min: BirchSwinnertonDyer.BSD.P2.Pencil.Special.Echo BirchSwinnertonDyer.BSD.P2.Factor
+2250/2585 built, 3 failed, 3s, 13 min: BirchSwinnertonDyer.BSD.P2.Pencil.Inversion BirchSwinnertonDyer.BSD.P2.Pencil.Light
+2252/2585 built, 3 failed, 4s, 14 min: BirchSwinnertonDyer.BSD.P2.Pencil.Special.Canopy BirchSwinnertonDyer.BSD.P2.Primary.Ops
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft exit 1
+✖ [4721/4722] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft (1.9s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:79:18: typeclass instance problem is stuck
+  Algebra ℚ_[↑?m.78] ℂ
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:102:18: typeclass instance problem is stuck
+  Algebra ℚ_[↑?m.114] ℂ
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Algebra` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+error: Lean exited with code 1
+2253/2585 built, 2 failed, 4s, 14 min: BirchSwinnertonDyer.BSDSpec.Trace.Soft BirchSwinnertonDyer.BSDSpec.Trace.Template.Descend
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.Table exit 1
+✖ [4806/4806] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.Table (2.3s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Table.lean:135:43: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Basis.reindex ?b ?e) ?i'
+in the target expression
+  b (e.symm j) = (b.reindex e) j
+
+ℓ : Nat.Primes
+Γ E : Type
+inst✝⁴ : Algebra ℚ_[↑ℓ] ℂ
+inst✝³ : Group Γ
+inst✝² : TopologicalSpace Γ
+inst✝¹ : Field E
+inst✝ : NumberField E
+T : Template ℓ Γ E
+this : Module.Finite ℂ ↥(translates T.c) := T.rank_finite
+h : ⊤ ≤ Submodule.span ℂ (range T.eval)
+b : Basis ↑(⋯.extend ⋯) ℂ (Dual ℂ ↥(translates T.c)) := Basis.ofSpan h
+e : ↑(⋯.extend ⋯) ≃ Fin (finrank ℂ ↥(translates T.c)) := b.indexEquiv (finBasis ℂ ↥(translates T.c)).dualBasis
+z : Fin T.rank → Γ
+hz : ∀ (j : Fin T.rank), T.eval (z j) = b (e.symm j)
+j : Fin T.rank
+⊢ b (e.symm j) = (b.reindex e) j
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    j
+  has type
+    Fin T.rank
+  but is expected to have type
+    Fin (finrank ℂ ↥(translates T.c))
+  in the application
+    e.symm j
+error: Lean exited with code 1
+2254/2585 built, 3 failed, 4s, 14 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Table BirchSwinnertonDyer.BSD.P2.Pencil.SpecialAPI
+2256/2585 built, 3 failed, 3s, 14 min: BirchSwinnertonDyer.BSD.P2.Pencil.Sound.Sound BirchSwinnertonDyer.BSD.P2.Primary.Send
+2258/2585 built, 3 failed, 4s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Pair BirchSwinnertonDyer.BSD.P2.Primary.Mask
+2260/2585 built, 3 failed, 4s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Tensor BirchSwinnertonDyer.BSD.P2.RadicalArithImpl
+2262/2585 built, 3 failed, 4s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Mux BirchSwinnertonDyer.BSD.P2.Pencil.RadicalArith
+2264/2585 built, 3 failed, 3s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Cover BirchSwinnertonDyer.BSD.P2.Pencil.Swing
+2266/2585 built, 3 failed, 4s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Reads BirchSwinnertonDyer.BSD.P2.Hull
+2268/2585 built, 3 failed, 4s, 14 min: BirchSwinnertonDyer.BSD.P2.Pencil.Stamp BirchSwinnertonDyer.BSD.P2.Pencil.Mirror.Height
+2270/2585 built, 3 failed, 3s, 14 min: BirchSwinnertonDyer.BSD.P2.Pencil.Signals BirchSwinnertonDyer.BSD.P2.Pencil.Low
+2272/2585 built, 3 failed, 3s, 14 min: BirchSwinnertonDyer.BSD.P2.Pencil.High BirchSwinnertonDyer.BSD.P2.PrimaryLocal
+2274/2585 built, 3 failed, 3s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Agenda BirchSwinnertonDyer.BSD.P2.RoomLink.Link
+2276/2585 built, 3 failed, 4s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Tag BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Speed.Speed
+2278/2585 built, 3 failed, 3s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Stock BirchSwinnertonDyer.BSD.P2.Primary.Transport.Realized
+2280/2585 built, 3 failed, 3s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Climb BirchSwinnertonDyer.BSD.P2.Primary.Specialist
+2282/2585 built, 3 failed, 3s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Stage BirchSwinnertonDyer.BSD.P2.Assembly.Station
+2284/2585 built, 3 failed, 3s, 14 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Stage.Brush BirchSwinnertonDyer.BSD.P2.Primary.Transport.Endpoint
+2286/2585 built, 3 failed, 3s, 15 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Costs BirchSwinnertonDyer.BSD.P2.Assembly.Lab
+2288/2585 built, 3 failed, 4s, 15 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Prune BirchSwinnertonDyer.BSD.P2.Assembly.Tariff
+2290/2585 built, 3 failed, 4s, 15 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Equipped.Band BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Equipped.Swap
+2292/2585 built, 3 failed, 3s, 15 min: BirchSwinnertonDyer.BSD.P2.Primary.Problem.GetStart BirchSwinnertonDyer.BSD.P2.Collision.Rows
+2294/2585 built, 3 failed, 3s, 15 min: BirchSwinnertonDyer.BSD.P2.Primary.Problem.Initialize BirchSwinnertonDyer.BSD.P2.Canvas.Level
+2296/2585 built, 3 failed, 3s, 15 min: BirchSwinnertonDyer.BSD.P2.Count.Copies.Move BirchSwinnertonDyer.BSD.P2.Collision.Price
+2298/2585 built, 3 failed, 4s, 15 min: BirchSwinnertonDyer.BSD.P2.Canvas.Carry BirchSwinnertonDyer.BSD.P2.Collision.Round
+2300/2585 built, 3 failed, 4s, 15 min: BirchSwinnertonDyer.BSD.P2.Canvas.DisplayImpl.DisplayImpl BirchSwinnertonDyer.BSD.P2.Collision.Columns
+2302/2585 built, 3 failed, 3s, 15 min: BirchSwinnertonDyer.BSD.P2.Canvas.Display BirchSwinnertonDyer.BSD.P2.Collision.Global
+2304/2585 built, 3 failed, 4s, 15 min: BirchSwinnertonDyer.BSD.P2.Collision.Desk BirchSwinnertonDyer.BSD.P2.Collision.Sun
+2306/2585 built, 3 failed, 4s, 15 min: BirchSwinnertonDyer.BSD.P2.Collision.Desk.Entry BirchSwinnertonDyer.BSD.P2.Collision.Flares
+2308/2585 built, 3 failed, 4s, 15 min: BirchSwinnertonDyer.BSD.P2.Collision.Arc BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Finite
+2310/2585 built, 3 failed, 4s, 15 min: BirchSwinnertonDyer.BSD.P2.Collision.Transfer BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Stencil
+2312/2585 built, 3 failed, 3s, 15 min: BirchSwinnertonDyer.BSD.P2.Collision.Recovery BirchSwinnertonDyer.BSD.P2.Canvas.SpectatorImpl
+2314/2585 built, 3 failed, 3s, 15 min: BirchSwinnertonDyer.BSD.P2.Spectator BirchSwinnertonDyer.BSD.P2.Primary.Blocks
+2316/2585 built, 3 failed, 3s, 15 min: BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Ember BirchSwinnertonDyer.BSD.P2.Primary.Test
+2318/2585 built, 3 failed, 4s, 16 min: BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Sweep BirchSwinnertonDyer.BSD.P2.Primary.Test.Increment
+2320/2585 built, 3 failed, 5s, 16 min: BirchSwinnertonDyer.BSD.P2.Primary.Kernel BirchSwinnertonDyer.BSD.P2.Primary.Collision.Collision
+2322/2585 built, 3 failed, 3s, 16 min: BirchSwinnertonDyer.BSD.P2.Primary.Formula BirchSwinnertonDyer.BSD.P2.Sector.District
+2324/2585 built, 3 failed, 3s, 16 min: BirchSwinnertonDyer.BSD.P2.Primary.Comparison BirchSwinnertonDyer.BSD.H.Restrict.Monitor
+2326/2585 built, 3 failed, 3s, 16 min: BirchSwinnertonDyer.BSD.P2.Primary.Register.MatrixRegisterLaw BirchSwinnertonDyer.BSD.Rescale
+2328/2585 built, 3 failed, 3s, 16 min: BirchSwinnertonDyer.BSD.P2.Primary.Register.PrimaryRegisterLaw BirchSwinnertonDyer.BSD.Brass
+2330/2585 built, 3 failed, 3s, 16 min: BirchSwinnertonDyer.BSD.P2.Assembly.Lab.SheetLaw BirchSwinnertonDyer.BSD.H.Model.Color
+2332/2585 built, 3 failed, 3s, 16 min: BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Outpost BirchSwinnertonDyer.BSD.H.Slot.Plan
+2334/2585 built, 3 failed, 3s, 16 min: BirchSwinnertonDyer.BSD.P2.Assembly.Initialize BirchSwinnertonDyer.BSD.H.Slot.Base
+2336/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Slot.Prism BirchSwinnertonDyer.BSD.Codim
+2338/2585 built, 3 failed, 3s, 16 min: BirchSwinnertonDyer.BSD.H.Model.Film BirchSwinnertonDyer.BSD.H.Model.Feed
+2340/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Model.Adjust BirchSwinnertonDyer.BSD.H.Model.Projection
+2342/2585 built, 3 failed, 3s, 16 min: BirchSwinnertonDyer.BSD.H.Model.Recognition BirchSwinnertonDyer.BSD.H.Slot.Radix
+2344/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Model.Finishing BirchSwinnertonDyer.BSD.H.Model.VenueSlots
+2346/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Model.Assembly BirchSwinnertonDyer.BSD.H.Approx.Index
+2348/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Approx.Site BirchSwinnertonDyer.BSD.H.Mid
+2350/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Approx.Heater BirchSwinnertonDyer.BSD.H.Sync.Menu
+2352/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Approx.Heat BirchSwinnertonDyer.BSD.H.Approx.World
+2354/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Approx.Fit BirchSwinnertonDyer.BSD.H.Table.Device.Device
+2356/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Approx.Spread BirchSwinnertonDyer.BSD.H.Loops.Introductions
+2358/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Runner BirchSwinnertonDyer.BSD.H.Loops.Amplification
+2360/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Harness BirchSwinnertonDyer.BSD.H.Approx.Ramp
+2362/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Approx.Certificate BirchSwinnertonDyer.BSD.H.Packet.Award
+2364/2585 built, 3 failed, 4s, 16 min: BirchSwinnertonDyer.BSD.H.Approx.Closure BirchSwinnertonDyer.BSD.H.Packet.Grain.HeightBasis
+2366/2585 built, 3 failed, 2s, 16 min: BirchSwinnertonDyer.BSD.H.Approx.Anchor BirchSwinnertonDyer.BSD.H.Packet.Release
+2368/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Approx.Gen BirchSwinnertonDyer.BSD.H.Packet.Angular
+2370/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Loops.Portfolio BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap
+2372/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Loops.Song BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap.GapFee
+2374/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Loops.Anchors BirchSwinnertonDyer.BSD.H.Loops.Edition
+2376/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Loops.Portray BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap.Cut
+2378/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Loops.Lights BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap.Flow
+2380/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Loops.Duets BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap.Joint
+2382/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Approx.Plan BirchSwinnertonDyer.BSD.H.Approx.Access
+2384/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Approx.Box BirchSwinnertonDyer.BSD.H.Sync.Stock
+2386/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Loops.Assembly BirchSwinnertonDyer.BSD.H.Sync.Line
+2388/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Loops.Supply BirchSwinnertonDyer.BSD.H.Sync.Etching
+2390/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Sync.Invoice BirchSwinnertonDyer.BSD.H.Mat.Input
+2392/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Sync.Stock.Sky BirchSwinnertonDyer.BSD.H.Mat.Graph
+2394/2585 built, 3 failed, 2s, 17 min: BirchSwinnertonDyer.BSD.H.Sync.Stamp BirchSwinnertonDyer.BSD.H.Mat.Rent
+2396/2585 built, 3 failed, 4s, 17 min: BirchSwinnertonDyer.BSD.H.Sync.Assembly BirchSwinnertonDyer.BSD.H.Mat.Cost
+2398/2585 built, 3 failed, 4s, 17 min: BirchSwinnertonDyer.BSD.H.Sync.Result BirchSwinnertonDyer.BSD.H.Mat.Dyad
+2400/2585 built, 3 failed, 3s, 17 min: BirchSwinnertonDyer.BSD.H.Model.Universal BirchSwinnertonDyer.BSD.H.Mat.Input.Mint
+2402/2585 built, 3 failed, 3s, 17 min: BirchSwinnertonDyer.BSD.H.Mat.Input.Realize BirchSwinnertonDyer.BSD.H.Mat.Plot
+2404/2585 built, 3 failed, 3s, 17 min: BirchSwinnertonDyer.BSD.H.Mat.Bridge BirchSwinnertonDyer.BSD.H.Limit
+2406/2585 built, 3 failed, 4s, 17 min: BirchSwinnertonDyer.BSD.H.Restrict.Silver BirchSwinnertonDyer.BSD.H.Bundles.ALimit.Stability
+2408/2585 built, 3 failed, 6s, 17 min: BirchSwinnertonDyer.BSD.H.Restrict.RealTheater BirchSwinnertonDyer.BSD.H.Restrict.Adjust
+2410/2585 built, 3 failed, 4s, 17 min: BirchSwinnertonDyer.BSD.H.Restrict.Criterion BirchSwinnertonDyer.BSD.H.Slot.Sector
+2412/2585 built, 3 failed, 3s, 17 min: BirchSwinnertonDyer.BSD.H.Branch BirchSwinnertonDyer.BSD.H.Slot.Generic
+2414/2585 built, 3 failed, 4s, 17 min: BirchSwinnertonDyer.BSD.H.Slot.Slice.Slice BirchSwinnertonDyer.BSD.H.Slot.Pane.Digit
+2416/2585 built, 3 failed, 3s, 18 min: BirchSwinnertonDyer.BSD.H.Slot.PaneImpl.PaneImpl BirchSwinnertonDyer.BSD.H.Slot.Cost
+2418/2585 built, 3 failed, 4s, 18 min: BirchSwinnertonDyer.BSD.H.Slot.Harbor.Match BirchSwinnertonDyer.BSD.H.Slot.Land
+2420/2585 built, 3 failed, 4s, 18 min: BirchSwinnertonDyer.BSD.H.Slot.Harbor.Test BirchSwinnertonDyer.BSD.H.Slot.Harbor.Full
+2422/2585 built, 3 failed, 3s, 18 min: BirchSwinnertonDyer.BSD.H.Slot.FleetImpl BirchSwinnertonDyer.BSD.H.Slot.Local
+2424/2585 built, 3 failed, 3s, 18 min: BirchSwinnertonDyer.BSD.H.Slot.Build BirchSwinnertonDyer.BSD.SlotAssembly
+2426/2585 built, 3 failed, 4s, 18 min: BirchSwinnertonDyer.BSD.P2.Primary.Weave BirchSwinnertonDyer.BSD.H.Model.Chips
+2428/2585 built, 3 failed, 3s, 18 min: BirchSwinnertonDyer.BSD.H.Slot.Plate BirchSwinnertonDyer.BSD.P2.Merge
+2430/2585 built, 3 failed, 4s, 18 min: BirchSwinnertonDyer.BSD.H.Slot.Back BirchSwinnertonDyer.BSD.H.Slot.Cheap
+2432/2585 built, 3 failed, 4s, 18 min: BirchSwinnertonDyer.BSD.H.Slot.Compare BirchSwinnertonDyer.BSD.P2.Assembly.Parcel
+2434/2585 built, 3 failed, 4s, 18 min: BirchSwinnertonDyer.BSD.H.Slot.Displays BirchSwinnertonDyer.BSD.P2.Assembly.Fol
+2436/2585 built, 3 failed, 4s, 18 min: BirchSwinnertonDyer.BSD.H.Restrict.Source BirchSwinnertonDyer.BSD.P2.Assembly.Batch
+2438/2585 built, 3 failed, 2s, 18 min: BirchSwinnertonDyer.BSD.P2.Primary.Provide BirchSwinnertonDyer.BSD.P2.Assembly.Batches
+2440/2585 built, 3 failed, 5s, 18 min: BirchSwinnertonDyer.BSD.P2.Assembly.Stitch.Stitch BirchSwinnertonDyer.BSD.P2.Collision.Crossing
+2442/2585 built, 3 failed, 4s, 18 min: BirchSwinnertonDyer.BSD.P2.Weave BirchSwinnertonDyer.BSD.P2.Collision.Desk.Translate
+2444/2585 built, 3 failed, 3s, 18 min: BirchSwinnertonDyer.BSD.P2.Count.Span BirchSwinnertonDyer.BSD.P2.H.Depth.Leakage
+2446/2585 built, 3 failed, 3s, 18 min: BirchSwinnertonDyer.BSD.P2.Count.Rank BirchSwinnertonDyer.BSD.P2.Detection.Probe
+2448/2585 built, 3 failed, 3s, 19 min: BirchSwinnertonDyer.BSD.P2.Canvas.Asymptotic BirchSwinnertonDyer.BSD.P2.Detection.Occult
+2450/2585 built, 3 failed, 4s, 19 min: BirchSwinnertonDyer.BSD.P2.JetBound BirchSwinnertonDyer.BSD.P2.Detection.Probe.Pack
+2452/2585 built, 3 failed, 4s, 19 min: BirchSwinnertonDyer.BSD.P2.Collision.Positions BirchSwinnertonDyer.BSD.P2.Detection.Spanning
+2454/2585 built, 3 failed, 4s, 19 min: BirchSwinnertonDyer.BSD.P2.Detection.Lens BirchSwinnertonDyer.BSD.P2.Detection.Signal
+2456/2585 built, 3 failed, 3s, 19 min: BirchSwinnertonDyer.BSD.P2.Detection.Link BirchSwinnertonDyer.BSD.P2.H.DetectionPatch
+2458/2585 built, 3 failed, 4s, 19 min: BirchSwinnertonDyer.BSD.P2.Detection.Aggregate BirchSwinnertonDyer.BSD.P7.Arena
+2460/2585 built, 3 failed, 4s, 19 min: BirchSwinnertonDyer.BSD.P2.Detection.Test BirchSwinnertonDyer.BSD.P7.Price
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Mean exit 1
+✖ [5451/5452] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Mean (2.1s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Mean.lean:59:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @LipschitzWith ?m.31 ?m.32 PseudoMetricSpace.toPseudoEMetricSpace PseudoMetricSpace.toPseudoEMetricSpace ?m.35 ?m.36
+in the target expression
+  @LipschitzWith L ℝ MetricSpace.toEMetricSpace.toPseudoEMetricSpace MetricSpace.toEMetricSpace.toPseudoEMetricSpace
+    ⟨h, ⋯⟩ E.d
+
+L : Type u_1
+inst✝⁵ : CompleteLattice L
+inst✝⁴ : MetricSpace L
+inst✝³ : LengthLattice L
+inst✝² : CompleteSpace L
+I : Type u_2
+inst✝¹ : Fintype I
+inst✝ : Nonempty I
+h : ℝ
+E : Ensemble L I h
+⊢ LipschitzWith ⟨h, ⋯⟩ E.d
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨h, ⋯⟩
+  has type
+    { r // 0 ≤ r }
+  but is expected to have type
+    NNReal
+  in the application
+    LipschitzWith ⟨h, ⋯⟩
+error: Lean exited with code 1
+2461/2585 built, 4 failed, 5s, 19 min: BirchSwinnertonDyer.BSD.P2.Detection.Tune BirchSwinnertonDyer.BSD.P7.Energy.Mean
+2463/2585 built, 4 failed, 4s, 19 min: BirchSwinnertonDyer.BSD.P2.Result BirchSwinnertonDyer.BSD.P7.Plane.ArenaOps
+2465/2585 built, 4 failed, 4s, 19 min: BirchSwinnertonDyer.BSD.P2.TapeResult BirchSwinnertonDyer.BSD.P7.DiagLemmas
+2467/2585 built, 4 failed, 3s, 19 min: BirchSwinnertonDyer.BSD.Obs.Code BirchSwinnertonDyer.BSD.P7.Words
+2469/2585 built, 4 failed, 4s, 19 min: BirchSwinnertonDyer.BSD.P7.Defs BirchSwinnertonDyer.BSD.P7.Near.Defs
+2471/2585 built, 3 failed, 6s, 19 min: BirchSwinnertonDyer.BSD.P7.Energy.Mean BirchSwinnertonDyer.BSD.P7.Cert.Frame
+2473/2585 built, 3 failed, 5s, 19 min: BirchSwinnertonDyer.BSD.P7.Energy.Mosaic BirchSwinnertonDyer.BSD.P7.Clip
+2475/2585 built, 2 failed, 5s, 19 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Table BirchSwinnertonDyer.BSD.P7.Energy.Studio
+2477/2585 built, 1 failed, 4s, 20 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Native.Augment BirchSwinnertonDyer.BSD.P7.Graph.Contact
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.Colors exit 1
+✖ [5567/5567] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.Colors (2.4s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Colors.lean:63:41: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  L.fixingSubgroup
+in the target expression
+  qbarConj ∉ L.fixingSubgroup
+
+X : Type
+f : GQ → X
+hf : IsLocallyConstant f
+hm : ∀ {g g' h h' : GQ}, f g = f g' → f h = f h' → f (g * h) = f (g' * h')
+he : f qbarConj ≠ f 1
+c : Con GQ := { toSetoid := Setoid.ker f, mul' := hm }
+L : FiniteGaloisIntermediateField ℚ (AlgebraicClosure ℚ)
+hker : L.fixingSubgroup = c.subgroup
+⊢ qbarConj ∉ L.fixingSubgroup
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    SetLike.instMembership
+  has type
+    Membership Gal(Qbar/ℚ) (Subgroup Gal(Qbar/ℚ))
+  but is expected to have type
+    Membership (GalAbs ℚ) (Subgroup Gal(Qbar/ℚ))
+  in the application
+    @Membership.mem (GalAbs ℚ) (Subgroup Gal(Qbar/ℚ)) SetLike.instMembership
+error: Lean exited with code 1
+2478/2585 built, 2 failed, 4s, 20 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Colors BirchSwinnertonDyer.BSD.P7.Graph.Probe.Bad
+2480/2585 built, 2 failed, 4s, 20 min: BirchSwinnertonDyer.BSD.P7.Graph.Mix BirchSwinnertonDyer.BSD.P7.Energy.Session
+2482/2585 built, 2 failed, 5s, 20 min: BirchSwinnertonDyer.BSD.P7.Energy.Prefix BirchSwinnertonDyer.BSD.P7.Cert.Initial
+2484/2585 built, 2 failed, 4s, 20 min: BirchSwinnertonDyer.BSD.P7.Energy.Reading BirchSwinnertonDyer.BSD.P7.Cert.Ideal
+2486/2585 built, 2 failed, 4s, 20 min: BirchSwinnertonDyer.BSD.P7.Energy.Test BirchSwinnertonDyer.BSD.P7.Near.Cert
+2488/2585 built, 1 failed, 4s, 20 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Colors BirchSwinnertonDyer.BSD.P7.Transport.Cost
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.LatticeClosed exit 1
+✖ [4732/4732] Building OAI.NumberTheory.BirchSwinnertonDyer.LatticeClosed (2.0s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/LatticeClosed.lean:72:2: failed to synthesize instance of type class
+  CompleteSpace Xᵒᵈ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/LatticeClosed.lean:92:2: failed to synthesize instance of type class
+  CompleteSpace Xᵒᵈ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Lean exited with code 1
+2489/2585 built, 2 failed, 4s, 20 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Failure BirchSwinnertonDyer.LatticeClosed
+2491/2585 built, 2 failed, 4s, 20 min: BirchSwinnertonDyer.BSD.P7.Transport.Exchange BirchSwinnertonDyer.CategoryTheory.Subobject.PullDirect
+2493/2585 built, 1 failed, 6s, 20 min: BirchSwinnertonDyer.LatticeClosed BirchSwinnertonDyer.BSD.P7.Transport.Lovasz
+2495/2585 built, 1 failed, 8s, 20 min: BirchSwinnertonDyer.BSD.P7.Transport.Attain BirchSwinnertonDyer.BSD.P7.Transport.Cube.Grid
+2497/2585 built, 1 failed, 5s, 20 min: BirchSwinnertonDyer.BSD.P7.Transport.Stack BirchSwinnertonDyer.BSD.P7.Transport.Cube.Average
+2499/2585 built, 1 failed, 5s, 20 min: BirchSwinnertonDyer.BSD.P7.Diagram BirchSwinnertonDyer.BSD.P7.Transport.Cube.Activate
+2501/2585 built, 1 failed, 6s, 21 min: BirchSwinnertonDyer.BSD.P7.Transport.Shear BirchSwinnertonDyer.BSD.P7.Energy.Tensor
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Studio.Fuse exit 1
+✖ [4026/4027] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Studio.Fuse (2.7s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Studio/Fuse.lean:66:56: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Dist.dist (g ?s) (g ?t)
+in the target expression
+  Dist.dist (g ⟨s, hs⟩) (g ⟨t, ht⟩) = μ.real (s ∆ t)
+
+L : Type u_1
+inst✝⁵ : CompleteLattice L
+inst✝⁴ : MetricSpace L
+inst✝³ : LengthLattice L
+inst✝² : CompleteSpace L
+α : Type u_2
+inst✝¹ : MeasurableSpace α
+μ : Measure α
+inst✝ : IsFiniteMeasure μ
+R : Set α → L → Prop
+dense : Dense {s | ∃ x, R (↑s) x}
+total : R univ ⊤
+meas : ∀ {s : Set α} {x : L}, R s x → MeasurableSet s
+vol : ∀ {s : Set α} {x : L}, R s x → size x = μ.real s
+union : ∀ {s t : Set α} {x y : L}, R s x → R t y → R (s ∪ t) (x ⊔ y)
+gap : ∀ {s t : Set α} {x y : L}, R s x → R t y → Dist.dist x y = μ.real (s ∆ t)
+D : Set (MeasuredSets μ) := {s | ∃ x, R (↑s) x}
+f : ↑D → L
+hf : ∀ (s : ↑D), R (↑↑s) (f s)
+iso : Isometry f
+g : MeasuredSets μ → L := dense.extend f
+cont : Continuous g
+lift : ∀ (s : ↑D), R (↑↑s) (g ↑s)
+mass : ∀ (s : MeasuredSets μ), size (g s) = μ.real ↑s
+dist : ∀ (s t : MeasuredSets μ), Dist.dist (g s) (g t) = Dist.dist s t
+e : Set α → L := fun s => if hs : MeasurableSet s then g ⟨s, hs⟩ else ⊥
+eq : ∀ {s : Set α} {x : L}, R s x → e s = x
+m : ∀ {s : Set α}, MeasurableSet s → size (e s) = μ.real s
+s t : Set α
+hs : MeasurableSet s
+ht : MeasurableSet t
+⊢ Dist.dist (g ⟨s, hs⟩) (g ⟨t, ht⟩) = μ.real (s ∆ t)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟨s, hs⟩
+  has type
+    { s // MeasurableSet s }
+  but is expected to have type
+    MeasuredSets μ
+  in the application
+    g ⟨s, hs⟩
+error: Lean exited with code 1
+2502/2585 built, 2 failed, 5s, 21 min: BirchSwinnertonDyer.BSD.P7.Transport.Move.Move BirchSwinnertonDyer.BSD.P7.Energy.Studio.Fuse
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Teleport exit 1
+✖ [4013/4014] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Teleport (1.9s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Teleport.lean:46:4: `simp` made no progress
+error: Lean exited with code 1
+2503/2585 built, 3 failed, 5s, 21 min: BirchSwinnertonDyer.BSD.P7.Transport.Shift.Shift BirchSwinnertonDyer.BSD.P2.Teleport
+2505/2585 built, 2 failed, 6s, 21 min: BirchSwinnertonDyer.BSD.P7.Transport.Impl BirchSwinnertonDyer.BSD.P7.Energy.Studio.Fuse
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Teleport exit 1
+✖ [4049/4049] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Teleport (2.3s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Teleport.lean:50:4: `simp` made no progress
+error: Lean exited with code 1
+2506/2585 built, 2 failed, 4s, 21 min: BirchSwinnertonDyer.BSD.P7.Transport BirchSwinnertonDyer.BSD.P2.Teleport
+2508/2585 built, 2 failed, 6s, 21 min: BirchSwinnertonDyer.BSD.P7.Energy.Gap BirchSwinnertonDyer.BSD.P7.Graph.Comb
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Density exit 1
+✖ [3549/3549] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Density (2.0s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Density.lean:208:9: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (g.slot ?a ?i).dur
+in the target expression
+  (g.slot (g.base L x.1) x.2).dur ∈ Icc (1 / X ^ C) (1 / X ^ 6)
+
+u : ℕ
+ψ : Fin u → ℝ → ℂ
+c C R : ℝ
+g : Grid
+L : ℝ
+m : ℕ
+light : Fin m → Bool
+X M : ℝ
+b : Band R L X C
+hc : 0 ≤ c
+hw : c ≤ g.w
+hs : Space u M c g.w C
+hm : ↑m ≤ M
+hd : g.d ∈ Icc (1 / X ^ C) (1 / X ^ 6)
+hg : c * (√R * R) ≤ g.F
+h : TestBounds c R ψ
+x : Fin m × (g.sink L light ψ).T
+⊢ (g.slot (g.base L x.1) x.2).dur ∈ Icc (1 / X ^ C) (1 / X ^ 6)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x.2
+  has type
+    (g.sink L light ψ).T
+  but is expected to have type
+    Fin g.n
+  in the application
+    g.slot (g.base L x.1) x.2
+error: Lean exited with code 1
+2509/2585 built, 3 failed, 4s, 21 min: BirchSwinnertonDyer.BSD.P7.Graph.Density BirchSwinnertonDyer.BSDSpec.Trace.Est.Power
+2511/2585 built, 3 failed, 4s, 21 min: BirchSwinnertonDyer.BSDSpec.Trace.Est.Obstruction BirchSwinnertonDyer.BSDSpec.Trace.Est.Law
+2513/2585 built, 2 failed, 4s, 21 min: BirchSwinnertonDyer.BSD.P7.Graph.Density BirchSwinnertonDyer.BSDSpec.Trace.Est.Shares
+2515/2585 built, 2 failed, 4s, 21 min: BirchSwinnertonDyer.BSD.P7.Graph.Build BirchSwinnertonDyer.BSDSpec.Trace.Sums.Packet
+2517/2585 built, 2 failed, 4s, 21 min: BirchSwinnertonDyer.BSDSpec.Trace.Est.Box BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta.Probe
+2519/2585 built, 2 failed, 5s, 21 min: BirchSwinnertonDyer.BSDSpec.Trace.Est.Response BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta.Bins
+2521/2585 built, 2 failed, 5s, 22 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta.Formula BirchSwinnertonDyer.BSDSpec.Trace.Sums.Varying
+2523/2585 built, 2 failed, 6s, 22 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta.Sharp BirchSwinnertonDyer.BSD.Common.Complex
+2525/2585 built, 2 failed, 4s, 22 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta BirchSwinnertonDyer.BSDSpec.Trace.FrameQ
+2527/2585 built, 2 failed, 4s, 22 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Cut.Strength BirchSwinnertonDyer.BSDSpec.Trace.Log.Mellin.Blocks
+2529/2585 built, 2 failed, 3s, 22 min: BirchSwinnertonDyer.BSDSpec.Trace.Sums.Pulse BirchSwinnertonDyer.BSDSpec.Trace.Log.Continuation
+2531/2585 built, 1 failed, 4s, 22 min: BirchSwinnertonDyer.BSD.P2.Teleport BirchSwinnertonDyer.BSDSpec.Trace.Sums.Primitive
+2533/2585 built, 1 failed, 4s, 22 min: BirchSwinnertonDyer.BSD.P2.Score.BoxLaw BirchSwinnertonDyer.BSDSpec.Trace.Sums.Cut.Detail
+2535/2585 built, 1 failed, 4s, 22 min: BirchSwinnertonDyer.BSD.Cov BirchSwinnertonDyer.BSDSpec.Trace.Sums.Cut.Multi
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Flat exit 1
+✖ [4037/4038] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Flat (2.1s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Flat.lean:178:4: No goals to be solved
+error: Lean exited with code 1
+2536/2585 built, 2 failed, 4s, 22 min: BirchSwinnertonDyer.BSD.P7.Energy.Flat BirchSwinnertonDyer.BSD.Obs.Shannon
+2538/2585 built, 2 failed, 4s, 22 min: BirchSwinnertonDyer.BSD.P2.H.BitDeck.Shear BirchSwinnertonDyer.BSDSpec.Trace.Sums.Cut.Bridge
+2540/2585 built, 1 failed, 6s, 22 min: BirchSwinnertonDyer.BSD.P7.Energy.Flat BirchSwinnertonDyer.BSD.P2.H.BitDeck.Entropy
+2542/2585 built, 1 failed, 5s, 22 min: BirchSwinnertonDyer.BSD.DeckDistance BirchSwinnertonDyer.BSDSpec.Trace.Sums.Cut.Cutoffs
+2544/2585 built, 1 failed, 7s, 22 min: BirchSwinnertonDyer.BSD.P7.Incompatibility BirchSwinnertonDyer.BSDSpec.Trace.Sums.Goal
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Rank.Realize exit 1
+✖ [7504/7504] Building OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Rank.Realize (3.3s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Rank/Realize.lean:83:26: failed to synthesize
+  Decidable
+    (let p := ⟨2, Nat.prime_two⟩;
+    let q := ⟨3, Nat.prime_three⟩;
+    p ≠ q)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Lean exited with code 1
+2545/2585 built, 2 failed, 8s, 23 min: BirchSwinnertonDyer.BSD.P7.Rank.Realize BirchSwinnertonDyer.BSDSpec.Trace.Sums.API
+2547/2585 built, 2 failed, 7s, 23 min: BirchSwinnertonDyer.BSDSpec.Trace.Log.Mild BirchSwinnertonDyer.BSDSpec.Trace.Log.Abel.Dyadic
+2549/2585 built, 1 failed, 6s, 23 min: BirchSwinnertonDyer.BSD.P7.Rank.Realize BirchSwinnertonDyer.BSDSpec.Trace.Log.Abel.Abel
+2551/2585 built, 1 failed, 5s, 23 min: BirchSwinnertonDyer.BSD.P7.NoGraph BirchSwinnertonDyer.BSDSpec.Trace.Log.Sharp
+2553/2585 built, 1 failed, 8s, 23 min: BirchSwinnertonDyer.BSD.P7.Graph.Allocation BirchSwinnertonDyer.BSDSpec.Trace.Log.API
+2555/2585 built, 1 failed, 6s, 23 min: BirchSwinnertonDyer.BSD.P7.Graph.Sample BirchSwinnertonDyer.BSDSpec.Trace.Regular
+2557/2585 built, 1 failed, 4s, 23 min: BirchSwinnertonDyer.BSD.P7.Main BirchSwinnertonDyer.BSDSpec.Trace.Basic
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.Application exit 1
+✖ [7524/7524] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.Application (2.1s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Application.lean:185:9: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Grid.coord ?b (Grid.pivot ?b ?i)
+in the target expression
+  v.base ∣ (d.source f.u).coord (L.atHue (src.color y.1 y.2)) j - (d.source f.u).coord ((d.source f.u).pivot y.1) j
+
+case refine_5
+ℓ : Nat.Primes
+Γ E : Type
+inst✝⁶ : Algebra ℚ_[↑ℓ] ℂ
+inst✝⁵ : Group Γ
+inst✝⁴ : TopologicalSpace Γ
+inst✝³ : Field E
+inst✝² : NumberField E
+inst✝¹ : Places E
+T : Template ℓ Γ E
+f : T.Failure
+v : FPlace E
+b : f.Batch v
+d : T.Native v
+inst✝ : IsTopologicalGroup Γ
+k : ℕ := d.loss f.u + 1
+p : Plan := b.plan d
+mt : Tendsto p.M atTop atTop
+C : ℝ
+hc : (Real.log 2)⁻¹ ≤ C
+cb : d.bound ≤ C
+ck : (↑v.rad.q ^ k) ^ (T.rank + 1) ≤ C
+disc : ∀ (n : ℕ) (L : d.FieldData ((b.plan d).M n) (b.r n)), L.F.logRootDisc ≤ C * b.B n
+n : ℕ
+hk : k ≤ p.b n
+hm : -1 ≠ 1
+trim : p.trim n = d.loss f.u
+L : d.FieldData (p.M n) (b.r n)
+c : L.F.G →* (v.rad.W (p.M n))ˣ
+ec : ∀ (g : Γ), ↑(c (L.hue g)) = (v.locWord (p.M n)) (d.χ g)
+src : Colors L.F (Fin (T.rank + f.u)) C
+hsrc :
+  ∀ (i : Fin (T.rank + f.u)) (a : src.idx), d.label k (L.atHue (src.color i a)) = d.label k ((d.source f.u).pivot i)
+snk : Colors L.F (Fin T.rank) C
+hsnk : ∀ (i : Fin T.rank) (a : snk.idx), d.label k (L.atHue (snk.color i a)) = d.label k (d.sink.pivot i)
+lift : Fin p.N × src.idx → Γ := fun y => L.atHue (src.color y.1 y.2)
+pick : Γ → Fin T.rank → LocalInt v.Completion
+epick : ∀ (g : Γ), pick g ⬝ᵥ d.col g = 1
+y : Fin (b.plan d).N × src.idx
+j : Fin (b.plan d).N
+g : v.base ∣ (d.source f.u).coord (L.atHue (src.color y.1 y.2)) j - (d.source f.u).coord ((d.source f.u).pivot y.1) j
+⊢ v.base ∣ (d.source f.u).coord (lift y) j - Pi.single y.1 1 j
+error: Lean exited with code 1
+2558/2585 built, 2 failed, 4s, 23 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Application BirchSwinnertonDyer.BSDSpec.Trace.Rho.Rep
+2560/2585 built, 2 failed, 6s, 23 min: BirchSwinnertonDyer.BSDSpec.Trace.Listener BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.SVD
+2562/2585 built, 1 failed, 4s, 23 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Application BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Energy
+2564/2585 built, 1 failed, 4s, 23 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.NoKick BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Coefficient
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Adjoint exit 1
+✖ [7537/7538] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Adjoint (1.8s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:138:2: Invalid alternative name `one`: Expected `C1`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:137:2: Alternative `C1` has not been provided
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:156:4: Invalid alternative name `one`: Expected `C1`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:155:4: Alternative `C1` has not been provided
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:192:19: Unknown constant `IsCompactElement.exists_finset_of_le_iSup`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:192:9: Tactic `rcases` failed: `x✝ : ?m.55` is not an inductive datatype
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:251:4: Invalid alternative name `one`: Expected `C1`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:250:4: Alternative `C1` has not been provided
+error: Lean exited with code 1
+2565/2585 built, 2 failed, 5s, 24 min: BirchSwinnertonDyer.BSDSpec.Trace.Est.DirectProof BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Adjoint
+2567/2585 built, 2 failed, 4s, 24 min: BirchSwinnertonDyer.BSDSpec.Trace.Direct BirchSwinnertonDyer.BSDSpec.Trace.Est.BandProof
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Adjoint exit 1
+✖ [7556/7556] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Adjoint (1.8s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:142:2: Invalid alternative name `one`: Expected `C1`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:141:2: Alternative `C1` has not been provided
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:160:4: Invalid alternative name `one`: Expected `C1`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:159:4: Alternative `C1` has not been provided
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:196:19: Unknown constant `IsCompactElement.exists_finset_of_le_iSup`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:196:9: Tactic `rcases` failed: `x✝ : ?m.55` is not an inductive datatype
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:255:4: Invalid alternative name `one`: Expected `C1`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean:254:4: Alternative `C1` has not been provided
+error: Lean exited with code 1
+2568/2585 built, 2 failed, 4s, 24 min: BirchSwinnertonDyer.BSDSpec.Trace.Band BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Adjoint
+END 2568/2585 built, 2 failed: ['OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Adjoint', 'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft'], 15 blocked, 410 calls, 24 min
+memguard: lowest available 26753 MB, largest Lean process 1888 MB, 1065 s compiling, done
+2585 modules in the cone, 1912 built
+1914/2585 built, 0 failed, 2s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Compose BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.Port
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft exit 1
+✖ [3959/3959] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft (1.7s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:79:12: Type mismatch
+  Weak.const 0
+has type
+  Weak ℓ fun x => 0
+but is expected to have type
+  Weak ℓ fun g => f (((V.tprod W).ρ g) 0)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:102:12: Type mismatch
+  Weak.const 0
+has type
+  Weak ℓ fun x => 0
+but is expected to have type
+  Weak ℓ fun g => f (((Rho.of (Representation.baseChange ℂ ρ)).ρ g) 0)
+error: Lean exited with code 1
+1915/2585 built, 1 failed, 3s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.Read BirchSwinnertonDyer.BSDSpec.Trace.Soft
+1917/2585 built, 1 failed, 2s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.ReadShrink BirchSwinnertonDyer.BSD.P2.AbsoluteValues
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft exit 1
+✖ [4050/4050] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Soft (1.5s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:83:12: Type mismatch
+  Weak.const 0
+has type
+  Weak ℓ fun x => 0
+but is expected to have type
+  Weak ℓ fun g => f (((V.tprod W).ρ g) 0)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean:106:12: Type mismatch
+  Weak.const 0
+has type
+  Weak ℓ fun x => 0
+but is expected to have type
+  Weak ℓ fun g => f (((Rho.of (Representation.baseChange ℂ ρ)).ρ g) 0)
+error: Lean exited with code 1
+1918/2585 built, 1 failed, 3s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.Impl.Impl BirchSwinnertonDyer.BSDSpec.Trace.Soft
+1920/2585 built, 1 failed, 2s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.API BirchSwinnertonDyer.BSD.P2.AbsoluteAction
+1922/2585 built, 1 failed, 2s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Impl BirchSwinnertonDyer.BSD.P2.AbsoluteImpl
+1924/2585 built, 1 failed, 2s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.CompressAPI BirchSwinnertonDyer.BSD.P2.AbsoluteCore
+1926/2585 built, 1 failed, 2s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.Close BirchSwinnertonDyer.BSD.P7.Graph.Edges
+1928/2585 built, 1 failed, 3s, 0 min: BirchSwinnertonDyer.BSD.Flat.Dim.DimFinal BirchSwinnertonDyer.BSD.P7.Graph.Shear
+1930/2585 built, 0 failed, 9s, 0 min: BirchSwinnertonDyer.BSD.Flat.Euclidean BirchSwinnertonDyer.BSDSpec.Trace.Soft
+1932/2585 built, 0 failed, 5s, 1 min: BirchSwinnertonDyer.BSD.Flat.Envelope.Branch BirchSwinnertonDyer.BSDSpec.Trace.Small
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Coind exit 1
+✖ [4793/4793] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Coind (7.0s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:173:39: failed to synthesize instance of type class
+  (GalAbs.restrict i).range.FiniteIndex
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:176:5: Invalid field notation: Function `induced` does not have a usable parameter of type `Rho ...` for which to substitute `V`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:177:44: Unknown identifier `i`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:178:55: Unknown identifier `i`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:181:39: Invalid field notation: Function `induced` does not have a usable parameter of type `Rho ...` for which to substitute `V`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:190:5: Invalid field notation: Function `induced` does not have a usable parameter of type `Rho ...` for which to substitute `V`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:191:39: Unknown identifier `i`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:194:29: Invalid field notation: Function `Rho.induced` does not have a usable parameter of type `Rho ...` for which to substitute `V`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:195:29: Unknown identifier `i`
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:293:21: Invalid field notation: Function `Rho.induced` does not have a usable parameter of type `Rho ...` for which to substitute `V`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:294:9: Invalid field notation: Function `Rho.induced` does not have a usable parameter of type `Rho ...` for which to substitute `V`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:301:28: Invalid field notation: Function `Rho.induced` does not have a usable parameter of type `Rho ...` for which to substitute `V`
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean:287:0: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+error: Lean exited with code 1
+1933/2585 built, 1 failed, 9s, 1 min: BirchSwinnertonDyer.BSD.Flat.Envelope.Resample BirchSwinnertonDyer.BSDSpec.Trace.Coind
+1935/2585 built, 1 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.API BirchSwinnertonDyer.BSD.P2.PolesBasic
+1937/2585 built, 0 failed, 4s, 1 min: BirchSwinnertonDyer.BSD.H.Supply BirchSwinnertonDyer.BSDSpec.Trace.Coind
+FAIL OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Transfer.Impl.Peel exit 1
+✖ [4819/4819] Building OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Transfer.Impl.Peel (1.6s)
+error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Transfer/Impl/Peel.lean:75:37: failed to synthesize instance of type class
+  (GalAbs.restrict i).range.FiniteIndex
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+error: Lean exited with code 1
+1938/2585 built, 1 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.CapPrice BirchSwinnertonDyer.BSDSpec.Trace.Transfer.Impl.Peel
+1940/2585 built, 1 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.DeskDefs BirchSwinnertonDyer.BSD.H.Basic
+1942/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Scales.Scales BirchSwinnertonDyer.BSD.H.DeviceDefs
+1944/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Scales.Correction BirchSwinnertonDyer.BSD.H.Device
+1946/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Dynamic BirchSwinnertonDyer.BSD.H.Tent
+1948/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.ImplBand BirchSwinnertonDyer.BSD.H.ImplSector
+1950/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.PF.Fund BirchSwinnertonDyer.BSD.H.Tariff
+1952/2585 built, 0 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.ImplBase BirchSwinnertonDyer.BSDSpec.Trace.Transfer.Impl.Peel
+1954/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Newton BirchSwinnertonDyer.BSD.H.Motion
+1956/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Table.Table BirchSwinnertonDyer.BSD.H.Envelope
+1958/2585 built, 0 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.ImplSensor BirchSwinnertonDyer.BSDSpec.Trace.Transfer.Impl.Induced
+1960/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Facts BirchSwinnertonDyer.BSD.P2.Adapted
+1962/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Cap BirchSwinnertonDyer.BSD.P2.PartitionImpl.PartitionImpl
+1964/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Join BirchSwinnertonDyer.BSD.P2.Partition
+1966/2585 built, 0 failed, 3s, 1 min: BirchSwinnertonDyer.BSD.H.Flow BirchSwinnertonDyer.BSD.P2.PolesWidth
+1968/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Cut BirchSwinnertonDyer.BSD.H.Promotion
+1970/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Settlement BirchSwinnertonDyer.BSD.P2.Pole.Pins
+1972/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.PState.Stack BirchSwinnertonDyer.BSD.P2.Guard.Tests
+1974/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Delay BirchSwinnertonDyer.BSD.P2.Guard.Budget
+1976/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.Quotes BirchSwinnertonDyer.BSD.P7.ProfileData
+1978/2585 built, 0 failed, 2s, 1 min: BirchSwinnertonDyer.BSD.H.CoreImpl BirchSwinnertonDyer.BSD.P2.Rx.Basic
+1980/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.Core BirchSwinnertonDyer.BSD.P2.OrbitMove
+1982/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.Ops BirchSwinnertonDyer.BSD.H.DeskLens
+1984/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Install BirchSwinnertonDyer.BSD.H.Stock.Side
+1986/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Wave BirchSwinnertonDyer.BSD.P1.Bands.Ledger
+1988/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.CalSensor BirchSwinnertonDyer.BSD.P1.Bands.Prefix.Prefix
+1990/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Tagged BirchSwinnertonDyer.BSD.H.Triangle
+1992/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Score BirchSwinnertonDyer.BSD.H.CalEcho
+1994/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Collision.Collision BirchSwinnertonDyer.BSD.H.PacketBase
+1996/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Local BirchSwinnertonDyer.BSD.H.CalSector
+1998/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Charge BirchSwinnertonDyer.BSD.H.Harvest
+2000/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Stream BirchSwinnertonDyer.BSD.H.Packet.Grain
+2002/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Window BirchSwinnertonDyer.BSD.H.Packet.Grain.Reduction
+2004/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Resize BirchSwinnertonDyer.BSD.H.Fork
+2006/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.Fork.Motion BirchSwinnertonDyer.BSD.H.DeskEcho
+2008/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Solo BirchSwinnertonDyer.BSD.H.Quiet
+2010/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.SplitImpl BirchSwinnertonDyer.BSD.H.Stock.Agree
+2012/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Stock.API BirchSwinnertonDyer.BSD.H.PacketListen
+2014/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Shows BirchSwinnertonDyer.BSD.H.Stock.Upgrade
+2016/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Ordinary BirchSwinnertonDyer.BSD.H.Packet.Caps
+2018/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Merge BirchSwinnertonDyer.BSD.H.Packet.Wiring.Wire
+2020/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Width BirchSwinnertonDyer.BSD.H.Packet.Wiring.Boutique
+2022/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Market BirchSwinnertonDyer.BSD.H.Stock.Unlock
+2024/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Coil BirchSwinnertonDyer.BSD.H.Pot
+2026/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Stack BirchSwinnertonDyer.BSD.P2.Arch
+2028/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Spin.Marker BirchSwinnertonDyer.BSD.P2.Guard.Cap
+2030/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Spin.Tape BirchSwinnertonDyer.BSD.P2.Finite
+2032/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Round BirchSwinnertonDyer.BSD.P2.DisplacementBasic
+2034/2585 built, 0 failed, 3s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Moving BirchSwinnertonDyer.DisplacementKernel
+2036/2585 built, 0 failed, 3s, 2 min: BirchSwinnertonDyer.BSD.H.Packet.Intervals BirchSwinnertonDyer.BSD.P2.Line
+2038/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Calendar BirchSwinnertonDyer.BSD.P2.DisplacementRate
+2040/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Bands.Weil BirchSwinnertonDyer.BSD.P2.Pole.Bands
+2042/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.BandsLower BirchSwinnertonDyer.BSD.P2.Base
+2044/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Location.Locate BirchSwinnertonDyer.BSD.P2.Tape.Extend.Extend
+2046/2585 built, 0 failed, 2s, 2 min: BirchSwinnertonDyer.BSD.P1.Location.Sign BirchSwinnertonDyer.BSD.P2.Tape.Kernel
+2048/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.Location BirchSwinnertonDyer.BSD.P2.Face
+2050/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.Mult BirchSwinnertonDyer.BSD.P1.Difference
+2052/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.P1Main BirchSwinnertonDyer.BSD.P2.Profile.Core.Core
+2054/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSDSpec.Trace.Pole.Dedekind BirchSwinnertonDyer.BSD.P2.Profile.Basic
+2056/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSDSpec.Trace.Pole.Analytic BirchSwinnertonDyer.BSD.P7.Graph.Scene
+2058/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.Impl.Count BirchSwinnertonDyer.BSD.P2.Profile.Contact
+2060/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.Count BirchSwinnertonDyer.BSD.P2.Displacement.Bridge
+2062/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P1.EnergyUpper BirchSwinnertonDyer.BSD.P2.Displacement.Half
+2064/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Profile.Bounds BirchSwinnertonDyer.BSD.P2.Displacement.AtPrimes
+2066/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.TimeCell.TimeCell BirchSwinnertonDyer.BSD.P2.Displacement.Explicit
+2068/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P7.Graph.Setup BirchSwinnertonDyer.BSD.P2.Density
+2070/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P7.Graph.Contact BirchSwinnertonDyer.BSD.P7.Graph.Spectral
+2072/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P7.Graph.Probe.Bad BirchSwinnertonDyer.BSD.P2.Frequency
+2074/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P7.Graph.Mix BirchSwinnertonDyer.BSD.P2.Pool
+2076/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Spec BirchSwinnertonDyer.BSD.P2.H.Arith.ShiftAPI
+2078/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Packets BirchSwinnertonDyer.BSD.P2.Tape.Meter
+2080/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Baton BirchSwinnertonDyer.BSD.P2.Tape.Score
+2082/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Overtone BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Air.Law
+2084/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Notes BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Air.Album
+2086/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Wand BirchSwinnertonDyer.BSD.P2.Tape.VoiceBalcony
+2088/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Bar BirchSwinnertonDyer.BSD.P2.Tape.Choir.Stage
+2090/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Act BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Book
+2092/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.Part BirchSwinnertonDyer.BSD.P2.Tape.Tail
+2094/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.Sharp BirchSwinnertonDyer.BSD.P2.Tape.Forte
+2096/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Pulse BirchSwinnertonDyer.BSD.P2.Tape.Rest.Rect
+2098/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Loud BirchSwinnertonDyer.BSD.PeriodPack
+2100/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.VoiceAPI BirchSwinnertonDyer.BSD.P2.Tape.Rest.Constant
+2102/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.Damp BirchSwinnertonDyer.BSD.P2.Tape.Rest.Caps
+2104/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.VoicePerform BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Ledger
+2106/2585 built, 0 failed, 2s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.Opening BirchSwinnertonDyer.BSD.P2.Tape.Rest.Sharp
+2108/2585 built, 0 failed, 3s, 3 min: BirchSwinnertonDyer.BSD.P2.Tune BirchSwinnertonDyer.BSD.P2.Tape.Rest.Finish
+2110/2585 built, 0 failed, 3s, 3 min: BirchSwinnertonDyer.BSD.P2.Tape.RestAPI BirchSwinnertonDyer.BSD.P2.Displacement.Horizon
+2112/2585 built, 0 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Ring BirchSwinnertonDyer.BSD.P2.Profile.Distant
+2114/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Song BirchSwinnertonDyer.BSD.P2.Fare
+2116/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Price.Solo BirchSwinnertonDyer.BSD.P1.Artin
+2118/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Price.Price BirchSwinnertonDyer.BSD.P2.Amplification.Dilation
+2120/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Play BirchSwinnertonDyer.BSD.P2.Amplification.Return
+2122/2585 built, 0 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Fuse BirchSwinnertonDyer.BSD.P2.Amplification.Mean
+2124/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Test BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Packet
+2126/2585 built, 0 failed, 3s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Lens BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Down
+2128/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Slots BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Below
+2130/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Spread BirchSwinnertonDyer.BSD.P2.Amplification.Smooth
+2132/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Polish BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Lens.Projection
+2134/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Upper BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Lens.Mask
+2136/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Repeat BirchSwinnertonDyer.BSD.P2.Amplification.Gain
+2138/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Build BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Transport
+2140/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Magnet BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Compare
+2142/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.Intrinsic BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Square
+2144/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.Core BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Capacity
+2146/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Deliver BirchSwinnertonDyer.BSD.P2.Amplification.Bounds.API
+2148/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.Gamma BirchSwinnertonDyer.BSD.P2.Sheets
+2150/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Both BirchSwinnertonDyer.BSD.P2.Rows
+2152/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.Sections BirchSwinnertonDyer.BSD.P2.Tape.Pack.Sector
+2154/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.Pack.Book BirchSwinnertonDyer.BSD.P2.Tape.Focus
+2156/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.Pack.Shared BirchSwinnertonDyer.BSD.P2.Tape.Pack.Evaluation
+2158/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.Pack.Adds.Extra BirchSwinnertonDyer.BSD.P2.Edges.Opp.Arena
+2160/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Tape.Mixed BirchSwinnertonDyer.BSD.P2.Tape.Floor
+2162/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Block BirchSwinnertonDyer.BSD.P2.DetectionDefs
+2164/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Axis BirchSwinnertonDyer.BSD.P2.Knot
+2166/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Pass BirchSwinnertonDyer.BSD.P2.Tape.Sweep
+2168/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Pass.Trial BirchSwinnertonDyer.BSD.P2.Tape.Shuttle
+2170/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Edges.Probe.Fixed BirchSwinnertonDyer.BSD.P2.Tape.Reflect
+2172/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Edges.Opp.Reduction.Limit BirchSwinnertonDyer.BSD.P2.Tape.Refrain
+2174/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Edges.Opp.Comparison BirchSwinnertonDyer.BSD.P2.Tape.Resonator
+2176/2585 built, 0 failed, 2s, 4 min: BirchSwinnertonDyer.BSD.P2.Edges.Identify BirchSwinnertonDyer.BSD.P2.Tape.Pair
+2178/2585 built, 0 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Degree BirchSwinnertonDyer.BSD.P2.Tape.Dome
+2180/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P7.Rank.Slice BirchSwinnertonDyer.BSD.P2.Tape.Upper
+2182/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Oculus BirchSwinnertonDyer.BSD.P2.Tape.Atom
+2184/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Pitch BirchSwinnertonDyer.BSD.P2.Tape.Wings
+2186/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.DegreeWide BirchSwinnertonDyer.BSD.P2.Tape.Tuning
+2188/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Core.Grades BirchSwinnertonDyer.BSD.P2.Tape.Amphitheater
+2190/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Projection BirchSwinnertonDyer.BSD.P2.Tape.Chorus
+2192/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Anchor BirchSwinnertonDyer.BSD.P2.Tape.Reads
+2194/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Stage BirchSwinnertonDyer.BSD.P2.Tape.Audience
+2196/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Incline BirchSwinnertonDyer.BSD.P2.Tape.SeedBalcony
+2198/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Silence BirchSwinnertonDyer.BSD.P2.Tape.Show
+2200/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Unison BirchSwinnertonDyer.BSD.P2.Tape.Growth
+2202/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Booth BirchSwinnertonDyer.BSD.P2.H.Place
+2204/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Booth.Curtain BirchSwinnertonDyer.BSD.P2.Tape.Billing
+2206/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Audition BirchSwinnertonDyer.BSD.P2.Tape.BoxOffice
+2208/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Booth.FinalAct BirchSwinnertonDyer.BSD.P2.Rx.Regular
+2210/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Chord BirchSwinnertonDyer.BSD.P2.Rx.PolyBasic
+2212/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Weave BirchSwinnertonDyer.BSD.P2.Rx.Intersection
+2214/2585 built, 0 failed, 3s, 5 min: BirchSwinnertonDyer.BSD.P7.Rank.Edge BirchSwinnertonDyer.BSD.P2.Lat
+2216/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Tape.Square BirchSwinnertonDyer.BSD.P2.Wild.Realm.Literal
+2218/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Wild.Geometry BirchSwinnertonDyer.BSD.P2.CompareProof
+2220/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Wild.Major BirchSwinnertonDyer.BSD.P2.Tape.Compare
+2222/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Wild.Center BirchSwinnertonDyer.BSD.P2.Wild.Incidence
+2224/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Wild.Score BirchSwinnertonDyer.BSD.P2.Lower
+2226/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Slat BirchSwinnertonDyer.BSD.P2.Tape.Leak
+2228/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Wild.Event BirchSwinnertonDyer.BSD.P2.Wild.Construct
+2230/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Wild.Coarse BirchSwinnertonDyer.BSD.P2.Wild.Casting.Scene
+2232/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Lit BirchSwinnertonDyer.BSD.P2.Wild.Casting.Window
+2234/2585 built, 0 failed, 2s, 5 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Glass BirchSwinnertonDyer.BSD.P2.Wild.Sun.Sun
+2236/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Recolor BirchSwinnertonDyer.BSD.P2.Wild.Casting.Quadratic
+2238/2585 built, 0 failed, 3s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.GlassBell BirchSwinnertonDyer.BSD.P2.Wild.Sun.Spot
+2240/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Saturate BirchSwinnertonDyer.BSD.P2.Wild.Sun.Amplify
+2242/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Dyadic BirchSwinnertonDyer.BSD.P2.Wild.Casting.Pair
+2244/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Haar BirchSwinnertonDyer.BSD.P2.Wild.Casting.Separating
+2246/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Plus BirchSwinnertonDyer.BSD.P2.Wild.Casting.Disintegrate
+2248/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Sun.Tint.Minus BirchSwinnertonDyer.BSD.P2.BasicImpl
+2250/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.GlassSun BirchSwinnertonDyer.BSD.P2.H.Splitting
+2252/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Uncolored BirchSwinnertonDyer.BSD.P2.Seam.Nulls
+2254/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Power BirchSwinnertonDyer.BSD.P2.Profile.Decay
+2256/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting.Law.Recovery BirchSwinnertonDyer.BSD.P2.Energy
+2258/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Casting BirchSwinnertonDyer.BSD.P2.PadderDefs
+2260/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Light BirchSwinnertonDyer.BSD.P2.PadderCore
+2262/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Payoff BirchSwinnertonDyer.BSD.P2.Padder
+2264/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Pressure BirchSwinnertonDyer.BSD.P2.PaddingPanel
+2266/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Locale BirchSwinnertonDyer.BSD.P2.Tape.Square.Places
+2268/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Sash.Cut BirchSwinnertonDyer.BSD.P2.Tape.Selection
+2270/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Sash.Chart BirchSwinnertonDyer.BSD.P2.PaddingCover
+2272/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Sash.Bars BirchSwinnertonDyer.BSD.P2.Wild.Sash.Tail
+2274/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Wild.Sash.Sash BirchSwinnertonDyer.BSD.P2.Seam.Pad
+2276/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.WildAPI BirchSwinnertonDyer.BSD.P2.Seam.Exact
+2278/2585 built, 0 failed, 3s, 6 min: BirchSwinnertonDyer.BSD.P7.Rank.Incidence BirchSwinnertonDyer.BSD.P2.Tape.Cutoff
+2280/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Table BirchSwinnertonDyer.BSD.P2.Localize
+2282/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Tape.Jets BirchSwinnertonDyer.BSD.H.Mat.Output
+2284/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.AssemblyRestrict BirchSwinnertonDyer.BSD.P2.Tables
+2286/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.H.Provider BirchSwinnertonDyer.BSD.P2.Count.Room
+2288/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Primary.World BirchSwinnertonDyer.BSD.P2.FreqBox.Tiling
+2290/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Primary.Stencil BirchSwinnertonDyer.BSD.P2.PolesGrowth
+2292/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Primary.Package BirchSwinnertonDyer.BSD.P2.Count.BalanceProof.Principal
+2294/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Count.BalanceProof.Balance BirchSwinnertonDyer.BSD.P2.Exact
+2296/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Count.Tight BirchSwinnertonDyer.BSD.P2.Count.Balance
+2298/2585 built, 0 failed, 2s, 6 min: BirchSwinnertonDyer.BSD.P2.Count.Proof.Room BirchSwinnertonDyer.BSD.P2.Count.Proof.Slot
+2300/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Count.RoomSpec BirchSwinnertonDyer.BSD.P2.Count.SlotSpec
+2302/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Count.RoomRead BirchSwinnertonDyer.BSD.P2.Count.SlotRead
+2304/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Count.RoomMap BirchSwinnertonDyer.BSD.P2.Count.SlotMap
+2306/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Anchor BirchSwinnertonDyer.BSD.P2.Count.Eval
+2308/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Count.Literal BirchSwinnertonDyer.BSD.P2.ExpFamily
+2310/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.CanvasModel BirchSwinnertonDyer.BSD.P2.PencilGrowth
+2312/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Count.Pin BirchSwinnertonDyer.BSD.P2.CanvasCut
+2314/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Count.Glue BirchSwinnertonDyer.BSD.P2.Canvas.Jet
+2316/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Cut BirchSwinnertonDyer.BSD.P2.Pencil.Base
+2318/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Register BirchSwinnertonDyer.BSD.P2.Pencil.Interpolation
+2320/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Base BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Shire
+2322/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Orders BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Measure
+2324/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Level BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Plumb
+2326/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Shear BirchSwinnertonDyer.BSD.P2.L1
+2328/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Temper BirchSwinnertonDyer.BSD.P2.Pencil.Bound
+2330/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Chord BirchSwinnertonDyer.BSD.P2.AbsoluteMeasure
+2332/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Frame BirchSwinnertonDyer.BSD.P2.Conjugate
+2334/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Lens.Array BirchSwinnertonDyer.BSD.P2.Pencil.AuroraDisk
+2336/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Compass BirchSwinnertonDyer.BSD.P2.Pencil.Sky
+2338/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Lens.Turn BirchSwinnertonDyer.BSD.P2.Pencil.Relation
+2340/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Lens.Pack BirchSwinnertonDyer.BSD.P2.Pencil.Bertini
+2342/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Prices BirchSwinnertonDyer.BSD.P2.Pencil.Outside
+2344/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Roll BirchSwinnertonDyer.BSD.P2.Pencil.Special.Air
+2346/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Special.Echo BirchSwinnertonDyer.BSD.P2.Factor
+2348/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Inversion BirchSwinnertonDyer.BSD.P2.Pencil.Light
+2350/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Special.Canopy BirchSwinnertonDyer.BSD.P2.Primary.Ops
+2352/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.SpecialAPI BirchSwinnertonDyer.BSD.P2.Primary.Send
+2354/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Sound.Sound BirchSwinnertonDyer.BSD.P2.Primary.Mask
+2356/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Pair BirchSwinnertonDyer.BSD.P2.Primary.Tensor
+2358/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Mux BirchSwinnertonDyer.BSD.P2.RadicalArithImpl
+2360/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Cover BirchSwinnertonDyer.BSD.P2.Pencil.RadicalArith
+2362/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Reads BirchSwinnertonDyer.BSD.P2.Pencil.Swing
+2364/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Hull BirchSwinnertonDyer.BSD.P2.Pencil.Mirror.Height
+2366/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Stamp BirchSwinnertonDyer.BSD.P2.PrimaryLocal
+2368/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.Signals BirchSwinnertonDyer.BSD.P2.Pencil.Low
+2370/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Pencil.High BirchSwinnertonDyer.BSD.P2.RoomLink.Link
+2372/2585 built, 0 failed, 2s, 7 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Agenda BirchSwinnertonDyer.BSD.P2.Primary.Transport.Realized
+2374/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Tag BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Speed.Speed
+2376/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Stock BirchSwinnertonDyer.BSD.P2.Primary.Specialist
+2378/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Climb BirchSwinnertonDyer.BSD.P2.Assembly.Station
+2380/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Stage BirchSwinnertonDyer.BSD.P2.Primary.Transport.Endpoint
+2382/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Stage.Brush BirchSwinnertonDyer.BSD.P2.Assembly.Lab
+2384/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Costs BirchSwinnertonDyer.BSD.P2.Assembly.Tariff
+2386/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Prune BirchSwinnertonDyer.BSD.P2.Collision.Rows
+2388/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Equipped.Band BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Equipped.Swap
+2390/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Problem.GetStart BirchSwinnertonDyer.BSD.P2.Canvas.Level
+2392/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Problem.Initialize BirchSwinnertonDyer.BSD.P2.Count.Copies.Move
+2394/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Canvas.Carry BirchSwinnertonDyer.BSD.P2.Collision.Price
+2396/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Canvas.DisplayImpl.DisplayImpl BirchSwinnertonDyer.BSD.P2.Collision.Round
+2398/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Canvas.Display BirchSwinnertonDyer.BSD.P2.Collision.Columns
+2400/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Collision.Desk BirchSwinnertonDyer.BSD.P2.Collision.Global
+2402/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Collision.Desk.Entry BirchSwinnertonDyer.BSD.P2.Collision.Sun
+2404/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Collision.Flares BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Finite
+2406/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Collision.Arc BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Stencil
+2408/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Collision.Transfer BirchSwinnertonDyer.BSD.P2.Canvas.SpectatorImpl
+2410/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Collision.Recovery BirchSwinnertonDyer.BSD.P2.Spectator
+2412/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Ember BirchSwinnertonDyer.BSD.P2.Primary.Blocks
+2414/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Sweep BirchSwinnertonDyer.BSD.P2.Primary.Test
+2416/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Test.Increment BirchSwinnertonDyer.BSD.P2.Primary.Collision.Collision
+2418/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Kernel BirchSwinnertonDyer.BSD.P2.Sector.District
+2420/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Formula BirchSwinnertonDyer.BSD.H.Restrict.Monitor
+2422/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Comparison BirchSwinnertonDyer.BSD.Rescale
+2424/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Register.MatrixRegisterLaw BirchSwinnertonDyer.BSD.Brass
+2426/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Primary.Register.PrimaryRegisterLaw BirchSwinnertonDyer.BSD.H.Model.Color
+2428/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Assembly.Lab.SheetLaw BirchSwinnertonDyer.BSD.H.Slot.Plan
+2430/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Outpost BirchSwinnertonDyer.BSD.H.Slot.Base
+2432/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.P2.Assembly.Initialize BirchSwinnertonDyer.BSD.H.Slot.Prism
+2434/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.Codim BirchSwinnertonDyer.BSD.H.Model.Feed
+2436/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.H.Model.Film BirchSwinnertonDyer.BSD.H.Slot.Radix
+2438/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.H.Model.Adjust BirchSwinnertonDyer.BSD.H.Model.Projection
+2440/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.H.Model.Recognition BirchSwinnertonDyer.BSD.H.Model.VenueSlots
+2442/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.H.Model.Finishing BirchSwinnertonDyer.BSD.H.Approx.Index
+2444/2585 built, 0 failed, 2s, 8 min: BirchSwinnertonDyer.BSD.H.Model.Assembly BirchSwinnertonDyer.BSD.H.Approx.Site
+2446/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Heater BirchSwinnertonDyer.BSD.H.Sync.Menu
+2448/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Heat BirchSwinnertonDyer.BSD.H.Mid
+2450/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.World BirchSwinnertonDyer.BSD.H.Approx.Fit
+2452/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Spread BirchSwinnertonDyer.BSD.H.Table.Device.Device
+2454/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Runner BirchSwinnertonDyer.BSD.H.Loops.Introductions
+2456/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Harness BirchSwinnertonDyer.BSD.H.Loops.Amplification
+2458/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Certificate BirchSwinnertonDyer.BSD.H.Approx.Ramp
+2460/2585 built, 0 failed, 3s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Closure BirchSwinnertonDyer.BSD.H.Packet.Award
+2462/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Anchor BirchSwinnertonDyer.BSD.H.Packet.Grain.HeightBasis
+2464/2585 built, 0 failed, 3s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Gen BirchSwinnertonDyer.BSD.H.Packet.Release
+2466/2585 built, 0 failed, 3s, 9 min: BirchSwinnertonDyer.BSD.H.Loops.Portfolio BirchSwinnertonDyer.BSD.H.Packet.Angular
+2468/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Loops.Song BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap
+2470/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Loops.Anchors BirchSwinnertonDyer.BSD.H.Loops.Edition
+2472/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Loops.Portray BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap.GapFee
+2474/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Loops.Lights BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap.Cut
+2476/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Loops.Duets BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap.Flow
+2478/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Transfer.Gap.Joint BirchSwinnertonDyer.BSD.H.Approx.Access
+2480/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Plan BirchSwinnertonDyer.BSD.H.Sync.Stock
+2482/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Approx.Box BirchSwinnertonDyer.BSD.H.Sync.Line
+2484/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Loops.Assembly BirchSwinnertonDyer.BSD.H.Sync.Etching
+2486/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Loops.Supply BirchSwinnertonDyer.BSD.H.Sync.Invoice
+2488/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Sync.Stock.Sky BirchSwinnertonDyer.BSD.H.Mat.Input
+2490/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Sync.Stamp BirchSwinnertonDyer.BSD.H.Mat.Graph
+2492/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Sync.Assembly BirchSwinnertonDyer.BSD.H.Mat.Rent
+2494/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Sync.Result BirchSwinnertonDyer.BSD.H.Mat.Cost
+2496/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Model.Universal BirchSwinnertonDyer.BSD.H.Mat.Dyad
+2498/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Mat.Input.Mint BirchSwinnertonDyer.BSD.H.Mat.Plot
+2500/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Mat.Input.Realize BirchSwinnertonDyer.BSD.H.Limit
+2502/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Mat.Bridge BirchSwinnertonDyer.BSD.H.Bundles.ALimit.Stability
+2504/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Restrict.Silver BirchSwinnertonDyer.BSD.H.Restrict.RealTheater
+2506/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Restrict.Adjust BirchSwinnertonDyer.BSD.H.Slot.Sector
+2508/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Restrict.Criterion BirchSwinnertonDyer.BSD.H.Branch
+2510/2585 built, 0 failed, 2s, 9 min: BirchSwinnertonDyer.BSD.H.Slot.Slice.Slice BirchSwinnertonDyer.BSD.H.Slot.Generic
+2512/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.PaneImpl.PaneImpl BirchSwinnertonDyer.BSD.H.Slot.Pane.Digit
+2514/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.Cost BirchSwinnertonDyer.BSD.H.Slot.Land
+2516/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.Harbor.Match BirchSwinnertonDyer.BSD.H.Slot.Harbor.Full
+2518/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.Harbor.Test BirchSwinnertonDyer.BSD.H.Slot.Local
+2520/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.FleetImpl BirchSwinnertonDyer.BSD.SlotAssembly
+2522/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.Build BirchSwinnertonDyer.BSD.P2.Primary.Weave
+2524/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.Plate BirchSwinnertonDyer.BSD.H.Model.Chips
+2526/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.Back BirchSwinnertonDyer.BSD.H.Slot.Cheap
+2528/2585 built, 0 failed, 3s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.Compare BirchSwinnertonDyer.BSD.P2.Merge
+2530/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Slot.Displays BirchSwinnertonDyer.BSD.P2.Assembly.Parcel
+2532/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.H.Restrict.Source BirchSwinnertonDyer.BSD.P2.Assembly.Fol
+2534/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Primary.Provide BirchSwinnertonDyer.BSD.P2.Assembly.Batch
+2536/2585 built, 0 failed, 3s, 10 min: BirchSwinnertonDyer.BSD.P2.Assembly.Batches BirchSwinnertonDyer.BSD.P2.Collision.Crossing
+2538/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Assembly.Stitch.Stitch BirchSwinnertonDyer.BSD.P2.Collision.Desk.Translate
+2540/2585 built, 0 failed, 3s, 10 min: BirchSwinnertonDyer.BSD.P2.Weave BirchSwinnertonDyer.BSD.P2.Count.Span
+2542/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Count.Rank BirchSwinnertonDyer.BSD.P2.H.Depth.Leakage
+2544/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Canvas.Asymptotic BirchSwinnertonDyer.BSD.P2.Detection.Probe
+2546/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.JetBound BirchSwinnertonDyer.BSD.P2.Detection.Occult
+2548/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Collision.Positions BirchSwinnertonDyer.BSD.P2.Detection.Probe.Pack
+2550/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Detection.Lens BirchSwinnertonDyer.BSD.P2.Detection.Spanning
+2552/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Detection.Signal BirchSwinnertonDyer.BSD.P2.H.DetectionPatch
+2554/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Detection.Link BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta.Bins
+2556/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Detection.Aggregate BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta.Formula
+2558/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Detection.Test BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta.Sharp
+2560/2585 built, 0 failed, 2s, 10 min: BirchSwinnertonDyer.BSD.P2.Detection.Tune BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta
+2562/2585 built, 0 failed, 10s, 10 min: BirchSwinnertonDyer.BSD.P2.Result BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Adjoint
+2564/2585 built, 0 failed, 17s, 11 min: BirchSwinnertonDyer.BSD.P2.TapeResult BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.Polar
+2566/2585 built, 0 failed, 11s, 11 min: BirchSwinnertonDyer.BSD.P7.Rank.Realize BirchSwinnertonDyer.BSDSpec.Trace.CompactKit.KitImpl
+2568/2585 built, 0 failed, 9s, 11 min: BirchSwinnertonDyer.BSD.P7.NoGraph BirchSwinnertonDyer.BSDSpec.Trace.Kit
+2570/2585 built, 0 failed, 9s, 11 min: BirchSwinnertonDyer.BSD.P7.Graph.Allocation BirchSwinnertonDyer.BSDSpec.Trace.CompactAPI
+2572/2585 built, 0 failed, 9s, 11 min: BirchSwinnertonDyer.BSD.P7.Graph.Sample BirchSwinnertonDyer.BSDSpec.Trace.Rho.Semisimple.Tensor
+2573/2585 built, 0 failed, 5s, 11 min: BirchSwinnertonDyer.BSD.P7.Main
+2574/2585 built, 0 failed, 5s, 12 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.Application
+2575/2585 built, 0 failed, 6s, 12 min: BirchSwinnertonDyer.BSDSpec.Trace.Template.NoKick
+2576/2585 built, 0 failed, 6s, 12 min: BirchSwinnertonDyer.BSDSpec.Trace.Est.DirectProof
+2578/2585 built, 0 failed, 5s, 12 min: BirchSwinnertonDyer.BSDSpec.Trace.Direct BirchSwinnertonDyer.BSDSpec.Trace.Est.BandProof
+2579/2585 built, 0 failed, 5s, 12 min: BirchSwinnertonDyer.BSDSpec.Trace.Band
+2580/2585 built, 0 failed, 11s, 12 min: BirchSwinnertonDyer.BSDSpec.Trace.Transfer.Impl.Unit
+2581/2585 built, 0 failed, 13s, 12 min: BirchSwinnertonDyer.BSDSpec.Trace.Transfer.Impl.Descent
+2582/2585 built, 0 failed, 11s, 12 min: BirchSwinnertonDyer.BSDSpec.Trace.TransferAPI
+2583/2585 built, 0 failed, 8s, 13 min: BirchSwinnertonDyer.BSDSpec.Trace.Rate
+2584/2585 built, 0 failed, 7s, 13 min: BirchSwinnertonDyer.BSDSpec.Trace.Centered
+2585/2585 built, 0 failed, 7s, 13 min: BirchSwinnertonDyer.BSDSpec.Trace.PoleAPI
+END 2585/2585 built, 0 failed: [], 0 blocked, 344 calls, 13 min
+memguard: lowest available 28893 MB, largest Lean process 1866 MB, 549 s compiling, done

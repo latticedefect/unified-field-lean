@@ -1833,6 +1833,17 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   quaternion group, and the proof here stops one doubling earlier.
 - The bound state of a defect on a regular tree exists exactly above the threshold `(q − 1)/√q`
   (`RH.TreeTrapping.bound_state_iff`).
+- **The Riemann hypothesis for `GL_n`, in Lean on OpenAI's pole theorem.** OpenAI's December 25 BSD paper proves it for the
+  standard and Rankin–Selberg `L`-functions of regular algebraic polarizable cuspidal representations over totally real or CM
+  fields, with irreducibility of their Galois representations at every prime. Its new ingredient, the pole theorem
+  (`BSDSpec.Trace.Pole.goal`: integral pure Frobenius polynomials give a continuation without zeros to the right of the line,
+  with pole order the number of invariants), now compiles here (2,585 modules, 191 new, standard axioms). On it, the rest of the
+  argument is proved over every number field: every zero of a completed function with a pure realization and a functional
+  equation is on the line (`RH.GLnPolarized.zeros_on_line_of_pure`, `rankinSelberg_zeros_on_line`), and a simple pole of the
+  completed self-product makes the representation irreducible (`irred_of_order`), which by Burnside (`span_range_eq_top`) is the
+  hypothesis `RH.GeneralGLn.glue_unique` took (`glue_unique_of_order`). The right half of the strip is cleared by integrality,
+  the left by the mirror, which works because polarization makes the dual integral too. The realization (BLGGT) and the
+  functional equation (JPSS, Cogdell) stay hypotheses; the tree's Maass waves have no realization and are not reached.
 
 ## The mathematics
 

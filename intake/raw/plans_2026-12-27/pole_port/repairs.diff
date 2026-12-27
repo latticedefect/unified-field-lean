@@ -1,0 +1,1172 @@
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Cov.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Cov.lean
+@@ -4,6 +4,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.Obs.BitLemmas
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Distance
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.H.ArithBasic
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Metric of a deck
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/FPlace/Local.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/FPlace/Local.lean
+@@ -19,6 +19,10 @@
+ 
+ @[expose] public noncomputable section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+ 
+ open Filter Topology NumberField
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Obs/Shannon.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Obs/Shannon.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.Cov
+ public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Two observations, uniform input
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/H/BitDeck/Entropy.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/H/BitDeck/Entropy.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.H.BitDeck.Shear
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Distance
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Distance and conditional entropy (P7)
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/H/BitDeck/Shear.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/H/BitDeck/Shear.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.Obs.Shannon
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Distance
+ public import Mathlib.Data.ZMod.Basic
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ @[expose] public section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Teleport.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Teleport.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Deck
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.H.TensorCut
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Coherence of external products of scores
+@@ -10,6 +11,10 @@
+ -/
+ 
+ @[expose] public section
++
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+ 
+@@ -42,7 +47,8 @@
+     (hv : ∀ x, size (f x) = a * size x + b) {ι : Sort*} (U : ι → Cut X) :
+     f (⨅ i, U i) = ⨅ i, f (U i) := by
+   cases isEmpty_or_nonempty ι
+-  · simp [ht]
++  -- PORT: our `iInf_of_empty` is stated for `ι : Type`; `iInf_of_isEmpty` (`= sInf ∅`) holds for `Sort`
++  · simp only [iInf_of_isEmpty, sInf_empty, ht]
+   refine map_iInf_of_inf_of_continuous (fun x y => ?_) hc _
+   apply eq_of_le_of_size_le (le_inf (hf inf_le_left) (hf inf_le_right))
+   have e := size_inf_add_size_sup (f x) (f y)
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/TimeCell/TimeCell.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/TimeCell/TimeCell.lean
+@@ -1,6 +1,7 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.TimeCell.Cell
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile.Bounds
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Time cell energy
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Balance.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Balance.lean
+@@ -1,6 +1,8 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Plan
+ import Mathlib.NumberTheory.NumberField.Units.DirichletTheorem
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Clip.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Clip.lean
+@@ -2,6 +2,8 @@
+ 
+ public import Mathlib.Probability.Distributions.Gaussian.Real
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Mean
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Clipping and pairings
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Flat.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Flat.lean
+@@ -17,6 +17,10 @@
+ 
+ public noncomputable section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy
+ open P2 H SharedCat Obs MeasureTheory Set
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Gap.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Gap.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Test
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Near.Cert
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Transport
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # The energy gap on the near graph; incompatibility
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Mean.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Mean.lean
+@@ -7,9 +7,15 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Layer.Layer
+ import Mathlib.MeasureTheory.Function.L2Space
+ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
++
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy
+ open P2 SharedCat MeasureTheory Set Filter
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Mosaic.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Mosaic.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Mean
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Plane.ArenaOps
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.DiagLemmas
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Reading interface
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Reading.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Reading.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Prefix
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Defs
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.LatticeGap
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Comparing readings on the two sides
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Session.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Session.lean
+@@ -4,6 +4,8 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Studio
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.Obs.Code
+ import Mathlib.Probability.Independence.Integration
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Gaussian readings
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Studio.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Studio.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Clip
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Apartments from events
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Studio/Fuse.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Studio/Fuse.lean
+@@ -4,10 +4,15 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Deck
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.H.TensorGeneric
+ import Mathlib.MeasureTheory.Measure.MeasuredSets
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ public noncomputable section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Studio
+ open P2 SharedCat MeasureTheory Set
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Tensor.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Tensor.lean
+@@ -5,6 +5,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Mul
+ public import OAI.NumberTheory.BirchSwinnertonDyer.CategoryTheory.Subobject.PullDirect
+ public import OAI.NumberTheory.BirchSwinnertonDyer.CategoryTheory.Subobject.Binary
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Playing readings through the output sum
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Test.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Energy/Test.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Reading
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Near.Defs
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Allocation.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Allocation.lean
+@@ -3,6 +3,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Setup
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Mix
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.NoGraph
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Budget.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Budget.lean
+@@ -1,5 +1,6 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Geom
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Build.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Build.lean
+@@ -1,6 +1,7 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Density
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Budget
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Comb.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Comb.lean
+@@ -1,5 +1,6 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Geom
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Contact.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Contact.lean
+@@ -7,6 +7,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile.Mass
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Density
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Level.Discrim
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ @[expose] public noncomputable section
+@@ -167,7 +168,7 @@
+     let D := (S.cell y).disp (T.cell z)
+     let E := {d : F.Time | d.t = log (size v.p)}
+     have he : D =ᵐ[gamma F (.finite v)] (D ∩ E : Set F.Time) := by
+-      rw [_root_.Filter.eventuallyEqSet_iff]
++      rw [_root_.Filter.eventuallyEq_set]  -- PORT: their `Filter.eventuallyEqSet_iff` is our `Filter.eventuallyEq_set`
+       filter_upwards [s.ae_isolate h (.finite v)] with d hd
+       exact ⟨fun hm => ⟨hm,by rw [(hd hm).2]; rfl⟩,And.left⟩
+     have hm : MeasurableSet D := Cell.measurable_disp ..
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Density.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Density.lean
+@@ -1,9 +1,14 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Comb
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph
+ 
+ open P2 Real
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Geom.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Geom.lean
+@@ -4,6 +4,10 @@
+ 
+ 
+ @[expose] public noncomputable section
++
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Probe/Bad.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Probe/Bad.lean
+@@ -4,6 +4,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Density
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile.Mass
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.DisplacementRate
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Sample.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Sample.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Build
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Kick
+ import Mathlib.NumberTheory.Chebyshev
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Scene.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Scene.lean
+@@ -5,6 +5,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Strip
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile.Basic
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile.Mass
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Shear.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Shear.lean
+@@ -1,5 +1,6 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Graph.Edges
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Spectral.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Graph/Spectral.lean
+@@ -4,6 +4,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Density
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile.Basic
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Profile.Mass
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Incompatibility.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Incompatibility.lean
+@@ -7,6 +7,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Tensor
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Flat
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.DeckDistance
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Places.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Places.lean
+@@ -163,7 +163,8 @@
+ lemma cut_measurable [MeasurableSpace (Arch E)] [OpensMeasurableSpace (Arch E)] (s : Set (𝓞 E)) :
+     MeasurableSet (cut ⁻¹' s) := by
+   let c : Arch E → Fin (deg E) → ℤ := fun x i => ⌊coords E x i⌋
+-  have m : Measurable c := .of_eval fun i =>
++  -- PORT: their `Measurable.of_eval` is our `measurable_pi_lambda` with `f` explicit
++  have m : Measurable c := measurable_pi_lambda _ fun i =>
+     Int.floor_mono.measurable.comp
+       ((continuous_apply i).comp (coords E).continuous).measurable
+   exact m (MeasurableSet.of_discrete (s := (basis E).ints.symm ⁻¹' s))
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Plan.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Plan.lean
+@@ -1,6 +1,7 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Radix
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.Speed.Speed
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Radix.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Radix.lean
+@@ -1,5 +1,6 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Places
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Rank/Incidence.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Rank/Incidence.lean
+@@ -13,6 +13,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Tape.Kernel
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.H.Neutral
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.H.Coprm
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Rank/Realize.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Rank/Realize.lean
+@@ -21,6 +21,10 @@
+ 
+ 
+ noncomputable section
++
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Rank/Slice.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Rank/Slice.lean
+@@ -14,6 +14,10 @@
+ 
+ 
+ @[expose] public noncomputable section
++
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Attain.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Attain.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Transport.Cost
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Energy.Mean
+ import OAI.NumberTheory.BirchSwinnertonDyer.LatticeClosed
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Cube/Grid.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Cube/Grid.lean
+@@ -6,6 +6,7 @@
+ import Mathlib.Analysis.Calculus.Deriv.Mul
+ import Mathlib.Analysis.Calculus.Deriv.Add
+ import Mathlib.Analysis.Calculus.Deriv.Pow
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ @[expose] public section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Impl.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Impl.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Defs
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Diagram
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Transport.Shift.Shift
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Finishing the transport
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Lovasz.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Lovasz.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Shear.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Shear.lean
+@@ -1,6 +1,7 @@
+ module
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Words
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Shift/Shift.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P7/Transport/Shift/Shift.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Transport.Cube.Activate
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Transport.Move.Move
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Centered.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Centered.lean
+@@ -5,6 +5,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.FrameQ
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Sparse
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Log.API
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Dividing by zeta
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Coind.lean
+@@ -9,6 +9,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.FPlace.Fiber
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.Discrim
+ import OAI.NumberTheory.BirchSwinnertonDyer.Representation.Coind
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Coinduction
+@@ -21,6 +22,10 @@
+ 
+ @[expose] public noncomputable section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+ 
+ open _root_.OAI.NumberTheory.BirchSwinnertonDyer
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Adjoint.lean
+@@ -20,6 +20,10 @@
+ 
+ noncomputable section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.CompactKit
+ 
+ open _root_.OAI.NumberTheory.BirchSwinnertonDyer
+@@ -135,7 +139,7 @@
+   have hx i : Keeps (x i).val W := by simpa using hW (of i)
+   intro g
+   induction g using FreeGroup.induction_on with
+-  | one => rw [map_one]; exact Commute.one_left _
++  | C1 => rw [map_one]; exact Commute.one_left _  -- PORT: our `FreeGroup.induction_on` names this case `C1`
+   | of i =>
+     rw [lift_apply_of]
+     exact hp _ (hx i) (b.reduces hx i)
+@@ -153,7 +157,7 @@
+   simp only [rho, Rho.char_ofGL]
+   have h : Continuous (fun x : ι → GL n ℂ => FreeGroup.lift x g) := by
+     induction g using FreeGroup.induction_on with
+-    | one => simp only [map_one]; exact continuous_const
++    | C1 => simp only [map_one]; exact continuous_const  -- PORT: our `FreeGroup.induction_on` names this case `C1`
+     | of i => simp only [lift_apply_of]; exact continuous_apply i
+     | inv_of _ ih => simp only [map_inv]; exact ih.inv
+     | mul _ _ ih jh => simp only [map_mul]; exact ih.mul jh
+@@ -189,7 +193,8 @@
+     ∃ s : Finset ι, ∀ V : Submodule R E, (∀ i ∈ s, P i ⊆ V) → ∀ i, P i ⊆ V := by
+   let f i := Submodule.span R (P i)
+   have h := (Submodule.fg_iff_compact _).mp (IsNoetherian.noetherian (⨆ i, f i))
+-  obtain ⟨s,hs⟩ := IsCompactElement.exists_finset_of_le_iSup h f le_rfl
++  -- PORT: our lemma is `CompleteLattice.IsCompactElement.exists_finset_of_le_iSup`, the lattice explicit
++  obtain ⟨s,hs⟩ := CompleteLattice.IsCompactElement.exists_finset_of_le_iSup _ h f le_rfl
+   refine ⟨s, fun V hV i => Submodule.span_le.mp ?_⟩
+   exact (le_iSup f i).trans (hs.trans (iSup₂_le fun j hj => Submodule.span_le.mpr (hV j hj)))
+ 
+@@ -248,7 +253,7 @@
+     (rho x).Semisimple := by
+   have hm (g : FreeGroup ι) : FreeGroup.lift x g ∈ M := by
+     induction g using FreeGroup.induction_on with
+-    | one => rw [map_one]; exact M.one_mem
++    | C1 => rw [map_one]; exact M.one_mem  -- PORT: our `FreeGroup.induction_on` names this case `C1`
+     | of i => rw [lift_apply_of]; exact hx i
+     | inv_of i ih => rw [map_inv]; exact M.inv_mem ih
+     | mul _ _ ih jh => rw [map_mul]; exact M.mul_mem ih jh
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Polar.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/Polar.lean
+@@ -5,6 +5,7 @@
+ import Mathlib.Analysis.Analytic.IsolatedZeros
+ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+ import Mathlib.Tactic.Group
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Polar decomposition and the unitary subgroup
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/SVD.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/CompactKit/SVD.lean
+@@ -3,6 +3,7 @@
+ public import Mathlib.Analysis.Matrix.PosDef
+ public import Mathlib.Analysis.Matrix.Normed
+ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Singular-value parameters and balance reduction
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/BandProof.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/BandProof.lean
+@@ -4,6 +4,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Packing
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Est.DirectProof
+ import OAI.NumberTheory.BirchSwinnertonDyer.Bounds
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Bounding the load
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/DirectProof.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/DirectProof.lean
+@@ -4,6 +4,8 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Setup
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Est.Trigger
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.NoKick
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ set_option autoImplicit false
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Law.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Law.lean
+@@ -2,6 +2,7 @@
+ 
+ public import Mathlib.Topology.ContinuousMap.Algebra
+ public import Mathlib.Analysis.Real.Sqrt
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Dual weights
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Obstruction.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Obstruction.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Est.Probe
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Est.Power
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Turning big responses into pivots
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Probe.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Probe.lean
+@@ -5,6 +5,8 @@
+ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
+ public import Mathlib.Analysis.Complex.Basic
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Seq
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Probing the prime sums
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Response.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Response.lean
+@@ -1,6 +1,8 @@
+ module
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Est.Box
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Response bounds
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Shares.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Shares.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Est.Obstruction
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Est.Law
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Wage allocation in a band
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Trigger.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Est/Trigger.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Est.Probe
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Kick
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Basic
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Normalizing the test rows
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Instance.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Instance.lean
+@@ -5,6 +5,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Transfer
+ import OAI.NumberTheory.BirchSwinnertonDyer.Representation.Characters
+ import Mathlib.FieldTheory.IsSepClosed
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Building runs from representations
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Log/Abel/Abel.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Log/Abel/Abel.lean
+@@ -4,6 +4,7 @@
+ public import Mathlib.Analysis.Complex.LocallyUniformLimit
+ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
+ import Mathlib.NumberTheory.AbelSummation
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Abel summation and ordered convergence of the first powers
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Log/Abel/Dyadic.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Log/Abel/Dyadic.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Basic
+ import Mathlib.Analysis.PSeries
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Using mean square cancellation
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Log/Continuation.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Log/Continuation.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Log.Mellin.Blocks
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Factor
+ import Mathlib.Analysis.Complex.LocallyUniformLimit
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Continuation via smooth cancellation
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Log/Mellin/Blocks.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Log/Mellin/Blocks.lean
+@@ -4,6 +4,7 @@
+ public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ set_option autoImplicit false
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Pieces.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Pieces.lean
+@@ -4,6 +4,8 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.SS
+ import OAI.NumberTheory.BirchSwinnertonDyer.Decomposition
+ import OAI.NumberTheory.BirchSwinnertonDyer.Representation.Criterion
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Isolating the potential main term
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Pole/Analytic.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Pole/Analytic.lean
+@@ -8,6 +8,7 @@
+ import Mathlib.Analysis.Convex.Contractible
+ import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Pole.Dedekind
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ 
+ set_option autoImplicit false
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/PoleAPI.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/PoleAPI.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Centered
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.FieldFactor
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Rho.Semisimple.Tensor
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Independence of Hom dimensions
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Rate.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Rate.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Instance
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.TransferAPI
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Rate
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Mixed input for the number-field estimate
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Rho.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Rho.lean
+@@ -1,7 +1,7 @@
+ module
+ 
+ public import Mathlib.LinearAlgebra.Charpoly.Basic
+-public import Mathlib.Basic.Complex.Basic
++public import Mathlib.Data.Complex.Basic  -- PORT: their Mathlib.Basic.Complex.Basic
+ public import Mathlib.RepresentationTheory.Character
+ public import Mathlib.RepresentationTheory.Semisimple
+ public import Mathlib.Topology.Defs.Basic
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Setup.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Setup.lean
+@@ -2,6 +2,7 @@
+ 
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.TracePlusFrame
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-! # Common setup for the trace estimate -/
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Soft.lean
+@@ -9,6 +9,10 @@
+ 
+ @[expose] public noncomputable section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace
+ 
+ open _root_.OAI.NumberTheory.BirchSwinnertonDyer
+@@ -76,6 +80,7 @@
+   change V ⊗[ℂ] W at x
+   change V ⊗[ℂ] W →ₗ[ℂ] ℂ at f
+   induction x with
++  | zero => simpa using Weak.const (ℓ := ℓ) (X := G) (0 : ℂ)  -- PORT: our `TensorProduct.induction_on` has a zero case
+   | add _ _ hx hy =>
+     simp only [map_add]; exact hx.add hy
+   | tmul x y =>
+@@ -98,6 +103,7 @@
+   change ℂ ⊗[ℚ_[ℓ]] E at x
+   change ℂ ⊗[ℚ_[ℓ]] E →ₗ[ℂ] ℂ at f
+   induction x with
++  | zero => simpa using Weak.const (ℓ := ℓ) (X := G) (0 : ℂ)  -- PORT: our `TensorProduct.induction_on` has a zero case
+   | add _ _ hx hy =>
+     simp only [map_add]; exact hx.add hy
+   | tmul a x =>
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/API.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/API.lean
+@@ -5,6 +5,7 @@
+ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+ import Mathlib.Analysis.Calculus.BumpFunction.Normed
+ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Basic.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Basic.lean
+@@ -1,5 +1,6 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Seq
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Bridge.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Bridge.lean
+@@ -5,6 +5,7 @@
+ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Cutoffs.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Cutoffs.lean
+@@ -2,6 +2,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Cut.Bridge
+ import Mathlib.MeasureTheory.Function.JacobianOneDim
+ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Detail.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Detail.lean
+@@ -2,6 +2,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Pulse
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Sampling
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.PowerLog
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Multi.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Multi.lean
+@@ -4,6 +4,8 @@
+ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+ import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
+ import Mathlib.MeasureTheory.Group.Integral
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Strength.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Cut/Strength.lean
+@@ -1,6 +1,7 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Norm
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.PowerLog
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Fourier.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Fourier.lean
+@@ -143,7 +143,8 @@
+ 
+ private lemma l2_Lp {u : Lp (α := ℝ) ℂ 2 volume} (h : ∀ᵐ t, u t = f t) :
+     l2 f = ‖u‖ := by
+-  rw [Lp.norm_def, toReal_eLpNorm, ← l2_lpNorm (Lp.aestronglyMeasurable u)]
++  -- PORT: our `toReal_eLpNorm` takes the measurability of `u` explicitly
++  rw [Lp.norm_def, toReal_eLpNorm (Lp.aestronglyMeasurable u), ← l2_lpNorm (Lp.aestronglyMeasurable u)]
+   exact l2_congr (h.mono fun _ hx => congrArg _ hx.symm)
+ 
+ lemma Short.hat_mem (hf : Short f) : MemLp (hat f) 2 volume := by
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Norm.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Norm.lean
+@@ -1,6 +1,7 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Seq
+ public import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Packet.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Packet.lean
+@@ -1,6 +1,7 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Window
+ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Packing.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Packing.lean
+@@ -1,6 +1,7 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Norm
+ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Primitive.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Primitive.lean
+@@ -4,6 +4,7 @@
+ import Mathlib.Analysis.Convolution
+ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Pulse.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Pulse.lean
+@@ -2,6 +2,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Fourier
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Cut.Strength
+ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Rate.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Rate.lean
+@@ -2,6 +2,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Window
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Packing
+ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Sampling.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Sampling.lean
+@@ -2,6 +2,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Fourier
+ import Mathlib.Analysis.InnerProductSpace.Calculus
+ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Varying.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Varying.lean
+@@ -4,6 +4,8 @@
+ import Mathlib.MeasureTheory.Measure.Haar.Unique
+ import Mathlib.MeasureTheory.Group.Integral
+ import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Window.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Window.lean
+@@ -1,6 +1,7 @@
+ module
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Basic
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Sampling
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ @[expose] public noncomputable section
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Zeta/Bins.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Zeta/Bins.lean
+@@ -5,6 +5,8 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.Decomposition
+ import Mathlib.Analysis.SpecialFunctions.JapaneseBracket
+ import Mathlib.Analysis.Complex.ExponentialBounds
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Zeta/Formula.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Zeta/Formula.lean
+@@ -4,6 +4,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.PrimeCorr
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.ArchTime.ArchTime
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Formula
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ 
+ @[expose] public noncomputable section
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Zeta/Probe.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Zeta/Probe.lean
+@@ -10,6 +10,7 @@
+ import Mathlib.Analysis.Calculus.ContDiff.Operations
+ import Mathlib.Analysis.Complex.ExponentialBounds
+ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Varying-window zeta estimate: setup
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Zeta/Sharp.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Sums/Zeta/Sharp.lean
+@@ -5,6 +5,8 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Varying
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Irr.Fourier
+ import Mathlib.NumberTheory.Chebyshev
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Zeta estimate
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Application.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Application.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Template.Failure
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P7.Main
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Level.Discrim
++public import OAI.PortGCongr  -- PORT: the `gcongr` tag their pin puts on `Nat.pow_le_pow_right`
+ 
+ /-!
+ # Applying the graph contradiction
+@@ -14,6 +15,10 @@
+ 
+ public noncomputable section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+ 
+ open Filter Topology NumberField
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Colors.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Colors.lean
+@@ -17,6 +17,10 @@
+ -/
+ 
+ @[expose] public noncomputable section
++
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Descend.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Descend.lean
+@@ -222,7 +222,8 @@
+   exact ((congrArg _ (d.val_eq r p)).trans (d.val_local r p hp)).symm
+ 
+ lemma val_zero (p : Nat.Primes) (hp : p ∈ r.bad) : d.val r p = 0 :=
+-  Subtype.ext ((d.val_eq r p).trans (by simp [r.zero p hp]))
++  -- PORT: our `simp` leaves `0 = ↑0`, closed by `rfl`
++  Subtype.ext ((d.val_eq r p).trans (by simp [r.zero p hp] <;> rfl))
+ 
+ def bound := Finset.univ.sup' Finset.univ_nonempty
+   (fun j : InfinitePlace E => j d.t * T.bound)
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Table.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Template/Table.lean
+@@ -4,6 +4,10 @@
+ 
+ 
+ @[expose] public noncomputable section
++
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
+ 
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+ 
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Transfer/Impl/Descent.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Transfer/Impl/Descent.lean
+@@ -5,6 +5,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.API
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.FixedField
+ import Mathlib.Topology.Algebra.ClopenNhdofOne
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Character budgets and descent
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Transfer/Impl/Peel.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Transfer/Impl/Peel.lean
+@@ -3,6 +3,7 @@
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Small
+ public import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Coind
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.FPlace.Fiber
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # Peeling away cyclotomic powers
+@@ -18,6 +19,10 @@
+ 
+ @[expose] public noncomputable section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Transfer.Impl
+ 
+ open BSD Function Filter
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Transfer/Impl/Unit.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/Trace/Transfer/Impl/Unit.lean
+@@ -5,6 +5,7 @@
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Band
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Sums.Zeta
+ import OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Complex
++public import OAI.PortShim  -- PORT: names of their pin missing at ours
+ 
+ /-!
+ # First transfer, unweighted
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/LatticeClosed.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/LatticeClosed.lean
+@@ -16,6 +16,10 @@
+ 
+ public section
+ 
++-- PORT: at their pin `simp` discharges side goals such as `(X.incl U).src = X.sub U` by `rfl` lemmas and `rw` accepts
++-- motives that are type-correct only up to unfolding; ours checks at instance transparency. The kernel still checks every proof.
++set_option backward.isDefEq.respectTransparency false
++
+ namespace OAI.NumberTheory.BirchSwinnertonDyer
+ 
+ open Set Filter Topology
+--- upstream/OAI/NumberTheory/BirchSwinnertonDyer/Semisimple.lean
++++ Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/Semisimple.lean
+@@ -319,6 +319,7 @@
+       simp [LinearMap.sum_apply, p])
+   refine (pi fun _ => h).of_surjective f fun z => ?_
+   induction z with
++  | zero => exact ⟨0, map_zero _⟩  -- PORT: our `TensorProduct.induction_on` has a zero case
+   | add _ _ hx hy =>
+     obtain ⟨x, rfl⟩ := hx
+     obtain ⟨y, rfl⟩ := hy

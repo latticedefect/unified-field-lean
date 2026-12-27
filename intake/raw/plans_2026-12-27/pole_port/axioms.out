@@ -1,0 +1,29 @@
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:6:0: 'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.Pole.goal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:7:0: 'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.IsPure.hasPole_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:8:0: 'OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.Trace.IsPure.adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:9:0: 'RH.GLnPolarized.exists_smul_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:10:0: 'RH.GLnPolarized.span_range_eq_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:11:0: 'RH.GLnPolarized.span_eq_top_of_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:12:0: 'RH.GLnPolarized.span_range_eq_top_of_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:13:0: 'RH.GLnPolarized.isOpen_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:14:0: 'RH.GLnPolarized.convex_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:15:0: 'RH.GLnPolarized.isPreconnected_half_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:16:0: 'RH.GLnPolarized.eqOn_of_hasProd' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:17:0: 'RH.GLnPolarized.sub_poleAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:18:0: 'RH.GLnPolarized.ne_zero_of_hasPole' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:19:0: 'RH.GLnPolarized.zeros_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:20:0: 'RH.GLnPolarized.le_one_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:21:0: 'RH.GLnPolarized.zeros_on_line_of_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:22:0: 'RH.GLnPolarized.rankinSelberg_zeros_on_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:23:0: 'RH.GLnPolarized.irred_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:24:0: 'RH.GLnPolarized.span_range_eq_top_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:25:0: 'RH.GLnPolarized.glue_unique_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Vendor/Whole/Dec27/GLnPolarized/Axioms/Join.lean:26:0: 'RH.GLnPolarized.euler_factor_determined_of_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (11439 jobs).
+memguard: lowest available 26583 MB, largest Lean process 7030 MB, 13 s compiling, done
