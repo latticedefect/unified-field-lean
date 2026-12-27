@@ -1,23 +1,49 @@
-# STATE — where the proof stands (2026-11-13)
+# STATE — where the proof stands (2026-12-26)
 
 The one page to read first. It is kept by hand, so every claim names the Lean statement or the generated file it rests on;
-where it and a generated file differ, the generated file wins. Checked on 2026-11-13 against `dag/ROUTES.md` (generated
-2026-11-10 at `df10a293`; no file of `Theorems/`, `Definitions/`, `Solutions/`, `Vendor/` has changed since), `dag/INVENTORY.md`
-(generated 2026-11-13) and `compute/INDEX.md`. §10 is the reassessment of 2026-11-13: every door read off Lean, with the live path read statement by statement on 2026-11-14.
+where it and a generated file differ, the generated file wins. **What is current here:** the section "Now" just below (written
+2026-12-26, each name looked up in the Lean that day) and the rows of §5, which each session adds as it proves things. **What is
+history:** §1, §3, §4 and §§7–10 are the attack on the Riemann hypothesis as it stood in November, before it was closed; they are kept
+as the record of the routes and their negatives, and no work follows from them. What is being proved now, link by link, is
+`LIVE_PROOF.md`; the whole picture is `README.md` and `dag/plans/2026-12-25_big_picture.md`.
+
+## Now (2026-12-26)
+
+**The targets** are quantum gravity and the Yang–Mills mass gap (Tom 2026-12-24). The Riemann hypothesis, the generalized one for
+Dirichlet characters and the rank part of Birch and Swinnerton-Dyer are proved, and are inputs.
+
+| | statement | status | Lean |
+|---|---|---|---|
+| input | the Riemann hypothesis; GRH for Dirichlet `L` right of ½ | **proved** | `RH.riemann_hypothesis`, `RH.generalized_riemann_hypothesis` (`lake build FinalCheck` prints their axioms) |
+| input | the rank part of Birch and Swinnerton-Dyer, every elliptic curve over ℚ | **proved** (12-25) | `RH.DensityFunctional.weakBSD_rat` |
+| input | Ramanujan's bound at every prime level, weight two | **proved** | `RH.FltInputs.ramanujan_every_level` (`Vendor/Whole/Dec23/FltInputs/`) |
+| from them | square-root error for primes in every number field, in every progression, and for the traces of every elliptic curve over ℚ | **proved** (12-26) | `RH.NFExplicit.psiBoundK_all`, `RH.PrimesInAP.least_prime_AP_sharp`, `RH.CurveExplicit.curve_trace_sum_bound` |
+| Root I | quantum gravity at one point of space: a closed homogeneous universe near its singularity is the billiard; its quantum states are the Hecke waves, a complete basis, evolved by a unitary group | **proved**, 45 clauses, no hypothesis; since 12-26 the energy squared plus ¼ is the table's Laplacian, and the walls come from the potential | `RH.GravityLaw.Root.RootI`; `generator_sq`, `RootI_quantised`, `wheelerDeWitt_every` (`Dec26/GeneratorSquare/`) |
+| Root I, the waves | no zero on the edge; no mass escapes up the cusp; the symmetric square is entire | **proved** (12-25) | `waveEdge`, `noEscape`, `symSqEntire` |
+| Root I, the waves | Ramanujan's bound for every wave; every zero on its line; the limits are area (Lindenstrauss) | **open**: the arithmetic inputs left | `RamanujanPetersson`, `WaveZerosOnLine` (equivalent to `WavePrimeSum`: `waveZerosOnLine_iff_primeSum`), `LimitsAreArea`; with `ContinuumCore` the four fields of `RootIInputs` (`openInputs_iff`) |
+| Root II | gravity with one direction of dependence, all the points of a circle at once | **open**: a statement, repaired twice (`RootII'`, `RootIIRen`), not known to be satisfiable | `RH.GravityLaw.Root.RootII`, `Dec25/RootIILimit/` |
+| Yang–Mills | existence on `ℝ⁴` | **proved** by OpenAI (2026-10-28), its lattice identified with the tree's | `RH.OpenaiLawBridge` |
+| Yang–Mills | the gap of the four-dimensional lattice, one rate for every size of box | **proved** for SU(2) at `β ≤ 2/5` and every SU(N) at `β ≤ 1/14` | `RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth` |
+| Yang–Mills | the same at weak coupling, and its transport along OpenAI's family (which runs above 650000) | **open: the open link** | `RH.OneBox.SmallBox`, `OneStepAbove`, `SmallExcess`; ym_gap's `RatioBaseAt` |
+| confinement | the twist costs area, the Wilson loop falls with area | **proved** at strong coupling, every SU(N), and from every coupling for the blocked SU(2) theory; open at weak coupling | `RH.ToricCode`, `blocked_flux_area` |
+| above rank 24 | the glue at rank `8k` as one object over all places | a candidate definition with two hypotheses; the table of the actual lattices is to be built | `RH.GlobalShtuka` |
+| light | the strength of light | enters in several exact places, is derived in none (`every_coupling`, `alpha_of_bound`, `prime_alphas`) | `Dec26/{LightCoupling,RunningElectron,JitterbugPhase,DiracTwistor}` |
+
+The blowups of Navier–Stokes announced this autumn are **claims**: nothing here proves or checks one.
 
 ## 0. The documents: what each one is, and which are current
 
 | document | what it is | current? |
 |---|---|---|
-| `dag/STATE.md` | this page: the live path, what is proved, every route with its door and open input, where the work is | yes (2026-11-13) |
-| `dag/ROUTES.md` | generated from Lean: the live path, every sealed door and its hypotheses, which routes use each statement | yes (DAG unchanged since it was generated) |
-| `dag/INVENTORY.md`, `dag/inventory/*.tsv` | generated: every Lean declaration in `intake/`, sealed or not, folder by folder, with `sorry`, axioms, compile records | yes (`scripts/inventory.py`) |
+| `dag/STATE.md` | this page | "Now" and the rows of §5: yes (2026-12-26); §1, §3, §4, §§7–10: history (November) |
+| `dag/ROUTES.md` | generated from Lean: the path to RH, every sealed door and its hypotheses, which routes use each statement | generated 2026-12-23; nothing of 24–26 December is in it |
+| `dag/INVENTORY.md`, `dag/inventory/*.tsv` | generated: every Lean declaration in `intake/`, sealed or not, folder by folder, with `sorry`, axioms, compile records | last committed 2026-11-21 (`scripts/inventory.py` regenerates it); it does not have `Vendor/Whole/Dec*` |
 | `dag/viewer/index.html`, `dag/graph.jsonl`, `dag/intake_graph.jsonl` | generated: the clickable map of the frozen statements and, marked intake, the theorems of the 143 intake files of 2026-11-07 … 11-15 that compile as modules; not in the map: `plans_2026-11-12/odd_prime_two/OddPrimeTwoLevel.lean` with its certificate and `plans_2026-11-12/p2_theta/` (each compiled in a build folder of its own, `.lake/intake_build_oddcheck`, `.lake/intake_build_p2`, which `scripts/intake_graph.py` does not search) (`scripts/intake_modules.tsv`; `scripts/intake_graph.py` builds them into `.lake/intake_build/` and reads their dependencies, doors and axioms off Lean) | yes |
 | `compute/INDEX.md` | generated: every receipt and its verdict | yes (`scripts/receipts-index.py`) |
 | `intake/raw/plans_<date>/<folder>/NOTES.md` | the working notes of each intake folder (listed with their folders in `dag/INVENTORY.md` §2) | each as of its last edit; read the Lean beside it |
 | `dag/plans/2026-11-10_wire_routes.md` | the build plan for the routes in intake (order of building) | yes; its route table is merged into §4 here |
 | `dag/plans/` (the other 45) | dated plans of the units, 2026-10-25 to 11-09 | history |
-| `LIVE_PROOF.md` | the live proof of the two targets (Tom 2026-12-24: "its physics and qunatum gravity we are proving maybe YM gap"): §1 quantum gravity at one point of space (Root I, Hartnoll–Yang as a theorem), §2 the Yang–Mills mass gap, §3 Root II and where the two meet, each as its chain of links proved or open; §4 the proved inputs (RH, GRH, ERH, the shtuka line) and what each feeds; §5 the register of negatives, tests and corrections by date (a negative verdict goes there the same day). The RH-era file is `git show 71320df8a:LIVE_PROOF.md` | yes (read against the Lean on 2026-12-25: Root I is the theorem `RH.GravityLaw.Root.RootI`, with eight open inputs in `RH.GravityLaw.Root.OpenInputs`; `RootII` is stated; the Yang–Mills chain is open at `SmallBox N β` at weak coupling) |
+| `LIVE_PROOF.md` | the live proof of the two targets (Tom 2026-12-24: "its physics and qunatum gravity we are proving maybe YM gap"): §1 quantum gravity at one point of space (Root I, Hartnoll–Yang as a theorem), §2 the Yang–Mills mass gap, §3 Root II and where the two meet, each as its chain of links proved or open; §4 the proved inputs (RH, GRH, ERH, the shtuka line) and what each feeds; §5 the register of negatives, tests and corrections by date (a negative verdict goes there the same day). The RH-era file is `git show 71320df8a:LIVE_PROOF.md` | yes (read against the Lean on 2026-12-25, its Yang–Mills links on 2026-12-26: Root I is the theorem `RH.GravityLaw.Root.RootI`, with eight inputs, three of them now proved, in `RH.GravityLaw.Root.OpenInputs`; `RootII` is stated; the Yang–Mills chain is open at `SmallBox N β` at weak coupling) |
 | `dag/YM_MAP.md` | Yang–Mills: §8 is where the 4D mass gap stands; §§1–6 are the comparison written 2026-11-11 | §§7–8 yes (2026-12-23); §§1–6 not re-checked against Lean (Tom: built on stale docstrings and notes), so use §4 here for what is in Lean |
 | `dag/backlog.tsv` | the filing list of intake files (generated 2026-11-06 for 2026-10-30 … 11-06, appended since) | partial; `dag/INVENTORY.md` is the complete list |
 | `intake/MANIFEST.md` | every copy into `intake/`, from where and at which commit | yes |
@@ -27,7 +53,7 @@ where it and a generated file differ, the generated file wins. Checked on 2026-1
 | `README.md`, `ATTRIBUTION.md` | the front page of the GitHub repository, `latticedefect/unified-field-lean` since 2026-12-24 (was `latticedefect/rh-lean`), and the folder on disk, `~/Developer/unified-field-lean`, with a link at the old name `rh-lean`; the credits, with commits and licences | yes (2026-12-24) |
 | `SKILL.md`, `references/` | Prove2me's own platform docs | not about this proof |
 
-## 1. The live path
+## 1. The path to RH as it was closed (history since December; the live path is `LIVE_PROOF.md`)
 
 ```
 RiemannHypothesis (Mathlib)
@@ -688,9 +714,9 @@ the door `RH.Flips.riemannHypothesis_of_dilation_galerkin` onto the sealed `riem
 **The 4D Yang–Mills mass gap** (2026-12-23; not a statement of this tree). OpenAI's existence theorem is proved and claims no gap. The work toward
 the gap is Tom's `ym_gap` (`github.com/latticedefect/ym_gap` @ `8fa511155`, 2026-11-28), where the one open statement is `WordLossContraction`,
 which gives existence with a gap. Proved: the 2D SU(2) gap at every coupling (in this tree, `YMCentre.Toy2D.toy2D_vacuum_gap_unconditional`) and the
-4D lattice gap at strong coupling, uniform in the volume for `β < 0.0556` (in `ym_gap`). The 4D transfer operator is in this tree
+4D lattice gap at strong coupling, uniform in the volume, for SU(2) at `β ≤ 2/5` and every SU(N) at `β ≤ 1/14` (in this tree since 2026-12-25, `RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth`; `β < 0.0556` in `ym_gap` before). The 4D transfer operator is in this tree
 (`RH.TransferOperator`, 2026-12-23): the partition function is its trace, it is positive, and it has a gap at every volume; `UniformGap N β` is
-the gap with one ratio for every volume; it is proved for `0 ≤ β ≤ 1/160` with the ratio `40(1 − e^{−4β})` at every side
+the gap with one ratio for every volume; the first proof was for `0 ≤ β ≤ 1/160` with the ratio `40(1 − e^{−4β})` at every side
 (`uniformGap_small`), and at any `β ≥ 0` it follows from one inequality on one finite box (`RH.OneBox.uniformGap_of_box`). Open: a gap at one weak coupling (theirs is above `650000`)
 that does not close as the volume grows, and its transport along their levels. The full account is `dag/YM_MAP.md` §8.
 
@@ -757,7 +783,7 @@ in `lake build`, not nodes) and the rest intake only (`dag/INVENTORY.md`).
 
 **Vacuous doors (2026-11-22).** 129 of the 250 doors of `RH.WiringAuto` (`Vendor/Whole/Nov15/WiringAuto.lean`) take a false hypothesis, so each proves its conclusion from nothing and is on no route: intake `RH.VacuousDoors` (`plans_2026-11-22/vacuous_doors/VacuousDoors.lean`, 48 refutations on the standard axioms, `VacuousDoors.out`) refutes each one, and its command `#hyp_refuted` checks in Lean that the refuted statement is the door's own binder; most are bounds the auto-wiring lifted to all of `ℝ` or `ℕ` (`∀ (n : ℕ), 2 ≤ n`, `∀ (x : ℝ), x ≤ 17 / 10`), the others "every function is a window" and rung statements false at `ζ(−2) = 0`. `dag/ROUTES.md` marks them VACUOUS (read by `scripts/routes.py` from that output). Not marked: four more `RH.WiringAuto` doors whose false-looking hypothesis was not refuted (`door_298`, `door_499`, `door_506`, `door_522`; `vacuous_doors/NOTES.md`).
 
-## 9. Where the proof could move (each is one step, none is RH)
+## 9. Where the proof of RH could have moved (November; history)
 
 - **`ℚ(i)` level 6:** no certificate in the level-5 shapes (`2026-11-12_qi_six_magicW`, inconclusive: `K₆ < 0` near `τ = 27.3`, damped by the
   weight); next: a larger unweighted budget or several photons. Earlier plan: a certificate search as for levels 4 and 5 (`2026-11-11_qi_four_magicW`, `2026-11-12_qi_five_magicW`); the split
