@@ -4485,3 +4485,16 @@ its first moment is at most χ's Weil form (`piece_le_weilFormL`).
 
 **What it teaches.** The critical line is what the amplituhedron needs twice: real zeros for the data, Weil positivity for `C`.
 Each block, weighed by a window, is a positive measure on the line, and its moments are a point of the amplituhedron of its zeros.
+
+### 10.104 The 27th, XXXII: a Collatz loop is Penrose's staircase
+
+Tom: "we use it with hartnold and maybe it goes up same idea we seems to go 1, 4, 2, 1 look at the explainer video scripts". `Collatz/CycleStaircase.lean` (12 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Go round a loop of the Collatz map, like `1 → 4 → 2 → 1`, and write down how much each step multiplies by. Those factors multiply to one,
+because the loop comes back. Now leave out the `+1` of `3n + 1`: each step is then a bare `×1/2` or `×3/2`, and round the loop these multiply to `3^m/2^K`,
+never one. That is Penrose's impossible staircase, the same figure the explainer draws for the light of a spinning hole (`naiveFig_impossible`). The `+1`s carry
+exactly what is missing, `2^K/3^m` (`heatFig_class`), and for the hole that missing factor is its heat over one turn: here it is `K log 2 − m log 3`
+(`cycle_hole`). Along the way the loop's equation is written out in full: `n (2^K − 3^m)` is the sum the `+1`s leave (`cycle_linear`).
+
+**What is not proved.** That the heat cannot be too small. Each `+1` carries at most `1 + 1/(3n)`, so a loop with little heat has to be made of large numbers;
+how little heat there can be is the open question.

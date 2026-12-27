@@ -3280,3 +3280,43 @@ their two inputs, and both are the critical line, which is built into the index 
 vanishes off it) and holds for the zeros of `L(χ, s)` by the tree's `dirichletCriticalLine`. `piece_le_weilFormL` is not
 by construction: it needs the explicit formula's summability carried to the block. Not proved: anything about the canonical form,
 or the amplituhedron of a whole block (finitely many points only).
+
+## 74. A Collatz cycle is Penrose's staircase, and its heat is `K log 2 − m log 3`, 2026-12-27
+
+Tom: "we use it with hartnold and maybe it goes up same idea we seems to go 1, 4, 2, 1 look at the explainer video scripts". `Vendor/Whole/Dec27/Collatz/CycleStaircase.lean`, `RH.Collatz`, 12 theorems with `#print axioms`, standard axioms,
+built under memguard.
+
+**What was there.** The explainer's staircase (`scripts/explainer/sec/p5_stairs.py`, §49 of `SCRIPT_V2.md`: "go once round,
+and multiply the misfits; if they make one, the thing can be built"; "what fails to close is the heat") and its Lean,
+`Vendor/Whole/Dec25/PenroseFigures/ImpossibleStaircase.lean`: `possible_iff`, `same_class_iff`, `tribar`, `staircase`,
+`hole_staircase`, `kerr_impossible`, `full_spin_possible`, `every_staircase_is_a_hole`, `log_turn`. The covers on Hartnoll and
+Yang's table: `RH.GravityLaw.HoleLattice.coverOp p F z = F(p z) + Σ_{j < p} F((z + j)/p)`
+(`Vendor/Whole/Dec24/GravityLaw/CoverSum.lean`), the script's `f(2z) + f(z/2) + f((z + 1)/2) = λ₂√2 f(z)`. The gap of a cycle
+and its linear form (§65, §69: `cycle_gap`, `cycle_least_logForm`).
+
+**The join.** An even step `n ↦ n/2` is the branch `j = 0` of the covers of degree 2; an odd step `n ↦ (3n + 1)/2` is the
+branch `z ↦ 3z` of degree 3 followed by `j = 1` of degree 2. Along `k` steps they compose to `x ↦ (3^m x + S)/2^k`:
+`2^k x_k = 3^{m_k} n + S_k` (`orbit_affine`), so a cycle is `n (2^K − 3^m) = S` (`cycle_linear`, the linear form of the
+cycle equation, not stated before). Read a cycle of `K` steps as `K` pieces round a loop with the joint `x_{i+1}/x_i`
+(`stepFig`): it closes (`stepFig_possible`, by `possible_iff`). Each joint is a bare step, `1/2` or `3/2` (`naiveFig`), times what
+the `+1` adds, `1` or `1 + 1/(3xᵢ)` (`heatFig`, `stepFig_eq`). The bare steps have the class `3^m/2^K` (`naiveFig_class`) and
+never close (`naiveFig_impossible`): Penrose's staircase. The `+1`s carry `2^K/3^m = e^Λ` (`heatFig_class`). That class is the
+growth per turn of a Kerr hole's light, and the hole's heat over one turn, `2πκ/Ω`, is `Λ = K log 2 − m log 3`
+(`cycle_hole`). Bundled with `(3n₀ + 1) Λ ≤ m (1 + Λ)` in `collatz_staircase`; on `1 → 2 → 1`, `Λ = log (4/3)`
+(`trivial_staircase`).
+
+**What it gives.** The linear cycle equation, and the reading of `Λ` as the heat of the staircase: a cycle exists exactly when
+the `+1`s carry the class `e^Λ` that the bare steps leave. Each `+1` carries at most `1 + 1/(3n₀)`, so a cold staircase (small
+`Λ`) needs large numbers to carry its heat, which is `(3n₀ + 1) Λ ≤ m (1 + Λ)` again.
+
+**What it does not give.** A lower bound for the heat, which is the open input of §69. The hole of `cycle_hole` is any Kerr hole
+with the class `2^K/3^m` (`every_staircase_is_a_hole` gives existence); nothing here picks one hole per cycle or ties it to the
+Hecke holes of `CoverSum`. The Bolza surface is not used: its lengths are not `Λ` (§69).
+
+**What it teaches.** The `+1` of `3n + 1` is what closes Penrose's staircase. Without it the steps `×1/2`, `×3/2` are a tribar
+with the class `3^m/2^K`, the same impossible figure as the light of a hot hole; with it the loop closes, and the heat it has to
+carry is the linear form in two logarithms.
+
+**Triviality.** `stepFig_possible` is the telescoping product of a closed orbit; the content is the split `stepFig_eq` and the
+class `3^m/2^K`. `naiveFig_impossible` uses `3^m < 2^K` from the cycle. `cycle_hole` is `every_staircase_is_a_hole` at
+`S = 2^K/3^m`, an existence statement.

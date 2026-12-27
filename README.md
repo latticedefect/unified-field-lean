@@ -2035,6 +2035,7 @@ Further results, by subject:
 | The Grassmann–Plücker relations for maximal minors, over any commutative ring | `RH.GrassmannJoin.grassmannPlucker` | this project |
 | Every cycle of the Collatz map, `K` steps with `m` odd, has its least element `n₀` with `(3n₀ + 1)^{1+δ} ≤ cutoff δ · (6m)^{1+δ} · 2^{Kδ}`: modularity's abc on `3^m + (2^K − 3^m) = 2^K` | `RH.Collatz.cycle_least_le_abc` | this project, on OpenAI's effective abc |
 | A power of 2 and a power of 3 stay apart: `1 ≤ cutoff δ · (6 |K log 2 − m log 3|)^{1+δ} · max(2^K, 3^m)^δ` for all `K, m ≥ 1`, from modularity's abc | `RH.Collatz.logForm_abc` | this project, on OpenAI's effective abc |
+| A Collatz cycle is Penrose's impossible staircase: the bare steps `×1/2`, `×3/2` never close (class `3^m/2^K`), the `+1`s carry `e^Λ`, and `Λ = K log 2 − m log 3` is the heat of a Kerr hole with that class | `RH.Collatz.collatz_staircase` | this project, on `RH.PenroseFigures` |
 
 ## What is open
 

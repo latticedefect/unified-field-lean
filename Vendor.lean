@@ -15192,3 +15192,5 @@ import Vendor.Whole.Dec27.GLnPolarized.Join
 import Vendor.Whole.Dec27.GLnPolarized.Axioms.Join
 import Vendor.Whole.Dec27.Collatz.LogFormAbc
 import Vendor.Whole.Dec27.Collatz.Axioms.LogFormAbc
+import Vendor.Whole.Dec27.Collatz.CycleStaircase
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleStaircase
