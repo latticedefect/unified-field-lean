@@ -1914,9 +1914,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   files (3,437 modules, unchanged, built on our pin), his places are OpenAI's (`RH.GLnPolarized.Dict`: the valuation ring
   `{|x| ≤ 1}` of OpenAI's prolongation carries his Frobenius and inertia), and so his representations are OpenAI's pure
   realizations once their Frobenius roots are pure, integral and in one number field (`RH.GLnPolarized.Alpoge.row0b_isPure`).
-  Purity is Ramanujan, which his congruence method cannot see. It, the functional equation (JPSS, Cogdell) and his
-  Frobenius-at-almost-all-places step (`frob_of_props_alt`) stay hypotheses; the tree's Maass waves have no realization and are
-  not reached.
+  Purity is Ramanujan, which his congruence method cannot see. His Frobenius step at almost every place is proved from the
+  published local Langlands correspondence (`LocalLanglandsGL`, Harris–Taylor and Henniart), whose one law `sat` sends Satake
+  parameters to a diagonal Frobenius (`RH.GLnPolarized.AlpogeLLC.frobEig_of_published`, `isPure_of_published`), in place of
+  his 28,000-module construction of a correspondence. Purity, that correspondence and the functional equation (JPSS,
+  Cogdell) stay hypotheses; the tree's Maass waves have no realization and are not reached.
 
 ## The mathematics
 
