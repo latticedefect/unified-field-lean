@@ -3075,6 +3075,10 @@ power of `β` for each, and that is a volume. To get below it the links' room mu
 
 **Triviality.** `flux_typical` has explicit constants, and beats §63 only at very large `β`: its content is the power. `cube_typical` uses `Z ≤ 1`, which throws away that `Z` has a power of `β` of its own.
 
+**Correction, the same day** (Tom: "is this the right way to do it seths work and maybe garbage"). These bounds are not a route to the gap. The arguments of §63 and of this section use only a central element with `z² = 1`; `U(1)` has one, and in four dimensions it has no gap at weak
+coupling (Guth; Fröhlich and Spencer; recalled, not checked here). ym_gap's `PLAN.md` ("Any proof must be nonabelian") and control K1 of Seth's `CrossoverDobrushinNecessity/NOTE.md` had the test. They also lower the power of `β` at a fixed side, and the side has to grow like `e^{cβ}`. The
+cancellation proposed above has the same fault at a fixed side. See §72.
+
 ## 69. The linear form in `log 2` and `log 3` from modularity's abc; the Bolza surface read, 2026-12-27
 
 Tom: "prove the linear forms in logarithms bound for 2 and 3", "you're not going to find the answer yourself you're going to need to connect hte parts of what we have", and the Bolza surface (Wikipedia). `Vendor/Whole/Dec27/Collatz/{CycleLog, LogFormAbc}.lean`, `RH.Collatz`, 11 theorems with `#print axioms`,
@@ -3208,3 +3212,32 @@ and this is §67's trace formula twice.
 **Triviality.** `explicit_formula₂` is the tree's explicit formula with the factor `2` threaded through; the new inputs are the
 pair's symmetry and growth. `weilFormL_eq_chiBlocks` compares the divisor of the pair with OpenAI's `epsilon` multiplicities at
 two characters, through `order_galRep` at each zero.
+
+## 72. Which form of the open Yang–Mills step to work on: the one-box criterion on two cubes, 2026-12-27
+
+Tom: "does it restate the problem in a dumb way vs. the lean we have", of Seth's one-box criterion. `Vendor/Whole/Dec27/DefectClimb/TwoCubes.lean`, `RH.DefectClimb`, 6 theorems with `#print axioms`, standard axioms.
+
+**The criterion uses only partition functions, and those survive an exact blocking.** OpenAI's renormalisation group (`YM/RG/History.lean` in `.lake/ym_gap`) keeps the partition function of each cube of its family exactly (`History.partition_eq`). ym_gap has the doubling of two such cubes read at the bottom
+level (`FamilyDoubling.nativeDefect_eq_level0`). The box `L × (2L)³` of the criterion is not a cube, so it is put on cubes here: `SmallBox N β` holds exactly when `16 log Z(L⁴) − log Z((2L)⁴) < 1/80` for one `L ≥ 2` (`smallBox_iff_cubeDefect`). With two blocked cubes at one coupling the gap in units of the
+block does not depend on the block (`blocked_gap`).
+
+**The forms side by side.**
+
+| form | what blocking does to it | what is wrong with it as a target |
+|---|---|---|
+| `SmallBox`, read on the fine lattice at weak coupling | nothing is used | one number on a box of side `e^{cβ}`, every scale hidden |
+| `SmallBox` on two cubes, read at the bottom of an exact blocking | kept exactly | the two volumes have to share one bare coupling |
+| `SameTable.Purer` (this tree, the 27th) | bond moving gives up a free energy a site | the losses of two boxes have to agree to `1/L⁴` a site, which is the gap again (`BondMoving.D_sandwich_sharp`) |
+| `RatioCompression`, `HalfCompression` (`ChainOpen`) | compare Wilson's weight at two couplings, not the exact blocked weight | one inequality at every level |
+| the twist cost per scale (`WeakCoupling/ScaleSplit`) | additive over the scales, nonzero for `SU(2)`, zero for `U(1)` | no theorem here takes it to the gap |
+
+**A correction.** I had said that nobody has the fall of the coupling past the first `log β` doublings. For the coupling of an exact blocking OpenAI has it, at every level: `History.Transfer` (each block lowers it by `11 C/(24π²) · log(block)`, up to a bounded drift), `Running`, and `reaches` (level 0 is at `bar`). The
+floor of `WeakCoupling/NextSpacing` is for another quantity, the variance of a twist current in the original measure, and is not needed for that.
+
+**What is open.**
+1. One coupling for two volumes. Their bare coupling is tuned volume by volume (`PLAN.md` F6), so the exact identity compares two cubes at couplings that may differ, by at most twice the sum of the drifts (`FamilyDoubling.beta_sub_le`).
+2. The bottom. Their blocking stops at `bar > 650000` (`ReferenceCoupling.calibrated_bar_gt`), which is still weak coupling. Nothing bounds the two cubes there.
+
+**What it teaches.** The criterion is a poor thing to attack at weak coupling and a good thing to carry: it is made of the one quantity that blocking preserves. The work is at the bottom of the blocking, not at the top.
+
+**Triviality.** The inequalities are short, and `A`, `B` in `blocked_gap` are names for two partition functions. The content is that cubes are enough, which is what lets an exact blocking of cubes be used. OpenAI's modules are not at our pin, so the join to `partition_eq` is stated in words, not in Lean.

@@ -4408,6 +4408,8 @@ Carried along the plane it gives every link across the plane an axis, and the fl
 **What is not proved.** Confinement on the cube that grows with `β`, which is link 5, and so the mass gap at weak coupling. The first bound carries the volume to the fourth power. The second is itself a volume. Both count the room that every link needs, and the box without
 flux needs the same room. The next bound has to let the two cancel, and that asks for an estimate of `W/Z` that keeps `Z`.
 
+**Corrected in 10.102.** This is not a route to the gap: the argument would work for `U(1)` too, which has none at weak coupling.
+
 ### 10.99 The 27th, XXVII: how far apart a power of 2 and a power of 3 must be
 
 Tom: "prove the linear forms in logarithms bound for 2 and 3", "you're not going to find the answer yourself you're going to need to connect hte parts of what we have", and the Bolza surface (Wikipedia). `Collatz/CycleLog.lean`, `Collatz/LogFormAbc.lean` (11 theorems with `#print axioms`, standard axioms, built under memguard).
@@ -4458,3 +4460,14 @@ so twice the Weil form of every primitive `χ ≠ 1` is the sum over the two blo
 
 **What it teaches.** A complex character's trace formula uses a block and its mirror: the primes see `χ` only through `Re χ`.
 The root-number condition of the real case was this symmetry seen on one block.
+
+### 10.102 The 27th, XXX: which form of the open step to work on
+
+Tom: "is this the right way to do it seths work and maybe garbage", "does it restate the problem in a dumb way vs. the lean we have". `DefectClimb/TwoCubes.lean` (6 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The flux bounds are not the way.** Sections 10.93 and 10.98 use only that the group has a central element of order 2. So has `U(1)`, which has no gap at weak coupling in four dimensions. They stay as facts about small boxes.
+
+**Seth's criterion.** It asks one box to be nearly pure. Read at weak coupling it is a poor target: the box has a side exponential in `β` and one number hides every scale. But it is made of partition functions only, and OpenAI's blocking keeps those exactly. It can be put on two cubes, which is all their
+lattice has (`smallBox_iff_cubeDefect`), and then the gap it gives has a size in blocked units that does not depend on how fine the lattice is (`blocked_gap`). Our own bond-moving form of the 27th (`SameTable.Purer`) is the worse one: it throws away a free energy at each site and has to get it back.
+
+**Where that leaves the problem.** The coupling's fall from the fine lattice down to `bar` is OpenAI's theorem. Two things are open: the two volumes have to share one bare coupling, and at `bar`, above 650000, two cubes of the blocked theory have to pass. The mass gap is not proved.

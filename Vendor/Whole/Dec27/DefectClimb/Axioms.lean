@@ -12,6 +12,7 @@ import Vendor.Whole.Dec27.DefectClimb.TurnedPlane
 import Vendor.Whole.Dec27.DefectClimb.SlowCost
 import Vendor.Whole.Dec27.DefectClimb.TypicalFlux
 import Vendor.Whole.Dec27.DefectClimb.TypicalFlat
+import Vendor.Whole.Dec27.DefectClimb.TwoCubes
 
 #print axioms RH.DefectClimb.horizons_exp
 #print axioms RH.DefectClimb.defect_eq
@@ -228,3 +229,9 @@ import Vendor.Whole.Dec27.DefectClimb.TypicalFlat
 #print axioms RH.DefectClimb.cube_energy_typical
 #print axioms RH.DefectClimb.cube_energy_min
 #print axioms RH.DefectClimb.excess_typical
+#print axioms RH.DefectClimb.defect_le_cubes
+#print axioms RH.DefectClimb.cubeDefect_eq
+#print axioms RH.DefectClimb.boxDefect_le_cubeDefect
+#print axioms RH.DefectClimb.cubeDefect_le_excess
+#print axioms RH.DefectClimb.smallBox_iff_cubeDefect
+#print axioms RH.DefectClimb.blocked_gap
