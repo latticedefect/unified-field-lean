@@ -26,7 +26,7 @@ Dirichlet characters and the rank part of Birch and Swinnerton-Dyer are proved, 
 | Yang–Mills | the gap of the four-dimensional lattice, one rate for every size of box | **proved** for SU(2) at `β ≤ 2/5` and every SU(N) at `β ≤ 1/14` | `RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth` |
 | Yang–Mills | the same at weak coupling, and its transport along OpenAI's family (which runs above 650000) | **open: the open link** | `RH.OneBox.SmallBox`, `OneStepAbove`, `SmallExcess`; ym_gap's `RatioBaseAt` |
 | confinement | the twist costs area, the Wilson loop falls with area | **proved** at strong coupling, every SU(N), and from every coupling for the blocked SU(2) theory; open at weak coupling | `RH.ToricCode`, `blocked_flux_area` |
-| above rank 24 | the glue at rank `8k` as one object over all places | a candidate definition with two hypotheses; the table of the actual lattices is to be built | `RH.GlobalShtuka` |
+| above rank 8 | the glue at rank `8k` as one object over all places (hypothesis-free at ranks 2, 4, 8) | a candidate definition with two hypotheses; the table of the actual lattices is to be built | `RH.GlobalShtuka` |
 | light | the strength of light | enters in several exact places, is derived in none (`every_coupling`, `alpha_of_bound`, `prime_alphas`) | `Dec26/{LightCoupling,RunningElectron,JitterbugPhase,DiracTwistor}` |
 
 The blowups of Navier–Stokes announced this autumn are **claims**: nothing here proves or checks one.

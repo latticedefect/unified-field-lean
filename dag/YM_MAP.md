@@ -227,6 +227,7 @@ inputs as "hypothesis". The connected-group forms are live; groups with several 
 | 4D, strong coupling | a gap of the transfer spectra with one rate on every large torus, for `18 tanh β < 1` (`β < 0.0556`) | `ym_gap`: `StrongSlice.sliceRatio_strong` |
 | 4D, strong coupling | the area law for Wilson loops, for groups with a scalar centre element of prime order, while `121²(e^{2β} − 1) ≤ 1/2` (`β ≤ 1.7·10⁻⁵`) | `ym_gap`: `StrongAnimals.wilson_rect_area_law` |
 | 4D, `SU(N)`, each side `L`, `β ≥ 0` | the transfer operator has a simple top eigenvalue and a ratio `r < 1`, `r` depending on `L`; the partition function is `∑ λ_i^L`, `λ_i ≥ 0` | **in this tree**: `RH.TransferOperator.transfer_hasRatio`, `transfer_spectrum_nonneg` |
+| 4D, SU(2) at `0 ≤ β ≤ 2/5`, every `SU(N)` at `0 ≤ β ≤ 1/14`, every side `L ≥ L₀` | one spectral ratio for every volume: the widest range in force (2026-12-25) | **in this tree**: `RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth` |
 | 4D, `SU(N)`, small coupling, every side `L ≥ 1` | the transfer operator has the ratio `40(1 − e^{−4β})`, the same at every volume; below `1` for `0 ≤ β ≤ 1/160` | **in this tree**: `RH.TransferOperator.transfer_hasRatio_rate`, `uniformGap_small` |
 | 4D, `SU(N)`, `β ≥ 0`, **from one box** | if `1 − Z(2L₀,2L₀,2L₀,2L₀)/Z(L₀,2L₀,2L₀,2L₀)² < 1/80` for one `L₀ ≥ 2`, one ratio `e^{−δ}` at every side `L ≥ 2L₀`; the box holds for `β < 1/245760` | **in this tree**: `RH.OneBox.uniformGap_of_box`, `uniformGap_strong` |
 | 4D, one finite torus, any `β` | a gap that falls to 0 as the slice grows | `ym_gap`: `TripleJoin.slicePoincare_finite_volume` |
@@ -281,8 +282,9 @@ Gross–Waldspurger test of the Brandt weights (`compute/receipts/2026-10-26_gro
 ### 8.8 Next
 
 The operator is built in this tree (Tom, 2026-12-23: "Start the operator"), and `RatioBaseAt`'s counterpart there is
-`RH.TransferOperator.UniformGap N β`: one spectral ratio `e^{−δ}` for every side from some `L₀` on. It is proved for
-`0 ≤ β ≤ 1/160` (`RH.TransferOperator.uniformGap_small`, with the ratio `40(1 − e^{−4β})` at every side), and at any `β ≥ 0` it follows from `RH.OneBox.SmallBox N β`: one `L₀ ≥ 2` with
+`RH.TransferOperator.UniformGap N β`: one spectral ratio `e^{−δ}` for every side from some `L₀` on. It is proved for SU(2) at
+`0 ≤ β ≤ 2/5` and for every SU(N) at `0 ≤ β ≤ 1/14` (`RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth`, 2026-12-25; first for
+`0 ≤ β ≤ 1/160`, `RH.TransferOperator.uniformGap_small`, with the ratio `40(1 − e^{−4β})` at every side), and at any `β ≥ 0` it follows from `RH.OneBox.SmallBox N β`: one `L₀ ≥ 2` with
 `1 − Z(2L₀,2L₀,2L₀,2L₀)/Z(L₀,2L₀,2L₀,2L₀)² < 1/80` (`uniformGap_of_smallBox`). That box defect lies between `φ` and
 `u₊ + 2φ` (`RH.OneBox.fluxFrac_le_boxDefect`, `boxDefect_le`): `φ` the weight of odd electric flux through a plane in the
 thermal state of the box at temperature `1/L₀`, `u₊` the defect of the sector with no flux. So `SmallBox` asks electric

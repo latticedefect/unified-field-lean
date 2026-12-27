@@ -5,7 +5,7 @@ assumed beyond Lean's three standard axioms.
 
 A shtuka is the object behind the Langlands correspondence over function fields: a bundle changed at a few points, the
 change balanced, with Frobenius acting on it. Over the rational numbers no definition had been published. Here there is
-one: a lattice changed at one prime, balanced in degree with infinity as a place, with a Frobenius equation
+a candidate for one: a lattice changed at one prime, balanced in degree with infinity as a place, with a Frobenius equation
 (`RH.AbsoluteShtuka.AbsShtuka`, `RH.GlobalShtuka.GlobalShtuka`). It is built with no hypothesis at ranks 2, 4 and 8, at
 every prime where it can exist (`gaussShtukaInf`, `d4ShtukaInf`, `e8ShtukaInf`, `RH.HurwitzShtuka.doubling_run`), and its
 light, the part every step leaves alone, has its Galois representation at every rank `8k`
@@ -149,8 +149,8 @@ What that one boost is, each a theorem in [PlaneJoins](Vendor/Whole/Dec24/PlaneJ
   lattice two dimensions up, and a closed walk is an automorphism of it (`kneserReverse`, `Walk.plane`). The Hecke
   operators of the shtuka are the boosts of one Lorentzian lattice.
 - **The numbers count the steps.** At rank 16 the table of the genus is the count of Kneser steps between the actual
-  lattices, at every prime, and the shtuka of every such step exists with its map and no spectral hypothesis
-  (`nbr_eq_card_steps`, `lattice_absShtuka`). At rank 24 the Leech row of the table is realised by steps built from the
+  lattices, at every prime (`nbr_eq_card_steps`), and, given the table's Frobenius equation (`GlobalHolonomy`, a hypothesis at
+  rank 16), the shtuka of every such step exists with its map (`lattice_absShtuka`). At rank 24 the Leech row of the table is realised by steps built from the
   lattices, and each of Leech's 196560 shortest vectors is a step (`leech_row_steps`, `leech_norm4_steps`).
 - **It is the photon's black hole.** A step at `p` is an extremal hole, the photon's hole at `q = p²`, an extremal hole
   (`step_holes`); its rapidity `log p` is the Wick angle of that rung and the angle at which the hole's ergosurfaces touch
@@ -1216,8 +1216,8 @@ same object:
   T³ version satisfies the tree's locality theorem with a discontinuous velocity (`periodic_spike`). Ramanujan for the waves
   against the unitarity of the Bianchi IX universe: unitarity with the walls gives the strict first rung of Langlands' tower,
   `‖λ_p‖ < p + 1`, the walls excluding the vacuum (`lam_lt`); unitarity cannot climb, since `λ = q + ½` passes every rung's cover
-  bound (`vacuum_every_rung_not_ramanujan`); Born positivity at every rung gives Ramanujan (`rp_of_symPowBorn`), and for `k ≥ 2`
-  it is the existence of the symmetric-power state on `GL(k + 1)`, a named Prop. The waves are a ferromagnet: the Hecke step
+  bound (`vacuum_every_rung_not_ramanujan`); Born positivity at every rung is Ramanujan itself, restated
+  (`rp_of_symPowBorn`, `rp_iff_symPowBorn`), and asks for no symmetric-power lift. The waves are a ferromagnet: the Hecke step
   couples each lattice to its `p + 1` sublattices with weight `+1`, which gives the vacuum on top and the first rung
   (`waves_ferromagnet`); a ferromagnet with Lee–Yang zeros on the circle need not be Ramanujan (`ferromagnet_without_ramanujan`);
   Ramanujan is the absence of bound magnons along the tree of `p`-adic lattices (`tempered_iff`, `rp_iff_no_bound_magnon`).
@@ -1769,8 +1769,11 @@ what each proves and what each leaves open.
   the rank of an elliptic curve, and the central order of a Hecke wave that satisfies Ramanujan's bound, are the same residue
   of the densities at the primes (`RH.DensityFunctional.rank_residue`, `wave_rank_residue`).
 - **Quantum gravity at one point of space.** The chain from Einstein's equations to the Hecke waves is a theorem of 45
-  clauses (`RH.GravityLaw.Root.RootI`). Left: Ramanujan's bound and the zeros for the waves, and, for the classical limit,
-  Lindenstrauss's theorem (the escape of mass is a theorem, `noEscape`, and so is the symmetric square, `symSqEntire`).
+  clauses (`RH.GravityLaw.Root.RootI`). Since 26 December the square of the energy is the table's Laplacian less a quarter on every state
+  (`generator_sq`), and the walls are a clause (`RootI_quantised`). Left, four inputs (`RootIInputs`): Ramanujan's bound and the zeros for the waves
+  (the zeros exactly as strong as square-root cancellation in the wave's sum over primes, `waveZerosOnLine_iff_primeSum`), Lindenstrauss's theorem for
+  the classical limit, and the continuum of points on a circle (`ContinuumCore`). The escape of mass is a theorem (`noEscape`), and so is the
+  symmetric square (`symSqEntire`).
 - **The Yang–Mills mass gap.** OpenAI proved existence. Proved here: a gap uniform in the volume for SU(2) up to
   `β = 2/5` and for every SU(N) up to `β = 1/14` (`RH.PatchGap.uniformGap_two_fifths`,
   `RH.SpectralWeight.uniformGap_fourteenth`), a gap and an area law for the blocked theory from every coupling
@@ -1792,8 +1795,12 @@ what it needs if it is open.
 | Riemann hypothesis (Mathlib's `RiemannHypothesis`) | `RH.riemann_hypothesis` | OpenAI's proof of the extended Riemann hypothesis, ported |
 | Generalised Riemann hypothesis: no zeros of Dirichlet `L`-functions with real part above ½ | `RH.generalized_riemann_hypothesis` | grh-compact, a rewriting of Levent Alpöge's proof, ported |
 | Extended Riemann hypothesis for number fields | `RH.AlpogePortErh.erh` | Alpöge's proof, ported and matched to this project's statements |
+| Primes as even as the square root allows, in every number field: `|ψ_K(x) − x| ≤ C √x log² x` | `RH.NFExplicit.psiBoundK_all` | this project, on Alpöge's ERH |
+| The same in every arithmetic progression, one constant for every modulus, and the least prime in one at `K (φ(Q) log Q)²` | `RH.PrimesInAP.psiAP_bound_uniform`, `least_prime_AP_sharp` | this project, on the GRH above |
+| Square-root cancellation in the point counts of every elliptic curve over ℚ | `RH.CurveExplicit.curve_trace_sum_bound` | this project, on the Riemann hypothesis for `L(E, s)` |
 | Ramanujan bound for the supersingular Hecke family at every prime level | `RH.FltInputs.ramanujan_every_level` | this project, on Anthropic's Fermat's Last Theorem library |
 | The Kerr metric solves Einstein's vacuum equations | `RH.GravityLaw.KerrVacuum.kerr_isVacuum` | this project |
+| Hawking's radiation from the Kerr metric: the Planck law at `T = κ₊/2π`, neither of its two relations assumed | `RH.GravityLaw.Bogoliubov.hawking_metric` | this project |
 | The Laplacian on the modular billiard table has a complete basis of Hecke waves with `Re s = ½` | `RH.GravityLaw.WaveBasis.exists_waveBasis` | this project |
 | The 4D lattice gauge theory used here is OpenAI's Wilson lattice theory | `RH.OpenaiLawBridge` | this project, on OpenAI's Yang–Mills submission |
 | The completed symmetric-square `L`-function of every odd Hecke wave of the modular table is entire | `RH.GravityLaw.SymSqEntireProof.Shimura.symSqEntire` | this project, on OpenAI's ERH port and Alpöge's Dedekind functional equation |
@@ -1854,7 +1861,8 @@ Further results, by subject:
 
 ## What is open
 
-This is the frontier of the picture, in its own terms. Each item is a named Lean statement that is not yet a theorem.
+This is the frontier of the picture, in its own terms. Each item is a named Lean statement that is not yet a theorem, or what
+is left around one that has just been proved.
 The fuller account, with what each independent check found, is in [LIVE_PROOF.md](LIVE_PROOF.md) and in the record of
 the joins, [dag/plans/2026-12-23_missing_joins.md](dag/plans/2026-12-23_missing_joins.md).
 
@@ -1931,7 +1939,7 @@ large `η`.
   for: the flips and their entropy are uniform and the heat is not (`flips_not_heat`), and on the table a bound on the
   entropy does not bound the heat (`entropy_not_heat`).
 
-**4. The object above rank 24.**
+**4. The object above rank 8.**
 
 - The glue above rank 8 as one object over all primes and infinity (`RH.GlobalShtuka.GlobalShtuka`, a candidate
   definition; two hypotheses, `CountCL` and `DeligneDelta`, remain in its rank-16 picture). Its rank-`8k` table

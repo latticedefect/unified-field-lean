@@ -1762,7 +1762,7 @@ unimodular. So: `E8` at rank 10 (`e8_plane`); `E8 ⊕ E8` and `D16⁺` one latti
   a closed walk an automorphism of `L ⊕ U`. `rung_plane`: at every rung `8(k + 1)` and every prime.
 - **`nbr_eq_card_steps`**: the rank-16 table of the genus is the number of Kneser steps between the actual
   lattices, at every prime; `connected_lattices`; **`lattice_absShtuka`**: the absolute shtuka of every step of the
-  genus with its map and no spectral hypothesis. **`leech_row_steps`**, `leech_norm4_steps`: the Leech row on
+  genus with its map, given the table's Frobenius equation (`GlobalHolonomy`, a hypothesis at rank 16; corrected 2026-12-26). **`leech_row_steps`**, `leech_norm4_steps`: the Leech row on
   lattices; every norm-4 vector of Leech is a reflection step.
 - `boostU_wick`: the boost is the Wick rotation of a turn by `gd(log p)`, the Wick angle of the rung `q = p²`;
   `jitter_tau_sq`: the step of `E8` with the harmonic weight has Hecke eigenvalue the one at `p²`.
@@ -3500,6 +3500,7 @@ the cover bounds at every rung are equivalent to the first, and `λ = q + ½` sa
 (`vacuum_every_rung_not_ramanujan`). What goes higher is Born positivity: if the `k`-th symmetric power exists as a normalisable state (of a `GL(k + 1)`
 system, the `T^{k+1}` torus universe), its density gives the exponent `1/(2k)`, and all of them give Ramanujan (`rp_of_symPowBorn`). So the physics
 proves the number theory exactly when every rung's state exists: the missing arrow is the symmetric-power lift, now a named statement in the tree.
+(Corrected 2026-12-26: as written, `SymPowBorn` at every rung is Ramanujan's bound restated and needs no lift, `RH.ColeyProblems.rp_iff_symPowBorn`.)
 
 ### 10.64 The night of the 26th, II: the gravity waves as a ferromagnet
 
@@ -3769,7 +3770,7 @@ away from one cusp and one section, and the period six of the ladder is the six 
 Tom: "go after quantum unique ergodicity", after I named it among the open items of the proof path. `Vendor/Whole/Dec26/QUE/`, 20 theorems, standard
 axioms.
 
-**Where it stood.** `LimitsAreArea`, one of Root I's five open inputs, is equivalent to quantum unique ergodicity for the odd Hecke waves of the table,
+**Where it stood.** `LimitsAreArea`, one of Root I's four open inputs, is equivalent to quantum unique ergodicity for the odd Hecke waves of the table,
 and the no-escape half is proved (`noEscape`). Lindenstrauss's route was stated as Props in `LimitsAreArea/Lindenstrauss.lean` and nothing of it was
 proved. A search of the tree and Mathlib (an agent's found-table, read before any Lean) found the Hecke operators on the waves (`heckeOp`,
 `wave_coverSum`), the Kesten–McKay law, the ergodic billiard, a Haar model `haarSL` (a definition), and in Mathlib disintegration and ergodicity but no

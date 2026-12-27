@@ -66,9 +66,10 @@ folder is in `Vendor.lean`. The independent check is `notes/Root.verify.md` (thi
    properties) is written.
 2. It takes the wave operator of the DeWitt metric, with the walls as a boundary condition, as the quantisation of the constraint.
    The walls are derived from the real wall potential in `QuantumWalls` (`quantum_walls`, `dirichlet_walls`), slice by slice, in the
-   sector odd under the relabellings. That module was written after `RootI` and is not one of its clauses.
+   sector odd under the relabellings. That module was written after `RootI`; since 2026-12-26 `RH.GravityLaw.Root.RootI_quantised` states
+   the 45 clauses and `quantum_walls` together.
 3. That the high-energy states follow the classical bounces. That is `ClassicalLimit.QuantumUniqueErgodicity`, which follows from
-   two of the open inputs.
+   one open input, `LimitsAreArea` (`que_now`; `NoEscape`, the other, is proved).
 
 **The open inputs**: `RH.GravityLaw.Root.OpenInputs` (`Root/OpenInputs.lean:37`), eight fields. Three are proved: `edge`
 (`RH.GravityLaw.Root.waveEdge`, 2026-12-25), `no_escape` (`RH.GravityLaw.NoEscapeProof.noEscape`, 2026-12-25) and `symSq_entire`
@@ -100,7 +101,7 @@ or a theorem of a module with its own `Axioms/` file.
 | B4 | Completeness: the Dirichlet Laplacian on `L²(tile)` is self-adjoint, the Hecke waves are a complete basis, Weyl's law | **proved** | `HeckeWave.half`, `WaveBasis.waves_span`, `exists_waveBasis`, `wave_spectral_theorem`, `WeylLaw.table_weyl_law` (`lapOp_essentially_selfAdjoint`, `weyl_law`: `N(T)/T² → 1/24`, `weyl_remainder`). The even sector with Eisenstein series is not stated |
 | B5 | Evolution: a conserved positive inner product and a unitary evolution | **proved for every state of `L²` of the table** | `Root.exists_complete_family`, `evolution_complete` (`Root/Complete.lean`): a family of waves whose closed span is all of `L²` of the tile evolves in the time `log s` by a strongly continuous unitary group with a self-adjoint generator; `Evolution.waveOpC_eq`, `WaveFamily.field_solves`; `kg_const`, `kg_pos`. Left from the module's check, closed 2026-12-26: `generator² = hypLap − ¼` as an operator identity on all of `L²`, domains included (`RH.GravityLaw.Root.generator_sq`) |
 | B6 | The classical limit: equidistribution, or a trace formula over the closed orbits, or Mayer's determinant | **open on one input** | proved: `ClassicalLimit.odd_trace_formula` (a clause of `RootI`), `waves_and_cycles` (Mayer's operator is nuclear, the product of its two determinants is the Selberg zeta function, and the parameter of every odd wave is a zero of `det(1 + L_s)`), `determinants_not_entire`, `que_iff_limits`, and since 2026-12-25 `NoEscape` (`NoEscapeProof.noEscape`). Open: `LimitsAreArea`; with it `QuantumUniqueErgodicity` (`que_of_limitsAreArea`) |
-| B7 | The waves' arithmetic | **in part** | proved: `WaveRamanujan.wave_L_inputs` (`Λ` entire, `Λ(w) = −Λ(2 − w)`, an Euler product of degree two), `zeros_in_strip`, `multiplicityOne`, `symTrivial_one_wave`, `unterberger84_iff_ramanujan`. The Hecke operators as sums over the covers of the symmetry torus: `wave_coverAll`, `wave_cover_sum` (`CoverL.lean`: the sum of a wave over all covers is the wave times its `L`-function), `euler_pole_iff_horizon` (`CoverEuler.lean`), Hecke's multiplication law on the covers (`CoverMul.lean`). Open: three wave inputs of the table above (`RamanujanPetersson`, `WaveZerosOnLine`, `SymSqEntire`); the edge is proved |
+| B7 | The waves' arithmetic | **in part** | proved: `WaveRamanujan.wave_L_inputs` (`Λ` entire, `Λ(w) = −Λ(2 − w)`, an Euler product of degree two), `zeros_in_strip`, `multiplicityOne`, `symTrivial_one_wave`, `unterberger84_iff_ramanujan`. The Hecke operators as sums over the covers of the symmetry torus: `wave_coverAll`, `wave_cover_sum` (`CoverL.lean`: the sum of a wave over all covers is the wave times its `L`-function), `euler_pole_iff_horizon` (`CoverEuler.lean`), Hecke's multiplication law on the covers (`CoverMul.lean`). Open: two wave inputs of the table above (`RamanujanPetersson`, `WaveZerosOnLine`); the edge and `SymSqEntire` are proved |
 | B8 | The first step past one point: `N` coupled points | **proved at every finite `N`** | `ManyPoints.many_points`, `many_points_vacuum` (a self-adjoint Hamiltonian with discrete spectrum and a unique vacuum, decoupling as the coupling `e^{−2τ}` tends to `0`); with the couplings of the Gowdy metric, `Root.exists_gowdyFlow`, `freeFlow_waves`, `flow_decouples`; `Gowdy.gowdy_isVacuum_iff`, `points_decouple`. The continuum limit is §3 |
 
 **What stands between the tree and Root I with nothing left open:**
@@ -155,7 +156,7 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
 - The slab (`SlabDoubling.lean`, `FluxSwap.lean`, `SlabFlux.lean`): the flux sector is a sum of powers in both sides of the
   twist plane (`fluxZ_swap`), so doubling both raises the flux weight to the fourth power. Where `SmallBox N β` holds, with
   its box `L₀`: `fluxZ/boxZ ≤ (8/15)^{4^k}` on `2^k L₀ × 2^{k+1} L₀ × 2L₀ × 2L₀` (`flux_slab_of_smallBox`), an area law in the
-  twist plane at fixed thickness, for every `SU(N)` with a central `z² = 1`; no hypothesis for `β ≤ 1/20000`. A transverse side
+  twist plane at fixed thickness, for every `SU(N)` with a central `z² = 1`; no hypothesis for SU(2) at `β ≤ 1/8` and every SU(N) at `β ≤ 1/14`. A transverse side
   is the exact identity `1 − 2φ(2b) = (twisted purity/untwisted purity)(1 − 2φ(b))²` (`FluxBox.transverse_identity`); that
   ratio of purities is the missing input for the box whose four sides grow.
 - The block step carries the words (2026-12-25, `WeakCoupling/{SignedBlock, SignedTorus}.lean`): blocking with signs is exact for every pattern of signs
@@ -201,7 +202,7 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   light's share taken out: after it two turns take the same 0.04 to 0.05 from a twist at every side from 3 to 8, at `β = 8`, `32` and `128`; before it, 0.004 at the side 8 and `β = 8`. Open: a bound on that bite at every
   scale, and the same for the wall twist, which carries the whole running, 0.26 for a doubling, where this one carries 0.035.
   Turok's derivation set against this one (`WeakCoupling/OnePrinciple.lean`): the action as one square with one coupling, blind to the frame, acting on itself only through what does not commute, is
-  proved; the running is proved above the coupling 650000 and the gap at `β ≤ 1/8`; the stretch between is the open part, in his theory as in this one.
+  proved; the running is proved above the coupling 650000 and the gap at `β ≤ 2/5` (one small box at `β ≤ 1/8`); the stretch between is the open part, in his theory as in this one.
   The glued plaquettes are a Myers–Perry hole (`WeakCoupling/GluedHole.lean`): with each plane read as the plaquette `U = (r + ia)/√(r² + a²)`, `κ r + ½ = ∑ (½tr Uᵢ)²`, the area is
   `∏ (½tr Uᵢ)⁻²`, and one more plaquette is one more plane, two more dimensions (`temperature_is_plaquettes`, `glue_plane`). The hole keeps the traces only (`hole_is_blind`) and stands still
   under the Ricci flow; the drop is made of what it forgets, the plaquettes that do not commute. No step of the proof rests on this.
@@ -1232,3 +1233,13 @@ made; **PROVED** in Lean. The receipt's `RESULTS.md` has the numbers and control
   `CountCL` at odd primes. Started after those reported: `UniformSpeed` for the Gowdy couplings; a speed bound without the
   cut by the energy current; the lattice's first law with the flip as the heat (`Flip*`); the horizon's first law as the
   energy balance of the hole's Gowdy metric (`Thermo*`); the seven pieces of Shimura's integral.
+
+### 2026-12-26
+- FIX (Tom: "I also think the state is stale"): this page, `dag/STATE.md`, `dag/YM_MAP.md` and the README read against each other and the Lean.
+  The gap's range is `β ≤ 2/5` for SU(2) and `β ≤ 1/14` for every SU(N) everywhere now; `SymSqEntire` is off the open lists; the walls are a
+  clause (`RootI_quantised`); the classical limit rests on one open input. At rank 16 `RH.PlaneJoins.GenusSteps.lattice_absShtuka` takes
+  `GlobalHolonomy` as a hypothesis, which the README and the big picture had dropped. `SymPowBorn` at every rung is Ramanujan's bound restated
+  (`RH.ColeyProblems.rp_iff_symPowBorn`), not the symmetric-power lift.
+- PROVED: `RH.WaveExplicit.waveZerosOnLine_iff_primeSum`: the zeros of the waves on their line and square-root cancellation in the waves' sums over
+  primes are one statement, with no Ramanujan hypothesis. The input is restated, not lowered.
+- DECISION: Root I's open inputs are the four fields of `RootIInputs` (`openInputs_iff`).
