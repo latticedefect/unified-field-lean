@@ -4255,4 +4255,6 @@ heat of the doubled period is at most twice the heat of the single one (`purer_i
 `defB_le_of_near`); so the gap of the 4D `SU(2)` lattice at `β` follows from one inequality between box integrals per
 blocking step (`uniformGap_of_purer`), and the box that condenses is the one at the temperature `1/2^{K+1}` where the flow
 crosses from ultraviolet to infrared (`condenses_at_entry`). Tom's reading, carried: that crossover is the threshold below
-which a box carries mass and above which it is heat. Not here: the inequalities at weak coupling.
+which a box carries mass and above which it is heat. The inequalities are ym_gap's `CompressionAt` for this weight, and ym_gap proved (`D_sandwich_sharp`) that bounding the
+heat of bond moving from both sides cannot give them: they need the heat per site on two boxes to agree to the defect's
+scale, which is the gap itself. Not here: the inequalities at weak coupling.

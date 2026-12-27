@@ -40,6 +40,16 @@ comes within any factor of the constant weight), `Near`, `e₀`; `RH.OneBox.boxS
   impure than the small one at the boxes of the chain, then the box of side `2^{K+1}` of Wilson's theory has defect `< 1/80`
   (`condenses_at_entry`), `SmallBox 2 β` holds, and the 4D lattice has the uniform gap at `β`.
 
+**What ym_gap had, under other names** (read after this file was written). `YangMills.CompressionDoor.CompressionAt g R`
+(`P_β(2n) ≤ P_{Rβ}(n)`, open) is `Purer` for a map `R` of couplings, and `compression_iterate` is `chain`.
+`YangMills.BondMoving.D_add_vol` (a doubling defect does not see a free energy per site) is the direction of `sameTable_iff`
+in which additive heat cancels. `D_le_of_sandwich`, `D_sandwich_sharp`, `wilson_slack`: two-sided bond-moving bounds leave a
+slack equal to the volume, so `Purer` needs the free energies lost per site on the boxes `n⁴` and `n³ × 2n` to agree to
+`O(n⁻⁴)`, which is the gap itself (ym_gap's reading of the gap Ito and Seiler found in Tomboulis's 2007 interpolation). New
+here: the Migdal–Kadanoff weight itself in place of a coupling map, so that moving gives equality (`moved_eq`), and the
+descent proved at each `β` (`exists_entry`, `defB_le_of_near`), where ym_gap's `DescentAt` asks for it uniformly in the
+physical scale and is open.
+
 **Against `OneStepAbove`.** `OneStepAbove β₀` compares spectral ratios of transfer operators at every large side, with losses
 `1 − η` whose product is bounded below uniformly in `β`, and gives the gap for all `β ≥ β₀` at once. The hypothesis here is,
 for one `β`, `K` inequalities, each between four explicit finite-dimensional integrals (two box partition functions of the fine

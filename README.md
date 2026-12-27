@@ -1746,7 +1746,8 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   the defect (`sameTable_iff`, `purer_iff`). The flow from Wilson's weight reaches a weight within `e₀` of the constant, whose box is
   pure to `1536 e₀ < 1/80` (`exists_entry`, `defB_le_of_near`), so the gap of the 4D `SU(2)` lattice at `β` follows from `K`
   inequalities between explicit finite-dimensional integrals, one per blocking step (`uniformGap_of_purer`, `uniformGap_of_heat`), and
-  the box that condenses is the one at the temperature `1/2^{K+1}` of the crossover (`condenses_at_entry`). Open: those inequalities.
+  the box that condenses is the one at the temperature `1/2^{K+1}` of the crossover (`condenses_at_entry`). Open: those inequalities,
+  which are ym_gap's `CompressionAt` for this weight; its `D_sandwich_sharp` shows two-sided bond-moving bounds cannot give them.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

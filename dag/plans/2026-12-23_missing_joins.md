@@ -2725,6 +2725,17 @@ weight (`exists_entry`, from `mk_reaches`). So (`condenses_at_entry`, `smallBox_
 `2^{K−1−i} · 2`, then the box of side `2^{K+1}` of Wilson's `SU(2)` theory has defect `< 1/80`, `SmallBox 2 β`, and the uniform
 gap at `β`.
 
+**What was there, in ym_gap** (read after the module was written). `YangMills.CompressionDoor.CompressionAt`
+(`P_β(2n) ≤ P_{Rβ}(n)`, open) is `Purer` for a map of couplings, `compression_iterate` is `chain`, and
+`YangMills.BondMoving.D_add_vol` is the cancellation of additive heat in `sameTable_iff`. `D_le_of_sandwich` and
+`D_sandwich_sharp` (with `wilson_slack`) prove that two-sided bond-moving bounds leave a slack equal to the volume: `Purer`
+holds only if the free energy lost per site agrees on the boxes `n⁴` and `n³ × 2n` to `O(n⁻⁴)`, an exponentially small
+finite-size correction, which is the gap itself. ym_gap reads this as the gap Ito and Seiler found in Tomboulis's 2007
+interpolation, whose parameter depends on the box. So `Purer` is not proved by bond moving, and §59's step 4 (a bound on the
+heat of bond moving) is the step `D_sandwich_sharp` rules out for bounds of that shape. What is new here against ym_gap: the
+Migdal–Kadanoff weight in place of a coupling map, so moving gives equality (`moved_eq`), and the descent proved at each `β`,
+where `DescentAt` (uniform in the physical scale) is open.
+
 **Against `OneStepAbove` (step 3).** `OneStepAbove β₀` compares spectral ratios at every large side, with losses `1 − η`
 bounded below in product uniformly in `β`, and gives the gap at all `β ≥ β₀` together; asked past the entry it is false
 where the theory has a finite mass (`not_oneStepAll_of_finiteMass`). The hypothesis here is, at one `β`, `K` inequalities, each
