@@ -1066,6 +1066,13 @@ same object:
   sub-extremal, and over-extremal exactly when the period is not real (`overExtremal_iff_rho`). An indefinite form
   fails both (`not_hodgeHyp_indefinite`). This is the index, not the Hodge conjecture: that asks for cycles, and in
   codimension two or more on a simple CM abelian variety it is OpenAI's result 032, whose Lean is not on disk.
+- **The Hodge locus of the torus.** `NS(E_τ × E_τ)` has rank 3 for every `τ ∈ ℍ`, and 4 exactly when `τ` is
+  imaginary quadratic (`RH.CMTorus.HodgeLocus.hodge_locus`): the extra class is the graph of a multiplication that is
+  not an integer, which exists exactly when `aτ² + bτ + c = 0` (`exists_nonint_end_iff`, `endRank_of_isCM`,
+  `endRank_of_not_isCM`). Through the FLT body's uniformization these multiplications are the algebraic endomorphisms of
+  the Weierstrass curve of `τ` (`mem_endSet_iff_algebraic`, `nsRank_eq_four_iff_algEnd`). On the Gowdy family the locus
+  is where the torus's shape is imaginary quadratic (`gowdy_hodge_locus`); it holds the corners `ρ`, `i` and every
+  integral attractor of an over-extremal hole (`isImagQuad_attractor`), and misses `i·2^{1/4}` (`nsRank_sqrt`).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the

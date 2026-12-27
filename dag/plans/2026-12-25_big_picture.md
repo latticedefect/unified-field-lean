@@ -4770,3 +4770,14 @@ Tom: "what did the primes pileing up in hartnod", "and the twist are something",
 **What it says about the gap.** A gap is one `q > 1` that everything but the vacuum overspins (`gap_iff_over`). That is Ramanujan's bound in the glue: everything but the light is tempered.
 
 **What is not proved.** The gap for the whole step. Both files are about the part that turns the links, without the plaquettes of space. The hole's spin here is not the glueball's angular momentum.
+
+### 10.125 The 27th, LIII: the Hodge locus of the torus
+
+Tom: "Prove the Hodge locus", "Rank 3 to 4 jump exactly at imaginary-quadratic z; no codim ≥ 2 work", then "did you look for z". `CMTorus/{HodgeLocus, AlgebraicEnd}` (41 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The jump.** For every shape `τ` of the torus, `NS(E_τ × E_τ)` has rank 3, and 4 exactly when `τ` is imaginary quadratic (`hodge_locus`). The fourth class is the graph of a multiplication that is not an integer, and such a multiplication exists exactly when `τ` solves an integer quadratic (`exists_nonint_end_iff`, `endRank_of_isCM`).
+Searched for `z`, the FLT body had the curve itself: through its uniformization these multiplications are the algebraic endomorphisms of the Weierstrass curve of `τ` (`mem_endSet_iff_algebraic`, `nsRank_eq_four_iff_algEnd`).
+
+**Where it is.** The corners `ρ` and `i`, and every integral attractor, the CM point of an over-extremal hole (`isImagQuad_attractor`); not `i·2^{1/4}` (`nsRank_sqrt`). On the Gowdy family the locus is where the shape `Q + ie^{−P}` is imaginary quadratic (`gowdy_hodge_locus`).
+
+**What is not proved.** The cycles on the surface themselves (the divisor count `ℤ² ⊕ End` is cited), and anything in codimension two or more.

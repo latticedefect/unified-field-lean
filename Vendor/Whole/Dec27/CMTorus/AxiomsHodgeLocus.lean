@@ -1,0 +1,36 @@
+import Vendor.Whole.Dec27.CMTorus.HodgeLocus
+
+#print axioms RH.CMTorus.HodgeLocus.isPeriod_one
+#print axioms RH.CMTorus.HodgeLocus.isPeriod_self
+#print axioms RH.CMTorus.HodgeLocus.isPeriod_int
+#print axioms RH.CMTorus.HodgeLocus.mem_endSet_iff
+#print axioms RH.CMTorus.HodgeLocus.int_mem_endSet
+#print axioms RH.CMTorus.HodgeLocus.one_mem_endSet
+#print axioms RH.CMTorus.HodgeLocus.disc_neg
+#print axioms RH.CMTorus.HodgeLocus.isCM_iff_imagQuad
+#print axioms RH.CMTorus.HodgeLocus.isCM_of_mem_endSet
+#print axioms RH.CMTorus.HodgeLocus.mem_endSet_of_isCM
+#print axioms RH.CMTorus.HodgeLocus.exists_nonint_end_iff
+#print axioms RH.CMTorus.HodgeLocus.endSet_subset_int
+#print axioms RH.CMTorus.HodgeLocus.rat_smul_eq
+#print axioms RH.CMTorus.HodgeLocus.endRank_of_not_isCM
+#print axioms RH.CMTorus.HodgeLocus.linearIndependent_one_z
+#print axioms RH.CMTorus.HodgeLocus.endRank_of_isCM
+#print axioms RH.CMTorus.HodgeLocus.nsRank_eq_four_iff
+#print axioms RH.CMTorus.HodgeLocus.nsRank_eq_three_iff
+#print axioms RH.CMTorus.HodgeLocus.nsRank_three_or_four
+#print axioms RH.CMTorus.HodgeLocus.hodge_locus
+#print axioms RH.CMTorus.HodgeLocus.complexLinear_iff
+#print axioms RH.CMTorus.HodgeLocus.hodge_class_iff
+#print axioms RH.CMTorus.HodgeLocus.isImagQuad_rho
+#print axioms RH.CMTorus.HodgeLocus.isImagQuad_I
+#print axioms RH.CMTorus.HodgeLocus.nsRank_rho
+#print axioms RH.CMTorus.HodgeLocus.nsRank_I
+#print axioms RH.CMTorus.HodgeLocus.endSet_rho
+#print axioms RH.CMTorus.HodgeLocus.endSet_I
+#print axioms RH.CMTorus.HodgeLocus.isImagQuad_attractor
+#print axioms RH.CMTorus.HodgeLocus.nsRank_attractor
+#print axioms RH.CMTorus.HodgeLocus.not_isCM_sqrt
+#print axioms RH.CMTorus.HodgeLocus.nsRank_sqrt
+#print axioms RH.CMTorus.HodgeLocus.gowdy_hodge_locus
+#print axioms RH.CMTorus.HodgeLocus.corners_on_locus

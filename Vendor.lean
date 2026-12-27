@@ -13826,6 +13826,10 @@ import Vendor.Whole.Dec27.OwnTorus.Readings
 import Vendor.Whole.Dec27.OwnTorus.Axioms
 import Vendor.Whole.Dec27.CMTorus.CMTorus
 import Vendor.Whole.Dec27.CMTorus.Axioms
+import Vendor.Whole.Dec27.CMTorus.HodgeLocus
+import Vendor.Whole.Dec27.CMTorus.AxiomsHodgeLocus
+import Vendor.Whole.Dec27.CMTorus.AlgebraicEnd
+import Vendor.Whole.Dec27.CMTorus.AxiomsAlgebraicEnd
 import Vendor.Whole.Dec27.ClosedLine.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.Overspin
