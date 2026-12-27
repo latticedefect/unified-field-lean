@@ -4618,3 +4618,26 @@ zeros is `1/(∏ w · V₅) > 0` (`block_canonical4_five_pos`).
 **What it teaches, and what is open.** The ordering of the real zeros is what puts the window's measure inside the `m = 4`
 amplituhedron of its zeros. Positivity of the canonical form for six or more zeros is computed, not proved: it needs a dual
 triangulation for every `n`, the `m = 4` analogue of the dual fan.
+
+### 10.114 The 27th, XLII: `D₄` in `E8 ⊕ E8` and `D16⁺`, and `CountCL` is the Ikeda lift alone
+
+Tom: "Do the D₄ count", "Count D₄ frames in E8⊕E8 and D16⁺ in Lean; Ikeda stays cited". `EichlerProof/{D4Count, D4E8E8,
+D4D16, D4Theta}` (79 theorems, standard axioms, built under memguard).
+
+**The rank-16 node now has one cited input on the lattice side: the Ikeda eigenvalue.**
+- *The counts.* `E8 ⊕ E8` has `7257600` `D₄`-frames, and `D16⁺` has `2096640`. Both are counted the same way: the isometries
+  are transitive on adjacent pairs of roots, so the frames number 480 roots times 56 neighbours times the completions of
+  one pair. That last number is 270 for `E8 ⊕ E8` and 78 for `D16⁺`.
+- *The symmetry.* For `E8 ⊕ E8` it comes from the tree's certified reflection paths. For `D16⁺` it is signed permutations,
+  once the tree's frame `f` turns `D16⁺` into `±eᵢ ± eⱼ`.
+- *The consequence.* So the degree-4 theta series differ at `D₄` (`thetaFourDiffers`), and `CountCL` is equivalent to the
+  Schottky form's Hecke relation alone (`countCL_iff_schottkyEigen`).
+
+**What it teaches.**
+- *Where the lattices part.* They agree on everything a single root sees: the 480 roots and the 56 neighbours of each. They
+  part at the next step, in how an adjacent pair of roots completes to a `D₄`.
+- *The difference.* Per adjacent pair the gap is `270 − 78 = 192 = |W(D₄)|`, so the difference of the counts is
+  `480 · 56 · 192 = 5160960 = |W(D₈)|`. It is the factor multiplying the rank-one frames'
+  excess: `((τ(p) − 1)(1 + p + p² + p³) + p⁷ − p⁵) · 5160960` at every odd prime. At 3 that excess, `61848944640`, is
+  already a theorem.
+- *Open:* the Ikeda eigenvalue at `p ≥ 5`, cited.

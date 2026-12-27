@@ -13843,6 +13843,10 @@ import Vendor.Whole.Dec27.EichlerProof.FrameSum
 import Vendor.Whole.Dec27.EichlerProof.PerpQuadric
 import Vendor.Whole.Dec27.EichlerProof.Rank16Frames
 import Vendor.Whole.Dec27.EichlerProof.Rank16Schottky
+import Vendor.Whole.Dec27.EichlerProof.D4Count
+import Vendor.Whole.Dec27.EichlerProof.D4E8E8
+import Vendor.Whole.Dec27.EichlerProof.D4D16
+import Vendor.Whole.Dec27.EichlerProof.D4Theta
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea

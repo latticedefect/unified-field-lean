@@ -3628,3 +3628,46 @@ negative over random pieces of 6 to 9 nodes), so positivity needs a triangulatio
 `n = 6, 7` with every term positive inside, with `6`, `17`, `34` simplices at `n = 6, 7, 8`. A proof for every `n` needs that
 triangulation in closed form, or the projection formula `Ω₄ = Σ_v (⟨Z_v F₀⟩/⟨Y F₀⟩) Ω₃(P/v)` with the vertex figures, which on the
 moment curve are rational normal curves of degree `3`.
+
+## 84. The `D₄`-frames of `E8 ⊕ E8` and `D16⁺`: (S) proved, `CountCL` is the Ikeda input alone, 2026-12-27
+
+Tom: "Do the D₄ count", "Count D₄ frames in E8⊕E8 and D16⁺ in Lean; Ikeda stays cited". Lean:
+`Vendor/Whole/Dec27/EichlerProof/{D4Count,D4E8E8,D4D16,D4Theta}.lean` (6 + 25 + 42 + 6 theorems; `D4D16` written by an agent
+and read here), `RH.EichlerProof`, standard axioms.
+
+**What was there.**
+- `RH.WittRoots.AutE8` (`AutE8Coords`, `AutE8Data`, `AutE8Checks`, `AutE8`): `E8 ⊕ E8` as `ℤ⁸ × ℤ⁸` with `bZ = E₈ ⊕ E₈`; the
+  240 roots `R240` of each block (`root_split`, `mem_R240`); `emb`, `toR`, `mem_e8e8R`; reflections, the swap, `stabZ`, `Reach`;
+  the certified paths `paths8 k` with `ends k`, `chain k`, `reach_path`. Behind `level_zero` and `level_lo 1`: every root is
+  reached from the first simple root, and every root adjacent to it from the second, fixing the first.
+- `RH.WittRoots.D16Aut` (`AutD16.lean`): the frame `Fm`, `f_{2a} = e_{2a} ± e_{2a+1}`, in which `D16⁺` is the standard model.
+- `RH.WittSixteen.roots_480_of_goodLat`; `RH.CodeLadder.d16Gen`; §70's `rFrames`, `cartanD4`, `ThetaFourDiffers`,
+  `SchottkyEigen`, `countCL_of_schottky`, `schottkyEigen_iff_rankOne`.
+
+**The joins.**
+- *The generic count* (`cnt4_sum`, `comp_eq_sum`, `cnt4_eq`, `comp_equiv`, `adjN_equiv`, `rFrames_eq_cnt4`). The `D₄`-frames
+  of a lattice are those of its roots. If bijections of the roots keeping the form carry one adjacent pair to every other,
+  they number `|R| · |N(x₀)| · m(x₀, x₁)`, where `m` counts the completions of one pair.
+- *`E8 ⊕ E8`* (`exists_aut_pair`, `adj_c0`, `comp_c0c1`, `rFrames_e8e8_D4`). The tree's paths give transitivity on roots and
+  on adjacent pairs; each real isometry acts on `ℤ⁸ × ℤ⁸` (`eqvZ`). The kernel counts 56 and 270 at the first two simple
+  roots give `480 · 56 · 270 = 7257600`.
+- *`D16⁺`* (`roots_d16_std`, `aut_pair_D`, `adj_std`, `comp_std`, `rFrames_d16_D4`). `Fm` maps the 480 vectors `±eᵢ ± eⱼ`
+  into the roots of `latA d16Gen`: mod 2, `Fm(±eᵢ ± eⱼ)` is a sum of consecutive rows of `d16Gen`. There are 480 roots, so
+  this is onto. Signed permutations give transitivity on adjacent pairs, and `480 · 56 · 78 = 2096640`.
+- *(S) and `CountCL`* (`thetaFourDiffers`, `theta_D4_difference`, `countCL_of_ikeda`, `countCL_iff_schottkyEigen`,
+  `countCL_iff_rankOne`, `rankOne_three_value`). The difference is `5160960 = 2⁷ · 8! = |W(D₈)|`. So `CountCL` for the
+  lattices' own counts is equivalent to `SchottkyEigen`. As a count, it says the rank-one frames of Gram `p²D₄` of
+  `E8 ⊕ E8` exceed those of `D16⁺` by `((τ(p) − 1)(1 + p + p² + p³) + p⁷ − p⁵) · 5160960`. At `p = 3` this excess is
+  `61848944640`, a theorem.
+
+**Not here.** `SchottkyEigen` at `p ≥ 5`, the Ikeda lift of `Δ` to degree 4 (Chenevier–Lannes), stays cited. The rank-one
+frames of Gram `p²D₄` are not counted directly at any `p ≥ 5`.
+
+**What it teaches.** Both lattices have 480 roots and 56 neighbours per root. They separate at the second step, in how
+many ways an adjacent pair of roots completes to a `D₄`: 270 against 78. `270 = 27 · 10` is `E₇`'s 27 and `E₆`'s 10. `78`
+is `26 · 3`. Per adjacent pair the gap is `270 − 78 = 192 = |W(D₄)|`. So the `D₄` difference is
+`480 · 56 · |W(D₄)| = 5160960`, which is also `|W(D₈)|`.
+
+**Triviality.** The counts are of the actual frames `rFrames`, with Gram matrix `cartanD4`, and both agree with the record's
+independent Sage values. The transitivity comes from the tree's certified paths and from explicit signed permutations. The
+kernel `decide` runs only at one pair, over the 480 roots.

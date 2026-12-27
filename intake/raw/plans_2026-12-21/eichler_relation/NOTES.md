@@ -112,6 +112,8 @@ Quick tests at `p = 3`, building the neighbour's roots from the theorem's descri
 2. Both classes: done 2026-12-27 (`RH.EichlerProof.exists_stepA`, `genus_frames`, `frames_eigen`, `countCL_iff_frames`,
    `Rank16Frames.lean`; Witt is `RH.WittSixteen.wittRank16`). (H) and (I) are now one named statement, `SchottkyEigen`,
    explicit in `schottkyEigen_iff_rankOne` (`Rank16Schottky.lean`), and a theorem at `p = 3` (`schottky_three`).
-3. (S) by a kernel count.
+3. (S): done 2026-12-27 (`RH.EichlerProof.thetaFourDiffers`, `D4Theta.lean`): `r(E8 ⊕ E8, D₄) = 7257600`
+   (`rFrames_e8e8_D4`), `r(D16⁺, D₄) = 2096640` (`rFrames_d16_D4`), the Sage values above, by transitivity on adjacent root
+   pairs and kernel counts at one pair. `CountCL` is now equivalent to (I) alone (`countCL_iff_schottkyEigen`).
 4. (H), Andrianov's operator.
 5. (I) as a named open node.

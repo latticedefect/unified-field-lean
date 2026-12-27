@@ -1838,8 +1838,22 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
     times the `D₄` difference (`schottkyEigen_iff_rankOne`).
   - *At `p = 3` it is a theorem.* It follows from the tree's lattice count `4147200` (`schottky_three`), and the factor is
     `11984` (`rankOne_three`).
-  - *Inputs named:* (S) the `D₄` difference (`ThetaFourDiffers`; the record's Sage gives `7257600` against `2096640`) and
-    (I) the Ikeda eigenvalue (`SchottkyEigen`).
+  - *Inputs named:* (S) the `D₄` difference (`ThetaFourDiffers`, proved: next item) and (I) the Ikeda eigenvalue
+    (`SchottkyEigen`).
+- **The `D₄`-frames of `E8 ⊕ E8` and `D16⁺`, and `CountCL` from the Ikeda input alone.**
+  - *The two counts.* `E8 ⊕ E8` has `7257600 = 480 · 56 · 270` `D₄`-frames (`RH.EichlerProof.rFrames_e8e8_D4`) and
+    `D16⁺` has `2096640 = 480 · 56 · 78` (`rFrames_d16_D4`).
+  - *How they are counted.* If isometries carry one adjacent pair of roots to every other, the frames number
+    |roots| · |neighbours| · |completions of one pair| (`cnt4_eq`). For `E8 ⊕ E8` the isometries are the tree's certified
+    reflections (`RH.WittRoots.AutE8`: `level_zero`, `level_lo 1`). For `D16⁺` they are signed permutations of the
+    standard coordinates `±eᵢ ± eⱼ`, entered through the tree's frame `f_{2a} = e_{2a} ± e_{2a+1}` (`AutD16`). The tree's
+    480-root count identifies those coordinates with the lattice. The 56 and the 270 or 78 are kernel counts at one pair.
+  - *What separates the lattices.* Both have 480 roots and 56 neighbours per root. They differ only in how an adjacent
+    pair completes to a `D₄`: 270 against 78. That gap, 192, is `|W(D₄)|`, and the difference of the counts is `480 · 56 · 192 = 5160960`.
+  - *(S) is a theorem* (`thetaFourDiffers`). So `CountCL` for the lattices' own counts is equivalent to the Ikeda input
+    alone (`countCL_iff_schottkyEigen`). Explicitly, the rank-one frames of Gram `p²D₄` of `E8 ⊕ E8` exceed those of
+    `D16⁺` by `((τ(p) − 1)(1 + p + p² + p³) + p⁷ − p⁵) · 5160960` at every odd prime (`countCL_iff_rankOne`). At `p = 3`
+    the excess is `61848944640`, a theorem (`rankOne_three_value`).
 
 **Classical theorems that had no Lean proof.**
 
