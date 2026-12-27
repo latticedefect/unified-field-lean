@@ -13792,6 +13792,11 @@ import Vendor.Whole.Dec27.PurityStep.PurityStep
 import Vendor.Whole.Dec27.DefectClimb.Climb
 import Vendor.Whole.Dec27.DefectClimb.QuarkPair
 import Vendor.Whole.Dec27.DefectClimb.Axioms
+import Vendor.Whole.Dec27.BW32Clifford.Cube
+import Vendor.Whole.Dec27.BW32Clifford.KochVenkov
+import Vendor.Whole.Dec27.BW32Clifford.ConstructionD
+import Vendor.Whole.Dec27.BW32Clifford.Hadamard
+import Vendor.Whole.Dec27.BW32Clifford.Seam
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea

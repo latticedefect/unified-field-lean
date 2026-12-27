@@ -2661,3 +2661,35 @@ weight `n` in its theta series and an extra `e^t` in its kernel.
 `f` from Alpöge's ERH proof; the Euler factors are matched at every prime through the inertia surjectivity. The `P` are built
 from OpenAI's factors but certified as Alpöge `IsEulerFactor`s, and `f` is his. `psiBlock_equiv` uses the order theorem at
 every zero; `reindex_gGen` is a relabelling. `Fser`'s two terms are not both nonzero for any `χ`.
+
+## 58. BW₃₂ is the tree's rootless lattice, and its 5-qubit Clifford symmetry, 2026-12-27
+
+Tom: "do some reaserach on the" (a note on `Aut(BW₃₂)` and `Aut(Q₃₂)`), "I feel our lean work is light on the 32d but its special
+potentially the max it holomonys too before restarting the fractal", "make sure to pull literature", "why are we running pari", "it's
+known", "so why not prove it lean without certs", "so do that". Lean: `Vendor/Whole/Dec27/BW32Clifford/{Cube, KochVenkov,
+ConstructionD, Hadamard, Seam}.lean`, `RH.BW32Clifford`, 103 theorems, 11 with `#print axioms`, standard.
+
+**What was there.** `RH.RootlessRungs.glueL`, `L32rm`, `L32qr`, `rootless32_rm` (Koch–Venkov's `Λ(C)` for `RM(2, 5)` and `QR(31)`);
+`RH.RootlessCount.shell_ncard` (146880 in three shells); `RH.ThetaEveryRank.rootless32`, `rootless_theta` (`Θ_BW`);
+`RH.HoleToLine.bwLock_on_line` (the 3617 lock on the line); `RH.CodeDescent.RMc`, `rm_dual`, `rm_middle_doublyEven`, `plotkin`; the
+four-copy lattice `RH.InversionPath.four_e8_lattice`, with a quick test (`plans_2026-12-24/inversion_path/scratch/four_fold.py`) that it
+is `RM(1, 5) + 2RM(3, 5) + 4ℤ³²` on the cell `2⁵` (`x = p + 8i`). Open in the record: "naming the plaquette tower as Barnes–Wall", "a
+definition of the Barnes–Wall lattice in the tree to compare with". Nothing on the Clifford group or the qubits.
+
+**The joins.**
+- *Construction D is `L32rm`.* `J_bwD`: `J_k(bwD) = L32rm` for every `k`, `J_k = X_{e_k} + Z_{e_k} = √2 h_k`. Forward: `J_k(lift a + 2e)`
+  splits by whether the affine word `a` involves `x_k` (the derivative of `a` is a constant); backward (`J_split`): for `y mod 2 = c ∈
+  RM(2, 5)` and `4 ∣ Σ y`, `J_k y = lift (∂_k c) + 2e` with `e mod 2 ⊥ RM(1, 5)`, using `c (x + e_k) c(x) = c + c ∂c`, `RM(2) ⊥ RM(1)`,
+  `RM(2) ⊥ RM(2)` and the derivative of an affine word being constant; the leftover `b_ℓ Σ f` vanishes because `RM(2, 5)` is doubly even.
+- *The parabolic Clifford group on every `Λ(C)`.* `glueL_perm`, `glueL_sign`: `Aut(C) ⋉ C` acts by signed permutations. At `RM(2, 5)` it is
+  Nebe–Rains–Sloane's generators (1) and (2): `diag_mem` (all `q ∈ RM(2, 5)`), `agl_mem` (`RMc_comp_aff`: affine substitution keeps the
+  degree), the Pauli group with its rule and `pauli_faithful`.
+- *The Hadamard from the join at two qubits.* `hh (J₁ d) = J₀ d`, so `h ⊗ h` maps `J₁(bwD) = L32rm` onto `J₀(bwD) = L32rm` (`hh_mem`):
+  the one generator outside the parabolic subgroup needs nothing but Construction D read through two different qubits.
+- *The flag.* `J_comm`: the `J_k` commute; with `L32rm = J_k(bwD)` for each `k` this gives `J_k(L32rm) = J₀(L32rm)` (`flag_eq`), a canonical
+  `√2·BW₃₂` fixed by the Pauli group (`J_k X_k = Z_k J_k`) and by `h ⊗ h` (it commutes with `J₂`), proper (`ones_not_flag`).
+
+**Not here.** `|Aut(BW₃₂)| = 2³¹·3⁵·5²·7·17·31` and `Aut = 2₊^{1+10}.Ω⁺(10, 2)` are cited (catalogue `KV32RM`, Nebe–Rains–Sloane), not
+proved; the transitivity on the 146880 was checked in GAP from these generators, not in Lean. `four E8 A = bwD` in Lean (it would name the
+plaquette tower Barnes–Wall at rank 32; the quick test says it holds with `x = p + 8i`). `L32qr ≇ L32rm` (catalogue: `Λ(QR)`,
+`|Aut| = 2²¹·3·5·31`). Quebbemann's `Q₃₂` (2-modular, minimum 6, `|Aut| = 207360`, not solvable: an `A₆` factor) is not in the tree.

@@ -1749,6 +1749,17 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   The glue field does the same if its one step holds, a named hypothesis that is open at weak coupling (`glue_climb`, from `OneStepAbove`). On the tree's lattice a quark now has its operator and, for every configuration of links, its propagator
   (`RH.QuarkPair.dirac_invertible`); the way back is the mirror of the way there, so a quark and antiquark of the pion's kind have a signal that is a sum of squares, at least as large as any other pair's after every average over the links
   (`pion_dominates_average`), and its sum over the lattice is the condensate over the quark's mass (`pion_sum_rule`). No mass of a pion follows from this: that needs the condensate and the decay with distance, which are not proved.
+- **BW₃₂ is the tree's rootless lattice, with its 5-qubit Clifford symmetry.** Construction D on the Reed–Muller codes,
+  `RM(1, 5) + 2RM(3, 5) + 4ℤ³²`, turned by `X + Z` on any one qubit (`√2` times the Hadamard gate), is exactly Koch and Venkov's
+  `L32rm`, glued from `RM(2, 5)` (`RH.BW32Clifford.J_bwD`): the rank-32 lattice whose 146880 vectors the tree counted and whose 3617
+  lock it put on the line is the Barnes–Wall lattice. Every permutation of the coordinates that keeps the code, and every sign change
+  along a codeword, is a symmetry of every Koch–Venkov lattice (`glueL_perm`, `glueL_sign`); at `RM(2, 5)` these are the parabolic part
+  of Nebe–Rains–Sloane's Clifford group: the 5-qubit Pauli group, faithful, with the commutation rule of `2₊^{1+10}`, the diagonal
+  Clifford gates `(−1)^{q(x)}` for every `q ∈ RM(2, 5)`, and `AGL(5, 2)`. The two-qubit Hadamard `h ⊗ h = J₀J₁/2` is a symmetry because
+  the identity holds at two qubits, `h ⊗ h (J₁d) = J₀d` (`hh_mem`); it exchanges `X` and `Z`. `J₀(L32rm)` is a copy of `√2·BW₃₂` strictly
+  between `2L32rm` and `L32rm`, the same for every qubit and fixed by the Pauli group and by `h ⊗ h` (`flag_eq`, `flag_pX`, `flag_hh`,
+  `ones_not_flag`). All of it from degree on the cube, with no computed certificate. The tree's `L32qr` has the same theta series and
+  is not BW₃₂ (the catalogue's `Λ(QR)`, `|Aut| = 2²¹·3·5·31` against `2³¹·3⁵·5²·7·17·31`; the orders are the catalogue's, not proved here).
 
 **Classical theorems that had no Lean proof.**
 

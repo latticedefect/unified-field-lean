@@ -4207,3 +4207,32 @@ Alpöge's `L(ρ_ψ, s)`, the copies indexed by the matrix entries of `ψ`'s mode
 
 **What it teaches.** The operator decomposes as the regular representation does, `⊕_ψ ψ(1)² · A_ψ`, with `A_ψ` Alpöge's. The
 two Artin theories are one at every prime because inertia upstairs maps onto inertia downstairs.
+
+### 10.88 The 27th, XVI: BW₃₂ named, and its five qubits
+
+Tom: "I feel our lean work is light on the 32d but its special potentially the max it holomonys too before restarting the fractal",
+"so why not prove it lean without certs". `BW32Clifford/{Cube, KochVenkov, ConstructionD, Hadamard, Seam}` (103 theorems, 11 with
+`#print axioms`, standard axioms, built one at a time under memguard).
+
+**The rank-32 lattice the tree already had is the Barnes–Wall lattice.** The tree built `L32rm` by Koch and Venkov's glue from the code
+`RM(2, 5)`, counted its 146880 shortest vectors and put its 3617 lock on the line. Construction D, the classical description of `BW₃₂`,
+is `RM(1, 5) + 2RM(3, 5) + 4ℤ³²`. Turned by `X + Z` on any one of the five qubits, it is `L32rm` exactly (`J_bwD`). The proof is degree
+on the cube: a derivative lowers it, a product with an affine word raises it (`deriv_mem`, `aff_mul_mem`), codes of total degree below
+5 are orthogonal (`sum_mul_eq_zero`), and `RM(2, 5)` is doubly even.
+
+**Its symmetry is five qubits.** The 32 coordinates are the points of `F₂⁵`, five bits. Translating the points is a Pauli `X`, a sign
+`(−1)^{b·x}` a Pauli `Z`; they preserve `L32rm` and obey `X_a Z_b = (−1)^{a·b} Z_b X_a`, faithfully: the extraspecial group `2₊^{1+10}`
+(`pX_pZ`, `pauli_faithful`). The code the lattice is glued from is the diagonal of the Clifford group: every word of `RM(2, 5)`, a
+quadratic form plus an affine part, is a sign change that preserves it (`diag_mem`), and `AGL(5, 2)` permutes it (`agl_mem`). The one
+generator left, the Hadamard on two qubits, needs no new work: since `L32rm` is Construction D through qubit 1 and also through qubit 0,
+`h ⊗ h` takes the one to the other (`hh_mem`).
+
+**What it teaches.** The three shells the tree counted, `(±1³²)`, `(±4², 0³⁰)`, `(±2⁸, 0²⁴)`, are the coordinate picture of a single
+orbit: the signed permutations keep each shape, and the Hadamard moves between them (computed in GAP: one orbit of 146880, under a group
+of order `2³¹·3⁵·5²·7·17·31`, the catalogue's `|Aut BW₃₂|`). Its twin `L32qr` has the same theta series and a group 5·10⁷ times smaller.
+On "the max": at 32 the Barnes–Wall tower is extremal for the last time (it meets the extremal minimum at ranks 4, 8, 16 and 32;
+at 64 and 128 it falls below, minimum 8 against 10 and against 12), while its symmetry stays the uniform Clifford group at every rank, with the
+exceptional jump at 8, not 32. The `√2` copy `J₀(L32rm)` fixed by the whole Pauli group is the same through every qubit (`flag_eq`).
+Reading, not Lean: `Ω⁺(10, 2)` is `SO(5, 5)` mod 2 and the 32 coordinates are its spinors, `16 + 16`; the octonionic planes whose
+holonomy runs `Spin(9), Spin(10), Spin(12), Spin(16)` in dimensions 16, 32, 64, 128 end at 128, where `e₈ = so(16) ⊕ 128` and the 128
+half-spin weights are `E₈`'s glue roots (`H4Fold.sre_roots_perm`): the tower closes back on `E₈` at 128, one four-copy step past 32.
