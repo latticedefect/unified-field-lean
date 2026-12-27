@@ -1,7 +1,7 @@
 """The Cambrian explosion, in life and in mathematics: one ribbon of time, read twice.
 
 The viewer comes away with a shape: a very long quiet line and then a burst, first for life, then, on the same ribbon with the years
-changed, for six famous questions. The film opens on the burst itself, runs the ribbon back to the single cells, and comes forward to the
+changed, for seven famous questions, one of them answered a generation ago. The film opens on the burst itself, runs the ribbon back to the single cells, and comes forward to the
 burst again. Then one zoom into the last sliver of the same ribbon, from a billion years to two centuries, and another, from two centuries
 to eight weeks; both are drawn to scale, from the dates.
 
@@ -10,6 +10,12 @@ Claims:
 - the Cambrian explosion, about 540 million years ago, produced most animal body plans still alive -> classical
 - the years the questions were asked: Riemann 1859; Birch and Swinnerton-Dyer 1965; abc 1985 (Oesterlé, Masser); Beal 1993; Yang–Mills
   existence and Navier–Stokes as Clay problems 2000 -> classical; "more than a century and a half": the counter runs from 1859 to 2026
+- Poincaré asked it in 1904: a closed three-dimensional space in which every loop can be pulled shut is the three-sphere; Perelman's three papers,
+  November 2002 to July 2003, prove it with Richard Hamilton's Ricci flow (and surgery, not said here) -> classical; of the seven questions shown it is
+  the only one answered before 2026
+- the space of beat 4: a rotationally symmetric three-dimensional space, each circle standing for a sphere, and its Ricci flow, computed in `prepare` by the
+  solver of p3_ricci; it rounds off without pinching (its narrowest place is 0.75 of its shoulder at the start, gone half way) and vanishes at 0.274; the eye
+  moves closer as it shrinks -> computed; the loops are drawn on the surface that stands in for it
 - Yang–Mills existence, OpenAI, 28 October 2026 -> intake/raw/yangmills_ym/submissions/openai-20261028
 - the Riemann hypothesis, Levent Alpöge, 20 November 2026, certified by the Lean FRO and the Mathlib Initiative -> CLAUDE.md;
   leanprover-community.github.io/blog/posts/riemann-hypothesis
@@ -20,8 +26,10 @@ Claims:
 - the animals and the branching are drawings, not a phylogeny -> schematic drawing
 Changed from the last cut: Fermat's last theorem no longer falls this year (it fell in 1994); each question is a line from the year it was
 asked to the day it fell, to scale; the claimed one is drawn as claimed; the burst is shown by a true zoom from two centuries to eight weeks.
+Poincaré (26 December, Tom: "you missed the poinclair in the intro"): his line, 1904 to 2003, his question and Perelman's flow, and his place in the middle of the ring.
 Refined 26 December: opens on the burst; Fermat's line is gone (nobody said what it was, and it was older than "the oldest of them").
 """
+import os
 from kit import *
 from engine import cue as word_at
 
@@ -31,8 +39,11 @@ BEATS = [
     "For about three billion years before that, it had stayed small and simple: single cells, dividing. Then, in what was geologically an instant, most of the body plans we still see today appeared together. It's called the Cambrian explosion.",
     ("Mathematics has just had one.", 1.6),
     ("Here are some of its most famous questions, each a line from the year it was asked. They sat open for decades. The oldest of them, about the prime numbers, waited more than a century and a half.", 0.4),
+    ("Only one of them had ever fallen. In nineteen oh four, Henri Poincaré asked: if a closed space of three dimensions lets every loop be pulled "
+     "shut, must it be a sphere? Almost a century later, Grigori Perelman proved it must, with a flow that rounds space off. Keep that flow in "
+     "mind. It comes back.", 0.5),
     ("Now look closely at the end of the line, at this autumn.", 0.4),
-    ("In about eight weeks, one after another, they gave way.", 1.4),
+    ("In about eight weeks, one after another, the rest gave way.", 1.4),
     "Nearly all of them came with a proof written out in full, so that a computer could check every single step. The claim about fluids is still being checked by experts.",
     "In this series, we'll take them all at face value. What do they say? How were they proved? And why do they seem to be talking to each other?",
 ]
@@ -315,12 +326,13 @@ def _day(m, d):
 
 
 # name, asked, settled, height above the ribbon, colour, day label
-QS = [('Yang–Mills exists', 2000, _day(10, 28), 4.95, PURPLE, '28 October'),
-      ('the Riemann hypothesis', 1859, _day(11, 20), 4.10, BLUE, '20 November'),
-      ('Navier–Stokes', 2000, _day(11, 20), 3.25, RED, '20 November'),
-      ('abc', 1985, _day(12, 7), 2.40, TEAL, '7 December'),
-      ('Beal', 1993, _day(12, 14), 1.55, GOLD, '14 December'),
-      ('Birch and Swinnerton-Dyer', 1965, _day(12, 19), 0.70, GREEN, '19 December')]
+QS = [('Yang–Mills exists', 2000, _day(10, 28), 4.32, PURPLE, '28 October'),
+      ('the Riemann hypothesis', 1859, _day(11, 20), 3.58, BLUE, '20 November'),
+      ('Navier–Stokes', 2000, _day(11, 20), 2.84, RED, '20 November'),
+      ('abc', 1985, _day(12, 7), 2.10, TEAL, '7 December'),
+      ('Beal', 1993, _day(12, 14), 1.36, GOLD, '14 December'),
+      ('Birch and Swinnerton-Dyer', 1965, _day(12, 19), 0.62, GREEN, '19 December')]
+PO = (1904.0, 2003.3, 5.06, PINK)                          # Poincaré's question and Perelman's answer (November 2002 to July 2003): asked, answered, height, colour
 W0, W1 = (1825.0, 2047.0), (_day(10, 14), _day(12, 31))      # the two windows of years
 
 
@@ -341,18 +353,135 @@ def ring_place(i, k=1.0):
     return a, 8 + 3.5 * k * math.cos(a), 4.55 + 2.85 * k * math.sin(a)
 
 
+def prepare(work):
+    """The space of beat 4: two balls joined by a wide neck, and its Ricci flow, computed by the solver of p3_ricci. It rounds off and never pinches."""
+    path = data_path(work, 'p1_burst.npz')
+    if os.path.exists(path):
+        return
+    from sec import p3_ricci as R
+    d, R1, R2, neck, n = 0.95, 1.0, 0.80, 0.55, 121
+    Z = np.linspace(-d - R1, d + R2, 8001)
+    ball = lambda c, q: np.sqrt(np.clip(q * q - (Z - c) ** 2, 0, None))
+    r = np.maximum(np.maximum(ball(-d, R1), ball(d, R2)), np.where(np.abs(Z) < d, neck, 0.0))
+    z, r = R._soften(*R._even(Z, r, 181)[:2], 150)
+    z, r, L = R._even(z, r, n)
+    run = R.neck_flow(R._poles(r.copy(), L / (n - 1)), L)
+    z = [R._profile(psi, L) for _, psi, L in run]
+    np.savez(path, t=np.array([q[0] for q in run]), z=np.array([a - a[-1] / 2 for a in z]), r=np.array([q[1] for q in run]))
+
+
+@lru_cache(maxsize=1)
+def lump():
+    return dict(np.load(data_path(workdir(), 'p1_burst.npz')))
+
+
+def poincare(fig, ax, t, B, X, a, ring, end):
+    """Beat 4: the one line that had already ended. Loops are pulled shut on a lumpy space, the flow rounds it off, and the point it shrinks to is
+    the end of the line. Returns how much of the light it takes from the other lines."""
+    asked, done, dy, col = PO
+    y = BASE + 0.24 + dy * 1.22
+    c_only, c_04, c_if, c_loop, c_shut, c_must = (cue(B, 4, w) for w in ('Only one', 'In nineteen', 'if a closed', 'lets every', 'pulled', 'must it'))
+    c_cent, c_per, c_flow, c_keep, c_back = (cue(B, 4, w) for w in ('Almost a', 'Grigori', 'with a flow', 'Keep that', 'It comes'))
+    s3, open_ = B.s(3), cue(B, 3, 'They sat')
+    sweep = float(np.interp(t, [s3 - 0.2, s3 + 0.9, cue(B, 3, 'each a line'), cue(B, 3, 'asked') + 0.3, open_ + 1.7], [1825, 1861, 1955, 2000, 2026.8]))
+    if sweep < asked:
+        return 0.0
+    here = at(t, c_only - 0.15, 0.6) * (1 - at(t, B.e(4) - 0.5, 0.7))
+    c_him, c_fell = cue(B, 4, 'Henri') - 0.2, cue(B, 4, 'ever fallen')
+    ball = at(t, c_him, 0.6) * (1 - at(t, B.e(4) - 0.5, 0.5))
+    old = at(t, cue(B, 3, 'The oldest') - 0.1, 0.6) * (1 - at(t, c_only - 0.2, 0.5))
+    la = a * (1 - 0.7 * old) * (1 - ring)
+    x0_, x1_ = X(asked), X(min(sweep, done))
+    land = c_back + 0.25                                               # the space has shrunk to a point, and the point is the end of the line
+    if la > 0 and x1_ > -0.5:
+        ax.plot([max(-0.2, x0_), x1_], [y, y], color=mix(DIM, col, 0.55 + 0.45 * here), lw=5 + 2 * here, alpha=la, solid_capstyle='butt')
+        ax.plot([x0_], [y], 'o', color=col, ms=10, alpha=la)
+        ax.text(x0_ - 0.08, y + 0.38, "Poincaré's conjecture", color=WHITE, fontsize=23, ha='left', va='center', alpha=la * ease((sweep - asked) / 4))
+        if sweep > done:
+            glowdot(ax, X(done), y, YELLOW, la, ms=15 + 12 * math.exp(-1.5 * max(0.0, t - land)) * (t > land), r=4)
+            for age in ((t - land) / 1.2, (t - c_fell) / 1.6):
+                if not 0 < age < 1:
+                    continue
+                draw_burst(ax, X(done), y, min(1.0, 1.3 * age), 1 - ease((age - 0.6) / 0.4), s=0.30, creatures=False, k=0.7)
+        q = min(1.0, max(0.0, (t - c_cent + 0.1) / (c_per - c_cent + 0.3)))      # the years it waited
+        if q > 0:
+            glowdot(ax, lerp(x0_, X(done), q), y, WHITE, here * (q < 1), ms=12)
+        ax.text(X(done) + 0.36, y, 'Perelman, 2003', color=YELLOW, fontsize=23, ha='left', va='center', alpha=la * here * at(t, c_per - 0.1, 0.5))
+        ax.text(x0_ + 0.25, y - 0.42, '1904', color=GREY, fontsize=22, ha='center', va='center', alpha=la * here * at(t, c_04 - 0.1, 0.5))
+    for i, (_, y_asked, _, dy_, col_, _) in enumerate(QS):                 # a light runs along each of the others to today, and finds no end
+        u = (t - c_only - 0.10 * i) / 2.1
+        if 0 < u < 1:
+            yy = BASE + 0.24 + dy_ * 1.22
+            glowdot(ax, lerp(X(y_asked), X(2026.8), ease(u)), yy, mix(col_, WHITE, 0.6), a * min(1, 5 * (1 - u)), ms=11, r=3, zorder=5)
+    if ball > 0:
+        from sec import p3_ricci as R
+        d = lump()
+        flow = min(1.0, max(0.0, (t - c_flow + 0.1) / (land - 0.45 - c_flow)))
+        k = (1 - (1 - flow) ** 2.2) * (len(d['t']) - 2)                     # quickly at first, slowly at the end, where it gets round
+        i = int(k)
+        z, rr = (d[w][i] + (k - i) * (d[w][i + 1] - d[w][i]) for w in 'zr')
+        come = ease((t - c_him) / 2.6)                                    # it grows out of the year the question was asked
+        go = ease((t - land + 0.45) / 0.45)                              # the last of it runs to the end of the line
+        big = 1.75 * (float(d['r'][0].max()) / max(0.05, float(rr.max()))) ** 0.80     # the eye moves closer as it shrinks
+        cx, cy = lerp(lerp(x0_, 8.0, come), X(done), go), lerp(lerp(y, 3.75, come), y, go)
+        sc = big * come * (1 - 0.97 * go)
+        rot = rot3(0.36 + 0.10 * math.sin(0.5 * t), 0.36, 0.0)
+        bx = cam(fig, zorder=4)
+        if go < 0.97:
+            Sc = Scene3(rot, cx, cy, sc)
+            R.lathe(Sc, *R.thin(z, rr, 61), '#4f86c6')
+            Sc.draw(bx, ball)
+            c = np.linspace(0, 2 * math.pi, 121)
+            rings = at(t, c_cent, 0.7) * (1 - go)                          # circles that show how round it is getting
+            if rings > 0:
+                for x in np.linspace(z[0], z[-1], 11)[1:-1]:
+                    h = float(np.interp(x, z, rr))
+                    q = Sc.project(np.column_stack([np.full(121, x), h * np.cos(c), h * np.sin(c)]))
+                    on = (np.column_stack([np.zeros(121), np.cos(c), np.sin(c)]) @ rot.T)[:, 2] > 0
+                    bx.plot(np.where(on, q[:, 0], np.nan), np.where(on, q[:, 1], np.nan), color='#bcd6f5', lw=1.5, alpha=0.7 * ball * rings, zorder=5)
+            lp = at(t, c_loop - 0.5, 0.5) * (1 - at(t, c_cent - 0.2, 0.5)) * ball
+            if lp > 0:                                                    # two loops slide off, one over each end, and close
+                for j, (a0, a1) in enumerate(((0.10, z[-1]), (-0.45, z[0]))):
+                    g = ease((t - c_loop - 0.25 * j) / (c_shut + 0.9 - c_loop))
+                    x = lerp(a0, a1, g)
+                    xx = np.clip(x + 0.08 * (1 - g) * np.sin((3 + j) * c + 2 * t), z[0], z[-1])
+                    hh = np.interp(xx, z, rr) + 0.025
+                    q = Sc.project(np.column_stack([xx, hh * np.cos(c), hh * np.sin(c)]))
+                    if g < 0.995:
+                        on = (np.column_stack([np.zeros(121), np.cos(c), np.sin(c)]) @ rot.T)[:, 2] > 0
+                        glow(bx, np.where(on, q[:, 0], np.nan), np.where(on, q[:, 1], np.nan), GOLD, lp, lw=4.6, r=2, zorder=6)
+                    else:
+                        glowdot(bx, q[0, 0], q[0, 1], GOLD, lp, ms=11, zorder=7)
+            m = at(t, c_must - 0.15, 0.6) * (1 - at(t, c_flow - 0.2, 0.5)) * ball      # must it be this?
+            if m > 0:
+                w = np.linspace(0, 2 * math.pi, 160)
+                bx.plot(cx + 1.42 * sc * np.cos(w + 0.2 * t), cy + 1.42 * sc * np.sin(w + 0.2 * t), color=WHITE, lw=2.6, ls=(0, (5, 4)), alpha=0.85 * m, zorder=8)
+                bx.text(cx + 1.42 * sc + 0.35, cy + 0.9, '?', color=WHITE, fontsize=44, ha='left', va='center', alpha=m)
+        else:
+            glowdot(bx, cx, cy, WHITE, 1 - ease((t - land) / 0.4), ms=12, r=3)
+        note = at(t, c_if + 0.4, 0.6) * (1 - at(t, c_keep - 0.2, 0.5)) * ball
+        bx.text(8.0, 6.62, 'a surface standing in for a space of three dimensions', color=GREY, fontsize=20, ha='center', va='center', alpha=note)
+    if ring > 0:                                                           # among the others it stands in the middle: it is answered, and it comes back
+        px, py = lerp(-0.6, 8.0, ring), lerp(y, 4.55, ring)
+        da = ring * (1 - ease(1.6 * end))
+        glowdot(ax, px, py, YELLOW, da, ms=15, r=4)
+        ax.text(px, py - 0.55, 'Poincaré', color=WHITE, fontsize=25, ha='center', va='center', alpha=da * ease((ring - 0.55) / 0.45), zorder=7)
+        ax.text(px, py - 1.0, '2003', color=GREY, fontsize=22, ha='center', va='center', alpha=da * ease((ring - 0.55) / 0.45), zorder=7)
+    return here * lerp(0.45, 0.97, at(t, c_him + 0.6, 1.4) * ball)
+
+
 def draw(fig, t, B):
     if t < B.e(2) - 0.15:
         deep_time(fig, t, B)
         return
-    c0, c1 = cue(B, 6, 'The claim') - 0.4, B.s(7) + 0.2                       # closer, while the unchecked one is read
+    c0, c1 = cue(B, 7, 'The claim') - 0.4, B.s(8) + 0.2                       # closer, while the unchecked one is read
     ax = cam(fig, *keyed(t, [(c0, (8.0, 4.5, 9.0)), (c0 + 2.6, (7.0, 4.75, 7.4)), (c1, (6.85, 4.75, 7.1)), (c1 + 1.6, (8.0, 4.5, 9.0))]), zorder=1)
-    u = ease((t - cue(B, 4, 'look') + 0.1) / (B.e(4) - cue(B, 4, 'look')))
+    u = ease((t - cue(B, 5, 'look') + 0.1) / (B.e(5) - cue(B, 5, 'look')))
     y0, y1 = window(u)
     X = lambda y: 0.5 + 15.0 * (y - y0) / (y1 - y0)
-    s7 = B.s(7)
-    ring = at(t, cue(B, 7, 'series') - 0.1, 1.9)
-    end = at(t, cue(B, 7, 'each other') + 0.75, 1.0)          # the last picture: one light sets off along a line, which is where the next section starts
+    s7 = B.s(8)
+    ring = at(t, cue(B, 8, 'series') - 0.1, 1.9)
+    end = at(t, cue(B, 8, 'each other') + 0.75, 1.0)          # the last picture: one light sets off along a line, which is where the next section starts
     line_a = 1 - ring
     ax.add_patch(mp.Rectangle((0.0, BASE - 0.16), 16.0, 0.32, color='#1d2638', alpha=line_a, lw=0))
     span = y1 - y0
@@ -365,7 +494,7 @@ def draw(fig, t, B):
                 ax.plot([X(yr)] * 2, [BASE - 0.16, BASE - 0.28], color=GREY, lw=1.2, alpha=f)
                 if step > 1 or span > 4 and yr % 2 == 0:
                     ax.text(X(yr), BASE - 0.36, str(yr), color=GREY, fontsize=22, ha='center', va='top', alpha=f)
-    f = line_a * ease((0.9 - span) / 0.6) * (1 - at(t, cue(B, 6, 'The claim') - 0.4, 0.8))
+    f = line_a * ease((0.9 - span) / 0.6) * (1 - at(t, cue(B, 7, 'The claim') - 0.4, 0.8))
     if f > 0.02:
         for m, name in ((10, 'October'), (11, 'November'), (12, 'December')):
             s, e = _day(m, 1), _day(m, 31)
@@ -378,18 +507,20 @@ def draw(fig, t, B):
     s3, open_ = B.s(3), cue(B, 3, 'They sat')
     T0 = _day(10, 20)
     sweep = float(np.interp(t, [s3 - 0.2, s3 + 0.9, cue(B, 3, 'each a line'), cue(B, 3, 'asked') + 0.3, open_ + 1.7], [1825, 1861, 1955, 2000, T0]))
-    now = lerp(sweep, W1[1], min(1.0, max(0.0, (t - B.s(5) + 0.1) / (B.e(5) - B.s(5) - 0.2)))) if B.on(5) else sweep
+    now = lerp(sweep, W1[1], min(1.0, max(0.0, (t - B.s(6) + 0.1) / (B.e(6) - B.s(6) - 0.2)))) if B.on(6) else sweep
     k = (1 - at(t, open_ + 1.7, 0.6))
     if k > 0:
         ax.plot([X(sweep)] * 2, [BASE, 7.9], color=WHITE, lw=1.4, ls=(0, (2, 4)), alpha=0.7 * k)
         ax.text(X(sweep), 8.55, str(int(sweep)), color=WHITE, fontsize=30, ha='center', va='center', alpha=k * at(t, s3, 0.5))
-    if B.on(5):
-        ax.plot([X(now)] * 2, [BASE, 7.7], color=WHITE, lw=1.4, alpha=0.6 * (1 - at(t, B.e(5) - 0.6, 0.6)))
-    old = at(t, cue(B, 3, 'The oldest') - 0.1, 0.6) * (1 - at(t, B.s(4), 0.6))                  # the one that waited longest
-    fluid = at(t, cue(B, 6, 'The claim') - 0.15, 0.6) * (1 - at(t, s7, 0.6))                       # the one still being read
-    r0, r1 = cue(B, 6, 'a proof written') - 0.1, cue(B, 6, 'step') + 0.5                         # the machine reads each proof through
-    say = [cue(B, 7, 'What do') - 0.1, cue(B, 7, 'How were') - 0.1]
-    talk = cue(B, 7, 'why do') - 0.2
+    if B.on(6):
+        ax.plot([X(now)] * 2, [BASE, 7.7], color=WHITE, lw=1.4, alpha=0.6 * (1 - at(t, B.e(6) - 0.6, 0.6)))
+    old = at(t, cue(B, 3, 'The oldest') - 0.1, 0.6) * (1 - at(t, B.s(4) - 0.2, 0.6))            # the one that waited longest
+    fluid = at(t, cue(B, 7, 'The claim') - 0.15, 0.6) * (1 - at(t, s7, 0.6))                       # the one still being read
+    r0, r1 = cue(B, 7, 'a proof written') - 0.1, cue(B, 7, 'step') + 0.5                         # the machine reads each proof through
+    say = [cue(B, 8, 'What do') - 0.1, cue(B, 8, 'How were') - 0.1]
+    talk = cue(B, 8, 'why do') - 0.2
+    dark = poincare(fig, ax, t, B, X, line_a if ring <= 0 else 1.0, ring, end)
+    line_a *= 1 - dark
     for i, (name, asked, fell_on, dy, col, day) in enumerate(QS):
         y = BASE + 0.24 + dy * 1.22
         if now < asked:
@@ -405,7 +536,7 @@ def draw(fig, t, B):
             n = max(4, int((x1_ - 0.95) / 0.115))
             q = (t - r0) / (r1 - r0)
             if claimed:                                                    # not read to the end yet: the reader goes back and forth
-                q = min(q, 0.62) if q < 0.62 or t < cue(B, 6, 'The claim') else 0.62 - 0.14 * (1 - math.cos(2.2 * (t - cue(B, 6, 'The claim'))))
+                q = min(q, 0.62) if q < 0.62 or t < cue(B, 7, 'The claim') else 0.62 - 0.14 * (1 - math.cos(2.2 * (t - cue(B, 7, 'The claim'))))
             xs = np.linspace(0.6, x1_ - 0.35, n)
             k = int(n * min(1.0, max(0.0, q)))
             if k > 0:
@@ -425,7 +556,7 @@ def draw(fig, t, B):
             ax.text(max(8.4, X(v) + 0.1), y + 0.42, f'{int(v - 1859)} years', color=YELLOW, fontsize=28, ha='right', va='center', alpha=k)
         if not fell:
             continue
-        age = t - (B.s(5) - 0.1 + (fell_on - T0) / (W1[1] - T0) * (B.e(5) - B.s(5) - 0.2))       # seconds since it fell
+        age = t - (B.s(6) - 0.1 + (fell_on - T0) / (W1[1] - T0) * (B.e(6) - B.s(6) - 0.2))       # seconds since it fell
         ang, tx, ty = ring_place(i)
         px, py = lerp(X(fell_on), tx, ring), lerp(y, ty, ring)
         if i == 1:
@@ -453,10 +584,12 @@ def draw(fig, t, B):
             if claimed:
                 ax.text(tx + off, ty - 0.52, 'claimed', color=col, fontsize=22, ha=ha, va='center', alpha=(ring - 0.55) / 0.45 * (1 - ease(2 * end)))
     if t > talk:                                                           # threads between the six, with something passing along each: not explained yet
-        P = [ring_place(i)[1:] for i in range(6)]
+        P = [ring_place(i)[1:] for i in range(6)] + [(8.0, 4.55)]
         n = 0
-        for i in range(6):
-            for j in range(i + 1, 6):
+        for i in range(7):
+            for j in range(i + 1, 7):
+                if (i, j) == (0, 3):                              # it would run through the middle one
+                    continue
                 q = at(t, talk + 0.09 * n, 0.8)
                 a = q * (1 - ease(1.6 * end))
                 n += 1

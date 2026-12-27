@@ -532,7 +532,7 @@ def windows(ax, t, B):
 # ------------------------------------------------------------------------------------------------------------ the tree
 
 ROOT = (8.0, 2.52)
-NM = ('Riemann', 'abc', 'Beal', 'ranks', None, 'Yang–Mills', 'fluids', None)        # the six pictures of the first part
+NM = ('Riemann', 'abc', 'Beal', 'ranks', 'Poincaré', 'Yang–Mills', 'fluids', None)        # the questions of the opening, Poincaré's among them
 
 
 def tree(ax, t, B):

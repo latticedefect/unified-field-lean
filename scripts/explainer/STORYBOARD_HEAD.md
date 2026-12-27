@@ -11,7 +11,8 @@ start but could be improved a lot", "you should work in the penrose process its 
 32?", "don't we have naviar stores with the penrose light cones focus and respeating", "its not clear you haven't woven and explained how
 things works clearly despite the lean proof giving you tremendous geometric insight"; on the reworked cut: "what about pointclaire and ricci flow its everwhhere in our stuff",
 "its also in the penrose light cone", "also the eurler product is everywhere", "you should put the poinclarie in and how we use it",
-"what about the myers perry stuff?", "its getting better the video but it could be refined", "can you use siri", "yeah siri is way better".
+"what about the myers perry stuff?", "its getting better the video but it could be refined", "can you use siri", "yeah siri is way better",
+"you missed the poinclair in the intro what the hell".
 
 **The question through all three parts.** So many proofs at once: are they really separate, or is there one mechanism underneath, and why
 does it look like physics?
@@ -80,3 +81,6 @@ are Fermat's; the second half of the *rank* proof is a separate proof, not the f
 fakes that add up to it, and "a few" matters (for one exact fake the strict statement is false); in *Yang–Mills* a question about the big grid is answered by the fine one
 averaged over the big pictures it can become, not by the same loop on the fine grid; the endings: the gap hangs on a threshold and is open, the fluid's claim does not end
 there, and the project's common form covers the zeros only over the whole numbers.
+*Poincaré in the opening* (`p1_burst`): of the seven questions shown, his is the only one answered before 2026. His line runs from 1904 to 2003, his loops are pulled shut, the
+flow (computed, by the solver of `p3_ricci`) rounds the space off, and the point it shrinks to is the end of the line; "Keep that flow in mind. It comes back" is Part III. He
+stands in the middle of the ring at the end of the section, and has a branch on the tree of the finale.

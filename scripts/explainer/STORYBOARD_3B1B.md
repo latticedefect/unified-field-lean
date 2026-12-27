@@ -11,7 +11,8 @@ start but could be improved a lot", "you should work in the penrose process its 
 32?", "don't we have naviar stores with the penrose light cones focus and respeating", "its not clear you haven't woven and explained how
 things works clearly despite the lean proof giving you tremendous geometric insight"; on the reworked cut: "what about pointclaire and ricci flow its everwhhere in our stuff",
 "its also in the penrose light cone", "also the eurler product is everywhere", "you should put the poinclarie in and how we use it",
-"what about the myers perry stuff?", "its getting better the video but it could be refined", "can you use siri", "yeah siri is way better".
+"what about the myers perry stuff?", "its getting better the video but it could be refined", "can you use siri", "yeah siri is way better",
+"you missed the poinclair in the intro what the hell".
 
 **The question through all three parts.** So many proofs at once: are they really separate, or is there one mechanism underneath, and why
 does it look like physics?
@@ -80,6 +81,9 @@ are Fermat's; the second half of the *rank* proof is a separate proof, not the f
 fakes that add up to it, and "a few" matters (for one exact fake the strict statement is false); in *Yang–Mills* a question about the big grid is answered by the fine one
 averaged over the big pictures it can become, not by the same loop on the fine grid; the endings: the gap hangs on a threshold and is open, the fluid's claim does not end
 there, and the project's common form covers the zeros only over the whole numbers.
+*Poincaré in the opening* (`p1_burst`): of the seven questions shown, his is the only one answered before 2026. His line runs from 1904 to 2003, his loops are pulled shut, the
+flow (computed, by the solver of `p3_ricci`) rounds the space off, and the point it shrinks to is the end of the line; "Keep that flow in mind. It comes back" is Part III. He
+stands in the middle of the ring at the end of the section, and has a branch on the tree of the finale.
 
 ---
 
@@ -87,9 +91,9 @@ there, and the project's common form covers the zeros only over the whole number
 
 ## I.1 A Cambrian explosion (`sec/p1_burst.py`)
 
-**The idea.** The Cambrian explosion, in life and in mathematics: one ribbon of time, read twice. The viewer comes away with a shape: a very long quiet line and then a burst, first for life, then, on the same ribbon with the years changed, for six famous questions. The film opens on the burst itself, runs the ribbon back to the single cells, and comes forward to the burst again. Then one zoom into the last sliver of the same ribbon, from a billion years to two centuries, and another, from two centuries to eight weeks; both are drawn to scale, from the dates.
+**The idea.** The Cambrian explosion, in life and in mathematics: one ribbon of time, read twice. The viewer comes away with a shape: a very long quiet line and then a burst, first for life, then, on the same ribbon with the years changed, for seven famous questions, one of them answered a generation ago. The film opens on the burst itself, runs the ribbon back to the single cells, and comes forward to the burst again. Then one zoom into the last sliver of the same ribbon, from a billion years to two centuries, and another, from two centuries to eight weeks; both are drawn to scale, from the dates.
 
-**Voice.** Half a billion years ago, life on Earth did something strange. For about three billion years before that, it had stayed small and simple: single cells, dividing. Then, in what was geologically an instant, most of the body plans we still see today appeared together. It's called the Cambrian explosion. Mathematics has just had one. Here are some of its most famous questions, each a line from the year it was asked. They sat open for decades. The oldest of them, about the prime numbers, waited more than a century and a half. Now look closely at the end of the line, at this autumn. In about eight weeks, one after another, they gave way. Nearly all of them came with a proof written out in full, so that a computer could check every single step. The claim about fluids is still being checked by experts. In this series, we'll take them all at face value. What do they say? How were they proved? And why do they seem to be talking to each other?
+**Voice.** Half a billion years ago, life on Earth did something strange. For about three billion years before that, it had stayed small and simple: single cells, dividing. Then, in what was geologically an instant, most of the body plans we still see today appeared together. It's called the Cambrian explosion. Mathematics has just had one. Here are some of its most famous questions, each a line from the year it was asked. They sat open for decades. The oldest of them, about the prime numbers, waited more than a century and a half. Only one of them had ever fallen. In nineteen oh four, Henri Poincaré asked: if a closed space of three dimensions lets every loop be pulled shut, must it be a sphere? Almost a century later, Grigori Perelman proved it must, with a flow that rounds space off. Keep that flow in mind. It comes back. Now look closely at the end of the line, at this autumn. In about eight weeks, one after another, the rest gave way. Nearly all of them came with a proof written out in full, so that a computer could check every single step. The claim about fluids is still being checked by experts. In this series, we'll take them all at face value. What do they say? How were they proved? And why do they seem to be talking to each other?
 
 **What rests on what.**
 
@@ -97,6 +101,12 @@ there, and the project's common form covers the zeros only over the whole number
 - the Cambrian explosion, about 540 million years ago, produced most animal body plans still alive -> classical
 - the years the questions were asked: Riemann 1859; Birch and Swinnerton-Dyer 1965; abc 1985 (Oesterlé, Masser); Beal 1993; Yang–Mills
   existence and Navier–Stokes as Clay problems 2000 -> classical; "more than a century and a half": the counter runs from 1859 to 2026
+- Poincaré asked it in 1904: a closed three-dimensional space in which every loop can be pulled shut is the three-sphere; Perelman's three papers,
+  November 2002 to July 2003, prove it with Richard Hamilton's Ricci flow (and surgery, not said here) -> classical; of the seven questions shown it is
+  the only one answered before 2026
+- the space of beat 4: a rotationally symmetric three-dimensional space, each circle standing for a sphere, and its Ricci flow, computed in `prepare` by the
+  solver of p3_ricci; it rounds off without pinching (its narrowest place is 0.75 of its shoulder at the start, gone half way) and vanishes at 0.274; the eye
+  moves closer as it shrinks -> computed; the loops are drawn on the surface that stands in for it
 - Yang–Mills existence, OpenAI, 28 October 2026 -> intake/raw/yangmills_ym/submissions/openai-20261028
 - the Riemann hypothesis, Levent Alpöge, 20 November 2026, certified by the Lean FRO and the Mathlib Initiative -> CLAUDE.md;
   leanprover-community.github.io/blog/posts/riemann-hypothesis
@@ -106,7 +116,7 @@ there, and the project's common form covers the zeros only over the whole number
 - the rank part of Birch and Swinnerton-Dyer, OpenAI, 19 December 2026 -> CLAUDE.md; thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof
 - the animals and the branching are drawings, not a phylogeny -> schematic drawing
 
-**Changed from the last cut.** Fermat's last theorem no longer falls this year (it fell in 1994); each question is a line from the year it was asked to the day it fell, to scale; the claimed one is drawn as claimed; the burst is shown by a true zoom from two centuries to eight weeks. Refined 26 December: opens on the burst; Fermat's line is gone (nobody said what it was, and it was older than "the oldest of them").
+**Changed from the last cut.** Fermat's last theorem no longer falls this year (it fell in 1994); each question is a line from the year it was asked to the day it fell, to scale; the claimed one is drawn as claimed; the burst is shown by a true zoom from two centuries to eight weeks. Poincaré (26 December, Tom: "you missed the poinclair in the intro"): his line, 1904 to 2003, his question and Perelman's flow, and his place in the middle of the ring. Refined 26 December: opens on the burst; Fermat's line is gone (nobody said what it was, and it was older than "the oldest of them").
 
 ## I.2 The Riemann hypothesis (`sec/p1_riemann.py`)
 
