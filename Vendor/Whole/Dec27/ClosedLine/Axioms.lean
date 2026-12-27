@@ -2,6 +2,8 @@ import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.Tension
 import Vendor.Whole.Dec27.ClosedLine.Running
 import Vendor.Whole.Dec27.ClosedLine.Surgery
+import Vendor.Whole.Dec27.ClosedLine.SpinPrimes
+import Vendor.Whole.Dec27.ClosedLine.Overspin
 
 /-! Axioms of every theorem of `ClosedLine`. -/
 
@@ -66,3 +68,33 @@ import Vendor.Whole.Dec27.ClosedLine.Surgery
 #print axioms RH.ClosedLine.Surgery.golden_is_the_edge
 #print axioms RH.ClosedLine.Surgery.pinched_light_and_mirror
 #print axioms RH.ClosedLine.Surgery.golden_lost_23
+#print axioms RH.ClosedLine.letter_spin
+#print axioms RH.ClosedLine.orbit_spin_iterate
+#print axioms RH.ClosedLine.orbit_is_torus
+#print axioms RH.ClosedLine.orbit_is_twisted_torus
+#print axioms RH.ClosedLine.orbit_spins_limit
+#print axioms RH.ClosedLine.halfReTr_neg
+#print axioms RH.ClosedLine.chi_flip
+#print axioms RH.ClosedLine.flip_spin
+#print axioms RH.ClosedLine.primon
+#print axioms RH.ClosedLine.tendsto_double
+#print axioms RH.ClosedLine.tendsto_gamma_half
+#print axioms RH.ClosedLine.pile_up
+#print axioms RH.ClosedLine.tendsto_factor
+#print axioms RH.ClosedLine.twist_stops
+#print axioms RH.ClosedLine.Overspin.exists_q
+#print axioms RH.ClosedLine.Overspin.exists_hole
+#print axioms RH.ClosedLine.Overspin.link_mass
+#print axioms RH.ClosedLine.Overspin.vacuum_horizons
+#print axioms RH.ClosedLine.Overspin.link_extremal
+#print axioms RH.ClosedLine.Overspin.over_iff
+#print axioms RH.ClosedLine.Overspin.overspin
+#print axioms RH.ClosedLine.Overspin.heavier_iff
+#print axioms RH.ClosedLine.Overspin.over_of_le
+#print axioms RH.ClosedLine.Overspin.abs_le_of_nrm
+#print axioms RH.ClosedLine.Overspin.glue_overspins
+#print axioms RH.ClosedLine.Overspin.lightest_overspin
+#print axioms RH.ClosedLine.Overspin.twist_overspins
+#print axioms RH.ClosedLine.Overspin.orbit_horizon
+#print axioms RH.ClosedLine.Overspin.gap_iff_over
+#print axioms RH.ClosedLine.Overspin.mass_is_overspeed

@@ -4739,3 +4739,15 @@ Tom: "should be the running of the strong force", "its going to be ricci flow un
 At 23 the golden pair has no such place to hide, and any cut destroys it (`golden_lost_23`).
 
 **What is not proved.** That the tension falls as it should, or that there is one at weak coupling. That the flow does what the computation shows. That a gap lives through a surgery in general. And no map takes the flow on the classes to the flow of the gauge group, which is a round sphere shrinking to a point, with nothing to cut.
+
+### 10.124 The 27th, LII: a glueball is a gas of primes, and it is past extremal
+
+Tom: "what did the primes pileing up in hartnod", "and the twist are something", "what if glueballs is overspeeding of the extrmeal". `ClosedLine/SpinPrimes.lean` and `ClosedLine/Overspin.lean` (30 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The primes.** Take one closed orbit of flux and let it carry every spin. Added up, that is the torus it sweeps (`orbit_is_torus`), and over all areas the torus is a product over the primes (`primon`), which the tree has had since the 22nd (`mellin_ymTorus`). A prime `p` is a link with `p` spin states. They pile up at `s = ½` (`pile_up`). The flip of the centre stops it (`twist_stops`), and it acts as a zoom by two in length (`heat_flux_eq`).
+
+**Past extremal.** One step of time multiplies a state by a number, and at the coupling of `q` that number is a Hecke eigenvalue, so a hole. The vacuum's hole has two horizons. One link is exactly extremal, and it is not a state, because its ends are loose. Every closed orbit, at every coupling and in every volume, is past extremal and has no horizon (`glue_overspins`). How far past is its mass less the tension of one link (`overspin`), and in the continuum it is the mass (`mass_is_overspeed`).
+
+**What it says about the gap.** A gap is one `q > 1` that everything but the vacuum overspins (`gap_iff_over`). That is Ramanujan's bound in the glue: everything but the light is tempered.
+
+**What is not proved.** The gap for the whole step. Both files are about the part that turns the links, without the plaquettes of space. The hole's spin here is not the glueball's angular momentum.

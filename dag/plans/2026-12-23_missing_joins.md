@@ -3586,7 +3586,7 @@ four links always leave an end (`exists_leaf`).
 | 8 | 7.93 | 2.51 |
 
 At one step it is within 6 per cent. From two on it fails, and the way it fails is `mass_ge`: the prediction grows in proportion to `t`, the measured coupling like `log t`. At `β = 2.5` the measured scalar glueball is `a·m = 0.707`, against `4E₂ = 2.715`. The tree of reduced paths has the gap `(√5 − 1)² = 6 − 2√5 = 1.528`; the slice itself, where plaquettes close the paths, does not.
-The prime of arithmetic does not come out as a mass: `log 3/log 2 = 1.585`, against `2⁺⁺/0⁺⁺` = 1.415 measured for SU(2) and 1.437 for SU(3) (Athenodorou and Teper, Table 34; first written here as 1.45, from memory).
+The prime of arithmetic does not come out as a mass: `log 3/log 2 = 1.585`, against `2⁺⁺/0⁺⁺` = 1.415 measured for SU(2) and 1.437 for SU(3) (Athenodorou and Teper, Table 34; first written here as 1.45, from memory). (What the primes do count is the number of states `N` on a link, so the spin `(p − 1)/2`: §94.)
 
 **What it teaches.** With no waves the discrete masses are exact: a length times a spin. The gap of the full theory is then one comparison, of the vacuum's own orbits with those of the vacuum with one more in it. Any proof has to divide the second by the first before the volume enters.
 
@@ -3939,3 +3939,49 @@ That a gap survives surgery in general is not proved: the thesis's Lean has it a
 **What it teaches.** The strong force's running is one number moving, the `q` of the hole at each scale, and it goes below every prime near `β = 2.4`. From there on the primes of the Hecke side cannot be the step of the lattice one for one, which is ym_gap's `one_lt_heckeSpan` in the measured tension.
 
 **Triviality.** `eff` is an inverse function; `eff_runs` is a quotient of limits. `golden_survives` is that a vector does not see rows where it is zero. `golden_is_the_edge` is two products of a `15 × 15` matrix. The content is which edge it is.
+
+## 94. A closed orbit with all its spins is a gas of primes; the pile-up, and the twist that stops it, 2026-12-27
+
+Tom: "I mean read the lean we have for the math", "what did the primes pileing up in hartnod", "and the twist are something", and before that "the primes pile up to glueballs.. becase the twist,zoom up". `Vendor/Whole/Dec27/ClosedLine/SpinPrimes.lean`, 14 theorems with `#print axioms`, standard axioms.
+
+**What was there.** Almost all of it, in Lean, since the 22nd and the 25th. `RH.YangMillsTheta.mellin_ymTorus` (the Yang–Mills torus over all its areas is `Γ(s) ζ(2s)`); `mellin_ymTorusTwisted` (a unit of flux is the factor `1 − 2^(1−2s)` at the prime 2); `RH.VortexJoins.heat_flux_eq` (the sector with flux is the torus at four times the area); `RH.SU3Torus.mellin_su3TorusTwisted` (for SU(3) the factor is at 3); Migdal's sum `torusZ_div_hasSum`; and on the side of the holes `RH.HolePrimon.gas` and `RH.PrimonAverage`, Hartnoll and Yang's average over the primes.
+
+**What was missing: the orbit.** `letter_spin`: a link may carry any spin `k/2`, `N = k + 1` states, and one step multiplies it by `ĉ_k`. **`orbit_is_torus`**: a closed orbit of `m + 1` links carried through `n + 1` steps, summed over its spins, is the partition function of the torus it sweeps, at every coupling. `orbit_spins_limit`: at weak coupling, `∑ e^{−(N² − 1)t}`. So **`primon`**: over all areas it is `∏_p (1 − p^{−2s})⁻¹`.
+
+**The primes.** A state is a number `N` of spin states. A particle of the gas is a prime `p`, the spin `(p − 1)/2`; the first is `N = 2`, spin `½`, the lightest orbit of §82. **`pile_up`**: at `s = ½` there is a pole, of residue `√π/2`.
+
+**The twist.** `flip_spin`: the centre flip multiplies the line round the torus by `(−1)^(N−1)`. **`twist_stops`**: with that sign the value at `s = ½` is `√π log 2`; there is no pole. And the twist is a zoom, by two in length (`heat_flux_eq`). It is not the twist of Hartnoll's gas, a sign on every prime, `ζ(2s)/ζ(s)`: ours is at one prime, 2, because the centre of SU(2) has two elements. Both take the pole away.
+
+**Correction.** While this was being written the answer given to Tom was that no theorem tied Hartnoll's primes to our side. `mellin_ymTorus` does, and is five days old.
+
+**What it teaches.** The primes are not masses, they are the prime numbers of spin states on a link. A glueball's flux is a pile of them, and what keeps the pile finite is the flip.
+
+**Triviality.** Migdal's sum and Euler's product are known. What is added is that the terms of the sum are the values of one operator on one family of states. **Not here:** four dimensions with the plaquettes of space. An orbit here meets no other, and its sheet is flat.
+
+## 95. A glueball is past extremal, 2026-12-27
+
+Tom: "what if glueballs is overspeeding of the extrmeal". `Vendor/Whole/Dec27/ClosedLine/Overspin.lean`, 16 theorems with `#print axioms`, standard axioms.
+
+**What was there.** The hole of a Hecke eigenvalue, `M = λ/4`, `a = √q/2`, with its three regimes (`RH.HeckeHoles.hole_two_horizons_iff`, `hole_extremal_iff`, `hole_no_horizon_iff`), the photon `λ = q + 1` with two horizons (`photon_hole`), the tempered ones with none (`tempered_overExtremal`, `tempered_horizon`). That one link weighs `ĉ₁ = 2√q/(q + 1)` at the bridge coupling of `q` (`cHat_bridge`). That nothing gauge invariant lies between the vacuum and `ĉ₁⁴`, in any volume (`RH.PrimeOrbits.first_orbit`). A step's value `μ` is a normalised Hecke eigenvalue, `λ = (q + 1) μ`; nobody had put it in.
+
+**The three regimes are the three kinds of state.**
+
+| state | `μ` | `a/M` | horizons |
+|---|---|---|---|
+| vacuum | 1 | `ĉ₁ < 1` | two, `q/2` and `1/2` |
+| one link | `ĉ₁` | 1 | one, extremal |
+| closed orbit of `n` links | `ĉ₁ⁿ` | `ĉ₁^{−(n−1)} > 1` | none |
+
+**`glue_overspins`**: at every coupling and in every volume `L ≥ 4` every gauge invariant state above the vacuum is past extremal, by at least `ĉ₁⁻³`; `lightest_overspin`: the plaquette by exactly that. The extremal state itself is the open link, and Gauss's law forbids it. `twist_overspins`: with flux, by at least `ĉ₁^{−(L−1)}`.
+
+**How far past.** **`overspin`**: `a/M = e^{m − σ}`, mass less the tension of one link. **`heavier_iff`**: past extremal is heavier than one link of string. In the continuum the tension drops out and **`mass_is_overspeed`**: `log(a/M)` over the lattice spacing tends to the mass. In lattice units each state then comes back to extremal, and its mass is the rate at which it leaves. In published numbers, SU(2) at `β = 2.5` with the full action, `a·m = 0.707` and `σa² ≈ 0.033`: `a/M ≈ 1.96`.
+
+**Where the horizons go.** The vacuum's are stretched by `√q` from the circle `|r| = a`. An orbit's are turned along it, `√q e^{±iθ}/2` with `cos θ = ĉ₁^(n−1)` (`orbit_horizon`).
+
+**The gap.** **`gap_iff_over`**: a set of step values has a gap exactly when one `q > 1` has them all past extremal. For the whole step in all volumes that is the mass gap in the words of Ramanujan's bound: everything but the light is tempered. It is the same statement, not a proof of it.
+
+**What it does not say.** `a` is the spin of the hole of `q`, the same for every state, not the angular momentum of the glueball; the `0⁺⁺` is as far past as any. Nor is a hole spun up to become one: `extremal_step_nonneg` and `RH.ColeyProblems.no_overspin` say a wave never takes an extremal hole past extremal.
+
+**What it teaches.** The vacuum is the only state with a horizon. The gap between it and the glue is the extremal state, and it is empty because a line of flux cannot end. The tree already had that a hole with a horizon holds no electron (`RH.DiracTwistor.hole_holds_none`).
+
+**Triviality.** That one link is extremal is the definition of the bridge coupling. `over_iff`, `overspin`, `gap_iff_over` change the variable. The content is `glue_overspins`, and that is `first_orbit`. **Not here:** the plaquettes of space.

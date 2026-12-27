@@ -13828,7 +13828,9 @@ import Vendor.Whole.Dec27.CMTorus.CMTorus
 import Vendor.Whole.Dec27.CMTorus.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Axioms
 import Vendor.Whole.Dec27.ClosedLine.Breathing
+import Vendor.Whole.Dec27.ClosedLine.Overspin
 import Vendor.Whole.Dec27.ClosedLine.Running
+import Vendor.Whole.Dec27.ClosedLine.SpinPrimes
 import Vendor.Whole.Dec27.ClosedLine.Surgery
 import Vendor.Whole.Dec27.ClosedLine.Tension
 import Vendor.Whole.Dec27.PrimeOrbits.Axioms
