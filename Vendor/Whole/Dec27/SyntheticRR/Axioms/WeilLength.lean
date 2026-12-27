@@ -1,6 +1,6 @@
 import Vendor.Whole.Dec27.SyntheticRR.WeilLength
 
-/-! The axioms of `RH.SyntheticRR`: each prints `[propext, Classical.choice, Quot.sound]`. -/
+/-! The axioms of `RH.SyntheticRR` (12 theorems): each prints `[propext, Classical.choice, Quot.sound]`. -/
 
 #print axioms RH.SyntheticRR.laplace_seamOf
 #print axioms RH.SyntheticRR.mem_zeros_iff
@@ -12,3 +12,5 @@ import Vendor.Whole.Dec27.SyntheticRR.WeilLength
 #print axioms RH.SyntheticRR.weilForm_nonneg_of_zeta
 #print axioms RH.SyntheticRR.norm_laplace_sq_on_line
 #print axioms RH.SyntheticRR.h1_echo_window
+#print axioms RH.SyntheticRR.echo_weight_graphNum
+#print axioms RH.SyntheticRR.h1_echo_graph

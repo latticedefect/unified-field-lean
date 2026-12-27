@@ -1666,14 +1666,16 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
 - **One engine under two families of proofs.** OpenAI's proofs and Alpöge's run on the same object, a price on tensors
   placed at points of the plane, and the two prices charge the same width (`RH.PictureJoins.width_eq_w844658`). More on this
   below.
-- **The Weil form is the length of a cohomology group.** OpenAI's *Synthetic arithmetic cohomology I* builds an `H¹` on the
-  surface `Spec ℤ × Spec ℤ` that no one has constructed, with a Riemann–Roch formula whose correction is a sum over the zeros of
-  `ζ`. With the tree's explicit formula, that sum is the tree's own Weil form for every window `g`, built from `Λ(n)` and the
-  digamma kernel: `W_x(g) = 2 ℓ H¹_arith`, and the Euler characteristic of the November route through `C × C` is twice
-  OpenAI's (`RH.SyntheticRR.weilForm_eq_zeroSum`, `riemannRoch_window`, `h1W_eq_two_len`, `chiW_eq_two_chi`). So Weil
-  positivity is the nonnegativity of a length, the step that on a surface over a finite field is free. The hypothesis is
-  OpenAI's `Spectral.Zeta`, proved in their Lean and not compiled here; their construction takes the zeros on the line as an
-  input, so this is not a new proof of RH.
+- **The Weil form is the length of a cohomology group on the project's surface.** The project models OpenAI's rank proof on
+  `C × C`: the graphs of Frobenius with their numbers `2 cos(jθ)`, their intersection over ℤ as the common quotient mod `pᵏ`,
+  and every prime glued into one modification with ∞ as a leg (`RH.BsdRank.graphNum_two_cos`, `commonQuotient`,
+  `quotShtuka`); on windows its Riemann–Roch is `χ = h⁰ − h¹ + h²` with `h¹` the Weil form (`RH.RiemannRochAttack.chiW_eq`).
+  OpenAI's *Synthetic arithmetic cohomology I* gives that surface complexes whose `H¹` has a length. Joined: the project's
+  `W_x(g)` is twice that length and its `χ` twice OpenAI's (`RH.SyntheticRR.weilForm_eq_zeroSum`, `riemannRoch_window`,
+  `h1W_eq_two_len`, `chiW_eq_two_chi`), and a window glued to its translate by `j log q` weights each zero of `ζ` by the
+  `j`-th Frobenius graph number at the angle `γ log q` (`h1_echo_graph`). So Weil positivity is the nonnegativity of a length,
+  the step that on `C × C` is free. The hypothesis is OpenAI's `Spectral.Zeta`, proved in their Lean and not compiled here;
+  their construction takes the zeros on the line as an input, so this is not a new proof of RH.
 
 **Classical theorems that had no Lean proof.**
 
