@@ -772,6 +772,8 @@ We should be careful here, because there are three different kinds of dimension 
 
 The first belongs to the crystal. Every one of its directions counts with a plus sign. You begin with one bit and double it, and you go through one, two and four directions to eight, which is E eight. After that, crystals this perfect only come in eights. There's sixteen, twenty-four, thirty-two, and it never ends. In eight dimensions there's only one of them. In sixteen there are two, and in twenty-four there are twenty-four.
 
+Each of them can be read off a code, a set of patterns of bits. At eight it's the code of the cube's faces that we'll meet in Part Five, with sixteen patterns, and it gives E eight. At sixteen, two copies of that code give E eight beside E eight, and a second code gives the other crystal. The two codes have exactly the same number of patterns of every weight, and still the crystals differ. At twenty-four it's Marcel Golay's code, four thousand and ninety-six patterns, no two of them closer than eight bits. Built straight, it gives one of the twenty-four crystals, the one with forty-eight short points. Built with one twist, it gives John Leech's crystal, which has none.
+
 The second is the crystal with the plane of the step added, one more direction of space and one of time. So each of them goes up by two. Eight becomes ten, sixteen becomes eighteen, twenty-four becomes twenty-six. And here something lovely happens. In each of those there's only one lattice left, because all the ones that looked different below are the same thing at different speeds. If you've heard of string theory, you may know these numbers. Strings live in ten dimensions, and in twenty-six. At eighteen, two different string theories turn out to be one.
 
 The third belongs to the black hole, and it's made of planes. Each plane is two dimensions. The hole can spin in every plane but one, and that one is the plane of time and of the distance out from the hole. In Part Four we'll see what it becomes in imaginary time: a disc, with the horizon at its centre, and time the angle round it. So a hole in eight dimensions is four planes, three to spin in and one for time. In sixteen it has seven to spin in, in twenty-four it has eleven, and in thirty-two it has fifteen, and each time one more for time. If you add the plane of the step, each of them gains one.
@@ -786,12 +788,12 @@ In sixteen there's one new state. Go round a prime with it, and you get sixteen 
 
 > **On screen**
 >
-> | Crystal, all space | Crystals like it | With the plane of the step | The hole's planes of spin | With one more | Pairs in light's holonomy |
-> |---|---|---|---|---|---|
-> | 8 | 1 | 10 = 9 + 1 | 3 | 4 | 4: 3 warm, 1 cold |
-> | 16 | 2 | 18 = 17 + 1 | 7 | 8 | 8: 7 warm, 1 cold |
-> | 24 | 24 | 26 = 25 + 1 | 11 | 12 | 12: 11 warm, 1 cold |
-> | 32 | very many | 34 = 33 + 1 | 15 | 16 | 16: 15 warm, 1 cold |
+> | Crystal, all space | Crystals like it | Its code | With the plane of the step | The hole's planes of spin | With one more | Pairs in light's holonomy |
+> |---|---|---|---|---|---|---|
+> | 8 | 1 | Hamming [8, 4, 4] → E₈ | 10 = 9 + 1 | 3 | 4 | 4: 3 warm, 1 cold |
+> | 16 | 2 | Hamming² → E₈ ⊕ E₈, and d₁₆⁺ → D₁₆⁺, one weight count W₈² | 18 = 17 + 1 | 7 | 8 | 8: 7 warm, 1 cold |
+> | 24 | 24 | Golay [24, 12, 8]: straight → 48 roots, A₁²⁴; twisted → Leech, none | 26 = 25 + 1 | 11 | 12 | 12: 11 warm, 1 cold |
+> | 32 | very many | RM(2, 5), QR(31): 64 roots; glued, none | 34 = 33 + 1 | 15 | 16 | 16: 15 warm, 1 cold |
 >
 > - Light's holonomy in dimension n: 1, p, …, p^(n−2), and p^(n/2 − 1) once more. Proved for every one of them.
 > - Light on E₈, over all primes: ζ(s) ζ(s−1) ζ(s−2) ζ(s−3)² ζ(s−4) ζ(s−5) ζ(s−6). Its zeros in the strips are on the lines ½, 1½, 2½, 3½ (twice), 4½, 5½, 6½.
@@ -802,6 +804,7 @@ In sixteen there's one new state. Go round a prime with it, and you get sixteen 
 
 > **From the Lean**
 > - `spin_vertex_planes` (CascadeSpins.lean:137): at 8, 16, 24, 32 the hole has n/2 − 1 planes, and n/2 with the plane added.
+> - The codes: `constrA_hamGen`, `rung16`, `d16_even_unimodular`, `gleason_16`, `golay_wcount`, `golay_even_unimodular`, `golay_roots`, `gleason_24` (CodeLadder.lean:479, :549, :1188, :1205, :748, :774, :983, :1111): Golay's weights 1, 759, 2576, 759, 1, and W(Golay) = W₈³ − 42 φ₂₄, the forty-two words the twist removes. `kneserCount_golay` (RungCount.lean:225), `plane_forgets_theta32` (ThetaEveryRank/Rank32.lean).
 > - `hasGaloisRep_photon` (ShtukaFamily.lean:258): light's holonomy in every dimension.
 > - `photon_step` (LayerLadder.lean:211), `cycL_strip_zero_iff` (:370), `photon_zero_lines` (ShtukaFamily.lean:545): the ladder, one copy of zeta alive in each strip, and its zeros on the middle of the strip.
 > - `e8_plane`, `e8e8_d16_one_lattice`, `leech_one_lattice`: 10, 18, 26.
@@ -882,6 +885,10 @@ There's a way to find a gap without knowing any of these numbers, and it's Poinc
 
 Now read the same thing as physics. Let each ball be a snapshot of a whole field, and each step one tick of time. Then the rate at which patterns die is the mass of the lightest particle. The mass gap is this gap.
 
+There's a plain way to say what the gap is for. Go back to the tree, where a walk can never come home by a second road. Every wave on it turns, and the angles of the turns fall into one fixed spread, the spread that pure chance gives. That's what noise looks like. Even the cheapest of those turning waves costs a fixed energy, the root of the prime less one, squared. Light costs nothing, because its turn has been carried into time and become a zoom. So the gap is the margin between the noise and the one thing that isn't noise. To count as a particle, and not a flicker of chance, a state has to stand above that energy.
+
+On a lattice of the strong force, that margin would become a mass. If each block's step contracted by exactly what light's zoom allows, the mass would be the logarithm of the cosh of half the prime's logarithm, for every block. That the steps really contract that much is what's still open.
+
 On a coarse grid, the project proves that there is one. You refresh the sides of the squares one at a time, sweeping back through time, and add up how much the squares around a side can remember. Every side sits on six squares. If you charge each square at its worst, the six of them remember more than everything, and the argument fails. If you average first, which is the idea from the proof about water, the bill comes to just under the whole. Just under is enough. Every sweep loses a fixed share, however big the box is.
 
 On a finer grid the squares pull harder, and the bill runs over. So for the world we live in, the gap is still open.
@@ -891,7 +898,13 @@ On a finer grid the squares pull harder, and the bill runs over. So for the worl
 > - The 25 other patterns: every number divided by √5 lies between −1.66 and 1.89.
 > - The gap: (√p + 1/√p) − 2 cos θ, always more than nothing.
 > - Strain ≥ 0.297 × spread, for every colouring of this network.
+> - A turn on the tree: energy q + 1 − 2√q cos θ ≥ (√q − 1)². At five: 1.528. At two: 0.172. The turns spread by Kesten and McKay's law.
+> - Light: q + 1 − 2√q cosh(½ log q) = 0. The gap is the turn at θ = 0 less light.
+> - Off light the walk contracts by 2√q/(q + 1) = 1/cosh(½ log q). A block of length ℓ contracting by that gives the mass log cosh(½ log q)/ℓ.
 > - The bill for one side: two squares in time at 0.1395, four in space at 0.18. Together 0.999. Charged at their worst: 1.95. Proved up to strength 2/5, for the simplest version of the force.
+
+> **From the Lean**
+> - `rotEnergy`, `gap_le_rotEnergy`, `rotEnergy_tendsto`, `wickEnergy_photon`, `gap_eq_rot_sub_wick`, `contraction_eq_sech` (YmGapNewer/LadderGap.lean:263, :274, :281, :303, :314, :322); `plancherel` (HeckeAngleLaw.lean:69). The contraction on the Wilson lattice (`ContractsAt`, ym_gap BlockContraction.lean) is the open input. Reading the tree's turning waves as noise is Tom's.
 
 ## 35. One picture
 
@@ -1027,6 +1040,12 @@ And a warm hole keeps books. Throw something in, and part of the new mass goes i
 
 Now climb down the ladder. The inner horizon stays where it is, at one half. The outer one closes in on it, and the rim of heat gets thinner. Below two there are no more primes. At the bottom the two horizons are together at one half, and there's no rim left. The hole is perfectly cold, its circle never closes, and nothing ever comes back.
 
+Cooling does something to a crowd as well. In a gas of bosons, below a certain temperature the particles stop spreading over many states and fall together into the lowest one. That's a Bose–Einstein condensate. The strong force on a small sphere does something like it, and the project writes it through the holonomy. Only colourless states are allowed, and the way to keep only those is to average over the holonomy round the circle of imaginary time. Then every way of winding round brings one factor, and it's a boson's factor, one over one minus its weight. Below the temperature where the first of those factors blows up, called the Hagedorn point, the product stays small. If the strong force's whole sum is held under that product, which is the step still open, then everything sits on the vacuum, and anything else is held off by a gap at least the energy of the lightest single mode.
+
+For the free field the Hagedorn point has a short equation. It's where the hyperbolic tangent of half the inverse temperature is one over the root of three. Put any number in place of three, and the weight there, times that number less one, is exactly the tree's gap from Part Three, the root less one, squared.
+
+The prime's tree has its own sudden change, at the radius of the coldest hole. Average the horizon equation over the tree's noise. Inside that radius it has one formula and outside it another, and the two agree in value, in slope and in bend, and part only in the third derivative. That radius is the one the flip leaves where it is, and it's where the coldest hole touches the top of the band of matter. So as things cool, the holonomy settles onto the vacuum, the two horizons close, and the flip comes to rest. That these are one condensation is a reading.
+
 A whole universe can sit on that rung.
 
 > **On screen**
@@ -1035,6 +1054,15 @@ A whole universe can sit on that rung.
 > - Euler: ζ(s) = ∏ 1/(1 − p^(−s)). The hole of p has the heat 1 − p^(−1).
 > - After n laps the arrow is (−1)ⁿ.
 > - The first law: dM = (κ/8π) dA + Ω dJ.
+> - On a small sphere: Z = ∫ dU Tr(x^H U) = ∏ₙ (1 − zₙ)⁻¹, zₙ = Σ over modes of xₐⁿ, x = e^(−β). The Hagedorn point: z₁ = 1. Held under that product: every λⱼ/λ_top ≤ z₁.
+> - The free gauge field: z = 2x²(3 − x)/(1 − x)³, and 1 − z = (3t² − 1)/(2t³) with t = tanh(β/2). Hagedorn at t = 1/√3, x = 2 − √3.
+> - For any N: tanh(β/2) = 1/√N at x_N = (√N − 1)/(√N + 1), and x_N (N − 1) = (√N − 1)².
+> - On the tree: A(ρ) = ∫ log(1 − λρ + qρ²) dμ_q. At ρ₀ = 1/√q, fixed by ρ → 1/(qρ), the two forms agree to the second derivative, and the third jumps by −8(q + 1)q^(5/2)/(q − 1)². There W = 2(1 − cos θ).
+
+> **From the Lean**
+> - `confined_le_exp_vendored`, `ratio_le_z_one_vendored` (Nov17/HolonomyTrace.lean:160, :327): below the Hagedorn point a trace held by the confined product has a gap. Its hypothesis `Dominated` is not proved for the Wilson theory; the paper (hexagon:2611.00175v1) states it at zero coupling on a small sphere.
+> - `letter_tanh_form`, `hagedorn_root_sqrt3`, `tanh_at_sqrt3` (HagedornGibbsBias.lean:113, :119, :124); `below_hagedorn_iff`, `hagedorn_at_magic_angle` (ym_gap ProofPath.lean:2031, :2049); `tanh_rel`, `xN_rotEnergy`, `xN_three` (ym_gap DiagonalBisector.lean:138, :146, :166). The match with the tree's gap is an exact identity; why the free field sits at N = 3 is not explained there.
+> - `primonAverage_eq`, `kink_smooth`, `kink_third`, `witten_reflect`, `witten_ramanujan` (PrimonAverage.lean:461, :687, :705, :107, :856). That the cooling, the condensation and the flip's fixed point are one is Tom's reading.
 
 ## 40. A universe and its mirror
 
