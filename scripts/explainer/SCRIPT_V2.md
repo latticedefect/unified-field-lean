@@ -385,10 +385,27 @@ So the limit exists. But now follow a ripple as it dies away. Its size can only 
 
 A steady rate would mean that the lightest particle has mass. The proof can't tell which of the two it has built. That's the famous mass gap, and it's still open.
 
+Their steps do keep one thing exactly. A cube of the fine grid and the cube it steps back to have the same total weight. So it's natural to test for a mass by comparing two sizes: a cube, and the same cube twice as long in time. But the proof sets its strength separately for every size, so two sizes means two strengths, and the exact steps don't join them.
+
+It turns out you don't need the second size. Go round one cube once in time, and look at two moments half a lap apart. If those two moments know almost nothing about each other, that one cube already has a mass. It works the other way as well: a cube that has settled keeps those two moments nearly independent.
+
+So follow the two moments down the steps. Each step can add to what they share, but only by what that step leaks, and at the bottom the grid is coarse and its strength is the one the proof starts from.
+
+And there the proof's own estimates run out. They describe everything the averaging reads, and nothing else. Put a coin beside the grid, the same face showing at both ends of the cube, and every estimate stays exactly as it was, while the two ends are now completely tied. So a step has to promise something about what it can't see: that whatever the averaging misses still costs a fixed energy. If it does, the steps don't add up their losses. The worst one is all that counts. That one number, and the bottom of the steps, are what's left open.
+
 > **On screen**
 > - New side = the average of the fine paths beside it, plus noise.
 > - β, how tightly the twists are held, moves by nearly the same amount at every step.
 > - Two ripples: e^(−mt), a straight line on the log scale, and 1/t⁸, which keeps bending. The first has mass m.
+> - Every step keeps the total weight of a cube, exactly. The comparison of two sizes needs one strength for both.
+> - One cube, two moments half a lap apart, within ε of independent: defect ≤ 2ε, and for ε < ¼ the step has a gap, r^L = 2ε/(1 − 2ε). Conversely the dependence is at most 2√(2 × defect).
+> - Down the steps: ε at the top ≤ ε at the bottom + 3 × (each step's leak).
+> - A coin shown at both ends: every estimate unchanged, the two ends fully dependent.
+> - If whatever the blocked field misses costs at least a fixed energy per block, the bound is the worst level's, not the sum.
+
+> **From the Lean**
+> - `own_defect_le`, `own_period_log`, `own_torus_gap`, `gap_from_bottom` (OwnTorus/OwnTorus.lean:37, :46, :62, :93), from Seth Schultz's mid-slice identity; `dep_le_purity` (OwnTorus/Converse.lean:78). OpenAI's `History.partition_eq` keeps each cube's weight; the two volumes at one coupling is ym_gap's `PLAN.md` F6.
+> - `tilts_nearly_independent`, `hidden_same_eff`, `hidden_not_mixed` (OwnTorus/Readings.lean:69, :162, :175): what the estimates bound, and the coin they can't see. `visible_or_fast`, `ladder` (OwnTorus/Visible.lean:91, :146). Open: the bottom, `ε₀ ≤ C e^(−ΔP)` uniformly in the cutoff, and the least energy of what the blocking misses.
 
 ## 17. Why the pull never lets go
 
@@ -408,11 +425,17 @@ There are many more crumpled sheets than flat ones, but every extra square has i
 
 That's proved for the strong force too, and for any number of colours. If you hold the twists tighter, more and more squares notice the line, and this argument stops working. What happens there is open.
 
+Close the line on itself and you get a ring, held together by its tension. A ring like that can breathe, out and back again. If its action comes in whole steps, its mass, squared, climbs in equal steps of eight pi times the tension, the same for every spin and in any number of dimensions. On the grid the lightest closed orbit weighs four tensions, and for the part of the force that runs along time its sheet keeps the area law exactly. That the particles made of the force alone, the glueballs, are such rings is a reading.
+
 > **On screen**
 > - Six faces of a box: every side twice, once each way. Total 0.
 > - A sheet over an L × L floor has at least L² squares.
 > - Sheets with A squares: at most c^A of them, each with the weight ε^A, where ε = 1 − e^(−2β). When cε is under a half they add up to at most L²(576ε)^(L²).
 > - So the loop of two charges fades like e^(−σ × area).
+> - A ring of radius r and tension σ: M² = p² + (2πσr)². One breath has the action M²/4σ, so in whole steps of 2π, M² climbs by 8πσ. As operators: towers at ω(2a + 1) + 4ωn, ω = 2πσ, nothing in between.
+
+> **From the Lean**
+> - `breathing`, `tower` (ClosedLine/Breathing.lean:253, :200); `orbit_sweeps`, `orbitMass_weak` (ClosedLine/Tension.lean:52, :63). The tension with the space squares in is open (ym_gap `VortexDecay.VortexArea`); that a glueball is such a ring is not derived from the lattice.
 
 ## 18. Follow the collapse
 
@@ -893,6 +916,8 @@ On a coarse grid, the project proves that there is one. You refresh the sides of
 
 On a finer grid the squares pull harder, and the bill runs over. So for the world we live in, the gap is still open.
 
+There's a quick test for any idea about the finer grid. The simplest field of this kind turns each side by a point on a circle. It has the same flips and the same sheets, and on a fine grid it has no mass at all: its light is really free. So any argument that would also work for the circle can't be the one. The project's step-back line passes the test. On one side of the four-dimensional grid, as the twists tighten, each step drains a fixed share of the twist's cost for the strong force, and none for the circle. Whether it drains that share at every scale is what's open.
+
 > **On screen**
 > - 26 curves, six lines from each. Light: 6 = 5 + 1, and 6/√5 = √5 + 1/√5 = 2.683.
 > - The 25 other patterns: every number divided by √5 lies between −1.66 and 1.89.
@@ -902,9 +927,11 @@ On a finer grid the squares pull harder, and the bill runs over. So for the worl
 > - Light: q + 1 − 2√q cosh(½ log q) = 0. The gap is the turn at θ = 0 less light.
 > - Off light the walk contracts by 2√q/(q + 1) = 1/cosh(½ log q). A block of length ℓ contracting by that gives the mass log cosh(½ log q)/ℓ.
 > - The bill for one side: two squares in time at 0.1395, four in space at 0.18. Together 0.999. Charged at their worst: 1.95. Proved up to strength 2/5, for the simplest version of the force.
+> - The circle's field, U(1): no gap on a fine grid. The drop of the twist's cost on one link, as β → ∞: 2/(d − 1) for SU(2), 2/3 in four dimensions; 0 for U(1).
 
 > **From the Lean**
 > - `rotEnergy`, `gap_le_rotEnergy`, `rotEnergy_tendsto`, `wickEnergy_photon`, `gap_eq_rot_sub_wick`, `contraction_eq_sech` (YmGapNewer/LadderGap.lean:263, :274, :281, :303, :314, :322); `plancherel` (HeckeAngleLaw.lean:69). The contraction on the Wilson lattice (`ContractsAt`, ym_gap BlockContraction.lean) is the open input. Reading the tree's turning waves as noise is Tom's.
+> - `tendsto_starDrop_dim` (WeakCoupling/StarLimit.lean:227); `tendsto_starDrop` for U(1), any number of squares on the link (WeakCoupling/StarGluingU1.lean:227); `cost_split` (WeakCoupling/ScaleSplit.lean). Open: a drop of a fixed size at every scale (ym_gap `ShellDropAt`). The flux bounds of `DefectClimb/WeakExcess` fail the circle test and are marked as no route.
 
 ## 35. One picture
 
@@ -1042,6 +1069,8 @@ Now climb down the ladder. The inner horizon stays where it is, at one half. The
 
 Cooling does something to a crowd as well. In a gas of bosons, below a certain temperature the particles stop spreading over many states and fall together into the lowest one. That's a Bose–Einstein condensate. The strong force on a small sphere does something like it, and the project writes it through the holonomy. Only colourless states are allowed, and the way to keep only those is to average over the holonomy round the circle of imaginary time. Then every way of winding round brings one factor, and it's a boson's factor, one over one minus its weight. Below the temperature where the first of those factors blows up, called the Hagedorn point, the product stays small. If the strong force's whole sum is held under that product, which is the step still open, then everything sits on the vacuum, and anything else is held off by a gap at least the energy of the lightest single mode.
 
+On the grid this is now a theorem, both ways. Take one box, and let its own length in time set its temperature. The grid has a mass at a given strength exactly when one box, cooled to its own temperature, has put almost all of its weight on a single state and stopped noticing the flips of its centre in all three directions. A box of fixed size never gets there once the twists are held tight, so the box that condenses has to grow as they tighten.
+
 For the free field the Hagedorn point has a short equation. It's where the hyperbolic tangent of half the inverse temperature is one over the root of three. Put any number in place of three, and the weight there, times that number less one, is exactly the tree's gap from Part Three, the root less one, squared.
 
 The prime's tree has its own sudden change, at the radius of the coldest hole. Average the horizon equation over the tree's noise. Inside that radius it has one formula and outside it another, and the two agree in value, in slope and in bend, and part only in the third derivative. That radius is the one the flip leaves where it is, and it's where the coldest hole touches the top of the band of matter. So as things cool, the holonomy settles onto the vacuum, the two horizons close, and the flip comes to rest. That these are one condensation is a reading.
@@ -1058,13 +1087,50 @@ A whole universe can sit on that rung.
 > - The free gauge field: z = 2x²(3 − x)/(1 − x)³, and 1 − z = (3t² − 1)/(2t³) with t = tanh(β/2). Hagedorn at t = 1/√3, x = 2 − √3.
 > - For any N: tanh(β/2) = 1/√N at x_N = (√N − 1)/(√N + 1), and x_N (N − 1) = (√N − 1)².
 > - On the tree: A(ρ) = ∫ log(1 − λρ + qρ²) dμ_q. At ρ₀ = 1/√q, fixed by ρ → 1/(qρ), the two forms agree to the second derivative, and the third jumps by −8(q + 1)q^(5/2)/(q − 1)². There W = 2(1 − cos θ).
+> - One box, period L₀, temperature 1/L₀. Condensed: one state carries 1 − ε of the weight. Then the defect is at most 2ε, and a defect u gives a condensate of 1 − u. The flux weight is the average over the seven flips of 1 − Z_flip/Z.
+> - A box of fixed side, tight twists: the flux weight stays at least 1/8 − ε.
 
 > **From the Lean**
 > - `confined_le_exp_vendored`, `ratio_le_z_one_vendored` (Nov17/HolonomyTrace.lean:160, :327): below the Hagedorn point a trace held by the confined product has a gap. Its hypothesis `Dominated` is not proved for the Wilson theory; the paper (hexagon:2611.00175v1) states it at zero coupling on a small sphere.
 > - `letter_tanh_form`, `hagedorn_root_sqrt3`, `tanh_at_sqrt3` (HagedornGibbsBias.lean:113, :119, :124); `below_hagedorn_iff`, `hagedorn_at_magic_angle` (ym_gap ProofPath.lean:2031, :2049); `tanh_rel`, `xN_rotEnergy`, `xN_three` (ym_gap DiagonalBisector.lean:138, :146, :166). The match with the tree's gap is an exact identity; why the free field sits at N = 3 is not explained there.
 > - `primonAverage_eq`, `kink_smooth`, `kink_third`, `witten_reflect`, `witten_ramanujan` (PrimonAverage.lean:461, :687, :705, :107, :856). That the cooling, the condensation and the flip's fixed point are one is Tom's reading.
+> - `uniformGap_of_condensed`, `condensed_of_smallBox`, `fluxFrac3_eq_seen`, `defect_le_of_condensed` (Condensation/Condensation.lean:153, :179, :128, :59); `fixed_box_fails` (YmChainJoins/FixedBox.lean:415).
 
-## 40. A universe and its mirror
+## 40. The big table and the small one
+
+How do you cool a box? On a grid you can do it by stepping back. Double every length, and the box you had becomes a small box of a coarser grid, with half as many steps round its circle of time. If stepping back is honest, the big box on the fine grid and the small box on the coarse one are one box, seen at two scales.
+
+In two dimensions it's exactly honest. Each side of a coarse square sits on two fine squares, and gluing them is one clean operation. So the big box and the small box have the same weights, and stepping back changes nothing about how settled the box is.
+
+In four dimensions every side sits on six squares, and the gluing isn't clean. Migdal and Kadanoff's way round it is to move the bonds first: push the pull of the squares in between onto the faces of the big squares, and then glue. After the move, the big table is the small table, exactly, with the same weight and the same defect.
+
+The move costs something. The true big box never weighs more than the moved one, and what it loses is a free energy, the heat of the step. Now the useful part. Heat that grows in proportion to the length in time cancels out of the defect completely, because the defect compares a box with the same box twice as long. Only the heat that isn't proportional is left, and the big box is at least as settled as the small one exactly when that leftover doesn't grow.
+
+Step back again and again, and the weight always flattens out, at every strength. A box with a flat weight is settled, provably. So at each strength the whole mass gap comes down to one inequality per step, about the heat.
+
+That inequality is open, and the record knows one way it can't be closed. You might try to trap the true heat between two moved versions, one above and one below. But the defect is a small second difference of the heat, and the trap leaves a slack as large as the whole volume. Unless the two bounds agree almost perfectly, which would be the gap itself, the trap says nothing.
+
+The steps run from fine to coarse, from the ultraviolet to the infrared, and they stop where the weight turns flat. The box at that size is the one that condenses, so the crossover sets a temperature. But it's a temperature of the grid, not of the world: as the grid gets finer the number of steps grows faster than the physical length, so the crossover doesn't survive the limit as it stands.
+
+There's a second picture of the same step, through the flux. A box with flux through it and the same box without are like the two horizons of a hole, and a hole has an angle. A settled box has an angle of at least three halves, and after that every doubling doubles it. A small box with tightly held twists has an angle below one. So as the box grows its angle has to climb from below one to three halves. It's the same open step, drawn as a hole climbing.
+
+Tom reads each box as a horizon, and so as a billiard table like the one that's coming up. That the big table and the small one are the same box is proved for the moved bonds. That the boxes are horizons is his reading.
+
+> **On screen**
+> - Two dimensions: two time steps on the side 2m with the weight ω are one step on the side m with the glued weight. The same defect.
+> - Four dimensions: Z_true(big) ≤ Z_moved(big) = Z(small, blocked weight).
+> - The heat of the step: loss = log Z_small − log Z_big ≥ 0, and 1 − d_big = e^(−(loss(2T) − 2 loss(T))) (1 − d_small). So d_big ≤ d_small exactly when loss(2T) ≤ 2 loss(T).
+> - A weight within 1 − ε of flat: defect ≤ 6(2L)⁴ ε. At L = 2 and ε = 1/131072: 1536/131072 < 1/80.
+> - The trap: G + c₂·vol ≤ log Z ≤ G + c₁·vol bounds the defect only up to 2(c₁ − c₂)·vol.
+> - The crossover: the box of side 2^(K+1), K the steps to flat. 2^K lattice steps outgrow every physical length.
+> - The flux as a hole: horizons Z − F and F, angle x = ½ log((Z − F)/F). Settled: x ≥ 3/2, then 2ⁿ after n doublings. A fixed small box at tight twists: x < 1.
+
+> **From the Lean**
+> - `purityStep2D` (PurityStep/PurityStep.lean:128). `moved_eq`, `big_le_small`, `fine_defect`, `purer_iff`, `defB_le_of_near`, `condenses_at_entry`, `uniformGap_of_purer` (SameTable/SameTable.lean:182, :191, :229, :245, :316, :370, :384), from the tree's `decimation` and `bondMove_le`; `mk_reaches` (WeakCoupling/BlockFlow.lean:473). The inequality at each step is ym_gap's `CompressionAt`, open; the trap is ym_gap's `D_sandwich_sharp` (BondMoving.lean:82), which it reads as the gap Ito and Seiler found in Tomboulis's 2007 interpolation.
+> - `blocked_length_unbounded` (YmChainJoins/BlockedLength.lean:54).
+> - `pure_box_angle`, `weak_box_angle`, `pure_box_climbs` (DefectClimb/CodeWords.lean:344, :360, :389); `flux_passes_of_heat`, `excess_is_flux_energy` (DefectClimb/TwistHeat.lean:195, :242). That the boxes are horizons and billiard tables is Tom's reading.
+
+## 41. A universe and its mirror
 
 What decides whether a universe lasts? Three things fill it: light, dark energy, and the curvature of space itself. As the universe grows, light thins out very quickly, because there's more room and every wave is stretched as well. Curvature thins out more slowly. Dark energy doesn't thin out at all.
 
@@ -1090,7 +1156,7 @@ What gives a universe its dark energy? It's the energy of empty space.
 > - Our universe: the curvature is under a third of the limit.
 > - Near the Bang, by light's clock, a ≈ η: a straight line through zero.
 
-## 41. Empty space with energy in it
+## 42. Empty space with energy in it
 
 Every litre of empty space holds the same tiny amount of energy. As space grows there are more litres, so there's more and more of it, and that's what drives everything apart. Where could an energy like that come from?
 
@@ -1111,7 +1177,7 @@ It's a model, and whether M-theory really works this way depends on the authors'
 > - q < ¼: two crossings, energy below zero. q = ¼: they meet at ½. q > ¼: s = ½ ± i·something, energy above zero.
 > - The window: ¼ < q < ¼ + 1/192. The model: q = 0.2507, energy 7 × 10⁻³⁵.
 
-## 42. A universe on a billiard table
+## 43. A universe on a billiard table
 
 So far a universe has been a curve. What if it's a quantum thing, near its own beginning?
 
@@ -1149,7 +1215,7 @@ And the covers are here too, though for another family of universes, the ones wh
 > - `cusp_integral_le`, `noEscape` (NoEscape/Join.lean:30, :54): no note slips up the neck. Quantum unique ergodicity follows from `LimitsAreArea` alone (`que_of_limitsAreArea`), which is not proved here.
 > - `cover_pow_isGowdySolution`, `cover_pow_hecke` (GravityLaw/CoverSum.lean): the covers are of universes with a symmetry torus, not of the closed one.
 
-## 43. A gas of primes
+## 44. A gas of primes
 
 One wave on a table gives a pair of hands at every prime. What do all those hands belong to?
 
@@ -1173,7 +1239,7 @@ What the hands belong to is the wave itself. Start with nothing but its pitch. P
 > - A pile: 1 + x + x² + … . For x = 1 it has no end. For x = e^(iθ) it curls.
 > - The clock: hands at t·log p. t = 30.126 meets the first four hands to within 0.12. The sums over all primes to 10⁸: one runs off, one stays.
 
-## 44. The shape of a crowd
+## 45. The shape of a crowd
 
 Let's look at those hands more closely. At each prime there are two of them, a mirror pair on a circle, and one step at that prime turns them by their angle.
 
@@ -1193,7 +1259,7 @@ All of this assumes that the hands stay on the circle. Before we ask what would 
 > - The crowd: (2/π) sin² θ. 9,592 primes below a hundred thousand.
 > - Heat² of a hole with x = e^(iθ): |1 − e^(2iθ)|² = 4 sin² θ.
 
-## 45. Zeros on a circle
+## 46. Zeros on a circle
 
 Physics found zeros forced onto a line before number theory did.
 
@@ -1216,7 +1282,7 @@ And here's a warning about what the line needs. You might think that any functio
 > - `deBruijnContraction`, `deBruijnStrip` (DeBruijnStrip/StripTheorem.lean:110, :115), `lambdaT_le_eighth` (Filled.lean:100). `jensen_hyperbolic`, `riemannHypothesis_iff_jensen_hyperbolic` (JensenHyperbolic/Polya.lean:185, :190).
 > - `not_selbergGRH`, `Paper.degree25_counterexample` (SelbergZerosFull.lean:7822, :7847): a port of A. Henriksson's Lean. The paper is labelled AI-generated and not independently reviewed; the Lean is checked here.
 
-## 46. Ghosts
+## 47. Ghosts
 
 So what would go wrong if a pair of hands left the circle, or a zero left its line? The pair would then stand on either side of the mirror at one half. What's so bad about that?
 
@@ -1244,7 +1310,7 @@ We've now seen what a minus sign can ruin. But there's one that we can't do with
 
 # Part Five: Light
 
-## 47. The next world
+## 48. The next world
 
 What comes after the end of the universe? Roger Penrose has an answer, and it starts with light.
 
@@ -1268,7 +1334,7 @@ His other discoveries about light aren't in doubt. One of them is a way of takin
 > **From the Lean**
 > - `energy_pos`, `energy_triangle`, `two_places` (PenroseCollapse/Collapse.lean:278, :288, :314). The collapse is not proved, and there is no Schrödinger equation in the file.
 
-## 48. Paying in spin
+## 49. Paying in spin
 
 Around a spinning hole there's a shell where space itself is dragged round. Hold a lamp still near the hole and let it flash, and the flash is carried along. Right on the shell, the lamp sits on the very edge of its own flash. Just to stand still there takes the speed of light.
 
@@ -1291,7 +1357,7 @@ What escapes from close to the edge leaves along a spiral. Penrose already knew 
 > - M² = m² + J²/(4m²), with m fixed by the horizon's area.
 > - From the fastest hole to one at rest: M → M/√2, so 29.3% comes out.
 
-## 49. The impossible staircase
+## 50. The impossible staircase
 
 Watch the light that creeps away from a spinning hole. After every turn it's further out by the same factor, so each turn is the same picture, only larger. Now draw that spiral on a cone, and bring your eye to the tip.
 
@@ -1314,7 +1380,7 @@ The misfit hasn't gone away. It's been spread so evenly that nobody can point to
 > - For a hole: e^(2πκ/Ω) after one turn. κ = 0 gives 1.
 > - The gallery: 256 times smaller each time. Tilt: 2πi/(2πi + log 256), a turn of 41.4° and a shrink to ¾.
 
-## 50. A crystal from one bit
+## 51. A crystal from one bit
 
 There is, and you can build it with a single rule. Write whole numbers on the eight corners of a cube, and ask that the four numbers on every face add up to something even.
 
@@ -1334,7 +1400,7 @@ Why are there codes in it at all? It's because of the flip from Part Three. Ever
 > - By threes: nine words, any two letters fixing the other two.
 > - Heat and cold: Σ e^(−πy|v|²) at y equals y⁻⁴ times the same sum at 1/y.
 
-## 51. Thirty steps home
+## 52. Thirty steps home
 
 Here are the two hundred and forty nearest points of E eight, seen from one side. They lie on eight rings, with thirty points on each ring. Turn the picture by one notch, and nothing seems to have happened.
 
@@ -1353,7 +1419,7 @@ We can see the difference between the two in one picture. Take a number, and kee
 > - Strides that touch all thirty: 1, 7, 11, 13, 17, 19, 23, 29.
 > - 1 + x + x² + … + x^(n−1) = (xⁿ − 1)/(x − 1). On the line, x > 1: only grows. On the circle: 0 exactly when xⁿ = 1 and x ≠ 1.
 
-## 52. Folding it into gold
+## 53. Folding it into gold
 
 The eight angles fall into two groups of four, and each group is the mirror image of the other. So E eight has a crease down the middle, and we can fold it. Put four directions out of sight, and look at the four that are left.
 
@@ -1372,7 +1438,7 @@ In two dimensions, the same recipe makes Penrose's tiles. Walk along their edges
 > - For every point the two shadows satisfy |a|² + |b|² = 2.
 > - Long → long long short, short → long short: the matrix (2 1; 1 1), which stretches by 2.618 and squeezes by 0.382.
 
-## 53. The room with twelve walls
+## 54. The room with twelve walls
 
 What are the hundred and twenty corners of that solid in four dimensions? Put twelve pentagons together, three at every corner, and they close up into a ball. That ball is the answer.
 
@@ -1391,7 +1457,7 @@ And if you shrink this room down to a point, and then smooth the point out, eigh
 > - 1/2 + 1/3 + 1/5 = 31/30.
 > - T² + H³ = 1728 f⁵, the shape of the sharp point.
 
-## 54. Glued at every scale
+## 55. Glued at every scale
 
 So far, E eight has come from a rule about a cube. You can also build it out of flat pieces.
 
@@ -1405,7 +1471,7 @@ Glue three copies instead of four, and something famous appears.
 > - Four arrows a, b, c, d: every difference even, and a + b + c + d even by the same measure. 240 of the shortest pass.
 > - 8, 32, 128, 512, …: four times as many dimensions each time, and nothing short in any of them.
 
-## 55. Three of them, and a twist
+## 56. Three of them, and a twist
 
 In twenty-four dimensions there's a crystal found by John Leech. Every ball in it touches a hundred and ninety-six thousand, five hundred and sixty others, and nothing in twenty-four dimensions packs balls more tightly. You can glue it out of E eight.
 
@@ -1437,7 +1503,7 @@ All of these pieces are standing still. There's another way to glue up to E eigh
 > - `cyc3_mem_leechT_iff`, `cyc3_cube`, `dot_cyc3` (SlotCycle.lean:70, :38, :43): the slot cycle is a symmetry of order 3.
 > - Not in the Lean: the Monster group itself, the genus of X₀(p)⁺, moonshine, |Aut Λ| = |Co₀| (cited in LeechLattice.lean), Nebe's lattice in seventy-two dimensions (its code is in DeltaStep.lean), and the packing record in twenty-four dimensions (Cohn, Kumar, Miller, Radchenko and Viazovska).
 
-## 56. A cell that turns
+## 57. A cell that turns
 
 Here's a cell with six axes. It starts as an octahedron, with every corner doubled. Let it twist, and it opens. It goes through an icosahedron, stands wide open as the shape where a ball touches twelve others, and then folds shut again, through a second icosahedron, to an octahedron. Buckminster Fuller called it the jitterbug.
 
@@ -1466,7 +1532,7 @@ And the primes are in the cell too. A doughnut has four covers of size three, an
 > - `hurwitz_covers` (CoverQuaternion.lean:264): at every odd prime, these steps are the covers of the doughnut, one for one, once a labelling is chosen.
 > - `way_is_flip`, `flips_free` (FourFlips.lean:52, :180), `two_turns_phase_back` (PrimeTwo.lean:139), `resonance` (Resonance.lean:94).
 
-## 57. A third of a turn
+## 58. A third of a turn
 
 There's one move that everything in this part has been making without our saying so. It's called triality, and it's a third of a turn.
 
@@ -1502,7 +1568,7 @@ So the cell, the prime three, the three colours and E eight all hang on the same
 > - `tri_tri_tri`, `tri_leaves_D8`, `d8Form_tri_fixed_iff` (Triality.lean:181, :213, :298), `e8_defect_eq_tau_all` (DefectAll.lean:857): the turn leaves one way to be out of round, and on every shell its size is Ramanujan's number.
 > - That only this diagram has a turn of three is a classical fact, not taken from the Lean.
 
-## 58. Which way it's facing
+## 59. Which way it's facing
 
 So what is matter? All this time we've had a name for light, and no name for everything else. Now we can say what the rest is.
 
@@ -1544,7 +1610,7 @@ Light just goes. Matter turns.
 > - `tau_zero_classes`, `lehmerTau_iff_classes` (LehmerClasses/Classes.lean:126, :168), `lehmer_lt_396156469247999` (ClassesKolberg.lean:109). Published computer searches go further; this is the bound proved here.
 > - `ad_cartan`, `massSq_eq`, `centre_iff_heaviest`, `vortex_iff_heaviest` (HiggsTorus.lean:88, :102, :203, :242): classical masses at a fixed Higgs value, not the gap of pure Yang–Mills.
 
-## 59. Up the ladder
+## 60. Up the ladder
 
 Let's go back to the Grassmannian and climb. Two cells and a seam gave us eight arrows. What about the rungs in between? Five arrows, six, seven, eight. Each new arrow glues on one more piece, by the same rule.
 
@@ -1564,7 +1630,7 @@ So E eight is what you get when you glue turning pieces together by one rule. A 
 > - `rung_edges`, `nine_is_vacuum` (RungEdge.lean:189, :217), `ladder_step`, `ladder_base` (LadderLattice.lean:279, :284): the angles, the ninth rung, and six more arrows.
 > - Not in these files: eight arrows with both cells' phases turning at once.
 
-## 60. Four planes
+## 61. Four planes
 
 Let's count the steps out of E eight for ourselves, because the count shows how the crystal and the black hole are built.
 
@@ -1610,7 +1676,7 @@ That's why it's three and one in both. It goes on in the same way for sixteen, t
 > - `modular_hole`, `step_holes`: each pair, and each move of a step, is a hole. After searching the tree: no map from the whole Myers–Perry hole to the whole step.
 > - `eight`, `node_eq`, `star_basis`, `four_of_time`, `charge_turn`, `colour_blind`, `glue_signs`, `colour_cycle_is_column_shift` (ColourTime.lean): three colours and time with their signs, as eight orthogonal roots; the average onto four time directions; the shells colour-blind. That this time is ours after the Wick rotation is a reading.
 
-## 61. One shape, and nothing to add up
+## 62. One shape, and nothing to add up
 
 Penrose thought that rays of light were more basic than places. The best sign that he was right came much later, from the way particles scatter.
 
@@ -1632,7 +1698,7 @@ So what is a wall? In space and time, it's a ray of light. Each corner of the pi
 > - The five cuts: five sums, one value.
 > - A wall between two events: the interval between them is 0.
 
-## 62. Light first
+## 63. Light first
 
 So forget about places, and keep only the rays. What's a place now? It's wherever rays meet, one from every direction. So a place is a whole sphere of rays. Two places are two spheres, and they touch, in a single ray, exactly when light can get from one to the other. This is Penrose's twistor space.
 
@@ -1654,7 +1720,7 @@ So light came first, and places, particles and gravity were read off it. All the
 > - 1/f² gives 1/d². 1/f³ gives 1/d³.
 > - The centre moved by i·a: d becomes r − i·a·cos θ.
 
-## 63. One minus sign
+## 64. One minus sign
 
 What makes time different from space? It's a single sign. A step through space counts as a plus, and a step through time counts as a minus. Light is where the two cancel.
 
@@ -1710,7 +1776,7 @@ And for the notes of the billiard, we don't even know that it's true. All of the
 > - `generator_isSelfAdjoint`, `isEigenvalue_iff`, `hasDerivAt_flowOp`, `zeros_iff_eigenvalue` (HilbertPolya.lean:133, :152, :269, :172). Self-adjoint for any heights; the line is what makes it generate the slide. `h1Span_dense_sac` (Density.lean:159): ℓ² over the zeros is the completion.
 > - `chi_treeDivisor`, `chi_E8_tree`, `chi_D4_star`, `det_A38`, `det_half_A38` (TreeCartan.lean:256, :340, :357, :375, :383). The Gr(3, 8) seed has cycles, where OpenAI's Lean gives no formula.
 
-## 64. One tree
+## 65. One tree
 
 We began with an autumn when six famous questions seemed to give way together, and we asked if it was a coincidence.
 
