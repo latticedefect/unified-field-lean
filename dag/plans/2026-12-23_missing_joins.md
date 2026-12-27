@@ -3901,3 +3901,41 @@ Tom: "should this solve the hodge conjecture", "how would we use it torus,", "Wr
 **Triviality.** As inequalities it is elementary: Castelnuovo–Severi on `End(E) ⊕ U` is `deg ≥ 0`, and `4q − t² = 3m²` at `ρ`, `4m²` at `i`. `real_nonneg_of_int_nonneg` is a limit argument, not a restatement. The content is the model, four classes with the intersection numbers of `E × E` read off the torus metric. That `ns` is the Néron–Severi lattice of the surface is cited (`NS(E × E') ≅ ℤ² ⊕ Hom(E, E')`), as is Lefschetz `(1, 1)`.
 
 **Open joins named.** The Hodge locus of the Gowdy family (Picard number 3 off the CM points, 4 at them); the divisor classes of `Eⁿ` in codimension `≥ 2`; OpenAI's `HodgeConjecture` modules, which need a download.
+
+## 92. The running of the tension is a running of holes; the Ricci flow until surgery, and what the cut keeps, 2026-12-27
+
+Tom: "should be the running of the strong force", "its going to be ricci flow until surgery", and of 23, "they are special like 167". `Vendor/Whole/Dec27/ClosedLine/{Running, Surgery}.lean`, 22 theorems with `#print axioms`, standard axioms.
+
+**What was there.** The running: ym_gap `MixingExponent.running_at_cutoff`, `RicciFlow` (`hatBeta_coarse`: one block step toward the coarser lattice is the Ricci flow of the group's metric, for the leading term; `flow_extinction`), `scratch_projection` (the planar coupling of a 4D loop, measured); in the tree `RH.HeckeCoupling.tendsto_tension`, `RoundThree.lean`, `BlockedLength.lean`. The surgery: thesis chapter 4,
+§4.6.6 and §4.6.7 (`intake/raw/thesis_other/04_substrate/chapter_2026-11-18.md`), receipts 121 to 135; `RH.MonsterFlip.golden_flipOdd167`. The thesis's `Λ_QCD = 212.6 MeV` "from the q = 2 to q = 3 running" is quoted in ten files on disk as a number; no derivation of it was found there.
+
+**The running, in Lean** (`Running.lean`). A tension `s` in lattice units is that of exactly one planar theory, at the coupling `eff s` (`exists_eff`, `eff_anti`). `s · eff s → 3/2` (`eff_weak`). **`eff_runs`**: if the tension falls like `K e^{−cβ}`, that coupling grows like `(3/2K) e^{cβ}`. `eff_hole`: at the tension of the hole of `q` it is the bridge coupling of `q`. So a scale is a hole. **`below_two`**: below
+`log(3/(2√2)) = 0.0589` the hole is that of no `q ≥ 2`. The fall of the tension is a hypothesis there, not a theorem.
+
+**The same in numbers.** Tensions of SU(2) from Athenodorou and Teper, arXiv:2106.00364, Table 12:
+
+| `β` | `σa²` | the orbit's own | planar coupling | `q` of the hole |
+|---|---|---|---|---|
+| 2.299 | 0.134 | 0.736 | 11.7 | 2.88 |
+| 2.371 | 0.083 | 0.714 | 18.6 | 2.28 |
+| 2.427 | 0.056 | 0.699 | 27.1 | 1.97 |
+| 2.509 | 0.032 | 0.676 | 47.5 | 1.66 |
+| 2.60 | 0.0176 | 0.653 | 85.6 | 1.46 |
+| 2.70 | 0.0094 | 0.629 | 160 | 1.32 |
+| 2.80 | 0.0052 | 0.607 | 287 | 1.23 |
+
+`q` runs down from near 3 and passes 2 at `β = 2.42`. The coupling grows like `e^{6.0 β}` at the fine end and `e^{6.4 β}` over all; one loop has `6π²/11 = 5.38`, two loops about 5.1. The known slow approach to scaling of this action.
+
+**Two flows, and only one has a surgery.** The group's: `SU(2)` is a round sphere, it shrinks evenly to a point, and there is no neck. The one on the fifteen classes at 167: the normalised Ollivier–Ricci flow, by the thesis's computation, pinches four edges, `0–1`, `2–11`, `9–12` and `7–8`, and leaves twelve classes and three single ones, `15 = 12 + 3`, from every start that was tried; the twelve end at one constant negative curvature, −0.2176.
+Nothing in Lean ties the two flows together; ym_gap's `ClassRicciModel` is where that would go, and it is open.
+
+**What the cut keeps, in Lean** (`Surgery.lean`). **`golden_survives`**: the golden pair of 167 is the plane odd under the flip, the flip fixes the three classes that are shed, so the pair passes the cut unchanged. **`golden_is_the_edge`**: take away the fourth edge as well, `7–8`, and on that plane `B² = 1`: the eigenvalues are `1` and `−1` and `φ` is gone. The golden ratio at 167 is one edge, the one that the flow pinches inside the core.
+
+**23 and 167.** The thesis has the list: below 1000 the golden factor divides the characteristic polynomial of `B₂(p)` at `p` = 23, 67, 107, 167, 191, 199, 251, 383, 461, 499, 677. The first with a negatively curved end is 107; 23 is before it, 167 after. **`golden_lost_23`**: at 23 there is no flip, the pair is spread over all three classes, and cutting any one of them destroys it. So they share the pair and differ in what the surgery does to it.
+
+**The gap through the surgery,** from receipts 135 and 135b, computed: the distance from the top to the second eigenvalue goes `0.361 → 0.721` at the cut and `0.880` at the end of the flow. The distance to the largest of the others in size goes the other way, `0.361 → 0.103 → 0.059`: the lowest eigenvalue is driven toward `−3`, the mirror of the light.
+That a gap survives surgery in general is not proved: the thesis's Lean has it as an axiom of type `True` (`perelman_surgery_monotonicity`, not in the built tree), and the chapter withdraws the chain that was to give it.
+
+**What it teaches.** The strong force's running is one number moving, the `q` of the hole at each scale, and it goes below every prime near `β = 2.4`. From there on the primes of the Hecke side cannot be the step of the lattice one for one, which is ym_gap's `one_lt_heckeSpan` in the measured tension.
+
+**Triviality.** `eff` is an inverse function; `eff_runs` is a quotient of limits. `golden_survives` is that a vector does not see rows where it is zero. `golden_is_the_edge` is two products of a `15 × 15` matrix. The content is which edge it is.

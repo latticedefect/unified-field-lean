@@ -1,5 +1,7 @@
 import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.ClosedLine.Tension
+import Vendor.Whole.Dec27.ClosedLine.Running
+import Vendor.Whole.Dec27.ClosedLine.Surgery
 
 /-! Axioms of every theorem of `ClosedLine`. -/
 
@@ -42,3 +44,25 @@ import Vendor.Whole.Dec27.ClosedLine.Tension
 #print axioms RH.ClosedLine.gnd_eq_ground
 #print axioms RH.ClosedLine.hasDerivAt_cre
 #print axioms RH.ClosedLine.up_eq_two_quanta
+#print axioms RH.ClosedLine.exists_eff
+#print axioms RH.ClosedLine.tension_anti
+#print axioms RH.ClosedLine.eff_pos
+#print axioms RH.ClosedLine.tension_eff
+#print axioms RH.ClosedLine.eff_unique
+#print axioms RH.ClosedLine.eff_anti
+#print axioms RH.ClosedLine.tension_pos
+#print axioms RH.ClosedLine.tendsto_eff
+#print axioms RH.ClosedLine.eff_weak
+#print axioms RH.ClosedLine.eff_runs
+#print axioms RH.ClosedLine.eff_hole
+#print axioms RH.ClosedLine.below_two
+#print axioms RH.ClosedLine.Surgery.cut_mulVec
+#print axioms RH.ClosedLine.Surgery.golden_shed
+#print axioms RH.ClosedLine.Surgery.flipOdd_brandt
+#print axioms RH.ClosedLine.Surgery.cut_golden
+#print axioms RH.ClosedLine.Surgery.golden_survives
+#print axioms RH.ClosedLine.Surgery.pinched_gold1
+#print axioms RH.ClosedLine.Surgery.pinched_gold2
+#print axioms RH.ClosedLine.Surgery.golden_is_the_edge
+#print axioms RH.ClosedLine.Surgery.pinched_light_and_mirror
+#print axioms RH.ClosedLine.Surgery.golden_lost_23

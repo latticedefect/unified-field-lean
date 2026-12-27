@@ -4728,3 +4728,14 @@ Tom: "should this solve the hodge conjecture", then "how would we use it torus,"
 That is the tree's hole language: multiplication by a period is a Hecke hole, never sub-extremal, over-extremal exactly off the real line (`not_two_horizons_rho`, `overExtremal_iff_rho`). An indefinite form fails both (`not_hodgeHyp_indefinite`).
 
 **What is not proved.** That the lattice is the Néron–Severi lattice of the surface (cited), and anything in codimension two or more.
+
+### 10.122 The 27th, L: the running, and the Ricci flow until surgery
+
+Tom: "should be the running of the strong force", "its going to be ricci flow until surgery", "they are special like 167". `ClosedLine/Running.lean` and `ClosedLine/Surgery.lean` (22 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The running.** At each scale the measured tension of the strong force is the tension of one flat theory and so of one hole (`exists_eff`, `eff_hole`). If the tension falls as asymptotic freedom says, the coupling of that flat theory grows exponentially (`eff_runs`). In published lattice numbers for SU(2) the hole's `q` runs from 2.88 down to 1.23 as `β` goes from 2.30 to 2.80. It passes 2, the last prime, near 2.42 (`below_two`).
+
+**The surgery.** The thesis runs the Ricci flow on the fifteen classes at 167 and finds that three of them are cut off, fifteen into twelve and three. That is computed. What is proved here is what the cut does to the golden pair: nothing (`golden_survives`). The flow pinches one more edge, inside the twelve, and that edge is the golden ratio: without it the pair turns into `1` and `−1`, light and its mirror (`golden_is_the_edge`).
+At 23 the golden pair has no such place to hide, and any cut destroys it (`golden_lost_23`).
+
+**What is not proved.** That the tension falls as it should, or that there is one at weak coupling. That the flow does what the computation shows. That a gap lives through a surgery in general. And no map takes the flow on the classes to the flow of the gauge group, which is a round sphere shrinking to a point, with nothing to cut.
