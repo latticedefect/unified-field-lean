@@ -1687,6 +1687,14 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `ramanujanAt_of_zeta`): the project's Ramanujan bound read off `H¹`. Axes glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).
+- **One half: the leg balanced at `∞`, the critical line, and the sphere between the horizons.** Give the form at `∞` of a leg
+  of index `N` the scale `|N^{−s}|²` of the Dirichlet weight. BSD's common quotient, the Čerednik–Drinfeld shift and Beal's
+  flags are each balanced with `∞` as a leg exactly when `Re s = ½` (`RH.HalfBalance.quot_balanced_iff`, `cd_balanced_iff`,
+  `flags_balanced_iff`); with the covers' weight `N^{−u}/√N`, exactly when `Re u = 0` (`cover_balanced_iff`). At the radius
+  `r = 1/(2|N^{−s}|)` of the Euler variable the mirror `s ↦ 1 − s` is the inversion `r ↦ a²/r` of the vacuum hole
+  `M = (N + 1)/4`, `a = √N/2`, which swaps its horizons `½` and `N/2`; `r = a` exactly on the line (`one_half`). The balanced
+  length `N^{−1/2}` is the inverse of the edge of the star with `N` legs, the `Gr(3, 6)` seed at `N = 3` (`gr36_edge_balance`).
+  Each statement substitutes the scale into a balance proved where the leg is built; the scale is put in, not derived.
 
 **Classical theorems that had no Lean proof.**
 

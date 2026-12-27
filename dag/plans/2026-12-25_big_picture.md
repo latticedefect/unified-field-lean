@@ -3939,3 +3939,28 @@ Tom's surface: unitarity of the Frobenius flow, the norm of its Hecke combinatio
 Dynkin tree the axes are glued along. RH comes out again three ways (`riemannHypothesis_sac`, `riemannHypothesis_of_h1_flow`,
 `riemannHypothesis_of_h1_ramanujan`), all resting on OpenAI's placement of the zeros, which their construction takes from RH
 for Artin `L`. Not joined: the `Gr(3, 8)` seed with its cycles, where OpenAI's Lean has no `χ` formula.
+
+### 10.76 The 27th, IV: one half, the leg balanced at ∞, the critical line and the sphere between the horizons
+
+Tom: "prove the reading", "the legs and grassmianian its all there". `HalfBalance/HalfBalance.lean` (17 theorems), standard
+axioms, built under memguard.
+
+**The legs.** Every leg of the tree's shtukas with `∞` as a leg balances at one scale of the form at `∞`. For BSD's common
+quotient of index `N` that scale is `1/N` (`quotInf_balancedInf_iff`), for the Čerednik–Drinfeld shift `1/q`
+(`cdMod_balancedInf_iff`), and for Beal's flags `1/∏ p_v^{k_v}` (`flagsInf_balancedInf_iff`). Put the Dirichlet weight there,
+`c = |N^{−s}|²`. Each leg is then balanced exactly when `Re s = ½` (`quot_balanced_iff`, `cd_balanced_iff`,
+`flags_balanced_iff`). With the covers' weight `N^{−u}/√N` it is balanced exactly when `Re u = 0` (`cover_balanced_iff`).
+
+**The hole.** The Euler variable `x = |N^{−s}|` has radius `r = 1/(2x) = N^{Re s}/2`. The mirror `s ↦ 1 − s` is the
+inversion `r ↦ a²/r` of the vacuum hole `M = (N + 1)/4`, `a = √N/2` (`radius_mirror`). It swaps the horizons `½` and `N/2`
+and fixes exactly the sphere `r = a` between them, which is the line (`radius_eq_crit_iff`, `radius_fixed_iff`, `one_half`).
+There `|N^{−s}| = ∏ p^{−v_p(N)/2}`, OpenAI's weight (`sqrt_inv_eq_prod`).
+
+**The Grassmannian.** The balanced length `ℓ = q^{−1/2}` is the inverse of the edge `√q` of the star with `q` legs
+(`star_edge_balance`). At `q = 3` that star is the seed of `Gr(3, 6)`, edge `2 cos(π/6)` (`gr36_edge_balance`). The Ramanujan
+ratio is `2/(ℓ + ℓ⁻¹) = sech(½ log q)` (`ramanujan_edge_balance`, `contraction_eq_sech`).
+
+**What it teaches.** The three halves are one equation, `x² = 1/N`: the leg balanced at `∞`, the critical line, and the
+sphere between the horizons. The functional equation's mirror is the hole's inversion. Each statement is a substitution into a
+balance proved where the leg is built, and the scale `c = |N^{−s}|²` is put in. It is the choice OpenAI's rank proof makes at
+`s = ½` and the one the covers make, but nothing here derives it from the lattices. Not joined: Frey's leg.

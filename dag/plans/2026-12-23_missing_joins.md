@@ -2142,3 +2142,52 @@ tree gives the lattice's discriminant as `χ` (Tom's Grassmannian seeds). Not ne
 `L`. Not joined: the `Gr(3, 8)` seed has cycles, where OpenAI's Lean gives no `χ`; it reaches `E₈` by mutation, a change of
 basis `χ` does not see. The flow's generator as a self-adjoint operator on a completed Hilbert space is given here by its
 eigen-coordinates only.
+
+## 46. One half: the leg balanced at `∞`, the critical line, and the sphere between the horizons, 2026-12-27
+
+Tom: "prove the reading", "the legs and grassmianian its all there". The reading: the `½` that the balance at `∞` puts on every
+leg is the `½` of the critical line and of the sphere `r = a` between the two horizons. `Dec27/HalfBalance/HalfBalance.lean`,
+`RH.HalfBalance`, 17 theorems, 13 with `#print axioms`, standard axioms, built under memguard.
+
+**Used by name.** The legs balanced with `∞` as a leg, each with its balance proved where it is built: BSD's common quotient at
+scale `1/N` (`RH.BsdRank.quotInf_balancedInf_iff`), the Čerednik–Drinfeld shift at `1/q` (`RH.CdBalance.cdMod_balancedInf_iff`,
+the half twist `cd_length_scale`), Beal's flags at `1/∏ p_v^{k_v}` (`RH.SpectralShtuka.flagsInf_balancedInf_iff`,
+`exp_neg_weights`), OpenAI's weights `√(1/N) = ∏ p^{−v_p/2}` (`RH.BsdRank.sqrt_inv_eq_prod`). The covers' weight
+`n^{−u}/√n` (`RH.GravityLaw.HoleLattice.coverWeight`, the weight of `wave_cover_sum`). The vacuum hole of `N` with
+`r₋ < a < r₊` and `a² = r₊r₋` (`RH.GravityLaw.CoverClock.critical_radius`), the radius `r = 1/(2x)` of the Euler variable
+(`euler_pole_iff_horizon`). The star with `q` legs and edge `√q` (`RH.JitterbugPhase.edge_star`, `stars_are`), the star seed
+of `Gr(3, 6)` (`RH.GrassmannCluster.gr36_star`).
+
+**The legs.** Scale the form at `∞` by `c = |N^{−s}|² = N^{−2 Re s}` (`weight`, `weight_eq`). It is `1/N` exactly when
+`Re s = ½` (`weight_eq_inv_iff`), so BSD's leg of index `N` (`quot_balanced_iff`), the Čerednik–Drinfeld shift of norm `q`
+(`cd_balanced_iff`) and Beal's flags of level `∏ p_v^{k_v}` (`flags_balanced_iff`) are each balanced with `∞` as a leg exactly
+on the critical line. A cover of degree `N` weighs `N^{−u}/√N`, whose square is the weight at `s = u + ½`
+(`norm_coverWeight_sq`); with that scale the leg is balanced exactly when `Re u = 0` (`cover_balanced_iff`), the centre line
+of `Σ b(n) n^{−u}`.
+
+**The hole.** The radius of the Euler variable is `r(s) = 1/(2|N^{−s}|) = N^{Re s}/2` (`radius_eq`). It equals `a = √N/2`
+exactly when `Re s = ½` (`radius_eq_crit_iff`); `a²/r(s) = r(1 − s)` (`radius_mirror`), so the functional equation's mirror is
+the hole's inversion; the mirror fixes `r` exactly on the line (`radius_fixed_iff`). `one_half` puts these with
+`r₋ < a < r₊` and `a²/r₋ = r₊` for `M = (N + 1)/4`: the inversion swaps the horizons `½` and `N/2` and fixes exactly the
+sphere between them. On the line `|N^{−s}| = ∏_{p ∣ N} p^{−v_p(N)/2}`, OpenAI's weight.
+
+**The Grassmannian.** The star with `q` legs has edge `√q = (q^{−1/2})⁻¹`, the inverse of the length at which a leg of index
+`q` balances (`star_edge_balance`); at `q = 3` it is the star seed of `Gr(3, 6)`, edge `2 cos(π/6)` (`gr36_edge_balance`). The
+Ramanujan ratio `2√q/(q + 1)` is `2/(ℓ + ℓ⁻¹)` at the balanced length `ℓ = q^{−1/2}` (`ramanujan_edge_balance`), so with
+`ℓ = e^{−½ log q}` it is `sech(½ log q)`, the contraction of `LadderGap.contraction_eq_sech`.
+
+**What it teaches.** Write `x = |N^{−s}|`. Three conditions are the one equation `x² = 1/N`. The first is that the leg of
+index `N` balances with `∞` (its scale is `x²`). The second is `Re s = ½`. The third is that the radius `1/(2x)` is the
+hole's `a`. The mirror `s ↦ 1 − s` acts as `x ↦ 1/(Nx)`, the hole's inversion `r ↦ a²/r`, which swaps the horizons. So the
+functional equation of the Dirichlet series is the inversion of the vacuum hole, and the critical line is the leg balanced at
+`∞`. The balanced length is the reciprocal of the star's edge and gives the Ramanujan contraction as `sech` of its rapidity.
+
+**Triviality.** Every statement is a substitution. The balance of each leg is `c = 1/N`, proved where the leg is built;
+`c = N^{−2 Re s}` turns it into `Re s = ½`; the radius and the mirror are the same substitution in `r = 1/(2x)`; the star's
+edge is `edge_star`. The file says nothing about zeros, Frobenius roots or lattices, and it does not choose the scale:
+`c = |N^{−s}|²` is put in. It is the choice that OpenAI's rank proof makes at `s = ½` (`sqrt_inv_eq_prod`) and the one that
+the covers make (`cover_balanced_iff`).
+
+Not joined: Frey's leg. Its change of degree is bounded by Szpiro's `(6 + ε) Σ log p + log K` (`frey_szpiro_legs`), not
+set to zero, so it has no balancing scale to substitute. Also open: a reason from the lattices
+why the Dirichlet weight is the scale at `∞`. The candidate, open, is the step's boost at `p` on `L ⊕ U` (`RH.D16Rung.boostU`).
