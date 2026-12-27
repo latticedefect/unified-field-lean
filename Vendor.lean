@@ -13792,6 +13792,8 @@ import Vendor.Whole.Dec27.PurityStep.PurityStep
 import Vendor.Whole.Dec27.SameTable.SameTable
 import Vendor.Whole.Dec27.DefectClimb.Climb
 import Vendor.Whole.Dec27.DefectClimb.QuarkPair
+import Vendor.Whole.Dec27.DefectClimb.FirstAngle
+import Vendor.Whole.Dec27.DefectClimb.CodeWords
 import Vendor.Whole.Dec27.DefectClimb.Axioms
 import Vendor.Whole.Dec27.BW32Clifford.Cube
 import Vendor.Whole.Dec27.BW32Clifford.KochVenkov

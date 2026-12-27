@@ -4258,3 +4258,24 @@ crosses from ultraviolet to infrared (`condenses_at_entry`). Tom's reading, carr
 which a box carries mass and above which it is heat. The inequalities are ym_gap's `CompressionAt` for this weight, and ym_gap proved (`D_sandwich_sharp`) that bounding the
 heat of bond moving from both sides cannot give them: they need the heat per site on two boxes to agree to the defect's
 scale, which is the gap itself. Not here: the inequalities at weak coupling.
+
+### 10.90 The 27th, XVIII: what sets the first angle, and the same climb in the flux, the codes and the words
+
+Tom: "shouldn;t it be the strong and weak coupling the mnium tempertuate maybe the IR/UV difference", "shouldn the codes and word contraction be here". `DefectClimb/{FirstAngle, CodeWords}` (52 theorems with `#print axioms`,
+standard axioms, built under memguard). It answers the question 10.86 left open, up to its named inputs.
+
+**The first angle is a ratio of scales, and it is a temperature.** Gluing doubles the angle, so the angle at the start is the angle at the strong end halved once for each doubling on the way: infrared over ultraviolet. For a small hole that angle
+is Hawking's temperature in units of the spin (`temperature_between`). With the strong end's mass bounded, saying that Wilson's theory keeps its share of the mass is the same as saying that its mass is at least this temperature
+(`floor_iff_temperature`).
+
+**The flux of the gauge theory is such a hole.** Its horizons are the weights of the states without flux and with it. Doubling the box squares the second, so the angle doubles, less what the box lacks in purity (`flux_climb`). In a box of fixed side at
+weak coupling the angle is below 1 (`weak_box_angle`). In a box that is nearly pure it is at least `3/2`, and from there `n` doublings give `2^n` (`pure_box_angle`, `pure_box_climbs`).
+
+**The codes.** One more bit adds an angle; a word twice as long doubles it (`bit_adds`, `word_doubles`). So the gluing of the amplituhedron's cells is the doubling of a word. The code's own transform exchanges the ratio of the horizons with the
+defect (`horizon_dual`).
+
+**The words.** Over the glued block a word loses the same share at every coupling (`block_contracts`). Step by step it loses nothing: the factors of the single steps multiply to 1 in the limit (`steps_tendsto`).
+
+**What it teaches.** The mass gap is not in any step of the lattice. A step sees the square of a small angle, and there are only as many steps as the angle is small, so their product sees nothing. The gluing sees the angle itself. The question of the gap at weak coupling
+is then one question: how large must a box be before the angle of its flux passes 1, and the same for the states without flux. That is link 5 and it is open. The count of doublings used here is the blocking's and runs 3 per cent ahead of a physical length
+(`blocked_length_unbounded`), so the floor is one for the lattice at each coupling and not for the continuum.

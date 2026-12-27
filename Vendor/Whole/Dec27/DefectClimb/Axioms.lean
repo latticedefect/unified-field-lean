@@ -1,5 +1,7 @@
 import Vendor.Whole.Dec27.DefectClimb.Climb
 import Vendor.Whole.Dec27.DefectClimb.QuarkPair
+import Vendor.Whole.Dec27.DefectClimb.FirstAngle
+import Vendor.Whole.Dec27.DefectClimb.CodeWords
 
 #print axioms RH.DefectClimb.horizons_exp
 #print axioms RH.DefectClimb.defect_eq
@@ -37,3 +39,55 @@ import Vendor.Whole.Dec27.DefectClimb.QuarkPair
 #print axioms RH.QuarkPair.pion_sum_rule
 #print axioms RH.QuarkPair.dirac_gauge
 #print axioms RH.QuarkPair.pion_gauge
+#print axioms RH.DefectClimb.temperature_eq
+#print axioms RH.DefectClimb.temperature_eq'
+#print axioms RH.DefectClimb.temperature_between
+#print axioms RH.DefectClimb.cold_iff
+#print axioms RH.DefectClimb.hottest_golden
+#print axioms RH.DefectClimb.off_of_angle
+#print axioms RH.DefectClimb.firstAngle_pos
+#print axioms RH.DefectClimb.firstAngle_le
+#print axioms RH.DefectClimb.climb_to_strong
+#print axioms RH.DefectClimb.first_temperature
+#print axioms RH.DefectClimb.floor_iff_first_angle
+#print axioms RH.DefectClimb.floor_iff_temperature
+#print axioms RH.DefectClimb.ratio_of_oneStep
+#print axioms RH.DefectClimb.masses_floor
+#print axioms RH.DefectClimb.first_angle_of_oneStep
+#print axioms RH.DefectClimb.rung_ads
+#print axioms RH.DefectClimb.partners
+#print axioms RH.DefectClimb.least_temperature
+#print axioms RH.DefectClimb.small_confined
+#print axioms RH.DefectClimb.off_rung
+#print axioms RH.DefectClimb.bit_adds
+#print axioms RH.DefectClimb.bits_angle
+#print axioms RH.DefectClimb.word_doubles
+#print axioms RH.DefectClimb.code_light
+#print axioms RH.DefectClimb.walsh_weight
+#print axioms RH.DefectClimb.ratio_exp
+#print axioms RH.DefectClimb.horizon_dual
+#print axioms RH.DefectClimb.temperature_code
+#print axioms RH.DefectClimb.hottest_code
+#print axioms RH.DefectClimb.flux_hole
+#print axioms RH.DefectClimb.fluxOff_eq
+#print axioms RH.DefectClimb.fluxOff_nonneg
+#print axioms RH.DefectClimb.flux_doubles
+#print axioms RH.DefectClimb.purity_stays
+#print axioms RH.DefectClimb.flux_climb
+#print axioms RH.DefectClimb.contraction_le_purity
+#print axioms RH.DefectClimb.spectral_pos
+#print axioms RH.DefectClimb.angle_of_contraction
+#print axioms RH.DefectClimb.pure_box_angle
+#print axioms RH.DefectClimb.weak_box_angle
+#print axioms RH.DefectClimb.pure_box_climbs
+#print axioms RH.DefectClimb.pure_box_ratio
+#print axioms RH.DefectClimb.climbs_of_smallBox
+#print axioms RH.DefectClimb.flux_area
+#print axioms RH.DefectClimb.word_step
+#print axioms RH.DefectClimb.extremal_keeps
+#print axioms RH.DefectClimb.codeword_weight
+#print axioms RH.DefectClimb.cosh_pow_le
+#print axioms RH.DefectClimb.gluing_squares
+#print axioms RH.DefectClimb.block_contracts
+#print axioms RH.DefectClimb.steps_lose
+#print axioms RH.DefectClimb.steps_tendsto

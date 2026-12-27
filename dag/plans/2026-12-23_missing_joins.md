@@ -2755,3 +2755,34 @@ hotter boxes are not covered, and a fixed box fails at weak coupling (`RH.YmChai
 losses and add no content. `moved_eq` is `decimation` read on the box; the new work is `fineBox`. `defB_le_of_near` and the
 chain are short. All the content about weak coupling is `Purer` at the `K` steps, which is not proved. Not here: `Purer` at
 weak coupling (step 4: a bound on it), and the boxes of `SU(N)`, `N > 2`, where the tree has no Migdal–Kadanoff step.
+
+## 60. The first angle as a temperature and as the ratio of the two ends; the flux of a box, codes and words, 2026-12-27
+
+Tom: "shouldn;t it be the strong and weak coupling the mnium tempertuate maybe the IR/UV difference", "Prove the angle, hole temperature and floor_iff_two_pow join; OneStepAbove stays a hypothesis", "shouldn the codes
+and word contraction be here". `Vendor/Whole/Dec27/DefectClimb/{FirstAngle, CodeWords}.lean`, `RH.DefectClimb`, 52 theorems with `#print axioms`, standard axioms. It continues §56, whose open point was what sets the first angle.
+
+**What was there, under other names.** The rungs' temperature with its two partners (`HawkingRungs.kap_dual`, `ads_pair`, `ads_min`); `FixedBox.floor_iff_two_pow`; `blocked_uniformGapW`. For the codes: `DoublingChain`, the rungs `2^m` as holes, and
+`walsh_walsh`; `ToricCode.sq_le_weight` and `planeFlux_term_bridge`, the lattice code's distance `L²` and the weight `(a/M)^{L²}` of its lightest word. For the flux: `hole_of_weights`, `FluxBox`, `Spectral.double`, `fluxFrac_two_ge`. For the
+words: `RapidityPause.steady_contracts`, on ym_gap's step `4q/(q + 1)² = sech²`.
+
+**The joins.**
+- *Angle and temperature.* `2a κ₊ = tanh x · e^{−x}` (`temperature_eq`), between `x e^{−3x}` and `x` (`temperature_between`): for a small hole the angle is the temperature. The hottest hole at a fixed spin has `r₊/r₋ = φ³`
+  (`hottest_golden`).
+- *Angle and scale.* `c/2^K`, `K = blockSteps`, reaches `c` after `K` gluings (`climb_to_strong`). With the mass at the strong end between two constants, the floor under Wilson's mass is a first angle, and is a temperature
+  (`floor_iff_first_angle`, `floor_iff_temperature`). From `OneStepAbove` alone the transfer operator has the floor with a `c` for each `β` (`ratio_of_oneStep`).
+- *Code and angle.* A bit adds between `½ log 2` and `½ log 3` (`bit_adds`); a word twice as long, `D ↦ D²`, doubles the angle up to `1/(D − 1)` (`word_doubles`). So a gluing doubles the length of the word. The code's transform takes the
+  weight `r₋/r₊` for each 1 to `tanh (off)`, the defect over `2M` (`walsh_weight`, `horizon_dual`), and the temperature squared is the first times the second squared (`temperature_code`).
+- *Flux and angle.* A box `Z` with the flux sector `F` has the horizons `Z − F` and `F`. The sector is at most squared when the period doubles and the purity keeps `Z`, so the angle at least doubles, less `½ log 1/(1 − v)` (`flux_doubles`,
+  `flux_climb`). The defect of the box bounds the contraction, `sech² (off) ≤ 2v` (`contraction_le_purity`). At weak coupling a box of fixed side has an angle below 1 (`weak_box_angle`), a box with defect `≤ 1/16` at least `3/2`
+  (`pure_box_angle`), and from there `2^n` (`pure_box_climbs`, `pure_box_ratio`).
+- *Word and block.* From the first angle the loss of a word contracts over the block by `sech² c`, one factor for every `β` (`block_contracts`). The product of the factors of its `2^K` single steps is at least `e^{−c²/2^K}` and tends to 1
+  (`steps_lose`, `steps_tendsto`).
+
+**What it teaches.** The gauge theory's flux does what the hole does, and this part needs no `OneStepAbove`: it needs one box whose angle has passed 1. A single step contracts by `x²` and there are `c/x` of them, so a product of single
+steps gives nothing at weak coupling; the contraction is made by the gluing. ym_gap's `WordLossContraction` has therefore to be asked over a block that grows with `β`, as `SmallBox` is.
+
+**Triviality.** `floor_iff_first_angle` is `floor_iff_two_pow` renamed, and `floor_iff_temperature` adds `temperature_between`. `weak_box_angle` and `flux_area` are `fluxFrac_two_ge` and `flux_slab_of_boxDefect` read in the angle. `walsh_weight` is
+MacWilliams's identity for the whole space. New are the recursion of the flux's angle with its start, and the two statements on the word side by side.
+
+**Not joined.** The way from an angle below 1 to `3/2` as the side grows at fixed large `β`, which is link 5 (`SmallBox`). The states without flux, which need their own bound (`boxDefect_le`). `WordLossContraction`, which is open. The block is a
+Migdal–Kadanoff length and not a physical one (`blocked_length_unbounded`), so the first angle is a floor of the lattice theory at each `β`. The horizons `7 : 1` of `weak_box_angle` are those of rung 8, one number met twice with no map.
