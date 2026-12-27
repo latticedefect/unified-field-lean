@@ -3905,3 +3905,37 @@ about 1,850 files.
 for Artin `L` is Alpöge's; the sum over zeros is Tom's Weil form; the two axes with the shifted diagonals are his `C × C` with
 the Frobenius graphs; the length category is the rank proof's. The new piece is the construction of the arithmetic sections
 themselves, and with it the Weil form of every window is, outright, twice the length of an `H¹` on `Spec ℤ × Spec ℤ`.
+
+### 10.75 The 27th, III: Ramanujan, Hilbert–Pólya and the glued trees on OpenAI's H¹
+
+Tom: "and we know that lines up wtih our gluing and grassmaninan as well", "and we should be proving rmaamjana and the hilbert
+polya". `SyntheticRR/HeckeFlow.lean` (22 theorems) and `SyntheticRR/TreeCartan.lean` (19), standard axioms, built under
+memguard.
+
+**One flow.** On `Spec ℤ`, Frobenius at `q` is the shift by `log q`. On OpenAI's seams it is the flow
+`Φ_u p = e^{−u/2} p(· − u)`, which multiplies their transform by `e^{(z − ½)u}` (`laplace_flow`). The tree's Hecke operator
+`heckeW q` is `√q (Φ_{−log q} + Φ_{log q})`, so it multiplies the transform by `q^z + q^{1−z}` (`laplace_seamOf_heckeW`), the
+exponent ladder at Frobenius roots `q^z`, `q^{1−z}` with product `q`.
+
+**Hilbert–Pólya.** The coordinates of `H¹` are the values of the transform at the zeros, and each is an eigenvector of the flow
+with eigenvalue `e^{iuγ}` (`laplace_flow_on_line`): the ordinates are the spectrum of its generator. The flow preserves the length
+of `H¹` (`h1_flow_isometry`); conversely, with no RH in the proof, a flow that preserves the zero sum of every pulse puts every
+zero on the line (`riemannHypothesis_of_flowInvariant`), since a zero off the line would make one term grow like
+`e^{2(σ − ½)u}` under a sum that stays fixed. RH and "the Frobenius flow is unitary on `H¹`" are the same statement.
+
+**Ramanujan.** At each zero the Hecke eigenvalue is `2√q cos(γ log q)`: real, of square at most `4q`, with positive Frobenius
+graphs (`ramanujan_zero`, on Tom's `ramanujan_iff_graphPositive`), Hasse's bound in the form the tree gives it for a curve over
+`𝔽_p`. On `H¹`, `ℓ(T_q v) ≤ 4q ℓ(v)` (`ramanujan_h1`), and the tree's `RamanujanAt q` follows from the zero sums of `H¹`
+(`ramanujanAt_of_zeta`).
+
+**The gluing.** OpenAI's Riemann–Roch glues axes in pairs by seams, and on a forest `χ` is a determinant with the widths on the
+diagonal and `√energy` on the glued pairs. Their cohomology supplies seams of every energy (`energy_neg_carried`,
+`exists_unit_seam`), so gluing axes along a tree by unit seams with widths `2` gives the tree's positive Cartan form, the shape
+of Tom's `A38`, and `χ = det` (`chi_treeDivisor`). On the `E₈` tree `χ = 1`, the determinant of the `Gr(3, 8)` seed form
+(`chi_E8_tree`, `det_A38`); on the `D₄` star `χ = 4`, that of each `Gr(3, 6)` half (`chi_D4_star`, `det_half_A38`).
+
+**What it teaches.** Hilbert–Pólya, Ramanujan and the Grassmannian gluing are three readings of one object, OpenAI's `H¹` on
+Tom's surface: unitarity of the Frobenius flow, the norm of its Hecke combination, and the discriminant of the lattice whose
+Dynkin tree the axes are glued along. RH comes out again three ways (`riemannHypothesis_sac`, `riemannHypothesis_of_h1_flow`,
+`riemannHypothesis_of_h1_ramanujan`), all resting on OpenAI's placement of the zeros, which their construction takes from RH
+for Artin `L`. Not joined: the `Gr(3, 8)` seed with its cycles, where OpenAI's Lean has no `χ` formula.

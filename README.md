@@ -1678,6 +1678,15 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   3,381 modules, standard axioms), so the joins hold with no hypothesis (`RH.SyntheticRR.exists_cohomology`,
   `riemannRoch_window_unconditional`, `h1_echo_graph_unconditional`); their construction takes the zeros on the line as an
   input, so this is not a new proof of RH.
+- **Ramanujan, Hilbert–Pólya and the Grassmannian gluing on that `H¹`.** Frobenius at `q` is one flow on OpenAI's seams, and
+  the project's Hecke operator is `√q` times its two shifts by `± log q`, multiplying the transform by `q^z + q^{1−z}`
+  (`RH.SyntheticRR.laplace_seamOf_heckeW`). The flow is unitary on `H¹`, its eigenvalue at the zero `½ + iγ` being `e^{iuγ}`,
+  and conversely a flow that preserves the zero sum puts every zero on the line, proved with no RH
+  (`h1_flow_isometry`, `riemannHypothesis_of_flowInvariant`): Hilbert–Pólya's mechanism. The Hecke eigenvalue at each zero is
+  `2√q cos(γ log q)`, so `ℓ H¹(T_q v) ≤ 4q ℓ H¹(v)` and the Frobenius graphs are positive (`ramanujan_zero`, `ramanujan_h1`,
+  `ramanujanAt_of_zeta`): the project's Ramanujan bound read off `H¹`. Axes glued along a Dynkin tree by unit seams have `χ`
+  equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
+  `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).
 
 **Classical theorems that had no Lean proof.**
 

@@ -13750,6 +13750,10 @@ import Vendor.Whole.Dec27.SyntheticRR.WeilLength
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.WeilLength
 import Vendor.Whole.Dec27.SyntheticRR.Unconditional
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.Unconditional
+import Vendor.Whole.Dec27.SyntheticRR.HeckeFlow
+import Vendor.Whole.Dec27.SyntheticRR.Axioms.HeckeFlow
+import Vendor.Whole.Dec27.SyntheticRR.TreeCartan
+import Vendor.Whole.Dec27.SyntheticRR.Axioms.TreeCartan
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea

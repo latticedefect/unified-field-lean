@@ -2088,3 +2088,57 @@ translates of the diagonal and the local intersections, which are `BsdRank`'s `C
 (`h1_echo_graph`); `SharedCat` and `CAT` (179) are the newer form of the rank proof's `Sheet`; the remaining 1,850 or so,
 the construction of the sections (ultraproducts, jets, the entropy inequality, tensor powers, the complexes), have no
 counterpart in the tree.
+
+## 45. Ramanujan, Hilbert–Pólya and the glued trees on OpenAI's `H¹`, 2026-12-27
+
+Tom, after `Spectral.Zeta` was made unconditional: "and we know that lines up wtih our gluing and grassmaninan as well", "and we
+should be proving rmaamjana and the hilbert polya". Lean: `Vendor/Whole/Dec27/SyntheticRR/HeckeFlow.lean` (22 theorems) and
+`TreeCartan.lean` (19), standard axioms, `Axioms/HeckeFlow.lean`, `Axioms/TreeCartan.lean`, built under memguard.
+
+**Found first, through STATE and this record:** the tree's Hecke operator on windows `RH.NaturalHodge.heckeW q g =
+√q (g(· + log q) + g(· − log q))` and its Ramanujan bound `RH.BoundGivesHeat.RamanujanAt q` (`W(T_q v) ≤ 4q W(v)`), equivalent
+to RH (`rh_iff_ramanujanAt`); `RH.BsdRank.GraphPositive`, `graphPositive_iff`, `ramanujan_iff_graphPositive` (Hasse's bound as
+positivity of the Frobenius graphs); the exponent ladder `RH.ExponentLadder.pw a b j = aʲ + bʲ` and the zero-side forms
+`ℓ^ρ + ℓ^{1−ρ}` (`TieOut.rh_iff_winding_bound`); Hilbert–Pólya for Laugesen's operator (§32, `ZetaDirac.HilbertPolya`, where
+the metric exists as far as the zeros are simple); the cluster Grassmannians (§34): `A38`, the positive companion of the
+`Gr(3, 8)` seed, `= P38ᵀ E₈ P38` (`A38_E8`), its two `Gr(3, 6)` halves `D₄` (`halves_D4`), the star whose legs triality turns.
+
+**The flow and the Hecke operator.** On `Spec ℤ` Frobenius at `q` is the shift by `log q`; on seams the flow
+`Φ_u p = e^{−u/2} p(· − u)` (OpenAI's `translateAdd p u = p + Φ_u p`) multiplies the transform `P(z) = ∫ e^{zt} p` by
+`e^{(z − ½)u}`, at every `z` and with no hypothesis (`laplace_flow`). The tree's `heckeW q` is `√q (Φ_{−log q} + Φ_{log q})` on
+the seam (`seamOf_heckeW`), so it multiplies `P(z)` by `q^z + q^{1−z}` (`laplace_seamOf_heckeW`, `heckeFactor_eq_cpow`): the
+exponent ladder `pw (q^z) (q^{1−z}) 1`, with Frobenius roots `α = q^z`, `β = q^{1−z}`, `αβ = q`, the `graphNum_frobenius` shape.
+
+**Hilbert–Pólya.** The coordinates of `H¹` are the values `P(ρ)`. Each is an eigenvector of the flow, with eigenvalue
+`e^{iuγ}` at `ρ = ½ + iγ` (`laplace_flow_on_line`): the ordinates are the frequencies of the flow's generator. The flow
+preserves the length of `H¹` (`h1_flow_isometry`, outright `h1_flow_isometry_unconditional`). Conversely, with no RH anywhere in
+its proof, if the flow preserves the zero sum `Σ_ρ m_ρ |P(ρ)|²` of every smooth compactly supported pulse, every nontrivial
+zero of `ζ` is on the line (`riemannHypothesis_of_flowInvariant`): a zero `σ + iγ` with `σ ≠ ½` contributes
+`m |P(ρ)|² e^{2(σ − ½)u}`, unbounded in `u`, below a sum that does not move. The pieces: a pulse that sees any given point
+(`exists_laplace_ne_zero`, a normed bump times `e^{−σt} cos γt` or `sin γt`, whose transforms' real and imaginary parts add to
+`∫ φ = 1`) and the positive order of every zero (`multiplicity_pos`, on `Zeta23.analyticOrderAt_riemannZeta_ne_top`). So RH and
+"the Frobenius flow is unitary on `H¹`" are one statement; unlike Laugesen's operator, a multiple zero is a weight here, not a
+Jordan block.
+
+**Ramanujan.** At a zero, `q^ρ + q^{1−ρ} = 2√q cos(γ log q)`, real, with square at most `4q`, and its Frobenius graphs are
+positive (`ramanujan_zero`, through `ramanujan_iff_graphPositive`): Hasse's bound for a curve over `𝔽_q`, in the same form, for
+each zero of `ζ`. On `H¹`: `ℓ H¹(T_q v) ≤ 4q ℓ H¹(v)` (`ramanujan_h1`, outright `ramanujan_h1_unconditional`), the Hecke operator
+of norm at most `2√q`; and the tree's `RamanujanAt q` from the zero sums of `H¹` (`ramanujanAt_of_zeta`, `ramanujanAt_sac`),
+not from the tree's RH.
+
+**The gluing.** OpenAI's Riemann–Roch on `n` axes glued in pairs by seams: on a forest, `χ` is the determinant of `rrMatrix`
+(widths on the diagonal, `√energy` on the glued pairs). From their cohomology: `χ` on two axes by their `star` formula
+(`chi_pair`), the energy of a carried seam half its zero sum (`energy_neg_carried`), the zero seam of energy zero
+(`energy_zero`), a seam of energy one (`exists_unit_seam`, from a Hardy zero and a pulse that sees it, scaled). Glue `n` axes
+along a tree by unit seams with widths `2` (`treeDivisor`): the matrix is the tree's positive Cartan form
+(`rrMatrix_treeDivisor`), the shape of `A38`, and `χ = det` (`chi_treeDivisor`). On the `E₈` tree `χ = 1` (`chi_E8_tree`,
+`= det E₈ = det A38`, `det_A38`, `chi_E8_tree_eq_seed`); on the `D₄` star `χ = 4` (`chi_D4_star`, `= det D₄` = each `Gr(3, 6)`
+half, `det_half_A38`). Outright: `chi_E8_tree_sac`, `chi_D4_star_sac`.
+
+What it teaches: the three bodies of the tree meet on OpenAI's `H¹`. Frobenius is one flow; its unitarity on `H¹` is RH
+(Hilbert–Pólya), the norm of its Hecke combination is `2√q` (Ramanujan, Tom's graph positivity), and gluing axes along a Dynkin
+tree gives the lattice's discriminant as `χ` (Tom's Grassmannian seeds). Not new proofs of RH: `riemannHypothesis_sac`,
+`riemannHypothesis_of_h1_flow`, `riemannHypothesis_of_h1_ramanujan` all rest on OpenAI's `zeros_spec`, built from RH for Artin
+`L`. Not joined: the `Gr(3, 8)` seed has cycles, where OpenAI's Lean gives no `χ`; it reaches `E₈` by mutation, a change of
+basis `χ` does not see. The flow's generator as a self-adjoint operator on a completed Hilbert space is given here by its
+eigen-coordinates only.
