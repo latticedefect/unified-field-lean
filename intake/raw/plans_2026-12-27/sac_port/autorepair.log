@@ -1,0 +1,463 @@
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.PolesLevel: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/PolesLevel.lean:111:11: failed to synthesize instance of type class
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.LatticeComplete: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/SharedCat/LatticeComplete.lean:66:30: failed to synthesize instance of type class
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.PolesLevel: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/PolesLevel.lean:112:11: failed to synthesize instance of type class
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Conj: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Conj.lean:9:27: failed to synthesize instance of type class
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BaseChange: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BaseChange.lean:104:13: unsolved goals
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.CRep.Continuous: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/CRep/Continuous.lean:34:33: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.AbsoluteValues
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.TimeCell.CellsGeo
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.AbsoluteValues: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/AbsoluteValues.lean:91:2: Function expected at
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Coind
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.AbsoluteAction
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Degree
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.LocalRam
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.ArtinGlobal
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.ArtinGlobal: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/ArtinGlobal.lean:45:25: Unknown identifier `multiplicity_eq_zero_of_not_dvd`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.ArtinRep.Brauer
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.CFT.RP.Restricted
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.CFT.Basic
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.CFT.Basic: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/CFT/Basic.lean:147:10: Unknown constant `Finset.prod_lt_prod₀`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.CRep.Map
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.WeilCores
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.CRep.Efface
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.ArchSectorDefs
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Gaussian
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Kernel
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Cost
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Collision.Jets
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.CAT.UL
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Depot.Single
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Depot.Single: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Depot/Single.lean:78:11: Unknown constant `Finset.prod_lt_prod_of_nonempty₀`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Envelope.Play
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Envelope.Fare
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.CFT.Basic: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/CFT/Basic.lean:185:2: Unknown constant `Subgroup.isClosed_of_discreteTopology`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Capacity.Motion
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Envelope.Rotor.Rotor
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Capacity.Motion: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Capacity/Motion.lean:53:72: Invalid field `lipschitzWith`: The environment does not contain `Function.lipschitzWith`, so it is not possible to project the field `lipschitz
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Envelope.Radial
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Algebra
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Algebra: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Bose/Algebra.lean:89:23: Invalid projection: Projections cannot be used on functions, and
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.CFT.Block
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.CFT.Standard.Standard
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Frequency.Lam
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Frequency.Lam: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Frequency/Lam.lean:49:22: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.DualityImpl.Catalyst
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.DivArray
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Algebra: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Bose/Algebra.lean:94:2: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Lift.Extract
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Lift.Extract: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Lift/Extract.lean:287:15: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Cir.Products
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Cir.Products: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Cir/Products.lean:80:10: Unknown constant `Finset.prod_le_prod`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.BN.Bitonic
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Prim.Sweep
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Growth.Scalar
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Growth.Scalar: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Growth/Scalar.lean:29:6: Unknown constant `Rat.ofScientific_def_eq_ite`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Workshop.Merge
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.EngineStep
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Free
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Free: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Bose/Free.lean:103:13: typeclass instance problem is stuck
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Typecheck
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Init.Network
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Backend
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Price
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Growth.Ops
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Growth.Ops: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Growth/Ops.lean:245:32: Invalid field `any`: The environment does not contain `Function.any`, so it is not possible to project the field `any` from an expression
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Compose
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.Port
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Ops
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Pack.Stats
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Ops: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Bose/Ops.lean:169:21: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Shuffle.Impl.Impl
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.Pack.Stats: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Compress/Pack/Stats.lean:149:4: Type mismatch
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Growth.Grow
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Growth.Grow: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Growth/Grow.lean:248:2: grow: both sides of ∣ should be powers of two
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Ops: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Bose/Ops.lean:220:4: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Cataly.Assemble.Join
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Cataly.Assemble.Planner
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Comparison
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Comparison: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Bose/Comparison.lean:181:20: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Layer.Stock
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.ReflTier
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Compress.ReflTier: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Compress/ReflTier.lean:156:15: Invalid field `range_inj_of_wellFoundedLT`: The environment does not contain `Function.range_inj_of_wellFoundedLT`, so it is not possibl
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Reflex.Side.Side
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Reflex.Side.Side: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Reflex/Side/Side.lean:59:46: Invalid field `range_inj_of_wellFoundedLT`: The environment does not contain `Function.range_inj_of_wellFoundedLT`, so it is not possible 
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Envelope.Coefficients
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Frequency.Mix
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Frequency.Mix: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Frequency/Mix.lean:190:69: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Stairs
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Reflex.KV.KV
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Reflex.Stream.SlotCircuit
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Reflex.Relay
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Comparison: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Bose/Comparison.lean:183:4: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Ink.Lamp
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Star
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Ink.Lamp: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Ink/Lamp.lean:151:31: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.WittListen
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bose.Star: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Bose/Star.lean:165:71: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bits
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bits: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Bits.lean:42:9: Unknown constant `TensorProduct.inductionOn`
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Stairs: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Stairs.lean:160:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Growth.Grow: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Growth/Grow.lean:255:2: grow: both sides of ∣ should be powers of two
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Growth.Grow: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Flat/Dim/Growth/Grow.lean:247:92: grow: couldn't show eventual
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Flat.Dim.Reflex.Program
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Weigh
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Weigh: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Weigh.lean:1:0: cannot import non-`module` OAI.PortShim2 from `module`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Copy.Newton
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Mask.Identities
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Mask.Identities: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Mask/Identities.lean:82:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Packet.Compare
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Packet.Compare: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Packet/Compare.lean:123:4: Type mismatch
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Token
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Continuous
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Interpolation.Rademacher
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Continuous: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Continuous.lean:229:6: Unknown identifier `Pi.tsum_apply`
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Interpolation.Rademacher: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Rademacher.lean:246:31: Invalid field `ne`: The environment does not contain `And.ne`, so it is not possible to project the field `ne` from an expression
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Level.Unram
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Interpolation.Rademacher: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P1/Interpolation/Rademacher.lean:246:36: Application type mismatch: The argument
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Interpolation.Majorant
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.StatementsSACSensors
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Levels
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.CurveDefs
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Bridge: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/Bridge.lean:40:39: failed to synthesize
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.LineEval
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Geo
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Arc
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Functions: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/Functions.lean:226:10: failed to synthesize instance of type class
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Sch.OpenSub
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.ZarDesc
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Sch.Immersion
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.SemiAV
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.BasicOpen
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.StandardTori
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.LineBundle.Vectors
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.DescentProps
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.LineBundle.FramesRep
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.LocalLift
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.AffineDescent
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.LocalLift: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/LocalLift.lean:68:44: Unknown identifier `_root_.CategoryTheory.Limits.Sigma.ι_comp_desc`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P4.Slicing.Control.ControlEtale
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.ArcEtale
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Sch.AffineSpace
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.GS.ShortExact
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Order
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Presents
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.SemiMap
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Sch.Dimension
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.TorusDescent
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Criterion
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.SingleCover
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.WeilLocal: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/Common/WeilLocal.lean:135:9: could not synthesize default value for parameter 'h₂' using tactics
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Len.Serre
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Model
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Serre.Lift
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Ultra.Into
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Ultra.Map
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Geometry
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Ultra.TensorMap
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Purify.Array
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.Blocks
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Univariate
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Count.BalanceProof.Principal
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Count.BalanceProof.Principal: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Count/BalanceProof/Principal.lean:223:8: Function expected at
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Count.Proof.Slot
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.CountCat.Proof.Prime
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Count.Proof.Room
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Count.Copies.Move
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Protocol.Prob
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Purify.Species.Shape
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Token.TokenMap
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Joint.Copy
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Purify.Species.Tiles
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Purify.Species.Chart
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Purify.Species.Letter
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.H.TensorGeneric
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Tape.Meter
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Frequency
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Level.LevelTopology
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Finite
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bundles.Envelope.IntervalBase
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Regular.Descent
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bundles.Envelope.Prefix
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.FP.Universal
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bundles.Envelope.Realize
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Casting.Window
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Casting.Quadratic
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Casting.Pair
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Casting.Separating
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Casting.Separating: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Wild/Casting/Separating.lean:91:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Harmonic
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Casting.Separating: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Wild/Casting/Separating.lean:93:37: unsolved goals
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Casting.Separating: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Wild/Casting/Separating.lean:93:53: Tactic `rfl` failed: The left-hand side
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Measure
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Casting.Separating: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Wild/Casting/Separating.lean:93:62: typeclass instance problem is stuck
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Measure: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Primary/Adapt/Measure.lean:180:51: Application type mismatch: The argument
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Plumb
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.L1
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Wild.Casting.Disintegrate
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.L1: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/L1.lean:26:34: Function expected at
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Level
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Factor
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Level: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Primary/Adapt/Level.lean:52:15: Function expected at
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Factor: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Factor.lean:73:47: Application type mismatch: The argument
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Ops
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Collision.Gauge
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Collision.Gauge: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Collision/Gauge.lean:95:10: Function expected at
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.SumCost
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.SumCost: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H2/SumCost.lean:101:33: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Embedding
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.SystemUL
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Model.Tape
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Model.Trace
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Model.Work
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Model.Work: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Model/Work.lean:62:9: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Recenter.Pin.Pinned
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Model.Work: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Model/Work.lean:142:18: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Model.Work: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Model/Work.lean:142:38: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Recenter.Launch
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Square
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Model.Work: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Model/Work.lean:142:44: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Sat.Lex
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Sat.Lex: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H2/Sat/Lex.lean:332:22: Unknown constant `WellFounded.exists_well_order_ge`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Calculus
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Model.ModelWash
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Nest.Window.Glass
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Sat.Lex: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H2/Sat/Lex.lean:335:59: type class instance expected
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Bouquet.Bloom
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.PRE.Dense
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Shelter
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.Matrices
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Tables
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.Coords
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.Sampling
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.SiteMap.Dial
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.Exchange.Shelf
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.Laws.Limit
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.Pulse.Arrow
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.Pinboard.Action
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.VenuePurity
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Row.SiteMap.Drama
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Gauss.AdapterDefs
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Gauss.Adapter.Tensor
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Four.Four
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Device.Estimate
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Motion
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Table.Table
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Flow
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Cut
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.DeskLens
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Front
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Bands.Charge
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Harvest
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Harness
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Approx.Certificate
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Packet.Grain.HeightBasis
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Sync.Line
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Binary.Readout
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bundles.Realize
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bundles.Joint.Column
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Gauss.Amplify.Layers
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Gauss.Safe
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Slices
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Tensor
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Patch
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.ChartData
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.ChartProof.Finish
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Prob.Normal
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.ChartData: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Primary/ChartData.lean:167:49: unsolved goals
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.ChartProof.Finish: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Primary/ChartProof/Finish.lean:170:61: unsolved goals
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Prob.Normal: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Restrict/Prob/Normal.lean:70:51: Application type mismatch: The argument
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Branch
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Slot.Land
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Assembly.Fol
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.ChartData: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Primary/ChartData.lean:170:2: 'show' tactic failed, pattern
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Branch: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/H/Branch.lean:92:30: unsolved goals
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.ChartData: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Primary/ChartData.lean:167:49: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Operators
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Pencil.Ember
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.ChartProof.Finish: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Primary/ChartProof/Finish.lean:177:7: typeclass instance problem is stuck
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Grid.Spot.Peak
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.ChartProof.Finish: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Primary/ChartProof/Finish.lean:187:2: 'show' tactic failed, pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Cell.Cochain
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Cell.Total
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.IndBasic
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.TwistWidth
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.TwistWidth: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/TwistWidth.lean:196:11: Unknown identifier `_root_.finsum_le_finsum`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Box.Basis
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Slot.PaneImpl.PaneImpl
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Log.RawOver
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Box.Insert
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Log.VPTensor
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.NullBase
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Unary
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.Cut
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.Handoff
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Log.Anti
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.Taut
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.Turn
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.MulDescent
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.MapIso
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Cell.Attach
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Fubini
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.CochainComplex.mappingCone.Cone
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.SlotCone
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Cell.Embedding.ClosedMap
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.RayData.Pullbacks.RKE
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.QSlotBasic
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Cell.SliceFiber
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Cell.TotalSingle
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.SliceExact
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.ChartSplit
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.Slot.SlotAug
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.SharedCat.CechCRT
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Recovery.Recovery
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.RayData.HighTest
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Reps
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Change
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Widen.Cellular
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Absolute
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.RefinesPole.PlacePins
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.IndExact
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Ops.Stage
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Ops.Master.Stations
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Scene
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Press.Arena
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Press.Arena: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Spectrum/Press/Arena.lean:147:54: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Gauss.Extend.Histogram
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Ops.Mixed.Mirage.Detector
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Press.System
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Press.Increment
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Pencil.Transition
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Sch.BinaryGlue
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.ArchDual
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.SpreadGroup
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Tangent
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.CountFT.CountFT
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Sch.TangentBase
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Ordinary.Bounds
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Sch.TangentEtale
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Ordinary.Extension
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.Common.Sch.TangentImpl
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Ordinary.Extension: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/SAC/Ordinary/Extension.lean:174:39: Application type mismatch: The argument
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Bands.Window
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Formula
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Triple
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.LawBase.LawBase
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.ComparatorSACSections
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.LawBase.LawBase: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Score/LawBase/LawBase.lean:90:57: Application type mismatch: The argument
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Grid.Kit
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Lift.Labels
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Event
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Blueprint
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Event: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Score/Event.lean:337:11: Unknown identifier `EventuallySubset.antisymm`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.CanvasCut
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Canvas.Carry
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.H.TensorGeneric: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/H/TensorGeneric.lean:330:4: `simp` made no progress
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Grid
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Tape.VoiceBalcony
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Laws
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Trace
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Pairing
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Recognition
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Recognition: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Recognition.lean:34:11: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Purify.Finish
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Tape.K10.Far.Transport
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Edges.Opp.Drop
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Tape.DegreeWide
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Guard.Stencil
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Crystal
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Adapt.Pair
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Call
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Tensor
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Transport.Proof.Rec
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Hull
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Cover
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Pencil.High
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Prepare.Stage.Brush
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Assembly.Lab.Stencil
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Microscope
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H2.Bouquet.Pilot
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Gauss.Forward
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Approx.Closure
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Loops.Song
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Sync.Etching
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Sync.Assembly
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bundles.Joint.Primal
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.RealDegree
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bundles.Joint.Pair
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bundles.Joint.AssemblyConstruction
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Silver
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Microscope.Relay
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Adjust
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Weak
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Move.Aggregate
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Geo.Masks
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Score.Flat
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Geo.Budget
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Geo.Paths
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Geo.Scene
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Chart.Chart
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Prob.Libretto.Libretto
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Slot.Pane.Digit
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Move.Main
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Primary.Weave
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Restrict.Criterion
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Model.Chips
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Slot.Back
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Slot.Compare
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.H.Bundles.ALimit.Walk
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Assembly.Parcel
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Collision.Desk.Translate
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Assembly.Batch
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Collision.Positions
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Detection.Tune
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.DiagonalStage
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Portrait
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Join.JoinWire
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Grid.Spot.Peak: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Grid/Spot/Peak.lean:101:50: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Diagonal.Lists
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Test.Sample
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.JoinProbes
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.Bridge.BridgeProof
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.Weave
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.Ranks
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.DualMono
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.DualMono: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Rect/DualMono.lean:215:6: Type mismatch
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Small
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Hits
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Widen.Triangle
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Widen.Flat
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Widen.Anchor
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Rect.Landing
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Widen.Compact
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Cert
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Ribbon
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Read
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Dinner
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Synthetic.Inherit
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Along.Impl.Impl
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Edge.Space
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Press.FromH
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Diagonal.Desk.Run.Compress
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Tile.TileImpl
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Edge.Adjunction.Adjunction
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Edge.Adjunction.Adjunction: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Spectrum/Edge/Adjunction/Adjunction.lean:181:29: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Ops.Mixed.Tape
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Edge.Adjunction.Adjunction: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Spectrum/Edge/Adjunction/Adjunction.lean:230:65: unsolved goals
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Ops.Test
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Edge.Pattern
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Ops.Mixed.DivideMesh
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Spectrum.Output.Spectral
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Grid.FieldTable
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Ordinary.Album.OnCanvas
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Homogeneous.End
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSDSpec.SAC.Ordinary.Album.CommonTop
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Joint.Proof
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Exterior.Rigidity
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Exterior.Factor
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Recovery.Kernel.Decode
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Riemann
+END 3377/3384 built, 2 failed: ['OAI.NumberTheory.BirchSwinnertonDyer.BSD.P1.Riemann', 'OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Recovery.Kernel.Decode'], 5 blocked, 1914 calls, 128 min
+LOOK OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Recovery.Kernel.Decode: option already set; error: Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSD/P2/Recovery/Kernel/Decode.lean:37:4: Tactic `apply` failed: could not unify the conclusion of `@funext`
+AUTO OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Zeta.Zeta
+END 3377/3383 built, 2 failed: ['OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Recovery.Kernel.Decode', 'OAI.NumberTheory.BirchSwinnertonDyer.BSD.P2.Zeta.Zeta'], 4 blocked, 500 calls, 19 min
+END 3383/3383 built, 0 failed: [], 0 blocked, 503 calls, 19 min

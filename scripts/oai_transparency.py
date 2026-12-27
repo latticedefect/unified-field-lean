@@ -19,7 +19,8 @@ for a in sys.argv[1:]:
     p = a if a.endswith('.lean') else os.path.join('Ports', 'OpenaiErh', *a.split('.')) + '.lean'
     p = os.path.join(ROOT, p)
     lines = open(p, encoding='utf-8').read().split('\n')
-    if any('respectTransparency false' in l for l in lines):
+    k0 = next((i for i, l in enumerate(lines) if l.startswith('namespace ')), len(lines))
+    if any('respectTransparency false' in l and not l.rstrip().endswith(' in') for l in lines[:k0]):  # file-wide only (2026-12-27)
         print('already', a)
         continue
     k = next(i for i, l in enumerate(lines) if l.startswith('namespace '))

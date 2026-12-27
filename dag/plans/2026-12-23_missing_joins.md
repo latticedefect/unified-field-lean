@@ -2068,3 +2068,23 @@ and the join shows the length is exactly half his `h¹`, with the zeros entering
 proof of RH: the construction takes RH for Artin `L`-functions as input. Not here: OpenAI's proof of `Spectral.Zeta`
 (`BSDSpec.SAC.result`) is not compiled in the tree and is the hypothesis of every theorem above; their `Artin.Holomorphy` is
 not derived from `artinERH` (their completed `ξ` needs the functional equation on `Re s ≤ 0`).
+
+**Unconditional, the same day.** Tom: "port the SAC proof so Spectral.Zeta is unconditional", "but amke sure you don't just
+overport", "look to see how it wries and reduces into my stuff". The import cone of `BSDSpec.SAC.Solution` (3,381 modules of
+openai/math @0364b3e0, none in the tree before, walked file by file) compiles on our pin: 3,383 of 3,383 with the two roots,
+1,089 files repaired (612 shared shim imports, 405 file-wide transparency options, 264 `gcongr` tags, 98 by hand: renames and
+moved arguments, 151 `-- PORT:` marks), no statement changed; `#print axioms BSDSpec.SAC.result` is standard. Record:
+`intake/raw/plans_2026-12-27/sac_port/` (`closure.tsv`, `MANIFEST.sha256`, `repairs.diff`, `NOTES.md`, `build.log`). Not
+overported: `Spectral.Zeta` alone needs 3,300 of the 3,381, and the other 81 keep the one `R` that satisfies `RiemannRoch` as
+well. `Vendor/Whole/Dec27/SyntheticRR/Unconditional.lean`: **`exists_cohomology`** (`w`, `A`, `R` with
+`RiemannRoch ∧ Spectral.Zeta`, from `result`), and `riemannRoch_window_unconditional`, `h1W_eq_two_len_unconditional`,
+`chiW_eq_two_chi_unconditional`, `h1_echo_graph_unconditional`, all standard.
+
+How the cone reduces into the tree, piece by piece (`NOTES.md`): `BSD.P1` with `Common` and `CFT` (876 files) is Artin
+holomorphy and RH for Artin `L`, the theorems of Alpöge's proof (`artinERH`, `artinGRH`) on OpenAI's own objects, so P2 runs
+on them and cannot be fed Alpöge's; `BSD.P2.Zeta`, `Spectrum`, `Profile`, `Seam` (about 90) is the sum over zeros, which is
+Tom's Weil form (`weilForm_eq_zeroSum`); `BSD.P2.Rect`, `Diagonal`, `Edges`, `Tape`, `Wild` (about 300) are the two axes, the
+translates of the diagonal and the local intersections, which are `BsdRank`'s `C × C`, Frobenius graphs and common quotient
+(`h1_echo_graph`); `SharedCat` and `CAT` (179) are the newer form of the rank proof's `Sheet`; the remaining 1,850 or so,
+the construction of the sections (ultraproducts, jets, the entropy inequality, tensor powers, the complexes), have no
+counterpart in the tree.

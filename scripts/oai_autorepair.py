@@ -1,6 +1,7 @@
 """Reads scripts/oai_cone.py's output on stdin and applies one repair by itself: when a module's failure carries Lean's note
 "not type-correct under the `implicit` transparency level", or the module is in BSD.RADCOM (where every failure looked at
-on 2026-12-25 had that cause, note or not), and its file does not yet set the option, it runs
+on 2026-12-25 had that cause, note or not) or in BirchSwinnertonDyer (the SAC port, 2026-12-27: the failures looked at were
+instance diamonds on `Algebra ℚ (AlgebraicClosure ℚ)` and `CompleteSpace Xᵒᵈ`, all fixed by the option), and its file does not yet set the option, it runs
 scripts/oai_transparency.py on it (oai_cone.py then retries the module, since its source changed). Prints one line per
 failure: `AUTO <module>` for a repair applied, `LOOK <module>: <first error>` for every other failure (including a module
 that fails again with the option already set), and the run's `END` line.
@@ -14,8 +15,11 @@ cur, note, first = None, False, ''
 def finish():
     global cur
     if cur is None: return
-    has = 'respectTransparency false' in open(src(cur), encoding='utf-8').read()
-    if (note or cur.startswith('OAI.NumberTheory.BSD.RADCOM.')) and not has:
+    # file-wide only: set before the first `namespace`, not `… in` on one declaration nor inside a section (2026-12-27)
+    ls = open(src(cur), encoding='utf-8').read().split('\n')
+    k = next((i for i, l in enumerate(ls) if l.startswith('namespace ')), len(ls))
+    has = any('respectTransparency false' in l and not l.rstrip().endswith(' in') for l in ls[:k])
+    if (note or cur.startswith('OAI.NumberTheory.BSD.RADCOM.') or cur.startswith('OAI.NumberTheory.BirchSwinnertonDyer.')) and not has:
         r = subprocess.run([sys.executable, '-I', os.path.join(ROOT, 'scripts', 'oai_transparency.py'), cur],
                            cwd=ROOT, capture_output=True, text=True)
         print(f'AUTO {cur}' if r.returncode == 0 else f'LOOK {cur}: oai_transparency.py failed: {r.stderr[-200:]}', flush=True)

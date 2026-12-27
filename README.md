@@ -1674,8 +1674,10 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `W_x(g)` is twice that length and its `χ` twice OpenAI's (`RH.SyntheticRR.weilForm_eq_zeroSum`, `riemannRoch_window`,
   `h1W_eq_two_len`, `chiW_eq_two_chi`), and a window glued to its translate by `j log q` weights each zero of `ζ` by the
   `j`-th Frobenius graph number at the angle `γ log q` (`h1_echo_graph`). So Weil positivity is the nonnegativity of a length,
-  the step that on `C × C` is free. The hypothesis is OpenAI's `Spectral.Zeta`, proved in their Lean and not compiled here;
-  their construction takes the zeros on the line as an input, so this is not a new proof of RH.
+  the step that on `C × C` is free. OpenAI's proof of its `Spectral.Zeta` now compiles in this tree (`BSDSpec.SAC.result`,
+  3,381 modules, standard axioms), so the joins hold with no hypothesis (`RH.SyntheticRR.exists_cohomology`,
+  `riemannRoch_window_unconditional`, `h1_echo_graph_unconditional`); their construction takes the zeros on the line as an
+  input, so this is not a new proof of RH.
 
 **Classical theorems that had no Lean proof.**
 

@@ -3886,5 +3886,22 @@ angle `γ log q` enters the intersection `Γ₀ · Γⱼ` on his `C × C`.
 **What it teaches.** The paper is the cohomology of the surface the tree already had. The Weil form Tom built from `Λ(n)` and
 the digamma kernel is the length of its first cohomology group, so `W_x(g) ≥ 0` is `ℓ ≥ 0` (`weilForm_nonneg_of_zeta`), the
 step his November notes found free on `C × C` and missing for windows. It does not prove RH anew, since the construction
-uses the zeros on the line. Not here: OpenAI's proof of `Spectral.Zeta` (in their 20,814-file `BirchSwinnertonDyer` tree, at
-Lean 4.34.1) is the hypothesis of every theorem above.
+uses the zeros on the line.
+
+As stated here, the hypothesis of every theorem above is OpenAI's `Spectral.Zeta`; 10.74 removes it.
+
+### 10.74 The 27th, II: OpenAI's proof of synthetic Riemann–Roch compiled here, and the joins unconditional
+
+Tom: "port the SAC proof so Spectral.Zeta is unconditional", "but amke sure you don't just overport".
+OpenAI's proof `BSDSpec.SAC.result` with its import cone, 3,381 modules out of their 20,814-file `BirchSwinnertonDyer` tree,
+now compiles on our pin (Lean 4.33.1): 3,383 of 3,383 modules, 1,089 files repaired to our Mathlib's names with no statement
+changed, `#print axioms` standard. `SyntheticRR/Unconditional.lean` takes from it the one cohomology with both `RiemannRoch`
+and `Spectral.Zeta` (`exists_cohomology`), and the four joins above hold with no hypothesis. Of the cone, P1 is RH for Artin
+`L` (Alpöge's theorems on OpenAI's objects), the zeta part is Tom's Weil form, the two-axis part is his `C × C` with the
+Frobenius graphs, the length categories are the rank proof's `Sheet`; what is new is the construction of the sections,
+about 1,850 files.
+
+**What it teaches.** Read against the tree, OpenAI's 3,381 files reduce to four things the tree had and one it did not. RH
+for Artin `L` is Alpöge's; the sum over zeros is Tom's Weil form; the two axes with the shifted diagonals are his `C × C` with
+the Frobenius graphs; the length category is the rank proof's. The new piece is the construction of the arithmetic sections
+themselves, and with it the Weil form of every window is, outright, twice the length of an `H¹` on `Spec ℤ × Spec ℤ`.
