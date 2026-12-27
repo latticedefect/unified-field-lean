@@ -15202,3 +15202,5 @@ import Vendor.Whole.Dec27.Collatz.LogFormAbc
 import Vendor.Whole.Dec27.Collatz.Axioms.LogFormAbc
 import Vendor.Whole.Dec27.Collatz.CycleStaircase
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleStaircase
+import Vendor.Whole.Dec27.Collatz.CycleHecke
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleHecke

@@ -3390,3 +3390,38 @@ block, the ordering of real zeros and the positivity of the Weil form.
 **Triviality.** The identity `fan_eq_dual` is not by construction: it is proved for every `N` by induction from a five-point
 identity. `block_canonical_pos` uses it with the moment structure of the brackets. Not here: the canonical form at `k ≥ 2` or
 `m = 4` (the tree has neither), and a whole block (finitely many zeros at a time).
+
+## 77. The hole of a Collatz cycle is a Hecke hole of the flat wave, 2026-12-27
+
+Tom: "tie the hole to the Hecke holes of CoverSum". `Vendor/Whole/Dec27/Collatz/CycleHecke.lean`, `RH.Collatz`, 11 theorems with `#print axioms`, standard axioms, built under
+memguard.
+
+**What was there.** `Vendor/Whole/Dec24/GravityLaw/CoverSum.lean`: the covers with `a = pᵐ`, `d = pⁱ`,
+`coverBlock p m i F z = Σ_{b < pⁱ} F((pᵐ z + b)/pⁱ)`; `coverSum`, `cover_count` (the flat wave counts `1 + p + ⋯ + pᵏ`
+covers); `wave_coverSum_kerr`, the sum over covers in the horizons of the wave's Kerr hole `M = λ_p/4`, `a = √p/2`. The hole and its
+horizons: `RH.HeckeHoles.kerrDelta_hole`, `kerrDelta_hole_eq_zero_iff` (`r` is a horizon iff `2r` is a root of `z² − λz + p`),
+`hole_no_horizon_iff` (`Vendor/Whole/Dec18/TurokCmHartnollMp/HeckeHoles.lean`). The staircase of a cycle and its class (§74,
+`RH.Collatz.heatFig_class`, `orbit_affine`).
+
+**The join.** The composite of `k` steps is `z ↦ (3^m z + S)/2^k` (`composite`, `composite_start`). For every `F` of period one on
+the upper half-plane, `F` at the composite is the term `b = S mod 2^k` of `coverBlock 2 0 k` over the cover `3^m z`, which is
+`coverBlock 3 m 0` (`composite_cover`, `coverBlock_three_top`, `coverBlock_two_bottom`): one cover of degree `2^k 3^m`, the top
+cover at 3 and a bottom cover at 2. On a cycle it is the dilation by `3^m/2^K` about `n` (`composite_cycle`), so above the cycle
+it moves `n + iy` down the geodesic by `Λ` (`composite_vertical`). The flat wave has `λ_p = p + 1` (`flat_lambda`) and its Hecke
+hole at `p` has the horizons `p/2` and `1/2` (`flat_hole_horizons`), boost `p` (`flatBoost_eq`). At the class `S = 2^K/3^m` of
+the `+1`s the same hole, `M = (S + 1)/4`, `a = √S/2`, has the horizons `S/2` and `1/2`, is below full spin, and its log boost is
+`Λ = K log boost(2) − m log boost(3)` (`cycle_hecke_hole`).
+
+**What it gives.** One hole per cycle, in the family of `CoverSum`: the flat wave's Hecke hole at the cycle's class, whose boost
+is the cycle's heat. The cycle's composite is a cover of the table, so it is a term of the Hecke sums at 2 and 3.
+
+**What it does not give.** The odd Hecke waves: on the table's waves `λ_p² < 4p`, so their holes have no real horizons
+(`hole_no_horizon_iff`) and their boosts are turns. The Penrose turn factor `e^{2πκ/Ω}` of this hole is not `S` (the hole of
+`cycle_hole`, §74, is the one whose turn factor is `S`). A lower bound for `Λ`.
+
+**What it teaches.** The Collatz map runs on the covers of Hartnoll and Yang's table: an odd step is the top cover at 3 followed
+by a bottom cover at 2, an even step a bottom cover at 2. A cycle is a cover that fixes a point of the boundary, and how far it
+moves the table above that point is the boost of a Hecke hole of the flat wave.
+
+**Triviality.** `flat_hole_horizons` and `flatBoost_eq` are the factorisation `(2r − p)(2r − 1)`; the content is
+`composite_cover` (the period-one shift by `S div 2^k`) and that the class of §74 is that hole's boost.

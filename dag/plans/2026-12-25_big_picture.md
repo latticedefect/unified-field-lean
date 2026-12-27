@@ -4528,3 +4528,15 @@ positive (`block_canonical_pos`); for three zeros it is `1/(w₀ w₁ w₂ V)`.
 
 **What it teaches.** The amplituhedron's locality and positivity, on a block, are the ordering of the real zeros and the positivity of
 the Weil form: the canonical form's only poles are the measures on two consecutive zeros.
+
+### 10.107 The 27th, XXXV: the hole of a Collatz loop is a Hecke hole
+
+Tom: "tie the hole to the Hecke holes of CoverSum". `Collatz/CycleHecke.lean` (11 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The steps of the Collatz map are covers of Hartnoll and Yang's table: halving is one of the covers twice as large, and `3n + 1` then
+halving is the cover three times as large followed by one twice as large. A whole loop is a single cover, of size `2^K 3^m`, and it is one of the terms the
+Hecke sums at 2 and 3 add up (`composite_cover`). The loop's cover holds its starting number fixed and shrinks the table about it by `3^m/2^K`, so it moves a
+point above the loop down by `K log 2 − m log 3` (`composite_vertical`). The flat wave's black hole at a prime `p` has its horizons at `p/2` and `1/2`. Put
+the loop's number `2^K/3^m` in place of `p`, and the boost between the horizons of that hole is the loop's heat (`cycle_hecke_hole`).
+
+**What is not proved.** The same for the table's other waves, whose holes have no real horizons, and a lower bound for the heat.
