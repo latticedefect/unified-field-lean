@@ -3741,4 +3741,36 @@ Athenodorou and Teper, arXiv:2106.00364, Tables 34 and 35:
 
 **Three generations.** The tables do not stop at three: SU(4) has a fourth state in the scalar channel at 7.73(8). One fundamental is what §82 proves at the kinetic level, every orbit made of the same spin-½ link: lengths 4, 6, 8, so `1 : 1.5 : 2`, against `1 : 1.620 : 1.994` in SU(2). The middle one is 8.5σ off.
 
-**What it teaches.** If the rule is right, flat is SU(3), and the rung is set by the group and not by the coupling. The next check is one the rule has to state first: the same polygon for a second channel.
+**What it teaches.** If the rule is right, flat is SU(3), and the rung is set by the group and not by the coupling. The next check is one the rule has to state first: the same polygon for a second channel. (Done in §87: it fails for spin 2.)
+
+## 87. The polygon rule fails for spin 2; what the channels share is a step in mass squared, 2026-12-27
+
+Tom: "Same polygon", to scoring spin 2's second state over its first on the `(N + 3)`-gon (the test asked for in §86). Numbers, not Lean; the same tables (Athenodorou and Teper, arXiv:2106.00364, Tables 34, 35, 38). The spin-2 rows had been printed with the scalar ones before the rule was applied to them; the rule was not changed.
+
+| N | `2⁺⁺*/2⁺⁺` | rule | off by |
+|---|---|---|---|
+| 2 | 1.350(12) | 1.618 | −22σ |
+| 3 | 1.387(10) | 1.732 | −34σ |
+| 4 | 1.412(10) | 1.802 | −41σ |
+| 5 | 1.409(11) | 1.848 | −39σ |
+| 6 | 1.398(17) | 1.879 | −28σ |
+| 8 | 1.416(20) | 1.919 | −25σ |
+| 10 | 1.430(21) | 1.942 | −24σ |
+| 12 | 1.444(16) | 1.956 | −32σ |
+
+**So the polygon is not a property of the group.** The scalar match of §86 stands alone, with nothing behind it, and is to be read as a coincidence unless something derives it.
+
+**What the channels share (seen after the tables).** The step in mass squared from the first state to the second, in units of the string tension `σ`:
+
+| channel | SU(2) | SU(3) | large N |
+|---|---|---|---|
+| `0⁺⁺` | 23.2(5) | 22.7(5) | 24.7(6) |
+| `2⁺⁺` | 23.5(9) | 22.1(6) | 22.2(5) |
+| `0⁻⁺` | 27.8(2.5) | 25.3(2.0) | 27.5(1.0) |
+| `2⁻⁺` | 23.4(1.3) | 27.0(1.7) | 26.6(1.0) |
+| `1⁺⁻` | | 24.4(1.1) | 22.7(9) |
+
+A closed string has `8πσ = 25.1`, which is textbook. The step is near one value and not equal: one number for the scalar and the tensor over the eight groups gives `χ²` 56 on 15 degrees. The scalar's step alone predicts the tensor's second state within 3.3 per cent in every group. It also says where the scalar's rise with `N` comes from: the ratio is `√(1 + step/M²)`,
+the step hardly moves, and the ground state falls from 3.78 to 3.1.
+
+**What it teaches.** If there is one thing under all the glueballs, it is seen in the difference of squares and not in the ratio: the tension of a closed line. That is the orbit of §82 with a tension in place of a cost for each link.
