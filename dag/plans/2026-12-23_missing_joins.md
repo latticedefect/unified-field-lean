@@ -2748,7 +2748,9 @@ small table. The whole content of the 4D gap at weak coupling is then how the he
 box: additive, and the box at the bottom of the chain has the defect of the flat box at the top. The box that condenses is the
 one at the temperature `1/2^{K+1}`, `K` the number of steps the flow takes from the ultraviolet, where the weight is far from
 constant, to the infrared, where it is flat. Tom's reading, carried and not proved: that this crossover is the threshold, below
-which a box carries mass and above which it is only heat. The Lean gives one direction: a box at that temperature condenses;
+which a box carries mass and above which it is only heat. `RH.YmChainJoins.blocked_length_unbounded` limits the reading: `2^K` Migdal–Kadanoff steps outgrow every physical length along a
+running family, so `1/2^{K+1}` is a temperature of the lattice theory at each `β`, not of the continuum limit (as
+`RH.DefectClimb.FirstAngle` records for the same `K`). The Lean gives one direction: a box at that temperature condenses;
 hotter boxes are not covered, and a fixed box fails at weak coupling (`RH.YmChainJoins.fixed_box_fails`).
 
 **Triviality.** `fine_defect` and `purer_iff` are algebra with logarithms: they restate the inequality of defects as one of
@@ -2786,3 +2788,32 @@ MacWilliams's identity for the whole space. New are the recursion of the flux's 
 
 **Not joined.** The way from an angle below 1 to `3/2` as the side grows at fixed large `β`, which is link 5 (`SmallBox`). The states without flux, which need their own bound (`boxDefect_le`). `WordLossContraction`, which is open. The block is a
 Migdal–Kadanoff length and not a physical one (`blocked_length_unbounded`), so the first angle is a floor of the lattice theory at each `β`. The horizons `7 : 1` of `weak_box_angle` are those of rung 8, one number met twice with no map.
+
+
+## 61. The Frobenius equation of the rank-32 genus on every eigen-system theta sees, 2026-12-27
+
+Tom: "so does this go to langlands", "Hecke/Arthur node. Build the rank-32 Frobenius equation from Kneser neighbours; Siegel side left
+for later". Lean: `Vendor/Whole/Dec27/Rank32Node/ThetaNode.lean`, `RH.Rank32Node`, 25 theorems, standard axioms.
+
+**What was there.** `RH.GluedGenus.GlobalHolonomy`, `IsHeckeEigen`, `heckeAt`, `BalancedAt`, `HasGaloisRep`; the uniform node
+`RH.ArthurSeries.globalHolonomy_of_arthurBlocks` and the block lemma `RH.GaloisBlocks` (`repAt_kron`, `repAt_sum`, `repAt_diagCyc`,
+`repAt_reindex`, `repAt_congr`); `RH.RungSeries.photon32_blocks`; `RH.ShtukaFamily.photonCount` (the number of isotropic lines,
+`photonCount_isotropic`); `RH.SixteenEuler.f16_coeff_mul`, `f16_coeff_sq`; `RH.Rank24Ladder.bw_coeff_prime`; `RH.LadderRing`'s
+`Δ = (E₄³ − E₆²)/1728`; `RH.EichlerRelation` (Eichler's identity vector by vector); `RH.ShtukaMassLaw.shtuka32_breaks_law` and
+`nebeVenkovT2`; today's BW₃₂ (`RH.BW32Clifford`).
+
+**The joins.**
+- *Theta of an eigen-system.* With reciprocity and Eichler's relation in degree one, `λ_p Θ(f)(m) = ([30]_p − 1)Θ(f)(m) + Θ(f)(mp²)`
+  for odd `p ∤ m` (`eichler_eigen`). With `θᵢ = E₁₆ + βᵢ E₄Δ` and the multiplicativity of `σ₁₅` and `a₁₆`, the coefficients 1 and 2
+  separate the two parts (`visible_eig`): the photon `[31] ⊕ [1]` or `Sym² Δ₁₅ ⊕ [29]`.
+- *Their representations.* The photon's is the tree's. `Sym² Δ₁₅ ⊕ [29]` is `ρ ⊗ ρ` plus `p¹ … p²⁹` without `p¹⁵`, dimension 32, from
+  Deligne's `ρ` for `E₄Δ` (`sym_rep`). So the Frobenius equation holds on every visible eigen-system (`rank32_visible_holonomy`), and
+  `GlobalHolonomy` at rank 32 is `InvisibleHolonomy`, the Siegel side (`globalHolonomy_rank32`).
+- *BW₃₂ counts the gap.* `photonEig − symEig = (1 + p¹⁵ − a₁₆)(1 + p¹⁵ + a₁₆)` and `1 + p¹⁵ − a₁₆(p) = (3617/16320) r_BW(p)` (`bw32_counts_gap`).
+  At rank 24 the same pair is `8390655, 4192830` at 2 with gap `3⁵·5²·691` (`ShtukaConnected`): the shape is the same with `691` for
+  `3617`.
+
+**Not here.** Eichler's relation at rank 32 is a named hypothesis (`EichlerOne G 16`; proved at rank 8 as a check; its proof would
+sum `RH.EichlerRelation`'s vector identity over the isotropic lines). Deligne's representation for `E₄Δ` is cited. No genus of rank 32
+is built (more than 10⁹ classes); that BW₃₂'s theta has an `E₄Δ` part shows the cusp line is hit by `Θ`, but the eigenvector with
+`cF ≠ 0` needs the simultaneous diagonalisation of the Kneser operators, not done. The Siegel side (`InvisibleHolonomy`) is open.

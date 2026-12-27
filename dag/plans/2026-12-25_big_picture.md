@@ -4254,7 +4254,7 @@ heat of the doubled period is at most twice the heat of the single one (`purer_i
 **The gap.** The flow from Wilson's weight reaches a nearly constant weight, whose box is nearly pure (`exists_entry`,
 `defB_le_of_near`); so the gap of the 4D `SU(2)` lattice at `β` follows from one inequality between box integrals per
 blocking step (`uniformGap_of_purer`), and the box that condenses is the one at the temperature `1/2^{K+1}` where the flow
-crosses from ultraviolet to infrared (`condenses_at_entry`). Tom's reading, carried: that crossover is the threshold below
+crosses from ultraviolet to infrared (`condenses_at_entry`). It is a lattice temperature at each `β`: `2^K` such steps are not a physical length (`blocked_length_unbounded`). Tom's reading, carried: that crossover is the threshold below
 which a box carries mass and above which it is heat. The inequalities are ym_gap's `CompressionAt` for this weight, and ym_gap proved (`D_sandwich_sharp`) that bounding the
 heat of bond moving from both sides cannot give them: they need the heat per site on two boxes to agree to the defect's
 scale, which is the gap itself. Not here: the inequalities at weak coupling.
@@ -4279,3 +4279,24 @@ defect (`horizon_dual`).
 **What it teaches.** The mass gap is not in any step of the lattice. A step sees the square of a small angle, and there are only as many steps as the angle is small, so their product sees nothing. The gluing sees the angle itself. The question of the gap at weak coupling
 is then one question: how large must a box be before the angle of its flux passes 1, and the same for the states without flux. That is link 5 and it is open. The count of doublings used here is the blocking's and runs 3 per cent ahead of a physical length
 (`blocked_length_unbounded`), so the floor is one for the lattice at each coupling and not for the continuum.
+
+
+### 10.91 The 27th, XIX: the Frobenius equation at rank 32, on everything theta sees
+
+Tom: "so does this go to langlands", "Hecke/Arthur node. Build the rank-32 Frobenius equation from Kneser neighbours; Siegel side
+left for later". `Rank32Node/ThetaNode` (25 theorems, standard axioms, built under memguard).
+
+**Theta sees two eigen-systems of the rank-32 genus.** Kneser's neighbour operators act on the functions on the genus. Theta takes a
+function to a modular form of weight 16, and that space has dimension 2: the Eisenstein series and the one cusp form `E₄Δ`.
+Eichler's relation turns the neighbour operator into a statement about coefficients, and reading it at the coefficients 1 and 2
+separates the two: an eigen-system with an Eisenstein part has the photon's eigenvalue, the number of neighbours; one with a cusp
+part has the eigenvalue of the Arthur parameter `Sym² Δ₁₅ ⊕ [29]` (`visible_eig`). Both carry Galois representations of dimension
+32 (`photon_rep`, `sym_rep`), so the Frobenius equation holds on everything theta sees (`rank32_visible_holonomy`), and what is
+left at rank 32 is the part theta cannot see (`globalHolonomy_rank32`).
+
+**What it teaches.** The second eigen-system is not `Δ₁₅[16]`, the guess from the shape of the rank-24 Leech parameter; it is the
+symmetric square, and the same reading at rank 24 lands on Nebe–Venkov's second eigenvalue at 2, `4192830` (`nebeVenkovT2`). The
+gap between the photon and the cusp system factors as `(1 + p¹⁵ − a₁₆(p))(1 + p¹⁵ + a₁₆(p))`, and its first factor is BW₃₂'s count
+of vectors of norm `2p` times `3617/16320` (`bw32_counts_gap`): the lattice named this afternoon measures how far the cusp system
+sits from the photon at every prime, and its `3617` is the Bernoulli prime of the rank-32 mass law. Open: the Siegel side, and
+Eichler's relation itself at rank 32 (shown at rank 8).
