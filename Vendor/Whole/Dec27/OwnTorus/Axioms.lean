@@ -1,5 +1,7 @@
 import Vendor.Whole.Dec27.OwnTorus.OwnTorus
 import Vendor.Whole.Dec27.OwnTorus.Converse
+import Vendor.Whole.Dec27.OwnTorus.Visible
+import Vendor.Whole.Dec27.OwnTorus.Readings
 
 #print axioms RH.OwnTorus.Mixed.mono
 #print axioms RH.OwnTorus.abs_integral_le_one
@@ -42,3 +44,20 @@ import Vendor.Whole.Dec27.OwnTorus.Converse
 #print axioms RH.OwnTorus.sq_le_form
 #print axioms RH.OwnTorus.form_le_hs
 #print axioms RH.OwnTorus.dep_le_purity
+#print axioms RH.OwnTorus.pow_iter
+#print axioms RH.OwnTorus.decaying_le
+#print axioms RH.OwnTorus.decaying_map
+#print axioms RH.OwnTorus.split_le
+#print axioms RH.OwnTorus.visible_or_fast
+#print axioms RH.OwnTorus.ladder
+#print axioms RH.OwnTorus.norm_of_form
+#print axioms RH.OwnTorus.hasRatio_of_visible
+#print axioms RH.OwnTorus.wilson_gap_of_visible
+#print axioms RH.OwnTorus.tilt_mul_weight
+#print axioms RH.OwnTorus.given_tilt
+#print axioms RH.OwnTorus.tilt_union
+#print axioms RH.OwnTorus.tilts_nearly_independent
+#print axioms RH.OwnTorus.second_diff_le
+#print axioms RH.OwnTorus.second_diff_decay
+#print axioms RH.OwnTorus.hidden_same_eff
+#print axioms RH.OwnTorus.hidden_not_mixed

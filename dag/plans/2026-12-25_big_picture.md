@@ -4552,3 +4552,15 @@ wave, it is the heat. On the critical line `ρ = ½ + it` it is a pure turn by `
 meet Ramanujan's bound at 2 and 3, the loop's number always has size one: a turn, never heat (`wave_cycle_turn`).
 
 **What is not proved.** Ramanujan's bound for the odd waves, which the tree keeps as a hypothesis, and a lower bound for `K log 2 − m log 3`.
+
+### 10.109 The 27th, XXXVII: the leaks of a blocking
+
+Tom: "Take the leaks. Try to bound each step's leak from OpenAI's estimates; leaves the bottom open". `OwnTorus/{Readings, Visible}` (17 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The leaks are not bounded.** OpenAI's estimates cannot do it alone. They bound the blocked field. With that field held, they do control the fine field at two far places, but only through what the blocking reads there (`tilts_nearly_independent`). A field that the blocking does not read would change none of their numbers and could join the
+two places completely (`hidden_same_eff`, `hidden_not_mixed`).
+
+**What is enough instead.** Each state is either seen by the blocked field or not. If it is seen, it dies away at the blocked field's own rate, exactly, whatever its constant (`visible_or_fast`; the converter is Tom and Seth's). If it is not seen, all that is needed is that it has some least energy. The gap is the lesser of the two. Over
+all the levels of a blocking the least one counts, and nothing adds up (`ladder`). The volume does not enter.
+
+**What is not proved.** That the states a coarse field misses have a least energy, in units of the block, and the rate at the bottom. The first is expected: what an average misses is short waves, and short waves are quick. It is not a statement in OpenAI's library or in ours. The mass gap is not proved.

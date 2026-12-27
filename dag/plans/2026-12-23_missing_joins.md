@@ -3468,3 +3468,28 @@ of `(ρ − ½)`. The Collatz `+1` is the flat wave's view of a rotation that th
 quadratic formula with a nonpositive discriminant; `wave_cycle_cover` is `wave_coverSum` composed, with linearity
 (`coverSum_smul`) and congruence on the half-plane (`coverSum_congr`). The content is that the cycle's class is this one formula
 at every wave, flat or odd.
+
+## 79. The leaks: what OpenAI's estimate on a step bounds, what it cannot, and what is enough, 2026-12-27
+
+Tom: "Take the leaks. Try to bound each step's leak from OpenAI's estimates; leaves the bottom open". `Vendor/Whole/Dec27/OwnTorus/{Readings, Visible}.lean`, `RH.OwnTorus`, 17 theorems with `#print axioms`, standard axioms.
+
+**The leaks are not bounded.** The leak of a step (§75) is how far two far slices of the fine field are from independent when the blocked field is held. OpenAI's step (`YM/RG/Block.lean`, `History.lean`) draws each coarse link by itself about an average of the fine field, and its estimate (`History.Conv`, `Activities.Valid`) is on the density of
+the blocked field. ym_gap looked for the statement about the fine field in November and found none (`StepLocality.lean`: "it has no such statement"; `ConditionalDecay`, `PLAN.md` B1, open).
+
+**What the estimate does give.** A change of the blocked field at a region `A` is, given the blocked field, the mean of a function of what the blocking reads at `A` (`given_tilt`). So the decay of the pieces of the blocked density is a decay of covariances of the fine field, for the readings:
+at two regions a distance `d` apart they are independent up to `e^κ − 1`, `κ` of the order of `e^{−ad}` (`tilts_nearly_independent`, `second_diff_le`, `second_diff_decay`).
+
+**Why it stops there.** Put beside the fine field another one that the readings do not touch: every blocked density is the same (`hidden_same_eff`), and that field can be as dependent as a coin shown at both ends (`hidden_not_mixed`). A bound on the leak has to use that the averages see every slow part of the fine field.
+That is an estimate on the fluctuation with the blocked field held, and it is not in their library as a statement.
+
+**What is enough, and is less.** A leak is a distance of laws on whole slices, with the volume in it, and the leaks of all the steps add. With the transfer operator neither is needed. Call a vector visible if its own correlation falls at the rate `m` with a constant of its own, as those of the blocked field's functions do if the bottom has the rate.
+- **`visible_or_fast`**: if a state orthogonal to all visible ones has `⟪ψ, Tψ⟫ ≤ θ‖ψ‖²`, the gap is the lesser of `m` and `−log θ`. The constants are gone. The step from decay to rate is the converter of Tom and Seth (`YMCentre.LogConvexGap.norm_le_of_gram_windows`), used by name.
+- **`ladder`**: over infinitely many levels the least counts; nothing adds.
+- `wilson_gap_of_visible`: for the transfer operator of the 4D Wilson lattice, `SU(N)`, every `β ≥ 0`.
+
+**What is asked now.** (a) At the bottom, the decay of each observable of the blocked field, with its own constant: ym_gap's `ReferenceClusters`, weaker than `ε₀` of §75. (b) At each step, a least energy in units of the block for the states that the coarser field does not see and the finer one does. Both are open at weak coupling. These are for time without end:
+the transfer operator on a slice, or the semigroup of the limit theory, where ym_gap's door is `WindowGap.jointExistenceWithGap_of_windowGap`. For a torus, whose correlations stop at half its side, §75 is the form.
+
+**What it teaches.** An error that adds over the steps has to be paid at every scale. An energy does not add: the states a coarse field misses are the quick ones, and quick states do no harm to a gap.
+
+**Triviality.** `ladder` is orthogonal decomposition, `given_tilt` a line, `hidden_not_mixed` a coin. The content is `visible_or_fast` and where the estimate stops.
