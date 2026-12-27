@@ -13824,6 +13824,8 @@ import Vendor.Whole.Dec27.OwnTorus.Converse
 import Vendor.Whole.Dec27.OwnTorus.Visible
 import Vendor.Whole.Dec27.OwnTorus.Readings
 import Vendor.Whole.Dec27.OwnTorus.Axioms
+import Vendor.Whole.Dec27.ClosedLine.Axioms
+import Vendor.Whole.Dec27.ClosedLine.Breathing
 import Vendor.Whole.Dec27.PrimeOrbits.Axioms
 import Vendor.Whole.Dec27.PrimeOrbits.FirstOrbit
 import Vendor.Whole.Dec27.PrimeOrbits.Kinetic

@@ -4683,3 +4683,13 @@ Tom: "Same polygon", to scoring spin 2's second state over its first.
 **The result.** The rule fails, by 22 to 41 standard errors in all eight groups: spin 2 has ratios from 1.35 to 1.44 where the polygon gives 1.62 to 1.96. The polygon does not belong to the group, and the match for the scalar is a coincidence unless something derives it.
 
 **What the channels share,** seen after the tables were read: the square of the second mass less the square of the first is between 21 and 29 string tensions in all five channels that have both, and a closed string gives `8π`, which is 25.1. It is near one value and not exactly one. This is numbers from the lattice, not Lean, and the closed string is the textbook's.
+
+### 10.118 The 27th, XLVI: the closed line breathes
+
+Tom: "chase it it's likely right". `ClosedLine/Breathing.lean` (20 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** A circle with a tension `σ` weighs its length. Let it breathe, out and in: the square of its mass goes up by `8πσ` with each breath, in every spin and every dimension (`breathing`), and there is nothing in between (`on_tower`). The step from one state to the next is the zoom, the same `r f' + f/2` that stands in the work on the zeros of zeta (`up_eq_bk`).
+
+**The test, in numbers.** The dimension does not enter, so the step was fixed at `8π = 25.1` for gauge theory in a world of two space dimensions before its table was read. In spins 0 and 2 the 52 first steps average 23.7 and spread by 7 per cent. Spin 1 does not follow it as stated.
+
+**What is not proved.** That a glueball is such a line, that the lattice gives it a tension at weak coupling, and where each tower begins. The step for a closed string is the textbook's.

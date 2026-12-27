@@ -3774,3 +3774,37 @@ A closed string has `8πσ = 25.1`, which is textbook. The step is near one valu
 the step hardly moves, and the ground state falls from 3.78 to 3.1.
 
 **What it teaches.** If there is one thing under all the glueballs, it is seen in the difference of squares and not in the ratio: the tension of a closed line. That is the orbit of §82 with a tension in place of a cost for each link.
+
+## 88. A closed line with a tension breathes in steps of `8πσ`: proved, and tested in 2+1 dimensions, 2026-12-27
+
+Tom, to the shared step of §87: "chase it it's likely right". `Vendor/Whole/Dec27/ClosedLine/Breathing.lean`, `RH.ClosedLine`, 20 theorems with `#print axioms`, standard axioms.
+
+**What was there.** `RH.PrimeOrbits.steps_loop` (§82): an orbit weighs its length. `RH.BerryKeating.bk`: the zoom `r f' + f/2`. No oscillator on the half line, no string.
+
+**What is proved,** for a circle of radius `r` that weighs `2πσr` and stays a circle:
+- **`en_sq`**: `M² = p² + (2πσr)²`, from the Lagrangian of a relativistic line.
+- **`action_eq`**, `bohr_step`: one breath has the action `M²/(4σ)`, so whole steps of `2π` are steps of `8πσ` in `M²`.
+- **`Eig.up`**: as an operator, `M² = −d²/dr² + g/r² + (2πσ)²r²`; the zoom, corrected by `r²`, carries a state at `M²` to one at `M² + 8πσ` (`up_eq_bk`). The number `g` is the spin and the dimension (`reduce`) and does not enter the step.
+- **`tower`**, **`breathing`**: a state at `2πσ(2l + d) + 8πσn` for every spin `l`, dimension `d`, `n = 0, 1, 2, …`; **`on_tower`**: in a class of states closed under the step down, with no `M²` negative, there is nothing else.
+
+**The test.** The step does not depend on the dimension, so it was fixed at `8π = 25.13` (in units of `σ`) for gauge theory in 2+1 dimensions before its table was read (Athenodorou and Teper, arXiv:1609.03873, Tables B3 to B12; a loose memory of older scalar values for SU(2) and large `N` was the only thing known). Steps in `M²/σ` at large `N`:
+
+| channel | first to second | second to third |
+|---|---|---|
+| `0⁺⁺` | 22.8 | 21.7 |
+| `0⁻⁻` | 23.5 | 22.8 |
+| `0⁻⁺` | 21.1 | |
+| `0⁺⁻` | 26.1 | |
+| `2⁺⁺` | 23.1 | 21.0 |
+| `2⁻⁺` | 24.0 | 22.7 |
+| `2⁻⁻` | 24.4 | 22.8 |
+| `2⁺⁻` | 25.1 | 25.4 |
+
+Over spins 0 and 2 and the seven groups SU(2) to SU(16): 52 first steps, mean 23.7, spread 7 per cent (the step in `M` itself spreads 22 per cent); 47 second steps, mean 22.7, spread 15. With `8π` and nothing fitted the second state follows from the first within 3.2 per cent, 1.1 on average. In 3+1 dimensions §87 has 21 to 29.
+
+**What it misses.** The measured step is about 6 per cent short of `8π`, and `8π` exactly is excluded by the quoted errors. The neighbouring groups are nearly one theory, and in 2+1 dimensions `2⁺` and `2⁻` are one state twice, so the 52 are far from independent. **Spin 1 fails as stated:** at large `N` its first two states are nearly together, steps 1.4, 1.6, 6.5, 8.6. Every second state gives 23.6 to 27.6, as if two towers were interleaved; that reading was made after the fact.
+The second step in `0⁻⁺` for SU(2) is 9.5. Where each tower starts is not given: a circle in a plane would start at `4πσ`, a mass of 3.54, and in 2+1 dimensions the scalar starts at 4.1 to 4.7.
+
+**What is textbook.** That a closed string steps by `8πσ`, and glueballs as a circle of flux (Isgur and Paton). What is ours is the proof that the breathing alone gives it in every channel and dimension, by the zoom.
+
+**What it teaches.** The shared thing is a tension. Between the lattice and this circle one thing is missing: that at weak coupling the orbits of §82 have a tension at all. That is the open problem of the gap, seen from the line.
