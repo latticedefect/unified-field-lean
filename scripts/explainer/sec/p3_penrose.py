@@ -33,6 +33,10 @@ Claims:
   -> SheetBound.lean:94 wilson_le_mined'. The bars are share^(RT/n^2), without C
 - quarks confined would need the share to fall exponentially in the sheet's area -> SheetBound.lean:21-25 (what is not here). Proved for SU(2) at strong coupling -> Dec25/ToricCode/WilsonArea.lean:82
   pairStiff_sheet_le, :94 wilson_area_strong; at weak coupling -> open (VortexArea; README claim 2)
+- at strong coupling confinement holds for any number of colours: every SU(N), N >= 2, one constant for all of them, the rectangles as above, |<W>| <= (N^2 + 1) (1152 eps)^(RT),
+  eps = 1 - e^(-2 beta), 576 eps <= 1/2 -> Dec25/ToricCode/CentreArea.lean:78 wilson_area_strong_su, from :63
+  wilson_area_strong_centre (any group with a scalar centre element of prime order); the cost of the twist itself, for every power of it: :50 centre_deficit_area. "Confinement" is Wilson's criterion for still quarks: loops fall with
+  their area. The ring of colours: the twist is multiplication by a root of one, drawn as the step from each colour to the next -> schematic
 - the shares drawn for the growing sheet are those of SU(2) on the two-dimensional torus, sum over odd k of W_k^A over the sum over all k,
   W_k = I_(k+1)(b)/I_1(b), b = 20, where the fall is a theorem -> TorusSheet.lean torus_stiffness_le_tension; labelled on screen
 - the angle at the corner: cos = M_irr/M = r/sqrt(r^2 + a^2), the half trace of the SU(2) plaquette (r + i a)/sqrt(r^2 + a^2)
@@ -47,7 +51,7 @@ Claims:
   lattice state is a hole
 - cold exactly when the squares add to one half; with all spins equal (the bars; unequal spins are not covered by mpIrr_extremal): 1/sqrt(2), 1/2, 1/sqrt(6) of the mass is locked in 4, 6, 8 dimensions
   -> MyersPerryProcess.lean planes_share, mpIrr_extremal, cell_numbers
-Changed from the last cut: the higher-dimensional hole is shown before its pages, spinning in one plane, then two, then three, and each plane lifts
+Changed from the last cut: (26 December) confinement at strong coupling for any number of colours, end of beat 6. Before that: the higher-dimensional hole is shown before its pages, spinning in one plane, then two, then three, and each plane lifts
 off it to become its page; the area meter is gone (nothing said what it was); the squares on the legs of the triangle are the discs of the two
 horizons, carried over; the sheet grows while the share dies; every picture is timed on its word.
 """
@@ -70,8 +74,8 @@ BEATS = [
      "corner round its circle. At the top, the cold edge, the cut falls at exactly one half.", 0.3),
     ("Now take a sheet of the lattice, for the strong force's simplest cousin. It too has two levels, with flux and without, and they make the "
      "same triangle. Its rectangular loops are held below a power of the spin's share, and the power grows with the loop's area.", 0.2),
-    ("So quarks there stay confined if that share dies away exponentially with the sheet's area. Where the coupling is strong, that's proved. "
-     "Where it's weak, it's open.", 0.4),
+    ("So quarks there stay confined if that share dies away exponentially with the sheet's area. Where the coupling is strong, that's proved, "
+     "and confinement holds for any number of colours. Where it's weak, it's open.", 0.4),
     "This hole turns in one plane. Read a turn by the angle in the corner as one plaquette, one square of the lattice.",
     ("Add two dimensions, and a hole can turn in a second plane, at its own speed. Add two more: a third. Each plane reads as one more square, "
      "glued on along a shared edge.", 0.2),
@@ -574,6 +578,24 @@ def mine_triangle(ax, t, B):
 
 # ------------------------------------------------------------------------------------------------------------- the sheet
 
+COLOURS = (GOLD, BLUE, PINK, TEAL, PURPLE, '#f0883e', GREEN)
+
+
+def colour_ring(ax, x, y, r, u, a):
+    """The colours on a ring, two, then three, and on; the twist that costs area moves each one to the next."""
+    a = a * at(u, 0.0, 0.5)
+    if a <= 0:
+        return
+    n = 2 + sum(ease((u - 0.75 - 0.6 * j) / 0.4) for j in range(5))
+    m = int(math.ceil(n - 1e-6))
+    th = 0.9 * u
+    q = np.linspace(0, 2 * math.pi, 80)
+    ax.plot(x + r * np.cos(q), y + r * np.sin(q), color=GREY, lw=1.8, alpha=0.7 * a, zorder=4)
+    for k in range(m):                                                      # a new colour comes in from the first one's place, and the others make room
+        w = th + math.pi / 2 + 2 * math.pi * min(k, n - 1e-9) / n
+        glowdot(ax, x + r * math.cos(w), y + r * math.sin(w), COLOURS[k], a, ms=14, r=2, zorder=6)
+
+
 def act_sheet(ax, t, B):
     s5, s6, s7 = B.s(5), B.s(6), B.s(7)
     c_cous, c_two, c_flux, c_wo, c_same, c_loop, c_held, c_share, c_pow, c_area = (cue(B, 5, f) for f in (
@@ -646,8 +668,11 @@ def act_sheet(ax, t, B):
         txt(ax, x0 + u, yb - 0.45, 'up to a fixed factor', lb, size=20, color=GREY, ha='right')
     txt(ax, 4.4, 1.05, 'shares computed on the two-dimensional lattice', at(t, c_same) * al, size=20, color=GREY, ha='center')
     if t > s6:
-        txt(ax, x0 + D / 2, 2.1, 'strong coupling: proved', at(t, cue(B, 6, "that's proved") - 0.6) * al, size=28, color=GREEN, ha='center')
-        txt(ax, x0 + D / 2, 1.3, 'weak coupling: open', at(t, cue(B, 6, "Where it's weak") + 0.1) * al, size=28, color=RED, ha='center')
+        c_col = cue(B, 6, 'any number')
+        txt(ax, 9.7, 2.32, 'strong coupling: proved', at(t, cue(B, 6, "that's proved") - 0.6) * al, size=28, color=GREEN)
+        txt(ax, 9.7, 1.77, 'for any number of colours', at(t, c_col - 0.1) * al, size=24, color=GREEN)
+        txt(ax, 9.7, 1.05, 'weak coupling: open', at(t, cue(B, 6, "Where it's weak") + 0.1) * al, size=28, color=RED)
+        colour_ring(ax, 8.75, 2.02, 0.50, t - c_col + 0.3, al)
 
 
 # --------------------------------------------------------------------------------------------- the hole that spins in more planes

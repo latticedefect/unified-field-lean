@@ -30,9 +30,21 @@ Claims:
 - the rank is a residue of the counts at the primes ("read one prime at a time") -> `rank_density_curve_unconditional` (same file :55)
 - flipping about the centre keeps the function or changes its sign, and the sign is (-1)^rank -> `sign_eq_neg_one_pow_rank`
   (WeakBSDApplied.lean:188); drawn: the completed function on the real axis, computed (Sage, Dokchitser), scaled to 1 at the right edge
+- over the primes the misses (how far each count is from one point an hour, over or short) all but cancel: added up to x, each weighed by the logarithm of its prime,
+  they come to at most a constant times x log^2 x, against about x^(3/2) if they all pulled one way ->
+  Vendor/Whole/Dec26/CurveExplicit/CurvePrimeSum.lean:240 `curve_trace_sum_bound`, every elliptic curve over Q, no hypothesis. "All but": the little that is left is
+  what the next beat collects. On screen the bars are the misses over 2 sqrt(p), their largest possible size (Hasse), for p < 3000, and the yellow line ("what is left") is the
+  weighed sum so far over its largest possible size -> computed (Sage)
+- a right triangle with fraction sides and area n exists exactly when y^2 = x^3 - n^2 x has infinitely many fraction points -> classical; from the statement above ->
+  Vendor/Whole/Dec25/CongruentNumbers/SixModEight.lean:138 `isCongruent_of_mod_eight`: every squarefree n that leaves 5, 6 or 7 on division by 8 is such an area.
+  Every whole number that does: write n = s^2 m with m squarefree; 4 does not divide n, so s is odd, s^2 leaves 1, and m leaves what n leaves; stretch the triangle of m
+  by s -> classical, one line, not written in Lean. "Part of": the other remainders are not settled here
+- the three triangles, sides (3/2, 20/3, 41/6), (3, 4, 5), (24/5, 35/12, 337/60) with areas 5, 6, 7 -> classical (Fibonacci's for 5), checked in exact fractions
+  when the module loads
 - the size of the first nonzero coefficient is predicted by the full formula, whose proof is open in general -> not claimed by the source (paper, section 1)
 Changed from the last cut: the counting experiment is now the centre of the section (it was missing); the L-function is shown as the same
 number read as flatness, on the completed function so the mirror is visible; "that is now proved" now says which part.
+Brought up to date 26 December: the misses cancel (end of beat 5); the triangles (beat 9). What was beat 8 is now 8 to 10, and the hand-over is beat 11.
 Refined 26 December: the chord rule runs again and again, in exact fractions, through four beats; the camera goes into the centre to show
 flatness; starts on the last curve of the section before and ends on the first grid of the next.
 """
@@ -51,12 +63,15 @@ BEATS = [
      "That number is the rank.", 0.4),
     ("In the nineteen sixties, Birch and Swinnerton-Dyer tried something easier. Wrap the numbers around a clock with a prime number of "
      "hours. Every fraction point leaves a shadow on the clock.", 0.4),
-    ("So a curve with many of them should look crowded, at one prime after another.", 0.8),
+    ("So a curve with many of them should look crowded, at one prime after another. But only just: some counts run over, some fall short, and over all the "
+     "primes the misses all but cancel.", 0.4),
     ("Divide each count by its prime, and multiply as you go. Four curves, and four slopes. Each slope is about the rank.", 0.9),
     ("One function gathers all of those counts, and at its centre the rank is how flat it lies. Rank zero misses the axis. "
      "One crosses it. Two touches and turns back. Three flattens as it passes through.", 0.3),
-    ("That these two numbers always agree is the part of the conjecture that's now proved, and checked by machine. They also predicted how "
-     "steep that first bend is, and that part is still open in general."),
+    "That these two numbers always agree is the part of the conjecture that's now proved, and checked by machine.",
+    ("It settles part of an ancient puzzle: which whole numbers are the area of a right triangle with fraction sides? Every one that leaves five, six or seven "
+     "when you divide it by eight.", 0.4),
+    "Birch and Swinnerton-Dyer also predicted how steep that first bend is, and that part is still open in general.",
     ("So a fact about the whole curve can be read one place at a time. Physics does the same.", 0.8),
 ]
 
@@ -85,6 +100,16 @@ GEN = [[], [(0, 0)], [(-1, 1), (0, 0)], [(-2, 3), (-1, 3), (0, 2)]]        # ind
 # ------------------------------------------------------------------------------------------------------------- the data
 
 def prepare(work):
+    miss = data_path(work, 'p1_bsd_miss.npz')
+    if not os.path.exists(miss):                                            # how far each count is from one point an hour: N_p - (p + 1) = -a_p
+        from sage.all import EllipticCurve, prime_range
+        ps = np.array([int(p) for p in prime_range(3000)], float)
+        m = {}
+        for k in (0, 3):
+            ap = np.array([int(a) for a in EllipticCurve(CURVES[k][0]).aplist(3000)], float)
+            m[f'm{k}'] = -ap / (2 * np.sqrt(ps))
+            m[f'r{k}'] = np.cumsum(-ap * np.log(ps)) / np.cumsum(2 * np.sqrt(ps) * np.log(ps))
+        np.savez(miss, p=ps, **m)
     out = data_path(work, 'p1_bsd.npz')
     if os.path.exists(out):
         return
@@ -304,9 +329,11 @@ def draw(fig, t, B):
         stack(ax, B)
     if t > B.s(6) and t < B.s(8) + 0.2:
         fan(ax, t, B)
-    if t > B.s(8) and t < B.s(9) + 0.9:
+    if t > B.s(9) - 0.1 and t < B.s(10) + 0.9:
+        triangles(ax, t, B)
+    if t > B.s(8) and t < B.s(11) + 0.9:
         agree(ax, t, B)
-    if t > B.s(9):
+    if t > B.s(11):
         handover(ax, t, B)
 
 
@@ -636,8 +663,9 @@ def stack(ax, B):
 def march(ax, t, B, out):
     """The two grids prime after prime, and the ratios (points over prime) as bars above or below one."""
     d = D()
-    L = B.e(5) - B.s(5)
-    f = min(len(PR) - 1e-6, max(0.0, (B.u(5) - 0.5) / (L - 0.7)) * len(PR))
+    just = cue(B, 5, 'But only') - 0.1
+    f = min(len(PR) - 1e-6, max(0.0, (B.u(5) - 0.5) / (just - B.s(5) - 0.3)) * len(PR))
+    far = at(t, just - 0.1, 0.8)                                         # the grids give way to the misses at many primes
     i = int(f)
     up = B.q(5, 0.0, 1.0)                                                # the grids rise to make room for the bars
     for k in (0, 3):
@@ -646,13 +674,16 @@ def march(ax, t, B, out):
         y0 = lerp(y0, 3.8, up)
         p = PR[i]
         c = w / p
-        a = out
+        if far > 0:
+            misses(ax, t, B, k, x0, w, far * out)
+        a = out * (1 - far)
         ax.add_patch(mp.Rectangle((x0, y0), w, w, fc=mix(RANK[k], BG, 0.88), ec=RANK[k], lw=1.6, alpha=a, zorder=0.5))
         for m in range(1, p):
             ax.plot([x0 + m * c] * 2, [y0, y0 + w], color=RANK[k], lw=0.7, alpha=0.3 * a, zorder=0.6)
             ax.plot([x0, x0 + w], [y0 + m * c] * 2, color=RANK[k], lw=0.7, alpha=0.3 * a, zorder=0.6)
         for x, y in solutions(k, p):
             glowdot(ax, x0 + (x + 0.5) * c, y0 + (y + 0.5) * c, GOLD, a, ms=max(5.5, 17 * 5 / p), r=2)
+        a = out
         ax.text(x0 + w / 2, 8.2, ('rank 0', '', '', 'rank 3')[k], color=RANK[k], fontsize=28, ha='center',
                 va='center', alpha=a)
         # bars: points over prime, against one
@@ -666,9 +697,40 @@ def march(ax, t, B, out):
             bx = x0 + (j + 0.5) * w / len(PR)
             ax.add_patch(mp.Rectangle((bx - 0.21, by + min(0, r * gr)), 0.42, abs(r) * gr, color=RANK[k], alpha=a, zorder=3))
             ax.text(bx, 0.98, str(pi), color=GREY, fontsize=22, ha='center', va='center', alpha=a * gr)
-    ax.text(8.35, lerp(5.2, 5.9, up), str(PR[i]), color=WHITE, fontsize=44, ha='center', va='center', alpha=out * up)
-    ax.text(8.35, lerp(5.2, 5.9, up) - 0.75, 'hours', color=GREY, fontsize=22, ha='center', va='center', alpha=out * up)
+    ax.text(8.35, lerp(5.2, 5.9, up), str(PR[i]), color=WHITE, fontsize=44, ha='center', va='center', alpha=out * up * (1 - far))
+    ax.text(8.35, lerp(5.2, 5.9, up) - 0.75, 'hours', color=GREY, fontsize=22, ha='center', va='center', alpha=out * up * (1 - far))
+    q = far * out
+    txt(ax, 8.35, 7.05, 'over', q * at(t, cue(B, 5, 'some counts') - 0.1, 0.4), size=26, color=WHITE, ha='center')
+    txt(ax, 8.35, 4.75, 'short', q * at(t, cue(B, 5, 'some fall') - 0.1, 0.4), size=26, color=WHITE, ha='center')
+    txt(ax, 8.35, 5.90, 'what is\nleft', q * at(t, cue(B, 5, 'over all') - 0.1, 0.4), size=24, color=YELLOW, ha='center')
     txt(ax, 8.35, 1.75, 'points,\nand one at infinity,\n÷ prime', up * out, size=22, color=GREY, ha='center')
+
+
+@lru_cache(maxsize=1)
+def missed():
+    return dict(np.load(data_path(workdir(), 'p1_bsd_miss.npz')))
+
+
+def misses(ax, t, B, k, x0, w, a):
+    """End of beat 5: each count's miss, prime after prime, over or short of one point an hour; and what is left of the sum."""
+    d = missed()
+    c1, c2, c3 = (cue(B, 5, f) - 0.1 for f in ('some counts', 'some fall', 'over all'))
+    mid, h = 5.90, 1.75
+    n = len(d['p'])
+    m = max(2, int(n * ease_lin((t - c1 + 0.3) / (c3 + 1.2 - c1))))
+    X = x0 + w * (np.arange(n) + 0.5) / n
+    v = d[f'm{k}'][:m]
+    ax.add_patch(mp.Rectangle((x0, mid - h - 0.1), w, 2 * h + 0.2, fc=mix(RANK[k], BG, 0.90), ec=RANK[k], lw=1.4, alpha=a, zorder=0.5))
+    for s, on in ((1, at(t, c1, 0.4)), (-1, at(t, c2, 0.4))):
+        ok = s * v > 0
+        S_ = np.stack([np.column_stack([X[:m][ok], np.full(ok.sum(), mid)]), np.column_stack([X[:m][ok], mid + h * v[ok]])], axis=1)
+        ax.add_collection(LineCollection(S_, colors=RANK[k] if s > 0 else mix(RANK[k], BG, 0.25), linewidths=0.9, alpha=a * lerp(0.35, 0.85, on), zorder=2))
+    ax.plot([x0, x0 + w], [mid, mid], color=WHITE, lw=1.6, alpha=0.8 * a, zorder=3)
+    q = at(t, c3, 0.5)
+    r = max(2, int(n * ease((t - c3) / 1.9)))
+    if q > 0:
+        glow(ax, X[:r], mid + h * d[f'r{k}'][:r], YELLOW, a * q, lw=3.4, r=2, zorder=5)
+        glowdot(ax, X[r - 1], mid + h * d[f'r{k}'][r - 1], YELLOW, a * q, ms=11, zorder=6)
 
 
 # ---------------------------------------------------------------------------------- beats 6 and 7: the fan, then the flatness
@@ -753,18 +815,21 @@ def fan(ax, t, B):
 def agree(ax, t, B):
     """Two counts of the same number for each curve: its starting points, and how flat its function lies. Then the size of the first bend."""
     d = D()
-    out = 1 - B.q(9, 0, 0.8)
+    hid = B.q(9, -0.1, 0.7) * (1 - B.q(10, 0.35, 0.7))                       # the triangles have the stage for beat 9
+    out = (1 - B.q(11, 0, 0.8)) * (1 - hid)
+    if out <= 0:
+        return
     s8 = B.s(8)
     go = B.q(8, 0.0, 1.2)
     same, won, mach = cue(B, 8, 'always agree') - 0.2, cue(B, 8, 'now proved') - 0.1, cue(B, 8, 'checked by') - 0.1
-    steep, still_ = cue(B, 8, 'predicted') - 0.1, cue(B, 8, 'still open') - 0.2
-    op = at(t, steep, 1.1)
+    steep, still_ = B.s(10) - 0.2, cue(B, 10, 'still open') - 0.2
+    op = at(t, steep - 0.6, 0.6)
     up = 1 - 0.45 * op                                                     # what is proved moves up and steps back while the open part takes the stage
     ye, y0, gain = lerp(4.42, 7.45, op), lerp(2.2, 3.55, op), lerp(0.36, 0.74, op)
     for k in range(4):
         cx = SLOT[k][0]
         T = (cx + SMALL[k][0] * 0.62, 6.75, SMALL[k][1] * 0.62, SMALL[k][2] * 0.55)
-        curve(ax, k, T, RANK[k], go * out * (1 - ease(1.6 * op)), lw=2.4, lo=5.2, hi=8.25, halo=1)
+        curve(ax, k, T, RANK[k], go * out * (1 - ease(1.6 * op)), lw=2.4, lo=5.78, hi=8.25, halo=1)
         eq = at(t, same + 0.16 * k, 0.35)
         for i, g in enumerate(GEN[k]):                                     # the starting points drop into the count on the left
             x, y = map(float, put(T, *g))
@@ -791,32 +856,88 @@ def agree(ax, t, B):
         if scan > 0.02:
             ax.add_patch(mp.FancyBboxPatch((cx - 1.25, ye - 0.44), 2.5, 0.92, boxstyle='round,pad=0.02,rounding_size=0.18', fill=False, ec=GREEN, lw=3, alpha=scan))
         # the size of the first bend: the leading term, drawn over the function near the centre
-        if op > 0:
+        rd = at(t, cue(B, 10, 'how steep') - 0.3, 0.6)
+        if rd > 0:
             u, v = d['u'], d[f'L{k}']
             m = np.abs(u) < 0.34
             lead = [v[80], np.gradient(v, u)[80], 0, 0][k] if k < 2 else np.polyfit(u[np.abs(u) < 0.12], v[np.abs(u) < 0.12], 4)[4 - k]
-            w = t - steep - 0.4                                             # steeper, less steep: which one is it? (the ghost); the red one is the true size
+            w = t - cue(B, 10, 'how steep') - 0.1                                             # steeper, less steep: which one is it? (the ghost); the red one is the true size
             f = 1 + 0.75 * math.sin(2.4 * w + 0.7 * k) if w > 0 else 1
             ug = np.linspace(-0.62, 0.62, 81)
             y = 3.6 * gain * lead * f * ug ** k
             y = np.where((y > 2.95) | (y < -2.6), np.nan, y)
-            ax.plot(cx + ug * 7.6 * 0.235, y0 + y, color=RED, lw=3.0, ls=(0, (3, 2)), alpha=0.85 * op * out, zorder=5.5)
-            glow(ax, cx + u[m] * 7.6 * 0.235, y0 + 3.6 * gain * lead * u[m] ** k, RED, op * out, lw=5, r=2, zorder=6)
-    txt(ax, 8.0, ye + 0.85, 'proved', at(t, won, 0.4) * out * lerp(1, 0.7, op), size=36, color=GREEN, ha='center', slide=0)
-    a = ease(2 * op - 1) * out
+            ax.plot(cx + ug * 7.6 * 0.235, y0 + y, color=RED, lw=3.0, ls=(0, (3, 2)), alpha=0.85 * rd * out, zorder=5.5)
+            glow(ax, cx + u[m] * 7.6 * 0.235, y0 + 3.6 * gain * lead * u[m] ** k, RED, rd * out, lw=5, r=2, zorder=6)
+    txt(ax, 8.0, ye + 0.98, 'proved', at(t, won, 0.4) * out * lerp(1, 0.7, op), size=36, color=GREEN, ha='center', slide=0)
+    a = at(t, cue(B, 10, 'how steep') - 0.2, 0.5) * out
     txt(ax, 8.0, 0.95, 'how steep: predicted', a * (1 - at(t, still_ - 0.3, 0.3)), size=34, color=RED, ha='center', slide=0)
     txt(ax, 8.0, 0.95, 'how steep: open in general', a * at(t, still_, 0.3), size=34, color=RED, ha='center', slide=0)
 
 
-# ------------------------------------------------------------------------------------------------- beat 9: one place at a time
+# ------------------------------------------------------------------------------------------------------- beat 9: an ancient puzzle
+
+TRI = {5: (Fraction(20, 3), Fraction(3, 2), Fraction(41, 6)), 6: (Fraction(4), Fraction(3), Fraction(5)), 7: (Fraction(24, 5), Fraction(35, 12), Fraction(337, 60))}
+assert all(a * a + b * b == c * c and a * b / 2 == n for n, (a, b, c) in TRI.items())
+
+
+def triangles(ax, t, B):
+    """Right triangles with fraction sides and area 5, 6, 7; and the numbers in rows of eight, where the columns under 5, 6 and 7 light up whole."""
+    a = B.q(9, 0.2, 0.7) * (1 - B.q(10, -0.1, 0.7))
+    if a <= 0:
+        return
+    c_which, c_area, c_tri, c_fr, c_ev, c_div = (cue(B, 9, w) - 0.1 for w in ('which whole', 'the area', 'a right', 'fraction sides', 'Every one', 'when you'))
+    c_n = [cue(B, 9, w) - 0.1 for w in ('five', 'six', 'seven')]
+    s = 0.66
+    place = {5: (1.55, 6.55), 6: (2.35, 3.95), 7: (2.05, 1.05)}
+    col = {5: TEAL, 6: GOLD, 7: PINK}
+    for j, n in enumerate((6, 5, 7)):                                    # three, four, five first; then the two that need fractions
+        p, q, r = (float(v) for v in TRI[n])
+        t0 = B.s(9) + 0.15 if n == 6 else c_fr - 0.5 + 0.3 * (j - 1)
+        g = at(t, t0, 1.6 if n == 6 else 0.9)
+        beat_ = math.exp(-((t - c_tri - 0.4) / 0.35) ** 2) if n == 6 else 0.0
+        if g <= 0:
+            continue
+        x, y = place[n]
+        V = np.array([(x, y), (x + s * p, y), (x, y + s * q), (x, y)])
+        ax.fill(V[:, 0], V[:, 1], color=col[n], alpha=0.28 * a * at(t, t0 + 0.5, 0.5), lw=0, zorder=1)
+        glow(ax, *partial(V[:, 0], V[:, 1], g), col[n], a, lw=3.4 + 3 * beat_, r=2, zorder=2)
+        ax.plot([x, x + 0.24, x + 0.24], [y + 0.24, y + 0.24, y], color=col[n], lw=1.8, alpha=a * g, zorder=2)
+        lab = a * at(t, t0 + (1.2 if n == 6 else 0.6), 0.4)
+        for X, Y, v, ha in ((x + s * p / 2, y - 0.36, TRI[n][0], 'center'), (x - 0.18, y + s * q / 2, TRI[n][1], 'right'), (x + s * p / 2 + 0.15, y + s * q / 2 + 0.32, TRI[n][2], 'left')):
+            txt(ax, X, Y, str(v), lab, size=25, ha=ha, slide=0)
+        home = (x + s * p * 0.29, y + s * q * 0.31)
+        i = n - 5
+        f = ease((t - c_n[i] + 0.25) / 0.7)                               # its area goes to its place in the table
+        X, Y = cell(n)
+        hit = at(t, max(t0 + 0.8, c_area - 0.1), 0.4)
+        ax.text(*home, str(n), color=WHITE, fontsize=28 if n != 5 else 24, ha='center', va='center', alpha=a * hit, zorder=4, fontweight='bold')
+        if 0 < f < 1:
+            glowdot(ax, lerp(home[0], X, f), lerp(home[1], Y, f) + 0.6 * math.sin(math.pi * f), col[n], a, ms=14, zorder=8)
+    g = a * at(t, c_which - 0.2, 0.7)
+    for n in range(1, 57):
+        X, Y = cell(n)
+        r = n % 8
+        on = 0.0
+        if r in (5, 6, 7):
+            on = at(t, c_n[r - 5] + 0.40 + 0.11 * (n // 8), 0.35)
+            ax.add_patch(mp.Rectangle((X - 0.37, Y - 0.37), 0.74, 0.74, fc=mix(BG, col[r], 0.55), ec=col[r], lw=1.4, alpha=g * on, zorder=2))
+        ax.text(X, Y - 0.01, str(n), color=mix(GREY, WHITE, on), fontsize=24, ha='center', va='center', alpha=g * at(t, c_which - 0.2 + 0.02 * n, 0.3), zorder=3)
+    txt(ax, cell(4)[0] + 0.41, 0.98, 'the whole numbers, in rows of eight', a * at(t, c_div, 0.5), size=24, color=GREY, ha='center')
+
+
+def cell(n):
+    return 8.75 + 0.86 * ((n - 1) % 8), 7.65 - 0.86 * ((n - 1) // 8)
+
+
+# ------------------------------------------------------------------------------------------------ beat 11: one place at a time
 
 def handover(ax, t, B):
     """The clock grids of the primes, lit one after another, become the squares of one grid: the grid the next section starts from."""
-    a = B.q(9, 0.3, 0.7)
-    phys = cue(B, 9, 'Physics') - 0.1
-    first, last = cue(B, 9, 'the whole') - 0.2, cue(B, 9, 'at a time')
+    a = B.q(11, 0.3, 0.7)
+    phys = cue(B, 11, 'Physics') - 0.1
+    first, last = cue(B, 11, 'the whole') - 0.2, cue(B, 11, 'at a time')
     m = at(t, phys, 1.1)                                                 # clocks -> one sheet of squares
-    e = at(t, B.e(9) - 0.5, 0.9)                                         # -> bare lines right across the screen
+    e = at(t, B.e(11) - 0.5, 0.9)                                         # -> bare lines right across the screen
     ps = [5, 7, 11, 13, 17, 19]
     S = 1.65                                                             # the next section's squares, at the place where it draws them
     for i, p in enumerate(ps):

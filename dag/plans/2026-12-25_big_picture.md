@@ -3635,8 +3635,8 @@ body any constant is allowed, and the waves exist because the body's own two equ
 their phase in a whole region around it (`slow_waves`); closing up around the axis picks out the numbers. And the spin itself is a
 place. Kerr's hole is a point seen from `ia`; with one hand of curvature only, the place is real and the spin is a change of coordinates (`spin_is_a_move`), and the hole that is left is a Ricci flow of a closed universe
 (`nutFlow_flow`). A hole
-with any mass and twist is two hands laid over each other, of mass `M + N` and `M − N`, each with its own centre on the axis, and their curvatures add as squares with nothing between them (`kretschmann_kerrNUT`): the spin is the
-distance between the centres. The values move with
+with any mass and twist is two hands laid over each other, of mass `M + N` and `M − N`, each with its own centre on the axis, and their curvatures add as squares with nothing between them (`kretschmann_kerrNUT`): the spin is how
+far each centre has moved, one up and one down, so the two are two spins apart. The values move with
 the spin by an algebra of three things, the mass, the energy and the angular momentum, that close among themselves (`Pair.cos`, `Pair.sin`): whole numbers at rest, square roots where the electron is at rest far away (`aω = ±aμ`),
 and Painlevé's third equation in between (`spinValue_painleve`). This holds at every spin: the whole numbers name the values one to
 one and in order for ever, neighbours come as close as one likes and never touch, because a value has one solution (`allValue_strictMono`, `gap_closes`), and around a fast hole the electron's constant passes through zero

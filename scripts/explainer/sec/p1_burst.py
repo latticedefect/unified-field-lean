@@ -19,7 +19,16 @@ Claims:
 - Yang–Mills existence, OpenAI, 28 October 2026 -> intake/raw/yangmills_ym/submissions/openai-20261028
 - the Riemann hypothesis, Levent Alpöge, 20 November 2026, certified by the Lean FRO and the Mathlib Initiative -> CLAUDE.md;
   leanprover-community.github.io/blog/posts/riemann-hypothesis
-- Navier–Stokes blowup, Alpöge and Buckmaster, 20 November 2026 -> claimed, unreviewed
+- Navier–Stokes blowup, Alpöge and Buckmaster, 20 November 2026 -> claimed; "a file that isn't public": the certificate whose hash the paper gives is not in
+  the repository (README of github.com/tristanbuckmaster/navier-stokes, read again 26 December 2026; Vendor/Whole/Dec25/HiggsTorus/HiggsTorus.lean:47)
+- one dimension up loops are not enough: a sphere times a sphere is closed, four-dimensional, lets every loop be pulled shut, and is no sphere; if every sphere in it can be
+  pulled shut as well, it has the shape (the homotopy type) of the four-sphere -> classical (Hurewicz, Whitehead). The loop and the sphere that close on screen ->
+  schematic drawing. "For smooth spaces, a machine-checked claim says no": a smooth closed four-dimensional space with the homotopy type of the four-sphere that is not
+  smoothly the four-sphere; OpenAI, 4 December 2026, and a second Lean proof by Levent Alpöge, 7 December; both checked by Andrew Sutherland
+  (math.mit.edu/~drew/exotic4sphere, 8 December 2026) -> claimed: the written papers have no outside review yet (arXiv:2612.09805; Nature, by way of
+  thenextweb.com); nothing of it is in the tree. The ring on the line stands at 4 December
+- five parts: what the results say, how they were proved, how they are connected, then two parts that go deeper (Turok, Hartnoll and Connes in the fourth, Penrose in
+  the fifth) -> the plan of the film; the well with four floors is a drawing of "deeper"
 - abc: Alpöge and collaborators 7 December, OpenAI 12 December 2026 -> intake/raw/plans_2026-12-14/abc_port/NOTES.md; en.wikipedia.org/wiki/Abc_conjecture
 - Beal, OpenAI, 14 December 2026 -> intake/raw/plans_2026-12-14/beal_port/NOTES.md
 - the rank part of Birch and Swinnerton-Dyer, OpenAI, 19 December 2026 -> CLAUDE.md; thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof
@@ -27,6 +36,7 @@ Claims:
 Changed from the last cut: Fermat's last theorem no longer falls this year (it fell in 1994); each question is a line from the year it was
 asked to the day it fell, to scale; the claimed one is drawn as claimed; the burst is shown by a true zoom from two centuries to eight weeks.
 Poincaré (26 December, Tom: "you missed the poinclair in the intro"): his line, 1904 to 2003, his question and Perelman's flow, and his place in the middle of the ring.
+Brought up to date 26 December: the fluid claim's missing file; the smooth question one dimension up; the five parts and their guides.
 Refined 26 December: opens on the burst; Fermat's line is gone (nobody said what it was, and it was older than "the oldest of them").
 """
 import os
@@ -39,13 +49,16 @@ BEATS = [
     "For about three billion years before that, it had stayed small and simple: single cells, dividing. Then, in what was geologically an instant, most of the body plans we still see today appeared together. It's called the Cambrian explosion.",
     ("Mathematics has just had one.", 1.6),
     ("Here are some of its most famous questions, each a line from the year it was asked. They sat open for decades. The oldest of them, about the prime numbers, waited more than a century and a half.", 0.4),
-    ("Only one of them had ever fallen. In nineteen oh four, Henri Poincaré asked: if a closed space of three dimensions lets every loop be pulled "
-     "shut, must it be a sphere? Almost a century later, Grigori Perelman proved it must, with a flow that rounds space off. Keep that flow in "
-     "mind. It comes back.", 0.5),
+    "Only one had ever fallen. In nineteen oh four, Henri Poincaré asked: if a closed space of three dimensions lets every loop be pulled "
+    "shut, must it be a sphere? Almost a century later, Grigori Perelman proved it must, with a flow that rounds space off. Keep that flow in mind. "
+    "One dimension up, ask it of spheres as well as loops. Then, for smooth spaces, a machine-checked claim says no.",
     ("Now look closely at the end of the line, at this autumn.", 0.4),
     ("In about eight weeks, one after another, the rest gave way.", 1.4),
-    "Nearly all of them came with a proof written out in full, so that a computer could check every single step. The claim about fluids is still being checked by experts.",
-    "In this series, we'll take them all at face value. What do they say? How were they proved? And why do they seem to be talking to each other?",
+    "Nearly all came with a proof written out in full, so a computer could check every step. The claim about fluids still rests on a file that isn't public.",
+    ("In five parts, we take them at face value. What do they say? How were they proved? Why do they seem to talk to each other? Then we go deeper, guided by "
+     "the work of Neil Turok, Sean Hartnoll, Alain Connes and Roger Penrose.", 0.0,
+     "In five parts, we take them at face value. What do they say? How were they proved? Why do they seem to talk to each other? Then we go deeper, guided by "
+     "the work of Neil Turok, Sean Hartnoll, Alain Conn and Roger Penrose."),                      # Siri reads "Connes" with a z at the end
 ]
 
 RIB = 3.0                                              # height of the ribbon
@@ -353,6 +366,47 @@ def ring_place(i, k=1.0):
     return a, 8 + 3.5 * k * math.cos(a), 4.55 + 2.85 * k * math.sin(a)
 
 
+FLOORS = ((8.0, 6.95, 4.7, 1.05), (8.0, 5.20, 3.85, 0.86), (8.0, 3.75, 3.15, 0.70), (8.0, 2.55, 2.58, 0.57), (8.0, 1.55, 2.12, 0.46))      # the well: centre and half axes
+GUIDES = ('Neil Turok', 'Sean Hartnoll', 'Alain Connes', 'Roger Penrose')
+
+
+def mouth(i):
+    """The i-th question on the rim of the well that the ring opens into: a twelfth of a turn on, so that no thread runs behind a name."""
+    a = math.pi / 2 - 2 * math.pi * (i + 0.5) / 6
+    cx, cy, rx, ry = FLOORS[0]
+    return cx + rx * math.cos(a), cy + ry * math.sin(a)
+
+
+def well(ax, t, B, deep, end):
+    """End of beat 8: the ring tips over and is the mouth of a well; the light of the six questions runs down it, one floor for each guide."""
+    a = deep * (1 - ease(1.8 * end))
+    if a <= 0:
+        return
+    say = [cue(B, 8, g.split()[0]) - 0.12 for g in GUIDES]
+    down = float(np.interp(t, [cue(B, 8, 'deeper') - 0.1] + [s + 0.25 for s in say], [0.0, 1.0, 2.0, 3.0, 4.0]))      # how far the light has come
+    th = np.linspace(0, 2 * math.pi, 121)
+    for k, (cx, cy, rx, ry) in enumerate(FLOORS):
+        on = 1.0 if k == 0 else ease((down - k + 0.45) / 0.45)
+        if on <= 0:
+            continue
+        hot = math.exp(-((t - say[k - 1] - 0.3) / 0.45) ** 2) if k else 0.0
+        col = mix(GOLD, YELLOW, hot)
+        ax.fill(cx + rx * np.cos(th), cy + ry * np.sin(th), color=col, alpha=(0.05 + 0.12 * hot) * a * on, lw=0, zorder=1.2 + 0.1 * k)
+        glow(ax, cx + rx * np.cos(th), cy + ry * np.sin(th), col, a * on * (0.35 + 0.45 * hot), lw=2.0 + 1.5 * hot, r=2, zorder=1.3 + 0.1 * k)
+        if k:
+            now = max((j for j in range(4) if t >= say[j]), default=0) + 1
+            ax.text(cx, cy, GUIDES[k - 1], color=mix(GREY, WHITE, 1.0 if k == now else 0.35), fontsize=30 - 1.6 * k, ha='center', va='center', alpha=a * at(t, say[k - 1], 0.35), zorder=6,
+                    bbox=dict(boxstyle='round,pad=0.12', fc=BG, ec='none', alpha=0.75 * a * at(t, say[k - 1], 0.35)))
+    for i in range(6):                                                 # the six threads, and the light on its way down them
+        K = np.linspace(0, down, 60)
+        P = np.array([[np.interp(v, range(5), [f[j] for f in FLOORS]) for j in range(4)] for v in K])
+        an = math.pi / 2 - 2 * math.pi * (i + 0.5) / 6
+        x, y = P[:, 0] + P[:, 2] * math.cos(an), P[:, 1] + P[:, 3] * math.sin(an)
+        ax.plot(x, y, color=GOLD, lw=2.0, alpha=0.55 * a, zorder=1.25, solid_capstyle='round')
+        if down > 0.02:
+            glowdot(ax, x[-1], y[-1], GOLD, a, ms=9, r=3, zorder=5)
+
+
 def prepare(work):
     """The space of beat 4: two balls joined by a wide neck, and its Ricci flow, computed by the solver of p3_ricci. It rounds off and never pinches."""
     path = data_path(work, 'p1_burst.npz')
@@ -375,13 +429,14 @@ def lump():
     return dict(np.load(data_path(workdir(), 'p1_burst.npz')))
 
 
-def poincare(fig, ax, t, B, X, a, ring, end):
+def poincare(fig, ax, t, B, X, a, ring, end, deep):
     """Beat 4: the one line that had already ended. Loops are pulled shut on a lumpy space, the flow rounds it off, and the point it shrinks to is
     the end of the line. Returns how much of the light it takes from the other lines."""
     asked, done, dy, col = PO
     y = BASE + 0.24 + dy * 1.22
     c_only, c_04, c_if, c_loop, c_shut, c_must = (cue(B, 4, w) for w in ('Only one', 'In nineteen', 'if a closed', 'lets every', 'pulled', 'must it'))
-    c_cent, c_per, c_flow, c_keep, c_back = (cue(B, 4, w) for w in ('Almost a', 'Grigori', 'with a flow', 'Keep that', 'It comes'))
+    c_cent, c_per, c_flow, c_keep, c_up, c_smooth, c_claim = (cue(B, 4, w) for w in ('Almost a', 'Grigori', 'proved it', 'Keep that', 'One dimension', 'for smooth',
+                                                                                     'a machine-checked'))
     s3, open_ = B.s(3), cue(B, 3, 'They sat')
     sweep = float(np.interp(t, [s3 - 0.2, s3 + 0.9, cue(B, 3, 'each a line'), cue(B, 3, 'asked') + 0.3, open_ + 1.7], [1825, 1861, 1955, 2000, 2026.8]))
     if sweep < asked:
@@ -392,7 +447,7 @@ def poincare(fig, ax, t, B, X, a, ring, end):
     old = at(t, cue(B, 3, 'The oldest') - 0.1, 0.6) * (1 - at(t, c_only - 0.2, 0.5))
     la = a * (1 - 0.7 * old) * (1 - ring)
     x0_, x1_ = X(asked), X(min(sweep, done))
-    land = c_back + 0.25                                               # the space has shrunk to a point, and the point is the end of the line
+    land = c_keep + 0.10                                               # the space has shrunk to a point, and the point is the end of the line
     if la > 0 and x1_ > -0.5:
         ax.plot([max(-0.2, x0_), x1_], [y, y], color=mix(DIM, col, 0.55 + 0.45 * here), lw=5 + 2 * here, alpha=la, solid_capstyle='butt')
         ax.plot([x0_], [y], 'o', color=col, ms=10, alpha=la)
@@ -406,7 +461,31 @@ def poincare(fig, ax, t, B, X, a, ring, end):
         q = min(1.0, max(0.0, (t - c_cent + 0.1) / (c_per - c_cent + 0.3)))      # the years it waited
         if q > 0:
             glowdot(ax, lerp(x0_, X(done), q), y, WHITE, here * (q < 1), ms=12)
-        ax.text(X(done) + 0.36, y, 'Perelman, 2003', color=YELLOW, fontsize=23, ha='left', va='center', alpha=la * here * at(t, c_per - 0.1, 0.5))
+        ax.text(X(done) + 0.36, y, 'Perelman, 2003', color=YELLOW, fontsize=23, ha='left', va='center', alpha=la * here * at(t, c_per - 0.1, 0.5) * (1 - at(t, c_up - 0.35, 0.4)))
+        q = at(t, c_up + 0.15, 1.1) * here                             # one dimension up: the line goes on to this December, and stops at a claim
+        if q > 0:
+            x4 = X(_day(12, 4))
+            ax.plot([X(done), lerp(X(done), x4, q)], [y, y], color=RED, lw=4, ls=(0, (2.2, 1.6)), alpha=la * q, zorder=3)
+            r4 = at(t, c_up + 1.0, 0.4) * here
+            ax.add_patch(mp.Circle((x4, y), 0.155, fc=BG, ec=RED, lw=3, alpha=la * r4, zorder=6))
+            both = at(t, cue(B, 4, 'ask it') - 0.3, 0.5) * (1 - at(t, c_claim - 0.2, 0.5)) * here
+            if both > 0:                                               # what is asked one dimension up: every loop, and every sphere, can be pulled shut
+                cx_ = cam(fig, zorder=4)
+                gs, gl = ease((t - cue(B, 4, 'spheres as') - 0.15) / 1.3), ease((t - cue(B, 4, 'loops. Then') - 0.05) / 1.1)
+                w = np.linspace(0, 2 * math.pi, 161)
+                r_ = 1.25 * (1 - gl) * (1 + 0.10 * np.sin(3 * w + 2 * t))
+                if gl < 0.985:
+                    glow(cx_, 4.9 + 1.15 * r_ * np.cos(w), 3.55 + r_ * np.sin(w), GOLD, both, lw=5, r=2)
+                glowdot(cx_, 4.9, 3.55, GOLD, both * ease((gl - 0.80) / 0.15), ms=11)
+                if gs < 0.985:
+                    Sb = Scene3(rot3(0.4 + 0.3 * t, 0.35), 11.1, 3.55, 1.0)
+                    Sb.ball((0, 0, 0), 1.25 * (1 - gs), GOLD, n=16)
+                    Sb.draw(cx_, 0.9 * both)
+                glowdot(cx_, 11.1, 3.55, GOLD, both * ease((gs - 0.80) / 0.15), ms=11)
+                txt(cx_, 4.9, 1.65, 'every loop closes', both, size=26, color=WHITE, ha='center')
+                txt(cx_, 11.1, 1.65, 'every sphere too', both, size=26, color=WHITE, ha='center')
+            txt(ax, 14.95, y + 0.34, 'one dimension up, smooth', la * here * at(t, c_smooth - 0.1, 0.5), size=23, color=WHITE, ha='right')
+            txt(ax, x4, y - 0.36, 'claimed: no', la * here * at(t, c_claim - 0.1, 0.5), size=24, color=RED, ha='center')
         ax.text(x0_ + 0.25, y - 0.42, '1904', color=GREY, fontsize=22, ha='center', va='center', alpha=la * here * at(t, c_04 - 0.1, 0.5))
     for i, (_, y_asked, _, dy_, col_, _) in enumerate(QS):                 # a light runs along each of the others to today, and finds no end
         u = (t - c_only - 0.10 * i) / 2.1
@@ -459,15 +538,15 @@ def poincare(fig, ax, t, B, X, a, ring, end):
                 bx.text(cx + 1.42 * sc + 0.35, cy + 0.9, '?', color=WHITE, fontsize=44, ha='left', va='center', alpha=m)
         else:
             glowdot(bx, cx, cy, WHITE, 1 - ease((t - land) / 0.4), ms=12, r=3)
-        note = at(t, c_if + 0.4, 0.6) * (1 - at(t, c_keep - 0.2, 0.5)) * ball
+        note = at(t, c_if + 0.4, 0.6) * (1 - at(t, c_keep - 0.8, 0.5)) * ball
         bx.text(8.0, 6.62, 'a surface standing in for a space of three dimensions', color=GREY, fontsize=20, ha='center', va='center', alpha=note)
     if ring > 0:                                                           # among the others it stands in the middle: it is answered, and it comes back
         px, py = lerp(-0.6, 8.0, ring), lerp(y, 4.55, ring)
-        da = ring * (1 - ease(1.6 * end))
+        da = ring * (1 - ease(1.6 * end)) * (1 - ease(2 * deep))
         glowdot(ax, px, py, YELLOW, da, ms=15, r=4)
         ax.text(px, py - 0.55, 'Poincaré', color=WHITE, fontsize=25, ha='center', va='center', alpha=da * ease((ring - 0.55) / 0.45), zorder=7)
         ax.text(px, py - 1.0, '2003', color=GREY, fontsize=22, ha='center', va='center', alpha=da * ease((ring - 0.55) / 0.45), zorder=7)
-    return here * lerp(0.45, 0.97, at(t, c_him + 0.6, 1.4) * ball)
+    return here * (lerp(0.45, 0.97, at(t, c_him + 0.6, 1.4) * ball) + 0.03 * at(t, c_up - 0.3, 0.6) * ball)
 
 
 def draw(fig, t, B):
@@ -475,13 +554,16 @@ def draw(fig, t, B):
         deep_time(fig, t, B)
         return
     c0, c1 = cue(B, 7, 'The claim') - 0.4, B.s(8) + 0.2                       # closer, while the unchecked one is read
-    ax = cam(fig, *keyed(t, [(c0, (8.0, 4.5, 9.0)), (c0 + 2.6, (7.0, 4.75, 7.4)), (c1, (6.85, 4.75, 7.1)), (c1 + 1.6, (8.0, 4.5, 9.0))]), zorder=1)
+    p0 = cue(B, 4, 'One dimension') - 0.2                                     # and closer while the one line goes on
+    ax = cam(fig, *keyed(t, [(p0, (8.0, 4.5, 9.0)), (p0 + 1.4, (10.3, 6.95, 5.6)), (B.e(4) - 0.35, (10.35, 7.0, 5.5)), (B.s(5) + 0.75, (8.0, 4.5, 9.0)),
+                             (c0, (8.0, 4.5, 9.0)), (c0 + 2.6, (7.0, 4.75, 7.4)), (c1, (6.85, 4.75, 7.1)), (c1 + 1.6, (8.0, 4.5, 9.0))]), zorder=1)
     u = ease((t - cue(B, 5, 'look') + 0.1) / (B.e(5) - cue(B, 5, 'look')))
     y0, y1 = window(u)
     X = lambda y: 0.5 + 15.0 * (y - y0) / (y1 - y0)
     s7 = B.s(8)
-    ring = at(t, cue(B, 8, 'series') - 0.1, 1.9)
-    end = at(t, cue(B, 8, 'each other') + 0.75, 1.0)          # the last picture: one light sets off along a line, which is where the next section starts
+    ring = at(t, cue(B, 8, 'five parts') - 0.1, 1.9)
+    deep = at(t, cue(B, 8, 'Then we go') - 0.15, 1.1)          # the ring tips over into the mouth of a well
+    end = at(t, B.e(8) - 0.25, 1.0)                            # the last picture: one light sets off along a line, which is where the next section starts
     line_a = 1 - ring
     ax.add_patch(mp.Rectangle((0.0, BASE - 0.16), 16.0, 0.32, color='#1d2638', alpha=line_a, lw=0))
     span = y1 - y0
@@ -518,8 +600,8 @@ def draw(fig, t, B):
     fluid = at(t, cue(B, 7, 'The claim') - 0.15, 0.6) * (1 - at(t, s7, 0.6))                       # the one still being read
     r0, r1 = cue(B, 7, 'a proof written') - 0.1, cue(B, 7, 'step') + 0.5                         # the machine reads each proof through
     say = [cue(B, 8, 'What do') - 0.1, cue(B, 8, 'How were') - 0.1]
-    talk = cue(B, 8, 'why do') - 0.2
-    dark = poincare(fig, ax, t, B, X, line_a if ring <= 0 else 1.0, ring, end)
+    talk = cue(B, 8, 'Why do') - 0.2
+    dark = poincare(fig, ax, t, B, X, line_a if ring <= 0 else 1.0, ring, end, deep)
     line_a *= 1 - dark
     for i, (name, asked, fell_on, dy, col, day) in enumerate(QS):
         y = BASE + 0.24 + dy * 1.22
@@ -558,6 +640,8 @@ def draw(fig, t, B):
             continue
         age = t - (B.s(6) - 0.1 + (fell_on - T0) / (W1[1] - T0) * (B.e(6) - B.s(6) - 0.2))       # seconds since it fell
         ang, tx, ty = ring_place(i)
+        named = (1 - ease(2.5 * deep)) * (1 - ease(2 * end))
+        tx, ty = lerp(tx, mouth(i)[0], deep), lerp(ty, mouth(i)[1], deep)
         px, py = lerp(X(fell_on), tx, ring), lerp(y, ty, ring)
         if i == 1:
             px, py = lerp(px, 1.2, end), lerp(py, 1.35, end)
@@ -580,18 +664,18 @@ def draw(fig, t, B):
             ha = 'center' if abs(math.cos(ang)) < 0.3 else ('left' if math.cos(ang) > 0 else 'right')
             off = 0.0 if ha == 'center' else 0.45 * (1 if ha == 'left' else -1)
             ax.text(tx + off, ty + (0.62 * (1 if math.sin(ang) > 0 else -1) if ha == 'center' else 0), name.replace('and S', 'and\nS'), color=WHITE, fontsize=25, ha=ha,
-                    va='center', alpha=(ring - 0.55) / 0.45 * (1 - ease(2 * end)))
+                    va='center', alpha=(ring - 0.55) / 0.45 * named)
             if claimed:
-                ax.text(tx + off, ty - 0.52, 'claimed', color=col, fontsize=22, ha=ha, va='center', alpha=(ring - 0.55) / 0.45 * (1 - ease(2 * end)))
+                ax.text(tx + off, ty - 0.52, 'claimed', color=col, fontsize=22, ha=ha, va='center', alpha=(ring - 0.55) / 0.45 * named)
     if t > talk:                                                           # threads between the six, with something passing along each: not explained yet
-        P = [ring_place(i)[1:] for i in range(6)] + [(8.0, 4.55)]
+        P = [(lerp(ring_place(i)[1], mouth(i)[0], deep), lerp(ring_place(i)[2], mouth(i)[1], deep)) for i in range(6)] + [(8.0, lerp(4.55, FLOORS[0][1], deep))]
         n = 0
         for i in range(7):
             for j in range(i + 1, 7):
                 if (i, j) == (0, 3):                              # it would run through the middle one
                     continue
                 q = at(t, talk + 0.09 * n, 0.8)
-                a = q * (1 - ease(1.6 * end))
+                a = q * (1 - ease(1.6 * end)) * (1 - 0.65 * deep) * (1 - deep * (j == 6))
                 n += 1
                 if a <= 0:
                     continue
@@ -600,5 +684,6 @@ def draw(fig, t, B):
                 v = v if n % 2 else 1 - v
                 if q > 0.95:
                     glowdot(ax, lerp(P[i][0], P[j][0], v), lerp(P[i][1], P[j][1], v), GOLD, a * math.sin(math.pi * v), ms=7, r=2, zorder=2)
+    well(ax, t, B, deep, end)
     if end > 0:
         ax.plot([1.2, lerp(1.2, 15.35, end)], [1.35, 1.35], color=DIM, lw=1.5, alpha=end, zorder=1)

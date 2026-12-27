@@ -24,6 +24,13 @@ The proof, last step first (N = `Ports/GrhCompact/New`):
     N/Main.lean `star_inequality`, `eventually_primeError_le_rpow`, `New.grh`.
 
 Claims of the picture:
+- "Of these three proofs, this one came first, in November": the three are this one, OpenAI's and that of Alpöge, an anonymous collaborator and Claude (the two sections
+  before). Alpöge's Lean proof of this theorem: 20 November 2026 -> p1_burst; Ports/GrhCompact/NOTICE (the port is a rewriting of it, its five main statements unchanged);
+  the other two were out on 7 December (Alpöge and others) and 12 December (OpenAI) -> math.mit.edu/~drew (alpoge-anon-claude, erh)
+- In the race neither kind leads by much more than the square root: "much more" is a constant times log squared -> Vendor/Whole/Dec26/PrimesInAP/PrimesInAP.lean:462
+  `psiAP_bound_uniform` (one constant for every modulus), Dec26/NFExplicit/VonKochTests.lean:61 `prime_race_four` (the race on screen, primes counted by their
+  logarithm, their powers with them); the factor is written on the corridor.
+  The curve drawn, here as in beat 1, is not the bare lead but the smoothed surplus the proof uses, R(x) sqrt(x): each prime power n weighed by 1/n - 1/x, blue less gold
 - A prime 4k + 1 is the squared length of an arrow of the square grid, a prime 4k + 3 never is -> classical (Fermat). 2 is left out: it is
   reached and belongs to neither class. The proof's kinds are the primes that split or do not split in Q(sqrt(-d)), d a prime 7 mod 8, within a
   class mod N0; the square grid (d = 4) is the picture's stand-in. Blue = no arrow reaches it = does not split.
@@ -50,6 +57,7 @@ Claims of the picture:
   step drawn: the square grid turned by (3 + 4i)/5 shares with itself the sublattice (2 + i), one point in five, a line of the grid mod 5 -> computed.
 Changed from the last cut: the chain, the sphere, the saddle and the two red walls were symbols with nothing moving them. Now each wall is what
 one road does, the ceiling moves by the computed surplus, and the reason one link loses is on screen: a factorial against one kind of prime.
+Brought up to date 26 December: which proof came first; the bound on the race that opens the section, at the end of beat 8.
 Refined: the last section's lattice squares up into the grid; one prime too many is tried and springs back; a line runs up the two columns as
 they cancel; every timing hangs on a word.
 "The volume of the whole chain is pinned" was loose: what is pinned is the volume of one lattice, reached along two chains.
@@ -61,7 +69,7 @@ from sec.p2_tensor import Stage
 
 TITLE = 'GRH: a volume pinned from both sides'
 BEATS = [
-    "Take the square grid. Some primes are the squared length of an arrow in it. The others never are. Do the two kinds stay level?",
+    "Of these three proofs, this one came first, in November. Take the square grid. Some primes are the squared length of an arrow in it. The others never are. Do the two kinds stay level?",
     ("That race has zeros of its own. Put a pair off their line, and the primes no arrow reaches run up a surplus, again and again, "
      "far beyond the square root.", 0.3),
     "The proof turns that surplus into something impossible. On a grid of whole numbers, two arrows that don't line up always span "
@@ -77,7 +85,7 @@ BEATS = [
     ("The saddle road gives the floor. With every zero on its line, there's room between the two. With a stray pair, the ceiling "
      "falls through.", 0.8),
     "No lattice fits in there, so there's no stray pair, however you sort the primes by remainder. That's the generalised Riemann "
-    "hypothesis, and it's proved.",
+    "hypothesis, and it's proved. So in the race we began with, neither kind ever leads by much more than the square root.",
     "From link to link, the lattice moves by at most a single step at any one prime. Keep that step in mind: part three is about it. "
     "Next, the same weighing, done with flags.",
 ]
@@ -219,7 +227,19 @@ def scene_grid(ax, t, B):
     if a <= 0:
         return
     t_sq, t_oth, t_lev = cue(B, 0, 'squared length') + 0.2, cue(B, 0, 'The others') - 0.1, cue(B, 0, 'Do the two') - 0.1
-    T = (s + 1.1, t_sq, t_oth, t_oth + 1.0, t_lev, e - 0.2)
+    t_take = cue(B, 0, 'Take the') - 0.1
+    T = (t_take + 0.3, t_sq, t_oth, t_oth + 1.0, t_lev, e - 0.2)
+    first = at(t, cue(B, 0, 'three proofs') - 0.1, 0.5) * (1 - at(t, t_take, 0.5))      # the three proofs, by date
+    if first > 0:
+        X = lambda day: 9.9 + 5.4 * day / 61                               # days since 1 November
+        ax.plot([X(0), X(61)], [4.6, 4.6], color=DIM, lw=2.5, alpha=first, zorder=3)
+        for day, c in ((19.5, YELLOW), (36.5, PURPLE), (41.5, TEAL)):
+            q = at(t, cue(B, 0, 'came first') - 0.35, 0.4) if c == YELLOW else 0.75
+            glowdot(ax, X(day), 4.6, c, first * q, ms=17 + 7 * math.exp(-1.6 * max(0.0, t - cue(B, 0, 'came first'))) if c == YELLOW else 12, r=3 if c == YELLOW else 1, zorder=5)
+        txt(ax, X(46), 5.25, 'the last two', first, size=24, color=GREY, ha='center')
+        txt(ax, X(17), 5.25, 'this one', first * at(t, cue(B, 0, 'came first') - 0.35, 0.4), size=30, color=YELLOW, ha='center')
+        txt(ax, X(15), 4.02, 'November', first, size=24, color=GREY, ha='center')
+        txt(ax, X(45.5), 4.02, 'December', first, size=24, color=GREY, ha='center')
     n = keyed(t, list(zip(T, (2.2, 5.4, 6.3, 11.6, 14.5, 47.0))))
     cx, cy = 5.0, 4.45
     u = keyed(t, list(zip(T, (1.30, 1.18, 1.14, 0.90, 0.84, 0.51))))
@@ -264,12 +284,12 @@ def scene_grid(ax, t, B):
             b, c2 = [(i, int(math.isqrt(p - i * i))) for i in range(1, 9) if i * i < p and math.isqrt(p - i * i) ** 2 == p - i * i][0]
             arrow(ax, cx, cy, cx + u * c2, cy + u * b, a * on * fresh, GOLD, lw=3.2, head=20, zorder=6)
     r = u * math.sqrt(n)
-    ax.plot(cx + r * np.cos(th), cy + r * np.sin(th), color=WHITE, lw=1.4, alpha=0.7 * a * at(t, s + 0.7, 0.5), zorder=3.5)
+    ax.plot(cx + r * np.cos(th), cy + r * np.sin(th), color=WHITE, lw=1.4, alpha=0.7 * a * at(t, t_take, 0.5), zorder=3.5)
     # the race
     for lane, y, c, name in ((hit, 5.85, GOLD, 'an arrow reaches it'), (miss, 3.25, BLUE, 'no arrow does')):
         q = lerp(0.35, 1.0, at(t, t_oth, 0.5)) if c == BLUE else 1.0           # the blue ones wait for their word
-        txt(ax, 9.75, y + 0.95, name, a * q * at(t, t_sq - 0.5 if c == GOLD else s + 1.6, 0.5), size=26, color=c)
-        ax.plot([9.75, 15.6], [y - 0.45] * 2, color=DIM, lw=1.2, alpha=a * B.q(0, 0.8, 0.8))
+        txt(ax, 9.75, y + 0.95, name, a * q * at(t, t_sq - 0.5 if c == GOLD else t_take + 0.8, 0.5), size=26, color=c)
+        ax.plot([9.75, 15.6], [y - 0.45] * 2, color=DIM, lw=1.2, alpha=a * at(t, t_take + 0.3, 0.8))
         for j, (p, on) in enumerate(lane):
             x = 10.10 + 0.72 * j
             ax.add_patch(mp.Circle((x, y), 0.34 * on, color=c, alpha=a * on * q, lw=0))
@@ -708,10 +728,11 @@ def wheel():
 
 def scene_wheel(ax, t, B):
     """End of beat 8: the primes sorted by remainder, by several moduli in turn; every allowed spoke fills evenly."""
-    e = B.e(8)
+    e = cue(B, 8, 'So in the race') + 0.1
     t_how, t_gen, t_pr = [cue(B, 8, w) - 0.15 for w in ('however you', "That's the gen", "it's proved")]
     a = at(t, t_how, 0.6) * (1 - ease((t - e + 0.1) / 0.6))
-    if a <= 0:
+    s_ = max(a, at(t, t_how, 0.6) * (1 - ease((t - B.e(8) + 0.1) / 0.6)))      # the line stays for the race
+    if s_ <= 0:
         return
     p = wheel()
     mods = (4, 5, 12)
@@ -736,9 +757,34 @@ def scene_wheel(ax, t, B):
     ax.text(12.4, 6.6, f'by remainders\nof {N}', color=WHITE, fontsize=28, ha='left', va='center', alpha=a, linespacing=1.15)
     txt(ax, 12.4, 2.6, 'proved', a * at(t, t_pr, 0.4), size=36, color=GREEN)
     # the line again, every zero on it
-    X_, Y_ = strip(ax, 0.95, 3.35, 1.15, 7.75, a, 1.0)
-    zeros_on(ax, X_, Y_, a, 1.0, 0.0)
-    txt(ax, 2.15, 8.15, 'on the line', a, size=24, color=YELLOW, ha='center')
+    X_, Y_ = strip(ax, 0.95, 3.35, 1.15, 7.75, s_, 1.0)
+    zeros_on(ax, X_, Y_, s_, 1.0, 0.0)
+    txt(ax, 2.15, 8.15, 'on the line', s_, size=24, color=YELLOW, ha='center')
+
+
+def scene_even(ax, t, B):
+    """End of beat 8: the race of beat 1 again, every zero on the line: it goes on and stays in the corridor (computed from the zeros)."""
+    t0, e = cue(B, 8, 'So in the race') - 0.1, B.e(8)
+    a = at(t, t0 + 0.2, 0.6) * (1 - ease((t - e + 0.1) / 0.6))
+    if a <= 0:
+        return
+    span = math.log(1e9) - math.log(300)
+    l0 = math.log(300)
+    lx, rest = others(l0, l0 + 1.3 * span, 3900)
+    k0 = min(900, int(3000 * 0.060 * max(0.0, t - t0 - 0.8)))
+    lx, rest = lx[k0:k0 + 3000], rest[k0:k0 + 3000]
+    v = rest + pair(lx, 1.0, 0.0)
+    pos = SL + (SR - SL) * (lx - lx[0]) / span
+    n = max(2, int(ease((t - t0 - 0.2) / 1.5) * len(pos)))
+    for sg in (1, -1):
+        glow(ax, [SL, SR], [MID + sg * 1.25] * 2, YELLOW, a * (0.6 + 0.4 * at(t, cue(B, 8, 'the square root') - 0.2, 0.5)), lw=2.4, r=2)
+    ax.fill_between([SL, SR], MID - 1.25, MID + 1.25, color=YELLOW, alpha=0.09 * a, lw=0, zorder=1)
+    ax.plot(pos[:n], (MID + 1.25 / 0.16 * v)[:n], color=GOLD, lw=1.8, alpha=a, zorder=5)
+    txt(ax, SL + 0.1, MID + 1.67, 'more of the blue', a, size=24, color=BLUE, zorder=8)
+    txt(ax, SL + 0.1, MID - 1.67, 'more of the gold', a, size=24, color=GOLD, zorder=8)
+    q = a * at(t, cue(B, 8, 'by much more') - 0.1, 0.5)
+    txt(ax, SR, 7.35, 'proved: the square root,', q, size=28, color=GREEN, ha='right')
+    txt(ax, SR, 6.80, 'up to a slowly growing factor', q, size=26, color=GREEN, ha='right')
 
 
 def scene_step(ax, t, B):
@@ -827,5 +873,6 @@ def draw(fig, t, B):
         scene_room(ax, t, B)
     if B.s(8) < t < B.e(8) + 0.6:
         scene_wheel(ax, t, B)
+        scene_even(ax, t, B)
     if B.on(9):
         scene_step(ax, t, B)

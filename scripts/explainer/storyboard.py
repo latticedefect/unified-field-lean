@@ -9,7 +9,9 @@ sys.path.insert(0, HERE)
 import engine  # noqa: E402
 from render import PARTS  # noqa: E402
 
-NAMES = {1: 'Part I · What fell', 2: 'Part II · How they were proved', 3: 'Part III · How they are connected'}
+NAMES = {1: 'Part I · What fell', 2: 'Part II · How they were proved', 3: 'Part III · How they are connected',
+         4: 'Part IV · Deeper: Turok and the turn that changes time', 5: 'Part V · Deeper: Penrose and what light sees'}
+ROMAN = {1: 'I', 2: 'II', 3: 'III', 4: 'IV', 5: 'V'}
 
 
 def main():
@@ -26,7 +28,7 @@ def main():
             key = ' '.join(key.split()).rstrip(':').strip()
             assert claims.strip(), f'{sid}: no claims found'
             claims = '- ' + claims
-            out.append(f"## {'I' * part}.{k} {mod.TITLE} (`sec/{sid}.py`)\n")
+            out.append(f"## {ROMAN[part]}.{k} {mod.TITLE} (`sec/{sid}.py`)\n")
             out.append('**The idea.** ' + ' '.join(idea.split()) + '\n')
             out.append('**Voice.** ' + ' '.join(engine.beat(b)[0] for b in mod.BEATS) + '\n')
             out.append('**What rests on what.**' + (f' {key}' if key else '') + '\n\n' + claims.strip('\n') + '\n')

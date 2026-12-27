@@ -7,10 +7,13 @@ band itself, laid out straight and halved. The viewer should leave knowing WHY t
 has not been joined between the two proofs, and where Alpöge's goes next.
 
 Claims:
-- the second proof is by Levent Alpöge, an anonymous collaborator and Claude -> ATTRIBUTION.md; the GRH proof of the next section is a rewriting of
+- another proof, by Levent Alpöge, an anonymous collaborator and Claude (not "the second": the one of the next section came before both) -> ATTRIBUTION.md; the GRH proof of the next section is a rewriting of
   Alpöge's Lean proof -> Ports/GrhCompact/NOTICE
 - it starts from the crossing that no small sum of side networks can imitate -> `w423685 : w026558` (Ports/AlpogeZeros/AlpogeZeros/P/
-  M91195.lean:9, M32970.lean:28); every one of its target theorems reaches it -> dag/plans/2026-12-25_big_picture.md section 2
+  M91195.lean:9, M32970.lean:28); every one of its target theorems reaches it, 1,733 modules under all 56 -> dag/plans/2026-12-25_big_picture.md section 2 ("One engine under all of it"). What it shares
+  with OpenAI's proof is the crossing and the charge, not the rest of the machine: so "its engine starts from the same crossing"
+- that engine also proved Emil Artin's conjecture of 1923, that his L-functions have no poles -> Vendor/Whole/Dec24/AlpogePortTargets/ArtinDedekind.lean:51
+  `artinHolomorphy` (every irreducible representation other than the trivial one, every Galois extension of number fields), a target of project-zeros; the year -> classical
 - its price of a shared letter is `w844658` times log M -> `w383758` (P/M11015.lean); `w844658` is DEFINED as half the reach added over the angle
   (P/M82827.lean:25). So both proofs charge an average reach, and that the two averages (over a Gaussian, over the angle) are one number is
   machine-checked -> `width_eq_w844658`, Vendor/Whole/Dec25/PictureJoins/PlaneWidth.lean:163, with `w830936_shared_eq_label_cost`
@@ -30,17 +33,19 @@ Claims:
 Changed from the last cut: 4.7690 against 4.7688 was integration error, both are 4.7688; the "same number" is now explained by a classical theorem, and
 not claimed as checked; "two
 proofs running on the same engine" is replaced by what is proved (same starting crossing, same width, one-way map between the prices).
+Brought up to date 26 December: "another proof", not a second one; Artin's conjecture, as a line from the year it was asked, the way the opening draws them.
 Refined: the cluster of the last section turns into the crossing and back; the long beat about what is checked is two beats, each with its own motion.
 """
 from engine import cue as word_at
 from kit import *
 from sec.p2_tensor import Stage, CORNER, N, strands, bundle, flow, GAP_
+from sec.p1_burst import draw_burst
 from sec.p2_price import PTS, hull, closed, reach, dots, beam
 
 TITLE = 'The same charge, found twice'
 BEATS = [
-    ("There is a second proof, by Levent Alpöge, an anonymous collaborator and Claude. It begins at the same crossing. "
-     "And what it charges for a cluster comes out as half the length of the rubber band.", 0.3),
+    ("There's another proof, by Levent Alpöge, an anonymous collaborator and Claude, and its engine starts from the same crossing. "
+     "What it charges for a cluster comes out as half the length of the rubber band.", 0.3),
     ("Why should that be the average reach? Think of shadows. The reach one way, plus the reach the other way, "
      "is the cluster's shadow. And the band throws exactly the same one.", 0.4),
     ("Now take the band apart into its straight pieces. As the light turns, each piece's shadow swells and shrinks in the same rhythm. "
@@ -51,7 +56,8 @@ BEATS = [
     ("And any price of OpenAI's flat kind, on tables of fractions, obeys Alpöge's rules. Stretch the plane, and the cost stretches. Let go of a point, "
      "and it can only fall. The way back is still unwritten.", 0.3),
     ("From there Alpöge's proof goes its own way, to a lattice measured at every prime and at infinity. "
-     "What it gives up at all the primes together is never more than its ordinary size.", 0.4),
+     "What it gives up at all the primes together is never more than its ordinary size. The same engine also proved a conjecture of Emil Artin's that "
+     "had stood for a century.", 0.4),
     "So, two proofs that share a crossing, and charge a cluster the same. The next one, which also goes back to Alpöge, has no price at all. "
     "It weighs the lattices themselves.",
 ]
@@ -174,7 +180,7 @@ def draw_start(ax, t, B):
     a = 1 - B.q(1, -0.3, 0.7)
     if a <= 0:
         return
-    t_x, t_same, t_ch, t_half = [cue(B, 0, w) - 0.15 for w in ('It begins', 'same crossing', 'And what it', 'half the length')]
+    t_x, t_same, t_ch, t_half = [cue(B, 0, w) - 0.15 for w in ('and its engine', 'same crossing', 'What it', 'half the length')]
     m1, m2 = at(t, t_x - 0.2, 0.9), at(t, t_ch - 0.1, 0.9)
     P0, P1 = PTS * K0 + C0, PTS * K + C
     Q = 2.0 * CORNER[HOME] + [8.0, 4.5]
@@ -349,7 +355,8 @@ def draw_map(ax, t, B):
     if f > 0.97:
         arrow(ax, x[-6], y[-6], x[-1] + 0.1, y[-1] - 0.07, a, color=GREEN, lw=5, head=30, zorder=6)
         q = (0.55 * (t - t_any)) % 1
-        glowdot(ax, float(np.interp(q, s, x)), float(np.interp(q, s, y)), WHITE, a * min(1, 5 * q, 5 * (1 - q)), ms=8, zorder=6)
+        u = np.linspace(0, 1, len(x))
+        glowdot(ax, float(np.interp(q, u, x)), float(np.interp(q, u, y)), WHITE, a * min(1, 5 * q, 5 * (1 - q)), ms=8, zorder=6)
     txt(ax, 8, 6.8, 'proved', a * f, size=28, color=GREEN, ha='center', slide=0)
     g = at(t, t_back, 0.9)
     x, y = partial(9.15 - 2.3 * s, 4.4 - 0.75 * np.sin(math.pi * s), g)
@@ -390,7 +397,21 @@ def draw_lattice(ax, t, B):
     st = Stage(tilt=0.85, yaw=0.5 + 0.10 * math.sin(0.2 * t), cx=lerp(3.9, 8.0, go), cy=lerp(5.2, 4.5, go), sc=lerp(0.92, 1.05, go), persp=0.04)
     M0 = np.array([[1.0, 0.0], [0.35, 0.95]])
     lattice(ax, st, a, M0)
-    b = a * (1 - B.q(7, -0.1, 0.7))
+    t_eng, t_art, t_cen = [cue(B, 6, w) - 0.15 for w in ('The same engine', 'a conjecture of', 'had stood')]
+    r = a * at(t, t_art - 0.2, 0.5) * (1 - B.q(7, -0.1, 0.7))              # Artin's question, a line from the year it was asked, as in the opening
+    if r > 0:
+        x0, x1, y = 8.7, 14.4, 4.6
+        z = at(t, t_cen - 0.1, 1.2)
+        ax.plot([x0, lerp(x0, x1, z)], [y, y], color=PURPLE, lw=6, alpha=r, solid_capstyle='butt', zorder=4)
+        ax.plot([x0], [y], 'o', ms=11, color=PURPLE, alpha=r, zorder=5)
+        txt(ax, x0 - 0.08, y + 0.50, "Artin's conjecture", r, size=30, slide=0)
+        txt(ax, x0, y - 0.50, '1923', r, size=26, color=GREY, ha='center', slide=0)
+        if z >= 1:
+            w = t - t_cen - 1.1
+            glowdot(ax, x1, y, YELLOW, r, ms=16 + 10 * math.exp(-1.5 * w), r=4, zorder=6)
+            draw_burst(ax, x1, y, min(1.0, 1.3 * w), r * (1 - ease((w - 0.9) / 0.6)), s=0.36, creatures=False, k=0.8)
+            txt(ax, x1, y - 0.50, '2026', r * ease(w / 0.4), size=26, color=YELLOW, ha='center', slide=0)
+    b = a * (1 - at(t, t_eng - 0.1, 0.6))
     if b > 0:
         x0, y0, top = 8.6, 4.6, 2.55
         ax.plot([x0 - 0.3, x0 + 5 * 1.25 + 0.1], [y0 + top] * 2, color=GOLD, lw=3, alpha=b * at(t, t_inf, 0.5), zorder=5)

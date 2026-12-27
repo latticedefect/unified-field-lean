@@ -34,16 +34,18 @@ Claims:
   statement -> classical; the loop drawn is the axis from a face to the opposite one, closed by the glueing)
   -> classical (Brieskorn; Seifert-Threlfall); its lattice has determinant 1: `Milnor.lean:173 milnor_E8_det`
 - the grid of links is the grid of the Grassmannian Gr(3, b + 4)'s first seed -> known: Jensen, King and Su tie Gr(k, n) to the curve x^k = y^(n-k);
-  the lattice identity, for every rung b and up to the signs (-1)^(i+j), is checked in `Milnor.lean:103 milnor_ladder`, whose Milnor form is
-  Sebastiani and Thom's formula taken as the definition (`milnorBP`), not derived from the surfaces; eight particles at the fourth rung; the node
-  labels are the rectangle seed's triples (classical, Scott)
+  the match is proved, for every rung b with no upper limit and up to the signs (-1)^(i+j) of the loops, in `Milnor.lean:103 milnor_ladder`: two
+  tables of whole numbers are equal, entry by entry. One is the loops' (`milnorBP`): Sebastiani and Thom's formula, 1971, taken as the definition,
+  not derived from the surfaces (the note on screen says whose rule it is; at four rungs the loops drawn were measured to have it, above). The other
+  is the grid's (`allPlus (grid 2 b)`), the first seed's quiver written down; that this grid is the Grassmannian's is Scott's, classical, and the voice says "known".
+  Eight particles at the fourth rung; the node labels are the rectangle seed's triples (classical, Scott)
 - the associahedron of the hexagon has 14 corners (the planar branchings of six particles), 21 edges, 9 faces -> computed; with weight (q - 1)^dim the
   corners, edges, faces and inside add up to the mean of the cubed distance (q + 1 - 2 sqrt q cos t)^3 over the semicircle law
   -> `Dec25/PositiveGeometry/AssociahedronHecke.lean:417 faces_weight_eq_moment`; shown at q = 5: 14 + 84 + 144 + 64 = 306, and the average is 306
 - the average is over the semicircle law (Sato-Tate, the tree's `haar`), not over a list of actual states, and the voice and the screen say so; that
   actual states stay inside the band is Ramanujan's bound, the next section's subject
 - the smallest of those distances is (sqrt q - 1)^2, the gap -> `AssociahedronHecke.lean:436 faces_weight_bounds` (`LadderGap.gap_le_rotEnergy`)
-Changed from the last cut: every picture is timed on its word, the grids stand where the section before leaves them, each point's share is seen flying into
+Changed from the last cut: (26 December) beat 10 says the match is proved, and whose rule for the links it takes. Before that: every picture is timed on its word, the grids stand where the section before leaves them, each point's share is seen flying into
 the sum, each rung's diagram lights up as it is named, and the eye closes in on the gap at the end. Before that: "turning the lattice once goes round the knot" is now two statements, a full shear goes once around the knot, half a turn goes
 along its whole length; the pages are lit surfaces with the knot as edge, not point clouds; the knots change by cutting, twisting and gluing, not by a cut in
 the film; the E8 diagram is read off eight real loops; the Euler-product sentence is gone (it had no picture).
@@ -72,7 +74,7 @@ BEATS = [
      "leave by one face and come back through the opposite one, a tenth of a turn round. It sank his first guess: every loop in it bounds a "
      "surface, and still some can't be pulled shut.", 0.4),
     ("Now draw which loop links which. It's known that the same grid sits inside the Grassmannian, where physicists compute how particles "
-     "scatter, and the project checks it at every rung.", 0.4),
+     "scatter, and the project proves the match, at every rung there is.", 0.4),
     ("This shape has a corner for every way six particles, kept in order, can branch. The project shows that its corners, edges, faces and inside, "
      "each given its weight, add up to an average of cubed distances: from the one state that every step leaves alone to all the rest, if those are "
      "spread in the standard way. The smallest distance is the gap.", 0.6),
@@ -1210,7 +1212,8 @@ def grassmann(ax, t, B):
                 w = e[[v - 1 for v in tri]] * 0.86
                 ax.fill(x0 + w.real, y0 + w.imag, color=LOOPC[4 * i + j] if j < 4 else TEAL, alpha=0.85 * r * f, zorder=7, lw=0)
     b = B.q(10, c_chk, 0.8) * end
-    txt(ax, 8.0, 7.2, 'the same grid, checked at every rung', b, size=30, color=GREEN, ha='center')
+    txt(ax, 8.0, 7.2, 'the same grid, at every rung: proved', b, size=30, color=GREEN, ha='center')
+    txt(ax, 8.0, 1.75, "the links by Sebastiani and Thom's rule, up to signs", b, size=22, color=GREY, ha='center')
     txt(ax, 4.1, 0.86, 'which loop links which', a * (1 - B.q(10, c_chk - 2.4, 0.5)) * B.q(10, 0.6, 0.6), size=24, color=GREY, ha='center')
     txt(ax, 11.9, 0.86, 'triples of eight particles', r * (1 - B.q(10, c_chk - 2.4, 0.5)), size=24, color=GREY, ha='center')
 

@@ -28,10 +28,16 @@ Claims:
 - mass 1/2: horizons 0 and 1 without spin, both at 1/2 at the limit, then 1/2 +- i g with a^2 = 1/4 + g^2; so a zero 1/2 + i g of zeta is
   a root of that hole's horizon equation, no real horizon; the excess is in squares, a^2 - M^2 = g^2 -> HawkingRungs.lean:809 zero_rest_hole (an identity for every point of the line)
 - the zeros of zeta are on the line -> RH.riemann_hypothesis (README). The trace is Hardy's Z(t), computed (mpmath)
+- a new equation whose solutions fade at both ends at exactly those heights: R. S. Laugesen's Dirac equation on a line (arXiv:2612.37040, December 2026). It has the
+  solution (u, v), u = sqrt F e^(i l x), v = (i/u) int_{-inf}^x u^2, at every real height l -> Vendor/Whole/Dec25/ZetaDirac/DiracEigen.lean:95 dirac_first, :107
+  dirac_second; its square has a finite integral exactly when 1/2 + i l is a zero of zeta -> EigenL2.lean:260 memLp_vD_iff, :226 eigenfunction_memL2 (every other
+  solution has v or a multiple of 1/u added, which runs away at both ends). Drawn: v, computed, in units of its size in the middle, times a running phase; the height is tried at
+  17.6, then moved through the second, third and fourth zeros. The equation is not derived from the hole
 - why those spins and no others: that they are the hole's own levels -> README, claim 4: a claim, open
 Refined (2026-12-26): every picture is timed on its word; the section opens on the dark disc and the pair of roots p3_quadratic leaves, and the pair
 parts along the line into the two roots; a place runs under the curve while the question is asked; pull and resistance are two bars at one place,
-2Mr and r^2 + a^2; the bare ring slides back and is clothed in its horizons again (p3_penrose starts from that hole). Words unchanged.
+2Mr and r^2 + a^2; the bare ring slides back and is clothed in its horizons again (p3_penrose starts from that hole). Then, the same day, late: the
+new equation in the last beat, with its solution drawn at one height after another.
 Changed from the cut before: the ergosphere, horizons and ring were ellipses with made-up radii and are now Kerr's; the thermometer had a made-up
 scale and is now kappa; "hole of a zero" is now shown as where the over-spun horizons go, with the whole line, and the claim is separated from
 the identity.
@@ -57,8 +63,8 @@ BEATS = [
      "and run apart along the line through one half.", 0.2),
     ("The zeros of zeta live on that line. So each zero is one of those lost crossings, for this hole spun far past its limit. The higher the "
      "zero, the faster the spin.", 0.6),
-    "That much is an identity, true of every point on the line. Why just those spins? We claim they're the hole's own levels, and that's open. "
-    "What a spinning hole surely has is energy you can take out.",
+    "That much is true of every point on the line. But why just those spins? A new equation has solutions that fade at both ends at exactly those "
+    "heights. We claim those heights are the hole's own levels, and that's open. What a spinning hole surely has is energy you can take out.",
 ]
 
 A2 = 1.25                       # spin squared of the hole of the prime five: q/4
@@ -584,10 +590,54 @@ def spin_gauge(ax, x, y, f, a):
 
 # -------------------------------------------------------------------------------------------------------- the line's zeros
 
+@lru_cache(maxsize=1)
+def weight(n=8001):
+    """Laugesen's kernel F (Riemann's, F(x) = 4 Phi(2x)) on -1..1."""
+    x = np.linspace(-1.0, 1.0, n)
+    F = np.zeros(n)
+    for m in range(1, 8):
+        F += (2 * math.pi ** 2 * m ** 4 * np.exp(9 * np.abs(x)) - 3 * math.pi * m ** 2 * np.exp(5 * np.abs(x))) * np.exp(-math.pi * m ** 2 * np.exp(4 * np.abs(x)))
+    return x, 4 * F
+
+
+def solution(lam):
+    """The second part of his solution at the height lam, v = i W / u with u = sqrt F e^(i lam x) and W the running sum of u^2 from the left; in units of
+    1 / (2 lam) of the first part's top. To the right of the middle W is the whole sum less what is still to come, so a whole sum of nought is seen exactly."""
+    x, F = weight()
+    f = F * np.exp(2j * lam * x)
+    b = (f[1:] + f[:-1]) / 2 * (x[1] - x[0])
+    left, right = np.concatenate([[0], np.cumsum(b)]), np.concatenate([np.cumsum(b[::-1])[::-1], [0]])
+    W = np.where(x < 0, left, b.sum() - right)
+    return x, 1j * W / (np.sqrt(F) * np.exp(1j * lam * x)) * 2 * lam / math.sqrt(F[len(F) // 2])
+
+
+def fading(ax, t, lam, a):
+    """The solution at the height lam: it always fades to the left; to the right it runs away, unless lam is a zero. Returns whether it fades at both ends."""
+    x0, w, y0, h = 11.9, 4.9, 2.95, 1.18                                    # the middle, the scale along, the middle line and the size
+    x, v = solution(lam)
+    m = np.abs(x) < 0.69
+    x, v = x[m][::4], v[m][::4]
+    ax.plot([x0 - 0.70 * w, x0 + 0.70 * w], [y0, y0], color=DIM, lw=1.4, alpha=a, zorder=2)
+    env = np.minimum(np.abs(v), 1.27)
+    y = (v * np.exp(1.3j * t)).real                                         # a constant phase, let run: the solution times a number
+    out = np.nonzero((np.abs(v) > 1.27) & (x > 0.2))[0]
+    k = out[0] if len(out) else len(x)
+    ax.fill_between(x0 + w * x[:k], y0 - h * env[:k], y0 + h * env[:k], color=TEAL, alpha=0.13 * a, lw=0, zorder=2)
+    glow(ax, x0 + w * x[:k], y0 + h * y[:k], TEAL, a, lw=3, r=2, zorder=4)
+    away = (x[:k] > 0.30) & (np.abs(v[:k]) > 0.12)                          # the part that runs away, in red
+    if away.any() and k < len(x):
+        ax.plot(x0 + w * x[:k][away], y0 + h * y[:k][away], color=RED, lw=4.2, alpha=a, zorder=5, solid_capstyle='round')
+        ax.fill_between(x0 + w * x[:k][away], y0 - h * env[:k][away], y0 + h * env[:k][away], color=RED, alpha=0.30 * a, lw=0, zorder=3)
+    return k == len(x)
+
 def act_zeros(fig, ax, t, B):
     s7, e7, s8, e8 = B.s(7), B.e(7), B.s(8), B.e(8)
-    L8 = e8 - s8
     tb = cue(B, 8, 'What a spinning') - 0.5                                 # the ring comes to the middle and gets its horizons back
+    c_eq, c_fade, c_ex = (cue(B, 8, f) for f in ('A new equation', 'fade at both', 'exactly those'))
+
+    def ring_at(t):                                                         # the ring makes room for the equation's solution
+        up = at(t, c_eq - 0.5, 0.9)
+        return 11.9, lerp(4.75, 6.05, up), lerp(2.45, 1.55, up)
     al = ease((t - s7 + 0.1) / 1.2) * (1 - at(t, tb, 0.7))
     ts, z, zeros = zdata()
     if al > 0:
@@ -607,7 +657,7 @@ def act_zeros(fig, ax, t, B):
             txt(ax, X(v) + (0.12 if v == 0.5 else 0), Y(0) - 0.42, '½' if v == 0.5 else str(v), al, size=sz, color=c, ha='center' if v != 0.5 else 'left')
         # the pair climbs: gold up, blue down; it stops at the first zero, then runs on
         g1 = zeros[0]
-        g = keyed(t, [(s7 + 0.4, 1.0), (cue(B, 7, 'So each zero') + 0.5, g1), (cue(B, 7, 'The higher') - 0.1, g1), (s8 + 0.45 * L8, 33.5)])
+        g = keyed(t, [(s7 + 0.4, 1.0), (cue(B, 7, 'So each zero') + 0.5, g1), (cue(B, 7, 'The higher') - 0.1, g1), (max(s8 + 1.0, c_eq - 0.3), 33.5)])
         top = Y(g)
         m = ts <= g
         amp = 0.62 * (1 - 0.0 * g)
@@ -625,11 +675,10 @@ def act_zeros(fig, ax, t, B):
         txt(ax, X(0) - 0.25, Y(5.0), 'zeta along the line', wv, size=25, color=TEAL, ha='right')
         txt(ax, X(0) - 0.25, Y(g1), 'a zero', at(t, cue(B, 7, 'So each zero') + 0.4, 0.4) * al * (1 - at(t, s8, 0.6)), size=28, color=WHITE, ha='right')
         # the hole at that spin: a bare ring
-        rx, ry = 11.9, 4.75
+        rx, ry, R = ring_at(t)
         fa = at(t, cue(B, 7, 'one of those') - 0.2, 0.9) * al
         spin = math.sqrt(0.25 + g * g) / 0.5
         th = np.linspace(0, 2 * math.pi, 200)
-        R = 2.45
         glow(ax, rx + R * np.cos(th), ry + 0.42 * R * np.sin(th), RED, a=fa * (t < tb), lw=3.4, r=3)
         lim = R / spin
         ax.add_patch(mp.Ellipse((rx, ry), 2 * lim, 0.84 * lim, fc=YELLOW, alpha=0.85 * fa, lw=0, zorder=6))
@@ -639,17 +688,32 @@ def act_zeros(fig, ax, t, B):
             q = np.column_stack([rx + (R + 0.45) * np.cos(tail), ry + 0.42 * (R + 0.45) * np.sin(tail)])
             c = np.concatenate([np.tile(rgb(PURPLE), (9, 1)), (np.linspace(0, 1, 9) * fa)[:, None]], 1)
             ax.add_collection(LineCollection(np.stack([q[:-1], q[1:]], 1), colors=c, linewidths=3, zorder=5))
-        txt(ax, rx, ry - 0.48, 'limit', fa, size=23, color=YELLOW, ha='center')
-        txt(ax, rx, ry - 2.0, f'spin: {spin:.1f} times the limit', fa, size=26, color=WHITE, ha='center')
+        words = 1 - at(t, c_eq - 0.5, 0.5)
+        txt(ax, rx, ry - 0.48, 'limit', fa * words, size=23, color=YELLOW, ha='center')
+        txt(ax, rx, ry - 2.0, f'spin: {spin:.1f} times the limit', fa * words, size=26, color=WHITE, ha='center')
         # what is an identity, what is a claim
-        k = ease((t - s8 - 0.3) / 0.8) * al
+        k = ease((t - s8 - 0.3) / 0.8) * al * (1 - at(t, c_eq, 0.6))
         txt(ax, rx, 8.0, 'a lost horizon at every height: an identity', k, size=25, color=GREEN, ha='center')
         k = at(t, cue(B, 8, 'We claim') - 0.2, 0.6) * al
-        txt(ax, rx, 7.35, 'why these heights: a claim, open', k, size=25, color=RED, ha='center')
+        txt(ax, rx, 7.70, "that they are the hole's own: a claim, open", k, size=24, color=RED, ha='center')
+        # the new equation: a height is tried, and its solution drawn. It fades on the right only at a zero
+        ea = at(t, c_eq - 0.1, 0.7) * al
+        if ea > 0:
+            tries = [(c_eq, 17.6), (c_fade - 0.1, zeros[1]), (c_fade + 0.8, zeros[1]), (c_ex + 0.2, zeros[2]), (c_ex + 0.7, zeros[2]), (c_ex + 1.6, zeros[3])]
+            lam = keyed(t, tries)
+            near = math.exp(-(min(abs(lam - z_) for z_ in zeros) / 0.12) ** 2)
+            both = fading(ax, t, lam, ea)
+            ax.plot([X(0.5) + 0.35, 8.3], [Y(lam), 3.6], color=TEAL, lw=2, ls=(0, (4, 4)), alpha=0.7 * ea, zorder=5)
+            glowdot(ax, X(0.5), Y(lam), TEAL, ea, ms=15 + 6 * near, r=3, zorder=8)
+            txt(ax, 8.55, 4.75, 'a solution', ea, size=24, color=TEAL)
+            txt(ax, 15.3, 4.75, 'fades at both ends' if both else 'runs away', ea, size=24, color=GREEN if both else RED, ha='right')
+            txt(ax, 9.75, 1.12, 'only at a zero: proved', ea * at(t, c_ex - 0.1, 0.5), size=25, color=GREEN)
+            txt(ax, 15.3, 8.45, 'equation: R. S. Laugesen, 2026', ea, size=20, color=GREY, ha='right')
     # back to the spinning hole: the bare ring slides to the middle and its horizons close round it again. The next section takes it up from here
     if t > tb:
         go = at(t, tb, 1.1)
-        cx, cy, R = lerp(11.9, 8.0, go), lerp(4.75, 4.5, go), lerp(2.45, SA * 1.25, go)
+        rx, ry, R = ring_at(tb)
+        cx, cy, R = lerp(rx, 8.0, go), lerp(ry, 4.5, go), lerp(R, SA * 1.25, go)
         ring = 1 - at(t, tb + 0.9, 0.4)
         if ring > 0:
             th = np.linspace(0, 2 * math.pi, 200)

@@ -27,12 +27,18 @@ Claims:
   `fermatLastTheorem` (from OAI.NumberTheory.Beal.fermatLastTheorem); the towers of beat 6 are a schematic drawing
 - abc, the form used: for every e > 0 only finitely many coprime a + b = c have c > rad(abc)^(1+e)
   -> Ports/OpenaiErh/OAI/NumberTheory/ABC/Main.lean:63 `abc`; in the log-log picture that is the line through the origin of slope 1 + e
+- abc in every larger number system you get by adding a root (of any polynomial with fraction coefficients) to the fractions: these are the number fields, each
+  of them made by one such root -> classical (primitive element); abc over all of them, one constant for each degree and each e > 0, with the size of the
+  system's discriminant allowed for -> Vendor/Whole/Dec25/AlpogeP05Bridge/LogMax.lean:48 `uniformImpl` (proved in Alpöge's project 05). Two of the systems drawn (the square root of two, i, the cube
+  root of two) have nothing in common but the fractions -> classical (their degrees over the fractions are 2, 2 and 3, and the first two differ); so a petal is the disc of
+  the fractions and a lobe of its own, and two petals meet in the disc only (checked when the module loads) -> schematic drawing
 - the cloud: all 15,198,742 coprime sums a < b, 3 <= c <= 10^4; the points above the line: all 1,268 with c < 10^6 -> computed in `prepare`
 - the record triple 2 + 3^10 * 109 = 23^5 (Reyssat) -> classical; its place in the picture is computed
 - x^3 + y^3 = 1 has only the two rational points (1, 0) and (0, 1) -> classical (Fermat at 3, Mathlib `fermatLastTheoremThree`)
 Changed from the last cut: "the sum can't be much bigger than the product of those primes" is replaced by abc's own form (tilt the line
 by any amount, finitely many above); the random 16,579-point sample is replaced by every sum up to ten thousand; the list of three Beal
 identities is replaced by the trick that makes them and by the exhaustive scan.
+Brought up to date 26 December: abc over every number field, as petals round the fractions.
 Refined 26 December: timed on the words; opens on the last picture of the section before; the example of abc is drawn large and becomes the
 first point of the plane; Fermat's towers fall when the voice says there are none.
 """
@@ -58,7 +64,7 @@ BEATS = [
     ("Here is every such sum up to ten thousand. Nearly all of them fall far below the line where the two are equal. The few above it are freaks, "
      "built mostly from repeated primes.", 0.8),
     ("abc says they stay rare. Tilt the line up by any amount, however small, and only finitely many are ever left above it.", 0.9),
-    "All of that is now proved. And there's another way to see an equation. Divide through by the right-hand side, and every solution becomes a point on a curve.",
+    "All of that is now proved, and abc in every larger number system you get by adding a root to the fractions. And there's another way to see an equation. Divide through by the right-hand side, and every solution becomes a point on a curve.",
 ]
 
 PC = {2: BLUE, 3: TEAL, 5: PURPLE, 7: PINK}
@@ -642,15 +648,60 @@ def scene_abc(ax, t, B):
 
 # -------------------------------------------------------------------------------------------------------------- beat 10
 
+FR = 1.15                                                   # the disc of the fractions
+
+
+def petal(q=1.0, n=361):
+    """The outline of one larger system along the x axis, a share q grown: the disc of the fractions together with a lobe (an ellipse, 1.45 from the centre)."""
+    an = np.linspace(-math.pi, math.pi, n)
+    a, b, c = lerp(0.60, 2.35, q), lerp(0.90, 1.05, q), lerp(0.0, 1.45, q)
+    A, H, C = (np.cos(an) / a) ** 2 + (np.sin(an) / b) ** 2, -c * np.cos(an) / a ** 2, (c / a) ** 2 - 1
+    r = np.maximum(FR, (-H + np.sqrt(np.maximum(0.0, H * H - A * C))) / A)
+    return r * np.cos(an), r * np.sin(an)
+
+
+_r = np.hypot(*petal())[:-1]                                # one radius for each degree: two petals a third of a turn apart share the disc, and no more
+assert np.minimum(_r, np.roll(_r, 120)).max() <= FR + 1e-9 and _r.min() >= FR - 1e-9
+
+
 def scene_curve(ax, t, B):
     a = B.a(10, 0.8)
     if a <= 0:
         return
     see, div, pt = cue(B, 10, 'another way') - 0.3, cue(B, 10, 'Divide') - 0.1, cue(B, 10, 'becomes') - 0.2
+    big = cue(B, 10, 'and abc in') - 0.1
+    pet = [cue(B, 10, w) - 0.1 for w in ('larger', 'you get', 'adding a')]
+    out_ = 1 - at(t, see - 0.4, 0.5)
+    mv = at(t, big, 0.9)
+    disc = mv * out_
+    if disc > 0:                                                 # the fractions, and larger systems that hold them, one for each root added
+        th = np.linspace(0, 2 * math.pi, 121)
+        for k, (an, root, col) in enumerate(((90, r'$\sqrt{2}$', BLUE), (210, r'$i$', TEAL), (330, r'$\sqrt[3]{2}$', PURPLE))):
+            q = at(t, pet[k], 0.8)
+            c, s = math.cos(math.radians(an)), math.sin(math.radians(an))
+            u, v = petal(q)
+            X, Y = 8 + u * c - v * s, 3.95 + u * s + v * c
+            ax.fill(X, Y, color=col, alpha=0.16 * q * out_, lw=0, zorder=1)
+            glow(ax, X, Y, col, 0.8 * q * out_, lw=2.6, r=2, zorder=2)
+            lx, ly = 8 + 2.55 * c * q, 3.95 + 2.55 * s * q
+            txt(ax, lx, ly, root, q * out_, size=40, ha='center', zorder=5)
+            p = at(t, pet[k] + 0.7, 0.4) * out_
+            tx, ty = 8 + 4.35 * c, 3.95 + 4.35 * s - (0.0 if k else 0.25)
+            if k == 0:
+                tx, ty = 9.9, 6.9
+            ax.plot(*partial([tx - 0.27, tx - 0.06, tx + 0.33], [ty, ty - 0.21, ty + 0.27], p), color=GREEN, lw=6, alpha=p, solid_capstyle='round', solid_joinstyle='round')
+        ax.fill(8 + 1.15 * np.cos(th), 3.95 + 1.15 * np.sin(th), color=mix(BG, GOLD, 0.30), alpha=disc, lw=0, zorder=3)
+        ax.plot(8 + 1.15 * np.cos(th), 3.95 + 1.15 * np.sin(th), color=GOLD, lw=2.6, alpha=disc, zorder=3.1)
+        txt(ax, 8.0, 3.45, 'the fractions', disc, size=22, color=GOLD, ha='center', zorder=6)
+        txt(ax, 15.3, 0.95, 'schematic', disc, size=20, color=GREY, ha='right')
     for k, name in enumerate(('Beal', 'Fermat', 'abc')):
-        u = B.q(10, 0.15 + 0.3 * k, 0.5) * (1 - at(t, see - 0.4, 0.5))
+        u = B.q(10, 0.15 + 0.3 * k, 0.5) * (out_ if k == 2 else 1 - mv)
         x = (3.6, 7.9, 12.2)[k]
-        txt(ax, x, 5.0, name, u, size=52, ha='center')
+        if k == 2:
+            txt(ax, lerp(x, 8.0, mv), lerp(5.0, 4.2, mv), name, u, size=lerp(52, 40, mv), ha='center', zorder=6)
+            u *= 1 - mv
+        else:
+            txt(ax, x, 5.0, name, u, size=52, ha='center')
         ax.plot(*partial([x - 0.45, x - 0.1, x + 0.55], [3.6, 3.25, 4.05], u), color=GREEN, lw=8, alpha=u, solid_capstyle='round', solid_joinstyle='round')
     a *= at(t, see, 0.7)
     d1, d2 = at(t, div + 0.2, 1.2), at(t, cue(B, 10, 'every solution') - 0.3, 1.6)

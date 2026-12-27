@@ -7,7 +7,8 @@ Claims:
   logarithmic time -> claimed, unreviewed (Alpoege and Buckmaster, 20 November 2026), as read in arXiv:2612.09131, section 11; the symmetry
   W(s + P, y) = R W(s, R^-1 y) is TurnedPeriod in Vendor/Whole/Dec25/HiggsTorus/HiggsTorus.lean:350
 - The arms on screen -> illustration with that symmetry (sec/p1_fluids.py, arms_rgb), not their profile
-- An exact loop lies near the computed one, by certified error bounds; the certificate is not public -> claimed; their repository's README
+- An exact loop lies near the computed one, by certified error bounds; the certificate is not public -> claimed; their repository's README (read again 26 December
+  2026; the label "one file not public" is this certificate)
 - Most wobbles die, finitely many directions grow, and the start is adjusted to cancel those -> claimed (arXiv:2612.09131, section 11; .lake/ym_gap/PLAN.md,
   "finitely many bad directions"); the fan of starts is the classical shooting argument in one growing direction, computed for a linear model
 - What stretching does to a small wobble about the profile has no sign at a point; averaged over a period and round the axis it is small enough for
@@ -581,7 +582,7 @@ def draw(fig, t, B):
     ax = cam(fig, zorder=0)
     ui = cam(fig, zorder=10)
     heading(ui, 'How do you follow something to infinity?', on(t, 0.8, 0.6) * (1 - on(t, B.s(1) - 0.2, 0.5)), size=28)
-    txt(ui, 0.6, 8.35, 'claimed, still being checked', on(t, B.s(1) + 0.2, 0.6) * (1 - on(t, B.s(6) - 0.2, 0.5)), size=24, color=YELLOW, slide=0)
+    txt(ui, 0.6, 8.35, 'claimed, one file not public', on(t, B.s(1) + 0.2, 0.6) * (1 - on(t, B.s(6) - 0.2, 0.5)), size=24, color=YELLOW, slide=0)
     if t < B.s(4):
         camera(ax, ui, t, B)
     if B.on(3):

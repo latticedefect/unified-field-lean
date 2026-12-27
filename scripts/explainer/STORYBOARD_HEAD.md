@@ -12,9 +12,14 @@ start but could be improved a lot", "you should work in the penrose process its 
 things works clearly despite the lean proof giving you tremendous geometric insight"; on the reworked cut: "what about pointclaire and ricci flow its everwhhere in our stuff",
 "its also in the penrose light cone", "also the eurler product is everywhere", "you should put the poinclarie in and how we use it",
 "what about the myers perry stuff?", "its getting better the video but it could be refined", "can you use siri", "yeah siri is way better",
-"you missed the poinclair in the intro what the hell".
+"you missed the poinclair in the intro what the hell"; on the two parts that go deeper: "okay should we do a another section with deep diving you sort
+of skimmed a few things that were pretty relvent", "penrose proces, dirac twister, glueing flux and building up through the aplituduendone, meyers perry and weyl
+positivity, ? sataek angles and movement, thermo flips of the rungs", "the wick rotation !!", "and the folding, adn how the codes come from e8", "ricci flow on the fibers, and the
+spinning higher dimesion black holes look like a quark", "goo deep on turok, deep on penrose", "cycltomic function icosion", "sean hartnold, and related to him, we have M theory as
+well I guess", "the glued fractal grassmanian iis e8, how a myers perry blackhold replicates it", "turok sheet swap", "born rule, kriene index, gram", "hawkins was proved,
+thermondynamics", "alan connes stuff", "yeah the hecke wave is massive"; and "I also think the state is stale some of the video is not as current".
 
-**The question through all three parts.** So many proofs at once: are they really separate, or is there one mechanism underneath, and why
+**The question through all five parts.** So many proofs at once: are they really separate, or is there one mechanism underneath, and why
 does it look like physics?
 
 **Three ideas that return.** (1) Measure something one place at a time, and the places have to balance: change a thing at one prime and
@@ -25,7 +30,7 @@ definition; a schematic picture says so on screen. Nothing about Lean on screen.
 the larger root, the outer horizon; blue is new or turned, the smaller root, the inner horizon; yellow is the edge and the mirror at one
 half; teal is the price; green is the vacuum; red is a focus, a failure or an open question.
 
-**Videos.** `dag/viewer/explainer_part1.mp4`, `explainer_part2.mp4`, `explainer_part3.mp4` (1920 x 1080, 30 frames a second, a chapter per
+**Videos.** `dag/viewer/explainer_part1.mp4` to `explainer_part5.mp4` (1920 x 1080, 30 frames a second, a chapter per
 section, subtitles as a soft track). To render: `/usr/local/bin/sage -python scripts/explainer/render.py <workdir> <part> [section ids]`; to
 look first: `scripts/explainer/stills.py`.
 
@@ -48,7 +53,8 @@ sentence against the statement it rests on, every number on screen recomputed wi
 - *GRH:* one lattice reached by two roads, a ceiling and a floor on its volume.
 - *Birch and Swinnerton-Dyer:* the rank part only; the old digits scene had nothing to do with a curve.
 - *Yang–Mills:* invented curves replaced by a simulated SU(2) field and a real graph; the gap is proved for SU(2) up to 2/5, open at weak
-  coupling; confinement and the Penrose share are for SU(2), and need the share to fall exponentially in the sheet's area.
+  coupling (every SU(N) up to 1/14); confinement at strong coupling is for every SU(N); the Penrose share is for SU(2), and confines only if it falls exponentially in
+  the sheet's area.
 - *Navier–Stokes:* the claimed collapse is unforced and repeats, smaller each time; it is said as a claim throughout. What the project shares
   with it is a method (average the term with no sign) and one counting lemma, nothing about solutions.
 - *Kerr:* temperature is the angle spread over the horizon's area; a zero of zeta is a lost crossing of an over-spun hole, an identity true of
@@ -73,7 +79,7 @@ Added to Part III the same evening, checked the same way:
   steps out of E eight at two, 135 of them, sort into four boosts, of which three move, and a hole in eight dimensions has three planes of spin; the plane adds one
   to both. The two counts are theorems; that both count the turning pairs of directions is classical.
 
-**Refined** (all three parts). Every section was watched against its words: no picture stands still for more than about two seconds, labels are readable on a phone, each
+**Refined** (Parts I to III). Every section was watched against its words: no picture stands still for more than about two seconds, labels are readable on a phone, each
 section opens on the last picture of the one before, and the pictures start on the word. The voice is Siri, the Mac's system voice; `engine.py` finds the words by
 matching the stops of the text with the pauses of the recording (`cue`).
 The sentences that were reworded for it went to a second reader again, who found: *Beal*'s finite range is searched by computer except for three fourth powers, which
@@ -84,3 +90,19 @@ there, and the project's common form covers the zeros only over the whole number
 *Poincaré in the opening* (`p1_burst`): of the seven questions shown, his is the only one answered before 2026. His line runs from 1904 to 2003, his loops are pulled shut, the
 flow (computed, by the solver of `p3_ricci`) rounds the space off, and the point it shrinks to is the end of the line; "Keep that flow in mind. It comes back" is Part III. He
 stands in the middle of the ring at the end of the section, and has a branch on the tree of the finale.
+
+**Brought up to date** (Parts I to III, 26 December, late; every scene set against that day's tree, then read by a second agent). Quantum gravity at one point of space is a theorem
+(`RootI`), and the billiard says so, with its scope; confinement at strong coupling for any number of colours; the gap in two dimensions at every coupling, and the rough coarsening that
+always reaches a gapped theory; the claim about fluids rests on a file that is not public; abc over every number field; the primes as even as they can be in every number field and
+class, and the misses on every curve; Poincaré's question one dimension up, for smooth spaces: a claim, machine-checked, of December 2026. The finale asks five open questions and hands
+over to the sky of Part IV.
+
+**Parts IV and V: one turn.** A zoom and a turn are one motion, read in real or in imaginary time: the Wick rotation. Part IV follows it with Neil Turok (heat, the rungs, the universe with
+two sheets, the billiard table, the black mirror), Sean Hartnoll (the gas of primes), the M-theory vacuum, Alain Connes (primes as loops) and the angles of the primes; one Hecke wave, the table's
+lowest note, is its character. Part V follows it with Roger Penrose: the next aeon, the energy of a spinning hole, the impossible staircase, flux, the codes, the cyclotomic functions, the fold, the
+icosians, the amplituhedron, twistors, the gluing, and the light cone, whose one minus sign is what the Riemann hypothesis asks for. Chapters meet on shared pictures (`p4_join.py`).
+Each pair of chapters had an author, then a reader who had not written it, then the author again. What the readers changed, chapter by chapter, is in the section notes below; the largest: the spirals of
+the sky were drawn mirrored (IV.1); light near a spinning hole returns after one complex period, not after either repeat (IV.2); every rung's hole is four-dimensional, and the box of the two holes is
+anti-de Sitter space (IV.3); in the black mirror time runs forward on both sides (IV.8); the digits of the zeros from a few primes are Connes, Consani and Moscovici's (IV.9); the lines of flux move
+for free at every coupling, but having one is what the coupling decides (V.4); one plane added at a time builds the count of E eight and the hole alike (V.11): that is the join, and no map from one to
+the other is known; the hands' centres are two spins apart (V.10).

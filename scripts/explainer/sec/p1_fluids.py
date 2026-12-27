@@ -14,8 +14,8 @@ Claims:
 - Steady growth, y' = c y, already feeds itself, at a fixed rate, and doubles in equal times; when the rate climbs with y, y' = y^2 doubles in halves of the time before and is infinite at 1/y(0)
   -> classical; Vendor/Whole/Dec25/PenroseFocusing/Focusing.lean:57 focusing is the bound. That a whirl feeds itself like y' = y^2 is a model
 - Under a steady outside pull friction and stretching balance and the core keeps one width -> classical (Burgers' vortex, exact solution)
-- A smooth flow with nobody stirring can collapse in finite time (not a small calm one: small smooth flows are known never to blow up, classical) -> claimed, unreviewed (Alpoege and Buckmaster, 20 November 2026; the numerical
-  certificate it rests on is not public); the tree states Fefferman's problem without proof (Vendor/Whole/Dec25/ColeyProblems/Statements.lean:72,
+- A smooth flow with nobody stirring can collapse in finite time (not a small calm one: small smooth flows are known never to blow up, classical) -> claimed, unreviewed (Alpoege and Buckmaster, 20 November 2026); the file that is not public is the
+  numerical certificate it rests on (README of github.com/tristanbuckmaster/navier-stokes, read again 26 December 2026: "not in this repository; the paper says that it will be released"); the tree states Fefferman's problem without proof (Vendor/Whole/Dec25/ColeyProblems/Statements.lean:72,
   NavierStokesA) and proves nothing about solutions of Navier-Stokes
 - It repeats itself, smaller and turned: nineteen spiral arms, two wave patterns turning against each other by one arm spacing in each period of
   logarithmic time, lengths like the root of the time left -> their claim as read by Newton, Gibbon, Sreenivasan, arXiv:2612.09131, section 11;
@@ -45,9 +45,9 @@ BEATS = [
      "fixed moment.", 0.8),
     "Friction fights back. The thinner the whirl, the faster it smears out, and under a steady pull from outside, the two call a truce.",
     ("Levent Alpöge and Tristan Buckmaster claim that a perfectly smooth flow, left alone, can win that fight. Theirs collapses in repeats: the same "
-     "picture again, smaller, every arm moved on to its neighbour's place, in less and less time. Others are still checking.", 0.6,
+     "picture again, smaller, every arm moved on to its neighbour's place, in less and less time. One file it rests on isn't public yet.", 0.6,
      "Levent Alpoga and Tristan Buckmaster claim that a perfectly smooth flow, left alone, can win that fight. Theirs collapses in repeats: the same "
-     "picture again, smaller, every arm moved on to its neighbour's place, in less and less time. Others are still checking."),
+     "picture again, smaller, every arm moved on to its neighbour's place, in less and less time. One file it rests on isn't public yet."),
     "Remember that loop. Light runs into it too. But first, look at all six, side by side.",
 ]
 
@@ -421,7 +421,7 @@ def collapse(ax, ui, t, B):
                 ax.add_patch(mp.Rectangle((x0 + (x1 - x0) * b0, y), (x1 - x0) * (min(b1, done) - b0) * 0.97, 0.22, color=heat(k / 5), alpha=ab, lw=0, zorder=6))
         ax.plot([x1, x1], [y - 0.1, y + 0.32], color=RED, lw=2.5, alpha=ab, zorder=7)
         txt(ui, x0 - 0.2, y + 0.11, 'repeats', ab, size=26, color=GREY, ha='right', slide=0)
-        txt(ui, 0.6, 8.35, 'claimed, still being checked', B.q(7, 1.2, 0.8) * (1 - away), size=30, color=YELLOW, slide=0)
+        txt(ui, 0.6, 8.35, 'claimed, one file not public', B.q(7, 1.2, 0.8) * (1 - away), size=30, color=YELLOW, slide=0)
         txt(ui, 15.4, 8.35, 'drawn from its symmetry only', B.q(7, 1.6, 1.0) * (1 - away), size=20, color=GREY, ha='right', slide=0)
     cx = lerp(8.0, 11.2, ease(ray))
     glowdot(ax, cx, 4.5, RED, ease((0.03 - tau) / 0.03), ms=9 + 1.5 * math.sin(5 * t), r=4, zorder=9)

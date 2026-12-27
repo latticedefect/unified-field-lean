@@ -1,5 +1,6 @@
 """One dial: six of the pictures of this part, all computed from the same number, change at the same moment; then one dial for every prime,
-tied together by the balance; then what is open; and the tree of the opening, read backwards: one trunk.
+tied together by the balance; then what is open; and the tree of the opening, read backwards: one trunk. Its light gathers into the ball of the sky,
+where Part IV begins.
 
 It opens on the last picture of p3_euler: the line of the zeros rolls up into the circle of the roots (x = q^s takes the line at one half to the
 circle of radius root q), and the other five pictures come up beside it.
@@ -26,16 +27,23 @@ Claims:
   balance of degrees of a lattice changed at finitely many places; no single theorem has them all as instances -> big picture §3.3;
   `total_drop_le`, `frey_szpiro_legs`, `flagMod_degChange`, `quotMod_degChange_eq_sum`
 - "one mechanism" is the project's picture and a claim (README claim 6), not a theorem -> claimed
-- open: Ramanujan's bound for the waves of the table (`RamanujanPetersson`); the four-dimensional gap at weak coupling (`UniformGap`); the
-  object above rank 24 (`GlobalShtuka`); the claimed blowup of Navier–Stokes, unreviewed -> open
-- the four windows: the wave and the settings of its dials, prime after prime, are Hejhal's numbers of p3_billiard, on the edge's circle at every
+- open: Ramanujan's bound for the waves of the table (`RamanujanPetersson`); the four-dimensional gap at weak coupling (`UniformGap`); gravity quantised at all
+  points of space at once (`RootII`, Vendor/Whole/Dec24/GravityLaw/Root/Theory.lean:78, a statement for the metrics with one direction of dependence, not proved; at one
+  point it is a theorem, Root/Path.lean:70 RootI); the law of the steps above rank 8, as one object at every rank (Dec15/GlobalShtuka/GlobalShtuka.lean:540, :644
+  RungNodes: the steps themselves and their balance are proved at every rank 8k, `rungInf_balancedInf`; what is asked is the count of steps between all the lattices of a
+  rank and its Frobenius equation; dag/STATE.md, "above rank 8"; rank 8 itself has no hypothesis); the claimed blowup of Navier–Stokes, unreviewed -> open
+- the last picture is p4_join's `sky`, which p4_turn opens on; that the light of the tree becomes its stars is a change of picture, not a claim
+- the five windows: gravity's is a sheet of small billiard tables, one lit (a point of space, proved), the others joined to it by dotted threads -> schematic; the wave and the settings of its dials, prime after prime, are Hejhal's numbers of p3_billiard, on the edge's circle at every
   prime up to 97 (always: open); the turning figure is E8's 240 shortest vectors in its Coxeter plane; the two levels and the swirl -> schematic
 - the tree of animal body plans is a drawing, with the creatures of p1_burst; that all animals share an ancestor -> schematic drawing; classical
-Changed from the last cut: three words around a circle are replaced by the demonstration itself, one dial driving six computed pictures.
+Changed from the last cut: (26 December) a fifth open question, gravity at every point; "the law of the steps" for "the object" beyond eight dimensions; the ending hands over
+to Part IV. Before that: three words around a circle are replaced by the demonstration itself, one dial driving six computed pictures.
 """
-from engine import cue as word_at, Beats
+from engine import TAIL, cue as word_at, Beats
 from kit import *
+import p4_join as J
 import sec.p3_euler as euler
+from sec.p3_billiard import half_tile
 from sec.p1_burst import branches, draw_creature, TCOL, TIPS
 
 TITLE = 'One mechanism?'
@@ -51,9 +59,11 @@ BEATS = [
     ("The proofs about zeros, about sums, about powers and about ranks all close on that balance. Nobody has yet written them as a single "
      "theorem, so one mechanism is a picture with many proved parts, and still a claim.", 0.6),
     ("And the open questions sit where the picture says to look. Is every note of the billiard inside the edge? Does the gap survive at the "
-     "strength of the real world? What is the object beyond eight dimensions? And will the claim about fluids stand?", 0.6),
+     "strength of the real world? Can gravity be made quantum at every point of space at once? What is the law of the steps beyond eight dimensions? "
+     "And will the claim about fluids stand?", 0.6),
     ("When life exploded, half a billion years ago, it looked like a dozen separate beginnings. It was one tree.", 0.8),
-    ("This explosion may have a trunk too. And this is what it looks like so far.", 2.5),
+    ("This explosion may have a trunk too. And this is only the outline.", 0.5),
+    ("Next, that turning sky, up close.", 1.8),
 ]
 Q = 5.0
 SQ = math.sqrt(Q)
@@ -278,7 +288,7 @@ def last_picture(ax, t):
     if t > 2.6:
         return
     rest = 1 - at(t, 0.45, 0.8)
-    euler.scene_beam(ax, 1e3, Beats([0.0] * 10, [0.0] * 9 + [12.0], 1e3), rest=rest, line=0.0)
+    euler.scene_beam(ax, 1e3, Beats([0.0] * 11, [0.0] * 9 + [12.0, 22.0], 1e3), rest=rest, line=0.0)
     s = np.linspace(-1, 1, 160)
     r = rect(0)
     k = 9 * r[3] / 2.95                                      # world units per unit of the panel
@@ -447,7 +457,7 @@ def beam(ax, t, B):
 
 # ------------------------------------------------------------------------------------------------------------ what is open
 
-WX, WY, WR = (2.30, 6.10, 9.90, 13.70), 3.62, 1.36             # the four windows under the beam
+WX, WY, WR = (1.90, 4.95, 8.00, 11.05, 14.10), 3.55, 1.26      # the five windows under the beam
 
 
 def w_note(ax, x, y, a, t, clip):
@@ -478,6 +488,20 @@ def w_gap(ax, x, y, a, t, clip):
         ax.annotate('', (x + 0.55, y - 0.62 + h - 0.06), (x + 0.55, y - 0.56), arrowprops=dict(arrowstyle='<->', color=WHITE, lw=2.4, alpha=a, shrinkA=0, shrinkB=0), zorder=5)
 
 
+def w_points(ax, x, y, a, t, clip):
+    """Points of space, each with its own billiard table: at one of them the theorem stands; the threads to the others are what is asked."""
+    T = 0.205 * (half_tile(1, n=24, top=2.3) - complex(0.25, 1.6))
+    C = [(0.0, 0.0)] + [(0.56 * math.cos(q), 0.56 * math.sin(q)) for q in math.pi / 6 + math.pi / 3 * np.arange(6)] + \
+        [(1.02 * math.cos(q), 1.02 * math.sin(q)) for q in math.pi / 6 * np.arange(12)]
+    for n, (dx, dy) in enumerate(C):
+        g = 0.5 + 0.5 * math.sin(2.6 * t - 3.0 * math.hypot(dx, dy) + 0.7 * n)
+        if n:
+            k = 0 if n < 7 else 1 + ((n - 7) // 2 - 0) % 6
+            ax.plot([x + C[k][0], x + dx], [y + C[k][1], y + dy], color=RED, lw=1.6, ls=(-6 * t, (1.5, 2)), alpha=(0.35 + 0.45 * g) * a, zorder=3)
+        c = GREEN if n == 0 else mix(BG, GREY, 0.45 + 0.35 * g)
+        ax.add_patch(mp.Polygon(np.column_stack([x + dx + T.real, y + dy + T.imag]), closed=True, fc=c, ec=GREEN if n == 0 else GREY, lw=1.6, alpha=a, zorder=4))
+
+
 def w_eight(ax, x, y, a, t, clip):
     """E8's 240 shortest vectors in its Coxeter plane, and nothing drawn outside it but a ring."""
     c, s = math.cos(0.45 * t), math.sin(0.45 * t)
@@ -501,7 +525,8 @@ def w_swirl(ax, x, y, a, t, clip):
     glowdot(ax, x, y, RED, a, ms=8 + 4 * math.sin(5 * t), r=3, zorder=5)
 
 
-OPEN = ((w_note, 'every note?', 'Is every'), (w_gap, 'the gap?', 'Does the gap'), (w_eight, 'beyond eight?', 'What is the'), (w_swirl, 'fluids: claimed', 'And will'))
+OPEN = ((w_note, 'every note?', 'Is every'), (w_gap, 'the gap?', 'Does the gap'), (w_points, 'every point?', 'Can gravity'), (w_eight, 'beyond eight?', 'What is the'),
+        (w_swirl, 'fluids: claimed', 'And will'))
 
 
 def windows(ax, t, B):
@@ -511,13 +536,13 @@ def windows(ax, t, B):
     ts = [cue(B, 6, f) for *_, f in OPEN]
     beam_y = 7.25 - 1.05
     for i, (f, name, _) in enumerate(OPEN):
-        rim = at(t, B.s(6) + 0.5 + 0.35 * i, 0.7) * a        # four empty windows hang from the beam; each lights when it is asked about
+        rim = at(t, B.s(6) + 0.5 + 0.28 * i, 0.7) * a        # five empty windows hang from the beam; each lights when it is asked about
         q = at(t, ts[i] - 0.1, 0.5) * a
-        foc = q * (1 - (at(t, ts[i + 1] - 0.1, 0.5) if i < 3 else 0.0))
+        foc = q * (1 - (at(t, ts[i + 1] - 0.1, 0.5) if i < 4 else 0.0))
         if rim <= 0:
             continue
         x = WX[i]
-        X, Y = partial([x, x], [beam_y, WY + WR], rim)
+        X, Y = partial([x, x], [beam_y if i != 2 else 5.15, WY + WR], rim)
         ax.plot(X, Y, color=RED, lw=2.2, ls=(0, (4, 3)), alpha=0.7 * rim, zorder=2)
         clip = mp.Circle((x, WY), WR, fc='#10131c', ec='none', alpha=rim, zorder=1.5)
         ax.add_patch(clip)
@@ -536,15 +561,17 @@ NM = ('Riemann', 'abc', 'Beal', 'ranks', 'Poincaré', 'Yang–Mills', 'fluids', 
 
 
 def tree(ax, t, B):
-    """The dials and the windows shrink to dots, the dots are the tips of the tree of the opening; it grows downward, from the tips to one root."""
+    """The dials and the windows shrink to dots, the dots are the tips of the tree of the opening; it grows downward, from the tips to one root. At the end
+    its light runs back down into the dial, and the dial opens into the sky."""
     if t < B.s(7) - 0.1:
         return
-    tk, to, tr, th_ = cue(B, 7, 'half a'), cue(B, 7, 'It was one'), cue(B, 8, 'a trunk'), cue(B, 8, 'And this')
+    tk, to, tr, tn, ts = cue(B, 7, 'half a'), cue(B, 7, 'It was one'), cue(B, 8, 'a trunk'), B.s(9), cue(B, 9, 'that turning')
+    fall = at(t, tn - 0.75, 1.25)                             # the light gathers: every branch draws back into the root
     x0, y0 = ROOT
     T = [(x0 + 1.02 * x, y0 + 1.02 * y) for _, x, y, _ in TIPS]
     src = [(8 + s, 7.15) for s in ROW_S] + [(x, WY) for x in WX]
     names = at(t, tr - 0.3, 0.8)
-    for k, (sx, sy) in enumerate(src):                       # thirteen lights on their way to the eight tips
+    for k, (sx, sy) in enumerate(src):                       # fourteen lights on their way to the eight tips
         i = (3 * k) % 8
         u = at(t, B.s(7) + 0.1 + 0.05 * k, 1.5)
         f = at(t, B.s(7) - 0.1, 0.4) * (1 - at(t, tk + 0.3 + 0.03 * k, 0.6))
@@ -557,10 +584,13 @@ def tree(ax, t, B):
             q = 0.22 * stub + 0.78 * grow
             X, Y = X[::-1], Y[::-1]
         else:
-            q = at(t, to + 0.5 + 0.9 * (1 - st), 0.9)
-        if q <= 0:
+            q = at(t, to + 0.5 + 0.9 * (1 - st), 0.9) * (1 - ease(2.2 * fall))
+        if q <= 0 or fall >= 1:
             continue
         x, y = partial(X, Y, q)
+        if fall > 0 and trunk:
+            x, y = partial(x[::-1], y[::-1], 1 - fall)
+            glowdot(ax, x[-1], y[-1], mix(TCOL[i], WHITE, 0.6), min(1.0, 5 * fall), ms=11, r=3, zorder=5)
         ax.plot(x, y, color=TCOL[i], lw=3.2 if trunk else 1.3, alpha=0.88 if trunk else 0.42, solid_capstyle='round', zorder=2)
     for i, (kind, x, y, r) in enumerate(TIPS):               # the creatures of the opening
         q = ease((t - tk - 0.12 * i) / 1.3)
@@ -571,26 +601,36 @@ def tree(ax, t, B):
         return
     # the trunk is the dial; light runs up from it, and where it arrives there is a proof
     col = at(t, tr - 0.2, 1.0)
-    run = (t - tr - 0.5) / 1.5
+    run = (t - tr - 0.25) / 1.05
     for bx, by, st, i, trunk in branches():
-        if not trunk or run <= 0:
+        if not trunk or run <= 0 or fall > 0.3:
             continue
-        for n in range(8):
+        for n in range(8 if fall < 0.02 else 0):
             g = run - 0.10 * ((3 * i) % 8) - 1.0 * n
             if 0 < g < 1.15:
                 X, Y = partial(x0 + 1.02 * bx, y0 + 1.02 * by, min(1.0, g))
                 tail = max(0, len(X) - 9)
                 glow(ax, X[tail:], Y[tail:], mix(TCOL[i], WHITE, 0.5), 1 - ease((g - 0.95) / 0.2), lw=5, r=2, zorder=4)
         if NM[i]:
-            q = at(t, tr + 0.5 + 1.5 * (0.10 * ((3 * i) % 8) + 0.85), 0.5)
+            q = at(t, tr + 0.25 + 1.05 * (0.10 * ((3 * i) % 8) + 0.85), 0.4) * (1 - at(t, tn - 0.95, 0.4))
             tx, ty = T[i]
             ha = 'right' if i == 0 else 'left' if i in (5, 6) else 'center'
             dx = {'right': -0.18, 'left': 0.18, 'center': 0.0}[ha]
             ax.text(tx + dx, ty + (0.0 if ha != 'center' else 0.36), NM[i], color=RED if NM[i] == 'fluids' else WHITE, fontsize=24, ha=ha, va='center', alpha=q)
+    # the dial opens into the ball of the sky: p4_turn starts from this picture, at rest
+    end = B.e(9) + TAIL - 0.6
+    w = at(t, ts - 0.25, 1.7)
+    if w > 0:
+        slow = 1 - min(1.0, (t - ts + 0.25) / (end - ts + 0.25))
+        J.sky(ax, turn=-2.4 * slow * slow, a=at(t, ts - 0.25, 0.7), cx=lerp(x0, J.CX, w), cy=lerp(1.62, J.CY, w), R=lerp(0.95, 3.3, w), zorder=8 if t < end else 2)
+        rim = 1 - at(t, ts + 0.55, 0.9)
+        u = np.linspace(0, 2 * math.pi, 160)
+        glow(ax, lerp(x0, J.CX, w) + lerp(0.95, 3.3, w) * np.cos(u), lerp(1.62, J.CY, w) + lerp(0.95, 3.3, w) * np.sin(u), YELLOW, rim, lw=3, r=3, zorder=12)
+    col *= 1 - at(t, ts - 0.25, 0.5)
     if col > 0:
-        R, yc = 0.95 * lerp(0.2, 1.0, col), 1.62
+        R, yc = 0.95 * lerp(0.2, 1.0, at(t, tr - 0.2, 1.0)), 1.62
         u = np.linspace(0, 2 * math.pi, 90)
-        beatn = math.exp(-3.0 * ((run % 1.0) if run > 0 else 1.0))
+        beatn = math.exp(-3.0 * ((run % 1.0) if run > 0 else 1.0)) if fall < 0.02 else 1.2 * math.exp(-((t - tn - 0.4) / 0.3) ** 2)
         ax.add_patch(mp.Circle((x0, yc), R, color=BG, alpha=col, zorder=6))
         glow(ax, x0 + R * np.cos(u), yc + R * np.sin(u), YELLOW, col, lw=3 + 2.5 * beatn, r=3, zorder=7)
         ang = math.acos(max(-1, min(1, lam_at(t, B) / EDGE)))

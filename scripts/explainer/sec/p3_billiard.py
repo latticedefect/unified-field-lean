@@ -27,8 +27,21 @@ Claims:
   line (a slow note, s between 0 and 1); the table is too narrow for that, the eigenvalue is at least 4 pi^2
   -> Dec21/BilliardBound/WaveDoor.lean:90 eigenvalue_ge, :108 wave_on_half_line. Drawn: the bar up to sqrt(4 pi^2 - 1/4) = 6.26; the evolution is unitary, with
   frequency Im s -> Dec24/GravityLaw/Evolution.lean:216 energy_spectrum, Root/Complete.lean:47 evolution_complete
+- no note slips away up the neck: for a basis of odd Hecke waves, each of size one, the part above the height Y >= 1 is at most 2^32 Y^(-1/4), the same bound for
+  every wave, so for any share there is one height that serves them all -> Dec25/NoEscape/Join.lean:30 cusp_integral_le, :54 noEscape. Drawn: the first seven notes
+  (Hejhal's method, `neck_data`) up to y = 3.6, and for each the share that lies above a height, by the table's own area; a higher note does reach farther up. That the notes
+  spread evenly in the limit is open (`LimitsAreArea`) and is not said
+- from Einstein's equations to these notes in one theorem -> Dec24/GravityLaw/Root/Path.lean:70 RootI, 45 clauses with no hypothesis; with the walls derived from the
+  potential and the energy's square plus a quarter as the table's Laplacian: Dec26/GeneratorSquare/Walls.lean:101 RootI_quantised (:88 quantised_table), AnyFamily.lean:60
+  generator_sq_all, :108 wheelerDeWitt_all (every state evolves by the quantised constraint). Its scope: one point of space, that is, universes that are empty, closed and the same at every
+  point (said in beat 1), near the Bang. "Once you choose how to make it quantum": the wave operator of the DeWitt metric, its ordering, and the sector odd under
+  the relabellings are taken, not derived (LIVE_PROOF.md, 1, "What RootI does not say"). It is a conjunction of theorems. All points of space at once: open, `RootII`. The field of points
+  under the frame -> schematic
 - a grid has p + 1 sublattices of index p; the sum of the wave over them is lambda_p times the wave -> HeckeWave.lean:154 (last clauses),
   Dec24/GravityLaw/CoverJoins.lean:50 coverOp_eq_heckeOp. Drawn: every point of the right-hand plot is computed at that moment's z
+- the dial's number is always short of the number of neighbours, for every odd note and every prime, |lambda_p| < p + 1 -> Dec25/ColeyProblems/RamanujanBianchi.lean:321
+  lam_lt. Drawn at the prime two: the line there would be if the wave were the same at all three neighbours as here; then the far end p + 1 on the axis of the circle, where
+  the edge is 2 sqrt p, at the primes up to 17 (it runs off the page). Ramanujan's bound is the stronger one, |lambda_p| <= 2 sqrt p
 - for this wave the roots are on the circle at every prime drawn (2 to 97) -> computed (Hejhal); for every wave and prime: open,
   Dec24/GravityLaw/WaveRamanujan/Door.lean:74 RamanujanPetersson
 - the gas is Hartnoll and Yang's; trying it on the flat (constant) wave is the project's: its dial stands at p + 1, past the edge
@@ -42,7 +55,8 @@ Claims:
 - the last picture is the ball of beats 0 to 2 again, on the table with three walls that the next section opens on: the same solution, moved by one of
   the table's six symmetries (a turn, a mirror or both, the three directions renamed), so that it ends where that section's ball begins
 
-Changed from the last cut: the pictures are timed on their words; the whole ruler of sizes is carried by each reflection; the last beat folds the
+Changed from the last cut: the neck, the road and the far end are new (end of beat 5, beat 6, start of beat 8), 26 December.
+Before that: the pictures are timed on their words; the whole ruler of sizes is carried by each reflection; the last beat folds the
 half table out to the table with three walls. Before that: three bars on sine curves stood for the universe; now box and ball are one solution. "Swapping the sheets is the
 very same flip that swaps the horizons" was wrong as stated: the sheet swap is a -> -a, the exchange of the two turning points (and of the
 horizons) is a -> 1/a, and the flip is the product. "The pole of the zeta function is a condensation, all the light piling into one state"
@@ -67,11 +81,13 @@ BEATS = [
      "reflects it through the Bang, another trades large for small. Both together are our flip.", 0.6),
     ("Make the ball quantum, and it's a wave, held still at the walls like a drum skin. Fold out the mirrors, and one note fills the plane.", 0.6),
     ("Nothing leaks through the walls, and the table is too narrow for a slow note, so none can swell or die away. That pins every note to the "
-     "line at one half.", 0.6),
+     "line at one half. And no note slips away up the neck, however high its pitch.", 0.5),
+    ("And the whole road, from Einstein's equations to these notes, is now one theorem: quantum gravity near the Bang, at a single point of empty "
+     "space, once you choose how to make it quantum.", 0.7),
     ("And the table knows the primes. Inside a grid sit three grids twice as sparse. Add the wave over those three neighbours, and you always "
      "get the same multiple of the wave where you stand: a dial setting.", 0.4),
-    ("Every prime gives one, and for this note, at every prime we've computed, the roots land on the circle. Whether they always do, for every "
-     "note, is Ramanujan's question here. It's open.", 0.3),
+    ("Every prime gives one, always short of the number of neighbours: that's proved. And for this note, at every prime we've computed, the roots "
+     "land on the circle. Whether they always do, for every note, is Ramanujan's question here. It's open.", 0.3),
     ("Sean Hartnoll and Ming Yang read this as a gas, a particle for each prime. Try it on a wave that's flat everywhere, out past the edge. Each "
      "extra one adds in the same direction, and at one temperature every prime piles up without end. Inside the edge, each arrives turned, and the sum curls up.", 0.4),
     ("So the table's points are shapes of grids, and its notes hear the primes. And the ball just goes on bouncing. What would bring it to rest?", 0.5),
@@ -251,7 +267,38 @@ def neighbours(x, y, p):
     return [(p * x, p * y)] + [((x + j) / p, y / p) for j in range(p)]
 
 
+NECK = 3.6                                          # how far up the neck the skin of beat 5 is drawn
+
+
+def neck_data():
+    """The first seven notes over the half tile up to the height NECK, each with its top at one; and how much of each lies farther up than a height,
+    by the table's own area."""
+    import maass
+    u = np.linspace(0, 0.5, 19)
+    v = np.linspace(0, 1, 66)
+    lo = np.sqrt(1 - u ** 2)
+    Y = lo + (NECK - lo) * v[:, None]
+    xs, ys = np.linspace(0, 0.5, 161), np.concatenate([np.linspace(0.8661, 1, 25), np.linspace(1, 6, 420)[1:]])
+    H, S = [], []
+    for r0 in NOTES:
+        R, c = maass.refine(r0)
+        n = np.arange(1, len(c) + 1)
+        K = np.array([maass.kbess(R, 2 * math.pi * k * Y.ravel()).reshape(Y.shape) for k in n])
+        h = np.sqrt(Y) * np.einsum('k,kvu,ku->vu', c, K, np.sin(2 * math.pi * np.outer(n, u)))
+        H.append(h / h.flat[np.abs(h).argmax()])
+        K = np.array([maass.kbess(R, 2 * math.pi * k * ys) for k in n])
+        f = np.sqrt(ys)[:, None] * ((c[:, None] * K).T @ np.sin(2 * math.pi * np.outer(n, xs)))
+        d = np.array([np.where(xs ** 2 + y * y >= 1, q * q, 0).sum() / y ** 2 for y, q in zip(ys, f)])
+        C = np.concatenate([[0], np.cumsum((d[1:] + d[:-1]) / 2 * np.diff(ys))])
+        S.append(1 - C / C[-1])
+    print('p3_billiard, neck: share of each note above 2, 3, 3.6:', [[round(float(np.interp(y, ys, q)), 4) for y in (2, 3, NECK)] for q in S], flush=True)
+    return dict(NY=Y, NX=np.broadcast_to(u, Y.shape), NH=np.array(H), ys=ys, NS=np.array(S))
+
+
 def prepare(work):
+    path = data_path(work, 'p3_billiard_neck.npz')
+    if not os.path.exists(path):
+        np.savez(path, **neck_data())
     path = data_path(work, 'p3_billiard.npz')
     if os.path.exists(path):
         return
@@ -324,6 +371,11 @@ def prepare(work):
 @lru_cache(maxsize=1)
 def D():
     return dict(np.load(data_path(workdir(), 'p3_billiard.npz')))
+
+
+@lru_cache(maxsize=1)
+def ND():
+    return dict(np.load(data_path(workdir(), 'p3_billiard_neck.npz')))
 
 
 # ================================================================================================================= pieces
@@ -467,7 +519,7 @@ def at(name, l):
     return d[name][k] + (d[name][k + 1] - d[name][k]) * (x - k)
 
 
-def box(ax, t, l, cx, cy, sc, a, names=1.0):
+def box(ax, t, l, cx, cy, sc, a, names=1.0, stars=1.0):
     """The universe: a box of galaxies whose three sides are the three scale factors."""
     if a <= 0:
         return
@@ -487,7 +539,7 @@ def box(ax, t, l, cx, cy, sc, a, names=1.0):
     G = np.stack(np.meshgrid(g, g, g, indexing='ij'), -1).reshape(-1, 3)
     x, y, z = P(G)
     dz = (z - z.min()) / (np.ptp(z) + 1e-9)
-    ax.scatter(x, y, s=10 + 26 * dz, c='#cfd8ea', alpha=None, lw=0, zorder=4, edgecolors='none',
+    ax.scatter(x, y, s=stars * (10 + 26 * dz), c='#cfd8ea', alpha=None, lw=0, zorder=4, edgecolors='none',
                facecolors=np.column_stack([np.broadcast_to(rgb('#cfd8ea'), (len(x), 3)), a * (0.25 + 0.6 * dz)]))
     # faces and edges
     for ax_i in range(3):
@@ -800,25 +852,58 @@ def swell(c, t1):
     return ts, np.exp(np.cumsum(2.4 * dv / 60))
 
 
+def skin(ax, k, amp, a, cx, cy, sc, top, hold=0.0):
+    """The table as a skin, laid on its side with its neck to the right, up to the height `top`: note number k (between two whole numbers, a blend)
+    at the size amp. Returns the projection."""
+    d = ND()
+    ca, sa = math.cos(-math.pi / 2), math.sin(-math.pi / 2)
+    S = Scene3(rot3(0.16, -0.95) @ np.array([[ca, -sa, 0], [sa, ca, 0], [0, 0, 1]]), cx, cy, sc)
+    P = lambda x, y, h=0.0: S.project(np.stack([x - 0.25, y - 1.70, h * np.ones_like(x)], -1))
+    if a > 0:
+        q = int(k)
+        H = lerp(d['NH'][q], d['NH'][min(q + 1, len(d['NH']) - 1)], k - q) * amp
+        m = max(4, int(np.searchsorted(d['NY'][:, 0], top)))
+        X, Y, H = d['NX'][:m], d['NY'][:m], H[:m]
+        g = 0.25 * (H[:-1, :-1] + H[1:, 1:] + H[:-1, 1:] + H[1:, :-1])
+        col = WAVE(np.clip(0.5 + 0.5 * np.sign(g) * np.abs(g) ** 0.75, 0, 1))[..., :3]
+        S.surface(X - 0.25, Y - 1.70, 0.40 * H, WHITE, colors=np.maximum(col, 0.10), ambient=0.55, spec=0.35)
+        S.draw(ax, a=a, zorder=4)
+        n = 60
+        for x, y in ((np.zeros(n), np.geomspace(1.0, top, n)), (np.full(n, 0.5), np.geomspace(math.sqrt(3) / 2, top, n)),
+                     (np.linspace(0, 0.5, 24), np.sqrt(1 - np.linspace(0, 0.5, 24) ** 2))):
+            q = P(x, y)
+            glow(ax, q[:, 0], q[:, 1], '#dfe7f5', a, lw=3.2 * min(1.0, sc / 3.0) ** 0.5, r=2, zorder=5 if q[:, 2].mean() > 0 else 3)
+            glow(ax, q[:, 0], q[:, 1], YELLOW, a * hold, lw=5.5, r=3, zorder=6)
+    return P
+
+
+ST = ((2.30, 5.15), (6.05, 5.15), (9.85, 5.15), (13.85, 5.15))   # beat 6: where the four stages of the road stand
+
+
 def part_half(fig, t, B):
-    a = B.q(5, 0.0, 0.9) * (1 - B.q(6, -0.1, 0.8))
+    """Beat 5; the skin and the line of the notes stay for beat 6 and shrink into the last two stages of its road."""
+    a = B.q(5, 0.0, 0.9) * (1 - B.q(7, -0.1, 0.8))
     if a <= 0:
         return
     ax = cam(fig, 8, 4.5, 9, zorder=2)
     b = B.s(5)
-    c_nar, c_slow, c_sw, c_die, c_pin = (cue(B, 5, f) for f in ('too narrow', 'a slow note', 'none can swell', 'or die', 'That pins'))
-    ts, E = swell((c_sw, c_die, c_pin), B.e(5))
+    c_nar, c_slow, c_sw, c_die, c_pin, c_neck = (cue(B, 5, f) for f in ('too narrow', 'a slow note', 'none can swell', 'or die', 'That pins', 'And no note'))
+    c_neck -= 0.35
+    ts, E = swell((c_sw, c_die, c_pin), B.e(6))
     f = lambda x: np.interp(x, ts, E) * np.cos(OM * (x - B.s(4)))
     off = ghost(t, (c_sw, c_die, c_pin))
     col = mix(GOLD, RED, min(1, abs(off) / 0.2))
     s = t - b
+    go = ease((t - B.s(6) - 0.05) / 1.1)                                             # to the road
+    r5 = a * (1 - ease((t - B.s(6) + 0.1) / 0.6))                                    # what belongs to beat 5 alone
+    ne = ease((t - c_neck) / 1.0)                                                    # the eye draws back along the neck
     hold = ease((s - 0.1) / 0.5) * (1 - ease((s - 1.7) / 0.6))                       # the walls light up: nothing gets through
-    at_ = drum(ax, float(f(t)) * 0.75, a, 0.0, 4.85, 5.0, 4.6)
-    for x, y in ((np.zeros(30), np.geomspace(1.0, 2.55, 30)), (np.full(30, 0.5), np.geomspace(math.sqrt(3) / 2, 2.55, 30)),
-                 (np.linspace(0, 0.5, 24), np.sqrt(1 - np.linspace(0, 0.5, 24) ** 2))):
-        q = at_(x, y)
-        glow(ax, q[:, 0], q[:, 1], YELLOW, a * hold, lw=5.5, r=3, zorder=6)
-    na = by(t, c_nar - 0.4, 0.5) * (1 - by(t, c_sw - 0.4, 0.5)) * a                       # how narrow the table is
+    step = [c_neck + 1.0 + 0.42 * k for k in range(6)]
+    k = sum(ease((t - x) / 0.34) for x in step)                                      # one note after another, higher and higher
+    k = lerp(k, 0.0, go)
+    sc = lerp(lerp(4.6, 3.0, ne), 1.62, go)
+    at_ = skin(ax, k, float(f(t)) * 0.75, a, lerp(lerp(4.85, 3.40, ne), ST[2][0] + 0.0, go), lerp(lerp(5.0, 5.35, ne), ST[2][1], go), sc, lerp(2.55, NECK, ne * (1 - go)), hold)
+    na = by(t, c_nar - 0.4, 0.5) * (1 - by(t, c_sw - 0.4, 0.5)) * r5                      # how narrow the table is
     if na > 0:
         q = at_(np.array([0.02, 0.48]), np.array([2.0, 2.0]))
         ax.add_patch(mp.FancyArrowPatch(tuple(q[0, :2]), tuple(q[1, :2]), arrowstyle='<|-|>', mutation_scale=20, lw=3.2, color=WHITE, alpha=na,
@@ -826,19 +911,40 @@ def part_half(fig, t, B):
         lab(ax, q[:, 0].mean() + 0.22, q[:, 1].mean() + 0.02, 'too narrow', na, WHITE, 24, ha='left')
     # its history
     x0, x1, y0 = 0.9, 8.6, 1.95
-    xs = np.linspace(t - 5.0, t, 400)
-    X = x1 - (t - xs) * (x1 - x0) / 5.0
-    ax.plot([x0, x1], [y0, y0], color=DIM, lw=1.2, alpha=a)
-    glow(ax, X, y0 + 0.40 * f(xs), col, a, lw=2.8, r=2)
-    glowdot(ax, x1, y0 + 0.40 * float(f(t)), col, a, ms=11)
+    ha = r5 * (1 - ne)
+    if ha > 0:
+        xs = np.linspace(t - 5.0, t, 400)
+        X = x1 - (t - xs) * (x1 - x0) / 5.0
+        ax.plot([x0, x1], [y0, y0], color=DIM, lw=1.2, alpha=ha)
+        glow(ax, X, y0 + 0.40 * f(xs), col, ha, lw=2.8, r=2)
+        glowdot(ax, x1, y0 + 0.40 * float(f(t)), col, ha, ms=11)
+    # under the neck: how much of each note lies farther up. Every one comes down to nothing
+    nk = ne * r5
+    if nk > 0:
+        d = ND()
+        m = (d['ys'] > 0.9) & (d['ys'] <= NECK)
+        X = at_(np.full(m.sum(), 0.25), d['ys'][m])[:, 0]
+        yb, h = 1.55, 1.75
+        ax.plot([X[0], X[-1] + 0.35], [yb, yb], color=DIM, lw=1.4, alpha=nk)
+        for q in range(7):
+            v = 1.0 if q == 0 else ease((t - step[q - 1]) / 0.34)
+            new = max(0.0, 1 - abs(k - q))
+            glow(ax, X, yb + h * d['NS'][q][m], mix(DIM, GOLD, 0.35 + 0.65 * new), nk * v * (0.55 + 0.45 * new), lw=1.8 + 1.6 * new, r=2 if new > 0.3 else 0)
+        lab(ax, X[-1] + 0.35, yb + 1.55, 'how much of it\nlies farther up', nk * by(t, c_neck + 0.8), GREY, 22, ha='right')
+        q = at_(np.array([0.5, 0.5]), np.array([2.75, NECK]))
+        w = at_(np.array([0.25, 0.25]), np.array([NECK - 0.02, NECK + 0.28]))
+        lab(ax, q[0, 0], q[0, 1] + 1.75, 'the neck, without end', nk * by(t, c_neck + 0.5), WHITE, 24)
+        arrow(ax, w[0, 0], w[0, 1], w[1, 0], w[1, 1], nk * by(t, c_neck + 0.5), WHITE, lw=3, head=22)
+        lab(ax, X[0], yb - 0.42, 'one bound for every note: proved', nk * by(t, cue(B, 5, 'however high') - 0.1), GREEN, 24, ha='left')
     # the plane of its two numbers
     d = D()
-    cx, w, yb, yt = 11.9, 1.45, 1.35, 7.95
+    cx, w, yb, yt = lerp(11.9, ST[3][0], go), lerp(1.45, 0.78, go), lerp(1.35, ST[3][1] - 1.35, go), lerp(7.95, ST[3][1] + 1.35, go)
+    ms = lerp(1.0, 0.62, go)
     gy = lambda g: yb + (yt - yb) * g / 21.0
     ax.add_patch(mp.Rectangle((cx - w, yb), 2 * w, yt - yb, fc='#161d2e', ec='none', alpha=a, zorder=1))
     for x, s_ in ((cx - w, '0'), (cx + w, '1')):
         ax.plot([x, x], [yb, yt], color=DIM, lw=1.4, alpha=a)
-        lab(ax, x, yb - 0.32, s_, a, GREY, 24)
+        lab(ax, x, yb - 0.32, s_, r5, GREY, 24)
     glow(ax, [cx, cx], [yb, yt], YELLOW, a, lw=3.0, r=2, zorder=2)
     # a slow note has a small real eigenvalue: its two numbers part along the bottom, off the line. The table's width bars that whole zone
     part = by(t, c_slow - 0.4, 0.7)
@@ -853,31 +959,106 @@ def part_half(fig, t, B):
         top = yb + (gy(math.sqrt(4 * math.pi ** 2 - 0.25)) - yb) * bar
         ax.add_patch(mp.Rectangle((cx - w, yb), 2 * w, top - yb, fc=mix(BG, RED, 0.30), ec='none', alpha=0.95 * a, zorder=3))
         ax.plot([cx - w, cx + w], [top, top], color=RED, lw=2.2, alpha=a, zorder=3.1)
-        lab(ax, cx + w + 0.2, yb + 0.95, "doesn't fit", bar * a, GREY, 22, ha='left')
-    lab(ax, cx, yb - 0.32, '½', a, YELLOW, 28)
+        lab(ax, cx + w + 0.2, yb + 0.95, "doesn't fit", bar * r5 * (1 - ne), GREY, 22, ha='left')
+    lab(ax, cx, yb - 0.32, '½', a, YELLOW, lerp(28, 24, go))
     gx = cx + 2 * w * off
     rest = d['notes'][0]
     if abs(off) > 0.01:
         glowdot(ax, cx, gy(rest), GOLD, 0.35 * a, ms=9, r=1)
         ax.plot([cx, gx], [gy(rest)] * 2, color=col, lw=2, alpha=0.8 * a, zorder=4)
-    glowdot(ax, gx, gy(rest), col, a, ms=14)
-    for k, g in enumerate(d['notes'][1:]):
-        v = by(t, c_pin + 0.9 + 0.13 * k, 0.4)
-        glowdot(ax, cx, gy(g), GOLD, a * v, ms=12)
-    wa = ease(abs(off) / 0.3) * a
+    glowdot(ax, gx, gy(rest), col, a, ms=14 * ms)
+    for q, g in enumerate(d['notes'][1:]):
+        v = by(t, c_pin + 0.9 + 0.13 * q, 0.4)
+        glowdot(ax, cx, gy(g), GOLD, a * v, ms=12 * ms)
+    if nk > 0:                                                                       # the one that is sounding
+        ax.plot([cx], [np.interp(k, range(7), [gy(g) for g in d['notes']])], 'o', ms=24, mfc='none', mec=WHITE, mew=2.6, alpha=nk, zorder=8)
+    wa = ease(abs(off) / 0.3) * r5
     lab(ax, cx + w + 0.2, gy(rest) + 0.2, 'swells' if off > 0 else 'dies away', wa, RED, 24, ha='left')
     lab(ax, cx + w + 0.2, gy(rest) - 0.62, 'only with\na leak', wa, GREY, 24, ha='left')
-    lab(ax, cx + w + 0.2, gy(16.0), 'the notes', by(t, c_pin + 1.0, 0.5) * a, GOLD, 24, ha='left')
+    lab(ax, cx + w + 0.2, gy(16.0), 'the notes', by(t, c_pin + 1.0, 0.5) * r5, GOLD, 24, ha='left')
 
 
 # ================================================================================================================== beat 6
+
+def part_road(fig, t, B):
+    """The road in one picture: Einstein's box, the ball on the table, the wave, its notes. One theorem holds all four stages; it is about one point of
+    space; and one link, from the ball to the wave, is a choice."""
+    a = B.q(6, 0.3, 0.8) * (1 - B.q(7, -0.1, 0.8))
+    if a <= 0:
+        return
+    ax = cam(fig, 8, 4.5, 9, zorder=2.5)
+    c_ein, c_not, c_one, c_qg, c_pt, c_ch, c_how = (cue(B, 6, f) for f in ("from Einstein's", 'to these notes', 'is now one', 'quantum gravity', 'at a single', 'once you choose', 'how to make'))
+    d = D()
+    l = 2.0 + 0.85 * (t - B.s(6))
+    box(ax, t, l, *ST[0], 0.55, a, names=1.0, stars=0.25)
+    # the ball on the half tile: the same solution
+    z = half_tile(1, n=60, top=2.35)
+    put = lambda q: complex(*ST[1]) + 1.65 * (q - complex(0.25, 1.62))
+    pfill(ax, put(z), F_FRONT, 0.40 * a, z=2)
+    pline(ax, np.append(put(z), put(z)[:1]), '#dfe7f5', a, lw=2.4, z=3, g=False)
+    n = int(l * 100)
+    w = put(d['fz'][max(0, n - 330):n + 1:2])
+    al = np.linspace(0, 1, len(w) - 1) ** 1.2 * 0.9 * a
+    P = np.stack([w.real, w.imag], -1)
+    ax.add_collection(LineCollection(np.stack([P[:-1], P[1:]], 1), colors=np.column_stack([np.broadcast_to(rgb(GOLD), (len(al), 3)), al]), linewidths=2.2, zorder=4))
+    q = put(complex(at('fz', l)))
+    glowdot(ax, q.real, q.imag, GOLD, a, ms=12, zorder=7)
+    # the links, lit by a light that goes from the first stage to the last
+    G = ((3.85, 5.15), (6.95, 8.05), (11.70, 12.80))
+    run = min(1.0, max(0.0, (t - c_ein + 0.1) / (c_not + 0.75 - c_ein)))
+    y = ST[0][1]
+    X = lerp(ST[0][0], ST[3][0], run)
+    ch = by(t, c_ch, 0.5)
+    for i, (x0, x1) in enumerate(G):
+        lit = ease((X - x0) / (x1 - x0))
+        c = mix(GREEN, YELLOW, ch) if i == 1 else GREEN
+        ax.plot([x0, x1], [y, y], color=GREY, lw=2, alpha=0.5 * a, ls=(0, (2, 3)), zorder=3)
+        if lit > 0:
+            pulse = 1 + (0.45 * ch * (1 + math.sin(6 * (t - c_ch))) if i == 1 else 0)
+            arrow(ax, x0, y, x0 + (x1 - x0) * lit, y, a, c, lw=4.2 * pulse, head=26, zorder=5)
+    if 0 < run < 1:
+        glowdot(ax, X, y, WHITE, a * math.sin(math.pi * run) ** 0.3, ms=15, zorder=8)
+    first = 1 - by(t, c_one + 0.2)
+    lab(ax, ST[0][0], 3.05, "Einstein's equations", a * by(t, c_ein) * first, WHITE, 24)
+    lab(ax, ST[3][0], 3.05, 'the notes', a * by(t, c_not) * first, GOLD, 24)
+    for i, name in ((1, 'a ball'), (2, 'a wave')):
+        lab(ax, ST[i][0], 3.05, name, a * by(t, c_ein + 0.5 * i) * (first + (1 - first) * ch), WHITE, 24)
+    # one theorem round all of it
+    fr = by(t, c_one, 1.1)
+    if fr > 0:
+        x0, x1, y0, y1 = 0.62, 15.38, 2.62, 7.30
+        FX, FY = partial([8, x1, x1, x0, x0, 8], [y1, y1, y0, y0, y1, y1], fr)
+        glow(ax, FX, FY, GREEN, a, lw=3.2, r=2, zorder=6)
+        lab(ax, 8, 7.85, 'one theorem', a * by(t, c_one + 0.3), GREEN, 30)
+    # space as a field of points; the theorem stands over one of them
+    sp = by(t, c_pt - 0.5, 0.8) * a
+    if sp > 0:
+        for r in range(3):
+            y_, u = 0.98 + 0.42 * r, 0.92 - 0.10 * r
+            for c in range(-7, 8):
+                if (r, c) != (1, 0):
+                    ax.plot([8 + u * c], [y_], 'o', ms=8 - 1.4 * r, color=GREY, alpha=0.75 * sp, mec='none', zorder=4)
+        for x in (0.62, 15.38):
+            ax.plot([8, lerp(8, x, sp / max(a, 1e-6))], [1.40, lerp(1.40, 2.62, sp / max(a, 1e-6))], color=GOLD, lw=1.6, alpha=0.6 * sp, zorder=3)
+        glowdot(ax, 8, 1.40, GOLD, sp, ms=15, zorder=8)
+        ax.text(8.0, 2.13, 'near the Bang, one point of empty space', color=GOLD, fontsize=24, ha='center', va='center', alpha=sp, zorder=9,
+                bbox=dict(fc=BG, ec='none', pad=2, alpha=sp))
+    lab(ax, sum(G[1]) / 2, y + 0.62, 'a choice', a * ch, YELLOW, 26)
+
+
+# ================================================================================================================== beat 7
 
 NV = (0.62, 1.42, 3.3)
 LAM = lambda p: math.sqrt(p) * float(D()['cn'][p - 1])
 
 
+def circle_from(B):
+    """When the circle takes over from the lines, in beat 8."""
+    return cue(B, 8, 'And for this') - 0.1
+
+
 def walk_t(t, B):
-    return max(0.0, t - cue(B, 6, 'Add the wave') - 1.0)
+    return max(0.0, t - cue(B, 7, 'Add the wave') - 1.0)
 
 
 def sublattice(ax, x, y, j, a, cx, cy, sc, col, cell=True):
@@ -901,13 +1082,13 @@ def sublattice(ax, x, y, j, a, cx, cy, sc, col, cell=True):
 
 
 def part_primes(fig, t, B):
-    a = B.q(6, 0.0, 0.9) * (1 - B.q(7, 1.2, 0.9))
+    a = B.q(7, 0.0, 0.9) * (1 - ease((t - circle_from(B) + 0.2) / 0.9))
     if a <= 0:
         return
     bx = cam(fig, 8, 4.5, 9, zorder=1)
     ax = cam(fig, 8, 4.5, 9, zorder=2)
     d = D()
-    s = t - B.s(6)
+    s = t - B.s(7)
     P = lambda z: to_plane(z, NV) - 3.05
     plane = a
     edge = 9.75
@@ -918,8 +1099,8 @@ def part_primes(fig, t, B):
     wt = walk_t(t, B)
     x, y = (float(q) for q in zwalk(wt))
     z = P(complex(x, y))
-    glowdot(ax, z.real, z.imag, WHITE, B.q(6, 1.0, 0.6) * a, ms=15, zorder=8)
-    c_in, c_three, c_add, c_same = (cue(B, 6, f) for f in ('Inside a grid', 'three grids', 'Add the wave', 'the same multiple'))
+    glowdot(ax, z.real, z.imag, WHITE, B.q(7, 1.0, 0.6) * a, ms=15, zorder=8)
+    c_in, c_three, c_add, c_same = (cue(B, 7, f) for f in ('Inside a grid', 'three grids', 'Add the wave', 'the same multiple'))
     when = [c_three - 0.5 + 0.75 * j for j in range(3)]
     lit = [by(t, x) for x in when]
     pull = [((t - c_add) / 0.9) % 1.0 if t > c_add else 0.0 for _ in when]
@@ -952,7 +1133,16 @@ def part_primes(fig, t, B):
     ma = by(t, c_add + 1.2) * a
     if ma > 0:
         plot_lines(ax, t, B, ma, wt)
-        lab(ax, 12.85, 1.02, 'always one slope: the dial', a * by(t, c_same + 0.5) * (1 - B.q(7, 0.0, 0.5)), YELLOW, 26)
+        lab(ax, 12.85, 1.02, 'always one slope: the dial', a * by(t, c_same + 0.5) * (1 - B.q(8, 0.0, 0.5)), YELLOW, 26)
+        far = by(t, cue(B, 8, 'always short'), 0.9) * ma                    # were the wave the same at all three neighbours as here, the line would be this steep
+        if far > 0:
+            u = np.array([-1.0, 1.0]) * 1.80 * far
+            cx, cy = 12.85, 4.55
+            ax.fill_between(cx + np.array([-1.80, 0, 1.80]), cy - np.array([1.0, 0, 1.0]) * 1.80 * 3 * 1.35 / 2.35, cy + np.array([1.0, 0, 1.0]) * 1.80 * 3 * 1.35 / 2.35,
+                            color=YELLOW, alpha=0.07 * far, lw=0, zorder=1)
+            ax.plot(cx + u, cy + u * 3 * 1.35 / 2.35, color=YELLOW, lw=3, ls=(0, (4, 3)), alpha=far, zorder=4)
+            lab(ax, cx - 0.69, cy - 2.68, 'all three\nalike', far, YELLOW, 22)
+            lab(ax, cx, 0.98, 'at the prime two,\nnever that steep: proved', a * by(t, cue(B, 8, "that's proved") - 0.3), GREEN, 24)
 
 
 def plot_lines(ax, t, B, a, wt):
@@ -963,38 +1153,48 @@ def plot_lines(ax, t, B, a, wt):
     lab(ax, cx + 2.75, cy + 0.33, 'the wave here', a, WHITE, 22, ha='right')
     lab(ax, cx + 0.12, cy + 3.25, 'added over the neighbours', a, WHITE, 22)
     k = min(int(wt * 50), len(d['T']) - 1)
+    alone = 1 - 0.8 * by(t, cue(B, 8, 'always short') - 0.1, 0.7)                 # the limit shown is the prime two's: the other primes' lines step back
     for i, (p, col) in enumerate(zip((2, 3, 5, 7), (YELLOW, TEAL, PINK, BLUE))):
-        on = 1.0 if i == 0 else B.q(7, 0.05 + 0.25 * i, 0.4)
+        on = 1.0 if i == 0 else B.q(8, 0.05 + 0.25 * i, 0.4)
         if on <= 0 or k < 2:
             continue
         X, Y = cx + ux * d['here'][:k + 1], cy + uy * d['sums'][i][:k + 1]
+        on *= 1.0 if i == 0 else alone
         glow(ax, X, Y, col, a * on, lw=3.2, r=2, zorder=4)
         glowdot(ax, X[-1], Y[-1], WHITE if i == 0 else col, a * on, ms=11, zorder=6)
 
 
-# ================================================================================================================== beat 7
+# ================================================================================================================== beat 8
 
 def part_circle(fig, t, B):
-    a = B.q(7, 1.4, 0.9) * (1 - B.q(8, -0.1, 0.8))
+    t0 = circle_from(B)
+    a = ease((t - t0) / 0.9) * (1 - B.q(9, -0.1, 0.8))
     if a <= 0:
         return
     ax = cam(fig, 8, 4.5, 9, zorder=3)
-    s = t - B.s(7)
     d = D()
-    cx, cy, r = 8.0, 4.75, 2.95
-    grow = ease((s - 1.4) / 1.0)
+    cx, cy, r = 8.0, 4.95, 2.85
+    grow = ease((t - t0) / 1.0)
     th = np.linspace(0, 2 * math.pi * grow, 200)
     glow(ax, cx + r * np.cos(th), cy + r * np.sin(th), YELLOW, a, lw=3.0, r=2)
-    yb = 1.15
-    ax.plot([cx - r - 1.6, cx + r + 1.6], [yb, yb], color=GREY, lw=1.6, alpha=a)
-    for sg, name in ((-1, 'the edge'), (1, 'the edge')):
+    yb, reach = 1.50, 7.1
+    ax.plot([cx - reach, cx + reach], [yb, yb], color=GREY, lw=1.6, alpha=a)
+    for sg in (-1, 1):
         ax.plot([cx + sg * r] * 2, [yb - 0.14, yb + 0.14], color=YELLOW, lw=3, alpha=a)
         ax.plot([cx + sg * r] * 2, [yb, cy], color=YELLOW, lw=1.0, alpha=0.35 * a, ls=(0, (3, 4)))
-    lab(ax, cx + r + 0.25, yb + 0.36, 'edge', a, YELLOW, 24, ha='left')
-    lab(ax, cx - r - 0.25, yb + 0.36, 'edge', a, YELLOW, 24, ha='right')
+    lab(ax, cx + r - 0.12, yb + 0.36, 'edge', a, YELLOW, 24, ha='right')
+    lab(ax, cx - r + 0.12, yb + 0.36, 'edge', a, YELLOW, 24, ha='left')
     ps = [int(p) for p in primes_upto(100)]
-    c_when, c_every, c_open = (cue(B, 7, f) for f in ('Whether', 'for every note', "It's open"))
-    prog = (t - B.s(7) - 2.2) / (c_open - 0.4 - B.s(7) - 2.2) * len(ps)
+    c_every, c_open = (cue(B, 8, f) for f in ('for every note', "It's open"))
+    prog = (t - t0 - 0.8) / (c_open - 0.4 - t0 - 0.8) * len(ps)
+    # the far end: the number of neighbours, p + 1, on the same axis. It stands outside the edge and moves out from prime to prime
+    k = min(len(ps) - 1.001, max(0.0, prog - 0.5))
+    far = [r * (p + 1) / (2 * math.sqrt(p)) for p in ps]
+    x = lerp(far[int(k)], far[int(k) + 1], ease((k - int(k)) / 0.8))
+    fa = a * by(t, t0 + 0.5) * (1 - ease((x - reach + 0.5) / 0.5))
+    for sg in (-1, 1):
+        ax.plot([cx + sg * x] * 2, [yb - 0.26, yb + 0.26], color=WHITE, lw=4, alpha=fa, zorder=6)
+        lab(ax, cx + sg * x, yb - 0.55, 'far end', fa, WHITE, 22)
     cur = None
     for k, p in enumerate(ps):
         f = min(1.0, max(0.0, prog - k))
@@ -1009,24 +1209,25 @@ def part_circle(fig, t, B):
         ax.plot([cx + x], [yb], 'o', ms=7, color=WHITE, alpha=a * f * (0.45 + 0.55 * new), mec='none', zorder=5)
         cur = p
     if cur:
-        lab(ax, 2.9, 4.85, str(cur), a, WHITE, 54)
-        lab(ax, 2.9, 5.75, 'at the prime', a, GREY, 24)
-    lab(ax, 13.4, 5.35, 'every note,\nevery prime:', by(t, c_every - 0.3) * a, WHITE, 28)
-    lab(ax, 13.4, 4.2, 'open', by(t, c_open - 0.2, 0.4) * a, RED, 38)
+        lab(ax, 2.7, 5.05, str(cur), a, WHITE, 54)
+        lab(ax, 2.7, 5.95, 'at the prime', a, GREY, 24)
+    lab(ax, 13.3, 6.55, 'every note, every prime', by(t, t0 + 0.8) * a, WHITE, 26)
+    lab(ax, 13.3, 5.75, 'never at the far end:\nproved', by(t, t0 + 1.0) * a, GREEN, 26)
+    lab(ax, 13.3, 4.45, 'always on the circle:\nopen', by(t, c_open - 0.2, 0.4) * a, RED, 26)
 
 
-# ================================================================================================================== beat 8
+# ================================================================================================================== beat 9
 
 GAS = (2, 3, 5, 7)
 
 
 def part_gas(fig, t, B):
-    a = B.q(8, -0.4, 0.6) * (1 - B.q(9, -0.1, 0.8))
+    a = B.q(9, -0.4, 0.6) * (1 - B.q(10, -0.1, 0.8))
     if a <= 0:
         return
     ax = cam(fig, 8, 4.5, 9, zorder=2)
-    s = t - B.s(8)
-    c_part, c_try, c_past, c_each, c_temp, c_pile, c_ins, c_turn, c_curl = (cue(B, 8, f) for f in (
+    s = t - B.s(9)
+    c_part, c_try, c_past, c_each, c_temp, c_pile, c_ins, c_turn, c_curl = (cue(B, 9, f) for f in (
         'a particle', 'Try it', 'out past', 'Each extra', 'at one temp', 'every prime piles', 'Inside the', 'each arrives', 'the sum curls'))
     beta = lerp(1.9, 1.0, ease((t - c_each - 0.4) / (c_temp + 0.5 - c_each)))          # one over the temperature
     yp = lambda p: 1.85 + 3.55 * (math.log(p) - math.log(2))
@@ -1034,14 +1235,14 @@ def part_gas(fig, t, B):
     xl, u, right = 2.25, 1.05, 8.5
     n = np.arange(0, 60)
     for k, p in enumerate(GAS):
-        f = B.q(8, 0.1 + 0.35 * k, 0.6) * a
+        f = B.q(9, 0.1 + 0.35 * k, 0.6) * a
         y = yp(p)
         ax.plot([xl - 0.35, right], [y, y], color=DIM, lw=1.4, alpha=0.9 * f)
         lab(ax, xl - 0.75, y, str(p), f, WHITE, 28)
         # the flat wave: arrow n is x^n, all the same way
         la = by(t, c_try + 0.7 + 0.1 * k) * a
         # its particle, loose on its own level until the gas is tried on a wave
-        fr = B.q(8, 0.7 + 0.35 * k, 0.6) * a * (1 - by(t, c_try + 0.8 + 0.1 * k, 0.5))
+        fr = B.q(9, 0.7 + 0.35 * k, 0.6) * a * (1 - by(t, c_try + 0.8 + 0.1 * k, 0.5))
         home = by(t, c_try - 0.3, 1.1)
         xf = lerp(xl + 0.5 * (right - xl) * (1 + 0.9 * math.sin((1.9 - 0.25 * k) * s + 1.7 * k)), xl + 0.5, home)
         glowdot(ax, xf, y, WHITE, fr, ms=15, zorder=6)
@@ -1070,7 +1271,7 @@ def part_gas(fig, t, B):
             e = 11.9 + 1j * y + 1.75 / (1 - zf)
             glowdot(ax, e.real, e.imag, YELLOW, wa * by(t, c_curl + 0.6, 0.5), ms=9, zorder=7)
     # the levels are prices: a prime costs its logarithm
-    ea = B.q(8, 0.0, 0.6) * a
+    ea = B.q(9, 0.0, 0.6) * a
     arrow(ax, 1.08, 1.85, 1.08, 6.95, ea, GREY, lw=1.8, head=16)
     lab(ax, 1.3, 7.3, 'energy', ea, GREY, 24)
     # the flat wave's dial, p + 1 against the edge 2 sqrt p: out past the edge at every prime
@@ -1099,7 +1300,7 @@ def part_gas(fig, t, B):
     lab(ax, 13.0, 7.95, 'our wave', by(t, c_ins + 0.1) * a, GOLD, 30)
 
 
-# ================================================================================================================== beat 9
+# ================================================================================================================== beat 10
 
 NEXT = (complex(8, 4.993), 3.39)                    # where the next section's table stands: centre and radius
 L_END = 16.83                                       # there the ball is as good as where that section's ball starts, and flies the same way
@@ -1124,23 +1325,23 @@ def turn_at(l):
 
 
 def part_close(fig, t, B):
-    a = B.q(9, 0.0, 1.0)
+    a = B.q(10, 0.0, 1.0)
     if a <= 0:
         return
     bx = cam(fig, 8, 4.5, 9, zorder=1)
     ax = cam(fig, 8, 4.5, 9, zorder=2)
     d = D()
-    s = t - B.s(9)
+    s = t - B.s(10)
     view = (0.25, 1.75, 2.75)
-    c_notes, c_ball = cue(B, 9, 'and its notes'), cue(B, 9, 'And the ball')
-    ell = lambda x: L_END + 0.8 * (x - B.e(9) - TAIL)
+    c_notes, c_ball = cue(B, 10, 'and its notes'), cue(B, 10, 'And the ball')
+    ell = lambda x: L_END + 0.8 * (x - B.e(10) - TAIL)
     l = ell(t)
     # the half tile opens into the table with three walls: the moment is chosen (within a second) so that this only turns it
     lu = ell(c_ball - 0.1)
     while not turn_at(lu)[1]:
         lu += 0.01
     moves, _, ang = turn_at(lu)
-    tu = B.e(9) + TAIL + (lu - L_END) / 0.8
+    tu = B.e(10) + TAIL + (lu - L_END) / 0.8
     u, op = by(t, tu, 1.5), by(t, tu + 0.15, 1.1)
     cen, rad = NEXT
     off = -4.6
@@ -1203,6 +1404,7 @@ def draw(fig, t, B):
     part_mirror(fig, t, B)
     part_wave(fig, t, B)
     part_half(fig, t, B)
+    part_road(fig, t, B)
     part_primes(fig, t, B)
     part_circle(fig, t, B)
     part_gas(fig, t, B)

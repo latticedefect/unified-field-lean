@@ -37,7 +37,8 @@ Claims:
   Dec24/DensityFunctional/EulerLSeries.lean:80 hasProd_localFactor_lSeries; Dec14/FreyStitch/SpinCircle.lean hasse_bound; drawn: y^2 + y = x^3 -
   x, counted by the code, in the opening too. At 37, its one bad prime, there is no pair of roots and the dial is left empty and grey
 - the note of the billiard: CoverL.lean:125 wave_cover_sum; its dials are Hejhal's numbers from p3_billiard, inside the edge at every prime up to
-  97; for every note and prime: open, Dec24/GravityLaw/WaveRamanujan/Door.lean:74 RamanujanPetersson
+  97; for every note and prime: open, Dec24/GravityLaw/WaveRamanujan/Door.lean:74 RamanujanPetersson. Never at the far end, where the number is p + 1: proved, for
+  every odd note and every prime -> Dec25/ColeyProblems/RamanujanBianchi.lean:321 lam_lt
 - the grids inside a row of points are one for each whole number, and their weighted sum is zeta, with one root for each prime -> classical
 - layer k of the primes, the sum of p^(-k s), converges exactly for k s > 1; the first gives out at one, the second at one half, where it is the
   first layer's sum at one -> Dec24/PrimeLayer/DeepLayers.lean:53 layer_summable_iff, :65 critical_line_is_second_layer
@@ -55,6 +56,20 @@ Claims:
   dag/plans/2026-12-25_big_picture.md 3.3. The last picture is a schematic drawing (said on screen): all the primes on one arm and the ordinary
   size on the other, as in p2_balance; the dots on the line are the first eleven zeros (mpmath); two neighbours meet and leave the line as a pair,
   as in p1_riemann; the tilt and the red beads are drawn, not computed
+- every number system has a line like that, and so does every way of sorting by remainder, and every curve: zeta's own line gives none of these bounds. The lines used: Dedekind's zeta
+  function of the field (extended hypothesis, `RH.AlpogePortErh.erh`), the functions of the remainder's characters (`RH.AlpogePortTargets.dirichletCriticalLine`), the function of the curve
+  (Dec26/CurveExplicit/CurvePrimeSum.lean:48 explicitInput_curve, `curveF_zero_re`) -> proved, all three. Drawn: the zeros up to 55 for the square grid's numbers and for
+  sorting by four, which are the same two functions, zeta and one character's; up to 31 for y^2 + y = x^3 - x, whose lowest one stands at the foot: its rank is one (PARI, `prepare`)
+- with the lines settled, square-root error for the primes (up to log squared) -> in every number field, Galois or not: Dec26/NFExplicit/RieszVonKoch.lean:931
+  psiBoundK_all; in every remainder class prime to the modulus (the others hold one prime at most: "that has room for them"), one constant for all moduli:
+  Dec26/PrimesInAP/PrimesInAP.lean:462 psiAP_bound_uniform. "As even as they can be", as in p1_riemann: that the error does reach the size of the
+  square root again and again -> classical
+- the misses on every elliptic curve over the rationals cancel as well: the sum of a_p log p up to x is at most C x log^2 x, where Hasse's bound alone allows x^(3/2)
+  -> Dec26/CurveExplicit/CurvePrimeSum.lean:240 curve_trace_sum_bound. A curve's miss is p3_quadratic's
+- drawn (`even_sums`, computed): (psi_K(x) - x)/sqrt x for the square grid's numbers and (psi(x; 4, a) - x/2)/sqrt x for a = 1, 3, x from 20 to a million on a log
+  scale, walls at two square roots and at one; for y^2 + y = x^3 - x the sum over p up to 60000 over x, walls at 3, and the same sum with |a_p| (138 at the end). That
+  they stay between those walls for ever is not claimed; the theorems have log squared more. The curve's sum is drawn with the sign of p1_bsd: up is over, more points than one an hour
+Changed from the last cut: (26 December) the never-at-the-far-end clause of beat 6 and beat 10 are new; the beam leaves at the end and the line of zeros stays for p3_one.
 """
 import itertools
 from kit import *
@@ -74,7 +89,7 @@ BEATS = [
     ("So a side blows up at the first of the two roots, and its formula at both. For the prime five, they're the horizons of the very hole we "
      "met. Each prime brings one spinning hole, and their towers multiply to the whole.", 0.1),
     ("Add up anything that a step only multiplies, and the dials move. Plain counting, or the shells of E eight, each on its own "
-     "scale: every dial at the far end. A curve: all inside the edge. A note of the billiard: inside too, as far as we've looked.", 0.1),
+     "scale: every dial at the far end. A curve: all inside the edge. A note of the billiard: never at the far end, and inside too, as far as we've looked.", 0.1),
     ("So where does it break? Take a single row of points, with one grid inside it for each whole number. Add them up: that's Riemann's zeta "
      "function. No one prime breaks it: there are just too many. So peel them in layers: every prime once, twice, three times.", 0.1),
     ("Now let the sparse ones count for more. At one, the first layer gives out: double the digits, and it climbs almost the same step again, "
@@ -82,6 +97,8 @@ BEATS = [
     ("From the other side, the flip shows the same, and one half is the seam. Right of it, only the first layer could hide a zero. The product "
      "can't say: it stopped at one. The flip gets across, but only to say a zero has a twin. What settles it is the balance: a zero off the "
      "line would tip it.", 0.9),
+    ("Every number system has a line like that, and so does every way of sorting by remainder, and every curve. With the lines all settled, the primes are as "
+     "even as they can be, in every number system, and in every remainder class that has room for them. And the misses on every curve cancel just as well.", 0.9),
 ]
 
 C2, C3, C5 = BLUE, PINK, TEAL                                # the colours of the primes two, three and five in this section
@@ -799,7 +816,8 @@ def scene_dials(fig, ax, t, B):
         ax.imshow(im, extent=(3.6, 12.4, 4.45, 8.35), origin='lower', interpolation='bilinear', zorder=2, aspect='auto')
         ax.set_xlim(0, 16)
         ax.set_ylim(0, 9)
-        lab(ax, 8, 3.92, 'inside at every prime computed; always: open', c3 * at(t, cue(B, 6, 'inside too') + 0.2, 0.5), RED, 24)
+        lab(ax, 8, 4.05, 'never at the far end: proved', c3 * at(t, cue(B, 6, 'never at') - 0.1, 0.5), GREEN, 24)
+        lab(ax, 8, 3.50, 'inside at every prime computed; always: open', c3 * at(t, cue(B, 6, 'inside too') + 0.2, 0.5), RED, 24)
 
 
 @lru_cache(maxsize=1)
@@ -836,7 +854,42 @@ def prime_sums():
     return S, G
 
 
+def even_sums(N=10 ** 6, M=60000):
+    """The three examples of the last beat. Prime powers weighed by log p, less their share, in units of the square root: the primes of the square
+    grid (the number p^k counts once for each of its ideals of that size), and the primes that leave one, or three, on division by four. And the
+    misses of y^2 + y = x^3 - x, each weighed by log p and added up, over x; beside it the same sum with every miss taken the same way."""
+    L = np.zeros(N + 1)
+    for p in primes_upto(N):
+        q = int(p)
+        while q <= N:
+            L[q] = math.log(p)
+            q *= int(p)
+    n = np.arange(N + 1)
+    x = np.unique(np.round(np.geomspace(20, N, 1400)).astype(int))
+    err = lambda w, c: (np.cumsum(L * w)[x] - c * x) / np.sqrt(x)
+    ps = primes_upto(M)
+    miss = np.array([trace37(int(p)) for p in ps])
+    net, one_way = np.cumsum(miss * np.log(ps)) / ps, np.cumsum(np.abs(miss) * np.log(ps)) / ps
+    u = np.log(x / x[0]) / math.log(x[-1] / x[0])
+    k = ps >= 20
+    v = np.log(ps[k] / 20) / math.log(M / 20)
+    print('p3_euler, even: grid', *np.round([err(1 + np.array([0, 1, 0, -1])[n % 4], 1).min(), err(1 + np.array([0, 1, 0, -1])[n % 4], 1).max()], 2), 'classes',
+          *[np.round(np.abs(err(n % 4 == a, 0.5)).max(), 2) for a in (1, 3)], 'misses, net', np.round([net[k].min(), net[k].max()], 2), 'one way', round(one_way[-1], 1), flush=True)
+    return dict(u=u, grid=err(1 + np.array([0, 1, 0, -1])[n % 4], 1.0), one=err(n % 4 == 1, 0.5), three=err(n % 4 == 3, 0.5), v=v, net=net[k], way=one_way[k])
+
+
 def prepare(work):
+    g = data_path(work, 'p3_euler_lines.npz')
+    if not os.path.exists(g):
+        from sage.all import pari, EllipticCurve
+        top = 56
+        read = lambda L: np.array([float(z) for z in pari.lfunzeros(L, top)])
+        zeta, chi, curve = read(1), read(-4), read(pari(EllipticCurve([0, 0, 1, -1, 0])))
+        print('p3_euler, lines: first zeros of zeta', zeta[:2], 'of the character by four', chi[:2], 'of the curve', curve[:3], flush=True)
+        np.savez(g, two=np.sort(np.concatenate([zeta, chi])), curve=curve)
+    g = data_path(work, 'p3_euler_even.npz')
+    if not os.path.exists(g):
+        np.savez(g, **even_sums())
     f = data_path(work, 'p3_euler.npz')
     check_grids()
     if os.path.exists(f):
@@ -875,6 +928,11 @@ def prepare(work):
 @lru_cache(maxsize=1)
 def D():
     return dict(np.load(data_path(workdir(), 'p3_euler.npz')))
+
+
+@lru_cache(maxsize=1)
+def EVEN():
+    return dict(np.load(data_path(workdir(), 'p3_euler_even.npz')), **np.load(data_path(workdir(), 'p3_euler_lines.npz')))
 
 
 def steps(s):
@@ -1141,13 +1199,15 @@ TRAY = 4.72                                                  # how far out the t
 
 
 def scene_beam(ax, t, B, rest=1.0, line=1.0):
-    """The end (schematic): the balance of p2_balance, every prime on one arm and the ordinary size on the other, under the line of the zeros.
-    A pair of zeros leaves the line, a surplus of primes comes down on their arm, infinity cannot pay, and the pair has to go back.
-    `rest` and `line` fade the picture and its yellow line: p3_one opens on this picture and takes the line away with it."""
+    """Beat 9's end (schematic): the balance of p2_balance, every prime on one arm and the ordinary size on the other, under the line of the zeros.
+    A pair of zeros leaves the line, a surplus of primes comes down on their arm, infinity cannot pay, and the pair has to go back. In beat 10 the
+    beam goes, and the line with its zeros stays. `rest` and `line` fade the picture and its yellow line: p3_one opens on this picture and takes the
+    line away with it."""
     tb, tz = cue(B, 9, 'What settles'), cue(B, 9, 'a zero off')
     a = at(t, tb - 0.1, 0.8) * rest
     if a <= 0:
         return
+    a *= 1 - at(t, B.s(10) + 0.1, 0.8)
     end = B.e(9) - 0.45 - BEATS[9][1]                        # the last word
     go = at(t, tb - 0.1, 0.9)
     y0, top = lerp(1.55, 3.55, go), 8.25
@@ -1198,6 +1258,86 @@ def scene_beam(ax, t, B, rest=1.0, line=1.0):
     lab(ax, 15.4, 8.35, 'schematic', 0.85 * a, GREY, 20, ha='right')
 
 
+WINDOWS = ((3.75, 6.05, 5.7), (12.25, 6.05, 5.7), (8.0, 1.98, 8.6))      # beat 10: the middle and the width of each example
+UNIT = 0.72                                                  # one square root on the screen; the misses' unit, x, is 0.27
+
+
+LINES = ((7.10, 4.60, 7.50), (8.90, 4.60, 7.50), (3.35, 1.17, 2.79))      # where the line of each example stands: x, foot and top
+
+
+def scene_even(ax, t, B):
+    """Beat 10: the line has fellows, one for a number system, one for sorting by remainder, one for a curve (their zeros computed). With all of them settled,
+    three examples: two families of primes in their corridors, and the misses of one curve, which nearly cancel, where all of them the same way would have
+    run off the page."""
+    if t < B.s(10) - 0.1:
+        return
+    out = 1 - at(t, B.e(10) - 0.75, 0.7)
+    if out <= 0:
+        return
+    d = EVEN()
+    own = [cue(B, 10, f) for f in ('Every number', 'and so does', 'and every curve')]
+    say = [cue(B, 10, f) for f in ('in every number', 'in every remainder', 'And the misses')]
+    c_set = cue(B, 10, 'With the lines')
+
+    def pulse(x, y0, y1, lw):                                # a light runs up a line as they are called settled
+        u = 5.0 * (t - c_set) / 1.5 - 0.5
+        if -0.5 < u < 5.5:
+            y = np.linspace(y0, y1, 40)
+            c = np.exp(-((np.linspace(0, 4.0, 40) - u) / 0.5) ** 2) * out
+            ax.add_collection(LineCollection([[(x, p), (x, q)] for p, q in zip(y, y[1:])], colors=[(1, 1, 1, float(v)) for v in c[1:]], linewidths=lw, zorder=6))
+    pulse(8, 3.55, 8.25, 9)
+    for i, (cx, cy, w) in enumerate(WINDOWS):
+        g = at(t, own[i] - 0.1, 1.1)                         # its line comes out of the middle one
+        if g <= 0:
+            continue
+        X, y0, y1 = LINES[i]
+        X, y0, y1 = lerp(8, X, g), lerp(3.55, y0, g), lerp(8.25, y1, g)
+        on = min(1.0, 3 * g) * out
+        glow(ax, [X, X], [y0, y1], YELLOW, on, lw=3.0, r=2, zorder=5)
+        for z in (d['two'], d['two'], d['curve'])[i]:
+            y = y0 + lerp(0.083, 0.052, g) * z
+            if y < y1 - 0.03:
+                glowdot(ax, X, y, GOLD, on * at(g, 0.4, 0.5), ms=7, r=1, zorder=5.5)
+        pulse(X, y0, y1, 6)
+        a = at(t, own[i] + 0.7, 0.7) * out
+        if a <= 0:
+            continue
+        x0, x1 = cx - w / 2, cx + w / 2
+        # middle of the corridor, half its height, the curve in units of the screen, its colour. The walls: two square roots, one, and three times x.
+        # The misses are drawn as in p1_bsd: up is over, more points than one an hour
+        curves = (((cy, 2 * UNIT, d['u'], UNIT * d['grid'], BLUE),), ((cy + 0.76, UNIT, d['u'], UNIT * d['one'], TEAL), (cy - 0.76, UNIT, d['u'], UNIT * d['three'], PINK)),
+                  ((cy, 0.81, d['v'], -0.27 * d['net'], GOLD),))[i]
+        run = min(1.0, max(0.0, (t - (cue(B, 10, 'the primes are') if i == 0 else say[i]) + 0.2) / (4.8, 3.2, 2.4)[i]))                # the count goes on to larger and larger numbers
+        for m_, h, u, y, c in curves:
+            ax.add_patch(mp.Rectangle((x0, m_ - h), w, 2 * h, fc=YELLOW, ec='none', alpha=0.07 * a, zorder=1))
+            for sg in (-1, 1):
+                ax.plot([x0, x1], [m_ + sg * h] * 2, color=YELLOW, lw=2.4, alpha=0.75 * a, zorder=3)
+            ax.plot([x0, x1], [m_, m_], color=DIM, lw=1.2, alpha=0.8 * a, zorder=2)
+            k = int(np.searchsorted(u, run))
+            if k > 1:
+                ax.plot(x0 + w * u[:k], m_ + y[:k], color=c, lw=2.0, alpha=a, zorder=5, solid_joinstyle='round')
+                glowdot(ax, x0 + w * u[k - 1], m_ + y[k - 1], c, a, ms=9, r=2, zorder=7)
+        # what each is; and, while it is the one spoken of, what its walls are
+        wall = at(t, say[i] + 0.5, 0.5) * out * (1 - at(t, say[2] - 0.3, 0.5) if i < 2 else 1.0)
+        dim = a * (1 - 0.45 * (at(t, say[2] - 0.3, 0.5) if i < 2 else 0.0))
+        if i == 2:                                           # the same misses, every one taken the same way
+            k = int(np.searchsorted(d['v'], run))
+            y = cy + 0.27 * d['way'][:k]
+            m = y < cy + 1.75
+            if k > 1:
+                ax.plot((x0 + w * d['v'][:k])[m], y[m], color=RED, lw=2.6, ls=(0, (4, 3)), alpha=0.9 * a, zorder=4)
+            lab(ax, x0 - 0.15, cy + 1.15, 'if all went one way', at(t, say[2] + 0.6, 0.5) * out, RED, 22, ha='right')
+            lab(ax, x1, cy - 1.2, "one curve's misses, added up", a, WHITE, 24, ha='right')
+            lab(ax, x1 + 0.25, cy, 'walls: far below\nwhat one way\nwould give', wall, YELLOW, 22, ha='left')
+        else:
+            if i == 0:
+                lab(ax, cx, cy - 1.88, 'the primes of the square grid', dim, WHITE, 24)
+            else:
+                formula(ax, cx, cy - 1.88, [('remainder 1', TEAL), (' or ', WHITE), ('3', PINK), (', on dividing by 4', WHITE)], a=dim, size=24)
+            lab(ax, cx, cy - 2.36, ('walls: twice the square root', 'walls: the square root')[i], wall, YELLOW, 22)
+    lab(ax, 15.4, 8.45, 'examples, computed', 0.9 * at(t, own[0] + 0.7, 0.6) * out, GREY, 20, ha='right')
+
+
 def draw(fig, t, B):
     ax = cam(fig)
     scene_open(fig, ax, t, B)
@@ -1217,4 +1357,5 @@ def draw(fig, t, B):
     if t > B.s(9) - 0.3:
         scene_seam(ax, t, B)
         scene_beam(ax, t, B)
+        scene_even(ax, t, B)
     heading(ax, TITLE, B.a(0, 0.8) * (1 - at(t, B.s(1) - 0.6, 0.6)))

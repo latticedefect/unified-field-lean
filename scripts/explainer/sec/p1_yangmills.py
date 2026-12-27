@@ -17,13 +17,19 @@ Claims:
   (reading at t = 2 leaves a bias of a few per cent at the largest distances)
 - light's pull times distance squared is constant -> classical (Coulomb); the height of its line is a choice, so where the lines cross means
   nothing. The yellow line is a smooth fit; left of the first point it is a guide for the eye
-- the limit exists, with a coupling that fades up close (a statement about the coupling, not about the force points drawn) -> OpenAI's submission: `YangMills.jointExistence`, `WilsonRegularity.running`
+- a limit exists ("a": along a subsequence of boxes, not shown to be the only one), with a coupling that fades up close (a statement about the coupling, not about the force points drawn) -> OpenAI's submission: `YangMills.jointExistence`, `WilsonRegularity.running`
   (intake/raw/yangmills_ym; dag/YM_MAP.md 3.1), all compact simple groups; its docs/checks.md: no mass gap, no confinement asserted
 - up close the pull itself grows; only its ratio to light's law falls, and that ratio is what is drawn and spoken -> the same simulation
 - pure SU(2), no quarks (with quarks the tube can snap), said on screen -> the program below
-- the tube and the mass gap are open in the continuum -> open (README "What is open", 1); the tube's outline here is a schematic drawing
+- on a coarse enough grid (Wilson's lattice theory at strong coupling, small beta) both are proved, for every SU(N): the mass, as a gap that does not depend on the
+  size of the box -> Vendor/Whole/Dec25/SpectralWeight/SlabRatio.lean:461 `uniformGap_fourteenth` (beta <= 1/14, every N), Dec25/PatchGap/SlabSU2.lean:391
+  `uniformGap_two_fifths` (SU(2), beta <= 2/5); that the pull never lets go, which is the area law of Wilson's loops (the energy of two charges grows at
+  least in proportion to their distance; that the lines bunch into a tube is not what is proved) -> Dec25/ToricCode/CentreArea.lean:78 `wilson_area_strong_su` (every
+  N >= 2, 576 (1 - e^(-2 beta)) <= 1/2), from `wilson_area_strong_centre` in the same file. Each has its own coarseness; the area law's is the coarser, and there both hold
+- in the limit the pull that never lets go, its tube and the mass are open -> open (README "What is open", 1); the grid drawn behind the tube, and the tube's outline, are a schematic drawing
 Changed from the last cut: the painted field and the invented "one measured quantity" (0.98, 0.84, 0.795, 0.783) are gone; the field and
 the curve are now simulated. "Weaker at short distances" is shown on the simulated theory next to light, not as a textbook curve alone.
+Brought up to date 26 December: what is proved on a coarse grid, and that only the limit is open.
 Refined 26 December: timed on the words; labels that only repeated the voice are gone; what is proved is shown on a grid that keeps being cut
 finer, apart from the simulated points, and what is open is written on the tube it is about.
 """
@@ -109,8 +115,8 @@ BEATS = [
     ("So measure something: how hard two charges pull on each other. Coarse grid, finer, finer still. The points land on one curve.", 0.6),
     ("Measured against light's, the pull goes slack up close. Far apart it never lets go, because the lines of the field bunch into a tube, where light's lines "
      "spread out and fade.", 0.4),
-    ("For fifty years that rested on physicists' calculations and on simulation. The new proof builds the limit itself, with a coupling that fades up close. The "
-     "tube, and whether its ripples have mass, are still open.", 0.4),
+    ("For fifty years that rested on physicists' calculations and on simulation. The new proof builds a limit, with a coupling that fades up close. On a coarse "
+     "enough grid, that the pull never lets go is proved too, and so is a mass for the field's ripples. In the limit, both are open.", 0.4),
     ("And a twist measured around a loop is also how you'd catch a whirlpool.", 0.6),
 ]
 
@@ -661,7 +667,8 @@ def draw(fig, t, B):
             txt(top, 0.6, 8.3, 'field lines: schematic', a7 * B.q(7, 1.0, 1.0), size=20, color=GREY)
         if B.on(8):
             a8 = 1 - B.q(9, 0.0, 0.9)
-            new, fade_, open_ = cue(B, 8, 'The new proof') - 0.2, cue(B, 8, 'a coupling') - 0.1, cue(B, 8, 'The tube') - 0.1
+            new, fade_, open_ = cue(B, 8, 'The new proof') - 0.2, cue(B, 8, 'a coupling') - 0.1, cue(B, 8, 'In the limit') - 0.1
+            crs, tube_, mass_ = cue(B, 8, 'On a coarse') - 0.1, cue(B, 8, 'the pull') - 0.1, cue(B, 8, 'and so is') - 0.1
             q = at(t, new, 0.7) * a8
             if q > 0:                                              # what is proved: a grid that can be cut finer without end
                 n = max(0.0, (t - new - 0.5) / 0.8)
@@ -676,14 +683,30 @@ def draw(fig, t, B):
                         v = 2.5 * i / m
                         top.plot([1.0 + v] * 2, [1.15, 1.15 + 2.5 * f], color=GREEN, lw=max(0.5, 2.6 - 0.5 * k), alpha=0.85 * q, zorder=3)
                         top.plot([1.0, 1.0 + 2.5 * f], [1.15 + v] * 2, color=GREEN, lw=max(0.5, 2.6 - 0.5 * k), alpha=0.85 * q, zorder=3)
-            txt(top, 3.95, 3.05, 'the limit exists', at(t, cue(B, 8, 'the limit') - 0.1) * a8, size=30, color=GREEN)
+            txt(top, 3.95, 3.05, 'a limit exists', at(t, cue(B, 8, 'a limit') - 0.1) * a8, size=30, color=GREEN)
             txt(top, 3.95, 2.20, 'its coupling fades', at(t, fade_) * a8, size=26, color=GREEN)
             txt(top, 3.95, 1.70, 'up close', at(t, fade_) * a8, size=26, color=GREEN)
-            q = at(t, open_, 0.6) * a8
+            q = at(t, crs, 0.6) * a8                               # the pull on a coarse grid, where it is proved; then the grid is cut finer and it is not
+            op = at(t, open_, 0.5)
             if q > 0:
-                top.add_patch(mp.FancyBboxPatch((4.3 - 0.525 * d - 0.45, 5.05 - 0.35), 1.05 * d + 0.9, 1.3, boxstyle='round,pad=0.1,rounding_size=0.4', fill=False, ec=RED, lw=3,
-                                                ls=(0, (5, 4)), alpha=q * (0.75 + 0.25 * math.sin(5 * t)), zorder=6))
-            txt(top, 4.3, 4.20, 'the tube, and the mass gap: open', q, size=28, color=RED, ha='center')
+                n = max(0.0, (t - open_ - 0.1) / 0.45)
+                gx, gy, gw, gh = 0.80, 4.70, 7.0, 1.40
+                for k in range(0, 5):
+                    f = ease(n - k + 1) if k else 1.0
+                    if f <= 0:
+                        continue
+                    c, s = mix(GREEN, RED, op), 0.70 / 2 ** k
+                    for i in range(int(round(gw / s)) + 1):
+                        if not k or i % 2:
+                            top.plot([gx + i * s] * 2, [gy, gy + gh * f], color=c, lw=max(0.5, 2.0 - 0.45 * k), alpha=0.62 * q * (1 - 0.45 * op), zorder=1)
+                    for i in range(int(round(gh / s)) + 1):
+                        if not k or i % 2:
+                            top.plot([gx, gx + gw * f], [gy + i * s] * 2, color=c, lw=max(0.5, 2.0 - 0.45 * k), alpha=0.62 * q * (1 - 0.45 * op), zorder=1)
+                hit = math.exp(-((t - tube_ - 0.4) / 0.4) ** 2) + math.exp(-((t - mass_ - 0.7) / 0.4) ** 2)
+                top.add_patch(mp.Rectangle((gx, gy), gw, gh, fill=False, ec=mix(GREEN, RED, op), lw=3 + 3 * hit, ls='-' if op < 0.5 else (0, (5, 4)),
+                                           alpha=q * (1 if op < 0.5 else 0.75 + 0.25 * math.sin(5 * t)), zorder=6))
+            txt(top, 4.3, 4.24, 'on a coarse grid: proved', at(t, tube_ + 0.2) * (1 - at(t, open_ - 0.3, 0.3)) * a8, size=28, color=GREEN, ha='center')
+            txt(top, 4.3, 4.24, 'pull and mass, in the limit: open', op * a8, size=28, color=RED, ha='center')
     if B.on(9):
         whirl(top, t, B)
 

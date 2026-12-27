@@ -13,6 +13,8 @@ Claims:
 - a flow follows each parcel of fluid along its path -> classical
 - that the places of a number must balance is the product formula -> classical, shown in `p2_balance`
 - the rows of places are a drawing of the idea, not data -> schematic drawing
+- six answers in under eight weeks (28 October to 19 December 2026); five of them written out as proofs that a computer checked -> CLAUDE.md, and the dates and sources
+  in p1_burst; the sixth, the fluid, rests on a certificate that is not public -> README of github.com/tristanbuckmaster/navier-stokes, read 26 December 2026
 Changed from the last cut: the ring of six icons with threads and a question mark asserted a link and showed nothing; now the six moving
 pictures themselves come back, and the shared shape is drawn out of them.
 Refined 26 December: timed on the words; six places to a row, large enough to read on a phone; the row being spoken of is the one that is lit;
@@ -25,8 +27,8 @@ import clips
 TITLE = 'The question'
 BEATS = [
     ("So here they are: the primes, sums of powers, points on curves, the strong force, and water.", 0.6),
-    ("Six questions from corners of mathematics that hardly ever speak to each other, and six answers within a few weeks, one of them still being "
-     "checked. Is that a coincidence?", 0.4),
+    ("Six questions from corners of mathematics that hardly ever speak to each other, and six answers within a few weeks: five checked by machine, one "
+     "still missing a file. Is that a coincidence?", 0.4),
     ("Look at how each one is asked. The primes come in one at a time. A sum of powers is taken apart prime by prime. A curve's points are "
      "counted at each prime in turn. The force is built up from one little square at a time, and a flow is followed parcel by parcel.", 0.5),
     ("What we want to know is always about the whole thing. What we can measure is always one place at a time.", 0.8),
@@ -78,7 +80,7 @@ def draw(fig, t, B):
     whole, local = at(t, cue(B, 3, 'the whole') - 0.2, 0.9), at(t, cue(B, 3, 'one place') - 0.2, 0.7)
     owe, change, give_ = cue(B, 4, 'owe each') - 0.3, cue(B, 4, 'changes at') - 0.2, cue(B, 4, 'what has') - 0.1
     beam = at(t, cue(B, 4, 'If something') - 0.5, 1.2)
-    check, chance = cue(B, 1, 'one of them') - 0.1, cue(B, 1, 'a coincidence') - 0.3
+    five, check, chance = cue(B, 1, 'five checked') - 0.1, cue(B, 1, 'still missing') - 0.2, cue(B, 1, 'a coincidence') - 0.3
     lone = at(t, check, 0.5) * (1 - at(t, chance - 0.4, 0.5))
     starts = [cue(B, 2, f) - 0.1 for f in ROWS]
     for i, (spec, kind, col) in enumerate(CLIPS):
@@ -93,6 +95,12 @@ def draw(fig, t, B):
         h = w * 9 / 16
         ax.add_patch(mp.FancyBboxPatch((cx - w / 2, cy - h / 2), w, h, boxstyle='round,pad=0,rounding_size=0.12', fill=False,
                                        ec=mix(mix(BG, col, 0.75), WHITE, 0.6 * max(flash, both)), lw=2 + 5 * max(flash, both, 0.6 * lone * (i == 5)), alpha=gone * dim, zorder=2.1))
+        tick = at(t, five + 0.14 * i, 0.4) * gone * (1 - ease(2 * sh)) if i < 5 else 0.0
+        if tick > 0:                                             # checked by machine
+            px, py = cx + 0.5 * w - 0.48, cy - 0.5 * h + 0.42
+            ax.add_patch(mp.Circle((px, py), 0.33, fc=BG, ec=GREEN, lw=2.5, alpha=0.9 * tick * dim, zorder=4))
+            ax.plot(*partial([px - 0.15, px - 0.04, px + 0.17], [py - 0.01, py - 0.13, py + 0.14], tick), color=GREEN, lw=4.5, alpha=tick * dim, zorder=4.1,
+                    solid_capstyle='round', solid_joinstyle='round')
         if i == 5:
             c = gone * (1 - ease(2 * sh))
             txt(ax, cx, cy - 0.375 * h, 'claimed', c, size=26, color=RED, ha='center', slide=0, zorder=4,

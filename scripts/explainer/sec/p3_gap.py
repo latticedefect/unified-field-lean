@@ -26,7 +26,7 @@ Claims:
   under the wave is the running sum of g e^(-w/2): it ends at nought. At "however wide" the wave is widened from log 30 to log 44 and everything
   is computed again at every width; the strain stays above what is asked for (29.2 against 26.4 at log 44); once above 25 the pile's scale follows it
 - his inequality for the field: at every coupling, in every finite box, with a share that shrinks as the box grows -> TripleRatio.lean:238 slice_poincare; along the
-  family to the continuum -> open, TripleJoin.lean:832 FamilySlicePoincare. The green line that sinks as the box grows is that share (schematic,
+  family to the continuum (weak coupling) -> open, TripleJoin.lean:832 FamilySlicePoincare. The green line that sinks as the box grows is that share (schematic,
   said on screen), the red one what is missing
 - a snapshot per ball, a tick of Euclidean ("imaginary") time per step, rate = mass of the lightest particle -> `transfer`, `HasRatio` (Dec23/TransferOperator/KernelGap.lean:28),
   `UniformGap` (LatticeGap.lean:248); the mass is minus the log of the ratio, per tick, classical
@@ -41,6 +41,29 @@ Claims:
     `cor_one`, `cor_two`); the band is drawn to these numbers
   . so a time square takes 0.1395 and a space square 0.18 (SlabSU2.lean `loss_time`, `loss_space`; FourLinks.lean `four_links`), and
     2 x 0.1395 + 4 x 0.18 = 0.999 < 1; charged pair by pair a space square would take 3 x 0.1395 (FourLinks.lean, docstring) and the bill is 1.95
+  for any number of colours, on a shorter range: every SU(N), 0 <= beta <= 1/14, uniform in the box -> Vendor/Whole/Dec25/SpectralWeight/SlabRatio.lean:461
+  uniformGap_fourteenth (the tick on the ruler)
+- with only two dimensions both keep a gap on every grid: the SU(2) field at every coupling, one gap for slices of every length -> Dec24/TwoDTransfer/WilsonSlice.lean:209
+  uniformGap2D (the ratio is reached: sliceKer_ratio_attained); arrows of three components or more, at every coupling, with a rate that does not depend on the side
+  of the torus -> Dec23/RotorGap/TorusGap.lean:170 rotorGap2D (for arrows of two components, confined to a plane, it is false when beta is large, classical; the label
+  says "free in space"). The gap is per step of the grid, and it does shrink as the grid is cut finer. That the arrows are the force's closest cousin is the physicists' usual
+  view, classical. Drawn: squares with independent twists of the weight e^(beta cos), beta = 1.6, 6.4, 25.6 for 6, 12, 24 to a side (exact in two dimensions), and their gap
+  -log(I2/I1) times the side squared, computed; arrows from a small simulation (heat bath, beta 1.2, 1.4, 1.55); their two levels are schematic, said on screen
+- in four dimensions a rough way of coarsening always lands where the gap is proved: from Wilson's SU(2) weight at every coupling, some number of steps of Migdal and Kadanoff's
+  coarsening gives a weight for which the four-dimensional theory has a gap uniform in the box -> Dec25/WeakCoupling/BlockGap.lean:83 mk_uniformGapW, :70 mk_infl. The step is
+  exact in two dimensions and an approximation on this grid; what it says about the grid itself is `BlockRateAbove`, a hypothesis, not proved (:133 uniformGap_of_blockRate): the
+  dashed way back with its question mark. Drawn: the steps from 2.5 computed from the definition (`rough_steps`: nine, ending at 0.01; the first goes up a little), each at the coupling
+  where Wilson's own weight has the same first coefficient; the squares carry twists of that coupling
+- "what's missing is his inequality with a share that holds in every box": the uniform gap is exactly one such share for all large boxes ->
+  Dec25/PictureJoins/PricePerTransfer.lean:453 uniformGap_iff_price
+- one picture for curves, for fields, and for points of space loosely tied: one lemma, gap times what is off the even state <= what a step loses ->
+  PricePerTransfer.lean:99 price_of_ratio, with its three cases :301 brandt_price_every_level, :430 ym_price (SU(2) to 2/5), :388 heat_price_uniform (a ring of billiard tables,
+  gravity's points, weakly coupled: one constant for any number of them, from Dec25/CircleBox/SpaceGap.lean:47 exists_uniform_gap). The lemma carries a gap over, it makes none; the
+  three levels drawn are schematic
+- "one state that no step changes": the network's and the field's is the same everywhere or nowhere nought; the tables' is not even: every state of theirs vanishes on the walls
+  (Dec24/GravityLaw/ManyPoints/WaveProducts.lean, waveF_wall), so each table is drawn with p3_billiard's lowest note, the lowest state of tables that are not tied at all; weakly
+  tied it is near that -> schematic for the tie
+- the last second: the balls line up as the flat crystal p3_ladder opens on; a change of picture, not a claim
 - the averaging idea is from the fluid paper -> PatchCriterion.lean, "Where the idea is from" (none of their code is used)
 - past 2/5 the bill of this estimate runs over -> the same formulas (TwoSpin.lean `kapp`, and the algebra of `four_core`) evaluated past the
   range where they are proved; the method stops there. The gap at weak coupling -> open (README "What is open", 1). Computer simulations of
@@ -48,13 +71,16 @@ Claims:
 - the first sweep drawn moves the pattern one slice back and leaves it fainter (`sweep_deep`, `sweep_contract`); the second is the case of sides
   that share nothing -> schematic drawing
 - how much the glow fades from slice to slice -> schematic drawing (the proved share is tiny: 0.001/576)
-Changed from the last cut: Poincare's inequality (beats 3 and 4) is new. Before that: the ring of dots with an invented rate is replaced by a real network with its computed patterns; the table of four
+Changed from the last cut: (26 December) the flat grids, the rough coarsening and the three worlds with one picture are new (beats 10 and 11); the range for any number of colours is on the ruler.
+Before that: Poincare's inequality (beats 3 and 4) is new. Before that: the ring of dots with an invented rate is replaced by a real network with its computed patterns; the table of four
 rows ("proved", "open") by the proof itself. The vacuum energy beat is dropped (it belongs to the universe, not to the gap), and the boost and
 the ranks 18 and 26 are left to p3_ladder.
 """
 from engine import cue as word_at
 from kit import *
 import sec.p1_yangmills as p1
+import sec.p3_billiard as bil
+from sec.p3_billiard import half_tile
 from sec.p1_yangmills import tiles, tile_twists
 
 TITLE = 'How fast does a step forget?'
@@ -79,14 +105,16 @@ BEATS = [
     ("But every side in a snapshot sits on six squares. Through each one, its sides remember a little for each other.", 0.4),
     ("Charge each square at its worst, and the bill runs far over. So use the trick from the fluid proof: average first. Let the other sides "
      "swing, most of the pull cancels, and the bill comes to just under one.", 0.6),
-    ("Just under is enough. Every sweep loses a fixed share, in a box of any size. But make the grid finer, and the pull grows. There, where "
-     "the real world lives, what's missing is Poincaré's inequality with a share that holds however big the box. The gap is still open.", 0.5),
-    ("One picture, then, for curves and for fields: an even glow, and a gap below it. And those two roots, five and one? One stretched, one "
-     "squeezed. That's a change of speed.", 0.6),
+    ("Just under is enough. Every sweep loses a fixed share, however big the box. But make the grid finer, and the pull grows.", 0.5),
+    ("With only two dimensions, the force and its closest cousin, a field of arrows free in space, both keep a gap on every grid, however fine. In four, out on the fine grids "
+     "where the real world lives, a rough way of coarsening always lands where the gap is proved. For the grid itself, what's missing is Poincaré's "
+     "inequality with a share that holds in every box. The gap is still open.", 0.5),
+    ("One picture, then, for curves, for fields, and for points of space loosely tied: one state that no step changes, and a gap below it. And those two "
+     "roots, five and one? One stretched, one squeezed. That's a change of speed.", 0.6),
 ]
 
 PRIME, STEP = 313, 5
-HISTORY = 'SU(2); known on coarse grids since the 1970s, here with an explicit range'
+HISTORY = ('proved for SU(2) up to an explicit range, and for any number of colours on a shorter one;', 'that coarse grids have a gap is known since the 1970s')
 R5 = 5 ** 0.5
 
 
@@ -115,8 +143,69 @@ def spread(T, tries=6, it=2500):
     return X / np.linalg.norm(X, axis=1).max()
 
 
+def angles(beta, size, rng):
+    """Twists of one square at the coupling beta: the angle of an SU(2) matrix drawn with the weight e^(beta cos)."""
+    x = np.linspace(0, math.pi, 4001)
+    w = np.exp(beta * (np.cos(x) - 1)) * np.sin(x) ** 2
+    c = np.concatenate([[0], np.cumsum((w[1:] + w[:-1]) / 2)])
+    return np.interp(rng.random(size), c / c[-1], x)
+
+
+def arrows2d(m, beta, rng, shots=8, warm=400, apart=5):
+    """Arrows of three components on an m x m torus, each pulled along its four neighbours with the strength beta (heat bath, chessboard order)."""
+    s = rng.normal(size=(m, m, 3))
+    s /= np.linalg.norm(s, axis=2, keepdims=True)
+    even = np.add.outer(np.arange(m), np.arange(m)) % 2 == 0
+    out = []
+    for k in range(warm + shots * apart):
+        for part in (even, ~even):
+            h = beta * sum(np.roll(s, d, ax_) for d in (1, -1) for ax_ in (0, 1))
+            H = np.linalg.norm(h, axis=2) + 1e-12
+            z = 1 + np.log(1 - rng.random((m, m)) * (1 - np.exp(-2 * H))) / H
+            e = h / H[..., None]
+            v = np.cross(e, rng.normal(size=(m, m, 3)))
+            v /= np.linalg.norm(v, axis=2, keepdims=True)
+            new = z[..., None] * e + np.sqrt(np.clip(1 - z * z, 0, 1))[..., None] * v
+            s = np.where(part[..., None], new, s)
+        if k >= warm and (k - warm) % apart == 0:
+            out.append(s.copy())
+    return np.array(out, np.float32)
+
+
+def rough_steps(beta, enough=1.0):
+    """The rough coarsening of `mkStep`: four squares moved onto one (the weight to the fourth power), then four glued into one (each coefficient to the
+    fourth power over its dimension cubed), until the gap is proved for what is left: 14 (1 - c)/(1 + c) < 1, c the least weight over the greatest.
+    Returns, after each step, the coupling at which Wilson's own weight has the same first coefficient."""
+    x, w = np.polynomial.legendre.leggauss(400)
+    th, w = (x + 1) * math.pi / 2, w * np.sin((x + 1) * math.pi / 2) ** 2
+    d = np.arange(1, 61)
+    chi = np.array([np.sin(k * th) / np.sin(th) for k in d])
+    first = lambda f: (chi[1] @ (w * f)) / (2 * chi[0] @ (w * f))
+    bs = np.linspace(0, 4, 4001)
+    table = [first(np.exp(-b * (1 - np.cos(th)))) for b in bs]
+    f, out = np.exp(-beta * (1 - np.cos(th))), [beta]
+    while 14 * (1 - f.min() / f.max()) / (1 + f.min() / f.max()) >= enough:
+        c = chi @ (w * f ** 4)
+        f = (c ** 4 / d ** 3) @ chi
+        f /= f.max()
+        out.append(float(np.interp(first(f), table, bs)))
+    return np.array(out)
+
+
+FINER = (6, 12, 24)                                               # sides of the two flat grids, coarse to fine
+
+
 def prepare(work):
     p1.prepare(work)
+    bil.prepare(work)
+    path = data_path(work, 'p3_gap_two.npz')
+    if not os.path.exists(path):
+        rng = np.random.default_rng(12)
+        flow = rough_steps(2.5)
+        print('p3_gap: the rough coarsening from 2.5:', np.round(flow, 3), flush=True)
+        np.savez(path, flow=flow, block=np.array([angles(b, (2, 8, 18), rng) for b in flow], np.float32),
+                 **{f'force{m}': angles(1.6 * (m / 6) ** 2, (8, m, m), rng).astype(np.float32) for m in FINER},
+                 **{f'arrows{m}': arrows2d(m, b, rng) for m, b in zip(FINER, (1.2, 1.4, 1.55))})
     path = data_path(work, 'p3_gap.npz')
     if os.path.exists(path):
         return
@@ -132,6 +221,11 @@ def prepare(work):
 @lru_cache(maxsize=1)
 def data():
     return dict(np.load(data_path(workdir(), 'p3_gap.npz')))
+
+
+@lru_cache(maxsize=1)
+def two():
+    return dict(np.load(data_path(workdir(), 'p3_gap_two.npz')))
 
 
 def share(v, u):
@@ -807,11 +901,9 @@ def draw(fig, t, B):
                 for i in range(NS):
                     lits[i] = 0.62 ** i * ease(u - i) if u > i else 0.0
                 txt(top, 8, 7.75, 'a tick of imaginary time', at(t, cue(B, 5, 'one tick') - 0.2, 0.6) * (1 - B.q(6, 0.0, 0.6)), size=26, color=WHITE, ha='center')
-                txt(top, 15.4, 8.4, 'fading: schematic', at(t, cue(B, 5, 'one tick'), 0.6) * (1 - B.q(6, 0.0, 0.6)), size=20, color=GREY, ha='right')
             else:
                 u = B.u(6)
-                txt(top, 0.6, 8.4, HISTORY, L * B.q(6, 0.6, 0.8), size=20, color=GREY)
-                txt(top, 15.4, 8.4, 'fading: schematic', L * B.q(6, 0.6, 0.8), size=20, color=GREY, ha='right')
+                history(top, L * B.q(6, 0.6, 0.8))
                 tr, ts, tg, tw = (cue(B, 6, f) for f in ('Refresh', 'sweeping back', 'If the sides', 'one sweep would'))
                 on = ease((u - 0.6) / 0.8)
                 back = at(t, tg - 0.2, 0.7)                       # the pattern is put back for the second sweep
@@ -829,6 +921,7 @@ def draw(fig, t, B):
                     front = NS - 1
                 txt(top, SLX[-1] - 0.2, 7.45, 'a pattern', L * B.q(6, 1.0, 0.7) * (1 - at(t, ts, 0.6) * (1 - back)) * (1 - at(t, tw, 0.6)), size=26, color=GOLD, ha='center')
                 txt(top, 8, 7.75, 'strangers: gone in one sweep', L * at(t, tw + 0.5, 0.7), size=28, color=WHITE, ha='center')
+            txt(top, SLX[0] - 1.1, y - 0.86 * s - 0.42, 'fading: schematic', L * at(t, cue(B, 5, 'one tick'), 0.6), size=20, color=GREY)
             sweep(ax, t, L, y, s, lits, front)
     if B.on(7) and not (B.on(8) and B.u(8) > 1.2):
         a = B.q(7, 0.3, 1.0) * (1 - B.q(8, 0.0, 1.0))
@@ -850,50 +943,184 @@ def draw(fig, t, B):
         bill(top, a, CT, ss, shown=(t - cw + 0.2) / 0.38, unit=unit, label=t > cw)
         txt(top, BX + BW + 0.6, BY + 3.3 * 1.75, 'over', a * at(t, co - 0.1, 0.5) * (1 - at(t, cf, 0.7)), size=28, color=RED)
         txt(top, BX + BW + 0.6, BY + BH - 0.55, 'just under', a * at(t, cj - 0.1, 0.6) * (1 - B.q(9, 0.0, 0.6)), size=26, color=GREEN)
-    if B.on(9) and not (B.on(10) and B.u(10) > 1.0):
+    if B.on(9) and not (B.on(10) and B.u(10) > 1.4):
         coarse_to_fine(ax, top, t, B)
-    if B.on(10):
+    if B.on(10) and not (B.on(11) and B.u(11) > 1.0):
+        flat_grids(ax, top, t, B)
+        coarsening(ax, top, t, B)
+        missing(ax, top, t, B)
+    if B.on(11):
         finish(fig, t, B)
 
 
+def history(top, a):
+    """What the proof covers, and what was known before it: two small lines at the top."""
+    for k, line in enumerate(HISTORY):
+        txt(top, 0.6, 8.53 - 0.38 * k, line, a, size=20, color=GREY)
+
+
+RX = lambda b, x0=1.0, x1=9.7: x0 + (x1 - x0) * b / 2.5            # the ruler of couplings, coarse to fine
+
+
 def coarse_to_fine(ax, top, t, B):
-    """Beat 9: the sweeps, each losing a share; then the grid gets finer and the bill runs over; then what is missing there: one share, one slope,
-    for boxes of every size."""
-    a = 1 - B.q(10, 0.0, 0.9)
-    c1, c2, c3, c4, c5 = (cue(B, 9, f) for f in ('But make', 'There, where', "what's missing", 'with a share', 'The gap is still'))
-    miss = at(t, c3, 0.6)
-    o = a * (1 - at(t, c3 - 0.5, 0.6))
-    b = 0.4 + 0.11 * at(t, c1 + 0.3, 3.2)
-    if o > 0:
-        ts, ss = bill_at(b)
-        bill(top, o, ts, ss, unit=BH - 1.5 * at(t, c1 + 0.3, 2.4), label=True)
-        q = B.q(9, 0.3, 1.0) * o
-        txt(top, 0.6, 8.4, HISTORY, q, size=20, color=GREY)
-        txt(top, 15.4, 8.4, 'fading: schematic', q, size=20, color=GREY, ha='right')
-        C = data()['coarse']
-        U = (t - cue(B, 9, 'Every sweep') + 0.15) / 0.9
-        fine = at(t, c1 + 0.2, 1.0)
-        for i in range(5):
-            k = 4 - i
-            lit = 0.78 ** k * ease(U - k + 1) * (0.35 if U > k + 1 else 1.0) if U > k - 1 else 0.0
-            slab(ax, 1.7 + 2.05 * i, 5.2, 2.9, q * (1 - fine), C[i], lit=lit)
-            slab(ax, 1.7 + 2.05 * i, 5.2, 2.9, q * fine, C[(i + int(1.6 * t)) % len(C)], lit=0.45 * lit, m=8, lw=1.0)
-        txt(top, 5.8, 7.7, 'every sweep loses a share', q * at(t, cue(B, 9, 'Every sweep') - 0.1, 0.6) * (1 - at(t, c1, 0.7)), size=26, color=GREEN, ha='center')
+    """Beat 9: the sweeps, each losing a share; then the grid gets finer, and the bill runs over."""
+    o = 1 - B.q(10, 0.0, 0.8)
+    c1 = cue(B, 9, 'But make')
+    b = 0.4 + 0.11 * at(t, c1 + 0.2, 2.6)
+    ts, ss = bill_at(b)
+    bill(top, o, ts, ss, unit=BH - 1.5 * at(t, c1 + 0.2, 2.0), label=True)
+    q = B.q(9, 0.3, 1.0) * o
+    history(top, q)
+    txt(top, 10.35, 3.02, 'fading: schematic', q, size=20, color=GREY, ha='right')
+    C = data()['coarse']
+    U = (t - cue(B, 9, 'Every sweep') + 0.15) / 0.9
+    fine = at(t, c1 + 0.2, 1.0)
+    for i in range(5):
+        k = 4 - i
+        lit = 0.78 ** k * ease(U - k + 1) * (0.35 if U > k + 1 else 1.0) if U > k - 1 else 0.0
+        o_ = q if i not in (1, 3) else B.q(9, 0.3, 1.0) * float(t < B.s(10))          # two of them become the flat grids of the next beat
+        slab(ax, 1.7 + 2.05 * i, 5.2, 2.9, o_ * (1 - fine), C[i], lit=lit)
+        slab(ax, 1.7 + 2.05 * i, 5.2, 2.9, o_ * fine, C[(i + int(1.6 * t)) % len(C)], lit=0.45 * lit, m=8, lw=1.0)
+    txt(top, 5.8, 7.55, 'every sweep loses a share', q * at(t, cue(B, 9, 'Every sweep') - 0.1, 0.6) * (1 - at(t, c1, 0.7)), size=26, color=GREEN, ha='center')
     # the ruler from coarse to fine; a light goes on to where the real world is
     r = at(t, c1 - 0.5, 0.8) * o
     if r > 0:
-        x0, x1, yy = 1.0, 9.7, 1.75
-        xg = x0 + 0.16 * (x1 - x0)
-        ax.plot([xg, x1], [yy, yy], color=RED, lw=5, alpha=0.8 * r, ls=(0, (2, 1.6)), zorder=2)
-        glow(ax, [x0, xg], [yy, yy], GREEN, r, lw=7, r=2, zorder=3)
-        glowdot(ax, x0 + (x1 - x0) * lerp(b, 2.5, at(t, c2, 1.2)) / 2.5, yy, WHITE, r, ms=14, r=2, zorder=6)
-        txt(top, x0, yy + 0.5, 'coarse: proved', r, size=24, color=GREEN)
-        txt(top, (xg + x1) / 2 + 0.4, yy + 0.5, 'finer: open', r * at(t, c1 + 1.2, 0.6), size=24, color=RED, ha='center')
-        txt(top, x1, yy - 0.45, 'where simulations run', r * at(t, c2 + 0.2, 0.6), size=22, color=GREY, ha='right')
-    m = a * miss
+        yy, xg = 1.75, RX(0.4)
+        ax.plot([xg, RX(2.5)], [yy, yy], color=RED, lw=5, alpha=0.8 * r, ls=(0, (2, 1.6)), zorder=2)
+        glow(ax, [RX(0), xg], [yy, yy], GREEN, r, lw=7, r=2, zorder=3)
+        ax.plot([RX(1 / 14)] * 2, [yy - 0.2, yy + 0.2], color=GREEN, lw=3, alpha=r, zorder=4)
+        glowdot(ax, RX(b), yy, WHITE, r, ms=14, r=2, zorder=6)
+        txt(top, RX(0), yy + 0.5, 'coarse: proved', r, size=24, color=GREEN)
+        txt(top, (xg + RX(2.5)) / 2 + 0.4, yy + 0.5, 'finer: open', r * at(t, c1 + 1.0, 0.6), size=24, color=RED, ha='center')
+        txt(top, RX(0), yy - 0.5, 'any number of colours: up to the tick', r * at(t, c1 + 0.2, 0.6), size=22, color=GREEN)
+
+
+FLAT = ((4.0, 5.35), (12.0, 5.35))                                # the middles of the two flat grids; their side is 4.5
+
+
+def flat_grids(ax, top, t, B):
+    """Beat 10, first: two of the slices lie down as whole worlds of two dimensions, the force (each square its twist) and arrows free in space; cut
+    finer, and finer. Under each its two levels: they stay apart."""
+    c_fo, c_co, c_ev, c_ho, c_4 = (cue(B, 10, f) for f in ('the force', 'its closest', 'both keep', 'however fine', 'In four'))
+    if t > c_4 + 0.7:
+        return
+    a = 1 - at(t, c_4 - 0.1, 0.7)
+    u = B.q(10, 0.0, 1.2)
+    stage = [at(t, c_ev + 0.35, 0.6), at(t, c_ho - 0.45, 0.6)]
+    D = two()
+    side = 4.5
+    for w in range(2):
+        cx, cy = lerp(1.7 + 2.05 * (1 + 2 * w), FLAT[w][0], u), lerp(5.2, FLAT[w][1], u)
+        ux, uy = np.array([lerp(0.46 * 2.9, side, u), lerp(0.30 * 2.9, 0.0, u)]), np.array([0.0, lerp(0.92 * 2.9, side, u)])
+        O = np.array([cx, cy]) - (ux + uy) / 2
+        lvl = [1 - stage[0], stage[0] * (1 - stage[1]), stage[1]]
+        for g, m in enumerate(FINER):
+            f = lvl[g] * a
+            if f <= 0:
+                continue
+            i, j = np.meshgrid(np.arange(m), np.arange(m))
+            i, j = i.ravel(), j.ravel()
+            F = D[f'{("force", "arrows")[w]}{m}']                  # snapshots, run through slowly
+            q = 2.2 * t
+            k, v = int(q), ease(q - int(q))
+            f0, f1 = F[k % len(F)][j, i], F[(k + 1) % len(F)][j, i]
+            if w == 0:
+                P = O + np.outer(i / m, ux) + np.outer(j / m, uy)
+                V = np.stack([P, P + ux / m, P + (ux + uy) / m, P + uy / m], 1)
+                ax.add_collection(PolyCollection(V, facecolors=p1.RAMP(lerp(f0, f1, v) / math.pi), edgecolors=BG, linewidths=1.6 if m < 20 else 0.7, alpha=0.95 * f, zorder=2))
+            else:
+                e = lerp(f0, f1, v)
+                e = e / np.linalg.norm(e, axis=1, keepdims=True)
+                P = O + np.outer((i + 0.5) / m, ux) + np.outer((j + 0.5) / m, uy)
+                L = 0.86 * side / m * min(1.0, 0.3 + u)
+                near = 0.5 + 0.5 * e[:, 2:3]
+                col = np.column_stack([rgb(PURPLE) * (1 - near) + rgb(GOLD) * near, np.full(len(e), f * at(t, c_co - 0.5, 0.7))])
+                ax.quiver(P[:, 0], P[:, 1], L * e[:, 0], L * e[:, 1], color=col, pivot='mid', angles='xy', scale_units='xy', scale=1, units='xy',
+                          width=0.055 * (6 / m) ** 0.75, headwidth=4.2, headlength=4.6, headaxislength=4.2, zorder=3)
+        E = np.stack([O, O + ux, O + ux + uy, O + uy, O])
+        ax.plot(E[:, 0], E[:, 1], color=GREY, lw=2, alpha=0.9 * a, zorder=4)
+        # its two levels
+        n = lerp(lerp(6, 12, stage[0]), 24, stage[1])
+        r = at(t, c_ev - 0.1, 0.6) * a
+        if r > 0:
+            from scipy.special import ive
+            b = 1.6 * (n / 6) ** 2
+            gap = -math.log(ive(2, b) / ive(1, b)) * (n / 6) ** 2 if w == 0 else 0.95
+            x = np.linspace(-1.5, 1.5, 90)
+            glow(ax, cx + x, 0 * x + 2.17, GREEN, r, lw=4, r=2, zorder=4)
+            glow(ax, cx + x, 2.17 - 1.05 * gap + 0.06 * np.sin(7 * x) * math.cos(6 * t) * np.cos(math.pi * x / 3), GOLD, r, lw=3.2, r=2, zorder=4)
+            ax.annotate('', (cx + 0.9, 2.17 - 1.05 * gap + 0.07), (cx + 0.9, 2.10), arrowprops=dict(arrowstyle='<->', color=WHITE, lw=2.4, alpha=r, shrinkA=0, shrinkB=0), zorder=5)
+    h = B.q(10, 0.5, 0.7) * a
+    txt(top, FLAT[0][0], 8.1, 'the force, SU(2)', at(t, c_fo - 0.2, 0.5) * a, size=26, color=WHITE, ha='center')
+    txt(top, FLAT[1][0], 8.1, 'arrows free in space', at(t, c_co, 0.5) * a, size=26, color=WHITE, ha='center')
+    txt(top, 8.0, 5.35, 'two\ndimensions', h, size=24, color=YELLOW, ha='center')
+    txt(top, 8.0, 1.65, 'a gap on every\ngrid: proved', at(t, c_ev + 0.5, 0.5) * a, size=26, color=GREEN, ha='center')
+    txt(top, 14.0, 1.12, 'schematic', at(t, c_ev, 0.5) * a, size=20, color=GREY)
+
+
+WX = lambda b: 1.4 + 13.0 * b / 2.75                              # the long ruler of the coarsening
+
+
+def coarsening(ax, top, t, B):
+    """Beat 10, then: far out on the fine side, a rough coarsening merges the squares by fours, again and again; the coupling left after each step is computed, and
+    the light steps down the ruler until it stands where the gap is proved. What that says about the grid itself is not known: the dashed way back."""
+    c_4, c_out, c_r, c_l, c_g, c_m = (cue(B, 10, f) for f in ('In four', 'out on', 'a rough way', 'always lands', 'For the grid', "what's missing"))
+    a = at(t, c_4 + 0.2, 0.8) * (1 - at(t, c_m - 0.3, 0.5))
+    if a <= 0:
+        return
+    D = two()
+    flow = D['flow']
+    N = len(flow) - 1
+    end = cue(B, 10, 'the gap is proved') + 0.35
+    v = min(float(N), max(0.0, (t - c_r + 0.1) / (end - c_r + 0.1)) * N)
+    k = min(N - 1, int(v))
+    f = ease((v - k) / 0.85)
+    yy = 1.85
+    ax.plot([WX(0.4), WX(2.75)], [yy, yy], color=RED, lw=5, alpha=0.8 * a, ls=(0, (2, 1.6)), zorder=2)
+    glow(ax, [WX(0), WX(0.4)], [yy, yy], GREEN, a, lw=7, r=2, zorder=3)
+    txt(top, WX(0), yy - 0.5, 'coarse', a * (1 - at(t, cue(B, 10, 'the gap is proved') - 0.2, 0.4)), size=22, color=GREEN)
+    txt(top, WX(2.75), yy - 0.5, 'fine', a, size=22, color=RED, ha='right')
+    here = lambda q: (lambda k_, g: (lerp(WX(flow[k_]), WX(flow[k_ + 1]), g), yy + 0.42 * math.sin(math.pi * g)))(min(N - 1, int(q)), ease((q - min(N - 1, int(q))) / 0.85))
+    way = np.array([here(q) for q in np.linspace(0, v, 24 * N)]) if v > 0 else np.zeros((0, 2))
+    if len(way):
+        ax.plot(way[:, 0], way[:, 1], color=WHITE, lw=2.0, alpha=0.45 * a, zorder=4)
+    x, y = here(v)
+    land = at(t, end - 0.1, 0.5)
+    glowdot(ax, x, y, mix(WHITE, GREEN, land), a * at(t, c_out - 0.2, 0.6), ms=16 + 6 * land, r=3, zorder=7)
+    # the squares: every step four become one, and the eye draws back
+    X0, X1, Y0, Y1, S = 3.6, 12.4, 3.35, 7.75, 1.1
+    w = S * (1 - f / 2)
+    T0, T1 = (lerp(D['block'][q][0], D['block'][q][1], 0.5 - 0.5 * math.cos(1.5 * t)) for q in (k, k + 1))      # the field jitters
+    i, j = np.meshgrid(np.arange(-8, 8), np.arange(-4, 4))
+    i, j = i.ravel(), j.ravel()
+    th = lerp(T0[(j + 4) % 8, (i + 9) % 18], T1[(j // 2 + 4) % 8, (i // 2 + 9) % 18], f)
+    x_, y_ = 8.0 + w * i, 5.55 + w * j
+    V = np.stack([np.column_stack([x_, y_]), np.column_stack([x_ + w, y_]), np.column_stack([x_ + w, y_ + w]), np.column_stack([x_, y_ + w])], 1)
+    clip = mp.Rectangle((X0, Y0), X1 - X0, Y1 - Y0, transform=ax.transData)
+    h = ax.add_collection(PolyCollection(V, facecolors=p1.RAMP(th / math.pi), edgecolors='none', alpha=0.95 * a, zorder=2))
+    h.set_clip_path(clip)
+    for q, al in ((1, (1 - f)), (2, 1.0)):
+        g = [[(8 + w * n, Y0), (8 + w * n, Y1)] for n in range(-8 * q, 8 * q + 1) if n % q == 0 and abs(w * n) <= 4.4] + \
+            [[(X0, 5.55 + w * n), (X1, 5.55 + w * n)] for n in range(-8, 9) if n % q == 0 and abs(w * n) <= 2.2]
+        ax.add_collection(LineCollection(g, colors=[(*rgb(BG), al * a)], linewidths=3.0, zorder=3))
+    ax.add_patch(mp.Rectangle((X0, Y0), X1 - X0, Y1 - Y0, fill=False, ec=mix(BLUE, WHITE, 0.6), lw=2.6, alpha=a, zorder=4))
+    txt(top, 8.0, 8.25, 'four dimensions, one slice', a * (1 - at(t, c_r - 0.3, 0.4)), size=26, color=WHITE, ha='center')
+    txt(top, 8.0, 8.25, 'a rough coarsening, SU(2): step after step', a * at(t, c_r - 0.1, 0.5), size=26, color=YELLOW, ha='center')
+    txt(top, WX(0) - 0.1, yy - 0.55, 'the gap is proved here', a * land, size=24, color=GREEN)
+    back = at(t, c_g - 0.1, 0.8)
+    if back > 0:                                                  # what it would have to say about the grid it started from
+        q = np.linspace(0, 1, 60)
+        X_, Y_ = partial(lerp(x + 0.3, WX(2.5) - 0.2, q), yy + 0.25 + 0.95 * np.sin(math.pi * q) ** 0.7, back)
+        ax.plot(X_, Y_, color=RED, lw=3, ls=(-10 * t, (4, 3)), alpha=a, zorder=5)
+        txt(top, WX(2.5) + 0.1, yy + 1.0, '?', a * at(t, c_g + 0.25, 0.4), size=34, color=RED, ha='center')
+
+
+def missing(ax, top, t, B):
+    """Beat 10, last: the box grows; the share that is proved sinks with it; one slope for all of them is missing."""
+    c3, c4, c5 = (cue(B, 10, f) for f in ("what's missing", 'with a share', 'The gap is still'))
+    m = (1 - B.q(11, 0.0, 0.9)) * at(t, c3, 0.6)
     if m <= 0:
         return
-    # the box grows; the share that is proved sinks with it; one slope for all of them is missing
     g = max(0.0, min(1.0, (t - c3) / max(1.0, c5 - c3)))
     st = 5 * g                                                    # from three cells a side to thirteen, two at a time
     n = 3 + 2 * (int(st) + ease((st - int(st)) / 0.6))
@@ -922,16 +1149,79 @@ def coarse_to_fine(ax, top, t, B):
     txt(top, 15.4, 8.4, 'schematic', m, size=20, color=GREY, ha='right')
 
 
+def crystal(ax, t, go, B):
+    """The first picture of p3_ladder at rest, its flat crystal: the network's balls fly to their places in the rows and turn to gold."""
+    from sec.p3_ladder import crystal_sites, beads, shaded, SC
+    P, _ = crystal_sites()
+    if go >= 1:
+        beads(ax, P, 8.0, 4.15, (8.4, 4.2), GOLD, 1.0, sc=0.8 * SC)
+        return
+    Q = P * 0.8 * SC
+    Q = Q[(np.abs(Q[:, 0]) < 8.4) & (np.abs(Q[:, 1]) < 4.2)]
+    t9 = B.e(11) - 0.75
+    S = Scene3(rot3(0.5 + 0.13 * t9, 0.28 + 0.06 * math.sin(0.4 * t9)), 3.8, 4.5, 3.2, persp=0.18)
+    N = S.project(data()['X'])[:, :2]
+    o = np.argsort(Q[:, 0] + 0.01 * Q[:, 1])                      # from left to right, so no ball crosses the whole page
+    n_ = np.argsort(N[:, 0])
+    src = N[n_[(np.arange(len(Q)) * len(N)) // len(Q)]]
+    dst = np.array([8.0, 4.15]) + Q[o]
+    w = np.array([ease((8.4 - abs(x)) / 1.1) for x in Q[o][:, 0]])       # at the sides the rows go dark, as they do there
+    shaded(ax, src + (dst - src) * go, np.full(len(Q), lerp(0.36, 0.8 * SC, go)), np.tile(rgb(GREEN) + (rgb(GOLD) - rgb(GREEN)) * go, (len(Q), 1)), lerp(1.0, w, go), 3, 12)
+
+
 def finish(fig, t, B):
-    """The even glow again, and its two roots: equal sides stretched and squeezed, the area kept."""
+    """Three worlds, each with one state that no step changes and a gap below it; then the two roots of the even state: equal sides stretched and squeezed,
+    the area kept. At the end the balls line up as the flat crystal p3_ladder opens on."""
     ax = cam(fig, zorder=2)
     D = data()
-    a = B.q(10, 0.3, 1.0)
-    sh = at(t, cue(B, 10, 'And those') - 0.2, 1.2)
-    network(ax, t, a * (1 - 0.0 * sh), 8.0 - 4.2 * sh, 4.5, 3.7 - 0.5 * sh, np.full(len(D['T']), 0.95), 'even')
+    t9 = B.e(11) - 0.75                                           # a moment after the last word: the change of picture
+    go = at(t, t9, 0.9)
+    a = B.q(11, 0.3, 1.0) * (1 - at(t, t9, 0.3))
+    if go > 0:
+        crystal(ax, t, go, B)
+    sh = at(t, cue(B, 11, 'And those') - 0.2, 1.2)
+    c_cu, c_fi, c_po, c_gl, c_be = (cue(B, 11, f) for f in ('for curves', 'for fields', 'for points', 'one state', 'and a gap'))
+    network(ax, t, a, lerp(2.95, 3.8, sh), lerp(5.35, 4.5, sh), lerp(2.15, 3.2, sh), np.full(len(D['T']), 0.95), 'even')
+    k = 1 - at(t, cue(B, 11, 'And those') - 0.5, 0.7)
+    if k > 0:                                                     # three worlds, each with the state that no step changes, and under it a gap
+        f, p_ = at(t, c_fi - 0.4, 0.7) * k, at(t, c_po - 0.4, 0.7) * k
+        breathe = 0.80 + 0.20 * math.sin(1.8 * t)                 # one state: every cell in the same phase
+        m, side = 6, 3.7
+        for j in range(m):
+            for i in range(m):
+                q = (8.0 - side / 2 + side * i / m, 5.35 - side / 2 + side * j / m)
+                ax.add_patch(mp.Rectangle((q[0] + 0.03, q[1] + 0.03), side / m - 0.06, side / m - 0.06, fc=mix(BG, GREEN, 0.62 * breathe), ec='none', alpha=f, zorder=2))
+        T = (half_tile(1, n=60, top=2.55) - (0.25 + 1.70j)) * 0.80      # a point of space is a billiard table; its lowest wave is held still at the walls,
+        W = bil.D()                                               # so the tables' own state is dark there: the lowest note of p3_billiard on each
+        X_, Y_ = 0.80 * (W['DX'] - 0.25), 0.80 * (W['DY'] - 1.70)
+        V = np.stack([X_, Y_], -1)
+        V = np.stack([V[:-1, :-1], V[:-1, 1:], V[1:, 1:], V[1:, :-1]], 2).reshape(-1, 4, 2)
+        g_ = np.abs(W['drum'])
+        g_ = (0.25 * (g_[:-1, :-1] + g_[:-1, 1:] + g_[1:, 1:] + g_[1:, :-1])).ravel()[:, None]
+        F = rgb(BG) + (rgb(GREEN) - rgb(BG)) * np.clip(1.15 * g_ * breathe, 0, 1)
+        C = [(13.05 + 1.60 * math.cos(q), 5.35 + 1.55 * math.sin(q)) for q in math.pi / 2 + 2 * math.pi * np.arange(6) / 6]
+        for n in range(6):
+            (x0, y0), (x1, y1) = C[n], C[(n + 1) % 6]
+            u = np.linspace(0, 1, 30)
+            sag = 0.10 * np.sin(math.pi * u) * math.sin(2.2 * t + n)
+            ax.plot(lerp(x0, x1, u), lerp(y0, y1, u) + sag, color=GREY, lw=1.8, ls=(0, (2, 2.5)), alpha=0.9 * p_, zorder=2)
+            ax.add_patch(mp.Polygon(np.column_stack([x0 + T.real, y0 + T.imag]), closed=True, fc=BG, ec='none', alpha=p_, zorder=2.9))
+            ax.add_collection(PolyCollection(V + np.array([x0, y0]), facecolors=F, edgecolors=F, linewidths=0.4, alpha=p_, zorder=3))
+            ax.plot(np.append(x0 + T.real, x0 + T.real[0]), np.append(y0 + T.imag, y0 + T.imag[0]), color='#dfe7f5', lw=1.8, alpha=p_, zorder=3.2)
+        g, h = at(t, c_gl - 0.1, 0.6) * k, at(t, c_be - 0.1, 0.6) * k
+        for cx in (2.95, 8.0, 13.05):
+            x = np.linspace(-1.5, 1.5, 90)
+            glow(ax, cx + x, 0 * x + 2.35, GREEN, g, lw=4, r=2, zorder=4)
+            glow(ax, cx + x, 1.38 + 0.06 * np.sin(7 * x) * math.cos(5 * t) * np.cos(math.pi * x / 3), GOLD, h, lw=3.2, r=2, zorder=4)
+            if h > 0:
+                ax.annotate('', (cx + 0.9, 1.45), (cx + 0.9, 2.28), arrowprops=dict(arrowstyle='<->', color=WHITE, lw=2.4, alpha=h, shrinkA=0, shrinkB=0), zorder=5)
+        txt(ax, 2.95, 8.1, 'curves', at(t, c_cu - 0.1, 0.5) * k, size=26, color=WHITE, ha='center')
+        txt(ax, 8.0, 8.1, 'fields', f, size=26, color=WHITE, ha='center')
+        txt(ax, 13.05, 8.1, 'points of space', p_, size=26, color=WHITE, ha='center')
+    sh *= 1 - at(t, t9, 0.4)
     if sh > 0:
         x0, y0, s = 8.7, 2.0, 1.12
-        e = at(t, cue(B, 10, 'One stretched') - 0.2, 1.7)
+        e = at(t, cue(B, 11, 'One stretched') - 0.2, 1.7)
         w, h = R5 * R5 ** e, R5 * R5 ** -e
         x = np.linspace(0.9, 5.6, 200)
         y = 5 / x
@@ -942,7 +1232,7 @@ def finish(fig, t, B):
         glow(ax, [x0, x0 + s * w], [y0 + s * h] * 2, GREEN, sh, lw=3, r=1)
         glow(ax, [x0 + s * w] * 2, [y0, y0 + s * h], GREEN, sh, lw=3, r=1)
         glowdot(ax, x0 + s * w, y0 + s * h, WHITE, sh, ms=15, r=2, zorder=6)
-        q = at(t, cue(B, 10, 'squeezed') + 0.1, 0.6)
+        q = at(t, cue(B, 11, 'squeezed') + 0.1, 0.6) * (1 - at(t, t9, 0.4))
         txt(ax, x0 + s * w / 2, y0 - 0.45, '5', q, size=30, color=GREEN, ha='center')
         txt(ax, x0 + s * w + 0.35, y0 + s * h / 2, '1', q, size=30, color=GREEN)
         txt(ax, 15.4, 7.6, 'one stretched, one squeezed', q, size=26, color=WHITE, ha='right')

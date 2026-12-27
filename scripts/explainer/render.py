@@ -1,7 +1,7 @@
 """Render the animated explainer from its section modules (sec/<id>.py), in the order below.
 
-  /usr/local/bin/sage -python scripts/explainer/render.py <workdir> <part 1|2|3> [section ids]
-  /usr/local/bin/sage -python scripts/explainer/render.py <workdir> <part 1|2|3> --join      join the sections already rendered
+  /usr/local/bin/sage -python scripts/explainer/render.py <workdir> <part 1..5> [section ids]
+  /usr/local/bin/sage -python scripts/explainer/render.py <workdir> <part 1..5> --join      join the sections already rendered
 
 One mp4 per section in <workdir>, joined into <workdir>/explainer_part<N>.mp4 with a chapter per section when no ids are given.
 A stopped render goes on where it was. The frames are deleted once the section is joined (EXPLAINER_KEEP=1 keeps them).
@@ -18,6 +18,8 @@ PARTS = {
         'p2_endings'],
     3: ['p3_object', 'p3_quadratic', 'p3_kerr', 'p3_penrose', 'p3_focus', 'p3_modular', 'p3_billiard', 'p3_ricci', 'p3_knot', 'p3_gap', 'p3_ladder',
         'p3_euler', 'p3_one'],
+    4: ['p4_turn', 'p4_heat', 'p4_flip', 'p4_sheets', 'p4_table', 'p4_gas', 'p4_vacuum', 'p4_mirror', 'p4_orbits', 'p4_angles'],
+    5: ['p5_aeon', 'p5_process', 'p5_stairs', 'p5_flux', 'p5_codes', 'p5_circle', 'p5_fold', 'p5_icosian', 'p5_amplitude', 'p5_twistor', 'p5_glue', 'p5_positive'],
 }
 
 

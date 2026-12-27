@@ -23,11 +23,21 @@ Claims (OpenAI = intake/raw/yangmills_ym/submissions/openai-20261028/submission)
   `Activities.Valid` (E: small field, K: large field), `History.Conv`, `Calendar.allowance`. The bars are a schematic drawing; the ringed
   squares are the largest twists of the simulated slice
 - the yellow loop of beat 2 is one such question, asked of each big picture; the answers run back to the fine one, each with its chance (the size of the dot); drawn
-- in any box the answers settle -> docs/checks.md (full UV convergence at fixed volume); the infinite box is along a subsequence only
+- in any box the answers settle -> docs/checks.md (full UV convergence at fixed volume)
+- in endless space a theory comes out too, perhaps not the only one -> docs/checks.md (extracted IR convergence, along a subsequence of boxes; "neither a unique
+  phase nor a unique thermodynamic limit is inferred"). The two endless sheets are a drawing: the simulated slice laid side by side, at two moments
 - a ripple's size only shrinks and is at least zero, so it settles; the time is the grid's own, Euclidean ("imaginary time") -> YM/OS/Core.lean `norm_decrease`, `emerges`: no rate in the statement
 - a steady rate is a mass gap; the proof does not have it -> docs/checks.md ("does not assert ... a mass gap"); open
+- the rougher way of stepping back is Migdal and Kadanoff's: raise the weight of a square to the fourth power, then glue four into one ->
+  Vendor/Whole/Dec25/WeakCoupling/BlockFlow.lean `mkStep`; from Wilson's weight at every coupling some number of steps gives a theory on the grid, in four
+  dimensions, with a gap that does not depend on the size of the box -> Dec25/WeakCoupling/BlockGap.lean:83 `mk_infl`, `mk_uniformGapW`; SU(2) only
+- the bridge back is missing: the step is exact in two dimensions and an approximation in four, and nothing bounds its error -> `BlockRateAbove` in the same file is
+  the comparison, a hypothesis, not proved; the arch on screen is a drawing of it
+- the five falling lines -> computed (`rough_flow`): `mkStep` from Wilson's weights at beta 1 to 5; the height is the curvature of the weight's logarithm at no twist
+  (beta itself at the start), true to scale down to the last point; the green begins at height 0.1, below which all five have come in, and a line turns green at the first step where 14 (1 - c)/(1 + c) < 1, the condition of `mk_infl`, holds
 - the two ripples -> computed: exp(-m t)(1 + t/a)^(-3/2) (energies above a floor) and (1 + t/b)^(-8) (energies down to zero; the power
   with which light's own energy density decorrelates), chosen to look alike at first
+Brought up to date 2026-12-26: endless space; the rough steps that always reach a gap, and the missing bridge (beat 9; the fluid is now beat 10).
 Refined 2026-12-26: every motion is timed on its word; the blocks are seen to become big squares; the chances are said plainly; the three starts land at
 the same moment; the marker of the open question goes back and forth between the two answers.
 Changed from the last cut: the painted refinement and the tick list are gone; the picture is now the proof's own block step. The gap is
@@ -55,12 +65,14 @@ BEATS = [
      "and you must start higher. Pick each start right, and they all land on the same value at one fixed size.", 0.8),
     ("The real work is what's left over: small corrections, and rare wild spots. The proof keeps both under an allowance that doesn't "
      "care how fine the grid is, or how big the box.", 0.4),
-    ("So in any box the answers settle, and out comes a theory. Now follow a ripple in it, in the grid's kind of time, which is just one "
-     "more direction of space. Its size can only shrink, and it can't go below zero. So it has to settle.", 0.3),
+    ("So in any box the answers settle. In endless space a theory comes out too, though perhaps not the only one. Now follow a ripple, in the grid's "
+     "kind of time, which is just one more direction of space. Its size can only shrink, and it can't go below zero. So it has to settle.", 0.3),
     ("That argument never says how fast. These two ripples both die. Count in factors of ten, and one falls at a steady rate forever, "
      "while the other keeps slowing down.", 0.8),
     ("A steady rate means the lightest particle has mass. The proof can't tell which of the two it has built. That's the mass gap, and "
-     "it's still open.", 0.5),
+     "it's still open.", 0.3),
+    ("With a rougher way of stepping back, the project always reaches a theory that has the gap, wherever it starts. The bridge back to the true "
+     "grid is missing.", 0.6),
     ("The fluid proof steps down through scales as well. What it claims to find at the bottom is a collapse.", 0.8),
 ]
 
@@ -608,6 +620,102 @@ def rate(ax, t, B, a):
         txt(ax, 3.2, 7.75, 'open', q * on(t, c_open - 0.1, 0.4), size=38, color=RED, ha='center')
 
 
+def endless(ax, t, B, a, grow, t0):
+    """Beat 6: the box grows until there are no walls; the sheet that is left may not be the only one."""
+    two = on(t, cue(B, 6, 'though perhaps') - 0.1, 1.0)
+    f = 3.0 + 11.0 * grow ** 2
+    ext = (1.4 - 6.0, 1.4 + 18.0, 1.6 - 6.0, 1.6 + 12.0)
+    halves = [(0.0, -1.0, 8.0 - 0.75 * two), (23.0, 8.0 + 0.75 * two, 17.0)] if two > 0 else [(0.0, -1.0, 17.0)]
+    for shift, xa, xb in halves:
+        rows = [np.concatenate([p1.twists(32, t + shift + 2.3 * abs(i) + 3.1 * abs(j)) for i in (-1, 0, 1, 2)], axis=1) for j in (-1, 0, 1)]
+        im = RAMP(np.concatenate(rows, axis=0) / math.pi)
+        im[..., 3] = a * lerp(1.0, 0.55, grow)
+        h = ax.imshow(im, extent=ext, origin='lower', interpolation='nearest', zorder=2, aspect='auto')
+        x0, x1 = max(xa, 4.4 - f), min(xb, 4.4 + f)
+        h.set_clip_path(mp.Rectangle((x0, 4.6 - f), max(0.0, x1 - x0), 2 * f, transform=ax.transData))
+    ax.set_xlim(0, 16)
+    ax.set_ylim(0, 9)
+    plate = lambda q: dict(boxstyle='round,pad=0.3', fc=BG, ec='none', alpha=0.85 * q)
+    q = a * on(t, t0 + 0.8, 0.5)
+    txt(ax, lerp(8.0, 3.7, two), 4.6, 'endless space:\na theory too' if two < 0.5 else 'a theory', q, size=36, color=GREEN, ha='center', zorder=5, bbox=plate(q))
+    q = a * on(t, cue(B, 6, 'not the only') - 0.1, 0.4)
+    txt(ax, 12.3, 4.6, 'another?', q, size=36, color=YELLOW, ha='center', zorder=5, bbox=plate(q))
+
+
+@lru_cache(maxsize=1)
+def rough_flow():
+    """Migdal and Kadanoff's step on a class weight of SU(2), from Wilson's weights at beta = 1, ..., 5: w -> w^4, then two convolutions. For each start the
+    curvature of -log w at no twist, step by step, to the first step where the floor c = min w / max w has 14 (1 - c)/(1 + c) < 1."""
+    n, K = 4000, 120
+    th = (np.arange(n) + 0.5) * math.pi / n
+    k = np.arange(1, K + 2)
+    chi = k[:, None] * np.sin(np.outer(k, th)) / np.sin(th)
+    curv = k * (k - 1) * (k + 1) / 3                                      # chi_k(theta) = k (1 - (k^2 - 1) theta^2 / 6 + ...)
+    out = []
+    for b in range(1, 6):
+        w, line = np.exp(-b * (1 - np.cos(th))), [float(b)]
+        while True:
+            w = w / w.max()
+            c = w.min()
+            if 14 * (1 - c) / (1 + c) < 1:
+                break
+            r = ratios(lambda _: w ** 4, K, n) ** 4
+            line.append(float((r * k * curv).sum() / (r * k * k).sum()))
+            w = (r[:, None] * chi).sum(0)
+        out.append(line)
+    return out
+
+
+def rough(ax, t, B, a):
+    """Beat 9: from every start the rough step comes down into the theories with a gap; the way from there to the true grid has a piece missing."""
+    if a <= 0:
+        return
+    c_alw, c_gap, c_wh, c_br, c_true, c_mis = (cue(B, 9, w) for w in ('the project always', 'has the gap', 'wherever it', 'The bridge', 'the true', 'is missing'))
+    x0, y0, dx, h = 8.05, 2.35, 0.36, 1.03
+    F = rough_flow()
+    slab = on(t, c_alw - 0.6, 0.7)
+    ax.add_patch(mp.Rectangle((x0 - 0.55, y0 - 0.95), 7.6, 0.95, fc=GREEN, ec='none', alpha=a * slab * (0.20 + 0.16 * pulse(t, c_gap - 0.1, 1.2)), zorder=1))
+    ax.plot([x0 - 0.55, x0 + 7.05], [y0, y0], color=GREEN, lw=2.4, alpha=a * slab, zorder=2)
+    txt(ax, x0 + 3.25, y0 - 0.60, 'a theory on a grid, with a gap', a * on(t, c_gap - 0.2, 0.5), size=27, color=GREEN, ha='center', slide=0, zorder=6)
+    arrow(ax, x0 - 0.3, y0, x0 - 0.3, y0 + 5.65, a, GREY, lw=1.8, head=14)
+    ax.text(x0 - 0.72, y0 + 2.75, 'how tightly held', color=GREY, fontsize=24, rotation=90, ha='center', va='center', alpha=a)
+    arrow(ax, x0 + 3.6, y0 + 5.35, x0 + 5.6, y0 + 5.35, a, GREY, lw=1.8, head=14)
+    ax.text(x0 + 3.4, y0 + 5.35, 'steps back', color=GREY, fontsize=24, ha='right', va='center', alpha=a)
+    zero = y0 - 0.1 * h                                                  # the green starts at 0.1
+    n = 19.6 * min(1.0, max(0.0, (t - c_alw + 0.5) / (c_wh + 0.9 - c_alw)))
+    for i, L in enumerate(F):
+        m = min(n, len(L) - 1.0)
+        k, f = int(m), m - int(m)
+        V = [zero + h * v for v in L]
+        xs, ys = [x0 + dx * j for j in range(k + 1)], V[:k + 1]
+        if f > 0:
+            xs, ys = xs + [x0 + dx * m], ys + [lerp(V[k], V[k + 1], ease(f))]
+        home = ease((n - len(L) + 1) / 0.6)
+        col = mix((BLUE, TEAL, GOLD, '#ff9d5c', PURPLE)[i], GREEN, home)
+        ax.plot(xs, ys, color=col, lw=2.6, alpha=0.8 * a, zorder=3)
+        ax.plot(xs[:k + 1], ys[:k + 1], 'o', ms=5, color=col, alpha=a, mec='none', zorder=3.1)
+        glowdot(ax, xs[-1], ys[-1], col, a, ms=13 + 4 * pulse(t, c_wh - 0.1 + 0.08 * i, 0.8), r=2, zorder=5)
+    txt(ax, 15.3, 8.45, 'computed: SU(2)', a, size=20, color=GREY, ha='right')
+    # the true grid, and the arch that would have to reach it
+    g = a * on(t, B.s(9) + 0.3, 0.6)
+    S = 4.0
+    tiles(ax, p1.twists(16, t), 1.1, 3.6, S, g * lerp(0.45, 0.95, on(t, c_true - 0.2, 0.5)), wedges=False)
+    ax.add_patch(mp.Rectangle((1.1, 3.6), S, S, fc='none', ec=WHITE, lw=2.4 + 2 * pulse(t, c_true - 0.1, 1.0), alpha=g))
+    txt(ax, 1.1 + S / 2, 8.05, 'the true grid', g, size=28, ha='center')
+    q = on(t, c_br - 0.1, 1.5)
+    if q > 0:
+        u = np.linspace(0, 1, 90)
+        px = (1 - u) ** 2 * (x0 - 0.65) + 2 * u * (1 - u) * 5.2 + u ** 2 * 3.1
+        py = (1 - u) ** 2 * (y0 - 0.5) + 2 * u * (1 - u) * 1.35 + u ** 2 * 3.45
+        for lo, hi, c in ((0.0, 0.36, GREEN), (0.68, 1.0, WHITE)):
+            m = (u >= lo) & (u <= lo + (hi - lo) * q)
+            if m.sum() > 1:
+                glow(ax, px[m], py[m], c, a, lw=5, r=2, zorder=4)
+        m = (u > 0.38) & (u < 0.66)
+        ax.plot(px[m], py[m], color=RED, lw=4, ls=(0, (1.2, 1.8)), alpha=a * on(t, c_br + 0.9, 0.5) * (0.65 + 0.35 * math.sin(5 * t)), zorder=4)
+        txt(ax, float(px[46]) - 0.1, float(py[46]) - 0.62, 'missing', a * on(t, c_mis - 0.1, 0.4), size=32, color=RED, ha='center')
+
+
 @lru_cache(maxsize=1)
 def whirl():
     """The first picture of the next section."""
@@ -618,11 +726,11 @@ def whirl():
 
 
 def descend(fig, t, B):
-    """Beat 9: down through the scales, turning, to a point; and there the next section's whirl."""
+    """Beat 10: down through the scales, turning, to a point; and there the next section's whirl."""
     ax = cam(fig, zorder=3)
-    a = on(t, B.s(9) - 0.1, 0.7)
-    c_find, c_col = cue(B, 9, 'What it'), cue(B, 9, 'is a collapse')
-    z = 1.35 * (t - B.s(9))
+    a = on(t, B.s(10) - 0.1, 0.7)
+    c_find, c_col = cue(B, 10, 'What it'), cue(B, 10, 'is a collapse')
+    z = 1.35 * (t - B.s(10))
     w = on(t, c_col - 0.9, 1.6)
     for k in range(-3, 13):
         e = k + (z % 1.0)
@@ -693,16 +801,24 @@ def draw(fig, t, B):
         ladder(ax, t, B, B.q(4, -0.1, 0.7) * (1 - B.q(5, -0.1, 0.7)))
     if t > B.s(5) - 0.1 and not (B.on(6) and B.u(6) > 0.9):
         leftovers(ax, t, B, B.q(5, -0.1, 0.7) * (1 - B.q(6, -0.1, 0.7)))
-    if t > B.s(6) - 0.1 and not (B.on(9) and B.u(9) > 0.9):
-        c_out, c_fol = cue(B, 6, 'out comes'), cue(B, 6, 'follow a')
+    if t > B.s(6) - 0.1 and not (B.on(10) and B.u(10) > 0.9):
+        c_out, c_fol = cue(B, 6, 'In endless') - 0.1, cue(B, 6, 'follow a')
         q = B.q(6, -0.1, 0.7) * (1 - on(t, c_fol - 0.5, 0.6))
         if q > 0:
-            k = min(3, int(max(0.0, t - B.s(6) - 0.4) / 0.5))
-            tiles(ax, p1.twists((8, 16, 32, 32)[k], t), 1.4, 1.6, 6.0, q, wedges=False)
-            ax.add_patch(mp.Rectangle((1.4, 1.6), 6.0, 6.0, fc='none', ec=GREEN, lw=4 + 5 * pulse(t, c_out - 0.1, 1.0), alpha=q))
-            txt(ax, 8.3, 4.6, 'in any box, a limit', q * on(t, cue(B, 6, 'settle') - 0.2, 0.5), size=42, color=GREEN)
-        rate(ax, t, B, on(t, c_fol - 0.3, 0.7) * (1 - B.q(9, -0.1, 0.7)))
-    if t > B.s(9) - 0.1:
+            grow = on(t, c_out, 1.5)
+            if grow < 1:
+                k = min(3, int(max(0.0, t - B.s(6) - 0.4) / 0.5)) if t < c_out else 3
+                tiles(ax, p1.twists((8, 16, 32, 32)[k], t), 1.4, 1.6, 6.0, q * (1 - ease(1.3 * grow)), wedges=False, zorder=2.5)
+            if grow > 0:
+                endless(ax, t, B, q, grow, c_out)
+            f = 3.0 + 11.0 * grow ** 2                                  # the walls of the box move out of sight
+            ax.add_patch(mp.Rectangle((4.4 - f, 4.6 - f), 2 * f, 2 * f, fc='none', ec=GREEN, lw=4 + 4 * pulse(t, c_out - 0.3, 1.0), alpha=q, zorder=4))
+            txt(ax, 8.3, 4.6, 'in any box, a limit', q * on(t, cue(B, 6, 'settle') - 0.2, 0.5) * (1 - on(t, c_out + 0.1, 0.4)), size=42, color=GREEN)
+        c_r = B.s(9) - 0.1
+        rate(ax, t, B, on(t, c_fol - 0.3, 0.7) * (1 - on(t, c_r, 0.7)))
+        if t > c_r:
+            rough(ax, t, B, on(t, c_r + 0.3, 0.7) * (1 - B.q(10, -0.1, 0.7)))
+    if t > B.s(10) - 0.1:
         descend(fig, t, B)
 
 
