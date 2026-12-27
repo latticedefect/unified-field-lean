@@ -4394,3 +4394,16 @@ shtuka on the χ-part of the cohomology.
 **What it teaches.** The shtuka carries the primes, the operator carries the zeros, and the explicit formula is the trace that
 joins them, one block per character. The Grassmannians enter at the legs, as the levels of `∧^k` of Frobenius. The positivity of
 the amplituhedron is not reached by any of this.
+
+### 10.98 The 27th, XXVI: the flux by its typical configurations
+
+Tom: "now use typical configurations to get the exponent down". `DefectClimb/{SlowFlip, AxisField, SlicePath, TurnedPlane, SlowCost, TypicalFlux, TypicalFlat}` (74 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** For `SU(2)`, with the box's cross-section fixed, the flux dies after a time whose exponent grows like `β^{3/4} log β`; section 10.93 had `β` itself (`flux_typical`, `exponent_down`). On the cube of side `L` the energy of the flux is at most
+`L⁴ (72 + 6 log β)`, with no power of `β` left; section 10.93 had `2β L²` (`cube_typical`, `excess_typical`). No hypothesis is used in either.
+
+**Why it holds.** Section 10.93 flips a plane of links in one step, at the worst configuration. But a state of low energy lives on slices that are nearly flat. On a nearly flat slice the two holonomies round the plane nearly commute, so they nearly share an axis.
+Carried along the plane it gives every link across the plane an axis, and the flip is a turn by `π` about it (`plane_axis`). A turn can be spread over many steps (`slow_flip`). With `β^{1/4}` steps the cost is `β^{3/4}`, up to a logarithm.
+
+**What is not proved.** Confinement on the cube that grows with `β`, which is link 5, and so the mass gap at weak coupling. The first bound carries the volume to the fourth power. The second is itself a volume. Both count the room that every link needs, and the box without
+flux needs the same room. The next bound has to let the two cancel, and that asks for an estimate of `W/Z` that keeps `Z`.

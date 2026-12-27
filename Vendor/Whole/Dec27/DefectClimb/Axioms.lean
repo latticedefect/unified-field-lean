@@ -5,6 +5,13 @@ import Vendor.Whole.Dec27.DefectClimb.CodeWords
 import Vendor.Whole.Dec27.DefectClimb.TwistHeat
 import Vendor.Whole.Dec27.DefectClimb.ClosedPaths
 import Vendor.Whole.Dec27.DefectClimb.WeakExcess
+import Vendor.Whole.Dec27.DefectClimb.SlowFlip
+import Vendor.Whole.Dec27.DefectClimb.AxisField
+import Vendor.Whole.Dec27.DefectClimb.SlicePath
+import Vendor.Whole.Dec27.DefectClimb.TurnedPlane
+import Vendor.Whole.Dec27.DefectClimb.SlowCost
+import Vendor.Whole.Dec27.DefectClimb.TypicalFlux
+import Vendor.Whole.Dec27.DefectClimb.TypicalFlat
 
 #print axioms RH.DefectClimb.horizons_exp
 #print axioms RH.DefectClimb.defect_eq
@@ -147,3 +154,77 @@ import Vendor.Whole.Dec27.DefectClimb.WeakExcess
 #print axioms RH.DefectClimb.tanh_one_gt
 #print axioms RH.DefectClimb.fixed_side_fails
 #print axioms RH.DefectClimb.steps_must_grow
+#print axioms RH.DefectClimb.abs_form
+#print axioms RH.DefectClimb.sq_form
+#print axioms RH.DefectClimb.slow_flip
+#print axioms RH.DefectClimb.form_le_one
+#print axioms RH.DefectClimb.trace_slow
+#print axioms RH.AxisField.ext_c
+#print axioms RH.AxisField.sz_sq_c
+#print axioms RH.AxisField.vv_nonneg
+#print axioms RH.AxisField.vw_sq_le
+#print axioms RH.AxisField.comm_sq
+#print axioms RH.AxisField.vv_of_axis
+#print axioms RH.AxisField.axisOf_vw
+#print axioms RH.AxisField.common_axis
+#print axioms RH.AxisField.turn_zero
+#print axioms RH.AxisField.turn_pi
+#print axioms RH.AxisField.turn_step
+#print axioms RH.AxisField.turn_mismatch
+#print axioms RH.AxisField.ladder
+#print axioms RH.AxisField.axis_shift
+#print axioms RH.AxisField.axis_shift_one
+#print axioms RH.AxisField.axis_field_nat
+#print axioms RH.SlicePath.tube
+#print axioms RH.SlicePath.sq_integral_le
+#print axioms RH.SlicePath.plaq_eq
+#print axioms RH.SlicePath.split
+#print axioms RH.SlicePath.four_near
+#print axioms RH.SlicePath.sPlaq_near
+#print axioms RH.SlicePath.sAct_le_of
+#print axioms RH.SlicePath.sAct_near
+#print axioms RH.SlicePath.tAct_near
+#print axioms RH.SlicePath.tAct_near_left
+#print axioms RH.SlicePath.card_nonneg'
+#print axioms RH.SlicePath.integrable_step
+#print axioms RH.SlicePath.kernel_near
+#print axioms RH.SlicePath.step_square
+#print axioms RH.SlicePath.kernel_square
+#print axioms RH.SlicePath.near_volume
+#print axioms RH.SlicePath.near_self
+#print axioms RH.SlicePath.turnBy_pi_eq
+#print axioms RH.SlicePath.turned_zero
+#print axioms RH.SlicePath.turned_pi
+#print axioms RH.SlicePath.mis_nonneg
+#print axioms RH.SlicePath.rot_val
+#print axioms RH.SlicePath.rot_mod
+#print axioms RH.SlicePath.sPlaq_size
+#print axioms RH.SlicePath.plane_axis
+#print axioms RH.SlicePath.sAct_turned
+#print axioms RH.SlicePath.dist2_turned
+#print axioms RH.SlicePath.flip_path
+#print axioms RH.DefectClimb.cost_root
+#print axioms RH.DefectClimb.cost_misfit
+#print axioms RH.DefectClimb.cost_turn
+#print axioms RH.DefectClimb.step_cost
+#print axioms RH.DefectClimb.flip_exponent
+#print axioms RH.DefectClimb.rate_exponent
+#print axioms RH.DefectClimb.share_of_rest
+#print axioms RH.DefectClimb.log_small
+#print axioms RH.DefectClimb.qr_pow
+#print axioms RH.DefectClimb.one_le_qr
+#print axioms RH.DefectClimb.ball_vol
+#print axioms RH.DefectClimb.ball_room
+#print axioms RH.DefectClimb.kernel_le
+#print axioms RH.DefectClimb.kernel_mean
+#print axioms RH.DefectClimb.flip_cost
+#print axioms RH.DefectClimb.flux_typical
+#print axioms RH.DefectClimb.typical_box_passes
+#print axioms RH.DefectClimb.exponent_down
+#print axioms RH.DefectClimb.term_sz
+#print axioms RH.DefectClimb.twisted_near
+#print axioms RH.DefectClimb.box_near
+#print axioms RH.DefectClimb.cube_typical
+#print axioms RH.DefectClimb.cube_energy_typical
+#print axioms RH.DefectClimb.cube_energy_min
+#print axioms RH.DefectClimb.excess_typical

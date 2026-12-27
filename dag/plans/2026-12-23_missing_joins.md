@@ -3045,3 +3045,33 @@ positivity of `Re Z_g = ĝ(γ)²` on the χ-block, the same `ℓ ≥ 0` as for `
 `epsilon` order over their Euler factors, and they agree only through `order_galRep` at every zero. Not here: a trace formula for
 characters that are not real (the tree's `explicit_formula_chi` is stated for real primitive `χ` with root number `1`), and the
 amplituhedron's positivity itself, which none of this touches.
+
+## 68. The flux at weak coupling by its typical configurations: the exponent comes down, 2026-12-27
+
+Tom: "now use typical configurations to get the exponent down". `Vendor/Whole/Dec27/DefectClimb/{SlowFlip, AxisField, SlicePath, TurnedPlane, SlowCost, TypicalFlux, TypicalFlat}.lean`, `RH.DefectClimb`, `RH.AxisField`, `RH.SlicePath`, 74 theorems with
+`#print axioms`, standard axioms. It continues §63, whose bound pays for the whole flip in one step at the worst configuration.
+
+**What was there, under other names.** The transfer kernel, its twist and its two sectors (`OneBox`). The volume of a small ball in `SU(2)` and the size `sz` of a group element (`FixedBox/SmallBall.lean`, `ball_ge`). The twist of one plane is soft: a field of
+zero twisted action exists (`TwinObjects.flat_iff`, `q_single`), so the energy of the flux per `β` tends to 0 on a fixed cube (`le_twistedZ_soft`, `YmChainJoins.flux_twist_soft`), with no rate.
+
+**The fixed cross-section.** `SU(2)`, `β ≥ 1`, a box `t × a × b × c`.
+1. A state with an eigenvalue above `ε` uses only pairs of slices with `K(x, y) ≥ ε`, and the flip may be spread over many steps (`slow_flip`, `trace_slow`).
+2. The mean of the kernel is at least a power of `β` (`kernel_mean`), so the slices that count have an action of order `log β / β`.
+3. On such a slice the two holonomies round the plane nearly commute, so they nearly share an axis (`common_axis`). Carried along the plane it is a field of axes that the plane's links nearly keep (`axis_field_nat`, `plane_axis`). Turning the links across the plane by `π` about it is the flip.
+4. In `m` steps of `π/m`, with `m` near `β^{1/4}`, the cost is `65000 (abc)⁴ (1 + log β) β^{3/4}` (`flip_path`, `step_cost`, `flip_cost`).
+
+So `fluxZ ≤ exp (D − t e^{−D}) · boxZ` with `D = 130000 (abc)⁴ (1 + log β) β^{3/4}` (`flux_typical`), the angle has passed 1 for `t ≥ e^{2D + 3}` (`typical_box_passes`), and for every `δ > 0` it has passed for `t ≥ e^{δβ}` once `β` is large
+(`exponent_down`). §63 had `2β b c` in place of `D`.
+
+**The cube.** Count only the fields within `1/√β` of one flat twisted field. They have the volume `β^{−6L⁴}` up to `e^{−24L⁴}`, and an action of at most `48 L⁴/β`. So `W/Z ≥ exp (−L⁴ (72 + 6 log β))` (`cube_typical`), and the sum of the excesses is at most
+`L⁴ (72 + 6 log β)` beyond the small box's own (`excess_typical`). This is below the `2β L²` of §63 when `L² (36 + 3 log β) < β`.
+
+**What it does not give.** The bound `¼` of `flux_passes_of_heat`, and so link 5. The first bound has a constant that is a power of the volume; the second is a volume. For a cube whose side grows with `β` both are too large. Not proved, and not refuted.
+
+**Where the powers come from.** Two holonomies with a commutator of size `δ` share an axis only up to `√δ`. With `δ` of order `β^{−1/2}` that is a misfit of `β^{−1/4}`, a cost of `β^{1/2}` a step and `β^{3/4}` in all. From the literature as I recall it, not checked here,
+the true exponent in a small box is of order `√β` (Lüscher; van Baal and Koller).
+
+**What it teaches.** At weak coupling the price of the flip is not set by the plaquettes that change sign. The low states live on nearly flat slices, and there the flip is a rotation that can be done as slowly as one likes. What is left is the room each link needs, a
+power of `β` for each, and that is a volume. To get below it the links' room must cancel between the box with the twist and the box without; every bound here gives up that cancellation.
+
+**Triviality.** `flux_typical` has explicit constants, and beats §63 only at very large `β`: its content is the power. `cube_typical` uses `Z ≤ 1`, which throws away that `Z` has a power of `β` of its own.
