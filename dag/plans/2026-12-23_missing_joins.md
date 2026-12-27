@@ -2534,9 +2534,8 @@ characters, each with spectrum the real zeros of an F series when `χ` is even.
 
 **Triviality.** `order_galRep` compares OpenAI's `Classical.epsilon` order of their own `L D` with the analytic order of
 Mathlib's `LFunction χ`; nothing is equal by definition, and the proof needs the Euler factors at every prime. The χ-block
-bijection uses the order theorem at every zero. `reindex_gGen` is a relabelling. Not joined: odd characters for the F series
-(the order and block theorems hold for every `χ ≠ 1`; only `chiBlock_F_series_sac` needs `χ` even); the non-abelian blocks of
-`ArtinHP` for general `K`.
+bijection uses the order theorem at every zero. `reindex_gGen` is a relabelling. Odd characters and the non-abelian blocks
+of `ArtinHP`: §57.
 
 ## 55. The one-step hypothesis in purity: blocking keeps the box condensed, exactly so in two dimensions, 2026-12-27
 
@@ -2607,3 +2606,58 @@ classical lattice field theory (Weingarten 1983), new to the tree and proved for
 
 **Not joined.** What sets the first angle: from the Planck length to a pion is 66 doublings, a first angle near `10⁻²⁰` (my arithmetic, not Lean). The condensate's lower bound (broken chiral symmetry) and the decay of the pair's signal, so no
 mass of a pion. The hole's three moving planes and Lisi's three classes, which are only counted.
+
+## 57. The F series of every Dirichlet character; every block of the Artin operator is Alpöge's Artin `L`, 2026-12-27
+
+Tom: "why not join it" (on §54's "not joined": odd characters, non-abelian blocks), "we have apoge artin as well". Lean:
+`Vendor/Whole/Dec27/SyntheticRR/DirichletOdd.lean` (12 theorems, 9 with `#print axioms`) and `ArtinAlpoge.lean` (10, 7),
+`RH.SyntheticRR.DirichletF` and `RH.SyntheticRR.ArtinAlpoge`, standard axioms.
+
+**Used by name.** Mathlib: `hurwitzOddFEPair`, `isStrong_hurwitzOddFEPair`, `IsStrongFEPair.hasMellin`,
+`ZMod.completedLFunction_def_odd`, `oddKernel_neg`, `evenKernel_neg`, `LFunction_eq_completed_div_gammaFactor`,
+`Odd.gammaFactor_def`. OpenAI (`BSD/LocalGlobal.lean`, public): `FPlace.map_inertia`, `quotient_arithFrob_spec`,
+`isArithFrobAt_iff`, `FPlace.below_over`, `asIdeal_below`, `GalAbs.quotient_apply`, `Places.canonical`; `BSDSpec.Artin.headline`,
+`Factors.euler`, `Formula.multiplicity`, `BSDSpec.SAC.result`. Alpöge: `IsEulerFactor`, `inertiaInvariants`, `IsFrobeniusAt`,
+`RH.AlpogePortTargets.artinERH`. §51 and §54: `Fchi`, `thetaChi`, `mellin_eq_connes`, `zerosChi`, `chiBlock`,
+`chiBlock_eq_chi_operator_sac`, `prolonged`, `prolonged_inertia`, `reindex_gGen`, `isPreconnected_re_pos`; `ArtinHP`'s
+`artinIdx`, `model_d_pos`.
+
+**Odd characters.** Mathlib's odd Hurwitz pair `(oddKernel a, sinKernel a)` has weight `3/2` and no terms at `0` or `∞`, so
+it is strong and `Λ = mellin f` at every point. With `θ'_χ = Σ_j χ(j) oddKernel(j/N) = (1/N) Σ_n χ(n) n e^{−πn²x/N²}`,
+`Λ(s, χ) = N^{−s} mellin θ'_χ((s + 1)/2)/2` (`completedLFunction_eq_mellin_odd`), and `t = e^{2y}` gives
+`Λ(s, χ) = N^{−s} ∫ e^{3t/2} θ'_χ(e^{2t}) e^{(s−½)t} dt` (`completedLFunction_eq_integral_odd`): the even transform, the extra
+`e^t` being the weight `n`. The even kernel is even in `a` and the odd kernel odd, so each sums to `0` against a character
+of the other parity (`thetaChi_odd`, `thetaChiOdd_even`), and `Fser χ = Fchi χ + FchiOdd χ` works for every `χ ≠ 1` mod
+`N > 1` with no parity in the statement (`completedLFunction_eq_integral_Fser`). Mathlib's `gammaFactor` (`Γℝ(s)` or
+`Γℝ(s + 1)`) is nonzero right of `0`, so `L(χ, ½ + it) = 0 ⟺ F̂_χ(t) = 0` (`zero_iff_FhatSer`), the eigenvalues of χ's
+operator are those `t` (`eigenvalue_iff_FhatSer`), and so are those of the χ-block of OpenAI's Artin operator of `ℚ(ζ_N)`
+(`chiBlock_F_series_all_sac`).
+
+**The Euler factors of any `ρ`.** For `K/ℚ` Galois, `ρ` of `Gal(K/ℚ)` and `j : K → ℚ̄`, OpenAI's `Factors.euler` at their
+canonical prolongation gives `det(1 − p^{−s} F | W)^{−1}`, `W` the invariants of the inertia group `v.inertia ⊆ Gal(ℚ̄/ℚ)` and
+`F = ρ(arithFrob|_K)`. The restriction in `inflate` is OpenAI's `GalAbs.quotient` (`restrictNormal_eq_quotient`; `jb` is `j`
+with the `AlgebraicClosure.instAlgebra` structure their file uses, the same ring map). `FPlace.map_inertia` says `v.inertia`
+maps **onto** the inertia group of the prime `Q = (v.over j).asIdeal` in `Gal(K/ℚ)`, so `W` is Alpöge's
+`inertiaInvariants ρ Q`; `quotient_arithFrob_spec` says the restricted Frobenius is an arithmetic Frobenius at `Q`, which is
+Alpöge's `IsFrobeniusAt` once `q = Nat.card (𝓞 ℚ ⧸ v)`. So every SAC Euler factor is an Alpöge Euler factor (`euler_alpoge`).
+
+**The order.** Alpöge's `artinERH` on those factors gives an entire `f`, every zero right of `0` on the line, with
+`∏_v P_v(p^{−s})^{−1} = f(s)/(s − 1)^m` on `Re s > 1`; that product is OpenAI's `L_D`. OpenAI's `ξ` is entire with
+`ξ = (s(s − 1))^a Γ_D L_D` there, so `ξ(s)(s − 1)^m = (s(s − 1))^a Γ_D(s) f(s)` on `Re s > 0` by the identity theorem. In the
+strip `(s − 1)^m`, `s(s − 1)` and `Γ_D` are nonzero: **`Artin.order ρ s = ord_s f` for every `ρ`** (`order_eq_alpoge`).
+
+**Every block.** For an irreducible `ψ` realised by `ρ`, `mult ψ = Artin.order ρ` (`mult_eq_order`). The `ψ`-block
+`{x : artinIdx M // character = ψ}` is in bijection with (zeros of `f` in the strip) `× Fin d × Fin d`, `d = (M ψ).d = ψ(1)`,
+ordinates kept (`psiBlock_equiv`); relabelling is a unitary intertwining the generators, and the eigenvalues are the `t` with
+`f(½ + it) = 0` (`psiBlock_eq_alpoge_sac`, outright from OpenAI's proof).
+
+**What it teaches.** OpenAI's Hilbert–Pólya operator of `K` decomposes exactly as the regular representation does: each
+irreducible `ψ` appears `ψ(1)²` times, each copy the operator over the zeros of Alpöge's `L(ρ_ψ, s)`. The two Artin theories,
+OpenAI's at the absolute values of `ℚ̄` and Alpöge's at the primes of `𝓞 K`, meet through one fact in OpenAI's own code:
+inertia upstairs maps onto inertia downstairs. For a Dirichlet character, both parities have one F series, the odd one with
+weight `n` in its theta series and an extra `e^t` in its kernel.
+
+**Triviality.** `order_eq_alpoge` compares OpenAI's `epsilon` order over their Euler factors with the analytic order of an
+`f` from Alpöge's ERH proof; the Euler factors are matched at every prime through the inertia surjectivity. The `P` are built
+from OpenAI's factors but certified as Alpöge `IsEulerFactor`s, and `f` is his. `psiBlock_equiv` uses the order theorem at
+every zero; `reindex_gGen` is a relabelling. `Fser`'s two terms are not both nonzero for any `χ`.

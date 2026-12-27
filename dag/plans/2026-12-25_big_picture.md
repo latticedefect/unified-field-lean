@@ -4148,7 +4148,7 @@ eigenvalues are the real zeros of the transform of the F series (`chiBlock_F_ser
 
 **What it teaches.** OpenAI's cohomology of `ℚ(ζ_N)` splits by characters, and the abelian pieces are Dirichlet `L`-functions
 exactly, zero for zero: one operator, its blocks the characters, each block's spectrum the zeros of one `L(χ, s)`, and for
-even `χ` the zeros of one theta series' transform. Not joined: odd characters for the F series; non-abelian blocks.
+even `χ` the zeros of one theta series' transform. Odd characters and the non-abelian blocks: 10.87.
 
 ### 10.85 The 27th, XIII: blocking keeps the box condensed, in purity; exactly so in two dimensions
 
@@ -4186,3 +4186,24 @@ places it is the condensate over the quark's mass (`pion_sum_rule`): the lighter
 
 **What it teaches.** Two different things make something light. A glueball's mass is the angle after the climb. A pion's is not: it is small because the quark's is. Proved is that the pair dominates and what it sums to; that it has a mass at all is not. Open, and named: the glue field's one
 step (`OneStepAbove`), the condensate, and what sets the first angle.
+
+### 10.87 The 27th, XV: the F series of every Dirichlet character, and every block of the Artin operator is Alpöge's Artin L
+
+Tom: "why not join it", "we have apoge artin as well". `SyntheticRR/{DirichletOdd, ArtinAlpoge}.lean` (12 + 10 theorems,
+9 + 7 with `#print axioms`), standard axioms.
+
+**Odd characters.** The odd theta series `θ'_χ(x) = (1/N) Σ_n χ(n) n e^{−πn²x/N²}` gives
+`Λ(s, χ) = N^{−s} ∫ e^{3t/2} θ'_χ(e^{2t}) e^{(s−½)t} dt` at every `s` (`completedLFunction_eq_integral_odd`). Each theta series
+vanishes against a character of the other parity, so one F series, `e^{t/2}θ_χ(e^{2t}) + e^{3t/2}θ'_χ(e^{2t})`, serves every
+`χ ≠ 1`, and the χ-block's eigenvalues are the real zeros of its transform for every `χ ≠ 1` (`chiBlock_F_series_all_sac`).
+
+**Every representation.** OpenAI's Euler factors live at the absolute values of `ℚ̄`, Alpöge's at the primes of `𝓞 K`. OpenAI's
+own `FPlace.map_inertia` (inertia upstairs maps onto inertia at the prime below) and `quotient_arithFrob_spec` (Frobenius
+restricts to Frobenius) make each of theirs one of his (`euler_alpoge`). With his ERH, OpenAI's Artin order of any `ρ` is the
+order of his entire Artin function in the strip (`order_eq_alpoge`).
+
+**Every block.** So the `ψ`-block of the Artin Hilbert–Pólya operator of `K` is `ψ(1)²` copies of the operator over the zeros of
+Alpöge's `L(ρ_ψ, s)`, the copies indexed by the matrix entries of `ψ`'s model (`psiBlock_eq_alpoge_sac`).
+
+**What it teaches.** The operator decomposes as the regular representation does, `⊕_ψ ψ(1)² · A_ψ`, with `A_ψ` Alpöge's. The
+two Artin theories are one at every prime because inertia upstairs maps onto inertia downstairs.

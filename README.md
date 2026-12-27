@@ -1697,7 +1697,12 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   the eigenvalues of the operator of `χ`, the real zeros of `F̂_χ` and the zeros of the Artin `L`-function of `χ` on
   `Gal(ℚ(ζ_N)/ℚ)` are one set (`RH.SyntheticRR.DirichletF.meet`). OpenAI's own Artin order of `χ`, built from their Euler
   factors at the absolute values of `ℚ̄`, is the order of `L(χ, s)` in the strip, so the χ-block of their Artin operator of
-  `ℚ(ζ_N)` is the operator of `χ` (`RH.SyntheticRR.ArtinBridge.order_galRep`, `chiBlock_eq_chi_operator_sac`). Axes
+  `ℚ(ζ_N)` is the operator of `χ` (`RH.SyntheticRR.ArtinBridge.order_galRep`, `chiBlock_eq_chi_operator_sac`). For an odd
+  character the odd theta series `Σ χ(n) n e^{−πn²x/N²}` gives the same transform, so one F series serves every `χ ≠ 1`
+  (`RH.SyntheticRR.DirichletF.completedLFunction_eq_integral_Fser`, `chiBlock_F_series_all_sac`). For every representation `ρ`
+  of every Galois `Gal(K/ℚ)`, OpenAI's Artin order is the order of Alpöge's Artin `L`-function, so the `ψ`-block of the
+  operator is `ψ(1)²` copies of the operator of Alpöge's `L(ρ_ψ, s)` (`RH.SyntheticRR.ArtinAlpoge.order_eq_alpoge`,
+  `psiBlock_eq_alpoge_sac`). Axes
   glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).
