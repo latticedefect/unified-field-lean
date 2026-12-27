@@ -13766,6 +13766,10 @@ import Vendor.Whole.Dec27.SyntheticRR.GenericHP
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.GenericHP
 import Vendor.Whole.Dec27.SyntheticRR.ArtinHP
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.ArtinHP
+import Vendor.Whole.Dec27.SyntheticRR.DirichletF
+import Vendor.Whole.Dec27.SyntheticRR.Axioms.DirichletF
+import Vendor.Whole.Dec27.SyntheticRR.DirichletMeet
+import Vendor.Whole.Dec27.SyntheticRR.Axioms.DirichletMeet
 import Vendor.Whole.Dec27.HalfBalance.HalfBalance
 import Vendor.Whole.Dec27.ColourTime.ColourTime
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree

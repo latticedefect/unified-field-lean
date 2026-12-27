@@ -2368,3 +2368,50 @@ and a multiple zero is a Jordan block. The two splits are transverse: the real f
 zero paired with its conjugate) is exactly neutral for Laugesen's indefinite form, because the functional equation also makes
 `Ξ` even and so flips the sign of `Ξ′` between `γ` and `−γ`. Not joined: the completions (his is not `L²`, `MetricNotL2`;
 here the completion is `ℓ²(Z)` itself, §49) and the Jordan blocks at multiple zeros, which `ℓ²(Z)` does not see.
+
+## 51. The Hilbert–Pólya operator for every Artin `L`; Laugesen's F series for a Dirichlet character; where they meet, 2026-12-27
+
+Tom: "and with artin do we have the F series now", "so both they should meet". Lean: `Vendor/Whole/Dec27/SyntheticRR/`
+`GenericHP.lean` (6 theorems), `ArtinHP.lean` (9), `DirichletF.lean` (6), `DirichletMeet.lean` (8), standard axioms, an
+`Axioms/` file for each.
+
+**Read first.** OpenAI's `Spectral.Formula w K` (part of `Solution`, compiled, §45 cone): for every Galois `K`, the energy of
+a presented seam is `½ Σ_{χ, v} mult(χ, ½ + iv) · Σ_{ij} |entry_{ij}|²`, over the irreducible characters of `Gal(K/ℚ)`, with
+`mult = 0` off the line; their Dirichlet file `MulChar.geo` (a Dirichlet character as a Galois character through the
+cyclotomic character, `geo_inertia`, `geo_geomFrob`), never joined to Mathlib's `L(χ, s)` in their cone. The tree:
+`RH.CyclotomicStitch.Artin.galRep N χ` (`χ` as a representation of `Gal(ℚ(ζ_N)/ℚ)`), `RH.AlpogePortTargets.dirichlet_zero_re`
+and `dirichletCriticalLine` (Dirichlet `L` from Alpöge's Artin ERH), `artinERH_openai` (the ERH port's Euler factors). No
+character analogue of Pólya's `Φ` anywhere in the tree (searched by name: `thetaChi`, `PhiChi`, `xiChi`, character `Ξ`).
+
+**The Artin operator.** `GenericHP`: the generator over any index with real ordinates, self-adjoint, eigenvalues the
+ordinates, generating its unitary group (`gGen_isSelfAdjoint`, `gIsEigenvalue_iff`, `hasDerivAt_gFlow`). `ArtinHP`: `ℓ²` over
+(character, ordinate of positive multiplicity, matrix entry of a unitary model) (`artinIdx`); eigenvalues the ordinates of
+the zeros of the Artin `L`-functions of `K` (`artin_isEigenvalue_iff`, `model_d_pos`: an irreducible model has dimension
+`χ(1) > 0`); presented pulses go to `√mult · entry` with `‖U p‖² = 2·energy` (`norm_artinVec_sq`, OpenAI's formula spread
+over the matrix entries, `summable_sigma_of_nonneg`) `= 2 ℓ H¹` (`two_len_eq_norm_sq_artin`, from `RiemannRoch.two_axes` at
+width `−μ(s)`); the Frobenius flow multiplies every Fourier entry by `e^{iuv}` (`entry_flow`) and is `e^{iuA}` on the vectors
+(`artinVec_flow`); outright `artin_hilbertPolya_sac`.
+
+**The F series of `χ`.** For an even Dirichlet character `χ ≠ 1` mod `N > 1`: `θ_χ = Σ_j χ(j) θ_{j/N}` (Mathlib's
+`evenKernel`), `F_χ(t) = e^{t/2} θ_χ(e^{2t}) = e^{t/2} Σ_n χ(n) e^{−π n² e^{2t}/N²}`, and `Λ(s, χ) = N^{−s} ∫ F_χ(t) e^{(s−½)t} dt`
+at every `s` (`completedLFunction_eq_integral`). Mathlib's `completedLFunction₀` is `N^{−s} Σ_j χ(j) Λ₀_j(s/2)/2`, each `Λ₀_j` the
+Mellin transform of the modified kernel of a strong FE pair, convergent at every point; the modifications are `χ(0)` and
+`Σ χ(j)` times fixed functions (`sum_f_modif`), both zero; and `t = e^{2y}` turns Mellin into Connes's transform
+(`mellin_eq_connes`). With no pole to clear, `F_χ` has no derivative in it, unlike Pólya's `Φ`.
+
+**Where they meet.** `L = Λ/Γℝ` with `Γℝ ≠ 0` on `Re s > 0`, so `L(χ, ½ + it) = 0` iff `F̂_χ(t) = 0` (`zero_iff_Fhat`). The
+Hilbert–Pólya operator over the zeros of `L(χ, s)` in the strip (`zerosChi`, ordinate `Im`) is self-adjoint
+(`chiGen_isSelfAdjoint`), every zero is on the line (`zerosChi_line`, by `dirichletCriticalLine`), and its eigenvalues are
+exactly the real zeros of `F̂_χ` (`eigenvalue_iff_Fhat`). The decomposition inside `dirichlet_zero_re`, exported as
+`dirichlet_eq_artin`: `L(χ, s) = E(s) f(s)/(s − 1)^m` on `ℂ ∖ {1}`, `f` Alpöge's entire Artin function of `galRep N χ`, `E` the
+Euler factors at `p ∣ N`, nonzero on `Re s > 0`; so the zeros agree in the strip (`zero_iff_artin`), and `meet`: an eigenvalue
+of the operator of `χ` is a zero of `F̂_χ` is a zero of the Artin `L`-function of `galRep N χ` at `½ + it`.
+
+What it teaches: the three are one object. The Artin `L`-function's zeros are the spectrum of a self-adjoint operator on the
+completion of `H¹` (OpenAI's formula); for an abelian character the same spectrum is the zero set of the Fourier transform of a
+theta series, Laugesen's kernel with the character in it; and the tree's cyclotomic bridge says the abelian Artin `L` is the
+Dirichlet `L`. Not joined: OpenAI's SAC `BSDSpec.Artin.order` of `galRep N χ`, which `ArtinHP` is indexed by. The SAC's Euler
+factors are at absolute values of `ℚ̄` with arithmetic Frobenius in `Gal(ℚ̄/ℚ)`; the tree's bridges reach the ERH port's
+`HasArtinEulerFactors` and Alpöge's `IsEulerFactor` (both at primes of `𝓞 F`), not the SAC's `Factors.euler`. That bridge, from
+`MulChar.geo` and `geo_geomFrob` to `galRep`, would put the χ-block of `ArtinHP` for `K = ℚ(ζ_N)` equal to the operator of `χ`
+here. Odd characters (Mathlib's odd Hurwitz kernel, `θ` with an `n`) are not done.

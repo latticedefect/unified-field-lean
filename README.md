@@ -1691,7 +1691,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   (`h1Span_dense_sac`, `realSpan_closure_sac`). It is Laugesen's Dirac operator on every finite set of simple zeros, the
   unit vector at `ρ` going to his eigenfunction over `√|Ξ′(γ)|` (`lap_hp`, `dirac_lap`), and the two splits meet: the
   real half given by pairing each zero with its conjugate is neutral for his Krein form, because conjugate zeros carry
-  opposite Krein signs (`kreinSign_zconj`, `paired_krein_neutral`). Axes
+  opposite Krein signs (`kreinSign_zconj`, `paired_krein_neutral`). For every Artin `L`-function OpenAI's formula gives the
+  same self-adjoint operator over (character, zero) (`artin_isEigenvalue_iff`); for an even Dirichlet character Laugesen's F
+  series is `F_χ(t) = e^{t/2} θ_χ(e^{2t})` with `Λ(s, χ) = N^{−s} ∫ F_χ(t) e^{(s−½)t} dt` (`completedLFunction_eq_integral`), and
+  the eigenvalues of the operator of `χ`, the real zeros of `F̂_χ` and the zeros of the Artin `L`-function of `χ` on
+  `Gal(ℚ(ζ_N)/ℚ)` are one set (`RH.SyntheticRR.DirichletF.meet`). Axes
   glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).

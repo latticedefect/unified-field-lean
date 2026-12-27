@@ -4060,3 +4060,27 @@ form (`paired_krein_neutral`).
 multiplicity is a weight, in Laugesen's functions the metric carries `|Ξ′|` with alternating signs and multiplicity is a Jordan
 block. The functional equation does two things at once, pairs each zero with its conjugate and makes `Ξ` even, and that is
 why the real structure it defines sits exactly on the null directions of Laugesen's indefinite form.
+
+### 10.81 The 27th, IX: the Hilbert–Pólya operator for every Artin L, the F series of a Dirichlet character, and where they meet
+
+Tom: "and with artin do we have the F series now", "so both they should meet". `SyntheticRR/{GenericHP, ArtinHP,
+DirichletF, DirichletMeet}.lean`, 29 theorems, standard axioms.
+
+**For every Artin `L`.** OpenAI's formula writes the energy of a seam over `Gal(K/ℚ)` as a sum over the irreducible characters
+and the zeros of their `L`-functions. Read as `ℓ²` over (character, zero, matrix entry), with the generator multiplying by the
+ordinate, it is a self-adjoint operator whose eigenvalues are the ordinates of the zeros of all the Artin `L`-functions of `K`
+(`artin_isEigenvalue_iff`); the pulses' vectors have squared norm twice the length of `H¹` (`two_len_eq_norm_sq_artin`) and the
+Frobenius flow is `e^{iuA}` on them (`artinVec_flow`).
+
+**The F series of a Dirichlet character.** For an even `χ ≠ 1`, the theta series `θ_χ(x) = Σ_n χ(n) e^{−πn²x/N²}` gives
+`F_χ(t) = e^{t/2} θ_χ(e^{2t})`, and `Λ(s, χ) = N^{−s} ∫ F_χ(t) e^{(s−½)t} dt` at every `s` (`completedLFunction_eq_integral`):
+Laugesen's kernel with the character in it, and simpler than Pólya's `Φ` because there is no pole to clear.
+
+**Where they meet.** The zeros of `L(χ, ½ + it)` are the real zeros of `F̂_χ` (`zero_iff_Fhat`); they are the eigenvalues of the
+self-adjoint operator over the zeros of `L(χ, s)` (`eigenvalue_iff_Fhat`); and through the tree's cyclotomic bridge they are the
+zeros of the Artin `L`-function of `χ` as a representation of `Gal(ℚ(ζ_N)/ℚ)` (`dirichlet_eq_artin`, `meet`).
+
+**What it teaches.** Spectrum, theta series and Artin `L`-function are one object for an abelian character: the eigenvalues of
+the Frobenius generator on `H¹`, the zeros of the Fourier transform of `F_χ`, and the zeros of `L(galRep, s)`. Not joined: the
+last step to OpenAI's own Artin order (their Euler factors are at absolute values of `ℚ̄`, the tree's bridges at primes of `𝓞 F`),
+which would make the `χ`-block of the Artin operator of `ℚ(ζ_N)` the operator of `χ`; and odd characters.
