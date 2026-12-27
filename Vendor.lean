@@ -13746,6 +13746,8 @@ import Vendor.Whole.Dec26.CurveExplicit.InputZeros
 import Vendor.Whole.Dec26.CurveExplicit.InputRiesz
 import Vendor.Whole.Dec26.CurveExplicit.CurvePrimeSum
 import Vendor.Whole.Dec26.CurveExplicit.OpenAITable
+import Vendor.Whole.Dec27.SyntheticRR.WeilLength
+import Vendor.Whole.Dec27.SyntheticRR.Axioms.WeilLength
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellThree
 import Vendor.Whole.Dec25.TwoClassGenus.TunnellPrimes
 import Vendor.Whole.Dec25.VortexJoins.FluxArea

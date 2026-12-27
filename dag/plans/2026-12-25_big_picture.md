@@ -3853,3 +3853,35 @@ since `∫ φ̂² |ξ|` does not change when `φ` is rescaled.
 from the walls, and that `T` is the area term of the trace formula weighted by `r tanh(πr)`. In the amplified inequality the spectral side gains
 `(Σ_{p∈P} p)²`, the diagonal of the geometric side costs `k₂(0) ≪ T` per Hecke point, and what is left is the off-diagonal, the Hecke returns (left out
 by Tom's instruction: "skip counting").
+
+### 10.73 The 27th: the Weil form is the length of an H¹ on Spec ℤ × Spec ℤ
+
+Tom: the link to OpenAI's *Synthetic arithmetic cohomology I. Construction and Riemann–Roch*, then "did you check what we had
+didn't we do F fucntin and L and sort of suppro this". `SyntheticRR/WeilLength.lean`, 10 theorems, standard axioms, built under
+memguard; OpenAI's five statement files in `Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/`, unchanged.
+
+**What the paper builds.** A cohomology on the surface `Spec ℤ ×_{𝔽₁} Spec ℤ` that nobody has constructed, modelled by its
+charts: to pole bounds `a, b` on the two axes and a vanishing `p(t)` along the translates `t₁ − t₂ = t` of the diagonal it
+attaches complexes in an abelian tensor category with a real length, and proves Riemann–Roch,
+`χ = (a − P(0))(b − P(1)) − ½ Σ_ρ |P(ρ)|²`, `P(z) = ∫ p(t) e^{zt} dt`, over the zeros of `ζ`. When `a = P(0)` only `H¹` is
+left and its length is the sum over zeros. It is the curve formula `(a − g)(b − g) − g` on `C × C` with each of the `2g`
+zeros of the curve's zeta replaced by a zero of `ζ` weighted by `|P(ρ)|²`. The zeros' place on the line is an input (RH for
+Artin `L`-functions); OpenAI's Lean proves the formula for its system (`Spectral.Zeta`, `BSDSpec.SAC.result`).
+
+**What the tree had.** The same surface proof in November, for windows: `χ = h⁰ − h¹ + h²` with `h¹ = W_x(g)`
+(`chiW_eq`), Weil's proof on `C × C` from the Hodge index (`castelnuovo_severi_vendored`, `weil_bound_vendored`), and the
+note that every step runs on windows except `h¹ ≥ 0`, free on a surface because `h¹` is a dimension, RH for windows
+(`h1_nonneg_iff_rh`). The `L` side is project-zeros' `artinERH`. The explicit formula is `ConnesRZ.explicit_formula`.
+
+**The join.** For a window put `p = e^{−t/2} g` (`seamOf`). Then `P` is Connes's transform of `g` (`laplace_seamOf`),
+`P(0) = P(1) = M₀(g)`, and on the line `|P(ρ)|² = ĝ(γ)²` (`norm_laplace_sq_on_line`). OpenAI's zeros and Connes's are one
+index set with the same weights (`mem_zeros_iff`), so the sum over zeros is the tree's Weil form (`weilForm_eq_zeroSum`), and
+Riemann–Roch reads `χ_arith = (w(A) − M₀)(w(B) − M₀) − W_x(g)/2`, with `ℓ H¹ = W_x(g)/2` at `w(A) = M₀`
+(`riemannRoch_window`). The November objects are twice OpenAI's: `h1W x g = 2 ℓ H¹` (`h1W_eq_two_len`), `chiW x g = 2 χ_arith`
+(`chiW_eq_two_chi`); the tree counted the poles at `0` and `1` apart. Shifting the window by `u` gives
+`ℓ H¹ = Σ_ρ m_ρ ĝ(γ)² (1 + cos uγ)` (`h1_echo_window`): each zero's height is a frequency of a cohomology length.
+
+**What it teaches.** The Weil form the tree built from `Λ(n)` and the digamma kernel is the length of a first cohomology
+group, and `W_x(g) ≥ 0` is `ℓ ≥ 0` (`weilForm_nonneg_of_zeta`), the dimension step the November route lacked. It does not
+prove RH anew, since the construction uses the zeros on the line. Not here: OpenAI's proof of `Spectral.Zeta` (in their 20,814-file
+`BirchSwinnertonDyer` tree, at Lean 4.34.1) is the hypothesis of every theorem above.

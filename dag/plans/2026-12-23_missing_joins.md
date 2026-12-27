@@ -2017,3 +2017,53 @@ zero sits at its centre (proved: `ε = −1` forces one), and in general fixes t
 read as the parity of a Selmer rank (not in Lean). Not here: zeros of `Λ₂` on `Re s = k/2` (RH for `L(g_i, s)`, not in the
 tree); primes other than the ramified one (the unramified `T_p` are sums over `p + 1` covers, not involutions); levels other
 than 2 (2 is the one finite ramified prime of the Hurwitz order).
+
+## 44. The Weil form of a window is the length of an `H¹` on `Spec ℤ × Spec ℤ`, 2026-12-27
+
+Tom: the link to OpenAI's *Synthetic arithmetic cohomology I. Construction and Riemann–Roch* (openai/math @0364b3e0, family
+387, the BSD conjecture for abelian varieties), then "did you check what we had didn't we do F fucntin and L and sort of suppro
+this". Lean: `Vendor/Whole/Dec27/SyntheticRR/WeilLength.lean` (`RH.SyntheticRR`, 10 theorems, standard axioms,
+`Axioms/WeilLength.lean`, built under memguard). OpenAI's five statement files, unchanged, in
+`Ports/OpenaiErh/OAI/NumberTheory/BirchSwinnertonDyer/BSDSpec/` (`SAC.Poles`, `SAC.StatementsSACSections`,
+`SAC.StatementsSACRiemannRoch`, `SAC.Spectral.Spectral`, `Artin.Artin`; they import only Mathlib and build on our pin with no
+repair). Joined by name: `ConnesRZ.explicit_formula` (Prove2me), `RH.Plans.FillM3M7.weilDistribution_conv_window`,
+`mellinHat_conv`, `mellinHat_ofR_half`, `starInv_ofR_even`, `conv_starInv_ofR`, `pole_one_eq`, `RH.FreeItems.isTest_conv`,
+`RH.RiemannRochAttack.h1W`, `chiW`, `photonFreePart`; OpenAI's `Spectral.Zeta`, `Spectral.laplace`, `Spectral.zeros`,
+`Spectral.multiplicity`, `Spectral.L`, `chi`, `Concentrated`, `Length.nonneg`, `Weights.width_H`.
+
+What the tree had, searched first. The function-field side: Weil's proof on `C × C` from the Hodge index alone
+(`Vendor/Nov02/CastelnuovoSeveri.lean`: diagonal, Frobenius graph, `Δ² = 2 − 2g`, `Γ·Δ = N`). The window side of the same
+surface proof: `Vendor/Nov01/RiemannRoch.lean`, `χ = h⁰ − h¹ + h²` with `h¹ = W_x(g)` (`chiW_eq`, `h1_nonneg_iff_rh`,
+`serre_duality_window`, `arakelov_rr` for the curve `Spec ℤ`). Its notes (`intake/raw/plans_2026-11-01/riemannroch/RR_NOTES.md`
+§3) end: every step runs on windows except `h¹ ≥ 0`, which on a surface is free because `h¹` is a dimension; "one would need an
+honest cohomology `H¹` for `Spec ℤ` whose dimension, or a positive-definite norm on it, computes `W_x`". The `L` side: Artin
+holomorphy and RH for Artin `L`-functions, `RH.AlpogePortTargets.artinERH`, `artinGRH`, `artinHolomorphy` (project-zeros), the
+input OpenAI's construction takes (`BSDSpec.Artin.Holomorphy`). Connes–Consani's count on `Spec ℤ` is `RH.SCount`.
+
+- *The transform.* For a window `g` put `p(t) = e^{−t/2} g(t)` (`seamOf`). OpenAI's `P(z) = ∫ e^{zt} p` is Connes's
+  `ĝ(z) = ∫ g e^{(z−½)t}` (`laplace_seamOf`); `P(0) = P(1) = M₀(g)` (`p0_seamOf`, `p1_seamOf`); on the line
+  `|P(½ + iγ)|² = ĝ(γ)²` (`norm_laplace_sq_on_line`), Connes's transform of `g ⋆ g*` there (`mellinHat_convSq_on_line`).
+- *The sum over zeros.* OpenAI's zeros and Connes's critical zeros are one index set, with the same weight
+  `analyticOrderNatAt ζ` (`mem_zeros_iff`, `zerosEquiv`). So **`weilForm_eq_zeroSum`**: `Σ_ρ m_ρ |P(ρ)|² = W_x(g)`, the
+  tree's truncated Weil form, from `explicit_formula` on `g ⋆ g*` and `weilDistribution_conv_window`.
+- *Riemann–Roch on a window.* **`riemannRoch_window`**: given OpenAI's `Spectral.Zeta`, for every window there is a seam
+  with `χ_arith(A, B; −p) = (w(A) − M₀)(w(B) − M₀) − W_x(g)/2` for all pole bounds, and at `w(A) = M₀` only `H¹`, of length
+  `W_x(g)/2`. **`h1W_eq_two_len`**: the November `h¹` is `2 ℓ H¹_arith`. **`chiW_eq_two_chi`**: the November `χ` is
+  `2 χ_arith` at widths zero. The 2: the tree counts the poles at `0` and `1` as `h⁰` and `h²` apart (`h0W + h2W = 2M₀²`),
+  OpenAI's `P(0)P(1) = M₀²` is one product.
+- *Positivity.* `weilForm_nonneg_of_zeta`: `W_x(g) = 2ℓ H¹ ≥ 0` by `Length.nonneg`. This is RH again (`Spectral.Zeta` holds
+  the zeros on the line in `zeros_spec`).
+- *The heights.* **`h1_echo_window`**: add the translate by `u` weighted by `e^{−u/2}`; with the first width cancelled the
+  length of `H¹` is `Σ_ρ m_ρ ĝ(γ_ρ)² (1 + cos uγ_ρ)`.
+
+What it teaches: the row of the November dictionary that had no entry now has one. On `C × C` the Hodge index comes from
+Riemann–Roch plus `h¹` being a dimension; for windows the tree had Riemann–Roch as identities and `h¹ = W_x(g)` as a number.
+OpenAI's category makes that number the length of a first cohomology group on `Spec ℤ ×_{𝔽₁} Spec ℤ`, and the join shows it
+is the tree's own Weil form, built from `Λ(n)` and `ψ(¼ + iτ/2)`, with the November `χ` and `h¹` both twice OpenAI's. The
+paper's toy model, `(a − g)(b − g) − ½ Σ_α 1` on `C × C`, is `CastelnuovoSeveri`'s surface; in the arithmetic case each of
+the `2g` zeros of the curve's zeta becomes a zero `ρ` of `ζ` with weight `|P(ρ)|²`, and the heights `γ` are frequencies of
+`ℓ H¹` in the shift `u`, the tree's kernel tuned to a wave (`QUE/LocalKernel`, `WaveExplicit`) read off a cohomology.
+It is not a new proof of RH: the construction takes RH for Artin `L`-functions as input. Not here: OpenAI's proof of
+`Spectral.Zeta` (`BSDSpec.SAC.result`, inside `Solution`) is not compiled in the tree; it is the hypothesis of every theorem
+above. Also not here: OpenAI's `Artin.Holomorphy` derived from the tree's `artinERH` (their completed `ξ`, with `ξ(0), ξ(1) ≠ 0`
+and every zero on the line, needs the functional equation on `Re s ≤ 0`).
