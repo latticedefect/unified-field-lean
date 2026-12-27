@@ -99,3 +99,48 @@ primes and valuation subrings; the content is the dictionary. The hypotheses are
 
 `Vendor/Whole/Dec27/GLnPolarized/Axioms/AlpogeBridge.lean`, built under memguard (14,878 jobs): all 18 declarations (12 of the
 dictionary, 6 of the bridge) `[propext, Classical.choice, Quot.sound]` (`axioms.out`).
+
+## `FrobEig` proved from the published local Langlands correspondence (`AlpogeLLC.lean`)
+
+Tom, 2026-12-27: "yes port frob_of_props_alt", "use the asterid mcp", "what do we have that mirror that here", "is there a
+cleaner local landands", "like we have the compact there is a clened up version no?", "do it".
+
+**Why not `frob_of_props_alt` itself.** His `UpperTheory.Gal.SV.frob_of_props_alt`
+(`ThresholdArguments/DenseThresholdCases/FrobOfProps.lean`) has an import cone of 31,718 modules (28,281 beyond this port).
+Read through ASTERISM: it uses one field of his bundle `Hypotheses'` (`P.litN.aut.fin : AutomorphicFormsFiniteGL`), and
+its local steps are his own construction of a correspondence (`UpperTheory.Zero.LLC.recTExists`: `artEx`, `cuspEx`,
+`junkEx`, `extTw`, …, on `langlandsExhaustionGL_holds`, Bernstein–Zelevinsky finiteness, `chevalleyUnits'`,
+`globalArtinReciprocity_holds`, `localArtinExists_holds`) and his principal-series theory (`unlFull`, `sphUnl`, `plainIff`,
+`psForm`, `gdOf`). That is the substance of the 28,000 modules, not unused imports.
+
+**The cleaner correspondence.** His tree states the published theorem, `GlobalTheory.Published.LocalLanglandsGL`
+(Harris–Taylor 2001, Henniart 2000; `PublishedTheorems/AutomorphicForms₂/LocalLanglandsGL.lean`, in this port): a unique
+`rc` with the laws `IsRec`, among them `sat` (Satake parameters `α` give `⊕ unr(α_i⁻¹)`) and `sph`. His own
+`GlobalTheory.RealGal.satFrob_of_litN` (`IwahoriSphericalTransfer/RecAlgNormDiag.lean`) is this route for totally real
+fields. grh-compact (Anthropic's compact edition of his GRH proof) removes the correspondence altogether: its
+`SphericalCompat` states compatibility as "the Hecke polynomial kills Frobenius" (`sphericalCompat_std`, definite `U(n)`).
+
+**Ported: 213 files** (1.9 MB, the cones of `HasSatakeOfIsSatVecGL`, `SatakeParameterSphericalProductSpehQuotients`,
+`IsPolarizedTwistAbsPow`; listed in `closure.txt`, hashed in `MANIFEST.sha256`; scan clean), unchanged, one lake build:
+10,856 jobs, 2 min, lowest available 17 GB. The port is 3,650 files.
+
+**The Lean** (`Vendor/Whole/Dec27/GLnPolarized/AlpogeLLC.lean`, `RH.GLnPolarized.AlpogeLLC`, 13 theorems, `axioms.out`):
+- copied word for word: `LocIsotypic`, `LocCompC`, `SatLoc` (definitions), `locCompC` (with `Hypotheses₂` narrowed to
+  `AutomorphicFormsFiniteGL`), `satLoc` (his statement takes `Hypotheses₂`, his proof ignores it), `sat_equiv`,
+  `hasSatake_of`, `val_inv_eq`; `rec_diag` and `frobEig_of_isRec` are his `rec_diag` and `frob_of` with an `IsRec`
+  correspondence (its `sat` and `Laws.nu_eq`) in place of `extraV` and `recTExists`;
+- new: `tor_diag`, `mono0_diag` (a diagonal Weil–Deligne representation has abelian image and no monodromy, which is what
+  `PropsB.away`'s `AwayB.tor` asks, so no `gdOf`), `frobEig_of_props`, `frobEig_of_published`, `eventually_not_mem`,
+  `isPure_of_published`, `row0b_isPure_published`.
+- Elaboration needed `attribute [local instance high] instDecidableEqFin` (grh-compact's `Classical.decEq`),
+  `set_option maxSynthPendingDepth 3` (his lakefile's), and `Formalism.ConjugateSelfDual.IsPlaceOver` written out
+  (grh-compact has a root `IsPlaceOver`, the same definition).
+
+**Inputs now.** `LocalLanglandsGL`, `DepthZeroTypeInertia` (used by his `isRecT_of_isRec`), `AutomorphicFormsFiniteGL`
+(local components exist), and, for `IsPure`, the normalized Satake roots `algSat B` pure, integral and in one number field,
+and the trace field. His tree proves `AutomorphicFormsFiniteGL` outright (`GlobalTheory.automorphicFormsFiniteGL`,
+`Proofs/DivisorProofs/AutomorphicFormsFiniteGL.lean`, a further 1,336 files, not ported; my measurement fetched them into the
+scratch cache, none is in the tree). `LocalLanglandsGL` and `DepthZeroTypeInertia` are proved nowhere in his tree; his
+theorems take them as hypotheses too. **Not trivial, and what is not checked:** `FrobEig` and `IsPure` are substantive, and
+the hypotheses are his formal statements of published theorems; that they are faithful (so the theorems are not vacuous) is
+his formalization, not checked here.

@@ -108,8 +108,9 @@ lean_lib «OpenaiYmPort» where
 /-- Levent Alpöge's tree (alpo.ge, 2026-11-20; the exact copy tamnd/riemann-lean @54f24d40, `lean/src`; Lean v4.33.1, Mathlib
 0df444a, this pin; no licence file, copyright stays with the author, `Ports/AlpogeRow0b/NOTICE.md`): the import cone of the
 statement of `UpperTheory.GalStar.Row0b` (`TypeConditions/WeightsConjBis`), of `UpperTheory.Zero.LLC.IsRecT`
-(`LocalLanglands/IsRecTOfIsRec`) and of `UpperTheory.V.Af.FrobEig` (`BlochKatoSelmerVanishes`), 3,437 modules under their
-own names, not the proof of `Row0b` (Tom 2026-12-27: "Port Row0b's statement only"). Options are the tree's lakefile's. Notes:
+(`LocalLanglands/IsRecTOfIsRec`) and of `UpperTheory.V.Af.FrobEig` (`BlochKatoSelmerVanishes`), with the Satake lemmas
+`hasSatake_of_isSatVecGL`, `exists_hasSatGL_of_isIrreducible`, `isSatVecGL_of_mem_iSup` (Tom: "do it"), 3,650 modules under
+their own names, not the proof of `Row0b` (Tom 2026-12-27: "Port Row0b's statement only"). Options are the tree's lakefile's. Notes:
 intake/raw/plans_2026-12-27/row0b_port/NOTES.md. -/
 lean_lib «AlpogeRow0b» where
   srcDir := "Ports/AlpogeRow0b"

@@ -1589,3 +1589,10 @@ memguard: lowest available 9285 MB, largest Lean process 8031 MB, 1397 s compili
 memguard: lowest available 9328 MB, largest Lean process 8185 MB, 1307 s compiling, done
 exit 0
 (10624 linter warnings from the copied files dropped from this record; the copied files are unchanged)
+=== 2026-12-27: the Satake lemmas for frob from the published LocalLanglandsGL (Tom: "do it"), 213 new files, one lake build
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+Build completed successfully (10856 jobs).
+memguard: lowest available 17187 MB, largest Lean process 6342 MB, 129 s compiling, done
+memguard: lowest available 17097 MB, largest Lean process 6376 MB, 125 s compiling, done
+exit 0

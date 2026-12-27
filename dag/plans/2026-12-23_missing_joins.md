@@ -3985,3 +3985,39 @@ Tom: "what if glueballs is overspeeding of the extrmeal". `Vendor/Whole/Dec27/Cl
 **What it teaches.** The vacuum is the only state with a horizon. The gap between it and the glue is the extremal state, and it is empty because a line of flux cannot end. The tree already had that a hole with a horizon holds no electron (`RH.DiracTwistor.hole_holds_none`).
 
 **Triviality.** That one link is extremal is the definition of the bridge coupling. `over_iff`, `overspin`, `gap_iff_over` change the variable. The content is `glue_overspins`, and that is `first_orbit`. **Not here:** the plaquettes of space.
+
+## 93. `FrobEig` from the published local Langlands correspondence: Alpöge's Frobenius step without his 28,000 modules, 2026-12-27
+
+Tom: "yes port frob_of_props_alt", "use the asterid mcp", "what do we have that mirror that here", "is there a cleaner local
+landands", "like we have the compact there is a clened up version no?", "do it". `Vendor/Whole/Dec27/GLnPolarized/AlpogeLLC.lean`
+(`RH.GLnPolarized.AlpogeLLC`), 13 theorems with `#print axioms`, standard axioms; 213 more of Alpöge's files in
+`Ports/AlpogeRow0b` (3,650), unchanged (`intake/raw/plans_2026-12-27/row0b_port/NOTES.md`).
+
+**What was there.** §85 left `FrobEig` (the Frobenius polynomials of Alpöge's `r` at almost every place are the Satake
+polynomials) as a hypothesis: his `frob_of_props_alt`, whose import cone is 31,718 modules. Read through ASTERISM, the cone is
+not unused imports: the proof runs through his own construction of a local Langlands correspondence (`recTExists`, on his
+class field theory `globalArtinReciprocity_holds`, `localArtinExists_holds` and Bernstein–Zelevinsky finiteness) and his
+principal-series theory (`unlFull`, `sphUnl`, `plainIff`, `gdOf`). In the tree: grh-compact's places are his word for word
+(`Lib/ClassField/Places/GaloisDefs.lean:76–80`), grh-compact has its own class field theory and spherical compatibility
+(`sphericalCompat_std`, Hecke polynomial kills Frobenius, no correspondence), and no local Langlands correspondence anywhere.
+His port already had the published one: `GlobalTheory.Published.LocalLanglandsGL` (Harris–Taylor, Henniart), with the law
+`sat` (Satake parameters `α` go to `⊕ unr(α_i⁻¹)`), and `isRecT_of_isRec` making it his `IsRecT`.
+
+**The join.** (a) `rec_diag`: for an `IsRec` correspondence and `σ` with Satake vector `B`, `rc(algNorm σ)` is diagonal with
+entries `α_i⁻¹ q^{(1−n)/2}` (`hasSatake_of`, the law `sat`, `Laws.nu_eq`). (b) `tor_diag`, `mono0_diag`: a diagonal
+Weil–Deligne representation has abelian image (every commutator has degree `0`) and no monodromy, which is exactly what
+`PropsB.away`'s `AwayB.tor` needs before it identifies `wdOf r` with `rc(algNorm σ)`. (c) `frobEig_of_isRec`: his `frob_of`
+word for word from there. (d) `frobEig_of_published`: `PropsB` with `LocalLanglandsGL`, `DepthZeroTypeInertia` and
+`AutomorphicFormsFiniteGL` gives `FrobEig ι r w (algSat B)` wherever `π` has Satake parameters `B` at `w ∤ l`, the local
+component and its Satake vector from his `locCompC` and `satLoc`, copied. (e) `isPure_of_published`,
+`row0b_isPure_published`: §85's bridge with `FrobEig` proved.
+
+**What it teaches.** At an unramified place the whole local Langlands correspondence is used only through one law, `sat`:
+Satake parameters to a diagonal Frobenius. His `PropsB` asks the comparison only where the correspondence has abelian image
+and no monodromy, and `sat` lands there. So everything his tree spends on constructing a correspondence (class field theory,
+Bernstein–Zelevinsky, the junk extension) is spent on the places this join never reaches. The inputs are now three published
+statements in his files and the roots: purity (Ramanujan), integrality, one number field. `AutomorphicFormsFiniteGL` is proved
+outright in his tree (1,336 more files, not ported); `LocalLanglandsGL` and `DepthZeroTypeInertia` are hypotheses there too.
+
+**Not trivial.** `FrobEig` and `IsPure` are substantive conclusions about `r`; the hypotheses are his formal statements of
+published theorems, whose faithfulness is his formalization and is not checked here.

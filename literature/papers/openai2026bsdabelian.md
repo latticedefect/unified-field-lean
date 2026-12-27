@@ -86,7 +86,8 @@ Hecke eigenvalues are not algebraic integers and which have no `λ`-adic realiza
   `UpperTheory.GalStar.Row0b` (`PropsB`: continuous, semisimple, local–global compatible away from `l`, Hodge–Tate weights,
   crystalline over `l`), restated on 3,437 of his files. His places and OpenAI's are one (`RH.GLnPolarized.Dict`), and
   `row0b_isPure` turns his `r` into OpenAI's `IsPure` given purity, integrality and one number field for the roots (BLGGT
-  Lemma 5.3.1(3)), his `FrobEig` at almost all places and the trace field. `PropsB` has no purity: his congruence construction
+  Lemma 5.3.1(3)), his `FrobEig` at almost all places (proved in `AlpogeLLC.lean` from the published local Langlands
+  correspondence, `frobEig_of_published`) and the trace field. `PropsB` has no purity: his congruence construction
   cannot see `|α|`, so the input left on the Galois side is Ramanujan.
 - **The tree.** `RH.GeneralGLn` (`Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralGLn.lean`) records as open "temperedness and zeros
   on the line for infinite image": the theorem gives the zeros for regular algebraic polarizable `π` (temperedness enters it as
@@ -99,6 +100,6 @@ Hecke eigenvalues are not algebraic integers and which have no `λ`-adic realiza
   not reached by this theorem.
 
 ## Cited in
-`Vendor/Whole/Dec27/GLnPolarized/` (all five files), `intake/raw/plans_2026-12-27/pole_port/NOTES.md`,
+`Vendor/Whole/Dec27/GLnPolarized/` (all six files), `intake/raw/plans_2026-12-27/pole_port/NOTES.md`,
 `intake/raw/plans_2026-12-27/row0b_port/NOTES.md`, `dag/STATE.md`, the joins
 record. Not cited in `LIVE_PROOF.md` or `dag/nodes.yaml`.

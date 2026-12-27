@@ -4751,3 +4751,22 @@ Tom: "what did the primes pileing up in hartnod", "and the twist are something",
 **What it says about the gap.** A gap is one `q > 1` that everything but the vacuum overspins (`gap_iff_over`). That is Ramanujan's bound in the glue: everything but the light is tempered.
 
 **What is not proved.** The gap for the whole step. Both files are about the part that turns the links, without the plaquettes of space. The hole's spin here is not the glueball's angular momentum.
+
+### 10.123 The 27th, LI: Alpöge's Frobenius step from the published local Langlands correspondence
+
+Tom: "is there a cleaner local landands", "like we have the compact there is a clened up version no?", "do it".
+`GLnPolarized/AlpogeLLC` (13 theorems, standard axioms); 213 more of his files, unchanged.
+
+**One law of the correspondence carries the unramified places.**
+- *What it replaces.* His `frob_of_props_alt` builds its own local Langlands correspondence, on his class field theory and
+  Bernstein–Zelevinsky theory: 31,718 modules. His tree also states the published one, `LocalLanglandsGL` (Harris–Taylor,
+  Henniart), already compiled here.
+- *The join.* Its law `sat` sends Satake parameters to a diagonal Weil–Deligne representation; a diagonal one has abelian image
+  and no monodromy, which is all `PropsB.away` asks before it identifies `r` with the correspondence; then his own Frobenius
+  computation gives `FrobEig` (`frobEig_of_published`), and §10.115's bridge no longer assumes it (`isPure_of_published`).
+
+**What it teaches.**
+- *The cost was elsewhere.* Constructing a correspondence costs the ramified places; the unramified ones need one law. The
+  compact edition of his GRH proof (grh-compact) goes one step further and needs none: the Hecke polynomial kills Frobenius.
+- *Open:* Ramanujan for `π` (purity of the Satake roots), `LocalLanglandsGL` and `DepthZeroTypeInertia` as published
+  statements, `AutomorphicFormsFiniteGL` (proved in his tree, 1,336 files, not ported), the trace field.
