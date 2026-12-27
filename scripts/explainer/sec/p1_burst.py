@@ -1,14 +1,15 @@
 """The Cambrian explosion, in life and in mathematics: one ribbon of time, read twice.
 
 The viewer comes away with a shape: a very long quiet line and then a burst, first for life, then, on the same ribbon with the years
-changed, for six famous questions. The second burst is shown by zooming into the last sliver of the line until eight weeks fill the
-screen; it is drawn to scale, from the dates.
+changed, for six famous questions. The film opens on the burst itself, runs the ribbon back to the single cells, and comes forward to the
+burst again. Then one zoom into the last sliver of the same ribbon, from a billion years to two centuries, and another, from two centuries
+to eight weeks; both are drawn to scale, from the dates.
 
 Claims:
 - life began close to four billion years ago and stayed small and mostly single-celled for about three billion years -> classical
 - the Cambrian explosion, about 540 million years ago, produced most animal body plans still alive -> classical
 - the years the questions were asked: Riemann 1859; Birch and Swinnerton-Dyer 1965; abc 1985 (Oesterlé, Masser); Beal 1993; Yang–Mills
-  existence and Navier–Stokes as Clay problems 2000; Fermat 1637, proved by Wiles in 1994 -> classical
+  existence and Navier–Stokes as Clay problems 2000 -> classical; "more than a century and a half": the counter runs from 1859 to 2026
 - Yang–Mills existence, OpenAI, 28 October 2026 -> intake/raw/yangmills_ym/submissions/openai-20261028
 - the Riemann hypothesis, Levent Alpöge, 20 November 2026, certified by the Lean FRO and the Mathlib Initiative -> CLAUDE.md;
   leanprover-community.github.io/blog/posts/riemann-hypothesis
@@ -18,23 +19,34 @@ Claims:
 - the rank part of Birch and Swinnerton-Dyer, OpenAI, 19 December 2026 -> CLAUDE.md; thenextweb.com/news/openai-birch-swinnerton-dyer-rank-conjecture-proof
 - the animals and the branching are drawings, not a phylogeny -> schematic drawing
 Changed from the last cut: Fermat's last theorem no longer falls this year (it fell in 1994); each question is a line from the year it was
-asked to the day it fell, to scale; the claimed one is drawn as claimed; the burst is shown by a true zoom from four centuries to eight weeks.
+asked to the day it fell, to scale; the claimed one is drawn as claimed; the burst is shown by a true zoom from two centuries to eight weeks.
+Refined 26 December: opens on the burst; Fermat's line is gone (nobody said what it was, and it was older than "the oldest of them").
 """
 from kit import *
+from engine import cue as word_at
 
 TITLE = 'A Cambrian explosion'
 BEATS = [
     "Half a billion years ago, life on Earth did something strange.",
     "For about three billion years before that, it had stayed small and simple: single cells, dividing. Then, in what was geologically an instant, most of the body plans we still see today appeared together. It's called the Cambrian explosion.",
     ("Mathematics has just had one.", 1.6),
-    ("Here are some of its most famous questions, each drawn as a line from the year it was asked. They sat open for decades. The oldest of them, about the prime numbers, waited more than a century and a half.", 0.4),
-    ("Now look closely at the end of the line, at this autumn.", 0.8),
-    ("In about eight weeks, one after another, they gave way.", 1.6),
+    ("Here are some of its most famous questions, each a line from the year it was asked. They sat open for decades. The oldest of them, about the prime numbers, waited more than a century and a half.", 0.4),
+    ("Now look closely at the end of the line, at this autumn.", 0.4),
+    ("In about eight weeks, one after another, they gave way.", 1.4),
     "Nearly all of them came with a proof written out in full, so that a computer could check every single step. The claim about fluids is still being checked by experts.",
     "In this series, we'll take them all at face value. What do they say? How were they proved? And why do they seem to be talking to each other?",
 ]
 
 RIB = 3.0                                              # height of the ribbon
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice says `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    return ease((t - t0) / d)
 
 
 # ------------------------------------------------------------------------------------------------ body plans, as line drawings
@@ -119,11 +131,34 @@ def creature(kind):
     return L
 
 
-def draw_creature(ax, kind, x, y, s, p, color, a=1.0, spin=0.0, lw=1.7):
+def alive(kind, x, y, t):
+    """The animal's own way of moving: a tail beat, a bell that pulses, a body that ripples."""
+    if kind == 'fish':
+        return x, y + 0.075 * (1.0 - x) * np.sin(4 * x - 8 * t)
+    if kind == 'worm':
+        return x, y + 0.15 * np.sin(5 * x - 5 * t)
+    if kind == 'jelly':
+        q = math.sin(3.2 * t)
+        return np.where(y > 0.05, x * (1 + 0.14 * q), x + 0.10 * np.sin(6 * y + 5 * t)), np.where(y > 0.05, y * (1 - 0.12 * q), y)
+    if kind == 'star':
+        r, a = np.hypot(x, y), np.arctan2(y, x) + 0.45 * np.hypot(x, y) * math.sin(2.1 * t) + 0.25 * t
+        return r * np.cos(a), r * np.sin(a)
+    if kind == 'shell':
+        a = 0.35 * math.sin(1.5 * t)
+        return x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)
+    if kind == 'trilobite':
+        return x + 0.10 * np.sin(4 * y - 5 * t), y
+    if kind == 'crab':
+        return x + 0.16 * math.sin(3 * t) + np.where(y > 0.4, 0.10 * np.sign(x) * math.sin(7 * t), 0), y + np.where(y < -0.2, 0.06 * np.sin(9 * t + 9 * x), 0)
+    return x * (1 + 0.05 * math.sin(2 * t)), y * (1 + 0.06 * math.sin(2 * t + 1))
+
+
+def draw_creature(ax, kind, x, y, s, p, color, a=1.0, spin=0.0, lw=2.0, t=0.0):
     if p <= 0 or a <= 0:
         return
     c, d = math.cos(spin), math.sin(spin)
     for k, (px, py) in enumerate(creature(kind)):
+        px, py = alive(kind, px, py, t)
         qx, qy = partial(px, py, ease(min(1, p * 1.4 - 0.02 * k)))
         if len(qx) > 1:
             ax.plot(x + s * (c * qx - d * qy), y + s * (d * qx + c * qy), color=color, lw=lw, alpha=a, solid_capstyle='round')
@@ -155,7 +190,8 @@ def branches(seed=4):
     return out
 
 
-def draw_burst(ax, x0, y0, p, a, s=1.0, creatures=True, t=0.0):
+def draw_burst(ax, x0, y0, p, a, s=1.0, creatures=True, t=0.0, k=1.0):
+    """`k` thickens the lines; for p between 0 and 1 the tree is growing (or, run backwards, folding up)."""
     if p <= 0 or a <= 0:
         return
     for bx, by, st, i, trunk in branches():
@@ -163,11 +199,112 @@ def draw_burst(ax, x0, y0, p, a, s=1.0, creatures=True, t=0.0):
         if q <= 0:
             continue
         x, y = partial(bx, by, q)
-        ax.plot(x0 + s * x, y0 + s * y, color=TCOL[i], lw=2.6 if trunk else 1.1, alpha=a * (0.85 if trunk else 0.45), solid_capstyle='round')
+        ax.plot(x0 + s * x, y0 + s * y, color=TCOL[i], lw=k * (3.2 if trunk else 1.3), alpha=a * (0.85 if trunk else 0.45), solid_capstyle='round')
     if creatures:
         for i, (kind, x, y, r) in enumerate(TIPS):
-            draw_creature(ax, kind, x0 + s * (x * 1.12), y0 + s * (y * 1.12 + 0.25), s * r, ease((p - 0.45 - 0.03 * i) / 0.5), TCOL[i], a,
-                          spin=0.10 * math.sin(0.8 * t + i))
+            draw_creature(ax, kind, x0 + s * (x * 1.12 + 0.10 * math.sin(1.3 * t + 2 * i)), y0 + s * (y * 1.12 + 0.25 + 0.09 * math.sin(1.7 * t + i)),
+                          1.12 * s * r, ease((p - 0.30 - 0.03 * i) / 0.45), TCOL[i], a, spin=0.10 * math.sin(0.8 * t + i), t=t + i)
+
+
+ROOT, NOW = 34.6, 40.0                                 # the Cambrian and today on the ribbon of beats 0 to 2 (one unit is a hundred million years)
+
+
+@lru_cache(maxsize=None)
+def cells(n=230):
+    rng = np.random.default_rng(1)
+    return np.column_stack([np.concatenate([rng.uniform(0.2, 5.0, 60), rng.uniform(0, 34.4, n - 60)]), rng.uniform(-0.23, 0.23, n), rng.uniform(0, 1, n)])
+
+
+def draw_cells(ax, t, view, a):
+    """Single cells that swell, pinch in two, and drift apart, over and over."""
+    for k, (x, y, ph) in enumerate(cells()):
+        if not view[0] < x < view[1]:
+            continue
+        c = (0.30 * t + ph) % 1.0
+        d = 0.105 * ease((c - 0.35) / 0.45)            # how far the second half has pulled away
+        x, y = x + 0.02 * math.sin(1.4 * t + k), RIB + y + 0.02 * math.sin(1.1 * t + 2 * k)
+        th = 2.4 * k
+        for off, al in ((0.0, 1.0), (d, 1 - ease((c - 0.86) / 0.14))) if d > 0 else ((0.0, 1.0),):
+            px, py, r = x + off * math.cos(th), y + off * math.sin(th) * 0.6, 0.05 + 0.012 * ease(c / 0.35) * (1 - ease((c - 0.5) / 0.3))
+            ax.add_patch(mp.Circle((px, py), r, facecolor=TEAL, edgecolor='#b8f0e2', lw=0.9, alpha=0.72 * a * al, zorder=3))
+            ax.add_patch(mp.Circle((px, py), 0.36 * r, facecolor='#0f4a43', lw=0, alpha=0.85 * a * al, zorder=3.1))
+
+
+def years(w):
+    """A span of years in words."""
+    for u, name in ((1e9, 'billion'), (1e6, 'million'), (1e3, 'thousand')):
+        if w >= u:
+            v = w / u
+            return f'{v:.1f} {name}' if v < 10 and u == 1e9 else f'{v:.0f} {name}'
+    return f'{w:.0f}'
+
+
+def deep_time(fig, t, B):
+    """Beats 0 to 2: the burst, the run back to the single cells, the run forward to the burst, and the zoom into today."""
+    r0, r1 = B.s(1) - 0.15, cue(B, 1, 'stayed')                        # the run back
+    boom = cue(B, 1, 'an instant') - 0.15
+    z0, z1 = B.s(2) + 0.15, B.e(2) - 0.15
+    cx = keyed(t, [(r0, ROOT), (r1, 1.75)]) if t < r1 else lerp(1.75, ROOT, min(1.0, (t - r1) / (boom - r1)) ** 1.7)
+    if t < boom:
+        cy, h = keyed(t, [(0.0, (3.55, 3.0)), (2.6, (4.95, 8.8)), (r0, (4.95, 8.6)), (r1, (RIB - 0.06, 1.35)), (r1 + 1.6, (RIB - 0.06, 1.55)), (boom, (RIB + 0.25, 2.9))])
+    else:
+        cy, h = keyed(t, [(boom, (RIB + 0.25, 2.9)), (boom + 2.6, (4.9, 9.0))])
+    p = min(1.0, max(0.0, (t - 0.30) / 2.7)) * (1 - ease((t - r0) / 1.0)) if t < boom - 0.3 else max(0.0, min(1.0, (t - boom) / 3.4))
+    p = p ** 0.75
+    u = ease((t - z0) / (z1 - z0))                                     # the zoom into the end of the ribbon
+    if u > 0:
+        zoom_in(fig, t, B, u, p)
+        return
+    ax = cam(fig, cx, cy, h)
+    ax.add_patch(mp.Rectangle((0, RIB - 0.34), NOW, 0.68, color='#16324a', alpha=0.9, lw=0, zorder=1))
+    for y in (RIB + 0.34, RIB - 0.34):
+        ax.plot([0, NOW], [y, y], color=BLUE, lw=1.2, alpha=0.55, zorder=1.1)
+    draw_cells(ax, t, (cx - 0.95 * h, cx + 0.95 * h), 1.0)
+    glowdot(ax, ROOT, RIB + 0.30, YELLOW, (1 - 0.5 * p) if (t < r0 + 1.0 or t > boom - 0.6) else 0, ms=16 + 6 * math.sin(6 * t), r=4)
+    for s0 in (0.30, boom):                                            # the flash of the burst
+        q = (t - s0) / 1.3
+        if 0 < q < 1:
+            ax.add_patch(mp.Circle((ROOT, RIB + 0.34), 5.5 * ease_out(q), fill=False, ec=YELLOW, lw=3 * (1 - q), alpha=0.6 * (1 - q), zorder=2))
+    draw_burst(ax, ROOT, RIB + 0.34, p, 1.0, s=0.88, t=t)
+    ax2 = cam(fig, zorder=2)
+    ago = B.q(0, 0.0, 0.6) * (1 - at(t, boom + 0.3))
+    ax2.text(8.0, 1.15, f'{max(0.54, 4.0 * (1 - cx / 40.0)):.1f} billion years ago', color=WHITE, fontsize=30, ha='center', va='center', alpha=ago)
+    end = at(t, boom + 2.2, 0.8)
+    if end > 0:
+        ax2.text(8.0, 1.86, 'half a billion years ago', color=GREY, fontsize=22, ha='center', va='center', alpha=end)
+        ax2.text(13.4, 1.86, 'today', color=GREY, fontsize=22, ha='center', va='center', alpha=end)
+    txt(ax2, 8.0, 1.0, 'the Cambrian explosion', at(t, cue(B, 1, "It's called") - 0.1, 0.8), size=34, color=YELLOW, ha='center')
+
+
+def zoom_in(fig, t, B, u, p):
+    """Beat 2: the same ribbon, its last billion years stretched until two centuries fill the screen; the burst is left behind."""
+    ax = cam(fig)
+    w0, w1 = 1.5e9, W0[1] - W0[0]                                      # years across the fifteen units of the ribbon in view
+    w = w0 * (w1 / w0) ** u
+    today = 0.5 + 15.0 * (_day(12, 26) - W0[0]) / w1
+    tx = lerp(13.4, today, ease(3 * u))                                # where today sits on the screen
+    y, hh = lerp(2.6, BASE, ease(1.4 * u)), lerp(0.34, 0.16, ease(1.4 * u))
+    ax.add_patch(mp.Rectangle((0, y - hh), lerp(13.4, 16.0, ease(4 * u)), 2 * hh, color=mix('#16324a', '#1d2638', 2 * u), alpha=0.95, lw=0, zorder=1))
+    X = lambda ago: tx - 15.0 * ago / w
+    gone = 1 - ease((u - 0.02) / 0.07)
+    if gone > 0:
+        draw_burst(ax, X(5.4e8), y + hh, p, gone, s=0.88 * (w0 / w) ** 0.35, t=t, k=1 + 4 * u)
+        for x, yy, _ in cells():
+            q = X((NOW - x) * 1e8)
+            if q > 0:
+                ax.plot([q], [y + yy * hh / 0.34], 'o', color=TEAL, ms=4, alpha=0.7 * gone, mec='none', zorder=2)
+    for k in range(1, 10):                                             # marks at every ten, hundred, thousand years, and so on, before today
+        step = 10.0 ** k
+        gap = 15.0 * step / w
+        if 0.25 < gap < 40:
+            al = ease((gap - 0.25) / 0.6) * (1 - ease((u - 0.86) / 0.12))
+            for j in range(0, int(tx / gap) + 1):
+                x = tx - j * gap
+                ax.plot([x, x], [y - hh, y - hh - lerp(0.10, 0.24, ease(gap / 3))], color=GREY, lw=1.6, alpha=0.9 * al, zorder=2)
+    glow(ax, [tx, tx], [y - hh, y + hh], YELLOW, 0.9 * (1 - ease((u - 0.8) / 0.2)), lw=3, r=2)
+    ax.text(8.0, y + 0.95, f'the last {years(w)} years', color=GREY, fontsize=28, ha='center', va='center', alpha=ease(8 * u) * (1 - ease((u - 0.93) / 0.07)))
+    k = at(t, cue(B, 2, 'just'), 0.7) * (1 - at(t, B.e(2) - 0.5, 0.5))
+    txt(ax, 8, 5.4, 'The Cambrian explosion of mathematics', k, size=38, color=WHITE, ha='center')
 
 
 # ----------------------------------------------------------------------------------------------------------------- the questions
@@ -184,7 +321,7 @@ QS = [('Yang–Mills exists', 2000, _day(10, 28), 4.95, PURPLE, '28 October'),
       ('abc', 1985, _day(12, 7), 2.40, TEAL, '7 December'),
       ('Beal', 1993, _day(12, 14), 1.55, GOLD, '14 December'),
       ('Birch and Swinnerton-Dyer', 1965, _day(12, 19), 0.70, GREEN, '19 December')]
-W0, W1 = (1788.0, 2046.0), (_day(10, 14), _day(12, 31))      # the two windows of years
+W0, W1 = (1825.0, 2047.0), (_day(10, 14), _day(12, 31))      # the two windows of years
 
 
 def window(u):
@@ -196,156 +333,139 @@ def window(u):
     return c - w / 2, c + w / 2
 
 
+BASE = 1.15                                            # height of the second ribbon
+
+
+def ring_place(i, k=1.0):
+    a = math.pi / 2 - 2 * math.pi * i / 6
+    return a, 8 + 3.5 * k * math.cos(a), 4.55 + 2.85 * k * math.sin(a)
+
+
 def draw(fig, t, B):
-    life = 1 - B.q(2, 0.2, 1.2)
-    # ---- act one: deep time. x runs 0..40 over four billion years; the camera travels along it.
-    if life > 0:
-        travel = min(1.0, max(0.0, (t - 0.3) / (B.s(1) + 6.6 - 0.3))) ** 1.15
-        out = B.q(1, 7.2, 3.0)
-        cx = lerp(2.2, 34.6, travel)
-        cx, cy, h = lerp(cx, 34.6, out), lerp(RIB - 0.12, 4.9, out), lerp(2.5, 9.0, out)
-        ax = cam(fig, cx, cy, h)
-        gyr = lambda x: 4.0 * (1 - x / 40.0)
-        ax.add_patch(mp.Rectangle((0, RIB - 0.34), 40, 0.68, color='#16324a', alpha=0.9 * life, lw=0))
-        ax.plot([0, 40], [RIB + 0.34] * 2, color=BLUE, lw=1.0, alpha=0.5 * life)
-        ax.plot([0, 40], [RIB - 0.34] * 2, color=BLUE, lw=1.0, alpha=0.5 * life)
-        rng = np.random.default_rng(1)
-        n = 150
-        X, Y, ph = rng.uniform(0, 34.4, n), rng.uniform(-0.24, 0.24, n), rng.uniform(0, 1, n)
-        view = (cx - h, cx + h)
-        for k in range(n):                                   # cells that pinch in two, over and over
-            if not view[0] < X[k] < view[1]:
-                continue
-            c = (0.22 * t + ph[k]) % 1.0
-            d = 0.05 * ease((c - 0.45) / 0.5)
-            x, y = X[k] + 0.03 * math.sin(t + k), RIB + Y[k] + 0.03 * math.sin(0.7 * t + 2 * k)
-            for sgn in ((-1, 1) if d > 0 else (0,)):
-                ax.add_patch(mp.Circle((x + sgn * d, y), 0.052, facecolor=TEAL, edgecolor='#b8f0e2', lw=0.6, alpha=0.75 * life))
-        for g in range(4, 0, -1):
-            x = 40 * (1 - g / 4.0)
-            ax.plot([x, x], [RIB - 0.34, RIB - 0.5], color=GREY, lw=1.2, alpha=0.8 * life)
-            ax.text(x, RIB - 0.62, f'{g} billion years ago', color=GREY, fontsize=18, ha='center' if g < 4 else 'left', va='top', alpha=life)
-        ax.text(40, RIB - 0.62, 'today', color=GREY, fontsize=18, ha='center', va='top', alpha=life)
-        p = B.q(1, 6.9, 5.6)
-        p = max(0.0, min(1.0, (t - B.s(1) - 6.9) / 5.0))
-        draw_burst(ax, 34.6, RIB + 0.34, p, life, s=0.88, t=t)
-        if p > 0:
-            glowdot(ax, 34.6, RIB + 0.3, YELLOW, life * (1 - 0.6 * p), ms=16)
-        a = B.q(1, 12.0, 0.9) * life
-        txt(ax, 34.6, 0.95, 'the Cambrian explosion', a, size=30, color=YELLOW, ha='center')
-        counter = B.a(0, 0.8) * (1 - out) * life
-        if counter > 0:
-            v = gyr(min(cx, 34.6))
-            ax2 = cam(fig, zorder=2)
-            ax2.text(15.2, 8.1, f'{v:.1f} billion years ago', color=WHITE, fontsize=24, ha='right', va='center', alpha=counter)
-    # ---- act two: the same ribbon, four centuries long; then the zoom into its last sliver.
-    math_a = B.q(2, 0.9, 1.4)
-    ring = B.q(7, 0.6, 2.4)
-    line_a = math_a * (1 - ring)
-    if math_a <= 0:
+    if t < B.e(2) - 0.15:
+        deep_time(fig, t, B)
         return
-    ax = cam(fig, zorder=1)
-    u = ease((t - B.s(4) - 0.5) / (B.e(4) - B.s(4) - 0.3)) if B.on(4) else 0.0
+    c0, c1 = cue(B, 6, 'The claim') - 0.4, B.s(7) + 0.2                       # closer, while the unchecked one is read
+    ax = cam(fig, *keyed(t, [(c0, (8.0, 4.5, 9.0)), (c0 + 2.6, (7.0, 4.75, 7.4)), (c1, (6.85, 4.75, 7.1)), (c1 + 1.6, (8.0, 4.5, 9.0))]), zorder=1)
+    u = ease((t - cue(B, 4, 'look') + 0.1) / (B.e(4) - cue(B, 4, 'look')))
     y0, y1 = window(u)
     X = lambda y: 0.5 + 15.0 * (y - y0) / (y1 - y0)
-    base = 1.15
-    ax.add_patch(mp.Rectangle((0.0, base - 0.16), 16.0, 0.32, color='#1d2638', alpha=line_a, lw=0))
-    # ticks: years while the window is wide, then days
+    s7 = B.s(7)
+    ring = at(t, cue(B, 7, 'series') - 0.1, 1.9)
+    end = at(t, cue(B, 7, 'each other') + 0.75, 1.0)          # the last picture: one light sets off along a line, which is where the next section starts
+    line_a = 1 - ring
+    ax.add_patch(mp.Rectangle((0.0, BASE - 0.16), 16.0, 0.32, color='#1d2638', alpha=line_a, lw=0))
     span = y1 - y0
-    for step, lo, hi in ((50, 60, 1e9), (10, 14, 120), (1, 1.6, 20)):
+    for step, lo, hi in ((50, 60, 1e9), (10, 14, 120), (1, 1.6, 20)):      # years while the window is wide, then months
         f = line_a * ease((span - lo) / (0.6 * lo)) * (ease((hi - span) / (0.5 * hi)) if hi < 1e8 else 1)
         if f <= 0.02:
             continue
         for yr in range(int(math.ceil(y0 / step) * step), int(y1) + 1, step):
             if yr <= 2026 + (step < 50):
-                ax.plot([X(yr)] * 2, [base - 0.16, base - 0.28], color=GREY, lw=1.2, alpha=f)
-                ax.text(X(yr), base - 0.36, str(yr), color=GREY, fontsize=18, ha='center', va='top', alpha=f)
-    f = line_a * ease((0.9 - span) / 0.6)
+                ax.plot([X(yr)] * 2, [BASE - 0.16, BASE - 0.28], color=GREY, lw=1.2, alpha=f)
+                if step > 1 or span > 4 and yr % 2 == 0:
+                    ax.text(X(yr), BASE - 0.36, str(yr), color=GREY, fontsize=22, ha='center', va='top', alpha=f)
+    f = line_a * ease((0.9 - span) / 0.6) * (1 - at(t, cue(B, 6, 'The claim') - 0.4, 0.8))
     if f > 0.02:
         for m, name in ((10, 'October'), (11, 'November'), (12, 'December')):
             s, e = _day(m, 1), _day(m, 31)
             for d in range(1, 32):
                 x = X(_day(m, d) - 0.5 / 365)
                 if 0 < x < 16:
-                    ax.plot([x, x], [base - 0.16, base - (0.30 if d == 1 else 0.20)], color=GREY, lw=1.6 if d == 1 else 0.7, alpha=f)
-            c = min(15.0, max(1.3, X((s + e) / 2)))
-            ax.text(c, base - 0.38, name + ' 2026' * (m == 11), color=GREY, fontsize=20, ha='center', va='top', alpha=f)
-    # the sweep of the years in beat 3: a line only exists up to the sweeping year
-    sweep = lerp(1800, 2026.75, ease(min(1, B.u(3) / 9.0))) if B.on(3) else 1800
-    now = lerp(sweep, W1[1], ease((t - B.s(5) + 0.2) / (B.e(5) - B.s(5) - 0.6))) if B.on(5) else sweep
-    if B.on(3) and u < 0.05:
-        ax.plot([X(sweep)] * 2, [base, 7.6], color=GREY, lw=1.0, ls=(0, (2, 4)), alpha=0.6 * math_a * (1 - B.q(3, 9.0, 1.0)))
+                    ax.plot([x, x], [BASE - 0.16, BASE - (0.30 if d == 1 else 0.20)], color=GREY, lw=1.6 if d == 1 else 0.7, alpha=f)
+            ax.text(min(15.0, max(1.3, X((s + e) / 2))), BASE - 0.38, name + ' 2026' * (m == 11), color=GREY, fontsize=22, ha='center', va='top', alpha=f)
+    # the years go by: a line only exists up to the sweeping year
+    s3, open_ = B.s(3), cue(B, 3, 'They sat')
+    T0 = _day(10, 20)
+    sweep = float(np.interp(t, [s3 - 0.2, s3 + 0.9, cue(B, 3, 'each a line'), cue(B, 3, 'asked') + 0.3, open_ + 1.7], [1825, 1861, 1955, 2000, T0]))
+    now = lerp(sweep, W1[1], min(1.0, max(0.0, (t - B.s(5) + 0.1) / (B.e(5) - B.s(5) - 0.2)))) if B.on(5) else sweep
+    k = (1 - at(t, open_ + 1.7, 0.6))
+    if k > 0:
+        ax.plot([X(sweep)] * 2, [BASE, 7.9], color=WHITE, lw=1.4, ls=(0, (2, 4)), alpha=0.7 * k)
+        ax.text(X(sweep), 8.55, str(int(sweep)), color=WHITE, fontsize=30, ha='center', va='center', alpha=k * at(t, s3, 0.5))
     if B.on(5):
-        k = 1 - B.q(5, B.e(5) - B.s(5) - 0.8, 0.8)
-        ax.plot([X(now)] * 2, [base, 7.7], color=WHITE, lw=1.2, alpha=0.5 * k)
-    for i, (name, asked, end, dy, col, day) in enumerate(QS):
-        y = base + 0.35 + dy * 1.22
+        ax.plot([X(now)] * 2, [BASE, 7.7], color=WHITE, lw=1.4, alpha=0.6 * (1 - at(t, B.e(5) - 0.6, 0.6)))
+    old = at(t, cue(B, 3, 'The oldest') - 0.1, 0.6) * (1 - at(t, B.s(4), 0.6))                  # the one that waited longest
+    fluid = at(t, cue(B, 6, 'The claim') - 0.15, 0.6) * (1 - at(t, s7, 0.6))                       # the one still being read
+    r0, r1 = cue(B, 6, 'a proof written') - 0.1, cue(B, 6, 'step') + 0.5                         # the machine reads each proof through
+    say = [cue(B, 7, 'What do') - 0.1, cue(B, 7, 'How were') - 0.1]
+    talk = cue(B, 7, 'why do') - 0.2
+    for i, (name, asked, fell_on, dy, col, day) in enumerate(QS):
+        y = BASE + 0.24 + dy * 1.22
         if now < asked:
             continue
-        fell = now >= end
+        fell = now >= fell_on
         claimed = name == 'Navier–Stokes'
-        x0_, x1_ = max(-0.2, X(asked)), X(min(now, end))
-        la = math_a * (1 - ring)
+        focus = 1 - 0.70 * old * (asked != 1859) - 0.70 * fluid * (not claimed)
+        x0_, x1_ = max(-0.2, X(asked)), X(min(now, fell_on))
+        la = line_a * focus
         if x1_ > x0_ and la > 0:
-            ax.plot([x0_, x1_], [y, y], color=mix(DIM, col, 0.75 if fell else 0.35), lw=5, alpha=la, solid_capstyle='butt')
-        if B.on(6) and la > 0:                               # the machine reads each proof through, step by step
+            ax.plot([x0_, x1_], [y, y], color=mix(DIM, col, 0.85 if fell else 0.45 + 0.4 * old), lw=5 + 2 * old * (asked == 1859), alpha=la, solid_capstyle='butt')
+        if t > r0 and la > 0:
             n = max(4, int((x1_ - 0.95) / 0.115))
-            q = (B.u(6) - 0.4 - 0.35 * i) / 4.6
+            q = (t - r0) / (r1 - r0)
+            if claimed:                                                    # not read to the end yet: the reader goes back and forth
+                q = min(q, 0.62) if q < 0.62 or t < cue(B, 6, 'The claim') else 0.62 - 0.14 * (1 - math.cos(2.2 * (t - cue(B, 6, 'The claim'))))
             xs = np.linspace(0.6, x1_ - 0.35, n)
-            lim = 0.62 if claimed else 1.0                     # the claim about fluids: not read to the end yet
-            k = int(n * min(lim, max(0.0, q)))
+            k = int(n * min(1.0, max(0.0, q)))
             if k > 0:
-                ax.plot(xs[:k], np.full(k, y), '|', color=RED if claimed else GREEN, ms=11, mew=2.0, alpha=la)
-                if q < lim or claimed:
-                    ax.plot([xs[k - 1]], [y], 'o', color=WHITE, ms=8, alpha=la * (0.6 + 0.4 * math.sin(9 * t)))
+                m = int(n * min(0.62, max(0.0, (t - r0) / (r1 - r0)))) if claimed else k
+                ax.plot(xs[:m], np.full(m, y), '|', color=RED if claimed else GREEN, ms=12, mew=2.2, alpha=la)
+                if q < 1 or claimed:
+                    glowdot(ax, xs[k - 1], y, WHITE, la, ms=9, r=2)
         if x0_ > 0:
-            ax.plot([x0_], [y], 'o', color=mix(DIM, col, 0.5), ms=9, alpha=la)
-        near = ease((span - 30) / 60)                        # the question's name, at its beginning, while the window is wide
-        if near * la > 0.02:
-            ax.text(x0_ - 0.22, y, name, color=WHITE, fontsize=21, ha='right', va='center', alpha=near * la * ease((now - asked) / 6))
-            ax.text(x0_ + 0.16, y + 0.30, str(asked), color=GREY, fontsize=16, ha='left', va='center', alpha=near * la * ease((now - asked) / 6))
-        far = ease((1.2 - span) / 0.8)
-        if far * la > 0.02 and not fell:
-            ax.text(0.75, y + 0.36, name, color=GREY, fontsize=20, ha='left', va='center', alpha=far * la)
-        if fell:
-            age = ease((now - end) / 0.012)
-            pop = 1 - ease((now - end) / 0.03)
-            ang = math.pi / 2 - 2 * math.pi * i / 6
-            tx, ty = 8 + 3.0 * math.cos(ang), 4.5 + 2.7 * math.sin(ang)
-            px, py = lerp(X(end), tx, ring), lerp(y, ty, ring)
+            ax.plot([x0_], [y], 'o', color=mix(DIM, col, 0.7), ms=10, alpha=la)
+        if la > 0:
+            ax.text(max(0.75, x0_ - 0.08), y + 0.38, name, color=WHITE, fontsize=23, ha='left', va='center', alpha=la * ease((now - asked) / 4))
+        if asked == 1859:                                                  # how long it waited, counted along its own line
+            q = min(1.0, max(0.0, (t - cue(B, 3, 'about the prime')) / (B.e(3) - cue(B, 3, 'about the prime') - 0.2)))
+            v = lerp(1859, 2026.8, q)
+            k = old * (q > 0)
+            glowdot(ax, X(v), y, WHITE, k, ms=12)
+            ax.text(max(8.4, X(v) + 0.1), y + 0.42, f'{int(v - 1859)} years', color=YELLOW, fontsize=28, ha='right', va='center', alpha=k)
+        if not fell:
+            continue
+        age = t - (B.s(5) - 0.1 + (fell_on - T0) / (W1[1] - T0) * (B.e(5) - B.s(5) - 0.2))       # seconds since it fell
+        ang, tx, ty = ring_place(i)
+        px, py = lerp(X(fell_on), tx, ring), lerp(y, ty, ring)
+        if i == 1:
+            px, py = lerp(px, 1.2, end), lerp(py, 1.35, end)
+        da = (1 - end if i != 1 else 1.0) * lerp(focus, 1, ring)
+        if claimed:
+            ax.add_patch(mp.Circle((px, py), 0.18, fc=BG, ec=col, lw=3, alpha=da, zorder=6))
+        else:
+            glowdot(ax, px, py, mix(YELLOW, WHITE, end), da, ms=lerp(15 + 12 * max(0.0, 1 - age), 9, end), r=4)
+            draw_burst(ax, px, py, min(1.0, 1.2 * age), 1 - ease((age - 0.8) / 1.0), s=0.30, creatures=False, k=0.7)
+        for s0 in say:                                                     # each question of the voice runs once round the six
+            q = (t - s0 - 0.13 * i) / 0.8
+            if 0 < q < 1:
+                ax.add_patch(mp.Circle((px, py), 0.2 + 0.75 * q, fill=False, ec=col, lw=4 * (1 - q), alpha=1 - q))
+        lab = line_a * (1 - ease(3 * ring)) * focus
+        if claimed:
+            ax.text(px + 0.36, py, 'claimed', color=col, fontsize=24, ha='left', va='center', alpha=lab * ease(4 * age))
+        else:
+            ax.text(px + 0.36, py, day, color=YELLOW, fontsize=22, ha='left', va='center', alpha=lab * ease(4 * age) * (1 - ease((age - 1.7) / 0.7)))
+        if ring > 0.55:
+            ha = 'center' if abs(math.cos(ang)) < 0.3 else ('left' if math.cos(ang) > 0 else 'right')
+            off = 0.0 if ha == 'center' else 0.45 * (1 if ha == 'left' else -1)
+            ax.text(tx + off, ty + (0.62 * (1 if math.sin(ang) > 0 else -1) if ha == 'center' else 0), name.replace('and S', 'and\nS'), color=WHITE, fontsize=25, ha=ha,
+                    va='center', alpha=(ring - 0.55) / 0.45 * (1 - ease(2 * end)))
             if claimed:
-                ax.add_patch(mp.Circle((px, py), 0.16, fill=False, ec=col, lw=3, alpha=math_a))
-            else:
-                glowdot(ax, px, py, YELLOW, math_a, ms=15 + 9 * pop, r=4)
-            if pop > 0:
-                ax.add_patch(mp.Circle((px, py), 0.2 + 1.3 * (1 - pop), fill=False, ec=col, lw=2.0, alpha=0.7 * pop))
-            ax.text(0.75, y + 0.36, name, color=WHITE, fontsize=22, ha='left', va='center', alpha=la)
-            ax.text(px + 0.32, py, day + (', claimed' if claimed else ''), color=col if claimed else YELLOW, fontsize=20, ha='left', va='center',
-                    alpha=la * age * (1 - ease(4 * ring)))
-            if ring > 0.55:
-                ha = 'center' if abs(math.cos(ang)) < 0.3 else ('left' if math.cos(ang) > 0 else 'right')
-                off = 0.0 if ha == 'center' else 0.38 * (1 if ha == 'left' else -1)
-                ax.text(px + off, py + (0.55 * (1 if math.sin(ang) > 0 else -1) if ha == 'center' else 0), name, color=WHITE, fontsize=22, ha=ha,
-                        va='center', alpha=(ring - 0.55) / 0.45)
-    # Fermat, the precedent: a thin line that ended in 1994
-    if B.on(3) and u < 0.5:
-        y = base + 0.35 + 5.75 * 1.22
-        e = min(sweep, 1994.8)
-        la = math_a * (1 - u * 2) * 0.8
-        ax.plot([-0.2, X(e)], [y, y], color=mix(DIM, GREY, 0.3), lw=2.5, alpha=la, solid_capstyle='butt')
-        if sweep > 1994.8:
-            ax.plot([X(1994.8)], [y], 'o', color=GREY, ms=8, alpha=la)
-        ax.text(0.7, y + 0.30, "Fermat's last theorem, asked in 1637, fell in 1994", color=GREY, fontsize=18, ha='left', va='center', alpha=la * B.a(3, 1.0))
-    if ring > 0:                                             # threads between the six, faint and unexplained
-        P = [(8 + 3.0 * math.cos(math.pi / 2 - 2 * math.pi * i / 6), 4.5 + 2.7 * math.sin(math.pi / 2 - 2 * math.pi * i / 6)) for i in range(6)]
+                ax.text(tx + off, ty - 0.52, 'claimed', color=col, fontsize=22, ha=ha, va='center', alpha=(ring - 0.55) / 0.45 * (1 - ease(2 * end)))
+    if t > talk:                                                           # threads between the six, with something passing along each: not explained yet
+        P = [ring_place(i)[1:] for i in range(6)]
         n = 0
         for i in range(6):
             for j in range(i + 1, 6):
-                q = B.q(7, 3.0 + 0.28 * n, 1.6)
+                q = at(t, talk + 0.09 * n, 0.8)
+                a = q * (1 - ease(1.6 * end))
                 n += 1
-                if q > 0:
-                    ax.plot([P[i][0], lerp(P[i][0], P[j][0], q)], [P[i][1], lerp(P[i][1], P[j][1], q)], color=GOLD, lw=1.3,
-                            alpha=0.35 + 0.2 * math.sin(1.7 * t + n), zorder=1)
-    k = B.win(2, 2, 0.8)
-    if k > 0:
-        txt(ax, 8, 5.2, 'The Cambrian explosion of mathematics', k * B.q(2, 1.1, 1.0), size=36, color=WHITE, ha='center')
+                if a <= 0:
+                    continue
+                ax.plot([P[i][0], lerp(P[i][0], P[j][0], q)], [P[i][1], lerp(P[i][1], P[j][1], q)], color=GOLD, lw=1.6, alpha=0.45 * a, zorder=1)
+                v = (0.55 * (t - talk) + 0.37 * n) % 1.0
+                v = v if n % 2 else 1 - v
+                if q > 0.95:
+                    glowdot(ax, lerp(P[i][0], P[j][0], v), lerp(P[i][1], P[j][1], v), GOLD, a * math.sin(math.pi * v), ms=7, r=2, zorder=2)
+    if end > 0:
+        ax.plot([1.2, lerp(1.2, 15.35, end)], [1.35, 1.35], color=DIM, lw=1.5, alpha=end, zorder=1)

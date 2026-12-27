@@ -32,9 +32,12 @@ Claims:
   (psi_K(x) - x) / sqrt(x) for x from 10 to 10^5, from the splitting of the primes in that field -> computed.
 Changed from the last cut: the statement "every zero stands on a line" is now shown as a reason. The band was sqrt(x) log(x) / 8 pi drawn on
 pi(x) - li(x) while the waves were drawn for psi: two different staircases; now there is one, psi, throughout.
+Refined 26 December: timed on the words; the strip keeps to its upper half (the lower half is its mirror image); the answer to "when you add"
+is left to the next section, which starts from this one's last picture.
 """
 import numpy as np
 from kit import *
+from engine import cue as word_at
 
 TITLE = 'The Riemann hypothesis'
 BEATS = [
@@ -49,12 +52,23 @@ BEATS = [
     ("What if a zero sat somewhere else? They can only leave the line as mirror pairs. Two neighbours meet, and part, "
      "one to each side.", 0.6),
     ("The left one fades. The right one grows faster than the square root, so however little it leans, go far enough, "
-     "and it breaks through the wall.", 1.6),
-    ("Slide them back, and the wobble never again outgrows the square root by more than a sliver. Every zero on the line, and primes as even as they can be: that's one sentence, "
-     "said twice. It's the Riemann hypothesis, and it's now proved.", 0.3),
+     "and it breaks through the wall.", 0.9),
+    ("Slide them back, and the wobble never again outgrows the square root by more than a sliver. Every zero on the line, and primes as even as they can be: one sentence, "
+     "said twice. That's the Riemann hypothesis, and it's now proved.", 0.3),
     "The same goes for every number system of this kind. Each has its own primes, its own zeros, and one line down the middle.",
     "But primes are about how numbers multiply. What happens to them when you add?",
 ]
+
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice says `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    return ease((t - t0) / d)
+
 
 FIELDS = [('x', 'whole\nnumbers'), ('x^2+1', r'with $\sqrt{-1}$'), ('x^2+x+1', r'with $\sqrt{-3}$'), ('x^2-x-1', r'with $\sqrt{5}$'),
           ('x^3-2', r'with $\sqrt[3]{2}$'), ('x^4+x^3+x^2+x+1', 'with fifth\nroots of 1'), ('x^4+1', 'with eighth\nroots of 1')]
@@ -197,7 +211,7 @@ class Strip:
     def Y(self, g):
         return self.y0 + (self.y1 - self.y0) * (np.asarray(g) - self.g0) / (self.g1 - self.g0)
 
-    def frame(self, ax, a, line=0.35, marks=True, fs=18):
+    def frame(self, ax, a, line=0.35, marks=True, fs=22):
         if a <= 0:
             return
         ax.add_patch(mp.Rectangle((self.x0, self.y0), self.x1 - self.x0, self.y1 - self.y0, color=STRIP, alpha=a, lw=0, zorder=1))
@@ -210,7 +224,7 @@ class Strip:
             ax.plot([m, m], [self.y0, self.y1], color=YELLOW, lw=1.8, alpha=a * line, zorder=2)
         if marks:
             for b, s in ((0, '0'), (0.5, '½'), (1, '1')):
-                ax.text(self.X(b), self.y0 - 0.28, s, color=YELLOW if b == 0.5 else GREY, fontsize=fs, ha='center', va='center', alpha=a)
+                ax.text(self.X(b), self.y0 - 0.28, s, color=YELLOW if b == 0.5 else GREY, fontsize=fs, ha='center', va='center', alpha=a * float(marks))
 
     def dots(self, ax, g, a=1.0, b=0.5, color=WHITE, ms=7, r=2):
         for h in np.atleast_1d(g):
@@ -233,10 +247,11 @@ def scene_stairs(ax, t, B):
     """Beats 0 to 2: the staircase, the ramp, the wobble, the wobble as a sum of waves."""
     X, Y, S = stairs()
     s0, s1, s2 = B.s(0), B.s(1), B.s(2)
-    flat = ease((t - s1 - 4.3) / 1.8)
+    go, up1, off = cue(B, 0, 'Walk') - 0.1, cue(B, 1, 'becomes'), cue(B, 1, 'away') - 0.1
+    flat = ease((t - off) / 1.7)
     tozoom = ease((t - s2 + 0.2) / 2.0)
     # window: numbers from xa to xb across [sl, SR]; heights in the ramp view and in the flat view
-    xb = math.exp(keyed(t, [(s0, math.log(12.5)), (s0 + 7.5, math.log(15.5)), (s1 - 0.3, math.log(44)), (s1 + 3.2, math.log(1000)),
+    xb = math.exp(keyed(t, [(s0, math.log(12.5)), (s0 + 7.5, math.log(15.5)), (s1 - 0.3, math.log(44)), (up1 + 1.2, math.log(1000)),
                             (s2 - 0.2, math.log(1000)), (s2 + 1.8, math.log(48))]))
     xa = 1.0 * tozoom
     sl = lerp(1.2, SL, tozoom)
@@ -249,7 +264,7 @@ def scene_stairs(ax, t, B):
     a = 1 - ease((t - B.e(2) + 0.5) / 0.6)
     if a <= 0:
         return
-    walk = min(xb, keyed(t, [(s0 + 0.6, 0.0), (s0 + 7.5, 13.6), (s1 - 0.2, 43.0), (s1 + 3.0, 1000.0)]))
+    walk = min(xb, float(np.interp(t, [go, s0 + 7.9, s1 - 0.2], [0.0, 13.6, 43.0])) if t < s1 - 0.2 else keyed(t, [(s1 - 0.2, 43.0), (up1 + 1.0, 1000.0)]))
     m = X <= walk + 1e-9
     px, py = np.append(X[m], walk), np.append(Y[m], np.interp(walk, X[m], Y[m]) if m.sum() < 2 else Y[m][-1])
     if xa > 0:                                          # start the curve at the left edge of the stage
@@ -259,82 +274,89 @@ def scene_stairs(ax, t, B):
     ground = 1 - ease((t - s1) / 0.8)
     if ground > 0:
         ax.plot([sx(0), SR], [base, base], color=DIM, lw=1.5, alpha=ground)
+        ask = (t - s0 - 0.1) / (go - s0 - 0.3) * 13.5                      # the question: the primes light up along the ground, unevenly
         for q, w, h in S:
             if q > xb or q > 44:
                 break
             pr = abs(w - math.log(q)) < 1e-9
             on = ease((walk - q) * 2 + 0.2)
             f = ground * (1 if q <= 16 or pr else 0) * ease((44 - xb) / 12 + (1 if q <= 16 else 0))
-            ax.plot([sx(q)], [base], 'o', ms=6 if pr else 4, color=GOLD if pr else GREY, alpha=ground * (0.35 + 0.65 * on), mec='none')
+            lit = ease((ask - q) / 0.8 + 0.5) if pr else ease((walk - q) * 2 + 0.2)
+            new = lit * (1 - ease((ask - q) / 3.0)) if pr else 0
+            if new > 0:
+                glowdot(ax, sx(q), base, GOLD, ground * new, ms=15)
+            ax.plot([sx(q)], [base], 'o', ms=9 if pr else 5, color=GOLD if pr else GREY, alpha=ground * (0.25 + 0.75 * max(on, lit)), mec='none')
             if q <= 13:
-                ax.text(sx(q), base - 0.33, str(q), color=GOLD if pr else GREY, fontsize=21 if pr else 17, ha='center', va='center',
-                        alpha=ground * max(0.0, 1 - max(0, xb - 15.5) / 9) * (0.4 + 0.6 * on))
+                ax.text(sx(q), base - 0.42, str(q), color=GOLD if pr else GREY, fontsize=26 if pr else 22, ha='center', va='center',
+                        alpha=ground * max(0.0, 1 - max(0, xb - 15.5) / 9) * lit)
             hot = ease((walk - q) * 3) * (1 - ease((walk - q - 1.2) / 2.5))
             if hot > 0 and q <= 44:
                 glow(ax, [sx(q)] * 2, [ramp(h - w), ramp(h)], GOLD, hot * ground, lw=4, zorder=6)
                 if q <= 13:
-                    ax.text(sx(q) - 0.15, ramp(h - w / 2), r'$\log %d$' % round(math.exp(w)), color=GOLD, fontsize=20, ha='right',
-                            va='center', alpha=hot * ground, zorder=7)
+                    ax.text(sx(q) - 0.18, ramp(h - w / 2), r'$\log %d$' % round(math.exp(w)), color=GOLD, fontsize=26, ha='right',
+                            va='center', alpha=hot * ground * (1 - ease((walk - q - 0.7) / 0.3)), zorder=7)
     # the ramp; ramp and wobble are dimmed while the waves are introduced one by one
-    u2 = t - s2
-    dim = 1 - 0.78 * ease((u2 - 1.6) / 0.8) * (1 - ease((u2 - 6.0) / 1.2))
-    ar = B.q(1, 1.2, 1.4)
+    zw, add, tot_ = cue(B, 2, 'Every zero') - 0.2, cue(B, 2, 'Add up') - 0.1, cue(B, 2, 'and the steps')
+    u2 = t - zw + 1.8
+    dim = 1 - 0.78 * ease((u2 - 1.6) / 0.8) * (1 - at(t, add + 0.3, 1.2))
+    ar = at(t, cue(B, 1, 'a straight') - 0.2, 0.9)
     if ar > 0:
         xx = np.linspace(max(xa, 0), xb, 60)
         ax.plot(sx(xx), sy(xx, xx), color=YELLOW, lw=2.2, alpha=a * ar * (1 - 0.45 * tozoom) * min(1.0, dim + 0.12))
-        txt(ax, 11.2, 7.75, 'the ramp', ar * (1 - ease(flat * 3)), size=22, color=YELLOW, ha='right')
+        txt(ax, 11.0, 7.6, 'the ramp', ar * (1 - ease(flat * 3)), size=28, color=YELLOW, ha='right')
     glow(ax, sx(px), sy(px, py), BLUE, a * dim, lw=2.6, r=2, zorder=4)
-    if walk < 999 and t < s1 + 3.2:
+    if walk < 999 and t < up1 + 1.2:
         glowdot(ax, sx(walk), sy(walk, py[-1]), WHITE, a, ms=8)
-    txt(ax, 9.0, 1.15, 'the wobble', flat * B.win(1, 1), size=24, color=BLUE, ha='center')
+    txt(ax, 8.3, 1.25, 'the wobble', at(t, cue(B, 1, 'wobble') - 0.2) * B.win(1, 1), size=28, color=BLUE, ha='center')
     if not B.on(2):
         return
     # the strip and the score: one row per zero, at the zero's own height
     z = D()['zeros']
-    g1 = keyed(t, [(s2 + 5.8, 57.0), (B.e(2) - 1.4, 240.0)])
+    g1 = keyed(t, [(add, 57.0), (tot_ + 1.2, 240.0)])
     st = Strip(0.95, 3.35, 1.15, 7.75, 0, g1)
     ast = a * tozoom
     st.frame(ax, ast)
-    txt(ax, 2.15, 8.1, 'the zeros', ast, size=21, color=WHITE, ha='center')
+    txt(ax, 2.15, 8.15, 'the zeros', ast, size=25, color=WHITE, ha='center')
     xs = np.linspace(1.15, 48, 1500)
     lx = np.log(xs)
-    col = ease((u2 - 5.6) / 1.6)
+    col = at(t, add, 1.3)
     nr = 11
     for j in range(nr):
-        on = ease((u2 - 1.8 - 0.30 * j) / 0.5)
+        on = ease((u2 - 1.8 - 0.22 * j) / 0.5)
         if on <= 0:
             continue
         glowdot(ax, st.X(0.5), float(st.Y(z[j])), WHITE, ast * on, ms=8, r=2)
         w = wave(lx, 0.5, z[j]) * np.sqrt(xs) * k
         yy = lerp(float(Strip(0, 1, 1.15, 7.75, 0, 57).Y(z[j])), MID, col) + w
-        fx, fy = partial(sx(xs), yy, ease((u2 - 1.8 - 0.30 * j) / 1.3)) if on < 1 or u2 < 7 else (sx(xs), yy)
+        fx, fy = partial(sx(xs), yy, ease((u2 - 1.8 - 0.22 * j) / 1.3)) if on < 1 or col < 0.1 else (sx(xs), yy)
         ax.plot(fx, fy, color=GOLD, lw=1.8, alpha=a * on * (0.95 - 0.95 * ease((col - 0.55) / 0.45)), zorder=3)
     if col > 0.5:
-        n = int(round(keyed(t, [(s2 + 7.0, 11.0), (B.e(2) - 1.3, 100.0)])))
+        n = int(round(keyed(t, [(add + 1.1, 11.0), (B.e(2) - 0.9, 100.0)])))
         ax.plot([st.X(0.5)] * (n - nr if n > nr else 0), st.Y(z[nr:n]), 'o', ms=4.5, color=WHITE, alpha=ast, mec='none', zorder=5)
         yy = MID + k * np.sqrt(xs) * wobble(lx, z[:n])
         xx, yy = clipped(sx(xs), yy, 1.0, 8.2)
         glow(ax, xx, yy, GOLD, a * ease((col - 0.5) / 0.5), lw=2.0, r=2, zorder=6)
-        txt(ax, SR, 7.95, f'{n} waves', a * ease((col - 0.5) / 0.5), size=24, color=GOLD, ha='right')
-        txt(ax, SR, 1.15, 'the primes', a * ease((col - 0.5) / 0.5), size=22, color=BLUE, ha='right')
+        txt(ax, SR, 7.95, f'{n} waves', a * ease((col - 0.5) / 0.5), size=28, color=GOLD, ha='right')
+        txt(ax, SR, 1.15, 'the primes', a * at(t, cue(B, 2, 'steps of') - 0.1), size=26, color=BLUE, ha='right')
 
 
 def scene_one(ax, t, B):
     """Beats 3 and 4: one zero and its wave; then the band straightens and every wave is a level tone."""
     s3, s4 = B.s(3), B.s(4)
-    a = ease((t - s3 + 0.1) / 0.6) * (1 - ease((t - s4 - 8.6) / 0.7))
-    fall = ease((t - s4 - 8.0) / 1.1)                   # the tones drop together: their sum is the next picture
+    grow, meas, level, corr = cue(B, 4, 'every wave') - 0.1, cue(B, 4, 'So measure') - 0.1, cue(B, 4, 'each one') - 0.1, cue(B, 4, 'one straight') - 0.2
+    a = ease((t - s3 + 0.1) / 0.6) * (1 - ease((t - corr - 0.6) / 0.7))
+    fall = ease((t - corr) / 1.1)                       # the tones drop together: their sum is the next picture
     if a <= 0:
         return
-    L3 = B.e(3) - s3
-    g = keyed(t, [(s3 + 0.5, 14.13), (s3 + 1.8, 33.0), (s3 + 0.48 * L3, 14.13)])
-    b = keyed(t, [(s3 + 0.52 * L3, 0.5), (s3 + 0.72 * L3, 0.70), (s3 + 0.84 * L3, 0.36), (s3 + 0.99 * L3, 0.5)])
+    h0, hw, ac, gr = s3 + 0.1, cue(B, 3, 'how fast its wave wiggles'), cue(B, 3, 'How far') - 0.1, cue(B, 3, 'how fast its wave grows')
+    g = keyed(t, [(h0, 14.13), (hw + 0.2, 33.0), (ac - 0.1, 14.13)])
+    b = keyed(t, [(ac, 0.5), (gr + 0.1, 0.70), (gr + 1.5, 0.36), (B.e(3) - 0.2, 0.5)])
     st = Strip(0.95, 3.35, 1.15, 7.75, 0, 40)
     st.frame(ax, a, line=0.35 + 0.65 * B.a(4, 1.0))
-    txt(ax, 2.15, 8.1, 'one zero', a * (1 - ease((t - s4 - 4.4) / 0.5)), size=21, color=WHITE, ha='center')
+    txt(ax, 2.15, 8.15, 'one zero', a * (1 - ease((t - level) / 0.5)), size=25, color=WHITE, ha='center')
     x, y = st.X(b), float(st.Y(g))
-    m = ease((t - s4 - 3.6) / 2.2)                      # the straightening
-    far = ease((t - s4 - 5.6) / 1.6)
+    m = ease((t - meas) / 1.7)                          # the straightening
+    far = ease((t - meas - 1.4) / 1.4)
     l0, l1 = lerp(0.0, math.log(10), far), lerp(math.log(300), math.log(1e6), far)
     lx = np.linspace(l0, l1, 2400) if m > 0 else np.log(np.linspace(1, 300, 1600))
     xs = np.exp(lx)
@@ -342,7 +364,7 @@ def scene_one(ax, t, B):
     pos = SL + (SR - SL) * ((1 - m) * np.minimum(lin, 1e3) + m * (lx - l0) / (l1 - l0)) if m < 1 else SL + (SR - SL) * (lx - l0) / (l1 - l0)
     K = 1.15 * 14.13 / 2 / math.sqrt(300)               # the first wave reaches 1.15 units at 300
     unit = (1 - m) * K * np.sqrt(xs) + m * 0.9 * 14.13 / 2
-    rows = ease((t - s4 - 6.4) / 0.9)
+    rows = ease((t - level) / 0.9)
     z = D()['zeros']
     y0 = lerp(lerp(MID, float(st.Y(z[0])), rows), MID, fall)
     size = 1 - 0.45 * rows
@@ -354,26 +376,32 @@ def scene_one(ax, t, B):
         ax.plot(xx, yy, color=ec, lw=1.8 if B.on(4) else 1.4, alpha=a * (0.35 + 0.5 * B.a(4)), ls='-' if B.on(4) else (0, (6, 5)), zorder=3)
     if B.on(4):
         ax.fill_between(pos, np.clip(y0 - env, 0.9, 8.3), np.clip(y0 + env, 0.9, 8.3), color=YELLOW, alpha=0.10 * a * B.a(4), lw=0, zorder=2)
-        txt(ax, 9.9, 7.4, 'the square root', a * B.q(4, 0.8, 0.8) * (1 - ease((t - s4 - 3.5) / 0.6)), size=26, color=YELLOW, ha='center')
-        txt(ax, 9.9, 7.4, 'measured in square roots', a * ease((t - s4 - 4.1) / 0.7) * (1 - rows), size=26, color=YELLOW, ha='center')
+        txt(ax, 9.9, 7.4, 'the square root', a * at(t, cue(B, 4, 'square root.') - 0.2) * (1 - at(t, meas + 0.1, 0.4)), size=28, color=YELLOW, ha='center')
+        txt(ax, 9.9, 7.4, 'measured in square roots', a * at(t, meas + 0.6) * (1 - rows), size=28, color=YELLOW, ha='center')
+        v = (t - grow) / (meas - grow)                  # a light runs out along the wave, and its two walls light up as it goes
+        if 0 < v < 1.15 and m < 0.3:
+            j = int(min(1.0, v) * (len(lx) - 1))
+            for sg in (1, -1):
+                glow(ax, pos[:j + 1], (y0 + sg * env)[:j + 1], YELLOW, a * (1 - ease((v - 1) / 0.15)), lw=3.2, r=2, zorder=3.5)
+            glowdot(ax, pos[j], (y0 + wave(lx, b, g) * unit * size)[j], WHITE, a * (1 - ease((v - 1) / 0.15)), ms=12, zorder=7)
     xx, yy = clipped(pos, y0 + wave(lx, b, g) * unit * size, 0.9, 8.3)
     glow(ax, xx, yy, GOLD, a, lw=2.8 - 1.0 * rows, r=2, zorder=5)
     glowdot(ax, x, y, WHITE, a, ms=12 - 3 * rows)
     # what moves: height and pitch, then across and growth
-    h1 = ease((t - s3 - 0.3) / 0.5) * (1 - ease((t - s3 - 0.49 * L3) / 0.4)) * a
-    h2 = ease((t - s3 - 0.50 * L3) / 0.5) * (1 - ease((t - B.e(3) + 0.1) / 0.4)) * a
+    h1 = at(t, h0, 0.5) * (1 - at(t, ac - 0.4, 0.35)) * a
+    h2 = at(t, ac, 0.5) * (1 - at(t, B.e(3) - 0.2, 0.4)) * a
     if h1 > 0:
         for d in (1, -1):
             arrow(ax, x + 0.42, y + 0.05 * d, x + 0.42, y + 0.75 * d, h1, WHITE, lw=2.4, head=16)
-        txt(ax, 9.9, 7.75, 'height: how fast it wiggles', h1, size=26, ha='center')
+        txt(ax, 9.9, 7.75, 'height: how fast it wiggles', h1, size=28, ha='center')
     if h2 > 0:
         for d in (1, -1):
             arrow(ax, x + 0.18 * d, y + 0.42, x + 0.85 * d, y + 0.42, h2, WHITE, lw=2.4, head=16)
-        txt(ax, 9.9, 7.75, 'distance across: how fast it grows', h2, size=26, ha='center')
+        txt(ax, 9.9, 7.75, 'distance across: how fast it grows', h2, size=28, ha='center')
     # the other tones, each at its zero's height
     if rows > 0:
         for j in range(1, 6):
-            on = ease((t - s4 - 6.3 - 0.18 * j) / 0.5) * a
+            on = ease((t - level + 0.1 - 0.12 * j) / 0.5) * a
             if on <= 0:
                 continue
             yj = float(st.Y(z[j]))
@@ -387,20 +415,21 @@ def scene_one(ax, t, B):
 LEAN, FAR = 0.11, math.log(1e12)          # how far the pair leans, and how far out the corridor is followed
 
 
-def scene_corridor(ax, t, B):
+def scene_corridor(ax, top, t, B):
     """Beats 4 (end) to 7: the corridor, the pair leaving the line, the wall broken, the wall holding."""
     s4, s5, s6, s7 = B.s(4), B.s(5), B.s(6), B.s(7)
-    a = ease((t - s4 - 8.5) / 0.9) * (1 - ease((t - B.e(7) + 0.5) / 0.6))
+    corr = cue(B, 4, 'one straight') - 0.2
+    pair_, part, left, right = cue(B, 5, 'Two') - 0.1, cue(B, 5, 'part') - 0.15, cue(B, 6, 'The left') - 0.1, cue(B, 6, 'The right') - 0.1
+    wall, back, hold = cue(B, 6, 'breaks') + 0.1, cue(B, 7, 'Slide') - 0.1, cue(B, 7, 'Every zero') - 0.2
+    a = ease((t - corr - 0.5) / 0.9) * (1 - ease((t - B.e(7) + 0.5) / 0.6))
     if a <= 0:
         return
     z = D()['zeros']
     gm = (z[0] + z[1]) / 2
-    L5 = B.e(5) - s5
-    meet = keyed(t, [(s5 + 0.42 * L5, 0.0), (s5 + 0.66 * L5, 1.0), (s7 + 1.5, 1.0), (s7 + 2.6, 0.0)])
-    d = keyed(t, [(s5 + 0.68 * L5, 0.0), (B.e(5), LEAN), (s7 + 0.2, LEAN), (s7 + 1.5, 0.0)])
-    L6 = B.e(6) - s6
-    l1 = keyed(t, [(s6 + 0.28 * L6, math.log(1e6)), (s6 + 0.74 * L6, FAR), (s7 + 3.2, FAR), (B.e(7), math.log(1e20))])
-    UNIT = keyed(t, [(s6 + 0.1 * L6, 2.15), (s6 + 0.5 * L6, 1.2), (s7 + 0.8, 1.2), (s7 + 2.8, 2.0)])       # one square root, on screen
+    meet = keyed(t, [(pair_, 0.0), (part - 0.1, 1.0), (back + 1.3, 1.0), (back + 2.4, 0.0)])
+    d = keyed(t, [(part, 0.0), (B.e(5) + 0.1, LEAN), (back, LEAN), (back + 1.3, 0.0)])
+    l1 = keyed(t, [(right + 0.2, math.log(1e6)), (wall, math.log(1e9)), (back - 0.2, FAR), (back + 3.0, FAR), (B.e(7), math.log(1e20))])
+    UNIT = keyed(t, [(right, 2.15), (wall - 0.3, 1.2), (back + 0.6, 1.2), (back + 2.6, 2.0)])       # one square root, on screen
     l0 = math.log(20)
     n = 4200 if l1 < 14 else 7000
     lx, others = rest(l0, l1, n) if l1 in (math.log(1e6), FAR) else (np.linspace(l0, l1, n), None)
@@ -415,7 +444,7 @@ def scene_corridor(ax, t, B):
         pair = mean_wave(lx, 0.5, ga) + mean_wave(lx, 0.5, gb)
     tot = others + pair
     # walls
-    same = B.q(7, 3.0, 1.0)
+    same = at(t, hold, 1.0)
     out = np.nanmax(np.abs(tot)) > 1.0
     for sg in (1, -1):
         y = MID + sg * UNIT
@@ -435,61 +464,70 @@ def scene_corridor(ax, t, B):
         ax.fill_between(pos, MID + UNIT, np.clip(np.maximum(y, MID + UNIT), 0, 8.25), color=RED, alpha=0.28 * a, lw=0, zorder=4.5)
         ax.fill_between(pos, MID - UNIT, np.clip(np.minimum(y, MID - UNIT), 0.75, 9), color=RED, alpha=0.28 * a, lw=0, zorder=4.5)
     # the sides mean something
-    sides = B.win(6, 6) * a
-    txt(ax, SL + 0.1, MID + UNIT + 0.42, 'too many primes', max(sides, B.q(5, 0.0, 0.8) * (1 - B.a(7)) * a), size=20, color=GREY)
-    txt(ax, SL + 0.1, MID - UNIT - 0.42, 'too few', max(sides, B.q(5, 0.0, 0.8) * (1 - B.a(7)) * a), size=20, color=GREY)
-    txt(ax, 10.0, MID - UNIT - 0.42, 'averaged over a short stretch', a * B.q(4, 9.0, 0.6) * (1 - B.q(6, 0.0, 0.8)), size=18, color=GREY, ha='center')
+    sides = at(t, cue(B, 6, 'faster than'), 0.8) * (1 - B.a(7)) * a
+    txt(ax, SL + 0.1, MID + UNIT + 0.45, 'too many primes', sides, size=24, color=GREY)
+    txt(ax, SL + 0.1, MID - UNIT - 0.45, 'too few', sides, size=24, color=GREY)
+    txt(ax, SL + 0.1, MID - UNIT - 0.45, 'averaged over a short stretch', a * at(t, corr + 1.0) * (1 - at(t, right, 0.6)), size=20, color=GREY)
+    close = at(t, s5 + 0.2, 0.8) * (1 - at(t, cue(B, 6, 'faster than'), 0.6))        # the camera is close: labels it would cut are off
     # how far along
-    for e in range(1, 21):
+    for e, name in ((3, 'a thousand'), (6, 'a million'), (9, 'a billion'), (12, 'a trillion'), (18, 'a billion billion')):
         p = SL + (SR - SL) * (e * math.log(10) - l0) / (l1 - l0)
-        if p <= SR + 0.01 and e % 3 == 0:
-            f = 1.0
-            ax.plot([p, p], [1.02, 1.14], color=DIM, lw=1.2, alpha=a * f)
-            name = {3: 'a thousand', 6: 'a million', 9: 'a billion', 12: 'a trillion', 18: 'a billion billion'}.get(e)
-            if name:
-                ax.text(min(p, SR), 0.84, name, color=GREY, fontsize=18, ha='right' if p > 14.3 else 'center', va='center', alpha=a * f)
-    # the strip: both halves, so a pair off the line is four zeros
-    g0 = keyed(t, [(s5 - 0.2, 0.0), (s5 + 1.2, -27.0)])
-    g1 = keyed(t, [(s5 - 0.2, 40.0), (s5 + 1.2, 27.0)])
-    st = Strip(0.95, 3.35, 1.15, 7.75, g0, g1)
-    st.frame(ax, a, line=0.4 + 0.6 * same)
-    if g0 < 0:
-        ax.plot([st.x0, st.x1], [st.Y(0)] * 2, color=DIM, lw=1, alpha=a * ease(-g0 / 20), ls=(0, (4, 4)))
+        if p <= SR + 0.01:
+            f = 1 - ease((l1 - 1.4 * e * math.log(10) - 4.5) / 4)              # the near ones leave as the far ones come
+            ax.plot([p, p], [1.12, 1.26], color=DIM, lw=1.4, alpha=a)
+            ax.text(min(p, SR), 0.86, name, color=GREY, fontsize=22, ha='right' if p > 14.3 else 'center', va='center', alpha=a * f * (1 - close))
+    # the strip (its upper half; the lower half is the mirror image)
+    st = Strip(0.95, 3.35, 1.15, 7.75, 0.0, 40.0)
+    st.frame(ax, a, marks=1 - close, line=0.4 + 0.6 * max(same, B.q(5, 0.2, 0.8) * (1 - at(t, pair_, 0.8))))
     for h in z[2:8]:
-        st.dots(ax, [h, -h], a, ms=8)
+        st.dots(ax, h, a, ms=8)
+    for k, h in enumerate((z[0], z[3], z[1])):                               # what if: one zero after another tries to go alone, and cannot
+        ask = (t - s5 - 0.4 - 0.75 * k) / 0.95
+        if 0 < ask < 1:
+            q = math.sin(math.pi * ask) * (-1) ** k
+            ax.plot([st.X(0.5), st.X(0.5 + 0.40 * q)], [float(st.Y(h))] * 2, color=RED, lw=3, alpha=a * abs(q), zorder=4)
+            ax.plot([st.X(0.5 + 0.40 * q)], [float(st.Y(h))], 'o', ms=20, mfc=BG, mec=RED, mew=3.4, alpha=a * min(1, 3 * abs(q)), zorder=6)
     hot = ease(d / 0.02)
-    for sg in (1, -1):
-        if d > 0:
-            st.dots(ax, sg * gm, a, b=0.5 + d, color=RED, ms=12, r=3)
-            st.dots(ax, sg * gm, a, b=0.5 - d, color=PURPLE, ms=12, r=3)
-        else:
-            c = mix(WHITE, RED, 0.0)
-            st.dots(ax, [sg * ga, sg * gb], a, color=c, ms=8 + 4 * B.q(5, 0.3 * L5, 0.6) * (1 - B.q(7, 2.4, 0.6)), r=2)
+    two = at(t, cue(B, 5, 'mirror') - 0.1) * (1 - at(t, back + 2.2))            # the two that will meet
+    for h, dirn in ((ga, 1), (gb, -1)):
+        if two > 0 and d == 0:
+            arrow(ax, st.X(0.5) + 0.40, float(st.Y(h)) - 0.05 * dirn, st.X(0.5) + 0.40, float(st.Y(h)) + 0.42 * dirn, a * two * (1 - meet) * float(t < part), WHITE, lw=2.4, head=15)
+    if d > 0:
+        puls = lambda t0: 1 + 0.9 * math.exp(-((t - t0 - 0.35) / 0.35) ** 2)
+        st.dots(ax, gm, a, b=0.5 + d, color=RED, ms=14 * puls(right), r=3)
+        st.dots(ax, gm, a, b=0.5 - d, color=PURPLE, ms=14 * puls(left) * (1 - 0.45 * at(t, left + 0.4, 1.0)), r=3)
+    else:
+        st.dots(ax, [ga, gb], a, color=WHITE, ms=8 + 5 * two, r=2)
     if hot > 0:
         y = float(st.Y(gm))
         r = st.X(0.5 + d) - st.X(0.5)
-        for (p, q) in (((-r, 0.22), (r, 0.22)), ((r, 0.22), (-r, 0.22))):
-            ax.add_patch(mp.FancyArrowPatch((st.X(0.5) + p[0], y + p[1]), (st.X(0.5) + q[0], y + q[1]), arrowstyle='-|>', mutation_scale=13,
-                                            lw=1.8, color=WHITE, alpha=a * hot, zorder=6,
+        for (p, q) in (((-r, 0.26), (r, 0.26)), ((r, 0.26), (-r, 0.26))):
+            ax.add_patch(mp.FancyArrowPatch((st.X(0.5) + p[0], y + p[1]), (st.X(0.5) + q[0], y + q[1]), arrowstyle='-|>', mutation_scale=15,
+                                            lw=2.0, color=WHITE, alpha=a * hot, zorder=6,
                                             connectionstyle=f'arc3,rad={-0.55 if p[0] < 0 else 0.55}'))
-        txt(ax, 2.15, 8.12, 'what if', a * hot, size=26, color=RED, ha='center')
-    title = a * (1 - hot) * B.q(4, 8.4, 0.8)
-    txt(ax, 2.15, 8.1, 'the zeros', title * (1 - ease(3 * same)), size=21, ha='center')
-    txt(ax, 10.0, 7.45, 'every wave at once', a * B.q(4, 8.6, 0.8) * (1 - B.a(5, 0.6)), size=25, color=GOLD, ha='center')
-    txt(ax, SR, MID - UNIT - 0.42, 'the primes', a * B.q(4, 8.6, 0.8) * real, size=22, color=BLUE, ha='right')
+    ask_ = max(hot, at(t, s5, 0.4) * (1 - at(t, back + 1.0)))
+    txt(top, 10.0, 8.35, 'what if', a * ask_, size=32, color=RED, ha='center')
+    txt(ax, 2.15, 8.15, 'the zeros', a * (1 - ease(2 * ask_)) * (1 - ease(3 * same)) * float(t < s6), size=25, ha='center')
+    txt(ax, 10.0, 7.45, 'every wave at once', a * (1 - B.a(5, 0.6)), size=28, color=GOLD, ha='center')
+    txt(ax, SR, MID - UNIT - 0.45, 'the primes', a * real * (1 - close), size=26, color=BLUE, ha='right')
     if same > 0:
-        u = ((t - s7 - 4.0) / 2.6) % 1.0
-        if t > s7 + 4.0:
+        u = ((t - hold - 0.6) / 2.6) % 1.0
+        if t > hold + 0.6:
             f = a * math.sin(math.pi * u) ** 0.5
             glowdot(ax, st.X(0.5), lerp(st.y0, st.y1, u), YELLOW, f, ms=9, r=3, zorder=7)
             for sg in (1, -1):
                 glowdot(ax, lerp(SL, SR, u), MID + sg * UNIT, YELLOW, f, ms=9, r=3, zorder=7)
-        txt(ax, 2.15, 8.1, 'on the line', a * ease(2 * same - 1), size=22, color=YELLOW, ha='center')
-        txt(ax, 10.0, 7.3, 'as even as they can be', a * same, size=28, color=YELLOW, ha='center')
-        txt(ax, 10.0, 2.12, 'the square root, up to a factor that grows slower than any power', a * same, size=18, color=GREY, ha='center')
-        ax.add_patch(mp.FancyArrowPatch((3.55, 8.12), (7.05, 7.5), arrowstyle='<|-|>', mutation_scale=18, lw=2.2, color=YELLOW,
-                                        alpha=a * same, connectionstyle='arc3,rad=-0.12', zorder=6))
-        txt(ax, 10.0, 1.5, 'proved', a * ease((t - B.e(7) + 1.9) / 0.6), size=30, color=GREEN, ha='center')
+        even = at(t, cue(B, 7, 'primes as even') - 0.15)
+        txt(ax, 2.15, 8.15, 'on the line', a * ease(2 * same - 1), size=25, color=YELLOW, ha='center')
+        txt(ax, 10.0, 7.35, 'as even as they can be', a * even, size=30, color=YELLOW, ha='center')
+    if B.on(7):
+        txt(ax, 10.0, 2.02, 'the square root, up to a factor that grows slower than any power', a * at(t, cue(B, 7, 'by more') - 0.1), size=22, color=GREY, ha='center')
+        one = at(t, cue(B, 7, 'one sentence') - 0.1, 0.8)
+        ax.add_patch(mp.FancyArrowPatch((3.55, 8.15), (6.85, 7.5), arrowstyle='<|-|>', mutation_scale=22, lw=2.6, color=YELLOW,
+                                        alpha=a * one, connectionstyle='arc3,rad=-0.12', zorder=6))
+        won = at(t, cue(B, 7, 'proved') - 0.15, 0.5)
+        txt(ax, 10.0, MID, 'proved', a * won, size=54, color=GREEN, ha='center', zorder=9,
+            bbox=dict(boxstyle='round,pad=0.25', fc=BG, ec='none', alpha=0.8 * a * won))
 
 
 def scene_wall(ax, t, B):
@@ -498,25 +536,25 @@ def scene_wall(ax, t, B):
     if a <= 0:
         return
     d = D()
-    L = B.e(8) - B.s(8)
+    primes_, zeros_, line_ = cue(B, 8, 'its own primes') - 0.2, cue(B, 8, 'its own zeros') - 0.2, cue(B, 8, 'and one line') - 0.1
     for k, (_, name) in enumerate(FIELDS):
         x0 = keyed(t, [(B.s(8) + 0.2, 0.95), (B.s(8) + 2.0, 0.62 + 2.14 * k)])
         ak = a * (1.0 if k == 0 else ease((t - B.s(8) - 0.5 - 0.22 * k) / 0.8))
         w = keyed(t, [(B.s(8) + 0.2, 2.4), (B.s(8) + 2.0, 1.86)])
         st = Strip(x0, x0 + w, 3.35, 7.95, 0, 30)
-        st.frame(ax, ak, line=0.45 + 0.55 * B.q(8, 0.72 * L, 1.0), marks=False)
+        st.frame(ax, ak, line=0.45 + 0.55 * at(t, line_ + 0.09 * k, 0.6), marks=False)
         z = d[f'z{k}']
         for j, h in enumerate(z):
-            on = ease((t - B.s(8) - 1.2 - 0.12 * k - 2.2 * h / 30) / 0.35)
+            on = 1.0 if k == 0 and h < 30 and t > B.s(8) else ease((t - zeros_ - 0.05 * k - 1.5 * h / 30) / 0.35)
             if on > 0:
                 glowdot(ax, st.X(0.5), float(st.Y(h)), WHITE, ak * on, ms=5.5, r=2)
-        ax.text(x0 + w / 2, 1.30, name, color=WHITE if k else YELLOW, fontsize=19, ha='center', va='center', linespacing=1.0,
+        ax.text(x0 + w / 2, 1.30, name, color=WHITE if k else YELLOW, fontsize=22, ha='center', va='center', linespacing=1.0,
                 alpha=ak * ease((t - B.s(8) - 1.5 - 0.1 * k) / 0.6))
         # the primes of this field in their corridor (its height: the field's degree, in square roots)
         n = {0: 1, 1: 2, 2: 2, 3: 2, 4: 3, 5: 4, 6: 4}[k]
         v, h = d[f'w{k}'], 0.42
         cx = np.linspace(x0, x0 + w, len(v))
-        on = ease((t - B.s(8) - 1.0 - 0.2 * k) / 1.6)
+        on = ease((t - primes_ - 0.08 * k) / 1.4) if k else 1.0
         ax.fill_between([x0, x0 + w], 2.42 - h, 2.42 + h, color=YELLOW, alpha=0.10 * ak, lw=0)
         for sg in (1, -1):
             ax.plot([x0, x0 + w], [2.42 + sg * h] * 2, color=YELLOW, lw=1.3, alpha=0.7 * ak)
@@ -524,56 +562,52 @@ def scene_wall(ax, t, B):
         ax.plot(fx, fy, color=BLUE, lw=1.3, alpha=ak)
 
 
-PC = {2: BLUE, 3: TEAL, 17: GOLD}
+PC = {2: BLUE, 3: TEAL}
+
+
+def bead(ax, x, y, p, r, a):
+    """A prime as a glossy bead with its number, the same bead as in the next section."""
+    if a <= 0.01:
+        return
+    c = PC[p]
+    ax.add_patch(mp.Circle((x, y), r, facecolor=c, edgecolor=mix(c, '#000000', 0.35), lw=1.0, alpha=a, zorder=5))
+    ax.add_patch(mp.Circle((x - 0.3 * r, y + 0.34 * r), 0.3 * r, color=WHITE, alpha=0.28 * a, lw=0, zorder=5.05))
+    ax.text(x, y - 0.03 * r, str(p), color=BG, fontsize=62 * r, ha='center', va='center', alpha=a, fontweight='bold', zorder=5.1)
 
 
 def scene_beads(ax, t, B):
-    """Beat 9: multiplying pools the beads, adding makes a new one."""
-    a = B.q(9, 0.4, 0.6)
+    """Beat 9: a number comes apart into its primes, by multiplying; then the sign between the two halves turns into a plus. The next section
+    starts from this last picture."""
+    a = at(t, B.s(9) + 0.05, 0.5)
     if a <= 0:
         return
-    s = B.s(9)
-    L = B.e(9) - s
-    pool = ease((t - s - 1.5) / 1.0)
-    add = ease((t - s - 0.56 * L) / 0.9)
-
-    def bead(x, y, p, al=1.0, r=0.36):
-        if al <= 0:
-            return
-        ax.add_patch(mp.Circle((x, y), r * 1.25, color=PC[p], alpha=0.16 * al * a, lw=0))
-        ax.add_patch(mp.Circle((x, y), r, color=PC[p], alpha=al * a, lw=0))
-        ax.text(x, y - 0.02, str(p), color=BG, fontsize=24, ha='center', va='center', alpha=al * a, weight='bold')
-
-    for row, y, op in ((0, 6.1, r'$\times$'), (1, 2.9, r'$+$')):
-        vis = 1.0 if row == 0 else ease((t - s - 0.42 * L) / 0.6)
-        if vis <= 0:
-            continue
-        ax.text(5.45, y, op, color=WHITE, fontsize=40, ha='center', va='center', alpha=a * vis)
-        ax.text(8.95, y, r'$=$', color=WHITE, fontsize=40, ha='center', va='center', alpha=a * vis * (pool if row == 0 else add))
-        for j, p in enumerate((2, 2, 2, 3, 3)):
-            x = (2.3 + 0.95 * j) if j < 3 else (6.65 + 0.95 * (j - 3))
-            bead(x, y, p, vis)
-            if row == 0 and pool > 0:
-                bead(lerp(x, 10.2 + 0.95 * j, pool), y + 1.25 * math.sin(math.pi * pool), p, 1.0)
-        ax.text(3.25, y - 0.82, '8', color=GREY, fontsize=26, ha='center', va='center', alpha=a * vis)
-        ax.text(7.12, y - 0.82, '9', color=GREY, fontsize=26, ha='center', va='center', alpha=a * vis)
-        if row == 0:
-            ax.text(12.1, y - 0.82, '72', color=GREY, fontsize=26, ha='center', va='center', alpha=a * pool)
-        elif add > 0:
-            for r in (1.7, 1.35):
-                ax.add_patch(mp.Circle((12.1, y), 0.5 * r * (1 + 0.25 * math.sin(3 * (t - s))), color=GOLD, alpha=0.10 * a * add, lw=0))
-            bead(12.1, y, 17, add, r=0.5)
+    r, y = 0.66, 4.1
+    split, add = at(t, cue(B, 9, 'multiply') - 0.3, 1.1), at(t, cue(B, 9, 'add') - 0.25, 0.6)
+    ask = at(t, cue(B, 9, 'What happens') - 0.1, 0.5)
+    J = [8.0 + (k - 2) * 2.25 * r for k in range(5)]
+    E = [4.0 + (k - 1) * 2.25 * r for k in range(3)] + [12.0 + (k - 0.5) * 2.25 * r for k in range(2)]
+    for k in range(5):
+        q = ease((t - B.s(9) - 0.25 - 0.13 * k) / 0.55)
+        wob = 0.06 * ask * math.sin(7 * t + 1.9 * k)                         # uneasy, once the question is asked
+        bead(ax, lerp(J[k], E[k], split), y + 0.5 * (1 - q) + wob, 2 if k < 3 else 3, r, a * q)
+    txt(ax, 8.0, 6.2, '72', a * (1 - ease(1.6 * split)), size=64, ha='center')
+    txt(ax, 4.0, 6.2, '8', a * ease(2 * split - 1), size=64, ha='center')
+    txt(ax, 12.0, 6.2, '9', a * ease(2 * split - 1), size=64, ha='center')
+    s_ = a * ease(2 * split - 1)
+    ax.text(8.0, y, '×', fontsize=74, color=GREY, ha='center', va='center', alpha=s_ * (1 - add), rotation=45 * add)
+    ax.text(8.0, y, '+', fontsize=74, color=YELLOW, ha='center', va='center', alpha=s_ * add)
 
 
 def draw(fig, t, B):
-    ax = cam(fig)
+    full, near = (8.0, 4.5, 9.0), (5.3, 4.35, 6.6)                              # closer to the strip while two zeros leave the line
+    ax = cam(fig, *keyed(t, [(B.s(5) + 0.1, full), (B.s(5) + 3.2, near), (B.e(5), (5.15, 4.35, 6.45)), (cue(B, 6, 'grows') + 0.4, full)]))
     heading(ax, 'The Riemann hypothesis', B.a(0, 0.8) * (1 - ease((t - B.s(2) + 0.6) / 0.6)))
     if t < B.e(2) + 0.2:
         scene_stairs(ax, t, B)
     if B.s(3) - 0.2 < t < B.s(5):
         scene_one(ax, t, B)
-    if B.s(4) + 7 < t < B.e(7) + 0.2:
-        scene_corridor(ax, t, B)
+    if B.on(4) and t < B.e(7) + 0.2:
+        scene_corridor(ax, cam(fig, zorder=5), t, B)
     if B.s(8) - 0.1 < t < B.e(8) + 0.7:
         scene_wall(ax, t, B)
     if B.on(9):

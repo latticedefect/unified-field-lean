@@ -24,9 +24,12 @@ Claims:
 - the tube and the mass gap are open in the continuum -> open (README "What is open", 1); the tube's outline here is a schematic drawing
 Changed from the last cut: the painted field and the invented "one measured quantity" (0.98, 0.84, 0.795, 0.783) are gone; the field and
 the curve are now simulated. "Weaker at short distances" is shown on the simulated theory next to light, not as a textbook curve alone.
+Refined 26 December: timed on the words; labels that only repeated the voice are gone; what is proved is shown on a grid that keeps being cut
+finer, apart from the simulated points, and what is open is written on the tube it is about.
 """
 import subprocess
 from kit import *
+from engine import cue as word_at
 from matplotlib.colors import LinearSegmentedColormap
 
 SU2_C = r"""
@@ -89,27 +92,37 @@ int main(int c,char**v){char*mode=v[1];for(int i=0;i<4;i++)L[i]=atoi(v[2+i]);bet
 TITLE = 'Yang–Mills: a grid of twists'
 
 BEATS = [
-    ("Physics reads the world one small place at a time too. Take a square, and carry an arrow around its edge.", 1.0),
+    ("Physics reads the world one small place at a time too. Take a square, and carry an arrow around its edge.", 0.3),
     ("Each side has a rule for how far to turn it. Come home, and the arrow may not match the one you left with. That leftover twist is "
-     "the field inside the square.", 1.0),
+     "the field inside the square.", 0.3),
     ("Nobody can say which way is up at a corner. So turn the corners however you like. Every rule changes, and the leftover twist "
-     "doesn't. Only the loop is real.", 1.6),
+     "doesn't. Only the loop is real.", 0.6),
     ("Now give opposite sides the same rule. For light, the arrow turns in a flat circle, turns simply add, and two routes to the same "
      "corner agree. In Yang–Mills theory it turns in three dimensions, in a space of its own, where order matters. There the routes "
-     "disagree, so the field stirs up more field.", 1.0,
+     "disagree, so the field stirs up more field.", 0.3,
      "Now give opposite sides the same rule. For light, the arrow turns in a flat circle, turns simply add, and two routes to the same "
      "corner agree. In Yang Mills theory it turns in three dimensions, in a space of its own, where order matters. There the routes "
      "disagree, so the field stirs up more field."),
-    ("Now tile space and time with such squares. This is a computer simulation: one slice of a jittering field in four dimensions.", 0.8),
+    ("Now tile space and time with such squares. This is a computer simulation: one slice of a jittering field in four dimensions.", 0.3),
     ("Cut the squares finer and each one is calmer, because every big twist is the small ones multiplied together. The question is "
-     "whether the physics settles as the grid gets finer.", 0.8),
-    ("So measure something: how hard two charges pull on each other. Coarse grid, finer, finer still. The points land on one curve.", 1.0),
+     "whether the physics settles as the grid gets finer.", 0.6),
+    ("So measure something: how hard two charges pull on each other. Coarse grid, finer, finer still. The points land on one curve.", 0.6),
     ("Measured against light's, the pull goes slack up close. Far apart it never lets go, because the lines of the field bunch into a tube, where light's lines "
-     "spread out and fade.", 1.2),
+     "spread out and fade.", 0.4),
     ("For fifty years that rested on physicists' calculations and on simulation. The new proof builds the limit itself, with a coupling that fades up close. The "
-     "tube, and whether its ripples have mass, are still open.", 0.6),
-    ("And a twist measured around a loop is also how you'd catch a whirlpool.", 1.2),
+     "tube, and whether its ripples have mass, are still open.", 0.4),
+    ("And a twist measured around a loop is also how you'd catch a whirlpool.", 0.6),
 ]
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice says `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    return ease((t - t0) / d)
+
 
 RAMP = LinearSegmentedColormap.from_list('twist', ['#0f1a2c', '#1d4673', '#58809f', '#b9a07a', '#f0b44c', '#ffe9a8'])
 LEVELS = (4, 8, 16, 32)                                    # tiles along a side of the slice
@@ -287,7 +300,7 @@ def frames_at(t, B):
     """The four corners' choices of up at time t (zero until beat 2)."""
     if not B.on(2):
         return np.zeros(4)
-    u = B.u(2) - 2.3
+    u = t - cue(B, 2, 'which way') + 0.1
     s = ease(u / 1.0)
     A, w, f = np.array([1.5, 2.1, 1.3, 1.9]), np.array([0.9, 0.67, 1.13, 0.8]), np.array([0.0, 1.1, 2.0, 0.5])
     return s * A * (np.sin(w * max(0, u) + f) - np.sin(f)) + s * 0.0
@@ -295,29 +308,33 @@ def frames_at(t, B):
 
 def one_square(ax, t, B, a):
     g = frames_at(t, B)
-    draw_sq = B.q(0, 2.6, 1.8)
+    draw_sq = at(t, cue(B, 0, 'Take a square') - 0.2, 1.3)
     x, y = partial(np.append(CORN[:, 0], CORN[0, 0]), np.append(CORN[:, 1], CORN[0, 1]), draw_sq)
     if t < B.s(1):                                                 # many small places; we take one
-        ag = a * ease((t - 0.3) / 1.2) * (1 - B.q(0, 4.6, 1.8))
+        ag = a * (1 - B.q(0, 4.6, 1.8))
         for k in range(-6, 7):
             ax.plot([XL + k * S0] * 2, [YB - 30, YB + 30], color=GREY, lw=1.6, alpha=0.55 * ag, zorder=1)
             ax.plot([XL - 40, XL + 40], [YB + k * S0] * 2, color=GREY, lw=1.6, alpha=0.55 * ag, zorder=1)
     glow(ax, x, y, WHITE, a, lw=3.5, r=2)
-    t0, t1 = B.s(0) + 6.1, B.s(1) + 5.4                            # the first trip round
+    t0, t1 = cue(B, 0, 'around its') - 0.1, cue(B, 1, 'Come home') + 0.55      # the first trip round
+    left = cue(B, 1, 'That leftover') - 0.1
     lap = 4 * ease((t - t0) / (t1 - t0)) if t < t1 else 4.0
     home = ease((t - t1) / 0.8)
-    if B.on(2) and B.u(2) > 2.6:
-        lap = 4 * (((B.u(2) - 2.6) / 3.4) % 1.0)
+    if B.on(2):
+        lap = 4 * (((B.u(2) - 0.1) / 3.4) % 1.0)
     first = t < t1
-    da = ease((t - B.s(0) - 5.3) / 0.7)
+    da = at(t, cue(B, 0, 'carry') - 0.5, 0.7)
     acc = np.concatenate([[0], np.cumsum(RULE)])
     for k in range(4):
         dial(ax, *CORN[k], g[k], a * da)
     # the side rules, as wedges
     mid, out = (CORN + np.roll(CORN, -1, 0)) / 2, np.array([(0, -0.85), (0.95, 0), (0, 0.85), (-0.95, 0)])
     rule = RULE + np.roll(g, -1) - g
+    hot = math.exp(-((t - cue(B, 2, 'Every rule') - 0.4) / 0.45) ** 2) if B.on(2) else 0
     for k in range(4):
         ak = a * (ease((lap - k) / 0.5) if first else 1.0)
+        if hot > 0.02:
+            ax.add_patch(mp.Circle(mid[k] + out[k], 0.46 + 0.22 * hot, fill=False, ec=BLUE, lw=5 * hot, alpha=hot * a, zorder=3))
         px, py = mid[k] + out[k]
         ax.add_patch(mp.Circle((px, py), 0.46, fc='#121722', ec=DIM, lw=1.2, alpha=0.9 * ak, zorder=3))
         pie(ax, px, py, 0.40, math.pi / 2, math.pi / 2 + rule[k], BLUE, ak, fill=0.45, lw=2.4)
@@ -335,16 +352,19 @@ def one_square(ax, t, B, a):
         hand(ax, *CORN[0], UP0 + TOTAL + g[0], YELLOW, a * home, lw=3.8)
         pie(ax, *CORN[0], 0.50, UP0 + g[0], UP0 + g[0] + TOTAL * home, GOLD, a, fill=0.5, lw=3, zorder=4.5)
         # its copy moves inside: the field in the square
-        m = ease((t - t1 - 1.6) / 1.4)
+        m = at(t, left, 1.5)
+        gap = math.exp(-((t - cue(B, 1, 'may not match') - 0.5) / 0.5) ** 2) if t < left else 0
+        if gap > 0.02:
+            ax.add_patch(mp.Circle(CORN[0], 0.62 + 0.5 * gap, fill=False, ec=GOLD, lw=5 * gap, alpha=gap * a, zorder=6))
         c = CORN[0] + (CORN.mean(0) - CORN[0]) * m
         if m > 0:
             ax.add_patch(mp.Rectangle(CORN[0], S0, S0, fc=GOLD, alpha=0.13 * m * a, zorder=1))
-            pie(ax, c[0], c[1], 0.5 + 0.75 * m, UP0, UP0 + TOTAL, GOLD, a, fill=0.45, lw=4.5)
-            txt(ax, c[0], CORN[0][1] + 0.75, 'the field inside', a * ease((t - t1 - 2.8) / 0.8), size=24, color=GOLD, ha='center')
-    if B.on(2):
-        txt(ax, 13.6, 5.6, 'the corners turn', a * B.q(2, 2.6, 0.8), size=24, color=GREY, ha='center')
-        txt(ax, 13.6, 4.95, 'every rule changes', a * B.q(2, 5.2, 0.8), size=24, color=BLUE, ha='center')
-        txt(ax, 13.6, 4.3, "the loop's twist stays", a * B.q(2, 7.2, 0.8), size=24, color=GOLD, ha='center')
+            stay = sum(math.exp(-((t - cue(B, 2, w) - 0.35) / 0.4) ** 2) for w in ('the leftover', 'Only the')) if B.on(2) else 0
+            pie(ax, c[0], c[1], 0.5 + 0.75 * m + 0.35 * stay, UP0, UP0 + TOTAL, GOLD, a, fill=0.45 + 0.3 * min(1, stay), lw=4.5 + 2 * stay)
+            txt(ax, c[0], CORN[0][1] + 0.75, 'the field inside', a * at(t, cue(B, 1, 'the field inside') - 0.1), size=28, color=GOLD, ha='center')
+            real = at(t, cue(B, 2, 'Only the') - 0.1, 1.2) if B.on(2) else 0
+            if real > 0:                                           # only the loop is real
+                glow(ax, *partial(np.append(CORN[:, 0], CORN[0, 0]), np.append(CORN[:, 1], CORN[0, 1]), real), GOLD, a, lw=5, r=3, zorder=3.4)
 
 
 # --------------------------------------------------------------------------------------------------------- light and Yang–Mills
@@ -375,7 +395,10 @@ def book(ax, x, y, R, a, scale=1.0, zorder=6):
         ax.add_patch(mp.Polygon(q + [x, y], closed=True, fc=np.clip(c, 0, 1), ec='#0b0e16', lw=1.2, alpha=a, zorder=zorder))
 
 
-CUE3 = (2.2, 8.4, 14.3)                                            # beat 3: light sets off, the turn into space, the routes disagree
+def cue3(B):
+    """Beat 3: light sets off, it arrives, the turn into space, the books arrive, the routes disagree."""
+    c = lambda f: cue(B, 3, f) - B.s(3)
+    return c('For light') - 0.1, c('agree') + 0.1, c('it turns in three') - 0.5, c('There the routes') - 0.2, c('disagree') - 0.1
 
 
 def trail(ax, u, a):
@@ -387,8 +410,9 @@ def trail(ax, u, a):
 def two_routes(ax, t, B, a):
     """The same rule on both horizontal sides and the same on both vertical sides; two ways to the far corner."""
     c0, c1, c2, c3 = CORN
+    C3 = cue3(B)
     glow(ax, np.append(CORN[:, 0], c0[0]), np.append(CORN[:, 1], c0[1]), WHITE, 0.55 * a, lw=2.6, r=1)
-    sw = B.q(3, CUE3[1], 0.8)                                          # from the flat arrow to the turn in space
+    sw = B.q(3, C3[2], 0.8)                                          # from the flat arrow to the turn in space
     flat, space = a * (1 - sw), a * ease((sw - 0.5) / 0.5)
 
     def along(u, p, q, r):
@@ -396,14 +420,15 @@ def two_routes(ax, t, B, a):
 
     al, be = 1.15, 0.75                                            # the turn on both level sides, and on both upright sides
     for (x, y), v in zip((CORN + np.roll(CORN, -1, 0)) / 2 + np.array([(0, -0.85), (0.95, 0), (0, 0.85), (-0.95, 0)]), (al, be, al, be)):
-        q = flat * B.q(3, 0.5, 0.8)
+        q = flat * B.q(3, 0.0, 0.6)
+        if q > 0 and 0.4 < B.u(3) < 2.6:                            # the two pairs, one after the other
+            w = math.exp(-((B.u(3) - (0.9 if v == al else 1.7)) / 0.35) ** 2)
+            ax.add_patch(mp.Circle((x, y), 0.46 + 0.25 * w, fill=False, ec=WHITE if v == al else '#7f95cc', lw=5 * w, alpha=w * a, zorder=3))
         if q > 0:
             ax.add_patch(mp.Circle((x, y), 0.46, fc='#121722', ec=DIM, lw=1.2, alpha=0.9 * q, zorder=3))
             pie(ax, x, y, 0.40, math.pi / 2, math.pi / 2 + v, WHITE if v == al else '#7f95cc', q, fill=0.45, lw=2.4)
-    txt(ax, 13.8, 6.6, 'same rule on', a * B.q(3, 0.5, 0.8), size=24, color=GREY, ha='center')
-    txt(ax, 13.8, 6.05, 'opposite sides', a * B.q(3, 0.5, 0.8), size=24, color=GREY, ha='center')
     if flat > 0:
-        u = B.q(3, CUE3[0], 4.4)
+        u = min(1.0, max(0.0, (B.u(3) - C3[0]) / (C3[1] - C3[0])))
         trail(ax, u, flat)
         for via, col, lab in ((c1, GOLD, 0), (c3, BLUE, 1)):
             g1, g2 = (al, be) if via is c1 else (be, al)
@@ -411,12 +436,12 @@ def two_routes(ax, t, B, a):
             p = along(u, c0, via, c2)
             ax.add_patch(mp.Circle(p, 0.66, fc=BG, ec=col, lw=1.6, alpha=0.8 * flat, zorder=5))
             hand(ax, p[0], p[1], ang, col, flat, r=0.62 if lab == 0 else 0.44, lw=5.5 if lab == 0 else 3.2, zorder=6 + 0.2 * lab)
-        txt(ax, 13.8, 5.2, 'light:', flat * B.q(3, CUE3[0], 0.6), size=26, color=WHITE, ha='center')
-        txt(ax, 13.8, 4.55, 'the routes agree', flat * B.q(3, CUE3[0] + 4.6, 0.6), size=24, color=GREY, ha='center')
+        txt(ax, 13.6, 4.9, 'light', flat * B.q(3, C3[0], 0.6), size=32, color=WHITE, ha='center')
+        txt(ax, 13.6, 4.15, 'the routes agree', flat * B.q(3, C3[1] - 0.4, 0.5), size=26, color=GREY, ha='center')
     if space > 0:
-        u = B.q(3, CUE3[1] + 0.8, 5.0)
+        u = min(1.0, max(0.0, (B.u(3) - C3[2] - 0.7) / (C3[3] - C3[2] - 0.5)))
         q = math.pi / 2
-        e = ease((B.u(3) - CUE3[2]) / 0.7)
+        e = ease((B.u(3) - C3[4]) / 0.7)
         trail(ax, u, space)
         # gold: horizontal rule first, then vertical; blue: the other way
         RA = turn(1, q * max(0, 2 * u - 1)) @ turn(0, q * min(1, 2 * u))
@@ -429,17 +454,22 @@ def two_routes(ax, t, B, a):
             book(ax, p[0], p[1], R, space, 0.98)
         if u < 0.02:
             book(ax, c0[0], c0[1], np.eye(3), space, 0.98)
-        txt(ax, 13.8, 4.2, 'Yang–Mills:', space, size=26, color=WHITE, ha='center')
-        txt(ax, 13.8, 3.55, 'they disagree', a * e, size=24, color=GOLD, ha='center')
+        txt(ax, 13.6, 4.9, 'Yang–Mills', space, size=32, color=WHITE, ha='center')
+        txt(ax, 13.6, 4.15, 'they disagree', a * e, size=26, color=GOLD, ha='center')
         if e > 0:
             ax.add_patch(mp.Rectangle(c0, S0, S0, fc=GOLD, alpha=0.13 * e * a, zorder=1))
-            m = CORN.mean(0)
-            tt = np.linspace(0, 1.7 * math.pi, 60) + 0.8 * t
-            glow(ax, m[0] + 0.85 * np.cos(tt), m[1] + 0.85 * np.sin(tt), GOLD, a * e, lw=4, r=2)
-            k = tt[-1]
-            arrow(ax, m[0] + 0.85 * math.cos(k - 0.1), m[1] + 0.85 * math.sin(k - 0.1), m[0] + 0.85 * math.cos(k + 0.12),
-                  m[1] + 0.85 * math.sin(k + 0.12), a * e, GOLD, lw=4, head=26)
-            txt(ax, m[0], CORN[0][1] + 0.85, 'more field', a * e, size=24, color=GOLD, ha='center')
+            m = CORN.mean(0) + np.array([0, 0.25])
+            grow = at(t, cue(B, 3, 'stirs up') - 0.2, 1.6)                 # field that makes more field: one whirl, then more round it
+            for n, r in enumerate((0.55, 1.0, 1.45)):
+                q = a * e * (1.0 if n == 0 else ease(2 * grow - 0.6 * (n - 1)))
+                if q <= 0:
+                    continue
+                tt = np.linspace(0, 1.6 * math.pi, 60) + (2.6 - 0.5 * n) * t + 2.0 * n
+                glow(ax, m[0] + r * np.cos(tt), m[1] + r * np.sin(tt), GOLD, q, lw=4.5, r=2)
+                k = tt[-1]
+                arrow(ax, m[0] + r * math.cos(k - 0.06 / r), m[1] + r * math.sin(k - 0.06 / r), m[0] + r * math.cos(k + 0.14 / r),
+                      m[1] + r * math.sin(k + 0.14 / r), q, GOLD, lw=4, head=24)
+            txt(ax, m[0], CORN[0][1] + 0.38, 'more field', a * grow, size=26, color=GOLD, ha='center')
 
 
 # -------------------------------------------------------------------------------------------------------------- the pull
@@ -507,21 +537,22 @@ def pull_plot(ax, t, B, a):
     D = data()
     arrow(ax, PX, PY, PX + PW + 0.35, PY, a, GREY, lw=1.8, head=13)
     arrow(ax, PX, PY, PX, PY + PH + 0.35, a, GREY, lw=1.8, head=13)
-    txt(ax, PX + PW / 2, PY - 0.42, 'distance between the charges', a, size=20, color=GREY, ha='center')
-    ax.text(PX - 0.35, PY + PH / 2, "pull, against light's law", color=GREY, fontsize=20, rotation=90, ha='center', va='center', alpha=a)
-    txt(ax, 15.4, 8.45, 'simulated: SU(2), no quarks', a, size=18, color=GREY, ha='right')
-    txt(ax, 15.4, 8.08, "each grid's scale matched at one point", a, size=18, color=GREY, ha='right')
+    txt(ax, PX + PW / 2, PY - 0.48, 'distance between the charges', a, size=24, color=GREY, ha='center')
+    ax.text(PX - 0.35, PY + PH / 2, "pull, against light's law", color=GREY, fontsize=24, rotation=90, ha='center', va='center', alpha=a)
+    txt(ax, 15.4, 8.45, 'simulated: SU(2), no quarks', a, size=20, color=GREY, ha='right')
+    txt(ax, 15.4, 8.08, "each grid's scale matched at one point", a, size=20, color=GREY, ha='right')
     c, p, s = pull_fit()
     r = np.linspace(0.02, RMAX * 0.985, 200)
     y = c * r ** p + s * r ** 2
     keep = y < YMAX * 1.02
-    fr = B.q(6, 6.6, 1.8)
+    gridc = [cue(B, 6, 'Coarse') - 0.2, cue(B, 6, 'finer,') - 0.2, cue(B, 6, 'finer still') - 0.2]
+    fr = at(t, cue(B, 6, 'land on') - 0.3, 1.8)
     X, Y = partial(*plot_xy(r[keep], y[keep]), fr)
     if fr > 0:
         glow(ax, X, Y, YELLOW, 0.8 * a, lw=2.6, r=2, zorder=2)
     for k, lab in enumerate(('coarse', 'finer', 'finer still')):
         x, yy, e, sz = D[f'r{k}'], D[f'y{k}'], D[f'e{k}'], float(D[f's{k}'])
-        st = (3.6, 4.7, 5.7)[k]
+        st = gridc[k] - B.s(6)
         for i in range(len(x)):
             q = B.q(6, st + 0.09 * i, 0.5)
             if q <= 0 or yy[i] > YMAX or x[i] > RMAX:
@@ -535,8 +566,8 @@ def pull_plot(ax, t, B, a):
         la = a * B.q(6, st, 0.5) * (1 - B.q(7, 0.0, 0.8))
         if la > 0:
             h = 0.5 * PW * sz / RMAX * 0.55
-            ax.add_patch(mp.Rectangle((9.75 - h, 7.0 - 0.62 * k - h), 2 * h, 2 * h, fc=SHADE[k], alpha=la))
-            txt(ax, 10.2, 7.0 - 0.62 * k, lab, la, size=22, color=SHADE[k])
+            ax.add_patch(mp.Rectangle((9.85 - h, 7.0 - 0.80 * k - h), 2 * h, 2 * h, fc=SHADE[k], alpha=la))
+            txt(ax, 10.45, 7.0 - 0.80 * k, lab, la, size=26, color=SHADE[k])
 
 
 def separation(t, B):
@@ -545,7 +576,9 @@ def separation(t, B):
         return 0.75 + 0.35 * math.sin(1.1 * (t - B.s(6)))
     u = B.u(7)
     s0 = 0.75 + 0.35 * math.sin(1.1 * (B.s(7) - B.s(6)))
-    return keyed(u, [(0.0, s0), (0.8, s0), (2.4, 0.22), (3.9, 0.22), (8.0, 1.45), (60, 1.45)])
+    near, far, tube = cue(B, 7, 'the pull goes') - B.s(7), cue(B, 7, 'Far apart') - B.s(7), cue(B, 7, 'spread out') - B.s(7)
+    r = keyed(u, [(0.0, s0), (0.2, s0), (near + 0.9, 0.22), (far - 0.1, 0.22), (tube, 1.45), (60, 1.45)])
+    return r - (0.16 * (1 - math.cos(1.1 * (u - tube))) if u > tube else 0)
 
 
 def draw(fig, t, B):
@@ -554,7 +587,7 @@ def draw(fig, t, B):
     # one square, then the two routes, then the grid it belongs to
     F0 = np.array([XL - S0, YB - S0])                              # the field's lower left corner: our square is its tile (1, 1)
     FS = 4 * S0
-    view = keyed(t, [(0, (8.0, 4.2, 24.0)), (0.8, (8.0, 4.2, 24.0)), (B.s(0) + 4.6, (8.0, 4.2, 7.9)), (B.s(1), (8.0, 4.2, 7.9)), (B.s(2), (9.0, 4.3, 8.6)), (b4 - 0.2, (9.0, 4.3, 8.6)),
+    view = keyed(t, [(0, (8.0, 4.2, 24.0)), (0.8, (8.0, 4.2, 24.0)), (B.s(0) + 4.6, (8.0, 4.2, 7.9)), (B.s(3) - 0.1, (8.0, 4.2, 7.6)), (B.s(3) + 1.6, (9.0, 4.3, 8.6)), (b4 - 0.2, (9.0, 4.3, 8.6)),
                      (b4 + 3.2, (F0[0] + FS / 2 + 6.4, F0[1] + FS / 2 - 0.25, 20.0)), (B.s(6), (F0[0] + FS / 2 + 6.4, F0[1] + FS / 2 - 0.25, 20.0)),
                      (B.s(6) + 1.2, (F0[0] + FS / 2 + 10.4, F0[1] + FS / 2 - 0.2, 24.0))])
     ax = cam(fig, *view)
@@ -567,26 +600,38 @@ def draw(fig, t, B):
     if B.on(4) and not (B.on(7) and B.u(7) > 1.0):
         af = B.q(4, 0.3, 1.4) * (1 - B.q(7, 0.0, 0.9)) * (1 - 0.72 * B.q(6, 0.0, 1.0))
         L5 = B.e(5) - B.s(5)
-        marks = [(B.s(5) + 0.6, 1), (B.s(5) + 0.30 * L5, 2), (B.s(5) + 0.55 * L5, 3)]
+        marks = [(B.s(5) + 0.35, 1), (cue(B, 5, 'each one') - 0.1, 2), (cue(B, 5, 'as the grid') - 0.2, 3)]
         lev = 0
         for tm, k in marks:
             if t >= tm:
                 lev = k
         if B.on(6):
-            lev = 1 + (B.u(6) > 4.7) + (B.u(6) > 5.7)
+            lev = 1 + (t > cue(B, 6, 'finer,') - 0.2) + (t > cue(B, 6, 'finer still') - 0.2)
         tw = t - b4
         last = [tm for tm, k in marks if k == lev]
         cross = ease((t - last[0]) / 0.7) if last and not B.on(6) else 1.0
         if cross < 1:
             tiles(ax, twists(LEVELS[lev - 1], tw), F0[0], F0[1], FS, af, zorder=1)
         tiles(ax, twists(LEVELS[lev], tw), F0[0], F0[1], FS, af * cross, zorder=1.5)
+        big, small_ = cue(B, 5, 'every big') - 0.1, cue(B, 5, 'small ones') - 0.1
+        q = at(t, big, 0.5) * (1 - at(t, cue(B, 5, 'The question') + 0.3, 0.6))
+        if q > 0:                                                  # one big square, and the small ones it is made of
+            o, S = F0 + FS / 4 * np.array([1, 2]), FS / 4
+            n = LEVELS[lev] // 4
+            for i in range(n):
+                for j in range(n):
+                    w = at(t, small_ + 0.9 * (i + j * n) / (n * n), 0.25)
+                    if w > 0:
+                        ax.add_patch(mp.Rectangle(o + S / n * np.array([i, j]), S / n, S / n, fill=False, ec=WHITE, lw=3, alpha=q * w, zorder=2.5))
+            ax.add_patch(mp.Rectangle(o, S, S, fill=False, ec=YELLOW, lw=6, alpha=q, zorder=2.6))
         # what the colours mean, and how many squares have which twist
         ah = B.q(4, 3.4, 1.0) * (1 - B.q(6, 0.0, 0.7))
         if ah > 0:
             histogram(top, lev, cross, ah, B)
     if B.on(6):
         ap = B.q(6, 0.4, 0.9) * (1 - B.q(9, 0.0, 0.9))
-        pull_plot(top, t, B, ap)
+        dim8 = 1 - 0.62 * at(t, cue(B, 8, 'The new proof') - 0.2, 0.8)              # the plot steps back when the proof is spoken of
+        pull_plot(top, t, B, ap * dim8)
         r = separation(t, B)
         d = 0.5 + 3.5 * r
         a6 = B.q(6, 0.5, 0.8) * (1 - B.q(7, 0.0, 0.8))
@@ -599,28 +644,46 @@ def draw(fig, t, B):
         if B.on(7):
             a7 = B.q(7, 0.3, 0.9) * (1 - B.q(9, 0.0, 0.9))
             X, Y = plot_xy(r, c * r ** p + s * r ** 2)
-            glowdot(top, X, Y, WHITE, a7, ms=13)
+            glowdot(top, X, Y, WHITE, a7 * dim8, ms=13)
             # light on the same axes: a flat line
             fl = B.q(7, 0.2, 1.4)
             if fl > 0:
                 x, y = partial(*plot_xy([0, RMAX * 0.97], [0.62, 0.62]), fl)
-                top.plot(x, y, color='#e8e4c8', lw=2.6, ls=(0, (5, 3)), alpha=0.9 * a7, zorder=2)
+                top.plot(x, y, color='#e8e4c8', lw=2.6, ls=(0, (5, 3)), alpha=0.9 * a7 * dim8, zorder=2)
                 Xl, Yl = plot_xy(r, 0.62)
-                top.plot([Xl], [Yl], 'o', ms=9, color='#e8e4c8', alpha=a7 * fl)
-                txt(top, PX + PW - 0.05, Yl - 0.35, 'light', a7 * fl, size=22, color='#e8e4c8', ha='right')
+                top.plot([Xl], [Yl], 'o', ms=9, color='#e8e4c8', alpha=a7 * fl * dim8)
+                txt(top, PX + PW - 0.05, Yl - 0.35, 'light', a7 * fl * dim8, size=24, color='#e8e4c8', ha='right')
             low = 1 - B.q(8, 0.0, 0.8)
             draw_pair(top, 4.3, 5.35 - 0.3 * low, d * 1.05, a7, 'tube', t)
             draw_pair(top, 4.3, 1.95, d * 1.05, a7 * low, 'light', t)
-            txt(top, 4.3, 6.75, 'Yang–Mills', a7, size=24, color=YELLOW, ha='center')
-            txt(top, 4.3, 3.75, 'light', a7 * low, size=24, color='#e8e4c8', ha='center')
-            txt(top, 0.6, 8.3, 'field lines: schematic', a7 * B.q(7, 1.0, 1.0), size=18, color=GREY)
+            txt(top, 4.3, 6.75, 'Yang–Mills', a7, size=28, color=YELLOW, ha='center')
+            txt(top, 4.3, 3.75, 'light', a7 * low, size=28, color='#e8e4c8', ha='center')
+            txt(top, 0.6, 8.3, 'field lines: schematic', a7 * B.q(7, 1.0, 1.0), size=20, color=GREY)
         if B.on(8):
             a8 = 1 - B.q(9, 0.0, 0.9)
-            q = B.q(8, 4.5, 1.0) * a8
-            txt(top, 0.95, 3.35, 'the limit exists', q, size=26, color=GREEN)
-            txt(top, 0.95, 2.70, 'the coupling fades up close', B.q(8, 6.9, 1.0) * a8, size=26, color=GREEN)
-            q = B.q(8, 8.9, 1.0) * a8
-            txt(top, 0.95, 1.95, 'the tube, and the mass gap: open', q, size=26, color=RED)
+            new, fade_, open_ = cue(B, 8, 'The new proof') - 0.2, cue(B, 8, 'a coupling') - 0.1, cue(B, 8, 'The tube') - 0.1
+            q = at(t, new, 0.7) * a8
+            if q > 0:                                              # what is proved: a grid that can be cut finer without end
+                n = max(0.0, (t - new - 0.5) / 0.8)
+                for k in range(0, 7):
+                    f = ease(n - k) if k else 1.0
+                    if f <= 0:
+                        continue
+                    m = 2 ** (k + 1)
+                    for i in range(m + 1):
+                        if k and i % 2 == 0:
+                            continue
+                        v = 2.5 * i / m
+                        top.plot([1.0 + v] * 2, [1.15, 1.15 + 2.5 * f], color=GREEN, lw=max(0.5, 2.6 - 0.5 * k), alpha=0.85 * q, zorder=3)
+                        top.plot([1.0, 1.0 + 2.5 * f], [1.15 + v] * 2, color=GREEN, lw=max(0.5, 2.6 - 0.5 * k), alpha=0.85 * q, zorder=3)
+            txt(top, 3.95, 3.05, 'the limit exists', at(t, cue(B, 8, 'the limit') - 0.1) * a8, size=30, color=GREEN)
+            txt(top, 3.95, 2.20, 'its coupling fades', at(t, fade_) * a8, size=26, color=GREEN)
+            txt(top, 3.95, 1.70, 'up close', at(t, fade_) * a8, size=26, color=GREEN)
+            q = at(t, open_, 0.6) * a8
+            if q > 0:
+                top.add_patch(mp.FancyBboxPatch((4.3 - 0.525 * d - 0.45, 5.05 - 0.35), 1.05 * d + 0.9, 1.3, boxstyle='round,pad=0.1,rounding_size=0.4', fill=False, ec=RED, lw=3,
+                                                ls=(0, (5, 4)), alpha=q * (0.75 + 0.25 * math.sin(5 * t)), zorder=6))
+            txt(top, 4.3, 4.20, 'the tube, and the mass gap: open', q, size=28, color=RED, ha='center')
     if B.on(9):
         whirl(top, t, B)
 
@@ -639,16 +702,16 @@ def histogram(ax, lev, cross, a, B):
     ax.plot([x0, x0 + w], [y0 - 0.03] * 2, color=GREY, lw=1.6, alpha=a)
     for f in (0.12, 0.5, 0.88):
         pie(ax, x0 + f * w, y0 - 0.72, 0.44, 0.0, f * math.pi, WHITE, a, fill=0.35, lw=2.2, tip=False)
-    txt(ax, x0, y0 - 1.42, 'calm', a, size=20, color=GREY)
-    txt(ax, x0 + w, y0 - 1.42, 'wild', a, size=20, color=GREY, ha='right')
-    txt(ax, x0 + w / 2, y0 + hh + 1.25, 'twist of each square', a, size=24, color=WHITE, ha='center')
-    txt(ax, x0 + w / 2, y0 + hh + 0.68, 'simulated, one slice of a 4D grid', a, size=18, color=GREY, ha='center')
+    txt(ax, x0, y0 - 1.45, 'calm', a, size=26, color=GREY)
+    txt(ax, x0 + w, y0 - 1.45, 'wild', a, size=26, color=GREY, ha='right')
+    txt(ax, x0 + w / 2, y0 + hh + 1.25, 'twist of each square', a, size=28, color=WHITE, ha='center')
+    txt(ax, x0 + w / 2, y0 + hh + 0.68, 'simulated, one slice of a 4D grid', a, size=22, color=GREY, ha='center')
 
 
 def whirl(ax, t, B):
     """A square loop of arrows rounds off into a whirlpool."""
-    a = B.q(9, 0.5, 0.9)
-    m = B.q(9, 1.6, 2.2)
+    a = B.q(9, 0.2, 0.8)
+    m = at(t, cue(B, 9, 'is also') - 0.3, 2.0)
     u = np.linspace(0, 1, 401)
     s = 4 * u
     k = np.minimum(3, s.astype(int))

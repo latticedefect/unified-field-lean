@@ -15,8 +15,11 @@ Claims:
 - the rows of places are a drawing of the idea, not data -> schematic drawing
 Changed from the last cut: the ring of six icons with threads and a question mark asserted a link and showed nothing; now the six moving
 pictures themselves come back, and the shared shape is drawn out of them.
+Refined 26 December: timed on the words; six places to a row, large enough to read on a phone; the row being spoken of is the one that is lit;
+starts on the six frames the section before ends on.
 """
 from kit import *
+from engine import cue as word_at
 import clips
 
 TITLE = 'The question'
@@ -27,85 +30,107 @@ BEATS = [
     ("Look at how each one is asked. The primes come in one at a time. A sum of powers is taken apart prime by prime. A curve's points are "
      "counted at each prime in turn. The force is built up from one little square at a time, and a flow is followed parcel by parcel.", 0.5),
     ("What we want to know is always about the whole thing. What we can measure is always one place at a time.", 0.8),
-    ("So the real question is what the places owe each other. If something changes at one of them, what has to give at the others?", 1.4),
+    ("So the real question is what the places owe each other. If something changes at one of them, what has to give at the others?", 0.7),
     "That turns out to be what the proofs are about. Let's open them.",
 ]
 # section, beat, from second, to second, frames; the row of places it becomes; colour
-CLIPS = [(('p1_riemann', 4, 1.0, 6.0, 40), 'primes', BLUE), (('p1_abc', 2, 1.0, 6.0, 40), 'primes', TEAL),
-         (('p1_abc', 4, 1.0, 6.0, 40), 'primes', GOLD), (('p1_bsd', 2, 1.0, 6.0, 40), 'primes', GREEN),
-         (('p1_yangmills', 2, 1.0, 6.0, 40), 'squares', PURPLE), (('p1_fluids', 2, 1.0, 6.0, 40), 'parcels', RED)]
-P = [2, 3, 5, 7, 11, 13, 17, 19, 23]
+CLIPS = [(('p1_riemann', 4, 1.0, 6.0, 40), 'primes', BLUE), (('p1_abc', 2, 4.0, 9.0, 40), 'primes', TEAL),
+         (('p1_abc', 4, 3.0, 5.6, 24), 'primes', GOLD), (('p1_bsd', 2, 1.0, 6.0, 40), 'primes', GREEN),
+         (('p1_yangmills', 2, 1.0, 6.0, 40), 'squares', PURPLE), (('p1_fluids', 7, 9.0, 16.0, 40), 'parcels', RED)]
+P = [2, 3, 5, 7, 11, 13]
+NAMES = ['the primes', 'sums of', 'powers', 'points on', 'the strong', 'and water']                  # beat 0: the words that call each picture up
+ROWS = ['The primes', 'A sum of', 'taken apart', "A curve's", 'The force', 'and a flow']                # beat 2: the words that open each row
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice says `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    return ease((t - t0) / d)
 
 
 def prepare(work):
     clips.ensure(work, [c for c, _, _ in CLIPS])
 
 
+def place(ax, kind, col, k, x, y, r, a, t):
+    """One place of a row: a prime, a little square with its twist, a parcel of fluid."""
+    if a <= 0:
+        return
+    if kind == 'primes':
+        ax.add_patch(mp.Circle((x, y), r, facecolor=mix(BG, col, 0.30), edgecolor=col, lw=2.4, alpha=a))
+        ax.text(x, y - 0.02, str(P[k]), color=WHITE, fontsize=25, ha='center', va='center', alpha=a)
+    elif kind == 'squares':
+        th = 0.9 * math.sin(1.4 * t + 1.7 * k)
+        ax.add_patch(mp.Rectangle((x - r, y - r), 2 * r, 2 * r, facecolor=mix(BG, col, 0.30), edgecolor=col, lw=2.4, alpha=a))
+        arrow(ax, x - 0.65 * r * math.cos(th), y - 0.65 * r * math.sin(th), x + 0.75 * r * math.cos(th), y + 0.75 * r * math.sin(th), a, WHITE, lw=2.6, head=15)
+    else:
+        u = np.linspace(0, 2 * math.pi * 1.6, 60)
+        q = 0.05 + (r - 0.05) * u / u[-1]
+        ax.plot(x + q * np.cos(u + 1.9 * t + k), y + q * np.sin(u + 1.9 * t + k), color=col, lw=2.8, alpha=a)
+
+
 def draw(fig, t, B):
     ax = cam(fig)
-    sh = ease((t - B.s(2)) / 1.6) if B.on(2) else 0.0           # the pictures move to the left and shrink
-    whole = B.q(3, 0.3, 1.6)
-    push = B.q(4, 1.2, 1.6)
-    beam = B.q(4, 5.2, 2.0)
+    sh = at(t, B.s(2) - 0.2, 1.5)                                # the pictures move to the left and shrink
+    whole, local = at(t, cue(B, 3, 'the whole') - 0.2, 0.9), at(t, cue(B, 3, 'one place') - 0.2, 0.7)
+    owe, change, give_ = cue(B, 4, 'owe each') - 0.3, cue(B, 4, 'changes at') - 0.2, cue(B, 4, 'what has') - 0.1
+    beam = at(t, cue(B, 4, 'If something') - 0.5, 1.2)
+    check, chance = cue(B, 1, 'one of them') - 0.1, cue(B, 1, 'a coincidence') - 0.3
+    lone = at(t, check, 0.5) * (1 - at(t, chance - 0.4, 0.5))
+    starts = [cue(B, 2, f) - 0.1 for f in ROWS]
     for i, (spec, kind, col) in enumerate(CLIPS):
-        gx, gy = 2.95 + 5.05 * (i % 3), 6.35 - 3.35 * (i // 3)
-        ry = 8.0 - 1.24 * i
+        gx, gy, ry = 2.95 + 5.05 * (i % 3), 6.35 - 3.35 * (i // 3), 7.95 - 1.27 * i
         cx, cy, w = lerp(gx, 1.75, sh), lerp(gy, ry, sh), lerp(4.85, 1.95, sh)
         gone = 1 - beam
-        a = B.q(0, 0.5 + 0.75 * i, 0.9) * gone
-        clips.tile(ax, clips.clip(*spec), t + 1.3 * i, cx, cy, w, a, border=mix(BG, col, 0.75))
+        called = at(t, cue(B, 0, NAMES[i]) - 0.15, 0.5)
+        flash = math.exp(-((t - cue(B, 0, NAMES[i]) - 0.25) / 0.35) ** 2)
+        both = math.exp(-((t - chance - 0.35 - 0.12 * i) / 0.3) ** 2)          # is that a coincidence?
+        dim = 1 - 0.65 * lone * (i != 5)
+        clips.tile(ax, clips.clip(*spec), t + 1.3 * i, cx, cy, w, (called if i < 5 else 0.45 + 0.55 * called) * gone * dim)
+        h = w * 9 / 16
+        ax.add_patch(mp.FancyBboxPatch((cx - w / 2, cy - h / 2), w, h, boxstyle='round,pad=0,rounding_size=0.12', fill=False,
+                                       ec=mix(mix(BG, col, 0.75), WHITE, 0.6 * max(flash, both)), lw=2 + 5 * max(flash, both, 0.6 * lone * (i == 5)), alpha=gone * dim, zorder=2.1))
+        if i == 5:
+            c = gone * (1 - ease(2 * sh))
+            txt(ax, cx, cy - 0.375 * h, 'claimed', c, size=26, color=RED, ha='center', slide=0, zorder=4,
+                bbox=dict(boxstyle='round,pad=0.2', fc=BG, ec='none', alpha=0.85 * c))
         if not B.on(2):
             continue
-        for k in range(9):                                       # its places, one at a time
-            q = B.q(2, 1.6 + 1.75 * i + 0.13 * k, 0.5)
-            if q <= 0:
-                continue
-            x = 3.75 + 1.02 * k
-            y = ry
-            if whole > 0:                                        # and the whole they add up to
-                pulse = 0.5 + 0.5 * math.sin(2.4 * t - 0.7 * k - i)
-                x2 = lerp(x, x + 0.10 * pulse, whole)
-            else:
-                x2 = x
-            aa = q * (1 - beam)
-            if kind == 'primes':
-                ax.add_patch(mp.Circle((x2, y), 0.36 * ease_out(q), facecolor=mix(BG, col, 0.28), edgecolor=col, lw=2, alpha=aa))
-                ax.text(x2, y - 0.02, str(P[k]), color=WHITE, fontsize=17, ha='center', va='center', alpha=aa)
-            elif kind == 'squares':
-                th = 0.9 * math.sin(1.1 * t + 1.7 * k)
-                ax.add_patch(mp.Rectangle((x2 - 0.34, y - 0.34), 0.68, 0.68, facecolor=mix(BG, col, 0.28), edgecolor=col, lw=2, alpha=aa))
-                ax.plot([x2 - 0.22 * math.cos(th), x2 + 0.22 * math.cos(th)], [y - 0.22 * math.sin(th), y + 0.22 * math.sin(th)], color=WHITE,
-                        lw=2.4, alpha=aa)
-            else:
-                u = np.linspace(0, 2 * math.pi * 1.6, 60)
-                r = 0.05 + 0.30 * u / u[-1]
-                ax.plot(x2 + r * np.cos(u + 1.6 * t + k), y + r * np.sin(u + 1.6 * t + k), color=col, lw=2.2, alpha=aa)
+        after = at(t, starts[i + 1], 0.5) if i < 5 else 0.0                  # the row being spoken of is the bright one
+        lit = 1 - 0.55 * max(after, 0.0) * (1 - at(t, B.s(3) - 0.3))
+        for k in range(6):                                       # its places, one at a time
+            q = at(t, starts[i] + 0.20 * k, 0.4)
+            wave_ = 0.5 + 0.5 * math.sin(4.0 * t - 1.0 * k - 0.6 * i)
+            place(ax, kind, col, k, 4.0 + 1.5 * k, ry, 0.46 * ease_out(q) * (1 + 0.10 * local * wave_), q * gone * lit, t)
+            z = (t - owe - 0.10 * k - 0.05 * i) / 0.9                       # what the places owe each other
+            if k < 5 and z > 0 and gone > 0:
+                ax.add_patch(mp.FancyArrowPatch((4.0 + 1.5 * k, ry + 0.44), (5.5 + 1.5 * k, ry + 0.44), arrowstyle='<|-|>', mutation_scale=13, lw=2.2, color=YELLOW,
+                                                alpha=ease(2 * z) * gone * 0.9, connectionstyle='arc3,rad=-0.45', shrinkA=3, shrinkB=3, zorder=4))
         if whole > 0:
-            x = 14.45
-            glow(ax, np.linspace(12.5, 13.85, 20), np.full(20, ry), col, 0.6 * whole * (1 - beam), lw=2, r=2)
-            glowdot(ax, x, ry, col, whole * (1 - beam), ms=20 + 3 * math.sin(2 * t + i))
-    if whole > 0 and beam < 1:
-        txt(ax, 7.8, 0.72, 'one place at a time', whole * (1 - beam), size=24, color=GREY, ha='center')
-        txt(ax, 14.45, 0.72, 'the whole', whole * (1 - beam), size=24, color=GREY, ha='center')
-    # one row grows into a beam on a pivot: push one place and something else has to give
-    if B.on(4):
+            glow(ax, *partial([12.1, 13.75], [ry, ry], whole), col, 0.6 * whole * gone, lw=2.4, r=2)
+            glowdot(ax, 14.45, ry, col, at(t, cue(B, 3, 'the whole') + 0.3, 0.6) * gone, ms=22 + 5 * math.sin(2.6 * t + i))
+    txt(ax, 14.45, 0.72, 'the whole', whole * gone, size=28, color=WHITE, ha='center')
+    txt(ax, 7.75, 0.72, 'one place at a time', local * gone, size=28, color=WHITE, ha='center')
+    # one row becomes a beam on a pivot: change one place, and something else has to give
+    if beam > 0:
         g = beam
-        y0 = lerp(8.0 - 1.24 * 2, 4.9, ease(B.u(4) / 2.0))
-        if g > 0:
-            give = ease((t - B.s(4) - 7.6) / 3.0)                 # the others answer, and the beam comes level again
-            th = 0.17 * (1 - give) * ease((t - B.s(4) - 5.8) / 1.2)
-            cx, cy = 8.0, 4.7
-            ax.add_patch(mp.Polygon([(cx - 0.6, cy - 1.15), (cx + 0.6, cy - 1.15), (cx, cy)], closed=True, color=GREY, alpha=g))
-            L = 6.4
-            glow(ax, [cx - L * math.cos(th), cx + L * math.cos(th)], [cy - L * math.sin(th), cy + L * math.sin(th)], WHITE, g, lw=4, r=2)
-            for k in range(9):
-                s = -5.6 + 1.4 * k
-                x, y = cx + s * math.cos(th), cy + s * math.sin(th)
-                if k == 2:
-                    h = 1.5
-                    ax.add_patch(mp.Rectangle((x - 0.36, y + 0.03), 0.72, h, color=GOLD, alpha=0.9 * g))
-                ax.text(x, y - 0.45, str(P[k]) if k < 8 else '...', color=WHITE, fontsize=22, ha='center', va='top', alpha=g)
-                if k != 2:
-                    b = max(0.0, 0.10 + 0.16 * (k - 2) + 0.10 * math.sin(2.2 * t + 1.3 * k)) * give
-                    ax.add_patch(mp.Rectangle((x - 0.36, y + 0.03), 0.72, b, fill=False, ec=BLUE, lw=2.4, ls=(0, (3, 3)), alpha=0.85 * g * give))
-            txt(ax, 8.0, 7.6, 'what has to give?', g, size=34, color=YELLOW, ha='center')
+        answer = at(t, give_ + 0.6, 2.6)                          # the others answer, and the beam comes level again
+        th = 0.17 * (1 - answer) * at(t, change + 0.35, 0.9)
+        cx, cy = 8.0, 4.4
+        ax.add_patch(mp.Polygon([(cx - 0.6, cy - 1.15), (cx + 0.6, cy - 1.15), (cx, cy)], closed=True, color=GREY, alpha=g))
+        L = 6.5
+        glow(ax, [cx - L * math.cos(th), cx + L * math.cos(th)], [cy - L * math.sin(th), cy + L * math.sin(th)], WHITE, g, lw=5, r=2)
+        for k in range(8):
+            s = -5.6 + 1.6 * k
+            x, y = cx + s * math.cos(th), cy + s * math.sin(th)
+            ax.text(x, y - 0.5, str(P[k]) if k < 6 else ('17', '...')[k - 6], color=GOLD if k == 2 else WHITE, fontsize=28, ha='center', va='top', alpha=g)
+            if k == 2:
+                q = at(t, change, 0.6)
+                ax.add_patch(mp.Rectangle((x - 0.42, y + 0.04 + 1.6 * (1 - q)), 0.84, 1.7, color=GOLD, alpha=0.9 * g * q))
+            else:
+                b = max(0.0, 0.10 + 0.20 * (k - 2) + 0.12 * math.sin(2.6 * t + 1.3 * k)) * answer
+                ax.add_patch(mp.Rectangle((x - 0.42, y + 0.04), 0.84, b, fill=False, ec=BLUE, lw=3, ls=(0, (3, 2)), alpha=0.9 * g * answer))
+        txt(ax, 8.0, 7.5, 'what has to give?', g * at(t, give_), size=40, color=YELLOW, ha='center')

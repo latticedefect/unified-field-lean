@@ -72,6 +72,11 @@ Added to Part III the same evening, checked the same way:
   steps out of E eight at two, 135 of them, sort into four boosts, of which three move, and a hole in eight dimensions has three planes of spin; the plane adds one
   to both. The two counts are theorems; that both count the turning pairs of directions is classical.
 
-**Refined** (Part III so far). Every section was watched against its words: no picture stands still for more than about two seconds, labels are readable on a phone, each
+**Refined** (all three parts). Every section was watched against its words: no picture stands still for more than about two seconds, labels are readable on a phone, each
 section opens on the last picture of the one before, and the pictures start on the word. The voice is Siri, the Mac's system voice; `engine.py` finds the words by
 matching the stops of the text with the pauses of the recording (`cue`).
+The sentences that were reworded for it went to a second reader again, who found: *Beal*'s finite range is searched by computer except for three fourth powers, which
+are Fermat's; the second half of the *rank* proof is a separate proof, not the first run backwards; a *fair price* never charges a thing more than the dearest of a few
+fakes that add up to it, and "a few" matters (for one exact fake the strict statement is false); in *Yang–Mills* a question about the big grid is answered by the fine one
+averaged over the big pictures it can become, not by the same loop on the fine grid; the endings: the gap hangs on a threshold and is open, the fluid's claim does not end
+there, and the project's common form covers the zeros only over the whole numbers.

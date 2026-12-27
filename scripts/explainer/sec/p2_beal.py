@@ -25,22 +25,28 @@ Claims:
 - a flag is a primitive integer line alpha of a 2 x 2 unimodular matrix with a depth c, planted at a finite place -> Spectral.lean `Flag`
 - at p and level k, lying on the flag is lying in the lattice {z : p^k | cross z}, i.e. on the line of the torus (Z/p^k)^2
   -> Vendor/Whole/Dec24/SpectralShtuka/SpectralShtuka.lean `mem_flagLattice`, `fits_mem`; the depth is k log p, `flagMod_degChange`
-- the toy: 17^4 - 8^4 = 9 * 25 * 353; 17 - 8 = 9 steps to the line a = b, 17 + 8 = 25 steps to a = -b along the point's row -> computed
+- the toy: 17^4 - 8^4 = 9 * 25 * 353; the point (17, 8) is 17 - 8 = 9 steps along its row from the line a = b ("how far"), 17 + 8 = 25 from a = -b
+  -> computed
 - "every other line is a sum of those two": (a - b)^2 + (a + b)^2 = 2 (a^2 + b^2), here 9^2 + 25^2 = 2 * 353, 353 prime -> computed
 - the fourth roots of one are lines of Z^2: 1, -1 the axes, i, -i the diagonals; six lines for the hexagonal form a^2 + ab + b^2
   -> Cyclic/Directions.lean `short`, `long_square`, `long_hex`; for r = e^(it) the line turns by t/2 -> computed from `Shape.row`
 - a prime of the sum pins r to one line; a prime of the other two would cost, and is free at multiplicity >= 4 -> step 4 above; the beads of
   beat 6 (and of beats 0 and 8) are a schematic drawing, since no such triple exists
+- the root drawn at first is the real picture of it: -a^x/b^y lies half a turn round, a fourth root of it an eighth of a turn round -> computed for one ratio
 - the budget -> SpectralBound/Inequality.lean `inequality`, Cyclic/BridgeBounds.lean `Admissible.bound`, Cyclic/Global.lean `Global`; for fourth
   roots the size is log(sqrt U + sqrt V), about half of log T; one line's worth is a quarter of log T; one line alone: `total_depth`
 - what counts of p^m per copy: 0 at m = 1, 0.359, 0.4997, 0.546 at m = 2, 3, 4 -> `counted` below, the formula Cyclic/Local.lean `score` at
   q = 21/8, c = m, d = m - 1, averaged over a short and a long flag; 0.54638 for m >= 4 is Cyclic/FiberNumbers.lean `valid_four`
+- "some slack, worth less and less as the numbers grow": the grey block is the constant log(2)/2 + 2.020 of the next line, drawn in units of one line's
+  worth, which is a quarter of log T; so it shrinks as the size of the sum moves along the axis -> `expense_four`, computed
 - the seesaw: 0.54638 log T <= log(sqrt U + sqrt V) + 2.020, so T < 2^74 -> Cyclic/Rational.lean `c4`, `expense_four`; its tilt is computed
   from this formula, and that each of the four lines brings one line's worth holds up to a constant
 - the sums below 2^74 are searched by a verified finite computation -> Pair/Rectangles.lean `rectFour`; the case 4, 4, 4 is Mathlib's Fermat
 - signatures with a cube: the hexagonal grid (`c6`, `c3`) and descents (Fifth, TwoCubes, Edwards, Mordell, Klein), then finite checks -> Main.lean:31
 - the sample of beat 7: all coprime a > b >= 1, a <= 1000, odd primes only (the constant already pays for the prime two) -> `prepare`
 - 17 = 122 and 8 = 022 in base three, 103 = 10211 and 22 = 00211: the last digits agree as far as the power of three in a - b -> computed
+Refined 2026-12-26: every motion is timed on its word; the flags are planted as flags (prime on the beads, one bead of depth for each copy); the point is
+walked out and its steps counted; the slack of the wall is spoken; the seesaw tips and tips back with the size of the sum.
 Changed from the last cut: "every place of a cleverly chosen number system", "tilts must balance", "one flag tilts too far" -> the flags are
 lines with a depth; no single flag is at fault, all of them together exceed the budget; the field is Galois and totally complex (the notes said
 CM); the inequality leaves a finite range (below 2^74 for exponents >= 4) which is searched. The ring of eight parallelograms is replaced.
@@ -50,24 +56,53 @@ from functools import lru_cache
 import numpy as np
 import matplotlib.patches as mp
 from kit import *
+import importlib
+import engine
+from engine import cue as word_at
 
 TITLE = 'Beal: a plane has only two directions'
 BEATS = [
     "Suppose Beal fails. Three powers, all above the square, share no prime, and two of them add up to the third. What breaks?",
-    "Write it as a difference, and start with plain fourth powers. A difference of two fourth powers splits into factors, and the first two each say how far one point of the plane is from one line.",
-    ("Look through a single prime. It sees only remainders, so the plane wraps up into a doughnut. And there, the point lies exactly on the line.", 2.4),
-    ("That is a flag: this prime, this line, and a depth, one step for every copy of the prime. Another prime can pin the same point to another line.", 0.6),
+    "Write it as a difference, and start with plain fourth powers. It splits into factors. Now plot the two numbers as one point. "
+    "The first factor says how far it is from this line, the second, from that one.",
+    ("Look through a single prime. It sees only remainders, so the plane wraps up into a doughnut. And there, the point lies exactly on the line.", 0.6),
+    ("That is a flag: this prime, this line, and a depth, one step for every copy of the prime. Another prime can pin the same point to another line.", 0.2),
     "You can choose two of the lines as you like. But in a plane, every other line is a sum of those two. And adding scrambles primes.",
     "For other exponents, divide the two smaller powers and take a fourth root, in a number system big enough to hold it. "
     "The fourth roots of one play the part of the lines: the axes and the diagonals of a square grid.",
-    ("Now sort the primes. Every prime in the sum pins our root to one of those lines. Primes in the other two would charge a fee for taking a root. "
-     "But each of them is there at least four times, so the root comes free.", 0.4),
-    "And here is the wall the proof builds. Whatever the point, all its flags together, counting only repeats, go no deeper than about two lines' worth.",
-    ("A counterexample brings all four lines. Of each one, the proof can count a little more than half. And four of those are more than two.", 1.6),
-    ("So past a certain size none can exist, and below it a computer has checked them all. "
-     "Cubes go the same way on a hexagonal grid, with some classical help.", 0.6),
-    ("Notice what close meant here: agreeing in more and more digits, written in that prime. The next proof lives on exactly that.", 0.8),
+    "Now sort the primes. Every prime in the sum pins our root to one of those lines. Primes in the other two would charge a fee for taking a root. "
+    "But each of them is there at least four times, so the root comes free.",
+    "Here is the wall the proof builds. Whatever the point, all its flags together, counting only repeats, go no deeper than about two lines' worth.",
+    ("A counterexample brings all four lines. Of each one, the proof can count a little more than half. And four of those are more than two.", 0.2),
+    "There's some slack, worth less and less as the numbers grow. So past a certain size none can exist, and below it a computer has checked them all, but for "
+    "three fourth powers, which Fermat did by hand. "
+    "Cubes mostly go the same way, on a hexagonal grid, with some classical help.",
+    ("Notice what close meant here: agreeing in more and more digits, written in that prime. The next proof lives on exactly that.", 0.3),
 ]
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice reaches `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    return ease((t - t0) / d)
+
+
+def carry(fig, sid, t, d=1.1):
+    """The last picture of the section before, dissolving over the first d seconds of this one."""
+    if t >= d:
+        return
+    mod = importlib.import_module('sec.' + sid)
+    if hasattr(mod, 'prepare'):
+        mod.prepare(workdir())
+    st, en, tot, _ = engine.voice(mod.BEATS, workdir(), sid)
+    mod.draw(fig, tot - 0.45, engine.Beats(st, en, tot - 0.45))
+    for x in fig.axes:
+        x.set_zorder(x.get_zorder() - 100)
+    cam(fig, zorder=-50).add_patch(mp.Rectangle((-1, -1), 18, 11, color=BG, alpha=ease(t / d), lw=0))
+
 
 PC = {2: BLUE, 3: GOLD, 5: BLUE, 7: PINK}
 PALE = '#c4c8d4'
@@ -84,6 +119,22 @@ def bead(ax, x, y, p, r=0.3, a=1.0, c=None, z=6):
         s = str(p)
         ax.text(x, y - 0.03 * r, s, color=BG, fontsize=r * (62 if len(s) == 1 else 48 if len(s) == 2 else 36 if len(s) == 3 else 26), ha='center',
                 va='center', alpha=a, fontweight='bold', zorder=z + 0.1)
+
+
+def formula(ax, x, y, parts, a=1.0, size=30, ha='center', gap=0.0):
+    """Coloured pieces of mathtext on one baseline."""
+    if a <= 0:
+        return
+    rend, inv, ws = ax.figure.canvas.get_renderer(), ax.transData.inverted(), []
+    for s, _ in parts:
+        tt = ax.text(0, 0, s, fontsize=size, alpha=0)
+        bb = tt.get_window_extent(rend)
+        ws.append(inv.transform((bb.x1, 0))[0] - inv.transform((bb.x0, 0))[0])
+        tt.remove()
+    X = x - ((sum(ws) + gap * (len(ws) - 1)) / 2 if ha == 'center' else 0)
+    for (s, c), w in zip(parts, ws):
+        ax.text(X, y - 0.0055 * size, s, fontsize=size, color=c, alpha=min(1, a), ha='left', va='baseline')
+        X += w + gap
 
 
 def row_xy(n, cx, cy, r, gap=2.25):
@@ -149,110 +200,170 @@ def sample():
     return len(R), float(R[:, 2].max()), [(int(r[0]), int(r[1]), float(r[2])) for r in show]
 
 
+# ------------------------------------------------------------------------------------------------------ the flag, as an object
+
+def flag(ax, x, y, p, depth, col, a, t, pole=1.0, r=0.36, wave=1.0):
+    """A flag planted at (x, y): the prime is written on its beads, one bead of depth for each copy, and a pennant in the line's colour."""
+    if a <= 0 or pole <= 0:
+        return
+    H = 2.95 * pole
+    ax.plot([x, x], [y, y + H], color=WHITE, lw=3.2, alpha=a, zorder=8, solid_capstyle='round')
+    xs = np.linspace(0, 1.25, 30)
+    wv = 0.10 * np.sin(5 * xs - 5 * t) * xs * wave
+    f = ease((pole - 0.5) / 0.5)
+    if f > 0:
+        ax.fill_between(x + xs * f, y + H + wv, y + H - 0.78 + wv, color=col, alpha=0.95 * a * f, lw=0, zorder=8)
+    for k in range(int(math.ceil(depth))):
+        g = ease(min(1.0, depth - k))
+        bead(ax, x, lerp(y + H - 0.4, y + 0.60 + 0.78 * k, g), p, r, a * min(1, 3 * g), c=col, z=9 + 0.2 * k)
+
+
 # ---------------------------------------------------------------------------------------------------- beat 0: the suspects
 
+TOWERS = [(4, 2, TEAL, r'$a^{\,x}$'), (5, 2, PURPLE, r'$b^{\,y}$'), (4, 4, PINK, r'$c^{\,z}$')]      # columns = exponent, rows = primes (schematic)
+SLOT = (3.1, 8.0, 12.9)
+
+
 def scene_suspect(ax, t, B):
-    a = B.win(0, 0, 0.6)
-    if a <= 0:
+    """Three towers of beads; no colour shared; two add up to the third; then the sum is rearranged into a difference."""
+    t1 = cue(B, 1, 'and start')
+    if t > t1 + 0.9:
         return
-    # three towers: x, y, z equal columns, no colour shared (schematic)
-    specs = [(3.0, 4, 2, TEAL), (7.6, 5, 2, PURPLE), (12.6, 4, 4, PINK)]
-    r = 0.27
-    for g, (cx, e, h, c) in enumerate(specs):
+    out = 1 - at(t, t1 - 0.1, 0.8)
+    swap = at(t, cue(B, 1, 'Write it') - 0.1, 1.1)
+    r = 0.33
+    c3, cs, ca, cp = cue(B, 0, 'Three'), cue(B, 0, 'share no'), cue(B, 0, 'two of them'), cue(B, 0, 'all above')
+    w = max(0.0, t - cue(B, 0, 'What') + 0.1)                             # what breaks?
+    shake = 0.10 * math.sin(21 * w) * math.exp(-2.0 * w) * (1 - swap)
+    for g, (e, h, c, lab) in enumerate(TOWERS):
+        cx = SLOT[g]
+        ty = 0.0
+        if g != 1:                                                      # a and c change places: a^x = c^z - b^y read from the left
+            cx = lerp(SLOT[g], SLOT[2 - g], swap)
+            ty = (1.4 if g == 0 else 2.2) * math.sin(math.pi * swap) * (1 if g == 2 else -0.0)
+        ap0 = at(t, c3 - 0.15 + 0.32 * g, 0.7)
+        pulse = 1 + 0.22 * math.sin(math.pi * min(1.0, max(0.0, (t - cs - 0.35 * g) / 0.55)))      # each tower's own primes, in turn
         for i in range(e):
+            exp_ = math.sin(math.pi * min(1.0, max(0.0, (t - cp - 0.16 * i) / 0.5)))              # above the square: count the columns
             for k in range(h):
-                ap = stagger(B.q(0, 0.2 + 0.7 * g, 1.4), i * h + k, e * h, 0.7)
+                ap = stagger((t - (c3 - 0.15 + 0.32 * g)) / 1.1, i * h + k, e * h, 0.7)
                 cc = c if k % 2 == 0 else mix(c, WHITE, 0.45)
-                bead(ax, cx + (i - (e - 1) / 2) * 2.55 * r, 3.5 + 2.2 * r * k + 0.6 * (1 - ap), 0, r, a * ap, c=cc)
-        txt(ax, cx, 2.2, (r'$a^{\,x}$', r'$b^{\,y}$', r'$c^{\,z}$')[g], a * B.q(0, 0.2 + 0.7 * g, 0.7), size=50, ha='center', va='baseline')
-    for x, s in ((5.2, '+'), (10.3, '=')):
-        txt(ax, x, 2.2, s, a * B.q(0, 0.9, 0.7), size=44, color=GREY, ha='center', va='baseline')
-    txt(ax, 8.0, 7.1, 'no prime in common', a * B.q(0, 3.0, 0.8), size=30, color=RED, ha='center')
-    txt(ax, 15.4, 0.95, 'schematic', a, size=14, color=DIM, ha='right')
+                bead(ax, cx + shake * (1 if g < 2 else -1.6) + (i - (e - 1) / 2) * 2.5 * r, 3.55 + ty + 2.2 * r * k + 0.6 * (1 - ap) + 0.16 * exp_, 0, r * pulse, out * ap, c=cc)
+        txt(ax, cx, 2.05 + ty, lab, out * at(t, cue(B, 0, 'Beal') - 0.2 + 0.18 * g, 0.6), size=54, ha='center', va='baseline')
+    plus = at(t, ca - 0.1, 0.5)
+    for x, s0, s1 in ((5.55, '+', '='), (10.45, '=', '−')):
+        s1 = '−' if x < 6 else '='
+        txt(ax, x, 2.05, s0, out * plus * (1 - at(t, cue(B, 1, 'Write it'), 0.4)), size=46, color=GREY, ha='center', va='baseline')
+        txt(ax, x, 2.05, s1, out * at(t, cue(B, 1, 'a difference') - 0.1, 0.5), size=46, color=GREY, ha='center', va='baseline')
+    u = (t - ca - 0.1) / 1.7                                             # the two on the left fly over and make the third
+    if 0 < u < 1.3:
+        for n in range(18):
+            w = u * 1.3 - 0.35 * n / 18
+            if 0 < w < 1:
+                x0 = SLOT[n % 2] + 0.5 * ((n * 7) % 5 - 2)
+                X, Y = lerp(x0, SLOT[2], ease(w)), 4.6 + 1.9 * math.sin(math.pi * w)
+                glowdot(ax, X, Y, TOWERS[n % 2][2], out * min(1, 6 * w, 6 * (1 - w)), ms=9, r=2, zorder=9)
+    hit = math.sin(math.pi * min(1.0, max(0.0, (t - ca - 1.0) / 0.9)))
+    if hit > 0:
+        ax.add_patch(mp.Circle((SLOT[2], 4.65), 1.7 + 0.35 * hit, fc=PINK, alpha=0.16 * hit * out, lw=0, zorder=1))
+    txt(ax, 8.0, 7.3, 'no prime in common', at(t, cs - 0.1, 0.5) * (1 - swap), size=32, color=RED, ha='center')
+    txt(ax, 15.4, 0.95, 'schematic', out * ap0, size=20, color=DIM, ha='right')
 
 
 # --------------------------------------------------------------------------------------------- beats 1, 2: the plane, wrapped
 
-def plane_lines(ax, P, a, lw=3.0, ga=1.0, ba=1.0):
-    e = 40
-    glow(ax, *zip(P(-e, -e), P(e, e)), GOLD, a=a * ga, lw=lw)
-    glow(ax, *zip(P(-e, e), P(e, -e)), BLUE, a=a * ba, lw=lw)
-
-
 def scene_plane(ax, t, B):
-    a = B.a(1, 0.8)
-    L2 = B.e(2) - B.s(2)
-    if a <= 0 or t > B.s(2) + 0.62 * L2:
+    t0 = cue(B, 1, 'and start') + 0.2
+    if t < t0:
+        return
+    c_pt, c_f1, c_f2 = cue(B, 1, 'plot'), cue(B, 1, 'The first'), cue(B, 1, 'this line') + 0.55
+    c_look, c_rem, c_wrap = cue(B, 2, 'single prime'), cue(B, 2, 'It sees'), cue(B, 2, 'wraps up')
+    if t > c_wrap + 0.7:
         return
     s = 0.385
-    wrap = B.q(2, 0.10 * L2, 1.0)                          # tiles appear
-    fold = B.q(2, 0.30 * L2, 1.9)                          # tiles slide onto one
-    zoom = B.q(2, 0.30 * L2 + 1.2, 1.3)
+    wrap = at(t, c_look - 0.2, 0.9)                          # tiles appear
+    fold = at(t, c_rem + 0.1, 1.5)                           # tiles slide onto one
+    zoom = at(t, c_rem + 0.9, c_wrap - c_rem - 1.0)
     s1 = lerp(s, 5.6 / 9, zoom)
     ox, oy = lerp(8.0 - s * 8.0, 8.0 - 4.5 * s1, zoom), lerp(3.7 - s * 5.2, 4.5 - 4.5 * s1, zoom)
     P = lambda x, y: (ox + s1 * x, oy + s1 * y)
-    fade = 1 - B.q(2, 0.55 * L2, 0.06 * L2)
-    ga = a * (1 - fold)
+    fade = 1 - at(t, c_wrap - 0.05, 0.35)
+    # the formula: a^4 - b^4, and then its factors
+    y1 = at(t, cue(B, 1, 'Now plot') - 0.3, 1.0)
+    fa = at(t, t0, 0.6) * (1 - at(t, c_look - 0.4, 0.5))
+    sp = at(t, cue(B, 1, 'It splits') - 0.1, 0.8)
+    ha, hb = at(t, c_f1 - 0.1, 0.5), at(t, c_f2 - 0.1, 0.5)
+    y, sz = lerp(4.9, 8.0, y1), lerp(58, 40, y1)
+    grid = at(t, cue(B, 1, 'Now plot') - 0.2, 0.9)
+    if fa > 0:
+        if sp <= 0.01:
+            formula(ax, 8.0, y, [(r'$a^4$', WHITE), (r'$-$', GREY), (r'$b^4$', WHITE)], fa, size=sz, gap=0.12)
+        else:
+            show = lambda c: mix(BG, c, sp)
+            formula(ax, 8.0, y, [(r'$a^4$', WHITE), (r'$-$', GREY), (r'$b^4$', WHITE), (r'$=$', show(GREY)), (r'$(a-b)$', show(mix(WHITE, GOLD, ha))),
+                                 (r'$(a+b)$', show(mix(WHITE, BLUE, hb))), (r'$(a^2+b^2)$', show(PALE))], fa, size=sz, gap=0.16)
+    if grid <= 0:
+        return
+    ga = grid * (1 - fold)
+    top = 7.45 if t < c_look - 0.4 else lerp(7.45, 9.0, at(t, c_look - 0.4, 0.6))      # the plane stops below the formula
     gx, gy = np.meshgrid(np.arange(-14, 32), np.arange(-7, 20))
-    ax.scatter(*P(gx.ravel(), gy.ravel()), s=9, color=DIM, alpha=0.75 * ga, lw=0, zorder=1)
-    L1 = B.e(1) - B.s(1)
-    g1, b1 = B.q(1, 0.57 * L1, 1.0), B.q(1, 0.66 * L1, 1.0)
+    X, Y = P(gx.ravel(), gy.ravel())
+    k = Y < top
+    ax.scatter(X[k], Y[k], s=10, color=DIM, alpha=0.8 * ga, lw=0, zorder=1)
+    clip = mp.Rectangle((0, 0), 16, top, transform=ax.transData)
     e = 40
-    if g1 > 0:
-        glow(ax, *zip(P(-e * g1, -e * g1), P(e * g1, e * g1)), GOLD, a=ga * min(1, 3 * g1), lw=3)
-    if b1 > 0:
-        glow(ax, *zip(P(-e * b1, e * b1), P(e * b1, -e * b1)), BLUE, a=ga * min(1, 3 * b1) * (1 - wrap), lw=3)
-    # the tiles of side 9 and their copies of the gold line, sliding onto the tile at the origin
-    if wrap > 0:
+    for sg, c, g, al in ((1, GOLD, at(t, c_f1 - 0.15, 0.8), 1 - fold), (-1, BLUE, at(t, c_f2 - 0.15, 0.8), 1 - wrap)):
+        if g > 0 and al > 0:
+            X, Y = np.array([-e * g, e * g]), np.array([-e * g, e * g]) * sg
+            n0 = len(ax.lines)
+            glow(ax, *P(X, Y), c, a=al * min(1, 3 * g), lw=3.4)
+            for ln in ax.lines[n0:]:
+                ln.set_clip_path(clip)
+    if wrap > 0:                                             # the tiles of side 9 and their copies of the gold line slide onto one tile
         for i in range(-2, 4):
             for j in range(-1, 3):
                 x0, y0 = 9 * i * (1 - fold), 9 * j * (1 - fold)
                 own = (i, j) == (0, 0)
-                al = a * wrap * (1.0 if own else 1 - fold) * fade
+                al = wrap * (1.0 if own else 1 - fold) * fade
                 X0, Y0 = P(x0, y0)
                 ax.add_patch(mp.Rectangle((X0, Y0), 9 * s1, 9 * s1, fc='#1b2435', ec=GREY, lw=1.3, alpha=0.55 * al, zorder=1.5))
                 ax.plot(*zip(P(x0, y0), P(x0 + 9, y0 + 9)), color=GOLD, lw=2.4 + 1.2 * fold, alpha=al, zorder=2)
         if fold > 0:
-            k = np.arange(0, 10)
-            kx, ky = np.meshgrid(k, k)
-            ax.scatter(*P(kx.ravel(), ky.ravel()), s=9 + 14 * zoom, color=GREY, alpha=0.7 * a * fold * fade, lw=0, zorder=2.2)
-    # the point and its two distances
-    px, py = P(A0 - 9 * fold, B0)
-    da = a * (1 - B.q(2, 0.0, 0.8))
-    glowdot(ax, px, py, YELLOW, a * B.q(1, 0.50 * L1, 0.6) * fade, ms=15, zorder=6)
-    m1, m2 = B.q(1, 0.70 * L1, 0.9), B.q(1, 0.79 * L1, 1.0)
-    for m, d, dy, c, n in ((m1, 9, 0.0, GOLD, '9'), (m2, 25, -0.0, BLUE, '25')):
-        if m > 0:
-            q = P(A0 - d * m, B0 + (0.18 if d == 9 else -0.18))
-            q0 = P(A0, B0 + (0.18 if d == 9 else -0.18))
-            ax.plot([q0[0], q[0]], [q0[1], q[1]], color=c, lw=5, alpha=da, zorder=4)
-            xm = P(A0 - (4.5 if d == 9 else 17.5), B0)[0]
-            txt(ax, xm, py + (0.42 if d == 9 else -0.45), n, da * m, size=30, color=c, ha='center')
-    txt(ax, px + 0.35, py + 0.35, f'({A0}, {B0})', da * B.q(1, 0.50 * L1, 0.6), size=24, color=YELLOW)
-    fa = da * B.q(1, 0.02 * L1, 0.8)
-    if fa > 0:
-        up, sp = B.q(1, 0.34 * L1, 1.1), B.q(1, 0.38 * L1, 1.0)
-        ax.add_patch(mp.Rectangle((0, 7.05), 16, 1.95, color=BG, alpha=0.88 * fa * up, zorder=7, lw=0))
-        ax2 = world(ax.figure)
-        ax2.patch.set_alpha(0)
-        ax2.set_zorder(5)
-        y, sz = lerp(4.7, 8.05, up), lerp(60, 38, up)
-        X = 8.0
-        if sp < 0.02:
-            sw = B.q(1, 0.22 * L1, 0.7)
-            formula(ax2, X, y, [(r'$a^x$', WHITE), (r'$=$', GREY), (r'$c^z$', WHITE), (r'$-$', GREY), (r'$b^y$', WHITE)], fa * (1 - sw), size=sz, gap=0.25)
-            formula(ax2, X, y, [(r'$a^4-b^4$', WHITE)], fa * sw, size=sz)
-        else:
-            show = lambda c: mix(BG, c, sp)
-            formula(ax2, X, y, [(r'$a^4-b^4$', WHITE), (r'$=$', show(GREY)), (r'$(a-b)$', show(mix(WHITE, GOLD, g1))), (r'$(a+b)$', show(mix(WHITE, BLUE, b1))),
-                                (r'$(a^2+b^2)$', show(PALE))], fa * min(1, 0.3 + sp), size=sz, gap=0.16)
-        formula(ax2, 8.0, 7.35, [(r'$17^4-8^4$', WHITE), (r'$=$', GREY), (r'$9$', GOLD), (r'$\times$', GREY), (r'$25$', BLUE), (r'$\times$', GREY),
-                                 (r'$353$', PALE)], da * m2, size=30, gap=0.16)
-    if B.on(2):
-        la = a * wrap * fade
-        for k, (x, y) in enumerate(row_xy(2, 2.0 if zoom < 0.01 else 2.0, 7.7, 0.42)):
-            ax.add_patch(mp.Circle((x, y), 0.5, color=BG, alpha=0.8 * la, lw=0, zorder=5.8))
-            bead(ax, x, y, 3, 0.42, la)
+            kk = np.arange(0, 10)
+            kx, ky = np.meshgrid(kk, kk)
+            ax.scatter(*P(kx.ravel(), ky.ravel()), s=9 + 14 * zoom, color=GREY, alpha=0.7 * fold * fade, lw=0, zorder=2.2)
+    # the point: walked out from the origin, then its steps to each line
+    go = min(1.0, max(0.0, (t - c_pt - 0.1) / 1.5))
+    da = 1 - at(t, c_look - 0.3, 0.5)
+    if go > 0:
+        g = ease(go) * (A0 + B0)
+        xx, yy = min(g, A0), max(0.0, g - A0)
+        if da > 0:
+            ax.plot(*zip(P(0, 0), P(min(g, A0), 0)), color=YELLOW, lw=2.4, alpha=0.6 * da, zorder=3)
+            if yy > 0:
+                ax.plot(*zip(P(A0, 0), P(A0, yy)), color=YELLOW, lw=2.4, alpha=0.6 * da, zorder=3)
+        px, py = P(xx - 9 * fold, yy)
+        glowdot(ax, px, py, YELLOW, fade, ms=16, zorder=6)
+        txt(ax, px + 0.35, py + 0.4, f'({A0}, {B0})', da * at(t, c_pt + 1.4, 0.4), size=28, color=YELLOW)
+    three = at(t, c_look - 0.35, 0.7)                        # the nine steps turn into the prime they are made of
+    for c0, d, dy, c, n in ((cue(B, 1, 'how far') - 0.1, 9, 0.17, GOLD, '9'), (c_f2 + 0.25, 25, -0.17, BLUE, '25')):
+        m = min(1.0, max(0.0, (t - c0) / 1.2))
+        if m <= 0:
+            continue
+        st = d * ease(m)
+        q0, q = P(A0, B0 + 1.2 * dy), P(A0 - st, B0 + 1.2 * dy)
+        ax.plot([q0[0], q[0]], [q0[1], q[1]], color=c, lw=5.5, alpha=da, zorder=4, solid_capstyle='butt')
+        for j in range(int(st) + 1):
+            X, Y = P(A0 - j, B0 + 1.2 * dy)
+            ax.plot([X, X], [Y, Y + 0.16 * (1 if dy > 0 else -1)], color=c, lw=2.4, alpha=da, zorder=4)
+        xm, ym = P(A0 - (4.5 if d == 9 else 17.5), B0)
+        al = da if d != 9 else (1 - three) * (1 - at(t, c_rem, 0.1))
+        txt(ax, xm, ym + (0.62 if d == 9 else -0.66), str(int(round(st))), al * min(1, 4 * m), size=34, color=c, ha='center', slide=0)
+    if three > 0:
+        xm, ym = P(A0 - 4.5, B0)
+        gone = 1 - at(t, c_wrap - 0.1, 0.5)
+        for k in range(2):
+            bead(ax, lerp(xm, 1.9 + 1.05 * k, three), lerp(ym + 0.62, 7.7, three), 3, 0.46, min(1, 3 * three) * gone, z=8)
 
 
 # ------------------------------------------------------------------------------------------------------------- the torus
@@ -276,15 +387,14 @@ def torus_pt(u, v, k1, k2, W, roll=0.0):
     return np.stack(np.broadcast_arrays((big + z) * np.sin(th), y, (big + z) * np.cos(th) - big * (1 - k2)), axis=-1)
 
 
-def torus(ax, cx, cy, sc, n, sign, pt, col, k1, k2, W, yaw, pitch, a, roll=0.0, dots=True):
-    """The n x n torus with the flag's line v = sign * u through it and the point pt = (a, b) mod n."""
+def torus(ax, cx, cy, sc, n, sign, pt, col, k1, k2, W, yaw, pitch, a, roll=0.0, run=None):
+    """The n x n torus with the flag's line v = sign * u through it and the point pt = (a, b) mod n; `run`: loops that a light has run along the line,
+    from the point back to the point. Returns where the point is drawn."""
     S = Scene3(rot3(yaw * k2, pitch), cx, cy, sc)
     g = np.linspace(0, 1, 61), np.linspace(0, 1, 37)
     u, v = np.meshgrid(*g, indexing='ij')
     X = torus_pt(u, v, k1, k2, W, roll)
     S.surface(X[..., 0], X[..., 1], X[..., 2], '#31425f', a=1.0, spec=0.25, ambient=0.35)
-    if a < 1:                                             # a tile arriving: fade as a whole
-        pass
     s = np.linspace(0, 1, 160)
     vv = s if sign > 0 else 1 - s
 
@@ -298,157 +408,201 @@ def torus(ax, cx, cy, sc, n, sign, pt, col, k1, k2, W, yaw, pitch, a, roll=0.0, 
     C, _ = lift(s, vv, 0.03)
     S.tube(C, 0.05, col, closed=False, sides=8, spec=0.4, ambient=0.55, bias=0.03)
     S.draw(ax, a=a)
-    if dots:
-        k = np.arange(n) / n
-        ku, kv = (w.ravel() for w in np.meshgrid(k, k))
-        Q, nn = lift(ku, kv, 0.02)
-        nz = (nn @ S.R.T)[:, 2]
-        # a dot is seen when its normal faces the eye (the far inner wall is hidden by the hole's rim only at grazing angles)
-        pr = S.project(Q)
-        al = np.clip(nz * 2.2, 0, 1)
-        ax.scatter(pr[:, 0], pr[:, 1], s=(11 if n < 12 else 4) * (0.4 + 0.6 * al), color=GREY, alpha=0.75 * a * al, lw=0, zorder=4)
+    k = np.arange(n) / n
+    ku, kv = (w.ravel() for w in np.meshgrid(k, k))
+    Q, nn = lift(ku, kv, 0.02)
+    nz = (nn @ S.R.T)[:, 2]
+    # a dot is seen when its normal faces the eye (the far inner wall is hidden by the hole's rim only at grazing angles)
+    pr = S.project(Q)
+    al = np.clip(nz * 2.2, 0, 1)
+    ax.scatter(pr[:, 0], pr[:, 1], s=(11 if n < 12 else 4) * (0.4 + 0.6 * al), color=GREY, alpha=0.75 * a * al, lw=0, zorder=4)
     q, nn = lift(np.array([pt[0] % n / n]), np.array([pt[1] % n / n]), 0.10)
     pr = S.project(q)[0]
     vis = float(np.clip(0.35 + 2.0 * (nn @ S.R.T)[0, 2], 0.25, 1))
     glowdot(ax, pr[0], pr[1], YELLOW, a * vis, ms=14 * (sc ** 0.5), zorder=6)
+    if run is not None and run > 0:                       # a light runs round the line and comes back through the point
+        ph = (pt[0] % n / n + run - np.linspace(0, 0.13, 9)) % 1.0
+        q, nn = lift(ph, ph if sign > 0 else 1 - ph, 0.08)
+        L, nz = S.project(q), (nn @ S.R.T)[:, 2]
+        for j in range(9):
+            ax.plot([L[j, 0]], [L[j, 1]], 'o', color=WHITE, ms=9 - 0.7 * j, alpha=float(a * np.clip(3 * nz[j], 0, 1) * (1 - j / 10)), mec='none', zorder=5.5)
+    return pr[0], pr[1]
 
 
 def scene_torus(ax, t, B):
-    L2 = B.e(2) - B.s(2)
-    t0 = B.s(2) + 0.56 * L2
-    if t < t0 or t > B.s(4) + 1.2:
+    t0 = cue(B, 2, 'wraps up') + 0.1
+    end = cue(B, 4, 'choose') + 0.4
+    if t < t0 or t > end + 0.9:
         return
-    a = ease((t - t0) / (0.05 * L2)) * (1 - B.q(4, -0.1, 0.9))
-    k1, k2 = ease((t - t0 - 0.3) / 1.5), ease((t - t0 - 1.5) / 1.7)
-    mv = B.q(3, 0.1, 1.2)
-    spin = 0.22 * (t - t0)
-    yaw = -2 * math.pi * (8 / 9 - 0.5) + 0.55 * math.sin(0.55 * (t - t0 - 3.0))
-    sc = lerp(1.35, 1.12, mv)
-    torus(ax, lerp(8.0, 4.2, mv), lerp(4.5, 5.0, mv), sc, 9, 1, (A0, B0), GOLD, k1, k2, 5.6 / 1.35, yaw, 0.80 * k2, a, roll=-1.35 * k2)
-    L3 = B.e(3) - B.s(3)
-    b2 = B.q(3, 0.50 * L3, 0.6) * (1 - B.q(4, -0.1, 0.9))
-    if b2 > 0:
-        c1, c2 = B.q(3, 0.50 * L3, 1.0), B.q(3, 0.50 * L3 + 0.7, 1.2)
-        yaw2 = -2 * math.pi * (17 / 25 - 0.5) + 0.45 * math.sin(0.55 * (t - B.s(3) - 4.0))
-        torus(ax, 11.8, 5.0, 1.22, 25, -1, (A0, B0), BLUE, c1, c2, 4.4, yaw2, 0.80 * c2, b2, roll=2.35 * c2)
-    # what a flag is: the prime, the line, the depth
-    for x, col, p, sg, k in ((4.2, GOLD, 3, 1, B.q(3, 0.16 * L3, 0.7)), (11.7, BLUE, 5, -1, B.q(3, 0.70 * L3, 0.7))):
-        al = k * (1 - B.q(4, -0.1, 0.9))
-        if al <= 0:
-            continue
-        for q, y in enumerate((1.75, 1.05)):
-            bead(ax, x - 0.75, y, p, 0.32, al * ease(1.6 * k - 0.5 * q))
-        ax.add_patch(mp.Rectangle((x + 0.15, 0.85), 1.1, 1.1, fc='#1b2435', ec=GREY, lw=1.2, alpha=al))
-        ax.plot([x + 0.15, x + 1.25], [0.85, 1.95][::sg], color=col, lw=4, alpha=al)
-        txt(ax, x - 1.35, 1.4, 'depth', al, size=20, color=GREY, ha='right')
-        txt(ax, x + 1.5, 1.4, 'line', al, size=20, color=GREY, ha='left')
-    txt(ax, 8.0, 8.1, 'a flag at each prime', B.q(3, 0.05 * L3, 0.8) * (1 - B.q(4, -0.1, 0.9)), size=28, color=YELLOW, ha='center')
+    gone = 1 - at(t, end - 0.2, 0.8)
+    a = at(t, t0, 0.3) * gone
+    k1, k2 = at(t, t0 + 0.1, 1.0), at(t, t0 + 0.9, 1.2)
+    lies = cue(B, 2, 'the point lies')
+    mv = at(t, B.s(3) - 0.2, 1.0)
+    # the point is turned to the front while the voice is on it
+    yaw = -2 * math.pi * (8 / 9 - 0.5) + 0.40 * math.sin(0.55 * (t - lies))
+    sc, cx, cy = lerp(1.35, 1.12, mv), lerp(8.0, 4.2, mv), lerp(4.5, 3.75, mv)
+    pitch, roll = 0.80 * k2, -1.35 * k2
+    X, Y = torus(ax, cx, cy, sc, 9, 1, (A0, B0), GOLD, k1, k2, 5.6 / 1.35, yaw, pitch, a, roll=roll, run=(t - lies + 0.1) / 1.9 if t > lies - 0.1 else None)
+    # its flag: the prime, the line, the depth
+    dep = at(t, cue(B, 3, 'this prime') - 0.1, 0.5) + at(t, cue(B, 3, 'a depth') - 0.05, 0.8)
+    flag(ax, X, Y, 3, dep, GOLD, gone, t, pole=at(t, cue(B, 3, 'a flag') - 0.25, 0.7))
+    txt(ax, X - 0.5, Y + 0.98, 'depth 2', at(t, cue(B, 3, 'one step') - 0.1, 0.5) * gone, size=28, color=WHITE, ha='right', zorder=10)
+    c5 = cue(B, 3, 'Another')
+    if t > c5 - 0.7:
+        c1, c2 = at(t, c5 - 0.6, 0.9), at(t, c5 + 0.1, 1.1)
+        b2 = at(t, c5 - 0.7, 0.5) * gone
+        yaw2 = -2 * math.pi * (17 / 25 - 0.5) + 0.35 * math.sin(0.55 * (t - c5 - 2.0))
+        X, Y = torus(ax, 11.8, 3.75, 1.22, 25, -1, (A0, B0), BLUE, c1, c2, 4.4, yaw2, 0.80 * c2, b2, roll=2.35 * c2, run=(t - c5 - 1.4) / 1.9 if t > c5 + 1.4 else None)
+        cp = cue(B, 3, 'pin the')
+        flag(ax, X, Y, 5, 2 * at(t, cp + 0.4, 1.0), BLUE, gone, t, pole=at(t, cp - 0.1, 0.7))
 
 
 # ------------------------------------------------------------------------------------- beat 4: two directions, and their sums
 
 def scene_two(ax, t, B):
-    a = B.win(4, 4, 0.7)
+    t0, end = cue(B, 4, 'choose') - 0.1, cue(B, 5, 'divide') - 0.1
+    a = at(t, t0, 0.7) * (1 - at(t, end - 0.15, 0.6))
     if a <= 0:
         return
-    L = B.e(4) - B.s(4)
-    cx, cy = 4.3, 4.5
-    g = np.arange(-4, 5) * 0.72
+    cx, cy, R = 4.5, 4.4, 3.45
+    g = np.arange(-4, 5) * 0.8
     gx, gy = np.meshgrid(g, g)
-    ax.scatter(cx + gx.ravel(), cy + gy.ravel(), s=9, color=DIM, alpha=0.7 * a, lw=0)
+    ax.scatter(cx + gx.ravel(), cy + gy.ravel(), s=12, color=DIM, alpha=0.8 * a, lw=0)
     e1, e2 = np.array([1.0, 1.0]) / math.sqrt(2), np.array([1.0, -1.0]) / math.sqrt(2)
-    u1, u2 = B.q(4, 0.1, 0.8), B.q(4, 0.6, 0.8)
-    for e, c, u in ((e1, GOLD, u1), (e2, BLUE, u2)):
-        ax.plot([cx - 3.2 * u * e[0], cx + 3.2 * u * e[0]], [cy - 3.2 * u * e[1], cy + 3.2 * u * e[1]], color=c, lw=2, alpha=0.5 * a)
-        arrow(ax, cx, cy, cx + 2.0 * u * e[0], cy + 2.0 * u * e[1], a * min(1, 3 * u), c, lw=4, head=24)
-    s = B.q(4, 0.30 * L, 0.8)
-    if s > 0:
-        th = 0.5 + 1.15 * (t - B.s(4) - 0.30 * L)
-        p, q = 2.3 * math.cos(th), 2.3 * math.sin(th)
+    ct, ce = cue(B, 4, 'two of'), cue(B, 4, 'every other')
+    for e, c, u in ((e1, GOLD, at(t, ct - 0.1, 0.6)), (e2, BLUE, at(t, ct + 0.4, 0.6))):
+        ax.plot([cx - R * u * e[0], cx + R * u * e[0]], [cy - R * u * e[1], cy + R * u * e[1]], color=c, lw=2.4, alpha=0.6 * a)
+        z = 2.2 * u * (1 + 0.35 * math.sin(2.6 * max(0.0, t - ct - 0.8)) * (1 if c == GOLD else -1) * (1 - at(t, ce - 0.4, 0.4)))      # any length of it
+        arrow(ax, cx, cy, cx + z * e[0], cy + z * e[1], a * min(1, 3 * u), c, lw=4.5, head=26)
+    s = at(t, ce - 0.1, 0.5)
+    if s > 0:                                                             # any other line: so much of the gold, so much of the blue
+        th = 0.35 + 1.05 * (t - ce)
+        p, q = 2.5 * math.cos(th), 2.5 * math.sin(th)
         v = p * e1 + q * e2
-        ax.plot([cx, cx + p * e1[0], cx + v[0]], [cy, cy + p * e1[1], cy + v[1]], color=GOLD, lw=2, ls=(0, (4, 3)), alpha=0.8 * a * s)
-        ax.plot([cx + p * e1[0], cx + v[0]], [cy + p * e1[1], cy + v[1]], color=BLUE, lw=2.4, ls=(0, (4, 3)), alpha=a * s)
-        ax.plot([cx - 1.35 * v[0], cx + 1.35 * v[0]], [cy - 1.35 * v[1], cy + 1.35 * v[1]], color=PALE, lw=2, alpha=0.4 * a * s)
-        arrow(ax, cx, cy, cx + v[0], cy + v[1], a * s, PALE, lw=4, head=24)
+        ax.plot([cx, cx + p * e1[0]], [cy, cy + p * e1[1]], color=GOLD, lw=6, alpha=0.8 * a * s, solid_capstyle='round', zorder=3)
+        ax.plot([cx + p * e1[0], cx + v[0]], [cy + p * e1[1], cy + v[1]], color=BLUE, lw=6, alpha=0.8 * a * s, solid_capstyle='round', zorder=3)
+        ax.plot([cx - 1.35 * v[0], cx + 1.35 * v[0]], [cy - 1.35 * v[1], cy + 1.35 * v[1]], color=WHITE, lw=2, alpha=0.5 * a * s)
+        arrow(ax, cx, cy, cx + v[0], cy + v[1], a * s, WHITE, lw=4.5, head=26, zorder=5)
     # the same in numbers: the third factor is a sum of the first two, squared
-    f = B.q(4, 0.40 * L, 0.7)
-    X = 11.9
-    formula(ax, X, 6.9, [(r'$(a-b)^2$', GOLD), (r'$+$', GREY), (r'$(a+b)^2$', BLUE), (r'$=$', GREY), (r'$2(a^2+b^2)$', PALE)], a * f, size=30, gap=0.12)
-    hit = B.s(4) + 0.80 * L
-    fl = ease((t - hit + 0.7) / 0.7)
-    r = 0.34
+    cs, cad = cue(B, 4, 'sum of'), cue(B, 4, 'adding')
+    X = 12.1
+    f = at(t, cs - 0.4, 0.6)
+    formula(ax, X, 6.7, [(r'$(a-b)^2$', GOLD), (r'$+$', GREY), (r'$(a+b)^2$', BLUE), (r'$=$', GREY), (r'$2(a^2+b^2)$', WHITE)], a * f, size=32, gap=0.12)
+    hit = cue(B, 4, 'scrambles') + 0.1
+    fl = at(t, hit - 0.7, 0.7)
+    r = 0.37
     if t < hit:
-        for k, (x, y) in enumerate(row_xy(4, X - 1.9, 4.4, r) + row_xy(4, X + 1.9, 4.4, r)):
-            bead(ax, lerp(x, X, fl ** 2), y, 3 if k < 4 else 5, r, a * stagger(B.q(4, 0.46 * L, 1.0), k, 8))
-        txt(ax, X, 4.4, '+', a * f * (1 - fl), size=36, color=GREY, ha='center')
+        for k, (x, y) in enumerate(row_xy(4, X - 2.0, 4.4, r, 2.12) + row_xy(4, X + 2.0, 4.4, r, 2.12)):
+            bead(ax, lerp(x, X, fl ** 2), y, 3 if k < 4 else 5, r, a * stagger((t - cs) / 0.9, k, 8), c=GOLD if k < 4 else BLUE)
+        txt(ax, X, 4.4, '+', a * at(t, cs + 0.3, 0.5) * (1 - fl), size=36, color=GREY, ha='center')
     else:
-        w = (t - hit) / 1.2
+        w = (t - hit) / 1.6
         if w < 1:
             rng = np.random.default_rng(2)
-            an, sp = rng.uniform(0, 2 * math.pi, 40), rng.uniform(0.4, 1.0, 40)
-            ax.scatter(X + 2.6 * sp * ease_out(w) * np.cos(an), 4.4 + 2.6 * sp * ease_out(w) * np.sin(an), s=34 * (1 - w) + 2, color=WHITE,
+            an, sp = rng.uniform(0, 2 * math.pi, 46), rng.uniform(0.4, 1.0, 46)
+            ax.scatter(X + 3.0 * sp * ease_out(w) * np.cos(an), 4.4 + 3.0 * sp * ease_out(w) * np.sin(an), s=44 * (1 - w) + 2, color=WHITE,
                        alpha=a * (1 - w), lw=0)
-        g_ = ease((t - hit) / 0.4)
-        bead(ax, X - 0.75, 4.4, 2, 0.45, a * g_, c=PALE)
-        bead(ax, X + 0.55, 4.4, 353, 0.7, a * g_)
+        g_ = at(t, hit, 0.35)
+        bead(ax, X - 0.8 - 0.25 * (1 - g_), 4.4, 2, 0.5, a * g_, c=PALE)
+        bead(ax, X + 0.65 + 0.25 * (1 - g_), 4.4, 353, 0.8, a * g_)
 
 
 # ----------------------------------------------------------------------- beats 5, 6 and 9: roots of one and the lines of a grid
 
-def scene_roots(ax, t, a, theta, hexa, seen, left=1.0):
-    """Left: the unit circle, its 4 (or 6) roots of one and the point z = e^(i theta). Right: the grid, and the line of z, turned by theta/2.
-    hexa in [0, 1] shears the square grid into the hexagonal one."""
-    if a <= 0:
-        return
-    cx, cy, r = 4.1, 4.4, 2.35
-    ph = np.linspace(0, 2 * math.pi, 240)
-    al_ = a * left
-    ax.plot(cx + r * np.cos(ph), cy + r * np.sin(ph), color=YELLOW, lw=2.4, alpha=0.8 * al_)
-    ax.plot([cx - 2.9, cx + 2.9], [cy, cy], color=DIM, lw=1, alpha=al_)
-    ax.plot([cx, cx], [cy - 2.9, cy + 2.9], color=DIM, lw=1, alpha=al_)
-    gx, gy, s = 11.7, 4.4, lerp(0.95, 0.90, hexa)
+GX_, GY_ = 11.7, 4.4                                                       # the centre of the grid of lines
+CX_, CY_, CR_ = 4.1, 4.6, 2.35                                             # the circle of roots
+
+
+def grid_lines(ax, a, hexa, drawn, lit=None):
+    """The square grid (hexa = 0) or the hexagonal one (1) with its 4 (or 6) lines; drawn[j] in [0, 1] is how far line j is drawn."""
+    s = lerp(0.95, 0.90, hexa)
     b2 = np.array([lerp(0, 0.5, hexa), lerp(1, 3 ** 0.5 / 2, hexa)])
     k = np.arange(-9, 10)
     m, n = np.meshgrid(k, k)
     x, y = s * (m + n * b2[0]), s * n * b2[1]
     ok = (np.abs(x) < 3.75) & (np.abs(y) < 3.35)
-    ax.scatter(gx + x[ok], gy + y[ok], s=26, color=GREY, alpha=0.75 * a, lw=0)
-    base = math.atan2(b2[1], b2[0])                       # z = 1 is the line of the second basis vector
+    ax.scatter(GX_ + x[ok], GY_ + y[ok], s=26, color=GREY, alpha=0.75 * a, lw=0)
+    base = math.atan2(b2[1], b2[0])                       # the root 1 is the line of the second basis vector
     for nr, w in ((4, 1 - hexa), (6, hexa)):
         for j in range(nr):
-            th = 2 * math.pi * j / nr
-            al = a * w * (1.0 if j <= seen else 0.0)
-            if w <= 0.01:
+            if w <= 0.01 or drawn[j] <= 0:
                 continue
-            glowdot(ax, cx + r * math.cos(th), cy + r * math.sin(th), GOLD, al_ * w, ms=12)
-            d = base + th / 2
-            R = 3.55 if abs(math.sin(d)) < 0.9 else 3.3
-            glow(ax, [gx - R * math.cos(d), gx + R * math.cos(d)], [gy - R * math.sin(d), gy + R * math.sin(d)], GOLD, a=al * 0.9, lw=2.6)
+            d = base + math.pi * j / nr
+            R = (3.55 if abs(math.sin(d)) < 0.9 else 3.3) * drawn[j]
+            hot = lit[j] if lit else 0.0
+            glow(ax, [GX_ - R * math.cos(d), GX_ + R * math.cos(d)], [GY_ - R * math.sin(d), GY_ + R * math.sin(d)], mix(GOLD, YELLOW, hot),
+                 a=a * w * 0.9, lw=2.6 + 3.5 * hot)
+    return base
+
+
+def roots_circle(ax, a, nr, w, theta, lit=1.0, plane=1.0):
+    """The unit circle in its plane, its nr roots of one, and a point on it."""
+    ph = np.linspace(0, 2 * math.pi, 240)
+    ax.plot(CX_ + CR_ * np.cos(ph), CY_ + CR_ * np.sin(ph), color=YELLOW, lw=2.4, alpha=0.8 * a * plane)
+    ax.plot([CX_ - 2.95, CX_ + 2.95], [CY_, CY_], color=GREY, lw=1.4, alpha=a)
+    ax.plot([CX_, CX_], [CY_ - 2.95 * plane, CY_ + 2.95 * plane], color=GREY, lw=1.4, alpha=a * plane)
+    for j in range(nr):
+        th = 2 * math.pi * j / nr
+        l = lit[j] if isinstance(lit, (list, tuple)) else lit
+        glowdot(ax, CX_ + CR_ * math.cos(th), CY_ + CR_ * math.sin(th), GOLD, a * w * l, ms=14)
+    if theta is not None:
+        zx, zy = CX_ + CR_ * math.cos(theta), CY_ + CR_ * math.sin(theta)
+        ax.plot([CX_, zx], [CY_, zy], color=WHITE, lw=2.4, alpha=0.8 * a)
+        glowdot(ax, zx, zy, WHITE, a, ms=14, zorder=7)
+
+
+def spinning(ax, a, base, theta):
+    """The line that belongs to e^(i theta): it turns half as fast."""
     d = base + theta / 2
-    R = 3.4
-    ax.plot([gx - R * math.cos(d), gx + R * math.cos(d)], [gy - R * math.sin(d), gy + R * math.sin(d)], color=WHITE, lw=2.6, alpha=al_, zorder=5)
-    zx, zy = cx + r * math.cos(theta), cy + r * math.sin(theta)
-    ax.plot([cx, zx], [cy, zy], color=WHITE, lw=1.8, alpha=0.7 * al_)
-    glowdot(ax, zx, zy, WHITE, al_, ms=13, zorder=7)
+    ax.plot([GX_ - 3.4 * math.cos(d), GX_ + 3.4 * math.cos(d)], [GY_ - 3.4 * math.sin(d), GY_ + 3.4 * math.sin(d)], color=WHITE, lw=2.8, alpha=a, zorder=5)
 
 
 def scene_grid(ax, t, B):
-    a = B.win(5, 6, 0.7)
+    t0 = cue(B, 5, 'divide') - 0.2
+    a = at(t, t0, 0.5) * (1 - at(t, B.e(6) - 0.35, 0.6))
     if a <= 0:
         return
-    L = B.e(5) - B.s(5)
-    w = (0.56 * L) / 4
-    u = max(0.0, (t - B.s(5) - 0.40 * L) / w)
-    k = min(3, int(u))
-    th = (math.pi / 2) * (k + ease(min(1.0, (u - k) / 0.72)))
-    left = 1 - B.q(6, -0.2, 0.8)
-    scene_roots(ax, t, a, th, 0.0, 0 if u <= 0 else k + (1 if (u - k) > 0.70 else 0), left=left)
-    for j, s in enumerate(('1', 'i', '−1', '−i')):
-        q = 2 * math.pi * j / 4
-        txt(ax, 4.1 + 2.85 * math.cos(q) + (0.12 if j % 2 else 0), 4.4 + 2.85 * math.sin(q) + (0.12 if j % 2 == 0 else 0), s, a * left, size=26, color=GOLD, ha='center')
-    txt(ax, 4.1, 8.1, 'fourth roots of one', a * left * B.q(5, 0.38 * L, 0.8), size=24, color=GOLD, ha='center')
-    txt(ax, 11.7, 8.1, 'lines of the square grid', a * B.q(5, 0.55 * L, 0.8), size=24, color=GOLD, ha='center')
-    formula(ax, 4.1, 0.98, [(r'$r^4$', WHITE), (r'$=$', GREY), (r'$-\,a^x\,/\;b^y$', TEAL)], a * left * B.q(5, 0.10 * L, 0.8), size=30, gap=0.15)
+    left = 1 - at(t, B.s(6) - 0.15, 0.6)
+    c_root, c_sys, c_one, c_play = cue(B, 5, 'take a'), cue(B, 5, 'in a number'), cue(B, 5, 'The fourth'), cue(B, 5, 'play the')
+    c_ax, c_di = cue(B, 5, 'the axes'), cue(B, 5, 'the diagonals')
+    if left > 0:
+        al = a * left
+        r = at(t, c_root - 0.1, 0.7)
+        # the quotient, then its root: a quarter of the way round
+        formula(ax, CX_, 0.98 + 0.0 * r, [(r'$r^4$', mix(BG, WHITE, r)), (r'$=$', mix(BG, GREY, r)), (r'$-\,a^x\,/\;b^y$', TEAL)], al, size=36, gap=0.15)
+        plane = at(t, c_sys - 0.1, 1.2)
+        one = [at(t, c_one + 0.1 + 0.28 * j, 0.4) for j in range(4)]
+        turn = min(1.0, max(0.0, (t - c_play - 0.1) / (c_di + 0.9 - c_play)))
+        theta = 2 * math.pi * turn if t > c_one + 0.4 else None
+        roots_circle(ax, al, 4, 1.0, theta, lit=one, plane=plane)
+        q = 1 - at(t, c_one - 0.1, 0.6)
+        if q > 0:                                          # -a^x/b^y sits half a turn round; its fourth root, an eighth of a turn
+            f = at(t, c_root + 0.1, 1.2)
+            ang = lerp(math.pi, math.pi / 4, f)
+            rho = lerp(0.62, 0.62 ** 0.25, f)
+            u = np.linspace(0, ang, 60)
+            ax.plot(CX_ + 1.05 * np.cos(u), CY_ + 1.05 * np.sin(u), color=TEAL, lw=3, alpha=al * q * at(t, c_root - 0.3, 0.4))
+            X, Y = CX_ + CR_ * rho * math.cos(ang), CY_ + CR_ * rho * math.sin(ang)
+            ax.plot([CX_, X], [CY_, Y], color=TEAL, lw=2.4, alpha=0.8 * al * q)
+            glowdot(ax, X, Y, TEAL, al * q, ms=15, zorder=7)
+            txt(ax, X + 0.35, Y + 0.32, r'$r$', al * q * at(t, c_root + 0.9, 0.4), size=34, color=TEAL)
+        for j, s in enumerate(('1', 'i', '−1', '−i')):
+            w = 2 * math.pi * j / 4
+            txt(ax, CX_ + 2.85 * math.cos(w) + (0.36 if j % 2 else 0), CY_ + 2.85 * math.sin(w) + (0.22 if j % 2 == 0 else 0), s, al * one[j], size=30,
+                color=GOLD, ha='center')
+    g = a * at(t, c_play - 0.4, 0.7)
+    if g > 0:
+        turn = min(1.0, max(0.0, (t - c_play - 0.1) / (c_di + 0.9 - c_play)))
+        drawn = [at(turn, j / 4 - 0.04 * (j > 0), 0.05) if j else at(t, c_play - 0.2, 0.4) for j in range(4)]
+        pul = lambda c0: math.sin(math.pi * min(1.0, max(0.0, (t - c0) / 1.0)))
+        lit = [pul(c_ax), pul(c_di), pul(c_ax), pul(c_di)]
+        c6 = cue(B, 6, 'Every prime')
+        if t > c6:                                         # a line flares as its prime lands
+            lit = [pul(c6 + 0.55 + 0.62 * k + 0.45) * 0.8 for k in range(4)]
+        base = grid_lines(ax, g, 0.0, drawn, lit)
+        if left > 0:
+            spinning(ax, g * left * (1 - at(turn, 0.97, 0.03)), base, 2 * math.pi * turn)
     scene_sort(ax, t, B, a)
 
 
@@ -459,69 +613,80 @@ def scene_sort(ax, t, B, a):
     """Beat 6: the primes of the sum are strung on the lines; the primes of the other two come in fours, and four become one."""
     if not B.on(6):
         return
-    L = B.e(6) - B.s(6)
-    r = 0.25
+    r = 0.27
     g = 2.12 * r
-    rows = [(r'$a^x$', 7.55, [(GREEN, 4), (mix(GREEN, WHITE, 0.45), 4)]), (r'$b^y$', 6.45, [(TEAL, 8)])]
-    root = B.q(6, 0.78 * L, 1.1)
+    c_ev, c_oth, c_fee, c_four, c_free = (cue(B, 6, w) for w in ('Every prime', 'Primes in', 'a fee', 'at least four', 'the root comes'))
+    foc = at(t, c_oth - 0.1, 0.5)                                       # the other two come into focus
+    root = at(t, c_free - 0.35, 0.9)
+    rows = [(r'$a^x$', 7.35, [(GREEN, 4), (mix(GREEN, WHITE, 0.45), 4)]), (r'$b^y$', 5.95, [(TEAL, 4), (mix(TEAL, WHITE, 0.45), 4)])]
+    q = at(t, B.s(6), 0.6)
+    n = 0
     for name, y, groups in rows:
-        q = B.q(6, 0.2, 0.7)
-        txt(ax, 1.25, y, name, a * q, size=36, ha='center')
-        x = 2.3
+        dim = a * q * lerp(0.45, 1.0, foc)
+        txt(ax, 1.15, y, name, dim, size=42, ha='center', slide=0)
+        x = 2.2
         for c, m in groups:
+            br = at(t, c_four - 0.1 + 0.22 * n, 0.35)                    # there are four of each
             for i in range(m):
-                hx = x + g * i
-                home = x + g * (4 * (i // 4) + 1.5)
-                bead(ax, lerp(hx, home, root), y, 0, lerp(r, 0.34, root), a * q, c=c, z=6 + i % 4 * 0.01)
-            x += g * m + 0.25
-        fee = B.q(6, 0.52 * L, 0.6) * (1 - B.q(6, 0.72 * L, 0.4))
-        txt(ax, 7.55, y, 'fee?', a * fee, size=26, color=RED, ha='center')
-        txt(ax, 7.55, y, 'free', a * B.q(6, 0.86 * L, 0.5), size=28, color=GREEN, ha='center')
-    txt(ax, 1.25, 4.75, r'$c^z$', a * B.q(6, 0.3, 0.7), size=36, ha='center')
-    formula(ax, 4.0, 1.5, [(r'$1-r^4$', WHITE), (r'$=$', GREY), (r'$c^z\,/\;b^y$', GOLD)], a * B.q(6, 0.14 * L, 0.8), size=32, gap=0.15)
-    gx, gy, base = 11.7, 4.4, math.pi / 2
-    x, y = 2.3, 4.95
+                hop = 0.16 * math.sin(math.pi * min(1.0, max(0.0, (t - c_oth - 0.25 - 0.10 * (4 * n + i)) / 0.5))) \
+                    + 0.16 * math.sin(math.pi * min(1.0, max(0.0, (t - c_fee - 0.35 - 0.10 * (4 * n + i)) / 0.5)))
+                bead(ax, lerp(x + g * i, x + 1.5 * g, root), y + hop, 0, lerp(r, 0.40, root), dim, c=c, z=6 + i * 0.01)
+            if br > 0 and root < 1:
+                ax.add_patch(mp.FancyBboxPatch((x - 0.37, y - 0.42), 3 * g + 0.74, 0.84, boxstyle='round,pad=0,rounding_size=0.3', fc='none', ec=YELLOW, lw=2.6,
+                                               alpha=a * br * (1 - root), zorder=9))
+            x += g * m + 0.32
+            n += 1
+    fee = at(t, c_fee - 0.1, 0.4) * (1 - at(t, c_four - 0.1, 0.4))
+    txt(ax, 7.75, 6.65, 'fee?', a * fee, size=34, color=RED, ha='center')
+    txt(ax, 7.75, 6.65, 'free', a * at(t, c_free + 0.4, 0.4), size=36, color=GREEN, ha='center')
+    top = a * q * (1 - 0.75 * foc)
+    txt(ax, 1.15, 3.2, r'$c^z$', top, size=42, ha='center', slide=0)
+    x, y = 2.2, 3.6
+    base = math.pi / 2
     for k, (c, m) in enumerate(SORT):
         if k == 2:
-            x, y = 2.3, 4.25
-        f = B.q(6, (0.17 + 0.075 * k) * L, 1.2)
+            x, y = 2.2, 2.75
+        f = min(1.0, max(0.0, (t - c_ev - 0.35 - 0.62 * k) / 1.0))
         d = base + (math.pi / 4) * k
         for i in range(m):
-            tx, ty = gx + (0.95 + 0.50 * i) * math.cos(d), gy + (0.95 + 0.50 * i) * math.sin(d)
+            tx, ty = GX_ + (0.95 + 0.52 * i) * math.cos(d), GY_ + (0.95 + 0.52 * i) * math.sin(d)
             fi = ease(1.4 * f - 0.4 * i / m)
-            bead(ax, lerp(x + g * i, tx, fi), lerp(y, ty, fi) + 0.7 * math.sin(math.pi * fi), 0, r, a * B.q(6, 0.3, 0.7), c=c, z=8)
+            bead(ax, lerp(x + g * i, tx, fi), lerp(y, ty, fi) + 0.7 * math.sin(math.pi * fi), 0, r, a * q * (1 - 0.35 * foc), c=c, z=8)
         x += g * m + 0.35
-    txt(ax, 15.4, 0.95, 'schematic', a * B.q(6, 0.3, 0.7), size=14, color=DIM, ha='right')
+    txt(ax, 15.4, 0.95, 'schematic', a * q, size=20, color=DIM, ha='right')
 
 
 # ------------------------------------------------------------------------------------------------ beats 7 to 9: the seesaw
 
-UNIT = 1.18                                               # world height of one line's worth
+UNIT = 1.30                                               # world height of one line's worth
+SEE = (8.0, 1.75)
 
 
-def balance(ax, cx, cy, left, right, a, gain=0.55, width=9.4):
-    """The seesaw with a stack on each pan; left, right = [(height in units, colour, text)]. It tilts by the difference of the two sums."""
+def balance(ax, cx, cy, left, right, a, gain=0.55, width=9.4, limit=0.0, tremble=0.0):
+    """The seesaw with a stack on each pan; left, right = [(height in units, colour, text)]. It tilts by the difference of the two sums.
+    limit: an empty frame on the left pan, as high as the first two blocks on the right."""
     d = sum(b[0] for b in left) - sum(b[0] for b in right)
-    th = max(-0.17, min(0.17, gain * d))
+    th = max(-0.15, min(0.15, gain * d)) + tremble
     ax.add_patch(mp.Polygon([(cx - 0.45, cy - 0.75), (cx + 0.45, cy - 0.75), (cx, cy)], closed=True, color=GREY, alpha=a))
     c, s = math.cos(th), math.sin(th)
     H = width / 2
     ax.plot([cx - H * c, cx + H * c], [cy + H * s, cy - H * s], color=WHITE, lw=5, alpha=a, solid_capstyle='round')
     for side, st in ((-1, left), (1, right)):
         x, y = cx + side * (H - 1.35) * c, cy - side * (H - 1.35) * s
+        put = lambda p, q: (x + p * c + q * s, y - p * s + q * c)
         up = 0.05
         for h, col, lab in st:
             hh = h * UNIT
             if hh <= 0.002:
                 continue
-            pts = [(-0.95, up), (0.95, up), (0.95, up + hh), (-0.95, up + hh)]
-            pts = [(x + p * c + q * s, y - p * s + q * c) for p, q in pts]
-            ax.add_patch(mp.Polygon(pts, closed=True, fc=col, ec=BG, lw=1.6, alpha=0.9 * a, zorder=3))
-            if lab and hh > 0.3:
-                m = up + hh / 2
-                ax.text(x + m * s, y + m * c, lab, color=BG, fontsize=20, ha='center', va='center', alpha=a, rotation=-math.degrees(th), zorder=4,
-                        fontweight='bold')
+            ax.add_patch(mp.Polygon([put(-0.95, up), put(0.95, up), put(0.95, up + hh), put(-0.95, up + hh)], closed=True, fc=col, ec=BG, lw=1.6,
+                                    alpha=0.9 * a, zorder=3))
+            if lab and hh > 0.36:
+                ax.text(*put(0, up + hh / 2), lab, color=WHITE, fontsize=23, ha='center', va='center', alpha=a, rotation=-math.degrees(th), zorder=4)
             up += hh
+        if side < 0 and limit > 0:
+            z = 0.05 + 2 * UNIT
+            ax.plot(*zip(put(-0.98, 0.05), put(-0.98, z), put(0.98, z), put(0.98, 0.05)), color=TEAL, lw=2.6, ls=(0, (4, 3)), alpha=limit * a, zorder=4)
     return th
 
 
@@ -531,109 +696,117 @@ def tipping_log10():
 
 
 def scene_budget(ax, t, B):
-    a = B.a(7, 0.8) * (1 - B.q(8, -0.35, 0.5))
+    a = at(t, B.s(7) - 0.1, 0.7) * (1 - at(t, B.s(8) - 0.25, 0.5))
     if a <= 0:
         return
     n, best, show = sample()
-    L = B.e(7) - B.s(7)
-    t0 = 0.26 * L
-    w = (0.97 * L - t0) / (len(show) + 1.5)              # the last one stays longer
-    u = max(0.0, (t - B.s(7) - t0) / w)
-    k = min(len(show) - 1, int(u))
+    show = show[1:]
+    c_wh, c_rep, c_no = cue(B, 7, 'Whatever'), cue(B, 7, 'counting only'), cue(B, 7, 'go no deeper')
+    m = len(show)
+    # the points come one after another; the best of all arrives with the words of the bound, and stays
+    w = (c_no + 0.2 - c_wh) / (m - 1)
+    u = max(0.0, (t - c_wh + 0.1) / w)
+    k = min(m - 1, int(u))
     f = min(1.0, u - k)
     A, Bb, g = show[k]
-    prev = show[k - 1][2] if k else 0.0
-    val = lerp(prev, g, ease(f / 0.4)) if u > 0 else 0.0
-    h = 0.5 * math.log(A * A + Bb * Bb)
-    bl = B.q(7, 0.6, 0.8)
-    balance(ax, 8.0, 2.1, [(val, GOLD, '')], [(bl, TEAL, ''), (bl, TEAL, ''), (0.15 * bl, DIM, '')], a)
-    txt(ax, 13.7, 4.6, "two lines'\nworth", a * bl, size=24, color=TEAL, ha='left')
+    val = lerp(show[k - 1][2] if k else 0.0, g, ease(f / 0.6)) if u > 0 else 0.0
+    b1, b2 = at(t, cue(B, 7, 'the wall') - 0.1, 0.5), at(t, cue(B, 7, 'the wall') + 0.25, 0.5)
+    push = 0.02 * math.exp(-1.2 * max(0.0, t - c_no - 0.4)) * math.sin(6 * (t - c_no - 0.4)) if t > c_no + 0.4 else 0.0
+    balance(ax, *SEE, [(val, GOLD, '')], [(b1, TEAL, ''), (b2, TEAL, '')], a, limit=at(t, c_wh - 0.2, 0.7), tremble=push)
+    txt(ax, 13.75, 3.9, "two lines'\nworth", a * b2, size=28, color=TEAL, ha='left')
     if u <= 0:
         return
-    al = a * min(1, 5 * f) * (1 if k == len(show) - 1 else 1 - max(0.0, (f - 0.9) / 0.1))
-    txt(ax, 0.8, 8.0, f'({A}, {Bb})', al, size=30, color=YELLOW, slide=0)
-    x, r = 0.95, 0.31
+    last = k == m - 1
+    al = a * min(1, 6 * f) * (1 if last else 1 - max(0.0, (f - 0.88) / 0.12))
+    txt(ax, 0.8, 7.7, f'({A}, {Bb})', al, size=34, color=YELLOW, slide=0)
     F = {}
     for nn, c in ((A - Bb, GOLD), (A + Bb, BLUE), (A * A + Bb * Bb, PURPLE)):
         for p in factor(nn):
-            F.setdefault((p, c), 0)
-            F[(p, c)] += 1
-    X = 4.0
-    for (p, c), m in F.items():
-        rep = m > 1 and p != 2
-        for _ in range(m):
-            rr = r if len(str(p)) < 3 else 0.42 if len(str(p)) < 5 else 0.5
-            bead(ax, X + rr, 8.0, p, rr, al * (1 if rep else 0.30), c=c if rep else GREY)
-            X += 2.2 * rr
-        X += 0.16
-    txt(ax, 0.8, 7.2, 'only repeated odd primes count', a * B.q(7, t0 + 0.6, 0.7), size=22, color=GREY)
-    if k == len(show) - 1:
-        txt(ax, 8.0, 6.75, f'the best of {n:,} points', a * min(1, 4 * f), size=26, color=GOLD, ha='center')
+            F[(p, c)] = F.get((p, c), 0) + 1
+    X = 3.9
+    drop = at(t, c_rep - 0.1, 0.5)                                       # singles count for nothing: they fall away
+    for (p, c), mm in F.items():
+        rep = mm > 1 and p != 2
+        r = 0.45 if rep else 0.26
+        for _ in range(mm):
+            bead(ax, X + r, 7.7 - (0 if rep else 0.9 * drop), p if rep else 0, r, al * (1 if rep else 0.75 * (1 - drop)), c=c if rep else GREY)
+            X += 2.15 * r
+        X += 0.14
+    txt(ax, 3.9, 6.55, f'the best of {n:,} points', a * at(t, c_no + 0.5, 0.5), size=28, color=GOLD)
 
 
 def scene_tip(ax, t, B):
-    a = B.a(8, 0.6) * (1 - B.q(9, 0.44 * (B.e(9) - B.s(9)), 0.8))
+    c_cube = cue(B, 9, 'Cubes')
+    a = at(t, B.s(8) - 0.15, 0.5) * (1 - at(t, c_cube - 0.35, 0.6))
     if a <= 0:
         return
-    txt(ax, 15.4, 0.95, 'schematic stacks', a * B.win(8, 8), size=16, color=GREY, ha='right', slide=0)
-    L = B.e(8) - B.s(8)
-    L8 = B.e(9) - B.s(9)
-    # the size of the sum, as a power of ten: small at first, then swept through the tipping point
-    size = keyed(t, [(B.s(8) + 0.80 * L, 9.0), (B.e(8) + 0.1, 40.0), (B.s(9) + 0.10 * L8, 40.0), (B.s(9) + 0.30 * L8, 12.0), (B.s(9) + 0.44 * L8, 60.0)])
+    c_all, c_half, c_and, c_more = cue(B, 8, 'all four'), cue(B, 8, 'a little'), cue(B, 8, 'And four'), cue(B, 8, 'more than two')
+    c_each = cue(B, 8, 'Of each')
+    c_slack, c_grow, c_past, c_below = cue(B, 9, 'some slack'), cue(B, 9, 'worth less'), cue(B, 9, 'past a'), cue(B, 9, 'below it')
+    # the size of the sum, as a power of ten: big in beat 8; then from small to big, and past the tipping point
+    size = keyed(t, [(B.s(9) - 0.45, 44.0), (c_slack + 0.25, 8.5), (c_grow, 8.5), (c_past + 0.2, tipping_log10() + 1.0), (c_past + 1.5, 57.0),
+                     (c_below - 0.1, 57.0), (c_below + 1.0, 14.0), (c_cube - 0.4, 9.0)])
     h = size * math.log(10) / 4
     slack = LOSS / h
     cols = (GOLD, BLUE, PURPLE, PINK)
-    fall = [B.q(8, (0.42 + 0.075 * k) * L, 0.9) for k in range(4)]
-    left = [(J4 * (1 if fall[k] > 0.98 else 0), cols[k], '') for k in range(4)]
-    th = balance(ax, 8.0, 2.1, [b for b in left if b[0] > 0], [(1, TEAL, ''), (1, TEAL, ''), (slack, DIM, 'slack')], a, gain=1.6 if B.q(8, 0.78 * L, 0.1) > 0 else 0.55)
-    # each line's worth: a stack of four equal beads of which the proof counts J4
-    for k in range(4):
-        ap = B.q(8, 0.25 + 0.35 * k, 0.6) * (1 - B.q(8, (0.42 + 0.075 * k) * L, 0.3))
-        cut = B.q(8, 0.30 * L, 0.9)
-        x = 2.0 + 1.75 * k
-        y0, H = 5.6, UNIT * 1.75
+    fall = [at(t, c_and - 0.15 + 0.30 * k, 0.65) for k in range(4)]
+    left = [(J4 if fall[k] > 0.98 else 0, cols[k], '') for k in range(4)]
+    s9 = at(t, B.s(9) - 0.2, 0.5)
+    # while the blocks land the beam is let go only at the last one
+    balance(ax, *SEE, [b for b in left if b[0] > 0], [(1, TEAL, ''), (1, TEAL, ''), (slack, '#6b7280', 'slack' if s9 > 0.5 else '')], a,
+            gain=lerp(0.55, 1.6, at(t, c_more - 0.35, 0.4)), limit=1 - at(t, c_and - 0.2, 0.4))
+    for k in range(4):                                       # each line's worth: a stack of four beads, of which the proof counts J4
+        x0 = 2.3 + 1.9 * k
+        cb = at(t, c_all - 0.25 + 0.25 * k, 0.5)
+        ap = cb * (1 - at(t, c_and - 0.2 + 0.30 * k, 0.25))
+        cut = at(t, c_each - 0.1, c_half + 0.9 - c_each)
+        y0, H = 5.55, 2.72
         if ap > 0:
             for j in range(4):
-                bead(ax, x, y0 + 0.28 + 0.58 * j, 0, 0.27, a * ap * (1 - 0.0 * cut), c=cols[k])
-            hh = 2.32 * (1 - J4) * cut
-            ax.add_patch(mp.Rectangle((x - 0.42, y0 + 2.32 - hh), 0.84, hh, color=BG, alpha=0.8 * a * ap, zorder=8, lw=0))
-            ax.plot([x - 0.5, x + 0.5], [y0 + 2.32 - hh] * 2, color=WHITE, lw=2, alpha=a * ap * min(1, 3 * cut), zorder=9)
+                bead(ax, x0, y0 + 0.32 + 0.68 * j + 0.5 * (1 - cb), 0, 0.32, a * ap, c=cols[k])
+            hh = H * (1 - J4) * cut
+            ax.add_patch(mp.Rectangle((x0 - 0.5, y0 + H - hh), 1.0, hh, color=BG, alpha=0.82 * a * ap, zorder=8, lw=0))
+            ax.plot([x0 - 0.62, x0 + 0.62], [y0 + H - hh] * 2, color=WHITE, lw=2.6, alpha=a * ap * min(1, 3 * cut), zorder=9)
         f = fall[k]
         if 0 < f < 0.98:
-            tx, ty = 8.0 - (4.7 - 1.35), 2.25 + UNIT * J4 * (sum(1 for q in range(k) if fall[q] > 0.98)) + 0.5
-            xx, yy = lerp(x, tx, f), lerp(y0 + 0.6, ty, f ** 2)
-            ax.add_patch(mp.Rectangle((xx - 0.95 * (0.45 + 0.55 * f), yy - UNIT * J4 / 2), 1.9 * (0.45 + 0.55 * f), UNIT * J4, fc=cols[k], ec=BG, alpha=0.9 * a, zorder=6))
-    txt(ax, 9.3, 6.9, 'four lines, a little\nmore than half of each', a * B.q(8, 0.32 * L, 0.7) * (1 - B.q(8, 0.74 * L, 0.5)), size=26, color=WHITE)
-    txt(ax, 13.7, 4.6, "two lines'\nworth", a, size=24, color=TEAL, ha='left')
-    # the size axis with the tipping point
-    ga = a * B.q(8, 0.76 * L, 0.7)
-    if ga > 0:
-        X = lambda s_: 1.6 + (s_ - 0) * 12.8 / 60
+            tx, ty = SEE[0] - (4.7 - 1.35), SEE[1] + 0.35 + UNIT * J4 * (k + 0.5)
+            xx, yy = lerp(x0, tx, f), lerp(y0 + 0.7, ty, f ** 2)
+            hw = 0.95 * (0.45 + 0.55 * f)
+            ax.add_patch(mp.Rectangle((xx - hw, yy - UNIT * J4 / 2), 2 * hw, UNIT * J4, fc=cols[k], ec=BG, alpha=0.9 * a, zorder=6))
+    txt(ax, 10.4, 7.0, 'a little more\nthan half counts', a * at(t, c_half, 0.5) * (1 - at(t, c_and + 0.6, 0.5)), size=30, color=WHITE)
+    txt(ax, 13.75, 3.9, "two lines'\nworth", a * (1 - at(t, c_past - 0.2, 0.5)), size=28, color=TEAL, ha='left')
+    txt(ax, 15.4, 0.95, 'schematic stacks', a * (1 - s9), size=20, color=DIM, ha='right', slide=0)
+    if s9 > 0:                                               # the size axis with the tipping point
+        ga = a * s9
+        X = lambda s_: 1.4 + s_ * 13.2 / 60
         tp = tipping_log10()
-        s8 = B.q(9, 0.0, 1.2)
-        ax.plot([X(0), X(60)], [7.15] * 2, color=GREY, lw=2, alpha=ga)
-        ax.add_patch(mp.Rectangle((X(0), 7.03), X(min(size, tp)) - X(0), 0.24, color=TEAL, alpha=0.8 * ga, lw=0))
-        if size > tp:
-            ax.add_patch(mp.Rectangle((X(tp), 7.03), X(size) - X(tp), 0.24, color=RED, alpha=0.85 * ga, lw=0))
-        ax.plot([X(tp)] * 2, [6.8, 7.5], color=YELLOW, lw=3, alpha=ga)
-        glowdot(ax, X(size), 7.15, WHITE, ga, ms=12, zorder=6)
-        txt(ax, X(0), 6.55, 'size of the sum', ga * (1 - s8), size=20, color=GREY)
-        txt(ax, 0.5 * (X(0) + X(tp)), 7.85, 'checked by computer', ga * s8, size=24, color=TEAL, ha='center')
-        txt(ax, 0.5 * (X(tp) + X(60)), 7.85, 'impossible', ga * s8, size=24, color=RED, ha='center')
-        txt(ax, 14.4, 6.55, 'every exponent four or more', ga, size=18, color=GREY, ha='right')
-        txt(ax, X(tp), 6.45, r'$2^{74}$', ga, size=26, color=YELLOW, ha='center')
+        ax.plot([X(0), X(60)], [7.1] * 2, color=GREY, lw=2.4, alpha=ga)
+        no, ck = at(t, c_past + 0.1, 0.5), at(t, c_below - 0.1, 0.8)
+        if size > tp or no > 0:
+            ax.add_patch(mp.Rectangle((X(tp), 6.96), (X(60) - X(tp)) * at(t, c_past + 0.2, 1.3), 0.28, color=RED, alpha=0.85 * ga, lw=0))
+        ax.add_patch(mp.Rectangle((X(tp) - (X(tp) - X(0)) * ck, 6.96), (X(tp) - X(0)) * ck, 0.28, color=GREEN, alpha=0.8 * ga, lw=0))
+        ax.plot([X(tp)] * 2, [6.75, 7.45], color=YELLOW, lw=3.4, alpha=ga * at(t, c_grow, 0.6))
+        glowdot(ax, X(size), 7.1, WHITE, ga, ms=15, zorder=6)
+        txt(ax, X(0), 7.75, 'size of the sum', ga * (1 - at(t, c_below - 0.7, 0.5)), size=26, color=GREY)
+        txt(ax, 0.5 * (X(0) + X(tp)), 7.75, 'all checked', ck * a, size=28, color=GREEN, ha='center')
+        txt(ax, 0.5 * (X(0) + X(tp)) - 0.35, 6.5, 'three fourth powers: Fermat', at(t, cue(B, 9, 'but for three') - 0.1, 0.6) * ck * a, size=22, color=GREY, ha='center')
+        txt(ax, 0.5 * (X(tp) + X(60)), 7.75, 'impossible', no * a, size=28, color=RED, ha='center')
+        txt(ax, 14.6, 6.35, 'every exponent four or more', ga * no, size=22, color=GREY, ha='right')
+        txt(ax, X(tp), 6.3, r'$2^{74}$', ga * at(t, c_grow, 0.6), size=30, color=YELLOW, ha='center')
 
 
 def scene_hex(ax, t, B):
-    L8 = B.e(9) - B.s(9)
-    a = B.q(9, 0.50 * L8, 0.8) * (1 - B.q(10, -0.4, 0.6))
+    c0 = cue(B, 9, 'Cubes')
+    a = at(t, c0 - 0.2, 0.6) * (1 - at(t, B.s(10) - 0.35, 0.5))
     if a <= 0:
         return
-    hx = B.q(9, 0.58 * L8, 1.6)
-    u = max(0.0, t - B.s(9) - 0.58 * L8 - 1.6)
-    scene_roots(ax, t, a, 0.9 * u, hx, 9)
-    txt(ax, 4.1, 8.1, 'six roots of one', a * hx, size=24, color=GOLD, ha='center')
-    txt(ax, 11.7, 8.1, 'six lines of the hexagonal grid', a * hx, size=24, color=GOLD, ha='center')
+    hx = at(t, cue(B, 9, 'on a hexagonal') - 0.5, 1.0)          # the square grid leans over into the hexagonal one
+    th = 1.15 * max(0.0, t - c0)
+    roots_circle(ax, a, 4, 1 - hx, th)
+    roots_circle(ax, a * hx, 6, 1.0, None)
+    base = grid_lines(ax, a, hx, [1] * 6)
+    spinning(ax, a, base, th)
+    txt(ax, GX_, 8.15, 'six lines', a * at(hx, 0.5, 0.5), size=28, color=GOLD, ha='center')
 
 
 # ------------------------------------------------------------------------------------------------------- beat 10: the digits
@@ -643,35 +816,40 @@ def digits(n, p, k):
 
 
 def scene_digits(ax, t, B):
-    a = B.a(10, 0.8)
+    a = at(t, B.s(10) - 0.1, 0.6)
     if a <= 0:
         return
-    L = B.e(10) - B.s(10)
-    for (x, y), k, s0, yc in (((A0, B0), 3, 0.06, 6.2), ((103, 22), 5, 0.40, 2.7)):
-        ap = B.q(10, s0 * L, 0.8)
+    c_ag, c_dig, c_wr, c_next, c_that = (cue(B, 10, w) for w in ('agreeing', 'more digits', 'written in', 'The next', 'exactly that'))
+    txt(ax, 8.95, 8.0, 'written in threes', a * at(t, c_wr - 0.1, 0.5), size=28, color=GREY, ha='center')
+    for (x, y), t0, t1, yc in (((A0, B0), B.s(10) - 0.1, c_ag - 0.1, 6.1), ((103, 22), c_wr + 0.3, c_next - 0.2, 2.65)):
+        ap = at(t, t0, 0.6)
         da, db = digits(x, 3, 5), digits(y, 3, 5)
         same = 0
         while same < 5 and da[4 - same] == db[4 - same]:
             same += 1
+        beat_ = math.sin(math.pi * min(1.0, max(0.0, (t - c_that) / 1.0)))
         for j in range(5):
-            X = 6.6 + 1.25 * j
-            q = B.q(10, (s0 + 0.12) * L + 0.42 * (4 - j), 0.45) if j >= 5 - same else 0
+            X = 6.45 + 1.25 * j
+            q = at(t, t1 + 0.5 * (4 - j), 0.4) if j >= 5 - same else 0
             if q > 0:
-                ax.add_patch(mp.FancyBboxPatch((X - 0.46, yc - 1.12), 0.92, 2.24, boxstyle='round,pad=0.02,rounding_size=0.16', fc=GOLD, ec='none', alpha=0.30 * a * ap * q))
+                g = 0.06 * math.sin(math.pi * min(1.0, max(0.0, (t - t1 - 0.5 * (4 - j)) / 0.6))) + 0.05 * beat_
+                ax.add_patch(mp.FancyBboxPatch((X - 0.46 - g, yc - 1.14 - g), 0.92 + 2 * g, 2.28 + 2 * g, boxstyle='round,pad=0.02,rounding_size=0.16', fc=GOLD, ec='none',
+                                               alpha=(0.30 + 0.25 * beat_) * a * ap * q))
             lead0 = [all(v == 0 for v in d[:j + 1]) and j < 4 for d in (da, db)]
             for d, dy, l0 in ((da, 0.58, lead0[0]), (db, -0.58, lead0[1])):
-                txt(ax, X, yc + dy, str(d[j]), a * ap * (0.25 if l0 else 1), size=46, color=mix(WHITE, GOLD, q), ha='center', slide=0)
+                txt(ax, X, yc + dy, str(d[j]), a * ap * lerp(0.25 if l0 else 1, 1, q), size=48, color=mix(WHITE, GOLD, q), ha='center', slide=0)
         for n_, dy in ((x, 0.58), (y, -0.58)):
-            txt(ax, 4.4, yc + dy, str(n_), a * ap, size=38, color=YELLOW, ha='right')
-            txt(ax, 5.1, yc + dy, '=', a * ap, size=30, color=GREY, ha='center')
+            txt(ax, 4.2, yc + dy, str(n_), a * ap, size=42, color=YELLOW, ha='right')
+            txt(ax, 5.0, yc + dy, '=', a * ap, size=32, color=GREY, ha='center')
         for j in range(same):                               # the pin's depth: one bead per digit of agreement
-            q = B.q(10, (s0 + 0.12) * L + 0.42 * j, 0.45)
-            bead(ax, 13.6 + 0.0 * j, yc - 0.95 + 0.62 * j, 3, 0.29, a * ap * q)
+            q = at(t, t1 + 0.5 * j, 0.4)
+            bead(ax, 13.5, yc - 1.12 + 0.75 * j, 3, 0.36, a * ap * q)
 
 
 def draw(fig, t, B):
-    ax = world(fig)
-    heading(ax, TITLE, B.a(0, 0.8) * (1 - B.q(1, -0.3, 0.6)))
+    carry(fig, 'p2_grh', t)
+    ax = cam(fig)
+    heading(ax, TITLE, at(t, 0.7, 0.6) * (1 - at(t, B.s(1) - 0.2, 0.5)), size=28)
     scene_suspect(ax, t, B)
     scene_plane(ax, t, B)
     scene_torus(ax, t, B)
@@ -681,6 +859,5 @@ def draw(fig, t, B):
     scene_tip(ax, t, B)
     scene_hex(ax, t, B)
     scene_digits(ax, t, B)
-    for x in fig.axes:
-        x.set_xlim(0, 16)
-        x.set_ylim(0, 9)
+    ax.set_xlim(0, 16)
+    ax.set_ylim(0, 9)

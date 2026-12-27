@@ -31,6 +31,8 @@ Claims of the picture:
   zeros of zeta and L(chi_4) (PARI) beyond and for the what-if; a zero rho enters with size 1/(rho (1 - rho)), as in `isPolar_primeError`.
 - Two independent arrows with whole-number entries span at least one tile, since their determinant is a non-zero whole number -> classical; it is
   step 5 in the plane (the size at infinity of a non-zero whole number pays for its depth at the primes).
+- The half-sized patch with entries one half, and the red patches, are what cannot be -> the same statement; pictures of an impossibility
+- The box that opens one direction after another stands for "a vast number of dimensions" (it stops at eight) -> schematic drawing
 - Two roads -> `Data.seesaw`: definite spaces X_0, ..., X_m then restriction to Y_m (`Data.Bmu`), or a Poincare series to the indefinite Y_0 and up
   the chain Y_0, ..., Y_m (`liftChainY`), Y_m definite. The saddle unbends: the negative directions of Y_j are the numbers k + j, k + j + 2, ...
   below k + m, one fewer at every second link, none at Y_m -> N/Exchange/GridParameters.lean:48 `signsY`. Drawn as one direction turning
@@ -40,6 +42,7 @@ Claims of the picture:
   proof pays with the period and the level prime (`mainAsk`, `chowlaSelbergConst`, `heightPerRow_le`). Right less left is R(x), exactly.
 - The number of links lies between sqrt(x) and 2 sqrt(x) -> N/Data/AdmissibleData.lean `m_mem`; drawn sqrt(x), rounded. The ceiling falls by R(x) at each
   link: computed. The height of the room stands for the error terms (a small power of x) and is schematic; said on screen.
+- In beat 1 the window slides on to larger numbers (e^5.7 to about e^24), the curve computed from the zeros throughout
 - A stray pair makes R too large again and again; the x shown is one where its wave peaks -> computed; step 1.
 - No zero of any Dirichlet L-function right of the line -> `New.grh`, `RH.generalized_riemann_hypothesis`.
 - From link to link the lattice's lines move by at most one step at each chosen prime -> N/Seesaw/LinesStep.lean `Grading.HasNearLines.step`. That
@@ -47,33 +50,46 @@ Claims of the picture:
   step drawn: the square grid turned by (3 + 4i)/5 shares with itself the sublattice (2 + i), one point in five, a line of the grid mod 5 -> computed.
 Changed from the last cut: the chain, the sphere, the saddle and the two red walls were symbols with nothing moving them. Now each wall is what
 one road does, the ceiling moves by the computed surplus, and the reason one link loses is on screen: a factorial against one kind of prime.
+Refined: the last section's lattice squares up into the grid; one prime too many is tried and springs back; a line runs up the two columns as
+they cancel; every timing hangs on a word.
 "The volume of the whole chain is pinned" was loose: what is pinned is the volume of one lattice, reached along two chains.
 """
 import numpy as np
+from engine import cue as word_at
 from kit import *
+from sec.p2_tensor import Stage
 
 TITLE = 'GRH: a volume pinned from both sides'
 BEATS = [
     "Take the square grid. Some primes are the squared length of an arrow in it. The others never are. Do the two kinds stay level?",
     ("That race has zeros of its own. Put a pair off their line, and the primes no arrow reaches run up a surplus, again and again, "
-     "far beyond the square root.", 0.6),
+     "far beyond the square root.", 0.3),
     "The proof turns that surplus into something impossible. On a grid of whole numbers, two arrows that don't line up always span "
     "at least one tile.",
     ("If a prime divides every entry, divide it out: the patch shrinks, and stays on the grid. So primes push a volume down, and "
      "whole numbers hold it up.", 0.3),
     ("The proof does this in a vast number of dimensions, and reaches one lattice by two roads: one through round spaces, one through "
-     "a saddle that unbends, link by link, until it's round.", 0.5),
+     "a saddle that unbends, link by link, until it's round.", 0.3),
     ("Look at one link of the round road. The numbers in it grow like a factorial, where every prime has its share. What divides "
-     "back out has none of the gold, and the blue primes' share twice over. If the two kinds are level, that cancels.", 0.4),
+     "back out has none of the gold, and the blue primes' share twice over. If the two kinds are level, that cancels.", 0.3),
     ("If blue is ahead, each link comes out a hair too small. There are about as many links as the square root of how far you "
      "count, and every one lowers the ceiling on the volume.", 0.3),
     ("The saddle road gives the floor. With every zero on its line, there's room between the two. With a stray pair, the ceiling "
-     "falls through.", 1.4),
+     "falls through.", 0.8),
     "No lattice fits in there, so there's no stray pair, however you sort the primes by remainder. That's the generalised Riemann "
     "hypothesis, and it's proved.",
     "From link to link, the lattice moves by at most a single step at any one prime. Keep that step in mind: part three is about it. "
     "Next, the same weighing, done with flags.",
 ]
+
+def cue(B, i, frag):
+    """The moment the voice says `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    return ease((t - t0) / d)
+
 
 STRIP = '#16202e'
 SL, SR, MID = 4.7, 15.35, 4.5
@@ -169,7 +185,7 @@ def strip(ax, x0, x1, y0, y1, a, line, g=20.0):
     else:
         ax.plot([X(0.5)] * 2, [y0, y1], color=YELLOW, lw=1.8, alpha=a * line, zorder=2)
     for b, s in ((0, '0'), (0.5, '½'), (1, '1')):
-        ax.text(X(b), y0 - 0.28, s, color=YELLOW if b == 0.5 else GREY, fontsize=18, ha='center', va='center', alpha=a)
+        ax.text(X(b), y0 - 0.28, s, color=YELLOW if b == 0.5 else GREY, fontsize=22, ha='center', va='center', alpha=a)
     return X, Y
 
 
@@ -199,18 +215,34 @@ def zeros_on(ax, X, Y, a, lift, d, g=20.0):
 def scene_grid(ax, t, B):
     """Beat 0: a circle of squared radius n grows over the grid; at a prime it either meets grid points or misses them all."""
     s, e = B.s(0), B.e(0)
-    a = B.a(0, 0.6) * (1 - ease((t - e + 0.1) / 0.6))
+    a = at(t, 0.05, 0.4) * (1 - ease((t - e + 0.1) / 0.6))
     if a <= 0:
         return
-    n = keyed(t, [(s + 0.9, 2.2), (s + 2.5, 5.6), (s + 4.3, 13.6), (e, 47.0)])
+    t_sq, t_oth, t_lev = cue(B, 0, 'squared length') + 0.2, cue(B, 0, 'The others') - 0.1, cue(B, 0, 'Do the two') - 0.1
+    T = (s + 1.1, t_sq, t_oth, t_oth + 1.0, t_lev, e - 0.2)
+    n = keyed(t, list(zip(T, (2.2, 5.4, 6.3, 11.6, 14.5, 47.0))))
     cx, cy = 5.0, 4.45
-    u = keyed(t, [(s + 0.9, 1.30), (s + 2.5, 1.18), (s + 4.3, 0.86), (e, 0.51)])
+    u = keyed(t, list(zip(T, (1.30, 1.18, 1.14, 0.90, 0.84, 0.51))))
     K = int(4.6 / u) + 1
     g = np.arange(-K, K + 1)
     gx, gy = np.meshgrid(g, g)
     r2 = gx ** 2 + gy ** 2
     m = np.hypot(gx, gy) * u <= 4.1
-    ax.plot(cx + u * gx[m], cy + u * gy[m], 'o', ms=3.5 + 2.5 * u, color=DIM, alpha=a, mec='none', zorder=2)
+    w = ease((t - 0.5) / 1.2)
+    if w < 1:                                                               # the last section's lattice turns to face us and squares up
+        st = Stage(tilt=0.85 * (1 - w), yaw=0.5 * (1 - w), cx=lerp(8.0, cx, w), cy=lerp(4.5, cy, w), sc=lerp(1.05, u, w), persp=0.04 * (1 - w))
+        M = lerp(np.array([[1.0, 0.0], [0.35, 0.95]]), np.eye(2), w)
+        a0 = 1 - ease((t - e + 0.1) / 0.6)
+        Q = np.column_stack([gx.ravel(), gy.ravel()])
+        d = np.hypot(*Q.T)
+        X, Y = st(*(Q @ M).T)
+        col = np.tile(np.append(rgb(mix(GOLD, DIM, w)), 1.0), (len(Q), 1))
+        col[:, 3] = np.where(d * u <= 4.1, lerp(np.clip(1.25 - d / 4.75, 0, 1), 1.0, w), np.clip(1.25 - d / 4.75, 0, 1) * (1 - w)) * a0
+        ax.scatter(X, Y, s=(3.5 + 2.5 * u) ** 2, c=col, edgecolors='none', zorder=2)
+        x, y = st(*(np.array([[0, 0], [1, 0], [1, 1], [0, 1]]) @ M).T)
+        ax.fill(x, y, color=GOLD, alpha=0.28 * (1 - w) * a0, zorder=1.9)
+    else:
+        ax.plot(cx + u * gx[m], cy + u * gy[m], 'o', ms=3.5 + 2.5 * u, color=DIM, alpha=a, mec='none', zorder=2)
     th = np.linspace(0, 2 * math.pi, 240)
     ps = [int(p) for p in primes_upto(61) if p > 2]
     hit, miss = [], []
@@ -232,15 +264,16 @@ def scene_grid(ax, t, B):
             b, c2 = [(i, int(math.isqrt(p - i * i))) for i in range(1, 9) if i * i < p and math.isqrt(p - i * i) ** 2 == p - i * i][0]
             arrow(ax, cx, cy, cx + u * c2, cy + u * b, a * on * fresh, GOLD, lw=3.2, head=20, zorder=6)
     r = u * math.sqrt(n)
-    ax.plot(cx + r * np.cos(th), cy + r * np.sin(th), color=WHITE, lw=1.4, alpha=0.7 * a, zorder=3.5)
+    ax.plot(cx + r * np.cos(th), cy + r * np.sin(th), color=WHITE, lw=1.4, alpha=0.7 * a * at(t, s + 0.7, 0.5), zorder=3.5)
     # the race
     for lane, y, c, name in ((hit, 5.85, GOLD, 'an arrow reaches it'), (miss, 3.25, BLUE, 'no arrow does')):
-        txt(ax, 9.75, y + 0.95, name, a * B.q(0, 1.0, 0.8), size=24, color=c)
-        ax.plot([9.75, 15.4], [y - 0.45] * 2, color=DIM, lw=1.2, alpha=a * B.q(0, 1.0, 0.8))
+        q = lerp(0.35, 1.0, at(t, t_oth, 0.5)) if c == BLUE else 1.0           # the blue ones wait for their word
+        txt(ax, 9.75, y + 0.95, name, a * q * at(t, t_sq - 0.5 if c == GOLD else s + 1.6, 0.5), size=26, color=c)
+        ax.plot([9.75, 15.6], [y - 0.45] * 2, color=DIM, lw=1.2, alpha=a * B.q(0, 0.8, 0.8))
         for j, (p, on) in enumerate(lane):
-            x = 10.05 + 0.62 * j
-            ax.add_patch(mp.Circle((x, y), 0.29 * on, color=c, alpha=a * on, lw=0))
-            ax.text(x, y - 0.02, str(p), color=BG, fontsize=16, ha='center', va='center', alpha=a * on, weight='bold')
+            x = 10.10 + 0.72 * j
+            ax.add_patch(mp.Circle((x, y), 0.34 * on, color=c, alpha=a * on * q, lw=0))
+            ax.text(x, y - 0.02, str(p), color=BG, fontsize=23, ha='center', va='center', alpha=a * on * q, weight='bold')
 
 
 def scene_race(ax, t, B):
@@ -250,28 +283,33 @@ def scene_race(ax, t, B):
     a = ease((t - s - 0.2) / 0.7) * (1 - ease((t - e + 0.2) / 0.6))
     if a <= 0:
         return
-    lift = 1 - ease((t - s - 0.30 * L) / (0.14 * L))
-    d = 0.17 * ease((t - s - 0.45 * L) / (0.18 * L))
+    t_put, t_off = cue(B, 1, 'Put a pair') - 0.2, cue(B, 1, 'off their line') - 0.1
+    lift = 1 - ease((t - t_put) / max(0.4, t_off - t_put))
+    d = 0.17 * at(t, t_off, 1.2)
     l0 = math.log(300)
     l1 = math.log(1e9)
-    lx, rest = others(l0, l1, 3000)
+    span = l1 - l0
+    lx, rest = others(l0, l0 + 1.3 * span, 3900)                            # the count goes on: the window slides to larger and larger numbers
+    k0 = int(3000 * 0.022 * max(0, t - s - 1.0))
+    lx, rest = lx[k0:k0 + 3000], rest[k0:k0 + 3000]
     v = rest + pair(lx, lift, d)
-    pos = SL + (SR - SL) * (lx - l0) / (l1 - l0)
+    pos = SL + (SR - SL) * (lx - lx[0]) / span
     k = 1.25 / 0.16
     show = ease((t - s - 0.4) / 1.6)
-    y = MID + k * v
+    y = np.clip(MID + k * v, -0.5, 9.5)
     n = max(2, int(show * len(pos)))
     for sg in (1, -1):
         glow(ax, [SL, SR], [MID + sg * 1.25] * 2, YELLOW, 0.6 * a, lw=2, r=2)
     ax.fill_between([SL, SR], MID - 1.25, MID + 1.25, color=YELLOW, alpha=0.09 * a, lw=0, zorder=1)
     ax.plot(pos[:n], y[:n], color=RED, lw=1.8, alpha=a if d > 0 else 0, zorder=5)
     ax.plot(pos[:n], np.where(np.abs(v) <= 0.16, y, np.nan)[:n], color=GOLD, lw=1.8, alpha=a, zorder=5.1)
-    txt(ax, SL + 0.1, MID + 1.25 + 0.42, 'more of the blue', a * B.q(1, 0.6, 0.8), size=20, color=BLUE)
-    txt(ax, SL + 0.1, MID - 1.25 - 0.42, 'more of the gold', a * B.q(1, 0.6, 0.8), size=20, color=GOLD)
+    plate = dict(facecolor=BG, edgecolor='none', alpha=0.85 * a * B.q(1, 0.6, 0.8), pad=4)
+    txt(ax, SL + 0.1, MID + 1.25 + 0.42, 'more of the blue', a * B.q(1, 0.6, 0.8), size=24, color=BLUE, zorder=8, bbox=plate)
+    txt(ax, SL + 0.1, MID - 1.25 - 0.42, 'more of the gold', a * B.q(1, 0.6, 0.8), size=24, color=GOLD, zorder=8, bbox=plate)
     X, Y = strip(ax, 0.95, 3.35, 1.15, 7.75, a, 0.6)
     zeros_on(ax, X, Y, a, lift, d)
     w = ease(d / 0.03)
-    txt(ax, 2.15, 8.12, "the race's zeros", a * (1 - ease(2 * w)), size=21, ha='center')
+    txt(ax, 2.15, 8.15, "the race's zeros", a * (1 - ease(2 * w)), size=24, ha='center')
     txt(ax, 2.15, 8.12, 'what if', a * w, size=26, color=RED, ha='center')
 
 
@@ -295,12 +333,12 @@ def gauge(ax, a, level, tiles, shake=0.0):
     Y = lambda v: y0 + (y1 - y0) * v / math.log(48)
     ax.plot([x, x], [y0, y1], color=GREY, lw=2, alpha=a)
     glow(ax, [x - 0.9, x + 0.9], [y0, y0], YELLOW, a * (0.75 + 0.25 * shake), lw=3 + 2 * shake)
-    ax.text(x, y0 - 0.42, 'one tile', color=YELLOW, fontsize=21, ha='center', va='center', alpha=a)
+    ax.text(x - 1.05, y0 - 0.02, 'one tile', color=YELLOW, fontsize=24, ha='right', va='center', alpha=a)
     y = Y(level)
     ax.add_patch(mp.Polygon([(x + 0.12, y), (x + 0.55, y + 0.22), (x + 0.55, y - 0.22)], closed=True, color=GOLD, alpha=a, zorder=5))
     ax.plot([x, x], [y0, y], color=GOLD, lw=6, alpha=0.8 * a, solid_capstyle='butt', zorder=4)
-    ax.text(x - 0.35, max(y, y0 + 0.35), tiles, color=GOLD, fontsize=24, ha='right', va='center', alpha=a)
-    ax.text(x, y1 + 0.45, 'volume', color=WHITE, fontsize=21, ha='center', va='center', alpha=a)
+    ax.text(x - 0.85, max(y, y0 + 0.45), tiles, color=GOLD, fontsize=26, ha='right', va='center', alpha=a)
+    ax.text(x, y1 + 0.45, 'volume', color=WHITE, fontsize=24, ha='center', va='center', alpha=a)
 
 
 def scene_patch(ax, t, B):
@@ -312,7 +350,8 @@ def scene_patch(ax, t, B):
     L2, L3 = B.e(2) - s2, e3 - s3
     tr = ease((t - s3 + 0.5) / 1.0)                                      # from beat 2's grid to beat 3's
     # beat 2: arrows step through pairs of grid points
-    T0, step = s2 + 0.28 * L2, 0.120 * L2
+    T0 = cue(B, 2, 'two arrows') - 0.1
+    step = (cue(B, 2, 'at least one') + 0.2 - T0) / 5
     f = min(len(PAIRS) - 1.0, max(0.0, (t - T0) / step))
     i = min(len(PAIRS) - 2, int(f))
     w = ease((f - i - 0.35) / 0.5)
@@ -322,13 +361,17 @@ def scene_patch(ax, t, B):
     near = PAIRS[i + 1] if w > 0.5 else PAIRS[i]
     tiles = round(abs(np.linalg.det(np.array(near, float))))
     # beat 3: (12, 6), (6, 6), then a 3 and a 2 divided out
-    d1, d2 = ease((t - s3 - 0.24 * L3) / 1.0), ease((t - s3 - 0.44 * L3) / 1.0)
+    t_d1, t_d2, t_grid, t_push, t_hold = [cue(B, 3, w) - 0.1 for w in ('divide it out', 'the patch shrinks', 'and stays', 'primes push', 'whole numbers hold')]
+    d1, d2 = at(t, t_d1, 0.8), at(t, t_d2, 0.8)
     fac = lerp(lerp(6.0, 2.0, d1), 1.0, d2)
+    z = t - t_hold - 0.1                                                   # one prime too many: the patch would leave the grid, and springs back
+    press = 0.5 * at(t, t_push, 0.8) * (1.0 if z < 0 else math.exp(-7 * z) * math.cos(11 * z))
+    fac *= 1 - press
     M = np.array([[1, 0], [1, 1]], float)
     if tr > 0:
         V = V * (1 - tr) + M * fac * tr
         area = abs(np.linalg.det(V))
-    zoom = ease((t - s3 - 0.52 * L3) / 1.6)
+    zoom = at(t, t_grid - 0.2, 1.3)
     u = lerp(1.25, 0.50, tr) if tr < 1 else math.exp(lerp(math.log(0.50), math.log(1.55), zoom))
     ox, oy = lerp(2.6, 1.6, tr) + 1.6 * zoom, lerp(1.9, 1.9, tr) + 0.6 * zoom
     grid(ax, ox, oy, u, (0.7, 12.0, 0.95, 8.0), a * 0.95)
@@ -337,7 +380,7 @@ def scene_patch(ax, t, B):
     ax.add_patch(mp.Rectangle((ox, oy), u, u, fc='none', ec=YELLOW, alpha=0.9 * a, lw=2, zorder=2.6))
     p0 = np.array([ox, oy])
     A, C = p0 + u * V[0], p0 + u * V[1]
-    up = ease((t - s2 - 0.12 * L2) / 0.8)
+    up = at(t, cue(B, 2, 'On a grid'), 0.8)
     if up > 0:
         A, C = p0 + (A - p0) * up, p0 + (C - p0) * up
         ax.add_patch(mp.Polygon([p0, A, A + C - p0, C], closed=True, color=GOLD, alpha=0.30 * a * up, lw=0, zorder=3))
@@ -348,18 +391,27 @@ def scene_patch(ax, t, B):
     if tr > 0:
         k = 6 if d1 < 0.5 else 2 if d2 < 0.5 else 1
         for (vx, vy), tip, c, dx, dy in (((1, 0), A, GOLD, 0.1, -0.42), ((1, 1), C, BLUE, -0.75, 0.36)):
-            ax.text(tip[0] + dx, tip[1] + dy, f'({vx * k}, {vy * k})', color=c, fontsize=26, ha='left', va='center', alpha=a * tr, zorder=8)
+            ax.text(tip[0] + dx, tip[1] + dy, f'({vx * k}, {vy * k})' if press < 0.25 else f'(½, {"½" if vy else 0})', color=c if press < 0.25 else RED, fontsize=28, ha='left', va='center', alpha=a * tr, zorder=8)
         for q, d in ((3, d1), (2, d2)):
             fl = math.sin(math.pi * d) if 0 < d < 1 else 0
             if fl > 0:
                 txt(ax, 2.2, 7.4, f'divide out the {q}', a * min(1, 1.8 * fl), size=32, color=WHITE)
-    ga = a * ease((t - s2 - 0.24 * L2) / 0.8)
+    imp = at(t, cue(B, 2, 'into something') - 0.2, 0.5) * (1 - at(t, cue(B, 2, 'On a grid') - 0.1, 0.5)) * a
+    if imp > 0:                                                            # what the surplus will be turned into: a patch smaller than a tile
+        w = 1 + 0.06 * math.sin(5 * t)
+        q = p0 + u * w * np.array([[0, 0], [0.55, 0.10], [0.75, 0.70], [0.20, 0.60]])
+        ax.add_patch(mp.Polygon(q, closed=True, fc=RED, ec=RED, lw=3, alpha=0.7 * imp, zorder=6))
+        txt(ax, p0[0] + 1.6 * u, p0[1] + 0.5 * u, 'smaller than one tile?', imp, size=28, color=RED, slide=0, zorder=8)
+    ga = a * at(t, T0 - 0.5, 0.6)
     n = tiles if tr < 0.5 else round((6 if d1 < 0.5 else 2 if d2 < 0.5 else 1) ** 2)
-    hold = ease((t - s3 - 0.62 * L3) / 0.8)
-    gauge(ax, ga, math.log(max(1.0, area)), f'{n} tile' + ('s' if n > 1 else ''), hold)
-    if hold > 0:
-        for dx in (-0.55, 0.0):
-            arrow(ax, 14.1 + dx + 0.27, 0.72, 14.1 + dx + 0.27, 1.05, a * hold, YELLOW, lw=2.2, head=14)
+    hold = at(t, t_hold, 0.4) * (1 - 0.6 * at(t, t_hold + 0.8, 0.8))
+    gauge(ax, ga, math.log(max(1.0, area)), f'{n} tiles' if n > 1 else '', hold)
+    pu = at(t, t_push, 0.5) * a
+    if pu > 0:                                                             # pressed down from above, held from below
+        q = 0.12 * math.sin(6 * t)
+        for dx in (-0.55, 0.55):
+            arrow(ax, 14.1 + dx, 3.35 + q, 14.1 + dx, 2.45 + q, pu, RED, lw=3.2, head=20)
+            arrow(ax, 14.1 + dx, 0.72, 14.1 + dx, 1.12, a * at(t, t_hold, 0.4), YELLOW, lw=3, head=18)
 
 
 def quad(ax, x, y, size, c, color, a, yaw, cut=True, fine=1.0):
@@ -403,30 +455,53 @@ def road(k, sg):
     return lerp(1.75, 14.25, u), 4.55 + sg * 2.45 * math.sin(math.pi * u) ** 0.8
 
 
+def box(ax, x, y, s, n, a, turn, color=GOLD):
+    """The shadow of a box with n directions (n may be a fraction: the last one is still opening)."""
+    if a <= 0:
+        return
+    m = int(math.ceil(n - 1e-9))
+    th = [0.0, 0.5 * math.pi] + [0.5 * math.pi * ((0.618 * k) % 1) + (0.5 * math.pi if k % 2 else 0) for k in range(1, m - 1)]
+    V = np.array([[math.cos(q + turn * (k > 1)), math.sin(q + turn * (k > 1))] for k, q in enumerate(th[:m])]) * s
+    V[-1] *= ease(n - (m - 1))
+    bits = (np.arange(2 ** m)[:, None] >> np.arange(m)) & 1
+    P = (bits - 0.5) @ V + [x, y]
+    seg = np.concatenate([np.stack([P[bits[:, k] == 0], P[bits[:, k] == 1]], axis=1) for k in range(m)])
+    ax.add_collection(LineCollection(seg, colors=color, linewidths=lerp(2.6, 0.9, min(1, (n - 2) / 5)), alpha=a * lerp(1, 0.45, min(1, (n - 2) / 5)), zorder=3))
+
+
 def scene_roads(ax, t, B):
     """Beat 4: two roads to one lattice, one through round spaces, one through a saddle that unbends link by link."""
-    s4, L4 = B.s(4), B.e(4) - B.s(4)
-    s5 = B.s(5)
+    s4, s5 = B.s(4), B.s(5)
+    t_reach, t_two, t_rnd, t_sad, t_link, t_unt = [cue(B, 4, w) - 0.15 for w in ('reaches one lattice', 'by two roads', 'one through round', 'one through a saddle', 'link by link', "until it's")]
     a = ease((t - s4 - 0.1) / 0.6) * (1 - ease((t - s5 - 0.1) / 0.7))
     if a <= 0:
         return
+    # the tile of the beat before grows one new direction after another; the lattice both roads reach lives there
+    t_vast = cue(B, 4, 'a vast number') - 0.3
+    n = 2 + 6 * ease((t - t_vast) / max(1.0, t_reach - t_vast))
+    q = at(t, t_reach - 0.1, 0.8)
+    e = road(NR + 1, 1)
+    box(ax, lerp(8.0, e[0], q), lerp(4.5, e[1] + 0.15, q), lerp(1.35, 0.2, q), n, a * (1 - at(t, t_reach + 0.4, 0.4)), 0.25 * (t - s4))
     th = np.linspace(0, NR + 1, 161)
     for sg, c in ((1, TEAL), (-1, PURPLE)):
         P = np.array([road(k, sg) for k in th])
-        x, y = partial(P[:, 0], P[:, 1], ease((t - s4 - 0.10 * L4) / (0.34 * L4)))
+        x, y = partial(P[:, 0], P[:, 1], ease((t - t_two + 0.2) / 1.6))
         ax.plot(x, y, color=c, lw=2.4, alpha=0.8 * a, zorder=2)
     yaw = 0.42 + 0.16 * math.sin(0.7 * (t - s4))
     for k in (0, NR + 1):
-        quad(ax, *road(k, 1), 0.92, 1.0, TEAL, a * ease((t - s4 - 0.4) / 0.6), yaw)
+        quad(ax, *road(k, 1), 0.92, 1.0, TEAL, a * at(t, t_reach + (0.5 if k == 0 else -0.1), 0.6), yaw)
+    end = at(t, t_reach, 0.5) * (1 - at(t, t_two + 0.6, 0.6)) * a                # the one lattice at the end of both
+    if end > 0:
+        patch(ax, road(NR + 1, 1)[0], road(NR + 1, 1)[1] + 0.15, 0.9, 0.6, end)
     for k in range(1, NR + 1):
-        up = ease((t - s4 - 0.22 * L4 - 0.032 * L4 * k) / 0.5)
+        up = at(t, t_rnd + 0.16 * (k - 1), 0.4)
         quad(ax, *road(k, 1), 0.74, 1.0, TEAL, a * up, yaw)
         # each space on the lower road appears bent like the one before it, then gives up some of the bend
-        lo = ease((t - s4 - 0.44 * L4 - 0.050 * L4 * k) / 0.6)
+        lo = at(t, t_sad + (t_unt + 0.2 - t_sad) / NR * (k - 1), 0.5)
         c0, c1 = -1.0 + 1.8 * (max(k, 2) - 2) / (NR - 1), -1.0 + 1.8 * (k - 1) / (NR - 1)
         c = lerp(c0, c1, lo)
         quad(ax, *road(k, -1), 0.74, c, mix(PURPLE, TEAL, (c + 1) / 2), a * ease(3 * lo), yaw)
-    go = keyed(t, [(s4 + 0.56 * L4, 0.0), (s4 + 0.95 * L4, NR + 1.0)])
+    go = keyed(t, [(t_link, 0.0), (B.e(4) + 0.1, NR + 1.0)])
     if go > 0:
         f = min(1.0, 4 * go) * a
         for sg in (1, -1):
@@ -434,10 +509,10 @@ def scene_roads(ax, t, B):
             patch(ax, x, y + 0.15, 0.62, 0.42, f)
         if go >= NR + 0.99:
             glowdot(ax, road(NR + 1, 1)[0], road(NR + 1, 1)[1] + 0.15, GOLD, a * 0.6, ms=30, r=2, zorder=5.5)
-    txt(ax, 8, 8.35, 'round all the way', a * ease((t - s4 - 0.34 * L4) / 0.6), size=24, color=TEAL, ha='center')
-    txt(ax, 8, 0.92, 'a saddle, unbending', a * ease((t - s4 - 0.50 * L4) / 0.6), size=24, color=PURPLE, ha='center')
-    txt(ax, 8, 4.55, 'two roads, one lattice', a * ease((t - s4 - 0.18 * L4) / 0.6), size=28, color=WHITE, ha='center')
-    txt(ax, 15.4, 0.95, 'shapes: schematic', a * ease((t - s4 - 0.3 * L4) / 0.6), size=18, color=GREY, ha='right')
+    txt(ax, 8, 8.35, 'round all the way', a * at(t, t_rnd, 0.5), size=26, color=TEAL, ha='center')
+    txt(ax, 8, 0.92, 'a saddle, unbending', a * at(t, t_sad, 0.5), size=26, color=PURPLE, ha='center')
+    txt(ax, 8, 4.55, 'two roads, one lattice', a * at(t, t_two - 0.1, 0.5), size=30, color=WHITE, ha='center')
+    txt(ax, 15.4, 0.95, 'shapes: schematic', a * at(t, t_rnd, 0.6), size=20, color=GREY, ha='right')
 
 
 @lru_cache(maxsize=None)
@@ -461,12 +536,13 @@ def bricks():
 def scene_link(ax, t, B):
     """Beats 5 and 6 (start): one link. Left, what a factorial holds: every prime once. Right, what divides out: the blue primes twice."""
     s5, s6 = B.s(5), B.s(6)
-    L5, L6 = B.e(5) - s5, B.e(6) - s6
-    a = ease((t - s5 - 0.2) / 0.7) * (1 - ease((t - s6 - 0.42 * L6) / 0.7))
+    t_num, t_ev, t_div, t_none, t_tw, t_if, t_can = [cue(B, 5, w) - 0.15 for w in ('The numbers in', 'where every prime', 'What divides', 'has none of', "and the blue primes'", 'If the two', 'that cancels')]
+    t_blue, t_hair, t_there = [cue(B, 6, w) - 0.15 for w in ('If blue is', 'a hair', 'There are about')]
+    a = ease((t - s5 - 0.2) / 0.7) * (1 - at(t, t_there - 0.2, 0.6))
     if a <= 0:
         return
     txt(ax, 15.4, 8.45, "the square grid stands in for the proof's own number systems", a * ease((t - s5 - 1.6) / 0.8) * (1 - ease((t - s6 + 0.4) / 0.4)),
-        size=18, color=GREY, ha='right')
+        size=20, color=GREY, ha='right')
     kind, rest, left, right = bricks()
     U = 5.75 / left
     base, wd = 1.55, 1.9
@@ -474,18 +550,22 @@ def scene_link(ax, t, B):
     z = ease((t - s5) / 1.6)
     x0, y0 = road(3, 1)
     quad(ax, lerp(x0, 2.35, z), lerp(y0, 5.6, z), lerp(0.74, 1.55, z), 1.0, TEAL, a, 0.42 + 0.16 * math.sin(0.7 * (t - B.s(4))), fine=1.6)
-    txt(ax, 2.35, 3.75, 'one link', a * ease((t - s5 - 0.8) / 0.6), size=26, color=TEAL, ha='center')
+    txt(ax, 2.35, 3.75, 'one link', a * ease((t - s5 - 0.4) / 0.6) * (1 - at(t, t_ev, 0.5)), size=28, color=TEAL, ha='center')
     xl, xr = 6.3, 10.6
     ax.plot([xl - 1.4, xr + 1.4], [base, base], color=GREY, lw=2, alpha=a * z)
-    grow = keyed(t, [(s5 + 0.10 * L5, 0.0), (s5 + 0.42 * L5, 1.0)])
-    fly = keyed(t, [(s5 + 0.47 * L5, 0.0), (s5 + 0.78 * L5, 1.0)])
+    grow = keyed(t, [(t_num, 0.0), (t_ev + 1.4, 1.0)])
+    fly = keyed(t, [(t_div + 0.3, 0.0), (t_tw + 0.6, 0.55), (t_if - 0.1, 1.0)])
+    # when they are level the two columns cancel, brick against brick: a line runs up both, and what is under it is spent
+    lv = base + left * U * ease((t - t_if - 0.2) / max(1.0, t_can + 0.5 - t_if))
 
     def brick(x, y, h, c, al, label=None, hatch=None):
         if al <= 0 or h <= 0:
             return
+        if t > t_if:
+            al *= 1 - 0.72 * ease((lv - y - h / 2) / 0.25)
         ax.add_patch(mp.Rectangle((x - wd / 2, y), wd, h, fc=c, ec=BG, lw=min(1.6, 14 * h), alpha=al, zorder=4, hatch=hatch))
-        if label and h > 0.19:
-            ax.text(x, y + h / 2 - 0.01, label, color=BG, fontsize=min(20, 58 * h), ha='center', va='center', alpha=al, weight='bold', zorder=5)
+        if label and h > 0.33:
+            ax.text(x, y + h / 2 - 0.01, label, color=BG, fontsize=min(24, 66 * h), ha='center', va='center', alpha=al, weight='bold', zorder=5)
 
     # left: grey, blue, gold, then the hatched rest
     y = base
@@ -509,26 +589,26 @@ def scene_link(ax, t, B):
         f = ease((fly - d0) / 0.42)
         brick(lerp(xl, xr, f), lerp(ys, yr, f) + 0.5 * math.sin(math.pi * f), h * U, c, a * min(1.0, 3 * f), str(q))
         yr += h * U
-    cap = a * ease((t - s5 - 0.16 * L5) / 0.6)
-    ax.text(xl, base - 0.42, 'how it grows', color=WHITE, fontsize=23, ha='center', va='center', alpha=cap)
-    ax.text(xr, base - 0.42, 'what divides out', color=WHITE, fontsize=23, ha='center', va='center', alpha=a * ease((t - s5 - 0.48 * L5) / 0.6))
+    cap = a * at(t, t_num, 0.5)
+    ax.text(xl, base - 0.42, 'how it grows', color=WHITE, fontsize=26, ha='center', va='center', alpha=cap)
+    ax.text(xr, base - 0.42, 'what divides out', color=WHITE, fontsize=26, ha='center', va='center', alpha=a * at(t, t_div, 0.5))
     mid_b, mid_g = tops[off] + 0.5 * (tops[off + len(kind[3])] - tops[off]), 0.5 * (tops[off + len(kind[3])] + yg)
-    lab = a * ease((t - s5 - 0.30 * L5) / 0.6)
-    ax.text(xl - 1.15, mid_b, 'blue', color=BLUE, fontsize=22, ha='right', va='center', alpha=lab)
-    ax.text(xl - 1.15, mid_g, 'gold', color=GOLD, fontsize=22, ha='right', va='center', alpha=lab)
-    ax.text(xl - 1.15, yg + rest * U / 2, 'a fixed rest', color=GREY, fontsize=18, ha='right', va='center', alpha=lab)
-    b2 = a * ease((t - s5 - 0.76 * L5) / 0.6)
-    ax.text(xr + 1.15, mid_b, 'blue', color=BLUE, fontsize=22, ha='left', va='center', alpha=a * ease((t - s5 - 0.62 * L5) / 0.6))
-    ax.text(xr + 1.15, mid_g + 0.1, 'blue again', color=BLUE, fontsize=22, ha='left', va='center', alpha=b2 * (1 - ease((t - s6 + 0.2) / 0.4)))
+    lab = a * at(t, t_ev, 0.5) * (1 - at(t, t_div - 0.1, 0.4))
+    ax.text(xl - 1.15, mid_b, 'blue', color=BLUE, fontsize=26, ha='right', va='center', alpha=lab)
+    ax.text(xl - 1.15, mid_g, 'gold', color=GOLD, fontsize=26, ha='right', va='center', alpha=lab)
+    ax.text(xl - 1.15, yg + rest * U / 2, 'a fixed rest', color=GREY, fontsize=22, ha='right', va='center', alpha=a * at(t, t_ev, 0.5))
+    ax.text(xr + 1.15, mid_g - 0.5, 'no gold', color=GOLD, fontsize=28, ha='left', va='center', alpha=a * at(t, t_none, 0.4) * (1 - at(t, t_tw, 0.3)))
+    b2 = a * at(t, t_tw + 0.4, 0.4)
+    ax.text(xr + 1.15, (mid_g + mid_b) / 2, 'blue, twice', color=BLUE, fontsize=28, ha='left', va='center', alpha=b2 * (1 - ease((t - s6 + 0.2) / 0.4)))
     # level
     ytop = base + left * U
-    lv = ease((t - s5 - 0.84 * L5) / 0.6)
-    ax.plot([xl - wd / 2, lerp(xl - wd / 2, xr + wd / 2, lv)], [ytop, ytop], color=YELLOW, lw=2.4, alpha=a * min(1, 2 * lv), zorder=6)
+    ln = at(t, t_if, 0.4) * a
+    glow(ax, [xl - wd / 2 - 0.15, xr + wd / 2 + 0.15], [min(lv, ytop)] * 2, YELLOW, ln, lw=2.6, r=2, zorder=6)
     # the lens: the tops of the two columns, eighty times larger
-    ln = ease((t - s6 - 0.02 * L6) / 0.7)
+    ln = at(t, t_blue + 0.1, 0.6)
     if ln > 0:
         cx, cy, R = 14.0, 6.55, 1.3 * ln
-        gap = 80 * (right - left) * U
+        gap = 80 * (right - left) * U * at(t, t_blue + 0.7, 0.8)
         ax.plot([xr + wd / 2, cx - 0.8 * R], [ytop, cy + 0.6 * R], color=GREY, lw=1.2, alpha=a * ln, zorder=6)
         ax.plot([xr + wd / 2, cx - 0.8 * R], [ytop, cy - 0.6 * R], color=GREY, lw=1.2, alpha=a * ln, zorder=6)
         disc = mp.Circle((cx, cy), R, fc='#10141f', ec=WHITE, lw=2.4, alpha=a * ln, zorder=7)
@@ -539,30 +619,33 @@ def scene_link(ax, t, B):
             r.set_clip_path(disc)
         hl, = ax.plot([cx - R, cx + R], [cy - 0.35] * 2, color=YELLOW, lw=2, alpha=a * ln, zorder=7.2)
         hl.set_clip_path(disc)
-        arrow(ax, cx - 0.35, cy - 0.35, cx - 0.35, cy - 0.35 + gap * ln, a * ln, RED, lw=2.4, head=13, zorder=7.4)
-        ax.text(cx, cy - 1.68, 'the surplus,\n80 times larger', color=RED, fontsize=20, ha='center', va='center', alpha=a * ln, linespacing=1.1)
+        if gap > 0.1:
+            arrow(ax, cx - 0.35, cy - 0.35, cx - 0.35, cy - 0.35 + gap * ln * (1 + 0.10 * math.sin(6 * t)), a * ln, RED, lw=3, head=16, zorder=7.4)
+        ax.text(cx, cy - 1.80, 'the surplus,\n80 times larger', color=RED, fontsize=23, ha='center', va='center', alpha=a * ln, linespacing=1.1)
 
 
 def scene_room(ax, t, B):
     """Beats 6 (end) to 8 (start): every link lowers the ceiling by its surplus; the other road is the floor; a stray pair makes them cross."""
     s6, s7, s8 = B.s(6), B.s(7), B.s(8)
-    L6, L7, L8 = (B.e(k) - B.s(k) for k in (6, 7, 8))
-    a = ease((t - s6 - 0.44 * L6) / 0.7) * (1 - ease((t - s8 - 0.40 * L8) / 0.6))
+    t_there, t_low = cue(B, 6, 'There are about') - 0.1, cue(B, 6, 'on the volume')
+    t_flo, t_ev, t_room, t_str, t_falls = [cue(B, 7, w) - 0.15 for w in ('gives the floor', 'With every zero', "there's room", 'With a stray', 'the ceiling')]
+    t_so, t_how = cue(B, 8, "so there's no") - 0.1, cue(B, 8, 'however you') - 0.1
+    a = at(t, t_there, 0.7) * (1 - at(t, t_how - 0.2, 0.6))
     if a <= 0:
         return
     left, right = SL, SR - 0.2
     pk = peaks()
-    stage = keyed(t, [(s7 + 0.26 * L7, 0.0), (s7 + 0.50 * L7, 3.0)])
+    stage = keyed(t, [(t_ev, 0.0), (t_str - 0.1, 3.0)])
     lx = float(np.interp(stage, range(4), [p[0] for p in pk]))
     total = float(np.interp(stage, range(4), [p[1] for p in pk]))
     m = int(round(math.exp(lx / 2)))
-    lift = 1 - keyed(t, [(s7 + 0.52 * L7, 0.0), (s7 + 0.60 * L7, 1.0), (s8 + 0.26 * L8, 1.0), (s8 + 0.34 * L8, 0.0)])
-    d = LEAN * keyed(t, [(s7 + 0.61 * L7, 0.0), (s7 + 0.86 * L7, 1.0), (s8 + 0.12 * L8, 1.0), (s8 + 0.26 * L8, 0.0)])
+    lift = 1 - keyed(t, [(t_str, 0.0), (t_str + 0.4, 1.0), (t_so + 0.7, 1.0), (t_so + 1.0, 0.0)])
+    d = LEAN * keyed(t, [(t_str + 0.4, 0.0), (t_falls + 1.1, 1.0), (t_so, 1.0), (t_so + 0.7, 0.0)])
     if lift < 1 or d > 0:
         total += float(pair(np.array([lx]), lift, d)[0] - pair(np.array([lx]), 1, 0)[0])
     unit = (CEIL - FLOOR) / WALL
-    fall = keyed(t, [(s6 + 0.46 * L6, 0.0), (s6 + 0.95 * L6, 1.0)])       # how far along the chain we have come
-    fl = ease((t - s7 - 0.1) / 0.9)                                      # the floor arrives
+    fall = keyed(t, [(t_there + 0.2, 0.0), (B.e(6) + 0.1, 1.0)])         # how far along the chain we have come
+    fl = at(t, t_flo - 0.3, 0.9)                                         # the floor arrives
 
     def ceil(share):
         j = np.floor(np.minimum(share, fall) * m + 1e-6) if m < 90 else np.minimum(share, fall) * m
@@ -598,20 +681,23 @@ def scene_room(ax, t, B):
     # the lattice has to fit where the two roads meet
     gap = max(0.0, float(ceil(1.0)) - FLOOR)
     if gap > 0.08:
-        patch(ax, right - 0.95, FLOOR + gap / 2, 1.0, 0.70 * min(gap, 3.4), a * fl, GOLD)
+        patch(ax, right - 0.95, FLOOR + gap / 2 + 0.06 * math.sin(2.4 * t) * min(1, gap), 1.0, 0.70 * min(gap, 3.4), a * fl, GOLD if gap > 1.2 else mix(RED, GOLD, gap / 1.2))
     big = 1 - lk / max(a, 1e-6)
-    txt(ax, left + 0.1, CEIL + 0.95, 'ceiling: the round road', a, size=24, color=TEAL)
-    txt(ax, left + 0.1, FLOOR - (1.0 - 0.5 * big), 'floor: the saddle road', a * fl, size=24, color=YELLOW)
-    n6 = a * ease((t - s6 - 0.62 * L6) / 0.6)
+    txt(ax, left + 0.1, CEIL + 0.95, 'ceiling: the round road', a, size=26, color=TEAL)
+    txt(ax, left + 0.1, FLOOR - (1.0 - 0.5 * big), 'floor: the saddle road', a * fl, size=24, color=YELLOW, zorder=9)
+    if broken:                                                             # the lattice would have to stand here, and cannot
+        q = a * ease((-Yc[-1] + FLOOR) / 1.5)
+        patch(ax, right - 0.95 + 0.07 * math.sin(26 * t), FLOOR + 0.95 + 0.35 * abs(math.sin(3.2 * t)), 1.0, 1.1, q, RED)
+    n6 = a * at(t, cue(B, 6, 'the square root') - 0.1, 0.5)
     ax.text(right, 8.2, f'primes up to {int(round(math.exp(lx), -1)):,}:  {m} links', color=WHITE, fontsize=24, ha='right', va='center', alpha=n6)
-    txt(ax, right, 7.68, 'height of the room: schematic', a * fl * 0.9, size=18, color=GREY, ha='right')
+    txt(ax, right, 7.68, 'height of the room: schematic', a * fl * 0.9, size=20, color=GREY, ha='right')
     X_, Y_ = strip(ax, 0.95, 3.35, 1.15, 7.75, a, 0.6)
     zeros_on(ax, X_, Y_, a, lift, d)
     wh = ease(d / 0.03)
-    txt(ax, 2.15, 8.12, "the race's zeros", a * (1 - ease(2 * wh)), size=21, ha='center')
+    txt(ax, 2.15, 8.15, "the race's zeros", a * (1 - ease(2 * wh)), size=24, ha='center')
     txt(ax, 2.15, 8.12, 'what if', a * wh, size=26, color=RED, ha='center')
     if broken:
-        txt(ax, 11.6, 4.4, 'no room', a * ease((-Yc[-1] + FLOOR) / 1.5), size=38, color=RED, ha='center')
+        txt(ax, 11.6, 4.4, 'no room', a * ease((-Yc[-1] + FLOOR) / 1.5), size=40, color=RED, ha='center')
 
 
 @lru_cache(maxsize=None)
@@ -622,14 +708,14 @@ def wheel():
 
 def scene_wheel(ax, t, B):
     """End of beat 8: the primes sorted by remainder, by several moduli in turn; every allowed spoke fills evenly."""
-    s, e = B.s(8), B.e(8)
-    L = e - s
-    a = ease((t - s - 0.42 * L) / 0.7) * (1 - ease((t - e + 0.1) / 0.6))
+    e = B.e(8)
+    t_how, t_gen, t_pr = [cue(B, 8, w) - 0.15 for w in ('however you', "That's the gen", "it's proved")]
+    a = at(t, t_how, 0.6) * (1 - ease((t - e + 0.1) / 0.6))
     if a <= 0:
         return
     p = wheel()
     mods = (4, 5, 12)
-    f = keyed(t, [(s + 0.56 * L, 0.0), (s + 0.66 * L, 1.0), (s + 0.76 * L, 1.0), (s + 0.86 * L, 2.0)])
+    f = keyed(t, [(t_how + 0.9, 0.0), (t_how + 1.7, 1.0), (t_gen + 0.7, 1.0), (t_gen + 1.6, 2.0)])
     i = min(1, int(f))
     w = f - i
 
@@ -639,20 +725,20 @@ def scene_wheel(ax, t, B):
         return math.pi / 2 - 2 * math.pi * r / N + jit
     A0, A1 = ang(mods[i]), ang(mods[i + 1])
     dA = (A1 - A0 + math.pi) % (2 * math.pi) - math.pi
-    A = A0 + dA * ease(w)
-    R = 3.45 * np.sqrt(p / 4200) * ease((t - s - 0.42 * L) / 1.2) ** 0.5
+    A = A0 + dA * ease(w) + 0.05 * (t - t_how)
+    R = 3.45 * np.sqrt(p / 4200) * max(0.0, at(t, t_how, 1.1)) ** 0.5
     N = mods[int(round(f))]
     cls = sorted(set((p % N).astype(int)))
     pal = [GOLD, BLUE, TEAL, PURPLE]
     for j, c in enumerate(cls):
         k = p % N == c
         ax.plot(8 + R[k] * np.cos(A[k]), 4.45 + R[k] * np.sin(A[k]), 'o', ms=5, color=pal[j % 4], alpha=a, mec='none')
-    ax.text(12.4, 6.6, f'by remainders\nof {N}', color=WHITE, fontsize=26, ha='left', va='center', alpha=a, linespacing=1.15)
-    txt(ax, 12.4, 2.6, 'proved', a * ease((t - s - 0.84 * L) / 0.6), size=32, color=GREEN)
+    ax.text(12.4, 6.6, f'by remainders\nof {N}', color=WHITE, fontsize=28, ha='left', va='center', alpha=a, linespacing=1.15)
+    txt(ax, 12.4, 2.6, 'proved', a * at(t, t_pr, 0.4), size=36, color=GREEN)
     # the line again, every zero on it
     X_, Y_ = strip(ax, 0.95, 3.35, 1.15, 7.75, a, 1.0)
     zeros_on(ax, X_, Y_, a, 1.0, 0.0)
-    txt(ax, 2.15, 8.12, 'on the line', a, size=22, color=YELLOW, ha='center')
+    txt(ax, 2.15, 8.15, 'on the line', a, size=24, color=YELLOW, ha='center')
 
 
 def scene_step(ax, t, B):
@@ -662,6 +748,7 @@ def scene_step(ax, t, B):
     a = ease((t - s - 0.1) / 0.6)
     if a <= 0:
         return
+    t_1, t_2, t_fl = cue(B, 9, 'moves by') - 0.1, cue(B, 9, 'Keep that') + 0.1, cue(B, 9, 'done with flags') - 0.5
     cx, cy, u = 8.0, 4.0, keyed(t, [(s, 0.95), (s + 0.4 * L, 0.74)])
     n = 14
     g = np.arange(-n, n + 1)
@@ -671,10 +758,10 @@ def scene_step(ax, t, B):
     q = z / (2 + 1j)
     gold = (np.abs(q.real - np.round(q.real)) < 1e-9) & (np.abs(q.imag - np.round(q.imag)) < 1e-9)
     ang = math.atan2(4, 3)
-    two = t > s + 0.42 * L                                               # the second link starts from the first one's new grid
+    two = t > t_2 - 0.3                                               # the second link starts from the first one's new grid
     r0 = np.exp(1j * ang) if two else 1.0
     z = z * r0
-    turn = ease((t - s - (0.48 if two else 0.14) * L) / (0.17 * L)) * ang
+    turn = ease((t - (t_2 if two else t_1)) / 1.9) * ang
     show = ease((t - s - 0.05 * L) / 0.7) if not two else 1.0
     zz = z * np.exp(1j * turn)
 
@@ -683,11 +770,11 @@ def scene_step(ax, t, B):
         k = (X > 0.4) & (X < 15.6) & (Y > 0.75) & (Y < 8.35)
         ax.plot(X[k], Y[k], 'o', ms=ms, color=col, alpha=al, mec='none', zorder=zo)
     allp = np.ones(len(z), bool)
-    done = ease((t - s - (0.65 if two else 0.31) * L) / 0.6)
+    done = at(t, (t_2 if two else t_1) + 1.8, 0.5)
     pts(z, allp, DIM, 5, a * (1 - 0.25 * done), 2)
     pts(zz, allp, BLUE, 6, a * show * 0.95, 3)
     pts(z, gold, GOLD, 10, a * show, 4)
-    ring = done * (1 - ease((t - s - (0.74 if two else 0.38) * L) / 0.4))
+    ring = done * (0.55 + 0.45 * math.sin(3 * t))
     if ring > 0:
         pts(z, gold, GOLD, 22, 0.25 * a * ring, 3.9)
     # the tile before and after
@@ -705,11 +792,11 @@ def scene_step(ax, t, B):
         if al > 0:
             ax.text(x, y, st, color=col, fontsize=size, ha=ha, va='center', alpha=al, zorder=9,
                     bbox=dict(facecolor=BG, edgecolor='none', alpha=0.85 * al, pad=5))
-    label(0.75, 8.05, 'one step, at the prime 5' if not two else 'the next link, the next step', box, 26, WHITE)
-    label(15.3, 8.05, 'kept', a * done * 1.0, 24, GOLD, 'right')
-    label(15.3, 7.45, 'new', a * done * 1.0, 24, BLUE, 'right')
+    label(0.75, 8.05, 'one step, at the prime 5' if not two else 'the next link, the next step', box, 28, WHITE)
+    label(15.3, 8.05, 'kept', a * done * 1.0, 28, GOLD, 'right')
+    label(15.3, 7.40, 'new', a * done * 1.0, 28, BLUE, 'right')
     # the kept points as a line with a flag on it
-    fl = ease((t - s - 0.80 * L) / 0.8)
+    fl = at(t, t_fl, 0.9)
     if fl > 0:
         v = np.array([2, 1]) / math.sqrt(5)
         v = np.array([v[0] * r0.real - v[1] * r0.imag, v[0] * r0.imag + v[1] * r0.real])
@@ -725,7 +812,7 @@ def scene_step(ax, t, B):
 
 def draw(fig, t, B):
     ax = cam(fig)
-    heading(ax, 'Sorting primes, and weighing a lattice', B.a(0, 0.8) * (1 - ease((t - B.e(0) + 0.4) / 0.6)))
+    heading(ax, 'Sorting primes, and weighing a lattice', at(t, 0.8, 0.6) * (1 - at(t, cue(B, 0, 'The others') - 0.4, 0.5)))
     if t < B.e(0) + 0.6:
         scene_grid(ax, t, B)
     if B.s(1) - 0.1 < t < B.e(1) + 0.5:

@@ -10,16 +10,17 @@ The four curves are the ones of smallest conductor with rank 0, 1, 2, 3, all of 
 
 Claims:
 - a line through two fraction points of a cubic with whole coefficients meets it a third time in a fraction point -> classical (the sum of
-  the three roots is rational); the points 4P = (2, -3), 5P = (1/4, -5/8) of 37a1 are computed here from that rule
+  the three roots is rational); every chord drawn is computed from that rule in exact fractions (`add`): on 37a1, aP and bP give (a + b)P for the
+  pairs in STEPS, then P and nP for n up to 35; in beat 3 the same rule on all four curves
 - the number of digits of the n-th multiple grows like n^2 -> classical (the canonical height is a quadratic form); in the tree
   `RH.MordellWeil.canon` (Alpoge's height), its zeros are the torsion points; the digits drawn are the numerators of x(nP), n = 1..36,
-  computed by Sage, and the outline is height(P) n^2 / log 10
+  computed by Sage, drawn as one bar a point with the newest written out, and the outline is height(P) n^2 / log 10
 - the rank is the number of independent starting points, points of finite order (the handful) set aside; finitely many build everything ->
   Mordell-Weil,
   `WeierstrassCurve.Affine.fg_point_of_numberField` (Vendor/Whole/Dec19/MordellWeil/Stoll)
 - 11a3 has four fraction points and the point at infinity, nothing else; ranks 0, 1, 2, 3 -> computed (Sage)
 - every fraction point leaves a shadow modulo a prime (its reduction) -> classical; on the grid of 5 all solutions drawn are shadows of the
-  whole-number points drawn, checked by `shadows` below
+  whole-number points drawn; the fraction points that fall on it are reduced exactly (denominators not divisible by 5)
 - the slope of log(product of N_p/p over p <= X) against log log X is about the rank -> the experiment of Birch and Swinnerton-Dyer (1965),
   recomputed here for p < 10^6. As a limit law it is NOT what is proved (it would also need more than the rank statement); on screen the
   dashed guides have slopes exactly 0, 1, 2, 3 and the voice says "about"
@@ -32,28 +33,47 @@ Claims:
 - the size of the first nonzero coefficient is predicted by the full formula, whose proof is open in general -> not claimed by the source (paper, section 1)
 Changed from the last cut: the counting experiment is now the centre of the section (it was missing); the L-function is shown as the same
 number read as flatness, on the completed function so the mirror is visible; "that is now proved" now says which part.
+Refined 26 December: the chord rule runs again and again, in exact fractions, through four beats; the camera goes into the centre to show
+flatness; starts on the last curve of the section before and ends on the first grid of the next.
 """
+from fractions import Fraction
 from kit import *
+from engine import cue as word_at
 
 TITLE = 'Points on a curve'
 BEATS = [
     "Here's another equation, and its curve. Of all the points on it, how many have fractions for coordinates?",
-    ("Start with two that do. The line through them meets the curve a third time, and two fractions leave the third no choice: it's a "
-     "fraction too. Flip it over, and go again.", 0.6),
-    ("The points keep coming, but they take more and more digits to write. The digits grow like the square of the step.", 1.2),
+    "Start with two that do. The line through them meets the curve a third time. Flip that point over, and go again. "
+    "Two fractions leave the third no choice, so every new point is a fraction too.",
+    ("The points keep coming, but they take more and more digits to write. The digits grow like the square of the step.", 0.5),
     ("On some curves you run dry after a handful. On others, apart from a handful like that, one starting point builds everything, or you "
      "need two, or three, or more. "
-     "That number is the rank.", 0.8),
+     "That number is the rank.", 0.4),
     ("In the nineteen sixties, Birch and Swinnerton-Dyer tried something easier. Wrap the numbers around a clock with a prime number of "
-     "hours. Every fraction point leaves a shadow on the clock.", 0.6),
-    ("So a curve with many of them should look crowded, at one prime after another.", 1.0),
-    ("Divide each count by its prime, and multiply as you go. Four curves, and four slopes. Each slope is about the rank.", 2.0),
+     "hours. Every fraction point leaves a shadow on the clock.", 0.4),
+    ("So a curve with many of them should look crowded, at one prime after another.", 0.8),
+    ("Divide each count by its prime, and multiply as you go. Four curves, and four slopes. Each slope is about the rank.", 0.9),
     ("One function gathers all of those counts, and at its centre the rank is how flat it lies. Rank zero misses the axis. "
-     "One crosses it. Two touches and turns back. Three flattens as it passes through.", 0.6),
+     "One crosses it. Two touches and turns back. Three flattens as it passes through.", 0.3),
     ("That these two numbers always agree is the part of the conjecture that's now proved, and checked by machine. They also predicted how "
      "steep that first bend is, and that part is still open in general."),
     ("So a fact about the whole curve can be read one place at a time. Physics does the same.", 0.8),
 ]
+
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice says `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    return ease((t - t0) / d)
+
+
+def ease_lin(x):
+    return min(1.0, max(0.0, x))
+
 
 RANK = ['#8b93a5', '#8fc7c0', '#e8b04a', '#ff8f45']                     # rank 0, 1, 2, 3: from cool to warm
 CURVES = [('11a3', (0, -1, 0, 0)), ('37a1', (0, 0, -1, 0)), ('389a1', (0, 1, -2, 0)), ('5077a1', (0, 0, -7, 6))]
@@ -153,6 +173,93 @@ def whole(k, lo=-4, hi=5):
     return out
 
 
+# --------------------------------------------------------------------------------------------- the rule, in exact fractions
+
+def add(k, A, C):
+    """The rule on curve k: the line through A and C (the tangent if they are one point), its third point, flipped. None is the point at infinity."""
+    if A is None or C is None:
+        return C if A is None else A
+    (xa, ya), (xc, yc) = A, C
+    _, a2, a4, _ = CURVES[k][1]
+    if xa == xc:
+        if ya + yc == -1:
+            return None
+        m = Fraction(3 * xa * xa + 2 * a2 * xa + a4) / (2 * ya + 1)
+    else:
+        m = Fraction(yc - ya) / (xc - xa)
+    x = m * m - a2 - xa - xc
+    return x, -1 - (ya + m * (x - xa))
+
+
+@lru_cache(maxsize=None)
+def multiples(n=16):
+    """P, 2P, ..., nP on 37a1, as fractions."""
+    P = (Fraction(0), Fraction(0))
+    out = [None, P]
+    for _ in range(n - 1):
+        out.append(add(1, out[-1], P))
+    return out
+
+
+@lru_cache(maxsize=None)
+def cascade(k):
+    """The fraction points of curve k in the order the rule finds them: [(point, A, C)], A and C the two points whose chord gave it (None for a
+    starting point)."""
+    G = [(Fraction(x), Fraction(y)) for x, y in ([(0, 0)] if k == 0 else GEN[k])]
+    if k == 0:                                                            # five points in a ring: P, 2P, 3P, 4P, infinity, and P again
+        out, Q = [(G[0], None, None)], G[0]
+        for _ in range(4):
+            R = add(0, Q, G[0])
+            out.append((R, Q, G[0]))
+            Q = R
+        return out
+    r = {1: 13, 2: 4, 3: 2}[k]
+    vec = [tuple(c) for c in np.array(np.meshgrid(*[np.arange(-r, r + 1)] * k)).reshape(k, -1).T.tolist() if any(c)]
+    vec.sort(key=lambda c: (sum(abs(v) for v in c), sum(v < 0 for v in c)))
+    pt, out = {}, []
+    for c in vec:
+        i = max(range(k), key=lambda j: abs(c[j]))
+        s = 1 if c[i] > 0 else -1
+        e = G[i] if s > 0 else (G[i][0], -1 - G[i][1])
+        if sum(abs(v) for v in c) == 1:
+            pt[c] = e
+            out.append((e, None, None))
+            continue
+        b = tuple(v - s * (j == i) for j, v in enumerate(c))
+        pt[c] = add(k, pt[b], e)
+        out.append((pt[c], pt[b], e))
+    return out
+
+
+def chord(ax, k, T, A, C, a, box, lw=2.0, grow=1.0, color=WHITE):
+    """The line of the rule through A and C on curve k, cut to `box` = (left, right, low, high), and the flip of its third point."""
+    if a <= 0.02:
+        return
+    R = add(k, A, C)
+    (x1, y1), (x2, y2) = (map(float, put(T, float(q[0]), float(q[1]))) for q in ((A, C) if A != C else (A, A)))
+    if R is None:                                                         # the line is upright and never comes back: the point at infinity
+        ax.plot([x1, x1], [max(box[2], min(y1, y2) - 0.3), lerp(max(y1, y2), box[3], grow)], color=color, lw=lw, alpha=a, zorder=2)
+        return
+    x3, y3 = map(float, put(T, float(R[0]), float(-1 - R[1])))
+    xs = [x1, x2, x3]
+    if A == C:
+        m = (y3 - y1) / (x3 - x1) if abs(x3 - x1) > 1e-9 else 0.0
+    else:
+        m = (y2 - y1) / (x2 - x1)
+    lo, hi = max(box[0], min(xs) - 0.35), min(box[1], max(xs) + 0.35)
+    if abs(m) > 1e-9:
+        p, q = sorted((x1 + (box[2] - y1) / m, x1 + (box[3] - y1) / m))
+        lo, hi = max(lo, p), min(hi, q)
+    if hi <= lo:
+        return
+    lo, hi = lerp(min(hi, max(lo, x1)), lo, grow), lerp(min(hi, max(lo, x1)), hi, grow)
+    ax.plot([lo, hi], [y1 + m * (lo - x1), y1 + m * (hi - x1)], color=color, lw=lw, alpha=a, zorder=2, solid_capstyle='round')
+    if box[0] < x3 < box[1]:
+        y4 = float(put(T, float(R[0]), float(R[1]))[1])
+        c, d = np.clip([y3, y4], box[2], box[3])
+        ax.plot([x3, x3], [c, lerp(c, d, ease(2 * grow - 1))], color=YELLOW, lw=lw * 0.9, alpha=0.8 * a, zorder=2)
+
+
 # ---------------------------------------------------------------------------------------------------------------- pieces
 
 def put(T, x, y):
@@ -176,11 +283,20 @@ def flip(ax, x, y0, y1, a, color=YELLOW, rad=0.55, lw=2.4):
 
 
 def draw(fig, t, B):
-    ax = world(fig)
+    fig.patch.set_facecolor(BG)
+    c0, c1 = cue(B, 7, 'at its centre') - 0.1, cue(B, 7, 'Rank zero') - 0.5
+    near, all4 = (8.0, 3.35, 2.3), (8.0, 4.5, 9.0)                          # into the centre and out again
+    b3 = B.s(3)
+    if t < c0 - 0.1:
+        view = keyed(t, [(b3 + 0.9, all4), (b3 + 2.6, (5.1, 4.75, 7.3)), (cue(B, 3, 'one starting') - 0.3, (5.4, 4.75, 7.3)), (cue(B, 3, 'you need') - 0.2, (6.4, 4.7, 7.7)),
+                         (cue(B, 3, 'or more') + 0.2, all4)])
+    else:
+        view = keyed(t, [(c0, all4), (c1 - 1.3, near), (c1 + 0.4, all4)])
+    ax = cam(fig, *view)
     heading(ax, 'points on a curve', B.a(0, 0.8) * (1 - B.a(1, 0.8)))
     if t < B.e(2) + 0.9:
         chords(ax, t, B)
-    if t > B.s(3) - 0.1 and t < B.s(4) + 1.2:
+    if t > b3 - 0.1 and t < B.s(4) + 1.2:
         four(ax, t, B)
     if t > B.s(4) and t < B.s(6) + 1.6:
         clocks(ax, t, B)
@@ -206,136 +322,227 @@ def slot(k):
     return (SLOT[k][0] + x0, SLOT[k][1] + 0.5 * sy, sx, sy)
 
 
-def chord_step(ax, T, A, C, u, first=False):
-    """One step of the rule: the line through A and C, its third point, and the flip. u in 0..1."""
-    (xa, ya), (xc, yc) = A, C
+CUBIC = (8.0, 3.75, 1.5)                                                 # where the section before leaves x^3 + y^3 = 1
+STEPS = [(1, 3), (1, 4), (3, 4), (3, 5), (4, 5), (4, 7), (5, 7), (5, 8), (5, 9)]      # aP and bP give (a + b)P
+
+
+@lru_cache(maxsize=1)
+def cubic():
+    x = np.linspace(-2.6, 2.6, 4000)
+    y = np.cbrt(1 - x ** 3)
+    ok = np.abs(y) < 1.95
+    return resample(CUBIC[0] + CUBIC[2] * x[ok], CUBIC[1] + CUBIC[2] * y[ok], 700)
+
+
+def frac(q):
+    """A fraction in mathtext."""
+    if q.denominator == 1:
+        return str(q.numerator)
+    return ('-' if q < 0 else '') + rf'\frac{{{abs(q.numerator)}}}{{{q.denominator}}}'
+
+
+def chord_step(ax, T, a, b, u, big=True):
+    """One step of the rule, slowly: the line through aP and bP, its third point, and the flip onto (a + b)P. u in 0..1."""
+    M = multiples()
+    (xa, ya), (xc, yc) = (tuple(map(float, M[n])) for n in (a, b))
     m = (yc - ya) / (xc - xa)
     x3 = m * m - xa - xc                                                 # 37a1 has no x^2 term: the roots add up to m^2
     y3 = ya + m * (x3 - xa)
     lo, hi = min(xa, xc, x3) - 0.35, max(xa, xc, x3) + 0.35
     s = ease(u / 0.35)
-    mid = xa
-    X = np.array([mid + (lo - mid) * s, mid + (hi - mid) * s])
-    fade = 1 - 0.75 * ease((u - 0.85) / 0.15)
+    X = np.array([xa + (lo - xa) * s, xa + (hi - xa) * s])
+    fade = 1 - ease((u - 0.86) / 0.14)
     px, py = put(T, X, ya + m * (X - xa))
-    glow(ax, px, py, WHITE, 0.9 * fade, lw=2.0, r=2, zorder=2)
-    a3 = ease((u - 0.38) / 0.12)
-    qx, qy = put(T, x3, y3)
-    glowdot(ax, qx, qy, WHITE, a3 * (1 - 0.6 * ease((u - 0.8) / 0.2)), ms=11)
-    a4 = ease((u - 0.60) / 0.14)
-    rx, ry = put(T, x3, -1 - y3)
-    ax.plot([put(T, -1.75, 0)[0], put(T, 2.95, 0)[0]], [put(T, 0, -0.5)[1]] * 2, color=YELLOW, lw=1.4, ls=(0, (6, 5)),
-            alpha=0.55 * a4 * fade, zorder=1)
-    flip(ax, float(qx), float(qy), float(ry), a4 * fade, rad=0.45 if ry < qy else -0.45)
-    glowdot(ax, rx, ry, GOLD, ease((u - 0.74) / 0.12), ms=13)
-    return x3, y3
+    glow(ax, px, py, WHITE, 0.9 * fade, lw=2.6, r=2, zorder=2)
+    for n in (a, b):
+        q = put(T, *map(float, M[n]))
+        ax.plot(*q, 'o', ms=22, mfc='none', mec=WHITE, mew=2.4, alpha=ease(6 * u) * fade, zorder=6)
+    qx, qy = map(float, put(T, x3, y3))
+    ry = float(put(T, x3, -1 - y3)[1])
+    a3, f = ease((u - 0.33) / 0.10), ease((u - 0.56) / 0.22)
+    if 0 < (u - 0.36) / 0.3 < 1:
+        w = (u - 0.36) / 0.3
+        ax.add_patch(mp.Circle((qx, qy), 0.15 + 0.7 * w, fill=False, ec=WHITE, lw=3 * (1 - w), alpha=1 - w, zorder=6))
+    mid = float(put(T, 0, -0.5)[1])
+    ax.plot([put(T, -1.75, 0)[0], put(T, 2.95, 0)[0]], [mid] * 2, color=YELLOW, lw=1.6, ls=(0, (6, 5)), alpha=0.6 * ease((u - 0.5) / 0.1) * fade, zorder=1)
+    ax.plot([qx, qx], [qy, lerp(qy, ry, f)], color=YELLOW, lw=2.6, alpha=0.9 * (f > 0) * fade, zorder=3)
+    glowdot(ax, qx, lerp(qy, ry, f), mix(WHITE, GOLD, f), a3, ms=14)
+    return qx, qy
 
 
 def chords(ax, t, B):
     d = D()
     mult = d['mult']
+    s1, s2, s3 = B.s(1), B.s(2), B.s(3)
     out = 1 - B.a(3, 0.8)
-    T = keyed(t, [(B.s(2) - 0.4, BIG), (B.s(2) + 1.2, SIDE), (B.s(3), SIDE), (B.s(3) + 1.2, slot(1))])
-    curve(ax, 1, T, BLUE if t < B.s(3) else mix(BLUE, RANK[1], B.a(3, 1.0)), 1.0 if t < B.s(3) + 0.8 else 1 - B.q(3, 0.8, 0.4),
-          lw=lerp(3.6, 2.4, B.q(3, 0, 1.2)), frac=B.q(0, 0.2, 2.6))
-    txt(ax, *map(float, put(T, 0.55, 2.7)), EQ[1], B.q(0, 1.6, 0.8) * (1 - B.q(1, 0, 0.8)), size=30, color=BLUE, ha='center')
-    P, P3, P4, P5 = mult[0], mult[2], mult[3], mult[4]
-    # the question: points flicker on and off along the curve
-    if t < B.s(1) + 0.5:
-        rng = np.random.default_rng(4)
-        c = [0, 2, 3, 4, 6, 7, 8, 10, 13]
-        for i, n in enumerate(c):
-            x, y = put(T, *mult[n])
-            on = B.q(0, 2.6 + 0.32 * i, 0.4) * (1 - 0.0 if n in (0, 2) else 1 - B.q(1, -0.7, 0.6))
+    T = keyed(t, [(s2 - 0.3, BIG), (s2 + 1.1, SIDE), (s3, SIDE), (s3 + 1.2, slot(1))])
+    whole_a = 1.0 if t < s3 + 0.8 else 1 - B.q(3, 0.8, 0.4)
+    # the first second: the last curve of the section before bends into this one, and its two points come along
+    u = at(t, 0.45, 1.7)
+    if u < 1:
+        x, y = branches(1)[1]
+        X, Y = put(T, x[::-1], y[::-1])
+        ok = (Y > 0.75) & (Y < 8.3) & (X < 15.8)
+        glow(ax, *morph(cubic(), (X[ok], Y[ok]), (t - 0.45) / 1.7), BLUE, 1.0, lw=3.5)
+        for v in ((8.0 - 5.2, 8.0 + 5.2, CUBIC[1], CUBIC[1]), (8.0, 8.0, CUBIC[1] - 2.7, CUBIC[1] + 2.7)):
+            ax.plot(v[:2], v[2:], color=DIM, lw=1.2, alpha=1 - ease(2 * u))
+        x, y = branches(1)[0]
+        glow(ax, *partial(*put(T, x, y), at(t, 0.9, 1.4)), BLUE, 1.0, lw=3.6)
+    else:
+        curve(ax, 1, T, BLUE if t < s3 else mix(BLUE, RANK[1], B.a(3, 1.0)), whole_a, lw=lerp(3.6, 2.4, B.q(3, 0, 1.2)))
+    for (cx, cy), n in (((0, 1), 3), ((1, 0), 1)):
+        x, y = put(T, *mult[n - 1])
+        glowdot(ax, lerp(CUBIC[0] + CUBIC[2] * cx, float(x), u), lerp(CUBIC[1] + CUBIC[2] * cy, float(y), u), mix(YELLOW, GOLD, u), 1.0 if t < s3 else out, ms=14)
+    many = cue(B, 0, 'how many') - 0.1
+    txt(ax, *map(float, put(T, 0.55, 2.75)), EQ[1], B.q(0, 1.3, 0.8) * (1 - B.q(1, 0, 0.8)), size=34, color=BLUE, ha='center')
+    if t < s1 + 0.6:                                                      # a point runs along the curve; here and there it is a pair of fractions
+        v = (t - 2.1) / (s1 - 0.1 - 2.1)
+        if 0 < v < 1:
+            x, y = (np.concatenate(q) for q in zip(*branches(1)))
+            X, Y = put(T, x, y)
+            ok = (Y > 0.8) & (Y < 8.2)
+            X, Y = X[ok], Y[ok]
+            k = int(v * (len(X) - 1))
+            glowdot(ax, X[k], Y[k], WHITE, ease(8 * v) * ease(8 * (1 - v)), ms=13)
+        for i, n in enumerate((8, 5, 2, 7, 9, 13, 14, 4)):
+            x, y = put(T, *mult[n - 1])
+            on = at(t, many + 0.16 * i, 0.3) * (1 - B.q(1, -0.4, 0.6))
             if 0.8 < y < 8.2 and x < 15.4:
-                glowdot(ax, x, y, GOLD, on * (0.75 + 0.25 * math.sin(3 * t + rng.uniform(0, 6))), ms=11)
-    if t > B.s(1) - 0.1:
-        for q in (P, P3):
-            glowdot(ax, *put(T, *q), GOLD, 1.0 if t < B.s(3) else out, ms=13)
-    L1 = B.e(1) - B.s(1)
-    s1 = 0.62 * L1
-    u1, u2 = (B.u(1) - 0.4) / s1, (B.u(1) - 0.4 - s1) / (L1 - s1 - 0.6)
+                glowdot(ax, x, y, GOLD, on, ms=13 + 8 * (1 - at(t, many + 0.16 * i + 0.1, 0.5)))
+    if not B.on(1):
+        return
+    line, flip_, again = cue(B, 1, 'The line') - 0.1, cue(B, 1, 'Flip') - 0.1, cue(B, 1, 'go again') - 0.1
+    third = cue(B, 1, 'a third') - 0.1
+    M = multiples()
     lab = 1 - B.q(2, 0, 0.5)
-    if B.on(1):
-        if u1 < 1.0:
-            chord_step(ax, T, P, P3, max(0, u1))
-        if u1 > 0.5:
-            gx, gy = map(float, put(T, 2, 2))
-            txt(ax, gx + 0.35, gy + 0.05, r'$(2,\,2)$', ease((u1 - 0.42) / 0.1) * (1 - ease((u2 - 0.1) / 0.2)) * lab, size=26)
-        for q, s, dx in ((P, r'$(0,\,0)$', 0.3), (P3, r'$(-1,\,-1)$', -2.15)):
-            x, y = map(float, put(T, *q))
-            txt(ax, x + dx, y + (0.32 if dx > 0 else -0.35), s, B.q(1, 0.1, 0.5) * lab, size=26, color=GOLD)
-        if u1 >= 1.0:
-            glowdot(ax, *put(T, *P4), GOLD, 1.0 if t < B.s(3) else out, ms=13)
-            chord_step(ax, T, P, P4, min(1, max(0, u2))) if t < B.s(2) + 0.2 else None
-        x, y = map(float, put(T, *P5))
-        txt(ax, x - 0.55, y - 0.95, r'$\left(\frac{1}{4},\,-\frac{5}{8}\right)$', ease((u2 - 0.8) / 0.12) * lab, size=34, color=GOLD, ha='center')
-    if t > B.s(2):
-        n0, nmax = 5, 36
-        prog = n0 + (nmax - n0) * ease_lin((B.u(2) - 0.5) / (B.e(2) - B.s(2) - 2.0))
+    ends_ = np.concatenate([[line, again], np.linspace(again, s2 + 0.6, len(STEPS))[1:]])
+    cur = len(STEPS) - 1 if t >= ends_[-1] else int(np.searchsorted(ends_, t, side='right')) - 1
+    for k in range(min(len(STEPS), cur + 1) if t >= line else 0):         # the points already found
+        n = sum(STEPS[k])
+        if k < cur or t >= ends_[-1]:
+            glowdot(ax, *put(T, *mult[n - 1]), GOLD, out if t > s3 else 1.0, ms=13)
+    if line <= t < ends_[-1]:
+        a, b = STEPS[cur]
+        if cur == 0:                                                       # the first one waits for its words
+            w = float(np.interp(t, [line, third, third + 0.5, flip_, again], [0, 0.33, 0.5, 0.55, 1.0]))
+        else:
+            w = (t - ends_[cur]) / (ends_[cur + 1] - ends_[cur])
+        chord_step(ax, T, a, b, w)
+        new = STEPS[cur] if w > 0.7 else STEPS[cur - 1] if cur else None    # the newest point, written out
+        if new:
+            q = M[sum(new)]
+            txt(ax, 3.6, 1.75, rf'$\left({frac(q[0])},\;{frac(q[1])}\right)$', at(t, again - 0.4, 0.4) * lab, size=44, color=GOLD, ha='center', slide=0)
+    for q, s_, dx, dy in ((mult[0], r'$(0,\,0)$', -1.15, 0.62), (mult[2], r'$(-1,\,-1)$', -1.9, -0.55)):
+        x, y = map(float, put(T, *q))
+        txt(ax, x + dx, y + dy, s_, B.q(1, 0.0, 0.5) * (1 - at(t, again - 0.4, 0.5)), size=30, color=GOLD)
+    for k, q in enumerate((mult[0], mult[2])):                            # "start with two that do"
+        w = (t - s1 - 0.05 - 0.45 * k) / 1.1
+        if 0 < w < 1:
+            ax.add_patch(mp.Circle(tuple(map(float, put(T, *q))), 0.2 + 1.1 * w, fill=False, ec=GOLD, lw=4 * (1 - w), alpha=1 - w, zorder=6))
+    x, y = map(float, put(T, 2, 2))
+    txt(ax, x + 0.4, y - 0.15, r'$(2,\,2)$', at(t, third + 0.35, 0.4) * (1 - at(t, flip_ + 0.3, 0.4)), size=30)
+    if t > s2:
+        box = (0.4, 7.7, 0.8, 8.2)
+        n0, nmax = 14, 36
+        prog = n0 + (nmax - n0) * ease_lin((t - s2 - 0.6) / (B.e(2) - 0.6 - s2 - 0.6))
         for n in range(1, int(prog) + 1):
             x, y = put(T, *mult[n - 1])
             new = max(0.0, 1 - (prog - n) / 2.5) if n > n0 else 0
             if 0.8 < y < 8.25 and x < 7.9:
-                glowdot(ax, x, y, mix(GOLD, WHITE, new), out, ms=8 + 7 * new, r=2)
-                if 0.02 < new and n > n0 and abs(mult[n - 2][1]) < 6:
-                    a, b = put(T, *mult[0]), put(T, mult[n - 1][0], -1 - mult[n - 1][1])
-                    if 0.8 < b[1] < 8.2 and b[0] < 7.9:
-                        ax.plot([a[0], b[0]], [a[1], b[1]], color=WHITE, lw=1.2, alpha=0.5 * new * out, zorder=1)
-        # the digits of the n-th point, one row for each
-        cx, y0, dy = 11.6, 7.95, 0.196
+                glowdot(ax, x, y, mix(GOLD, WHITE, new), out * (1 if n in map(sum, STEPS) or n < 5 or n > n0 else at(t, s2 + 0.2)), ms=9 + 8 * new, r=2)
+            if new > 0.02 and prog < nmax and max(abs(float(v)) for v in (*mult[n - 2], *mult[n - 1])) < 60:
+                (xa, ya), (xb, yb), (xn, yn) = (put(T, *q) for q in (mult[0], mult[n - 2], mult[n - 1]))
+                m = float((yb - ya) / (xb - xa))
+                xm = float(xn)
+                lo, hi = sorted((box[0], box[1]))
+                lo, hi = max(lo, min(float(xa), float(xb), xm) - 0.3), min(hi, max(float(xa), float(xb), xm) + 0.3)
+                p, q = sorted((float(xa) + (box[2] - float(ya)) / m, float(xa) + (box[3] - float(ya)) / m))
+                lo, hi = max(lo, p), min(hi, q)
+                if hi > lo:
+                    ax.plot([lo, hi], [float(ya) + m * (lo - float(xa)), float(ya) + m * (hi - float(xa))], color=WHITE, lw=2.2, alpha=0.85 * new * out, zorder=2)
+                if box[0] < xm < box[1]:
+                    c_, d_ = np.clip([float(ya) + m * (xm - float(xa)), float(yn)], box[2], box[3])
+                    ax.plot([xm, xm], [c_, d_], color=YELLOW, lw=2.0, alpha=0.8 * new * out, zorder=2)
+        # one bar for each point, as long as the top of its fraction, and the newest one written out under them
+        cx, y0, dy, w = 11.6, 7.75, 0.168, 0.2405
+        ar = out * B.q(2, 0.2, 0.6)
         for n in range(1, int(prog) + 1):
-            ax.text(cx, y0 - dy * n, str(d['digits'][n - 1]), color=mix(GOLD, WHITE, max(0, 1 - (prog - n) / 2.5)), fontsize=10.6,
-                    family='DejaVu Sans Mono', ha='center', va='center', alpha=out * B.q(2, 0.3, 0.6))
-        nn = np.linspace(0, prog, 120)
-        w = 0.5 * 0.1165 * (float(d['h37']) * nn ** 2 / math.log(10) + 1.6)
+            L = w * len(str(d['digits'][n - 1]))
+            ax.add_patch(mp.Rectangle((cx - L / 2, y0 - dy * n - 0.062), L, 0.124, color=mix(GOLD, WHITE, max(0, 1 - (prog - n) / 2.5)), alpha=0.85 * ar, lw=0))
+        ax.text(cx, y0 - dy * int(prog) - 0.42, str(d['digits'][int(prog) - 1]), color=WHITE, fontsize=23, family='DejaVu Sans Mono', ha='center', va='center', alpha=ar)
+        sq = cue(B, 2, 'The digits grow') - 0.1
+        nn = np.linspace(0, prog, 120) * at(t, sq, 1.6)
+        ww = 0.5 * w * (float(d['h37']) * nn ** 2 / math.log(10) + 1.3)
         for sg in (-1, 1):
-            glow(ax, cx + sg * w, y0 - dy * nn, YELLOW, 0.85 * out * B.q(2, 2.5, 1.2), lw=2.2, r=2)
-        txt(ax, cx, 8.3, 'the tops of the fractions, one row each', out * B.q(2, 0.6, 0.8), size=20, color=GREY, ha='center')
-
-
-def ease_lin(x):
-    return min(1.0, max(0.0, x))
+            glow(ax, cx + sg * ww, y0 - dy * nn, YELLOW, 0.95 * out * at(t, sq, 0.4), lw=3.0, r=2)
+        txt(ax, cx, 8.2, 'the top of each fraction', out * B.q(2, 0.4, 0.8), size=24, color=GREY, ha='center')
 
 
 # ------------------------------------------------------------------------------------------------- beat 3: four curves
 
 def four(ax, t, B):
-    d = D()
+    """The same rule on four curves, one after another: on the first it goes round in a ring, on the others it never stops."""
     out = 1 - B.q(4, 0, 0.9)
-    L = B.e(3) - B.s(3)
-    start = [0.08, 0.43, 0.60, 0.66]                                     # when the voice reaches each curve
+    s3 = B.s(3)
+    start = [s3 + 0.35, cue(B, 3, 'one starting') - 0.2, cue(B, 3, 'you need two') - 0.1, cue(B, 3, 'or three') - 0.1]
+    rank = cue(B, 3, 'That number') - 0.1
+    stop = [cue(B, 3, 'On others') + 0.8, cue(B, 3, 'everything') + 0.8, rank + 0.5, rank + 0.9]
+    live = [0.0] * 4
+    for k in range(4):
+        live[k] = at(t, start[k], 0.4) * (1 - at(t, start[k + 1] - 0.2, 0.5) if k < 3 else 1)
+    lit = at(t, rank - 0.6, 0.6)
     for k in range(4):
         T = slot(k)
         gone = out if k in (1, 2) else float(not B.on(4))                # curves 0 and 3 are handed to the clocks
-        a = B.q(3, 0.3 + 0.25 * k, 0.8) * gone
-        if k == 1:
-            a = B.q(3, 0.8, 0.4) * gone
-        curve(ax, k, T, RANK[k], a if k in (1, 2) or not B.on(4) else 0, lw=2.4, lo=2.6, hi=8.2, halo=2, left=SLOT[k][0] - 1.9, right=SLOT[k][0] + 1.72)
-        P = d[f'P{k}']
-        x, y = put(T, P[:, 0], P[:, 1])
-        ok = (y > 2.6) & (y < 8.2) & (x < SLOT[k][0] + 1.72)
+        f = max(0.30, live[k], lit) if t > s3 + 1.0 else 1.0
+        a = (B.q(3, 0.8, 0.4) if k == 1 else B.q(3, 0.1 + 0.2 * k, 0.6)) * gone * lerp(1.0, f, at(t, s3 + 0.9, 0.5))
+        box = (SLOT[k][0] - 1.9, SLOT[k][0] + 1.72, 2.6, 8.2)
+        curve(ax, k, T, RANK[k], a if k in (1, 2) or not B.on(4) else 0, lw=2.4 + 0.8 * live[k], lo=box[2], hi=box[3], halo=2, left=box[0], right=box[1])
         gone = max(gone, 1 - B.q(4, 0, 0.35))
-        x, y = x[ok], y[ok]
-        prog = ease_lin((B.u(3) / L - start[k]) / 0.24)
-        m = {0: 4, 1: 26, 2: 40, 3: 60}[k]
-        for i in range(min(m, len(x))):
-            f = ease_lin(prog * min(m, len(x)) - i)
-            if k == 1:
-                f = max(f, B.q(3, 0.8, 0.5))
-            glowdot(ax, x[i], y[i], WHITE if f < 0.99 else GOLD, f * gone, ms=6.5, r=1)
-        gen = GEN[k]
-        for i, g in enumerate(gen):
-            gx, gy = put(T, *g)
-            f = ease_lin(prog * 6 - i)
-            ax.plot([gx], [gy], 'o', ms=17, mfc='none', mec=WHITE, mew=2.2, alpha=f * gone, zorder=7)
-            glowdot(ax, SLOT[k][0] - 0.28 * (len(gen) - 1) + 0.56 * i, 1.28, GOLD, f * out, ms=13)
+        C = cascade(k)
+        vis = []
+        for P, A, Q in C:
+            if P is None:
+                vis.append(None)
+                continue
+            x, y = map(float, put(T, float(P[0]), float(P[1])))
+            vis.append((x, y) if box[0] < x < box[1] and box[2] < y < box[3] else None)
+        if k == 0:                                                        # round and round the same five points, one of them at infinity
+            n = (t - start[0]) / 0.42
+            for i in range(4):
+                glowdot(ax, *vis[i], GOLD, ease_lin(n - i) * gone * f, ms=11, r=2)
+            j = int(n)
+            if n > 0 and t < rank:
+                i = j % 5
+                P, A, Q = C[i] if i else (C[0][0], None, None)
+                if A is not None:
+                    chord(ax, 0, T, A, Q, live[0] * gone, box, lw=2.6, grow=ease(2.2 * (n - j)))
+                if vis[i]:
+                    ax.plot(*vis[i], 'o', ms=20, mfc='none', mec=WHITE, mew=2.6, alpha=live[0] * gone, zorder=7)
+        else:
+            m = min(len(C), {1: 26, 2: 60, 3: 90}[k])
+            prog = m * ease_lin((t - start[k]) / (stop[k] - start[k]))
+            for i in range(int(prog) + 1 if prog > 0 else 0):
+                if i >= m:
+                    break
+                new = max(0.0, 1 - (prog - i) / (3 if k == 1 else 5))
+                P, A, Q = C[i]
+                if A is not None and new > 0 and prog < m:
+                    chord(ax, k, T, A, Q, 0.9 * new * gone, box, lw=2.2)
+                if vis[i]:
+                    glowdot(ax, *vis[i], mix(GOLD, WHITE, new), gone * f, ms=7 + 5 * new, r=1)
+            if k == 1 and t < start[1]:                                    # the points carried over from the beat before
+                for i in range(0, m):
+                    if vis[i]:
+                        glowdot(ax, *vis[i], GOLD, B.q(3, 0.6, 0.5) * gone * f, ms=7, r=1)
+        for i, g in enumerate(GEN[k]):
+            on = at(t, start[k] + 0.12 * i, 0.3)
+            ax.plot(*put(T, *g), 'o', ms=19, mfc='none', mec=WHITE, mew=2.6, alpha=on * gone, zorder=7)
+            glowdot(ax, SLOT[k][0] - 0.32 * (len(GEN[k]) - 1) + 0.64 * i, 1.45, GOLD, on * out, ms=16)
         if k == 0:
-            txt(ax, SLOT[0][0], 1.28, 'a handful, then nothing', prog * out, size=20, color=GREY, ha='center')
-    if B.u(3) > 0.80 * L:
-        a = ease((B.u(3) - 0.80 * L) / 0.7) * out
-        for k in range(4):
-            ax.text(SLOT[k][0], 2.05, f'rank {k}', color=RANK[k], fontsize=30, ha='center', va='center', alpha=a)
+            txt(ax, SLOT[0][0], 1.45, 'a handful', at(t, cue(B, 3, 'after a') - 0.1) * out, size=25, color=GREY, ha='center')
+        u = at(t, rank + 0.25 * k, 0.4)
+        ax.text(SLOT[k][0], 2.15, f'rank {k}', color=RANK[k], fontsize=34 + 10 * (1 - u), ha='center', va='center', alpha=u * out)
 
 
 # --------------------------------------------------------------------------------------- beats 4 and 5: clocks and shadows
@@ -347,8 +554,8 @@ PR = [5, 7, 13, 17, 19, 23, 29]
 
 def clocks(ax, t, B):
     out = 1 - B.q(6, 0.0, 1.2)
-    L = B.e(4) - B.s(4)
-    fx, fy = ease((B.u(4) / L - 0.40) / 0.18), ease((B.u(4) / L - 0.60) / 0.18)      # the plane folds onto one box: columns, then rows
+    w0, w1, sh = cue(B, 4, 'Wrap') - 0.1, cue(B, 4, 'clock with') - 0.1, cue(B, 4, 'Every fraction') - 0.1
+    fx, fy = at(t, w0, w1 - w0), at(t, w1, sh - 0.4 - w1)                  # the plane folds onto one box: columns, then rows
     fold = fy
     if B.on(5) or t > B.s(5) - 0.01:
         march(ax, t, B, out)
@@ -357,13 +564,13 @@ def clocks(ax, t, B):
         x0, y0 = HOME[k]
         w = 5 * CELL
         T1 = (x0 + CELL / 2, y0 + CELL / 2, CELL, CELL)                  # whole numbers sit in the middle of their cells
-        zoom = B.q(4, 0.2, 1.8)
+        zoom = B.q(4, 0.1, 2.9)
         T = tuple(lerp(p, q, zoom) for p, q in zip(slot(k), (T1[0], T1[1], CELL, CELL)))
         a = 1.0
         # the curve itself fades once the points are lifted off it
         curve(ax, k, T, RANK[k], a * (1 - 0.75 * zoom) * (1 - fx), lw=2.4, lo=lerp(2.6, 0.9, zoom), hi=lerp(8.2, 7.75, zoom), halo=1,
               left=0.3 if k == 0 else 7.95, right=lerp(SLOT[k][0] + 1.72, 7.6 if k == 0 else 15.7, zoom))
-        g = B.q(4, 1.4, 1.2)
+        g = B.q(4, 1.6, 1.8)
         cols = [mix(RANK[k], BG, 0.80), mix(RANK[k], BG, 0.88)]
         # the plane cut into boxes five by five, all sliding onto the box at the origin
         for i in range(-1, 2):
@@ -382,8 +589,26 @@ def clocks(ax, t, B):
             if (0.3 if k == 0 else 7.9) < X < (7.6 if k == 0 else 15.7) and 0.9 < Y < 7.9:
                 glowdot(ax, X, Y, GOLD, 1, ms=lerp(8, 17, zoom), r=2)
         for m in range(5):
-            ax.text(x0 + (m + 0.5) * CELL, y0 - 0.32, str(m), color=GREY, fontsize=20, ha='center', va='center', alpha=ease((fold - 0.85) / 0.15))
-            ax.text(x0 - 0.32, y0 + (m + 0.5) * CELL, str(m), color=GREY, fontsize=20, ha='center', va='center', alpha=ease((fold - 0.85) / 0.15))
+            ax.text(x0 + (m + 0.5) * CELL, y0 - 0.36, str(m), color=GREY, fontsize=24, ha='center', va='center', alpha=ease((fold - 0.85) / 0.15))
+            ax.text(x0 - 0.36, y0 + (m + 0.5) * CELL, str(m), color=GREY, fontsize=24, ha='center', va='center', alpha=ease((fold - 0.85) / 0.15))
+        if t > sh:                                                        # fraction points come down off the curve, each onto its own hour
+            q0 = at(t, sh, 0.5) * (1 - at(t, B.e(4) - 0.4, 0.4))
+            curve(ax, k, (T1[0], T1[1], CELL, CELL), RANK[k], 0.55 * q0, lw=2.4, lo=0.9, hi=7.75, halo=1, left=0.3 if k == 0 else 7.95, right=7.6 if k == 0 else 15.7)
+            S = [P for P, _, _ in cascade(k) if P is not None and P[0].denominator % 5 and -3 < P[0] < 7 and -2.3 < P[1] < 6.2]
+            if k == 0:
+                S = S * 6
+            for i, P in enumerate(S):
+                v = (t - sh - 0.2 - (0.30 if k == 0 else 0.10) * i) / 0.75
+                if not 0 < v < 1.5 or t > B.e(4) - 0.1:
+                    continue
+                r = [int(c.numerator) * pow(int(c.denominator), -1, 5) % 5 for c in P]
+                (xa, ya), (xb, yb) = (put((T1[0], T1[1], CELL, CELL), float(a_), float(b_)) for a_, b_ in (P, r))
+                if not (0.3 if k == 0 else 7.95) < xa < (7.6 if k == 0 else 15.7) or not 0.9 < ya < 7.8:
+                    continue
+                w_ = ease((v - 0.25) / 0.6)
+                glowdot(ax, lerp(xa, xb, w_), lerp(ya, yb, w_) + 0.8 * math.sin(math.pi * w_) * (abs(xa - xb) + abs(ya - yb) > 0.05), WHITE, q0 * (1 - ease((v - 1.1) / 0.4)), ms=11, r=2, zorder=7)
+                if v > 0.85:
+                    ax.add_patch(mp.Rectangle((x0 + r[0] * CELL, y0 + r[1] * CELL), CELL, CELL, color=GOLD, alpha=0.45 * (1.5 - v) / 0.65, lw=0, zorder=1))
         ax.text(x0 + w / 2, 8.2, ('rank 0', '', '', 'rank 3')[k], color=RANK[k], fontsize=28, ha='center', va='center', alpha=B.q(4, 1.2, 0.8))
 
 
@@ -412,7 +637,7 @@ def march(ax, t, B, out):
     """The two grids prime after prime, and the ratios (points over prime) as bars above or below one."""
     d = D()
     L = B.e(5) - B.s(5)
-    f = min(len(PR) - 1e-6, max(0.0, (B.u(5) - 0.6) / (L - 0.9)) * len(PR))
+    f = min(len(PR) - 1e-6, max(0.0, (B.u(5) - 0.5) / (L - 0.7)) * len(PR))
     i = int(f)
     up = B.q(5, 0.0, 1.0)                                                # the grids rise to make room for the bars
     for k in (0, 3):
@@ -440,10 +665,10 @@ def march(ax, t, B, out):
             gr = ease((f - j) / 0.5)
             bx = x0 + (j + 0.5) * w / len(PR)
             ax.add_patch(mp.Rectangle((bx - 0.21, by + min(0, r * gr)), 0.42, abs(r) * gr, color=RANK[k], alpha=a, zorder=3))
-            ax.text(bx, 1.0, str(pi), color=GREY, fontsize=18, ha='center', va='center', alpha=a * gr)
+            ax.text(bx, 0.98, str(pi), color=GREY, fontsize=22, ha='center', va='center', alpha=a * gr)
     ax.text(8.35, lerp(5.2, 5.9, up), str(PR[i]), color=WHITE, fontsize=44, ha='center', va='center', alpha=out * up)
     ax.text(8.35, lerp(5.2, 5.9, up) - 0.75, 'hours', color=GREY, fontsize=22, ha='center', va='center', alpha=out * up)
-    txt(ax, 8.35, 1.75, 'points,\nand one at infinity,\n÷ prime', up * out, size=20, color=GREY, ha='center')
+    txt(ax, 8.35, 1.75, 'points,\nand one at infinity,\n÷ prime', up * out, size=22, color=GREY, ha='center')
 
 
 # ---------------------------------------------------------------------------------- beats 6 and 7: the fan, then the flatness
@@ -460,8 +685,10 @@ def target(k):
 
 def fan(ax, t, B):
     d = D()
-    L6 = B.e(6) - B.s(6)
-    sweep = ease_lin((B.u(6) - 1.5) / (0.55 * L6))
+    top = cam(ax.figure, zorder=6)
+    s7 = B.s(7)
+    go, slopes, each = cue(B, 6, 'multiply') - 0.1, cue(B, 6, 'four slopes'), cue(B, 6, 'Each slope') - 0.1
+    sweep = ease_lin((t - go) / (slopes + 0.3 - go))
     xm = d['X'][-1]
     head = d['X'][0] + (xm - d['X'][0]) * ease(sweep)
     morphing = B.q(7, 0.0, 1.8)
@@ -471,115 +698,151 @@ def fan(ax, t, B):
     for v, s in ((2, '2'), (10, '10'), (100, '100'), (1e4, r'$10^4$'), (1e6, r'$10^6$')):
         xx = FX(math.log(math.log(v)))
         ax.plot([xx] * 2, [FY(0) - 0.08, FY(0) + 0.08], color=GREY, lw=1.4, alpha=ax6)
-        ax.text(xx, FY(0) - 0.37, s, color=GREY, fontsize=18, ha='center', va='center', alpha=ax6)
-    ax.text(0.75, FY(4.9), 'the product so far', color=GREY, fontsize=20, rotation=90, ha='center', va='center', alpha=ax6)
+        if v not in (100, 1e4):
+            ax.text(xx, FY(0) - 0.42, s, color=GREY, fontsize=22, ha='center', va='center', alpha=ax6)
+    ax.text(0.75, FY(4.9), 'the product so far', color=GREY, fontsize=22, rotation=90, ha='center', va='center', alpha=ax6)
+    ax.text(9.9, FY(0) - 0.42, 'primes up to', color=GREY, fontsize=22, ha='center', va='center', alpha=ax6)
     for v in (10, 100, 1000, 10000):
         yy = FY(math.log(v))
         ax.plot([FX(-0.42), FX(xm)], [yy, yy], color=GREY, lw=0.7, alpha=0.18 * ax6)
-        ax.text(FX(-0.42) - 0.1, yy, f'{v:,}', color=GREY, fontsize=18, ha='right', va='center', alpha=0.9 * ax6)
+        if v in (10, 1000):
+            ax.text(FX(-0.42) - 0.1, yy, f'{v:,}', color=GREY, fontsize=22, ha='right', va='center', alpha=0.9 * ax6)
     hi = [0, 0, 0, 0]
-    L7 = B.e(7) - B.s(7)
-    say = [0.40, 0.53, 0.63, 0.79, 1.01]                                 # when the voice reaches each rank in beat 7
+    say = [cue(B, 7, 'Rank zero') - 0.1, cue(B, 7, 'One crosses') - 0.1, cue(B, 7, 'Two touches') - 0.1, cue(B, 7, 'Three') - 0.1, B.e(7) - 0.1]
     if B.on(7):
-        z = B.u(7) / L7
-        hi = [ease((z - say[k]) / 0.025) * (1 - ease((z - say[k + 1] + 0.027) / 0.025)) for k in range(4)]
-        any_ = max(hi)
-        c = B.q(7, 1.0, 1.0)
-        ax.plot([1.2, 14.8], [3.15] * 2, color=GREY, lw=1.6, alpha=0.8 * c)
+        hi = [at(t, say[k], 0.35) * (1 - at(t, say[k + 1] - 0.3, 0.3)) for k in range(4)]
+        c = at(t, cue(B, 7, 'at its centre') - 0.9, 0.8)
+        ax.plot([1.2, 14.8], [3.15] * 2, color=GREY, lw=2.0, alpha=0.8 * c)
         glow(ax, [8, 8], [0.95, 8.0], YELLOW, 0.65 * c, lw=1.8, r=2, zorder=1)
-        txt(ax, 8.15, 8.15, 'the centre', c, size=22, color=YELLOW)
+        txt(top, 8.2, 8.3, 'the centre', c, size=25, color=YELLOW)
     for k in range(4):
         y = d[f'Y{k}']
         n = int(np.searchsorted(d['X'], head, side='right'))
         px, py = FX(d['X'][:n]), FY(y[:n])
         if morphing > 0:
             qx, qy = target(k)
-            px, py = morph((px, py), (qx, qy), (B.t - B.s(7)) / 1.8)
-        dim = 1.0 if not B.on(7) or max(hi) == 0 else 0.28 + 0.72 * max(hi[k], 0)
+            px, py = morph((px, py), (qx, qy), (t - s7) / 1.8) if morphing < 1 else (qx, qy)
+        dim = 1.0 if not B.on(7) or max(hi) == 0 else 0.28 + 0.72 * max(hi[k], 1 - max(hi))
         glow(ax, px, py, RANK[k], (a if n > 1 else 0) * dim, lw=3.4 + 1.6 * hi[k], r=2 + int(hi[k] > 0.5), zorder=4 + hi[k])
         if morphing == 0 and sweep > 0:
-            glowdot(ax, px[-1], py[-1], RANK[k], a, ms=11)
-        # a straight guide whose slope is exactly the rank, through the tail
+            glowdot(ax, px[-1], py[-1], RANK[k], a, ms=11 + 4 * (1 - at(t, slopes + 0.3, 0.5)))
+        # a straight guide whose slope is exactly the rank, through the tail, drawn from left to right
         tail = d['X'] > math.log(math.log(2000))
         b = np.mean(y[tail] - k * d['X'][tail])
-        g = B.q(6, 0.70 * L6, 0.9) * (1 - B.q(7, 0, 0.5))
-        if g > 0:
+        g = at(t, each + 0.12 * k, 1.5)
+        if g > 0 and t < s7 + 0.5:
             xs = np.array([max(0.62, (0.15 - b) / k if k else 0.6), xm + 0.12])
-            ax.plot(FX(xs), FY(b + k * xs), color=WHITE, lw=1.8, ls=(0, (5, 5)), alpha=0.75 * g, zorder=6)
-            txt(ax, FX(xm) + 0.42, FY(b + k * (xm + 0.12)), f'slope {k}', g, size=26, color=RANK[k])
+            xs[1] = lerp(xs[0], xs[1], g)
+            ax.plot(FX(xs), FY(b + k * xs), color=WHITE, lw=2.4, ls=(0, (5, 4)), alpha=0.85 * (1 - B.q(7, 0, 0.5)), zorder=6)
+            txt(ax, FX(xm) + 0.42, FY(b + k * (xm + 0.12)), f'slope {k}', at(t, each + 0.7 + 0.12 * k, 0.4) * (1 - B.q(7, 0, 0.5)), size=30, color=RANK[k])
         if hi[k] > 0:
             words = ['misses', 'crosses', 'touches, turns back', 'flattens, passes through'][k]
+            qx, qy = target(k)
+            v = ease_lin((t - say[k] - 0.05) / (say[k + 1] - say[k] - 0.35))   # a ball rolls along the curve, through the centre
+            j = int(v * 160)
+            ax.plot(qx[:j + 1], qy[:j + 1], color=WHITE, lw=3.0, alpha=0.7 * hi[k], zorder=6)
+            glowdot(ax, qx[j], qy[j], WHITE, hi[k], ms=17, zorder=8)
             cy = 3.15 + 3.6 * d[f'L{k}'][80]
-            ax.plot([8], [cy], 'o', ms=20, mfc='none', mec=WHITE, mew=2.5, alpha=hi[k], zorder=8)
-            txt(ax, 8.4, cy - 0.62 if k else cy + 0.6, words, hi[k], size=28, color=RANK[k])
-            txt(ax, 2.0, 7.4, f'rank {k}', hi[k], size=40, color=RANK[k])
+            ax.plot([8], [cy], 'o', ms=22, mfc='none', mec=WHITE, mew=2.5, alpha=hi[k], zorder=8)
+            txt(ax, 8.45, cy - 0.68 if k else cy + 0.62, words, hi[k], size=32, color=RANK[k])
+            txt(ax, 2.0, 7.4, f'rank {k}', hi[k], size=44, color=RANK[k])
 
 
 # ------------------------------------------------------------------------------------------------------- beat 8: the two agree
 
 def agree(ax, t, B):
+    """Two counts of the same number for each curve: its starting points, and how flat its function lies. Then the size of the first bend."""
     d = D()
     out = 1 - B.q(9, 0, 0.8)
-    go = B.q(8, 0.0, 1.4)
-    L = B.e(8) - B.s(8)
-    eq = B.q(8, 0.40 * L, 0.7)
-    op = B.q(8, 0.64 * L, 0.7)
+    s8 = B.s(8)
+    go = B.q(8, 0.0, 1.2)
+    same, won, mach = cue(B, 8, 'always agree') - 0.2, cue(B, 8, 'now proved') - 0.1, cue(B, 8, 'checked by') - 0.1
+    steep, still_ = cue(B, 8, 'predicted') - 0.1, cue(B, 8, 'still open') - 0.2
+    op = at(t, steep, 1.1)
+    up = 1 - 0.45 * op                                                     # what is proved moves up and steps back while the open part takes the stage
+    ye, y0, gain = lerp(4.42, 7.45, op), lerp(2.2, 3.55, op), lerp(0.36, 0.74, op)
     for k in range(4):
         cx = SLOT[k][0]
-        # above: the curve with its starting points
         T = (cx + SMALL[k][0] * 0.62, 6.75, SMALL[k][1] * 0.62, SMALL[k][2] * 0.55)
-        curve(ax, k, T, RANK[k], go * out, lw=2.2, lo=5.2, hi=8.25, halo=1)
-        gen = GEN[k]
-        for g in gen:
-            glowdot(ax, *put(T, *g), GOLD, go * out, ms=11, r=2)
+        curve(ax, k, T, RANK[k], go * out * (1 - ease(1.6 * op)), lw=2.4, lo=5.2, hi=8.25, halo=1)
+        eq = at(t, same + 0.16 * k, 0.35)
+        for i, g in enumerate(GEN[k]):                                     # the starting points drop into the count on the left
+            x, y = map(float, put(T, *g))
+            glowdot(ax, x, y, GOLD, go * out * (1 - ease(1.6 * op)), ms=12, r=2)
+            v = (t - s8 - 0.75 - 0.10 * i) / 0.75
+            if 0 < v < 1:
+                glowdot(ax, lerp(x, cx - 0.8, ease(v)), lerp(y, 4.42, ease(v)), GOLD, 1.0, ms=12, r=2)
         # below: the function, shrunk from the big picture
         qx, qy = target(k)
         X = lerp(qx, cx + (qx - 8.0) * 0.235, go)
-        Y = lerp(qy, 2.2 + (qy - 3.15) * 0.36, go)
-        ax.plot([cx - 1.4, cx + 1.4], [2.2] * 2, color=GREY, lw=1.2, alpha=0.7 * go * out)
-        ax.plot([cx] * 2, [0.95, 3.65], color=YELLOW, lw=1.2, alpha=0.6 * go * out)
-        glow(ax, X, Y, RANK[k], out, lw=3.0, r=2)
-        ax.text(cx, 4.45, '=', color=GREEN, fontsize=54, ha='center', va='center', alpha=eq * out)
-        ax.text(cx - 0.75, 4.42, str(k), color=RANK[k], fontsize=36, ha='center', va='center', alpha=go * out)
-        ax.text(cx + 0.75, 4.42, str(k), color=RANK[k], fontsize=36, ha='center', va='center', alpha=go * out)
+        Y = lerp(qy, y0 + (qy - 3.15) * gain, go)
+        ax.plot([cx - 1.4, cx + 1.4], [y0] * 2, color=GREY, lw=1.4, alpha=0.7 * go * out)
+        ax.plot([cx] * 2, [y0 - 2.9 * gain, y0 + 4.0 * gain], color=YELLOW, lw=1.4, alpha=0.6 * go * out)
+        glow(ax, X, Y, RANK[k], out * lerp(1, 0.6, op), lw=3.0, r=2)
+        v = (t - s8 - 0.9) / 1.1
+        if 0 < v < 1:                                                      # and the ball reads the count on the right
+            j = int(v * 160)
+            glowdot(ax, X[j], Y[j], WHITE, min(1, 6 * v, 6 * (1 - v)), ms=12)
+        num = at(t, s8 + 1.3, 0.4) * out * up
+        ax.text(cx - 0.8, ye, str(k), color=RANK[k], fontsize=44, ha='center', va='center', alpha=num)
+        ax.text(cx + 0.8, ye, str(k), color=RANK[k], fontsize=44, ha='center', va='center', alpha=num)
+        scan = math.exp(-((t - mach - 0.32 * k) / 0.22) ** 2)              # checked, one after another
+        ax.text(cx, ye + 0.03, '=', color=mix(GREEN, WHITE, 0.7 * scan), fontsize=54 + 26 * (1 - eq) + 22 * scan, ha='center', va='center', alpha=eq * out * up)
+        if scan > 0.02:
+            ax.add_patch(mp.FancyBboxPatch((cx - 1.25, ye - 0.44), 2.5, 0.92, boxstyle='round,pad=0.02,rounding_size=0.18', fill=False, ec=GREEN, lw=3, alpha=scan))
         # the size of the first bend: the leading term, drawn over the function near the centre
         if op > 0:
             u, v = d['u'], d[f'L{k}']
             m = np.abs(u) < 0.34
             lead = [v[80], np.gradient(v, u)[80], 0, 0][k] if k < 2 else np.polyfit(u[np.abs(u) < 0.12], v[np.abs(u) < 0.12], 4)[4 - k]
-            glow(ax, cx + u[m] * 7.6 * 0.235, 2.2 + 3.6 * 0.36 * lead * u[m] ** k, RED, op * out, lw=3.4, r=2, zorder=6)
-    txt(ax, 8.0, 4.42, 'proved', eq * out, size=28, color=GREEN, ha='center')
-    txt(ax, 8.0, 1.35, 'how steep: predicted,\nopen in general', op * out, size=23, color=RED, ha='center')
+            w = t - steep - 0.4                                             # steeper, less steep: which one is it? (the ghost); the red one is the true size
+            f = 1 + 0.75 * math.sin(2.4 * w + 0.7 * k) if w > 0 else 1
+            ug = np.linspace(-0.62, 0.62, 81)
+            y = 3.6 * gain * lead * f * ug ** k
+            y = np.where((y > 2.95) | (y < -2.6), np.nan, y)
+            ax.plot(cx + ug * 7.6 * 0.235, y0 + y, color=RED, lw=3.0, ls=(0, (3, 2)), alpha=0.85 * op * out, zorder=5.5)
+            glow(ax, cx + u[m] * 7.6 * 0.235, y0 + 3.6 * gain * lead * u[m] ** k, RED, op * out, lw=5, r=2, zorder=6)
+    txt(ax, 8.0, ye + 0.85, 'proved', at(t, won, 0.4) * out * lerp(1, 0.7, op), size=36, color=GREEN, ha='center', slide=0)
+    a = ease(2 * op - 1) * out
+    txt(ax, 8.0, 0.95, 'how steep: predicted', a * (1 - at(t, still_ - 0.3, 0.3)), size=34, color=RED, ha='center', slide=0)
+    txt(ax, 8.0, 0.95, 'how steep: open in general', a * at(t, still_, 0.3), size=34, color=RED, ha='center', slide=0)
 
 
 # ------------------------------------------------------------------------------------------------- beat 9: one place at a time
 
 def handover(ax, t, B):
-    """The clock grids of the primes, lit one after another, become the squares of one grid."""
-    L = B.e(9) - B.s(9)
-    a = B.q(9, 0.4, 0.8)
-    m = B.q(9, 0.60 * L, 0.24 * L)                                       # clocks -> one sheet of squares
+    """The clock grids of the primes, lit one after another, become the squares of one grid: the grid the next section starts from."""
+    a = B.q(9, 0.3, 0.7)
+    phys = cue(B, 9, 'Physics') - 0.1
+    first, last = cue(B, 9, 'the whole') - 0.2, cue(B, 9, 'at a time')
+    m = at(t, phys, 1.1)                                                 # clocks -> one sheet of squares
+    e = at(t, B.e(9) - 0.5, 0.9)                                         # -> bare lines right across the screen
     ps = [5, 7, 11, 13, 17, 19]
+    S = 1.65                                                             # the next section's squares, at the place where it draws them
     for i, p in enumerate(ps):
         w0, col, row = 3.0, i % 3, i // 3
-        x0, y0 = lerp(2.15 + 4.35 * col, 3.8 + 2.8 * col, m), lerp(4.85 - 3.85 * row, 4.55 - 2.8 * row, m)
-        w = lerp(w0, 2.8, m)
-        lit = ease((B.u(9) - 0.5 - 0.33 * i) / 0.5)
+        x0, y0 = lerp(2.15 + 4.35 * col, 2.225 + 2 * S * col, m), lerp(4.85 - 3.85 * row, 0.375 + 2 * S * (1 - row), m)
+        w = lerp(w0, 2 * S, m)
+        t0 = lerp(first, last, i / 5)
+        lit = at(t, t0, 0.4)
         c = mix(RANK[3], BLUE, m)
-        ax.add_patch(mp.Rectangle((x0, y0), w, w, fc=mix(c, BG, 0.88 - 0.1 * lit), ec=c, lw=1.8, alpha=a))
+        ax.add_patch(mp.Rectangle((x0, y0), w, w, fc=mix(c, BG, 0.90 - 0.14 * lit), ec=c, lw=1.8 + 3 * math.exp(-((t - t0 - 0.3) / 0.3) ** 2), alpha=a * (1 - e)))
         for q in range(1, p):
             ax.plot([x0 + q * w / p] * 2, [y0, y0 + w], color=c, lw=0.6, alpha=0.30 * a * (1 - m))
             ax.plot([x0, x0 + w], [y0 + q * w / p] * 2, color=c, lw=0.6, alpha=0.30 * a * (1 - m))
         for x, y in solutions(3, p):
-            glowdot(ax, x0 + (x + 0.5) * w / p, y0 + (y + 0.5) * w / p, GOLD, a * lit * (1 - m), ms=max(5, 11 * 5 / p), r=1)
-        for q in range(1, 2):
-            ax.plot([x0 + w / 2] * 2, [y0, y0 + w], color=c, lw=1.8, alpha=a * m)
-            ax.plot([x0, x0 + w], [y0 + w / 2] * 2, color=c, lw=1.8, alpha=a * m)
-        ax.text(x0 + w / 2, y0 + w + 0.28, str(p), color=GREY, fontsize=20, ha='center', va='center', alpha=a * lit * (1 - m))
+            glowdot(ax, x0 + (x + 0.5) * w / p, y0 + (y + 0.5) * w / p, GOLD, a * lit * (1 - m), ms=max(5, 11 * 5 / p) + 6 * (1 - lit), r=1)
+        ax.text(x0 + w / 2, y0 + w + 0.32, str(p), color=GREY, fontsize=26, ha='center', va='center', alpha=a * lit * (1 - m))
         if m > 0:
+            for q in (0.5, 1.0):
+                ax.plot([x0 + q * w] * 2, [y0, y0 + w], color=c, lw=1.8, alpha=a * m * (1 - e))
+                ax.plot([x0, x0 + w], [y0 + q * w] * 2, color=c, lw=1.8, alpha=a * m * (1 - e))
             for sx in (0.25, 0.75):
                 for sy in (0.25, 0.75):
-                    th = 2 * math.pi * (0.35 * t + 0.13 * i + 0.3 * sx) + np.linspace(0, 1.55 * math.pi, 40)
-                    r = 0.36
+                    th = 2 * math.pi * (0.45 * t + 0.13 * i + 0.3 * sx) + np.linspace(0, 1.55 * math.pi, 40)
                     cx, cy = x0 + sx * w, y0 + sy * w
-                    ax.plot(cx + r * np.cos(th), cy + r * np.sin(th), color=GOLD, lw=2.2, alpha=0.9 * a * m, solid_capstyle='round')
+                    ax.plot(cx + 0.42 * np.cos(th), cy + 0.42 * np.sin(th), color=GOLD, lw=2.6, alpha=0.9 * a * m * (1 - e), solid_capstyle='round')
+    if e > 0:
+        for k in range(-7, 8):
+            ax.plot([7.175 + S * k] * 2, [4.5 - 4.5 * e, 4.5 + 4.5 * e], color=GREY, lw=1.6, alpha=0.55 * e)
+            ax.plot([8 - 8 * e, 8 + 8 * e], [3.675 + S * k] * 2, color=GREY, lw=1.6, alpha=0.55 * e)
