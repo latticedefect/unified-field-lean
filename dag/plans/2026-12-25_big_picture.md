@@ -4284,7 +4284,7 @@ is then one question: how large must a box be before the angle of its flux passe
 ### 10.91 The 27th, XIX: the Frobenius equation at rank 32, on everything theta sees
 
 Tom: "so does this go to langlands", "Hecke/Arthur node. Build the rank-32 Frobenius equation from Kneser neighbours; Siegel side
-left for later". `Rank32Node/ThetaNode` (25 theorems, standard axioms, built under memguard).
+left for later". `Rank32Node/ThetaNode` (22 theorems, standard axioms, built under memguard).
 
 **Theta sees two eigen-systems of the rank-32 genus.** Kneser's neighbour operators act on the functions on the genus. Theta takes a
 function to a modular form of weight 16, and that space has dimension 2: the Eisenstein series and the one cusp form `E₄Δ`.

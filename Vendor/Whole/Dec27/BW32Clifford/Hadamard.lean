@@ -16,6 +16,14 @@ import Vendor.Whole.Dec27.BW32Clifford.ConstructionD
 (`flag_le`, `two_le_flag`), does not depend on the qubit (`flag_eq`: `J_k(L32rm) = J₀(L32rm)` for every `k`, because
 the `J_k` commute and `L32rm = J_k(bwD)` for each `k`), and is fixed by the whole Pauli group and by `hh`
 (`flag_pX`, `flag_pZ`, `flag_hh`).
+
+**In Griess's terms** (`literature/papers/griess2005pieces.pdf`, pages read and checked): `f_k = X_k Z_k` is a fourvolution in
+the lower group `R ≅ 2₊^{1+10}` and `J_k = X_k(1 + f_k)`, so `M = L(1 − f_k) = L[1] = [L, R]` (Lemma 8.6, p. 26), and that it
+does not depend on `k` is his commutator density (Corollary 7.5, pp. 23–24). By his Proposition 8.14 (p. 28) `L` and `L[1]`
+are, up to scale, the only lattices invariant under `2₊^{1+10}Ω⁺(10, 2)`. `h ⊗ h` is his nonsplit involution of defect 1,
+`η_{5,2,+}`, whose eigenlattices are `ssBW₈ ⊥ ssBW₈ = √2(E₈ ⊥ E₈)` (Griess, *Involutions on the Barnes–Wall lattices*,
+Theorem 1.7, p. 4, `literature/papers/griess2006involutions.pdf`; the identification of `h ⊗ h` with `η_{5,2,+}` is by his
+Notation 9.7 and Lemma 9.13, read by an agent).
 -/
 
 set_option autoImplicit false

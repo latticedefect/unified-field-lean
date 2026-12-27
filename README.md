@@ -1774,6 +1774,16 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   between `2L32rm` and `L32rm`, the same for every qubit and fixed by the Pauli group and by `h ⊗ h` (`flag_eq`, `flag_pX`, `flag_hh`,
   `ones_not_flag`). All of it from degree on the cube, with no computed certificate. The tree's `L32qr` has the same theta series and
   is not BW₃₂ (the catalogue's `Λ(QR)`, `|Aut| = 2²¹·3·5·31` against `2³¹·3⁵·5²·7·17·31`; the orders are the catalogue's, not proved here).
+- **The Frobenius equation at rank 32, on every eigen-system theta sees.** A Kneser eigen-system of a genus of rank 32 whose theta
+  series is not zero has one of two eigenvalue systems, by Eichler's commutation relation in degree one read at the coefficients
+  1 and 2 (`RH.Rank32Node.visible_eig`): the photon's, the number of neighbours `[31]_p + p¹⁵`, or that of the Arthur parameter
+  `Sym² Δ₁₅ ⊕ [29]`, `a₁₆(p)² − p¹⁵ + p + ⋯ + p²⁹`, with `a₁₆` the coefficients of `E₄Δ` (proved rational, `a16_cast`). Both have
+  Galois representations of dimension 32, the second as `ρ ⊗ ρ` plus cyclotomic powers from Deligne's `ρ` for `E₄Δ`
+  (`sym_rep`), so every visible eigen-system satisfies the Frobenius equation (`rank32_visible_holonomy`) and `GlobalHolonomy` at
+  rank 32 is reduced to the eigen-systems theta does not see, the Siegel side (`globalHolonomy_rank32`). The gap between the two is
+  `(1 + p¹⁵ − a₁₆(p))(1 + p¹⁵ + a₁₆(p))`, and the first factor is `3617/16320` times the number of vectors of norm `2p` of BW₃₂
+  (`bw32_counts_gap`). Inputs named: Eichler's relation (shown to hold at rank 8, `eichlerOne_rank8`) and Deligne's representation.
+  At rank 24 the same reading gives Nebe–Venkov's second eigenvalue at 2, 4192830.
 
 **Classical theorems that had no Lean proof.**
 

@@ -19,6 +19,10 @@ subgroup of Nebe–Rains–Sloane's real Clifford group `𝒞₅` (their Theorem
   `pZ_mem`), with the relations of the extraspecial group `2₊^{1+10}`: `X_a X_b = X_{a+b}`, `Z_a Z_b = Z_{a+b}`,
   `X_a Z_b = (−1)^{a·b} Z_b X_a` (`pX_pX`, `pZ_pZ`, `pX_pZ`), acting faithfully (`pauli_faithful`).
 
+The group `Aut(C) ⋉ C` at `RM(2, 5)` is Griess's frame stabiliser: `Stab(SF(x)) = ℰ_{C_X} : AGL(d, 2)`, `C_X` the code of the
+affine subspaces of codimension 2, `[2^d, 1 + d + C(d, 2), 2^{d−2}] = RM(2, d)` (Griess, *Pieces of 2^d*, Theorem 11.16(i),
+p. 36, `literature/papers/griess2005pieces.pdf`).
+
 Source: G. Nebe, E. M. Rains, N. J. A. Sloane, *The invariants of the Clifford groups*, Des. Codes Cryptogr. 24 (2001)
 99–121, arXiv:math/0001038, Definition 2.1 and Theorem 2.2 (`literature/papers/nrs2001clifford.pdf`). The order of the
 group these generate on `L32rm` (`2³¹·3²·5·7·31`) and the catalogue's `|Aut Λ(RM)| = |Aut BW₃₂|` are not stated here.

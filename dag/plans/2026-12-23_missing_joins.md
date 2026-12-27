@@ -2793,7 +2793,7 @@ Migdal–Kadanoff length and not a physical one (`blocked_length_unbounded`), so
 ## 61. The Frobenius equation of the rank-32 genus on every eigen-system theta sees, 2026-12-27
 
 Tom: "so does this go to langlands", "Hecke/Arthur node. Build the rank-32 Frobenius equation from Kneser neighbours; Siegel side left
-for later". Lean: `Vendor/Whole/Dec27/Rank32Node/ThetaNode.lean`, `RH.Rank32Node`, 25 theorems, standard axioms.
+for later". Lean: `Vendor/Whole/Dec27/Rank32Node/ThetaNode.lean`, `RH.Rank32Node`, 22 theorems, standard axioms.
 
 **What was there.** `RH.GluedGenus.GlobalHolonomy`, `IsHeckeEigen`, `heckeAt`, `BalancedAt`, `HasGaloisRep`; the uniform node
 `RH.ArthurSeries.globalHolonomy_of_arthurBlocks` and the block lemma `RH.GaloisBlocks` (`repAt_kron`, `repAt_sum`, `repAt_diagCyc`,
