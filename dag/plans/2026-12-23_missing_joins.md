@@ -2481,3 +2481,59 @@ box must grow with `β`.
 **Triviality.** Every statement re-expresses `SmallBox`; the input is unchanged and not weakened. Not here: that a box
 condenses at weak coupling (steps 2 to 4 of the plan: the purity form of the one-step hypothesis, its test in 2D, its
 comparison with `OneStepAbove`, and the bound on its constant).
+
+## 54. OpenAI's Artin order of a Dirichlet character is the order of `L(χ, s)`; the χ-block of the Artin operator is χ's, 2026-12-27
+
+Tom: "Build the bridge", "Join SAC Artin.order to galRep so the χ-block equals χ's operator". Lean:
+`Vendor/Whole/Dec27/SyntheticRR/ArtinBridge.lean`, `RH.SyntheticRR.ArtinBridge`, 24 theorems, 15 with `#print axioms`
+(`Axioms/ArtinBridge.lean`), standard.
+
+**Used by name.** OpenAI: `BSDSpec.Artin.headline` (public: `Holomorphy ∧ OrderSpec ∧ Interpolation`), `Factors.euler`,
+`BSDSpec.Abelian.Prolong.canon` with `canon_arithmetic`, `canon_inertia`, `Prolong.dvd_q_iff`; `BSD.Common.cycMod`,
+`cycMod_spec`, `cycMod_inertia`, `cycMod_arithFrob`; `FPlace` (`equivPrime`, `q_eq`, `arithFrob`, `inertia`);
+`Spectral.Character`, `Model`, `mult`, `Formula.multiplicity`; `BSDSpec.SAC.result`. Their `fct`, `finite_eq`, `holomorphy`,
+`orderSpec` in `ComparatorBridge.lean` are private (no `public section`), so the factor computation is redone from the public
+pieces. The tree: `RH.CyclotomicStitch.Artin.galRep`, `RH.AlpogePortTargets.det_one_sub_smul_scalar`,
+`one_sub_mul_pow_ne_zero`, `norm_absNorm_cpow_lt_one`, `RH.OpenAIERH.primeEquiv`, `absNorm_prime`; §51's `artinIdx`,
+`artinOrd`, `zerosChi`, `ordChi`, `eigenvalue_iff_Fhat`, `GenericHP`. Mathlib: `galEquivZMod_apply_of_pow_eq`,
+`restrictNormal_commutes`, `LSeries_eulerProduct_hasProd`, `differentiable_LFunction`, `analyticOrderAt_mul`.
+
+**The character.** Through any `j : ℚ(ζ_N) → ℚ̄`, Mathlib's `galEquivZMod` of the restriction of `g` is OpenAI's `cycMod g`:
+both are the exponent by which `g` acts on a primitive `N`-th root (`galEquivZMod_restrict`). So the inflated `galRep N χ` is
+the scalar `χ(cycMod g)` (`inflate_galRep_apply`).
+
+**The Euler factors.** OpenAI's `Factors.euler` gives each local factor as `det(1 − q^{−s} F)^{−1}` on the inertia
+invariants `W`, for a Frobenius `F` acting as `ρ(arithFrob)`. At their canonical prolongation `F` is the scalar
+`χ(cycMod Frob)`, so the factor is `((1 − c q^{−s})^{dim W})^{−1}` with `‖c‖ ≤ 1` (`finite_galRep`). At `p ∤ N` inertia acts
+trivially (`cycMod_inertia`), `W = ℂ`, and `cycMod Frob = p` (`cycMod_arithFrob`): `(1 − χ(p) p^{−s})^{−1}`
+(`finite_galRep_unram`). Mathlib's Euler product of `L(χ, s)` has factor `1` at `p ∣ N`, so `L D = L(χ, s) · ∏_{p ∣ N} D_p`
+on `Re s > 1` (`LD_eq`).
+
+**The order.** `OrderSpec` says `Artin.order ρ s` is the analytic order at `s` of any `ξ`, holomorphic on `Re > 0`, equal to
+`(s(s − 1))^a Γ_D(s) L D(s)` on `Re > 1`. With `u = (s(s − 1))^a Γ_D ∏_{p ∣ N} D_p`, analytic and nonzero in the strip, the
+identity theorem on the half-plane gives `ξ = u · L(χ, ·)` there, so **`Artin.order (galRep N χ) s = ord_s L(χ, ·)` for
+`0 < Re s < 1`, `χ ≠ 1`** (`order_galRep`).
+
+**The χ-block.** `galRep N χ` is one-dimensional, hence irreducible (`galRep_irreducible`); `chiChar` is `χ` as OpenAI's
+`Spectral.Character (ℚ(ζ_N))`. Their multiplicity at `chiChar` is the Artin order (`mult_chiChar`), so on the line it is
+nonzero exactly at the zeros of `L(χ, s)` (`mult_chiChar_ne_zero_iff`). A model's dimension is the character at `1`
+(`model_d_eq`), so every model of `chiChar` is `1 × 1` (`model_chiChar_d`). The block `{x : artinIdx M // character = chiChar}`
+is in bijection with `zerosChi χ`, ordinates kept (`chiBlock_equiv`); relabelling `ℓ²` along it is a unitary
+(`norm_reindex`, `reindex_bijective`) and intertwines the generators, domain to domain (`reindex_gGen`). So
+**`chiBlock_eq_chi_operator`**: the χ-block of the Artin Hilbert–Pólya operator of `ℚ(ζ_N)` is the operator of `χ`, the same
+eigenvalues; outright from OpenAI's proof, `chiBlock_eq_chi_operator_sac`; for even `χ` the eigenvalues are the real zeros of
+the transform of Laugesen's F series (`chiBlock_F_series_sac`).
+
+**What it teaches.** OpenAI's synthetic cohomology for `ℚ(ζ_N)` decomposes by characters, and its abelian pieces are Dirichlet
+`L`-functions with no loss: their Artin order, defined by a choice over Euler factors at absolute values of `ℚ̄`, is Mathlib's
+analytic order of `L(χ, s)`. The factors at the primes dividing the conductor are the only difference between the two
+`L`-functions, and they have no zeros or poles right of `0`, so they cannot move a zero. The bridge goes through the
+cyclotomic character twice: once to identify the representation, once at each prime to read off Frobenius. With §51, one
+operator carries the zeros of all Artin `L`-functions of `ℚ(ζ_N)`, and its `χ`-blocks are the operators of the Dirichlet
+characters, each with spectrum the real zeros of an F series when `χ` is even.
+
+**Triviality.** `order_galRep` compares OpenAI's `Classical.epsilon` order of their own `L D` with the analytic order of
+Mathlib's `LFunction χ`; nothing is equal by definition, and the proof needs the Euler factors at every prime. The χ-block
+bijection uses the order theorem at every zero. `reindex_gGen` is a relabelling. Not joined: odd characters for the F series
+(the order and block theorems hold for every `χ ≠ 1`; only `chiBlock_F_series_sac` needs `χ` even); the non-abelian blocks of
+`ArtinHP` for general `K`.

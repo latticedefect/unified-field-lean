@@ -13772,6 +13772,8 @@ import Vendor.Whole.Dec27.SyntheticRR.DirichletF
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.DirichletF
 import Vendor.Whole.Dec27.SyntheticRR.DirichletMeet
 import Vendor.Whole.Dec27.SyntheticRR.Axioms.DirichletMeet
+import Vendor.Whole.Dec27.SyntheticRR.ArtinBridge
+import Vendor.Whole.Dec27.SyntheticRR.Axioms.ArtinBridge
 import Vendor.Whole.Dec27.HalfBalance.HalfBalance
 import Vendor.Whole.Dec27.ColourTime.ColourTime
 import Vendor.Whole.Dec27.SeedShell.FifthTurns

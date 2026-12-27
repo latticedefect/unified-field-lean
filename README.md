@@ -1695,7 +1695,9 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   same self-adjoint operator over (character, zero) (`artin_isEigenvalue_iff`); for an even Dirichlet character Laugesen's F
   series is `F_χ(t) = e^{t/2} θ_χ(e^{2t})` with `Λ(s, χ) = N^{−s} ∫ F_χ(t) e^{(s−½)t} dt` (`completedLFunction_eq_integral`), and
   the eigenvalues of the operator of `χ`, the real zeros of `F̂_χ` and the zeros of the Artin `L`-function of `χ` on
-  `Gal(ℚ(ζ_N)/ℚ)` are one set (`RH.SyntheticRR.DirichletF.meet`). Axes
+  `Gal(ℚ(ζ_N)/ℚ)` are one set (`RH.SyntheticRR.DirichletF.meet`). OpenAI's own Artin order of `χ`, built from their Euler
+  factors at the absolute values of `ℚ̄`, is the order of `L(χ, s)` in the strip, so the χ-block of their Artin operator of
+  `ℚ(ζ_N)` is the operator of `χ` (`RH.SyntheticRR.ArtinBridge.order_galRep`, `chiBlock_eq_chi_operator_sac`). Axes
   glued along a Dynkin tree by unit seams have `χ`
   equal to the lattice's determinant: `1` on the `E₈` tree, the `Gr(3, 8)` seed form, and `4` on the `D₄` star, each
   `Gr(3, 6)` half (`chi_E8_tree`, `det_A38`, `chi_D4_star`).

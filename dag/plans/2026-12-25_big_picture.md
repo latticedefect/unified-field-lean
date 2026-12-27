@@ -4129,3 +4129,23 @@ the gap's box is condensed (`condensed_of_smallBox`).
 **What it teaches.** The mass gap of the lattice is a Bose–Einstein condensation of one box at its own temperature, with the
 holonomy no longer seeing the centre: Tom's reading, and it is the open input itself, up to constants. A fixed box keeps
 seeing the flips at weak coupling (`fixed_box_fails`), so the box that condenses must grow with `β`. Not here: that it does.
+
+### 10.84 The 27th, XII: OpenAI's Artin order of a Dirichlet character, and the χ-block of the Artin operator
+
+Tom: "Build the bridge", "Join SAC Artin.order to galRep so the χ-block equals χ's operator". `SyntheticRR/ArtinBridge.lean`
+(24 theorems, 15 with `#print axioms`), standard axioms.
+
+**The order.** OpenAI's Artin `L`-function of the tree's `galRep N χ`, built from Euler factors at absolute values of `ℚ̄`,
+is Mathlib's `L(χ, s)` times the factors at the primes dividing `N`, which have no zeros or poles right of `0` (`LD_eq`). So
+their Artin order is the order of `L(χ, s)` at every point of the strip, `χ ≠ 1` (`order_galRep`). The step is the
+cyclotomic character: `galRep` inflated acts by `χ(cycMod g)` (`inflate_galRep_apply`), and OpenAI's `cycMod_arithFrob` puts
+`χ(p)` at each unramified prime.
+
+**The χ-block.** OpenAI's multiplicity at `χ` is that order (`mult_chiChar`), so the part of the Artin Hilbert–Pólya
+operator of `ℚ(ζ_N)` with character `χ` has one index per zero of `L(χ, s)`, at the same ordinate; relabelling is a unitary
+that intertwines the two generators, and the χ-block is χ's operator (`chiBlock_eq_chi_operator_sac`). For even `χ` its
+eigenvalues are the real zeros of the transform of the F series (`chiBlock_F_series_sac`).
+
+**What it teaches.** OpenAI's cohomology of `ℚ(ζ_N)` splits by characters, and the abelian pieces are Dirichlet `L`-functions
+exactly, zero for zero: one operator, its blocks the characters, each block's spectrum the zeros of one `L(χ, s)`, and for
+even `χ` the zeros of one theta series' transform. Not joined: odd characters for the F series; non-abelian blocks.
