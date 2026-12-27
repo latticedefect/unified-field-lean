@@ -16,8 +16,8 @@ PARTS = {
     1: ['p1_burst', 'p1_riemann', 'p1_abc', 'p1_bsd', 'p1_yangmills', 'p1_fluids', 'p1_question'],
     2: ['p2_balance', 'p2_code', 'p2_tensor', 'p2_price', 'p2_alpoge', 'p2_grh', 'p2_beal', 'p2_bsd', 'p2_yangmills', 'p2_fluids',
         'p2_endings'],
-    3: ['p3_object', 'p3_quadratic', 'p3_kerr', 'p3_penrose', 'p3_focus', 'p3_modular', 'p3_billiard', 'p3_knot', 'p3_gap', 'p3_ladder',
-        'p3_one'],
+    3: ['p3_object', 'p3_quadratic', 'p3_kerr', 'p3_penrose', 'p3_focus', 'p3_modular', 'p3_billiard', 'p3_ricci', 'p3_knot', 'p3_gap', 'p3_ladder',
+        'p3_euler', 'p3_one'],
 }
 
 

@@ -29,6 +29,13 @@ Claims:
 - string theory: the superstring lives in 10 spacetime dimensions, the bosonic string in 26; 18 is a rank, not a spacetime dimension: on a circle
   the two heterotic strings are one theory, with the rank 18 lattice of charges, signature (17, 1) (Narain; Ginsparg) -> classical physics; that the 10 and the 26 here are those numbers for a reason -> a reading,
   said on screen
+- the steps out of E8 at two are 135 = 16 + 20 + 34 + 65, that is 2^3 times the traces of the boosts by 1, 2, 4, 8; at every even rank 2m + 2 and prime p the
+  count is p^m times the traces of the boosts by 1, p, ..., p^m, and all but the first move -> Dec24/PlaneJoins/CascadeSpins.lean:94 photonCount_boosts, :106
+  boosts_that_move
+- a hole in 2m + 2 spacetime dimensions spins in m planes, m + 1 once the plane is added, and both metrics solve Einstein's vacuum equations
+  -> CascadeSpins.lean:137 spin_vertex_planes, :171 spin_vertex_myersPerry (Myers and Perry, 1986)
+- "both count the independent turns that space allows": the 2m + 1 directions of space pair up into m planes with one left over -> classical: the count of
+  steps is read by the principal SL2 of the rotations of 2m + 1 directions, the hole's own rotation group (cited in Vendor/Dec12/MyersPerry.lean, not proved there)
 - three E8 make Leech with a twist, a fifth of a turn does it -> Dec14/Turyn/Turyn.lean:1257 leech_from_three_E8, Dec24/InversionPath/Gluings
   fiveTurn_isTurynTwist (C^6, a turn by 72 degrees in the Coxeter plane)
 - with four copies the twist drops out -> Dec24/InversionPath/FourCorners.lean:520 twist_drops_out
@@ -46,7 +53,7 @@ neighbours. Rank 10 is E8 plus the plane and was missing, and so was rank 32. Th
 import itertools
 from matplotlib.collections import EllipseCollection
 import matplotlib.patheffects as pe
-from engine import beat
+from engine import cue as word_at
 from kit import *
 
 TITLE = 'A step is a change of speed'
@@ -62,11 +69,14 @@ BEATS = [
      "twenty-four, twenty-four, and only Leech has nothing short.", 0.1),
     ("Add the plane, and each floor is one lattice: ten, eighteen, twenty-six. String theory lives in ten dimensions and in "
      "twenty-six, and eighteen is the lattice of charges where its two heterotic versions, on a circle, become one.", 0.3),
+    ("Now count the steps out of a floor, and a black hole turns up. The count is a sum of boosts. One of them stands still, and in eight "
+     "dimensions three move. And a black hole in eight dimensions can spin in three planes: the pages of our book. Add the plane, and both gain "
+     "one. Both count the independent turns that space allows.", 1.9),
     ("Then thirty-two. Three E eights need a twist to make Leech. With four, the twist drops out, and what's left is a rule for the corners "
      "of a square: all four match, up to an even step, and together they add up to something even.", 0.1),
     ("That rule builds E eight itself, from four planes. Four boxes of the simplest gauge field obey it where they share a face. And it repeats: four, of "
      "four, of four.", 1.3),
-    ("One step, one change of speed, one rule at the corners. Now put it all in one picture.", 0.2),
+    ("One step, one change of speed, one rule at the corners. Now put the primes together.", 0.2),
 ]
 S23 = 23 ** 0.5 / 2
 E1, E2 = np.array([1.0, 0.0]), np.array([0.5, S23])
@@ -76,9 +86,8 @@ OUT = [pe.withStroke(linewidth=4, foreground=BG)]
 
 
 def cue(B, i, frag):
-    """The moment (seconds) the voice reaches `frag` in beat i, by its place in the sentence."""
-    text, pause, said = beat(BEATS[i])
-    return B.s(i) + (B.e(i) - B.s(i) - 0.45 - pause) * said.index(frag) / len(said)
+    """The moment (seconds) the voice says `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
 
 
 def at(t, t0, d=0.6):
@@ -329,7 +338,7 @@ def flat_scene(fig, t, B):
     out = np.array([ease((t - t_out - q) / 0.9) for q in r])
     come = np.array([ease((t - t_in - q) / 1.1) for q in r])
     w = 8.4 - 4.7 * s
-    cx, cy, sc = 8 + 3.85 * s, 4.15 + 0.35 * s, lerp(SC, 1.06, s)
+    cx, cy, sc = 8 + 3.85 * s, 4.15 + 0.35 * s, lerp(SC * lerp(0.80, 1.0, ease_out(min(1.0, max(0.0, t - 0.3) / 4.2))), 1.06, s)
     blue = ease((t - B.s(1) + 0.4) / 1.0)
     box = (w, lerp(4.2, 3.2, at(t, B.s(1) - 0.1, 0.5)))
     beads(ax, P[even], cx, cy, box, rgb(GOLD) + (rgb(BLUE) - rgb(GOLD)) * blue, a, sc=sc)
@@ -344,6 +353,24 @@ def flat_scene(fig, t, B):
         tt, tn = cue(B, 1, 'the beads touch'), cue(B, 1, 'they never do')
         ax.text(4.15, 0.85, 'they touch', color=GOLD, fontsize=24, ha='center', va='center', alpha=a * at(t, tt, 0.5))
         ax.text(11.85, 0.85, 'they never do', color=BLUE, fontsize=24, ha='center', va='center', alpha=a * at(t, tn, 0.5))
+        k = at(t, tt - 0.1, 0.4) * a                                # where beads touch, a spark; where they do not, the gap
+        if k > 0:
+            for m, n_ in P:
+                x, y = 4.15 + sc * (m + 0.5), 4.5 + sc * n_
+                if abs(x - 4.15) < 2.9 and abs(y - 4.5) < 2.9:
+                    glowdot(ax, x, y, WHITE, k * (0.35 + 0.65 * max(0.0, math.sin(3.2 * (t - tt) - 0.9 * m - 0.6 * n_)) ** 2), ms=6, r=2, zorder=6)
+        k = at(t, tn - 0.2, 0.4) * a * (1 - at(t, cue(B, 1, 'No turn') - 0.6, 0.4))
+        if k > 0:
+            Z = np.vstack([P[even], P[even] + V2]) * sc
+            Z = Z[(np.abs(Z[:, 0]) < 2.8) & (np.abs(Z[:, 1]) < 2.8)]
+            for i in range(len(Z)):
+                for j in range(i):
+                    v = Z[j] - Z[i]
+                    L_ = np.hypot(*v)
+                    if L_ < 1.5 * sc:                             # nearest neighbours: 1.41 apart, so 0.41 of clear space
+                        f = 0.5 + 0.5 * math.sin(4.0 * (t - tn))
+                        p0, p1 = Z[i] + v * (0.5 * sc / L_), Z[j] - v * (0.5 * sc / L_)
+                        ax.plot([cx + p0[0], cx + p1[0]], [cy + p0[1], cy + p1[1]], color=WHITE, lw=2.5 + 2 * f, alpha=k, zorder=6, solid_capstyle='butt')
         tm = cue(B, 1, 'No turn') - 0.5
         g = at(t, tm, 0.5)
         if g > 0:                                                 # the first crystal's outline turned over the second
@@ -383,17 +410,25 @@ def boost_scene(fig, t, B):
     # the frame: time and space arrows, which tilt with the boost
     if move < 1:
         s = 2.0 ** ease((t - tm) / 3.2)
-        al = a * (1 - move) * at(t, B.s(2) + 0.6, 0.6)
-        for (p, q, lab, col) in ((1, -1, 'time', WHITE), (1, 1, 'space', WHITE)):
+        for (p, q, lab, col, w_) in ((1, -1, 'time', WHITE, 'one of time'), (1, 1, 'space', WHITE, 'one direction')):
+            grow = at(t, cue(B, 2, w_) - 0.2, 0.8)
+            al = a * (1 - move) * min(1.0, 2 * grow)
+            if al <= 0:
+                continue
             x, y = upos(2.0 * p * s ** 1, 2.0 * q / s, c, u)
+            x, y = c[0] + (x - c[0]) * grow, c[1] + (y - c[1]) * grow
             f = min(1.0, 0.93 * R / math.hypot(x - c[0], y - c[1]))
             x, y = c[0] + (x - c[0]) * f, c[1] + (y - c[1]) * f
             arrow(ax, c[0], c[1], x, y, al, col, lw=2.6, head=18)
-            ax.text(x + (0.18 if lab == 'time' else 0.2), y + 0.2, lab, color=col, fontsize=20, alpha=al, path_effects=OUT, zorder=8)
+            ax.text(x + (0.18 if lab == 'time' else 0.2), y + 0.2, lab, color=col, fontsize=24, alpha=al, path_effects=OUT, zorder=8)
         k = at(t, cue(B, 2, 'It brings'), 0.6) * a * (1 - move)
         q = R / 2 ** 0.5
-        ax.text(c[0] + q + 0.1, c[1] + q + 0.15, 'light', color=YELLOW, fontsize=20, alpha=k, ha='left')
-        ax.text(c[0] + q + 0.1, c[1] - q - 0.35, 'light', color=YELLOW, fontsize=20, alpha=k, ha='left')
+        for m in range(8):                                        # light, always along the two rays, whatever the frame does
+            f = (0.42 * t + m / 4) % 1.0 * 2 - 1
+            sg = 1 if m < 4 else -1
+            glowdot(ax, c[0] + sg * q * f, c[1] + q * f, YELLOW, 0.9 * a * (1 - move) * at(t, B.s(2) + 0.8, 0.6) * min(1.0, 5 * (1 - abs(f))), ms=7, r=2, zorder=7)
+        ax.text(c[0] + q + 0.1, c[1] + q + 0.15, 'light', color=YELLOW, fontsize=24, alpha=k, ha='left')
+        ax.text(c[0] + q + 0.1, c[1] - q - 0.35, 'light', color=YELLOW, fontsize=24, alpha=k, ha='left')
     hy = at(t, th - 1.4, 0.9) * a * (1 - 0.75 * move)
     if hy > 0:
         x = np.exp(np.linspace(-2.6, 2.6, 160))
@@ -433,8 +468,9 @@ def boost_scene(fig, t, B):
         for k in range(len(P)):
             col = mix(RED, GREEN, ok) if miss[k] else mix(GOLD, GREEN, ok)
             x, y = upos(a2[k], b2[k], c, u)
-            glowdot(ax, x, y, col, am, ms=11, r=2)
-            glowdot(ax, lc[0] + SC * Y[k, 0], lc[1] + SC * Y[k, 1], col, am, ms=11, r=2)
+            big = 11 + (9 * (0.5 - 0.5 * math.cos(5.0 * (t - B.s(3)))) * (1 - s) if miss[k] else 0)          # the misses call out until they are cured
+            glowdot(ax, x, y, col, am, ms=big, r=2)
+            glowdot(ax, lc[0] + SC * Y[k, 0], lc[1] + SC * Y[k, 1], col, am, ms=big, r=2)
         ax.text(lc[0], 0.75, 'the crystal', color=mix(GOLD, BLUE, s), fontsize=24, ha='center', va='center', alpha=am)
         ax.text(c[0], 0.75, 'the added plane', color=WHITE, fontsize=24, ha='center', va='center', alpha=am)
         ax.text(8.0, 4.55, '+', color=GREY, fontsize=44, ha='center', va='center', alpha=am)
@@ -522,10 +558,10 @@ def cone_tile(ax, x, y, big, a, t, k=0):
 
 def ladder_scene(fig, t, B):
     """Beats 5 and 6: how many lattices of the kind there are in 8, 16, 24 dimensions, and one each in 10, 18, 26. The flat pair is at 2 and 4."""
-    a = min(at(t, B.s(5) - 0.05, 0.6), 1 - at(t, B.s(7) + 0.65, 0.35))
+    a = min(at(t, B.s(5) - 0.05, 0.6), 1 - at(t, B.s(8) + 0.65, 0.35), max(1 - at(t, B.s(7) - 0.1, 0.5), at(t, B.e(7) - 1.7, 0.5)))
     if a <= 0:
         return
-    pan = 9.3 * ease((t - B.e(6) + 0.6) / 1.2)
+    pan = 9.3 * ease((t - B.e(7) + 0.9) / 1.4)
     ax = cam(fig, 8.0 + pan)
     d = D()
     y0, ys, yt = 1.55, 3.75, 6.3
@@ -581,21 +617,179 @@ def ladder_scene(fig, t, B):
         ax.plot([X, X], [y0 + 0.1, y0 + 0.1 + (Y - big - y0 - 0.1) * f], color=YELLOW, lw=1.2, ls=(0, (2, 4)), alpha=0.7 * a * f, zorder=1)
         cone_tile(ax, X, lerp(Y + 2.5, Y, ease((t - tp[k]) / 0.8)), big, p, t, k)
     c = 1 - at(t, B.s(6), 0.4)
-    ax.text(nx(4) + 0.95, 5.75, 'space\nand time', color=GREY, fontsize=18, ha='left', va='center', alpha=a * at(t, tp[0] + 0.9, 0.4) * (1 - at(t, tc[1] - 0.2, 0.4)), linespacing=1.05)
+    ax.text(nx(4) + 0.95, 5.75, 'space\nand time', color=GREY, fontsize=22, ha='left', va='center', alpha=a * at(t, tp[0] + 0.9, 0.4) * (1 - at(t, tc[1] - 0.2, 0.4)), linespacing=1.05)
     for k, (r, s) in enumerate(((8, 'only $E_8$'), (16, 'two'), (24, 'twenty-four'))):
         ax.text(nx(r), 5.95, s, color=WHITE, fontsize=28, ha='center', va='center', alpha=a * at(t, tc[k + 1] + 0.3, 0.5) * c)
     s = at(t, tl, 0.5) * a
     ax.text(ends[3][-1][0] + 0.1, ends[3][-1][1] - 0.52, 'Leech', color=YELLOW, fontsize=22, ha='center', va='center', alpha=s)
-    ax.text(8.0, 8.2, 'the kind: even, unimodular (one point per unit of volume)', color=GREY, fontsize=20, ha='center', va='center',
+    ax.text(8.0, 8.2, 'the kind: even, unimodular (one point per unit of volume)', color=GREY, fontsize=22, ha='center', va='center',
             alpha=a * at(t, tc[1] + 0.5, 0.5) * c)
-    ax.text(8.0, 7.6, 'the fuller the disc, the more short vectors: Leech has none', color=GREY, fontsize=18, ha='center', va='center', alpha=s * c)
+    ax.text(8.0, 7.6, 'the fuller the disc, the more short vectors: Leech has none', color=GREY, fontsize=22, ha='center', va='center', alpha=s * c)
     ts, te = cue(B, 6, 'String theory'), cue(B, 6, 'and eighteen')
     for r, s1, tt in ((10, 'the superstring\'s\nspacetime', ts), (26, 'the bosonic\nstring\'s spacetime', ts + 0.6), (18, 'charges of the two heterotic\nstrings on a circle: one theory', te)):
-        ax.text(nx(r), 7.68, s1, color=WHITE, fontsize=20, ha='center', va='center', alpha=a * at(t, tt, 0.5), linespacing=1.1)
-    ax.text(8.0, 8.42, 'ten and twenty-six: the numbers agree; that there is a reason is a reading, not a theorem', color=GREY, fontsize=17,
+        ax.text(nx(r), 7.68, s1, color=WHITE, fontsize=22, ha='center', va='center', alpha=a * at(t, tt, 0.5), linespacing=1.1)
+    ax.text(8.0, 8.42, 'the numbers agree; that there is a reason is a reading, not a theorem', color=GREY, fontsize=20,
             ha='center', va='center', alpha=a * at(t, ts + 1.0, 0.6) * (1 - ease(pan)))
-    g = at(t, B.s(7) - 0.4, 0.5) * a
+    g = at(t, B.s(8) - 0.4, 0.5) * a
     ax.text(nx(32), y0 - 0.5, '32', color=WHITE, fontsize=34 + 26 * g, ha='center', va='center', alpha=g)
+
+
+PAGES = (6, 141, 241, 74)                    # where the pages stand round the spine, in degrees (the first three as in p3_penrose)
+PCOL = (TEAL, PURPLE, PINK, BLUE)
+
+
+def page_book(ax, cx, cy, sc, glue, t, a, H=1.25, W=1.95, beat_=()):
+    """The hole's planes of spin as the pages of p3_penrose, a turning hand on each: `glue` says how far each page is in."""
+    if a <= 0:
+        return []
+    S = Scene3(rot3(0.0, 0.50), cx, cy, sc)
+    az = [math.radians(d) + 0.10 * math.sin(0.5 * t) for d in PAGES]
+    mid = [None] * 4
+    for k in sorted(range(4), key=lambda k: math.sin(az[k])):
+        g = glue[k]
+        if g <= 0:
+            continue
+        z, off, al = 3 + math.sin(az[k]), 1.1 * (1 - g), a * g
+        P = lambda u, v: S.project(np.stack(np.broadcast_arrays(np.asarray(u, float) * math.cos(az[k]), np.asarray(v, float),
+                                                                np.asarray(u, float) * math.sin(az[k])), -1))
+        q = P(np.array([off, off + W, off + W, off, off]), np.array([-H, -H, H, H, -H]))
+        ax.add_patch(mp.Polygon(q[:4, :2], closed=True, fc=PCOL[k], alpha=0.22 * al, lw=0, zorder=z))
+        ax.plot(q[:, 0], q[:, 1], color=PCOL[k], lw=3 + 5 * (beat_[k] if len(beat_) else 0), alpha=al, zorder=z + 0.1)
+        um, R, th = off + W / 2, 0.72, np.linspace(0, 2 * math.pi, 70)
+        q = P(um + R * np.cos(th), R * np.sin(th))
+        ax.plot(q[:, 0], q[:, 1], color=WHITE, lw=1.4, alpha=0.6 * al, zorder=z + 0.2)
+        h = (1.5 - 0.23 * k) * t                                  # it spins in this plane, at its own rate
+        tail = np.linspace(h - 1.1, h, 24)
+        q = P(np.append(um + R * np.cos(tail), um), np.append(R * np.sin(tail), 0.0))
+        ax.add_patch(mp.Polygon(q[:, :2], closed=True, fc=PCOL[k], alpha=0.45 * al, lw=0, zorder=z + 0.2))
+        q = P(np.array([um, um + R * math.cos(h)]), np.array([0.0, R * math.sin(h)]))
+        ax.plot(q[:, 0], q[:, 1], color=WHITE, lw=4, alpha=al, zorder=z + 0.4, solid_capstyle='round')
+        mid[k] = P(np.array([um]), np.array([-H]))[0, :2]
+    q = S.project(np.array([[0, -H - 0.12, 0], [0, H + 0.12, 0]]))
+    glow(ax, q[:, 0], q[:, 1], WHITE, a * min(1.0, sum(glue)), lw=5, r=2, zorder=3.05)
+    # the hole itself, with a band and spots that show it spinning
+    al = a * (1 - 0.35 * min(1.0, sum(glue) / 3))
+    T = Scene3(rot3(1.1 * t, 0.50), cx, cy, sc)
+    b = np.linspace(0, 2 * math.pi, 60)
+    T.ball(np.zeros(3), 0.62 - 0.17 * min(1.0, sum(glue)), GOLD, n=22, ambient=0.40)
+    T.draw(ax, al, zorder=3.6)
+    rb = 0.63 - 0.17 * min(1.0, sum(glue))
+    for q0 in np.linspace(0, 2 * math.pi, 6)[:-1]:                # meridians that turn with it
+        m = np.linspace(-1.35, 1.35, 30)
+        X = rb * np.column_stack([np.cos(m) * math.cos(q0), np.sin(m), np.cos(m) * math.sin(q0)])
+        q = T.project(X)
+        f = q[:, 2] > 0
+        if f.sum() > 1:
+            ax.plot(np.where(f, q[:, 0], np.nan), np.where(f, q[:, 1], np.nan), color='#7a4d14', lw=2.2, alpha=0.8 * al, zorder=3.7)
+    return mid
+
+
+def boost_icon(ax, x, y, big, j, t, a, col, lit=1.0):
+    """A boost by the j-th power of two on the added plane's light rays: the point runs along its hyperbola from the square's corner; j = 0 stays."""
+    if a <= 0:
+        return
+    for sg in (1, -1):
+        ax.plot([x - big, x + big], [y - sg * big, y + sg * big], color=YELLOW, lw=1.3, alpha=0.55 * a, zorder=4)
+    h, m = np.linspace(-1.15, 1.15, 50), 0.52 * big
+    for sg in (1, -1):
+        ax.plot(x + m * np.sinh(h), y + sg * m * np.cosh(h), color=mix(GREY, col, lit), lw=2.2, alpha=a, zorder=4.1)
+    v = 0.36 * j * math.sin(1.7 * t)                              # to the rapidity j log 2, drawn to one scale
+    for sg in (1, -1):
+        glowdot(ax, x + sg * m * math.sinh(v), y + sg * m * math.cosh(v), mix(WHITE, col, lit), a, ms=12, r=2, zorder=5)
+
+
+SHARES = [2 ** (3 + j) + 2 ** (3 - j) for j in range(4)]           # 16 + 20 + 34 + 65 = 135, the steps out of E8 at two
+
+
+def hole_scene(fig, t, B):
+    """Beat 7: the 135 steps out of E8 at two sort themselves into four boosts; one rests, three move, and a hole in eight dimensions has three
+    planes of spin. The plane adds one to both."""
+    a = min(at(t, B.s(7) + 0.1, 0.6), 1 - at(t, B.e(7) - 1.9, 0.5))
+    if a <= 0:
+        return
+    ax = cam(fig)
+    d = D()
+    t1, t2, t3, t4 = B.s(7) + 0.5, cue(B, 7, 'The count is'), cue(B, 7, 'One of them'), cue(B, 7, 'in eight')
+    t5, t6, t7, t8 = cue(B, 7, 'And a black hole'), cue(B, 7, 'can spin'), cue(B, 7, 'Add the plane'), cue(B, 7, 'Both count')
+    more = ease((t - t7 - 0.7) / 1.1)
+    old, new = 1 - ease(2.4 * more), ease(2.4 * more - 1.4)     # the old label leaves before the new one comes
+    xs = [lerp(1.35 + 1.72 * j, 1.05 + 1.42 * j, more) for j in range(5)]
+    yi = 2.35
+    # the lattice and its steps, then the steps sorted by boost
+    c, R = np.array([2.35, 6.25]), 1.0
+    away = ease((t - t7 + 0.3) / 0.7)
+    rose(ax, d['rose'], c[0], c[1], R, a * (1 - at(t, t8 - 0.4, 0.5)), E=d['E'], ms=3.4, th=0.08 * t)
+    n = sum(SHARES)
+    assert n == 135
+    out = ease((t - t1) / 1.4)
+    k, home = 0, np.zeros((n, 2))
+    for j, m in enumerate(SHARES):
+        for i in range(m):
+            home[k] = xs[j] + 0.20 * (i % 4 - 1.5), 3.55 + 0.165 * (i // 4)
+            k += 1
+    turn_ = np.random.default_rng(3).permutation(n)
+    th = 2 * math.pi * turn_ / n + 0.08 * t
+    ring = c + np.column_stack([np.cos(th), np.sin(th)]) * (R + 0.55 * out + 0.10 * np.sin(3 * t + th * 5))[:, None]
+    go = np.array([ease((t - t2 - 0.1 - 0.006 * i) / 0.9) for i in range(n)])[:, None]
+    P = ring + (home - ring) * go
+    col = np.array([rgb(GREY if j == 0 else PCOL[j - 1]) for j, m in enumerate(SHARES) for _ in range(m)])
+    al = a * out * (1 - away)
+    seg = np.stack([np.broadcast_to(c, P.shape) + (ring - c) * 0.62, ring], axis=1)
+    ax.add_collection(LineCollection(seg, colors=WHITE, linewidths=1.2, alpha=0.5 * al * (1 - float(go.mean())), zorder=3))
+    ax.scatter(P[:, 0], P[:, 1], s=34, c=rgb(WHITE) + (col - rgb(WHITE)) * go, alpha=al, linewidths=0, zorder=5)
+    txt(ax, 3.95, 7.25, 'every step out,', al, size=24, color=WHITE)
+    txt(ax, 3.95, 6.75, 'at the prime two', al, size=24, color=WHITE)
+    # the boosts
+    for j in range(5):
+        s = a * (at(t, t2 + 0.25 * j, 0.6) if j < 4 else more)
+        lit = 0.0 if j == 0 else at(t, t4 + 0.25 * j - 0.3, 0.5)
+        boost_icon(ax, xs[j], yi, 0.60 - 0.06 * more, j, t, s, WHITE if j == 0 else PCOL[j - 1], lit)
+    txt(ax, xs[0], 1.25, 'still', a * at(t, t3, 0.5), size=26, color=GREY, ha='center')
+    mv = a * at(t, t4 + 0.5, 0.5)
+    txt(ax, (xs[1] + xs[3]) / 2, 1.25, 'three move', mv * old, size=28, color=WHITE, ha='center')
+    txt(ax, (xs[1] + xs[4]) / 2, 1.25, 'four move', mv * new, size=28, color=WHITE, ha='center')
+    # the hole's planes of spin
+    fly = [min(1.0, max(0.0, (t - t6 + 0.7 - 0.6 * k) / 0.8)) for k in range(3)] + [min(1.0, max(0.0, (t - t7 - 1.3) / 0.8))]
+    glue = [ease((t - t6 - 0.0 - 0.6 * k) / 0.8) for k in range(3)] + [ease((t - t7 - 2.0) / 0.8)]
+    pulse = [at(t, t8 + 0.9, 0.4) * max(0.0, math.cos(2.6 * t - 1.2 * k)) ** 6 for k in range(4)]
+    bk = a * at(t, t5 - 0.1, 0.7)
+    mid = page_book(ax, 12.0, 4.75, 1.22, glue, t, bk, beat_=pulse)
+    txt(ax, 12.0, 1.25, 'three planes of spin', bk * at(t, t6 + 0.6, 0.6) * old, size=28, color=WHITE, ha='center')
+    txt(ax, 12.0, 1.25, 'four planes of spin', bk * new, size=28, color=WHITE, ha='center')
+    txt(ax, 12.0, 0.65, "Myers and Perry's black hole", bk, size=22, color=GREY, ha='center')
+    # a page comes from its boost
+    for k, f in enumerate(fly):
+        if 0 < f < 1:
+            p0, p1 = np.array([xs[k + 1], yi]), np.array([12.0, 4.75])
+            for g_ in np.linspace(0, 0.14, 8):
+                u = ease(max(0.0, f - g_))
+                q = p0 + (p1 - p0) * u + np.array([0, 1.5 * math.sin(math.pi * u)])
+                glowdot(ax, q[0], q[1], PCOL[k], bk * (1 - 6 * g_), ms=15 - 60 * g_, r=2 if g_ == 0 else 0, zorder=8)
+    for k in range(4):
+        if pulse[k] > 0.02:
+            ax.add_patch(mp.Circle((xs[k + 1], yi), 0.78, fc='none', ec=PCOL[k], lw=4 * pulse[k], alpha=pulse[k] * a, zorder=6))
+    # why the two counts agree: the directions of space pair up into planes, and one is left over
+    w = a * at(t, t8 - 0.1, 0.7)
+    if w > 0:
+        for m in range(9):
+            k = m // 2
+            x0, y0_ = xs[0], 4.55
+            if m < 8:
+                cx_, h = xs[k + 1], (1.5 - 0.23 * k) * t + math.pi * (m % 2)
+                f = at(t, t8 + 0.5 + 0.25 * k, 0.6)
+                x0, y0_ = cx_ + 0.31 * lerp(2 * (m % 2) - 1, math.cos(h), f), 4.55 + 0.31 * math.sin(h) * f
+                if m % 2 == 0:
+                    ax.add_patch(mp.Circle((cx_, 4.55), 0.31, fc='none', ec=PCOL[k], lw=2.4, alpha=w * f, zorder=4))
+            glowdot(ax, x0, y0_, GREY if m == 8 else PCOL[k], w, ms=11, r=2, zorder=6)
+        txt(ax, 3.9, 5.55, 'nine directions of space', w, size=26, color=WHITE, ha='center')
+        txt(ax, (xs[1] + xs[4]) / 2, 3.75, 'four turning pairs', w * at(t, t8 + 1.2, 0.6), size=24, color=WHITE, ha='center')
+        txt(ax, xs[0], 3.75, 'one over', w * at(t, t8 + 1.8, 0.6), size=24, color=GREY, ha='center')
+    # the plane that is added
+    f = ease((t - t7 + 0.1) / 0.8)
+    if f > 0:
+        cone_tile(ax, 8.0, lerp(10.2, 6.4, f), 0.85, a * (1 - ease((t - t7 - 1.8) / 0.7)), t)
+    txt(ax, 8.0, 8.2, '8 dimensions', a * at(t, t4 - 0.1, 0.5) * old, size=32, color=YELLOW, ha='center')
+    txt(ax, 8.0, 8.2, '10 dimensions', a * new, size=32, color=YELLOW, ha='center')
 
 
 def corner(k, s):
@@ -604,14 +798,14 @@ def corner(k, s):
 
 
 def rank32_scene(fig, t, B):
-    """Beat 7: three roses need a twist, four on a square do not."""
-    a = min(at(t, B.s(7) + 0.95, 0.4), 1 - at(t, B.e(7) - 0.35, 0.4))
+    """Beat 8: three roses need a twist, four on a square do not."""
+    a = min(at(t, B.s(8) + 0.95, 0.4), 1 - at(t, B.e(8) - 0.35, 0.4))
     if a <= 0:
         return
     ax = cam(fig)
     d = D()
-    t3, tt, t4, tr = cue(B, 7, 'Three E'), cue(B, 7, 'need a twist'), cue(B, 7, 'With four'), cue(B, 7, 'what\'s left')
-    tm, te = cue(B, 7, 'all four match'), cue(B, 7, 'they add up')
+    t3, tt, t4, tr = cue(B, 8, 'Three E'), cue(B, 8, 'need a twist'), cue(B, 8, 'With four'), cue(B, 8, 'what\'s left')
+    tm, te = cue(B, 8, 'all four match'), cue(B, 8, 'they add up')
     q = ease((t - t4) / 1.2)
     c = np.array([8.0, 4.45])
     r = 1.25
@@ -625,7 +819,7 @@ def rank32_scene(fig, t, B):
         tw = 0.0
         if k == 0:                                                # the twist: a fifth of a turn
             tw = 2 * math.pi / 5 * ease((t - tt) / 1.0) * (1 - ease((t - t4 - 0.3) / 1.0))
-        rose(ax, d['rose'], p[0], p[1], r, a * s, E=d['E'], ms=4.0, th=tw)
+        rose(ax, d['rose'], p[0], p[1], r, a * s, E=d['E'], ms=4.0, th=tw + 0.22 * max(0.0, t - t4 - 1.0) * ease((t - t4 - 1.0) / 1.5))
         if k == 0:
             al = a * at(t, tt, 0.4) * (1 - at(t, t4 + 0.2, 0.6))
             ang = np.linspace(math.pi / 2, math.pi / 2 + max(tw, 1e-3), 30)
@@ -642,17 +836,17 @@ def rank32_scene(fig, t, B):
     ax.text(8.0, 4.15, 'corner sum even', color=YELLOW, fontsize=26, ha='center', va='center', alpha=at(t, te, 0.6) * a, path_effects=OUT, zorder=9)
     s = at(t, t4 + 0.6, 0.6) * a
     ax.text(13.9, 4.75, '32', color=WHITE, fontsize=60, ha='center', va='center', alpha=s)
-    ax.text(13.9, 3.95, 'dimensions,\nnothing short', color=GREY, fontsize=21, ha='center', va='center', alpha=s, linespacing=1.1)
-    s = at(t, B.s(7) + 0.1, 0.4) * (1 - at(t, t4 + 0.1, 0.4)) * a
+    ax.text(13.9, 3.95, 'dimensions,\nnothing short', color=GREY, fontsize=22, ha='center', va='center', alpha=s, linespacing=1.1)
+    s = at(t, B.s(8) + 0.1, 0.4) * (1 - at(t, t4 + 0.1, 0.4)) * a
     ax.text(13.9, 4.75, '24', color=WHITE, fontsize=60, ha='center', va='center', alpha=s * at(t, tt + 0.5, 0.5))
-    ax.text(13.9, 4.05, 'the Leech lattice', color=GREY, fontsize=21, ha='center', va='center', alpha=s * at(t, tt + 0.5, 0.5))
+    ax.text(13.9, 4.05, 'the Leech lattice', color=GREY, fontsize=22, ha='center', va='center', alpha=s * at(t, tt + 0.5, 0.5))
 
 
 SHOW = 10                                   # how many of the 240 vectors are shown on the four planes
 
 
 def planes_scene(fig, t, B, a):
-    """Beat 8, first part: a vector of E8 as four arrows on four planes. The arrows end on points of one parity (lit in all four planes), and
+    """Beat 9, first part: a vector of E8 as four arrows on four planes. The arrows end on points of one parity (lit in all four planes), and
     their sum lands on the doubled grid (yellow); choices of either parity run through in turn."""
     ax = cam(fig)
     d = D()
@@ -663,8 +857,8 @@ def planes_scene(fig, t, B, a):
     sets = [rng.permutation(np.nonzero(ones & (par == q))[0]) for q in (1, 0)]
     pick = np.array([sets[m % 2][m // 2] for m in range(SHOW)])
     dt = 0.8
-    k = int(max(0, t - B.s(8) - 0.1) / dt)
-    f = ease(((max(0, t - B.s(8) - 0.1) / dt) % 1) / 0.45)
+    k = int(max(0, t - B.s(9) - 0.1) / dt)
+    f = ease(((max(0, t - B.s(9) - 0.1) / dt) % 1) / 0.45)
     now, prev = V[pick[k % SHOW]].reshape(4, 2), V[pick[(k - 1) % SHOW]].reshape(4, 2)
     v = prev + (now - prev) * f if k else now * f
     q1, q0 = par[pick[k % SHOW]], par[pick[(k - 1) % SHOW]] if k else par[pick[0]]
@@ -701,7 +895,7 @@ FLUX = [((1, 1, 0, 0), 1), ((1, 0, 0, 0), 0), ((1, 1, 1, 1), 1), ((2, 1, 0, 0), 
 
 
 def flux_scene(fig, t, B, a, t0, t1):
-    """Beat 8, second part: in four dimensions four boxes share each face; their fluxes cancel to nothing unless they add up to an even number."""
+    """Beat 9, second part: in four dimensions four boxes share each face; their fluxes cancel to nothing unless they add up to an even number."""
     ax = cam(fig)
     ex, ey, ez, ew = np.array([1.9, 0.0]), np.array([0.0, 1.9]), np.array([2.75, 1.75]), np.array([-2.75, 1.75])
     c = np.array([8.0, 4.35])
@@ -728,11 +922,11 @@ def flux_scene(fig, t, B, a, t0, t1):
     s = sum(f)
     ax.text(8.0, 0.85, {True: 'even: it counts', False: 'odd: it cancels to nothing'}[bool(ok)], color=col, fontsize=26, ha='center', va='center', alpha=a)
     ax.text(8.0, 8.0, 'four boxes of SU(2) field, one shared face', color=WHITE, fontsize=24, ha='center', va='center', alpha=a)
-    ax.text(14.2, 1.2, 'flat drawing of\nfour dimensions', color=DIM, fontsize=14, ha='center', va='center', alpha=a)
+    ax.text(14.2, 1.2, 'flat drawing of\nfour dimensions', color=DIM, fontsize=20, ha='center', va='center', alpha=a)
 
 
 def tower_scene(fig, t, B, a, t0):
-    """Beat 8, last part: four roses on a square, four of those, four of those."""
+    """Beat 9, last part: four roses on a square, four of those, four of those."""
     h = math.exp(keyed(t, [(t0, math.log(4.5)), (t0 + 0.9, math.log(8.2)), (t0 + 2.1, math.log(19.0)), (t0 + 3.6, math.log(45.0))]))
     ax = cam(fig, 0, 0, h)
     d = D()
@@ -763,37 +957,37 @@ def tower_scene(fig, t, B, a, t0):
 
 
 def rule_scene(fig, t, B):
-    """Beat 8: planes, boxes, tower."""
-    if t < B.s(8) - 0.05 or t > B.s(9) + 0.5:
+    """Beat 9: planes, boxes, tower."""
+    if t < B.s(9) - 0.05 or t > B.s(10) + 0.5:
         return
-    t1, t2 = cue(B, 8, 'Four boxes') - 0.1, cue(B, 8, 'And it repeats') - 0.1
-    a = min(at(t, B.s(8) - 0.05, 0.5), 1 - at(t, t1 - 0.2, 0.4))
+    t1, t2 = cue(B, 9, 'Four boxes') - 0.1, cue(B, 9, 'And it repeats') - 0.1
+    a = min(at(t, B.s(9) - 0.05, 0.5), 1 - at(t, t1 - 0.2, 0.4))
     if a > 0:
         planes_scene(fig, t, B, a)
     a = min(at(t, t1, 0.4), 1 - at(t, t2 - 0.2, 0.4))
     if a > 0:
         flux_scene(fig, t, B, a, t1, t2)
-    a = min(at(t, t2, 0.4), 1 - at(t, B.s(9), 0.5))
+    a = min(at(t, t2, 0.4), 1 - at(t, B.s(10), 0.5))
     if a > 0:
         tower_scene(fig, t, B, a, t2)
 
 
 def last_scene(fig, t, B):
-    """Beat 9: the three pictures side by side, then drawn together."""
-    if t < B.s(9) + 0.1:
+    """Beat 10: the three pictures side by side, then drawn together."""
+    if t < B.s(10) + 0.1:
         return
     ax = cam(fig)
-    tj = cue(B, 9, 'Now put')
+    tj = cue(B, 10, 'Now put')
     g = ease((t - tj) / 1.6)
     y = 4.5
-    a = at(t, B.s(9) + 0.2, 0.5)
+    a = at(t, B.s(10) + 0.2, 0.5)
     sh = 1 - 0.3 * g
     x1, x2, x3 = lerp(2.9, 4.3, g), 8.0, lerp(13.1, 11.7, g)
     P, even = crystal_sites(8)
-    u = 0.5 - 0.5 * math.cos(1.6 * (t - B.s(9)))
+    u = 0.5 - 0.5 * math.cos(1.6 * (t - B.s(10)))
     beads(ax, P[even], x1, y, (2.5 * sh, 2.2 * sh), GOLD, a, sc=0.8 * sh, zorder=3)
     beads(ax, P[even] + V2 * u, x1, y, (2.5 * sh, 2.2 * sh), BLUE, a, d=u, sc=0.8 * sh, zorder=2.9)
-    a2 = at(t, cue(B, 9, 'one change') - 0.1, 0.5)
+    a2 = at(t, cue(B, 10, 'one change') - 0.1, 0.5)
     c = (x2, y)
     R, q = 2.2 * sh, 2.2 * sh / 2 ** 0.5
     for sg in (1, -1):
@@ -809,7 +1003,7 @@ def last_scene(fig, t, B):
             if m * math.cosh(v) < R and math.hypot(m * math.cosh(v), m * math.sinh(v)) < R:
                 glowdot(ax, c[0] + m * math.cosh(v), c[1] + m * math.sinh(v), GOLD, a2, ms=10, r=2)
                 glowdot(ax, c[0] - m * math.cosh(v), c[1] - m * math.sinh(v), GOLD, a2, ms=10, r=2)
-    a3 = at(t, cue(B, 9, 'one rule') - 0.1, 0.5)
+    a3 = at(t, cue(B, 10, 'one rule') - 0.1, 0.5)
     z = np.array([corner(k, 1.2 * sh) for k in (0, 1, 3, 2, 0)]) + np.array([x3, y])
     ax.plot(z[:, 0], z[:, 1], color=WHITE, lw=2.4, alpha=a3)
     for k in range(4):
@@ -822,6 +1016,7 @@ def draw(fig, t, B):
     boost_scene(fig, t, B)
     sky_scene(fig, t, B)
     ladder_scene(fig, t, B)
+    hole_scene(fig, t, B)
     rank32_scene(fig, t, B)
     rule_scene(fig, t, B)
     last_scene(fig, t, B)

@@ -20,12 +20,16 @@ def main():
         for k, sid in enumerate(ids, 1):
             mod = importlib.import_module(f'sec.{sid}')
             doc = (mod.__doc__ or '').strip()
-            idea, _, rest = doc.partition('\nClaims:')
+            idea, _, rest = doc.partition('\nClaims')                # 'Claims:' or 'Claims (what the letters mean):'
             claims, _, changed = rest.partition('\nChanged from the last cut:')
+            key, _, claims = claims.partition('\n- ')
+            key = ' '.join(key.split()).rstrip(':').strip()
+            assert claims.strip(), f'{sid}: no claims found'
+            claims = '- ' + claims
             out.append(f"## {'I' * part}.{k} {mod.TITLE} (`sec/{sid}.py`)\n")
             out.append('**The idea.** ' + ' '.join(idea.split()) + '\n')
             out.append('**Voice.** ' + ' '.join(engine.beat(b)[0] for b in mod.BEATS) + '\n')
-            out.append('**What rests on what.**\n' + claims.strip('\n') + '\n')
+            out.append('**What rests on what.**' + (f' {key}' if key else '') + '\n\n' + claims.strip('\n') + '\n')
             if changed.strip():
                 out.append('**Changed from the last cut.** ' + ' '.join(changed.split()) + '\n')
     with open(f'{HERE}/STORYBOARD_3B1B.md', 'w') as fh:

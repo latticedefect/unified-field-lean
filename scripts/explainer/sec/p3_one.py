@@ -1,6 +1,9 @@
 """One dial: six of the pictures of this part, all computed from the same number, change at the same moment; then one dial for every prime,
 tied together by the balance; then what is open; and the tree of the opening, read backwards: one trunk.
 
+It opens on the last picture of p3_euler: the line of the zeros rolls up into the circle of the roots (x = q^s takes the line at one half to the
+circle of radius root q), and the other five pictures come up beside it.
+
 The viewer comes away with the claim made visible: the roots, the horizons, the two points of the modular curve, the flow with a steady
 source, the sky and the mined share are one quadratic. Nothing in the six panels is drawn separately; turn the dial past the edge and all six
 change together. The second half, the balance over the primes, is what the big proofs close on. What is a theorem and what is the project's
@@ -25,44 +28,65 @@ Claims:
 - "one mechanism" is the project's picture and a claim (README claim 6), not a theorem -> claimed
 - open: Ramanujan's bound for the waves of the table (`RamanujanPetersson`); the four-dimensional gap at weak coupling (`UniformGap`); the
   object above rank 24 (`GlobalShtuka`); the claimed blowup of Navier–Stokes, unreviewed -> open
-- the tree of animal body plans is a drawing; that all animals share an ancestor -> schematic drawing; classical
+- the four windows: the wave and the settings of its dials, prime after prime, are Hejhal's numbers of p3_billiard, on the edge's circle at every
+  prime up to 97 (always: open); the turning figure is E8's 240 shortest vectors in its Coxeter plane; the two levels and the swirl -> schematic
+- the tree of animal body plans is a drawing, with the creatures of p1_burst; that all animals share an ancestor -> schematic drawing; classical
 Changed from the last cut: three words around a circle are replaced by the demonstration itself, one dial driving six computed pictures.
 """
+from engine import cue as word_at, Beats
 from kit import *
-from sec.p1_burst import branches, TCOL
+import sec.p3_euler as euler
+from sec.p1_burst import branches, draw_creature, TCOL, TIPS
 
 TITLE = 'One mechanism?'
 BEATS = [
     "So, are these proofs secretly one proof? Here is the best answer the project has.",
     ("Six pictures, and you've met five of them. The roots of a quadratic. The horizons of a black hole. Its two points in the half-plane of shapes. "
-     "Light, with a steady source. How much of a hole can be mined. And a new one: the sky you see when you speed up, or turn.", 0.4),
-    ("All six are wired to one dial. None of them is drawn separately: each is computed from the same number.", 2.2),
+     "Light, with a steady source. How much of a hole can be mined. And a new one: the sky you see when you speed up, or turn.", 0.2),
+    ("All six are wired to one dial. None of them is drawn separately: each is computed from the same number.", 0.9),
     ("And at one setting, everything happens at once. The roots collide. The horizons meet. The two points touch. The resting places disappear. The "
-     "sky stops zooming, and starts to turn. That setting is the edge, and its mirror is one half.", 3.0),
-    ("That's half of the answer: one object, seen from six sides. The other half is that there's one of these for every prime, and the steps "
-     "behind them have to balance. Whatever is lost at one place is made up, there or somewhere else.", 1.6),
+     "sky stops zooming, and starts to turn. That setting is the edge, and its mirror is one half.", 0.9),
+    ("That's half of the answer: one object, seen from six sides. The other half you've just seen: one of these for every prime, strangers to "
+     "each other, and still the steps behind them have to balance. Whatever is lost at one place is made up, there or somewhere else.", 0.9),
     ("The proofs about zeros, about sums, about powers and about ranks all close on that balance. Nobody has yet written them as a single "
      "theorem, so one mechanism is a picture with many proved parts, and still a claim.", 0.6),
     ("And the open questions sit where the picture says to look. Is every note of the billiard inside the edge? Does the gap survive at the "
-     "strength of the real world? What is the object beyond eight dimensions? And will the claim about fluids stand?", 0.8),
+     "strength of the real world? What is the object beyond eight dimensions? And will the claim about fluids stand?", 0.6),
     ("When life exploded, half a billion years ago, it looked like a dozen separate beginnings. It was one tree.", 0.8),
     ("This explosion may have a trunk too. And this is what it looks like so far.", 2.5),
 ]
 Q = 5.0
 SQ = math.sqrt(Q)
 EDGE = 2 * SQ
+A5 = -2.0                                                      # the curve's own number at five (checked in `prepare`)
+
+
+def prepare(work):
+    euler.prepare(work)
+    assert dict(curve_dials()[:8])[5] == A5
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice reaches `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    return ease((t - t0) / d)
 
 
 def lam_at(t, B):
-    s2, s3, e3 = B.s(2), B.s(3), B.e(3)
+    s2, s7 = B.s(2), B.s(7)
     if t < s2 + 1.0:
         return 6.4 + 0.25 * math.sin(0.9 * t)
+    if t >= s7:
+        return 3.2 + 1.2 * math.sin(0.9 * (t - s7))
     v0 = 6.4 + 0.25 * math.sin(0.9 * (s2 + 1.0))
-    v = keyed(t, [(s2 + 1.0, v0), (s2 + 4.0, 7.6), (s3 - 0.6, 5.0), (s3 + 2.6, EDGE), (s3 + 4.2, EDGE), (s3 + 8.5, 2.6), (s3 + 12.0, 0.7), (e3 - 1.2, 3.2),
-                  (B.s(4) + 1.0, 3.2)])
-    if t < B.s(7):
-        return v + 0.0
-    return 3.2 + 1.2 * math.sin(0.7 * (t - B.s(7)))
+    c = lambda f: cue(B, 3, f)
+    return keyed(t, [(s2 + 1.0, v0), (cue(B, 2, 'None of') + 0.4, 7.8), (B.e(2) - 1.4, 5.4), (B.s(3) + 0.4, 5.9), (c('The roots') + 0.45, EDGE),
+                     (c('The resting') - 0.1, EDGE), (c('The sky'), 4.2), (c('and starts') + 1.0, 2.4), (c('That setting') - 0.3, 1.0),
+                     (c('the edge') + 0.1, EDGE), (c('one half') + 0.7, EDGE), (B.s(4) + 0.3, 3.2), (cue(B, 4, 'one object') + 0.3, 3.2),
+                     (cue(B, 4, 'one of these') - 0.3, A5)])
 
 
 # ---------------------------------------------------------------------------------------------------------- the six panels
@@ -187,26 +211,26 @@ def p_mine(ax, lam, a, t):
         r1, r2 = roots(lam, Q)
         k = 0.82
         A, Bb = k * math.sqrt(r1.real), k * math.sqrt(r2.real)
-        x0, y0 = -A / 2, -Bb / 2
+        x0, y0 = -A / 2, 0.15 - Bb / 2
         ax.add_patch(mp.Polygon([(x0, y0), (x0 + A, y0), (x0 + A, y0 + Bb)], closed=True, facecolor=mix(BG, GOLD, 0.16), edgecolor='none', alpha=a))
         ax.plot([x0, x0 + A], [y0, y0], color=GOLD, lw=4.5, alpha=a, solid_capstyle='round')
         ax.plot([x0 + A, x0 + A], [y0, y0 + Bb], color=BLUE, lw=4.5, alpha=a, solid_capstyle='round')
         ax.plot([x0, x0 + A], [y0, y0 + Bb], color=WHITE, lw=3, alpha=a, solid_capstyle='round')
-        ax.text(x0 + A / 2, y0 - 0.12, 'locked', color=GOLD, fontsize=17, ha='center', va='top', alpha=a)
-        ax.text(x0 + A + 0.14, y0 + Bb / 2, 'spin', color=BLUE, fontsize=17, ha='left', va='center', alpha=a)
+        ax.text(x0 + A / 2, y0 - 0.12, 'locked', color=GOLD, fontsize=22, ha='center', va='top', alpha=a)
+        ax.text(x0 + A + 0.14, y0 + Bb / 2, 'spin', color=BLUE, fontsize=22, ha='left', va='center', alpha=a)
     else:
-        ax.text(0, 0, 'no hole left', color=RED, fontsize=20, ha='center', va='center', alpha=a)
+        ax.text(0, 0, 'no hole left', color=RED, fontsize=26, ha='center', va='center', alpha=a)
 
 
 PANELS = [('the roots', p_roots), ('the horizons', p_hole), ('the half-plane of shapes', p_half), ('light with a source', p_flow), ('what can be mined', p_mine),
           ('your sky', p_sky)]
 
 
-def rect(i, shrink=0.0):
-    """Figure rectangle of panel i in the 3 x 2 grid; `shrink` gathers the six into one point."""
-    w, h = 0.29, 0.29
-    x, y = 0.045 + 0.31 * (i % 3), 0.625 - 0.355 * (i // 3)
-    s = 1 - 0.93 * shrink
+def rect(i, shrink=0.0, grow=0.0):
+    """Figure rectangle of panel i in the 3 x 2 grid; `shrink` gathers the six into one point, `grow` brings one forward."""
+    w, h = 0.29, 0.27
+    x, y = 0.045 + 0.31 * (i % 3), 0.650 - 0.340 * (i // 3)
+    s = (1 - 0.93 * shrink) * (1 + 0.07 * grow)
     cx, cy = lerp(x + w / 2, 0.5, shrink), lerp(y + h / 2, 0.53, shrink)
     return cx - w * s / 2, cy - h * s / 2, w * s, h * s
 
@@ -242,122 +266,346 @@ def sky_phase(t, B):
     return _PHASE[key]
 
 
-def draw(fig, t, B):
-    lam = lam_at(t, B)
-    ax = cam(fig)
-    gather = B.q(4, 0.6, 2.4)
-    if B.on(0) and not B.on(4) or gather < 1:
-        ph = sky_phase(t, B)
-        for i, (name, f) in enumerate(PANELS):
-            a = B.q(0, 0.5 + 0.35 * i, 1.0) * (0.35 + 0.65 * B.q(1, 1.9 + [0.9, 2.6, 4.6, 7.6, 9.4, 11.6][i], 0.7)) * (1 - gather) ** 0.6
-            if a <= 0.01:
-                continue
-            r = rect(i, gather)
-            px = cam(fig, 0, 0, 2.95, rect=r, zorder=1)
-            if f is p_sky:
-                f(px, lam, a, t, ph)
-            else:
-                f(px, lam, a, t)
-            if gather < 0.3:
-                ax.text(16 * (r[0] + r[2] / 2), 9 * r[1] - 0.10, name, color=WHITE, fontsize=20, ha='center', va='top', alpha=a * (1 - 3 * gather))
-    # the dial: a slider with its edge, and the wires
-    d = B.q(2, 0.0, 1.0) * (1 - B.q(4, 0.2, 1.0))
-    if d > 0:
-        X = lambda v: 8 + 5.6 * v / 9.0
-        y = 0.92
-        ax.plot([X(-3.2), X(8.4)], [y, y], color=GREY, lw=3, alpha=d, solid_capstyle='round')
-        ax.plot([X(-3.2), X(EDGE)], [y, y], color=YELLOW, lw=5, alpha=0.8 * d, solid_capstyle='round')
-        ax.plot([X(EDGE)] * 2, [y - 0.28, y + 0.28], color=YELLOW, lw=3, alpha=d)
-        near = math.exp(-((lam - EDGE) / 0.25) ** 2)
-        ax.text(X(EDGE), y - 0.34, 'the edge', color=YELLOW, fontsize=19, ha='center', va='top', alpha=d)
-        glowdot(ax, X(lam), y, WHITE, d, ms=17 + 8 * near, r=4)
-        if near > 0.05:
-            for i in range(6):
-                r = rect(i)
-                ax.add_patch(mp.FancyBboxPatch((16 * r[0], 9 * r[1]), 16 * r[2], 9 * r[3], boxstyle='round,pad=0,rounding_size=0.15', fill=False, ec=YELLOW, lw=3,
-                                               alpha=0.9 * near * d))
-    if B.on(0) and not B.on(2):
-        txt(ax, 8, 0.75, 'one proof, or many?', B.win(0, 1, 0.8), size=30, color=YELLOW, ha='center')
-    # one dial for every prime, on one beam
-    row = B.q(4, 2.2, 1.8) * (1 - B.q(7, 0.0, 1.0))
-    if row > 0:
-        D = curve_dials()[:8] + [('$\\infty$', None)]
-        small = B.q(6, 0.0, 1.4)
-        yb = lerp(4.55, 6.45, small)
-        push = 0.0
-        if B.on(4):
-            push = B.q(4, 6.4, 0.9) - B.q(4, 8.4, 1.6)               # one place gives, then the others make it up
-        th = 0.10 * push
-        L = 7.0
-        glow(ax, [8 - L * math.cos(th), 8 + L * math.cos(th)], [yb - 1.05 - L * math.sin(th), yb - 1.05 + L * math.sin(th)], WHITE, row, lw=3.4, r=2)
-        ax.add_patch(mp.Polygon([(7.45, yb - 2.1), (8.55, yb - 2.1), (8, yb - 1.08)], closed=True, color=GREY, alpha=row))
-        for i, (p, ap) in enumerate(D):
-            s = -6.4 + 1.6 * i
-            x, y = 8 + s * math.cos(th), yb - 1.05 + s * math.sin(th) + 0.95
-            q = B.q(4, 2.4 + 0.16 * i, 0.8) * (1 - B.q(7, 0.0, 1.0))
-            R = 0.62
-            u = np.linspace(0, 2 * math.pi, 70)
-            ax.plot(x + R * np.cos(u), y + R * np.sin(u), color=YELLOW, lw=2, alpha=q)
-            ang = math.acos(ap / (2 * math.sqrt(p))) if ap is not None else None
-            for sg, c in ((1, GOLD), (-1, BLUE)) if ang is not None else ():
-                glowdot(ax, x + R * math.cos(ang), y + sg * R * math.sin(ang), c, q, ms=9, r=2)
-            ax.text(x, y, str(p), color=WHITE, fontsize=20, ha='center', va='center', alpha=q)
-        # what a step loses at one place is made up at others: weights under the beam, infinity among the places
-        off = 1 - B.q(5, 0.0, 0.8)
-        g1, g2 = B.q(4, 6.4, 0.9) * off, B.q(4, 8.4, 1.6) * off
-        for s, h, g_, c in ((-3.2, -0.62, g1, RED), (1.6, 0.25, g2, GREEN), (6.4, 0.37, g2, GREEN)):
-            x, y = 8 + s * math.cos(th), yb - 1.05 + s * math.sin(th)
-            if g_ > 0:
-                ax.add_patch(mp.Rectangle((x - 0.3, y - 0.06 - 1.5 * abs(h) * g_), 0.6, 1.5 * abs(h) * g_, color=c, alpha=0.85 * row, lw=0))
-        k = B.win(4, 4, 0.8) * B.q(4, 3.4, 1.0)
-        txt(ax, 8, 7.4, 'one dial for every prime', k, size=30, color=WHITE, ha='center')
-        names = ['zeros', 'sums', 'powers', 'ranks']
-        for i, nm in enumerate(names):                           # the four proofs come to rest on the beam
-            q = B.q(5, 0.7 + 0.75 * i, 1.0) * (1 - small)
-            if q > 0:
-                x = 3.2 + 3.2 * i
-                y0_ = lerp(0.4, yb - 2.75, ease_out(q))
-                ax.text(x, y0_, nm, color=[BLUE, TEAL, GOLD, GREEN][i], fontsize=28, ha='center', va='center', alpha=q)
-                arrow(ax, x, y0_ + 0.4, x, yb - 1.25, a=q, color=[BLUE, TEAL, GOLD, GREEN][i], lw=2.4)
-        txt(ax, 8, 0.85, 'proved in parts, and as a whole a claim', B.win(5, 5, 0.8) * B.q(5, 7.0, 1.0), size=24, color=GREY, ha='center')
-    # what is open: four dim lamps
-    o = B.win(6, 6, 0.8)
-    if o > 0:
-        for i, (l1, l2, st) in enumerate([('every note', 'inside the edge?', 3.0), ('the gap', 'in the real world?', 5.6), ('beyond', 'eight dimensions?', 8.6),
-                                          ('fluids', 'will it stand?', 10.9)]):
-            q = B.q(6, st, 0.8) * o
-            x = 2.6 + 3.6 * i
-            pulse = 0.55 + 0.45 * math.sin(2.0 * t + 1.4 * i)
-            if q > 0:
-                ax.add_patch(mp.Circle((x, 2.9), 0.42, fill=False, ec=RED, lw=3, alpha=q))
-                ax.add_patch(mp.Circle((x, 2.9), 0.28, color=RED, alpha=0.5 * q * pulse, lw=0))
-                txt(ax, x, 2.02, l1, q, size=23, color=WHITE, ha='center')
-                txt(ax, x, 1.45, l2, q, size=23, color=GREY, ha='center')
-    # the tree again
-    g = B.q(7, 0.4, 3.4)
-    if g > 0:
-        x0, y0 = 8.0, 2.55
-        col = B.q(8, 0.3, 1.6)
-        nm = ['Riemann', 'abc', 'Beal', 'ranks', 'Artin', 'Yang–Mills', 'fluids', 'primes in classes']
-        for bx, by, st, i, trunk in branches():
-            q = ease((g * 1.3 - 0.8 * st) / 0.5)
-            if q <= 0:
-                continue
-            x, y = partial(bx, by, q)
-            ax.plot(x0 + 1.12 * x, y0 + 1.02 * y, color=TCOL[i], lw=3.0 if trunk else 1.2, alpha=0.85 if trunk else 0.42, solid_capstyle='round')
-            if trunk and col > 0:
-                ang = math.atan2(by[-1], bx[-1])
-                ha = 'center' if abs(math.cos(ang)) < 0.45 else ('left' if bx[-1] > 0 else 'right')
-                tx, ty = x0 + 1.12 * bx[-1] + (0.15 if ha == 'left' else -0.15 if ha == 'right' else 0), y0 + 1.02 * by[-1] + 0.32
-                ax.text(tx, ty, nm[i], color=WHITE if nm[i] != 'fluids' else RED, fontsize=22, ha=ha, va='center', alpha=col)
-        if col > 0:                                              # the trunk is the dial
-            R = 0.95
-            yc = 1.55
-            u = np.linspace(0, 2 * math.pi, 90)
-            ax.add_patch(mp.Circle((x0, yc), R, color=BG, alpha=col, zorder=6))
-            glow(ax, x0 + R * np.cos(u), yc + R * np.sin(u), YELLOW, col, lw=3, r=3, zorder=7)
-            ang = math.acos(max(-1, min(1, lam_at(t, B) / EDGE)))
+CUE6 = ('The roots', 'The horizons', 'Its two', 'Light', 'How much', 'And a new')          # when the voice names each picture (beat 1)
+HIT = ('The roots', 'The horizons', 'The two', 'The resting', None, 'The sky')                # and when it says what the edge does to it (beat 3)
+RAIL = 1.12                                                                                   # the dial's height on the screen
+DX = lambda v: 3.0 + 10.0 * v / 8.4                                                           # its settings from 0 to 8.4
+
+
+def last_picture(ax, t):
+    """The end of p3_euler, at rest; its line of zeros rolls up into the circle of the first picture."""
+    u = ease((t - 0.75) / 1.5)
+    if t > 2.6:
+        return
+    rest = 1 - at(t, 0.45, 0.8)
+    euler.scene_beam(ax, 1e3, Beats([0.0] * 10, [0.0] * 9 + [12.0], 1e3), rest=rest, line=0.0)
+    s = np.linspace(-1, 1, 160)
+    r = rect(0)
+    k = 9 * r[3] / 2.95                                      # world units per unit of the panel
+    cx, cy, R = 16 * (r[0] + r[2] / 2) - 0.9 * k, 9 * (r[1] + r[3] / 2), 0.36 * SQ * k
+    th = math.pi * s                                         # the line's middle goes to the right-hand end, its two ends meet at the left
+    X, Y = lerp(8.0, cx, u), lerp(5.9, cy, u)
+    L = lerp(2.35, math.pi * R, u)                           # half the length; bent more and more
+    bend = max(1e-3, u) * math.pi
+    rho = L / bend
+    x, y = X + rho * (np.cos(bend * s) - 1) + lerp(0.0, R, u), Y + rho * np.sin(bend * s)
+    a = 1 - at(t, 1.95, 0.6)
+    glow(ax, x, y, YELLOW, a, lw=3.4, r=3, zorder=5)
+
+
+def wire(i, x):
+    """The way from the dial's knob to picture i: up to a common line, along it to the gap beside the column, up, and in."""
+    r = rect(i)
+    gx, y = 16 * r[0] - 0.20, 9 * (r[1] + r[3] / 2)
+    return np.array([x, x, gx, gx, 16 * r[0] - 0.02]), np.array([RAIL, 2.16, 2.16, y, y])
+
+
+def six_pictures(fig, ax, t, B):
+    one = cue(B, 4, 'one object')
+    gather = at(t, one - 0.2, 2.0)
+    if gather >= 1:
+        return
+    lam, ph = lam_at(t, B), sky_phase(t, B)
+    named = [cue(B, 1, f) for f in CUE6] + [B.s(2)]
+    hit = [cue(B, 3, f) if f else None for f in HIT]
+    near = math.exp(-((lam - EDGE) / 0.25) ** 2) * float(B.on(3))
+    wired = at(t, cue(B, 2, 'wired') - 0.3, 1.3) * (1 - at(t, B.s(4), 0.7))
+    lit = at(t, B.s(2) - 0.1, 0.6)
+    for i, (name, f) in enumerate(PANELS):
+        foc = at(t, named[i] - 0.1, 0.4) * (1 - at(t, named[i + 1] - 0.1, 0.5))
+        if hit[i] and B.on(3):                               # brought forward again when its own collision is named
+            nxt = [h for h in hit if h and h > hit[i]] + [cue(B, 3, 'That setting')]
+            foc = at(t, hit[i] - 0.1, 0.35) * (1 - at(t, min(nxt) - 0.1, 0.35))
+        a = at(t, (1.9 if i == 0 else 1.6 + 0.22 * i), 0.8) * lerp(0.40 + 0.25 * at(t, named[i] - 0.1, 0.4) + 0.35 * foc, 1.0, lit) * (1 - gather) ** 0.6
+        if a <= 0.01:
+            continue
+        r = rect(i, gather, foc)
+        px = cam(fig, 0, 0, 2.95, rect=r, zorder=1)
+        f(px, lam, a, t, ph) if f is p_sky else f(px, lam, a, t)
+        if gather < 0.3:
+            ax.text(16 * (r[0] + r[2] / 2), 9 * r[1] - 0.08, name, color=mix(WHITE, YELLOW, foc), fontsize=22, ha='center', va='top', alpha=a * (1 - 3 * gather))
+        q = rect(i)
+        fr = max(0.22 * wired, 0.95 * near, 0.95 * foc * float(B.on(3))) * (1 - at(t, B.s(4), 0.7))
+        if fr > 0.02:
+            ax.add_patch(mp.FancyBboxPatch((16 * q[0], 9 * q[1]), 16 * q[2], 9 * q[3], boxstyle='round,pad=0,rounding_size=0.15', fill=False, ec=YELLOW,
+                                           lw=2 + 2.5 * foc * float(B.on(3)), alpha=fr))
+        if wired > 0:                                        # the wire, and what runs along it
+            wx, wy = wire(i, DX(lam))
+            X, Y = partial(wx, wy, wired if t < B.s(4) else 1.0)
+            ax.plot(X, Y, color=YELLOW, lw=2.2, alpha=0.42 * min(1.0, wired * 3), zorder=2)
+            if t > cue(B, 2, 'wired') + 0.8:
+                g = (0.55 * t + 0.29 * i) % 1.0
+                X, Y = partial(wx, wy, g)
+                glowdot(ax, X[-1], Y[-1], YELLOW, wired * math.sin(math.pi * g) ** 0.5, ms=7, r=2, zorder=6)
+    d = at(t, B.s(2), 0.8) * (1 - at(t, B.s(4), 0.7))
+    if d > 0:                                                # the dial
+        ax.plot([DX(0), DX(8.4)], [RAIL] * 2, color=GREY, lw=3.4, alpha=d, solid_capstyle='round', zorder=3)
+        ax.plot([DX(0), DX(EDGE)], [RAIL] * 2, color=YELLOW, lw=5.5, alpha=0.85 * d, solid_capstyle='round', zorder=3)
+        ax.plot([DX(EDGE)] * 2, [RAIL - 0.27, RAIL + 0.27], color=YELLOW, lw=3.4, alpha=d, zorder=3)
+        ed = d * at(t, B.s(3) + 0.1, 0.6)
+        lab = 1.62
+        h = d * at(t, cue(B, 3, 'one half') - 0.2, 0.5)
+        if ed > 0:
+            ax.add_patch(mp.Rectangle((DX(EDGE) + 0.66, lab - 0.27), 1.62 + 0.85 * h, 0.54, color=BG, alpha=ed, lw=0, zorder=7.5))
+        ax.text(DX(EDGE) + 0.74, lab, 'the edge', color=YELLOW, fontsize=26, ha='left', va='center', alpha=ed, zorder=8)
+        ax.text(DX(EDGE) + 2.48, lab, '½', color=WHITE, fontsize=36, ha='left', va='center', alpha=h, zorder=8)
+        glowdot(ax, DX(lam), RAIL, WHITE, d, ms=17 + 8 * near, r=4, zorder=7)
+
+
+NAMES = (('zeros', BLUE, 'about zeros'), ('sums', TEAL, 'about sums'), ('powers', GOLD, 'about powers'), ('ranks', GREEN, 'about ranks'))
+ROW_S = [-6.4 + 1.6 * i for i in range(9)]                    # where the nine places sit on the beam
+
+
+def beam(ax, t, B):
+    """One object, seen from six sides, is one dial; the dial of five steps into a row, one for each prime; a beam comes in under them."""
+    t0, tp, ts, tb = cue(B, 4, 'one object'), cue(B, 4, 'one of these'), cue(B, 4, 'strangers'), cue(B, 4, 'and still')
+    tl, tm = cue(B, 4, 'Whatever'), cue(B, 4, 'is made up')
+    if t < t0 - 0.2:
+        return
+    leave = at(t, B.s(7) - 0.1, 0.9)
+    if leave >= 1:
+        return
+    a = 1 - leave
+    D = curve_dials()[:8] + [('$\\infty$', None)]
+    up, small = at(t, B.s(5) - 0.2, 1.0), at(t, B.s(6) - 0.2, 1.1)
+    yb = lerp(lerp(4.9, 6.35, up), 7.25, small)               # the height of the dials
+    dim = lerp(1.0, 0.40, small)
+    # the tilt: one place gives, the others make it up; then each proof puts its weight on, and it comes level again
+    push = at(t, tl - 0.15, 0.9) - at(t, tm - 0.15, 1.5)
+    push += 0.35 * math.sin(4.2 * (t - tb - 0.6)) * math.exp(-1.5 * max(0.0, t - tb - 0.6)) * at(t, tb + 0.5, 0.2)
+    knocks = []
+    for i, (nm, c, f) in enumerate(NAMES):
+        u = t - cue(B, 5, f) - 0.75
+        k = ease(u / 0.25) * (1 - ease((u - 0.3) / 0.6))
+        knocks.append(k)
+        push += (0.8, 0.45, -0.45, -0.8)[i] * k
+    th, L = 0.10 * push, 7.0
+    P = lambda s, h=0.0: (8 + s * math.cos(th) - h * math.sin(th), yb - 1.05 + s * math.sin(th) + h * math.cos(th))
+    row = at(t, tb - 0.1, 0.8) * a * dim
+    if row > 0:                                              # the beam
+        lo = 0.9 * (1 - at(t, tb - 0.1, 0.8))
+        (x0, y0), (x1, y1) = P(-L), P(L)
+        glow(ax, [x0, x1], [y0 - lo, y1 - lo], WHITE, row, lw=3.6, r=2)
+        ax.add_patch(mp.Polygon([(7.45, yb - 2.1 - lo), (8.55, yb - 2.1 - lo), (8, yb - 1.08 - lo)], closed=True, color=GREY, alpha=row))
+    # the one dial, and then all of them
+    big = at(t, t0 + 0.7, 1.2)
+    go = at(t, tp - 0.35, 1.0)
+    for i, (p, ap) in enumerate(D):
+        s = ROW_S[i]
+        q = big if i == 1 else at(t, tp + 0.35 + 0.13 * abs(i - 1), 0.6)
+        if q <= 0:
+            continue
+        x, y = P(s, 0.95)
+        R = 0.62
+        if i == 1:                                           # five was the dial of the six pictures
+            x, y, R = lerp(8.0, x, go), lerp(4.77, y, go), lerp(1.75, R, go)
+        else:
+            x, y = lerp(P(ROW_S[1], 0.95)[0], x, ease_out(q)), y
+        u = np.linspace(0, 2 * math.pi, 90)
+        glow(ax, x + R * np.cos(u), y + R * np.sin(u), YELLOW, a * dim * q, lw=lerp(3.6, 2.2, go) if i == 1 else 2.2, r=2 if i == 1 and go < 1 else 0)
+        if ap is not None:                                   # they start on the edge, and each goes to its own setting in its own time
+            own = math.acos(ap / (2 * math.sqrt(p)))
+            v = at(t, ts - 0.1 + 0.26 * ((5 * i) % 8), 0.9)
+            ang = lerp(math.acos(lam_at(t, B) / EDGE) if t < B.s(7) and abs(lam_at(t, B)) < EDGE else 0.0, own, at(t, ts, 1.0)) if i == 1 else lerp(0.0, own, v)
             for sg, c in ((1, GOLD), (-1, BLUE)):
-                glowdot(ax, x0 + R * math.cos(ang), yc + sg * R * math.sin(ang), c, col, ms=13, r=3, zorder=8)
-            ax.plot([x0, x0], [yc - R, yc + R], color=YELLOW, lw=1.2, alpha=0.5 * col, zorder=7)
-            ax.text(x0, yc, '½', color=WHITE, fontsize=26, ha='center', va='center', alpha=col, zorder=9)
+                glowdot(ax, x + R * math.cos(ang), y + sg * R * math.sin(ang), c, a * dim * q, ms=lerp(17, 9, go) if i == 1 else 9, r=2)
+        ax.text(x, y, str(p), color=WHITE, fontsize=lerp(40, 22, go) if i == 1 else 22, ha='center', va='center', alpha=a * dim * (go if i == 1 else q))
+    # what a step loses at one place is made up, there or at others: weights under the beam, infinity among the places
+    off = 1 - at(t, B.s(5) - 0.3, 0.7)
+    g1, g2, g3 = at(t, tl - 0.15, 0.8) * off, at(t, tm - 0.1, 0.8) * off, at(t, cue(B, 4, 'or somewhere') - 0.15, 0.8) * off
+    for s, h, g_, c, w in ((-3.2, 0.62, g1, RED, 0.62), (-3.2, 0.14, g2, GREEN, 0.40), (1.6, 0.20, g3, GREEN, 0.62), (6.4, 0.28, g3, GREEN, 0.62)):
+        if g_ > 0:
+            x, y = P(s)
+            ax.add_patch(mp.Rectangle((x - w / 2, y - 0.08 - 2.0 * h * g_), w, 2.0 * h * g_, color=c, alpha=0.9 * row, lw=0, zorder=3 + (c == GREEN)))
+    ax.text(15.4, 1.0, 'schematic', color=GREY, fontsize=20, ha='right', va='center', alpha=0.9 * g1)
+    # the four proofs come up to the beam; each knocks it, and it comes level
+    st = 1 - small
+    tn, tq, tw = cue(B, 5, 'Nobody'), cue(B, 5, 'with many'), cue(B, 5, 'and still a claim')
+    for i, (nm, c, f) in enumerate(NAMES):
+        q = at(t, cue(B, 5, f) - 0.1, 0.85) * st
+        if q <= 0:
+            continue
+        s = (-4.8, -1.6, 1.6, 4.8)[i]
+        x, y = P(s)
+        yn = lerp(2.4, yb - 2.35, ease_out(q))
+        ok = at(t, tq + 0.28 * i, 0.4)                       # proved, each on its own
+        glow(ax, [x - 0.8, x + 0.8], [yn - 0.36] * 2, GREEN, ok * st, lw=3, r=2)
+        ax.text(x, yn, nm, color=c, fontsize=30, ha='center', va='center', alpha=q)
+        arrow(ax, x, yn + 0.38, x, y - 0.12, a=q, color=c, lw=2.6 + 3 * knocks[i], head=18)
+        j = at(t, tn + 0.15 * i, 1.0) * st                   # and the one statement they would all be cases of
+        if j > 0:
+            X, Y = partial([x, lerp(x, 8, 0.72)], [yn - 0.50, 2.12], j)
+            ax.plot(X, Y, color=GREY, lw=2.4, ls=(-14 * t, (4, 4)), alpha=0.9 * j, zorder=2)
+    f = at(t, tn + 0.5, 0.7) * st
+    if f > 0:
+        r_ = at(t, tw - 0.1, 0.5)
+        ax.add_patch(mp.FancyBboxPatch((4.35, 1.10), 7.3, 0.98, boxstyle='round,pad=0,rounding_size=0.18', fc=mix(BG, RED, 0.10 * r_), ec=mix(GREY, RED, r_), lw=2.8,
+                                       ls=(-10 * t, (5, 4)), alpha=f, zorder=3))
+        ax.text(8, 1.58, 'one theorem: not yet written', color=GREY, fontsize=26, ha='center', va='center', alpha=f * (1 - r_), zorder=4)
+        ax.text(8, 1.58, 'proved in parts; as a whole, a claim', color=WHITE, fontsize=26, ha='center', va='center', alpha=f * r_, zorder=4)
+
+
+# ------------------------------------------------------------------------------------------------------------ what is open
+
+WX, WY, WR = (2.30, 6.10, 9.90, 13.70), 3.62, 1.36             # the four windows under the beam
+
+
+def w_note(ax, x, y, a, t, clip):
+    """The first odd wave of the table, sounding; on the window's rim, which is the edge, the settings of its dials, prime after prime."""
+    d = euler.D()
+    g = d['wave'] * math.cos(3.2 * t)
+    im = euler.wave_cmap()(np.clip(0.5 + 0.5 * np.sign(g) * np.abs(g) ** 0.75, 0, 1))
+    im[..., 3] = a
+    h = ax.imshow(im, extent=(x - 3.1, x + 3.1, y - 1.40, y + 1.55), origin='lower', interpolation='bilinear', zorder=2, aspect='auto')
+    h.set_clip_path(clip)
+    ps = [int(p) for p in primes_upto(97)]
+    u = (t * 1.5) % len(ps)
+    k, v = int(u), ease((u - int(u)) / 0.6)
+    ang = [math.acos(max(-1, min(1, float(d['cn'][ps[j % len(ps)] - 1]) / 2))) for j in (k, k + 1)]
+    z = lerp(ang[0], ang[1], v)
+    for sg, c in ((1, GOLD), (-1, BLUE)):
+        glowdot(ax, x + WR * math.cos(z), y + sg * WR * math.sin(z), c, a, ms=13, r=2, zorder=8)
+
+
+def w_gap(ax, x, y, a, t, clip):
+    """Two levels: the even state, and the lowest thing that moves."""
+    h = 0.62 + 0.30 * math.sin(1.1 * t)
+    u = np.linspace(-1, 1, 80)
+    w = 1.02
+    glow(ax, x + w * u, 0 * u + y - 0.62, GREEN, a, lw=4, r=2, zorder=4)
+    glow(ax, x + w * u, y - 0.62 + h + 0.09 * np.sin(9 * u) * math.cos(6 * t) * np.cos(math.pi * u / 2), GOLD, a, lw=3.4, r=2, zorder=4)
+    if h > 0.42:
+        ax.annotate('', (x + 0.55, y - 0.62 + h - 0.06), (x + 0.55, y - 0.56), arrowprops=dict(arrowstyle='<->', color=WHITE, lw=2.4, alpha=a, shrinkA=0, shrinkB=0), zorder=5)
+
+
+def w_eight(ax, x, y, a, t, clip):
+    """E8's 240 shortest vectors in its Coxeter plane, and nothing drawn outside it but a ring."""
+    c, s = math.cos(0.45 * t), math.sin(0.45 * t)
+    P = euler.D()['rose'] @ np.array([[c, s], [-s, c]])
+    ax.scatter(x + 0.82 * P[:, 0], y + 0.82 * P[:, 1], s=9, color=GOLD, alpha=a, linewidths=0, zorder=4)
+    g = (0.45 * t) % 1.0
+    u = np.linspace(0, 2 * math.pi, 80)
+    r = lerp(0.86, WR, g)
+    ax.plot(x + r * np.cos(u), y + r * np.sin(u), color=WHITE, lw=2, ls=(0, (2, 3)), alpha=0.8 * a * math.sin(math.pi * g), zorder=3)
+
+
+def w_swirl(ax, x, y, a, t, clip):
+    """A swirl drawn in and round."""
+    v = np.linspace(0, 1, 60)
+    for j in range(5):
+        g = (0.30 * t + j / 5) % 1.0
+        r = 1.30 * (1 - g) * np.exp(-1.1 * v) + 0.04
+        th = 2 * math.pi * j / 5 * 1.7 + 4.2 * v + 2.4 / (0.35 + 1 - g) + 0.8 * t
+        ax.plot(x + r * np.cos(th), y + r * np.sin(th), color=mix(BLUE, PINK, g), lw=3.0, alpha=a * math.sin(math.pi * min(1.0, 1.15 * g)) ** 0.7 if g < 0.87 else 0.0,
+                solid_capstyle='round', zorder=4)
+    glowdot(ax, x, y, RED, a, ms=8 + 4 * math.sin(5 * t), r=3, zorder=5)
+
+
+OPEN = ((w_note, 'every note?', 'Is every'), (w_gap, 'the gap?', 'Does the gap'), (w_eight, 'beyond eight?', 'What is the'), (w_swirl, 'fluids: claimed', 'And will'))
+
+
+def windows(ax, t, B):
+    if t < B.s(6) or t > B.s(7) + 0.9:
+        return
+    a = 1 - at(t, B.s(7) - 0.1, 0.7)
+    ts = [cue(B, 6, f) for *_, f in OPEN]
+    beam_y = 7.25 - 1.05
+    for i, (f, name, _) in enumerate(OPEN):
+        rim = at(t, B.s(6) + 0.5 + 0.35 * i, 0.7) * a        # four empty windows hang from the beam; each lights when it is asked about
+        q = at(t, ts[i] - 0.1, 0.5) * a
+        foc = q * (1 - (at(t, ts[i + 1] - 0.1, 0.5) if i < 3 else 0.0))
+        if rim <= 0:
+            continue
+        x = WX[i]
+        X, Y = partial([x, x], [beam_y, WY + WR], rim)
+        ax.plot(X, Y, color=RED, lw=2.2, ls=(0, (4, 3)), alpha=0.7 * rim, zorder=2)
+        clip = mp.Circle((x, WY), WR, fc='#10131c', ec='none', alpha=rim, zorder=1.5)
+        ax.add_patch(clip)
+        ax.add_patch(mp.Circle((x, WY), WR, fill=False, ec=RED, lw=2.4 + 2.2 * foc, ls=(-9 * t, (5, 3)), alpha=rim * (0.55 + 0.45 * foc), zorder=6))
+        if q > 0:
+            f(ax, x, WY, q * (0.5 + 0.5 * foc), t, clip)
+            ax.text(x, WY - WR - 0.42, name, color=WHITE, fontsize=26, ha='center', va='center', alpha=q * (0.6 + 0.4 * foc))
+    ax.set_xlim(0, 16)
+    ax.set_ylim(0, 9)
+
+
+# ------------------------------------------------------------------------------------------------------------ the tree
+
+ROOT = (8.0, 2.52)
+NM = ('Riemann', 'abc', 'Beal', 'ranks', None, 'Yang–Mills', 'fluids', None)        # the six pictures of the first part
+
+
+def tree(ax, t, B):
+    """The dials and the windows shrink to dots, the dots are the tips of the tree of the opening; it grows downward, from the tips to one root."""
+    if t < B.s(7) - 0.1:
+        return
+    tk, to, tr, th_ = cue(B, 7, 'half a'), cue(B, 7, 'It was one'), cue(B, 8, 'a trunk'), cue(B, 8, 'And this')
+    x0, y0 = ROOT
+    T = [(x0 + 1.02 * x, y0 + 1.02 * y) for _, x, y, _ in TIPS]
+    src = [(8 + s, 7.15) for s in ROW_S] + [(x, WY) for x in WX]
+    names = at(t, tr - 0.3, 0.8)
+    for k, (sx, sy) in enumerate(src):                       # thirteen lights on their way to the eight tips
+        i = (3 * k) % 8
+        u = at(t, B.s(7) + 0.1 + 0.05 * k, 1.5)
+        f = at(t, B.s(7) - 0.1, 0.4) * (1 - at(t, tk + 0.3 + 0.03 * k, 0.6))
+        glowdot(ax, lerp(sx, T[i][0], u), lerp(sy, T[i][1], u) + 0.9 * math.sin(math.pi * u) * (1 if k % 2 else -0.4), mix(YELLOW, TCOL[i], u), f, ms=13, r=3)
+    grow = at(t, to - 0.2, 1.7)                              # from every tip a little of its branch, and at last the rest of the way down
+    stub = at(t, tk + 0.4, 1.2)
+    for bx, by, st, i, trunk in branches():
+        X, Y = x0 + 1.02 * bx, y0 + 1.02 * by
+        if trunk:
+            q = 0.22 * stub + 0.78 * grow
+            X, Y = X[::-1], Y[::-1]
+        else:
+            q = at(t, to + 0.5 + 0.9 * (1 - st), 0.9)
+        if q <= 0:
+            continue
+        x, y = partial(X, Y, q)
+        ax.plot(x, y, color=TCOL[i], lw=3.2 if trunk else 1.3, alpha=0.88 if trunk else 0.42, solid_capstyle='round', zorder=2)
+    for i, (kind, x, y, r) in enumerate(TIPS):               # the creatures of the opening
+        q = ease((t - tk - 0.12 * i) / 1.3)
+        fade = 1 - names
+        if q > 0 and fade > 0:
+            draw_creature(ax, kind, x0 + 1.12 * x, y0 + 1.10 * y + 0.22, 0.9 * r, q, TCOL[i], fade, spin=0.14 * math.sin(1.6 * t + i))
+    if t < B.s(8) - 0.2:
+        return
+    # the trunk is the dial; light runs up from it, and where it arrives there is a proof
+    col = at(t, tr - 0.2, 1.0)
+    run = (t - tr - 0.5) / 1.5
+    for bx, by, st, i, trunk in branches():
+        if not trunk or run <= 0:
+            continue
+        for n in range(8):
+            g = run - 0.10 * ((3 * i) % 8) - 1.0 * n
+            if 0 < g < 1.15:
+                X, Y = partial(x0 + 1.02 * bx, y0 + 1.02 * by, min(1.0, g))
+                tail = max(0, len(X) - 9)
+                glow(ax, X[tail:], Y[tail:], mix(TCOL[i], WHITE, 0.5), 1 - ease((g - 0.95) / 0.2), lw=5, r=2, zorder=4)
+        if NM[i]:
+            q = at(t, tr + 0.5 + 1.5 * (0.10 * ((3 * i) % 8) + 0.85), 0.5)
+            tx, ty = T[i]
+            ha = 'right' if i == 0 else 'left' if i in (5, 6) else 'center'
+            dx = {'right': -0.18, 'left': 0.18, 'center': 0.0}[ha]
+            ax.text(tx + dx, ty + (0.0 if ha != 'center' else 0.36), NM[i], color=RED if NM[i] == 'fluids' else WHITE, fontsize=24, ha=ha, va='center', alpha=q)
+    if col > 0:
+        R, yc = 0.95 * lerp(0.2, 1.0, col), 1.62
+        u = np.linspace(0, 2 * math.pi, 90)
+        beatn = math.exp(-3.0 * ((run % 1.0) if run > 0 else 1.0))
+        ax.add_patch(mp.Circle((x0, yc), R, color=BG, alpha=col, zorder=6))
+        glow(ax, x0 + R * np.cos(u), yc + R * np.sin(u), YELLOW, col, lw=3 + 2.5 * beatn, r=3, zorder=7)
+        ang = math.acos(max(-1, min(1, lam_at(t, B) / EDGE)))
+        for sg, c in ((1, GOLD), (-1, BLUE)):
+            glowdot(ax, x0 + R * math.cos(ang), yc + sg * R * math.sin(ang), c, col, ms=14, r=3, zorder=8)
+        ax.plot([x0, x0], [yc - R, yc + R], color=YELLOW, lw=1.2, alpha=0.5 * col, zorder=7)
+        ax.text(x0, yc, '½', color=WHITE, fontsize=28, ha='center', va='center', alpha=col, zorder=9)
+
+
+def draw(fig, t, B):
+    fig.patch.set_facecolor(BG)
+    ax = cam(fig)
+    last_picture(ax, t)
+    six_pictures(fig, ax, t, B)
+    txt(ax, 8, 1.35, 'one proof, or many?', at(t, 1.7, 0.7) * (1 - at(t, B.e(1) - 0.7, 0.6)), size=32, color=YELLOW, ha='center')
+    beam(ax, t, B)
+    windows(ax, t, B)
+    tree(ax, t, B)

@@ -6,12 +6,15 @@ started). Narration is macOS `say`; frames are matplotlib (Sage's Python); ffmpe
 
 Run with Sage's Python:  /usr/local/bin/sage -python scripts/explainer/video2d.py <workdir> <scene numbers…>
 """
-import hashlib, json, os, subprocess, textwrap
+import functools, hashlib, json, os, subprocess, textwrap
 from multiprocessing import get_context
 
 FPS, W, H = int(os.environ.get('EXPLAINER_FPS', 30)), 1280, 720
 DPI = int(os.environ.get('EXPLAINER_DPI', 150))    # figure is 12.8 x 7.2 in: 150 gives 1920 x 1080, 100 gives 1280 x 720
-VOICE, RATE = 'Samantha', 165
+# 'siri': the Mac's own system voice, which `say` uses when no voice is named. It must be set to Siri (System Settings, Accessibility, Spoken Content,
+# System Voice); Siri voices are in no list and have no name for `say -v`. Any other value is a name from `say -v '?'`, for instance Samantha.
+VOICE = os.environ.get('EXPLAINER_VOICE', 'siri')
+RATE, GAIN = (190, 4.0) if VOICE == 'siri' else (165, 0.0)      # words a minute, and decibels: Siri is slower and quieter
 GAP, TAIL = 0.45, 1.0          # silence after each beat, and at the end of a scene
 FADE = 0.4                     # every section fades in from and out to the background over this many seconds
 CAPTIONS = True                # burned-in captions (the 2D cut); the animated cut uses a subtitle track instead
@@ -86,17 +89,109 @@ def beat(b):
     return b[0], float(b[1]) if len(b) > 1 else 0.0, b[2] if len(b) > 2 else b[0]
 
 
+def _clip(work, said):
+    return f'{work}/voice/' + hashlib.sha1(f'{VOICE}|{RATE}|{said}'.encode()).hexdigest()[:16] + '.wav'
+
+
+def align(path, said):
+    """Where the words fall: knots (place in the text, seconds), found by matching the text's stops with the pauses in the recording. Between two
+    knots the letters run evenly. Kept beside the clip as json."""
+    import wave
+    import numpy as np
+    with wave.open(path) as w:
+        fs = w.getframerate()
+        x = np.abs(np.frombuffer(w.readframes(w.getnframes()), '<i2').astype(float))
+    n = fs // 100
+    e = x[:len(x) // n * n].reshape(-1, n).mean(1)
+    loud = e > 0.012 * np.percentile(e, 95) + 4
+    on = np.nonzero(loud)[0]
+    t0, t1 = on[0] / 100, (on[-1] + 1) / 100
+    gaps, k = [], on[0]
+    while k < on[-1]:                                             # pauses of at least 0.08 s
+        if loud[k]:
+            k += 1
+            continue
+        j = k
+        while not loud[j]:
+            j += 1
+        if j - k >= 8:
+            gaps.append((k / 100, j / 100))
+        k = j
+    stops = [(k + 1, k + 2, 1.0 if c in '.?!' else 0.6 if c in ':;' else 0.3) for k, c in enumerate(said[:-2]) if c in '.?!:;,' and said[k + 1] == ' ']
+    rate = (t1 - t0 - sum(b - a for a, b in gaps if b - a > 0.15)) / max(1, len(said))         # seconds a letter
+    S = [(0, 0, 0.0)] + stops + [(len(said), len(said), 0.0)]
+    P = [(t0, t0)] + gaps + [(t1, t1)]
+    N, M = len(S), len(P)
+    skip_s = lambda a, b: sum(1.2 * S[i][2] ** 2 for i in range(a + 1, b))
+    skip_p = lambda a, b: sum(min(1.0, 2.0 * max(0.0, P[j][1] - P[j][0] - 0.10)) for j in range(a + 1, b))
+    best, back = {(0, 0): 0.0}, {}
+    for i in range(1, N):
+        for j in range(1, M):
+            if (i == N - 1) != (j == M - 1):
+                continue
+            c = None
+            for a in range(max(0, i - 6), i):
+                for b in range(max(0, j - 9), j):
+                    if (a, b) not in best:
+                        continue
+                    inside = sum(P[q][1] - P[q][0] for q in range(b + 1, j) if P[q][1] - P[q][0] > 0.15)
+                    drift = abs(P[j][0] - P[b][1] - inside - rate * (S[i][0] - S[a][1]))
+                    want = 0.12 + 0.35 * S[i][2]
+                    fit = 0.0 if i == N - 1 else 0.6 * abs(P[j][1] - P[j][0] - want)
+                    v = best[a, b] + 1.1 * drift + fit + skip_s(a, i) + skip_p(b, j)
+                    if c is None or v < c[0]:
+                        c = (v, a, b)
+            if c:
+                best[i, j], back[i, j] = c[0], c[1:]
+    knots, at = [], (N - 1, M - 1)
+    if at not in best:
+        return [(0, t0), (len(said), t1)]
+    while at != (0, 0):
+        i, j = at
+        knots += [(S[i][1], P[j][1]), (S[i][0], P[j][0])] if i < N - 1 else [(len(said), t1)]
+        at = back[at]
+    return [(0, t0)] + knots[::-1]
+
+
+@functools.lru_cache(maxsize=None)
+def _knots(work, said):
+    try:
+        with open(_clip(work, said)[:-4] + '.json') as fh:
+            return tuple(map(tuple, json.load(fh)))
+    except OSError:
+        return None
+
+
+def cue(B, beats, i, frag):
+    """The moment (seconds) the voice says `frag` in beat i. `beats` is the section's BEATS."""
+    _, pause, said = beat(beats[i])
+    at = said.index(frag)
+    K = _knots(os.environ.get('EXPLAINER_WORK', ''), said)
+    if not K:
+        return B.s(i) + (B.e(i) - B.s(i) - GAP - pause) * at / len(said)
+    for (a, ta), (b, tb) in zip(K, K[1:]):
+        if a <= at < b:
+            return B.s(i) + ta + (tb - ta) * (at - a) / (b - a)
+    return B.s(i) + K[-1][1]
+
+
 def voice(beats, work, tag):
     """One audio file per beat, cached by its words; returns (starts, ends, total, wavs)."""
     starts, ends, wavs, t = [], [], [], 0.6
     os.makedirs(f'{work}/voice', exist_ok=True)
     for i, b in enumerate(beats):
         text, pause, said = beat(b)
-        a = f'{work}/voice/' + hashlib.sha1(f'{VOICE}|{RATE}|{said}'.encode()).hexdigest()[:16] + '.aiff'
+        a = _clip(work, said)
         if not os.path.exists(a):
-            tmp = f'{a[:-5]}.{os.getpid()}.aiff'
-            subprocess.run(['say', '-v', VOICE, '-r', str(RATE), '-o', tmp, said], check=True)
+            tmp = f'{a[:-4]}.{os.getpid()}.wav'
+            named = [] if VOICE == 'siri' else ['-v', VOICE]
+            subprocess.run(['say'] + named + ['-r', str(RATE), '--data-format=LEI16@48000', '-o', tmp, said], check=True)
             os.replace(tmp, a)
+        if not os.path.exists(a[:-4] + '.json'):
+            tmp = f'{a[:-4]}.{os.getpid()}.json'
+            with open(tmp, 'w') as fh:
+                json.dump(align(a, said), fh)
+            os.replace(tmp, a[:-4] + '.json')
         d = dur(a) + pause
         starts.append(t)
         ends.append(t + d + GAP)
@@ -119,8 +214,8 @@ def mix(wavs, total, out):
     for k, (a, t0) in enumerate(wavs):
         inputs += ['-i', a]
         ms = int(round(t0 * 1000))
-        filt.append(f'[{k}:a]aresample=48000,aformat=channel_layouts=stereo,adelay={ms}|{ms}[a{k}]')
-    filt.append(''.join(f'[a{k}]' for k in range(len(wavs))) + f'amix=inputs={len(wavs)}:normalize=0,apad,atrim=0:{total:.3f}[out]')
+        filt.append(f'[{k}:a]aresample=48000,aformat=channel_layouts=stereo,volume={GAIN}dB,adelay={ms}|{ms}[a{k}]')
+    filt.append(''.join(f'[a{k}]' for k in range(len(wavs))) + f'amix=inputs={len(wavs)}:normalize=0,alimiter=limit=0.80:level=false,apad,atrim=0:{total:.3f}[out]')
     subprocess.run(['ffmpeg', '-y', '-v', 'error'] + inputs + ['-filter_complex', ';'.join(filt), '-map', '[out]', '-ar', '48000', out],
                    check=True)
 
@@ -212,6 +307,10 @@ def render_scene(modname, scene_name, beats, work, workers=None, captions=None, 
     return out, starts
 
 
+# one channel, as the average of two (a plain `-ac 1` adds them in floating point: 3 dB too loud, and it clips), by Apple's encoder, which overshoots least
+MONO = ['-af', 'pan=mono|c0=0.5*c0+0.5*c1,alimiter=limit=0.84:level=false', '-c:a', 'aac_at']
+
+
 def join(paths, out, titles=None, max_mb=None):
     """Join the sections; `titles` become the video's chapters. With `max_mb` the video is encoded again, in two passes, to fit under
     that size (GitHub takes no file over 100 MB), with the voice in mono."""
@@ -236,4 +335,4 @@ def join(paths, out, titles=None, max_mb=None):
     rate = f'{int(0.97 * max_mb * 8000 / total - audio)}k'
     x264 = ['-c:v', 'libx264', '-preset', 'slow', '-tune', 'animation', '-aq-mode', '3', '-b:v', rate, '-pix_fmt', 'yuv420p', '-passlogfile', out + '.log']
     subprocess.run(base + ['-map', '0:v'] + x264 + ['-pass', '1', '-an', '-sn', '-f', 'null', os.devnull], check=True)
-    subprocess.run(base + streams + x264 + ['-pass', '2', '-c:a', 'aac', '-ac', '1', '-b:a', f'{audio}k', out], check=True)
+    subprocess.run(base + streams + x264 + ['-pass', '2'] + MONO + ['-b:a', f'{audio}k', out], check=True)

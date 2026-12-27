@@ -29,11 +29,15 @@ Claims:
   a root of that hole's horizon equation, no real horizon; the excess is in squares, a^2 - M^2 = g^2 -> HawkingRungs.lean:809 zero_rest_hole (an identity for every point of the line)
 - the zeros of zeta are on the line -> RH.riemann_hypothesis (README). The trace is Hardy's Z(t), computed (mpmath)
 - why those spins and no others: that they are the hole's own levels -> README, claim 4: a claim, open
-Changed from the last cut: the ergosphere, horizons and ring were ellipses with made-up radii and are now Kerr's; the thermometer had a made-up
+Refined (2026-12-26): every picture is timed on its word; the section opens on the dark disc and the pair of roots p3_quadratic leaves, and the pair
+parts along the line into the two roots; a place runs under the curve while the question is asked; pull and resistance are two bars at one place,
+2Mr and r^2 + a^2; the bare ring slides back and is clothed in its horizons again (p3_penrose starts from that hole). Words unchanged.
+Changed from the cut before: the ergosphere, horizons and ring were ellipses with made-up radii and are now Kerr's; the thermometer had a made-up
 scale and is now kappa; "hole of a zero" is now shown as where the over-spun horizons go, with the whole line, and the claim is separated from
 the identity.
 """
 from kit import *
+from engine import cue as word_at
 
 TITLE = 'A quadratic that is a black hole'
 BEATS = [
@@ -62,6 +66,15 @@ SA = math.sqrt(A2)
 EDGE = 2 * math.sqrt(5)
 GRAV = RED                      # what focuses
 FREE = GREEN                    # what lets light out
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice reaches `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    return ease((t - t0) / d)
 
 
 def prepare(work):
@@ -216,8 +229,9 @@ def flashes():
     return seeds, np.array(out), dt
 
 
-def river(ax, X, y0, y1, t, al):
-    """Lanes of flashes aimed outward, all let go together from evenly spaced distances, in the world x of the distance axis X(r)."""
+def river(ax, X, y0, y1, t, al, bright=(1.0, 1.0, 1.0)):
+    """Lanes of flashes aimed outward, all let go together from evenly spaced distances, in the world x of the distance axis X(r).
+    `bright`: how bright the ones that get away, the ones carried in and the ones that hang still are."""
     if al <= 0:
         return
     seeds, tr, dt = flashes()
@@ -235,9 +249,11 @@ def river(ax, X, y0, y1, t, al):
                 continue
             seg = np.append(tr[max(0, k1 - 22):k1 + 1, i], now)
             still = abs(s - 2.5) < 1e-6 or abs(s - 0.5) < 1e-6
-            c = WHITE if still else FREE if (s > 2.5 or s < 0.5) else GRAV
-            ax.plot(X(seg), np.full(len(seg), y), color=c, lw=3.0, alpha=0.45 * f, solid_capstyle='round', zorder=5.4)
-            ax.plot([X(now)], [y], 'o', ms=8.5 if still else 7.5, color=c, alpha=f, mec='none', zorder=5.6)
+            away_ = s > 2.5 or s < 0.5
+            c = WHITE if still else FREE if away_ else GRAV
+            f_ = f * (bright[2] if still else bright[0] if away_ else bright[1])
+            ax.plot(X(seg), np.full(len(seg), y), color=c, lw=3.0, alpha=0.45 * f_, solid_capstyle='round', zorder=5.4)
+            ax.plot([X(now)], [y], 'o', ms=(8.5 + 5 * max(0.0, bright[2] - 1)) if still else 7.5, color=c, alpha=min(1, f_), mec='none', zorder=5.6)
 
 
 # ------------------------------------------------------------------------------------------------------------- the graph
@@ -257,45 +273,51 @@ def dial(ax, x, y, lam, a, r=0.62):
 
 def lam_at(B):
     t = B.t
-    s4, e4, s5 = B.s(4), B.e(4), B.s(5)
-    return keyed(t, [(s4 + 0.8, 6.0), (s4 + 0.72 * (e4 - s4), EDGE), (s5 + 0.1, EDGE), (s5 + 2.6, 3.55)])
+    s5 = B.s(5)
+    return keyed(t, [(cue(B, 4, 'turn the dial'), 6.0), (cue(B, 4, 'the horizons meet') + 0.3, EDGE), (s5 + 0.1, EDGE), (s5 + 2.6, 3.55)])
 
 
 def spin2_at(B):
     """The spin squared in the tilted graph: taken away and given back in beat 2."""
     t = B.t
-    s, e = B.s(2), B.e(2)
-    L = e - s
-    return keyed(t, [(s + 0.70 * L, A2), (s + 0.84 * L, 0.0), (s + 0.90 * L, 0.0), (e - 0.05, A2)])
+    c = cue(B, 2, 'Take the spin')
+    return keyed(t, [(c + 0.2, A2), (cue(B, 2, 'falls into') + 0.3, 0.0), (B.e(2) - 1.1, 0.0), (B.e(2) - 0.05, A2)])
 
 
 def draw(fig, t, B):
     fig.patch.set_facecolor(BG)
     ax = cam(fig)
-    heading(ax, 'The same curve is a black hole', B.win(0, 0))
-    if t < B.s(5) + 4.6:
+    heading(ax, 'The same curve is a black hole', B.win(0, 0) * at(t, 1.6, 0.6))
+    if t < lost(B) + 1.7:
         act_one(fig, ax, t, B)
-    if t >= B.s(5) + 4.6 and t < B.s(7) + 1.4:
+    if t >= lost(B) + 1.7 and t < B.s(7) + 1.4:
         act_corner(fig, ax, t, B)
     if t > B.s(7) - 0.2:
         act_zeros(fig, ax, t, B)
 
 
+def lost(B):
+    """When the picture of the bare ring gives way to the lost crossings."""
+    return cue(B, 5, 'But the') - 0.3
+
+
 def act_one(fig, ax, t, B):
     s1, s2, s3, s5 = B.s(1), B.s(2), B.s(3), B.s(5)
+    cut, tilt = cue(B, 0, 'Cut both'), cue(B, 2, 'Tilt the') + 0.1
     lam = lam_at(B) if B.on(4) else 6.0
     M = lam / 4
     a2 = spin2_at(B) if B.on(2) and not B.on(3) else A2
     out = 1.0
-    away = 1 - ease((t - (s5 + 2.9)) / 0.9)                                 # what does not go on into the corner picture
-    back = ease((t - (s5 + 3.0)) / 1.6)
-    s = keyed(t, [(B.s(0) + 4.3, 1.0), (B.s(0) + 6.6, 2.0)])               # x = s r
-    w = keyed(t, [(s2 + 0.9, 0.0), (s2 + 3.2, 1.0), (s5 + 3.0, 1.0), (s5 + 4.6, 0.0)])          # the tilt, and back
-    x0, y0, sx, sy, rmax = keyed(t, [(B.s(0) + 4.3, (1.5, 3.4, 13.0 / 6.4, 0.72, 6.4)), (B.s(0) + 6.6, (1.5, 3.4, 13.0 / 3.75, 1.02, 3.75)),
+    c5 = lost(B)
+    away = 1 - ease((t - c5) / 0.9)                                 # what does not go on into the corner picture
+    back = ease((t - c5 - 0.1) / 1.6)
+    s = keyed(t, [(cut + 0.1, 1.0), (cut + 2.0, 2.0)])               # x = s r
+    w = keyed(t, [(tilt, 0.0), (tilt + 2.2, 1.0), (c5 + 0.1, 1.0), (c5 + 1.7, 0.0)])          # the tilt, and back
+    x0, y0, sx, sy, rmax = keyed(t, [(cut + 0.1, (1.5, 3.4, 13.0 / 6.4, 0.72, 6.4)), (cut + 2.0, (1.5, 3.4, 13.0 / 3.75, 1.02, 3.75)),
                                      (s1 - 0.3, (1.5, 3.4, 13.0 / 3.75, 1.02, 3.75)), (s1 + 1.0, (1.5, 4.7, 13.0 / 3.75, 0.85, 3.75)),
-                                     (s2 + 0.9, (1.5, 4.7, 13.0 / 3.75, 0.85, 3.75)), (s2 + 3.2, (1.5, 1.35, 13.0 / 3.75, 0.56, 3.75)),
+                                     (tilt, (1.5, 4.7, 13.0 / 3.75, 0.85, 3.75)), (tilt + 2.2, (1.5, 1.35, 13.0 / 3.75, 0.56, 3.75)),
                                      (s3, (1.5, 1.35, 13.0 / 3.75, 0.56, 3.75)), (s3 + 1.8, (0.9, 1.7, 1.42, 0.43, 3.75)),
-                                     (s5 + 3.0, (0.9, 1.7, 1.42, 0.43, 3.75)), (s5 + 4.6, (3.26, 3.0, 2.6, 2.6, 2.6))])
+                                     (c5 + 0.1, (0.9, 1.7, 1.42, 0.43, 3.75)), (c5 + 1.7, (3.26, 3.0, 2.6, 2.6, 2.6))])
     X = lambda r: x0 + sx * np.asarray(r, float)
     r = np.linspace(0, rmax, 500)
     val = ((s * r) ** 2 - 6.0 * s * r + 5.0) / s ** 2 if not B.on(2) else r * r - 2 * M * r + a2
@@ -306,8 +328,8 @@ def act_one(fig, ax, t, B):
     b1 = B.a(1, 1.0)
     small = ease((t - s3) / 1.8) * (1 - back)
     # floor
-    ax.plot([X(0), X(rmax) + 0.2], [y0, y0], color=GREY if w < 0.5 else DIM, lw=2, alpha=out, zorder=2)
-    ax.plot([X(0), X(0)], [y0 - 0.12, y0 + (top - y0) * (0.0 + 0.0)], color=DIM, lw=1.5, alpha=out)
+    ax.plot([X(0), X(rmax) + 0.2], [y0, y0], color=GREY if w < 0.5 else DIM, lw=2, alpha=out * at(t, 1.2, 0.8), zorder=2)
+    ax.plot([X(0), X(0)], [y0 - 0.12, y0], color=DIM, lw=1.5, alpha=out * at(t, 1.2, 0.8))
     # shading: where the bowl is above the line light gets away, where the line is above it is carried in
     if b1 > 0:
         ax.fill_between(X(r), np.minimum(Yc, top), Yl, where=(Yc >= Yl) & (Yl <= top), color=FREE, alpha=0.13 * b1 * away, lw=0, zorder=1)
@@ -315,9 +337,10 @@ def act_one(fig, ax, t, B):
     # the line and the curve
     if w > 0:
         glow(ax, X(r), Yl, GRAV, a=out * ease(w * 2), lw=3.2 - 0.6 * small, r=2)
-    cx_, cy_ = partial(X(r)[vis], Yc[vis], B.q(0, 0.1, 2.0))
-    glow(ax, cx_, cy_, mix(WHITE, FREE, ease(w)), a=out * B.a(0, 0.4), lw=4 - 1.0 * small, r=3)
-    formula(ax, 8.0, 7.2, [(r'$x^2$', WHITE), (r'$\,-\,6x$', WHITE), (r'$\,+\,5$', WHITE)], a=B.a(0, 0.8) * (1 - ease((t - B.s(0) - 4.2) / 0.8)), size=40)
+    cx_, cy_ = partial(X(r)[vis], Yc[vis], at(t, 1.7, 2.0))
+    glow(ax, cx_, cy_, mix(WHITE, FREE, ease(w)), a=out * at(t, 1.7, 0.4), lw=4 - 1.0 * small, r=3)
+    formula(ax, 8.0, 7.2, [(r'$x^2$', WHITE), (r'$\,-\,6x$', WHITE), (r'$\,+\,5$', WHITE)], a=at(t, 1.4, 0.7) * (1 - at(t, cut, 0.6)), size=42)
+    opening(ax, t, X(5.0), X(1.0), y0)
     # the crossings
     d = (3.0 ** 2 - 5.0) if not B.on(2) else None
     if not B.on(2):
@@ -329,57 +352,78 @@ def act_one(fig, ax, t, B):
         for rr, c, nm in ((hz[0], GOLD, 'outer'), (hz[1], BLUE, 'inner')):
             yy = y0 + sy * 2 * M * rr * w
             near = math.exp(-((hz[0] - hz[1]) / 0.12) ** 2)                     # at the edge the two are one, on the mirror
-            pop = B.q(0, 2.2 if c == BLUE else 2.7, 0.5)
-            glowdot(ax, X(rr), yy, mix(c, YELLOW, near), out * pop, ms=14 - 3 * small + 3 * near)
+            pop = float(t >= 2.4)
+            glowdot(ax, X(rr), yy, mix(c, YELLOW, near), out * pop, ms=14 - 3 * small + 3 * near + 8 * math.exp(-((t - cue(B, 0, 'its two roots') - (0.1 if c == BLUE else 0.45)) / 0.22) ** 2))
             if w > 0.02 or b1 > 0:
                 ax.plot([X(rr)] * 2, [y0, yy], color=c, lw=1.6, ls=(0, (4, 4)), alpha=0.7 * out, zorder=2)
     if s < 2 or t < s1 + 0.5:
         k = 1 - ease((t - s1) / 0.5)
         lab = lambda v: f'{v:.1f}' if abs(v - round(v)) > 0.04 else f'{v:.0f}'
         for rr, c in ((hz[0], GOLD), (hz[1], BLUE)):
-            txt(ax, X(rr), y0 - 0.5, lab(rr), B.q(0, 2.7, 0.6) * k, size=28, color=c, ha='center')
-        txt(ax, X(rmax), y0 - 0.45, 'distance from the centre', ease((t - B.s(0) - 5.8) / 1.0) * k, size=22, color=GREY, ha='right')
+            txt(ax, X(rr), y0 - 0.5, lab(rr), at(t, cue(B, 0, 'its two roots') - 0.1, 0.5) * k, size=30, color=c, ha='center')
+        # the two distances, measured out from the centre
+        td = cue(B, 0, 'two distances') - 0.1
+        ka = at(t, td, 0.5) * k
+        if ka > 0:
+            glowdot(ax, X(0), y0, WHITE, ka, ms=12)
+            txt(ax, X(0), y0 - 0.5, 'centre', ka, size=24, ha='center')
+            for rr, c, yy, d in ((hz[1], BLUE, y0 - 1.05, 0.0), (hz[0], GOLD, y0 - 1.35, 0.25)):
+                g = at(t, td + d, 1.9)
+                ax.plot([X(0)] * 2, [yy - 0.13, yy + 0.13], color=c, lw=3, alpha=ka)
+                arrow(ax, X(0), yy, X(0) + (X(rr) - X(0)) * g + 0.02, yy, a=ka, color=c, lw=4, head=20)
+    # what is the curve doing there? a place runs along the line, and the curve stands above it or hangs below
+    tp = cue(B, 0, 'So what is')
+    pr = at(t, tp, 0.5) * (1 - at(t, cue(B, 1, 'Aim a flash') - 0.3, 0.5))
+    if pr > 0:
+        q = keyed(t, [(tp, 3.45), (tp + 2.3, 0.15), (cue(B, 1, 'Aim a flash') - 0.2, 2.5)])
+        v = q * q - 3.0 * q + A2
+        c = FREE if v > 0.02 else GRAV if v < -0.02 else WHITE
+        ax.plot([X(q)] * 2, [y0, y0 + sy * v], color=c, lw=9, alpha=0.85 * pr, solid_capstyle='butt', zorder=4)
+        glowdot(ax, X(q), y0 + sy * v, c, pr, ms=13, zorder=6)
+        ax.plot([X(q)], [y0], 'o', ms=9, color=WHITE, alpha=pr, zorder=6)
     # light
     rv = B.win(1, 1)
     if rv > 0:
-        river(ax, X, 0.95, 3.05, t, rv)
+        c1 = lambda f_: cue(B, 1, f_)
+        hw, dp, st = at(t, c1('Where the curve') + 0.2, 0.6), at(t, c1('Where it dips') + 0.1, 0.6), at(t, c1('At each') + 0.1, 0.6)
+        river(ax, X, 0.95, 3.05, t, rv * at(t, c1('Aim a flash') - 0.3, 0.8), bright=(1 - 0.72 * dp, lerp(1 - 0.72 * hw, 1.0, dp) * (1 - 0.72 * st), 1 + st))
         for rr, c in ((hz[0], GOLD), (hz[1], BLUE)):
-            ax.plot([X(rr)] * 2, [0.85, y0], color=c, lw=2.4, alpha=0.9 * rv, zorder=5)
+            ax.plot([X(rr)] * 2, [0.85, y0], color=c, lw=2.4, alpha=0.9 * rv * at(t, cue(B, 1, 'Aim a flash') - 0.3, 0.8), zorder=5)
         L = B.e(1) - s1
-        txt(ax, X(3.12), 5.05, 'gets away', B.q(1, 0.30 * L, 0.8) * rv, size=24, color=FREE, ha='center')
-        txt(ax, X(1.5), 5.05, 'carried in', B.q(1, 0.48 * L, 0.8) * rv, size=24, color=GRAV, ha='center')
-        hh = B.q(1, 0.80 * L, 0.8) * rv
-        txt(ax, X(2.5) + 0.15, 7.9, 'horizon', hh, size=24, color=GOLD, ha='center')
-        txt(ax, X(0.5) + 0.15, 7.9, 'horizon', hh, size=24, color=BLUE, ha='left')
+        txt(ax, X(3.12), 5.05, 'gets away', at(t, c1('the flash makes') - 0.1, 0.5) * rv * (1 - st), size=28, color=FREE, ha='center')
+        txt(ax, X(1.5), 5.05, 'carried in', at(t, c1('even outgoing') - 0.1, 0.5) * rv * (1 - st), size=28, color=GRAV, ha='center')
+        hh = at(t, c1("That's a horizon") - 0.2, 0.5) * rv
+        txt(ax, X(2.5) + 0.15, 7.9, 'horizon', hh, size=28, color=GOLD, ha='center')
+        txt(ax, X(0.5) + 0.15, 7.9, 'horizon', hh, size=28, color=BLUE, ha='left')
         for rr, c in ((2.5, GOLD), (0.5, BLUE)):
             ax.plot([X(rr)] * 2, [4.7, 7.55], color=c, lw=1.6, ls=(0, (4, 4)), alpha=0.7 * hh)
     # what the line and the bowl are
     tw = B.win(2, 2)
     if tw > 0:
-        L = B.e(2) - s2
-        a_line = B.q(2, 0.18 * L, 0.8) * tw
-        rr = 2.95
+        c2 = lambda f_: cue(B, 2, f_)
+        a_line = at(t, c2('the pull') - 0.2, 0.6) * tw
         ang = math.degrees(math.atan2(sy * 2 * M, sx))
-        ax.text(X(1.62), y0 + sy * 2 * M * 1.62 + 0.34, 'the pull of the mass', fontsize=26, color=GRAV, rotation=ang, ha='center', va='bottom',
+        ax.text(X(1.62), y0 + sy * 2 * M * 1.62 + 0.34, 'the pull of the mass', fontsize=28, color=GRAV, rotation=ang, ha='center', va='bottom',
                 rotation_mode='anchor', alpha=a_line)
-        a_room = B.q(2, 0.42 * L, 0.8) * tw
-        txt(ax, X(3.42), y0 + 2.9, 'room', a_room, size=30, color=FREE, ha='center')
-        arrow(ax, X(3.42), y0 + 3.35, X(3.42), min(top, y0 + sy * (3.42 ** 2 + a2)) - 0.1, a=a_room, color=FREE, lw=3, head=20)
-        a_spin = B.q(2, 0.55 * L, 0.8) * tw
-        hsp = sy * a2
-        if hsp > 0.05:
-            arrow(ax, X(0) - 0.0, y0, X(0), y0 + hsp, a=a_spin, color=FREE, lw=4, head=18)
-        txt(ax, X(0) - 0.25, y0 + 0.5 * hsp + 0.05, 'spin', a_spin * ease(hsp / 0.3), size=28, color=FREE, ha='right')
+        # one place, two bars: the pull and what resists it. Out by the rim and in by the centre the green one is longer
+        q = keyed(t, [(c2('The straight line'), 0.75), (c2('The bowl') - 0.1, 1.7), (c2('far out') - 0.1, 1.7), (c2('far out') + 0.9, 3.15), (c2('near the') - 0.1, 3.15),
+                      (c2('near the') + 1.1, 0.12), (B.e(2), 0.12)])
+        up = at(t, c2('The straight line') - 0.1, 0.6) * tw
+        gr = at(t, c2('The bowl') - 0.1, 0.6) * tw
+        for v, c, dx, g in ((2 * M * q, GRAV, -0.13, up), (q * q + a2, FREE, 0.13, gr)):
+            ax.plot([X(q) + dx] * 2, [y0, y0 + sy * v * min(1, g / max(1e-6, tw))], color=c, lw=11, alpha=0.9 * g, solid_capstyle='butt', zorder=4.5)
+        txt(ax, X(3.15) + 1.05, y0 + 2.2, 'room', at(t, c2('with sheer') - 0.1, 0.5) * tw, size=32, color=FREE, ha='center')
+        txt(ax, X(0) - 0.2, y0 + 0.5 * sy * a2 + 0.12, 'spin', at(t, c2('with spin') - 0.1, 0.5) * tw * ease(a2 / 0.5), size=30, color=FREE, ha='right')
     # the hole itself
     if B.on(3):
-        sw = ease((t - s3 - 0.8) / 2.6)
+        sw = ease((t - cue(B, 3, 'crossings round') + 0.1) / 2.4)
         fade = away
         if sw > 0:
             draw_hole(ax, M, SA, 10.75, 4.55, 1.16, t, al=fade, sweep=sw, yaw=0.0, pitch=0.42,
-                      dust=ease((t - s3 - 3.0) / 1.5), shell=ease((t - s3 - 2.2) / 1.4))
+                      dust=at(t, cue(B, 3, 'where space') - 0.2, 1.2), shell=at(t, cue(B, 3, 'and around') - 0.2, 1.2))
         L = B.e(3) - s3
         k = B.win(3, 3)
-        txt(ax, 10.75, 8.0, 'nothing can stand still in here', B.q(3, 0.62 * L, 0.8) * k, size=22, color=YELLOW, ha='center')
+        txt(ax, 10.75, 8.0, 'nothing can stand still in here', at(t, cue(B, 3, 'too fast') - 0.2, 0.6) * k, size=26, color=YELLOW, ha='center')
     # the dial, the angle and the thermometer
     if B.on(4):
         a4 = B.a(4, 0.8) * away
@@ -399,10 +443,26 @@ def act_one(fig, ax, t, B):
         kap = (hz[0] - hz[1]) / (2 * (rp * rp + A2)) if hz else 0.0
         thermometer(ax, 15.15, 2.2, 4.6, kap / 0.15, a4 * (1 - ease((t - s5 - 1.0) / 1.0)))
         L = B.e(4) - B.s(4)
-        cold = ease((t - B.s(4) - 0.74 * L) / 0.6) * (1 - ease((t - s5 - 0.2) / 0.6))
+        cold = at(t, cue(B, 4, 'the horizons meet') + 0.4, 0.6) * (1 - ease((t - s5 - 0.2) / 0.6))
         txt(ax, 10.75, 8.0, 'one horizon, no heat', cold, size=26, color=YELLOW, ha='center')
-        bare = ease((t - s5 - 1.2) / 0.7) * away
+        bare = at(t, cue(B, 5, 'No horizon') - 0.1, 0.6) * away
         txt(ax, 10.75, 8.0, 'no horizon', bare, size=26, color=RED, ha='center')
+
+
+def opening(ax, t, xg, xb, y0):
+    """The dark disc and the pair on its rim that the last section left: the pair meets on the line and parts along it, to the two roots."""
+    if t >= 2.4:
+        return
+    px, py, R = 4.2, 4.55, 3.6
+    a = 1 - at(t, 0.9, 1.0)
+    if a > 0:
+        th = np.linspace(0, 2 * math.pi, 200)
+        ax.add_patch(mp.Circle((px, py), R * 0.985, fc='#000000', ec='none', alpha=a, zorder=1))
+        glow(ax, px + R * np.cos(th), py + R * np.sin(th), GOLD, a, lw=5, r=6, zorder=1.2)
+    ph = 1.25 * (1 - at(t, 0.45, 0.9))
+    go = at(t, 1.25, 1.1)
+    for x1, c, sg in ((xg, GOLD, 1), (xb, BLUE, -1)):
+        glowdot(ax, lerp(px + R * math.cos(ph), x1, go), lerp(py + sg * R * math.sin(ph), y0, go), c, 1.0, ms=lerp(18, 14, go), zorder=8)
 
 
 def thermometer(ax, x, y, h, f, a):
@@ -413,7 +473,7 @@ def thermometer(ax, x, y, h, f, a):
     c = mix(BLUE, RED, f)
     ax.add_patch(mp.Rectangle((x - 0.11, y), 0.22, h * f, color=c, alpha=a, zorder=6))
     ax.add_patch(mp.Circle((x, y - 0.1), 0.3, fc=c if f > 0.01 else '#161b26', ec=GREY, lw=1.8, alpha=a, zorder=6))
-    txt(ax, x, y + h + 0.4, 'heat', a, size=22, color=GREY, ha='center')
+    txt(ax, x, y + h + 0.4, 'heat', a, size=26, color=GREY, ha='center')
 
 
 # --------------------------------------------------------------------------------------------- past the edge: the corner
@@ -422,9 +482,9 @@ def corner_state(B):
     """(M, a^2) through beats 5 and 6."""
     t = B.t
     s6, e6 = B.s(6), B.e(6)
-    L = e6 - s6
+    c = lambda f: cue(B, 6, f)
     M = keyed(t, [(s6, 3.55 / 4), (s6 + 1.4, 0.5)])
-    a2 = keyed(t, [(s6, A2), (s6 + 1.6, 0.0), (s6 + 0.42 * L, 0.0), (s6 + 0.62 * L, 0.25), (s6 + 0.70 * L, 0.25), (e6 + 0.2, 1.25)])
+    a2 = keyed(t, [(s6, A2), (c('the horizons sit'), 0.0), (c('they meet') - 0.1, 0.0), (c('in the middle') + 0.3, 0.25), (c('turn the') + 0.2, 0.25), (e6 + 0.2, 1.25)])
     return M, a2
 
 
@@ -437,8 +497,8 @@ def act_corner(fig, ax, t, B):
         return
     M, a2 = corner_state(B) if t > s6 else (3.55 / 4, A2)
     # the eye: first straight on, as the graph was; then round to the side; at the end straight down on the floor
-    yaw, pitch, cx, cy, sc = keyed(t, [(s5 + 4.6, (0.0, 0.0, 5.6, 3.0, 2.6)), (s5 + 7.8, (-0.62, 0.42, 7.6, 3.9, 2.9)),
-                                       (s6 + 1.4, (-0.62, 0.42, 7.2, 3.9, 3.3)),
+    yaw, pitch, cx, cy, sc = keyed(t, [(lost(B) + 1.7, (0.0, 0.0, 5.6, 3.0, 2.6)), (cue(B, 5, 'off the real') + 0.2, (-0.55, 0.40, 7.6, 3.9, 2.9)),
+                                       (s6 + 0.1, (-0.80, 0.44, 7.6, 3.9, 2.9)), (s6 + 2.0, (-0.62, 0.42, 7.2, 3.9, 3.3)),
                                        (B.e(6) - 2.2, (-0.55, 0.50, 7.2, 4.0, 3.3)), (B.e(6) + 0.6, (0.0, math.pi / 2, 7.0, 4.4, 2.6))])
     S = Scene3(rot3(yaw, pitch), cx, cy, sc)
     c0 = lerp(0.9, 0.5, ease((t - s6) / 1.4))                               # what sits at the middle of the frame
@@ -467,7 +527,7 @@ def act_corner(fig, ax, t, B):
     # second curve, at right angles through the lowest point: r = M + i y
     y = np.linspace(-1.4, 1.4, 160)
     h2 = a2 - M * M - y * y
-    a2nd = ease((t - (s5 + 6.0)) / 1.6)
+    a2nd = at(t, cue(B, 5, 'They turn') - 0.3, 1.5)
     ok = h2 > -1.5
     q = pt(np.full(ok.sum(), M), h2[ok], y[ok])
     below = h2[ok] < 0
@@ -493,19 +553,19 @@ def act_corner(fig, ax, t, B):
         q = pt(np.full(2, M), 0, np.array([-math.sqrt(-d), math.sqrt(-d)]))
         ax.plot(q[:, 0], q[:, 1], color=YELLOW, lw=4, alpha=0.9 * al, zorder=5)
     # words
-    k5 = ease((t - (e5 - 2.6)) / 0.8) * (1 - ease((t - s6 - 0.2) / 0.6))
+    k5 = at(t, cue(B, 5, 'as a mirror') - 0.1, 0.5) * (1 - ease((t - s6 - 0.2) / 0.6))
     if k5 > 0:
         q = pt(np.array([M]), 0, np.array([math.sqrt(max(0, -d))]))[0]
-        txt(ax, q[0] + 0.45, q[1] + 0.25, 'a mirror pair', k5, size=26, color=WHITE)
+        txt(ax, q[0] + 0.45, q[1] + 0.25, 'a mirror pair', k5, size=28, color=WHITE)
     if t > s6:
         L = B.e(6) - s6
         over = 1 - ease((pitch - 1.0) / 0.35)
-        k = ease((t - s6 - 1.8) / 0.8) * al * over
+        k = at(t, cue(B, 6, 'at zero') - 0.2, 0.5) * al * over
         for v, c in ((0, GREY), (1, GREY)):
             q = pt(np.array([v]), 0, np.array([0.0]))[0]
             txt(ax, q[0], q[1] - 0.5, str(v), k, size=30, color=c, ha='center')
         q = pt(np.array([0.5]), 0, np.array([0.0]))[0]
-        txt(ax, q[0] + 0.32, q[1] - 0.42, '½', ease((t - s6 - 0.56 * L) / 0.6) * al * over, size=34, color=YELLOW, ha='left')
+        txt(ax, q[0] + 0.32, q[1] - 0.42, '½', at(t, cue(B, 6, 'in the middle') - 0.1, 0.5) * al * over, size=34, color=YELLOW, ha='left')
         spin_gauge(ax, 14.0, 3.0, math.sqrt(a2) / 0.5, ease((t - s6 - 1.6) / 0.8) * al * flat)
 
 
@@ -518,8 +578,8 @@ def spin_gauge(ax, x, y, f, a):
     ax.plot([x, x], [y, y + min(h, h * f / 2.5)], color=PURPLE, lw=9, alpha=a, solid_capstyle='round')
     yl = y + h / 2.5
     ax.plot([x - 0.35, x + 0.35], [yl, yl], color=YELLOW, lw=3, alpha=a)
-    txt(ax, x + 0.5, yl, 'the limit', a, size=20, color=YELLOW)
-    txt(ax, x, y - 0.45, 'spin', a, size=24, color=PURPLE, ha='center')
+    txt(ax, x + 0.5, yl, 'the limit', a, size=23, color=YELLOW)
+    txt(ax, x, y - 0.45, 'spin', a, size=26, color=PURPLE, ha='center')
 
 
 # -------------------------------------------------------------------------------------------------------- the line's zeros
@@ -527,7 +587,8 @@ def spin_gauge(ax, x, y, f, a):
 def act_zeros(fig, ax, t, B):
     s7, e7, s8, e8 = B.s(7), B.e(7), B.s(8), B.e(8)
     L8 = e8 - s8
-    al = ease((t - s7 + 0.1) / 1.2) * (1 - ease((t - (s8 + 0.66 * L8)) / 1.0))
+    tb = cue(B, 8, 'What a spinning') - 0.5                                 # the ring comes to the middle and gets its horizons back
+    al = ease((t - s7 + 0.1) / 1.2) * (1 - at(t, tb, 0.7))
     ts, z, zeros = zdata()
     if al > 0:
         # straight down on the floor; the height scale shrinks until the first zeros come into view
@@ -546,7 +607,7 @@ def act_zeros(fig, ax, t, B):
             txt(ax, X(v) + (0.12 if v == 0.5 else 0), Y(0) - 0.42, '½' if v == 0.5 else str(v), al, size=sz, color=c, ha='center' if v != 0.5 else 'left')
         # the pair climbs: gold up, blue down; it stops at the first zero, then runs on
         g1 = zeros[0]
-        g = keyed(t, [(s7 + 0.4, 1.0), (s7 + 0.62 * (e7 - s7), g1), (s7 + 0.80 * (e7 - s7), g1), (s8 + 0.45 * L8, 33.5)])
+        g = keyed(t, [(s7 + 0.4, 1.0), (cue(B, 7, 'So each zero') + 0.5, g1), (cue(B, 7, 'The higher') - 0.1, g1), (s8 + 0.45 * L8, 33.5)])
         top = Y(g)
         m = ts <= g
         amp = 0.62 * (1 - 0.0 * g)
@@ -560,16 +621,16 @@ def act_zeros(fig, ax, t, B):
         glowdot(ax, X(0.5), top, GOLD, al, ms=15, zorder=6)
         if Y(-g) > 0:
             glowdot(ax, X(0.5), Y(-g), BLUE, al, ms=15, zorder=6)
-        wv = ease((t - s7 - 3.0) / 1.0) * al
-        txt(ax, X(0) - 0.25, Y(5.0), 'zeta along the line', wv, size=22, color=TEAL, ha='right')
-        txt(ax, X(0) - 0.25, Y(g1), 'silent', ease((t - s7 - 0.62 * (e7 - s7)) / 0.5) * al, size=24, color=WHITE, ha='right')
+        wv = ease((t - s7 - 3.0) / 1.0) * al * (1 - at(t, s8, 0.6))
+        txt(ax, X(0) - 0.25, Y(5.0), 'zeta along the line', wv, size=25, color=TEAL, ha='right')
+        txt(ax, X(0) - 0.25, Y(g1), 'a zero', at(t, cue(B, 7, 'So each zero') + 0.4, 0.4) * al * (1 - at(t, s8, 0.6)), size=28, color=WHITE, ha='right')
         # the hole at that spin: a bare ring
         rx, ry = 11.9, 4.75
-        fa = ease((t - s7 - 2.4) / 1.2) * al
+        fa = at(t, cue(B, 7, 'one of those') - 0.2, 0.9) * al
         spin = math.sqrt(0.25 + g * g) / 0.5
         th = np.linspace(0, 2 * math.pi, 200)
         R = 2.45
-        glow(ax, rx + R * np.cos(th), ry + 0.42 * R * np.sin(th), RED, a=fa, lw=3.4, r=3)
+        glow(ax, rx + R * np.cos(th), ry + 0.42 * R * np.sin(th), RED, a=fa * (t < tb), lw=3.4, r=3)
         lim = R / spin
         ax.add_patch(mp.Ellipse((rx, ry), 2 * lim, 0.84 * lim, fc=YELLOW, alpha=0.85 * fa, lw=0, zorder=6))
         for k in range(18):
@@ -578,14 +639,20 @@ def act_zeros(fig, ax, t, B):
             q = np.column_stack([rx + (R + 0.45) * np.cos(tail), ry + 0.42 * (R + 0.45) * np.sin(tail)])
             c = np.concatenate([np.tile(rgb(PURPLE), (9, 1)), (np.linspace(0, 1, 9) * fa)[:, None]], 1)
             ax.add_collection(LineCollection(np.stack([q[:-1], q[1:]], 1), colors=c, linewidths=3, zorder=5))
-        txt(ax, rx, ry - 0.45, 'limit', fa, size=20, color=YELLOW, ha='center')
+        txt(ax, rx, ry - 0.48, 'limit', fa, size=23, color=YELLOW, ha='center')
         txt(ax, rx, ry - 2.0, f'spin: {spin:.1f} times the limit', fa, size=26, color=WHITE, ha='center')
         # what is an identity, what is a claim
         k = ease((t - s8 - 0.3) / 0.8) * al
-        txt(ax, rx, 8.0, 'a lost horizon at every height: an identity', k, size=24, color=GREEN, ha='center')
-        k = ease((t - s8 - 0.30 * L8) / 0.8) * al
-        txt(ax, rx, 7.35, 'why these heights: a claim, open', k, size=24, color=RED, ha='center')
-    # back to the spinning hole
-    b = ease((t - (s8 + 0.70 * L8)) / 1.2)
-    if b > 0:
-        draw_hole(ax, 1.5, SA, 8.0, 4.5, lerp(1.25, 1.42, ease((t - (s8 + 0.7 * L8)) / 5.0)), t, al=b, pitch=0.42, dust=1.0)
+        txt(ax, rx, 8.0, 'a lost horizon at every height: an identity', k, size=25, color=GREEN, ha='center')
+        k = at(t, cue(B, 8, 'We claim') - 0.2, 0.6) * al
+        txt(ax, rx, 7.35, 'why these heights: a claim, open', k, size=25, color=RED, ha='center')
+    # back to the spinning hole: the bare ring slides to the middle and its horizons close round it again. The next section takes it up from here
+    if t > tb:
+        go = at(t, tb, 1.1)
+        cx, cy, R = lerp(11.9, 8.0, go), lerp(4.75, 4.5, go), lerp(2.45, SA * 1.25, go)
+        ring = 1 - at(t, tb + 0.9, 0.4)
+        if ring > 0:
+            th = np.linspace(0, 2 * math.pi, 200)
+            glow(ax, cx + R * np.cos(th), cy + 0.42 * R * np.sin(th), RED, a=ring, lw=3.4, r=3)
+        draw_hole(ax, 1.5, SA, cx, cy, lerp(1.25, 1.42, ease((t - tb - 0.8) / (B.e(8) + 0.9 - tb - 0.8))), t, al=at(t, tb + 0.8, 0.3), sweep=at(t, tb + 0.8, 1.7), pitch=0.42,
+                  dust=at(t, tb + 2.1, 0.8), shell=at(t, tb + 1.8, 0.8))

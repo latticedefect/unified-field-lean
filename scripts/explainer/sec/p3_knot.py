@@ -30,6 +30,8 @@ Claims:
   exactly that form is computed here by Gauss's integral on the pages (n = 2, 3, 4, 5). The eight loops drawn for E8 are closed curves on the page of the
   (3,5) knot whose links are exactly the E8 diagram (found by search, `LOOPS`)
 - the double cover of the three-sphere branched along the (3,5) knot is Poincaré's sphere, the dodecahedron with opposite faces glued by a tenth of a turn
+  (its first homology vanishes and its fundamental group, of order 120, does not; it is Poincare's own counterexample of 1904 to his first
+  statement -> classical; the loop drawn is the axis from a face to the opposite one, closed by the glueing)
   -> classical (Brieskorn; Seifert-Threlfall); its lattice has determinant 1: `Milnor.lean:173 milnor_E8_det`
 - the grid of links is the grid of the Grassmannian Gr(3, b + 4)'s first seed -> known: Jensen, King and Su tie Gr(k, n) to the curve x^k = y^(n-k);
   the lattice identity, for every rung b and up to the signs (-1)^(i+j), is checked in `Milnor.lean:103 milnor_ladder`, whose Milnor form is
@@ -41,39 +43,53 @@ Claims:
 - the average is over the semicircle law (Sato-Tate, the tree's `haar`), not over a list of actual states, and the voice and the screen say so; that
   actual states stay inside the band is Ramanujan's bound, the next section's subject
 - the smallest of those distances is (sqrt q - 1)^2, the gap -> `AssociahedronHecke.lean:436 faces_weight_bounds` (`LadderGap.gap_le_rotEnergy`)
-Changed from the last cut: "turning the lattice once goes round the knot" is now two statements, a full shear goes once around the knot, half a turn goes
+Changed from the last cut: every picture is timed on its word, the grids stand where the section before leaves them, each point's share is seen flying into
+the sum, each rung's diagram lights up as it is named, and the eye closes in on the gap at the end. Before that: "turning the lattice once goes round the knot" is now two statements, a full shear goes once around the knot, half a turn goes
 along its whole length; the pages are lit surfaces with the knot as edge, not point clouds; the knots change by cutting, twisting and gluing, not by a cut in
 the film; the E8 diagram is read off eight real loops; the Euler-product sentence is gone (it had no picture).
 """
 import itertools
+from engine import cue as word_at
 from kit import *
 
 TITLE = 'The outside of a knot'
 BEATS = [
-    "We keep turning one lattice into another. So what does the space of all lattices look like?",
+    "Give every grid, every lattice, its own point, and together they fill a space. What does it look like?",
     "Give each lattice two arrows, made by adding up one over a power of every one of its points. Shear it, and the arrows move.",
     "Almost any pair of arrows belongs to a lattice. The exception is when the cube of one equals the square of the other: there the lattice "
     "has collapsed to a single row.",
-    ("That locks the arrows together. Two turns of one for three turns of the other, drawn on a doughnut, is a trefoil knot.", 0.6),
+    ("That locks the arrows together. Two turns of one for three turns of the other, drawn on a doughnut, is a trefoil knot.", 0.3),
     ("So, by a classical theorem, the lattices of one size fill everything outside this knot. Shear one by a full step, and it's the same lattice "
-     "again; its point has gone once around the knot.", 0.6),
-    ("Turn it through half a circle, and it's the same lattice again; its point has run the whole length of the knot.", 0.6),
+     "again; its point has gone once around the knot.", 0.3),
+    ("Turn it through half a circle, and it's the same lattice again; its point has run the whole length of the knot.", 0.3),
     ("The lattices whose cube misses the square in one chosen direction form a surface, and the knot is its edge. Turn every lattice, and the "
      "surfaces turn like the pages of a book.", 1.0),
     ("One page is twelve of our billiard tables, sewn into a torus with a hole. It has two loops. They link once, so they act like two arrows at "
      "an angle, and make the hexagonal lattice.", 0.6),
     ("Raise the power: cut the knot, add a third of a twist, glue it back. Every rung adds two loops. The links make D four, then E six, then "
-     "E eight, the lattice one bit built.", 1.2),
+     "E eight, the lattice one bit built.", 0.9),
     ("Take two copies of the space around that last knot, join them through a page, and you have Poincaré's sphere: a dodecahedron where you "
-     "leave by one face and come back through the opposite one, a tenth of a turn round.", 0.6),
+     "leave by one face and come back through the opposite one, a tenth of a turn round. It sank his first guess: every loop in it bounds a "
+     "surface, and still some can't be pulled shut.", 0.4),
     ("Now draw which loop links which. It's known that the same grid sits inside the Grassmannian, where physicists compute how particles "
      "scatter, and the project checks it at every rung.", 0.4),
     ("This shape has a corner for every way six particles, kept in order, can branch. The project shows that its corners, edges, faces and inside, "
-     "each given its weight, add up to an average of cubed distances: how far the one state that every step leaves alone sits from the rest, if the "
-     "rest are spread in the standard way. The smallest distance is the gap.", 0.6),
+     "each given its weight, add up to an average of cubed distances: from the one state that every step leaves alone to all the rest, if those are "
+     "spread in the standard way. The smallest distance is the gap.", 0.6),
 ]
 
 BGC = rgb(BG)
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice says `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def by(t, t0, d=0.6):
+    """In over d seconds, from just before t0."""
+    return ease((t - t0 + 0.15) / d)
+
 PALE, DEEP = '#5fb4d6', '#2a6f96'                # the two mirror halves of a tile
 WHEEL = [BLUE, '#6f86e8', PURPLE, PINK, '#d9708f', '#a9b56c', GREEN, TEAL]
 
@@ -415,26 +431,41 @@ def put_link(S, n, s, r=0.07, a=1.0, cols=(GOLD, BLUE, TEAL), bias=0.04):
 
 # ------------------------------------------------------------------------------------------------- the first half: one lattice
 
-SHEAR = 5.4                                      # when the shear of beat 4 starts
 PHI0 = 0.30                                      # the direction of the row before it turns
 CX, CY, SC = 10.75, 4.45, 1.62                   # where the three-sphere is drawn
+
+
+def locked(B):
+    """How long the turn of the collapsed row takes in beat 3: the knot closes as it is named."""
+    return cue(B, 3, 'a trefoil') + 0.8 - B.s(3) - 0.7
+
+
+def shear(B):
+    """The full step of beat 4: when it starts and how long it takes."""
+    c = cue(B, 4, 'Shear one')
+    return c, cue(B, 4, 'once around') + 0.5 - c
+
+
+def turned(B):
+    return cue(B, 5, 'the whole length') + 1.2 - B.s(5)
 
 
 def lattice_at(B, t):
     """phi and tau of the lattice on the left, through beats 1 to 6."""
     phi, tau = PHI0, 0.08 + 1.15j
-    tau += 0.62 * B.q(1, 5.0, 2.2)
-    u = B.q(2, 0.0, 3.4)
+    tau += 0.62 * by(t, cue(B, 1, 'Shear it') - 0.2, 2.0)
+    u = B.q(2, 0.0, cue(B, 2, 'equals') - B.s(2) - 0.8)
     tau += 0.16 * math.sin(2 * math.pi * u)
-    v = B.q(2, 4.2, 3.6)
+    c2 = cue(B, 2, 'equals')
+    v = by(t, c2 - 0.3, cue(B, 2, 'collapsed') + 0.5 - c2)
     tau = complex(tau.real, 1.15 * (5.2 / 1.15) ** v)
-    phi += math.pi * B.q(3, 0.7, 6.2)
+    phi += math.pi * B.q(3, 0.7, locked(B))
     w = B.q(4, 0.3, 2.2)
     tau = complex(lerp(tau.real, 0.15, w), 5.2 * (1.20 / 5.2) ** w) if w > 0 else tau
-    tau += B.q(4, SHEAR, 4.4)
-    phi += math.pi * B.q(5, 0.2, 5.4)
-    phi += PAGE0 * B.q(5, 5.7, 0.9)
-    phi += math.pi / 6 * B.q(6, 5.3, 5.0)
+    tau += by(t, *shear(B))
+    phi += math.pi * B.q(5, 0.2, turned(B))
+    phi += PAGE0 * B.q(5, 0.3 + turned(B), 0.9)
+    phi += math.pi / 6 * by(t, cue(B, 6, 'Turn every') - 0.3, 5.0)
     return phi, tau
 
 
@@ -513,14 +544,15 @@ def halo(ax, S, P, color, a, ms=15):
 
 def opening(ax, t, B):
     """Beat 0: many lattices, each shrinking to its own point of one space."""
-    a = B.a(0, 0.8) * (1 - B.q(1, 0.0, 1.0))
+    a = 1 - B.q(1, 0.0, 1.0)
     if a <= 0:
         return
     R = view(0.25 * t + 0.6)
     p, tau = cloud()
     x, y = cloud_points()
-    go = B.q(0, 2.9, 1.9)
-    draw_cloud(ax, R, 8.0, 4.4, 1.62, 0.35 * t, a * B.q(0, 4.0, 1.2), trail=0.35)
+    c0 = cue(B, 0, 'its own point')
+    go = by(t, c0 - 0.4, 1.9)
+    draw_cloud(ax, R, 8.0, 4.4, 1.62, 0.35 * t, a * by(t, c0 + 0.7, 1.2), trail=0.35)
     if go >= 1:
         return
     cols, rows = 8, 4
@@ -533,7 +565,7 @@ def opening(ax, t, B):
             q[:2] = gx, gy
         cx, cy = lerp(gx, q[0], g), lerp(gy, q[1], g)
         # turned as the cloud turns: the page angle 0.35 t is a turn of -0.35 t / 12
-        al = a * B.q(0, 0.05 * (k % 9), 0.7)
+        al = a
         draw_lattice(ax, cx, cy, 0.86 * (1 - 0.93 * g), p[k] - 0.35 * t / 12, tau[k], al * (1 - 0.9 * g), ms=4.2 * (1 - 0.5 * g), k=0.36 * (1 - 0.7 * g) + 0.02)
         ax.plot([cx], [cy], 'o', ms=5, color=mix(BLUE, WHITE, 0.4), alpha=al * g)
 
@@ -549,20 +581,33 @@ def one_lattice(fig, ax, t, B):
     m = B.q(3, 0.0, 1.3)                                      # the two layouts: large on the left, then a column
     lx, ly, lR = lerp(4.3, 2.95, m), lerp(4.35, 5.75, m), lerp(3.35, 1.95, m)
     lit, ch = 0, (None, None)
-    if t < B.s(1) + 5.0:
-        g = B.q(1, 1.2, 3.4)
-        up = 1 + int(60 * g ** 1.6 + 340 * g ** 12)              # points added up so far, nearest first
-        started = t > B.s(1) + 0.9
-        ch, lit = (chain(phi, tau, up), up) if started else ((np.zeros(1), np.zeros(1)), 0)
-    gh = B.q(4, SHEAR - 0.8, 0.6) * (1 - B.q(5, 5.6, 0.5))
+    c_by, c_sh = cue(B, 1, 'made by'), cue(B, 1, 'Shear it')
+    spark = None
+    if t < c_sh - 0.2:
+        g = min(1.0, max(0.0, (t - c_by + 0.4) / (c_sh - 0.7 - c_by + 0.4)))        # points added up so far, nearest first: twelve by name, then all
+        few = 12 * min(1.0, g / 0.72)
+        up = int(few) if g < 0.72 else 12 + int(388 * ((g - 0.72) / 0.28) ** 2.5)
+        ch, lit = (chain(phi, tau, up), up) if g > 0 else ((np.zeros(1), np.zeros(1)), 0)
+        spark = (int(few) + 1, few % 1.0) if 0 < g < 0.72 else None
+    t4 = shear(B)[0]
+    gh = by(t, t4 - 0.8) * (1 - B.q(5, turned(B) + 0.2, 0.5))
     ghost = (PHI0 + math.pi, 0.15 + 1.20j) if gh > 0 else None
-    draw_lattice(ax, lx, ly, lR, phi, tau, a, ms=lerp(11, 9, m), lit=lit, ghost=ghost, k=lerp(1.22, 0.95, m), basis=B.q(4, SHEAR - 1.2, 0.8) * (1 - B.q(6, 0, 0.8)), ghost_a=gh)
+    draw_lattice(ax, lx, ly, lR, phi, tau, a, ms=lerp(11, 9, m), lit=lit, ghost=ghost, k=lerp(1.22, 0.95, m), basis=by(t, t4 - 1.2, 0.8) * (1 - B.q(6, 0, 0.8)), ghost_a=gh)
     up2 = B.q(2, 0.1, 0.9)                                    # the pair makes room for the comparison
     d1, d2 = (lerp(lerp(9.75, 10.3, up2), 1.75, m), lerp(lerp(4.75, 6.35, up2), 2.45, m)), (lerp(13.75, 4.3, m), lerp(lerp(4.75, 6.35, up2), 2.45, m))
     dr = lerp(lerp(1.85, 1.4, up2), 1.05, m)
     g6 = B.q(6, 0.0, 1.0)
-    dial(ax, *d1, dr, complex(x), BLUE, a * (1 - g6), 'one over fourth powers' if m < 0.5 else None, ch[0], fs=20)
-    dial(ax, *d2, dr, complex(y), PINK, a * (1 - g6), 'one over sixth powers' if m < 0.5 else None, ch[1], fs=20)
+    dial(ax, *d1, dr, complex(x), BLUE, a * (1 - g6), 'one over 4th powers' if m < 0.5 else None, ch[0], fs=22)
+    dial(ax, *d2, dr, complex(y), PINK, a * (1 - g6), 'one over 6th powers' if m < 0.5 else None, ch[1], fs=22)
+    if spark:                                                 # the next point's share flies over and is laid at the end of each chain
+        j, f = spark
+        w = points_of(phi, tau, lR / (DISP * 1.22))
+        if j < len(w):
+            p0 = complex(lx, ly) + w[j] * DISP * 1.22
+            for (dx, dy), c, col in ((d1, ch[0], BLUE), (d2, ch[1], PINK)):
+                p1 = complex(dx, dy) + dr * complex(c[-1])
+                e = p0 + (p1 - p0) * ease(f)
+                glowdot(ax, e.real, e.imag, col, a * math.sin(math.pi * f) ** 0.5, ms=10, r=2, zorder=9)
     # cube against square
     b = B.q(2, 0.6, 0.9) * (1 - B.q(3, 0.0, 0.9))
     cube, square = complex(x) ** 3, -complex(y) ** 2
@@ -574,15 +619,15 @@ def one_lattice(fig, ax, t, B):
         dial(ax, *c0, r0, cube * k, BLUE, a0, None, ring=RED if hit else None)
         dial(ax, *c0, r0, square * k, PINK, a0, None, ring=RED if hit else None, lw=2.4 if hit else 3.4)
         if g6 <= 0:
-            formula(ax, 12.0, 0.86, [('the cube', BLUE), ('  and  ', GREY), ('the square', PINK)], a0, size=20)
+            formula(ax, 12.0, 0.86, [('the cube', BLUE), ('  and  ', GREY), ('the square', PINK)], a0, size=24)
         else:
             p, q = cube * k, square * k
             th = float(np.angle(cube - square))
             col = wheel(th)
             arrow(ax, c0[0] + r0 * q.real, c0[1] + r0 * q.imag, c0[0] + r0 * p.real, c0[1] + r0 * p.imag, a0, color=mix(col, WHITE, 0.25), lw=5, head=20, zorder=7)
-            formula(ax, 3.0, 0.88, [('cube', BLUE), (' minus ', GREY), ('square', PINK)], a0, size=20)
+            formula(ax, 3.0, 0.88, [('cube', BLUE), (' minus ', GREY), ('square', PINK)], a0, size=24)
         if hit:
-            txt(ax, 4.3, 0.9, 'one row left: collapsed', b * B.q(2, 7.2, 0.6), size=22, color=RED, ha='center')
+            txt(ax, 4.3, 0.9, 'one row left: collapsed', b * by(t, cue(B, 2, 'collapsed') - 0.2), size=26, color=RED, ha='center')
     if m > 0 and not B.on(7):
         sphere(ax, t, B, phi, tau, x, y, m * out)
 
@@ -597,7 +642,8 @@ def roll_at(B, t):
 
 def sphere(ax, t, B, phi, tau, x, y, a):
     """The right of beats 3 to 6: the doughnut, the knot, the lattices outside it, the loops, the pages."""
-    zoom = B.q(4, SHEAR - 1.5, 1.5) * (1 - B.q(5, 0.0, 1.2))
+    t4, d4 = shear(B)
+    zoom = by(t, t4 - 1.5, 1.5) * (1 - B.q(5, 0.0, 1.2))
     sc = SC * (1 + 0.55 * zoom)
     R = view(roll_at(B, t), 0.62)
     P = flat(np.asarray(x)[None], np.asarray(y)[None])[0]
@@ -610,23 +656,23 @@ def sphere(ax, t, B, phi, tau, x, y, a):
     if torus > 0:
         al, be = np.meshgrid(np.linspace(0, 2 * math.pi, 61), np.linspace(0, 2 * math.pi, 41))
         S.quad(flat(sig * np.exp(1j * al), rho * np.exp(1j * be)), '#4a62a8', a=0.20 * torus, spec=0.12, amb=0.45)
-        two = torus * (1 - B.q(3, 7.0, 0.8))
+        two = torus * (1 - by(t, B.e(3) - 0.5, 0.5))
         c = np.linspace(0, 2 * math.pi, 90, endpoint=False)
         if two > 0.02 and t < B.e(3):
             S.tube(flat(np.exp(1j * c) * x, np.full(90, y)), 0.022, BLUE, a=two, sides=6, bias=0.05)
             S.tube(flat(np.full(90, x), np.exp(1j * c) * y), 0.022, PINK, a=two, sides=6, bias=0.05)
-    done = B.q(3, 0.7, 6.2)
+    done = B.q(3, 0.7, locked(B))
     if done > 0 and not B.on(4):
         n = max(4, int(330 * done))
         px, py, _ = point(np.linspace(PHI0, PHI0 + math.pi * done, n), np.full(n, 5.2j + tau.real))
         S.tube(flat(px, py), 0.07, GOLD, sides=9, closed=done >= 0.999, bias=0.03)
     elif B.on(4):
-        fan = B.q(6, 4.3, 1.1)
+        fan = by(t, cue(B, 6, 'Turn every') - 1.4, 1.1)
         put_link(S, 2, 0.0, r=lerp(0.07, 0.045, fan), bias=lerp(0.04, 0.12, fan))
     late = 1 - B.q(6, 0.0, 0.6)
     if B.on(4) and late > 0:                                  # the full shear, then the half turn
-        u = B.q(4, SHEAR, 4.4)
-        w = B.q(5, 0.2, 5.4)
+        u = by(t, t4, d4)
+        w = B.q(5, 0.2, turned(B))
         if u > 0 and w <= 0:
             n = max(4, int(120 * u))
             px, py, _ = point(np.full(n, PHI0 + math.pi), 0.15 + 1.20j + np.linspace(0, u, n))
@@ -639,8 +685,8 @@ def sphere(ax, t, B, phi, tau, x, y, a):
             S.tube(flat(px, py), 0.032, YELLOW, sides=7, a=late, closed=w >= 0.999, bias=0.03)
     th = float(np.angle(complex(x) ** 3 + complex(y) ** 2))
     if B.on(6):
-        grow = B.q(6, 0.6, 2.8)
-        fins = B.q(6, 4.3, 1.1)
+        grow = by(t, cue(B, 6, 'form a surface') - 2.4, 2.8)
+        fins = by(t, cue(B, 6, 'Turn every') - 1.4, 1.1)
         c = wheel(th)
         put_page(S, 2, th, 0.0, r1=max(grow, 0.02), front=(mix(c, WHITE, 0.15),) * 2, back=(mix(c, BG, 0.30),) * 2,
                  width=main_width(fins) if fins > 0 else None)
@@ -651,7 +697,7 @@ def sphere(ax, t, B, phi, tau, x, y, a):
     show = B.q(3, 0.7, 0.5) * (1 - B.q(6, B.e(6) - B.s(6) - 0.7, 0.6))
     if show > 0:
         S.ball(P, 0.10 * show, YELLOW, n=8, bias=0.06)
-    streams = B.q(4, 1.2, 1.6) * (1 - 0.55 * B.q(4, SHEAR - 1.0, 1.2)) * (1 - B.q(6, 0.0, 0.8))
+    streams = by(t, cue(B, 4, 'fill') - 1.2, 1.6) * (1 - 0.55 * by(t, t4 - 1.0, 1.2)) * (1 - B.q(6, 0.0, 0.8))
     if streams > 0:
         draw_cloud(ax, R, ox, oy, sc, 0.55 * t, a * streams, front=False)
     S.draw(ax, a)
@@ -684,6 +730,7 @@ def page_beat(ax, t, B):
     S = Lit(view(roll, 0.62), lerp(CX, 10.6, mv), CY, SC * (1 + 0.1 * mv), 0.10)
     th = math.pi
     order = np.argsort(tile_centres(S, th, 0.0)[:, 0])
+    c_loops, c_link, c_arr, c_hex = (cue(B, 7, f) - B.s(7) for f in ('It has two', 'They link', 'two arrows', 'the hexagonal'))
     lift = np.zeros(12)
     fly = np.zeros(12)
     for k in range(12):
@@ -691,7 +738,7 @@ def page_beat(ax, t, B):
         fly[order[k]] = B.q(7, s0, 0.8)
         lift[order[k]] = B.q(7, s0 + 0.6, 0.4)
     lift = np.maximum(lift, 1 - B.q(7, 0.0, 0.7))
-    ghost = B.q(7, 5.3, 0.8)                                  # the page thins, the loops stay
+    ghost = B.q(7, c_loops + 0.6, 0.8)                                  # the page thins, the loops stay
     c = wheel(th)
     warm = B.q(7, 0.0, 0.7)
     front = (mix(mix(c, WHITE, 0.15), PALE, warm), mix(mix(c, WHITE, 0.15), DEEP, warm))
@@ -704,9 +751,9 @@ def page_beat(ax, t, B):
             cc = wheel(th + 2 * math.pi * k / 8)
             put_fin(S, th + 2 * math.pi * k / 8, FIN * fins, cc)
     put_link(S, 2, 0.0, r=lerp(0.07, 0.045, fins), a=1 - 0.72 * ghost, bias=lerp(0.04, 0.12, fins))
-    off = 0.70 * B.q(7, 5.9, 1.2)                             # one loop leaves the page for the next one
+    off = 0.70 * B.q(7, c_link + 0.2, 1.2)                             # one loop leaves the page for the next one
     for k, cyc in enumerate(LOOPS[2]):
-        g = B.q(7, 4.4 + 0.5 * k, 0.9)
+        g = B.q(7, c_loops - 0.1 + 0.5 * k, 0.9)
         if g <= 0:
             continue
         P = smooth(flat(*loop(cyc, 2, th + (off if k == 0 else 0.0)), 0.0), 8)
@@ -714,7 +761,7 @@ def page_beat(ax, t, B):
         S.tube(P[:n], 0.055, LOOPC[k], sides=9, closed=g >= 0.999, bias=0.05)
     S.draw(ax, 1.0)
     # the table on the left, its twelve copies on their way
-    T = 1 - B.q(7, 4.6, 0.8)
+    T = 1 - B.q(7, c_loops, 0.8)
     x, y = table()
     if T > 0:
         k = 1.75
@@ -724,7 +771,7 @@ def page_beat(ax, t, B):
         ax.fill(X0 - k * x, Y0 + k * y, color=PALE, alpha=0.9 * A, lw=0, zorder=3)
         ax.plot(X0 + k * x, Y0 + k * y, color=WHITE, lw=2, alpha=A, zorder=4)
         ax.plot(X0 - k * x, Y0 + k * y, color=GREY, lw=1.2, alpha=A, zorder=4)
-        txt(ax, X0, Y0 + 0.75, 'the table and its mirror', A, size=20, color=GREY, ha='center')
+        txt(ax, X0, Y0 + 0.75, 'the table and its mirror', A, size=24, color=GREY, ha='center')
         C = tile_centres(S, th, 0.0)
         _, _, sg = page(2, 0, 1, 1, 1)
         for j in range(12):
@@ -734,7 +781,7 @@ def page_beat(ax, t, B):
                 px, py = lerp(X0 + w * 0.45, C[j, 0], f), lerp(Y0 + 3.2, C[j, 1], f) + 0.8 * math.sin(math.pi * f)
                 sz = k * (1 - 0.7 * f)
                 ax.fill(px + sz * w * (x - 0.25), py + sz * (y - 1.75), color=DEEP if w > 0 else PALE, alpha=0.95 * (1 - 0.5 * f), ec=WHITE, lw=0.8, zorder=9)
-    two_arrows(ax, B, B.q(7, 7.0, 1.0), B.q(7, 8.6, 1.8), 1.0)
+    two_arrows(ax, B, B.q(7, c_arr - 0.4, 1.0), B.q(7, c_hex - 0.7, 1.8), 1.0)
 
 
 def two_arrows(ax, B, h, g, a):
@@ -752,13 +799,18 @@ def two_arrows(ax, B, h, g, a):
     for k in range(2):
         z = v[k] * h
         arrow(ax, cx, cy, cx + L * z.real, cy + L * z.imag, a, color=LOOPC[k], lw=5, head=22, zorder=6)
-    txt(ax, cx, 1.35, 'one link: a third of a turn apart', h * a, size=20, color=GREY, ha='center')
+    txt(ax, cx, 1.35, 'one link: a third of a turn apart', h * a, size=24, color=GREY, ha='center')
 
 
 # ------------------------------------------------------------------------------------------------------------- the ladder
 
 FRONT = math.pi / 2 + 2 * math.pi                 # the cut faces the eye
-RUNGS = [(1.5, 2, 3), (5.0, 3, 4), (7.3, 4, 5)]      # (start of the cut, from n, to n) in beat 8
+def rungs(B):
+    """(start of the cut, from n, to n, how long the twist takes) in beat 8: slowly once, as the voice says it, then twice in time for the names."""
+    c, e6, e8 = (cue(B, 8, f) - B.s(8) for f in ('cut the knot', 'E six', 'E eight'))
+    return [(c, 2, 3, 1.7), (e6 - 2.9, 3, 4, 0.8), (e8 - 1.4, 4, 5, 0.8)]
+
+
 
 
 def braid(S, n, gap, a=1.0, cols=(GOLD, GOLD, GOLD)):
@@ -834,8 +886,8 @@ def ladder(ax, t, B):
     n, gap, whole = 2, 0.0, True
     shown, grow = 2, 1 - B.q(8, 1.0, 0.6)                        # the page now shown and how far it has spread from the knot
     lg = 1 - B.q(8, 0.8, 0.5)
-    for c0, n0, n1 in RUNGS:
-        d = 1.9 if n1 == 3 else 1.1                              # the time the twist takes
+    RUNGS = rungs(B)
+    for c0, n0, n1, d in RUNGS:
         if u >= c0:
             gap = 0.30 * (B.q(8, c0, 0.4) - B.q(8, c0 + 0.4 + d, 0.35))
             tw = B.q(8, c0 + 0.35, d)
@@ -843,10 +895,10 @@ def ladder(ax, t, B):
             whole = u >= c0 + 0.75 + d
             shown = n1
             grow = B.q(8, c0 + 0.6 + d, 0.8)
-            nxt = [c for c, a_, b_ in RUNGS if a_ == n1]
+            nxt = [c for c, a_, b_, d_ in RUNGS if a_ == n1]
             if nxt:
                 grow *= 1 - B.q(8, nxt[0] - 0.45, 0.45)
-            lg = B.q(8, c0 + 1.2 + d, 0.9 if n1 < 5 else 1.8) * (1 - (B.q(8, nxt[0] - 0.45, 0.4) if nxt else 0))
+            lg = B.q(8, c0 + 0.9 + d, 0.8 if n1 < 5 else 1.8) * (1 - (B.q(8, nxt[0] - 0.45, 0.4) if nxt else 0))
     if whole and n == int(n):
         put_link(S, int(n), s, a=lerp(0.28, 1.0, solid))
     else:
@@ -862,26 +914,30 @@ def ladder(ax, t, B):
                 S.tube(P[:m], 0.042 if shown > 2 else 0.055, LOOPC[k], sides=7, closed=g >= 0.999, bias=0.06)
     S.draw(ax, 1.0)
     if gap > 0.02:                                               # the cut: how far the loose ends turn
-        c0, n0, n1 = [r for r in RUNGS if u >= r[0]][-1]
         g = ease(gap / 0.30)
-        txt(ax, 8.6, 1.05, 'cut, a third of a twist, glue', g, size=21, color=GREY, ha='center')
+        txt(ax, 8.6, 1.05, 'cut, a third of a twist, glue', g, size=26, color=WHITE, ha='center')
     # the diagrams on the right
-    plane = B.q(8, 10.9, 1.2)
+    c_one = cue(B, 8, 'the lattice one') - B.s(8)
+    plane = B.q(8, c_one + 0.6, 1.2)
     ys = {2: 7.7, 3: 6.35, 4: 4.3, 5: 1.95}
     pw = {2: r'$x^3=y^2$', 3: r'$x^3=y^3$', 4: r'$x^3=y^4$', 5: r'$x^3=y^5$'}
     for m in (2, 3, 4, 5):
         if m == 2:
             g = B.q(8, 1.0, 0.8)
         else:
-            c0, _, _ = RUNGS[m - 3]
-            d = 1.9 if m == 3 else 1.1
-            g = B.q(8, c0 + 1.2 + d, 0.9 if m < 5 else 1.8)
-        a = end * (1 - B.q(8, 10.3, 0.6) if m < 5 else 1)
+            c0, _, _, d = RUNGS[m - 3]
+            g = B.q(8, c0 + 0.9 + d, 0.8 if m < 5 else 1.4)
+        a = end * (1 - B.q(8, c_one, 0.6) if m < 5 else 1)
+        called = {3: 'D four', 4: 'E six', 5: 'E eight'}.get(m)
+        if called:                                               # lit as it is named
+            q = math.exp(-((t - cue(B, 8, called) - 0.35) / 0.35) ** 2) * a * g
+            ax.add_patch(mp.FancyBboxPatch((9.65, ys[m] - 0.55), 5.9 if m == 5 else 4.6, 1.1 if m == 3 else 1.5, boxstyle='round,pad=0.05,rounding_size=0.25', fc=GOLD,
+                                           alpha=0.22 * q, lw=0, zorder=1))
         diagram(ax, m, 10.95, ys[m] - (0.45 * plane if m == 5 else 0), 0.70, a, g)
         if m < 5:
-            txt(ax, 9.45, ys[m], pw[m], a * min(1, 2 * g), size=20, color=GREY, ha='right')
+            txt(ax, 9.45, ys[m], pw[m], a * min(1, 2 * g), size=24, color=GREY, ha='right')
         else:
-            txt(ax, 9.45, ys[m] - 0.45 * plane, pw[m], a * min(1, 2 * g), size=20, color=GREY, ha='right')
+            txt(ax, 9.45, ys[m] - 0.45 * plane, pw[m], a * min(1, 2 * g), size=24, color=GREY, ha='right')
     if plane > 0:
         z, N = e8_plane()
         r = np.abs(z)
@@ -931,7 +987,8 @@ def poincare(ax, t, B):
         return
     u = t - B.s(9)
     end = 1 - B.q(9, B.e(9) - B.s(9) - 0.6, 0.6)
-    two = 1 - B.q(9, 5.0, 0.8)
+    c_join, c_sph, c_dod, c_leave, c_back, c_tenth = (cue(B, 9, f) - B.s(9) for f in ('join them', 'Poincar', 'a dodeca', 'leave by', 'come back', 'a tenth'))
+    two = 1 - B.q(9, c_sph, 0.8)
     part = B.q(9, 0.2, 1.4)                                       # the second copy comes out of the first
     s = math.pi / 2
     if two > 0:
@@ -952,14 +1009,14 @@ def poincare(ax, t, B):
             th = -th
         sheet = np.floor(th / (2 * math.pi)).astype(int)
         sheet = (sheet - sheet[0]) % 2
-        go = B.q(9, 1.5, 3.5)
+        go = B.q(9, 1.3, c_sph - 1.4)
         m = max(2, int(240 * go))
         u8 = B.s(9) - B.s(8)
         roll = lerp(FRONT + 0.30 * math.sin(0.45 * (u8 - 1.2 + u)), FRONT + 0.05 * math.sin(0.5 * u), B.q(9, 0.0, 1.6))
         for c in (0, 1):
             if c == 1 and part <= 0:
                 continue
-            X0 = lerp(lerp(5.1, (4.25, 11.75)[c], part), 8.0, B.q(9, 4.8, 0.9))
+            X0 = lerp(lerp(5.1, (4.25, 11.75)[c], part), 8.0, B.q(9, c_sph - 0.2, 0.9))
             S = Lit(view(roll, 0.72), X0, lerp(4.35, 4.6, part), lerp(1.42, 1.38, part), 0.10)
             put_page(S, 5, math.pi, s, a=lerp(0.34, 1.0, B.q(9, 0.0, 1.0)), nr=18, ne=11, front=((PALE, DEEP) if c == 0 else ('#b48bd0', '#6d4a86')))
             put_link(S, 5, s)
@@ -976,9 +1033,9 @@ def poincare(ax, t, B):
             S.draw(ax, two * (1 if c == 0 else min(1, 2 * part)))
             if sheet[m - 1] == c and 0 < go < 1:
                 halo(ax, S, C[m - 1], YELLOW, two)
-        txt(ax, 4.25, 0.95, 'one copy', part * two * (1 - B.q(9, 4.6, 0.4)), size=21, color=BLUE, ha='center')
-        txt(ax, 11.75, 0.95, 'the other', part * two * (1 - B.q(9, 4.6, 0.4)), size=21, color=PURPLE, ha='center')
-    d = B.q(9, 5.2, 1.0)
+        txt(ax, 4.25, 0.95, 'one copy', part * two * (1 - B.q(9, c_sph - 0.4, 0.4)), size=26, color=BLUE, ha='center')
+        txt(ax, 11.75, 0.95, 'the other', part * two * (1 - B.q(9, c_sph - 0.4, 0.4)), size=26, color=PURPLE, ha='center')
+    d = B.q(9, c_sph + 0.2, 1.0)
     if d <= 0:
         return
     V, D, F = dodecahedron()
@@ -988,13 +1045,13 @@ def poincare(ax, t, B):
     ax_to /= np.linalg.norm(ax_to)
     v = np.cross(D[k], ax_to)
     R0 = about(v / (np.linalg.norm(v) + 1e-12), math.acos(np.clip(D[k] @ ax_to, -1, 1)))
-    sway = about(np.array([0, 1.0, 0]), 0.22 * math.sin(0.55 * (u - 5)))
+    sway = about(np.array([0, 1.0, 0]), 0.22 * math.sin(0.55 * (u - c_sph)))
     R = sway @ R0
     sc = 3.0 * (0.55 + 0.45 * d)
     S = Lit(R, 8.0, 4.5, sc, 0.10)
     glass = 0.20
     S.faces([V[f] for j, f in enumerate(F) if j not in (k, k + 6)], [mix(PALE, DEEP, 0.4)] * 10, a=glass, spec=0.15, amb=0.5)
-    lit = B.q(9, 6.4, 0.6)
+    lit = B.q(9, c_dod + 0.2, 0.6)
     S.faces([V[F[k]]], [YELLOW], a=0.75 * lit + glass * (1 - lit), spec=0.1, amb=0.6)
     S.faces([V[F[k + 6]]], [PURPLE], a=0.75 * lit + glass * (1 - lit), spec=0.1, amb=0.6)
     seen = set()
@@ -1006,18 +1063,32 @@ def poincare(ax, t, B):
                 S.tube(np.linspace(V[e[0]], V[e[1]], 5), 0.022, GOLD, sides=6, closed=False, bias=0.01)
     # the exit face carried to the opposite one, turning by a tenth as it goes
     c = V[F[k]].mean(0)
-    w1, w2 = B.q(9, 7.4, 1.2), B.q(9, 8.7, 1.2)                   # out through one face, back in through the opposite one
+    w1, w2 = B.q(9, c_leave, 1.2), B.q(9, max(c_leave + 1.25, c_back), 1.2)                   # out through one face, back in through the opposite one
     if 0 < w1 and w2 < 1:
         q = c * 1.55 * w1 if w2 <= 0 else -c * 1.55 * (1 - w2)
         S.ball(q, 0.085, WHITE, n=8, bias=0.05)
-    slide, tw = B.q(9, 9.8, 1.2), B.q(9, 10.9, 1.3)
+    slide, tw = B.q(9, c_tenth - 1.1, 1.1), B.q(9, c_tenth, 1.3)
     if slide > 0:
         Pn = (V[F[k]] - c) @ about(D[k], math.pi / 5 * tw).T + c * (1 - 2 * slide)
         S.tube(np.concatenate([np.linspace(Pn[i], Pn[(i + 1) % 5], 6)[:-1] for i in range(5)]), 0.036, YELLOW, sides=7, bias=0.06)
         S.ball(Pn[0], 0.06, WHITE, n=7, bias=0.09)
         if slide >= 0.98:
             q = S.project(-c[None])[0]
-            txt(ax, q[0] - 0.9, 1.0, 'a tenth of a turn', B.q(9, 10.8, 0.5) * end, size=22, color=YELLOW, ha='center')
+            txt(ax, q[0] - 0.9, 1.0, 'a tenth of a turn', B.q(9, c_tenth, 0.5) * end * (1 - by(t, cue(B, 9, 'some can') - 0.6)), size=26, color=YELLOW, ha='center')
+    # a loop that cannot be pulled shut: through the middle, out by one face and in by the opposite one; pull, and it only goes tight
+    t0 = cue(B, 9, 'every loop')
+    lp = ease((t - t0) / 1.0)
+    if lp > 0:
+        w = np.linspace(-1, 1, 60)
+        side = np.cross(c, [0.3, 1.0, 0.2])
+        side = side / np.linalg.norm(side)
+        pull = 0.55 * (0.5 + 0.5 * math.cos(2.1 * max(0.0, t - t0 - 1.0))) if t > t0 + 1.0 else 0.55
+        curve = w[:, None] * c + (pull * (1 - w ** 2))[:, None] * side
+        m = max(2, int(60 * lp))
+        S.tube(curve[:m], 0.030, WHITE, sides=7, closed=False, bias=0.08)
+        run = c * (2 * (((t - t0) * 0.45) % 1.0) - 1)
+        S.ball(run + pull * (1 - (run @ c / (c @ c)) ** 2) * side, 0.075, YELLOW, n=8, bias=0.12)
+        txt(ax, 15.4, 0.95, "closed, but it can't be pulled shut", by(t, cue(B, 9, 'some can') - 0.1, 0.7) * end, size=26, color=WHITE, ha='right')
     S.draw(ax, d * end, fog=0.35, zr=(-1.1, 1.0))
 
 
@@ -1060,15 +1131,16 @@ def grassmann(ax, t, B):
     u = t - B.s(10)
     end = 1 - B.q(10, B.e(10) - B.s(10) - 0.6, 0.6)
     a = B.q(10, 0.0, 0.7) * end
-    join = B.q(10, 5.9, 1.5)
-    more = B.q(10, 7.8, 1.8)
+    c_gr, c_ph, c_chk = (cue(B, 10, f) - B.s(10) for f in ('the Grassmannian', 'where physicists', 'and the project'))
+    join = B.q(10, c_chk - 1.9, 1.5)
+    more = B.q(10, c_chk + 0.3, 1.8)
     D = 1.22
     gl, gr = lerp(4.1, 8.0, join), lerp(11.9, 8.0, join)
     shift = -2.0 * D * more                                       # room for the later rungs
     gy = lerp(2.12, 4.1, join)
     zoom = lerp(1.0, 1.72, join) * lerp(1, 0.77, more)
     pos = lambda cx, i, j: (cx + shift * zoom + (j - 1.5) * D * zoom, gy + (0.5 - i) * D * zoom)
-    top = 1 - B.q(10, 5.6, 0.9)
+    top = 1 - B.q(10, c_chk - 2.2, 0.9)
     idx, M = grid_links(5)
     lg = B.q(10, 0.5, 2.0)
     s = math.pi / 2
@@ -1096,7 +1168,7 @@ def grassmann(ax, t, B):
         x0, y0 = pos(gl, *idx[k])
         ax.plot([x0], [y0], 'o', ms=17 + 30 * join, color=LOOPC[k], alpha=ga * g * (1 - 0.55 * join), zorder=4 if join < 0.5 else 3, mec='none')
     # eight particles, and the triples of them that make the Grassmannian's first set of coordinates
-    r = B.q(10, 3.0, 1.0) * end
+    r = B.q(10, c_gr - 1.0, 1.0) * end
     if r > 0:
         if top > 0:
             c = (11.9, 5.75)
@@ -1107,12 +1179,12 @@ def grassmann(ax, t, B):
                 ax.plot([c[0] + 0.85 * e.real, c[0] + 2.05 * e.real], [c[1] + 0.85 * e.imag, c[1] + 2.05 * e.imag], color=WHITE, lw=2.6, alpha=0.85 * r * top)
                 w = 2.05 - 1.2 * f if k < 3 else 0.85 + 1.2 * f
                 glowdot(ax, c[0] + w * e.real, c[1] + w * e.imag, TEAL, r * top, ms=7, r=2)
-                txt(ax, c[0] + 2.32 * e.real, c[1] + 2.32 * e.imag, str(k + 1), r * top, size=18, color=GREY, ha='center', slide=0)
+                txt(ax, c[0] + 2.32 * e.real, c[1] + 2.32 * e.imag, str(k + 1), r * top, size=22, color=GREY, ha='center', slide=0)
             for q in range(6, 0, -1):
                 ax.add_patch(mp.Circle(c, 0.85 * (1 + 0.06 * q), color=TEAL, alpha=0.05 * r * top, lw=0))
             ax.add_patch(mp.Circle(c, 0.85, fc=mix(TEAL, BG, 0.55), ec=TEAL, lw=2.4, alpha=r * top, zorder=4))
         cols = 4 + (4 if more > 0 else 0)
-        rg = B.q(10, 3.3, 1.8)
+        rg = B.q(10, c_gr - 0.6, 1.8)
         for (p, q) in seed_arrows(cols):
             f = 1.0
             far = max(p[1], q[1])
@@ -1137,10 +1209,10 @@ def grassmann(ax, t, B):
                 ax.plot(x0 + 0.86 * e.real, y0 + 0.86 * e.imag, 'o', ms=3.2, color=GREY, alpha=r * f, zorder=7)
                 w = e[[v - 1 for v in tri]] * 0.86
                 ax.fill(x0 + w.real, y0 + w.imag, color=LOOPC[4 * i + j] if j < 4 else TEAL, alpha=0.85 * r * f, zorder=7, lw=0)
-    b = B.q(10, 7.6, 0.8) * end
+    b = B.q(10, c_chk, 0.8) * end
     txt(ax, 8.0, 7.2, 'the same grid, checked at every rung', b, size=30, color=GREEN, ha='center')
-    txt(ax, 4.1, 0.86, 'which loop links which', a * (1 - B.q(10, 5.4, 0.5)) * B.q(10, 1.2, 0.6), size=20, color=GREY, ha='center')
-    txt(ax, 11.9, 0.86, 'triples of eight particles', r * (1 - B.q(10, 5.4, 0.5)), size=20, color=GREY, ha='center')
+    txt(ax, 4.1, 0.86, 'which loop links which', a * (1 - B.q(10, c_chk - 2.4, 0.5)) * B.q(10, 0.6, 0.6), size=24, color=GREY, ha='center')
+    txt(ax, 11.9, 0.86, 'triples of eight particles', r * (1 - B.q(10, c_chk - 2.4, 0.5)), size=24, color=GREY, ha='center')
 
 
 # --------------------------------------------------------------------------------------------------------- the associahedron
@@ -1258,15 +1330,19 @@ def scattering(ax, t, B):
     a = B.q(11, 0.0, 0.8)
     P, E, F, tris, cells, walk = associahedron()
     parts, th, run = moments()
-    gone = B.q(11, 16.1, 0.5)
-    away = B.q(11, 16.4, 0.9)                                      # the last sentence: only the distances stay
-    cx, cy, sc = lerp(4.1, 3.35, B.q(11, 5.3, 1.0)), 4.75, lerp(2.75, 2.35, B.q(11, 5.3, 1.0))
+    c_pro, c_sum, c_avg, c_one, c_all, c_law, c_small, c_gap = (cue(B, 11, f) - B.s(11) for f in (
+        'The project', 'add up', 'an average', 'from the one', 'to all the rest', 'if those', 'The smallest', 'the gap'))
+    c_k = [cue(B, 11, f) - B.s(11) - 0.15 for f in ('corners, edges', 'edges, faces', 'faces and', 'inside, each')]
+    gone = B.q(11, c_law - 0.2, 0.5)
+    away = B.q(11, c_law, 0.9)                               # the last sentences: only the distances stay
+    aside = B.q(11, c_pro, 1.0)
+    cx, cy, sc = lerp(4.1, 3.35, aside), 4.75, lerp(2.75, 2.35, aside)
     S = Lit(rot3(0.32 * t, 0.42), cx, cy, sc, 0.10)
-    kind = [B.q(11, 6.5 + 0.65 * k, 0.5) for k in range(4)]       # corners, edges, faces, body counted
-    apart = 0.26 * (B.q(11, 7.3, 0.8) - B.q(11, 9.9, 1.0))
+    kind = [B.q(11, x, 0.5) for x in c_k]       # corners, edges, faces, body counted
+    apart = 0.26 * (B.q(11, c_k[2], 0.8) - B.q(11, c_avg, 1.0))
     cols = [mix(TEAL, BLUE, (k % 3) / 3) if len(f) == 5 else mix(PURPLE, BLUE, 0.25) for k, f in enumerate(F)]
     polys = [P[f] + apart * P[f].mean(0) / np.linalg.norm(P[f].mean(0)) for f in F]
-    pulse = lambda k: math.sin(math.pi * min(1.0, max(0.0, (u - 6.3 - 0.65 * k) / 0.9)))
+    pulse = lambda k: math.sin(math.pi * min(1.0, max(0.0, (u - c_k[k] + 0.1) / 0.9)))
     cols = [mix(c, WHITE, 0.45 * pulse(2)) for c in cols]
     layer = 6.0
     S.faces(polys, cols, layer=layer, spec=0.28, amb=0.34)
@@ -1281,20 +1357,20 @@ def scattering(ax, t, B):
         S.tube(np.linspace(P[i], P[j], 6), 0.022 * (1 + 0.9 * pulse(1)), mix(mix(GOLD, WHITE, 0.2), WHITE, 0.6 * pulse(1)), sides=6, closed=False, over=top(i, j))
     for k in range(14):
         S.ball(P[k], 0.05 * (1 + 0.8 * pulse(0)), mix(GOLD, YELLOW, pulse(0)), n=6, over=top(k) + 0.1)
-    step = min(12.999, max(0.0, (u - 0.8) / 0.85))
+    step = min(12.999, max(0.0, (u - 0.5) / 0.75))
     i, f = int(step), ease((step - int(step) - 0.25) / 0.65)
     w = lerp(P[walk[i]], P[walk[i + 1]], f)
-    wa = a * (1 - B.q(11, 5.4, 0.8))
+    wa = a * (1 - aside)
     if wa > 0:
         S.ball(w, 0.085, YELLOW, n=8, over=top(walk[i], walk[i + 1]) + 0.3)
     S.draw(ax, a * (1 - gone), fog=0.35, zr=(-1.1, 1.0))
     if wa > 0:
         halo(ax, S, w, YELLOW, wa)
         branching(ax, 11.7, 4.9, 1.95, walk[i], walk[i + 1], f, wa * B.q(11, 0.3, 0.8))
-        txt(ax, 4.1, 0.85, 'the associahedron', wa * B.q(11, 0.6, 0.6), size=21, color=GREY, ha='center')
+        txt(ax, 4.1, 0.85, 'the associahedron', wa * B.q(11, 0.6, 0.6), size=24, color=GREY, ha='center')
     # left bar: the pieces with their weights; right bar: the running average of the distance cubed
     unit = 5.6 / sum(parts)
-    b = B.q(11, 5.9, 0.7) * (1 - gone)
+    b = B.q(11, c_k[0] - 0.4, 0.7) * (1 - gone)
     names = ['corners', 'edges', 'faces', 'inside']
     pc = [GOLD, mix(GOLD, WHITE, 0.45), TEAL, BLUE]
     if b > 0:
@@ -1305,17 +1381,17 @@ def scattering(ax, t, B):
             ax.add_patch(mp.Rectangle((X - 0.36, y0), 0.72, h, color=pc[k], alpha=0.92 * b, lw=0, zorder=3))
             if kind[k] > 0:
                 blocks(ax, X - 0.95, y0 + max(h, 0.05) / 2, k, pc[k], b * kind[k])
-                txt(ax, X - 1.45, y0 + max(h, 0.05) / 2, names[k], b * kind[k], size=20, color=pc[k], ha='right', slide=0)
+                txt(ax, X - 1.45, y0 + max(h, 0.05) / 2, names[k], b * kind[k], size=24, color=pc[k], ha='right', slide=0)
             y0 += h
-        sw = B.q(11, 10.4, 4.8)
+        sw = B.q(11, c_one, c_law - 1.7 - c_one)
         v = float(np.interp(sw * math.pi, th, run)) * unit
         ax.add_patch(mp.Rectangle((X + 1.06, 1.75), 0.72, v, color=GREEN, alpha=0.92 * b, lw=0, zorder=3))
-        txt(ax, X + 1.42, 1.38, 'average', b * B.q(11, 10.2, 0.6), size=19, color=GREEN, ha='center')
-        lv = B.q(11, 15.0, 0.5)
+        txt(ax, X + 1.42, 1.38, 'average', b * B.q(11, c_avg, 0.6), size=24, color=GREEN, ha='center')
+        lv = B.q(11, c_law - 1.9, 0.4)
         if lv > 0:
             ax.plot([X - 0.6, X + 2.0], [1.75 + sum(parts) * unit] * 2, color=WHITE, lw=2, ls=(0, (4, 3)), alpha=b * lv, zorder=5)
     # the states: one that every step leaves alone, and the rest inside the band
-    g = B.q(11, 9.7, 0.8)
+    g = B.q(11, c_avg + 0.3, 0.8)
     if g > 0:
         X0, X1, yb = lerp(11.3, 1.6, away), lerp(14.75, 14.3, away), lerp(3.0, 3.1, away)
         edge = 2 * math.sqrt(Q5)
@@ -1326,28 +1402,35 @@ def scattering(ax, t, B):
         ax.fill(xs(edge * np.cos(c)), yb + hh * np.sin(c), color=PURPLE, alpha=0.42 * g, lw=0)
         ax.plot(xs(edge * np.cos(c)), yb + hh * np.sin(c), color=PURPLE, lw=2.4, alpha=g)
         glow(ax, [xs(6), xs(6)], [yb, yb + 1.35 * hh], GREEN, g, lw=4)
-        sw = B.q(11, 10.4, 4.8)
-        lam = edge * math.cos(math.pi * sw) if away <= 0 else lerp(edge * math.cos(math.pi * sw), edge, B.q(11, 18.4, 1.0))
+        sw = B.q(11, c_one, c_law - 1.7 - c_one)
+        lam = edge * math.cos(math.pi * sw) if away <= 0 else lerp(edge * math.cos(math.pi * sw), edge, B.q(11, c_small - 0.1, 1.0))
         yy = yb - 0.45
-        col = B.q(11, 19.3, 0.4)
+        col = B.q(11, c_gap - 0.15, 0.4)
         cc = mix(WHITE, YELLOW, col)
         glowdot(ax, xs(lam), yb, cc, g, ms=10)
         ax.annotate('', (xs(lam), yy), (xs(6), yy), arrowprops=dict(arrowstyle='<->', color=cc, lw=2.6 + 1.4 * col, alpha=g, shrinkA=0, shrinkB=0))
-        txt(ax, xs(6), yb + 1.35 * hh + 0.35, 'left alone', g, size=21, color=GREEN, ha='center')
-        spread = B.q(11, 16.9, 1.6)                                # the rest, spread by the law the average is taken over
+        txt(ax, xs(6), yb + 1.35 * hh + 0.35, 'left alone', g, size=24, color=GREEN, ha='center')
+        spread = B.q(11, c_law + 0.3, 1.6)                                # the rest, spread by the law the average is taken over
         for i in range(27):
             v = edge * (2 * (i + 0.5) / 27 - 1)
             top = hh * math.sqrt(1 - (v / edge) ** 2)
             for j in range(int((top - 0.08) / 0.2)):
                 al = spread * ease((3.4 * spread - 0.2 * j - 0.05 * abs(i - 13)) / 0.5) * away
                 if al > 0:
-                    ax.plot([xs(v)], [yb + 0.16 + 0.2 * j], 'o', ms=4.6, color=mix(PURPLE, WHITE, 0.45), alpha=0.75 * al, mec='none', zorder=2)
-        txt(ax, xs(0), yb + 0.60 * hh, 'the rest', g * (1 - gone), size=21, color=WHITE, ha='center', slide=0)
-        txt(ax, xs(0), yb + 0.31 * hh, '(semicircle law)', g * (1 - gone), size=18, color=WHITE, ha='center', slide=0)
-        txt(ax, xs(0), yb + hh + 0.4, 'the rest (semicircle law)', g * ease((away - 0.3) / 0.5), size=24, color=WHITE, ha='center', slide=0)
+                    w_ = 0.045 * math.sin(3.1 * u + 1.7 * i + 2.3 * j)
+                    ax.plot([xs(v) + w_], [yb + 0.16 + 0.2 * j + 0.03 * math.sin(2.3 * u + 2.9 * i + j)], 'o', ms=4.6, color=mix(PURPLE, WHITE, 0.45), alpha=0.75 * al, mec='none', zorder=2)
+        txt(ax, xs(0), yb + 0.60 * hh, 'the rest', g * (1 - gone), size=24, color=WHITE, ha='center', slide=0)
+        txt(ax, xs(0), yb + 0.31 * hh, '(semicircle law)', g * (1 - gone), size=20, color=WHITE, ha='center', slide=0)
+        txt(ax, xs(0), yb + hh + 0.4, 'the rest (semicircle law)', g * ease((away - 0.3) / 0.5) * (1 - B.q(11, c_gap, 0.6)), size=28, color=WHITE, ha='center', slide=0)
         xm = (xs(lam) + xs(6)) / 2
-        txt(ax, min(xm, 14.4), yy - 0.42, 'distance, cubed', g * (1 - gone), size=19, color=cc, ha='center')
-        txt(ax, xm, yy - 0.5, 'the gap', col, size=32, color=YELLOW, ha='center')
+        txt(ax, min(xm, 14.4), yy - 0.42, 'distance, cubed', g * (1 - gone), size=24, color=cc, ha='center')
+        txt(ax, xm, yy - 0.5, 'the gap', col, size=38, color=YELLOW, ha='center')
+        near = ease((u - c_gap + 0.5) / 4.5)
+        if near > 0:
+            h_ = 9 * lerp(1.0, 0.52, near)
+            mx, my = lerp(8.0, xm - 0.6, near), lerp(4.5, yb + 0.9, near)
+            ax.set_xlim(mx - h_ * 8 / 9, mx + h_ * 8 / 9)
+            ax.set_ylim(my - h_ / 2, my + h_ / 2)
 
 
 def draw(fig, t, B):

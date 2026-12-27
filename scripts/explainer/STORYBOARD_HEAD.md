@@ -9,7 +9,9 @@ and then how are they proved, how are they connected"; "no so what or why or rea
 "you shouldn't be narrating arithmetic"; "you shouldn't be focusing this by explaining the Lean"; on the first animated cut: "its a good
 start but could be improved a lot", "you should work in the penrose process its pretty good, myers perry", "26 is leech? vs 24 we have the
 32?", "don't we have naviar stores with the penrose light cones focus and respeating", "its not clear you haven't woven and explained how
-things works clearly despite the lean proof giving you tremendous geometric insight".
+things works clearly despite the lean proof giving you tremendous geometric insight"; on the reworked cut: "what about pointclaire and ricci flow its everwhhere in our stuff",
+"its also in the penrose light cone", "also the eurler product is everywhere", "you should put the poinclarie in and how we use it",
+"what about the myers perry stuff?", "its getting better the video but it could be refined", "can you use siri", "yeah siri is way better".
 
 **The question through all three parts.** So many proofs at once: are they really separate, or is there one mechanism underneath, and why
 does it look like physics?
@@ -52,3 +54,24 @@ sentence against the statement it rests on, every number on screen recomputed wi
   every point of the line; why those points is open.
 - *Turok's sheet swap, the horizon swap and the modular flip* are three different moves, and the third is the first two together.
 - *Notes on the line one half:* no leak through the walls is not enough; the table is also too narrow for a slow note.
+
+Added to Part III the same evening, checked the same way:
+
+- *The Ricci flow, the light cone and Poincaré* (`p3_ricci`): one push, two laws. The light cone sorts what the flow does: outside it, a surface
+  ruled by light rays closes onto the cone; inside it, Poincaré's half-plane opens for ever, on the same clock. His question needs "three
+  dimensions"; of the blobs with the same *scalar* curvature the round one lasts longest (at equal volume that is false); surgery ends with every
+  piece gone, not with every piece round. In Yang–Mills the existence proof follows the flow only part of the way, and no gap follows from it.
+- *How Poincaré is used* (`p3_gap`): the gap is the slope below which no pattern's strain falls. The same inequality for waves on a line, charged extra at
+  the logarithms of the primes, would give the Riemann hypothesis again; it holds only for waves with one weighted average taken out. For
+  the field it is proved in every finite box with a share that shrinks with the box; a share that does not is what is missing.
+- *His first guess* (`p3_knot`): the dodecahedron space, where every loop bounds a surface and some still cannot be pulled shut.
+- *The Euler product* (`p3_euler`): a sparser grid is the overlap of one grid for each prime, in one way; a prime's factor is a tower of grids, and the
+  prime at the end of the quadratic counts the roads that double back; the layers of the product give out at one and at one half. The product
+  says nothing about zeros by itself, and the flip says only that a zero has a twin; what settles it is the balance.
+- *Myers and Perry's hole* (`p3_penrose`, `p3_ladder`): the hole is shown first, turning in one plane, then two, then three; each plane becomes a page. The
+  steps out of E eight at two, 135 of them, sort into four boosts, of which three move, and a hole in eight dimensions has three planes of spin; the plane adds one
+  to both. The two counts are theorems; that both count the turning pairs of directions is classical.
+
+**Refined** (Part III so far). Every section was watched against its words: no picture stands still for more than about two seconds, labels are readable on a phone, each
+section opens on the last picture of the one before, and the pictures start on the word. The voice is Siri, the Mac's system voice; `engine.py` finds the words by
+matching the stops of the text with the pauses of the recording (`cue`).

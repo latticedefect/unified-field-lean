@@ -15,7 +15,8 @@ Claims (T = theorem of the tree, C = classical, S = the same shape only):
   -> T RicciFocus.lean:204 forever_iff, :187 life_of_energy. As the dial turns the picture passes from the hole's own speed to this law; same resting places
 - Twist: rho0/(1 - rho0 s) is infinite at a real s exactly when rho0 is real -> T Focusing.lean:108 twist_never_focuses. Straight rays on a hyperboloid -> C
 - The bundle is a point tau, a length s of space is tau + s, focus = 0, width = |tau| -> T Lens.lean:71 flight_smul, :85 bench_never_focuses
-- With a steady source inside the edge the point circles the root above the line, for ever -> C (the flow is a one-parameter group in SL(2, R)), with :85
+- "Left the line the same way": past the edge the roots are M +- i sqrt(a^2 - M^2), a mirror pair off the real line, as the point tau of a twisted
+  bundle is off it -> algebra, with :85. Drawn at the height of the bundle's own point; the same way, not the same point
 - Light leaving a spinning hole goes out along rho e^((kappa + i Omega) s), rho its distance from the horizon, and after a full turn it is the same,
   larger by e^(2 pi kappa/Omega) -> T HoleComplexTime/ComplexTime.lean:141 ray_turn; :334 every_step_occurs (a hole with the step 4: a/M = 0.9765). That
   Kerr's outgoing principal light does this just outside the horizon -> C, integrated here from the metric: 4.0000 for one turn, to leading order in rho.
@@ -23,7 +24,8 @@ Claims (T = theorem of the tree, C = classical, S = the same shape only):
 - The staircase that never ends -> T Vendor/Whole/Dec25/PenroseFigures/ImpossibleStaircase.lean:120 hole_staircase, :136 kerr_impossible, :146
   every_staircase_is_a_hole
 - The claimed collapse of water repeats smaller and turned -> S, claimed and unreviewed (arXiv:2612.09131, section 11); not the same equation
-- One step with its rims glued is a torus -> C (the punctured plane modulo a scaling); its nome is one over the step -> T HoleComplexTime/ComplexTime.lean:326
+- One step with its rims glued is a torus -> C (the punctured plane modulo a scaling); unrolled by the logarithm it is a rectangle, one side the full
+  turn, the other the zoom in that turn, in the ratio kappa/Omega, pull over spin;  its nome is one over the step -> T HoleComplexTime/ComplexTime.lean:326
   turn_is_nome; it is square exactly when pull and spin are equal, M^2 = 2a^2 -> T :273 equal_rates_iff (with every_point)
 - The flat universe of light and vacuum energy, a'^2 = a^4 + 1 in conformal time, runs round a closed path on y^2 = x^3 - 4x -> T AeonCurve/Epochs.lean:34 constraint_iff_epoch,
   :90 aeonCurve_zero; that this curve is the square torus -> C (j = 1728; T TwoHorizons.lean:410 corner_j at the corner i). The same shape, not a map
@@ -35,10 +37,14 @@ Claims (T = theorem of the tree, C = classical, S = the same shape only):
   in it the universes never come back: what closes after two steps is the path on the curve, not the history of the world
 - One unit gap and one unit lens make every move of the modular group -> T Lens.lean:144 unit_bench; the tiling -> C
 - The two horizons are the points i r+/a, i r-/a -> T HoleComplexTime/TwoHorizons.lean:72 flip_swaps_horizons
-Changed from the last cut: the section is new.
+Changed from the last cut: the bundle is the one the section before ends on; one gauge shows the runaway in place of an unlabelled clock; the dial is
+on screen when it is turned; the untwisted point falls into the focus first, then the twisted one passes over it, then the roots leave the line; the
+torus is shown unrolled beside itself; the circles round the root, which nothing explained, are gone.
 """
+from engine import cue as word_at
 from kit import *
 from sec.p1_fluids import arms_rgb, grid, heat, STEP
+from sec.p3_kerr import dial
 
 TITLE = 'Focus, and repeat'
 BEATS = [
@@ -47,7 +53,7 @@ BEATS = [
     "It is a loop like the whirl's. The faster the rays close in, the faster the closing grows. A drop of water follows the same law, with pressure "
     "in place of matter. But pressure can push either way, and that is part of why water is harder.",
     "Near a black hole, light cones tip, until light aimed outward stands still. It stands in two places, the two horizons: the roots of our "
-    "quadratic. Turn the dial. They meet at the edge, and leave the line. Now no light aimed outward can stand still, and all of it runs away.",
+    "quadratic. Turn the dial. They meet at the edge, and leave the line. Now no outward light can rest: all of it runs away.",
     "What saves a bundle is twist. Let the rays turn a little as they go, and they slide past one another: a narrow waist, and the bundle opens again.",
     "Twist is a second direction. An untwisted bundle is a point sliding along a line, straight into the focus. Twist lifts it off the line, and it "
     "passes over. The two lost roots left the line the same way.",
@@ -60,6 +66,16 @@ BEATS = [
     "One last machine: a row of lenses. A gap slides the bundle's point along, a lens swings it round. One standard gap and one standard lens, in every "
     "order, carry a single tile over the whole half-plane. That is where the two horizons live, and where we go next.",
 ]
+
+
+def cue(B, i, frag):
+    """The moment (seconds) the voice says `frag` in beat i."""
+    return word_at(B, BEATS, i, frag)
+
+
+def at(t, t0, d=0.6):
+    """In over d seconds, from just before t0."""
+    return ease((t - t0 + 0.15) / d)
 
 
 # ------------------------------------------------------------------------------------------------------------- a bundle of light
@@ -98,99 +114,122 @@ def width(mass):
     return w, XS[k - 1] + h * w[k - 1] / max(1e-9, w[k - 1] - w[k])
 
 
+W0 = 2.5                                          # the bundle's width where it comes in
+
+
+def bench3(tau):
+    """The eye on the bundle, drifting slowly round it; tau: seconds from the first word of this section."""
+    return Scene3(rot3(0.30 - 0.012 * tau, 0.22), 8.0, 4.6, 1.12, persp=0.03)
+
+
+def bundle(ax, S, w, xf, al, upto=1.0, color=GREEN):
+    x = np.linspace(-6.0, lerp(-6.0, xf, upto), 80)
+    r = W0 * np.interp(x, XS, w)
+    rays(ax, S, lambda th: np.column_stack([x, r * math.cos(th), r * math.sin(th)]), al, color=color)
+
+
+def rings_on(ax, S, w, xf, run, a, tau):
+    """Wave fronts running down the bundle as far as the light has come."""
+    for k in range(6):
+        f = (tau * 0.20 + k / 6) % 1.0
+        x = lerp(-6.0, xf, f)
+        if f < run:
+            ring(ax, S, x, W0 * np.interp(x, XS, w), a * min(1, 8 * f, 8 * (1 - f), 12 * (run - f)))
+
+
+def run_at(tau):
+    """How far the light has come: it sets out at the end of the section before (tau = -6)."""
+    return min(1.0, max(0.0, (tau + 6.0) / 9.6))
+
+
+def first_bundle(ax, al, tau):
+    """The bundle in empty space, as the section before leaves it and this one takes it up."""
+    S, (w, x0) = bench3(tau), width(0.0)
+    bundle(ax, S, w, x0, al, upto=run_at(tau))
+    rings_on(ax, S, w, x0, run_at(tau), al, tau)
+
+
 def focusing(ax, ui, t, B):
-    a = B.a(0, 0.8) * (1 - B.q(1, 0.0, 0.8))
+    s0, s1 = B.s(0), B.s(1)
+    a = 1 - B.q(1, 0.0, 0.8)
     if a <= 0:
         return
-    L = B.e(0) - B.s(0)
-    m = round(B.q(0, 0.60 * L, 0.27 * L), 2)
-    S = Scene3(rot3(0.30 - 0.012 * (t - B.s(0)), 0.22), 8.0, 4.6, 1.12, persp=0.03)
-    W0 = 2.5
-    run = B.q(0, -0.8, 5.4)
-    def bundle(w, xf, al, upto=1.0, color=GREEN):
-        xe = lerp(-6.0, xf, upto)
-        x = np.linspace(-6.0, xe, 80)
-        r = W0 * np.interp(x, XS, w)
-        rays(ax, S, lambda th: np.column_stack([x, r * math.cos(th), r * math.sin(th)]), al, color=color)
-        return xe
+    tau = t - s0
+    m = round(at(t, cue(B, 0, 'Ordinary matter'), 2.6), 2)
+    S = bench3(tau)
     w0, x0 = width(0.0)
     w1, x1 = width(m)
     if m > 0:
-        bundle(w0, x0, a * 0.22, color=GREY)
+        bundle(ax, S, w0, x0, a * 0.22, color=GREY)
         q = S.project(np.array([[x0, 0, 0]]))[0]
         ax.plot([q[0]], [q[1]], 'o', ms=17, mfc='none', mec=GREY, mew=2, alpha=a, zorder=5)
-        txt(ui, q[0], q[1] - 0.7, 'without matter', a * m, size=20, color=GREY, ha='center', slide=0)
+        txt(ui, q[0], q[1] - 0.7, 'without matter', a * m, size=22, color=GREY, ha='center', slide=0)
         c = S.project(np.array([[-1.2, 0, 0]]))[0]
         rng = np.random.default_rng(2)
         for x_, y_, z_ in rng.normal(0, 0.62, (110, 3)):
             p = S.project(np.array([[-1.2 + x_, y_, z_]]))[0]
             ax.plot([p[0]], [p[1]], 'o', ms=5 + 3 * rng.random(), color=GOLD, alpha=0.5 * a * m, mec='none', zorder=3)
-        txt(ui, c[0], 1.45, 'matter', a * m, size=22, color=GOLD, ha='center', slide=0)
-    bundle(w1, x1, a, upto=run)
-    for k in range(6):
-        f = ((t - B.s(0)) * 0.20 + k / 6) % 1.0
-        x = lerp(-6.0, x1, f)
-        if f < run:
-            ring(ax, S, x, W0 * np.interp(x, XS, w1), a * min(1, 8 * f) * min(1, 8 * (1 - f)))
+        txt(ui, c[0], 1.45, 'matter', a * m, size=26, color=GOLD, ha='center', slide=0)
+    bundle(ax, S, w1, x1, a, upto=run_at(tau))
+    rings_on(ax, S, w1, x1, run_at(tau), a, tau)
     q = S.project(np.array([[x1, 0, 0]]))[0]
-    glowdot(ax, q[0], q[1], RED, a * B.q(0, 4.4, 0.5), ms=12, r=4, zorder=8)
-    txt(ui, q[0], q[1] + 0.65, 'focus', a * B.q(0, 4.6, 0.6), size=24, color=RED, ha='center', slide=0)
+    glowdot(ax, q[0], q[1], RED, a * at(tau, 3.4, 0.5), ms=12, r=4, zorder=8)
+    txt(ui, q[0], q[1] + 0.65, 'focus', a * at(tau, 3.5), size=28, color=RED, ha='center', slide=0)
 
 
 # ------------------------------------------------------------------------------------------------------------- the same law twice
 
 def same_law(ax, ui, t, B):
-    a = B.q(1, 0.6, 0.9) * (1 - B.q(2, 0.0, 0.8))
+    a = B.q(1, 0.1, 0.9) * (1 - B.q(2, 0.0, 0.8))
     if a <= 0:
         return
-    L = B.e(1) - B.s(1)
-    T = 6.6
-    u = ((t - B.s(1) - 1.2) / T)
-    lap = max(0.0, u)
-    u = lap % 1.0 if lap < 2 else 0.35 + 0.0 * lap
+    c_fast, c_drop, c_press, c_mat, c_but = (cue(B, 1, f) for f in ('The faster', 'A drop of', 'with pressure', 'in place', 'But pressure'))
+    t0, t1 = c_fast - 0.6, c_drop - 0.2             # one run for the light alone, then one for both, to the end of the beat
+    u = max(0.0, (t - t0) / (t1 - t0)) if t < t1 else min(0.999, (t - t1) / (B.e(1) + 0.3 - t1))
     left = max(0.012, 1 - u / 0.94)
-    lx, rx, cy, R = 4.2, 11.8, 5.35, 2.0
+    lx, rx, cy, R = 3.9, 12.1, 5.0, 2.0
     # light, seen end on: straight rays keep their speed, so the width falls evenly and the rate, speed over width, runs away
     th = np.linspace(0, 2 * math.pi, 25)[:-1]
-    for k in range(5):
-        r = R * 0.5 ** k
-        ax.add_patch(mp.Circle((lx, cy), r, fc='none', ec=DIM, lw=1.1, alpha=0.8 * a))
     r = R * left
     ax.scatter(lx + r * np.cos(th), cy + r * np.sin(th), s=46, color=GREEN, alpha=a, lw=0, zorder=5)
     c = np.linspace(0, 2 * math.pi, 90)
+    ax.plot(lx + R * np.cos(c), cy + R * np.sin(c), color=DIM, lw=1.1, alpha=0.8 * a)
     glow(ax, lx + r * np.cos(c), cy + r * np.sin(c), GREEN, a, lw=2, r=2, zorder=4)
+    for q in th[::3]:                              # how fast each ray moves in stays the same; how fast the circle closes, for its size, does not
+        ax.plot([lx + r * math.cos(q), lx + min(R, r + 0.5) * math.cos(q)], [cy + r * math.sin(q), cy + min(R, r + 0.5) * math.sin(q)], color=GREEN, lw=2, alpha=0.5 * a)
     # water: a drop in the model where pressure pushes equally all round: two sides grow as 1/left, the third falls as left^2 (the camera
     # pulls back once the drop fills its half of the frame)
-    g = 1 / left
-    S = Scene3(rot3(0.45, 0.42), rx, cy, min(1.0, 2.3 * left), persp=0.0)
-    v, w = np.meshgrid(np.linspace(0, 2 * math.pi, 45), np.linspace(0, math.pi, 25))
-    r0 = 1.15
-    S.surface(r0 * g * np.cos(v) * np.sin(w), r0 * left ** 2 * np.cos(w), r0 * g * np.sin(v) * np.sin(w), BLUE, a=0.99)
-    S.draw(ax, a, zorder=4)
-    # one clock for both: each block halves the time that is left
-    x0, x1, y = 5.0, 11.0, 2.62
-    for k in range(8):
-        b0, b1 = 1 - 2.0 ** -k, 1 - 2.0 ** -(k + 1)
-        ax.add_patch(mp.Rectangle((x0 + (x1 - x0) * b0, y), (x1 - x0) * (b1 - b0) * 0.97, 0.2, fc='none', ec=DIM, lw=1, alpha=a))
-        d = 1 - left
-        if d > b0:
-            ax.add_patch(mp.Rectangle((x0 + (x1 - x0) * b0, y), (x1 - x0) * (min(b1, d) - b0) * 0.97, 0.2, color=heat(k / 5), alpha=a, lw=0))
-    ax.plot([x1, x1], [y - 0.1, y + 0.3], color=RED, lw=2.5, alpha=a)
-    e = B.q(1, 0.42 * L, 0.8)
-    formula(ui, lx, 1.5, [(r'$B\,^\prime=$ ', WHITE), (r'$B^2$', RED), (r' $+$ matter', GOLD)], a * B.q(1, 2.0, 0.8), size=30)
-    formula(ui, rx, 1.5, [(r'$B\,^\prime=$ ', WHITE), (r'$B^2$', RED), (r' $+$ pressure, friction', TEAL)], a * e, size=30)
-    txt(ui, lx, 8.0, 'light, seen end on', a, size=22, color=GREEN, ha='center', slide=0)
-    txt(ui, rx, 8.0, 'a drop of water (model)', a, size=22, color=BLUE, ha='center', slide=0)
-    txt(ui, 8.0, 3.2, 'B: how fast the neighbours close in', a * B.q(1, 2.4, 0.8), size=20, color=GREY, ha='center', slide=0)
-    f = B.q(1, 0.66 * L, 0.8) * a                  # matter pushes one way only, pressure both ways
+    e = at(t, c_drop - 0.2, 0.8)
+    if e > 0:
+        g = 1 / left
+        S = Scene3(rot3(0.45 + 0.25 * (t - B.s(1)), 0.42), rx, cy, min(1.0, 2.3 * left), persp=0.0)
+        v, w = np.meshgrid(np.linspace(0, 2 * math.pi, 49), np.linspace(0, math.pi, 25))
+        r0 = 1.15
+        band = (np.floor(np.arange(48) / 4).astype(int)[None, :] + np.floor(np.arange(24) / 4).astype(int)[:, None]) % 2
+        S.surface(r0 * g * np.cos(v) * np.sin(w), r0 * left ** 2 * np.cos(w), r0 * g * np.sin(v) * np.sin(w), BLUE, a=0.99,
+                  colors=rgb(BLUE)[None, None] * np.where(band, 1.0, 0.72)[..., None])
+        S.draw(ax, a * e, zorder=4)
+    # one gauge for both: how fast the neighbours close in, one over the time that is left
+    x, y0, y1 = 8.0, 3.2, 7.4
+    h = min(1.0, 0.085 / left)
+    ax.add_patch(mp.FancyBboxPatch((x - 0.16, y0), 0.32, y1 - y0, boxstyle='round,pad=0.05,rounding_size=0.16', fc='#161b26', ec=GREY, lw=1.6, alpha=a, zorder=5))
+    ax.add_patch(mp.Rectangle((x - 0.14, y0), 0.28, (y1 - y0) * h, color=heat(min(1.0, 1.3 * h)), alpha=a, lw=0, zorder=6))
+    txt(ui, x, 2.55, 'how fast\nthey close in', a * at(t, c_fast - 0.2), size=22, color=WHITE, ha='center', slide=0, linespacing=1.05)
+    k = at(t, c_fast + 1.2)
+    formula(ui, lx, 1.35, [(r'$B\,^\prime=$ ', WHITE), (r'$B^2$', RED), (r' $+$ matter', GOLD)], a * k, size=30)
+    formula(ui, rx, 1.35, [(r'$B\,^\prime=$ ', WHITE), (r'$B^2$', RED), (r' $+$ pressure, friction', TEAL)], a * at(t, c_press - 0.2), size=30)
+    txt(ui, x, 1.75, r'$B$', a * k, size=30, color=WHITE, ha='center', slide=0)
+    txt(ui, lx, 7.75, 'light, seen end on', a, size=24, color=GREEN, ha='center', slide=0)
+    txt(ui, rx, 7.75, 'a drop of water (model)', a * e, size=24, color=BLUE, ha='center', slide=0)
+    fm, fp = at(t, c_mat - 0.2) * a, at(t, c_press + 0.1) * a               # matter pushes one way only, pressure both ways
+    push = 1.0 if t < c_but else math.cos(2.3 * (t - c_but - 0.2)) if t > c_but + 0.2 else 1.0
     for k in range(4):
         q = math.pi / 4 + k * math.pi / 2
         cs, sn = math.cos(q), math.sin(q)
-        arrow(ax, lx + 2.95 * cs, cy + 2.35 * sn, lx + 2.25 * cs, cy + 1.75 * sn, f, color=GOLD, lw=3.4, head=22, zorder=7)
-        s = math.sin(2.3 * (t - B.s(1)))
-        if abs(s) > 0.12:
-            m, d = 2.75, 0.45 * s
-            arrow(ax, rx + (m + d) * cs, cy + (m + d) * 0.72 * sn, rx + (m - d) * cs, cy + (m - d) * 0.72 * sn, f * min(1, 2 * abs(s)), color=TEAL, lw=3.4, head=22, zorder=7)
+        arrow(ax, lx + 2.95 * cs, cy + 2.35 * sn, lx + 2.25 * cs, cy + 1.75 * sn, fm, color=GOLD, lw=3.4, head=22, zorder=7)
+        if abs(push) > 0.12:
+            m, d = 2.75, 0.45 * push
+            arrow(ax, rx + (m + d) * cs, cy + (m + d) * 0.72 * sn, rx + (m - d) * cs, cy + (m - d) * 0.72 * sn, fp * min(1, 2 * abs(push)), color=TEAL, lw=3.4, head=22, zorder=7)
 
 
 # ------------------------------------------------------------------------------------------------------- cones, horizons, the dial
@@ -202,11 +241,12 @@ def horizons(ax, ui, t, B):
     a = B.q(2, 0.5, 0.9) * (1 - B.q(3, 0.0, 0.8))
     if a <= 0:
         return
-    L = B.e(2) - B.s(2)
-    on = B.q(2, 1.7, 2.6)                          # the hole is switched on
+    c_tip, c_two, c_roots, c_dial, c_meet, c_leave, c_now = (cue(B, 2, f) for f in (
+        'light cones', 'the two hor', 'the roots', 'Turn the dial', 'at the edge', 'and leave', 'Now no'))
+    on = at(t, c_tip, 2.6)                         # the hole is switched on
     edge = 2 * math.sqrt(Q5)
-    lam = keyed(t, [(B.s(2) + 0.53 * L, 6.0), (B.s(2) + 0.69 * L, edge), (B.s(2) + 0.77 * L, edge), (B.s(2) + 0.90 * L, 4.0)])
-    law = B.q(2, 0.50 * L, 1.2)                    # from the speed of light in v - r to the bare law r' = c Delta(r)
+    lam = keyed(t, [(c_dial + 0.2, 6.0), (c_meet + 0.3, edge), (c_leave + 0.3, edge), (c_now + 0.8, 4.0)])
+    law = at(t, c_roots - 0.2, 1.2)                    # from the speed of light in v - r to the bare law r' = c Delta(r)
     M, sp = on * lam / 4, on * math.sqrt(Q5) / 2
     D = lambda r: r * r - 2 * M * r + sp * sp
     x0, dx = 1.3, 3.05
@@ -232,12 +272,12 @@ def horizons(ax, ui, t, B):
         k = n if m.all() else int(np.argmin(m))
         if k > 1:
             ax.plot(X(P[:k, j]), Y(hh[:k]), color=GREEN, lw=1.5, alpha=0.42 * a, zorder=3)
-            f = ((t - B.s(2)) * 0.30 + 0.37 * j) % 1.0
-            i = f * (n - 1)
-            if i < k - 1:
-                i0 = int(i)
-                p = P[i0, j] + (P[i0 + 1, j] - P[i0, j]) * (i - i0)
-                ax.plot([X(p)], [Y(i * h)], 'o', ms=6, color=GREEN, alpha=0.95 * a, mec='none', zorder=5)
+            for more, v in ((0.0, 1.0), (0.5, at(t, c_now))):                # twice as many once nothing can rest
+                i = ((t - B.s(2)) * 0.30 + 0.37 * j + more) % 1.0 * (n - 1)
+                if v > 0 and i < k - 1:
+                    i0 = int(i)
+                    p = P[i0, j] + (P[i0 + 1, j] - P[i0, j]) * (i - i0)
+                    ax.plot([X(p)], [Y(i * h)], 'o', ms=6 + 2 * at(t, c_now), color=GREEN, alpha=0.95 * a * v, mec='none', zorder=5)
     # the cones: between light sent inward (-1, 1) and light sent outward (its speed, 1)
     c = a * (1 - law)
     if c > 0:
@@ -251,13 +291,13 @@ def horizons(ax, ui, t, B):
                 col = GREEN if D(rc) > 0 else RED
                 ax.add_patch(mp.Polygon([o, o + ln * v1, o + ln * v2], closed=True, fc=col, ec=WHITE, lw=0.8, alpha=0.55 * c, zorder=4))
     d = M * M - sp * sp
-    st = B.q(2, 4.2, 0.9)
-    lab = 1 - B.q(2, 0.60 * L, 0.8)
+    st = at(t, c_two - 0.3, 0.7)
+    lab = 1 - at(t, c_dial + 0.6, 0.8)
     if d > 1e-6:
         for s_, col, nm in ((1, GOLD, 'outer horizon'), (-1, BLUE, 'inner horizon')):
             rh = M + s_ * math.sqrt(d)
             glow(ax, [X(rh)] * 2, [lerp(yb, 2.1, law), yt], mix(YELLOW, col, min(1, 2.2 * math.sqrt(d))), a * st, lw=3.6, r=2, zorder=6)
-            txt(ui, X(rh) + (0.18 if s_ > 0 else 0.18), 8.1, nm, a * st * lab, size=20, color=col, slide=0, ha='left')
+            txt(ui, X(rh) + (0.18 if s_ > 0 else 0.18), 8.1, nm, a * st * lab, size=24, color=col, slide=0, ha='left')
     # the quadratic itself, under its resting places
     if law > 0:
         b = a * law
@@ -274,11 +314,12 @@ def horizons(ax, ui, t, B):
             for s_, col in ((1, GOLD), (-1, BLUE)):
                 ax.plot([X(M)] * 2, [y0, y0 + s_ * dx * math.sqrt(-d)], color=mix(YELLOW, col, min(1, 3 * math.sqrt(-d))), lw=2, alpha=0.6 * b, ls=(0, (2, 3)), zorder=7)
                 glowdot(ax, X(M), y0 + s_ * dx * math.sqrt(-d), mix(YELLOW, col, min(1, 3 * math.sqrt(-d))), b, ms=11, zorder=8)
-        e = B.q(2, 0.86 * L, 0.7)
+        dial(ax, 13.6, 2.72, lam, b, r=0.46)
+        e = at(t, c_now)
         txt(ui, X(1.12), 8.1, 'no outward light can rest', b * e, size=24, color=RED, ha='center', slide=0)
-        w = B.q(2, 0.66 * L, 0.5) * (1 - B.q(2, 0.79 * L, 0.5))
+        w = at(t, c_meet, 0.4) * (1 - at(t, c_leave + 0.5, 0.5))
         txt(ui, X(M), 8.1, 'the edge', b * w, size=24, color=YELLOW, ha='center', slide=0)
-    txt(ui, 15.4, lerp(0.85, 1.75, law), 'distance from the centre', a, size=18, color=GREY, ha='right', slide=0)
+    txt(ui, 15.4, lerp(0.8, 1.55, law), 'distance from the centre', a, size=20, color=GREY, ha='right', slide=0)
 
 
 # ---------------------------------------------------------------------------------------------------------- twist, and the half-plane
@@ -287,72 +328,64 @@ def twisted(ax, ui, t, B):
     a = B.q(3, 0.5, 0.9) * (1 - B.q(5, 0.0, 0.8))
     if a <= 0:
         return
-    L3, L4 = B.e(3) - B.s(3), B.e(4) - B.s(4)
-    h = 1.15 * B.q(3, 2.6, 0.42 * L3)              # the lift of the point: 0 is the cone
+    c_turn, c_waist = cue(B, 3, 'Let the rays'), cue(B, 3, 'a narrow')
+    c_un, c_slide, c_foc, c_lift, c_pass, c_lost, c_left = (cue(B, 4, f) for f in (
+        'An untwisted', 'a point sliding', 'into the focus', 'Twist lifts', 'it passes', 'The two lost', 'left the line'))
+    # the lift of the point off the line, which is the twist of the bundle: 0 is the cone
+    h = 1.15 * keyed(t, [(c_turn, 0.0), (c_waist + 0.4, 1.0), (B.s(4) + 0.2, 1.0), (c_un + 0.3, 0.0), (c_lift, 0.0), (c_lift + 1.0, 1.0)])
     up = B.q(4, 0.0, 1.4)                          # the bundle moves up, and the half-plane comes in under it, x over x
     sc, cy = lerp(1.12, 0.92, up), lerp(4.5, 6.35, up)
     S = Scene3(rot3(lerp(0.34, 0.0, up), lerp(0.24, 0.16, up)), 8.0, cy, sc, persp=0.03 * (1 - up))
     k = lerp(0.46, 0.34, up)
     x = np.linspace(-6, 6, 61)
-    gone = B.q(4, 0.62 * L4, 1.0)
+    gone = at(t, c_lost - 0.2, 0.8)
     def pos(th):
         z = np.exp(1j * th) * k * (x + 1j * h) * np.exp(-1j * math.atan2(h, -6.0))
         return np.column_stack([x, z.real, z.imag])
-    rays(ax, S, pos, a * (1 - gone), n=28)
+    rays(ax, S, pos, a * (1 - 0.72 * gone), n=28)
     run = ((t - B.s(3)) * 0.17) % 1.0
-    if not B.on(4):
+    fr = 1 - up
+    if fr > 0:
         for j in range(4):
             f = (run + j / 4) % 1.0
             xr = -6 + 12 * f
-            ring(ax, S, xr, k * abs(complex(xr, h)), a * min(1, 8 * f, 8 * (1 - f)))
+            ring(ax, S, xr, k * abs(complex(xr, h)), a * fr * min(1, 8 * f, 8 * (1 - f)))
     q0 = S.project(np.array([[0, 0, 0]]))[0]
-    glowdot(ax, q0[0], q0[1], RED, a * (1 - ease(h / 0.35)), ms=12, r=4, zorder=8)
-    w = ease((h - 0.5) / 0.6) * (1 - up)
+    glowdot(ax, q0[0], q0[1], RED, a * (1 - ease(h / 0.35)) * (1 - gone), ms=12, r=4, zorder=8)
+    w = ease((h - 0.5) / 0.6) * (1 - ease(up * 4))
     ring(ax, S, 0, k * h, a * w, color=GOLD, lw=3)
-    txt(ui, q0[0], q0[1] - 1.55, 'a waist, no focus', a * w, size=24, color=GOLD, ha='center', slide=0)
+    txt(ui, q0[0], q0[1] - 1.55, 'a waist, no focus', a * w, size=28, color=GOLD, ha='center', slide=0)
     if up <= 0:
         return
-    b = a * B.q(4, 0.7, 1.0)
-    y0, s2 = lerp(1.75, 3.0, gone), lerp(sc, 1.55, gone)
+    b = a * B.q(4, 0.6, 0.9)
+    y0 = 2.0
     ax.plot([8 - 6.6 * sc, 8 + 6.6 * sc], [y0, y0], color=GREY, lw=2, alpha=b)
-    glowdot(ax, 8, y0, RED, b, ms=12, r=4, zorder=8)
-    txt(ui, 8.0, y0 - 0.5, 'focus', b * (1 - gone), size=22, color=RED, ha='center', slide=0)
-    p = B.q(4, 1.6, 0.44 * L4)                     # the same moment above and below
-    s = -5.6 + 10.6 * p
-    c = b * (1 - gone)
-    ax.plot([8 - 5.6 * sc, 8 + 5.6 * sc], [y0 + h * sc] * 2, color=GOLD, lw=1.6, alpha=0.45 * c, ls=(0, (5, 4)))
-    glowdot(ax, 8 + s * sc, y0 + h * sc, GOLD, c, ms=13, zorder=9)
-    ax.plot([8, 8 + s * sc], [y0, y0 + h * sc], color=GOLD, lw=2, alpha=0.7 * c, zorder=6)
-    g = min(s, 0.0)
-    fl = 1 - ease((s - 0.0) / 0.6)
-    glowdot(ax, 8 + g * sc, y0, GREEN, c * fl, ms=11, zorder=7)
-    ring(ax, S, s, k * abs(complex(s, h)), c, color=GOLD, lw=3.4)
-    ax.plot([8 + s * sc] * 2, [y0 + h * sc + 0.25, cy - k * abs(complex(s, h)) * sc - 0.1], color=GOLD, lw=1.2, alpha=0.5 * c, ls=(0, (2, 3)))
-    txt(ui, 8 - 5.9 * sc, y0 + h * sc + 0.42, 'with twist', c, size=22, color=GOLD, slide=0)
-    txt(ui, 8 - 5.9 * sc, y0 - 0.42, 'without', c, size=22, color=GREEN, slide=0)
-    if gone > 0:                                   # a steady source inside the edge: tau' = 1 + l tau + q tau^2; its root is off the line
-        e = b * gone
-        l_, q_ = 2 / 3, 5 / 9                        # in the units of the picture; l^2 < 4 q
-        be = math.sqrt(4 * q_ - l_ * l_) / 2
-        root = complex(-l_ / (2 * q_), be / q_)
-        z = lambda tau: (8 + s2 * tau.real, y0 + s2 * tau.imag)
-        tt = np.linspace(0, math.pi / be, 160)
-        def flow(tau0, tm):
-            m = np.tan(be * np.asarray(tm, float) + 1e-7)
-            A, B_, C, D_ = 1 + l_ / (2 * be) * m, m / be, -q_ / be * m, 1 - l_ / (2 * be) * m
-            return (A * tau0 + B_) / (C * tau0 + D_)
-        for f in (0.86, 0.68, 0.5, 0.36):
-            u, v = z(flow(complex(root.real, root.imag * f), tt))
-            ax.plot(u, v, color=GREEN, lw=1.6, alpha=0.5 * e, zorder=4)
-        for j, f in enumerate((0.86, 0.68, 0.5, 0.36)):
-            u, v = z(flow(complex(root.real, root.imag * f), 0.55 * (t - B.s(4)) + 1.3 * j))
-            glowdot(ax, float(u), float(v), GREEN, e, ms=8, r=2, zorder=8)
-        lift = B.q(4, 0.64 * L4, 1.3)
-        for sg, col in ((1, GOLD), (-1, BLUE)):
-            u, v = z(complex(root.real + sg * 1.5 * (1 - lift), sg * root.imag * lift))
-            glowdot(ax, u, v, col, e * (1 if sg > 0 else 1 - 0.5 * lift), ms=13, zorder=9)
-        u, v = z(root)
-        txt(ui, u - 2.9, v + 0.15, 'the root, off the line', e * lift, size=22, color=GOLD, ha='right', slide=0)
+    glowdot(ax, 8, y0, RED, b * (1 - 0.6 * gone), ms=12, r=4, zorder=8)
+    txt(ui, 8.0, y0 - 0.55, 'focus', b * (1 - gone), size=24, color=RED, ha='center', slide=0)
+    # first the untwisted bundle's point, straight into the focus; then a twisted one, over it. Above, the same place on the bundle
+    s1 = lerp(-5.6, 0.0, min(1.0, max(0.0, (t - c_slide + 0.4) / (c_foc + 0.5 - c_slide + 0.4))))
+    s2 = lerp(-5.6, 5.0, ease((t - c_lift - 0.2) / (c_lost + 0.2 - c_lift - 0.2)))
+    first = t < c_lift - 0.1
+    sx = s1 if first else s2
+    show = b * (at(t, c_un - 0.1) * (1 - at(t, c_foc + 0.7, 0.4)) if first else at(t, c_lift - 0.1, 0.4)) * (1 - gone)
+    col = GREEN if first else GOLD
+    glowdot(ax, 8 + sx * sc, y0 + h * sc, col, show, ms=14, zorder=9)
+    ring(ax, S, sx, k * abs(complex(sx, h)), show, color=col, lw=3.4)
+    ax.plot([8 + sx * sc] * 2, [y0 + h * sc + 0.25, cy - k * abs(complex(sx, h)) * sc - 0.1], color=col, lw=1.4, alpha=0.6 * show, ls=(0, (2, 3)))
+    hit = math.exp(-((t - c_foc - 0.6) / 0.35) ** 2) * b
+    glowdot(ax, 8, y0, RED, hit, ms=24, r=4, zorder=9.5)
+    tw = b * at(t, c_lift)
+    ax.plot([8 - 5.6 * sc, 8 + 5.6 * sc], [y0 + 1.15 * sc] * 2, color=GOLD, lw=1.8, alpha=0.5 * tw, ls=(0, (5, 4)))
+    txt(ui, 8 - 5.9 * sc, y0 + 1.15 * sc + 0.42, 'with twist', tw * (1 - gone), size=24, color=GOLD, slide=0)
+    txt(ui, 8 - 5.9 * sc, y0 - 0.45, 'without', b * at(t, c_un) * (1 - gone), size=24, color=GREEN, slide=0)
+    if gone > 0:                                   # the two roots of the dial's quadratic come together on the line and leave it as a mirror pair
+        xr = 8 + 2.9 * sc
+        near = 1 - ease((t - c_lost) / max(0.3, c_left - c_lost))
+        off = 1.15 * sc * at(t, c_left, 1.1)
+        for sg, cl in ((1, GOLD), (-1, BLUE)):
+            ax.plot([xr, xr], [y0, y0 + sg * off], color=cl, lw=2, alpha=0.7 * b * gone, ls=(0, (2, 3)), zorder=7)
+            glowdot(ax, xr + sg * 1.9 * sc * near, y0 + sg * off, mix(YELLOW, cl, min(1.0, 3 * near + 2 * off)), b * gone, ms=15, zorder=9)
+        txt(ui, xr + 0.5, y0 + 1.15 * sc + 0.45, 'the two roots', b * gone, size=24, color=GOLD, slide=0)
 
 
 # ----------------------------------------------------------------------------------------------- zoom and turn: light off a hole, and the torus
@@ -379,12 +412,14 @@ def creep(ax, ui, t, B):
     a = B.q(5, 0.4, 0.9) * (1 - B.q(6, 0.6, 0.9))
     if a <= 0:
         return
-    L = B.e(5) - B.s(5)
-    turn = B.q(5, 0.6, 0.40 * L) + B.q(5, 0.40 * L + 2.2, 0.27 * L)          # one turn, a pause to compare, another turn
-    sh = B.q(5, 0.66 * L, 1.0) * (1 - B.q(6, 0.0, 0.9))
+    c_edge, c_same, c_lar, c_wat = (cue(B, 5, f) for f in ('the edge of', 'the picture is', 'only larger', 'The claimed'))
+    s5 = B.s(5)
+    turn = ease((t - s5 - 0.4) / (c_same - s5 - 0.4)) + ease((t - c_lar - 0.2) / (c_wat + 1.0 - c_lar)) \
+        + max(0.0, (t - c_wat - 1.6) / 9.0)                                   # one turn, a pause to compare, another turn, and slowly on
+    sh = at(t, c_wat - 0.5, 1.0) * (1 - B.q(6, 0.0, 0.9))
     cut = B.q(6, 0.0, 0.6)
     cx, cy, R = lerp(8.0, 5.0, sh), 4.5, 3.75
-    Rh = 1.9 * (1 - B.q(5, 0.17 * L, 0.17 * L))
+    Rh = 1.9 * (1 - at(t, c_edge + 0.4, 2.6))
     U, V, sz, kite = flashes()
     rad = lambda u: Rh + (R - Rh) * SKY ** (np.asarray(u, float) - 1.0)
     ax.add_patch(mp.Circle((cx, cy), R, fc='#10141f', ec=DIM, lw=1.6, alpha=a, zorder=1))
@@ -420,24 +455,24 @@ def creep(ax, ui, t, B):
     glowdot(ax, cx, cy, GOLD, a * ease(1 - Rh / 0.5) * (1 - cut), ms=6, r=2, zorder=8)
     ang = np.linspace(0, 2 * math.pi * ph, 60)
     ax.plot(cx + (R + 0.18) * np.cos(math.pi / 2 + ang), cy + (R + 0.18) * np.sin(math.pi / 2 + ang), color=YELLOW, lw=4, alpha=a * (1 - cut), zorder=6)
-    ps = B.q(5, 0.40 * L + 0.5, 0.4) * (1 - B.q(5, 0.40 * L + 2.6, 0.5))
-    txt(ui, cx + R + 0.4, 6.6, 'one full turn:', a * ps, size=24, color=YELLOW, slide=0)
-    txt(ui, cx + R + 0.4, 6.05, 'the same picture,', a * ps, size=24, color=YELLOW, slide=0)
-    txt(ui, cx + R + 0.4, 5.5, 'larger', a * ps, size=24, color=YELLOW, slide=0)
-    ce = B.q(5, 0.22 * L, 0.6) * (1 - B.q(5, 0.40 * L, 0.6)) * a
-    txt(ui, cx + R + 0.4, 4.75, 'distance counted', ce, size=20, color=GOLD, slide=0)
-    txt(ui, cx + R + 0.4, 4.3, "from the hole's edge", ce, size=20, color=GOLD, slide=0)
+    ps = at(t, c_same - 0.1, 0.4) * (1 - at(t, c_wat - 0.9, 0.5))
+    txt(ui, cx + R + 0.4, 6.6, 'one full turn:', a * ps, size=26, color=YELLOW, slide=0)
+    txt(ui, cx + R + 0.4, 6.05, 'the same picture,', a * ps, size=26, color=YELLOW, slide=0)
+    txt(ui, cx + R + 0.4, 5.5, 'larger', a * ps, size=26, color=YELLOW, slide=0)
+    ce = at(t, c_edge) * (1 - at(t, c_same - 0.7, 0.5)) * a
+    txt(ui, cx + R + 0.4, 4.75, 'distance counted', ce, size=24, color=GOLD, slide=0)
+    txt(ui, cx + R + 0.4, 4.3, "from the hole's edge", ce, size=24, color=GOLD, slide=0)
     b = a * sh
     if b > 0:                                      # the claimed collapse, from outside, with its own step
         lx, ly, r = 12.7, 4.9, 2.35
         X, Y = grid(260, 260, -r, r, -r, r)
-        s = STEP * (2.0 + (t - B.s(5) - 0.6 * L) / 1.4)
+        s = STEP * (2.0 + (t - c_wat + 0.8) / 1.4)
         im = arms_rgb(X, Y, math.exp(-s), r0=6.0, px=2 * r / 260)
         al = np.clip((r - np.hypot(X, Y)) / 0.1, 0, 1) * b
         ax.imshow(np.concatenate([im, al[..., None]], axis=2), extent=(lx - r, lx + r, ly - r, ly + r), origin='lower', zorder=2, interpolation='bilinear')
-        txt(ui, lx, 2.05, 'water, as claimed', b, size=22, color=BLUE, ha='center', slide=0)
+        txt(ui, lx, 2.05, 'water, as claimed', b, size=26, color=BLUE, ha='center', slide=0)
         txt(ui, lx, 1.55, 'the same shape, another equation', b, size=20, color=GREY, ha='center', slide=0)
-    txt(ui, 0.6, 8.35, 'light leaving a spinning hole', B.q(5, 0.6, 0.8) * (1 - B.q(5, 0.62 * L, 0.6)) * a, size=24, color=YELLOW, slide=0)
+    txt(ui, 0.6, 8.35, 'light leaving a spinning hole', B.q(5, 0.3, 0.8) * (1 - at(t, c_wat - 0.8)) * a, size=26, color=YELLOW, slide=0)
 
 
 def ring_shape(c, S, n=61, ratio=None):
@@ -479,15 +514,17 @@ def torus(ax, ui, t, B):
     a = B.q(6, 0.7, 0.9) * (1 - B.q(8, 0.0, 0.8))
     if a <= 0:
         return
-    L6, L7 = B.e(6) - B.s(6), B.e(7) - B.s(7)
-    c = B.q(6, 0.26 * L6, 0.42 * L6)
-    eq = B.q(7, 0.6, 3.4)                          # pull and spin made equal: the step goes to e^(2 pi)
+    c_rims, c_get, c_going = (cue(B, 6, f) for f in ('glue its', 'You get', 'zooming'))
+    c_sq, c_roll, c_hist, c_own, c_bang, c_inf, c_half, c_pen, c_next, c_two, c_back = (cue(B, 7, f) for f in (
+        'are equal', 'a square, rolled', 'The history', "By light's", 'the Big Bang', 'to infinite', 'is half a turn', "In Penrose's", 'the next', 'two steps', 'bring you'))
+    c = ease((t - c_rims) / (c_get + 1.2 - c_rims))
+    eq = ease((t - B.s(7) - 0.3) / (c_sq + 0.9 - B.s(7)))                    # pull and spin made equal: the step goes to e^(2 pi)
     lnS = lerp(math.log(SKY), 2 * math.pi, eq)
     rr, hh = ring_shape(c, math.exp(lnS))
     size = lerp(3.75 / SKY, 4.05 / float(rr.max()), c)
     rr, hh = rr * size, hh * size
-    shift = B.q(7, 0.30 * L7, 1.2)
-    cx = lerp(8.0, 5.4, shift)
+    shift = B.q(7, -0.2, 1.4)
+    cx = lerp(8.0, 5.1, shift)
     pitch = lerp(0.0, -1.0, ease(c * 1.15))
     R3 = rot3(0.0, pitch)
     S = Scene3(R3, cx, lerp(4.5, 4.65, c), lerp(1.0, 0.98, c), persp=0.02 * c)
@@ -517,13 +554,13 @@ def torus(ax, ui, t, B):
         for vis, k_ in ((f, 1.0), (~f, 0.16)):
             x_, y_ = np.where(vis & ~jump, q[:, 0], np.nan), np.where(vis & ~jump, q[:, 1], np.nan)
             glow(ax, x_, y_, color, al * k_, lw=lw, r=2, zorder=5)
-    rims = B.q(6, 0.9, 0.7) * (1 - B.q(7, 0.0, 0.8))
+    rims = B.q(6, 0.9, 0.7) * (1 + 0.5 * math.sin(4 * t) * (c < 0.05)) * (1 - B.q(7, 0.0, 0.8))
     vv = np.linspace(0, 2 * math.pi, 200)
     for ue in (0.0015, 0.9985):
         q = S.project(on(np.full(200, ue), vv))
         glow(ax, q[:, 0], q[:, 1], GOLD, a * rims * (1 - 0.92 * ease((c - 0.55) / 0.4)), lw=3.6, r=2, zorder=6)
     U, V, sz, kite = flashes()
-    sk = a * (1 - B.q(6, 0.80 * L6, 1.0))
+    sk = a * (1 - at(t, c_going, 1.0))
     if sk > 0:                                     # the picture of one step goes with it
         q = S.project(on(U, V))
         f = facing(U, V) if c > 0.3 else np.ones(len(U), bool)
@@ -531,41 +568,66 @@ def torus(ax, ui, t, B):
         n_ = len(kite)
         curve(np.interp(np.linspace(0, n_ - 1, 80), range(n_), kite[:, 0]), np.interp(np.linspace(0, n_ - 1, 80), range(n_), kite[:, 1]), WHITE, sk, lw=2.4)
     # the staircase, one turn for one step: a closed curve
-    g = a * B.q(6, 0.6, 0.8) * (1 - B.q(7, 0.22 * L7, 0.9))
+    g = a * B.q(6, 0.6, 0.8) * (1 - at(t, c_hist - 0.3, 0.8))
     if g > 0:
         w = np.linspace(0, 1, 500)
         curve(kite[HEAD, 0] + w, kite[HEAD, 1] + 2 * math.pi * w, GREEN, g)
-        w0 = np.array([0.23 * (t - B.s(6))])
+        w0 = np.array([0.23 * (t - B.s(6)) + 0.16 * max(0.0, t - c_get - 0.6)])
         q = S.project(on(kite[HEAD, 0] + w0, kite[HEAD, 1] + 2 * math.pi * w0))[0]
-        glowdot(ax, q[0], q[1], WHITE, g * (1.0 if facing(kite[HEAD, 0] + w0, kite[HEAD, 1] + 2 * math.pi * w0)[0] or c < 0.3 else 0.3), ms=10, zorder=8)
-    e = a * B.q(7, 1.0, 0.8) * (1 - B.q(7, 0.26 * L7, 0.8))
-    if e > 0:
-        for j, (nm, val, cl) in enumerate((('pull', lnS / (2 * math.pi), GOLD), ('spin', 1.0, BLUE))):
-            txt(ui, 12.75, 7.9 - 0.55 * j, nm, e, size=22, color=cl, ha='right', slide=0)
-            ax.add_patch(mp.Rectangle((12.95, 7.78 - 0.55 * j), 1.9 * val, 0.24, color=cl, alpha=0.9 * e, lw=0, zorder=6))
+        glowdot(ax, q[0], q[1], WHITE, g * (1.0 if facing(kite[HEAD, 0] + w0, kite[HEAD, 1] + 2 * math.pi * w0)[0] or c < 0.3 else 0.3), ms=13, zorder=8)
+    # the same surface unrolled: one side is the spin's full turn, the other the pull's zoom in that turn. Equal, it is a square
+    flat = a * B.q(7, 0.2, 0.9) * (1 - at(t, c_own - 0.5, 0.7))
+    qx, qy, W_ = 10.6, 2.35, 4.2
+    if flat > 0:
+        H_ = W_ * lnS / (2 * math.pi)
+        for i in range(8):
+            for j in range(8):
+                ax.add_patch(mp.Rectangle((qx + W_ * j / 8, qy + H_ * i / 8), W_ / 8, H_ / 8, color='#3b6f8c' if (i + j) % 2 else '#1d3447', alpha=flat, lw=0, zorder=5))
+        txt(ui, qx + W_ / 2, qy - 0.5, 'spin', flat, size=28, color=BLUE, ha='center', slide=0)
+        txt(ui, qx - 0.3, qy + H_ / 2, 'pull', flat, size=28, color=GOLD, ha='right', slide=0)
+        glow(ax, [qx, qx + W_], [qy, qy], BLUE, flat, lw=5, r=2, zorder=6)
+        glow(ax, [qx, qx], [qy, qy + H_], GOLD, flat, lw=5, r=2, zorder=6)
+        w = np.linspace(0, 1, 2)
+        gf = flat * (1 - at(t, c_hist - 0.3, 0.8))
+        glow(ax, qx + W_ * w, qy + H_ * w, GREEN, gf, lw=3, r=2, zorder=7)
+        v = (0.23 * (t - B.s(6)) + 0.16 * max(0.0, t - c_get - 0.6)) % 1.0
+        glowdot(ax, qx + W_ * v, qy + H_ * v, WHITE, gf, ms=10, zorder=8)
     # the universe
-    h = a * B.q(7, 0.30 * L7, 1.0)
+    h = a * at(t, c_hist, 0.8)
     if h > 0:
         ph_top = float(u[int(np.argmax(hh))])      # any circle the long way round will do: the one on top is in view all the way
         base = -math.pi / 2 - 0.62
         eta, aa, T = aeon_curve()
-        adv = max(0.0, (t - B.s(7) - 0.45 * L7)) / (0.265 * L7)       # in aeons
-        adv = min(adv, 2.0) if adv < 2 else 2.0
-        curve(np.full(300, ph_top), base + np.linspace(0, 2 * math.pi, 300), GOLD, h * 0.35, lw=2.4)
+        # in aeons: from the bang to infinite size as the voice says it, then on through the next
+        pts = [(c_bang - 0.2, 0.0), (c_half + 0.8, 1.0), (c_pen + 0.4, 1.0), (c_back + 0.9, 2.0)]
+        adv = float(np.interp(t, *zip(*pts)))
+        done = at(t, c_back + 0.8)
+        lapv = (t - c_hist - 0.5) * 1.5                     # first the whole path, one light running round it, on the torus and on the square
+        curve(np.full(300, ph_top), base + np.linspace(0, 2 * math.pi * min(1.0, max(0.02, lapv / 6)), 300), GOLD, h * lerp(0.95, 0.35, at(t, c_own)), lw=3)
+        if t < c_own + 0.4:
+            f = h * (1 - at(t, c_own - 0.2))
+            q = S.project(on(np.array([ph_top]), np.array([base + max(0.0, lapv)])))[0]
+            glowdot(ax, q[0], q[1], WHITE, f, ms=13, zorder=10)
+            yy = qy + W_ * ph_top
+            glow(ax, [qx, qx + W_ * min(1.0, max(0.02, lapv / 6))], [yy, yy], GOLD, flat * h, lw=4, r=2, zorder=7)
+            glowdot(ax, qx + W_ * ((max(0.0, lapv) / (2 * math.pi)) % 1.0), yy, WHITE, flat * f, ms=12, zorder=8)
+        hz = h * at(t, c_own - 0.1, 0.8)
         if adv > 0:
             curve(np.full(300, ph_top), base + np.linspace(0, math.pi * adv, 300), GOLD, h, lw=4.2)
         for vq, cl, nm, dy in ((0.0, RED, 'Big Bang', -0.6), (math.pi, YELLOW, 'infinite size', 0.95)):
             q = S.project(on(np.array([ph_top]), np.array([base + vq])))[0]
-            glowdot(ax, q[0], q[1], cl, h, ms=13, r=2, zorder=9)
-            tx = ui.text(q[0], q[1] + dy, nm, fontsize=22, color=cl, alpha=min(1, h), ha='center', va='center')
-            tx.set_bbox(dict(facecolor='#0b0e16', alpha=0.55 * min(1, h), edgecolor='none', pad=2))
+            hn = h * at(t, (c_bang if vq == 0 else c_inf) - 0.4)
+            hn *= 1 + 0.5 * math.sin(6 * (t - c_back)) * done * (vq == 0)
+            glowdot(ax, q[0], q[1], cl, hn, ms=13 + (5 * done if vq == 0 else 0), r=2, zorder=9)
+            tx = ui.text(q[0], q[1] + dy, nm, fontsize=24, color=cl, alpha=min(1, hn), ha='center', va='center')
+            tx.set_bbox(dict(facecolor='#0b0e16', alpha=0.55 * min(1, hn), edgecolor='none', pad=2))
         q = S.project(on(np.array([ph_top]), np.array([base + math.pi * adv])))[0]
-        glowdot(ax, q[0], q[1], WHITE, h * B.q(7, 0.43 * L7, 0.6), ms=13, zorder=10)
+        glowdot(ax, q[0], q[1], WHITE, h * at(t, c_bang - 0.5), ms=13, zorder=10)
         # its size against light's clock, two universes
         gx, gy, gw, gh = 10.75, 2.2, 2.15, 4.6
-        nx = B.q(7, 0.70 * L7, 0.8)
+        nx = at(t, c_next - 0.5, 0.8)
         for j in range(2):
-            on_ = h * (1.0 if j == 0 else nx)
+            on_ = hz * (1.0 if j == 0 else nx)
             x = gx + gw * (j + eta / T)
             y = gy + gh * np.minimum(aa / 6.0, 1.0)
             m = aa < 6.0
@@ -577,11 +639,11 @@ def torus(ax, ui, t, B):
                 glow(ax, x[mm], y[mm], GOLD, on_, lw=3.2, r=2)
                 if k < 1 or j == 1:
                     glowdot(ax, x[mm][-1], y[mm][-1], WHITE, on_, ms=9, r=2)
-        ax.plot([gx, gx + gw * (1 + nx)], [gy, gy], color=DIM, lw=2, alpha=h)
-        txt(ui, gx, gy + gh + 0.45, 'size', h, size=20, color=GREY, ha='center', slide=0)
-        txt(ui, gx + gw * 0.5, gy - 0.45, 'this universe', h, size=20, color=GREY, ha='center', slide=0)
-        txt(ui, gx + gw * 1.5, gy - 0.45, 'the next', h * nx, size=20, color=GREY, ha='center', slide=0)
-        txt(ui, gx + gw, gy - 1.0, "light's own clock", h, size=20, color=GREY, ha='center', slide=0)
+        ax.plot([gx, gx + gw * (1 + nx)], [gy, gy], color=DIM, lw=2, alpha=hz)
+        txt(ui, gx, gy + gh + 0.45, 'size', hz, size=24, color=GREY, ha='center', slide=0)
+        txt(ui, gx + gw * 0.5, gy - 0.45, 'this universe', hz, size=22, color=GREY, ha='center', slide=0)
+        txt(ui, gx + gw * 1.5, gy - 0.45, 'the next', hz * nx, size=22, color=GREY, ha='center', slide=0)
+        txt(ui, gx + gw, gy - 1.0, "light's own clock", hz, size=24, color=GREY, ha='center', slide=0)
 
 
 # ------------------------------------------------------------------------------------------------------------- the bench and the tiles
@@ -631,15 +693,16 @@ def bench(ax, ui, t, B):
     a = B.q(8, 0.5, 0.9)
     if a <= 0:
         return
-    L = B.e(8) - B.s(8)
-    x0, y0, sc = 8.0, 1.15, 2.15
+    c_row, c_gap, c_lens, c_std, c_carry, c_over, c_hor = (cue(B, 8, f) for f in (
+        'a row of', 'A gap', 'a lens swings', 'One standard', 'carry a', 'over the whole', 'the two horizons'))
+    x0, y0, sc = 8.0, 1.15, 2.15 * (1 + 0.16 * ease((t - c_hor + 1.0) / 5.0))
     Zx, Zy = (lambda z: x0 + sc * z.real), (lambda z: y0 + sc * z.imag)
-    fin = B.q(8, 0.80 * L, 1.2)
+    fin = at(t, c_hor - 1.0, 1.2)
     top = lerp(5.75, 7.9, fin)                     # the bench leaves at the end and the half-plane takes the frame
     clip = mp.Rectangle((0.4, y0), 15.2, top - y0, transform=ax.transData)
     ax.plot([0.4, 15.6], [y0, y0], color=GREY, lw=2, alpha=a, zorder=6)
     # the tiles, by the length of the word
-    grow = 11.5 * B.q(8, 0.50 * L, 0.30 * L)
+    grow = 11.5 * min(1.0, max(0.0, (t - c_std - 0.6) / (c_hor - 0.6 - c_std))) ** 1.4
     if grow > 0:
         polys, cols = [], []
         for z, d in tiles():
@@ -653,10 +716,10 @@ def bench(ax, ui, t, B):
         ax.add_collection(pc)
         pc.set_clip_path(clip)
     # one tile and one point, moved by one gap, then by one lens
-    s = B.q(8, 0.17 * L, 0.12 * L)
-    p = B.q(8, 0.32 * L, 0.12 * L)
+    s = at(t, c_gap + 0.4, 1.7)
+    p = at(t, c_lens - 0.1, 1.7)
     M = np.array([[1, 0], [-p, 1]]) @ np.array([[1, s], [0, 1]])
-    back = B.q(8, 0.47 * L, 0.7)
+    back = at(t, c_std - 0.1, 0.7)
     w = np.linspace(0, 1, 40)
     P0 = 0.12 + 1.35j
     def poly(M_, al, col, ec):
@@ -681,7 +744,7 @@ def bench(ax, ui, t, B):
         yb, gx, gs, hs = 7.15, 1.9, 1.75, 0.62
         n = 7
         ax.plot([0.7, 15.3], [yb, yb], color=DIM, lw=1.2, alpha=b, zorder=7)
-        run = B.q(8, 0.8, 0.40 * L)
+        run = ease((t - c_row + 0.3) / 6.0)
         for h in (-0.9, -0.45, 0.45, 0.9):
             x, uu, px, py = h, 0.0, [0.7], [h]
             for k in range(n + 1):
@@ -701,13 +764,13 @@ def bench(ax, ui, t, B):
         hg = s * (1 - back) * (1 - p)
         if hg > 0:
             arrow(ax, gx + 0.1, yb - 1.22, gx + gs - 0.1, yb - 1.22, b * hg, color=YELLOW, lw=3, head=18, zorder=9)
-        txt(ui, gx + gs / 2 - 0.1, yb + 1.3, 'a gap', b * B.q(8, 0.15 * L, 0.6), size=22, color=YELLOW, ha='center', slide=0)
-        txt(ui, gx + gs - 0.1, yb + 1.3, 'a lens', b * B.q(8, 0.30 * L, 0.6), size=22, color=YELLOW, slide=0)
+        txt(ui, gx + gs / 2 - 0.1, yb + 1.3, 'a gap', b * at(t, c_gap), size=26, color=YELLOW, ha='center', slide=0)
+        txt(ui, gx + gs - 0.1, yb + 1.3, 'a lens', b * at(t, c_lens), size=26, color=YELLOW, slide=0)
     # the two horizons of the hole of lambda = 6, q = 5
     if fin > 0:
         for y, c, nm in ((2.5 / (math.sqrt(5) / 2), GOLD, 'outer horizon'), (0.5 / (math.sqrt(5) / 2), BLUE, 'inner horizon')):
-            e = a * B.q(8, 0.86 * L, 0.8)
-            glowdot(ax, x0, y0 + sc * y, c, e, ms=15, r=4, zorder=12)
+            e = a * at(t, c_hor - 0.1)
+            glowdot(ax, x0, y0 + sc * y, c, e, ms=15 + 4 * math.sin(3 * (t - c_hor)), r=4, zorder=12)
             tx = ui.text(x0 + 0.35, y0 + sc * y, nm, fontsize=24, color=c, alpha=min(1, e), va='center', zorder=13)
             tx.set_bbox(dict(facecolor='#0b0e16', alpha=0.6 * min(1, e), edgecolor='none', pad=2))
 
@@ -715,7 +778,7 @@ def bench(ax, ui, t, B):
 def draw(fig, t, B):
     ax = cam(fig, zorder=0)
     ui = cam(fig, zorder=10)
-    heading(ui, 'Light runs into the loop', B.a(0, 0.8) * (1 - B.q(1, 0.0, 0.8)))
+    heading(ui, 'Light runs into the loop', B.a(0, 0.8) * (1 - B.q(1, -0.6, 0.6)))
     for i, j, f in ((0, 1, focusing), (1, 2, same_law), (2, 3, horizons), (3, 5, twisted), (5, 6, creep), (6, 8, torus), (8, 8, bench)):
-        if B.on(i) and t < B.e(min(j, 8)) + 0.1:
+        if (B.on(i) or i == 0) and t < B.e(min(j, 8)) + 0.1:
             f(ax, ui, t, B)
