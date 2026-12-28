@@ -9,9 +9,13 @@ Hecke waves of the table drawn from the LMFDB's rigorously computed Maass forms 
 page checks them against the walls, z ↦ −1/z and Hecke's relations), RootI's 45 clauses read from Root/Path.lean, a universe put on a
 wave (universe_of_weight), and the ball's height and the eras of the BKL map (era_frequency). Then (Tom: "isn't there a big interactions with pi
 and 3:2 2:3 and collataz", "can you join them prove them"): the corners' 2 and 3, the (2, 3, n) triangles, and Collatz's loops on the history of log₂ 3. The frame, the reading of the Lean and the
-check of the axioms are scripts/notepage.py. Run from the repo root with /usr/bin/python3; `--axioms` asks Lean about what is new."""
+check of the axioms are scripts/notepage.py. Then (Tom: "can you actually read the hartnold papers, make a dedicated page, and the same for
+turok and really highlight the overlap"): the six Hartnoll papers read whole against the Lean, one overlap table each (scripts/overlaptable.py,
+literature/papers/<key>.md), and the open questions and highlights; Boyle and Turok moved to scripts/turokview.py. Run from the repo root with
+/usr/bin/python3; `--axioms` asks Lean about what is new."""
 import sys
 import notepage as N
+import overlaptable as O
 from dec25view import need
 
 W = N.W
@@ -20,18 +24,87 @@ CITED = [('Dec24/GravityLaw/Root/Path', ['RootI']), ('Dec24/GravityLaw/BianchiNi
          ('Dec21/BilliardBound/HeckeWave', ['exists_hecke_wave']), ('Dec21/BilliardBound/HeckeSymm', ['heckeOp_symm']), ('Dec24/GravityLaw/WeylLaw/OnTable', ['table_weyl_law']),
          ('Dec24/GravityLaw/Root/Complete', ['evolution_complete']),
          ('Dec24/PrimeLayer/DecayCone', ['cone_iff_rate', 'cone_iff_local_rh', 'cone_iff_no_horizon', 'wave_cover_rate', 'rp_iff_balanced']), ('Dec25/RootIILimit/CausalWave', ['linear_causal']), ('Dec25/NoEscape/Join', ['noEscape']), ('Dec25/WaveEdge/Edge', ['waveEdge']),
-         ('Dec18/TurokCmHartnollMp/FriedmannBilliard', ['beta_pt', 'walls_pt', 'billiard_pt', 'pt_duality', 'wave_pt', 'corner_universes']),
-         ('Dec18/TurokCmHartnollMp/HartnollTurok', ['turokX_cay', 'cay_swap', 'cay_modular', 'walls_are_swap_loci', 'turok_eq6_wdw', 'einstein_static_bottom', 'odd_inversion',
-                                                    'btv_fixed_ray']),
-         ('Dec21/FrontierDeSitter/HartnollTurokVacuum', ['vacuum_selberg', 'window_below_waves', 'universe_of_weight']), ('Dec24/GravityLaw/GaussErgodic/Eras', ['era_frequency']),
+         ('Dec24/GravityLaw/GaussErgodic/Eras', ['era_frequency']),
          ('Dec14/PrimonAverage/PrimonAverage', ['primonAverage_inside', 'primonAverage_outside', 'kink_third', 'witten_ramanujan']),
          ('Dec14/FabricEntropy/FabricEntropy', ['gas_summable_iff']), ('Dec23/ChemicalPotential/ChargedGas', ['ramanujan_iff_imaginary', 'photon_condenses']),
          ('Dec28/CollatzTable/CollatzTable', ['convergent_era', 'cycle_convergent', 'one_run_convergent', 'table_area_corners', 'weyl_constant', 'circle_wall_is_crossover', 'cycle_reversed_by_wall']),
          ('Dec28/CollatzTable/TwoThreeFive', ['table_is_half_modular', 'two_three_hyperbolic_iff', 'spherical_primes_unique', 'icosahedral_orbifold_order', 'herschfeld_five', 'gap_five_no_cycle', 'nontrivial_cycle_gap_ge_seven',
                                               'two_three_five_cell_and_klein', 'two_three_five_galois_bridge']),
-         ('Dec18/TurokCmHartnollMp/TurokRecent', ['cubic_vertex', 'ghost_pole', 'ghost_swap', 'kasner_not_free', 'mirror_radial']),
-         ('Dec25/WeakCoupling/OnePrinciple', ['frame_blind', 'action_is_square', 'self_force']),
-         ('Dec22/HartnollAdelic/AE3Walls', ['ae3_walls']), ('Dec22/HartnollAdelic/ScatteringJoin', ['ymRenorm_zero_iff_resonance'])]
+                           ('Dec22/HartnollAdelic/AE3Walls', ['ae3_walls']), ('Dec22/HartnollAdelic/ScatteringJoin', ['ymRenorm_zero_iff_resonance'])]
+
+HPAPERS = [
+    dict(key='hartnoll2025primongas', title='The conformal primon gas at the end of time', who='Hartnoll, Yang', arxiv='2502.02661',
+         read='Its PDF is not on disk: read from a text conversion whose displayed equations are omitted, and from an earlier equation-level reading of the PDF (§§4–5 only summarised).',
+         rows=[('(1)–(4)', 'near a singularity each point is a ball on half the modular domain', ['table_of_bianchiNine'], 'sup', 'the tree derives it for homogeneous Bianchi IX; their inhomogeneous claim is, by their footnote 1, not established'),
+               ('§2', 'the billiard is chaotic', ['billiard_ergodic'], 'obj', 'the tree proves ergodicity and that the return map is BKL'),
+               ('(5), (29)', 'the waves have real ε (assumed)', ['wave_on_half_line', 'energy_bound'], 'same', 'proved in the tree, assumed in the paper'),
+               ('(7)', 'the Bessel expansion of a wave', ['coeff_numbers'], 'same', 'derived in the tree'),
+               ('(8)–(9)', 'odd and automorphic means Dirichlet on the walls', ['odd_automorphic_walls'], 'same', 'one direction'),
+               ('(17)–(18)', 'the completed L-function and its reflection; the central zero', ['fe', 'lambda_one'], 'same', 'proved for every odd Hecke wave'),
+               ('(19)–(20)', 'the zeros on the line (believed)', ['zeros_in_strip', 'waveEdge'], 'obj', 'the line itself is an open input of Root I'),
+               ('(88)', 'Kesten–McKay', ['plancherel_eq_kestenMcKay'], 'obj', ''),
+               ('(89)–(91)', 'the averaged primon gas', ['primonAverage_inside'], 'same', 'per prime; the tree adds the form outside the radius and the kink'),
+               ('(117)', '"we do not understand" how to combine the local factors into a global character', ['no_eisenstein', 'no_global_character', 'no_hecke_character'], 'answers', 'no GL₁ character glues the places; the glue is the wave\'s own GL₂ Euler product'),
+               ('§7.3', 'the points decouple at the singularity', ['points_decouple', 'flow_decouples'], 'obj', '')],
+         going='The paper reads one object three ways: a Wheeler–DeWitt wave on the table, a state of a boundary conformal quantum mechanics, and a primon gas with the Satake angles as chemical potentials. The tree has the first and the third and the bridge between them from first principles: Root I derives the table from Einstein\'s equations, puts every finite-energy wave on the line, and builds the L-function the paper quotes. The one question the paper leaves open, a global character, the tree settles in the negative. Missing: the conformal quantum mechanics and the explicit formula of §§4–5, and the paper\'s two assumed inputs, Ramanujan and the zeros on the line, which are Root I\'s open inputs.'),
+    dict(key='declerck2025wdwbianchi', title='Wheeler–DeWitt wavefunctions for 5d BKL dynamics, automorphic L-functions and complex primon gases', who='De Clerck, Hartnoll, Yang', arxiv='2507.08788',
+         read='Read whole, all 40 pages and equations (1)–(158).',
+         rows=[('§1.2', 'the tower ℍ², ℍ³, ℍ⁵, ℍ⁹ for ℝ, ℂ, ℍ, 𝕆', ['ladder_axes'], 'obj', 'the tree computes the axes (D − 1)/2'),
+               ('(26)–(27), (66)', 'on ℍ³: −∇²ψ = (1 + ε²)ψ, decay e^{−τ}', ['lap_horizons', 'sheet_decay'], 'sub', 'D = 3; the tree holds for every D'),
+               ('(27)–(28)', 'cusp forms with real ε', ['selberg_iff'], 'obj', 'the bound itself is proved only on ℍ²'),
+               ('(55)', 'generators of the Bianchi groups', ['bianchi_generators'], 'obj', 'membership, not generation'),
+               ('(84)', 'the Hecke recursion at pⁿ', ['heckeTower_eq_su2Char'], 'same', 'the tree adds: it is the SU(2) character'),
+               ('(93)–(97)', 'the local factor splits into two oscillators', ['satake'], 'sub', ''),
+               ('(96), (101)', 'an imaginary chemical potential', ['ramanujan_iff_imaginary'], 'sub', 'the tree proves the equivalence with Ramanujan'),
+               ('(105)–(109)', 'the simplest complex primon gas: ζ_𝒪 = ζ·L(χ)', ['dedekindZeta_eq_gaussLFun', 'mass_primon'], 'same', 'and the two gases are the ℍ² Eisenstein series at the corners of Hartnoll and Yang\'s table'),
+               ('"by GRH"', 'the zeros of the two Dedekind gases', ['dchy_gaussian', 'dchy_eisenstein'], 'same', 'proved; the cusp-form L_n have no zero statement'),
+               ('(115)', 'the averaged gas', ['primonAverage_inside'], 'sub', 'n = 0'),
+               ('(135), (138)', 'local Γ factors and their product', ['gammaP_phase', 'glued_phase'], 'sub', 'each a phase on Re s = 1; the ramified factor is not covered')],
+         going='The paper moves Hartnoll and Yang one rung up, to ℍ³ modulo a Bianchi group, with the axis Re s = 1 = (D − 1)/2. The tree has that rung\'s skeleton: Selberg\'s dichotomy on every ℍ^D, the Bianchi Hecke operators, every local statement at a complex prime, Kesten–McKay with its average, and the two simplest gases with their zeros proved rather than assumed. What it lacks is the analytic heart: a Bianchi cusp form with its Euler product and reflection.'),
+    dict(key='hartnoll2026adelicsigma', title='Adelic sigma models and L-functions', who='Hartnoll, Yang', arxiv='2612.30019', read='Read whole, all 57 pages and equations (1)–(213).',
+         rows=[('Thm 2.1', 'p + 1 Hurwitz quaternions of norm p', ['ncard_norm_prime'], 'same', 'by the same route'),
+               ('(22)–(26)', 'the theta series on Γ₀(2)', ['eichler_theta_weight_two_jacobi'], 'same', ''),
+               ('(29)–(32)', 'harmonic theta series', ['eichler_theta'], 'same', 'cuspidal'),
+               ('(173)–(176)', 'Hecke matrices and their eigenforms', ['exists_eigenform'], 'same', ''),
+               ('(37)–(38)', 'Jacquet–Langlands', ['eichler_link'], 'obj', 'surjectivity and multiplicity one not stated'),
+               ('Table 1', 'the first column, p = 3', ['eichler_link_six'], 'same', 'kernel values: 12, −156, 6252'),
+               ('(73)–(76)', 'the principal series and the band', ['re_half_iff_confined', 'ramanujanAtTwo_iff_local_rh'], 'sub', 'both directions'),
+               ('(56)–(59)', 'the uniform state', ['hurwitz_walk_photon_and_cusp'], 'same', ''),
+               ('(114)–(129)', 'the transfer matrix and partition function', ['hurwitz_torus'], 'obj', 'the tree gives the trace at one prime, the paper Σ L_i^M'),
+               ('(130), (210)–(212)', 'ζ_𝒪 dominates for s > s⋆', ['hy_level_photon'], 'obj', 'finite sets of primes, every s > 1'),
+               ('(194)–(198)', 'the Kesten–McKay density of states', ['plancherel_eq_kestenMcKay'], 'same', '')],
+         going='The adelic sigma model is Eichler\'s construction of the level-2 newforms from the Hurwitz order, written as statistical mechanics. The tree built the same object independently on 25 December and proved most of it: their theta matrix, projector, form count and eigenforms are the tree\'s, and their Table 1 at p = 3 is a list of kernel values. Their eq. (51), ζ_𝒪 = ζ(s)ζ(s − 1)(1 − 2^{1−s}), is the tree\'s photon_carries_zeta_vendored (Vendor/Nov02/CascadeBridge.lean), at any prime. Where they part: the paper keeps the Hecke matrix and quotes Deligne; the tree keeps the trace and has Deligne at level 2 only at p = 3.'),
+    dict(key='hartnoll2026hearsingularity', title='Can one hear the shape of a black hole singularity?', who='Hartnoll, Zhiboedov', arxiv='2609.07514', read='Read whole, including Appendices D–F.',
+         rows=[('(1.1), (3.25)', 'a Kasner interior with Σp = 1', ['kasner_isVacuum_iff'], 'sup', 'they need only Σp = 1; three of their four backgrounds are not vacuum'),
+               ('Table 1', 'Schwarzschild: (−⅓, ⅔, ⅔), α = ½', ['kasner_one', 'schwarzschild_j'], 'same', 'the tree adds j = 1728'),
+               ('(4.21)', 'the sequence of exponents α(m)', ['kasner_cubic'], 'obj', 'each band of overtones hears one u, one Legendre curve'),
+               ('p. 14, α = 0', 'the resonant case pᵢ = 1', ['bkl_one'], 'obj', 'the epoch after Schwarzschild is the flat one'),
+               ('(4.12)', 'the bounces are governed by the Gauss map (cited)', ['returnMap_conjugate', 'bkl_era_gauss'], 'sub', 'proved in the tree'),
+               ('fn. 2', 'eras of k epochs, P(k) ∼ 1/k²', ['epochs_eq', 'era_eq', 'era_frequency'], 'sub', 'P(k) ∼ 1/(k² ln 2)'),
+               ('(4.13)–(4.14)', 'T(m) ∼ m/log m', ['levy_orbit'], 'obj', 'joining them needs Abramov\'s formula, not in Lean'),
+               ('(4.20)–(4.22)', 'doubly exponential mode numbers', ['levy_denominators', 'convergent_era'], 'obj', 'the tree counts eras, the paper epochs'),
+               ('(2.15)', 'Im Z = 1/(4T)', ['tortoise_split'], 'obj', 'the same half-residue, for Kerr')],
+         going='The exponent α is a coordinate on the Kasner circle: on the vacuum circle α_x/α_y = u², so hearing the singularity means hearing u, and through the cubic the epoch\'s Legendre curve. Schwarzschild is u = 1, j = 1728, α = ½, and the next epoch is flat. The paper conjectures its bands from a heuristic; the tree proves the map behind them: the return map is BKL, the eras follow the Gauss map with the Gauss–Kuzmin law, the stretch per era is Lévy\'s constant. On the paper\'s own picture the bands spell out the continued fraction of u, one digit per era. Missing: any wave equation on the black hole, quasinormal modes, and Abramov\'s identity between Lévy\'s constant and billiard time.'),
+    dict(key='hartnoll2026veiledbkl', title='A veiled BKL singularity and its holographic probes', who='Hartnoll, Zhiboedov', arxiv='2611.41791', read='Read whole; figures read from their captions, p. 34 as an image.',
+         rows=[('(2.13)', 'the exponents in terms of β; Σp = Σp² = 1', ['hz_exponents', 'kasner_sum', 'kasner_sum_sq'], 'same', ''),
+               ('(2.15)–(2.17)', 'Misner\'s triangle', ['table_subset_hzTable'], 'obj', 'the tree proves only that the table lies inside it'),
+               ('Fig. 3', 'the three walls', ['hz_walls', 'hecke_wave_hz'], 'sub', ''),
+               ('(5.33)', 'the epochs before and after a bounce', ['hz_bounce'], 'same', ''),
+               ('Table 1', 'q_in/q_out for M1–M7', ['bkl_era'], 'computed', 'from M2 alone the BKL map gives M3–M7 to the digits printed (the reader\'s arithmetic); M1, which the paper calls least accurate, does not fit'),
+               ('§2.4', 'interiors oscillating between p_t = −⅓ and 1', ['kasner_zero', 'schwarzschild_j'], 'obj', 'mass inflation runs between j = 1728 and the cusp j = ∞'),
+               ('(5.3)', 'Δ = 3/2 − iμ', ['hz_principal_series', 'selberg_iff'], 'same', ''),
+               ('§6 (speculative)', 'automorphic forms of the billiard, zeros on a line', ['waves_and_cycles', 'bounce_strip'], 'sub', 'on the 4D table; their billiard is the six-fold cover')],
+         going='The paper builds Misner\'s mixmaster in M-theory; the tree derives the same triangle from vacuum Bianchi IX, and its epochs and bounce are the paper\'s, so both sit on the BKL map in u. The label of which axis is boundary time, which the paper needs because only g_tt bounces make veils, the tree folds away; restored by hand, Table 1 is one eleven-epoch era with a magnetic bounce every other epoch. The paper\'s §6 speculation is, on the 4D table, a chain of theorems in the tree. The one-point zeros are another object: two per bounce, spaced doubly exponentially.'),
+    dict(key='blacker2026holographicbanners', title='Holographic banners', who='Blacker, Hartnoll', arxiv='2604.02514', read='Read whole.',
+         rows=[('(61), Fig. 2', 'the billiard 0 < x < ½, x² + y² ≥ 1', ['table_of_bianchiNine'], 'same', ''),
+               ('(62), (73)', 'the billiard is ergodic (cited)', ['billiard_ergodic'], 'sub', ''),
+               ('p. 23', 'the reflections z ↦ −z̄, 1 − z̄, 1/z̄', ['ae3_walls'], 'same', ''),
+               ('p. 23', '"an order one area"', ['lintegral_table_density', 'liouville_univ'], 'sub', 'exactly π/6, and Liouville mass π²/3'),
+               ('(64)', 'WKB of K_{iε}(ky)', ['whittaker_ode_bessel'], 'obj', ''),
+               ('(71), (74)', 'Lyapunov exponent 1, mixing time log(k₀/Δk)', ['gauss_kuzmin', 'levy_orbit'], 'obj', 'per era in the tree, per unit flow time in the paper'),
+               ('p. 23', '"uniform, by QUE"', ['que_of_lindenstrauss_soundararajan', 'noEscape'], 'disagree', 'in the tree QUE is conditional on Lindenstrauss; no-escape is proved'),
+               ('(75)–(76)', 'the volume clock', ['hyG_eq_iff'], 'obj', 'the factor in (75) is hyG/2')],
+         going='The banner is a Hamilton–Jacobi object on the field theory side; it meets the tree where the state at each point near the singularity is a wavepacket on the table, whose billiard, return map, waves and Weyl law are theorems in the tree that the paper cites. Their mixing clock runs at rate 1 in flow time, the tree\'s per era; Abramov\'s formula would tie the two (about 2.37 units of τ per era) and is not in the Lean. Their last step, uniformity after mixing, is QUE, conditional in the tree on Lindenstrauss.')]
 
 TB, PA, FE, FB, SS, HT, HA = (W + x for x in ('Dec21/BilliardBound/Table.lean', 'Dec14/PrimonAverage/PrimonAverage.lean', 'Dec14/FabricEntropy/FabricEntropy.lean',
                                               'Dec18/TurokCmHartnollMp/FriedmannBilliard.lean', 'Dec18/TurokCmHartnollMp/SheetSwap.lean',
@@ -41,13 +114,15 @@ BODY = r'''
 <style>#bil svg,#tur svg{display:block;margin:0 auto} .rootmap .g{margin:0 0 10px} .rootmap .g:last-child{margin:0} .rootmap .g b{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:2px}
 .rootmap a{display:inline-block;font:12px/1.4 var(--mono);padding:2px 7px;margin:3px 4px 0 0;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink)} .rootmap a:hover{background:var(--soft,rgba(128,140,180,.18))}</style>
 <section>
-  <h2>Two pictures of the beginning</h2>
-  <p class="lede">Sean Hartnoll and Ming Yang describe the universe near a singularity at the start or end of time. At each point of space its shape is a ball bouncing on a small table in the hyperbolic
-  plane, the table 0 ≤ x ≤ ½, x² + y² ≥ 1, and its quantum states are the standing waves of that table (<i>The conformal primon gas at the end of time</i>, 2025). Latham Boyle and Neil Turok describe a
-  universe that is its own mirror image in time, whose expansion obeys a quadratic λA² − 3κA + r in A = a², with λ the dark energy, κ the curvature and r the radiation (2021, and papers since).</p>
-  <p class="lede">The tree proves the first picture, at one point of space, as one Lean theorem with no hypothesis left. It proves that the second lands on the first: a universe of Boyle and Turok is a point
-  of Hartnoll and Yang's table, its two turning points are the two conformal weights of a wave, and Turok's duality is a wall of the table.</p>
-  <p class="not"><b>What is not claimed.</b> That our universe is either. Both are pictures; the theorems are about the pictures. Four inputs of Root I and everything past one point of space are open, and
+  <h2>Hartnoll and Yang's singularity</h2>
+  <p class="lede">Sean Hartnoll and his collaborators describe the universe near a singularity at the start or end of time. At each point of space its shape is a ball bouncing on a small table in the
+  hyperbolic plane, the table 0 ≤ x ≤ ½, x² + y² ≥ 1; its quantum states are the standing waves of that table, and adding them up gives L-functions, the partition functions of gases whose particles
+  are the primes (Hartnoll and Yang, <i>The conformal primon gas at the end of time</i>, 2025). Their later papers take the table one rung up, to ℍ³ and the Bianchi groups, build it from quaternions as
+  a statistical model, hear its epochs in the ringing of a black hole, and hide it behind a veil in M-theory.</p>
+  <p class="lede">Six of these papers were read whole on 28 December, each equation against the Lean. The tree proves the first picture, at one point of space, as one theorem with no hypothesis
+  left ({{RootI}}), and in three places it is ahead of the papers: they cite the Gauss map behind the bounces, assume that every wave has real ε, and leave open how to glue the local factors into a
+  global character; the tree proves the first two and settles the third in the negative. Boyle and Turok's universe, which lands on this table, has <a href="turok.html">its own page</a>.</p>
+  <p class="not"><b>What is not claimed.</b> That our universe is this billiard; the theorems are about the picture. Four inputs of Root I and everything past one point of space are open, and
   the section at the end lists them.</p>
 </section>
 
@@ -120,34 +195,11 @@ BODY = r'''
   not act on the loop in the Lean.</p>
 </section>
 
-<section id="tur-s">
-  <h2>Turok's universe is a point of the table</h2>
-  <p class="lede">Boyle and Turok's quadratic λA² − 3κA + r has two turning points. For a universe close to flat, (3κ)² &lt; 4λr, they are complex, and the one above the axis is a point pt of the upper
-  half plane. The three scale-factor exponents of Hartnoll and Yang are linear in Turok's parameters there, β₁ : β₂ : β₃ = 3κ : 2λ − 3κ : 2r − 3κ ({{beta_pt}}); the walls are the flat universes,
-  3κ = λ, and the self-dual universes λ = r ({{walls_pt}}); and the table is exactly 0 ≤ 3κ ≤ λ ≤ r ({{billiard_pt}}). Turok's duality λ ↔ r is the reflection in the wall x² + y² = 1 ({{pt_duality}}).
-  The flat self-dual universe is the corner i and the isotropic one the corner e<sup>iπ/3</sup> ({{corner_universes}}).</p>
-  <p class="lede">The universe has a conformal weight s = pt/(2 Re pt), on the line Re s = ½, with eigenvalue s(1 − s) = λr/(3κ)² ({{wave_pt}}). The ratio of the two weights, m = s/(1 − s), is Turok's
-  modulus: his x = (1 + m)²/m is the reciprocal eigenvalue ({{turokX_cay}}), his swap m ↦ 1/m is s ↦ 1 − s ({{cay_swap}}), and the map is a modular transformation ({{cay_modular}}). The mirrors of the
-  table's walls are the critical line and Turok's close-to-flat circle ({{walls_are_swap_loci}}). Turok's sixth equation is the Wheeler–DeWitt equation: a universe is close to flat exactly when its wave
-  is on the line, and far from flat exactly when it is real and off it ({{turok_eq6_wdw}}); Einstein's static universe is the bottom ¼ of the spectrum ({{einstein_static_bottom}}). A state odd under
-  the inversion x ↦ 1/x vanishes at x = 1, the fixed point of Turok's swap, which is Hartnoll and Yang's boundary condition ({{odd_inversion}}).</p>
-  <div class="controls"><div class="ctl"><label for="tl">dark energy λ = <b id="tlv"></b></label><input id="tl" type="range" min="0.2" max="3" step="0.01" value="1"></div>
-    <div class="ctl"><label for="tk">curvature 3κ = <b id="tkv"></b></label><input id="tk" type="range" min="-1.5" max="3.5" step="0.01" value="0.7"></div>
-    <div class="ctl"><label for="tr">radiation r = <b id="trv"></b></label><input id="tr" type="range" min="0.2" max="10" step="any" value="1.6"></div></div>
-  <div class="controls"><div class="ctl"><label for="tw">put the universe on a wave</label><select id="tw">__WOPTS__</select></div><button type="button" id="twb" class="btn">put it there</button></div>
-  <p class="lede" style="margin-top:0">For a wave of weight s on the line, a dark energy λ and a curvature κ ≠ 0, the radiation r = (3κ)²(¼ + (Im s)²)/λ gives a close-to-flat universe with the wave's eigenvalue,
-  on the table when λ/(2π) &lt; 3κ &lt; λ ({{universe_of_weight}}). The button takes λ = 1 and 3κ = 0.18, inside that window.</p>
-  <div class="two"><div class="chart"><h4>The universe pt and its dual on the upper half plane</h4><div class="cap">Shaded: the table. Dashed: the line x = ½ and the unit circle, the mirrors of its walls.</div><div id="tur"></div></div><div class="card" id="turf"></div></div>
-  <div class="two"><div class="card"><pre class="lean">__TURN__</pre><pre class="lean">__ATTR__</pre><pre class="lean">__PT__</pre><pre class="lean">__CAY__</pre></div>
-    <div class="card"><dl class="f"><dt>turning λ κ r A</dt><dd>Boyle and Turok's Friedmann polynomial in A = a²; its zeros are the turning points</dd><dt>attractor A q</dt><dd>the root of z² − Az + q above the axis</dd><dt>pt λ κ r</dt><dd>the universe's point: the turning point above the axis</dd><dt>cay s</dt><dd>the ratio of the two conformal weights, Turok's modulus m</dd></dl></div></div>
-  <p class="lede">The same quadratic is the volume potential of De Luca, Silverstein and Torroba's de Sitter model in M theory: at a well the vacuum energy is positive, zero or negative exactly as the wave is on
-  the line, at its bottom, or off it ({{vacuum_selberg}}), and the window of positive energy lies below every wave of the table ({{window_below_waves}}).</p>
-</section>
 
 <section id="gas-s">
   <h2>The primon gas</h2>
-  <p class="lede">Hartnoll and Yang add the waves up along the axis iy against the tones y<sup>s−1</sup>; what comes out are L-functions, the partition
-  functions of gases whose particles are the primes. At one prime the tree's version is the horizon factor
+  <p class="lede">Add a wave up along the axis iy against the tones y<sup>s−1</sup> (the tree takes the derivative ∂ₓψ on x = 0; Hartnoll and Yang take their own Mellin transform, eqs. 21–24) and
+  what comes out, either way, is the same completed L-function, the partition function of a gas whose particles are the primes. At one prime the tree's version is the horizon factor
   1 − λρ + qρ² of a Hecke eigenvalue λ = 2√q cos θ. Averaged over θ against the Plancherel measure of the tree, it is −((q − 1)/2) log(1 − ρ²) inside the Ramanujan radius ρ₀ = 1/√q, Hartnoll and Yang's
   equation 91 ({{primonAverage_inside}}), and log(qρ²) − ((q − 1)/2) log(1 − 1/(q²ρ²)) outside it ({{primonAverage_outside}}). The two agree to second order at ρ₀ and the third derivative jumps there
   ({{kink_third}}): at that radius the horizon factor is the edge's, |1 − e<sup>iθ</sup>|² ({{witten_ramanujan}}).</p>
@@ -160,18 +212,41 @@ BODY = r'''
     puts these condensations on the band between Ramanujan's bound and the vacuum.</p></div></div>
 </section>
 
-<section id="rec-s">
-  <h2>Turok's recent papers, and Hartnoll's</h2>
-  <p class="lede">Turok's papers since 2024 were read equation by equation against the same quadratic. The cubic vertex of his four-derivative scalar is half the quadratic's discriminant ({{cubic_vertex}}).
-  The inverse of a quadratic splits into two poles of opposite sign, which in quadratic gravity are the graviton and the ghost ({{ghost_pole}}), and his ghost symmetry exchanges the two null fields
-  ({{ghost_swap}}). The radial equation of his black mirror is the tree's horizon function less Λr⁴, and without mass his Friedmann polynomial ({{mirror_radial}}). The beta functions of Boyle, Turok and
-  Vaibhav vanish together exactly on one ray of field content ({{btv_fixed_ray}}).</p>
-  <p class="lede">One difference is a theorem. Turok's free boundary at the bang asks a quantity to vanish as t → 0, and Kasner's solutions, the epochs of Hartnoll and Yang's billiard, keep it equal to an
-  exponent at every time ({{kasner_not_free}}): his condition excludes the bouncing approach.</p>
-  <p class="lede">Turok's route to a gap, one symmetry that fixes the action to one square, was followed step by step on Wilson's SU(2) lattice: a price blind to the frame is a function of the trace of the
-  plaquette ({{frame_blind}}), Wilson's action is that square with one coupling ({{action_is_square}}), and it acts on itself only through what does not commute ({{self_force}}). His turns commute and the
-  lattice's do not, which is where the two theories part. On Hartnoll's newer papers: the table's walls are the simple roots of the Kac–Moody algebra AE₃, whose reflections are the table's
+<section id="papers-s">
+  <h2>The papers, one by one</h2>
+  <p class="lede">For each paper, the places where it and the tree touch, with the relation stated plainly. Click a title to open it. Every name in the third column is a theorem of the tree, found in its
+  file and run through Lean's axiom check when this page is made. Two more of Hartnoll's newer papers meet the tree in one theorem each: the table's walls are the simple roots of the Kac–Moody algebra AE₃, whose reflections are the table's
   ({{ae3_walls}}), and the zeros in the strip of the Yang–Mills torus's area transform are the scattering resonances of the modular surface ({{ymRenorm_zero_iff_resonance}}).</p>
+</section>
+  __PAPERS__
+</section>
+
+<section id="hi-s">
+  <h2>Open questions and highlights</h2>
+  <p class="lede"><b>Where the tree is ahead of the papers.</b></p>
+  <ul class="open">
+    <li><b>The global character.</b> Hartnoll and Yang do not know how to combine the local factors into a global adelic character (their eq. 117). No GL₁ character glues the places: the only candidates
+    are the Eisenstein values, which the walls exclude ({{no_eisenstein}}, {{no_global_character}}). The glue is the wave's own GL₂ Euler product.</li>
+    <li><b>What they assume, proved.</b> Every finite-energy wave has real ε, Selberg's bound for the table ({{wave_on_half_line}}); the bounces follow the Gauss map ({{returnMap_conjugate}}); the
+    billiard is ergodic with area exactly π/6 ({{billiard_ergodic}}, {{lintegral_table_density}}).</li>
+    <li><b>Their gases are the table's corners.</b> De Clerck, Hartnoll and Yang's two simplest complex primon gases are the ℍ² Eisenstein series at the corners i and ρ of Hartnoll and Yang's own table
+    ({{mass_primon}}), and their zeros are proved on the line ({{dchy_gaussian}}, {{dchy_eisenstein}}).</li>
+    <li><b>Their table, in the kernel.</b> The first column of the adelic sigma model's Table 1 at p = 3 is a list of kernel values ({{eichler_link_six}}).</li>
+    <li><b>Schwarzschild, then flat.</b> The Schwarzschild interior is the epoch u = 1, the curve j = 1728 ({{kasner_one}}, {{schwarzschild_j}}), and the epoch after it is the flat one, their resonant
+    α = 0 ({{bkl_one}}).</li>
+  </ul>
+  <p class="lede"><b>Open, and what would close it.</b></p>
+  <ul class="open">
+    <li><b>Abramov's formula.</b> Lévy's constant per era ({{levy_orbit}}) against the papers' time per epoch, T(m) ∼ m/log m, and the banners' mixing time: Abramov's identity ties era to flow time
+    (about 2.37 units of τ per era) and is not in the Lean.</li>
+    <li><b>The veiled Table 1.</b> From the single bounce M2 the BKL map gives the paper's M3–M7 to the digits printed: one eleven-epoch era with a magnetic bounce every other epoch. That is the reader's
+    arithmetic; written in Lean it would predict a numerical table of the paper from one of its rows.</li>
+    <li><b>Hearing the eras.</b> On Hartnoll and Zhiboedov's picture each band of overtones hears one epoch; the tree's {{convergent_era}} then says the bands spell out the continued fraction of u. Stated
+    for quasinormal modes this needs a wave equation on the black hole, which the tree does not have.</li>
+    <li><b>The ℍ³ rung.</b> A Bianchi cusp form with its Euler product and reflection; on ℍ³ the reflection does not commute with the Hecke operators, so the gas belongs to the eigenform, not the billiard
+    wave.</li>
+    <li><b>Smaller joins.</b> Misner's triangle is the tree's six-fold table ({{table_subset_hzTable}} gives one inclusion only); QUE, conditional on Lindenstrauss ({{que_of_lindenstrauss_soundararajan}}).</li>
+  </ul>
 </section>
 
 <section id="open-s">
@@ -297,27 +372,6 @@ on(['tn'], () => { const n = +$('tn').value, ar = k => 2 * (1 - 1 / 2 - 1 / 3 - 
     rows += `<tr><td>${a}</td><td>${h[0]}/${k[0]}</td><td>${s.length < 12 ? (G < 0n ? '−' : '') + s : (G < 0n ? '−' : '') + `a number of ${s.length} digits`}</td><td>${above ? 'above' : 'below'}</td><td>${above ? (h[0] === 2n ? '1 → 2 → 1' : 'allowed by size; no loop with one or two runs') : 'no loop: 2' + sup('K') + ' < 3' + sup('m')}</td></tr>`; }
   $('erat').dataset.v = dig.join(); $('erat').innerHTML = '<tr><th>length of the era</th><th>K/m</th><th>2<sup>K</sup> − 3<sup>m</sup></th><th>K/m against log₂ 3</th><th>a loop with K steps, m odd</th></tr>' + rows; }
 
-// ---- Turok's universe: pt = attractor(3κ/λ, r/λ), the root of λz² − 3κz + r above the axis
-function drawTurok(){ const l = +$('tl').value, k3 = +$('tk').value, r = +$('tr').value; $('tlv').textContent = l.toFixed(2); $('tkv').textContent = k3.toFixed(2); $('trv').textContent = r.toFixed(2);
-  const disc = k3 * k3 - 4 * l * r, X0 = -0.75, X1 = 1.35, Y0 = 0, Y1 = 2.25, S = 230, W = (X1 - X0) * S, H = (Y1 - Y0) * S, px = x => ((x - X0) * S).toFixed(1), py = y => ((Y1 - y) * S).toFixed(1);
-  let circ = '', arc = ''; for (let i = 0; i <= 90; i++){ const a = Math.PI * i / 90; circ += (i ? 'L' : 'M') + px(Math.cos(a)) + ',' + py(Math.sin(a)); } for (let i = 0; i <= 30; i++){ const x = 0.5 * i / 30; arc += 'L' + px(x) + ',' + py(Math.sqrt(1 - x * x)); }
-  let svg = `<path d="M${px(0)},${py(Y1)}L${px(0)},${py(1)}${arc}L${px(0.5)},${py(Y1)}Z" fill="var(--s1)" fill-opacity=".12"/><line x1="0" y1="${py(0)}" x2="${W}" y2="${py(0)}" stroke="var(--line)"/>
-    <path d="${circ}" fill="none" stroke="var(--muted)" stroke-dasharray="4 4"/><line x1="${px(0.5)}" y1="${py(0)}" x2="${px(0.5)}" y2="0" stroke="var(--muted)" stroke-dasharray="4 4"/><line x1="${px(0)}" y1="${py(0)}" x2="${px(0)}" y2="0" stroke="var(--line)"/>
-    <circle cx="${px(0)}" cy="${py(1)}" r="3" fill="var(--muted)"/><text x="${(+px(0)) - 5}" y="${(+py(1)) - 5}" text-anchor="end" font-size="11" fill="var(--muted)">i</text><circle cx="${px(0.5)}" cy="${py(Math.sqrt(3) / 2)}" r="3" fill="var(--muted)"/><text x="${(+px(0.5)) + 5}" y="${(+py(Math.sqrt(3) / 2)) + 13}" font-size="11" fill="var(--muted)">e<tspan dy="-5" font-size="9">iπ/3</tspan></text>`;
-  let kv;
-  if (disc < 0){ const x = k3 / (2 * l), y = Math.sqrt(4 * r / l - (k3 / l) ** 2) / 2, n2 = x * x + y * y, dx = x / n2, dy = y / n2, on = k3 >= 0 && k3 <= l && l <= r;
-    const sIm = y / (2 * x), eig = l * r / (k3 * k3), tx = k3 * k3 / (l * r), mArg = 2 * Math.atan2(y, x);
-    svg += `<line x1="${px(x)}" y1="${py(y)}" x2="${px(dx)}" y2="${py(dy)}" stroke="var(--muted)" stroke-width=".8"/><circle cx="${px(dx)}" cy="${py(dy)}" r="5" fill="var(--panel)" stroke="var(--s1)" stroke-width="2"/><circle cx="${px(x)}" cy="${py(y)}" r="6" fill="var(--s2)"/>`;
-    kv = `<span>the universe</span><b>close to flat: (3κ)² &lt; 4λr</b><span>its point pt</span><b>${f3(x)} + ${f3(y)}i, |pt|² = r/λ = ${(r / l).toFixed(3)}</b><span>β₁ : β₂ : β₃</span><b>${f3(k3)} : ${f3(2 * l - k3)} : ${f3(2 * r - k3)}</b><span>on the table</span><b>${on ? 'yes: 0 ≤ 3κ ≤ λ ≤ r' : 'no: 0 ≤ 3κ ≤ λ ≤ r fails'}</b><span>its dual (λ ↔ r)</span><b>${f3(dx)} + ${f3(dy)}i, the reflection in |z| = 1</b>`
-      + (Math.abs(k3) > 1e-9 ? (() => { const W = MAASS.find(F => Math.abs(l * r / (k3 * k3) - 0.25 - F.r * F.r) < 1e-6 * (0.25 + F.r * F.r)); return W ? `<span>a wave of the table</span><b>${W.label}: this universe has its eigenvalue, ¼ + r² = ${(0.25 + W.r * W.r).toFixed(4)}; λ/(2π) &lt; 3κ &lt; λ ${l / (2 * Math.PI) < k3 && k3 < l ? 'holds' : 'fails'}</b>` : ''; })() + `<span>its wave</span><b>s = ½ ${sIm >= 0 ? '+' : '−'} ${Math.abs(sIm).toFixed(3)}i</b><span>eigenvalue s(1 − s)</span><b>λr/(3κ)² = ${eig.toFixed(4)}</b><span>Turok's x</span><b>(3κ)²/(λr) = ${tx.toFixed(4)} = 1/eigenvalue</b><span>his modulus m</span><b>pt/conj pt, on the unit circle, angle ${(mArg * 180 / Math.PI).toFixed(1)}°</b>` : `<span>its wave</span><b>κ = 0: a flat universe, on the wall x = 0</b>`); }
-  else if (Math.abs(disc) < 1e-9) kv = `<span>the universe</span><b>(3κ)² = 4λr: Einstein's static universe</b><span>its wave</span><b>s = ½, the bottom ¼ of the spectrum</b>`;
-  else { const A1 = (k3 + Math.sqrt(disc)) / (2 * l), A2 = (k3 - Math.sqrt(disc)) / (2 * l);
-    kv = `<span>the universe</span><b>far from flat: (3κ)² &gt; 4λr</b><span>turning points</span><b>A = ${A1.toFixed(3)} and ${A2.toFixed(3)}, real</b><span>its wave</span><b>real s, off the line: an exceptional eigenvalue, below ¼</b>`; }
-  $('tur').innerHTML = `<svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="the universe as a point of the upper half plane">${svg}</svg>`;
-  $('turf').dataset.v = disc.toFixed(6); $('turf').innerHTML = `<div class="kv">${kv}</div><p class="note" style="margin:10px 0 0">Orange: the universe. Open circle: its dual under λ ↔ r. Close-to-flat universes inside the shaded table have 0 ≤ 3κ ≤ λ ≤ r; the waves of the table itself have eigenvalue at least 4π² ≈ 39.5.</p>`; }
-on(['tl', 'tk', 'tr'], drawTurok);
-$('twb').addEventListener('click', () => { const F = MAASS[+$('tw').value]; $('tl').value = 1; $('tk').value = 0.18; $('tr').value = 0.18 ** 2 * (0.25 + F.r * F.r); drawTurok(); });
-
 // ---- the primon average: A(ρ) = ∫₀^π log(1 − 2√q cos θ ρ + qρ²) μ_q(θ) dθ, μ_q = law q⁻¹ = (2/π) sin²θ (1 + 1/q)/(1 − (2/q) cos 2θ + 1/q²)
 on(['gq'], () => { const q = +$('gq').value, r0 = 1 / Math.sqrt(q); $('gqv').textContent = q.toFixed(2);
   const mu = t => 2 / Math.PI * Math.sin(t) ** 2 * (1 + 1 / q) / (1 - 2 / q * Math.cos(2 * t) + 1 / q ** 2);
@@ -392,16 +446,18 @@ def main():
          'Real.log (q * ρ ^ 2) - ((q - 1) / 2) * Real.log (1 - 1 / (q ^ 2 * ρ ^ 2))')
     need(HA, 'noncomputable def haar (θ : ℝ) : ℝ := 2 / π * sin θ ^ 2', 'noncomputable def letter (r θ : ℝ) : ℝ := 1 - 2 * r * cos (2 * θ) + r ^ 2',
          'noncomputable def law (r θ : ℝ) : ℝ := haar θ * (1 + r) / letter r θ', 'noncomputable def plancherel (q θ : ℝ) : ℝ := law q⁻¹ θ')
-    code = {'__TURN__': N.block(SS, 'def turning'), '__ATTR__': N.block(FE, 'noncomputable def attractor'), '__PT__': N.block(FB, 'noncomputable def pt'),
-            '__CAY__': N.block(HT, 'noncomputable def cay'), '__WIT__': N.block(PA, 'noncomputable def witten'), '__PLAN__': N.block(HA, 'noncomputable def plancherel'),
+    for p in HPAPERS:
+        need('literature/papers/' + p['key'] + '.md', 'against the tree', '2026-12-28')
+    code = {'__WIT__': N.block(PA, 'noncomputable def witten'), '__PLAN__': N.block(HA, 'noncomputable def plancherel'),
             '__IN__': N.block(PA, 'noncomputable def insideForm'), '__OUT__': N.block(PA, 'noncomputable def outsideForm')}
     import json
     forms = maass()
     opts = ''.join(f'<option value="{i}">{f["label"]}, r = {f["rs"][:7]}</option>' for i, f in enumerate(forms))
-    body = BODY.replace('__WOPTS__', opts).replace('__ROOTMAP__', rootmap())
+    body = O.CSS + BODY.replace('__WOPTS__', opts).replace('__ROOTMAP__', rootmap()).replace('__PAPERS__', O.render(HPAPERS))
     script = SCRIPT.replace('__MAASS__', json.dumps([{'label': f['label'], 'r': f['r'], 'rs': f['rs'], 'a': f['a']} for f in forms]))
-    N.build('hartnoll', 'Hartnoll–Yang and Turok', CITED, body, script, [('bil-s', 'The billiard'), ('wave-s', 'The waves'), ('two-s', 'Two, three, five'), ('tur-s', "Turok's universe"), ('gas-s', 'The primon gas'),
-            ('rec-s', 'Recent papers'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
+    N.build('hartnoll', 'Hartnoll and Yang', O.merge(CITED, O.cited(O.names(HPAPERS))), body, script,
+            [('bil-s', 'The billiard'), ('wave-s', 'The waves'), ('two-s', 'Two, three, five'), ('gas-s', 'The primon gas'), ('papers-s', 'The papers'),
+             ('hi-s', 'Highlights'), ('open-s', 'What is missing'), ('thm-s', 'The theorems')], code)
 
 
 if __name__ == '__main__':

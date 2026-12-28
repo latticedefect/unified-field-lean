@@ -1,0 +1,99 @@
+-- module Vendor/Whole/Dec14/CMCorners/CMCorners.lean 16a0b3aea9bb3b00
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/FriedmannBilliard.lean b886d28f94214e6e
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/HartnollTurok.lean 97adadcc886403e8
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/HeckeHoles.lean 3f8d6a2d6bec46d6
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/SheetSwap.lean 53ed169f37523cbb
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/SpinHalf.lean 29004206918783d1
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/TurokRecent.lean 238b9a915dde1174
+-- module Vendor/Whole/Dec21/FrontierDeSitter/HartnollTurokVacuum.lean 9060f915cf5335f6
+-- module Vendor/Whole/Dec21/FrontierDeSitter/WallLattice.lean 57ed669a0e940f6b
+-- module Vendor/Whole/Dec24/GravityLaw/Friedmann.lean 177a50ff7050d010
+-- module Vendor/Whole/Dec24/GravityLaw/Friedmann/Solutions.lean 63adba44832d5d07
+-- module Vendor/Whole/Dec24/GravityLaw/Friedmann/Swaps.lean 6a50540ad0b77e69
+-- module Vendor/Whole/Dec24/GravityLaw/Kasner/Epochs.lean 307107fab7640a99
+-- module Vendor/Whole/Dec24/GravityLaw/KerrWhole.lean e5a115094709d150
+-- module Vendor/Whole/Dec25/AeonCurve/Crossover.lean b2cc941ee02328fe
+-- module Vendor/Whole/Dec25/AeonCurve/Epochs.lean 4068c44a8e537eb6
+-- module Vendor/Whole/Dec25/HoleComplexTime/ComplexTime.lean 0fce112cecbfda85
+-- module Vendor/Whole/Dec25/PenroseSky/Sky.lean 966f85018d888162
+-- module Vendor/Whole/Dec25/PenroseTiles/PenroseTiles.lean d66126b50086dca1
+-- module Vendor/Whole/Dec25/WeakCoupling/OnePrinciple.lean e098747290627e11
+-- module Vendor/Whole/Dec26/DiracTwistor/GammaMatrices.lean c82ca0ee4beda5f4
+-- module Vendor/Whole/Dec26/HalfTurns/HalfTurns.lean dcb02e3d90c4c9d7
+-- module Vendor/Whole/Dec27/CMTorus/JInvariant.lean 3d59d97517d0ac3f
+-- module Vendor/Whole/Nov17/GhostHost.lean 873c9fb422246982
+'RH.FriedmannBilliard.beta_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FriedmannBilliard.walls_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FriedmannBilliard.billiard_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FriedmannBilliard.pt_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FriedmannBilliard.wave_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FriedmannBilliard.corner_universes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FriedmannBilliard.isotropic_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.FriedmannBilliard.pt_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.turokX_cay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.cay_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.cay_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.walls_are_swap_loci' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.turok_eq6_wdw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.einstein_static_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.odd_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.btv_fixed_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.wdw_isotropic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.btv_standard_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.odd_automorphic_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurokVacuum.vacuum_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurokVacuum.window_below_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurokVacuum.universe_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.cubic_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.ghost_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.ghost_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.kasner_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.mirror_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.mirror_coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.mirror_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.power_law_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.radiation_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.perfect_square_line' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.TurokRecent.two_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SharedLink.frame_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SharedLink.action_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SharedLink.self_force' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SharedLink.host_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.einstein_iff_turning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.close_to_flat_universe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.far_from_flat_universe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.static_universe_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.IsUniverse.sheetSwap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.constraint_iff_turning' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.static_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SheetSwap.close_to_flat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SheetSwap.sheet_quotient_isogenous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SheetSwap.turning_vieta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SheetSwap.duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SheetSwap.turok_eq6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.move_sheetM' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HalfTurns.frob_is_boosted_dual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.exists_two_sheeted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.pullback_reversal_of_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.einstein_sheetSwap_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Friedmann.einstein_inversion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SpinHalf.turok_swap_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PenroseSky.event_det' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AeonCurve.exists_epoch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMTorus.HodgeLocus.turok_zero_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.AeonCurve.dust_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CMCorners.jLegendre_eq_jTurok' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeHoles.hole_two_horizons_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeHoles.hole_no_horizon_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HoleComplexTime.kerr_complex_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.KerrWhole.kerr_whole_isVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Kasner.kasner_isVacuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Kasner.kasner_epoch_isVacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GhostParity.ZeroHost.krein_kappa_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GhostParity.ZeroHost.weakGhost_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GhostParity.ZeroHost.krein_null_of_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.DiracTwistor.dirac_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WallLattice.parabolic_pairing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.WallLattice.split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.PenroseTiles.inflate_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 12177 MB, largest Lean process 15595 MB, 47 s compiling, done

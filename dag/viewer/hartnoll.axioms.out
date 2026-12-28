@@ -1,33 +1,68 @@
 -- module Vendor/Whole/Dec14/FabricEntropy/FabricEntropy.lean 2d7c79bc92e5e550
+-- module Vendor/Whole/Dec14/HeckeAngleLaw/HeckeAngleLaw.lean 026d6fe8cbd8c369
 -- module Vendor/Whole/Dec14/PrimonAverage/PrimonAverage.lean ac3f275a4b14bd08
--- module Vendor/Whole/Dec18/TurokCmHartnollMp/FriedmannBilliard.lean b886d28f94214e6e
+-- module Vendor/Whole/Dec16/ShtukaRH/ShtukaRH.lean 285aa089efcb4bea
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/GeneralSeat.lean cead2931c322723b
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/Glue.lean 650be6d96d8aab5d
 -- module Vendor/Whole/Dec18/TurokCmHartnollMp/HartnollTurok.lean 97adadcc886403e8
--- module Vendor/Whole/Dec18/TurokCmHartnollMp/TurokRecent.lean 238b9a915dde1174
+-- module Vendor/Whole/Dec18/TurokCmHartnollMp/SelbergHalf.lean 4081d08513d36712
 -- module Vendor/Whole/Dec21/BilliardBound/EnergyBound.lean 814c012316f54f39
 -- module Vendor/Whole/Dec21/BilliardBound/Existence.lean 9d218228b7af814f
 -- module Vendor/Whole/Dec21/BilliardBound/HeckeSymm.lean a9ad66f44896a217
 -- module Vendor/Whole/Dec21/BilliardBound/HeckeWave.lean 10a74bc3da501218
 -- module Vendor/Whole/Dec21/BilliardBound/WaveDoor.lean 87024bd42583a2e6
--- module Vendor/Whole/Dec21/FrontierDeSitter/HartnollTurokVacuum.lean 9060f915cf5335f6
 -- module Vendor/Whole/Dec22/HartnollAdelic/AE3Walls.lean 32e55c4b1e007046
+-- module Vendor/Whole/Dec22/HartnollAdelic/BianchiHecke.lean a7cb558b5900b48b
+-- module Vendor/Whole/Dec22/HartnollAdelic/CMEpochs.lean a1240acd7a592b8b
+-- module Vendor/Whole/Dec22/HartnollAdelic/GaussMeasure.lean d6631ea0b654ac5f
+-- module Vendor/Whole/Dec22/HartnollAdelic/HYLevel.lean 01b30693032519e7
+-- module Vendor/Whole/Dec22/HartnollAdelic/HeckeDirichlet.lean 9a89b19298a03c2c
+-- module Vendor/Whole/Dec22/HartnollAdelic/HurwitzCount.lean 24d013dc2eda2e7a
+-- module Vendor/Whole/Dec22/HartnollAdelic/OneCharacter.lean e178ef3a267c87bf
 -- module Vendor/Whole/Dec22/HartnollAdelic/ScatteringJoin.lean 86fbb6ebeea16e3d
+-- module Vendor/Whole/Dec22/HartnollAdelic/TouchStrip.lean a38a72cc5c63f1ca
+-- module Vendor/Whole/Dec22/HartnollAdelic/VeiledBilliard.lean 1a3ee24591337cf5
+-- module Vendor/Whole/Dec22/HartnollAdelic/WaveCoeff.lean f98129065cda4cfa
+-- module Vendor/Whole/Dec22/HartnollAdelic/WaveLambda.lean 8b476f578311ce26
+-- module Vendor/Whole/Dec22/HartnollAdelic/WaveNoGlue.lean 801582788bfd7cad
+-- module Vendor/Whole/Dec22/HartnollAdelic/Whittaker.lean b0812da51ebb353c
 -- module Vendor/Whole/Dec23/ChemicalPotential/ChargedGas.lean 8d82829bbfbe19a2
 -- module Vendor/Whole/Dec24/GravityLaw/BianchiNine.lean a40870a9919f012a
+-- module Vendor/Whole/Dec24/GravityLaw/ClassicalLimit.lean afd069aa2bc8b488
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic.lean 65e9700eb6385cda
 -- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Eras.lean 5f6a4e42a01f95fa
+-- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Levy.lean 8dfce8467f04b69a
+-- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Mixing.lean fb3bb6290fce227c
+-- module Vendor/Whole/Dec24/GravityLaw/GaussErgodic/Return.lean e4f3ad62a6b34605
+-- module Vendor/Whole/Dec24/GravityLaw/Gowdy.lean 0db75c0bad564341
+-- module Vendor/Whole/Dec24/GravityLaw/Kasner/Epochs.lean 307107fab7640a99
 -- module Vendor/Whole/Dec24/GravityLaw/Root/Complete.lean e53b2b695a16e160
+-- module Vendor/Whole/Dec24/GravityLaw/Root/LatticeFlow.lean 19eec7409790ebf1
 -- module Vendor/Whole/Dec24/GravityLaw/Root/Path.lean 1871d3d17fcf32a1
+-- module Vendor/Whole/Dec24/GravityLaw/TwoDim/Area.lean 3b17ddd89122014f
+-- module Vendor/Whole/Dec24/GravityLaw/WaveRamanujan/ZeroFree.lean 57ffc979ed277302
 -- module Vendor/Whole/Dec24/GravityLaw/WeylLaw/OnTable.lean beb1197c2d1944a3
 -- module Vendor/Whole/Dec24/PrimeLayer/DecayCone.lean e31de009fb74c2e5
+-- module Vendor/Whole/Dec25/AbcStacking/CornerWave.lean 46895741440d97f3
+-- module Vendor/Whole/Dec25/EichlerLink/Check.lean 30f36f875dcc31ba
+-- module Vendor/Whole/Dec25/EichlerLink/Eigenform.lean 13423f706006f8da
+-- module Vendor/Whole/Dec25/EichlerLink/Link.lean 886ba13cf7663d16
+-- module Vendor/Whole/Dec25/EichlerTheta/ThetaForm.lean aed3b2d519f5b6ed
+-- module Vendor/Whole/Dec25/HurwitzGauge/HurwitzPlaquette.lean 8f8ace6452471441
+-- module Vendor/Whole/Dec25/HurwitzWalk/LocalRH.lean 893914b016fb8a3a
+-- module Vendor/Whole/Dec25/HurwitzWalk/Photon.lean 9841a3fe8f56ade1
 -- module Vendor/Whole/Dec25/NoEscape/Join.lean 453bb3cae8fd413e
 -- module Vendor/Whole/Dec25/RootIILimit/CausalWave.lean 916e068ae5d3e7ab
 -- module Vendor/Whole/Dec25/WaveEdge/Edge.lean ae9e06fd4385dde9
--- module Vendor/Whole/Dec25/WeakCoupling/OnePrinciple.lean e098747290627e11
 -- module Vendor/Whole/Dec28/CollatzTable/CollatzTable.lean 91935f7c51d1c677
 -- module Vendor/Whole/Dec28/CollatzTable/TwoThreeFive.lean 16727d50c2742894
+-- module Vendor/Whole/Nov07/KerrComplexTime.lean 456f52221b0cb2b8
+-- module Vendor/Whole/Nov16/LightCone.lean 74fbe499712694cc
+-- module Vendor/Whole/Nov17/YmGapNewer/LadderBridge.lean 6403bb9664d802a0
 'RH.GravityLaw.Root.RootI' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.BianchiNine.table_of_bianchiNine' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.billiard_ergodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.GaussErgodic.liouville_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.energy_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.wave_on_half_line' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.BilliardBound.exists_wave' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -43,24 +78,9 @@
 'RH.GravityLaw.RootIILimit.linear_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.NoEscapeProof.noEscape' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.Root.waveEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FriedmannBilliard.beta_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FriedmannBilliard.walls_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FriedmannBilliard.billiard_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FriedmannBilliard.pt_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FriedmannBilliard.wave_pt' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.FriedmannBilliard.corner_universes' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurok.turokX_cay' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurok.cay_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurok.cay_modular' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurok.walls_are_swap_loci' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurok.turok_eq6_wdw' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurok.einstein_static_bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurok.odd_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurok.btv_fixed_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurokVacuum.vacuum_selberg' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurokVacuum.window_below_waves' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.HartnollTurokVacuum.universe_of_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.GravityLaw.GaussErgodic.era_frequency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.GaussErgodic.epochs_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.GaussErgodic.era_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonAverage.primonAverage_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonAverage.primonAverage_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.PrimonAverage.kink_third' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -84,14 +104,70 @@
 'RH.CollatzTable.nontrivial_cycle_gap_ge_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.two_three_five_cell_and_klein' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CollatzTable.two_three_five_galois_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.TurokRecent.cubic_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.TurokRecent.ghost_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.TurokRecent.ghost_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.TurokRecent.kasner_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.TurokRecent.mirror_radial' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SharedLink.frame_blind' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SharedLink.action_is_square' depends on axioms: [propext, Classical.choice, Quot.sound]
-'RH.SharedLink.self_force' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WallLattice.ae3_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.YangMillsTheta.ymRenorm_zero_iff_resonance' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 8059 MB, largest Lean process 3783 MB, 328 s compiling, done
+'RH.BilliardBound.HeckeWave.coeff_numbers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HartnollTurok.odd_automorphic_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.HeckeWave.fe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.HeckeWave.lambda_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.WaveRamanujan.zeros_in_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HeckeAngleLaw.plancherel_eq_kestenMcKay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.HeckeWave.no_eisenstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.HeckeWave.no_global_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.HeckeWave.no_hecke_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Gowdy.points_decouple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Root.flow_decouples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SelbergHalf.ladder_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SelbergHalf.lap_horizons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SelbergHalf.sheet_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SelbergHalf.selberg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.SelbergHalf.gammaP_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QuaternionRung.bianchi_generators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BerryPhase.heckeTower_eq_su2Char' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Glue.satake' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.Glue.glued_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.ShtukaRH.dedekindZeta_eq_gaussLFun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CornerWave.mass_primon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GeneralSeat.dchy_gaussian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GeneralSeat.dchy_eisenstein' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.QuaternionRung.ncard_norm_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTheta.eichler_theta_weight_two_jacobi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerTheta.eichler_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerLink.exists_eigenform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerLink.eichler_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.EichlerLink.eichler_link_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.LightCone.re_half_iff_confined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HurwitzWalk.ramanujanAtTwo_iff_local_rh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HurwitzWalk.hurwitz_walk_photon_and_cusp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.HurwitzGauge.hurwitz_torus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.hy_level_photon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Kasner.kasner_isVacuum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.Kasner.bkl_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.kasner_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.schwarzschild_j' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.kasner_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.hz_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.kasner_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.kasner_sum_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.table_subset_hzTable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.hz_walls' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.hecke_wave_hz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.hz_bounce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.kasner_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.hz_principal_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.GaussErgodic.returnMap_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.bkl_era_gauss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.GaussErgodic.levy_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.GaussErgodic.levy_denominators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.KerrComplexTime.tortoise_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.bkl_era' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.waves_and_cycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.ClassicalLimit.que_of_lindenstrauss_soundararajan' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'RH.BilliardBound.bounce_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.TwoDim.lintegral_table_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.BilliardBound.whittaker_ode_bessel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.GravityLaw.GaussErgodic.gauss_kuzmin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'YangMills.LadderBridge.hyG_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 14833 MB, largest Lean process 8703 MB, 9 s compiling, done
