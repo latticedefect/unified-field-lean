@@ -15463,3 +15463,5 @@ import Vendor.Whole.Dec28.HurwitzWeil.Axioms.HurwitzWeil
 import Vendor.Whole.Dec28.HurwitzWeil.HurwitzWeil
 import Vendor.Whole.Dec28.TauSheaf.Axioms.TauSheaf
 import Vendor.Whole.Dec28.TauSheaf.TauSheaf
+import Vendor.Whole.Dec28.PotentialJoin.Axioms.PotentialJoin
+import Vendor.Whole.Dec28.PotentialJoin.PotentialJoin

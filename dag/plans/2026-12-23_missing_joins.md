@@ -5983,3 +5983,28 @@ fraction below `1/320` of a box of `SU(N)` links; a Brandt network meets it from
 `(h − 1)(2√q/(q + 1))^(2n) < 1/320`, `n ≥ 72` for `h = 15`, `q = 2`, but it is not that box); the multi-trace product of the theory
 on `S³` over all windings; an imaginary potential, where the gas of a tempered wave lives and `RH.ChemicalPotential.twist_second_zero`
 shows the grand potential is not convex.
+
+## 172. Today's joins as imaginary chemical potentials, 2026-12-28
+
+Tom: "why aren't we using teh chemical potentials as well", "Wire today's joins to imaginary potentials, then attempt the Hurwitz
+Lee–Yang model". `Vendor/Whole/Dec28/PotentialJoin/PotentialJoin.lean`, 9 theorems with `#print axioms`, standard axioms.
+
+**What was there.** `RH.ChemicalPotential` (Dec 23): Hartnoll–Yang's gas at `q` for `λ = 2√q cosh m`, a charged pair of energy
+`(s − ½) log q` and potential `m`; `ramanujan_iff_imaginary` (`|λ| ≤ 2√q` iff `m` imaginary), `pole_re` (a pole is `|Re m|/log q` off
+`Re s = ½`), `pair_summable_iff`, `colour_twist`, `ising_zero_imaginary`. Today's §159 (`WeilRoots`), §162 (`PhaseJoin`), §164
+(`HurwitzWeil`), §166 (`TauSheaf`), none of which named the potential.
+
+**The join.** A complex number of size `r` is `r e^{iθ}` (`eq_mul_exp_of_norm_eq`): so every root of every Weil multiset is
+`q^{i/2} e^{iθ}` (**`weil_potentials`**), the level-2 forms' Satake roots are `p^{(n+1)/2} e^{iθ}` (**`forms_roots_potential`**), and
+an `n`-th root of unity is `e^{2πik/n}` (**`phase_potential`**, Mathlib's `Complex.mem_rootsOfUnity`). For `τ`: Deligne's bound at
+`p` is `|τ(p)/p⁵| ≤ 2√p`, so `τ(p)/p⁵ = 2√p cosh(iθ_p)` (**`potential_of_deligne_at`**; `tau_potential_imaginary`,
+`tau_potentials_of_sheaf` from `TauSheaf`'s inputs), and `pole_re` at `Re m = 0` puts every zero of
+`1 − (τ(p)/p⁵) p^{−s} + p · p^{−2s}` on `Re s = ½` (**`tau_local_on_line`**).
+
+**What it teaches.** Every purity statement of the day is one statement about the gas: the chemical potential of the charge is
+imaginary, and then the gas's poles sit on the line. The phases of Artin representations and Hecke characters are the rational
+turns of that potential, the centre steps of `colour_twist`.
+
+**Triviality.** Polar form and the tree's two gas theorems; the content is in the four joins it reads. **Not here:** a source of
+imaginary potentials other than the joins' inputs (the Lee–Yang attempt, next).
+

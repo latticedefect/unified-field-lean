@@ -2392,6 +2392,11 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   puts its `H¹_c` at weight at most 11. With that sheaf input (`RH.TauSheaf.Sym10Sheaf`, stated without `τ`) the cancellation
   follows (`cancellation_of_sheaf`), and with the tower identity Ramanujan at `p` (`ramanujan_of_sheaf`) and `DeligneBound`
   (`deligneBound_of_sheaf`). Neither the sheaf nor the tower identity in general is in the tree.
+  **As chemical potentials** (`RH.PotentialJoin`, on the tree's charged gas `RH.ChemicalPotential`, where Ramanujan is an
+  imaginary potential `m` in `λ = 2√q cosh m` and a pole sits `|Re m|/log q` off the line): every root of every Weil multiset is
+  `q^{i/2} e^{iθ}` (`weil_potentials`), a root of unity is `e^{2πik/n}`, a rational turn (`phase_potential`), the level-2 forms'
+  Satake roots are `p^{(n+1)/2} e^{iθ}` (`forms_roots_potential`), `τ(p)/p⁵ = 2√p cosh(iθ_p)` (`tau_potential_imaginary`), and the
+  zeros of `τ`'s local factor are on `Re s = ½` (`tau_local_on_line`), each from today's inputs.
 
 - **The Weil conjectures for curves in AxiomMath's form, and Ramanujan from them with no hypothesis.** The tree's
   `WeilConjecturesStatement` (AxiomMath's LeanEval `weil_conjectures`) was a hypothesis of five Ramanujan theorems, each using it

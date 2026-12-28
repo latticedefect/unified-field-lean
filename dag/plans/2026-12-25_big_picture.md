@@ -5698,3 +5698,15 @@ and the gauge theory's winding mode condenses at the photon rung (`hagedorn_bose
 
 **What it says.** Condensation happens where a well is born or where two wells are level, never in between: matter's gas at the
 critical line, the vacuum's at the pole, and the cooling network collapses onto the vacuum at the rate `T_min/T_HP`.
+
+### 10.201 The 28th: the day's purity as imaginary chemical potentials
+
+Tom: "why aren't we using teh chemical potentials as well". `PotentialJoin/PotentialJoin.lean` (9 theorems with `#print axioms`,
+standard axioms, checked in the LSP).
+
+**What is proved.** In the tree's charged gas a Hecke eigenvalue is `2√q cosh m`, Ramanujan is an imaginary `m`, and the gas's
+poles sit `|Re m|/log q` off the critical line. Read that way, each of today's results says the potential is imaginary: every root
+of the Weil conjectures is `q^{i/2}` times a phase (`RH.PotentialJoin.weil_potentials`), a root of unity is a rational turn
+(`phase_potential`), the level-2 forms' and `τ`'s potentials are imaginary given their inputs (`forms_roots_potential`,
+`tau_potential_imaginary`), and `τ`'s local poles are on the line (`tau_local_on_line`).
+
