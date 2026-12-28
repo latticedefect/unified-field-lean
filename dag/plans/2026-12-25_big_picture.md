@@ -5189,3 +5189,22 @@ Tom: "don't we have this or stuff that can wire into this", "The trace bound". `
 **What it teaches.** The class-number part of Eichler's formula does not grow with the level, while the network has about `p/12` classes: the first of Serre's moments is the law's mean, 0.
 
 **Where it stops.** `Tr T_{ℓ^m}` for `m ≥ 2`: cyclic self-isogenies of degree `ℓ^m`, and `Φ_{ℓ^m}(X, X)` at the square levels.
+
+### 10.164 The 27th, LXXXV: all the connections of the Hodge ring of `Eⁿ`, written up
+
+Tom: "make all the connections please, prove chase, and then write it up". `CMTorus/HodgeNS`, `CMTorus/HodgeJoins` (60 theorems with `#print axioms`, standard axioms, built under memguard); the write-up is `docs/notes/07_every_state_a_curve.md`.
+
+**The lattice is the ring.** `CMTorus`'s Néron–Severi lattice of `E × E`, the form whose Hodge index gives the Weil bound, maps into the exterior algebra so that the cup product is its intersection form (`Phi_mul`). At a corner its rational points are all the divisor classes (`Hdg_one_eq_Phi`); off the corners the ones without `τ` (`Hdg_one_noncm_Phi`).
+
+**The root's instances are curves.**
+- The supersingular network at every prime level, proved (`network_hodge`).
+- The waves, under Ramanujan–Petersson (`rp_hodge`).
+- The 4D lattice, proved at strong coupling (`strong_coupling_curves`) and under the gap at every `β` (`uniformGap_curves`).
+
+**The other joins.**
+- The hole's shape is the fabric's attractor (`holeShape_eq_attractor`), and over-extremal means the shape is in `ℍ` (`overExtremal_iff_shape`).
+- Integer holes are CM corners (`attractor_hodge`).
+- The Gowdy torus at every point (`gowdy_hodge`).
+- Turok's universes and the SU(3) torus are the corners (`turok_three_hodge`, `su3_corner_hodge`).
+
+The chase is a table in the note, and `docs/notes/check/EveryStateACurve.lean` prints standard axioms for its 37 headline theorems.
