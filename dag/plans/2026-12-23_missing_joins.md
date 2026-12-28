@@ -5764,3 +5764,33 @@ law. The thesis's `vClassError` is a signed combination; here the limit is prove
 (`finiteResidual_tendsto_cutoff_of_ssFixedPairs`, the finite Weil residual tending to the cutoff residual) is compared with the
 networks, not wired to them; its Ward bound (`hbound`, `|vClassError| ≤ D m⁵ n⁵`) and the positivity of the residual, which its own
 weld note says RH would still need, are not addressed.
+
+## 166. Ramanujan for `τ` from Weil II: the `Sym¹⁰` sheaf and the tower identity, 2026-12-28
+
+Tom: "Yes, τ via sheaf", "Write τ's Ramanujan from weightBound, naming the Sym¹⁰ sheaf and tower identity".
+`Vendor/Whole/Dec28/TauSheaf/TauSheaf.lean`, 4 theorems with `#print axioms` (`Axioms/TauSheaf.lean`), standard axioms.
+
+**What was there.** `RH.TowerCancellation` (Dec 18): the Lefschetz sum `towerSum p n` of `Sym¹⁰` Frobenius traces over the
+`(A, B)` plane of `𝔽_{pⁿ}`; the tower node `TowerLefschetz p` (`towerSum p n = (pⁿ − 1)(−1 − (αⁿ + βⁿ))`); `Cancellation p`;
+`ramanujan_iff_cancellation`, `deligneBound_iff_cancellation`; `RH.LefschetzTau.lefschetz_tau` (`n = 1`, `p ≤ 19`) and
+`tower_two` (`n = 2`, `p = 5, 7`). `RH.RankinPower` (pointwise purity, the tensor-power trick). In `Ports/AxiomWeil`
+(compiling): Stacks' `LAdicSheaf.weightBound` (Tag 03VH, Weil II with coefficients: `H^i_c` of a lisse sheaf with Deligne's
+conclusions is mixed of weight `≤ i`) and the Grothendieck trace formula for sheaves.
+
+**The join.** `Sym10Sheaf p` names the sheaf input as what it gives: a multiset `H` of size-`≤ p^{11/2}` complex numbers with
+`towerSum p n = −(pⁿ − 1) Σ_H zⁿ` for all `n ≥ 1`. It is the trace formula for `Sym¹⁰ R¹π_*ℚ_ℓ` on the surface
+`4A³ + 27B² ≠ 0` (a `𝔾_m`-family over the `j`-line, whence the factor `pⁿ − 1`) with `weightBound` on `H¹_c` of the `j`-line.
+From it `|towerSum/(pⁿ − 1) + 1| = |1 − Σ_H zⁿ| ≤ (#H + 1) p^{11n/2}` (**`cancellation_of_sheaf`**), so with the tower identity
+`|τ(p)| ≤ 2p^{11/2}` (**`ramanujan_of_sheaf`**) and `DeligneBound` from both at every `p ≥ 5` (**`deligneBound_of_sheaf`**).
+`Sym10SheafW`/`sym10Sheaf_of_weights` take the weights in `weightBound`'s form (`∃ w ≤ 11, ‖z‖ = p^{w/2}`).
+
+**What it teaches.** Deligne's proof for `τ` splits along the tree's own seam. The sheaf input is about elliptic curves over
+finite fields only (Hasse makes the stalks pure of weight 10, Weil II bounds `H¹_c` by weight 11) and never mentions `τ`; the
+tower identity is the one place `τ` enters, identifying `H¹_c` with the photon and `τ`'s pair. The Kuga–Sato variety is not
+needed: Weil II on a curve with coefficients does the work Weil I does on an 11-dimensional variety.
+
+**Triviality.** The two inputs together force `H = {1, α, β}` and so carry Ramanujan's content; that is the design, each half
+being a separate theorem of the literature (Weil II with the trace formula; Eichler–Selberg, Ihara). Neither alone mentions
+the bound for `τ`. **Not here:** the sheaf on the `(A, B)` surface (in Stacks' framework: the family, `R¹π_*`, `Sym¹⁰`, its
+`HasDeligneConclusions`, the `𝔾_m` Künneth splitting, the vanishing of `H⁰_c`, `H²_c`); the tower identity for all `n`.
+

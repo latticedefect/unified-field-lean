@@ -2345,6 +2345,13 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   variety of dimension `n + 1`) (`RH.HurwitzWeil.formsRamanujan_of_weil`), and with it the Sato–Tate law for the quaternion
   angles (`hurwitz_satoTate_of_weil`). The phases bound each quaternion's term; Ramanujan is the square-root cancellation among
   the `p + 1` of them, which the Weil conjectures in dimension `n + 1 ≥ 2` supply.
+  **Ramanujan for `τ` from Weil II.** The tree had reduced `|τ(p)| ≤ 2p^{11/2}` to square-root cancellation of the Lefschetz
+  sums `Σ_{y²=x³+Ax+B} h₁₀(a_E, pⁿ)` along the tower, given the tower identity (`RH.TowerCancellation.ramanujan_iff_cancellation`).
+  Those sums are the Frobenius traces of the lisse sheaf `Sym¹⁰ R¹π_*ℚ_ℓ` of the family `y² = x³ + Ax + B` over the
+  `(A, B)` surface, and Weil II with coefficients (AxiomMath/Stacks' `LAdicSheaf.weightBound`, compiling in `Ports/AxiomWeil`)
+  puts its `H¹_c` at weight at most 11. With that sheaf input (`RH.TauSheaf.Sym10Sheaf`, stated without `τ`) the cancellation
+  follows (`cancellation_of_sheaf`), and with the tower identity Ramanujan at `p` (`ramanujan_of_sheaf`) and `DeligneBound`
+  (`deligneBound_of_sheaf`). Neither the sheaf nor the tower identity in general is in the tree.
 
 - **The Weil conjectures for curves in AxiomMath's form, and Ramanujan from them with no hypothesis.** The tree's
   `WeilConjecturesStatement` (AxiomMath's LeanEval `weil_conjectures`) was a hypothesis of five Ramanujan theorems, each using it

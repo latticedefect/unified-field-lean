@@ -5618,3 +5618,17 @@ and to `0` otherwise (`RH.SerreLaw.fixedPair_error`). That is the arithmetic inp
 **What it says.** The mass is a walk count: `q^{a−1} + q^a` non-backtracking walks of length `a` leave a vertex of the tree, and
 on the networks the closed ones become rare. Each prime is a band with the vacuum across a gap `(√q − 1)²`, and the bands at
 different primes are independent.
+
+### 10.195 The 28th: Ramanujan for τ from Weil II
+
+Tom: "Yes, τ via sheaf". `TauSheaf/TauSheaf.lean` (4 theorems with `#print axioms`, standard axioms, checked in the LSP).
+
+**What is proved.** The tree had shown that Ramanujan's bound for `τ(p)` is the same as square-root cancellation in the sums,
+over all elliptic curves over `𝔽_{pⁿ}`, of the tenth symmetric power of their Frobenius trace, once those sums are identified
+with `τ`'s roots (the tower identity). Now: if those sums are Frobenius traces on a cohomology of weight at most 11, which is
+what Weil II with coefficients says for the tenth symmetric power of the elliptic curves' cohomology, the cancellation holds
+(`RH.TauSheaf.cancellation_of_sheaf`), and with the tower identity `|τ(p)| ≤ 2p^{11/2}` (`ramanujan_of_sheaf`, `deligneBound_of_sheaf`).
+
+**What it says.** The bound for `τ` is a statement about elliptic curves over finite fields: Hasse's bound for each curve, Weil
+II for the family. `τ` enters only through the identity that names the cohomology.
+
