@@ -4236,3 +4236,34 @@ Tom: "it climbs it twists and grows and make the SU3 know and keep going". `Vend
 **Triviality.** The climb is that a sum of powers is at most squared when the period doubles. The rate comes from the first box, where the vacuum's share is paid once (§99). New are the exchange of sides for a twist of any order, that the charged sector is a sum of powers, and the rate of one quark link; the tree's rate for SU(2) on a slab was `log(15/8)/(2L₀²)`.
 
 **Not here.** A slice whose thickness grows with the rest: `L₀` is fixed with `ε`, and on thicker slices the tree has only the area law with the constant that is not sharp. A bound of the tension from above. Weak coupling.
+
+## 108. The grh-compact route: the Hecke polynomial kills Frobenius, hence OpenAI's purity, with no local Langlands correspondence, 2026-12-27
+
+Tom: "Write grh-compact route". `Vendor/Whole/Dec27/GLnPolarized/CompactRoute.lean` (`RH.GLnPolarized.Compact`), 18 theorems
+with `#print axioms`, standard axioms.
+
+**What was there.** grh-compact's `sphericalCompat_std` (`Ports/GrhCompact/Lib/GaloisRep/Main/SphericalAllRanks.lean`), proved:
+every eigenform `f` on the definite `U(n)` over a CM field with its Weil data has an attached `ℓ`-adic `r`, and at every place
+`w` where `f` is `K_w`-fixed, `r` is good at every place of `Ω` over `w` and the Hecke polynomial `Q_w` kills geometric
+Frobenius (`SphericalCompat`). The tree used it for the E8 genus (`Vendor/Dec12/UnitaryTransfer.lean`). Its places are
+Alpöge's word for word, on `Ω = AlgebraicClosure ℚ`. §93 reached OpenAI's `IsPure` through the local Langlands
+correspondence.
+
+**The join.** (a) `closureEquiv : K̄ ≃ₐ[K] Ω` and conjugation `galEquiv = autCongr`, continuous (`continuous_autCongr`: the Krull
+topology is that of evaluation, OpenAI's `gal_continuous_eval`). (b) OpenAI's place `vsub (Prolong.canon v)` (§85's dictionary)
+pulled back along it lies over `v`, carries `φ(v.arithFrob)` as a Frobenius and `φ(inertia)` in its inertia, by grh-compact's
+`IsFrob.map`, and `ℓ` is a unit there when `v ∤ ℓ`. (c) `isRoot_of_mem_roots`: an eigenvalue of a matrix killed by `Q` is a root
+of `Q`. (d) `isPure_of_polyKills`: with (b) and (c), `IsGoodAt` and `PolyKillsAt` at almost every place, roots of `Q_w` pure,
+integral and in `E'`, give `IsPure (standard K)`. (e) `isPure_of_unitary`, `exists_isPure_of_unitary`: grh-compact's theorem fed in.
+
+**What it teaches.** OpenAI's purity reads only the set of Frobenius eigenvalues: their sizes, integrality and field. "`Q_w`
+kills Frobenius" puts that set inside the roots of `Q_w`; the multiplicities that `FrobEig` adds, and the local Langlands
+correspondence that §93 uses to supply them, are never read. So for `π` from definite unitary groups the Galois side of the
+`GL_n` Riemann hypothesis needs only Ramanujan for the Hecke eigenvalues, with their algebraicity. The two routes split the
+cases: §93 covers every `π` of `Row0b` and uses the published local correspondence; this one covers `π` from definite `U(N)`
+and uses none.
+
+**Not trivial.** `IsPure` is a statement about OpenAI's frame on `AlgebraicClosure K`; the hypotheses are grh-compact's, on
+`Gal(Ω/K)`; the content is the change of closure and the root containment. The inputs are satisfiable in shape (grh-compact's
+classes hold for CM fields containing its roots of unity, eigenforms exist by its theorem); the Hecke-root purity is Ramanujan,
+assumed.

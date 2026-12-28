@@ -1945,7 +1945,9 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   parameters to a diagonal Frobenius (`RH.GLnPolarized.AlpogeLLC.frobEig_of_published`, `isPure_of_published`), in place of
   his 28,000-module construction of a correspondence. Local components exist by his proof of Harish-Chandra's finiteness,
   compiled here (`GlobalTheory.automorphicFormsFiniteGL`). Purity, that correspondence and the functional equation (JPSS,
-  Cogdell) stay hypotheses; the tree's Maass waves have no realization and are not reached.
+  Cogdell) stay hypotheses. For `π` from definite unitary groups no correspondence is needed: grh-compact's spherical
+  compatibility (the Hecke polynomial kills Frobenius) gives the purity directly (`RH.GLnPolarized.Compact.isPure_of_unitary`),
+  on Ramanujan for the Hecke roots. The tree's Maass waves have no realization and are not reached.
 
 ## The mathematics
 

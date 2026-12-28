@@ -4894,3 +4894,15 @@ Tom: "it climbs it twists and grows and make the SU3 know and keep going". `Colo
 **What it says.** The glueball closes, so it weighs four links and no more. The twist cannot close, so it grows. Both are counted in the same quark link.
 
 **Where it stops.** The slice has a fixed thickness, and the coupling is strong.
+
+### 10.137 The 27th, LIX: purity from "the Hecke polynomial kills Frobenius"
+
+Tom: "Write grh-compact route". `GLnPolarized/CompactRoute` (18 theorems, standard axioms).
+
+- *What is proved.* grh-compact's spherical compatibility (the Hecke polynomial `Q_w` kills geometric Frobenius, inertia
+  trivial) gives OpenAI's `IsPure` once the roots of `Q_w` are pure, integral and in one number field (`isPure_of_polyKills`),
+  after moving grh-compact's `Gal(ℚ̄/K)` onto OpenAI's `Gal(K̄/K)` by a continuous conjugation; with grh-compact's theorem, for
+  every eigenform on a definite `U(N)` over a CM field (`isPure_of_unitary`).
+- *What it teaches.* Purity reads the set of Frobenius eigenvalues, not their multiplicities, so the local Langlands
+  correspondence of §10.123 is not needed for these `π`.
+- *Open:* Ramanujan for the Hecke roots; the trace field.

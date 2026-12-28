@@ -15259,6 +15259,8 @@ import Vendor.Whole.Dec27.GLnPolarized.AlpogeLLC
 import Vendor.Whole.Dec27.GLnPolarized.Axioms.AlpogeLLC
 import Vendor.Whole.Dec27.GLnPolarized.AlpogeFinite
 import Vendor.Whole.Dec27.GLnPolarized.Axioms.AlpogeFinite
+import Vendor.Whole.Dec27.GLnPolarized.CompactRoute
+import Vendor.Whole.Dec27.GLnPolarized.Axioms.CompactRoute
 import Vendor.Whole.Dec27.Collatz.LogFormAbc
 import Vendor.Whole.Dec27.Collatz.Axioms.LogFormAbc
 import Vendor.Whole.Dec27.Collatz.CycleStaircase
