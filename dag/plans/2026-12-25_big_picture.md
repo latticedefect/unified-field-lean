@@ -5122,3 +5122,11 @@ Tom: "write it both", "we should have it all please check well". `PastExtremal/O
 **What it teaches.** Each open link is now one statement on one object: the box's purity at weak coupling, and Eichler's trace asymptotic at every level.
 
 **Where it stops.** `SerreMoments` (the tree has the trace formula at 167 and at `m = 2, 4` on the certified levels), and a box condensed at weak coupling.
+
+### 10.158 The 27th, LXXXII: every state above the vacuum is an elliptic curve
+
+Tom: "how does it write to everything else? we have a lot". `CMTorus/HodgeRoot` (10 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**The root, read in curves.** A state of value `h` at `q` is in the band exactly when the shape `(h + i√(4q − h²))/2` of its hole is a root of its Hecke quadratic `τ² − hτ + q` (`band_iff_holeShape_root`). It is strictly in the band exactly when that root lies in the upper half-plane (`holeShape_im_pos`), and the vacuum's shape is real (`vacuum_shape_real`). So "every state above the vacuum is past extremal", the one root of the RH side and the gap side, says that every such state is an elliptic curve and that the vacuum is not.
+
+**What the curves carry.** Every Hodge class of every power of such a curve is a product of divisor classes (`strictRoot_hodge`). At a rational `q` the extra classes appear, and `NS` has rank 4, exactly at the states of rational value (`holeShape_isCM_iff`, `holeShape_nsRank`).

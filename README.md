@@ -1116,6 +1116,12 @@ same object:
   `⋀(ℂ² ⊗ ℂⁿ)` makes it a polynomial in the divisor classes `Dᵢⱼ` (`fft`). So for every `τ ∉ ℝ` the Hodge classes of
   `Eⁿ_τ` are rational combinations of products of divisor classes (`hodge_classes_generated_by_divisors_all`), and of
   grh-compact's line-bundle classes (`hodge_classes_generated_by_line_bundles_all`).
+- **Every state above the vacuum is an elliptic curve.** A state of the root (`RH.PastExtremal`) is in the band exactly
+  when the shape of its hole is a root of its Hecke quadratic, and strictly when that root is in the upper half-plane
+  (`RH.CMTorus.HodgeRing.band_iff_holeShape_root`, `holeShape_im_pos`); the vacuum's shape is real. So the one root of
+  both targets says every state above the vacuum is a curve, every Hodge class of each of its powers is a product of
+  divisors (`strictRoot_hodge`), and the extra classes appear exactly at the states of rational value
+  (`holeShape_nsRank`).
 - **For the first object, every statement of the picture is a theorem.** The tree holds 86 theorems of the form "the
   Riemann hypothesis holds exactly when `X`", written in October and November with `X` a statement about holes, light
   cones, lattices, heat or the gauge kernel. With the root proved each `X` is a theorem; a check of all 86 against the
