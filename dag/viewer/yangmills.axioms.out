@@ -1,3 +1,37 @@
+-- module Vendor/Whole/Dec18/SethWilsonNotes/MigdalJoin.lean df07fea54268e6c5
+-- module Vendor/Whole/Dec22/YangMillsTheta/LatticeZeta.lean 9bd0f40ec81a9e3f
+-- module Vendor/Whole/Dec23/OneBox/BoxFlux.lean e7c30be11f3c3d43
+-- module Vendor/Whole/Dec23/OneBox/OneBox.lean 7e09d9c9b969c68f
+-- module Vendor/Whole/Dec23/TransferOperator/LatticeGap.lean 9790785e19903378
+-- module Vendor/Whole/Dec24/OpenaiLawBridge/Lattice.lean 248c0da4dbc907e9
+-- module Vendor/Whole/Dec24/OpenaiLawBridge/Slice.lean e8ee97f3ef9e817b
+-- module Vendor/Whole/Dec24/TwoDTransfer/WilsonSlice.lean 073641e42c4f563c
+-- module Vendor/Whole/Dec25/FixedBox/TwoDDoubling.lean 0cd8d944965abd30
+-- module Vendor/Whole/Dec25/HurwitzGauge/HurwitzFourD.lean a666c78b47aa9242
+-- module Vendor/Whole/Dec25/HurwitzGauge/ObsHurwitz.lean 3f9d41c3be2b8257
+-- module Vendor/Whole/Dec25/PatchGap/LastDoubling.lean 549bcb03f0d2d9ad
+-- module Vendor/Whole/Dec25/PatchGap/SlabSU2.lean aeef68ca4e8fbd62
+-- module Vendor/Whole/Dec25/SpectralWeight/DoublingDefect.lean 31efe0535398e64e
+-- module Vendor/Whole/Dec25/SpectralWeight/SlabRatio.lean f183073bbe93337c
+-- module Vendor/Whole/Dec25/SpectralWeight/SmallBoxTwo.lean a3beafaf1751e15b
+-- module Vendor/Whole/Dec25/ToricCode/CentreArea.lean 0fb638b6ca8a1a6c
+-- module Vendor/Whole/Dec25/WeakCoupling/BlockGap.lean d318bd839fb80d8f
+-- module Vendor/Whole/Dec25/WeakCoupling/BlockedArea.lean 0fe34e5abca0ba55
+-- module Vendor/Whole/Dec25/WeakCoupling/OneStep.lean 6961409bd04b0682
+-- module Vendor/Whole/Dec25/YmChainJoins/ChainOpen.lean 87d03a415271727c
+-- module Vendor/Whole/Dec25/YmChainJoins/FixedBox.lean af0bf7e6e8a42886
+-- module Vendor/Whole/Dec25/YmChainJoins/PhysicalBox.lean c70987ab1322a534
+-- module Vendor/Whole/Dec28/BoundedExcess/BoundedExcess.lean 8f1fe6d298155363
+-- module Vendor/Whole/Dec28/BoundedExcess/CubeGap.lean aedbf463acf34c09
+-- module Vendor/Whole/Dec28/BoundedExcess/TheirLattice.lean 362a31870ecc0c2b
+-- module Vendor/Whole/Dec28/CarriedColour/CurrentTails.lean d9d61c2eb2409810
+-- module Vendor/Whole/Dec28/CarriedColour/Deficit.lean d52bc5eae358e07a
+-- module Vendor/Whole/Dec28/CarriedColour/Round.lean 7195aaad05bb127c
+-- module Vendor/Whole/Dec28/CarriedColour/TwoCycles.lean 5949bc3d77e38651
+-- module Vendor/Whole/Dec28/FreeTurns/LightAndGluons.lean aefcd569aaf02bda
+-- module Vendor/Whole/Dec28/OneTorusChain/ChainSU3.lean 6232a46f89549d7c
+-- module Vendor/Whole/Dec28/OneTorusChain/Family.lean cc6b97cf2ecbdd85
+-- module Vendor/Whole/Nov17/YmGapNewer/CurrentMoment.lean 60a3d6aafaa980cb
 'RH.TransferOperator.transfer_spectrum_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.TransferOperator.transfer_hasRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OpenaiLawBridge.wilsonAction_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -33,4 +67,12 @@
 'RH.CubeExcess.gap_of_passage' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneTorusChain.chain_su3' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.OneTorusChain.far_iff_periodRate' depends on axioms: [propext, Classical.choice, Quot.sound]
-memguard: lowest available 25370 MB, largest Lean process 7101 MB, 14 s compiling, done
+'YangMills.CurrentMoment.current_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarriedColour.current_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarriedColour.light_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarriedColour.light_balanced' depends on axioms: [propext]
+'RH.CarriedColour.balanced_round' depends on axioms: [propext, Quot.sound]
+'RH.CarriedColour.swap_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarriedColour.deficit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarriedColour.balanced_pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 33792 MB, largest Lean process 6073 MB, 17 s compiling, done

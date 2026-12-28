@@ -56,7 +56,8 @@ CITED = {
               ('Dec28/CircleTime/CouplingFloor', ['critical_of_slope']), ('Dec28/CircleTime/SlopeRefused', ['not_coreAt_of_slope', 'coreAt_tendsto_zero']),
               ('Dec28/BoundedExcess/BoundedExcess', ['uniformGap_of_boundedExcess', 'window_of_boundedExcess']),
               ('Dec28/BoundedExcess/TheirLattice', ['cubeZ_su_eq_boxZ', 'cubeBoundAt_iff_theirs']), ('Dec28/BoundedExcess/CubeGap', ['cubeDefect_le_of_cubeBoundAt', 'gap_of_passage']),
-              ('Dec28/CarriedColour/Carry', ['carried_preserving']), ('Dec28/CarriedColour/Lattice', ['carried_ceiling', 'carried_second_moment'])],
+              ('Dec28/CarriedColour/Carry', ['carried_preserving']), ('Dec28/CarriedColour/Lattice', ['carried_ceiling', 'carried_second_moment']),
+              ('Dec28/CarriedColour/CurrentTails', ['light_tails']), ('Dec28/CarriedColour/Deficit', ['swap_price']), ('Dec28/CarriedColour/TwoCycles', ['deficit_floor'])],
     'ladder': [('Dec27/DoublingLadder/Ladder', ['doubling_ladder', 'step_stops'])],
     'collatz': [('Dec27/Collatz/CycleRuns', ['cycle_runs']), ('Dec27/Collatz/Words', ['density_not_drops']), ('Dec27/Collatz/EigenLattice', ['cycle_iff_balanced', 'mem_loop_legs_iff']),
                 ('Dec27/Collatz/Conjecture', ['collatz_iff']), ('Dec27/Collatz/OneRunSteiner', ['steiner', 'one_run_no_cycle']), ('Dec27/Collatz/TwoRunSimons', ['tworun_simons', 'two_run_no_cycle']),
@@ -286,7 +287,7 @@ input[type=number]{font:inherit;width:84px;padding:4px 6px;border:1px solid var(
   the constant is that small is the open question.</p>
   <p class="not">That the cell's sum is the running of the coupling is physics, not a Lean theorem. The unfolding step is exact in two dimensions and an approximation in four, so the gap here belongs to the unfolded theory. The gap of the full four-dimensional lattice at weak coupling is still open. What is new there is one twist that loses something at every doubling, by an amount set by the mean plaquette ({{one_twist}}). A twist whose colours the field itself carries keeps Haar measure ({{carried_preserving}}), and its current has Gaussian tails with
   E J² ≤ price/β at every β and on every torus ({{carried_ceiling}}, {{carried_second_moment}}): ym_gap's ceiling, with the colours now read from the field. It bounds fluctuations from above, and light satisfies
-  the same bound, so it is not a gap. Tested the same day and set aside, in NumPy and not in Lean: a curvature bound on the space of fields with the frames divided out stays positive only up to a coupling of order ½ on periodic lattices, which the tree's two-fifths gap already reaches. A bound that holds at every field cannot reach weak coupling at all, since there the gap in lattice units has to go to 0.</p>
+  the same bound ({{light_tails}}), so it is not a gap. What light does not have is a deficit of colour: a twist pays the commutator of its turn with the relative colour of its two neighbours ({{swap_price}}), and in SU(2) two cycles whose holonomies do not commute leave at least their commutator, whatever colour is carried ({{deficit_floor}}). That is curvature, in one field; that it is a mass is not proved. Tested the same day and set aside, in NumPy and not in Lean: a curvature bound on the space of fields with the frames divided out stays positive only up to a coupling of order ½ on periodic lattices, which the tree's two-fifths gap already reaches. A bound that holds at every field cannot reach weak coupling at all, since there the gap in lattice units has to go to 0.</p>
 </section>
 
 <section id="ladder">

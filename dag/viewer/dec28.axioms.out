@@ -20,7 +20,10 @@
 -- module Vendor/Whole/Dec28/BoundedExcess/CubeGap.lean aedbf463acf34c09
 -- module Vendor/Whole/Dec28/BoundedExcess/TheirLattice.lean 362a31870ecc0c2b
 -- module Vendor/Whole/Dec28/CarriedColour/Carry.lean c4528605815dfde2
+-- module Vendor/Whole/Dec28/CarriedColour/CurrentTails.lean d9d61c2eb2409810
+-- module Vendor/Whole/Dec28/CarriedColour/Deficit.lean d52bc5eae358e07a
 -- module Vendor/Whole/Dec28/CarriedColour/Lattice.lean 2c1510fbdfb9826e
+-- module Vendor/Whole/Dec28/CarriedColour/TwoCycles.lean 5949bc3d77e38651
 -- module Vendor/Whole/Dec28/CellDefect/Cell.lean f02d80f2de3e13ae
 -- module Vendor/Whole/Dec28/CircleTime/CouplingFloor.lean d48e903adc0c13d0
 -- module Vendor/Whole/Dec28/CircleTime/FieldModulus.lean 19569b560dc8ad8f
@@ -135,6 +138,9 @@
 'RH.CarriedColour.carried_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CarriedColour.carried_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.CarriedColour.carried_second_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarriedColour.light_tails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarriedColour.swap_price' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RH.CarriedColour.deficit_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DoublingLadder.doubling_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.DoublingLadder.step_stops' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.cycle_runs' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -149,3 +155,4 @@
 'RH.Collatz.cycle_iff_den_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.Collatz.same_count_test' depends on axioms: [propext, Classical.choice, Quot.sound]
 'RH.WeilCurves.weilConjectures_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+memguard: lowest available 33984 MB, largest Lean process 6073 MB, 3 s compiling, done
