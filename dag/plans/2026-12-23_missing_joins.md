@@ -4575,3 +4575,18 @@ Tom: "what should be the root be for our proof", "Write it". `Vendor/Whole/Dec27
 **What it teaches.** The two open targets of the live proof are one property of one object: the hole of each state above a vacuum has no horizons. The arithmetic asks it at every prime, each with its own `q`; the gauge field at one `q` for every volume. The supersingular network has it at every prime level, from the 24 FLT inputs.
 
 **Triviality.** `rp_iff_root` and `uniformGap_iff_root` are restatements of `rp_iff_band` and `uniformGap_iff_past`; they make neither input easier. `brandt_root` has content: a norm bound on the mass-weighted observables of sum zero bounds each eigenvalue there because the masses are positive. `Root` is not vacuous (`vacuum_two_horizons`, `band_example`). **Not here:** `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore`, Root II; no theorem carries the network's root to the waves or to the lattice.
+
+## 124. The marker: the mean of `½tr(U²)` over one plaquette changes sign exactly once, 2026-12-27
+
+Tom: "Prove the marker. Prove the average of ½tr(U²) changes sign exactly once in β; doesn't move the gap". `Vendor/Whole/Dec27/HoleDirections/Marker.lean`, `RH.HoleDirections`, 13 theorems with `#print axioms`, standard axioms.
+
+**What was there.** The sign that decides whether equal spins of a hole hold is `½tr(U²)` (§122). For one SU(2) plaquette with the weight `e^(β ½tr U)`: the mean of `½tr U` is `m = I₂(β)/I₁(β)`, its Riccati equation `m' = 1 − m² − 3m/β`, and `m(4 − m²) > β(1 − m²)` (`RH.WilsonBessel.mR`, `hasDerivAt_mR`, `gW_pos`, Dec16, the comparison at spin 1 with the Hecke edge).
+
+- **`meanTwice_eq`**: the mean of `½tr(U²)` is `1 − 6m/β`; `meanTwice_zero`: `−½` at `β = 0`.
+- **`meanTwice_strictMonoOn`**: it increases strictly for `β ≥ 0`. The slope is `6(4m − β(1 − m²))/β²`, positive by `gW_pos`.
+- **`marker`**, `marker_unique`: one coupling `β₀`, `72/5 < β₀² ≤ 18`, so between `3.79` and `4.25`; negative below, zero there, positive above, and no other zero for `β ≥ 0`. Computed, not proved: `β₀ ≈ 3.906`.
+- `mean_at_marker`: there the mean of `½tr U` is `β₀/6`. `meanTwice_neg`: the mean is even in `β`.
+
+**What it teaches.** Strong coupling is the side where the planes of the hole come apart, weak coupling the side where they hold, and for one plaquette there is one coupling between the two. That it is crossed once is the same inequality that keeps the one-link ratio below the Hecke edge at spin 1.
+
+**Triviality.** The formula is a recurrence of Bessel functions. The content is that `m/β` decreases, which is `gW_pos`. **Not here:** the plaquette of the four-dimensional lattice. And no gap: `½tr(U²)` depends on the angle of `U` alone, so U(1) has the same question, and U(1) has no gap at weak coupling.

@@ -5066,3 +5066,15 @@ Tom: "what should be the root be for our proof", "Write it". `PastExtremal/Root.
 **What it teaches.** The arithmetic asks the root at every prime, each with its own `q`, the edge allowed; the gauge field asks it at one `q` for every volume, strictly. The two open targets are one property of one object.
 
 **Where it stops.** The two open instances are restatements of `rp_iff_band` and `uniformGap_iff_past`. `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` and Root II are not covered, and nothing carries the network's root to the waves or the lattice.
+
+### 10.153 The 27th, LXXVIII: one coupling between the cold side and the hot side of a plaquette
+
+Tom: "Prove the marker. Prove the average of ½tr(U²) changes sign exactly once in β; doesn't move the gap". `HoleDirections/Marker.lean` (13 theorems, standard axioms, built under memguard).
+
+**The question.** 10.151 found that the planes of a hole hold together while `½tr(U²) > 0`. Take for `U` one SU(2) plaquette with Wilson's weight, and ask for the mean of it.
+
+**The answer.** The mean is `−½` at no coupling and climbs strictly (`meanTwice_strictMonoOn`). It is zero at exactly one coupling, between `3.79` and `4.25` (`marker`, `marker_unique`); at that coupling the mean plaquette is a sixth of it (`mean_at_marker`).
+
+**Why it is crossed once.** By an inequality the tree had for another purpose: the one-link ratio stays below the Hecke edge at spin 1.
+
+**Where it stops.** It is one plaquette and not the lattice. It says nothing on the mass gap: a U(1) plaquette passes the same test.
