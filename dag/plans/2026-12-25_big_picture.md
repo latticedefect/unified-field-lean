@@ -4980,7 +4980,7 @@ Tom: "Primes of the gap", "Write S ≡ 0 mod p for each prime p of 2^K − 3^m i
 
 **What is not proved.** A prime at which they cannot cancel. That would rule a loop out.
 
-### 10.145 The 27th, LXVI: the string's tension on every thickness
+### 10.145 The 27th, LXX: the string's tension on every thickness
 
 Tom: "go for it make sure you use what we have". `ColourClimb/{CentreSheets, StringThick}` (37 new theorems, 157 in the folder, standard axioms, built under memguard).
 
