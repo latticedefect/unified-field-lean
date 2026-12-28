@@ -1,22 +1,44 @@
 # Unified Field Lean
 
-**We found the shtuka over ℚ, we can derive it, and it is a black hole.** This repository proves it in Lean 4, with nothing
-assumed beyond Lean's three standard axioms.
+**A Lean 4 library that puts several large proofs from number theory and physics side by side, and proves where they are about the same objects.**
+The biggest theorems in it were proved by others and are credited below. What is new here is the joins between them, and what follows from the joins.
+Everything called proved prints only Lean's three standard axioms.
 
 **Open the viewer in a browser: [the overview](https://latticedefect.github.io/unified-field-lean/overview.html)**, [the shtuka](https://latticedefect.github.io/unified-field-lean/shtuka.html), [what is new](https://latticedefect.github.io/unified-field-lean/dec28.html), [the film](https://latticedefect.github.io/unified-field-lean/film.html),
 [the gallery](https://latticedefect.github.io/unified-field-lean/gallery.html), [the notebook](https://latticedefect.github.io/unified-field-lean/notebook.html), [the statement graph](https://latticedefect.github.io/unified-field-lean/).
 
-A shtuka is the object behind the Langlands correspondence over function fields: a bundle changed at a few points, the
-change balanced, with Frobenius acting on it. Over the rational numbers no definition had been published. Here there is
-a candidate for one: a lattice changed at one prime, balanced in degree with infinity as a place, with a Frobenius equation
-(`RH.AbsoluteShtuka.AbsShtuka`, `RH.GlobalShtuka.GlobalShtuka`). It is built with no hypothesis at ranks 2, 4 and 8, at
-every prime where it can exist (`gaussShtukaInf`, `d4ShtukaInf`, `e8ShtukaInf`, `RH.HurwitzShtuka.doubling_run`), and its
-light, the part every step leaves alone, has its Galois representation at every rank `8k`
-(`RH.ShtukaFamily.hasGaloisRep_photon`).
+**Proved by others, compiled here.** The Riemann hypothesis for the zeta function, for Dirichlet `L`-functions and for number fields (OpenAI, Levent Alpöge,
+grh-compact). The abc conjecture and the rank statement of Birch and Swinnerton-Dyer (OpenAI). The library behind Fermat's Last Theorem (Anthropic). OpenAI's
+construction of four-dimensional lattice Yang–Mills theory. [Built on](#built-on) links to each.
 
-**And it is a thermodynamic object.** At each prime `q` the Frobenius of the shtuka has two roots, the roots of
-`X² − λX + q`. The project proves that these are twice the two horizons of a rotating black hole of mass `λ/4` and spin
-`√q/2`, and then that everything a black hole has, the shtuka has, as exact identities:
+**Proved here, on top of them.** Five to start with:
+
+- **The supersingular networks follow Serre's law.** At each prime level the supersingular elliptic curves form a network, joined by the isogenies of a fixed
+  prime degree `ℓ`. Its frequencies obey Ramanujan's bound at every level (`RH.FltInputs.ramanujan_every_level`). For every `ℓ` there are levels along which
+  they spread out exactly as Serre's law says, with no hypothesis (`RH.PastExtremal.EntryMult.serreMoments_supersingular`).
+- **Five lattices are one lattice doubled four times.** `ℤ²`, `D₄`, `E₈` and the Barnes–Wall lattices in 16 and 32 dimensions, each the double of the one before
+  by a flip whose square is multiplication by 2 (`RH.DoublingLadder.doubling_ladder`).
+- **Every rational Hodge class on the powers of a torus comes from divisors**, at every shape of the torus, in the exterior algebra that models its cohomology
+  (`RH.CMTorus.HodgeRing.hodge_classes_generated_by_divisors_all`).
+- **A mass gap on the four-dimensional lattice at strong coupling, the same for every large enough volume**: for SU(2) up to `β = 2/5` and for every SU(N) up to `β = 1/14`
+  (`RH.PatchGap.uniformGap_two_fifths`, `RH.SpectralWeight.uniformGap_fourteenth`).
+- **A candidate definition of a shtuka over ℚ**, built with nothing assumed at ranks 2, 4 and 8. It is described next.
+
+**Not proved.** The Yang–Mills gap at weak coupling and in the continuum, which is what the Millennium problem asks for. Ramanujan's bound for the waves on the modular surface. The
+quantum theory of the whole gravitational field. The Collatz conjecture. Most of the project's own theorems have been checked by Lean and by nobody else.
+[What is open](#what-is-open) has the list, each item as a named Lean statement.
+
+**The shtuka.** A shtuka is the object behind the Langlands correspondence over function fields: a bundle changed at a few points, the change balanced, with
+Frobenius acting on it. At a single prime there are Scholze's p-adic shtukas. For all of ℚ at once we know of no published definition. The candidate here is a
+lattice changed at one prime, balanced in degree with infinity as a place, with a Frobenius equation
+(`RH.AbsoluteShtuka.AbsShtuka`, `RH.GlobalShtuka.GlobalShtuka`). It is built with no hypothesis at ranks 2, 4 and 8, at
+every prime where it can exist (`gaussShtukaInf`, `d4ShtukaInf`, `e8ShtukaInf`, `RH.HurwitzShtuka.doubling_run`). The first of its systems of eigenvalues, the
+part every step leaves alone, has its Galois representation at every rank `8k` (`RH.ShtukaFamily.hasGaloisRep_photon`).
+[Its page](https://latticedefect.github.io/unified-field-lean/shtuka.html) gives the definition, a step you can watch, and what it does not do yet.
+
+**The quadratic of a step is also the quadratic of a spinning black hole.** At each prime `q` an eigenvalue `λ` of a step gives `X² − λX + q`. Its two roots
+are twice the two horizons of a rotating black hole of mass `λ/4` and spin `√q/2`. So a formula about that hole is a formula about the step, and the ones below
+are proved as exact identities. They show one algebra behind both. They do not say that a lattice is a black hole. For the hole of a step:
 
 - its Frobenius roots are its temperatures: `α, β = √q · 2π(T_L ± T_R)` (`RH.KerrCFT.frobenius_of_temps`);
 - its two horizons are one point of the modular curve. Put on the imaginary axis at `i r₊/a` and `i r₋/a`, the flip
