@@ -4401,3 +4401,17 @@ At a CM shape every Hodge class of degree `2p` is a ℚ-combination of products 
 - Non-CM shapes, where the `Dᵢⱼ` alone do not span `H^{1,1}`. The classical proof there is invariant theory of the Mumford–Tate group, not stated in the tree.
 - grh-compact's `HodgeH` (Ext over all test pairs) against the de Rham ring of the torus. The two meet at the coefficient algebra, its basis and its product rule, not as cohomologies.
 - OpenAI's 032.
+
+## 115. At each prime of the gap the reciprocal heights of the staircase add up to zero; `1 → 2 → 1` is the one cycle whose gap has no primes, 2026-12-27
+
+Tom: "Primes of the gap", "Write S ≡ 0 mod p for each prime p of 2^K − 3^m in Lean, then chase it". `Vendor/Whole/Dec27/Collatz/CycleGapPrimes.lean`, 7 theorems with `#print axioms`, standard axioms.
+
+**`S` as heights.** The sum the `+1`s leave, solved from its recursion in any field where `3 ≠ 0`: `3S = 3^m Σ_{odd j < K} 2^j/3^{c(j)}` (**`patGap_heights`**), `c(j)` the odd steps before step `j`. The term `2^j/3^{c(j)}` is one over the height `3^{c(j)}/2^j` of the naive staircase of §112 at step `j`.
+
+**The condition at the primes.** Over `ℚ`, on a cycle, `3n(2^K/3^m − 1) = Σ_{odd j} 2^j/3^{c(j)}` (**`cycle_heights`**): the reciprocal heights add up to `3n(e^Λ − 1)`. At every prime `p` of the gap: `p ≠ 2, 3`, `2^K ≡ 3^m`, `S ≡ 0`, and `Σ_{odd j} 2^j (3^{c(j)})⁻¹ ≡ 0 mod p` (**`cycle_heights_mod`**). A pattern carries a whole-number cycle exactly when `S ≡ 0` modulo every prime power of the gap (`pattern_cycle_iff_primes`, with `Nat.dvd_iff_prime_pow_dvd_dvd`).
+
+**The chase.** **`gersonides`** (Levi ben Gershon, 1343): `2^K = 3^m + 1` only for `(1, 0)` and `(2, 1)`, since `3^m ≡ 1` or `3 mod 8` and `2^K ≡ 0 mod 8` from `K = 3` on. So a cycle has gap `1` exactly when `K = 2`, `m = 1`, and its window (`cycle_window`) puts its start at `1` or `2`: it is `1 → 2 → 1` (**`cycle_gap_one`**). **`nontrivial_cycle_prime`**: every other cycle has a prime `p ≥ 5` of its gap at which the reciprocal heights add up to zero.
+
+**What it teaches.** One sum, `Σ_{odd j} 2^j/3^{c(j)}`, the reciprocal heights of the staircase, carries the cycle in both places: over `ℚ` it is `3n(e^Λ − 1)`, the heat times the start, and at each prime of the gap it is zero. The trivial cycle is the one whose gap has no primes, so it asks nothing; every other cycle asks the sum to vanish at a prime of `2^K − 3^m` that is at least 5. The heights that the staircase leaves free over `ℚ` (§112) are the same heights that have to cancel modulo the primes of the gap.
+
+**Triviality.** `patGap_heights` solves a recursion, `cycle_heights_mod` reduces `cycle_dvd` mod `p`, `gersonides` is classical. **Not here:** a prime at which the sum cannot vanish, which would exclude a cycle.

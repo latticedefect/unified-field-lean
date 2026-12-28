@@ -4971,3 +4971,11 @@ On `E × E` this is the 27th's jump 3 → 4 of the Hodge locus, now carried to e
 **The point class is grh-compact's top wedge.** `∏ dxᵢdyᵢ` is a product of `n` divisor classes and a Hodge class at every shape (`pointClass_eq_prod`, `pointClass_mem_Hdg`). At the test `(ℂ, ℂ²ⁿ)`, grh-compact's Hodge coefficient is this ring (`exteriorAlg_test`) and its `formBasis` is the wedge basis (`formBasis_test`). The point class is ± the top `formBasis` element (`pointClass_eq_formBasis`). It is multiplied out by the product rule `formBasis_mul_disjoint`, which grh-compact's Künneth uses for `cl(z) × cl(w) = cl(z, w)`.
 
 **What is not proved.** Non-CM shapes; that rational `(1,1)` classes are divisors (Lefschetz, cited); grh-compact's Hodge cohomology and the torus's de Rham ring identified as cohomologies.
+
+### 10.144 The 27th, LXIX: at each prime of the gap the staircase's reciprocal heights cancel
+
+Tom: "Primes of the gap", "Write S ≡ 0 mod p for each prime p of 2^K − 3^m in Lean, then chase it". `Collatz/CycleGapPrimes.lean` (7 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** Along a Collatz loop, the plain staircase of `×3/2` and `÷2` has a height at each step. Add up one over the height at every odd step: over the rationals that sum is the loop's start times `3(2^K/3^m − 1)` (`cycle_heights`), and modulo each prime of the gap `2^K − 3^m` it is zero (`cycle_heights_mod`). The gap is `1` only when `2^K = 3^m + 1`, which happens only for `K = 2`, `m = 1` (Levi ben Gershon, 1343; `gersonides`), and that is the loop `1 → 2 → 1` (`cycle_gap_one`). Every other loop needs a prime of at least 5 dividing its gap at which the reciprocal heights cancel (`nontrivial_cycle_prime`).
+
+**What is not proved.** A prime at which they cannot cancel. That would rule a loop out.
