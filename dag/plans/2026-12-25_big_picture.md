@@ -5748,3 +5748,15 @@ divides `2^l − 1` (`RH.Collatz.one_run_cycle_iff`). So a one-run cycle needs `
 **What it says.** All the primes of the gap together come down to the first `k` binary digits of `3^k`. Below `k = 5000` only
 `3¹ = 11₂` passes, the loop `1 → 2 → 1`; past about `1.7·10¹³` the tree's two-log bound rules it out. The stretch in between is a
 statement about how closely `k log₂ 3` can approach an integer, and is the next thing to prove.
+
+### 10.205 The 28th: triality reaches Root I's zeros
+
+Tom: "you're not being creative enough", "the trialitity". `TrialityJoin/TrialityJoin.lean` (4 theorems with `#print axioms`,
+standard axioms, checked in the LSP).
+
+**What is proved.** The zeros input of Root I (every zero of every Hecke wave's completed function on its centre line) had a door
+that needs the Satake parameters bounded by `p^{1/6}` plus a prime sum with square-root error. `1/6` is what the symmetric cube
+gives (`1/(2·3)`), and the symmetric cube is reached through the triple product, whose symmetry is the triality of `D₄`
+(`π ⊗ π ⊗ π = Sym³ π ⊕ 2(π ⊗ ω)`, `RH.TrialityJoin.triple_decomp`). So from the cube's automorphy (Kim–Shahidi, named) and the
+prime sum (open), the zeros input holds (`waveZerosOnLine_of_triality`, `zeros_on_line_of_triality`) with no Ramanujan hypothesis.
+

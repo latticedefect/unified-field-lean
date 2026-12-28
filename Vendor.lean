@@ -15480,3 +15480,5 @@ import Vendor.Whole.Dec28.OneTorusChain.HalfPlane
 import Vendor.Whole.Dec28.OneTorusChain.PairDensity
 import Vendor.Whole.Dec28.OneTorusChain.Family
 import Vendor.Whole.Dec28.OneTorusChain.ChainSU3
+import Vendor.Whole.Dec28.TrialityJoin.Axioms.TrialityJoin
+import Vendor.Whole.Dec28.TrialityJoin.TrialityJoin

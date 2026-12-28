@@ -6105,3 +6105,35 @@ thirty convergents reach `1.7·10¹³`); that is a computation, not yet done, an
 
 **Triviality.** `one_run_cycle_iff` is `pattern_cycle_iff` with the one-run `S` and a coprimality; the bits are `G ≤ 2^l − 1`.
 **Not here:** `2 ≤ k ≤ 1.7·10¹³`; any pattern with two or more runs.
+
+## 176. Triality to Root I's zeros: the symmetric cube as the triality input, 2026-12-28
+
+Tom: "you're not being creative enough", "the trialitity", "Write the join", "Sym³ named as the triality input; WaveFirstLayerSum
+left open". `Vendor/Whole/Dec28/TrialityJoin/TrialityJoin.lean`, 4 theorems with `#print axioms`, standard axioms.
+
+**What was there.** `RH.ColeyProblems` (Dec 25): the symmetric-power ladder `SymPowBorn k` (Born positivity of `Sym^k`: its
+coefficients square-summable for `σ > 1`), `symPowBorn_one` (proved, Rankin–Selberg), `ramanujanExponent_of_symPowBorn`
+(`SymPowBorn k ⟹ RamanujanExponent (1/(2k))`), `ramanujanExponent_quarter` (rung 2 named as Gelbart–Jacquet with
+Jacquet–Shalika), `rp_of_symPowBorn`. `RH.PrimeLayer` (Dec 26, `PrimeSumDoor`): `waveZerosOnLine_of_firstLayer` (exponent `1/6`
+and `WaveFirstLayerSum` ⟹ `WaveZerosOnLine`) and `waveZerosOnLine_of_firstLayer_born` (the same from `SymPowBorn 3`).
+`RH.GravityLaw.Root` (`Now.lean`): `WaveZerosOnLine` is one of Root I's four open inputs; `zeros_on_line_now`. The tree's
+triality (`LisiTriality`, `ColourTime`, `ColourStack`) is the `E₈`/`D₄` triality of the octavians and the colours; the
+Langlands–Shahidi reading of `D₄` triality is new here.
+
+**The join.** `D₄`'s order-three outer automorphism permutes the three outer nodes of its diagram; the Levi `GL₂³/Δ` of `Spin(8)`
+acts on the unipotent radical by `2 ⊗ 2 ⊗ 2`, which is how the triple product `L(s, π × π × π)` arises (Garrett,
+Piatetski-Shapiro–Rallis, Langlands–Shahidi). Clebsch–Gordan splits it, `π ⊗ π ⊗ π = Sym³ π ⊕ 2(π ⊗ ω)`, at a prime
+`(α + β)³ = (α³ + α²β + αβ² + β³) + 2(α + β)` when `αβ = 1` (**`triple_decomp`**). Kim–Shahidi's `Sym³` automorphy on `GL₄`, proved
+through these `L`-functions, with Jacquet–Shalika's Rankin–Selberg theory, is the tree's rung three: **`SymCubeLift`** (named, not in
+the tree). Then `RamanujanExponent (1/6)` (**`ramanujanExponent_sixth`**), and with the first-layer bound **`WaveZerosOnLine`**
+(**`waveZerosOnLine_of_triality`**), every zero of every wave's `Λ` on its centre line (`zeros_on_line_of_triality`).
+
+**What it teaches.** Root I's zeros input does not need Ramanujan, only the exponent `1/6`, and `1/6 = 1/(2·3)` is exactly what the
+cube gives: the third rung of the symmetric-power ladder, and triality is the group that reaches it. The first layer
+(`WaveFirstLayerSum`, a prime sum with square-root error) is what is left, and it carries the zeros' content.
+
+**Triviality.** `SymCubeLift` is `SymPowBorn 3` named for its source; the theorems are the tree's doors composed, and
+`triple_decomp` is one `linear_combination`. The content added is the identification of the door's exponent with the cube and of
+the cube with triality, and the removal of the Ramanujan input from the zeros door. **Not here:** `Sym³` automorphy and the GL₄
+Rankin–Selberg theory (Kim–Shahidi, Jacquet–Shalika), `WaveFirstLayerSum`; `Sym⁴` and Kim–Sarnak's `7/64` (not needed).
+

@@ -2407,6 +2407,12 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `q^{i/2} e^{iθ}` (`weil_potentials`), a root of unity is `e^{2πik/n}`, a rational turn (`phase_potential`), the level-2 forms'
   Satake roots are `p^{(n+1)/2} e^{iθ}` (`forms_roots_potential`), `τ(p)/p⁵ = 2√p cosh(iθ_p)` (`tau_potential_imaginary`), and the
   zeros of `τ`'s local factor are on `Re s = ½` (`tau_local_on_line`), each from today's inputs.
+  **Triality to Root I's zeros.** The order-three symmetry of `D₄` is the symmetry of the triple product `L(s, π × π × π)`, and
+  `π ⊗ π ⊗ π = Sym³ π ⊕ 2(π ⊗ ω)` (at a prime, `RH.TrialityJoin.triple_decomp`); through it Kim–Shahidi made `Sym³ π` automorphic on
+  `GL₄`, and with Jacquet–Shalika that is the tree's rung three `SymPowBorn 3` (`SymCubeLift`, the named input). It gives every
+  wave's Satake parameters at most `p^{1/6}` (`ramanujanExponent_sixth`), the exponent the prime-sum door needs, so with the
+  first-layer bound `WaveFirstLayerSum` (open) Root I's `WaveZerosOnLine` follows (`waveZerosOnLine_of_triality`) and every zero of
+  every wave's `Λ` is on its centre line (`zeros_on_line_of_triality`), with no Ramanujan hypothesis.
 
 - **The Weil conjectures for curves in AxiomMath's form, and Ramanujan from them with no hypothesis.** The tree's
   `WeilConjecturesStatement` (AxiomMath's LeanEval `weil_conjectures`) was a hypothesis of five Ramanujan theorems, each using it
