@@ -511,6 +511,8 @@ bounces, de Sitter, the sheet swap `a ↦ 1/a`), `TwoDim` (the half-plane is Ein
 tile's area `π/6`), `AdsHole` (Hawking–Page from the action, `hawkingPage_action`; the AdS temperature joined to the tree's Hecke
 factor, `hecke_horizon_of_einstein`).
 
+**The root, 2026-12-27** (`RH.PastExtremal`, `Vendor/Whole/Dec27/PastExtremal/Root.lean`; Tom: "what should be the root be for our proof", "Write it"). Both open targets are one statement about a step with a vacuum read at `q`: every state above the vacuum is past extremal, its hole `(q + 1) l / vac` with spin `√q/2` in the band, the vacuum alone outside it (`Step.Root`, `Step.StrictRoot`, `vacuum_two_horizons`). Root I's `RamanujanPetersson` is the root on the odd Hecke waves (`rp_iff_root`); the gap of §2 is the strict root at one `q > 1` in every large volume (`uniformGap_iff_root`, from `uniformGap_iff_past`). It is proved on the supersingular network at every prime level (`every_level_root`) and on the lattice for `SU(2)` at `β ≤ 2/5` and every `SU(N)` at `β ≤ 1/14` (`root_two_fifths`, `root_fourteenth`). The equivalences are restatements: they put the two open inputs in one statement and make neither easier. `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` and Root II are not covered.
+
 **Where the targets meet.** Five places, each a link of both chains:
 - **Ramanujan.** The arithmetic built for the shtukas (§4) is `RamanujanPetersson` for the gravity waves (§1) and the spectral gap
   of the Brandt walks on the Yang–Mills side. For the walks it is proved at every prime level with no hypothesis (§4).

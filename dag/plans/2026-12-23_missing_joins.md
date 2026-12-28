@@ -4560,3 +4560,18 @@ Tom: "Write the join. One small Lean file: equal spins hold while ½tr(U²) > 0"
 **What it teaches.** The `(n − 1)/2` of §118 is a threshold in heat: above it the planes stay together, below it they come apart. The plaquette shows it only when one goes round it twice. Once round, its trace is still positive there.
 
 **Triviality.** `½tr(U²) = 2(½tr U)² − 1`. The content is `apart_value` and `temperature_is_plaquettes`, read in one variable. **Not here:** that a plaquette of the lattice is such a plane; no dynamics joins the two.
+
+## 123. One root for both targets: every state above the vacuum is past extremal, 2026-12-27
+
+Tom: "what should be the root be for our proof", "Write it". `Vendor/Whole/Dec27/PastExtremal/Root.lean`, `RH.PastExtremal`, 11 theorems with `#print axioms`, standard axioms. It joins the tree's `RH.WaveDoors.Band` (`Dec25/WaveDoors/Band.lean`, `BandWalk.lean`), `RH.ClosedLine.FullStep.PastBy` and `uniformGap_iff_past` (`Dec27/ClosedLine/FullStep.lean`) and `RH.FltInputs.ramanujan_every_level` (`Dec23/FltInputs/EveryLevel.lean`).
+
+- **`Step`**, **`Step.hole`**: a vacuum value and the values above it, read at `q`; a state of value `l` is the hole `(q + 1) l / vac` with spin `√q/2`, so the vacuum is the photon `q + 1`. **`vacuum_two_horizons`**: for `q ≠ 1` the vacuum's hole has two horizons.
+- **`Step.Root`**: every state above the vacuum in the band (`root_iff_no_two_horizons`); **`Step.StrictRoot`**: strictly, no horizon (`strictRoot_iff_no_horizon`).
+- **Proved, the network**: **`brandt_root`**: a `HalfStepFamily` with `Ramanujan` is a root; its vacuum is the constant, value `q + 1` (`vacuum_eigen`). **`every_level_root`**: the supersingular curves of every prime level `p`, the step at every prime `ℓ ≠ p`, no hypothesis beyond the finiteness of the places (the integrality inputs are `modularCurve_heckeAlphaCIntegral_unconditional` and `…BetaC…`).
+- **Open, the waves**: **`rp_iff_root`**: `RamanujanPetersson` is the root on every odd Hecke wave at every prime, vacuum the constant of value `p + 1`.
+- **Open, the lattice**: **`pastBy_one_iff`**: `PastBy q 1 T` is a vacuum with every state above it strictly in the band (`StrictRootAt q T`). **`uniformGap_iff_root`**: `UniformGap N β` is one `q > 1` at which every large volume's transfer operator is a strict root; **`root_two_fifths`**, **`root_fourteenth`** where the gap is proved.
+- **`root_instances`**: the three at once.
+
+**What it teaches.** The two open targets of the live proof are one property of one object: the hole of each state above a vacuum has no horizons. The arithmetic asks it at every prime, each with its own `q`; the gauge field at one `q` for every volume. The supersingular network has it at every prime level, from the 24 FLT inputs.
+
+**Triviality.** `rp_iff_root` and `uniformGap_iff_root` are restatements of `rp_iff_band` and `uniformGap_iff_past`; they make neither input easier. `brandt_root` has content: a norm bound on the mass-weighted observables of sum zero bounds each eigenvalue there because the masses are positive. `Root` is not vacuous (`vacuum_two_horizons`, `band_example`). **Not here:** `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore`, Root II; no theorem carries the network's root to the waves or to the lattice.

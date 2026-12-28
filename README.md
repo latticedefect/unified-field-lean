@@ -1819,6 +1819,17 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   inequalities between explicit finite-dimensional integrals, one per blocking step (`uniformGap_of_purer`, `uniformGap_of_heat`), and
   the box that condenses is the one at the temperature `1/2^{K+1}` of the crossover (`condenses_at_entry`). Open: those inequalities,
   which are ym_gap's `CompressionAt` for this weight; its `D_sandwich_sharp` shows two-sided bond-moving bounds cannot give them.
+- **One root for both targets: every state above the vacuum is past extremal.** A step with a vacuum, read at `q`, makes a state
+  of value `l` the hole of value `(q + 1) l / vac` and spin `√q/2`; the vacuum itself is the photon `q + 1`, the one state with two
+  horizons (`RH.PastExtremal.Step.vacuum_two_horizons`). The root asks that every other state be in the band, no two horizons
+  (`Step.Root`), or strictly, none (`Step.StrictRoot`). Three instances. Proved on the network of curves: every half-step family
+  with the Ramanujan bound, so the supersingular curves of every prime level `p` with the step at every prime `ℓ ≠ p`, no hypothesis
+  left (`brandt_root`, `every_level_root`). Root I's `RamanujanPetersson` is the root on the odd Hecke waves, vacuum the constant of
+  value `p + 1` (`rp_iff_root`). The volume-uniform gap of the 4D `SU(N)` lattice is the strict root at one `q` in every large
+  volume (`uniformGap_iff_root`), proved for `SU(2)` up to `β = 2/5` and every `SU(N)` up to `β = 1/14` (`root_two_fifths`,
+  `root_fourteenth`). The two open instances restate the tree's `rp_iff_band` and `uniformGap_iff_past`; what is new is that they are
+  one statement with a proved case, uniform over the primes on one side and over the volumes on the other. Not covered:
+  `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` and Root II.
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage

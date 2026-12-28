@@ -5054,3 +5054,15 @@ Tom: "Write the join. One small Lean file: equal spins hold while ½tr(U²) > 0"
 **The heat.** For any spins these traces add up to `2κr − (n − 1)` (`traces_are_heat`). So with `n` equal planes they hold together exactly while `κ r > (n − 1)/2` (`hold_while_hot`). A hot hole keeps its symmetry, a cold one gives it up.
 
 **Where it stops.** The planes are read as plaquettes. That the lattice's own plaquettes do this is not claimed.
+
+### 10.152 The 27th, LXXVII: one root for both targets, every state above the vacuum past extremal
+
+Tom: "what should be the root be for our proof", "Write it". `PastExtremal/Root.lean` (11 theorems, standard axioms, built under memguard).
+
+**The root.** Read a step with a vacuum at a number `q`: a state of value `l` is the hole of value `(q + 1) l / vac` and spin `√q/2`, so the vacuum is the photon `q + 1`, and it is the one state with two horizons (`vacuum_two_horizons`). The root asks that every other state be in the band, no two horizons (`Step.Root`), or strictly, none (`Step.StrictRoot`).
+
+**Three instances.** On the network of curves it is proved: every half-step family with the Ramanujan bound is a root (`brandt_root`), so the supersingular curves of every prime level, with the step at every prime `ℓ ≠ p` (`every_level_root`). On the waves of the billiard it is Root I's open input `RamanujanPetersson` (`rp_iff_root`). On the 4D lattice it is the mass gap: one `q > 1` at which every large volume is a strict root (`uniformGap_iff_root`), proved for `SU(2)` up to `β = 2/5` and every `SU(N)` up to `β = 1/14` (`root_two_fifths`, `root_fourteenth`).
+
+**What it teaches.** The arithmetic asks the root at every prime, each with its own `q`, the edge allowed; the gauge field asks it at one `q` for every volume, strictly. The two open targets are one property of one object.
+
+**Where it stops.** The two open instances are restatements of `rp_iff_band` and `uniformGap_iff_past`. `WaveZerosOnLine`, `LimitsAreArea`, `ContinuumCore` and Root II are not covered, and nothing carries the network's root to the waves or the lattice.
