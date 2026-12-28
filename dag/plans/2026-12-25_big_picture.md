@@ -5487,3 +5487,17 @@ Tom: "Join F¹ to the slopes", "Prove Frobenius is divisible by p on F¹ = span(
 - On the conjugate line Frobenius is a unit (`frobenius_gr0_unit`). On `H^{s,t}` it is divisible by exactly `p^s` (`frobenius_Hpq_slope`).
 
 So at an ordinary prime the Hodge filtration is the slope filtration: Mazur's theorem in the model. The comparison `ℂ ≅ ℚ̄_p` that pairs the two embeddings geometrically is not in the tree.
+
+### 10.186 The 28th: Serre's law wired — traces, walks, the Ihara zeta, the thesis's continuum limit
+
+Tom: "okay that should be big and iwre and discharge a bunch fo stuff", "ihara zeta give walk no". `Dec28/SerreLaw/Joins.lean` (12 theorems, standard axioms, built under memguard).
+
+**The walks.** On the supersingular network of degree `ℓ`, the closed walks of length 2 and 4, per class, tend to the tree's `ℓ + 1` and `(ℓ + 1)(2ℓ + 1)` (`walks_two`, `walks_four`). At `ℓ = 2` the lengths 6 and 8 tend to `87` and `543`: the thesis's numbers, which it had only from measurements (`walks_six_two`, `walks_eight_two`).
+
+**The Ihara zeta.** Its closed cycles, per class, tend to zero (`iharaCycles_small`). The networks' Ihara zeta, normalized, tends to the tree's, which has no cycles.
+
+**The band.** The network values fill the band at every prime, and their closure is the thesis's `RamanujanBand` (`closure_networkVals`, `continuumLimit_genuine`). The thesis's continuum-limit claim, a placeholder true by `rfl`, is now a theorem.
+
+**What it teaches.** The traces, the walks and the Ihara zeta say one thing: the supersingular networks look locally like the tree, and the count of their short cycles is bounded at every level.
+
+**Where it stops.** Two primes at once, `Tr T_{q^a} T_{r^b}`: the Hecke relation at coprime levels.

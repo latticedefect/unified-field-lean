@@ -1966,6 +1966,13 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   `ℓ + 1` with minimal polynomial `Φ_ℓ(j, T)`, and `ord_y` of a polynomial in `j` is its root multiplicity at `j(y)`. So
   **Serre's law holds for the supersingular networks** (`EntryMult.serreMoments_supersingular`): for every prime `ℓ`,
   `SerreMoments ℓ`, with no hypothesis.
+  Wired (`Dec28/SerreLaw/Joins.lean`): Eichler's trace limit `Tr p_k(T_ℓ)/h → [k even]` on the networks
+  (`traceLimit_supersingular`); the closed walks `Tr T_ℓ^{2k}/h → ℓ + 1, (ℓ + 1)(2ℓ + 1)`, and at `ℓ = 2` the thesis's
+  measured `87, 543` (`walks_six_two`, `walks_eight_two`, against `Theorem_YM2.tree_walks_q2_len*`); the Ihara zeta's
+  closed cycles `N_m/h → 0` (`iharaCycles_small`: the networks' normalized Ihara zeta tends to the tree's); `NetworkDense`
+  and `closure (networkVals ℓ) = band` at every prime; and the thesis's continuum limit, stated there as `True` by `rfl`,
+  as a theorem: `SerreMoments q` with the closure equal to `RamanujanBand q` (`continuumLimit_genuine`, at `q = 3`
+  `continuumLimit_three`).
 - **The seed: ten glued triangles, shell 55 and spin `11/2`.** Triangles glued in zigzag have the Fibonacci numbers for brackets, 55, 89, 144 (`RH.SeedShell.bracket_55_89_144`), and ten of them move the strip by
   `55 + 88φ = 11φ⁶` (`ten_triangles`, `shell_length`). That is the one squared length shell 55 of `E₈` has inside the golden window, and the shell has exactly `120 · 12 · 12` points: an ordered pair of vertices of the
   icosahedron and a unit icosian for each (`shell_fifty_five`, Moody and Weiss's example, with every point accounted for). The twelve vertices are the twelve contacts of the close packing at the jitterbug's golden stage
