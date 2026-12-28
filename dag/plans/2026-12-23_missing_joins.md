@@ -5794,3 +5794,49 @@ being a separate theorem of the literature (Weil II with the trace formula; Eich
 the bound for `τ`. **Not here:** the sheaf on the `(A, B)` surface (in Stacks' framework: the family, `R¹π_*`, `Sym¹⁰`, its
 `HasDeligneConclusions`, the `𝔾_m` Künneth splitting, the vanishing of `H⁰_c`, `H²_c`); the tower identity for all `n`.
 
+## 167. Hysteresis: the two wells of the hole's free energy, and the band they share with the spectral gap, 2026-12-28
+
+Tom: "this all seems to be a histeroris", "chase this historsis in other wireing areas". `Vendor/Whole/Dec28/Hysteresis/`
+(`DoubleWell.lean`, `Ladder.lean`), `RH.Hysteresis`, 61 theorems and 5 definitions, `#print axioms` (`Axioms.lean`), standard
+axioms, built under memguard.
+
+**What was there.** `RH.HorizonFreeEnergy.offShell` and `hasDerivAt_offShell` (the slope of the hole's free energy is
+`ρ^(d−3)(1 − λρ + qρ²)`), `offShell_monotoneOn` (monotone for `λ ≤ 2√q`), `offShell_hecke`, `offShell_photon`;
+`RH.HorizonHecke`: `hecke_spectral`, `hecke_sub_photon`, `hecke_sub_ramanujan`, `freeEnergy_neg_iff`, `window_eq_gap_floor`;
+`RH.HorizonWindow.rungTemp`, `window_iff`, `rh_iff_window_rungs`; `RH.KerrComplexTime.rh_iff_corner`; `RH.HawkingPage`:
+`landau_thresholds`, `landau_barrier`, `transition_windows`, `polyakovMass_rung`, `confined_iff`; `RH.HawkingRungs`: `tAdS`,
+`kap_eq_ads`, `ads_pair`, `ads_min`, `hawkingPage_photon_rung`; `RH.GapSurvival.ramanujan_two`, `ramanujan_three`. No file in the
+tree named hysteresis, metastability or a first-order jump.
+
+**The proof.**
+- `factor_split`: above the edge the Hecke factor is `q(ρ − ρ₋)(ρ − ρ₊)`; with `hasDerivAt_offShell` the free energy rises on
+  `(0, ρ₋]`, falls on `[ρ₋, ρ₊]`, rises on `[ρ₊, ∞)` (`double_well`), and rises on all of `ρ > 0` at or below `2√q`
+  (`single_well`, strict, across the one flat point). `thermal_well`: near `0` the free energy is `ρ^(d−2)` times a positive
+  number, so every hole up to `ρ₋` costs free energy. **`bistable_iff`**: a well at some `ρ > 0` exactly when `λ > 2√q`.
+- `offShell_large` and `sub_photon_large` (`λ − (q + 1) = (qρ₊ − 1)(ρ₊ − 1)/ρ₊`, `qρ₊ > 1`): **`metastable_iff`**,
+  `stable_iff`, `coexistence`. **`band_eq`**: `{λ | two wells, the hole's the higher} = (2√q, q + 1)`; `band_width`.
+- `large_hecke` (`qρ² ≥ 1` ⇒ `ρ` is the large hole of its own temperature): **`window_is_strip`**, `½ < s < 1`.
+- `hasDerivAt_branch`: along `ρ₊(λ)` the free energy has derivative `−ρ₊^(d−1)/(d − 1)`, the `ρ`-slope vanishing at the horizon.
+  **`latent`**: `min 0 F(ρ₊)` has one-sided derivatives `0` and `−1/(d − 1)` at `q + 1`; `not_differentiableAt`.
+- `Ladder.lean`: `rungTemp_eq_hecke` (`rungTemp D = hecke 4 (2^(D/4 − 1))`), `rung_band`, **`rh_iff_band_rungs`**;
+  `confined_well_iff` (`u = 0` is a well of `mu² − Bu⁴` exactly when `m > 0`), **`rung_confined_iff`**, **`ladder_loop`**,
+  `photon_rung`; `kerr_ladder` in the Kerr dictionary `r = (D − 2)/2`; `cusp_one_well_167`.
+
+**What it teaches.** Hysteresis needs two wells and a band in which neither is forced; here the band is the spectral gap. Its
+lower edge, where the hole's well is born and its two horizons merge, is Ramanujan's bound and, in the spectral parameter, the
+critical line; its upper edge in gravity, where the wells are level, is the trivial eigenvalue and the pole `s = 1`; the gauge
+theory supplies the other end of the loop at the same rung, the Polyakov loop going massless at `D = 4`. Ramanujan's bound for a
+family, and the Riemann hypothesis for `ζ`, are each the statement that no wave sits inside the band. The jump at the corner is the
+hole's entropy term at the anti-de Sitter radius.
+
+**Triviality.** That a function whose slope is a quadratic with two positive roots has two wells is calculus, and
+`rh_iff_band_rungs` is `rh_iff_corner` with `D ≤ 4` replaced by an equivalent condition. What is not put in: that the two edges of
+the band are Ramanujan's bound and the trivial eigenvalue, the ends of the spectral gap; that the band is the right half of the
+critical strip; that the gauge theory's Hagedorn rung and gravity's point of coexistence are the same rung. Checked with numbers
+first (`d = 3, 4, 5.5`): the wells, the levels and the two one-sided slopes.
+
+**Not here.** Thermal AdS losing its well in gravity (it does not, classically); the coupling `B` of the theory on `S³` on the
+rungs, which separates the transition (`m = B/4`) from the Hagedorn point; the dynamics of the jump. Not wired: the Lee–Yang
+circle (`RH.HeckeLeeYang.leeYang_circle`), which says where in the field a jump can sit, and the strict convexity of the charged
+gas (`RH.DensityFunctional.free_strictConvexOn`), which says that one prime's gas has no coexistence; `RH.RunningElectron.meeting_selects`
+is the coexistence plateau at a corner, for two convex laws on all of `ℝ`.

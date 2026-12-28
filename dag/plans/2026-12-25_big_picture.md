@@ -5632,3 +5632,19 @@ what Weil II with coefficients says for the tenth symmetric power of the ellipti
 **What it says.** The bound for `τ` is a statement about elliptic curves over finite fields: Hasse's bound for each curve, Weil
 II for the family. `τ` enters only through the identity that names the cohomology.
 
+### 10.196 The 28th: hysteresis, and the band it shares with the spectral gap
+
+Tom: "this all seems to be a histeroris", "chase this historsis in other wireing areas". `Hysteresis/{DoubleWell, Ladder}.lean`
+(61 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The free energy of the anti-de Sitter hole held at the temperature `λ` has one well at or below Ramanujan's
+bound `2√q` and two above it (`RH.Hysteresis.bistable_iff`); the hole's well is the higher exactly below the trivial eigenvalue
+`q + 1` (`metastable_iff`), so the band where the system can stay in either is exactly `2√q < λ < q + 1` (`band_eq`), the
+spectral gap, `(√q − 1)²` wide. In the spectral parameter it is `½ < s < 1` (`window_is_strip`), and at `q + 1` the free energy of
+the lower well has a corner, slope `0` below and `−1/(d − 1)` above (`latent`). On the fold ladder the band is the corner
+`2 < D < 4` of `rh_iff_corner` (`rh_iff_band_rungs`), and the gauge theory on `S³` closes the loop: the Polyakov loop's mass ends
+the confined well at `D = 4` (`ladder_loop`). Ramanujan's bound leaves one well (`ramanujan_one_well`, `cusp_one_well_167`).
+
+**What it says.** A gap is a place where a metastable phase can live and no wave does: the critical line is where the hole's well
+is born, the pole is where the wells are level, and Ramanujan and the Riemann hypothesis each say that nothing spectral sits in
+between.

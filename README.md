@@ -1507,6 +1507,7 @@ Every row is an identity proved in Lean. Nothing here is an analogy.
 | the Euler factor `(1 − λ_p x + p x²)⁻¹`; the Euler product | the sum of a wave over the covers of `p`-power degree of a universe, with poles at the hole's horizons; the product over the primes of those sums | | `cover_euler`, `euler_pole_iff_horizon`, `cover_product` |
 | `ζ(s)` | the lag between a prime's two clocks, multiplied over the primes | area transform of Yang–Mills on a torus, `Γ(s)ζ(2s)`; genus `g`: `ζ(2s + 2g − 2)` | `lag_product`, `mellin_ymTorus`, `mellin_ymGenus` |
 | a zero `½ + iγ` | the cold hole with spin `a² = ¼ + γ²` | a zero of the gauge theory's area transform | `zero_rest_hole`, `ymTorus_zeros_on_line` |
+| the band `2√q < λ < q + 1` between Ramanujan's bound and the trivial eigenvalue; `½ < s < 1` | hysteresis: two wells, the hole's above thermal AdS; the jump `1/(d − 1)` in the slope of the free energy at Hawking–Page | the confined phase and the deconfined hole both wells; the Polyakov loop massless at the top | `band_eq`, `window_is_strip`, `latent`, `ladder_loop` |
 | the gap below the trivial eigenvalue | boost against rotation, `2√q(cosh η − cos θ)`; the share Penrose can mine | the mass gap of the transfer operator; the area law | `gap_eq`, `mined_eq_stiffness`, `transfer_hasRatio`, `wilson_le_mined'` |
 | Maaß forms on `PGL₂(ℤ)\ℍ` | the states of a universe near its singularity | | `RH.GravityLaw.Root.RootI`, `exists_hecke_wave` |
 | `E8`, Leech, `τ(n)`, 691 | the fluxes of a de Sitter vacuum; the rotation planes of the hole in dimension 8 | `E8` as four colours; the parity rule of flux at a face | `fluxes_in_E8`, `e8_glue`, `four_cubes_glue`, `mass_dvd_cuspDet` |
@@ -1825,6 +1826,16 @@ theorem has a hypothesis, the hypothesis is named. The tree holds more than a mi
   point is the trivial eigenvalue `q + 1`. The slope of the hole's free energy is that factor
   (`RH.HorizonFreeEnergy.hasDerivAt_offShell`), and the free energy is the Einstein action of the solution
   (`tendsto_action_sub`, `entropy_of_action` in [AdsHole](Vendor/Whole/Dec24/GravityLaw/AdsHole/)).
+- **Hysteresis: the spectral gap is the width of the loop.** The free energy of the anti-de Sitter hole held at the temperature
+  `λ` has one well (thermal AdS) for `λ ≤ 2√q` and two for `λ > 2√q` (`RH.Hysteresis.single_well`, `double_well`,
+  `bistable_iff`); the hole's well lies above thermal AdS exactly below `q + 1` and is level with it there (`metastable_iff`,
+  `coexistence`). So the band in which the system remembers its phase is exactly `2√q < λ < q + 1` (`band_eq`), the gap between
+  Ramanujan's bound and the trivial eigenvalue, `(√q − 1)²` wide; in the spectral parameter it is `½ < s < 1`
+  (`window_is_strip`), and the free energy of the lower well has a corner at `q + 1`, slope `0` below and `−1/(d − 1)` above
+  (`latent`, `not_differentiableAt`). On the fold ladder the band is the corner `2 < D < 4` where `rh_iff_corner` puts RH
+  (`rh_iff_band_rungs`), and the gauge theory on `S³` closes the loop: the Polyakov loop's mass ends the confined well at
+  `D = 4`, the pole (`rung_confined_iff`, `ladder_loop`). Ramanujan's bound leaves one well (`ramanujan_one_well`; at level 167,
+  `cusp_one_well_167`): no cusp form holds a metastable hole.
 - **One inversion, from the universe to the codes to `a + b = c`.** `r ↦ a²/r` exchanges the two horizons of any hole. The
   same map is the swap of the two sheets of Boyle and Turok's universe, the Frobenius swap `α ↦ q/α`, and the shift of a
   bit: the rows of OpenAI's one-bit tensor are exactly the characters of that swap
