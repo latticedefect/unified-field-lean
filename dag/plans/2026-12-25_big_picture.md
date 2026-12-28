@@ -5807,3 +5807,18 @@ window `W_x(g) = archPart g + E(g/Φ) − ∫ g(w)² V(w) dw` (`RH.SerreLaw.weil
 on the supersingular networks, against an attractive potential with a site at every `± log p^k`. RH on windows is the stability
 of that particle. The jump energy and the potential are both large and cancel to the comb, `E(g/Φ) − ∫ g² V = −2 primeComb x g`:
 the networks supply the positive half of that difference.
+
+### 10.209 The 28th: a Collatz cycle with one run of odd steps is 1 → 2 → 1
+
+Tom: "how compute heavy is it", "with sage", "do it lets see". `Collatz/OneRunSteiner.lean` (38 theorems, 14 with `#print axioms`,
+standard axioms, built under memguard).
+
+**What is proved.** Steiner's theorem, with every constant checked in Lean's kernel: a Collatz cycle that makes all its odd steps in
+one run is `1 → 2 → 1` (`RH.Collatz.steiner`). So every other one-run pattern fails the cycle test at some prime of its gap
+(`one_run_failing_prime_all`). The proof computes `log 2` and `log 3` to 36 digits from their series, proves that between two
+neighbouring fractions of determinant `±1` nothing approximates `log₂ 3` better (`best_approx`), and walks the 29 convergents of
+`log₂ 3` up to `52449289519716`, past the two-log bound.
+
+**What it says.** For one run, "is it a cycle" at every prime of the gap is "how close does the line of slope `log₂ 3` come to a
+lattice point": the binary digits of `3^k` ask for `2^{−k}`, the lattice gives no better than about `1/k`. The same lattice was the
+one where the slope line meets `ℤ²` only at `0`; here it is measured. Cycles with two or more runs are the open part.

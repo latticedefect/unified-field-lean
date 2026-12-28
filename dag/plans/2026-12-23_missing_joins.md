@@ -6354,3 +6354,41 @@ fixed slope a number in the limit: only fluctuations of the size `g_n` are left.
 
 **Still open in `ContinuumCore`.** `SpeedOne`; `Interacting`; `Clustering`, which follows from a uniform gap, at couplings outside the window of `gap_small`. **Not here:** the paper paragraph above; Root II, whose
 coupling depends on the time.
+
+## 182. Steiner's theorem in the kernel: a cycle with one run of odd steps is `1 → 2 → 1`, 2026-12-28
+
+Tom: "how compute heavy is it", "with sage", "do it lets see". `Vendor/Whole/Dec27/Collatz/OneRunSteiner.lean`, 38 theorems and
+`logRatio`, 14 with `#print axioms` (`Axioms/OneRunSteiner.lean`), standard axioms, built under memguard (32 s for the module).
+
+**What was there.** §175 (`OneRunPrime`): a one-run pattern is a cycle exactly when `2^{k+l} − 3^k ∣ 2^l − 1`, which forces
+`2^{k+l} − 2^l < 3^k < 2^{k+l}`. `CycleCircuit`: `Circuit`, `circuit_steiner`, `circuit_three_lt`, `circuit_linear`, and the
+two-log bound `circuit_run_le` (`k ≤ 1.7·10¹³`). `FiveLevels` (§171): the line of slope `log₂ 3` meets `ℤ²` only at `0`
+(`slope_line`, `logForm_eq_zero_iff`), the qualitative form of what is needed here. Mathlib: `Real.hasSum_log_one_add_inv`,
+`Real.log_two_gt_d9`. Searched for convergents of `log 3/log 2`, best approximation, Legendre's theorem and digit bounds of
+`log 2` past nine places: none in the tree.
+
+**The proof.** (1) `log 2` from 34 terms and `log (3/2)` from 24 terms of `log (1 + 1/a) = Σ 2/(2j+1) (2a+1)^{−(2j+1)}`, the tail
+bounded by a geometric series (`log_series_bounds`): 36 digits each, so `α = log 3/log 2` to `10⁻³⁴` (`logRatio_bounds`).
+(2) **`best_approx`**: if `p'q − pq' = ±1` and `α` lies between `p/q` and `p'/q'`, then for `0 < k < q'` and any `r`,
+`|r − kα| ≥ |p − qα|`. Write `(r, k) = a(p, q) + b(p', q')` in that basis of `ℤ²`; `k < q'` forces `a ≠ 0` and `ab ≤ 0`, and
+`p − qα`, `p' − q'α` have opposite signs, so the two terms of `r − kα` add in absolute value. (3) The 29 convergents
+`p_m/q_m` of `α`, `q₂₈ = 52449289519716 > 1.7·10¹³`; for `q_m ≤ k < q_{m+1}`, `best_approx` at `(p_m, q_m)`, `(p_{m+1}, q_{m+1})`
+gives `|r − kα| ≥ |p_m − q_m α| > 3/2^{c_m}` (`steiner_case_m`, `m = 4 … 27`). (4) The bits give `0 < (k + l) − kα < 3/2^k`
+(`bits_real`, from `log x ≤ x − 1`); for `13 ≤ k` this is below the convergent's error, for `2 ≤ k ≤ 12` a finite check
+(`small_no_bits`). So **`no_leading_ones`**: for `2 ≤ k ≤ 1.7·10¹³`, `3^k` never begins with `k` ones in binary; with
+`circuit_run_le` above, **`steiner`**: every circuit is `n = 1`, `k = 1`, `l = 1`. **`one_run_no_cycle`** and
+**`one_run_failing_prime_all`**: every one-run pattern but `(k, l) = (1, 1)` has no whole-number cycle, and when it contracts its
+loop modification has a leg.
+
+**What it teaches.** The one-run cycle test at every prime of the gap is one inequality on `log₂ 3`: `k log₂ 3` would have to sit
+within `3/2^k` of an integer from below. `best_approx` is the lattice of §171 made quantitative: the points of `ℤ²` nearest the line
+of slope `α` are the convergents, two adjacent ones form a basis of `ℤ²` (a `GL₂(ℤ)` change of basis, as in the eigenlattice of
+§147), and nothing between them comes closer. The convergents' errors shrink like `1/q_{m+1}`, polynomially in `k`, while the
+bits ask for `2^{−k}`: the two-log bound handles large `k` by the same comparison in general form (`|k log 3 − r log 2| ≫ k^{−C}`),
+and the 29 convergents handle the rest exactly. Ones in binary, primes of the gap, and the closeness of the slope line to `ℤ²` are
+one condition.
+
+**Triviality.** `steiner` is not vacuous: `Circuit 1 1 1` holds (`1 → 2 → 1`); `one_run_failing_prime_all` applies to every
+`(k, l)` with `3^k < 2^{k+l}` other than `(1, 1)`, e.g. `(2, 2)`. The convergent data are inputs checked by `norm_num`, the
+36-digit bounds are proved from the series, and `best_approx` and the large-`k` bound are proofs, not data. **Not here:** cycles
+with two or more runs of odd steps.
