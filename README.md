@@ -688,6 +688,14 @@ same object:
   above do not bound a ratio. The gap asks for the same thing in the spectrum: `doubled_gap` gives one gap on all the
   sides `2^K m` at every `β` from one inequality at each doubling, that moving the bonds back costs a state at the
   threshold at least what it costs the vacuum, less a set margin (`MoveBound`, open).
+- **A twist on the wall of a block loses a fixed amount at each doubling that light does not lose.** On the full
+  four-dimensional SU(2) lattice take the flux through a big plaquette and carry its colour round the block, along the
+  wall or through the middle. For light the two ways agree. For SU(2) they differ, and when the middle is averaged away
+  the twist loses at least `M²/(9/2 + 6/β)`, `M` the mean of the big plaquette, at every doubling and with one twist for
+  all of them (`one_twist`): at least `1/5` at the fourth doubling for every `β ≥ 650000` (`slip_fourth`). The twist of
+  Wilson's own action along the wall loses at least `5` for each block there (`wall_fourth`), but light shares that. The
+  range is about `½ log₂ β` doublings, from a mean plaquette of at least `1 − (12 + log β)/β` (`mean_sharp`); a gap at
+  weak coupling asks for of the size `β` of them, and that is open.
 - **At every electric coupling there is a gap, if the magnetic one is small.** Give the plaquettes between time slices
   and those inside a slice two couplings, `β` and `s`. For every SU(N) and every `β ≥ 0` the four-dimensional step has
   the ratio `1 − e^{−4β}/2` at every side whenever `512 s ≤ e^{−4β}` (`wilsonSplit_hasRatio`). Wilson's theory is

@@ -193,6 +193,8 @@ dimensions. Reviewed on 2026-12-25: the chain is open at the same link as on 202
   (`flux_passes`, `wall_after_blocking`). The leak is a commutator, zero where the colours commute, made of two plaquettes (`slip_le`); what a flux loses along its own colour is half the square of
   what it turns (`shrink_eq_half_turn_sq`). Open: a bound on the leak summed over a wall that is not flat, and that the flux is the coarse lattice's own twist current up to a factor and an error.
   Computed: straight coarse lines see 0.3 of the wall's variance at the spacing 2 and about 0.1 at 4, also at `β = 256`, so the coarse links should be averaged ones.
+  The wall twist's drops (`Dec27/WallDrop/`, 2026-12-27): at every doubling at least `M²/(36(1 − M²))` for each block of the wall, one current for all (`wall_drop`), at the fourth at least `5` for `β ≥ 650000` (`wall_fourth`); light has this too, it is what the
+  thin lines miss. The part light has not, one twist: at least `M²/(9/2 + 6/β)` at every doubling (`one_twist`), `1/5` at the fourth (`slip_fourth`), with `M ≥ 1 − 4ᵏ⁺¹(12 + log β)/β` (`big_sharp`), so for about `½ log₂ (β/log β)` doublings. Open: the rest, of the size `β`, with averaged coarse links.
   The loop that opens is a Wilson loop, and the box's test for the gap (`boxDefect 2 β L₀ < 1/80`) can pass only when the loop of side `L₀` has opened (`WeakCoupling/TwoDefects.lean`,
   `loop_open_of_box`), so `β < 256·L₀⁸` (`box_side_ge`). Open: the other direction, from the part of the opening that does not commute.
   The rotor proof (`RH.RotorGap`: turns of two colours leave the third) is not a way across: ym_gap carried it to the gauge lattice in November (`CommutatorForm` to `PairTrade.family_response_min`, `ModeGain`)

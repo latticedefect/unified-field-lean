@@ -4863,3 +4863,28 @@ What is proved about `Φ τ`:
 - Semicharacters for the forms.
 - Deuring lifts (cited).
 - The open roots themselves.
+
+## 136. The wall twist's drop at the fourth doubling, and the part of it that light has not, 2026-12-27
+
+Tom: "Start the wall twist. Prove its drop at the fourth doubling; the full 4β count stays open". `Vendor/Whole/Dec27/WallDrop/{SlipDrop, Plaquette, Corner, WallFlux, OneTwist, Fourth}.lean`, `RH.WallDrop`, 104 theorems with `#print axioms`, standard axioms. Full 4D SU(2) lattice, every plaquette in the weight, every `L`.
+
+**What was there.** The wall's current `β · flux a τ d κ 0` and what it becomes inside a block (`WallTwist`), with no bound on its drops. A drop of `1/73` at every doubling with `256·16ᵏ ≤ β`, each doubling with its own current (`NextSpacing.fixed_drop`): three doublings at `β = 650000`.
+
+**The statements**, `k = 3` being the fourth doubling, from the spacing 8 to 16, `β ≥ 650000`:
+- **`wall_fourth`**: the wall twist of Wilson's action loses at least `5` for each block of side 16 of the wall. `wall_drop`: at every doubling `(L/2ᵏ⁺¹)³ M² ≤ 36 (1 − M²) · drop`, `M` the mean of `½tr` over the big plaquette of side `2ᵏ`; one current for all `k`, every `β`.
+- **`slip_fourth`**: one twist, `lineSlip`, loses at least `1/5`, and for light it is zero (`light_loses_nothing`, on `slip_commute`). `one_twist`: at every doubling at least `M²/(9/2 + 6/β)`.
+- `slip_first_six`, `wall_first_seven`: at least `1/19`, and `1/108` a block, at each of the first six and seven.
+
+**How it goes.**
+- `corner_flux`, exact: `β` times the mean of one fine flux at a corner of the wall against the six big plaquettes there is the mean of `½tr` over a big plaquette. Integration by parts at the last fine link, and the lattice's symmetries (axes permuted, one reflected).
+- Different corners do not interact, and a corner off the coarse lattice is not seen (`mean_flip`, `cond_flip`: turn the frame at one site by a half turn). So the corners that a doubling loses add.
+- `carried_fraction`: the flux of a big plaquette, its colour carried across one averaged link, loses at least the fraction `1/(3β/4 + 1)` of its square; with `loop_sq_ge` the coupling cancels. `cross_zero` puts the slips of all the spacings in one twist.
+- **`mean_sharp`**: the mean plaquette is at least `1 − (12 + log β)/β`, from the nearly flat fields of `cube_typical` and Jensen; it was `1 − 8/√β`. So the range goes from `¼ log₂ β` doublings to `½ log₂ (β/log β)`.
+
+**What it teaches.** The wall twist has two losses. The large one is what thin coarse lines miss, and light has it in full. The small one is what turns out of its colour on the way round the block: it does not depend on `β`, and light has none of it. Only the second can be the running.
+
+**Correction.** `fixed_drop` was called the thing that separates SU(2) from U(1). It does not: its current also loses to the thin lines. What separates them is `linkDrop` (one link) against `StarGluingU1`, `RowDoubling` in two dimensions, and now `one_twist`.
+
+**Triviality.** `slip_fourth` uses one link of the middle line, all others held, so it is not sharp. `lineSlip` is a sum of the slips at the distances 2, 4, 8, … along one line of the wall; it is not the derivative of Wilson's action along a uniform turn, which is `wall_drop`'s current.
+
+**Not here.** Weak coupling asks for of the size `β` doublings (`4β` by the Migdal–Kadanoff count, not in Lean) and this reaches the size `log β`. With thin lines it cannot go past about `log₂ β` (expected: a line of length `n` has lost its direction at `n ≈ β`); past that the coarse links must be averages of many lines. That the drops make the box pure. No gap follows.

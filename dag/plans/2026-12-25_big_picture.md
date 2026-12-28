@@ -5208,3 +5208,17 @@ Tom: "make all the connections please, prove chase, and then write it up". `CMTo
 - Turok's universes and the SU(3) torus are the corners (`turok_three_hodge`, `su3_corner_hodge`).
 
 The chase is a table in the note, and `docs/notes/check/EveryStateACurve.lean` prints standard axioms for its 37 headline theorems.
+
+### 10.165 The 27th, LXXXVI: the wall twist at the fourth doubling, and what light does not lose
+
+Tom: "Start the wall twist. Prove its drop at the fourth doubling; the full 4β count stays open". `WallDrop/{SlipDrop, Plaquette, Corner, WallFlux, OneTwist, Fourth}.lean` (104 theorems, standard axioms, built under memguard).
+
+**The result.** At OpenAI's couplings, `β ≥ 650000`, the wall twist of Wilson's action loses at least `5` for each block of the wall when the spacing goes from 8 to 16 (`wall_fourth`). It is one current for every doubling, and the bound holds at each of the first seven (`wall_first_seven`).
+
+**Light loses that too.** Most of it is what straight coarse lines miss between them. So a second twist takes only the part that turns out of its colour: the same flux, its colour carried through the middle of the block and not along the wall. For light the two ways agree and nothing is lost. For SU(2) at least `1/5` is lost at the fourth doubling (`slip_fourth`) and at least `1/19` at each of the first six, with one twist for all of them (`one_twist`).
+
+**Why the coupling drops out.** The flux of a plaquette is small like `1/√β`, and the turn on the way round the block is small like `1/√β`. The current carries a factor `β`. The three cancel, so the loss is a number.
+
+**What helped.** The nearly flat fields of 10.98 give the mean plaquette with the right power of the coupling, `1 − (12 + log β)/β`. That doubles the number of doublings one can follow.
+
+**Where it stops.** It follows about `½ log₂ β` doublings, and weak coupling asks for of the size `β`. Thin lines cannot do more than about twice that; the coarse links have to become averages of many lines. No gap follows.
