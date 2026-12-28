@@ -4707,3 +4707,19 @@ Tom: "how does it write to everything else? we have a lot". `Vendor/Whole/Dec27/
 **Not here.**
 - That the curve of a rational state is the canonical CM lift of the reduction of an elliptic curve over ℚ (Deuring, cited).
 - Any arithmetic meaning of the gauge field's curves: there `q` is not arithmetic.
+
+## 130. A Collatz cycle in the icosian tower: the gap is the depth to which Frobenius at 2 and at 3 agree, 2026-12-27
+
+Tom: "we should have this as well with icosians and isoawa cylcotomic functions". `Vendor/Whole/Dec27/Collatz/CycleIcosian.lean`, 10 theorems with `#print axioms`, standard axioms.
+
+**What was there.** `RH.IcosianTower` (21 November): the icosian tower is the cyclotomic `ℤ₅`-tower over `ℚ(√5)`, `layer n` the maximal real subfield of `ℚ(ζ_{5^{n+1}})`; `v5_sixteen` (lifting the exponent), **`two_order`** (2 is a primitive root mod every `5^{n+1}`), `two_inert` (2 inert in every layer), `dk`, `towerRung`, `dk_sq_le`, `IwasawaZero` (open). §119's order theorem `five_pow_dvd_two_pow_sub_one_iff` is `two_order` proved a second time; this file wires the Collatz tower of 5 onto the icosian one.
+
+**The order is the icosian tower's.** `5^{n+1} ∣ 2^K − 1 ⟺ 4 · 5ⁿ ∣ K` from `two_order` (**`tower_order_is_icosian`**), and the two proofs agree (`tower_orders_agree`).
+
+**3 in the tower.** **`three_order`**: 3 is a primitive root mod every `5^{n+1}`. From `3 ≡ 2^a` (`three_is_two_pow`) with `a ≡ 3 mod 4` (§117) and, from `n ≥ 1`, `a ≡ 7 mod 20` (§117's 25), `a` is prime to `4 · 5ⁿ`, and `orderOf (2^a) = orderOf 2`. So 3 is inert in every layer, as 2 is (**`three_inert`**), and the base change to layer `n` of a Hecke eigenvalue at 3, `dk λ 3 (2 · 5ⁿ)`, stays inside Ramanujan's bound (`towerRungThree_sq_le`). Both primes of the Collatz map are inert all the way up the icosian tower.
+
+**The cycle in the Galois tower.** With `σ_p` the automorphism of `ℚ(ζ_{5^{n+1}})` that Mathlib's `autEquivPow` attaches to the unit `p` (`frobAt`, `ζ ↦ ζ^p`, Frobenius at `p`): **`frob_pow_eq_iff`**, `σ₂^K = σ₃^m ⟺ 5^{n+1} ∣ 2^K − 3^m`; `σ₂` has order `4 · 5ⁿ`, the whole group's (`frob_two_order`). **`gap_depth`**: `σ₂^K = σ₃^m` on `ℚ(ζ_{5^{n+1}})` exactly when `n + 1 ≤ v₅(2^K − 3^m)`. At every such layer the test of §127 holds (**`cycle_icosian`**). `1 → 2 → 1` is in no layer, its gap being 1 (`trivial_cycle_off_tower`).
+
+**What it teaches.** The 5-part of a cycle's gap is a statement about the cyclotomic `ℤ₅`-tower: Frobenius at 2 to the `K` and Frobenius at 3 to the `m` agree up to some layer and part there, and that layer is `v₅(2^K − 3^m)`. Both Frobenii generate every layer's Galois group. The stall of §119 (`2⁷ − 3 = 5³`) says the single steps `σ₂⁷` and `σ₃` agree on the first three layers, `ℚ(ζ_5)`, `ℚ(ζ_25)`, `ℚ(ζ_125)`, and part at `ℚ(ζ_625)`.
+
+**Triviality.** `two_order` and `orderOf_dvd_iff_pow_eq_one`; a congruence carried through `autEquivPow`. **Not here:** the icosian classes over a layer and their Hecke operators; `IwasawaZero` (`μ = λ = 0`, open in the tree).

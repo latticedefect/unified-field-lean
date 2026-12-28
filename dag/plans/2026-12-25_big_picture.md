@@ -5130,3 +5130,11 @@ Tom: "how does it write to everything else? we have a lot". `CMTorus/HodgeRoot` 
 **The root, read in curves.** A state of value `h` at `q` is in the band exactly when the shape `(h + i√(4q − h²))/2` of its hole is a root of its Hecke quadratic `τ² − hτ + q` (`band_iff_holeShape_root`). It is strictly in the band exactly when that root lies in the upper half-plane (`holeShape_im_pos`), and the vacuum's shape is real (`vacuum_shape_real`). So "every state above the vacuum is past extremal", the one root of the RH side and the gap side, says that every such state is an elliptic curve and that the vacuum is not.
 
 **What the curves carry.** Every Hodge class of every power of such a curve is a product of divisor classes (`strictRoot_hodge`). At a rational `q` the extra classes appear, and `NS` has rank 4, exactly at the states of rational value (`holeShape_isCM_iff`, `holeShape_nsRank`).
+
+### 10.159 The 27th, LXXVII: a Collatz loop in the icosian tower
+
+Tom: "we should have this as well with icosians and isoawa cylcotomic functions". `Collatz/CycleIcosian.lean` (10 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**What is proved.** The tree's icosian tower (21 November) is the tower of fields `ℚ(ζ_5) ⊂ ℚ(ζ_25) ⊂ ℚ(ζ_125) ⊂ ⋯`, with 2 a primitive root at every level (`RH.IcosianTower.two_order`). The tower of 5 from the Collatz work is that same fact (`tower_order_is_icosian`), and 3 is a primitive root at every level too (`three_order`), so both 2 and 3 stay inert all the way up (`three_inert`). Each field in the tower has a Frobenius at 2 and at 3 (`frobAt`). A loop's gap is divisible by `5^{n+1}` exactly when Frobenius at 2 to the power `K` equals Frobenius at 3 to the power `m` on the `n`-th field (`frob_pow_eq_iff`), so the power of 5 in the gap is how far up the tower the two agree (`gap_depth`), and at each of those fields the loop must pass the test of powers of 2 (`cycle_icosian`). The loop `1 → 2 → 1` is on no field of the tower (`trivial_cycle_off_tower`).
+
+**What is not proved.** Anything about the icosian classes over these fields, or the tree's open Iwasawa statement `IwasawaZero`.

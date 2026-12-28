@@ -15354,3 +15354,5 @@ import Vendor.Whole.Dec27.Collatz.CycleFiveCube
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleFiveCube
 import Vendor.Whole.Dec27.Collatz.CycleFiveEvery
 import Vendor.Whole.Dec27.Collatz.Axioms.CycleFiveEvery
+import Vendor.Whole.Dec27.Collatz.CycleIcosian
+import Vendor.Whole.Dec27.Collatz.Axioms.CycleIcosian
