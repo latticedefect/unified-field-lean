@@ -31,7 +31,7 @@ In holes (`Overspin.lean`): `PastBy q k T`: every state of `T` above its vacuum 
 
 **Triviality check.** `uniformGap_iff_past` is a change of words and `past_two_fifths` is the known gap in them. New are `boxDefect_le` and what follows from it: the rate. The gaps the tree had at small coupling had ratios `40 (1 - e^{-4β})`, `(2 - 14τ)⁻¹ ≥ 1/2` and `√(576/576.001)`; none is below `ĉ₁`, which is about `β/4`, so none puts the glueball past extremal at its own coupling.
 
-**What is not here.** Weak coupling. There `ĉ₁⁴ → 1` while the vacuum's share stays, and no box is known where the first pays for the second (`RH.YmChainJoins.fixed_box_fails`: a box of fixed side fails). `SU(N)` for `N ≥ 3` in the rate: `excited_le` is for `SU(2)`.
+**What is not here.** Weak coupling. There `ĉ₁⁴ → 1` while the vacuum's share stays, and no box is known where the first pays for the second (`RH.YmChainJoins.fixed_box_fails`: a box of fixed side fails). `SU(N)` for `N ≥ 3`: that is `Vendor/Whole/Dec27/ColourOrbits/`.
 -/
 
 set_option autoImplicit false

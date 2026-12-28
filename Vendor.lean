@@ -13846,6 +13846,11 @@ import Vendor.Whole.Dec27.ClosedLine.Running
 import Vendor.Whole.Dec27.ClosedLine.SpinPrimes
 import Vendor.Whole.Dec27.ClosedLine.Surgery
 import Vendor.Whole.Dec27.ClosedLine.Tension
+import Vendor.Whole.Dec27.ColourOrbits.Axioms
+import Vendor.Whole.Dec27.ColourOrbits.ColourCut
+import Vendor.Whole.Dec27.ColourOrbits.ColourKernel
+import Vendor.Whole.Dec27.ColourOrbits.ColourMass
+import Vendor.Whole.Dec27.ColourOrbits.QuarkLink
 import Vendor.Whole.Dec27.PrimeOrbits.Axioms
 import Vendor.Whole.Dec27.PrimeOrbits.FirstOrbit
 import Vendor.Whole.Dec27.PrimeOrbits.Kinetic

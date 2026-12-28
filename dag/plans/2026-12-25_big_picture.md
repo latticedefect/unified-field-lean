@@ -4830,3 +4830,17 @@ Tom: "Port the 1,336 files", "build it, discharge that input". `GLnPolarized/Alp
   cuspidal `π` has local components (`locCompC_holds`), and the Frobenius step (§10.123) needs only the local Langlands
   correspondence and its depth-zero types (`isPure_of_localLanglands`).
 - *Open:* `LocalLanglandsGL` and `DepthZeroTypeInertia` (published, proved in no tree here), Ramanujan for `π`, the trace field.
+
+### 10.131 The 27th, LIX: the glueball of SU(3) weighs four quark links
+
+Tom: "Do SU(3) next. Extend the orbit count and four-link mass to SU(3); weak coupling stays open". `ColourOrbits/` (131 theorems with `#print axioms`, standard axioms, built under memguard).
+
+**One link.** A step multiplies the quark's character by one number (`letter_quark`), and for `β` up to `1/2` no other colour shrinks less (`one_quark`). The reason is that a quark is not its own antiquark, so the quark's part of a state splits off cleanly and the rest feels only the second order of the weight.
+
+**The orbits.** The count for SU(2) was for any group once this is known, so the lightest closed orbit of SU(3) has four quark links (`first_orbit`). A twist is different: the centre has three elements, and a twisted state is one whose three turns add to zero (`twist_colour`).
+
+**The mass.** With every plaquette in, at strong coupling and in every large volume at once, the lightest glueball weighs four quark links, from below and from above, with the same constants for every number of colours from three on (`mass_four_links`, `mass_su3`). It is past extremal at the hole of the quark's link (`glue_past`).
+
+**What it says.** Four comes from the lattice: it is the shortest closed path. The group gives only the weight of one link and what a twist is.
+
+**Where it stops.** At weak coupling, as for SU(2).

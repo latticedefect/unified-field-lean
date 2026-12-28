@@ -4090,7 +4090,7 @@ Tom: "now put the spatial plaquettes in and go". `Vendor/Whole/Dec27/ClosedLine/
 
 **Triviality.** `uniformGap_iff_past` is a change of words, `past_two_fifths` the known gap in them, `ratio_floor` the tree's `wilson_ratio_ge` with its constants worked out. What is new is `boxDefect_le` and the rate from it. That the strong-coupling mass is `4 log(1/β)` to leading order is Kogut, Sinclair and Susskind's expansion; the tree had no proof of it uniform in the volume: its unconditional ratios at small `β` were `40(1 − e^{−4β})`, `(2 − 14τ)⁻¹ ≥ 1/2` and `√(576/576.001)`, none below one link.
 
-**Not here.** Weak coupling. There `ĉ₁⁴ → 1` and no box is known on which the orbits pay for the vacuum; a box of fixed side fails (`RH.YmChainJoins.fixed_box_fails`). The rate for SU(N), `N ≥ 3`: `excited_le` is for SU(2).
+**Not here.** Weak coupling. There `ĉ₁⁴ → 1` and no box is known on which the orbits pay for the vacuum; a box of fixed side fails (`RH.YmChainJoins.fixed_box_fails`). The rate for SU(N), `N ≥ 3`: `excited_le` is for SU(2) here; done in §102.
 
 ## 100. The corners are the Hodge locus: the over-extremal hole, the CM endomorphism and the extra class are one thing, 2026-12-27
 
@@ -4125,3 +4125,24 @@ at infinity are finite in number, Harish-Chandra). His tree proves the third out
 **What it teaches.** Of the three inputs, the global one was a theorem of his tree all along; the two left are local and are
 the published local Langlands correspondence and its depth-zero types, which no tree here or in ASTERISM's sources proves.
 On the Galois side the inputs are now those two, Ramanujan for `π`, integrality and one number field.
+
+## 102. The orbits of SU(3): the glueball weighs four quark links, for every number of colours from three on, 2026-12-27
+
+Tom: "Do SU(3) next. Extend the orbit count and four-link mass to SU(3); weak coupling stays open". `Vendor/Whole/Dec27/ColourOrbits/{QuarkLink, ColourKernel, ColourCut, ColourMass}.lean`, `RH.ColourOrbits`, 131 theorems with `#print axioms`, standard axioms.
+
+**What was there.** The count of `RH.PrimeOrbits` (§82) is for any compact group, given two facts about one link: that a character is multiplied by a number (`Letter`), and that every function of mean zero shrinks by at least that number (`One`). For SU(2) both came from Bessel functions. For SU(N) the tree had Schur's orthogonality of the colour fluxes (`RH.ColourGlue.glue_same`, `glue_apart`, `nality_quark`, Dec23) and `RH.HeckeCoupling.junction` (Dec24), the one-box theorem (`RH.OneBox`), and, for SU(2) only, the bound on the mass from above (`RH.FixedBox.ratio_ge`, Dec25). ym_gap has the plaquette as a letter for SU(N) (`kin_plaquette_su`), without the count and without the plaquettes of space.
+
+**One link.**
+- **`letter_quark`**, every coupling, every `N`: a step multiplies `Re tr U` by `quarkLink = ⟨Re tr U/N⟩`.
+- **`one_quark`**, `N ≥ 3`, `0 ≤ β ≤ 1/2`: nothing lies between the empty link and the quark. Split a function of mean zero into its quark part and the rest; on the rest the constant and `Re tr` in the weight act as zero, and what is left of the weight is of second order, smaller than the quark's `β/(2N²)`. The split is orthogonal because a quark is not its own antiquark (`quark_glue`), which is where `N ≥ 3` enters.
+- `one_floor`, every coupling, every `N`: `1 − e^{−2β}`.
+
+**The orbits.** `first_orbit`: for `0 < β ≤ 1/2` and every volume the lightest closed orbit has four quark links, exactly. `quark_orbit`: a closed orbit weighs its length, at every coupling. **`twist_colour`**, `first_twist`: the centre of SU(3) has three elements, so a twisted state is one whose three turns add to zero (`Twisted`), the two trialities together; it carries a quark link through every layer.
+
+**With every plaquette in.** `excited_le` for every `N`, `boxDefect_le`, `ratio_of_orbits` (from below), `Cut.ratio_ge` and `ratio_floor` (from above). **`mass_four_links`**: for every `ε` there are one `β₀` and one side, the same for every `N ≥ 3`, beyond which the mass is within `ε` of four quark links. **`mass_su3`** is `N = 3`. `glue_past`: past extremal at the `q` of the quark's link, for `0 < β ≤ 1/2500`, `L ≥ 6`.
+
+**What it teaches.** Four is the girth of the lattice and has nothing to do with the group. The group enters through one number, the weight of a quark on a link, near `β/(2N²)`, and through its centre, which decides what a twist is. For SU(2) the quark is its own antiquark and the centre has two elements; that is the whole difference.
+
+**Triviality.** The count, the one-box step and the bound from above follow the SU(2) proofs; `ColourCut.lean` is `RH.FixedBox`'s proof with `N` for 2 and any class function that the weight multiplies by a number for `χ_n`. New are `one_quark` and `twist_colour`, and that no constant depends on `N`. The leading-order mass is known from the strong-coupling expansion; the tree had no proof of it for SU(3).
+
+**Not here.** Weak coupling. The exact count above `β = 1/2` for SU(3), where only `one_floor` holds; for SU(2) it is a theorem at every coupling.
