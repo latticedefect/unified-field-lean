@@ -5677,7 +5677,7 @@ tree's Weil form.
 primes. The weights come from the tree's walk counts, cancelled by the edges' normalization; everything else cancels by the
 fixed-pair limit.
 
-### 10.198 The 28th: the `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`
+### 10.199 The 28th: the `ℓ`-adic characteristic polynomial of Frobenius is `X² − a_p X + p`
 
 Tom: "okay awsome how do ti expand, unlock or wire in to open parts". `FrobeniusCount/TateTrace` (2 theorems with `#print axioms`, standard axioms, built under memguard); note 7 §9.
 
