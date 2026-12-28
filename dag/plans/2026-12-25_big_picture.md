@@ -5152,6 +5152,20 @@ curves with no such hypothesis.
 **What it teaches.** The tree only ever needed the curve case, and had it. AxiomMath's 20,000-file proof matters only for higher
 dimension.
 
+### 10.161 The 27th: the Collatz conjecture is no second loop and no escaping orbit
+
+Tom: "prove collatz", "yeah do it". `Collatz/Conjecture.lean` (5 theorems with `#print axioms`, standard axioms, built under
+memguard).
+
+**What is proved.** The conjecture, every positive number reaches 1, holds exactly when two things do: the only loop is
+`1 → 2 → 1`, and no orbit grows without bound (`RH.Collatz.collatz_iff`). An orbit that reaches 1 then bounces between 1 and 2
+forever, so it is bounded and no other loop passes through it. In the other direction, an orbit that stays below `B` must
+repeat a value within `B + 2` steps, and from there it goes round a loop, which by the first condition is `1 → 2 → 1`.
+
+**What is not proved.** Either half. Everything the Collatz work of the 27th proved is about loops: a second loop is a whole
+point on a loop of fractions, its gap must divide its sum, only finitely many have a given number of runs (`cycle_runs`), and
+every prime of the gap, every power of 5 and every layer of the icosian tower adds a test. Nothing in the tree bounds an orbit.
+
 ### 10.161 The 27th, LXXXIII: the string is one quark link, for every number of colours at once
 
 Tom: "Go for one β₀ for all N on every thickness; weak coupling stays open". `ColourClimb/{Rooted, LinkChain, FaceGas, GasChain, SeamShare, StringAllN}.lean` (79 theorems, standard axioms, built under memguard).

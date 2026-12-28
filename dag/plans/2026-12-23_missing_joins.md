@@ -4760,6 +4760,38 @@ that case in November. AxiomMath's general proof (`Ports/AxiomWeil`, 20,501 file
 identity over every finite extension, from the zeta factorization. **Open:** proper ⟹ projective for curves over a field (so
 the consumers' original `IsProper`); the input of the doors, Eichler–Shimura's count of `X₀(q)` mod `ℓ` as a scheme.
 
+## 132. The Collatz conjecture is no nontrivial cycle and no divergent orbit, 2026-12-27
+
+Tom: "prove collatz", "yeah do it". `Vendor/Whole/Dec27/Collatz/Conjecture.lean`, 5 theorems with `#print axioms`
+(`Axioms/Conjecture.lean`), standard axioms.
+
+**What was there.** Terras's map `T`, `orbit`, `orbit_mod`, `orbit_add_steps` (§§96–130), and on cycles: `pattern_cycle_iff`
+(a cycle is a pattern with `2^K − 3^m ∣ S`), `cycle_runs` (`r` runs, `K < (8·10¹³ · 3^r (r + 1))²`), the condition at every
+prime of the gap (`cycle_heights_mod`), every power of 5 (`cycle_every_five_power`) and the icosian tower (`cycle_icosian`).
+Nothing on divergence: `collatz`, `syracuse`, `terras`, `hailstone`, `stopping time`, `3n+1` over all of disk, Lean and notes,
+hit only the Dec27 Collatz folder and unrelated indices.
+
+**The statement.** `CollatzConjecture`: every `n > 0` reaches 1. `NoNontrivialCycle`: every `n > 0` with `orbit n K = n`,
+`K > 0`, is 1 or 2. `NoDivergence`: every orbit of `n > 0` is bounded.
+
+**The reduction.** **`collatz_iff`**: `CollatzConjecture ⟺ NoNontrivialCycle ∧ NoDivergence`. Forward: the orbit of 1 is
+`1, 2, 1, 2, …` (`orbit_one_mem`), so an orbit that reaches 1 is bounded by its maximum before 1 plus 2, and a cycle through
+`n` that reaches 1 at step `k` meets 1 at step `k mod K < K` (`orbit_mod`), so `n = orbit n K` is 1 or 2. Back: an orbit
+bounded by `B` takes values in `range (B + 1)` on the `B + 2` steps `range (B + 2)`, so two steps `i < j` agree (Mathlib's
+`exists_ne_map_eq_of_card_lt_of_maps_to`), `orbit n i` lies on a cycle of length `j − i`, and by `NoNontrivialCycle` it is 1
+or 2, so the orbit reaches 1 at step `i` or `i + 1`. `collatz_of_halves` is the back direction; `cycle_half_known` restates
+`cycle_runs` as what is proved on the cycle half.
+
+**What it teaches.** The conjecture splits exactly along the two kinds of failure, a second loop or an orbit that escapes, and
+everything the tree has proved about Collatz since §96 is on the first: a second loop is a whole-number point of a loop of
+fractions, its gap `2^K − 3^m` must divide `S`, finitely many have `r` runs, and each prime of the gap imposes a vanishing
+sum. The second half is a statement about orbits, not about patterns: no theorem of the tree bounds an orbit, and the run
+bound does not, since it reads a cycle from its least element.
+
+**Triviality.** `collatz_iff` is pigeonhole plus the orbit of 1; the statements are not vacuous (`NoNontrivialCycle` fails
+for any map with a second cycle, `NoDivergence` for `n ↦ n + 1`). **Not here:** `NoNontrivialCycle`, `NoDivergence`,
+`CollatzConjecture`; none is proved.
+
 ## 132. One `β₀` for every `N` on every slice: the string is one quark link, 2026-12-27
 
 Tom: "Go for one β₀ for all N on every thickness; weak coupling stays open". `Vendor/Whole/Dec27/ColourClimb/{Rooted, LinkChain, FaceGas, GasChain, SeamShare, StringAllN}.lean`, `RH.ColourClimb`, 79 theorems with `#print axioms`, standard axioms.
